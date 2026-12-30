@@ -7,7 +7,6 @@ import hashlib
 import json
 import math
 import pickle
-import shutil
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -74,6 +73,7 @@ def make(name):
     t = time.time()
     P = importlib.import_module(name).outside()
     P.P.update(place.shared())
+    P.refs += place.hung(P.P, P.refs)
     X, Y = np.meshgrid(np.arange(-46, 46.1, 1.), np.arange(-46, 46.1, 1.))
     Z = P.g(X, Y)
     Q = np.stack([X, Y, Z], -1)
@@ -87,7 +87,7 @@ def make(name):
         if ROOM_OF[f.__name__] == name:
             r = f().write()
             r.P.update({k: v for k, v in place.shared().items()})
-            shade.place({k: v for k, v in r.P.items() if k not in ("Leaf", "Lamp")}, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k not in ("Leaf", "Lamp")], low=.42, reach=1.8, skip=SKIP, store=WORK/f"{r.name}.shade")
+            shade.place({k: v for k, v in r.P.items() if k not in place.SHARED}, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k not in place.SHARED], low=.42, reach=1.8, skip=SKIP, store=WORK/f"{r.name}.shade")
             print("==", r.name)
             check.main([str(D/"rooms"/r.name)])
             R.append(r)
@@ -101,12 +101,15 @@ def make(name):
 ROOM_OF = dict(trunk_house="village", hung_guest="village", hung_family="village", root_road="rootroad", egg_gallery="eggbank", minder_lodge="eggbank", sedge_lodge="eggbank", stem_lodging="caps", gill_hall="caps", trunk_hall="fallen")
 
 
+NEW = []
+
+
 def remembered(want):
     out, todo = {}, []
     for n in SCENES:
         f = WORK/f"{n}.pkl"
         if n in want or not f.exists():
-            todo.append(n)
+            todo.append(n), NEW.append(n)
         else:
             out[n] = pickle.loads(f.read_bytes())
     with ProcessPoolExecutor(4) as ex:
@@ -123,11 +126,11 @@ def unraw(q):
 
 
 def main(a):
-    from lite import dds, nif
+    from lite import nif
     rk.paint()
     W = remembered([q for q in a if not q.startswith("-")])
     P, big, refs, doors, fires, lights, held, hist, plants, spaces = {}, set(), [], [], [], [], [], [], [], []
-    ren = lambda n, k: k if k in ("Leaf", "Lamp") else f"{n[:3].title()}{k}"
+    ren = lambda n, k: k if k in place.SHARED else f"{n[:3].title()}{k}"
     for n, d in W.items():
         w = lambda p: [round(float(v)*U, 1) for v in np.asarray(p, float)+d["c"]]
         for k, q in d["P"].items():
@@ -147,7 +150,7 @@ def main(a):
         for r in d["rooms"]:
             for k, q in r["P"].items():
                 P[k] = unraw(q)
-                if k not in ("Leaf", "Lamp"):
+                if k not in place.SHARED:
                     big.add(k)
         plants += green(n, d, w)
     lit = []          # outdoors no lit lamp stands nearer another than 8.4 m: where two would, the fire keeps its light and the lamp only glows
@@ -175,8 +178,13 @@ def main(a):
     print(len(refs), "placed,", len(doors), "doors,", sum(P[k].count for k in P), "triangles in", len(P), "models")
     if "--records" in a:
         return
-    shutil.rmtree(D/"Data"/"meshes", ignore_errors=True)
-    n = nif.write([dict(path=D/"Data"/"meshes"/"Argonia"/"RootCanopy"/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big) for k, m in P.items()], TEX, rk.LOOKS)
+    at = D/"Data"/"meshes"/"Argonia"/"RootCanopy"          # only what was made again is written again; what no scene uses any more goes
+    at.mkdir(parents=True, exist_ok=True)
+    for f in at.glob("*.nif"):
+        if f.stem[len(PRE):] not in P:
+            f.unlink()
+    fresh = {k for k in P if not (at/f"{PRE}{k}.nif").exists()} | {ren(q, k) for q in NEW for k in W[q]["P"]} | {k for q in NEW for r in W[q]["rooms"] for k in r["P"]}
+    n = nif.write([dict(path=at/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k in big) for k, m in P.items() if k in fresh], TEX, rk.LOOKS)
     B = {}
     for k, m in P.items():
         lo, hi = m.bounds()
@@ -184,15 +192,26 @@ def main(a):
     J("bases.json", B)
     used = {r["key"] for r in refs}
     L = {k: far_cut(m) for k, m in P.items() if PRE+k in used and max(m.bounds()[1]-m.bounds()[0]) > 7.3}
-    shutil.rmtree(D/"Data"/"LOD", ignore_errors=True)
-    nif.write([dict(path=D/"Data"/"LOD"/"meshes"/"Argonia"/"RootCanopy"/f"{PRE}{k}_lod_0.nif", name=f"{PRE}{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], TEX, rk.LOOKS)
+    far = D/"Data"/"LOD"/"meshes"/"Argonia"/"RootCanopy"
+    far.mkdir(parents=True, exist_ok=True)
+    for f in far.glob("*.nif"):
+        if f.stem[len(PRE):-6] not in L:
+            f.unlink()
+    nif.write([dict(path=far/f"{PRE}{k}_lod_0.nif", name=f"{PRE}{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items() if k in fresh or not (far/f"{PRE}{k}_lod_0.nif").exists()], TEX, rk.LOOKS)
     (D/"lod").mkdir(exist_ok=True)
     J("lod/lod.json", [dict(model=B[PRE+k]["model"], lod=rf"Argonia\RootCanopy\{PRE}{k}_lod_0.nif", triangles=m.count) for k, m in L.items()])
     print(len(n), "models written;", len(L), "far cuts,", sum(m.count for m in L.values()), "of", sum(P[k].count for k in L))
+    sheets()
+
+
+def sheets():
+    """Every sheet painted since it was last packed, packed."""
+    from lite import dds
+    rk.paint()
     t = D/"Data"/"textures"/"Argonia"/"RootAndSap"
     old = [k for k in rk.LOOKS if not (t/f"{k}.dds").exists() or (t/f"{k}.dds").stat().st_mtime < (rk.MAPS/f"{k}_d.png").stat().st_mtime]
     if old:
-        print(dds.pack(rk.MAPS, t, old, {k: rk.SIZES.get(k, 1024) for k in old}, 1))
+        print("packed", *dds.pack(rk.MAPS, t, old, {k: rk.SIZES.get(k, 1024) for k in old}, 1))
 
 
 def green(name, d, w):

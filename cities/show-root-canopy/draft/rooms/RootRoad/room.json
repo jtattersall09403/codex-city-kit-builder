@@ -1023,6 +1023,28 @@
    "turn": 0.0,
    "scale": 1,
    "what": "a lamp of hide"
+  },
+  {
+   "id": "show-root-canopy/81bf4e5dad9a14a1",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.927,
+    19.6062,
+    1.566
+   ],
+   "yaw": 3.9,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    10.927,
+    19.6062,
+    1.566
+   ],
+   "turn": 3.9,
+   "scale": 1,
+   "what": "gourds in a net"
   }
  ]
 }

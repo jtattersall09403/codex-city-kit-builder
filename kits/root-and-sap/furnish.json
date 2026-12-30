@@ -118,8 +118,8 @@
       "goods": "kitchen",
       "items": [
        "@kitchen:3",
-       "@food:6",
-       "@drink:2"
+       "@food:9",
+       "@drink:1"
       ],
       "why": "a bowl, a ladle and what the river gave today",
       "amount": "full",
@@ -326,10 +326,11 @@
       },
       "goods": "for sale",
       "items": [
-       "@ware:7",
-       "@hunter:8",
+       "@ware:6",
+       "@hunter:6",
        "@sap:5",
-       "@small:4"
+       "@small:6",
+       "@food:4"
       ],
       "why": "hides, feathers and amber, priced by a knot in a cord",
       "amount": "full",
@@ -450,6 +451,107 @@
       "owner": "$who",
       "wide": 1.4
      }
+    ],
+    "carver bench": [
+     {
+      "id": "seat",
+      "piece": "stool",
+      "role": "seat",
+      "put": {
+       "at": "$bench",
+       "side": "front",
+       "gap": 0.14
+      },
+      "why": "pulled in to the bench",
+      "user": "$who",
+      "serves": [
+       "bows"
+      ]
+     },
+     {
+      "id": "work",
+      "role": "goods",
+      "put": {
+       "on": "$bench"
+      },
+      "goods": "tools",
+      "items": [
+       "@carve:9",
+       "@fletch:3"
+      ],
+      "why": "what the knife was laid down beside",
+      "amount": "full",
+      "owner": "$who"
+     }
+    ],
+    "carver case": [
+     {
+      "id": "case-low",
+      "role": "goods",
+      "put": {
+       "on": "$case-0"
+      },
+      "goods": "stores",
+      "items": [
+       "@blank:3",
+       "crock",
+       "glazed bowl"
+      ],
+      "why": "wood that is still wood",
+      "amount": "full",
+      "owner": "$who"
+     },
+     {
+      "id": "case-mid",
+      "role": "goods",
+      "put": {
+       "on": "$case-1"
+      },
+      "goods": "tools",
+      "items": [
+       "@carve:12"
+      ],
+      "why": "the tools of three generations, the oldest hafts black",
+      "amount": "full",
+      "owner": "$who"
+     },
+     {
+      "id": "case-high",
+      "role": "goods",
+      "put": {
+       "on": "$case-2"
+      },
+      "goods": "tools",
+      "items": [
+       "@fletch:5",
+       "@small:3",
+       "@carve:5"
+      ],
+      "why": "feathers sorted by wing, and what he makes in the evening",
+      "amount": "full",
+      "owner": "$who"
+     },
+     {
+      "id": "case-top",
+      "role": "goods",
+      "put": {
+       "on": "$case-3"
+      },
+      "goods": "for sale",
+      "items": [
+       "bowl",
+       "crock",
+       "saxhleel bone flute",
+       "doll turtle",
+       "doll spriggan",
+       "shell",
+       "hackwing feathers",
+       "mortar"
+      ],
+      "why": "for sale, each with its knot of cord",
+      "amount": "full",
+      "owner": "$who"
+     }
     ]
    },
    "loose": {
@@ -483,29 +585,33 @@
      "horn"
     ],
     "kitchen": [
-     "bowl",
      "ladle",
-     "saxhleel metal pot",
      "fork",
      "mortar",
-     "kettle",
-     "dish"
+     "salt",
+     "beaker",
+     "soap",
+     "butter"
     ],
     "food": [
-     "saltrice flatbread",
-     "jungle swamp leaf ing",
-     "food gourd",
-     "argonia fresh trodh",
-     "frog leg raw",
-     "snail meat",
-     "turtle meat",
+     "murkmire stew",
+     "swamp leaf soup",
+     "turtle soup",
+     "saltrice porridge",
+     "bantam guar meat cooked",
+     "mud runner meat cooked",
+     "eelfin meat cooked",
+     "swamp ray meat cooked",
+     "crab dumpling",
+     "oyster meat",
      "food carrot",
      "potato",
-     "food leek",
-     "garlic",
-     "bantam guar meat cooked",
-     "an wamasu meat cooked",
-     "crab dumpling"
+     "root",
+     "apple",
+     "bread",
+     "tomato",
+     "cheese",
+     "mud chowder"
     ],
     "drink": [
      "bog brew",
@@ -524,16 +630,16 @@
      "rootworm jelly"
     ],
     "small": [
-     "saxhleel bone flute",
      "doll turtle",
      "amber spriggan doll",
      "doll spriggan",
      "amber bee",
      "flute",
-     "drum",
      "book",
      "candle",
-     "shell"
+     "claw",
+     "teeth",
+     "wax"
     ],
     "egg": [
      "bowl",
@@ -572,16 +678,40 @@
      "certificate"
     ],
     "ware": [
-     "basket",
      "crock",
      "glazed pot",
-     "glazed bowl",
      "pot",
-     "bowl",
-     "drum",
-     "turtle shell",
-     "leather",
-     "jaguar pelt"
+     "beaker",
+     "resin",
+     "ewer",
+     "honey",
+     "butter"
+    ],
+    "carve": [
+     "chisel",
+     "blade",
+     "hammer",
+     "charcoal",
+     "iron dagger",
+     "nail",
+     "wax",
+     "claw",
+     "hinge",
+     "candle",
+     "lizard tooth"
+    ],
+    "blank": [
+     "board",
+     "firewood",
+     "bark"
+    ],
+    "fletch": [
+     "hackwing feathers",
+     "tern feathers",
+     "hawk feathers",
+     "serpent feathers",
+     "wax",
+     "claw"
     ]
    }
   }

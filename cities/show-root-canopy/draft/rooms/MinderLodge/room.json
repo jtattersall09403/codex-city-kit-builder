@@ -280,7 +280,20 @@
  "plants": [],
  "people": [],
  "walls": [],
- "held": [],
+ "held": [
+  {
+   "id": "egg-sick",
+   "form": "King of the Murkmire.esp:1655EE",
+   "want": "egg",
+   "at": [
+    1.381,
+    1.381,
+    0.36
+   ],
+   "turn": 0.4,
+   "why": "a cold egg, kept by her bed till it is warm"
+  }
+ ],
  "ambient": {
   "up": [
    0.12,
@@ -342,6 +355,226 @@
    "turn": 0.0,
    "scale": 1,
    "what": "the inside of the hanging room"
+  },
+  {
+   "id": "show-root-canopy/5452a9ea936ae209",
+   "key": "ARGRcnMinderLodgeFit",
+   "mesh": "ARGRcnMinderLodgeFit",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/d27223718164c32f",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.7791,
+    1.4676,
+    1.85
+   ],
+   "yaw": 4.40899,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    2.7791,
+    1.4676,
+    1.85
+   ],
+   "turn": 4.40899,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/afad16c0229b91dd",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.5355,
+    2.1473,
+    2.52
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    1.5355,
+    2.1473,
+    2.52
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/0bdc5d04c4546245",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.9077,
+    1.9643,
+    2.4
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    1.9077,
+    1.9643,
+    2.4
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/9b1d60ad895aab3c",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.1311,
+    1.5867,
+    2.5
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    2.1311,
+    1.5867,
+    2.5
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/c3f7f46468480277",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.4148,
+    1.2572,
+    2.42
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    2.4148,
+    1.2572,
+    2.42
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/ae3809606be88d84",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.5383,
+    0.7852,
+    2.5
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    2.5383,
+    0.7852,
+    2.5
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/94d6780498f7776f",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.7029,
+    0.3259,
+    2.42
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    2.7029,
+    0.3259,
+    2.42
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/450c9bc27310f120",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.6473,
+    -0.6997,
+    2.4
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    -2.6473,
+    -0.6997,
+    2.4
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/51430500e04c2749",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.4896,
+    -1.2285,
+    2.35
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/MinderLodge",
+   "pos": [
+    -2.4896,
+    -1.2285,
+    2.35
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
   }
  ]
 }

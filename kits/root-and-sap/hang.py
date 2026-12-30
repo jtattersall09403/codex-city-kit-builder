@@ -5,7 +5,8 @@
     hanks(M, a, b, n)       dyed sedge and herbs hung in a row to dry (bunch: one of herbs);          sheaf(M, at, h)  a stook of it on the ground
     shavings(M, at, r)      curls from a bow-maker's knife;           litter(M, at, r)  loose straw and leaf on a floor
     zigzag(M, a, b, z0, z1) a mat of split sedge in the Wardens' zigzag;   rolled(M, a, b, r)  a mat rolled up
-    trap(M, a, b)           a long eel trap of withies;               hat(M, at, out)  a woven hat hung flat on a wall
+    trap(M, a, b)           a long eel trap of withies;               tray(M, at, out)  a winnowing tray hung flat on a wall
+    leave(M, key, p)        a bunch of herbs or a net of gourds that the player takes where it hangs: a model of herbs.py, stood by the room or scene
     pegs(M, a, b, n)        a rail along a wall with coils, reed and withies on its pegs;   billets(M, at, along)  split wood stacked to season
     undergrowth(M, ground, spots)  moss, fern and creeper over bare mud
     creepers(M, face, n)    living roots that feel their way down a wall
@@ -21,7 +22,7 @@ import rootkit as rk
 from lite import cover, strand
 from rootkit import FIBRE, HEART, LIVE, STRAND, WICK, sheet, spline, tube, unit
 
-DYE = dict(green=(.42, .78, .30), straw=(1.15, 1.08, .78), black=(.17, .16, .15), red=(1.1, .46, .26), amber=(1.2, .82, .34), brown=(.72, .58, .42))
+DYE = dict(green=(.50, .66, .34), straw=(1.05, .95, .68), black=(.20, .18, .16), red=(.90, .44, .28), amber=(1.1, .78, .36), brown=(.70, .56, .40))
 BONE, SHELL, POD = np.array([1.55, 1.48, 1.25]), np.array([1.5, 1.38, 1.22]), np.array([.95, .70, .42])
 
 
@@ -99,20 +100,29 @@ def hammock(M, a, b, wide=.85, sag=.42, seed=1, dye="straw", blanket=None):
         strand.weave(M, Y.swapaxes(0, 1), N[i].swapaxes(0, 1), FIBRE, along[:, i]*1.6, np.array(DYE[blanket])*.8)
 
 
-def netbag(M, at, r=.15, n=3, seed=1, drop_=.35):
-    g = rk.rng(seed)
-    at = np.asarray(at, float)
-    c = at-(0, 0, drop_+r)
+def bound(M, p, axis, r, n=3, cord=.009, col=.55, sides=11):
+    """Cord wound n times round a pole of radius r at p."""
+    p, T = np.asarray(p, float), unit(np.asarray(axis, float))
+    a = unit(np.cross(T, (0, 0, 1.) if abs(T[2]) < .9 else (1., 0, 0)))
+    b = np.cross(T, a)
+    t = np.linspace(0, 2*math.pi, sides)
     for i in range(n):
-        o = np.array([math.cos(i*2.2), math.sin(i*2.2), .5*(i % 2)])*r*.42
-        bead(M, c+o, r*g.uniform(.50, .66), np.array([1.15, .78, .34])*g.uniform(.75, 1.1), 1., 1.15, 8)
-    for i in range(8):
-        a = i*math.pi/4
-        for w in (-1, 1):
-            q = np.linspace(0, 1, 6)
-            th = a+w*q*1.2
-            R = r*1.12*np.sin(q*math.pi*.93+.12)**.7
-            rk.wand(M, np.vstack([np.stack([c[0]+R*np.cos(th), c[1]+R*np.sin(th), c[2]-r*1.1+q*r*2.3], 1), at]), .004, row="rope", sides=3, col=.85)
+        q = (i-(n-1)/2)*cord*1.9
+        rk.wand(M, p+T*(q+cord*.7*np.sin(t+i))[:, None]+(a*np.cos(t)[:, None]+b*np.sin(t)[:, None])*(r+cord*.35), cord, row="rope", sides=3, col=col*(.9+.1*(i % 2)))
+
+
+def leave(M, key, p, yaw=0.):
+    """Something the player harvests hangs here: a small model of its own (herbs.py), not part of M. The room or scene stands it when it is written."""
+    M.__dict__.setdefault("hung", []).append((key, np.asarray(p, float), float(yaw)))
+
+
+def netbag(M, at, r=.15, n=3, seed=1, drop_=.35):
+    """A net of gourds on a cord from `at`, to be taken where it hangs."""
+    at = np.asarray(at, float)
+    long = max(0., drop_-.18)
+    if long > .02:
+        rk.wand(M, [at, at-(0, 0, long)], .006, row="rope", sides=3, col=.8)
+    leave(M, "HungGourds", at-(0, 0, long), seed*1.3)
 
 
 def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
@@ -121,29 +131,22 @@ def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
     p = np.asarray(p, float)
     k = -1. if down else 1.
     col = np.asarray(col, float)
-    rk.wand(M, [p+(0, 0, k*-.03), p+(0, 0, k*long*.12), p+(0, 0, k*long*.22), p+(0, 0, k*long*.6), p+(0, 0, k*long*.86)], [r*.5, r*.62, r*.42, r*1.05, r*1.25], row="thatch", sides=8, col=col*.9)
-    rk.wand(M, [p+(0, 0, k*long*.17), p+(0, 0, k*long*.25)], r*.66, row="rope", sides=7, col=.7)
-    n = 11
+    rk.wand(M, [p+(0, 0, k*-.03), p+(0, 0, k*long*.12), p+(0, 0, k*long*.22), p+(0, 0, k*long*.55), p+(0, 0, k*long*.80)], [r*.5, r*.60, r*.40, r*.62, r*.42], row="thatch", sides=7, col=col*.8)
+    bound(M, p+(0, 0, k*long*.20), (0, 0, 1.), r*.52, 3, .007, .6, 8)
+    n = 19          # what makes it a hank and not a broom: the strands part, and no two are of one length
     for i in range(n):
         a = i*2.4
         q = math.sqrt((i+.5)/n)
-        o = np.array([math.cos(a), math.sin(a), 0])*r*1.15*q
-        rk.wand(M, [p+o*.8+(0, 0, k*long*.60), p+o*1.05+(0, 0, k*long*.86), p+o*g.uniform(1.2, 1.7)+(0, 0, k*long*g.uniform(.96, 1.12))], [.013, .011, .003], row="reed", sides=3, col=col*g.uniform(.75, 1.2))
+        o = np.array([math.cos(a), math.sin(a), 0])*r*q
+        l = long*g.uniform(.82, 1.18)
+        rk.wand(M, [p+o*.45+(0, 0, k*long*.24), p+o*g.uniform(.95, 1.35)+(0, 0, k*l*.62), p+o*g.uniform(1.0, 1.75)+(0, 0, k*l)], [.009, .011, .003], row="reed", sides=3, col=col*g.uniform(.62, 1.22))
 
 
 def bunch(M, p, long=.5, g=None, kind=None, col=None):
-    """Leaves and fronds tied by their stalks and hung head down to dry."""
+    """Herbs tied by their stalks and hung head down to dry, to be taken where they hang."""
     g = g or rk.rng(1)
-    p, up = np.asarray(p, float), np.array([0, 0, 1.])
-    kind = kind or ("fern", "ivy")[int(g.integers(2))]
-    col = np.array(col if col is not None else ((.42, .46, .30), (.62, .50, .30), (.34, .38, .27))[int(g.integers(3))])
-    for i in range(5):
-        a = i*1.257+g.uniform(-.3, .3)
-        d = np.array([math.cos(a), math.sin(a), 0])
-        rk.wand(M, [p+(0, 0, .03), p+d*.012-up*long*.3], .006, row="cane", sides=3, col=.6)
-        v = -up*long*g.uniform(.75, .95)+d*long*.20
-        rk.card(M, p-up*long*.16, np.cross(d, up)*long*.40, v, kind, col*g.uniform(.6, 1.05), out=unit(d+up*.3), both=True)
-    rk.wand(M, [p-up*long*.13, p-up*long*.20], .022, row="rope", sides=6, col=.7)
+    import herbs
+    leave(M, kind or herbs.BUNCHES[int(g.integers(len(herbs.BUNCHES)))], p, g.uniform(0, 6.28))
 
 
 def hanks(M, a, b, n=9, long=.55, seed=1, dyes=("green", "straw", "straw", "green", "brown", "black", "red")):
@@ -172,23 +175,33 @@ def sheaf(M, at, h=1.15, r=.20, dye="straw", seed=1):
     M.hull(np.array([[p[0]+r*.8*math.cos(t), p[1]+r*.8*math.sin(t), p[2]+z] for t in np.arange(6)*math.pi/3 for z in (0, h*.8)]))
 
 
-def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(2.5, 2.2, 1.65)):
-    """Long pale curls that lie where they fell, heaped in the middle."""
+def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.95, 1.62, 1.16)):
+    """Long pale curls that lie where they fell; over `high` .05 they lie on a heap of their own."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
+    up = np.array([0, 0, 1.])
+    hill = lambda q: high*np.clip(1-(q/(r*.72))**1.5, 0, 1) if high > .05 else 0*np.asarray(q)
+    if high > .05:
+        t, q = np.linspace(0, 2*math.pi, 17), np.array([0, .25, .5, .75, 1.])*r*.72
+        w = 1+.16*np.sin(t*3+seed)+.09*np.sin(t*7+seed*2)
+        X = np.stack([at[0]+q[:, None]*w*np.cos(t), at[1]+q[:, None]*w*np.sin(t), at[2]+np.broadcast_to(hill(q)[:, None]*.86, (5, 17))+.012*np.sin(t*9+q[:, None]*40)*(q[:, None] < r*.6)], -1)
+        N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+up*1e-3)
+        sheet(M, HEART, X, X[..., [1, 0]]/.9, np.where(N[..., 2:] < 0, -N, N), np.array(col)*.30)
     for i in range(n):
-        a, q = g.uniform(0, 6.28), r*g.random()**.7
-        c = at+(q*math.cos(a), q*math.sin(a), .010+high*max(0, 1-q/r*1.5)*g.random())
-        t, w, R = g.uniform(0, 6.28), g.uniform(.014, .032), g.uniform(.026, .058)
+        a, q = g.uniform(0, 6.28), r*g.random()**(.62 if high <= .05 else .85)
+        t, w, R = g.uniform(0, 6.28), g.uniform(.008, .019), g.uniform(.014, .036)
+        c = at+(q*math.cos(a), q*math.sin(a), .004+float(hill(q)))
         f, s = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])
-        k = np.linspace(0, g.uniform(3.2, 7.5), 8)
-        rr = R*(1-.06*k)
-        P = c+f*(rr*np.sin(k)+k*.010)[:, None]+np.array([0, 0, 1.])*(R-rr*np.cos(k))[:, None]+s*(k*g.uniform(-.006, .006))[:, None]
+        turns_, pull = g.uniform(2.4, 9.5), g.uniform(.003, .013)
+        k = np.linspace(0, turns_, max(4, int(turns_*1.1)))
+        m = len(k)
+        rr = R*(1-.05*k)
+        P = c+f*(rr*np.sin(k))[:, None]+up*(R-rr*np.cos(k))[:, None]+s*(k*pull)[:, None]
         X = np.stack([P-s*w, P+s*w])
-        N = unit(np.broadcast_to(f[None]*np.sin(k)[:, None]-np.array([0, 0, 1.])*np.cos(k)[:, None], (2, 8, 3)))
-        U = np.stack([np.stack([k*R/2.4]*2)+g.random(), np.stack([0*k, 0*k+w*2])/2.4+g.random()], -1)
+        N = unit(np.broadcast_to(f[None]*np.sin(k)[:, None]-up*np.cos(k)[:, None], (2, m, 3)))
+        U = np.stack([np.stack([0*k, 0*k+w*2])/2.4+g.random(), np.stack([k*R/2.4]*2)+g.random()], -1)
         for u in (1, -1):
-            sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.8, 1.1)*(1. if u < 0 else .75))
+            sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.62, 1.05)*(1. if u < 0 else .72))
 
 
 def litter(M, at, r=1., n=40, seed=1, col=(1., .95, .7), long=(.10, .30)):
@@ -223,7 +236,7 @@ def rolled(M, a, b, r=.11, dye="straw"):
     for e, s in ((a, -1), (b, 1)):          # its end is a spiral
         k = r*(1-q/q[-1]*.9)
         X = np.stack([e+f*s*.004+(A[0]*np.cos(q)[:, None]+B[0]*np.sin(q)[:, None])*(k*w)[:, None] for w in (1., .80)])
-        v0, v1 = FIBRE.rows["cane"]
+        v0, v1 = strand.rise(FIBRE, "cane")
         sheet(M, FIBRE.mat, X, np.stack([np.stack([q*r/2]*2), np.stack([0*q+v0+.01, 0*q+v0+.03])], -1), np.broadcast_to(f*s, X.shape), np.array(DYE[dye])*.8)
         rk.wand(M, [e+f*s*-.18*1-A[0]*0, e+f*s*-.22], r*1.04, row="rope", sides=10, col=.7)
 
@@ -244,18 +257,28 @@ def trap(M, a, b, r=.12):
     rk.wand(M, X[0], .013, row="cane", sides=4, col=.8), rk.wand(M, X[2], .010, row="cane", sides=4, col=.7)
 
 
-def hat(M, at, out, r=.24, dye="straw"):
-    """at: the wall's face; out: the way it looks."""
+def tray(M, at, out, r=.24, dye="straw"):
+    """A winnowing tray hung flat on a wall: a coil of reed bound with dyed split, a rolled rim. at: the wall's face; out: the way it looks."""
     at, o = np.asarray(at, float), unit(np.asarray(out, float))
     s = unit(np.cross(o, (0, 0, 1.)))
-    t, q = np.linspace(0, 2*math.pi, 17), np.array([1., .62, .42, .30, .0])
-    h = np.array([.02, .05, .08, .20, .22])*r/.24
-    X = np.stack([at+(s*np.cos(t)[:, None]+np.array([0, 0, 1.])*np.sin(t)[:, None])*r*k+o*z for k, z in zip(q, h)])
-    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+o*1e-3)
-    N = np.where((N @ o)[..., None] < 0, -N, N)
-    strand.weave(M, X, N, FIBRE, np.broadcast_to(t[None]*r, X.shape[:2]), np.array([.7, 1., .75, 1.05, 1.1])[:, None, None]*np.array(DYE[dye])*np.ones((1, 17, 1)))
-    rk.wand(M, X[0], .010, row="rope", sides=4, col=.8)
-    rk.wand(M, X[2]+o*.012, .014, row="rope", sides=4, col=np.array(DYE["red"]))
+    u = np.cross(s, o)
+    t, q = np.linspace(0, 2*math.pi, 21), np.array([1., .80, .58, .34, .0])
+    h = np.array([.075, .040, .026, .020, .018])*r/.24
+    e = s*np.cos(t)[:, None]+u*np.sin(t)[:, None]
+    X = np.stack([at+e*r*k+o*z for k, z in zip(q, h)])
+    N = unit(o-e*np.array([.5, .3, .1, 0, 0])[:, None, None])
+    v0, v1 = strand.rise(FIBRE, "cane")
+    sheet(M, FIBRE.mat, X, np.stack([np.broadcast_to(t[None]*r*.6, X.shape[:2]), np.broadcast_to((v0+(v1-v0)*(.03+.9*q))[:, None], X.shape[:2])], -1), N, np.array([.75, 1.05, .8, 1.1, .7])[:, None, None]*np.array(DYE[dye])*np.ones((1, 21, 1)))
+    for k, z, w, d in ((1., .078, .013, "brown"), (.72, .036, .007, "red"), (.44, .026, .006, "black"), (.14, .022, .010, "brown")):
+        rk.wand(M, at+e*r*k+o*z*r/.24, w, row="rope", sides=5, col=np.array(DYE[d]))
+    for i in range(12):          # the binding that holds one coil to the next
+        a = i*math.pi/6+.2
+        d = s*math.cos(a)+u*math.sin(a)
+        rk.wand(M, [at+d*r*.16+o*.026*r/.24, at+(d*math.cos(.35)+np.cross(o, d)*math.sin(.35))*r*.68+o*.040*r/.24], .0045, row="reed", sides=3, col=np.array(DYE["red" if i % 3 == 0 else dye])*.9)
+    rk.wand(M, [at+u*r*.98+o*.07*r/.24, at+u*r*1.16+o*.012], .005, row="rope", sides=3, col=.7)
+
+
+hat = tray          # what hangs on a wall and looks as if one could wear it would have to be a thing to take: they hang their trays
 
 
 def creepers(M, face, n=6, seed=1, r=(.012, .04), col=LIVE, top=1., long=.8, wander=1.):

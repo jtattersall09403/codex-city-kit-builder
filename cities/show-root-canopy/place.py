@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [p for p in (str(ROOT/"kits/root-and-sap"),) if p not in sys.path]
 import rootkit as rk  # noqa: E402
+import herbs  # noqa: E402
 from lite import mesh  # noqa: E402
 from furnish import check  # noqa: E402
 
@@ -120,4 +121,18 @@ def shared():
     """Pieces every scene uses: the door leaf and the lamp of hide."""
     import cell
     import lamp
-    return dict(Leaf=cell.leaf(), Lamp=lamp.lamp())
+    return dict(Leaf=cell.leaf(), Lamp=lamp.lamp(), **herbs.models())
+
+
+SHARED = ("Leaf", "Lamp", *herbs.BUNCHES, "HungGourds", "HungRoots")
+WHAT = dict(HungGourds="gourds in a net", HungRoots="roots on a string")
+
+
+def hung(P, refs, extra=()):
+    """Rows for all that the pieces placed in `refs` leave hanging to be taken: (key, x, y, z, yaw, what). extra: meshes that stand at the origin besides."""
+    out = []
+    for m, x, y, z, a in [(P[k], *q[:4]) for k, *q in refs if k in P]+[(m, 0., 0., 0., 0.) for m in extra]:
+        c, s = math.cos(a), math.sin(a)
+        for k, p, t in m.__dict__.get("hung", ()):
+            out.append((k, float(x+c*p[0]-s*p[1]), float(y+s*p[0]+c*p[1]), float(z+p[2]), float(a+t), WHAT.get(k, "herbs hung to dry")))
+    return out

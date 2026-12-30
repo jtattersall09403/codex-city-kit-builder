@@ -21,7 +21,7 @@ for p in (ROOT/"kits/spore-tree", ROOT/"kits/canopy", HERE, ROOT/"kits/core"):
 import grown  # noqa: E402
 from grown import SKIN, STRAND, frames, sheet, spline, tube, unit  # noqa: E402,F401
 from lite import craft, mesh, strand, wares  # noqa: E402
-from sheets import cloth, fibre, field, goods, leaf, moss, wood  # noqa: E402
+from sheets import cloth, fibre, field, goods, leaf, metal, moss, wood  # noqa: E402
 
 MAPS = ROOT/"work/root-canopy/maps"
 MUD, AMBER, HEART, HIDE = "RooMud", "RooSap", "RooHeart", "RooHide"
@@ -30,9 +30,10 @@ FLESH, CAP, GLOW = "SpoFlesh", "SpoCap", "SpoGlow"
 RADII, STOREY, EIGHTH = (2.4, 3.6, 4.8), 3.2, math.pi/4
 LIVE, DEAD, STONE = np.array([1., .93, .82]), np.array([.98, 1.0, 1.04]), np.array([.80, .88, .92])
 
-mesh.TILE.update({MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., LEAF: 1., MOSS: 1., WICK: 1.2})
+mesh.TILE.update({MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., LEAF: 1., MOSS: 1., WICK: 1.2, "RooIron": metal.METRES})
 WOOD = craft.Stock("RooWood", wood.rows(), wood.METRES)
 FIBRE = fibre.stock("RooFibre")
+IRON = craft.Stock("RooIron", metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)          # the blades of tools and nothing else
 CLOTHS = cloth.Cloth(cells=dict(hide=((116, 88, 58), (70, 50, 34), "hide"), leafgreen=((74, 86, 48), (168, 132, 72), "fringe:step"), amber=((168, 112, 48), (70, 52, 36), "straight:band"), straw=((158, 142, 92), (74, 92, 66), "fringe:stripe")), fade=.45, dirt=.45, seed=7)
 WARE = goods.Goods(wares=(goods.Ware((104, 84, 58), (70, 74, 48), (186, 140, 66), (116, 88, 60), "coil", .35), goods.Ware((78, 70, 56), (96, 82, 58), (150, 156, 108), (104, 84, 62), "comb", .15)), sack=(136, 116, 80), mark=(), heaps=("roots", "greens", "shell"), age=.2, seed=6)
 DYES = wares.dyes(CLOTHS, CLOTH)
@@ -45,8 +46,8 @@ LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, sp
          AMBER: dict(gloss=90, spec=.7, glow=.24, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
          WICK: dict(gloss=20, spec=.22, solid="wood"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
-         "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=22, spec=.16, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood")}
-SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048}
+         "RooIron": dict(metal.LOOK), "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=22, spec=.16, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood")}
+SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048, "RooIron": 512}
 CUT = [k for k, v in LOOKS.items() if v.get("cutout")]
 
 
@@ -59,10 +60,11 @@ def painters():
     P = {k: own.MADE[k] for k in own.MADE if k in LOOKS}
     P.update(fungus_sheets.MADE)
     P["RooWood"] = lambda: wood.timber(wood.Wood(base=(104, 82, 58), grey=.42, tool="adze", moss=.22, rings=90, checks=.8, joints=False, seed=13))
-    P["RooFibre"] = lambda: fibre.fibre(fibre.Fibre(straw=(146, 128, 78), cane=(120, 104, 62), rope=(116, 98, 70), dye=(70, 58, 40), age=.35, wet=.2, weave="plain", strand=.028, lay=.07, seed=13))
+    P["RooFibre"] = lambda: fibre.fibre(fibre.Fibre(straw=(146, 128, 78), cane=(120, 104, 62), rope=(116, 98, 70), dye=(112, 94, 58), age=.35, wet=.2, weave="plain", strand=.019, lay=.07, seed=13))
     P[LEAF] = lambda: leaf.leaf(LEAVES)
     P[MOSS] = lambda: moss.moss(9, (58, 62, 40), (146, 152, 104), (128, 108, 70))
     P[CLOTH] = lambda: cloth.cloth(CLOTHS)
+    P["RooIron"] = lambda: metal.pair(metal.of(metal.IRON, rust=.25, rub=.6), metal.of(metal.IRON, rust=.5))
     P["RooGoods"] = lambda: goods.goods(WARE)
     return P
 

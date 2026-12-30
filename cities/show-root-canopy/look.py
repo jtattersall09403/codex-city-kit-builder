@@ -1,0 +1,63 @@
+"""python cities/show-root-canopy/look.py trunk_hall[:0,1] [more ...]     A room made, checked and drawn by itself in under a minute: the loop a room is brought to its study in.
+
+    :0,1      only those of the room's views, by number      --at=x,y,z:x,y,z   an eye and what it looks at, for a close look, in place of the views
+
+Each room runs in a process of its own. build.py makes the same room again for the hand-over.
+"""
+import json
+import math
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+import place
+from place import CITY, D, HERE, PRE, ROOT, check
+
+
+AT = [q[5:] for q in sys.argv[1:] if q.startswith("--at=")]
+
+
+def one(name, views):
+    import build
+    import rooms
+    from lite import nif, shade
+    import rootkit as rk
+    sys.path.insert(0, str(ROOT/"viewer/explorer"))
+    import pack
+    t = time.time()
+    r = getattr(rooms, name)().write()
+    build.WORK.mkdir(parents=True, exist_ok=True)
+    shade.place(r.P, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k in r.P], low=.42, reach=1.8, skip=build.SKIP, store=build.WORK/f"{r.name}.shade")
+    check.main([str(D/"rooms"/r.name)])
+    P = {**{k: m for k, m in r.P.items() if k not in place.SHARED}, **{k: m for k, m in place.shared().items() if any(q[0] == k for q in r.refs)}}
+    nif.write([dict(path=D/"Data/meshes/Argonia/RootCanopy"/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k not in place.SHARED) for k, m in P.items()], build.TEX, rk.LOOKS)
+    build.sheets()
+    B = json.loads((D/"bases.json").read_text())
+    for k, m in P.items():
+        lo, hi = m.bounds()
+        B[PRE+k] = dict(model=rf"Argonia\RootCanopy\{PRE}{k}.nif", sig="DOOR" if k == "Leaf" else "STAT", obnd=[*(math.floor(v*70) for v in lo), *(math.ceil(v*70) for v in hi)])
+    S = next(s for s in json.loads((HERE/"scenes.json").read_text())["scenes"] if r.name in s["rooms"])
+    V = [v for v in S["views"] if v.get("room") == r.name]
+    V = [V[i] for i in views] if views else V
+    V = [dict(V[0], name=f"at {q}", eye=[float(v) for v in q.split(":")[0].split(",")], look=[float(v) for v in q.split(":")[1].split(",")]) for q in AT] or V
+    S = dict(S, id=f"look-{r.name}", rooms=[r.name], views=V, radius=9)
+    out = ROOT/"work/explore"/CITY
+    out.mkdir(parents=True, exist_ok=True)
+    C = pack.City(CITY, None)
+    pack.scene(C, S, out)
+    print(r.name, sum(m.count for m in P.values()), "triangles;", f"{time.time()-t:.0f} s;", *[q for q in C.wrong if "door" not in q and "nothing placed" not in q])
+    subprocess.run(["node", str(ROOT/"viewer/explorer/shoot.js"), str(out), S["id"], "pictures"])
+
+
+if __name__ == "__main__":
+    a = [q for q in sys.argv[1:] if not q.startswith("--")]
+    if len(a) == 1:
+        n, _, v = a[0].partition(":")
+        one(n, [int(i) for i in v.split(",") if i])
+    else:
+        with ThreadPoolExecutor(3) as ex:
+            for q in ex.map(lambda q: subprocess.run([sys.executable, __file__, q], capture_output=True, text=True), a):
+                print((q.stdout+q.stderr[-1500:]).strip())

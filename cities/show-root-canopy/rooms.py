@@ -4,6 +4,7 @@ import math
 
 import numpy as np
 
+import place
 from place import D, HELD, PRE, Place, check, held, rid, rk  # noqa: F401
 import cell
 import decks
@@ -17,6 +18,7 @@ import lodge
 import road
 import roots
 import sap
+import trade
 import trunk
 from lite import mesh
 import village
@@ -86,6 +88,7 @@ class Room:
     def write(s, solid_=True):
         f = D/"rooms"/s.name
         f.mkdir(parents=True, exist_ok=True)
+        s.refs += [(k, 0., 0., 0., 0., "what stands and hangs there, built with the room") for k in s.deco if k not in s.P]          # fittings are a model of their own: the shell can be taken without them
         T = []
         for k, x, y, z, a, _ in s.refs:
             m = s.P.get(k)
@@ -96,6 +99,7 @@ class Room:
         lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
         if getattr(s, "caps", None) is not None:          # beds of caps are a model of their own: a kit's next hall takes the hall without them
             s.add("HallCaps", s.caps, s.refs[1][1:4], 0, "the lamp caps that have spread")
+        s.refs += place.hung(s.P, s.refs, s.deco.values())
         room = dict(shell=s.name, slot=f"show-root-canopy/{s.name}", title=s.title, about=s.line, scene=s.scene, turn=0, operator=s.whose, built={"by": "Saxhleel", "for": s.line, "holder": s.whose, "sleeps": sum(t["role"] == "bed" for t in s.things)}, gives=s.gives,
                     arrival=s.arrival, doors=s.doors, bounds=dict(lo=lo.round(3).tolist(), hi=hi.round(3).tolist()), headroom=min(z["headroom"] for z in s.zones), zones=s.zones, checks=s.checks, routes=s.routes, views=s.views, uses=s.uses, serves=s.serves, reserves=s.res,
                     fires=s.fires, lights=s.lights, plants=[], people=s.people, walls=[], held=s.held, ambient=dict(up=[.12, .10, .07], down=[.07, .06, .04], sides=[.10, .08, .055]),
@@ -104,7 +108,10 @@ class Room:
         check.write_solids(f/"solids.json", s.sol)
         np.save(f/"shell.npy", T.astype("f4"))
         for k, m in s.deco.items():          # hung dressing joins its shell once the check has the bare wall
-            s.P[k].add(m)
+            if k in s.P:
+                s.P[k].add(m)
+            else:
+                s.add(k, m), s.refs.pop()
         (f/"furnish.json").write_text(json.dumps(dict(room=s.name, kind=s.kind, whose=s.whose, about=s.line, things=s.things, left_free=s.free), indent=1)+"\n")
         return s
 
@@ -120,7 +127,7 @@ def on_wall(b, a, z, out=.09):
     return p, np.array([-math.cos(a), -math.sin(a), 0.])
 
 
-GUEST, FAMILY, MINDER = (.78, 1.0, .66), (1.08, .92, .74), (.92, .98, .80)          # the withies of three households: the same outside and in
+GUEST, FAMILY, MINDER = (.74, .88, .64), (.96, .84, .72), (.84, .86, .74)          # the withies of three households: the same outside and in
 
 
 def leaf_in(r, a, w=1.26):
@@ -140,7 +147,7 @@ def foot(q, i):
 def trunk_house():
     a = 3.8
     r = Room("TrunkHouse", "The hunters' house in the hollow cypress", "home", "the trapper", "An old trapper, his daughter-in-law and two young hunters live on three round floors, one over another, and trade in skins and bows.", "crown-village")
-    c = cell.Cell(a, 3, windows=village.WIN, stair=(7, 3), seed=2, tint=.80).build()
+    c = cell.Cell(a, 3, windows=village.WIN, stair=(7, 3), seed=2, tint=.64).build()
     M, X = c.M, c.deco
     r.deco['TrunkHouseIn'] = X
     up = np.array([0, 0, 1.])
@@ -151,7 +158,14 @@ def trunk_house():
     hang.hanks(X, (.55, 3.05, 2.55), (2.35, 2.35, 2.55), 6, .42, 5, ("brown", "straw", "green", "red"))
     rk.wand(X, [(.4, 3.10, 2.56), (2.5, 2.28, 2.56)], .016, row="cane", sides=5, col=.7)
     n1 = np.array([*c.dirs(1)[0][:2], 0])
-    X.add(village.skins(2.1, 5, 1.72, poles=False), tuple(n1*3.55), E8+S)
+    t1 = np.array([-n1[1], n1[0], 0])
+    F = r.deco["TrunkHouseFit"] = mesh.Mesh()
+    for u, w_, h_, sd in ((.62, .82, 1.22, 2), (-.40, .70, 1.05, 3)):
+        trade.stretched(F, n1*3.60+t1*u+(0, 0, .32), -n1, w_, h_, sd, lean=-.05)
+    trade.mat(F, (.55, -1.45, .002), .1, 1.05, 1.9, "straw", 3)
+    trade.mat(F, (-1.75, -1.35, .002), .75, .95, 1.6, "brown", 5, "red")
+    trade.mat(F, (0, .1, 3.202), .0, 1.1, 2.0, "straw", 8)
+    trade.mat(F, (0, .2, 6.402), .4, 1.6, 2.3, "straw", 9, "green")
     hang.rolled(X, (2.35, 1.75, .01), (2.42, 1.85, 1.25), .10, "straw")
     hang.rolled(X, (2.15, 1.95, .01), (2.22, 2.05, 1.05), .09, "brown")
     hang.litter(X, (-.6, .2, .004), 1.9, 60, 6)
@@ -186,7 +200,7 @@ def trunk_house():
     r.dress(d.group("bow bench", wall="w", zone=B, along=.5, side="right", who="the bow-maker"),
             d.group("hunter wall", wall="n", zone=B, along=.55, gear=.02, who="the bow-maker"),
             d.group("sleep", berth="berth-1", who="the bow-maker"), d.group("sleeper", spot=r.by("box-1", 5, a, .75, Z[1], .75, .5), who="the bow-maker"),
-            d.group("stores", beside="left", wall="s", zone=B, along=.5, who="the bow-maker", without=("jar-b",)),
+            d.group("stores", beside="left", wall="s", zone=B, along=.36, who="the bow-maker", without=("jar-b",)),
             [dict(id=f"over-{i}", piece=q, role="dressing", put={"over": z, "where": w, "foot": h}, why=y) for i, (q, z, w, h, y) in enumerate((("resin strings", B, [.50, .36], 1.97, "resin to wax a string with"), ("hanging basket", B, [.44, .18], 1.97, "feathers sorted by length"), ("resin strings", A, [.72, .80], 1.97, "drawn this morning"), ("broad-leaved herb bunch", A, [.55, .84], 2.0, "to keep flies off the skins"), ("hanging basket", C, [.30, .34], 1.97, "eggshells and tails, for a cloak he will not finish"), ("long-stemmed herb bunch", B, [.42, .22], 1.97, "against moth"), ("seed-head bunch", A, [.36, .80], 2.0, "for the brew")))],
             [dict(id="staves", role="goods", put={"on": "stave-ledge"}, goods="tools", items=d.items(["@bow:3"]), owner="the bow-maker", amount="some", why="resin, feathers and a chisel over the shavings")])
     # the top floor: where the trapper teaches, under the roots of the crown
@@ -196,7 +210,7 @@ def trunk_house():
         r.dress(d.group("sleep", berth=f"berth-{i+2}", who=("the trapper", "the young hunters")[i]))
     r.dress(d.group("sleeper", spot=r.by("box-2", 6, a, 1.0, Z[2], .75, .5), who="the trapper"), [dict(id="chest", piece="household chest", role="container", put={"against": "w", "in": C, "along": .5}, owner="the trapper", contents="household", lock=2, must=True, why="the skins he will not sell; the key is on his belt")],
             [dict(id="armour", piece="armour stand", role="dressing", put={"against": "w", "in": C, "along": .1}, user="the trapper", why="a snakeskin cuirass is laced on it, scale by scale"), dict(id="book-table", piece="saxhleel small table", role="table", put={"fills": r.by("lesson-spot", 2, a, -.9, Z[2], .56, .56)}, user="the trapper", why="where he shows how a scale is laid"), dict(id="lesson", role="goods", put={"on": "book-table"}, goods="papers", items=d.items(["book", "@small"]), owner="the trapper", amount="few", why="a book of tracks and a flute")],
-            [dict(id="jar-top", piece="murk jar", role="store", put={"fills": r.by("jar-top-spot", 6, a, -.2, Z[2], .4, .4)}, user="the young hunters", why="whose turn it is to fill it is argued each night")], d.group("clothes", wall="s", zone=C, along=.85, worn=.55, who="the young hunters", without=("worn",)), [dict(id="settle-basket", piece="wide basket", role="store", put={"fills": r.by("basket-spot", 5, a, -1.2, 0, .5, .5)}, user="the trapper", why="tails and claws, by the seat where they are cleaned"), dict(id="pelts-low", role="goods", put={"hung": "w", "in": A, "along": .60, "height": 1.7}, goods="for sale", items=d.items(["crocodile pelt", "jaguar pelt", "swamp rat hide"]), owner="the trapper", amount="full", wide=1.0, why="this moon's skins, the best in the middle"), dict(id="mat-low", piece="rush rug", role="dressing", put={"fills": r.spot("mat-low-spot", .55, -1.45, 0, 0., 2.1, 1.1)}, why="where wet feet are wiped"), dict(id="mat-mid", piece="rush rug", role="dressing", put={"middle": B}, why="to keep shavings out of the boards"), dict(id="mat-top", piece="rush rug", role="dressing", put={"middle": C}, why="where he makes them practise, barefoot"), dict(id="butt", piece="straw post", role="dressing", put={"against": "s", "in": B, "along": .92}, user="the bow-maker", why="a new bow is tried across the room")])
+            [dict(id="jar-top", piece="murk jar", role="store", put={"fills": r.by("jar-top-spot", 6, a, -.2, Z[2], .4, .4)}, user="the young hunters", why="whose turn it is to fill it is argued each night")], d.group("clothes", wall="s", zone=C, along=.85, worn=.55, who="the young hunters", without=("worn",)), [dict(id="settle-basket", piece="wide basket", role="store", put={"fills": r.by("basket-spot", 5, a, -1.2, 0, .5, .5)}, user="the trapper", why="tails and claws, by the seat where they are cleaned"), dict(id="pelts-low", role="goods", put={"hung": "w", "in": A, "along": .60, "height": 1.7}, goods="for sale", items=d.items(["crocodile pelt", "jaguar pelt", "swamp rat hide"]), owner="the trapper", amount="full", wide=1.0, why="this moon's skins, the best in the middle"), dict(id="butt", piece="straw post", role="dressing", put={"against": "s", "in": B, "along": .92}, user="the bow-maker", why="a new bow is tried across the room")])
     p, n = side(3, a)
     r.res.append(gf.shelf(M, "high-ledge", p, n, 1.6, 1.95, .30, 7))
     p, n = side(2, a)
@@ -244,7 +258,7 @@ def hung_guest():
     p, n = side(0, a)
     r.res.append(gf.shelf(M, "ledge", p, n, 1.1, 1.05, .30, 2))
     r.dress([dict(id="jar", piece="murk jar", role="store", put={"fills": r.by("jar-spot", 5, a, .35, 0, .4, .4, off=.14)}, user="the trapper", why="clean water, filled at dusk"), dict(id="basket", piece="lidded basket", role="store", put={"fills": r.by("basket-spot", 7, a, -.35, 0, .5, .5, off=.14)}, user="the trapper", why="a spare hide for a cold night"),
-            dict(id="gift", role="goods", put={"on": "ledge"}, goods="household", items=d.items(["@small:2", "@drink", "candle"]), owner="free", amount="some", why="a candle, a flute and a bottle for the guest"), dict(id="mat", piece="rush rug", role="dressing", put={"middle": A}, why="so that bare feet are quiet"), dict(id="stool", piece="stool", role="seat", put={"fills": r.by("stool-spot", 0, a, 0., 0, .5, .5, off=.55)}, user="the guest", why="to sit and look out")])
+            dict(id="gift", role="goods", put={"on": "ledge"}, goods="household", items=d.items(["@small:2", "@drink", "candle"]), owner="free", amount="some", why="a candle, a flute and a bottle for the guest"), dict(id="stool", piece="stool", role="seat", put={"fills": r.by("stool-spot", 0, a, 0., 0, .5, .5, off=.55)}, user="the guest", why="to sit and look out"), dict(id="supper", role="goods", put={"on": "ledge"}, goods="kitchen", items=held("swamp leaf soup", "beaker", "tomato"), owner="free", amount="full", why="a supper left for whoever has the room")])
     r.lamp("lamp-0", (0, 0, 2.92))
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
     hang.hammock(M, W(2.55, 2.05), W(3.95, 2.0), .8, .55, 3, "straw", "green")
@@ -255,6 +269,13 @@ def hung_guest():
     hang.hat(M, W(-.62, 1.78, .06), on_wall(b, -.62, 1.7)[1], .22, "straw")
     hang.pegs(M, W(.72, 1.85), W(.12, 1.85), 5, 6, .42)
     hang.charms(M, W(1.35, 2.3), W(.80, 2.3), 6, .5, 7)
+    F = r.deco["HungGuestFit"] = mesh.Mesh()
+    trade.mat(F, (0, -.12, .002), 0., 1.25, 2.0, "green", 4, "brown")
+    for i, (q, z) in enumerate(((2.62, 2.25), (2.80, 2.30), (1.02, 2.38), (.16, 2.45), (-.02, 2.4), (3.62, 2.3), (3.80, 2.25))):
+        hang.bunch(F, W(q, z, .13), kind=("HungBloom", "HungHackle", "HungFrond", "HungMoss")[i % 4])
+    for q, z, rad, dye in ((2.98, 1.62, .20, "straw"), (3.17, 1.86, .15, "brown")):
+        hang.tray(F, W(q, z, .05), on_wall(b, q, z)[1], rad, dye)
+    hang.litter(F, (-.6, .3, .004), 1.3, 26, 9)
     finish_basket(r, b, M, a)
     r.gives = [dict(kind="bed", what="a room to hire for a night", at=["berth-1"])]
     return r
@@ -266,7 +287,7 @@ def hung_family():
     r.res.append(gf.shelf(M, "ledge", p, n, 1.2, 1.05, .32, 5))
     r.dress([dict(id="chest", piece="small chest", role="container", put={"fills": r.by("chest-spot", 0, a, -.38, 0, .75, .52, off=.12)}, owner="the archer", contents="household", lock=1, must=True, why="under the ledge: the hatching gifts are in it"), dict(id="toys", role="goods", put={"on": "ledge"}, goods="household", items=d.items(["doll turtle", "@small:2"]), owner="the archer", amount="some", why="a turtle doll, a flute and a shell"),
             dict(id="jar", piece="small wide basket", role="store", put={"fills": r.by("moss-spot", 5, a, .3, 0, .4, .4, off=.14)}, user="the archer", why="moss for the cradle"),
-            dict(id="mat", piece="rush rug", role="dressing", put={"middle": A}, why="for a hatchling learning to walk"), dict(id="mirriam", piece="broad-leaved herb bunch", role="dressing", put={"over": A, "where": [.86, .40], "foot": 1.95}, why="to keep midges from the cradle")])
+            dict(id="mirriam", piece="broad-leaved herb bunch", role="dressing", put={"over": A, "where": [.86, .40], "foot": 1.95}, why="to keep midges from the cradle")])
     r.lamp("lamp-0", (0, 0, 2.92))
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
     hang.charms(M, W(2.35, 2.25), W(2.95, 2.15), 7, .48, 3)
@@ -278,7 +299,17 @@ def hung_family():
     hang.pegs(M, W(2.32, 1.72), W(1.78, 1.72), 5, 16, .36)
     hang.pegs(M, W(.72, 1.95), W(.10, 1.95), 5, 17, .42)
     hang.charms(M, W(3.15, 2.1), W(2.42, 2.0), 8, .55, 18)
-    hang.hat(M, W(3.35, 1.8, .06), on_wall(b, 3.35, 1.7)[1], .23, "brown")
+    hang.tray(M, W(3.35, 1.8, .06), on_wall(b, 3.35, 1.7)[1], .23, "brown")
+    F = r.deco["HungFamilyFit"] = mesh.Mesh()
+    trade.mat(F, (.05, -.15, .002), .06, 1.25, 1.9, "straw", 7, "red")
+    p, n = on_wall(b, 1.98, 1.22, .10)
+    trade.stretched(F, p, n, .46, .74, 4)
+    for i, (q, z) in enumerate(((2.62, 2.22), (.30, 2.42), (-.10, 2.45), (.88, 2.45), (3.55, 2.3))):
+        hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungBloom", "HungFrond", "HungRoots")[i % 4])
+    p, _ = side(7, a)
+    trade.creel(F, (p[0]*.80, p[1]*.80, 0), .19, .40, "moss", 4)
+    r.sol_more = [axis_box((p[0]*.80, p[1]*.80, .2), (.38, .38, .4))]
+    hang.litter(F, (.3, .3, .004), 1.4, 30, 10)
     finish_basket(r, b, M, a)
     r.gives = [dict(kind="container", what="a chest with an easy lock", at=["chest"])]
     return r
@@ -286,7 +317,7 @@ def hung_family():
 
 def finish_basket(r, b, M, a):
     r.door(r.name, (0, -a, 0), 0., (0, -a+.95, 0, 0.), False, "out on to the deck", 1.15, 1.95)
-    r.sol = b.sol+[axis_box((*q["position"][:2], q["position"][2]/2), (q["extent"][0], q["extent"][1], q["position"][2]), q["position"][3]) for q in r.res if q["role"] == "berth"]
+    r.sol = b.sol+[axis_box((*q["position"][:2], q["position"][2]/2), (q["extent"][0], q["extent"][1], q["position"][2]), q["position"][3]) for q in r.res if q["role"] == "berth"]+getattr(r, "sol_more", [])
     r.glow("hide", (0, .6, 1.5), 3.4, [1., .72, .40], .9, "the evening through scraped hide")
     r.checks = {"middle": [0, 0, 0]}
     r.views = {"from the mouth": [[.55, -a+.35, 1.6], [-.3, 1.4, .95], 15]}
@@ -520,13 +551,11 @@ def minder_lodge():
     r.dress([dict(id="cures", role="goods", put={"on": "ledge"}, goods="for sale", items=d.items(["@herb:3", "@egg:2"]), owner=who, amount="full", why="herbs and a bowl: she sells cures for fever and bite"),
              dict(id="chest", piece="small chest", role="container", put={"fills": r.by("chest-spot", 0, a, -.35, 0, .75, .52, off=.12)}, owner=who, contents="household", lock=0, must=True, why="what the two of them own"), dict(id="jar", piece="tall jar", role="store", put={"fills": r.by("jar-spot", 7, a, .45, 0, .55, .55, off=.16)}, user=who, why="water from the pool of sap, for the moss"),
              dict(id="moss", piece="lidded basket", role="store", put={"fills": r.by("moss-spot", 5, a, .0, 0, .5, .55, off=.16)}, user=who, why="dry moss"), dict(id="stool", piece="stool", role="seat", put={"fills": r.by("stool-spot", 0, a, .55, 0, .45, .5, off=.35)}, user=who, why="the one good stool"),
-             dict(id="mat", piece="rush rug", role="dressing", put={"middle": A}, why="nobody walks here in boots"), dict(id="over-0", piece="long-stemmed herb bunch", role="dressing", put={"over": A, "where": [.74, .72], "foot": 1.98}, why="tied to dry"), dict(id="over-1", piece="resin strings", role="dressing", put={"over": A, "where": [.70, .30], "foot": 1.98}, why="for sealing a cracked shell")])
+             dict(id="over-0", piece="long-stemmed herb bunch", role="dressing", put={"over": A, "where": [.74, .72], "foot": 1.98}, why="tied to dry"), dict(id="over-1", piece="resin strings", role="dressing", put={"over": A, "where": [.70, .30], "foot": 1.98}, why="for sealing a cracked shell")])
     r.lamp("lamp-0", (0, 0, 3.0))
     W = lambda q, z, o=.09: on_wall(b, q, z, o)[0]
     hang.mobile(M, W(2.52, 2.55, .30), 6, .8, .14, 4)
     hang.mobile(M, W(1.18, 2.6, .35), 4, .6, .10, 5)
-    for i, (q, z, dye) in enumerate(((.86, 2.35, "green"), (.72, 2.4, "brown"), (.56, 2.35, "green"), (.40, 2.4, "red"), (.24, 2.35, "green"), (.08, 2.4, "straw"))):
-        hang.hank(M, W(q, z, .13), .40, .046, hang.DYE[dye], rk.rng(i+19))
     hang.pegs(M, W(.92, 1.85), W(.42, 1.85), 4, 26, .42)
     hang.charms(M, W(2.95, 2.2), W(2.25, 2.25), 8, .6, 27)
     for i, (q, w) in enumerate(((3.05, .25), (2.0, -.30), (1.45, .22), (-.42, .25), (3.75, -.2))):          # the roots that clasp the room from outside have come through its weave
@@ -537,6 +566,18 @@ def minder_lodge():
         for j in (4, 7):
             k = -1 if (i+j) % 2 else 1
             rk.tube(M, [P[j], W(q+w*(1-z[j]/2.75)+k*.16, z[j]-.35, .05), W(q+w*(1-z[j]/2.75)+k*.24, z[j]-.8, .03)], [.04, .03, .010], 5, rk.STRAND, rk.LIVE*.8)
+    F = r.deco["MinderLodgeFit"] = mesh.Mesh()
+    trade.mat(F, (-.05, -.25, .002), .0, 1.3, 2.1, "brown", 5, "red")
+    p, _ = side(1, a)
+    trade.creel(F, (p[0]*.84, p[1]*.84, 0), .24, .36, "moss", 5)
+    q_ = side(7, a)[0]
+    trade.creel(F, (q_[0]*.62, q_[1]*.92, 0), .17, .30, "fern", 6)
+    r.sol_more = [axis_box((p[0]*.84, p[1]*.84, .18), (.48, .48, .36)), axis_box((q_[0]*.62, q_[1]*.92, .15), (.34, .34, .3))]
+    r.stand("egg-sick", "King of the Murkmire.esp:1655EE", "egg", (p[0]*.84, p[1]*.84, .36), .4, "a cold egg, kept by her bed till it is warm")
+    for i, (q, z) in enumerate(((.95, 2.52), (.80, 2.40), (.64, 2.5), (.48, 2.42), (.30, 2.5), (.12, 2.42), (3.4, 2.4), (3.6, 2.35))):
+        hang.bunch(F, W(q, z, .13), kind=("HungHackle", "HungFrond", "HungBloom", "HungSwampLeaf", "HungMoss")[i % 5])
+    hang.tray(F, W(3.05, 1.75, .06), on_wall(b, 3.05, 1.75)[1], .20, "straw")
+    hang.litter(F, (0, .4, .004), 1.6, 34, 12)
     finish_basket(r, b, M, a)
     r.doors[-1]["what"] = "out to the bank"
     r.gives = [dict(kind="trade", what="cures for fever and snakebite", at=["ledge"])]
@@ -552,7 +593,7 @@ def sedge_lodge():
     A = r.zone(0, -4.1, -2.8, 4.1, 2.8, 2.7, 46)
     r.sol = list(l.sol)
     who = "the weaver"
-    r.dress(d.group("weaver", wall="n", zone=A, along=.38, side="right", dyes=.68, who=who), d.group("mats", zone=A),
+    r.dress(d.group("weaver", wall="n", zone=A, along=.38, side="right", dyes=.80, who=who, without=("loom", "half")),
             [dict(id=f"bed-{i+1}", piece="sleeping pallet", role="bed", put={"against": "e", "in": A, "along": q}, user=("the captain of the Wardens", "the archer")[i], must=True, why=("nearest the door: she sleeps light", "his bow hangs over it")[i]) for i, q in enumerate((.0, 1.0))],
             [dict(id="bed-3", piece="sleeping pallet", role="bed", put={"against": "w", "in": A, "along": .97}, user=who, must=True, why="the weaver's, out of the draught")],
             d.group("chest", wall="e", zone=A, along=.5, who=who), d.group("wall weave", wall="w", zone=A, along=.66), d.group("nets", wall="w", zone=A, along=.25),
@@ -578,12 +619,23 @@ def sedge_lodge():
     r.deco['SedgeLodgeIn'] = mesh.Mesh()
     hang.pegs(r.deco['SedgeLodgeIn'], (1.0, 2.60, 1.95), (-.35, 2.60, 1.95), 7, 26, .36)
     sp = lambda i, x, y, look, w, d: r.spot(i, x, y, 0, look, w, d)
-    r.dress([piece_("nest-a", "deep basket", sp("nest-a-spot", 2.30, 2.42, -S, .52, .52), "the biggest of a nest of five", who), piece_("nest-b", "wide basket", sp("nest-b-spot", 2.86, 2.44, -S, .46, .46), "the next in it", who), 
-             piece_("urn", "woven urn", sp("urn-spot", -2.35, 2.2, -S, .95, .8), "sedge seed, for the banks that are bare", who),
-             dict(id="mat-loom", piece="rush rug", role="dressing", put={"fills": r.spot("mat-loom-spot", -2.35, .15, 0, 0., 2.1, 1.1)}, why="where the finished end of the weaving is laid"),
-             *[dict(id=f"mat-{i}", piece="rush rug", role="dressing", put={"fills": r.spot(f"mat-spot-{i}", x_, y_, 0, l_, 2.1, 1.1)}, why=w_) for i, (x_, y_, l_, w_) in enumerate(((2.75, -.55, 0., "by the captain's bed"), (-2.45, -1.55, S, "for a buyer to sit on")))]])
-    for i, (x, y) in enumerate(((-3.15, 2.5), (-1.72, 2.55))):          # bundles waiting for the loom
+    r.dress([piece_("urn", "woven urn", sp("urn-spot", -2.35, 2.2, -S, .95, .8), "sedge seed, for the banks that are bare", who),
+             ])
+    for i, (x, y) in enumerate(((-3.42, 2.5), (-1.98, 2.55))):          # bundles waiting for the loom
         hang.sheaf(M, (x, y, .0), 1.0+.1*i, .15, ("green", "straw", "brown")[i], 30+i)
+    F = r.deco["SedgeLodgeFit"] = mesh.Mesh()
+    r.res.append(trade.loom(F, "loom", (-.95, 2.12, 0), -S, 1.5, 1.78, .60, seed=3))
+    r.sol.append(axis_box((-.95, 2.12, .9), (1.7, .62, 1.8)))
+    for i, (x, y, yaw, w_, l_, dye, hem) in enumerate(((-.2, -.95, .05, 1.25, 2.3, "straw", "brown"), (2.75, -.75, -.03, 1.1, 2.0, "straw", "green"), (-2.55, .15, .04, 1.1, 2.0, "brown", "red"), (-2.45, -1.75, .0, 1.0, 1.9, "straw", "brown"), (-.95, 1.12, .02, .9, 1.7, "straw", "dark"))):
+        trade.mat(F, (x, y, .002), yaw, w_, l_, dye, 20+i, hem)
+    fire = trade.firebowl(F, (1.35, .32, 0), .33, 4)
+    r.sol.append(axis_box((1.35, .32, .13), (.8, .8, .26)))
+    r.fires.append(dict(id="bowl", kind="brazier", at=[round(float(v), 3) for v in fire], width=.42, light=True, shadow=False, fixture=PRE+"SedgeLodgeFit"))
+    for i, (x, y, rr, h, fill) in enumerate(((.40, 2.38, .22, .52, "withies"), (.95, 2.44, .24, .40, "none"), (-2.95, 2.45, .20, .60, "mats"))):
+        trade.creel(F, (x, y, 0), rr, h, fill, 40+i)
+        r.sol.append(axis_box((x, y, h/2), (2*rr, 2*rr, h)))
+    hang.litter(F, (1.0, 1.2, .004), 1.5, 110, 28)
+    hang.shavings(F, (.35, 1.75, .004), .4, 30, 29, .01, (1.4, 1.3, .9))
     lodge_end(r, l, M, 2.8)
     r.gives = [dict(kind="trade", what="pelts bought, woven baskets sold", at=["table", "baskets"]), dict(kind="teacher", what="Archery from the archer", at=["bed-2"])]
     r.views = {"from the door": [[-.4, -2.3, 1.62], [.9, 2.2, 1.1], 15], "at the loom": [[3.0, -1.5, 1.6], [-2.6, 1.6, 1.0], 17]}
@@ -778,7 +830,12 @@ def trunk_hall():
         q = rk.spline([(xx, W-.02, -.1), (xx, W-.06, 1.4), (xx+.1, W*.80, 2.7), (xx, 0, Hh-.10), (xx-.1, -W*.80, 2.7), (xx, -W+.06, 1.4), (xx, -W+.02, -.1)], 23)
         if abs(xx) < .8:
             q = q[:15]
-        rk.tube(M, q, [.15, .11, .10, .11, .15], 7, rk.HEART, .9, tip=False)
+        n_ = 27
+        q = rk.spread(q, n_)          # left as the tree made it: the inner bark still on it, checked across, swelling at its knots
+        w_ = np.linspace(0, 1, n_)
+        rk.tube(M, q, np.interp(w_, [0, .25, .5, .75, 1], [.16, .125, .11, .125, .16] if abs(xx) >= .8 else [.16, .125, .115, .11, .10])*(1+.07*np.sin(w_*31+i)+.05*np.sin(w_*73+2*i)), 9, rk.STRAND, np.array([.70, .54, .39])*(.92+.1*np.sin(w_*17+i))[:, None], tip=False)
+        for k_ in (6, 20) if abs(xx) >= .8 else (6,):          # cord round it, where things are hung
+            hang.bound(M, q[k_], q[k_+1]-q[k_], .132, 4)
     w, h = 1.32, 2.2
     A_ = rk.arch(w, h, 17)
     Fr = np.column_stack([A_[:, 0], np.full(17, -W+.09), A_[:, 1]])
@@ -797,39 +854,50 @@ def trunk_hall():
         y_, z_ = np.cos(q_)**.42*W, np.sin(q_)**.80*Hh-.05
         i_ = int(np.argmin(abs(z_-2.12)))
         n_ = rk.unit(np.array([0, -k*(z_[i_+1]-z_[i_-1]), (y_[i_+1]-y_[i_-1])]))
-        trunk.porthole(M, np.array([x_, k*y_[i_], z_[i_]])+n_*.02, n_, .30, seed=int(abs(x_)*10), tint=np.array([.82, .74, .62]), mat=rk.HEART)
+        trunk.porthole(M, np.array([x_, k*y_[i_], z_[i_]])+n_*.02, n_, .30, seed=int(abs(x_)*10), tint=np.array([.74, .66, .54]), mat=rk.HEART, lip=.35)
         r.glow(f"day-{x_}-{k}", (x_, k*(W-.7), 2.0), 2.6, [.96, .97, .88], .55, "the morning through a knot-hole", "daylight")
-    hang.shavings(X, (1.3, 1.25, .004), .85, 90, 3, .14)
-    hang.shavings(X, (4.6, 1.2, .004), .7, 70, 4, .10)
-    hang.shavings(X, (3.0, .3, .004), 1.7, 110, 5, .01)
-    hang.shavings(X, (2.2, 1.1, .004), .8, 80, 15, .12)
-    hang.pegs(X, (2.75, 2.16, 1.98), (.55, 2.16, 1.98), 10, 41, .42)
-    hang.pegs(X, (4.75, 2.16, 1.98), (3.45, 2.16, 1.98), 7, 42, .42)
-    hang.pegs(X, (.95, -2.16, 1.98), (2.7, -2.16, 1.98), 8, 43, .42)
-    hang.billets(M, (6.5, -1.95, 0), (1, 0, 0), (4, 3, 2), .8, .07, 44)
-    for i in range(9):          # staves leaning to season
-        x_ = 6.9-.13*i
-        rk.tube(X, [(x_, W-.55-.03*(i % 3), .0), (x_-.05, W-.30, 1.0), (x_-.02+.05*math.sin(i), W-.13, 1.95+.06*(i % 4))], [.020, .024, .016], 5, rk.HEART, np.array([1.2, 1.05, .8])*(.7+.08*(i % 5)), tip=True)
-    for x0, x1, z_, n_, sd in ((.8, 2.6, 2.62, 7, 31), (3.4, 4.9, 2.66, 6, 32)):          # over the benches: cane, dyed cord and feathers on a pole
-        hang.hanks(X, (x0, 1.30, z_), (x1, 1.30, z_), n_, .40, sd, ("brown", "straw", "red", "green", "straw"))
-        rk.wand(X, [(x0-.15, 1.30, z_+.01), (x1+.15, 1.30, z_+.01)], .017, row="cane", sides=5, col=.7)
-        for x_ in (x0, x1):
-            rk.wand(X, [(x_, 1.30, z_), (x_, 1.28, 3.25)], .008, row="rope", sides=3)
+    # the two benches, the case of tools, the staves on their frame
+    who = "the bow-shaper"
+    F = r.deco["TrunkHallFit"] = mesh.Mesh()
+    r.res += [trade.bench(F, "bench-1", (2.0, W-.10, 0), (0, -1.), 1.9, .66, .80, 3, 1), trade.bench(F, "bench-2", (4.65, W-.10, 0), (0, -1.), 1.9, .66, .82, 8, -1), *trade.cased(F, "case", (4.75, -W+.05, 0), (0, 1.), 1.75, 1.32, .44, seed=5)]
+    trade.staves(F, (2.45, -W+.52, 0), 0., 1.35, 1.72, 7, 4)
+    for q in ((2.0, W-.43, .41), (4.65, W-.43, .41)):
+        r.sol.append(axis_box(q, (1.9, .66, .82)))
+    r.sol += [axis_box((4.75, -W+.27, .66), (1.75, .44, 1.32)), axis_box((2.45, -W+.50, .86), (1.45, .50, 1.72))]
+    trade.creel(F, (3.33, W-.42, 0), .20, .60, "staves", 3)
+    trade.creel(F, (6.05, W-.45, 0), .22, .66, "withies", 5)
+    trade.creel(F, (3.55, -W+.36, 0), .21, .56, "staves", 7)
+    trade.creel(F, (5.40, W-.62, 0), .17, .40, "none", 9, (.8, .72, .55))
+    r.sol += [axis_box((3.33, W-.42, .3), (.40, .40, .6)), axis_box((6.05, W-.45, .33), (.44, .44, .66)), axis_box((3.55, -W+.36, .28), (.42, .42, .56)), axis_box((5.40, W-.62, .2), (.34, .34, .4))]
+    trade.mat(F, (4.7, -1.05, .002), 0., .95, 1.7, "straw", 3)
+    trade.mat(F, (-.1, .75, .002), .04, .86, 1.5, "straw", 6)
+    trade.mat(F, (-3.2, .70, .002), -.03, .9, 1.7, "brown", 8, "red")
+    hang.shavings(F, (1.55, .98, .004), .46, 230, 3, .11)
+    hang.shavings(F, (4.05, .98, .004), .52, 330, 4, .13)
+    hang.shavings(F, (3.0, .45, .004), 1.6, 110, 5, .01)
+    hang.shavings(F, (2.4, -.95, .004), .7, 60, 15, .01)
+    face = lambda z: float(W*(1-(np.clip((z+.05)/Hh, 0, 1)**1.25)**2)**.21)          # how far out the wall is at that height
+    trade.tools(F, (2.95, face(1.58)-.02, 1.58), (1.05, face(1.58)-.02, 1.58), 5)
+    trade.tools(F, (5.55, face(1.60)-.02, 1.60), (3.75, face(1.60)-.02, 1.60), 12)
+    trade.tools(F, (3.95, -face(1.72)+.02, 1.72), (5.55, -face(1.72)+.02, 1.72), 21, ("knife", "chisel", "drawknife", "gouge", "adze", "awl"))
+    hang.pegs(F, (7.1, face(2.0)-.03, 2.0), (5.75, face(2.0)-.03, 2.0), 7, 41, .42)
+    hang.pegs(F, (1.0, face(2.0)-.03, 2.0), (-.2, face(2.0)-.03, 2.0), 5, 42, .42)
+    hang.pegs(F, (.95, -face(2.0)+.03, 2.0), (1.7, -face(2.0)+.03, 2.0), 4, 43, .42)
+    hang.billets(F, (6.5, -1.95, 0), (1, 0, 0), (4, 3, 2), .8, .07, 44)
+    for i in range(12):          # staves leaning to season
+        x_ = 7.05-.085*i
+        rk.tube(F, [(x_, W-.50-.03*(i % 3), .0), (x_-.05, W-.27, 1.0), (x_-.02+.05*math.sin(i), face(1.95)-.05, 1.90+.09*(i % 4))], [.020, .024, .016], 6, rk.HEART, trade.PALE*(.50+.09*(i % 5)), tip=True)
     hang.netbag(X, (6.0, .9, 3.2), .15, 3, 33, .6)
     hang.netbag(X, (.3, -1.1, 3.2), .13, 3, 34, .55)
-    for i, (x_, z_) in enumerate(((5.05, 1.72), (5.42, 1.98), (5.75, 1.66))):
-        y_ = float(np.interp(z_, z[0, 9::-1] if z[0, 0] > z[0, 9] else z[0, :10], abs(y[0, :10]) if z[0, 0] <= z[0, 9] else abs(y[0, 9::-1])))
-        hang.hat(X, (x_, y_-.05, z_), (0, -1., -.2), (.24, .19, .22)[i], ("straw", "brown", "green")[i])
+    hang.netbag(X, (-2.1, -1.2, 3.2), .15, 3, 8, .75)
     hang.charms(X, (-6.9, W-.12, 2.35), (-5.2, W-.12, 2.35), 9, .45, 6)
     hang.charms(X, (.6, -W+.12, 2.4), (1.9, -W+.12, 2.4), 7, .4, 7)
-    hang.netbag(X, (-2.1, -1.2, 3.2), .15, 3, 8, .75)
     hang.hanks(X, (-4.6, -1.35, 2.85), (-3.0, -1.35, 2.85), 6, .42, 9, ("green", "brown", "red", "straw"))
     rk.wand(X, [(-4.8, -1.35, 2.86), (-2.8, -1.35, 2.86)], .016, row="cane", sides=5, col=.7)
     hang.mobile(X, (-6.3, -.9, 3.2), 5, .7, .13, 10)
     hang.litter(X, (-3.2, 0, .004), 2.2, 60, 11)
     d = dress.Dress("root-folk", 61)
     A, B = r.zone(0, -L/2+.15, -W, 0, W, 2.8, L*W), r.zone(0, 0, -W, L/2-.15, W, 2.8, L*W)
-    who = "the bow-shaper"
     r.res += [gf.bunk(M, "berth-1", np.array([-6.0, W-.02, 0]), np.array([0, -1.]), seed=2), gf.bunk(M, "berth-2", np.array([-3.6, W-.02, 0]), np.array([0, -1.]), seed=3), gf.shelf(M, "ledge", np.array([6.45, -W+.02, 0]), np.array([0, 1.]), 1.4, 1.2, .36, 4), gf.stump(M, "stump", (-3.2, -.55, 0), .58, .78, 5)]
     r.res.append(foot(r.res[-1], "stump-foot"))
     r.sol += [axis_box((*q["position"][:2], .21), (q["extent"][0], q["extent"][1], .42), q["position"][3]) for q in r.res if q["role"] == "berth"]+[axis_box((-3.2, -.55, .39), (.92, .92, .78))]
@@ -837,19 +905,18 @@ def trunk_hall():
             [dict(id="chest", piece="household chest", role="container", put={"against": "w", "in": A, "along": .3}, owner=who, contents="household", lock=1, must=True, why="the family's, at the foot of her bed")],
             d.group("cook", wall="s", zone=A, along=.80, over=[.20, .30], fuel=.55, who=who),
             d.group("clothes", wall="s", zone=A, along=.28, worn=.36, who=who), d.group("stores", beside="left", wall="n", zone=A, along=.98, who=who),
-            d.group("bow bench", wall="n", zone=B, along=.22, side="right", who=who), d.group("bow bench", wall="n", zone=B, along=.62, side="right", who="her son", tag="-son"),
-            [dict(id="half-carved", piece="half-carved block", role="dressing", put={"against": "n", "in": B, "along": .86}, user="her son", why="it will be a door-post when he has learnt to do faces"), dict(id="staves", piece="weapon rack", role="store", put={"against": "e", "in": B, "along": .3}, user=who, why="staves by length, the oldest wood to the left")],
-            d.group("trade shelf", wall="s", zone=B, along=.42, who=who), d.group("hunter wall", wall="s", zone=B, along=.78, gear=.66, who=who),
-            [dict(id="ledge-goods", role="goods", put={"on": "ledge"}, goods="tools", items=d.items(["@bow:9"]), owner=who, amount="full", why="chisel, blade, charcoal and resin"), dict(id="tools", piece="joiner's tool board", role="dressing", put={"hung": "n", "in": B, "along": .42, "height": 1.55}, why="each has its own shape burnt into the board"), dict(id="shavings", role="goods", put={"against": "e", "in": B, "along": .85}, goods="fuel", items=held("firewood"), owner=who, amount="some", wide=1.0, why="what will not make a stave")])
+            d.group("carver bench", bench="bench-1", who=who), d.group("carver bench", bench="bench-2", who="her son", tag="-son"), d.group("carver case", case="case", who=who),
+            [dict(id="half-carved", piece="half-carved block", role="dressing", put={"against": "e", "in": B, "along": .45}, user="her son", why="it will be a door-post when he has learnt to do faces"),
+             dict(id="ledge-goods", role="goods", put={"on": "ledge"}, goods="tools", items=d.items(["@fletch:5", "@carve:3"]), owner=who, amount="full", why="chisel, blade, charcoal and resin"), dict(id="shavings", role="goods", put={"against": "e", "in": B, "along": .85}, goods="fuel", items=held("firewood"), owner=who, amount="some", wide=1.0, why="what will not make a stave")])
     r.serves = ["bows"]
     for i, xx in enumerate((-5.0, -1.2, 2.2, 5.6)):
         r.lamp(f"lamp-{i}", (xx, 0, Hh-.16))
     r.door("TrunkHall", (0, -W, 0), 0., (0, -W+1.0, 0, 0.), True, "out to the shaping yard")
-    r.gives = [dict(kind="trade", what="bows and staves", at=["shelf"]), dict(kind="station", what="two benches to work at", at=["bench"])]
+    r.gives = [dict(kind="trade", what="bows and staves", at=["case-3"]), dict(kind="station", what="two benches to work at", at=["bench-1", "bench-2"])]
     r.checks = {"benches": [2.6, .5, 0], "beds": [-4.8, .5, 0]}
     r.uses = [dict(use="bow", at=[3.6, 1.2, 0], size=[6., 2.]), dict(use="sleep", at=[-4.8, 1.2, 0], size=[4.6, 2.])]
     r.views = {"from the door": [[-.5, -1.9, 1.62], [3.4, 1.6, 1.2], 15], "along the trunk": [[6.9, -.3, 1.7], [-5, .2, 1.3], 17], "by the beds": [[-1.0, .2, 1.62], [-6.6, -.1, 1.0], 17]}
-    r.free = [dict(id="way", at=A, why="the way runs the whole length"), dict(id="work", at=B, why="a stave is two metres long and must be turned"), dict(id="staves-free", at="staves", why="the staves are the store's own; nobody lays small things on it")]
+    r.free = [dict(id="way", at=A, why="the way runs the whole length"), dict(id="work", at=B, why="a stave is two metres long and must be turned")]
     r.add("TrunkHallIn", M, what="the inside of the fallen trunk")
     leaf_in(r, W-.12)
     return r

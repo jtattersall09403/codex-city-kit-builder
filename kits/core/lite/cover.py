@@ -306,7 +306,7 @@ def patterned(m, a, b, z0, z1, stock, dyes, step=.075, n=6, seed=1):
     nu, nv = max(4, round(L/step)), max(4, round((z1-z0)/step)); u, v = np.arange(nu+1)*L/nu, np.linspace(z0, z1, nv+1); i, j = np.meshgrid(np.arange(nu), np.arange(nv))
     C = np.array(dyes, float)[(j+np.abs(i % (2*n)-n)) % (2*len(dyes))//2]*g.uniform(.82, 1.1, i.shape)[..., None]
     X = lambda p, q: np.append(a, 0)+f*u[p][..., None]+np.array([0, 0, 1.])*v[q][..., None]+o*(.02*np.sin(u[p]*4)*np.sin((v[q]-z0)*3))[..., None]
-    P = np.stack([X(i, j), X(i+1, j), X(i+1, j+1), X(i, j+1)], -2).reshape(-1, 4, 3); v0, v1 = stock.rows['mat']; w = min(step/stock.metres, (v1-v0)/6); k = (j % 4)*w
+    P = np.stack([X(i, j), X(i+1, j), X(i+1, j+1), X(i, j+1)], -2).reshape(-1, 4, 3); v1, v0 = (1-q for q in stock.rows['mat']); w = min(step/stock.metres, (v1-v0)/6); k = (j % 4)*w
     U = np.stack([np.stack([u[i], u[i+1], u[i+1], u[i]], -1)/stock.metres, v0+.006+np.stack([k, k, k+w, k+w], -1)], -1).reshape(-1, 4, 2); C = np.repeat(C.reshape(-1, 1, 3), 4, 1)
     for s in (1, -1):
         t = [0, 1, 2, 0, 2, 3] if s > 0 else [0, 2, 1, 0, 3, 2]

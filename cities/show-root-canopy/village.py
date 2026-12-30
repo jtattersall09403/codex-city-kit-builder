@@ -10,7 +10,7 @@ import hang
 import hung
 import roots
 import trunk
-from lite import craft, mesh, wares, works
+from lite import craft, mesh, wares, works, strand
 
 S = math.pi/2
 DECK = 4.4
@@ -194,7 +194,7 @@ def skins(L=3.2, seed=3, high=1.95, poles=True):
         decks.pole(M, (k*L/2, 0, -.5), (k*L/2, 0, high+.15), .055, .7, 6)
     rk.wand(M, rk.spline([(-L/2, 0, high), (0, 0, high-.07), (L/2, 0, high)], 7), .014, row="rope", sides=4)
     n = max(1, round(L/1.05))
-    v0, v1 = rk.DYES.rows["hide"]
+    v0, v1 = strand.rise(rk.DYES, "hide")
     for i in range(n):
         x = -L/2+L*(i+.5)/n
         w, h, k = .98, g.uniform(1.25, 1.5), (i+seed) % 4

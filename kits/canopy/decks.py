@@ -73,8 +73,8 @@ def under(M, poly, z):
     """The shaded underside of the boards."""
     q = np.asarray(poly.exterior.coords)[:-1]
     q = q if poly.exterior.is_ccw else q[::-1]
-    M.poly("RooWood", np.column_stack([q[::-1], np.full(len(q), z-TH-.004)]), np.column_stack([q[::-1, 1]/2, .06+(q[::-1, 0]*.0)+(q[::-1, 0]/.24 % 1)*.0+.45*((q[::-1, 0]-q[:, 0].min())/max(1e-6, np.ptp(q[:, 0])))]), .30)
-    M.poly("RooWood", np.column_stack([q, np.full(len(q), z-.030)]), np.column_stack([q[:, 1]/2, .06+.44*((q[:, 0]-q[:, 0].min())/max(1e-6, np.ptp(q[:, 0])))]), .42)          # what is seen between two boards
+    M.poly("RooWood", np.column_stack([q[::-1], np.full(len(q), z-TH-.004)]), np.column_stack([q[::-1, 1]/2, .52+(q[::-1, 0]*.0)+(q[::-1, 0]/.24 % 1)*.0+.45*((q[::-1, 0]-q[:, 0].min())/max(1e-6, np.ptp(q[:, 0])))]), .30)
+    M.poly("RooWood", np.column_stack([q, np.full(len(q), z-.030)]), np.column_stack([q[:, 1]/2, .52+.44*((q[:, 0]-q[:, 0].min())/max(1e-6, np.ptp(q[:, 0])))]), .42)          # what is seen between two boards
 
 
 def ring(t, z, wide=2., a0=0, a1=8, gaps=(), brace=True, seed=1, rails=True):

@@ -17,14 +17,15 @@
    "kind": "trade",
    "what": "bows and staves",
    "at": [
-    "shelf"
+    "case-3"
    ]
   },
   {
    "kind": "station",
    "what": "two benches to work at",
    "at": [
-    "bench"
+    "bench-1",
+    "bench-2"
    ]
   }
  ],
@@ -65,12 +66,12 @@
  "bounds": {
   "lo": [
    -7.558,
-   -2.484,
+   -2.512,
    -0.186
   ],
   "hi": [
    7.569,
-   2.484,
+   2.51,
    3.77
   ]
  },
@@ -191,6 +192,106 @@
   "bows"
  ],
  "reserves": [
+  {
+   "id": "bench-1",
+   "role": "top",
+   "position": [
+    2.0,
+    1.92,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    1.78,
+    0.56,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "bench-2",
+   "role": "top",
+   "position": [
+    4.65,
+    1.92,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    1.78,
+    0.56,
+    0.82
+   ],
+   "built": true
+  },
+  {
+   "id": "case-0",
+   "role": "top",
+   "position": [
+    4.75,
+    -2.07,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.61,
+    0.37,
+    0.1
+   ],
+   "built": true,
+   "head": 0.33
+  },
+  {
+   "id": "case-1",
+   "role": "top",
+   "position": [
+    4.75,
+    -2.07,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.61,
+    0.37,
+    0.48
+   ],
+   "built": true,
+   "head": 0.33
+  },
+  {
+   "id": "case-2",
+   "role": "top",
+   "position": [
+    4.75,
+    -2.07,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.61,
+    0.37,
+    0.86
+   ],
+   "built": true,
+   "head": 0.41
+  },
+  {
+   "id": "case-3",
+   "role": "top",
+   "position": [
+    4.75,
+    -2.07,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.61,
+    0.37,
+    1.32
+   ],
+   "built": true,
+   "head": 0.75
+  },
   {
    "id": "berth-1",
    "role": "berth",
@@ -609,6 +710,182 @@
    "turn": 3.14159,
    "scale": 1,
    "what": "the door"
+  },
+  {
+   "id": "show-root-canopy/9903344827904052",
+   "key": "ARGRcnTrunkHallFit",
+   "mesh": "ARGRcnTrunkHallFit",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/284cc2bb945baf41",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.0,
+    0.9,
+    2.78
+   ],
+   "yaw": 42.9,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    6.0,
+    0.9,
+    2.78
+   ],
+   "turn": 42.9,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/c31912d45459ff84",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3,
+    -1.1,
+    2.83
+   ],
+   "yaw": 44.2,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    0.3,
+    -1.1,
+    2.83
+   ],
+   "turn": 44.2,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/1234dc3b3330cf94",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.1,
+    -1.2,
+    2.63
+   ],
+   "yaw": 10.4,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    -2.1,
+    -1.2,
+    2.63
+   ],
+   "turn": 10.4,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/df6054d898c0cbb6",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.2,
+    -1.35,
+    2.83
+   ],
+   "yaw": 3.5728,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    -4.2,
+    -1.35,
+    2.83
+   ],
+   "turn": 3.5728,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/7a26ac5634e8ce0d",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.6667,
+    -1.35,
+    2.83
+   ],
+   "yaw": 3.38369,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    -3.6667,
+    -1.35,
+    2.83
+   ],
+   "turn": 3.38369,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/a619199b0acee593",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.0393,
+    2.1104,
+    2.0
+   ],
+   "yaw": 4.04192,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    6.0393,
+    2.1104,
+    2.0
+   ],
+   "turn": 4.04192,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/18322689eeeaa772",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.16,
+    2.1104,
+    2.0
+   ],
+   "yaw": 0.28204,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    0.16,
+    2.1104,
+    2.0
+   ],
+   "turn": 0.28204,
+   "scale": 1,
+   "what": "herbs hung to dry"
   }
  ]
 }

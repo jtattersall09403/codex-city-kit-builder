@@ -158,38 +158,6 @@
  "serves": [],
  "reserves": [
   {
-   "id": "nest-a-spot",
-   "role": "store",
-   "position": [
-    2.3,
-    2.42,
-    0.0,
-    -3.1416
-   ],
-   "extent": [
-    0.52,
-    0.52,
-    1.2
-   ],
-   "built": false
-  },
-  {
-   "id": "nest-b-spot",
-   "role": "store",
-   "position": [
-    2.86,
-    2.44,
-    0.0,
-    -3.1416
-   ],
-   "extent": [
-    0.46,
-    0.46,
-    1.2
-   ],
-   "built": false
-  },
-  {
    "id": "urn-spot",
    "role": "store",
    "position": [
@@ -206,55 +174,36 @@
    "built": false
   },
   {
-   "id": "mat-loom-spot",
-   "role": "store",
+   "id": "loom",
+   "role": "station",
    "position": [
-    -2.35,
-    0.15,
+    -0.95,
+    2.14,
     0.0,
-    -1.5708
+    -3.1416
    ],
    "extent": [
-    2.1,
-    1.1,
-    1.2
+    1.7,
+    0.62,
+    1.78
    ],
-   "built": false
-  },
-  {
-   "id": "mat-spot-0",
-   "role": "store",
-   "position": [
-    2.75,
-    -0.55,
-    0.0,
-    -1.5708
-   ],
-   "extent": [
-    2.1,
-    1.1,
-    1.2
-   ],
-   "built": false
-  },
-  {
-   "id": "mat-spot-1",
-   "role": "store",
-   "position": [
-    -2.45,
-    -1.55,
-    0.0,
-    0.0
-   ],
-   "extent": [
-    2.1,
-    1.1,
-    1.2
-   ],
-   "built": false
+   "built": true
   }
  ],
  "fires": [
+  {
+   "id": "bowl",
+   "kind": "brazier",
+   "at": [
+    1.35,
+    0.32,
+    0.24
+   ],
+   "width": 0.42,
+   "light": true,
+   "shadow": false,
+   "fixture": "ARGRcnSedgeLodgeFit"
+  },
   {
    "id": "lamp-0",
    "kind": "lantern",
@@ -435,6 +384,314 @@
    "turn": 0.0,
    "scale": 1,
    "what": "a lamp of hide"
+  },
+  {
+   "id": "show-root-canopy/e645c4f31a5fcc97",
+   "key": "ARGRcnSedgeLodgeFit",
+   "mesh": "ARGRcnSedgeLodgeFit",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/59a6419d23017e9d",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.57,
+    1.15,
+    2.9
+   ],
+   "yaw": 0.79602,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -2.57,
+    1.15,
+    2.9
+   ],
+   "turn": 0.79602,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/f31f858578cb115b",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8633,
+    1.15,
+    2.9
+   ],
+   "yaw": 3.69448,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -1.8633,
+    1.15,
+    2.9
+   ],
+   "turn": 3.69448,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/87af2c5ca94a1a8f",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.8033,
+    1.15,
+    2.9
+   ],
+   "yaw": 2.80889,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -0.8033,
+    1.15,
+    2.9
+   ],
+   "turn": 2.80889,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/94fcd1fc1bded702",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0967,
+    1.15,
+    2.9
+   ],
+   "yaw": 2.33991,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -0.0967,
+    1.15,
+    2.9
+   ],
+   "turn": 2.33991,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/7710bdfe283c1d54",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9633,
+    1.15,
+    2.9
+   ],
+   "yaw": 2.70147,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    0.9633,
+    1.15,
+    2.9
+   ],
+   "turn": 2.70147,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/03999ae814daabaf",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.67,
+    1.15,
+    2.9
+   ],
+   "yaw": 0.85173,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    1.67,
+    1.15,
+    2.9
+   ],
+   "turn": 0.85173,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/b192521e870f1b0e",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.5385,
+    -0.2,
+    3.13
+   ],
+   "yaw": 4.48243,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -2.5385,
+    -0.2,
+    3.13
+   ],
+   "turn": 4.48243,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/4dbd084f710f7d59",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.5231,
+    -0.2,
+    3.13
+   ],
+   "yaw": 3.32221,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -1.5231,
+    -0.2,
+    3.13
+   ],
+   "turn": 3.32221,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/76e9209a92b8707f",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.2,
+    3.13
+   ],
+   "yaw": 1.76984,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    0.0,
+    -0.2,
+    3.13
+   ],
+   "turn": 1.76984,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/84d0c4e3b030f7fc",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.0154,
+    -0.2,
+    3.13
+   ],
+   "yaw": 2.71523,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    1.0154,
+    -0.2,
+    3.13
+   ],
+   "turn": 2.71523,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/b7eb0ab2b5ec0787",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.5385,
+    -0.2,
+    3.13
+   ],
+   "yaw": 2.60569,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    2.5385,
+    -0.2,
+    3.13
+   ],
+   "turn": 2.60569,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/16e897ef9e05bb08",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.325,
+    2.515,
+    1.95
+   ],
+   "yaw": 4.40899,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    0.325,
+    2.515,
+    1.95
+   ],
+   "turn": 4.40899,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/8895b42f4a1a6b14",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0607,
+    2.515,
+    1.95
+   ],
+   "yaw": 3.93299,
+   "section": "show-root-canopy/SedgeLodge",
+   "pos": [
+    -0.0607,
+    2.515,
+    1.95
+   ],
+   "turn": 3.93299,
+   "scale": 1,
+   "what": "herbs hung to dry"
   }
  ]
 }

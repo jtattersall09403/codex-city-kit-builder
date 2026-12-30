@@ -532,6 +532,116 @@
    "turn": 3.14159,
    "scale": 1,
    "what": "the door"
+  },
+  {
+   "id": "show-root-canopy/a8f763ee7f7aadf9",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.5,
+    1.35,
+    2.48
+   ],
+   "yaw": 5.2,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    -1.5,
+    1.35,
+    2.48
+   ],
+   "turn": 5.2,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/8aad35b5f02cfc09",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3976,
+    2.895,
+    1.85
+   ],
+   "yaw": 3.48921,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    -0.3976,
+    2.895,
+    1.85
+   ],
+   "turn": 3.48921,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/b7981e82459388a0",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.895,
+    0.1553,
+    5.0
+   ],
+   "yaw": 0.64089,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    2.895,
+    0.1553,
+    5.0
+   ],
+   "turn": 0.64089,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/bc352f72cc0340fb",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.2,
+    1.2,
+    5.88
+   ],
+   "yaw": 19.5,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    1.2,
+    1.2,
+    5.88
+   ],
+   "turn": 19.5,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/95b7187588c3efa0",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3,
+    2.0,
+    5.98
+   ],
+   "yaw": 20.8,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    -0.3,
+    2.0,
+    5.98
+   ],
+   "turn": 20.8,
+   "scale": 1,
+   "what": "gourds in a net"
   }
  ]
 }

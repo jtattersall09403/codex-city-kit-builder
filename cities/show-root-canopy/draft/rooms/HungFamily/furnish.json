@@ -4,9 +4,8 @@
   {"id": "bed2", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-2"}, "why": "reed under a hide, aired on the rail each morning", "user": "the archer", "must": true, "pose": [-1.562, 0.0, 0.4, 3.1416], "form": "ware:ReedPallet"},
   {"id": "cradle", "piece": "cradle", "role": "dressing", "put": {"fills": "cradle-spot"}, "user": "the archer", "why": "the last to be hatched sleeps here, and swings with the house", "pose": [1.868, 0.5, 0.0, 4.7124], "form": "ArgoniaOwn.esp:0F70BE"},
   {"id": "chest", "piece": "small chest", "role": "container", "put": {"fills": "chest-spot"}, "owner": "the archer", "contents": "household", "lock": 1, "must": true, "why": "under the ledge: the hatching gifts are in it", "pose": [1.888, -0.38, 0.0, 4.7124], "form": "ware:OakChestSmallStore"},
-  {"id": "toys", "role": "goods", "put": {"on": "ledge"}, "goods": "household", "items": ["King of the Murkmire.esp:19DFC9", "Skyrim.esm:105177"], "owner": "the archer", "amount": "some", "why": "a turtle doll, a flute and a shell"},
+  {"id": "toys", "role": "goods", "put": {"on": "ledge"}, "goods": "household", "items": ["King of the Murkmire.esp:19DFC9", "King of the Murkmire.esp:0F7AE8", "Skyrim.esm:01ACB9"], "owner": "the archer", "amount": "some", "why": "a turtle doll, a flute and a shell"},
   {"id": "jar", "piece": "small wide basket", "role": "store", "put": {"fills": "moss-spot"}, "user": "the archer", "why": "moss for the cradle", "pose": [-1.151, -1.575, 0.0, 2.3562], "form": "ArgoniaOwn.esp:0F70F7"},
-  {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"middle": "zone:A"}, "why": "for a hatchling learning to walk", "pose": [0.0, 0.0, 0.0, 0.0], "form": "ware:RushRug"},
   {"id": "mirriam", "piece": "broad-leaved herb bunch", "role": "dressing", "put": {"over": "zone:A", "where": [0.86, 0.4], "foot": 1.95}, "why": "to keep midges from the cradle", "pose": [1.737, -0.355, 1.95, 0.0], "form": "ArgoniaOwn.esp:0F70CA"}
  ],
  "left_free": [{"id": "step", "at": "zone:A", "why": "the room is as wide as a bed and a step"}]}

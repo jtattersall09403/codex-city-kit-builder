@@ -86,9 +86,9 @@ class Lodge:
         F = np.column_stack([rk.arch(dw+.1, dh+.05, 13, .8), np.zeros(13)])[:, [0, 2, 1]]-(0, s.w/2+.04, 0)
         tube(M, np.vstack([F[0]-(0, 0, .3), F, F[-1]-(0, 0, .3)]), [.08, .065, .08], 6, STRAND, LIVE*.85, tip=False)
         B = F+(0, .55, 0)
-        loft(M, FIBRE.mat, F, B, .4, uv=np.stack([np.column_stack([np.linspace(0, 2, 21), np.full(21, .50)]), np.column_stack([np.linspace(0, 2, 21), np.full(21, .70)])]), n=21, look=("to", np.array([0, -s.w/2+.3, 1.])))
+        loft(M, FIBRE.mat, F, B, .4, uv=np.stack([np.column_stack([np.linspace(0, 2, 21), np.full(21, .32)]), np.column_stack([np.linspace(0, 2, 21), np.full(21, .49)])]), n=21, look=("to", np.array([0, -s.w/2+.3, 1.])))
         M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] < 0 else B[::-1], None, .04)
-        M.poly("RooWood", np.array([(-dw/2, -s.w/2-.25, .04), (dw/2, -s.w/2-.25, .04), (dw/2, -s.w/2+.5, .04), (-dw/2, -s.w/2+.5, .04)]), np.array([(0, .02), (.6, .02), (.6, .36), (0, .36)]), .6)
+        M.poly("RooWood", np.array([(-dw/2, -s.w/2-.25, .04), (dw/2, -s.w/2-.25, .04), (dw/2, -s.w/2+.5, .04), (-dw/2, -s.w/2+.5, .04)]), np.array([(0, .64), (.6, .64), (.6, .98), (0, .98)]), .6)
         for side in (-1, 1):
             for x0, x1 in ([(-s.l/2, -dw/2), (dw/2, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
                 M.solid(((x0+x1)/2, side*s.w/2, 1.), (x1-x0, .25, 2.))
@@ -149,7 +149,7 @@ class Lodge:
         tube(M, F, [.075, .06, .075], 6, STRAND, LIVE*.85, tip=False)
         B = F-(0, .30, 0)
         M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] > 0 else B[::-1], None, .05)
-        loft(M, FIBRE.mat, F, B, .35, uv=np.stack([np.column_stack([np.linspace(0, 2, 21), np.full(21, .50)]), np.column_stack([np.linspace(0, 2, 21), np.full(21, .70)])]), n=21, look=("to", np.array([0, -s.w/2, 1.])))
+        loft(M, FIBRE.mat, F, B, .35, uv=np.stack([np.column_stack([np.linspace(0, 2, 21), np.full(21, .32)]), np.column_stack([np.linspace(0, 2, 21), np.full(21, .49)])]), n=21, look=("to", np.array([0, -s.w/2, 1.])))
 
         def bx(c, size):
             M.solid(c, size)
@@ -208,7 +208,7 @@ def stake(h=2.4, seed=1, old=.5):
     lean = g.uniform(-.03, .03, 2)
     X = np.stack([lean[0]*z[:, None]+R[:, None]*np.cos(th), lean[1]*z[:, None]+R[:, None]*np.sin(th)*.92, np.broadcast_to(z[:, None], (len(z), n+1))], -1)
     N = unit(np.stack([np.broadcast_to(np.cos(th), X.shape[:2]), np.broadcast_to(np.sin(th), X.shape[:2]), np.broadcast_to(np.clip(-np.gradient(R, z+np.arange(len(z))*1e-6), -.8, .8)[:, None], X.shape[:2])], -1))
-    v0, v1 = WOOD.rows["beam0"]
+    v0, v1 = strand.rise(WOOD, "beam0")
     col = np.interp(R/R.max(), [.6, 1.], [.55, 1.05])[:, None, None]*(np.array([1, 1, 1.])*(1-old)+np.array([.75, .92, .62])*old)*np.ones((1, n+1, 1))
     sheet(M, "RooWood", X, np.stack([np.broadcast_to(z[:, None]/2.+seed*.3, X.shape[:2]), np.broadcast_to(np.linspace(v0+.01, v1-.01, n+1)[None], X.shape[:2])], -1), N, col)
     t = np.array([lean[0]*z[-1], lean[1]*z[-1], z[-1]])

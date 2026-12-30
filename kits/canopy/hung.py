@@ -15,6 +15,7 @@ import rootkit as rk
 from lite import mesh, strand
 from rootkit import FIBRE, HIDE, LIVE, STRAND, WICK, loft, sheet, spline, tube, unit
 import decks
+import hang
 
 BAND = .43
 
@@ -83,6 +84,10 @@ class Basket:
             a = A[0]+k*2*math.pi/s.ribs
             z = zz
             tube(M, s.at(a, z, -.06 if inside else .03), [.030, .048, .045, .030], 5, STRAND, LIVE*s.g.uniform(.65, .95), tip=False)
+            for z in Z[2:-2:2]:          # each rib is tied where a hoop crosses it
+                if not (door and abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < da*1.3 and z-s.fz < dh+.3):
+                    p = s.at(np.array([a, a, a]), np.array([z-.1, z, z+.1]), -.06 if inside else .03)
+                    hang.bound(M, p[1], p[2]-p[0], .052, 2, .012, .62, 7)
 
     def frame(s, M, dw, dh, inside=False):
         """The round door's own hoop."""

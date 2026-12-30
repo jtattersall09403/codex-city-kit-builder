@@ -467,6 +467,9 @@ def sheet(M, mat, X, UV, N, col=1.):
     M.tris(mat, P[t], U[t], C, NN[t])
 
 
+UPRIGHT = {"RooHeart"}          # sheets whose grain runs along v: a pole of them takes its picture turned, or it is striped across like a tail
+
+
 def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0., off=None, round_=1.):
     """A free root, finger or horn: closed at its end by a point. Its first ring is meant to stand inside something."""
     P = np.asarray(P, float)
@@ -480,6 +483,8 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
     o = np.asarray(off if off is not None else (P[0, 0]*3.1+P[-1, 2]*1.7, P[0, 1]*2.3+P[-1, 0]), float)
     tile = mesh.TILE[mat]
     UV = np.stack(np.broadcast_arrays((s+o[0])[:, None], th[None]*R.max()+o[1]), -1)/tile
+    if mat in UPRIGHT:
+        UV = UV[..., ::-1]
     N = unit(A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]/flat)
     sheet(M, mat, X, UV, N, col)
     if ENDS is not None:
@@ -496,6 +501,8 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
         uv = np.zeros((len(a), 3, 2))
         uv[..., 0] = (s[-1]+o[0]+np.array([0, 0, R[-1]]))/tile
         uv[..., 1] = (np.stack([th[:-1], th[1:], (th[:-1]+th[1:])/2], 1)*R.max()+o[1])/tile
+        if mat in UPRIGHT:
+            uv = uv[..., ::-1]
         c = np.asarray(col, float)
         M.tris(mat, F, uv, c[-1] if c.ndim == 2 else c, NN)
     return X

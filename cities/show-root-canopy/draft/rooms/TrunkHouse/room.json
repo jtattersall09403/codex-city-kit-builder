@@ -516,22 +516,6 @@
    "built": false
   },
   {
-   "id": "mat-low-spot",
-   "role": "store",
-   "position": [
-    0.55,
-    -1.45,
-    0.0,
-    -1.5708
-   ],
-   "extent": [
-    2.1,
-    1.1,
-    1.2
-   ],
-   "built": false
-  },
-  {
    "id": "high-ledge",
    "role": "top",
    "position": [
@@ -923,6 +907,116 @@
    "turn": 3.14159,
    "scale": 1,
    "what": "the door"
+  },
+  {
+   "id": "show-root-canopy/2a5e83f43718ba73",
+   "key": "ARGRcnTrunkHouseFit",
+   "mesh": "ARGRcnTrunkHouseFit",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHouse",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/f520ab53f32c89b8",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    2.35,
+    2.53
+   ],
+   "yaw": 5.2,
+   "section": "show-root-canopy/TrunkHouse",
+   "pos": [
+    -1.55,
+    2.35,
+    2.53
+   ],
+   "turn": 5.2,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/086ed3e1aad52ea1",
+   "key": "ARGRcnHungGourds",
+   "mesh": "ARGRcnHungGourds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.25,
+    2.55,
+    2.63
+   ],
+   "yaw": 11.7,
+   "section": "show-root-canopy/TrunkHouse",
+   "pos": [
+    1.25,
+    2.55,
+    2.63
+   ],
+   "turn": 11.7,
+   "scale": 1,
+   "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/a962c9317607b0e5",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.0,
+    2.875,
+    2.53
+   ],
+   "yaw": 4.47695,
+   "section": "show-root-canopy/TrunkHouse",
+   "pos": [
+    1.0,
+    2.875,
+    2.53
+   ],
+   "turn": 4.47695,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/38630f75f875f0ea",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.6,
+    2.6417,
+    2.53
+   ],
+   "yaw": 3.49723,
+   "section": "show-root-canopy/TrunkHouse",
+   "pos": [
+    1.6,
+    2.6417,
+    2.53
+   ],
+   "turn": 3.49723,
+   "scale": 1,
+   "what": "herbs hung to dry"
   }
  ]
 }

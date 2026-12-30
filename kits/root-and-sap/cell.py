@@ -156,7 +156,7 @@ class Cell:
             q = q if P.exterior.is_ccw else q[::-1]
             q = q[::-1]
             v = q[:, 1]/2.
-            M.poly("RooWood" if not s.flesh else FLESH, np.column_stack([q, np.full(len(q), z-.075)]), np.column_stack([q[:, 0]/2., .13+.24*(q[:, 1]+s.a)/(2*s.a)]) if not s.flesh else q/2, .42)
+            M.poly("RooWood" if not s.flesh else FLESH, np.column_stack([q, np.full(len(q), z-.075)]), np.column_stack([q[:, 0]/2., .63+.24*(q[:, 1]+s.a)/(2*s.a)]) if not s.flesh else q/2, .42)
             for x in np.arange(-s.a+.55, s.a-.2, .95):
                 h = min(s.a, s.a*math.sqrt(2)-abs(x))+.05
                 ends = [(x, -h), (x, h)]

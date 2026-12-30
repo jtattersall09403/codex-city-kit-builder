@@ -156,13 +156,15 @@ def heart(N=2048, metres=2.4, seed=71):
                 H[w] = np.where(on, q, H[w])
                 who[w] = np.where(on, k*nv*nu+r*nu+c, who[w])
     H = np.clip(H, -1.6, .4)
+    ridge = H-blur(H, 16)
+    ridge = blur(ridge/ridge.std(), 1.5)
     fib = noise(seed+2, 5, 520, .8, stretch=16., shape=(N, N))
     ring = np.sin((xx/N*2*math.pi*21)+3.2*noise(seed+3, 1, 9, 1.6, stretch=5., shape=(N, N)))
     crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-2.0, 0, 1)*.6
-    h = H*.0045+fib*.0007-crack*.012          # shallow: a deep scallop reads as a scale, and its grain is lost
+    h = H*.0115+fib*.0007-crack*.012          # deeper than this, a scallop reads as a scale and its grain is lost
     t = g.random(2*nv*nu)[who]
-    C = mix(lin(146, 112, 76), lin(98, 70, 46), ease(ring, -.9, .9)*.8)
-    C = mix(C, lin(172, 138, 96), ease(t, .55, 1.)*.14)*(1+.20*fib)[..., None]*(.84+.20*ease(H, -1.5, .3))[..., None]
+    C = mix(lin(138, 105, 71), lin(104, 76, 50), ease(ring, -.9, .9)*.55)
+    C = mix(C, lin(172, 138, 96), ease(t, .55, 1.)*.20)*(1+.17*fib)[..., None]*(1-.20*np.clip(ridge, 0, 2.2)+.10*np.clip(-ridge, 0, 1.5))[..., None]          # each scoop is clean at its middle, and dirt holds along the edge between two
     C = mix(C, lin(52, 36, 26), ease(noise(seed+8, 2, 14, 1.3, stretch=6., shape=(N, N)), .7, 1.7)*.6)          # black rot that ran down the grain
     C = mix(C, lin(46, 32, 22), np.clip(crack*2.2, 0, .9))
     C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
@@ -186,7 +188,7 @@ def hide(N=1024, seed=81):
     return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")
 
 
-def wicker(N=1024, metres=1.2, seed=141, rows=52, stakes=12):
+def wicker(N=1024, metres=1.2, seed=141, rows=46, stakes=12):
     """Basket work as strong as a wall: withies as thick as a thumb driven over and under upright stakes, dark between them. The withies run along u."""
     g = np.random.default_rng(seed)
     s = (N, N)
@@ -195,7 +197,7 @@ def wicker(N=1024, metres=1.2, seed=141, rows=52, stakes=12):
     v = (yy+bow)*rows
     j = np.floor(v).astype(int) % rows
     q = (v % 1)*2-1          # across one withy, -1 to 1
-    wide = g.uniform(.74, 1.02, rows)[j]*(1+.10*np.sin(xx*2*math.pi*g.integers(1, 4, rows)[j]+g.uniform(0, 6, rows)[j]))
+    wide = g.uniform(.66, .98, rows)[j]*(1+.13*np.sin(xx*2*math.pi*g.integers(1, 4, rows)[j]+g.uniform(0, 6, rows)[j]))
     r = np.sqrt(np.clip(1-(q/wide)**2, 0, 1))
     p = xx*stakes+.05*np.sin(yy*2*math.pi*3)
     over = np.cos(math.pi*(p+j))          # in front of a stake at 1, behind the next at -1
@@ -205,11 +207,11 @@ def wicker(N=1024, metres=1.2, seed=141, rows=52, stakes=12):
     on = (A > B) & (r > 0)
     h = np.where(on, A, np.where(B > -1, B, -.75))
     fib = noise(seed+1, 6, 400, .7, stretch=.06, shape=s)
-    tone = np.where(on, g.uniform(.66, 1.14, rows)[j], .74)*(1+.13*fib)
+    tone = np.where(on, g.uniform(.58, 1.18, rows)[j]*(.74+.34*r), .46)*(1+.16*fib)          # round, each of its own age; the stake behind stands in its shadow
     hue = g.random(rows)[j]
-    C = np.where(on[..., None], mix(lin(112, 86, 56), lin(142, 118, 78), hue), lin(98, 78, 56))*tone[..., None]*(.20+.86*ease(h, -.75, .75))[..., None]
+    C = np.where(on[..., None], mix(lin(112, 86, 56), lin(142, 118, 78), hue), lin(98, 78, 56))*tone[..., None]*(.05+1.05*ease(h, -.62, .72))[..., None]
     C = mix(C, C*lin(118, 142, 92)*3., ease(noise(seed+3, 1, 9, 1.4, shape=s), .5, 1.8)*.35)
-    C, H, shine = field.develop(np.clip(C, 0, 1).astype("f4"), (h*.0085+fib*.0003).astype("f4"), np.clip(.14+.16*r*on, 0, 1).astype("f4"), metres, "wood", .55)
+    C, H, shine = field.develop(np.clip(C, 0, 1).astype("f4"), (h*.0125+fib*.0004).astype("f4"), np.clip(.14+.16*r*on, 0, 1).astype("f4"), metres, "wood", .55)
     return C, H, shine, metres
 
 

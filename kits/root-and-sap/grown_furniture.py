@@ -73,7 +73,7 @@ def stump(M, i, at, r=.62, z=.80, seed=1, role="top"):
     N = unit(np.stack([np.broadcast_to(np.cos(a), (7, 25)), np.broadcast_to(np.sin(a), (7, 25)), np.broadcast_to(np.array([.6, .5, .1, -.2, -.4, 0, .5])[:, None], (7, 25))], -1))
     sheet(M, STRAND, X, np.stack([np.broadcast_to(h[:, None]/2.4, (7, 25)), np.broadcast_to(a/6.283*2, (7, 25))], -1), N, LIVE*.85)
     T = X[-1]
-    v0, v1 = WOOD.rows["end"]
+    v0, v1 = strand.rise(WOOD, "end")
     M.poly(HEART, T[:-1], T[:-1, :2]/2.4, .95)
     n = 10
     M.hull(np.array([(at[0]+r*.95*math.cos(t), at[1]+r*.95*math.sin(t), at[2]+v) for t in np.arange(n)*2*math.pi/n for v in (0, z)]))
