@@ -270,6 +270,15 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
                 p = at(q, s*.985)
                 L = .62-.20*(k % 2)
                 beasts.bone(m, [p+Z*.1, p+V(.02, s*.05, -L*.5), p+V(-.05, s*.0, -L)], [.11, .085, .006], BEAST, "horn", 6, seed=k, step=.25)
+    for s in (-1, 1):          # thin skins laced over the sockets and the nose: the light comes through them
+        for a, b, c, e in ((eye[0]-.066, eye[0]+.066, eye[1]-.17, eye[1]+.17), (.79, .91, .09, .31)):
+            k = -.10 if not inside else -.02
+            S4 = lambda u, t, s=s, a=a, b=b, c=c, e=e, k=k: at(a+(b-a)*u, s*(c+(e-c)*t), k)*((1, 1, 1) if not inside else (1, .94, .955))
+            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.3, bands=1, seed=s+3, back=.85, col=1. if a < .5 else .4)
+    if inside:          # a curtain of hide where the snout narrows
+        w6, h6 = _skull(.60, l, w, h)
+        beasts.hide(m, lambda u, t: V(l*(.60-.42), (2*u-1)*w6*.92*math.cos(max(0, t-.35)*1.9), h6*.93*t), BEAST, "croc", out=(-1, 0, 0), wide=.3, seed=6)
+        m.solid((l*.18, 0, h6/2), (.12, 2*w6, h6))
     ring = [p*(1, .97, .97) for p in P[0]]          # the back of the head, where the spine went in: hides across it, and a way in 1.1 wide
     x = ring[0][0]+.04
     Yr, Zr = np.array([p[1] for p in ring]), np.array([p[2] for p in ring])
@@ -337,7 +346,7 @@ def hidewall(w=2.4, high=2.4, bow=.35, row="scraped", seed=0, col=1., lace=True,
     """Skins stretched between two uprights at x = 0 and x = w, laced to them with cord; for between ribs, posts or masts. top: the second side's height."""
     m = Mesh()
     top = high if top is None else top
-    S = lambda u, t: V(.10+(w-.20)*u, bow*math.sin(math.pi*u)*math.sin(math.pi*(.15+.75*t)), .06+(high*(1-u)+top*u-.06)*t)
+    S = lambda u, t: V(.10+(w-.20)*u+.05*math.sin(6*t+seed)*(u-.5), bow*math.sin(math.pi*u)*math.sin(math.pi*(.15+.75*t)), (.05+.16*abs(math.sin(5.3*u+seed)))*(1-t)+(high*(1-u)+top*u-.34*math.sin(math.pi*u)**.8-.10*abs(math.sin(7*u+seed)))*t)
     beasts.hide(m, S, BEAST, row, out=(0, 1, 0), seed=seed, col=col, wide=.4, back=.8)
     if lace:
         for s, x, h in ((0, 0, high), (1, w, top)):

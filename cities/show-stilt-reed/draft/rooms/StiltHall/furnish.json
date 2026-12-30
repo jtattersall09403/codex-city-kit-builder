@@ -1,0 +1,610 @@
+{
+ "room": "StiltHall",
+ "kind": "inn",
+ "about": "A tavern laid on the walls of a drowned villa. A stair behind the counter goes down into the villa's own room, where the water comes to the waist and thieves keep their goods on the dry ledge.",
+ "whose": "the tavern-keeper",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "table-1",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "at": "hearth",
+    "side": "front",
+    "gap": 1.25,
+    "slide": 0.3
+   },
+   "why": "the divers' own table",
+   "pose": [
+    0.135,
+    -1.783,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:02EC1F"
+  },
+  {
+   "id": "table-2",
+   "piece": "square table",
+   "role": "table",
+   "put": {
+    "fills": "t-2"
+   },
+   "why": "for whoever has goods to show",
+   "pose": [
+    2.2,
+    -2.75,
+    -0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:02F239"
+  },
+  {
+   "id": "chair-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table-1",
+    "side": "left",
+    "gap": 0.06
+   },
+   "why": "a seat for whoever has just come in",
+   "user": "a guest",
+   "pose": [
+    -0.752,
+    -1.783,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "chair-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table-1",
+    "side": "right",
+    "gap": 0.06
+   },
+   "why": "a seat for whoever has just come in",
+   "user": "a guest",
+   "pose": [
+    1.022,
+    -1.783,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "chair-3",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table-1",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "a seat for whoever has just come in",
+   "user": "a guest",
+   "pose": [
+    0.135,
+    -2.67,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "chair-4",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table-2",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "a seat for whoever has just come in",
+   "user": "a guest",
+   "pose": [
+    1.229,
+    -2.75,
+    -0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "shelves",
+   "piece": "wide shop shelves",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "why": "bottles and dishes, behind the counter",
+   "pose": [
+    0.691,
+    4.468,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70E6"
+  },
+  {
+   "id": "cask",
+   "piece": "narrow barrel stand",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.84
+   },
+   "why": "the ale that is on",
+   "pose": [
+    2.149,
+    4.366,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70A6"
+  },
+  {
+   "id": "cask-2",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "why": "ale for tomorrow",
+   "pose": [
+    -1.136,
+    4.358,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70A7"
+  },
+  {
+   "id": "cupboard",
+   "piece": "saxhleel low cupboard",
+   "role": "container",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "food and dishes",
+   "contents": "food",
+   "owner": "the tavern-keeper",
+   "pose": [
+    3.07,
+    -0.735,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:0259F1"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "counter",
+    "side": "left",
+    "gap": 0.12
+   },
+   "why": "water, let down for by night",
+   "pose": [
+    -0.391,
+    2.7,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "at": "hearth",
+    "side": "left",
+    "gap": 0.3
+   },
+   "why": "from a wreck: it burns green",
+   "pose": [
+    -1.423,
+    0.7,
+    0.0,
+    0.0
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "lamp-1",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "table-1",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 2.05
+   },
+   "why": "over the divers",
+   "pose": [
+    0.009,
+    -2.023,
+    2.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "lamp-2",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "counter",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 2.05
+   },
+   "why": "over the counter",
+   "pose": [
+    1.751,
+    2.94,
+    2.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "lamp-3",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.26,
+     0.3
+    ],
+    "foot": 2.0
+   },
+   "why": "by the bunks",
+   "pose": [
+    -1.931,
+    -1.85,
+    2.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "net",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.46,
+    "height": 1.5
+   },
+   "why": "a diver's lines, left for a debt",
+   "pose": [
+    3.407,
+    0.33,
+    1.299,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "map",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.22,
+    "height": 1.6
+   },
+   "why": "the streets below, as somebody remembers them",
+   "pose": [
+    1.698,
+    -4.678,
+    1.261,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70F5"
+  },
+  {
+   "id": "hang",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.2,
+    "height": 1.7
+   },
+   "why": "the weaver of Karketa paid with it",
+   "pose": [
+    -2.485,
+    4.638,
+    1.149,
+    0.0
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "rug",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "at": "hearth",
+    "side": "front",
+    "gap": 0.1
+   },
+   "why": "red, and wet more often than not",
+   "pose": [
+    0.2,
+    -1.089,
+    0.0,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "fish",
+   "piece": "drying elves ear",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.6,
+     0.78
+    ],
+    "foot": 2.0
+   },
+   "why": "for the stew",
+   "pose": [
+    0.523,
+    2.789,
+    2.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2D"
+  },
+  {
+   "id": "lid",
+   "piece": "strongbox",
+   "role": "store",
+   "put": {
+    "on": "ledge",
+    "where": [
+     0.75,
+     0.5
+    ]
+   },
+   "why": "the fence's own box",
+   "pose": [
+    -2.167,
+    -4.0,
+    -2.451,
+    3.142
+   ],
+   "form": "Skyrim.esm:09424C"
+  },
+  {
+   "id": "sacks",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:L",
+    "along": 0.5
+   },
+   "why": "what came in last night",
+   "pose": [
+    0.0,
+    -4.349,
+    -3.3,
+    3.142
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:L",
+    "along": 0.92
+   },
+   "why": "jars with a merchant's seal on them",
+   "pose": [
+    -0.595,
+    -4.366,
+    -3.3,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "lamp-4",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:L",
+    "where": [
+     0.3,
+     0.6
+    ],
+    "foot": 1.95
+   },
+   "why": "it is lit only when there is business",
+   "pose": [
+    -1.34,
+    -3.71,
+    -1.35,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "on-1",
+   "role": "goods",
+   "put": {
+    "on": "table-1"
+   },
+   "goods": "kitchen",
+   "owner": "the tavern-keeper",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:034C5E",
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:1C1C86",
+    "Skyrim.esm:065C98"
+   ],
+   "why": "ale, stew and the end of a loaf"
+  },
+  {
+   "id": "on-2",
+   "role": "goods",
+   "put": {
+    "on": "table-2"
+   },
+   "goods": "household",
+   "owner": "the tavern-keeper",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:03133C",
+    "King of the Murkmire.esp:0F26BF",
+    "Skyrim.esm:0B9BE0"
+   ],
+   "why": "a chart, a candle and a coin that was cut from one of the old ones"
+  },
+  {
+   "id": "bar",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "the tavern-keeper",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:034C5E",
+    "King of the Murkmire.esp:01AAD6",
+    "King of the Murkmire.esp:102BED",
+    "Skyrim.esm:03133B",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "bog brew, wine and beakers"
+  },
+  {
+   "id": "shelf",
+   "role": "goods",
+   "put": {
+    "on": "shelves"
+   },
+   "goods": "kitchen",
+   "owner": "the tavern-keeper",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2013",
+    "_ResourcePack.esl:000118",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:05421B"
+   ],
+   "why": "bottles, crocks and honey"
+  },
+  {
+   "id": "chest-top",
+   "role": "goods",
+   "put": {
+    "on": "cupboard"
+   },
+   "goods": "kitchen",
+   "owner": "the tavern-keeper",
+   "amount": "some",
+   "items": [
+    "HearthFires.esm:003538",
+    "Skyrim.esm:0319E5",
+    "Skyrim.esm:0669A5",
+    "Journey to Baan Malur.esp:0A91A4"
+   ],
+   "why": "dough, a leek and a ladle"
+  },
+  {
+   "id": "fenced",
+   "role": "goods",
+   "put": {
+    "on": "ledge"
+   },
+   "goods": "for sale",
+   "owner": "the fence",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:05ACE3",
+    "Skyrim.esm:063B46",
+    "Skyrim.esm:00000A",
+    "Skyrim.esm:0D8E3F"
+   ],
+   "why": "silver, an amethyst, picks and moon sugar"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "hall-e",
+   "at": "zone:A",
+   "why": "windows, and the light off the water",
+   "wall": "e"
+  },
+  {
+   "id": "hall-s",
+   "at": "zone:A",
+   "why": "the door, and people waiting by it",
+   "wall": "s"
+  },
+  {
+   "id": "wet-s",
+   "at": "zone:L",
+   "why": "wet plaster behind the fence's goods",
+   "wall": "s"
+  },
+  {
+   "id": "wet-n",
+   "at": "zone:L",
+   "why": "it opens on the wading room",
+   "wall": "n"
+  },
+  {
+   "id": "wet-w",
+   "at": "zone:L",
+   "why": "rose plaster with the flood's line on it: it is the thing to look at",
+   "wall": "w"
+  },
+  {
+   "id": "wet-e",
+   "at": "zone:L",
+   "why": "the same",
+   "wall": "e"
+  }
+ ]
+}

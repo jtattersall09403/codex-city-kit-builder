@@ -1,0 +1,189 @@
+{
+ "room": "HutLow",
+ "kind": "home",
+ "about": "A round room of black hide on a bone post. The naheesh lives here, sells rubber, and keeps a bed for strangers.",
+ "whose": "the Hutan-Tzel",
+ "narrow": [],
+ "fixed": {
+  "ARGSrdLeafHideLow": "hung in its doorway from the lintel, on cords that go through the frame"
+ },
+ "things": [
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "nook-1"
+   },
+   "why": "rain, caught off the roof",
+   "pose": [
+    1.15,
+    1.75,
+    -0.003,
+    5.542
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "fills": "nook-2"
+   },
+   "why": "smoked meat",
+   "pose": [
+    -1.15,
+    1.7,
+    -0.001,
+    0.742
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "charm",
+   "piece": "feather hanging",
+   "role": "dressing",
+   "put": {
+    "over": "fire",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 2.0
+   },
+   "why": "a feather for each storm they have lived through",
+   "pose": [
+    -0.253,
+    0.261,
+    2.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0C1E5C"
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "at": "fire",
+    "side": "front",
+    "gap": 0.12,
+    "slide": 0.45
+   },
+   "why": "to sit on when the seats are taken",
+   "pose": [
+    -0.0,
+    -0.839,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "bones",
+   "piece": "wind chimes",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.5,
+     0.3
+    ],
+    "foot": 1.95
+   },
+   "why": "it shivers before a storm does",
+   "pose": [
+    -0.15,
+    -0.689,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:198D13"
+  },
+  {
+   "id": "sorter",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "nook-3"
+   },
+   "why": "gloves, sorted by the hand",
+   "pose": [
+    -1.35,
+    -1.55,
+    -0.003,
+    2.442
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "work",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "for sale",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:080CB0",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDB98",
+    "Journey to Baan Malur.esp:019D0C",
+    "King of the Murkmire.esp:098ECC"
+   ],
+   "why": "rubber sap, scales to be sewn and a hide"
+  },
+  {
+   "id": "food",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.1
+   },
+   "goods": "household",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:0009B4",
+    "Skyrim.esm:06BC02"
+   ],
+   "why": "a bowl of snails and a claw with a hole in it",
+   "wide": 0.5,
+   "pose": [
+    0.896,
+    -2.073,
+    0.0,
+    3.2796
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "hut-n",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "n"
+  },
+  {
+   "id": "hut-s",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "s"
+  },
+  {
+   "id": "hut-e",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "e"
+  },
+  {
+   "id": "hut-w",
+   "at": "zone:A",
+   "why": "a round wall of hide: spears and beds stand along it and nothing is pierced through it",
+   "wall": "w"
+  }
+ ]
+}

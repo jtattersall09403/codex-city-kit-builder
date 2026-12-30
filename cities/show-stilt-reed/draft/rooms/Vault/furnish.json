@@ -1,0 +1,412 @@
+{
+ "room": "Vault",
+ "kind": "store",
+ "about": "Dry goods above, wet goods below. Dockers come in by the quay door; swimmers come in under it, and meet them on the stair.",
+ "whose": "the factor",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "desk",
+   "piece": "desk",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.36
+   },
+   "why": "where it is all written down",
+   "pose": [
+    1.538,
+    0.711,
+    0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:0D70EC"
+  },
+  {
+   "id": "seat",
+   "piece": "high stool",
+   "role": "seat",
+   "put": {
+    "at": "desk",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "the factor's",
+   "user": "the factor",
+   "pose": [
+    0.807,
+    0.711,
+    0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:074EC6"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.14
+   },
+   "why": "blades, in straw",
+   "pose": [
+    -1.785,
+    -2.595,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "crates-2",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "why": "sealed for Stormhold",
+   "pose": [
+    -1.876,
+    -1.442,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.44
+   },
+   "why": "oil",
+   "pose": [
+    -1.918,
+    -0.435,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "casks",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.88
+   },
+   "why": "rum with the pirate's mark burnt off",
+   "pose": [
+    0.768,
+    3.969,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.46
+   },
+   "why": "nails and hooks",
+   "contents": "stores",
+   "owner": "the factor",
+   "pose": [
+    -0.135,
+    3.835,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.22
+   },
+   "why": "rice",
+   "pose": [
+    -1.208,
+    3.959,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.55,
+    "height": 1.45
+   },
+   "why": "for the hoist",
+   "pose": [
+    1.998,
+    -0.363,
+    1.249,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.5,
+     0.3
+    ],
+    "foot": 1.95
+   },
+   "why": "over the desk",
+   "pose": [
+    0.0,
+    -1.64,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "lamp-2",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.62,
+     0.74
+    ],
+    "foot": 1.95
+   },
+   "why": "over the stair",
+   "pose": [
+    0.671,
+    1.968,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "jar-u",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:U",
+    "along": 0.1
+   },
+   "why": "sealed with wax: water does it no harm",
+   "pose": [
+    -1.819,
+    -3.055,
+    -4.2,
+    1.571
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-u2",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "jar-u",
+    "side": "left",
+    "gap": 0.08
+   },
+   "why": "the same",
+   "pose": [
+    -1.819,
+    -3.677,
+    -4.2,
+    1.571
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-u3",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:U",
+    "along": 0.32
+   },
+   "why": "live clams, with a stone on the lid",
+   "pose": [
+    -1.83,
+    -1.38,
+    -4.2,
+    1.571
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "basket-u",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:U",
+    "along": 0.55
+   },
+   "why": "crabs, not for long",
+   "pose": [
+    0.175,
+    3.9,
+    -4.2,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "basket-u2",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:U",
+    "along": 0.86
+   },
+   "why": "clams by the hundred",
+   "pose": [
+    1.604,
+    -2.632,
+    -4.2,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "papers",
+   "role": "goods",
+   "put": {
+    "on": "desk"
+   },
+   "goods": "papers",
+   "owner": "the factor",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8",
+    "King of the Murkmire.esp:03611A"
+   ],
+   "why": "a ledger, ink and a letter of marque"
+  },
+  {
+   "id": "prizes",
+   "role": "goods",
+   "put": {
+    "on": "rack"
+   },
+   "goods": "for sale",
+   "owner": "the factor",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:06BC02",
+    "Journey to Baan Malur.esp:23631B",
+    "Journey to Baan Malur.esp:000A1A",
+    "HearthFires.esm:00303F"
+   ],
+   "why": "a dagger, a horn, shein and greef from a Dunmer hold"
+  },
+  {
+   "id": "wet",
+   "role": "goods",
+   "put": {
+    "on": "rack-u"
+   },
+   "goods": "stores",
+   "owner": "the factor",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "Skyrim.esm:05ACE4",
+    "Skyrim.esm:05ACE5",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C"
+   ],
+   "why": "oysters, shell and iron that waits for the smith"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "vault-An",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "n"
+  },
+  {
+   "id": "vault-Aw",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "w"
+  },
+  {
+   "id": "vault-Ae",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "e"
+  },
+  {
+   "id": "vault-As",
+   "at": "zone:A",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "s"
+  },
+  {
+   "id": "vault-Un",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "n"
+  },
+  {
+   "id": "vault-Uw",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "w"
+  },
+  {
+   "id": "vault-Ue",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "e"
+  },
+  {
+   "id": "vault-Us",
+   "at": "zone:U",
+   "why": "brick that bends in overhead: goods are stacked at its foot and it is left to be seen",
+   "wall": "s"
+  }
+ ]
+}

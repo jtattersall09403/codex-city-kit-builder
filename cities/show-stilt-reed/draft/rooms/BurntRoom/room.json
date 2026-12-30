@@ -1,0 +1,375 @@
+{
+ "shell": "BurntRoom",
+ "slot": "gallery/room",
+ "title": "A room off the gallery",
+ "turn": 0,
+ "about": "One charred room off the covered street, its own coals in the middle of the wall. A smith who splits black glass lives here.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the smith's family"
+ },
+ "operator": "the smith's family",
+ "doors": [
+  {
+   "slot": "BurntRoom/1",
+   "base": "LeafBurnt",
+   "kind": "entry",
+   "partner": "gallery/room",
+   "position": [
+    5.000444502911705e-13,
+    1.8,
+    0.0,
+    3.141592653589793
+   ],
+   "arrival": [
+    4.998913694412771e-13,
+    0.55,
+    0.0,
+    3.141592653589793
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.3,
+    -1.7,
+    0.0
+   ],
+   "hi": [
+    2.3,
+    1.7,
+    2.7
+   ],
+   "floor": 15.639999999999999,
+   "headroom": 2.7
+  }
+ ],
+ "uses": [
+  {
+   "use": "cook",
+   "at": [
+    -1.55,
+    -1.15,
+    0.0
+   ],
+   "size": [
+    1.1,
+    0.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "berth",
+   "role": "berth",
+   "position": [
+    1.15,
+    -1.25,
+    0.0,
+    6.283185307179586
+   ],
+   "extent": [
+    2.05,
+    0.92,
+    0.28
+   ],
+   "built": true
+  },
+  {
+   "id": "hearth",
+   "role": "hearth",
+   "position": [
+    -1.55,
+    -1.15,
+    0.0,
+    6.283185307179586
+   ],
+   "extent": [
+    1.1,
+    0.85,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "id": "bench",
+   "role": "top",
+   "position": [
+    1.95,
+    0.75,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    1.5,
+    0.6,
+    0.84
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    -1.0000000000002918,
+    -1.8,
+    1.4
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    2.4,
+    -5.000444502911705e-13,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    -1.0000000000002918,
+    -1.4500000000000002,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    2.05,
+    -5.000230189721854e-13,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [
+  {
+   "id": "hearth-1",
+   "kind": "coals",
+   "at": [
+    -1.55,
+    -1.15,
+    0.15
+   ],
+   "width": 0.4675,
+   "light": true,
+   "fixture": "the clay hearth",
+   "light_at": [
+    -1.55,
+    -1.15,
+    0.75
+   ]
+  }
+ ],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    -0.3,
+    1.5,
+    1.7
+   ],
+   [
+    0.3,
+    -1.4,
+    0.8
+   ],
+   13
+  ],
+  "corner": [
+   [
+    2.0,
+    1.45,
+    1.7
+   ],
+   [
+    -1.6,
+    -1.2,
+    0.7
+   ],
+   13
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "the glass-splitter",
+   "at": "bench",
+   "side": "front",
+   "does": "splits black glass"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "arrowheads and knives of black glass"
+  },
+  {
+   "kind": "treasure",
+   "what": "an Imperial pay-box under the bunk, still sealed"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  4.998913694412771e-13,
+  0.55,
+  0.0,
+  3.141592653589793
+ ],
+ "bounds": {
+  "lo": [
+   -3.075,
+   -2.438,
+   -0.12
+  ],
+  "hi": [
+   3.075,
+   2.438,
+   4.13
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/e3a8ae97312dee0a",
+   "mesh": "ARGSrdInBurnt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: InBurnt"
+  },
+  {
+   "id": "stilt-reed/f5af298e9ba73eee",
+   "mesh": "ARGSrdLeafBurnt",
+   "type": "DOOR",
+   "slot": "gallery/room",
+   "position": [
+    0.0,
+    126.0,
+    0.0
+   ],
+   "yaw": -3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the leaf of gallery/room"
+  },
+  {
+   "id": "stilt-reed/f7877c172a561536",
+   "mesh": "ARGSrdBunkBurnt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    80.5,
+    -87.5,
+    0.0
+   ],
+   "yaw": -3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: berth"
+  },
+  {
+   "id": "stilt-reed/70036617f302ff63",
+   "mesh": "ARGSrdHearthBurnt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -108.5,
+    -80.5,
+    0.0
+   ],
+   "yaw": -3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: hearth"
+  },
+  {
+   "id": "stilt-reed/724fc443991287a7",
+   "mesh": "ARGSrdBenchGlass",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    136.5,
+    52.5,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: bench"
+  }
+ ]
+}

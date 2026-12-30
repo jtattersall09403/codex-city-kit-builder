@@ -14,6 +14,7 @@ from house import Door, House, Win, back, inside, leaf, outside, round_, smokeca
 from stock import *  # noqa: F403,E402
 from stock import (ARCHON, BEAST, BURNER, COAST, DARK, DYES, GOODS, IRON, NAGA, OUTLAW, REED, RIVER, SOUL, SPIKE, WOOD, Z, V, Mesh, beasts, chance, cover, craft, mesh, parts, unit, wares, works)  # noqa: E402
 
+HERE = Path(__file__).resolve().parent          # the kit's own HERE came in with its names
 many = lambda fs: (lambda m: ([f(m) for f in fs], m)[1])(mesh.Mesh())
 
 
@@ -41,3 +42,8 @@ def stockof(h):
     """A people whose hide is this house's own."""
     from dataclasses import replace
     return replace(h.who, wall=h.wall or h.who.wall)
+
+
+def COPPER_():
+    from stock import COPPER
+    return COPPER

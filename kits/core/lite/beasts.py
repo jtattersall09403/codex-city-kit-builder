@@ -13,6 +13,7 @@ def bone(m, path, radii, stock, row='bone', sides=8, flat=1., knob=(None, None),
     """A bone swept along points, one radius each, its cracks running with it. flat: its width across `up` against its depth (a rib is .55).
     knob: how much wider each end swells into a joint, None for a cut or a tip. About 2 x sides triangles a step."""
     P, R = np.asarray(path, float), np.asarray(radii, float)
+    sides += sides % 2                      # the picture is folded at two opposite corners: an odd ring would leave one face with none
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     L = d[-1]
     n = max(2, round(L/(step or max(.35, L/14))))

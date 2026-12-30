@@ -1,0 +1,320 @@
+{
+ "shell": "ClayCellar",
+ "slot": "spike/cellar",
+ "title": "The clay cellar",
+ "turn": 0,
+ "about": "A round room of baked clay where the bone posts end. The tribe cured rubber in its warmth. Nobody stays long.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the Hutan-Tzel"
+ },
+ "operator": "the Hutan-Tzel",
+ "doors": [
+  {
+   "slot": "ClayCellar/1",
+   "base": "LeafCellar",
+   "kind": "entry",
+   "partner": "spike/cellar",
+   "position": [
+    0.0,
+    -3.5,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.25,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.3,
+    -2.3,
+    0.0
+   ],
+   "hi": [
+    2.3,
+    2.3,
+    2.3
+   ],
+   "floor": 21.159999999999997,
+   "headroom": 2.3
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "c-1",
+   "role": "store",
+   "position": [
+    2.15,
+    -0.35,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "c-2",
+   "role": "store",
+   "position": [
+    2.05,
+    -1.0,
+    0.0,
+    1.2
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "c-3",
+   "role": "store",
+   "position": [
+    1.75,
+    -1.55,
+    0.0,
+    0.8
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "c-4",
+   "role": "store",
+   "position": [
+    -0.75,
+    1.75,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "c-5",
+   "role": "store",
+   "position": [
+    -1.75,
+    1.2,
+    0.0,
+    -2.0
+   ],
+   "extent": [
+    0.9,
+    0.7,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "trays",
+   "role": "top",
+   "position": [
+    -1.75,
+    -0.45,
+    0.0,
+    4.71238898038469
+   ],
+   "extent": [
+    1.7,
+    0.6,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "arc",
+   "at": [
+    1.45,
+    0.8,
+    1.3
+   ],
+   "radius": 4.5,
+   "strength": 1.2,
+   "colour": [
+    0.45,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "blue sparks that creep down the bone"
+  },
+  {
+   "kind": "glow",
+   "id": "arc-2",
+   "at": [
+    -1.25,
+    0.95,
+    0.9
+   ],
+   "radius": 4.0,
+   "strength": 0.9,
+   "colour": [
+    0.45,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "blue sparks that creep down the bone"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    0.3,
+    -2.2,
+    1.65
+   ],
+   [
+    0.0,
+    1.6,
+    0.8
+   ],
+   13
+  ],
+  "back": [
+   [
+    -0.4,
+    1.7,
+    1.7
+   ],
+   [
+    0.6,
+    -1.8,
+    0.7
+   ],
+   13
+  ]
+ },
+ "serves": [],
+ "people": [],
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "a box of silver rings and river coins behind the post"
+  },
+  {
+   "kind": "ingredient",
+   "what": "resin on the trays, and what grows in the wet"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.1656,
+   0.18,
+   0.2016
+  ],
+  "down": [
+   0.0828,
+   0.09,
+   0.1008
+  ],
+  "sides": [
+   0.12420000000000002,
+   0.135,
+   0.15120000000000003
+  ]
+ },
+ "arrival": [
+  0.0,
+  -2.25,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -2.781,
+   -3.612,
+   -0.233
+  ],
+  "hi": [
+   2.781,
+   2.781,
+   2.416
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/4bce4cbc02291285",
+   "mesh": "ARGSrdInCellar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: InCellar"
+  },
+  {
+   "id": "stilt-reed/4b2163371d3f6288",
+   "mesh": "ARGSrdLeafCellar",
+   "type": "DOOR",
+   "slot": "spike/cellar",
+   "position": [
+    0.0,
+    -245.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: the leaf of spike/cellar"
+  },
+  {
+   "id": "stilt-reed/867b7bb96b819b59",
+   "mesh": "ARGSrdTraysIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -122.5,
+    -31.5,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: trays"
+  }
+ ]
+}

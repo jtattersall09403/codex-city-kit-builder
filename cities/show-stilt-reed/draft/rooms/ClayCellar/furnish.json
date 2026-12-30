@@ -1,0 +1,161 @@
+{
+ "room": "ClayCellar",
+ "kind": "store",
+ "about": "A round room of baked clay where the bone posts end. The tribe cured rubber in its warmth. Nobody stays long.",
+ "whose": "the Hutan-Tzel",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "c-1"
+   },
+   "why": "sap, sealed with clay",
+   "pose": [
+    2.15,
+    -0.35,
+    0.0,
+    4.712
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "c-2"
+   },
+   "why": "sap, half used",
+   "pose": [
+    2.05,
+    -1.0,
+    0.0,
+    4.342
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "jar-3",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "c-3"
+   },
+   "why": "empty",
+   "pose": [
+    1.75,
+    -1.55,
+    0.0,
+    3.942
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "box",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "c-4"
+   },
+   "why": "what was hidden and not fetched",
+   "contents": "valuables",
+   "lock": 2,
+   "owner": "the Hutan-Tzel",
+   "pose": [
+    -0.75,
+    1.75,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "c-5"
+   },
+   "why": "clay dust for the rollers",
+   "pose": [
+    -1.75,
+    1.2,
+    0.0,
+    1.142
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "tray",
+   "role": "goods",
+   "put": {
+    "on": "trays"
+   },
+   "goods": "tools",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:080CB0",
+    "King of the Murkmire.esp:0A3261",
+    "King of the Murkmire.esp:0A3262",
+    "Skyrim.esm:034CDD"
+   ],
+   "why": "sap rolled thin, and bone meal"
+  },
+  {
+   "id": "lost",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "goods": "stores",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:012FDF",
+    "King of the Murkmire.esp:0009B8"
+   ],
+   "why": "a skull, a bucket and snail slime",
+   "wide": 0.8,
+   "pose": [
+    0.877,
+    2.075,
+    0.0,
+    6.1987
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "cellar-walls",
+   "at": "zone:A",
+   "why": "a wall of clay that sweats: nothing would hang on it",
+   "wall": "n"
+  },
+  {
+   "id": "cellar-w",
+   "at": "zone:A",
+   "why": "the same",
+   "wall": "w"
+  },
+  {
+   "id": "cellar-e",
+   "at": "zone:A",
+   "why": "the same",
+   "wall": "e"
+  },
+  {
+   "id": "cellar-s",
+   "at": "zone:A",
+   "why": "the way in",
+   "wall": "s"
+  }
+ ]
+}

@@ -1,0 +1,500 @@
+{
+ "shell": "RoseHouse",
+ "slot": "steps/rose",
+ "title": "The antiquary's house",
+ "turn": 0,
+ "about": "A shop below and a bedroom above, in rose plaster. The antiquary buys what divers bring up out of the villas and sells it back to people who say that they are the families.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the antiquary"
+ },
+ "operator": "the antiquary",
+ "doors": [
+  {
+   "slot": "RoseHouse/1",
+   "base": "LeafPlank",
+   "kind": "entry",
+   "partner": "steps/rose",
+   "position": [
+    -0.8000000000003096,
+    -2.7,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.8000000000003096,
+    -1.4500000000000002,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.0,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    2.0,
+    2.6,
+    2.4
+   ],
+   "floor": 20.8,
+   "headroom": 2.4
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.0,
+    -2.6,
+    2.6
+   ],
+   "hi": [
+    2.0,
+    2.6,
+    5.3
+   ],
+   "floor": 20.8,
+   "headroom": 2.6999999999999997
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    -0.75,
+    0.55,
+    0.0,
+    3.141592653589793
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.95
+   ],
+   "built": true
+  }
+ ],
+ "windows": [
+  {
+   "at": [
+    0.9999999999992619,
+    -2.7,
+    1.4
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.4,
+    0.4
+   ],
+   "size": [
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    2.1,
+    0.69999999999937,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -2.1,
+    0.7000000000003705,
+    1.4
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -5.000444502911705e-13,
+    -2.7,
+    4.075
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.7,
+    0.475
+   ],
+   "size": [
+    1.4,
+    0.95
+   ]
+  },
+  {
+   "at": [
+    2.1,
+    -1.1000000000002963,
+    4.0
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -2.1,
+    -0.8999999999993333,
+    4.0
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.7,
+    4.0
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    0.9999999999992619,
+    -2.35,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    1.75,
+    0.69999999999937,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    -1.75,
+    0.7000000000003705,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-4",
+   "at": [
+    -5.000444502911705e-13,
+    -2.35,
+    4.075
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-5",
+   "at": [
+    1.75,
+    -1.1000000000002963,
+    4.0
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-6",
+   "at": [
+    -1.75,
+    -0.8999999999993333,
+    4.0
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-7",
+   "at": [
+    5.000015876532004e-13,
+    2.35,
+    4.0
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    -1.3,
+    -2.35,
+    1.7
+   ],
+   [
+    0.4,
+    1.6,
+    1.0
+   ],
+   14
+  ],
+  "counter": [
+   [
+    -1.6,
+    2.2,
+    1.7
+   ],
+   [
+    1.0,
+    -1.8,
+    0.9
+   ],
+   14
+  ],
+  "above": [
+   [
+    1.5,
+    -2.2,
+    4.3
+   ],
+   [
+    -1.4,
+    1.4,
+    3.3
+   ],
+   14
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "the antiquary",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "trade",
+   "what": "heirlooms and old Imperial armour from the drowned villas, and picks and rope to go and find more"
+  },
+  {
+   "kind": "treasure",
+   "what": "the best piece, in the locked chest at the foot of the bed"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  -0.8000000000003096,
+  -1.4500000000000002,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -2.735,
+   -3.353,
+   -0.2
+  ],
+  "hi": [
+   2.735,
+   3.353,
+   8.593
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/6728ce5ebd285047",
+   "mesh": "ARGSrdInRose",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: InRose"
+  },
+  {
+   "id": "stilt-reed/3ed7fd592ea8e0c1",
+   "mesh": "ARGSrdStairRose",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    99.4,
+    15.4,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: StairRose"
+  },
+  {
+   "id": "stilt-reed/68ce3befbd4d379f",
+   "mesh": "ARGSrdLeafPlank",
+   "type": "DOOR",
+   "slot": "steps/rose",
+   "position": [
+    -56.0,
+    -189.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: the leaf of steps/rose"
+  },
+  {
+   "id": "stilt-reed/94ff8d62aea76105",
+   "mesh": "ARGSrdCounterRose",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -52.5,
+    38.5,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: counter"
+  }
+ ]
+}

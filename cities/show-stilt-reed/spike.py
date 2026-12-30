@@ -140,7 +140,7 @@ def naga(s, g):
     p = (SKULL[0], SKULL[1]+8.4*.42-.04)
     s.door("spike/skull", "SkullRoom", "LeafSkull", lambda: leaf(NAGA, 1.08, 1.90, "hide", 5), (*p, zs), math.pi, "the hide at the back of the skull", out=1.2)
     s.put("SkullStep", lambda: frame.deck(2.4, 1.2, who=NAGA, seed=8), (p[0], p[1]+.75, zs-.02), 0, "step before the skull")
-    s.put("Jaw", lambda: bone.jaw(6.4, 3.4), (13.4, -11.5, -.05), math.pi+.35, "the jaw, their landing")
+    s.put("Jaw", lambda: bone.jaw(6.4, 3.4), (13.4, -11.5, .22), math.pi+.35, "the jaw, their landing")
     for i in range(5):          # the street: planks on the mire
         s.put(f"Street{i % 2}", lambda i=i: frame.deck(2.4, 3.0, who=NAGA, seed=20+i, beams=False), (RIBS, -6.2+2.95*i, z0+.32-.01*(i % 2)), 0, f"the street under the spine {i}")
     for i, x in enumerate((15.6, 18.0, 20.4)):
@@ -173,4 +173,5 @@ def naga(s, g):
 
 ROOMS = {}
 HOUR = "storm"
+EXPOSURE = 1.3
 VIEWS = dict(channel=((1.5, -24, 1.7), (-1, 6, 5), 20), post=((-3.5, -9, 1.8), (-18, 2, 6), 22), gate=((-23.5, 24.5, 3.0), (-18, 4, 5), 22), yard=((-11.5, -1, 2.9), (-22, 1, 3.5), 20), ribs=((11, 1, 2.0), (25, -4, 3.6), 22), street=((24.0, 6.6, 2.4), (24, -8, 2.2), 20), skull=((14.5, -17, 1.8), (24, -11, 2.2), 26), air=((-2, -46, 26), (2, 0, 2), 26))

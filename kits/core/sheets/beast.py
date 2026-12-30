@@ -26,7 +26,7 @@ class Beast:
     bone: tuple = (196, 180, 146)
     black: tuple = (46, 44, 48)
     sheen: tuple = (78, 88, 104)          # what black bone turns to where it is rubbed
-    scraped: tuple = (172, 122, 70)
+    scraped: tuple = (156, 118, 80)
     scale: tuple = (66, 58, 50)
     croc: tuple = (106, 94, 60)
     eel: tuple = (112, 84, 54)

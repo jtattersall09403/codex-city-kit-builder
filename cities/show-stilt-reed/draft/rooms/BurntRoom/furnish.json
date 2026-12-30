@@ -1,0 +1,210 @@
+{
+ "room": "BurntRoom",
+ "kind": "home",
+ "about": "One charred room off the covered street, its own coals in the middle of the wall. A smith who splits black glass lives here.",
+ "whose": "the smith's family",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "the family's",
+   "contents": "household",
+   "owner": "the smith's family",
+   "lock": 1,
+   "pose": [
+    -0.324,
+    -1.405,
+    0.0,
+    3.185
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "table",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "why": "one bowl each",
+   "pose": [
+    -1.826,
+    0.288,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "right",
+    "gap": 0.06
+   },
+   "why": "his",
+   "user": "the glass-splitter",
+   "pose": [
+    -1.826,
+    1.08,
+    0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.9
+   },
+   "why": "water: a hot flake goes in it",
+   "pose": [
+    1.387,
+    1.497,
+    0.0,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.62,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "over the table",
+   "pose": [
+    0.678,
+    0.24,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "board",
+   "piece": "smith's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.28,
+    "height": 1.55
+   },
+   "why": "tongs and wedges",
+   "pose": [
+    2.26,
+    0.922,
+    1.242,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70F2"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "hearth",
+    "side": "left",
+    "gap": 0.2
+   },
+   "why": "mine props, the last of them",
+   "pose": [
+    -0.471,
+    -1.15,
+    0.0,
+    3.142
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "token",
+   "piece": "narrow rail for tokens and cords",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.6
+   },
+   "why": "a cord for each who went down",
+   "pose": [
+    -0.078,
+    -1.617,
+    1.375,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70EB"
+  },
+  {
+   "id": "glass",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the smith's family",
+   "amount": "full",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:033760",
+    "Skyrim.esm:0800E4"
+   ],
+   "why": "black glass, a blade and leather to bind it"
+  },
+  {
+   "id": "bowls",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the smith's family",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Here There Be Monsters - Curse of Cipactli.esp:805D0E",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "chowder and a beaker"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "burnt-w",
+   "at": "zone:A",
+   "why": "the table and the smoke",
+   "wall": "w"
+  },
+  {
+   "id": "burnt-n",
+   "at": "zone:A",
+   "why": "the door, and the gallery beyond it",
+   "wall": "n"
+  }
+ ]
+}

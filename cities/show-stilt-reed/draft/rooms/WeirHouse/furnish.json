@@ -1,0 +1,337 @@
+{
+ "room": "WeirHouse",
+ "kind": "home",
+ "about": "One long round-backed room over its own pool. A grandmother, her son and his wife rear gars here; the hatch goes down to the fish.",
+ "whose": "the weir-keepers",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "at": "berth-n",
+    "side": "left",
+    "gap": 0.1
+   },
+   "why": "the family's clothes and silver, by the grandmother's head",
+   "owner": "the weir-keepers",
+   "contents": "household",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    -0.388,
+    4.1,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "shelf",
+   "piece": "narrow shop shelves",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.1
+   },
+   "why": "what they sell to whoever ties up: clubs, hooks, smoked fish",
+   "pose": [
+    2.62,
+    2.8,
+    0.0,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70E4"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.86
+   },
+   "why": "salt for the catch",
+   "owner": "the weir-keepers",
+   "contents": "stores",
+   "pose": [
+    2.591,
+    -2.501,
+    0.0,
+    4.712
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "at": "barrel",
+    "side": "left",
+    "gap": 0.1
+   },
+   "why": "fish oil for the lamp",
+   "pose": [
+    2.591,
+    -1.786,
+    0.0,
+    4.712
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "at": "hearth",
+    "side": "left",
+    "gap": 0.2
+   },
+   "why": "driftwood, dry",
+   "pose": [
+    0.9,
+    0.171,
+    0.0,
+    1.571
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "table",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "over the table, where the mending is done",
+   "pose": [
+    1.016,
+    -1.1,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "mat",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "at": "berth-w",
+    "side": "front",
+    "gap": 0.1
+   },
+   "why": "a mat to stand on",
+   "pose": [
+    -0.641,
+    3.05,
+    0.0,
+    1.571
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "herbs",
+   "piece": "drying frost mirriam",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.7,
+     0.72
+    ],
+    "foot": 1.95
+   },
+   "why": "for the pot",
+   "pose": [
+    1.477,
+    2.067,
+    1.95,
+    0.0
+   ],
+   "form": "Skyrim.esm:034D2C"
+  },
+  {
+   "id": "fish",
+   "piece": "hanging fish",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.45,
+     0.62
+    ],
+    "foot": 1.95
+   },
+   "why": "the best of the week, in the smoke",
+   "pose": [
+    -0.346,
+    1.128,
+    1.95,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "the morning's catch goes in it",
+   "pose": [
+    -2.56,
+    -2.31,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "basket",
+    "side": "front",
+    "gap": 0.12
+   },
+   "why": "a line for the trap",
+   "pose": [
+    -1.812,
+    -2.31,
+    0.0,
+    1.571
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "star",
+   "piece": "woven star",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.7
+   },
+   "why": "she wove it the year her son was hatched",
+   "pose": [
+    -2.83,
+    0.887,
+    1.363,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
+  },
+  {
+   "id": "supper",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Journey to Baan Malur.esp:1E4816",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "why": "rice, eel and a beaker for each"
+  },
+  {
+   "id": "wares",
+   "role": "goods",
+   "put": {
+    "on": "shelf"
+   },
+   "goods": "for sale",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:440027",
+    "King of the Murkmire.esp:0FD88D",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDD",
+    "Skyrim.esm:0800E4"
+   ],
+   "why": "gar scales, teeth and smoked ray"
+  },
+  {
+   "id": "bed-n",
+   "role": "goods",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.4
+   },
+   "goods": "household",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:012FE8"
+   ],
+   "why": "her flute and her basket",
+   "wide": 0.7,
+   "pose": [
+    -2.618,
+    -0.696,
+    0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "tools",
+   "role": "goods",
+   "put": {
+    "on": "bench-e"
+   },
+   "goods": "tools",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Journey to Baan Malur.esp:04EF1F",
+    "King of the Murkmire.esp:080CB0",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "resin for the seams, a knife"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "weir-s",
+   "at": "zone:A",
+   "why": "the door and the light through it",
+   "wall": "s"
+  },
+  {
+   "id": "pool-ledge",
+   "at": "zone:P",
+   "why": "the ledge is walked wet: nothing stands on it but what is wanted now",
+   "wall": "e"
+  },
+  {
+   "id": "pool-wall",
+   "at": "zone:P",
+   "why": "a wall of wattle over the water",
+   "wall": "w"
+  }
+ ]
+}

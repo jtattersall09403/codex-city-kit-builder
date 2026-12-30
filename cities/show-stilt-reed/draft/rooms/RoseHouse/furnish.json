@@ -1,0 +1,435 @@
+{
+ "room": "RoseHouse",
+ "kind": "home",
+ "about": "A shop below and a bedroom above, in rose plaster. The antiquary buys what divers bring up out of the villas and sells it back to people who say that they are the families.",
+ "whose": "the antiquary",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "shelves",
+   "piece": "wide shop shelves",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.3
+   },
+   "why": "what the water gave back",
+   "pose": [
+    -0.551,
+    2.409,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70E6"
+  },
+  {
+   "id": "case",
+   "piece": "narrow tall book shelves",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "ledgers: who lost what, and where it lay",
+   "pose": [
+    -1.783,
+    -0.148,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70B2"
+  },
+  {
+   "id": "armour",
+   "piece": "armour stand",
+   "role": "dressing",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.88
+   },
+   "why": "a centurion's, less one plate",
+   "pose": [
+    1.788,
+    -1.726,
+    0.0,
+    4.712
+   ],
+   "form": "SolsthDungeonPack.esp:165CD5"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "counter",
+    "side": "back",
+    "gap": 0.12,
+    "slide": -0.5
+   },
+   "why": "hers",
+   "user": "the antiquary",
+   "pose": [
+    -1.063,
+    1.224,
+    0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "counter",
+    "where": [
+     0.4,
+     0.5
+    ],
+    "foot": 1.78
+   },
+   "why": "to look at a stone by",
+   "pose": [
+    -0.92,
+    0.55,
+    1.78,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "at": "counter",
+    "side": "front",
+    "gap": 0.15
+   },
+   "why": "for the customer",
+   "pose": [
+    -0.75,
+    -1.044,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "paint",
+   "piece": "painting",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.16,
+    "height": 1.55
+   },
+   "why": "somebody's grandmother: nobody has asked for her",
+   "pose": [
+    1.939,
+    -0.322,
+    1.212,
+    4.712
+   ],
+   "form": "Wyrmstooth.esp:5A6C6E"
+  },
+  {
+   "id": "jar",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "why": "from the third villa on the left",
+   "pose": [
+    0.709,
+    2.239,
+    0.0,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "bed",
+   "piece": "saxhleel bed",
+   "role": "bed",
+   "put": {
+    "against": "w",
+    "in": "zone:B",
+    "along": 0.55
+   },
+   "why": "she sleeps over her stock",
+   "user": "the antiquary",
+   "must": true,
+   "pose": [
+    -1.203,
+    0.118,
+    2.6,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0259DB"
+  },
+  {
+   "id": "strong",
+   "piece": "fine chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:B",
+    "along": 0.09
+   },
+   "why": "the pieces that are not shown",
+   "contents": "valuables",
+   "lock": 4,
+   "owner": "the antiquary",
+   "pose": [
+    -1.634,
+    -1.532,
+    2.6,
+    1.571
+   ],
+   "form": "Skyrim.esm:0D8831"
+  },
+  {
+   "id": "drawers",
+   "piece": "chest of drawers",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:B",
+    "along": 0.6
+   },
+   "why": "clothes",
+   "contents": "clothes",
+   "owner": "the antiquary",
+   "pose": [
+    0.27,
+    2.344,
+    2.6,
+    0.0
+   ],
+   "form": "Skyrim.esm:0C4D4E"
+  },
+  {
+   "id": "mirror",
+   "piece": "mirror",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.6,
+    "height": 1.75
+   },
+   "why": "silvered in Gideon",
+   "pose": [
+    0.778,
+    2.516,
+    3.86,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:2E4CBE"
+  },
+  {
+   "id": "desk",
+   "piece": "narrow table",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.72
+   },
+   "why": "where she cleans the finds",
+   "pose": [
+    -0.365,
+    -2.32,
+    2.6,
+    3.142
+   ],
+   "form": "Skyrim.esm:0CE783"
+  },
+  {
+   "id": "chair",
+   "piece": "saxhleel chair",
+   "role": "seat",
+   "put": {
+    "at": "desk",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "for the cleaning",
+   "user": "the antiquary",
+   "pose": [
+    -0.365,
+    -1.679,
+    2.6,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0259E4"
+  },
+  {
+   "id": "lamp-b",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:B",
+    "where": [
+     0.45,
+     0.35
+    ],
+    "foot": 1.95
+   },
+   "why": "over the desk and the bed",
+   "pose": [
+    -0.451,
+    -0.66,
+    4.55,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "mat-b",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "at": "bed",
+    "side": "front",
+    "gap": 0.1
+   },
+   "why": "by the bed",
+   "pose": [
+    0.179,
+    0.118,
+    2.6,
+    1.571
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "cloth",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:B",
+    "along": 0.12,
+    "height": 1.6
+   },
+   "why": "indigo, from the coast",
+   "pose": [
+    -1.908,
+    -1.795,
+    3.65,
+    1.571
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "shown",
+   "role": "goods",
+   "put": {
+    "on": "shelves"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0C5348",
+    "Journey to Baan Malur.esp:0DB1A8",
+    "Skyrim.esm:0319E4",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BE0",
+    "Journey to Baan Malur.esp:07DC85"
+   ],
+   "why": "a glazed bowl, an ewer, a skull with a gold tooth"
+  },
+  {
+   "id": "ledger",
+   "role": "goods",
+   "put": {
+    "on": "case"
+   },
+   "goods": "papers",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "King of the Murkmire.esp:0F26BF",
+    "Journey to Baan Malur.esp:0D0B68",
+    "Skyrim.esm:04C3C8"
+   ],
+   "why": "ledgers, a chart and ink"
+  },
+  {
+   "id": "counter-top",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:063B44",
+    "Skyrim.esm:00000A",
+    "King of the Murkmire.esp:03611A"
+   ],
+   "why": "a sapphire, a coin, picks and a certificate that she wrote herself"
+  },
+  {
+   "id": "find",
+   "role": "goods",
+   "put": {
+    "on": "desk"
+   },
+   "goods": "tools",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0AEBF7",
+    "Skyrim.esm:05ACE3",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "Journey to Baan Malur.esp:0DB1A6"
+   ],
+   "why": "a blade half cleaned, and soap"
+  },
+  {
+   "id": "book",
+   "role": "goods",
+   "put": {
+    "on": "drawers"
+   },
+   "goods": "household",
+   "owner": "the antiquary",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:01ACB9",
+    "Skyrim.esm:0B9BE0"
+   ],
+   "why": "a book and a candle"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "stair-n",
+   "at": "zone:A",
+   "why": "the stair goes up along it",
+   "wall": "e"
+  },
+  {
+   "id": "rose-e",
+   "at": "zone:B",
+   "why": "the stair comes up here",
+   "wall": "e"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+"""Scene 4: two harbours face each other. West, a corner of Archon: the Company's brick arcade with its doors under water and a stilt house on its roof. East, the Topal coast: half a ship for a house, a slip, a haul-wheel, fires in the ground."""
+import base  # noqa: F401
+from base import *  # noqa: F403
+
+ROOF = House(ARCHON, square(4.8, 4.8), [Door(0, 1.3), Win(0, 3.4), Win(1, 2.4), Win(3, 2.4), Win(2, 2.4)], roof="flare", over=.9, pitch=.95, high=2.4, seed=31)
+NB, BAYW, X0 = 5, 4.8, -26.
+QZ, RZ = 1.2, 4.4
+HULLAT = (17.4, 9.0, 1.3)
+HTURN = math.pi+.42
+HULL = dict(l=12.6, b=5.2, d=2.75, cut=.24, enddoor=0., post=.6, seed=2)
+
+
+def ground(x, y):
+    west = np.where(y > -.2, np.interp(y, [-.2, 0, 6.2, 9, 20, 46], [-3., -3., 1.0, 1.4, 1.9, 2.6]), -3.0)
+    e = x-6.2+.9*np.sin(y*.21)
+    east = np.interp(e, [-6, -1, 3, 6.5, 10, 16, 46], [-3.0, -2.6, -.9, .45, .95, 1.3, 2.2])+.09*np.sin(x*1.1)*np.cos(y*.9)
+    return np.where(x < 0, np.maximum(west, np.where(x > -4, east, -9)), np.maximum(east, np.where(y > 8, np.interp(x, [0, 6], [1., -3]), -9)))
+
+
+def turned(p, a, at):
+    c, s = math.cos(a), math.sin(a)
+    return at[0]+c*p[0]-s*p[1], at[1]+s*p[0]+c*p[1]
+
+
+def build():
+    s = Site("harbour")
+    g = lambda x, y: float(ground(x, y))
+    for i in range(NB):          # the arcade: quay before the first two bays, water before the rest
+        q = i < 2
+        s.put(f"Bay{'Q' if q else 'W'}{i % 2}", lambda i=i, q=q: old.bay(seed=i % 2, lower=not q, doorleaf=True, back=True), (X0+BAYW*i, 0, 0), 0, f"arcade bay {i}", kind="building")
+    s.put("BayEnd", endwall, (X0+BAYW*NB, 0, 0), 0, "the arcade's end", kind="building")
+    s.put("BayEndW", lambda: endwall(-1), (X0, 0, 0), 0, "the arcade's west end", kind="building")
+    for i in range(2):
+        s.put("Quay", lambda: old.quay(4.8, 4.2, QZ), (X0+BAYW*i, 0, 0), 0, f"quay {i}")
+    s.put("WaterStair", lambda: old.waterstair(3.6, QZ, -3.), (X0+2.4, -4.2, 0), 0, "the water stairs")
+    vx = X0+BAYW*2.5
+    s.put("DeckVault", lambda: frame.deck(9.6, 2.4, who=ARCHON, edges="s", gaps=[("s", 3.0, 4.6)], seed=2), (vx+2.4-2.4+2.4, -1.25, QZ), 0, "the timber landing before the vaults")
+    s.put("LegsVault", lambda: frame.piles([(x, -2.2) for x in (vx-2.1, vx+.9, vx+3.9, vx+6.9)], -3., ARCHON, 0., top=QZ-.26), (0, 0, 0), 0, "legs of the timber landing")
+    for i in range(NB):          # one door leads in; the others are stores that another place opens: here each has its leaf, and only these two are used
+        x = X0+BAYW*i+2.4
+        if i == 2:
+            s.door("harbour/vault", "Vault", "LeafVault", lambda: leaf(ARCHON, 1.3, 2.12, "plank", 3), (x, .87, QZ+.01), 0., "the warehouse's upper door", out=1.7)
+        else:
+            s.put("Shut", shut, (x, .84, QZ), 0, f"a store's shut hatch {i}")
+    s.door("harbour/vault-under", "Vault", "LeafUnder", under, (vx, .86, -3.0), 0., "the warehouse's door under the water", partner="Vault/arch", out=2.4)
+    for i in range(2, NB):
+        if i != 2:
+            s.put("LeafUnder", under, (X0+BAYW*i+2.4, .86, -3.0), 0, f"a store's door under the water {i}")
+        s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i, -1.1, -3.0), i, f"lamp stone on the harbour floor {i}")
+        s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -1.85), (.50, .95, .85), 5.5, 1.1, "the lamp stone")
+    s.put("BenchFloor", lambda: old.bench(1.9, 1, shrine=True), (-8.5, -5.8, -3.0), .3, "bench and shrine on the harbour floor")
+    s.put("BenchFloor2", lambda: old.bench(1.9, 2), (-13.5, -6.6, -3.0), -.2, "a bench on the harbour floor")
+    s.put("StairRoof", lambda: frame.stair(3.2, 3.2, 1.2, ARCHON, "n"), (X0-3.4, -1.2, QZ), 0, "stair to the roof road")
+    s.put("DeckStair", lambda: frame.deck(2.4, 2.4, who=ARCHON, edges="ws", seed=8), (X0-4.6, -1.2, QZ), 0, "landing of the roof stair")
+    s.put("DeckStair2", lambda: frame.deck(2.4, 4.2, who=ARCHON, edges="", seed=9), (X0-4.6, -4.4, QZ), 0, "the quay's timber end")
+    s.put("QuayEnd", lambda: old.quay(4.8, 4.2, QZ, rings=False), (X0-4.8+.0, 0, -.02), 0, "quay, its west end")
+    s.put("LegsStair", lambda: frame.piles([(X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6)], -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0), 0, "legs of the quay's timber end")
+    # the town on the roof
+    hx, hz = X0+BAYW*2.3, RZ+1.2
+    s.put("RoofHouse", lambda: outside(ROOF), (hx, 3.3+.9, hz), 0, "the stilt house on the roof", kind="building")
+    s.put("RoofPorch", lambda: frame.deck(4.8, 1.2, who=ARCHON, edges="e", seed=3), (hx, 1.2, hz), 0, "its porch")
+    s.put("RoofLegs", lambda: frame.piles([(hx+x, y) for x in (-2.2, 0, 2.2) for y in (.8, 1.9, 4.1, 5.6)], RZ, ARCHON, -9, top=hz-.2, brace=False, r=.10), (0, 0, 0), 0, "its short legs")
+    s.put("RoofStair", lambda: frame.stair(1.2, 1.2, 1.1, ARCHON, "s"), (hx-2.4-1.2, 1.2, RZ), 0, "its stair")
+    d = ROOF.doors()[0][1]
+    s.door("harbour/roof", "RoofHouse", "LeafMat", lambda: leaf(ARCHON, 1.1), (hx+d[0], 4.2+d[1], hz+.01), d[3], "the roof house's door", out=.75)
+    s.put("RoofShade", lambda: works.canopy(3.2, 2.4, DYES, "indigo", WOOD, REED, high=2.5, bury=.02), (X0+BAYW*3.9, 2.4, RZ), 0, "an awning on the roof road")
+    s.put("RoofCounter", lambda: gear.counter(2.2, .7, ARCHON, 2, "mat"), (X0+BAYW*3.9, 1.9, RZ), 0, "the pearl-seller's counter")
+    s.put("RoofLamp", lambda: gear.lamp(ARCHON, "post"), (X0+BAYW*.6, .55, RZ), 0, "lamp on the roof road")
+    s.put("RoofLamp", None, (X0+BAYW*4.7, .55, RZ), 0, "lamp on the roof road, east")
+    s.put("Hoist", hoist, (X0+BAYW*1.6, .1, RZ), 0, "the hoist over the quay")
+    s.put("QuayLamp", lambda: gear.lamp(ARCHON, "post"), (X0+7.0, -3.4, QZ), math.pi/2, "lamp on the quay")
+    for i, x in enumerate((X0+.8, X0+5.2, X0+9.2)):
+        s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")
+    s.put("Lighter", lambda: works.boat(6.4, 1.9, .7, WOOD, "lapped", REED, seats=2), (X0+7.6, -6.0, 0), .05, "a lighter at the quay")
+    east(s, g)
+    base.green(s, ground, (-46, 8, 46, 44), 60, 15, keep=[(8, 0, 34, 26), (-30, -1, 0, 9)], trees=.34)
+    return s
+
+
+def endwall(side=1):
+    m = Mesh()
+    f = mesh.Face(V(0, 0, -3), V(0, 6, -3), V(0, 0, 4.4), V(0, 6, 4.4)) if side > 0 else mesh.Face(V(0, 6, -3), V(0, 0, -3), V(0, 6, 4.4), V(0, 0, 4.4))
+    for a, b in ((-3, -.05), (-.05, .45), (.45, 4.4)):
+        y = (0, 6) if side > 0 else (6, 0)
+        P = [V(0, y[0], a), V(0, y[1], a), V(0, y[1], b), V(0, y[0], b)]
+        m.quad("SrBrick", *P, f.uv(np.array([0, 6, 6, 0]), np.array([a, a, b, b])+3, "SrBrick"), np.clip(old.green(np.array(P), 0.), 0, 1))
+    m.box("SrBrick", (.05*side, 3., 4.4), (.24, 6., .62), col=.9, skip="b")
+    craft.member(m, V(.05*side, -.1, 5.08), V(.05*side, 6.1, 5.08), .36, .13, old.STONE, "all", arris=.02)
+    for z in (4.08, 1.08):
+        craft.member(m, V(.05*side, 0, z), V(.05*side, 6, z), .22, .20, old.STONE, "all")
+    m.solid((-.15*side, 3, .7), (.3, 6, 7.4))
+    m.solid((.05*side, 3, 4.75), (.3, 6, .7))
+    m.box("SrBrick", (0, -.16, -3), (.62, .34, 6.9), col=.92)
+    m.box("SrWhite", (0, -.18, 3.9), (.70, .42, .16))
+    return m
+
+
+def shut():
+    """A store that is not in use: its door boarded over with three planks and a bar."""
+    m = Mesh()
+    m.add(leaf(ARCHON, 1.3, 2.12, "plank", 6))
+    for z in (.5, 1.2, 1.8):
+        craft.member(m, (-.82, -.10, z), (.82, -.10, z+.05), .035, .20, WOOD, "board2", up=(0, 0, 1), seed=int(z*9))
+    return m
+
+
+def under():
+    """A door for swimmers: slats with the water through them, copper straps, a ring in the middle."""
+    m = Mesh()
+    for i in range(9):
+        x = -1.2+.30*i
+        h = 1.5+.93*math.sqrt(max(0, 1-(x/1.3)**2))
+        craft.member(m, (x, 0, 0), (x, 0, h-.03), .19, .05, WOOD, works.BOARDS[i % 4], arris=.006, up=(0, 1, 0), col=np.array([.55, .66, .52]), seed=i)
+    for z in (.35, 1.35):
+        craft.member(m, (-1.28, -.05, z), (1.28, -.05, z), .02, .12, base.COPPER_(), "strap", up=(0, 0, 1), arris=0)
+    craft.rope(m, [V(.13*math.cos(a), -.10, 1.05+.13*math.sin(a)) for a in np.linspace(0, 2*math.pi, 11)], .018, base.COPPER_(), "bar", sides=5, tail=False)
+    m.solid((0, 0, 1.2), (2.6, .12, 2.4))
+    return m
+
+
+def bollard():
+    m = Mesh()
+    craft.turned(m, (0, 0, -.1), Z, [(0, .20), (.12, .21), (.40, .15), (.52, .22), (.60, .20), (.66, .05)], old.STONE, "all", sides=10, col=.95)
+    craft.rope(m, [V(.20*math.cos(a), .20*math.sin(a), .22+.02*a/6.28) for a in np.linspace(0, 12.5, 22)], .024, REED, sides=5)
+    m.solid((0, 0, .3), (.36, .36, .6))
+    return m
+
+
+def hoist():
+    """A beam out over the quay from two posts on the roof's edge, a wheel at its end, its rope down to a sling and back to a windlass."""
+    m = Mesh()
+    for x in (-.5, .5):
+        craft.member(m, (x, .5, 0), (x, .5, 2.0), .18, .18, WOOD, "beam0", seed=int(x*4))
+        craft.member(m, (x, 1.7, 0), (x, .55, 1.5), .13, .13, WOOD, "beam1")
+        m.solid((x, .5, 1.), (.2, .2, 2.))
+    craft.member(m, (0, 2.0, 1.86), (0, -2.0, 2.36), .22, .26, WOOD, "beam0", col=.95)
+    craft.member(m, (-.7, .5, 2.02), (.7, .5, 2.02), .20, .18, WOOD, "beam1")
+    craft.member(m, (0, .5, .9), (0, -1.2, 2.10), .12, .14, WOOD, "beam1")
+    c = V(0, -1.85, 2.02)
+    craft.turned(m, c-V(.05, 0, 0), (1, 0, 0), [(0, .17), (.02, .18), (.04, .14), (.06, .14), (.08, .18), (.10, .17)], WOOD, "beam0", sides=12)
+    craft.pin(m, c-V(.12, 0, 0), c+V(.12, 0, 0), .025, IRON, "bar")
+    craft.turned(m, (-.42, .5, .85), (1, 0, 0), [(0, .09), (.84, .09)], WOOD, "beam1", sides=10)
+    for i in range(6):
+        craft.rope(m, [V(-.18+.06*i, .5+.115*math.sin(a), .85+.115*math.cos(a)) for a in np.linspace(0, 6.28, 9)], .024, REED, sides=4, tail=False)
+    craft.rope(m, [V(.05, .42, .95), c+V(0, .06, .15), c+V(0, -.1, .11), c+V(0, -.16, 0), c+V(0, -.16, -3.4)], .022, REED, sides=5)
+    b = c+V(0, -.16, -3.4)
+    for s_ in (-1, 1):
+        craft.rope(m, [b, b+V(s_*.4, 0, -.5)], .016, REED, sides=4, tail=False)
+    m.add(wares.crate("roots", WOOD, GOODS, .72, .52, .46), tuple(b+V(0, 0, -1.0)))
+    for s_ in (-1, 1):
+        craft.rope(m, [b+V(s_*.4, 0, -.5), b+V(s_*.37, 0, -1.02), b+V(0, 0, -1.04)], .016, REED, sides=4, tail=False)
+    return m
+
+
+def east(s, g):
+    hx, hy, hz = HULLAT
+    s.put("Hull", lambda: ship.hull(**HULL), (hx, hy, hz), HTURN, "half a ship, upside down", kind="building")
+    s.put("HullFloor", lambda: frame.deck(10.4, 5.4, who=SOUL, seed=2), (*turned((1.2, 0), HTURN, (hx, hy)), hz-.02), HTURN, "the hull's floor")
+    s.put("HullLegs", lambda: frame.piles([turned((x, y), HTURN, (hx, hy)) for x in (-3.4, -.6, 2.2, 5.0) for y in (-2.3, 2.3)], g, SOUL, 0., top=hz-.26, brace=False), (0, 0, 0), 0, "the hull's legs")
+    dx = HULL["l"]*(HULL["cut"]-.5)
+    p = turned((dx, 0), HTURN, (hx, hy))
+    s.door("harbour/hull", "HullHouse", "LeafShip", lambda: leaf(SOUL, 1.12, 2.05, "plank", 8), (*p, hz+.01), HTURN-math.pi/2, "the door in the sawn end", out=1.3)
+    s.put("HullStep", lambda: frame.deck(2.4, 2.4, who=SOUL, edges="n", seed=6), (*turned((dx-1.25, 0), HTURN, (hx, hy)), hz), HTURN, "the hull's step")
+    s.put("HullStair", lambda: frame.stair(hz-.62, .9, 1.4, SOUL, ""), (*turned((dx-2.45-.9, 0), HTURN, (hx, hy)), .62), HTURN, "the hull's stair")
+    s.put("SideWall", lambda: ship.hullside(4.8, 2.9, holes=[(1.5, 1.6, .24), (3.5, 1.6, .24)], seed=3), (21.6, 14.8, g(22, 15)), .1, "a ship's side for a wall")
+    s.put("SideWall2", lambda: ship.hullside(4.8, 2.5, seed=4), (26.4, 15.3, g(27, 15.5)), .1, "a ship's side for a wall, east")
+    s.put("HullRoof", lambda: ship.hullroof(), (26.4, 8.2, g(26.4, 8.2)), math.pi/2+.25, "the other half of the ship, a roof for the smith", kind="building")
+    s.put("MastA", lambda: ship.mast(12., .22, .10, (8.2, 6.4), seed=1), (12.4, 1.6, g(12.4, 1.6)), .5, "a mast with its yard")
+    s.put("MastB", lambda: ship.mast(9.5, .18, -.12, None, seed=2), (20.4, .6, g(20, .6)), .2, "a leaning mast")
+    s.put("MastC", lambda: ship.mast(8.5, .17, .06, None, seed=3), (14.6, -5.0, g(14.6, -5)), 1.2, "a mast, south")
+    a, b, c = (V(12.9, 2.8, 8.0), V(19.6, .4, 7.4), V(15.0, -4.7, 7.0))
+    s.put("NetTent", lambda: water.net([a, b, c+V(.3, .2, -.4), c+V(-.4, -.1, -.8)], 1.3, .55, .012), (0, 0, 0), 0, "nets hung from the masts")
+    s.put("Slip", lambda: ship.slip(8.4, 4.0, 1.7), (*turned((-3.6, 0), 0., (12.0, -9.0)), -.95), 0., "the slip of logs")
+    x, y = turned((7.4, 0), 0., (12.0, -9.0))
+    s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
+    s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((1.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
+    s.put("SlipBoat", lambda: works.boat(5.6, 1.7, .62, DARK, "lapped", REED, oars=False, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
+    for i, (px, py, r) in enumerate(((22.6, -1.4, 0), (30.6, .4, 1), (31.5, 12.0, 2))):
+        s.put(f"Embers{i}", lambda i=i: gear_embers(i), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
+        s.light(f"harbour/embers{i}", (px, py, g(px, py)+.8), (1., .36, .12), 6., 1.3, "the burning peat")
+    for i, (px, py, k) in enumerate(((24.4, 2.6, 1), (27.4, -3.4, 2), (31.0, 5.4, 1), (20.6, -4.4, 0))):
+        s.put(f"ColH{k}", lambda k=k: old.column((3.0, 2.2, 4.4)[k], .32, k != 2, seed=k+5), (px, py, g(px, py)), i, f"a white column {i}")
+    s.put("ColFallenH", lambda: old.column(3.4, .32, fallen=True, seed=8), (26.4, -.6, g(26, 0)-.1), 1.1, "a fallen column, east")
+    for key, make, px, py, a, what in (
+            ("TableShip", lambda: gear.table(1.6, .8, who=SOUL, kind="hatch"), 21.0, 5.2, .5, "a hatch cover for a table"),
+            ("SeatPlank", lambda: gear.seat(1.7, .36, .44, SOUL, "plank"), 20.8, 4.1, .5, "a plank to sit on"),
+            ("SeatPlank", None, 21.2, 6.3, .5, "a plank to sit on, north"),
+            ("FireEast", lambda: gear.hearth(1.3, 1.1, SOUL, seed=12), 18.4, 3.4, 0, "the haulers' fire"),
+            ("LampEastH", lambda: gear.lamp(SOUL, "post"), 13.4, 4.8, 0, "lamp by the hull")):
+        s.put(key, make, (px, py, g(px, py)), a, what)
+
+
+def gear_embers(i):
+    return burnt.embers(2.8+.4*i, 2.0, .75, i)
+
+
+ROOMS = {}
+HOUR = "dusk"
+EXPOSURE = 1.1
+VIEWS = dict(basin=((0, -26, 2.4), (2, 4, 3.4), 17), arcade=((-1.5, -9, 1.8), (-17, 1, 2.8), 20), quay=((-27.5, -3.4, 2.9), (-14, 0, 2.6), 18), roof=((-24.5, 1.4, 6.1), (-13, 3.4, 6.2), 18), hull=((8.2, 1.6, 2.1), (19, 8.6, 2.6), 20), yard=((23.6, -1.4, 2.8), (13, 6, 2.6), 18), slip=((7.4, -14.6, 1.9), (17, -5, 1.6), 20), smith=((22.4, 1.8, 2.7), (27.4, 11, 2.4), 20), air=((4, -44, 28), (-2, 2, 1), 22))

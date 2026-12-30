@@ -1,0 +1,320 @@
+{
+ "shell": "RoofHouse",
+ "slot": "harbour/roof",
+ "title": "A pilot's house on the roof",
+ "turn": 0,
+ "about": "A mat-walled room on short legs over the Company's arcade. A pilot lives here with her hatchling and knows every keel by its sound.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the pilot"
+ },
+ "operator": "the pilot",
+ "doors": [
+  {
+   "slot": "RoofHouse/1",
+   "base": "LeafMat",
+   "kind": "entry",
+   "partner": "harbour/roof",
+   "position": [
+    -1.1000000000002708,
+    -2.4,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -1.1000000000002708,
+    -1.15,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.1,
+    2.05
+   ],
+   "says": "out"
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.3,
+    -2.3,
+    0.0
+   ],
+   "hi": [
+    2.3,
+    2.3,
+    2.9
+   ],
+   "floor": 21.159999999999997,
+   "headroom": 2.9
+  }
+ ],
+ "uses": [],
+ "reserves": [],
+ "windows": [
+  {
+   "at": [
+    0.9999999999992917,
+    -2.4,
+    1.4
+   ],
+   "yaw": 0.0,
+   "turn": 0.0,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    2.4,
+    -5.000444502911705e-13,
+    1.4
+   ],
+   "yaw": 1.5707963267948966,
+   "turn": 1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    -2.4,
+    5.000444502911705e-13,
+    1.4
+   ],
+   "yaw": -1.5707963267948966,
+   "turn": -1.5707963267948966,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  },
+  {
+   "at": [
+    5.000444502911705e-13,
+    2.4,
+    1.4
+   ],
+   "yaw": 3.141592653589793,
+   "turn": 3.141592653589793,
+   "half": [
+    0.45,
+    0.4
+   ],
+   "size": [
+    0.9,
+    0.8
+   ]
+  }
+ ],
+ "walls": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    0.9999999999992917,
+    -2.05,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    2.05,
+    -5.000230189721854e-13,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    -2.05,
+    5.000658816101556e-13,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-4",
+   "at": [
+    5.000015876532004e-13,
+    2.05,
+    1.4
+   ],
+   "radius": 4.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.9,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the window"
+  }
+ ],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {
+  "door": [
+   [
+    -0.9,
+    -2.05,
+    1.7
+   ],
+   [
+    0.4,
+    1.7,
+    0.9
+   ],
+   14
+  ],
+  "back": [
+   [
+    1.9,
+    1.9,
+    1.7
+   ],
+   [
+    -1.6,
+    -1.5,
+    0.9
+   ],
+   14
+  ]
+ },
+ "serves": [],
+ "people": [
+  {
+   "who": "the pilot",
+   "at": "table",
+   "side": "front",
+   "does": "reads the harbour from her window"
+  }
+ ],
+ "gives": [
+  {
+   "kind": "passage",
+   "what": "a place in her boat"
+  },
+  {
+   "kind": "treasure",
+   "what": "a pearl in the votive bowl, which nobody should take"
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "arrival": [
+  -1.1000000000002708,
+  -1.15,
+  0.0,
+  0.0
+ ],
+ "bounds": {
+  "lo": [
+   -3.048,
+   -3.048,
+   -0.12
+  ],
+  "hi": [
+   3.048,
+   3.048,
+   5.448
+  ]
+ },
+ "refs": [
+  {
+   "id": "stilt-reed/71d0f96f7f845df3",
+   "mesh": "ARGSrdInRoof",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: InRoof"
+  },
+  {
+   "id": "stilt-reed/85f9e0c8e5a9838f",
+   "mesh": "ARGSrdLeafMat",
+   "type": "DOOR",
+   "slot": "harbour/roof",
+   "position": [
+    -77.0,
+    -168.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: the leaf of harbour/roof"
+  }
+ ]
+}

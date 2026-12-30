@@ -1,0 +1,198 @@
+{
+ "room": "PostHouse",
+ "kind": "home",
+ "about": "One small room over the heart of the maze. Two brothers sleep here in turn and watch the lane: when a fish has gone in, one of them drops the gate.",
+ "whose": "the gar-hunters",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "box",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.52
+   },
+   "why": "their own box",
+   "contents": "household",
+   "lock": 3,
+   "owner": "the gar-hunters",
+   "pose": [
+    -1.488,
+    0.067,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "box",
+    "side": "front",
+    "gap": 0.75
+   },
+   "why": "where the watch is kept",
+   "user": "the elder brother",
+   "pose": [
+    -0.228,
+    0.067,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.5,
+     0.42
+    ],
+    "foot": 1.95
+   },
+   "why": "covered when the lane is watched",
+   "pose": [
+    0.251,
+    -0.388,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.86
+   },
+   "why": "water",
+   "pose": [
+    -1.581,
+    0.818,
+    0.0,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "shelf",
+   "piece": "narrow wall shelf",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.93,
+    "height": 1.5
+   },
+   "why": "all they want within reach",
+   "pose": [
+    1.594,
+    0.842,
+    1.378,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70F6"
+  },
+  {
+   "id": "basket",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "at": "net-bed",
+    "side": "front",
+    "gap": 0.12,
+    "slide": 0.6
+   },
+   "why": "bait",
+   "pose": [
+    -0.612,
+    0.726,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "rug",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "zone:A",
+    "faces": "s"
+   },
+   "why": "it covers the slot they watch through",
+   "pose": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "spears",
+   "role": "goods",
+   "put": {
+    "on": "shelf"
+   },
+   "goods": "tools",
+   "owner": "the gar-hunters",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "Skyrim.esm:0800E4",
+    "King of the Murkmire.esp:080CB0"
+   ],
+   "why": "teeth for a club, a strip of leather and resin"
+  },
+  {
+   "id": "floor",
+   "role": "goods",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "goods": "household",
+   "owner": "the gar-hunters",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:012FE6"
+   ],
+   "why": "a bucket and a kettle",
+   "wide": 0.6,
+   "pose": [
+    1.238,
+    -0.63,
+    0.0,
+    4.7124
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "post-s",
+   "at": "zone:A",
+   "why": "the door",
+   "wall": "s"
+  },
+  {
+   "id": "post-n",
+   "at": "zone:A",
+   "why": "the net bed hangs across it",
+   "wall": "n"
+  }
+ ]
+}

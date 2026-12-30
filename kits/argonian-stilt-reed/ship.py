@@ -16,9 +16,9 @@ def lines(l, b, d):
     return at
 
 
-def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0, post=.55, cut=None, enddoor=None):
+def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0, post=.55, cut=None, enddoor=None, skirt=True, end=True):
     """A hull upside down along x, its rail at z = post, its keel at post + d: strakes, a tarred keel, patches of plank and lead. inside: the same from within, with its ribs. door: (side, s0, s1) cut in its flank with a framed way out
-    standing square to it; wins: [(side, s)] small ports. cut: only from this share of its length (a hull sawn in two). enddoor: a door's middle (y) in the boarded end. A low plank wall closes it from the floor (z = 0) to its rail."""
+    standing square to it; wins: [(side, s)] small ports. cut: only from this share of its length (a hull sawn in two). enddoor: a door's middle (y) in the boarded end. A low plank wall closes it from the floor (z = 0) to its rail; skirt=False leaves it open on its posts, end=False leaves the sawn end open."""
     m = Mesh()
     R = chance(("hull", seed))
     at = lines(l, b, d)
@@ -97,7 +97,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
     W = max(p[1] for p in e0)
     n = round(2*W/.27)
     n += (n % 2 == 0) and enddoor is not None
-    for i in range(n):
+    for i in range(n if end else 0):
         y0, y1 = -W+2*W*i/n, -W+2*W*(i+1)/n
         ym = (y0+y1)/2
         z1 = np.interp(abs(ym), [p[1] for p in e0], [p[2] for p in e0])
@@ -105,7 +105,9 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
         lo = 0. if enddoor is None or abs(ym-enddoor) > .62 else 2.09
         if z1-lo > .1:
             craft.member(m, V(x, ym, lo-.03*(lo == 0)), V(x, ym, z1+.02), (y1-y0)-.012, .05, wood, works.BOARDS[i % 4], arris=0, up=(1, 0, 0), col=R.uniform(.75, 1.05), seed=i)
-    if enddoor is None:
+    if not end:
+        pass
+    elif enddoor is None:
         m.solid((e0[0][0], 0, (post+d)*.42), (.14, 2*W, (post+d)*.84))
     else:
         x = e0[0][0]
@@ -116,7 +118,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
             craft.member(m, V(x, enddoor+s*.60, -.02), V(x, enddoor+s*.60, 2.16), .10, .16, wood, "beam0", up=(1, 0, 0), col=1.05, seed=s)
         craft.member(m, V(x, enddoor-.78, 2.14), V(x, enddoor+.78, 2.14), .20, .13, wood, "beam1", col=1.05)
     import house
-    for side in (-1, 1):          # the low wall under her rail
+    for side in (-1, 1) if skirt else ():          # the low wall under her rail
         r_ = [flip(at(s, 1.))*(1, side, 1) for s in S]
         for a, b_, sm in zip(r_[::2], r_[2::2], S[1::2]):
             if ds and side == door[0] and ds[0]-.03 < sm < ds[1]+.03:
@@ -126,7 +128,8 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
             house.planks(m, p[:2]*(1, f), q[:2]*(1, f), -.02, max(p[2], q[2])+.03, wood, seed, col=.9)
             m.solid((*(p+q)[:2]/2, post/2), (np.linalg.norm((q-p)[:2])+.05, .12, post+.1), math.atan2(*(q-p)[1::-1]))
     t = flip(at(1., 1.))
-    craft.member(m, V(t[0]-.05, 0, -.05), V(t[0]-.02, 0, t[2]+.3), .20, .24, wood, "beam0", col=.8)
+    if skirt:
+        craft.member(m, V(t[0]-.05, 0, -.05), V(t[0]-.02, 0, t[2]+.3), .20, .24, wood, "beam0", col=.8)
     if door:
         sd, a, b_ = door
         x0, x1 = l*(a-.5), l*(b_-.5)
@@ -188,7 +191,7 @@ def mast(high=11., r=.20, lean=0., yard=None, foot=-.6, who=SOUL, seed=0, name=T
         craft.bind(m, f+(t-f)*s, t-f, r*(1-.42*s), 5, REED, .017, col=.75)
     if name:
         p = f+(t-f)*((1.7-foot)/(high-foot))
-        craft.turned(m, p-(t-f)/np.linalg.norm(t-f)*.17, t-f, [(0, r*.99), (.01, r*1.03), (.33, r*1.02), (.34, r*.98)], WOOD, "board3", sides=10, col=1.15, cap=False)
+        craft.turned(m, p-(t-f)/np.linalg.norm(t-f)*.17, t-f, [(0, r*.99), (.01, r*1.03), (.33, r*1.02), (.34, r*.98)], WOOD, "board3", sides=10, col=.72, cap=False)
     if yard:
         h, L = yard
         c = f+(t-f)*((h-foot)/(high-foot))
@@ -238,4 +241,27 @@ def capstan(r=.52, high=1.7, bars=6, reach=2.4, who=SOUL, seed=0):
     craft.turned(m, (0, 0, .30+D), Z, [(0, .34), (.02, .38), (.24, .38), (.30, .22)], who.wood, "beam0", sides=12, col=.85)
     craft.hoop(m, (0, 0, .42+D), Z, .74, .74, .05, IRON, "strap")
     m.hull([V(r*1.3*math.cos(a), r*1.3*math.sin(a), z) for a in np.linspace(0, 6.28, 9) for z in (0, .2+D)])
+    return m
+
+
+def hullroof(l=10., b=4.6, d=2.2, high=2.35, cut=.30, who=SOUL, seed=5):
+    """The other half of the ship, stood higher on posts with its sawn end open: a roof for a smith, a market or a boat. z = 0 is the ground."""
+    m = Mesh()
+    kw = dict(l=l, b=b, d=d, post=high, cut=cut, who=who, seed=seed, skirt=False, end=False)
+    m.add(hull(**kw))
+    q = hull(inside=True, **kw)
+    m.add(q)
+    m.hulls, m.boxes = hull(**kw).hulls, []
+    at = lines(l, b, d)
+    for s in np.linspace(cut+.03, .90, 4):
+        for k in (-1, 1):
+            p = at(s, 1.)
+            x, y, z = p[0], k*(p[1]-.10), high+d-p[2]
+            works.pole(m, V(x, y*1.03, -.5), V(x, y, z+.10), .12, WOOD, seed=int(s*30)+k, sides=8, col=.85)
+            craft.bind(m, V(x, y, z-.12), Z, .12, 5, REED, .022)
+            m.solid((x, y, high/2), (.26, .26, high))
+            if s < .85:
+                works.pole(m, V(x, y, high-.9), V(x+.8, y*.985, high-.02), .05, WOOD, sides=5, caps=(False, False))
+        y = at(s, 1.)[1]
+        craft.member(m, V(at(s, 1.)[0], -y, high+.02), V(at(s, 1.)[0], y, high+.02), .14, .16, who.wood, "beam0", col=.9)
     return m

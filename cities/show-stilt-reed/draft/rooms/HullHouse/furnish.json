@@ -1,0 +1,346 @@
+{
+ "room": "HullHouse",
+ "kind": "home",
+ "about": "The after half of a trader, keel to the sky. A family of haulers lives between her ribs; the bow end is dark and holds what they salvage.",
+ "whose": "the haulers' family",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "pallet",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "h-1"
+   },
+   "why": "the grandmother's, by the warm end",
+   "user": "her mother",
+   "pose": [
+    1.25,
+    -1.3,
+    -0.001,
+    4.712
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "burner",
+   "piece": "wood burner",
+   "role": "station",
+   "put": {
+    "fills": "h-2"
+   },
+   "why": "the ship's own galley stove",
+   "user": "her mother",
+   "pose": [
+    -1.25,
+    1.65,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:1AD5CF"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "h-3"
+   },
+   "why": "her upper works, a plank at a time",
+   "pose": [
+    -2.2,
+    1.8,
+    0.0,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "fills": "h-4"
+   },
+   "why": "a mate's sea-chest",
+   "contents": "household",
+   "owner": "the haulers' family",
+   "lock": 1,
+   "must": true,
+   "pose": [
+    -2.15,
+    -1.75,
+    0.0,
+    3.142
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "back",
+    "gap": 0.1
+   },
+   "why": "for the guest",
+   "user": "a guest",
+   "pose": [
+    -0.5,
+    0.394,
+    0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "table",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "it swung over the same table at sea",
+   "pose": [
+    -0.5,
+    -0.521,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "lamp-b",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:B",
+    "where": [
+     0.3,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "in the bow",
+   "pose": [
+    3.181,
+    -0.0,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "at": "berth-1",
+    "side": "front",
+    "gap": 0.1
+   },
+   "why": "worn through at one end",
+   "pose": [
+    0.6,
+    0.026,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "net-bed",
+    "side": "right",
+    "gap": 0.1
+   },
+   "why": "hauling line",
+   "pose": [
+    4.946,
+    -0.568,
+    0.0,
+    0.05
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "rib",
+   "piece": "strongbox",
+   "role": "store",
+   "put": {
+    "on": "h-6"
+   },
+   "why": "the ship's own: nobody has the key",
+   "pose": [
+    2.95,
+    0.95,
+    0.613,
+    0.0
+   ],
+   "form": "Skyrim.esm:09424C"
+  },
+  {
+   "id": "crates",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "h-7"
+   },
+   "why": "sheaves and pins",
+   "pose": [
+    4.05,
+    0.7,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "jars",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "h-8"
+   },
+   "why": "tar",
+   "pose": [
+    4.4,
+    0.05,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "fishes",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.36,
+     0.6
+    ],
+    "foot": 1.95
+   },
+   "why": "bread, out of the rats' reach",
+   "pose": [
+    -1.169,
+    0.539,
+    1.95,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:064B3B",
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:034C5E"
+   ],
+   "why": "bread, salmon and ale"
+  },
+  {
+   "id": "draught",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:01BCBC"
+   ],
+   "why": "bottles of the haulers' draught and the root it is made from"
+  },
+  {
+   "id": "salvage",
+   "role": "goods",
+   "put": {
+    "on": "h-6"
+   },
+   "goods": "stores",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "HearthFires.esm:00300F",
+    "HearthFires.esm:003011",
+    "Skyrim.esm:05CAE1",
+    "Skyrim.esm:0F5D0A"
+   ],
+   "why": "nails, hinges and a hammer"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "hull-An",
+   "at": "zone:A",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "n"
+  },
+  {
+   "id": "hull-As",
+   "at": "zone:A",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "s"
+  },
+  {
+   "id": "hull-Ae",
+   "at": "zone:A",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "e"
+  },
+  {
+   "id": "hull-Aw",
+   "at": "zone:A",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "w"
+  },
+  {
+   "id": "hull-Bn",
+   "at": "zone:B",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "n"
+  },
+  {
+   "id": "hull-Bs",
+   "at": "zone:B",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "s"
+  },
+  {
+   "id": "hull-Be",
+   "at": "zone:B",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "e"
+  },
+  {
+   "id": "hull-Bw",
+   "at": "zone:B",
+   "why": "her ribs and her planks lean in: they are the room's own dressing",
+   "wall": "w"
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "room": "RoofHouse",
+ "kind": "home",
+ "about": "A mat-walled room on short legs over the Company's arcade. A pilot lives here with her hatchling and knows every keel by its sound.",
+ "whose": "the pilot",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "bed",
+   "piece": "saxhleel bed",
+   "role": "bed",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.62
+   },
+   "why": "her own bed",
+   "user": "the pilot",
+   "must": true,
+   "pose": [
+    0.221,
+    1.533,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:0259DB"
+  },
+  {
+   "id": "cradle",
+   "piece": "cradle",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.74
+   },
+   "why": "the hatchling's",
+   "pose": [
+    -2.08,
+    0.884,
+    0.0,
+    1.571
+   ],
+   "form": "ArgoniaOwn.esp:0F70BE"
+  },
+  {
+   "id": "table",
+   "piece": "round table",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "by the window that looks on the harbour",
+   "pose": [
+    1.751,
+    1.161,
+    0.0,
+    4.712
+   ],
+   "form": "Skyrim.esm:02EC1F"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "right",
+    "gap": 0.06
+   },
+   "why": "hers",
+   "user": "the pilot",
+   "pose": [
+    1.751,
+    0.274,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "stool-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "front",
+    "gap": 0.06
+   },
+   "why": "a guest's",
+   "user": "a guest",
+   "pose": [
+    0.864,
+    1.161,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.38
+   },
+   "why": "clothes, a brass glass and a pilot's licence",
+   "contents": "household",
+   "owner": "the pilot",
+   "lock": 1,
+   "pose": [
+    -2.059,
+    -0.407,
+    0.0,
+    1.571
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "burner",
+   "piece": "wood burner",
+   "role": "station",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.9
+   },
+   "why": "it is iron: no fire is let on to a roof any other way",
+   "pose": [
+    1.925,
+    -1.294,
+    0.0,
+    4.712
+   ],
+   "form": "King of the Murkmire.esp:1AD5CF"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.26
+   },
+   "why": "sweet water, carried up",
+   "pose": [
+    -0.969,
+    2.074,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "lamp",
+   "piece": "hanging lantern",
+   "role": "light",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.42,
+     0.45
+    ],
+    "foot": 1.95
+   },
+   "why": "it is seen from the bar",
+   "pose": [
+    -0.619,
+    -0.32,
+    1.95,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0CC2AD"
+  },
+  {
+   "id": "map",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.52,
+    "height": 1.6
+   },
+   "why": "soundings, corrected every year",
+   "pose": [
+    -0.073,
+    -2.284,
+    1.261,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70F5"
+  },
+  {
+   "id": "panel",
+   "piece": "flat basket",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.3,
+    "height": 1.75
+   },
+   "why": "her mother's",
+   "pose": [
+    -2.25,
+    -0.903,
+    1.365,
+    1.571
+   ],
+   "form": "King of the Murkmire.esp:0157E5"
+  },
+  {
+   "id": "rug",
+   "piece": "round rug",
+   "role": "dressing",
+   "put": {
+    "middle": "zone:A",
+    "faces": "s"
+   },
+   "why": "the floor is cold over brick",
+   "pose": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0954A3"
+  },
+  {
+   "id": "breakfast",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "kitchen",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:10D666"
+   ],
+   "why": "snapper, a gourd and one beaker"
+  },
+  {
+   "id": "votive",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.08
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:19DFC9"
+   ],
+   "why": "a votive bowl with a shell in it, and a doll",
+   "wide": 0.6,
+   "pose": [
+    -1.672,
+    2.105,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "roof-s",
+   "at": "zone:A",
+   "why": "the door and her other window",
+   "wall": "s"
+  },
+  {
+   "id": "roof-w",
+   "at": "zone:A",
+   "why": "two windows' worth of harbour",
+   "wall": "w"
+  }
+ ]
+}
