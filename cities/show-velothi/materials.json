@@ -63,5 +63,14 @@
   "kits/velothi-stone/vs_made.py": {
    "boards": "Curved vat staves, flared and stained inside at the jelly line."
   }
+ },
+ "VsBrine": {
+  "by": "wild.river_stone"
+ },
+ "VsLeaf": {
+  "by": "wild.leaf"
+ },
+ "VsIvy": {
+  "by": "leaf.leaf"
  }
 }

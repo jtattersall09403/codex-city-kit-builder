@@ -38,6 +38,7 @@ def _leaf(m, root, turn, length, spread, rng):
     tint = rng.uniform(.72,1.18)
     colour = tone*np.array([[.29*tint,.69,.21], [.68*tint,1.17,.45], [.34*tint,.85,.31]])
     _blade(m, p, uv, colour)
+    return p
 
 
 def _runner(m, root, dx, reach, drop, rng):

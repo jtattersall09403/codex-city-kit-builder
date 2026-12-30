@@ -267,3 +267,108 @@ def fork(seed=17):
         strand=np.vstack([strand,strand[-1]+[-.64,.048,-.13,0.]])
         _limb(m,rng,strand,5,3)
     return m
+
+
+def wedges(seed=9):
+    """A set of fine toes levering stones out of the split above the ship."""
+    from vs_stock import block, FLOOR, rand
+    rng=np.random.default_rng(seed)
+    R=rand(("drum wedges",seed))
+    m=Mesh()
+    # Each starts within the exposed fork and enters the next bed down.
+    for j,(x,y,z) in enumerate([(6.58,-.42,3.85),(7.35,-.25,3.24),
+                              (7.67,.16,2.78),(7.58,.43,2.17),(7.79,.27,1.58)]):
+        for hand in (-1,1):
+            step=hand*rng.uniform(.57,1.06)
+            path=np.array([[x,y,z,.09],[x+.13,y+.28*step,z-.19,.071],
+                           [x+.21,y+.69*step,z-.27,.054],
+                           [x+.17,y+step,z-.52,.038],
+                           [x-.28,y+step*1.13,z-.64,.021],
+                           [x-1.13,y+step*1.18,z-.89,.006]])
+            _limb(m,rng,path,7,3)
+            for k in (1,2,3):
+                fork=path[k:k+3].copy()
+                fork[:,3]*=[.46,.53,.26]
+                fork[1,:3]+=[.084,-step*.27,-.063]
+                fork[2,:3]+=[-.21,-step*.12,-.18]
+                _limb(m,rng,fork,5,3)
+            if j in (0,2,4):
+                # Ends of broken headers. Their long tails disappear
+                # into the drum and their fronts tilt under the roots.
+                h=z-.54
+                block(m,(x-.52,y+step*.6,h), (1.31,.37,.19),R,mat=FLOOR,
+                      yaw=hand*.15,tilt=R.uniform(-.12,.11),solid=False)
+    # Clamps round the loose bed high on the shoulder. Side roots
+    # split just before they disappear under the nearest broken block.
+    for x,y,z in ((5.37,.08,4.74),(5.95,.36,4.27),(6.43,-.84,3.79)):
+        for side in (-1,1):
+            d=side*rng.uniform(.52,1.23)
+            b=np.array([x+.17,y+.53*d,z-.29])
+            for j in range(3):
+                p=b+np.array([.18+.085*j,d*(.28+.26*j),-.101*j])
+                _limb(m,rng,[[x,y,z,.071],[*b,.057],[*p,.034],
+                       [*(p+[.014,.112*side,-.29]),.018],
+                       [*(p+[-.714,.06*side,-.46]),.003]],5,2)
+            block(m,b-[.385,0,.145],(.96,.41,.25),R,mat=FLOOR,
+                  yaw=.22*side,tilt=R.uniform(-.3,.3),solid=False)
+    return m
+
+
+def crown_break(seed=63):
+    """Set on the seven metre split shell with wedges. Broken headers,
+    their exposed bedding and the roots gripping them share its support.
+    """
+    from vs_stock import FLOOR, Z, block, rand
+    from vs_overgrowth import _leaf
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    R=rand(("split headers",seed))
+    # Short ends of the radial courses, top down. Leave the narrow
+    # centre open to the ash, and the two lamp reveals clear.
+    for i,(x,z,reach) in enumerate(((5.16,5.12,.81),(6.10,4.31,1.01),
+                                    (6.61,3.39,1.21),(6.83,2.81,1.14),
+                                    (6.91,2.29,1.06))):
+        for hand in (-1,1):
+            y=hand*(reach+rng.uniform(-.071,.112))
+            face=x+rng.uniform(.21,.46)
+            height=z+rng.uniform(-.065,.084)
+            c=np.array([face,y,height])
+            # Work round the broken face in Y,Z. A deep diagonal
+            # cleft interrupts the arris beneath the clump of leaves.
+            rim=np.array([[-1.,-.66],[-.69,-1.],[.41,-1.],[.89,-.81],
+                          [1.,-.39],[1.,.74],[.76,1.],[.16,1.],
+                          [-.21,.49],[-.34,.74],[-.68,.85],[-1.,.32]])
+            rim*=rng.uniform(.86,1.08,(len(rim),1))*[.36,.178]
+            rim[:,1]+=rim[:,0]*rng.uniform(-.34,.34)
+            end=c+np.c_[rng.uniform(-.076,.052,len(rim)),rim]
+            end[8,0]-=.142
+            heel=c+np.c_[np.full(len(rim),x-.74-face),rim*1.08]
+            neck=c+np.c_[np.full(len(rim),-.255),rim*1.13]
+            for a,b,col in ((heel,neck,.76),(neck,end,1.34)):
+                for j in range(len(rim)):
+                    m.quad(FLOOR,a[j-1],a[j],b[j],b[j-1],None,col*rng.uniform(.71,1.22))
+            for j in range(len(rim)):
+                m.poly(FLOOR,[c,end[j-1],end[j]],None,rng.uniform(1.07,1.83))
+            for j in (6,8,10):
+                block(m,end[j]+[-.065,0,-.051],(.177,.105,.086),R,mat=FLOOR,
+                      yaw=R.uniform(-.43,.43),tilt=R.uniform(-.31,.31),
+                      col=R.uniform(1.1,1.62),solid=False)
+            # A split root comes forward over the header. Hair roots
+            # divide again before turning into the lower mortar bed.
+            elbow=c+[.067,-hand*.18,.102]
+            knee=c+[.112,-hand*.065,-.13]
+            foot=c+[.079,hand*.11,-.34]
+            _limb(m,rng,[[x-.54,y,height+.074,.031],
+                         [face-.21,y-hand*.16,height+.194,.074],
+                         [*elbow,.063],[*knee,.044],[*foot,.024],
+                         [x-.56,y+hand*.36,height-.53,.006]],6,2)
+            for j,start in enumerate((elbow,knee)):
+                d=hand*(.35 if j==0 else -.21)
+                tip=start+[.009,.66*d,-.21]
+                _limb(m,rng,[[*start,.029],[*(start+[.052,.39*d,-.104]),.019],
+                             [*tip,.012],[*(tip+[-.083,.18*d,-.112]),.008],
+                             [x-.56,tip[1]+d,tip[2]-.24,.003]],4,2)
+            for j in range(8):
+                _leaf(m,rng,elbow,.33+j*2.4,rng.uniform(.18,.44),
+                      rng.uniform(.36,1.36),broad=j==0)
+    return m

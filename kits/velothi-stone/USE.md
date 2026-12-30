@@ -65,6 +65,14 @@ Omit groups for a whole furnishing set. Use complete=True for all its choices. K
 * A street of riders uses `vs_rider.landing()` at the centre of the nine tiers. Set `stair()` 9.70 m south of it, both at the same foot level. Fit `lip()` at each upper opening. Its bronze tusks go to either side of the clear 1.5 m door. On a tower left open after four storeys, add `broken_coping(w)` at the crown's origin with the same top width as `vs_tower.head(w, "open")`.
 * In the drivers' hall use `vs_relief.chipped_pier(seed)` with seeds 0 to 2 on the 7.4 m rib. Place it .17 m in from the wall, local positive Y towards the centre of the hall. Keep the rib. It supplies the solid behind the chipped surface.
 
+* Add `vs_pilgrim.sill()` directly to `vs_tomb.niche(3.5,4.12)`. The feet and relief share the support of the recess. Set offerings at .82 m and place `vs_pilgrim.brazier()` on the same plane, .36 m behind the opening. Its fire bed lies .68 m above the foot and takes a .70 m fire.
+* Set `vs_scarp.bank(91)` on the origin of the 7.1 m stepped cheek in `ash.py`. Pass `reverse=True` for the returning wall and reverse its step profile too. The stone face starts on local Y zero and leans back .018 m for every metre of rise. Root `vs_overgrowth.foot` there on the paving and `cascade` at the projecting coping. The wall thickness runs behind the face.
+* Plant `vs_root.wedges()` with the crown and fork at the origin of a seven metre radius split dome. The masonry carried by those roots belongs on the exposed side of the split.
+
+* Run `vs_scarp.tangle(103)` and its return `tangle(104, True)` on the same origins as the two banks. Add a second call with `roots=True` at each origin for the twisting bark. The roots bend over the stones from `vs_wall.fall(.9,9,10+i,spalled=True)` on the two low steps. A change of seed on the stones also needs a change to the surface sampled by the moss. `vs_scarp.ivy(178)` climbs each step and `vs_overgrowth.locks(w,drop,seed)` turns over a single straight edge. Both take their cells from the shared climber sheet. Seat `vs_scarp.threshold()` at the centre of the ship door, right on the paving.
+* Set `vs_mound.spill(h, grains=True)` at exactly the origin and height of `spill(h)`. Moving one alone will leave its cinders hanging. For the high break, set `vs_root.crown_break()` with the crown and wedges.
+* On `VsLeaf` each blade runs horizontally through one cell of a four by four grid. Keep the coordinates .04 of a cell in from each end to leave room for the small maps. `VsBrine` has its high tide at V .25. Follow the water level with that line and let the rest wrap over the coping. The two metre sheet also fits the ends of a shelf in the flood zone.
+
 ### Drawing a room
 
 After building the scene and furnishing it, this draws one review view at the size used for comparison.

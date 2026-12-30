@@ -2,20 +2,32 @@
  "leave": "Keep the mound green and one bronze leaf at the east door. The low pools belong below the hill. The offering fruit, basket, beakers, boxes and sacks are measured held stand-ins. Judge what is where, leave the plain proxy surfaces out.",
  "study_sha": "312f7460b450dae990ed419c202f6f9ee17681aba625c650d3113bb5f0e21e27",
  "renders": [
-  "ledgeash-street-3.jpg",
-  "ledgeash-street-4.jpg",
-  "ledgeash-street-5.jpg",
-  "ledgeash-street-6.jpg"
+  "damp81ash-street-1.jpg",
+  "damp81ash-street-2.jpg",
+  "damp81ash-street-3.jpg",
+  "damp81ash-street-4.jpg",
+  "step81ash-street-1.jpg",
+  "step81ash-street-2.jpg",
+  "step81ash-street-3.jpg",
+  "step81ash-street-4.jpg",
+  "step81ash-street-5.jpg",
+  "step81ash-street-6.jpg"
  ],
  "renders_sha": [
-  "8027b19bbdad809a8ee09deb10980d2054e76311c5aee5de2b19ddbd81df6584",
-  "7773b4105ef4f7565615abc86a6494601da1f533e08b029c9c0dac2bdf369464",
-  "314200b2e680eaafb60015973748caa12a684eccde21eb631f9df9cbd8540b84",
-  "3411d069ea113352dbdefe10aaeeef4a1b553c9df62868a34304530a4f785263"
+  "c86248551c06e9b090657aacdb87fd6546b67cc77827dae263f7f7414d8403b9",
+  "72d2e5d8ff209ccb00098918cad252c395826b04c784c3bbec49f6f7f4a5421c",
+  "112b884c434732a1c131d1281bcde0b34a2bc48b2b7d0e44ed5ab59d2ea39db9",
+  "683a6ed7e0a2ed4a55141f5d1eec1b998f37ab7f73e479ec31ddbfa07960fa92",
+  "46d37df1336537fb0e586b37c24eeacbbc00a861ca75238ec53fdd4ceb4ca001",
+  "2291dc2521fd52ae6547ad35e3a0e748952df42b2b1522c13153dce165919bff",
+  "7fee298ce45e3fcb0d4fd6ce270db3f9f3862719bf6112a557e58bdffb6bd6cd",
+  "5f3d73043bb05b8877a86d43a3c0b87219ccadd00e36e7199548263e0f6647e6",
+  "f209566ad92fe079108fdeb406b46862c5d1e2d41bc2d5751e8983e09e6016b7",
+  "04315fb140ae48e9a71c2cc9147c5e006667dd31d9ef8cd709a3b4c5d86581b8"
  ],
  "whole": {
-  "score": 76,
-  "says": "Regular projecting blocks interrupt the ash trail between the root and the path. Sparse growth leaves long bare ledges around the crown and offering sill. The shadowed recess loses most of the bowl detail."
+  "score": 85,
+  "says": "Shadow merges the roots and broken crown and obscures the ship’s rigging. The smooth pale chute dominates the entrance while the offerings barely register below a narrow flame."
  },
  "squares": [
   {
@@ -28,9 +40,9 @@
     5.1
    ],
    "render": 4,
-   "there": "Fluted ribs cross rough block courses beside a suspended lamp.",
-   "says": "Smooth ribs and coping lack chipped edges. Much of the foliage repeats the same leaf at the same spacing.",
-   "score": 86
+   "there": "A caged light hangs inside a carved arch between ribs and trailing leaves.",
+   "says": "The leaf mats end abruptly over exposed joints. The courses have little edge erosion.",
+   "score": 94
   },
   {
    "square": "A2",
@@ -42,23 +54,23 @@
     7
    ],
    "render": 3,
-   "there": "A linked chain holds the caged lantern inside a carved oval.",
-   "says": "The glass has little variation in brightness and the broad sill lacks wear at the corners.",
-   "score": 91
+   "there": "Linked chain, pierced cage and patterned arch over a projecting block sill.",
+   "says": "The intricate metal frame and deep engraved reveal balance the smoother sill.",
+   "score": 96
   },
   {
    "square": "A3",
    "shows": "Staggered broken terraces clasp many root forks beside a second lamp niche.",
    "ours": [
-    3.8,
-    1,
-    5.9,
-    4.5
+    4,
+    0,
+    8.8,
+    8.6
    ],
-   "render": 1,
-   "there": "A thick fork straddles a narrow stack of projecting blocks.",
-   "says": "The fork ends in blunt facets above the roof. The courses show little displacement and few fine roots enter the joints.",
-   "score": 64
+   "render": 6,
+   "there": "Heavy intertwined roots curl around broken slabs above the arch.",
+   "says": "The largest root masks the depth of the split. Smaller forks turn abruptly around bare slab ends.",
+   "score": 88
   },
   {
    "square": "A4",
@@ -70,23 +82,23 @@
     4
    ],
    "render": 1,
-   "there": "A carved lamp surround projects beyond planted stone bands.",
-   "says": "The study shows denser shoots and irregular edges along each ledge.",
-   "score": 85
+   "there": "A carved light recess stands proud of the curving courses between scattered vines.",
+   "says": "The upper joints are bare and the projecting ribs have few chips or weather stains.",
+   "score": 92
   },
   {
    "square": "B1",
    "shows": "Red flower spikes and broad leaves climb with roots over sloped masonry.",
    "ours": [
+    5.8,
     0,
-    5.2,
-    5.3,
-    10
+    10,
+    6.6
    ],
-   "render": 3,
-   "there": "Angular leaves and trailing strands line the wall beside a thick root.",
-   "says": "Stretched stripes cross flat leaves. Parallel strands hang in rows with very little undergrowth around the root.",
-   "score": 47
+   "render": 8,
+   "there": "Clusters of red blooms hang over moss pads and thin roots on blockwork.",
+   "says": "The moss ends in repeated flat fringes. Thin roots stop midway down bare wall faces.",
+   "score": 88
   },
   {
    "square": "B2",
@@ -98,9 +110,9 @@
     3.6
    ],
    "render": 2,
-   "there": "A bronze ship stands proud of its backing above interwoven waves.",
-   "says": "Fine rigging and patina are sparse. The wave bands turn at abrupt angles.",
-   "score": 86
+   "there": "A relief ship with three curved sails and riveted hull rides two crossing bronze strands.",
+   "says": "The rigging fades into the sails. The wave strands repeat evenly and the bronze has isolated spots of corrosion.",
+   "score": 85
   },
   {
    "square": "B3",
@@ -112,9 +124,9 @@
     7.5
    ],
    "render": 2,
-   "there": "Pale ash winds behind projecting blocks beside a brazier under a carved arch.",
-   "says": "Bare block fronts divide the ash into tiers. Smooth peaks lack embedded grit and the bowl relief nearly disappears against the wall.",
-   "score": 68
+   "there": "A pale chute studded with chips runs beside a patterned arch and a tall brazier.",
+   "says": "Fine grit barely gathers on the projecting blocks. The powder stays smooth over steep drops. A single cone of fire obscures the flame detail.",
+   "score": 77
   },
   {
    "square": "B4",
@@ -126,37 +138,37 @@
     7.4
    ],
    "render": 2,
-   "there": "A patterned banner hangs in torn pleats from a rod.",
-   "says": "The folds repeat at even intervals and the pattern shows little fading or abrasion near the tears.",
-   "score": 73
+   "there": "Striped cloth hangs in broad pleats with large tears and loose threads.",
+   "says": "Angular cuts interrupt a blurred weave. Few fine creases radiate from the suspension points.",
+   "score": 81
   },
   {
    "square": "C1",
    "shows": "Wet crossing roots, waxy leaves and a fallen block amid shoots.",
    "ours": [
-    2.8,
-    4.6,
-    5.1,
-    6.8
+    5.4,
+    3.7,
+    10,
+    10
    ],
-   "render": 4,
-   "there": "Tilted blocks rest on bare soil below the planted courses.",
-   "says": "Straight grooves run down broad flat faces. Clean corners and bare bases lack chips, moss and encroaching roots.",
-   "score": 43
+   "render": 10,
+   "there": "Root loops descend through blooms to the fallen slab and cross its top.",
+   "says": "The roots narrow abruptly into straight prongs at the slab. Bare stone surrounds the contact points with little moss or trapped litter.",
+   "score": 79
   },
   {
    "square": "C2",
    "shows": "Ring pulls, raised waves and rivets above irregular paving strewn with leaves.",
    "ours": [
-    0.5,
-    3.5,
-    3.6,
+    1.8,
+    1.4,
+    7,
     10
    ],
-   "render": 2,
-   "there": "A ring and riveted straps cross the door above paved slabs.",
-   "says": "The ring shows little handling wear and the straight paving joints collect almost no debris.",
-   "score": 88
+   "render": 7,
+   "there": "Bronze straps and a ring pull cross a green door above square paving and scattered leaves.",
+   "says": "The pull and straps show little handling wear. The level paving lacks chipped lips and litter caught between slabs.",
+   "score": 89
   },
   {
    "square": "C3",
@@ -168,24 +180,24 @@
     9.4
    ],
    "render": 1,
-   "there": "Dark blocks and pointed flecks spread over a pale fan at the foot of the breach.",
-   "says": "Ash stops abruptly against the blocks. Repeated sharp peaks stand apart on paving with little dust between them.",
-   "score": 81
+   "there": "Broken slabs and smaller chips spread across powder and fallen leaves.",
+   "says": "The chips sit sharply above smooth powder with little dust coating the larger faces.",
+   "score": 91
   },
   {
    "square": "C4",
    "shows": "Moss creeps down the offering sill under the fruit and torn fabric.",
    "ours": [
+    2.3,
     5.3,
-    6,
-    8.9,
-    9
+    7.7,
+    10
    ],
-   "render": 2,
-   "there": "Fruit and vessels sit in a line above a grooved sill.",
-   "says": "Offerings are sparsely grouped. The lip and joints below them show little growth or edge damage.",
-   "score": 60
+   "render": 9,
+   "there": "Fruit and a cup sit beside the fire above carved rosettes and hanging leaves.",
+   "says": "The fruit leaves large gaps along the sill. Growth hangs in regular strips below a clean lip and barely enters the carved seams.",
+   "score": 83
   }
  ],
- "whole_sha": "dd71a63cfeca9d8ec56d2683281f1dc6885828cca8f2df4a99f5132fde69bffd"
+ "whole_sha": "1032b1fba7faa494b528eb4a351491e520d8b96f55b41154a6020d51260a974b"
 }

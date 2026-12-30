@@ -1,7 +1,7 @@
-"""The sheets of Velothi stone: the settings for the shared painters, and the five surfaces that only this people has.
+"""The sheets of Velothi stone: the settings for the shared painters, and the surfaces that only this people has.
 
 Black basalt laid in long low courses; a smooth carved trim whose bands carry the household's marks (scallop, web, ship, names); cast bronze gone green;
-grey plank; red silk; funeral ash; old spider silk; strider shell; netch hide with its own light; red lamp glass.
+grey plank; red silk; funeral ash; old spider silk; strider shell; netch hide with its own light; red lamp glass, wet leaf blades, tide-stained basalt.
 """
 import math
 import sys
@@ -14,7 +14,7 @@ from scipy.ndimage import distance_transform_edt
 CORE = Path(__file__).resolve().parents[1]/"core"
 if str(CORE) not in sys.path:
     sys.path.insert(0, str(CORE))
-from sheets import cloth, fibre, field, glass, masonry, metal, wood  # noqa: E402
+from sheets import leaf as leaves, wild, cloth, fibre, field, glass, masonry, metal, wood  # noqa: E402
 
 n_ = field.noise
 f4 = lambda *c: np.array(c, "f4")
@@ -248,4 +248,68 @@ def hide(n=1024):
 
 
 # this people's own painters; the shared ones are called with the settings above by cities/show-velothi/paint.py, as a place that takes this kit does
-OWN = dict(VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide)
+
+
+IVY=leaves.Leaf(plants=leaves.CLIMBER+("ivy","flower","beard","curtain"),
+                low=(37,64,24),high=(134,159,59),bloom=(201,43,21),
+                full=1.41,broad=1.33,size=.88,flowers=.32,dry=.08,seed=92)
+
+
+def leaf(n=1024):
+    """Lay the four shared broad blades over the shaped leaves of Dralas."""
+    from scipy.ndimage import map_coordinates
+    palettes=(((73,111,38),(128,153,62)), ((47,83,29),(131,152,64)),
+              ((66,113,29),(139,147,39)), ((56,107,27),(147,157,67)))
+    c,h,shine,_,_=wild.leaf(n,pal=palettes)
+    v,u=np.indices((n,n),dtype='f4')*(4./n)
+    i,j=np.floor(u),np.floor(v)
+    t=.06+.87*np.clip((u%1-.04)/.92,0,1)
+    # The mesh already supplies the silhouette and the central fold.
+    # Use just the continuous part of each blade across that fold.
+    s=(v%1-.5)/.44
+    half=.86*np.sin(np.pi*(t*.93+.05)**.72)**.62
+    centre=.05*np.sin(t*5+i*2)
+    xy=[n*(t+.006*j*np.sin(np.pi*t)),(n/4)*(i+.5+.5*(s*half+centre))]
+    def folded(a):
+        return map_coordinates(a,xy,order=1,mode='nearest')
+    c=np.stack([folded(a) for a in c.transpose(2,0,1)],2)
+    c*=1+.095*j[...,None]
+    return c.clip(0,1),folded(h)*.24,folded(shine),1.8,None,None
+
+
+def brine(n=1024):
+    """Wet basalt. The white tide at v=.25 leaves long mineral tracks above it."""
+    from scipy.ndimage import map_coordinates
+    y,x=np.indices((n,n),dtype='f4')/n
+    z=.75-y
+    def noise(i,lo,hi):
+        return n_(i,lo,hi,.79,shape=(n,n))
+    pits=noise(711,76,420)
+    stone=noise(712,5,164)
+    pock=noise(713,19,134)
+    bend=noise(714,4,12)
+    warp=.005*bend+.0019*pock+.00077*pits
+    # Draw the channels down from a higher stand of the water. Each
+    # breaks into little parallel rivulets at the lowest tide.
+    path=map_coordinates(noise(715,11,153),
+                         [n*(.38+z*.087),n*(x+warp+.012*z)],order=1,mode='wrap')
+    thin=map_coordinates(noise(716,49,382),
+                         [n*(.47+z*.17),n*(x+warp)],order=1,mode='wrap')
+    distance=z+.008*bend+.004*pock+.002*pits
+    crest=np.exp(-(distance/.011)**2)
+    wake=np.exp(-((distance-.041)/.056)**2)
+    wash=field.ease(1.16*path+.68*thin+.31*pits+.42*stone,1.12,2.09)
+    wash*=field.ease(.202-z+.065*stone,.0,.17)
+    crust=np.clip(.93*crest+.47*wake+.86*wash+.088*pits+.15*pock,0,1)
+    crust*=field.ease(distance,-.045,-.001)
+    base,height,gloss,_,_=wild.river_stone(n)
+    c=base*f4(.42,.46,.58)
+    c=field.mix(c,f4(.064,.089,.041),np.clip(.72*wake+.16*path,0.,1.))
+    c=field.mix(c,f4(.42,.39,.31),crust**1.6)
+    h=height*.24+.00025*pits+.0027*crust
+    shine=np.clip(gloss*.82-.13*crust,.04,.49)
+    return c.clip(.003,1.).astype('f4'),h.astype('f4'),shine.astype('f4'),2.,None,None
+
+
+OWN = dict(VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide,
+           VsLeaf=leaf, VsBrine=brine, VsIvy=lambda: leaves.leaf(IVY))

@@ -48,7 +48,7 @@
    ],
    "light": false,
    "fixture": "ARGVsOfferingBowl",
-   "why": "the entrance lantern lights both sides of the split",
+   "why": "one bracket lights the offerings and the gate",
    "width": 0.7,
    "reach": 3.7,
    "colour": [
@@ -63,20 +63,25 @@
    "id": "mound",
    "kind": "lantern",
    "at": [
-    -1.95,
-    -3.055,
-    2.08
+    -2.23,
+    -0.475,
+    2.28
    ],
    "light": true,
    "fixture": "ARGVsLampBracket",
    "colour": [
     1.0,
-    0.77,
-    0.53
+    0.83,
+    0.65
    ],
    "reach": 7.3,
    "strength": 1.0,
-   "shadow": false
+   "shadow": false,
+   "light_at": [
+    -1.14,
+    -0.035,
+    2.47
+   ]
   }
  ],
  "reserves": [

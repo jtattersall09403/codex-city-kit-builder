@@ -232,6 +232,10 @@ def cloth(runner=False, w=1.54, h=1.67):
     t=v*.58+v**2*(ends[None]-.58)
     u=u[None]
     fold=np.sin(36*u+.91*np.sin(6*t))+ .47*np.sin(61*u-3.8*t)
+    if w<1.2 and not runner:
+        # Wind lifts the detached half. The two remaining nails hold
+        # tight pleats while the rest of the cloth bellies out.
+        fold+=.42*np.sin(84*u+2*t)*np.cos(12*t)+.51*np.sin(16*u-4*t)
     gather=np.minimum(1.,t*5)
     x=w*(u-.5)*(1+.048*gather)+w*.022*t*np.sin(18*u+2*t)
     d=(.123 if runner else .18)+.053*t+fold*(.031 if runner else .069)*gather
@@ -251,6 +255,28 @@ def cloth(runner=False, w=1.54, h=1.67):
     if runner:
         abrasion=np.maximum(abrasion,.94*np.exp(-((t-.087)/.066)**2))
     tint+=abrasion[...,None]**2*[-.38,.43,.36]
+    if w<1.2 and not runner:
+        # A pin has pulled out above the fire. The loose panel hangs
+        # from the two surviving corners in a diagonal catenary.
+        sag=np.sin(np.pi*u)**1.3*(1.62-.99*u)
+        for anchor in (.029,.971):
+            spread=.049+.19*t
+            wave=(u-anchor)/spread
+            p[:,:,1]+=.037*np.cos(17*wave)*np.exp(-wave**2-3*t)*np.minimum(1.,t*18)
+        p[:,:,2]-=.28*sag*(1-.43*t)+.21*u*(1-.65*t)
+        p[:,:,1]-=.084*t*np.cos(12*u+3*t)+.059*np.sin(14*t+4*u)*t
+        p[:,:,0]+=.048*t*t*np.sin(24*u+8*t)
+        tint+=np.clip((v-.74)*3.8,0,1)[...,None]*[.13,.27,.19]
+        wear=np.clip(.42+.39*np.cos(27*u-21*t)+rng.normal(0,.38,t.shape),0,1)
+        tint*=.61+.65*wear[...,None]
+        tint+=np.maximum(.0,wear-.69)[...,None]*[.16,.39,.32]
+        # Pale broken wefts still hanging on to the two sides of a tear.
+        for j in (8,19,36,42,58):
+            for i in range(6):
+                a=p[-1,j-3+i]
+                b=a+np.array([.032*math.cos(j+i),-.039,-.133-.026*(i*j%7)])
+                path=[a,a*.66+b*.34+[.011,-.016,0],a*.24+b*.76+[-.017,0,0],b]
+                tube(m,ROPE.mat,path,[.005,.004,.003,.0009],4,col=(1.23,.65,.38))
     m.grid(CLOTH,p,uv,tint,True,flip=True)
     P,U,C,N=m.parts[CLOTH].pop()
     centre=P.mean(axis=1)
@@ -260,7 +286,7 @@ def cloth(runner=False, w=1.54, h=1.67):
         a,b=rng.uniform(.04,.96),rng.uniform(.32,.85)
         d=((x-a)/rng.uniform(.004,.017))**2+((z-b)/rng.uniform(.017,.056))**2
         holes=np.minimum(holes,d)
-    keep=holes>1.
+    keep=holes>(2.6 if w<1.2 and not runner else 1.)
     C[holes<2.2]*=[1.22,1.54,1.48]
     m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
     for j in range(count-1):
@@ -272,6 +298,8 @@ def cloth(runner=False, w=1.54, h=1.67):
             craft.rope(m,[a,(end+a)*.5+[.01,0,0],end],.005,ROPE,sides=4,col=(1.12,.32,.29),tail=False)
     for j in (2,18,34,50,66):
         a=p[0,j]
+        if w<1.2 and not runner and j in (2,66):
+            tube(m,METAL,[(a[0],-.18,.025),a],.015,7,col=1.74)
         craft.turned(m,a+[0,.058,0],I.FRONT,[(0,.015),(.046,.016),(.061,.028),
                      (.071,.028),(.083,.012)],BRZ,"plate",9,col=1.31)
     return m

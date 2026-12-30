@@ -219,7 +219,7 @@ second()
 def barred():
     r=tomb("BarredHall","The barred hall","the flooded lower graves of the last three lords","the tide keeper’s ring")
     r.water=.43
-    r.ambient=(.025,.15,.245)
+    r.ambient=(.28,.323,.37)
     import vs_tide as D
     r.zone("tide",(-3.7,0,0),(3.7,12,3))
     r.put("TideArrival",lambda:H.end(7.4,"door",with_rib=False))
@@ -245,8 +245,8 @@ def barred():
         r.put(key,lambda d=drop:D.pendant(d),x,y,0,h)
         live=i in (0,1,3,6)
         r.fire(f"grate-{i}","lantern",(x,y,h-drop),None,key,light=live,
-               colour=(1.,.42,.27),**({"light_at":[x,y,round(h-drop-.54,3)]} if live else {"why":"the next chain lights this bay"}))
-    r.day("sea",3.46,5.83,3.21,colour=(.4,.85,1.))
+               colour=(1.,.42,.27),**({"light_at":[x,y,round(h-drop-.83,3)]} if live else {"why":"the next chain lights this bay"}))
+    r.day("sea",3.39,5.83,2.76,strength=1.32,colour=(.4,.85,1.))
     for i in range(8):
         side=1 if i%2 else -1
         y=1.5+3*(i//2)

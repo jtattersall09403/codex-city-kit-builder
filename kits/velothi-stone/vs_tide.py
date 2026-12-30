@@ -6,7 +6,7 @@ import numpy as np
 import vs_hall as H
 import vs_made as M
 import vs_green as G
-from vs_stock import (Mesh, Face, WALL, FLOOR, TRIM, METAL, ASH, LAMP, Z,
+from vs_stock import (Mesh, Face, BRINE, WALL, FLOOR, TRIM, METAL, ASH, LAMP, Z,
                       FE, BRZ, craft, rand, tube, egg, parts, row, faced, sweep, unit)
 
 
@@ -79,51 +79,34 @@ def _seep(m,base,top,out,R):
         tube(m,ASH,B,np.array([.003,.005,.0035,.002,.001]),4,(.87,.81,.64))
 
 
-def _coping_runs(m, skin, R, outside):
-    """Salt washes across the crown, collects under the roll and runs to the tide.
+def _efflorescence(P, mid, tone, level):
+    """Let lime, weed and the chiselled profile share a single surface.
 
-    Each row follows an edge of the actual masonry grid. Strands split from
-    a few broad runs, so the deposits collect away from the mortar as well.
+    World-space waves continue through the joints. Close parallel grooves
+    cross the wet line and follow the local slope over the saddle.
     """
-    n, rows = np.array(skin.shape[:2])-1
-    across,along=np.gradient(skin,axis=(0,1))
-    normals=unit(np.cross(along,across))
-    strokes = []
-    for _ in range(R.randint(1,3) if outside else R.randint(0,2)):
-        x=R.uniform(.055,.945)
-        width=R.uniform(.018,.076)
-        strokes.append((x,width))
-        for j in range(R.randint(0,3)):
-            strokes.append((x+R.uniform(-.092,.092),width*R.uniform(.18,.54)))
-    for x,width in strokes:
-        if not .087<x<.913:
-            continue
-        first=R.choice([0,0,1,1,2])
-        last=R.randint(max(first+2,rows-3),rows)
-        indices=np.arange(first,last+1)
-        q=np.linspace(0,1,len(indices))
-        phase=R.random()*6
-        trail=x+.024*np.sin(q*8+phase)+R.uniform(-.048,.048)*q
-        w=width*(.18+np.sin(q**.62*math.pi)**.75+.21*np.cos(15*q+phase))
-        w=np.maximum(.001,w)*np.array([R.uniform(.48,1.68) for _ in q])
-        u=np.clip((trail[:,None]+w[:,None]*[-1,-.38,.12,.62,1])*n,0,n-.0001)
-        k=u.astype(int)
-        def sample(field):
-            j=indices[:,None]
-            return field[k,j]+(u-k)[...,None]*(field[k+1,j]-field[k,j])
-        base=sample(skin)
-        normal=unit(sample(normals))
-        relief=np.array([-.0011,.0012,.0027,.0016,-.0011])*R.uniform(.84,1.25)
-        relief*=np.clip(width/.02,.34,1.)
-        lift=np.broadcast_to(relief,u.shape).copy()
-        lift[0]=-.0008
-        lift[-1]=-.0008
-        lift[1:-1]*=np.array([[R.uniform(.2,2.1) for _ in range(5)] for j in q[1:-1]])
-        P=base+normal*lift[...,None]
-        tint=np.array([.43,.72,1.15,.87,.4])[None,:,None]*[.97,1.,.81]
-        shade=np.array([R.uniform(.34,1.01) for _ in q])[:,None,None]
-        uv=np.stack([u/n*.32+R.random(),np.broadcast_to(q[:,None]*.36,u.shape)],2)
-        m.grid(ASH,P,uv,tint*shade*R.uniform(.68,1.21),back=True)
+    m=P-mid
+    x,y,z=m.transpose(2,0,1)
+    a=np.arctan2(y,x)
+    phase=7*z+.55*np.sin(21*z+12*a)
+    salt=np.sin(37*a+phase)+.64*np.cos(89*a+2*phase)+.39*np.sin(153*a-4*phase)
+    pits=np.sin(351*x+42*z)*np.cos(241*y-168*z)+.42*np.sin(557*z-176*x)
+    grain=np.cos(191*a-13*z)+np.sin(41*a+173*z)
+    strand=np.clip((salt+.32*grain-.36)*.87,0,1)
+    tide=level*(.572+.012*np.sin(63*a)+.009*np.cos(29*a))
+    wash=np.exp(-((z-tide)/(.015+.012*strand))**2)
+    wet=np.exp(-((z-tide+.037)/.043)**2)
+    foam=np.clip((wash+.68*strand+.26*pits+.15*grain-.19)*1.24,0,1)
+    foam*=np.clip(1.27-(z-tide)*2.63,.18,1.)
+    # Keep the abutting ends of the blocks closed.
+    across,along=np.gradient(P,axis=(0,1))
+    normal=unit(np.cross(along,across))
+    lift=.002*pits+.006*foam**2-.002*(grain>1.3)
+    lift[[0,-1]]=0
+    lift[:,[0,-1]]=0
+    P+=normal*lift[...,None]
+    c=tone[...,None]*(1+.096*pits[...,None])
+    return c*(1-wet[...,None]*[.42,.19,.29])+foam[...,None]*[1.51,1.66,1.26]
 
 
 def coping(m, mid, r, lip, R, count=24):
@@ -136,71 +119,87 @@ def coping(m, mid, r, lip, R, count=24):
             t=np.linspace(0.,1.,12)
             angles=(j+t+.47*level)*step
             d=np.c_[np.cos(angles),np.sin(angles),0*t]
-            z=lip*dz
+            hollow=np.exp(-((angles-1.5*math.pi)/.26)**2)
+            z=lip*dz-.049*hollow*level
             edge=.004*np.sin(41*angles)+.003*np.sin(18*angles)
             edge+=np.sin(math.pi*t)*np.array([R.uniform(-.004,.004) for _ in t])
-            edge[[0,-1]]-=.007
+            edge[[0,-1]]-=.021
             rad=inner-edge*.55
             section=[(inner+.016,z-.189),(rad,z-.155),(rad-.003,z-.075+edge),
                      (rad,z-.005+edge),(rad+.007,z+.011+edge),
                      (rad+.027,z+.022+edge),(.113,z+.022+edge),(.113,z-.189)]
             P=np.stack([mid+d*(r+np.asarray(x)[...,None])+Z*np.asarray(y)[...,None]
                         for x,y in section],1)
-            uv=np.stack(np.broadcast_arrays((angles*r/2)[:,None]+R.random(),
-                         [.0,.02,.058,.094,.103,.113,.229,.33]),2)
+            uv=np.stack(np.broadcast_arrays((angles*3/math.tau)[:,None],
+                         .25+(P[...,2]-.43)*.5+np.array([0,0,0,0,0,.004,.129,.23])),2)
             tone=np.full((len(t),len(section)),R.uniform(.92,1.21))
-            tone[[0,-1]]*=.63
-            m.grid(WALL,P,uv,tone)
-            if level:
-                _coping_runs(m,P[:,1:7],R,False)
+            tone[[0,-1]]*=.21
+            # Return along the inner shelf at the same texel scale.
+            lengths=np.linalg.norm(np.diff(P,axis=1),axis=-1)
+            uv[:,4:,1]=uv[:,3:4,1]+np.cumsum(lengths[:,3:],axis=1)*.56
+            uv[:,:,0]+=level*.17
+            m.grid(BRINE,P,uv,_efflorescence(P,mid,tone,lip))
 
     # The joints share their low point. Vary the amount of surviving
     # shoulder behind each one without displacing its neighbour.
     for i in range(count):
-        t=np.r_[0.,.018,np.linspace(.06,.94,15),.982,1.]
+        t=np.r_[0.,.018,np.linspace(.05,.95,23),.982,1.]
         angles=(i+t)*step
         d=np.c_[np.cos(angles),np.sin(angles),0*t]
         slump=np.clip(.54+.65*d[:,1],0,1)
-        saddle=np.exp(-((angles-1.5*math.pi)/.283)**2)
-        bed=(.837+.13*slump-.063*saddle)*lip
+        saddle=np.exp(-((angles-1.5*math.pi)/.339)**2)
+        bed=(.858+.084*slump-.152*saddle)*lip
         bed+=.009*np.sin(11*angles)+.006*np.sin(29*angles)
         arch=(1-np.abs(2*t-1)**R.uniform(2.,4.))*(1-.93*saddle)
-        top=bed+arch*(.013+slump*R.uniform(.007,.027))
-        seam=np.exp(-(np.minimum(t,1-t)/.021)**2)
-        top-=.007*seam
-        top=np.clip(top,lip*.673+.069,lip+.009)
-        dr=.004*np.sin(15*angles)+.007*np.cos(6*angles)-.006*seam
-        low=np.minimum(top-.107,lip*.604)
-        section=[(-.012,0*t-.04),(-.012,top-.074),(-.006,top-.041),
-                 (.013,top-.017),(.046,top),(.137,top-.002),(.205,top-.008),
-                 (.23,top-.021),(.248,top-.043),(.258,top-.072),
-                 (.265,.5*(top-.072+low)),(.27,low),(.27,0*t+lip*.54),(.27,0*t-.04)]
+        top=bed+arch*(R.uniform(.012,.042)+slump*R.uniform(.005,.024))
+        seam=np.exp(-(np.minimum(t,1-t)/.046)**2)
+        top-=.016*seam*(1-.76*saddle)
+        top=np.clip(top,lip*.652+.036,lip+.021)
+        dr=.004*np.sin(15*angles)+.007*np.cos(6*angles)-.014*seam
+        low=lip*.608+0*t
+        section=[(-.012,0*t-.04),(-.012,top-.107),(-.013,top-.076),
+                 (-.011,top-.054),(-.006,top-.041),(.013,top-.017),
+                 (.046,top),(.097,top-.001),(.137,top-.002),(.205,top-.008),
+                 (.23,top-.021),(.248,top-.043),(.258,np.maximum(low+.036,top-.072))]
+        for q in np.linspace(.14,1.,6):
+            section.append((.258+.012*q,(1-q)*section[12][1]+q*low))
+        section.extend([(.271,0*t+lip*dz) for dz in (.59,.575,.561,.54,.51)])
+        section.append((.264,0*t-.04))
         P=np.stack([mid+d*(r+x+dr)[:,None]+Z*y[:,None] for x,y in section],1)
-        for k in range(1,11):
+        for k in range(2,14):
             for l in range(1,len(P)-1):
-                chip=R.uniform(.001,.005) if R.random()>.09 else R.uniform(.006,.016)
-                P[l,k]+=chip*(d[l]*(4-k)*.14-Z*.68)
-        u=angles*r/2
+                chip=R.uniform(.001,.003) if R.random()>.09 else R.uniform(.004,.009)
+                P[l,k]+=chip*(d[l]*(6-k)*.1-Z*.68)
+        # Scallop a broken arris back from its neighbour. The chisel
+        # loss varies along and across each block and dies at the joint.
+        damage=np.random.default_rng(983+i)
+        for _ in range(3):
+            centre=damage.uniform(.08,.92)
+            band=damage.choice([4,5,9,10,11])
+            fall=np.exp(-((t-centre)/damage.uniform(.048,.197))**2)
+            fall[[0,-1]]=0
+            depth=damage.uniform(.007,.023)*fall*damage.uniform(.85,1.07,len(t))*(1-.47*saddle)
+            for k in range(max(band-2,2),min(band+3,13)):
+                q=depth*np.exp(-((k-band)/1.58)**2)
+                P[:,k]+=q[:,None]*((.83 if band<7 else -.81)*d-Z*.63)
+        u=angles*4/math.tau
         v=np.cumsum(np.linalg.norm(np.diff(P,axis=1,prepend=P[:,:1]),axis=2),axis=1)*.61
-        uv=np.stack(np.broadcast_arrays(u[:,None],v+R.random()),2)
-        tone=np.array([.54,.91,.97,1.07,1.16,1.18,1.14,1.1,1.05,.99,.96,.93,.82,.42])
-        tint=tone[None,:]*(1-.39*seam[:,None])
-        m.grid(FLOOR,P,uv,tint*R.uniform(1.28,1.51))
+        # Lay the tide on the actual water elevation in every course.
+        # Return over the crown, keeping horizontal ledges in the grain.
+        height=.25+(P[...,2]-.43)*.5
+        # One unrolled profile per course. Integrating each chisel mark
+        # separately would drag the grain sideways at a deep pit.
+        run=np.median(v[:,12:13]-v[:,:12],axis=0)
+        height[:,:12]=np.median(height[:,12])+run
+        offset=height[:,12]-np.median(height[:,12])
+        height[:,:12]+=offset[:,None]*np.linspace(.28,.95,12)
+        uv=np.stack(np.broadcast_arrays(u[:,None],height),2)
+        tone=np.interp(np.arange(len(section)),[0,2,6,9,13,17,22,24],
+                       [.49,.97,1.18,1.14,.96,1.,.86,.41])
+        tint=tone[None,:]*(1-.81*seam[:,None])
+        col=_efflorescence(P,mid,tint*R.uniform(1.28,1.51),lip)
+        m.grid(BRINE,P,uv,col*.79)
         m.hull(np.vstack([P[0],P[len(t)//2],P[-1]]))
-        _coping_runs(m,P[:,5:13],R,True)
-        _coping_runs(m,P[:,1:6],R,False)
-        # A broken line of calcareous scum in the splash zone. It
-        # disappears under the water between the sheltered patches.
-        band=(.16+.33*np.sin(16*angles)+.18*np.sin(35*angles)+.09*np.sin(94*angles))
-        band+=.24*seam
-        h=np.clip(band[:,None],0.,.85)+np.array([0.,.035,.075,.12,.15])
-        rim=P[:,12,None]+(P[:,11]-P[:,12])[:,None]*h[...,None]
-        encrusted=np.clip(.33+.49*np.sin(23*angles)+.35*np.sin(54*angles),0,1)
-        relief=np.array([-.002,.002,.005,.003,-.002])
-        rim+=d[:,None]*(encrusted[:,None]*relief-.001)[...,None]
-        tint=np.array([.4,.58,1.21,.87,.55])[None,:,None]*[.82,.94,.71]
-        uv=np.stack(np.broadcast_arrays((angles*r)[:,None],h*.061),2)
-        m.grid(ASH,rim,uv,tint*(.73+.30*np.sin(63*angles)[:,None,None]),back=True)
 
 
 def _shrine(m, base, r, height, seed):
@@ -228,6 +227,11 @@ def _shrine(m, base, r, height, seed):
         tint=(1-green[...,None]*[.86,.19,.12])*(.75+.41*lip[...,None]+.28*fleck[...,None])
         uv[...,0]+=1.59*z+.039*tide
         uv[...,1]=BRZ.v("plate",.5-.48*np.cos(35*z+.18*tide))
+        # The crown of each roll rubs bright. Keep each triangle on a
+        # single band of the sheet, even at the join with the green body.
+        polished=np.mean(lip,axis=1)>.48
+        uv[polished,:,1]=BRZ.v("worn",.5+.39*np.sin(96*z[polished]))
+        tint[polished]*=[1.42,1.23,.98]
         m.parts[METAL][k]=(p0,uv,colour*tint,norm)
     def radius(z):
         return r*np.interp(z,*np.array(profile).T)
@@ -251,15 +255,22 @@ def _shrine(m, base, r, height, seed):
             q=corrosion.uniform(.005,.019)
             craft.turned(m,p,normal,[(-q,q*.76),(q*.13,q),(q*.46,q*.43)],
                          BRZ,"plate",5,col=(.34,1.21,.88) if k else (1.24,.86,.48))
+    def chasing(path,gauge,sides,tone):
+        # The default tube spans both metals. Keep every raised wire in
+        # the rubbed bronze strip and the file marks along its length.
+        start=len(m.parts[METAL])
+        tube(m,METAL,path,gauge,sides,col=tone)
+        for _,uv,_,_ in m.parts[METAL][start:]:
+            uv[...,1]=BRZ.v("worn",uv[...,1]*3.75)
     for i,theta in enumerate(np.linspace(-1.76,1.76,count)):
         a=front+theta+R.uniform(-.042,.042)
         def point(z, da, relief=.009):
             return base+np.array([math.cos(a+da),math.sin(a+da),0])*(radius(z)+relief)+Z*z*height
-        bend=R.uniform(.055,.131)*(-1 if i%2 else 1)
+        bend=R.uniform(.087,.159)*(-1 if i%2 else 1)
         def sway(z):
             return bend*math.sin((z-.31)*10+seed)
-        stem=[point(z,sway(z)) for z in np.linspace(.066,.682,15)]
-        tube(m,METAL,stem,np.linspace(.019,.01,len(stem)),4,col=(1.52,1.48,.91))
+        stem=[point(z,sway(z)) for z in np.linspace(.066,.682,21)]
+        chasing(stem,np.linspace(.024,.014,len(stem)),4,(1.45,1.23,.87))
         pairs=2 if lotus else 3
         for j in range(pairs):
             for sign in (-1,1):
@@ -267,30 +278,34 @@ def _shrine(m, base, r, height, seed):
                 length=R.uniform(.158,.209) if lotus else R.uniform(.111,.167)
                 spread=R.uniform(.29,.39) if lotus else R.uniform(.23,.315)
                 width=R.uniform(.123,.157) if lotus else R.uniform(.076,.111)
-                t=np.linspace(0,1,6)
+                t=np.linspace(0,1,12)
                 blades=[]
                 for v in t:
-                    z=root+v*length
-                    da=sway(root)+sign*spread*math.sin(v*(1.94 if lotus else 1.52))
                     q=math.sin(math.pi*v)
-                    wide=.017+width*q**.74*(.58+v)
-                    blades.append([point(z,da-wide,-.008),
-                                   point(z,da-.013,.005+q*.028),
-                                   point(z,da+.013,.006+q*.036),
-                                   point(z,da+wide,-.008)])
-                uv=np.stack(np.broadcast_arrays(t[:,None]*.33,[.12,.18,.19,.26]),2)
-                tint=np.array([[.42,.78,.57],[1.52,1.39,.85],[1.87,1.62,.97],[.52,1.11,.83]])
-                m.grid(METAL,blades,uv,np.broadcast_to(tint,(6,4,3)))
-                # Emboss paired side veins across the existing curved blade.
-                # Their outer ends turn back into the metal of the leaf.
+                    # A hooked, tapering tip spirals back towards the stem.
+                    z=root+length*(v+.098*math.sin(math.pi*v)-.08*v**7)
+                    da=sway(root)+sign*spread*(math.sin(v*1.74)+.16*v-.42*v**5)
+                    wide=.003+width*q**.89*(.57+.67*v)
+                    ridge=.002+.014*q
+                    blades.append([point(z,da-wide,-.007),
+                                   point(z,da-ridge,.006+q*.047),
+                                   point(z,da+ridge,.007+q*.058),
+                                   point(z,da+wide,-.007)])
+                uv=np.stack(np.broadcast_arrays(t[:,None]*.42,
+                            BRZ.v("strap",[.38,.02,.97,.63])),2)
+                tint=np.array([[.42,.91,.74],[1.71,1.52,1.03],[2.29,1.93,1.27],[.53,1.31,.96]])
+                m.grid(METAL,blades,uv,np.broadcast_to(tint,(len(t),4,3)))
+                # Start each rib on the keel and arc it over the cast
+                # face, returning its tapered tip into the bronze.
                 for outer,inner in ((0,1),(3,2)):
-                    for k in (1,2,3):
-                        p,q=blades[k][inner],blades[k+1][inner]
-                        rim=blades[k+1][outer]
-                        vein=np.array([p,.52*p+.48*q,.66*q+.34*rim,.134*q+.866*rim])
+                    for k in (2,5):
+                        vein=[]
+                        for step,f in enumerate((0.,.13,.44,.88)):
+                            row=blades[k+step]
+                            vein.append((1-f)*row[inner]+f*row[outer])
                         normal=unit((vein-base)*[1,1,0])
-                        vein+=normal*np.array([-.002,.002,.002,-.002])[:,None]
-                        tube(m,METAL,vein,[.0036,.0049,.0026,.0011],3,col=(1.74,1.56,.95))
+                        vein+=normal*np.array([-.002,.003,.003,-.002])[:,None]
+                        chasing(vein,[.0045,.0061,.0041,.0013],3,(2.02,1.86,1.32))
         # Alternate the unfurled tips with a fan of three lobes.
         if lotus:
             for direction in (-1,0,1):
@@ -298,16 +313,16 @@ def _shrine(m, base, r, height, seed):
                 blades=[]
                 for v in t:
                     z=.481+v*(.183-.036*abs(direction))
-                    da=sway(.481)+direction*v*.258
+                    da=sway(.481)+direction*.291*math.sin(v*2.02)+.042*v**3
                     width=.004+.114*math.sin(v*math.pi)
                     blades.append([point(z,da-width,-.005),point(z,da,.006+.038*math.sin(v*math.pi)),point(z,da+width,-.005)])
-                uv=np.stack(np.broadcast_arrays(t[:,None]*.35,[.12,.19,.26]),2)
+                uv=np.stack(np.broadcast_arrays(t[:,None]*.35,BRZ.v("strap",[.33,.065,.73])),2)
                 m.grid(METAL,blades,uv,(1.21,1.49,1.02))
         else:
             phi=np.linspace(0,math.pi*1.84,14)
             spiral=[point(.59+.068*d*math.cos(t),sway(.658)+.173*d*math.sin(t))
                     for t,d in zip(phi,np.linspace(1,.17,len(phi)))]
-            tube(m,METAL,spiral,np.linspace(.015,.005,len(phi)),4,(1.49,1.57,1.01))
+            chasing(spiral,np.linspace(.015,.005,len(phi)),4,(1.49,1.57,1.01))
 
 
 def _garland(m, seat, side, seed):
@@ -326,7 +341,12 @@ def _garland(m, seat, side, seed):
         tube(m,G.ROPE.mat,curve,.009-.006*t,5,col=(.57,1.14,.36))
         for k in range(1,11,2):
             turn=a[k]+math.pi*.5+(-1)**(k//2)*rng.uniform(.61,1.35)
-            G._leaf(m,curve[k],turn,rng.uniform(.104,.209),rng.uniform(.18,.38),rng)
+            blade=G._leaf(m,curve[k],turn,rng.uniform(.134,.232),rng.uniform(.22,.39),rng)
+            tube(m,G.ROPE.mat,blade[:,1],np.linspace(.0036,.0007,5),4,col=(1.27,1.52,.47))
+            for h in (0,2):
+                for u in (1,2):
+                    tip=blade[u,h]*.36+blade[u+1,h]*.64
+                    tube(m,G.ROPE.mat,[blade[u,1],tip],[.0021,.0006],3,col=(1.05,1.43,.53))
         # The bud has overlapping flared petals and a gold heart.
         p=curve[-1]
         out=np.array([math.cos(a[-1]),math.sin(a[-1]),0.])
@@ -346,40 +366,62 @@ def _garland(m, seat, side, seed):
 
 
 def _salt_shelf(m,f,seed):
-    """A wet path across the outer lip. Branches run down the lettering
-    and turn under the edge, spilling onto the heads of the corbels."""
+    """Lichen-like lime crystals bedded in the lip and each corbel end."""
     rng=np.random.default_rng(seed)
+    banks=[]
+    grains=[]
     for j,at in enumerate((.53,2.47,rng.uniform(.94,2.06))):
         if j==2 and seed%3==0:
             continue
-        mid=at+rng.uniform(-.08,.08)
-        span=rng.uniform(.117,.287)
-        x=np.linspace(-1.,1.,38)
-        u=mid+span*x
-        slope=.5+.5*np.cos(math.pi*x)
-        h=slope*(.9+.27*np.sin(15*x+seed)+.32*rng.random(len(x)))
-        z=1.426-rng.uniform(.068,.194)*h
-        v=np.stack([z-.025,z,z+.035*h,1.438+.01*h,1.446+.016*h,1.455+.023*h],1)
-        d=np.stack([.654-.006*h,.668+.004*h,.672+.014*h,.666+.019*h,.629+.018*h,.563+.009*h],1)
-        p=f.at(u[:,None],v,d)
-        uv=np.stack([np.broadcast_to(u[:,None],d.shape),v-d],2)*1.21
-        col=np.array([[.39,.33,.19],[.56,.59,.38],[.69,.73,.55],[1.06,1.14,.79],[.84,.71,.56],[.45,.41,.25]])
-        m.grid(ASH,p,uv,col[None]*(.46+.57*h[:,None,None]),flip=True)
-        for i in rng.integers(6,31,rng.integers(3,8)):
-            t=np.linspace(0,1,8)
-            dz=1.441-z[i]+rng.uniform(.038,.167)
-            q=f.at(u[i]+.006*np.sin(8*t+i),1.433-t*dz,.661+.009*np.sin(5*t))
-            tube(m,ASH,q,rng.uniform(.006,.015)*(1-.89*t),5,(.93,1.04,.72))
-        if j<2:
-            for i in range(6):
-                t=np.linspace(0,1,12)
-                dz=rng.uniform(.107,.498)
-                x0=at+rng.uniform(-.083,.083)
-                # Follow the three stone steps under the projecting ledge.
-                z0=1.226-t*dz
-                d0=np.interp(z0,[.63,.824,.834,1.012,1.025,1.21],[.218,.218,.378,.378,.54,.54])
-                q=f.at(x0+.008*np.sin(10*t+i),z0,d0+.002)
-                tube(m,ASH,q,rng.uniform(.012,.027)*(1-.91*t),5,(.84,.93,.67))
+        mid=at+rng.uniform(-.044,.044)
+        # A spreading colony at the lettering and smaller wet spots below.
+        # The lettering has a chamfer. The supports expose their end grain.
+        for k in range(4 if j<2 else 1):
+            level=1.12-.195*(k-1)
+            centre=1.33 if not k else level
+            depth=.6635 if not k else .54-.161*(k-1)
+            width=.14 if not k else .113-.03*(k-1)
+            half=.088 if not k else .095
+            origin=mid if not k else at
+            drift=rng.uniform(-.5,.5)
+            for i in range(8 if not k else 4):
+                t=rng.random()
+                x=origin+width*(drift+t*rng.uniform(-.73,.73))*.72
+                z=centre+half*(.62-1.24*t)
+                r=rng.uniform(.016,.036) if not k else rng.uniform(.011,.025)
+                banks.append((x,z,depth,r))
+                for _ in range(5):
+                    a=rng.uniform(0,math.tau)
+                    reach=r*rng.uniform(.58,1.69)
+                    u=x+math.cos(a)*reach
+                    v=z+math.sin(a)*reach
+                    if abs(u-origin)<width and abs(v-centre)<half-.011:
+                        grains.append((u,v,depth,rng.uniform(.004,.012)))
+
+    # Sink the perimeter of every flake below its own plane. Irregular
+    # shoulders retain the ochre of the stone under the chalky centre.
+    for spots,large in ((banks,True),(grains,False)):
+        x,z,d,r=np.array(spots).T[:,:,None]
+        a=np.arange(5)*math.tau/5+rng.uniform(0,math.tau,r.shape)
+        size=r*rng.uniform(.69,1.26,a.shape)
+        u=size*np.cos(a)
+        v=size*np.sin(a)*rng.uniform(.57,1.14,r.shape)
+        outer=f.at(x+u,z+v,d-.0018)
+        peak=f.at(x,z,d+r*rng.uniform(.19,.37,r.shape))
+        peak=np.broadcast_to(peak,outer.shape)
+        tint=rng.uniform(.54,1.15,r.shape)*np.array([.92,.93,.74])
+        def facets(p,q,b,shade):
+            pos=np.stack([p,q,b],2)
+            uv=np.stack([pos@np.cross(Z,f.out),pos[...,2]],3)*1.8
+            col=tint[:,None,None,:]*np.array(shade)[None,None,:,None]
+            m.tris(ASH,pos,uv,np.broadcast_to(col,pos.shape))
+        rim=outer
+        if large:
+            rim=f.at(x+.66*u,z+.66*v,d+r*rng.uniform(.07,.21,a.shape))
+            end=np.roll(rim,-1,axis=1)
+            facets(outer,np.roll(outer,-1,axis=1),end,[.27,.27,.72])
+            facets(outer,end,rim,[.27,.72,.72])
+        facets(rim,np.roll(rim,-1,axis=1),peak,[.72,.72,1.21])
 
 
 def _side(m,w,side,seed,split):
@@ -434,7 +476,27 @@ def _side(m,w,side,seed,split):
     m.solid(f.at(1.5,1.7,-1.31),(2.46,.26,3.4),f.yaw())
     m.solid(f.at(1.5,.01,-.59),(2.24,1.18,.14),f.yaw())
     c = f.at(1.5,1.34,-.28)
-    m.box(WALL,c-.12*Z,(2.35,1.76,.24),f.yaw())
+    # Roll the exposed corner back to the level top. Localised
+    # spalling leaves the full bed under the bolted bronze shrine.
+    rng=np.random.default_rng(1704+seed*2+side)
+    u=np.linspace(.325,2.675,122)
+    nick=np.zeros_like(u)
+    for k in range(17):
+        nick+=rng.uniform(.004,.031)*np.exp(-((u-rng.choice(u))/rng.uniform(.013,.073))**2)
+    nick=np.minimum(.038,nick)*rng.uniform(.67,1.08,len(u))
+    ledge=[]
+    for z,d,rise,back in ((1.22,-1.16,0,0),(1.22,.6,0,0),(1.425,.6,0,0),
+                          (1.44,.603,.67,.12),(1.456,.586,.48,.47),
+                          (1.46,.567,.22,.61),(1.46,.517,0,.81),(1.46,-1.16,0,0)):
+        ledge.append(f.at(u,z-nick*rise,d-nick*back))
+    ledge=np.stack(ledge,1)
+    uv=np.stack(np.broadcast_arrays(u[:,None]*.5,
+                np.array([-.646,.225,.327,.335,.348,.359,.385,1.227])),2)
+    tone=np.array([.45,.73,.78,1.15,1.44,1.29,.94,.65])
+    m.grid(BRINE,ledge,uv,tone[None]*(1-8*nick[:,None]),back=True)
+    m.poly(BRINE,ledge[0],None,.7)
+    m.poly(BRINE,ledge[-1,::-1],None,.7)
+    m.quad(BRINE,ledge[0,0],ledge[0,-1],ledge[-1,-1],ledge[-1,0],None,.5)
     m.solid(c,(2.35,1.76,.24),f.yaw())
     def beam(z,depth,w,h,band):
         craft.member(m,f.at(.30,z,depth),f.at(2.7,z,depth),w,h,M.STONE,band,arris=.022)
@@ -646,9 +708,13 @@ def broken_spring(w=7.4,seed=701):
         path=[]
         for j in range(7):
             u=j/6
-            z=3.74-.607*u
+            z=3.74-.921*u
             x=np.interp(z,points[::-1,1],points[::-1,0])
-            path.append([x-.011,y+u*drift+R.uniform(-.062,.064),z])
+            path.append([x-.029,y+u*drift+R.uniform(-.092,.094),z])
+        for j,p in enumerate(np.array(path)[1:-1]):
+            start=p+[.105,.034,.041]
+            end=p+[-R.uniform(.05,.16),R.uniform(-.09,.093),-.066]
+            spall(start,end,R.uniform(.068,.18),R.uniform(.071,.184))
         tube(m,WALL,path,np.linspace(.036,.011,len(path)),6,.19)
         tube(m,WALL,np.array(path)+Y*.042,np.linspace(.055,.009,len(path)),6,1.13)
     return m

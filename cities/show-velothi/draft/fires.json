@@ -360,7 +360,7 @@
   ],
   "light": false,
   "fixture": "ARGVsOfferingBowl",
-  "why": "the entrance lantern lights both sides of the split",
+  "why": "one bracket lights the offerings and the gate",
   "width": 0.7,
   "reach": 3.7,
   "colour": [
@@ -375,20 +375,25 @@
   "id": "velothi/ash-street/mound",
   "kind": "lantern",
   "at": [
-   606.9,
-   17959.9,
-   242.2
+   587.3,
+   18140.5,
+   256.2
   ],
   "light": true,
   "fixture": "ARGVsLampBracket",
   "colour": [
    1.0,
-   0.77,
-   0.53
+   0.83,
+   0.65
   ],
   "reach": 7.3,
   "strength": 1.0,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   663.6,
+   18171.3,
+   269.5
+  ]
  },
  {
   "id": "velothi/netch-farm/post-home",

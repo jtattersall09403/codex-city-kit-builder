@@ -485,3 +485,78 @@ def test_riders_lip_leaves_a_clear_door():
         assert 0 < m.count < 40000
         for arrays in m.merged().values():
             assert all(np.isfinite(arr).all() for arr in arrays)
+
+
+def test_offering_carving_uses_the_recess_support():
+    from lite import nif
+    import vs_pilgrim
+    import vs_tomb
+
+    niche = vs_tomb.niche(3.5, 4.12)
+    ledge = vs_pilgrim.sill()
+    assert ledge.bounds()[1][2] < .82
+    niche.add(ledge)
+    for name, m in (("Fresh", niche), ("OfferingBowl", vs_pilgrim.brazier())):
+        boxes, hulls = nif.standing(dict(path=name, parts=m.merged(), boxes=m.boxes, hulls=m.hulls))
+        assert boxes or hulls
+        assert m.count < 6000
+
+
+def test_growth_fits_the_bank_joint():
+    import vs_overgrowth
+    import vs_root
+
+    for m in [vs_overgrowth.foot(1.71, 1.54, 21), vs_overgrowth.cascade(1.24, 1.43, 33),
+              vs_root.wedges()]:
+        assert 0 < m.count < 6000
+        assert not m.boxes and not m.hulls
+        for p, uv, c, n in m.merged().values():
+            assert all(np.isfinite(a).all() for a in (p, uv, c, n))
+            np.testing.assert_allclose(np.linalg.norm(n, axis=-1), 1., atol=.001)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_stepped_bank_keeps_its_local_origin(reverse):
+    import vs_scarp
+
+    m = vs_scarp.bank(91+reverse, reverse=reverse)
+    low, high = m.bounds()
+    assert high[0]-low[0] < 7.
+    assert low[1] < 0. < high[1]
+    assert not m.hulls and not m.boxes
+    assert m.count < 6000
+
+
+def test_tidal_band_tracks_height_around_the_well():
+    shaft = hall.well_bay(lip=.78, seed=45, shell=stock.Mesh())
+    p, uv, _, _ = shaft.merged()[stock.BRINE]
+    exposed = np.linalg.norm(p[..., :2]-[0., 1.5], axis=2) > 1.22
+    rim = exposed & (np.abs(p[..., 2]-.43) < .025)
+    assert rim.sum() > 100
+    np.testing.assert_allclose(uv[..., 1][rim], .25+.5*(p[..., 2][rim]-.43), atol=.006)
+
+
+def test_wet_leaves_never_cross_atlas_boundaries():
+    import vs_overgrowth
+
+    leaves = vs_overgrowth.cascade(1.24, 1.43, 33)
+    assert stock.LOOKS[stock.LEAF]["two"]
+    _, uv, _, normals = leaves.merged()[stock.LEAF]
+    tiles = np.floor(uv*4)
+    assert ((tiles >= 0) & (tiles < 4)).all()
+    assert (tiles == tiles[:, :1]).all()
+    np.testing.assert_allclose(np.linalg.norm(normals, axis=2), 1., atol=.001)
+
+
+@pytest.mark.parametrize("seed,reverse", [(103, False), (104, True)])
+def test_bank_root_fits_ordinary_piece(seed, reverse):
+    import vs_scarp
+
+    m = vs_scarp.tangle(seed, reverse)
+    roots = vs_scarp.tangle(seed, reverse, roots=True)
+    assert roots.count < 6000
+    assert stock.DARK.mat in roots.parts
+    assert stock.LEAF in m.parts
+    assert m.count <= 6000
+    for p, uv, c, n in m.merged().values():
+        assert all(np.isfinite(a).all() for a in (p, uv, c, n))

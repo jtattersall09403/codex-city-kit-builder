@@ -30,7 +30,13 @@ LOOKS = {WALL: dict(sheet=_v+WALL, gloss=45, spec=.45), FLOOR: dict(sheet=_v+FLO
          PLANK: dict(sheet=_v+PLANK, gloss=25, spec=.25, solid="wood"), PANEL: dict(sheet=_v+PANEL, gloss=50, spec=.4, solid="wood"), CLOTH: dict(sheet=_v+CLOTH, gloss=14, spec=.12, cutout=True, two=True, solid="wood"),
          FIBRE: dict(sheet=_v+FIBRE, gloss=16, spec=.2, cutout=True, solid="wood"), ASH: dict(sheet=_v+ASH, gloss=12, spec=.08), SILK: dict(sheet=_v+SILK, gloss=30, spec=.3, cutout=True, two=True, solid="wood"),
          SHELL: dict(sheet=_v+SHELL, gloss=60, spec=.5, two=True, solid="wood"), HIDE: dict(sheet=_v+HIDE, gloss=30, spec=.3, glow=.9, solid="wood"), LAMP: dict(sheet=_v+LAMP, gloss=120, spec=.8, glow=1.4)}
-CUTOUT = (CLOTH, FIBRE, SILK)
+LEAF, BRINE, IVY = "VsLeaf", "VsBrine", "VsIvy"
+OWN += (LEAF, BRINE, IVY)
+mesh.TILE.update({LEAF: 1.8, BRINE: 2., IVY: 2.})
+LOOKS[LEAF] = dict(sheet=LEAF, gloss=36, spec=.31, two=True, solid="wood")
+LOOKS[BRINE] = dict(sheet=BRINE, gloss=52, spec=.47)
+LOOKS[IVY] = dict(sheet=IVY, gloss=20, spec=.17, two=True, cutout=True, solid="wood")
+CUTOUT = (CLOTH, FIBRE, SILK, IVY)
 GLOW = {LAMP: 2.6, HIDE: .9}
 
 BRZ = craft.Stock(METAL, metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)

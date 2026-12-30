@@ -2,20 +2,22 @@
  "leave": "Keep a single barred egg opening in the last wall. The pit and flooded hall share one water level.",
  "study_sha": "6ccad0bf9a27ba733aa2e136c1d8c6d2b9cfb16a2e1fb4765d951331f83cc76f",
  "renders": [
-  "saddlesea-tombs-1.jpg",
-  "saddlesea-tombs-2.jpg",
-  "saddlesea-tombs-3.jpg",
-  "saddlesea-tombs-4.jpg"
+  "basalt81sea-tombs-1.jpg",
+  "basalt81sea-tombs-2.jpg",
+  "basalt81sea-tombs-3.jpg",
+  "basalt81sea-tombs-4.jpg",
+  "basalt81sea-tombs-5.jpg"
  ],
  "renders_sha": [
-  "0fb063e3d4b68e899d8d30006483c6593c8a4c6c4b298b6e89a349d31f9afc0e",
-  "6d36b7117c487803b55c25fcf8f84456f2328ac4c3fba13c95566d1c26397b2a",
-  "0337aadb052b64536bfae489d3ceaaccb3b5884d55ad0f5528613e8b5dbc4309",
-  "dcc3d70d70ee5df52f9be3b306efe83f1ba97efab1e8b5fa126230796185ddb8"
+  "31090720311ecc9e8232d8d7d27dc1c8b3ab60b7745f0fce0640fa15baee9606",
+  "74325d1070115dc57717657d897edf85584f1c0d9b764e8df79a6981dd8c3fae",
+  "ad6e7bdd58827891b98e1ca4c2a05699f0a01667ae9c7e56c4b8d2b293661e1f",
+  "68ffd90dc0c88ac9b30f5fe6e50ae1db98e38a32249eaed914fce1a153807fba",
+  "de4aad7216dde9d26969cd3821e2183f6039148c031b8230ec395ea6556b5d2a"
  ],
  "whole": {
-  "score": 89,
-  "says": "Dark gaps below the brackets leave the side walls looking hollow. Repeated pale deposits at the shelf corners and striped coping stand out against the smoother urns and plain foreground pots."
+  "score": 93,
+  "says": "The front coping still reads as a high continuous ring. The shallow central notch disappears at room distance. The vault break ends sharply above the pier and the shelf stains repeat at regular intervals."
  },
  "squares": [
   {
@@ -28,9 +30,9 @@
     4
    ],
    "render": 4,
-   "there": "Nested arch stones over a knob and several bronze rolls.",
-   "says": "The broad polished lid rolls show isolated green stripes with little fine pitting around the seams.",
-   "score": 92
+   "there": "A deep arch of nested masonry rings over a knob and three patterned bronze bands.",
+   "says": "Recessed joints and worn edges carry through the arch soffit. The lid has more band detail and less fine tarnish.",
+   "score": 97
   },
   {
    "square": "A2",
@@ -42,8 +44,8 @@
     4
    ],
    "render": 1,
-   "there": "Carved fan bands edge the vault ribs behind hanging lamps with individual panes and chain links.",
-   "says": "The carved borders and intricate glass framing match the depth and detail of the study.",
+   "there": "Linked chains carry lamps in petal frames below fan-carved ribs.",
+   "says": "The carved rib borders and individual glass segments give depth comparable to the study’s layered caps and lobes.",
    "score": 98
   },
   {
@@ -56,8 +58,8 @@
     6.8
    ],
    "render": 3,
-   "there": "Broken courses break through the shell between decorated ribs behind two chained lights.",
-   "says": "The exposed block ends, layered rubble and lamp fittings give comparable depth.",
+   "there": "Two openings with displaced brickwork between incised ribs above caged lamps.",
+   "says": "The stepped broken courses and metalwork around each pane are as finely articulated as the study’s rib edges and suspension loops.",
    "score": 97
   },
   {
@@ -70,9 +72,9 @@
     7.7
    ],
    "render": 3,
-   "there": "A deep gap edged in displaced stones over a recessed arch and bronze lid.",
-   "says": "The staggered depth of the break and fluted pier match the richness of the fractured wall.",
-   "score": 96
+   "there": "A rectangular breach with projected fragments above a fluted pier and arch.",
+   "says": "Several dislodged blocks end in thin dangling strips above the urn. The break loses depth abruptly at the capital.",
+   "score": 93
   },
   {
    "square": "B1",
@@ -84,9 +86,9 @@
     7.8
    ],
    "render": 4,
-   "there": "Broad leaves on segmented stems, fruit and trailing blossoms over an inscribed shelf.",
-   "says": "The leaf edges are angular and the stems lack fine curling branches. The dish looks sparse and the pale shelf deposits end in isolated spikes.",
-   "score": 82
+   "there": "Raised branches on a hammered urn beside fruit and trailing flowers above an incised ledge.",
+   "says": "The flowers and carved lettering add small details comparable to the fine scrolls on the study urn.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -98,9 +100,9 @@
     6.1
    ],
    "render": 1,
-   "there": "Riveted frame beside two receding niches and a stepped surface beyond the grille.",
-   "says": "The rivets sit on evenly finished straps. The stepped surface behind the bars has little fine relief.",
-   "score": 91
+   "there": "Two receding sets of fruit and urns, bracketed shelves and strapped bars framing a second arch.",
+   "says": "Deeply cut brackets and fluted piers give the bays as much relief as the carved panel behind the study grille.",
+   "score": 97
   },
   {
    "square": "B3",
@@ -112,23 +114,23 @@
     6.1
    ],
    "render": 1,
-   "there": "A framed wicket with bolt heads and narrow textured uprights against a second arch.",
-   "says": "The rail edges and bolt heads show little localized wear. The surface behind the right bars is largely bare.",
-   "score": 93
+   "there": "Riveted wicket, relief on the bars, nested arches and offering bowls under the lamps.",
+   "says": "The textured bars and layered wicket frame carry the detail of the study through to the far wall.",
+   "score": 96
   },
   {
    "square": "B4",
    "shows": "Split down to flood line, carved urn, full dish and dripping mineral buildup on sill",
    "ours": [
-    4.2,
-    6,
-    7.2,
-    10
+    3,
+    2.7,
+    7.9,
+    9.9
    ],
-   "render": 3,
-   "there": "Bronze urn with raised sprigs beside a flowered bowl holding a pale roll on a carved ledge.",
-   "says": "The pale roll has broad blank faces and sharp ends. Sparse leaves leave the urn belly bare and the sill crust forms separate mounds.",
-   "score": 81
+   "render": 5,
+   "there": "A bronze urn and footed dish on a thin stone cap over lettering and stepped brackets.",
+   "says": "Pale splashes repeat on the face and brackets without crossing the lip. The shelf edge stays straight and sharp even above the heaviest stains.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -140,9 +142,9 @@
     8.5
    ],
    "render": 2,
-   "there": "Pitted left coping with pale lines turning over the rim.",
-   "says": "Thin stripes cross several joints at even widths and end in sharp points. The study has broken, spreading deposits.",
-   "score": 86
+   "there": "Bulging outer stones turn around a narrower row of pale ledge blocks.",
+   "says": "Grain stretches diagonally into the joints on the left turn. The tops merge into a single rounded mass where the study retains worn individual edges.",
+   "score": 89
   },
   {
    "square": "C2",
@@ -154,9 +156,9 @@
     9.8
    ],
    "render": 2,
-   "there": "Stepped inner ledge and uneven front course with gray strips over a dark seam.",
-   "says": "A sharp horizontal groove cuts through the worn front edge. The pale strips start midway across the stone and lack the fine spray of crust at the foot.",
-   "score": 83
+   "there": "A pale inner ledge under uneven crowns and a shallow dip at the front joint.",
+   "says": "The dip reads as a narrow joint between high blocks. Coarse mottling hides the ledge bevel and the fine mineral trails down its face.",
+   "score": 90
   },
   {
    "square": "C3",
@@ -168,9 +170,9 @@
     9.8
    ],
    "render": 2,
-   "there": "Rounded rear course and narrow inner step with grouped drips crossing the near face.",
-   "says": "The drips repeat in straight groups and meet a thin continuous outline along the base. The study has irregular clusters thickening at the foot.",
-   "score": 84
+   "there": "Two large front blocks with pale vertical stains below the crest and a stepped course opposite.",
+   "says": "The near stones pinch together at a deep seam. Their tops barely descend toward the middle, losing the long worn slope and chipped low lip.",
+   "score": 88
   },
   {
    "square": "C4",
@@ -182,10 +184,10 @@
     8.5
    ],
    "render": 2,
-   "there": "Rough blocks and long pale streaks down the outer right bend.",
-   "says": "The broad streaks look like flat ribbons laid across the stone. The outer edge lacks fine chips and scattered mineral traces.",
-   "score": 85
+   "there": "Wedge blocks with streaked outer faces around the right turn.",
+   "says": "The grain fans sideways across the wedges. Broad pale streaks end below the crown with little of the fine crust following the top edge.",
+   "score": 90
   }
  ],
- "whole_sha": "d1f4737115d371c4e4eb30d06c058374013e9526d88c912efb887dabc77e37f4"
+ "whole_sha": "0d947bdfd9a74a9186e0792e6e70abc5fe89514b69caae018f8efcb0fca52b8a"
 }

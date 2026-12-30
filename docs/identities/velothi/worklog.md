@@ -303,3 +303,17 @@ Concentrate the broad stems on the low joints. Higher up, the longer falling loc
 ### 30 December, both rooms above the street
 
 The hall passed at 95 overall and 95.4 across the counted squares. The newel room had already passed. On the exterior the first moss cushions stretched the bark texture over broad triangles. Keep that grain on stems alone, put a fine ash grain on the damp cushions and add runners to them. At the crown bring the toes of the roots between the displaced header stones. An oxidised web now catches the light at the high thresholds. This build passed 106 tests. The walk recorded no faults outdoors at 5,759 points or in the twelve interiors. The costliest 25 squares have 246,519 triangles. Fifteen studies still block hand-over.
+
+### 30 December, the ash bank and the flood line
+
+High Doors stands at 87 whole and 89.2 in the squares. Keep the approach work open. The lead asked for the split mound and the flooded hall first.
+
+At Dralas the bank was planted half a metre out from the face. I had used the centre of the wall as its origin. Measured the batter on the actual return, placed each crown on the projecting edge and grew the low tangle over the triangles of the fallen slabs. The old flat leaves cost two skins. A single two-sided sheet carries the midrib, secondary veins and rust spots. That saved enough for the low tangles, high break, cinders and flowers.
+
+The first sill failed the standing test by itself. Joined the relief to the load-bearing niche and kept all of it below the .82 m plane. The fire pan now contains .09 m of packed ash up to the seat of the flame. Tested light from the fire alone and lost the bronze ship in shadow. A west approach would have let the sun in but Dralas has an east door. Dropped that experiment. The one entrance bracket lights the split and both openings.
+
+The flood left ribbons clear of the stone wherever a path cut across two shelf steps. The salt now sits on each separate step. On the well, a line of modelled beads became a dotted line across the picture. Put the deposits into the face of the block itself, with a continuous tide level and runs of different lengths. Use the explorer for this comparison because the quick draw loses the line between the shaft and the water. The veins and the rolled rim of the fixed memorials now fall in the bronze half of the metal sheet.
+
+### 30 December, the inward turn on the coping
+
+The quick picture left the flood black. Drew from the same door and the four shoal cameras in the explorer. The first wet band masked the joints. Wrapped the shared river stone over the carved bevel by distance along a representative section and painted the tide at a fixed height. Tested a deeper saddle and the separate shoulders. The inside still reads too continuous. Keep working on that surface. The leaves now take their grain from wild.leaf and the ivy uses leaf.leaf and climber.spill. Replacing many repeated sprays with shorter, less florid locks brought the exported 25 squares from 252,229 triangles down to 249,274. All 116 tests pass. The outside walk now reaches the thin lip on tower C, exposing a missing bearing. Keep that fault in the handover and correct the physical mesh next.

@@ -347,6 +347,9 @@ def outdoor(site, sp, P):
     q = sp["bench"]
     res = [{**e, "position": [round(e["position"][0]-cx, 3), round(e["position"][1]-cy, 3), round(e["position"][2]-z0, 3), e["position"][3]]} for e in q.res]
     fires = [{**f, "at": r3(np.array(f["at"])-o)} for f in site.fires if x0-2 < f["at"][0] < x1+2 and y0-2 < f["at"][1] < y1+2 and f["at"][2] < z0+4]
+    for fire_row in fires:
+        if "light_at" in fire_row:
+            fire_row["light_at"]=r3(np.array(fire_row["light_at"])-o)
     room = dict(shell=sp["id"], title=sp["title"], outdoors=True, about=sp["about"], world=[round(v*U, 1) for v in (*(site.c+[cx, cy]), z0)], turn=0, operator=sp["whose"], arrival=arr, doors=[dict(slot="the way in", kind="way in", position=arr, arrival=arr)], checks={}, views={}, lights=[], fires=fires,
                 reserves=res, zones=[dict(zone="A", lo=r3((x0-cx, y0-cy, 0)), hi=r3((x1-cx, y1-cy, 3.6)), floor=round((x1-x0)*(y1-y0), 1), headroom=3.)], uses=[], serves=[], walls=[], people=[], built=dict(by="Dunmer"), held=[{**h, "at": r3(np.array(h["at"])-o)} for h in q.held])
     furnish = dict(room=sp["id"], kind=sp["kind"], whose=sp["whose"], about=sp["about"], things=q.things, left_free=[dict(id="open", at="zone:A", why=sp["free"]), *q.left])

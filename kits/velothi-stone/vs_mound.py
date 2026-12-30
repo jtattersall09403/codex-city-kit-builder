@@ -48,7 +48,7 @@ def light_house():
     return m
 
 
-def spill(h):
+def spill(h, *, grains=False):
     """A split pier retaining the bank, with powder still caught in its steps."""
     from vs_stock import FLOOR
     m=Mesh()
@@ -65,11 +65,11 @@ def spill(h):
     # overlap in the wall, beneath the root, even where a face is gone.
     beds=h*np.array([0,.081,.166,.218,.283,.336,.418,.482,.524,
                      .611,.659,.736,.811,.875,.934,1.])
-    ends=[.88,.74,.82,.51,.72,.48,.41,.53,.33,.51,.35,.17,.26,-.02,-.32]
+    ends=[.85,.89,.51,.81,.58,.32,.59,.26,.14,.41,.19,.12,.11,-.06,-.39]
     for j,(low,high,tip) in enumerate(zip(beds,beds[1:],ends)):
         bottom=-1.41-.75*(high/h)**4
         width=.88-.32*(high/h)+R.uniform(-.09,.09)
-        cy=.08*math.sin(j*1.79)+.05
+        cy=.13*math.sin(j*1.79)+.12
         angle=R.uniform(-.11,.11)
         centre=np.array([(bottom+tip)/2,cy,low-.034])
         ledge(FLOOR,centre,(tip-bottom,width,high-low+.034),yaw=angle,col=R.uniform(.76,1.14))
@@ -78,75 +78,113 @@ def spill(h):
         ledge(T.WALL,(tip-.52,cy+side*width*(.39 if side>0 else .52),low-.037),
               (R.uniform(.62,1.08),.31,(high-low)*R.uniform(.54,.99)),
               yaw=R.uniform(-.19,.21),tilt=R.uniform(-.13,.13))
-        if j in (1,4,8,11):
-            continue
-        # Each patch has its own closed footprint within the supporting
-        # stone. Its front and side edges die into the knocked upper arris.
-        u,v=np.meshgrid(np.linspace(0,1,12),np.linspace(-1,1,11))
-        x=(tip-bottom)*.5-.02-.75*u
-        y=v*width*.46
-        lip=np.minimum.reduce([u*3.,(1-u)*3.,1.-abs(v)])
-        ripple=.022*np.sin(12*u+4*v+j)+rng.uniform(-.014,.014,u.shape)
-        z=high-.087+lip**.62*(.24+.092*u)+ripple
-        cs,sn=math.cos(angle),math.sin(angle)
-        pts=np.stack([centre[0]+cs*x-sn*y,cy+sn*x+cs*y,z],2)
-        c=.63+.17*lip+ripple*2
-        m.grid(ASH,pts,pts[:,:,:2]/2.5,c,True,flip=True)
-        for _ in range(6):
-            pt=pts[R.randrange(2,9),R.randrange(2,8)]
-            r=R.uniform(.026,.109)
-            ledge(FLOOR,pt-[0,0,.57*r],(1.48*r,.96*r,r),
-                  yaw=R.uniform(-1,1),tilt=R.uniform(-.34,.34))
-    # The bank shows in the ragged joint beside the broken pier. Let
-    # the fine material die into the wall at both edges. Larger stones
-    # push through it at the foot where the spill widens.
-    v,u=np.meshgrid(np.linspace(-1.,1.,13),np.linspace(0.,1.,62))
-    t=np.linspace(0,1,62)
-    outer=np.interp(t,[0,.11,.26,.38,.59,.74,.88,1],
-                    [1.46,1.04,.74,.63,.41,.34,.12,-.66])
-    axis=.17+.17*np.sin(11*u)+.075*np.sin(27*u)
-    wide=.22+.44*(1-u)**3+.082*np.cos(17*u)
+    # A single slip runs over the projecting ends, winding first to
+    # the ship jamb and then towards the exposed roots high in the gap.
+    v,u=np.meshgrid(np.linspace(-1.,1.,23),np.linspace(0.,1.,99))
+    t=u[:,0]
+    outer=np.interp(t,[0,.085,.19,.263,.37,.51,.62,.745,.84,.94,1],
+                    [1.83,1.51,.94,.78,.739,.605,.56,.435,.238,.056,-.66])
+    axis=-.135-.152*np.sin(13*u)+.07*np.sin(27*u)+.46*u**4
+    wide=.479+.423*(1-u)**4+.095*np.cos(17*u)
     y=axis+v*wide
-    x=outer[:,None]-.97*abs(v)**2.6+.057*np.sin(47*u+5*v)
-    x+=.036*np.cos(52*u-11*v)+rng.uniform(-.024,.024,x.shape)
-    # The steep bank is only visible at breaks in the retaining courses.
-    # Tuck the fines back behind each projecting stone.
+    # Two parallel rills cut the face. Low humps of ash bank up near
+    # every change of slope. Turn both ragged edges back into the wall.
+    furrow=v+.16*np.sin(u*29)+.046*np.cos(u*53)
+    cut=.091*np.exp(-((furrow-.27)/.14)**2)+.058*np.exp(-((furrow+.37)/.17)**2)
+    x=outer[:,None]-1.46*abs(v)**3.3-cut+.051*np.sin(47*u+5*v)
+    x+=.036*np.cos(52*u-11*v)+rng.uniform(-.041,.041,x.shape)
     for height in beds[2:-1]:
-        x-=.153*np.exp(-((u*h-height+.111+.055*v)/.136)**2)
-    z=u*h-.085+.058*np.sin(10*y+16*u)
+        x+=.073*np.exp(-((u*h-height-.04+.072*v)/.113)**2)
+    z=u*h-.085+.068*np.sin(10*y+16*u)+rng.uniform(-.017,.017,x.shape)
     bed=np.stack([x,y,z],2)
-    c=(.56+.16*np.sin(7*v+3*u)-.24*v**2+.105*np.sin(45*u+7*v))[...,None]*[1.,.96,.87]
+    if grains:
+        # Fractured cinders follow the very same surface as the main
+        # spill. The edge of each flake sinks back into the powder.
+        grit=Mesh()
+        du,dv=np.gradient(bed,axis=(0,1))
+        from vs_stock import unit
+        norm=unit(np.cross(dv,du))
+        for i in range(246):
+            a=rng.integers(4,96)
+            b=rng.integers(5,18)
+            n=norm[a,b]
+            axis=unit(du[a,b])
+            side=np.cross(n,axis)
+            radius=rng.uniform(.012,.043)*(.76+.54*abs(v[a,b]))
+            angle=np.arange(5)*math.tau/5+rng.uniform(0,6)
+            d=radius*rng.uniform(.52,1.18,(5,1))
+            p=bed[a,b]
+            ring=p+d*(np.cos(angle)[:,None]*axis+.79*np.sin(angle)[:,None]*side)
+            q=np.stack([ring-.014*n,p+.76*(ring-p)+n*.28*radius,
+                        p+.39*(ring-p)+n*.63*radius])
+            q=np.concatenate([q,q[:,:1]],axis=1)
+            c=rng.uniform(.105,.73)
+            grit.grid(ASH,q,q[:,:,[1,2]],c,False,flip=False)
+            grit.poly(ASH,q[-1,:-1],None,c*1.33)
+        return grit
+    tone=.376+.103*np.sin(7*v+3*u)-.24*v**2+.068*np.sin(45*u+7*v)-1.49*cut
+    c=(tone+rng.uniform(-.129,.141,tone.shape)).clip(.15,.83)[...,None]*[.95,.94,1.]
     m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c)
+    # Cinders cut through the slope at the margins of the rills.
+    for i in range(50):
+        a=R.randrange(7,90)
+        b=R.choice((6,8,11,15,17))
+        r=R.uniform(.028,.121)
+        ledge(FLOOR,bed[a,b]-[.4*r,0,.54*r],(1.74*r,.91*r,r),
+              yaw=R.uniform(-.81,.65),tilt=R.uniform(-.58,.62))
     return m
 
 
 def talus(level, seed=43):
-    """Fans of crumbled grit, with narrow runs of fines in the paving joints."""
+    """Flaked stone washed ahead of the slide, leaves trapped at its edges."""
     m=Mesh()
     rng=np.random.default_rng(seed)
-    n=806
+    n=675
     a=rng.uniform(-1.38,1.38,n)
-    r=rng.uniform(.26,4.66,n)
+    r=rng.uniform(.26,5.21,n)
     x=7.62+r*np.cos(a)
-    y=-.16+.67*r*np.sin(a)
-    # The paving sheet repeats at four metres. Bias the fines into the
-    # course where it repeats and into small pockets beside fallen masonry.
-    v=rng.choice([-.72,0.,.72,1.44],360)
-    x=np.r_[x,rng.uniform(8.15,12.32,len(v))]
-    y=np.r_[y,v+rng.normal(0,.053,len(v))]
-    xy=np.c_[x,y]
-    xy=xy[(y>-1.28)&(y<1.79)]
-    n=len(xy)
-    radius=rng.uniform(.009,.089,(n,1))*np.clip(1.36-.21*(xy[:,0:1]-8.),.43,1.)
-    angle=rng.uniform(0.,math.tau,(n,1))+np.arange(5)*math.tau/5
-    d=radius*rng.uniform(.44,1.55,(n,5))
-    q=xy[:,None,:]+np.stack([d*np.cos(angle),d*np.sin(angle)],2)
-    rim=np.concatenate([q,(np.maximum(0.,level(q[:,:,0],q[:,:,1])+.012)-.012)[...,None]],2)
-    h=np.maximum(0.,level(*xy.T)+.012)
-    peak=np.c_[xy,h+radius[:,0]*rng.uniform(.24,.92,n)]
-    p=np.stack([rim,np.roll(rim,-1,1),np.broadcast_to(peak[:,None,:],rim.shape)],2).reshape(-1,3,3)
-    tint=np.repeat(rng.uniform(.29,.93,(n,1,1)),5,0)*np.array([.92,.85,.78])
-    m.tris(ASH,p,p[:,:,:2]/2.5,np.broadcast_to(tint,p.shape))
+    y=np.clip(-.16+.67*r*np.sin(a),-1.28,1.71)
+    y+=rng.normal(0,.12,n)
+    # A broken shard has a broad tipped face and a dark lip. Three
+    # striking surfaces diverge from one longer fracture along the flow.
+    radius=rng.uniform(.013,.091,(n,1))*np.clip(1.36-.21*(x[:,None]-8.),.43,1.)
+    turn=rng.uniform(-1.7,1.7,(n,1))+a[:,None]
+    u=np.c_[np.cos(turn),np.sin(turn)]*radius
+    v=np.c_[-np.sin(turn),np.cos(turn)]*radius*rng.uniform(.31,1.22,(n,1))
+    q=np.stack([1.47*u,-u+v,-u-v],1)*rng.uniform(.54,1.26,(n,3,1))
+    xy=np.c_[x,y][:,None,:]
+    low=xy+q
+    high=xy+q*rng.uniform(.39,1.,(n,3,1))
+    def points(track,z):
+        return np.concatenate([track,(np.maximum(0.,level(*track.transpose(2,0,1))+.012)+z)[...,None]],2)
+    sole=points(low,-.016)
+    lip=points(high,radius*rng.uniform(.10,.66,(n,3)))
+    p=np.concatenate([sole,lip],1)[:,[[0,1,4],[0,4,3],[1,2,5],[1,5,4],[2,0,3],[2,3,5],[3,4,5]]]
+    tone=rng.uniform(.21,.73,(n,1,1,1))*np.array([.91,.89,.91])
+    tone=tone*np.array([.58,.74,.49,.61,.76,.81,1.09])[None,:,None,None]
+    m.tris(ASH,p,p[...,:2]/2.5,np.broadcast_to(tone,p.shape))
+    # Tangled slips of dry leaf gather against larger fragments and
+    # along the outer edge of the wet paving, beyond the powdered rock.
+    for i in range(100):
+        x=rng.uniform(8.54,14.55)
+        y=rng.choice([-.96,1.26,-2.96,1.95])+rng.normal(0,.19)
+        y=min(y,2.92-.42*max(0,x-13))
+        heading=rng.normal(.27,1.2)
+        extent=rng.uniform(.044,.164)
+        u=extent*np.array([math.cos(heading),math.sin(heading)])
+        v=u[::-1]*[-1,1]*rng.uniform(.164,.43)
+        t=np.array([-1.,-.29,.54,1.])[:,None]
+        xy=[x,y]+t*u+t*t*v*.5
+        z=np.maximum(.0,level(*xy.T)+.012)
+        fold=rng.uniform(.14,.36)*extent
+        mid=np.c_[xy,z+fold*np.array([.47,.37,.69,1.])]
+        margin=np.array([.018,.81,1.,.024])[:,None]
+        tint=np.array([.63,.29,.089])*rng.uniform(.54,1.22)
+        for side in (-1,1):
+            edge=np.c_[xy+side*v*margin,z+fold*np.array([.466,-.08,.22,.985])]
+            blade=np.stack([mid,edge],1)
+            col=np.array([tint*1.36,tint*.73])[None].repeat(4,0)
+            m.grid(ASH,blade,blade[:,:,:2]/2.5,col,flip=side>0)
     return m
 
 
@@ -166,7 +204,7 @@ def apron(level):
         cs,sn=math.cos(angle),math.sin(angle)
         shift=np.array([[cs,sn],[-sn,cs]])
         base=max(-.012,level(x,y))+.012
-        top=base+.64*h+tilt*a[:,1]+h*rng.uniform(-.06,.06,len(a))
+        top=base+.52*h+tilt*a[:,1]+h*rng.uniform(-.06,.06,len(a))
         def course(size,z):
             return np.c_[(a*size)@shift+[x,y],z]
         sole=course(.93,np.minimum(-.014+0*top,top-h))
@@ -185,16 +223,32 @@ def apron(level):
         (10.28,-.28,.36,.39,.19,.36,.29),(10.67,.82,.26,.19,.15,.81,.19)]
     for x,y,w,d,h,angle,tilt in pieces:
         fragment(x,y,w,d,h,angle,tilt)
-        for _ in range(11):
+        for _ in range(14):
             a=rng.uniform(0,math.tau)
             b=rng.uniform(.45,1.46)
             u=x+b*w*math.cos(a)
             v=y+b*d*math.sin(a)
             if u<8.03 or v< -1.23 or v>1.38:
                 continue
-            size=rng.uniform(.096,.29)
+            size=rng.uniform(.057,.231)
             fragment(u,v,size,size*rng.uniform(.56,.92),size*rng.uniform(.45,.88),
                      a,rng.uniform(-.55,.55))
+    # Dust down the toe where the damp bank nearly touches the paving.
+    # Thin dark runs separate the trailing fans of paler powder.
+    x,y=rng.uniform([8.,-1.34],[12.6,1.71],(2400,2)).T
+    depth=level(x,y)
+    for a,b in np.c_[x,y][(depth<-.008)&(depth>-.053)][:87]:
+        turn=.36*b+rng.uniform(-.38,.38)
+        u=np.array([math.cos(turn),math.sin(turn)])*rng.uniform(.063,.23)
+        v=u[::-1]*[-1,1]*rng.uniform(.16,.48)
+        t=np.array([-1.,-.42,.18,.65,1.])[:,None]
+        q=[a,b]+u*t
+        w=v*np.array([.13,.75,1.,.47,.11])[:,None]
+        pts=np.stack([q-w,q+w],1)
+        z=rng.uniform(-.004,.013,(5,2,1))
+        z[[0,-1]]=-.003
+        tint=np.array([.89,.86,.94])*rng.uniform(.21,.52)
+        m.grid(ASH,np.concatenate([pts,z],2),pts/2.5,tint,flip=True)
     return m
 
 
@@ -203,7 +257,12 @@ def crossing(w=2.1):
     from vs_stock import BRZ, craft
     m=Mesh()
     def wire(path,r=.005,c=1.94,sides=6):
+        start=len(m.parts.get(METAL,()))
         tube(m,METAL,np.asarray(path)*w,r*w,sides,c,True)
+        # Follow a polished band of the bronze all the way round each stay.
+        for xyz,uv,colour,n in m.parts[METAL][start:]:
+            uv[...,1]=BRZ.v("strap",.47+.29*np.sin(32*xyz[...,0]+41*xyz[...,2]))
+            colour*=1.33+.34*n[...,2,None]
     # Hammered belly, turning back into the plaque under both raised rims.
     t=np.linspace(-1,1,25)
     hull=[]
@@ -227,6 +286,7 @@ def crossing(w=2.1):
         m.poly(METAL,cap if side==-1 else cap[::-1],None,1.34)
         wire([(side*x,-.071,z) for x,z in [(.324,.19),(.359,.223),(.38,.254),
                                              (.362,.267),(.35,.245)]],.011,1.98)
+    t=np.linspace(-1,1,44)
     for i in range(2):
         wave=np.stack([.465*t,-.059+0*t,.032+.023*i+.012*np.sin(17*t+2*i)],1)
         wire(wave,.007,1.53)
@@ -238,6 +298,18 @@ def crossing(w=2.1):
         centre=j*.172
         head=.366-.068*abs(j)
         wire([(centre,-.058,.124),(centre,-.058,head)],.008,1.66)
+        # Fine shrouds fan out behind the sail. Tarnish remains in
+        # the valleys of the twisted strands and under the masthead.
+        for hand in (-1,1):
+            end=centre+hand*(.176 if hand*j==1 else .139)
+            length=np.linspace(0.,1.,7)
+            shroud=np.stack([centre+(end-centre)*length,
+                             -.065+.006*np.sin(9*length),
+                             head-.008+(.174+.077*(end/.351)**4-head)*length
+                             -.021*np.sin(np.pi*length)],1)
+            wire(shroud,.0031,(.63,1.61,1.29),5)
+            wire(shroud+np.stack([.004*np.cos(14*length),-.003+0*length,
+                                  .004*np.sin(14*length)],1),.0023,2.33,4)
         # Stays come right down to the gunwale, leaving the edges of
         # the sails in silhouette.
         for side in (-1,1):
@@ -252,7 +324,7 @@ def crossing(w=2.1):
         z=.164+b*(head-.212)+.011*a*a+.008*a*b
         sail=np.stack([x,y,z],2)
         uv=np.stack([x*w/BRZ.metres,BRZ.v("plate",.04+.92*b)],2)
-        col=(1.93+.23*a-.32*b+.16*np.sin(3*math.pi*a))[...,None]*np.array([1.,.96,.81])
+        col=(2.39+.27*a-.16*b+.31*np.sin(3*math.pi*a))[...,None]*np.array([1.,.96,.81])
         m.grid(METAL,sail*w,uv,col,True)
         for edge in (sail[0],sail[-1],sail[:,0],sail[:,-1]):
             wire(edge,.0046,2.25,5)

@@ -10,6 +10,9 @@ import vs_hall as H
 import vs_set as V
 import vs_root as R
 import vs_dralas
+import vs_pilgrim
+import vs_scarp
+import vs_overgrowth as growth
 import vs_green as G
 import vs_mound as D
 from founders import founders
@@ -25,7 +28,15 @@ def east():
     s.put("SplitMantle",D.drum,0,0,0,5.45)
     s.put("RootCurtain",R.curtain,0,0,0,5.45)
     s.put("RootFork",R.fork,0,0,0,5.45)
+    s.put("RootWedges",R.wedges,0,0,0,5.45)
+    s.put("RootBreak",R.crown_break,0,0,0,5.45)
+    s.put("AshCinders",lambda:D.spill(6.78,grains=True),7.54,-.24,0,z)
     s.put("AshThroat",lambda:D.spill(6.78),7.54,-.24,0,z)
+    for i,(x,y,h,drop) in enumerate(((7.53,-3.13,5.68,1.25),(7.58,-1.06,5.79,.91),
+                                    (7.55,1.08,5.71,1.15),(7.48,3.07,5.70,1.65),
+                                    (7.05,-1.09,6.68,1.09),(6.87,1.68,6.69,1.47))):
+        s.put(f"UpperRoot{i}",lambda i=i,drop=drop:growth.cascade(1.17,drop,72+i),
+              x,y,P/2,h)
     for j,a in enumerate((-.96,-.39,.39,.96)):
         def radial(r):
             return r*math.cos(a),r*math.sin(a)
@@ -38,25 +49,25 @@ def east():
             if abs(a)<.12 or j in (2,3) and min(abs(abs(a)-q) for q in (.39,.96))<.13:
                 continue
             v=(i+3*j)%6
-            s.put("MoundMoss"+str(v),lambda v=v:G.fringe(1.13+.105*v,.42+.112*v,87+v),
+            s.put("MoundMoss"+str(v),lambda v=v:growth.locks(1.13+.105*v,.42+.112*v,87+v),
                   *radial(r0-.065),a+P/2,h)
-    for i,(x,y,a,h) in enumerate([(7.56,.83,P/2,5.62),(7.31,-1.13,P/2,5.83),
-                                    (7.41,-3.,P/2,5.48),(7.51,2.44,P/2,5.58),
-                                    (8.86,-3.75,P,4.83),(10.18,3.16,0,3.88),
-                                    (10.15,-3.78,P,3.9),(12.,3.16,0,2.93)]):
-        v=i%4
-        s.put("AshSeam"+str(v),lambda v=v:G.seam(1.4,.46+v*.13,51+v),x,y,a,h)
     for i,side in enumerate((-1,1)):
         s.put("AshPost"+str(i),lambda i=i:D.stepped_jamb(76+i),7.69,-2.15+1.21*side,P/2,z)
         s.put("AshTrail"+str(i),lambda i=i:D.trail(73+i),7.59,-3.83 if side<0 else 1.9,
               .048 if side<0 else -.073,z)
     s.put("ShipGate",lambda:B.front(3.56,4.05,mark="ship"),7.55,-2.15,P/2,z)
+    s.put("ShipScree",vs_scarp.threshold,7.55,-2.15,P/2,z)
     s.put("ShipShoulder",W.shoulder,7.58,-2.15,P/2,z+3.08)
     s.put("Crossing",D.crossing,7.724,-2.15,P/2,z+3.03)
-    s.put("Fresh",lambda:B.niche(3.5,4.12),7.55,1.67,P/2,z)
+    def recess():
+        niche=B.niche(3.5,4.12)
+        niche.add(vs_pilgrim.sill())
+        return niche
+    s.put("Fresh",recess,7.55,1.67,P/2,z,big=True)
+    s.put("SillFlowers",vs_pilgrim.garland,7.55,1.67,P/2,z)
     s.put("FreshSilk",lambda:vs_dralas.cloth(w=1.03,h=2.19),7.78,2.82,P/2,z+3.32)
-    s.put("OfferingBowl",lambda:M.bowl(.43,.75),7.19,1.67,0,z+.82)
-    s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl",light=False,why="the entrance lantern lights both sides of the split")
+    s.put("OfferingBowl",vs_pilgrim.brazier,7.19,1.67,0,z+.82)
+    s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl",light=False,why="one bracket lights the offerings and the gate")
     s.door("velothi/mound","AshWalk",7.40,-2.15,z,P/2,says="the ship door",out=1.6)
     s.put("Pilgrim",lambda:W.paving([(6.1,-4.3),(12,-4.3),(19,-3.1),(19,.7),(13,3.5),(6.1,3.5)],z,seed=14,gone=0,thick=.59,cell=1.41),0,0,0)
     def ash(x,y):
@@ -73,8 +84,12 @@ def east():
         return np.minimum(lip*.61-.076,drift+ripple*np.minimum(1.,.48+drift*2.)-.059)
     s.put("FallenChips",lambda:D.talus(ash),0,0,0,z)
     s.put("FallenApron",lambda:D.apron(ash),0,0,0,z)
+    def wash(x,y):
+        speck=.074*np.sin(18*x+15*y)+.043*np.sin(9*x-13*y)
+        grey=np.clip(.34+.20*np.clip(ash(x,y)*6,0,1)+speck,.19,.65)
+        return grey[...,None]*[.95,.94,1.]
     s.put("Powder",lambda:H.drift([(7.07,-1.51),(12.26,-1.51),(12.26,1.79),(7.07,1.79)],
-          ash,cell=.087,solid=False,grit=480,col=(.53,.51,.48)),0,0,0,z+.012)
+          ash,cell=.087,solid=False,grit=480,col=wash),0,0,0,z+.012)
     s.put("MoundBed",lambda:W.run(8.3,4.67,thick=2.56,cap=False),6.32,-4.35,P/2,1.)
     for i,side in enumerate((-1,1)):
         yy=4.03*side+.32
@@ -85,10 +100,20 @@ def east():
             return W.run(7.1,4.56,thick=1.12,top=top,coping=True)
         for k,(xx,h) in enumerate(((.54,4.56),(1.58,3.9),(2.93,2.89),(4.52,1.91),(6.06,.86))):
             v=(k+2*i)%6
-            s.put("MoundMoss"+str(v),lambda v=v:G.fringe(1.13+.105*v,.42+.112*v,87+v),
-                  7.3+xx,-yy+.55*side,P if side==1 else 0,h+1.03)
-        for k,x in enumerate((9.06,11.94,14.22)):
-            s.put(f"BankShoots{k}",lambda k=k:D.reach(21+k),x,-yy+.66*side,P if side==1 else 0,z)
+            s.put("MoundMoss"+str(v),lambda v=v:growth.locks(1.13+.105*v,.42+.112*v,87+v),
+                  7.3+xx,-yy+.068*side,P if side==1 else 0,h+1.03)
+        for k,x in enumerate((8.71,10.59,12.51)):
+            seed=21+3*i+k
+            s.put(f"BankToes{seed}",lambda seed=seed,k=k:growth.foot(1.71,1.54-.31*k,seed),
+                  x,-yy-.015*side,P if side==1 else 0,z)
+        for k,(offset,top) in enumerate(((1.51,3.9),(3.08,2.89),(4.58,1.91))):
+            seed=33+3*i+k
+            s.put(f"BankLock{seed}",lambda seed=seed,k=k:growth.cascade(1.24+.09*k,1.43-.22*k,seed),
+                  7.3+offset,-yy+.06*side,P if side==1 else 0,1.12+top)
+        s.put(f"BankIvy{i}",lambda i=i:vs_scarp.ivy(178+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
+        s.put(f"BankFork{i}",lambda i=i:vs_scarp.tangle(103+i,reverse=i,roots=True),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
+        s.put(f"BankTangle{i}",lambda i=i:vs_scarp.tangle(103+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
+        s.put(f"BankScarp{i}",lambda i=i:vs_scarp.bank(91+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put(f"MoundCheek{i}",cheek,7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put("MoundFall"+str(i),lambda i=i:W.fall(.9,9,10+i,spalled=True),13.16,-yy*.84,.83*i,z-.09)
     for i,(x,y) in enumerate([(-6,5),(4,-7)]):
@@ -110,7 +135,9 @@ def east():
         kind="banana" if j in (0,1,2,5) else ("fern","flowering","fern")[j%3]
         h=4.1 if kind=="banana" else rng.uniform(1.1,2.14)
         s.plants.append(dict(id=f"bank-{j}",kind=kind,at=[70*x,70*(y+260),70*(s.g(x,y)-.45)],turn=j,tall=h))
-    s.lamp("mound","bracket",7.91,-3.43,z+2.68,P/2,light=True,colour=(1.,.77,.53))
+    s.lamp("mound","bracket",7.63,-.85,z+2.88,P/2,light=True,colour=(1.,.83,.65))
+    # Bring the light beyond the projecting split so both faces receive it.
+    s.fires[-1]["light_at"]=[9.48,-.41,z+2.47]
 
 
 def gifts():
@@ -129,6 +156,7 @@ s.hour="day"
 s.views={"the ship":((17.8,-.32,3.0),(6,0,5.2),19),"the offerings":((11.42,.44,3.24),(7,.15,3.10),16),
          "the breach":((9.24,-4.59,6.59),(6.3,.1,7.85),17),"the old crown":((-15,10,5.5),(0,0,7.3),25)}
 east()
+
 gifts()
 
 

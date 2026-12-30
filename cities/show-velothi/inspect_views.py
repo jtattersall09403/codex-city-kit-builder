@@ -1,4 +1,4 @@
-"""Additional internal review cameras, outside the page's limit of eight."""
+"""Additional internal review cameras, for close comparisons."""
 import json
 import shutil
 import subprocess
