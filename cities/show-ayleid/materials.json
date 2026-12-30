@@ -1,7 +1,10 @@
 {
   "AyWhite": {
     "kit": "ayleid-white",
-    "by": "masonry.stone"
+    "new": "Ayleid veined marble",
+    "tried": "Masonry courses cut right across the returning petals.",
+    "since": "2026-12-30",
+    "only_here": "The uninterrupted veins follow the folds of the high white screens and their flutes."
   },
   "AyPave": {
     "kit": "ayleid-white",
@@ -93,5 +96,35 @@
     "tried": "Timber grain cannot show the folds of crushed pages and bindings.",
     "since": "2026-12-30",
     "only_here": "Compressed books follows the UV layout of the Book pieces in ayleid-white."
+  },
+  "AyBark": {
+    "kit": "ayleid-white",
+    "by": "root.skin"
+  },
+  "AyLocks": {
+    "kit": "ayleid-white",
+    "by": "moss.moss"
+  },
+  "AyShed": {
+    "kit": "ayleid-white",
+    "by": "strewn.strewn"
+  },
+  "AyWash": {
+    "kit": "ayleid-white",
+    "by": "stains.stains"
+  },
+  "AyFlood": {
+    "kit": "ayleid-white",
+    "new": "Wet limestone with flood silt",
+    "tried": "Masonry joints repeat across the carved steps and the altar.",
+    "since": "2026-12-30",
+    "only_here": "The silt sits under the thin film worn into Aransel’s silver mounts and the theatre steps."
+  },
+  "AyQuartz": {
+    "kit": "ayleid-white",
+    "new": "Spent Ayleid crystal",
+    "tried": "The Welkynd sheet glows even on an empty stand.",
+    "since": "2026-12-30",
+    "only_here": "The cuts of the spent stones match the six faces of the live stones and their seats."
   }
 }

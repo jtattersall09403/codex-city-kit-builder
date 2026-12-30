@@ -13,6 +13,7 @@
   "silver-work.jpg",
   "in-the-niche.jpg",
   "crushed-marble.jpg",
+  "spalled-edge.jpg",
   "across-the-water.jpg",
   "along-the-gallery.jpg",
   "down-the-shaft.jpg",
@@ -20,34 +21,37 @@
   "at-the-runnel.jpg",
   "the-workroom.jpg",
   "at-the-vice.jpg",
+  "on-the-bench.jpg",
   "the-tomb.jpg",
   "stone-lock.jpg"
  ],
  "renders_sha": [
-  "be8c657eb8436da08ee63ff462a9d3b28997865d9b8ba0f2dd18198a787cba02",
-  "9a683b9742f7f3c485085f89fbefd4dd9edbc8921c21674124e1debeea07e6b7",
-  "b02b4fc46ac4e5e83c35fdd0940f9efbae928c3ed31cf3c69732df5bc356fab1",
-  "f53940100bc8388bb522e5ba15ca4e696f58896d15ccf5a45c3b149a87f80a98",
-  "83fc39d7e158552181dd3f432206f2929511082457742c6f84d38671b1cd0ccf",
-  "ef9bedae9a7fe1af254781e7a984af9ec1a9d247a619af9ce85ad98a0fe1cb66",
-  "938d9f575eec317388e3da405436290407a37609f9ad16b7b22c31a1011547d2",
-  "0b4d5a4d3670853f75aac0fc283f47774e78fb12d8275461c4efa106ca3688eb",
-  "63e577d726d415768700e9ec5168fc74eba62651ddba74793a85496a3f67e320",
+  "6ff73bbe544dc4b0de3b8d1d4fdb7c38930c1dd51b2731f74ce8f06d192fc693",
+  "78c43d676047af6202c662c8d0861239bf53fc18a63c00a960f5a90eaca6a32e",
+  "8b70dc6fa92f968f6a10b13cafa2f2984a00138d50ecded1db8730a1469b7833",
+  "eded125cd6de65e4057b847cedb7cf601493b4a332c3a242c65a3e12b263e292",
+  "04c78465e9cc8525a979cb5be78b5921941cdf03b8b309f974badb8a2a0f5549",
+  "5e35d5c77f6cef25a0b946fc75e6f15723837997e2536745424ea47e6f4c9aa6",
+  "07a96bee2c65c5bde3d5625951e935df4bb39f23e471e0b4b30dd95cd4eb1018",
+  "fe95309a3025cc051cf2b51d6d336c961574756b50613fc64ee0ae8a67e2e1b8",
+  "fac2e0ad959bde0fd340c6cc2b2ab1b9b1d80c435092e2f02e361fec9950a04a",
   "bb6dec895f8e0fa2df492eb86b4e5119108dad46b5922f9a208faaf64cf618f8",
-  "311d77496c66b3c0b6a669c4b7c7fd00e0010d94e173c64996afad0fb076f421",
-  "f63b703f43f8f45d63dbbb6b9a436146d056e781fa62e853638014427c2c3e40",
-  "ea66825d8a3e5c06e51033585fac63822d361fae90515c33eefe9d19803b9301",
+  "80e5854419adece28e04330351ed56ad718a5f97520df4ab8169accef804a7df",
+  "c222567e4742bdfe061bce080b6f2da609b503b7a8b7cf1eae36d82379c9fe68",
+  "abeeb1460ab4d1c6baae612281fd14deb3ca4b6e98aa048c411a0c94b4085149",
+  "7a13b6d6a8925c2ca7ece6b931f63862660a19cb3667f73badf0ad61aede53ef",
   "f05422f2bc51de0d5eef532b2bc3cfcee9382d093f30ac3f26bba688abca759c",
   "3eaa98ae741488cb77e1acd36c2319f29f01db251f1843461c2ba07c4d39f125",
   "1f25ef462f33b5b5a0866ec9bf9ee969ceff03d4ff67611e6dad9df23a73ca66",
-  "7906b70e763a6058ca8a1451dd58b03a703f8b876704d947cea5febef3064cbc",
-  "ebae61386b4b772f88c22cfd76959a2927a5301e81c4ce5674e790d68a3b3757",
-  "9aad7ddd28c507f4d15a6fc8dfbbba7386717d353411a73cd1c4f45742fc40a9",
+  "b1d2b446dc3fd21e323291827498e179750a38298522ad869e32ce27f2779196",
+  "f319029b777ec3eac1dff80baaf0f3186d9307b41c22bfea4ed6da83e98f4d65",
+  "2ad0c4431de7adc279f0ccf274597c4d1b67e37f3a80f640d2b9e69eefd0fd05",
+  "18a157aaf11070331ae3c6acd934adf18d3748092c9a4100f4cf239fa96ead2c",
   "b06a1275b156e8c17e6122f7ad7a1d9d356d00327242cbb77b334c5556048b0b"
  ],
  "whole": {
   "score": 90,
-  "says": "Deep side galleries, carved plinths and the crowded rim hold up well. The dry floor and broad smooth column shafts lose the study’s fine surface changes. The stands merge with the columns and the broken stone barely enters the foreground."
+  "says": "The capitals, hanging garden and layered galleries give the court depth. The floor reads as dry, the metal stands blend into the stone and the two rubble piles repeat the same broken profile. The study carries distinct wet and polished surfaces across the room."
  },
  "squares": [
   {
@@ -60,8 +64,8 @@
     10
    ],
    "render": 3,
-   "there": "Two tiers of spear petals with raised margins curling clear of the stone core.",
-   "says": "Deep undercuts, weathered edges and pointed tips match the carving despite the simpler neck.",
+   "there": "Deeply cupped, veined leaves with rolled edges above paired neck rings.",
+   "says": "The carved ridges, curled tips and weathered faces match the study in depth and finish.",
    "score": 96
   },
   {
@@ -74,9 +78,9 @@
     8.7
    ],
    "render": 4,
-   "there": "Stepped circular lip with plants growing across the upper edge and down the inner face.",
-   "says": "Several depths of foliage and strong shadows between stone courses give equal richness.",
-   "score": 98
+   "there": "Layered ring with irregular fern clumps, long trailing stems and discoloured stone.",
+   "says": "Comparable variety in the lengths and density of the growth and depth beneath it.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -88,9 +92,9 @@
     9.8
    ],
    "render": 4,
-   "there": "Projecting stone course under heavy layered growth with long stray tendrils.",
-   "says": "The joints are less exposed but the dense rooting and trailing strands carry the detail.",
-   "score": 96
+   "there": "Two continuous dark belts of growth and intermittent pale stone above recessed ceiling panels.",
+   "says": "The study retains more of the stone profile and individual stained joints between clumps.",
+   "score": 92
   },
   {
    "square": "A4",
@@ -102,9 +106,9 @@
     4
    ],
    "render": 1,
-   "there": "Repeated crowns of deeply separated blades meeting broad shafts at sharp triangular points.",
-   "says": "The petals have strong relief but the bare junction lacks the layered rings and fine shaft grooves that finish the study’s capitals.",
-   "score": 90
+   "there": "Successive capitals with split, curling outer petals and pointed inner tiers under a decorated ceiling.",
+   "says": "The recessed veins and distinct layers give the crowns comparable relief.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -116,8 +120,8 @@
     10
    ],
    "render": 9,
-   "there": "Paired pale rods, thick sliders and foot rings on heavily carved leaf plinths.",
-   "says": "The deep leaf carving holds up. The rods and sockets have dull uniform faces, sparse edge detail and little visible linkage between cuffs.",
+   "there": "Stepped, eroded leaf sockets carry pale paired metal shafts with stacked stops and cuffs.",
+   "says": "Deep stone relief, but the dull rods and cuffs lose the fine polished edges and dark metal contrast of the study.",
    "score": 87
   },
   {
@@ -130,9 +134,9 @@
     10
    ],
    "render": 5,
-   "there": "Luminous faceted crystal in bronze leaves with a banded stem and splayed foot.",
-   "says": "The stem is straighter but the layered prongs, chased bands and textured facets are equally intricate.",
-   "score": 95
+   "there": "Faceted luminous point in bronze petals, with a bundled shaft, double roll and splayed feet.",
+   "says": "The study has finer open branches and clearer internal crystal facets. Ours loses the middle of the crystal in glare.",
+   "score": 90
   },
   {
    "square": "B3",
@@ -144,9 +148,9 @@
     9.7
    ],
    "render": 5,
-   "there": "Nested pointed arch with a hanging stone tip, fluted jambs, trailing plants and a bench visible beyond.",
-   "says": "Deep arch returns and fine bands on the flanking columns balance the sparser bench silhouette.",
-   "score": 96
+   "there": "Nested pointed mouldings with open spandrels frame a deep vaulted passage to the bench and gilded sculpture.",
+   "says": "Comparable depth and carving, with a layered threshold and distinct workroom beyond.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -158,23 +162,23 @@
     9.6
    ],
    "render": 6,
-   "there": "Overturned leaf pedestal with stepped mouldings, paired rods, sliding stops and loose cuff.",
-   "says": "The worn stone and loose hardware are convincing. The pale rods and bulky fittings lack the fine metal rims and distinct surface response of the study.",
-   "score": 92
+   "there": "Pitted fallen block with raised leaf sides, ringed rods and a loose chained cuff.",
+   "says": "The stone is richly worked. The metal fittings have softer, flatter surfaces and less defined rims than the study.",
+   "score": 91
   },
   {
    "square": "C1",
    "shows": "Carved masonry broken across the relief with irregular chips and grit gathered at the foot.",
    "ours": [
-    0,
-    0,
-    5,
-    7
+    1.5,
+    2,
+    6.5,
+    10
    ],
    "render": 11,
-   "there": "Angular fragments around a broken profiled stone with a few dark shoots in the gaps.",
-   "says": "The debris has volume but little surviving relief across the break. Clean planar cuts and few small chips make it harder to read as crushed carving.",
-   "score": 78
+   "there": "Fluted fragment with jagged fissure, moss, angular chips and broken ridges.",
+   "says": "The smaller fragments are plain polyhedra and the narrow black crack runs in straight segments. The study carries stone grain down to the smallest chips.",
+   "score": 89
   },
   {
    "square": "C2",
@@ -185,10 +189,10 @@
     4.9,
     10
    ],
-   "render": 12,
-   "there": "Dark bordered loops across mottled pale paving with gaps between rectangular slabs.",
-   "says": "The inlay has good scale and edge lines but the bands run clean across joints and lack fine pitting and damp sheen.",
-   "score": 86
+   "render": 13,
+   "there": "Bordered dark leaf bands over large stained and jointed pavers.",
+   "says": "The stone looks mostly dry and the bands sit across open joints. The study carries a continuous wet sheen and finer wear into the inlay borders.",
+   "score": 84
   },
   {
    "square": "C3",
@@ -199,25 +203,25 @@
     6.7,
     9.5
    ],
-   "render": 12,
-   "there": "Circular metal grate sunk inside a double stone ring where the bordered loops converge.",
-   "says": "The bars, studded rim and visible depth add as much detail as the study’s wet cut edge.",
-   "score": 95
+   "render": 13,
+   "there": "Recessed round grate with bronze bars, studded inner lip and tapered stone bands.",
+   "says": "The grate adds substantial depth and detail. The paving lacks the wet margin and fallen leaf litter at the lip.",
+   "score": 93
   },
   {
    "square": "C4",
    "shows": "Large fallen stone split diagonally with crushed corners, moss streaks and little spalls beside it.",
    "ours": [
     2,
-    3,
-    7.8,
-    10
+    1.8,
+    7.5,
+    8
    ],
-   "render": 11,
-   "there": "Large many-sided pale block with smaller pointed fragments and plants intersecting its faces.",
-   "says": "Broad even facets lack the splitting fissure, crumbled edges and moss following the fracture. Smaller pieces repeat the same sharp points.",
-   "score": 76
+   "render": 12,
+   "there": "Split fluted masonry, flat slab and patches of moss on chipped ends.",
+   "says": "The study has more convincing fracture surfaces. Ours repeats the sharply drawn crack and blocky green fill from the opposite pile.",
+   "score": 86
   }
  ],
- "whole_sha": "11cf5a14fc64e98f5163a75a9bb91739330afad10d0ec28544083c1456441b77"
+ "whole_sha": "92cf18c70d388bfcb69d24481864db8367e781caf09ed120fa9371cf868374af"
 }

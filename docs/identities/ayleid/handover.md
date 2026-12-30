@@ -2,20 +2,20 @@
 
 Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `b6accabf8`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
-**Checkpoint, 22:23 UTC.** The Aransel measurements below cover the last successful isolated export. A further pass on crown fractures, cap joints and approach cameras is in source. The crown seam tests pass. Recheck export costs, walks and the full comparisons before sign-off. The current court still needs its next independent reading. The published model export is older.
+**Checkpoint, 22:23 UTC.** The Aransel measurements below cover the last successful isolated export. A further pass on crown fractures, cap joints and approach cameras is in source. The crown seam tests pass. Recheck export costs, walks and the full comparisons before sign-off. The newest readings below cover these changes. The published model export is older.
 
 [See the latest Aransel preview](../../../cities/show-ayleid/progress/aransel.md). A fresh export of all six pairs is in progress.
 
 ## Independent readings
 
-Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre pair has passed. The second pair is in revision.
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre pair and the Aransel exterior have passed. The court is in revision.
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
-| [sculptor](studies/close/sculptor.json) | 93 | 94.40 | Fourth reading. The foot passed. Break the long grooves above the shoulder, wear the ribs, deepen the joints and show the stair past the rim. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 90 | 90.42 | Second reading. Broken carved slabs, floor joints, silver fittings, neck bands and the bench pickup are in revision. |
+| [sculptor](studies/close/sculptor.json) | 95 | 95.50 | Passed. Keep the broader fracture planes and approach. C1 at 91 for rope tails. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 90 | 91.17 | Third reading. Wet reflections, silver edges and distinct breaks at the two piles remain short. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |

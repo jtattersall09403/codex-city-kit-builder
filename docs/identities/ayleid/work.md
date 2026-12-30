@@ -244,3 +244,5 @@ The new rubble caught two shifted stands and half buried the fallen collar. Move
 At the fourth reading the arch bases had improved, but the straight cuts above still resembled grain. The broad white patch in front was the flush landing seen end on. Recessed the wet cap joints and looked along the curve of the stair as well as straight at the break.
 
 The narrow cuts near the two tips had nearly eight times the length of their width. Grouped them into broader fracture planes with losses across the grain. Both exact closure tests held at 101,025 triangles across both horns.
+
+The fifth exterior reading passed at 95 and 95.50. The third court reading remains at 90 and 91.17. The owner asked for all six at their present scores when the allowance runs low. Prioritised a complete review export, then further work inside the available time. The first joint build stopped before writing models. The isolated export had worked outside the city folder and had missed six new sheet declarations. Traced all sheets back to their painters and corrected the old masonry attribution for the uninterrupted white marble as well.
