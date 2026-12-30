@@ -108,7 +108,7 @@ def bound(M, p, axis, r, n=3, cord=.009, col=.55, sides=11):
     t = np.linspace(0, 2*math.pi, sides)
     for i in range(n):
         q = (i-(n-1)/2)*cord*1.9
-        rk.wand(M, p+T*(q+cord*.7*np.sin(t+i))[:, None]+(a*np.cos(t)[:, None]+b*np.sin(t)[:, None])*(r+cord*.35), cord, row="rope", sides=3, col=col*(.9+.1*(i % 2)))
+        rk.wand(M, p+T*(q+cord*.7*np.sin(t+i))[:, None]+(a*np.cos(t)[:, None]+b*np.sin(t)[:, None])*(r+cord*.35), cord, row="rope", sides=3, col=np.asarray(col)*(.9+.1*(i % 2)))
 
 
 def leave(M, key, p, yaw=0.):
@@ -227,6 +227,19 @@ def zigzag(M, a, b, z0, z1, dyes=("green", "straw", "black", "straw"), step=.075
     return o
 
 
+def chimes(M, at, n=6, long=.7, r=.22, seed=1, col=(.42, 1.0, .78)):
+    """Tubes of green copper let down from a hoop, each of its own length: what the boatmen hang from a cap's rim."""
+    g, at = rk.rng(seed), np.asarray(at, float)
+    t = np.linspace(0, 2*math.pi, 13)
+    rk.wand(M, at-(0, 0, .5)+np.stack([r*np.cos(t), r*np.sin(t), 0*t], 1), .016, row="cane", sides=5, col=.6)
+    for i in range(n):
+        a = i*2*math.pi/n
+        o = np.array([math.cos(a), math.sin(a), 0])*r
+        l = long*g.uniform(.55, 1.2)
+        rk.wand(M, [at, at+o-(0, 0, .5), at+o-(0, 0, .72)], .007, row="rope", sides=3, col=.8)
+        tube(M, [at+o-(0, 0, .72), at+o-(0, 0, .72+l)], [.034, .034], 8, STRAND, np.array(col)*g.uniform(.7, 1.1), tip=False)
+
+
 def rolled(M, a, b, r=.11, dye="straw"):
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit(b-a)
@@ -252,9 +265,17 @@ def trap(M, a, b, r=.12):
     L = np.linalg.norm(b-a)
     X = P[:, None]+d*R[:, None, None]
     U = np.stack([np.broadcast_to(t[None]*r, X.shape[:2]), np.broadcast_to((np.array([0, .06, .3, .62, .85, 1.])*L)[:, None], X.shape[:2])], -1)/1.2
-    for s in (1, -1):
-        sheet(M, WICK, X, U, d*s, 1.1 if s > 0 else .4)
-    rk.wand(M, X[0], .013, row="cane", sides=4, col=.8), rk.wand(M, X[2], .010, row="cane", sides=4, col=.7)
+    tt = np.linspace(0, 1, 13)          # open work: split cane wound both ways round it, and rings that hold it
+    rr = np.interp(tt, [0, .06, .3, .62, .85, 1.], R)
+    C = a+(b-a)*tt[:, None]
+    for k in range(9):
+        for w in (-1, 1):
+            th = k*2*math.pi/9+w*tt*3.4
+            rk.wand(M, C+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*rr[:, None], .0055, row="cane", sides=3, col=.62+.07*(k % 4))
+    for q in np.linspace(.04, .96, 6):
+        th = np.linspace(0, 2*math.pi, 11)
+        rk.wand(M, a+(b-a)*q+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*float(np.interp(q, tt, rr))*1.02, .007, row="cane", sides=3, col=.55)
+    rk.wand(M, X[0], .013, row="cane", sides=4, col=.8)
 
 
 def tray(M, at, out, r=.24, dye="straw"):

@@ -24,7 +24,7 @@ from rootkit import FIBRE, HEART, IRON, STRAND, WICK, WOOD, sheet, spline, tube,
 UP = np.array([0, 0, 1.])
 PALE, HAFT, DARK = np.array([1.75, 1.5, 1.12]), np.array([1.15, .84, .56]), np.array([.40, .36, .33])
 STEEL = np.array([1., 1., 1.05])
-DYE = dict(straw=(.88, .77, .57), brown=(.74, .58, .42), green=(.52, .74, .36), red=(1.0, .46, .28), dark=(.36, .31, .27))
+DYE = dict(straw=(.88, .77, .57), brown=(.74, .58, .42), green=(.54, .62, .40), red=(1.0, .46, .28), dark=(.36, .31, .27))
 
 
 def level(v):

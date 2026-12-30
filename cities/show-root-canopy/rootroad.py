@@ -65,12 +65,17 @@ def outside():
     roots.great(M, [(3.8, 12, 4.2), (3.4, 8.0, 4.6), (4.6, 5.0, 2.6), (4.0, 2.4, .5), (2.8, -1.5, -.4)], [.7, .66, .6, .5, .3], rk.DEAD, seed=10, strands=3, sides=12)
     roots.great(M, [(-4.5, 12, 4.4), (-3.9, 7.8, 4.8), (-3.5, 5.0, 2.9), (-4.2, 2.0, .5), (-6.4, -1.8, -.4)], [.8, .72, .62, .5, .32], rk.DEAD, seed=12, strands=3, sides=12)
     g_ = rk.rng(31)
-    for i in range(54):          # rootlets that hang out of the cut bank, and thicker ones that crawl down it to the water
+    for i in range(120):          # stones and clods that the rain has washed out of the clay
+        x = g_.uniform(-13, 16)
+        y = 7.2+1.4*math.sin(x*.11)+.6*math.sin(x*.29+1)-3.2*math.exp(-(x/5.5)**4)-g_.uniform(.2, 4.2)
+        if abs(x) > 2.4 and float(g(x, y)) > .3:
+            trade.stone(M, (x, y, float(g(x, y))+.01), g_.uniform(.07, .24)*(1.6 if i % 9 == 0 else 1.), g_, (1.0, .88, .72))
+    for i in range(130):          # rootlets that hang out of the cut bank, and thicker ones that crawl down it to the water
         x = g_.uniform(-15, 17)
         y = 7.2+1.4*math.sin(x*.11)+.6*math.sin(x*.29+1)-3.2*math.exp(-(x/5.5)**4)+g_.uniform(-.2, .9)
         if abs(x) < 2.4:
             continue
-        t = g_.uniform(.02, .11) if i % 4 else g_.uniform(.12, .22)
+        t = g_.uniform(.015, .10) if i % 4 else g_.uniform(.12, .22)
         l, w = g_.uniform(1.2, 4.6) if i % 4 else g_.uniform(4., 7.), g_.uniform(-.9, .9)
         q = np.linspace(0, 1, 9)
         Q = np.stack([x+w*q+.16*np.sin(q*8+i), y-l*q, 0*q], 1)

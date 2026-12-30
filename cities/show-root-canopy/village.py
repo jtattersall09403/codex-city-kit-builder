@@ -43,7 +43,7 @@ def outside():
     t.wrap(5, .4, DECK-.5, .13)
     crown.climb(t.M, t, 60, .3, 15., 4)
     crown.mossed(t.M, t, 190, -.2, 15., 8, side=-2.2)
-    for i, (a_, z_, w_) in enumerate(((-2.35, 1.1, .8), (-2.2, 1.75, .7), (-2.42, 2.4, .62), (-2.25, 3.0, .5), (-.75, 9.6, .7), (-.62, 10.3, .55), (-.82, 11.0, .45), (2.75, 5.6, .7), (2.9, 6.3, .55), (.75, 2.0, .7), (.9, 2.7, .55), (-1.0, 12.8, .5))):          # brackets that live on the dead wood
+    for i, (a_, z_, w_) in enumerate(((-2.35, 1.1, .8), (-2.2, 1.75, .7), (-2.42, 2.4, .62), (-2.25, 3.0, .5), (-.75, 9.6, .7), (-.62, 10.3, .55), (-.82, 11.0, .45), (-1.95, 5.2, .9), (-1.8, 5.9, .75), (-2.05, 6.6, .6), (-1.2, 7.9, .8), (-1.05, 8.6, .6), (-2.6, 9.4, .7), (-1.5, 11.6, .6), (2.75, 5.6, .7), (2.9, 6.3, .55), (.75, 2.0, .7), (.9, 2.7, .55), (-1.0, 12.8, .5))):          # brackets that live on the dead wood
         fungus.shelf(t.M, t.point(a_, z_, -.05), a_, w_, w_*1.5, 300+i, thick=.10)
     hang.mossy(t.M, .8, low=0., seed=4, foot=2.6)
     P.put("House", 0, 0, 0, 0, "the hollow cypress", t.M, True)
@@ -84,7 +84,7 @@ def outside():
     P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", hang.mossy(recentre(roots.ramp(a, b, .72, 1.35, seed=3), mid(a, b)), .95, seed=9), True)
     # hung rooms
     for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (15.9, -2.25), 4.9, (15.8, -2.4, 13.6), math.pi-.1, 2)):
-        b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.74, .88, .64), (.96, .84, .72))[seed-1])
+        b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.70, .71, .57), (.88, .74, .63))[seed-1])
         c, q = math.cos(-yaw), math.sin(-yaw)
         v = np.array(top)-(x, y, z)
         P.put(key, x, y, z, yaw, "a room that hangs in the tree", b.outside(to=(c*v[0]-q*v[1], q*v[0]+c*v[1], v[2])), True)
@@ -235,7 +235,7 @@ def skins(L=3.2, seed=3, high=1.95, poles=True):
 
 def basket_lamp(r=.85, seed=5):
     """A ball of withies as big as a child, patched with scraped hide, a light in it: the hanging room's own form, small. Its hook is 3.2 over its middle's foot."""
-    b = hung.Basket(r, r*2.05, ribs=7, hides=(0, 2, 4, 5), floor=r, seed=seed, wick=(.92, .80, .62))
+    b = hung.Basket(r, r*2.05, ribs=6, hides=(0, 2, 4), floor=r, seed=seed, wick=(.92, .80, .62))
     M = mesh.Mesh()
     old, hung.BAND = hung.BAND, r*.42
     try:

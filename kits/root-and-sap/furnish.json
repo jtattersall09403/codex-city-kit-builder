@@ -476,8 +476,17 @@
       },
       "goods": "tools",
       "items": [
-       "@carve:9",
-       "@fletch:3"
+       "chisel",
+       "blade",
+       "hammer",
+       "chisel",
+       "iron dagger",
+       "charcoal",
+       "nail",
+       "@fletch:1",
+       "blade",
+       "hinge",
+       "wax"
       ],
       "why": "what the knife was laid down beside",
       "amount": "full",
@@ -493,9 +502,8 @@
       },
       "goods": "stores",
       "items": [
-       "@blank:3",
-       "crock",
-       "glazed bowl"
+       "glazed bowl",
+       "crock"
       ],
       "why": "wood that is still wood",
       "amount": "full",
@@ -509,7 +517,16 @@
       },
       "goods": "tools",
       "items": [
-       "@carve:12"
+       "chisel",
+       "blade",
+       "hammer",
+       "chisel",
+       "iron dagger",
+       "nail",
+       "charcoal",
+       "hinge",
+       "chisel",
+       "hammer"
       ],
       "why": "the tools of three generations, the oldest hafts black",
       "amount": "full",
@@ -523,9 +540,14 @@
       },
       "goods": "tools",
       "items": [
-       "@fletch:5",
-       "@small:3",
-       "@carve:5"
+       "@fletch:1",
+       "doll spriggan",
+       "chisel",
+       "blade",
+       "hammer",
+       "wax",
+       "bowl",
+       "charcoal"
       ],
       "why": "feathers sorted by wing, and what he makes in the evening",
       "amount": "full",
@@ -540,13 +562,13 @@
       "goods": "for sale",
       "items": [
        "bowl",
-       "crock",
-       "saxhleel bone flute",
-       "doll turtle",
-       "doll spriggan",
-       "shell",
-       "hackwing feathers",
-       "mortar"
+       "basket",
+       "amber spriggan doll",
+       "mortar",
+       "hammer",
+       "board",
+       "flute",
+       "beaker"
       ],
       "why": "for sale, each with its knot of cord",
       "amount": "full",
@@ -691,14 +713,11 @@
      "chisel",
      "blade",
      "hammer",
-     "charcoal",
      "iron dagger",
      "nail",
-     "wax",
-     "claw",
      "hinge",
-     "candle",
-     "lizard tooth"
+     "charcoal",
+     "wax"
     ],
     "blank": [
      "board",
@@ -708,10 +727,7 @@
     "fletch": [
      "hackwing feathers",
      "tern feathers",
-     "hawk feathers",
-     "serpent feathers",
-     "wax",
-     "claw"
+     "hawk feathers"
     ]
    }
   }

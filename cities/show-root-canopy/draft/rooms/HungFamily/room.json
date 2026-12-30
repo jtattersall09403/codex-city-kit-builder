@@ -328,7 +328,29 @@
    "what": "the inside of the hanging room"
   },
   {
-   "id": "show-root-canopy/7df4ad75e1994fff",
+   "id": "show-root-canopy/4fa48b95ed196e09",
+   "key": "ARGRcnHungFamilyWeave",
+   "mesh": "ARGRcnHungFamilyWeave",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/HungFamily",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/95eefadc217525fe",
    "key": "ARGRcnHungFamilyFit",
    "mesh": "ARGRcnHungFamilyFit",
    "type": "STAT",
@@ -350,7 +372,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/9dbe2ee2f4dac741",
+   "id": "show-root-canopy/64c553fcfab9bbf2",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -372,7 +394,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/64c553fcfab9bbf2",
+   "id": "show-root-canopy/92c4061ba24d4b51",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -394,7 +416,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/0b886c44b92f0f59",
+   "id": "show-root-canopy/56e68d6434742b82",
    "key": "ARGRcnHungSwampLeaf",
    "mesh": "ARGRcnHungSwampLeaf",
    "type": "STAT",
@@ -416,7 +438,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/1df0e34c2f790a33",
+   "id": "show-root-canopy/ed628f596df7c23c",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
    "type": "STAT",
@@ -438,7 +460,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/705919d9191a4078",
+   "id": "show-root-canopy/8fff636533699a35",
    "key": "ARGRcnHungBloom",
    "mesh": "ARGRcnHungBloom",
    "type": "STAT",
@@ -460,7 +482,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/babc17a8a66c64ea",
+   "id": "show-root-canopy/2278411e68ed9b55",
    "key": "ARGRcnHungFrond",
    "mesh": "ARGRcnHungFrond",
    "type": "STAT",
@@ -482,7 +504,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/60ec50b193acb712",
+   "id": "show-root-canopy/cf872f6bf4346d5d",
    "key": "ARGRcnHungRoots",
    "mesh": "ARGRcnHungRoots",
    "type": "STAT",
@@ -504,7 +526,7 @@
    "what": "roots on a string"
   },
   {
-   "id": "show-root-canopy/cc71267c0ca840bb",
+   "id": "show-root-canopy/a163bd3597fa18a6",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
    "type": "STAT",

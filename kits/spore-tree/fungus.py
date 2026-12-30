@@ -244,7 +244,7 @@ def bed(M, spots, seed=1, size=1., every=9):
                 toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.22*d*math.cos(b), .22*d*math.sin(b)), 8 if i == 0 else 6 if i < 4 else 5, i+j*7, small=i >= 4)
 
 
-def twigs(M, spots, seed=1, n=9, long=.7, col=(.95, .92, .86)):
+def twigs(M, spots, seed=1, n=9, long=.7, col=(1.5, 1.45, 1.35)):
     """Dead twigs and rootlets the threads have eaten white, tangled where they fell: (x, y, z)."""
     g = rk.rng(seed)
     for x, y, z in spots:

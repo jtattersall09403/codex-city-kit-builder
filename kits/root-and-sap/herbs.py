@@ -8,35 +8,55 @@ import math
 import numpy as np
 
 import rootkit as rk
-from rootkit import STRAND, sheet, tube, unit
+from lite import strand
+from rootkit import FIBRE, STRAND, sheet, tube, unit
 
 UP = np.array([0, 0, 1.])
 BUNCHES = ("HungHackle", "HungFrond", "HungSwampLeaf", "HungMoss", "HungBloom", "HungHackle")
-KIND = dict(          # cell of the leaf sheet, sprays, how long, how wide a spray, spread, colour, stalks that show over the tie
-    HungHackle=("bush", 13, .40, .17, .115, (1., .74, .42), 9), HungFrond=("fern", 9, .46, .20, .10, (1., .72, .40), 6), HungSwampLeaf=("trails", 13, .42, .15, .10, (.74, .68, .42), 8),
-    HungMoss=("beard", 9, .50, .13, .06, (.95, .84, .62), 4), HungBloom=("bush", 10, .34, .15, .11, (.80, .52, .46), 8))
+KIND = dict(          # the leaf's shape, stems, how long, a leaf's length and width, spread, colour, its flowers
+    HungHackle=("leaf", 24, .42, (.080, .032), .12, (.86, .90, .46)), HungFrond=("frond", 20, .48, (.072, .017), .13, (1.0, .86, .46)), HungSwampLeaf=("leaf", 17, .40, (.115, .050), .12, (.60, .82, .42)),
+    HungMoss=("moss", 34, .50, (.13, .008), .06, (.90, .94, .66)), HungBloom=("leaf", 22, .38, (.066, .024), .13, (.68, .76, .46), (1.0, .52, .88)))
 
 
-def bunch(cell, n, long, wide, spread, col, stalks, seed=1):
+def bunch(shape, n, long, leaf, spread, col, bloom=None, seed=1):
+    """n stems tied near their cut ends, every leaf its own: a leaf card at arm's length is a card, and this hangs at arm's length."""
     M = rk.mesh.Mesh()
     g = rk.rng(seed)
-    tie = -.115
+    tie, col = -.115, np.array(col, float)
+    v0, v1 = strand.rise(FIBRE, "reed")
+    P, C, NN = [], [], []
+
+    def blade(p, d, out, l, w, c):          # a leaf folded down its middle
+        s = unit(np.cross(d, out))
+        o = unit(np.cross(s, d))
+        a, b, e, m = p, p+d*l*.45+s*w/2, p+d*l*.45-s*w/2, p+d*l
+        q = p+d*l*.5-o*w*.22
+        for t in ((a, b, q), (a, q, e), (b, m, q), (q, m, e)):
+            P.extend((t, t[::-1])), C.extend(([c*k for k in (.62, 1., .8)], [c*k for k in (.55, .7, .5)])), NN.extend(([o]*3, [-o]*3))
     rk.wand(M, [(0, 0, 0), (.004, 0, tie*.5), (0, 0, tie)], .004, row="rope", sides=3, col=.8)
-    for i in range(stalks):          # cut ends over the tie, and the stalks under it opening out
-        a, q = i*2.4, math.sqrt((i+.5)/stalks)
-        d = np.array([math.cos(a), math.sin(a), 0])
-        rk.wand(M, [UP*(tie+g.uniform(.03, .065))+d*.026*q, UP*tie+d*.012*q, UP*(tie-long*.34)+d*spread*.55*q], [.0035, .004, .0028], row="cane", sides=3, col=np.array(col)*g.uniform(.8, 1.2))
-    n, wide = round(n*1.9), wide*.62          # many thin sprays, not a few broad leaves
     for i in range(n):
-        a, q = i*2.4+.4, .25+.75*math.sqrt((i+.5)/n)
+        a, q = i*2.4, math.sqrt((i+.5)/n)
         d = np.array([math.cos(a), math.sin(a), 0])
-        z = tie-long*(.02+.30*g.random()*(1-q*.4))
-        p = UP*z+d*.012
-        v = -UP*long*g.uniform(.42, .84)+d*spread*q*1.35
-        u = unit(np.cross(d, UP)*math.cos(i)+d*.6*math.sin(i))*wide*g.uniform(.8, 1.15)
-        c = np.array(col)*g.uniform(.62, 1.12)*np.array([g.uniform(.92, 1.12), 1., g.uniform(.85, 1.05)])
-        rk.card(M, p, u, v, cell, np.clip(c, 0, 1), bend=.30, out=unit(d+UP*.25), both=True)
-    rk.wand(M, [UP*(tie+.018), UP*(tie-.018)], .021, row="rope", sides=7, col=.65)
+        l = long*g.uniform(.72, 1.12)
+        S = [UP*(tie+g.uniform(.03, .07))+d*.024*q, UP*tie+d*.013*q, UP*(tie-l*.40)+d*spread*.55*q, UP*(tie-l*.78)+d*spread*(.95+.2*g.random())*q, UP*(tie-l)+d*spread*(1.05+.35*g.random())*q]
+        c = col*g.uniform(.66, 1.2)*np.array([g.uniform(.9, 1.15), 1., g.uniform(.8, 1.1)])
+        rk.wand(M, S, [.0032, .0036, .0026, .0014], row="cane", sides=3, col=np.clip(c*np.array([1.05, .82, .8]), 0, 1))
+        m = dict(leaf=7, frond=11, moss=5)[shape]
+        for k in range(m):
+            t = .30+.70*(k+g.random()*.6)/m
+            p = np.array([np.interp(t, [0, .4, .78, 1.], [S[1][w], S[2][w], S[3][w], S[4][w]]) for w in range(3)])
+            b = a+(k % 2*2-1)*g.uniform(.5, 1.5)
+            e = np.array([math.cos(b), math.sin(b), 0])
+            down = dict(leaf=.9, frond=.55, moss=2.6)[shape]
+            blade(p, unit(e-UP*down*g.uniform(.6, 1.3)), unit(e+UP*.8), leaf[0]*g.uniform(.6, 1.15)*(1.2-.5*t), leaf[1]*g.uniform(.7, 1.2), np.clip(c*g.uniform(.75, 1.2), 0, 1.2))
+        if bloom is not None:
+            for k in range(3):
+                b = g.uniform(0, 6.28)
+                e = np.array([math.cos(b), math.sin(b), -.8])
+                blade(S[4]+UP*.02*k, unit(e), UP, .046, .034, np.array(bloom)*g.uniform(.7, 1.2))
+    P, C, NN = (np.array(v, float) for v in (P, C, NN))
+    M.tris(FIBRE.mat, P, np.stack([P[..., 2]*.5+P[..., 0], np.clip(v0+.02+(P[..., 1]*.12) % .05, v0+.01, v1-.01)], -1), np.clip(C, 0, 1), NN)
+    rk.wand(M, [UP*(tie+.020), UP*(tie-.020)], .022, row="rope", sides=8, col=.75)
     return M
 
 

@@ -479,7 +479,7 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
     d = A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]*flat
     k = 1/math.cos(math.pi/sides)**.5       # as thick as the round it stands for
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    if mat == STRAND and sides >= 7 and len(P) > 4:          # sinews that wind along it and knots where it was hurt: a smooth pipe is no root
+    if mat in (STRAND, "SpoFlesh") and sides >= 7 and len(P) > 4:          # sinews that wind along it and knots where it was hurt: a smooth pipe is no root
         q_ = s[:, None]/max(float(R.max()), .03)
         p_ = P[0]@(3.1, 1.7, 2.3)
         w_ = .11*np.sin(2*th[None]+.22*q_+p_)+.075*np.sin(3*th[None]-.31*q_+2*p_)+.06*np.sin(.55*q_+p_)*np.cos(th[None]+p_)

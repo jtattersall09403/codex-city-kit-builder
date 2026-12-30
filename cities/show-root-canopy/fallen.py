@@ -61,7 +61,7 @@ def outside():
     hang.mossy(M, 1., seed=5, sides=.50, tint=(.50, .80, .26))
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
-    P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", roots.disc(4.3, 3), True)
+    P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", hang.mossy(roots.disc(4.3, 3, n=52), .7, seed=9), True)
     # decks up through the roots
     P.put("LowDeck", 12.2, -1.2, 0, 0, "a deck among the roots", recentre(decks.span((10.6, -3.6, 2.6), (10.6, 4.6, 2.6), 2.1, foot=lambda x, y: G(x, y), rails=(1, 0), seed=3), (12.2, -1.2)))
     P.put("HighDeck", 0, 0, 0, 0, "a deck on the trunk's back", decks.span((7.6, 1.0, 5.75), (-3.4, 1.0, 5.45), 2.4, rails=(1, 1), seed=4))
@@ -109,7 +109,7 @@ def outside():
     # the yard of whoever shapes wood here
     P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", works.canopy(3.8, 3., rk.DYES, "amber", rk.WOOD, rk.FIBRE, posts="pole", hem="fringe", seed=8))
     M = mesh.Mesh()          # the shapers' litter, and staves leant to season
-    for i, (x, y, r_, n_) in enumerate(((-3.6, -5.6, 1.1, 60), (-6.6, -7.4, .9, 36), (-1.4, -6.6, .8, 24))):
+    for i, (x, y, r_, n_) in enumerate(((-3.6, -5.6, 1.1, 60), (-6.6, -7.4, 1.2, 90), (-1.4, -6.6, 1.1, 80), (-3.8, -8.4, 1.0, 70))):
         hang.shavings(M, (x, y, G(x, y)+.02), r_, n_, i, .12)
     for i in range(12):
         x = -3.9+.17*i+.04*math.sin(i*3)
@@ -131,7 +131,7 @@ def outside():
     trade.stretched(F, (3.4, -5.6, G(3.4, -5.6)+.1), (-.5, -.85, 0), .9, 1.3, 7, lean=-.15)
     P.put("ShapingWork", 0, 0, 0, 0, "the shapers' bench, their staves, creels and wood", F, True)
     P.put("Canoe", -.9, -9.3, G(-.9, -9.3)-.04, .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
-    P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M)
+    P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M, True)
     P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
     for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):
         P.put("LampArm", x, y, z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None)

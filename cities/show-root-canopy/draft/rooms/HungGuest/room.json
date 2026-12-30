@@ -57,7 +57,7 @@
  ],
  "bounds": {
   "lo": [
-   -3.012,
+   -2.995,
    -3.283,
    -0.956
   ],
@@ -328,7 +328,29 @@
    "what": "the inside of the hanging room"
   },
   {
-   "id": "show-root-canopy/ae9e1b82cdd4f717",
+   "id": "show-root-canopy/592444854039f290",
+   "key": "ARGRcnHungGuestWeave",
+   "mesh": "ARGRcnHungGuestWeave",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/HungGuest",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/a1dbbd891ca1123c",
    "key": "ARGRcnHungGuestFit",
    "mesh": "ARGRcnHungGuestFit",
    "type": "STAT",
@@ -350,7 +372,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/0ab764faca5e9128",
+   "id": "show-root-canopy/8fabf1bc9f1e50b2",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
    "type": "STAT",
@@ -372,119 +394,163 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/b70761b7320d4929",
+   "id": "show-root-canopy/c0a73da15b62ce12",
    "key": "ARGRcnHungBloom",
    "mesh": "ARGRcnHungBloom",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.1874,
-    1.257,
-    2.25
+    -1.9303,
+    1.1093,
+    2.62
    ],
    "yaw": 3.21424,
    "section": "show-root-canopy/HungGuest",
    "pos": [
-    -2.1874,
-    1.257,
-    2.25
+    -1.9303,
+    1.1093,
+    2.62
    ],
    "turn": 3.21424,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/42a5f734121de908",
+   "id": "show-root-canopy/342fa5a9f7cb71fe",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.3441,
-    0.8334,
-    2.3
+    -2.1736,
+    0.6288,
+    2.58
    ],
    "yaw": 3.21424,
    "section": "show-root-canopy/HungGuest",
    "pos": [
-    -2.3441,
-    0.8334,
-    2.3
+    -2.1736,
+    0.6288,
+    2.58
    ],
    "turn": 3.21424,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/b5ca028621664d6e",
+   "id": "show-root-canopy/4f6aa8dee24de60c",
    "key": "ARGRcnHungFrond",
    "mesh": "ARGRcnHungFrond",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.271,
-    2.0694,
-    2.38
+    -0.2672,
+    2.4367,
+    2.35
    ],
    "yaw": 3.21424,
    "section": "show-root-canopy/HungGuest",
    "pos": [
-    1.271,
-    2.0694,
-    2.38
+    -0.2672,
+    2.4367,
+    2.35
    ],
    "turn": 3.21424,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/0613c33ceb8199fe",
+   "id": "show-root-canopy/667c71211ecab90f",
    "key": "ARGRcnHungMoss",
    "mesh": "ARGRcnHungMoss",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.3431,
-    0.3781,
-    2.45
+    0.2685,
+    2.4137,
+    2.38
    ],
    "yaw": 3.21424,
    "section": "show-root-canopy/HungGuest",
    "pos": [
-    2.3431,
-    0.3781,
-    2.45
+    0.2685,
+    2.4137,
+    2.38
    ],
    "turn": 3.21424,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/db6a52f5d0da2a99",
+   "id": "show-root-canopy/42e5920dfc4dff5d",
    "key": "ARGRcnHungBloom",
    "mesh": "ARGRcnHungBloom",
    "type": "STAT",
    "slot": null,
    "position": [
-    2.4127,
-    -0.0483,
-    2.4
+    2.198,
+    0.3547,
+    2.62
    ],
    "yaw": 3.21424,
    "section": "show-root-canopy/HungGuest",
    "pos": [
-    2.4127,
-    -0.0483,
-    2.4
+    2.198,
+    0.3547,
+    2.62
    ],
    "turn": 3.21424,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/7965d81425598ca0",
+   "id": "show-root-canopy/a8a1331109c3c978",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2851,
+    -0.1373,
+    2.55
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/HungGuest",
+   "pos": [
+    2.2851,
+    -0.1373,
+    2.55
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/0b60ac887869f94f",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.1582,
+    0.7634,
+    2.55
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/HungGuest",
+   "pos": [
+    2.1582,
+    0.7634,
+    2.55
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/d43c33e20fdd10d6",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -504,9 +570,9 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/5dbbdad889994cd4",
-   "key": "ARGRcnHungFrond",
-   "mesh": "ARGRcnHungFrond",
+   "id": "show-root-canopy/702213ca76f637f4",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
    "type": "STAT",
    "slot": null,
    "position": [

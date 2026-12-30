@@ -40,6 +40,24 @@ def outside():
     fungus.cap(M, t.axis(13.6), 9.6, 3.4, 3, 56, 2.6, sag=1.5, folds=56)
     hang.stained(M, (rk.FLESH,), .85, 3, low=.3)
     hang.mossy(M, .7, (rk.FLESH,), low=.3, seed=4, foot=1.1)
+    cp = t.axis(13.6)
+    for i in range(7):          # copper that the boatmen hang from its rim, for the wind
+        a_ = i*.9+.2
+        hang.chimes(M, cp+(8.9*math.cos(a_), 8.9*math.sin(a_), -1.9-.2*(i % 2)), 6, .9, .24, 70+i)
+    g_ = rk.rng(71)
+    V_ = [np.asarray(p[0]).reshape(-1, 3) for p in M.parts[rk.CAP]]
+    N_ = [np.asarray(p[3]).reshape(-1, 3) for p in M.parts[rk.CAP]]
+    V_, N_ = np.concatenate(V_), np.concatenate(N_)
+    up_ = np.flatnonzero((N_[:, 2] > .55) & (V_[:, 2] > 12.))
+    for i in g_.choice(up_, 150):          # turf, fern and moss that have seeded on its back
+        a_, S_ = g_.uniform(0, 6.28), g_.uniform(.5, 1.25)
+        d_ = np.array([math.cos(a_), math.sin(a_), 0])
+        if i % 3:
+            rk.card(M, V_[i]+N_[i]*.03-d_*S_*.4, np.cross(N_[i], d_)*S_*.9, d_*S_*.85, "mat", np.array((.62, .72, .36))*g_.uniform(.6, 1.1), bend=.06, out=N_[i])
+        else:
+            for q_ in range(3):
+                e_ = np.array([math.cos(a_+q_*2.1), math.sin(a_+q_*2.1), 0])
+                rk.card(M, V_[i]-(0, 0, .05), np.cross(e_, (0, 0, 1.))*S_*.5, e_*S_*.45+(0, 0, S_*.6), "fern", np.array((.72, .84, .46))*g_.uniform(.6, 1.05), out=rk.unit(e_*.4+(0, 0, 1.)), both=True)
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")

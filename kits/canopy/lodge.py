@@ -34,7 +34,7 @@ class Lodge:
             z = z+.95*np.exp(-(x*s.l/2/1.05)**4)*np.clip(1-np.asarray(t, float)*1.7, 0, 1)
         return np.stack(np.broadcast_arrays(x*(s.l/2+.35+.25*np.asarray(t, float)), side*y, z), -1)
 
-    def canes(s, M, a, b, z0, z1, gap=.075, col=1., both=True):
+    def canes(s, M, a, b, z0, z1, gap=.075, col=1., near=None):
         """Upright canes between two rails, daylight between them."""
         a, b = np.asarray(a, float), np.asarray(b, float)
         L = np.linalg.norm(b-a)
@@ -45,7 +45,9 @@ class Lodge:
             t = np.append(p, z1(p) if callable(z1) else z1)
             if t[2]-z0 < .12:
                 continue
-            rk.wand(M, [np.append(p, z0), (np.append(p, z0)+t)/2+(s.g.uniform(-.012, .012), s.g.uniform(-.012, .012), 0), t], .021, row="reed", sides=3, col=SEDGE*col*s.g.uniform(.6, 1.05))
+            for z_ in np.arange(z0+s.g.uniform(.12, .5), t[2]-.05, .52) if near is not None else ():          # the joints of the cane, where it is seen from an arm's length
+                rk.wand(near, [np.append(p, z_-.012), np.append(p, z_+.012)], .027, row="cane", sides=5, col=.62*col)
+            rk.wand(M, [np.append(p, z0), (np.append(p, z0)+t)/2+(s.g.uniform(-.012, .012), s.g.uniform(-.012, .012), 0), t], .024, row="reed", sides=5 if near is not None else 3, col=SEDGE*col*s.g.uniform(.6, 1.05))
         for q in (.18, .55, .9):
             z = [z0+(min(z1(a+f*L*v), 9) if callable(z1) else z1)*q-z0*q for v in (0, .5, 1)]
             rk.wand(M, spline([np.append(a, z[0]), np.append((a+b)/2, z[1]), np.append(b, z[2])], 5), .028, row="cane", sides=4, col=.65*col)
@@ -62,7 +64,7 @@ class Lodge:
         dw, dh = s.door
         for side in (-1, 1):
             way = lambda u, t, k=side: np.array([0., k*math.cos(t*1.4), .25+math.sin(t*1.5)])
-            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, course=.44, sheaf=.40, thick=.17, out=way, seed=s.seed*7+side, col=SEDGE)
+            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, course=.44, sheaf=.40, thick=.22, out=way, seed=s.seed*7+side, col=SEDGE)
             y = side*s.w/2
             for x0, x1 in ([(-s.l/2, -dw/2-.12), (dw/2+.12, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
                 s.canes(M, (x0, y), (x1, y), .02, s.o+.25)
@@ -78,13 +80,13 @@ class Lodge:
             for u in np.linspace(.07, .93, 6):
                 q = np.array([s.roof(u+.012*math.sin(i*3+u*9), t_, side, .235) for i, t_ in enumerate(np.linspace(.05, .94, 7))])
                 tube(M, q, [.034, .030, .024], 5, STRAND, LIVE*s.g.uniform(.6, .85), tip=True)
-            for i in range(520):
+            for i in range(340):
                 u, t_ = s.g.uniform(.01, .99), s.g.random()**1.3*.93
                 p, d = s.roof(u, t_, side, .15), s.roof(u, max(t_-.05, 0), side, .15)
                 e = unit(p-d)
                 o = unit(np.cross(e, (1., 0, 0))*side*-1)
                 o = o if o[2] > 0 else -o
-                l = s.g.uniform(.16, .42)
+                l = s.g.uniform(.20, .50)
                 rk.wand(M, [p, p-e*l*.55+o*l*.14, p-e*l+o*l*s.g.uniform(.05, .45)+(s.g.uniform(-.10, .10), 0, 0)], [.011, .010, .003], row="reed", sides=3, col=SEDGE*s.g.uniform(.65, 1.15))
         cover.ridge(M, [s.roof(u, 1., 1, .05) for u in np.linspace(0, 1, 9)], FIBRE, r=.17)
         for e in (-1, 1):
@@ -136,7 +138,7 @@ class Lodge:
         """The room: canes with the light between them, sedge overhead, a floor of split boards under mats."""
         from shapely import box
         M = mesh.Mesh()
-        s.sol = []
+        s.sol, s.weave = [], mesh.Mesh()          # weave: the joints of the wall's canes, a model of its own
         dw, dh = s.door
         decks.deckboards(M, box(-s.l/2-.05, -s.w/2-.05, s.l/2+.05, s.w/2+.05), (0, 1), 0.)
         for k in (-1, 1):          # the underside of the thatch
@@ -146,14 +148,14 @@ class Lodge:
             strand.overhead(M, P, N, FIBRE, np.interp(t, [0, 1], [.95, .50])[..., None]*np.array([.92, .74, .50])*(.80+.14*np.sin(t*23))[..., None])
             g_ = rk.rng(s.seed*13+k)
             for z in (.14, .28, .42, .56, .70, .84, .96):          # battens the sedge is tied to, and the stalk ends that came through
-                rk.wand(M, s.roof(np.linspace(0, 1, 13), z, k, -.20), .019, row="cane", sides=5, col=g_.uniform(.6, .85))
+                rk.wand(s.weave, s.roof(np.linspace(0, 1, 13), z, k, -.20), .019, row="cane", sides=5, col=g_.uniform(.6, .85))
             for i in range(330):
                 a_, z = g_.uniform(.03, .97), g_.uniform(.05, .97)
                 q = s.roof(a_, z, k, -.17)
-                rk.wand(M, [q, q+(g_.uniform(-.09, .09), k*g_.uniform(-.04, .16), -g_.uniform(.05, .22))], [.008, .003], row="reed", sides=3, col=g_.uniform(.6, 1.1))
-        day = np.array([1., 1., 1.])
+                rk.wand(s.weave, [q, q+(g_.uniform(-.09, .09), k*g_.uniform(-.04, .16), -g_.uniform(.05, .22))], [.008, .003], row="reed", sides=3, col=g_.uniform(.6, 1.1))
+        day = np.array([.62, .60, .55])
         for a, b, zt in (((-s.l/2, s.w/2), (s.l/2, s.w/2), s.o+.35), ((s.l/2, s.w/2), (s.l/2, -s.w/2), s.gable(1)), ((-s.l/2, -s.w/2), (-s.l/2, s.w/2), s.gable(1)), ((s.l/2, -s.w/2), (dw/2+.1, -s.w/2), s.o+.35), ((-dw/2-.1, -s.w/2), (-s.l/2, -s.w/2), s.o+.35)):
-            s.canes(M, a, b, .0, zt, gap=.088)
+            s.canes(M, a, b, .0, zt, gap=.088, near=s.weave)
             a_, b_ = np.array(a, float), np.array(b, float)          # the day behind them: a hide-pale skin that glows
             f = unit(b_-a_)
             o = np.array([f[1], -f[0]])*-1 if False else unit((a_+b_)/2)*.09

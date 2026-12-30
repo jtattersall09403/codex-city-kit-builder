@@ -850,18 +850,128 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    6.425,
+    5.905,
     2.1104,
     2.0
    ],
    "yaw": 4.83539,
    "section": "show-root-canopy/TrunkHall",
    "pos": [
-    6.425,
+    5.905,
     2.1104,
     2.0
    ],
    "turn": 4.83539,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/4cd9895b969d2380",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.95,
+    2.0538,
+    2.22
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    5.95,
+    2.0538,
+    2.22
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/d13b60f43bbdb3b2",
+   "key": "ARGRcnHungRoots",
+   "mesh": "ARGRcnHungRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.72,
+    2.0538,
+    2.22
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    5.72,
+    2.0538,
+    2.22
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "roots on a string"
+  },
+  {
+   "id": "show-root-canopy/9afc15d231fdba22",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.9,
+    2.0538,
+    2.22
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    4.9,
+    2.0538,
+    2.22
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/ed3af7ffbd7fd2fa",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.75,
+    2.0538,
+    2.22
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    3.75,
+    2.0538,
+    2.22
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/55a46d117c9c2bb9",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.5,
+    2.0538,
+    2.22
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/TrunkHall",
+   "pos": [
+    3.5,
+    2.0538,
+    2.22
+   ],
+   "turn": 3.21424,
    "scale": 1,
    "what": "herbs hung to dry"
   }

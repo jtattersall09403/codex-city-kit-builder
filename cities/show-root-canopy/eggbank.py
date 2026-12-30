@@ -39,9 +39,9 @@ def outside():
     a, top = roots.arch(15.5, 5.0, .95, seed=3, wide=1.3)
     x_ = np.linspace(-6.6, 6.6, 23)
     top = np.stack([x_, .35*np.sin(x_*.4+3), top(x_)], 1)
-    hang.green(a, top[:, :3]-(0, 0, .95), .97, 150, 21, .8, ("mat", "mat", "mat", "mat", "fern", "trails"), 1.5, (.66, .76, .38), bare=.75)
+    hang.green(a, top[:, :3]-(0, 0, .95), .97, 260, 21, .8, ("mat", "mat", "mat", "mat", "fern", "trails"), 1.5, (.66, .76, .38), bare=.75)
     hang.hair(a, top[:, :3]-(0, 0, .95), .95, 46, 1.5, 22, rk.LIVE)
-    crown.vines(a, [p_-(0, sd*.8, 1.0) for p_ in top[2:-2] for sd in (-1, 1)], 1, 1.5, 23)
+    crown.vines(a, [p_-(0, sd*.8, 1.0) for p_ in top[2:-2] for sd in (-1, 1)], 2, 1.8, 23)
     hang.mossy(a, 1., seed=3)
     P.put("Arch", -1.2, -2.0, .55, .08, "the root's great hump, steps pared along its back", a, True)
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
