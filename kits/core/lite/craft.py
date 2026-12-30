@@ -384,6 +384,20 @@ def cross(m, at, a, b, see, r, stock, seed=0, rope=.0085, col=.9, fine=True):
         m.grid(stock.mat, P, np.array(uv), np.array(C), True, flip=not good)
 
 
+def wrap(m, at, axis, w, h, n, fibre, rope=.013, up=(0, 0, 1), col=1., seed=0):
+    """n turns of rope round two round things that cross or lie side by side, w by h over all: `turns` with its corners rounded, so that it sits on poles and never stands out from
+    them in points. The turns run a little askew, as they are pulled. 32 triangles a turn."""
+    at = np.asarray(at, float); f, x, y = frame(at, at+np.asarray(axis, float), up); g = np.random.default_rng(abs(int(seed))+3)
+    c = min(w, h)*.36; W, H = w/2, h/2
+    ring = np.array([(-W+c, -H), (W-c, -H), (W, -H+c), (W, H-c), (W-c, H), (-W+c, H), (-W, H-c), (-W, -H+c), (-W+c, -H)]); out = ring/np.linalg.norm(ring, axis=1)[:, None]
+    run = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]/fibre.metres; k = 2*n+1; skew = g.uniform(-.10, .10, 2)
+    d = np.array([-.002 if i in (0, k-1) else rope*(1.5 if i % 2 else .45) for i in range(k)])
+    P = np.array([[at+x*(a+o*e)+y*(b+q*e)+f*((i-n)*rope+skew[0]*a+skew[1]*b) for (a, b), (o, q) in zip(ring, out)] for i, e in enumerate(d)])
+    uv = np.array([[(u+.13*(i//2), float(fibre.v('rope', .5 if i % 2 else .02))) for u in run] for i in range(k)])
+    dark = np.array([1. if i % 2 else .45 for i in range(k)])[:, None, None]*np.broadcast_to(np.asarray(col, float), 3)
+    m.grid(fibre.mat, P, uv, np.broadcast_to(dark, (k, 9, 3)), True, flip=bool(np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ (P[0, 0]-at) < 0))
+
+
 def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
     """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between."""
     at = np.asarray(at); f, x, y = frame(at, at+np.asarray(axis)); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); R = np.asarray([r-.003 if i in (0, k-1) else r*o+rope*(1.5 if i % 2 else .3) for i in range(k)]); s = (np.arange(k)-n)*rope
