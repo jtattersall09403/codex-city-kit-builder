@@ -15,6 +15,9 @@ def test_an_export_comes_back_by_its_hash_and_only_ours_is_sent(tmp_path):
     cost(6001)
     with pytest.raises(SystemExit, match='a: 6,001 triangles'): E.push('x', d, here)
     cost(9)
+    mark = tmp_path/'.build/1-999999999'; mark.parent.mkdir(); mark.write_text('30 Dec 20:00')          # a build that stopped
+    with pytest.raises(SystemExit, match='nothing is sent.*stopped'): E.push('x', d, here)
+    mark.unlink()
     E.push('x', d, here); (m/'a.nif').write_bytes(b'two'); (m/'b.nif').write_bytes(b'b'); assert '2 models' in E.push('x', d, here)
     at = E.git(here, 'rev-parse', 'HEAD'); out = tmp_path/'out'; assert '2 models' in E.take('x', at[:8], out, here)
     assert (out/'meshes/Argonia/X/a.nif').read_bytes() == b'two'
