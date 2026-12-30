@@ -18,7 +18,7 @@ def tone(foot=.5, pale=1.0, soot=(), smoke=None):
         if smoke is not None: n2 = _noise(P, 23, 2.4, 4); q = np.clip((P[:, 2]-smoke-.30*n-.42*n2)/.50, 0, 1)*np.clip(.80+.5*n2, .25, 1); C = C*(1-q[:, None]*np.array([.90, .92, .95]))
         band = np.clip(1-np.abs(P[:, 2]-1.62-.10*np.sin(P[:, 0]*.6)-.05*n)/.05, 0, 1)*(n > -.25)*(N[:, 2] < .6)*(smoke is not None); C = C*(1-.62*band[:, None])
         for x, y, z, r in soot: h = np.clip((P[:, 2]-z+1.1)/1.6, 0, 1.6); q = np.clip(1.45-np.hypot(P[:, 0]-x, P[:, 1]-y)/(.55+.55*r*h*.5)-.35*n, 0, 1)*np.clip((P[:, 2]-z+.75)/.5, 0, 1); C = C*(1-.93*q[:, None])          # it widens as it climbs
-        for x, y, z, r in soot: q = np.clip(1.5-np.linalg.norm((P-[x, y, .7])*[1, 1, .8], axis=1)/.85, 0, 1); C = C*(1-q[:, None]*np.array([.80, .84, .88]))          # the fire's own hole is black
+        for x, y, z, r in soot: q = np.clip(1.5-np.linalg.norm((P-[x, y, .7])*[1, 1, .8], axis=1)/1.0, 0, 1); C = C*(1-q[:, None]*np.array([.94, .955, .965]))          # the fire's own hole is black
         dirt = np.clip(_noise(P, 41, 1.6, 4)*1.3+.1, 0, 1)*(N[:, 2] > .7)*(P[:, 2] < .3); C = C*(1-dirt[:, None]*np.array([.34, .42, .52]))
         up = np.clip((N[:, 2]-.75)/.2, 0, 1)*(P[:, 2] < .25); C = C*(1-up[:, None]*(np.array([.30, .38, .52])*(.75+.45*n)[:, None]))          # what is walked on is grey with boots
         return np.clip(C, 0, 1.15)

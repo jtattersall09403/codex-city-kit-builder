@@ -24,6 +24,7 @@ class Dig:
     def put(self, maker, at=(0, 0, 0), yaw=0., name=None, section='shell', id=None, scale=1., **k):
         """One piece, made once for each different call and stood here."""
         key = 'ARGWrk'+(name or maker.__name__.title().replace('_', ''))+''.join(f"{a[:2].title()}{str(v).title()}" for a, v in sorted(k.items())); key = ''.join(c if c.isalnum() else {'.': 'p', '-': 'm'}.get(c, '') for c in key)
+        if len(key) > 96: import hashlib; key = key[:60]+hashlib.sha1(key.encode()).hexdigest()[:8]          # a file's name has an end
         if key not in KEEP: KEEP[key] = maker(**k)
         self.n += 1; self.refs.append(dict(id=id or f'{self.name}/{self.n}', key=key, at=tuple(float(v) for v in at), yaw=float(yaw), scale=scale, section=section)); return KEEP[key]
 
