@@ -50,13 +50,16 @@ def shaft(h=6.,radius=.34,count=12,stone=WHITE,seed=0):
     tone=(.93+.07*np.cos(t*count))*np.interp(z,[0,.6,h*.85,h],[.44,1.,.96,.65])[:,None]
     stain=np.clip((.24+.081*np.cos(6*t)+.112*np.sin(17*t)-z[:,None]/h)*3.1,0.,1.)
     c=tone[...,None]*(1-stain[...,None]*[.82,.56,.89])
+    if h>6:
+        drip=np.clip((z[:,None]/h-.54)*1.96+.42*np.sin(15*t+.1*z[:,None]),0,1)
+        c*=1-drip[...,None]*[.56,.42,.61]
     m.grid(stone,P,uv,c,True)
     for i in range(count):
         a=2*pi*i/count
         f=np.array([math.cos(a),math.sin(a),0.])
         for start,end,foot,reach,width,hook in [(.70,.97,.80,1.3,.54,.74),(.78,.90,.89,1.12,.42,.48)]:
             folio(m,f*foot*radius+(0,0,h*start),f*radius*reach+(0,0,h*end),
-                  f,radius*width,radius*.21,hook*radius,stone,n=6)
+                  f,radius*width,radius*.21,hook*radius,stone,n=5)
             f=np.roll(f[:2],1)*[-math.sin(pi/count),math.sin(pi/count)]+f[:2]*math.cos(pi/count)
             f=np.r_[f,0.]
         if i%2==0:
@@ -64,6 +67,11 @@ def shaft(h=6.,radius=.34,count=12,stone=WHITE,seed=0):
                   f,.57*radius,.08,.06,stone,n=6)
     for at,k in [(.05,1.49),(.10,1.18),(.76,.95),(.78,.97)]:
         m.lathe(TRIM,(0,0,0),[(radius*(k+j),h*at+dz) for j,dz in [(-.12,-.055),(.08,0.),(-.12,.055)]],24,.92)
+    if h>6:
+        # Return of the plinth into the ground, its upper lip polished.
+        m.lathe(FLOOD,(0,0,0),[(radius*r,z) for r,z in
+                [(1.91,-.04),(1.91,.071),(1.76,.095),(1.69,.147),(1.35,.209)]],
+                20,[.29,.44,.68,.46,.72])
     m.solid((0,0,h/2),(radius*1.79,radius*1.79,h))
     return m
 
@@ -101,16 +109,48 @@ def screen(w=3.,high=6.35,door=False,stone=WHITE):
             bays.toward(m,stone,[P,Q,(x,d,Q[2]),(x,d,P[2])],(0,1 if d==0 else -2,1.),.97)
     slab(m,stone,-w/2,-.54,w/2,0,h,high,.015)
     slab(m,TRIM,-w/2,-.66,w/2,.22,high-.16,high+.08,.06,row=bays.band('mould'))
-    lancet(m,2*r,h,0,r=.133)
+    # Cut the rolls and the narrow quirks between them in one continuous
+    # section. Carry the inner roll back into the reveal behind the grille.
+    section=np.array([
+        [.012,-.253,.49],[-.031,-.235,.68],[-.041,-.18,.84],[-.005,-.153,.42],
+        [-.004,-.048,.57],[-.073,.013,.69],[-.079,.078,.96],[-.044,.127,1.06],
+        [.008,.131,.81],[.027,.098,.43],[.045,.152,.78],[.06,.218,.99],
+        [.117,.264,1.1],[.174,.241,.95],[.211,.163,.69],[.216,.083,.41],
+        [.25,.122,.86],[.29,.119,1.],[.33,-.012,.65]])
+    d,y,tone=section.T
+    levels=h*np.array([0,.026,.081,.14,.23,.37,.49,.61])
+    arcs=[]
+    for dx,dy in zip(d,y):
+        rise=outline(.32*h+dx,r+dx,.68*h,dy,n=12)
+        foot=np.stack([0*levels+r+dx,dy*np.minimum(1.,levels/.64+.25),levels],1)
+        arcs.append(np.vstack((foot,rise,foot[::-1]*(-1,1,1))))
+    P=np.stack(arcs,1)
+    u=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P[:,6],axis=0),axis=1))]
+    v=np.r_[0,np.cumsum(np.hypot(np.diff(d),np.diff(y)))]
+    uv=np.stack(np.broadcast_arrays(u[:,None],v),2)/4
+    x,z=P[...,0],P[...,2]
+    # Each groove drains a separate tongue of moss from the spring or cap.
+    channel=np.clip(1.33-tone,0,1)
+    wet=np.clip(.83*np.exp(-z/.48)+channel*(.39+.16*np.sin(8*x+1.2*z))+
+                (.47+.23*np.sin(17*x)+.15*np.cos(39*x))*np.clip((z/h-.46)*2,0,1),0,1)
+    m.grid(stone,P,uv,tone[None,:,None]*(1.-wet[...,None]*[.79,.56,.87]),back=True)
+    if door:
+        # Recessed carved archivolt returning down both jambs.
+        back=P[:,0].copy()
+        back[:,1]=-depth+.088
+        back[:,0]*=.971
+        bead(m,back,.065,TRIM,n=6,tone=.97-.59*wet[:,0])
     for j in range(3):
         level=h+.084+j*.332
         for i in range(j+1):
             x=(i-j*.5)*.88
-            arch=outline(.441,.44,level,.172,n=7)
+            arch=outline(.441,.44,level,.172,n=6)
             for offset in [0.,.112]:
                 rib=arch+(x,.068 if offset else -.044,offset)
                 rib[:,1]*=np.sin(np.linspace(0,pi,len(rib)))**.39
-                bead(m,rib,.078,stone,tone=.69 if offset else 1.09)
+                drip=.41+.28*np.sin(18*rib[:,0]+.3*j)+.12*np.sin(37*rib[:,0])
+                bead(m,rib,.078,stone,n=5,tone=(.69 if offset else 1.09)*
+                     (1.-drip[:,None]*[.78,.51,.92]))
             folio(m,(x,0.,level),(x,.23,level+.404),(0,1,0),.153,.114,.054,stone,n=5)
     if door:
         slab(m,TRIM,-r,-.62,r,.12,-.15,.002,.018,row=bays.band("wells"))
@@ -137,11 +177,21 @@ def tree(w=3.,high=6.35,metal=BRONZE.mat):
             x=np.interp(z+dz,a[:10,2],a[:10,0])*side
             t=np.linspace(0,1,9)
             line=np.stack((x*(1-np.cos(t*pi/2)),.035*np.sin(t*pi)-.086,z+dz*np.sin(t*pi*.5)),1)
-            bead(m,line,.036,metal,tone=2.1,taper=1.-.46*t,n=5)
+            # A flared socket runs into the stone. Age the weld and the collar
+            # separately, leaving a worn edge on the shoulder of the casting.
+            line[-1,0]+=side*.054
+            line=np.insert(line,-1,line[-1]-(side*.101,0,.003),axis=0)
+            patina=.75+.24*math.sin(j*7.1+side)
+            tint=np.array([.28,.66,.62])*patina+1.-patina
+            tone=np.ones((len(line),3))*2.1
+            tone[:2]*=tint
+            tone[-3]*=tint
+            tone[-1]*=tint*.63
+            bead(m,line,.036,metal,tone=tone,taper=np.r_[1.-.48*t[:-1],1.44,1.88],n=5)
             for k in (4,6):
                 base=line[k]
-                tip=base+(side*.17,.026,.235)
-                folio(m,base,tip,(0,1,0),.039,.031,.014,metal,2.1,4)
+                tip=base+(side*(.158+.041*math.sin(j*5+k)),.04,.247+.038*math.cos(j*3+side))
+                folio(m,base,tip,(0,1,0),.048,.044,.029,metal,1.6+.47*patina,4)
     return m
 
 
@@ -164,10 +214,11 @@ def feather(height=3.72,width=.49,seed=4):
             waterline=np.clip(.19+.19*np.sin(9*P[...,0])-P[...,2]*.48,0.,1.)
             stain=tint[...,None]*(1.-waterline[...,None]*[1.76,1.09,2.07])
             m.grid(WHITE,P,P[...,[0,2]]/4,stain,True,back=q*sign>0)
-            for t in np.linspace(.062,.948,19):
+            for t in np.linspace(.062,.948,17):
                 slope=g.uniform(.091,.181)
-                path=[point(t+min(slope,.91*(1-t))*u**.78,u,q,sign) for u in (.04,.34,.68,.99)]
-                bead(m,path,g.uniform(.012,.023),TRIM,taper=[.52,1.,.8,.05],n=4)
+                path=[point(t+min(slope,.91*(1-t))*u**.78,u,q,sign)
+                      +(0.,sign*.009*math.sin(pi*u),0.) for u in (.015,.16,.42,.61,.98)]
+                bead(m,path,g.uniform(.016,.026),TRIM,tone=.72,taper=[.52,1.,.92,.74,.05],n=4)
             bead(m,P[:,0],.027,BRONZE.mat,tone=1.55,taper=1.-h*.86,n=5)
         for u in [0.,1.]:
             for a,b in zip(h,h[1:]):
@@ -178,6 +229,12 @@ def feather(height=3.72,width=.49,seed=4):
             out=np.array([q*math.sin(a),math.cos(a),0.])
             folio(m,out*.38,out*.23+(0,0,g.uniform(.34,.92)),out,.134,.079,.041,WHITE,.65,n=5)
     m.lathe(FLOOD,(0,0,0),[(.54,0),(.49,.074),(.45,.11),(.405,.112)],32,.63)
+    from roots_ay import _wash
+    cover=bays.m_cover(m)
+    for a in g.uniform(0.,2*pi,7):
+        out=np.array([math.cos(a),math.sin(a),0.])
+        _wash(cover,g,.43*out+(.0,.0,.012),np.array([-out[1],out[0],0.]),
+              -out,g.uniform(.19,.49),g.uniform(.11,.32))
     m.solid((-.08,0,height*.43),(.55,.43,height*.86))
     m.solid((0,0,.08),(.93,.72,.16))
     return m
@@ -197,10 +254,7 @@ def hanging(seed=0,w=3.,drop=2.4):
         p=np.stack([x+.088*np.sin(t*8+i),.205+.14*(1-t)**5,-long*t+.03],1)
         p[0,1]=-.16
         bays.root(m,p,g.uniform(.012,.026),.92,5)
-        for a in range(3,10,2):
-            side=(-1)**(a//2)
-            tip=p[a]+(side*g.uniform(.067,.18),.078,-.239)
-            folio(m,p[a],tip,(0,1,0),.081,.043,.031,SILT,1.32,n=3)
+        climber._trail(m,green,p[1:],g.uniform(.13,.26),np.array([-1.,0.,0.]),1.,i%2)
     return m
 
 
@@ -225,6 +279,7 @@ def moss(seed=0,span=pi/12,rows=10):
 
 
 def tendril(h=6.3,seed=2):
+    from roots_ay import lock
     m=Mesh()
     g=bays.rng(f"pier-root-{seed}")
     for i in range(5):
@@ -236,12 +291,18 @@ def tendril(h=6.3,seed=2):
         p=np.column_stack((xy,z))
         v=np.array([math.cos(a),math.sin(a),0])
         foot=p[-1]
-        bays.root(m,np.vstack((p,foot+v*.28,foot+v*g.uniform(.6,1.3)-(0,0,.03))),g.uniform(.019,.047),.89,6)
-        for j in range(3,25,2):
-            lateral=np.array([.06*(-1)**j,.036,.021])
-            cliff.card(bays.m_cover(m),p[j]-lateral,p[j]+lateral,
-                       (g.uniform(-.08,.08),.05,-g.uniform(.11,.39)),
-                       "beard",col=1.37,bow=.036,N=(0,1,0))
+        bays.root(m,np.vstack((p,foot+v*.28,foot+v*g.uniform(.6,1.3)-(0,0,.03))),g.uniform(.019,.047),.89,5)
+        # Lace adjacent root stations together. Stagger the locks so that
+        # the growth does not all start at the same courses on every root.
+        for j in g.choice(np.arange(1,24),14,replace=False):
+            f=np.array([math.cos(q[j]),math.sin(q[j]),0.])
+            lateral=np.array([-f[1],f[0],g.uniform(-.28,.28)])*g.uniform(.024,.118)
+            start=p[j]+(p[j+1]-p[j])*g.random()+f*.008
+            lock(bays.m_cover(m),start-lateral,start+lateral,
+                       p[j+1]-p[j]+f*.033-(0,0,g.uniform(.02,.42)),
+                       "beard",col=g.uniform(.75,1.49),bow=.026,N=f)
+            lock(bays.m_cover(m),start-lateral,start+lateral,
+                       p[j+1]-p[j]+f*.012,"moss",col=.93,N=f)
     return m
 
 
@@ -442,48 +503,81 @@ def witness_hands(height=4.38,stone=WHITE):
     return Mesh().add(m,scale=(.79,.84,height/4.38))
 
 
-def vault(width=5.10,run=3.,rise=1.97,stone=WHITE):
-    """One panel of the nave. Diagonal branches meet the ridge at mid-bay."""
+def vault(width=5.10,run=3.,rise=1.97,stone=WHITE,wall=False):
+    """Fan webs turn up over the aisle openings. Adjacent vaults share the
+    same longitudinal spring curve, even at different heights and spans."""
     m=Mesh()
+    aisle=width<=2
+    reach=width*.5
+    half=run*.5
+    def web(u,v):
+        a=np.sin(u)
+        throat=np.maximum(0.,1-(v/half)**2)**.55
+        return (rise*(.81*a+.19*(1-np.cos(u)))
+                -.16*np.cos(v*pi/run)**2*a+.27*run*throat*(1-a)**1.32)
     for q in (-1,1):
-        t=np.linspace(0,pi/2,16)[:,None]
-        x=q*width*.5*np.cos(t)
-        z=rise*(.81*np.sin(t)+.19*(1-np.cos(t)))
-        y=np.linspace(-run/2,run/2,13)[None,:]
-        P=np.stack(np.broadcast_arrays(x,y,z-.16*np.cos(y*pi/run)**2*np.sin(t)),2)
+        t=np.linspace(0,pi/2,11 if aisle else 13)[:,None]
+        y=half*np.cos(np.linspace(pi,0,17))
+        P=np.stack(np.broadcast_arrays(q*reach*np.cos(t),y,web(t,y)),2)
         m.grid(stone,P,np.stack(np.broadcast_arrays(t/2,y/4),2),.84,True,back=q==1)
+        # Deep roll beneath the meeting line. The paired fillets sit just
+        # inside their respective webs, picking up the flutes of each capital.
+        edge_z=web(0.,y)
+        for inset,r,lower in [(.061,.087,.035),(.151,.046,.053)]:
+            path=np.stack((np.full_like(y,q*(reach-inset)),y,edge_z-lower),1)
+            bead(m,path,r,stone,normal=(q,0,0),n=6,taper=1.+.34*(y/half)**4)
         for edge in (-1,1):
-            for j in range(5 if width>2 else 4):
-                u=np.linspace(0,pi/2,16 if width>2 else 14)
-                k=(j/(4 if width>2 else 3))**1.42
-                v=edge*run*.5*(1.-k*np.sin(u)**1.72)
-                path=np.stack([q*width*.5*np.cos(u),v,
-                    rise*(.81*np.sin(u)+.19*(1-np.cos(u)))-.16*np.cos(v*pi/run)**2*np.sin(u)-.04],1)
-                # The lower segment flares from inside the calyx, then opens
-                # continuously across the springing line of the side vault.
-                if width<=2:
-                    path[:,0]-=q*.174*np.cos(u)**4
-                    path[:,2]-=.451*np.cos(u)**6
-                bead(m,path,.081 if j==0 else .047,stone,normal=(0,1,0),n=6,
+            count=4 if aisle or wall else 5
+            u=np.linspace(0,pi/2,13 if aisle or wall else 15)
+            for j in range(count):
+                k=(j/(count-1))**1.32
+                v=edge*(half-.062-k*(half-.062)*np.sin(u)**1.72)
+                x=q*reach*np.cos(u)
+                z=web(u,v)-.062
+                if aisle:
+                    x-=q*.174*np.cos(u)**4
+                    z-=.612*np.cos(u)**6
+                else:
+                    z-=.242*np.cos(u)**8
+                path=np.stack((x,v,z),1)
+                bead(m,path,.079 if j==0 else .052,stone,n=6,
                      taper=1.67-.79*np.sin(u))
-                if j==0:
-                    bead(m,path-(0,0,.114),.037,TRIM,n=5)
+    if wall:
+        # On the blind (+X) side a palmette grows out of the script band.
+        # Leave the matching open side of the vault clear over the aisle.
+        for j in range(-4,5):
+            a=j*.31
+            folio(m,(reach-.031,.039*j,-.149*run),
+                  (reach-.011,.33*run*math.sin(a),run*(.292*math.cos(a)-.081)),
+                  (-1,0,0),run*.041,.071,.043,stone,n=6)
+        for q in (-1,1):
+            t=np.linspace(0.,1.,13)
+            path=np.stack((reach-.053-.037*np.sin(pi*t),
+                           q*run*(.035+.365*t),run*(.165*t-.146-.033*np.sin(2*pi*t))),1)
+            bead(m,path,.037,stone,normal=(-1,0,0),n=6,taper=1.45-.93*t)
+            for j in range(3):
+                folio(m,(reach-.018,q*run*(.12+.069*j),-.139*run),
+                      (reach-.01,q*run*(.256+.061*j),(-.103+.027*j)*run),
+                      (-1,0,0),run*.025,.043,.015,stone,n=5)
     return m
 
 
-def corbel(width=.33, drop=.74):
-    """The side vault turns onto an abacus backed by a clustered bracket."""
+def corbel(width=.33, drop=.74,stone=WHITE):
+    """A hanging bud opens into the four branches of the aisle vault."""
     m=Mesh()
-    for j in range(3):
-        r=width*(1.-j*.111)
-        z=.11-.068*j
-        slab(m,WHITE,-r,-r,r,r,z-.087,z,.026,.93-.091*j,under=True)
-    for j in range(11):
-        angle=math.tau*j/11
-        f=np.array([math.cos(angle),math.sin(angle),0.])
-        folio(m,f*.07-(0,0,drop*.86),f*width*.73-(0,0,.131),
-              f,.105,.077,.048,WHITE,n=8)
-    m.lathe(WHITE,(0,0,-drop),[(.018,0),(.11,.12),(.083,.21),(.237,drop-.103)],24,.94)
+    profile=[(.015,-1.),(.22,-.91),(.27,-.78),(.23,-.72),(.58,-.47),
+             (.8,-.25),(.94,-.14),(.84,-.08),(.88,.05),(1.05,.21),(1.19,.56)]
+    m.lathe(stone,(0,0,0),[(width*r,drop*z) for r,z in profile],24,.9)
+    for j in range(12):
+        a=math.tau*j/12
+        f=np.array([math.cos(a),math.sin(a),0.])
+        folio(m,f*width*.11-(0,0,drop*.93),f*width*.8-(0,0,drop*(.16+.08*(j%2))),
+              f,width*.295,width*.198,width*.12,stone,n=7)
+        folio(m,f*width*.78-(0,0,.12*drop),f*width*1.01+(0,0,drop*(.58-.22*(j%2))),
+              f,width*.37,width*.19,width*.28,stone,n=6)
+    for z,r in [(-.13,.89),(-.032,.95),(-.76,.255)]:
+        m.lathe(TRIM,(0,0,z*drop),[(width*(r+j),dz*width)
+                                   for j,dz in [(-.14,-.12),(.09,-.04),(.09,.04),(-.14,.12)]],20,.95)
     return m
 
 
@@ -591,6 +685,23 @@ def press(w=1.16,deep=.82,high=1.68):
     bead(m,np.stack((.083*np.cos(a),.083*np.sin(a),.749+(high-.918)*a/a[-1]),1),
          .015,BRONZE.mat,(0,0,1.),tone=1.61,n=4)
     craft.member(m,(-.39,-.10,high+.153),(.39,.10,high+.153),.049,.063,oak,"beam0",arris=.01)
+    # Strips torn free where each pin wedges the yoke open. A few still
+    # hang over the cheek of the beam, inside the end hoop.
+    fibres=bays.rng("yoke fibres")
+    for q in (-1,1):
+        for j in (-1,1):
+            for i in range(5):
+                z=high-.111+fibres.choice([-1,1])*fibres.uniform(.027,.083)
+                x=q*w*fibres.uniform(.19,.44)
+                craft.member(m,(x,j*.12,z),(x-q*fibres.uniform(.109,.262),
+                             j*fibres.uniform(.146,.165),z+fibres.uniform(-.023,.017)),
+                             .019,fibres.uniform(.012,.028),oak,"edge",arris=0,taper=.05)
+            for i in range(4):
+                craft.member(m,(q*w*.52,j*fibres.uniform(.035,.106),high-.072),
+                             (q*(w*.55+fibres.uniform(.015,.068)),j*fibres.uniform(.048,.127),
+                              high-fibres.uniform(.08,.121)),
+                             .026,.017,oak,"edge",arris=0,taper=.11)
+
     m.solid((0,0,.38),(w,deep,.76))
     m.solid((0,0,high*.5+.35),(w,.35,high-.59))
     return m
@@ -610,25 +721,28 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
         u=np.linspace(-.5,.5,n)
         u[1:-1]+=g.uniform(-.32,.32,n-2)/n
         seam=.008*np.sin(14*u+g.random()*5)+g.uniform(-.004,.004,n)
-        gap=.0015+.006*(2*u)**6+g.uniform(0,.002,n)
+        gap=.002+.014*(2*u)**6+g.uniform(0,.004,n)
         for half in (-1,1):
             loops=[]
             for t,mid,open_ in zip(u,seam,gap):
                 z=mid+half*open_
-                outside=h*half
+                outside=h*half - (g.uniform(0,.012) if half>0 and abs(t)>.4 else 0.)
                 y=b-g.uniform(0,.004)
-                a,c,d,e=g.uniform(.003,.011,4)
+                a,c,d,e=g.uniform(.005,.016,4)
                 if g.random()<.32:
                     c+=.012
                 if g.random()<.24:
                     a+=.011
+                # Leave a strip of intact cheek even at the widest check.
+                limit=.44*abs(outside-z)
+                a,c,d,e=np.minimum([a,c,d,e],limit)
                 # In the local (side, vertical) plane the upper leaf runs CCW.
                 loop=[(-y+a,z),(y-d,z),(y,z+half*d),(y,outside-half*e),
                       (y-e,outside),(-y+c,outside),(-y,outside-half*c),(-y,z+half*a)]
                 loops.append(loop if half>0 else loop[1::-1]+loop[:1:-1])
             v,z=np.asarray(loops).transpose(2,0,1)
             run=length*u[:,None]+np.zeros_like(v)
-            run[[0,-1]]+=g.uniform(-.007,.007,(2,1))
+            run[[0,-1]]+=g.uniform(-.015,.015,(2,1))
             P=at+run[...,None]*along+v[...,None]*side+z[...,None]*[0,0,1]
             for i in range(8):
                 pair=[i,(i+1)%8]
@@ -636,7 +750,7 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
                 V=z[:,pair] if i in (2,6) else v[:,pair]
                 uv=np.stack((g.random()+run[:,pair]/oak.metres,
                              oak.v(row,.05+.90*(V-V.min())/max(.02,np.ptp(V)))),2)
-                tone=.21 if i==0 else g.uniform(.85,1.13)
+                tone=.12 if i==0 else (1. if i%2 else g.uniform(.81,1.))
                 m.grid(oak.mat,P[:,pair],uv,tone,smooth=False)
             offset=g.integers(0,8)
             for end,order in [(0,slice(None,None,-1)),(-1,slice(None))]:
@@ -659,23 +773,34 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
     # the side and both rims. Keep the inner bearing surfaces level.
     for k,(z,r,h,aspect) in enumerate([(0,.426,.176,.86),(.175,.408,.167,.86),
                                        (.341,.390,.168,.86),(.508,.216,.238,1.)]):
-        a=np.linspace(0,2*pi,36,endpoint=False)+g.uniform(-.042,.042,36)
+        a=np.linspace(0,2*pi,36,endpoint=False)+g.uniform(-.031,.031,36)
         breaks=np.array([7,15,22,28,33])+g.integers(-1,2,5)
-        a=np.sort(np.r_[a,a[breaks]-.038,a[breaks]+.038])
+        # Split two checks into forks, opening into the lip.
+        branches=breaks[[0,2]]
+        a=np.sort(np.r_[a,a[breaks]-.028,a[breaks]+.028,
+                         a[branches]+.052,a[branches]+.078])
         n=len(a)
         dark=np.ones(n)
-        dark[breaks+2*np.arange(5)+1]=.23
-        loss=g.uniform(.012,.043,n)*(1-dark)
+        cracks=breaks+2*np.arange(5)+1+[0,2,2,4,4]
+        dark[cracks]=.12
+        loss=g.uniform(.021,.052,n)*(1-dark)
         chip=g.uniform(.002,.032,n)**2/.032
         R=r-g.uniform(.0,.007,n)-loss
         A=np.broadcast_to(a,(8,n)).copy()
         drift=.018*np.sin(4*a+k)+.009*np.cos(8*a)
-        A[1:7]+=(np.arange(6)[:,None]-2)*drift+g.uniform(-.006,.006,(6,n))
+        # Bend whole sections together to keep the fracture flanks apart.
+        A[1:7]+=(np.arange(6)[:,None]-2)*drift
+        A[1:7]+=np.sin(3*a+k)*np.array([-.06,-.044,.046,-.033,.017,.038])[:,None]
         rad=np.array([0*R,R-.029,R-.004,R,R,R-.006,R-.022-chip,0*R])
         Z=z+np.array([0*R,0*R,.016+chip*.45,h*.48+g.uniform(-.016,.015,n),
                       h-.023-chip-loss*.53,h-.008-chip*.45,h+0*R,h+0*R])
+        for rift in cracks[[0,2]]:
+            fork=rift+2
+            rad[3:7,fork]-=[.005,.019,.034,.047]
+            Z[4:6,fork]-=[.029,.02]
         P=np.stack((rad*np.cos(A),aspect*rad*np.sin(A),Z),2)
         C=np.array([.5,.44,.64,.9,.96,.98,.93,.59])[:,None]*dark
+        C[3:7,cracks[[0,2]]+2]=np.array([.65,.18,.12,.09])[:,None]
         C[[0,7]]=.64
         C*=g.uniform(.84,1.06,(8,n))
         for lo,hi in [(0,1),(1,6),(6,7)]:
@@ -686,6 +811,24 @@ def press_wear(w=1.16,deep=.82,high=1.68,seed=7):
             if lo==1:
                 tex[:,-1,0]+=2*pi*r/4
             m.grid(WHITE,pts[:,idx],tex+[.23*k,.16*k],C[lo:hi+1,idx],smooth=False)
+    # Fallen flakes caught between the runners, concentrated beneath
+    # the front breaks. Embed their roots in the pavement.
+    for j in (-1,1):
+        for i in range(23):
+            x=g.uniform(-.36,.36)
+            y=j*(.377-.21*x*x+min(.12,g.exponential(.037)))
+            size=g.uniform(.014,.055)
+            if i%3:
+                a=g.uniform(-pi,pi)
+                craft.member(m,(x,y,.002),(x+size*2*math.cos(a),y+size*2*math.sin(a),.008),
+                             size*.56,size*.44,oak,"edge",arris=0,taper=.06)
+            else:
+                a=np.linspace(0,2*pi,5,endpoint=False)+g.random()
+                ring=np.stack((x+size*np.cos(a),y+size*.61*np.sin(a),a*0-.009),1)
+                tip=[x+size*.33,y,size*.81]
+                for u,v in zip(ring,np.roll(ring,-1,0)):
+                    m.poly(WHITE,[u,v,tip],col=g.uniform(.64,1.))
+                m.poly(WHITE,ring[::-1])
     return m
 
 
@@ -698,20 +841,27 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
         for i in range(3):
             r=w/6-j*.063
             path=outline(.375-j*.057,r,.008,d+.007,n=7)
-            bead(m,path+((i-1)*w/3,0,0),.028,WHITE)
+            bead(m,path+((i-1)*w/3,0,0),.028,WHITE,n=5)
     g=bays.rng(f'apron{seed}')
     cover=bays.m_cover(m)
     # A dark tide line on the stone. Joint stains run down from the coping.
-    x=np.linspace(-w/2,w/2,64)
+    x=np.linspace(-w/2,w/2,58)
     z=np.array([0.,.036,.104,.22,.31,.41,.445])[:,None]
     X,Z=np.broadcast_arrays(x,z)
     damp=.48+.23*np.sin(4*x+seed)+.154*np.sin(17*x)+.18*g.uniform(-1,1,len(x))
-    wet=np.clip((.26+np.exp(-Z*11)+.43*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
+    # Use the same drainage pattern on the ribs, the wall and the plants.
+    mouths=g.uniform(-w/2+.24,w/2-.24,6)
+    for a in mouths:
+        damp+=.39*np.exp(-abs(x-a)/.12)
+    wet=np.clip((.28+np.exp(-Z*11)+.59*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
+    for P,_,C,_ in m.parts[WHITE]:
+        x0,y0,z0=P.transpose(2,0,1)
+        stain=np.interp(x0,x,damp)*(.31+.89*np.exp(-z0*10)+.47*(z0/h)**2)
+        C*=1.-np.clip(stain,0,.95)[...,None]*[.87,.62,.94]
     m.grid(FLOOD,np.stack([X,0*Z+d+.002,Z],2),np.stack([X,Z],2)/4,
            .76-wet[...,None]*[.68,.575,.72],back=True)
     from roots_ay import _wash, _ivy
-    for i in range(6):
-        a=g.uniform(-w/2+.24,w/2-.24)
+    for a in mouths:
         size=g.uniform(.13,.42)
         _wash(cover,g,np.array([a,d+.044,.006]),np.array([1.,0,0]),
               np.array([0.,-1.,0]),size*1.52,size)
@@ -726,6 +876,13 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
                        N=(0,1,0),bow=.016,col=1.35)
             cliff.card(cover,(x-q,d+.063,h+.006),(x+q,d+.063,h+.006),
                        (0,-length,.002),'moss',N=(0,0,1),col=1.28)
+    # Moss follows the short returns from the column base along the
+    # joint. Keep it below the lip and clear of the passage centre.
+    for sign in (-1,1):
+        for y in (.44,.81):
+            foot=np.array([sign*w/2,d*(y+g.uniform(-.05,.05)),.005])
+            _wash(cover,g,foot,np.array([0.,1.,0.]),np.array([-sign,0.,0.]),
+                  g.uniform(.37,.72),g.uniform(.11,.31))
     m.solid((0,(d-.22)/2,h/2-.047),(w,d+.29,h+.094))
     return m
 
@@ -737,14 +894,15 @@ def choir_lines(run=3.,w=1.43):
         t=np.linspace(0,1,20)
         y=t*run-run/2
         x=q*(.025+w*.415*t**2)
-        bead(m,np.stack((x,y,t*0+.002),1),.008,BRONZE.mat,(0,0,1),tone=1.54,n=5)
+        bead(m,np.stack((x,y,.002-.009*(2*t-1)**12),1),.009,BRONZE.mat,
+             (0,0,1),tone=1.54,n=5,taper=.27+.73*np.sin(pi*t)**.54)
         for j in [3,8,12]:
             u=np.linspace(0,1,11)
             X=x[j]+q*(.34*u+.18*u**2)
             Y=y[j]+(run/2-y[j])*(.92*u-.38*u**2)
-            bead(m,np.stack((X,Y,u*0+.002),1),.008,BRONZE.mat,(0,0,1),tone=1.48,n=5,
+            bead(m,np.stack((X,Y,.002-.006*u**8),1),.008,BRONZE.mat,(0,0,1),tone=1.48,n=5,
                  taper=1.-.75*u)
-            folio(m,(X[-3],Y[-3],.001),(X[-1]+q*.097,Y[-1],.001),(0,0,1),
+            folio(m,(X[-3],Y[-3],.001),(X[-1]+q*.097,Y[-1],-.003),(0,0,1),
                   .017,.001,.001,BRONZE.mat,n=4)
         bead(m,[(q*(w+.049),-run/2,.001),(q*(w+.049),run/2,.001)],.009,BRONZE.mat,(0,0,1))
     return m
@@ -755,11 +913,24 @@ def fork(high=6.35,span=3.,stone=WHITE):
     m=Mesh()
     for q in (-1,1):
         for j in range(4):
-            t=np.linspace(0,1,17)
+            t=np.linspace(0,1,13)
             x=q*(.09+.048*j+(.24+.18*j)*(1-np.cos(pi*t/2)))
             y=.297+.11*np.sin(pi*t)-.242*t**4-.18*(1-t)**4
             z=high*(1-(.54-.06*j)*(1-t))
-            bead(m,np.stack((x,y,z),1),.066,stone,n=7,taper=.82+.48*t)
+            # The two inside ribs run to ground beside the glass. The other
+            # pair sinks into the carved shaft just below the spring.
+            radius=.82+.48*t
+            if j<2:
+                low=np.array([0,.034,.075,.112,.169,.245,.34,.41])*high
+                x=np.r_[q*(.105+j*.096+.084*np.exp(-low/.78)+.033*np.sin(low*2.3)),x]
+                y=np.r_[np.array([.437,.409,.315,.312,.343,.312,.29,.299])-.055*j,y]
+                z=np.r_[low,z]
+                radius=np.r_[[1.29,1.56,.94,1.21,1.04,.72,.61,.89],radius]
+                y[8:11]=np.maximum(y[8:11],[.319,.333,.344])-.035*j
+            drip=.43+.15*np.sin(11*x+z)+.165*np.cos(21*x+2*j)
+            damp=np.clip(.98*np.exp(-z/.59)+drip*(.37+.76*(z/high)**3),0,1)
+            bead(m,np.stack((x,y,z),1),.066,stone,n=6,taper=radius,
+                 tone=1.05-damp[:,None]*[.83,.54,.91])
         for a,b,k in [(.43,.61,.112),(.80,.995,.168)]:
             lean=.224 if a>.7 else .025
             path=[(0,.335,a*high),(q*k,.343,high*(a+.054)),(q*k*.41,.395,high*(b-.043)),(0,.515,b*high)]
@@ -768,16 +939,16 @@ def fork(high=6.35,span=3.,stone=WHITE):
                 folio(m,(0,.367+lean,a*high),(0,.527+lean,b*high),(0,1,0),k*.86,.035,.011,WELK,.48)
             bead(m,np.array(path)+(0,lean+.051,0),.012,TRIM,n=5)
             for j in range(4):
-                t=np.linspace(0.,1.,7)
+                t=np.linspace(0.,1.,6)
                 p=np.stack([q*k*(.24+.77*np.sin(pi*t)),lean+.4+.089*t,
                     high*a+.143+j*.102+.211*t],1)
-                bead(m,p,.014,BRONZE.mat,n=5,tone=1.65)
+                bead(m,p,.018,BRONZE.mat,n=5,tone=1.22+.59*np.sin(t*pi),taper=.09+1.17*np.sin(t*pi)**.5)
             folio(m,(0,.341,a*high),(q*.214,.375,(a+.11)*high),(0,1,0),.054,.047,.03,BRONZE.mat,1.36)
     return m
 
 
-def palm(width=5.1,drop=1.54,stone=WHITE):
-    """A pendant fan between consecutive nave bays, folded to both faces."""
+def palm(width=5.1,drop=1.54,stone=WHITE,rise=1.97):
+    """A two-faced pendant. The rib returns into the two niche shoulders."""
     m=Mesh()
     for side in [-1,1]:
         for j in range(-6,7):
@@ -785,12 +956,21 @@ def palm(width=5.1,drop=1.54,stone=WHITE):
             t=drop*(1.-.26*abs(a))
             x=width*.26*math.sin(a)
             folio(m,(.035*x,side*.026,-drop),(x,side*.012,-drop+t*math.cos(a)**.41),
-                  (0,side,0),.145,.094,.018,stone,n=8)
-        u=np.linspace(-1,1,35)
-        path=np.stack((u*width*.5,0*u+side*.078,-.07-1.92*(1-np.sqrt(1-u**2))),1)
-        bead(m,path,.103,stone)
-        bead(m,path-(0,0,.128),.043,TRIM)
-    m.lathe(TRIM,(0,0,0),[(.014,-drop-.17),(.124,-drop+.014),(.085,-drop+.18)],12,.84)
+                  (0,side,0),.145,.123,.041,stone,n=7)
+        u=np.linspace(-pi/2,pi/2,39)
+        path=np.stack((width*.5*np.sin(u),0*u+side*.112,-.045-rise*(1-np.cos(u))),1)
+        for r,off,mat in [(.105,.0,stone),(.046,.132,TRIM)]:
+            curve=path.copy()
+            curve[:,0]-=off*np.sin(u)
+            curve[:,2]-=off*np.cos(u)
+            bead(m,curve,r,mat,taper=.91+.47*np.sin(u)**6)
+        for q in [-1,1]:
+            for j in range(3):
+                folio(m,(q*width*.492,side*.105,-rise-.176),
+                      (q*(width*.5-.4+.18*j),side*.112,-rise+.63+.165*j),
+                      (0,side,0),.127,.145,.077,stone,n=6)
+    m.lathe(TRIM,(0,0,0),[(.014,-drop-.21),(.089,-drop-.11),(.071,-drop-.064),
+                           (.151,-drop+.018),(.113,-drop+.065),(.137,-drop+.17)],16,.96)
     return m
 
 
@@ -802,10 +982,14 @@ def relief(span=1.0,stone=WHITE):
     for j,r in enumerate([d-.054,d-.105]):
         bead(m,[(-r,-r,0),(r,-r,0),(r,r,0),(-r,r,0),(-r,-r,0)],
              .049-j*.022,stone,(0,0,1),n=8)
-    for j in range(-3,4):
-        a=j*.402
+    for j in range(-2,3):
+        a=j*.508
         folio(m,(0,-d*.66,0),(d*.71*math.sin(a),d*(1.14*math.cos(a)-.48),-.017),
-              (0,0,-1),d*.158,.053,.018,stone,n=6)
+              (0,0,-1),d*.189,.073,.028,stone,n=7)
+        vein=np.linspace(0.,1.,7)
+        path=np.stack((d*.71*math.sin(a)*vein,d*(-.66+(1.14*math.cos(a)+.18)*vein),
+                       -.022-.028*vein-.105*np.sin(pi*vein)),1)
+        bead(m,path,.018,TRIM,normal=(0,0,1),n=5,taper=1.25-vein)
     return m
 
 
@@ -842,16 +1026,19 @@ def spandrel(w=3.,high=6.35,stone=WHITE):
             x=q*(.69+j*.16)
             level=high-1.21-.164*j
             for k in range(3):
-                arch=outline(.43+.104*k,half+.082*k,level,.172+.063*k,8)
+                arch=outline(.43+.104*k,half+.082*k,level,.172+.063*k,7)
                 arch[:,1]*=np.sin(np.linspace(0,pi,len(arch)))**.33
-                bead(m,arch+(x,0,0),(.053,.097,.048)[k],stone,tone=(.52,1.08,.71)[k],n=4)
+                at=arch[:,0]+x
+                rain=.43+.23*np.sin(18*at)+.18*np.cos(41*at)+.1*np.cos(93*at)
+                bead(m,arch+(x,0,0),(.053,.097,.048)[k],stone,
+                     tone=(.52,1.08,.71)[k]*(1.-rain[:,None]*[.85,.54,.92]),n=4)
             for d in (-1,0,1):
                 folio(m,(x,.008,level+.035),(x+d*.192,.224,level+.48-abs(d)*.127),
                       (0,1,0),.078,.073,.039,stone,n=4)
-        t=np.linspace(0,pi/2,18)
+        t=np.linspace(0,pi/2,15)
         path=np.stack((q*1.38*np.cos(t),.15-.16*(1-np.sin(t))**6,high-2.27+2.16*np.sin(t)),1)
-        bead(m,path,.113,stone)
-        bead(m,path+(0,.052,-.155),.056,TRIM)
+        bead(m,path,.113,stone,n=5)
+        bead(m,path+(0,.052,-.155),.056,TRIM,n=4)
     return m
 
 
@@ -865,10 +1052,10 @@ def overgrowth(seed=0,w=3.,high=6.35):
         x=g.uniform(-.96,.96)
         z=g.uniform(.25,4.44-.54*abs(x))
         _rosette(green,g,np.array((x,-.898,z)),g.uniform(.55,1.12))
-        a=np.linspace(0,1,9)
+        a=np.linspace(0,1,6)
         path=np.stack((x+.117*np.sin(6*a+j),-.909+.039*np.sin(pi*a),
                        z+(min(4.43-z,.68))*a),1)
-        bays.root(m,path,.018,.62,5)
+        bays.root(m,path,.018,.62,4)
     for j in range(11):
         x=g.choice([-1,1])*g.uniform(.78,1.39)
         _rosette(green,g,np.array((x,g.uniform(.07,.63),.544)),g.uniform(.11,.55))
@@ -909,4 +1096,20 @@ def throat(w=2.58,h=4.24,seed=7):
         for i in range(3):
             x=side*(.165+i*.23)
             folio(m,(x,.04,h-.04),(side*(.41+i*.41),.067,h+.56),(0,1,0),.156,.089,.044)
+    from roots_ay import _wash, _ivy
+    from processional_ay import _chips
+    cover=bays.m_cover(m)
+    g=bays.rng(f'threshold{seed}')
+    for q in (-1,1):
+        toward=np.array([float(q),0.,0.])
+        for i in range(4):
+            y=g.uniform(-.45,.56)
+            _wash(cover,g,np.array([q*1.19,y,-.019]),np.array([0.,1.,0.]),
+                  toward,g.uniform(.24,.83),g.uniform(.16,.42))
+            if i%2:
+                _ivy(m,g,np.array([q*1.24,.078+i*.025,.24]),-toward,.26,.26)
+            for j in range(5):
+                r=g.uniform(.022,.108)*(.62 if j else 1.)
+                _chips(m,g,(q*g.uniform(.85,1.23),y+g.uniform(-.24,.24),-.02),
+                       (r,r*.61,r*.72),n=5)
     return m

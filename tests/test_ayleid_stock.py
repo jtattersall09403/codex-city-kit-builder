@@ -392,3 +392,25 @@ def test_tapered_root_meets_across_bark_seam(kit,sides):
     _,counts = np.unique(np.sort(pairs,axis=1),axis=0,return_counts=True)
     assert (counts == 2).all()
     assert all(np.isfinite(a).all() for a in (uv,tint,normals))
+    # The triangles along a root must all take the grain the same way.
+    # End caps have their own projection and follow the side grid.
+    tube = uv[:2*sides*(len(t)-1)]
+    edges = tube[:,1:]-tube[:,:1]
+    assert (np.linalg.det(edges) < 0).all()
+    steps = tube[::2,1,1]-tube[::2,0,1]
+    assert (steps > 0).all()
+    assert np.allclose(steps.reshape(-1,sides).sum(1),1.)
+
+
+@pytest.mark.parametrize("seed,hand,height", [(0,1,5.85),(1,-1,4.69)])
+def test_seat_roots_carry_their_own_weight(kit,seed,hand,height):
+    import roots_ay
+    from scipy.spatial import ConvexHull
+    part = roots_ay.runners(seed=seed,hand=hand,height=height)
+    lo,hi = part.bounds()
+    assert part.hulls
+    for hull in part.hulls:
+        assert ConvexHull(hull).volume > 0
+        assert np.all(hull>=lo-.001) and np.all(hull<=hi+.001)
+    # Collision follows the descent from the crown to the lowest tread.
+    assert np.ptp(np.concatenate(part.hulls)[:,2]) > 8*.42

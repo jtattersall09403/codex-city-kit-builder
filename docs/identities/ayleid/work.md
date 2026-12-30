@@ -152,3 +152,31 @@ The missing wash is now a sloping bed fitted to the lower surface of the branch 
 The turf surface disappeared at distance because it was entered as growth. Replaced the substrate with AySilt and kept the sprays independent. Recheck the outside pictures with that material in the next reading. The export of 168 models with 16 far versions passed. The heaviest view measured 414,331 triangles including furniture, 37 joined draws, ten sheets and three lights. Walked 3,689 points in the theatre and 1,840 in the hall without a fault. The earlier invalid subtraction warning persists. All 34 stock tests passed. The exterior whole is 86. Roots, deposits against the stone and the metal edging need another pass.
 
 The fresh hall reading with the bracket came back at 86 overall. The last light is hidden by a hoop from the stair. The lower collar shows bright points where the fluting ends, and the high ribs still disappear into a bare wall. Neither half of the pair has cleared 95.
+
+### Theatre, open sightline and root ties
+
+The previous floor stagger still put the last light behind a hoop. Widened the middle pair and brought the far stand in towards the central walk. Moved its light and walk endpoint with it. Lowered the choir branches into the paving and ran their tips beneath it. There are now separate wall and open versions of the fan vault so the side ribs can spring from carved stone without closing the central crossing.
+
+A test from 282 facets under the collar found that 242 rays to the lamp struck the crystal. Extra loops in the flutes alone could not remove the spikes. Shifted the light above the gem, lowered its power and used the smooth normal to soften the preview's lighting cutoff. The revised window of light still checks for intervening stone.
+
+The root fans now tie into the stone at 24 points on each bank. Rechecked their ends after moving a missed takeoff. Fewer segments in the narrow upper mouldings and the stems behind the grille paid for the extra bark. Added broken stone to the threshold, cut the veining into both faces of the quill and ran moss back over the socket. All 34 stock tests passed.
+
+The first position crowded the route at y=52.92. Restored the last stone and its light to x=10.27, restored the approach and set the fourth stand farther out instead. Now the 79.5 m hall route has 2.35 m headroom drawn and 2.95 m solid. The fresh readings were 86 outside and 87 inside. The crystal shows, but the bank still has chevrons and elbows. Inside the shallow stair damage and the blurry green on the broken shaft stand out.
+
+### Theatre, grain and tread
+
+The wrap went backwards partway round a whorl where the grain pinched. Reduced the distortions and tested every side for positive progress round the trunk, one turn total, and consistent orientation. Smoothing the heartwood of a short twig detached it from its parent. Kept that easing on long runs only and brought the fork back into the new centre of the branch. Contact checks now include all 54 fibres and 24 new fine cords on each side. Old scars still enter the bark. The 24 ties on each side enter the seats. Varying the shapes of the dry leaves and replacing the isolated stains with trails freed enough triangles to pay for the cords and the mouldings above the grille.
+
+The first game walk found nine unsupported points on the left bank. Carried each thick root on short convex hulls taken from three cross sections of the actual skin. Two tests cover their volume, bounds and descent. The second export passed with 171 models and 18 far versions. The heaviest view had 412,804 triangles including furniture, 35 joined draws, ten sheets and three lights. Walked 3,687 points outside and 1,844 inside. The warning on two infinite ray distances persists when there is no ceiling.
+
+The last crystal now has a wider waist and more light. Reduced the lamps that competed with it and alternated their sides. The central flags take the wet finish of the flooded stone so the reflection carries to the stair. Left the outer border dry. Cut the spent stones into contrasting planes with silver on the cleaved side. Recheck the joint export after these changes and the damage to the press and the lower stair.
+
+### Theatre, the shaded side of the bank
+
+The new exterior reading was 87. The reader still saw stripes instead of bark and square ends on trails of moss. The older grain came from parallel strands along the limb. Changed to the workshop's scaly bark and turned the project's CC0 brown bark grain to run with the growth. The larger roots now fork at separate stations in the stock. Tested both banks again for contact. An initial test with six two-segment fronds gave a pointed crown. Gave each spray four three-segment fronds to keep the same cost, and tapered the stems of the moss where they meet the stone.
+
+In the hall view the ledge and floor shared a 30 cm strip in exactly the same plane. Turned the ledge down into the seam. The walk before that change passed 3,687 and 1,846 samples respectively with 176 models and 18 far versions. Recheck after changing the ledge and the root fans.
+
+All 36 stock tests passed. The joint theatre and hall trial produced 176 models, 18 distant versions and 453 collision solids. Its most expensive view took 400,910 built triangles and 13,328 furnishing triangles, 35 joined draws, ten sheets and three lights. All 3,673 exterior and 1,846 interior walk samples passed with the same warning on unbounded rays. The fresh exterior reading reached 89 overall. Its lowest square rose to 79. The broad bends in the bank, the shallow base of the piers and growth across the seams of the apron still need work.
+
+The fresh interior reading reached 92 overall. On the landing the moss can be mistaken for loose stones. The press needs spalling along its cracks, the broken flutes need wear in the grooves and the gems are still too opaque. Neither half is accepted.

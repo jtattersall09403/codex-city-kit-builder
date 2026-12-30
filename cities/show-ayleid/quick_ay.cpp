@@ -274,6 +274,7 @@ Pixel trace(V eye,V d,int level){
     V n=unit(blend(a.n,b.n,c.n));
     if(back)n=n*(-1);
     if(m.cut||dot(n,n)<.5f)n=g;
+    V smooth=n;
     V base=blend(a.c,b.c,c.c);
     float rough=std::clamp(1.05f-.13f*log2f(max(2.f,m.gloss)),.12f,.95f);
     float shine=.2f;
@@ -357,13 +358,15 @@ Pixel trace(V eye,V d,int level){
         float flux=max({l.c.x,l.c.y,l.c.z})/(r2+.001f);
         if(flux<.001f)continue;
         V dir=unit(delta);
-        // A lamp behind the geometric face cannot light the mapped front,
-        // even when the crystal's tangent normal turns towards the wick.
-        if(!m.cut&&dot(g,dir)<=0)continue;
+        // Fade near the terminator of the smoothed surface. Shadow rays
+        // still test the face, including the back of a projecting flute.
+        float horizon=m.cut?1.f:sat(.5f+dot(smooth,dir)*.5f*sqrtf(r2)/l.size);
+        if(horizon<=0)continue;
         float lam=m.cut?.5f*fabsf(dot(n,dir)):sat(dot(n,dir));
         if(l.beam)lam*=sat((dir.z-cosf(l.beam*.5f))/(1-cosf(l.beam*.5f))*2);
         if(lam<=0)continue;
-        if(l.shadow&&blocked(m.cut?p+dir*.001f:origin,delta,.999f))continue;
+        lam*=horizon;
+        if(l.shadow&&blocked(p+dir*.001f,delta,.999f))continue;
         // Convolve the mapped lobe with the angular size of the lamp.
         // The same normal, roughness and Fresnel response apply to all sources.
         float spread=l.size*l.size/max(l.size*l.size,r2);

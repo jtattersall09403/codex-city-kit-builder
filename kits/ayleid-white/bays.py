@@ -388,7 +388,7 @@ def ledge(h=UP):
     m = Mesh()
     parts.panel(m, face(B, 0, h), WHITE, [], tint=tone)
     run(m, PLINTH, -B/2, B/2, 0, band("mould"), col=.86)
-    run(m, [(0, 0), (.05, .03), (.09, .16), (.09, .24), (.06, .26), (-.30, .26)], -B/2, B/2, h-.26, band("plain"))
+    run(m, [(0, 0), (.05, .03), (.09, .16), (.09, .24), (.06, .26), (0., .26), (-.03, .251)], -B/2, B/2, h-.26, band("plain"))
     m.solid((0, -T/2, h/2), (B, T, h))
     return m
 

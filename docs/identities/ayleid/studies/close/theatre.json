@@ -9,36 +9,42 @@
   "at-the-socket.jpg",
   "at-the-bronze.jpg",
   "along-the-seats.jpg",
-  "in-the-fork.jpg"
+  "in-the-fork.jpg",
+  "inside-the-throat.jpg",
+  "behind-the-quill.jpg",
+  "at-the-crown.jpg"
  ],
  "renders_sha": [
-  "2b5f9964e55a38254a9403d6e1fc7e171973265656b867ec73a36e08df713af1",
-  "22be774a49f9f47bdc50823f486f28b512791ff6da3b86191a3cc614ba873202",
-  "d4762c58d16a37fe8a426cfbd8ced84a1820b57aec292e235c4a08efda7469e3",
-  "3bffdd7fa8ce7ef4c5c04f61366df906b07b01b21b96c907b9870a7332e85737",
-  "b2ca0b9519f42cae87c0a2e310533e8f8a5a05cebf54ab6946e3e2dad4493d28",
-  "2656f71ca69f7dab26470084d31c0197b1a5145ce66d495bcc4737b82bca5e2f",
-  "aa269d9f1ad598df97311c63d45804400323aebf3899f4fe6065060a1b9737d5",
-  "e4516324688eb7d354998a8a04e52ff7be0c05dded2f3c9379f41e8be117f72d"
+  "caefa672a9cf763c1ae02b6f00ed58d1109926cca27aee80104037fd2f1d8510",
+  "956c6216da60b04d414d8e46a8bb159ac9a78c9cef58d88eca67cbbbb1379e8d",
+  "9e4067876fe8e5d8b0614a02b9eba5f9119c9fe6ffbee4ef53010c1160602e1a",
+  "972919b85b1942d5b39e059eabb22d9ba28d2d64b58afb2b2141e5422e6a078b",
+  "8e0142f368166f290871253528e1eda447a08ff8b813d0b8a71cff58c494d804",
+  "400102407d49bebd7e60a42da136b988cf93d939542e055a9aaf318c20241841",
+  "d20a2c8283fd5534c129f9abe277dcd71dd835be6112388e86bd1167445cdc27",
+  "15c2f9330757390f6cfd22290afd3742e7d9d0e986d238832d4df6eff1ebe8c1",
+  "90892e48f8bcb0a0df6ae371044dc5a5e9b1fa3fdb62ea98759ffe6fd4fab226",
+  "3b795dc6a0a827a7fa20aabe1d5fbe4a8678107d641f211d40278c4590fc27c7",
+  "d802961dbe1efc3adf4d1c4d49760cf37948af40c3a44fa7e32bc448898c0705"
  ],
  "whole": {
-  "score": 86,
-  "says": "The bronze branching and layered arches carry well across the theatre. Repeated tufts on bare masonry, angular roots and clean inlays make the decay uneven across the scene."
+  "score": 89,
+  "says": "The bronze screens, inlaid petals and broken seats hold their detail at distance. Repeated patches of growth along the arcade and abrupt root bends weaken the sense of long exposure across the room."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Thick foreground tree with tangled buttress roots, hanging vines and ferns",
    "ours": [
-    2.4,
+    1.5,
     0,
-    7.5,
-    7.3
+    8,
+    10
    ],
-   "render": 8,
-   "there": "Ridged trunk dividing into thick looping roots among fronds.",
-   "says": "Several forks bend at sharp angles and carry parallel stripes through each bend. The study has knotted bark and irregular taper.",
-   "score": 73
+   "render": 11,
+   "there": "A mossy buttress divides at the seat ends beneath several hollow stubs.",
+   "says": "The fork has deep bark fissures but blunt cylindrical stubs and hard ridges where the roots join. The study has gradual branching and finer hanging strands.",
+   "score": 83
   },
   {
    "square": "A2",
@@ -50,9 +56,9 @@
     6.5
    ],
    "render": 5,
-   "there": "Scalloped bays, faceted blue stones in bronze cages, leaf screens and hanging vines.",
-   "says": "The openwork mounts and deep arched reveals give comparable richness.",
-   "score": 96
+   "there": "Fluted ribs carry crystal settings over paired bronze screens with leaf tips.",
+   "says": "The layered settings and individual metal leaves match the depth of the shell carving in the study.",
+   "score": 97
   },
   {
    "square": "A3",
@@ -64,9 +70,9 @@
     4.3
    ],
    "render": 6,
-   "there": "Trailing strands over a leafy crest above stepped shell ribs.",
-   "says": "Fine layered carving, though the study also carries damp streaks down from the vines.",
-   "score": 93
+   "there": "Trailing fronds over a high relief fan of ribs with small stone bosses.",
+   "says": "The study carries fine dark stains down the stone from more of the hanging stems.",
+   "score": 94
   },
   {
    "square": "A4",
@@ -78,9 +84,9 @@
     5.2
    ],
    "render": 6,
-   "there": "Heavy arch rolls with broken keystones, leaf tips and crystal mounts.",
-   "says": "The study has more finely articulated edges and staining following the recessed lines.",
-   "score": 92
+   "there": "Double rolls around the arch with folded bronze tips and a forked crystal mount.",
+   "says": "The study carries finer edge wear along the inner lip. Here the two rolls have much the same unbroken surface.",
+   "score": 94
   },
   {
    "square": "B1",
@@ -92,9 +98,9 @@
     6.7
    ],
    "render": 7,
-   "there": "Segmented curved benches with wet lips, carved bands and roots crossing steps.",
-   "says": "Good wear on the lips. The study has more irregular fractures and moss running down the joints.",
-   "score": 90
+   "there": "Curved courses with carved loops, cracked seat ends, litter and a root crossing the stair.",
+   "says": "The study has more varied chips and moss at the joints. Here a root takes several abrupt turns over the risers.",
+   "score": 93
   },
   {
    "square": "B2",
@@ -106,9 +112,9 @@
     10
    ],
    "render": 5,
-   "there": "Gilt spine with diagonal incisions on one side and a faceted socket.",
-   "says": "The right face reads blank beside the cut left face. The study carries fine veins on both sides and moss up the base.",
-   "score": 83
+   "there": "Gold spine between veined stone blades above a fluted socket with small clumps of moss.",
+   "says": "The study has thin growth following the grooves up from the foot. Here nearly all the growth stops at the ring.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -120,9 +126,9 @@
     7.8
    ],
    "render": 5,
-   "there": "Fluted piers and bronze screens over scalloped low trim.",
-   "says": "Excluding the omitted dais, the pier feet lack layered mouldings and runoff. Repeated tufts sit in rows on clean stone.",
-   "score": 79
+   "there": "Scalloped low facing below fluted supports and open bronze branches.",
+   "says": "Excluding the omitted dais, the study has more deeply modelled pier feet and long runoff marks across the facing. Here the hanging clumps recur at even intervals.",
+   "score": 82
   },
   {
    "square": "B4",
@@ -134,8 +140,8 @@
     10
    ],
    "render": 2,
-   "there": "Fallen grille branches before a vaulted passage and recessed gate.",
-   "says": "Strong depth, though the passage floor and wall junctions lack the study’s rubble, staining and climbing growth.",
+   "there": "Fallen bronze branches in front of nested arches leading to a recessed gate.",
+   "says": "The passage has good depth but the paving seams and foot of the walls lack the accumulated grime and climbing growth of the study.",
    "score": 88
   },
   {
@@ -148,9 +154,9 @@
     10
    ],
    "render": 7,
-   "there": "Wet rounded blocks with mottled risers and dark growth at their feet.",
-   "says": "The study has leaf litter caught in joints, deeper edge chips and moss spilling over the lips.",
-   "score": 82
+   "there": "Chipped bench lip, wet patches, scattered folded leaves and moss on the riser.",
+   "says": "The study has finer flakes along the edge and dense litter trapped against the stone. Several leaves here have rigid angular folds.",
+   "score": 85
   },
   {
    "square": "C2",
@@ -162,9 +168,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Broken inner row beside incised rim and double bronze loops.",
-   "says": "Good relief at the rim. Isolated tufts lack the gradual spread of staining across the study’s joints.",
-   "score": 90
+   "there": "Broken lower seat ends abut a patterned rim and double bronze curves.",
+   "says": "The study has more fine sediment and moss spanning the joint between seat and rim.",
+   "score": 93
   },
   {
    "square": "C3",
@@ -176,9 +182,9 @@
     10
    ],
    "render": 1,
-   "there": "Paired gilt arcs over cracked and variegated paving.",
-   "says": "The study has more pits and mineral deposits tracing the edges of the metal.",
-   "score": 92
+   "there": "Paired metal bands meet at sharp cusps over cracked and mottled paving.",
+   "says": "The study shows more pitting and green patina interrupting the bright metal margins.",
+   "score": 94
   },
   {
    "square": "C4",
@@ -190,10 +196,10 @@
     10
    ],
    "render": 4,
-   "there": "Long roots crossing the lower seats with ferns in the forks.",
-   "says": "Several straight lengths bridge empty space and end in flat cuts. The study has overlapping rootlets hugging the stone and rough bark at contact points.",
-   "score": 68
+   "there": "Heavy roots interlace over broken seat ends with fern fronds between them.",
+   "says": "Long parallel runs bridge the steps and bend sharply near the ends. The study shows more fine branching, uneven bark and gradual taper where roots meet stone.",
+   "score": 79
   }
  ],
- "whole_sha": "13ebc758f012106991e810dffece435deaf0c126b597ea3ded8b89e9ab2405e1"
+ "whole_sha": "1ebc37d092373f277d1f698ba4e023a2ea70b8a2050e24ba013f884bc3cd915b"
 }

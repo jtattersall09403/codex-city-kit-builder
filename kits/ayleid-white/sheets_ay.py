@@ -13,6 +13,20 @@ WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134
                      proud=.003, corner=.018, crooked=.003, chips=.55, pits=.35, tool="none", vary=.45, moss=.16, mosscolour=(86, 104, 70), runs=.55, stain=.55, wet=.15, shine=.24, seed=41)
 
 
+def storm_bark(seed=153):
+    """Mineral-grey scaly bark, with the grain of the wing roots along U."""
+    c,h,shine,metres=root.skin(N=2048,metres=2.4,seed=seed)
+    detail,cut=field.grain("bark_brown_01")
+    relief=cut.T
+    lichen=field.ease(field.noise(seed+5,2,85,1.23)+.28*relief,.42,1.57)
+    seam=field.ease(-relief,.47,1.96)
+    c*=np.clip(detail.T**1.7,.24,1.75)[...,None]
+    c*=1.-.55*seam[...,None]
+    c=field.mix(c,c*[.67,1.21,.39],lichen*.92)
+    h=h*.38+relief*.0046-.0033*seam
+    return c.clip(.009,.95),h,(shine+.28*seam-.16*lichen).clip(.04,.83),metres
+
+
 def marble(n=2048, seed=41):
     """Continuous shell limestone with branching mineral seams and ochre washed into pores."""
     def grain(i,lo,hi,b=1.45,stretch=1.):
@@ -265,7 +279,7 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 
 
 ALL = dict(
-    AyBark=lambda: plain(root.strand(seed=153)),
+    AyBark=lambda: plain(storm_bark()),
     AyFlood=lambda: plain(floodstone()),
     AyWhite=lambda: plain(marble()),
     AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.69, moss=.21, wet=.89, shine=.32, runs=0., gap=.003, deep=.006, corner=.013, chips=.54, seed=43)), .55, .56,(1.08,1.,.90)),

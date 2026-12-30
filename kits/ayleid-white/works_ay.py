@@ -402,27 +402,19 @@ def ringband(m, mat, r0, z0, r1, z1, a0, a1, n=2, row=None, col=1.):
     return m
 
 
-def _seat_green(m, r, z, span, aisle, g):
-    """Moss on the vertical lip and ferns rooted in the damp joint at its foot."""
-    from lite import cliff
-    size = g.uniform(.21, .35)
-    # Leave the centre stair clear. Keep both ends inside the seat wedge.
-    half = span*r/2-size
-    if half <= (.64+size if aisle else 0.):
-        return
-    q = g.choice((-1, 1))*g.uniform(.64+size if aisle else 0., half)/r
-    d = np.array([math.cos(q), math.sin(q), 0.])
-    e = np.array([-d[1], d[0], 0.])
-    p = (r-.026)*d+(0., 0., z+.34)
-    foliage = bays.m_cover(m)
-    cliff.card(foliage, p-size*e, p+size*e, .058*d+(0., 0., -.36),
-               "moss", slide=q, N=unit(-d+(0, 0, .7)))
-    foot = (r-.065)*d+(0., 0., z-.034)
-    for turn, kind in ((.45, "fern"), (-.8, "tuft")):
-        width = size*.69*(e*math.cos(turn)+d*math.sin(turn))
-        growth = size*(np.array([0., 0., 1.])-d*.48)
-        cliff.card(foliage, foot+growth-width, foot+growth+width, -growth,
-                   kind, N=unit(-d+(0, 0, 1.)))
+def _seat_flake(m, at, out, side, size, g):
+    """A thin shear, broken across one corner. Bury the heel in the gutter."""
+    turn = g.uniform(-.87, .87)
+    u = size*(math.cos(turn)*side+math.sin(turn)*out)
+    v = size*(math.cos(turn)*out-math.sin(turn)*side)*g.uniform(.58, 1.)
+    h = size*np.array([0., 0., g.uniform(.34, .63)])
+    foot = np.array([at-u-.3*v, at+u-.59*v, at+.67*u+.37*v, at-.35*u+v])
+    cap = foot+.93*h+np.array([.29*u, -.06*u+.15*v+.27*h, -.07*u+.13*h, -.23*v-.39*h])
+    eye = foot.mean(0)
+    for k in range(4):
+        face = np.array([foot[k-1], foot[k], cap[k], cap[k-1]])
+        toward(m, PAVE, face, 2*face.mean(0)-eye, g.uniform(.23,.48))
+    toward(m, PAVE, cap, eye+(0,0,1.), g.uniform(.51,.79))
 
 
 def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", seed=0, aisle=False):
@@ -431,6 +423,11 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
     # Cut each row to its own stagger. The two rims share a bearing line,
     # but the projecting bead is scalloped and chipped at every bed joint.
     damp = rng(f"seat-green{state}{seed}{aisle}")
+
+    scars = rng(f"seat-scars{state}{seed}{aisle}")
+    # Keep exact contact points for patina, including ragged edges of broken rows.
+    m.seat_lips = [[] for _ in range(rows)]
+    m.seat_aisle = .55 if aisle else 0.
 
     def stones(lo, hi, row, r, z, out):
         length = (hi-lo)*r
@@ -442,11 +439,15 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             size = (right-left)*r
             chip = damp.uniform(.18,.81)
             t = np.array([0.,.027,.088,chip-.049,chip,chip+.039,.919,.978,1.])
+            t[1:3] *= scars.uniform(.53,1.31)
+            t[3] = chip-min(chip-.129,scars.uniform(.021,.116))
+            t[5] = chip+min(.878-chip,scars.uniform(.019,.092))
+            t[-3:-1] = 1.-(1.-t[-3:-1])*scars.uniform(.46,1.36)
             theta = left+(right-left)*t
             inset = np.array([1.,.38,.091,0.,0.,0.,.07,.32,1.])
             spall = inset*damp.uniform(.013,.081)
             damage = damp.uniform(.024,.127) if damp.random()<.64 else .012
-            spall[3:6] = np.array([.18,1.,.34])*damage
+            spall[3:6] = np.array([scars.uniform(.06,.74),1.,scars.uniform(.05,.61)])*damage
             spall += damp.uniform(0.,.012,len(t))
             wet = np.clip(.66*inset+.15+damp.uniform(-.22,.43,len(t))+1.9*spall,0.,1.)
             # Head of the lip, chamfer, worn seat and sloping drainage channel.
@@ -462,6 +463,13 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             c = np.maximum(.043,1.-wetness*np.array([.95,.84,1.19]))**1.46
             c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
             c[:,[0,-1]] *= .34
+            # Rust and green wash descend from the break, with a dark tide line
+            # below the moulding. Keep the polished high points bright.
+            runnel = np.array([1.,.63,.17,.16,1.,.41,.14,.39,1.])*scars.uniform(.5,1.)
+            stain = np.array([1.,.83,.94,.63,.26,.13,.28,.81])[:,None]*runnel
+            c *= 1.-stain[...,None]*np.array([.74,.57,.89])
+            if not aisle or abs(P[3,4,1])>.81:
+                m.seat_lips[row].append(P)
             for mat,start,stop in ((TRIM if row%3==0 else FLOOD,0,2),(FLOOD,1,7),(FLOOD,6,8)):
                 u = t*size/4+damp.random()
                 if start==0:
@@ -472,16 +480,19 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
                     v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/4+damp.uniform(.1,.75)
                 uv = np.stack(np.meshgrid(u,v),axis=2)
                 m.grid(mat,P[start:stop],uv,c[start:stop],True,back=True)
-            if damage>.064:
-                # A flake of stone has split forward at the scar and lodged in its bed.
-                face = P[3,4]
+            # A flake needs a bearing on the previous tread, outside the stair.
+            if damage>.064 and (not aisle or abs(P[3,4,1])>.84):
+                if row and state=="broken" and not any(
+                    math.atan2(*lower[5,0,1::-1]) < theta[4] < math.atan2(*lower[5,-1,1::-1])
+                    for lower in m.seat_lips[row-1]
+                ):
+                    continue
                 outwards = -np.array([math.cos(theta[4]),math.sin(theta[4]),0.])
                 side = np.array([-outwards[1],outwards[0],0.])
-                a = face + outwards*(damage+.084)+(0.,0.,z-face[2]-.026)
-                q = np.array([a+side*damage*.58,a-side*damage,a+outwards*damage,
-                              a+(0.,0.,damage*.71)])
-                for f in ((0,1,3),(1,2,3),(2,0,3)):
-                    toward(m,PAVE,q[list(f)],q[list(f)].mean(0)*2-q.mean(0),.53)
+                bed = -outwards*(r-.14)+(0.,0.,z-.046 if row else .014)
+                _seat_flake(m, bed, outwards, side, damage, scars)
+                if damage>.099:
+                    _seat_flake(m, bed+side*damage*1.27, outwards, side, damage*.48, scars)
     a0, a1 = -span/2, span/2
     n = 3
     for i in range(rows):
@@ -503,7 +514,7 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
         q = 0.
         m.solid(((r+deep/2)*math.cos(q), 0, z+rise/2-.3), (deep+.10, 2*(r+deep)*math.tan(span/2), rise+.6))
         if aisle:
-            w = .55
+            w = m.seat_aisle
             slab(m, PAVE, r-.42, -w, r+.02, w, z-.02, z+rise/2, .02, .95)
             slab(m, WHITE, r-.02, -w, r+deep, w, z+rise-.05, z+rise+.015, .02, .95)
             m.solid((r-.2, 0, z+rise/4), (.44, 2*w, rise/2))
@@ -637,9 +648,12 @@ def _petals(m, radius, count=9, metal=BRONZE, course=None):
                 for q in [-1,1]:
                     rim=P[:,0 if q<0 else -1]
                     T=rim[:,None]+across[:,None]*q*np.array([0.,.012,.028,.037])[None,:,None]
-                    T[...,2]=[.002,.003,.005,.001]
+                    # Grit gathers on the lee edge where the chaser drifted.
+                    pits=np.clip(.53*np.sin(21*t+j*q)+.41*np.cos(17*t-q)-.28,0.,1.)
+                    T[...,2]=[.002,.003,.005,.001]+pits[:,None]*[0,.002,-.004,.001]
                     uv=np.stack(np.broadcast_arrays(length[:,None],metal.v("worn",[.1,.31,.72,.94])), -1)
-                    m.grid(metal.mat,T,uv,np.broadcast_to([.21,.34,1.46,.43],T.shape[:2]),back=q<0)
+                    m.grid(metal.mat,T,uv,[.21,.34,1.46,.43]*(1.-pits[:,None]*[.62,.48,1.19,.77]),
+                           back=q<0)
             for k in range(3):
                 stock, row = (SILVER, "worn") if k == 1 else (metal, "bar")
                 uv = np.stack(np.broadcast_arrays(length[:, None]*2, stock.v(row, [0., 1.])), -1)
@@ -956,9 +970,9 @@ def keystone(live=True, oval=False, chip=0):
         # Each broken shard ends on its own oblique fracture plane.
         n = 7
         angles = np.arange(n)*math.tau/n+.39*chip
-        radius = .235 if live else .158
+        radius = .321 if live else .173
         waist = np.stack([radius*np.cos(angles), radius*np.sin(angles), 1.98+.045*np.sin(angles)], 1)
-        end = (0, 0, 1.40) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
+        end = (0, 0, 1.28) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
         for i, point in enumerate(waist):
             other = waist[(i+1)%n]
             for a, b, tip in ((point, other, (0, 0, 2.37)), (other, point, end)):
@@ -969,7 +983,8 @@ def keystone(live=True, oval=False, chip=0):
                     # A quartz splinter retains silver on the broken side.
                     if i in (0,2,3,5,6):
                         m.tris(WHITE,[a,b,tip],[(.01,.35),(.11,.32),(.07,.94)],
-                               np.array([.64,.91,1.14])*[.57,1.,.87,.72,.91,1.23,.89][i])
+                               np.array([.41,.94,1.33])*[.31,1.,1.32,.54,.91,1.17,.69][i]
+                               *np.array([[.47],[1.],[1.42 if tip is end else .63]]))
                         continue
                     v = SILVER.v("worn", .15)
                     m.tris(SILVER.mat, [a,b,tip], [(0,v), (.16,v), (.08,SILVER.v("worn", .86))],
@@ -980,13 +995,13 @@ def keystone(live=True, oval=False, chip=0):
             for j in range(5):
                 angle=angles[j]+.47*j
                 ray=np.array([math.cos(angle),math.sin(angle),0.])
-                centre=ray*.096+[0,0,1.971+.037*math.sin(5*angle)]
+                centre=ray*.141+[0,0,1.971+.037*math.sin(5*angle)]
                 top=centre-ray*.088+[0,0,.231+.046*math.cos(angle)]
                 toe=centre+ray*.033+[0,0,-.135-.088*math.sin(3*angle+chip)]
                 ring=centre+.047*np.stack([np.cos(angles),np.sin(angles),.37*np.sin(2*angles)],1)
                 for k,v in enumerate(ring):
                     u=ring[(k+1)%n]
-                    c=np.array([.68,.91,1.06])*(.89+.13*math.sin(angle+k))
+                    c=np.array([.59,.97,1.36])*(.97+.45*math.sin(angle+k))
                     m.tris(WHITE,[v,u,top],[(0,.4),(.021,.4),(.01,.47)],c)
                     m.tris(WHITE,[u,v,toe],[(0,.4),(.021,.4),(.01,.36)],c*.69)
         m.solid((0, 0, .395), (.93, .93, .79))
@@ -1570,4 +1585,32 @@ def rods_down():
     m = Mesh()
     craft.bent(m, [(-.7, 0, .02), (0, .08, .02), (.6, .02, .02)], .026, .026, SILVER, "bar", arris=0.)
     craft.bent(m, [(-.5, .3, .02), (.1, .22, .05), (.6, .4, .02)], .026, .026, SILVER, "bar", arris=0.)
+    return m
+
+
+def choir_paving(seed=0,width=3.,run=3.):
+    """Wet processional flags. Offset rows, a chased edge and a dark joint bed.
+    The face at zero takes stands, join seams and the raised bronze stems.
+    """
+    m=Mesh()
+    g=rng(f"polish-{seed}")
+    half=width*.5
+    slab(m,DARK,-half,-run/2,half,run/2,-.28,-.021,.005,.46)
+    for j in range(4):
+        y=(j-2)*run/4
+        edges=[-half,-.77*half,-.26*half,.26*half,.77*half,half]
+        if j%2:
+            edges=[-half,-.77*half,-.5*half,0.,.5*half,.77*half,half]
+        for i,(a,b) in enumerate(zip(edges,edges[1:])):
+            outer=i in (0,len(edges)-2)
+            mat=PAVE if outer else FLOOD
+            colour=g.uniform(.52,.75) if outer else g.uniform(.62,.94)
+            at=len(m.parts.get(mat,()))
+            slab(m,mat,a+.002,y+.002,b-.002,y+run/4-.002,-.026,0.,
+                 g.uniform(.005,.014),colour)
+            offset=g.random(2)
+            for points,uv,c,_ in m.parts[mat][at:]:
+                uv[:]+=offset
+                c[:]*=(.72+.28*np.clip(1+points[...,2]*54,0.,1.))[...,None]
+    m.solid((0,0,-.25),(width,run,.5))
     return m

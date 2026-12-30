@@ -159,6 +159,8 @@ def inside():
     h.finish()
     h.refs=[r for r in h.refs if not (r[0]=="AyStair" and r[2]==36.)]
     h.put("AyStairChoir",nave.steps,9.,36.,-9.)
+    h.put("AyStairDetritus",nave.stair_detritus,9.,36.,-9.)
+    h.put("AyHallScree",nave.scree,11.97,37.61,-7.5)
     h.put("AyNarthexArch",nave.bridge,9.,40.19,-3.685)
     for q in (-1,1):
         x=9+q*4.5
@@ -169,7 +171,8 @@ def inside():
             h.refs=[r for r in h.refs if not (r[0] in ("AyPierHalf","AyPierUpHalf") and r[1:3]==(x,y) and r[3]<-2.)]
             h.put("AyLotusPier",nave.fluted_pier,x,y,-7.5,q*math.pi/2)
             h.put("AyWelkPlait",nave.braid,x,y,-7.5,q*math.pi/2)
-            h.light((x-q*.82,y,-4.003),(.51,.73,1.),18,4.8,"the forked wall crystal")
+            h.put("AyLotusCrown",nave.lotus,x,y,-7.5,q*math.pi/2)
+            h.light((x-q*.74,y+.046,-3.735),(.51,.73,1.),5,4.8,"the forked wall crystal")
     for q in (-1,1):
         h.put("AyWelkWall",W.lamp_wall,9+q*1.42,34.17,-5.78,q*math.pi/2)
         h.light((9+q*1.002,34.17,-5.44),(.93,.91,.79),69,6.5,"crystal over the lower stair")
@@ -181,8 +184,9 @@ def inside():
     # Keep sound stones beneath fittings without changing the lottery in other bays.
     h.bearing((3,21), (5,9), (1,9), (4,20), (4,21), (2,20), (4,6), (5,6), (1,7))
     for j in (14, 16, 17):
-        h.put("AyWelkWall",W.lamp_wall,11.55,3*j+1.29,-5.19,math.pi)
-        h.light((11.55, 3*j+1.04, -4.81), colour=(.37, .69, 1.), watts=76, radius=5.8, why="the flower of glass on the column")
+        x=6.45 if j==16 else 11.55
+        h.put("AyWelkWall",W.lamp_wall,x,3*j+1.29,-5.19,math.pi)
+        h.light((x, 3*j+1.04, -4.81), colour=(.23, .59, 1.), watts=19, radius=5.8, why="the flower of glass on the column")
     for i in (6, 9, 12):                                      # guard hall: four columns, one down
         for j in (20.0, 25.0):
             if i != 9:
@@ -204,11 +208,11 @@ def inside():
                     else:
                         h.put("AyPetalCoffer",bloom.relief,9.+col,y+k,-2.16,math.pi)
         if j:
-            h.put("AyChoirLines",bloom.choir_lines,9,y,-7.49)
+            h.put("AyChoirLines",bloom.choir_lines,9,y,-7.5)
         for q in (-1,1):
             if j>=2:
                 h.put("AyNaveFlower",lambda:bloom.shaft(5.02,.29),9+q*2.55,y+1.5,-7.5)
-            h.put("AySideFan",lambda:bloom.vault(1.95,3.,1.39),9+q*3.525,y,-2.48)
+            h.put("AySideFan",lambda:bloom.vault(1.95,3.,1.39,wall=True),9+q*3.525,y,-2.48,math.pi if q<0 else 0.)
     for q in (-1,1):
         for y in (34.5,37.5,40.5):
             for span in (2.67,4.35):
@@ -226,10 +230,10 @@ def inside():
         live = i == 5
         key = "AyOvalLive" if live else f"AyOvalSpent{i % 3}"
         h.thing(f"keystone-{i}", key, lambda: W.keystone(live, oval=True, chip=i % 3),
-                (7.52,10.37,7.56,10.38,7.53,10.27)[i], y, -7.5, math.pi+.055*math.sin(i*2), role="dressing", size=(1.22, .96, 2.91),
+                (7.36,10.58,7.45,10.85,7.53,10.27)[i], y, -7.5, math.pi+.055*math.sin(i*2), role="dressing", size=(1.22, .96, 2.91),
                 why="The last keystone still gives its power." if live else "The point snapped when the stone gave up its power.",
                 tried="The held Welkynd holder has no pierced bronze frame or suspension pin.")
-    h.light((10.27, 52.63, -5.53), (.09, .52, 1.), 122, 6, "the last keystone")
+    h.light((10.27, 52.63, -5.53), (.038, .43, 1.), 294, 7.4, "the last keystone")
     h.bearing(*[(i,j) for i in (2,3,4) for j in range(12,19)])
     for q in (-1, 1):
         x = 9+q*2.97
@@ -289,12 +293,19 @@ def inside():
         ("tomb","e","The Enchanter needs clear reach above the work surface under the crystal bracket.")]:
         h.free.append(dict(id=zone+"-lamp", at="zone:"+zone, wall=wall, why=reason))
     h.free += [dict(id="nave", at="zone:keystones", why="the way between the keystones is left as they left it"), dict(id="muster", at="zone:guard", why="the knights stood here in ranks")]
+    # The border flags remain dry where the columns shelter them. The
+    # polished centre catches the blue of the one stone that still burns.
+    for key,x,y,z,a in h.refs[:]:
+        if key.startswith("AyFloorSlab") and x==9 and 39<=y<=54 and z==-7.5:
+            h.refs.remove((key,x,y,z,a))
+            seed=int(y//3)%3
+            h.put(f"AyChoirPaving{seed}",lambda:W.choir_paving(seed),x,y,z)
     return reach_ay.fit(h)
 
 
 VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-10.46, 8.41, 9.64), (1., -.92, 6.4), 24), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((6.41, -2.7, Z+1.95), (7.34, -9.4, Z+1.74), 20), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},
              inside={"before the witnesses": ((8.46,35.13,-6.28),(5.91,37.90,-5.72),18),
-                     "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((9.55, 34.07, -6.72), (8.46, 42.6, -5.13), 12.92), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
+                     "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((8.71, 34.03, -6.47), (9.11, 42.6, -4.96), 14.9), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
 CLOSE = {"inside":{"across the break": ((10.3,35.56,-6.04),(12.25,37.56,-6.54),28),"at the fallen pier": ((10.88,35.95,-6.19),(9.74,40.6,-5.87),16)}}
 HOUR = "morning"
 EXPOSURE = dict(outside=-.32, inside=.86)
@@ -313,3 +324,8 @@ CLOSE["inside"]["at the last stone"] = ((9.02,51.01,-6.05),(10.27,53.,-5.78),24)
 
 CLOSE["outside"]["in the fork"] = ((6.84,3.65,Z+1.76),(10.4,1.86,Z+2.06),26)
 CLOSE["inside"]["under the vault"] = ((9.2,37.77,-5.03),(7.04,40.46,-3.61),19)
+CLOSE["outside"]["inside the throat"] = ((7.64,-6.61,Z+1.59),(7.36,-10.1,Z+1.88),17)
+CLOSE["outside"]["behind the quill"] = ((2.76,-2.27,Z+1.61),(-.25,.26,Z+1.62),21)
+CLOSE["inside"]["below the breach"] = ((9.72,35.44,-5.71),(10.,38.,-2.4),25)
+CLOSE["inside"]["ascending the stair"] = ((9.47,35.21,-7.19),(9.15,37.84,-7.63),22)
+CLOSE["outside"]["at the crown"] = ((10.54,2.94,Z+3.32),(13.29,1.29,Z+4.37),23)
