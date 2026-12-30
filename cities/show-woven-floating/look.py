@@ -31,6 +31,7 @@ def floor(sc):
 def lights(S, F, unit=1., power=1., most=99):
     for q in fire.lights(F, unit):
         L = S.b.data.lights.new("l", "POINT")
+        L.use_shadow = q["kind"] != "lantern"               # the game's lamps throw no shadow of their own cage
         L.energy, L.color, L.shadow_soft_size = 70*power*(1.6 if q["kind"] in ("hearth", "cook") else 1.), q["colour"], .10
         o = S.b.data.objects.new("l", L)
         o.location = q["at"]

@@ -33,7 +33,7 @@ def _clay(m, P, r, h, inside=False, off=0., n=24, k=13, foot=0.):
     G = np.array([[spin(a)*(_prof(t)[0]*(r+off))*(1+.012*math.sin(4*a+9*t)+.010*math.sin(math.pi*t*14))+Z*_prof(t)[1]*(h+off) for a in A] for t in T])
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 0], axis=0), axis=1))]
     w = max(2, round(TAU*r/3))
-    tone = np.array([(V(.78, .74, .66) if not inside else V(.95, .88, .78))*(.80+.20*math.sin(math.pi*t*7))*((.55+.6*t) if not inside else 1.-.25*t) for t in T])
+    tone = np.array([(V(.78, .74, .66) if not inside else V(1.25, 1.18, 1.06))*(.80+.20*math.sin(math.pi*t*7))*((.55+.6*t) if not inside else 1.-.25*t) for t in T])
     C = np.repeat(tone[:, None], n+1, 1)
     if not inside:                                          # green where the light still reaches it
         C = C*np.array([[V(1, 1, 1)*(1-.0)-V(.30, .08, .28)*max(0, math.sin(3*a+5*t))*t for a in A] for t in T])
@@ -87,7 +87,7 @@ def bell_inside(P, r=2.1, h=2.7, seed=0, door=0., foot="shut", hatch=None, secon
     for t0, t1, k in ((.60, .70, 0), (.74, .78, 3)):
         cover.skin(m, lambda u, t: spin(u*TAU)*_prof(t0+(t1-t0)*t)[0]*(R-.02)+Z*_prof(t0+(t1-t0)*t)[1]*(H-.02), P.skin, "hide", lambda u, t: -spin(u*TAU)-Z*.4, wide=.34, high=.4,
                    col=lambda u, t: np.asarray(P.paints[(int(u*24+1e-6)+k+seed) % (len(P.paints)-1)] if P.paints else (.8, .7, .5))*(1. if int(u*24+1e-6) % 2 else .7), seed=seed)
-    disc = [spin(a)*(R*1.06) for a in np.linspace(0, TAU, 24, endpoint=False)]
+    disc = [spin(a)*(R*1.13) for a in np.linspace(0, TAU, 24, endpoint=False)]
     if foot == "shut":
         m.poly(P.earth, disc, [(q[0]/3, q[1]/3) for q in disc], V(.55, .50, .44))
         from woven import round_mat

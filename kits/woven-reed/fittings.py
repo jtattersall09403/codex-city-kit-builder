@@ -363,8 +363,8 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
             p, a = V(x, 0, -z), g.uniform(0, TAU)
             if what == "bell":
                 h = .13*g.uniform(.8, 1.2)
-                m.lathe(P.goods.mat, p-Z*h, [(h*.52, 0), (h*.46, h*.22), (h*.36, h*.62), (h*.20, h*.95), (.004, h)], n=8, col=.95)
-                m.lathe(P.goods.mat, p-Z*h, [(.004, h*.8), (h*.40, h*.1), (h*.52, 0)], n=8, col=.25)
+                m.lathe(P.earth, p-Z*h, [(h*.52, 0), (h*.46, h*.22), (h*.36, h*.62), (h*.20, h*.95), (.004, h)], n=8, col=(1., .82, .70))
+                m.lathe(P.earth, p-Z*h, [(.004, h*.8), (h*.40, h*.1), (h*.52, 0)], n=8, col=.25)
                 z += .30
             elif what == "bone":
                 d = spin(a)*.10*g.uniform(.6, 1.2)

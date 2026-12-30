@@ -368,22 +368,6 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    -1.752,
-    2.303,
-    0.0,
-    0.177
-   ],
-   "extent": [
-    0.48500000000000004,
-    0.48700000000000004,
-    0.555
-   ],
-   "built": false
-  },
-  {
-   "role": "store",
-   "id": "store7-spot",
-   "position": [
     -5.835,
     -2.858,
     0.0,
@@ -398,7 +382,7 @@
   },
   {
    "role": "store",
-   "id": "store8-spot",
+   "id": "store7-spot",
    "position": [
     -0.234,
     -1.034,
@@ -414,7 +398,7 @@
   },
   {
    "role": "store",
-   "id": "store9-spot",
+   "id": "store8-spot",
    "position": [
     -2.031,
     1.109,
@@ -430,7 +414,7 @@
   },
   {
    "role": "store",
-   "id": "store10-spot",
+   "id": "store9-spot",
    "position": [
     1.821,
     -0.641,

@@ -236,6 +236,7 @@ def bell_room():
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")
     m.add(F.strings(P, 4, .5, .6, 6, "bell"), (.75, -1.0, 2.35), .5)
     r.lamp(F.lamp(P, "rope", .30, 6, .6), (-.9, -.75, 2.35), 0., "lamp2")
+    r.lamp(F.lamp(P, "rope", .30, 6, .6), (.95, .35, 2.45), 0., "lamp3")
     r.store("basket", "wide basket", 1.05, -1.0, "pages too wet to mend, for the glue pot")
     r.store("jar", "small wide basket", -1.10, -1.05, "sap rubber and a brush, for the seams", size=(.7, .7, 1.))
     r.left += [dict(id="floor", at="zone:A", why="a reader turns his chair to whichever shelf he wants")]

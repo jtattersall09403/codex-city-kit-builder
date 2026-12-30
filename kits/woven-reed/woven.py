@@ -717,7 +717,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     if floor == "earth":
         m.poly(P.earth, disc, [(q[0]/3, q[1]/3) for q in disc], .72)
     elif floor:
-        cover.skin(m, lambda u, t: V((2*u-1)*math.sqrt(max(0, (R+.05)**2-((2*t-1)*(R+.05))**2)), (2*t-1)*(R+.05), 0), P.fibre, "reed", (0, 0, 1), wide=1.4, col=P.age(age+.15)*.60, seed=seed)
+        cover.skin(m, lambda u, t: V((2*u-1)*math.sqrt(max(0, (R+.14)**2-((2*t-1)*(R+.14))**2)), (2*t-1)*(R+.14), 0), P.fibre, "reed", (0, 0, 1), wide=1.4, high=.19, col=P.age(age+.15)*.60, seed=seed)
         if floor == "mat":
             Rm = R*.70
             round_mat(m, P, Rm, .014, .1, seed)
