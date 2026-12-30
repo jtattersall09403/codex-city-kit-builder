@@ -162,8 +162,8 @@ def heart(N=2048, metres=2.4, seed=71):
     crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-1.55, 0, 1)
     h = H*.010+fib*.0004-crack*.010
     t = g.random(2*nv*nu)[who]
-    C = mix(lin(142, 104, 66), lin(104, 72, 44), ease(ring, -.9, .9)*.75)
-    C = mix(C, lin(168, 132, 90), ease(t, .55, 1.)*.35)*(1+.14*fib)[..., None]*(.78+.30*ease(H, -1.6, .2))[..., None]
+    C = mix(lin(146, 118, 86), lin(106, 82, 58), ease(ring, -.9, .9)*.75)
+    C = mix(C, lin(170, 144, 108), ease(t, .55, 1.)*.35)*(1+.14*fib)[..., None]*(.78+.30*ease(H, -1.6, .2))[..., None]
     C = mix(C, lin(46, 32, 22), np.clip(crack*2.2, 0, .9))
     C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.22+.10*ease(H, -1, .3), 0, 1).astype("f4"), metres, "wood", .8)
@@ -186,7 +186,32 @@ def hide(N=1024, seed=81):
     return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")
 
 
-MADE = dict(RooStrand=strand, RooSkin=skin, RooMud=mud, RooAmber=amber, RooHeart=heart, RooHide=hide)
+def sap(N=1024, metres=1.2, seed=95):
+    """Hist sap, thick as honey: deep amber with lighter veils in it, bubbles, and specks of bark that sank."""
+    s = (N, N)
+    deep, veil = noise(seed, 1, 7, 1.5, shape=s), noise(seed+1, 2, 26, 1.4, stretch=.6, shape=s)
+    swirl = np.sin(6*noise(seed+2, 1, 6, 1.8, shape=s)+3*veil)
+    k = np.clip(.55+.18*deep+.14*swirl+.10*veil, 0, 1)
+    g = np.random.default_rng(seed)
+    B, D = np.zeros(s, "f4"), np.zeros(s, "f4")
+    for i in range(260):
+        x, y, r = g.random()*N, g.random()*N, g.uniform(2, 11)
+        m = int(r)+3
+        ys, xs = np.arange(int(y)-m, int(y)+m) % N, np.arange(int(x)-m, int(x)+m) % N
+        d = np.hypot((np.arange(-m, m)+int(x)-x)[None], (np.arange(-m, m)+int(y)-y)[:, None])/r
+        w = np.ix_(ys, xs)
+        if i % 4:
+            B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
+        else:
+            D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
+    C = mix(lin(92, 40, 8), lin(222, 138, 38), k)
+    C = mix(mix(C, lin(248, 196, 96), B*.6), lin(44, 26, 14), D*.8)
+    G = mix(lin(70, 18, 1), lin(250, 150, 34), k**1.5)*(.35+.65*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    h = (.0018*swirl+.0022*B+.0012*veil).astype("f4")
+    return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
+
+
+MADE = dict(RooSap=sap, RooStrand=strand, RooSkin=skin, RooMud=mud, RooAmber=amber, RooHeart=heart, RooHide=hide)
 
 
 def paint(out, want=()):

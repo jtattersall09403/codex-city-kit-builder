@@ -1,0 +1,123 @@
+"""Scene 5, the wind-thrown tree: a hollow trunk as long as a ship lying across a rise, its root plate on edge with decks in it; a leaning tree on props; a great bird's nest on dead trunks."""
+import math
+
+import numpy as np
+
+from place import Place, rk
+import crown
+import decks
+import hung
+import roots
+import trunk
+from lite import craft, mesh, wares, works
+from village import far, lamp_arm, mid, recentre
+
+S = math.pi/2
+
+
+def ground(x, y):
+    z = -1.4+2.3*np.exp(-((x/19)**4+((y-1)/11)**4))+.5*np.exp(-(((x-17)/7)**2+((y-12)/6)**2))
+    return z+.10*np.sin(x*.5+np.sin(y*.4))*np.sin(y*.6)
+
+
+def outside():
+    P = Place("fallen-tree", (110, -210), ground)
+    g = P.g
+    G = lambda x, y: float(g(x, y))
+    # the hollow trunk, lying west to east, its thick end east where the roots stand up
+    q = trunk.Trunk(3.0, 19.0, 5, flare=.4, foot=2.0, lobes=8, jag=1.3, tint=(.95, .96, .92), taper=.16)
+    d = q.door(math.pi/2+.0, 9.2, w=1.34, h=2.2) if False else None
+    q.build(solid=False)
+    z0 = 2.35
+    M, R = trunk.lay(q.M, (9.0, 1.0, z0), math.pi, 0., 0.)
+    for x in np.arange(-9, 8.5, 2.9):
+        a = np.linspace(0, 2*math.pi, 9)[:-1]
+        M.hull(np.array([(x_, 1+2.75*math.cos(b), z0+2.75*math.sin(b)) for x_ in (x, x+2.9) for b in a]))
+    door_frame(M, 0., 1.0-3.02, .92)
+    P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
+    P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
+    P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", roots.disc(4.3, 3), True)
+    # decks up through the roots
+    P.put("LowDeck", 12.2, -1.2, 0, 0, "a deck among the roots", recentre(decks.span((10.6, -3.6, 2.6), (10.6, 4.6, 2.6), 2.1, foot=lambda x, y: G(x, y), rails=(1, 0), seed=3), (12.2, -1.2)))
+    P.put("HighDeck", 0, 0, 0, 0, "a deck on the trunk's back", decks.span((7.6, 1.0, 5.75), (-3.4, 1.0, 5.45), 2.4, rails=(1, 1), seed=4))
+    P.put("DeckStair", 0, 0, 0, 0, "plank steps from the ground to the deck", decks.span((13.6, -9.0, G(13.6, -9.0)+.05), (10.9, -4.4, 2.6), 1.3, foot=None, rails=(1, 1), seed=5))
+    P.put("DeckStair2", 0, 0, 0, 0, "plank steps up to the trunk's back", decks.span((10.7, 5.0, 2.62), (5.6, 2.9, 5.7), 1.2, rails=(1, 1), seed=6))
+    # the leaning tree, on props and cables
+    t = trunk.Trunk(1.7, 20, 15, flare=1.1, top="bough", taper=.45)
+    t.build(solid=False)
+    e = crown.boughs(t, [(-2.4, 14, 7, 2), (-.4, 15, 7, 2.6), (1.3, 13.4, 7, 2.2), (2.6, 16, 6, 3), (-1.4, 18, 5, 3.4)], seed=9)
+    crown.leaves(t.M, e, "hang", 2.0, 11, 9, (.95, 1., .75), 3.4)
+    M, _ = trunk.lay(t.M, (0, 0, 0), math.pi*.76, .62)
+    for h in (0,):
+        f = np.array([math.cos(math.pi*.76)*math.cos(.62), math.sin(math.pi*.76)*math.cos(.62), math.sin(.62)])
+        for k in range(0, 16, 4):
+            c0, c1 = f*k, f*(k+4)
+            M.hull(np.array([c+(a, b, z) for c in (c0, c1) for a in (-1.2, 1.2) for b in (-1.2, 1.2) for z in (-1.2, 1.2)]))
+    lx, ly = -13.0, -5.5
+    for i, k in enumerate((5.5, 7.5, 9.5, 11.5, 13.)):
+        for side in (-1, 1):
+            c = f*k-np.array([0, 0, 1.45-.04*k])+np.array([-f[1], f[0], 0])*side*.55
+            b = np.array([c[0]+side*(-f[1])*(1.2+.1*k)+.3*i, c[1]+side*f[0]*(1.2+.1*k), 0])
+            b[2] = G(lx+b[0], ly+b[1])-G(lx, ly)-.3
+            decks.prop(M, b, c, .12, old=(i+side) % 3 == 0, seed=i*2+side)
+    P.put("LeaningTree", lx, ly, G(lx, ly)+.3, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
+    # the nest
+    nx, ny = 18.5, 13.5
+    M = mesh.Mesh()
+    for i, (x, y, r, h) in enumerate(((-3.2, -1.6, 1.0, 9.4), (3.0, -2.2, .9, 9.2), (.2, 3.4, 1.15, 9.6))):
+        q = trunk.Trunk(r, h, 70+i, flare=.7, foot=1.3, jag=.6, lobes=6, tint=rk.DEAD, around=20)
+        q.build()
+        q.roots(1.5, .22, sides=5)
+        M.add(q.M, (x, y, G(nx+x, ny+y)-G(nx, ny)))
+    M.add(hung.nest(5.0, seed=4), (0, 0, 9.6))
+    P.put("GreatNest", nx, ny, None, 0, "a nest as wide as a barn on three dead trunks", M, True)
+    q = trunk.Trunk(.95, 17.5, 77, flare=.3, foot=1.2, jag=.5, lobes=6, tint=rk.DEAD, around=20)
+    q.build(solid=False)
+    M, _ = trunk.lay(q.M, (0, 0, .2), 1.05, .56)
+    P.put("NestRamp", 11.0, .0+7.2, None, 0, "a trunk fallen against it, the way up", ramp_solid(M, 1.05, .56, 17.5), True)
+    # the yard of whoever shapes wood here
+    P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", works.canopy(3.8, 3., rk.DYES, "amber", rk.WOOD, rk.FIBRE, posts="pole", hem="fringe", seed=8))
+    P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
+    for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):
+        P.put("LampArm", x, y, z, q, "a bent withy for a lamp", lamp_arm() if i == 0 else None)
+        P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
+    a_, b_ = np.array([-3.6, 1.0, 5.45]), np.array([-13.2, 6.0, 7.0])
+    P.put("CutBridge", 0, 0, 0, 0, "a rope bridge, cut", decks.bridge(a_, b_, seed=4, cut=.35))
+    far(P, ((-26, 12, .2), (29, 0, 1.3), (3, 22, 2.8), (-9, 21, 4), (-28, -14, .8), (27, -17, 2.0)))
+    P.start = (2.5, -13.5, .3, 355)
+    return P
+
+
+def ramp_solid(M, turn, tilt, L):
+    f = np.array([math.cos(turn)*math.cos(tilt), math.sin(turn)*math.cos(tilt), math.sin(tilt)])
+    s = np.array([-math.sin(turn), math.cos(turn), 0])
+    for k in np.arange(0, L, 3.5):
+        M.hull(np.array([f*q+s*u*.8+(0, 0, .2+z) for q in (k, min(L, k+3.5)) for u in (-1, 1) for z in (.95, -.4)]))
+    return M
+
+
+def door_frame(M, x, y, z):
+    """The doorway in the flank of a lying trunk: a porch of its own bark, since the trunk's grid is not cut."""
+    w, h = 1.32, 2.26
+    A = rk.arch(w, h, 17)
+    F = np.column_stack([x+A[:, 0], np.full(17, y-.42), z+A[:, 1]])
+    B = F+(0, .47, 0)
+    O = np.column_stack([x+A[:, 0]*1.55, np.full(17, y+1.05), z+A[:, 1]*1.30-.15])
+    cen = np.array([x, y, z+1.1])
+    rk.loft(M, rk.STRAND, O, F, .8, n=25, look=(0, -1., .3))
+    rk.loft(M, rk.HEART, F, B, .6, n=25, look=("to", cen))
+    M.poly(rk.HEART, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] < 0 else B[::-1], None, .05)
+    for k in (-1, 1):
+        half = F[:10] if (F[0, 0]-x)*k > 0 else F[::-1][:10]
+        P = [half[0]+(k*.10, -.02, -.9)]+[p+(k*.08, -.03, .05) for p in half[1::2]]+[half[-1]+(-k*.40, -.05*(k > 0), .14), half[-1]+(-k*.75, .25, .02)]
+        rk.tube(M, rk.spline(P, 15), [.20, .15, .14, .08], 7, rk.STRAND, rk.LIVE*.8, tip=False)
+    X = np.array([(x-1.1, y-1.5, z), (x+1.1, y-1.5, z), (x+1.1, y+.05, z), (x-1.1, y+.05, z)])
+    from shapely import Polygon
+    decks.deckboards(M, Polygon(X[:, :2]), (1, 0), z)
+    decks.under(M, Polygon(X[:, :2]), z)
+    M.solid((x, y-.72, z-.12), (2.2, 1.55, .24))
+    for i in (0, 1, 2):
+        craft.member(M, (x-.9, y-1.72-.32*i, z-.22-.24*i), (x+.9, y-1.72-.32*i, z-.22-.24*i), .34, .09, rk.WOOD, f"board{i}")
+        M.solid((x, y-1.72-.32*i, z-.30-.24*i), (1.8, .36, .24))
+    for k in (-1, 1):
+        decks.pole(M, (x+k*.95, y-1.4, z-1.4), (x+k*.95, y-1.4, z-.03), .10, .7)

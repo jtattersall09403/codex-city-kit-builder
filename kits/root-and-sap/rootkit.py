@@ -24,7 +24,7 @@ from lite import craft, mesh, wares  # noqa: E402
 from sheets import cloth, fibre, field, goods, leaf, moss, wood  # noqa: E402
 
 MAPS = ROOT/"work/root-canopy/maps"
-MUD, AMBER, HEART, HIDE = "RooMud", "RooAmber", "RooHeart", "RooHide"
+MUD, AMBER, HEART, HIDE = "RooMud", "RooSap", "RooHeart", "RooHide"
 LEAF, MOSS, CLOTH = "RooLeaf", "RooMoss", "RooCloth"
 FLESH, CAP, GLOW = "SpoFlesh", "SpoCap", "SpoGlow"
 RADII, STOREY, EIGHTH = (2.4, 3.6, 4.8), 3.2, math.pi/4
@@ -42,7 +42,7 @@ CELL = leaf.cells(LEAVES)
 
 LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), HEART: dict(gloss=30, spec=.28, solid="wood"),
          MUD: dict(gloss=46, spec=.38, solid="dirt"), MOSS: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), LEAF: dict(gloss=16, spec=.15, cutout=True, two=True, solid="dirt"),
-         AMBER: dict(gloss=90, spec=.7, glow=1.1, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=1.2, two=True, solid="cloth"),
+         AMBER: dict(gloss=90, spec=.7, glow=.55, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
          "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=36, spec=.30, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.3, solid="wood")}
 SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048}
@@ -55,7 +55,7 @@ def painters():
     spec = util.spec_from_file_location("root_sheets", HERE/"sheets.py")
     own = util.module_from_spec(spec)
     spec.loader.exec_module(own)
-    P = {k: own.MADE[k] for k in own.MADE}
+    P = {k: own.MADE[k] for k in own.MADE if k in LOOKS}
     P.update(fungus_sheets.MADE)
     P["RooWood"] = lambda: wood.timber(wood.Wood(base=(104, 82, 58), grey=.42, tool="adze", moss=.22, rings=90, checks=.8, joints=False, seed=13))
     P["RooFibre"] = lambda: fibre.fibre(fibre.Fibre(straw=(146, 128, 78), cane=(120, 104, 62), rope=(116, 98, 70), dye=(70, 58, 40), age=.35, wet=.2, weave="plain", strand=.028, lay=.07, seed=13))
@@ -84,6 +84,12 @@ def paint(want=()):
 
 
 # ---- laying tools
+def sheet(M, mat, X, UV, N, col=1.):
+    """grown.sheet, with a colour for every corner allowed too: (rows, across, 3)."""
+    c = np.asarray(col, float)
+    grown.sheet(M, mat, np.asarray(X, float), np.asarray(UV, float), np.asarray(N, float), np.clip(c, 0, 1).reshape(-1, 3) if c.ndim == 3 else np.clip(c, 0, 1))
+
+
 def loft(M, mat, A, B, col=1., uv=None, n=None, look=None):
     """A skin from the line A to the line B, both taken at n even steps. It looks the way `look` points (a vector, or a point it faces as ('to', p))."""
     n = n or max(len(A), len(B))
@@ -96,7 +102,7 @@ def loft(M, mat, A, B, col=1., uv=None, n=None, look=None):
     e = np.gradient(X[0], axis=0)
     N = unit(np.cross(e, B-A))
     N = np.stack([N, N])
-    L = look[1]-X if isinstance(look, tuple) else np.broadcast_to(np.asarray(look, float), X.shape)
+    L = look[1]-X if isinstance(look, tuple) and isinstance(look[0], str) else np.broadcast_to(np.asarray(look, float), X.shape)
     N = np.where((N*L).sum(-1, keepdims=True) < 0, -N, N)
     sheet(M, mat, X, U, N, col)
 
@@ -151,4 +157,4 @@ def card(M, c, u, v, cell, col=1., mat=LEAF, bend=.18, out=None):
 
 
 def rng(seed):
-    return np.random.default_rng(seed)
+    return np.random.default_rng(abs(int(seed)))

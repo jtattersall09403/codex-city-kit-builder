@@ -1,0 +1,220 @@
+"""The Sedge-Wardens' woven house: a hump of sedge on bent poles, open-work at its sides so that light comes in as stripes, a bound sheaf bent up at each end.
+
+    l = Lodge(w=5.4, l=7.4, h=3.6)          w across, l along x; the door is in the south side's middle or, end=True, in the west end
+    l.outside()   l.inside()                one form, two faces;   l.sol are the inside's solids
+    screen(a, b, h)                         a fence of the same cane, dyed at its head
+    stake(h, seed)                          a carved grave-stake
+"""
+import math
+
+import numpy as np
+
+import rootkit as rk
+from lite import cover, craft, mesh, works
+from rootkit import FIBRE, LIVE, STRAND, WOOD, loft, sheet, spline, tube, unit
+import decks
+
+SEDGE = np.array([.92, 1.02, .70])
+
+
+class Lodge:
+    def __init__(s, w=5.4, l=7.4, h=3.6, open=1.15, seed=1, door=(1.3, 2.15)):
+        s.w, s.l, s.h, s.o, s.seed, s.door = w, l, h, open, seed, door
+        s.g = rk.rng(seed)
+
+    def roof(s, u, t, side, off=0.):
+        """u along, 0 to 1; t from the eave to the ridge. The ridge rises to its ends, and the eaves lift over the door."""
+        a = np.asarray(t, float)*math.pi/2
+        x = (np.asarray(u, float)*2-1)
+        lift = .42*x**4+.10
+        y = np.cos(a)**.85*(s.w/2+.48+off)
+        z = s.o-.22+(s.h-s.o+.22+lift+off)*np.sin(a)**.92
+        if side < 0:
+            z = z+.95*np.exp(-(x*s.l/2/1.05)**4)*np.clip(1-np.asarray(t, float)*1.7, 0, 1)
+        return np.stack(np.broadcast_arrays(x*(s.l/2+.35+.25*np.asarray(t, float)), side*y, z), -1)
+
+    def canes(s, M, a, b, z0, z1, gap=.075, col=1., both=True):
+        """Upright canes between two rails, daylight between them."""
+        a, b = np.asarray(a, float), np.asarray(b, float)
+        L = np.linalg.norm(b-a)
+        f = (b-a)/L
+        n = max(2, round(L/gap))
+        for i in range(n):
+            p = a+f*(i+.5)/n*L
+            t = np.append(p, z1(p) if callable(z1) else z1)
+            if t[2]-z0 < .12:
+                continue
+            rk.wand(M, [np.append(p, z0), (np.append(p, z0)+t)/2+(s.g.uniform(-.012, .012), s.g.uniform(-.012, .012), 0), t], .021, row="reed", sides=3, col=SEDGE*col*s.g.uniform(.6, 1.05))
+        for q in (.18, .55, .9):
+            z = [z0+(min(z1(a+f*L*v), 9) if callable(z1) else z1)*q-z0*q for v in (0, .5, 1)]
+            rk.wand(M, spline([np.append(a, z[0]), np.append((a+b)/2, z[1]), np.append(b, z[2])], 5), .028, row="cane", sides=4, col=.65*col)
+
+    def gable(s, x):
+        """How high the roof stands at a point across the end."""
+        def f(p):
+            c = min(1., abs(p[1])/(s.w/2+.02))
+            return float(s.o-.22+(s.h-s.o+.22+.45)*math.sin(math.acos(c**(1/.85)))**.92)-.10
+        return f
+
+    def outside(s):
+        M = mesh.Mesh()
+        dw, dh = s.door
+        for side in (-1, 1):
+            way = lambda u, t, k=side: np.array([0., k*math.cos(t*1.4), .25+math.sin(t*1.5)])
+            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, out=way, seed=s.seed*7+side, col=SEDGE)
+            y = side*s.w/2
+            for x0, x1 in ([(-s.l/2, -dw/2-.12), (dw/2+.12, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
+                s.canes(M, (x0, y), (x1, y), .02, s.o+.25)
+        cover.ridge(M, [s.roof(u, 1., 1, .05) for u in np.linspace(0, 1, 9)], FIBRE, r=.17)
+        for e in (-1, 1):
+            x = e*s.l/2
+            s.canes(M, (x, -s.w/2), (x, s.w/2), .02, s.gable(x))
+            r = s.roof((e+1)/2, 1., 1)-(e*.35, 0, 0)          # a sheaf stood on the ridge's end: bound at its waist, loose at its head
+            rk.wand(M, [r-(0, 0, .25), r+(0, 0, .25), r+(e*.03, 0, .55), r+(e*.05, 0, .85)], [.24, .19, .12, .15], row="thatch", sides=9, col=SEDGE)
+            craft.lashing(M, r+(e*.03, 0, .55), (0, 0, 1.), .26, .26, 5, .022, FIBRE)
+            for i in range(26):
+                q, k = i*2.4, math.sqrt((i+.5)/26)
+                o = np.array([math.cos(q), math.sin(q), 0])
+                f = r+(e*.05, 0, .80)+o*.12*k
+                l = s.g.uniform(.55, .95)
+                rk.wand(M, [f, f+o*l*.30*k+(0, 0, l*.6), f+o*l*.85*k+(0, 0, l*(1-.35*k))], [.024, .020, .005], row="reed", sides=3, col=SEDGE*s.g.uniform(.7, 1.15))
+        s.poles(M, out=.10)
+        # the doorway: two bent poles and a lip of thatch
+        F = np.column_stack([rk.arch(dw+.1, dh+.05, 13, .8), np.zeros(13)])[:, [0, 2, 1]]-(0, s.w/2+.04, 0)
+        tube(M, np.vstack([F[0]-(0, 0, .3), F, F[-1]-(0, 0, .3)]), [.08, .065, .08], 6, STRAND, LIVE*.85, tip=False)
+        B = F+(0, .55, 0)
+        loft(M, FIBRE.mat, F, B, .4, uv=np.stack([np.column_stack([np.linspace(0, 2, 21), np.full(21, .50)]), np.column_stack([np.linspace(0, 2, 21), np.full(21, .70)])]), n=21, look=("to", np.array([0, -s.w/2+.3, 1.])))
+        M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] < 0 else B[::-1], None, .04)
+        M.poly("RooWood", np.array([(-dw/2, -s.w/2-.25, .04), (dw/2, -s.w/2-.25, .04), (dw/2, -s.w/2+.5, .04), (-dw/2, -s.w/2+.5, .04)]), np.array([(0, .02), (.6, .02), (.6, .36), (0, .36)]), .6)
+        for side in (-1, 1):
+            for x0, x1 in ([(-s.l/2, -dw/2), (dw/2, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
+                M.solid(((x0+x1)/2, side*s.w/2, 1.), (x1-x0, .25, 2.))
+        M.solid((0, -s.w/2+.5, 1.1), (dw, .1, 2.2))
+        for e in (-1, 1):
+            M.solid((e*s.l/2, 0, 1.4), (.25, s.w, 2.8))
+        M.hull(np.array([s.roof(u, t, k) for u in (0, 1) for t in (.45, 1.) for k in (-1, 1)]))
+        return M
+
+    def poles(s, M, out=0., inside=False):
+        n = max(4, round(s.l/1.25)+1)
+        for i in range(n):
+            u = i/(n-1)
+            x = (u*2-1)*(s.l/2-.05)
+            if abs(x) < s.door[0]/2+.1:
+                half = [1]
+            else:
+                half = [1, -1]
+            for k in half:
+                P = [np.array([x, k*(s.w/2+(.05 if not inside else -.06)), -.4 if not inside else 0]), np.array([x, k*(s.w/2+(.05 if not inside else -.06)), s.o])]
+                P += [s.roof((x/(s.l/2+.35)+1)/2, t, k, -.24 if inside else -.13) for t in (.2, .4, .6, .8, 1.)]
+                tube(M, spline(P, 11), [.07, .058, .045], 6, STRAND, LIVE*s.g.uniform(.65, .9), tip=False)
+                if inside:
+                    decks.lash(M, P[1], (0, 0, 1.), .06, 4)
+
+    def inside(s):
+        """The room: canes with the light between them, sedge overhead, a floor of split boards under mats."""
+        from shapely import box
+        M = mesh.Mesh()
+        s.sol = []
+        dw, dh = s.door
+        decks.deckboards(M, box(-s.l/2-.05, -s.w/2-.05, s.l/2+.05, s.w/2+.05), (0, 1), 0.)
+        v0, v1 = FIBRE.rows["thatch"]
+        for k in (-1, 1):          # the underside of the thatch
+            u, t = np.meshgrid(np.linspace(0, 1, 13), np.linspace(.03, 1, 9))
+            P = s.roof(u, t, k, -.17)
+            N = np.where(True, unit(np.array([0, 0, 1.])-P*(0, 1, 1)), 0)
+            U = np.stack([t*2.+u*.0, v0+.01+(v1-v0-.02)*(u*7 % 1.)], -1)
+            for i in range(12):
+                U = np.stack([t[:, i:i+2]*2.2+i*.3, np.broadcast_to(np.array([v0+.006, v1-.006])[None], (9, 2))], -1)
+                sheet(M, FIBRE.mat, P[:, i:i+2], U, N[:, i:i+2], np.interp(t[:, i:i+2], [0, 1], [.75, .38])[..., None]*SEDGE)
+            for z in (.30, .55, .80):
+                rk.wand(M, s.roof(np.linspace(0, 1, 9), z, k, -.20), .024, row="cane", sides=4, col=.6)
+        day = np.array([1., 1., 1.])
+        for a, b, zt in (((-s.l/2, s.w/2), (s.l/2, s.w/2), s.o+.35), ((s.l/2, s.w/2), (s.l/2, -s.w/2), s.gable(1)), ((-s.l/2, -s.w/2), (-s.l/2, s.w/2), s.gable(1)), ((s.l/2, -s.w/2), (dw/2+.1, -s.w/2), s.o+.35), ((-dw/2-.1, -s.w/2), (-s.l/2, -s.w/2), s.o+.35)):
+            s.canes(M, a, b, .0, zt, gap=.088)
+            a_, b_ = np.array(a, float), np.array(b, float)          # the day behind them: a hide-pale skin that glows
+            f = unit(b_-a_)
+            o = np.array([f[1], -f[0]])*-1 if False else unit((a_+b_)/2)*.09
+            m = 9
+            q = a_+(b_-a_)*np.linspace(0, 1, m)[:, None]+o
+            top = np.array([zt(v) if callable(zt) else zt for v in q-o])
+            X = np.stack([np.column_stack([q, np.zeros(m)]), np.column_stack([q, top])])
+            sheet(M, rk.HIDE, X, np.stack([np.broadcast_to(np.linspace(0, 1, m)[None]*np.linalg.norm(b_-a_)*.5, (2, m)), np.stack([0*top, top*.5])], -1), np.broadcast_to(np.append(-unit((a_+b_)/2), 0), X.shape), day)
+        s.poles(M, inside=True)
+        F = np.column_stack([rk.arch(dw, dh, 13, .8), np.zeros(13)])[:, [0, 2, 1]]-(0, s.w/2-.02, 0)
+        tube(M, F, [.075, .06, .075], 6, STRAND, LIVE*.85, tip=False)
+        B = F-(0, .30, 0)
+        M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] > 0 else B[::-1], None, .05)
+        loft(M, FIBRE.mat, F, B, .35, uv=np.stack([np.column_stack([np.linspace(0, 2, 21), np.full(21, .50)]), np.column_stack([np.linspace(0, 2, 21), np.full(21, .70)])]), n=21, look=("to", np.array([0, -s.w/2, 1.])))
+
+        def bx(c, size):
+            M.solid(c, size)
+            s.sol.append((list(map(float, c)), list(map(float, size)), np.eye(3)))
+        bx((0, 0, -.2), (s.l+1, s.w+1, .4))
+        bx((0, s.w/2+.12, 1.4), (s.l+.4, .3, 2.8))
+        for e in (-1, 1):
+            bx((e*(s.l/2+.12), 0, 1.4), (.3, s.w+.4, 2.8))
+            w0 = s.l/2-dw/2
+            bx((e*(dw/2+w0/2), -s.w/2-.12, 1.4), (w0, .3, 2.8))
+        bx((0, -s.w/2-.12, (dh+2.8)/2), (dw, .3, 2.8-dh))
+        bx((0, -s.w/2-.45, 1.4), (dw+.4, .2, 2.8))
+        bx((0, 0, s.h-.1), (s.l, s.w*.5, .2))
+        return M
+
+
+def screen(a, b, h=1.7, seed=1):
+    """A fence of cane between two points of the ground (x, y, z)."""
+    M = mesh.Mesh()
+    l = Lodge(seed=seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    n = max(1, round(np.hypot(*(b-a)[:2])/1.8))
+    for i in range(n+1):
+        p = a+(b-a)*i/n
+        decks.pole(M, p-(0, 0, .5), p+(0, 0, h+.22), .055, .75, 6)
+    for i in range(n):
+        p, q = a+(b-a)*i/n, a+(b-a)*(i+1)/n
+        l.canes(M, p[:2], q[:2], (p[2]+q[2])/2-.05, (p[2]+q[2])/2+h, gap=.10)
+        m = (p+q)/2
+        M.solid((*m[:2], m[2]+h/2), (np.hypot(*(q-p)[:2]), .12, h), math.atan2(*(q-p)[[1, 0]]))
+    return M
+
+
+def stake(h=2.4, seed=1, old=.5):
+    """A grave-stake: a post pared into beads, scales and a curled head, each a span of the dead one's life."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    r = .05+.032*h
+    z, R = [-.6, 0], [r*.9, r*.95]
+    while z[-1] < h-.4:
+        k = int(g.integers(3))
+        d = g.uniform(.10, .16)*min(h, 5)*.6+.05
+        if k == 0:
+            z += [z[-1]+.02, z[-1]+d*.5, z[-1]+d]
+            R += [r*.70, r*1.22, r*.70]
+        elif k == 1:
+            for i in range(3):
+                z += [z[-1]+.015, z[-1]+d*.34]
+                R += [r*1.15, r*.78]
+        else:
+            z += [z[-1]+.02, z[-1]+d*1.4]
+            R += [r*.80, r*.92]
+        r *= .975
+    n = 9
+    th = np.linspace(0, 2*math.pi, n+1)
+    z, R = np.array(z), np.array(R)
+    lean = g.uniform(-.03, .03, 2)
+    X = np.stack([lean[0]*z[:, None]+R[:, None]*np.cos(th), lean[1]*z[:, None]+R[:, None]*np.sin(th)*.92, np.broadcast_to(z[:, None], (len(z), n+1))], -1)
+    N = unit(np.stack([np.broadcast_to(np.cos(th), X.shape[:2]), np.broadcast_to(np.sin(th), X.shape[:2]), np.broadcast_to(np.clip(-np.gradient(R, z+np.arange(len(z))*1e-6), -.8, .8)[:, None], X.shape[:2])], -1))
+    v0, v1 = WOOD.rows["beam0"]
+    col = np.interp(R/R.max(), [.6, 1.], [.55, 1.05])[:, None, None]*(np.array([1, 1, 1.])*(1-old)+np.array([.75, .92, .62])*old)*np.ones((1, n+1, 1))
+    sheet(M, "RooWood", X, np.stack([np.broadcast_to(z[:, None]/2.+seed*.3, X.shape[:2]), np.broadcast_to(np.linspace(v0+.01, v1-.01, n+1)[None], X.shape[:2])], -1), N, col)
+    t = np.array([lean[0]*z[-1], lean[1]*z[-1], z[-1]])
+    a = g.uniform(0, 6.28)
+    d = np.array([math.cos(a), math.sin(a), 0])
+    q = np.linspace(0, 4.6, 14)          # the head curls over like a young fern
+    c = .26*(.4+.10*h)*np.exp(-q*.30)
+    P = t+(0, 0, .02)+d*((c[0]-c*np.cos(q))[:, None])+np.array([0, 0, 1.])*((c*np.sin(q)*1.25)[:, None])
+    tube(M, P, [R[-1]*1.1, R[-1]*.8, R[-1]*.35], 6, STRAND, LIVE*.95)
+    for i in range(2):
+        craft.lashing(M, t*(.55+.25*i), (0, 0, 1.), R.mean()*2.1, R.mean()*2.1, 3, .014, FIBRE)
+    M.hull(np.array([[x, y, k] for x in (-r, r) for y in (-r, r) for k in (0, h)]))
+    return M

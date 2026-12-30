@@ -1,0 +1,423 @@
+{
+ "shell": "StemLodging",
+ "slot": "show-root-canopy/StemLodging",
+ "title": "The boatmen's lodging in the stem",
+ "about": "River crews sleep in two rooms sawn one over the other in the living stem. The walls grow back, so the saws are never put away.",
+ "scene": "three-caps",
+ "turn": 0,
+ "operator": "the lodging-keeper",
+ "built": {
+  "by": "Saxhleel",
+  "for": "River crews sleep in two rooms sawn one over the other in the living stem. The walls grow back, so the saws are never put away.",
+  "holder": "the lodging-keeper",
+  "sleeps": 2
+ },
+ "gives": [
+  {
+   "kind": "bed",
+   "what": "a berth among the crews",
+   "at": [
+    "berth-1"
+   ]
+  },
+  {
+   "kind": "station",
+   "what": "an alchemy set, free to use",
+   "at": [
+    "set"
+   ]
+  },
+  {
+   "kind": "trade",
+   "what": "caps, herbs and brew",
+   "at": [
+    "counter"
+   ]
+  }
+ ],
+ "arrival": [
+  0.0,
+  -2.05,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "show-root-canopy/StemLodging/door",
+   "slot": "StemLodging",
+   "kind": "entry",
+   "leaves": 1,
+   "key": "ARGRcnLeaf",
+   "leaf": true,
+   "partner": "show-root-canopy/StemLodging",
+   "position": [
+    0.0,
+    -3.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.05,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.3,
+    2.2
+   ],
+   "what": "out to the landing on the stem"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.385,
+   -3.345,
+   -0.256
+  ],
+  "hi": [
+   3.385,
+   3.244,
+   6.9
+  ]
+ },
+ "headroom": 2.6,
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -3.0,
+    0
+   ],
+   "hi": [
+    3.0,
+    3.0,
+    2.9
+   ],
+   "floor": 29,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -3.0,
+    -3.0,
+    3.2
+   ],
+   "hi": [
+    3.0,
+    3.0,
+    6.1
+   ],
+   "floor": 29,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {
+  "counter": [
+   -0.6,
+   1.0,
+   0
+  ],
+  "berths": [
+   -0.9,
+   0,
+   3.2
+  ]
+ },
+ "routes": {
+  "stair 0": [
+   [
+    1.032,
+    -2.178,
+    0.0
+   ],
+   [
+    1.864,
+    -1.528,
+    0.64
+   ],
+   [
+    2.338,
+    -0.586,
+    1.28
+   ],
+   [
+    2.364,
+    0.468,
+    1.92
+   ],
+   [
+    1.938,
+    1.433,
+    2.56
+   ],
+   [
+    1.14,
+    2.123,
+    3.2
+   ]
+  ]
+ },
+ "views": {
+  "from the door": [
+   [
+    0.3,
+    -2.3,
+    1.6
+   ],
+   [
+    -0.7,
+    1.8,
+    1.1
+   ],
+   15
+  ],
+  "the berths": [
+   [
+    1.35,
+    -1.0,
+    4.8
+   ],
+   [
+    -1.8,
+    0.5,
+    4.0
+   ],
+   15
+  ]
+ },
+ "uses": [
+  {
+   "use": "sell",
+   "at": [
+    -0.8,
+    1.8,
+    0
+   ],
+   "size": [
+    2.4,
+    1.6
+   ]
+  },
+  {
+   "use": "sleep",
+   "at": [
+    -1.4,
+    0,
+    3.2
+   ],
+   "size": [
+    2.0,
+    4.0
+   ]
+  }
+ ],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "ledge",
+   "role": "top",
+   "position": [
+    -2.001,
+    2.001,
+    1.2,
+    -2.3562
+   ],
+   "extent": [
+    1.3,
+    0.34,
+    0.45
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-1",
+   "role": "berth",
+   "position": [
+    -1.785,
+    1.785,
+    3.65,
+    -2.3562
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-2",
+   "role": "berth",
+   "position": [
+    -1.785,
+    -1.785,
+    3.65,
+    -0.7854
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": true
+  }
+ ],
+ "fires": [
+  {
+   "id": "lamp-0",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    0.1,
+    2.12
+   ],
+   "width": 0.1,
+   "light": true,
+   "shadow": false,
+   "fixture": "ARGRcnLamp"
+  },
+  {
+   "id": "lamp-1",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    0.1,
+    5.68
+   ],
+   "width": 0.1,
+   "light": true,
+   "shadow": false,
+   "fixture": "ARGRcnLamp"
+  }
+ ],
+ "lights": [
+  {
+   "id": "caps-0",
+   "kind": "glow",
+   "at": [
+    -2.4,
+    0.9,
+    0.5
+   ],
+   "radius": 2.6,
+   "colour": [
+    0.45,
+    0.88,
+    0.72
+   ],
+   "strength": 0.4,
+   "shadow": false,
+   "why": "glowing caps at the foot of the wall"
+  },
+  {
+   "id": "caps-1",
+   "kind": "glow",
+   "at": [
+    0.8,
+    2.4,
+    0.5
+   ],
+   "radius": 2.6,
+   "colour": [
+    0.45,
+    0.88,
+    0.72
+   ],
+   "strength": 0.4,
+   "shadow": false,
+   "why": "glowing caps at the foot of the wall"
+  },
+  {
+   "id": "caps-2",
+   "kind": "glow",
+   "at": [
+    -1.2,
+    -2.4,
+    3.7
+   ],
+   "radius": 2.6,
+   "colour": [
+    0.45,
+    0.88,
+    0.72
+   ],
+   "strength": 0.4,
+   "shadow": false,
+   "why": "glowing caps at the foot of the wall"
+  }
+ ],
+ "plants": [],
+ "people": [],
+ "walls": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.12,
+   0.1,
+   0.07
+  ],
+  "down": [
+   0.07,
+   0.06,
+   0.04
+  ],
+  "sides": [
+   0.1,
+   0.08,
+   0.055
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-root-canopy/6643aae3ce80bfc6",
+   "key": "ARGRcnLamp",
+   "pos": [
+    -0.3,
+    0.1,
+    2.74
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "a lamp of hide"
+  },
+  {
+   "id": "show-root-canopy/3cc47e183b34000b",
+   "key": "ARGRcnLamp",
+   "pos": [
+    -0.3,
+    0.1,
+    6.3
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "a lamp of hide"
+  },
+  {
+   "id": "show-root-canopy/df9f7cc0d3d53746",
+   "key": "ARGRcnStemIn",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the inside of the stem"
+  },
+  {
+   "id": "show-root-canopy/efc7dd3ad3649727",
+   "key": "ARGRcnLeaf",
+   "pos": [
+    0.63,
+    -3.3,
+    0.0
+   ],
+   "turn": 3.14159,
+   "scale": 1,
+   "what": "the door"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{"room": "HungGuest", "kind": "home", "whose": "the trapper", "about": "A room woven like a ball, let to whoever comes: a pallet, a chest and a view of the water through scraped hide.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "berth-1"}, "why": "reed under a hide, aired on the rail each morning", "user": "the trapper", "must": true, "pose": [0.0, 1.562, 0.4, 1.5708], "form": "ware:ReedPallet"},
+  {"id": "box", "piece": "small chest", "role": "container", "put": {"fills": "box-spot"}, "owner": "the trapper", "contents": "household", "lock": 0, "why": "for what a guest will not leave below", "pose": [-1.918, 0.1, 0.0, 1.5708], "form": "ware:OakChestSmallStore"},
+  {"id": "jar", "piece": "murk jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "the trapper", "why": "clean water, filled at dusk", "pose": [-1.116, -1.611, 0.0, 2.3562], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "basket", "piece": "lidded basket", "role": "store", "put": {"fills": "basket-spot"}, "user": "the trapper", "why": "a spare hide for a cold night", "pose": [1.08, -1.575, -0.004, 3.927], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "gift", "role": "goods", "put": {"on": "ledge"}, "goods": "household", "items": ["King of the Murkmire.esp:0A3268", "Skyrim.esm:01ACB9", "King of the Murkmire.esp:00AF47", "Skyrim.esm:0B9BE0"], "owner": "free", "amount": "some", "why": "a candle, a flute and a bottle for the guest"},
+  {"id": "mat", "piece": "rush rug", "role": "dressing", "put": {"middle": "zone:A"}, "why": "so that bare feet are quiet", "pose": [0.0, 0.0, 0.0, 0.0], "form": "ware:RushRug"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool-spot"}, "user": "the guest", "why": "to sit and look out", "pose": [1.468, 0.0, -0.004, 1.5708], "form": "King of the Murkmire.esp:08EAD4"}
+ ],
+ "left_free": [{"id": "step", "at": "zone:A", "why": "the room is as wide as a bed and a step"}]}

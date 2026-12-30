@@ -1,0 +1,193 @@
+"""Rooms that hang: a ball or a long basket woven on bent ribs, patched with hide, and the nest of a great bird.
+
+    b = Basket(r=2.3, h=3.9, long=0)     long: metres its middle is drawn out, for a basket with a row of beds
+    b.outside(rope=6)                    as it is seen, with a round door at angle -pi/2 and the ropes it hangs by
+    b.inside()                           the room in it: eight flat lengths of wall on the floor, the weave over them
+    nest(r)                              a bowl of sticks a barn wide
+
+The two share one profile, so the hides that glow outside are the ones that let light in.
+"""
+import math
+
+import numpy as np
+
+import rootkit as rk
+from lite import mesh
+from rootkit import FIBRE, HIDE, LIVE, STRAND, loft, sheet, spline, tube, unit
+import decks
+
+BAND = .43
+
+
+class Basket:
+    def __init__(s, r=2.75, h=4.75, long=0., seed=1, ribs=16, hides=(1, 3, 6, 9, 12, 14), floor=.95, tint=1.):
+        s.r, s.h, s.long, s.ribs, s.hides, s.fz, s.tint = r, h, long, ribs, hides, floor, tint
+        s.g = rk.rng(seed)
+        s.off = np.pi/ribs
+
+    def prof(s, z):
+        """Half its width at the height z over its lowest point."""
+        t = np.clip(np.asarray(z, float)/s.h, 0, 1)
+        return s.r*1.10*np.sin(np.clip(t, 0, 1)**.86*math.pi*.965+.05)**.60
+
+    def at(s, a, z, out=0.):
+        a, z = np.broadcast_arrays(np.asarray(a, float), np.asarray(z, float))
+        R = s.prof(z)+out
+        x = np.cos(a)*R
+        k = s.long/2*np.tanh(np.cos(a)*4)*np.clip(s.prof(z)/s.r, 0, 1)
+        return np.stack([x+k, np.sin(a)*R, z-s.fz], -1)
+
+    def skin(s, M, inside=False, door=True, dw=1.15, dh=1.95):
+        n = s.ribs*2
+        A = s.off-math.pi/2-math.pi/s.ribs*0+np.linspace(0, 2*math.pi, n+1)
+        Z = np.arange(0, s.h-.05, BAND)
+        Z = np.append(Z, s.h*.985)
+        v0, v1 = FIBRE.rows["mat"]
+        da = dw/2/s.r
+        for i, (z0, z1) in enumerate(zip(Z, Z[1:])):
+            z = np.array([z0, (z0+z1)/2, z1])
+            for j in range(0, n, 2):
+                m = A[j+1]
+                d = (m+math.pi/2+math.pi) % (2*math.pi)-math.pi
+                if door and abs(d) < math.pi/s.ribs*1.1 and z0-s.fz > -.3 and z1-s.fz < dh+.35:
+                    continue
+                k = j//2
+                a = A[j:j+3]
+                P = s.at(a[None], z[:, None], -.03 if inside else 0)
+                c = np.cos(a)[None]
+                N = unit(np.stack([np.broadcast_to(np.cos(a)[None], P.shape[:2]), np.broadcast_to(np.sin(a)[None], P.shape[:2]), np.broadcast_to(((z/s.h-.45)*1.3)[:, None], P.shape[:2])], -1))*(-1 if inside else 1)
+                hide = k in s.hides and .24*s.h < (z0+z1)/2 < .80*s.h
+                if hide:
+                    U = np.stack([np.broadcast_to((a-a[0])[None]*s.r+k*.37, P.shape[:2]), np.broadcast_to(z[:, None]*.8+k*.21, P.shape[:2])], -1)
+                    sheet(M, HIDE, P, U, N, 1.)
+                else:
+                    w = float(s.prof(z).mean())
+                    U = np.stack([np.broadcast_to(((a-A[0])*max(w, .4)/2.)[None], P.shape[:2]), np.broadcast_to(np.array([v0+.004, (v0+v1)/2, v1-.004])[:, None], P.shape[:2])], -1)
+                    sheet(M, FIBRE.mat, P, U, N, np.array([.95, .98, .82])*s.tint*(.55 if inside else 1.)*s.g.uniform(.72, 1.05))
+        for i, z in enumerate(Z[1:-1]):          # hoops over the joins
+            q = np.linspace(0, 2*math.pi, 25)
+            if door and -.25 < z-s.fz < dh+.1:
+                q = np.linspace(-math.pi/2+da*1.02, 1.5*math.pi-da*1.02, 24)
+            rk.wand(M, s.at(q, z, (-.05 if inside else .025)), .026, row="cane", sides=5, col=s.g.uniform(.6, .9))
+        q = np.linspace(0, 2*math.pi, 17)          # shut at the top, round the knot
+        T = np.stack([s.at(q, s.h*.985, .02), s.at(q, s.h*.985)*np.array([.4, .4, 1])+(0, 0, .16), s.at(q, s.h*.985)*np.array([.02, .02, 1])+(0, 0, .20)])
+        sheet(M, FIBRE.mat, T, np.stack([np.broadcast_to(q[None]*.3, T.shape[:2]), np.broadcast_to(np.array([v0+.004, (v0+v1)/2, v1-.004])[:, None], T.shape[:2])], -1), np.broadcast_to((0, 0, -1. if inside else 1.), T.shape), .5 if inside else .8)
+        zz = np.linspace(.02*s.h, s.h*.985, 11)
+        for k in range(s.ribs):
+            a = A[0]+k*2*math.pi/s.ribs
+            z = zz
+            tube(M, s.at(a, z, -.06 if inside else .03), [.030, .048, .045, .030], 5, STRAND, LIVE*s.g.uniform(.65, .95), tip=False)
+
+    def frame(s, M, dw, dh, inside=False):
+        """The round door's own hoop."""
+        F = rk.arch(dw, dh, 17, .75)
+        y = -(s.prof(s.fz+F[:, 1])+.04)
+        P = np.column_stack([F[:, 0], y, F[:, 1]])
+        for o, r in ((.05, .075), (-.04, .05)):
+            tube(M, P*np.array([1+o, 1, 1+o*.4])+(0, -.03 if not inside else .05, 0), [r*1.1, r, r*1.1], 6, STRAND, LIVE*.85, tip=False)
+        B = P.copy()
+        B[:, 1] = P[:, 1].max()+.32 if not inside else P[:, 1].min()-.1
+        if not inside:
+            cen = (P.mean(0)+B.mean(0))/2
+            loft(M, FIBRE.mat, P, B, .4, uv=np.stack([np.column_stack([np.linspace(0, 2, 25), np.full(25, .50)]), np.column_stack([np.linspace(0, 2, 25), np.full(25, .70)])]), n=25, look=("to", cen))
+            M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] < 0 else B[::-1], None, .04)
+        return P
+
+    def outside(s, rope=6., to=None, dw=1.15, dh=1.95, sill=.95):
+        """to: the point it hangs from; its floor is at z = 0 and its door looks to -y."""
+        M = mesh.Mesh()
+        s.skin(M, dw=dw, dh=dh)
+        s.frame(M, dw, dh)
+        top = np.array([0, 0, s.h-s.fz])
+        to = np.asarray(to, float) if to is not None else top+(0, 0, rope)
+        knot = top+(0, 0, 1.05)
+        for a in np.arange(8)*E8_+.2:
+            p = s.at(a, s.h*.80)
+            rk.wand(M, spline([p, (p+knot)/2+unit((p-knot)*(1, 1, 0))*.12, knot], 5), .022, row="rope", sides=4, col=.8)
+        for q in range(3):
+            o = np.array([math.cos(q*2.1), math.sin(q*2.1), 0])*.035
+            rk.wand(M, [knot+o, to+o], .034, row="rope", sides=5, col=.75)
+        decks.lash(M, knot, (0, 0, 1.), .07, 5)
+        for a in np.arange(5)*1.256:          # loose ends under it
+            p = s.at(a, .10)
+            rk.wand(M, [p, p-(0, 0, s.g.uniform(.3, .9))], [.02, .008], row="cane", sides=4, col=.7)
+        x = np.linspace(-1, 1, 7)          # the door step: a lip of boards
+        for i in range(3):
+            y = -s.prof(s.fz)-.02-.16*i
+            from lite import craft
+            craft.member(M, (-.62, y, -.03), (.62, y, -.03), .15, .05, rk.WOOD, f"board{i}")
+        for z0, z1, k in ((0, .5, .8), (.5, s.h-s.fz, 1.)):
+            q = np.arange(8)*E8_
+            M.hull(np.concatenate([s.at(q, s.fz+z0, -.02), s.at(q, s.fz+min(z1, 2.2), -.02)]))
+        M.hull(np.concatenate([s.at(np.arange(8)*E8_, .05), s.at(np.arange(8)*E8_, s.fz)]))
+        M.hull(np.concatenate([s.at(np.arange(8)*E8_, s.fz+2.2), s.at(np.arange(8)*E8_, s.h*.97)]))
+        return M
+
+    def inside(s, dw=1.15, dh=1.95):
+        M = mesh.Mesh()
+        s.sol = []
+        s.skin(M, True, dw=dw, dh=dh)
+        P = s.frame(M, dw, dh, True)
+        B = P-(0, .22, 0)
+        M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] > 0 else B[::-1], None, .05)
+        q = np.linspace(0, 2*math.pi, 49)[:-1]
+        from shapely import Polygon
+        E = s.at(q, s.fz, .0)
+        decks.deckboards(M, Polygon(E[:, :2]), (0, 1), 0.)
+        a = s.apothem = float(s.prof(s.fz))*math.cos(E8_/2)*.985
+        L = 2*a*math.tan(E8_/2)
+
+        def box(c, size, yaw):
+            M.solid(c, size, yaw)
+            u, w = math.cos(yaw), math.sin(yaw)
+            s.sol.append((list(map(float, c)), list(map(float, size)), np.array([[u, -w, 0], [w, u, 0], [0, 0, 1.]])))
+        for k in range(8):
+            t = k*E8_
+            d = np.array([math.cos(t), math.sin(t), 0])
+            c = d*(a+.20)+(s.long/2*np.sign(round(d[0], 3)), 0, 0)
+            w = L+(s.long if abs(d[1]) > .99 else 0)+.2
+            if k == 6:
+                w0 = (w-dw)/2
+                for u in (-1, 1):
+                    box(c+np.array([u*(dw+w0)/2, 0, 1.4]), (.40, w0, 2.8), t)
+                box(c+np.array([0, -.35, 1.4]), (.2, dw+.3, 2.8), t)
+            else:
+                box(c+np.array([0, 0, 1.4]), (.40, w, 2.8), t)
+        for k in range(4):
+            box((0, 0, -.2), (2*a+.4+(s.long if k == 0 else 0), L+(s.long if k == 2 else 0), .4), k*E8_)
+        box((0, 0, s.h-s.fz+.1), (2*a+s.long, 2*a, .3), 0)
+        return M
+
+
+E8_ = rk.EIGHTH
+
+
+def nest(r=5.2, deep=1.6, n=230, seed=1, hole=True):
+    """Its rim at z = 0. Boughs laid round and through each other, a floor of finer ones."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    a = np.linspace(0, 2*math.pi, 29)
+    q = np.array([.02, .35, .62, .80, .93, 1.0, .96, .70, .30])
+    z = np.array([-deep*.62, -deep*.60, -deep*.42, -deep*.12, .05, -.15, -deep*.55, -deep*1.05, -deep*1.25])
+    X = np.stack([np.stack([q_*r*(1+.05*np.sin(3*a+1)+.03*np.sin(7*a))*np.cos(a), q_*r*(1+.05*np.sin(3*a+1)+.03*np.sin(7*a))*np.sin(a), z_+.10*np.sin(5*a+q_*3)], -1) for q_, z_ in zip(q, z)])
+    X[:, -1] = X[:, 0]
+    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
+    N = -N if N[1, 3, 2] < 0 else N
+    sheet(M, STRAND, X, np.stack([np.broadcast_to(a[None]*r/2.4, X.shape[:2]), np.broadcast_to(np.arange(9)[:, None]*.31, X.shape[:2])], -1), N, np.array([.42, .45, .55, .62, .7, .7, .5, .36, .3])[:, None]*np.array([1, .95, .85]))
+    for i in range(n):
+        b, k = g.uniform(0, 6.28), g.random()
+        q_ = .55+.50*k
+        l = g.uniform(1.1, 3.4)
+        d = np.array([-math.sin(b), math.cos(b), 0])*g.choice([-1, 1])
+        o = np.array([math.cos(b), math.sin(b), 0])
+        z_ = np.interp(q_, [.55, .8, 1., 1.05], [-deep*.5, -deep*.1, .02, -.35])+g.uniform(-.25, .20)
+        if i % 3 == 0:
+            z_, q_ = g.uniform(-deep*.95, -.1), .86+.12*g.random()
+        p = o*r*q_+(0, 0, z_)
+        e = unit(d+o*g.uniform(-.35, .5)+(0, 0, g.uniform(-.25, .35)))
+        rr = g.uniform(.028, .085)
+        tube(M, [p-e*l/2-o*l*l*.02, p+o*.06, p+e*l/2-o*l*l*.02+(0, 0, g.uniform(-.1, .2))], [rr, rr*.9, rr*.3], 4, STRAND, rk.DEAD*g.uniform(.55, 1.1))
+    for i in range(16):
+        b = np.array([i, i+1])*2*math.pi/16
+        M.hull(np.array([(r*c*math.cos(t), r*c*math.sin(t), v) for t in b for c, v in ((.80, -deep*.3), (1.0, 0), (1.0, -deep*.7), (.6, -deep*1.1))]))
+    M.hull(np.array([(r*.82*math.cos(t), r*.82*math.sin(t), v) for t in np.arange(8)*E8_ for v in (-deep*.60, -deep*1.2)]))
+    return M

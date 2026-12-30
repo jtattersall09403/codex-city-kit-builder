@@ -45,8 +45,8 @@ def cap(N=1024, metres=3., seed=111):
     gap = 1-ease(b-a, 3, 15)
     fine, mid = noise(seed+3, 30, 400, .7, shape=s), noise(seed+4, 4, 40, 1.2, shape=s)
     C = mix(lin(74, 48, 40), lin(46, 34, 34), ease(mid, -1, 1.2))
-    C = mix(C, lin(116, 70, 48), g.random(n)[who]*.55)*(1+.09*fine)[..., None]
-    C = mix(C, lin(170, 146, 110), gap*.75)
+    C = mix(C, lin(96, 62, 46), g.random(n)[who]*.45)*(1+.09*fine)[..., None]
+    C = mix(C, lin(112, 88, 66), gap*.55)
     h = -.0075*gap+.0022*mid+.0004*fine
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.42-.3*gap+.08*mid, 0, 1).astype("f4"), metres, "stone", .7)
     return C, h, shine, metres

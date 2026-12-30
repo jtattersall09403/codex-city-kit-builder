@@ -1,0 +1,404 @@
+{
+ "about": "The furnishing set of this kit: see kits/root-and-sap/dress.py. $words are filled by the room; @word:n takes n of `loose`.",
+ "peoples": {
+  "root-folk": {
+   "look": {
+    "built": "living root, dead cypress, hide, clay",
+    "colours": [
+     "bark brown",
+     "leaf green",
+     "amber"
+    ],
+    "habits": [
+     "Nothing is nailed: it is laced, pegged or grown.",
+     "Fire stands in clay and is never open in a tree.",
+     "Every sleeper has a small box or basket of their own.",
+     "A thing on a wall hangs where a hand reaches it.",
+     "No fur on a floor: mats, reed or bare boards."
+    ]
+   },
+   "kinds": {
+    "trunk home": {
+     "kind": "home",
+     "groups": [
+      "cook",
+      "eat",
+      "trade shelf",
+      "bow bench",
+      "hunter wall",
+      "sleep",
+      "sleeper",
+      "clothes",
+      "stores",
+      "lamp"
+     ],
+     "amount": "some",
+     "goods": [
+      "for sale",
+      "household",
+      "kitchen",
+      "tools"
+     ]
+    },
+    "hung room": {
+     "kind": "home",
+     "groups": [
+      "sleep",
+      "sleeper",
+      "clothes",
+      "stores"
+     ],
+     "amount": "some",
+     "goods": [
+      "household"
+     ]
+    },
+    "trunk hall": {
+     "kind": "works",
+     "groups": [
+      "bow bench",
+      "trade shelf",
+      "sleep",
+      "stores",
+      "hunter wall"
+     ],
+     "amount": "full",
+     "goods": [
+      "tools",
+      "for sale"
+     ]
+    },
+    "deck": {
+     "kind": "works",
+     "groups": [
+      "hunter wall",
+      "stores"
+     ],
+     "amount": "some",
+     "goods": [
+      "stores",
+      "tools"
+     ]
+    }
+   },
+   "groups": {},
+   "loose": {}
+  },
+  "sedge-wardens": {
+   "look": {
+    "built": "sedge, cane, bent poles, rope",
+    "colours": [
+     "straw",
+     "green",
+     "dye black"
+    ],
+    "habits": [
+     "Every wall has one woven panel, each its own pattern.",
+     "Seats are low and people sit on mats.",
+     "Work is done by the open canes, where the stripes of light fall."
+    ]
+   },
+   "kinds": {
+    "long lodge": {
+     "kind": "home",
+     "groups": [
+      "weaver",
+      "mats",
+      "chest",
+      "wall weave",
+      "nets",
+      "buyer",
+      "sleep",
+      "eat",
+      "stores"
+     ],
+     "amount": "full",
+     "goods": [
+      "tools",
+      "for sale",
+      "household"
+     ]
+    }
+   },
+   "groups": {
+    "sleep": [
+     {
+      "id": "bed",
+      "piece": "sleeping pallet",
+      "role": "bed",
+      "put": {
+       "fills": "$berth"
+      },
+      "why": [
+       "reed under a hide, aired on the rail each morning",
+       "worn to the shape of who sleeps here"
+      ],
+      "user": "$who",
+      "must": true
+     }
+    ],
+    "sleeper": [
+     {
+      "id": "box",
+      "piece": "small chest",
+      "role": "container",
+      "put": {
+       "fills": "$spot"
+      },
+      "why": "what is one's own, in reach of the bed",
+      "owner": "$who",
+      "contents": "household",
+      "lock": 0
+     }
+    ],
+    "eat": [
+     {
+      "id": "seat-a",
+      "piece": "stool",
+      "role": "seat",
+      "put": {
+       "at": "$foot",
+       "side": "left",
+       "gap": 0.02
+      },
+      "why": "cut from the same root as the table",
+      "user": "$who"
+     },
+     {
+      "id": "seat-b",
+      "piece": "stool",
+      "role": "seat",
+      "put": {
+       "at": "$foot",
+       "side": "right",
+       "gap": 0.02
+      },
+      "why": "the other stool, for whoever comes",
+      "user": "$who"
+     },
+     {
+      "id": "meal",
+      "role": "goods",
+      "put": {
+       "on": "$table"
+      },
+      "goods": "kitchen",
+      "items": [
+       "@kitchen:2",
+       "@food:3",
+       "@drink"
+      ],
+      "why": "a bowl, a ladle and what the river gave today",
+      "amount": "some",
+      "owner": "$who"
+     }
+    ],
+    "lamp": [
+     {
+      "id": "lamp",
+      "piece": "candle lantern",
+      "role": "light",
+      "put": {
+       "over": "$zone",
+       "where": "$where",
+       "foot": "$foot"
+      },
+      "why": "a small lamp where hands work"
+     }
+    ],
+    "stores": [
+     {
+      "id": "jar-a",
+      "piece": [
+       "tall jar",
+       "wide jar",
+       "murk jar"
+      ],
+      "role": "store",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "kept off the floor's damp by its own thick foot",
+      "user": "$who"
+     },
+     {
+      "id": "jar-b",
+      "piece": [
+       "lidded basket",
+       "deep basket",
+       "wide basket"
+      ],
+      "role": "store",
+      "put": {
+       "at": "jar-a",
+       "side": "$beside",
+       "gap": 0.06
+      },
+      "why": "what the jar will not hold",
+      "user": "$who"
+     }
+    ],
+    "weaver": [
+     {
+      "id": "loom",
+      "piece": "loom",
+      "role": "station",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "the warp is sedge and the weft is dyed",
+      "user": "$who",
+      "must": true
+     },
+     {
+      "id": "seat",
+      "piece": "stool",
+      "role": "seat",
+      "put": {
+       "at": "loom",
+       "side": "front",
+       "gap": 0.1
+      },
+      "why": "low, so the weaver looks up at the work",
+      "user": "$who"
+     },
+     {
+      "id": "half",
+      "piece": "unfinished basket",
+      "role": "dressing",
+      "put": {
+       "at": "loom",
+       "side": "$side",
+       "gap": 0.12
+      },
+      "why": "begun by the youngest"
+     },
+     {
+      "id": "dyes",
+      "role": "goods",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$dyes"
+      },
+      "goods": "tools",
+      "items": [
+       "@weave:4",
+       "dye"
+      ],
+      "why": "dye pots, cut cane and a blade",
+      "amount": "some",
+      "owner": "$who",
+      "wide": 1.2
+     }
+    ],
+    "mats": [
+     {
+      "id": "mat",
+      "piece": "rush rug",
+      "role": "dressing",
+      "put": {
+       "middle": "$zone"
+      },
+      "why": "three seasons of feet have polished it"
+     }
+    ],
+    "chest": [
+     {
+      "id": "chest",
+      "piece": "household chest",
+      "role": "container",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "the family's own, under the mended nets",
+      "owner": "$who",
+      "contents": "household",
+      "lock": 0,
+      "must": true
+     }
+    ],
+    "wall weave": [
+     {
+      "id": "panel",
+      "piece": [
+       "woven panel",
+       "woven star",
+       "flat basket"
+      ],
+      "role": "dressing",
+      "put": {
+       "hung": "$wall",
+       "in": "$zone",
+       "along": "$along",
+       "height": 1.5
+      },
+      "why": "the pattern of this lodge and of no other"
+     }
+    ],
+    "nets": [
+     {
+      "id": "rail",
+      "piece": "net and snare rail",
+      "role": "dressing",
+      "put": {
+       "hung": "$wall",
+       "in": "$zone",
+       "along": "$along",
+       "height": 1.6
+      },
+      "why": "eel snares, oiled"
+     }
+    ],
+    "buyer": [
+     {
+      "id": "table",
+      "piece": "saxhleel small table",
+      "role": "table",
+      "put": {
+       "against": "$wall",
+       "in": "$zone",
+       "along": "$along"
+      },
+      "why": "pelts are laid here and looked at in daylight",
+      "user": "$who",
+      "must": true
+     },
+     {
+      "id": "bought",
+      "role": "goods",
+      "put": {
+       "on": "table"
+      },
+      "goods": "for sale",
+      "items": [
+       "@hunter:2",
+       "coin"
+      ],
+      "why": "two pelts and the coins for them",
+      "amount": "some",
+      "owner": "$who"
+     }
+    ]
+   },
+   "loose": {
+    "weave": [
+     "dye",
+     "basket",
+     "blade",
+     "jungle cane ing",
+     "jungle bamboo ing",
+     "ruins linen pile",
+     "hackle lo leaf",
+     "wax"
+    ]
+   }
+  }
+ }
+}

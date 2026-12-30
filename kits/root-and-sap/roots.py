@@ -1,0 +1,284 @@
+"""Great roots in the open: along the ground, over water, through a wall, round a place, on edge.
+
+    great(M, P, R, state)              one root as thick as a house or as an arm, braided of three or four, its bark along it
+    arch(span, high, r)                a root arch with treads pared along its back; returns (mesh, top(x) -> height of its back)
+    curtain(M, a, b, z)                hair roots hanging along a line;  breach(M, at, turn, w, h)  roots thrust through a wall
+    cage(r, high, ways)                roots grown over a round place and shut above it, open where a way goes in
+    disc(r)                            a root plate torn up on edge;  stilts(trunk, n, high)  the bowed legs of a mangrove
+state: rk.LIVE, rk.DEAD or rk.STONE.
+"""
+import math
+
+import numpy as np
+
+import rootkit as rk
+from rootkit import HEART, LIVE, MUD, STRAND, frames, mesh, sheet, spline, tube, unit
+
+
+def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, seed=1, strands=4, ends=(False, False), solid=True, moss=.5):
+    """The mass is one skin whose cross-section has `plies` lobes that wind along it; thinner roots lie in its valleys."""
+    g = rk.rng(seed)
+    P = np.asarray(P, float)
+    L = np.linalg.norm(np.diff(P, axis=0), axis=1).sum()
+    R = np.atleast_1d(np.asarray(R, float))
+    n = n or int(np.clip(L/(R.mean()*.75), 6, 60))
+    P = spline(P, n)
+    r = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(R)), R)
+    T, A, B = frames(P, (0, 0, 1.) if abs(unit(P[1]-P[0])[2]) < .8 else None)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    th = np.linspace(0, 2*math.pi, sides+1)
+    w = twist/max(r.mean(), .1)*s
+    ph = g.uniform(0, 6.28, 4)
+
+    def rad(i, t):
+        x = plies*(t-w[i])/2+ph[0]
+        lob = abs(np.cos(x))**.7-.62
+        return r[i]*(1+.30*lob+.05*np.sin(5*t+ph[1]+s[i]*1.3)+.05*np.sin(s[i]*1.1/max(r.mean(), .3)+ph[2]))
+    I = np.arange(n)[:, None]
+    q = rad(I, th[None])
+    d = A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]
+    X = P[:, None]+d*q[..., None]
+    X[:, -1] = X[:, 0]
+    N = np.zeros_like(X)
+    du, dv = np.gradient(X, axis=0), np.gradient(X[:, :-1], axis=1)
+    dv = np.concatenate([(np.roll(X[:, :-1], -1, 1)-np.roll(X[:, :-1], 1, 1)), ], 1)
+    N[:, :-1] = unit(np.cross(du[:, :-1], dv))
+    N[:, -1] = N[:, 0]
+    N = np.where((N*d).sum(-1, keepdims=True) < 0, -N, N)
+    rep = max(1, round(2*math.pi*r.mean()/2.4))
+    UV = np.stack(np.broadcast_arrays((s/2.4+ph[3])[:, None], th[None]/(2*math.pi)*rep), -1)
+    c = np.repeat((np.clip(.50+.55*(q/r[:, None]-.80)/.28, .42, 1.1))[..., None], 3, -1)*state*col
+    up = np.clip(N[..., 2:], 0, 1)*moss*(.6+.4*np.sin(s*1.7+ph[0]))[:, None, None]
+    c = c*(1-up)+c*np.array([.66, .98, .42])*up
+    sheet(M, STRAND, X, UV, N, c)
+    for e, on in zip((0, -1), ends):
+        if on:          # a torn end: dark heart in a ragged rim
+            k = P[e]+T[e]*(-1 if e == 0 else 1)*r[e]*.05
+            Q = X[e, :-1] if e else X[e, :-1][::-1]
+            M.poly(HEART, Q+(k-P[e]), None, .5)
+    for j in range(strands):          # roots laid in the valleys
+        t = ph[0]*-2/plies+(2*j+1)*math.pi/plies*(1 if j < plies else .5)+g.uniform(-.2, .2)
+        a, b = sorted(g.choice(n, 2, replace=False)) if j >= plies else (0, n-1)
+        if b-a < 4:
+            continue
+        i = np.arange(a, b+1)
+        tt = t+w[i]+.18*np.sin(s[i]*.9+j)
+        p = P[i]+(A[i]*np.cos(tt)[:, None]+B[i]*np.sin(tt)[:, None])*(rad(i, tt)+.02)[:, None]
+        rr = r[i].mean()*g.uniform(.10, .17)
+        tube(M, p, [rr*.6, rr, rr*.5], 5, STRAND, state*col*g.uniform(.8, 1.05), tip=False)
+    if solid:
+        for i in range(0, n-1, 2):
+            j = min(i+2, n-1)
+            M.hull(np.concatenate([P[k]+d[k, ::3]*r[k]*.98 for k in (i, j)]))
+    return P, r
+
+
+def treads(M, path, wide=1.25, seed=2, rise=.24, r=0., stock=None):
+    """Treads along a line that climbs: each a root pared flat, bedded in what it lies on, with a solid of its own."""
+    g = rk.rng(seed)
+    path = spline(path, 400)
+    s = np.r_[0, np.cumsum(np.hypot(*np.diff(path[:, :2], axis=0).T))]
+    z, out, last = path[:, 2], [], None
+    i = 0
+    marks = [0]
+    for k in range(1, len(path)):
+        if abs(z[k]-z[marks[-1]]) >= rise or s[k]-s[marks[-1]] >= .62:
+            marks.append(k)
+    for a, b in zip(marks, marks[1:]+[len(path)-1]):
+        if b <= a:
+            continue
+        p, q = path[a], path[b]
+        f = unit((q-p)*(1, 1, 0))
+        if not np.isfinite(f).all() or np.hypot(*(q-p)[:2]) < .05:
+            continue
+        side = np.array([-f[1], f[0], 0])
+        d = np.hypot(*(q-p)[:2])+.10
+        top = max(p[2], q[2])
+        w = wide*g.uniform(.92, 1.08)
+        c = (p+q)/2*(1, 1, 0)
+        k = g.uniform(-.05, .05)
+        n = 7
+        u = np.linspace(-w/2, w/2, n)
+        lo, hi = -d/2-.02*np.sin(u*5+a), d/2+.02*np.sin(u*4+b)
+        X = np.stack([c+side*u[:, None]+f*(lo+k*u)[:, None], c+side*u[:, None]+f*(hi+k*u)[:, None]], 0)
+        sagz = top+.0*u-.03*abs(u/w*2)**4
+        X[..., 2] = sagz
+        U = np.stack([np.broadcast_to(u/2.4+a*.13, (2, n)), np.stack([lo, hi])/2.4+a*.31], -1)[..., ::-1]
+        sheet(M, HEART, X, U, np.broadcast_to((0, 0, 1.), X.shape), g.uniform(.72, .95))
+        for sgn, e in ((-1, 0), (1, 1)):          # the rounded bark left on its front and back
+            Y = np.stack([X[e], X[e]+f*sgn*.055-(0, 0, .07), X[e]+f*sgn*.02-(0, 0, .20)])
+            NN = np.stack([np.broadcast_to(unit(f*sgn*.4+(0, 0, 1.)), X[e].shape), np.broadcast_to(f*sgn, X[e].shape), np.broadcast_to(unit(f*sgn-(0, 0, .8)), X[e].shape)])
+            sheet(M, STRAND, Y, np.stack([np.broadcast_to(u/2.4+a*.17, (3, n)), np.broadcast_to(np.array([0, .04, .1])[:, None]+a*.23, (3, n))], -1), NN, LIVE*g.uniform(.7, .95))
+        M.hull(np.array([[*(c+side*i*w/2+f*j*d/2)[:2], v] for i in (-1, 1) for j in (-1, 1) for v in (top, top-.22)]))
+        out.append((c+(0, 0, top), f))
+    return out
+
+
+def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, dive=1.6, rail=True, twin=True):
+    """A root arch from bank to bank along x, its middle at 0. Its slopes are ones a person climbs; its crown is round."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    x = np.array([-.5, -.42, -.28, -.14, 0, .14, .28, .42, .5])*span
+    k = 1-np.abs(x)/(span/2)
+    z = high*np.array([-.02, .17, .52, .84, .97, .86, .54, .18, -.02])
+    y = .35*np.sin(x*.4+seed)
+    P = np.vstack([(x[0]-dive*.5, y[0], -dive), np.stack([x, y, z-r], 1), (x[-1]+dive*.5, y[-1], -dive)])
+    great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=6)
+    if twin:          # a second root beside the first, crossing it at the crown
+        Q = P+np.stack([0*P[:, 0], np.interp(P[:, 0], [-span/2, 0, span/2], [1.25, -.5, -1.35])*r, -.35*r-.25*r*np.cos(P[:, 0]*.5)], 1)
+        great(M, Q, [r*.75, r*.6, r*.55, r*.6, r*.75], state, seed=seed+7, plies=2, twist=.5, strands=3, sides=12, solid=False)
+    top = lambda q: np.interp(q, x, z)
+    if steps:
+        c = spline(np.stack([x[1:-1]*1.10, y[1:-1], np.r_[.12, z[2:-2]+.10, .12]], 1), 60)
+        T = treads(M, c, wide, seed)
+        if rail:
+            for q in (-1, 1):          # young roots led along on forked withies, as a hand rail
+                H = []
+                for i, (p, f) in enumerate(T):
+                    if i % 4 == 0 or i == len(T)-1:
+                        s = np.array([-f[1], f[0], 0])
+                        b = p+s*q*(wide/2-.02)
+                        h = b+(0, 0, .95)+s*q*.10
+                        rk.wand(M, [b-(0, 0, .35), b+(0, 0, .4)+s*q*.05, h], [.045, .036, .030], row="bark", sides=5, col=.8)
+                        H.append(h)
+                tube(M, spline(H, len(H)*3), [.05, .04, .045], 5, STRAND, state*.95, tip=False)
+                tube(M, spline(np.array(H)-(0, 0, .42), len(H)*2), [.028, .024], 4, STRAND, state*.8, tip=False)
+    for i in range(5):          # hair roots under the crown
+        q = g.uniform(-.3, .3)*span
+        p = np.array([q, g.uniform(-.4, .4), top(q)-2*r+.1])
+        tube(M, [p, p-(g.uniform(-.1, .1), g.uniform(-.1, .1), .8), p-(g.uniform(-.2, .2), 0, g.uniform(1.2, 2.2))], [.05, .03, .012], 4, STRAND, state*.8)
+    return M, top
+
+
+def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True):
+    """A root that comes out of the ground at a and leads up to a deck's edge at b, treads pared along its back. a and b: walked points."""
+    M = mesh.Mesh()
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    f = unit((b-a)*(1, 1, 0))
+    s = np.array([-f[1], f[0], 0])
+    m, q = a*.5+b*.5+s*.35, np.array([0, 0, r])
+    great(M, [a-f*2.4-(0, 0, 2.0), a-f*.6-q-(0, 0, .15), a*.72+b*.28+s*.2-q-(0, 0, .05), m-q-(0, 0, .02), a*.22+b*.78+s*.2-q-(0, 0, .06), b-f*.1-q-(0, 0, .22), b+f*1.6-(0, 0, 2.4*r+.3)], [r*1.2, r*1.15, r*1.05, r, r*.95, r*.85, r*.6], state, seed=seed, plies=3, twist=.4, strands=6)
+    great(M, [a-f*1.6+s*1.3-(0, 0, 1.4), a+(b-a)*.25+s*1.1-(0, 0, r*1.5), m-s*.2-(0, 0, 2.2*r), a+(b-a)*.75-s*.9-(0, 0, 1.6*r), b+f*.8-s*.7-(0, 0, 2.*r)], [r*.6, r*.5, r*.45, r*.4, r*.3], state, seed=seed+5, plies=2, twist=.5, strands=2, sides=10, solid=False)
+    T = treads(M, [a, a*.72+b*.28+s*.2, m, a*.22+b*.78+s*.2, b-f*.05], wide, seed, rise=.22)
+    if rail:
+        for q in (-1, 1):
+            H = []
+            for i, (p, g) in enumerate(T):
+                if i % 4 == 0 or i == len(T)-1:
+                    e = np.array([-g[1], g[0], 0])
+                    c = p+e*q*(wide/2-.02)
+                    h = c+(0, 0, .95)+e*q*.10
+                    rk.wand(M, [c-(0, 0, .35), c+(0, 0, .4)+e*q*.05, h], [.045, .036, .030], row="bark", sides=5, col=.8)
+                    H.append(h)
+            tube(M, spline(H, len(H)*3), [.05, .04, .045], 5, STRAND, state*.95, tip=False)
+            tube(M, spline(np.array(H)-(0, 0, .42), len(H)*2), [.028, .024], 4, STRAND, state*.8, tip=False)
+    return M
+
+
+def curtain(M, a, b, long=2.4, n=None, state=LIVE, seed=1, thick=.045, gap=.17, sway=.18):
+    """Roots hanging side by side from the line a-b."""
+    g = rk.rng(seed)
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    n = n or max(3, round(np.linalg.norm(b-a)/gap))
+    f = unit(b-a)
+    s = np.array([-f[1], f[0], 0])
+    for i in range(n):
+        p = a+(b-a)*((i+g.uniform(.1, .9))/n)+s*g.uniform(-.12, .12)
+        l = long*g.uniform(.45, 1.)
+        w = g.uniform(-sway, sway, (3, 2))
+        P = [p+(0, 0, .15)]+[p+f*w[k, 0]*(k+1)/2+s*w[k, 1]*(k+1)/2-(0, 0, l*(k+1)/3) for k in range(3)]
+        r = thick*g.uniform(.4, 1.5)
+        tube(M, spline(P, 6), [r, r*.8, r*.55, r*.2], 5 if r > .04 else 4, STRAND, state*g.uniform(.62, 1.))
+
+
+def breach(M, at, turn, w=1.8, h=2.3, deep=2.2, state=LIVE, seed=1, n=9, r=.20):
+    """Roots that came through a wall at `at` and spread over the floor on this side (the way `turn` looks); a person walks between them."""
+    g = rk.rng(seed)
+    f, s = np.array([math.cos(turn), math.sin(turn), 0]), np.array([-math.sin(turn), math.cos(turn), 0])
+    at = np.asarray(at, float)
+    for i in range(n):
+        q = -1 if i % 2 else 1
+        x = q*(w/2+g.uniform(.0, .45))
+        z = g.uniform(.2, h+.3)
+        rr = r*g.uniform(.45, 1.25)
+        P = [at-f*.7+s*x*.7+(0, 0, z), at+f*.1+s*x+(0, 0, z*.95), at+f*deep*.35+s*(x+q*.35)+(0, 0, z*.55), at+f*deep*.7+s*(x+q*g.uniform(.2, .9))+(0, 0, rr*.5), at+f*deep*g.uniform(.9, 1.3)+s*(x+q*g.uniform(.4, 1.4))-(0, 0, rr*.8)]
+        tube(M, spline(P, 12), [rr, rr*1.1, rr*.8, rr*.35], 6, STRAND, state*g.uniform(.7, 1.), tip=False)
+
+
+def cage(r=4., high=4.2, ways=(0.,), n=14, state=LIVE, seed=1, thick=.24, weave=2, way=1.5, eye=.5):
+    """Roots that rise round a circle and lean together over it. ways: angles left open, `way` metres wide."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    A = np.linspace(0, 2*math.pi, n, endpoint=False)+g.uniform(-.06, .06, n)
+    near = lambda a: min(abs((a-w+math.pi) % (2*math.pi)-math.pi) for w in ways)*r if ways else 9.
+    for i, a in enumerate(A):
+        if near(a) < way/2+.12:          # led aside: it frames the way in
+            w = min(ways, key=lambda w: abs((a-w+math.pi) % (2*math.pi)-math.pi))
+            q = 1 if (a-w+math.pi) % (2*math.pi) > math.pi else -1
+            a = w+q*(way/2+.25)/r
+        t = g.uniform(.75, 1.3)*thick
+        w = g.uniform(-.25, .25)
+        P = []
+        for k, (q, z) in enumerate(((1.10, -.5), (1.02, .5), (1.0, high*.42), (.86, high*.74), (.55, high*.95), (.16, high*(1.02+.05*g.random())))):
+            b = a+w*k/3+.05*math.sin(k*2+i)
+            P.append((r*q*math.cos(b), r*q*math.sin(b), z))
+        tube(M, spline(P, 14), [t*1.5, t*1.15, t, t*.8, t*.45], 7, STRAND, state*g.uniform(.75, 1.), tip=True)
+        M.hull(np.array([[P[k][0]+u, P[k][1]+v, P[k][2]] for k in (0, 2) for u in (-t, t) for v in (-t, t)]))
+        if i % 2 == 0:
+            tube(M, spline([P[1], (P[1][0]*1.2, P[1][1]*1.2, .15), (P[1][0]*1.5, P[1][1]*1.5, -.25)], 6), [t, t*.7, t*.4], 5, STRAND, state*.8, tip=False)
+    for k in range(weave*3):          # thinner ones across them, out of the way of a head
+        z = high*(.52+.42*k/(weave*3))
+        rr = r*math.cos(min(1.45, max(0, (z/high-.42)*1.75)))**.55*1.02
+        a0 = g.uniform(0, 6.28)
+        q = np.linspace(0, g.uniform(2.2, 4.4), 16)
+        P = np.stack([rr*np.cos(a0+q), rr*np.sin(a0+q), z+.28*np.sin(q*3+k)], 1)
+        tube(M, P, [thick*.18, thick*.38, thick*.15], 5, STRAND, state*g.uniform(.7, .95))
+    return M
+
+
+def disc(r=3.6, seed=1, state=rk.DEAD, n=40, hole=None):
+    """The root plate of a fallen tree, on edge: its face looks along -x, its middle at 0, 0, 0; the trunk leaves it along +x."""
+    M, g = mesh.Mesh(), rk.rng(seed)
+    a, q = np.linspace(0, 2*math.pi, 33), np.array([0, .3, .55, .75, .9, 1.])
+    ph = g.uniform(0, 6.28, 5)
+    edge = (1+.10*np.sin(3*a+ph[0])+.12*np.sin(5*a+ph[1])+.10*np.sin(9*a+ph[2])+.06*np.sin(15*a+ph[4]))*.86
+    rr = q[:, None]*edge[None]*r
+    dep = -.55*(1-q[:, None]**2)-.22*np.sin(3*a[None]+q[:, None]*5+ph[3])*q[:, None]
+    F = np.stack([np.broadcast_to(dep, rr.shape), rr*np.cos(a), rr*np.sin(a)], -1)
+    F[:, -1] = F[:, 0]
+    tones = np.repeat((.55+.35*q[:, None]+.12*np.sin(7*a[None]+ph[4]))[..., None], 3, -1)
+    sheet(M, MUD, F, np.stack([F[..., 1], F[..., 2]], -1)/2.4, np.broadcast_to((-1., 0, 0), F.shape), tones)
+    B = F[-3:].copy()
+    B[0] = F[-1]*(1, .52, .52)+(1.5, 0, 0)
+    B[1] = F[-1]*(1, .88, .88)+(.7, 0, 0)
+    B[2] = F[-1]
+    rk.sheet(M, MUD, B, np.stack([np.broadcast_to(a[None]*r/2.4, B.shape[:2]), np.broadcast_to(np.array([0, .5, 1.])[:, None], B.shape[:2])], -1), unit(np.stack([0*B[..., 0]+.8, B[..., 1]/r, B[..., 2]/r], -1)), .55)
+    for i in range(n):
+        b = i*2.4+g.uniform(-.2, .2)
+        big = i < n*.45
+        R0 = r*(.080 if big else .034)*g.uniform(.6, 1.3)
+        L = r*g.uniform(.85, 1.45) if big else r*g.uniform(.6, 1.15)
+        e, s = np.array([0, math.cos(b), math.sin(b)]), np.array([0, -math.sin(b), math.cos(b)])
+        w = g.uniform(-.5, .5)
+        if L*e[2] < -r*1.02:
+            L *= .8
+        P = [np.array([.2, 0, 0])+e*r*.10, np.array([-.40, 0, 0])+e*r*.32, np.array([-.25, 0, 0])+e*L*.6+s*w*.3, np.array([-.15-g.uniform(0, .5), 0, 0])+e*L*.85+s*w*.8, np.array([-g.uniform(-.2, 1.1), 0, 0])+e*L+s*w*1.4]
+        tube(M, spline(P, 11), [R0*1.6, R0*1.2, R0*.8, R0*.45, R0*.15], 6 if big else 5, STRAND, state*g.uniform(.72, 1.05))
+    k = np.linspace(0, 2*math.pi, 9)[:-1]
+    M.hull(np.array([[x, r*.97*math.cos(t), r*.97*math.sin(t)] for x in (-.35, .5) for t in k]))
+    return M
+
+
+def stilts(t, n=8, high=4.5, out=2.2, r=.30, seed=1, ground=None):
+    """Bowed legs under a trunk whose foot hangs `high` over the ground."""
+    M, g = t.M, rk.rng(seed)
+    ground = ground or (lambda x, y: 0.)
+    for i in range(n):
+        a = i*2*math.pi/n+g.uniform(-.18, .18)
+        d = np.array([math.cos(a), math.sin(a), 0])
+        s = np.array([-d[1], d[0], 0])
+        R0, w = r*g.uniform(.75, 1.25), g.uniform(-.5, .5)
+        o = t.r+out*g.uniform(.8, 1.25)
+        f = d*o+s*w
+        P = [t.point(a, high+1.6, -R0*.6), t.point(a, high+.3, R0*.4), d*(t.r+out*.62)+(0, 0, high*.80), f*1.0+(0, 0, high*.40), f*1.06+(0, 0, ground(*(f*1.06)[:2])+.1), f*1.12+(0, 0, ground(*(f*1.12)[:2])-.9)]
+        tube(M, spline(P, 14), [R0*1.3, R0*1.1, R0*.9, R0*.8, R0*.9], 7, STRAND, t.tint*g.uniform(.75, .95), tip=False)
+        for u, v in zip(P[1:-1], P[2:]):
+            M.hull(np.array([np.asarray(q)+(x, y, 0) for q in (u, v) for x in (-R0, R0) for y in (-R0, R0)]))
