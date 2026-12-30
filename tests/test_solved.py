@@ -39,6 +39,23 @@ def test_every_sheet_answers_for_itself():
     assert say({}, owed=dict(sheets=['X'])) == []
 
 
+def test_a_strip_cut_for_another_thing_says_what_it_is():
+    code = {'kits/a/r.py': "x = S.v('thatch', 0)\ny = S.v('mat', 0)\n"}
+    left = S.faults('a', code, dict(strips={'kits/a/r.py': dict(thatch='single blades of long grass', mat='why')}), [])
+    assert len(left) == 1 and 'woven mat' in left[0]
+
+
+def test_a_show_is_answered_for_by_its_kits(tmp_path, monkeypatch):
+    import json, subprocess
+    put = lambda f, t: ((tmp_path / f).parent.mkdir(parents=True, exist_ok=True), (tmp_path / f).write_text(t))
+    put('kits/register.json', json.dumps(dict(kits=[dict(id='hut', folders=['kits/hut/', 'cities/show-x', 'kits/core/lite']), dict(id='b', folders=['kits/b', 'cities/show-y'])])))
+    for f in ('kits/hut/part.py', 'kits/b/part.py', 'kits/core/lite/mesh.py', 'cities/show-x/build.py'): put(f, 'a = 1\n')
+    git = lambda *a: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=tmp_path, check=True, capture_output=True)
+    git('init', '-q'); git('add', '.'); git('commit', '-qm', 'one')
+    monkeypatch.setattr(S, 'ROOT', tmp_path)
+    assert set(S.files('show-x')) == set(S.files('show-x', 'HEAD')) == {'cities/show-x/build.py', 'kits/hut/part.py'}
+
+
 def test_an_old_count_may_fall_and_never_rise():
     one, two = {'cities/a/r.py': "x = S.v('thatch', 0)\n"}, {'cities/a/r.py': "x = S.v('thatch', 0)\ny = S.v('thatch', 1)\n"}
     owed = dict(rows={'cities/a/r.py': 1})
