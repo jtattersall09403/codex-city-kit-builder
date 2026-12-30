@@ -90,12 +90,12 @@
    "role": "top",
    "position": [
     -1.83,
-    -1.35,
+    -1.86,
     1.65,
     4.71238898038469
    ],
    "extent": [
-    1.14,
+    0.99,
     0.27999999999999997,
     0.03
    ],
@@ -106,7 +106,7 @@
    "role": "top",
    "position": [
     1.83,
-    -1.62,
+    -1.86,
     1.71,
     1.5707963267948966
    ],
@@ -375,13 +375,13 @@
   "door": [
    [
     0.95,
-    -2.35,
+    -2.38,
     1.7
    ],
    [
-    -1.0,
+    -0.45,
     1.4,
-    1.0
+    0.92
    ],
    14
   ],
@@ -460,7 +460,7 @@
   "lo": [
    -2.735,
    -3.353,
-   -0.2
+   -0.21
   ],
   "hi": [
    2.735,
@@ -539,7 +539,7 @@
     -0.02,
     1.07
    ],
-   "yaw": 1.570796,
+   "yaw": 0.863938,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
    "what": "RoseHouse: a small god of the old town, mortared in 1"
@@ -551,7 +551,7 @@
    "slot": null,
    "position": [
     -1.98,
-    -1.35,
+    -1.86,
     1.66
    ],
    "yaw": 1.570796,
@@ -680,19 +680,19 @@
    "what": "RoseHouse: a niche off a villa's wall 6"
   },
   {
-   "id": "stilt-reed/6b0bde99be1878ff",
-   "mesh": "ARGSrdDRoseHouseStatue",
+   "id": "stilt-reed/adc0948bad2de1b5",
+   "mesh": "ARGSrdDRoseHouseUrn",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.72,
-    -0.95,
+    1.58,
+    -0.58,
     0.0
    ],
-   "yaw": -1.2,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a small ancestor with barnacles 7"
+   "what": "RoseHouse: a garden urn off a drowned terrace, its lip broken 7"
   },
   {
    "id": "stilt-reed/ccdec64a1ba4becc",
@@ -725,52 +725,97 @@
    "what": "RoseHouse: carpets, rolled 9"
   },
   {
-   "id": "stilt-reed/fe780baca4ff76c2",
+   "id": "stilt-reed/bda6cef4cf0d2a24",
    "mesh": "ARGSrdDRoseHouseCrate",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.7,
-    -1.78,
+    -1.7,
+    -0.36,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: a crate with straw in it, and jars out of a villa 10"
+  },
+  {
+   "id": "stilt-reed/22a844e7312eac28",
+   "mesh": "ARGSrdDRoseHouseTrunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    -1.31,
     0.0
    ],
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a crate with straw in it 10"
+   "what": "RoseHouse: a strapped chest she cannot open, and two jars that came with it 11"
   },
   {
-   "id": "stilt-reed/9b16c796da045c9b",
+   "id": "stilt-reed/29d1acb83c70621b",
+   "mesh": "ARGSrdDRoseHouseMatRug",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.52,
+    -0.95,
+    0.0
+   ],
+   "yaw": 0.06,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: the carpet a buyer stands on 12"
+  },
+  {
+   "id": "stilt-reed/315ae0db5ee4e509",
+   "mesh": "ARGSrdDRoseHouseFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -0.8,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: posts and knees under the bedroom 13"
+  },
+  {
+   "id": "stilt-reed/7d0111f6804574e5",
    "mesh": "ARGSrdDRoseHouseSeat",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.76,
+    0.58,
     -0.62,
     0.0
    ],
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a seat for buyers 11"
+   "what": "RoseHouse: a seat for buyers 14"
   },
   {
-   "id": "stilt-reed/edf47665dd6e3457",
+   "id": "stilt-reed/83db8722f86673cd",
    "mesh": "ARGSrdDRoseHouseShelfW",
    "type": "STAT",
    "slot": null,
    "position": [
     1.98,
-    -1.62,
+    -1.86,
     1.72
    ],
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a shelf: vases with the weed still on 12"
+   "what": "RoseHouse: a shelf: vases with the weed still on 15"
   },
   {
-   "id": "stilt-reed/5040de5b1bba6c69",
+   "id": "stilt-reed/24eef0a7ecb8a21f",
    "mesh": "ARGSrdDRoseHouseScales",
    "type": "STAT",
    "slot": null,
@@ -782,10 +827,10 @@
    "yaw": 0.5,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: scales for gold, screwed to the counter 13"
+   "what": "RoseHouse: scales for gold, screwed to the counter 16"
   },
   {
-   "id": "stilt-reed/552a067f41c15c18",
+   "id": "stilt-reed/04e2390277e10dd1",
    "mesh": "ARGSrdDRoseHouseHangB",
    "type": "STAT",
    "slot": null,
@@ -797,10 +842,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a cloth over her stock 14"
+   "what": "RoseHouse: a cloth over her stock 17"
   },
   {
-   "id": "stilt-reed/fe5978d62e698b48",
+   "id": "stilt-reed/7b5942a616ac858c",
    "mesh": "ARGSrdDRoseHouseLineB",
    "type": "STAT",
    "slot": null,
@@ -812,7 +857,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: shells 15"
+   "what": "RoseHouse: shells 18"
   }
  ]
 }

@@ -139,22 +139,6 @@
     0.03
    ],
    "built": true
-  },
-  {
-   "id": "catch-top",
-   "role": "top",
-   "position": [
-    1.7,
-    -2.25,
-    0.6,
-    1.5707963267948966
-   ],
-   "extent": [
-    1.2,
-    0.45,
-    0.03
-   ],
-   "built": true
   }
  ],
  "windows": [],
@@ -233,7 +217,30 @@
    "fixture": "the harbour's light, up through the hatch"
   }
  ],
- "fires": [],
+ "fires": [
+  {
+   "id": "lampa-1",
+   "kind": "lantern",
+   "at": [
+    -0.28,
+    -1.95,
+    1.8900000000000001
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lampb-1",
+   "kind": "lantern",
+   "at": [
+    0.55,
+    0.84,
+    1.8199999999999998
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
  "plants": [],
  "checks": {},
  "views": {
@@ -330,12 +337,12 @@
   "lo": [
    -2.3,
    -4.287,
-   -4.4
+   -4.41
   ],
   "hi": [
-   2.129,
+   2.139,
    4.2,
-   3.01
+   3.062
   ]
  },
  "refs": [
@@ -535,37 +542,112 @@
    "what": "Vault: raw cloth 7"
   },
   {
-   "id": "stilt-reed/d578d5bb699c418c",
+   "id": "stilt-reed/c5503bdaf882c37a",
    "mesh": "ARGSrdDVaultCatch",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.7,
-    -2.25,
+    1.72,
+    -2.1,
     0.0
    ],
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a wet net on a table 8"
+   "what": "Vault: this morning's shell under its net 8"
   },
   {
-   "id": "stilt-reed/5af2faa8f3980ea5",
+   "id": "stilt-reed/d82b61118da76b41",
+   "mesh": "ARGSrdDVaultNetHeap",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4,
+    -0.6,
+    0.0
+   ],
+   "yaw": 0.9,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a wet net where it was dropped 9"
+  },
+  {
+   "id": "stilt-reed/40894cbc32ecd049",
    "mesh": "ARGSrdDVaultCoilF",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.0,
-    -3.3,
+    1.05,
+    -3.35,
     0.0
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a cable 9"
+   "what": "Vault: a cable 10"
   },
   {
-   "id": "stilt-reed/e858c1518ec6cba3",
+   "id": "stilt-reed/5b61aa83b53bddcd",
+   "mesh": "ARGSrdDVaultLampA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.28,
+    -1.95,
+    2.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a lamp 11"
+  },
+  {
+   "id": "stilt-reed/1669704b1427dc8d",
+   "mesh": "ARGSrdDVaultLampB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    0.84,
+    2.44
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a lamp 12"
+  },
+  {
+   "id": "stilt-reed/7f4f79d546b81183",
+   "mesh": "ARGSrdDVaultRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.84,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: a rail for lamps and slings 13"
+  },
+  {
+   "id": "stilt-reed/774f646f3b6635c1",
+   "mesh": "ARGSrdDVaultLime",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: lime wash, most of it fallen 14"
+  },
+  {
+   "id": "stilt-reed/e9fb1371f1aa62aa",
    "mesh": "ARGSrdDVaultMossA",
    "type": "STAT",
    "slot": null,
@@ -577,7 +659,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: weed under the floor 10"
+   "what": "Vault: weed under the floor 15"
   }
  ]
 }

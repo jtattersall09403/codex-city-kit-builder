@@ -12,9 +12,14 @@
   "ARGSrdDVaultTally": "dressing, part of the building: what has come up, in fives 5, tied, sewn or pegged where it is",
   "ARGSrdDVaultBaleA": "dressing, part of the building: raw cloth 6, tied, sewn or pegged where it is",
   "ARGSrdDVaultBaleB": "dressing, part of the building: raw cloth 7, tied, sewn or pegged where it is",
-  "ARGSrdDVaultCatch": "dressing, part of the building: a wet net on a table 8, tied, sewn or pegged where it is",
-  "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 9, tied, sewn or pegged where it is",
-  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 10, tied, sewn or pegged where it is"
+  "ARGSrdDVaultCatch": "dressing, part of the building: this morning's shell under its net 8, tied, sewn or pegged where it is",
+  "ARGSrdDVaultNetHeap": "dressing, part of the building: a wet net where it was dropped 9, tied, sewn or pegged where it is",
+  "ARGSrdDVaultCoilF": "dressing, part of the building: a cable 10, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampA": "dressing, part of the building: a lamp 11, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLampB": "dressing, part of the building: a lamp 12, tied, sewn or pegged where it is",
+  "ARGSrdDVaultRail": "dressing, part of the building: a rail for lamps and slings 13, tied, sewn or pegged where it is",
+  "ARGSrdDVaultLime": "dressing, part of the building: lime wash, most of it fallen 14, tied, sewn or pegged where it is",
+  "ARGSrdDVaultMossA": "dressing, part of the building: weed under the floor 15, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -83,7 +88,7 @@
    },
    "why": "sealed for Stormhold",
    "pose": [
-    -1.876,
+    -1.871,
     -1.442,
     0.0,
     1.571
@@ -101,7 +106,7 @@
    },
    "why": "oil",
    "pose": [
-    -1.918,
+    -1.913,
     -0.435,
     0.0,
     1.571
@@ -164,48 +169,6 @@
     4.712
    ],
    "form": "ArgoniaOwn.esp:0F70DE"
-  },
-  {
-   "id": "lamp",
-   "piece": "hanging lantern",
-   "role": "light",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.5,
-     0.3
-    ],
-    "foot": 1.95
-   },
-   "why": "over the desk",
-   "pose": [
-    0.0,
-    -1.64,
-    1.95,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0CC2AD"
-  },
-  {
-   "id": "lamp-2",
-   "piece": "hanging lantern",
-   "role": "light",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.62,
-     0.74
-    ],
-    "foot": 1.95
-   },
-   "why": "over the stair",
-   "pose": [
-    0.671,
-    1.968,
-    1.95,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
    "id": "jar-u",
@@ -311,8 +274,7 @@
     "King of the Murkmire.esp:2E5CCD",
     "Skyrim.esm:0318EC",
     "Journey to Baan Malur.esp:0D0B68",
-    "Skyrim.esm:04C3C8",
-    "King of the Murkmire.esp:03611A"
+    "Skyrim.esm:04C3C8"
    ],
    "why": "a ledger, a lamp, ink and a letter of marque"
   },
@@ -367,22 +329,6 @@
     "Skyrim.esm:01397E"
    ],
    "why": "blades off three ships"
-  },
-  {
-   "id": "catch-top-goods",
-   "role": "goods",
-   "put": {
-    "on": "catch-top"
-   },
-   "goods": "kitchen",
-   "owner": "the factor",
-   "amount": "full",
-   "items": [
-    "Skyrim.esm:0EBA03",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
-    "Skyrim.esm:0EBA03"
-   ],
-   "why": "shell that was alive this morning"
   }
  ],
  "left_free": [

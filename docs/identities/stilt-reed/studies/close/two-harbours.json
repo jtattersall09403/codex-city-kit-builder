@@ -7,12 +7,12 @@
   "harbour-right.jpg"
  ],
  "renders_sha": [
-  "dd1886ee2154b7b7eaeb5a6699994b6f915a2f58a55d7d847e95dcc3ef77a375",
-  "2f54ec296c5234f816c8032a1bf6cffead6115be7b429985a45ba3e1c9f9b264",
-  "c65320498249eb4323ebb62001bb73348af8480b2c1600599be05a710a522b9e"
+  "45e40c184fd95786c8b77bf3d133cffd4628d5fd775a32cbbeb518548c62d16b",
+  "16e80cf58deb4884b5b208a723032912563564d67b167e965eea1e3ab18fe103",
+  "6b0eae62ce06bfa88b3c6f1f92b37982383fb9d1a6373a21b83463c427097220"
  ],
  "whole": {
-  "says": "ours short: far bank camp thinly dressed (little clutter, nets, crates), boat ribs read as loose sticks, quay wall flat without standing piers or a strong crane, little moss or weed at the waterline",
+  "says": "Study richer: the slip is a bare boat frame hanging clear of the water in ours, thin crane, sparse quay and bank clutter; roofs and masts equal",
   "score": 78
  },
  "squares": [
@@ -20,15 +20,15 @@
    "square": "A1",
    "shows": "layered thatch hip roof with finial over the quay (large tree not counted)",
    "ours": [
-    1.8,
+    0.4,
     0.8,
     4.3,
     2.8
    ],
    "render": 2,
-   "there": "layered thatch hip roof with finial, patterned wall below",
-   "says": "equal; ours thatch has as many layers and clear ragged eaves",
-   "score": 95
+   "there": "two layered thatch roofs with finials",
+   "says": "Equal or richer in thatch and finials: two roofs to the study's one",
+   "score": 100
   },
   {
    "square": "A2",
@@ -36,7 +36,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "free-standing trees and sky, not counted",
+   "says": "Tree crowns and sky; a sliver of roof only; not counted",
    "score": null
   },
   {
@@ -49,8 +49,8 @@
     3.5
    ],
    "render": 3,
-   "there": "mast with yard, furled sail, stays and net",
-   "says": "equal or richer",
+   "there": "mast, yard, furled sail, stays, net",
+   "says": "Ours is as rich or richer in furled sail, lashings and stays",
    "score": 100
   },
   {
@@ -63,51 +63,51 @@
     3.6
    ],
    "render": 3,
-   "there": "two banded mast tops",
-   "says": "near equal; ours poles are very dark with little grain (153 px wide, needs a closer render)",
-   "score": 92
+   "there": "two banded masts and netting",
+   "says": "Equal in masts and bands; judged from a narrow 153 px crop, needs a closer render",
+   "score": 100
   },
   {
    "square": "B1",
    "shows": "brick quay: moulded stone arches with barred gate and plank door, buttress caps, crane with hoist, wall lamps, iron rings, crates, mossy low arches, moored boat, woven hut above",
    "ours": [
     0.0,
-    2.6,
-    3.4,
-    7.1
+    2.2,
+    4.0,
+    7.2
    ],
    "render": 2,
-   "there": "brick quay with arches, barred gate, lit door, hoist, awning, lamps, barrels, crates, hut above",
-   "says": "study richer: heavy timber crane with jib, deep piers with stone caps, iron rings, mossy water arches; ours hoist is thin and lost in the lattice, brick is a busy flat checker, wall has no standing piers",
-   "score": 78
+   "there": "quay arches, barred gate, doors, awning, stair, barrels",
+   "says": "Study richer: hoist crane with jib and slung pallet, proud capped buttresses, iron rings, crates; ours brick reads as noisy patchwork, buttresses barely stand out",
+   "score": 80
   },
   {
    "square": "B2",
    "shows": "quay right end: patched awning, arched door, jars and pots, stone steps into water, mossy low arch, washing, basket, lamp post, mangrove roots",
    "ours": [
-    2.8,
-    2.5,
-    6.9,
+    3.2,
+    2.4,
+    7.2,
     7.1
    ],
    "render": 2,
-   "there": "quay right end: arches, awning, doors, jars, washing, lamp post",
-   "says": "study richer: piers and caps that break the wall, sagging cloth awning, group of round jars, mossy wet base, tangled roots at the quay end; ours wall one flat plane, awning stiff, end bank a smooth bare slope with stick reeds",
-   "score": 78
+   "there": "quay end arches, door, awning, jars, washing",
+   "says": "Study richer: proud buttresses, patched cloth awning, jars, mangrove roots at the corner; ours flat wall face, corner bare",
+   "score": 84
   },
   {
    "square": "B3",
    "shows": "upturned-hull house with plank strakes, lit window, chimney pipes, mast, ladder slipway, nets, bank clutter",
    "ours": [
-    4.4,
+    3.0,
     3.5,
     6.9,
-    6.6
+    6.9
    ],
    "render": 3,
-   "there": "upturned hull house, mast, lit windows, washing, lantern",
-   "says": "study richer: chimney pipes, patched tarred strakes, long ladder slipway, nets and wrack on the bank; ours hull clean and even, no chimney seen, bank nearly empty",
-   "score": 70
+   "there": "hull house, mast, slip, and a bare boat frame of ribs in front",
+   "says": "Study far richer: finished hull house with chimney pipes and a solid ladder slip; ours has a skeleton of ribs hanging in the air over the water and loose slanted planks for the slip",
+   "score": 45
   },
   {
    "square": "B4",
@@ -119,9 +119,9 @@
     8.0
    ],
    "render": 3,
-   "there": "second hull house, fish rack, forge fire, stone drums, awning, rowboat, bare boat ribs",
-   "says": "study much fuller: net heaps, spread net, stacked crates and baskets, log pile, smoke; ours wide empty sand, and the black ribs stand over the rack as loose curved sticks",
-   "score": 68
+   "there": "hull house, drying rack, fire, posts, awning, rowboat",
+   "says": "Study richer: slung net, carved posts, crates, baskets, net heaps; ours bank is mostly bare, net heap is a smooth mound",
+   "score": 72
   },
   {
    "square": "C1",
@@ -129,7 +129,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "water only, not counted",
+   "says": "Water only; not counted",
    "score": null
   },
   {
@@ -138,7 +138,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "water only, not counted",
+   "says": "Water only; not counted",
    "score": null
   },
   {
@@ -147,7 +147,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "water and lilies only, not counted",
+   "says": "Water only; not counted",
    "score": null
   },
   {
@@ -160,10 +160,10 @@
     8.1
    ],
    "render": 3,
-   "there": "rowboat at the bank with reeds",
-   "says": "boat about equal; study has wet stony edge and thick reed clump, ours reeds are bare thin lines and no mooring rope",
-   "score": 85
+   "there": "clinker rowboat at the bank with ribs and reeds",
+   "says": "Equal in the boat: planking and thwarts as rich",
+   "score": 100
   }
  ],
- "whole_sha": "d2658a1f9843ff13268515810b3618cd19c86a8e5f3973a332a70b027ea73b57"
+ "whole_sha": "1a348409f939b70b9f19fb734a839b817a869d2c9dfffc6a1c7690adc2c5b47e"
 }
