@@ -419,6 +419,9 @@ FINE = {'roundtable', 'cupboard', 'hanging', 'rug', 'book'}       # what a Dunme
 def sheet_of(make): return 'explorer\\'+paint.MAKES[make].lower()
 
 
+BOOK = [0.26, 0.32, 0.06]
+
+
 class Shop:
     def __init__(self, make='imp'):
         self.make, self.sheet, self.made, self.unknown, self.used = make, 'explorer\\'+paint.MAKES[make].lower(), {}, {}, {}
@@ -430,7 +433,11 @@ class Shop:
         """The name, the kind and the size of a loose thing, by its id."""
         if id_ in self.held: return self.held[id_]
         if self._all is None: self._all = {r['id']: r for r in map(json.loads, (FURNISH/'measures.jsonl').read_text().splitlines())}
-        r = self._all.get(id_); return r and dict(name=r['name'], kind=r['kind'], size=[max(.01, b-a) for a, b in zip(r['lo'], r['hi'])], words=[])
+        r = self._all.get(id_)
+        if not r:                                                                  # a title of books.jsonl, whose model was not measured by itself: a book's middling size
+            self._books = getattr(self, '_books', None) or {q['id'] for q in map(json.loads, (FURNISH/'books.jsonl').read_text().splitlines())}
+            return dict(name='book', kind='book', size=BOOK, words=[]) if id_ in self._books else None
+        return dict(name=r['name'], kind=r['kind'], size=[max(.01, b-a) for a, b in zip(r['lo'], r['hi'])], words=[])
 
     def draw(self, name, i=0):
         """A prop by its kind, drawn once; three of each kind, so that no shelf is a row of one."""
