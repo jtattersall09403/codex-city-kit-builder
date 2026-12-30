@@ -33,8 +33,8 @@ def outside():
         P.put(f"AyBookcase{i % 3}", lambda i=i: W.bookcase(1.8, 2.7, i % 3, .75), r*math.cos(a), r*math.sin(a), G+4.55, a+math.pi/2)
     P.thing("reading-table", "AyTable2", W.table, .6, 3.4, G+4.92, .3, top=(1.9, .8, .86), size=(2., .9, .86), why="the last table where a book can be laid down", tried="stone tables of the game are Nordic")
     P.thing("reading-bench", "AyBench", W.bench, .9, 2.5, G+4.92, .3+math.pi, role="seat", size=(1.6, .46, .44), why="a scholar of Stormhold sat here last spring", tried="held benches are timber")
-    P.put("AyLampStand", W.lamp_stand, -2.2, 4.4, G+4.9), P.light((-2.2, 4.4, G+6.7), watts=170, radius=8, why="the reading lamp")
-    P.put("AyLampStand", W.lamp_stand, 3.6, 4.6, G+4.9), P.light((3.6, 4.6, G+6.7), watts=170, radius=8, why="the reading lamp")
+    P.put("AyWelkStand", W.lamp_stand, -2.2, 4.4, G+4.9), P.light((-2.2, 4.4, G+6.7), watts=170, radius=8, why="the reading lamp")
+    P.put("AyWelkStand", W.lamp_stand, 3.6, 4.6, G+4.9), P.light((3.6, 4.6, G+6.7), watts=170, radius=8, why="the reading lamp")
     P.put("AyTuskDoor", lambda: W.tusk_arch(1.7, 2.9, .42, .9, drop=False), 7.1, -8.0, G-.05, -.55)
     P.put("AyBookDoor", book_door, 7.1, -8.0, G-.05, math.pi-.55)
     for i, (x, y, h, t) in enumerate(((-11.6, -2, 0, .4), (-12.8, -8, 2.4, 1.3), (12.2, 1.5, 3.3, 2.2), (-10.4, 5.2, 1.4, 3.), (11.4, 7.4, 0, .1))):

@@ -5,6 +5,7 @@ import math
 import sys
 
 import numpy as np
+import shapely
 
 import ground
 from halls import Place, write
@@ -13,7 +14,7 @@ sys.path.append(str(ground.HERE.parents[1]/"kits"/"core"))
 from furnish import check  # noqa: E402
 
 ROOMS = dict(theatre="KeystoneHall", sculptor="SculptorsCourt", bath="BathHalls", library="BookTunnels", gemin="VaultsOfGemin", arches="ArchHouse")
-SPACES = dict(library=("ReadingFloor", "reading floor", "library", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "yard", "the family cooks, eats and dries its washing here"))
+SPACES = dict(theatre=("StageFloor", "stage", "ring", "A keystone stands between the benches of the singers and players."), library=("ReadingFloor", "reading floor", "library", "scholars read here, on top of the heap"), arches=("ArchYard", "yard", "yard", "the family cooks, eats and dries its washing here"))
 KIND = dict(theatre="temple", sculptor="works", bath="temple", library="store", gemin="temple", arches="home")
 GIVES = dict(theatre="a power from the last keystone; the lord's chest; the Enchanter's table", sculptor="the Sculptor's Knife; silver rods; the lord's chest", bath="the Bather's Ring on its hook; the bath-mistress's chest", library="spell tomes; the brothers' packs; the Fenlord's chest",
              gemin="the way itself, learned by touch; the Orma's chest", arches="two beds to let, elven things for sale, beer")
@@ -23,51 +24,144 @@ def r4(v):
     return [round(float(x), 4) for x in v]
 
 
+def outline_layers(T):
+    """Slice the made mesh. Project its clipped edges per band, keeping separate feet."""
+    a = T.reshape(-1, 3)
+    b = np.roll(T, -1, axis=1).reshape(-1, 3)
+    height = float(a[:, 2].max())
+    cuts = [z for z in (0, .05, .3, .6, .9, 1.2, 1.6, 2.0) if z < height-.01] + [height]
+    layers = []
+    for low, high in zip(cuts, cuts[1:]):
+        # Include horizontal edges and cut each sloping one on the two planes.
+        mask = (np.minimum(a[:, 2], b[:, 2]) < high + 1e-5) & (np.maximum(a[:, 2], b[:, 2]) >= low)
+        p, q = a[mask], b[mask]
+        if not len(p):
+            continue
+        dz = q[:, 2] - p[:, 2]
+        planes = np.clip(np.column_stack((p[:, 2], q[:, 2])), low, high)
+        u = (planes - p[:, 2, None]) / np.where(abs(dz) > 1e-8, dz, 1)[:, None]
+        u[abs(dz) <= 1e-8] = [0, 1]
+        lines = p[:, None, :2] + u[:, :, None] * (q-p)[:, None, :2]
+        paths = shapely.linestrings(lines)
+        connected = shapely.union_all(shapely.buffer(paths, .011, quad_segs=2))
+        outlines = [np.round(part.convex_hull.simplify(.004).exterior.coords[:-1], 4).tolist()
+                    for part in shapely.get_parts(connected)]
+        layers.append(dict(z=r4([low, high]), outlines=outlines))
+    return layers
+
+
+def measure(t):
+    """Build a furnishing-table entry from the kit's own triangles, never from a held asset."""
+    key = t["key"]
+    mesh = Place.PIECES[key]
+    T = np.concatenate([r[0].reshape(-1, 3, 3) for rows in mesh.parts.values() for r in rows])
+    lo, hi = T.min((0, 1)), T.max((0, 1))
+    kind = {"dressing": "store", "light": "store"}.get(t["role"], t["role"])
+    entry = dict(form="ayleid-white:ARG"+key, kind=kind, size=r4(hi-lo), middle=r4((hi+lo)[:2]/2),
+                 front="+y", layers=outline_layers(T), tops=[], suits="Ayleid ruins")
+    if t["top"]:
+        width, depth, z = t["top"]
+        y, head = 0., None
+        if key == "AyCabinet":
+            # The cabinet is authored from the back. Board one lies between its half columns.
+            width, depth, y, z, head = 1.48, .4, .25, .595, .385
+            entry["kind"] = "shelf"
+        entry["tops"] = [dict(z=z, head=head, outline=[[i*width/2, y+j*depth/2] for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))])]
+    if kind in ("container", "table") or entry["kind"] == "shelf":
+        entry["use"] = [dict(side="+y", stand=[0., round(float(hi[1]+.36), 3)])]
+    if kind == "seat":
+        entry["enter"] = [dict(side="+y", stand=[0., round(float(hi[1]+.36), 3)])]
+    return entry
+
+
+def word(t):
+    # Some benches are reserved exclusively for sitting. Other benches have
+    # different lengths of clear bearing. Their table entries must not collide.
+    top = " ".join(f"{v:g}" for v in t["top"]) if t["top"] else ""
+    return f"ayleid {t['key']} {top}".rstrip()
+
+
+def register(P, name):
+    # The kit supplies the rendered models. For the furnishing proof separate them
+    # from the shell so that each outline is checked against its neighbours once.
+    pieces = {}
+    shell = Place(name)
+    shell.refs = P.refs.copy()
+    for t in P.things:
+        shell.refs.remove((t["key"], *t["at"], t["turn"]))
+        if word(t) not in pieces:
+            pieces[word(t)] = measure(t)
+    if pieces:
+        path = ground.KIT.parent/"core"/"furnish"/"made"/f"ayleid-{name}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(dict(pieces=pieces), separators=(",", ":"))+"\n")
+    return shell, pieces
+
+
 def furniture(P):
-    """The rows of furnish.json: what the kit made (it stands already), what is held, and the loose things."""
-    made = [dict(id=t["id"]+"-made", made=f"{t['key']}: {t['size'][0]} by {t['size'][1]}, {t['size'][2]} high. Tried first: {t['tried']}", fixed="part of the building, cut or set with it", role=t["role"], put=dict(fills=t["id"]), why=t["why"], owner=t["owner"], **(dict(contents="household" if t["owner"] != "free" else "treasure", lock=t["lock"]) if t["role"] == "container" else {})) for t in P.things]
-    held = [dict(r, must=r.get("must", False)) for r in P.furn]
-    return made+held+P.loose
+    rows = []
+    for t in P.things:
+        row = dict(id=t["id"], piece=word(t), made=f"{t['key']}, tried {t['tried']}",
+                   fixed="Stonework set into the floor", role=t["role"], put=dict(fills=t["id"]+"-foot"),
+                   why=t["why"], owner=t["owner"])
+        if t["role"] == "container":
+            row.update(contents="household" if t["owner"] != "free" else "treasure", lock=t["lock"])
+        rows.append(row)
+    return rows+[dict(r, must=r.get("must", False)) for r in P.furn]+P.loose
 
 
-def record(scene, P, name, kind, outdoor=None):
+def record(scene, P, name, kind, outdoor=None, pieces=None):
     zones = [z for z in P.zones if not outdoor or z["zone"] == outdoor]
     Z = [dict(zone=z["zone"], lo=r4(z["lo"]), hi=r4(z["hi"]), floor=round((z["hi"][0]-z["lo"][0])*(z["hi"][1]-z["lo"][1]), 1), headroom=round(z["hi"][2]-z["lo"][2], 2)) for z in zones]
     T = P.world() if not outdoor else np.array([z["lo"] for z in zones]+[z["hi"] for z in zones])[:, None]
     lo, hi = T.reshape(-1, 3).min(0), T.reshape(-1, 3).max(0)
     doors = []
     for i, d in enumerate(P.doors if not outdoor else []):
-        s = 1. if d["base"] != "AyOakLeaf" else 1.
         t = d["turn"]
-        a = [d["at"][0]-math.sin(t)*1.3*s, d["at"][1]+math.cos(t)*1.3*s, d["at"][2], t]
+        a = [d["at"][0]-math.sin(t)*1.3, d["at"][1]+math.cos(t)*1.3, d["at"][2], t]
         doors.append(dict(slot=d["slot"], base="ARG"+d["base"], kind="entry", leaves=1, partner=d["slot"][:-3] if d["slot"].endswith("/in") else d["slot"]+"/in", position=r4([*d["at"], t]), arrival=r4(a), clear=[1.4, 2.5], says=d["says"]))
+    if doors:
+        arrival = doors[0]["arrival"]
+    elif outdoor == "stage":
+        # Enter from the tiers, facing the screen. The centre has the upright.
+        arrival = r4([(lo[0]+hi[0])/2, hi[1]-.9, lo[2], math.pi])
+    else:
+        arrival = r4([*np.mean([zones[0]["lo"][:2], zones[0]["hi"][:2]], 0), zones[0]["lo"][2], 0])
     res = []
     for t in P.things:
-        role = "top" if t["top"] else dict(seat="seat", container="chest", store="store").get(t["role"], "store")
-        w, d, h = (t["top"][0], t["top"][1], .5) if t["top"] else t["size"]
-        res.append(dict(id=t["id"], role=role, position=r4([*t["at"][:2], t["at"][2]+(t["top"][2] if t["top"] else 0), t["turn"]]), extent=r4([w, d, h]), built=True))
+        piece = pieces[word(t)] if pieces else measure(t)
+        role = dict(seat="seat", container="chest").get(t["role"], "store")
+        x, y, z = t["at"]
+        turn = t["turn"]
+        dx, dy = piece["middle"]
+        c, s = math.cos(turn), math.sin(turn)
+        res.append(dict(id=t["id"]+"-foot", role=role, position=r4([x+c*dx-s*dy, y+s*dx+c*dy, z, turn]),
+                        extent=piece["size"], built=True))
     lights = [dict(kind="daylight" if any(w in q["fixture"] for w in ("day", "sun")) else "glow", id=q["id"], at=r4(q["at"]), radius=q["radius"], strength=round(min(1.6, q["watts"]/110), 2), colour=q["colour"], shadow=q["shadow"], fixture=q["fixture"]) for q in P.lights]
-    return dict(shell=name, slot=f"ayleid/{scene}", title=name, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", built=dict(by="the kit ayleid-white", holder=""), gives=GIVES[scene],
-                arrival=doors[0]["arrival"] if doors else r4([*np.mean([zones[0]["lo"][:2], zones[0]["hi"][:2]], 0), zones[0]["lo"][2], 0]), doors=doors, bounds=dict(lo=r4(lo), hi=r4(hi)), zones=Z, reserves=res, uses=[], serves=[], spots=[], held=[], walls=[], windows=[], plants=P.plants if not outdoor else [],
-                fires=P.fires, lights=lights, waters=[dict(outline=[r4(p) for p in w["outline"]], level=round(w["at"][2], 3), what=w.get("what", "")) for w in P.water], views={}, people=[], refs=[dict(id=f"ayleid/{name}/{i}", mesh="ARG"+k, type="DOOR" if k in ("AyLeaf", "AyOakLeaf", "AyBookDoor", "AyGeminDark") else "STAT", position=r4((x, y, z)), yaw=round(a, 5)) for i, (k, x, y, z, a) in enumerate(P.refs)] if not outdoor else [])
+    return dict(shell=name, ref_units_per_metre=70, ref_turns="clockwise radians", slot=f"ayleid/{scene}", title=name, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", built=dict(by="the kit ayleid-white", holder=""), gives=GIVES[scene],
+                arrival=arrival, doors=doors, bounds=dict(lo=r4(lo), hi=r4(hi)), zones=Z, reserves=res, uses=[], serves=[], spots=[], held=[], walls=[], windows=[], plants=P.plants if not outdoor else [],
+                fires=P.fires, lights=lights, waters=[dict(outline=[r4(p) for p in w["outline"]], level=round(w["at"][2], 3), what=w.get("what", "")) for w in P.water], views={}, people=[], refs=[dict(id=f"ayleid/{name}/{i}", mesh="ARG"+k, type="DOOR" if k in ("AyLeaf", "AyOakLeaf", "AyBookDoor", "AyGeminDark") else "STAT", position=r4((70*x, 70*y, 70*z)), yaw=round(-a, 5)) for i, (k, x, y, z, a) in enumerate(P.refs)] if not outdoor else [])
 
 
 def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
     d = ground.HERE/"draft"/sort/name
     d.mkdir(parents=True, exist_ok=True)
-    rec = record(scene, P, name, kind, outdoor)
+    shell, pieces = register(P, name)
+    rec = record(scene, P, name, kind, outdoor, pieces)
     if outdoor:
         rec["world"] = [round((ground.AT[scene][0])*70, 1), round(ground.AT[scene][1]*70, 1), 0.]
         z = next(z for z in P.zones if z["zone"] == outdoor)
         m = (np.array(z["lo"][:2])+z["hi"][:2])/2
-        sol = [s for s in P.world(True) if np.hypot(*(s[0][:2]-m)) < 12]
+        sol = [s for s in shell.world(True) if np.hypot(*(s[0][:2]-m)) < 12]
     else:
-        sol = P.world(True)
-        np.save(d/"shell.npy", P.world())
+        sol = shell.world(True)
+    np.save(d/"shell.npy", shell.world())
     write(d/"room.json", rec)
     check.write_solids(d/"solids.json", sol)
     rows = furniture(P)
-    body = dict(room=name, kind=kind, about=rec["gives"], things=rows, left_free=P.free)
+    body = dict(room=name, kind=kind, about=SPACES[scene][3] if outdoor else rec["gives"], things=rows, left_free=P.free)
+    if any(t["key"] == "AyBowlStand" for t in P.things):
+        body["fixed"] = dict(ARGAyBowlStand="The basin, stem and foot form one piece of carved stone.")
     write(d/"furnish.json", body)
     return d
 
@@ -80,17 +174,20 @@ def shapes(d):
 
 
 def main(want):
+    faults = 0
     for s in want or ROOMS:
         M = importlib.import_module(s)
         todo = [(M.inside(), ROOMS[s], KIND[s], "rooms", None)]
         if s in SPACES:
-            todo.append((M.outside(), SPACES[s][0], "home", "outdoors", SPACES[s][1]))
+            todo.append((M.outside(), SPACES[s][0], "ring" if s == "theatre" else "home", "outdoors", SPACES[s][1]))
         for P, name, kind, sort, out in todo:
             d = fold(s, P, name, kind, sort, out)
             print("==", name)
-            check.main([str(d)])
+            faults += check.main([str(d)])
+    return int(bool(faults))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    status = main(sys.argv[1:])
     print(len(Place.PIECES), "pieces")
+    sys.exit(status)

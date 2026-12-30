@@ -138,7 +138,7 @@ class Halls(Place):
         dx, dy = SIDES[side]
         t = TURN[side]
         x, y = cell[0]*B+dx*B/2+math.cos(t)*along, cell[1]*B+dy*B/2+math.sin(t)*along
-        self.put("AyLampWall", works_ay.lamp_wall, x, y, c["z"]+z, t)
+        self.put("AyWelkWall", works_ay.lamp_wall, x, y, c["z"]+z, t)
         self.light((x-dx*.42, y-dy*.42, c["z"]+z+.25), watts=watts, radius=6.5, why="welkynd lamp")
 
     def top(self, z0, z1, x, y, t, kind, both=False):
@@ -220,6 +220,16 @@ class Halls(Place):
                         self.top(min(a, b), max(a, b), ex, ey, TURN[side], "top")
         self._piers()
         return self
+
+    def bearing(self, *cells):
+        """Swap only fractured slabs under specified furniture bays after layout."""
+        for i,(key,x,y,z,a) in enumerate(self.refs):
+            if key.startswith("AyFloorCrack") and (round(x/B),round(y/B)) in cells:
+                seed = int(key[-1])
+                name = f"AyFloorSlab{seed}"
+                if name not in Place.PIECES:
+                    Place.PIECES[name] = bays.floor("slab", seed)
+                self.refs[i] = (name,x,y,z,a)
 
     def _piers(self):
         """A pier on every line where walls meet: half between two bays, a quarter in a corner, three quarters round one."""

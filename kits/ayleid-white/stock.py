@@ -14,11 +14,13 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/"core"))
 from lite import craft, mesh  # noqa: E402
-from sheets import fibre, metal, wood  # noqa: E402
+from sheets import fibre, metal, wood, leaf  # noqa: E402
 
 WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF = ("AyWhite", "AyPave", "AyTrim", "AyWelk", "AyMetal", "AyDark", "AySilt", "AyCover", "AyBook", "AyLeaf")
 WORN, FOX = "AyWorn", "AyFox"
 BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH = ("AyBrick", "AyPlaster", "AyTile", "AyWood", "AyPane", "AyFibre", "AyCloth")
+FOLIAGE = leaf.Leaf(low=(38, 58, 30), high=(96, 122, 60), bloom=(206, 214, 226),
+                     flowers=.35, plants=(*leaf.PLANTS[:5], "mat", "trails", "posy"))
 OWN = (WHITE, PAVE, TRIM, WELK, METAL, DARK, SILT, COVER, BOOK, LEAF, WORN, FOX, BRICK, PLASTER, TILE, WOOD, PANE, FIBRE, CLOTH)
 mesh.TILE.update({WHITE: 4., PAVE: 4., TRIM: 4., WELK: 1., METAL: 1., DARK: 3.2, WORN: 3.2, FOX: 1., SILT: 4., COVER: 4., BOOK: 2., LEAF: 1., BRICK: 4., PLASTER: 4., TILE: 4., WOOD: 2., PANE: 1., FIBRE: 2., CLOTH: 4.})
 _f = "Ayleid\\"

@@ -1,0 +1,205 @@
+{
+ "shell": "StageFloor",
+ "ref_units_per_metre": 70,
+ "ref_turns": "clockwise radians",
+ "slot": "ayleid/theatre",
+ "title": "StageFloor",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the kit ayleid-white",
+  "holder": ""
+ },
+ "gives": "a power from the last keystone; the lord's chest; the Enchanter's table",
+ "arrival": [
+  0.0,
+  4.1,
+  4.615,
+  3.1416
+ ],
+ "doors": [],
+ "bounds": {
+  "lo": [
+   -5.0,
+   -5.0,
+   4.615
+  ],
+  "hi": [
+   5.0,
+   5.0,
+   10.615
+  ]
+ },
+ "zones": [
+  {
+   "zone": "stage",
+   "lo": [
+    -5.0,
+    -5.0,
+    4.615
+   ],
+   "hi": [
+    5.0,
+    5.0,
+    10.615
+   ],
+   "floor": 100.0,
+   "headroom": 6.0
+  }
+ ],
+ "reserves": [
+  {
+   "id": "upright-foot",
+   "role": "store",
+   "position": [
+    0.0,
+    0.4,
+    4.615,
+    0.0
+   ],
+   "extent": [
+    1.24,
+    1.24,
+    2.495
+   ],
+   "built": true
+  },
+  {
+   "id": "singers-foot",
+   "role": "seat",
+   "position": [
+    -4.35,
+    -2.7,
+    4.615,
+    -1.5708
+   ],
+   "extent": [
+    1.6,
+    0.46,
+    0.445
+   ],
+   "built": true
+  },
+  {
+   "id": "singers-oil-foot",
+   "role": "store",
+   "position": [
+    -4.35,
+    -4.1,
+    4.615,
+    0.0
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "players-foot",
+   "role": "seat",
+   "position": [
+    4.35,
+    -2.7,
+    4.615,
+    1.5708
+   ],
+   "extent": [
+    1.6,
+    0.46,
+    0.445
+   ],
+   "built": true
+  },
+  {
+   "id": "players-oil-foot",
+   "role": "store",
+   "position": [
+    4.35,
+    -4.1,
+    4.615,
+    0.0
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": true
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "a-0",
+   "at": [
+    6.42,
+    -10.0,
+    7.3
+   ],
+   "radius": 6.0,
+   "strength": 0.45,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "a crystal in the way"
+  },
+  {
+   "kind": "glow",
+   "id": "welkynd-1",
+   "at": [
+    4.4,
+    1.6,
+    5.4
+   ],
+   "radius": 5,
+   "strength": 0.36,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "welkynd grown through the stage"
+  },
+  {
+   "kind": "glow",
+   "id": "welkynd-2",
+   "at": [
+    -4.3,
+    2.2,
+    5.4
+   ],
+   "radius": 5,
+   "strength": 0.36,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "welkynd grown through the stage"
+  }
+ ],
+ "waters": [],
+ "views": {},
+ "people": [],
+ "refs": [],
+ "world": [
+  0.0,
+  0.0,
+  0.0
+ ]
+}

@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image, ImageDraw
 
-from stock import HERE
+from stock import HERE, FOLIAGE
 from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, wood
 
 OUT = HERE/"draft"/"maps"
@@ -213,7 +213,7 @@ ALL = dict(
     AyWorn=worn,
     AySilt=lambda: plain(plaster.plaster(plaster.Plaster(base=(128, 124, 112), under=(96, 92, 82), beneath="mud", trowel=0., wave=.012, drift=.12, flaked=0., fallen=0., cracks=.55, mends=0., shine=.3, seed=17))),
     AyCover=lambda: (*cliff.cover(3), None),
-    AyLeaf=lambda: _leaf(leaf.leaf(leaf.Leaf(low=(38, 58, 30), high=(96, 122, 60), bloom=(206, 214, 226), flowers=.35, plants=leaf.PLANTS))),
+    AyLeaf=lambda: _leaf(leaf.leaf(FOLIAGE)),
     AyBrick=lambda: plain(masonry.stone(masonry.Stone(base=(146, 82, 58), pale=(178, 112, 82), joint=(120, 108, 92), others=(((120, 62, 46), .3), ((160, 104, 72), .2)), grain="rock_01", high=(.070, .078), long=(.21, .25), gap=.011, deep=.006, proud=.004, corner=.006, chips=.6, moss=.22, runs=.4, vary=.8, seed=51))),
     AyPlaster=lambda: plain(plaster.plaster(plaster.Plaster(base=(206, 170, 112), under=(150, 124, 92), beneath="brick", beneathcolour=(140, 80, 58), flaked=.22, fallen=.06, runs=.5, damp=.6, moss=.35, seed=53))),
     AyTile=lambda: plain(roof.roof(roof.Roof(base=(152, 74, 48), moss=.45, broken=.12, seed=55))),

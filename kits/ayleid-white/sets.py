@@ -67,7 +67,7 @@ def bowl_stand():
     """A shallow white dish on a stem, for oil or for hands: waist high."""
     from lite.mesh import Mesh
     m = Mesh()
-    bays.spun(m, (0, 0, 0), [(.22, 0, "plain"), (.20, .07, "mould"), (.08, .16, "mould"), (.07, .62, "flutes"), (.13, .70, "mould"), (.40, .86, "wells"), (.42, .90, "plain"), (.37, .90, "plain"), (.02, .80, "plain")], 14)
+    bays.spun(m, (0, 0, 0), [(.22, 0, "plain"), (.20, .07, "mould"), (.08, .16, "mould"), (.07, .62, "flutes"), (.13, .70, "mould"), (.40, .86, "wells"), (.42, .90, "plain"), (.37, .90, "plain"), (.33, .81, "plain"), (0., .81, "plain")], 14)
     m.solid((0, 0, .43), (.42, .42, .86))
     return m
 
@@ -93,11 +93,11 @@ PIECES = dict(
     urn=("AyUrn", urn, .52, "store", None, (.7, .7, 1.), "held ayleid jar: a record only, brown and rough"),
     shard=("AyUrnBroken", lambda: urn(1, True), .52, "store", None, (.7, .7, .8), "held ayleid jar: a record only, brown and rough"),
     bearer=("AyBearer", bearer, .66, "dressing", None, (1.04, .95, 2.54), "held statues are of the Nine or of Nords"),
-    bowl=("AyBowlStand", bowl_stand, .56, "dressing", (.5, .5, .81), (.84, .84, .9), "held braziers are Nordic iron"),
+    bowl=("AyBowlStand", bowl_stand, .56, "dressing", (.44, .44, .81), (.84, .84, .9), "held braziers are Nordic iron"),
     plinth=("AyPlinthPlain", lambda: W.plinth(.7, .95), .56, "table", (.6, .6, .95), (.86, .86, .95), "held pedestals are Nordic"),
-    lamp=("AyLampStand", W.lamp_stand, .50, "light", None, (.5, .5, 1.85), "held chandeliers hang from 6 m"),
+    lamp=("AyWelkStand", W.lamp_stand, .50, "light", None, (.5, .5, 1.85), "held chandeliers hang from 6 m"),
     chest=("AyCoffer", W.coffer, .50, "container", None, (1.2, .7, .75), "held ayleid reliquary: a record only"),
-    wreck=("AyPressFallen", fallen_press, .0, "dressing", None, (2., 1.6, .4), "nothing held is broken white stone"))
+    wreck=("AyPressFallen", fallen_press, .5, "dressing", None, (2., 1.6, .4), "nothing held is broken white stone"))
 
 # set: [(piece, [what may lie on it], the goods' kind, why)]
 SETS = dict(
@@ -131,6 +131,13 @@ def dress(h, zone, what, share=.6, owner="free", lock=0, most=99):
         if word == "press" and kind == "arch":
             out += .02
         side = g.uniform(-.25, .25)
+        # Leave the pier and the approach to a neighbouring bay clear.
+        if word in ("seat", "bench"):
+            out = max(out, .56)
+        along = [(a["at"][0]-x)*ny-(a["at"][1]-y)*nx for a in h.things
+                 if math.dist(a["at"], [x, y, zz]) < 2.1]
+        if along:
+            side = -.63 if min(along, key=abs) > 0 else .63
         px, py = x+nx*out+ny*side, y+ny*out-nx*side
         id = f"{zone.replace(' ', '-')}-{word}-{used}"
         h.thing(id, key, make, px, py, zz, turn, role=role, top=top, size=size, why=why, tried=tried, owner=owner, lock=lock)

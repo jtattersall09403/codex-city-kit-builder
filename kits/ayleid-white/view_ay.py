@@ -89,7 +89,7 @@ class Look(Stage):
             else:
                 L = self.b.data.lights.new("lamp", "POINT")
                 L.shadow_soft_size = .12
-                L.use_shadow = True
+                L.use_shadow = q.get("shadow", False) if not self.inside else True
             L.energy, L.color = q["watts"], q["colour"]
             o = self.b.data.objects.new("lamp", L)
             o.location = q["at"]
@@ -100,6 +100,7 @@ class Look(Stage):
             for q in fire.lights(P.fires):
                 L = self.b.data.lights.new("fire", "POINT")
                 L.energy, L.color, L.shadow_soft_size = 45.*(q.get("radius", 4.)/3.7), (1., .60, .28), .12
+                L.use_shadow = self.inside
                 o = self.b.data.objects.new("fire", L)
                 o.location = q["at"]
                 self.s.collection.objects.link(o)

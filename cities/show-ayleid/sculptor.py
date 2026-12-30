@@ -35,8 +35,8 @@ def outside():
     P.put("AySilt", lambda: W.silt(14, -27, 34, -8, lambda x, y: float(ground.ground(220+x, y))+.10+.75*math.exp(-((x-24)**2+(y+17)**2)/40)-.5*(1-math.exp(-((x-24)**2+(y+17)**2)/70)), 1, -9), 0, 0, 0)
     for x, y in ((25.7, -16.6), (21.2, -16.4)):
         P.put("AyClusterB", lambda: W.cluster(2, 1.2), x, y, float(ground.ground(220+x, y))+.6), P.light((x, y, 3.2), watts=60, radius=6, why="shining stones the diggers uncovered")
-    P.put("AyLampStand", W.lamp_stand, 2.2, -4.2, DEEP), P.light((2.2, -4.2, DEEP+1.8), watts=90, radius=7, why="a crystal in its cup")
-    P.put("AyLampStand", W.lamp_stand, -2.2, -4.2, DEEP), P.light((-2.2, -4.2, DEEP+1.8), watts=90, radius=7, why="a crystal in its cup")
+    P.put("AyWelkStand", W.lamp_stand, 2.2, -4.2, DEEP), P.light((2.2, -4.2, DEEP+1.8), watts=90, radius=7, why="a crystal in its cup")
+    P.put("AyWelkStand", W.lamp_stand, -2.2, -4.2, DEEP), P.light((-2.2, -4.2, DEEP+1.8), watts=90, radius=7, why="a crystal in its cup")
     P.put("AyRubble7", lambda: W.rubble(1.4, 12, 7), -2.2, 2.8, DEEP)
     for i in range(5):
         a = (.7, 1.9, 3.0, 4.2, 5.6)[i]

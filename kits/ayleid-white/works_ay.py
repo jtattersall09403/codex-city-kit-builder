@@ -792,8 +792,31 @@ def stage_bay(kind="grate", seed=0):
         a = Mesh()
         parts.panel(a, Face((bays_B/2, 0, 0), (-bays_B/2, 0, 0), (bays_B/2, 0, H), (-bays_B/2, 0, H)), WHITE, [])
         m.add(a, (0, -.5, 0), math.pi)
+    if kind == "grate":
+        # The leaf springs from the central bar. Each tip ends in the reveal.
+        opening = bone(1.7, 2.9)[1:11]
+        for i in range(5):
+            z = .69 + i*.44
+            w = np.interp(z+.51-.50, opening[:,1], opening[:,0])+.035
+            for q in (-1, 1):
+                line = [(0., -.094, z), (.17*q, -.060, z+.23),
+                        (.48*q, -.036, z+.31), (w*q, -.075, z+.51)]
+                craft.bent(m, np.asarray(line), .057, .048, BRONZE, "strap",
+                           up=(0,1,0), arris=0., taper=.68, col=1.25)
+    else:
+        # Bridge the reveal between the two independently snapped floor runs.
+        slab(m, TRIM, -.83, -.62, .83, .12, -.15, .002, .018, row=band("wells"))
+        m.solid((0,-.25,-.08),(1.66,.74,.16))
     m.add(strip_("top", True), (0, 0, H))
     slab(m, TRIM, -bays_B/2, -.62, bays_B/2, .30, H+1.5, H+1.72, .03, row=band("plain"))
+    if seed:
+        from lite import climber
+        from stock import FOLIAGE, LEAF, leaf
+        green = climber.Look(cells=leaf.cells(FOLIAGE), leaf=LEAF, stem=TRIM,
+                             full=.77, flower=.22, size=1.16)
+        front = bays.face(z1=H+1.72)
+        climber.spill(m, front, .05, (2.95 if seed%2 else 1.6), green,
+                      drop=1.7+.48*seed, over=.30, seed=seed+15)
     return m
 
 
