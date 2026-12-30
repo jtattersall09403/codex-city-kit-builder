@@ -187,7 +187,7 @@
    -10,
    -194,
    77,
-   7,
+   5,
    5
   ]
  },
@@ -491,6 +491,18 @@
    330
   ]
  },
+ "ARGKoGateRingG": {
+  "model": "Argonia\\Kothringi\\ARGKoGateRingG.nif",
+  "sig": "STAT",
+  "obnd": [
+   2265,
+   -1,
+   -36,
+   2441,
+   642,
+   190
+  ]
+ },
  "ARGKoGateRing": {
   "model": "Argonia\\Kothringi\\ARGKoGateRing.nif",
   "sig": "STAT",
@@ -676,10 +688,10 @@
   "sig": "STAT",
   "obnd": [
    -55,
-   -53,
+   -54,
    -6,
    55,
-   53,
+   55,
    97
   ]
  },
@@ -687,12 +699,24 @@
   "model": "Argonia\\Kothringi\\ARGKoHearthCold.nif",
   "sig": "STAT",
   "obnd": [
+   -56,
    -53,
-   -52,
    -6,
-   52,
-   54,
+   56,
+   57,
    23
+  ]
+ },
+ "ARGKoIdol": {
+  "model": "Argonia\\Kothringi\\ARGKoIdol.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -13,
+   -9,
+   29,
+   30,
+   59
   ]
  },
  "ARGKoHouseIn": {
@@ -723,7 +747,7 @@
   "model": "Argonia\\Kothringi\\ARGKoHouseDress.nif",
   "sig": "STAT",
   "obnd": [
-   -197,
+   -196,
    -212,
    -2,
    220,
@@ -784,7 +808,7 @@
   "sig": "STAT",
   "obnd": [
    -499,
-   13,
+   12,
    -113,
    11,
    490,
@@ -1024,10 +1048,10 @@
   "sig": "STAT",
   "obnd": [
    -575,
-   -290,
+   -457,
    -19,
    533,
-   493,
+   549,
    700
   ]
  },
@@ -1935,10 +1959,10 @@
   "model": "Argonia\\Kothringi\\ARGKoCellarDress.nif",
   "sig": "STAT",
   "obnd": [
-   -218,
-   -222,
+   -221,
+   -227,
    23,
-   222,
+   224,
    265,
    247
   ]
@@ -1971,11 +1995,11 @@
   "model": "Argonia\\Kothringi\\ARGKoHearthG.nif",
   "sig": "STAT",
   "obnd": [
+   -63,
    -62,
-   -60,
    -6,
-   62,
-   61,
+   65,
+   58,
    97
   ]
  },
@@ -2043,7 +2067,7 @@
   "model": "Argonia\\Kothringi\\ARGKoWeaverDress.nif",
   "sig": "STAT",
   "obnd": [
-   -220,
+   -223,
    -189,
    0,
    228,
@@ -2056,10 +2080,10 @@
   "sig": "STAT",
   "obnd": [
    -47,
-   -44,
-   -5,
-   47,
-   44,
+   -43,
+   -6,
+   48,
+   48,
    97
   ]
  },
@@ -2091,7 +2115,7 @@
   "model": "Argonia\\Kothringi\\ARGKoBlade.nif",
   "sig": "STAT",
   "obnd": [
-   -173,
+   -144,
    -74,
    -36,
    408,
@@ -2103,7 +2127,7 @@
   "model": "Argonia\\Kothringi\\ARGKoBlade2.nif",
   "sig": "STAT",
   "obnd": [
-   -173,
+   -144,
    -72,
    -36,
    408,
@@ -2115,10 +2139,10 @@
   "model": "Argonia\\Kothringi\\ARGKoBladeBroken.nif",
   "sig": "STAT",
   "obnd": [
-   -173,
+   -144,
    -73,
    -36,
-   196,
+   167,
    64,
    510
   ]
@@ -2139,10 +2163,10 @@
   "model": "Argonia\\Kothringi\\ARGKoBladeTip.nif",
   "sig": "STAT",
   "obnd": [
-   -122,
+   -103,
    -36,
    -8,
-   128,
+   109,
    415,
    50
   ]
@@ -2272,10 +2296,10 @@
   "sig": "STAT",
   "obnd": [
    -61,
-   -59,
+   -63,
    -6,
    61,
-   59,
+   62,
    97
   ]
  },
@@ -2320,7 +2344,7 @@
   "sig": "STAT",
   "obnd": [
    -127,
-   -184,
+   -183,
    -13,
    221,
    199,
@@ -2332,10 +2356,10 @@
   "sig": "STAT",
   "obnd": [
    -200,
-   20,
+   18,
    -2,
    196,
-   1051,
+   1052,
    335
   ]
  },
@@ -2452,7 +2476,7 @@
   "sig": "STAT",
   "obnd": [
    -124,
-   -119,
+   -118,
    -15,
    124,
    123,
@@ -2464,7 +2488,7 @@
   "sig": "STAT",
   "obnd": [
    -99,
-   -94,
+   -93,
    -15,
    95,
    97,

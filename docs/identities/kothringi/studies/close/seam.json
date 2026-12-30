@@ -1,5 +1,5 @@
 {
- "leave": "the man in the yard; the jar-shaped kilns",
+ "leave": "the man in the yard; the jar-shaped kilns | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "7ac6d8925aa9e338d92dc85890a84e651375a7afd1a339f32cd6541ad24893b5",
  "renders": [
   "seam-1.jpg",
@@ -8,14 +8,14 @@
   "seam-4.jpg"
  ],
  "renders_sha": [
-  "30e831b4f01b43ba2efcf7f8efaca3ae5d919865ea0be4d7a435698e279e6b3d",
-  "426bfc0b97c1eb8033f4d69f518996b93fc91c2453b8f70e8a0dc42e89f07527",
-  "643717f9977fe394eed91795543ce5900ccabb6f3471cad301f20c03ae6658dd",
-  "65ec893c4fa498ce1640462b030de0e38ddcf553421d4bd67b54e43d1a6462c5"
+  "5dced3f41c106693cc42669848ada307521be16750bd1f0bacad4135f9f2ef85",
+  "70c27d847a27448f3cfb32060b87c830d84407c825a249940841d3a42b2f6ae4",
+  "a938fe7c2a146fd02c658a58c1b1776dc825c5d65a32b5efdd741d0e8e3b6f03",
+  "52ce946e6d8f7ac4c7e85347a3a28283a89185903398e1897da2c804f5fd255d"
  ],
  "whole": {
-  "says": "The set piece reads well: cliff, stairs, pillars, bell and chime racks are close. Study is richer in deep cracked rock ledges with dense ivy and ferns, in the kilns (fired mouth, stone arch, woodpile, cart, sacks) and in yard clutter; ours cliff is a shallow streaked texture and the kilns are flat faceted caps with a heap of loose blocks for a mouth.",
-  "score": 70
+  "says": "Cliff, stair, forge cave, pillars, bell and chime racks all read well. Study richer in deeply fissured rock with thick ivy, in the kilns (arched fired mouth, woodpile, cart) and the forge dressing; ours cliff is a shallow tiled texture with thin plant strips and the kilns are caps on stone drums with loose blocks for a mouth.",
+  "score": 73
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "cliff with strands of ivy and dark roots, trees",
-   "says": "study richer: deep fissured blocks, thick ivy mass; ours a smooth bulge with stretched strata, thin separate strands, roots as flat dark strips",
-   "score": 64
+   "there": "flat cliff face with small applied ledges, thin vine strips, flat brown roots",
+   "says": "study has deep fissured blocks and a thick ivy mass; ours a flat plane with repeating knobs, sparse strands, roots like straps",
+   "score": 67
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "cliff face with hanging creeper strips and patches",
-   "says": "study richer: crack depth and ledges, dense leafy curtain, fern lip, branching root mass; ours shallow texture, flat stuck-on green patches",
-   "score": 62
+   "there": "cliff face with small ledges, hanging strips, flat green patches, few roots",
+   "says": "crack depth, leafy curtain, fern lip and branching root mass much richer in study",
+   "score": 66
   },
   {
    "square": "A3",
@@ -56,17 +56,17 @@
     3.8
    ],
    "render": 1,
-   "there": "cliff top, timber screen, red awning, lit door",
-   "says": "study richer: ferns on the lip, root fall, two awnings; ours rock relief soft, foliage sparse cards",
-   "score": 70
+   "there": "cliff top with blocky ledges, trees, long roots, plank screen, red awning",
+   "says": "ledges read better here; no fern lip or dense root fall, one awning only visible, roots smooth tubes",
+   "score": 73
   },
   {
    "square": "A4",
    "shows": "sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "sky and free trees",
-   "says": "not counted: only sky and free-standing trees",
+   "there": "sky and trees",
+   "says": "not counted: sky and free-standing trees only",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.2
    ],
    "render": 1,
-   "there": "cliff, mine frame, screen, pillar, green lamp",
-   "says": "mine frame and pillar close; study richer in ledges and cracked relief, blue awning, jar; ours smoother rock",
-   "score": 74
+   "there": "timber mine mouth with hanging pieces, green-stained rock, stone pillar, plank wall",
+   "says": "mouth and pillar equal; rock smoother with no overhanging slot ledge, no blue awning",
+   "score": 76
   },
   {
    "square": "B2",
@@ -93,9 +93,9 @@
     6.8
    ],
    "render": 1,
-   "there": "forge recess with blue awning and pale hood, stairs, red awning",
-   "says": "study richer: riveted copper hood, shelving in the recess, lantern, rail posts, steam; ours hood a flat pale cone like a lamp shade and the recess empty",
-   "score": 65
+   "there": "forge cave with pale green hood, blue and red awnings, block parapet stair with rail, kiln caps",
+   "says": "study hood is riveted rusty metal with shelving and lantern; ours hood smooth and glossy like a lamp shade, recess bare, no lantern, no steam",
+   "score": 68
   },
   {
    "square": "B3",
@@ -107,8 +107,8 @@
     7.2
    ],
    "render": 1,
-   "there": "pillar, bell on A-frames, wall, door with rail and lamp",
-   "says": "equal or near: stonework, bell and frame as well made; study slightly more dressed around the door",
+   "there": "capped pillar, bell in A-frame, rubble wall, lit door with rail",
+   "says": "stonework, bell and frame as well made; door head a little plainer",
    "score": 90
   },
   {
@@ -121,8 +121,8 @@
     7.4
    ],
    "render": 1,
-   "there": "timber post racks with hanging chimes",
-   "says": "racks and chimes as well made; study a little finer in slender joints and chime variety",
+   "there": "racks of posts and beams hung with green chimes",
+   "says": "as well made; posts thicker and joints coarser",
    "score": 88
   },
   {
@@ -135,9 +135,9 @@
     8
    ],
    "render": 1,
-   "there": "mine door, plants, wall base, pillar foot",
-   "says": "study richer: woodpile, jar, deep ferns and leaves; ours door a blank dark hole, sparse plants",
-   "score": 62
+   "there": "dark mine door, pillar foot, stone step, lamp",
+   "says": "no woodpile at the wall foot, doorway a blank dark hole, base dressing sparse",
+   "score": 70
   },
   {
    "square": "C2",
@@ -149,9 +149,9 @@
     8.4
    ],
    "render": 1,
-   "there": "two earth-capped stone kilns with block mouths, jar",
-   "says": "shape not counted; study much richer: dressed arch with fire, firewood, cart, sacks; ours faceted flat-topped caps sit on stone drums with a seam, mouth is stacked loose blocks with no opening or fire",
-   "score": 40
+   "there": "two clay caps on stone drums, loose blocks stacked as a mouth, jar (shape not counted)",
+   "says": "no opening or fire, a visible seam where cap meets drum, blocks look dropped; no woodpile, cart or sacks",
+   "score": 43
   },
   {
    "square": "C3",
@@ -163,9 +163,9 @@
     8.4
    ],
    "render": 1,
-   "there": "jar, pillar, ring, path, frame feet, counter",
-   "says": "ring and frame close; study richer in jars, tools and odds at the kiln foot; ours few props",
-   "score": 74
+   "there": "pillar foot, jar, bell frame feet, stone ring, paved path, wall",
+   "says": "ring, feet and wall as rich; fewer odds at the kiln foot",
+   "score": 90
   },
   {
    "square": "C4",
@@ -177,10 +177,10 @@
     8.4
    ],
    "render": 1,
-   "there": "ring, posts, cart, grass",
-   "says": "comparable ring and posts; study richer in ferns and undergrowth, hung jars; ours bare ground, cart wheels plain discs",
-   "score": 74
+   "there": "stone ring, frame post, woven panel, jar, hand cart, posts",
+   "says": "comparable; cart wheels are plain discs",
+   "score": 82
   }
  ],
- "whole_sha": "09501ab479028af270f3a8755c19382319c9799695c910e0a3145d16ff1f9192"
+ "whole_sha": "a1108fb4d8b7282ad13091805b5f7542217bd806f03df36017d559d2dd99b244"
 }

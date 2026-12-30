@@ -1,17 +1,17 @@
 {
- "leave": "the flat strips for chimes: ours are tubes",
+ "leave": "the flat strips for chimes: ours are tubes | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "34bae202c674ea7994bcab83f34873c31b55e6b98b582a549a53b188497132a1",
  "renders": [
   "deep-7.jpg",
   "deep-5.jpg"
  ],
  "renders_sha": [
-  "8ccf4af9dffeb3c93c59ab95634056999fd7a7e40986c8eb54957127f033c3c2",
-  "bca36a7061aceb112e7c271cb4dd1929eea445103b8e6c1a7223ee22b00b24b4"
+  "65de32f683ccb1cebf43e289b8ac00c228f99bb36b8e6d24ffa9af0d73afb21f",
+  "161cf32b686a0c7d187a535a9ea655ed77c091ac404ea2b54ed60993b4d6d1a8"
  ],
  "whole": {
-  "score": 52,
-  "says": "Study is richer by far: stones with their own depth, wear and grit, carved grave slabs with bones and vessels, chimes with chain and beads, a lit shaft. Ours is one flat crazy-paving wall sheet round vault and walls, plain slabs, almost bare niches."
+  "score": 53,
+  "says": "Arches, niches, window and flagged floor are built. Study stone has depth, grit and wear, carved grave slabs with bones and vessels, chimes on chain with bead strings. Ours is one flat crazy-paving sheet over walls and vault, blank slabs, smooth tubes and nearly empty niches."
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "The same upper left wall and a corner of the window arch",
-   "says": "Study has separate projecting stones, broken faces, moss. Ours is a flat tiled sheet of puzzle shapes with thin even grooves, stretched and repeated; the arch stones cut into it with sawtooth edges.",
-   "score": 48
+   "there": "The same upper left wall with the window arch stones at the corner",
+   "says": "Study stones project, each with a broken face, moss and grit. Ours is a flat sheet of puzzle shapes with even black grooves; the arch stones cut into it as loose facets.",
+   "score": 45
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4
    ],
    "render": 2,
-   "there": "Rib arch of wedge stones with coursed vault and far chimes",
-   "says": "Study wedge stones are chipped, mortared, varied, with roots. Ours are flat faceted blocks with a uniform speckle, hard joins to the wall sheet, no roots, no wear.",
-   "score": 52
+   "there": "Rib arch of wedge stones, vault behind, far chimes",
+   "says": "Wedge stones are built and have some thickness, but flat-faced with one speckle, no chips, mortar or roots; the vault behind is the flat paving sheet.",
+   "score": 58
   },
   {
    "square": "A3",
@@ -53,7 +53,7 @@
    ],
    "render": 1,
    "there": "Near chime row on its beam",
-   "says": "Tubes (shape left out on purpose) are smooth plain cylinders, one flat colour each, on thin wire: no chain links, bead strings, verdigris mottling or cut mouths with depth.",
+   "says": "Tubes (shape left out on purpose) are plain cylinders with two collars, one flat colour each, on thin rods: no chain links, bead strings or verdigris and rust mottling.",
    "score": 48
   },
   {
@@ -67,7 +67,7 @@
    ],
    "render": 1,
    "there": "The same chime row, right half",
-   "says": "No beads, chain or patina; straight identical rods with a banded sheen against a plain iron bar.",
+   "says": "No beads, chain or patina; identical straight rods and a plain rusty bar.",
    "score": 48
   },
   {
@@ -80,8 +80,8 @@
     7
    ],
    "render": 1,
-   "there": "Round-headed window of loose dressed blocks",
-   "says": "Study has a deep reveal of fitted stones and a view across a cold lit shaft. Ours is a ring of stepped blocks with gaps, floating proud of the wall, and a stretched stone texture behind: no depth, no shaft.",
+   "there": "Round-headed window of blocks with a sill",
+   "says": "Study has a deep fitted reveal and a view into a lit shaft. Ours is a ring of loose blocks with gaps and crossing faces standing proud of the wall, the stretched wall sheet filling the back: no depth or shaft.",
    "score": 40
   },
   {
@@ -94,8 +94,8 @@
     8.8
    ],
    "render": 2,
-   "there": "Window jamb and pier with passage beyond",
-   "says": "Study has tall dressed piers with mouldings, a narrow lit window and sill. Ours is stacked rough boxes with a jagged head, textured flat, meeting the wall anyhow.",
+   "there": "Window jamb, pier and the passage beyond",
+   "says": "Study has tall coursed piers and a narrow window with mouldings and sill. Ours is stacked speckled boxes with a jagged head, meeting the flat wall anyhow.",
    "score": 45
   },
   {
@@ -108,9 +108,9 @@
     7
    ],
    "render": 2,
-   "there": "Grave bays with slabs, a pier and a candle",
-   "says": "Study has framed carved slabs, open niches with skull, dish, lamps and bracket. Ours is plain rough rectangles stuck flat on the wall, black voids, a candle on the floor, a brown dome.",
-   "score": 35
+   "there": "Grave bays with shelves, pier and a candle",
+   "says": "Frames and shelves are now built, but the slabs are blank and rough, the shelves bare, no arched lamp niche, skull, dish or bracket; the pier has light leaking through its joints.",
+   "score": 42
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.6
    ],
    "render": 2,
-   "there": "Two-slab grave bay seen close",
-   "says": "No carved hands, no projecting frame or shelf stones, no bones: one blank noisy slab with a soft-edged ledge.",
-   "score": 28
+   "there": "One grave bay seen close",
+   "says": "A plain framed slab and two ledges in one noisy grain: no carved hands, no jointed frame stones, no offerings or bones.",
+   "score": 34
   },
   {
    "square": "C1",
@@ -137,8 +137,8 @@
    ],
    "render": 2,
    "there": "Window jamb and sill over the coursed wall",
-   "says": "Study sill is deep worn blocks. Ours has a thin sheet of floor texture as sill, jamb blocks of smeared speckle, no thickness.",
-   "score": 38
+   "says": "Sill is one smooth slab and jambs are speckled blocks; no worn edges, deep courses or grime; paper-like sheets lie in the opening.",
+   "score": 40
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Sill wall foot and floor edge",
-   "says": "Study has deep coursed blocks, a pier foot and grit in the corner. Ours is a flat stone sheet with a visible break in the mesh, wall meeting floor with nothing.",
-   "score": 45
+   "there": "Sill, wall foot and floor edge",
+   "says": "Flat stone sheet meets the floor with no pier, footing or grit; a single large bright leaf stands in for litter.",
+   "score": 46
   },
   {
    "square": "C3",
@@ -165,8 +165,8 @@
    ],
    "render": 1,
    "there": "Flagged floor and bench ends",
-   "says": "Flags are near: good joints and moss. No loose grit, pebbles, wet patch or chipped edges; flatter relief.",
-   "score": 72
+   "says": "Flags, joints and moss are close. No loose grit, pebbles, chips or wet patch; flatter relief.",
+   "score": 70
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Low niches and bench with a wicker box and candle",
-   "says": "Study has built niche piers, coursed bench, skull, urn, beads. Ours is a dark hole cut in the wall sheet, thin kerb slabs, a box on a block, little in the niches.",
+   "there": "Low niches and bench with a wicker box",
+   "says": "Study has built niche piers, coursed bench, skull, urn and beads. Ours has thin slab legs, a dark gap, a box on a block and little in the niches.",
    "score": 34
   }
  ],
- "whole_sha": "bfe811b8c0b464151501fb7abaea95c035560b2bb4a5f791a84cfcc133ad249c"
+ "whole_sha": "512dd62e9e9c6733c2b20b1f95985c7bfd2e4678d90a05ef27a046cd3448313f"
 }

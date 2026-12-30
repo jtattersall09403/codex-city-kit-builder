@@ -427,7 +427,7 @@ def founderdress():
         x, z = -1.35+.24*i, 1.86-.05*(i % 2)
         T.wire(m, [(x, 3.42, 2.36), (x, 3.42, z)], .007, sides=3)
         m.add(T.bell(.070+.016*i, clapper=False), (x, 3.42, z))
-    DR.hang(m, DR.herbs(1.1, 5, 4, .4), (-1.3, 1.5, 2.45), .5)
+    DR.hang(m, DR.herbs(1.1, 5, 4, .4), (.4, 2.75, 2.45), .1)
     DR.hang(m, DR.herbs(.9, 4, 9, .36), (1.2, 1.2, 2.45), -.4)
     m.add(T.curtain(.9, .55, 6, 4, .1), (-1.9, 1.05, 2.3), 1.2)
     return m
@@ -446,7 +446,7 @@ def mine(S):
     piece("MineB", lambda: Q.gallery(B2, 2.5, 1.35, [dict(side="r", s=4.4, w=1.5, h=1.1, z=.3, kind="niche", depth=.7)], seed=9, **kw)[0], big=True)
     piece("MineEnd", lambda: Q.cavern(2.6, 3.3, [dict(a=180, w=2.1, h=2.2)], 6, wild=.5, low=1.6, seg=16).add(Q.cavefloor(2.6, 4)), big=True)
     [site_dark(k) for k in ("MineA", "MineB", "MineEnd")]; piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
-    piece("PropM", lambda: G.prop(2.12, 1.9, 2, False)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
+    piece("PropM", lambda: G.prop(2.12, 1.9, 2, True)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
     piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
     R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.055, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
     piece("MineRoof", mineroof); R.put("MineRoof"); R.put("MineA"); R.put("MineB"); R.put("MineMouth", 0, .05, 0, math.pi)

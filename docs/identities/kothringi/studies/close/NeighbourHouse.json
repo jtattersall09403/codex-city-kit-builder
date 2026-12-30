@@ -1,15 +1,15 @@
 {
- "leave": "nothing",
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "5d86d76e6ac6e581001b9674ea3e222ce7ccaf744e281c3e56521aa7c159896e",
  "renders": [
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "44198863a8c71cfe2d128428061a6ade33c2ad4c67de087e35a531fcd59722c2"
+  "4c4a655c3fc93379fd328de64d32e80c95eec0139bd300848be8059fd8390886"
  ],
  "whole": {
-  "says": "Room reads well and close: broken plaster, flags, ropes, fire. Study is richer in lashed roof depth, fullness of the work corner (baskets, canes, spools, herbs, tools, stool) and in made soft things (rugs with fringe, cloth, blanket); ours bed, chests, pots and jars are smooth simple solids.",
-  "score": 66
+  "says": "Same room with loom, rope rail, shelves, hearth and bench, well furnished. Study richer: fibrous roof with red lashings, window, red wall hanging and lamp bracket, herbs and cane baskets, thick rope coils; ours has smooth thin roof rods, a bare left wall, flat-ringed coils, uniform hearth blocks.",
+  "score": 75
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cane roof, plank beam, stone band over plaster",
-   "says": "study richer: thick coil of rope, red lashings, straw in relief, window jamb; ours no coil, striped cane texture, stretched plank beam",
-   "score": 55
+   "there": "smooth roof rods, plank wall plate, flat stone band over plaster",
+   "says": "roof thin and unfibred with barely any lashing; no coil of twisted rope here and no window jamb; stone flatter",
+   "score": 65
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cane roof, herb rack, hanks on the beam",
-   "says": "study richer in lashed lattice and the looped hanks; ours hanks are identical flat strands with orange bands, herbs flat cards",
-   "score": 65
+   "there": "herb rack, rail hung with whipped rope hanks, stone band",
+   "says": "hanks well made but small and alike, roof smoother, no deep-set window with shutter",
+   "score": 74
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cane roof, tube chime, short hanks",
-   "says": "study richer: fibre sheaves and lashed lattice; ours hanks small and repeated, roof flat texture",
-   "score": 60
+   "there": "chime, rail with rope hanks, stone band, smooth roof",
+   "says": "study roof and fibre sheaves fuller and rougher; ours hanks thin and repeated",
+   "score": 72
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "beam with rope hanks, rings below",
-   "says": "rope well made; study richer in knotted long hanks, roof lashing and stone relief",
-   "score": 74
+   "there": "rail with long hanks and ring coils, stone band",
+   "says": "rope twist is good; roof and lashing poorer, stones flatter",
+   "score": 76
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "cracked plaster wall, end of rope frame",
-   "says": "study richer: red woven cloth, oil lamp on bracket, window; ours a bare wall with painted patches",
-   "score": 35
+   "there": "plain cracked plaster wall, edge of loom frame with rings",
+   "says": "no red hanging, no lamp on its bracket, no window: a bare wall where the study has three things",
+   "score": 50
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "cane frame with rings, two jars",
-   "says": "study richer in pegged frame joinery, window, shelf pots; ours thin frame and rods, smooth jars, hung rings clip over the frame",
-   "score": 72
+   "there": "loom frame with rings hung over it, plaster, flags",
+   "says": "frame as well made; rings overlap and cross the frame, no window",
+   "score": 78
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "two shelves, few bottles and jugs, cauldron, table corner, big jar",
-   "says": "study far fuller: bowls, baskets of canes, lidded basket, herbs, spools, tools, stool; ours a near empty corner",
-   "score": 40
+   "there": "corbel shelves, tripod and pot, bench, plaster wall",
+   "says": "no hanging herbs, no baskets of canes, bench bare of spools and tools",
+   "score": 60
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "rope rings on rail, slatted table, crate",
-   "says": "study richer: dishes of dye or seed, two shaped pots, spools; ours a pale bone-like lump and two flat coloured hexagons on the table",
-   "score": 52
+   "there": "row of ring coils on a rail, bench, plaster",
+   "says": "coils are flat perfect hoops, some plain green, study coils hang slack under their weight; wall equal",
+   "score": 80
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.8
    ],
    "render": 1,
-   "there": "log-framed bed with mat, blanket and pillow",
-   "says": "study richer: turned posts, rope lacing, rolled mat, fringed rug, chest; ours blanket and pillow are smooth featureless slabs",
-   "score": 50
+   "there": "cracked plaster and flag floor around the bed (bed not counted)",
+   "says": "floor and wall as rich as the study's",
+   "score": 90
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "bed end, fire stones, logs, patterned mat",
-   "says": "stones faceted copies and logs plain tubes; study richer in embers, stone wear, fringe; mat pattern good but flat",
-   "score": 60
+   "there": "hearth ring of pale speckled blocks, burning logs, flags",
+   "says": "ring stones alike, pale and faceted; logs smooth tubes; study stones rounded and sooty with ember bed",
+   "score": 70
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "fire ring, logs, mat, table legs, straw strands",
-   "says": "study richer: dark worn stones, ember bed, woven tray; ours pale cloned blocks, tube logs, needle-like straw",
-   "score": 56
+   "there": "hearth ring, logs, bench legs, flags",
+   "says": "same blocks and tube logs, no ember bed, no woven tray under the bench",
+   "score": 68
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "two plank crates, one with a hoop handle",
-   "says": "study richer: joined stool, iron-fitted chests, cloth, pots; ours stretched-grain boxes, no stool",
-   "score": 50
+   "there": "flag floor and plaster wall around the boxes (boxes not counted)",
+   "says": "flags and plaster equal in relief and wear",
+   "score": 90
   }
  ],
- "whole_sha": "60a7152ca8e5bdfae7344919b93d06f96c01fca136030227d21d4d5e51c36979"
+ "whole_sha": "eeaff9fbd413caca5027338cb9e2b74f4ecbbdb7e592f0c511160f2c56dbe4de"
 }

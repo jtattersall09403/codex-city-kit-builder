@@ -132,9 +132,9 @@ def models():
             m.parts.setdefault(k, []).extend((P @ np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]]).T+[-.735, 0, 1.165], U, C, N @ np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]]).T) for P, U, C, N in v)
         C = [np.array([(-.74+rr*math.cos(a+da), rr*math.sin(a+da), z) for z in (.90, .965) for rr, da in ((.17, -.07), (.40, -.06), (.40, .06), (.17, .07))]) for a in np.linspace(math.pi*.56, math.pi*1.44, 9)]
         stones(m, C, MOON, .92, .016, .003)                  # the fan of plates behind his head
-        craft.member(m, (-.26, 0, 1.165), (.86, 0, 1.115), .085, .022, COPPER, "strap", up=(0, 1, 0), arris=.006, col=.8)
-        craft.member(m, (-.30, -.17, 1.17), (-.30, .17, 1.17), .045, .04, COPPER, "bar", up=(0, 0, 1), arris=.008)
-        craft.member(m, (-.31, 0, 1.17), (-.52, 0, 1.18), .034, .034, IRON, "bar", arris=.006)
+        craft.member(m, (-.26, 0, 1.205), (.86, 0, 1.155), .085, .022, COPPER, "strap", up=(0, 1, 0), arris=.006, col=.8)
+        craft.member(m, (-.30, -.17, 1.21), (-.30, .17, 1.21), .045, .04, COPPER, "bar", up=(0, 0, 1), arris=.008)
+        craft.member(m, (-.31, 0, 1.21), (-.52, 0, 1.22), .034, .034, IRON, "bar", arris=.006)
         for x in (-.44, -.02, .36):
             craft.member(m, (x, -.23, 1.06), (x, .23, 1.06), .055, .018, COPPER, "strap", up=(0, 0, 1), arris=.004)
         return m

@@ -236,6 +236,16 @@ def caverndress():
     X.day(m, lambda s, z: np.stack([s, z-1.6, 10.0+0*s], -1), 3.4, 3.2)
     A = np.linspace(0, math.tau, 8)[:-1]
     L.hanging(m, [(1.1*math.cos(a), 1.1*math.sin(a), 9.5) for a in A], (1.2, 3.4), .05, 3, 3)
+    g2 = np.random.default_rng(31)
+    for i in range(26):                                      # stone that has grown down from the roof, in families
+        a, q = g2.uniform(0, math.tau), g2.uniform(1.8, 7.6)
+        z = 2.6+6.2*math.sqrt(max(0, 1-(q/10.2)**2))-.1
+        for j in range(int(g2.integers(1, 5))):
+            x, y, L0, r0 = q*math.cos(a)+g2.normal(0, .35), q*math.sin(a)+g2.normal(0, .35), g2.uniform(.4, 1.9), g2.uniform(.09, .24)
+            A_, T_ = np.linspace(0, math.tau, 10), np.linspace(0, 1, 7)
+            P = np.array([[(x+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.cos(b)+.03*math.sin(t*5+j), y+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.sin(b), z+.5-(L0+.5)*t) for b in A_] for t in T_])
+            m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.62, .92, 7)[:, None]*np.ones((7, 10)))
+            m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.62, .92, 7)[:, None]*np.ones((7, 10)), back=True)
     L.hanging(m, [(5.2*math.cos(a+.3), 5.2*math.sin(a+.3), 8.6) for a in A[::2]], (.8, 2.2), .04, 9, 3)
     W_ = T.span((-8.2, 3.4, 4.6), (7.6, 4.6, 4.8), 1.0, 22)
     T.wire(m, W_, .02)
@@ -272,7 +282,7 @@ def build():
             S.fires.append(dict(id=f"deep/wax{i}{j}", kind="candle", fixture="built in", at=[round(float(v), 3) for v in p], width=.035, high=.085, what="a light left for the dead"))
     S.grow(FOOT, [(x+.4*(i % 3), y) for i, (x, y) in enumerate([(s*(2.2+.55*j), 1.35-.10*j) for s in (-1, 1) for j in range(6)]+[(-4.8, -2.1), (5.2, -2.9), (-6.4, 2.6), (8.4, -.4), (-8.4, -5.2), (-7.3, -3.7), (4.3, .1)])], 5, clear)
     S.grow(LOW, [(x, y) for x in np.arange(-15, 16, 1.7) for y in np.arange(4.2, 20, 2.1) if abs(x-4.6) > 2.6 or abs(y-11) > 3], 6, clear)
-    S.grow((("fern", .5, 1.2), ("leafy", .7, 1.4), ("fern", .6, 1.1), ("shrub", .8, 1.5)), [(x+.35*math.sin(x*7+y*3), y) for x in np.arange(-15, 15.5, 1.05) for y in np.arange(1.7, 6.6, 1.0) if abs(x) > 4.7 or y > 4.6], 16, clear[:-4])
+    S.grow((("fern", .5, 1.2), ("leafy", .7, 1.4), ("fern", .6, 1.1), ("shrub", .8, 1.5)), [(x+.35*math.sin(x*7+y*3), y) for x in np.arange(-15, 15.5, .74) for y in np.arange(1.7, 6.6, .8) if abs(x) > 4.7 or y > 4.6], 16, clear[:-4])
     S.put("Bank", 0, 0, 0, 0, "rock and roots in the bank")
     S.forest(12, 52, 80, 31, gaps=[(248, 284)], clear=clear+[(4.6, 9.5, 5.5), (0, 0, 9)])
     S.grow((("tree", 10., 13.),), [(-6.5, 8.6), (9.4, 13.5), (-1.6, 12.4), (-12.6, 7.5)], 8)

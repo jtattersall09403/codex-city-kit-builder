@@ -194,7 +194,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                 bars.append((s0-.13, s1+.13, z1-.005, z1+.12, .11))
             stones(m, [[f(a, v(z), .10) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]+[f(a, v(z), -d*g.uniform(.85, 1.1)) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))] for a0, a1, b0, b1, d in bars], STONE, tone(g, len(bars), .80, .98), .022, .008, g)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.20, .05, .12, .24) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.22, .025, .12, .26) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])

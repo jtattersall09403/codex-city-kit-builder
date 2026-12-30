@@ -1,17 +1,17 @@
 {
- "leave": "the hides",
+ "leave": "the hides | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "3c435c5e6457f7afdde2fa6b0369e916e57b2a52fd36788e7a95ff2aabf82a7f",
  "renders": [
   "knights-5.jpg",
   "knights-7.jpg"
  ],
  "renders_sha": [
-  "759f6b3ae0cf6cf75a7782ab351ed3eb7cd03ab9290484dd6807176005ba689e",
-  "b0940206021edd8baf90ac95d29b71c9cbd7b8da038a8d8b415fad9d9a0e0396"
+  "63b7708c58c1d27fe5501e56bb6a139c55fb0252a9d519cd9818f0a13d2ee1e7",
+  "c3161234dc24a95295ab83e6ffcd938c00578f02b68de25c2fae2cdf3771efb8"
  ],
  "whole": {
-  "score": 68,
-  "says": "Vault, ribs, bunks, sick-beds and table are all built. Study is richer in deep worn stone, cloth, straw, leaves, cobweb, the skeleton, wall arms (shields, mail, helmets) and bars of day light; ours is clean, bare and flat."
+  "score": 69,
+  "says": "Vault, ribs, bunks, sick-beds, table, rack and door are all built and the vault is near the study. Study has wall arms (shields, mail, helmets), skeleton, cloth, straw, leaves, cobweb and worn surfaces; ours is clean and bare."
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4
    ],
    "render": 1,
-   "there": "Upper left vault and the top of the side window",
-   "says": "Vault is a flat tiled sheet with even grooves; no stone stands out, no cobweb or wear.",
-   "score": 62
+   "there": "Upper left vault stones with the window head and rib",
+   "says": "Stones and rib are close; flatter, one finish, no cobweb; stones near the window stretched into slanting slivers.",
+   "score": 70
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Vault, rib arch and a small hanging bowl",
-   "says": "Rib and small stones compare well in layout; ours stones have no relief or moss, rib blocks uniform speckle, lamp on thin green thread instead of chain.",
-   "score": 72
+   "there": "Vault of small stones, rib arch and hanging bowl",
+   "says": "Vault and rib nearly as rich; flatter faces, rib blocks in one speckle, the lamp hangs on a thin green thread, not chains.",
+   "score": 82
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Right side of the vault with its ribs",
-   "says": "Close in density; flatter, drawn-on joints, ribs smooth and regular without chips.",
-   "score": 72
+   "there": "Right of the vault with its ribs and a hanging bowl",
+   "says": "Close in density and depth; ribs smooth and regular without chips.",
+   "score": 82
   },
   {
    "square": "A4",
@@ -67,8 +67,8 @@
    ],
    "render": 1,
    "there": "Near right vault stones",
-   "says": "Study stones are domed, pitted and mossed; ours are flat pale puzzle shapes of one finish.",
-   "score": 62
+   "says": "Study stones are domed, pitted and mossed in the joints; ours are flat pale polygons with thin even grooves.",
+   "score": 75
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     6.8
    ],
    "render": 1,
-   "there": "Window reveal, wall and a bunk end",
-   "says": "No shield, rack, spear or helmet; wall flat; window blocks plain with a bare cross frame.",
+   "there": "Window reveal, wall, a bunk end and a pier",
+   "says": "Window blocks and wall are built; no shield, rack, spear or helmet, plain wooden cross in a blank white opening.",
    "score": 40
   },
   {
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "Rack, bunks and jar down the left wall",
-   "says": "Rack and bunks are built, but no skeleton, shields, rags or litter; a smooth dummy torso; no light bars; rack pegs are flat green slips.",
-   "score": 58
+   "there": "Rack, stone bunks, stool and jar down the left wall",
+   "says": "Rack and bunks are built; no skeleton, shields, rags or litter; a smooth dummy torso and flat green slips for pegs.",
+   "score": 57
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     7.3
    ],
    "render": 1,
-   "there": "Far door, beds, table goods",
-   "says": "Door, beds and pots are there; pots are smooth plain turnings, no lit candle, no shields or cobweb on the right wall.",
+   "there": "Far door, sick-beds, table goods",
+   "says": "Door, beds and pots are there; pots plain turnings, no candle, shields or cobweb on the right wall; a blown-out glow spot.",
    "score": 66
   },
   {
@@ -122,8 +122,8 @@
     7.5
    ],
    "render": 1,
-   "there": "The right window niche with its blocks",
-   "says": "No mail shirt, peg rack or weapon, no rolls or cobweb; niche blocks are loose speckled boxes with gaps and a bare frame.",
+   "there": "The right window niche",
+   "says": "No mail shirt, peg rack, weapon or rolls; niche blocks are speckled boxes with gaps and a bare cross.",
    "score": 45
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "Two stone bunk ends on the flags",
-   "says": "Bunks are clean speckled boxes with sharp even edges; no fallen blanket, straw or leaves.",
-   "score": 55
+   "there": "Stone bunk ends on the flags",
+   "says": "Bunks have capped tops but are clean even boxes; no fallen blanket, straw or dead leaves, one bright leaf.",
+   "score": 56
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.8
    ],
    "render": 1,
-   "there": "Cane sick-bed with mat and pillow",
-   "says": "Frame and woven mat are good; bedding is a smooth glossy wood-grain lozenge with faceted outline, no cloth folds or stains; no straw.",
+   "there": "Cane sick-bed with pad and pillow",
+   "says": "Frame and woven mat are as good; bedding is a smooth wood-grained lozenge with faceted outline, no cloth folds, blanket or stains.",
    "score": 68
   },
   {
@@ -165,8 +165,8 @@
    ],
    "render": 1,
    "there": "Table, stool, pots and flags",
-   "says": "Table is as well made; pots plainer, no blanket on the bunk, no leaves; thin stray spikes lie under the table.",
-   "score": 72
+   "says": "Table is as good; pots plainer, no candle or blanket, no leaves; thin stick spikes float under the table.",
+   "score": 73
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Near right bunk end and bed",
-   "says": "No helmet, mail, straw, cloth or rolls; a carved grille motif, a flat mat and a faceted tan lump poking into the frame.",
+   "there": "Near right bunk end and mat",
+   "says": "No helmet, mail, straw, cloth or rolls; a flat grille emblem, a flat woven mat and a faceted tan lump in the corner.",
    "score": 40
   }
  ],
- "whole_sha": "df9c3124130e9367004156c74b114a811fc243a6618ae93499b003ecc239f890"
+ "whole_sha": "0389f8c01ee42e16e4bdb6d4055e09ac119ef72357cd63ca40ce6c94458b1e87"
 }

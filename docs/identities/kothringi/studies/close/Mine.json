@@ -1,17 +1,17 @@
 {
- "leave": "nothing",
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "15287b743db84d76dfa755bc9523e5f8a65f986057beb0c8dcdad623f20898e0",
  "renders": [
   "seam-6.jpg",
   "seam-8.jpg"
  ],
  "renders_sha": [
-  "eae4a0b01992792e1128097925a34a44164b205943757de9e4d9d2431e111021",
-  "64a06b89336071894b9f86ff3be52ff6456e847049e38c31492325aa7035dd4a"
+  "fb05b4090f69a0dbfd74b66d16bdc68698472ad824a78f86a91b05ae984a1464",
+  "90daacb34881c3a37c4a39836c9ad6e0b5762d17b0153ccace28fb139f255479"
  ],
  "whole": {
-  "score": 60,
-  "says": "Props, lintels and barrel are sound. Study rock has ledges, broken beds and crisp cracks and the near verdigris tubes and lit ledge lamp carry it; ours rock is smooth and smeared, the near tubes are absent and there is one even warm-grey light."
+  "score": 59,
+  "says": "Props, lintels, barrel and rope are sound and the rock has some broken beds farther in. Study rock has ledges, slabs and crisp deep cracks, big patinated tubes hang near and a lamp sits on a ledge; ours near walls are smooth and smeared, the near tubes are absent, and stray dark lumps stick out of the vault."
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.3
    ],
    "render": 1,
-   "there": "Upper left rock with the lintel end and its lashing",
-   "says": "Rock is a blurred smooth texture with no ledges or cracks; the near patinated tube is absent.",
+   "there": "Upper left rock with the lintel end and lashing",
+   "says": "Smooth blurred rock with one faceted slab, no ledges or cracks; the near tube is absent; lashing is stiff toothed blocks.",
    "score": 36
   },
   {
@@ -39,8 +39,8 @@
    ],
    "render": 1,
    "there": "Near lintel, post head and lashing under rock",
-   "says": "Lintel is as good timber; vault behind is flat shadowed smear; no near tube; lashings are rigid toothed blocks.",
-   "score": 55
+   "says": "Lintel timber is good; vault behind is dim smear with faceted lumps; no tube; lashings are toothed slabs and thin rods.",
+   "score": 48
   },
   {
    "square": "A3",
@@ -53,8 +53,8 @@
    ],
    "render": 1,
    "there": "Lintel right end under the vault",
-   "says": "Study vault has stepped beds; ours is soft stretched rock, lashing built of stiff serrated bars, no tube.",
-   "score": 48
+   "says": "Study vault has stepped beds with deep shadow; ours is soft stretched rock; lashing is stiff serrated bars.",
+   "score": 46
   },
   {
    "square": "A4",
@@ -67,8 +67,8 @@
    ],
    "render": 1,
    "there": "Upper right rock",
-   "says": "Ours is a blurred flat surface, texels stretched to streaks; no blocks, joints or ledge, no tube.",
-   "score": 32
+   "says": "Blurred texture stretched to streaks on a flat surface; no blocks, joints or ledge, no tube.",
+   "score": 30
   },
   {
    "square": "B1",
@@ -81,8 +81,8 @@
    ],
    "render": 1,
    "there": "Left wall with the lamp at the frame edge",
-   "says": "No rock ledge, ore stain or tube; wall blurred; lamp is a pale faceted lump blown out white.",
-   "score": 30
+   "says": "No rock ledge, ore stain or tube; wall smooth with one drawn groove; lamp is a pale faceted lump blown out white.",
+   "score": 28
   },
   {
    "square": "B2",
@@ -95,8 +95,8 @@
    ],
    "render": 1,
    "there": "First prop, wall and second prop beyond",
-   "says": "Post is close (flat joint band); wall smoother with painted shadow streaks; no pick, ingots or near tube.",
-   "score": 68
+   "says": "Post is close but has flat joint bands; wall has repeated peg-like lumps with hard shadows instead of rock breaks; no pick, ingots or near tube.",
+   "score": 58
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     8.2
    ],
    "render": 1,
-   "there": "Barrel, second props and the far passage",
-   "says": "Barrel and props are near equal (hoops flatter); no web or cool light in the fork, rock softer, sack and jars plain smooth.",
+   "there": "Barrel, second props and far passage",
+   "says": "Barrel and props nearly equal (hoops flatter); no web or cool light in the fork, far rock softer, jars plain smooth shapes.",
    "score": 72
   },
   {
@@ -123,8 +123,8 @@
    ],
    "render": 1,
    "there": "Right wall rock",
-   "says": "Study has many deep cracks and slabs; ours is one smooth smeared face with a soft groove.",
-   "score": 33
+   "says": "Study has many deep cracks and slabs; ours is one smeared face with a few shallow grooves.",
+   "score": 36
   },
   {
    "square": "C1",
@@ -137,8 +137,8 @@
    ],
    "render": 1,
    "there": "Lower left wall beside the post",
-   "says": "No slanting beds or ledges, rock out of focus in texture, no floor junction or tube end.",
-   "score": 34
+   "says": "No slanting beds or ledges, rock smeared, one stuck-on lump, no floor junction or tube end.",
+   "score": 30
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Floor, post on pad, coiled rope, crate",
-   "says": "Floor is flat stretched streaks without rubble, puddles or grit; no pick or ingots; rope and pad are built.",
-   "score": 62
+   "there": "Floor, posts, coiled rope, crate",
+   "says": "Floor has some broken slabs but no rubble, wet patches or grit; no pick or ingots; rope and pad are built.",
+   "score": 58
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "A lidded woven basket with barrel behind",
-   "says": "Weave and rim are good; flat wide faceted lid with stretched pattern, no contents; no tube end.",
-   "score": 78
+   "there": "Lidded woven basket with barrel behind",
+   "says": "Weave and rim are fair; a wide lid with radially stretched blurred weave, no open basket depth or contents; no tube end.",
+   "score": 66
   },
   {
    "square": "C4",
@@ -179,9 +179,9 @@
    ],
    "render": 1,
    "there": "Lower right rock behind the basket",
-   "says": "Fully smeared low-resolution rock with no edges; study has sharp sloping beds.",
-   "score": 30
+   "says": "Low-resolution smeared rock with no edges; study has sharp sloping beds.",
+   "score": 32
   }
  ],
- "whole_sha": "6f58b899bdcbaefa9ad219cc1530d49380809e4c32740c59c29ace0255f7b72c"
+ "whole_sha": "490c31c6a45c839ae8b89d76a298c96f0a06c2a57f9c95e261bee1edb21e7c97"
 }

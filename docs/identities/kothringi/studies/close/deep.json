@@ -1,16 +1,16 @@
 {
- "leave": "the bare grass in front",
+ "leave": "the bare grass in front | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "364a6b254b1ef1e56445bac4fb00cff856c2e1aff79721353220cd6ee7714b34",
  "renders": [
   "deep-1.jpg",
   "deep-2.jpg"
  ],
  "renders_sha": [
-  "1808a25c8308e0f5c73d6043f9cf201fb180aa9705848023a22cf2dae2f79835",
-  "11d15379a9420e380f8ded6e655f120e4ba7adf7dcdf9fdbf58cd816b689dcd1"
+  "0377a1ef14d85bc0544ad1b3890ee9024191235de560caa313efc0a8619e6067",
+  "11fc3dd89b5f2c9cb83bb27249c69617b3e863caa9b55c896b38feb16441cc3f"
  ],
  "whole": {
-  "says": "wall, discs and gate are close; the hill is not: bare vertical earth cutting, roots as evenly spaced stems, trees in a row on a flat top, no roots over the wall, near pillars plain cylinders",
+  "says": "wall, discs, gate and path are close; the hill is planted on top but its face is still a bare vertical cut with evenly spaced ringed stems and round rocks; near pillars are plain lathe cylinders standing across the view",
   "score": 74
  },
  "squares": [
@@ -19,13 +19,13 @@
    "shows": "free tree, far woods, mossed boulders, ferns, the top of a tapered standing stone",
    "ours": [
     2.3,
-    3.5,
+    3.8,
     3.0,
-    5.0
+    5.2
    ],
    "render": 1,
-   "there": "top of the left standing stone with leaves behind",
-   "says": "study tip is a broken, pitted weathered head; ours a flat sawn top with smooth sides and no lichen or chips. Only 179 px wide: needs a closer render",
+   "there": "top of the left standing stone with leaves and ivy behind",
+   "says": "flat sawn top, smooth sides, no pits, breaks or lichen; only 179 px wide",
    "score": 80
   },
   {
@@ -34,7 +34,7 @@
    "ours": null,
    "render": 1,
    "there": "nothing: free-standing trees",
-   "says": "not counted: free-standing trees are the game's own",
+   "says": "not counted: the game's own trees",
    "score": null
   },
   {
@@ -47,9 +47,9 @@
     3.0
    ],
    "render": 1,
-   "there": "timber hoist with wheel, ropes, bead string",
-   "says": "study has crossbar, hook and iron at the head clear; ours crossbar and hook lost behind fern fronds, pulley a plain disc, cairn at its side missing; bead string equal",
-   "score": 82
+   "there": "timber hoist, wheel drum, ropes, bead string; foot behind ferns",
+   "says": "bead string and timber as good; crossbar and hook hidden or missing, wheel a plain dark knob, the side cairn absent here",
+   "score": 80
   },
   {
    "square": "A4",
@@ -57,7 +57,7 @@
    "ours": null,
    "render": 1,
    "there": "nothing: free-standing tree",
-   "says": "not counted: the game's own tree and sky",
+   "says": "not counted: tree and sky",
    "score": null
   },
   {
@@ -70,9 +70,9 @@
     6.3
    ],
    "render": 1,
-   "there": "near-vertical bare brown earth with smooth ringed root trunks, a few lumpy rocks, sparse shrubs",
-   "says": "study is far richer: ferns and ground creeper cover the bank, a long mossed boulder shelf; ours a bare cut face, rocks are rounded blobs, roots read as palm stems",
-   "score": 45
+   "there": "cut earth face with ringed stems, round rocks, thin shrubs and ferns, carved stones",
+   "says": "study bank is thick with ferns, creeper and a long mossed boulder shelf; ours bare smooth earth, stems read as palm trunks, rocks are rounded lumps",
+   "score": 48
   },
   {
    "square": "B2",
@@ -84,8 +84,8 @@
     8.0
    ],
    "render": 2,
-   "there": "left half of wall: fieldstone, disc, arch, ivy, jar, sack, candles",
-   "says": "masonry, discs and voussoirs about equal; study's great gnarled roots over the wall top are absent, ivy is flat same-size leaf cards, jambs a thin edge",
+   "there": "left half of wall: fieldstone, discs, arch, ivy, gate, jar, sack, candles",
+   "says": "masonry, discs, arch and gate as good; no great roots over the top, ivy is flat same-size leaf cards in clumps",
    "score": 82
   },
   {
@@ -98,9 +98,9 @@
     8.0
    ],
    "render": 2,
-   "there": "right half of wall: fieldstone, disc, ivy, basket",
-   "says": "masonry equal; no roots gripping the coping, no mossed ledge or hanging creeper beside; ivy a uniform card mat hiding the stone",
-   "score": 78
+   "there": "right half of wall: fieldstone, disc, ivy, basket, beads",
+   "says": "masonry and basket as good; no roots gripping the coping, no mossed ledge beside, ivy a uniform card mat over the stone",
+   "score": 77
   },
   {
    "square": "B4",
@@ -112,9 +112,9 @@
     7.4
    ],
    "render": 1,
-   "there": "standing stone with waves; cairn hidden by a near pillar; bare bank",
-   "says": "stone as good; cairn and its mouth mostly hidden; fern bank, mossed ledge and rooted tree missing, ours bare earth and blob rocks",
-   "score": 55
+   "there": "carved standing stone, cairn mostly hidden behind a plain pillar, bare bank",
+   "says": "stone as good; pillar hides the cairn mouth, no fern bank, mossed ledge or rooted tree",
+   "score": 50
   },
   {
    "square": "C1",
@@ -126,9 +126,9 @@
     8.5
    ],
    "render": 1,
-   "there": "cairn foot with stones and beads, bare earth, grass",
-   "says": "cairn stones and beads as good; ground smoother, flatter, less textured than the study's",
-   "score": 88
+   "there": "cairn foot with stones and lit beads, stone head, bare ground",
+   "says": "cairn stonework as good; beads are bare dots, ground smoother and flatter",
+   "score": 85
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     9.6
    ],
    "render": 2,
-   "there": "clay jar, plain crate with shrubs, sack, candle stubs in a white glare, paving",
-   "says": "paving as rich; jar faceted, crate a plain box with no goods, no candle bowls, the candle glare burns out the stubs",
-   "score": 78
+   "there": "faceted jar, plain slat box, sack, candle stubs in a white glare, paving",
+   "says": "paving as rich; jar visibly faceted, box empty of goods, no candle bowls, stubs are black pegs on a flat plate burnt out by the glare",
+   "score": 70
   },
   {
    "square": "C3",
@@ -154,24 +154,24 @@
     10
    ],
    "render": 2,
-   "there": "basket, rubble, plants, a dark half-buried lit thing with a bowl on it",
-   "says": "basket and rubble as rich; the lower object does not read as barrel or lamp, no candle bowls, earth flat with speckle noise",
-   "score": 80
+   "there": "basket, rubble, plants, a half-buried glowing shell with a bowl above",
+   "says": "basket rich; rubble is rounded blocks all of one kind, the lit object reads as a broken shell, not a barrel or lamp, the bowl floats over it, ground speckle noise",
+   "score": 72
   },
   {
    "square": "C4",
    "shows": "standing stone foot, rubble, earth, thick grass",
    "ours": [
-    7.6,
-    6.3,
-    9.6,
-    9.2
+    7.2,
+    6.0,
+    9.2,
+    8.8
    ],
    "render": 1,
-   "there": "foot of the right pillar on bare earth",
-   "says": "study stone foot is bedded in rubble and tufts; ours a smooth shaft meeting flat ground with a clean seam, no rubble",
-   "score": 75
+   "there": "foot of carved stone and of a plain pillar on bare earth",
+   "says": "study stone is bedded in rubble and tufts; ours smooth shafts meeting flat ground at a clean seam",
+   "score": 70
   }
  ],
- "whole_sha": "b052fb857c0576181ced012969c4948eac766683bcd12af2ead44822b2f4ff02"
+ "whole_sha": "7b52c818dcf350af692b34bfdb9fca8a49ef59a7325a7509966b15570f8d740d"
 }

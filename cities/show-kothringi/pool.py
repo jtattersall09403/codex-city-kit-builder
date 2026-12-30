@@ -275,6 +275,8 @@ def build():
     S.views = {"from the water": ((3.5, -19, 1.9), (0, 10, 4.2), 24), "on the quay": ((13.6, 12.6, 2.95), (-6, 17, 3.2), 22), "on the hung street": ((ta[0]+2.5, ta[1]-.1, ta[2]+1.45), (tb[0], tb[1]+1.4, tb[2]+.6), 20), "at the smith's": ((-12.6, 9.4, 2.95), (-19.5, 13.6, 2.2), 20), "under the pillars": ((-1.5, -3.5, 1.7), (-8, 9, 5.0), 20), "from the air": ((26, -18, 21), (0, 12, 2), 28), "from the land": ((-9.5, 31, 4.6), (3, 12, 4.2), 22)}
     clear = [(22.*math.cos(a*D), 22.*math.sin(a*D), 5.4) for a in (128, 66)]+[(26*math.cos(98*D), 26*math.sin(98*D), 4.4), (22*math.cos(164*D), 22*math.sin(164*D), 4.4), (22.6*math.cos(26*D), 22.6*math.sin(26*D), 4.4), (26, -18, 8), (-9.5, 31, 3)]+[(16.6*math.cos(a*D), 16.6*math.sin(a*D), 2.0) for a in range(0, 190, 6)]
     S.grow(FOOT, [(q*math.cos(a*D), q*math.sin(a*D)) for a in range(8, 184, 4) for q in (19.4, 25.2, 28.4)], 3, [(x, y, r-.9) for x, y, r in clear])
+    S.grow((("reed", 1.4, 2.4), ("reed", 1.0, 2.0), ("lily", .2, .4)), [(q*math.cos(a*D)+.6*math.sin(a*3), q*math.sin(a*D)+.5*math.cos(a*5)) for a in (*range(-38, 8, 5), *range(182, 226, 5)) for q in (15.5, 17.2, 19.)], 12, clear)
+    S.grow((("lily", .2, .4), ("lily", .15, .3)), [(-7.5+.9*math.sin(i*2.3)*2, -11.+1.1*(i % 4)) for i in range(12)]+[(7.5+1.6*math.sin(i*1.9), -10.+1.2*(i % 4)) for i in range(10)], 13)
     S.grow(LOW, [((29+3*(i % 3))*math.cos(a*D), (29+3*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(4, 190, 4))], 5, clear)
     S.grow((("tree", 12., 13.), ("tree", 11.5, 13.), ("tallpalm", 11., 15.)), [((29.6+2.4*(i % 2))*math.cos(a*D), (29.6+2.4*(i % 2))*math.sin(a*D)) for i, a in enumerate(range(6, 186, 6))], 9, [(-9.5, 31, 3.4), (26, -18, 8)])
     S.forest(29, 66, 130, 51, gaps=[(192, 348)], clear=clear)
@@ -484,6 +486,8 @@ def neighbour(S):
     on = [q["id"] for q in rows if q.get("id") and (q["role"] == "table" or q["piece"] == "household chest")]
     for j, i in enumerate(on):
         R.goods(f"t{j}", i, tops[2+j]["goods"], tops[2+j]["why"], tops[2+j]["items"], "some")
+    p = X.bracket_lamp(Mesh(), 3.3, 205, 1.5)
+    R.fires.append(dict(id="lamp", kind="candle", fixture="built in", at=[round(float(v), 3) for v in p], width=.03, high=.07, light=True, why="on its stone by the bed"))
     R.fires.append(dict(id="hearth", kind="hearth", own_logs=True, fixture="ARGKoHearthS", at=[0, .2, .12], width=.62, light=True, why="supper"))
     R.lights += [dict(id=f"w{i}", kind="daylight", at=[3.0*math.cos(a*D), 3.0*math.sin(a*D), 1.7], radius=4.5, strength=s, colour=c, shadow=i == 0, fixture="a window") for i, (a, s, c) in enumerate(((190, .8, [1., .84, .62]), (-10, .5, [.9, .95, 1.])))]
     R.gives = [dict(kind="goods", what="metal rope; the chest under the window")]
@@ -544,14 +548,10 @@ def cellardress():
     for i, a in enumerate((205, 232, 262, 330, 352, 14)):
         X.sprout(m, (3.16*math.cos(a*D), 3.16*math.sin(a*D), .78), .28, i, (-math.cos(a*D), -math.sin(a*D)))
     X.coil(m, (-.9, -1.2, .79), .30, 6, False, 3, True); X.coil(m, (-2.3, .1, .79), .22, 5, False, 4, True)
-    for i, a in enumerate((30, 75, 118, 150, 200, 320)):      # roots that have found the joints of the vault, and run down it
-        for q in range(2):
-            P = []
-            for t in np.linspace(0, 1, 8):                    # flat on the stone from high in the vault to the ledge
-                z, b = 3.0-1.36*t, (a+q*6+1.6*math.sin(t*7+i))*D
-                k = 3.3*math.sqrt(max(0, 1-((z-1.6)/1.93)**2.1))-.03
-                P.append((k*math.cos(b), k*math.sin(b), z))
-            L_.limb(m, P, .035, .008, i*2+q, 5, (.80, .68, .50))
+    for z0, r0 in ((1.60, 3.12), (2.32, 2.92), (2.92, 2.28)):      # roots that have found the joints under each course, and hang there
+        for i in range(9):
+            a = (i*40+z0*50)*D
+            L_.hanging(m, [(r0*math.cos(a), r0*math.sin(a), z0)], (.18, .55), .014, i+int(z0*9), 4)
     X.lattice(m, lambda s, z: f(s, z)*[.93, .93, 1], .92, 1.0, 0., .42, 3)
     X.day(m, f, .92, 1.05, 0., .42)                         # the old house's own door, drowned to its lintel: the day comes in under water
     for i, (x, y, z) in enumerate(((2.95, -.7, .98), (-2.75, 1.15, .33))):
@@ -567,6 +567,8 @@ def weaverdress():
     around(m, X.pegs(1.35, 5, 2, .35), 3.23, 38, 1.98); around(m, X.pegs(1.2, 5, 5, .2), 3.23, 148, 1.98); around(m, X.pegs(1.0, 4, 9, .1), 3.23, -48, 1.98)
     for (a, b), n_, sd in ((((-2.7, .7, 2.55), (-.2, 2.75, 2.55)), 7, 1), (((.6, 2.7, 2.55), (2.75, .4, 2.55)), 7, 2)):           # lines from wall to wall with fibre drying on them
         m.add(X.hanks(a, b, n_, sd))
+    around(m, X.hanging_cloth(.95, 1.0, "red", 4), 3.23, 172, 2.05)
+    X.bracket_lamp(m, 3.3, 205, 1.5)
     X.coil(m, (1.6, -1.2, .01), .26, 6, False, 3, True); X.coil(m, (1.9, -.75, .01), .20, 5, False, 8, True); X.straw(m, (1.5, .9, .015), 1.1, 1.1, 80, 5)
     q = Mesh()                                                # the frame: two posts, two bars, wires and gut strung between, a hook with the twist begun
     for x in (-.55, .55):

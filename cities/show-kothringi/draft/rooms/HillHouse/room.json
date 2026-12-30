@@ -587,7 +587,21 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/9-Hearth",
+   "id": "show-kothringi/HillHouse/9-Idol",
+   "mesh": "ARGKoIdol",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.812,
+    2.9,
+    1.12
+   ],
+   "yaw": 0.5585,
+   "scale": 1.0,
+   "section": "show-kothringi/HillHouse"
+  },
+  {
+   "id": "show-kothringi/HillHouse/10-Hearth",
    "mesh": "ARGKoHearth",
    "type": "STAT",
    "slot": null,
@@ -601,7 +615,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/10-DoorPlank",
+   "id": "show-kothringi/HillHouse/11-DoorPlank",
    "mesh": "ARGKoDoorPlank",
    "type": "DOOR",
    "slot": "show-kothringi/hill/house/in",
@@ -615,7 +629,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/11-ShelfC",
+   "id": "show-kothringi/HillHouse/12-ShelfC",
    "mesh": "ARGKoShelfC",
    "type": "STAT",
    "slot": null,
@@ -629,7 +643,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/12-Bunk",
+   "id": "show-kothringi/HillHouse/13-Bunk",
    "mesh": "ARGKoBunk",
    "type": "STAT",
    "slot": null,
@@ -643,7 +657,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/13-Bunk",
+   "id": "show-kothringi/HillHouse/14-Bunk",
    "mesh": "ARGKoBunk",
    "type": "STAT",
    "slot": null,

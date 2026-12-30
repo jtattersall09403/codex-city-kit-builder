@@ -16,8 +16,9 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
     """A round hearth of set stones in the middle of a floor, a bed of ash in it; pot: a copper crane over it with a chain's hook at (0, 0, 1.02). Its fire is at z = .10."""
     m, g = Mesh(), np.random.default_rng(seed)
     n = round(math.tau*r/.36)
-    C = [cuboid((r*math.cos(a), r*math.sin(a), -.06), (.26, math.tau*r/n*.96, g.uniform(.24, .32)), a, top=.9) for a in np.linspace(0, math.tau, n+1)[:-1]]
-    stones(m, C, STONE, tone(g, n, .55, .85), .05, .02, g, skip=(0,))
+    C = [cuboid((r*q*math.cos(a), r*q*math.sin(a), -.06), (g.uniform(.20, .34), math.tau*r/n*g.uniform(.84, 1.02), g.uniform(.20, .36)), a+g.uniform(-.16, .16), lean=(g.uniform(-.05, .05), g.uniform(-.04, .04)), top=g.uniform(.72, .95)) for a in np.linspace(0, math.tau, n+1)[:-1] for q in (g.uniform(.97, 1.05),)]
+    soot = np.outer(g.uniform(.34, .80, n), (1., .97, .92))    # no two alike, and fire-blackened as each stood to the flame
+    stones(m, C, STONE, soot, .055, .028, g, skip=(0,))
     A = np.linspace(0, math.tau, 13)
     P = np.array([[(q*math.cos(a), q*math.sin(a), z+.02*wave(np.array([q*math.cos(a), q*math.sin(a), 0.]), .2, seed)) for a in A] for q, z in ((r*.92, .04), (r*.5, .08), (0., .10))])
     m.grid(CLAY, P, P[..., :2]/4, .10 if not cold else .32)
@@ -111,6 +112,10 @@ def bier(L=2.2, w=.95, seed=0, lid=None):
     for s in (-1, 1):
         for i, c in enumerate(("band0", "hand", "band0")):
             K.disc_cut(m, ((i-1)*L*.31, s*(w/2+.012), .43), (0, s, 0), .42, c, square=c != "hand")
+    if lid == "shut":                                         # a row of spirals along the lid's edge
+        for s in (-1, 1):
+            for i in range(12):
+                K.disc_cut(m, ((i-5.5)*(L+.02)/12, s*((w+.12)/2+.006), .775), (0, s, 0), .15, "spiral")
     m.solid((0, 0, .4), (L+.1, w+.1, .84))
     return m
 
@@ -161,9 +166,9 @@ def forge(seed=0, top=3.5):
     stones(m, [cuboid((0, -.62, -.05), (1.15, .42, .74), 0)], STONE, .72, .045, .02, g)
     A = np.linspace(-.15, math.pi+.15, 10)
     P = np.array([[(q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a))) for a in A] for q, z in ((1.02, 1.72), (.70, 2.05), (.30, 2.62), (.24, top))])
-    v0, v1 = COPPER.v("plate", .02), COPPER.v("plate", .98)
+    v0, v1 = IRON.v("plate", .02), IRON.v("plate", .98)
     U = np.array([[(i*.16, v0+(v1-v0)*j/3) for i in range(10)] for j in range(4)])
-    m.grid("KoMetal", P, U, (.66, .60, .50))
+    m.grid("KoMetal", P, U, (1., .74, .56))
     for q, z in ((1.025, 1.74), (.705, 2.06), (.305, 2.63), (.25, top-.5)):               # hoops where its sheets lap, and the rivets that hold them
         L_ = [np.array([q*math.cos(a), .12+q*math.sin(a), z+(.05*math.sin(3*a) if z < 3 else 0)]) for a in np.linspace(-.15, math.pi+.15, 14)]
         T.wire(m, L_, .020, col=(.62, .56, .46))

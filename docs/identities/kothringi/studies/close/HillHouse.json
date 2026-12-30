@@ -1,17 +1,17 @@
 {
- "leave": "the round-cornered crazy paving of its wall",
+ "leave": "the round-cornered crazy paving of its wall | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "05d0236b4ffdbd5f33cb16b85864a467655bf99bb22dc6ca7fc10480abfc1f6b",
  "renders": [
   "hill-5.jpg",
   "hill-6.jpg"
  ],
  "renders_sha": [
-  "e86aadcea158bd77b5a56e0b0b3c77400da281186cea80c2252ef0e2c4a76b59",
-  "579fd33e3ad63c84e44308b5c3663da9449ea0dce96004c977c0fc378f808fff"
+  "50477c114a5c980385e7b762290b2babaeff87a8d742c44fb1c2f20126033567",
+  "4bf4b004b9c6ea2fbba5391ef6ca5ea33117e599f89ef369a4f40dad8016d64e"
  ],
  "whole": {
-  "says": "The study is richer in depth, wear and fullness: deep-jointed stone, lashed roof, moss and leaf litter, idol niche, baskets, mask, cloth, bread. Ours is a flat, clean, evenly lit shell with sparse, smooth, repeated props and a pale unreadable lump on the bench.",
-  "score": 52
+  "says": "Same room, fully fitted. Study richer: hairy lashed reed roof, deeply rounded wall stones, bead string, niche with idol, mossy littered floor. Ours has smooth thin roof rods, flatter stones with stray pale slabs stuck on, no niche, cleaner plainer materials.",
+  "score": 72
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.6
    ],
    "render": 1,
-   "there": "striped cane roof, plank eaves beam, stone wall",
-   "says": "study richer: roof sticks in relief with lashed poles; ours a smooth striped texture, unlashed thin rods; wall joints shallow and stones smooth; beam a stretched flat board",
-   "score": 58
+   "there": "thin bamboo-like roof rods and laths, plain plank wall plate, flat crazy stone wall with a pale slab stuck on it",
+   "says": "study richer: thick reeds with stray fibres, lashed poles, deeper stone joints; ours roof smooth, unlashed, stone flatter",
+   "score": 70
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cane roof, eaves beam, herb rack on two ropes, stone wall",
-   "says": "study richer in lashed lattice and stick relief; ours flat blurred cane, herbs flat cards; wall flat",
-   "score": 60
+   "there": "thin roof laths, herb rack on cords, plank plate, flat stones",
+   "says": "study richer in roof fibre and lashings and stone depth; herb rack is a good detail",
+   "score": 72
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cane roof with hanging brown rods, beam, wall",
-   "says": "study richer: fine branching roots and lashed lattice; ours roots are straight canes with no branching, lattice sparse, black gap at top",
-   "score": 48
+   "there": "roof rods, hanging withy bundle, plank plate, stone wall",
+   "says": "study richer: lashed lattice, fine pale roots; ours bundle is crude straight sticks",
+   "score": 68
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "tube chime of flat slats on a ring, roof, beam, wall",
-   "says": "study richer: a dozen cast bells on cords; ours five flat open slats and a pale blob; roof unlashed, wall flat",
-   "score": 55
+   "there": "hanging chime of five plain green tubes on a ring, roof laths, stone wall",
+   "says": "study chime has many cast bells on knotted cords; ours is plain cylinders, roof thinner",
+   "score": 65
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7
    ],
    "render": 1,
-   "there": "stone wall, carved stone seat, stacked boards, candle",
-   "says": "study richer in stone depth, mortar shadow and pitting, beads, cushion with stitching; ours flat smooth stones, plain stacked boards for soft goods",
-   "score": 55
+   "there": "flat stone wall, carved stone seat end, candle, mat-topped bench",
+   "says": "no beads in this stretch of wall, stones flatter and joints shallower; carved end matches",
+   "score": 72
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "shelves with three bottles, two jars, hearth frame",
-   "says": "study much fuller: idol niche, many pots, two woven baskets, sack, fern; ours has none of niche, baskets or plant and near empty shelves",
-   "score": 45
+   "there": "stone shelves on corbels, flat wall, pots, tripod",
+   "says": "the niche with carved idol is absent: plain wall; shelves well made; wall flatter",
+   "score": 62
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "shelves with bottles, chain and pot, box chest",
-   "says": "study richer: varied turned pots, carved mask, iron-banded chest, basket, fern; ours copies of one bottle, chest a stretched-grain box with wire hoops and a square tab",
-   "score": 42
+   "there": "stone shelves, tripod with chain and pot, flat wall",
+   "says": "no carved mask, iron frame thin, wall flatter and without beads",
+   "score": 70
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "stone wall, box chest, bench end with pale lumps",
-   "says": "study richer in wall relief, banded chest, handled jug; ours flat wall, box chest, no jug",
-   "score": 42
+   "there": "flat small stone wall with a pale slab stuck proud of it",
+   "says": "study stones bulge with depth and carry beads; ours flat, the pale block reads as a fault",
+   "score": 65
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "round table with bowl, mugs, plate, boards, dome on woven bench",
-   "says": "study richer: planked wood with grain and wear, fringed cloth, shaped mug; ours faceted polygon rim and plate, smeared tabletop texture, painted blot under bowl, no cloth",
-   "score": 52
+   "there": "stone bench with grid-textured mat, table, wall",
+   "says": "bench top is a flat check-pattern sheet, stone edges clean; study bench worn, mossy and solid",
+   "score": 70
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "table with empty plate, hearth stones, flag floor",
-   "says": "study much richer: broken loaf and crumbs, moss, leaves, grit; ours empty faceted plate, clean flat floor, identical speckled stones",
-   "score": 45
+   "there": "hearth ring of speckled blocks, flag floor, table",
+   "says": "ring stones alike and clean with granite speckle; study floor has moss, grit and leaves in relief",
+   "score": 72
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "ring of faceted stones with sticks, flag floor, mat edge",
-   "says": "study richer: weathered irregular stones, ash heap, moss and leaves; ours cloned granite-speckle blocks, flat disc bed, clean floor",
-   "score": 55
+   "there": "hearth ring with charcoal chunks on flat sand disc, flags",
+   "says": "no ash heap, flat bed, little moss or soil in joints, leaves are green chips",
+   "score": 72
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bench with woven mat and pale bone-like shapes",
-   "says": "study much richer: corded blanket roll, worn mottled slab, litter; ours the pale smooth lumps read as an untextured bone or dough, no bedding",
-   "score": 32
+   "there": "stone slab bench on legs with mat over it",
+   "says": "well formed; material uniform and clean, mat a flat grid, less wear than study",
+   "score": 80
   }
  ],
- "whole_sha": "1d0bb90d924ae70ba7b2b97b3aae44f826f297c23128701f20355dd60a001150"
+ "whole_sha": "f015c1ecf40cf06638a323c544edc34c80de56a00e6be47dc53facc1b58f849b"
 }

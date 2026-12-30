@@ -539,7 +539,7 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
             q = []
             for lo in (True, False):
                 for x_, y_ in ((u0, -1), (u1, -1), (u1, 1), (u0, 1)):
-                    q.append(np.array([s*wide*1.22*x_, y_*deep_(x_), top_(x_)-(half_(x_) if lo else 0.)]))
+                    q.append(np.array([s*wide*1.0*x_, y_*deep_(x_), top_(x_)-(half_(x_) if lo else 0.)]))
             G.append(np.array(q))
     stones(m, [c @ M.T+p for c in G], STONE, np.array([.93, .97, .84])*g.uniform(.90, .98), .022, .003, g)
     L_ = [cuboid((0, 0, z), (wide*k_, thick*q_, h_), 0) for z, k_, q_, h_ in ((-.62, 1.02, 1.10, .13), (-.49, 1.12, 1.30, .13), (.20, 1.12, 1.34, .11), (.31, 1.03, 1.14, .10))]
@@ -547,7 +547,7 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
     for s in (-1, 1):
         disc_cut(m, p+M @ np.array([0, s*(deep_(0.)+.025), -.03]), (0, s, 0), wide*.44, "tri1", up=tuple(d))
         for q in (-1, 1):                                    # the scroll it ends in, its picture let into its own round
-            c_ = np.array([q*wide*1.24, 0, top_(1.)-.13])
+            c_ = np.array([q*wide*1.02, 0, top_(1.)-.13])
             K_ = np.array([[(c_[0]+rr*math.cos(a_), yy, c_[2]+rr*math.sin(a_)) for a_ in np.linspace(0, math.tau, 15)] for rr, yy in ((.0, -deep_(1.)-.02), (.25, -deep_(1.)-.02), (.29, -deep_(1.)+.02), (.29, deep_(1.)-.02), (.25, deep_(1.)+.02), (.0, deep_(1.)+.02))]) @ M.T+p
             m.grid(STONE, K_, np.stack(np.broadcast_arrays(np.linspace(0, .7, 15)[None], np.linspace(0, .45, 6)[:, None]), -1), .9)
             m.grid(STONE, K_, np.stack(np.broadcast_arrays(np.linspace(0, .7, 15)[None], np.linspace(0, .45, 6)[:, None]), -1), .9, back=True)
@@ -908,8 +908,7 @@ def kiln(r=1.25, seed=0, lit=False):
     L_ = np.array([[((r+q)*math.cos(a), (r+q)*math.sin(a), .75+z+.025*math.sin(a*7+seed)) for a in A] for q, z in ((.33, -.10), (.42, -.05), (.42, .05), (.34, .13), (.27, .17))])
     m.grid(CLAY, L_, np.stack(np.broadcast_arrays(np.linspace(0, 2., 33)[None], np.linspace(0, .1, 5)[:, None]), -1), .95)
     if lit:                                                  # the fire is deep in: its bed glows through the mouth
-        m.quad("KoLamp", (-.28, -r+.15, .04), (.28, -r+.15, .04), (.26, -r+.15, .46), (-.26, -r+.15, .46), [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (1., .55, .25))
-    surround(m, lambda x, z, d=0.: np.stack(np.broadcast_arrays(np.asarray(x, float), -math.sqrt(max((r+.35)**2-.09, .1))-np.asarray(d, float), np.asarray(z, float)), -1), arch(0, 0, .62, .66, 8), .22, .10, .22, .24, col=.78)
+        m.quad("KoLamp", (-.62, -r*.62, .03), (.62, -r*.62, .03), (.55, -r*.5, .62), (-.55, -r*.5, .62), [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (1., .55, .25))
     P_ = m.parts[CLAY]
     m.parts[CLAY] = [(P, U, np.clip(np.asarray(C)*np.array([.74, .54, .40]), 0, 1), N) for P, U, C, N in P_]
     m.shade(lambda P, N: 1-.6*np.clip(1-np.hypot(P[:, 0], P[:, 1]+r+.25)/1., 0, 1))

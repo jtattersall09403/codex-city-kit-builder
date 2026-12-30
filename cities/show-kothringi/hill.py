@@ -123,6 +123,12 @@ def models():
     piece("StepsLow", lambda: K.steps(13, 3.0, (MID-LOW)/13, .36, curve=9, seed=2))
     piece("StepsHigh", lambda: K.steps(13, 2.6, (TOP-MID)/13, .36, curve=9, seed=3))
     piece("Gate", lambda: gate(), big=True)
+    def ringgreen():
+        m = K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 2.0+.5*np.sin(np.asarray(a)*.9+1.), seed=15, moss=.7, cap=True)
+        L.climb(m, RG+.38, 1.9, 4.5, 1.8, 2.2, 21)
+        L.climb(m, RG+.38, 1.9, 11.5, 1.5, 2.0, 22)
+        return m
+    piece("GateRingG", ringgreen, big=True)
     piece("GateRing", lambda: K.drum(RG-.45, 2.6, .8, a0=0, a1=15, top=lambda a: 2.0+.5*np.sin(np.asarray(a)*.9), seed=5, moss=.6, cap=True))
     piece("GateRingLow", lambda: K.drum(RG-.45, 1.6, .8, a0=0, a1=15, top=lambda a: np.maximum(.5, 1.5-.10*np.asarray(a)), seed=6, moss=.7, cap=True))
     for i, (h, c) in enumerate(((3.4, "tri0"), (2.9, None), (3.8, "ring1"), (2.5, "wave0"))):
@@ -189,7 +195,7 @@ def build():
         if abs((m-A2+180) % 360-180) > 8:
             S.put(("Terrace15g1", "Terrace15", "Terrace15g0", "Terrace15g2", "Terrace15b")[a//15*2 % 5], 0, 0, MID-.05, a*D, "the upper terrace")
         if 8 < abs((m-A1+180) % 360-180) < 62:
-            S.put("GateRing" if abs((m-A1+180) % 360-180) < 40 else "GateRingLow", 0, 0, LOW-.45, a*D, "the town's wall")
+            S.put(("GateRing", "GateRingG")[a//15 % 2] if abs((m-A1+180) % 360-180) < 40 else "GateRingLow", 0, 0, LOW-.45, a*D, "the town's wall")
     for r, a, k, z in ((R2, A1, "StepsLow", LOW-.02), (R1, A2, "StepsHigh", MID-.02)):
         q = r+13*.36-.75
         S.put(k, q*math.cos(a*D), q*math.sin(a*D), z, a*D+math.pi/2, "steps")
@@ -265,14 +271,15 @@ def hall(S):
 
 
 def house(S):
-    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=HOUSE, side="in", seed=31, moss=.05, glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
+    piece("Idol", idol)
+    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=[*HOUSE, dict(a=122, w=.40, h=.62, z=1.12)], side="in", seed=31, moss=.05, glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
     piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.34), big=True)
     piece("HouseDress", lambda: housedress(), big=True)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
     R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.045)
     for k in ("HouseIn", "HouseRoof", "HouseDress"):
         R.put(k)
-    R.put("BenchA")
+    R.put("BenchA"); R.put("Idol", 3.42*math.cos(122*D), 3.42*math.sin(122*D), 1.12, 122*D-math.pi/2, "a singer in her niche")
     R.put("Hearth", 0, .55, 0, .3)
     R.door("house/in", 0, -3.55, 0, 90, 1.05, 2.1, "hill", "out to the street", leaf="DoorPlank", partner="hill/house/out")
     R.put("ShelfC", 0, 0, 0, 90*D, "stone shelves")
@@ -306,10 +313,19 @@ def house(S):
     R.view("from the door", (.2, -2.7, 1.75), (-.2, 1.6, 1.15), 17); R.view("by the shelf", (1.3, 1.5, 1.75), (-1.4, -1.6, .7), 17)
 
 
+def idol():
+    """A singer a forearm high in her niche in the wall, the niche's own back behind her: she looks to -y."""
+    m = V.figure("singer", 0, .05, 2200, 3, .235)
+    m.boxes, m.hulls = [], []
+    stones(m, [cuboid((0, .02, -.04), (.30, .24, .06), 0), cuboid((0, .34, -.12), (.80, .16, .95), 0)], "KoStone", .62, .015, .004)
+    X.wax(m, (0, -.10, .02), 3, 5, .07)
+    return m
+
+
 def housedress():
     """What five hundred years have hung in the house: roots through the hole, herbs gone to straw, a child's chimes; and the day over the hole."""
     m = Mesh()
-    L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .032, 5, 4)
+    L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .024, 5, 7)
     f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
     X.day(m, f, 3.4, 3.0, 0., 0.)
     X.litter(m, (.2, .6, .012), 3.6, 3.4, 110, 3); X.litter(m, (0, -2.2, .012), 2.0, 1.6, 40, 4)

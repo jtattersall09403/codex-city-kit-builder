@@ -1,17 +1,17 @@
 {
- "leave": "the square Nordic look of the chest",
+ "leave": "the square Nordic look of the chest | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "708d4f324b6b7ca2cacd6fb0ffd001879071edd4e898e256b3410f18703680ee",
  "renders": [
   "knights-6.jpg",
   "knights-8.jpg"
  ],
  "renders_sha": [
-  "15655fe40366c2de90f46349d00e4d659d373f86998d34a0ecec40bc8d72b2b2",
-  "0c3d979b4ae20b89f6983c9d5eae2fa450fc355c149aadfebda333463b974e30"
+  "12ae2f8afe28213568ad5133dff4ac9e3dd21436807637ec4b667ba49b8c794f",
+  "4045a49536787351357a66fcf3933b2b0190e1b52fd787b1deef8a6d6776bf03"
  ],
  "whole": {
-  "says": "Same tomb, same large forms, wall as rich as the study. Ours has less fine work: effigy a smooth draped lump with no armour, helmet or sword, shelf nearly bare, no dish lamps or shield, no offerings on the floor, chest crude, and candle glare burns out the tomb front.",
-  "score": 72
+  "says": "Same tomb and large forms, wall as rich as the study. Ours has far less fine work: the effigy is a lumpy speckled shape with no armour, helmet or readable sword, the shelf holds two candles, no dish lamps or shield, no offerings, the chest is crude, and candle glare burns out the tomb front.",
+  "score": 70
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.4
    ],
    "render": 1,
-   "there": "fieldstone wall, stone string course, wires",
-   "says": "wall as good; no copper dish lamp on rope; wires are flat black lines",
+   "there": "fieldstone wall, stone string course, wires, beads",
+   "says": "wall as good; no copper dish lamp on knotted rope; wires are flat black lines",
    "score": 78
   },
   {
@@ -39,8 +39,8 @@
    ],
    "render": 1,
    "there": "wall, course, wires, beads",
-   "says": "wall equal and beads add; beads plain balls, wires flat black lines",
-   "score": 92
+   "says": "wall equal and beads add; beads plain balls, wires flat black lines, a smeared dark shadow streak runs down the stones",
+   "score": 91
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.8
    ],
    "render": 1,
-   "there": "carved stone wheel rosette under the course",
-   "says": "rosette half hidden behind the string course, shallow with a many-sided rim; study's bronze shield has bosses, rivets and weapons",
-   "score": 60
+   "there": "carved stone wheel disc tucked under the course",
+   "says": "disc cut through by the string course, shallow flat relief with a many-sided rim; study bronze shield has boss, rivets and crossed weapons",
+   "score": 58
   },
   {
    "square": "A4",
@@ -66,7 +66,7 @@
     3.4
    ],
    "render": 1,
-   "there": "wall, course, wires",
+   "there": "wall, course, wires, beads",
    "says": "wall good; no dish lamp or knotted rope",
    "score": 76
   },
@@ -82,7 +82,7 @@
    "render": 1,
    "there": "banded jar against wall",
    "says": "wall equal; jar faceted, one flat dark band, stretched wood-like grain, no painted mark or clay wear",
-   "score": 82
+   "score": 80
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.6
    ],
    "render": 1,
-   "there": "effigy head and hands, pillow block, candle, lid",
-   "says": "study: mail, straps, carved frieze, shelf with bowls and lamp. Ours effigy is a smooth speckled lump with faceless head and stick hands, no frieze, shelf empty here",
-   "score": 45
+   "there": "effigy head and torso on the lid, one candle",
+   "says": "effigy is lumpy speckled blocks with no face, mail or straps, hands like paws, flat green bars for fittings; no carved frieze on the lid, no shelf bowls here",
+   "score": 40
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.2
    ],
    "render": 1,
-   "there": "two candles under a corbelled shelf, draped legs of effigy",
-   "says": "study has mask, helmet, sword, lamps and carved frieze; ours one shelf with two candles, legs a ridged blanket slab",
-   "score": 36
+   "there": "one shelf with two candles, ridged legs of the effigy",
+   "says": "study has mask, helmet, sword, lamps and frieze; ours a ridged slab for legs with green chips stuck on, shelf otherwise bare",
+   "score": 34
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     7.2
    ],
    "render": 1,
-   "there": "wall with large dark blocks and chest corner",
-   "says": "ours is a plain slab bench of big featureless speckled blocks over smaller flat stone; poorer than the deep jointed wall",
+   "there": "dark wall with big plain blocks and the chest top",
+   "says": "plain slab bench of featureless speckled blocks over the jointed wall, poorer than the deep fieldstone",
    "score": 60
   },
   {
@@ -136,7 +136,7 @@
     10
    ],
    "render": 1,
-   "there": "floor flags, ring of kerb blocks, jar feet",
+   "there": "floor flags, kerb ring, jar feet",
    "says": "floor equal; ring is faceted loose blocks with speckle; no clay oil lamp",
    "score": 82
   },
@@ -151,8 +151,8 @@
    ],
    "render": 1,
    "there": "carved front, hand roundel, spirals, candles",
-   "says": "carvings present but shallow and washed out by glare; no dried flowers or trinkets; candles plain cylinders without wax drips; speckle noise for stone wear",
-   "score": 55
+   "says": "carvings shallow and washed out, hand lost in glare; no dried flowers or trinkets; candles plain tubes with no drips; speckle noise for stone wear",
+   "score": 52
   },
   {
    "square": "C3",
@@ -166,7 +166,7 @@
    "render": 1,
    "there": "carved front, spirals, candles",
    "says": "no spiral frieze on the lid edge, no clay lamp, no debris; glare blows out the stone",
-   "score": 50
+   "score": 48
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "wooden chest with two bent bands and a lock square",
-   "says": "study has planks, iron straps, rivets, hasp, ring handle; ours a box of stretched grain with two thin rods and a flat square",
+   "there": "wooden chest with two bent bands and a square lock plate",
+   "says": "square shape not counted; no plank joints, iron straps, rivets or ring handle, stretched grain and two thin rods",
    "score": 42
   }
  ],
- "whole_sha": "930890ed64dd6f48f7e0f522f88d1c7b3e223539a719dab1414833e67395dff1"
+ "whole_sha": "5701b13e93ccc0db26ba4ded9e7aa3be44eaae06a8c95ff5a16aa1ec25a9a318"
 }

@@ -92,7 +92,7 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     craft.member(m, (-w/2-.12, 0, .03), (w/2+.12, 0, .03), .045, .045, TIMBER, "beam0", arris=.008)
     S, Q = np.linspace(0, 1, folds*8+1), np.linspace(0, 1, 9)
     waist = 1-.38*np.exp(-((Q-.62)/.20)**2)
-    P = np.array([[(-w/2+w*drawn*(s*k+(1-k)*.15), (.075*math.sin(s*folds*math.tau+seed)*(.55+.45*t)+.02*math.sin(s*9+t*5))*(1-.4*(1-k)), -h*t+.012*t*math.sin(s*5+seed)) for s in S] for t, k in zip(Q, waist)])
+    P = np.array([[(-w/2+w*drawn*(s*k+(1-k)*.15), (.048*math.sin(s*folds*math.tau+seed+.5*math.sin(s*11))*(.55+.45*t)+.02*math.sin(s*9+t*5))*(1-.4*(1-k)), -h*t+.012*t*math.sin(s*5+seed)) for s in S] for t, k in zip(Q, waist)])
     U = np.stack(np.broadcast_arrays(S*w*1.5/st.metres, np.asarray(st.v(colour, .04+.50*Q))[:, None]), -1)
     C = np.clip((.70+.30*np.cos(S*folds*math.tau+seed-.4))[None]*np.linspace(1., .85, 9)[:, None], 0, 1)[..., None]*np.ones(3)
     m.grid(st.mat, P, U, C)
@@ -282,11 +282,11 @@ def sprout(m, at, h=.45, seed=0, out=(0, 0), kind="fern"):
     for i in range(7):
         a = i*math.tau/7+g.uniform(-.3, .3)
         d = np.array([math.cos(a)+out[0]*1.2, math.sin(a)+out[1]*1.2, 0])*.5
-        e = np.array([-math.sin(a), math.cos(a), 0])*h*.30
-        k = h*g.uniform(.75, 1.1)
+        e = np.array([-math.sin(a), math.cos(a), 0])*h*.24
+        k = h*g.uniform(.95, 1.35)
         L = [at+d*k*(t**1.3)*1.2+[0, 0, k*(1.35*t-.75*t*t)-.02] for t in (0, .35, .7, 1.)]
         P = np.array([[q-e*(.5+.5*t), q+e*(.5+.5*t)] for q, t in zip(L, (0, .35, .7, 1.))])
-        V = np.array([[(u0, 1-(v0+(v1-v0)*t)), (u1, 1-(v0+(v1-v0)*t))] for t in (0, .35, .7, 1.)])
+        V = np.array([[(u0, 1-(v1+(v0-v1)*t)), (u1, 1-(v1+(v0-v1)*t))] for t in (0, .35, .7, 1.)])
         m.grid(LEAF, P, V, np.clip(np.array([.5, .75, .95, 1.])[:, None, None]*np.array([.85, 1., .7])*g.uniform(.75, 1.), 0, 1)*np.ones((4, 2, 3)))
 
 
@@ -309,3 +309,13 @@ def hanging_cloth(w=1.3, h=1.15, colour="red", seed=0):
         a = np.array([np.interp(s_, S, P[-1, :, c]) for c in range(3)])
         craft.rope(m, [a+[0, 0, .012], a-[g.uniform(-.01, .01), .004, .085*g.uniform(.8, 1.2)]], .0055, NEW, sides=3, col=(.86, .70, .44), tail=False)
     return m
+
+
+def bracket_lamp(m, r, a, z=1.55, seed=0):
+    """An oil lamp of clay on a stone let into a round wall of radius r at `a` degrees. Gives where its flame stands."""
+    c, s_, D_ = math.cos(a*D), math.sin(a*D), np.array([math.cos(a*D), math.sin(a*D), 0])
+    stones(m, [cuboid((*(D_[:2]*(r-.08)), z-.10), (.42, .30, .10), a*D, top=1.04), cuboid((*(D_[:2]*(r+.02)), z-.27), (.20, .20, .18), a*D, top=1.3)], STONE, .9, .022, .006)
+    p = D_*(r-.17)+[0, 0, z]
+    m.lathe(CLAY, tuple(p), [(.0, 0), (.055, .004), (.092, .030), (.098, .046), (.080, .054), (.030, .050)], 14, (.86, .56, .40))
+    m.lathe(CLAY, tuple(p-D_*.085+[0, 0, .012]), [(.0, 0), (.022, .004), (.030, .026), (.020, .036)], 8, (.62, .42, .30))
+    return p-D_*.085+[0, 0, .05]

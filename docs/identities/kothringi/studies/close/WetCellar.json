@@ -1,15 +1,15 @@
 {
- "leave": "nothing",
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "db2d4f603a1d60d21333d3ff13ed252a68bde2522c29324a07be37c992aba7f8",
  "renders": [
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "f4ed08d21453457b8fbd92de8542fd7e63a043d787e15f4bff91ec7756d2c8ca"
+  "3368647cfa3257cf0bd55e18be4ad6a5c91769ae2f2c1a7ca152e5b3be878493"
  ],
  "whole": {
-  "score": 66,
-  "says": "Basket, barrel, pen and planks are close. Study is richer in the wall (relief, stone rings, roots, slime, drips), the water, the planks with moss and wet shine, and the crowd of jars, nets and traps."
+  "score": 74,
+  "says": "Ring ledges, chained lamp, baskets, pen, barrel and nets are built and close. Study is richer in moss, roots and slime, clear water with jars in it, wet mossy plank joints, a stave-and-rivet barrel and the group of cloth-lidded jars."
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Upper left wall with two curved poles and a shelf edge",
-   "says": "Study stones stand out with deep joints, ledge course, roots, a netted hoop. Ours is a flat paving sheet crossed by thin seam lines, two plain bent sticks.",
-   "score": 52
+   "there": "Upper left wall between stone rings, two bent poles and a rope shelf",
+   "says": "Stone ring ledges are built and the stone is close; no hanging roots or dip net, thin pale slivers lie across the wall as broken courses, poles plain.",
+   "score": 68
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.7
    ],
    "render": 1,
-   "there": "Wall, lamp bowl on rods, two cages",
-   "says": "Study has vault rings, moss, hanging roots, fine woven traps, chain links. Ours is a flat pale sheet, three smooth green rods for chain, coarse square cages.",
-   "score": 45
+   "there": "Wall with stone rings, chain and lamp bowl, hanging traps behind",
+   "says": "Chain links and rings are as good; study has mossy hanging roots and two dense woven traps against the wall where ours traps are sparse and hidden behind the lamp.",
+   "score": 76
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Lamp bowl and rods against the wall",
-   "says": "No ledge rings, drip or roots; lamp bowl is a faceted dish on plain green rods where the study has a linked chain.",
-   "score": 42
+   "there": "Lamp bowl on three chains before the wall rings",
+   "says": "Bowl and chain are good; wall has no salt drip, roots or damp variation, one even cold tone.",
+   "score": 76
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Upper right wall with a hanging cage",
-   "says": "No thick roots, moss or stone ledge; flat stone tile with stretched streak seams and a single green rod.",
-   "score": 46
+   "there": "Upper right wall rings with a hanging trap",
+   "says": "No thick roots or moss; thin floating slivers and a plain green cord cross the stone.",
+   "score": 66
   },
   {
    "square": "B1",
@@ -79,8 +79,8 @@
    ],
    "render": 1,
    "there": "The hooped barrel",
-   "says": "Ours barrel has no separate staves or rivets, one streaky wood smear, flat thin hoops; the eel trap, net and wicker basket beside it are not there.",
-   "score": 64
+   "says": "Staves are only a streaky grain with no joints, hoops flat brown bands without rust or rivets; no wicker basket or eel trap beside it.",
+   "score": 68
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Drowned arch, woven pen in water, plank kerb",
-   "says": "Pen and arch are built. Water is an opaque flat sheet with no bed, ripple or reflections; no jars in water, hatch, floats or traps; pen weave is flat strips.",
-   "score": 62
+   "there": "Drowned arch, woven pen in water, plank and rope kerb",
+   "says": "Pen and arch are built. Water is a flat opaque sheet with no ripple, bed or depth, no jars in it, no hatch or floats in the pen, a rope ring lies on the surface.",
+   "score": 65
   },
   {
    "square": "B3",
@@ -107,7 +107,7 @@
    ],
    "render": 1,
    "there": "The patterned lidded basket",
-   "says": "Basket is as well made and as rich as the study one.",
+   "says": "As well made and as rich as the study's.",
    "score": 96
   },
   {
@@ -121,8 +121,8 @@
    ],
    "render": 1,
    "there": "A large pot and the edge of another",
-   "says": "Study has a group of jars with tied cloth lids, cords and small jug before mossy stones. Ours is a faceted smooth orange pot with no cloth, little surface wear.",
-   "score": 48
+   "says": "Study groups several jars with tied cloth lids and cords before mossy stone. Ours is one faceted pot with plain banding, little mottling or wear.",
+   "score": 50
   },
   {
    "square": "C1",
@@ -135,8 +135,8 @@
    ],
    "render": 1,
    "there": "A coil of rope on the planks",
-   "says": "Rope is a two-turn polygon ring with visible straight segments; study has a loose many-turn coil with a frayed end; no wicker basket.",
-   "score": 62
+   "says": "A two-turn ring with straight polygon segments, no loose coils or frayed end; no wicker basket.",
+   "score": 64
   },
   {
    "square": "C2",
@@ -149,7 +149,7 @@
    ],
    "render": 1,
    "there": "Plank floor with a rope end",
-   "says": "Grain is good; planks are flat with drawn black ticks for joints, no open gaps, moss or wet sheen.",
+   "says": "Grain is good; planks are flush with drawn black ticks for end joints, no open seams, moss or wet sheen.",
    "score": 66
   },
   {
@@ -163,8 +163,8 @@
    ],
    "render": 1,
    "there": "Plank floor under the basket",
-   "says": "Flat planks with line joints: no moss, raised edges or wet shine.",
-   "score": 68
+   "says": "Same flat planks: no raised edges, moss in joints or wet shine.",
+   "score": 65
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "Two pots on planks",
-   "says": "Pots are plain faceted turnings without cloth lids or incised bands; small jug absent; floor flat without moss.",
-   "score": 62
+   "there": "Pots on planks",
+   "says": "Pots are plain faceted turnings without cloth lids or incised lines, the small jug is absent, floor bare of moss.",
+   "score": 64
   }
  ],
- "whole_sha": "5283347be34576b772baad9a5d0f1b2743ebec1c05ce0c25fbceb36a9cf723d7"
+ "whole_sha": "6f0bc92607b170e063daf9a7de50acf304858d31d101c36ab7f4be82fb90fbe5"
 }

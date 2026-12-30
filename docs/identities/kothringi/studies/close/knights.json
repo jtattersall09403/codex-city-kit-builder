@@ -1,5 +1,5 @@
 {
- "leave": "the thin fluted ribs, which are Gothic",
+ "leave": "the thin fluted ribs, which are Gothic | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "e7a2c484ed4cbbc6dcbe3e541dc98893845b5d5b9b9b21d47814af73c3bd69a3",
  "renders": [
   "knights-2.jpg",
@@ -7,13 +7,13 @@
   "knights-3.jpg"
  ],
  "renders_sha": [
-  "9faae2782b8539391c0900955f5fd563ab597b26ad45f2185ca21bc4d6afdbe6",
-  "4267cf36b750428e868997fd2f99d9b16c88c988ffc19d14a2f1fdc6dcb27d5b",
-  "c988d151e96452d49574cd44ce395525e4b9b2763ba1ddd81636b6c5c980e480"
+  "221496e8c889326f0d786afd2db8eb638ffa6a6dc41634a0de77110d86ea9c78",
+  "98597c064d8a83c737532340ccfb3dd76f522a5636abe60fc1039f965c8c9765",
+  "9f058317a21dbc898885b467df472b2d8628a9327cc32588b0075f4bb565429a"
  ],
  "whole": {
-  "says": "vault of ribs and hall read well; the carved pillar capitals are replaced by discs on bars, stone is clean flat and pale with no moss or wear, ground bare, foliage cards",
-  "score": 72
+  "says": "vault of ribs, paving and hall read well; the carved capitals are still discs and coiled beam ends on a flat bar, stone is clean pale and dry with no moss or wear, ground bare tan, foliage cards, chest crude",
+  "score": 71
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "rib of flat-faced blocks with applied thin strips",
-   "says": "study blocks are chamfered, pitted, stained and mossed; ours flat faces with one uniform speckle, strips break and hang off the joints, no green or damp",
-   "score": 78
+   "there": "rib of flat-faced blocks in three strips",
+   "says": "study blocks are chamfered, pitted, stained and mossed; ours flat faces with one even grain, sharp edges, no damp (the thin fluted ribs not counted)",
+   "score": 74
   },
   {
    "square": "A2",
@@ -41,8 +41,8 @@
    ],
    "render": 1,
    "there": "banded ribs, broken stump, tube hanger",
-   "says": "form matches; stone clean and flat, bands thin paper-like strips, broken end a plain cut, edges little worn",
-   "score": 80
+   "says": "form as good; stone clean and flat, bands are thin strips with pale square patches, broken end a plain notch",
+   "score": 78
   },
   {
    "square": "A3",
@@ -55,7 +55,7 @@
    ],
    "render": 1,
    "there": "three banded ribs, hanger",
-   "says": "silhouette as good; surface uniform, no wear or staining, bands flat strips",
+   "says": "silhouette as good; surface uniform, no wear or staining, bands flat",
    "score": 80
   },
   {
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "close rib face",
-   "says": "study has deep broken arrises and lichen mottling; ours flat plates, sandy noise texture, strips stuck on and interrupted",
-   "score": 74
+   "there": "close rib face, end of a beam cylinder",
+   "says": "study has deep broken arrises and lichen mottling; ours flat tiles with sandy noise, and a smeared sandy cylinder cuts into the corner",
+   "score": 72
   },
   {
    "square": "B1",
@@ -82,8 +82,8 @@
     6.8
    ],
    "render": 1,
-   "there": "pillar with a plain beam carrying pasted spiral discs and loose blocks",
-   "says": "study has one carved sweeping capital grown from the pillar with moulded edges; ours discs and beam ends poke through the shaft as separate parts, no moss",
+   "there": "pillar with stacked square mouldings, a flat bar through it, spiral disc, ivy clump",
+   "says": "study has one carved sweeping capital grown from the shaft; ours a disc and bar pushed across the shaft as separate parts, leaf-card mass over them, no moss",
    "score": 48
   },
   {
@@ -96,8 +96,8 @@
     7.2
    ],
    "render": 1,
-   "there": "row of pillars with disc beam and ivy clumps",
-   "says": "the carved capitals are missing: repeated discs on a bar; ivy is leaf-card blobs, no damp or moss at the foot, fallen kerb thin",
+   "there": "row of pillars, bar with coiled cylinder ends, ivy clumps",
+   "says": "carved capitals missing: the same coil and cylinder repeated on a bar; ivy is flat yellow-green card blobs, no damp at the foot, no fallen kerb",
    "score": 52
   },
   {
@@ -111,8 +111,8 @@
    ],
    "render": 3,
    "there": "stepped gable hall, carved discs, arched plank door",
-   "says": "masonry rich and door good; discs sit on the wall as pasted coins, no creeper over the gable, broken roof not seen from here",
-   "score": 90
+   "says": "masonry as rich and door good; discs sit on the wall as coins, overlapping one another and the beam end, little creeper, no broken roof seen",
+   "score": 87
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     7.0
    ],
    "render": 1,
-   "there": "beam with two spiral discs across the shaft",
-   "says": "no moulded capital; big disc is a flat painted-looking stamp with smeared speckle, block ends jut without joint; pillar below clean",
+   "there": "square mouldings, flat bar and a spiral disc across the shaft",
+   "says": "no moulded capital; disc is a flat stamped circle with smeared dark grooves, pillar clean and dry below",
    "score": 45
   },
   {
@@ -138,9 +138,9 @@
     9.8
    ],
    "render": 1,
-   "there": "kerb, flat sandy ground, a few grass cards and ferns, plain pillar foot",
-   "says": "kerb as good; planting thin, ground a flat tan sheet, no litter, no ivy or moss up the foot",
-   "score": 60
+   "there": "kerb, flat tan ground, sparse grass tufts, ferns, pillar foot",
+   "says": "kerb as good; ground a flat sheet with thin tufts, no litter or soil, no ivy rooted at the foot",
+   "score": 55
   },
   {
    "square": "C2",
@@ -153,7 +153,7 @@
    ],
    "render": 1,
    "there": "flag paving, kerb, stool, frame post",
-   "says": "paving and kerb as rich; no puddle or wet sheen, joints less grown",
+   "says": "paving and kerb as rich; no puddle or wet sheen",
    "score": 92
   },
   {
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "timber frame, chain, bright copper cauldron, stool, curved open box, low wall",
-   "says": "frame a flat orange rust smear, pot glossy and faceted, chest reads as a bent plank trough with no lid or iron, wall is loose blocks with gaps, no bottle; fire below frame in this view",
-   "score": 65
+   "there": "rust frame, chain, copper pot over a white flare, bottle, stool, curved wooden box",
+   "says": "chain as good; frame a flat orange smear, pot glossy, fire a blown-out flare with no logs or stones seen, chest a bent streaked trough with two wire hoops and no lid, planks or iron fittings",
+   "score": 60
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "loose pale blocks, the curved box",
-   "says": "study blocks are cracked, mossed and bedded in soil; ours rounded boxes with salt-and-pepper texture, some appear to float, chest crude",
-   "score": 65
+   "there": "rounded pale blocks, the curved box, palm fronds",
+   "says": "study blocks are cracked, mossed and bedded in dark soil; ours clean rounded boxes with speckle grain, one hangs clear of the ground, flat sand, chest crude",
+   "score": 60
   }
  ],
- "whole_sha": "3e15f338ebf820f330357bb529c175bded0f2f63e7062ee9f884afe6b1ef2130"
+ "whole_sha": "efb33647f13693cc9a422f47c61efd72529b58124b4b414b34f14e75377a4800"
 }

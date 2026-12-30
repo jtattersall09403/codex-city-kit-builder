@@ -16,7 +16,7 @@ Sixteen pictures, one for each outside and each room, 0.88 dollars in all. Each 
 
 ## Decisions
 
-- Beads sit in a small pale cobble let into the wall. Set straight on the wall, they were read as floating in all three sittings, whatever their depth.
+- Beads are pressed into faces that are built, and drawn with: threefold spirals on a wall, drifts in a cavern. Set on the planned face, or each in a cobble of its own, they were read as floating in four sittings.
 - The captain's effigy is of moonstone, not of the coffin's stone: on granite the grain hid the face.
 - Herbs hang as items to harvest. Cloth, rope and tools that hang stay in the model, by the rule in the README.
 - Moulds are bound shut. A bar in an open one looked like something to take.
@@ -24,6 +24,14 @@ Sixteen pictures, one for each outside and each room, 0.88 dollars in all. Each 
 - The old white wall by the joint stays a plain stand-in: the held Ayleid pieces take its place in the game.
 - The gallery of eye-windows behind faces is not shown as such: its two parts are, separately. It is not counted as covered.
 
+- The fieldstone is dark in its joints and uneven in size. The first sheet, even and pale, was read as crazy paving in every room, and nothing else could lift a room above it.
+- Loose books are chosen by title for who lives there: Chimes of Silver and Songs of the Stone-Nest People at the bell-founder's, Rhymes and Chimes in an opened grave, Heavy Armor Forging on the smith's bench, The Seasons of Argonia and the first Lusty Argonian Maid in the guest house. The dead Kothringi house has none: nothing written by them is held.
+- What the explorer draws as a plain stand-in is named in each study's `leave`, so that no reader takes it for ours.
+
 ## Readings
 
-Three sittings by fresh readers, each cured before the next: 5 good of 42, then 9 of 39, then 13 of 32; the fourth is in `draft/seen.json`.
+Four sittings for faults by fresh readers. The fourth called even the two finished pictures of Thorn and Tsonac basic, so its marks are lower than the others'; its faults were cured all the same.
+
+Square by square, against the studies (bar: 95 for the whole and for the mean of the squares):
+
+READINGS

@@ -1,14 +1,14 @@
 {
- "leave": "nothing",
+ "leave": "nothing | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "56bc94a2585e39cdd52c9b58c33357f21821c5d7823852a0438a861c0cae09f4",
  "renders": [
   "pool-5.jpg"
  ],
  "renders_sha": [
-  "ccd90f3ab95db3b46b864266673899a39f57bcd18b70db58133cf17106f4a308"
+  "012e547bfa44c49440a7fa5705e325007833df6a79542a35a4df416932f0dfe7"
  ],
  "whole": {
-  "says": "shell, screen, bench and floor match well; the workshop is half empty: no armour, shields, chest, scales, baskets of scrap or blankets, and the roof lattice is flat",
+  "says": "shell, screen, bench, weaves and floor match; the workshop is half empty: no armour, shields, chest, scales, baskets of scrap, grindstone or blankets, and the roof lattice is flat",
   "score": 72
  },
  "squares": [
@@ -22,8 +22,8 @@
     3.7
    ],
    "render": 1,
-   "there": "thatch, ribs, a few battens and lashings, chain lamp, green tube chime",
-   "says": "study has crossed laths in two layers and lashings at every rib; ours flat striped reed texture with thin straight battens and few ties; chime tubes plain fat cylinders",
+   "there": "thatch, ribs, straight battens, a few red ties, chain lamp, fat green tube chime",
+   "says": "lamp and plate as good; no crossed withies in layers, ties only here and there, chime is plain thick pipes with black open ends",
    "score": 74
   },
   {
@@ -36,8 +36,8 @@
     3.3
    ],
    "render": 1,
-   "there": "thatch, ribs, battens, hanging herb rail",
-   "says": "roof lattice much sparser and flatter; no crossed red-tied withies; bead string has no counterpart",
+   "there": "thatch, ribs, grid of battens, hanging herb rail",
+   "says": "roof is a square grid over a striped texture, flatter than the study's crossed red-tied withies; no bead string",
    "score": 68
   },
   {
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, ribs, bowl lamp, green chime",
-   "says": "lamp as good; chime plain tubes; laths and lashings far fewer, ceiling reads as printed stripes",
-   "score": 74
+   "there": "thatch, ribs, chain lamp, green tube chime",
+   "says": "lamp chain is finer work and as good; lattice flat and square, chime thick plain tubes",
+   "score": 75
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.5
    ],
    "render": 1,
-   "there": "thatch, ribs, wall plate, stone top",
+   "there": "thatch, ribs, battens, wall plate, stone",
    "says": "ribs and plate good; no crossed laths, few lashings, shallow relief",
-   "score": 70
+   "score": 72
   },
   {
    "square": "B1",
@@ -79,8 +79,8 @@
    ],
    "render": 1,
    "there": "arched niche window, cracked plaster, stone course, lamp, loom post",
-   "says": "window stones and plaster as rich; basket of tools at the wall foot missing",
-   "score": 88
+   "says": "window, plaster and stone as rich; the basket of tools at the wall foot is missing",
+   "score": 86
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.3
    ],
    "render": 1,
-   "there": "woven screen, green rings, jug, plain dome, bench",
-   "says": "screen and wall equal; bench goods few: no bead bowl or cups, helmet is a smooth dome with no rim or cheek pieces",
+   "there": "woven screen, hung green rings, jug, plain dome, bench",
+   "says": "screen and wall equal; bench goods few: no bead bowl or cups, the helmet is a smooth dome with no rim, ribs or cheek pieces",
    "score": 80
   },
   {
@@ -106,8 +106,8 @@
     6.4
    ],
    "render": 1,
-   "there": "shelf frame, window, stone shelves with a few plain jars, hamper, plank and tools",
-   "says": "study crowded with helmets, boxes, scales, a sword on cloth, stacked cloths; ours sparse, plain lathe shapes, bare lower shelf, tools are flat blocks",
+   "there": "shelf frame, window, stone shelves with plain jars, hamper, plank and tools",
+   "says": "study crowded with helmets, boxes, scales, a sword on a cloth and folded stacks; ours sparse plain lathe shapes, blocks for goods, a bare timber for the work",
    "score": 52
   },
   {
@@ -121,8 +121,8 @@
    ],
    "render": 1,
    "there": "a rack of thin rods with flat brown blades against bare wall",
-   "says": "armour with tags, studded shields and iron-bound chest all missing; spear heads are flat paddles with no metal",
-   "score": 30
+   "says": "no armour, tags, studded shields or iron-bound chest; spear heads are flat brown paddles with no metal or socket",
+   "score": 28
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "bed frame with a smooth orange pad and pillow, bare flags, big basket",
-   "says": "study has folded creased blankets, a reed mat and two baskets full of scrap; ours one glossy smooth lozenge, no folds, floor bare",
-   "score": 42
+   "there": "bed frame with a smooth orange pad and pillow, big woven basket, bare flags",
+   "says": "frame as good; bedding is one glossy lozenge on a flat sheet with no folds or weave; no mat, no baskets of scrap",
+   "score": 40
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "flags, carved leg, mat, bed end",
-   "says": "flags, carving and mat as good; moss in the joints weaker",
+   "there": "flags with moss, patterned mat, carved bench leg, bed end",
+   "says": "flags, carving and mat as rich; mat lies dead flat with no fringe",
    "score": 93
   },
   {
@@ -163,7 +163,7 @@
    ],
    "render": 1,
    "there": "woven bench front, carved hand stone, flags",
-   "says": "weave and carving as good; no grindstone on its frame beside, the floor moss thinner",
+   "says": "weave, carving and floor as good; no grindstone on its frame beside",
    "score": 85
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "woven red frame screen",
+   "there": "woven red frame screen with rope rim and posts",
    "says": "weave, rim and posts as fine as the study",
-   "score": 97
+   "score": 96
   }
  ],
- "whole_sha": "7d1a79474d64e0e65a967cbcee43ed725056d75e90b3dca1c257cfd819f0b935"
+ "whole_sha": "bf05d4741a32458eb5c86db584f17d574614faf5c6b74c1c28a18390d1737734"
 }

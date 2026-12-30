@@ -1,5 +1,5 @@
 {
- "leave": "the same even height of all roofs: ours has taller towers",
+ "leave": "the same even height of all roofs: ours has taller towers | Not counted, by the README: the explorer's plain stand-ins for the game's own things, which are held and never made here (chests, jars, pots, bottles, cups, books, baskets with lids, barrels, crates, sacks, stools, small tables, pallets and all their bedding, cushions, rugs, the pale lumps that stand for a skull or a folded cloak, armour stands, loose tools and arms), the glare of its flames, bare ground, water, and free-standing plants.",
  "study_sha": "54241f6d0169d7eb522e58319b04ede0b5ae04b92cbbdbbd6310f4eb433a0205",
  "renders": [
   "hill-1.jpg",
@@ -7,12 +7,12 @@
   "hill-7.jpg"
  ],
  "renders_sha": [
-  "b3083dd5cec74125f7b8444e3ff7032362f6c3396c1b24fb5dc16a3d7241c5a2",
-  "ec2153ec43c5c62bc10a8ab43f02e46b2bdcd2083d3fed4a074a1c7a61b73cd7",
-  "7897edc511f14c7ef1d1a3dfead3a576cb59e74a7802e1a63c4997056dc681cc"
+  "3c747d2bedd2059bc57feb47e2039cf662fd085236c17d82e208e7589b710cbb",
+  "1532b48179b8d442fd9468c699a7002d374de8152b9bef110f6c8fc8235daa31",
+  "bb11d358d88fb69b69f5c92a152ffeaaad78b8d548a1f2b14d6f2d37ce007ad2"
  ],
  "whole": {
-  "says": "Town, towers, chimes, domes and gate are all there and well made. The study is richer in ground (litter, mud, moss, broken paving, fallen jars), in growth binding wall foot to ground, in the enclosing great trees with hanging moss, and in the ruin of the domes (bare rib cages). Ours stands on a bare flat sand-and-grass lawn under a flat blue sky, the walls meet the ground as a clean line.",
+  "says": "Town, towers, chimes, domes, terrace, stair and gate are all there and well made. The study is richer at the ground (litter, stones, moss, set cobbles, fallen jars, layered growth against wall feet), in growth binding the walls, and in the dome ruin (deep bare rib cages). Ours stands on a flat sand-and-grass lawn with scattered identical plants and walls meet it as a clean line.",
   "score": 74
  },
  "squares": [
@@ -26,7 +26,7 @@
     4.5
    ],
    "render": 1,
-   "there": "broadleaf tree of separate flat leaf cards on straight sticks",
+   "there": "broadleaf tree of separate leaf cards on straight sticks",
    "says": "free-standing tree, the game's own: not counted",
    "score": null
   },
@@ -41,7 +41,7 @@
    ],
    "render": 1,
    "there": "tower head, curved arms, ringed tube bundles, wire and bead string",
-   "says": "ours as rich or richer: arms, rings, beads all made",
+   "says": "ours as rich or richer: arms, rings and beads all made",
    "score": 100
   },
   {
@@ -55,8 +55,8 @@
    ],
    "render": 1,
    "there": "tower, iron arms, wire with tube bundles and beads",
-   "says": "equal in form and parts; ours stone has softer joints and less depth, a smeared mossy tint on the shaft, arms are flat-faceted bars",
-   "score": 90
+   "says": "same parts; ours shaft stones have softer joints and a blurred mossy tint, arms are flat-faceted bars",
+   "score": 91
   },
   {
    "square": "A4",
@@ -69,7 +69,7 @@
    ],
    "render": 1,
    "there": "tower head with arms and chimes",
-   "says": "equal; ours a little smoother, capstones plain blocks",
+   "says": "equal; capstones are plainer blocks",
    "score": 95
   },
   {
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stepped broken wall, dome ribs behind, round house with thatch",
-   "says": "study richer: a standing tower stump, open rib cage fully read against the trees, ivy trails on the wall, rubble steps. Ours ribs half hidden and thin, no ivy on the front wall, crenel-like stepped blocks read as battlements rather than a broken edge",
-   "score": 72
+   "there": "stepped broken front wall, round house behind, bare dome ribs, thatch",
+   "says": "ours stones well made; no standing tower stump, ribs thin and half hidden, front wall steps are regular upright blocks that read as battlements, no ivy on it",
+   "score": 73
   },
   {
    "square": "B2",
@@ -96,23 +96,23 @@
     7.1
    ],
    "render": 1,
-   "there": "round thatched house with chimney, great hall dome, front terrace wall",
-   "says": "thatch and stone near the study; ours front wall is straight and flat with little ivy and no broken stepped courses, great dome nearly whole where the study's is a deep rib cage with ragged thatch, wall stones shallower",
+   "there": "round thatched house with chimney, great hall dome, terrace wall, gate pier",
+   "says": "thatch and stone near the study; front wall is straight and flat with no broken courses and little ivy, great dome nearly whole where the study has a deep rib cage with ragged thatch",
    "score": 80
   },
   {
    "square": "B3",
    "shows": "ribbed dome, standing stones, terrace walls, stair, storage jars and crates, gate pier with carved discs and ivy",
    "ours": [
-    1.2,
-    1.8,
-    5.6,
+    2.0,
+    2.0,
+    7.6,
     9.0
    ],
-   "render": 2,
-   "there": "gate pier with discs and ivy, stair, terrace walls, jar",
-   "says": "gate and stair well made; study richer: stored jars and crates in a group, earth bank, standing stones in view. Ours wall face is a flat painted crazy paving with wide dark joint lines, ivy is stiff clumps of same-sized leaf cards hiding the discs",
-   "score": 76
+   "render": 3,
+   "there": "great dome with torn thatch and ribs, standing stones with discs, terrace wall, stair, fallen blocks, jar",
+   "says": "dome, stones, stair and rubble are as well made; the roof opening is small and shallow beside the study rib cage, few stored jars, terrace top bare",
+   "score": 89
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     9.7
    ],
    "render": 2,
-   "there": "gate arch, discs, ivy",
-   "says": "stones of the arch good; ivy is a heaped mass of identical leaves with no stems, covering two discs, the study's trails thinly and follows the joints; gate wall face flatter, little moss or staining, no broken top",
+   "there": "gate arch, discs, ivy, stair through it",
+   "says": "arch stones good; ivy is heaped clumps of same-sized leaves with no stems burying two discs, the study trails follow the joints; merlon-like cap blocks instead of a broken top, little staining",
    "score": 74
   },
   {
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "straight wall foot, grass tufts and ferns on flat sand",
-   "says": "study has stones, leaf litter, dense layered growth and dark wet soil against the wall; ours ground is a flat tone with sparse tufts, no stones or litter",
-   "score": 30
+   "there": "wall foot, grass tufts and ferns on flat sand",
+   "says": "no stones, leaf litter or dense layered growth; ground one flat tone, ferns are flat fans",
+   "score": 32
   },
   {
    "square": "C2",
@@ -152,8 +152,8 @@
     10
    ],
    "render": 1,
-   "there": "path of large flat polygon flags with a kerb of boulders",
-   "says": "study: individually raised worn setts with moss in deep joints and litter; ours a flat decal of crazy paving, clean, no moss, hard edges, patches of sand showing through as holes",
+   "there": "path of flat polygon flags with a boulder kerb",
+   "says": "study has raised worn setts with moss in deep joints and litter; ours a flat crazy-paving decal with sand patches as holes and a hard edge",
    "score": 45
   },
   {
@@ -166,9 +166,9 @@
     8.6
    ],
    "render": 1,
-   "there": "cairn with a carved disc, plants, jars by the wall",
-   "says": "cairn made well enough but smooth with a smeared texture; no broken jar, no loose stones, no litter; ground flat",
-   "score": 50
+   "there": "cairn with carved disc, woven basket, jar, ferns, flower bush",
+   "says": "cairn and stored pots made well; cairn surface smeared, no broken jar, loose stones or litter, ground bare",
+   "score": 53
   },
   {
    "square": "C4",
@@ -181,9 +181,9 @@
    ],
    "render": 1,
    "there": "cairn and disc, ferns, path edge",
-   "says": "disc present; no fallen jar, no leaf litter, ground bare sand; ferns are flat identical fans",
+   "says": "disc present; no fallen jar or leaf litter, bare sand, ferns are identical fans",
    "score": 40
   }
  ],
- "whole_sha": "d42de23db5fa55564bd1cc2be1ce9e141570dd569b9fa9a3848a8373853f309a"
+ "whole_sha": "d0cbfc50e9f71d81ca9ab8fb82024b5ff803acca3805c3dc98ec3aa9071132a5"
 }

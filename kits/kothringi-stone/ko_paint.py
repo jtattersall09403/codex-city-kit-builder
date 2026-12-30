@@ -13,7 +13,7 @@ from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 S = masonry.Stone
 GREY = dict(base=(188, 185, 173), pale=(226, 222, 210), joint=(124, 115, 95), others=(((164, 162, 152), .24), ((200, 190, 168), .22), ((148, 148, 140), .12), ((178, 168, 154), .12)))
 FIELD = S(**{**GREY, "joint": (44, 39, 30)}, grain="rock_08", lay="slabs", slabs=225, flat=1.7, even=1, gap=.012, deep=.060, proud=.045, tilt=.045, rough=.008, corner=.010, crooked=.003, chips=.8, vary=.65, belly=.045, moss=.16, stain=.45, seed=61, depth=1.)
-PLAIN = S(base=(188, 185, 174), pale=(224, 220, 208), joint=(188, 185, 174), grain="rock_08", lay="slabs", slabs=1, tool="peck", gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0030, chips=.0, vary=.1, belly=.0, moss=.08, stain=.30, seed=62, depth=.34)
+PLAIN = S(base=(176, 172, 160), pale=(216, 211, 198), joint=(176, 172, 160), grain="rock_08", lay="slabs", slabs=1, tool="peck", gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0085, chips=.0, pits=1., vary=.1, belly=.0, moss=.14, stain=.55, seed=62, depth=.85)
 PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.42, belly=.012, seed=63, depth=.9)
 
 
@@ -118,7 +118,7 @@ def _drawing(k, x, y):
 
 
 def carving():
-    look = masonry.of(PLAIN, moss=.05)
+    look = masonry.of(PLAIN, moss=.05, rough=.0026, pits=.3, stain=.25, depth=.42)
     c, h, s, *_ = masonry.stone(look, 2048)
     k = N//4
     y, x = (np.mgrid[0:k, 0:k].astype("f4")+.5)/k*2-1
@@ -131,7 +131,7 @@ def carving():
         cut[r*k:(r+1)*k, q*k:(q+1)*k] = d
     keep = 1-.35*ease(noise(7, 3, 22), .1, 1.6)           # five hundred years of rain
     cut = blur(cut*keep, 1.4)
-    h = h-.030*cut
+    h = h-.036*cut
     c = c*(1-.70*cut)[..., None]*(1+.16*np.clip(blur(cut, 9)-cut, 0, 1))[..., None]
     c = mix(c, np.array([.10, .13, .055], "f4"), .35*cut*ease(noise(8, 2, 14), .0, 1.4))
     return c.clip(0, 1), h, s
@@ -184,7 +184,7 @@ def lamplight(n=256):
 
 MAKE["KoLamp"] = lamplight
 MAKE["KoDay"] = daylight
-MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
+MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, pits=.2, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
 MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN)
 METRES = {"KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2.}
 
