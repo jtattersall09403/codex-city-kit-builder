@@ -68,12 +68,18 @@ def by_hand(text):
     return sorted(out.items())
 
 
-def files(city, ref=None):
-    """{path: text} of a city's Python."""
+def folders(city):
+    """Where a city's code lives: its own folder, and that of any kit in the register whose folders name this city (kits/<kit> with its show)."""
     d = f'cities/{city}'
+    rows = json.loads((ROOT / 'kits/register.json').read_text(encoding='utf-8'))['kits']
+    return [d, *sorted({f for k in rows if d in [x.rstrip('/') for x in k.get('folders', [])] for f in k['folders'] if f.startswith('kits/') and not f.startswith('kits/core')})]
+
+
+def files(city, ref=None):
+    """{path: text} of a city's Python, its kit's with it."""
     if ref:
-        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+        return {f: git('show', f'{ref}:{f}') for d in folders(city) for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
+    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for d in folders(city) for p in sorted((ROOT / d).rglob('*.py'))}
 
 
 def painters(texts):

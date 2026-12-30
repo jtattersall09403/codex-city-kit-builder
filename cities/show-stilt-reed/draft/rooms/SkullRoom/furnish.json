@@ -10,7 +10,7 @@
  "things": [
   {
    "id": "chest",
-   "piece": "saxhleel log chest",
+   "piece": "small chest",
    "role": "container",
    "put": {
     "fills": "s-1"
@@ -21,78 +21,48 @@
    "owner": "the band's leader",
    "must": true,
    "pose": [
-    -2.0,
-    -1.15,
+    0.62,
+    -1.22,
     0.0,
     3.142
    ],
-   "form": "King of the Murkmire.esp:030A3B"
-  },
-  {
-   "id": "mat",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "at": "bed",
-    "side": "front",
-    "gap": 0.1
-   },
-   "why": "a mat of somebody else's weaving",
-   "pose": [
-    -0.9,
-    0.501,
-    0.0,
-    0.0
-   ],
-   "form": "ware:RushRug"
-  },
-  {
-   "id": "sack",
-   "piece": "tied sack",
-   "role": "store",
-   "put": {
-    "fills": "s-2"
-   },
-   "why": "rice off the last boat",
-   "pose": [
-    -2.45,
-    1.15,
-    0.0,
-    0.0
-   ],
-   "form": "ware:TiedSack"
+   "form": "ware:OakChestSmallStore"
   },
   {
    "id": "lamp",
-   "piece": "candle stand",
+   "piece": "table candle",
    "role": "light",
    "put": {
-    "fills": "s-4"
+    "on": "table",
+    "where": [
+     0.12,
+     0.5
+    ]
    },
    "why": "from a chapel",
    "pose": [
-    0.35,
-    1.3,
-    -0.001,
+    -0.171,
+    -1.45,
+    0.725,
     3.142
    ],
-   "form": "Skyrim.esm:05F222"
+   "form": "Skyrim.esm:0C56C4"
   },
   {
    "id": "basket",
    "piece": "small wide basket",
    "role": "store",
    "put": {
-    "at": "seat",
-    "side": "back",
-    "gap": 0.15
+    "at": "table",
+    "side": "right",
+    "gap": 0.12
    },
    "why": "teeth, sorted",
    "pose": [
-    0.35,
-    -0.446,
+    -1.533,
+    -1.45,
     0.0,
-    0.0
+    3.142
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
   },

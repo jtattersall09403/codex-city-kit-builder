@@ -13,7 +13,7 @@ HULL = dict(l=12.6, b=5.2, d=2.75, cut=.24, enddoor=0., post=.6, seed=2)
 def ground(x, y):
     west = np.where(y > -.2, np.interp(y, [-.2, 0, 6.2, 9, 20, 46], [-3., -3., 1.0, 1.4, 1.9, 2.6]), -3.0)
     e = x-6.2+.9*np.sin(y*.21)
-    east = np.interp(e, [-6, -1, 3, 6.5, 10, 16, 46], [-3.0, -2.6, -.9, .45, .95, 1.3, 2.2])+.09*np.sin(x*1.1)*np.cos(y*.9)
+    east = np.interp(e, [-6, -1, 3, 5.6, 8.6, 28, 46], [-3.0, -2.6, -.9, .45, 1.0, 1.04, 2.0])+.02*np.sin(x*1.1)*np.cos(y*.9)
     return np.where(x < 0, np.maximum(west, np.where(x > -4, east, -9)), np.maximum(east, np.where(y > 8, np.interp(x, [0, 6], [1., -3]), -9)))
 
 
@@ -54,7 +54,7 @@ def build():
     s.put("DeckStair", lambda: frame.deck(2.4, 2.4, who=ARCHON, edges="ws", seed=8), (X0-4.6, -1.2, QZ), 0, "landing of the roof stair")
     s.put("DeckStair2", lambda: frame.deck(2.4, 4.2, who=ARCHON, edges="", seed=9), (X0-4.6, -4.4, QZ), 0, "the quay's timber end")
     s.put("QuayEnd", lambda: old.quay(4.8, 4.2, QZ, rings=False), (X0-4.8+.0, 0, -.02), 0, "quay, its west end")
-    s.put("LegsStair", lambda: frame.piles([(X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6)], -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0), 0, "legs of the quay's timber end")
+    s.put("LegsQuayEnd", lambda: frame.piles([(X0-5.6, -6.2), (X0-3.6, -6.2), (X0-5.6, -4.6)], -3., ARCHON, 0., top=QZ-.26, brace=False), (0, 0, 0), 0, "legs of the quay's timber end")
     # the town on the roof
     hx, hz = X0+BAYW*2.3, RZ+1.2
     s.put("RoofHouse", lambda: outside(ROOF), (hx, 3.3+.9, hz), 0, "the stilt house on the roof", kind="building")

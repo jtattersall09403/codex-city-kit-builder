@@ -1,0 +1,135 @@
+{
+ "shell": "WeirLanding",
+ "slot": "outdoors/WeirLanding",
+ "title": "The weir's landing",
+ "turn": 0,
+ "about": "boats tie up here; traps wait to go down",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the weir-keepers"
+ },
+ "operator": "the weir-keepers",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -7.4,
+    -13.0,
+    0.0,
+    -0.0
+   ],
+   "arrival": [
+    -7.4,
+    -13.0,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -8.1,
+    -13.3,
+    0.0
+   ],
+   "hi": [
+    -6.2,
+    -8.2,
+    3.6
+   ],
+   "floor": 9.69,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "spot-crate",
+   "role": "store",
+   "position": [
+    -6.6,
+    -9.1,
+    0.0,
+    1.5707963267948966
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "floor-on",
+   "role": "store",
+   "position": [
+    -6.7,
+    -9.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  0.0,
+  0.0,
+  70.0
+ ],
+ "arrival": [
+  -7.4,
+  -13.0,
+  0.0,
+  -0.0
+ ],
+ "bounds": {
+  "lo": [
+   -9.1,
+   -14.3,
+   -0.2
+  ],
+  "hi": [
+   -5.2,
+   -7.199999999999999,
+   5.0
+  ]
+ }
+}

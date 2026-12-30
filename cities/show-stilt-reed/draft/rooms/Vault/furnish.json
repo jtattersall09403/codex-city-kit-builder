@@ -136,24 +136,6 @@
    "form": "ware:OakBarrelStore"
   },
   {
-   "id": "sack",
-   "piece": "tied sack",
-   "role": "store",
-   "put": {
-    "against": "n",
-    "in": "zone:A",
-    "along": 0.22
-   },
-   "why": "rice",
-   "pose": [
-    -1.208,
-    3.959,
-    0.0,
-    0.0
-   ],
-   "form": "ware:TiedSack"
-  },
-  {
    "id": "rope",
    "piece": "rope coils on a rail",
    "role": "dressing",

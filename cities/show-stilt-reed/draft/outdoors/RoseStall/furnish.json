@@ -1,0 +1,103 @@
+{
+ "room": "RoseStall",
+ "kind": "works",
+ "about": "the things that are too large for the shop, or too dull",
+ "whose": "the antiquary",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "urn",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "fills": "spot-urn"
+   },
+   "why": "a villa's: it leaks",
+   "pose": [
+    -11.6,
+    0.6,
+    0.0,
+    1.571
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "urn-2",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "fills": "spot-urn-2"
+   },
+   "why": "it does not match the other",
+   "pose": [
+    -11.6,
+    -0.6,
+    0.0,
+    1.571
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "bench",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "spot-bench"
+   },
+   "why": "for customers who need to think",
+   "user": "a customer",
+   "pose": [
+    -10.0,
+    -0.75,
+    0.0,
+    3.142
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "pieces",
+   "role": "goods",
+   "put": {
+    "on": "stall"
+   },
+   "goods": "for sale",
+   "owner": "the antiquary",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:0B9BE0",
+    "Journey to Baan Malur.esp:0DB1A8",
+    "Skyrim.esm:0C5348",
+    "King of the Murkmire.esp:19DFC8"
+   ],
+   "why": "a glazed bowl, a candle and scraps"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

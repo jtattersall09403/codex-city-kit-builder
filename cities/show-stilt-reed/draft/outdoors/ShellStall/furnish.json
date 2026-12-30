@@ -1,0 +1,135 @@
+{
+ "room": "ShellStall",
+ "kind": "works",
+ "about": "whatever divers bring up is sold here before it is dry",
+ "whose": "the shell-seller",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "basket",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "clams",
+   "pose": [
+    13.6,
+    -8.4,
+    0.0,
+    4.712
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "basket-2",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket-2"
+   },
+   "why": "crabs",
+   "pose": [
+    11.0,
+    -8.7,
+    -0.0,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "spot-stool"
+   },
+   "why": "hers",
+   "user": "the shell-seller",
+   "pose": [
+    13.0,
+    -5.9,
+    -0.001,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-crate"
+   },
+   "why": "shell, sorted by size",
+   "pose": [
+    11.9,
+    -5.5,
+    -0.0,
+    0.0
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "shells",
+   "role": "goods",
+   "put": {
+    "on": "counter"
+   },
+   "goods": "for sale",
+   "owner": "the shell-seller",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:0EBA03",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366"
+   ],
+   "why": "oysters, clams and turtle shell"
+  },
+  {
+   "id": "gear",
+   "role": "goods",
+   "put": {
+    "on": "floor-gear"
+   },
+   "goods": "tools",
+   "owner": "the shell-seller",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:0F5D05",
+    "Skyrim.esm:012FE8"
+   ],
+   "why": "a bucket, a shovel and a basket"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

@@ -13,13 +13,13 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.62
+    "along": 0.5
    },
    "why": "her own bed",
    "user": "the pilot",
    "must": true,
    "pose": [
-    0.221,
+    -0.006,
     1.533,
     0.0,
     4.712
@@ -28,21 +28,21 @@
   },
   {
    "id": "cradle",
-   "piece": "cradle",
+   "piece": "small lidded basket",
    "role": "store",
    "put": {
     "against": "w",
     "in": "zone:A",
     "along": 0.74
    },
-   "why": "the hatchling's",
+   "why": "the hatchling's bed, for the next month or so",
    "pose": [
-    -2.08,
-    0.884,
+    -2.205,
+    1.02,
     0.0,
     1.571
    ],
-   "form": "ArgoniaOwn.esp:0F70BE"
+   "form": "ArgoniaOwn.esp:0F70D1"
   },
   {
    "id": "table",
@@ -51,12 +51,12 @@
    "put": {
     "against": "e",
     "in": "zone:A",
-    "along": 0.16
+    "along": 0.55
    },
    "why": "by the window that looks on the harbour",
    "pose": [
-    1.751,
-    1.161,
+    1.757,
+    -0.171,
     0.0,
     4.712
    ],
@@ -68,33 +68,14 @@
    "role": "seat",
    "put": {
     "at": "table",
-    "side": "right",
+    "side": "front",
     "gap": 0.06
    },
    "why": "hers",
    "user": "the pilot",
    "pose": [
-    1.751,
-    0.274,
-    0.0,
-    0.0
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
-   "id": "stool-2",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "table",
-    "side": "front",
-    "gap": 0.06
-   },
-   "why": "a guest's",
-   "user": "a guest",
-   "pose": [
-    0.864,
-    1.161,
+    0.87,
+    -0.171,
     0.0,
     4.712
    ],
@@ -128,12 +109,12 @@
    "put": {
     "against": "e",
     "in": "zone:A",
-    "along": 0.9
+    "along": 0.97
    },
    "why": "it is iron: no fire is let on to a roof any other way",
    "pose": [
-    1.925,
-    -1.294,
+    1.93,
+    -1.519,
     0.0,
     4.712
    ],
@@ -144,16 +125,16 @@
    "piece": "tall jar",
    "role": "store",
    "put": {
-    "against": "n",
+    "against": "w",
     "in": "zone:A",
-    "along": 0.26
+    "along": 0.06
    },
    "why": "sweet water, carried up",
    "pose": [
-    -0.969,
-    2.074,
+    -2.086,
+    -1.777,
     0.0,
-    0.0
+    1.571
    ],
    "form": "ware:OilJar"
   },
@@ -256,7 +237,7 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.08
+    "along": 0.06
    },
    "goods": "household",
    "owner": "the pilot",
@@ -269,8 +250,8 @@
    "why": "a votive bowl with a shell in it, and a doll",
    "wide": 0.6,
    "pose": [
-    -1.672,
-    2.105,
+    -1.751,
+    2.104,
     0.0,
     0.0
    ]

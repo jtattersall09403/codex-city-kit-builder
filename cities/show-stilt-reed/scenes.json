@@ -1,0 +1,813 @@
+{
+ "kit": "stilt-reed",
+ "scenes": [
+  {
+   "id": "weir-house",
+   "title": "The weir of the Riverbacks",
+   "peoples": [
+    "naka-desh"
+   ],
+   "review": true,
+   "line": "A family rears gars in a river-wide fish-maze. Their house stands over its own pool, and two brothers watch the maze from a room on one post.",
+   "centre": [
+    0,
+    0
+   ],
+   "radius": 32,
+   "rooms": [
+    "WeirHouse",
+    "PostHouse"
+   ],
+   "start": [
+    19.2,
+    -4.2,
+    2.25,
+    270
+   ],
+   "hour": "day",
+   "water": 0.0,
+   "views": [
+    {
+     "name": "From the water",
+     "eye": [
+      -1.5,
+      -21,
+      1.6
+     ],
+     "look": [
+      -2,
+      2,
+      3.4
+     ],
+     "lens": 24
+    },
+    {
+     "name": "From the east bank",
+     "eye": [
+      20.2,
+      -8.4,
+      3.9
+     ],
+     "look": [
+      0,
+      1,
+      2.8
+     ],
+     "lens": 24
+    },
+    {
+     "name": "The cutting deck",
+     "eye": [
+      -4.0,
+      -3.0,
+      3.9
+     ],
+     "look": [
+      -9,
+      -4.6,
+      3.0
+     ],
+     "lens": 18
+    },
+    {
+     "name": "The fish-maze",
+     "eye": [
+      8.8,
+      -4.4,
+      3.9
+     ],
+     "look": [
+      1.4,
+      3,
+      2.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "From upstream",
+     "eye": [
+      -1,
+      19,
+      1.6
+     ],
+     "look": [
+      -1,
+      2,
+      3.4
+     ],
+     "lens": 24
+    },
+    {
+     "name": "In the weir-keepers' house",
+     "room": "WeirHouse",
+     "eye": [
+      -1.2,
+      -4.0,
+      1.7
+     ],
+     "look": [
+      0.8,
+      1.8,
+      0.8
+     ],
+     "lens": 16
+    },
+    {
+     "name": "The pool under the floor",
+     "room": "WeirHouse",
+     "eye": [
+      -2.4,
+      3.9,
+      -0.35
+     ],
+     "look": [
+      1.2,
+      -1.2,
+      -2.0
+     ],
+     "lens": 15
+    },
+    {
+     "name": "In the house on one post",
+     "room": "PostHouse",
+     "eye": [
+      -0.9,
+      -1.75,
+      1.7
+     ],
+     "look": [
+      0.4,
+      1.4,
+      0.8
+     ],
+     "lens": 14
+    }
+   ],
+   "stands_for": [
+    "outpost-m14-m89",
+    "outpost-m25-m90",
+    "outpost-m18-m84",
+    "outpost-m20-m77",
+    "umpholo",
+    "delta-ferry",
+    "lujei",
+    "gul-tej",
+    "oju"
+   ],
+   "covers": [
+    "wattle weir and fish-maze",
+    "low round-backed house",
+    "narrow house on one post",
+    "room with a water floor",
+    "walks, stairs, landing",
+    "racks, traps and nets"
+   ],
+   "names": {
+    "WeirHouse": "The weir-keepers' house",
+    "PostHouse": "The house on one post"
+   }
+  },
+  {
+   "id": "bone-post",
+   "title": "The bone post and the ribs",
+   "peoples": [
+    "hutan-tzel",
+    "naga"
+   ],
+   "review": true,
+   "line": "Two peoples face each other across a channel. The Hutan-Tzel live up on black bone behind a hedge of stakes. A Naga band has moved in under a dead leviathan.",
+   "centre": [
+    200,
+    0
+   ],
+   "radius": 42,
+   "rooms": [
+    "HutLow",
+    "HutHigh",
+    "ClayCellar",
+    "SkullRoom"
+   ],
+   "start": [
+    175.5,
+    22.5,
+    1.8,
+    160
+   ],
+   "hour": "dusk",
+   "water": 0.0,
+   "views": [
+    {
+     "name": "Up the channel",
+     "eye": [
+      201.5,
+      -24,
+      1.7
+     ],
+     "look": [
+      197,
+      6,
+      5
+     ],
+     "lens": 20
+    },
+    {
+     "name": "The mast and the huts",
+     "eye": [
+      196.8,
+      -9,
+      1.9
+     ],
+     "look": [
+      182,
+      2,
+      6
+     ],
+     "lens": 20
+    },
+    {
+     "name": "The gate that does not welcome",
+     "eye": [
+      176.5,
+      24.0,
+      3.0
+     ],
+     "look": [
+      182,
+      4,
+      4.6
+     ],
+     "lens": 22
+    },
+    {
+     "name": "Under the spine",
+     "eye": [
+      224.0,
+      6.8,
+      2.3
+     ],
+     "look": [
+      224,
+      -8,
+      2.0
+     ],
+     "lens": 18
+    },
+    {
+     "name": "The leviathan's skull",
+     "eye": [
+      214.5,
+      -17,
+      1.8
+     ],
+     "look": [
+      224,
+      -10,
+      2.4
+     ],
+     "lens": 24
+    },
+    {
+     "name": "The naheesh's hut",
+     "room": "HutLow",
+     "eye": [
+      0.0,
+      -1.9,
+      1.7
+     ],
+     "look": [
+      0.1,
+      1.4,
+      0.8
+     ],
+     "lens": 13
+    },
+    {
+     "name": "The clay cellar",
+     "room": "ClayCellar",
+     "eye": [
+      0.3,
+      -2.2,
+      1.65
+     ],
+     "look": [
+      0.0,
+      1.6,
+      0.8
+     ],
+     "lens": 13
+    },
+    {
+     "name": "In the leviathan's head",
+     "room": "SkullRoom",
+     "eye": [
+      -3.0,
+      -0.2,
+      1.65
+     ],
+     "look": [
+      0.6,
+      0.2,
+      0.9
+     ],
+     "lens": 13
+    }
+   ],
+   "stands_for": [
+    "outpost-m13-m79",
+    "outpost-m15-m73",
+    "outpost-m21-m74",
+    "outpost-m7-m77",
+    "tribal-camp-9-m83",
+    "tribal-camp-m12-m74",
+    "tribal-camp-m9-m70",
+    "tribal-camp-m2-m71",
+    "tribal-camp-m7-m80",
+    "tribal-camp-19-m79",
+    "outpost-m2-m79"
+   ],
+   "covers": [
+    "storm mast",
+    "bone posts and hide huts",
+    "stakes, totems, willow",
+    "ribs, spine, skull and jaw",
+    "hide shelters, spears and trophies",
+    "clay cellar"
+   ],
+   "names": {
+    "HutLow": "The naheesh's hut",
+    "HutHigh": "The guards' hut",
+    "ClayCellar": "The clay cellar",
+    "SkullRoom": "The leviathan's head"
+   }
+  },
+  {
+   "id": "drowned-steps",
+   "title": "New houses on the old town",
+   "peoples": [
+    "murkmire-coast",
+    "outlaws"
+   ],
+   "review": true,
+   "line": "People of the Lilmoth coast build upward from the walls of drowned villas. A tavern stands on one and an antiquary lives above it. Squatters have the last villa with a dry floor.",
+   "centre": [
+    0,
+    200
+   ],
+   "radius": 40,
+   "rooms": [
+    "StiltHall",
+    "RoseHouse"
+   ],
+   "start": [
+    12.6,
+    191.0,
+    1.25,
+    320
+   ],
+   "hour": "dusk",
+   "water": 0.0,
+   "views": [
+    {
+     "name": "From the sea",
+     "eye": [
+      3,
+      175,
+      1.8
+     ],
+     "look": [
+      0,
+      200,
+      4.4
+     ],
+     "lens": 21
+    },
+    {
+     "name": "From the west",
+     "eye": [
+      -24,
+      194,
+      3.0
+     ],
+     "look": [
+      -4,
+      201,
+      5.4
+     ],
+     "lens": 21
+    },
+    {
+     "name": "The square before the tavern",
+     "eye": [
+      3.9,
+      191.0,
+      5.3
+     ],
+     "look": [
+      -3,
+      198,
+      5.6
+     ],
+     "lens": 18
+    },
+    {
+     "name": "The merchant's deck",
+     "eye": [
+      -6.1,
+      199.0,
+      7.7
+     ],
+     "look": [
+      -10,
+      205,
+      8
+     ],
+     "lens": 17
+    },
+    {
+     "name": "The squatters' villa",
+     "eye": [
+      9.3,
+      206.0,
+      2.9
+     ],
+     "look": [
+      13.2,
+      209.8,
+      1.9
+     ],
+     "lens": 16
+    },
+    {
+     "name": "In the tavern",
+     "room": "StiltHall",
+     "eye": [
+      -0.6,
+      -4.2,
+      1.7
+     ],
+     "look": [
+      0.8,
+      1.8,
+      1.0
+     ],
+     "lens": 15
+    },
+    {
+     "name": "The wet room under it",
+     "room": "StiltHall",
+     "eye": [
+      2.7,
+      3.9,
+      -2.3
+     ],
+     "look": [
+      -1.4,
+      -3.6,
+      -3.2
+     ],
+     "lens": 15
+    },
+    {
+     "name": "In the antiquary's shop",
+     "room": "RoseHouse",
+     "eye": [
+      -1.5,
+      -2.3,
+      1.7
+     ],
+     "look": [
+      0.2,
+      1.6,
+      1.0
+     ],
+     "lens": 14
+    }
+   ],
+   "stands_for": [
+    "lilmoth",
+    "blackrose",
+    "truowa",
+    "yulca",
+    "umpholo",
+    "karketa",
+    "olvani",
+    "nundi",
+    "sal-axan",
+    "naxan",
+    "farm-6-m97",
+    "abandoned-village-m4-m109",
+    "abandoned-village-2-m104"
+   ],
+   "covers": [
+    "square house, reed and rose plaster",
+    "decks at three heights",
+    "drowned villa and columns",
+    "stair through a floor into a wet room",
+    "cut bridge and tipped deck",
+    "squatters' fence and fire"
+   ],
+   "names": {
+    "StiltHall": "The stilt-hall tavern",
+    "RoseHouse": "The antiquary's house"
+   }
+  },
+  {
+   "id": "two-harbours",
+   "title": "Two harbours",
+   "peoples": [
+    "archon-harbour",
+    "soulrest-coast"
+   ],
+   "review": true,
+   "line": "On one side is Archon: a brick arcade with doors on the quay and more doors under the water. On the other the people of the Topal coast live in half a ship and work under the other half.",
+   "centre": [
+    200,
+    200
+   ],
+   "radius": 42,
+   "rooms": [
+    "Vault",
+    "RoofHouse",
+    "HullHouse"
+   ],
+   "start": [
+    170.5,
+    197.8,
+    1.25,
+    90
+   ],
+   "hour": "dusk",
+   "water": 0.0,
+   "views": [
+    {
+     "name": "Between the two harbours",
+     "eye": [
+      200,
+      174,
+      2.4
+     ],
+     "look": [
+      201,
+      204,
+      3.4
+     ],
+     "lens": 16
+    },
+    {
+     "name": "The arcade",
+     "eye": [
+      198.5,
+      191,
+      1.8
+     ],
+     "look": [
+      183,
+      201,
+      2.8
+     ],
+     "lens": 19
+    },
+    {
+     "name": "Along the quay",
+     "eye": [
+      170.5,
+      196.8,
+      2.9
+     ],
+     "look": [
+      186,
+      199.4,
+      2.4
+     ],
+     "lens": 18
+    },
+    {
+     "name": "The haulers' shore",
+     "eye": [
+      209.4,
+      188.4,
+      2.3
+     ],
+     "look": [
+      221,
+      203,
+      2.2
+     ],
+     "lens": 19
+    },
+    {
+     "name": "The smith under the hull",
+     "eye": [
+      222.4,
+      202.6,
+      2.7
+     ],
+     "look": [
+      227.0,
+      210,
+      2.2
+     ],
+     "lens": 18
+    },
+    {
+     "name": "In the warehouse",
+     "room": "Vault",
+     "eye": [
+      0.9,
+      -3.8,
+      1.7
+     ],
+     "look": [
+      -0.6,
+      2.6,
+      0.9
+     ],
+     "lens": 14
+    },
+    {
+     "name": "The flooded store",
+     "room": "Vault",
+     "eye": [
+      0.9,
+      3.4,
+      -2.3
+     ],
+     "look": [
+      -0.4,
+      -3.6,
+      -2.9
+     ],
+     "lens": 14
+    },
+    {
+     "name": "In half a ship",
+     "room": "HullHouse",
+     "eye": [
+      -2.7,
+      0.35,
+      1.7
+     ],
+     "look": [
+      1.4,
+      -0.1,
+      1.0
+     ],
+     "lens": 13
+    }
+   ],
+   "stands_for": [
+    "archon",
+    "soulrest",
+    "mir-xal",
+    "salaxul",
+    "olvani",
+    "estate-16-m108",
+    "yulca"
+   ],
+   "covers": [
+    "arcade bay with an upper and a lower door",
+    "quay and water stairs",
+    "house on the arcade's roof",
+    "hull as a house and as a roof",
+    "mast, net tent, slip and haul-wheel",
+    "burning peat"
+   ],
+   "names": {
+    "Vault": "A warehouse",
+    "RoofHouse": "A pilot's house",
+    "HullHouse": "Half a ship"
+   }
+  },
+  {
+   "id": "burnt-gallery",
+   "title": "A street of burnt galleries",
+   "peoples": [
+    "mine-burners"
+   ],
+   "review": false,
+   "line": "A covered street two storeys high, built from the props of mines that its people burned. A smith who splits black glass lives off it.",
+   "centre": [
+    400,
+    0
+   ],
+   "radius": 36,
+   "rooms": [
+    "BurntRoom"
+   ],
+   "start": [
+    403.2,
+    -12.6,
+    0.6,
+    0
+   ],
+   "hour": "dusk",
+   "water": 0.0,
+   "views": [
+    {
+     "name": "From the water",
+     "eye": [
+      402,
+      -26,
+      1.8
+     ],
+     "look": [
+      406,
+      0,
+      3.6
+     ],
+     "lens": 22
+    },
+    {
+     "name": "The yard",
+     "eye": [
+      397,
+      -11,
+      2.3
+     ],
+     "look": [
+      408,
+      -2,
+      3.4
+     ],
+     "lens": 18
+    },
+    {
+     "name": "The lower street",
+     "eye": [
+      400.8,
+      0.4,
+      2.6
+     ],
+     "look": [
+      410,
+      -0.2,
+      2.2
+     ],
+     "lens": 16
+    },
+    {
+     "name": "The upper street",
+     "eye": [
+      411.0,
+      -0.6,
+      5.2
+     ],
+     "look": [
+      400,
+      0.1,
+      4.8
+     ],
+     "lens": 16
+    },
+    {
+     "name": "Over the shaft",
+     "eye": [
+      416.5,
+      -14,
+      2.4
+     ],
+     "look": [
+      408,
+      -6,
+      3
+     ],
+     "lens": 20
+    },
+    {
+     "name": "In the glass-splitter's room",
+     "room": "BurntRoom",
+     "eye": [
+      -0.3,
+      1.5,
+      1.7
+     ],
+     "look": [
+      0.3,
+      -1.4,
+      0.8
+     ],
+     "lens": 13
+    }
+   ],
+   "stands_for": [
+    "jarecai",
+    "kharaxos",
+    "outpost-m15-m112",
+    "outpost-m16-m87",
+    "outpost-m19-m103",
+    "outpost-m11-m102",
+    "outpost-m13-m96",
+    "abandoned-village-m10-m100"
+   ],
+   "covers": [
+    "gallery bays",
+    "reed panels",
+    "casing with a stair",
+    "headframe and fire basket"
+   ],
+   "names": {
+    "BurntRoom": "The glass-splitter's room"
+   }
+  }
+ ]
+}

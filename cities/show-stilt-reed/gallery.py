@@ -11,7 +11,7 @@ def ground(x, y):
     r = np.hypot(x-9.6, y+9.0)
     z = np.interp(y, [-46, -24, -18, -14, 10, 46], [-2.0, -1.6, -.5, .55, .95, 2.4])
     z = np.where(r < 2.6, -3.4, z)
-    return z+.06*np.sin(x*.8)*np.cos(y*.9)*(r > 3.4)
+    return z+.015*np.sin(x*.8)*np.cos(y*.9)*(r > 3.4)
 
 
 def build():

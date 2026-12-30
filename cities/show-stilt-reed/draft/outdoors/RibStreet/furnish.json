@@ -1,0 +1,200 @@
+{
+ "room": "RibStreet",
+ "kind": "works",
+ "about": "the band eats, sleeps and quarrels here",
+ "whose": "the band's leader",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "cask",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "fills": "spot-cask"
+   },
+   "why": "a trader's brandy",
+   "pose": [
+    26.6,
+    4.6,
+    -0.018,
+    4.712
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack"
+   },
+   "why": "rice",
+   "pose": [
+    21.6,
+    3.2,
+    -0.012,
+    1.571
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "chest",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "spot-chest"
+   },
+   "why": "what they eat",
+   "contents": "food",
+   "owner": "the band's leader",
+   "pose": [
+    26.5,
+    2.0,
+    -0.003,
+    4.712
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "a boat's ribs",
+   "pose": [
+    21.4,
+    1.4,
+    0.004,
+    1.571
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "pallet",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "spot-pallet"
+   },
+   "why": "for whoever lost his sling",
+   "user": "a raider",
+   "pose": [
+    22.1,
+    -1.6,
+    -0.004,
+    3.142
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "water, when there is no brandy",
+   "pose": [
+    26.8,
+    -0.4,
+    -0.018,
+    4.712
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "bones for the cords",
+   "pose": [
+    21.2,
+    4.6,
+    -0.014,
+    1.571
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "wood-2",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood-2"
+   },
+   "why": "oars",
+   "pose": [
+    21.2,
+    0.2,
+    -0.005,
+    1.571
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "floor-meal"
+   },
+   "goods": "kitchen",
+   "owner": "the band's leader",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "Skyrim.esm:034C5E",
+    "ArgonianLakeHouse.esl:00000C"
+   ],
+   "why": "crocodile and stolen ale"
+  },
+  {
+   "id": "loot",
+   "role": "goods",
+   "put": {
+    "on": "floor-loot"
+   },
+   "goods": "stores",
+   "owner": "the band's leader",
+   "amount": "full",
+   "items": [
+    "Skyrim.esm:016FFF",
+    "HearthFires.esm:00303F",
+    "Skyrim.esm:10CFE4",
+    "Dragonborn.esm:02B04E"
+   ],
+   "why": "boots, a horn, a cloak, a plate"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

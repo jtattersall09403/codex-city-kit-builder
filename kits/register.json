@@ -92,7 +92,7 @@
    "id": "argonian-stilt-reed",
    "name": "Argonian stilt and reed",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Reed and thatch houses on tall stilts, joined by plank walks, ladders and boats at three heights",
    "own": [
     "a town that is never on the ground"
@@ -183,9 +183,18 @@
     "yalugo",
     "yulca"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3"
+   "by": "Stilt-reed cloud session, pull request 25",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3",
+   "repo": "kits",
+   "branch": "kits/id-stilt-reed",
+   "folders": [
+    "kits/argonian-stilt-reed",
+    "cities/show-stilt-reed"
+   ],
+   "models": [
+    "show-stilt-reed:ARGSrd"
+   ]
   },
   {
    "id": "red-clay-mound",

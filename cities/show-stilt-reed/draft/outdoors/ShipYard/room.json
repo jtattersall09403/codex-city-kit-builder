@@ -1,0 +1,206 @@
+{
+ "shell": "ShipYard",
+ "slot": "outdoors/ShipYard",
+ "title": "The haulers' yard",
+ "turn": 0,
+ "about": "the haulers eat here, out of the dark of the hull",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the haulers' family"
+ },
+ "operator": "the haulers' family",
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    17.0,
+    1.6,
+    0.0,
+    -0.828849058788979
+   ],
+   "arrival": [
+    17.0,
+    1.6,
+    0.0,
+    -0.828849058788979
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    17.6,
+    2.4,
+    0.0
+   ],
+   "hi": [
+    22.6,
+    7.0,
+    3.6
+   ],
+   "floor": 23.0,
+   "headroom": 3.6
+  }
+ ],
+ "uses": [],
+ "reserves": [
+  {
+   "id": "table",
+   "role": "top",
+   "position": [
+    21.0,
+    5.2,
+    0.0,
+    3.641592653589793
+   ],
+   "extent": [
+    1.6,
+    0.8,
+    0.76
+   ],
+   "built": true
+  },
+  {
+   "id": "spot-wood",
+   "role": "store",
+   "position": [
+    22.3,
+    5.6,
+    -0.006015787855647936,
+    1.0471975511965976
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-rope",
+   "role": "store",
+   "position": [
+    22.4,
+    3.4,
+    0.006879140609221235,
+    1.0471975511965976
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-barrel",
+   "role": "store",
+   "position": [
+    19.2,
+    5.2,
+    -0.009086478165033274,
+    0.5235987755982988
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-jar",
+   "role": "store",
+   "position": [
+    20.2,
+    6.7,
+    -0.010580190271992418,
+    0.0
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  },
+  {
+   "id": "spot-crate",
+   "role": "store",
+   "position": [
+    21.6,
+    3.0,
+    0.015142935422058246,
+    0.3490658503988659
+   ],
+   "extent": [
+    2.6,
+    2.6,
+    3.5
+   ],
+   "built": false
+  }
+ ],
+ "windows": [],
+ "walls": [],
+ "lights": [],
+ "fires": [],
+ "plants": [],
+ "checks": {},
+ "views": {},
+ "serves": [],
+ "people": [
+  {
+   "who": "a hauler",
+   "at": "table",
+   "side": "front",
+   "does": "eats"
+  }
+ ],
+ "gives": [],
+ "spots": [],
+ "held": [],
+ "ambient": {
+  "up": [
+   0.21,
+   0.1932,
+   0.168
+  ],
+  "down": [
+   0.105,
+   0.0966,
+   0.084
+  ],
+  "sides": [
+   0.1575,
+   0.1449,
+   0.126
+  ]
+ },
+ "outdoors": true,
+ "world": [
+  14000.0,
+  14000.0,
+  70.95
+ ],
+ "arrival": [
+  17.0,
+  1.6,
+  0.0,
+  -0.828849058788979
+ ],
+ "bounds": {
+  "lo": [
+   16.6,
+   1.4,
+   -0.2
+  ],
+  "hi": [
+   23.6,
+   8.0,
+   5.0
+  ]
+ }
+}

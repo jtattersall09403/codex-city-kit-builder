@@ -1,6 +1,6 @@
 """The works in the river: weirs, fish-mazes, pens, traps, racks and nets, and the pool under a house. z = 0 is the water unless a line says otherwise."""
 from stock import *  # noqa: F403
-from stock import COPPER, REED, RIVER, Mesh, V, Z, chance, cover, craft, math, np, unit, wares, works
+from stock import BEAST, COPPER, REED, RIVER, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, wares, works
 
 
 def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, both=True, every=.8):
@@ -103,20 +103,11 @@ def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9):
             c = np.array([1., .86, .70])*R.uniform(.5, .85)
             t = V(x, y, z-.05)
             prof = [(.03, 0), (.30, .16), (.80, .42), (1.0, .80), (.70, .97), (.12, 1.0)]
-            for side in (1, -1):
-                ring = [t+d*b*k*sgn-Z*L*h+o*.012*side for sgn, seq in ((1, prof), (-1, prof[::-1])) for k, h in seq]
-                uv = [(.1+h*L/4, float(np.asarray(BEAST_V(.5+.42*k*sgn)))) for sgn, seq in ((1, prof), (-1, prof[::-1])) for k, h in seq]
-                if side < 0:
-                    ring, uv = ring[::-1], uv[::-1]
-                m.poly("SrBeast", ring, uv, c)
+            both = [(sgn, k, h) for sgn, seq in ((1, prof), (-1, prof[::-1])) for k, h in seq]
+            beasts.cutout(m, [t+d*b*k*sgn-Z*L*h for sgn, k, h in both], [.5+.46*k*sgn for sgn, k, _ in both], BEAST, "eel", c, seed=int(x*50)+rows)
             craft.rope(m, [t+Z*.09, t-Z*.01], .012, REED, sides=3, tail=False)
             x += R.uniform(.16, .30)
     return m
-
-
-def BEAST_V(t):
-    from stock import BEAST
-    return BEAST.v("eel", t)
 
 
 def net(corners, sag=.9, cell=.42, r=.009, seed=0, floats=True, high=None):

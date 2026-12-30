@@ -237,27 +237,11 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
     S = np.linspace(.0, 1., 23)
     T = np.linspace(-1, 1, 25)
     P = np.array([[at(s, t) for t in T] for s in S])
-    mid = P.mean(0).mean(0)*(1, 0, 0)
-    v = BEAST.v("bone", .5)
-    va, vb = float(BEAST.v("bone", .06)), float(BEAST.v("bone", .94))
     hole = lambda s, t: ((s-eye[0])/.062)**2+((abs(t)-eye[1])/.155)**2 < 1 or (.80 < s < .90 and .10 < abs(t) < .30)
+    sm, tm = (S[1:]+S[:-1])/2, (T[1:]+T[:-1])/2
     for side in ((1, -1) if not inside else (-1,)):
-        for i in range(len(S)-1):
-            for j in range(len(T)-1):
-                sm, tm = (S[i]+S[i+1])/2, (T[j]+T[j+1])/2
-                if hole(sm, tm):
-                    continue
-                q = [P[i, j], P[i+1, j], P[i+1, j+1], P[i, j+1]]
-                if side < 0:
-                    q = [p*(1, .94, .955) for p in q]
-                n = np.cross(q[1]-q[0], q[3]-q[0])
-                o = np.mean(q, 0)-V(np.mean(q, 0)[0], 0, .2*h)
-                k = 1. if j % 2 == 0 else 0.
-                uv = [(S[i]*l/4+j*.037, va if k else vb), (S[i+1]*l/4+j*.037, va if k else vb), (S[i+1]*l/4+j*.037, vb if k else va), (S[i]*l/4+j*.037, vb if k else va)]
-                if (n @ o)*side < 0:
-                    q, uv = q[::-1], uv[::-1]
-                c = 1.-.22*abs(tm)-(.38 if side < 0 else 0)-.25*math.exp(-(((sm-eye[0])/.11)**2+((abs(tm)-eye[1])/.26)**2)*.8)
-                m.quad(BEAST.mat, *q, uv, c)
+        beasts.plate(m, P if side > 0 else P*(1, .94, .955), BEAST, "bone", skip=lambda i, j: hole(sm[i], tm[j]), out=lambda i, j, c, side=side: (c-V(c[0], 0, .2*h))*side,
+                     col=lambda i, j, side=side: 1.-.22*abs(tm[j])-(.38 if side < 0 else 0)-.25*math.exp(-(((sm[i]-eye[0])/.11)**2+((abs(tm[j])-eye[1])/.26)**2)*.8))
     for s in (-1, 1):          # the rims of the sockets and the nostrils, the cheek bones, the jaw's thick edge
         A = np.linspace(0, 2*math.pi, 13)
         beasts.bone(m, [at(eye[0]+.066*math.cos(a), s*(eye[1]+.165*math.sin(a)), .02) for a in A], [.13]*13, BEAST, "bone", 6, step=.4, seed=s)

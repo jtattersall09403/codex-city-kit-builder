@@ -1,0 +1,150 @@
+{
+ "room": "BoneTable",
+ "kind": "works",
+ "about": "wamasu bone is cut here into knives that still sting",
+ "whose": "the Hutan-Tzel",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "block",
+   "piece": "half-carved block",
+   "role": "store",
+   "put": {
+    "fills": "spot-block"
+   },
+   "why": "a totem's head, begun",
+   "pose": [
+    -26.8,
+    5.0,
+    0.043,
+    2.443
+   ],
+   "form": "ArgoniaOwn.esp:0F70B4"
+  },
+  {
+   "id": "basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "offcuts",
+   "pose": [
+    -26.6,
+    6.0,
+    0.025,
+    2.443
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "water for the saw",
+   "pose": [
+    -22.9,
+    5.4,
+    -0.067,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "bone too cracked to cut",
+   "pose": [
+    -25.6,
+    4.6,
+    0.02,
+    2.443
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "net",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-net"
+   },
+   "why": "bone in lye",
+   "pose": [
+    -23.0,
+    8.6,
+    -0.066,
+    3.142
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "spot-sack"
+   },
+   "why": "bone meal, for the rubber",
+   "pose": [
+    -26.3,
+    4.2,
+    0.034,
+    2.443
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "bones",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "tools",
+   "owner": "the Hutan-Tzel",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:000964",
+    "Skyrim.esm:03AD68",
+    "Skyrim.esm:06BC04",
+    "Skyrim.esm:06BC02",
+    "Skyrim.esm:01397E"
+   ],
+   "why": "teeth, a tusk and claws, and the only iron in the camp"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

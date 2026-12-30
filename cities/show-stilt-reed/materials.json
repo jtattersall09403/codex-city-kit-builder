@@ -1,0 +1,41 @@
+{
+ "SrWood": {
+  "by": "wood.timber"
+ },
+ "SrDark": {
+  "by": "wood.timber"
+ },
+ "SrReed": {
+  "by": "fibre.sheet"
+ },
+ "SrBeast": {
+  "by": "beast.beast"
+ },
+ "SrRose": {
+  "by": "plaster.plaster"
+ },
+ "SrClay": {
+  "by": "plaster.plaster"
+ },
+ "SrWhite": {
+  "by": "masonry.stone"
+ },
+ "SrBrick": {
+  "by": "masonry.stone"
+ },
+ "SrTile": {
+  "by": "roof.roof"
+ },
+ "SrMetal": {
+  "by": "metal.pair"
+ },
+ "SrGoods": {
+  "by": "goods.goods"
+ },
+ "SrCloth": {
+  "by": "cloth.cloth"
+ },
+ "SrGlass": {
+  "by": "glass.window"
+ }
+}

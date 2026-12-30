@@ -1,0 +1,213 @@
+{
+ "room": "SpikeYard",
+ "kind": "works",
+ "about": "hides are cured, bone is cut and the fire is watched under the mast",
+ "whose": "the Hutan-Tzel",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "frame",
+   "piece": "hide frame",
+   "role": "store",
+   "put": {
+    "fills": "spot-frame"
+   },
+   "why": "a wamasu's back, scraped",
+   "pose": [
+    -22.6,
+    -2.4,
+    0.032,
+    2.094
+   ],
+   "form": "Black Marsh.esm:1DE970"
+  },
+  {
+   "id": "frame-2",
+   "piece": "hide frame",
+   "role": "store",
+   "put": {
+    "fills": "spot-frame-2"
+   },
+   "why": "its belly",
+   "pose": [
+    -23.2,
+    -6.4,
+    0.047,
+    2.094
+   ],
+   "form": "Black Marsh.esm:1DE970"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "sap",
+   "pose": [
+    -21.9,
+    -6.9,
+    0.028,
+    3.142
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar-2"
+   },
+   "why": "sap, setting",
+   "pose": [
+    -19.5,
+    -7.0,
+    -0.019,
+    3.142
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "willow, a year dry",
+   "pose": [
+    -15.5,
+    -3.2,
+    -0.103,
+    4.189
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "pot",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-pot"
+   },
+   "why": "water, well back from the mast",
+   "pose": [
+    -18.6,
+    -0.6,
+    -0.034,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "basket",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "smoked meat",
+   "pose": [
+    -16.0,
+    -4.4,
+    -0.108,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "offcuts",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-offcuts"
+   },
+   "why": "horn and bone to burn",
+   "pose": [
+    -20.4,
+    -1.4,
+    -0.013,
+    3.142
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "wood-2",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood-2"
+   },
+   "why": "kindling",
+   "pose": [
+    -15.6,
+    -2.2,
+    -0.107,
+    4.189
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "work",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "tools",
+   "owner": "the Hutan-Tzel",
+   "amount": "full",
+   "items": [
+    "King of the Murkmire.esp:080CB0",
+    "King of the Murkmire.esp:0A3261",
+    "Journey to Baan Malur.esp:019D0C",
+    "Skyrim.esm:034CDD"
+   ],
+   "why": "sap, a hide and bone meal to dust the roller"
+  },
+  {
+   "id": "fire",
+   "role": "goods",
+   "put": {
+    "on": "floor-fire"
+   },
+   "goods": "kitchen",
+   "owner": "the Hutan-Tzel",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "King of the Murkmire.esp:000962",
+    "Skyrim.esm:06BC02"
+   ],
+   "why": "a bowl, meat and a claw to eat it with"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

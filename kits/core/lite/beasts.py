@@ -91,3 +91,36 @@ def hide(m, surface, stock, row='scraped', out=(0, 0, 1), col=1., back=.55, seed
         m.grid(stock.mat, P, UV, np.clip(C, 0, 1), True, flip=bool(f))
         if back is not None:
             m.grid(stock.mat, P-N*thick*1.6, UV, np.clip(C*back, 0, 1), True, flip=not f)
+
+
+def plate(m, P, stock, row='bone', skip=None, out=None, metres=None, col=1.):
+    """A shell of bone over a bent grid of points P[i, j]: a skull, a shoulder blade, a carapace. The cracks run along i. skip(i, j): a cell left open (a socket);
+    out(i, j, middle): which way it faces, a vector; col: a tone, or a function of (i, j). 2 triangles a cell; call it again with `out` turned for its inner side."""
+    P = np.asarray(P, float)
+    va, vb = float(stock.v(row, .06)), float(stock.v(row, .94))
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, P.shape[1]//2], axis=0), axis=1))]/stock.metres
+    for i in range(P.shape[0]-1):
+        for j in range(P.shape[1]-1):
+            if skip and skip(i, j):
+                continue
+            q = [P[i, j], P[i+1, j], P[i+1, j+1], P[i, j+1]]
+            a, b = (va, vb) if j % 2 == 0 else (vb, va)          # folded at every other line, so no edge of the row shows
+            uv = [(d[i]+j*.037, a), (d[i+1]+j*.037, a), (d[i+1]+j*.037, b), (d[i]+j*.037, b)]
+            if out is not None and np.cross(q[1]-q[0], q[3]-q[0]) @ np.asarray(out(i, j, np.mean(q, 0)), float) < 0:
+                q, uv = q[::-1], uv[::-1]
+            m.quad(stock.mat, *q, uv, col(i, j) if callable(col) else col)
+
+
+def cutout(m, outline, across, stock, row='eel', col=1., thick=.012, seed=0):
+    """One flat piece of skin or shell cut to an outline, both its sides: a split fish, a sole, a shield's face. outline: points in order; across: each one's place over the row, 0 to 1."""
+    O = np.asarray(outline, float)
+    n = np.cross(O[1]-O[0], O[2]-O[0])
+    for k in range(2, len(O)-1):
+        if np.linalg.norm(n) > 1e-6:
+            break
+        n = np.cross(O[k]-O[0], O[k+1]-O[0])
+    n = n/max(np.linalg.norm(n), 1e-9)*thick/2
+    u0 = np.random.default_rng(abs(int(seed))).random()
+    uv = [(u0+np.linalg.norm(p-O[0])/stock.metres, float(stock.v(row, .04+.92*t))) for p, t in zip(O, across)]
+    m.poly(stock.mat, O+n, uv, col)
+    m.poly(stock.mat, (O-n)[::-1], uv[::-1], col)

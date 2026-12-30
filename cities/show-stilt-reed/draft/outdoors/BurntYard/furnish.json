@@ -1,0 +1,166 @@
+{
+ "room": "BurntYard",
+ "kind": "works",
+ "about": "the street's families cook here and nobody lets the fire go out",
+ "whose": "the elders",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "from the old workings",
+   "pose": [
+    5.4,
+    -6.6,
+    -0.037,
+    4.712
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "water",
+   "pose": [
+    5.2,
+    -7.6,
+    -0.049,
+    4.712
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "ore",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "spot-ore"
+   },
+   "why": "ore out of the pit",
+   "pose": [
+    0.2,
+    -4.4,
+    0.012,
+    1.571
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "ore-2",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-ore-2"
+   },
+   "why": "props that did not burn",
+   "pose": [
+    0.2,
+    -5.8,
+    -0.01,
+    1.571
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "basket",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "herbs, planted in the old buckets",
+   "pose": [
+    1.6,
+    -7.6,
+    -0.03,
+    3.142
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "rack",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "fills": "spot-rack"
+   },
+   "why": "wet cloths, for a torch",
+   "pose": [
+    1.0,
+    -3.7,
+    0.014,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "iron",
+   "role": "goods",
+   "put": {
+    "on": "floor-iron"
+   },
+   "goods": "stores",
+   "owner": "the elders",
+   "amount": "some",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:81A1F3",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:05ACE4",
+    "Skyrim.esm:05CAE1"
+   ],
+   "why": "bog iron, black glass and a hammer"
+  },
+  {
+   "id": "pot",
+   "role": "goods",
+   "put": {
+    "on": "floor-pot"
+   },
+   "goods": "kitchen",
+   "owner": "the elders",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "Here There Be Monsters - Curse of Cipactli.esp:805D0E",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0319E5"
+   ],
+   "why": "chowder, a ladle and a beaker"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

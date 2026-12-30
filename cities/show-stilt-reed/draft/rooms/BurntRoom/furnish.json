@@ -51,16 +51,16 @@
    "role": "seat",
    "put": {
     "at": "table",
-    "side": "right",
+    "side": "front",
     "gap": 0.06
    },
    "why": "his",
    "user": "the glass-splitter",
    "pose": [
-    -1.826,
-    1.08,
+    -1.064,
+    0.288,
     0.0,
-    3.142
+    1.571
    ],
    "form": "King of the Murkmire.esp:08EAD4"
   },
@@ -127,16 +127,16 @@
    "piece": "short firewood",
    "role": "store",
    "put": {
-    "at": "hearth",
-    "side": "left",
-    "gap": 0.2
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.92
    },
    "why": "mine props, the last of them",
    "pose": [
-    -0.471,
-    -1.15,
+    -2.112,
+    1.143,
     0.0,
-    3.142
+    1.571
    ],
    "form": "ware:SplitLogsShort"
   },

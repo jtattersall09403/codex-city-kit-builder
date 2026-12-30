@@ -1,0 +1,150 @@
+{
+ "room": "WeirDeck",
+ "kind": "works",
+ "about": "the catch is gutted, split and hung in the smoke here",
+ "whose": "the weir-keepers",
+ "narrow": [],
+ "fixed": {},
+ "things": [
+  {
+   "id": "tub",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "spot-tub"
+   },
+   "why": "salt",
+   "contents": "stores",
+   "owner": "the weir-keepers",
+   "pose": [
+    -5.6,
+    -6.1,
+    -0.004,
+    3.142
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "basket",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "spot-basket"
+   },
+   "why": "the morning's catch",
+   "pose": [
+    -5.2,
+    -2.6,
+    -0.003,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "spot-wood"
+   },
+   "why": "for the smoke",
+   "pose": [
+    -9.9,
+    -2.4,
+    -0.002,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "spot-jar"
+   },
+   "why": "brine",
+   "pose": [
+    -6.5,
+    -6.2,
+    -0.002,
+    3.142
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "spot-rope"
+   },
+   "why": "a trap's line",
+   "pose": [
+    -7.9,
+    -2.5,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "cut",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the weir-keepers",
+   "amount": "full",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "King of the Murkmire.esp:0FD88D",
+    "Skyrim.esm:01397E",
+    "Here There Be Monsters - Curse of Cipactli.esp:44519A"
+   ],
+   "why": "trogfish, ray and the knife"
+  },
+  {
+   "id": "pail",
+   "role": "goods",
+   "put": {
+    "on": "floor-pail"
+   },
+   "goods": "tools",
+   "owner": "the weir-keepers",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:0747FB"
+   ],
+   "why": "two buckets, one for the gars"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "n"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "s"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "e"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "why": "out of doors: there is no wall there to hang a thing on",
+   "wall": "w"
+  }
+ ]
+}

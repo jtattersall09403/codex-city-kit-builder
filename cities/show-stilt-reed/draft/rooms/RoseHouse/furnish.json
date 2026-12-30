@@ -163,14 +163,14 @@
    "put": {
     "against": "w",
     "in": "zone:B",
-    "along": 0.55
+    "along": 0.68
    },
    "why": "she sleeps over her stock",
    "user": "the antiquary",
    "must": true,
    "pose": [
     -1.203,
-    0.118,
+    0.442,
     2.6,
     0.0
    ],
@@ -178,24 +178,24 @@
   },
   {
    "id": "strong",
-   "piece": "fine chest",
+   "piece": "small chest",
    "role": "container",
    "put": {
-    "against": "w",
+    "against": "s",
     "in": "zone:B",
-    "along": 0.09
+    "along": 0.97
    },
    "why": "the pieces that are not shown",
    "contents": "valuables",
    "lock": 4,
    "owner": "the antiquary",
    "pose": [
-    -1.634,
-    -1.532,
+    -1.522,
+    -2.361,
     2.6,
-    1.571
+    3.142
    ],
-   "form": "Skyrim.esm:0D8831"
+   "form": "ware:OakChestSmallStore"
   },
   {
    "id": "drawers",
@@ -243,11 +243,11 @@
    "put": {
     "against": "s",
     "in": "zone:B",
-    "along": 0.72
+    "along": 0.36
    },
    "why": "where she cleans the finds",
    "pose": [
-    -0.365,
+    0.232,
     -2.32,
     2.6,
     3.142
@@ -266,7 +266,7 @@
    "why": "for the cleaning",
    "user": "the antiquary",
    "pose": [
-    -0.365,
+    0.232,
     -1.679,
     2.6,
     3.142
@@ -295,39 +295,21 @@
    "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
-   "id": "mat-b",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "at": "bed",
-    "side": "front",
-    "gap": 0.1
-   },
-   "why": "by the bed",
-   "pose": [
-    0.179,
-    0.118,
-    2.6,
-    1.571
-   ],
-   "form": "ware:RushRug"
-  },
-  {
    "id": "cloth",
    "piece": "small hanging",
    "role": "dressing",
    "put": {
-    "hung": "w",
+    "hung": "n",
     "in": "zone:B",
-    "along": 0.12,
-    "height": 1.6
+    "along": 0.2,
+    "height": 1.75
    },
    "why": "indigo, from the coast",
    "pose": [
-    -1.908,
-    -1.795,
-    3.65,
-    1.571
+    -0.951,
+    2.508,
+    3.8,
+    0.0
    ],
    "form": "ware:WallCloth"
   },
