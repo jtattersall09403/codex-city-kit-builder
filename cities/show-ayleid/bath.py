@@ -58,7 +58,7 @@ def outside():
         crest = 1.77*math.exp(-((x/2.48)**2+((y-15.73)/2.53)**2))
         torn = .114*math.sin(3*x-y)+.068*math.cos(1.73*x+2*y)
         return soil(x,y)-.42+crest+torn
-    P.put("AySiltGate", lambda: ward.fan(-5,13.78,5,21.3,dam,4),0,0)
+    P.put("AySiltGate", lambda: ward.fan(-3.35,13.78,3.35,19.6,dam,4),0,0)
     for j,(x,y) in enumerate(((-3.4,15.2),(-3.1,16.5),(-2.,17.9),(-.6,18.7),
                                (1.6,18.4),(3.,16.7),(3.24,15.4),(.04,17.22))):
         P.put(f"AyBankChips{j%4}", lambda j=j: ward.chips(j%4),x,y,max(soil(x,y),dam(x,y))-.04,j*.71)
