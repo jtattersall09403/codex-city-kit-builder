@@ -229,7 +229,7 @@ def HutLow(r):
     d("Spark", lambda: hang.sparkjar(.12, .25, 1), (.66, 1.72, 0), 0, "splinters of a struck bone in a jar: they hold the charge for years")
     d("Bench", lambda: hang.benchwork(.80, .58, 3), (-1.45, .36, .705), P2, "hides rolled and tied, her awls and her scraps")
     d.lay("work", (-1.45, .95, .70), P2, .36, .58, "for sale", ["resin", "ripper eel scales", "leather strips"], "sap, and scales to be sewn", amount="full")
-    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (62, .80, .30, .26), (328, 1.2, .36, .30)), (.46, .40, .36))
+    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (328, 1.2, .36, .30)), (.40, .33, .28))
     r.glow("spark", (.66, 1.55, .42), (.45, .68, 1.), 1.7, .8, "struck bone in a jar")
 
 
@@ -272,7 +272,7 @@ def HutHigh(r):
     d("Stake", stake, (.55, 1.0, 0), -.6, "a stake he is carving, and the shavings")
     d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.92, .72, .48)), (.12, -1.02, 0), .05, "a mat at the door")
     d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.86, .68, .46), .07), (-.90, .10, 0), P2+.06, "a long mat by his bed")
-    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (150, .62, .30, .22), (28, .60, .26, .24), (328, 1.2, .36, .30)), (.86, .56, .32))
+    _mends(d, R-.075, ((32, .98, .34, .30), (148, 1.02, .30, .36), (150, .62, .30, .22), (28, .60, .26, .24), (328, 1.2, .36, .30)), (.66, .44, .26))
     d("Eggs", lambda: gear.bowl(.17, .12, None, 3), (-1.02, -.86, 0), 0, "a bowl for what they take from the nests")
     d.lay("nest-eggs", (-1.02, -.86, .095), 0., .26, .26, "kitchen", ["bird egg", "hackwing egg", "bird egg#2"], "eggs out of the hedge", amount="full")
 
@@ -376,12 +376,12 @@ def StiltHall(r):
     d.over("Herb4", lambda: hang.line(1.5, "herb", 8, 31), 2.45, -1.3, 2.75, P2, 1.3, "herbs drying over the food")
     d.over("Fish", lambda: hang.line(1.4, ["fish", "fish", "onion"], 9, 6), -1.35, -1.55, 3.0, P2, 1.2, "fish and onions")
     d.over("Herbs", lambda: hang.line(1.5, "herb", 9, 7), 1.9, .9, 2.9, 0, 1.3, "herbs over the counter")
-    d.over("Fish2", lambda: hang.line(1.6, ["fish", "herb", "fish", "float"], 12, 16), .2, -3.2, 2.95, .1, 1.4, "fish over the long table")
+    d.over("Fish2", lambda: hang.line(1.6, ["fish", "herb", "fish", "float"], 12, 16), .3, -.75, 2.95, .1, 1.4, "fish over the long table")
     d.over("Herb2", lambda: hang.line(1.4, ["herb", "onion", "herb"], 9, 17), -.6, 2.2, 2.9, .3, 1.2, "herbs and onions")
     d("Pot", lambda: hang.cauldron(.27, .30), (.2, .7, 1.14), .4, "the stew")
     for i, y in enumerate((-.95, -3.25)):
-        d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "indigo" if i else "rose", .42, .86, i, figured=False, trim=(.94, .80, .56)), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
-        d(f"CurtainR{i}", lambda i=i: hang.curtain(2.05, 1.12, "rose" if i else "indigo", .26, .95, i+3, figured=False, trim=(.94, .80, .56)), (-2.50, y, 1.40), -P2, "the curtain's other half")
+        d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "sail", .42, (.40, .72, .72) if i else (.84, .56, .50), i, figured=False, trim=(.92, .80, .58)), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
+        d(f"CurtainR{i}", lambda i=i: hang.curtain(2.05, 1.12, "sail", .26, (.84, .56, .50) if i else (.40, .72, .72), i+3, figured=False, trim=(.92, .80, .58)), (-2.50, y, 1.40), -P2, "the curtain's other half")
         d(f"BlankL{i}", lambda i=i: hang.blanket(1.95, .82, "rose" if i else "sail", .6, .10, 1.05, i+9), (-3.0, y, .44), W, "a blanket")
         d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .13, "sail", .85, seed=i), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
         d(f"BlankU{i}", lambda i=i: hang.blanket(1.90, .80, "rose" if i == 0 else "indigo", .66, .13, .95, i+13), (-3.0, y, 1.645), W, "a blanket on the upper berth")
@@ -397,7 +397,7 @@ def StiltHall(r):
     d("Coil", lambda: hang.coil(.26, 4), (2.2, -4.25, 0), 0, "a diver's line")
 
     r.rec["fires"].append(dict(id="bar-candles", kind="candle", at=[2.45, 2.62, 1.12], light=True, fixture="held: the candle on the counter", light_at=[2.45, 2.40, 1.35]))
-    r.glow("stairhole", (-2.8, 3.0, -2.1), (.35, .85, .70), 3.0, 1.2, "green light up the stair")
+    r.glow("stairhole", (-2.8, 3.0, -2.1), (.35, .85, .70), 3.0, .7, "green light up the stair")
 
 
 def RoseHouse(r):
@@ -544,7 +544,7 @@ def RoofHouse(r):
     d("ToolsS", lambda: hang.tools(.8, 7, ("awl", "saw", "mallet", "awl")), (.35, -2.32, 1.72), S, "for mending a boat")
     d("CoilS", lambda: hang.hung_coil(.18, 6, .014, .8, 17), (.30, -2.30, 1.18), S, "a sounding line")
     d("BagR", lambda: hang.netbag(.17, .5, .9, 12), (1.45, -.75, 2.35), 0, "a bag of floats")
-    d("LineR", lambda: hang.line(1.2, ["herb", "fish", "onion", "herb"], 9, 26), (.5, -1.1, 2.45), .3, "fish and herbs from the harbour")
+    d("LineR", lambda: hang.line(1.2, ["herb", "fish", "onion", "herb"], 9, 26), (.3, -2.0, 2.45), 0, "fish and herbs from the harbour")
     d("Chart", lambda: hang.chart(.95, .72, 1.62, 1), (2.32, 1.38, 0), E, "soundings of the harbour, corrected every year")
     d("PegRail", lambda: hang.pegrail(.74, 3, 7), (2.32, 1.46, 1.15), E, "sounding lines, and the leads that take them down")
     d.shelf("ShelfN", .95, 31, ARCHON, (1.52, 2.32, 1.75), N, "her jars", ['ewer', 'King of the Murkmire.esp:9849C0', 'King of the Murkmire.esp:9849BD', 'beaker', 'bottle#2'], 'household')
@@ -553,14 +553,14 @@ def RoofHouse(r):
     d.lay("sill-n", (.02, 2.22, 1.0), N, .72, .20, "household", ["bowl", "beaker#3", "bowl#2"], "pots of earth on the sill over her bed", amount="full")
     for i, (x, y) in enumerate(((2.22, .27),)):
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.05], tall=.24, turn=i*1.3, why="what grows on a pilot's sill"))
-    d("Boat", lambda: hang.modelboat(.36, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making")
+    d("Boat", lambda: hang.modelboat(.40, 3), (2.22, -.12, 1.0), P2+.1, "the boat the hatchling is making")
     d("Wood", lambda: hang.woodstack(.40, .38, 3, 4), (2.02, -1.16, 0), E, "split wood for the stove")
     d("Irons", lambda: hang.fireirons(.56), (1.53, -1.50, .66), E, "her shovel and tongs")
     d("BlankR", lambda: hang.blanket(2.46, 1.44, "rose", .66, .30, 1., 21, far=.16), (.05, 1.533, .625), 0, "her blanket, striped as her mother wove it")
     d("MatR", lambda: gear.matfloor(2.5, 1.75, 22, ARCHON, "mat", 1.15), (.05, -.42, 0), .03, "a mat plaited in the harbour's pattern")
     d("Kettle", lambda: hang.kettle(.14), (1.80, -1.62, .77), 1.1, "a kettle on the hob")
     d("EggBowl", lambda: gear.bowl(.16, .11, None, 5), (-1.36, 1.02, 0), 0, "a bowl by the nest")
-    d.lay("egg", (-1.36, 1.02, .085), 0., .22, .22, "household", ["egg"], "an egg that did not hatch")
+    d.lay("egg", (-1.36, 1.02, .085), 0., .22, .22, "household", ["bird egg"], "an egg that did not hatch")
     d("Nest", lambda: hang.nest(.37, .24, 3), (-1.80, 1.62, 0), .9, "the hatchling's nest, with half of the egg in it")
     d("Shells", lambda: hang.line(.8, "shell", 7, 12, False, .10), (-1.60, 2.30, 1.55), N, "shells for the hatchling to look at")
     d("Dado", lambda: base.many([lambda m: [craft.member(m, V(*a, .055), V(*b, .055), .03, .11, WOOD, "beam1", col=.7) for i in range(4) for a, b in free(harbour.ROOF, i, 0, 0, .1, .1)]]), (0, 0, 0), 0, "a skirting board")

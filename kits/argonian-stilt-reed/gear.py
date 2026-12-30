@@ -9,6 +9,8 @@ from stock import BEAST, CLAY, COAST, DYES, IRON, NAGA, REED, RIVER, SKIN, SOUL,
 
 LIE = dict(hammock=.52, slingbed=.50, bunk=.52)          # the height of the surface a sleeper lies on
 
+FIELD = craft.Stock("SrWhite", dict(all=(.008, .118)), 4., "stone")
+
 
 def hammock(l=2.7, w=.8, who=RIVER, posts=True, seed=0):
     """A net bed along x between two posts (or whatever is there), its middle at .52."""
@@ -117,13 +119,13 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     run_ = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip([(k*(w+d)/4, z) for k, z in prof], [(k*(w+d)/4, z) for k, z in prof][1:])])]
     m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+seed*.3, run_[:, None]/4+.1), -1), soot[..., None]*np.ones(3), True)
     k_ = max(9, round((w+d)*4.6))
-    for i in range(k_):          # river stones set round the bed, black where the fire licks them
+    for i in range(k_):          # field stones set round the bed, black where the fire licks them
         a = i*2*math.pi/k_+R.uniform(-.12, .12)
         r = (w+d)*.043*R.uniform(.82, 1.22)
-        weave.lump(m, sq(a, .655)+Z*(.13+r*.50), (r*1.16, r*R.uniform(.85, 1.1), r), None, "all", np.array([.34, .32, .31])*R.uniform(.55, 1.15) if R.random() < .7 else np.array([.40, .31, .25])*R.uniform(.7, 1.), i+seed*20, 11, 8, .84, .12, cut=6)
+        weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.50, .46, .42])*R.uniform(.55, 1.15) if R.random() < .7 else np.array([.56, .44, .34])*R.uniform(.7, 1.), i+seed*20, n=5 if k_ < 11 else 4)
     weave.embers(m, w*.66, d*.66, .112, seed)
     m.solid((0, 0, .10), (w, d, .20))
-    m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
+    m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*(.50 if kind == "coals" else .55), light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
         for s in (-1, 1):
             works.pole(m, (s*w*.44, 0, .1), (s*w*.44, 0, 1.15), .032, who.wood, sides=6, col=.7)

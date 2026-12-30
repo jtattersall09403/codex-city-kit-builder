@@ -76,8 +76,8 @@
     0.0
    ],
    "size": [
-    1.2,
-    1.0
+    1.15,
+    1.15
    ]
   },
   {
@@ -120,8 +120,8 @@
     4.71238898038469
    ],
    "extent": [
-    1.2,
-    1.0,
+    1.15,
+    1.15,
     1.2
    ],
    "built": true
@@ -426,9 +426,9 @@
     1.5,
     0.15
    ],
-   "width": 0.55,
+   "width": 0.598,
    "light": true,
-   "fixture": "the clay hearth",
+   "fixture": "the stone fire ring",
    "light_at": [
     0.25,
     1.5,
@@ -558,12 +558,12 @@
  ],
  "bounds": {
   "lo": [
-   -3.605,
+   -3.379,
    -5.1,
    -4.2
   ],
   "hi": [
-   3.605,
+   3.379,
    5.1,
    3.541
   ]
@@ -921,8 +921,8 @@
    "slot": null,
    "position": [
     -2.9,
-    -0.75,
-    1.6
+    0.92,
+    1.66
    ],
    "yaw": 1.570796,
    "scale": 1.0,
@@ -936,8 +936,8 @@
    "slot": null,
    "position": [
     -2.9,
-    0.15,
-    1.62
+    1.36,
+    1.6
    ],
    "yaw": 1.570796,
    "scale": 1.0,
@@ -1380,22 +1380,112 @@
    "what": "WeirHouse: a mat by the fire 24"
   },
   {
-   "id": "stilt-reed/b27cb024deec248e",
+   "id": "stilt-reed/35be3f56aa452180",
+   "mesh": "ARGSrdDWeirHouseMatBed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1,
+    3.28,
+    0.0
+   ],
+   "yaw": 0.03,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: a mat by her bed 25"
+  },
+  {
+   "id": "stilt-reed/9665b154f315a5f2",
+   "mesh": "ARGSrdDWeirHouseLampChain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9,
+    -1.1,
+    2.725
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: the lantern's chain 26"
+  },
+  {
+   "id": "stilt-reed/3a48fe1bb0147108",
    "mesh": "ARGSrdDWeirHouseTraps",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.4,
-    2.75,
+    -2.55,
+    2.45,
     0.0
    ],
-   "yaw": 1.5,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: eel traps 25"
+   "what": "WeirHouse: eel creels 27"
   },
   {
-   "id": "stilt-reed/ce26a2b3f2242afa",
+   "id": "stilt-reed/d59447d11c7488fc",
+   "mesh": "ARGSrdDWeirHouseTray",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.3,
+    1.55,
+    2.62
+   ],
+   "yaw": 0.15,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: a tray of split reed, for drying 28"
+  },
+  {
+   "id": "stilt-reed/d9fd7ef8446242ff",
+   "mesh": "ARGSrdDWeirHouseTrayCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.3,
+    1.55,
+    2.62
+   ],
+   "yaw": 0.15,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: its cords 29"
+  },
+  {
+   "id": "stilt-reed/d8f05d1d519ca3a4",
+   "mesh": "ARGSrdDWeirHouseFloatHeap",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.25,
+    -3.05,
+    0.0
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: floats off a net 30"
+  },
+  {
+   "id": "stilt-reed/e88ce7a5ff673b1a",
+   "mesh": "ARGSrdDWeirHouseFloatLine",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.88,
+    -3.45,
+    1.95
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/WeirHouse",
+   "what": "WeirHouse: cork wheels on their line 31"
+  },
+  {
+   "id": "stilt-reed/0f46b3d30481ab2e",
    "mesh": "ARGSrdDWeirHouseFloats",
    "type": "STAT",
    "slot": null,
@@ -1407,10 +1497,10 @@
    "yaw": -2.356194,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: floats on a line 26"
+   "what": "WeirHouse: floats on a line 32"
   },
   {
-   "id": "stilt-reed/2a8093f3d53410a6",
+   "id": "stilt-reed/ca886e6fdb3f27b4",
    "mesh": "ARGSrdHungGourd0",
    "type": "STAT",
    "slot": null,
@@ -1422,10 +1512,10 @@
    "yaw": -2.21913,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: floats on a line 26: gourd 2"
+   "what": "WeirHouse: floats on a line 32: gourd 2"
   },
   {
-   "id": "stilt-reed/a7958cbf5e9c6d72",
+   "id": "stilt-reed/e6877b96be565cd9",
    "mesh": "ARGSrdHungGourd1",
    "type": "STAT",
    "slot": null,
@@ -1437,10 +1527,10 @@
    "yaw": -0.201974,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: floats on a line 26: gourd 5"
+   "what": "WeirHouse: floats on a line 32: gourd 5"
   },
   {
-   "id": "stilt-reed/4b77434526e1a078",
+   "id": "stilt-reed/54558e7330132773",
    "mesh": "ARGSrdHungGourd0",
    "type": "STAT",
    "slot": null,
@@ -1452,10 +1542,10 @@
    "yaw": 0.867914,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: floats on a line 26: gourd 8"
+   "what": "WeirHouse: floats on a line 32: gourd 8"
   },
   {
-   "id": "stilt-reed/6526a0237b6ef174",
+   "id": "stilt-reed/25d9810823387293",
    "mesh": "ARGSrdDWeirHouseCoilA",
    "type": "STAT",
    "slot": null,
@@ -1467,10 +1557,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: a hauling line 27"
+   "what": "WeirHouse: a hauling line 33"
   },
   {
-   "id": "stilt-reed/ba3f9ea722034f6a",
+   "id": "stilt-reed/519c6d5ab63fc3ca",
    "mesh": "ARGSrdDWeirHouseCoilB",
    "type": "STAT",
    "slot": null,
@@ -1482,10 +1572,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: metal rope of the Kothringi 28"
+   "what": "WeirHouse: metal rope of the Kothringi 34"
   },
   {
-   "id": "stilt-reed/aee08d5b580edf05",
+   "id": "stilt-reed/fa3b4b9bd8e694f0",
    "mesh": "ARGSrdDWeirHouseOars",
    "type": "STAT",
    "slot": null,
@@ -1497,10 +1587,10 @@
    "yaw": 2.356194,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: two oars and a gaff 29"
+   "what": "WeirHouse: two oars and a gaff 35"
   },
   {
-   "id": "stilt-reed/b80a0729d749ecdd",
+   "id": "stilt-reed/f828c4f121df15f8",
    "mesh": "ARGSrdDWeirHouseChime",
    "type": "STAT",
    "slot": null,
@@ -1512,10 +1602,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: chimes in the window 30"
+   "what": "WeirHouse: chimes in the window 36"
   },
   {
-   "id": "stilt-reed/1f0b96239648b8fc",
+   "id": "stilt-reed/d97337a7aa9977cf",
    "mesh": "ARGSrdDWeirHouseHerbs",
    "type": "STAT",
    "slot": null,
@@ -1527,10 +1617,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31"
+   "what": "WeirHouse: herbs for the pot 37"
   },
   {
-   "id": "stilt-reed/7703efe0a8d2be4c",
+   "id": "stilt-reed/1cd0a63d043526dd",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1542,10 +1632,10 @@
    "yaw": 7.637624,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31: herb 0"
+   "what": "WeirHouse: herbs for the pot 37: herb 0"
   },
   {
-   "id": "stilt-reed/21fe8751fa95fe5e",
+   "id": "stilt-reed/02d8f2dcb7f3e06e",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1557,10 +1647,10 @@
    "yaw": 3.50835,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31: herb 1"
+   "what": "WeirHouse: herbs for the pot 37: herb 1"
   },
   {
-   "id": "stilt-reed/d933d8fe5e46dd11",
+   "id": "stilt-reed/37450a805f657c85",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1572,10 +1662,10 @@
    "yaw": 6.603692,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31: herb 2"
+   "what": "WeirHouse: herbs for the pot 37: herb 2"
   },
   {
-   "id": "stilt-reed/709dbbd0547b6a10",
+   "id": "stilt-reed/f8243f875d5d6ade",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1587,10 +1677,10 @@
    "yaw": 2.017363,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31: herb 3"
+   "what": "WeirHouse: herbs for the pot 37: herb 3"
   },
   {
-   "id": "stilt-reed/faf0ed54791cace3",
+   "id": "stilt-reed/8d13986f1298aa76",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1602,10 +1692,10 @@
    "yaw": 3.919326,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31: herb 4"
+   "what": "WeirHouse: herbs for the pot 37: herb 4"
   },
   {
-   "id": "stilt-reed/fbae3d2fcc09b4dc",
+   "id": "stilt-reed/389011d97d2ea572",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1617,10 +1707,10 @@
    "yaw": 3.901263,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: herbs for the pot 31: herb 5"
+   "what": "WeirHouse: herbs for the pot 37: herb 5"
   },
   {
-   "id": "stilt-reed/9bf5332094dc2927",
+   "id": "stilt-reed/b28577a1fc843fea",
    "mesh": "ARGSrdDWeirHouseHerbsCords",
    "type": "STAT",
    "slot": null,
@@ -1632,10 +1722,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: its cords 32"
+   "what": "WeirHouse: its cords 38"
   },
   {
-   "id": "stilt-reed/f4779f990598aab0",
+   "id": "stilt-reed/b8f04ce190d7fd28",
    "mesh": "ARGSrdDWeirHouseHang",
    "type": "STAT",
    "slot": null,
@@ -1647,10 +1737,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: a cloth in the family's ochre 33"
+   "what": "WeirHouse: a cloth in the family's ochre 39"
   },
   {
-   "id": "stilt-reed/172f9787a7255df4",
+   "id": "stilt-reed/12d465adbc14b7e1",
    "mesh": "ARGSrdDWeirHouseLampN",
    "type": "STAT",
    "slot": null,
@@ -1662,7 +1752,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/WeirHouse",
-   "what": "WeirHouse: a lamp 34"
+   "what": "WeirHouse: a lamp 40"
   }
  ]
 }

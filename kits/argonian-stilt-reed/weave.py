@@ -166,6 +166,44 @@ def lump(m, p, r, stock=None, row="all", col=1., seed=0, sides=11, rings=7, flat
     m.grid(stock.mat, G, uv, np.clip(c, 0, 1), True)
 
 
+def rock(m, p, r, stock, row="all", col=1., seed=0, cut=6, n=5, rough=.10):
+    """A field stone: six faces of a cube blown up to a ball and knocked flat here and there, so that its grain lies on it as it does on a wall and nowhere runs to a point. r: a radius, or one for each way."""
+    R = chance(("rock", seed))
+    n = n if NEAR[0] else 3
+    r = np.broadcast_to(np.asarray(r, float), 3)
+    F = [(unit(V(R.gauss(0, 1), R.gauss(0, 1), R.gauss(0, .8))), R.uniform(.70, .92)) for _ in range(cut)]
+    q = [R.uniform(0, 6.3) for _ in range(4)]
+    turn = R.uniform(0, 6.3)
+    T = np.linspace(-1, 1, n)
+    col = np.asarray(col, float)*np.ones(3)
+
+    def at(d):
+        d = unit(d)
+        k = 1+rough*(math.sin(2.3*d[0]*2+q[0])*math.cos(2.1*d[1]*2+q[1])+.6*math.sin(3.7*d[2]+q[2]))
+        k = min([k]+[h/(d @ f) for f, h in F if d @ f > h*.8])
+        w = d*k*r
+        return np.asarray(p, float)+V(w[0]*math.cos(turn)-w[1]*math.sin(turn), w[0]*math.sin(turn)+w[1]*math.cos(turn), w[2])
+    e = .02
+    for ax in range(3):
+        for s in (-1, 1):
+            u, v = np.eye(3)[(ax+1) % 3], np.eye(3)[(ax+2) % 3]
+            o = np.eye(3)[ax]*s
+            if s < 0:
+                u, v = v, u
+            D = [[o+u*math.tan(a*math.pi/4)+v*math.tan(b*math.pi/4) for b in T] for a in T]
+            G = np.array([[at(d) for d in row_] for row_ in D])
+            N_ = np.array([[unit(np.cross(at(d+u*e)-at(d-u*e), at(d+v*e)-at(d-v*e))) for d in row_] for row_ in D])
+            t = min(1., 1.6*max(r)/stock.tall(row))
+            uv = np.array([[(R0+a*max(r)*.8/stock.metres, float(stock.v(row, .5+.45*t*b))) for b in T] for R0 in (R.random(),) for a in T])
+            c = np.clip(.72+.28*(G[..., 2]-p[2])/r[2], .4, 1)[..., None]*col
+            for i in range(n-1):
+                for j in range(n-1):
+                    I = [(i, j), (i+1, j), (i+1, j+1), (i, j+1)]
+                    for tri in ((0, 1, 2), (0, 2, 3)):
+                        K = [I[x] for x in tri]
+                        m.tris(stock.mat, [G[x] for x in K], [uv[x] for x in K], np.array([c[x] for x in K]), np.array([N_[x] for x in K]))
+
+
 HEAT = (.1955, .2030)          # up the glass sheet from a dark slat to the lit lead over it: a coal's heat is where on this it lies, 0 to 1
 
 
