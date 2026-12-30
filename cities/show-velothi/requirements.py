@@ -96,7 +96,7 @@ def main():
             continue
         q = r[1].split()
         L.append(f"| {r[0]} | {len(q)} | {', '.join(P[i] for i in q)} | {r[2]} | {', '.join(S[i] for i in r[3].split()) or 'none'} | {r[4]} |")
-    L += ["", f"**Coverage: the five scenes show {n} of the {k} parts that are this kit's to make or to choose, {round(100*n/k)} in 100.** What another kit owns and what is left for one place is not counted.", "",
+    L += ["", f"**Coverage, as planned: the five scenes would show {n} of the {k} parts that are this kit's to make or to choose, {round(100*n/k)} in 100.** What another kit owns and what is left for one place is not counted. Built so far: the street of high doors alone, which is planned to show {len([r for r in R if len(r) > 1 and 'street' in r[3].split()])} of them.", "",
           "## Rooms and spaces", "", "| Kind | Places | Who uses it | What makes it |", "| --- | --- | --- | --- |"]
     L += [f"| {a} | {', '.join(P[i] for i in b.split())} | {c} | {d} |" for a, b, c, d in SPACES]
     L += ["", "## Left for the place", "", "- Tenmal's painted crowd, its leader with amethyst eyes and its painted meadow.", "- Andalas Manor's lean, and the heap of wedged furniture (held pieces, piled by the builder of the place).",

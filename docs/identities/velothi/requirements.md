@@ -67,7 +67,7 @@ Read from all 18 records of [places.md](places.md). Coldbrine Mine is built alre
 | Farm things: saltrice, baskets, tools | 4 | Crooked Causeway, Tenmal, Luntoc, Tselan | held | Netch farm | table.json and the library's wares |
 | Raft, reed ground, boats | 5 | Ovezza, Yina, Luntoc, Ald Sethan, Bala Karag | floating, wreck-timber | none | their kits; the tower's foot in water is the joint |
 
-**Coverage: the five scenes show 51 of the 51 parts that are this kit's to make or to choose, 100 in 100.** What another kit owns and what is left for one place is not counted.
+**Coverage, as planned: the five scenes would show 51 of the 51 parts that are this kit's to make or to choose, 100 in 100.** What another kit owns and what is left for one place is not counted. Built so far: the street of high doors alone, which is planned to show 26 of them.
 
 ## Rooms and spaces
 
