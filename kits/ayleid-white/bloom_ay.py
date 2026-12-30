@@ -159,7 +159,9 @@ def feather(height=3.72,width=.49,seed=4):
         for sign in (-1,1):
             P=np.array([[point(t,u,q,sign) for u in U] for t in h])
             tint=np.interp(h,[0,.13,.29,1],[.32,.61,.93,1.])[:,None]*[.81,1.,.94,.75]
-            m.grid(WHITE,P,P[...,[0,2]]/4,tint,True,back=q*sign>0)
+            waterline=np.clip(.19+.19*np.sin(9*P[...,0])-P[...,2]*.48,0.,1.)
+            stain=tint[...,None]*(1.-waterline[...,None]*[1.76,1.09,2.07])
+            m.grid(WHITE,P,P[...,[0,2]]/4,stain,True,back=q*sign>0)
             for t in np.linspace(.062,.948,19):
                 slope=g.uniform(.091,.181)
                 path=[point(t+min(slope,.91*(1-t))*u**.78,u,q,sign) for u in (.04,.34,.68,.99)]
@@ -173,7 +175,7 @@ def feather(height=3.72,width=.49,seed=4):
             a=(j+.5)*pi/4
             out=np.array([q*math.sin(a),math.cos(a),0.])
             folio(m,out*.38,out*.23+(0,0,g.uniform(.34,.92)),out,.134,.079,.041,WHITE,.65,n=5)
-    m.lathe(TRIM,(0,0,0),[(.54,0),(.49,.074),(.45,.11),(.405,.112)],24,.63)
+    m.lathe(FLOOD,(0,0,0),[(.54,0),(.49,.074),(.45,.11),(.405,.112)],32,.63)
     m.solid((-.08,0,height*.43),(.55,.43,height*.86))
     m.solid((0,0,.08),(.93,.72,.16))
     return m

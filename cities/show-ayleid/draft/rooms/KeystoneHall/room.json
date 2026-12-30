@@ -168,7 +168,7 @@
    "id": "keystone-0-foot",
    "role": "store",
    "position": [
-    7.68,
+    7.52,
     38.5,
     -7.5,
     3.1416
@@ -184,7 +184,7 @@
    "id": "keystone-1-foot",
    "role": "store",
    "position": [
-    7.68,
+    10.37,
     41.5,
     -7.5,
     3.1916
@@ -200,7 +200,7 @@
    "id": "keystone-2-foot",
    "role": "store",
    "position": [
-    7.68,
+    7.56,
     44.5,
     -7.5,
     3.1
@@ -216,7 +216,7 @@
    "id": "keystone-3-foot",
    "role": "store",
    "position": [
-    7.68,
+    10.38,
     47.5,
     -7.5,
     3.1262
@@ -232,7 +232,7 @@
    "id": "keystone-4-foot",
    "role": "store",
    "position": [
-    7.68,
+    7.53,
     50.0,
     -7.5,
     3.196
@@ -1223,7 +1223,7 @@
     -5.53
    ],
    "radius": 5.87,
-   "strength": 1.6,
+   "strength": 1.11,
    "colour": [
     0.09,
     0.52,
@@ -8672,7 +8672,7 @@
    "mesh": "ARGAyOvalSpent0",
    "type": "STAT",
    "position": [
-    537.6,
+    526.4,
     2695.0,
     -525.0
    ],
@@ -8683,7 +8683,7 @@
    "mesh": "ARGAyOvalSpent1",
    "type": "STAT",
    "position": [
-    537.6,
+    725.9,
     2905.0,
     -525.0
    ],
@@ -8694,7 +8694,7 @@
    "mesh": "ARGAyOvalSpent2",
    "type": "STAT",
    "position": [
-    537.6,
+    529.2,
     3115.0,
     -525.0
    ],
@@ -8705,7 +8705,7 @@
    "mesh": "ARGAyOvalSpent0",
    "type": "STAT",
    "position": [
-    537.6,
+    726.6,
     3325.0,
     -525.0
    ],
@@ -8716,7 +8716,7 @@
    "mesh": "ARGAyOvalSpent1",
    "type": "STAT",
    "position": [
-    537.6,
+    527.1,
     3500.0,
     -525.0
    ],

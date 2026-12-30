@@ -189,7 +189,7 @@ def inside():
                 n = 3.4 if (i, j) == (12, 25.) else 0
                 h.put(f"AyColumnHall{n}", lambda n=n: W.column(7.5, .34, n, 3), i, j, -6.)
     h.put("AyDrums4", lambda: W.drums(4, .34, 2), 12.96, 24.8, -6., -1.55)
-    # Keep the aisle open beside a single procession of captive stones.
+    # Stagger the stones to leave a clear aisle down the centre.
     # Six consecutive canopies, plus the return above the top step.
     for j in range(7):
         y=36.+3*j
@@ -226,10 +226,10 @@ def inside():
         live = i == 5
         key = "AyOvalLive" if live else f"AyOvalSpent{i % 3}"
         h.thing(f"keystone-{i}", key, lambda: W.keystone(live, oval=True, chip=i % 3),
-                10.27 if live else 7.68, y, -7.5, math.pi+.055*math.sin(i*2), role="dressing", size=(1.22, .96, 2.91),
+                (7.52,10.37,7.56,10.38,7.53,10.27)[i], y, -7.5, math.pi+.055*math.sin(i*2), role="dressing", size=(1.22, .96, 2.91),
                 why="The last keystone still gives its power." if live else "The point snapped when the stone gave up its power.",
                 tried="The held Welkynd holder has no pierced bronze frame or suspension pin.")
-    h.light((10.27, 52.63, -5.53), (.09, .52, 1.), 310, 6, "the last keystone")
+    h.light((10.27, 52.63, -5.53), (.09, .52, 1.), 122, 6, "the last keystone")
     h.bearing(*[(i,j) for i in (2,3,4) for j in range(12,19)])
     for q in (-1, 1):
         x = 9+q*2.97
@@ -309,3 +309,4 @@ CLOSE["inside"].update({
     "at the vise": ((7.68,34.91,-6.12),(5.99,36.68,-6.56),22),
     "hands of the witness": ((11.48,37.63,-4.13),(11.97,39.72,-4.12),22),
 })
+CLOSE["inside"]["at the last stone"] = ((9.02,51.01,-6.05),(10.27,53.,-5.78),24)

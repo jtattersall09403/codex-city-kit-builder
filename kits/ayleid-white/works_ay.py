@@ -462,10 +462,12 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             c = np.maximum(.043,1.-wetness*np.array([.95,.84,1.19]))**1.46
             c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
             c[:,[0,-1]] *= .34
-            for mat,start,stop in ((TRIM,0,2),(FLOOD,1,7),(FLOOD,6,8)):
+            for mat,start,stop in ((TRIM if row%3==0 else FLOOD,0,2),(FLOOD,1,7),(FLOOD,6,8)):
                 u = t*size/4+damp.random()
                 if start==0:
-                    v = band("knots") if row%3==0 else (.01,.09)
+                    v = band("knots") if row%3==0 else damp.uniform(.05,.75)+np.array([0.,.112])
+                    c[0]*=np.array([.55,.74,.37])
+                    c[1]*=.91+.18*np.sin(theta*380)[:,None]
                 else:
                     v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/4+damp.uniform(.1,.75)
                 uv = np.stack(np.meshgrid(u,v),axis=2)
@@ -628,6 +630,8 @@ def _petals(m, radius, count=9, metal=BRONZE, course=None):
             P[..., 2] = np.array([.002, .010, .008, .002])-.00065*tier
             length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(spine, axis=0), axis=1))]
             patina = g.uniform(.42, 1.04, (len(t), 1, 1))
+            ox=np.clip(np.cos(11*t+2.3*j)+.41*np.sin(34*t-j)-.56,0.,1.)[:,None,None]
+            patina=patina*(1.-ox*np.array([.82,.11,-.42]))
             if course is not None:
                 # Thin concentric cuts pick up algae in the shade of the bead.
                 for q in [-1,1]:
@@ -959,7 +963,8 @@ def keystone(live=True, oval=False, chip=0):
             other = waist[(i+1)%n]
             for a, b, tip in ((point, other, (0, 0, 2.37)), (other, point, end)):
                 if live:
-                    m.tris(WELK, [a,b,tip], [(0,0), (.18,0), (.08,.47)], .94)
+                    u=.071*i+(.37 if tip is end else 0.)
+                    m.tris(WELK,[a,b,tip],[(u,.05),(u+.076,.05),(u+.052,.76)],.74+.24*math.sin(i*3))
                 else:
                     # A quartz splinter retains silver on the broken side.
                     if i in (0,2,3,5,6):

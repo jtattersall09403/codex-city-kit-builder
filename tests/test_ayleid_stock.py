@@ -371,3 +371,24 @@ def test_recess_preserves_retaining_cap(kit):
         assert top.min() < -1.48 and top.max() > 1.48
         assert max(b[1]+b[4]/2 for b in model.boxes)+offset == pytest.approx(1.5)
     assert inset.boxes[0][4] == pytest.approx(1.98)
+
+
+@pytest.mark.parametrize("sides", [5,6,7,8,9])
+def test_tapered_root_meets_across_bark_seam(kit,sides):
+    """The two sides of the grain seam must be coincident at each whorl."""
+    import roots_ay
+    import bays
+    from lite.mesh import Mesh
+    stock, _ = kit
+    t = np.linspace(0,1,14)
+    spine = np.stack([np.sin(2*t),t*.2,t**2],1)
+    m = Mesh()
+    roots_ay._bark(bays.m_cover(m),spine,.22-.21*t,sides,.52,.87)
+    points,uv,tint,normals = m.merged()[stock.BARK]
+    xyz = points.reshape(-1,3)
+    _,ids = np.unique(np.round(xyz,6),axis=0,return_inverse=True)
+    triangles = ids.reshape(-1,3)
+    pairs = np.stack((triangles,np.roll(triangles,-1,axis=1)),axis=-1).reshape(-1,2)
+    _,counts = np.unique(np.sort(pairs,axis=1),axis=0,return_counts=True)
+    assert (counts == 2).all()
+    assert all(np.isfinite(a).all() for a in (uv,tint,normals))

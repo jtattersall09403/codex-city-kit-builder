@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 import bays
-from stock import FOLIAGE, LEAF, leaf, FLOOD, PAVE, TRIM, W, unit
+from stock import FOLIAGE, LEAF, leaf, FLOOD, PAVE, TRIM, BARK, unit
 from lite import cliff, climber
 from lite.mesh import Mesh
 
@@ -63,7 +63,7 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
     """Grow from each separate joint. Omit the lost blocks and their missing treads."""
     g = bays.rng(f"tide-{seed}")
     present = [[] for _ in range(rows)]
-    for p, *_ in m.parts.get(TRIM, ()):
+    for p, *_ in m.parts.get(TRIM, [])+m.parts.get(FLOOD, []):
         low, high = p[..., 2].min(), p[..., 2].max()
         if abs(high-low-rise*.78) < .001:
             angles = np.arctan2(p[..., 1], p[..., 0])
@@ -126,7 +126,7 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
 
 def _bark(cover, path, radii, sides, phase, tone):
     """Transport a corrugated skin along the root without flipping its grain at a bend.
-    U follows the sapwood, V folds in the hollow between each pair of ridges.
+    U follows the sapwood, V runs around the stem. The ridges meet across the seam even on an odd-sided twig.
     """
     m = cover.m
     t = np.linspace(0,1,len(path))
@@ -145,22 +145,23 @@ def _bark(cover, path, radii, sides, phase, tone):
     a = math.tau*arcs[None,:]/sides+curve[:,None]
     normal = across[:,None]*np.cos(a[...,None])+out[:,None]*np.sin(a[...,None])
     ring = np.asarray(radii)*(.97+.049*np.cos(15*t+phase)+.024*np.sin(37*t))
-    grain = (.875+.115*np.cos(arcs*math.pi)) * (1.+.083*np.sin(3*a-.86*curve[:,None]))
+    grain = (.934+.063*np.cos(arcs*math.tau*(sides//2)/sides)) * (1.+.083*np.sin(3*a-.86*curve[:,None]))
     P = path[:,None]+normal*(ring[:,None]*grain)[...,None]
     length = np.r_[0,np.cumsum(np.linalg.norm(np.diff(path,axis=0),axis=1))]
-    row = 'beam0' if math.sin(phase)<0 else 'beam1'
-    v = W.v(row,.06+.88*(arcs%2))
-    u = (phase+length[:,None]+.032*np.sin(a*4))/W.metres
-    uv = np.stack(np.broadcast_arrays(u,v),axis=2)
-    shade = tone*grain**2.22*(.91+.15*np.cos(7*a+t[:,None]*12))
-    c = shade[...,None]*np.array([.87,.97,1.])*(1+.13*np.sin(t[:,None]*18+a))[...,None]
-    m.grid(W.mat,P,uv,c,True)
+    P[:,-1]=P[:,0]
+    v = phase+.083*np.sin(t[:,None]*5.1+phase)+arcs[None,:]/sides
+    u = (phase+length[:,None]+.014*np.sin(a*4))/2.4
+    uv = np.stack((u,v),axis=2)
+    shade = tone*grain**1.35*(1.09+.19*np.cos(7*a+t[:,None]*12))
+    lichen=np.clip(np.cos(phase+t[:,None]*21+a)+.44*np.sin(3*a)-.45,0.,1.)
+    c = shade[...,None]*([1.05,.98,.91]+lichen[...,None]*[-.19,.23,-.32])
+    m.grid(BARK,P,uv,c,True)
     for j in (0,-1):
         ring = P[j,:-1]
-        uv = np.stack([.31+.052*np.cos(a[j,:-1]), W.v('end',.5+.42*np.sin(a[j,:-1]))],axis=1)
+        uv = np.stack([.31+.052*np.cos(a[j,:-1]), .5+.052*np.sin(a[j,:-1])],axis=1)
         if j==0:
             ring,uv = ring[::-1],uv[::-1]
-        m.poly(W.mat,ring,uv,tone*.5)
+        m.poly(BARK,ring,uv,tone*.5)
 
 
 def crown(seed=0, radius=.67, height=5.85, *, _lines=None):
@@ -219,7 +220,7 @@ def _runner(seed, i, deep, rise, rows, width, hand, height):
     way = [parent, [-.31, hand*.27*math.cos(phase), .46]]
     for j in range(1,rows):
         u = j/rows
-        across = width*(2*i/5-1)*(.19+.50*u)+.34*math.sin(7*u+phase)
+        across = width*(2*i/5-1)*(.21+.47*u)+.34*math.sin(7*u+phase)
         y = hand*across
         # A tread's nose is half a seat depth ahead of its centre.
         x = -j*deep+.39+.051*math.sin(phase+j*.84)
@@ -230,7 +231,11 @@ def _runner(seed, i, deep, rise, rows, width, hand, height):
     way.extend([[-run+.42,way[-1][1]*.96,-(rows-1)*rise+.057],
                 [-run+.26,way[-1][1]*.92,-rows*rise+.19],
                 [-run+.17,way[-1][1]*.90,-rows*rise-.15]])
-    return _curve(way,45)
+    p=_curve(way,45)
+    # Break the even fan into two buttresses and a thinner inner knot.
+    t=np.linspace(0.,1.,len(p))
+    p[:,1]+=hand*(.174*np.sin(13*t+phase)+.26*math.cos(phase)*np.sin(t*6))*np.sin(math.pi*t)
+    return p
 
 
 def runners(seed=0, deep=.8, rise=.42, rows=8, width=1.42, thickness=.28, hand=1, height=5.85):
@@ -357,6 +362,28 @@ def ties(seed=0, deep=.8, rise=.42, rows=8, hand=1, height=5.85):
     return m
 
 
+def fibres(seed=0,hand=1,height=5.85):
+    """Fine tributaries over the bearing points of a root fan."""
+    m=Mesh()
+    cover=bays.m_cover(m)
+    g=bays.rng(f"fibres-{seed}")
+    for i in range(6):
+        main=_runner(seed,i,.8,.42,8,1.42,hand,height)
+        for j in (6,15,26,32):
+            n=min(j+9,44)
+            t=np.linspace(0.,1.,n-j+1)
+            side=g.choice([-1,1])
+            delta=side*g.uniform(.19,.47)*np.sin(t*math.pi)
+            path=main[j:n+1]+np.stack([.034*np.sin(7*t),delta,.09*np.sin(t*5)],1)
+            path[-1]=main[n]
+            _bark(cover,path,(1-t*.87)*g.uniform(.036,.074),5,i+j,.96)
+            # The fern takes root at the crotch, not on a detached card.
+            if g.random()<.78:
+                _rosette(cover,g,path[2],g.uniform(.27,.63))
+            _ivy(m,g,main[j],direction(-2.6*hand),g.uniform(.22,.57),g.uniform(.29,.63))
+    return m
+
+
 def sprigs(seed=0,height=5.85):
     """Crooked lateral limbs with hanging locks and smaller twig forks."""
     g = bays.rng(f'snag{seed}')
@@ -391,6 +418,7 @@ def dress(P, Z):
         x,y = 13.51*hand,1.61
         height = (5.85,4.69)[i]
         P.put(f"AyStormCrown{i}",lambda: crown(i,height=height),x,y,Z+3.36,a)
+        P.put(f"AyRootFibres{i}",lambda: fibres(i,hand,height),x,y,Z+3.36,a)
         P.put(f"AyRootArms{i}",lambda: sprigs(i,height=height),x,y,Z+3.36,a)
         P.put(f"AyRootTies{i}",lambda: ties(i,hand=hand,height=height),x,y,Z+3.36,a)
         P.put(f"AyRootFan{i}",lambda: runners(i,hand=hand,height=height),x,y,Z+3.36,a)

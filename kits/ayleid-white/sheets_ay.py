@@ -161,8 +161,13 @@ def crystal(n=512, seed=9):
     vein = np.exp(-(v/.10)**2)
     t = np.clip(.52+.16*a+.12*b, 0, 1)
     c = field.mix(np.array((.10, .34, .48), "f4"), np.array((.62, .90, .96), "f4"), t)
-    c = c+(vein*.25)[..., None]
-    return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.35+.65*t)[..., None]*.95).clip(0, 1).astype("f4")
+    # Parallel planes of cloudy mineral. Leave a hard dark refraction
+    # band where a cut face turns and another internal plane takes over.
+    y,x=np.mgrid[0:n,0:n]/n
+    band=(x*5+.041*a+.123*y)%1
+    crystal=np.where(band<.14,.29,np.where(band<.71,.53,1.))
+    c = c*(.71+.29*crystal)[...,None]+(vein*.21)[...,None]
+    return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.23+.77*t)[..., None]*crystal[...,None]**1.47*[.34,.64,.88]).clip(0, 1).astype("f4")
 
 
 def fungus(n=256, seed=19):
