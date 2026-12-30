@@ -1,0 +1,22 @@
+[
+ {
+  "slot": "Tsonac/Xanmeer.masons-gate",
+  "sig": "DOOR",
+  "base": "ARGTsoInGateLeaf154250",
+  "building": "Xanmeer",
+  "role": "inner",
+  "kind": "swing",
+  "partner": null,
+  "locks": true,
+  "starts": "shut",
+  "hinge": "the pin",
+  "room": "rooms/Xanmeer",
+  "position": [
+   486.85,
+   650.104,
+   -384.02
+  ],
+  "yaw": -7.85399,
+  "open": -6.17847
+ }
+]

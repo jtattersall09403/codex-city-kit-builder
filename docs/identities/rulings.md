@@ -5,7 +5,7 @@
 How to read three of them now:
 
 - **Look of each people:** `identities.json` is the settled table (30 December). Where an older line here describes a people more narrowly (the Kothringi as "domed stone huts"), the table wins.
-- **Studies:** a cloud session has no Fal. Each kit's first picture is in `docs/images/kits/`, and more are put in `docs/identities/<lane>/studies/` on main while you work.
+- **Studies:** you make them yourself. "They are allowed to make them directly, no point coming through you as a bottleneck, and set no arbitrary number cap on studies" (chat, 30 December 2026). Up to one a room and one an outdoor scene, and the fewest key views that cover every relevant area: [studies.md](../studies.md).
 - **Pictures for the owner:** he sees only complete, furnished, lit scenes. Never a bare shell, a label or a grey box.
 
 
@@ -43,7 +43,7 @@ Scope: building, furnishing and dressing of indoor and outdoor places, dungeons,
 - A banner or cloth made over a mod's cloth is judged whole, at full size, beside the original (OR 2026-12-07; banner-make, Look).
 - **Made art is generated through Fal from the held piece as the reference** (OR 2026-12-01: "generate them with fal but use the held spiral design as the reference style image"; the Argonian disc marks are made by approach A, then finished by hand).
 - **Our own concept art is made with Fal and is the style source for made pieces** (OR 2026-12-14, G-our-own-concept-art). The lead compares it beside Moebius, Morrowind and Beyond Skyrim: Argonia art, for quality, otherworldliness and uniqueness, never likeness.
-- **Builders make generated studies, always through Fal**. "Each is judged in writing against your taste and redone until it is great ... so set a fal budget for each, and if it can't get one that looks good enough, then skip it ... Yes studies are always generated through fal." (OR 2026-12-24, PR studies-by-fal-budgeted). Where the owner gives his own concept art, the place starts from it.
+- **Builders make generated studies, always through Fal**. "Each is judged in writing against your taste and redone until it is great ... so set a fal budget for each, and if it can't get one that looks good enough, then skip it ... Yes studies are always generated through fal." (OR 2026-12-24, PR studies-by-fal-budgeted). Where the owner gives his own concept art, the place starts from it. In Codex they are made with its own picture maker (chat, 30 December 2026).
 - Tripo-made kit pieces are accepted as made (slab depth and joins): "The tripo kit is fantastic, and I am fine with the slab depth and the joins." Made pieces go through concept image, Tripo image to model, cleaned and cut in triangles (OR 2026-12-14).
 - "The 90 percent bar" does not cover art; see Pages and reviews.
 - A kit is one culture's kit, and the route to it is one module run again per culture. "Plan for that from now." (OR 2026-12-14, G-a-culture-kit-is-one-repeatable-module).
@@ -62,7 +62,7 @@ Scope: building, furnishing and dressing of indoor and outdoor places, dungeons,
 - Frame rate is the target, cost is brought to Skyrim's by every method (OR 2026-12-23, see Materials).
 - No long bake or batch run in the kit loop (OR 2026-12-23). A kit iterates in seconds to minutes.
 - Stock thrift: "The main thing is we should cut out sources of *unnecessary* bloat rather than just throw more money at storage" (OR 2026-12-04; index D-disk). Not a builder rule but the same spirit.
-- Fal spend: "You have $15 of Fal credit." The session's Fal spend, every lane together, stays within 15 dollars (OR 2026-12-23). A builder's Fal study has its own budget (see above).
+- Fal spend: the owner has topped up the credit "so the agents can generate studies" (chat, 30 December 2026). Write the price of each picture in the work log.
 - No arbitrary caps; measure and manage (OR 2026-12-05). A limit on jobs, sizes or counts is derived from a measurement and stated with it, never a round number.
 - Layout runs write only what changed: "I don't want to get into more of those situations where we waste loads of time completely rebuilding something just to change one tiny bit." (OR 2026-12-20). A thing standing where the last run stood it keeps its row untouched.
 
@@ -279,3 +279,5 @@ Also noted as overruled and not contradictory: the 2026-11-29 "streets and town 
 ## Coverage note
 
 Read in full: docs/rulings-index.jsonl (541 rows); docs/owner-rulings.md (2,665 lines, read in pages, relevant lines saved verbatim); story/design/owner-bar.md (572 lines); newworld/places/rulings.jsonl (123 rows). Memory: the 124 notes were read for the kit-relevant set (about 25 notes, quoted above); the remaining notes were checked by their index lines in MEMORY.md, not in full. Quest, dialogue and process-only rulings were not carried over.
+
+- **Kits are flexible and lend their parts** (chat, 30 December 2026): "Parts of Gideon's kit can be reused for other imperial style buildings in the same region. Thorn kit similarly parts of it should be reused for other places that are authored to share an architectural style with it (or with parts of it) for consistency. The actual buildings should be different, everywhere should be unique, but can reuse things from the kit and combine in new ways if that makes sense. All kits should be flexible like this."

@@ -24,7 +24,7 @@ It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`
 | `furnish.json` of rooms and `outdoors/*` | Furniture with its `pose` (run the furnish check first) and goods rows |
 | `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist` |
 
-More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view.
+More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view; `"at": [180, 0]`, where this scene's own metres begin, when its `centre`, `start` and outdoor `views` are written from its own nought.
 
 World turns are clockwise, as the game keeps them; turns in a room are counter-clockwise.
 
@@ -39,6 +39,7 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | It says | Do |
 | --- | --- |
 | `no anchor` | Give `"anchor"` in `draft/counts.json` |
+| `lie on one another` | Two scenes have one centre: give the city's metres, or each its `at` |
 | `nothing placed stands within ...` | `centre` is not in metres from the anchor, or the anchor is wrong |
 | `placed, but no model of that name` | The build is older than `refs.jsonl`: build again |
 | `no door of X is joined` | The slot in `room.json` is not in `interactions.json`: make it the same, or write `partner` |
