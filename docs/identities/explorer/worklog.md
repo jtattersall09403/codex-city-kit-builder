@@ -12,3 +12,4 @@
 - Tried on Ysan and Teel Fen too, whose files are laid out otherwise: a view of a room that is not packed no longer stops the page, water in a room is waded, a way out overhead is offered.
 - **Second cold reading, 64.** Cured since: contact shade that stained the ground under flat floors, hard grass clumps (ground is green where a tuft stands, tufts of every height), distant ridges, the sun's disc, lamp pools at night and in rooms, leaves, water, wet glints. A fen with no water row stays dry: that is the scene's to say.
 - A scene may give `at`, where its own metres begin; two scenes on one spot are a complaint. Told Wreck Timber.
+- **First lane through clean: Wreck Timber**, four scenes, five insides, ten passages, no fault, 11 to 12 MB each. Cured in the tool: the water's mirror was read upside down, so nothing showed in it; a step in the far trees; pictures drawn two scenes at a time.
