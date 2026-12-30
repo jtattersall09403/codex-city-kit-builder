@@ -71,3 +71,7 @@ His words: "Looks like we're out of Fal credit so no more generating for this se
 - A scene or room without a study of its own is held against the existing study of yours nearest to it in kind (a room against a room, a street against a street). Say in its row of `studies.json` which one it was. Never pass it without a reading.
 - Sculpts and pictures already made stay in use. What still needs a sculpt is built from the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`), or uses one you already have again.
 - Commit every study and sculpt source of your own making that is not pushed yet, so none is lost.
+
+## Send your shared code now (20:27 UTC)
+
+kits/core/lite/carving.py is still only on your branch. If it is new or better than main's, send it now: `python3 tools/shared.py send "what" kits/core/lite/carving.py` with its test.
