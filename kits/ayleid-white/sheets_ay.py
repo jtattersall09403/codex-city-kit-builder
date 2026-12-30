@@ -1,0 +1,253 @@
+"""python kits/ayleid-white/sheets_ay.py [name ...]     Every sheet of the kit into kits/ayleid-white/draft/maps; one already there is left. About a minute."""
+import sys
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from stock import HERE
+from sheets import cliff, cloth, fibre, field, glass, leaf, masonry, metal, plaster, roof, wood
+
+OUT = HERE/"draft"/"maps"
+WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134, 128), others=(((188, 198, 200), .3), ((214, 210, 196), .15)), grain="rock_05", high=(.46, .62), long=(.8, 1.6), gap=.006, deep=.009,
+                     proud=.003, corner=.018, crooked=.003, chips=.55, pits=.35, tool="none", vary=.45, moss=.16, mosscolour=(86, 104, 70), runs=.55, stain=.55, wet=.15, shine=.24, seed=41)
+
+
+def carved(n=2048, seed=44):
+    """The carved bands, 4 m along: wells within wells, flutes, a script for the fingers, knots of water, a moulding, a plain dressed strip."""
+    S = 2
+    im = Image.new("L", (n, n), 128)
+    d = ImageDraw.Draw(im)
+    ppm = n/4
+    g = np.random.default_rng(seed)
+
+    def row(top, high):
+        return top*ppm, (top+high)*ppm
+    y0, y1 = row(0, 1.)                                     # wells: arches that go down, one within another, a drop of light at the foot
+    d.rectangle((0, y0, n, y1), fill=150)
+    for i in range(8):
+        cx, w, h = (i+.5)*n/8, n/16*.93, (y1-y0)*.86
+        for k in range(6):
+            q = 1-k*.165
+            a = np.linspace(0, np.pi, 40)
+            pts = [(cx+w*q*np.cos(t), y1-.05*ppm-h*q*.55-np.sin(t)**1.35*h*q*.45) for t in a]+[(cx-w*q*.72, y1-.05*ppm), (cx+w*q*.72, y1-.05*ppm)]
+            d.polygon(pts, fill=(196, 112)[k % 2]-k*7)
+        d.ellipse((cx-9, y1-.30*ppm, cx+9, y1-.10*ppm), fill=235)
+    for t in (y0+6, y1-16):
+        d.rectangle((0, t, n, t+12), fill=200)
+    y0, y1 = row(1., 1.)                                    # flutes: hollow channels, a fillet between
+    m = 32
+    x = np.arange(n)
+    f = np.abs(((x*m/n) % 1)-.5)*2
+    A = np.asarray(im, "f4").copy()
+    A[int(y0):int(y1)] = (70+130*np.clip((f-.05)/.80, 0, 1)**2.2)[None]
+    im = Image.fromarray(A.astype("u1"))
+    d = ImageDraw.Draw(im)
+    y0, y1 = row(2., .5)                                    # script: strokes, hooks and dots, no two words alike
+    d.rectangle((0, y0, n, y1), fill=140)
+    for t in (y0+8, y1-22):
+        d.rectangle((0, t, n, t+14), fill=205)
+    x = 24
+    while x < n-90:
+        w = int(g.integers(46, 92))
+        a, b = y0+44, y1-44
+        k = int(g.integers(0, 5))
+        d.line((x, a, x, b), fill=214, width=13)
+        if k == 0:
+            d.arc((x-w*.1, a, x+w*.9, a+w), 180, 40, fill=214, width=13)
+        elif k == 1:
+            d.arc((x-w*.2, b-w, x+w*.8, b), 0, 180, fill=214, width=13)
+        elif k == 2:
+            d.line((x, (a+b)/2, x+w*.7, a+10), fill=214, width=12)
+            d.ellipse((x+w*.55, b-34, x+w*.55+22, b-12), fill=220)
+        elif k == 3:
+            [d.arc((x+4, a+q*36, x+4+w*.7, a+q*36+48), 250, 90, fill=214, width=12) for q in range(3)]
+        else:
+            d.line((x, b-6, x+w*.8, b-6), fill=214, width=13)
+            d.line((x+w*.8, b, x+w*.8, a+50), fill=214, width=12)
+        x += w+int(g.integers(16, 34))
+    y0, y1 = row(2.5, .5)                                   # knots: two waters plaited
+    d.rectangle((0, y0, n, y1), fill=132)
+    X = np.linspace(-40, n+40, 900)
+    c, r = (y0+y1)/2, (y1-y0)*.27
+    for turn in range(2):
+        for ph in ((0, np.pi) if not turn else (np.pi, 0)):
+            Y = c+r*np.sin(X/n*2*np.pi*8+ph)
+            for i in range(len(X)-1):
+                over = np.cos(X[i]/n*2*np.pi*8+ph) > 0
+                if over == bool(turn):
+                    d.line((X[i], Y[i], X[i+1], Y[i+1]), fill=104, width=46)
+        for ph in ((0, np.pi) if not turn else (np.pi, 0)):
+            Y = c+r*np.sin(X/n*2*np.pi*8+ph)
+            for w, v in ((32, 205), (10, 150)):
+                for i in range(len(X)-1):
+                    if (np.cos(X[i]/n*2*np.pi*8+ph) > 0) == bool(turn):
+                        d.line((X[i], Y[i], X[i+1], Y[i+1]), fill=v, width=w)
+    for t in (y0+4, y1-18):
+        d.rectangle((0, t, n, t+14), fill=200)
+    A = np.asarray(im, "f4").copy()
+    y0, y1 = [int(v) for v in row(3., .5)]                  # a moulding: a round, a hollow, a fillet
+    t = np.linspace(0, 1, y1-y0)
+    A[y0:y1] = (128+70*np.where(t < .4, np.sin(np.pi*t/.4), np.where(t < .8, -.9*np.sin(np.pi*(t-.4)/.4), .6)))[:, None]
+    y0, y1 = [int(v) for v in row(3.5, .5)]
+    A[y0:y1] = 140
+    H = field.blur(A, 1.6)/255*.075
+    C, h, s, _ = masonry.stone(masonry.of(WALL, high=(.98, 1.02), long=(1.6, 2.6), moss=.10, runs=.35, gap=.005, seed=46), n)
+    dip = np.clip(-field.cavity(H, 9), 0, 1.6)
+    C = C*(1-.42*np.clip(dip, 0, 1))[..., None]*(.86+.9*(H-.03).clip(-.02, .03)/.075)[..., None]
+    c, h, s = field.develop(C.clip(0, 1).astype("f4"), (H*.55+h*.35).astype("f4"), s, 4., "stone", .8)
+    return whitened((c, h, s, 4.), .62, .72)
+
+
+def crystal(n=512, seed=9):
+    """Welkynd: cloudy blue-white crystal, veined, brightest in its heart. It gives out its own light."""
+    N = field.noise
+    a, b, v = N(seed, 2, 10, 1.4, shape=(n, n)), N(seed+1, 6, 60, 1.1, shape=(n, n)), np.abs(N(seed+2, 3, 24, 1.2, shape=(n, n)))
+    vein = np.exp(-(v/.10)**2)
+    t = np.clip(.52+.16*a+.12*b, 0, 1)
+    c = field.mix(np.array((.10, .34, .48), "f4"), np.array((.62, .90, .96), "f4"), t)
+    c = c+(vein*.25)[..., None]
+    return c.clip(0, 1).astype("f4"), (.004*b+.006*vein).astype("f4"), np.full((n, n), .9, "f4"), 1., None, (c*(.35+.65*t)[..., None]*.95).clip(0, 1).astype("f4")
+
+
+def fungus(n=256, seed=19):
+    """Pale caps with a cold green light of their own, a tenth of a crystal's."""
+    a, b = field.noise(seed, 2, 9, 1.4, shape=(n, n)), field.noise(seed+1, 8, 60, 1., shape=(n, n))
+    c = field.mix(np.array((.16, .26, .20), "f4"), np.array((.44, .60, .48), "f4"), np.clip(.5+.2*a+.12*b, 0, 1))
+    return c.astype("f4"), (.002*b).astype("f4"), np.full((n, n), .5, "f4"), 1., None, (c*np.array((.35, .62, .48), "f4")*(.8+.25*a)[..., None]).clip(0, 1).astype("f4")
+
+
+def worn(n=1024, seed=71):
+    """Dark limestone rubbed by hands for a thousand years: no crack left open, soft beds and pale fossils under a shine."""
+    N = field.noise
+    q = lambda k, a, b, c, **e: N(seed+k, a, b, c, shape=(n, n), **e)
+    bed, cloud, fine, pit = q(0, 3, 40, 1.0, stretch=.7), q(1, 2, 9, 1.4), q(2, 60, 300, .5), q(3, 30, 120, .4)
+    C = field.mix(np.array((.070, .078, .084), "f4"), np.array((.205, .212, .208), "f4"), np.clip(.45+.13*bed+.15*cloud+.10*fine, 0, 1))
+    shell = field.ease(pit, 2.0, 2.5)
+    C = field.mix(C, np.array((.30, .30, .27), "f4"), .6*shell)
+    h = .0025*bed+.005*cloud+.0006*fine-.0006*shell
+    return C.clip(0, 1).astype("f4"), h.astype("f4"), np.clip(.55+.12*cloud-.1*fine, .2, .9).astype("f4"), 3.2, None, None
+
+
+def books(n=2048, seed=61):
+    """A wall of pressed books seen end on: spines and page edges in courses that sag and swell, damp at the joints. 2 m across."""
+    g = np.random.default_rng(seed)
+    C, H = np.zeros((n, n, 3), "f4"), np.zeros((n, n), "f4")
+    hides = np.array([(.13, .050, .028), (.055, .058, .040), (.085, .062, .034), (.040, .050, .062), (.15, .10, .052), (.055, .028, .030), (.10, .085, .060), (.028, .030, .028)], "f4")
+    yy, xx = np.mgrid[0:n, 0:n].astype("f4")
+    ppm, y = n/2, 0
+    fine = field.noise(seed+1, 60, 700, .5)
+    while y < n:
+        flat = g.random() < .62
+        h = int(ppm*(g.uniform(.030, .075) if flat else g.uniform(.19, .27)))
+        h = n-y if n-y-h < 40 else h
+        x, end = 0, n
+        while x < end:
+            w = int(ppm*(g.uniform(.18, .30) if flat else g.uniform(.025, .075)))
+            w = end-x if end-x-w < 26 else w
+            a, b = slice(y, y+h), slice(x, x+w)
+            u, v = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
+            t, r = (v, u) if flat else (u, v)               # t across the book's thickness, r along it
+            out = g.uniform(.0, .03)
+            if g.random() < .5:                             # page edges between two boards
+                lines = .5+.5*np.sin(t*g.uniform(60, 130)+2*np.sin(r*5+g.uniform(0, 6)))
+                pg = np.array((.36, .30, .20), "f4")*g.uniform(.55, 1.05)
+                c = pg*(.72+.28*lines)[..., None]
+                bd = (t < .09) | (t > .91)
+                hide = hides[g.integers(len(hides))]
+                c = np.where(bd[..., None], hide, c)
+                z = out+np.where(bd, .006, -.004+.0014*lines)
+            else:                                           # a rounded spine with its cords
+                hide = hides[g.integers(len(hides))]*g.uniform(.7, 1.35)
+                z = out+.012*np.sqrt(np.clip(1-(2*t-1)**2, 0, 1))
+                cord = np.zeros_like(r)
+                for q in g.choice([(.2, .4, .6, .8), (.15, .85), (.3, .5, .7)], 1)[0] if False else ((.2, .4, .6, .8), (.15, .85), (.3, .5, .7))[g.integers(3)]:
+                    cord += np.exp(-((r-q)/.022)**2)
+                z = z+.004*cord
+                c = hide*(.75+.35*cord)[..., None]*np.ones((h, w, 1), "f4")
+                if g.random() < .22:
+                    c = np.where((np.abs(r-.5) < .06)[..., None] & (np.abs(t-.5) < .3)[..., None], np.array((.30, .20, .07), "f4"), c)
+            e = np.minimum(np.minimum(u*w, (1-u)*w), np.minimum(v*h, (1-v)*h))
+            C[a, b] = c*np.clip(.25+e/9, 0, 1)[..., None]
+            H[a, b] = z-np.clip(1-e/5, 0, 1)*.014
+            x += w
+        y += h
+    C = C*(1+.18*fine)[..., None]
+    wet = field.ease(field.noise(seed+4, 2, 9, 1.4), .1, 1.5)
+    C = C*(1-.45*wet)[..., None]
+    mould = field.ease(field.noise(seed+5, 5, 60, 1.2), 1.1, 2.)*.5
+    C = field.mix(C, np.array((.16, .19, .14), "f4"), mould)
+    c, h, s = field.develop(C.clip(0, 1).astype("f4"), field.blur(H, 1.).astype("f4"), (.10+.25*wet).astype("f4"), 2., "wood", .7)
+    return c, h, s, 2., None, None
+
+
+def land(seed=5):
+    """For the pictures only: the marsh floor, where the game has its own ground."""
+    N = field.noise
+    big, mid, blade = N(seed, 2, 9, 1.4), N(seed+1, 8, 60, 1.), N(seed+2, 20, 500, .55, stretch=2.6)
+    g = .55+.45*field.ease(.5*big+mid+.4*blade, -1.2, .9)
+    C = field.mix(np.array((.060, .050, .034), "f4"), np.array((.055, .075, .026), "f4"), g)*(1+.24*blade*g+.10*mid)[..., None]
+    return (*field.develop(C.clip(0, 1).astype("f4"), (.012*blade*g+.008*mid+.010*big).astype("f4"), (.14+0*g).astype("f4"), 3., "plaster", .7), 3., None, None)
+
+
+def plain(t):
+    return (*t[:4], None, None)
+
+
+def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
+    """This people's stone is white: the recipe's own depth brings every pale sheet down to Skyrim's grey, so its level is set here, and its contrast eased as far."""
+    c = np.asarray(t[0], "f4")
+    y = c @ np.array((.2126, .7152, .0722), "f4")
+    k = (np.maximum(y, .004)/y.mean())**(hold-1)*level/y.mean()
+    grey = y[..., None]
+    c = (grey+(c-grey)*.6)*k[..., None]*np.asarray(tint, "f4")
+    return (np.clip(c, 0, .92), *t[1:4], None, None)
+
+
+ALL = dict(
+    AyWhite=lambda: whitened(masonry.stone(WALL)),
+    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.010, chips=.6, seed=43)), .46, .66),
+    AyTrim=carved, AyWelk=crystal, AyFox=fungus, AyBook=books, land=land,
+    AyMetal=lambda: plain(metal.pair(metal.of(metal.BRONZE, green=.55, greencolour=(96, 140, 126)), metal.Metal(base=(150, 154, 160), bright=(214, 218, 224), skin=(84, 88, 96), blows=0., dents=.2, chased=.4, pits=.2, rub=.4, gloss=1.))),
+    AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.30, contrast=.42, deep=.018, seed=12))),
+    AyWorn=worn,
+    AySilt=lambda: plain(plaster.plaster(plaster.Plaster(base=(128, 124, 112), under=(96, 92, 82), beneath="mud", trowel=0., wave=.012, drift=.12, flaked=0., fallen=0., cracks=.55, mends=0., shine=.3, seed=17))),
+    AyCover=lambda: (*cliff.cover(3), None),
+    AyLeaf=lambda: _leaf(leaf.leaf(leaf.Leaf(low=(38, 58, 30), high=(96, 122, 60), bloom=(206, 214, 226), flowers=.35, plants=leaf.PLANTS))),
+    AyBrick=lambda: plain(masonry.stone(masonry.Stone(base=(146, 82, 58), pale=(178, 112, 82), joint=(120, 108, 92), others=(((120, 62, 46), .3), ((160, 104, 72), .2)), grain="rock_01", high=(.070, .078), long=(.21, .25), gap=.011, deep=.006, proud=.004, corner=.006, chips=.6, moss=.22, runs=.4, vary=.8, seed=51))),
+    AyPlaster=lambda: plain(plaster.plaster(plaster.Plaster(base=(206, 170, 112), under=(150, 124, 92), beneath="brick", beneathcolour=(140, 80, 58), flaked=.22, fallen=.06, runs=.5, damp=.6, moss=.35, seed=53))),
+    AyTile=lambda: plain(roof.roof(roof.Roof(base=(152, 74, 48), moss=.45, broken=.12, seed=55))),
+    AyWood=lambda: plain(wood.timber(wood.Wood(base=(92, 68, 48), grey=.35, wear=.6, moss=.1, seed=57))),
+    AyPane=lambda: _pane(glass.window(glass.Window(pattern="lozenge", panes=(4, 6), seed=59))),
+    AyFibre=lambda: _alpha(fibre.sheet(fibre.Fibre(straw=(142, 124, 82), age=.5, wet=.3))),
+    AyCloth=lambda: _alpha(cloth.cloth(cloth.Cloth(seed=5))))
+
+
+def _alpha(t):
+    return (*t[:4], t[4] if len(t) > 4 else None, None)
+
+
+_leaf = _alpha
+
+
+def _pane(t):
+    return (*t[:4], None, t[4])
+
+
+def one(k):
+    c, h, s, m, a, g = ALL[k]()
+    field.save(OUT, k, c, h, s, m, alpha=a, glow=g)
+    (OUT/f"{k}.png").write_bytes((OUT/f"{k}_d.png").read_bytes())
+    return k
+
+
+def main(want=()):
+    OUT.mkdir(parents=True, exist_ok=True)
+    todo = [k for k in ALL if k in want or not want and not (OUT/f"{k}_d.png").exists()]
+    with ProcessPoolExecutor(3) as ex:
+        for k in ex.map(one, todo):
+            print("painted", k, flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

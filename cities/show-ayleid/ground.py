@@ -1,0 +1,105 @@
+"""The marsh the six scenes stand on: one ground, water at 0, each scene with its own hill, bowl or pit. ground(x, y) in metres; `patch` draws the part round a scene."""
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+KIT = HERE.parents[1]/"kits"/"ayleid-white"
+sys.path[:0] = [str(HERE), str(KIT), str(HERE.parents[1]/"kits"/"core")]
+AT = dict(theatre=(0., 0.), sculptor=(220., 0.), bath=(440., 0.), library=(0., 220.), gemin=(220., 220.), arches=(440., 220.))
+STEP = 128/70                                               # the game's own land grid
+
+
+def ease(a, b, x):
+    t = np.clip((x-a)/(b-a), 0, 1)
+    return t*t*(3-2*t)
+
+
+def fen(x, y):
+    """Hummocks and black water."""
+    h = np.sin(x*.093+1.3*np.sin(y*.041))*np.sin(y*.087+1.1*np.sin(x*.053))+.5*np.sin(x*.21+y*.13)*np.sin(y*.19-x*.07)
+    return -.25+.75*h
+
+
+def theatre(x, y, h):
+    r = np.hypot(x, y*1.05)
+    a = np.arctan2(y, x)
+    hill = 9.1+.5*np.sin(a*3)*ease(20, 40, r)
+    top = 24+3*np.sin(a*2+1)
+    h = h+(hill-h)*(1-ease(top, top+27+4*np.sin(a*5), r))
+    q = np.hypot(x, y)
+    bowl = np.where(y > 0, np.clip(4.45+(q-8.4)*.53, 4.45, 8.75), 4.45)
+    inn = (y > 0) & (q < 17.) | (y <= 0) & (y > -10.4) & (np.abs(x) < 17.3)
+    h = np.where(inn, np.minimum(bowl, h), h)
+    way = (np.abs(x-7.5) < 3.4) & (y <= -8.) & (y > -13.6)     # the singers' way behind the stage
+    return np.where(way, 4.45, h)
+
+
+def sculptor(x, y, h):
+    r = np.hypot(x, y)
+    a = np.arctan2(y, x)
+    h = h+(4.62-h)*(1-ease(12, 31+4*np.sin(a*3), r))
+    s = np.hypot(x-24, y+17)                                 # the silted forecourt
+    h = np.where(s < 14, np.maximum(h*.45, 1.6*(1-ease(6, 14, s))+.35), h)
+    return np.where(r < 8.1, .12, h)
+
+
+def bath(x, y, h):
+    r = np.hypot(x, y)
+    h = h+(.55-h)*(1-ease(15, 30, r))
+    return np.where(r < 12.4, -1.7, np.where((x > 26) & (np.abs(y-6) < 6), np.minimum(h, -1.3), h))
+
+
+def library(x, y, h):
+    r = np.hypot(x, y)
+    return h+(1.0-h)*(1-ease(13, 34, r))
+
+
+def gemin(x, y, h):
+    r = np.hypot(x*.8, y)
+    h = h+(3.7+.7*np.sin(x*.12+1)*np.sin(y*.10)-h)*(1-ease(13, 38, r))
+    fall = 3.55-3.5*np.clip((5.6-y)/9.6, 0, 1)                # the cleft: down to the mouth, dry above the water
+    c = np.maximum(np.abs(x)/2.9, np.abs(y+.6)/6.2)
+    return np.where(c < 1, np.minimum(h, fall), h)
+
+
+def arches(x, y, h):
+    d = np.maximum(np.abs(y)-7, 0)
+    h = h+(.75-h)*(1-ease(2, 13, d))*(1-ease(18, 34, np.abs(x)))
+    ch = np.abs(x+13.2)                                      # the creek under the first arches
+    return np.where(ch < 3.4, np.minimum(h, -1.15+ .14*ch**1.5), h)
+
+
+def ground(x, y):
+    x, y = np.broadcast_arrays(np.asarray(x, float), np.asarray(y, float))
+    h = fen(x, y)
+    for k, (a, b) in AT.items():
+        near = (np.abs(x-a) < 80) & (np.abs(y-b) < 80)
+        if near.any():
+            h = np.where(near, globals()[k](x-a, y-b, h), h)
+    return h
+
+
+def patch(k, half=64., step=STEP):
+    """The land round a scene as a drawn piece in the scene's own metres."""
+    from lite.mesh import Mesh
+    a, b = AT[k]
+    n = round(half/step)
+    X, Y = np.meshgrid(np.arange(-n, n+1)*step, np.arange(-n, n+1)*step, indexing="ij")
+    Z = ground(X+a, Y+b)
+    P = np.stack([X, Y, Z], -1)
+    c = np.interp(Z, [-1, .05, .5, 1.2], [.45, .55, .85, 1.])[..., None]*np.array((1., 1., 1.))
+    c = np.where((Z < .35)[..., None], c*np.array((1.15, .95, .75)), c)
+    m = Mesh()
+    m.grid("land", P, P[..., :2]/3., c, True)
+    return m
+
+
+def water(k, half=64.):
+    return dict(outline=[(-half, -half), (half, -half), (half, half), (-half, half)], at=[0, 0, 0.])
+
+
+def far(x, y):
+    return math.hypot(x, y)

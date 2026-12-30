@@ -1,0 +1,1439 @@
+{
+ "shell": "ArchHouse",
+ "slot": "ayleid/arches",
+ "title": "ArchHouse",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the kit ayleid-white",
+  "holder": ""
+ },
+ "gives": "two beds to let, elven things for sale, beer",
+ "arrival": [
+  0.0,
+  -0.43,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ayleid/arches/in",
+   "base": "ARGAyOakLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "ayleid/arches",
+   "position": [
+    0.0,
+    -1.73,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -0.43,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.4,
+    2.5
+   ],
+   "says": "out to the yard"
+  },
+  {
+   "slot": "ayleid/arches/loft/in",
+   "base": "ARGAyOakLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "ayleid/arches/loft",
+   "position": [
+    0.0,
+    -2.51,
+    5.55,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -1.21,
+    5.55,
+    0.0
+   ],
+   "clear": [
+    1.4,
+    2.5
+   ],
+   "says": "out to the gallery"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -9.5,
+   -2.75,
+   -3.0553
+  ],
+  "hi": [
+   12.12,
+   20.269,
+   10.605
+  ]
+ },
+ "zones": [
+  {
+   "zone": "kitchen",
+   "lo": [
+    -8.3,
+    -1.55,
+    0.0
+   ],
+   "hi": [
+    -4.3,
+    1.55,
+    3.4
+   ],
+   "floor": 12.4,
+   "headroom": 3.4
+  },
+  {
+   "zone": "common room",
+   "lo": [
+    -2.2,
+    -1.55,
+    0.0
+   ],
+   "hi": [
+    2.2,
+    1.55,
+    3.4
+   ],
+   "floor": 13.6,
+   "headroom": 3.4
+  },
+  {
+   "zone": "store",
+   "lo": [
+    5.5,
+    -1.55,
+    0.0
+   ],
+   "hi": [
+    8.3,
+    1.55,
+    3.4
+   ],
+   "floor": 8.7,
+   "headroom": 3.4
+  },
+  {
+   "zone": "sleeping loft",
+   "lo": [
+    -9.3,
+    -2.4,
+    5.55
+   ],
+   "hi": [
+    -3.2,
+    2.4,
+    7.85
+   ],
+   "floor": 29.3,
+   "headroom": 2.3
+  },
+  {
+   "zone": "loft landing",
+   "lo": [
+    -3.2,
+    -2.4,
+    5.55
+   ],
+   "hi": [
+    3.9,
+    2.4,
+    7.85
+   ],
+   "floor": 34.1,
+   "headroom": 2.3
+  },
+  {
+   "zone": "lodgers' end",
+   "lo": [
+    5.5,
+    -2.4,
+    5.55
+   ],
+   "hi": [
+    9.3,
+    2.4,
+    7.85
+   ],
+   "floor": 18.2,
+   "headroom": 2.3
+  },
+  {
+   "zone": "cellar",
+   "lo": [
+    2.7,
+    10.86,
+    -3.0
+   ],
+   "hi": [
+    11.7,
+    19.86,
+    1.5
+   ],
+   "floor": 81.0,
+   "headroom": 4.5
+  }
+ ],
+ "reserves": [
+  {
+   "id": "rack",
+   "role": "top",
+   "position": [
+    5.7,
+    13.37,
+    -2.38,
+    -1.5708
+   ],
+   "extent": [
+    1.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "hearth",
+   "at": [
+    -7.95,
+    0,
+    0.17
+   ],
+   "width": 0.95,
+   "light": true,
+   "light_at": [
+    -7.1,
+    0,
+    0.9
+   ],
+   "shadow": true,
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.2,
+    1.91
+   ],
+   "light": true,
+   "id": "lamp-0",
+   "fixture": "AyHangLamp"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    6.9,
+    0.3,
+    1.86
+   ],
+   "light": true,
+   "id": "lamp-1",
+   "fixture": "AyHangLamp"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -6.4,
+    0.0,
+    7.21
+   ],
+   "light": true,
+   "id": "lamp-2",
+   "fixture": "AyHangLamp"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    1.6,
+    0.0,
+    7.21
+   ],
+   "light": true,
+   "id": "lamp-3",
+   "fixture": "AyHangLamp"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    7.4,
+    0.0,
+    7.21
+   ],
+   "light": true,
+   "id": "lamp-4",
+   "fixture": "AyHangLamp"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "welkynd-0",
+   "at": [
+    4.2,
+    11.28,
+    -0.4
+   ],
+   "radius": 6.5,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "welkynd lamp"
+  },
+  {
+   "kind": "glow",
+   "id": "welkynd-1",
+   "at": [
+    11.28,
+    18.36,
+    -0.4
+   ],
+   "radius": 6.5,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.93,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "welkynd lamp"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-0",
+   "at": [
+    -6.3,
+    -1.3,
+    1.95
+   ],
+   "radius": 5.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "daylight at a window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-1",
+   "at": [
+    6.3,
+    -1.3,
+    1.95
+   ],
+   "radius": 5.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "daylight at a window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-2",
+   "at": [
+    -7.2,
+    -2.2,
+    6.95
+   ],
+   "radius": 5.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "daylight at a window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-3",
+   "at": [
+    4.0,
+    -2.2,
+    6.95
+   ],
+   "radius": 5.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "daylight at a window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-4",
+   "at": [
+    -6.2,
+    2.2,
+    6.95
+   ],
+   "radius": 5.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "daylight at a window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-5",
+   "at": [
+    9.0,
+    0.0,
+    6.95
+   ],
+   "radius": 5.5,
+   "strength": 0.64,
+   "colour": [
+    1.0,
+    0.93,
+    0.8
+   ],
+   "shadow": false,
+   "fixture": "daylight at a window"
+  }
+ ],
+ "waters": [],
+ "views": {},
+ "people": [],
+ "refs": [
+  {
+   "id": "ayleid/ArchHouse/0",
+   "mesh": "ARGAyVaultBayA",
+   "type": "STAT",
+   "position": [
+    -6.3,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/1",
+   "mesh": "ARGAyVaultBayB",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/2",
+   "mesh": "ARGAyVaultBayC",
+   "type": "STAT",
+   "position": [
+    6.3,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/3",
+   "mesh": "ARGAyLoftRoom",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    5.55
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/4",
+   "mesh": "ARGAyHouseSteps",
+   "type": "STAT",
+   "position": [
+    4.7,
+    -0.1,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/5",
+   "mesh": "ARGAyStairWell",
+   "type": "STAT",
+   "position": [
+    4.7,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/6",
+   "mesh": "ARGAyOakLeaf",
+   "type": "DOOR",
+   "position": [
+    0.0,
+    -1.73,
+    0.02
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/7",
+   "mesh": "ARGAyOakLeaf",
+   "type": "DOOR",
+   "position": [
+    0.0,
+    -2.51,
+    5.57
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/8",
+   "mesh": "ARGAyLampWall",
+   "type": "STAT",
+   "position": [
+    4.2,
+    10.86,
+    -0.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/9",
+   "mesh": "ARGAyLampWall",
+   "type": "STAT",
+   "position": [
+    11.7,
+    18.36,
+    -0.65
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/10",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    4.2,
+    12.36,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/11",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    4.2,
+    12.36,
+    1.5
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/12",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    4.2,
+    10.86,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/13",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    2.7,
+    12.36,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/14",
+   "mesh": "ARGAyFloorSlab2",
+   "type": "STAT",
+   "position": [
+    4.2,
+    15.36,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/15",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    4.2,
+    15.36,
+    1.5
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/16",
+   "mesh": "ARGAyWallNiche0",
+   "type": "STAT",
+   "position": [
+    2.7,
+    15.36,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/17",
+   "mesh": "ARGAyFloorSlab2",
+   "type": "STAT",
+   "position": [
+    4.2,
+    18.36,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/18",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    4.2,
+    18.36,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/19",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    4.2,
+    19.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/20",
+   "mesh": "ARGAyWallPlain1",
+   "type": "STAT",
+   "position": [
+    2.7,
+    18.36,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/21",
+   "mesh": "ARGAyStair",
+   "type": "STAT",
+   "position": [
+    7.2,
+    3.36,
+    -1.5
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/22",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    7.2,
+    4.86,
+    3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/23",
+   "mesh": "ARGAyWallPlain1",
+   "type": "STAT",
+   "position": [
+    8.7,
+    3.36,
+    -1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/24",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    8.7,
+    3.36,
+    3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/25",
+   "mesh": "ARGAyWallPlain1",
+   "type": "STAT",
+   "position": [
+    5.7,
+    3.36,
+    -1.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/26",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    5.7,
+    3.36,
+    3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/27",
+   "mesh": "ARGAyStair",
+   "type": "STAT",
+   "position": [
+    7.2,
+    6.36,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/28",
+   "mesh": "ARGAyCeilPlain0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    6.36,
+    3.0
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/29",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    7.2,
+    7.86,
+    1.5
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/30",
+   "mesh": "ARGAyWallPlain2",
+   "type": "STAT",
+   "position": [
+    8.7,
+    6.36,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/31",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    8.7,
+    6.36,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/32",
+   "mesh": "ARGAyWallPlain2",
+   "type": "STAT",
+   "position": [
+    5.7,
+    6.36,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/33",
+   "mesh": "ARGAyStripTop",
+   "type": "STAT",
+   "position": [
+    5.7,
+    6.36,
+    1.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/34",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    7.2,
+    9.36,
+    -3.0
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/35",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    9.36,
+    1.5
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/36",
+   "mesh": "ARGAyWallWide",
+   "type": "STAT",
+   "position": [
+    7.2,
+    10.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/37",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    8.7,
+    9.36,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/38",
+   "mesh": "ARGAyWallPlain1",
+   "type": "STAT",
+   "position": [
+    5.7,
+    9.36,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/39",
+   "mesh": "ARGAyFloorSlab0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    12.36,
+    -3.0
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/40",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    12.36,
+    1.5
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/41",
+   "mesh": "ARGAyFloorCrack0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    15.36,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/42",
+   "mesh": "ARGAyCeilBroken1",
+   "type": "STAT",
+   "position": [
+    7.2,
+    15.36,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/43",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    7.2,
+    18.36,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/44",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    18.36,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/45",
+   "mesh": "ARGAyWallGrate0",
+   "type": "STAT",
+   "position": [
+    7.2,
+    19.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/46",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    10.2,
+    12.36,
+    -3.0
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/47",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    10.2,
+    12.36,
+    1.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/48",
+   "mesh": "ARGAyWallPlain2",
+   "type": "STAT",
+   "position": [
+    11.7,
+    12.36,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/49",
+   "mesh": "ARGAyWallArch0",
+   "type": "STAT",
+   "position": [
+    10.2,
+    10.86,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/50",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    10.2,
+    15.36,
+    -3.0
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/51",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    10.2,
+    15.36,
+    1.5
+   ],
+   "yaw": 4.71239
+  },
+  {
+   "id": "ayleid/ArchHouse/52",
+   "mesh": "ARGAyWallNiche0",
+   "type": "STAT",
+   "position": [
+    11.7,
+    15.36,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/53",
+   "mesh": "ARGAyFloorSlab1",
+   "type": "STAT",
+   "position": [
+    10.2,
+    18.36,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/54",
+   "mesh": "ARGAyCeilCoffer0",
+   "type": "STAT",
+   "position": [
+    10.2,
+    18.36,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/55",
+   "mesh": "ARGAyWallBroken2",
+   "type": "STAT",
+   "position": [
+    10.2,
+    19.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/56",
+   "mesh": "ARGAyWallNiche0",
+   "type": "STAT",
+   "position": [
+    11.7,
+    18.36,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/57",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    2.7,
+    10.86,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/58",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    2.7,
+    13.86,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/59",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    2.7,
+    16.86,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/60",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    2.7,
+    19.86,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/61",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    5.7,
+    1.86,
+    -1.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/62",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    5.7,
+    1.86,
+    3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/63",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    5.7,
+    4.86,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/64",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    5.7,
+    4.86,
+    1.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/65",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    5.7,
+    4.86,
+    3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/66",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    5.7,
+    7.86,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/67",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    5.7,
+    7.86,
+    1.5
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/68",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    5.7,
+    10.86,
+    -3.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/69",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    5.7,
+    19.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/70",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    8.7,
+    1.86,
+    -1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/71",
+   "mesh": "ARGAyPierUpIn",
+   "type": "STAT",
+   "position": [
+    8.7,
+    1.86,
+    3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/72",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    8.7,
+    4.86,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/73",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    8.7,
+    4.86,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/74",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    8.7,
+    4.86,
+    3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/75",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    8.7,
+    7.86,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/76",
+   "mesh": "ARGAyPierUpHalf",
+   "type": "STAT",
+   "position": [
+    8.7,
+    7.86,
+    1.5
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/77",
+   "mesh": "ARGAyPierOut",
+   "type": "STAT",
+   "position": [
+    8.7,
+    10.86,
+    -3.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/78",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    8.7,
+    19.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/79",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    11.7,
+    10.86,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/80",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    11.7,
+    13.86,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/81",
+   "mesh": "ARGAyPierHalf",
+   "type": "STAT",
+   "position": [
+    11.7,
+    16.86,
+    -3.0
+   ],
+   "yaw": 1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/82",
+   "mesh": "ARGAyPierIn",
+   "type": "STAT",
+   "position": [
+    11.7,
+    19.86,
+    -3.0
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/ArchHouse/83",
+   "mesh": "ARGAyCellarWay",
+   "type": "STAT",
+   "position": [
+    7.2,
+    1.86,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/84",
+   "mesh": "ARGAyHearth",
+   "type": "STAT",
+   "position": [
+    -8.35,
+    0.0,
+    0.0
+   ],
+   "yaw": -1.5708
+  },
+  {
+   "id": "ayleid/ArchHouse/85",
+   "mesh": "ARGAyHangLamp",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.2,
+    3.35
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/86",
+   "mesh": "ARGAyHangLamp",
+   "type": "STAT",
+   "position": [
+    6.9,
+    0.3,
+    3.3
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/87",
+   "mesh": "ARGAyHangLamp",
+   "type": "STAT",
+   "position": [
+    -6.4,
+    0.0,
+    8.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/88",
+   "mesh": "ARGAyHangLamp",
+   "type": "STAT",
+   "position": [
+    1.6,
+    0.0,
+    8.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/89",
+   "mesh": "ARGAyHangLamp",
+   "type": "STAT",
+   "position": [
+    7.4,
+    0.0,
+    8.65
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/ArchHouse/90",
+   "mesh": "ARGAyCabinet",
+   "type": "STAT",
+   "position": [
+    5.7,
+    13.37,
+    -3.0
+   ],
+   "yaw": -1.5708
+  }
+ ]
+}

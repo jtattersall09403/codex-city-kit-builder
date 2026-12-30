@@ -1,0 +1,8 @@
+{"room": "ArchYard", "kind": "home", "about": "two beds to let, elven things for sale, beer", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "drum-table-made", "made": "AyDrumTable: 1.2 by 1.2, 0.78 high. Tried first: a held table is what every other yard has", "fixed": "part of the building, cut or set with it", "role": "table", "why": "a drum of the old colonnade set on end: the family eats off it"},
+  {"id": "yard-bench-0-made", "made": "AyBench: 1.6 by 0.46, 0.44 high. Tried first: the held bench is timber", "fixed": "part of the building, cut or set with it", "role": "seat", "why": "dug out of the bank with the drum"},
+  {"id": "yard-bench-1-made", "made": "AyBench: 1.6 by 0.46, 0.44 high. Tried first: the held bench is timber", "fixed": "part of the building, cut or set with it", "role": "seat", "why": "dug out of the bank with the drum"},
+  {"id": "drum-table-goods-0", "role": "goods", "put": {"on": "drum-table"}, "goods": "kitchen", "owner": "the family", "amount": "some", "items": ["ArgonianLakeHouse.esl:00000C", "Skyrim.esm:0319E3", "Here There Be Monsters - Curse of Cipactli.esp:36F36A"], "why": "a bowl, a cup and turtle soup"}
+ ],
+ "left_free": []}

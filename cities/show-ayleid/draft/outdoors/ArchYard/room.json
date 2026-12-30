@@ -1,0 +1,163 @@
+{
+ "shell": "ArchYard",
+ "slot": "ayleid/arches",
+ "title": "ArchYard",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the kit ayleid-white",
+  "holder": ""
+ },
+ "gives": "two beds to let, elven things for sale, beer",
+ "arrival": [
+  6.5,
+  -6.1,
+  0.75,
+  0.0
+ ],
+ "doors": [],
+ "bounds": {
+  "lo": [
+   2.6,
+   -9.2,
+   0.75
+  ],
+  "hi": [
+   10.4,
+   -3.0,
+   3.35
+  ]
+ },
+ "zones": [
+  {
+   "zone": "yard",
+   "lo": [
+    2.6,
+    -9.2,
+    0.75
+   ],
+   "hi": [
+    10.4,
+    -3.0,
+    3.35
+   ],
+   "floor": 48.4,
+   "headroom": 2.6
+  }
+ ],
+ "reserves": [
+  {
+   "id": "drum-table",
+   "role": "top",
+   "position": [
+    5.4,
+    -7.0,
+    1.51,
+    0.3
+   ],
+   "extent": [
+    1.0,
+    1.0,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "yard-bench-0",
+   "role": "seat",
+   "position": [
+    4.2,
+    -7.3,
+    0.73,
+    1.5708
+   ],
+   "extent": [
+    1.6,
+    0.46,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "id": "yard-bench-1",
+   "role": "seat",
+   "position": [
+    6.6,
+    -7.2,
+    0.73,
+    -1.5708
+   ],
+   "extent": [
+    1.6,
+    0.46,
+    0.44
+   ],
+   "built": true
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    1.05,
+    -1.33,
+    0.582
+   ],
+   "light": true,
+   "id": "door-lamp",
+   "fixture": "AyHouseLamp"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    1.0,
+    -2.38,
+    6.032
+   ],
+   "light": true,
+   "id": "gallery-lamp",
+   "fixture": "AyHouseLamp"
+  },
+  {
+   "id": "smoke",
+   "kind": "smoke",
+   "at": [
+    3.4,
+    3.0,
+    11.4
+   ],
+   "light": false,
+   "why": "the hearth's smoke",
+   "fixture": "AyChimney"
+  },
+  {
+   "id": "yard-fire",
+   "kind": "cook",
+   "at": [
+    9.0,
+    -6.2,
+    0.85
+   ],
+   "width": 0.7,
+   "light": true,
+   "fixture": "AyFireRing"
+  }
+ ],
+ "lights": [],
+ "waters": [],
+ "views": {},
+ "people": [],
+ "refs": [],
+ "world": [
+  30800.0,
+  15400.0,
+  0.0
+ ]
+}
