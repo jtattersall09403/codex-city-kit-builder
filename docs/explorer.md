@@ -1,6 +1,6 @@
 # The explorer: your review scenes, walked in a browser
 
-`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to eight pictures. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
+`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to twelve pictures, in the order of its `views`. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
 
 ```
 python tools/explore.py show-<lane> --pictures --walk      # pack, draw, open every door both ways: about a minute a scene
@@ -9,7 +9,7 @@ python tools/explore.py show-<lane> --drawn --pictures     # draw again without 
 python -m http.server                                      # then open viewer/explorer/try.html?at=/work/explore/show-<lane>/weir-house/
 ```
 
-It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed.
+It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed. The first view is the scene's picture on the owner's page, so put the one that shows most of it first, and of the rest those he should see before the thirteenth. Pictures with the game's own furniture are drawn on our side from the views that have a `room`, three a room: give each room at least two.
 
 ## What it reads
 
