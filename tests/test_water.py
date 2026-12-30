@@ -63,5 +63,20 @@ class Files(unittest.TestCase):
         for s in water_own.chute([(0, 0, 0), (0, -6, -3)], 1.2, .2, 'c').rows[0]['sheets']:
             for d, t, v, even in water_own.tracks(s): self.assertAlmostEqual((v[-1]-v[0]) % 1, 0)
 
+    def test_a_trickle_starts_at_its_lip(self):
+        for f in (water.leak(2.4), water.leak(3.9), water.fall(2.5, .5, 1.)):
+            for q in water.lattices(f.rows[0]): self.assertGreater(q['P'][0][:, 1].min(), -.05); self.assertLess(q['P'][-1][:, 1].mean(), q['P'][0][:, 1].mean())
+
+    def test_a_trickle_is_still_seen_where_it_lands(self):
+        for d in (1.8, 2.7, 4.):
+            f = water.leak(d); q = water.lattices(f.rows[0])[0]; Z = q['P'][:, 6, 2]; self.assertGreater(float(np.interp(d, -Z, q['A'].max(1))), .1, d)
+
+    def test_a_drip_and_its_ring_are_one(self):
+        D = water.drawn(water.drip(2., True, .5).put((4, 5, 3), 0.))['drops']; e = [d for d in D if d.get('pulse')]; self.assertEqual(len(e), 1); self.assertEqual(e[0]['drip']['at'], [d for d in D if d['kind'] == 'drip'][0]['at'])
+
+    def test_what_falls_into_rising_water_ends_there(self):
+        s = water.rising([(-1, -2), (1, -2), (1, 1), (-1, 1)], .05, .2, 1.3, 45.); ring = dict(water.row('fxdripssplash01', (0, -.9, .2)), rides=[1.1, 45.]); W = water.drawn([*water.leak(2.2, False).put((0, 0, 2.4), 0.), ring], [s])['sheets']
+        self.assertTrue(any(w.get('over') == [.2, 1.1, 45.] for w in W)); self.assertTrue(any(w.get('rise') == [1.1, 45.] and 'over' not in w and 'splash' in w['name'] for w in W))
+
 
 if __name__ == '__main__': unittest.main()
