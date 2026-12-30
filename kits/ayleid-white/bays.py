@@ -129,13 +129,59 @@ def spun(m, c, prof, n=12, a0=0., a1=math.tau, col=1., sides=None, twist=0.):
 
 
 def shaft(h=H, r=.27, head=True, foot=True):
-    """The profile of their column: a foot like a drop, a fluted shaft that thickens as it rises, a head that opens like a cup."""
+    """A flaring cup, with a braided collar at the height of the wall's carved course."""
     p = [(r*1.55, 0, "plain"), (r*1.55, .20, "plain"), (r*1.18, .34, "mould"), (r*.86, .46, "mould")] if foot else [(r*.86, 0, "flutes")]
     top = h-(.75 if head else 0.)
-    p += [(r*.86+(r*.42)*q, (.46 if foot else 0.)+(top-(.46 if foot else 0.))*q, "flutes") for q in (.02, .5, 1.)]
+    base = p[-1][1]
+    if top > 1.75:
+        for z, lip, row in ((1.32, 0, "flutes"), (1.36, .044, "mould"),
+                            (1.53, .047, "knots"), (1.58, 0, "mould")):
+            p.append((r*(.86+.42*(z-base)/(top-base))+lip, z, row))
+    if top > H+.20:
+        # The tall nave shafts break into drums at the storey joint. The
+        # narrow script collar restarts the flutes without an exposed UV seam.
+        for z, lip, row in ((H-.16, 0, "flutes"), (H-.13, .032, "mould"),
+                            (H-.02, .032, "script"), (H, 0, "mould")):
+            p.append((r*(.86+.42*(z-base)/(top-base))+lip, z, row))
+    p.append((r*1.28, top, "flutes"))
     if head:
         p += [(r*1.42, top+.06, "mould"), (r*1.34, top+.12, "mould"), (r*1.62, top+.34, "wells"), (r*2.15, top+.60, "wells"), (r*2.2, h, "plain")]
     return p
+
+
+def capital(m, h, r, n, a0=0., a1=math.tau, seed=0):
+    """Carve one veined petal across each face of the cup. Its edges die into the stone.
+
+    The rim bears on the next course at the same height as the uncut capital.
+    Measure from the chord of each face so even the quarter pier has seated edges.
+    """
+    da = (a1-a0)/n
+    radial = math.cos(da/2)*r
+    tangent = math.sin(da/2)*r
+    g = rng(f"petals{h}{seed}")
+    for i in range(n):
+        mid = a0+(i+.5)*da
+        # Angled lower edge, broad shoulders, worn point just under the lip.
+        # The slightly off-centre ridge catches light coming along the colonnade.
+        lean = g.uniform(-.10, .10)
+        cut = g.uniform(.0, .035)
+        z = [.12, .34, .502, .60-cut]
+        radius = np.interp(z, [.12, .34, .60], [1.34, 1.62, 2.15])
+        G = []
+        for j, (height, width, depth) in enumerate(zip(z, (0., .94, .81, 0.), (0., .29, .23, 0.))):
+            side = np.array([-width, 0., width]) + lean*(height-.10)
+            out = (radius[j]-.026 + np.array([0., depth, 0.]))*radial
+            across = side*radius[j]*tangent
+            G.append(np.column_stack((out, across, np.full(3, h-.75+height))))
+        P = np.asarray(G)
+        U = .125*(i % 8)+.0625+P[..., 1]/TILE[TRIM]
+        V = .012+(P[..., 2]-(h-.75+.10))*.193
+        c, s = math.cos(mid), math.sin(mid)
+        P = P @ np.array([[c,s,0],[-s,c,0],[0,0,1]])
+        # Cast the two faces separately for a sharp arris along the vein.
+        for edge in (slice(0,2), slice(1,3)):
+            tone = np.broadcast_to([.66, 1., .69], U.shape)[:, edge]
+            m.grid(TRIM, P[:, edge], np.stack([U[:, edge], V[:, edge]], -1), tone)
 
 
 def pier(arc="half", h=H):
@@ -143,6 +189,7 @@ def pier(arc="half", h=H):
     m = Mesh()
     a0, a1, n = dict(half=(0, math.pi, 7), **{"in": (0, math.pi/2, 4), "out": (-math.pi/2, math.pi, 9)})[arc]
     spun(m, (0, 0, 0), shaft(h), n, a0, a1)
+    capital(m, h, .27, n, a0, a1)
     m.solid((0, 0, h/2), (.62, .62, h))
     return m
 
@@ -365,7 +412,7 @@ def floor(kind="slab", seed=0):
         n = 16
         A = np.linspace(0, math.tau, n+1)
         c, q = np.cos(A), np.sin(A)
-        for r0, r1, z0, z1, mat, col in ((.52, .60, .03, .03, TRIM, 1.), (.40, .52, .012, .03, WELK, 1.), (.02, .40, .035, .012, TRIM, .9)):
+        for r0, r1, z0, z1, mat, col in ((.52, .60, .03, .0, TRIM, 1.), (.40, .52, .012, .03, WELK, 1.), (.0001, .40, .035, .012, TRIM, .9)):
             m.grid(mat, np.stack([np.stack([r1*c, r1*q, 0*c+z1], -1), np.stack([r0*c, r0*q, 0*c+z0], -1)]), np.stack([np.stack([A*r1/2 % 9, 0*A+.05], -1), np.stack([A*r1/2 % 9, 0*A+.02+(r1-r0)*.2], -1)]), col, True)
         sq = [(-s, -s), (s, -s), (s, s), (-s, s)]
         ring = [(.60*math.cos(a), .60*math.sin(a), 0.) for a in A[:-1]]

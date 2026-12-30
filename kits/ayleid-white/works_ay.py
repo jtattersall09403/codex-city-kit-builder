@@ -75,6 +75,8 @@ def column(h=H, r=.27, broken=0, seed=0, lean=0., head=True):
     n = 12
     if not broken:
         spun(m, (0, 0, 0), p, n)
+        if head:
+            bays.capital(m, h, r, n, seed=seed)
         m.poly(WHITE, [(p[-1][0]*math.cos(a), p[-1][0]*math.sin(a), h) for a in np.linspace(0, math.tau, n+1)[:-1]])
         m.solid((0, 0, h/2), (r*2, r*2, h))
     else:
@@ -400,9 +402,33 @@ def ringband(m, mat, r0, z0, r1, z1, a0, a1, n=2, row=None, col=1.):
     return m
 
 
+def _seat_green(m, r, z, span, aisle, g):
+    """Moss on the vertical lip and ferns rooted in the damp joint at its foot."""
+    from lite import cliff
+    size = g.uniform(.21, .35)
+    # Leave the centre stair clear. Keep both ends inside the seat wedge.
+    half = span*r/2-size
+    if half <= (.64+size if aisle else 0.):
+        return
+    q = g.choice((-1, 1))*g.uniform(.64+size if aisle else 0., half)/r
+    d = np.array([math.cos(q), math.sin(q), 0.])
+    e = np.array([-d[1], d[0], 0.])
+    p = (r-.026)*d+(0., 0., z+.34)
+    foliage = bays.m_cover(m)
+    cliff.card(foliage, p-size*e, p+size*e, .058*d+(0., 0., -.36),
+               "moss", slide=q, N=unit(-d+(0, 0, .7)))
+    foot = (r-.065)*d+(0., 0., z-.034)
+    for turn, kind in ((.45, "fern"), (-.8, "tuft")):
+        width = size*.69*(e*math.cos(turn)+d*math.sin(turn))
+        growth = size*(np.array([0., 0., 1.])-d*.48)
+        cliff.card(foliage, foot+growth-width, foot+growth+width, -growth,
+                   kind, N=unit(-d+(0, 0, 1.)))
+
+
 def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", seed=0, aisle=False):
     """A wedge of curved seats, 15 degrees about the +x axis, rising outward from the stage at z = 0. state: whole, worn, broken. aisle: a stair of half steps up its middle."""
     m, g = Mesh(), rng(f"seats{state}{seed}{aisle}")
+    damp = rng(f"seat-green{state}{seed}{aisle}")
     a0, a1 = -span/2, span/2
     n = 3
     for i in range(rows):
@@ -425,6 +451,8 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             ringband(m, WHITE, r-.02+o, z+rise*.80, r+o, z+rise, b0, b1, k, None, .95)
             ringband(m, WHITE, r+o, z+rise, r+deep*.52, z+rise-.012*(state != "whole"), b0, b1, k, None, 1.)
             ringband(m, PAVE, r+deep*.52, z+rise-.012*(state != "whole"), r+deep+.08, z+rise-.02, b0, b1, k, None, [.9, .62])
+        if not lost and state != "whole" and damp.random() < .76:
+            _seat_green(m, r+o, z, span, aisle, damp)
         q = 0.
         m.solid(((r+deep/2)*math.cos(q), 0, z+rise/2-.3), (deep+.10, 2*(r+deep)*math.tan(span/2), rise+.6))
         if aisle:
@@ -510,11 +538,44 @@ def lintel(r=17.4, span=math.pi/12, seed=0):
     return m
 
 
+def _rib(m, points, normal, width, proud, stone=False):
+    """A raised arris with two facets. Use the worn bronze row for the rubbed crest."""
+    line = np.asarray(points, float)
+    side = unit(np.cross(np.gradient(line, axis=0), normal))*width/2
+    P = np.stack((line-side, line+np.multiply(normal, proud), line+side), 1)
+    length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+    if stone:
+        mat, v = TRIM, (.012, .034, .056)
+    else:
+        mat, v = BRONZE.mat, BRONZE.v("worn", [0., .5, 1.])
+    UV = np.stack(np.broadcast_arrays(length[:, None]/TILE[mat], v), -1)
+    tone = np.broadcast_to((.62, 1. if stone else 1.35, .62), P.shape[:2])
+    for pair in (slice(0, 2), slice(1, 3)):
+        m.grid(mat, P[:, pair], UV[:, pair], tone[:, pair])
+
+
+def _petals(m, radius):
+    """Three courses of ten scallops. Each tip touches the notch between two larger petals."""
+    for tier, (lo, hi) in enumerate(((.265, .416), (.416, .622), (.622, .90))):
+        for j in range(10):
+            a = math.tau*(j+.5*(tier % 2))/10.
+            t = np.linspace(-1., 1., 9)
+            # A half ellipse, eased away from the adjoining scallops at the spring.
+            angle = a+math.pi/10*np.sin(t*1.30)/math.sin(1.30)
+            r = radius*(lo+(hi-lo)*np.cos(math.pi/2*t))
+            _rib(m, np.column_stack([r*np.cos(angle), r*np.sin(angle), t*0.]),
+                 (0., 0., 1.), .078, .010)
+
+
 def disc(r=7.5, n=48, mark=True):
     """A round paved stage with a ring of script and the well at its middle."""
     m = Mesh()
     k = TILE[PAVE]
-    for r0, r1, row, mat in ((r-.02, r-.55, band("script"), TRIM), (r-.55, r*.55, None, PAVE), (r*.55, r*.55-.45, band("knots"), TRIM), (r*.55-.45, 1.3, None, PAVE), (1.3, .02, band("wells"), TRIM)) if mark else ((r, .02, None, PAVE),):
+    rings = [(r, 0., None, PAVE)]
+    if mark:
+        rings = [(r, r-.55, band("script"), TRIM), (r-.55, 1.3, None, PAVE),
+                 (1.3, 0., band("wells"), TRIM)]
+    for r0, r1, row, mat in rings:
         a, b = arc(r0, 0, math.tau, n), arc(r1, 0, math.tau, n)
         P = np.stack([np.column_stack((a, 0*a[:, 0])), np.column_stack((b, 0*b[:, 0]))])
         s = np.linspace(0, max(1, round(math.tau*r0/4)), n+1)
@@ -523,6 +584,11 @@ def disc(r=7.5, n=48, mark=True):
         if m.parts[mat][-1][3][..., 2].mean() < 0:
             m.parts[mat].pop()
             m.grid(mat, P, uv, .95, False, back=True)
+    if mark:
+        _petals(m, r)
+        for radius in (1.32, r-.55):
+            ringband(m, BRONZE.mat, radius-.036, .003, radius+.036, .003, 0., math.tau,
+                     n, BRONZE.v("strap", [0., 1.]))
     for i in range(6):
         m.solid((0, 0, -.25), (2*r*math.cos(math.pi/12), 2*r*math.sin(math.pi/12), .5), i*math.pi/6)
     return m
@@ -681,9 +747,50 @@ def half_dome(r=8.5, foot=3.2, part=12, seed=0):
     return m
 
 
-def keystone(live=True):
+def keystone(live=True, oval=False, chip=0):
     """A keystone on its stand: a tall wedge of white stone that hangs in a bone of bronze over a glowing well."""
     m = Mesh()
+    if oval:
+        # A slotted foot takes two forked bronze braces. They spring apart to
+        # clasp an oval hoop. Only the undamaged pendant still gives light.
+        slab(m, TRIM, -.48, -.48, .48, .48, 0, .12, .022, row=band("mould"))
+        slab(m, TRIM, -.40, -.40, .40, .40, .12, .70, .01, row=band("wells"))
+        slab(m, TRIM, -.46, -.46, .46, .46, .70, .79, .015, row=band("mould"), under=True)
+        for q in (-1, 1):
+            for y in (-.095, .095):
+                fork = [(.15*q, y, .78), (.17*q, y, .95), (.24*q, .7*y, 1.10),
+                        (.37*q, .35*y, 1.26), (.485*q, 0, 1.47)]
+                craft.bent(m, fork, .065, .060, BRONZE, "strap", up=(0, 1, 0), taper=.64, arris=.007)
+            craft.bent(m, [(.15*q, 0, .78), (.10*q, 0, .98), (0., 0, 1.12)],
+                       .065, .165, BRONZE, "bar", up=(0, 1, 0), taper=.45, arris=.006)
+        # Two half rings with their scarf joints on the vertical centre line.
+        for q in (-1, 1):
+            path = [(q*.57*math.sin(a), 0, 1.99-.88*math.cos(a)) for a in np.linspace(0, math.pi, 18)]
+            craft.bent(m, path, .072, .105, BRONZE, "strap", up=(0, 1, 0), arris=.012)
+            lip = [(.963*x, .054*q, 1.99+.974*(z-1.99)) for x, _, z in path]
+            craft.bent(m, lip, .015, .012, SILVER, "worn", up=(0, 1, 0), arris=.002)
+        craft.member(m, (0, 0, 2.39), (0, 0, 2.88), .032, .032, BRONZE, "bar", up=(0,1,0), arris=.004)
+        for z in (2.46, 2.68, 2.81):
+            craft.member(m, (0, 0, z), (0, 0, z+.043), .069, .069, SILVER, "bar", up=(0,1,0), arris=.006)
+        # Each broken shard ends on its own oblique fracture plane.
+        n = 7
+        angles = np.arange(n)*math.tau/n+.39*chip
+        radius = .205 if live else .134
+        waist = np.stack([radius*np.cos(angles), radius*np.sin(angles), 1.98+.045*np.sin(angles)], 1)
+        end = (0, 0, 1.40) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
+        for i, point in enumerate(waist):
+            other = waist[(i+1)%n]
+            for a, b, tip in ((point, other, (0, 0, 2.46)), (other, point, end)):
+                if live:
+                    m.tris(WELK, [a,b,tip], [(0,0), (.18,0), (.08,.47)], .94)
+                else:
+                    # Cold silver facets catch the neighbouring crystals.
+                    v = SILVER.v("worn", .15)
+                    m.tris(SILVER.mat, [a,b,tip], [(0,v), (.16,v), (.08,SILVER.v("worn", .86))],
+                           [.53, .86, 1.16, .68, .92, .46, 1.08][i])
+        m.solid((0, 0, .395), (.93, .93, .79))
+        m.solid((0, 0, 1.84), (1.1, .24, 2.10))
+        return m
     slab(m, TRIM, -.62, -.62, .62, .62, 0, .18, .02, row=band("mould"))
     slab(m, TRIM, -.44, -.44, .44, .44, .18, .62, 0., row=band("wells"))
     slab(m, TRIM, -.50, -.50, .50, .50, .62, .72, .02, row=band("plain"))
@@ -694,7 +801,7 @@ def keystone(live=True):
     craft.member(m, (0, -.24, 2.45), (0, .24, 2.45), .065, .065, BRONZE, "bar", arris=.005)
     craft.member(m, (0, 0, 1.92), (0, 0, 2.45), .045, .045, BRONZE, "bar", up=(0,1,0), arris=.004)
     slab(m, TRIM, -.195, -.14, .195, .14, 1.92, 2.02, .02, row=band("mould"))
-    P = [(-.17, 1.95), (.17, 1.95), (.11, 1.18), (0, 1.02), (-.11, 1.18)]
+    P = [(-.22, 1.95), (.22, 1.95), (.19, 1.18), (0, .91), (-.185, 1.18)]
     mat = WELK if live else WHITE
     for y, s in ((-.12, -1), (.12, 1)):
         toward(m, mat, [(x, y, z) for x, z in P[:4]], (0, s*9, 1.5))
@@ -834,21 +941,29 @@ def stage_bay(kind="grate", seed=0):
         parts.panel(a, Face((bays_B/2, 0, 0), (-bays_B/2, 0, 0), (bays_B/2, 0, H), (-bays_B/2, 0, H)), WHITE, [])
         m.add(a, (0, -.5, 0), math.pi)
     if kind == "grate":
-        # The leaf springs from the central bar. Each tip ends in the reveal.
+        # Replace the plain grille with one beaten frond. Its stem joins
+        # the sill to the keystone and each of its tips enters the reveal.
+        m.parts.pop(BRONZE.mat)
         opening = bone(1.7, 2.9)[1:11]
-        for i in range(5):
-            z = .69 + i*.44
-            w = np.interp(z+.51-.50, opening[:,1], opening[:,0])+.035
+        _rib(m, [(0., -.104, .50), (0., -.104, 3.4)], (0., 1., 0.), .086, .108)
+        for i in range(8):
+            z = .56 + i*.30
+            w = np.interp(z+.55-.50, opening[:,1], opening[:,0])+.035
             for q in (-1, 1):
-                line = [(0., -.094, z), (.17*q, -.060, z+.23),
-                        (.48*q, -.036, z+.31), (w*q, -.075, z+.51)]
-                craft.bent(m, np.asarray(line), .057, .048, BRONZE, "strap",
-                           up=(0,1,0), arris=0., taper=.68, col=1.25)
+                line = [(w*q*x, y, z+h) for x, y, h in
+                        ((0., -.057, 0.), (.18, -.045, .23), (.48, -.032, .37),
+                         (.84, -.047, .45), (1., -.086, .55))]
+                _rib(m, line, (0., 1., 0.), .068, .048)
     else:
         # Bridge the reveal between the two independently snapped floor runs.
         slab(m, TRIM, -.83, -.62, .83, .12, -.15, .002, .018, row=band("wells"))
         m.solid((0,-.25,-.08),(1.66,.74,.16))
     m.add(strip_("top", True), (0, 0, H))
+    # The same overlapping scales in relief across the white upper course.
+    t = np.linspace(-math.pi/2, math.pi/2, 6)
+    for x, z in ((-.54, .09), (.54, .09), (0., .47)):
+        _rib(m, np.column_stack((x+.54*np.sin(t), 0*t, H+z+.38*np.cos(t))),
+             (0., 1., 0.), .098, .085, stone=True)
     slab(m, TRIM, -bays_B/2, -.62, bays_B/2, .30, H+1.5, H+1.72, .03, row=band("plain"))
     if seed:
         from lite import climber
@@ -1164,4 +1279,44 @@ def oak_leaf(w=1.2, h=2.22):
         craft.member(m, (-w/2+.02, .035, z), (w/2-.02, .035, z), .14, .03, OAK, "board1", up=(0, 0, 1), arris=0.)
     craft.pin(m, (w/2-.14, -.09, 1.08), (w/2-.14, .09, 1.08), .022, BRONZE, "worn")
     m.solid((0, 0, h/2), (w, .1, h))
+    return m
+
+
+def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
+    """A woody runner lodged in the broken tiers, anchored at the upper walk."""
+    m, g = Mesh(), rng(f"cascade{seed}")
+    spine = []
+    for i in reversed(range(rows)):
+        r = r0+(i+1)*deep
+        y = .32*math.sin(i*1.4+seed)
+        spine.extend([(r+.03,y,(i+1)*rise+.08), (r-.18,y+.07,(i+1)*rise+.09),
+                      (r-.75,y-.06,(i+1)*rise+.02)])
+        if i % 2:
+            q = g.choice([-1,1])
+            root(m,[spine[-2],(r-.3,y+q*.42,(i+1)*rise+.04),
+                    (r-.5,y+q*.73,(i+1)*rise-.09)],thickness*.4,.66,4)
+    root(m, spine, thickness,.61,5)
+    return m
+
+
+def laid(m):
+    """A thing thrown on its back."""
+    from lite.mesh import Mesh
+    out = Mesh()
+    for k, rows in m.parts.items():
+        for p, u, c, n in rows:
+            s = lambda v: v[..., [0, 2, 1]]*(1, -1, 1)
+            out._put(k, s(p), u, c, s(n))
+    out.solid((0, -1.4, .0), (1.4, 2.8, .16))
+    return out
+
+
+def cave_mouth():
+    """Where the white hall ends and the lamias' caverns begin: a wide bone broken through to green rock, shut by its own fall. The cavern is another kit's."""
+    m = bays.wall("wide")
+    m.add(rubble(1.5, 18, 9, big=.8), (0, -1.0, 0))
+    m.poly("AyDark", [(1.5, -2.2, 0), (-1.5, -2.2, 0), (-1.5, -2.2, 4.2), (1.5, -2.2, 4.2)], None, .35)
+    for q in (-1, 1):
+        P = [(q*1.5, -2.2, 0), (q*1.5, -.5, 0), (q*1.5, -.5, 4.2), (q*1.5, -2.2, 4.2)]
+        m.poly("AyDark", P if q > 0 else P[::-1], None, .4)
     return m

@@ -95,6 +95,9 @@ class Look(Stage):
             o.location = q["at"]
             o.visible_glossy = False
             self.s.collection.objects.link(o)
+        if P.plants:
+            from lite import plants
+            plants.draw(self.b, P.plants, scene=self.s)
         if P.fires:
             fire.draw(self.b, P.fires, bright=1.2)
             for q in fire.lights(P.fires):

@@ -51,4 +51,23 @@ def verify(root, names):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scenes", nargs="+", choices=ground.AT)
-    verify(ground.HERE/'draft', parser.parse_args().scenes)
+    parser.add_argument("--build", action="store_true",
+                        help="build only the named scenes in their own draft before checking")
+    args = parser.parse_args()
+    source = ground.HERE/'draft'
+    if args.build:
+        import export_ay
+        target = ground.HERE.parents[1]/'work'/'scratch'/'ayleid-trial'/'draft'
+        # Keep the DDS cache for the next iteration. Room records are read-only links.
+        rooms = target/'rooms'
+        rooms.mkdir(parents=True, exist_ok=True)
+        for path in rooms.iterdir():
+            if path.is_symlink() and path.is_dir():
+                path.unlink()
+        for scene in args.scenes:
+            name = record.ROOMS[scene]
+            (rooms/name).symlink_to(source/'rooms'/name, target_is_directory=True)
+        export_ay.build(target, args.scenes)
+        verify(target, args.scenes)
+    else:
+        verify(source, args.scenes)

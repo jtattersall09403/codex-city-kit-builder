@@ -52,3 +52,24 @@ def test_palette_does_not_repaint_neighbours(kit):
     np.testing.assert_allclose(part.boxes, second.boxes)
     with pytest.raises(ValueError):
         stock.finish(lambda: part, colours={stock.WHITE: [-1, 0, 1]})
+
+
+def test_spent_keystones_share_the_socket(kit):
+    _, works = kit
+    live = works.keystone(True, oval=True)
+    for chip in range(3):
+        spent = works.keystone(False, oval=True, chip=chip)
+        np.testing.assert_allclose(spent.bounds(), live.bounds())
+        np.testing.assert_allclose(spent.boxes, live.boxes)
+        assert works.WELK not in spent.parts
+        assert works.WELK in live.parts
+
+
+def test_seat_runner_stays_in_broken_wedge(kit):
+    _, works = kit
+    for seed in range(3):
+        runner = works.cascade(seed, rows=8, r0=9.1)
+        points = np.concatenate([r[0].reshape(-1,3) for r in runner.merged().values()])
+        assert np.max(np.abs(np.arctan2(points[:,1],points[:,0]))) < np.pi/24
+        assert np.ptp(points, axis=0).max() < 7.
+        assert not runner.boxes and not runner.hulls

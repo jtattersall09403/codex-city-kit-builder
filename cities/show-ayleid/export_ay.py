@@ -241,6 +241,27 @@ def exterior(scene, place, rows):
         rows['water'].append(dict(w, at=at, level=at[2], outline=[world(p, centre) for p in w['outline']]))
 
 
+def space(make):
+    """Build independently so a name reused at another size cannot silently borrow the first mesh."""
+    library = Place.PIECES
+    Place.PIECES = {}
+    try:
+        place = make()
+        for key, piece in Place.PIECES.items():
+            if key in library:
+                first = library[key]
+                a, b = first.merged(), piece.merged()
+                if (a.keys() != b.keys() or first.boxes != piece.boxes
+                        or len(first.hulls) != len(piece.hulls)
+                        or any(not np.array_equal(x,y) for x,y in zip(first.hulls,piece.hulls))
+                        or any(not np.array_equal(x,y) for k in a for x,y in zip(a[k],b[k]))):
+                    raise ValueError(f"{place.name}: {key} already names a different piece")
+        library.update(Place.PIECES)
+        return place
+    finally:
+        Place.PIECES = library
+
+
 def build(draft, scenes):
     Place.PIECES.clear()
     rows = {k: [] for k in ('refs', 'interactions', 'spots', 'lights', 'fires', 'plants', 'water')}
@@ -248,7 +269,7 @@ def build(draft, scenes):
     groups, placements = [], []
     for scene in scenes:
         module = importlib.import_module(scene)
-        room, front = module.inside(), module.outside()
+        room, front = space(module.inside), space(module.outside)
         name = record.ROOMS[scene]
         file = draft/'rooms'/name/'room.json'
         rec = json.loads(file.read_text())
