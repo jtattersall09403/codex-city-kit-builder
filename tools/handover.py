@@ -103,9 +103,10 @@ def city_of(draft):
 
 def rules(draft):
     """The two rules of docs/solved-materials.md and docs/furnish-while-building.md: every surface from the library, every built space furnished."""
-    import furnished, solved
+    import furnished, solved, studied
     city = city_of(draft)
-    return [] if city is None or not (ROOT / 'cities' / city).is_dir() else ['material: ' + b for b in solved.check(city)] + ['bare: ' + b for b in furnished.check(city)]
+    owed = ['study: ' + b for b in studied.check(city)] if city and city.startswith('show-') else []
+    return owed if city is None or not (ROOT / 'cities' / city).is_dir() else ['material: ' + b for b in solved.check(city)] + ['bare: ' + b for b in furnished.check(city)] + owed
 
 
 def not_shown(draft, room=None):

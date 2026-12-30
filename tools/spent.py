@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""What this cloud session has cost so far, at list price, against what its lane may spend.
+"""What this lane has cost so far, at list price: this session, and those before it (before.json).
 
     python tools/spent.py <lane>            prints it, and writes docs/identities/<lane>/spent.json for the lead to add up
     python tools/spent.py                   every lane's last figure
 
-It reads the session's own transcripts, its subagents' among them. The lanes' shares are docs/identities/budget.json. At
-`wrap` stop starting new pieces and finish what stands; at `most` push, hand over and end. Exit 3 from `wrap` on.
+It reads the session's own transcripts, its subagents' among them. A lane has no limit of its own: the lead watches the whole and says when to wrap up.
 """
 import argparse
 import collections
@@ -80,9 +79,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def main(argv):
     base = os.path.join(ROOT, "docs/identities")
-    share = json.load(open(os.path.join(base, "budget.json")))["lanes"]
     if not argv:
-        for lane in share:
+        for lane in sorted(d for d in os.listdir(base) if os.path.isdir(os.path.join(base, d))):
             f = os.path.join(base, lane, "spent.json")
             print(f"{lane:20}", json.load(open(f)) if os.path.exists(f) else "nothing written yet")
         return 0
@@ -93,15 +91,12 @@ def main(argv):
         print(f"NO TRANSCRIPT under {cfg}/projects: say so in your work log and count your turns instead")
         return 2
     odd = [m for m in by if m not in PRICES]
-    d, at = round(total(by), 2), share[lane]
+    old = os.path.join(base, lane, "before.json")  # what the lane's earlier sessions cost: {"usd": dollars}
+    d = round(total(by) + (json.load(open(old))["usd"] if os.path.exists(old) else 0), 2)
     os.makedirs(os.path.join(base, lane), exist_ok=True)
     json.dump({"usd": d, "at": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "unpriced": odd}, open(os.path.join(base, lane, "spent.json"), "w"))
-    print(f"{lane}: {d:.2f} dollars of {at['most']}; wrap up from {at['wrap']}." + (f" No price for {odd}." if odd else ""))
-    if d >= at["most"]:
-        print("STOP: push, hand over and end now.")
-    elif d >= at["wrap"]:
-        print("WRAP UP: begin nothing new. Finish what stands, hand over, end.")
-    return 3 if d >= at["wrap"] else 0
+    print(f"{lane}: {d:.2f} dollars so far." + (f" No price for {odd}." if odd else ""))
+    return 0
 
 
 if __name__ == "__main__":

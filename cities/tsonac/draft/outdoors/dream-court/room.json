@@ -1,0 +1,345 @@
+{
+ "shell": "Tsonac outdoors, dream-court",
+ "world": [
+  126729.3,
+  143263.9,
+  496.02
+ ],
+ "turn": 0,
+ "arrival": [
+  -9.814,
+  1.575,
+  -0.0,
+  -2.3377
+ ],
+ "doors": [
+  {
+   "id": "from Hist Square",
+   "position": [
+    -10.39,
+    2.13,
+    -0.0,
+    -2.3377
+   ],
+   "arrival": [
+    -9.814,
+    1.575,
+    -0.0,
+    -2.3377
+   ]
+  },
+  {
+   "id": "from the pupils' pass",
+   "position": [
+    10.36,
+    0.13,
+    -0.0,
+    1.5708
+   ],
+   "arrival": [
+    9.56,
+    0.13,
+    -0.0,
+    1.5708
+   ]
+  },
+  {
+   "id": "from Behind the Xanmeer",
+   "position": [
+    -10.39,
+    2.13,
+    -0.0,
+    -2.3377
+   ],
+   "arrival": [
+    -9.814,
+    1.575,
+    -0.0,
+    -2.3377
+   ]
+  },
+  {
+   "id": "Tsonac/TreeMindersHall.1",
+   "position": [
+    1.184,
+    2.587,
+    0.02,
+    -3.1416
+   ],
+   "arrival": [
+    1.184,
+    1.287,
+    -0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "Tsonac/TreeMindersHall.2",
+   "position": [
+    -0.644,
+    9.301,
+    0.02,
+    -0.0
+   ],
+   "arrival": [
+    -0.644,
+    10.601,
+    -0.0,
+    -0.0
+   ]
+  },
+  {
+   "id": "Tsonac/ListeningRoom.1",
+   "position": [
+    8.316,
+    2.587,
+    0.02,
+    -3.1416
+   ],
+   "arrival": [
+    8.316,
+    1.287,
+    -0.0,
+    -3.1416
+   ]
+  },
+  {
+   "id": "Tsonac/MarketHomes.2",
+   "position": [
+    -4.85,
+    -4.413,
+    0.02,
+    -0.0
+   ],
+   "arrival": [
+    -4.85,
+    -3.113,
+    -0.0,
+    -0.0
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -10.519,
+    -2.284,
+    -0.0
+   ],
+   "hi": [
+    10.51,
+    2.287,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -13.519,
+   -5.284,
+   -0.0
+  ],
+  "hi": [
+   13.51,
+   5.287,
+   4.0
+  ]
+ },
+ "uses": [],
+ "reserves": [
+  {
+   "id": "built bench 1",
+   "role": "top",
+   "position": [
+    -5.764,
+    1.647,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.4,
+    0.5,
+    0.48
+   ],
+   "built": true
+  },
+  {
+   "id": "dream-offering-spot",
+   "role": "spot",
+   "position": [
+    5.31,
+    1.43,
+    -0.0,
+    3.1416
+   ],
+   "extent": [
+    1.1,
+    1.1,
+    2.0
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "use": "TreeMindersHall 1",
+   "position": [
+    -0.696,
+    2.287,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.96,
+    0.1,
+    2.6
+   ],
+   "belongs": "Akeeta-Sul and the pupil"
+  },
+  {
+   "use": "TreeMindersHall 2",
+   "position": [
+    3.097,
+    2.287,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    2.03,
+    0.1,
+    2.6
+   ],
+   "belongs": "Akeeta-Sul and the pupil"
+  },
+  {
+   "use": "ListeningRoom 1",
+   "position": [
+    6.677,
+    2.287,
+    0.02,
+    0.0
+   ],
+   "extent": [
+    1.48,
+    0.1,
+    2.6
+   ],
+   "belongs": "The tree-minder's students"
+  },
+  {
+   "use": "MarketHomes 1",
+   "position": [
+    1.224,
+    -4.113,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    1.78,
+    0.1,
+    2.6
+   ],
+   "belongs": "Two stall-keeper households"
+  },
+  {
+   "use": "MarketHomes 2",
+   "position": [
+    -3.062,
+    -4.113,
+    0.02,
+    3.1416
+   ],
+   "extent": [
+    1.78,
+    0.1,
+    2.6
+   ],
+   "belongs": "Two stall-keeper households"
+  }
+ ],
+ "checks": {},
+ "lights": [
+  {
+   "kind": "lantern",
+   "at": [
+    2.234,
+    1.937,
+    2.02
+   ],
+   "radius": 7.3
+  }
+ ],
+ "serves": [
+  "dream-visitors",
+  "evening-seats"
+ ],
+ "views": {
+  "1": [
+   [
+    -10.39,
+    2.13,
+    1.65
+   ],
+   [
+    -0.004,
+    0.001,
+    1.6
+   ],
+   24
+  ],
+  "2": [
+   [
+    10.36,
+    0.13,
+    1.65
+   ],
+   [
+    -0.004,
+    0.001,
+    1.6
+   ],
+   24
+  ],
+  "3": [
+   [
+    -10.39,
+    2.13,
+    1.65
+   ],
+   [
+    -0.004,
+    0.001,
+    1.6
+   ],
+   24
+  ],
+  "4": [
+   [
+    54.31,
+    28.63,
+    -3.836
+   ],
+   [
+    -0.004,
+    0.001,
+    1.6
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "those who have come to be listened to",
+  "by": "Saxhleel",
+  "holder": "the tree-minders",
+  "sleeps": 0
+ },
+ "people": [
+  {
+   "who": "a visitor",
+   "at": "built bench 1",
+   "side": "front",
+   "does": "waiting to be listened to",
+   "when": "day"
+  }
+ ]
+}
