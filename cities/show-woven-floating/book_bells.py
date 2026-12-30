@@ -109,7 +109,7 @@ def build():
     sc.lamp("LampPost", lamps[1], t+[1.5, 3.2, RAFT], 1.0, "lamp-post", what="a gourd lamp on a post")
     # from tower to tower: washing and bells; what lies about on the rafts
     for i, (a, b, k) in enumerate(((t+[1.6, 1.6, 5.4], v+[-.9, .4, 5.2], "bell"), (c+[-3.2, -2.6, 3.6], t+[-1.2, 1.9, 5.0], "cloth"))):
-        sc.put(f"HighLine{i}", L_.line(mesh_(), P, a, b, k, 3+i, drop=.55), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")
+        sc.put(f"HighLine{i}", L_.line(mesh_(), P, a, b, k, 3+i, drop=.55, on=1.3), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")
     for i, (p, a) in enumerate(((t+[-3.0, -1.6, RAFT], .4), (t+[-2.5, -2.4, RAFT], 1.7), (c+[4.4, 1.6, RAFT], .9), (c+[-4.6, 1.2, RAFT], 2.2))):
         sc.put("BookCrate", crate(P) if i == 0 else None, p, a, "salvaged books in a crate, a hide tied over them")
     sc.put("CreelRaft", F.creel(P, 1.0, .32, 2, lie=True), t+[-1.1, -3.3, RAFT], .2, "an eel trap")
@@ -295,11 +295,11 @@ def lots(r, shelf, kinds, why, goods="household", skip=(), books=.88):
             continue
         (x, y, z, a), (w, d, h) = q["position"], q["extent"]
         kind = kinds[(k+i) % len(kinds)] if (k+i) % 3 else kinds[0]
-        if g.random() < books and h > .24:
-            l = w*g.uniform(.52, .74)
+        if g.random() < books and h > .24:          # a shelf in use is full
+            l = w*g.uniform(.68, .92)
             s = 1 if g.random() < .5 else -1
             c = spin(a) @ np.array([s*(w-l)/2, .015, 0])
-            r.mesh.add(F.old_books(P, l, min(.29, h-.05), min(.20, d-.03), int(g.integers(999))), (x+c[0], y+c[1], z), a)
+            r.mesh.add((F.laid_books if g.random() < .28 else F.old_books)(P, l, min(.29, h-.05), min(.20, d-.03), int(g.integers(999))), (x+c[0], y+c[1], z), a)
             c = spin(a) @ np.array([-s*l/2, 0, 0])
             q["position"][:2], q["extent"][0] = r3([x+c[0], y+c[1]]), round(w-l-.03, 3)
             if q["extent"][0] < .17:
@@ -377,7 +377,7 @@ def rider_room():
     for i, q in enumerate((2.75, 3.65)):
         r.add(F.berth(P, 1.95, .84, .36, i), spin(q) @ np.array([3.45, 0, 0]), q-TAU/4, id=f"bed{i+1}")
     r.add(F.bench(P, 1.7, .46, .40, 4), spin(-.62) @ np.array([3.3, 0, 0]), -.62-TAU/4, id="bench1")
-    r.add(F.bench(P, 1.7, .46, .40, 7), spin(1.62) @ np.array([1.75, 0, 0]), 1.62-TAU/4, id="bench2")
+    r.add(F.bench(P, 1.7, .46, .40, 7, .9), spin(1.62) @ np.array([1.75, 0, 0]), 1.62-TAU/4, id="bench2")
     r.add(PT.panel(P, 1.9, 1.7, 9, "steps"), spin(4.02) @ np.array([2.75, 0, 0]), 4.02+.35)
     r.stores(P, 3.20, 3.70, 2, 5)
     r.stores(P, -.34, 3.72, 5, 4)

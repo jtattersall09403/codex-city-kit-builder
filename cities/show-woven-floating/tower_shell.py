@@ -233,7 +233,7 @@ def broken(P):
 # ---------------------------------------------------------------------------------------------- rooms
 def tower_hall():
     R, H = TOWER["r"], TOWER["h"]
-    m, ends = W.round_inside(P, **TOWER, doors=(-TAU/4,), windows=((2.4-TAU/4, 2.4), (-1.6-TAU/4, 4.3), (1.2-TAU/4, 5.4)), age=.52, seed=5, hoops=6, bays=12, floor="mat", flood=1.25)
+    m, ends = W.round_inside(P, **TOWER, doors=(-TAU/4,), windows=((2.4-TAU/4, 2.4), (-1.6-TAU/4, 4.3), (1.2-TAU/4, 5.4)), age=.95, seed=5, hoops=6, bays=12, floor="mat", flood=1.25)
     T = W.Turn(R-.24, H-.24, "cone")
     r = Room("TowerHall", "The straw tower", m, (2.7, 2.7), 8.0, "the five families of the rice fields", "hall", "five families keep their seed rice here, and live on its shelves when the river is up", "tower-and-shell")
     r.door("straw-tower", *ends[0], "LeafMat", "out to the silt")
@@ -264,8 +264,8 @@ def tower_hall():
         craft.rope(m, [p+Z*.5, p], .010, P.fibre, sides=4)
         cover.bundle(m, [p, p-Z*.12, p-Z*.55, p-Z*.95], [.04, .06, .12, .17], P.fibre, tie=9, sides=8, col=P.age(0)*1.05, rope=0, brush=(False, True), seed=i)
         craft.bind(m, p-Z*.14, Z, .066, 4, P.fibre, .012)
-    L_.swag(m, P, under(1.25, 4.6, .8), under(2.15, 4.6, .8), .9, .7, 5)
-    L_.swag(m, P, under(4.5, 4.4, .8), under(5.3, 4.4, .8), .9, .7, 6)
+    L_.swag(m, P, under(1.25, 4.6, .8), under(2.15, 4.6, .8), .9, .7, 5, on=.9)
+    L_.swag(m, P, under(4.5, 4.4, .8), under(5.3, 4.4, .8), .9, .7, 6, on=.9)
     boat_, p0 = A.boat(P, 2.5, .56, 5, age=.45), np.array([-1.15, 1.15, 3.95])
     m.add(boat_, p0, .55)
     for e in (-.95, .95):
@@ -282,7 +282,7 @@ def tower_hall():
         r.stores(P, a, T.radius(z1)-.42, 9+i, 3, z1)
     r.litter(P, 260, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.6*math.sqrt(g.uniform(.08, 1))), 6, .5)
     for i, q in enumerate((1.62, 2.38, 3.14)):
-        r.add(F.bench(P, 1.7, .46, .40, 4+i), W.spin(q)*1.72, q-TAU/4, id=f"bench{i+1}")
+        r.add(F.bench(P, 1.7, .46, .40, 4+i, .9), W.spin(q)*1.72, q-TAU/4, id=f"bench{i+1}")
     for i, q in enumerate((3.95, 1.98)):
         r.add(F.low_table(P, 1.4, .62, .42, 5+i), W.spin(q)*(3.18, 3.35)[i], q-TAU/4, id=f"board{i+1}")
     r.goods("bread", dict(on="board1"), "for sale", ITEMS["dry"]+ITEMS["bowls"][:2], "rice cakes, dried fish and crocks of marsh beer", "full")
@@ -302,6 +302,7 @@ def basket_room():
     m, ends = W.round_inside(P, **BASKET, skin="woven", doors=(-TAU/4,), windows=((2.0-TAU/4, 1.6), (-2.0-TAU/4, 1.6), (3.14-TAU/4, 3.4)), age=.22, seed=6, bays=10, floor=None, hoops=4)
     w = (.75, .35)
     A.round_floor(m, P, BASKET["r"]-.24, [w], .3, 6, mat=((-1.15, -.1), .95))
+    m.add(works.ladder(2.6, P.wood, P.fibre, w=.38, lean=.03, past=.7), (w[0]+.62, w[1], -1.9), TAU/4)
     r = Room("BasketRoom", "The basket hall", m, (2.2, 2.2), 4.4, "a grandmother and her sons", "home", "a fishing family lives over its own trap and goes down to it by a well", "tower-and-shell")
     r.door("basket-hall", *ends[0], "LeafMat", "out to the plank walk")
     for i, q in enumerate((.45, 2.70, 1.62)):
@@ -314,28 +315,28 @@ def basket_room():
         r.bed(f"bed{i+1}", P, k, 1.8, .80, .36, i+2, long=(.6, .5, .55)[i])
     m.add(L_.smoker(P, 3), W.spin(2.18)*2.45, 2.18-TAU/4)
     r.smoke("smoker", (W.spin(2.18)*2.45+[0, 0, .3]).tolist())
-    L_.on_wall(m, P, T, 1.98, 1.75, 1.0, 1.30, (.62, .44, .28), 3, -.12)
+    L_.on_wall(m, P, T, 2.28, 1.80, 1.0, 1.30, (.62, .44, .28), 3, -.12)
     for i, (a, what) in enumerate(((1.32, ("gourd", "coil", "bag")), (.98, ("net", "coil")), (3.22, ("coil", "net", "shell")))):
         m.add(L_.pegs(P, 1.2 if len(what) == 3 else .8, what, i), *L_.wall(T, a, 1.78, .20))
-    for i, (a0, a1) in enumerate(((2.75, 1.85), (1.20, .35), (3.6, 2.9))):
-        L_.swag(m, P, T.at(a0, T.height(2.95), -.5), T.at(a1, T.height(2.95), -.5), .8, .7, 3+i)
+    for i, (a0, a1) in enumerate(((2.75, 1.85), (1.20, .35))):
+        L_.swag(m, P, T.at(a0, T.height(2.95), -.5), T.at(a1, T.height(2.95), -.5), .8, .7, 3+i, on=.62)
     L_.across(m, P, T, 1.9, 1.2, 2.75, "herb", 5, .42)
     for i, a in enumerate((1.03, 1.08, 1.13)):              # the long cane shafts of their gaffs, heads stored elsewhere
         works.pole(m, W.spin(a)*2.62+Z*.02, T.at(a+.02, T.height(2.25), -.22), .018, P.wood, seed=i, sides=5)
-    r.stores(P, 3.20, 2.62, 2, 5)
-    r.stores(P, .98, 2.60, 6, 5)
-    r.litter(P, 170, lambda g: (lambda a, d: None if math.hypot(d*math.cos(a)-w[0], d*math.sin(a)-w[1]) < .85 else (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.8*math.sqrt(g.uniform(.05, 1))), 6, .5)
-    r.glow("well-glow", [*w, -.55], (.30, .95, .62), 2.6, 1., "the day that comes up through the ford")
-    m.add(F.net(P, 1.7, 1.2, 6, posts=False), W.spin(1.1)*2.35+Z*1.55, 1.1-TAU/4)
-    r.waters.append(dict(id="ford", at=[*w, -1.05], radius=A.WELL, colour=[.20, .80, .55], what="river water, a crocodile's length down"))
-    r.lamp(F.lamp(P, "rope", 1.5, 3), (-.4, 0, 4.7), 0., "lamp1")
-    r.lamp(F.lamp(P, "rope", .5, 4), (1.3, 1.1, 3.0), 0., "lamp2")
+    r.stores(P, 3.20, 2.62, 2, 4)
+    r.stores(P, 1.06, 2.60, 6, 2)
+    r.litter(P, 95, lambda g: (lambda a, d: None if math.hypot(d*math.cos(a)-w[0], d*math.sin(a)-w[1]) < .85 else (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.8*math.sqrt(g.uniform(.05, 1))), 6, .5)
+    r.glow("well-glow", [*w, -.55], (.30, .95, .62), 2.2, .5, "the day that comes up through the ford")
+    m.add(F.net(P, 1.2, .9, 6, posts=False), W.spin(1.1)*2.35+Z*1.55, 1.1-TAU/4)
+    r.waters.append(dict(id="ford", at=[*w, -1.05], radius=A.WELL, colour=[.07, .32, .22], what="river water, a crocodile's length down"))
+    r.lamp(F.lamp(P, "rope", 1.3, 3), (-1.15, .55, 4.2), 0., "lamp1")
+    r.lamp(F.lamp(P, "rope", .5, 4), (1.45, .25, 3.35), 0., "lamp2")
     r.day("window-a", (2.2, 1.0, 1.7), 4.5, .7)
     r.day("window-b", (-2.2, 1.0, 1.7), 4.5, .7)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["fish"][1:]+ITEMS["bowls"][:2], "a red snapper on its side, a knife, a bowl", "full")
     r.goods("shelf0", dict(on="shelf.tier0"), "for sale", ITEMS["trade"], "river herbs in bottles for a buyer", "full")
     r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["home"], "a flute, a toy turtle, a shell", "full")
-    for i, (n, q, why) in enumerate((("murk jar", 3.28, "drinking water"), ("fish basket", 3.68, "the day's catch"), ("tied sack", 4.02, "salt"), ("wicker basket", -.10, "fish skins, for boots"), ("small lidded basket", 2.12, "hooks and gut"), ("rope coil", 1.03, "the trap's lines"))):
+    for i, (n, q, why) in enumerate((("murk jar", 3.28, "drinking water"), ("fish basket", 3.68, "the day's catch"), ("tied sack", 4.02, "salt"), ("wicker basket", -.10, "fish skins, for boots"), ("small lidded basket", -.55, "hooks and gut"), ("rope coil", 1.03, "the trap's lines"))):
         r.stand(f"store{i+1}", n, q, why, 3.05, keep=[(*w, .95), (-1.15, -.1, .7)], inner=1.7)
     r.left = [dict(id="floor", at="zone:A", why="they climb out of the well here with a full creel")]
     r.gives = [dict(kind="service", what="quiet boots of fish skin, and the grandmother teaches how to go unheard", new=True)]
@@ -353,7 +354,7 @@ def shell_room():
     n = 26                                                  # its bed, with the light that the ripples throw on it
     X, Y = np.meshgrid(np.linspace(-R, R, n+1), np.linspace(-R, R, n+1))
     k = np.abs(np.sin(X*3.1+1.3*np.sin(Y*2.3))+np.sin(Y*3.7+1.1*np.sin(X*2.9)))
-    m.grid(P.earth, np.stack([X, Y, -2.65+.05*np.sin(X*2)*np.sin(Y*3)], -1), np.stack([X/3, Y/3], -1), (.45+1.3*np.exp(-(k/.22)**2))[..., None]*np.array([.10, .62, .46]), True)
+    m.grid(P.earth, np.stack([X, Y, -2.65+.05*np.sin(X*2)*np.sin(Y*3)], -1), np.stack([X/3, Y/3], -1), (.45+1.3*np.exp(-(k/.22)**2))[..., None]*np.array([.05, .34, .26]), True)
     m.solid((0, 0, -2.85), (2*R, 2*R, .4))
     g = np.random.default_rng(4)
     for y in (-.85, -.3, .25, .8):
@@ -365,23 +366,23 @@ def shell_room():
     r = Room("ShellRoom", "A jeweller's dome", m, (2.3, 2.3), 3.8, "the eldest jeweller", "shop", "a jeweller cuts pearl on a dry ledge round open water, over her own clams", "tower-and-shell")
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
-    L_.pearled(m, P, T, 1.00, 1.26, 5, n=110)
+    L_.pearled(m, P, T, 1.00, 1.26, 5, n=100)
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
     for i, (a, k) in enumerate(((.6, 2), (1.3, 3), (2.7, 2), (3.7, 2))):
         m.add(L_.clams(P, .95+.1*i, k, i), W.spin(a)*(w-.42)+Z*-.12, a)
-    m.add(L_.shell_heap(P, .46, .20, 36, 3), W.spin(3.18)*(R-.55))
-    m.add(L_.shell_heap(P, .30, .13, 24, 5), W.spin(.28)*(R-.40))
+    m.add(L_.shell_heap(P, .46, .20, 28, 3), W.spin(3.18)*(R-.55))
+    m.add(L_.shell_heap(P, .30, .13, 16, 5), W.spin(.28)*(R-.40))
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7), (2.12, 2.7))):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
-    r.stores(P, 3.62, 2.62, 2, 4)
+    r.stores(P, 3.62, 2.62, 2, 3)
     r.stores(P, -.30, 2.64, 5, 4)
     r.litter(P, 40, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
-        r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 4., 1.1, "the lagoon's own light, thrown up on the wall")
+        r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 3., .6, "the lagoon's own light, thrown up on the wall")
     A.weed(m, P, 34, lambda g: W.spin(g.uniform(0, TAU))[:2]*(w-.12)*math.sqrt(g.uniform(.25, 1)), -.54, 12)          # what floats on it, and shows where its surface is
-    r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.40, 1.7, 1.2], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
+    r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.16, .85, .62], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
     m.add(works.ladder(2.3, P.wood, P.fibre), W.spin(.0)*(w-.02)-Z*2.3, TAU/4)
     for i, (q, l) in enumerate(((2.75, 1.5), (.62, 1.5))):
         r.add(F.low_table(P, l, .56, .66, 3+i), W.spin(q)*(R-.52), q-TAU/4, id=f"bench{i+1}")

@@ -83,11 +83,11 @@ def build():
     X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-6.4, 10.6, ny+1))
     e = np.clip(np.minimum(np.minimum(X+17.5, 12.5-X), np.minimum(Y+6.4, 10.6-Y))/2.2, 0, 1)*np.clip(1.35-np.hypot((X+2.5)/15, (Y-2)/8.5), 0, .35)/.35
     rough = .022*np.sin(X*5.1+Y*1.3)*np.sin(Y*4.3-X*.7)+.014*np.sin(X*11+2*Y)*np.sin(9*Y)
-    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.060*e-.16*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), (np.array([.092, .088, .082])*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
+    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.060*e-.16*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), ((np.array([.062, .068, .074])*(1-e[..., None]**.7)*5+np.array([.056, .054, .052])*e[..., None]**.7)*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
     sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]
-    for i, (x, y, a) in enumerate(((3.1, -1.3, .3), (4.4, .3, 1.9), (2.2, -2.7, 4.0), (5.6, -2.0, 2.6), (2.6, 2.9, 1.1))):
+    for i, (x, y, a) in enumerate(((3.1, -1.3, .3), (5.6, -2.0, 2.6), (2.6, 2.9, 1.1))):
         p = near+spin(look) @ np.array([x, y, 0])
         sc.put("LooseBones", loose_bones(P) if i == 0 else None, p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])], a, "gnawed bones trodden into the mud")
     p = near+spin(look) @ np.array([-.4, 3.1, 0])
@@ -105,7 +105,7 @@ def build():
     bank = false_bank(P, B[::-1])
     sc.put("FalseBank", bank, (0, -.4, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
     # ---- the hunters' huts
-    h = np.array([10.4, 1.2, .50])
+    h = np.array([10.6, 2.9, .48])
     ha = 3.5
     sc.put("HuntersHut", W.round_(P, 2.3, 2.9, "hump", doors=(0.,), age=.62, seed=5, hoops=2, windows=((2.5, 1.35),)), h, ha, "a hut of tied cattail", big=True)
     sc.door("hunters-hut", type("q", (), dict(id="HuntersHutRoom")), h+spin(ha) @ W.door_at(2.3, 2.9, "hump", 0.)[0], ha, "LeafSkin", "HuntersHut", "the hunters' door")
@@ -133,7 +133,7 @@ def build():
     sc.put("MeatPit", pit(P), (-6.6, 4.9, g_(sc, -6.6, 4.9)-.02), .4, "a wooden lid over the meat pit")
     sc.put("BoneHeap", heap(P), (4.4, 7.8, g_(sc, 4.4, 7.8)-.05), .0, "clean bones, thrown in one place")
     sc.put("BoneStrings", F.strings(P, 7, 1.3, 1.9, 4, "bone"), b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([.35, 0, 2.72]), look+TAU/4, "bones on cords over the door")
-    for i, (x, y, a) in enumerate(((-16.4, .8, 1.1), (15.4, -3.6, 2.4))):
+    for i, (x, y, a) in enumerate(((-16.4, .8, 1.1), (17.0, -1.2, 2.4))):
         sc.put("BoatOld", A.boat(P, 4.8, 1.1, 6, age=.75) if i == 0 else None, (x, y, 0), a, "an old boat of bundled reed")
         sc.put(f"Moor{i}", A.moor(P, 2.2, 1.0, i, to=((1.6, -.8), (-1.5, .6))[i]+(.4,)), (x+(-1.6, 1.8)[i], y+1.2, 0), 0., "a mooring stake")
     sc.put("Weir", D.weir(P, [(13.2, 4.2), (15.4, 5.6), (17.8, 6.2), (20.2, 5.8)], -1.8, .75, 3, broken=.2), (0, 0, 0), 0., "stakes and withies that turn the fish")
@@ -188,12 +188,12 @@ def loose_bones(P):
 def bare(P):
     m = mesh.Mesh()
     t = np.linspace(0, 1, 13)
-    line = np.array([(4.8+9.6*q, -.5-3.4*q**1.5, 3.62-3.5*q**1.25) for q in t])
+    line = np.array([(4.8+9.6*q, -.5-7.4*q**1.35, 3.62-3.5*q**1.25) for q in t])
     O.spine(m, P, line, .30, 4, .60)
     for i in range(1, 11):
         q = i/11.5
-        p = np.array([4.8+9.6*q, -.5-3.4*q**1.5, 3.55-3.5*q**1.25])
-        d = np.array([9.6, -5.1*q**.5, 0])
+        p = np.array([4.8+9.6*q, -.5-7.4*q**1.35, 3.55-3.5*q**1.25])
+        d = np.array([9.6, -10.*q**.35, 0])
         o = np.array([-d[1], d[0], 0])/np.hypot(*d[:2])
         w = 2.3*(1-q)**.55+.25
         for s in (-1, 1):
@@ -204,6 +204,9 @@ def bare(P):
                 for a, b in zip(L[::4], L[4::4]):
                     m.hull(np.array([v+e for v in (a, b) for e in np.vstack((np.eye(3), -np.eye(3)))*.12]))
     return m
+
+
+def shore_at(x, y): return float(shore(x, y))
 
 
 def false_bank(P, line):
@@ -229,7 +232,12 @@ def false_bank(P, line):
         e = p-l*(w+2.0)                                       # the landward posts and the roof they carry
         works.pole(m, e-Z*.4, e+Z*2.30, .075, P.wood, seed=i, sides=7)
         m.solid(e+Z*1.1, (.16, .16, 2.3))
-        works.pole(m, S(u, 1.)-Z*.12, e-l*.35+Z*2.18, .055, P.wood, seed=i+20, sides=6)
+        r_ = S(u, 1.)-np.asarray(out(u, 1.))*.24
+        works.pole(m, r_+l*.45-Z*.03, e-l*.45+Z*2.16, .062, P.wood, seed=i+20, sides=6)
+        craft.bind(m, r_, l, .085, 4, P.fibre, .016)
+        if i < 8:
+            v = path.at(min((i+1)/8, .99))
+            works.pole(m, e+Z*2.24-f*.12, v[0]-v[2]*(v[3]+2.0)+Z*2.24+f*.12, .05, P.wood, seed=i+40, sides=6)
         craft.bind(m, e+Z*2.16, Z, .078, 4, P.fibre, .014)
     for i in range(8):
         a, b = path.at(i/8), path.at((i+1)/8)
@@ -237,6 +245,16 @@ def false_bank(P, line):
         a, b = path.at(k0), path.at(k1)
         q = [S(k0, 1.)+a[2]*.30+Z*(.05+.03*(i % 2)), S(k1, 1.)+b[2]*.30+Z*(.05+.03*(i % 2)), b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
         cover.mat_over(m, q, P.fibre, sag=.06, fringe=.20, seed=i, col=P.age(.5)*.9)
+    for i, u in enumerate((.14, .32, .55, .76)):            # what is kept behind it for a long wait: a seat, arrows by the sheaf, spears, water
+        p, f, l, w, h = path.at(u)
+        q, a = p-l*(w-.75), math.atan2(f[1], f[0])
+        z_ = shore_at(q[0], q[1]-.4)-.34
+        m.add(F.bench(P, 1.7, .42, .38, 3+i, .5)[0], (*q[:2], z_), a)
+        q = p-l*(w-.75)+f*1.5
+        m.add(L_.cluster(P, 30+i, 4), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a)
+        q = p-l*(w+1.85)+f*.30
+        for j in range(4):
+            works.pole(m, (*(q+f*.10*j)[:2], shore_at(q[0], q[1]-.4)-.36), q*[1, 1, 0]-l*.12+f*(.10*j-.08)+Z*(2.12+.2*(j % 2)), .017, P.wood, seed=j, sides=5)
     for u, z in ((.20, .62), (.44, .60), (.68, .62), (.86, .6)):       # a slit, dark, under a lifted flap of turf
         t = z
         n = np.asarray(out(u, t))

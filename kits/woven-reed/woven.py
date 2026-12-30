@@ -444,7 +444,7 @@ def gable(m, P, path, u, kind, look, sec, age=.2, seed=0, door=None, inside=Fals
     if kind == "open":
         return
     if kind == "lattice":
-        lattice(m, P, lambda q, z, d=0.: at(q, z, -.10+d), [(a*w*.97, b*h*.97) for a, b in line], f, age, seed, day=(.46, .36, .24), cane=.024)          # by day its room is dimmer than the sky
+        lattice(m, P, lambda q, z, d=0.: at(q, z, -.10+d), [(a*w*.97, b*h*.97) for a, b in line], f, age, seed, dim=True, cane=.024)          # by day its room is dimmer than the sky
         return
     if skin == "hide":
         _hide_end(m, P, at, line, w, h, f, kind, -.08, age, seed)
@@ -483,7 +483,7 @@ def _hide_end(m, P, at, line, w, h, look, kind, d, age, seed):
     K.pelts(m, lambda u, t: at(w*(2*u-1), h*t, d), lambda u, t: look, P, seed, age, (.72, .62), shape=lambda L, H: q)
 
 
-def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.016):
+def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.016, dim=False):
     """An end wall that lets the day in: bound columns, rails, and between them canes crossed open, with the light behind. at(across, up, out): a point of the wall.
     The same call makes its two faces, one for the outside and one for the room."""
     from shapely import LineString, Polygon, get_parts
@@ -494,7 +494,9 @@ def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80), cane=.0
     e = np.array(outline, float)
     c = [at(a, b, -.05) for a, b in e]
     v = c if np.cross(c[len(c)//2]-c[0], c[-1]-c[0]) @ look > 0 else c[::-1]
-    m.poly(P.pane, v, [(.03+.36*((p-at(x0, 0)) @ unit(at(1., 0)-at(0., 0)))/(x1-x0), .484+.022*p[2]/max(top, 1)) for p in v], day)
+    if dim:                                                 # from outside: the dusk of the hall, matting seen far in
+        m.poly(P.fibre.mat, v, [((p-at(x0, 0)) @ unit(at(1., 0)-at(0., 0))/2, P.fibre.v("mat", .02+.96*abs((p[2]/P.fibre.tall("mat")+1) % 2-1))) for p in v], (.085, .062, .042))
+    else: m.poly(P.pane, v, [(.03+.36*((p-at(x0, 0)) @ unit(at(1., 0)-at(0., 0)))/(x1-x0), .484+.022*p[2]/max(top, 1)) for p in v], day)
     g = np.random.default_rng(seed)
     for s in (-1, 1):                                       # the crossed canes
         for d in np.arange(-top-(x1-x0), (x1-x0)+top, .21):
@@ -614,7 +616,7 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
     big = max(.115, .068*float(np.mean(path.w))) if kind == "reed" else .085 if kind == "pole" else .16
     for i in range(path.bays+1):
         u = min(max(i/path.bays, .012), .988)
-        rib(m, P, hoop(Sf, u, 19), big, kind, seed+i, age, dim=.72)
+        rib(m, P, hoop(Sf, u, 19), big, kind, seed+i, age, dim=.72 if kind == "reed" else .50)
     if purlins:
         Sp, _ = path.skin(sec, -.05)
         for s in ((.16, .29, .42, .58, .71, .84) if not slope else (.3, .55, .8)):

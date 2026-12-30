@@ -33,6 +33,7 @@ class Hide:
     lamp: tuple = (255, 168, 78)        # the light that comes through
     seed: int = 1
     power: float = 1.                   # `panels` only: how bright the lamp behind them is
+    tall: float = 1.                    # `panels` only: how many times taller the wall's panel is than the sheet's: hides, seams and stitches are laid that much shorter, so that they stand true on it
     sewn: float = 0.                    # `panels` only: how many hides are sewn into the height of one panel, 0 for one hide a panel
 
 
@@ -194,34 +195,38 @@ def unit2(v): return v/max(np.hypot(*v), 1e-9)
 
 def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', None), n=2048, high=1.5):
     """Six panels, three across and two down, each `high` times as tall as it is wide. The hide's veins and seams stand dark against the lamp."""
-    c, h, thick, v = _skin(look, n, (n, n))
-    M = np.zeros((n, n), 'f4')
-    wob = noise(look.seed+905, 6, 60, 1., shape=(n, n))
-    w, t = n/3, n//2
+    N = round(n*max(1., look.tall))                         # made at the wall's own shape, and brought down to the sheet's at the end
+    c, h, thick, v = _skin(look, n, (N, n))
+    M = np.zeros((N, n), 'f4')
+    wob = noise(look.seed+905, 6, 60, 1., shape=(N, n))
+    w, t = n/3, N//2
     for i, f in enumerate(figures):
         x0, x1, y0 = round(i % 3*w), round((i % 3+1)*w), i//3*t
         if f:
             a = figure(f, x1-x0, round((x1-x0)*high))
             a = np.asarray(Image.fromarray((a*255).astype('u1')).resize((x1-x0, t), Image.BILINEAR), 'f4')/255
             M[y0:y0+t, x0:x1] = a
-    yy, xx = np.mgrid[:n, :n]
-    M = M[(yy+(4*wob)).astype(int).clip(0, n-1), (xx+4*np.roll(wob, 300, 1)).astype(int).clip(0, n-1)]
-    dry = ease(noise(look.seed+907, 20, 260, .7, shape=(n, n)), .9, 2.4)*.45
+    yy, xx = np.mgrid[:N, :n]
+    M = M[(yy+(4*wob)).astype(int).clip(0, N-1), (xx+4*np.roll(wob, 300, 1)).astype(int).clip(0, n-1)]
+    dry = ease(noise(look.seed+907, 20, 260, .7, shape=(N, n)), .9, 2.4)*.45
     M = M*(1-dry)
-    seam = rim = np.zeros((n, n), 'f4'); each = np.ones((n, n), 'f4')
+    seam = rim = np.zeros((N, n), 'f4'); each = np.ones((N, n), 'f4')
     if look.sewn:                                           # pieces of many hides: thick at their edges, a dark seam with its stitches between them
         from scipy.spatial import cKDTree
-        g = np.random.default_rng(look.seed+31); wx, wy = 26*noise(look.seed+911, 3, 30, 1.3, shape=(n, n)), 26*noise(look.seed+912, 3, 30, 1.3, shape=(n, n))
+        g = np.random.default_rng(look.seed+31); wx, wy = 26*noise(look.seed+911, 3, 30, 1.3, shape=(N, n)), 26*noise(look.seed+912, 3, 30, 1.3, shape=(N, n))
         k = max(1, round(look.sewn)); Q = np.array([((i+.5*(j % 2)+g.uniform(.15, .85))*w/1.5, (j+g.uniform(.2, .8))*t/k) for i in range(-1, 6) for j in range(-1, 2*k+1)])
-        d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(n, n).astype('f4'); i0 = i[:, 0].reshape(n, n)
+        d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(N, n).astype('f4'); i0 = i[:, 0].reshape(N, n)
         seam, rim, each = np.exp(-(far/3.2)**2), np.exp(-far/26.), g.uniform(.62, 1.08, len(Q)).astype('f4')[i0]
         along = np.sin((xx+yy)*.17+3*wob)*np.sin((xx-yy)*.17-3*wob); seam = np.maximum(seam, ((far < 11) & (along > .52)).astype('f4')*.85)
         c = mix(c, lin(look.dark), (.55*rim+.30*(1.1-each)).clip(0, .8)); h = h+.0022*rim-.003*seam
     c = mix(c, lin(look.paint), M*.93)
     c = mix(c, lin(look.paint), .8*seam)
-    through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(n, n))).clip(.10, 1.2)*(1-.93*M)*(1-.90*seam)*(1-.60*rim)*each
-    y = (np.arange(n) % t)/t
+    through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(N, n))).clip(.10, 1.2)*(1-.93*M)*(1-.90*seam)*(1-.60*rim)*each
+    y = (np.arange(N) % t)/t
     glow = lin(look.lamp)*(through*((.55, .30)[look.sewn > 0]+(.45, .78)[look.sewn > 0]*np.sin(math.pi*(.12+.80*y))**(1., 1.4)[look.sewn > 0])[:, None])[..., None]
     glow = look.power*glow*np.stack([np.ones_like(through), .72+.28*through.clip(0, 1), .45+.55*through.clip(0, 1)], -1)
+    if N != n:
+        down = lambda a: np.stack([np.asarray(Image.fromarray(a[..., k].astype('f4')).resize((n, n), Image.BOX), 'f4') for k in range(a.shape[-1])], -1)
+        c, glow = down(c), down(glow); h, M = (down(a[..., None])[..., 0] for a in (h, M))
     q = develop(c.clip(0, 1), h+.0008*M, np.full((n, n), .2, 'f4'), 2., 'plaster', .8)
     return *q, 2., None, glow.clip(0, 1).astype('f4')

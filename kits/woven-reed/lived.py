@@ -120,7 +120,7 @@ def wall(T, a, z, off=.13):
 
 def across(m, P, T, a0, a1, z, what, seed=0, off=.30, **k):
     """A line from the wall at the angle a0 to the wall at a1."""
-    return line(m, P, T.at(a0, T.height(z), -off), T.at(a1, T.height(z), -off), what, seed, **k)
+    return line(m, P, T.at(a0, T.height(z), -off), T.at(a1, T.height(z), -off), what, seed, **dict(dict(on=off+.12), **k))
 
 
 def drum(P, r=.20, h=.36, seed=0):
@@ -285,12 +285,19 @@ def whole_fish(m, P, at, l=.42, yaw=0., seed=0):
     craft.rope(m, [at+Z*.09, at-Z*.02], .006, P.fibre, sides=3, tail=False)
 
 
-def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None):
-    """A cord from a to b with a catch, herbs or both on it; 'leaves' hangs written or painted sheets, 'cloth' washing, 'bell' little bells of clay."""
+def line(m, P, a, b, what="fish", seed=0, gap=.17, drop=None, on=.0):
+    """A cord from a to b with a catch, herbs or both on it; 'leaves' hangs written or painted sheets, 'cloth' washing, 'bell' little bells of clay.
+    on: metres the cord runs on past each end, straight out, into the wall it is tied to; 0 ends it in a knot."""
     a, b, g = np.asarray(a, float), np.asarray(b, float), np.random.default_rng(seed)
     L = np.linalg.norm(b-a)
     X = craft.sag(a, b, drop if drop is not None else .05*L, 9)
     craft.rope(m, X, .009, P.fibre, sides=3, tail=False)
+    for p, q in ((X[0], X[1]), (X[-1], X[-2])):
+        o = unit((np.asarray(p, float)-q)*[1, 1, 0])
+        if on:
+            craft.rope(m, [p, np.asarray(p)+o*on+Z*.16*on], .010, P.fibre, sides=3, tail=False)
+        else:
+            craft.bind(m, p, o, .022, 3, P.fibre, .009)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=1))]
     at = lambda t: V(*[np.interp(t*s[-1], s, np.asarray(X)[:, k]) for k in range(3)])
     yaw = math.atan2(b[1]-a[1], b[0]-a[0])
@@ -353,8 +360,13 @@ def _leaf(m, P, p, yaw, seed):
         works.pole(m, S(u, 0)+Z*.035, S(u, 0)-Z*.045, .010, P.wood, sides=4)
 
 
-def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True):
+def swag(m, P, a, b, drop=.55, wide=.7, seed=0, floats=True, on=.0):
     """A net gathered over two pegs a and b: it hangs in a belly, its floats along its lip."""
+    if on:                                                  # the cords it hangs by, run on into what is behind it
+        a_, b_ = np.asarray(a, float), np.asarray(b, float)
+        o = unit(((a_+b_)/2)*[1, 1, 0])
+        for p in (a_, b_):
+            craft.rope(m, [p, p+o*on+Z*.18*on], .012, P.fibre, sides=4, tail=False)
     a, b, g = np.asarray(a, float), np.asarray(b, float), np.random.default_rng(seed)
     f = unit(b-a)
     n_ = unit(np.cross(f, Z))
@@ -528,13 +540,14 @@ def rope_ladder(P, h=2.2, w=.36, seed=0):
 def clams(P, depth=1.2, n=3, seed=0):
     """Baskets of clams on one rope, under water: its top at z = 0."""
     m = Mesh()
-    craft.rope(m, [V(0, 0, 0), V(.03, .02, -depth*.5), V(0, 0, -depth)], .014, P.fibre, sides=4, col=.7)
+    craft.rope(m, [V(0, 0, .16), V(.03, .02, -depth*.5), V(0, 0, -depth)], .024, P.fibre, sides=5, col=1.1)
+    craft.turns(m, V(0, 0, .16), V(0, 1, 0), .09, .09, 4, .016, P.fibre)
     for i in range(n):
         z = -depth*(i+1)/n
         q = wares.basket("shell", P.fibre, P.goods, r=.17, h=.17, ears=False, seed=seed+i)
-        m.add(q, (0, 0, z), i*1.3, tint=.22)
+        m.add(q, (0, 0, z), i*1.3, tint=.10)
         for a in np.arange(3)*TAU/3:
-            craft.rope(m, [V(0, 0, z+.42), spin(a)*.16+Z*(z+.17)], .008, P.fibre, sides=3, col=.7, tail=False)
+            craft.rope(m, [V(0, 0, z+.42), spin(a)*.16+Z*(z+.17)], .013, P.fibre, sides=3, col=1.0, tail=False)
     return m
 
 

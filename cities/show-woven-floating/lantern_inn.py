@@ -58,10 +58,17 @@ def build():
     sc.put("BoatNew", A.boat(THREE, 5.4, 1.2, 2), (-3.4, -13.2, 0), 1.45, "a reed boat, come down with rice")
     # ---- on the raft and the landing
     sc.put("ScreenHeron", figure_screen(P), (4.7, -4.6, RAFT), .8, "a spare panel of the lantern in its frame")
-    sc.put("BenchRaft", F.bench(P, 1.8, .46, .40, 3)[0], (-3.0, -5.7, RAFT), -.45, "a bench of bundled cane")
+    sc.put("BenchRaft", F.bench(P, 1.8, .46, .40, 3)[0], (-4.3, -4.0, RAFT), -.82, "a bench of bundled cane")
     sc.put("CreelA", F.creel(P, 1.0, .32, 1), (5.9, -2.9, RAFT), 0., "an eel trap")
     sc.put("CreelB", F.creel(P, 1.0, .32, 2, lie=True), (6.2, -13.1, .60), .4, "an eel trap on its side")
     sc.put("NetDry", F.net(P, 2.6, 1.7, 5), (4.6, -15.35, .60), .0, "a net hung to dry")
+    sc.put("InnSign", inn_sign(P), spin(look) @ np.array([L["r"]+1.30, -1.72, 0])+[0, 0, RAFT], look, "the sign of an inn: a bush of straw and a great cup")
+    for i, (x, y, a) in enumerate(((-2.3, -6.1, .2), (3.6, -5.1, 1.3))):          # where guests drink of an evening
+        sc.put("TableRaft", F.low_table(P, w=.86, h=.44, seed=3, round=True)[0] if i == 0 else None, (x, y, RAFT), a, "a table on the raft for the inn's guests")
+        for j in range(3):
+            b_ = a+j*TAU/3+.5
+            sc.put("DrumSeat", L_.drum(P, .20, .34, 3) if i+j == 0 else None, (x+.80*math.cos(b_), y+.80*math.sin(b_), RAFT), b_, "a drum of bound reed to sit on")
+        sc.put("GuestCups", cups(P) if i == 0 else None, (x, y, RAFT+.44), a, "cups and a jug left on the table")
     sc.put("PaddlesInn", F.paddles(P, 3, 2), spin(look) @ np.array([L["r"]+.30, 1.55, 0])+[0, 0, RAFT], look+TAU/4, "paddles by the door")
     sc.put("Logs", logs(P), (-6.6, -20.2, g_(sc, -6.6, -20.2)-.05), .25, "logs roped on the bank")
     k, S = F.counter(P, 2.2, .62, .90, 6)
@@ -80,11 +87,11 @@ def build():
     for i, a in enumerate((.45, 2.7)):
         sc.fires.append(dict(id=f"glow{i}", kind="lantern", at=r3(np.array([5.6*math.cos(a), 5.6*math.sin(a), RAFT+2.4])), light=True, fixture="ARGWfLantern"))
     # the raft's edge and the water about it
-    for i, (x, y, a) in enumerate(((-4.6, -4.9, .3), (-5.4, -4.0, 1.2), (3.0, -6.2, 2.0), (6.3, -1.0, .6))):
+    for i, (x, y, a) in enumerate(((-5.6, -2.0, .3), (-6.0, -1.2, 1.2), (3.0, -6.2, 2.0), (6.3, -1.0, .6))):
         sc.put("JarsTied", jars(P) if i == 0 else None, (x, y, RAFT), a, "three jars roped together")
-    for i, (p, a) in enumerate((((2.0, -5.7, RAFT), 0.), ((-5.6, 2.6, RAFT), 1.2))):
+    for i, (p, a) in enumerate((((5.2, -3.4, RAFT), .6), ((-5.6, 2.6, RAFT), 1.2))):
         sc.put("StoresRaft", L_.cluster(P, 14, 5) if i == 0 else None, p, a, "stores by the inn's door")
-    sc.put("HideRack", L_.scraped(P, .95, 1.35, 3, (.80, .50, .26)), (-2.35, -5.05, RAFT), .18, "a new hide for the lantern, stretched to dry")
+    sc.put("HideRack", L_.scraped(P, .95, 1.35, 3, (.80, .50, .26)), (-3.45, -4.95, RAFT), -.5, "a new hide for the lantern, stretched to dry")
     for i, (x, y) in enumerate(((3.9, -6.0), (-6.3, -2.6), (-1.55, -6.9))):
         sc.put("RopeCoil", coil(P) if i == 0 else None, (x, y, RAFT), i*1.1, "mooring line, coiled down")
     sc.stand([(415.8-400, 20.4, 1.2, 24), (423.-400, 14.6, 1.4, 26), (420.-400, 21.5, 1.3, 20), (-7.4, -9.0, 1.1, 18), (-13.4, -14.4, 1.4, 22), (17.4, -12.0, 1.5, 24)], 5, clear=((17, 16, 1.6), (0, -14, 1.3), (12.6, -14.6, 1.6)))
@@ -132,6 +139,37 @@ def lantern(P):
         a = i*TAU/20
         craft.pin(m, T.at(a, .985, .02), T.at(a, .985, .16), .045, B, row, heads=(False, True))
     m.hull(np.array([[*(W.spin(a)*(r+.3))[:2], h] for a in np.linspace(0, TAU, 12, endpoint=False)]+[[0, 0, h+2.2]]))
+    return m
+
+
+def inn_sign(P):
+    """A post with an arm: on it a bush of rice straw, which says drink, and a cup as large as a bucket. Along +x."""
+    m = mesh.Mesh()
+    works.pole(m, (0, 0, -.2), (0, 0, 3.5), .075, P.wood, seed=3, sides=8)
+    works.pole(m, (-.30, 0, 3.22), (1.75, 0, 3.36), .052, P.wood, seed=5, sides=7)
+    works.pole(m, (.03, 0, 2.55), (.72, 0, 3.27), .036, P.wood, seed=6, sides=6)
+    craft.lashing(m, np.array([0, 0, 3.24]), Z, .20, .22, 5, .017, P.fibre)
+    a = np.array([1.38, 0, 3.30])
+    craft.rope(m, [a, a-Z*.26], .016, P.fibre, sides=5)
+    cover.bundle(m, [a-Z*.22, a-Z*.32, a-Z*.62, a-Z*.98], [.05, .10, .26, .34], P.fibre, tie=9, sides=11, col=P.age(0)*1.1, rope=0, brush=(False, True), seed=4)
+    craft.bind(m, a-Z*.34, Z, .115, 5, P.fibre, .018)
+    c = np.array([.62, 0, 2.28])
+    for s in (-1, 1):
+        craft.rope(m, [c+[s*.20, 0, .40], c+[s*.06, 0, .72], [.62, 0, 3.28]], .013, P.fibre, sides=4)
+    prof = [(.15, 0), (.21, .05), (.235, .22), (.225, .40), (.25, .44), (.225, .44), (.205, .38), (.20, .10), (0., .08)]
+    m.lathe(P.earth, c, prof, n=16, col=(1.0, .62, .44))
+    craft.bent(m, [c+[.22, 0, .36], c+[.40, 0, .33], c+[.41, 0, .16], c+[.23, 0, .10]], .05, .05, P.wood, "beam0", up=(0, 1, 0), arris=.012)
+    for z in (.10, .33):
+        cover.bundle(m, [c+W.spin(q)*.236+Z*z for q in np.linspace(0, TAU, 17)], .012, P.fibre, tie=.4, sides=5, rope=0, col=(.30, .52, .50))
+    m.solid((0, 0, 1.75), (.18, .18, 3.5))
+    return m
+
+
+def cups(P):
+    m = mesh.Mesh()
+    m.add(wares.jar(P.goods, "ware1", .27, .10, seed=4), (.02, .06, 0), .4)
+    for i, (x, y) in enumerate(((.26, -.05), (-.18, .22), (-.12, -.24), (.17, .26))):
+        m.lathe(P.earth, (x, y, 0), [(.026, 0), (.038, .02), (.042, .085), (.036, .085), (.030, .02), (0, .015)], n=9, col=((1., .6, .42), (.55, .62, .55))[i % 2])
     return m
 
 
@@ -310,8 +348,8 @@ def hull_store():
         works.pole(m, (-3.2+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), .028, P.wood, seed=i, sides=6, col=.5)
         if i % 2:
             craft.member(m, (-3.3+.2*i, y, z), (-2.75+.2*i, y, z), .17, .028, P.wood, "board1", col=.9)
-    m.add(L_.cluster(P, 4, 6), (-3.50, -1.40, 0), math.pi)
-    m.add(L_.cluster(P, 9, 5), (1.55, -1.62, 0), math.pi)
+    m.add(L_.cluster(P, 4, 6), (-2.05, -1.52, 0), math.pi)
+    m.add(L_.cluster(P, 9, 5), (2.72, -1.62, 0), math.pi)
     r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):

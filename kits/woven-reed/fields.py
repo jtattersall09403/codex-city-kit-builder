@@ -52,7 +52,8 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
     n = max(3, round(s[-1]/.34))
     top = lambda t, d: high*(1+.05*math.sin(t*1.7+seed)+.03*math.sin(t*4.1+d*3))
     for side in (-1, 1):
-        for i in range(n):                                  # two skins a side: the inner whole, the outer in armfuls that lean
+        cover.skin(m, lambda u, t: at(u*s[-1])+np.cross(way(u*s[-1]), Z)*side*thick*(.36-.05*t)+Z*high*.93*t, F, "thatch", lambda u, t: np.cross(way(u*s[-1]), Z)*side, wide=.6, high=1.2, along="t", col=lambda u, t: leaf*(.34+.34*t), seed=seed+side)          # its heart, whole from end to end
+        for i in range(0):                                  # two skins a side: the inner whole, the outer in armfuls that lean
             for k, (off, w, tone, up) in enumerate(((.34, 1.06, .40, .84),)):
                 j0 = g.uniform(-.35, .35)*(k > 0)
                 t0, t1 = s[-1]*(i+j0+.5-w/2)/n, s[-1]*(i+j0+.5+w/2)/n
@@ -80,14 +81,17 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
             o, p = np.cross(way(t), Z)*side, at(t)
             H, w, q_ = top(t, side)*g.uniform(.66, .98), g.uniform(.25, .35), way(t)*g.uniform(-.16, .16)
             c = leaf*g.uniform(.62, 1.10)
-            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H+q_], [w*1.15, w*.82, w*.90, w*1.12], F, tie=H*.42, sides=5, col=c, rope=0, pinch=.86, brush=(False, True), seed=seed*31+i)
+            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=6, col=c, rope=0, pinch=.90, seed=seed*31+i)
             tip = p+o*thick*.36+Z*(H-.12)+q_
-            for r in (-1, 1):
-                cover.fringe(m, tip-way(t)*w*1.1*r, tip+way(t)*w*1.1*r, unit(Z+o*g.uniform(-.1, .4)+way(t)*g.uniform(-.2, .2)), g.uniform(.6, 1.2), unit(o*r+Z*.2), F, c*(1.1 if r > 0 else .8), g)
-        for z in (.30, .66):                                # two rails a side hold it up
+            for r, d_ in ((-1, 0), (1, .10), (1, -.16)):
+                cover.fringe(m, tip-way(t)*w*1.25*r+o*d_, tip+way(t)*w*1.25*r+o*d_, unit(Z+o*(g.uniform(-.1, .3)+d_*2)+way(t)*g.uniform(-.3, .3)), g.uniform(.8, 1.4), unit(o*r+Z*.2), F, c*(1.1 if r > 0 else .8), g)
+        for z in (.30, .66):                                # two rails a side hold it up, lashed to a post at every length
             Q = [at(t)+np.cross(way(t), Z)*side*(thick*.46+.24)+Z*high*z*(1+.03*math.sin(t*2+seed)) for t in np.linspace(.0, s[-1], max(3, round(s[-1]/1.6)+1))]
             for a, b in zip(Q, Q[1:]):
                 works.pole(m, a-(b-a)*.05, b+(b-a)*.05, .040, P.wood, sides=5, seed=seed+int(z*9))
+            for i, a in enumerate(Q):
+                if z < .5: works.pole(m, a*[1, 1, 0]+Z*(L[0][2]-.3), a*[1, 1, 0]+Z*(a[2]+high*(.46+.05*math.sin(i*2+seed))), .052, P.wood, sides=6, seed=seed+i)
+                craft.bind(m, a, Z, .075, 3, P.fibre, .017, sides=4)
     q = [at(t) for t in np.linspace(0, s[-1], n+1)]         # what is seen from over it: the feathered top, dark between
     G = np.array([[p+np.cross(way(t), Z)*thick*.40*j+Z*high*.86 for p, t in zip(q, np.linspace(0, s[-1], n+1))] for j in (-1, 1)])
     m.grid(F.mat, G, np.array([[(i*.31, v) for i in range(n+1)] for v in (va, vb)]), leaf*.42, True, flip=False)

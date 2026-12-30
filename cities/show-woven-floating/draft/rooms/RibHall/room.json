@@ -325,8 +325,8 @@
    "role": "store",
    "id": "store3-spot",
    "position": [
-    -3.937,
-    -0.992,
+    -3.933,
+    -1.003,
     0.0,
     -2.774
    ],
@@ -422,7 +422,7 @@
    "id": "store9-spot",
    "position": [
     1.853,
-    -0.269,
+    -0.273,
     0.0,
     -3.229
    ],
@@ -624,7 +624,7 @@
   }
  ],
  "cost": {
-  "triangles": 74676,
+  "triangles": 77560,
   "draws": 6,
   "placed": 2,
   "models": 2,

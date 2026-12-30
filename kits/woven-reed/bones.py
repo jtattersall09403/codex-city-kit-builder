@@ -63,7 +63,7 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
         tilt = gape*l*.30
         for i, q in enumerate(t):
             y = l*q
-            base = .20*l*.5+tilt*q*.55 if not low else .10
+            base = .20*l*.5+tilt*q*.55 if not low else .085*l
             ring = []
             for j in range(n+1):
                 a = math.pi*j/n
@@ -73,12 +73,12 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
                 z, o, dark = s**.85*h[i], 0., .9+.10*math.sin(q*30+j)*math.sin(j*1.7)
                 if not low:
                     z += l*(.060*hump(q, .27, .06)*hump(e, .66, .20)+.030*hump(q, .55, .20)*hump(e, .0, .16)+.022*hump(q, .93, .04)*hump(e, .30, .22))          # brow, the ridge of its nose, the lip
-                    eye = hole(q, .375, .058)*hole(e, .80, .155)                     # the sockets, and a window behind and before each
+                    eye = hole(q, .375, .070)*hole(e, .76, .24)                     # the sockets, and a window behind and before each
                     back, fore = hole(q, .165, .050)*hole(e, .84, .13), hole(q, .555, .060)*hole(e, .84, .11)
                     nose = hole(q, .895, .030)*hole(e, .42, .16)
                     pit = max(eye, .9*back, .8*fore, .85*nose)
-                    o = -.30*eye-.22*back-.16*fore
-                    z -= l*(.040*eye+.030*nose+.02*back)
+                    o = -.34*eye-.26*back-.20*fore
+                    z -= l*(.055*eye+.030*nose+.02*back)
                     k *= 1+.10*hump(q, .27, .05)*hump(e, .8, .25)+.12*hump(q, .40, .10)*hump(e, 1., .10)          # brow and cheek stand out
                     dark *= 1-.95*pit
                     dark *= .80+.20*abs(math.sin(q*13+2*math.sin(j*.9)))**.4*(1 if e > .1 else .9)          # old cracks
@@ -105,19 +105,18 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
                         cover.bundle(m, [p-d*.3, p+d*.4+V(0, .012*l, 0), p+d+V(0, .0, 0)], [.013*l, .010*l, .001], P.skin, tie=2, sides=5, row="bone", col=(1., .97, .86), rope=0, pinch=1.)
     top = lambda q, e: (np.interp(q, T, W)*e**.8, l*q, .20*l*.5+gape*l*.30*q*.55+math.sqrt(1-e*e)**.85*np.interp(q, T, H))
     for s in (-1, 1):                                       # each socket, the window behind it, and a nostril: a rim of bone round the dark
-        for q, e, a_, b_, r in ((.375, .80, .078, .058, .019), (.185, .82, .050, .046, .012), (.555, .84, .060, .026, .009), (.90, .52, .026, .017, .007)):
-            x, y, z = top(q, e)
-            c = V(s*x, y, z)
-            n_ = unit(V(s*(e**1.2+.25), .10, math.sqrt(1-e*e)+.10))
-            u = unit(V(0, 1, 0)-n_*n_[1])
-            v = np.cross(n_, u)
-            ring = [c+n_*.012*l+(u*math.cos(k)*a_+v*math.sin(k)*b_)*l for k in np.linspace(0, TAU, 17)]
-            cover.bundle(m, ring, r*l, P.skin, tie=.5, sides=7, row="bone", col=BONE*V(1., .93, .80)*.86, rope=0, pinch=.94, seed=seed+int(q*99))
-            d = [p-n_*.004*l for p in ring[:-1]]
-            d = d if np.cross(d[1]-d[0], d[2]-d[1]) @ n_ > 0 else d[::-1]
-            m.poly(P.skin.mat, d, [(.1, P.skin.v("horn", .5))]*len(d), .05)
+        for q, e, a_, b_, r, deep in ((.375, .76, .066, .34, .017, .075), (.180, .82, .036, .28, .011, .05), (.560, .80, .050, .20, .009, .03), (.905, .50, .022, .20, .007, .03)):
+            k0 = math.acos(e)
+            ring = [V(s, 1, 1)*V(*top(q+a_*math.cos(k), max(.02, math.cos(min(1.5, max(.06, k0+b_*math.sin(k)))))))*V(1.02, 1, 1) for k in np.linspace(0, TAU, 21)]          # the rim lies on the bone all the way round
+            c = np.mean(ring[:-1], 0)
+            n_ = unit(V(s*(e**1.2+.25), .05, math.sqrt(1-e*e)+.10))
+            cover.bundle(m, ring, r*l, P.skin, tie=.5, sides=6, row="bone", col=BONE*V(1., .93, .80)*.80, rope=0, pinch=.94, seed=seed+int(q*99))
+            low = c-n_*deep*l*.5
+            for u0, u1 in zip(ring, ring[1:]):              # the dark of it, a bowl
+                t = [low, u0, u1]
+                m.tris(P.skin.mat, t if np.cross(t[1]-t[0], t[2]-t[0]) @ n_ > 0 else [t[0], t[2], t[1]], [(.1, P.skin.v("horn", .5)), (.12, P.skin.v("horn", .4)), (.12, P.skin.v("horn", .6))], .07)
         b = V(s*.20*l, .22*l, .30*l)                        # horns swept back from the brow
-        cover.bundle(m, [b-V(s*.05*l, 0, .06*l), b+V(s*.06*l, -.05*l, .06*l), b+V(s*.13*l, -.20*l, .10*l), b+V(s*.15*l, -.38*l, .06*l), b+V(s*.12*l, -.52*l, -.03*l)], [.052*l, .048*l, .036*l, .021*l, .003], P.skin, tie=.22, sides=9, row="horn", col=(2.2, 1.9, 1.5), rope=0, pinch=.93, seed=seed)
+        cover.bundle(m, [b-V(s*.05*l, 0, .06*l), b+V(s*.06*l, -.04*l, .03*l), b+V(s*.17*l, -.12*l, .09*l), b+V(s*.25*l, -.10*l, .20*l), b+V(s*.27*l, .02*l, .31*l), b+V(s*.24*l, .13*l, .37*l)], [.056*l, .052*l, .042*l, .029*l, .016*l, .002], P.skin, tie=.22, sides=9, row="horn", col=(2.2, 1.9, 1.5), rope=0, pinch=.93, seed=seed)
     m.solid((0, l*.45, l*.2), (l*.55, l*.9, l*.42))
     return m
 

@@ -55,6 +55,13 @@ def hearth(P, r=.62, seed=0, stones=0, pot=True):
     col = np.array([.80, .95, 1.05, .82, .48, .20, .12, .10])[:, None]*np.ones(n+1)
     run = np.r_[0, np.cumsum([abs(a[0]-b[0])*r+abs(a[1]-b[1]) for a, b in zip(prof, prof[1:])])]
     m.grid(P.earth, G, np.array([[(j/n*2, s/1.5) for j in range(n+1)] for s in run]), col, True)
+    R_, A_ = np.array([0, .30, .52, .70, .80]), np.linspace(0, TAU, 17)          # a bed of ash heaped in it, black at its edge
+    ash = np.array([[spin(a)*q*r+Z*(.135+.055*(1-q/.8)**1.5+.012*math.sin(3*a+q*9+seed)*(q > 0)) for a in A_] for q in R_])
+    ash[:, -1] = ash[:, 0]
+    m.grid(P.earth, ash, np.array([[(a/2, q) for a in A_] for q in R_]), np.array([.62, .55, .40, .16, .07])[:, None, None]*np.ones((1, 17, 1))*V(.95, .92, .88), True, flip=True)
+    foot = np.array([[spin(a)*r*(q+.09*k*math.sin(5*a+seed)*math.cos(3*a)+.05*k*g.normal())+Z*z for a in A_] for q, z, k in ((1.12, .055, 0), (1.26, .024, .5), (1.46, .004, 1))])          # clay and soot trodden out round its foot
+    foot[:, -1] = foot[:, 0]
+    m.grid(P.earth, foot, np.array([[(a, q) for a in A_] for q in (0, .1, .25)]), np.array([.16, .22, .20])[:, None]*np.ones(17), True)
     for i in range(5):                                      # charred ends of what burns
         a = i*TAU/5+g.uniform(-.2, .2)
         _pole(m, P, spin(a)*r*.66+Z*.16, spin(a+.5)*r*.08+Z*.22, .036, i, sides=6, col=.16)
@@ -341,13 +348,31 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
             if fish:
                 x = -l/2+.12
                 while x < l/2-.08:
-                    if g.random() < .84:
-                        (split_fish if kind != "trunk" else haunch)(m, P, V(x, y, z-r*.5), g.uniform(.28, .56) if kind != "trunk" else g.uniform(.5, 1.25), g.uniform(-.25, .25)+(0 if s < 0 else math.pi), g)
+                    if math.sin(x*2.3+k*2.1+s+seed) < -.80:         # a length of the rail that is empty yet
+                        x += .22
+                        continue
+                    which, yaw = g.random(), g.uniform(-.25, .25)+(0 if s < 0 else math.pi)
+                    if kind == "trunk" and which < .62: haunch(m, P, V(x, y, z-r*.5), g.uniform(.5, 1.25), yaw, g)
+                    elif kind == "trunk" or which < .30: strip(m, P, V(x, y, z), g.uniform(.45, .95) if kind == "trunk" else g.uniform(.22, .42), yaw, g, r*.62)
+                    elif which < .52 and l < 4:
+                        from lived import whole_fish
+                        whole_fish(m, P, V(x, y+s*.03, z-.09), float(g.uniform(.26, .50)), yaw+g.uniform(-.6, .6), int(g.integers(99)))
+                    else: split_fish(m, P, V(x, y, z-r*.5), g.uniform(.24, .60), yaw, g)
                     x += g.uniform(.15, .24) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
         m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))
     m.solid((0, 0, h*.62), (l, depth*.45, h*.5))
     return m
+
+
+def strip(m, P, at, l, yaw, g, r=.03):
+    """A strip of meat hung over a rail, its two ends uneven and curled. 24 triangles."""
+    w, k, col = g.uniform(.05, .11), g.uniform(.55, 1.), V(*((.34, .15, .10), (.42, .24, .15), (.28, .17, .12))[int(g.integers(3))])*g.uniform(.8, 1.3)
+    c, s = spin(yaw), spin(yaw+TAU/4)
+    prof = [(-r-.02, -l, .5), (-r-.006, -l*.5, 1.1), (-r, 0, .9), (0, r+.008, .9), (r, 0, .9), (r+.006, -l*k*.5, 1.05), (r+.03, -l*k, .6)]
+    for d in (1, -1):
+        G = np.array([[at+c*(j*w*b+.02*math.sin(z*14))+s*y+(s*(.004*np.sign(y)) if y else Z*.004)*d+Z*z for j in (-.5, .5)] for y, z, b in prof])
+        m.grid(P.skin.mat, G, np.array([[(z, P.skin.v("hide", .3+.2*j)) for j in (0, 1)] for _, z, _ in prof]), col*(1. if d > 0 else .6), True, flip=d < 0)
 
 
 def split_fish(m, P, at, l, yaw, g):
@@ -409,7 +434,7 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
                     for d in (1, -1):
                         t = [p+o*.002*d, q0+o*.002*d, q1+o*.002*d]
                         ok = np.cross(t[1]-t[0], t[2]-t[0]) @ (o*d) > 0
-                        m.tris(P.skin.mat, t if ok else [t[0], t[2], t[1]], uv if ok else [uv[0], uv[2], uv[1]], .95 if d > 0 else .7)
+                        m.tris(P.skin.mat, t if ok else [t[0], t[2], t[1]], uv if ok else [uv[0], uv[2], uv[1]], V(.74, .66, .56) if d > 0 else V(.46, .40, .33))
                 z += .19
     return m
 
@@ -539,7 +564,9 @@ def shade(P, l=2.8, w=2.2, h=2.45, seed=0):
         z = (top[-1]*(1-s)+top[1]*(1+s))/2+.045
         _pole(m, P, (-l/2-.25, s*w/2, z), (l/2+.25, s*w/2, z), .034, seed+7+s)
     q = [(-l/2-.2, w/2+.25, top[1]+.06), (l/2+.2, w/2+.25, top[1]+.06), (l/2+.2, -w/2-.35, top[-1]+.12), (-l/2-.2, -w/2-.35, top[-1]+.12)]
-    cover.mat_over(m, q, P.fibre, sag=.10, fringe=.22, seed=seed)
+    cover.mat_over(m, q, P.fibre, sag=.10, fringe=.30, seed=seed)
+    for a, b in ((q[0], q[1]), (q[3], q[2])):               # bound along a batten, front and back
+        cover.bundle(m, [V(*a)-Z*.02, (V(*a)+V(*b))/2-Z*.05, V(*b)-Z*.02], .042, P.fibre, tie=.34, sides=6, col=P.age(.35), rope=.010, seed=seed)
     return m
 
 
@@ -581,6 +608,29 @@ def old_books(P, l=.5, h=.27, d=.20, seed=0, lean=True):
     return m
 
 
+def laid_books(P, l=.5, h=.27, d=.20, seed=0):
+    """A shelf that is not in rows: books in two or three flat piles, no two square to each other, papers and a rolled chart on top. Fast to its shelf, as `old_books`."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    x = -l/2
+    while x < l/2-.14:
+        w = min(g.uniform(.17, .25), l/2-x)
+        z, top = .002, h*g.uniform(.62, .96)
+        while z < top:
+            t, c = g.uniform(.028, .055), V(*((.42, .13, .10), (.16, .24, .26), (.46, .32, .16), (.26, .20, .15), (.22, .28, .15), (.36, .30, .24))[int(g.integers(6))])*g.uniform(.7, 1.2)
+            a, k, e = g.uniform(-.16, .16), w*g.uniform(.80, .98), d*g.uniform(.80, .98)
+            o = V(x+w/2, g.uniform(-.012, .012), z+t/2)
+            craft.member(m, o-spin(a+TAU/4)*e*.47, o+spin(a+TAU/4)*e*.47, k*.95, t*.80, P.skin, "bone", end="bone", arris=0, col=(.60, .51, .36))
+            for q in (-1, 1):
+                craft.member(m, o-spin(a+TAU/4)*e*.5+Z*q*t*.45, o+spin(a+TAU/4)*e*.5+Z*q*t*.45, k, .007, P.skin, "hide", end="hide", arris=0, col=tuple(c))
+            craft.member(m, o-spin(a+TAU/4)*e*.503-spin(a)*k*.5, o-spin(a+TAU/4)*e*.503+spin(a)*k*.5, .008, t, P.skin, "hide", end="hide", arris=0, col=tuple(c*.8))
+            z += t+.003
+        if g.random() < .6 and z < h-.05:                   # a chart rolled up on the pile
+            a = g.uniform(-.5, .5)
+            cover.bundle(m, [V(x+w/2, 0, z+.022)-spin(a)*w*.48, V(x+w/2, 0, z+.022)+spin(a)*w*.48], .021, P.skin, tie=1, sides=7, row="bone", col=(.72, .60, .42), rope=0, pinch=1.)
+        x += w+.012
+    return m
+
+
 def round_desk(P, seed=0, l=1.15, w=.55, h=.70, painted=True):
     """A reader's desk: a slope of thin boards on crossed poles, a rail to stop a book, a tray for pens. Its reader sits at -y."""
     m = Mesh()
@@ -602,15 +652,20 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     """A hanging across a long room, drawn part way back: hide, or dyed cloth if row is given. Along x, its rail at z = h."""
     m = Mesh()
     _pole(m, P, (-w/2-.1, 0, h+.04), (w/2+.1, 0, h+.04), .034, seed)
-    g = np.random.default_rng(seed)
     x1 = w/2-open_*w
-    n = 8
-    F = lambda u, t: V(-w/2+(x1+w/2)*u, .12*math.sin(u*n*math.pi+.6*math.sin(u*7))*(1-.45*t), .06+.05*math.sin(u*11)*(1-t)+(h-.06)*t-.03*abs(math.sin(u*n*math.pi/2))*(t > .9))
-    for s in (1, -1):
-        if row:
-            pass
-        cover.skin(m, lambda u, t: F(u, t)+V(0, .006*s, 0), P.skin, "hide", (0, s, 0), wide=.14, high=.7, col=V(.30, .19, .11)*(1 if s < 0 else .8)*g.uniform(.9, 1.05), seed=seed)
+    n = max(4, round((x1+w/2)/.24))                         # a fold to a hand and a half, deeper toward its foot, the lit side of each paler
+    F = lambda u, t: V(-w/2+(x1+w/2)*u+.03*math.sin(u*n*TAU)*(1-t), (.115-.06*t)*math.sin(u*n*TAU+.5*math.sin(u*7+seed)), .05+.06*math.sin(u*11+seed)*(1-t)+(h-.06)*t-.035*(1-math.cos(u*n*TAU))*(t > .9))
+    U, T_ = np.linspace(0, 1, 8*n+1), np.array([0, .04, .3, .62, .93, 1.])
+    G = np.array([[F(u, t) for u in U] for t in T_])
+    tone = V(.34, .21, .125) if not row else V(*dict(teal=(.10, .24, .24), red=(.40, .11, .07), ochre=(.50, .34, .13), bark=(.26, .18, .12)).get(row, (.34, .21, .125)))
+    fold = np.array([[(.80+.42*math.sin(u*n*TAU+.5*math.sin(u*7+seed)+.9))*(.62+.38*min(1, t/.3))*(.9+.12*math.sin(u*23+t*9)) for u in U] for t in T_])
+    st, k = (P.fibre, "cane") if row else (P.skin, "hide")
+    uv = np.array([[(u*(x1+w/2)*1.5/1.5, st.v(k, .05+.9*abs((t*h/.7) % 2-1))) for u in U] for t in T_])
+    for s_ in (1, -1):
+        m.grid(st.mat, G+V(0, -.006*s_, 0), uv, fold[..., None]*tone*(1. if s_ > 0 else .8), True, flip=s_ < 0)
     for i in range(n+1):
         p = F(i/n, .985)
-        craft.rope(m, [p, V(p[0], 0, h+.075), V(p[0]+.01, -p[1], h-.02)], .008, P.fibre, sides=3, tail=False)
+        craft.rope(m, [p, V(p[0], 0, h+.075), V(p[0]+.01, -p[1], h-.02)], .009, P.fibre, sides=3, tail=False)
+    q = [F(u, .42)*[1, 0, 1]+V(0, y, 0) for u, y in ((.86, -.11), (.93, -.15), (1., 0), (.93, .15), (.86, .11))]          # and a tie that gathers its free edge
+    craft.rope(m, q, .014, P.fibre, sides=4, tail=False)
     return m

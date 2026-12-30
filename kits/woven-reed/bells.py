@@ -103,7 +103,7 @@ def bell_inside(P, r=2.1, h=2.7, seed=0, door=0., foot="shut", hatch=None, secon
             a, t = a+g.normal(0, .004), t+g.uniform(.02, .055)
             q.append((a, t))
         for (a0, t0), (a1, t1) in zip(q, q[1:]):
-            for d0, d1, c in ((-.0013, 0, (.20, .08, .02)), (0, .0013, (.40, .17, .04))):
+            for d0, d1, c in ((-.0005, 0, (.24, .10, .03)), (0, .0005, (.40, .18, .06))):
                 e = [W(a0+d0, t0), W(a0+d1, t0), W(a1+d1, t1), W(a1+d0, t1)]
                 n_ = -spin(a0*TAU)
                 e = [p+n_*(.013 if (k in (1, 2)) == (d1 == 0) else .004) for k, p in enumerate(e)]
