@@ -20,6 +20,7 @@ It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`
 | `draft/refs.jsonl`, `bases.json` | What stands where. A far cut in `Data/LOD` is used beyond the radius |
 | `draft/counts.json` | `"anchor": [x, y]`, the world units where your metres begin. Or one row of `spots.json` with both `at` and `metres`, or `"anchor"` in `scenes.json` |
 | `draft/interactions.json`, `rooms/*/room.json` | The doors. The two sides are joined by the same `slot`, or by `partner`. An `arrival` on each side is used when it is there |
+| `refs` in `rooms/*/room.json` | What stands in a room: the shell, its leaves, pieces of your own. `position` is in metres, and `turns` in the same file has to say the word metres, or the take-in reads game units. `yaw` is the game's, clockwise; the pictures turn it the other way, so look at a turned leaf in the game's sense, not in the picture |
 | `draft/fires.json`, `lights.json`, and `fires`, `lights`, `windows` of a room | All the light. A light row with `strength` gives it as a number about 1; one of the kind `daylight` goes down with the sun |
 | `furnish.json` of rooms and `outdoors/*` | Furniture with its `pose` (run the furnish check first) and goods rows |
 | `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist` |

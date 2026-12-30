@@ -31,6 +31,14 @@
 - **The riders' wall has reed between the rafts.** Raft against raft all round was too loud to see a mask on.
 - **No loose thing was modelled:** bow, quiver, boots and spears in the studies are the game's own and lie as goods.
 
+- **What a player can take, from 16:15.** Tables had been laid with bowls, books and quills cast into the room. All of it came out: tables and shelves are laid by `goods` rows, what hangs to be eaten is thirteen small harvest models, the riders' faces are six items, and small jars grew to near half a metre. [takeable.py](../../../cities/show-woven-floating/takeable.py) answers a reader's 219 lines, one by one.
+- **Books.** Most of a shelf is old books past reading, part of the shelf. Among them stand 30 real ones chosen by title: the missions' books on the marsh and its tribes in the bell, the scholar's own by his bed, adventures and cookery on the stall.
+- **What moved the rooms most, in order:** wear laid over everything (`lite.weather`), wool and fur from `sheets/soft.py` in place of flat cloths, stores and gear in the empty corners, mats laid askew. Finer meshes moved them least.
+- **The lit hides are drawn at the wall's own shape.** A panel of the sheet stood 2.5 times too tall on the lantern's wall, and its seams read as wood grain. `Hide.tall` in `sheets/hide.py` cures it for anybody.
+- **A room's file says "metres".** Its `refs` are in metres, which the explorer and the take-in both read, the second only if `turns` says so. The yaw of a `ref` is the game's, clockwise. The explorer turns it the other way, so a carved face has its turn in its model.
+- **`tools/furnished.py` knows books by their title,** and new items of the kits. It had asked for the short list.
+- **Six cold readers.** Good pictures of 40: 11, 17, 27, 27, 28, 33. What each said is in `draft/seen.json`.
+
 ## Left at 90
 
 - The mat's lozenge is still on many walls inside; outside, `wicker` has taken its place on the basket hall.

@@ -84,9 +84,9 @@ def hide(look=Hide(), n=1024):
             crack = 1-ease(np.abs(noise(s+47+len(k), 1, 14, 1.2, stretch=.06, shape=(n, n))[t]), .0, .03)
             pit = ease(noise(s+49, 60, 400, .3, shape=(n, n))[t], 1.7, 2.6)
             base = lin(getattr(look, k))
-            c = np.broadcast_to(base, (m, n, 3))*(1+.12*g+.16*z-.50*crack-.35*pit)[..., None]
+            c = np.broadcast_to(base, (m, n, 3))*(1+(.12 if k != 'bone' else .045)*g+.16*z-.50*crack-(.35 if k != 'bone' else .55)*pit)[..., None]
             C[t] = mix(c, lin(look.dark), np.clip(.20*ease(z, .2, 2), 0, 1))
-            H[t] = .0012*g+.002*z-.0030*crack-.0020*pit
+            H[t] = (.0012 if k != 'bone' else .0004)*g+.002*z-.0030*crack-.0020*pit
             G[t] = .22
         else:
             y, x = np.mgrid[:m, :n].astype('f4')

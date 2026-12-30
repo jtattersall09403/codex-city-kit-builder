@@ -424,7 +424,7 @@ def mask(P, seed=0, h=.56):
             r.append(V(u*half, -max(z, .004), t*h/2))
             q = a if abs(u) > .62 or t > .55 else b if t > -.25 else c
             q = b if abs(abs(u)-.75) < .10 and abs(t) < .4 else q
-            d.append(np.asarray(q)*V(.44, .40, .35)*(1-.93*max(eye, jaws))*(1-.45*(math.sin(u*23+seed)*math.sin(t*19) > .72))*(.45+.62*min(1, z/.12))*g.uniform(.70, 1.08))
+            d.append(np.asarray(q)*V(.44, .40, .35)*(1-.93*max(eye, jaws))*(.45+.62*min(1, z/.12))*g.uniform(.90, 1.06))
         G.append(r), D.append(d)
     G = np.array(G)
     m.grid(P.skin.mat, G, np.array([[(u*w/2, P.skin.v("hide", .5+.4*t)) for u in U] for t in T]), np.array(D), True, flip=np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3])[1] > 0)

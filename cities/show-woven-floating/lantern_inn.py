@@ -10,7 +10,7 @@ import lived as L_
 import things as TH
 import paint as PT
 import woven as W
-from items import ITEMS
+from items import ITEMS, TITLES
 from place import Room, Scene, Yard, islets, r3, spin, table
 from stock import BASE, INN as P, THREE, mesh
 from lite import cover, craft, wares, works
@@ -313,7 +313,7 @@ def lantern_room():
     r.goods("on-counter", dict(on="counter"), "for sale", ITEMS["inn"], "bowls of turtle soup, flat bread, a jug of rice wine", "full")
     r.goods("under-counter", dict(on="counter.under"), "stores", ITEMS["dry"], "rice, dried fish and what she cooks with", "full")
     r.goods("table1-top", dict(on="table1"), "kitchen", ITEMS["supper"], "somebody's supper: a fish and a cup", "full")
-    r.goods("table2-top", dict(on="table2"), "papers", ITEMS["charts"], "a pilot's charts of the fork, a book of soundings", "full")
+    r.goods("table2-top", dict(on="table2"), "papers", ITEMS["charts"][:2]+TITLES["inn"][:2], "a pilot's charts of the fork, a book of soundings", "full")
     r.stand("store1", "murk jar", .98, "water for guests", 4.5, keep=[(0, 0, 1.4)], inner=2.2)
     for i, (n, q, why) in enumerate((("tall jar", 4.02, "lamp oil"), ("wide jar", 4.22, "rice wine"), ("tied sack", 4.42, "rice"), ("small lidded basket", 4.63, "blankets"))):
         r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)

@@ -10,7 +10,7 @@ import lived as L_
 import things as TH
 import paint as PT
 import woven as W
-from items import ITEMS
+from items import ITEMS, TITLES
 from lite import cover, craft, works
 from place import Room, Scene, Yard, islets, r3, spin
 from stock import AGA as P
@@ -135,8 +135,8 @@ def build():
     y = Yard("BookRaft", "The scholar's counter", (float(t[0])+1.9, float(t[1])-1.6, RAFT), (1.9, 1.5), "market", "store", "a scholar sells books that he has finished with", "the scholar of the first tower", (float(t[0])+1.2, float(t[1])-3.6))
     y.top("counter", q, 1.15, [1.9, .5, .7], .90)
     y.top("counter-under", q+spin(1.15) @ np.array([0, .12, 0]), 1.15, [1.8, .22, .42], .40)
-    y.goods("books", dict(on="counter"), "for sale", ITEMS["books"]+ITEMS["charts"][:1], "old mission books, ink, a pen, a candle", "full")
-    y.goods("more", dict(on="counter-under"), "stores", ITEMS["volumes"], "what he has not priced yet", "full")
+    y.goods("books", dict(on="counter"), "for sale", TITLES["stall"][:4]+ITEMS["scholar"][:3], "old mission books, ink, a pen, a candle", "full")
+    y.goods("more", dict(on="counter-under"), "stores", TITLES["stall"][4:]+ITEMS["charts"][:1], "what he has not priced yet", "full")
     y.store("jar", "tall jar", (float(t[0])+2.2, float(t[1])+.9), 0., "lamp oil")
     y.store("jar2", "tall jar", (float(t[0])+2.75, float(t[1])+1.05), .8, "drinking water")
     y.store("jar3", "tall jar", (float(t[0])+2.45, float(t[1])+1.5), 2., "ink stock")
@@ -254,7 +254,7 @@ def tower_room():
     r.door("tower-hatch", (.95, .72, .06), 2.5, "LeafHatch", "down to the bell", partner="bell-sleeve", kind="trap")
     m.add(A.well(P, seed=3, ladder=False, deep=.01, collar=.10), (.95, .72, .0), 0., .84)
     r.add(PT.panel(P, 1.5, 1.7, 5, "sails"), (-1.38, .55, 0), 1.25)
-    r.add(F.round_shelf(P, TOWER["r"]-.24, 2.45, 3.45, (.36, .63, .90, 1.17), .37, 3, radius=lambda z: 2.17-.10*z), (0, 0, 0), 0., id="shelf")
+    r.add(F.round_shelf(P, TOWER["r"]-.24, 2.45, 3.45, (.36, .72, 1.08), .37, 3, radius=lambda z: 2.17-.10*z), (0, 0, 0), 0., id="shelf")
     r.add(F.berth(P, 1.75, .74, .34, 6), (-.35, 1.52, 0), .12, id="bed")
     r.add(F.round_desk(P, 5, .92, .46, .62), (1.58, -.36, 0), -.24-TAU/4, id="table")
     T = W.Turn(TOWER["r"]-.24, 4.76, "dome")
@@ -270,8 +270,8 @@ def tower_room():
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.9, -.85, 2.75), .7)
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
-    lots(r, "shelf", ("volumes", "charts", "volumes"), "mission books they have finished with, some with a lesson in them", "for sale")
-    r.goods("high-books", dict(on="high.tier0"), "household", ITEMS["books"]+ITEMS["curios"][:2], "books he will not sell, a shell and a candle end", "full")
+    lots(r, "shelf", TITLES["tower"], "mission books they have finished with, some with a lesson in them", "for sale")
+    r.goods("high-books", dict(on="high.tier0"), "household", TITLES["tower"][:3]+ITEMS["books"][-1:]+ITEMS["curios"][:1], "books he will not sell, a shell and a candle end", "full")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "full")
     r.stand("chest", "small lidded basket", -.42, "scrolls of calm and of fear, written while the buyer waits", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.stand("jar", "tall jar", -2.66, "lamp oil", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
@@ -281,18 +281,32 @@ def tower_room():
     return r
 
 
-def lots(r, shelf, kinds, why, goods="household", skip=(), books=.88):
-    """The bays of a round shelf: most hold old books corded together, which are part of the shelf, with something loose beside them; the rest hold only loose things,
-    one kind to a board."""
-    g = np.random.default_rng(len(shelf)*7+len(r.reserves))
+def lots(r, shelf, titles, why, goods="household", skip=()):
+    """The bays of a round shelf. Most of it is old books past reading, corded in rows or piled, which are part of the shelf; in every other bay a real one, chosen by its
+    title, stands clear of them where a hand would reach; a few bays hold a shell, a skull, rolled charts."""
+    g, n = np.random.default_rng(len(shelf)*7+len(r.reserves)), 0
     for q in [q for q in r.reserves if q["id"].startswith(shelf+".")]:
         k, i = map(int, q["id"].split(".")[1].split("-"))
         if (k, i) in skip:
             r.left.append(dict(id=q["id"], at=q["id"], why="its books are out"))
             continue
         (x, y, z, a), (w, d, h) = q["position"], q["extent"]
-        kind = kinds[(k+i) % len(kinds)] if (k+i) % 3 else kinds[0]
-        r.goods("on-"+q["id"].replace(".", "-"), dict(on=q["id"]), goods, ITEMS[kind], why, ("full", "full", "some", "full")[(k*3+i) % 4])
+        kind = g.random()
+        if kind < .80:
+            l = w*(g.uniform(.86, .96) if (k+i) % 2 else g.uniform(.34, .46))
+            s = 1 if g.random() < .5 else -1
+            c = spin(a) @ np.array([s*(w-l)/2, .04, 0])
+            r.mesh.add((F.laid_books if g.random() < .34 else F.old_books)(P, l, min(.29, h-.05), .20, int(g.integers(999))), (x+c[0], y+c[1], z), a, tint=.62)
+            c = spin(a) @ np.array([-s*l/2, 0, 0])
+            q["position"][:2], q["extent"][0] = r3([x+c[0], y+c[1]]), round(w-l-.02, 3)
+            if q["extent"][0] < .24:
+                r.left.append(dict(id=q["id"], at=q["id"], why="old books fill it from end to end"))
+                continue
+            items = [titles[n % len(titles)]]
+            n += 1
+        else:
+            items = ITEMS["curios" if g.random() < .5 else "charts"]
+        r.goods("on-"+q["id"].replace(".", "-"), dict(on=q["id"]), goods, items, why, "full" if len(items) == 1 else "some")
 
 
 def bell_room():
@@ -301,11 +315,11 @@ def bell_room():
     r.door("bell-sleeve", *ends[0], "LeafPaint", "up the ladder to the tower", partner="tower-hatch")
     m.add(B.stopped(P, .56, 3), W.spin(2.62)*(rad(.98)-.02)+[0, 0, .98], 2.62-TAU/4)
     for i, (a0, a1) in enumerate(((-.62, .95), (1.18, 1.98), (3.04, 3.92))):
-        r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.16, .43, .70, .97, 1.24, 1.51) if i != 1 else (1.16, 1.40, 1.64), .39, i, radius=rad), id=f"case{i}")
-        lots(r, f"case{i}", ("volumes", "volumes", "charts", "curios"), "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
+        r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.16, .52, .88, 1.24, 1.60) if i != 1 else (1.10, 1.46), .39, i, radius=rad), id=f"case{i}")
+        lots(r, f"case{i}", TITLES["bell"][i*5:]+TITLES["bell"][:i*5], "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
     r.add(F.round_desk(P, 3, 1.05, .52, .68), (0, 1.52, 0), 0., id="desk")
     r.litter(P, 26, lambda g: (float(g.uniform(-1.6, 1.6)), float(g.uniform(-1.5, 1.3))), 6, .35)
-    r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "full")
+    r.goods("open-book", dict(on="desk"), "papers", TITLES["bell"][6:7]+ITEMS["scholar"][:3], "a book half copied, a pen, ink and a cup", "full")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")
     m.add(F.strings(P, 4, .5, .6, 6, "bell"), (.75, -1.0, 2.35), .5)
@@ -349,7 +363,7 @@ def rider_room():
         r.add(F.berth(P, 1.95, .84, .36, i), spin(q) @ np.array([3.45, 0, 0]), q-TAU/4, id=f"bed{i+1}")
     r.add(F.bench(P, 1.7, .46, .40, 4), spin(-.62) @ np.array([3.3, 0, 0]), -.62-TAU/4, id="bench1")
     r.add(PT.panel(P, 1.9, 1.7, 9, "steps"), spin(4.02) @ np.array([2.75, 0, 0]), 4.02+.35)
-    r.stores(P, .30, 3.30, 8, 5)
+    r.stores(P, 1.12, 3.35, 8, 5)
     r.stores(P, 3.20, 3.70, 2, 5)
     m.add(L_.rolls(P, 5, 1.5, .11, 9), spin(-.10) @ np.array([2.75, 0, 0]), -.10-TAU/4+.2)
     r.stores(P, -.34, 3.72, 5, 4)

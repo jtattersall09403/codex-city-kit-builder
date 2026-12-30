@@ -14,9 +14,9 @@ Shows: reed-island. Price: 0.000.
 
 **Taken**: houses of reed on rafts with boats, lamps on floats and a hung mast; low sun on still water.
 
-**Left out**: the thatched cone with a finial, and the lamps' paper shades.
+**Left out**: the thatched cone with a finial, and the lamps' paper shades; open doorways with a curtain: every house here has a door that shuts; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## moot-longhouse.jpg
 
@@ -26,9 +26,9 @@ Shows: MootRoom. Price: 0.000.
 
 **Taken**: arches of bound reed as thick as a body, a lattice end wall with the day behind it, bundles for seats, a well with a rolled rim.
 
-**Left out**: the bare floor boards.
+**Left out**: the bare floor boards; ferns and standing water on the floor: this hall is lived in and dry; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## woven-hall-inside.jpg
 
@@ -38,9 +38,9 @@ Shows: RibHall. Price: 0.000.
 
 **Taken**: how full a lived hall is: goods hung from the roof, shelves on ropes, jars and baskets in groups, light through the wall in patches.
 
-**Left out**: its square trapdoor and its painted board, which belong to other peoples.
+**Left out**: its square trapdoor and its painted board, which belong to other peoples; its wattle walls and thatch: these hunters roof with hides over the beast's own ribs; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## book-bells.jpg
 
@@ -52,9 +52,9 @@ Shows: book-bells. Price: 0.054.
 
 **Taken**: hides sewn and patched, mud splashed up the foot, lines from roof to roof, growth in front and behind.
 
-**Left out**: the weeping willows, and the haze, which is the hour's and not the kit's.
+**Left out**: the weeping willows, and the haze, which is the hour's and not the kit's; plank slats on the right tower; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## tower-room.jpg
 
@@ -66,9 +66,9 @@ Shows: TowerRoom. Price: 0.048.
 
 **Taken**: the high shelf, the drying sheets, scrolls and pots at the desk's foot, paint walked into the mat.
 
-**Left out**: the ladder standing up out of the hatch: the hatch is a door of ours.
+**Left out**: the ladder standing up out of the hatch: the hatch is a door of ours; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## bell-room.jpg
 
@@ -80,9 +80,9 @@ Shows: BellRoom. Price: 0.073.
 
 **Taken**: coils, the border between two ribs of clay, the second mouth.
 
-**Left out**: the open stair in the mouth: the place says that this way is lashed shut, so ours is.
+**Left out**: the open stair in the mouth: the place says that this way is lashed shut, so ours is; daylight or a lit stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## rider-room.jpg
 
@@ -94,9 +94,9 @@ Shows: RiderRoom. Price: 0.057.
 
 **Taken**: rafts of peeling plank with reed between, masks, the trestle and its pots, bedding.
 
-**Left out**: the ring of round stones about the fire.
+**Left out**: the ring of round stones about the fire; the bed under the stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## leviathan-camp.jpg
 
@@ -108,9 +108,9 @@ Shows: leviathan-camp. Price: 0.060.
 
 **Taken**: skull, neck, outer ribs, patched hides on wall and end, worked mud.
 
-**Left out**: puddles, which the game's own ground gives.
+**Left out**: puddles, which the game's own ground gives; the exact skull: ours is a crocodile-snouted leviathan; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## hunters-hut.jpg
 
@@ -122,9 +122,9 @@ Shows: HuntersHutRoom. Price: 0.056.
 
 **Taken**: the rail of gear, the hung catch, pelts on the beds, the little frame, the litter.
 
-**Left out**: bow and quiver, which are the game's own things and lie as goods.
+**Left out**: bow and quiver, which are the game's own things and lie as goods; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## lantern-inn.jpg
 
@@ -136,9 +136,9 @@ Shows: lantern-inn. Price: 0.056.
 
 **Taken**: sewn panels, darker edges, gear on the raft, growth about it.
 
-**Left out**: the verdigris: the cap stays dark brass.
+**Left out**: the verdigris: the cap stays dark brass; broken planks: the landing is in daily use; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## lantern-room.jpg
 
@@ -150,9 +150,9 @@ Shows: LanternRoom. Price: 0.049.
 
 **Taken**: bedding, hides between sleepers, drum seats, washing on the rail, gourds over the counter.
 
-**Left out**: the soup pot on the lamp's own foot.
+**Left out**: the soup pot on the lamp's own foot; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## hull-store.jpg
 
@@ -164,9 +164,9 @@ Shows: HullStore. Price: 0.060.
 
 **Taken**: strakes, a loose floor over black water, hides cut as hides, rolls, coils, oars overhead.
 
-**Left out**: the ladder in the middle: the way up is the door at the end.
+**Left out**: the ladder in the middle: the way up is the door at the end; an open hatch over the middle; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## tower-and-shell.jpg
 
@@ -178,9 +178,9 @@ Shows: tower-and-shell. Price: 0.054.
 
 **Taken**: courses of cane in relief, the patch, weed on the shell, nets and creels.
 
-**Left out**: the second fence in the foreground.
+**Left out**: the second fence in the foreground; holes in the shell dome that show its wattle: this one is kept up; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## tower-hall.jpg
 
@@ -192,9 +192,9 @@ Shows: TowerHall. Price: 0.055.
 
 **Taken**: the flood line, blankets and tokens, sheaves, the hung boat, ladders.
 
-**Left out**: the third shelf ring near the floor, which would leave no way round.
+**Left out**: the third shelf ring near the floor, which would leave no way round; bunks on the floor: the families sleep on the shelves above the flood; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## basket-room.jpg
 
@@ -206,9 +206,9 @@ Shows: BasketRoom. Price: 0.049.
 
 **Taken**: nets, smoker, hide, blankets, light in the well.
 
-**Left out**: boots on the table, which are goods.
+**Left out**: boots on the table, which are goods; patchwork covers; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## shell-room.jpg
 
@@ -220,9 +220,9 @@ Shows: ShellRoom. Price: 0.056.
 
 **Taken**: the pearl band, the lit bed, baskets, ladder, shell heaps.
 
-**Left out**: the shelf of jars at the left, where the door is.
+**Left out**: the shelf of jars at the left, where the door is; planks laid over the reed; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**: 
+**Held against it**: short. not yet held square by square
 
 ## home-room.jpg
 
@@ -234,6 +234,6 @@ Shows: HomeRoom. Price: 0.055.
 
 **Taken**: bedding, shelf, lines, pegs, the new sheaf, litter.
 
-**Left out**: pillows of cloth: they lay their heads on rolled mats.
+**Left out**: pillows of cloth: they lay their heads on rolled mats; two-coloured rags for bedding: these people weave a bordered blanket; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them.
 
-**Rounds**:
+**Held against it**: short. not yet held square by square

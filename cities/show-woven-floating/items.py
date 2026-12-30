@@ -29,6 +29,17 @@ ITEMS = dict(
     pearl=[S+"0EBA03", K+"0B7A9B", BOWL, B+"0FA8E5", S+"01397E"],
     trade=[S+"0F2012", K+"0A3262", S+"01397E", S+"0B9BE0", B+"64C0F6"],
 )
+KM = "King of the Murkmire.esp:"
+TITLES = dict(                                              # real books, chosen by title (kits/core/furnish/books.jsonl), for who reads there
+    bell=[KM+q for q in ("08EABF", "198C1B", "332E47", "332E48", "332E49", "4E560D", "198C1C", "9849AC", "9849A7", "9849AB", "03B71C", "03B71D", "03B71E", "332E4A", "332E4B", "9849A6", "9849A9")]+[S+"01AFB3"],       # the missions' books on the marsh and its people, sermons, a primer of Jel
+    tower=[KM+q for q in ("9849B2", "9849B3", "9849B4", "9849AA", "9849A8", "72AF2A", "51DEBE")],                    # what a scholar of the marsh keeps by his own bed
+    stall=[KM+q for q in ("9849AD", "9849AE", "9849AF", "97F844", "97F845")]+["Dawnguard.esm:006925"],              # what travellers buy: adventures, cookery, a play
+    inn=[KM+q for q in ("03B71F", "13C355", "97F846")],
+)
+_B = {json.loads(l)["id"] for l in (ROOT/"kits/core/furnish/books.jsonl").read_text().splitlines() if l.strip()}
+bad = [i for v in TITLES.values() for i in v if i not in _B]
+if bad:
+    raise SystemExit(f"no such book: {bad}")
 _H = json.loads((ROOT/"kits/core/furnish/held.json").read_text())["things"]
 bad = [i for v in ITEMS.values() for i in v if i not in _H]
 if bad:

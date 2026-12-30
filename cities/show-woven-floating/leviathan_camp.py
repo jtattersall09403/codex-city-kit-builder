@@ -153,7 +153,7 @@ def build():
             n += 1
     for i in range(60):                                     # the river's own growth along the false bank's foot
         x = -14+22.5*i/59+float(g.uniform(-.4, .4))
-        y = float(np.interp(x, [-15., -10.6, -5.4, 0., 5.4, 9.8], [-9.6, -12.0, -13.2, -13.1, -11.8, -9.4]))+float(g.uniform(-.5, .3))
+        y = float(np.interp(x, [-15., -10.6, -5.4, 0., 5.4, 9.8], [-10.9, -13.3, -14.5, -14.4, -13.1, -10.7]))+float(g.uniform(-.5, .3))
         z = float(shore(x, y))
         if z < .2:
             sc.plants.append(dict(id=f"foot{i}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(1.2, 2.4)), 2), turn=0.))
@@ -375,7 +375,7 @@ def rib_hall():
             c, R_ = np.array([x, y, 0]), spin(a)
             L_.pelt(m, P, lambda px, py, c=c, R_=R_: c+R_ @ np.array([.25+py, px, .415+.02*math.sin(px*9)*math.sin(py*7)-.8*max(0, -px-.40)]), 1.05, 1.30, (.46, .30, .19), i, lambda px, py: Z)
     on = lambda u, s, z: (lambda k: path.skin("loaf")[0](u, k if s > 0 else 1-k)-path.skin("loaf")[1](u, k if s > 0 else 1-k)*.13)(W._height_s(path, "loaf", u, z))
-    for i, (u, s, what) in enumerate(((.18, 1, ("coil", "bag", "teeth")), (.34, 1, ("net", "coil", "gourd")), (.60, 1, ("bag", "coil", "teeth")), (.84, 1, ("coil", "bark", "bag")), (.66, -1, ("teeth", "bag", "coil")), (.92, -1, ("net", "coil")))):
+    for i, (u, s, what) in enumerate(((.18, 1, ("coil", "bag", "teeth")), (.27, 1, ("net", "coil")), (.60, 1, ("bag", "coil", "teeth")), (.84, 1, ("coil", "bark", "bag")), (.66, -1, ("teeth", "bag", "coil")), (.92, -1, ("net", "coil")))):
         p, f, l, w, h = path.at(u)
         m.add(L_.pegs(P, 1.25 if len(what) == 3 else .85, what, i), on(u, s, 1.72), math.atan2(l[1]*s, l[0]*s)-TAU/4)
     for i, (u, s) in enumerate(((.585, 1), (.75, -1))):      # what they are proudest of, pegged to the wall

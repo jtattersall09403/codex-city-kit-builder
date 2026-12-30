@@ -79,10 +79,13 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
         for i in range(round(s[-1]/.52)):                   # then sheaves stood against it, each tied twice, none as high as the next
             t = float(np.clip((i+.5+g.uniform(-.25, .25))*s[-1]/round(s[-1]/.52), .05, s[-1]-.05))
             o, p = np.cross(way(t), Z)*side, at(t)
-            H, w, q_ = top(t, side)*g.uniform(.66, .98), g.uniform(.25, .35), way(t)*g.uniform(-.16, .16)
+            H, w, q_ = top(t, side)*g.uniform(.58, 1.04), g.uniform(.25, .35), way(t)*g.uniform(-.16, .16)
             c = leaf*g.uniform(.62, 1.10)
             cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=6, col=c, rope=0, pinch=.84, seed=seed*31+i)
             tip = p+o*thick*.36+Z*(H-.12)+q_
+            for z_ in (.27, .60):                           # tied twice, hard, a hand's breadth of cord
+                c_ = p+o*thick*(.45-.05*z_)+Z*H*z_+q_*z_*.9
+                craft.turns(m, c_, unit(Z+q_*.3), w*1.72, w*1.72, 3, .014, F)
             for z_ in (.12, .52):                           # loose stalks down its face, that break its outline
                 b_ = p+o*(thick*.42+w*.40)+Z*H*z_+q_*z_
                 cover.fringe(m, b_-way(t)*w*.8, b_+way(t)*w*.8, unit(-Z+way(t)*g.uniform(-.12, .12)), g.uniform(.8, 1.2), o, F, c*g.uniform(.7, 1.35), g)

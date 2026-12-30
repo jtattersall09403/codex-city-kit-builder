@@ -67,11 +67,11 @@ def build():
     T_, g_s = W.Turn(SHELL["r"], SHELL["h"], "dome"), np.random.default_rng(12)
     for i in range(74):
         a_, z_ = g_s.uniform(0, TAU), g_s.uniform(.25, 3.7)
-        if abs(math.remainder(a_, TAU)) < .34 or min(abs(math.remainder(a_-q, TAU)) for q in (2.3, -2.3)) < .24 and 1.0 < z_ < 2.5:
+        if abs(math.remainder(a_, TAU)) < .34 or min(abs(math.remainder(a_-q, TAU)) for q in (2.3, -2.3)) < .42 and .7 < z_ < 2.8:
             continue
         t_ = T_.height(z_)
         o_ = T_.out(a_, t_)
-        TH.valve(grown, P, T_.at(a_, t_, .15), o_, (T_.at(a_, max(.0, t_-.03))-T_.at(a_, t_))*(1+t_)+W.spin(a_+TAU/4)*g_s.uniform(-.07, .07), g_s.uniform(.08, .16), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
+        TH.valve(grown, P, T_.at(a_, t_, .11), o_, (T_.at(a_, max(.0, t_-.03))-T_.at(a_, t_))*(1+t_)+W.spin(a_+TAU/4)*g_s.uniform(-.07, .07), g_s.uniform(.08, .16), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
     TH.moss_on(grown, P, [T_.at(q, .02, .26) for q in np.linspace(.4, TAU-.4, 30)], 60, 4, (.12, .34))
     TH.moss_on(grown, P, [T_.at(q, T_.height(1.1+.5*math.sin(q*5)), .26) for q in np.linspace(.5, TAU-.5, 30)], 34, 8, (.10, .26))
     sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
@@ -249,7 +249,7 @@ def broken(P):
     cover.scales(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.skin, size=.46, seed=8, out=out, col=(.92, .92, .86), under=.30)
     g = np.random.default_rng(21)                           # great shells among the small, some turned, some broken off short; and what grows in the wet between them
     for i in range(46):
-        a_, z_ = g.uniform(0, TAU), g.uniform(.15, 2.7)
+        a_, z_ = g.uniform(0, TAU), g.uniform(.12, .95)
         t_ = T.height(z_)
         TH.valve(m, P, T.at(a_, t_, .16), T.out(a_, t_), (T.at(a_, max(.0, t_-.03))-T.at(a_, t_))+W.spin(a_+TAU/4)*g.uniform(-.06, .06), g.uniform(.08, .17), i, np.array((.92, .80, .68))*g.uniform(.38, 1.05))
     TH.moss_on(m, P, [T.at(q, .02, .26) for q in np.linspace(0, TAU, 30)], 70, 4, (.14, .40))
