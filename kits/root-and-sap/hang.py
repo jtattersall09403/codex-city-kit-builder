@@ -225,10 +225,11 @@ def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.), both=False):
         X = np.stack([P-o, P+o])
         sheet(M, FIBRE.mat, X, UV, np.broadcast_to(up, X.shape), col)
         return
-    h = unit(np.cross(e, o)+1e-12)          # each face stands a hair off the blade on its own side, or the one that looks away shows through it, black
+    UV = np.stack([np.stack([0*s+k, 0*s+k+.05]), np.stack([s, s])], -1)          # two faces of a one-sided sheet: on a two-sided one the face that looks away shows through, black
+    h = unit(np.cross(e, o)+1e-12)
     h = h*(np.sign((h@up)[len(P)//2]) or 1.)
     for q in (1, -1):
-        X = np.stack([P-o, P+o])+h*q*.0025
+        X = np.stack([P-o, P+o])
         n = len(P)
         a = np.arange(n-1)
         t = np.concatenate([np.stack([a, a+1, a+1+n], 1), np.stack([a, a+1+n, a+n], 1)])
@@ -236,7 +237,7 @@ def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.), both=False):
         f = np.cross(Y[t[:, 1]]-Y[t[:, 0]], Y[t[:, 2]]-Y[t[:, 0]])
         w_ = (f*(h[t[:, 0] % n]*q)).sum(1) < 0
         t[w_] = t[w_][:, ::-1]
-        M.tris(FIBRE.mat, Y[t], V[t], np.clip(np.broadcast_to(np.asarray(col, float), 3), 0, 1), np.broadcast_to(up, (len(t), 3, 3)))
+        M.tris(rk.FLESH, Y[t], V[t], np.clip(np.broadcast_to(np.asarray(col, float), 3), 0, 1), np.broadcast_to(up, (len(t), 3, 3)))
 
 
 def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75, forks=4, off=.02, top=.97, across=1.):
