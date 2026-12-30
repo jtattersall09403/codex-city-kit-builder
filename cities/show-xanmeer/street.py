@@ -86,6 +86,8 @@ def outdoors():
     P.put(outside.channel, (fx, Y2-.9, z), -math.pi/2, L=round(Y2-.9-(Y1+.6), 4), w=w0, spout=True); P.put(outside.fall, (fx, Y1-.2, Q), 0., w=w0-.1, h=S+.1, tag='game'); P.falls.append(dict(id='lower', at=[fx, Y1-.4, Q+S+.1], high=S, wide=w0, turn=0.)); P.put(outside.channel, (fx, Y1-.9, Q), -math.pi/2, L=round(Y1-.9-(RIVER+.6), 4), w=w0, spout=True); P.put(outside.fall, (fx, RIVER-.2, -1.6), 0., w=w0-.1, h=Q+1.7, tag='game')
     for y, zz, d in ((Y1, Q, 5.5), (Y2, z, 5.5)):       # the back and the bed of the slot
         P.wall((WF[0], y+1.3), (WF[1], y+1.3), zz, S-.1, kind='sleeper', band=None, plinth=False); P.put(outside.paving, (WF[0], y+.9, zz+S), 0., w=round(WF[1]-WF[0], 4), d=round(d+3.3-.9, 4), seed=4); P.put(fittings.basin, (fx, y-.62, zz), 0., w=1.75, d=1.3)
+    for ya, yb, zz in ((o-2.5*U-1.75, Y2+.6, z3), (Y2-.9, Y1+.6, z), (Y1-.9, RIVER+.6, Q)): P.put(outside.stream, (fx, ya, zz+.20), -math.pi/2, L=round(ya-yb+.9, 4), w=w0+.06, tag='game')
+    for y, zz in ((Y1, Q), (Y2, z)): P.put(outside.stream, (fx-.66, y-.62, zz+.38), 0., L=1.32, w=.88, tag='game')
     for y, zz in ((RIVER+4.0, Q), (Y1-3.2, Q), (Y1+6.9, z), (Y3+.2, z3)): P.put(outside.crossing, (fx, y, zz), 0., w=w0)
     # what is grown and kept on the roofs
     beds = [(-9.2, Y1+1.35, z, 3.4), (-7.2, Y1+3.6, z, 1.6), (-1.6, Y1+1.35, z, 3.0), (1.4, Y1+1.35, z, 2.4), (7.4, Y1+1.35, z, 3.6), (9.7, Y1+3.4, z, 1.8), (-9.2, Y2+1.35, z3, 3.2), (-5.6, Y2+1.35, z3, 2.8), (-1.8, Y2+1.35, z3, 2.6), (1.4, Y2+1.35, z3, 2.6), (9.5, Y2+1.4, z3, 2.2), (9.5, Y2+3.4, z3, 2.2), (-9.4, Y3+1.35, z3+S, 2.4), (-6.8, Y3+1.35, z3+S, 2.4), (8.6, Y3+4, z3, 3.4), (8.6, Y3+6.2, z3, 3.4), (8.6, Y3+8.4, z3, 3.4)]
@@ -95,7 +97,7 @@ def outdoors():
         for k in range(int(n*1.7)): P.plants.append(dict(id=f'roof-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'leafy', 'shrub')[(i+k) % 4], at=[round(x*U+(k+.5-int(n*1.7)/2)*U/1.7, 2), round(y+r.uniform(-.12, .12), 2), round(zz+.36, 2)], tall=round(r.uniform(.66, 1.05), 2)))
     for x, y, zz in ((-8.4, Y1+3.9, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
     for x, y, zz, w_, l_, dye, q in ((9.0, Y1+3.6, z, 3.4, 2.6, 'red', 1), (-3.6, Y2+3.4, z3, 3.4, 2.6, 'jade', 2), (-3.0, Y3+5.0, z3, 4.0, 3.0, 'straw', 3)): P.put(shade, (x*U, y, zz), .0, w=w_, l=l_, dye=dye, seed=q)
-    P.put(ladder, (-5.55*U, Y3-.25, z3), math.pi, h=S)
+    P.put(outside.wall_creeper, (-10.4*U, Y3+3*U+.1, z3+.5), math.pi, L=3.2, h=S, seed=4, full=.8) if False else None; P.put(ladder, (-5.55*U, Y3-.25, z3), math.pi, h=S)
     # the flanks, where no house shows its side
     for s in (-1, 1):
         for y, zz, n in ((Y1+3*U, Q, 1.8), (Y2+3*U, z, 1.85)): P.put(outside.tier, (s*W, y if s > 0 else y+n*U, zz), s*math.pi/2, L=u(n), h=S, who='sleeper')
@@ -136,8 +138,8 @@ def sleepers():
     n = WF[0]/U+3.4; P, x = room('SleepersHouse', n, (.30,), ((.62, 1.15, .62, .82), (.85, 1.15, .62, .82)), seed=41, n=dict(niches=tuple((v, 1.0, .5, .5, .3) for v in (1.5, 4.6, 7.8, 9.6)))); L, d = P.L, P.d
     P.door('sleepers-in', (x, 0, 0), math.pi, 'out to the quay')
     for i, a in enumerate((1.55, 4.5, 7.45)): P.put(fittings.bed_ledge, (a, d, 0), 0., L=2.6, seed=1+i, as_=f'ledge-{i+1}', role='berth')
-    P.put(fittings.hearth, (6.3, 1.75, 0), 0., w=1.35); P.put(fittings.bench, (0, 2.0, 0), math.pi/2, L=2.0, as_='seat-1', role='seat'); P.put(fittings.shelf, (L, 2.75, 0), -math.pi/2, L=2.0, boards=3, as_='shelf-1')
-    P.use('cook', (6.3, .72, 0), (1.2, .7), 'supper'); P.use('sleep', (4.3, d-1.75, 0), (6., .8), 'sleep'); P.use('sit', (8.3, 2.0, 0), (1.4, 1.4), 'supper'); P.info.update(title="The sleepers' house", about='Three quarrymen sleep here on ledges of stone, each with a neck-stone that has worn to his shape.', holder='the quarrymen', who='three quarrymen', sleeps=3, gives=[dict(kind='training', what='two-handed weapons to Journeyman, from the oldest of the three', new=True, at=['seat-1']), dict(kind='container', what='a locked chest at the foot of a ledge', new=True, at=['chest'])], people=[dict(who='the oldest quarryman', at='table', side='front', does='rests')], lives=[dict(who=w, use='berth', at=f'ledge-{i+1}') for i, w in enumerate(('the oldest quarryman', 'his brother', 'the apprentice'))])
+    P.put(fittings.hearth, (6.55, 1.9, 0), 0., w=1.35); P.put(fittings.bench, (0, 2.0, 0), math.pi/2, L=2.0, as_='seat-1', role='seat'); P.put(fittings.shelf, (L, 2.75, 0), -math.pi/2, L=2.0, boards=3, as_='shelf-1')
+    P.use('cook', (6.55, .8, 0), (1.2, .7), 'supper'); P.use('sleep', (4.3, d-1.75, 0), (6., .8), 'sleep'); P.use('sit', (8.5, 2.0, 0), (1.4, 1.4), 'supper'); P.info.update(title="The sleepers' house", about='Three quarrymen sleep here on ledges of stone, each with a neck-stone that has worn to his shape.', holder='the quarrymen', who='three quarrymen', sleeps=3, gives=[dict(kind='training', what='two-handed weapons to Journeyman, from the oldest of the three', new=True, at=['seat-1']), dict(kind='container', what='a locked chest at the foot of a ledge', new=True, at=['chest'])], people=[dict(who='the oldest quarryman', at='table', side='front', does='rests')], lives=[dict(who=w, use='berth', at=f'ledge-{i+1}') for i, w in enumerate(('the oldest quarryman', 'his brother', 'the apprentice'))])
     P.views = {'in the sleepers\' house': ((x-1.6, .6, 1.65), (7.4, d, .8), 16), 'from the ledges': ((L-.7, d-1.5, 1.6), (1.5, .8, .9), 16)}; return P
 
 

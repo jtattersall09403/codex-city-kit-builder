@@ -52,7 +52,7 @@ def outdoors():
     # the five gods at the north lip, tipped towards the drop, and the ones already down
     Y = TOPS[0][1]/2*U+1.35
     for i, (x, a, l) in enumerate(IDOLS): P.put(carved.idol, (x*U, Y, -.10), a, h=4.9, pose=('knees', 'bowl', 'knees', 'broken', 'bowl')[i], lean=l, roll=(-.03, .04, -.02, .05, -.05)[i])
-    P.put(carved.idol, (1.6*U, .9*U, -3*B+1.0), 2.2, h=4.4, pose='knees', lean=1.42, roll=.1); P.put(ruins.tumble, (.2*U, 1.6*U, -3*B), .3, n=12, w=4.6, d=3.0, seed=3, big=1.0)
+    thrown(P, (1.15*U, 1.2*U, -3*B), 2.62, h=4.4, pose='knees', lean=-1.72, roll=.05); P.put(ruins.tumble, (.2, -.9, -3*B), 1.1, n=8, w=2.4, d=1.6, seed=6, big=.6); P.put(ruins.tumble, (.2*U, 1.6*U, -3*B), .3, n=12, w=4.6, d=3.0, seed=3, big=1.0)
     # the yard: cut blocks, a sledge way, the crane at the lip
     X = e0+3.2; P.put(outside.crane, (e0+2.6, 2.2*U, 0), math.pi)
     for x, y_, a, k in ((X+3.6, -4., .1, dict()), (X+4.0, -7.4, -.2, dict(nx=2, nz=1, seed=2)), (-6.2*U, -TOPS[0][1]/2*U-3.2, .05, dict(seed=3)), (-5.2*U, -B*0-TOPS[0][1]/2*U+0-6.4, .3, dict(nx=2, ny=1, seed=4))): P.put(outside.blocks, (x, y_, float(land(np.array(x), np.array(y_)))-.04), a, **k)
@@ -74,8 +74,14 @@ def outdoors():
             p0, p1 = G(-n/2+.4, half-.35, zz), G(n/2-.4, half-.35, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
     for x, s, q in ((-7.1, 2.6, 1), (1.6, 2.2, 2), (7.2, 2.4, 3)): P.put(ruins.roots, (x*U, TOPS[0][1]/2*U, -B), 0., h=B, wide=s, n=7, r=.10, out=.8, trunk=False, seed=q)
     P.put(relics.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(relics.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); P.put(ruins.tumble, (-3.6*U, 2.0*U, -3*B), 1., n=9, w=3., d=2., seed=5, big=.8)
-    P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((8.0, -.6, -3*B+1.8), (4.0, 2.7, -3*B+.8), 20), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-3.4*U, 5.3*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
+    P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((-4.3, -3.0, -3*B+1.9), (.9, .5, -3*B+.8), 20), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-3.4*U, 5.3*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
     return P
+
+
+def thrown(P, at, yaw, **kw):
+    """A god that lies as it fell: its lowest point is a hand deep in what it fell on."""
+    from place import piece
+    low = piece(carved.idol, kw)[1].bounds()[0][2]; return P.put(carved.idol, (at[0], at[1], round(at[2]-low-.10, 3)), yaw, **kw)
 
 
 CW, CD = 5*U, 3.2*U
@@ -107,7 +113,7 @@ def hall():
     P.door('hall-in2', (HW/2, 0, 0), math.pi, 'out to the pit')
     # the largest sits at the far wall; the rest lie as they fell, with slabs laid over them for a way across
     P.put(carved.idol, (HW/2, HD-1.7, .28), 0., h=5.4, pose='bowl'); P.put(outside.paving, (HW/2-1.8, HD-3.6, .28), 0., w=3.6, d=3.4, seed=2); P.put(outside.kerb, (HW/2-1.8, HD-3.9, 0), 0., L=3.6, h=.28, w=.4, seed=2)
-    for x, y, z, a, h_, p, l, r_ in ((2.0, 5.0, .75, 1.9, 4.2, 'knees', 1.45, .0), (9.8, 5.6, .7, -2.3, 4.0, 'broken', 1.35, .1), (4.4, 7.6, .7, .4, 4.2, 'bowl', 1.5, .1), (8.6, 8.8, .6, 2.9, 3.8, 'knees', 1.4, -.1), (1.9, 9.6, .5, -.8, 3.8, 'broken', .9, .3)): P.put(carved.idol, (x, y, z), a, h=h_, pose=p, lean=l, roll=r_)
+    for x, y, z, a, h_, p, l, r_ in ((2.0, 5.0, -.75, 1.9, 4.2, 'knees', 1.45, .0), (9.8, 5.6, -.70, -2.3, 4.0, 'broken', 1.35, .1), (4.6, 7.9, .15, 2.9, 4.2, 'bowl', -1.70, .1), (8.6, 8.6, .10, 3.5, 3.8, 'knees', -1.68, -.1), (1.9, 9.6, -.5, -.8, 3.8, 'broken', .9, .3)): thrown(P, (x, y, z), a, h=h_, pose=p, lean=l, roll=r_)
     for x, y, n, q in ((6.4, 6.4, 14, 1), (2.6, 7.4, 10, 2), (10.8, 8.0, 10, 3), (7.0, 9.6, 8, 4)): P.put(ruins.tumble, (x, y, 0), q, n=n, w=4.2, d=3.2, seed=q, big=1.1)
     way = [(6.4, 3.0, 0.), (6.2, 5.0, .85), (6.5, 7.0, 1.05), (6.3, 9.0, .8), (6.4, 10.7, 0.)]
     for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):

@@ -44,12 +44,15 @@ def counter(L=2.4, d=.62, h=.94, who='sleeper', seed=1):
 
 
 def hearth(w=1.35, seed=1):
-    """A square hearth of kerb-stones on the floor, two higher ones to set a pot's bar on."""
-    m = Mesh(); R = random.Random(f'hearth{w}'); s = .24
-    for i in range(4): A = rot(i*math.pi/2); q = cuts(R, w-s, .62); [block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2, 0)), (b-a-.008, s, .14), A, .035, 'd', R=R, rough=.12) for a, b in zip(q, q[1:])]; m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
-    for g in (-1, 1): block(m, (g*(w/2-s/2), 0, .20), (s, .34, .44), None, .03, 'd', R=R); m.solid((g*(w/2-s/2), 0, .42), (s, .34, .44))
-    m.quad(SLAB, *[(x*(w/2-s), y*(w/2-s), .05) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .20); m.fire = ('hearth', (0, 0, .06), max(.85, w-2*s-.02)); return m
-
+    """A square hearth of field stones set on edge, blackened within, a bank of ash, and two flat stones to stand a pot's feet on."""
+    m = Mesh(); R = random.Random(f'hearth{w}{seed}'); s = .24
+    for i in range(4):
+        A = rot(i*math.pi/2); q = cuts(R, w-s, .36, .22)
+        for a, b in zip(q, q[1:]): block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2+R.uniform(-.015, .015), -.03)), (b-a-.012, s*R.uniform(.85, 1.02), .155*R.uniform(.82, 1.0)), A @ rot(R.uniform(-.10, .10), R.uniform(-.03, .03), R.uniform(-.04, .04)), .045, 'd', R=R, rough=.30, tone=np.array([.86, .80, .74])*R.uniform(.8, 1.))
+        m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
+    for g in (-1, 1): block(m, (g*(w/2-s*.45), g*.05, .055), (s*1.0, .34, .09), rot(g*.12, .05*g), .04, 'd', R=R, rough=.25, tone=np.array([.62, .56, .52]))
+    g = np.random.default_rng(seed); n = 9; r = w/2-s+.03; X, Y = np.meshgrid(np.linspace(-r, r, n), np.linspace(-r, r, n)); Z = .03+.05*np.clip(1-np.hypot(X, Y)/r, 0, 1)+.012*g.uniform(-1, 1, X.shape); C = np.clip(.30+.34*np.clip(np.hypot(X, Y)/r, 0, 1)+.10*g.uniform(-1, 1, X.shape), .1, 1)[..., None]*np.array([1., .97, .93]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*.9, C)
+    m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
 
 def shelf(L=1.8, boards=3, d=.34, gap=.46, foot=.52, seed=1):
     """Stone shelves on corbels, on a wall at y 0. The lowest is `foot` over the floor and `gap` clear under the next."""

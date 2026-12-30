@@ -36,10 +36,12 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
         x = .15+s*(L-.3); w = np.clip(1-abs(x-mid)/(half*.95), 0, 1)
         if t > .999: return x, deep+.45, h-.03
         t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
-    rubble(m, core, 12, 8)
+    rubble(m, core, 12, 8, tone=np.array([.52, .46, .38])*1.)
+    for i in range(int(11*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
+        t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.22, .52); block(m, (x, y-.02+R.uniform(0, .10), z-.10), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
     for i in range(int(9*spill*L/7)):                          # what came out of it
         far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
-        A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*.62), A, .04, '', R=R, rough=.25); hull(m, q)
+        A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.42); hull(m, q)
     for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
         if e-s > .3: hull(m, [(x, y, z) for x in (s, e) for y, z in ((-b, 0), (.9, 0), (-.05, h), (.9, h))])
     hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
@@ -50,7 +52,7 @@ def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
     m = Mesh(); R = random.Random(f'tumble{w}{d}{n}{seed}')
     for i in range(n):
         s = big*R.uniform(.45, 1.); r = R.random()**.7; a = R.uniform(0, 6.28); z = max(-.15*s, (.55-r)*big*1.0) if i > n//3 else -.12*s
-        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.9, 1.6), s*R.uniform(.6, 1.), s*.6), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .045, '', R=R, rough=.28))
+        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.65, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.38, .75)), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .05, '', R=R, rough=.42))
     return weather(m)
 
 
@@ -61,6 +63,7 @@ def portal(w=2.1, h=3.1, who='old', lintel='eye', teeth=0, seed=1, deep=1.1):
         z = 0.; x = s*(w/2+.52)
         block(m, (x+s*.03, 0, 0), (1.24, deep+.24, .32), None, .045, 'd', R=R, rough=.1); z = .32
         while z < h-.05: q = min(R.uniform(.55, .85), h-z); q = h-z if h-z-q < .3 else q; block(m, (x+R.uniform(-.015, .015)+s*.05*(1-z/h), R.uniform(-.015, .015), z), (1.02+.12*(1-z/h), deep+.10*(1-z/h), q-.006), None, .04, 'd', R=R, rough=.12); z += q
+        block(m, (x+s*.02, 0, .05), (.90, deep-.12, h-.06), None, .01, 'du', R=R, tone=.42)       # the heart of the pier, seen between its stones
         hull(m, [(x+i*.62, y*(deep/2+.1), k) for i in (-1, 1) for y in (-1, 1) for k in (0, h)])
         x0, y0, x1, y1 = look.PANEL[('keeper', 'tree', 'serpent', 'maze')[(seed+(s > 0)) % 4]]
         for f in (-1, 1): Q = [(x+f*a*-1*-.36, f*(deep/2+.075), b) for a, b in ((-1, .55), (1, .55), (1, .55+1.44), (-1, .55+1.44))]; Q = Q if f < 0 else [(2*x-q[0], q[1], q[2]) for q in Q]; Q = [(q[0], q[1], q[2]) for q in Q]; m.quad('XanRelief', *(Q if np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0 else Q[::-1]), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)] if np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0 else [(x0, y1), (x1, y1), (x1, y0), (x0, y0)], 1.1)
@@ -91,14 +94,14 @@ def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
 
 
 def roots(h=2.44, wide=3.4, n=11, r=.17, out=1.5, trunk=True, seed=1):
-    """The roots of a tree that has taken hold on a step: they grip its edge, run down its face and go in at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there."""
-    m = Mesh(); R = random.Random(f'roots{h}{wide}{seed}'); b = batter(h); col = (.60, .50, .37)
-    for i in range(n):
-        t = (i+.5)/n*2-1; x1 = t*wide/2+R.uniform(-.2, .2); x0 = t*.35; q = R.uniform(.55, 1.); far = R.uniform(.35, 1.)*out; w = lambda k: R.uniform(-k, k)
-        path = [(x0*.6, .62, h+.55*q), (x0, .30, h+.22), (x0+(x1-x0)*.25, -.05, h+.10), (x0+(x1-x0)*.38, -.32, h-.10), (x0+(x1-x0)*.55+w(.1), -.24, h*.72), (x0+(x1-x0)*.72+w(.16), -.22-b*.2, h*.48), (x0+(x1-x0)*.88+w(.16), -.22-b*.7, h*.22), (x1, -.40-b, .06), (x1+w(.3), -.40-b-far*.5, .03), (x1+w(.5), -.40-b-far, -.12)]
-        tube(m, craft.smooth_path(path, .34), r*q, r*q*.32, col, 5, seed=i+seed*50)
-        for j in range(2):                                     # finer ones that leave it and find their own way down
-            k = R.randrange(3, 6); p = np.array(path[k]); tube(m, craft.smooth_path([p, p+(w(.35), -.05, -h*.16), p+(w(.6), -.03-b*.3, -h*.34), (p[0]+w(.7), -.30-b, .0)], .45), r*.32*q, r*.10, col, 4, seed=i*7+j)
+    """The roots of a tree that has taken hold on a step: they grip its edge, wander down its face and go in at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there."""
+    m = Mesh(); R = random.Random(f'roots{h}{wide}{seed}'); b = batter(h); col = (.60, .50, .37); T = sorted((i+R.uniform(.2, .8))/n*2-1 for i in range(n))
+    for i, t in enumerate(T):
+        big = R.uniform(.45, 1.)*(1.15-.5*abs(t)); x1 = t*wide/2; x0 = t*.55; far = R.uniform(.35, 1.)*out; f0, f1, a0, a1 = R.uniform(0, 6.3), R.uniform(0, 6.3), R.uniform(.04, .16), R.uniform(.02, .08)
+        S = np.linspace(0, 1, 10); face = [(x0+(x1-x0)*s**.75+a0*math.sin(3.2*s*math.pi+f0)*s+a1*math.sin(8*s+f1)*s, -.27-b*s-.05*math.sin(5*s+f1)*(s > .1), (h-.12)*(1-s)+.05) for s in S]; e = np.array(face[-1])
+        path = [(x0*.7, .60, h+.50*big), (x0*.9, .28, h+.20), (x0, -.06, h+.12), (x0, -.27, h+.0), *face[1:], e+(R.uniform(-.12, .22)*np.sign(t+.01), -far*.4, -.01), e+(R.uniform(-.1, .5)*np.sign(t+.01), -far*.8, .0), e+(R.uniform(.0, .7)*np.sign(t+.01), -far, -.14)]
+        tube(m, np.array(path, float), r*big, r*big*.30, col, 5, seed=i+seed*50)
+        if i % 2: k = R.randrange(5, 9); p = np.array(path[k], float); g = R.choice((-1, 1)); tube(m, [p, p+(g*.12, -.03, -.16*h*.5), p+(g*.20, -.04-b*.1, -.16*h), (p[0]+g*.30, p[1]-.10-b*.2, max(-.05, p[2]-.42*h))], r*.34*big, r*.10, col, 4, seed=i*7)
     if trunk: a = np.linspace(0, math.tau, 13); m.lathe('XanRock', (0, .7, h-.05), [(.90, 0), (.58, .30), (.42, .80), (.33, 1.6), (.27, 2.4), (.24, 2.9)], 12, [.5, .55, .6, .6, .6, .6], wraps=2); P_, UV_, C_, N_ = m.parts['XanRock'][-1]; m.parts['XanRock'][-1] = (P_, UV_, C_*np.array([1., .80, .58]), N_); m.solid((0, .7, h+1.), (.9, .9, 2.1))
     return weather(m, damp=.6, green=.4)
 

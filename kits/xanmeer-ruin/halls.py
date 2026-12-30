@@ -79,6 +79,9 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
             if min(x1-x0, y1-y0) > .02 and not any(o[:, 0].min() < (x0+x1)/2 < o[:, 0].max() and o[:, 1].min() < (y0+y1)/2 < o[:, 1].max() for o, _ in H): m.solid(((x0+x1)/2, (y0+y1)/2, -thick/2), (x1-x0, y1-y0, thick))
     if state in ('shut', 'fallen', 'hung'):
         for i in range(4): A = i*math.pi/2; e = (hole/2+.16); v = np.array([math.cos(A), math.sin(A)])*e; block(m, (*(c+v), -.05), (.30, hole+(.62 if i % 2 == 0 else .02), .14), rot(A), .02, 'd', R=R)       # the raised rim
+    if state == 'hung':                                        # by two bronze straps on the edge it was hinged to, and a chain that caught it
+        from lite import craft
+        for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.36, .14, thick+.52), None, .012, '', 'XanMetal', .9, R); craft.chain(m, craft.sag((w/2-hole*.44, d/2+s*hole*.42, -thick+.02), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
     if state == 'hung': block(m, (w/2+hole/2-.12, d/2, -thick-hole+.1), (.24, hole-.1, hole-.1), rot(0, .10), .03, '', R=R, rough=.1)
     return m
 

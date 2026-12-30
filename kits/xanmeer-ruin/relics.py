@@ -34,7 +34,7 @@ def star_table(w=3.0, h=.34, basins=8, seed=1):
     m = Mesh(); R = random.Random(f'star{w}{seed}'); block(m, (0, 0, 0), (w, w, h-.02), None, .04, 'du', R=R); top = h
     for i in range(4): _band(m, 'fret', -w/2+.06, w/2-.06, .05, h-.12, -w/2-.012, A=rot(i*math.pi/2))
     a = np.linspace(0, math.tau, basins, endpoint=False)+math.pi/basins; r = w*.36; q = w*.075; H = [[(r*math.cos(b)+q*math.cos(c), r*math.sin(b)+q*math.sin(c), top) for c in np.linspace(0, math.tau, 8, endpoint=False)] for b in a]; e = w*.10; H.append([(x*e, y*e, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
-    m.poly(SLAB, [(x*w/2, y*w/2, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, 1.02, H)
+    m.poly(SLAB, [(x*w/2, y*w/2, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .80, H)
     for o in H:
         c = np.mean(o, 0); n = len(o); low = [(c[0]+(p[0]-c[0])*.8, c[1]+(p[1]-c[1])*.8, top-.022) for p in o]
         for i in range(n): j = (i+1) % n; m.quad(SLAB, o[j], o[i], low[i], low[j], None, .55) if np.cross(np.subtract(o[i], o[j]), np.subtract(low[i], o[j]))[:2] @ (c[:2]-np.array(o[i][:2])) > 0 else m.quad(SLAB, o[i], o[j], low[j], low[i], None, .55)
@@ -116,7 +116,7 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
     craft.member(m, (-w/2, -L*.50, .27), (w/2, -L*.50, .27), .07, .07, look.WOOD, 'beam0'); m.solid((0, 0, .1), (w, L, .2))
     if load:
         import carved
-        h = carved.head('reptile', .92, 1500); m.add(h, (0, .50, .20), 0.); m.hulls = []; m.solid((0, 0, .5), (.62, 1.05, .62)); [craft.turns(m, (0, y, .50), (0, 1, 0), .72, .66, 2, .016, look.REED, 'rope', up=(1, 0, 0)) for y in (.22, -.12)]
+        h = carved.head('reptile', .92, 1700, whole=True); m.add(h, (0, .50, .20), 0.); m.hulls = []; m.solid((0, 0, .5), (.62, 1.05, .62)); [craft.turns(m, (0, y, .50), (0, 1, 0), .72, .66, 2, .016, look.REED, 'rope', up=(1, 0, 0)) for y in (.22, -.12)]
     return m
 
 

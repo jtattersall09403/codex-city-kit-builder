@@ -286,7 +286,11 @@ def loom(k, i): [k.bar((x, y, 0), (x, y*.6, 1.7), .07) for x in (-.6, .6) for y 
 @kind('tanning frame')
 def tanning(k, i): [k.bar((x, 0, 0), (x*.94, .08, 1.7), .06) for x in (-.6, .6)]; [k.bar((-.68, .01+.06*(z > 1), z), (.68, .01+.06*(z > 1), z), .05) for z in (.18, 1.58)]; q = [(-.40, .02, .42), (.42, .02, .38), (.36, .07, 1.36), (-.38, .07, 1.40)]; k.sheet(*q, 'cloth', (.74, .58, .40)); k.sheet(*q[::-1], 'cloth', (.60, .44, .30)); [k.rope([p, r], .004, 1., 4, False) for p, r in zip(q, ((-.6, .02, .2), (.6, .02, .2), (.58, .07, 1.56), (-.58, .07, 1.56)))]
 @kind('grindstone wheel')
-def grindstone(k, i): k.turned((-.05, 0, .62), (1, 0, 0), [(0, .32), (.10, .32)], 'bone', 22, (.62, .60, .56), grain=False); k.round([(-.28, 0, .62), (.36, 0, .62)], .022, 'strap', 7, IRON); [k.bar((x, y, 0), (x, 0, .64), .06) for x in (-.18, .20) for y in (-.32, .32)]; k.bar((-.18, -.30, .08), (.20, -.30, .08), .05); k.round([(.36, 0, .62), (.36, 0, .45), (.46, 0, .45)], .014, 'strap', 6, IRON)
+def grindstone(k, i):
+    """A wheel of stone in a long frame, a trough under it and a seat behind."""
+    k.turned((-.07, .12, .56), (1, 0, 0), [(0, .27, .7), (.012, .30), (.128, .30), (.14, .27, .7)], 'clay', 24, (.62, .60, .55), grain=False); k.turned((-.078, .12, .56), (1, 0, 0), [(0, .05), (.156, .05)], 'beam0', 8, .8); k.round([(-.26, .12, .56), (.30, .12, .56)], .018, 'strap', 7, IRON)
+    for s in (-1, 1): k.bar((s*.18, -.72, .50), (s*.18, .52, .50), .07); [k.bar((s*.20, y, 0), (s*.17, y, .50), .065) for y in (-.62, .44)]
+    k.board(-.22, .22, -.74, -.38, .535, .575, 'board0'); k.board(-.12, .12, -.16, .40, .16, .30, 'board1'); [k.bar((-.18, y, .20), (.18, y, .20), .05) for y in (-.62, .44)]; k.round([(.30, .12, .56), (.30, .12, .38), (.40, .12, .38)], .014, 'strap', 6, IRON)
 @kind('block stump chopping')
 def block(k, i): k.turned((0, 0, 0), Z, [(0, .27), (.10, .25), (.50, .24)], 'bark', 14, 1., (True, True), grain=True)
 @kind('cart handcart wheelbarrow')

@@ -81,6 +81,10 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
             for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
     m.steps = [(0, -(i+.5)*going, h-i*r-.3, w, going, .6, 0.) for i in range(k)]+[(g*(w/2+cheeks/2), -(i+1)*going, h-i*r+.0-.5, cheeks, 2*going, 1.5, 0.) for i in range(0, k, 2) for g in ((-1, 1) if cheeks else ())]       # for a check that reads boxes only
     run, H = k*going, k*r; hull(m, [(x, y, z) for x in (-w/2, w/2) for y, z in ((.3, h), (-going*.5, h), (-run-going*.5, h-H), (.3, h-H))])
+    if not cheeks:              # its ends are walled down to the foot, a step at a time
+        for i in range(k):
+            y0, y1, z0 = -i*going, -(i+1)*going, h-i*r-.015
+            for s in (-1, 1): q = [(s*w/2, y1, h-H), (s*w/2, y0, h-H), (s*w/2, y0, z0), (s*w/2, y1, z0)]; m.quad(WALL[who] if who == 'sleeper' else 'XanInner', *(q if s > 0 else q[::-1]), [(v[1]/4, v[2]/4) for v in (q if s > 0 else q[::-1])], .80)
     if cheeks:
         for s in (-1, 1): cheek(m, s*(w/2+cheeks/2), cheeks, .1, h+.02, -run-.05, h-H+.10, R, who=who, loose=loose, down=h-H)
     return weather(m, foot=min(0, h-H))
@@ -241,7 +245,7 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
     for s, k in ((0, sides[0]), (1, sides[1])):
         if k: X = L if s else 0; q = [(X, 0, 0), (X, d, 0), (X, d, z+.2), (X, 0, z+.2)]; m.quad(WALL[who], *(q if s else q[::-1]), None, .92)
     if free:
-        m.quad(WALL[who], (L, d, 0), (0, d, 0), (0, d, z+.2), (L, d, z+.2), None, .92)
+        add(inner(L=round(L, 4), h=round(z-.08, 4), kind=who, band=None, plinth=False, seed=seed+5, thick=.3, niches=tuple((round(L*t, 3), .95, .95, 1.0, .26) for t in (.18, .5, .82))), (L, d-.0, 0), math.pi)
         for p, q in (((L, 0), (L, d)), ((L, d), (0, d)), ((0, d), (0, 0))):
             p, q = np.array(p, float), np.array(q, float); u = (q-p)/np.hypot(*(q-p)); e = np.hypot(*(q-p)); n = np.array([u[1], -u[0]]); y = math.atan2(u[1], u[0]); course(m, p-u*.12, q+u*.12, 0, .36, .12, .3, R, 1.3, .04, 'kd', .010); course(m, p-u*.26, q-u*.40, z, .26, .26, .66, R, 1.5, .045, 'd', .010); course(m, p-u*.02, q-u*.44, z+.24, parapet-.02, .02, .42, R, 1.4, .045, 'd', .015); m.solid((*((p+q)/2-n*.2), z+.22+(parapet+.1)/2), (e, .45, parapet+.1), y)
     for x in (.22, L-.22): m.solid((x, d/2, low/2), (.44, d, low))
@@ -256,10 +260,21 @@ def crane(seed=1):
     pins = craft.Stock('XanMetal', {**look.BRONZE.rows, 'a': look.BRONZE.rows['bar']}, 1., 'bronze'); cp.stocks = lambda: (look.WOOD, pins, look.REED); m = Mesh(); cp.tsonac(m); rows = m.parts.pop('block'); m.parts[SLAB] = [(P, UV, C*.95, N) for P, UV, C, N in rows]; m.solid((-.3, 0, 1.6), (3.6, 2.4, 3.2)); return m
 
 
+def _foam(m, w, seed):
+    r = np.random.default_rng(seed)
+    for i in range(16): a = r.uniform(0, math.tau); x, y = r.uniform(-w/2, w/2), -.50+r.uniform(-.16, .22); s, z = r.uniform(.12, .30), r.uniform(.10, .34); c, q = math.cos(a)*s, math.sin(a)*s; u = r.uniform(0, .7); m.quad('XanFall', (x-c, y-q, -.02), (x+c, y+q, -.02), (x+c*.6, y+q*.6, z), (x-c*.6, y-q*.6, z), [(u, 0), (u+.2, 0), (u+.2, .10), (u, .10)], 1.15)
+
+
+def stream(L=2., w=.8, seed=1):
+    """Water running in a channel along x, for our own pictures: a dark bed and what glitters on it. The game's own water lies here."""
+    m = Mesh(); n = max(1, round(L/1.5)); [(m.quad('XanGoods' if False else SLAB, (L*i/n, -w/2, 0), (L*(i+1)/n, -w/2, 0), (L*(i+1)/n, w/2, 0), (L*i/n, w/2, 0), None, np.array([.10, .17, .15])), m.quad('XanFall', (L*i/n, -w/2, .012), (L*(i+1)/n, -w/2, .012), (L*(i+1)/n, w/2, .012), (L*i/n, w/2, .012), [(.1+.37*i, .0), (.1+.37*i, .5), (.1+.37*i+w/5, .5), (.1+.37*i+w/5, 0)], .55)) for i in range(n)]; return m
+
+
 def fall(w=1.1, h=3.4, seed=1):
     """Falling water for our own pictures. In the game the game's own fall stands here."""
     m = Mesh(); n = 7
-    for k, (o, t) in enumerate(((.0, 1.), (.10, .7))):
+    _foam(m, w, seed)
+    for k, (o, t) in enumerate(((.0, .62), (.07, .85), (.13, 1.))):
         S = np.linspace(-w/2, w/2, 6); T = np.linspace(0, 1, n); P = np.array([[(s*(1+.12*t_), -o-.42*math.sqrt(t_)-.03*math.cos(9*s+k*2), h*(1-t_)) for s in S] for t_ in T]); UV = np.array([[(s/w*.5+.5*k+.5, 1-t_*h/4) for s in S] for t_ in T]); m.grid('XanFall', P, UV, np.ones(3)*t, flip=True)
     return m
 
@@ -310,6 +325,16 @@ def blocks(nx=3, ny=2, nz=2, size=(1.3, .85, .62), seed=1):
     return weather(m, damp=.2, green=.1)
 
 
+def _sawn(m, P, x0, x1, z0, z1, o, t, R, i):
+    """A bed that was sawn free: smooth stone in one or two courses, each proud of the kerf between them."""
+    n = 2 if z1-z0 > .7 else 1; h = (z1-z0)/n
+    for c in range(n):
+        a, b = z0+c*h, z0+(c+1)*h; e = .022; q = o+R.uniform(.0, .035); u, v = R.random(), R.random(); m.quad(SLAB, P(x0+e, a+e, q), P(x1-e, a+e, q), P(x1-e, b-e, q), P(x0+e, b-e, q), [(x/4+u, y/4+v) for x, y in ((x0, a), (x1, a), (x1, b), (x0, b))], t*.92)
+        for A, B in (((x0+e, a+e), (x0, a)), ((x1-e, a+e), (x1, a)), ((x1-e, b-e), (x1, b)), ((x0+e, b-e), (x0, b))): pass
+        r = [(x0+e, a+e), (x1-e, a+e), (x1-e, b-e), (x0+e, b-e)]; f = [(x0, a), (x1, a), (x1, b), (x0, b)]
+        for k in range(4): l = (k+1) % 4; m.quad(SLAB, P(*f[k], o-.03), P(*f[l], o-.03), P(*r[l], q), P(*r[k], q), None, t*(.95 if k == 2 else .5))
+
+
 def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
     """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of wedge holes. Runs and corners as `tier`."""
     m = Mesh(); R = random.Random(f'quarry{L}{h}{corner}{seed}'); g = np.random.default_rng(seed*7+int(L*10)); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); n = 4; Z = [0, h*.30, h*.62, h*.86, h]; run = 0.
@@ -317,13 +342,15 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .20, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
-                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; m.quad('XanRock', P(x0, z0, o), P(x1, z0, o), P(x1, z1, o), P(x0, z1, o), [((run+x)/4+u, y/4+u) for x, y in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], t)
+                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; m.quad('XanRock', P(x0, z0, o), P(x1, z0, o), P(x1, z1, o), P(x0, z1, o), [((run+x)/4+u, y/4+u) for x, y in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], t) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
                 up = O[j, z+1] if z < n-1 else -.3
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .5)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .74)
         if wedges:
             x0 = R.uniform(.3, .5)*Q
-            for w in range(6): X = x0+w*.24; q = O[min(np.searchsorted(xs, X)-1, k-1), 1]+.004; zz = Z[1]+.42; X < Q-.3 and m.quad(SLAB, *[(*(a+d*(X+s*.045)+nn*q), zz+t*.10) for s, t in ((-1, 0), (1, 0), (1, 1), (-1, 1))], None, .16)
+            for w in range(6):
+                X = x0+w*.24; X < Q-.3 and block(m, (*(a+d*X+nn*(O[min(np.searchsorted(xs, X)-1, k-1), 1]+.0)), Z[1]+.44), (.055, .16, .055), rot(math.atan2(d[1], d[0]), 0, R.uniform(-.1, .1)), .012, '', 'XanWood', R.uniform(.7, 1.), R)       # the wedges, left in their holes
+                q = O[min(np.searchsorted(xs, X)-1, k-1), 1]+.004; zz = Z[1]+.42; X < Q-.3 and m.quad(SLAB, *[(*(a+d*(X+s*.045)+nn*q), zz+t*.10) for s, t in ((-1, 0), (1, 0), (1, 1), (-1, 1))], None, .16)
         hull(m, [(*(p+nn*o), z) for p in (a, c) for o in (-.8, .12) for z in (0, h)]); run += Q
     return weather(m, green=.3)
 
@@ -346,4 +373,4 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
 
 
-PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, fall, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}
+PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, fall, bed, crossing, flue, ramp, blocks, quarry, lamp, drape, stream)}
