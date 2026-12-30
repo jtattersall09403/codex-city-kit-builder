@@ -351,3 +351,10 @@ def decals(look=Plaster(), n=1024):
     c_[in_], h[in_], alpha[in_] = dark, -.004 * fine[in_], ease(fine, .15, .5)[in_]
     c_, h, shine = develop(c_.clip(0, 1).astype('f4'), h.astype('f4'), shine.astype('f4'), SPAN, 'plaster', look.depth * .6)
     return c_, h, shine, SPAN, alpha.astype('f4')
+
+
+def coiled(look=Plaster(), n=2048, every=.2, seed=79):
+    """Clay laid in fat coils and thumbed together: rings `every` metres high that run round a room or a jar, on any plaster. The sheet is 4 m: `every` goes into it evenly."""
+    c, h, s, m = plaster(look, n); f = lambda k, a, b: field.noise(k, a, b, shape=(n, n)); y = np.mgrid[0:n, 0:n][0] / n * 4; t = ((y + .05 * f(seed, 1, 6)) / every) % 1
+    ring = np.sin(np.pi * t) ** .6; thumb = f(seed + 1, 24, 60) * (1 - ring); gap = np.exp(-(np.minimum(t, 1 - t) / .06) ** 2); hold = field.ease(f(seed + 2, 2, 7), -1.3, .3)
+    return c * (1 - (.34 * gap + .06 * thumb) * hold)[..., None], h + (.016 * ring + .004 * thumb) * hold * every / .2, s, m

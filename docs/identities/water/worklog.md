@@ -1,0 +1,19 @@
+# Work log: water
+
+Decisions with their reasons. What a builder needs is in [docs/water.md](../../water.md).
+
+- **The hole is worked out, not tabulated.** `water.fall` picks the held piece, its scale and its hole from the measured outlines, so that a builder says a drop, a depth and a width. It never offers one whose foot would come out under the floor.
+- **The shut six.** Our game's copies of the churn, the slope body and the sloping skirt ask for a sheet nobody ships. None is placed. A boil is a wide ring with spray; a slope is a chute of our own. Asked in `questions.md`.
+- **Brown and green water is a held fall recoloured** by the intake (`tint` on the row), not a model of ours: its shape, its drops and its cost are then the game's. The own coloured fall was made first and taken out.
+- **Small scales slow the water.** A piece's speed shrinks with it: a thin 512 at half size falls at 1.7 m/s. The picker counts a scale under 0.7 against a piece, so a 3.5 m fall is 1.3 m wide and runs at 3.2 m/s, and the kits' 0.9 m channels should widen at the spout.
+- **A channel's sheet** copies Whiterun's: the water shader with the depth in the corners' alpha, and one foam sheet over it. A chute is the same line steeper: the length of a tile grows down the slope, so it quickens as one sheet in one loop.
+- **What the explorer leaves out**: mist, skirts and spray as sheets (their outlines in the table are not their shape). Their drops are drawn.
+- **0 and T in a strip** are taken with every sheet at the end of its own loop, because sheets in one view have loops of different lengths. Then the two pictures must be the same, and are.
+- **The scene** stands on the xanmeer kit's stone and the root kit's root, read at one commit of each lane's branch by `cities/show-water/kits.py`, since neither is on main yet.
+
+- **Four sittings of readers over the strips.** None ever saw a jump, a wrong direction or an unknown substance twice. What they refused led to rules, now in the page and the code: a fall rises out of its feeding water, a trickle lands in a basin, race and sluice are one sheet, a wide foot has spray along all of it, foam drifts from where the water lands, a film darkens its wall. The third and fourth were told not to count colour and shine, as the owner ruled for the explorer.
+
+## Left at 90
+
+- The quarry's face is one straight wall with square ends.
+- Nothing is drawn under water in the explorer.
