@@ -37,16 +37,23 @@ def held():
     return json.loads(HELD.read_text(encoding='utf-8'))['things']
 
 
-def measured():
-    """Every id a player can take of the whole list of measures (kits/core/furnish/measures.jsonl): a brief may name one where held.json has nothing that serves."""
-    f = HELD.with_name('measures.jsonl')
-    rows = map(json.loads, f.read_text(encoding='utf-8').splitlines()) if f.is_file() else ()
-    return {r['id'] for r in rows if r.get('kind') not in ('fixed', 'container', 'furniture', None)}
+def takeable():
+    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, and the kits' own new items."""
+    ids = set(held())
+    for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
+        r = json.loads(x)
+        if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
+            ids.add(r['id'])
+    from loose import HANGS
+    ids |= HANGS
+    for f in (ROOT / 'kits').glob('*/items.json'):
+        ids |= {f"{f.parent.name}:{r.get('id')}" for r in json.loads(f.read_text(encoding='utf-8'))}
+    return ids
 
 
 def bare(furnish, known=None):
     """Why this space is not furnished yet: a list of plain sentences, empty when it is."""
-    known = held() if known is None else known
+    known = takeable() if known is None else known
     T = (furnish or {}).get('things') or []
     if not T:
         return ['it is built and stands bare: write its furnish.json now, before anything else is built']
@@ -59,8 +66,8 @@ def bare(furnish, known=None):
         if not ids:
             out.append(f"{r.get('id')}: which things lie there? Give their ids in `items` (python tools/furnished.py held WORD)")
         for i in ids:
-            if i not in known and i not in measured():
-                out.append(f"{r.get('id')}: {i} is in neither kits/core/furnish/held.json nor the takeable things of measures.jsonl")
+            if i not in known:
+                out.append(f"{r.get('id')}: {i} is no thing one can carry: neither held.json, measures.jsonl nor a kit's items.json has it")
     return out
 
 
