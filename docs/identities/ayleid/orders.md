@@ -80,3 +80,15 @@ Ours was drawn only 680 pixels wide, so its scores are rough: about a third of t
 - **The seats and steps** (3): plain blocks with clean edges and the same tuft of grass repeated. Worn lips, chipped and sunk stones, moss in the joints, growth that differs.
 - **The floor's inlay** (2): reads as painted lines. A raised metal fillet set in a cut groove.
 - **The centrepiece and the blue passage** (2): a thin hoop on a block, and a flat glowing opening. The one needs a sculpted form, the other a depth that one looks into.
+
+## What you find is everyone's, the hour it works
+
+The owner, today: "Keep getting the skills and reusable codebase stuff updated throughout ... having agents proactively update the stuff that is shareable and reusable (at the various levels of 'shareable' that are defined somewhere) within and between lanes". Eight branches each hold their own cure of the same fault in `tools/solved.py`, and two have each written a `hollow.py`. So:
+
+1. **What you hold now** in `kits/core`, `tools` and the shared pages is being joined onto main by the lesson keeper, together with the other lanes'. Do not send that yourself. When a `[lead]` comment says it is there, merge main, take main's copy and call it.
+2. **What you make from now on**: decide its level by `docs/kits.md`. Levels a, b and c (code, painters and coverings, methods, checks) go to main the hour they work: `python tools/shared.py send "what it is" FILE...`. Family parts (d) stay in `kits/<kit>` with their use page. A session that cannot push to main opens a pull request titled `[shared] ...`.
+3. **Before you write a method, a painter or a check, look**: merge main before each scene, then `python tools/register.py uptake <kit>` and the other lanes' use pages. Ready to borrow soon: beasts and hides, bundled reed, roots and strands, hulls and nets, caves, stains, fieldstone.
+4. **Better ways of working too**: where a step of a page or a skill led you wrong, rewrite that step and send it.
+5. Keep `cities/show-<lane>/lessons.md`: a row when something works after it first failed. No lane has one yet: write yours now from what you remember, ten rows at most.
+
+`tools/handover.py check` now fails while `tools/shared.py owed` lists anything. The recipe: the last section of `docs/materials-and-methods.md`.
