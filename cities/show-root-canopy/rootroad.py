@@ -100,6 +100,19 @@ def outside():
             Q = np.stack([x+w_*q+.05*np.sin(q*9+i+j), y-.10-.42*np.sin(q*1.5)*l_/1.6-.12*np.sin(q*7+j), z-.05-l_*q], 1)
             Q[:, 2] = np.maximum(Q[:, 2], [float(g(u, v))+.03 for u, v in Q[:, :2]])
             rk.tube(LIP, Q, [.022, .013, .004], 3, rk.STRAND, rk.DEAD*np.array([.80, .62, .46])*g_.uniform(.6, 1.2), tip=True)
+    BF = mesh.Mesh()          # and the cut face itself: fine roots all over it, forking down
+    def bank(x0, x1):
+        def f(u, v):
+            x = x0+(x1-x0)*u
+            b_ = 7.2+1.4*math.sin(x*.11)+.6*math.sin(x*.29+1)-3.2*math.exp(-(x/5.5)**4)
+            y = b_-3.7+4.0*v
+            e = .15
+            n_ = rk.unit(np.array([float(g(x-e, y)-g(x+e, y)), float(g(x, y-e)-g(x, y+e)), 2*e]))
+            return np.array([x, y, float(g(x, y))]), n_
+        return f
+    hang.rootlets(BF, bank(-14.5, -2.7), 56, 61, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.10)
+    hang.rootlets(BF, bank(2.7, 16.5), 60, 62, (.016, .045), .8, rk.DEAD*np.array([.92, .74, .56]), .95, forks=4, off=.05, top=.98, across=.09)
+    P.put("BankFace", 0, 0, 0, 0, "fine roots over the cut of the bank", BF, True)
     P.put("BankLip", 0, 0, 0, 0, "turf over the cut bank, and the roots that hang from under it", LIP, True)
     P.put("Bracing", 0, 0, 0, 0, "roots that hold the bank", M, True)
     M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies

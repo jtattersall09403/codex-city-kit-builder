@@ -257,6 +257,8 @@ def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75
         for i in range(m):
             p, o = face(U[i], V[i])
             X.append(np.asarray(p, float)+np.asarray(o, float)*h[i])
+        if np.linalg.norm(np.diff(X, axis=0), axis=1).max() > .28*max(1., np.linalg.norm(X[-1]-X[0])):          # it would leap over a doorway
+            return
         rk.wand(M, np.array(X), [t, t*.75, t*.25], None, "bark", 4 if deep == 0 else 3, np.asarray(col)*g.uniform(.65, 1.25))
         if deep < 2:
             for k in range(forks if deep == 0 else 1):
@@ -376,6 +378,8 @@ def creepers(M, face, n=6, seed=1, r=(.012, .04), col=LIVE, top=1., long=.8, wan
         U = np.clip(u+w*t+.035*wander*np.sin(t*9+i), .02, .98)
         V = np.clip(top-t*l, .01, 1.)
         P = np.array([face(a, b)[0]+face(a, b)[1]*R*.45 for a, b in zip(U, V)])
+        if np.linalg.norm(np.diff(P, axis=0), axis=1).max() > .28*max(1., np.linalg.norm(P[-1]-P[0])):          # it would leap from one side of a doorway to the other
+            continue
         P[0] -= face(U[0], V[0])[1]*R*2
         tube(M, P, [R*1.2, R, R*.75, R*.25], 5, STRAND, col*g.uniform(.6, .95), tip=True)
         k = int(g.integers(3, 6))

@@ -431,7 +431,7 @@ def root_road():
             t_ = np.linspace(0, 1, 14)
             l_ = g7.uniform(1.3, 2.5)
             th = b_+.35*np.sin(t_*5+j)*t_
-            P_ = np.stack([2.3*math.cos(a)+(.75+l_*t_)*np.cos(th), 2.3*math.sin(a)+(.75+l_*t_)*np.sin(th), .42*(1-t_)**2.2+.05*(1-t_)+.03*np.sin(t_*13)-.06*t_], 1)
+            P_ = np.stack([2.2*math.cos(a+.1)+(.10+(l_+.7)*t_)*np.cos(th), 2.2*math.sin(a+.1)+(.10+(l_+.7)*t_)*np.sin(th), .62*(1-t_)**2.6+.05*(1-t_)+.03*np.sin(t_*13)-.06*t_], 1)
             R_ = g7.uniform(.13, .24)
             rk.tube(hr, P_, [R_*1.5, R_, R_*.7, R_*.4, R_*.15], 9, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*g7.uniform(.75, 1.05), tip=True)
             for k_ in (6, 9):
@@ -847,6 +847,11 @@ def stem_lodging():
     trade.mat(F, (.75, -1.05, 3.206), S, 1.0, 1.9, "brown", 13)
     hang.litter(F, (1.0, 1.0, .006), 1.5, 90, 61, (1.2, 1.05, .75))
     hang.shavings(F, (-.9, 2.15, .006), .7, 90, 62, .01, (1.5, 1.35, 1.05))
+    for i, (z_, l_) in enumerate(((.10, .9), (.10, .8), (.26, .85))):          # split cane tied in bundles for the walls' lathing
+        q_ = np.array([-1.35-.0*i, -2.35+.21*(i % 2)+.1*(i == 2), z_])
+        hang.sheaf(F, q_, .9, .10, ("straw", "brown", "straw")[i], 80+i) if False else hang.rolled(F, q_, q_+(l_, .05, 0), .085, ("brown", "straw", "brown")[i])
+    for i, (k_, l_, u_, z_) in enumerate(((3, 0, .06, 2.5), (3, 0, .95, 2.45), (1, 0, .10, 2.5), (5, 0, .96, 2.45), (2, 0, .06, 2.5))):          # herbs where the lamp's heat rises
+        hang.bunch(F, on(k_, l_, u_, z_)*(.93, .93, 1), kind=("HungHackle", "HungBloom", "HungSwampLeaf", "HungFrond", "HungHackle")[i])
     hang.hammock(X, on(1, 0, .15, 1.75), on(2, 0, .25, 1.8), .8, .45, 3, "brown", "amber")
     hang.netbag(X, (-1.5, 1.35, 2.9), .14, 3, 4, .6)
     for k, l, a_, b_, z, sd in ((2, 0, .70, .22, 1.85, 31), (0, 1, .75, .3, 1.8, 35)):
@@ -859,9 +864,7 @@ def stem_lodging():
         for j in range(4):
             p, o_ = c.face(k, l)(min(.97, max(.03, u+.05*math.sin(j*2.4))), .16+.12*j+.03*math.sin(j*5+k))
             fungus.shelf(X, p, math.atan2(o_[1], o_[0]), .10+.05*((j*3+k) % 3), .24+.08*((j+k) % 3), 200+k*10+l*50+j, thick=.05, lit=(j+k) % 4 == 0, back=.03)
-    for i, x in enumerate((-.10, .02, .14, .26, .38)):          # green copper tubes, tuned by nobody
-        rk.wand(X, [(1.1+x*.2, 1.7+x, 2.88), (1.1+x*.2, 1.7+x, 2.45)], .004, row="rope", sides=3)
-        rk.tube(X, [(1.1+x*.2, 1.7+x, 2.45), (1.1+x*.2, 1.7+x, 2.45-.30-.09*i)], [.017, .017], 7, rk.STRAND, np.array([.42, 1.1, .82]), tip=False)
+    hang.chimes(X, (1.05, 1.62, 2.90), 6, .42, .13, 5)          # green copper tubes, tuned by nobody
     hang.charms(X, on(2, 1, .1, 2.2)*(.95, .95, 1)+(0, 0, .16), on(2, 1, .9, 2.25)*(.95, .95, 1)+(0, 0, .16), 6, .4, 14)
     hang.netbag(X, (1.2, 1.2, 6.2), .15, 3, 15, .5)
     hang.netbag(X, (-.3, 2.0, 6.2), .12, 3, 16, .4)

@@ -2,7 +2,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilHouse.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilHouse_lod_0.nif",
-  "triangles": 2525
+  "triangles": 2477
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilHouseDeck.nif",
@@ -12,12 +12,12 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilWestTrunk.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilWestTrunk_lod_0.nif",
-  "triangles": 1547
+  "triangles": 1507
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilWestCrown.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilWestCrown_lod_0.nif",
-  "triangles": 744
+  "triangles": 712
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilWestDeck.nif",
@@ -27,12 +27,12 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilEastTrunk.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilEastTrunk_lod_0.nif",
-  "triangles": 1532
+  "triangles": 1500
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilEastCrown.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilEastCrown_lod_0.nif",
-  "triangles": 744
+  "triangles": 712
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilEastDeck.nif",
@@ -42,7 +42,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilRootWay.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilRootWay_lod_0.nif",
-  "triangles": 891
+  "triangles": 819
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilHungWest.nif",
@@ -57,7 +57,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilBeards.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilBeards_lod_0.nif",
-  "triangles": 288
+  "triangles": 144
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilDeckStrings.nif",
@@ -77,17 +77,17 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilFarTrunk0.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilFarTrunk0_lod_0.nif",
-  "triangles": 1017
+  "triangles": 989
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilFarTrunk1.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilFarTrunk1_lod_0.nif",
-  "triangles": 918
+  "triangles": 886
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilUndergrowth.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnVilUndergrowth_lod_0.nif",
-  "triangles": 288
+  "triangles": 200
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnVilSmokeYard.nif",
@@ -97,7 +97,17 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooRearing.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnRooRearing_lod_0.nif",
-  "triangles": 2833
+  "triangles": 2625
+ },
+ {
+  "model": "Argonia\\RootCanopy\\ARGRcnRooBankFace.nif",
+  "lod": "Argonia\\RootCanopy\\ARGRcnRooBankFace_lod_0.nif",
+  "triangles": 0
+ },
+ {
+  "model": "Argonia\\RootCanopy\\ARGRcnRooBankLip.nif",
+  "lod": "Argonia\\RootCanopy\\ARGRcnRooBankLip_lod_0.nif",
+  "triangles": 35
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooBracing.nif",
@@ -107,12 +117,12 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooUndergrowth.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnRooUndergrowth_lod_0.nif",
-  "triangles": 736
+  "triangles": 488
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooGatherYard.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnRooGatherYard_lod_0.nif",
-  "triangles": 62
+  "triangles": 54
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooSapSkins.nif",
@@ -132,22 +142,22 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooFarTrunk0.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnRooFarTrunk0_lod_0.nif",
-  "triangles": 1017
+  "triangles": 989
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnRooFarTrunk1.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnRooFarTrunk1_lod_0.nif",
-  "triangles": 918
+  "triangles": 886
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggArch.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnEggArch_lod_0.nif",
-  "triangles": 2722
+  "triangles": 2258
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggRuns.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnEggRuns_lod_0.nif",
-  "triangles": 930
+  "triangles": 698
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggMinderRoots.nif",
@@ -187,7 +197,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggUndergrowth.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnEggUndergrowth_lod_0.nif",
-  "triangles": 496
+  "triangles": 336
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggStooks.nif",
@@ -197,7 +207,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggWardenMats.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnEggWardenMats_lod_0.nif",
-  "triangles": 4
+  "triangles": 42
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggWardenYard.nif",
@@ -212,12 +222,12 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggFarTrunk0.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnEggFarTrunk0_lod_0.nif",
-  "triangles": 1017
+  "triangles": 989
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnEggFarTrunk1.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnEggFarTrunk1_lod_0.nif",
-  "triangles": 918
+  "triangles": 886
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapCapTurf.nif",
@@ -237,27 +247,27 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapGreatCap.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapGreatCap_lod_0.nif",
-  "triangles": 3714
+  "triangles": 3719
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapShelves.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapShelves_lod_0.nif",
-  "triangles": 321
+  "triangles": 327
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapEastCap.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapEastCap_lod_0.nif",
-  "triangles": 1637
+  "triangles": 1874
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapWestCap.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapWestCap_lod_0.nif",
-  "triangles": 1461
+  "triangles": 1550
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapUndergrowth.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapUndergrowth_lod_0.nif",
-  "triangles": 480
+  "triangles": 320
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapGlowbedsTwo.nif",
@@ -277,22 +287,22 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapShoreWood.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapShoreWood_lod_0.nif",
-  "triangles": 311
+  "triangles": 255
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapFarTrunk0.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapFarTrunk0_lod_0.nif",
-  "triangles": 1017
+  "triangles": 989
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnCapFarTrunk1.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnCapFarTrunk1_lod_0.nif",
-  "triangles": 918
+  "triangles": 886
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalLongTrunk.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnFalLongTrunk_lod_0.nif",
-  "triangles": 1897
+  "triangles": 1617
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalRootPlate.nif",
@@ -312,7 +322,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalLeaningTrunk.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnFalLeaningTrunk_lod_0.nif",
-  "triangles": 2420
+  "triangles": 2328
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalGreatNest.nif",
@@ -327,7 +337,7 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalUndergrowth.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnFalUndergrowth_lod_0.nif",
-  "triangles": 332
+  "triangles": 220
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalShapingWork.nif",
@@ -347,16 +357,16 @@
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalYardLitter.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnFalYardLitter_lod_0.nif",
-  "triangles": 60
+  "triangles": 59
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalFarTrunk0.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnFalFarTrunk0_lod_0.nif",
-  "triangles": 1017
+  "triangles": 989
  },
  {
   "model": "Argonia\\RootCanopy\\ARGRcnFalFarTrunk1.nif",
   "lod": "Argonia\\RootCanopy\\ARGRcnFalFarTrunk1_lod_0.nif",
-  "triangles": 918
+  "triangles": 886
  }
 ]

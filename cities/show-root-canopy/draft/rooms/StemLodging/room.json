@@ -670,6 +670,116 @@
    "turn": 0.85921,
    "scale": 1,
    "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/0685501c122d4194",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2669,
+    2.7051,
+    2.5
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    -1.2669,
+    2.7051,
+    2.5
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/0d8686484bae2909",
+   "key": "ARGRcnHungBloom",
+   "mesh": "ARGRcnHungBloom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.7214,
+    1.2505,
+    2.45
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    -2.7214,
+    1.2505,
+    2.45
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/8092c6c7cc51e190",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.6397,
+    1.3322,
+    2.5
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    2.6397,
+    1.3322,
+    2.5
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/f7285ad0ed901997",
+   "key": "ARGRcnHungFrond",
+   "mesh": "ARGRcnHungFrond",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2342,
+    -2.7378,
+    2.45
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    -1.2342,
+    -2.7378,
+    2.45
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/7b9ed072a21a255d",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.017,
+    2.8086,
+    2.5
+   ],
+   "yaw": 3.21424,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    1.017,
+    2.8086,
+    2.5
+   ],
+   "turn": 3.21424,
+   "scale": 1,
+   "what": "herbs hung to dry"
   }
  ]
 }

@@ -142,14 +142,11 @@ def card(M, c, u, v, cell, col=1., mat=LEAF, bend=.18, out=None, both=False):
     n = unit(np.cross(u, v))*np.linalg.norm(u)*bend
     X = np.array([[c-u/2, c+n, c+u/2], [c-u/2+v, c+n+v, c+u/2+v]])
     U = np.array([[(q, 1-v1) for q in (u0, (u0+u1)/2, u1)], [(q, 1-v0) for q in (u0, (u0+u1)/2, u1)]])
-    N = np.broadcast_to(unit(out if out is not None else np.cross(u, v)), X.shape)
+    k = unit(np.cross(u, v))*(1, 1, .25) if both else out if out is not None else np.cross(u, v)          # both: a frond seen from either side is lit by the way it faces, near level; lit from over it, its back is black
+    N = np.broadcast_to(unit(k), X.shape)
     M.grid(mat, X, U, col, smooth=False)
     P, UV, C, _ = M.parts[mat][-1]
     M.parts[mat][-1] = (P, UV, C, np.broadcast_to(N[0, 0], P.shape).copy())
-    if both:          # its back is lit as its face is: for a frond that is seen from under or behind at a few steps
-        e = unit(n)*.006
-        M.parts[mat][-1] = (P+e, *M.parts[mat][-1][1:])
-        M.parts[mat].append(((P-e)[:, ::-1], UV[:, ::-1], C[:, ::-1], np.broadcast_to(N[0, 0], P.shape).copy()))
 
 
 def rng(seed):
