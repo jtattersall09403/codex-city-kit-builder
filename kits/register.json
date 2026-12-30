@@ -276,7 +276,7 @@
     "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
-   "pieces": "39 functions that take their sizes: outside 23, inside 3, fittings 13, and 14 furnishing groups",
+   "pieces": "43 functions that take their sizes: outside 25, inside 3, fittings 15, and 14 furnishing groups",
    "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py",
    "parts": [
     "kits/xanmeer-stone/"
@@ -285,6 +285,10 @@
     {
      "file": "kits/xanmeer-ruin/halls.py",
      "why": "a chamber asked for with a vault takes the ruin kit's: the two share one set of parts"
+    },
+    {
+     "file": "kits/xanmeer-ruin/carved.py",
+     "why": "the carver's half-cut head on its bearers is the ruin kit's sculpt"
     }
    ]
   },
