@@ -41,8 +41,8 @@ def vine(s, face, q, high, sd=1):
 def make():
     sc = Scene('lakewall', (0, 200)); sc.hour = 'morning'; sc.ground = ground; A = np.linspace(-29, 27, 15)*DEG; line = [(R*math.sin(a), MIDY-R*math.cos(a)) for a in A]; T = 4.6
     def top(q): q = np.asarray(q, float); return np.where(q < 5.8, 5.9, np.where(q < 18.6, 11.5, np.where(q < 24.4, 8.7, 5.9)))+.0
-    s = earth.Site('Wall', 50, rain=(.07, 1.5)); at, way = earth.long_wall(s, line, T, 0., 11.5, top, 1/40, fins=(3., 7.2, 11.4, 15.6, 19.8, 24.), bands=((.72, 'stripes'), (3.15, 'steps'), (8.85, 'water'), (10.62, 'stripes')), ledges=(2.86, 5.66, 8.46), stout=1.3, left=1.9); out = lambda q, sd=1: math.atan2(-way(q)[0]*sd, way(q)[1]*sd); face = lambda q, z, sd=1: np.r_[at(q)+np.array([way(q)[1], -way(q)[0]])*sd*(T/2-z/40+.02), z]
-    for q in (5.1, 9.3, 13.5, 17.7, 21.9):
+    s = earth.Site('Wall', 50, rain=(.07, 1.5)); at, way = earth.long_wall(s, line, T, 0., 11.5, top, 1/40, fins=(3., 7.2, 11.4, 15.6, 19.8, 24., 27.9), bands=((.72, 'stripes'), (3.15, 'steps'), (8.85, 'water'), (10.62, 'stripes')), ledges=(2.86, 5.66, 8.46), stout=1.3, left=1.9); out = lambda q, sd=1: math.atan2(-way(q)[0]*sd, way(q)[1]*sd); face = lambda q, z, sd=1: np.r_[at(q)+np.array([way(q)[1], -way(q)[0]])*sd*(T/2-z/40+.02), z]
+    for q in (5.1, 9.3, 13.5, 17.7, 21.9, 26.0):
         for z in (1.55, 4.12, 6.92, 9.95):
             if z+1.1 < float(top(np.float64(q))) and not (abs(q-13.5) < .1 and z < 2) and (q, z) not in ((5.1, 4.12), (17.7, 6.92), (9.3, 9.95)): houses.window(s, face(q, z), out(q), .36 if z in (1.55, 9.95) else .37, tall=0. if z in (1.55, 9.95) else .98)
     s.b.rule(lambda C, n: (np.abs(C[:, 2]-top(clay._line(line, C.astype('f4'))[2])) < .4) & (n[:, 2] > .8), 'RcTrodden')

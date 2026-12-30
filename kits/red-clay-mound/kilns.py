@@ -45,7 +45,7 @@ def mouth(s, at, a, w=.85, h=.9, deep=1.3, z=0., lit=True, hood=.3, bricks=True)
     s.b.put(clay.door(at-o*.1, yaw, w+2*hood, h+hood, .7, low=.2), k=.22); s.b.dig(clay.door(at-o*(deep/2-.5), yaw, w, h, deep+.7, low=-.02), k=.08); s.soot.append((*(at+o*.15)[:2], z+h*.8, .7))
     if bricks: f = np.linspace(-.1, hood+.9, 60); q = at+o*f[:, None]+[0, 0, h+.14]; d = s.b.field(q.astype('f4')); i = int(np.argmax(d > 0)); arch_of_bricks(s.m, at+o*(f[i]-.03 if d[i] > 0 else .2), a, w, h, int(abs(at[0]*13+at[1]*7)) % 97)
     v = np.array([-o[1], o[0], 0]); s.b.rule(lambda C, n: ((C-at) @ o < .22) & ((C-at) @ o > -deep-.2) & (np.abs((C-at) @ v) < w/2+.03) & (C[:, 2] < z+h+.03) & (C[:, 2] > z-.06), RED, SOOT)
-    if lit == 'embers': p = at-o*(deep*.5); s.fire('coals', (*p[:2], z+.06), max(.5, round(w*.7, 2)))['light'] = False
+    if lit == 'embers': p = at-o*(deep*.5); import living; s.m.add(living.embers(w*.42, int(abs(at[0]*7))), (*p[:2], z+.03)); s.fire('coals', (*p[:2], z+.06), max(.5, round(w*.7, 2)))['light'] = False
     elif lit: p = at-o*(deep*.5); s.fire('coals', (*p[:2], z+.06), max(.56, round(w*.8, 2)), light_at=[round(float(q), 3) for q in at+o*.35+[0, 0, h*.62]])
 
 
@@ -102,6 +102,7 @@ def hearth(s, at, a, z=0., r=.92, high=1.5, top=3.4, lit=True, id='hearth', wood
     edge = clay.door(p-o*.15+[0, 0, .50], yaw, 1.10, .86, 1.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < 0) & ((C-p) @ o < .12), RED, SOOT, edge); s.soot.append((*(p+o*.12)[:2], z+1.05, .5))
     g = np.random.default_rng(int(abs(c[0]*31+c[1]*7))); b = p-o*.20+[0, 0, .53]; w_ = np.array([-o[1], o[0], 0]); s.m.lathe(SLIP, b-[0, 0, .03], [(.40, 0), (.30, .035), (.12, .05), (.001, .05)], 11, .42); [works.pole(s.m, b+w_*(.30*math.cos(q))+o*.22*math.sin(q)+[0, 0, .05], b-w_*.10*math.cos(q)+[0, 0, .11+.03*n], .042, WOOD, sides=7, seed=n+3, col=.26) for n, q in enumerate((.2, 1.4, 2.7, 3.6, 5.3))]
     if pot: import living; [living.turned(s.m, TROD, [(.055, -.02), (.05, .06), (.001, .07)], .5, 7, b+w_*(.17*math.cos(q))+o*.17*math.sin(q), lump=.1, seed=int(q*9)) for q in (.5, 2.6, 4.7)]; getattr(s, 'fit', s.m).add(living.kettle(.155), b+[0, 0, .06+2.35*.155])          # it stands on three stones in the embers
+    import living; getattr(s, 'fit', s.m).add(living.embers(.30, int(abs(c[0]*7))), b+[0, 0, .012])
     if lit: s.fire('cook', (*(p-o*.20)[:2], z+.53), .62, light_at=[round(float(q), 3) for q in p+o*.75+[0, 0, .95]], id=id)
     A = np.linspace(0, math.tau, 9)[:-1]; s.m.hull([(c[0]+r*math.cos(t), c[1]+r*math.sin(t), z+h) for t in A for h in (0, .5)]); s.m.hull([(c[0]-o[0]*.35+r*.6*math.cos(t), c[1]-o[1]*.35+r*.6*math.sin(t), z+h) for t in A for h in (.5, 1.9)]); getattr(s, 'levels', set()).update({z+.51})
     if hasattr(s, 'hold'): s.hold(id, 'hearth', c+o*(r*.2), a-math.pi/2, (2*r, 2*r, 1.6), z)

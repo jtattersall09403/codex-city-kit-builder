@@ -48,12 +48,15 @@ def swept(c, h, s, seed, deep=.005, wide=1., n=2048, metres=4., spalls=0, under=
 
 
 
+EDGED = 'RcTrodden', 'RcSlip', 'RcOchre', 'RcGlaze', 'RcRed', 'RcCoil', 'RcRed', 'RcCoil'          # uppermost first; glaze ends in long drips
+
+
 def edges(n=2048):
     """The crumbled ends of four coats, a strip each: whole along its upper side, ragged below, with flakes that hold on by themselves. A wall's colours meet by these."""
     H8 = n//8; C, H, S, A = np.zeros((n//2, n, 3), 'f4'), np.zeros((n//2, n), 'f4'), np.zeros((n//2, n), 'f4'), np.zeros((n//2, n), 'f4'); H8 = n//16; v = (np.arange(H8)/H8)[:, None]
-    for i, k in enumerate(('RcTrodden', 'RcSlip', 'RcOchre', 'RcRed', 'RcTrodden', 'RcSlip', 'RcOchre', 'RcRed')):
-        c, h, s, _ = plaster.plaster(CLAYS[k], n) if i < 4 else got[i-4]; got = {**(got if i else {}), i: (c, h, s, _)}; y = slice(300, 300+H8); f = lambda q, a, b, e=1.: field.noise(500+10*i+q, a, b, e, shape=(n, n))[y]          # noqa: B023
-        far = np.clip(.58+.15*f(1, 2, 14)[:1]+.10*f(2, 14, 60)[:1]+.05*f(3, 60, 260)[:1], .32, .93); near = np.clip(.13+.05*f(7, 4, 30)[:1]+.04*f(8, 30, 200)[:1], .02, .22); d = far-v+.10*f(4, 20, 120)+.05*f(5, 90, 420); flake = (f(6, 26, 90) > 1.25+1.6*np.clip(v-far, 0, 1)) & (v < far+.32) & (v < .95); a = np.where((d > 0) | flake, 1., 0.)*(v < .97)*(v > near+.03*f(9, 60, 300)); lip = np.exp(-(np.maximum(d, 0)/.05)**2); C[i*H8:(i+1)*H8] = c[y]*(1+.18*lip-.10*np.exp(-((d-.13)/.05)**2))[..., None]; H[i*H8:(i+1)*H8] = h[y]*.6-.010*np.exp(-(np.maximum(d, 0)/.035)**2); S[i*H8:(i+1)*H8] = s[y] if np.ndim(s) == 2 else s; A[i*H8:(i+1)*H8] = a
+    for i, k in enumerate(EDGED):
+        c, h, s = (np.repeat(np.repeat(np.asarray(a), 2, 0), 2, 1) if np.ndim(a) else a for a in glazed(n//2)[:3]) if k == 'RcGlaze' else plaster.plaster(COILS if k == 'RcCoil' else CLAYS[k], n)[:3]; y = slice(300, 300+H8); f = lambda q, a, b, e=1.: field.noise(500+10*i+q, a, b, e, shape=(n, n))[y]          # noqa: B023
+        far = np.clip(.58+.15*f(1, 2, 14)[:1]+.10*f(2, 14, 60)[:1]+.05*f(3, 60, 260)[:1], .32, .93); far = np.clip(.40+.10*f(1, 3, 12)[:1]+.42*np.maximum(f(2, 26, 60)[:1], 0)**1.3, .2, .95) if k == 'RcGlaze' else far; near = np.clip(.13+.05*f(7, 4, 30)[:1]+.04*f(8, 30, 200)[:1], .02, .22); d = far-v+.10*f(4, 20, 120)+.05*f(5, 90, 420); flake = (f(6, 26, 90) > 1.25+1.6*np.clip(v-far, 0, 1)) & (v < far+.32) & (v < .95); a = np.where((d > 0) | flake, 1., 0.)*(v < .97)*(v > near+.03*f(9, 60, 300)); lip = np.exp(-(np.maximum(d, 0)/.05)**2); C[i*H8:(i+1)*H8] = c[y]*(1+.18*lip-.10*np.exp(-((d-.13)/.05)**2))[..., None]; H[i*H8:(i+1)*H8] = h[y]*.6-.010*np.exp(-(np.maximum(d, 0)/.035)**2); S[i*H8:(i+1)*H8] = s[y] if np.ndim(s) == 2 else s; A[i*H8:(i+1)*H8] = a
     half = lambda a: (a[:, ::2]+a[:, 1::2])/2          # square, as a sheet must be
     return half(C).clip(0, 1), half(H), half(S), 4., (half(A) > .4).astype('f4'), None
 

@@ -73,6 +73,13 @@ def kettle(r=.19, black=(.14, .16, .175)):
     A = np.arange(16)*math.tau/16; m.poly(TROD, [(r*.75*math.cos(t), r*.75*math.sin(t), -1.13*r) for t in A], None, (.7, .5, .3)); return m
 
 
+def embers(r=.28, seed=0, n=26):
+    """What is left of a fire, and still hot: lumps of charred wood with the glow between and under them, grey ash at the edge."""
+    m = Mesh(); g = np.random.default_rng(seed); A = np.linspace(0, math.tau, 15)[:-1]; m.poly('RcSilk', [(r*.86*math.cos(t)*g.uniform(.85, 1.1), r*.86*math.sin(t)*g.uniform(.85, 1.1), .012) for t in A], [(.38+.10*math.cos(t), .5+.3*math.sin(t)) for t in A], (.95, .30, .12)); turned(m, SLIP, [(r*1.25, -.01), (r*1.05, .014), (r*.86, .010)], (.40, .37, .35), 16, lump=.05, seed=seed)
+    for i in range(n): q, t = r*math.sqrt(g.random())*.98, g.uniform(0, math.tau); e = g.uniform(.020, .048); turned(m, TROD, [(e*.8, -.004), (e, e*.35), (e*.75, e*.85), (.001, e*1.05)], (.16, .13, .12) if i % 4 else (.52, .47, .44), 7, (q*math.cos(t), q*math.sin(t), .008), lump=.22, seed=int(g.integers(999)))
+    return m
+
+
 def spit(high=1.0, reach=.95, r=.17, seed=0):
     """A forked post and a bent pole over a fire with a kettle on it. The post stands at 0; the kettle hangs `reach` out along x."""
     m = Mesh(); craft.bent(m, [(0, 0, -.1), (.02, .015, high*.5), (0, 0, high+.02)], .055, .055, WOOD, 'beam0', col=.7, seed=seed); works.pole(m, (0, 0, high-.10), (-.10, .02, high+.10), .024, WOOD, seed=seed+1, col=.7); works.pole(m, (0, 0, high-.10), (.09, -.03, high+.12), .022, WOOD, seed=seed+2, col=.7)

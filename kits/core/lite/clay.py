@@ -378,7 +378,7 @@ def _crumble(m, parts, sheet, wide, rows):
             if last is not None and last[0] != x: line.append((*last, x, t, kind))
             if kind is None: break
     if not line: return
-    line = [r for r in line if good[r[0]] and good[r[2]]]
+    line = [r for r in line if good[r[0]] and good[r[2]] and D[r[0]] @ D[r[2]] > .35 and N[r[0]] @ N[r[2]] > .4]          # nor where a strip would twist on itself
     if not line: return
     from .mesh import TILE
     i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift-D[i]*wide*.3, at[j]+N[j]*lift-D[j]*wide*.3; A2, B2 = A+D[i]*wide*1.3, B+D[j]*wide*1.3; ca, cb = col[i], col[j]; flip = (np.cross(B-A, B2-A)*(N[i]+N[j])).sum(1) < 0

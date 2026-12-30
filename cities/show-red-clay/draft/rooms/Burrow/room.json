@@ -1,4 +1,5 @@
 {
+ "ref_frame": "metres-ccw",
  "shell": "Burrow",
  "slot": "red-clay/burrow/in",
  "title": "The burrow",
@@ -110,11 +111,11 @@
   "lo": [
    -4.316,
    -7.036,
-   -4.511
+   -4.654
   ],
   "hi": [
-   16.499,
-   18.369,
+   16.5,
+   19.284,
    3.634
   ]
  },
@@ -799,7 +800,7 @@
    "light_at": [
     0.2,
     -0.2,
-    1.12
+    1.4
    ],
    "width": 0.46
   },
@@ -1006,7 +1007,7 @@
     -6.2,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "red-clay/Burrow"
   },
@@ -1020,7 +1021,7 @@
     16.069,
     -2.32
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jug"
@@ -1035,7 +1036,7 @@
     16.678,
     -2.32
    ],
-   "yaw": -1.7,
+   "yaw": 1.7,
    "scale": 0.9,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jar-green"
@@ -1050,7 +1051,7 @@
     16.928,
     -2.32
    ],
-   "yaw": -3.4,
+   "yaw": 3.4,
    "scale": 1.167,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jug"
@@ -1065,7 +1066,7 @@
     17.19,
     -2.32
    ],
-   "yaw": -5.1,
+   "yaw": 5.1,
    "scale": 0.72,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jug"
@@ -1080,7 +1081,7 @@
     17.387,
     -2.32
    ],
-   "yaw": -0.5168,
+   "yaw": 0.5168,
    "scale": 0.923,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-plain"
@@ -1095,7 +1096,7 @@
     17.693,
     -2.32
    ],
-   "yaw": -2.2168,
+   "yaw": 2.2168,
    "scale": 0.87,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-small"
@@ -1110,7 +1111,7 @@
     17.713,
     -2.32
    ],
-   "yaw": -3.9168,
+   "yaw": 3.9168,
    "scale": 1.2,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jar-green"
@@ -1125,7 +1126,7 @@
     17.387,
     -2.32
    ],
-   "yaw": -5.6168,
+   "yaw": 5.6168,
    "scale": 0.72,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-plain"
@@ -1140,7 +1141,7 @@
     17.119,
     -2.32
    ],
-   "yaw": -1.0336,
+   "yaw": 1.0336,
    "scale": 1.167,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jug"
@@ -1155,7 +1156,7 @@
     16.847,
     -2.32
    ],
-   "yaw": -2.7336,
+   "yaw": 2.7336,
    "scale": 0.72,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-plain"
@@ -1170,7 +1171,7 @@
     16.216,
     -2.32
    ],
-   "yaw": -4.4336,
+   "yaw": 4.4336,
    "scale": 0.769,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-plain"
@@ -1185,7 +1186,7 @@
     1.142,
     1.37
    ],
-   "yaw": -5.5,
+   "yaw": 5.5,
    "scale": 1.05,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-beard"
@@ -1200,7 +1201,7 @@
     1.516,
     1.37
    ],
-   "yaw": -6.6,
+   "yaw": 6.6,
    "scale": 1.1,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-reed"
@@ -1215,7 +1216,7 @@
     1.89,
     1.37
    ],
-   "yaw": -1.1,
+   "yaw": 1.1,
    "scale": 0.85,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-beard"
@@ -1230,7 +1231,7 @@
     2.217,
     1.37
    ],
-   "yaw": -7.7,
+   "yaw": 7.7,
    "scale": 1.15,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-fern"
@@ -1245,7 +1246,7 @@
     2.601,
     1.37
    ],
-   "yaw": -2.2,
+   "yaw": 2.2,
    "scale": 0.9,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-reed"
@@ -1260,7 +1261,7 @@
     -1.101,
     1.37
    ],
-   "yaw": -3.3,
+   "yaw": 3.3,
    "scale": 0.95,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-fern"
@@ -1275,7 +1276,7 @@
     3.139,
     1.37
    ],
-   "yaw": -4.4,
+   "yaw": 4.4,
    "scale": 1.0,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-mat"
@@ -1290,7 +1291,7 @@
     2.095,
     1.37
    ],
-   "yaw": -8.8,
+   "yaw": 8.8,
    "scale": 1.2,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-mat"
@@ -1305,7 +1306,7 @@
     -0.137,
     1.4
    ],
-   "yaw": -1.1958,
+   "yaw": 1.1958,
    "scale": 0.574,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-madder"
@@ -1320,7 +1321,7 @@
     0.069,
     1.4
    ],
-   "yaw": -2.756,
+   "yaw": 2.756,
    "scale": 0.817,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-bush"
@@ -1335,7 +1336,7 @@
     0.268,
     1.4
    ],
-   "yaw": -5.0218,
+   "yaw": 5.0218,
    "scale": 0.564,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-beard"
@@ -1350,7 +1351,7 @@
     0.431,
     1.4
    ],
-   "yaw": -3.6448,
+   "yaw": 3.6448,
    "scale": 0.564,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-reed"
@@ -1365,7 +1366,7 @@
     0.61,
     1.4
    ],
-   "yaw": -1.9774,
+   "yaw": 1.9774,
    "scale": 0.608,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-madder"
@@ -1380,7 +1381,7 @@
     0.818,
     1.4
    ],
-   "yaw": -2.5254,
+   "yaw": 2.5254,
    "scale": 0.578,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bunch-bush"
@@ -1395,7 +1396,7 @@
     14.312,
     -2.32
    ],
-   "yaw": -5.1681,
+   "yaw": 5.1681,
    "scale": 1.2,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jar-green"
@@ -1410,7 +1411,7 @@
     14.637,
     -2.32
    ],
-   "yaw": -0.585,
+   "yaw": 0.585,
    "scale": 0.9,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jar-green"
@@ -1425,7 +1426,7 @@
     15.288,
     -2.32
    ],
-   "yaw": -2.285,
+   "yaw": 2.285,
    "scale": 1.13,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-small"
@@ -1440,7 +1441,7 @@
     15.555,
     -2.32
    ],
-   "yaw": -3.985,
+   "yaw": 3.985,
    "scale": 0.72,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:pot-plain"
@@ -1455,7 +1456,7 @@
     3.262,
     0.953
    ],
-   "yaw": -2.8353,
+   "yaw": 2.8353,
    "scale": 0.744,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bowl-plain"
@@ -1470,7 +1471,7 @@
     3.12,
     0.953
    ],
-   "yaw": -1.0592,
+   "yaw": 1.0592,
    "scale": 0.734,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:raw-pot"
@@ -1485,7 +1486,7 @@
     3.058,
     0.953
    ],
-   "yaw": -4.2305,
+   "yaw": 4.2305,
    "scale": 0.933,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:jug"
@@ -1500,7 +1501,7 @@
     3.132,
     0.903
    ],
-   "yaw": -1.9376,
+   "yaw": 1.9376,
    "scale": 0.926,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:bowl-plain"
@@ -1515,15 +1516,15 @@
     3.247,
     0.903
    ],
-   "yaw": -4.0278,
+   "yaw": 4.0278,
    "scale": 1.07,
    "section": "red-clay/Burrow",
    "item": "red-clay-mound:gourd"
   }
  ],
  "cost": {
-  "triangles": 107676,
-  "draws": 19,
-  "solids": 1099
+  "triangles": 133378,
+  "draws": 22,
+  "solids": 1289
  }
 }
