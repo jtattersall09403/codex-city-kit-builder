@@ -37,9 +37,23 @@ def held():
     return json.loads(HELD.read_text(encoding='utf-8'))['things']
 
 
+def takeable():
+    """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, and the kits' own new items."""
+    ids = set(held())
+    for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
+        r = json.loads(x)
+        if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
+            ids.add(r['id'])
+    from loose import HANGS
+    ids |= HANGS
+    for f in (ROOT / 'kits').glob('*/items.json'):
+        ids |= {f"{f.parent.name}:{r.get('id')}" for r in json.loads(f.read_text(encoding='utf-8'))}
+    return ids
+
+
 def bare(furnish, known=None):
     """Why this space is not furnished yet: a list of plain sentences, empty when it is."""
-    known = held() if known is None else known
+    known = takeable() if known is None else known
     T = (furnish or {}).get('things') or []
     if not T:
         return ['it is built and stands bare: write its furnish.json now, before anything else is built']
@@ -53,7 +67,7 @@ def bare(furnish, known=None):
             out.append(f"{r.get('id')}: which things lie there? Give their ids in `items` (python tools/furnished.py held WORD)")
         for i in ids:
             if i not in known:
-                out.append(f"{r.get('id')}: {i} is not in kits/core/furnish/held.json")
+                out.append(f"{r.get('id')}: {i} is no thing one can carry: neither held.json, measures.jsonl nor a kit's items.json has it")
     return out
 
 
