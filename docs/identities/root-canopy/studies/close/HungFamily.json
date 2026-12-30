@@ -5,11 +5,11 @@
   "hung-family.jpg"
  ],
  "renders_sha": [
-  "09d3590703e86e4add6347c8efd5d5bdd9961aad468599db0b2641a80da74807"
+  "3de9bf4ffe071f813a48807be8193085ee12b41796c89d97aa46720f55f104e1"
  ],
  "whole": {
-  "says": "Study richer: fur pelts and coarse woven bedding, a plain strung bow and quiver, hanging sack and herbs. Ours has real woven withies and laced windows now, but the bedding is smeared streak texture under frayed flat sheets, the charms are faceted lumps and the mat weave is a flat checker. Chest and loose things not counted.",
-  "score": 84
+  "says": "study richer: bedding weave and fur, finer mossy wicker, hide stitching, leather bow and quiver; ours smooth bedding, flat drawn zigzags",
+  "score": 80
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "laced hide window, post, woven wall, two cords of charms, leaf bunch",
-   "says": "Study richer: charms are faceted lumps and plain blades against teeth, shells and feathers; bunch is flat dark cards; no moss. Window lacing and weave as good.",
-   "score": 80
+   "there": "hide window, post, strung beads, leaf bunch",
+   "says": "study: stitched seam, lashed battens, teeth and feathers, moss; ours flat black zigzag, faceted black beads, leaf cards",
+   "score": 78
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.6
    ],
    "render": 1,
-   "there": "woven wall, posts, a tube case with lashings, rope ring, brush, leaf bunch, rod bundles, gourd net, window",
-   "says": "Study richer: no bow that reads (a thin stick), the quiver is a plain tube with no fletched arrows; no charm cord of detail. Wicker and lashings near.",
-   "score": 76
+   "there": "wicker, post, hung rope, reed bundles, net bag",
+   "says": "study finer wicker, moss, strung bow and leather quiver; ours coarser smooth rods, thinner pieces",
+   "score": 80
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "faceted lantern, laced windows, gourd net, weave, hung brown strips",
-   "says": "Study richer: lantern hide is smooth with no veins or stitched ribs; hung brown strips read as scraps and there are no leafy bunches. Windows and weave near.",
-   "score": 85
+   "there": "lantern, two windows, net bag",
+   "says": "study lantern stitched ribs, mottled hide, denser herbs; ours flat painted lines",
+   "score": 82
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.6
    ],
    "render": 1,
-   "there": "woven wall, leaning post, leaf, straw and maize bunches, rope ring",
-   "says": "Study richer: moss on the withies; our bunches are flat cards and blades against fine leafy herbs. Weave and post as good; sack and sausages loose.",
-   "score": 85
+   "there": "wicker, post, herb bunches, rope ring",
+   "says": "study finer mossy wicker, dense herbs; ours coarse smooth rods, flat leaf cards",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.6
    ],
    "render": 1,
-   "there": "laced window, post, weave, strung stave, hung charms, blanket edge",
-   "says": "Study richer: blanket edge is a flat brown slab where the fur is; tooth and feather charms have no counterpart here (faceted beads). Window and frame near.",
+   "there": "hide window, post, wicker, fur edge",
+   "says": "study stitched seams; ours black drawn zigzag, smooth hide",
    "score": 80
   },
   {
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "far bed with pillows and frayed brown sheet, log frame, hung brushes, laced window",
-   "says": "Study richer: coarse stitched pads and fur against smooth cream pads, a flat red disc and a jagged stiff sheet. Frame and wall near.",
-   "score": 72
+   "there": "wicker, window, far bed with cloth",
+   "says": "study coarse weave pads and deep fur; ours smooth pillows, flat ragged sheet",
+   "score": 78
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "shelf with two pale lidded pots, bed with brown sheet, gourd net, cradle",
-   "says": "Study richer: bowl, tool and wood grain against two smooth pale pots; stiff notched sheet against fur; gourd net smaller and no herb bunch. Cradle, bench and wall good.",
-   "score": 75
+   "there": "far bed, shelf with cups, cradle, windows",
+   "says": "study deep fur, coarse cloth, mottled hide; ours smooth cushions, flat cloth",
+   "score": 82
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "woven wall with curved lashed post, rod bundles, rope ring, cradle hood",
-   "says": "Ours weave and cradle as rich. Study a little richer: crossed cord lashings on the posts; ours rod bundles read as loose slats. Sack, sausages and herbs loose.",
-   "score": 90
+   "there": "wicker wall, curved post, cradle",
+   "says": "study twine cross lashings, moss, finer rods; ours fewer lashings, smoother rods",
+   "score": 84
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "near bed with frayed brown sheet, smooth pillows, woven side band",
-   "says": "Study richer by far: fur pelt and coarse burlap pillows and blanket against smeared streak-textured pillows and a stiff ragged sheet over a dark hollow. Side band and timber near.",
+   "there": "near bed with flat hide and smooth pillows",
+   "says": "study coarse burlap weave, plump pillows, deep fur; ours streaked smooth cloth with no weave, flat hide, hard shadow blot",
    "score": 52
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed rail, frayed sheet, mat with corded border and fringe, planks",
-   "says": "Study richer: herringbone mat with thick fibre fringe against a flat small checker with sparse pale spikes; stiff sheet against fur. Planks and rail near.",
-   "score": 74
+   "there": "bed rail, mat, planks",
+   "says": "nearly equal; study herringbone depth and thick fringe, ours flat basket check",
+   "score": 88
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "mat with corded border, planks, bench leg, cradle",
-   "says": "Study richer: deep herringbone with worn patches and thick fringe against a flat even checker with thin pale spikes. Planks and cradle equal.",
-   "score": 80
+   "there": "mat, planks, cradle, bench leg",
+   "says": "nearly equal; ours mat flatter, thin fringe",
+   "score": 90
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "cradle, plain box with two wire hoops and a tab, woven wall",
-   "says": "Cradle, wall and floor near equal. Chest not counted, but ours reads as a plain block with floating wire hoops.",
-   "score": 92
+   "there": "cradle and a plain box with two hoops",
+   "says": "cradle and wall nearly equal; chest is left out and the plain box standing for it is not counted",
+   "score": 88
   }
  ],
- "whole_sha": "22d522800a3a64a1cc44567580d49e16fc7a6c80259165cfc60970504e877718"
+ "whole_sha": "4bdd891a0f731d526e189e960850b92c35437876333460234ec954e1abd3b670"
 }

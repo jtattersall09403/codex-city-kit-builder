@@ -5,11 +5,11 @@
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "960518afb27892fd5ede78fdb9425a7b78582fb978b24108ef5c9d67d2a05781"
+  "f7caef91022d4d98bc9ad189c676d68e12b983b87ecbad44610ea8581d363fba"
  ],
  "whole": {
-  "says": "built cluster, stair, pier and boat all there; study richer: deep gills and torn cap rim, barked and folded stem, lit door with lanterns, crates and nets, a mossy broken log on a littered root-bound shore",
-  "score": 72
+  "says": "study richer: deep gill blades and torn cap veil, framed lit door with lanterns, crates, nets, dark littered ground with shells, broken rooted log; ours smoother stems and gills, bare sand islets, plain log",
+  "score": 74
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "free-standing crowns and a snag",
-   "says": "only sky and the game's own trees; not counted",
+   "there": "tree crowns and sky",
+   "says": "free-standing tree and sky: not counted",
    "score": null
   },
   {
@@ -36,8 +36,8 @@
     4
    ],
    "render": 1,
-   "there": "cap with scaled top, grass, chimes, flat textured gills, smooth lip",
-   "says": "study richer: ragged torn veil hanging off the rim, deep close gills, peeling flap on the stem head; ours gills shallow and the lip clean",
+   "there": "cap with tufts, gill underside, chimes",
+   "says": "study richer: deep radiating gill blades and ragged veil flaps at rim; ours gills read as mottled stone, rim a smooth pale band, no torn veil",
    "score": 68
   },
   {
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cap rim, gills, copper chimes",
-   "says": "study richer: deep waved gill blades with hard shadow, hanging veil scraps; ours gills a flat grain; chime as good",
-   "score": 72
+   "there": "cap rim, gills, chime",
+   "says": "study richer: crisp deep gills and hanging tatters; ours faint shallow gills, clean band at rim; chime fair",
+   "score": 70
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.3
    ],
    "render": 1,
-   "there": "cypress crown",
-   "says": "the game's own tree; not counted",
+   "there": "tree crown with moss",
+   "says": "free-standing tree and sky: not counted",
    "score": null
   },
   {
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "left cap, curved stem, shelf brackets",
-   "says": "study richer in deeper gills and stem pitting; ours brackets thin and stem grain streaked; game trees not counted",
-   "score": 85
+   "there": "left cap, stem, shelf brackets",
+   "says": "study richer: ridged stem, blotched weathered bark, thick brackets; ours smoother stem, thin identical fan brackets",
+   "score": 77
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.3
    ],
    "render": 1,
-   "there": "tapering stem, two small windows, thin fan brackets, bare door arch, lamp post",
-   "says": "study far richer: torn bark folds and fissures, deep-framed windows with sills, thick brackets, lanterns at the door head; ours a smooth streaked cone",
-   "score": 65
+   "there": "main stem, windows, door head, brackets, lamp",
+   "says": "study far richer: cracked peeling bark, deep framed windows with sills, moulded door head with lanterns; ours flat speckle texture, small shallow windows, plain lintel",
+   "score": 62
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.1
    ],
    "render": 1,
-   "there": "spiral stair of thin pale slats with thin dark rails, window, lamp",
-   "says": "study richer: thick wooden treads, roped posts, lit door at the stair head, cracked bark; ours reads as a light metal stair against a smooth stem",
-   "score": 66
+   "there": "stair, window, lantern, third cap",
+   "says": "study richer: thick wooden treads with rope rail, deep window; ours thin pale slabs floating, wire-like metal rail",
+   "score": 68
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     7
    ],
    "render": 1,
-   "there": "cypress trunks",
-   "says": "the game's own trees; not counted",
+   "there": "tree trunks",
+   "says": "free-standing tree and sky: not counted",
    "score": null
   },
   {
@@ -134,9 +134,9 @@
     9.2
    ],
    "render": 1,
-   "there": "islet of reeds and ferns, thin canoe, smooth orange-brown mound",
-   "says": "study richer: dark littered soil, roots, shelf shells at the stem foot, boards in the canoe; ours ground smooth and bare between sprigs, canoe a thin shell",
-   "score": 64
+   "there": "islet, reeds, canoe",
+   "says": "study richer: plank canoe with thwarts, shelf shells, dark litter and soil; ours thin open hull, smooth bare sand, no shells",
+   "score": 62
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     8.9
    ],
    "render": 1,
-   "there": "pier with lashed posts, baskets, lamp post, bare door arch",
-   "says": "pier as good; study richer: crates, planters, nets, a whole rowing boat by the pier, lanterns by the door (door leaf left out)",
-   "score": 72
+   "there": "doorway, pier, baskets, lamp",
+   "says": "study far richer: crates, nets, planters, door lanterns, boat; ours a few baskets, plain dark doorway jambs; pier nearly equal",
+   "score": 70
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     8
    ],
    "render": 1,
-   "there": "smooth tan log with sawn end, big fern sprigs, smooth mud bank, stair",
-   "says": "study far richer: furrowed mossy bark, dark litter and roots on the bank, crates, clear glowing mushrooms; ours log a smooth cylinder, mushrooms nearly hidden",
-   "score": 55
+   "there": "stair, log, ferns, mushrooms",
+   "says": "study richer: rough mossy bark log, litter, stones, clear blue mushrooms; ours smooth orange log, bare smooth bank, mushrooms hidden",
+   "score": 62
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     8.2
    ],
    "render": 1,
-   "there": "log behind fern fronds on a smooth mud mound, reeds",
-   "says": "study far richer: splintered broken log end with reaching roots over the water and moss; ours no roots or splinters, hidden by ferns (shape itself left out)",
-   "score": 50
+   "there": "log end, ferns, reeds",
+   "says": "study far richer: splintered log end with spreading roots and branches; ours blunt smooth log hidden by ferns, no roots",
+   "score": 48
   }
  ],
- "whole_sha": "66ee9a0acbde3a5159d621b81adacd2c27cb353fcf2e60a3f807f611ec069d87"
+ "whole_sha": "7c3924d0dca247406d8db663eff3b4649ec123aa6ac329bc921fa253887e934e"
 }

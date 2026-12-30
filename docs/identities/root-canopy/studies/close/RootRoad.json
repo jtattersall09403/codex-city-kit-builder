@@ -5,11 +5,11 @@
   "root-inside.jpg"
  ],
  "renders_sha": [
-  "ed6cb16fa3a489fa2ca4103e9b7c817885361ebaf2992c9eda00a8bc5661b172"
+  "141d6ff08fb93235788d8e22f13bd861d1f487683d4d02908304b4091623c2c8"
  ],
  "whole": {
-  "says": "braided columns, ribbed arches and a stair are built; study far richer: knotted wet bark, moss, fine hair roots, gathered sap, rimmed pools with bowls, roots across a mossed floor",
-  "score": 45
+  "says": "braided columns, ribbed arches and a stair are built; study far richer: knotted deep bark, moss, fine hair roots, gathered glossy sap, rimmed pools with bowls, roots across a mossed floor",
+  "score": 44
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.4
    ],
    "render": 1,
-   "there": "flat streaked wall with leaf-card clumps and one smooth root, very dark",
-   "says": "study far richer: deep ridged bark arch, moss, wet glints, hanging rootlets; ours flat streak texture with leaf tufts stuck on",
-   "score": 36
+   "there": "flat dark bark wall, leaf tufts, a few sticks",
+   "says": "study far richer: deep ridged arch, moss film, hanging rootlets, wet glints; ours flat streaked wall with leaf tufts stuck on",
+   "score": 34
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.4
    ],
    "render": 1,
-   "there": "sap as a jagged opaque orange shape with a shard crosswise, between columns",
-   "says": "study far richer: glossy gathered sap with drop strings under a knotted root roof; ours paper-like shards, no gloss, no roof",
-   "score": 32
+   "there": "braid top with sap string",
+   "says": "study far richer: ribbed root roof, glossy gathered sap with drop strings, hair roots; ours paper-like faceted shards in a cross, no roof roots",
+   "score": 30
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "twisted column with applied straight strips and leaf tufts, orange shards",
-   "says": "study richer: forking trunk flowing into roof roots, deep bark, drips; ours strips read as planks laid on, never join the roof",
-   "score": 50
+   "there": "braid with sawn-looking strips, sap tips",
+   "says": "study far richer: forking trunk flowing into roof roots; ours strips read as planks laid on, ends stick out, never join a roof",
+   "score": 42
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.6
    ],
    "render": 1,
-   "there": "concentric smooth arches with streak texture, a thin straight rod",
-   "says": "study far richer: ridged bark arch, moss, rootlets; ours clean bands, a straight stick across the wall, no growth",
-   "score": 48
+   "there": "arch with bands, a straight stick",
+   "says": "study far richer: angled ridged bark arch with moss and rootlets; ours clean smooth bands, straight rod across wall, no growth",
+   "score": 44
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "smooth ribbed jamb and plain arch, dark",
-   "says": "study far richer: gnarled jamb with deep bark, moss creepers, fine rootlets, wet shine",
-   "score": 38
+   "there": "plain arched way and jamb",
+   "says": "study far richer: knotted jamb, deep bark, creepers, fine roots; ours smooth round posts with one flat bark texture",
+   "score": 36
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.6
    ],
    "render": 1,
-   "there": "dark twisted columns, a slot showing a bright blobby orange sheet and a checkered block",
-   "says": "study richer: rope-twisted root column with sap and hair roots; ours the orange surface and checkered block read as unfinished",
-   "score": 40
+   "there": "braid legs, orange blob, checkered block",
+   "says": "study far richer: rope-twisted column with hair roots and sap (wicker and pots are rooms left out); ours a flat orange surface and checkered block that read as unfinished",
+   "score": 32
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.4
    ],
    "render": 1,
-   "there": "near twisted column with strips and leaf tufts",
-   "says": "study richer: tight deep-grooved braid with moss, sap strings, flared foot; ours shallower, strips broken and floating at their ends",
-   "score": 55
+   "there": "braided column with strips and leaf sprigs",
+   "says": "study richer: tight deep-grooved braid, moss, flared foot; ours shallow, strips broken and floating at ends",
+   "score": 54
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.8
    ],
    "render": 1,
-   "there": "ribbed arches, a stair of logs",
-   "says": "study richer: ridged jamb with seeping sap, moss, rootlets (curtain left out); ours plain arches, stair fair but sawn and bare",
-   "score": 48
+   "there": "arches and log stair",
+   "says": "study richer: ridged jamb with seeping sap, moss, rootlets; ours plain arches, stair fair but sawn and bare",
+   "score": 46
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "root ends as blunt straight logs round the column, floor with leaf cards",
-   "says": "study far richer: flared foot with continuous deep roots, moss, wet highlights; ours separate sawn-looking logs stuck to the trunk",
+   "there": "root foot, sawn roots, floor",
+   "says": "study far richer: continuous flared foot with deep roots, moss, wet highlights; ours separate logs stuck against the trunk",
    "score": 42
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flat hard-edged orange slab on a smooth streaked floor, two leaf sprigs",
-   "says": "study far richer: rimmed pools, roots over mossed ground, bowl under a wound; ours a flat cut-out with no rim or depth",
-   "score": 25
+   "there": "flat pool, straw floor, leaves",
+   "says": "study far richer: rimmed pools, roots over mossed ground, bowl under a wound; ours a flat cut-out slab with no rim or depth",
+   "score": 26
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     8.6
    ],
    "render": 1,
-   "there": "column foot meeting bare dirt, leaf cards, very dark",
-   "says": "study far richer: flared roots, bowl catching a drip, amber pools; ours no flare at the left, no bowl, drip or pool",
-   "score": 24
+   "there": "column foot and straw floor",
+   "says": "study far richer: bowl catching a drip, amber pools, flared mossed roots; ours no bowl, drip or pool, dim smooth foot",
+   "score": 26
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "log-end roots, bare floor, orange slab",
-   "says": "study far richer: great mossed buttress, pot and bowl; ours straight logs, no moss, no vessels",
+   "there": "root logs, stair, floor, pool edge",
+   "says": "study far richer: great mossed buttress, pot and bowl; ours straight logs crossing, no moss, no vessels",
    "score": 34
   }
  ],
- "whole_sha": "90da2cf5ec510736b05a67b712bc64e33154bd486cf89a19a4eec5f0eea20bab"
+ "whole_sha": "7e112c33c74ed37380c25e69d547c9e093365af298c550ba8fe2da7dcf651983"
 }

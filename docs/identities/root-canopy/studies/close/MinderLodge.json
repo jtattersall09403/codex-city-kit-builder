@@ -5,11 +5,11 @@
   "minder-lodge.jpg"
  ],
  "renders_sha": [
-  "9b9178c415e8c485f64c3648abdce6cc3f72bfc6b1abcad447c114bc717770c8"
+  "f9a7edf6ca512567aa6bd1a4133c3365e4c26ea860a291fafead1e53db5487af"
  ],
  "whole": {
-  "says": "Study richer in hairy roots, coarse woven cushions, a bold patterned mat, egg in a mossy basket and floor moss. Ours weave, ribs and windows are now near; but smooth cream bedding, a ragged throw, a red ball that reads as a giant apple, smooth rope-like root limbs and a faint checker mat. Loose things not counted.",
-  "score": 80
+  "says": "study richer: woven cushions, patterned mat, robes, egg in mossy basket, litter; ours smooth bedding, plain mat, red ball for the egg",
+  "score": 82
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.5
    ],
    "render": 1,
-   "there": "woven wall, window, a thick smooth winding limb, woven disc, charm cord",
-   "says": "Study richer: a hairy forked root with fine rootlets against a smooth polygonal limb with no hairs; no shells here. Weave and lashings good.",
-   "score": 78
+   "there": "window edge, big twisted root, round charm",
+   "says": "nearly equal; ours thick root, but study finer weave and root hairs",
+   "score": 90
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.2
    ],
    "render": 1,
-   "there": "charm strings on a hoop and cord, window, winding limb, woven wall",
-   "says": "Study richer: large pale shells or eggs on twigs against small dull brown beads; no hairy root bundle by the lantern.",
-   "score": 72
+   "there": "bead strings, window, root",
+   "says": "study pale shaped shells and eggs on twigs; ours small dark faceted beads that barely read",
+   "score": 76
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, windows, two winding limbs, hoop of beads",
-   "says": "Study richer: seeded herb bunches and fibrous root against smooth bent limbs with straight facets. Weave, ribs, windows equal.",
-   "score": 80
+   "there": "lantern, two roots, windows, mobile",
+   "says": "nearly equal; study hanging herbs finer",
+   "score": 88
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     4.5
    ],
    "render": 1,
-   "there": "laced window, ribs, leaf bunches, stick bundle, rope ring",
-   "says": "Study richer: fine seeded stems and leaves against flat dark square cards and needles. Window and ribs equal.",
+   "there": "herb bunches on hide window",
+   "says": "study fine sprigs with stems and seed heads; ours flat dark leaf cards",
    "score": 80
   },
   {
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "winding limb with braces, woven wall, disc, window edge, bed end",
-   "says": "Study richer: thin hairy hanging roots against a smooth thick limb with sharp bends and bare poles; pad smooth where coarse cushion is. Wall equal.",
-   "score": 75
+   "there": "window edge, roots, wicker, round charm, bed edge",
+   "says": "study root tendrils and coarse cushion weave; ours roots equal, cushion smooth",
+   "score": 84
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "two beds with smooth cream pads, windows, woven wall, limbs",
-   "says": "Study richer: coarse woven cushions against smooth streaked pads; fibrous root absent. Frames and wall equal.",
-   "score": 72
+   "there": "two beds, window, wicker, forked roots",
+   "says": "study woven textured cushions; ours smooth blank pads",
+   "score": 78
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "bed with ragged brown throw, basket with a red ball, woven wall, limbs",
-   "says": "Study richer: speckled egg in a handled mossy basket against a plain red ball that reads as a giant apple; stiff ragged throw against a fitted woven cushion. Cloak and lamp not counted.",
-   "score": 55
+   "there": "bed with hide, red ball on a basket",
+   "says": "study woven cushion, speckled egg in mossy handled basket, lamp; ours plain red ball, flat jagged hide, smooth pillow",
+   "score": 65
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "window, shelf with mushrooms and green straps, leaf bunch, rod bundle, woven wall",
-   "says": "Study richer: green sprigs are flat straps in a clear wire cage that reads as nothing; bunch is flat cards; red ball at the edge. Window, shelf and mushrooms near; bottles and mortar not counted.",
-   "score": 74
+   "there": "shelf with mushrooms and sprig, windows, rope rings",
+   "says": "study full shelf; mortar and bottles left out; ours thin dressing, flat leaf card over the window",
+   "score": 80
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "patterned basket, bed frame with mat, smooth cream pads",
-   "says": "Study richer: coarse woven cushions against smooth streaked pads; no floor moss. Frame, side mat and basket equal.",
+   "there": "bed frame, mat, basket, pillows",
+   "says": "study coarse straw cushions and floor moss; ours frame and basket equal, pads smooth and blank",
    "score": 78
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "corded-edge mat with pale fringe, bed frame, planks",
-   "says": "Study richer: bold diamond weave against a faint flat checker with sparse spikes; no moss on the boards.",
-   "score": 72
+   "there": "bed frame, mat, planks",
+   "says": "study crisp diamond pattern and moss litter; ours faint pattern, clean floor",
+   "score": 80
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "corded mat, planks, bed rail, basket",
-   "says": "Study richer: bold diamond pattern and floor litter against a faint checker; planks and basket equal.",
-   "score": 74
+   "there": "mat, planks, basket",
+   "says": "study bold diamond mat and litter; ours plain mat, no litter",
+   "score": 80
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "stool, plain box with wire handle, clay jar, woven wall",
-   "says": "Study richer: two baskets of moss absent, leaving bare wall; stool top slightly faceted. Box, jar and floor equal.",
-   "score": 80
+   "there": "stool, chest stand-in, jar, wicker",
+   "says": "study two baskets of moss beside stool; ours none; stool equal",
+   "score": 72
   }
  ],
- "whole_sha": "a2584f1ec63f58183e197c65079050555b5d714f9c0e047d338c0a4dcb0db5ea"
+ "whole_sha": "daadd80c5e43cf3de335dbed53f28df46a8c25c910d86a5edc7e4717266f153c"
 }

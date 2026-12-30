@@ -5,11 +5,11 @@
   "hung-guest.jpg"
  ],
  "renders_sha": [
-  "73927d890529f78a3281b5577f070d55be6180a8539296dac36c7d146f2cdaf6"
+  "56ef761242f861193febd69287d9b2f1b2e79d3306283d82ae63ed8807bf559a"
  ],
  "whole": {
-  "says": "Study richer in herbs with flower heads, neat green bedding and fine wall rods. Ours wicker is now woven and lashed, windows zigzag laced, hammock and mat good; but the throw is a flat ragged card, the bedding smooth cream and the bunches flat cards. Window, loose things, chest and vessels not counted.",
-  "score": 88
+  "says": "study richer: finer mossy wicker, cross-lashed joints, fuller herbs, fine-mesh hammock; ours coarser uniform weave, flat leaf bundles",
+  "score": 84
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3
    ],
    "render": 1,
-   "there": "woven wall, ribs, two leaf bunches, hammock ropes, window edge",
-   "says": "Study richer: bunches are flat dark leaf cards with no flower heads or stems; weave as deep and better lashed.",
-   "score": 82
+   "there": "mossy-tint wicker, two leaf bundles, posts, hammock end",
+   "says": "study finer rods, moss, flowering herbs with stems; ours coarse thick rods, flat leaf cards",
+   "score": 78
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.5
    ],
    "render": 1,
-   "there": "woven wall, rope hammock, windows, lantern, bunches, charm cord",
-   "says": "Ours hammock, lacing and weave as rich; study only a little finer in the net mesh. Ours hammock bed reads dark and flat inside.",
-   "score": 95
+   "there": "hammock, laced window, lantern",
+   "says": "study fine net mesh, finer lacing; ours coarse rope lattice on a flat dark slab",
+   "score": 82
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.5
    ],
    "render": 1,
-   "there": "lantern, laced window, two bunches, wind-string hoop, charm cords",
-   "says": "Ours charm strings and lacing as rich or richer; bunches are flat brown twig cards with no flowers.",
-   "score": 90
+   "there": "window, lantern, two bundles, bead mobile",
+   "says": "study wound lacing, shaped shells, green herbs; ours faceted beads, drawn zigzag, brown thin bundles",
+   "score": 84
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.8
    ],
    "render": 1,
-   "there": "woven wall, rib, bunches, rod bundles, rope ring",
-   "says": "Study richer: broad soft herb leaves against flat spiky cards and straight red rods; moss on wicker. Post and weave equal.",
-   "score": 85
+   "there": "curved post, wicker, straw bundles, rope ring",
+   "says": "study moss, thick twine lashings, finer rods; ours coarse rods, sharp leaf cards",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "woven wall with curved post, hammock underside",
-   "says": "Weave as deep and full as the study's; study has finer cord lashings at post crossings and moss. Window not counted.",
-   "score": 90
+   "there": "wicker wall and post under hammock",
+   "says": "study cross lashings at every rail, moss; ours few lashings, smooth rods (window left out)",
+   "score": 80
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "laced window, bed head, post, pillow, woven wall",
-   "says": "Equal: lacing, weave, post and pillow as rich. Window opening not counted.",
-   "score": 96
+   "there": "laced window, bed head, wicker",
+   "says": "nearly equal; study wound rope lacing and lashed joints, ours flat black zigzag",
+   "score": 84
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.4
    ],
    "render": 1,
-   "there": "bed with pillow, ragged brown throw, log frame",
-   "says": "Study richer: a neat thick folded blanket against a stiff ragged sheet with spiky edge and speckled black top; smooth cream mattress. Frame and mat edge good. Cloak not counted.",
-   "score": 66
+   "there": "bed with pillow and hide cover",
+   "says": "study neat stitched padding and folded cloth; ours flat jagged hide sheet hovering over the frame, smooth cushions",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "woven wall, rod bundles, rope ring, shelf with two cups and pale lumps",
-   "says": "Study richer: thick cord lashings on the curved post, ours thin; pale lumps on the shelf are shapeless. Cloak, satchel, candle not counted.",
-   "score": 87
+   "there": "wicker, post, shelf with two cups",
+   "says": "study thick lashings on post; ours none visible, cups plain; cloak and satchel left out",
+   "score": 80
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.5
    ],
    "render": 1,
-   "there": "woven wall, floor, plain box with two wire hoops",
-   "says": "Wall and floor equal or richer. Chest not counted; ours reads as a block with floating hoops.",
-   "score": 94
+   "there": "wicker, post, floor, plain box with two hoops",
+   "says": "wall and floor nearly equal; the box is a stand-in for the chest, not counted",
+   "score": 90
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "woven diamond mat with corded edge and fringe, planks, bed leg",
-   "says": "Ours mat far richer than the flat study mat; planks equal.",
+   "there": "planks and patterned mat",
+   "says": "ours richer mat weave; floor equal (dappled light not counted)",
    "score": 100
   },
   {
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "woven diamond mat, planks, bed rail",
-   "says": "Ours mat richer in weave and edge; planks and rail equal.",
+   "there": "bench, planks, patterned mat",
+   "says": "ours equal or richer",
    "score": 100
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "three-legged stool, woven wall, floor",
-   "says": "Study richer: a turned worn top with rim against a flat faceted disc with blotched grain; legs smeared. Vessels not counted.",
-   "score": 76
+   "there": "three-leg stool, wicker, post",
+   "says": "study stool rounder with worked rim and grain, lashed post; ours twelve-sided top, blurred texture; dishes are loose",
+   "score": 80
   }
  ],
- "whole_sha": "20adf2471b096bb51d745d8465c1092a2512ebb2b501d367fea6656acfbdd699"
+ "whole_sha": "f38cdb41a4d02b32d4bc1fbbe189413930bf384439b3eeb905f856d0e04c0a8c"
 }

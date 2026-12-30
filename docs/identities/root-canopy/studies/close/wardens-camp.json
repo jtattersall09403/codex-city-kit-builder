@@ -5,10 +5,10 @@
   "wardens-camp.jpg"
  ],
  "renders_sha": [
-  "b6646d26d09f775d52efa42b54364475d6f4461f6e258164ee75368e60f60d59"
+  "c3a98f674bae3f921978acf54f5f7a848cfe9e6a7489e421090884548fa03c0e"
  ],
  "whole": {
-  "says": "hut reads well; study richer in shaggy thatch depth, fire tripod, wattle fence and damp littered ground; ours ground flat and pale, thatch in hard-edged cards",
+  "says": "hut and yard goods read well; study richer in shaggy thatch depth, cook tripod, zigzag screen and wattle fence, dark littered damp ground; ours ground flat and pale with evenly spaced pale blades, thatch in hard-edged cards",
   "score": 75
  },
  "squares": [
@@ -22,9 +22,9 @@
     2.6
    ],
    "render": 1,
-   "there": "thatch roof corner, pole ends, sheaf finial",
-   "says": "near equal; ours thatch is flat slabs with hard cut edges",
-   "score": 88
+   "there": "gable end, lashed sheaf, ridge poles",
+   "says": "near equal; ours thatch flat slabs with hard cut edges",
+   "score": 90
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3.6
    ],
    "render": 1,
-   "there": "roof end with finial and thin ties",
-   "says": "study richer: ragged fibrous thatch, thick lashed ties; ours flat cards, thin ties",
+   "there": "ridge end, sheaf, thatch with ties",
+   "says": "study richer: ragged fibrous thatch, thick lashed ties; ours flat cards, ties faint, black stray sticks",
    "score": 82
   },
   {
@@ -50,8 +50,8 @@
     3.4
    ],
    "render": 1,
-   "there": "second finial and thatch ridge, trunk behind",
-   "says": "study richer: lattice of lashed ties on the ridge, fibrous edge; ours ties sparse, black stray sticks",
+   "there": "ridge, sheaf, thatch",
+   "says": "study richer: lattice of lashed ties on the ridge; ours ties sparse, black slivers poking out",
    "score": 80
   },
   {
@@ -64,9 +64,9 @@
     4.4
    ],
    "render": 1,
-   "there": "rounded thatch roof end",
-   "says": "study richer: shaggy tiers; ours hard stepped card edges",
-   "score": 80
+   "there": "roof end",
+   "says": "study richer: shaggy tiers with ties; ours hard stepped card edges",
+   "score": 76
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stick screen and post with hanging rope and matting",
-   "says": "study richer: woven zigzag screen, long wattle fence; ours plain sticks, no fence",
-   "score": 70
+   "there": "plain stick screen, post with hanging mat strip, rope",
+   "says": "study far richer: woven zigzag screen and long wattle fence; ours plain sticks, a strip of mat, a bare hanging rope, no fence or zigzag seen",
+   "score": 55
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.4
    ],
    "render": 1,
-   "there": "thatch wall, hooked lantern, rail on posts, baskets",
-   "says": "study richer: deep shaggy tiers with rope courses, lashed crossed poles; ours flat planes of straw texture",
-   "score": 78
+   "there": "thatch wall, pole frame, hook lantern",
+   "says": "study richer: deep shaggy tiers with rope courses, lashed crossed poles; ours flat planes of straw texture, poles unlashed",
+   "score": 75
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "thatch swept over doorway, reed wall, baskets",
-   "says": "study richer: ragged layered eave, tied curtain (left out), stones and bundles; ours eave flat, hard angular cuts",
-   "score": 78
+   "there": "eave over doorway, wall, baskets",
+   "says": "study richer: ragged layered eave, stones and bundles at the sill (curtain left out); ours eave flat, angular cut, sill bare",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "thatch hut end with plants and sheaves",
-   "says": "study richer: shaggy tiers; ours flat stepped cards, one large palm-like fern",
-   "score": 75
+   "there": "roof end, large palm-like fern, two sheaves",
+   "says": "study richer: shaggy tiers, low fern and reed bank; ours stepped card edges, one oversize palm frond plant",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "half-made basket, mat, pot on fire ring",
-   "says": "study richer: trough of rushes, knife, rope coils, tripod; ours basket stakes bare, pot and mat plain",
-   "score": 68
+   "there": "half-made basket, mat, pot, stones",
+   "says": "study richer: rush trough, knife, rope coils, straw, lashed tripod; ours basket good, mat and pot plain, pot stands with nothing holding it",
+   "score": 65
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "pot sitting on fire ring, mat, rolls, post",
-   "says": "study far richer: lashed tripod with hung pot, embers, straw litter, rope coils; ours no tripod, no fire seen, bare ground",
+   "there": "pot on stone rim, mat, rolls, hanging rope",
+   "says": "study far richer: lashed tripod with hung pot, embers, straw litter, rope coils; ours no tripod, smooth lumpy hearth, bare ground",
    "score": 55
   },
   {
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "baskets, rolled mats, stool, bundles on ground",
-   "says": "study ground richer: trodden mud, straw, puddles; ours flat pale speckled dirt with evenly spaced grass blades",
+   "there": "rolls, bundles, stool, basket of greens on pale ground",
+   "says": "goods rich, but study ground far richer: trodden mud, cracks, straw; ours flat pale dirt with evenly spaced pale blades",
    "score": 65
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "table with pots and candles, sheaves, fern, stump",
-   "says": "study ground richer: thick tufts and low cover; ours pale bare dirt, ragged flat fern cards",
-   "score": 65
+   "there": "table, sheaves, ferns by a trunk, pale ground",
+   "says": "study richer: thick dark tufts and low cover; ours pale bare dirt, ragged flat fern and leaf cards (puddle left out)",
+   "score": 70
   }
  ],
- "whole_sha": "4bda4f623e137650434379c44bd61c9ce1fe0940a47f6e1064f025ad32addc84"
+ "whole_sha": "1495f63473289766bfa41720ffcb0f56d6a71b3628f97a27468427ec47d10f21"
 }

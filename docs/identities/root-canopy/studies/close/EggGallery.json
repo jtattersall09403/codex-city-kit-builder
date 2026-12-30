@@ -5,26 +5,26 @@
   "egg-gallery.jpg"
  ],
  "renders_sha": [
-  "328ed09244d34918450c03d7b7339e30ccf9341f07f2fad1350923b2dbd8c30a"
+  "7d18da55ac4954ec99d4812f31f113ad48819667775aec16bb086c40905b02fe"
  ],
  "whole": {
-  "says": "study richer: moss, stones and fine forked rootlets in the walls, wet floor and root, clay wares, stool; ours has flat plank-like backing, straight stick twigs, dry matte floor",
-  "score": 70
+  "says": "same room and all the big things; study richer: wet rooted floor with straw and leaves, mossy stony wall behind fine rootlets, glossy grain on the root, stool, pot and lamp side; ours wall reads as a wire net of straight sticks and the floor as flat straw texture",
+  "score": 72
  },
  "squares": [
   {
    "square": "A1",
    "shows": "cord strung with shell, bead and bone strings, a pale hung bone, thick twisted roots, dense fine rootlets",
    "ours": [
-    2.6,
+    3.8,
     0,
-    5,
+    5.6,
     2.6
    ],
    "render": 1,
-   "there": "hung bone, bead strings on cords, twisted roots, stick twigs",
-   "says": "study richer in fine rootlets and bead variety; ours bone reads as a flat textured card, plain wall behind",
-   "score": 70
+   "there": "rope with bead strings, roots and straight twigs",
+   "says": "study richer: shells and beads of many sizes and colours, pale bone, dense rootlets; ours small identical dull beads, barely read, twigs are straight rods",
+   "score": 68
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3
    ],
    "render": 1,
-   "there": "same hung bones and strings, roots",
-   "says": "study richer: mossy earth, stones, fine rootlets behind; ours flat wall and angular twigs",
-   "score": 68
+   "there": "hung bones, bead cords, twisted roots",
+   "says": "study richer: mossy earth behind, fine rootlets; ours no moss, rods, a black angular hook beside the bones",
+   "score": 72
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3
    ],
    "render": 1,
-   "there": "bone, strings, roots, twigs",
-   "says": "study richer in depth and dense rootlet mat; ours thin straight twigs on a flat dark wall",
-   "score": 62
+   "there": "bones, bead cords, a few roots in a dark mat of straight sticks",
+   "says": "study far richer: dense curling rootlets and twisted roots in depth; ours thin straight angular rods like wire, few real roots",
+   "score": 55
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3
    ],
    "render": 1,
-   "there": "smooth roots on a bare wall",
-   "says": "study far richer: forked rootlets, moss, set stones, knotted bark; ours smooth and empty",
-   "score": 55
+   "there": "a bundle of roots over flat bark backing, a few rods and lumps",
+   "says": "study far richer: forked rootlets, moss, set pebbles, earth depth; ours no rootlets to speak of, no moss, pebbles are brown blobs, backing is a flat dark plank texture",
+   "score": 50
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.3
    ],
    "render": 1,
-   "there": "patterned basket, plant basket, low basket, chest",
-   "says": "study richer in wall behind (stones, rootlets, moss) and fern fullness; ours backing is near-blank dark",
-   "score": 80
+   "there": "patterned lidded basket, small baskets, fern, chest",
+   "says": "basket weave is equal or better; study richer: stool, folded cloth, bowls, wall stones and hanging rootlets; ours dim bare wall behind, small stiff fern",
+   "score": 72
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "two egg nests, pebble ring, plant basket",
-   "says": "study richer in wet highlights, pale pebbles, mossy wall; ours eggs faceted, pebbles flat grey",
-   "score": 83
+   "there": "clutches on moss nests with pebble rings, basket, fern",
+   "says": "near; study richer: rounded pale varied pebbles, straw in the nests, mossy wall; ours pebbles are identical brown lumps, gourds faceted",
+   "score": 85
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "nest of four, pebbles, root behind",
-   "says": "near equal; ours eggs faceted, nest turf smooth, pebbles sparse and dull, no leaf litter",
-   "score": 86
+   "there": "four eggs on a grass nest before the root",
+   "says": "near; study richer: pale pebbles of mixed size, fallen leaves, long grain on the root; ours eggs faceted, pebbles dull lumps",
+   "score": 84
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.2
    ],
    "render": 1,
-   "there": "great root with wrapping vine and ferns",
-   "says": "study richer: wet gloss and deeper grooves; ours matte, grain painted on, fern cards sit on top",
-   "score": 80
+   "there": "great root with vine root, ferns on top",
+   "says": "study richer: deep long grain, wet gloss, stony rooted wall behind; ours flat painted blotch bark, smooth silhouette, ferns stuck on as cards",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "floor, chest, baskets",
-   "says": "study richer: wet mud relief, clay pot, stool; ours floor flat, dark sticks poke out of it",
-   "score": 75
+   "there": "chest and bare straw-textured floor",
+   "says": "study far richer: clay pot, stool, lamp on stone (loose lamp aside), wet mud with straws, leaves and root lines; ours one flat repeated texture, no litter",
+   "score": 50
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.7
    ],
    "render": 1,
-   "there": "floor with root lines, pebbles",
-   "says": "study richer: wet relief, amber smear, raised roots; ours flat matte printed lines",
-   "score": 70
+   "there": "even straw-textured floor, one amber flake",
+   "says": "study far richer: wet mud with relief, root lines, straw, sap smear; ours flat uniform, no roots, no wet, no sap",
+   "score": 52
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.5
    ],
    "render": 1,
-   "there": "glowing slab in a raised earth collar",
-   "says": "study richer: thick rounded lumpy rim standing on floor, drips; ours flat sheet with jagged polygon edge, loose splinter beside it",
-   "score": 70
+   "there": "glowing slab set in a raised mud collar",
+   "says": "study richer: thick lumpy glossy rim, amber drips and root lines round it; ours jagged faceted outline, flat, sunk, no drips",
+   "score": 75
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.8
    ],
    "render": 1,
-   "there": "our great root fills the corner",
-   "says": "not counted: the study square is the squared timber and root end, both left out",
+   "there": "root side on straw floor",
+   "says": "study shows the squared timber, which the builder leaves out on purpose",
    "score": null
   }
  ],
- "whole_sha": "b11ca231e64cc558cdbbf7f9f2141e2470e7e61498563136623a8851cc8a6729"
+ "whole_sha": "46905f6b3bc496e8d8fdc746e6de1af208332de2bede714d367897faaf782459"
 }

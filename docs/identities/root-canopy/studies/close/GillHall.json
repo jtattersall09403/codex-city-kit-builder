@@ -5,11 +5,11 @@
   "gill-hall.jpg"
  ],
  "renders_sha": [
-  "48efe03ff6ba8372347411c149e73b97e60022041fcab4fb73d223a28d1c70c8"
+  "e93b1b740ff9cdaebec0e24c387971fd4f9255877dc237b8606f2b3b2c869b42"
  ],
  "whole": {
-  "says": "study richer: veined layered gills, funnel caps with volume, pale twig mats, wet floor and pool; ours has flat jagged sheets, plate caps, speckle-textured faceted mushrooms",
-  "score": 65
+  "says": "same hall, stems, gill ceiling, shelf caps, mushroom drifts",
+  "score": 68
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "flat toothed gill sheets, pillar, arch jamb",
-   "says": "study richer: branching veins, depth, a ribbed bracket cap; ours flat cards with ruled stripes",
-   "score": 60
+   "there": "arch rim, flat jagged gill cards, a stem",
+   "says": "study far richer: separate thick veined blades and a ribbed cap on the wall; ours flat saw-edged sheets with straight stripes, no cap",
+   "score": 50
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     3.3
    ],
    "render": 1,
-   "there": "tiers of flat jagged sheets",
-   "says": "study far richer: stacked ragged layers with veins and thickness; ours zigzag paper cut-outs, repeating lines",
+   "there": "tiers of flat jagged gill cards",
+   "says": "study richer: ragged layered gill stacks with branching veins and depth; ours large flat sheets, parallel stripes, repeated zigzag edge",
    "score": 55
   },
   {
@@ -50,8 +50,8 @@
     3.3
    ],
    "render": 1,
-   "there": "stem with plate caps and sheets",
-   "says": "study richer: cup-shaped cap with gills and dark depth; ours cap a flat fan with open polygon edges, floating look at the join",
+   "there": "stem with two shelf caps, gill cards behind",
+   "says": "study richer: deep pitted stem, cap with branching gills; ours caps are open sheet fans with a gap and ragged join to the stem, faint ripple grain",
    "score": 65
   },
   {
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "flat sheets, a plate cap, arch",
-   "says": "study richer in veined plates and luminous cap; ours flat stripes, cap barely read",
-   "score": 58
+   "there": "gill cards, a small cap, the arch across",
+   "says": "study far richer: overlapping veined plates each with its own thickness; ours flat striped cards with zigzag edge",
+   "score": 52
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "wall, plate cap, stem",
-   "says": "study richer: mottled damp wall, dead twigs; ours wall one even brown grain (chair is left out)",
-   "score": 78
+   "there": "wall, stem, shelf caps, hanging cards",
+   "says": "study richer: mottled wall with more relief and pale dead twigs at the foot; ours wall bare of growth, cap flat with even stripes (chair left out)",
+   "score": 72
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.2
    ],
    "render": 1,
-   "there": "stems with plate caps, bench, small mushrooms",
-   "says": "study richer: funnel caps with fluted undersides and glow; ours thin trays with a bright painted rim",
+   "there": "stems with shelf caps, fallen wood, mushrooms",
+   "says": "study richer: full funnel caps with fine branching gills, dense mushrooms (furniture left out); ours caps thin flat plates, floor sparse",
    "score": 70
   },
   {
@@ -106,9 +106,9 @@
     7.5
    ],
    "render": 1,
-   "there": "arched passage, stem, jar, mushrooms",
-   "says": "study has a lit room beyond and a deeper ridged stem; ours passage dark and empty, stem grain even",
-   "score": 76
+   "there": "arched passage, stem, mushrooms, jar",
+   "says": "arches good; study richer: deeply furrowed stem with cuts, lit room beyond; ours stem a smooth cone with flat grain",
+   "score": 78
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "wall, sheets, caps",
-   "says": "study richer: gill folds down the stem, twig bush; ours no bush, shelf plates thin",
-   "score": 78
+   "there": "wall, stems, plank-like caps, hanging cards",
+   "says": "study richer: gill folds curling down the stem, pale twig bush; ours no twig bush, a cap shows as ridged plank, open gaps in shelf joins",
+   "score": 68
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "mushroom cluster, bare branches, stem base",
-   "says": "study far richer: dense fine pale twig mats, rock, smooth domed caps; ours faceted caps with wave speckle, few spiky sticks",
-   "score": 58
+   "there": "mushroom cluster, dark sticks, floor",
+   "says": "study far richer: rounded varied caps on stalks, rock, lace of pale dead twigs, cracked earth; ours faceted streaked caps, few black straight sticks, no rock",
+   "score": 55
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     9.6
    ],
    "render": 1,
-   "there": "mushrooms, crate, jar, sticks, bench",
-   "says": "study richer: drifts of mushrooms, twig mats, puddle, cracked earth; ours sparse clumps on plain floor",
+   "there": "stem base, mushroom drift, crate, jar",
+   "says": "study richer: continuous rows of mushrooms, twig mats, cracked path; ours small clumps, sparse twigs, floor one flat grain",
    "score": 62
   },
   {
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "great stem base, mushrooms, jar",
-   "says": "study far richer: dense cluster at the base, twigs, wet highlight; ours a thin line of small mushrooms, smooth base",
-   "score": 64
+   "there": "great stem base, jar, small mushrooms",
+   "says": "study far richer: furrowed stem with deep ridges, big mushroom bank and twigs against it; ours smooth cone, a thin line of tiny mushrooms, no twigs at foot",
+   "score": 57
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "mushroom bank, fallen sticks, a small frame-like plant",
-   "says": "study far richer: reflecting pool, soil heap, dead bushes; ours no water or bushes, odd dark stick-frame object on floor",
-   "score": 55
+   "there": "mushroom bank, sticks, a dark green object",
+   "says": "study richer: round caps, soil heap, crate, pale bushes, wet ground (water not counted); ours faceted striped caps, and a black-green broken frame-like thing on the floor",
+   "score": 60
   }
  ],
- "whole_sha": "3bbb19bd3b3af9dc7542efe4fe5be6a9ecb4af7cce644547ccd899c30f407f1b"
+ "whole_sha": "cdb669dd3122ff770dfd56e1d4e7bcd00910f42181107f8256e10a484acb09ad"
 }
