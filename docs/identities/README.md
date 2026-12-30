@@ -98,6 +98,8 @@ You build what holds the water: the lip it leaves, the chute, the wall behind it
 
 The owner, 30 December 2026, of the explorer's milky water, missing mist, flat light and empty horizon: "this is fine, don't make that part of the bar, the lighting and mist and water will look different in-game anyway". So your render is held to its study for what is the kit's: form, detail, depth of the modelling, material, wear, growth on the pieces, how full and how lived in a place is, and that each lamp, fire and window stands where the design needs it. Water, haze, mist, sky, far edge, bare ground, how bright or flat the picture is, and the plain stand-ins for held things are not counted, whoever finds them. Tell your readers so, and strike out of an older verdict what it says of them. Never darken, brighten, haze or crop a scene to come nearer to a study, and change nothing in `viewer/explorer/`.
 
+**The builder never gives the verdict.** A fresh reader does, who is shown the pair and asked only: "Which of the two is richer in form, depth, detail, material, wear, growth and things made for the place, and where?" `equal` is written when it cannot say which, or says yours, and `says` holds its words.
+
 `equal` is that nothing of yours is short of the study. It is not that every object of the study is there.
 
 When two rounds of cures over all scenes have not moved the verdicts, stop doing all of them: take the one worst room to its study by itself, find what made the difference, and carry that to the rest.

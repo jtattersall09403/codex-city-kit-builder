@@ -471,6 +471,7 @@ class Shop:
             if key not in self.made: self.made[key] = _shape(shapes.build(word, self.make).m, self.sheet)
             return key, self.fit(key, s, mid, foot, False)
         W = tokens(word); n = SAID.get(word) or SAID.get(bare) or next((q for w in reversed(W) for q in KINDS if w == q or w in KINDS[q]['words'] and q in ('chair', 'stool', 'bench', 'table', 'bed', 'bedroll', 'shelf', 'cupboard', 'chest', 'barrel', 'crate', 'sack', 'firewood', 'rug', 'hanging', 'brazier', 'anvil', 'forge', 'loom', 'grindstone', 'lantern', 'storejar', 'bigbasket', 'basket', 'rope', 'fish', 'meat', 'mushroom', 'herbs', 'cart', 'pegs')), None)
+        if not n and {'drying', 'bunch', 'garlic'} & {*word.split()}: n = 'herbs'                    # a hung bunch, harvested where it hangs
         if not n: n = FURNITURE.get(r.get('kind'), 'crate'); self.unknown[word] = n
         if n == 'basket': n = 'bigbasket'
         if n == 'bedroll': s[2] = min(s[2], .36)
