@@ -183,25 +183,25 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
         m.tris(mat or st.mat, X, UV, C, N)
     if not stitch:
         return m
-    done = set()
+    done, pitch = set(), stitch*.62
     for i, q in enumerate(polys):
         L = q.exterior.length
-        for s in np.arange(g.uniform(0, stitch), L, stitch):
+        for s in np.arange(g.uniform(0, pitch), L, pitch):
             p, r = np.array(q.exterior.interpolate(s).coords[0]), np.array(q.exterior.interpolate(min(L, s+.02)).coords[0])
-            key = (round(p[0]/stitch*1.1), round(p[1]/stitch*1.1))
-            if key in done or np.linalg.norm(r-p) < 1e-4:
+            key = (round(p[0]/pitch*1.1), round(p[1]/pitch*1.1))
+            if key in done or np.linalg.norm(r-p) < 1e-4 or g.random() < .05:
                 continue
             done.add(key)
             f = (r-p)/np.linalg.norm(r-p)
-            c = V(-f[1], f[0])*g.uniform(.036, .055)+f*g.uniform(-.012, .012)
-            a, b, w = p-c, p+c, f*.0095
+            c = V(-f[1], f[0])*g.uniform(.020, .031)+f*g.uniform(.006, .016)          # every stitch leans the same way, as a hand sews
+            a, b, w = p-c, p+c, f*.0052
             n = unit(np.asarray(way(*p), float))
-            E = [np.asarray(at(*v), float)+n*(lap+.012) for v in (a-w, a+w, b+w, b-w)]
-            M = np.asarray(at(*p), float)+n*(lap+.030)
+            E = [np.asarray(at(*v), float)+n*(lap+h) for v, h in ((a-w, .008), (a+w, .008), (b+w, .008), (b-w, .008))]
+            M = [np.asarray(at(*(p+k*w*1.1)), float)+n*(lap+.024) for k in (-1, 1)]
             fv = P.fibre.v("rope", .3), P.fibre.v("rope", .7)
-            for tri in ((E[0], E[1], M), (E[1], E[2], M), (E[2], E[3], M), (E[3], E[0], M)):
-                ok = np.cross(tri[1]-tri[0], tri[2]-tri[0]) @ n > 0
-                m.tris(P.fibre.mat, tri if ok else tri[::-1], [(0, fv[0]), (.03, fv[1]), (.015, fv[0])], P.age(.35)*thread, [n]*3)
+            for quad in ((E[0], E[1], M[1], M[0]), (M[0], M[1], E[2], E[3])):
+                ok = np.cross(quad[1]-quad[0], quad[2]-quad[0]) @ n > 0
+                m.quad(P.fibre.mat, *(quad if ok else quad[::-1]), [(0, fv[0]), (0, fv[1]), (.03, fv[1]), (.03, fv[0])], P.age(.35)*thread*g.uniform(.8, 1.3))
     return m
 
 

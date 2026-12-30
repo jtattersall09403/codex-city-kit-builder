@@ -406,7 +406,7 @@ def mask(P, seed=0, h=.56):
     m, g = Mesh(), np.random.default_rng(seed)
     w = h*(.62+.10*(seed % 3))
     snout, brow = (.32, .14, .22)[seed % 3], .06
-    n, k = 18, 22
+    n, k = 24, 30
     U, T = np.linspace(-1, 1, n+1), np.linspace(-1, 1, k+1)
     C = P.paints[:-1] if P.paints else ((.7, .3, .2), (.9, .8, .6), (.3, .4, .4), (.2, .2, .3), (.8, .6, .3))
     a, b, c = (np.asarray(C[(seed*2+i) % len(C)]) for i in (0, 1, 3))
@@ -419,15 +419,24 @@ def mask(P, seed=0, h=.56):
             z += brow*math.exp(-((t-.34)/.09)**2)*math.exp(-((abs(u)-.42)/.30)**2)
             z += snout*h*math.exp(-((t+.18)/.26)**2)*math.exp(-(u/.30)**2)
             eye = math.exp(-((t-.16)/.10)**4)*math.exp(-((abs(u)-.46)/.17)**4)
-            jaws = math.exp(-((t+.52)/.07)**4)*math.exp(-(u/.52)**6)
-            z -= .055*max(eye, jaws)
+            jaws = math.exp(-((t+.57)/.09)**4)*math.exp(-(u/.52)**6)
+            z += .030*math.exp(-((t+.57)/.17)**4)*math.exp(-(u/.66)**6)+.022*math.exp(-((t-.16)/.17)**4)*math.exp(-((abs(u)-.46)/.28)**4)          # lips and lids
+            z -= .062*max(eye, jaws)
             r.append(V(u*half, -max(z, .004), t*h/2))
             q = a if abs(u) > .62 or t > .55 else b if t > -.25 else c
             q = b if abs(abs(u)-.75) < .10 and abs(t) < .4 else q
             d.append(np.asarray(q)*V(.44, .40, .35)*(1-.93*max(eye, jaws))*(.45+.62*min(1, z/.12))*g.uniform(.90, 1.06))
         G.append(r), D.append(d)
     G = np.array(G)
-    m.grid(P.skin.mat, G, np.array([[(u*w/2, P.skin.v("hide", .5+.4*t)) for u in U] for t in T]), np.array(D), True, flip=np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3])[1] > 0)
+    if P.painted:                                             # its paint, its cuts and its teeth are on the sheet; the light in its hollows is ours
+        from sheets import painted
+        x0, y0, x1, y1 = painted.face(seed)
+        uv = np.array([[(x0+(x1-x0)*(u+1)/2, y1-(y1-y0)*(t+1)/2) for u in U] for t in T])
+        lit = np.array([[(.50+.55*min(1, -G[j, i, 1]/.09))*(1-.35*(-G[j, i, 1] < .03)) for i in range(n+1)] for j in range(k+1)])
+        D = np.repeat(lit[..., None], 3, 2)
+    else:
+        uv = np.array([[(u*w/2, P.skin.v("hide", .5+.4*t)) for u in U] for t in T])
+    m.grid(P.painted or P.skin.mat, G, uv, np.array(D), True, flip=np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3])[1] > 0)
     for i in range(5):                                        # a crest of quills
         x = (i-2)*.17*w
         cover.bundle(m, [V(x, -.03, h*.42), V(x*1.5, -.04, h*.60), V(x*2.1, -.01, h*(.80-.05*abs(i-2)))], [.016, .013, .002], P.skin, tie=3, sides=5, row="horn" if seed % 2 else "bone", col=1., rope=0, pinch=1.)
@@ -548,9 +557,15 @@ def clams(P, depth=1.2, n=3, seed=0):
     return m
 
 
-def litter(m, P, n, where, seed=0, tone=.55, thick=(.007, .013), long=(.16, .5)):
-    """Loose reed underfoot, single stems and wisps, no higher than a hand's thickness. where(g): (x, y), or None to leave it out."""
+def litter(m, P, n, where, seed=0, tone=.55, thick=(.005, .009), long=(.12, .36), size=.85, held=None):
+    """Loose reed underfoot: cards of strewn straw and dust, with a few modelled stems among them. where(g): (x, y), or None to leave it out.
+    held(x, y): is there floor there? A card is laid only where its whole square is borne."""
     g = np.random.default_rng(seed)
+    if P.straw:
+        from sheets import strewn
+        q = [p for p in (where(g) for _ in range(round(n*.62))) if p is not None and (held is None or all(held(p[0]+a*size*.5, p[1]+b*size*.5) for a in (-1, 1) for b in (-1, 1)))]
+        strewn.lay(m, P.straw, [(*p, .0) for p in q], size, .020, seed, col=np.clip(P.age(.25)*(tone*1.9), 0, 1.15))
+        n = n//6
     v = P.fibre.v("thatch", .15), P.fibre.v("thatch", .5)
     for i in range(n):
         q = where(g)

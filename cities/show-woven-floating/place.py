@@ -194,11 +194,22 @@ class Room:
     def strew(self):
         import lived
         S = [(q["position"], max(q["extent"][:2])/2+.10) for q in self.reserves if not q["built"]]
+        if getattr(self, "loose", ()):                         # where there is floor to lie on: a card never hangs over a pool or a hatch
+            T = np.concatenate([q[0] for rows in self.mesh.parts.values() for q in rows]).reshape(-1, 3, 3)
+            T = T[(np.abs(T[..., 2]) < .035).all(1)][..., :2]
+            lo, hi = T.min(1), T.max(1)
+
+        def held(x, y):
+            for a, b, c in T[(lo[:, 0] <= x) & (hi[:, 0] >= x) & (lo[:, 1] <= y) & (hi[:, 1] >= y)]:
+                s = [(q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0]) for p, q in ((a, b), (b, c), (c, a))]
+                if min(s) >= -1e-9 or max(s) <= 1e-9:
+                    return True
+            return False
         for P, n, where, *a in getattr(self, "loose", ()):
             def clear(g, where=where):
                 q = where(g)
                 return None if q is None or any(math.hypot(q[0]-p[0], q[1]-p[1]) < d+.22 for p, d in S) else q
-            lived.litter(self.mesh, P, n, clear, *a)
+            lived.litter(self.mesh, P, n, clear, *a, held=held)
         self.loose = []
 
     def glow(self, id, at, colour, radius=3.2, strength=.9, what="light off the water"):

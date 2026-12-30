@@ -40,5 +40,15 @@
   "new": "wool blankets woven with their borders and fringe, and a skin with its hair on, from kits/core/sheets/soft.py",
   "tried": "the cloth.cloth rows are hangings with holes at their hem and read as a stiff sheet on a bed; hide.hide with fringe cards for fur read as shredded card",
   "since": "2026-12-30"
+ },
+ "WrStraw": {
+  "new": "loose straw, reed ends and dust cut out, from kits/core/sheets/strewn.py",
+  "tried": "single modelled stems of fibre.sheet read as sticks laid on a floor",
+  "since": "2026-12-30"
+ },
+ "WrPainted": {
+  "new": "two long painted friezes and ten carved faces, from kits/core/sheets/painted.py",
+  "tried": "figures cut out of hide.hide in small shapes read as paper scraps across a room, and faces toned by the vertex as coloured eggs",
+  "since": "2026-12-30"
  }
 }

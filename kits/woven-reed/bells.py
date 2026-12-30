@@ -67,8 +67,9 @@ def bell(P, r=2.1, h=2.7, seed=0, foot="shut", weed=True, z=0.):
             craft.rope(B, [spin(a+s*.62*(1-t))*_prof(t)[0]*(r+.05)+Z*_prof(t)[1]*(h+.05) for t in np.linspace(.03, .96, 9)], .024, F, sides=4, col=.55, tail=False)
     for t in (.05, .42, .74):
         craft.rope(B, [spin(a)*_prof(t)[0]*(r+.05)+Z*_prof(t)[1]*(h+.05) for a in np.linspace(0, TAU, 25)], .034, F, sides=5, col=.6, tail=False)
-    if P.paints:                                            # one painted band, flaking
-        cover.skin(B, lambda u, t: spin(u*TAU)*_prof(.50+.16*t)[0]*(r+.015)*(1+.012*math.sin(4*u*TAU+4.5))+Z*_prof(.50+.16*t)[1]*(h+.015), P.skin, "hide", lambda u, t: spin(u*TAU)+Z*.3, wide=.9, high=.5, col=lambda u, t: np.asarray(P.paints[int(u*10+seed) % 5])*(.8 if int(u*10) % 2 else .55), seed=seed)
+    if P.painted:                                           # one painted band, flaking
+        from sheets import painted
+        painted.border(B, P.painted, lambda u, t: spin(u*TAU)*_prof(t)[0]*(r+.004)+Z*_prof(t)[1]*(h+.004), lambda u, t: spin(u*TAU)+Z*.3, .49, .66, (seed+1) % 2, col=.75, off=.016, step=.34, rows=4)
     if weed:
         g = np.random.default_rng(seed)
         cover.moss(B, [spin(a)*_prof(t)[0]*(r+.06)+Z*_prof(t)[1]*h for a, t in zip(g.uniform(0, TAU, 22), g.uniform(.02, .7, 22))], P.roots, seed=seed, long=(.4, 1.2), wide=(.3, .6), col=.55)
@@ -91,8 +92,12 @@ def bell_inside(P, r=2.1, h=2.7, seed=0, door=0., foot="shut", hatch=None, secon
     _clay(m, P, R, H, inside=True)
     rad = lambda z: float(np.interp(z/H, [_prof(t)[1] for t in np.linspace(0, 1, 60)], [_prof(t)[0]*R for t in np.linspace(0, 1, 60)]))
     import skins as K
+    from sheets import painted
     W = lambda u, t: spin(u*TAU)*_prof(t)[0]*(R-.03)+Z*_prof(t)[1]*(H-.03)
-    K.band(m, W, lambda u, t: -spin(u*TAU)-Z*.4, P, .425, .535, seed, tones=[np.asarray(c)*.72 for c in P.paints[:-1]] if P.paints else None)
+    if P.painted:
+        painted.border(m, P.painted, W, lambda u, t: -spin(u*TAU)-Z*.4, .425, .535, seed % 2, col=.82, off=.012, step=.30, rows=3)
+    else:
+        K.band(m, W, lambda u, t: -spin(u*TAU)-Z*.4, P, .425, .535, seed, tones=[np.asarray(c)*.72 for c in P.paints[:-1]] if P.paints else None)
     for t, q in ((.408, .050), (.553, .040)):               # two ribs of clay, one either side of the paint
         cover.bundle(m, [W(u, t)-spin(u*TAU)*.01 for u in np.linspace(0, 1, 33)], q, craft.Stock(P.earth, dict(all=(.1, .3)), 3.), tie=.36, sides=7, row="all", col=(1.0, .82, .66), rope=0, pinch=.97)
     g = np.random.default_rng(seed+8)

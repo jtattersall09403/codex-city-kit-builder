@@ -32,6 +32,8 @@ class Folk:
     goods: object
     roots: str
     soft: str = ""                              # wool blankets, plait and a skin on one sheet (sheets/soft.py)
+    straw: str = ""                             # loose straw and dust, cut out, for a floor (sheets/strewn.py)
+    painted: str = ""                           # painted friezes and carved faces on one sheet (sheets/painted.py)
     new: tuple = (1., 1., 1.)
     old: tuple = (.66, .69, .76)
     rot: tuple = (.30, .32, .34)
