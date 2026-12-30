@@ -195,3 +195,21 @@ def stone(look=Stone(), n=2048):
 
 
 from .plaster import Plaster, plaster  # noqa: E402,F401   plaster has a file of its own; its old address still answers
+
+
+def curled(look=Stone(), n=2048, seed=85):
+    """Ashlar with a course of running curls cut in it, .62 m high, at the head of the sheet and again half way down it: Dunmer work. v of the course, up: 1-.62/4 to 1."""
+    from PIL import Image, ImageDraw, ImageFilter
+    c, h, s, m = stone(look, n)[:4]; I = Image.new('L', (n, n), 0); d = ImageDraw.Draw(I); px = n / 4
+    for y0 in (.0, 2.):
+        d.rectangle([0, y0 * px, n, (y0 + .62) * px], fill=70)
+        for v in (.05, .57):
+            d.line([(0, (y0 + v) * px), (n, (y0 + v) * px)], fill=255, width=int(.045 * px))
+        for x in np.arange(0, 4, .5):
+            for sg in (1, -1):
+                q = [(x + .25 * (sg < 0) + .25 + sg * .145 * np.cos(a) * np.exp(-.16 * a) - sg * .02, y0 + .31 + sg * .03 - sg * .19 * np.sin(a) * np.exp(-.16 * a)) for a in np.linspace(-.6, 9.5, 44)]
+                for o in (-4, 0, 4):
+                    d.line([((u + o) * px, v * px) for u, v in q], fill=255, width=int(.034 * px), joint='curve')
+    k = np.asarray(I.filter(ImageFilter.GaussianBlur(.006 * px)), 'f4') / 255; on = np.zeros((n, n), 'f4'); y = np.mgrid[0:n, 0:n][0] / px; on[(y % 2) < .62] = 1.; f = lambda a, lo, hi, e=1.: field.noise(a, lo, hi, e, shape=(n, n))
+    cut = k * on * (.55 + .45 * field.ease(f(seed, 4, 40), -1., .8)); flat = c.mean((0, 1)); face = (flat * (.80 + .10 * f(seed + 1, 30, 400, .5))[..., None]) * (.62 + .62 * cut[..., None])
+    return (c * (1 - on[..., None]) + face * on[..., None]).clip(0, 1), h * (1 - on) + .022 * cut, s, m

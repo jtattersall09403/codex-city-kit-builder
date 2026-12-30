@@ -61,7 +61,9 @@ class Tree:
 
     def __init__(self, ref=None, files=None):
         self.ref, self.files = ref, files
-        self.names = sorted(files) if files is not None else (git('ls-tree', '-r', '--name-only', ref, 'cities', 'kits') if ref else git('ls-files', '-co', '--exclude-standard', 'cities', 'kits')).splitlines()
+        # Target adapters also supply bare modules (e.g. export beside dds).
+        # Include them when deciding whether only one candidate exists.
+        self.names = sorted(files) if files is not None else (git('ls-tree', '-r', '--name-only', ref, 'cities', 'kits', 'targets') if ref else git('ls-files', '-co', '--exclude-standard', 'cities', 'kits', 'targets')).splitlines()
         self.names = [n for n in self.names if n.endswith('.py') and '/research/' not in n]
         self.stem = {}
         for n in self.names:
