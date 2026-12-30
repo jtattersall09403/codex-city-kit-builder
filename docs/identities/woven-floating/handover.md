@@ -1,6 +1,6 @@
 # Handover: woven reed and floating villages
 
-30 December 2026. **The kit is built, furnished, drawn and exported. It is not finished: none of its 17 pictures has reached 95 per cent of its study.** It is not merged into main.
+30 December 2026. **The kit is built, furnished, drawn and exported. It is not finished: none of its 17 pictures has reached 95 per cent of its study.** It is not merged into main. The session ended because the budget was used, not because the work was done.
 
 ## Done
 
@@ -16,32 +16,40 @@
 
 The score of the whole picture and the mean of its squares, of 100. The bar is 95 for both.
 
-| Picture | Whole | Mean | Poorest squares | What would raise it |
+| Picture | First: whole, mean | Last: whole, mean | Poorest squares | What would raise it |
 | --- | --- | --- | --- | --- |
-| BellRoom | 94 | 93.5 | B1 91, C1 91, A2 92 | fringe thick enough to see, paint that has lifted at its edges, a pitted rim on the lashed mouth |
-| TowerRoom | 93 | 93.9 | B4 88, A2 90, A4 91 | a framed, slanted desk; a scroll with writing (a stand-in now); thinner reeds at eye height |
-| BasketRoom | 92 | 90.3 | B2 76, C4 83, B3 85 | a shelf on ropes with net bags; a fire under the fish |
-| RiderRoom | 91 | 90.6 | C2 80, B4 87, A2 89 | carving in the masks deeper than their paint; planks seen in the shields; a stained work table |
-| book-bells | 90 | 89.1 | A3 81, B3 83, B4 86 | stitched seams in the painted hides, brackets at the flared top, dry reed fringe under the rafts |
-| HomeRoom | 88 | 86.3 | C3 82, A3 83, C2 83 | mats with frayed ends, one stout lashed post, cloth that folds |
-| TowerHall | 86 | 82.8 | C3 68, B1 70, C2 73 | bindings of rope on the great posts, a stone hearth, nets and strings of shell |
-| HuntersHutRoom | 84 | 78.2 | C2 62, C3 62, C4 65 | sacking and torn mats over the clay, a lashed table rim, a roof that differs from the wall |
-| LanternRoom | 83 | 81.0 | B4 73, B2 75, A2 76 | raised stitching in the lit hides (the preview draws their light at 512), a shelf of bottles behind the counter, embers |
-| MootRoom | 82 | 80.1 | C2 68, A4 70, C1 76 | round ribs in the vault, twisted rope at each tie, a deep reed floor |
-| ShellRoom | 80 | 78.1 | C1 65, B1 66, C4 67 | planks and wet stain on the ledge, rope round its rim, pearl set in the band |
-| reed-island | 80 | 78.0 | C3 65, C4 65, B1 78 | seedlings in rows and leaf crops in the planters, ribs and cut ends in the boats, a crossed ridge |
-| HullStore | 80 | 75.9 | A4 68, C1 68, C2 70 | split and mossy boards, soft rolls of hide, a rack for the poles |
-| tower-and-shell | 78 | 75.4 | C2 50, C1 55, C4 65 | nets, weed and traps on the fence, growth on the stilts and floats |
-| lantern-inn | 76 | 73.4 | B2 68, C2 68, A2 72 | rope, moss and weed on posts and landing, a plank door, a rounder cap |
-| leviathan-camp | 72 | 73.8 | B2 52, C1 55, C2 65 | bone with seams, cracks and rooted teeth; hides laced in their frames; mud banked at each foot |
-| RibHall | 66 | 61.9 | B4 42, A1 45, A4 45 | a study of its own kind; then depth and lashing in its hide walls and roof |
+| BellRoom | 86, 77.8 | 94, 93.5 | B1 91, C1 91, A2 92 | fringe thick enough to see, paint that has lifted at its edges, a pitted rim on the lashed mouth |
+| TowerRoom | 90, 86.6 | 93, 93.9 | B4 88, A2 90, A4 91 | a framed, slanted desk; a scroll with writing (a stand-in now); thinner reeds at eye height |
+| BasketRoom | 93, 92.5 | 92, 90.3 | B2 76, C4 83, B3 85 | a shelf on ropes with net bags; a fire under the fish |
+| RiderRoom | 86, 80.4 | 91, 90.6 | C2 80, B4 87, A2 89 | carving in the masks deeper than their paint; planks seen in the shields; a stained work table |
+| book-bells | 91, 88.0 | 90, 89.1 | A3 81, B3 83, B4 86 | stitched seams in the painted hides, brackets at the flared top, dry reed fringe under the rafts |
+| HomeRoom | 87, 80.0 | 88, 86.3 | C3 82, A3 83, C2 83 | mats with frayed ends, one stout lashed post, cloth that folds |
+| TowerHall | 83, 81.8 | 86, 82.8 | C3 68, B1 70, C2 73 | bindings of rope on the great posts, a stone hearth, nets and strings of shell |
+| HuntersHutRoom | 74, 71.3 | 84, 78.2 | C2 62, C3 62, C4 65 | sacking and torn mats over the clay, a lashed table rim, a roof that differs from the wall |
+| LanternRoom | 81, 79.1 | 83, 81.0 | B4 73, B2 75, A2 76 | raised stitching in the lit hides (the preview draws their light at 512), a shelf of bottles behind the counter, embers |
+| MootRoom | 75, 69.2 | 82, 80.1 | C2 68, A4 70, C1 76 | round ribs in the vault, twisted rope at each tie, a deep reed floor |
+| ShellRoom | 74, 74.6 | 80, 78.1 | C1 65, B1 66, C4 67 | planks and wet stain on the ledge, rope round its rim, pearl set in the band |
+| reed-island | 70, 65.9 | 80, 78.0 | C3 65, C4 65, B1 78 | seedlings in rows and leaf crops in the planters, ribs and cut ends in the boats, a crossed ridge |
+| HullStore | 82, 77.2 | 80, 75.9 | A4 68, C1 68, C2 70 | split and mossy boards, soft rolls of hide, a rack for the poles |
+| tower-and-shell | 70, 64.0 | 78, 75.4 | C2 50, C1 55, C4 65 | nets, weed and traps on the fence, growth on the stilts and floats |
+| lantern-inn | 74, 73.9 | 76, 73.4 | B2 68, C2 68, A2 72 | rope, moss and weed on posts and landing, a plank door, a rounder cap |
+| leviathan-camp | 66, 59.8 | 72, 73.8 | B2 52, C1 55, C2 65 | bone with seams, cracks and rooted teeth; hides laced in their frames; mud banked at each foot |
+| RibHall | 62, 59.1 | 66, 61.9 | B4 42, A1 45, A4 45 | a study of its own kind; then depth and lashing in its hide walls and roof |
 
 How to read this:
 
-- **The scores have levelled off.** The first cures raised them most, in the moot hall from 75 to about 85 and in the reed house from 87 to about 90. The last two rounds moved them no more than two readers differ over one unchanged room, up to 6 points.
+- **The scores have levelled off.** The first cures raised them most: 10 points or more in the hunters' hut and on the reed island. Three (basket room, hull store, book-bells) ended a point or two under their first score, which is within what readers differ. The moot hall was read at 89 once and at 82 last. The last two rounds moved them no more than two readers differ over one unchanged room, up to 6 points.
 - **The upper five need finish, not new parts.** They are the ones to do first.
-- **The rib hall needs its own study.** `woven-hall-inside` came with the brief and shows a hall of wattle and thatch, which these hunters do not build. The Fal account ran out of credit at about 19:30, before one could be made from our own picture.
+- **Changed after its last reading:** nothing you can see, in any picture. The inn's brass cap, its boat, the camp's sunk bones and the riders' table were changed, drawn and read again.
+- **What was tried and did not raise a score:** stitches of their own mesh on the lit hides (too costly, and lost against the light); larger stitches on their sheet; rounded lashings in place of square ones, which cured the jagged corners but still read as bands; more moss cards on the fence, which read as planks, then as sticks.
+- **The rib hall needs its own study.** `woven-hall-inside` came with the brief and shows a hall of wattle and thatch, which these hunters do not build. The Fal account ran out of credit at about 19:30, before one could be made from our own picture. The owner has since said to make no more, so it is held against that one.
 - **Two causes run through most of the lower ones:** ties that read as flat bands (`craft.bind` and `cover.bundle` draw a strip of the rope row, never a twist), and the want of nets, weed and rope on what stands in water.
+
+## Owed by others
+
+- The explorer draws a glowing sheet's light at 512 dots, so the lantern's stitches blur there. The sheet itself has 2,048.
+- The explorer's own reeds stand in even rows, and its stand-ins for shells, scrolls and dishes are plain white: readers marked both against us.
+- The intake: `kits/woven-reed/items.json` asks for thirteen harvest models and six carved faces as items. Water is the rows of `water.json`.
 
 ## Owed besides
 
