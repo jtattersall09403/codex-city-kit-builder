@@ -248,7 +248,7 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
     sm, tm = (S[1:]+S[:-1])/2, (T[1:]+T[:-1])/2
     for side in ((1, -1) if not inside else (-1,)):
         beasts.plate(m, P if side > 0 else P*(1, .94, .955), BEAST, "bone", skip=lambda i, j: hole(sm[i], tm[j]), out=lambda i, j, c, side=side: (c-V(c[0], 0, .2*h))*side,
-                     col=lambda i, j, side=side: (1.05-(.38 if side < 0 else 0)-.25*math.exp(-(((sm[i]-eye[0])/.11)**2+((abs(tm[j])-eye[1])/.26)**2)*.8)-.22*math.exp(-(((sm[i]-hollow[0])/.12)**2+((abs(tm[j])-hollow[1])/.22)**2)))
+                     col=lambda i, j, side=side: (1.05-(.48 if side < 0 else 0)-.25*math.exp(-(((sm[i]-eye[0])/.11)**2+((abs(tm[j])-eye[1])/.26)**2)*.8)-.22*math.exp(-(((sm[i]-hollow[0])/.12)**2+((abs(tm[j])-hollow[1])/.22)**2)))
                      *(1-np.array([.30, .42, .55])*max(0, (abs(tm[j])-.52+.12*math.sin(31*sm[i])+.08*math.sin(67*sm[i]))/.48)**1.2))
     for s in (-1, 1):          # the rims of the sockets and the nostrils, the cheek bones, the jaw's thick edge
         A = np.linspace(0, 2*math.pi, 13)
@@ -277,7 +277,7 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
         for a, b, c, e in ((eye[0]-.082, eye[0]+.082, eye[1]-.20, eye[1]+.20), (hollow[0]-.105, hollow[0]+.105, hollow[1]-.165, hollow[1]+.165), (.76, .94, .05, .36)):
             k = -.10 if not inside else -.14
             S4 = lambda u, t, s=s, a=a, b=b, c=c, e=e, k=k: at(a+(b-a)*u, s*(c+(e-c)*t), k)*((1, 1, 1) if not inside else (1, .94, .955))
-            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.3, bands=1, seed=s+3, back=.85, col=((np.array([1.25, .66, .40]) if not inside else np.array([.95, .42, .26])) if a < .5 else .4))
+            beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.22, bands=1 if a > .7 else 2 if a < .4 else 3, vary=.30, seed=s+3+int(a*50), back=.85, tint=lambda P: np.clip(.62+.38*np.sin(P[:, 0]*5.1+s)*np.sin(P[:, 2]*4.3+P[:, 0]*2), .30, 1.)[:, None]*np.array([1., .92, .88]), col=((np.array([1.25, .66, .40]) if not inside else np.array([.70, .27, .17])) if a < .5 else .4))
     if inside:          # a curtain of hide where the snout narrows
         w6, h6 = _skull(.60, l, w, h)
         beasts.hide(m, lambda u, t: V(l*(.60-.42), (2*u-1)*w6*.92*math.cos(max(0, t-.35)*1.9), h6*.93*t), BEAST, "croc", out=(-1, 0, 0), wide=.3, seed=6)

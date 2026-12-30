@@ -61,7 +61,7 @@ PAINT = {
 SIZE = {"SrBeast": 2048, "SrRose": 2048, "SrWhite": 2048, "SrBrick": 2048}            # the rest are 1024
 LOOKS = {"SrWood": dict(gloss=26, spec=.25, solid="wood"), "SrDark": dict(gloss=30, spec=.3, solid="wood"), "SrReed": dict(gloss=16, spec=.18, solid="wood", two=True, cutout=True),
          "SrBeast": dict(gloss=46, spec=.45, solid="wood"), "SrRose": dict(gloss=22, spec=.18), "SrClay": dict(gloss=30, spec=.25, solid="dirt"), "SrWhite": dict(gloss=30, spec=.3), "SrBrick": dict(gloss=24, spec=.22),
-         "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=1.4)}
+         "SrTile": dict(gloss=28, spec=.25), "SrMetal": dict(metal.LOOK), "SrGoods": dict(gloss=40, spec=.35), "SrCloth": dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), "SrGlass": dict(gloss=60, spec=.5, glow=.85)}
 CUT = ("SrReed", "SrCloth")
 
 WOOD = craft.Stock("SrWood", wood.rows(), wood.METRES)

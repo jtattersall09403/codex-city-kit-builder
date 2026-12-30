@@ -72,6 +72,8 @@ def steps(s, g):
     s.put("Y_HighDeck", lambda: frame.deck(3.6, 3.6, who=COAST, edges="nes", seed=13), (3.0, 17.6, ZR+2.4), 0, "the look-out's floor")
     legs("Y_HighLegs", [(x, y) for x in (1.5, 4.5) for y in (16.1, 19.1)], ZR+2.4)
     s.put("Y_High", lambda: house.shelter(2.7, 2.7, 2.3, COAST, "cone", 9, 1.25), (3.1, 17.6, ZR+2.4), 0, "the look-out over the drowned streets", kind="building")
+    for i, (x, y, z) in enumerate(((-3.7, -5.62, ZH+2.55), (3.7, -5.62, ZH+2.55), (-12.6, -.4, ZR+2.3), (3.1, 16.4, ZR+2.4+2.2), (12.4, -7.9, ZL+2.35))):
+        s.put("Y_LampEave", lambda: gear.lamp(COAST, "rope", drop=.35), (x, y, z), 0, f"a lamp under an eave {i}")
     # washing, cargo, pots, what hangs from eaves
     for i, (x, y, z, a, w) in enumerate(((-9.0, -1.05, ZR+1.75, 0, 5.0), (-2.6, -9.2, ZH+1.55, 0, 2.6), (13.6, 1.2, ZL+2.0, math.pi/2, 3.2))):
         s.put(f"Y_Wash{i}", lambda i=i, w=w: hang.washing(w, round(w*1.7), i+20), (x, y, z), a, f"washing {i}")
@@ -131,6 +133,8 @@ def harbour(s, g):
         s.put(f"Y_Weed{i % 2}", lambda i=i: hang.roots(3.4, 22, 1.0, i+60), (x+2.4, -.12, QZ-.10 if i > 1 else RZ-.35), 0, f"weed and roots on the brick {i}")
     s.put("Y_FlagE", lambda: hang.hanging(.9, 1.9, "indigo", 1.3, 22), (X0+BAYW*2, -.36, RZ-.55), 0, "a cloth on the pier, for the pilots to steer by")
     s.put("Y_FlagW", lambda: hang.hanging(.9, 1.9, "rose", 1.0, 23), (X0+BAYW*4, -.36, RZ-.55), 0, "a cloth on the pier")
+    for i in range(5):
+        s.put("Y_LampArch", lambda: gear.lamp(ARCHON, "rope", drop=.30), (X0+BAYW*i+2.4, .20, QZ+2.45), 0, f"a lamp under the arch {i}")
     # the haulers' shore
     hx, hy = 17.4, 9.0
 
@@ -179,6 +183,18 @@ def gallery(s, g):
     F, U, B = .95, burnt.UP, burnt.BAY
     for i, x in enumerate((B*1.2, B*2.5, B*3.8)):
         s.put("Y_LampTop", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, .3, F+3*U-.42), 0, f"a lamp in the third gallery {i}")
+
+    def lit():          # a reed blind with a fire behind it: somebody is at home
+        m = Mesh()
+        P = [V(-.95, 0, .25), V(.95, 0, .25), V(.95, 0, 1.85), V(-.95, 0, 1.85)]
+        m.quad("SrGlass", *P, [(0, .1), (1.9, .1), (1.9, 1.7), (0, 1.7)], (1., .74, .48))
+        for x in (-1., 0, 1.):
+            works.pole(m, (x, -.02, .1), (x, -.02, 2.0), .035, DARK, sides=5, col=.6)
+        for z in (.22, 1.9):
+            works.pole(m, (-1.05, -.02, z), (1.05, -.02, z), .035, DARK, sides=5, col=.6)
+        return m
+    for i, (x, lv) in enumerate(((B*.5, 0), (B*3.5, 0), (B*.5, 1), (B*2.5, 1), (B*4.5, 1), (B*1.5, 2), (B*3.5, 2))):
+        s.put("Y_Lit", lit, (x, 1.18, F+lv*U), 0, f"a lit blind at the back of the gallery {i}")
     s.put("Y_ClothA", lambda: hang.hanging(.9, 1.7, "blood", 1.9, 30), (B*1., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery")
     s.put("Y_ClothB", lambda: hang.hanging(.9, 1.7, "blood", 1.6, 31), (B*4., -1.62, F+2*U+1.95), 0, "red cloth on the third gallery, east")
 

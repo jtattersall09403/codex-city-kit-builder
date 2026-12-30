@@ -207,7 +207,7 @@ def ClayCellar(r):
         m = Mesh()
         A = np.linspace(0, 2*math.pi, 21)[:-1]
         P = [V((.62+.12*math.sin(3*a)+.08*math.sin(5*a+1))*math.cos(a), (.42+.08*math.sin(2*a+2)+.05*math.sin(6*a))*math.sin(a), .012) for a in A]
-        beasts.cutout(m, P, [.5+.3*math.sin(a) for a in A], BEAST, "black", (.42, .30, .20), .004)
+        beasts.cutout(m, P, [.5+.3*math.sin(a) for a in A], BEAST, "horn", (.30, .20, .13), .004)
         for k in range(4):
             a = k*1.7
             p = V(.3*math.cos(a), .2*math.sin(a), .02)
@@ -234,13 +234,13 @@ def SkullRoom(r):
     d("MatA", lambda: gear.matfloor(1.5, .8, 7, NAGA), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: gear.matfloor(1.3, .75, 8, NAGA), (-2.35, -.15, 0), 1.5, "a mat by the way in")
     for i, (x, w) in enumerate(((-2.5, 1.7), (-1.5, 2.0), (.2, 2.0))):
-        d(f"Teeth{i}", lambda i=i, w=w: hang.line(w, "teeth", 22, i+5, False, .24, None, 1.7), (x, 0, 2.72 if i else 2.5), P2, "teeth of the beaten and of what they ate")
+        d(f"Teeth{i}", lambda i=i, w=w: hang.line(w, "teeth", 22, i+5, False, .24, None, 1.7), (x, 0, 2.62 if i else 2.5), P2, "teeth of the beaten and of what they ate")
 
     def ridge():
         m = Mesh()
         for k in range(9):          # the cords and joints of the crown, seen from within
             x = -2.9+k*.42
-            bone.vertebra(m, V(x, 0, 3.06+.04*math.sin(k)), V(x+.40, 0, 3.06+.04*math.sin(k+1)), .17, k, wings=False, col=.72)
+            bone.vertebra(m, V(x, 0, 2.98+.04*math.sin(k)), V(x+.40, 0, 2.98+.04*math.sin(k+1)), .26, k, wings=False, col=.72)
             if k % 2:
                 craft.bind(m, V(x, 0, 3.02), (1, 0, 0), .22, 3, REED, .018, sides=8, col=.6)
         return m
@@ -309,15 +309,15 @@ def StiltHall(r):
     d.over("Herbs", lambda: hang.line(1.5, "herb", 9, 7), 1.9, .9, 2.9, 0, 1.3, "herbs over the counter")
     d("Pot", lambda: hang.cauldron(.27, .30), (.2, .7, 1.14), .4, "the stew")
     for i, y in enumerate((-.95, -3.25)):
-        d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "indigo" if i else "rose", .42, 1.1, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
-        d(f"CurtainU{i}", lambda i=i: hang.curtain(2.05, .55, "rose" if i else "indigo", .30, 1.0, i+3), (-2.50, y, 2.02), P2, "a curtain for whoever sleeps above")
+        d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "indigo" if i else "rose", .42, .78, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
+        d(f"CurtainU{i}", lambda i=i: hang.curtain(2.05, .55, "rose" if i else "indigo", .30, .78, i+3), (-2.50, y, 2.02), P2, "a curtain for whoever sleeps above")
         d(f"BlankL{i}", lambda i=i: hang.blanket(1.95, .82, "rose" if i else "sail", .6, .10, 1.05, i+9), (-3.0, y, .44), W, "a blanket")
         d(f"BlankU{i}", lambda i=i: hang.fold(.7, .5, .12, "sail" if i else "indigo", 1., 2, i), (-3.0, y+.4, 1.57), W, "blankets")
     d("Statue", lambda: hang.statue(1.72, 2), (3.02, -4.20, 0), -.7, "somebody's ancestor, with hats on")
     d("Cloak", lambda: hang.garment(.52, .85, "blood", 1.3, 2), (2.94, -4.10, 1.36), -.7, "a coat on the ancestor")
     d("Mosaic", lambda: hang.mosaic(1.5, 2.3, 2), (.30, -1.35, 0), 0, "a piece of a villa's floor")
     d("HangN", lambda: hang.hanging(.85, 1.35, "rose", 1.1, 2), (3.10, 4.66, 2.02), N, "rose cloth of the coast")
-    d("HangE", lambda: hang.hanging(.90, .98, "indigo", 1.25, 3), (3.46, -1.15, 2.02), E, "blue cloth of the coast")
+    d("HangE", lambda: hang.hanging(.90, .98, "indigo", 1.6, 3), (3.46, -1.15, 2.02), E, "blue cloth of the coast")
     d("HangE2", lambda: hang.hanging(.75, .95, "rose", 1., 4), (3.46, 1.45, 2.02), E, "a cloth given for a debt")
     d("ShelfE", lambda: hang.shelf(1.5, 12, COAST), (3.46, .25, 1.62), E, "gourds and jugs")
     d("Mugs", lambda: hang.shelf(1.7, 15, COAST, ("cup", "cup", "stack", "bowl")), (.30, 4.66, 1.86), N, "cups")
@@ -355,6 +355,7 @@ def RoseHouse(r):
         m = Mesh()
         hang.helm(m, V(0, 0, 0), .15, .95, True)
         return m
+    d("Niche", lambda: hang.niche(), (-1.98, -1.72, 0), W, "a niche off a villa's wall")
     d("Helm", helm_, (.35, -.25, 2.38), .5, "a centurion's helmet out of the canal")
     d("Statue", lambda: hang.statue(1.0, 5), (1.72, -.95, 0), -1.2, "a small ancestor with barnacles")
 
@@ -386,7 +387,7 @@ def RoseHouse(r):
         return m
     d("Amphora", amphora, (1.70, -2.06, .40), P2, "wine that has been under water for a hundred years")
     d("Seat", lambda: hang.locker(1.15, .42, .44, 3, "blood", who=COAST), (-1.76, -.62, 0), W, "a seat for buyers")
-    d("ShelfW", lambda: hang.shelf(1.15, 21, COAST, ("jar", "gourd", "jar", "dish")), (-1.98, -1.62, 1.80), W, "vases with the weed still on")
+    d("ShelfW", lambda: hang.shelf(1.15, 21, COAST, ("jar", "gourd", "jar", "dish")), (1.98, -1.62, 1.72), E, "vases with the weed still on")
 
     def scales():
         m = Mesh()

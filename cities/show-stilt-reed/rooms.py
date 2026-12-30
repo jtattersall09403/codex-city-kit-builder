@@ -259,7 +259,7 @@ def SkullRoom():
     r.door("spike/skull", (-L*.42+.04, 0, 0), -math.pi/2, "LeafSkull", lambda: leaf(NAGA, 1.08, 1.90, "hide", 5))
     r.zone("A", (-3.35, -1.75, 0), (1.2, 1.75, 2.6))
     for s in (-1, 1):
-        r.rec["lights"].append(dict(kind="daylight", id=f"eye-{s}", at=[-.7, s*1.7, 1.75], radius=4., strength=.8, colour=[1., .42, .22], shadow=False, fixture="the skin over the socket"))
+        r.rec["lights"].append(dict(kind="daylight", id=f"eye-{s}", at=[-.7, s*1.55, 1.75], radius=4., strength=.42, colour=[1., .42, .22], shadow=False, fixture="the skin over the socket"))
     for i, (x, y, a, w, d) in enumerate(((.62, -1.22, 0, .75, .55), (.75, -1.15, .3, .8, .5), (.78, -.05, math.pi/2, .1, .1), (-2.45, .75, 0, .9, .9))):
         r.reserve(f"s-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("bed", "berth", "SlingNaga", lambda: gear.slingbed(2.05, .9, NAGA), (-.75, 1.62, 0), 0, (2.1, .95, .5))

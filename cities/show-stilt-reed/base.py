@@ -54,6 +54,8 @@ def jungle(s, ground, keep, seed, mid=(0, 0), r=64, trees=95, low=150, wade=-.95
             u = ((l[0]-e[0])/L, (l[1]-e[1])/L)
             t = (x-e[0])*u[0]+(y-e[1])*u[1]
             c = abs((x-e[0])*u[1]-(y-e[1])*u[0])
+            if apart > 2 and math.dist((x, y), e) < 9:
+                return True
             if -4 < t < L and c < (5. if apart > 2 else 1.6)+.42*max(t, 0)*(apart > 2):
                 return True
         return False

@@ -424,8 +424,8 @@ def roots(w=1.4, n=9, long=.7, seed=0):
         p = V(R.uniform(-w/2, w/2), R.uniform(-w/3, w/3), .05)
         P = [p]
         for k in range(4):
-            P.append(P[-1]+V(R.uniform(-.12, .12), R.uniform(-.12, .12), -long/4*R.uniform(.5, 1.2)))
-        r = R.uniform(.008, .024)
+            P.append(P[-1]+V(R.uniform(-.06, .06), R.uniform(-.06, .06), -long/4*R.uniform(.5, 1.2)))
+        r = R.uniform(.005, .013)
         beasts.bone(m, P, [r, r*.8, r*.6, r*.4, .002], WOOD, "beam0", 4, step=.12, col=.55)
     return m
 
@@ -515,6 +515,24 @@ def hoist(l=2.2, drop=1.0, seed=0):
     return m
 
 
+def niche(w=.62, h=1.05, up=1.05, seed=0):
+    """A white stone niche out of a drowned villa, built against a wall with its back at y = 0, its sill at z = up: an old vase on it."""
+    m = Mesh()
+    d = .20
+    m.box("SrRose", (0, -.012, up), (w, .02, h), col=(.30, .24, .20))
+    for s in (-1, 1):
+        craft.member(m, (s*(w/2+.05), -d/2, up-.02), (s*(w/2+.05), -d/2, up+h*.62), .13, d, STONE, "all", up=(0, 1, 0), arris=.008, col=1.15)
+        craft.member(m, (s*(w/2+.06), -d/2-.01, up+h*.62), (s*(w/2+.06), -d/2-.01, up+h*.62+.07), .19, d+.04, STONE, "all", up=(0, 1, 0), arris=.006, col=1.2)
+    craft.member(m, (-w/2-.20, -d/2-.03, up-.05), (w/2+.20, -d/2-.03, up-.05), d+.10, .11, STONE, "all", arris=.012, col=1.2)
+    A = np.linspace(0, math.pi, 8)
+    z0 = up+h*.62+.07
+    for i, (a, b) in enumerate(zip(A, A[1:])):
+        p, q = (V((w/2+.05)*math.cos(t), -d/2, z0+(w/2+.05)*math.sin(t)) for t in (a+.02, b-.02))
+        craft.member(m, p, q, d+(.03 if i == 3 else 0), .15, STONE, "all", up=(0, 0, 1) if i in (2, 3, 4) else (1, 0, 0), arris=.008, col=1.05+.12*(i % 2), seed=i)
+    m.add(pot("jar", .15, seed+4), (0, -.11, up+.01))
+    return m
+
+
 def tally(w=.7, h=.95, up=1.45, seed=0):
     """A black board with chalk strokes in fives."""
     m = Mesh()
@@ -544,13 +562,13 @@ def chart(w=.95, h=.7, up=1.6, seed=0):
     def ink(P, t=.004):
         for a, b in zip(P, P[1:]):
             o = unit(np.cross(b-a, (0, 1., 0)))*t
-            q = [x+V(0, -.012, 0) for x in (a-o, b-o, b+o, a+o)]
+            q = [x+V(0, -.034, 0) for x in (a-o, b-o, b+o, a+o)]
             if np.cross(q[1]-q[0], q[2]-q[0])[1] > 0:
                 q = q[::-1]
-            m.poly(DARK.mat, q, None, .5)
+            m.poly(DARK.mat, q, None, .35)
     for k in range(4):
         y = -.30+k*.19
-        ink([S(.08+.84*i/14, .5+y+.06*math.sin(i*.9+k*2)+R.uniform(-.02, .02)) for i in range(15)], .005 if k == 1 else .0025)
+        ink([S(.08+.84*i/14, .5+y+.06*math.sin(i*.9+k*2)+R.uniform(-.02, .02)) for i in range(15)], .007 if k == 1 else .004)
     for k in range(16):
         c = S(R.uniform(.1, .9), R.uniform(.12, .88))
         ink([c, c+V(.018, 0, .008), c+V(.03, 0, -.01)], .0025)
@@ -589,7 +607,7 @@ def mosaic(w=1.4, l=2.2, seed=0):
     R = chance(("mosaic", seed))
     nx, ny = round(w/.135), round(l/.135)
     m.poly(WHITE, [(-w/2, -l/2, .008), (w/2, -l/2, .008), (w/2, l/2, .008), (-w/2, l/2, .008)], None, .35)
-    pal = dict(a=(.40, .52, .48), b=(.82, .74, .60), c=(.62, .34, .27), d=(.28, .30, .30))
+    pal = dict(a=(.62, .84, .76), b=(1.3, 1.18, .95), c=(.98, .50, .38), d=(.40, .42, .42))
     for i in range(nx):
         for j in range(ny):
             if R.random() < .06:

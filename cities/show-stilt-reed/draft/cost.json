@@ -941,28 +941,28 @@
 "radius": 62.1
 },
 "ARGSrdDClayCellarRootsA": {
-"triangles": 432,
+"triangles": 344,
 "sheets": [
 "SrWood"
 ],
 "middle": [
-8.4,
-7.2,
--15.9
+9.9,
+7.1,
+-16.1
 ],
-"radius": 45.8
+"radius": 42.1
 },
 "ARGSrdDClayCellarRootsB": {
-"triangles": 308,
+"triangles": 248,
 "sheets": [
 "SrWood"
 ],
 "middle": [
--0.0,
--6.4,
--11.3
+-1.6,
+-6.7,
+-11.7
 ],
-"radius": 45.0
+"radius": 38.6
 },
 "ARGSrdDClayCellarScorch0": {
 "triangles": 154,
@@ -2602,11 +2602,11 @@
 "SrReed"
 ],
 "middle": [
--71.7,
-0.0,
-211.7
+-71.8,
+0.4,
+207.6
 ],
-"radius": 138.9
+"radius": 143.0
 },
 "ARGSrdDSkullRoomTeeth0": {
 "triangles": 616,
@@ -3110,16 +3110,16 @@
 "radius": 104.6
 },
 "ARGSrdDVaultMossA": {
-"triangles": 500,
+"triangles": 376,
 "sheets": [
 "SrWood"
 ],
 "middle": [
--1.2,
--6.9,
--13.2
+-0.7,
+-5.6,
+-13.6
 ],
-"radius": 66.3
+"radius": 64.8
 },
 "ARGSrdDVaultTally": {
 "triangles": 254,
@@ -8818,28 +8818,28 @@
 "radius": 93.8
 },
 "ARGSrdY_Weed0": {
-"triangles": 1464,
+"triangles": 1304,
 "sheets": [
 "SrWood"
 ],
 "middle": [
--4.1,
--5.3,
--33.9
+-1.2,
+-2.4,
+-34.2
 ],
-"radius": 159.6
+"radius": 149.3
 },
 "ARGSrdY_Weed1": {
-"triangles": 1456,
+"triangles": 1304,
 "sheets": [
 "SrWood"
 ],
 "middle": [
--7.5,
-3.9,
--33.0
+-3.8,
+1.8,
+-33.2
 ],
-"radius": 157.6
+"radius": 152.2
 },
 "ARGSrdY_Wreck": {
 "triangles": 1988,

@@ -528,7 +528,22 @@
    "what": "RoseHouse: what is not for sale yet 2"
   },
   {
-   "id": "stilt-reed/51fabd367bb490a5",
+   "id": "stilt-reed/3f1661fdcf8e5bc2",
+   "mesh": "ARGSrdDRoseHouseNiche",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.98,
+    -1.72,
+    0.0
+   ],
+   "yaw": 1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoseHouse",
+   "what": "RoseHouse: a niche off a villa's wall 3"
+  },
+  {
+   "id": "stilt-reed/0280c3017479ccff",
    "mesh": "ARGSrdDRoseHouseHelm",
    "type": "STAT",
    "slot": null,
@@ -540,10 +555,10 @@
    "yaw": 0.5,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a centurion's helmet out of the canal 3"
+   "what": "RoseHouse: a centurion's helmet out of the canal 4"
   },
   {
-   "id": "stilt-reed/e94fe627312f1959",
+   "id": "stilt-reed/b3fbbb21b29e9eec",
    "mesh": "ARGSrdDRoseHouseStatue",
    "type": "STAT",
    "slot": null,
@@ -555,10 +570,10 @@
    "yaw": -1.2,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a small ancestor with barnacles 4"
+   "what": "RoseHouse: a small ancestor with barnacles 5"
   },
   {
-   "id": "stilt-reed/6dd5310fddf29215",
+   "id": "stilt-reed/48c45c1e084d4a48",
    "mesh": "ARGSrdDRoseHouseFrames",
    "type": "STAT",
    "slot": null,
@@ -570,10 +585,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: picture frames without pictures 5"
+   "what": "RoseHouse: picture frames without pictures 6"
   },
   {
-   "id": "stilt-reed/7933a64ecbaad296",
+   "id": "stilt-reed/1f8ed8a511fa3084",
    "mesh": "ARGSrdDRoseHouseRolls",
    "type": "STAT",
    "slot": null,
@@ -585,10 +600,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: carpets, rolled 6"
+   "what": "RoseHouse: carpets, rolled 7"
   },
   {
-   "id": "stilt-reed/f01dfeacf43d4402",
+   "id": "stilt-reed/28005e5d67544af1",
    "mesh": "ARGSrdDRoseHouseCrate",
    "type": "STAT",
    "slot": null,
@@ -600,10 +615,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a crate with straw in it 7"
+   "what": "RoseHouse: a crate with straw in it 8"
   },
   {
-   "id": "stilt-reed/b56d3d71181f4240",
+   "id": "stilt-reed/35a0552a6d4ac6a1",
    "mesh": "ARGSrdDRoseHouseAmphora",
    "type": "STAT",
    "slot": null,
@@ -615,10 +630,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: wine that has been under water for a hundred years 8"
+   "what": "RoseHouse: wine that has been under water for a hundred years 9"
   },
   {
-   "id": "stilt-reed/65c3e5a18ab44fad",
+   "id": "stilt-reed/6078dbaca9849b47",
    "mesh": "ARGSrdDRoseHouseSeat",
    "type": "STAT",
    "slot": null,
@@ -630,25 +645,25 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a seat for buyers 9"
+   "what": "RoseHouse: a seat for buyers 10"
   },
   {
-   "id": "stilt-reed/8f3a13b3843a7c5e",
+   "id": "stilt-reed/3a4d14bdc89c9a60",
    "mesh": "ARGSrdDRoseHouseShelfW",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.98,
+    1.98,
     -1.62,
-    1.8
+    1.72
    ],
-   "yaw": 1.570796,
+   "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: vases with the weed still on 10"
+   "what": "RoseHouse: vases with the weed still on 11"
   },
   {
-   "id": "stilt-reed/05b6d760d94dd84d",
+   "id": "stilt-reed/a1a253a56e168ac4",
    "mesh": "ARGSrdDRoseHouseScales",
    "type": "STAT",
    "slot": null,
@@ -660,10 +675,10 @@
    "yaw": 0.5,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: scales for gold 11"
+   "what": "RoseHouse: scales for gold 12"
   },
   {
-   "id": "stilt-reed/205b042292538b47",
+   "id": "stilt-reed/97e7169365eaad53",
    "mesh": "ARGSrdDRoseHouseTray",
    "type": "STAT",
    "slot": null,
@@ -675,10 +690,10 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: rings on red cloth, made fast 12"
+   "what": "RoseHouse: rings on red cloth, made fast 13"
   },
   {
-   "id": "stilt-reed/c1633dbdd2a2fd57",
+   "id": "stilt-reed/b1cdaac03c8c1ac8",
    "mesh": "ARGSrdDRoseHouseHangB",
    "type": "STAT",
    "slot": null,
@@ -690,10 +705,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: a cloth over her stock 13"
+   "what": "RoseHouse: a cloth over her stock 14"
   },
   {
-   "id": "stilt-reed/0bfac306f4c2e8bc",
+   "id": "stilt-reed/265e9fc80647fbeb",
    "mesh": "ARGSrdDRoseHouseLineB",
    "type": "STAT",
    "slot": null,
@@ -705,7 +720,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoseHouse",
-   "what": "RoseHouse: shells 14"
+   "what": "RoseHouse: shells 15"
   }
  ]
 }
