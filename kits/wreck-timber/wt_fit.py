@@ -1,0 +1,176 @@
+"""The inside of the wreck-timber kit: the lining and floors of any hull, and the fixed fittings of people who live in one.
+
+`inside` lines the same Lines the outside was cut from. Fittings stand on z = 0 with their back at y = 0 and their front to -y, so they go against a
+wall or a hull's side; `lean` tips a back to the round of her side. What a player picks up is never here: it is the game's own thing, laid by furnish.json.
+Tried first and left: the held bunks and tables of Skyrim and the mods are farm furniture with four legs, which stands off a round side and slides on a slope.
+"""
+from wt_parts import *  # noqa: F401,F403
+from wt_parts import BR, D, F, FE, G, N, O, NET, SALTW, TARW, arr, Z, timber, plank
+import math
+import numpy as np
+
+
+def inside(L, P, x0, x1, z0=0., z1=None, holes=(), ribs=True, st=None, strake=.30, step=hull.STEP, seed=0, thick=.10, rib=(.17, .19), lost=None, solid=True, floor=None, broken=0.):
+    """The lining of a hull between two frames and two heights, with her ribs standing in the room. z0, z1: numbers. st: the lining's stock."""
+    m = Mesh(); st = st or O; z1 = float(L.top(0)) if z1 is None else z1; q0, q1 = max(0, min(L.q(x, z0) for x in (x0, 0, x1))-.01), max(L.q(x, z1) for x in (x0, 0, x1)); hull.planking(m, L, st, x0, x1, holes=holes, only_in=True, strake=strake, step=step, q0=q0, q1=min(1, q1), thick=thick, seed=seed+20, lost=lost)
+    if ribs: hull.ribs(m, L, P.trim, np.arange(math.ceil((x0+.2)/hull.STEP), math.floor((x1-.2)/hull.STEP)+1)*hull.STEP, max(z0, .02), z1, *rib, off=thick+rib[1]/2-.03, seed=seed, holes=holes, broken=broken)
+    if solid: hull.solids(m, L, x0, x1, whole=False, holes=holes, rail=False, inn=.24, upto=z1)
+    return m
+
+
+def bunk(P, l=2.05, w=.90, z=.52, over=None, board=True, drawers=True, seed=0):
+    """A berth built in: a straw mattress in a box with a lee board, lockers under it. over: the height of a second one above."""
+    m = Mesh(); g = np.random.default_rng(seed)
+    for lev in (z, *([over] if over else [])):
+        for i in range(4): plank(m, (-l/2, -(i+.5)*w/4, lev-.14), (l/2, -(i+.5)*w/4, lev-.14), w/4-.006, .035, O, seed=i+seed)
+        for y, h in ((-w, .24), (-.02, .16)): plank(m, (-l/2, y, lev-.03+h/4-.03), (l/2, y, lev-.03+h/4-.03), .035, h, P.trim, seed=int(g.integers(9)))
+        for s in (-1, 1): plank(m, (s*l/2, 0, lev-.01), (s*l/2, -w, lev-.01), .04, .30, P.trim, seed=5)
+        S, Y = np.linspace(-1, 1, 11), np.linspace(0, 1, 7); W = np.array([[(s*(l/2-.05), -.05-y*(w-.10), lev-.10+.10*(1-abs(2*y-1)**4)*(1-abs(s)**8)+.012*math.sin(s*9+y*4+seed)) for s in S] for y in Y]); m.grid(D.mat, W, np.stack(np.broadcast_arrays((S*l/8+g.random())[None], D.v(P.sail if g.random() < .5 else 'canvas', arr(.1, .25, .4, .55, .7, .8, .9))[:, None]), -1), g.uniform(.72, .9), True, flip=True)
+        loft(m, D, [(-l/2+.20, -.14, lev+.02), (-l/2+.21, -.22, lev+.05), (-l/2+.21, -w/2, lev+.055), (-l/2+.21, -w+.22, lev+.05), (-l/2+.20, -w+.14, lev+.02)], [.05, .15, .17, .15, .05], [.02, .06, .075, .06, .02], (0, 0, 1), 10, 'canvas', 1.); m.solid((0, -w/2, lev-.08), (l, w, .16))
+    for s in (-1, 1):
+        for y in (-w+.02, -.05): timber(m, (s*(l/2-.02), y, 0), (s*(l/2-.02), y, (over or z)+(.42 if y > -w/2 or over else .16)), .075, .075, P.trim, seed=2, arris=.008)
+    if drawers:
+        for i in range(2):
+            x = (i-.5)*l/2; plank(m, (x-l/4+.05, -w+.03, (z-.18)/2+.01), (x+l/4-.05, -w+.03, (z-.18)/2+.01), .03, z-.24, O, seed=i+3); A = np.linspace(math.pi, math.tau, 6); craft.rope(m, [(x+.07*math.cos(a), -w-.01-.02*abs(math.sin(a)), (z-.18)/2+.05+.05*math.sin(a)) for a in A], .009, P.fibre, sides=4, tail=False)
+        m.solid((0, -w/2, z/2-.08), (l, w-.04, z-.16))
+    return m
+
+
+def hammock(P, a, b, sag=.62, w=.95, seed=0, row=None):
+    """A sailcloth hammock between two points, ropes fanned at each end."""
+    m = Mesh(); a, b = np.asarray(a, float), np.asarray(b, float); u = b-a; L = np.linalg.norm(u); u /= L; v = craft.unit(np.cross(Z, u)); S = np.linspace(.20, .80, 13); Tt = np.linspace(-1, 1, 9); c = lambda s: a+(b-a)*s-Z*4*sag*s*(1-s); row = row or P.sail; e = lambda s: (1-abs(2*(s-.5)/.6)**4*.45)
+    W = np.array([[c(s)+v*t*w/2*e(s)*.72+Z*(.24*t*t*e(s)+.02*math.sin(s*31+t*3)) for t in Tt] for s in S]); uv = np.stack(np.broadcast_arrays((S*L/D.metres)[:, None], D.v(row, np.linspace(.05, .92, 9))[None]), -1); m.grid(D.mat, W, uv, (.80+.2*np.abs(Tt))[None]*np.ones((13, 1)), True)
+    for s, p in ((0, a), (-1, b)):
+        k = c(.07 if s == 0 else .93)
+        for t in range(0, 9, 2): craft.rope(m, [W[s, t], (W[s, t]+k)/2+Z*.01, k], .007, P.fibre, sides=3, tail=False)
+        craft.rope(m, [k, (k+p)/2-Z*.02, p], .018, P.fibre, sides=5)
+    return m
+
+
+def stove(P, pipe=2.6, s=1.):
+    """A ship's stove on a slab of slate-lined board, rails round its top so that no pan slides, its pipe going up. Its front looks to -y, its fire is `shut` behind the door's bars."""
+    m = Mesh(); I = P.metal; b = Mesh(); w, d, h = .84*s, .60*s, .56*s
+    plank(b, (-.62*s, -.35*s, .03), (.62*s, -.35*s, .03), .90*s, .06, TARW, seed=1, col=.6)
+    for x in (-1, 1):
+        for y in (-1, 1): craft.bent(b, [(x*w*.40, y*d*.38-d*.55, .28), (x*w*.47, y*d*.46-d*.55, .16), (x*w*.45, y*d*.44-d*.55, .06)], .055, .06, I, 'bar', up=(1, 0, 0), arris=.006)
+    c = arr(0, -d*.55, .26+h/2); X, Y, H = w/2, d/2, h/2
+    for n, o, q in (((0, -1, 0), (1, 0, 0), (X, H, Y)), ((0, 1, 0), (-1, 0, 0), (X, H, Y)), ((1, 0, 0), (0, 1, 0), (Y, H, X)), ((-1, 0, 0), (0, -1, 0), (Y, H, X))): n, o = arr(*n), arr(*o); b.quad(I.mat, *[c+n*q[2]+o*i*q[0]+Z*j*q[1] for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, float(I.v('plate', .05))), (q[0]*3, float(I.v('plate', .05))), (q[0]*3, float(I.v('plate', .95))), (0, float(I.v('plate', .95)))], .9)
+    for z, o, t in ((c[2]+H, .05, .05), (c[2]-H, .03, .045)): craft.member(b, (-X-o, c[1], z), (X+o, c[1], z), d+2*o, t, I, 'plate', arris=.008)
+    craft.member(b, (-.19*s, c[1]-Y-.02, c[2]-.02), (.19*s, c[1]-Y-.02, c[2]-.02), .03, .30*s, I, 'plate', arris=.008, col=1.1)
+    for i in range(4): x = (-.10+.066*i)*s; b.quad(G.mat, (x, c[1]-Y-.037, c[2]-.09*s), (x+.035*s, c[1]-Y-.037, c[2]-.09*s), (x+.035*s, c[1]-Y-.037, c[2]+.07*s), (x, c[1]-Y-.037, c[2]+.07*s), [(.05, .05), (.15, .05), (.15, .15), (.05, .15)], (1., .45, .16))
+    t = c[2]+H+.025
+    for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)): craft.member(b, (x*X, c[1]+y*Y, t), (x*X, c[1]+y*Y, t+.11), .02, .02, I, 'worn', arris=.003)
+    R = [(-X, c[1]-Y, t+.10), (X, c[1]-Y, t+.10), (X, c[1]+Y, t+.10), (-X, c[1]+Y, t+.10)]
+    for p, q in zip(R, R[1:]+R[:1]): craft.member(b, p, q, .016, .02, I, 'worn', arris=.003)
+    craft.turned(b, (X*.45, c[1]+Y*.25, t), Z, [(0, .11), (.05, .10), (pipe*.45, .085), (pipe*.45+.01, .10), (pipe*.45+.05, .10), (pipe*.45+.06, .085), (pipe-t, .085)], I, 'plate', 9, cap=False)
+    m.add(b); m.solid(c, (w, d, h+.1)); m.solid((0, -.35*s, .03), (1.24*s, .9*s, .06)); return m
+
+
+def chart_table(P, l=1.7, w=.92, h=.80, seed=0):
+    """A captain's table: a thick top with a raised lip against the roll, turned legs lagged to the deck, a rack of pigeon-holes under one end for rolled charts."""
+    m = Mesh(); [plank(m, (-l/2, -w/2+(i+.5)*w/4, h-.025), (l/2, -w/2+(i+.5)*w/4, h-.025), w/4-.004, .05, O, seed=i+seed, col=1.02) for i in range(4)]
+    for s in (-1, 1): plank(m, (-l/2-.03, s*(w/2+.012), h+.0), (l/2+.03, s*(w/2+.012), h+.0), .028, .105, P.trim, seed=2); plank(m, (s*(l/2+.012), -w/2, h+.0), (s*(l/2+.012), w/2, h+.0), .028, .105, P.trim, seed=3)
+    for x in (-1, 1):
+        for y in (-1, 1): p = arr(x*(l/2-.13), y*(w/2-.12), 0); craft.turned(m, p, Z, [(0, .06), (.04, .065), (.07, .04), (.20, .05), (.34, .062), (.46, .04), (.52, .06), (h-.07, .058)], P.trim, 'beam1', 8); craft.member(m, p+Z*.012, p+Z*.03, .17, .17, P.metal, 'plate', arris=.003)
+    for y in (-1, 1): plank(m, (-l/2+.16, y*(w/2-.12), h-.12), (l/2-.16, y*(w/2-.12), h-.12), .035, .13, P.trim, seed=4)
+    x0, x1 = l/2-.62, l/2-.18
+    for i in range(4): x = x0+(x1-x0)*i/3; plank(m, (x, 0, h-.44), (x, 0, h-.06), .025 if 0 else w-.34, .02, O, seed=i, up=(1, 0, 0), arris=0)
+    for z in (h-.44, h-.25): plank(m, (x0, 0, z), (x1, 0, z), w-.32, .02, O, seed=6, arris=0)
+    m.solid((0, 0, h-.03), (l, w, .06)); m.solid((0, 0, h/2-.05), (l-.2, w-.2, h-.12)); return m
+
+
+def shelf(P, l=1.6, d=.30, boards=(.95, 1.36, 1.77), lip=.055, seed=0, back=True, z0=None):
+    """Shelves between two cheeks with a lip along the front of each, so that nothing walks off in a sea. d takes a book, a jug or a helm (.30)."""
+    m = Mesh(); top = boards[-1]+.36; lo = boards[0]-.12 if z0 is None else z0
+    for s in (-1, 1): plank(m, (s*l/2, -d/2, lo), (s*l/2, -d/2, top), d, .035, P.trim, seed=s+2, up=(1, 0, 0)); m.solid((s*l/2, -d/2, (lo+top)/2), (.04, d, top-lo))
+    for i, z in enumerate(boards): plank(m, (-l/2, -d/2, z-.015), (l/2, -d/2, z-.015), d, .03, O, seed=i+seed); plank(m, (-l/2, -d+.012, z+lip/2), (l/2, -d+.012, z+lip/2), .02, lip+.03, P.trim, seed=i+4); m.solid((0, -d/2, z-.015), (l, d, .03))
+    if back: [plank(m, (-l/2, -.012, z), (l/2, -.012, z), .02, .28, O, seed=int(z*9), col=.75) for z in np.arange(lo+.14, top, .29)]
+    plank(m, (-l/2-.04, -d/2, top+.01), (l/2+.04, -d/2, top+.01), d+.05, .035, P.trim, seed=8); return m
+
+
+def locker(P, l=1.4, d=.46, h=.46, seed=0):
+    """A bench along her side with a lifting lid: a seat, a store, a step."""
+    m = Mesh(); [plank(m, (-l/2, -d+.02, h*(i+.5)/2-.02), (l/2, -d+.02, h*(i+.5)/2-.02), .035, h/2-.02, O, seed=i+seed) for i in range(2)]; [plank(m, (s*l/2, 0, h/2-.02), (s*l/2, -d, h/2-.02), .035, h-.04, P.trim, seed=3) for s in (-1, 1)]; [plank(m, (-l/2-.03, -(i+.5)*(d+.04)/2, h-.02), (l/2+.03, -(i+.5)*(d+.04)/2, h-.02), (d+.04)/2-.004, .04, O, seed=i+5+seed, col=1.05) for i in range(2)]
+    for x in (-l*.3, l*.3): craft.member(m, (x, -d*.2, h+.004), (x, -d-.03, h+.004), .05, .008, P.metal, 'strap', arris=.002)
+    m.solid((0, -d/2, h/2), (l, d, h)); return m
+
+
+def counter(P, l=2.6, w=.62, h=1.02, seed=0, name=4):
+    """A counter made of hatch covers on casks' heads: planked front, a name board nailed along it, a foot rope."""
+    m = Mesh(); n = round(l/.30); g = np.random.default_rng(seed)
+    for i in range(n): plank(m, (-l/2+(i+.5)*l/n, -w+.04, .02), (-l/2+(i+.5)*l/n, -w+.04, h-.06), l/n-.008, .045, P.hull, seed=i+seed, up=(0, 1, 0), col=g.uniform(.75, 1.02))
+    for i in range(3): plank(m, (-l/2-.08, -w-.06+(i+.5)*(w+.12)/3, h-.03), (l/2+.08, -w-.06+(i+.5)*(w+.12)/3, h-.03), (w+.12)/3-.004, .06, O, seed=i+2, col=1.02)
+    for s in (-1, 1): timber(m, (s*(l/2-.05), -w+.02, 0), (s*(l/2-.05), -w+.02, h-.06), .14, .12, P.trim, seed=3); [plank(m, (s*(l/2-.03), -w+.05, z), (s*(l/2-.03), 0, z), .04, .30, P.hull, seed=5) for z in (.17, .48, .79)]; craft.member(m, (s*l*.33, -w-.075, h-.03), (s*l*.33, .07, h-.03), .07, .085, P.metal, 'strap', arris=.004)
+    plank(m, (-l/2, -w*.35, .48), (l/2, -w*.35, .48), .34, .03, O, seed=6)
+    if name is not None: nameboard(m, name, (0, -w-.01, h*.60), (1, 0, 0), Z, (0, -1, 0), min(2., l*.8))
+    P0 = [arr(-l/2+.12+i*(l-.24)/3, -w-.10, .20) for i in range(4)]; [craft.rope(m, craft.sag(a, b, .035, 4), .022, P.fibre, sides=5) for a, b in zip(P0, P0[1:])]; [craft.member(m, p+arr(0, .11, 0), p-arr(0, .02, 0), .04, .04, P.metal, 'bar', arris=.004) for p in P0]
+    m.solid((0, -w/2, h-.03), (l+.1, w+.1, .06)); m.solid((0, -w+.06, h/2), (l, .16, h)); m.solid((0, -w*.35, .47), (l, .34, .04)); return m
+
+
+def armrack(P, l=1.5, n=5, kind='blade'):
+    """A rack bolted to a wall. 'blade' takes cutlasses and axes hung by the guard (each .30 wide, 1.20 long, .12 deep); 'pole' takes harpoons and spears laid level in hooks."""
+    m = Mesh()
+    if kind == 'blade':
+        for z, t in ((1.62, .13), (.78, .11)): plank(m, (-l/2, -.03, z), (l/2, -.03, z), .05, t, P.trim, seed=3)
+        for i in range(n+1): x = -l/2+.06+i*(l-.12)/n; craft.member(m, (x, -.05, 1.63), (x, -.20, 1.66), .045, .045, P.trim, 'edge', arris=.006)
+        plank(m, (-l/2, -.15, .72), (l/2, -.15, .72), .20, .03, O, seed=4); plank(m, (-l/2, -.245, .76), (l/2, -.245, .76), .02, .09, P.trim, seed=5); m.solid((0, -.13, .72), (l, .24, .05))
+    else:
+        for s in (-1, 1):
+            plank(m, (s*l*.36, -.025, .7), (s*l*.36, -.025, 1.95), .13, .05, P.trim, seed=s+3, up=(0, 1, 0))
+            for i in range(n): z = .85+i*1.0/max(1, n-1); craft.bent(m, [(s*l*.36, -.04, z), (s*l*.36, -.15, z-.01), (s*l*.36, -.19, z+.05)], .05, .045, P.trim, 'edge', up=(1, 0, 0), arris=.006)
+    return m
+
+
+def irons(P, l=2.4, n=4):
+    """A rail of irons bolted along a hold's side, the shackles hanging open."""
+    m = Mesh(); craft.member(m, (-l/2, -.10, .55), (l/2, -.10, .55), .045, .045, P.metal, 'bar', arris=.006)
+    for x in (-l/2+.08, 0, l/2-.08): craft.member(m, (x, 0, .55), (x, -.13, .55), .06, .09, P.metal, 'plate', arris=.004)
+    for i in range(n):
+        x = -l/2+.35+i*(l-.7)/max(1, n-1); craft.chain(m, craft.smooth_path([(x, -.11, .53), (x+.02, -.14, .30), (x+.12, -.22, .04), (x+.30, -.34, .03)], .1), P.metal, 'bar', .075, .010); A = np.linspace(.5, math.tau-.3, 9); craft.rope(m, [(x+.37+.065*math.cos(a), -.37+.065*math.sin(a), .025) for a in A], .012, P.metal, 'bar', 5)
+    return m
+
+
+def bars(P, l, h, gap=.17, door=None):
+    """A cage front of iron bars let into two timbers, along x from 0. door: (from, to) left open for a gate."""
+    m = Mesh()
+    for z in (.07, h*.52, h-.07): 
+        for a, b in ([(0, l)] if not door or z > h*.9 else [(0, door[0]), (door[1], l)]): (timber if z != h*.52 else lambda *q, **k: craft.member(q[0], q[1], q[2], .05, .06, P.metal, 'strap', arris=.004))(m, (a, 0, z), (b, 0, z), .13, .14, P.trim)
+    for x in np.arange(gap/2, l, gap):
+        if not (door and door[0]-.02 < x < door[1]+.02): craft.member(m, (x, 0, .12), (x, 0, h-.12), .026, .026, P.metal, 'bar', arris=.006)
+    for a, b in ([(0, l)] if not door else [(0, door[0]), (door[1], l)]): m.solid(((a+b)/2, 0, h/2), (b-a, .10, h))
+    return m
+
+
+def post(P, h, w=.26, foot=True):
+    m = Mesh(); timber(m, (0, 0, 0), (0, 0, h), w, w, P.trim, seed=3, arris=.022); m.solid((0, 0, h/2), (w, w, h))
+    if foot: timber(m, (0, 0, 0), (0, 0, .12), w+.16, w+.16, P.trim, seed=2)
+    craft.lashing(m, (0, 0, 1.55), Z, w, w, 4, .018, P.fibre); return m
+
+
+def ladder(P, h, w=.5, lean=.42, seed=0):
+    """A ship's ladder, steep, flat treads: it climbs along +y to h."""
+    m = Mesh(); n = max(3, round(h/.26)); L = h*lean
+    for s in (-1, 1): plank(m, (s*w/2, -.06, 0), (s*w/2, L+.02, h+.06), .045, .16, P.trim, seed=s+2); craft.rope(m, craft.sag((s*(w/2+.03), .05, .95), (s*(w/2+.03), L, h+.85), .06, 5), .018, P.fibre, sides=5)
+    for i in range(1, n): plank(m, (-w/2, L*i/n, h*i/n), (w/2, L*i/n, h*i/n), .17, .035, O, seed=i)
+    m.hull([(x, y, z) for x in (-w/2, w/2) for y, z in ((-.1, 0), (L, h), (L, h-.25), (.15, 0))]); return m
+
+
+def cords(P, w=1.2, n=9, seed=0):
+    """A sea-faith's wall: a spar hung with knotted cords, one for each crew that did not come home, corks and bronze rings tied in. Hung at its spar."""
+    m = Mesh(); g = np.random.default_rng(seed); works.pole(m, (-w/2-.1, -.07, 0), (w/2+.1, -.07, .03), .035, P.trim, seed=seed)
+    for i in range(n):
+        x = -w/2+w*(i+.5)/n; L = g.uniform(.35, .95)*(1-.35*abs(2*i/(n-1)-1)); craft.rope(m, [(x, -.11, .05), (x, -.115, -.08), (x+g.uniform(-.02, .02), -.10, -L)], .010, P.fibre, sides=4)
+        for z in np.arange(.14, L, g.uniform(.09, .16)):
+            if g.random() > .2: craft.turned(m, (x, -.108, -z-.02), Z, [(0, .012), (.012, .024), (.028, .024), (.04, .012)], P.fibre, 'rope', 6)
+            else: craft.turned(m, (x, -.108, -z-.03), Z, [(0, .02), (.02, .04), (.06, .04), (.08, .02)], *((BR, 'worn') if g.random() < .5 else (SALTW, 'edge')), 6, col=1.4)
+    return m
+
+
+def ceiling_table(P, l=1.5, w=.8, h=.62):
+    """A cabin table with its bench, still bolted where the shipwright put it: it hangs from what is now the ceiling. Its top is at -h."""
+    m = Mesh(); m.add(chart_table(P, l, w, h)); r = pose(m, math.pi); return r
+
+
+def sand(outline, high, seed=0, mat='WtSand', n=22):
+    """Sand that has blown or washed in: a drift over a flat outline (shapely), high(x, y) over the floor."""
+    m = Mesh(); a, c, b, d = outline.bounds; X, Y = np.linspace(a, b, n), np.linspace(c, d, max(5, int(n*(d-c)/(b-a)))); g = lambda x, y: high(x, y)+.03*np.sin(x*3.1+seed)*np.sin(y*2.7)+.012*np.sin(x*9+y*7); W = np.array([[(x, y, g(x, y)) for x in X] for y in Y]); m.grid(mat, W, W[..., :2]/3., 1., True); return m
