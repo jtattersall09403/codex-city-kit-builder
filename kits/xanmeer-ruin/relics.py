@@ -98,13 +98,15 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     m = Mesh(); R = random.Random(f'tripod{h}{load}{seed}'); top = np.array([0, 0, h])
     for i in range(3): a = i*math.tau/3+.5; p = np.array([math.cos(a)*spread, math.sin(a)*spread, 0]); u = (top-p)/np.linalg.norm(top-p); works.pole(m, p, top+u*.35, .065, look.WOOD, seed=i); m.hull(np.array([p+(s*.08, t*.08, 0) for s in (-1, 1) for t in (-1, 1)]+[top+(s*.08, t*.08, 0) for s in (-1, 1) for t in (-1, 1)]))
     craft.turns(m, top-(0, 0, .02), (0, 0, 1), .26, .26, 5, .022, look.REED, 'rope', up=(1, 0, 0)); end = top-(0, 0, drop)
-    block(m, top-(0, 0, .52), (.10, .20, .28), None, .02, '', 'XanWood', .7, R); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, craft.smooth_path([top-(0, -.08, .40), (spread*.35, .3, h*.45), (spread*.6, .5, .02), (spread*.4, .75, .02), (spread*.15, .62, .02)], .15), .016, look.REED)
+    [block(m, top-(g*.07, 0, .62), (.05, .26, .42), None, .02, '', 'XanWood', .7, R) for g in (-1, 1)]; craft.pin(m, top-(.13, 0, .42), top-(-.13, 0, .42), .022, look.BRONZE, 'bar'); craft.pin(m, top-(.04, 0, .42), top-(-.04, 0, .42), .105, look.WOOD, 'beam0', sides=12, heads=(False, False)); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, craft.smooth_path([top-(0, -.08, .40), (spread*.35, .3, h*.45), (spread*.6, .5, .02), (spread*.4, .75, .02), (spread*.15, .62, .02)], .15), .016, look.REED)
     if load == 'face': q = block(m, end-(0, 0, .95), (.95, .34, .72), rot(.3, .06), .04, '', R=R, rough=.12); hull(m, q); [craft.rope(m, [end, end+rot(.3) @ np.array((s*.36, 0, -.24))], .014, look.REED) for s in (-1, 1)]; [craft.turns(m, end+rot(.3) @ np.array((s*.30, 0, -.60)), rot(.3) @ np.array((1., 0, 0)), .40, .80, 2, .016, look.REED, 'rope') for s in (-1, 1)]
     if load == 'net':
-        c = end-(0, 0, .78); a = np.linspace(0, math.tau, 11)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
+        c = end-(0, 0, .78); a = np.linspace(0, math.tau, 9)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
         for i, (x, y, z, s) in enumerate(((-.16, -.12, -.44, .5), (.18, .12, -.42, .46), (.02, -.02, -.10, .52))): block(m, c+(x, y, z), (s, s*.72, s*.62), rot(i*1.1, .12), .09, '', 'XanFibre' if False else 'XanWood', .85, R)
         rad = lambda z: .50*math.sqrt(max(0, 1-((z+.06)/.62)**2))+.03
-        for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .010, look.REED, sides=4, tail=False) for g in (-1, 1)]
+        for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .019, look.REED, sides=5, tail=False) for g in (-1, 1)]
+        for z in np.linspace(-.42, .30, 4):          # a knot where two cords cross
+            for t in a: u = t+(z+.6)*1.1; block(m, c+(rad(z)*math.cos(u), rad(z)*math.sin(u), z-.028), (.062, .062, .056), rot(u), .02, '', 'XanFibre', .9, R)
     return m
 
 

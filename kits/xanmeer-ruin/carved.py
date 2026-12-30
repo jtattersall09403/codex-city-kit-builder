@@ -115,6 +115,7 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=3400, seed=1, big=1., thick=1., low=0
     # its skin is the carved scales of the sheet, laid along it
     P, UV, C, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.055+.105*np.clip(t[i]*3.2, 0, 1)); g &= np.linalg.norm(mid-H-np.array((0, -.25, .1))*big, axis=1) > .42*big; k = i[g]; tan = C_[np.minimum(k+1, 419)]-C_[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C_[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); v0, v1, _ = look.BAND['scales']; Q = P[g]-C_[k][:, None]
     a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C[~g], N[~g]); m._put('XanCarve', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))*.42, a*.155*thick*.42], -1), C[g]*1.06, N[g])
+    P, UV, C, N = m.parts[SLAB][0]; g = (np.linalg.norm(P.mean(1)-H-np.array((0, -.25, .1))*big, axis=1) < .62*big) & (np.abs(P.mean(1)[:, :2]).max(1) > w*.44); m.parts[SLAB][0] = (P[~g], UV[~g], C[~g], N[~g]); m._put('XanCarve', P[g], UV[g]*1.9, C[g]*1.06, N[g])      # and the head's
     R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd', R=R)
     m.solid((0, 0, h/2), (w*1.3, w*1.3, h)); return weather(m)

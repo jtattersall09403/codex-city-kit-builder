@@ -73,6 +73,16 @@ def peg_rail(L=1.6, n=6, seed=1):
     return m
 
 
+def arch(w=1., h=.8, mat='XanRock', seed=1):
+    """What rounds the head of a niche cut in rock: two spandrels in the plane of the wall, for a niche w wide and h high whose sill is z 0 at the origin."""
+    m = Mesh(); R = random.Random(f'arch{w}{h}{seed}'); r = w/2; n = 7
+    for g in (-1, 1):
+        q = [(g*r*math.cos(a), h-r*.8+r*.8*math.sin(a)) for a in np.linspace(0, math.pi/2, n)]; c = (g*(r+.03), h+.03)
+        for (x0, z0), (x1, z1) in zip(q, q[1:]):
+            t = [(c[0], -.02, c[1]), (x0, -.03, z0), (x1, -.03, z1)]; t = t if g < 0 else [t[0], t[2], t[1]]; m.tris(mat, [t], [[(v[0]/2, v[2]/2) for v in t]], .95); e = [(x0, -.03, z0), (x1, -.03, z1), (x1, .22, z1), (x0, .22, z0)]; m.quad(mat, *(e if g > 0 else e[::-1]), None, .55); m.quad(mat, *(e[::-1] if g > 0 else e), None, .55)
+    return m
+
+
 def workpiece(seed=1):
     """A block on two bearers that a carver has begun: the snout stands free, the rest is still marked stone, with chips under it. Its front is -y."""
     import carved
@@ -109,4 +119,4 @@ def oil_lamp(r=.085, seed=1):
     m = Mesh(); R = random.Random(f'lamp{seed}'); block(m, (0, .01, 0), (r*4.2, r*3.4, .10), None, .02, 'd', R=R, rough=.10, tone=.9); m.lathe(SLAB, (0, 0, .085), [(r*1.35, 0), (r*1.42, .02), (r*1.30, .034), (r*1.12, .035), (r*.80, .012), (.004, .008)], 12, [.8, .95, 1.05, .8, .4, .3], wraps=1); block(m, (0, -r*1.45, .095), (.06, .09, .026), None, .006, '', R=R); m.solid((0, 0, .06), (r*4.2, r*3.4, .12)); m.fire = ('candle', (0, -r*.95, .12), .05); return m
 
 
-PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece)}
+PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch)}

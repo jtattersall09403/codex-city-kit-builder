@@ -16,7 +16,7 @@ For places where the Stone-Sleepers keep house. Pale or black squared stone, red
 | --- | --- |
 | `outside.py` | tier, frieze, flight, newel, paving, kerb, house, leaf, pier, loggia, quay, mooring, crane, channel, crossing, flue, lamp, bed, wall_creeper, drape, ramp, blocks, quarry |
 | `inside.py` | wall (doors, niches, windows, bays, cut rock), ceiling, chamber |
-| `fittings.py` | firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece |
+| `fittings.py` | firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece, arch |
 | `groups.py`, `furnish.json` | the people's furnishing set: `group('xanmeer-stone', 'dried food', over='zone:A', x=.4, y=.5)` |
 | `stones.py`, `xanlook.py` | the blocks, courses and mouldings all three kits are laid from, and their sheets |
 

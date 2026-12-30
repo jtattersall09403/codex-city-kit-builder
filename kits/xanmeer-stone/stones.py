@@ -112,7 +112,7 @@ def noise(P, k=1., s=0.):
     return (np.sin(.71*x+1.13*z+s)+np.sin(.93*y-.57*z+1.7*s)+np.sin(.37*x-.61*y+.83*z+2.3+s)+.6*np.sin(1.9*x+2.3*y-1.1*z+s))/3.6
 
 
-def weather(m, foot=0., damp=.9, green=.5, skip=('XanGlow', 'XanMetal', 'XanLeaf', 'XanMoss', 'XanCloth', 'XanGoods')):
+def weather(m, foot=0., damp=.9, green=.7, skip=('XanGlow', 'XanMetal', 'XanLeaf', 'XanMoss', 'XanCloth', 'XanGoods')):
     """Damp climbing from the foot, moss where rain lies, tone that drifts across the stones."""
     for k, rows in m.parts.items():
         if k in skip: continue
