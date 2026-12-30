@@ -70,6 +70,10 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
 10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
 11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
 
+## A sculpt written in code
+
+Where there is no picture maker, or the shape must be exact, carve it: `kits/core/lite/carving.py`. The piece is a function that gives the distance to its surface, joined from eggs, boxes and rods that flow into each other. Scales, eyes, signs and cracks are a second function, in metres in or out. The tool makes the light mesh and asks both functions at every texel, so the sheet is as sharp as it can be. A head takes 3,400 to 4,600 triangles, a god of four metres 7,600, and one to three minutes to bake. `CARVE=512` before the command bakes a quick one. The pattern is `kits/xanmeer-ruin/sculpts.py`: gods, a snake, a sun, roots and a torn wall. Lay it with `sculpt.place`, as below. Draw a sheet of the piece alone in daylight before it goes into a scene.
+
 ## A piece from a sculpt
 
 For the few things that a scene is known by, and for any figure. Walls, roofs, floors and joinery stay code: they must fit a plan, and a sculpt fits nothing.
