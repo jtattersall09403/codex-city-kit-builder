@@ -36,6 +36,12 @@ def lines(p):
     return [json.loads(x) for x in p.read_text(encoding='utf-8').splitlines() if x.strip()]
 
 
+def books(root=ROOT):
+    """The ids of the real books that are chosen by title."""
+    p = root/F/'books.jsonl'
+    return {r['id'] for r in lines(p)} if p.exists() else set()
+
+
 def item(r, worth, size):
     """What is wrong with one new item. `worth`: {id: row}; `size`: {id: longest side in metres}."""
     out, kin = [], [worth[k] for k in r.get('like', ()) if k in worth]
@@ -59,7 +65,7 @@ def item(r, worth, size):
 
 def check(city, root=ROOT):
     worth = {r['id']: r for r in lines(root/F/'worth.jsonl')}
-    held = HANGS | set(worth) | set(json.loads((root/F/'held.json').read_text(encoding='utf-8'))['things']) | {r['id'] for r in lines(root/F/'measures.jsonl')}
+    held = HANGS | books(root) | set(worth) | set(json.loads((root/F/'held.json').read_text(encoding='utf-8'))['things']) | {r['id'] for r in lines(root/F/'measures.jsonl')}
     size = {r['id']: max(h-l for l, h in zip(r['lo'], r['hi'])) for r in lines(root/F/'measures.jsonl')}
     new, out = set(), []
     for f in sorted((root/'kits').glob('*/items.json')):
