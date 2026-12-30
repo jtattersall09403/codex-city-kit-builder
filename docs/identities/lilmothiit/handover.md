@@ -58,7 +58,7 @@ Read again before you build more: several of the faults in those files may be go
 9. **den-village** (A4 45). More huts round the pool; the left hut's crown is bare of leaves; the rear hut needs a nearer view.
 10. **Tavern, great pit, hall, landing, hollow way**: single squares, in their files.
 
-Then the strangers' sitting: `progress/seen` holds round 3 of older drawings. Draw all 57 views, run `again.py`, two fresh readers, `handover.py rows`. The `saw` lists must be made again with `sitting.py`, whose origin was wrong for four scenes. Then the lines that the walk prints about solids in the way outside, the kit's picture, `export.py push`, the register's row to `exported`, the merge.
+Then the strangers' sitting: `progress/seen` holds round 3 of older drawings. Draw all 57 views, run `again.py`, two fresh readers, `handover.py rows`. The `saw` lists must be made again with `sitting.py`, whose origin was wrong for four scenes. Then the lines that the walk prints about solids in the way outside, the kit's picture, `export.py push` again, the register's row to `exported`, the merge.
 
 ## What failed, so that you need not try it
 
@@ -81,5 +81,5 @@ python cities/show-lilmothiit/hold.py OUT BRIEF [study ...]                     
 
 ## Owed by others
 
-- **Intake**: nothing yet. The export is not pushed and no place should take the kit before it is read again.
+- **Intake**: nothing yet. The last build is on `export/show-lilmothiit` at 6d309327, made at commit a0939a7a, so that nobody builds it twice. No place should take the kit before it is read again.
 - **Fal**: no more pictures; the 15 studies are the bar.
