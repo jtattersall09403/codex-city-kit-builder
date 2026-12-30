@@ -141,7 +141,7 @@ def bowl(r=.62, h=.95):
     return m
 
 
-def rack(w=1.9, h=1.9):
+def rack(w=1.9, h=1.9, reins=()):
     """For arms: two bronze uprights on feet, two rails with hooks at 1.45 and .55, a boarded foot. Blades .9 to 1.5 long stand or hang on it; its back at y = .22."""
     m = Mesh()
     for x in (-w/2, w/2):
@@ -154,6 +154,17 @@ def rack(w=1.9, h=1.9):
         for x in np.linspace(-w/2+.2, w/2-.2, 6):
             for a, b in (((x, y-.03, z), (x, y-.13, z-.01)), ((x, y-.13, z-.01), (x, y-.15, z+.06))):
                 craft.member(m, a, b, .016, .016, BRZ, "bar", arris=0., up=(1, 0, 0))
+    # Buckled loops double over the hook and hang clear of the goods below.
+    for i in reins:
+        x = np.linspace(-w/2+.2, w/2-.2, 6)[i]
+        bottom = .68+.07*(i % 3)
+        path = [(x, -.01, 1.48), (x+.045, -.018, 1.39), (x+.098, -.03, bottom+.12),
+                (x, -.03, bottom), (x-.098, -.03, bottom+.12), (x-.045, -.018, 1.39)]
+        points = curve([path[-1], *path, *path[:2]], 4)
+        for a, b in zip(points, points[1:]):
+            craft.member(m, a, b, .025, .038, DARK, "board0", arris=0., up=(0, 1, 0))
+        for z in (bottom+.1, bottom+.16):
+            craft.member(m, (x+.06, -.052, z), (x+.13, -.052, z), .026, .018, BRZ, "bar", arris=0.)
     craft.member(m, (-w/2, -.04, .16), (w/2, -.04, .16), .34, .035, DARK, "board0", arris=.006)
     m.solid((0, .1, h/2), (w, .14, h))
     m.solid((0, -.04, .16), (w, .34, .05))
@@ -276,73 +287,96 @@ def gallows(h=5.2, reach=2.4):
 
 
 def planks(L=6., w=1.0, sag=.10, seed=0, rope=True, rise=0.):
-    """Grey planks from (0, 0, 0) to (L, 0, rise), dipping a little, two bearers under them, a rope to hold on one side."""
+    """From (0, 0, 0) to (L, 0, rise). Butt joints meet over bolted crosspieces."""
     m, R = Mesh(), rand(f"planks{L}{seed}")
     z = lambda x: rise*x/L-sag*(1-((x/L-.5)*2)**2)
-    n = 4
-    for i in range(n):
-        y = -w/2+(i+.5)*w/n
-        x = -.25+R.uniform(-.1, .1)
-        while x < L-.2:
-            e = min(L+.25+R.uniform(-.1, .1), x+R.uniform(2.2, 3.4))
-            e = L+.25 if L-e < .8 else e
-            craft.member(m, (x, y, z(x)+.04), (e-.02, y, z(e)+.04), w/n-.02, .05, WOOD, f"board{R.randrange(4)}", arris=.006, col=R.uniform(.7, 1.05), seed=R.randrange(99))
-            x = e
+    count = max(1, math.ceil(L/3.1))
+    X = np.linspace(0, L, count+1)
+    for i in range(1, count):
+        X[i] += R.uniform(-.15, .15)
+    n = max(3, round(w/.28))
+    for x, e in zip(X, X[1:]):
+        for i in range(n):
+            y = -w/2+(i+.5)*w/n
+            a = x-R.uniform(.16, .25) if x == 0 else x+.006
+            b = e+R.uniform(.16, .25) if e == L else e-.006
+            craft.member(m, (a, y, z(a)+.04), (b, y, z(b)+.04), w/n-.012, .05, WOOD,
+                         f"board{R.randrange(4)}", arris=.005, col=R.uniform(.72, 1.08), seed=R.randrange(99))
+        m.hull([(t, y, z(t)+d) for t in (x, e) for y in (-w/2, w/2) for d in (.064, -.10)])
     for y in (-w*.32, w*.32):
-        P = [np.array([x, y, z(x)-.07]) for x in np.linspace(-.3, L+.3, 5)]
-        for a, b in zip(P, P[1:]):
-            craft.member(m, a, b, .14, .16, WOOD, "beam0", arris=.012, col=.7, ends=(a is P[0], b is P[-1]))
-    for x in np.linspace(.8, L-.8, max(2, round(L/1.6))):
-        craft.member(m, (x, -w/2, z(x)-.0), (x, w/2, z(x)-.0), .12, .04, WOOD, "board1", arris=0., col=.65)
+        craft.bent(m, [(x, y, z(x)-.135) for x in [-.24, *X, L+.24]], .16, .18, WOOD, "beam0", col=.78)
+    for x in X:
+        craft.member(m, (x, -w/2, z(x)-.016), (x, w/2, z(x)-.016), .18, .07, WOOD, "beam1", col=.8)
+        # A narrow bronze fishplate traps the two ends against the crosspiece.
+        up = (-rise/L-4*sag*(2*x/L-1)/L, 0, 1.)
+        craft.member(m, (x, -w/2+.03, z(x)+.069), (x, w/2-.03, z(x)+.069), .105, .015, BRZ, "strap", up=up, arris=.002)
+        for y in (-w*.32, w*.32):
+            craft.pin(m, (x,y,z(x)-.225), (x,y,z(x)+.076), .014, BRZ, "plate", sides=5)
     if rope:
-        y = w/2-.04
-        for x in (.1, L-.1):
-            craft.member(m, (x, y, z(x)), (x, y, z(x)+1.05), .07, .07, WOOD, "beam1", arris=.006)
-        craft.rope(m, craft.sag((.1, y, z(.1)+.98), (L-.1, y, z(L-.1)+.98), .22, 10), .018, ROPE)
-    k = max(1, round(L/2.5))
-    for a, b in zip(np.linspace(0, L, k+1), np.linspace(0, L, k+1)[1:]):
-        m.hull([(x, y, z(x)+d) for x in (a, b) for y in (-w/2, w/2) for d in (.06, -.10)])
+        for sign in (-1, 1):
+            y = sign*(w/2-.055)
+            top = []
+            for x in X:
+                craft.member(m, (x, y, z(x)-.055), (x, y, z(x)+1.12), .092, .092, WOOD, "beam1", arris=.006)
+                craft.hoop(m, (x, y, z(x)+.115), Z, .092, .092, .083, BRZ, "strap")
+                top.append((x, y, z(x)+1.))
+                craft.turns(m, top[-1], Z, .092, .092, 4, .015, ROPE)
+            for a, b in zip(top, top[1:]):
+                craft.rope(m, craft.sag(a, b, R.uniform(.075,.125), 7), .021, ROPE, sides=5, tail=False)
     return m
 
 
-def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True):
-    """A riding hollow cut from a silt strider's shell, hung by three chains from z = 0. Benches inside. Its lip at -drop."""
-    m = Mesh()
+def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
+    """A riding hollow under a bronze yoke. Four stays meet the two belly bands at the lip."""
+    m, R = Mesh(), rand(f"shell{L}:{seed}")
     U = np.linspace(0, 1, 11)
-    V = np.linspace(0, math.pi, 11)
+    V = np.linspace(0, math.pi, 13)
+    arch, tip = R.uniform(.12, .19), R.uniform(.08, .15)
     def at(u, v, k=1.):
-        a = math.sin(math.pi*(.10+.86*u))**.55
-        x = (u-.5)*L
-        lip = .16*math.cos(u*math.pi*2)
-        return (x, -math.cos(v)*w/2*a*k, -drop+lip-(math.sin(v)**.8)*h*a*(1-.12*u)*k)
+        a = math.sin(math.pi*(.13+(.87-tip)*u))**.51
+        lip = arch*math.cos(u*math.pi*2)+.12*u**4
+        return ((u-.5)*L, -math.cos(v)*w/2*a*k, -drop+lip-(math.sin(v)**.8)*h*a*(1-.12*u)*k)
     G = np.array([[at(u, v) for v in V] for u in U])
     I = np.array([[at(u, v, .95) for v in V] for u in U])
-    uv = np.stack(np.broadcast_arrays((V*w/2/2)[None], (U*L/2)[:, None]), -1)
-    m.grid(SHELL, G, uv, 1., True)
-    T.assert_out(m, SHELL, (0, 0, -1))
-    m.grid(SHELL, I, uv*1.3, .62, True)
-    T.assert_out(m, SHELL, (0, 0, 1))
+    # Measure growth along each meridian and across the section. The bands
+    # wrap over the rounded ends without collapsing onto a single texel.
+    def lengths(grid, axis):
+        return np.cumsum(np.linalg.norm(np.diff(grid, axis=axis, prepend=np.take(grid, [0], axis=axis)), axis=-1), axis=axis)
+    phase = R.random()
+    for grid, shade, sign in ((G, R.uniform(.86, 1.14), -1), (I, .68, 1)):
+        arc = lengths(grid, 1)
+        uv = np.stack((arc-arc[:, -1:]/2, lengths(grid, 0)), -1)/mesh.TILE[SHELL] + phase
+        m.grid(SHELL, grid, uv, shade, True)
+        T.assert_out(m, SHELL, (0, 0, sign))
     for j in (0, -1):
-        for a, b, p, q in zip(G[:, j], G[1:, j], I[:, j], I[1:, j]):
-            m.quad(SHELL, a, b, q, p, [(0, .1), (.2, .1), (.2, .14), (0, .14)], 1.4)
-            T.assert_out(m, SHELL, (0, 0, 1))
+        craft.bent(m, (G[:, j]+I[:, j])/2, .066, .054, BRZ, "strap", arris=.006)
     for i in (0, -1):
-        m.poly(SHELL, G[i], None, .9)
-        m.poly(SHELL, G[i][::-1], None, .7)
-    rim = [G[i, 0] for i in range(11)], [G[i, -1] for i in range(11)]
-    for r in rim:
-        for a, b in zip(r[1:-1], r[2:-1]):
-            craft.member(m, a, b, .05, .05, BRZ, "strap", arris=0.)
+        # The cut end is a single two-sided plate, mapped in its own plane.
+        end = G[i] if i == -1 else G[i][::-1]
+        m.poly(SHELL, end, end[:, 1:]/mesh.TILE[SHELL]+phase, .86)
+        craft.member(m, G[i,0], G[i,-1], .06, .06, BRZ, "bar", arris=.004)
+    for i in (2, 8):
+        # Align the band to the actual shell section, including its rivets.
+        band = np.array([at(U[i], v, 1.01) for v in V])
+        craft.bent(m, band, .095, .047, BRZ, "strap", up=(0, -1, 0), arris=.005)
+        x = G[i,0,0]
+        joint = (x*.42, 0., -.35)
+        for j, side in ((0, -1), (-1, 1)):
+            p = band[j]
+            craft.member(m, p, joint, .033, .033, BRZ, "bar", arris=0.)
+            craft.pin(m, p, p+[0,side*.034,0], .021, BRZ, "plate", heads=(False,True))
+        craft.hoop(m, joint, (1,0,0), .09, .09, .112, BRZ, "strap")
+        craft.member(m, joint, (joint[0], 0, 0.), .044, .044, BRZ, "bar", arris=0.)
+        craft.turned(m, (joint[0], 0, 0.), -Z, [(0,.112),(.04,.105),(.075,.045)], BRZ, "plate", 8)
+    craft.member(m, (-L*.18, 0, -.35), (L*.18, 0, -.35), .09, .09, BRZ, "strap", arris=.004)
     if seats:
-        for x in (-.75, .55):
-            craft.member(m, (x, -w*.40, -drop-.50), (x, w*.40, -drop-.50), .34, .045, DARK, "board0", arris=.008)
-    for x, y in ((-L*.36, -w*.36), (-L*.36, w*.36), (L*.34, -w*.38), (L*.34, w*.38)):
-        a = np.array([x, y, -drop+.02])
-        craft.chain(m, [a, (x*.35, 0, -.35)], BRZ, "bar", link=.16, bar=.014) if False else tube(m, METAL, [a, (x*.35, 0, -.35)], .014, 5)
-    for x in (-L*.126, L*.119):
-        tube(m, METAL, [(x, 0, -.35), (x, 0, 0)], .018, 5)
-    craft.member(m, (-L*.2, 0, -.35), (L*.2, 0, -.35), .07, .07, BRZ, "strap", arris=0.)
-    m.hull([at(u, v) for u in (.1, .5, .9) for v in (.0, math.pi*.25, math.pi*.5, math.pi*.75, math.pi)])
+        for i in (3, 7):
+            p = I[i,2]
+            craft.member(m, p, I[i,-3], .34, .055, DARK, "board0", arris=.008)
+            for side in (-1, 1):
+                a = (p[0],side*abs(p[1])*.89,p[2]-.053)
+                craft.member(m, a, (p[0], side*abs(p[1])*1.04, a[2]), .24, .06, BRZ, "strap", arris=0.)
+    m.hull([at(u, v) for u in (.0, .5, 1.) for v in (.0, math.pi*.25, math.pi*.5, math.pi*.75, math.pi)])
     return m
 
 
@@ -364,9 +398,33 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0.):
     return m
 
 
-def banner(w=1.0, h=2.6, cloth="red", pole=True):
+def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False):
     """The household's own silk, hung from a bronze pole at z = 0 on a wall at y = 0. No faction's mark: a plain woven border."""
     m = Mesh()
+    if torn:
+        # Two tails with separate pulled threads. Cut the hem in geometry,
+        # keeping the woven border straight and clear of the atlas cutout.
+        ends = np.array([.76, .87, .79, .96, 1., .84, .88, .72, .49,
+                         .68, .81, .88, .74, .94, .85, .90, .73])
+        u = np.linspace(0, 1, len(ends))[None]
+        t = np.minimum(np.linspace(0, 1, 15)[:, None], ends*np.linspace(.86, 1, 15)[:, None])
+        drop = t*h
+        fold = np.sin(19*u+2.1*t) + .35*np.sin(32*u-3*t)
+        x = w*((u-.5)*(1+.15*t)+.11*t*np.sin(t*5))
+        y = -.18-.08*drop-min(.075, .075*w)*fold*np.minimum(1, 4*t)
+        a, b = DYES.rows["red"]
+        uv = np.stack(np.broadcast_arrays(u*.25, 1-a-(b-a)*(.025+.505*t)), -1)
+        dye = (1+.12*fold[..., None])*np.array([1.22, .55, .55])
+        m.grid(CLOTH, np.stack((x, y, -drop), -1), uv, dye, True, flip=True)
+        if pole:
+            end = w/2+.13
+            craft.member(m, (-end, -.18, .02), (end, -.18, .02), .06, .06, BRZ, "bar", arris=0.)
+            for side in (-1, 1):
+                x = side*(w/2+.055)
+                craft.member(m, (x, .36, .02), (x, -.19, .02), .055, .075, BRZ, "strap", arris=0.)
+                craft.turned(m, (side*(end-.015), -.18, .02), (side, 0, 0),
+                             [(0, .045), (.03, .08), (.09, .055), (.18, .01)], BRZ, "plate", 8)
+        return m
     a, b = DYES.rows[cloth]
     X, Zs = np.linspace(-w/2, w/2, 7), np.linspace(0, -h, 8)
     P = np.array([[(x, -.10-.035*math.sin(x*9+z*.6)*(-z/h+.15), z) for x in X] for z in Zs])

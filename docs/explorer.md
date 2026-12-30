@@ -52,3 +52,9 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `goods ... gives no place here` | `on` names a piece or a reserve that is not in this room |
 | `the sheet ... is not in draft/Data` | Pack the sheets again |
 | `MB, over the 30` | Make the radius smaller, or show fewer rooms |
+
+### Raised shelves and room coordinates
+
+A built reserve with its origin on the shelf surface needs `"top": 0`. Its third extent gives the headroom for goods. Without an explicit top the viewer adds that extent to the origin, which works for a pedestal measured from its foot.
+
+For room mesh references in metres with counter-clockwise yaw, declare `"ref_frame": "metres-ccw"` on the room so the collision walk and the explorer use the same placement. Legacy collision exports without the field still use world units and clockwise turns. Test the sight line between the arrival and the door leaf against the shell triangles as well as walking the link. An interaction can reach a door through a blind wall.

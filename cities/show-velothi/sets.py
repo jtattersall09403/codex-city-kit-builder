@@ -1,0 +1,142 @@
+"""Regenerate the kit's furnishing sets from finished rooms: python cities/show-velothi/sets.py.
+
+Add a space below. Each string is one bundle of source ids, split on spaces.
+Keep goods with their support. take is an inclusive range of optional bundles.
+The generator refuses omitted and duplicate ids, or goods separated from a top.
+"""
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+KITS = HERE.parents[1] / "kits"
+CORE = KITS / "core/furnish"
+
+
+def group(habit, always, optional=(), take=(0, 0)):
+    return dict(habit=habit, always=[s.split() for s in always],
+                optional=[s.split() for s in optional], take=list(take))
+
+
+SPACES = {
+    "HighHome": ("rooms", {"wood": "red saltrice stain", "weave": "madder red", "pottery": "warm ash"}, {
+        "window": group("Put the archer between red glass and table, facing the door. Leave the feathers beside the food.",
+                        ["table chair table-top"], ["chair2", "rug", "south-wall"], (1, 3)),
+        "driver": group("Save one side of the recess for a travelling urn. Keep the driver's horn and hide above the water.",
+                        ["driver-urn urns-low-goods urns-high-goods"]),
+        "pantry": group("Keep provisions below the pay slips. Stand the heavy vessels together at the stair foot.",
+                        ["low-low-goods low-high-goods"], ["k-jar", "k-basket", "k-urn", "k-sack", "k-crate"], (2, 5)),
+        "sleep": group("Keep the previous family's boots paired on the low board. Give the new occupant the bed and a lock.",
+                       ["bed chest shelf b-west"], ["night night-top", "rug2", "b-basket", "b-jar"], (1, 4)),
+        "stitching": group("Put the strap oil beside the spare buckles where the light reaches the needle.",
+                           ["stitching strap-oil"], ["remnants"], (0, 1)),
+    }),
+    "HarnessHall": ("rooms", {"metal": "rubbed bronze", "cloth": "greyed red", "hide": "smoke brown", "inlay": "garnet"}, {
+        "tally": group("Keep a clear view of the stair from the desk. The books go above the meal.",
+                       ["desk desk-top desk-chair", "cap-b-low-goods cap-b-high-goods"],
+                       ["cap-rug", "cap-table cap-table-top cap-chair", "cap-urn", "cap-jar"], (1, 4)),
+        "drove": group("Keep feed below the charts, in the same recess as the horn. Box the reins dry.",
+                       ["cap-grain cap-a-low-goods cap-a-high-goods"], ["cap-box"], (0, 1)),
+        "porters": group("Leave room for a laden porter to swing round the stair. Put the bench beyond the turn.",
+                         ["f-crates f-bench f-pegs"], ["f-crate", "f-sack", "f-jars", "f-nails f-straps",
+                                                     "carrier ties", "f-south"], (2, 6)),
+        "packing": group("Wipe the bronze at one cabinet and nail the boxes at another. Seat the workers out of the aisle.",
+                         ["h-tableA h-tableA-top h-out1", "h-tableB h-tableB-top h-out3"],
+                         ["h-stackA", "h-boxA", "h-boxB2", "h-sackA", "h-crateC", "h-out0", "h-out2"], (3, 7)),
+        "armour": group("Lay a helm and its smaller piece side by side on a low board, ready for wrapping.",
+                        [], ["rack-0-0 rack-0-1", "rack-1-0 rack-1-1"], (1, 2)),
+        "mender": group("Give the good hide the low ledge. Put scrap above it and tools on the shelf within reach.",
+                        ["h-shelfB h-shelfB-top mending salvage"],
+                        ["h-boxC", "h-wax", "h-urnC", "h-jarC", "h-basketC", "h-hung1"], (2, 6)),
+        "drinking": group("Store casks by the water barrel. Hang spare clothes out of the wet.",
+                          ["h-stackC h-barrelC"], ["h-out4", "h-urnB", "h-hung2"], (1, 3)),
+        "crypt": group("Leave the captain's last cup by the damaged lid. Pair each family urn with its trade on the ledge above.",
+                       ["grave-bowl-goods prised-loose-goods"],
+                       [f"family-{i} gifts-{i}-goods" for i in (1, 3, 5, 7)], (1, 4)),
+        "guard": group("Keep the pay box within arm's reach of the pallet, clear of the mourners' way.",
+                       ["bed coin"], ["c-stool", "c-lampstand", "c-basket"], (1, 3)),
+    }),
+    "StreetCamp": ("outdoors", {"cloth": "unbleached flax", "wood": "dark red", "metal": "sooty bronze"}, {
+        "watch": group("Turn the borrowed bench to the fire. Keep the wages in sight of the players.",
+                       ["table table-top seat chest"], ["stool", "tarp"], (0, 2)),
+        "cart": group("Set nailed cases along the cart edge. Leave an open box beside the ties.",
+                      ["crates"], ["crate-b crate-d", "crate-c"], (1, 2)),
+        "water": group("Keep water close to the fire and the drink at the far end of the row.",
+                       [], ["urn", "barrel"], (1, 2)),
+        "stores": group("Raise meal and salt off the mud on the dry lip of the street.",
+                        [], ["sacks", "casks"], (1, 2)),
+    }),
+}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def collect(name, folder, palette, groups, pieces, items):
+    path = HERE / "draft" / folder / name
+    room, source = read(path / "room.json"), read(path / "furnish.json")
+    reserves = {q["id"]: q for q in room["reserves"]}
+    things = {}
+    for q in source["things"]:
+        key, put = q["id"], q["put"]
+        row = {k: v for k, v in q.items() if k not in ("pose", "form", "put")}
+        if "piece" in q:
+            row["size"] = pieces[q["piece"]]["size"]
+            if "fills" in put:
+                row["extent"] = reserves[put["fills"]]["extent"]
+            else:
+                row["at"], row["side"] = put["at"], put["side"]
+            if "head" in put:
+                row["head"] = put["head"]
+        elif "on" in put:
+            row["on"] = put["on"]
+            if row["on"] in reserves:
+                row["extent"] = reserves[row["on"]]["extent"]
+        else:
+            row["wall"] = next(k for k in ("hung", "against") if k in put)
+            if "height" in put:
+                row["height"] = put["height"]
+        things[key] = row
+    for q in room.get("held", []):
+        things[q["id"]] = dict(id=q["id"], role="held", items=[q["item"]], why=q["why"])
+    seen = set()
+    for title, spec in groups.items():
+        lo, hi = spec["take"]
+        if not 0 <= lo <= hi <= len(spec["optional"]):
+            raise ValueError(f"{name}/{title}: invalid optional range")
+        for bundle in spec["always"] + spec["optional"]:
+            for key in bundle:
+                if key in seen:
+                    raise ValueError(f"{name}/{title}: repeated {key}")
+                seen.add(key)
+                row = things[key]
+                support = row.get("on", row.get("at"))
+                if support and "extent" not in row and support not in bundle:
+                    raise ValueError(f"{name}/{title}: missing support for {key}")
+                for item in row.get("items", []):
+                    items.add(item)
+    if seen != things.keys():
+        raise ValueError(f"{name}: unassigned {sorted(things.keys() - seen)}")
+    return dict(kind=source["kind"], palette=palette, leave_free=[q["why"] for q in source["left_free"]],
+                groups=groups, things=things)
+
+
+def build():
+    pieces = read(CORE / "table.json")["pieces"]
+    held = read(CORE / "held.json")["things"]
+    used = set()
+    spaces = {name: collect(name, *spec, pieces, used) for name, spec in SPACES.items()}
+    items = {k: {field: held[k][field] for field in ("name", "kind", "size")} for k in used if k in held}
+    with (CORE / "measures.jsonl").open(encoding="utf-8") as rows:
+        for line in rows:
+            q = json.loads(line)
+            if q["id"] in used and q["id"] not in items:
+                items[q["id"]] = {k: q[k] for k in ("name", "kind", "lo", "hi")}
+    if used != items.keys():
+        raise ValueError(f"unknown held ids {used - items.keys()}")
+    return dict(units="metres", spaces=spaces, items=dict(sorted(items.items())))
+
+
+if __name__ == "__main__":
+    path = KITS / "velothi-stone/furnish.json"
+    path.write_text(json.dumps(build(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

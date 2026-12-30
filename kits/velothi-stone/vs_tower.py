@@ -62,9 +62,16 @@ def side(m, f, kind, R, tint, z0=.0, lamp=True):
             I = f.at(o[:, 0], o[:, 1], -deep)
             parts.opening(m, f, o, deep, TRIM, back=False, col=.8, inner=.5)
             if kind == "S":
-                q = egg(s, b+.55, .42, 1.75, foot=.7, n=3)
-                m.poly(WALL, I, None, .62, [f.at(q[:, 0], q[:, 1], -deep)])
-                parts.opening(m, f, q+0., deep+.22, TRIM, backmat=LAMP, rect=lambda uv, a=q: uv*np.ptp(a, 0)*1.0, col=.55, inner=.6)
+                # Cut from the back of the recess, with a continuous cast lip.
+                # Starting at the storey's front leaves a projecting hollow tube.
+                q = egg(s, b+.65, .40, 1.42, foot=.72, n=3)
+                seat = Face(*(p-f.out*deep for p in (f.bl, f.br, f.tl, f.tr)))
+                m.poly(WALL, I, None, .76, [seat.at(q[:, 0], q[:, 1])])
+                edge = (BRZ.v("strap", .98), BRZ.v("strap", .02))
+                parts.band(m, seat, q, .082, .04, METAL, edge, skipbase=False, col=1.12)
+                lip = Face(*(p+f.out*.04 for p in (seat.bl, seat.br, seat.tl, seat.tr)))
+                parts.opening(m, lip, q, .095, TRIM, backmat=LAMP,
+                              rect=lambda uv: uv*np.ptp(q, 0), col=.88, inner=.62)
             elif kind == "A":
                 m.poly(WALL, I, None, .66)
                 c = [f.at(s+x, b+y, -deep+.05) for x, y in ((-.55, .95), (.55, .95), (.55, 1.51), (-.55, 1.51))]

@@ -153,7 +153,7 @@ def wall_side(m, f, kind, R, z=0., high=None, shut_low=None):
         for i in range(0, n, 2):
             for y in (.34, 1.86):
                 craft.pin(m, f.at((i+.5)*f.L/n, y, .05), f.at((i+.5)*f.L/n, y, .062), .014, BRZ, "plate", sides=5, heads=(False, True))
-    faced(m, f, WALL, None, holes, (.45, 1.3), tint=tint, turn=R.random())
+    faced(m, f, WALL, None, holes, (.45, 1.3), tint=tint, turn=0.)
     if kind in "pw":
         m.solid(f.at(f.L/2, f.H/2, -.25), (f.L, .5, f.H), f.yaw())
     else:
@@ -309,6 +309,21 @@ def flight(m, x0, y0, z0, z1, run, w=1.15, along=(1, 0), R=None, rail=None):
         z = z0+(i+1)*(z1-z0)/n
         t = (z1-z0)/n
         craft.member(m, c-s*w/2+[0, 0, z-t*.75], c+s*w/2+[0, 0, z-t*.75], run/n+.05, t*1.5, STONE, "a", arris=.018, col=.95+.1*R.random(), seed=i)
+        nose = c-e*(run/n*.5+.025)+[0, 0, z-.045]
+        craft.member(m, nose-s*(w/2+.027), nose+s*(w/2+.027), .068, .085,
+                     STONE, "rib", arris=.009, col=1.08, seed=i)
+    if rail:
+        # Rise with the tread line. Finish before the beam of the landing.
+        posts = []
+        for i in range(0, n-3, 3):
+            p = np.array([x0, y0, z0])+e*(i+.5)*run/n+s*rail*(w/2-.05)
+            p[2] += (i+1)*(z1-z0)/n
+            top = p+[0., 0., .85]
+            craft.member(m, p-[0., 0., .025], top, .054, .054, BRZ, "bar", arris=.004)
+            craft.member(m, p, p+[0., 0., .10], .1, .1, BRZ, "plate", arris=.008)
+            posts.append(top)
+        if len(posts)>1:
+            craft.member(m, posts[0], posts[-1], .077, .088, BRZ, "strap", arris=.012)
     a, b = np.array([x0, y0, z0]), np.array([x0, y0, z1])+e*run
     for q in (-1, 1):                                       # its raking side, closed
         o = s*q*(w/2-.03)
@@ -316,6 +331,7 @@ def flight(m, x0, y0, z0, z1, run, w=1.15, along=(1, 0), R=None, rail=None):
         P = [a+o, a+e*1.6+o, b*[1, 1, 0]+[0, 0, z1-1.35]+o, b+o+[0, 0, -.10]]
         n_ = np.cross(P[1]-P[0], P[2]-P[0])
         m.poly(WALL, P if n_ @ (s*q) > 0 else P[::-1], None, .85)
+    craft.member(m, a-s*w/2, b-s*w/2-[0., 0., .1], .145, .16, STONE, "rib", arris=.015)
     U = [a+e*1.6-s*w/2, a+e*1.6+s*w/2, b*[1, 1, 0]+[0, 0, z1-1.35]+s*w/2, b*[1, 1, 0]+[0, 0, z1-1.35]-s*w/2]
     m.poly(WALL, U if np.cross(U[1]-U[0], U[2]-U[0])[2] < 0 else U[::-1], None, .5)
     m.hull([p+s*q*w/2+[0, 0, d] for p in (a, b) for q in (-1, 1) for d in (0, -.3)])
@@ -334,6 +350,7 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
         L = list(s*k) if s not in "dog" or k == 1 else [s, "p"] if i == 3 else ["p", s]
         for j, (u, v) in enumerate(zip(E, E[1:])):
             f = Face((*u, 0), (*v, 0), (*u, h-.02), (*v, h-.02))
+            f.u0 = j*f.L
             wall_side(m, f, L[j], R)
     Q = C[::-1]
     parts.ringstrip(m, Q[::1], h-.62, h-.36, .09, TRIM, strip("rib"), col=1.05, back=.05)
@@ -377,15 +394,20 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
         for x0, x1 in ((-a, -a+1.0), (a-.9, a)):
             m.solid(((x0+x1)/2, a-.64, -.12), (x1-x0, 1.28, .24))
         for x in np.linspace(-a+1.1, a-.95, 6):             # a bronze rail round the hole
+            for z in (0., .81):
+                craft.member(m, (x, a-1.36, z), (x, a-1.36, z+.12), .118, .118, BRZ, "plate", arris=.012)
             craft.member(m, (x, a-1.36, 0), (x, a-1.36, .92), .05, .05, BRZ, "bar", arris=0.)
         craft.member(m, (-a+1.0, a-1.36, .95), (a-.9, a-1.36, .95), .09, .07, BRZ, "strap", arris=0.)
         craft.member(m, (-a+1.02, a-1.36, .95), (-a+1.02, a-.05, .95), .09, .07, BRZ, "strap", arris=0.)
+        craft.member(m, (-a+1., a-1.36, .48), (a-.9, a-1.36, .48), .04, .04, BRZ, "bar", arris=0.)
+        for x in (-a+1.04, a-.94):
+            craft.turned(m, (x, a-1.36, .9), (0,0,1), [(0,.06),(.1,.08),(.16,.04),(.19,.015)], BRZ, "plate", 8)
         m.solid((.05, a-1.36, .5), (w-1.9, .1, 1.))
         m.solid((-a+1.02, a-.7, .5), (.1, 1.3, 1.))
     else:
         m.solid((0, 0, -.2), (w+.8, w+.8, .4))
     if up:
-        flight(m, -a+.75, a-.62, 0., h, w-1.75, 1.10, (1, 0), R)
+        flight(m, -a+.75, a-.62, 0., h, w-1.75, 1.10, (1, 0), R, rail=-1)
     return m
 
 

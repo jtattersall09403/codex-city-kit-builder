@@ -1,5 +1,6 @@
 {
  "shell": "HighHome",
+ "ref_frame": "metres-ccw",
  "slot": "velothi/HighHome",
  "title": "The driver's house",
  "turn": 0,
@@ -151,6 +152,7 @@
   {
    "id": "urns-low",
    "role": "top",
+   "top": 0.0,
    "position": [
     -3.38,
     0.94,
@@ -167,6 +169,7 @@
   {
    "id": "urns-high",
    "role": "top",
+   "top": 0.0,
    "position": [
     -3.38,
     1.45,
@@ -183,6 +186,7 @@
   {
    "id": "low-low",
    "role": "top",
+   "top": 0.0,
    "position": [
     -3.38,
     -1.45,
@@ -199,6 +203,7 @@
   {
    "id": "low-high",
    "role": "top",
+   "top": 0.0,
    "position": [
     -3.38,
     -1.45,
@@ -433,6 +438,54 @@
     1.439,
     2.122,
     0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "stitching.spot",
+   "role": "store",
+   "position": [
+    -1.348,
+    1.254,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
+   ],
+   "built": false
+  },
+  {
+   "id": "strap-oil.spot",
+   "role": "store",
+   "position": [
+    -0.95,
+    1.254,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "remnants.spot",
+   "role": "store",
+   "position": [
+    -0.509,
+    1.254,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
    ],
    "built": false
   },

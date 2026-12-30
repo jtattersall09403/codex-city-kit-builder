@@ -65,6 +65,7 @@ def finished():
     P = {k: copy(m) for k, m in P.items()}
     t = time.time()
     n = faces.mend(P, [(k, p, a, s, k) for k, p, a, s in R], E, (S.CLOTH, S.SILK, S.FIBRE), rounds=2)
+    faces.seal(P, [(k, p, a, s, k) for k, p, a, s in R], E, (S.CLOTH, S.SILK, S.FIBRE))
     print("faces", dict(n) if isinstance(n, dict) else n, round(time.time()-t), "s", flush=True)
     grounds = []
     for s in place.SITES:                                   # the earth shades the feet of what stands in it
@@ -80,17 +81,32 @@ def finished():
 
 
 def far_cut(m):
-    """What is left at a distance: the large faces in the wall's own sheet, under a seventh of the triangles."""
-    out = Mesh()
-    want = max(60, m.count//8)
-    A = [(k, i, np.linalg.norm(np.cross(q[0][:, 1]-q[0][:, 0], q[0][:, 2]-q[0][:, 0]), axis=1)) for k, rows in m.parts.items() for i, q in enumerate(rows)]
-    cut = np.sort(np.concatenate([a for _, _, a in A]))[::-1][min(want, m.count-1)]
-    for k, i, a in A:
-        P, UV, C, N = m.parts[k][i]
-        w = a >= cut
-        if w.any():
-            C = np.broadcast_to(np.asarray(C, float), P.shape)
-            out.parts.setdefault(k, []).append((P[w], UV[w], C[w], N[w]))
+    """Collapse edges on welded geometry, transferring the nearest surface's finish."""
+    import fast_simplification as simplify
+    from scipy.spatial import cKDTree
+    shapes = m.merged()
+    tris = np.concatenate([q[0] for q in shapes.values()])
+    verts, indices = np.unique(tris.reshape(-1, 3).round(5), axis=0, return_inverse=True)
+    faces = indices.reshape(-1, 3).astype(np.int32)
+    limit = max(1, m.count//7)
+    v, f = simplify.simplify(verts, faces, target_count=limit, agg=8)
+    q = v[f]
+    area = np.linalg.norm(np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]), axis=1)
+    q = q[np.argsort(-area)[:limit]]
+    if not len(q):
+        raise ValueError("empty far cut")
+    nearest = cKDTree(tris.mean(axis=1)).query(q.mean(axis=1))[1]
+    out, offset = Mesh(), 0
+    for mat, (p, uv, c, _) in shapes.items():
+        use = (nearest >= offset) & (nearest < offset+len(p))
+        take = nearest[use]-offset
+        offset += len(p)
+        if not len(take):
+            continue
+        tex = uv[take]
+        if mat in (S.WALL, S.FLOOR, S.ASH, S.SHELL):
+            tex = np.array([S.mesh.planar(t, mat) for t in q[use]])
+        out.tris(mat, q[use], tex, c[take])
     return out
 
 
@@ -133,7 +149,7 @@ def records():
     put("counts.json", dict(anchor=[0., 0.]))
     x, y = np.arange(-120, 641, 2.), np.arange(-120, 381, 2.)
     X, Y = np.meshgrid(x, y)
-    np.savez_compressed(DRAFT/"land.npz", x=x, y=y, height=land.ground(X, Y).astype("f4"))
+    np.savez_compressed(DRAFT/"land.npz", x=x*U, y=y*U, z=(land.ground(X, Y)*U).astype("f4"))
     return refs, doors, fires
 
 

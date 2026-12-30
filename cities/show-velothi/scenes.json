@@ -24,7 +24,7 @@
     1.5,
     350
    ],
-   "hour": "dusk",
+   "hour": "day",
    "props": "dun",
    "names": {
     "HighHome": "The driver's house",
@@ -34,16 +34,16 @@
     {
      "name": "up the street",
      "eye": [
-      3.4,
-      -21.5,
+      -2.55,
+      -28.0,
       3.1
      ],
      "look": [
-      -0.6,
+      0.6,
       6.0,
-      8.6
+      10.7
      ],
-     "lens": 22
+     "lens": 17
     },
     {
      "name": "from the marsh",
@@ -121,8 +121,8 @@
      "name": "down the hall",
      "room": "HarnessHall",
      "eye": [
-      -4.12,
-      -5.6,
+      -4.25,
+      -5.35,
       1.68
      ],
      "look": [
@@ -130,7 +130,7 @@
       -15.2,
       1.85
      ],
-     "lens": 18
+     "lens": 16
     },
     {
      "name": "the captain's crypt",

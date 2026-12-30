@@ -1,0 +1,3011 @@
+{
+  "units": "metres",
+  "spaces": {
+    "HighHome": {
+      "kind": "home",
+      "palette": {
+        "wood": "red saltrice stain",
+        "weave": "madder red",
+        "pottery": "warm ash"
+      },
+      "leave_free": [
+        "the way from the plank to the stair",
+        "the way round the stair's rail"
+      ],
+      "groups": {
+        "window": {
+          "habit": "Put the archer between red glass and table, facing the door. Leave the feathers beside the food.",
+          "always": [
+            [
+              "table",
+              "chair",
+              "table-top"
+            ]
+          ],
+          "optional": [
+            [
+              "chair2"
+            ],
+            [
+              "rug"
+            ],
+            [
+              "south-wall"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "driver": {
+          "habit": "Save one side of the recess for a travelling urn. Keep the driver's horn and hide above the water.",
+          "always": [
+            [
+              "driver-urn",
+              "urns-low-goods",
+              "urns-high-goods"
+            ]
+          ],
+          "optional": [],
+          "take": [
+            0,
+            0
+          ]
+        },
+        "pantry": {
+          "habit": "Keep provisions below the pay slips. Stand the heavy vessels together at the stair foot.",
+          "always": [
+            [
+              "low-low-goods",
+              "low-high-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "k-jar"
+            ],
+            [
+              "k-basket"
+            ],
+            [
+              "k-urn"
+            ],
+            [
+              "k-sack"
+            ],
+            [
+              "k-crate"
+            ]
+          ],
+          "take": [
+            2,
+            5
+          ]
+        },
+        "sleep": {
+          "habit": "Keep the previous family's boots paired on the low board. Give the new occupant the bed and a lock.",
+          "always": [
+            [
+              "bed",
+              "chest",
+              "shelf",
+              "b-west"
+            ]
+          ],
+          "optional": [
+            [
+              "night",
+              "night-top"
+            ],
+            [
+              "rug2"
+            ],
+            [
+              "b-basket"
+            ],
+            [
+              "b-jar"
+            ]
+          ],
+          "take": [
+            1,
+            4
+          ]
+        },
+        "stitching": {
+          "habit": "Put the strap oil beside the spare buckles where the light reaches the needle.",
+          "always": [
+            [
+              "stitching",
+              "strap-oil"
+            ]
+          ],
+          "optional": [
+            [
+              "remnants"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "driver-urn": {
+          "id": "driver-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the archer",
+          "why": "water for the journey, still in its carrying case",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "urns-low-goods": {
+          "id": "urns-low-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the first household",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "ArgonianLakeHouse.esl:000009",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "the driver's bowl and beaker beside her water jug",
+          "on": "urns-low",
+          "extent": [
+            0.96,
+            0.8,
+            1.0
+          ]
+        },
+        "urns-high-goods": {
+          "id": "urns-high-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the first household",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "HearthFires.esm:00303F",
+            "Skyrim.esm:0DB5D2",
+            "Dragonborn.esm:02B04E",
+            "ccBGSSSE037-Curios.esl:000827"
+          ],
+          "why": "a horn to call the beast in, a chitin patch and waxed leather",
+          "on": "urns-high",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "low-low-goods": {
+          "id": "low-low-goods",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the archer",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:000A1A",
+            "Journey to Baan Malur.esp:19D459",
+            "Journey to Baan Malur.esp:1E4816",
+            "Skyrim.esm:064B31",
+            "Skyrim.esm:0B9BD2",
+            "Skyrim.esm:074A19"
+          ],
+          "why": "a pot of porridge beside the archer's greef, salt and yams",
+          "on": "low-low",
+          "extent": [
+            2.0,
+            0.8,
+            1.0
+          ]
+        },
+        "low-high-goods": {
+          "id": "low-high-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the archer",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:04C3C8",
+            "Skyrim.esm:033761",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "the archer's pay slip kept dry between a songbook and his ink",
+          "on": "low-high",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "table": {
+          "id": "table",
+          "piece": "dunmer round table",
+          "role": "table",
+          "user": "the archer",
+          "why": "in the light of the red window",
+          "size": [
+            1.184,
+            1.184,
+            0.889
+          ],
+          "extent": [
+            1.244,
+            1.244,
+            0.889
+          ]
+        },
+        "chair": {
+          "id": "chair",
+          "piece": "dunmer chair",
+          "role": "seat",
+          "user": "the archer",
+          "why": "he sits with his back to the glass and his face to the door",
+          "size": [
+            0.628,
+            0.601,
+            1.301
+          ],
+          "extent": [
+            0.688,
+            0.661,
+            1.301
+          ]
+        },
+        "chair2": {
+          "id": "chair2",
+          "piece": "dunmer chair",
+          "role": "seat",
+          "user": "the archer",
+          "why": "for whoever brings him his pay",
+          "size": [
+            0.628,
+            0.601,
+            1.301
+          ],
+          "extent": [
+            0.688,
+            0.661,
+            1.301
+          ]
+        },
+        "table-top": {
+          "id": "table-top",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the archer",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:1E4816",
+            "Skyrim.esm:098620",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:065C98",
+            "Skyrim.esm:01397E",
+            "Dragonborn.esm:03CD8E",
+            "Dragonborn.esm:03CD8E"
+          ],
+          "why": "two cups, saltrice and broken bread beside the archer's half-trimmed fletching",
+          "on": "table"
+        },
+        "rug": {
+          "id": "rug",
+          "piece": "woven rug",
+          "role": "dressing",
+          "user": "the archer",
+          "why": "hers, by the pattern: a net of red threads",
+          "size": [
+            1.379,
+            2.062,
+            0.014
+          ],
+          "extent": [
+            1.439,
+            2.122,
+            0.014
+          ]
+        },
+        "k-jar": {
+          "id": "k-jar",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the archer",
+          "why": "saltrice, a third full",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "k-basket": {
+          "id": "k-basket",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the archer",
+          "why": "kindling and dry moss",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "k-urn": {
+          "id": "k-urn",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the archer",
+          "why": "water, carried up the planks",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "k-sack": {
+          "id": "k-sack",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the archer",
+          "why": "meal",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "k-crate": {
+          "id": "k-crate",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the archer",
+          "why": "arrows, by the bundle",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "south-wall": {
+          "id": "south-wall",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the archer",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:01BCA7",
+            "Skyrim.esm:016FFF",
+            "Skyrim.esm:012FE8"
+          ],
+          "why": "his spare quiver, a coil of rope and a hat",
+          "wide": 1.2,
+          "wall": "hung",
+          "height": 1.55
+        },
+        "bed": {
+          "id": "bed",
+          "piece": "dunmer bed",
+          "role": "bed",
+          "user": "the archer",
+          "must": true,
+          "why": "the driver's own bed, new blankets",
+          "size": [
+            1.684,
+            2.64,
+            1.502
+          ],
+          "extent": [
+            1.744,
+            2.7,
+            1.502
+          ],
+          "head": "left"
+        },
+        "chest": {
+          "id": "chest",
+          "piece": "fine chest",
+          "role": "container",
+          "owner": "the archer",
+          "why": "the driver's: a coat of shell plates, a purse; the key is on a nail behind it",
+          "contents": "household",
+          "lock": 1,
+          "size": [
+            1.396,
+            0.72,
+            0.698
+          ],
+          "extent": [
+            1.456,
+            0.78,
+            0.698
+          ]
+        },
+        "shelf": {
+          "id": "shelf",
+          "piece": "dunmer short shelf",
+          "role": "store",
+          "user": "the archer",
+          "why": "hers: thread, a doll and little boxes",
+          "size": [
+            1.444,
+            0.833,
+            0.923
+          ],
+          "extent": [
+            1.504,
+            0.893,
+            0.923
+          ]
+        },
+        "b-west": {
+          "id": "b-west",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the first household",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:016FFF",
+            "Skyrim.esm:016FFF",
+            "HearthFires.esm:00C1DE",
+            "Skyrim.esm:01ACB9"
+          ],
+          "why": "the driver's boots, a child's doll and her book on the short shelf",
+          "on": "shelf"
+        },
+        "night": {
+          "id": "night",
+          "piece": "dunmer round table",
+          "role": "table",
+          "user": "the archer",
+          "why": "a lamp stood here; now his supper does",
+          "size": [
+            1.184,
+            1.184,
+            0.889
+          ],
+          "extent": [
+            1.244,
+            1.244,
+            0.889
+          ]
+        },
+        "night-top": {
+          "id": "night-top",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the archer",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:000A1A",
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:065C98",
+            "Skyrim.esm:0B9BE0"
+          ],
+          "why": "a candle by the archer's late supper of yam and bread, with greef poured into a cup",
+          "on": "night"
+        },
+        "rug2": {
+          "id": "rug2",
+          "piece": "woven rug",
+          "role": "dressing",
+          "user": "the archer",
+          "why": "the best of the house, folded once under the bed's foot",
+          "size": [
+            1.379,
+            2.062,
+            0.014
+          ],
+          "extent": [
+            1.439,
+            2.122,
+            0.014
+          ]
+        },
+        "stitching": {
+          "id": "stitching",
+          "piece": "small lidded basket",
+          "role": "store",
+          "user": "the archer",
+          "why": "spare buckles from the driver's harness",
+          "size": [
+            0.304,
+            0.292,
+            0.307
+          ],
+          "extent": [
+            0.364,
+            0.352,
+            0.307
+          ]
+        },
+        "strap-oil": {
+          "id": "strap-oil",
+          "piece": "murk jar",
+          "role": "store",
+          "user": "the archer",
+          "why": "grease to soften the leather",
+          "size": [
+            0.292,
+            0.292,
+            0.369
+          ],
+          "extent": [
+            0.352,
+            0.352,
+            0.369
+          ]
+        },
+        "remnants": {
+          "id": "remnants",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the archer",
+          "why": "offcuts for boot soles",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "b-basket": {
+          "id": "b-basket",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the archer",
+          "why": "wool",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "b-jar": {
+          "id": "b-jar",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the archer",
+          "why": "lamp oil",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        }
+      }
+    },
+    "HarnessHall": {
+      "kind": "hall",
+      "palette": {
+        "metal": "rubbed bronze",
+        "cloth": "greyed red",
+        "hide": "smoke brown",
+        "inlay": "garnet"
+      },
+      "leave_free": [
+        "the shells hang down the middle, and men walk both sides",
+        "from the stair to the hall",
+        "from the door to the stair",
+        "round the captain"
+      ],
+      "groups": {
+        "tally": {
+          "habit": "Keep a clear view of the stair from the desk. The books go above the meal.",
+          "always": [
+            [
+              "desk",
+              "desk-top",
+              "desk-chair"
+            ],
+            [
+              "cap-b-low-goods",
+              "cap-b-high-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "cap-rug"
+            ],
+            [
+              "cap-table",
+              "cap-table-top",
+              "cap-chair"
+            ],
+            [
+              "cap-urn"
+            ],
+            [
+              "cap-jar"
+            ]
+          ],
+          "take": [
+            1,
+            4
+          ]
+        },
+        "drove": {
+          "habit": "Keep feed below the charts, in the same recess as the horn. Box the reins dry.",
+          "always": [
+            [
+              "cap-grain",
+              "cap-a-low-goods",
+              "cap-a-high-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "cap-box"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "porters": {
+          "habit": "Leave room for a laden porter to swing round the stair. Put the bench beyond the turn.",
+          "always": [
+            [
+              "f-crates",
+              "f-bench",
+              "f-pegs"
+            ]
+          ],
+          "optional": [
+            [
+              "f-crate"
+            ],
+            [
+              "f-sack"
+            ],
+            [
+              "f-jars"
+            ],
+            [
+              "f-nails",
+              "f-straps"
+            ],
+            [
+              "carrier",
+              "ties"
+            ],
+            [
+              "f-south"
+            ]
+          ],
+          "take": [
+            2,
+            6
+          ]
+        },
+        "packing": {
+          "habit": "Wipe the bronze at one cabinet and nail the boxes at another. Seat the workers out of the aisle.",
+          "always": [
+            [
+              "h-tableA",
+              "h-tableA-top",
+              "h-out1"
+            ],
+            [
+              "h-tableB",
+              "h-tableB-top",
+              "h-out3"
+            ]
+          ],
+          "optional": [
+            [
+              "h-stackA"
+            ],
+            [
+              "h-boxA"
+            ],
+            [
+              "h-boxB2"
+            ],
+            [
+              "h-sackA"
+            ],
+            [
+              "h-crateC"
+            ],
+            [
+              "h-out0"
+            ],
+            [
+              "h-out2"
+            ]
+          ],
+          "take": [
+            3,
+            7
+          ]
+        },
+        "armour": {
+          "habit": "Lay a helm and its smaller piece side by side on a low board, ready for wrapping.",
+          "always": [],
+          "optional": [
+            [
+              "rack-0-0",
+              "rack-0-1"
+            ],
+            [
+              "rack-1-0",
+              "rack-1-1"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "mender": {
+          "habit": "Give the good hide the low ledge. Put scrap above it and tools on the shelf within reach.",
+          "always": [
+            [
+              "h-shelfB",
+              "h-shelfB-top",
+              "mending",
+              "salvage"
+            ]
+          ],
+          "optional": [
+            [
+              "h-boxC"
+            ],
+            [
+              "h-wax"
+            ],
+            [
+              "h-urnC"
+            ],
+            [
+              "h-jarC"
+            ],
+            [
+              "h-basketC"
+            ],
+            [
+              "h-hung1"
+            ]
+          ],
+          "take": [
+            2,
+            6
+          ]
+        },
+        "drinking": {
+          "habit": "Store casks by the water barrel. Hang spare clothes out of the wet.",
+          "always": [
+            [
+              "h-stackC",
+              "h-barrelC"
+            ]
+          ],
+          "optional": [
+            [
+              "h-out4"
+            ],
+            [
+              "h-urnB"
+            ],
+            [
+              "h-hung2"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "crypt": {
+          "habit": "Leave the captain's last cup by the damaged lid. Pair each family urn with its trade on the ledge above.",
+          "always": [
+            [
+              "grave-bowl-goods",
+              "prised-loose-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "family-1",
+              "gifts-1-goods"
+            ],
+            [
+              "family-3",
+              "gifts-3-goods"
+            ],
+            [
+              "family-5",
+              "gifts-5-goods"
+            ],
+            [
+              "family-7",
+              "gifts-7-goods"
+            ]
+          ],
+          "take": [
+            1,
+            4
+          ]
+        },
+        "guard": {
+          "habit": "Keep the pay box within arm's reach of the pallet, clear of the mourners' way.",
+          "always": [
+            [
+              "bed",
+              "coin"
+            ]
+          ],
+          "optional": [
+            [
+              "c-stool"
+            ],
+            [
+              "c-lampstand"
+            ],
+            [
+              "c-basket"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        }
+      },
+      "things": {
+        "desk": {
+          "id": "desk",
+          "piece": "dunmer fine narrow table",
+          "role": "table",
+          "user": "House Cardruhn's hired men",
+          "why": "the packers' tally is kept here",
+          "size": [
+            2.29,
+            0.58,
+            0.901
+          ],
+          "extent": [
+            2.35,
+            0.64,
+            0.901
+          ]
+        },
+        "cap-box": {
+          "id": "cap-box",
+          "piece": "dunmer long box",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "reins of plaited hide",
+          "size": [
+            1.815,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.875,
+            0.735,
+            0.456
+          ]
+        },
+        "desk-top": {
+          "id": "desk-top",
+          "role": "goods",
+          "goods": "papers",
+          "owner": "House Cardruhn's hired men",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:033761",
+            "Skyrim.esm:04C3C8",
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0B9BE0"
+          ],
+          "why": "the tally: a page for each cart, a pen and ink, a cup and a candle",
+          "on": "desk"
+        },
+        "desk-chair": {
+          "id": "desk-chair",
+          "piece": "dunmer chair",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "the tally man's",
+          "size": [
+            0.628,
+            0.601,
+            1.301
+          ],
+          "at": "desk",
+          "side": "front"
+        },
+        "cap-urn": {
+          "id": "cap-urn",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "for lamp oil",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "cap-jar": {
+          "id": "cap-jar",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "lamp oil, nearly out",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "cap-rug": {
+          "id": "cap-rug",
+          "piece": "woven rug",
+          "role": "dressing",
+          "user": "House Cardruhn's hired men",
+          "why": "the captain's: red, worn grey down the middle",
+          "size": [
+            1.379,
+            2.062,
+            0.014
+          ],
+          "extent": [
+            1.439,
+            2.122,
+            0.014
+          ]
+        },
+        "cap-table": {
+          "id": "cap-table",
+          "piece": "dunmer round table",
+          "role": "table",
+          "user": "House Cardruhn's hired men",
+          "why": "a game has been left on it",
+          "size": [
+            1.184,
+            1.184,
+            0.889
+          ],
+          "extent": [
+            1.244,
+            1.244,
+            0.889
+          ]
+        },
+        "cap-table-top": {
+          "id": "cap-table-top",
+          "role": "goods",
+          "goods": "household",
+          "owner": "House Cardruhn's hired men",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:19DFC8",
+            "Journey to Baan Malur.esp:000A1A"
+          ],
+          "why": "two beakers, a coin and a bottle of greef",
+          "on": "cap-table"
+        },
+        "cap-chair": {
+          "id": "cap-chair",
+          "piece": "dunmer chair",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "whoever keeps the tally man company",
+          "size": [
+            0.628,
+            0.601,
+            1.301
+          ],
+          "at": "cap-table",
+          "side": "left"
+        },
+        "cap-grain": {
+          "id": "cap-grain",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "wickwheat for the beasts in a travelling urn",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "cap-a-low-goods": {
+          "id": "cap-a-low-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the captain, long dead",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Journey to Baan Malur.esp:1EEA4A",
+            "Skyrim.esm:0319E3",
+            "Here There Be Monsters - Curse of Cipactli.esp:26B44C"
+          ],
+          "why": "a cracked bowl, a beaker and a handful of grain",
+          "on": "cap-a-low",
+          "extent": [
+            0.96,
+            0.8,
+            1.0
+          ]
+        },
+        "cap-a-high-goods": {
+          "id": "cap-a-high-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the captain, long dead",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A8",
+            "HearthFires.esm:00303F",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:0F26BF",
+            "Skyrim.esm:01ACB9",
+            "Dragonborn.esm:02B04E"
+          ],
+          "why": "drove books, a chart of the way south and the captain's horn",
+          "on": "cap-a-high",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "cap-b-low-goods": {
+          "id": "cap-b-low-goods",
+          "role": "goods",
+          "goods": "kitchen",
+          "owner": "the tally man",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:000A1A",
+            "King of the Murkmire.esp:005C43",
+            "Skyrim.esm:064B31",
+            "_ResourcePack.esl:000118",
+            "Skyrim.esm:0B9BD2",
+            "Skyrim.esm:064B2E"
+          ],
+          "why": "the tally man's dinner and a pot of greef for his visitors",
+          "on": "cap-b-low",
+          "extent": [
+            2.0,
+            0.8,
+            1.0
+          ]
+        },
+        "cap-b-high-goods": {
+          "id": "cap-b-high-goods",
+          "role": "goods",
+          "goods": "papers",
+          "owner": "the tally man",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:033761",
+            "Skyrim.esm:0C5348",
+            "Skyrim.esm:04C3C8",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the captain's books among the tally man's ink, receipts and change",
+          "on": "cap-b-high",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "f-crates": {
+          "id": "f-crates",
+          "piece": "stack of crates",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "ready to go up",
+          "size": [
+            0.945,
+            0.4,
+            0.715
+          ],
+          "extent": [
+            1.005,
+            0.46,
+            0.715
+          ]
+        },
+        "f-crate": {
+          "id": "f-crate",
+          "piece": "crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "packed, not nailed",
+          "size": [
+            0.649,
+            0.446,
+            0.316
+          ],
+          "extent": [
+            0.709,
+            0.506,
+            0.316
+          ]
+        },
+        "f-sack": {
+          "id": "f-sack",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "straw for packing",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "f-jars": {
+          "id": "f-jars",
+          "piece": "stack of jars",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "oil, for the bronze",
+          "size": [
+            0.948,
+            0.316,
+            0.757
+          ],
+          "extent": [
+            1.008,
+            0.376,
+            0.757
+          ]
+        },
+        "f-nails": {
+          "id": "f-nails",
+          "piece": "small crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "nails for the crate lids",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "f-straps": {
+          "id": "f-straps",
+          "piece": "small lidded basket",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "short straps for bundling loose blades",
+          "size": [
+            0.304,
+            0.292,
+            0.307
+          ],
+          "extent": [
+            0.364,
+            0.352,
+            0.307
+          ]
+        },
+        "f-bench": {
+          "id": "f-bench",
+          "piece": "dunmer bench",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "whoever waits to carry",
+          "size": [
+            2.388,
+            0.439,
+            0.429
+          ],
+          "extent": [
+            2.448,
+            0.499,
+            0.429
+          ]
+        },
+        "carrier": {
+          "id": "carrier",
+          "piece": "small crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "the packers have opened a box for sorting",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "ties": {
+          "id": "ties",
+          "piece": "small lidded basket",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "buckles and ties",
+          "size": [
+            0.304,
+            0.292,
+            0.307
+          ],
+          "extent": [
+            0.364,
+            0.352,
+            0.307
+          ]
+        },
+        "f-south": {
+          "id": "f-south",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:012FE8",
+            "Skyrim.esm:012FDF",
+            "Skyrim.esm:0318FA"
+          ],
+          "why": "baskets and buckets for the small bronze",
+          "wide": 1.8,
+          "wall": "against"
+        },
+        "f-pegs": {
+          "id": "f-pegs",
+          "role": "goods",
+          "goods": "clothes",
+          "owner": "House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03C9FE",
+            "Skyrim.esm:01BCA7"
+          ],
+          "why": "the carriers' coats and hats",
+          "wide": 1.2,
+          "wall": "hung",
+          "height": 1.6
+        },
+        "h-stackA": {
+          "id": "h-stackA",
+          "piece": "stack of crates",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "marked with a hand and a number",
+          "size": [
+            0.945,
+            0.4,
+            0.715
+          ],
+          "extent": [
+            1.005,
+            0.46,
+            0.715
+          ]
+        },
+        "h-boxA": {
+          "id": "h-boxA",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "House Cardruhn's hired men",
+          "why": "bronze greaves in straw",
+          "contents": "stock",
+          "lock": 0,
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "h-boxC": {
+          "id": "h-boxC",
+          "piece": "dunmer long box",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "bridles, stiff as wood",
+          "size": [
+            1.815,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.875,
+            0.735,
+            0.456
+          ]
+        },
+        "h-boxB2": {
+          "id": "h-boxB2",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "House Cardruhn's hired men",
+          "why": "nested bronze helms under lock. The tally man carries the key",
+          "contents": "stock",
+          "lock": 1,
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "h-sackA": {
+          "id": "h-sackA",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "straw",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "h-wax": {
+          "id": "h-wax",
+          "piece": "murk jar",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "resin for sealing the wrapping",
+          "size": [
+            0.292,
+            0.292,
+            0.369
+          ],
+          "extent": [
+            0.352,
+            0.352,
+            0.369
+          ]
+        },
+        "h-shelfB": {
+          "id": "h-shelfB",
+          "piece": "dunmer mid shelf",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "the mender's: awls, wax and bone needles",
+          "size": [
+            2.073,
+            0.833,
+            1.621
+          ],
+          "extent": [
+            2.133,
+            0.893,
+            1.621
+          ]
+        },
+        "h-tableA": {
+          "id": "h-tableA",
+          "piece": "dunmer fine cabinet",
+          "role": "table",
+          "user": "House Cardruhn's hired men",
+          "why": "a packer's bench: straw and twine",
+          "size": [
+            1.342,
+            0.791,
+            0.954
+          ],
+          "extent": [
+            1.402,
+            0.851,
+            0.954
+          ]
+        },
+        "h-tableB": {
+          "id": "h-tableB",
+          "piece": "dunmer fine cabinet",
+          "role": "table",
+          "user": "House Cardruhn's hired men",
+          "why": "the bronze is wiped here before it is wrapped",
+          "size": [
+            1.342,
+            0.791,
+            0.954
+          ],
+          "extent": [
+            1.402,
+            0.851,
+            0.954
+          ]
+        },
+        "h-urnC": {
+          "id": "h-urnC",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "harness grease, gone to stone",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "h-jarC": {
+          "id": "h-jarC",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "wax",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "h-crateC": {
+          "id": "h-crateC",
+          "piece": "crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "open",
+          "size": [
+            0.649,
+            0.446,
+            0.316
+          ],
+          "extent": [
+            0.709,
+            0.506,
+            0.316
+          ]
+        },
+        "h-stackC": {
+          "id": "h-stackC",
+          "piece": "stack of small casks",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "sujamma for eight men",
+          "size": [
+            1.113,
+            0.36,
+            0.71
+          ],
+          "extent": [
+            1.173,
+            0.42,
+            0.71
+          ]
+        },
+        "h-barrelC": {
+          "id": "h-barrelC",
+          "piece": "store barrel",
+          "role": "container",
+          "owner": "House Cardruhn's hired men",
+          "why": "water",
+          "contents": "stock",
+          "lock": 0,
+          "size": [
+            0.693,
+            0.682,
+            0.985
+          ],
+          "extent": [
+            0.753,
+            0.742,
+            0.985
+          ]
+        },
+        "h-basketC": {
+          "id": "h-basketC",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "rings, sorted by size",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "h-urnB": {
+          "id": "h-urnB",
+          "piece": "ashlander urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "it held feed for the beasts",
+          "size": [
+            1.207,
+            1.207,
+            1.515
+          ],
+          "extent": [
+            1.267,
+            1.267,
+            1.515
+          ]
+        },
+        "h-out0": {
+          "id": "h-out0",
+          "piece": "crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "half packed",
+          "size": [
+            0.649,
+            0.446,
+            0.316
+          ],
+          "extent": [
+            0.709,
+            0.506,
+            0.316
+          ]
+        },
+        "h-out1": {
+          "id": "h-out1",
+          "piece": "dunmer bench",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "dragged out to sit on",
+          "size": [
+            2.388,
+            0.439,
+            0.429
+          ],
+          "extent": [
+            2.448,
+            0.499,
+            0.429
+          ]
+        },
+        "h-out2": {
+          "id": "h-out2",
+          "piece": "small crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "lids",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "h-out3": {
+          "id": "h-out3",
+          "piece": "stool",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "for whoever wipes",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "h-out4": {
+          "id": "h-out4",
+          "piece": "stack of small casks",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "empty, most of them",
+          "size": [
+            1.113,
+            0.36,
+            0.71
+          ],
+          "extent": [
+            1.173,
+            0.42,
+            0.71
+          ]
+        },
+        "h-shelfB-top": {
+          "id": "h-shelfB-top",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "House Cardruhn's hired men",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:05CAE1",
+            "Skyrim.esm:05CAE0",
+            "Journey to Baan Malur.esp:04EF1F",
+            "Dragonborn.esm:01CD7C"
+          ],
+          "why": "a hammer, tongs and a chisel, and netch leather cut in strips",
+          "on": "h-shelfB"
+        },
+        "h-tableA-top": {
+          "id": "h-tableA-top",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "House Cardruhn's hired men",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:05CAE1",
+            "HearthFires.esm:00300F",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "a hammer, nails and a cup",
+          "on": "h-tableA"
+        },
+        "h-tableB-top": {
+          "id": "h-tableB-top",
+          "role": "goods",
+          "goods": "for sale",
+          "owner": "House Cardruhn's hired men",
+          "amount": "few",
+          "items": [
+            "Journey to Baan Malur.esp:07DC85",
+            "ccBGSSSE037-Curios.esl:000827",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "a cloth, wax and a beaker",
+          "on": "h-tableB"
+        },
+        "h-hung1": {
+          "id": "h-hung1",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the drivers, long dead",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:012FE8",
+            "Skyrim.esm:012FDF",
+            "Skyrim.esm:01BCA7"
+          ],
+          "why": "coils of rein, a bucket and a basket, on the drivers' own pegs",
+          "wide": 1.2,
+          "wall": "hung",
+          "height": 1.75
+        },
+        "h-hung2": {
+          "id": "h-hung2",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the drivers, long dead",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:012FE8",
+            "Skyrim.esm:01BCA7",
+            "Skyrim.esm:03C9FE"
+          ],
+          "why": "a basket and the packers’ spare clothes",
+          "wide": 1.6,
+          "wall": "hung",
+          "height": 1.75
+        },
+        "mending": {
+          "id": "mending",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "House Cardruhn",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:019D0C",
+            "Skyrim.esm:0800E4",
+            "ccBGSSSE037-Curios.esl:000827",
+            "Dragonborn.esm:02B04E",
+            "Journey to Baan Malur.esp:04EF1F"
+          ],
+          "why": "the last sound hide beside the wax and strips for mending it",
+          "on": "hall-1w-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "salvage": {
+          "id": "salvage",
+          "role": "goods",
+          "goods": "stores",
+          "owner": "House Cardruhn",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "HearthFires.esm:00303F",
+            "Skyrim.esm:03199A",
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "the drivers' cups and a horn among the scrap set aside for melting",
+          "on": "hall-1w-high",
+          "extent": [
+            1.5,
+            0.8,
+            0.85
+          ]
+        },
+        "grave-bowl-goods": {
+          "id": "grave-bowl-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the captain",
+          "amount": "few",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:0A9185"
+          ],
+          "why": "the captain's last cup and a bowl of ash salts",
+          "on": "grave-bowl",
+          "extent": [
+            0.68,
+            0.62,
+            0.8
+          ]
+        },
+        "prised-loose-goods": {
+          "id": "prised-loose-goods",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the hired men's leader",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:04EF1F",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:063B45",
+            "Skyrim.esm:00000A"
+          ],
+          "why": "a chisel left beside two coins and a garnet prised from the lid",
+          "on": "prised-loose",
+          "extent": [
+            0.68,
+            0.62,
+            0.8
+          ]
+        },
+        "family-1": {
+          "id": "family-1",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "a sealed urn below the family's offerings",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "gifts-1-goods": {
+          "id": "gifts-1-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the captain's family",
+          "amount": "some",
+          "items": [
+            "King of the Murkmire.esp:0F26BF",
+            "Skyrim.esm:01ACB9",
+            "HearthFires.esm:00303F"
+          ],
+          "why": "the driver's chart, book and horn",
+          "on": "gifts-1",
+          "extent": [
+            1.5,
+            0.8,
+            0.8
+          ]
+        },
+        "family-3": {
+          "id": "family-3",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "a sealed urn below the family's offerings",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "gifts-3-goods": {
+          "id": "gifts-3-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the captain's family",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:063B42"
+          ],
+          "why": "bronze and a ruby beside the offering bowl",
+          "on": "gifts-3",
+          "extent": [
+            1.5,
+            0.8,
+            0.8
+          ]
+        },
+        "family-5": {
+          "id": "family-5",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "a sealed urn below the family's offerings",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "gifts-5-goods": {
+          "id": "gifts-5-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the captain's family",
+          "amount": "some",
+          "items": [
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:0800E4",
+            "ccBGSSSE037-Curios.esl:000827"
+          ],
+          "why": "the mender's wax, leather and chitin",
+          "on": "gifts-5",
+          "extent": [
+            1.5,
+            0.8,
+            0.8
+          ]
+        },
+        "family-7": {
+          "id": "family-7",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "a sealed urn below the family's offerings",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "gifts-7-goods": {
+          "id": "gifts-7-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the captain's family",
+          "amount": "some",
+          "items": [
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:0C5348",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "a shell, ewer and nightshade",
+          "on": "gifts-7",
+          "extent": [
+            1.5,
+            0.8,
+            0.8
+          ]
+        },
+        "bed": {
+          "id": "bed",
+          "piece": "sleeping pallet",
+          "role": "bed",
+          "user": "the hired men's leader",
+          "must": true,
+          "why": "the leader sleeps beside the captain, with his boots on",
+          "size": [
+            0.849,
+            2.004,
+            0.935
+          ],
+          "extent": [
+            0.909,
+            2.064,
+            0.935
+          ]
+        },
+        "coin": {
+          "id": "coin",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "the hired men's leader",
+          "why": "House Cardruhn's coin, black soul gems and a letter. The leader wears the key",
+          "contents": "household",
+          "lock": 3,
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "c-stool": {
+          "id": "c-stool",
+          "piece": "stool",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "where he sits to read the letter again",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "c-lampstand": {
+          "id": "c-lampstand",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "oil for the captain's lamp",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "c-basket": {
+          "id": "c-basket",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "his food",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "rack-0-0": {
+          "id": "rack-0-0",
+          "role": "held",
+          "items": [
+            "Journey to Baan Malur.esp:28DDA4"
+          ],
+          "why": "set on the board ready to wrap"
+        },
+        "rack-0-1": {
+          "id": "rack-0-1",
+          "role": "held",
+          "items": [
+            "Journey to Baan Malur.esp:28DDA3"
+          ],
+          "why": "set on the board ready to wrap"
+        },
+        "rack-1-0": {
+          "id": "rack-1-0",
+          "role": "held",
+          "items": [
+            "Journey to Baan Malur.esp:29D416"
+          ],
+          "why": "set on the board ready to wrap"
+        },
+        "rack-1-1": {
+          "id": "rack-1-1",
+          "role": "held",
+          "items": [
+            "BonemoldWeapons.esp:0120E8"
+          ],
+          "why": "set on the board ready to wrap"
+        }
+      }
+    },
+    "StreetCamp": {
+      "kind": "works",
+      "palette": {
+        "cloth": "unbleached flax",
+        "wood": "dark red",
+        "metal": "sooty bronze"
+      },
+      "leave_free": [
+        "the street stays open for the carts"
+      ],
+      "groups": {
+        "watch": {
+          "habit": "Turn the borrowed bench to the fire. Keep the wages in sight of the players.",
+          "always": [
+            [
+              "table",
+              "table-top",
+              "seat",
+              "chest"
+            ]
+          ],
+          "optional": [
+            [
+              "stool"
+            ],
+            [
+              "tarp"
+            ]
+          ],
+          "take": [
+            0,
+            2
+          ]
+        },
+        "cart": {
+          "habit": "Set nailed cases along the cart edge. Leave an open box beside the ties.",
+          "always": [
+            [
+              "crates"
+            ]
+          ],
+          "optional": [
+            [
+              "crate-b",
+              "crate-d"
+            ],
+            [
+              "crate-c"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "water": {
+          "habit": "Keep water close to the fire and the drink at the far end of the row.",
+          "always": [],
+          "optional": [
+            [
+              "urn"
+            ],
+            [
+              "barrel"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "stores": {
+          "habit": "Raise meal and salt off the mud on the dry lip of the street.",
+          "always": [],
+          "optional": [
+            [
+              "sacks"
+            ],
+            [
+              "casks"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        }
+      },
+      "things": {
+        "crates": {
+          "id": "crates",
+          "piece": "stack of crates",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "bronze, wrapped in sacking and nailed down",
+          "size": [
+            0.945,
+            0.4,
+            0.715
+          ],
+          "extent": [
+            1.005,
+            0.46,
+            0.715
+          ]
+        },
+        "crate-b": {
+          "id": "crate-b",
+          "piece": "crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "half packed: the lid is under the bench",
+          "size": [
+            0.649,
+            0.446,
+            0.316
+          ],
+          "extent": [
+            0.709,
+            0.506,
+            0.316
+          ]
+        },
+        "chest": {
+          "id": "chest",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "House Cardruhn's hired men",
+          "why": "the wages, and a list of who is owed",
+          "contents": "stock",
+          "lock": 2,
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "seat": {
+          "id": "seat",
+          "piece": "dunmer bench",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "carried out of a house. It faces the fire",
+          "size": [
+            2.388,
+            0.439,
+            0.429
+          ],
+          "extent": [
+            2.448,
+            0.499,
+            0.429
+          ]
+        },
+        "stool": {
+          "id": "stool",
+          "piece": "stool",
+          "role": "seat",
+          "user": "House Cardruhn's hired men",
+          "why": "whoever has the watch",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "urn": {
+          "id": "urn",
+          "piece": "ashlander urn",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "water. Nobody asked what was in it before",
+          "size": [
+            1.207,
+            1.207,
+            1.515
+          ],
+          "extent": [
+            1.267,
+            1.267,
+            1.515
+          ]
+        },
+        "sacks": {
+          "id": "sacks",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "meal and salt",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "table": {
+          "id": "table",
+          "piece": "small table",
+          "role": "table",
+          "user": "House Cardruhn's hired men",
+          "why": "where they play for the bronze",
+          "size": [
+            0.927,
+            0.867,
+            0.853
+          ],
+          "extent": [
+            0.987,
+            0.927,
+            0.853
+          ]
+        },
+        "tarp": {
+          "id": "tarp",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "bedding, rolled up by day",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "crate-d": {
+          "id": "crate-d",
+          "piece": "small crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "nails and twine",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "casks": {
+          "id": "casks",
+          "piece": "stack of small casks",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "sujamma",
+          "size": [
+            1.113,
+            0.36,
+            0.71
+          ],
+          "extent": [
+            1.173,
+            0.42,
+            0.71
+          ]
+        },
+        "barrel": {
+          "id": "barrel",
+          "piece": "store barrel",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "water from the marsh, with a cloth over it",
+          "size": [
+            0.693,
+            0.682,
+            0.985
+          ],
+          "extent": [
+            0.753,
+            0.742,
+            0.985
+          ]
+        },
+        "crate-c": {
+          "id": "crate-c",
+          "piece": "crate",
+          "role": "store",
+          "user": "House Cardruhn's hired men",
+          "why": "for the next cart",
+          "size": [
+            0.649,
+            0.446,
+            0.316
+          ],
+          "extent": [
+            0.709,
+            0.506,
+            0.316
+          ]
+        },
+        "table-top": {
+          "id": "table-top",
+          "role": "goods",
+          "goods": "household",
+          "owner": "House Cardruhn's hired men",
+          "amount": "few",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Journey to Baan Malur.esp:000A1A",
+            "Journey to Baan Malur.esp:19D459",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "a cup, a bottle of greef and coin on the table: somebody was winning",
+          "on": "table"
+        }
+      }
+    }
+  },
+  "items": {
+    "ArgonianLakeHouse.esl:000009": {
+      "name": "dish",
+      "kind": "clutter",
+      "size": [
+        0.57,
+        0.56,
+        0.05
+      ]
+    },
+    "BonemoldWeapons.esp:0120E8": {
+      "name": "chitin dagger",
+      "kind": "weapon",
+      "lo": [
+        -0.12,
+        -0.17,
+        -0.02
+      ],
+      "hi": [
+        0.12,
+        0.46,
+        0.06
+      ]
+    },
+    "Dragonborn.esm:01CD7C": {
+      "name": "netch leather",
+      "kind": "hide",
+      "size": [
+        0.63,
+        0.77,
+        0.12
+      ]
+    },
+    "Dragonborn.esm:02B04E": {
+      "name": "chitin plate",
+      "kind": "hide",
+      "size": [
+        0.21,
+        0.26,
+        0.08
+      ]
+    },
+    "Dragonborn.esm:03CD8E": {
+      "name": "tern feathers",
+      "kind": "ingredient",
+      "size": [
+        0.08,
+        0.25,
+        0.23
+      ]
+    },
+    "HearthFires.esm:00300F": {
+      "name": "nail",
+      "kind": "clutter",
+      "size": [
+        0.07,
+        0.09,
+        0.02
+      ]
+    },
+    "HearthFires.esm:00303F": {
+      "name": "horn",
+      "kind": "clutter",
+      "size": [
+        0.67,
+        0.4,
+        0.14
+      ]
+    },
+    "HearthFires.esm:00C1DE": {
+      "name": "doll",
+      "kind": "clutter",
+      "size": [
+        0.23,
+        0.28,
+        0.14
+      ]
+    },
+    "Here There Be Monsters - Curse of Cipactli.esp:26B44C": {
+      "name": "bantam guar egg",
+      "kind": "ingredient",
+      "size": [
+        0.15,
+        0.19,
+        0.14
+      ]
+    },
+    "Journey to Baan Malur.esp:000A1A": {
+      "name": "greef",
+      "kind": "food",
+      "size": [
+        0.17,
+        0.16,
+        0.44
+      ]
+    },
+    "Journey to Baan Malur.esp:019D0C": {
+      "name": "gwar hide",
+      "kind": "hide",
+      "size": [
+        0.45,
+        0.47,
+        0.08
+      ]
+    },
+    "Journey to Baan Malur.esp:04EF1F": {
+      "name": "chisel",
+      "kind": "clutter",
+      "size": [
+        0.06,
+        0.27,
+        0.04
+      ]
+    },
+    "Journey to Baan Malur.esp:07DC85": {
+      "name": "napkin",
+      "kind": "clutter",
+      "size": [
+        0.2,
+        0.36,
+        0.04
+      ]
+    },
+    "Journey to Baan Malur.esp:0A9185": {
+      "name": "ash salts",
+      "kind": "ingredient",
+      "size": [
+        0.11,
+        0.1,
+        0.05
+      ]
+    },
+    "Journey to Baan Malur.esp:0DB1A6": {
+      "name": "old velothi ingot",
+      "kind": "ingot-or-ore",
+      "size": [
+        0.36,
+        0.16,
+        0.08
+      ]
+    },
+    "Journey to Baan Malur.esp:0DB1A8": {
+      "name": "old velothi scrap",
+      "kind": "clutter",
+      "size": [
+        0.12,
+        0.39,
+        0.06
+      ]
+    },
+    "Journey to Baan Malur.esp:19D459": {
+      "name": "baked ash yam",
+      "kind": "food",
+      "size": [
+        0.3,
+        0.14,
+        0.05
+      ]
+    },
+    "Journey to Baan Malur.esp:1E4816": {
+      "name": "saltrice porridge",
+      "kind": "food",
+      "size": [
+        0.26,
+        0.26,
+        0.09
+      ]
+    },
+    "Journey to Baan Malur.esp:1EEA4A": {
+      "name": "wickwheat",
+      "kind": "ingredient",
+      "size": [
+        0.4,
+        0.35,
+        0.77
+      ]
+    },
+    "Journey to Baan Malur.esp:28DDA3": {
+      "name": "bonemold bracers",
+      "kind": "armour",
+      "lo": [
+        -0.16,
+        -0.17,
+        -0.01
+      ],
+      "hi": [
+        0.14,
+        0.17,
+        0.17
+      ]
+    },
+    "Journey to Baan Malur.esp:28DDA4": {
+      "name": "bonemold half-helm",
+      "kind": "armour",
+      "lo": [
+        -0.11,
+        -0.21,
+        0.0
+      ],
+      "hi": [
+        0.11,
+        0.14,
+        0.2
+      ]
+    },
+    "Journey to Baan Malur.esp:29D416": {
+      "name": "chuzei bonemold helm",
+      "kind": "armour",
+      "lo": [
+        -0.11,
+        -0.19,
+        0.0
+      ],
+      "hi": [
+        0.11,
+        0.19,
+        0.33
+      ]
+    },
+    "King of the Murkmire.esp:005C43": {
+      "name": "saltrice flatbread",
+      "kind": "food",
+      "size": [
+        0.32,
+        0.46,
+        0.08
+      ]
+    },
+    "King of the Murkmire.esp:0B7A9B": {
+      "name": "shell",
+      "kind": "clutter",
+      "size": [
+        0.25,
+        0.3,
+        0.28
+      ]
+    },
+    "King of the Murkmire.esp:0F26BF": {
+      "name": "chart",
+      "kind": "clutter",
+      "size": [
+        0.47,
+        0.24,
+        0.19
+      ]
+    },
+    "King of the Murkmire.esp:19DFC8": {
+      "name": "coin",
+      "kind": "clutter",
+      "size": [
+        0.08,
+        0.08,
+        0.0
+      ]
+    },
+    "Skyrim.esm:00000A": {
+      "name": "lockpick",
+      "kind": "tool",
+      "size": [
+        0.31,
+        0.02,
+        0.02
+      ]
+    },
+    "Skyrim.esm:012FDF": {
+      "name": "bucket",
+      "kind": "clutter",
+      "size": [
+        0.5,
+        0.54,
+        0.43
+      ]
+    },
+    "Skyrim.esm:012FE8": {
+      "name": "basket",
+      "kind": "clutter",
+      "size": [
+        0.5,
+        0.49,
+        0.74
+      ]
+    },
+    "Skyrim.esm:01397E": {
+      "name": "iron dagger",
+      "kind": "weapon",
+      "size": [
+        0.13,
+        0.41,
+        0.07
+      ]
+    },
+    "Skyrim.esm:016FFF": {
+      "name": "boot",
+      "kind": "clutter",
+      "size": [
+        0.35,
+        0.39,
+        0.46
+      ]
+    },
+    "Skyrim.esm:01ACB9": {
+      "name": "book",
+      "kind": "clutter",
+      "size": [
+        0.27,
+        0.33,
+        0.06
+      ]
+    },
+    "Skyrim.esm:01BCA7": {
+      "name": "hat",
+      "kind": "clutter",
+      "size": [
+        0.24,
+        0.3,
+        0.15
+      ]
+    },
+    "Skyrim.esm:02F44C": {
+      "name": "nightshade",
+      "kind": "ingredient",
+      "size": [
+        0.15,
+        0.15,
+        0.41
+      ]
+    },
+    "Skyrim.esm:0318FA": {
+      "name": "pot",
+      "kind": "clutter",
+      "size": [
+        0.62,
+        0.29,
+        0.18
+      ]
+    },
+    "Skyrim.esm:03199A": {
+      "name": "bowl",
+      "kind": "clutter",
+      "size": [
+        0.35,
+        0.35,
+        0.11
+      ]
+    },
+    "Skyrim.esm:0319E3": {
+      "name": "beaker",
+      "kind": "clutter",
+      "size": [
+        0.15,
+        0.19,
+        0.17
+      ]
+    },
+    "Skyrim.esm:033761": {
+      "name": "certificate",
+      "kind": "clutter",
+      "size": [
+        0.79,
+        0.08,
+        0.08
+      ]
+    },
+    "Skyrim.esm:03C9FE": {
+      "name": "clothes",
+      "kind": "clutter",
+      "size": [
+        0.58,
+        0.68,
+        0.15
+      ]
+    },
+    "Skyrim.esm:04C3C6": {
+      "name": "ink",
+      "kind": "clutter",
+      "size": [
+        0.11,
+        0.11,
+        0.12
+      ]
+    },
+    "Skyrim.esm:04C3C8": {
+      "name": "pen",
+      "kind": "clutter",
+      "size": [
+        0.01,
+        0.45,
+        0.08
+      ]
+    },
+    "Skyrim.esm:05CAE0": {
+      "name": "tong",
+      "kind": "clutter",
+      "size": [
+        0.46,
+        0.09,
+        0.02
+      ]
+    },
+    "Skyrim.esm:05CAE1": {
+      "name": "hammer",
+      "kind": "clutter",
+      "size": [
+        0.12,
+        0.41,
+        0.04
+      ]
+    },
+    "Skyrim.esm:063B42": {
+      "name": "gem ruby",
+      "kind": "gem",
+      "size": [
+        0.06,
+        0.09,
+        0.02
+      ]
+    },
+    "Skyrim.esm:063B45": {
+      "name": "gem garnet",
+      "kind": "gem",
+      "size": [
+        0.08,
+        0.13,
+        0.04
+      ]
+    },
+    "Skyrim.esm:064B2E": {
+      "name": "apple",
+      "kind": "clutter",
+      "size": [
+        0.16,
+        0.16,
+        0.18
+      ]
+    },
+    "Skyrim.esm:064B31": {
+      "name": "cheese",
+      "kind": "clutter",
+      "size": [
+        0.22,
+        0.23,
+        0.11
+      ]
+    },
+    "Skyrim.esm:065C98": {
+      "name": "bread",
+      "kind": "clutter",
+      "size": [
+        0.17,
+        0.18,
+        0.07
+      ]
+    },
+    "Skyrim.esm:074A19": {
+      "name": "salt",
+      "kind": "clutter",
+      "size": [
+        0.19,
+        0.18,
+        0.08
+      ]
+    },
+    "Skyrim.esm:0800E4": {
+      "name": "leather strips",
+      "kind": "hide",
+      "size": [
+        0.52,
+        0.36,
+        0.07
+      ]
+    },
+    "Skyrim.esm:098620": {
+      "name": "beaker",
+      "kind": "clutter",
+      "size": [
+        0.21,
+        0.21,
+        0.28
+      ]
+    },
+    "Skyrim.esm:0B9BD2": {
+      "name": "glazed pot",
+      "kind": "clutter",
+      "size": [
+        0.52,
+        0.52,
+        0.44
+      ]
+    },
+    "Skyrim.esm:0B9BE0": {
+      "name": "candle",
+      "kind": "clutter",
+      "size": [
+        0.22,
+        0.22,
+        0.17
+      ]
+    },
+    "Skyrim.esm:0C5348": {
+      "name": "ewer",
+      "kind": "clutter",
+      "size": [
+        0.2,
+        0.19,
+        0.42
+      ]
+    },
+    "Skyrim.esm:0DB5D2": {
+      "name": "leather",
+      "kind": "hide",
+      "size": [
+        0.4,
+        0.25,
+        0.07
+      ]
+    },
+    "_ResourcePack.esl:000118": {
+      "name": "crock",
+      "kind": "clutter",
+      "size": [
+        0.37,
+        0.37,
+        0.44
+      ]
+    },
+    "ccBGSSSE037-Curios.esl:000827": {
+      "name": "wax",
+      "kind": "clutter",
+      "size": [
+        0.14,
+        0.12,
+        0.02
+      ]
+    }
+  }
+}

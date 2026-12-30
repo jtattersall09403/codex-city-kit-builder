@@ -1,5 +1,6 @@
 """python cities/show-velothi/requirements.py     Writes docs/identities/velothi/requirements.md: every part the places ask for, who asks, where it comes from, which scene shows it."""
 from pathlib import Path
+import json
 
 ROOT = Path(__file__).resolve().parents[2]
 P = dict(kar="Bala Karag", bal="Balormaak", net="Crooked Causeway", kao="Kaochalit", kor="Kornakim", ove="Ovezza", ten="Tenmal", vor="Vorannuhl", dra="Dralas Tomb", and_="Andalas Manor",
@@ -87,6 +88,13 @@ def count():
 
 def main():
     n, k = count()
+    path = Path(__file__).with_name("scenes.json")
+    scenes = json.loads(path.read_text())["scenes"] if path.exists() else []
+    shown = {part for scene in scenes for part in scene.get("covers", [])}
+    kinds = [r[0] for r in R if len(r)>1 and r[3] and r[0] in shown]
+    label = "One scene lists" if len(scenes) == 1 else f"{len(scenes)} scenes list"
+    progress = f"{label} {len(kinds)} of {k} parts ({round(100*len(kinds)/k)}%)."
+    todo = [r[0] for r in R if len(r)>1 and r[3] and r[0] not in shown]
     L = ["# What the places ask of the Velothi kit", "", "*Written by `python cities/show-velothi/requirements.py`. Change that, not this page.*", "",
          "Read from all 18 records of [places.md](places.md). Coldbrine Mine is built already and is left out, so 17 places are counted.", "",
          "## Parts", "", "| Part | Places | Which | Where it comes from | Shown in | How |", "| --- | --- | --- | --- | --- | --- |"]
@@ -96,7 +104,8 @@ def main():
             continue
         q = r[1].split()
         L.append(f"| {r[0]} | {len(q)} | {', '.join(P[i] for i in q)} | {r[2]} | {', '.join(S[i] for i in r[3].split()) or 'none'} | {r[4]} |")
-    L += ["", f"**Coverage, as planned: the five scenes would show {n} of the {k} parts that are this kit's to make or to choose, {round(100*n/k)} in 100.** What another kit owns and what is left for one place is not counted. Built so far: the street of high doors alone, which is planned to show {len([r for r in R if len(r) > 1 and 'street' in r[3].split()])} of them.", "",
+    L += ["", f"**Coverage, as planned: the five scenes would show {n} of the {k} parts that are this kit's to make or to choose, {round(100*n/k)} in 100.** What another kit owns and what is left for one place is not counted. {progress}", "",
+          *(["Still to show", "", *["- "+t for t in todo], ""] if todo else []),
           "## Rooms and spaces", "", "| Kind | Places | Who uses it | What makes it |", "| --- | --- | --- | --- |"]
     L += [f"| {a} | {', '.join(P[i] for i in b.split())} | {c} | {d} |" for a, b, c, d in SPACES]
     L += ["", "## Left for the place", "", "- Tenmal's painted crowd, its leader with amethyst eyes and its painted meadow.", "- Andalas Manor's lean, and the heap of wedged furniture (held pieces, piled by the builder of the place).",

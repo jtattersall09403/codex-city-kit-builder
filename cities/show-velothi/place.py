@@ -140,7 +140,7 @@ class Room(Bench):
 
     def top(self, i, x, y, z, a, size, items=None, kind="household", why="", owner=None, amount="some"):
         """A built top, and what lies on it. a: a thing on it looks to its own +y turned by a."""
-        self.res.append(dict(id=i, role="top", position=[*r3((x, y, z)), wrap(a)], extent=r3(size), built=True))
+        self.res.append(dict(id=i, role="top", top=0., position=[*r3((x, y, z)), wrap(a)], extent=r3(size), built=True))
         if items:
             self.goods(i+"-goods", kind, why, items, owner, amount, on=i)
 
@@ -191,7 +191,7 @@ class Room(Bench):
             for side, k in zip((-1, 1), s):
                 for n, h, width, depth, tall in H.shelf_tops(k, H.bay_variant(i, seed), side):
                     p = Q @ np.array([side*(w/2+.46), (i+.5)*H.BAY, 0.])+[x, y, z+h]
-                    self.res.append(dict(id=f"{name}-{i}{'w' if side < 0 else 'e'}-{n}", role="top", position=[*r3(p), wrap(a+(-math.pi/2 if side < 0 else math.pi/2))], extent=[width, depth, tall], built=True))
+                    self.res.append(dict(id=f"{name}-{i}{'w' if side < 0 else 'e'}-{n}", role="top", top=0., position=[*r3(p), wrap(a+(-math.pi/2 if side < 0 else math.pi/2))], extent=[width, depth, tall], built=True))
         n = len(bays.split())*H.BAY
         C = np.array([Q @ np.array([sx*w/2, v, 0.]) for sx in (-1, 1) for v in (0, n)])+[x, y, z]
         self.zone(zone or name, C.min(0), [*C.max(0)[:2], z+3.])
@@ -281,7 +281,7 @@ def write_room(r, P):
     doors = [dict(slot=q["slot"]+"/in" if r.site and q["partner"] is None else q["slot"], base=PRE+q["key"], kind=q["kind"], leaves=1, partner=q["partner"] or q["slot"], position=[*r3(q["at"]), wrap(q["a"])], arrival=[*r3(q["arrival"]), wrap(q["facing"])],
                   clear=[1.2, 2.5], says=q["says"]) for q in r.doors]
     day = [q for q in r.lights]
-    room = dict(shell=r.name, slot="velothi/"+r.name, title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+    room = dict(shell=r.name, ref_frame="metres-ccw", slot="velothi/"+r.name, title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y",
                 ambient=dict(up=[v*1.1 for v in r.ambient], down=[v*.8 for v in r.ambient], sides=list(r.ambient)), haze=r.haze, built=dict(by="Dunmer", holder=r.whose, **{"for": r.whose}), gives=r.gives,
                 lives=r.lives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=r.zones, checks={}, routes={}, views={}, uses=[], serves=[], reserves=r.res, spots=[], walls=[], windows=[], plants=[],
                 fires=r.fires, lights=day, **({} if r.water is None else {"water": r.water}), people=[], held=r.held,

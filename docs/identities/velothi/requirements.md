@@ -67,7 +67,35 @@ Read from all 18 records of [places.md](places.md). Coldbrine Mine is built alre
 | Farm things: saltrice, baskets, tools | 4 | Crooked Causeway, Tenmal, Luntoc, Tselan | held | Netch farm | table.json and the library's wares |
 | Raft, reed ground, boats | 5 | Ovezza, Yina, Luntoc, Ald Sethan, Bala Karag | floating, wreck-timber | none | their kits; the tower's foot in water is the joint |
 
-**Coverage, as planned: the five scenes would show 51 of the 51 parts that are this kit's to make or to choose, 100 in 100.** What another kit owns and what is left for one place is not counted. Built so far: the street of high doors alone, which is planned to show 26 of them.
+**Coverage, as planned: the five scenes would show 51 of the 51 parts that are this kit's to make or to choose, 100 in 100.** What another kit owns and what is left for one place is not counted. One scene lists 26 of 51 parts (51%).
+
+Still to show
+
+- Arch from a roof to a door, and the arch of a quay
+- Gate in a free wall
+- Stepped dome on the ground: whole, split, sunk, broken
+- House of stone ribs with a shell roof: whole, ribs alone
+- Low black tomb: upright, leaning, open
+- Tomb front cut in a face, lintel for a name
+- Low-pitched slab roof, whole and holed
+- Square stone barn or farmhouse
+- Dome of netch hide sewn over hoops, three sizes, lit through
+- Round pit with a ramp down its side
+- Round room under a dome
+- Ash pit with a name over it
+- Water standing in a hall: ankle, knee, waist
+- Bars and barred gate
+- Roots through a crack or a wall
+- Shelves and niches sized for urns
+- Burial urns, bowls, beakers
+- Ancestor altar with its web or ship, offering ledge
+- Fire bowl of stone or bronze
+- Old spider silk: sheet between walls, ceiling, hanging
+- Hung cage
+- Frame with a pulley, and chain rings
+- Tablets with names
+- Hides on racks, vats of jelly, netch leather
+- Farm things: saltrice, baskets, tools
 
 ## Rooms and spaces
 

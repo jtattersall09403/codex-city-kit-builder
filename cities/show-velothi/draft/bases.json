@@ -423,23 +423,35 @@
   "model": "Argonia\\Velothi\\ARGVsStreetSilt.nif",
   "sig": "STAT",
   "obnd": [
-   -518,
-   -1260,
-   -8,
-   518,
-   1680,
-   21
+   -455,
+   -1183,
+   -9,
+   455,
+   1600,
+   7
+  ]
+ },
+ "ARGVsApproach": {
+  "model": "Argonia\\Velothi\\ARGVsApproach.nif",
+  "sig": "STAT",
+  "obnd": [
+   -364,
+   -2100,
+   94,
+   294,
+   -1191,
+   102
   ]
  },
  "ARGVsGreatBlock": {
   "model": "Argonia\\Velothi\\ARGVsGreatBlock.nif",
   "sig": "STAT",
   "obnd": [
-   -237,
-   -237,
+   -327,
+   -327,
    -35,
-   237,
-   237,
+   327,
+   327,
    473
   ]
  },
@@ -447,10 +459,10 @@
   "model": "Argonia\\Velothi\\ARGVsGreatStair.nif",
   "sig": "STAT",
   "obnd": [
-   -89,
+   -115,
    -18,
    -28,
-   89,
+   115,
    574,
    502
   ]
@@ -459,36 +471,36 @@
   "model": "Argonia\\Velothi\\ARGVsPlankA.nif",
   "sig": "STAT",
   "obnd": [
-   -22,
-   -49,
-   -13,
-   650,
-   49,
-   160
+   -18,
+   -50,
+   -18,
+   646,
+   50,
+   166
   ]
  },
  "ARGVsPlankB": {
   "model": "Argonia\\Velothi\\ARGVsPlankB.nif",
   "sig": "STAT",
   "obnd": [
-   -23,
-   -49,
-   -15,
-   396,
-   49,
-   160
+   -18,
+   -50,
+   -19,
+   392,
+   50,
+   166
   ]
  },
  "ARGVsPlankC": {
   "model": "Argonia\\Velothi\\ARGVsPlankC.nif",
   "sig": "STAT",
   "obnd": [
-   -24,
-   -49,
-   -13,
-   598,
-   49,
-   161
+   -18,
+   -50,
+   -18,
+   594,
+   50,
+   168
   ]
  },
  "ARGVsLip": {
@@ -543,12 +555,12 @@
   "model": "Argonia\\Velothi\\ARGVsBannerRed.nif",
   "sig": "STAT",
   "obnd": [
-   -54,
-   -10,
-   -336,
-   54,
-   2,
-   4
+   -65,
+   -53,
+   -476,
+   65,
+   26,
+   7
   ]
  },
  "ARGVsBannerDark": {
@@ -561,6 +573,30 @@
    52,
    2,
    4
+  ]
+ },
+ "ARGVsPennonLong": {
+  "model": "Argonia\\Velothi\\ARGVsPennonLong.nif",
+  "sig": "STAT",
+  "obnd": [
+   -69,
+   -72,
+   -721,
+   69,
+   26,
+   7
+  ]
+ },
+ "ARGVsPennonShort": {
+  "model": "Argonia\\Velothi\\ARGVsPennonShort.nif",
+  "sig": "STAT",
+  "obnd": [
+   -69,
+   -42,
+   -329,
+   69,
+   26,
+   7
   ]
  },
  "ARGVsFall2": {
@@ -633,6 +669,30 @@
    595,
    68,
    346
+  ]
+ },
+ "ARGVsWestReturn": {
+  "model": "Argonia\\Velothi\\ARGVsWestReturn.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   490,
+   62,
+   280
+  ]
+ },
+ "ARGVsNorthWay": {
+  "model": "Argonia\\Velothi\\ARGVsNorthWay.nif",
+  "sig": "STAT",
+  "obnd": [
+   -135,
+   1588,
+   77,
+   135,
+   2050,
+   107
   ]
  },
  "ARGVsRun6worn": {
@@ -775,7 +835,7 @@
    -21,
    0,
    271,
-   222,
+   215,
    414
   ]
  },
@@ -786,8 +846,8 @@
    -328,
    -21,
    0,
-   261,
-   222,
+   263,
+   215,
    414
   ]
  },
@@ -795,11 +855,11 @@
   "model": "Argonia\\Velothi\\ARGVsBay74wp1.nif",
   "sig": "STAT",
   "obnd": [
-   -261,
+   -263,
    -21,
    0,
    271,
-   222,
+   215,
    414
   ]
  },
@@ -807,11 +867,11 @@
   "model": "Argonia\\Velothi\\ARGVsBay74ww0.nif",
   "sig": "STAT",
   "obnd": [
-   -261,
+   -263,
    -21,
    0,
-   261,
-   222,
+   263,
+   215,
    414
   ]
  },
@@ -823,7 +883,7 @@
    -21,
    0,
    271,
-   222,
+   215,
    414
   ]
  },
@@ -833,9 +893,9 @@
   "obnd": [
    -271,
    -21,
-   -20,
-   392,
-   222,
+   -22,
+   393,
+   215,
    414
   ]
  },
@@ -881,21 +941,21 @@
   "obnd": [
    -259,
    0,
-   -4,
+   -3,
    259,
    1470,
-   19
+   20
   ]
  },
  "ARGVsStrider0": {
   "model": "Argonia\\Velothi\\ARGVsStrider0.nif",
   "sig": "STAT",
   "obnd": [
-   -119,
-   -62,
-   -386,
-   119,
-   62,
+   -122,
+   -61,
+   -385,
+   122,
+   61,
    0
   ]
  },
@@ -903,11 +963,23 @@
   "model": "Argonia\\Velothi\\ARGVsStrider1.nif",
   "sig": "STAT",
   "obnd": [
-   -102,
-   -62,
-   -369,
-   102,
-   62,
+   -104,
+   -61,
+   -370,
+   104,
+   61,
+   0
+  ]
+ },
+ "ARGVsStrider2": {
+  "model": "Argonia\\Velothi\\ARGVsStrider2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -122,
+   -61,
+   -386,
+   122,
+   61,
    0
   ]
  },
@@ -935,8 +1007,20 @@
    0
   ]
  },
- "ARGVsRack": {
-  "model": "Argonia\\Velothi\\ARGVsRack.nif",
+ "ARGVsRackReins0": {
+  "model": "Argonia\\Velothi\\ARGVsRackReins0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -21,
+   -1,
+   70,
+   19,
+   135
+  ]
+ },
+ "ARGVsRackReins1": {
+  "model": "Argonia\\Velothi\\ARGVsRackReins1.nif",
   "sig": "STAT",
   "obnd": [
    -70,
@@ -968,7 +1052,19 @@
    -28,
    96,
    54,
-   103
+   121
+  ]
+ },
+ "ARGVsCaptainStone": {
+  "model": "Argonia\\Velothi\\ARGVsCaptainStone.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -1,
+   -14,
+   37,
+   14,
+   152
   ]
  }
 }
