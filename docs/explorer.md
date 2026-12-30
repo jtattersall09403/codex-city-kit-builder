@@ -43,6 +43,7 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `no anchor` | Give `"anchor"` in `draft/counts.json` |
 | `lie on one another` | Two scenes have one centre: give the city's metres, or each its `at` |
 | `nothing placed stands within ...` | `centre` is not in metres from the anchor, or the anchor is wrong |
+| `the build of ... stopped before it was done` | The last build wrote nothing or half: read its last lines, cure it, build again |
 | `placed, but no model of that name` | The build is older than `refs.jsonl`: build again |
 | `no door of X is joined` | The slot in `room.json` is not in `interactions.json`: make it the same, or write `partner` |
 | `leads out of the scene, so it stays shut` | Add the room it leads to to `rooms`, if a visitor should go there |
