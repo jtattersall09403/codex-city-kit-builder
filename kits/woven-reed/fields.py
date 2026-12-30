@@ -1,0 +1,137 @@
+"""What grows and stands round a woven house: walls of uncut sedge, turf over wattle, weirs of stake and withy, stooks of cut reed."""
+import math
+
+import numpy as np
+
+from lite import cover, craft, works
+from lite.mesh import Mesh
+
+unit, TAU = craft.unit, math.tau
+Z = np.array([0, 0, 1.])
+
+
+def V(*q): return np.array(q, float)
+
+
+def spin(a): return V(math.cos(a), math.sin(a), 0)
+
+
+def turf(m, S, out, P, seed=0, metres=4.):
+    """Living turf over a bent surface, its lower edge hanging ragged, roots in it. The sheet is sheets/cliff.py cover."""
+    from sheets.cliff import ROWS
+    st = craft.Stock(P.turf, {k: v for k, v in ROWS.items()}, 4., "fibre")
+    way = out if callable(out) else (lambda u, t: V(*out))
+
+    def lump(u, t):
+        return np.asarray(S(u, t), float)+np.asarray(way(u, t))*(.10+.09*math.sin(u*31+seed)*math.sin(t*11+u*17)+.05*math.sin(u*67))
+    cover.skin(m, lump, st, "turf", out, wide=.8, high=.5, col=lambda u, t: V(.86, .80, .62)*(.62+.30*t+.12*math.sin(u*23+seed)), seed=seed)
+    U = np.linspace(0, 1, 60)
+    g = np.random.default_rng(seed)
+    va, vb = st.v("fringe", .02), st.v("fringe", .98)
+    for t, k in ((.0, .85), (.30, .8), (.62, .85)):
+        L = np.r_[0, np.cumsum([np.linalg.norm(lump(b, t)-lump(a, t)) for a, b in zip(U, U[1:])])]
+        n = max(1, round(L[-1]/.8))
+        for i in range(n):
+            u0, u1 = np.interp([L[-1]*i/n, L[-1]*(i+1)/n], L, U)
+            a, b = lump(u0, t+.02)+way(u0, t)*.03, lump(u1, t+.02)+way(u1, t)*.03
+            d = unit(S((u0+u1)/2, t)-S((u0+u1)/2, min(1, t+.08)))+way((u0+u1)/2, t)*.28
+            h, f = g.uniform(.30, .46), g.random()
+            craft._quad(m, P.turf, [a, b, b+d*h, a+d*h], [(f, va), (f+.2, va), (f+.2, vb), (f, vb)], V(.80, .76, .58)*k*g.uniform(.8, 1.1), [way((u0+u1)/2, t)]*4)
+
+
+def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, True)):
+    """A wall of standing sedge, left uncut, along a line on the ground: stems by the armful, dark in the heart, feathered over. `ends`: cut square, so its straw shows."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    L = np.array([[*q, 0.][:3] for q in line], float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]
+    at = lambda t: V(*[np.interp(t, s, L[:, k]) for k in range(3)])
+    way = lambda t: unit(at(min(s[-1], t+.3))-at(max(0, t-.3)))
+    leaf = np.array(P.age(age))*(1-green)+V(.52, .74, .34)*green
+    F = P.fibre
+    va, vb = F.v("thatch", .03), F.v("thatch", .97)
+    n = max(2, round(s[-1]/.55))
+    top = lambda t, d: high*(1+.05*math.sin(t*1.7+seed)+.03*math.sin(t*4.1+d*3))
+    for side in (-1, 1):
+        for i in range(n):                                  # two skins a side: the inner whole, the outer in armfuls that lean
+            for k, (off, w, tone, up) in enumerate(((.36, 1.04, .40, .88), (.44, 1.35, .74, .86), (.52, 1.05, .98, .74))):
+                j0 = g.uniform(-.35, .35)*(k > 0)
+                t0, t1 = s[-1]*(i+j0+.5-w/2)/n, s[-1]*(i+j0+.5+w/2)/n
+                a, b = at(max(0, t0)), at(min(s[-1], t1))
+                o = np.cross(way((t0+t1)/2), Z)*side
+                q = g.uniform(-.06, .10) if k else 0
+                H = top((t0+t1)/2, side)*up*g.uniform(.90, 1.08)
+                lo = [a+o*thick*off, b+o*thick*off]
+                mid = [p+o*(q+.04)+Z*H*.5+way(t0)*g.uniform(-.05, .05)*k for p in lo]
+                hi = [p+o*(q*1.8-.05)+Z*H+way(t0)*g.uniform(-.12, .12)*k for p in lo]
+                f = g.random()
+                c = leaf*tone*g.uniform(.80, 1.12)
+                N = [unit(o*1.2+way(t0)*j*.4) for j in (-1, 1)]
+                for (x, y), (z, w_), h0, h1, k0, k1 in ((lo, mid, 0, .5, .42, .82), (mid, hi, .5, 1., .82, 1.05)):
+                    craft._quad(m, F.mat, [x, y, w_, z], [(f+h0*H/2, va), (f+h0*H/2, vb), (f+h1*H/2, vb), (f+h1*H/2, va)], [c*k0, c*k0, c*k1, c*k1], [N[0], N[1], N[1], N[0]])
+                if k:
+                    for r, ln in ((0, .72), (1, .60), (2.6, .55)):
+                        d = unit(Z*1.0+o*g.uniform(.0, .5)+way(t0)*g.uniform(-.25, .25))
+                        cover.fringe(m, hi[0]-Z*.25*r, hi[1]-Z*.25*r, d, ln*g.uniform(1.0, 1.7), unit(o+Z*.2), F, c*1.12, g)
+                        cover.fringe(m, hi[1]-Z*.25*r-o*.02, hi[0]-Z*.25*r-o*.02, d, ln*g.uniform(1.0, 1.7), unit(-o+Z*.2), F, c*.8, g)
+    q = [at(t) for t in np.linspace(0, s[-1], n+1)]         # what is seen from over it: the feathered top, dark between
+    G = np.array([[p+np.cross(way(t), Z)*thick*.40*j+Z*high*.86 for p, t in zip(q, np.linspace(0, s[-1], n+1))] for j in (-1, 1)])
+    m.grid(F.mat, G, np.array([[(i*.31, v) for i in range(n+1)] for v in (va, vb)]), leaf*.42, True, flip=False)
+    for e, on in enumerate(ends):
+        if on:
+            p, o = at(0 if e == 0 else s[-1]), np.cross(way(0 if e == 0 else s[-1]), Z)
+            f = way(0 if e == 0 else s[-1])*(-1 if e == 0 else 1)
+            for j in range(3):
+                a, b = p+o*thick*.42*(-1+2*j/3), p+o*thick*.42*(-1+2*(j+1)/3)
+                h = high*g.uniform(.84, .95)
+                craft._quad(m, F.mat, [a+f*.03*j, b+f*.03*j, b+Z*h, a+Z*h], [(j*.3, va), (j*.3, vb), (j*.3+h/2, vb), (j*.3+h/2, va)], np.array(P.age(.1))*g.uniform(.5, .8), [f]*4)
+                cover.fringe(m, a+Z*h, b+Z*h, Z+f*.1, .7, f, F, leaf, g)
+    for a, b in zip(q, q[1:]):
+        d = b-a
+        m.solid((a+b)/2+Z*high*.42, (np.linalg.norm(d)+.1, thick*.86, high*.84), math.atan2(d[1], d[0]))
+    return m
+
+
+def weir(P, line, z0=-1.4, z1=.8, seed=0, walk=False, broken=.0, gap=.5):
+    """Stakes and withies in the water along a curve: a fence, one arm of a trap. walk: a plank along its top."""
+    m = Mesh()
+    L = np.array(line, float)
+    for i, (a, b) in enumerate(zip(L, L[1:])):
+        t0, t1 = np.interp([i, i+1], [0, len(L)-1], np.broadcast_to(np.asarray(z1, float), 2) if np.ndim(z1) else [z1, z1])
+        cover.wattle(m, a, b, min(-.12, z0+.8), (t0+t1)/2, P.fibre, P.wood, gap=gap, seed=seed+i, broken=broken, col=np.array(P.age(.6)))
+        works.pole(m, V(*a, z0), V(*a, t0+.34), .06, P.wood, seed=seed+i, sides=6, tide=.12)
+        d = b-a
+        m.solid(V(*(a+b)/2, (z0+(t0+t1)/2)/2), (np.hypot(*d), .16, (t0+t1)/2-z0), math.atan2(d[1], d[0]))
+        if walk:
+            craft.member(m, V(*a, t0+.10), V(*b, t1+.10), .34, .05, P.wood, f"board{i % 4}", seed=seed+i, col=.86)
+    works.pole(m, V(*L[-1], z0), V(*L[-1], (z1 if np.ndim(z1) == 0 else z1[-1])+.34), .06, P.wood, seed=seed, sides=6, tide=.12)
+    return m
+
+
+def stook(P, h=1.9, seed=0, age=.1):
+    """Cut reed stood up to dry: five sheaves that lean together, bound once."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    for i in range(5):
+        a = i*TAU/5+g.uniform(-.2, .2)
+        f, k = spin(a)*.42, spin(a)*.05
+        cover.bundle(m, [f, (f+k)/2*1.15+Z*h*.5, k+Z*h*.80], [.17, .15, .11], P.fibre, tie=h*.5, sides=6, seed=seed+i, col=P.age(age+.1*(i % 2)), rope=0, brush=(True, True), pinch=.9)
+    craft.bind(m, Z*h*.72, Z, .20, 3, P.fibre, .018)
+    m.solid((0, 0, h*.4), (.8, .8, h*.8))
+    return m
+
+
+def sheaves(P, n=6, l=2.2, seed=0, age=.1):
+    """Bundles of cut reed stacked on the ground, along x: three, two, one."""
+    m, rows, r, i = Mesh(), [], .19, 0
+    k = 3
+    while n > 0 and k > 0:
+        rows.append(min(k, n))
+        n -= k
+        k -= 1
+    g = np.random.default_rng(seed)
+    for j, c in enumerate(rows):
+        for q in range(c):
+            y, z, d = (q-(c-1)/2)*r*2.05, r*.92+j*r*1.72, g.uniform(-.14, .14)
+            cover.bundle(m, [V(-l/2+d, y, z), V(l/2+d, y+g.uniform(-.03, .03), z)], r, P.fibre, tie=.7, sides=7, seed=seed+i, col=P.age(age+g.uniform(0, .3)), rope=.013, brush=(True, True))
+            i += 1
+    m.solid((0, 0, r*len(rows)), (l, r*2*rows[0], r*2*len(rows)))
+    return m

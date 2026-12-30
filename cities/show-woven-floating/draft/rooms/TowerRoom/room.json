@@ -1,0 +1,515 @@
+{
+ "shell": "TowerRoom",
+ "slot": "book-bells/TowerRoom",
+ "title": "A reader's tower",
+ "turn": 0,
+ "about": "one scholar receives guests here, and keeps the way down to the books",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the scholar of the first tower",
+  "by": "Argonian",
+  "holder": "the scholar of the first tower",
+  "sleeps": 1
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "old books, some of which teach a skill, and scrolls written out while the buyer waits",
+   "new": true
+  }
+ ],
+ "operator": "the scholar of the first tower",
+ "arrival": [
+  0.0,
+  -0.81,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "read-tower/in",
+   "base": "ARGWfLeafPaint",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "read-tower",
+   "position": [
+    0.0,
+    -1.91,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the raft",
+   "arrival": [
+    0.0,
+    -0.81,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "slot": "tower-hatch",
+   "base": "ARGWfLeafHatch",
+   "kind": "trap",
+   "leaves": 1,
+   "partner": "bell-sleeve",
+   "position": [
+    0.95,
+    0.72,
+    0.06,
+    4.071
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "down to the bell",
+   "arrival": [
+    1.831,
+    0.062,
+    0.06,
+    4.071
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.253,
+   -2.51,
+   -0.529
+  ],
+  "hi": [
+   2.253,
+   2.26,
+   4.76
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.6,
+    -1.6,
+    0.0
+   ],
+   "hi": [
+    1.6,
+    1.6,
+    4.2
+   ],
+   "floor": 8.7,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "shelf.0-0",
+   "position": [
+    -1.648,
+    1.048,
+    0.42,
+    1.004
+   ],
+   "extent": [
+    0.433,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.0-1",
+   "position": [
+    -1.856,
+    0.608,
+    0.42,
+    1.254
+   ],
+   "extent": [
+    0.433,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.0-2",
+   "position": [
+    -1.949,
+    0.13,
+    0.42,
+    1.504
+   ],
+   "extent": [
+    0.433,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.0-3",
+   "position": [
+    -1.92,
+    -0.356,
+    0.42,
+    1.754
+   ],
+   "extent": [
+    0.433,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.1-0",
+   "position": [
+    -1.611,
+    1.025,
+    0.86,
+    1.004
+   ],
+   "extent": [
+    0.422,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.1-1",
+   "position": [
+    -1.814,
+    0.594,
+    0.86,
+    1.254
+   ],
+   "extent": [
+    0.422,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.1-2",
+   "position": [
+    -1.905,
+    0.127,
+    0.86,
+    1.504
+   ],
+   "extent": [
+    0.422,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.1-3",
+   "position": [
+    -1.877,
+    -0.348,
+    0.86,
+    1.754
+   ],
+   "extent": [
+    0.422,
+    0.22,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.2-0",
+   "position": [
+    -1.574,
+    1.001,
+    1.3,
+    1.004
+   ],
+   "extent": [
+    0.411,
+    0.22,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.2-1",
+   "position": [
+    -1.772,
+    0.581,
+    1.3,
+    1.254
+   ],
+   "extent": [
+    0.411,
+    0.22,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.2-2",
+   "position": [
+    -1.861,
+    0.124,
+    1.3,
+    1.504
+   ],
+   "extent": [
+    0.411,
+    0.22,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.2-3",
+   "position": [
+    -1.834,
+    -0.34,
+    1.3,
+    1.754
+   ],
+   "extent": [
+    0.411,
+    0.22,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed",
+   "position": [
+    -0.35,
+    1.52,
+    0.0,
+    0.12
+   ],
+   "extent": [
+    1.75,
+    0.74,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "table",
+   "position": [
+    -0.35,
+    -0.05,
+    0.36,
+    0.0
+   ],
+   "extent": [
+    0.504,
+    0.504,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "chest-spot",
+   "position": [
+    1.466,
+    -1.046,
+    0.0,
+    -2.191
+   ],
+   "extent": [
+    0.7060000000000001,
+    0.433,
+    0.623
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    -1.281,
+    -1.271,
+    0.0,
+    -3.931
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.06
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "bed",
+   "kind": "bed",
+   "at": [
+    -0.35,
+    1.52,
+    0.39
+   ],
+   "turn": 1.6908,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    -0.1,
+    0.0,
+    2.698
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-a",
+   "at": [
+    1.45,
+    0.7,
+    2.0
+   ],
+   "radius": 4.0,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-b",
+   "at": [
+    -1.45,
+    0.7,
+    2.0
+   ],
+   "radius": 4.0,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "waters": [],
+ "people": [
+  {
+   "who": "the scholar",
+   "at": "table",
+   "side": "back",
+   "does": "reads"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/3ce9ff5fb8737961",
+   "mesh": "ARGWfTowerRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "book-bells/TowerRoom"
+  },
+  {
+   "id": "show-woven-floating/6311c64705dd77ae",
+   "mesh": "ARGWfLeafPaint",
+   "type": "DOOR",
+   "slot": "read-tower/in",
+   "position": [
+    0.0,
+    -133.68,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/TowerRoom"
+  },
+  {
+   "id": "show-woven-floating/504d3e65cd0053d3",
+   "mesh": "ARGWfLeafHatch",
+   "type": "DOOR",
+   "slot": "tower-hatch",
+   "position": [
+    66.5,
+    50.4,
+    4.2
+   ],
+   "yaw": 2.21239,
+   "scale": 1.0,
+   "section": "book-bells/TowerRoom"
+  }
+ ],
+ "cost": {
+  "triangles": 13223,
+  "draws": 5,
+  "placed": 3,
+  "models": 2,
+  "solids": 57
+ }
+}

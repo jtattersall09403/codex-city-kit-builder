@@ -1,0 +1,443 @@
+"""What a village floats on: ground of cut reed, rafts, wells, bridges, moorings, beds, boats, and what hangs beneath. The water is z = 0.
+
+    import afloat as A
+    m = A.ground(P, outline, wells=[(x, y)], horns=[0, 3])     # an island of cut reed: any outline, counter-clockwise; its walking height is A.DECK
+    m = A.raft(P, 5., 5., round=True)                           # poles bound in two courses, boarded or matted; walking height A.RAFT
+    m = A.bridge(P, 5.)    A.bed(P, 5., 2.)    A.boat(P, 5.4)    A.moor(P, 3.)    A.under(P, outline)    A.well(P)
+
+SNAP. Reed ground stands .62 over the water and is 1.7 m deep; a raft stands .46. A bridge meets either: its ends are cut to lie on both. A well is 1.24
+across and takes the same collar, ladder and lid outdoors and in a room's floor. Everything lies still.
+"""
+import math
+
+import numpy as np
+import shapely
+from shapely import Polygon
+from shapely.geometry import Point
+
+from lite import collide, cover, craft, works
+from lite.mesh import Mesh
+
+unit, TAU = craft.unit, math.tau
+Z = np.array([0, 0, 1.])
+DECK, RAFT, DEEP, WELL = .62, .46, 1.7, .62
+
+
+def V(*q): return np.array(q, float)
+
+
+def spin(a): return V(math.cos(a), math.sin(a), 0)
+
+
+def blob(rx, ry=None, n=18, seed=0, rough=.10, square=.0):
+    """A cut island's outline round (0, 0): never a circle, never a square."""
+    ry = ry or rx
+    g = np.random.default_rng(seed)
+    p = g.uniform(0, TAU, 3)
+    out = []
+    for a in np.arange(n)*TAU/n:
+        c, s = math.cos(a), math.sin(a)
+        k = 1+rough*(math.sin(2*a+p[0])+.7*math.sin(3*a+p[1])+.4*math.sin(5*a+p[2]))/1.6
+        e = 1-.5*square
+        out.append((rx*k*math.copysign(abs(c)**e, c), ry*k*math.copysign(abs(s)**e, s)))
+    return np.array(out)
+
+
+def _cells(shape, size, seed):
+    from scipy.spatial import Voronoi
+    g = np.random.default_rng(seed)
+    x0, y0, x1, y1 = shape.bounds
+    P = np.array([(x+g.uniform(-.35, .35)*size, y+g.uniform(-.35, .35)*size) for x in np.arange(x0-2*size, x1+2.1*size, size) for y in np.arange(y0-2*size, y1+2.1*size, size)])
+    W = Voronoi(P)
+    for r in W.point_region:
+        q = W.regions[r]
+        if q and -1 not in q:
+            c = Polygon(W.vertices[q]) & shape
+            for k in shapely.get_parts(c):
+                if k.geom_type == "Polygon" and k.area > .02:
+                    yield k
+
+
+def laid(m, P, shape, z, age=.25, seed=0, size=1.9, loose=.5, walk=None):
+    """Cut reed laid by the armful, each lay its own way and age, over any outline with holes: a floor to walk on. walk: a line people tread, paler and finer."""
+    g = np.random.default_rng(seed+9)
+    base = shape.buffer(-.02)
+    for k in shapely.get_parts(base):
+        for t in shapely.constrained_delaunay_triangles(k).geoms:
+            q = np.array(t.exterior.coords)[:3]
+            q = q if Polygon(q).exterior.is_ccw else q[::-1]
+            m.tris(P.fibre.mat, [V(*p, z-.035) for p in q], [(p[0]/2, P.fibre.v("reed", .1+.8*abs((p[1]*.9) % 2-1))) for p in q], P.age(age)*.40)
+    for i, c in enumerate(_cells(shape, size, seed)):
+        a = g.uniform(0, math.pi)
+        u, v = V(math.cos(a), math.sin(a)), V(-math.sin(a), math.cos(a))
+        c = c.buffer(.09, join_style="mitre") & shape
+        old = float(np.clip(age+g.choice([-.35, -.12, .05, .25], p=[.22, .3, .3, .18]), 0, 1))
+        tone, h = P.age(old)*g.uniform(.74, .96), z+g.uniform(-.018, .016)
+        va, vb = P.fibre.v("thatch", .04), P.fibre.v("thatch", .96)
+        w = P.fibre.tall("thatch")
+        for k in shapely.get_parts(c):
+            if k.geom_type != "Polygon":
+                continue
+            lo = min(np.array(k.exterior.coords) @ v)
+            hi = max(np.array(k.exterior.coords) @ v)
+            n = max(1, math.ceil((hi-lo)/w))
+            far = 50.
+            for j in range(n):                              # one width of the sheet at a time, so that no straw is drawn out
+                s0, s1 = lo+j*w, lo+(j+1)*w
+                strip = Polygon([u*-far+v*s0, u*far+v*s0, u*far+v*s1, u*-far+v*s1])
+                for r in shapely.get_parts(k & strip):
+                    if r.geom_type != "Polygon" or r.area < .003:
+                        continue
+                    f = g.random()
+                    for t in shapely.constrained_delaunay_triangles(r).geoms:
+                        q = np.array(t.exterior.coords)[:3]
+                        q = q if t.exterior.is_ccw else q[::-1]
+                        m.tris(P.fibre.mat, [V(*p, h+.006*math.sin(p[0]*2+p[1])) for p in q], [(f+(p @ u)/2, va+(vb-va)*np.clip((p @ v-s0)/w, 0, 1)) for p in q], tone, [Z]*3)
+            if g.random() < loose:                          # its loose ends over the next lay
+                e = np.array(k.exterior.coords)
+                b = e @ u
+                i0 = int(np.argmax([(b[j]+b[j+1])/2 for j in range(len(e)-1)]))
+                p, q = e[i0], e[i0+1]
+                n = max(1, round(np.linalg.norm(q-p)/.45))
+                for j in range(n):
+                    s, t = p+(q-p)*j/n, p+(q-p)*(j+1)/n
+                    if shape.buffer(-.3).contains(Point(*(s+t)/2)):
+                        cover.fringe(m, V(*s, h+.012), V(*t, h+.012), V(*u, -.03), .40, Z, P.fibre, tone*1.04, g, lift=.006)
+
+
+def _loop(ring, z, step=.9):
+    q = np.array(ring, float)
+    q = np.r_[q, q[:1]]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+    n = max(8, round(s[-1]/step))
+    t = np.linspace(0, s[-1], n+1)
+    # rounded: a mean over a metre, so that a bundle can lie round it
+    X = np.stack([np.mean([np.interp((t+d) % s[-1], s, q[:, k]) for d in (-.5, -.2, .2, .5)], 0) for k in (0, 1)], 1)
+    X[-1] = X[0]
+    return np.column_stack((X, np.full(len(X), z)))
+
+
+def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(), roots=True, size=1.9, solid=True, below=True):
+    """An island of cut reed. wells: (x, y) of each hole. horns: numbers of the outline's points where its edge is swept up. slips: outlines cut out of the edge for a
+    boat. Its top is DECK over the water; the sides go down `deep` and rot black."""
+    m, g = Mesh(), np.random.default_rng(seed+1)
+    shape = Polygon(_loop(outline, 0)[:-1, :2]).buffer(0)
+    for q in slips:
+        shape = shapely.get_parts(shape-Polygon(q))[0]
+    ring = np.array(shapely.orient_polygons(shape).exterior.coords)[:-1]
+    top = shape.buffer(-.10)
+    for x, y in wells:
+        top = top-Point(x, y).buffer(WELL+.02, quad_segs=4)
+    laid(m, P, top, DECK, age, seed, size)
+    e = _loop(ring, 0, .8)
+    c = np.array([*shape.centroid.coords[0], 0])
+    n_ = np.array([unit(np.cross(e[(i+1) % (len(e)-1)]-e[i-1 if i else -2], Z)) for i in range(len(e)-1)])
+    n_ = np.r_[n_, n_[:1]]
+    wave = lambda i, k: .05*math.sin(i*1.3+k)+.03*math.sin(i*2.9+2*k)
+    lift = np.zeros(len(e))                                 # the edge itself rises towards each horn
+    for h in horns:
+        p = np.asarray(outline[h % len(outline)], float)
+        d = np.linalg.norm(e[:, :2]-p, axis=1)
+        lift = np.maximum(lift, .85*np.exp(-(d/2.1)**2))
+    cover.bundle(m, [p+n*(.0+.35*q)+Z*(DECK-.10+wave(i, 1)*.4+q*1.) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .27, P.fibre, tie=1.0, sides=8, seed=seed, col=P.age(max(0, age-.2)), rope=.022)
+    cover.bundle(m, [p+n*(.16+.2*q)+Z*(.13+wave(i, 2)*.4+.55*q) for i, (p, n, q) in enumerate(zip(e, n_, lift))], .31, P.fibre, tie=1.1, sides=8, seed=seed+1, col=P.age(age+.15)*.82, rope=.022)
+    for h in horns:
+        p = np.asarray(outline[h % len(outline)], float)
+        i = int(np.argmin(np.linalg.norm(e[:, :2]-p, axis=1)))
+        o, s = n_[i], np.cross(Z, n_[i])
+        for k, (d, r, t) in enumerate(((-.42, .20, .86), (.42, .20, .90), (0, .27, 1.))):
+            q = [e[i]-o*1.6+s*d*1.4+Z*(DECK-.18), e[i]-o*.5+s*d*1.1+Z*(DECK+.10), e[i]+o*.55*t+s*d*.8+Z*(DECK+.75*t), e[i]+o*1.05*t+s*d*.45+Z*(DECK+1.65*t), e[i]+o*1.05*t+s*d*.2+Z*(DECK+2.45*t), e[i]+o*.72*t+s*d*.1+Z*(DECK+2.95*t)]
+            cover.bundle(m, _smooth(q, 3), [r, r, r, r*.8, r*.55, r*.3][0]*np.interp(np.linspace(0, 1, 16), [0, .5, 1], [1., .92, .28]), P.fibre, tie=.55, sides=7, seed=seed+h+k, col=P.age(max(0, age-.15)), rope=.018, brush=(True, True))
+    if below:
+        A = [e-Z*.0+n_*.30, e*[1, 1, 0]+n_*.05-Z*deep*.55, e+(c-e)*[.05, .05, 0]-Z*deep]
+        N_ = len(e)-1
+        for a, b, ca, cb in ((A[0], A[1], .55, .34), (A[1], A[2], .34, .16)):
+            I = lambda q, u: q[min(int(u*N_), N_-1)]*(1-(u*N_-min(int(u*N_), N_-1)))+q[min(int(u*N_), N_-1)+1]*(u*N_-min(int(u*N_), N_-1))
+            cover.skin(m, lambda u, t: I(a, u)*(1-t)+I(b, u)*t, P.fibre, "thatch", lambda u, t: I(n_, u), wide=.4, high=2., along="t", col=lambda u, t: ca+(cb-ca)*t, seed=seed)
+        low = Polygon(A[2][:-1, :2]).buffer(0)
+        for x, y in wells:
+            low = low-Point(x, y).buffer(WELL+.02, quad_segs=4)
+        for t in shapely.constrained_delaunay_triangles(low).geoms:
+            q = np.array(t.exterior.coords)[:3]
+            q = q[::-1] if t.exterior.is_ccw else q
+            m.tris(P.fibre.mat, [V(*p, -deep) for p in q], [(p[0]/2, P.fibre.v("reed", .05+.9*abs((p[1]*.8) % 2-1))) for p in q], .17)
+        for i in range(0, len(e)-1):
+            for k in range(2):
+                t = g.random()
+                p = e[i]*(1-t)+e[i+1]*t
+                a = p+n_[i]*g.uniform(.0, .2)-Z*g.uniform(.4, deep)
+                s = np.cross(n_[i], Z)*.25
+                cover.fringe(m, a-s, a+s, unit(-Z+n_[i]*.12), g.uniform(.5, .9), n_[i], P.fibre, .30, g)
+        if roots:
+            pts = [V(x, y, -deep+.05) for x, y in g.uniform(low.bounds[:2], low.bounds[2:], (int(low.area*.5)+2, 2)) if low.contains(Point(x, y))]
+            cover.moss(m, pts, P.roots, seed=seed, long=(.6, 1.9), wide=(.4, .8), col=.5)
+    for x, y in wells:
+        m.add(well(P, deep=deep, seed=seed, age=age), (x, y, DECK))
+    if solid:
+        for q in collide.convex_parts(shape.buffer(.1) if not wells else shape.buffer(.1)-shapely.union_all([Point(x, y).buffer(WELL, quad_segs=2) for x, y in wells])):
+            r = np.array(q.exterior.coords)[:-1] if hasattr(q, "exterior") else np.asarray(q)
+            m.hull(np.array([*[V(*p[:2], DECK) for p in r], *[V(*p[:2], -.6) for p in r]]))
+    return m
+
+
+def _smooth(P, n=4):
+    P = np.asarray(P, float)
+    Q = np.r_[2*P[:1]-P[1:2], P, 2*P[-1:]-P[-2:-1]]
+    out = []
+    for i in range(1, len(Q)-2):
+        a, b, c, d = Q[i-1:i+3]
+        out += [.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3) for t in np.linspace(0, 1, n, endpoint=False)]
+    return np.array([*out, P[-1]])
+
+
+def well(P, r=WELL, deep=DEEP, seed=0, age=.25, ladder=True, lid=False, collar=.16):
+    """A round hole through the floor, its floor on z = 0: a bound collar, reed sides that go dark, two poles with rungs to climb by, a lid beside it."""
+    m = Mesh()
+    A = np.linspace(0, TAU, 17)
+    cover.bundle(m, [spin(a)*(r+.10)+Z*.07 for a in A], collar, P.fibre, tie=.42, sides=7, seed=seed, col=P.age(max(0, age-.15)), rope=.016)
+    T = [0., .35, .8, 1.]
+    G = np.array([[spin(a)*r*(1+.04*math.sin(3*a+4*t))-Z*(DECK+deep)*t for a in A] for t in T])
+    UV = np.array([[((DECK+deep)*t/2, P.fibre.v("reed", .05+.9*abs((i*.5) % 2-1))) for i in range(17)] for t in T])
+    m.grid(P.fibre.mat, G, UV, np.array([[k]*17 for k in (.62, .40, .22, .14)]), True, flip=False)
+    if ladder:
+        for s in (-1, 1):
+            works.pole(m, V(s*.21, r-.06, -2.6), V(s*.21, r-.02, .95), .034, P.wood, seed=seed+s, tide=-DECK)
+        for i in range(9):
+            z = .62-.34*i
+            works.pole(m, V(-.29, r-.09, z), V(.29, r-.09, z), .024, P.wood, sides=5, seed=i)
+            if i < 4:
+                for s in (-1, 1):
+                    craft.turns(m, V(s*.21, r-.06, z), Z, .09, .13, 2, .010, P.fibre)
+    if lid:
+        m.add(cap(P, r, seed), (2*r+.42, .15, .03), .3)
+    for a in np.arange(8)*TAU/8:
+        m.solid(spin(a)*(r+.12)+Z*.09, (.30, .58, .20), a)
+    return m
+
+
+def cap(P, r=WELL, seed=0):
+    """A well's lid: a woven disc on a bound rim."""
+    m = Mesh()
+    A = np.linspace(0, TAU, 15)
+    cover.bundle(m, [spin(a)*(r+.02)+Z*.05 for a in A], .055, P.fibre, tie=.5, sides=6, seed=seed, col=P.age(.2), rope=.010)
+    for z, s in ((.075, 1), (.03, -1)):
+        q = [spin(a)*r+Z*z for a in A[:-1]]
+        m.poly(P.fibre.mat, q if s > 0 else q[::-1], [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/r*.45)) for p in (q if s > 0 else q[::-1])], P.age(.2)*(.9 if s > 0 else .5))
+    works.pole(m, V(-r+.02, 0, .10), V(r-.02, 0, .10), .030, P.wood, sides=6)
+    return m
+
+
+def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17, hole=None, depth=2):
+    """A raft that lies still: trunks bound side by side, cross poles, and a floor of boards, mat or reed; or a round one of bundled reed. l along x. Its floor is RAFT."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    shape = Point(0, 0).buffer(l/2, quad_segs=5) if round else shapely.box(-l/2, -w/2, l/2, w/2)
+    if hole:
+        shape = shape-Point(*hole).buffer(WELL+.02, quad_segs=4)
+    if round:
+        A = np.linspace(0, TAU, 25)
+        for k in range(depth+1):
+            cover.bundle(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
+        low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
+        m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
+        for i in range(6):
+            a = i*TAU/6+.2
+            works.pole(m, spin(a)*(l/2+.30)+Z*(RAFT-.30), -spin(a)*(l/2+.30)+Z*(RAFT-.30), .06, P.wood, seed=seed+i, sides=6) if i < 3 else None
+    else:
+        n = max(3, int(w/(2*logs*1.04)))
+        for i in range(n):
+            y = -w/2+w*(i+.5)/n
+            e = g.uniform(.10, .45)
+            works.pole(m, (-l/2-e, y, .06+g.uniform(-.02, .02)), (l/2+g.uniform(.10, .45), y, .06), logs*g.uniform(.88, 1.06), P.wood, seed=seed+i, sides=8, taper=.9, tide=.12, col=.80)
+        for x in np.linspace(-l/2+.4, l/2-.4, max(2, int(l/1.5)+1)):
+            works.pole(m, (x, -w/2-.18, RAFT-.17), (x, w/2+.18, RAFT-.17), .085, P.wood, seed=seed+int(x*7), sides=7, col=.82)
+            for y in np.linspace(-w/2+w/n*.5, w/2-w/n*.5, n)[::2]:
+                craft.turns(m, V(x, y, RAFT-.18), (1, 0, 0), .26, .24, 3, .014, P.fibre, up=(0, 0, 1))
+    if floor == "boards":
+        cover.boards_over(m, shape.buffer(.02), (0, 1), RAFT, P.wood, w=.25, thick=.05, seed=seed, over=(0, .05))
+    elif floor == "reed":
+        laid(m, P, shape, RAFT, age, seed, 1.5)
+    else:
+        S = np.array(shape.bounds)
+        cover.skin(m, lambda u, t: V((S[0]+(S[2]-S[0])*u), (S[1]+(S[3]-S[1])*t), RAFT), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(age))
+    for q in collide.convex_parts(shape):
+        r = np.array(q.exterior.coords)[:-1]
+        m.hull(np.array([*[V(*p[:2], RAFT) for p in r], *[V(*p[:2], -.15) for p in r]]))
+    return m
+
+
+def bridge(P, l=5., w=1.35, rise=.75, seed=0, age=.2, z0=DECK, z1=DECK, rail=True):
+    """An arched bridge of bound reed from (0, 0) along +x, standing on whatever is z0 and z1 high at its ends; it laps .5 m over both. Steps of matting; rope rails."""
+    m = Mesh()
+    X = np.linspace(-.5, l+.5, 15)
+    arc = lambda x: z0+(z1-z0)*np.clip(x/l, 0, 1)+rise*max(0, 1-(2*x/l-1)**2) if 0 <= x <= l else (z0 if x < 0 else z1)
+    for s in (-1, 1):
+        for d, r, c in ((0, .17, 1.), (-.24, .15, .8)):
+            cover.bundle(m, [V(x, s*(w/2+.03), arc(x)+.02+d*min(1, max(.0, min(x, l-x)+.4))) for x in X], r, P.fibre, tie=.72, sides=6, seed=seed+s, col=P.age(age)*c, rope=.016, brush=(d == 0, d == 0))
+    n = round(l/.42)
+    for i in range(n+1):
+        x = l*i/n
+        works.pole(m, V(x, -w/2-.12, arc(x)-.02), V(x, w/2+.12, arc(x)-.02), .042, P.wood, sides=6, seed=seed+i, col=.85)
+    for i in range(0, 14):
+        a, b = X[i], X[i+1]
+        for h, k in ((.055, .95), (-.03, .4)):
+            q = [V(a, -w/2, arc(a)+h), V(b, -w/2, arc(b)+h), V(b, w/2, arc(b)+h), V(a, w/2, arc(a)+h)]
+            va, vb = P.fibre.v("mat", .05), P.fibre.v("mat", .95)
+            n_ = Z if h > 0 else -Z
+            for j in range(3):
+                e = [q[0]+(q[3]-q[0])*j/3, q[1]+(q[2]-q[1])*j/3, q[1]+(q[2]-q[1])*(j+1)/3, q[0]+(q[3]-q[0])*(j+1)/3]
+                craft._quad(m, P.fibre.mat, e, [(a/2, va), (b/2, va), (b/2, vb), (a/2, vb)], P.age(age)*k*(.92 if (i+j) % 2 else .8), [n_]*4)
+        lo = min(arc(a), arc(b))
+        m.hull(np.array([V(x, y, arc(x)+d) for x in (a, b) for y in (-w/2, w/2) for d in (.05, -.12)]))
+        del lo
+    if rail:
+        for s in (-1, 1):
+            top = []
+            for x in (-.15, l*.25, l*.5, l*.75, l+.15):
+                b = V(x, s*(w/2+.12), arc(x)-.15)
+                works.pole(m, b, b+Z*1.05+V(0, s*.10, 0), .034, P.wood, sides=6, seed=seed+int(x*3))
+                top.append(b+Z*.98+V(0, s*.10, 0))
+            for a, b in zip(top, top[1:]):
+                craft.rope(m, craft.sag(a, b, .07, 5), .018, P.fibre, sides=5, tail=False)
+            for a in top:
+                craft.bind(m, a, Z, .036, 3, P.fibre, .012)
+            for a, b in zip(top, top[1:]):
+                craft.rope(m, craft.sag(a-Z*.42, b-Z*.42, .05, 4), .014, P.fibre, sides=4, tail=False)
+    return m
+
+
+def plank(P, l=3.4, w=.62, z0=RAFT, z1=RAFT, seed=0):
+    """Two planks from raft to raft, on battens, along +x."""
+    m, d = Mesh(), V(l, 0, z1-z0)
+    for i in (-1, 1):
+        a = V(-.35, i*w/4, z0+.05)
+        craft.member(m, a, a+d+V(.7, 0, 0), w/2-.02, .055, P.wood, f"board{(seed+i) % 4}", col=.86, seed=seed+i)
+    for i in range(int(l/.55)+1):
+        x = i*.55
+        craft.member(m, V(x, -w/2, z0+(z1-z0)*x/l+.09), V(x, w/2, z0+(z1-z0)*x/l+.09), .05, .035, P.wood, "beam1", col=.8, seed=i)
+    m.hull(np.array([V(x, y, z0+(z1-z0)*np.clip(x/l, 0, 1)+h) for x in (-.35, l+.35) for y in (-w/2, w/2) for h in (.08, 0)]))
+    return m
+
+
+def bed(P, l=4.8, w=2.0, seed=0, age=.3):
+    """A floating garden: a frame of bound reed full of lake mud. The plants are rows (rows())."""
+    m, r = Mesh(), .22
+    c = [V(-l/2, -w/2, .08), V(l/2, -w/2, .08), V(l/2, w/2, .08), V(-l/2, w/2, .08)]
+    for i in range(4):
+        a, b = c[i], c[(i+1) % 4]
+        d = unit(b-a)*(.42 if i % 2 == 0 else .16)
+        cover.bundle(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.8, sides=7, seed=seed+i, col=P.age(age), rope=.018, brush=(True, True))
+    n, k = max(4, round(l/.45)), max(3, round(w/.40))
+    g = np.random.default_rng(seed)
+    G = np.array([[V(-l/2+.05+(l-.1)*i/n, -w/2+.05+(w-.1)*j/k, .17+.05*math.cos(j/k*TAU*2.5)+g.uniform(-.015, .015)) for i in range(n+1)] for j in range(k+1)])
+    m.grid(P.earth, G, G[..., :2]/1.6, np.broadcast_to(np.array((.30, .27, .24))[None, None]*np.array([.75+.35*math.cos(j/k*TAU*2.5) for j in range(k+1)])[:, None, None], (k+1, n+1, 3)), True)
+    low = [p-Z*.22 for p in c]
+    m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]*2))) for p in low[::-1]], .2)
+    m.solid((0, 0, .05), (l+.4, w+.4, .40))
+    return m
+
+
+def rows(l, w, at, yaw, key, seed=0, gap=.55, kind="saltrice", high=.7, z=.18):
+    """Rows for plants.json over a bed that stands at `at`, turned by yaw."""
+    g, out = np.random.default_rng(seed), []
+    c, s = math.cos(yaw), math.sin(yaw)
+    k = max(1, round((w-.3)/.5))
+    for j in range(k):
+        for i in range(int((l-.4)/gap)):
+            x, y = -l/2+.3+gap*(i+.5*(j % 2)), -w/2+.15+(w-.3)*(j+.5)/k
+            x, y = x+g.uniform(-.07, .07), y+g.uniform(-.05, .05)
+            out.append(dict(id=f"{key}-{j}-{i}", kind=kind, at=[at[0]+c*x-s*y, at[1]+s*x+c*y, at[2]+z], high=round(high*g.uniform(.8, 1.15), 2), turn=round(float(g.uniform(0, TAU)), 2)))
+    return out
+
+
+def boat(P, l=5.2, b=1.15, seed=0, age=.2, mat=True, rot=0.):
+    """A reed boat: two great bundles laid side by side and a rail on each, drawn up at both ends into a curl. It floats at z = 0, along x."""
+    m = Mesh()
+    t = np.linspace(-1, 1, 15)
+    keel = lambda q: .02+.10*abs(q)**2+(.95 if q > 0 else .72)*max(0, abs(q)-.52)**1.55*2.1
+    shrink = lambda q: (1-abs(q)**3.2)**.60
+    for s in (-1, 1):
+        L = [V(q*l/2*(1-.05*abs(q)**4), s*b*.235*shrink(q)+s*.01, keel(q)) for q in t]
+        cover.bundle(m, L, [b*.27*max(.16, shrink(q))**.8 for q in t], P.fibre, tie=.62, sides=8, seed=seed+s, col=P.age(age), rope=.018)
+        R = [V(q*l/2*.86, s*b*.46*shrink(q*.95), keel(q*.9)+b*.24) for q in t]
+        cover.bundle(m, R, [b*.115*max(.35, shrink(q)) for q in t], P.fibre, tie=.62, sides=7, seed=seed+5+s, col=P.age(max(0, age-.15)), rope=.014)
+    for q, e in ((-1, 1), (1, 1)):                          # the curl's end is one bundle, tied off
+        p = V(q*l/2*.95, 0, keel(q*.985))
+        cover.bundle(m, _smooth([p-V(q*.35, 0, .28), p, p+V(q*.10, 0, .30), p+V(-q*.08, 0, .52)], 3), b*.10, P.fibre, tie=.3, sides=6, seed=seed+int(q), col=P.age(max(0, age-.1)), rope=.013, brush=(False, True), taper=.5)
+    if mat:
+        cover.skin(m, lambda u, w: V((u-.5)*l*.56, (w-.5)*b*.72, .30+.06*(2*w-1)**2+.10*(2*u-1)**2), P.fibre, "mat", (0, 0, 1), wide=.6, col=P.age(age)*.85, seed=seed)
+    m.solid((0, 0, .06), (l*.80, b*.95, .44))
+    return m
+
+
+def pole_rest(P, l=3.8, seed=0):
+    """A boat's pole and paddle laid in her, along x."""
+    m = Mesh()
+    works.pole(m, (-l/2, .12, .42), (l/2, .20, .50), .026, P.wood, sides=6, seed=seed, taper=.8)
+    works.pole(m, (-l*.35, -.14, .42), (l*.10, -.20, .44), .022, P.wood, sides=6, seed=seed+1)
+    craft.member(m, V(l*.08, -.20, .44), V(l*.26, -.22, .45), .17, .022, P.wood, "board1", col=.9, taper=.8)
+    return m
+
+
+def moor(P, depth=3., h=1.3, seed=0, to=None, lamp=False):
+    """A mooring stake that comes out of the water, tied off, with its line running to `to` (from the stake's own foot at z = 0)."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    d = g.uniform(-.05, .05, 2)*(depth+h)
+    works.pole(m, V(-d[0], -d[1], -depth), V(d[0]*.4, d[1]*.4, h), .095, P.wood, seed=seed, sides=7, tide=.15)
+    craft.bind(m, V(d[0]*.2, d[1]*.2, h*.62), Z, .092, 5, P.fibre, .020)
+    if to is not None:
+        craft.rope(m, craft.sag(V(d[0]*.2, d[1]*.2, h*.60), np.asarray(to, float), .30, 8), .020, P.fibre, sides=5)
+    m.solid((0, 0, 0), (.2, .2, 2*h))
+    return m
+
+
+def anchor(P, depth=5., seed=0, top=-DEEP, lean=(1.2, .4)):
+    """A stone on the bed with a rope up to the reed's underside, slack with weed on it."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    b = V(*lean, -depth)
+    pts = [V(*(unit(g.normal(size=3))*g.uniform(.36, .50)*[1.1, .9, .7])) for _ in range(16)]
+    from scipy.spatial import ConvexHull
+    H = ConvexHull(np.array(pts))
+    for s, e in zip(H.simplices, H.equations):
+        q = np.array(pts)[s]
+        q = q if np.cross(q[1]-q[0], q[2]-q[0]) @ e[:3] > 0 else q[::-1]
+        m.tris(P.earth, q+b+Z*.25, [(p[0]+p[2]*.4, p[1]+p[2]*.7) for p in q], np.array((.42, .46, .44))*g.uniform(.8, 1.1))
+    craft.rope(m, [V(0, 0, top+.2), *craft.sag(V(0, 0, top), b+Z*.62, .35, 7)[1:]], .035, P.fibre, sides=5, col=np.array((.46, .52, .42)))
+    for k in range(3):
+        craft.turns(m, b+Z*.27, spin(k*1.1), .92, .74, 2, .026, P.fibre, col=.5)
+    cover.moss(m, [V(*(b[:2]*t), top+(b[2]-top)*t) for t in (.2, .45, .65, .8)], P.roots, seed=seed, long=(.3, .8), wide=(.2, .4), col=.6)
+    return m
+
+
+def hung_net(P, h=1.5, seed=0, fill="jars"):
+    """What is stored cool under a house: a net of jars or shellfish on a rope, its top at z = 0."""
+    from lite import wares
+    m, g = Mesh(), np.random.default_rng(seed)
+    craft.rope(m, [V(0, 0, 0), V(0, 0, -h+.55)], .016, P.fibre, sides=4)
+    n = 3 if fill == "jars" else 6
+    for i in range(n):
+        a = i*TAU/n
+        q = spin(a)*.17+Z*(-h-.35+.06*(i % 2))
+        if fill == "jars":
+            m.add(wares.jar(P.goods, f"ware{(seed+i) % 2}", .48, .15, lid=P.wood, seed=seed+i), q, a)
+        else:
+            m.add(wares.heap(P.goods, "shell", .16, .16, most=10, seed=seed+i), q+Z*.1)
+    R = [(0, .55), (.16, .30), (.30, .02), (.34, -.20), (.26, -.40), (.05, -.48)]
+    k = 9
+    for i in range(k):                                      # the net's cords, both ways
+        for s in (-1, 1):
+            craft.rope(m, [spin(i*TAU/k+s*.35*j)*r+Z*(-h+z) for j, (r, z) in enumerate(R)], .008, P.fibre, sides=3, col=.7, tail=False)
+    return m
+
+
+def under(P, outline, depth=5., seed=0, nets=4, anchors=4):
+    """The dim side of an island: ropes to its anchors, nets of jars and shellfish, round (0, 0) of its outline."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    q = np.asarray(outline, float)
+    for i in range(anchors):
+        p = q[int(i*len(q)/anchors)]*.72
+        m.add(anchor(P, depth, seed+i, lean=(p[0]*.28, p[1]*.28)), (*p, 0))
+    for i in range(nets):
+        a = i*TAU/nets+.7
+        r = np.abs(q).min()*0+np.linalg.norm(q, axis=1).min()*g.uniform(.35, .75)
+        m.add(hung_net(P, g.uniform(.8, 1.6), seed+i, "jars" if i % 2 else "shell"), (*(spin(a)*r)[:2], -DEEP+.1))
+    return m

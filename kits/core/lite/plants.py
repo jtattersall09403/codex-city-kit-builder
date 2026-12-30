@@ -37,6 +37,10 @@ KINDS = {
     'slim': dict(least=3.6, most=11., spread=.47, pot=False, say='the narrowest garden tree, for where a cypress would stand'),
     'tree': dict(least=3.6, most=13., spread=.65, pot=False, say='a round-headed garden tree with a real trunk'),
     'tallpalm': dict(least=6., most=19., spread=.75, pot=False, say='a full palm'),
+    # what stands in water or in a flooded bed. Heights from kits/core/furnish/measures.jsonl (saltrice, reed small and medium, lily pads), 30 December 2026
+    'rice': dict(least=.35, most=1.1, spread=.6, pot=False, say='a tuft of saltrice in a flooded or a floating bed: one row a tuft'),
+    'reed': dict(least=.7, most=3.1, spread=.55, pot=False, say='a stand of lake reed: `at` is the bed it grows from, under the water or at its edge'),
+    'lily': dict(least=.1, most=.6, spread=5., pot=False, say='lily pads that lie on the water: `at` is the water'),
 }
 POT = re.compile(r'(plant|flower)_?-?(pot|tub|bed|box|trough)|planter|jardini', re.I)
 GROWN = re.compile(r'\b(shrub|bush|fern|palm|tree|cypress|banana|reed|hist|frond|sapling)s?\b|\b(bloom|ivy|creeper|vine)s?( (hang|climb))?$', re.I)
@@ -108,7 +112,13 @@ def stand_in(p, unit=1., seed=5):
         t = np.linspace(0, 1, 5); s = np.array([-d[1], d[0], 0]); P = c+np.outer(t*L, d)+np.outer(rise*t-fall*t**2, (0, 0, 1)); W = (w*np.sin(np.pi*np.clip(t*.9+.1, 0, 1)))[:, None]*s
         for i in range(4): a, b, e, f = P[i]-W[i], P[i]+W[i], P[i+1]+W[i+1], P[i+1]-W[i+1]; G.extend([(a, b, e), (a, e, f)])
     way = lambda a: np.array([math.cos(a), math.sin(a), 0])
-    if p['kind'] in ('fern', 'leafy', 'palm', 'shrub', 'flowering'):
+    if p['kind'] in ('rice', 'reed'):
+        for i in range(16 if p['kind'] == 'rice' else 40):
+            a = r.uniform(0, 6.28); leaf(at+way(a)*R*r.uniform(0, .5), way(a+r.normal(0, .5)), R*r.uniform(.3, .9), max(.006, H*.0042), H*r.uniform(1., 1.5), H*r.uniform(.15, .55))
+    elif p['kind'] == 'lily':
+        for i in range(7):
+            c, q = at+way(r.uniform(0, 6.28))*R*r.uniform(0, .8)+[0, 0, .015*(i+1)/7+.01], r.uniform(.14, .30); a0 = r.uniform(0, 6.28); G.extend([(c, c+way(a0+j*.72)*q, c+way(a0+(j+1)*.72)*q) for j in range(8)])
+    elif p['kind'] in ('fern', 'leafy', 'palm', 'shrub', 'flowering'):
         n = dict(fern=16, leafy=18, palm=14).get(p['kind'], 60)
         for i in range(n):
             q = r.uniform(.3, 1); up = H*(1.12-.5*q) if n < 60 else 0

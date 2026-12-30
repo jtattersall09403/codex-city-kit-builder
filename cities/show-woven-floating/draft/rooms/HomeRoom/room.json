@@ -1,0 +1,362 @@
+{
+ "shell": "HomeRoom",
+ "slot": "reed-island/HomeRoom",
+ "title": "A house of reed",
+ "turn": 0,
+ "about": "a mother, a father and a child sleep, eat and mend nets in one round room",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the raft family",
+  "by": "Argonian",
+  "holder": "the raft family",
+  "sleeps": 3
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "a mat for the night, ten gold",
+   "new": true,
+   "at": [
+    "bed3"
+   ]
+  }
+ ],
+ "operator": "the raft family",
+ "arrival": [
+  0.0,
+  -0.939,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "reed-home/in",
+   "base": "ARGWfLeafMat",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "reed-home",
+   "position": [
+    0.0,
+    -2.039,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the island",
+   "arrival": [
+    0.0,
+    -0.939,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.81,
+   -3.06,
+   -0.104
+  ],
+  "hi": [
+   2.81,
+   2.81,
+   3.472
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.0,
+    -2.0,
+    0.0
+   ],
+   "hi": [
+    2.0,
+    2.0,
+    3.2
+   ],
+   "floor": 13.6,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "door": [
+   [
+    0.1,
+    -1.75,
+    1.65
+   ],
+   [
+    0,
+    1.2,
+    0.9
+   ],
+   16
+  ],
+  "bed": [
+   [
+    -1.2,
+    1.2,
+    1.7
+   ],
+   [
+    1.3,
+    -0.9,
+    0.7
+   ],
+   16
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "bed1",
+   "position": [
+    1.879,
+    0.686,
+    0.0,
+    -1.221
+   ],
+   "extent": [
+    1.95,
+    0.86,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed2",
+   "position": [
+    -1.878,
+    0.689,
+    0.0,
+    1.219
+   ],
+   "extent": [
+    1.95,
+    0.86,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed3",
+   "position": [
+    0.0,
+    2.08,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.5,
+    0.74,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "table",
+   "position": [
+    0.0,
+    0.1,
+    0.34,
+    0.0
+   ],
+   "extent": [
+    0.602,
+    0.602,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf.tier0",
+   "position": [
+    -1.5,
+    -0.75,
+    1.4,
+    2.0
+   ],
+   "extent": [
+    0.92,
+    0.26,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "chest-spot",
+   "position": [
+    1.35,
+    -1.62,
+    0.0,
+    0.7
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "bed1",
+   "kind": "bed",
+   "at": [
+    1.879,
+    0.686,
+    0.41
+   ],
+   "turn": 0.35,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "bed2",
+   "kind": "bed",
+   "at": [
+    -1.878,
+    0.689,
+    0.41
+   ],
+   "turn": 2.79,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "bed3",
+   "kind": "bed",
+   "at": [
+    0.0,
+    2.08,
+    0.41
+   ],
+   "turn": 1.5708,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.1,
+    1.848
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-a",
+   "at": [
+    1.7,
+    0.9,
+    1.6
+   ],
+   "radius": 4.0,
+   "strength": 0.6,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-b",
+   "at": [
+    -1.7,
+    1.0,
+    1.6
+   ],
+   "radius": 4.0,
+   "strength": 0.6,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "waters": [],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/3e319fab01e7a786",
+   "mesh": "ARGWfHomeRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom"
+  },
+  {
+   "id": "show-woven-floating/9a5131c7e79138ae",
+   "mesh": "ARGWfLeafMat",
+   "type": "DOOR",
+   "slot": "reed-home/in",
+   "position": [
+    0.0,
+    -142.75,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/HomeRoom"
+  }
+ ],
+ "cost": {
+  "triangles": 14621,
+  "draws": 4,
+  "placed": 2,
+  "models": 2,
+  "solids": 39
+ }
+}

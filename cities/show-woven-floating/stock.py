@@ -26,7 +26,7 @@ def _lit(q): return (*q[:4], None, q[4])          # glass gives its light where 
 
 
 PAINT = {
-    FIBRE: lambda: fibre.sheet(fibre.Fibre(straw=(196, 158, 88), cane=(172, 134, 76), rope=(142, 114, 74), dark=(58, 44, 28), dye=(96, 62, 38), age=.10, weave="twill", strand=.026, seed=4)),
+    FIBRE: lambda: fibre.sheet(fibre.Fibre(straw=(252, 212, 128), cane=(214, 174, 106), rope=(142, 114, 74), dark=(58, 44, 28), dye=(150, 108, 58), age=.10, weave="twill", strand=.019, seed=4)),
     WOOD: lambda: _five(wood.timber(wood.Wood(base=(112, 86, 60), grey=.42, tool="adze", rings=95, checks=.8, joints=False, seed=4))),
     SKIN: lambda: _five(hide.hide(hide.Hide(seed=2))),
     LIT: lambda: hide.panels(hide.Hide(base=(196, 150, 92), smoke=.35, seed=3)),

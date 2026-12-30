@@ -103,7 +103,18 @@ def blade(P, l=3.4, w=.86, seed=0, worn=.2):
     low = np.array([V(a*.985, b*.94, .0+lift(a)) for a, b in edge])
     v = P.wood.v
     m.poly(P.wood.mat, low[::-1], [(p[0]/2, v("board1", .1+.8*(p[1]/w+.5))) for p in low[::-1]], .5)
-    m.poly(P.wood.mat, top, [(p[0]/2, v("board2", .1+.8*(p[1]/w+.5))) for p in top], .55)
+    from shapely import Polygon, box, get_parts
+    shape = Polygon([(a, b) for a, b in edge]).buffer(0)
+    cols = [box(-l/2+l*i/12, -w, -l/2+l*(i+1)/12, w) for i in range(12)]      # in stations, so that the deck and its paint bend alike
+
+    def flat(q, mat, z, uv, col):
+        for c in cols:
+            for r in get_parts(q & c):
+                if r.geom_type == "Polygon" and r.area > 2e-4:
+                    e = np.array(r.exterior.coords)[:-1]
+                    e = e if r.exterior.is_ccw else e[::-1]
+                    m.poly(mat, [V(p[0], p[1], z+lift(p[0])) for p in e], [uv(p) for p in e], col)
+    flat(shape, P.wood.mat, .09, lambda p: (p[0]/2, v("board2", .1+.8*(p[1]/w+.5))), .55)
     for i in range(len(edge)):
         j = (i+1) % len(edge)
         m.quad(P.wood.mat, low[i], low[j], top[j], top[i], [(top[i][0]/2, v("edge", .2)), (top[j][0]/2+.02, v("edge", .2)), (top[j][0]/2+.02, v("edge", .8)), (top[i][0]/2, v("edge", .8))], .62)
@@ -112,19 +123,14 @@ def blade(P, l=3.4, w=.86, seed=0, worn=.2):
     cut = np.r_[.0, np.sort(g.uniform(.14, .86, n-1)), 1.]
     cut = .5*cut+.5*np.linspace(0, 1, n+1)
     slant = g.uniform(-.22, .22)
-    from shapely import Polygon, get_parts
-    shape = Polygon([(a, b) for a, b in edge]).buffer(-.03)
+    shape = shape.buffer(-.03)
     style = seed % 3
     for i in range(n):
         a, b = x(cut[i])+.012, x(cut[i+1])-.012
         s = slant*l*.3 if style < 2 else .3*w*(1 if i % 2 else -1)
         bands = [[(a-s, -w), (b-s, -w), (b+s, w), (a+s, w)]] if style != 1 else [[(a-s, -w), (b-s, -w), (b, 0), (a, 0)], [(a, .015), (b, .015), (b-s, w), (a-s, w)]]
         for j, q in enumerate(bands):
-            for r in get_parts(shape & Polygon(q).buffer(0)):
-                if r.geom_type == "Polygon" and r.area > .002:
-                    c = np.array(r.exterior.coords)[:-1]
-                    X = [V(p[0], p[1], .094+lift(p[0])) for p in (c if r.exterior.is_ccw else c[::-1])]
-                    m.poly(P.skin.mat, X, [(p[0]*.7+i*.13, P.skin.v("hide", .1+.8*(p[1]/w+.5))) for p in X], np.asarray(C[(k0+i*2+j*3) % len(C)])*g.uniform(.80, 1.05))
+            flat(shape & Polygon(q).buffer(0), P.skin.mat, .098, lambda p, i=i: (p[0]*.7+i*.13, P.skin.v("hide", .1+.8*(p[1]/w+.5))), np.asarray(C[(k0+i*2+j*3) % len(C)])*g.uniform(.80, 1.05))
     for t in (.16, .52):                                    # what his feet and his line hold to
         craft.rope(m, [V(x(t), -half(t)*.99, .06), V(x(t), -half(t)*.5, .115+lift(x(t))), V(x(t), half(t)*.5, .115+lift(x(t))), V(x(t), half(t)*.99, .06)], .013, P.fibre, sides=5, col=.9)
     m.solid((0, 0, .05), (l*.9, w*.9, .10))

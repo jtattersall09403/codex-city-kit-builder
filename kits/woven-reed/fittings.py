@@ -1,0 +1,558 @@
+"""What is built into a woven house or stands before it: hearths, berths, shelves, stairs, ledges, racks, nets, masts, lamps. Each stands on z = 0.
+
+Every place where a thing can lie or a person can sit comes back as a spot: dict(id, role, at, yaw, size, z), which roomkit.reserve turns into a reserve of
+the room's record, so goods are laid on the real top. A builder of a room calls these and never models a table.
+
+Held pieces that were tried first (kits/core/furnish/measures.py): the fish rack is 2 m and Nordic; the hammock is 3.84 m long on a frame of its own; the
+tables are .8 m high for people on chairs, and these people sit on the floor; the bookcases are straight and boarded, against walls that are round.
+"""
+import math
+
+import numpy as np
+
+from lite import cover, craft, wares, works
+from lite.mesh import Mesh
+
+unit, TAU = craft.unit, math.tau
+Z = np.array([0, 0, 1.])
+
+
+def V(*q): return np.array(q, float)
+
+
+def spin(a): return V(math.cos(a), math.sin(a), 0)
+
+
+def _pole(m, P, a, b, r=.035, seed=0, **k): works.pole(m, a, b, r, P.wood, seed=seed, sides=k.pop("sides", 6), **k)
+
+
+def _tie(m, P, at, axis, w=.10, h=.10, n=3, r=.011): craft.turns(m, at, axis, w, h, n, r, P.fibre)
+
+
+def reed_top(m, P, x0, x1, y0, y1, z, seed=0, r=.030, age=.15, along="x"):
+    """A top of canes laid side by side and sewn: a shelf's, a counter's, a bench's. Drawn as one ribbed sheet with real ends."""
+    st = P.fibre
+    S = (lambda u, t: V(x0+(x1-x0)*u, y0+(y1-y0)*t, z)) if along == "x" else (lambda u, t: V(x1-(x1-x0)*t, y0+(y1-y0)*u, z))
+    cover.skin(m, S, st, "reed", (0, 0, 1), wide=2., col=P.age(age)*.95, seed=seed)
+    cover.skin(m, lambda u, t: S(u, t)-Z*2*r, st, "reed", (0, 0, -1), wide=2., col=P.age(age)*.4, seed=seed)
+    c = [V(x0, y0, z), V(x1, y0, z), V(x1, y1, z), V(x0, y1, z)]
+    for i in range(4):
+        a, b = c[i], c[(i+1) % 4]
+        o = np.cross(unit(b-a), Z)
+        va, vb = st.v("reed", .1), st.v("reed", .1+.12)
+        craft._quad(m, st.mat, [a-Z*2*r, b-Z*2*r, b, a], [(0, va), (np.linalg.norm(b-a)/2, va), (np.linalg.norm(b-a)/2, vb), (0, vb)], P.age(age)*.7, [o]*4)
+    for a, b in ((c[0], c[1]), (c[3], c[2])) if along == "x" else ((c[0], c[3]), (c[1], c[2])):
+        pass
+
+
+def hearth(P, r=.62, seed=0, stones=0, pot=True):
+    """A clay bowl of a hearth, ringed and cracked, its bed .20 up; a three-legged crane over it to hang a pot from. The fire is a row: kind cook, width 2*r*.62."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    n = 18
+    prof = [(1.16, 0.), (1.13, .16), (1.02, .25), (.90, .26), (.80, .22), (.70, .13), (.40, .10), (0., .10)]
+    G = np.array([[spin(a)*q*r*(1+.03*math.sin(3*a+seed)+.012*g.normal())+Z*z for a in np.linspace(0, TAU, n+1)] for q, z in prof])
+    G[:, -1] = G[:, 0]
+    col = np.array([.80, .95, 1.05, .82, .48, .20, .12, .10])[:, None]*np.ones(n+1)
+    run = np.r_[0, np.cumsum([abs(a[0]-b[0])*r+abs(a[1]-b[1]) for a, b in zip(prof, prof[1:])])]
+    m.grid(P.earth, G, np.array([[(j/n*2, s/1.5) for j in range(n+1)] for s in run]), col, True)
+    for i in range(5):                                      # charred ends of what burns
+        a = i*TAU/5+g.uniform(-.2, .2)
+        _pole(m, P, spin(a)*r*.66+Z*.16, spin(a+.5)*r*.08+Z*.22, .036, i, sides=6, col=.16)
+    if pot:
+        top = Z*1.52
+        for a in (.3, .3+TAU/3, .3+2*TAU/3):
+            _pole(m, P, spin(a)*(r*1.16+.14), top-spin(a)*.06+Z*.12, .030, int(a*9))
+        craft.bind(m, top, Z, .075, 4, P.fibre, .014)
+        craft.rope(m, [top-Z*.05, Z*1.02], .011, P.fibre, sides=4)
+        craft.bent(m, [Z*1.04, Z*.95+V(.03, 0, 0), Z*.90, Z*.93-V(.04, 0, 0)], .016, .016, P.wood, "beam1", up=(0, 1, 0), arris=.003)
+    m.solid((0, 0, .12), (r*1.9, r*1.9, .24))
+    return m
+
+
+def berth(P, l=2.1, w=.95, h=.42, seed=0, net=False):
+    """A sleeping bench of canes on a bound frame, its bedding a mat and a rolled end to lay a head on. Lies along x, head at -x, its front to -y. Lie at z = h+.05."""
+    m = Mesh()
+    for x in np.linspace(-l/2+.08, l/2-.08, 3):
+        for y in (-w/2+.07, w/2-.07):
+            _pole(m, P, (x, y, 0), (x, y, h-.03), .040, seed+int(x*9+y*5))
+    for y in (-w/2+.07, w/2-.07):
+        _pole(m, P, (-l/2-.06, y, h-.09), (l/2+.06, y, h-.09), .036, seed+3)
+        for x in np.linspace(-l/2+.08, l/2-.08, 3):
+            _tie(m, P, V(x, y, h-.09), Z, .13, .12)
+    reed_top(m, P, -l/2, l/2, -w/2, w/2, h, seed, along="y")
+    X = lambda u, t: V(-l/2+.10+(l-.2)*u, -w/2+.03+(w-.06)*t, h+.035+.012*math.sin(9*u+seed)*math.sin(5*t))
+    cover.skin(m, X, P.fibre, "mat", (0, 0, 1), wide=.5, high=.3, col=P.age(.05)*.92, seed=seed)
+    cover.skin(m, lambda u, t: V(-l/2+.10+(l-.2)*u, -w/2+.03, h+.035*t), P.fibre, "cane", (0, -1, 0), wide=2., col=P.age(.2)*.6)
+    cover.bundle(m, [V(-l/2+.24, -w/2+.14, h+.11), V(-l/2+.24, w/2-.14, h+.11)], .088, P.fibre, tie=.34, sides=7, seed=seed, col=P.age(.1), rope=.010, row="mat")
+    m.solid((0, 0, h/2+.02), (l, w, h+.04))
+    return m, [dict(role="berth", size=[l, w, 1.2], z=h+.05, head="left")]
+
+
+def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15):
+    """A seat for a row of people: three bundles of reed bound to a frame, worn hollow. Along x, its front to -y. Sit at z = h."""
+    m = Mesh()
+    for i, y in enumerate((-w/3, 0, w/3)):
+        cover.bundle(m, [V(-l/2, y, h-.10), V(0, y, h-.115), V(l/2, y, h-.10)], .105, P.fibre, tie=.46, sides=7, seed=seed+i, col=P.age(age+.1*(i == 1)), rope=.012, brush=(True, True))
+    for x in np.linspace(-l/2+.22, l/2-.22, max(2, round(l/1.1))):
+        for s in (-1, 1):
+            _pole(m, P, (x, s*(w/2-.05), 0), (x, s*(w/2-.07), h-.12), .038, seed+int(x*9))
+        _pole(m, P, (x, -w/2-.04, h-.215), (x, w/2+.04, h-.215), .034, seed)
+    m.solid((0, 0, h/2), (l, w, h))
+    return m, [dict(role="seat", size=[l, w, 1.1], z=h)]
+
+
+def low_table(P, l=1.5, w=.80, h=.34, seed=0, round=False):
+    """A table for people who sit on the floor: canes on two hoops, or a round one on a drum of bound reed."""
+    m = Mesh()
+    if round:
+        cover.bundle(m, [V(0, 0, 0), V(0, 0, h-.04)], w*.30, P.fibre, tie=.22, sides=9, seed=seed, col=P.age(.2), rope=.014)
+        ring = [spin(a)*w/2+Z*(h-.035) for a in np.linspace(0, TAU, 15)]
+        cover.bundle(m, ring, .035, P.fibre, tie=.4, sides=5, seed=seed, col=P.age(.1), rope=.008)
+        for z, s in ((h, 1), (h-.05, -1)):
+            q = [spin(a)*w/2*.97+Z*z for a in np.linspace(0, TAU, 14, endpoint=False)]
+            q = q if s > 0 else q[::-1]
+            m.poly(P.fibre.mat, q, [(.4+p[0]/2, P.fibre.v("cane", .5+p[1]/w*.9)) for p in q], P.age(.1)*(.95 if s > 0 else .4))
+        m.solid((0, 0, h/2), (w*.75, w*.75, h))
+        return m, [dict(role="top", size=[w*.70, w*.70, .6], z=h)]
+    for x in (-l/2+.18, l/2-.18):
+        L = [V(x, y*w/2, h-.05-(h-.09)*(abs(y)**5)) for y in np.linspace(-1, 1, 9)]
+        craft.bent(m, L, .055, .055, P.wood, "beam0", up=(1, 0, 0), arris=.012, seed=seed)
+    for y in (-w*.30, w*.30):
+        _pole(m, P, (-l/2+.04, y, h-.075), (l/2-.04, y, h-.075), .024, seed)
+    reed_top(m, P, -l/2, l/2, -w/2, w/2, h, seed)
+    m.solid((0, 0, h/2), (l, w, h))
+    return m, [dict(role="top", size=[l, w, .6], z=h)]
+
+
+def counter(P, l=2.2, w=.62, h=.92, seed=0, painted=False):
+    """A trader's counter: a wall of upright bundles, a top of canes, a shelf behind at knee height. Its buyer stands at -y."""
+    m = Mesh()
+    n = max(3, round(l/.30))
+    for i in range(n):
+        x = -l/2+l*(i+.5)/n
+        cover.bundle(m, [V(x, -w/2+.12, 0), V(x, -w/2+.12, h-.06)], .145, P.fibre, tie=.40, sides=7, seed=seed+i, col=P.age(.10+.2*(i % 3 == 1)), rope=.012, brush=(False, False))
+    for x in (-l/2+.06, l/2-.06):
+        _pole(m, P, (x, w/2-.07, 0), (x, w/2-.07, h-.05), .042, seed)
+    for y in (-w/2+.10, w/2-.07):
+        _pole(m, P, (-l/2-.10, y, h-.085), (l/2+.10, y, h-.085), .036, seed+2)
+    reed_top(m, P, -l/2-.06, l/2+.06, -w/2-.05, w/2, h, seed)
+    reed_top(m, P, -l/2+.04, l/2-.04, -w/2+.28, w/2-.04, .40, seed+1)
+    m.solid((0, -w/2+.12, h/2-.02), (l, .28, h-.05))
+    m.solid((0, 0, h-.03), (l+.12, w+.05, .06))
+    m.solid((0, .12, .37), (l-.1, w-.34, .06))
+    return m, [dict(role="top", size=[l, w-.05, .7], z=h), dict(id="under", role="top", size=[l-.15, w-.36, .42], z=.40, at=[0, .12])]
+
+
+def hung_shelf(P, l=1.3, w=.34, drop=1.3, tiers=2, gap=.44, seed=0):
+    """Shelves of cane hung on four ropes from the frame overhead: its top knots at z = 0, its shelves below. Along x."""
+    m, spots = Mesh(), []
+    for i in range(tiers):
+        z = -drop+gap*i
+        reed_top(m, P, -l/2, l/2, -w/2, w/2, z, seed+i, r=.022)
+        for x in (-l/2+.10, l/2-.10):
+            _pole(m, P, (x, -w/2-.05, z-.065), (x, w/2+.05, z-.065), .020, seed)
+        m.solid((0, 0, z-.025), (l, w, .05))
+        spots.append(dict(id=f"tier{i}", role="top", size=[l-.08, w-.04, gap-.10 if i < tiers-1 else .5], z=z))
+    for x in (-l/2+.10, l/2-.10):
+        for y in (-w/2-.02, w/2+.02):
+            craft.rope(m, [V(x*.86, y*.4, .02), *[V(x, y, -drop+gap*i-.06) for i in range(tiers)][::-1]], .010, P.fibre, sides=4, tail=True)
+            for i in range(tiers):
+                craft.bind(m, V(x, y, -drop+gap*i-.03), Z, .012, 2, P.fibre, .009, sides=5)
+    return m, spots
+
+
+def round_shelf(P, R, a0, a1, zs=(.45, .95, 1.45, 1.95), deep=.30, seed=0, radius=None, ladder=False):
+    """Shelves bent to a round wall of radius R from angle a0 to a1: canes on brackets, one board over another. radius(z): the wall's own radius at a height."""
+    m, spots = Mesh(), []
+    rad = radius or (lambda z: R)
+    n = max(3, round((a1-a0)*R/.55))
+    A = np.linspace(a0, a1, n+1)
+    F = P.fibre
+    for k, z in enumerate(zs):
+        r1 = rad(z)-.04
+        r0 = r1-deep
+        for lo, hi, s, c in ((r0, r1, 1, .95), (r0, r1, -1, .4)):
+            G = np.array([[spin(a)*r+Z*(z-(0 if s > 0 else .045)) for a in A] for r in (lo, hi)])
+            UV = np.array([[((a-a0)*R/2, v) for a in A] for v in (F.v("reed", .08), F.v("reed", .92))])
+            m.grid(F.mat, G, UV, P.age(.15)*c, True, flip=s > 0)
+        G = np.array([[spin(a)*r0+Z*(z-d) for a in A] for d in (.045, 0)])
+        m.grid(F.mat, G, np.array([[((a-a0)*R/2, v) for a in A] for v in (F.v("reed", .1), F.v("reed", .22))]), P.age(.1)*.8, True)
+        cover.bundle(m, [spin(a)*(r0+.01)+Z*(z-.03) for a in A], .024, F, tie=.5, sides=5, seed=seed+k, col=P.age(.05), rope=.007)
+        for i, (a, b) in enumerate(zip(A, A[1:])):
+            c = (a+b)/2
+            p = spin(c)*(r0+r1)/2
+            m.solid(p+Z*(z-.025), (2*r1*math.sin((b-a)/2)+.02, deep, .05), c+math.pi/2)
+            up = (zs[k+1]-z-.08) if k+1 < len(zs) else .42
+            spots.append(dict(id=f"{k}-{i}", role="top", at=[float(p[0]), float(p[1])], yaw=c-math.pi/2, size=[round(2*r0*math.sin((b-a)/2)-.02, 3), round(deep-.05, 3), round(up, 3)], z=z))
+    for a in A:
+        L = [spin(a)*(rad(z)-.04-deep-.015)+Z*z for z in np.linspace(0, zs[-1]+.30, 7)]
+        for p, q in zip(L, L[1:]):
+            _pole(m, P, p-unit(q-p)*.02, q+unit(q-p)*.02, .026, seed, sides=5, caps=(False, False))
+        for z in zs:
+            _tie(m, P, spin(a)*(rad(z)-.05-deep)+Z*(z-.03), Z, .09, .09, 2, .009)
+    return m, spots
+
+
+def ring_shelf(P, R, z, wide=.95, a0=0., a1=TAU, seed=0, posts=True, rail=.0, tread=True, bays=None):
+    """A ledge round the inside of a round wall, at any height: where a family sleeps, or the gallery under a roof. Walked on. z is its top."""
+    m = Mesh()
+    n = bays or max(5, round((a1-a0)*R/1.5))
+    A = np.linspace(a0, a1, 2*n+1)
+    F, r1, r0 = P.fibre, R-.03, R-wide
+    for s, c in ((1, .86), (-1, .42)):
+        G = np.array([[spin(a)*r+Z*(z-(0 if s > 0 else .07)) for a in A] for r in (r0, r1)])
+        k = max(1, round(wide/F.tall("reed")))
+        G = np.array([[spin(a)*(r0+(r1-r0)*j/k)+Z*(z-(0 if s > 0 else .07)) for a in A] for j in range(k+1)])
+        m.grid(F.mat, G, np.array([[((a-a0)*R/2, F.v("reed", .06+.88*abs((j+1) % 2-1 if j % 2 else 1))) for a in A] for j in range(k+1)]) if False else np.array([[((a-a0)*R/2, F.v("reed", .06 if j % 2 else .94)) for a in A] for j in range(k+1)]), P.age(.2)*c, True, flip=s > 0)
+    cover.bundle(m, [spin(a)*r0+Z*(z-.035) for a in A], .075, F, tie=.55, sides=7, seed=seed, col=P.age(.1), rope=.014)
+    for i in range(n+1 if a1-a0 < TAU-.01 else n):
+        a = a0+(a1-a0)*i/n
+        _pole(m, P, spin(a)*(r0-.02)+Z*(z-.13), spin(a)*(r1+.06)+Z*(z-.13), .050, seed+i)
+        if posts:
+            _pole(m, P, spin(a)*(r0+.05), spin(a)*(r0+.05)+Z*(z-.10), .055, seed+i, sides=7)
+            _tie(m, P, spin(a)*(r0+.05)+Z*(z-.13), Z, .15, .17, 4, .013)
+            m.solid(spin(a)*(r0+.05)+Z*z/2, (.13, .13, z))
+        else:
+            _pole(m, P, spin(a)*(r1+.02)+Z*(z-.85), spin(a)*(r0+.18)+Z*(z-.16), .040, seed+i)
+        if rail:
+            _pole(m, P, spin(a)*(r0+.01)+Z*(z-.05), spin(a)*(r0-.01)+Z*(z+rail+.06), .032, seed+i)
+    if rail:
+        for h in (rail, rail*.5):
+            craft.rope(m, [spin(a)*r0+Z*(z+h-(.03 if i % 2 else 0)) for i, a in enumerate(A)], .016, F, sides=4, tail=False)
+    for a, b in zip(A, A[1:]):
+        c = (a+b)/2
+        m.solid(spin(c)*(r0+r1)/2+Z*(z-.05), (2*r1*math.sin((b-a)/2)+.03, wide, .10), c+math.pi/2)
+    return m
+
+
+def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, rail=True, inside=True, step=.205, reach=.0):
+    """A stair that winds round a round wall from the floor to h, from angle a0 through `turn`. radius(z): the wall it hugs. inside: on the wall's inner face, else on
+    its outer one. Treads of split trunk on a bent string; a rope to hold."""
+    m = Mesh()
+    n = max(3, round(h/step))
+    A = [a0+turn*(i+.5)/n for i in range(n)]
+    hold = []
+    rad = radius or (lambda z: r0)
+    for i, a in enumerate(A):
+        z = h*(i+1)/n
+        w = rad(z)
+        lo, hi = (w-wide, w+.03) if inside else (w-.05, w+wide)
+        d = abs(turn)/n*(lo+hi)/2*1.28
+        craft.member(m, spin(a)*lo+Z*(z-.035), spin(a)*hi+Z*(z-.035), max(.26, d), .07, P.wood, f"board{i % 4}", arris=.010, seed=seed+i, col=.84+.1*(i % 3 == 0))
+        c = spin(a)*(lo+hi)/2
+        m.solid(c+Z*(z-.10), (max(.26, d)+.04, wide, .20), a+math.pi/2)
+        e = lo if inside else hi
+        q = spin(a)*(e+(.05 if inside else -.05))
+        if i % 3 == 1:
+            _pole(m, P, q+Z*(0 if i < 9 and inside else z-.55 if not inside else 0), q+Z*(z+.95), .036, seed+i)
+            hold.append(q+Z*(z+.90))
+        if not inside and i % 2 == 0:
+            _pole(m, P, spin(a)*(w-.02)+Z*(z-.80), spin(a)*(hi-.12)+Z*(z-.08), .040, seed+i)
+    for s in ((.05, -.12), ):
+        L = [spin(a)*((rad(h*(i+1)/n)-wide+s[0]) if inside else (rad(h*(i+1)/n)+wide-s[0]))+Z*(h*(i+1)/n+s[1]) for i, a in enumerate(A)]
+        craft.bent(m, L, .09, .11, P.wood, "beam0", up=(0, 0, 1), arris=.015, seed=seed)
+    if rail:
+        for p, q in zip(hold, hold[1:]):
+            craft.rope(m, craft.sag(p, q, .05, 4), .017, P.fibre, sides=5, tail=False)
+    return m, A[-1]+turn/n*.5
+
+
+def ledge(P, R, r, z=0., seed=0, gap=None):
+    """The dry floor round open water in a round room: canes on a ring of short piles, a bound lip, its underside dark. R the wall, r the water's edge."""
+    m = Mesh()
+    n = max(10, round(TAU*R/1.0))
+    A = np.linspace(0, TAU, n+1)
+    F = P.fibre
+    for s, c in ((1, .80), (-1, .28)):
+        k = max(1, round((R-r)/F.tall("reed")))
+        G = np.array([[spin(a)*(r+(R+.05-r)*j/k)+Z*(z-(0 if s > 0 else .10)) for a in A] for j in range(k+1)])
+        m.grid(F.mat, G, np.array([[(a*R/2, F.v("reed", .06 if j % 2 else .94)) for a in A] for j in range(k+1)]), P.age(.3)*c, True, flip=s > 0)
+    cover.bundle(m, [spin(a)*(r+.02)+Z*(z-.03) for a in A], .12, F, tie=.6, sides=7, seed=seed, col=P.age(.2), rope=.018)
+    for i in range(0, n, 2):
+        _pole(m, P, spin(A[i])*(r+.10)+Z*(z-2.6), spin(A[i])*(r+.08)+Z*(z-.10), .075, seed+i, tide=z-.35)
+    for a, b in zip(A, A[1:]):
+        c = (a+b)/2
+        m.solid(spin(c)*(r+R)/2+Z*(z-.10), (2*R*math.sin((b-a)/2)+.03, R-r+.1, .20), c+math.pi/2)
+    return m
+
+
+def hammock(P, l=2.3, drop=.55, w=.80, seed=0, row="cane"):
+    """A woven sling between two points l apart along x, its ends at z = 0; nobody's in it. Its lowest is at -drop."""
+    m = Mesh()
+    X = lambda u, t: V((u-.5)*l*.80, (t-.5)*w*math.sin(math.pi*(.12+.76*u))*(1-.25*math.cos(TAU*u)), -.10-(drop-.10)*math.sin(math.pi*(.06+.88*u))+.30*(2*t-1)**2*math.sin(math.pi*u))
+    for s in (1, -1):
+        cover.skin(m, lambda u, t: X(u, t)+Z*.008*s, P.fibre, row, (0, 0, s), wide=.22, high=.18, col=P.age(.15)*(.95 if s > 0 else .6), seed=seed)
+    for e in (0, 1):
+        q = V((e-.5)*l, 0, 0)
+        for t in np.linspace(.02, .98, 6):
+            craft.rope(m, [q, X(e, t)], .007, P.fibre, sides=3, tail=False)
+        craft.bind(m, q, V(1, 0, 0), .026, 3, P.fibre, .012)
+    for t in (0., 1.):
+        craft.rope(m, [X(u, t) for u in np.linspace(0, 1, 9)], .014, P.fibre, sides=4, tail=False)
+    return m
+
+
+# ------------------------------------------------------------------------------------------------ out of doors
+def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean=True):
+    """A drying rack: two frames that lean together, and rails between them, row over row, with split fish on each. kind 'trunk': whole trunks, twice as tall, for meat.
+    The fish on it are the maker's catch and nobody's to take; loose ones are goods."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    r = .085 if kind == "trunk" else .042
+    ends = np.linspace(-l/2, l/2, max(2, round(l/2.4)+1))
+    for x in ends:
+        for s in (-1, 1):
+            _pole(m, P, V(x+g.uniform(-.05, .05), s*depth/2, -.35), V(x, -s*.13, h+.28), r*g.uniform(.9, 1.1), seed+int(x*5)+s, sides=7)
+        craft.bind(m, V(x, 0, h*1.0), V(1, 0, 0), r*2.0, 4, P.fibre, .018)
+    y_at = lambda z, s: s*(depth/2-(depth/2+.13)*(z+.35)/(h+.63))
+    _pole(m, P, (-l/2-.25, 0, h+.12), (l/2+.25, 0, h+.12), r*.9, seed+4)
+    for k in range(rows):
+        z = h*(.34+.62*(k+.3)/rows)
+        for s in (-1, 1):
+            y = y_at(z, s)+s*r*1.3
+            _pole(m, P, (-l/2-.18, y, z), (l/2+.18, y, z+g.uniform(-.03, .03)), r*.62, seed+k)
+            for x in ends:
+                _tie(m, P, V(x, y-s*r*.6, z), (1, 0, 0), r*4, r*3, 3, .012)
+            if fish:
+                x = -l/2+.12
+                while x < l/2-.08:
+                    if g.random() < .84:
+                        (split_fish if kind != "trunk" else haunch)(m, P, V(x, y, z-r*.5), g.uniform(.34, .50) if kind != "trunk" else g.uniform(.7, 1.15), g.uniform(-.25, .25)+(0 if s < 0 else math.pi), g)
+                    x += g.uniform(.15, .24) if kind != "trunk" else g.uniform(.34, .60)
+    for x in ends:
+        m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))
+    m.solid((0, 0, h*.62), (l, depth*.45, h*.5))
+    return m
+
+
+def split_fish(m, P, at, l, yaw, g):
+    """One fish opened flat and hung by its tail: two leaves of flesh, bent. 14 triangles."""
+    c, s = math.cos(yaw), math.sin(yaw)
+    R = lambda x, y, z: at+V(c*x-s*y, s*x+c*y, z)
+    w = l*.17
+    tone = V(.74, .56, .40)*g.uniform(.65, 1.05)
+    v = P.skin.v
+    prof = [(0, .16), (-.12, .34), (-.45, 1.), (-.78, .82), (-1., .12)]
+    b = g.uniform(.03, .10)
+    for q in (-1, 1):
+        for (z0, k0), (z1, k1) in zip(prof, prof[1:]):
+            p = [R(0, -.02, z0*l), R(q*w*k0, b*k0*-1, z0*l), R(q*w*k1, b*k1*-1, z1*l), R(0, -.02, z1*l)]
+            uv = [(z0*l, v("hide", .4)), (z0*l, v("hide", .4+.1*k0)), (z1*l, v("hide", .4+.1*k1)), (z1*l, v("hide", .4))]
+            n = unit(np.cross(p[1]-p[0], p[3]-p[0])+1e-9)
+            for d, t in ((1, 1.), (-1, .62)):
+                craft._quad(m, P.skin.mat, [e+n*d*.003 for e in p], uv, [tone*t*.55, tone*t, tone*t, tone*t*.55], [n*d]*4)
+
+
+def haunch(m, P, at, l, yaw, g):
+    """A joint of meat on its cord, dark and dry."""
+    a = at-Z*.10
+    craft.rope(m, [at+Z*.04, a], .010, P.fibre, sides=3, tail=False)
+    q = spin(yaw)*.06
+    cover.bundle(m, [a, a-Z*l*.22+q*.3, a-Z*l*.55+q, a-Z*l*.86+q*.8, a-Z*l], [.030, .055, .135*l+.03, .15*l+.02, .04], P.skin, tie=2, sides=7, row="hide", col=V(.34, .15, .11)*g.uniform(.7, 1.3), rope=0, pinch=.97, seed=int(g.integers(999)))
+
+
+def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
+    """Shells, bones or clay bells on cords from a rail along x at z = 0: they knock together in the wind."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    _pole(m, P, (-wide/2-.1, 0, 0), (wide/2+.1, 0, 0), .026, seed)
+    for i in range(n):
+        x = -wide/2+wide*i/(max(1, n-1))
+        k = l*g.uniform(.45, 1.)
+        craft.rope(m, [V(x, 0, -.02), V(x, 0, -k)], .006, P.fibre, sides=3, tail=False)
+        z = .22
+        while z < k:
+            p, a = V(x, 0, -z), g.uniform(0, TAU)
+            if what == "bell":
+                h = .13*g.uniform(.8, 1.2)
+                m.lathe(P.goods.mat, p-Z*h, [(h*.52, 0), (h*.46, h*.22), (h*.36, h*.62), (h*.20, h*.95), (.004, h)], n=8, col=.95)
+                m.lathe(P.goods.mat, p-Z*h, [(.004, h*.8), (h*.40, h*.1), (h*.52, 0)], n=8, col=.25)
+                z += .30
+            elif what == "bone":
+                d = spin(a)*.10*g.uniform(.6, 1.2)
+                cover.bundle(m, [p-d, p, p+d+Z*.02], .014, P.skin, tie=1, sides=5, row="bone", col=(.95, .9, .8), rope=0, pinch=.9)
+                z += .20
+            else:
+                k_, o, c = .075*g.uniform(.8, 1.3), spin(a), int(g.integers(5))
+                s = np.cross(o, Z)
+                fan = [p-Z*k_*2.1*math.cos(q)+s*k_*1.5*math.sin(q)*1.0+o*.012*math.cos(3*q) for q in np.linspace(-1.35, 1.35, 6)]
+                for q0, q1, t0, t1 in zip(fan, fan[1:], np.linspace(-.46, .46, 6), np.linspace(-.46, .46, 6)[1:]):
+                    uv = [((c+.5)/5, P.skin.v("shell", .06)), ((c+.5+t0)/5, P.skin.v("shell", .9-.5*abs(t0))), ((c+.5+t1)/5, P.skin.v("shell", .9-.5*abs(t1)))]
+                    for d in (1, -1):
+                        t = [p+o*.002*d, q0+o*.002*d, q1+o*.002*d]
+                        ok = np.cross(t[1]-t[0], t[2]-t[0]) @ (o*d) > 0
+                        m.tris(P.skin.mat, t if ok else [t[0], t[2], t[1]], uv if ok else [uv[0], uv[2], uv[1]], .95 if d > 0 else .7)
+                z += .19
+    return m
+
+
+def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
+    """The mark a village is steered by: a tall mast, a yard hung with shell and dyed cloth, a tuft at its head."""
+    m = Mesh()
+    works.pole(m, (0, 0, -1.6), (0, 0, h), .13, P.wood, seed=seed, sides=8, taper=.6)
+    y = h*.80
+    _pole(m, P, (-1.5, .12, y-.10), (1.5, .12, y+.16), .055, seed+1)
+    craft.lashing(m, V(0, .05, y+.03), Z, .26, .30, 5, .018, P.fibre)
+    for i, x in enumerate((-1.35, 1.35)):
+        craft.rope(m, craft.sag(V(0, 0, h-.3), V(x, .12, y+.05+.08*np.sign(x)), .1, 5), .014, P.fibre, sides=4)
+        m.add(strings(P, 4, 1.8, .55, seed+i), (x*.80, .13, y-.10+.09*np.sign(x)))
+    for i, (x, w, l) in enumerate(((-.38, .46, 2.3), (.36, .50, 1.9))):
+        q = [V(x-w/2, .16, y-.02), V(x+w/2, .16, y-.02), V(x+w/2+.05, .22, y-l), V(x-w/2+.02, .20, y-l)]
+        m.add(wares.cloth([q[3], q[2], q[1], q[0]], P.cloth, cloth_row if i else "red", sag=.05, hem="raw", torn=.3, seed=seed+i))
+    cover.bundle(m, [V(0, 0, h-.4), V(0, 0, h+.35)], .16, P.fibre, tie=.4, sides=7, seed=seed, col=P.age(.05), brush=(True, True), rope=.016)
+    for i in range(3):
+        a = i*TAU/3+.4
+        _pole(m, P, spin(a)*.85+Z*-.1, spin(a)*.06+Z*1.5, .06, seed+i)
+    craft.bind(m, Z*1.4, Z, .19, 5, P.fibre, .022)
+    m.solid((0, 0, h/2), (.3, .3, h))
+    return m
+
+
+def lamp(P, hang="rope", drop=.5, seed=0, s=.8):
+    """This people's lamp: a gourd of woven cane round a warm pane. Returns its mesh and its fire rows."""
+    return wares.lantern("gourd", hang, P.metal, P.glass, P.fibre, P.wood, s=s, drop=drop)
+
+
+def float_lamp(P, seed=0):
+    """A lamp on a raft a hand wide, moored low on the water: z = 0 is the water."""
+    m = Mesh()
+    for y in (-.19, 0, .19):
+        cover.bundle(m, [V(-.42, y, .04), V(.42, y, .04)], .105, P.fibre, tie=.35, sides=6, seed=seed+int(y*10), col=P.age(.3), rope=.012, brush=(True, True))
+    for a in range(4):
+        q = spin(a*TAU/4+TAU/8)
+        _pole(m, P, q*.21+Z*.06, q*.05+Z*.92, .018, a, sides=5)
+    craft.bind(m, Z*.88, Z, .055, 3, P.fibre, .012)
+    l, f = wares.lantern("gourd", "rope", P.metal, P.glass, P.fibre, P.wood, s=.9, drop=.12)
+    m.add(l, (0, 0, .82))
+    return m, [dict(q, at=[q["at"][0], q["at"][1], q["at"][2]+.82]) for q in f]
+
+
+def net(P, w=2.6, h=1.7, seed=0, floats=True, posts=True):
+    """A net hung out to dry between two poles, along x: a sagging mesh of cords with floats of bark along its head."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    if posts:
+        for x in (-w/2-.05, w/2+.05):
+            _pole(m, P, (x, 0, -.35), (x+g.uniform(-.04, .04), 0, h+.18), .042, seed+int(x*3))
+    X = lambda u, t: V((u-.5)*w, .16*math.sin(math.pi*u)*(1-t)+.05*math.sin(9*u+6*t), h*(t-.0)-.42*math.sin(math.pi*u)*t**2+.12)
+    n, k = round(w/.17), round(h/.17)
+    for i in range(-k, n+1):
+        for s in (1, -1):
+            L = []
+            for j in range(0, k+1, 2):
+                u = (i+j)/n if s > 0 else 1-(i+j)/n
+                if -.001 <= u <= 1.001:
+                    L.append(X(np.clip(u, 0, 1), j/k))
+            if len(L) > 1:
+                craft.rope(m, L, .005, P.fibre, sides=3, col=.7, tail=False)
+    craft.rope(m, [X(u, 1) for u in np.linspace(0, 1, 11)], .015, P.fibre, sides=4)
+    craft.rope(m, [X(u, 0) for u in np.linspace(0, 1, 9)], .012, P.fibre, sides=3)
+    if floats:
+        for u in np.linspace(.06, .94, 7):
+            p = X(u, 1)
+            craft.turned(m, p-V(.07, 0, 0), (1, 0, 0), [(0, .03), (.03, .055), (.11, .055), (.14, .03)], P.wood, "beam1", sides=6, col=1.1)
+    return m
+
+
+def creel(P, h=1.0, r=.32, seed=0, lie=False):
+    """An eel trap: a long basket with a throat, of withies that flare at the mouth. Stands on its mouth, or lies along x."""
+    m = Mesh()
+    prof = [(1.08, 0), (.92, .12), (.80, .35), (.72, .62), (.50, .86), (.26, .97), (.24, 1.05)]
+    T = Mesh()
+    for k in range(12):
+        L = [spin(k*TAU/12+.10*z)*q*r+Z*z*h for q, z in prof]
+        craft.rope(T, L, .010, P.fibre, "bark", sides=3, tail=False)
+    for q, z in prof[1:6]:
+        craft.rope(T, [spin(a)*q*r*1.01+Z*z*h for a in np.linspace(0, TAU, 13)], .013, P.fibre, "bark", sides=4, col=.9, tail=False)
+    for z0, z1 in ((.12, .35), (.35, .62), (.62, .86)):
+        a, b = (np.interp(z, [p[1] for p in prof], [p[0] for p in prof])*r*.97 for z in (z0, z1))
+        for s in (1, -1):
+            cover.skin(T, lambda u, t: spin(u*TAU)*(a+(b-a)*t)*(1 if s > 0 else .97)+Z*(z0+(z1-z0)*t)*h, P.fibre, "cane", lambda u, t: spin(u*TAU)*s, wide=.28, col=P.age(.3)*(.8 if s > 0 else .3), seed=seed)
+    cover.bundle(T, [spin(a)*1.08*r for a in np.linspace(0, TAU, 13)], .030, P.fibre, tie=.3, sides=5, col=P.age(.2), rope=.008)
+    if not lie:
+        m.add(T)
+        m.solid((0, 0, h/2), (r*1.5, r*1.5, h))
+        return m
+    R = np.array([[0, 0, 1.], [0, 1, 0], [-1., 0, 0]])
+    for mat, rows in T.parts.items():
+        for p, uv, c, n in rows:
+            m._put(mat, p @ R.T+V(-h/2, 0, r*.86), uv, c, n @ R.T)
+    m.solid((0, 0, r*.7), (h, r*1.5, r*1.4))
+    return m
+
+
+def drying_mat(P, l=2.4, w=1.6, what="rice", seed=0):
+    """A mat on the ground with something spread to dry on it, raked into ridges, a bare corner where somebody has begun to gather it."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    cover.mat_over(m, [(-l/2, w/2, .02), (l/2, w/2, .02), (l/2, -w/2, .02), (-l/2, -w/2, .02)], P.fibre, fringe=.10, seed=seed)
+    st = P.goods
+    n, k = max(6, round(l/.22)), max(5, round(w/.16))
+    X = np.linspace(-l/2+.14, l/2-.14, n+1)
+    Y = np.linspace(-w/2+.12, w/2-.12, k+1)
+    H = np.array([[max(-.02, (.045+.022*math.cos(j*math.pi)+.012*g.normal())*min(1, 6*min((x+l/2-.14)/l, (l/2-.14-x)/l)+.0)*min(1, 5*min(j/k, 1-j/k))*(0 if x > l*.22 and Y[j] > w*.12 else 1)-.004) for x in X] for j in range(k+1)])
+    G = np.array([[V(x, Y[j], .045+H[j, i]) for i, x in enumerate(X)] for j in range(k+1)])
+    q = wares.heap(st, what, .3, .1, n=5, most=1, seed=seed).parts[st.mat][0][1].reshape(-1, 2)          # where its heap is painted
+    u0, u1, v0, v1 = q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max()
+    UV = np.array([[(u0+(u1-u0)*(.06+.88*abs((i*.45) % 2-1)), v0+(v1-v0)*(.06+.88*abs((j*.45) % 2-1))) for i in range(n+1)] for j in range(k+1)])
+    m.grid(st.mat, G, UV, V(.95, .80, .52) if what == "rice" else V(.86, .76, .62), True)
+    return m
+
+
+def shade(P, l=2.8, w=2.2, h=2.45, seed=0):
+    """A mat on four poles, higher at the front (-y): a stall's roof, a place to mend nets."""
+    m = Mesh()
+    top = {-1: h+.18, 1: h-.16}
+    for x in (-l/2, l/2):
+        for s in (-1, 1):
+            _pole(m, P, (x*1.02, s*w/2, -.3), (x*.98, s*w/2, top[s]+.10), .046, seed+int(x*3)+s, sides=7)
+            _tie(m, P, V(x, s*w/2, top[s]-.02), Z, .13, .13, 4, .013)
+            m.solid((x, s*w/2, h/2), (.12, .12, h))
+        _pole(m, P, (x, -w/2-.25, top[-1]+.02), (x, w/2+.2, top[1]-.02), .034, seed+5)
+    for s in (-1, 0, 1):
+        z = (top[-1]*(1-s)+top[1]*(1+s))/2+.045
+        _pole(m, P, (-l/2-.25, s*w/2, z), (l/2+.25, s*w/2, z), .034, seed+7+s)
+    q = [(-l/2-.2, w/2+.25, top[1]+.06), (l/2+.2, w/2+.25, top[1]+.06), (l/2+.2, -w/2-.35, top[-1]+.12), (-l/2-.2, -w/2-.35, top[-1]+.12)]
+    cover.mat_over(m, q, P.fibre, sag=.10, fringe=.22, seed=seed)
+    return m
+
+
+def paddles(P, n=3, seed=0):
+    """Paddles and a pole that lean on a wall behind y = 0."""
+    m = Mesh()
+    for i in range(n):
+        x = (i-(n-1)/2)*.20
+        _pole(m, P, (x, -.34, .42), (x+.05*(i-1), -.04, 1.80), .020, seed+i)
+        craft.member(m, V(x, -.34, .46), V(x-.01, -.43, .02), .17, .022, P.wood, f"board{i % 4}", up=(0, -1, 0), col=.9, taper=.8, seed=i)
+    return m
+
+
+def round_desk(P, seed=0, l=1.15, w=.55, h=.70, painted=True):
+    """A reader's desk: a slope of thin boards on crossed poles, a rail to stop a book, a tray for pens. Its reader sits at -y."""
+    m = Mesh()
+    for x in (-l/2+.10, l/2-.10):
+        _pole(m, P, (x, -w/2+.02, 0), (x, w/2-.04, h-.02), .028, seed)
+        _pole(m, P, (x+.05, w/2-.02, 0), (x+.05, -w/2+.06, h-.10), .028, seed+1)
+        craft.bind(m, V(x+.025, 0, h*.47), (1, 0, 0), .045, 3, P.fibre, .011)
+    _pole(m, P, (-l/2+.05, 0, h*.47), (l/2-.02, 0, h*.47), .022, seed)
+    a, b = V(0, -w/2, h-.08), V(0, w/2, h+.04)
+    cover.boards(m, (-l/2, -w/2), (1, 0), (0, 1), l, w, h, P.wood, wide=.19, thick=.028, seed=seed, over=.01)
+    craft.member(m, V(-l/2, -w/2+.012, h+.018), V(l/2, -w/2+.012, h+.018), .024, .036, P.wood, "beam1")
+    m.solid((0, 0, h-.03), (l, w, .06))
+    m.solid((0, 0, h*.45), (l*.9, .12, h*.85))
+    del a, b
+    return m, [dict(role="top", size=[l-.05, w-.07, .7], z=h)]
+
+
+def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
+    """A hanging across a long room, drawn part way back: hide, or dyed cloth if row is given. Along x, its rail at z = h."""
+    m = Mesh()
+    _pole(m, P, (-w/2-.1, 0, h+.04), (w/2+.1, 0, h+.04), .034, seed)
+    g = np.random.default_rng(seed)
+    x1 = w/2-open_*w
+    n = 8
+    F = lambda u, t: V(-w/2+(x1+w/2)*u, .07*math.sin(u*n*math.pi)*(1-.3*t), .06+(h-.06)*t-.03*abs(math.sin(u*n*math.pi/2))*(t > .9))
+    for s in (1, -1):
+        if row:
+            pass
+        cover.skin(m, lambda u, t: F(u, t)+V(0, .006*s, 0), P.skin, "hide", (0, s, 0), wide=.14, high=.7, col=V(.62, .46, .32)*(1 if s < 0 else .8)*g.uniform(.9, 1.05), seed=seed)
+    for i in range(n+1):
+        p = F(i/n, .985)
+        craft.rope(m, [p, V(p[0], 0, h+.075), V(p[0]+.01, -p[1], h-.02)], .008, P.fibre, sides=3, tail=False)
+    return m

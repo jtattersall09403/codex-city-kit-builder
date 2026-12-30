@@ -1,0 +1,402 @@
+{
+ "shell": "RiderRoom",
+ "slot": "book-bells/RiderRoom",
+ "title": "The riders' hall",
+ "turn": 0,
+ "about": "the living sleep and paint inside the rafts of their dead",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the eldest of the riders",
+  "by": "Argonian",
+  "holder": "the eldest of the riders",
+  "sleeps": 2
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "painted masks, a few with a charm against fear or poison",
+   "new": true
+  },
+  {
+   "kind": "treasure",
+   "what": "the painter's hood, given for finding the dead rider's raft",
+   "new": true
+  }
+ ],
+ "operator": "the eldest of the riders",
+ "arrival": [
+  0.0,
+  -2.39,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "rider-hall/in",
+   "base": "ARGWfLeafPaint",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "rider-hall",
+   "position": [
+    0.0,
+    -3.49,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the deck",
+   "arrival": [
+    0.0,
+    -2.39,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.406,
+   -4.66,
+   -0.05
+  ],
+  "hi": [
+   4.406,
+   4.41,
+   8.96
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.9,
+    -2.9,
+    0.0
+   ],
+   "hi": [
+    2.9,
+    2.9,
+    7.0
+   ],
+   "floor": 28.6,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "bed1",
+   "position": [
+    -3.189,
+    1.317,
+    0.0,
+    1.179
+   ],
+   "extent": [
+    1.95,
+    0.84,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed2",
+   "position": [
+    -3.014,
+    -1.679,
+    0.0,
+    2.079
+   ],
+   "extent": [
+    1.95,
+    0.84,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench1",
+   "position": [
+    2.686,
+    -1.917,
+    0.0,
+    -2.191
+   ],
+   "extent": [
+    1.7,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench2",
+   "position": [
+    -0.086,
+    1.748,
+    0.0,
+    0.049
+   ],
+   "extent": [
+    1.7,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "paint-table",
+   "position": [
+    -1.455,
+    3.018,
+    0.38,
+    0.449
+   ],
+   "extent": [
+    1.4,
+    0.66,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "jar1-spot",
+   "position": [
+    -1.056,
+    -1.113,
+    0.0,
+    -3.901
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar2-spot",
+   "position": [
+    -1.553,
+    -3.222,
+    0.0,
+    -3.591
+   ],
+   "extent": [
+    0.51,
+    0.513,
+    0.646
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "basket-spot",
+   "position": [
+    1.664,
+    -2.326,
+    0.0,
+    -2.521
+   ],
+   "extent": [
+    0.48500000000000004,
+    0.48700000000000004,
+    0.555
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "masks-spot",
+   "position": [
+    1.357,
+    -3.116,
+    0.0,
+    -2.731
+   ],
+   "extent": [
+    0.904,
+    0.8130000000000001,
+    1.033
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar3-spot",
+   "position": [
+    -1.034,
+    1.157,
+    0.0,
+    0.729
+   ],
+   "extent": [
+    0.312,
+    0.312,
+    0.389
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "bed1",
+   "kind": "bed",
+   "at": [
+    -3.189,
+    1.317,
+    0.41
+   ],
+   "turn": 2.75,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "bed2",
+   "kind": "bed",
+   "at": [
+    -3.014,
+    -1.679,
+    0.41
+   ],
+   "turn": 3.65,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "cook",
+   "at": [
+    0,
+    0,
+    0.22
+   ],
+   "width": 0.76,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.0,
+    4.848
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.082,
+    -1.716,
+    4.748
+   ],
+   "light": true,
+   "id": "lamp2",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "stripes",
+   "at": [
+    0.0,
+    1.2,
+    4.6
+   ],
+   "radius": 6.5,
+   "strength": 0.8,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day between the rafts"
+  }
+ ],
+ "waters": [],
+ "people": [
+  {
+   "who": "a painter",
+   "at": "paint-table",
+   "side": "front",
+   "does": "paints a mask"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/aa71b98810d5faaf",
+   "mesh": "ARGWfRiderRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom"
+  },
+  {
+   "id": "show-woven-floating/ebe14fd8a8e81c48",
+   "mesh": "ARGWfLeafPaint",
+   "type": "DOOR",
+   "slot": "rider-hall/in",
+   "position": [
+    0.0,
+    -244.27,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom"
+  }
+ ],
+ "cost": {
+  "triangles": 28468,
+  "draws": 6,
+  "placed": 2,
+  "models": 2,
+  "solids": 71
+ }
+}

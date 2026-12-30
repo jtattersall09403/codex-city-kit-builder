@@ -1,0 +1,444 @@
+{
+ "shell": "MootRoom",
+ "slot": "reed-island/MootRoom",
+ "title": "The moot hall",
+ "turn": 0,
+ "about": "the tribe meets here round one hearth and one well; the oldest raft-master sits at the far end",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the raft-masters",
+  "by": "Argonian",
+  "holder": "the raft-masters",
+  "sleeps": 0
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "the raft-masters sell passage by channels that no officer watches",
+   "new": true
+  },
+  {
+   "kind": "treasure",
+   "what": "a bundle of poisoned darts on the hung shelf",
+   "new": true,
+   "at": [
+    "cords"
+   ]
+  }
+ ],
+ "operator": "the raft-masters",
+ "arrival": [
+  -0.0,
+  -4.8,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "moot-hall/in",
+   "base": "ARGWfLeafMat",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "moot-hall",
+   "position": [
+    0.0,
+    -5.9,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the island",
+   "arrival": [
+    -0.0,
+    -4.8,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.818,
+   -6.05,
+   -2.6
+  ],
+  "hi": [
+   2.819,
+   6.0,
+   4.408
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.7,
+    -5.9,
+    0.0
+   ],
+   "hi": [
+    2.7,
+    5.9,
+    4.3
+   ],
+   "floor": 54.2,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "door": [
+   [
+    0.2,
+    -5.2,
+    1.7
+   ],
+   [
+    0,
+    3,
+    1.5
+   ],
+   18
+  ],
+  "elder": [
+   [
+    -0.7,
+    4.5,
+    1.75
+   ],
+   [
+    0.4,
+    -4,
+    1.2
+   ],
+   18
+  ],
+  "well": [
+   [
+    1.5,
+    0.6,
+    1.8
+   ],
+   [
+    -0.5,
+    3.4,
+    0.5
+   ],
+   20
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "seat",
+   "id": "bench1",
+   "position": [
+    -1.86,
+    -2.4,
+    0.0,
+    -1.571
+   ],
+   "extent": [
+    2.2,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench2",
+   "position": [
+    -1.86,
+    0.5,
+    0.0,
+    -1.571
+   ],
+   "extent": [
+    2.2,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench3",
+   "position": [
+    1.86,
+    -2.4,
+    0.0,
+    1.571
+   ],
+   "extent": [
+    2.2,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench4",
+   "position": [
+    1.86,
+    0.5,
+    0.0,
+    1.571
+   ],
+   "extent": [
+    2.2,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "fish-table",
+   "position": [
+    -1.12,
+    -4.35,
+    0.34,
+    0.12
+   ],
+   "extent": [
+    1.5,
+    0.62,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "high-seat",
+   "position": [
+    0.0,
+    5.05,
+    0.36,
+    0.0
+   ],
+   "extent": [
+    1.6,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf1.tier0",
+   "position": [
+    -1.786,
+    3.3,
+    1.2,
+    1.571
+   ],
+   "extent": [
+    1.42,
+    0.3,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf1.tier1",
+   "position": [
+    -1.786,
+    3.3,
+    1.66,
+    1.571
+   ],
+   "extent": [
+    1.42,
+    0.3,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf2.tier0",
+   "position": [
+    1.786,
+    3.3,
+    1.2,
+    1.571
+   ],
+   "extent": [
+    1.42,
+    0.3,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf2.tier1",
+   "position": [
+    1.786,
+    3.3,
+    1.66,
+    1.571
+   ],
+   "extent": [
+    1.42,
+    0.3,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "hearth",
+   "at": [
+    0,
+    -0.72,
+    0.22
+   ],
+   "width": 0.9,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    0.0,
+    -3.6,
+    2.318
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.1,
+    3.5,
+    2.048
+   ],
+   "light": true,
+   "id": "lamp2",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    1.1,
+    3.5,
+    2.048
+   ],
+   "light": true,
+   "id": "lamp3",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "smoke-hole",
+   "at": [
+    0.0,
+    -0.72,
+    3.7
+   ],
+   "radius": 5.0,
+   "strength": 0.8,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the smoke hole"
+  }
+ ],
+ "waters": [
+  {
+   "id": "well",
+   "at": [
+    0,
+    2.7,
+    -0.62
+   ],
+   "radius": 0.62,
+   "what": "the lake, dark green, still, seen down the well"
+  }
+ ],
+ "people": [
+  {
+   "who": "the oldest raft-master",
+   "at": "high-seat",
+   "side": "front",
+   "does": "hears whoever comes"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/56f7cf63ddd9a984",
+   "mesh": "ARGWfMootRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom"
+  },
+  {
+   "id": "show-woven-floating/00506af0c027a293",
+   "mesh": "ARGWfLeafMat",
+   "type": "DOOR",
+   "slot": "moot-hall/in",
+   "position": [
+    0.0,
+    -413.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom"
+  }
+ ],
+ "cost": {
+  "triangles": 33352,
+  "draws": 5,
+  "placed": 2,
+  "models": 2,
+  "solids": 58
+ }
+}

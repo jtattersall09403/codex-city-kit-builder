@@ -1,0 +1,306 @@
+{
+ "shell": "HuntersHutRoom",
+ "slot": "leviathan-camp/HuntersHutRoom",
+ "title": "Two hunters' hut",
+ "turn": 0,
+ "about": "two brothers sleep here with their bows and what they killed this week",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "two hunters",
+  "by": "Argonian",
+  "holder": "two hunters",
+  "sleeps": 2
+ },
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "a dead hunter's quiver under the left bed",
+   "new": true,
+   "at": [
+    "bed1"
+   ]
+  }
+ ],
+ "operator": "two hunters",
+ "arrival": [
+  0.0,
+  -0.264,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "hunters-hut/in",
+   "base": "ARGWfLeafSkin",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "hunters-hut",
+   "position": [
+    0.0,
+    -1.364,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the camp",
+   "arrival": [
+    0.0,
+    -0.264,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.11,
+   -2.36,
+   -0.079
+  ],
+  "hi": [
+   2.11,
+   2.11,
+   2.66
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.6,
+    -1.6,
+    0.0
+   ],
+   "hi": [
+    1.6,
+    1.6,
+    2.6
+   ],
+   "floor": 8.7,
+   "headroom": 2.6
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "bed1",
+   "position": [
+    1.37,
+    0.612,
+    0.0,
+    -1.151
+   ],
+   "extent": [
+    1.75,
+    0.74,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed2",
+   "position": [
+    -1.369,
+    0.614,
+    0.0,
+    1.149
+   ],
+   "extent": [
+    1.75,
+    0.74,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "table",
+   "position": [
+    0.0,
+    0.25,
+    0.32,
+    0.0
+   ],
+   "extent": [
+    0.462,
+    0.462,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "sack-spot",
+   "position": [
+    0.0,
+    1.708,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    1.504,
+    -0.822,
+    0.0,
+    -2.071
+   ],
+   "extent": [
+    0.312,
+    0.312,
+    0.389
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "basket-spot",
+   "position": [
+    -1.515,
+    -0.811,
+    0.0,
+    -4.221
+   ],
+   "extent": [
+    0.324,
+    0.312,
+    0.327
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "bed1",
+   "kind": "bed",
+   "at": [
+    1.37,
+    0.612,
+    0.33
+   ],
+   "turn": 0.42,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "bed2",
+   "kind": "bed",
+   "at": [
+    -1.369,
+    0.614,
+    0.33
+   ],
+   "turn": 2.72,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.2,
+    1.692
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window",
+   "at": [
+    -1.2,
+    0.9,
+    1.4
+   ],
+   "radius": 3.5,
+   "strength": 0.5,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "waters": [],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/cfc1a34a2e89bc20",
+   "mesh": "ARGWfHuntersHutRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom"
+  },
+  {
+   "id": "show-woven-floating/3a4c76bb5325b6a4",
+   "mesh": "ARGWfLeafSkin",
+   "type": "DOOR",
+   "slot": "hunters-hut/in",
+   "position": [
+    0.0,
+    -95.45,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom"
+  }
+ ],
+ "cost": {
+  "triangles": 8186,
+  "draws": 3,
+  "placed": 2,
+  "models": 2,
+  "solids": 37
+ }
+}

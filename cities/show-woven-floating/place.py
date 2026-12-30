@@ -1,0 +1,275 @@
+"""The show's scenes as data: what stands where, its doors, fires, plants and rooms, in metres; and the files that hand them over.
+
+    sc = Scene('reed-island', (0, 0))
+    sc.put('Hall', mesh, (x, y, z), yaw, 'what it is')            # one name is one model; put it again with mesh=None to stand it twice
+    sc.door('hall', room, at, looks, leaf)                         # a leaf outside, its partner in the room
+    room = Room('MootHall', title, mesh, ...)
+
+Yaw is counter-clockwise from above; the files say it the game's way. World units are 70 to a metre; the water is z = 0 everywhere.
+"""
+import hashlib
+import importlib
+import json
+import math
+import pickle
+
+import numpy as np
+
+from stock import CUT, HERE, LIT, LOOKS, PANE, ROOTS, TURF, mesh
+
+U, D, PRE = 70., HERE/"draft", "ARGWf"
+MAPS = D/"maps"
+SCENES = dict([("reed-island", "reed_island"), ("book-bells", "book_bells"), ("leviathan-camp", "leviathan_camp"), ("lantern-inn", "lantern_inn"), ("tower-and-shell", "tower_shell")])
+r3 = lambda q: [round(float(v), 3) for v in q]
+
+
+_T = {}
+
+
+def table():
+    if not _T:
+        _T.update(json.loads((HERE.parents[1]/"kits/core/furnish/table.json").read_text())["pieces"])
+    return _T
+
+
+def spin(a):
+    c, s = math.cos(a), math.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
+
+
+class Scene:
+    def __init__(self, id, origin, bed=-5., shore=None):
+        self.id, self.o = id, np.array([*origin, 0.], float)
+        self.models, self.refs, self.what, self.big, self.sig = {}, [], {}, set(), {}
+        self.doors, self.fires, self.plants, self.rooms, self.spaces, self.waters, self.held = [], [], [], [], [], [], []
+        self.bed, self.shore = bed, shore                   # shore(x, y): the ground's height, local metres
+
+    def ground(self, x, y):
+        return self.shore(np.asarray(x, float), np.asarray(y, float)) if self.shore else np.full(np.shape(x), self.bed)
+
+    def put(self, name, m=None, at=(0, 0, 0), yaw=0., what=None, big=False, sig="STAT"):
+        if m is not None:
+            self.models[name] = m
+            self.what[name] = what or name
+            self.sig[name] = sig
+        if big:
+            self.big.add(name)
+        self.refs.append((name, np.asarray(at, float), float(yaw)))
+        return name
+
+    def door(self, slot, room, at, looks, leaf, building, what, lock=0):
+        """A leaf that looks along the angle `looks` stands at `at`; the room's own door of the same slot answers it."""
+        self.put(leaf, None, at, looks+math.pi/2)
+        out = np.asarray(at, float)+[math.cos(looks)*1.5, math.sin(looks)*1.5, 0]
+        self.doors.append(dict(slot=slot, room=room.id, key=leaf, at=np.asarray(at, float), yaw=looks+math.pi/2, arrival=out, building=building, what=what, lock=lock))
+
+    def lamp(self, name, made, at, yaw=0., id=None, light=True, **k):
+        """A lamp's mesh and its fire rows, set down together."""
+        m, F = made
+        self.put(name, m, at, yaw, k.get("what", "a lamp"))
+        for i, f in enumerate(F):
+            p = spin(yaw) @ np.array(f["at"])+at
+            self.fires.append(dict(f, id=f"{id or name}-{i+1}", at=r3(p), fixture=PRE+name, **({} if light else dict(light=False, why="the next lamp lights this water"))))
+
+
+class Room:
+    """One room in its own metres, its floor on z = 0. A door in it: dict(slot, at, looks) with `looks` the way out of the room."""
+    def __init__(self, id, title, m, half, high, whose, kind, about, scene, folk="Argonian"):
+        self.id, self.title, self.mesh, self.half, self.high = id, title, m, half, high
+        self.whose, self.kind, self.about, self.scene, self.folk = whose, kind, about, scene, folk
+        self.doors, self.reserves, self.fires, self.lights, self.people, self.things, self.left, self.serves, self.waters, self.plants, self.spots, self.gives = ([] for _ in range(12))
+        self.views, self.zones, self.keys, self.lift = {}, [], {}, 0.
+        self.names, self.floors = {}, []
+
+    def door(self, slot, at, looks, leaf, says="out", partner=None, kind="entry"):
+        """slot: the outside door this one answers. For a way between two rooms give this side's own slot and `partner`, the other's."""
+        self.doors.append(dict(slot=slot if partner else slot+"/in", partner=partner or slot, kind=kind, at=np.array([*at, 0.][:3], float), looks=looks, leaf=leaf, says=says))
+
+    def add(self, made, at=(0, 0, 0), yaw=0., id=None, scale=1.):
+        """A fitting and its spots: each spot becomes a reserve called id, or id.<its own>."""
+        m, S = made if isinstance(made, tuple) else (made, [])
+        self.mesh.add(m, at, yaw, scale)
+        for s in S:
+            p = spin(yaw) @ np.array([*s.get("at", (0, 0)), 0.])+at
+            name = (f"{id}.{s['id']}" if s.get("id") else id)
+            self.reserves.append(dict(role=s["role"], id=name, position=r3([*p[:2], p[2]+(s["z"] if s["role"] == "top" else 0), yaw+s.get("yaw", 0.)]), extent=r3(s["size"]), built=True))
+            if s["role"] == "berth":
+                self.spots.append(dict(id=name, kind="bed", at=r3([*p[:2], p[2]+s["z"]]), turn=round(yaw+(math.pi/2 if s.get("head") == "left" else -math.pi/2), 4), **{"for": "somebody lies on the built bench; its mat is its bedding"}))
+        return self
+
+    def lamp(self, made, at, yaw=0., id="lamp", light=True, why=None):
+        m, F = made
+        self.mesh.add(m, at, yaw)
+        for i, f in enumerate(F):
+            p = spin(yaw) @ np.array(f["at"])+at
+            self.fires.append(dict(f, id=f"{id}-{i+1}" if len(F) > 1 else id, at=r3(p), light=light, fixture="built in", **({} if light else dict(why=why or "five lights reach the spot already"))))
+
+    def day(self, id, at, radius=5.5, strength=.9, colour=(.86, .94, 1.), what="the day in the window"):
+        self.lights.append(dict(kind="daylight", id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture=what))
+
+    def spot(self, id, x, y, yaw=0., size=(.85, .85, 1.3), role="store", z=0.):
+        """A place on the floor kept for a held piece."""
+        self.reserves.append(dict(role=role, id=id, position=r3([x, y, z, yaw]), extent=list(size), built=False))
+        return dict(fills=id)
+
+    def store(self, id, piece, x, y, why, yaw=0., size=(.85, .85, 1.3), role="store", z=0., **k):
+        self.piece(id, piece, self.spot(id+"-spot", x, y, yaw, size, role, z), role, why, **k)
+
+    def by_wall(self, id, piece, angle, why, start=(0., 0.), z=0., role="store", off=.05, skip=.9, **k):
+        """A held piece stood at the wall that is met along `angle` from `start`: its place is read off the built room, from `skip` metres out, its whole height and breadth clear of it."""
+        from embreex.mesh_construction import TriangleMesh
+        from embreex.rtcore_scene import EmbreeScene
+        w, d, h = table()[piece]["size"]
+        E = EmbreeScene()
+        TriangleMesh(E, np.concatenate([q[0] for rows in self.mesh.parts.values() for q in rows]).astype("f4"))
+        f, x = np.array([math.cos(angle), math.sin(angle), 0]), np.array([-math.sin(angle), math.cos(angle), 0])
+        O = np.array([np.array([*start, z])+f*skip+x*u+[0, 0, v] for u in np.linspace(-w/2-.03, w/2+.03, 7) for v in np.linspace(.09, h+.03, 9)], "f4")
+        far = float(E.run(O, np.tile(f.astype("f4"), (len(O), 1)), query="DISTANCE").min())
+        p = np.array([*start, z])+f*(skip+far-d/2-off)
+        self.piece(id, piece, self.spot(id+"-spot", p[0], p[1], angle-math.pi/2, (w+.02, d+.02, h+.02), role, z), role, why, **k)
+
+    # rows of furnish.json
+    def piece(self, id, piece, put, role, why, **k): self.things.append(dict(id=id, piece=piece, role=role, put=put, why=why, **k))
+    def goods(self, id, put, goods, items, why, amount="some", owner=None, **k): self.things.append(dict(id=id, role="goods", put=put, goods=goods, owner=owner or self.whose, amount=amount, items=items, why=why, **k))
+
+
+# ------------------------------------------------------------------------------------------------ made once and remembered
+def made(id):
+    """A scene with its shade on, built again only when its code changed."""
+    f = MAPS/f"{id}.scene.pkl"
+    src = [HERE/f"{SCENES[id]}.py", HERE/"stock.py", HERE/"place.py", *(HERE.parents[1]/"kits"/"woven-reed").glob("*.py"), *(HERE.parents[1]/"kits"/"floating").glob("*.py")]
+    sig = hashlib.sha1(b"".join(p.read_bytes() for p in sorted(src))).hexdigest()
+    if f.exists():
+        old, sc = pickle.loads(f.read_bytes())
+        if old == sig:
+            return sc
+    from lite import shade, weather
+    sc = importlib.import_module(SCENES[id]).build()
+    X, Y = np.meshgrid(np.arange(-60, 61, 3.), np.arange(-60, 61, 3.))
+    Q = np.stack([X, Y, sc.ground(X, Y)], -1)
+    a, b, c, d = Q[:-1, :-1], Q[:-1, 1:], Q[1:, 1:], Q[1:, :-1]
+    land = np.concatenate([np.stack([a, b, c], 2).reshape(-1, 3, 3), np.stack([a, c, d], 2).reshape(-1, 3, 3)])
+    skip = (LIT, PANE, ROOTS)
+    shade.place(sc.models, [(k, p, y, 1., "") for k, p, y in sc.refs], extra=[land], low=.45, skip=skip, reach=3., store=MAPS/f"{id}.shade.pkl")
+    for r in sc.rooms:
+        shade.place({r.id: r.mesh}, [(r.id, np.zeros(3), 0., 1., "")], low=.42, skip=skip, reach=1.6, store=MAPS/f"{r.id}.shade.pkl")
+    del weather
+    f.write_bytes(pickle.dumps((sig, sc)))
+    return sc
+
+
+# ------------------------------------------------------------------------------------------------ the rooms' files
+def record(sc, r):
+    """room.json, furnish.json, solids.json and shell.npy of one room, then the shared check on it."""
+    import furnish.check as check
+    from furnish_solids import boxed
+    f = D/"rooms"/r.id
+    f.mkdir(parents=True, exist_ok=True)
+    key = PRE+r.id
+    doors = [dict(slot=q["slot"], base=PRE+q["leaf"], kind=q["kind"], leaves=1, partner=q["partner"], position=r3([*q["at"], q["looks"]+math.pi/2]), clear=[1.16, 2.12], says=q["says"],
+                  arrival=r3([q["at"][0]-math.cos(q["looks"])*1.1, q["at"][1]-math.sin(q["looks"])*1.1, q["at"][2], q["looks"]+math.pi/2])) for q in r.doors]
+    sid = lambda *q: "show-woven-floating/"+hashlib.sha1(" ".join(map(str, q)).encode()).hexdigest()[:16]
+    refs = [dict(id=sid(r.id, "shell"), mesh=key, type="STAT", slot=None, position=[0., 0., 0.], yaw=0., scale=1., section=f"{sc.id}/{r.id}")]
+    refs += [dict(id=sid(r.id, q["slot"]), mesh=PRE+q["leaf"], type="DOOR", slot=q["slot"], position=[round(float(v)*U, 2) for v in q["at"]], yaw=round(-math.remainder(q["looks"]+math.pi/2, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}") for q in r.doors]
+    lo, hi = r.mesh.bounds()
+    zones = r.zones or [dict(zone="A", lo=[-r.half[0], -r.half[1], 0.], hi=[r.half[0], r.half[1], r.high], floor=round(3.4*r.half[0]*r.half[1], 1), headroom=min(r.high, 3.))]
+    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=dict(up=[.27, .24, .19], down=[.20, .18, .15], sides=[.24, .21, .17]),
+                built={"for": r.whose, "by": r.folk, "holder": r.whose, "sleeps": sum(s["kind"] == "bed" for s in r.spots)}, gives=r.gives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=zones, checks={}, routes={},
+                views=r.views, uses=[], serves=r.serves, reserves=r.reserves, spots=r.spots, walls=[], windows=[], plants=r.plants, fires=r.fires, lights=r.lights, waters=r.waters, people=r.people, faults=[], refs=refs,
+                cost=dict(triangles=r.mesh.count, draws=len(r.mesh.parts), placed=len(refs), models=2, solids=len(r.mesh.boxes)+len(r.mesh.hulls)))
+    (f/"room.json").write_text(json.dumps(room, indent=1)+"\n")
+    check.write_solids(f/"solids.json", boxed(r.mesh))
+    np.save(f/"shell.npy", np.concatenate([q[0] for rows in r.mesh.parts.values() for q in rows]).astype("f4"))
+    old = f/"furnish.json"
+    old.write_text(json.dumps(dict(room=r.id, kind=r.kind, whose=r.whose, about=r.about, things=r.things, left_free=r.left), indent=1)+"\n")
+    return f
+
+
+class Yard:
+    """An open space furnished as a room is: its own metres about `at`, the world's axes. Its solids are read from what stands in the scene."""
+    def __init__(self, id, name, at, half, use, kind, about, whose, way):
+        self.id, self.name, self.at, self.half, self.use, self.kind, self.about, self.whose, self.way = id, name, np.asarray(at, float), half, use, kind, about, whose, way
+        self.reserves, self.things, self.left, self.people, self.gives = [], [], [], [], []
+
+    piece, goods = Room.piece, Room.goods
+
+    def store(self, id, piece, at, yaw, why, size=(.8, .8, 1.4), **k):
+        """A held piece on a spot of open ground, at in the scene's metres."""
+        self.reserves.append(dict(role="store", id=id+"-spot", position=r3([at[0]-self.at[0], at[1]-self.at[1], (at[2] if len(at) > 2 else self.at[2])-self.at[2], yaw]), extent=list(size), built=False))
+        self.piece(id, piece, dict(fills=id+"-spot"), "store", why, **k)
+
+    def top(self, id, at, yaw, size, z):
+        """A built top out of doors: at in the scene's metres."""
+        self.reserves.append(dict(role="top", id=id, position=r3([at[0]-self.at[0], at[1]-self.at[1], at[2]-self.at[2]+z, yaw]), extent=list(size), built=True))
+
+
+def record_yard(sc, y):
+    import furnish.check as check
+    from furnish_solids import boxed
+    f = D/"outdoors"/y.id
+    f.mkdir(parents=True, exist_ok=True)
+    near = mesh.Mesh()
+    r = max(y.half)+3
+    for k, p, a in sc.refs:
+        lo, hi = sc.models[k].bounds()
+        if math.hypot(*(p-y.at)[:2]) < r+max(np.abs([lo[:2], hi[:2]]).max(), 0):
+            q = mesh.Mesh()
+            q.boxes, q.hulls = sc.models[k].boxes, sc.models[k].hulls
+            near.add(q, p-y.at, a)
+    S = [b for b in boxed(near) if abs(b[0][0]) < y.half[0]+2 and abs(b[0][1]) < y.half[1]+2 and b[0][2]-b[1][2]/2 < 3.5 and b[0][2]+b[1][2]/2 > -1]
+    w = [*(np.asarray(y.way, float)[:2]-y.at[:2]), 0., 0.]
+    w[3] = math.atan2(-w[1], -w[0])-math.pi/2
+    room = dict(shell=y.id, title=y.name, outdoors=True, world=[round((sc.o[0]+y.at[0])*U, 1), round((sc.o[1]+y.at[1])*U, 1), round(y.at[2]*U, 1)], turn=0, operator=y.whose, about=y.about, arrival=r3(w), doors=[dict(slot="the way in", kind="way in", position=r3(w), arrival=r3(w))],
+                checks={}, views={}, lights=[], fires=[], reserves=y.reserves, zones=[dict(zone="A", lo=[-y.half[0], -y.half[1], 0.], hi=[y.half[0], y.half[1], 3.4], floor=round(4*y.half[0]*y.half[1], 1), headroom=3.)], uses=[], serves=[], walls=[], people=y.people, gives=y.gives, built=dict(by="Argonian"))
+    (f/"room.json").write_text(json.dumps(room, indent=1)+"\n")
+    check.write_solids(f/"solids.json", S)
+    (f/"furnish.json").write_text(json.dumps(dict(room=y.id, kind=y.kind, whose=y.whose, about=y.about, things=y.things, left_free=y.left), indent=1)+"\n")
+    return f
+
+
+def checked(f):
+    import contextlib
+    import io
+    import furnish.check as check
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b):
+        try:
+            check.main([str(f), "--plan", str(MAPS/f"{f.name}.plan.png")])
+        except SystemExit:
+            pass
+    return b.getvalue()
+
+
+# ------------------------------------------------------------------------------------------------ the outside's files
+def world(sc, p): return [round(float(v)*U, 1) for v in np.asarray(p, float)+sc.o]
+
+
+def rows(sc):
+    out, seen = [], {}
+    for k, p, y in sc.refs:
+        i = f"{sc.id} {k} {p.round(2).tolist()} {round(y, 2)}"
+        if i in seen:
+            raise SystemExit(f"twice in one place: {i}")
+        seen[i] = 1
+        out.append(dict(id="show-woven-floating/"+hashlib.sha1(i.encode()).hexdigest()[:16], key=PRE+k, section=sc.id, pos=world(sc, p), turn=round(-math.remainder(y, math.tau), 6), scale=1., what=sc.what.get(k, k)))
+    return out
+
+
+def door_rows(sc):
+    out, R = [], {r.id: r for r in sc.rooms}
+    t = lambda a: round(-math.remainder(a, math.tau), 4)
+    for q in sc.doors:
+        out.append(dict(id=q["slot"], slot=q["slot"], building=q["building"], kind="entry", key=PRE+q["key"], pos=world(sc, q["at"]), turn=t(q["yaw"]), middle=world(sc, q["at"]+[0, 0, 1.06]), arrival=world(sc, q["arrival"]), facing=t(q["yaw"]), what=q["what"], partner=q["slot"]+"/in", **({"lock": q["lock"]} if q["lock"] else {})))
+        if not any(d["partner"] == q["slot"] for d in R[q["room"]].doors):
+            raise SystemExit(f"{q['slot']}: the room has no such door")
+    for r in sc.rooms:
+        for d in r.doors:
+            a = d["looks"]+math.pi/2
+            arr = d["at"]-[math.cos(d["looks"])*1.1, math.sin(d["looks"])*1.1, 0]
+            m = lambda p: [round(float(v)*U, 1) for v in p]
+            out.append(dict(id=d["slot"], slot=d["slot"], building=r.id, kind=d["kind"], key=PRE+d["leaf"], room=f"rooms/{r.id}", pos=m(d["at"]), turn=t(a), middle=m(d["at"]+[0, 0, 1.06]), arrival=m(arr), facing=t(a), what=d["says"], partner=d["partner"]))
+    slots = {q["slot"]: q for q in out}
+    for q in out:
+        if slots.get(q["partner"], {}).get("partner") != q["slot"]:
+            raise SystemExit(f"{q['slot']}: its other side does not lead back")
+    return out

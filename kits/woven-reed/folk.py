@@ -32,7 +32,7 @@ class Folk:
     goods: object
     roots: str
     new: tuple = (1., 1., 1.)
-    old: tuple = (.60, .66, .78)
+    old: tuple = (.66, .69, .76)
     rot: tuple = (.30, .32, .34)
     paints: tuple = ()                          # what they paint with, as tones over pale hide; none for a people who do not paint
     finial: str = "tuft"                        # how a round roof ends: tuft, quill, bone, cap
@@ -40,7 +40,7 @@ class Folk:
     door: str = "mat"                           # mat, hide or painted
 
     def age(self, k):
-        k = float(np.clip(k, 0, 1))*2
+        k = float(np.clip(k, 0, 1))**1.35*2                      # a year's reed keeps its gold for most of it
         a, b, t = (self.new, self.old, k) if k <= 1 else (self.old, self.rot, k-1)
         return np.asarray(a)*(1-t)+np.asarray(b)*t
 
