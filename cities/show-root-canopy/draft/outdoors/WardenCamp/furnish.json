@@ -1,0 +1,268 @@
+{
+ "room": "WardenCamp",
+ "kind": "works",
+ "whose": "the Sedge-Wardens",
+ "about": "Cut sedge is dried, split and woven here between the lodge and the young Hist.",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "half",
+   "piece": "unfinished basket",
+   "role": "dressing",
+   "put": {
+    "fills": "s1"
+   },
+   "why": "as big as its maker's arms can reach",
+   "pose": [
+    -0.4,
+    -2.4,
+    -0.015,
+    0.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70A8"
+  },
+  {
+   "id": "seat",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "s2"
+   },
+   "why": "at the screen",
+   "user": "the Sedge-Wardens",
+   "pose": [
+    0.6,
+    -1.9,
+    -0.027,
+    3.5124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "bales",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "s3"
+   },
+   "why": "sedge seed",
+   "pose": [
+    2.9,
+    0.2,
+    0.032,
+    4.8708
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "dressing",
+   "put": {
+    "fills": "s4"
+   },
+   "why": "dyed weft, still dripping",
+   "pose": [
+    -2.8,
+    2.6,
+    0.067,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "table",
+   "piece": "narrow workbench",
+   "role": "table",
+   "put": {
+    "fills": "s5"
+   },
+   "why": "for splitting cane",
+   "user": "the Sedge-Wardens",
+   "pose": [
+    2.4,
+    -2.4,
+    0.01,
+    4.1708
+   ],
+   "form": "ArgoniaOwn.esp:0F70F8"
+  },
+  {
+   "id": "cane",
+   "role": "goods",
+   "put": {
+    "on": "table"
+   },
+   "goods": "tools",
+   "items": [
+    "Dwarfsphere.esp:501865",
+    "Here There Be Monsters - Curse of Cipactli.esp:632A97",
+    "ccBGSSSE037-Curios.esl:00082E",
+    "ccBGSSSE037-Curios.esl:000827"
+   ],
+   "owner": "the Sedge-Wardens",
+   "amount": "some",
+   "why": "cut cane, a blade and a pot of dye"
+  },
+  {
+   "id": "lid",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "fills": "s10"
+   },
+   "why": "needles of bone",
+   "pose": [
+    3.3,
+    1.3,
+    0.055,
+    4.8708
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "tall",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "s11"
+   },
+   "why": "black dye",
+   "pose": [
+    -3.5,
+    -1.4,
+    0.101,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "fish",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "s12"
+   },
+   "why": "supper",
+   "pose": [
+    3.6,
+    -1.0,
+    0.057,
+    4.7708
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "crate",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "fills": "s13"
+   },
+   "why": "salt from the coast",
+   "pose": [
+    -1.6,
+    4.0,
+    0.087,
+    6.2832
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "fills": "s6"
+   },
+   "why": "where three can sit and plait",
+   "pose": [
+    -0.1,
+    1.3,
+    -0.001,
+    3.1416
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "s7"
+   },
+   "why": "water for soaking",
+   "pose": [
+    -3.4,
+    -0.1,
+    0.089,
+    1.5708
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "wood",
+   "piece": "small firewood stack",
+   "role": "store",
+   "put": {
+    "fills": "s8"
+   },
+   "why": "alder",
+   "pose": [
+    -2.8,
+    -2.8,
+    0.062,
+    2.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70C5"
+  },
+  {
+   "id": "bask",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "s9"
+   },
+   "why": "finished, and good enough to give away",
+   "pose": [
+    2.2,
+    3.4,
+    0.076,
+    5.1708
+   ],
+   "form": "ware:DeepBasket"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "way",
+   "at": "zone:A",
+   "why": "the way through is kept clear"
+  },
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "open to the marsh"
+  }
+ ]
+}

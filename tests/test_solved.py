@@ -25,6 +25,12 @@ def test_giving_the_row_or_the_sheet_to_the_library_is_not(code):
     assert not S.by_hand(code)
 
 
+def test_a_kit_folder_beside_the_city_is_read_too():
+    R = dict(kits=[dict(id='k', folders=['cities/a', 'kits/k', 'kits/core/lite/x.py']), dict(id='o', folders=['cities/ab', 'kits/o'])])
+    assert S.folders('a', R) == ['cities/a', 'kits/k']
+    assert S.folders('c', R) == ['cities/c']
+
+
 def test_every_sheet_answers_for_itself():
     code = {'cities/a/paint.py': 'from sheets import fibre\nfibre.sheet(fibre.Fibre())\n'}
     say = lambda row, **k: S.faults('a', code, row, ['X'], today=DAY, **k)

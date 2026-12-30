@@ -55,7 +55,7 @@ def outside():
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
     spots = [(3.6, -4.2, .8), (-4.2, -2.6, .7), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6), (-1.8, -5.0, .5)]
-    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots], 4, 1.5, 11)
+    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots], 4, 1.6, 7)
     P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M)
     for i, (x, y, w_) in enumerate(spots[:7]):
         P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=4., colour=[.45, .85, .72], strength=.55, why="the caps give a light of their own"))

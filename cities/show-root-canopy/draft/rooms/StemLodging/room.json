@@ -374,6 +374,16 @@
   {
    "id": "show-root-canopy/6643aae3ce80bfc6",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3,
+    0.1,
+    2.74
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/StemLodging",
    "pos": [
     -0.3,
     0.1,
@@ -386,6 +396,16 @@
   {
    "id": "show-root-canopy/3cc47e183b34000b",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.3,
+    0.1,
+    6.3
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/StemLodging",
    "pos": [
     -0.3,
     0.1,
@@ -398,6 +418,16 @@
   {
    "id": "show-root-canopy/df9f7cc0d3d53746",
    "key": "ARGRcnStemIn",
+   "mesh": "ARGRcnStemIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/StemLodging",
    "pos": [
     0.0,
     0.0,
@@ -410,6 +440,16 @@
   {
    "id": "show-root-canopy/efc7dd3ad3649727",
    "key": "ARGRcnLeaf",
+   "mesh": "ARGRcnLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.63,
+    -3.3,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "section": "show-root-canopy/StemLodging",
    "pos": [
     0.63,
     -3.3,

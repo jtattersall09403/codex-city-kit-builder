@@ -1,0 +1,278 @@
+[
+ {
+  "id": "crown-village-smoke",
+  "kind": "cook",
+  "at": [
+   294.0,
+   -924.0,
+   51.1
+  ],
+  "width": 0.8,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-lamp0",
+  "kind": "lantern",
+  "at": [
+   -246.2,
+   -366.0,
+   422.1
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-lamp1",
+  "kind": "lantern",
+  "at": [
+   275.2,
+   -360.8,
+   422.1
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-lamp2",
+  "kind": "lantern",
+  "at": [
+   844.8,
+   92.0,
+   446.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-lamp3",
+  "kind": "lantern",
+  "at": [
+   -1038.3,
+   365.3,
+   544.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-lamp4",
+  "kind": "lantern",
+  "at": [
+   598.5,
+   -1101.5,
+   159.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-far0",
+  "kind": "lantern",
+  "at": [
+   -504.0,
+   924.0,
+   644.0
+  ],
+  "width": 0.12,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-far1",
+  "kind": "lantern",
+  "at": [
+   1351.0,
+   602.0,
+   602.0
+  ],
+  "width": 0.12,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "crown-village-far2",
+  "kind": "lantern",
+  "at": [
+   672.0,
+   651.0,
+   672.0
+  ],
+  "width": 0.12,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "tapped-root-yard",
+  "kind": "cook",
+  "at": [
+   15862.0,
+   -308.0,
+   44.3
+  ],
+  "width": 0.8,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "tapped-root-lamp0",
+  "kind": "lantern",
+  "at": [
+   15523.8,
+   216.0,
+   149.1
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "tapped-root-lamp1",
+  "kind": "lantern",
+  "at": [
+   14814.2,
+   -157.8,
+   159.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "tapped-root-lamp2",
+  "kind": "lantern",
+  "at": [
+   16350.8,
+   68.0,
+   166.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "egg-bank-camp",
+  "kind": "cook",
+  "at": [
+   546.0,
+   15652.0,
+   47.7
+  ],
+  "width": 0.8,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "egg-bank-lamp0",
+  "kind": "lantern",
+  "at": [
+   -510.9,
+   14740.1,
+   187.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "egg-bank-lamp1",
+  "kind": "lantern",
+  "at": [
+   755.6,
+   15792.5,
+   145.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "egg-bank-lamp2",
+  "kind": "lantern",
+  "at": [
+   -916.9,
+   15916.1,
+   201.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "egg-bank-lamp3",
+  "kind": "lantern",
+  "at": [
+   703.3,
+   14711.5,
+   145.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "three-caps-lamp0",
+  "kind": "lantern",
+  "at": [
+   15166.3,
+   14985.0,
+   159.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "three-caps-lamp1",
+  "kind": "lantern",
+  "at": [
+   15591.3,
+   15232.2,
+   380.1
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "fallen-tree-lamp0",
+  "kind": "lantern",
+  "at": [
+   7830.3,
+   -14936.0,
+   180.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "fallen-tree-lamp1",
+  "kind": "lantern",
+  "at": [
+   8328.3,
+   -15034.7,
+   299.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ },
+ {
+  "id": "fallen-tree-lamp2",
+  "kind": "lantern",
+  "at": [
+   7265.6,
+   -15050.5,
+   201.6
+  ],
+  "width": 0.1,
+  "light": true,
+  "shadow": false
+ }
+]

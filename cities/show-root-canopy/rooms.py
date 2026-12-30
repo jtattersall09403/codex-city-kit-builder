@@ -96,7 +96,7 @@ class Room:
         room = dict(shell=s.name, slot=f"show-root-canopy/{s.name}", title=s.title, about=s.line, scene=s.scene, turn=0, operator=s.whose, built={"by": "Saxhleel", "for": s.line, "holder": s.whose, "sleeps": sum(t["role"] == "bed" for t in s.things)}, gives=s.gives,
                     arrival=s.arrival, doors=s.doors, bounds=dict(lo=lo.round(3).tolist(), hi=hi.round(3).tolist()), headroom=min(z["headroom"] for z in s.zones), zones=s.zones, checks=s.checks, routes=s.routes, views=s.views, uses=s.uses, serves=s.serves, reserves=s.res,
                     fires=s.fires, lights=s.lights, plants=[], people=s.people, walls=[], held=s.held, ambient=dict(up=[.12, .10, .07], down=[.07, .06, .04], sides=[.10, .08, .055]),
-                    refs=[dict(id=rid(s.name, i, k), key=PRE+k, pos=[round(v, 4) for v in (x, y, z)], turn=round(a, 5), scale=1, what=w) for i, (k, x, y, z, a, w) in enumerate(s.refs)])
+                    refs=[dict(id=rid(s.name, i, k), key=PRE+k, mesh=PRE+k, type="STAT", slot=None, position=[round(v, 4) for v in (x, y, z)], yaw=round(a, 5), section=f"show-root-canopy/{s.name}", pos=[round(v, 4) for v in (x, y, z)], turn=round(a, 5), scale=1, what=w) for i, (k, x, y, z, a, w) in enumerate(s.refs)])
         (f/"room.json").write_text(json.dumps(room, indent=1)+"\n")
         check.write_solids(f/"solids.json", s.sol)
         np.save(f/"shell.npy", T.astype("f4"))
@@ -149,7 +149,7 @@ def trunk_house():
             d.group("hunter wall", wall="n", zone=B, along=.55, gear=.02, who="the bow-maker"),
             d.group("sleep", berth="berth-1", who="the bow-maker"), d.group("sleeper", spot=r.by("box-1", 5, a, .75, Z[1], .75, .5), who="the bow-maker"),
             d.group("stores", beside="right", wall="s", zone=B, along=.35, who="the bow-maker"),
-            [dict(id=f"over-{i}", piece=q, role="dressing", put={"over": z, "where": w, "foot": h}, why=y) for i, (q, z, w, h, y) in enumerate((("resin strings", B, [.40, .30], 1.97, "resin to wax a string with"), ("hanging basket", B, [.62, .80], 1.97, "feathers sorted by length"), ("resin strings", A, [.72, .80], 1.97, "drawn this morning"), ("broad-leaved herb bunch", A, [.55, .84], 2.0, "to keep flies off the skins"), ("hanging basket", C, [.30, .34], 1.97, "eggshells and tails, for a cloak he will not finish"), ("long-stemmed herb bunch", B, [.42, .22], 1.97, "against moth"), ("seed-head bunch", A, [.36, .80], 2.0, "for the brew")))],
+            [dict(id=f"over-{i}", piece=q, role="dressing", put={"over": z, "where": w, "foot": h}, why=y) for i, (q, z, w, h, y) in enumerate((("resin strings", B, [.50, .36], 1.97, "resin to wax a string with"), ("hanging basket", B, [.44, .18], 1.97, "feathers sorted by length"), ("resin strings", A, [.72, .80], 1.97, "drawn this morning"), ("broad-leaved herb bunch", A, [.55, .84], 2.0, "to keep flies off the skins"), ("hanging basket", C, [.30, .34], 1.97, "eggshells and tails, for a cloak he will not finish"), ("long-stemmed herb bunch", B, [.42, .22], 1.97, "against moth"), ("seed-head bunch", A, [.36, .80], 2.0, "for the brew")))],
             [dict(id="staves", role="goods", put={"on": "stave-ledge"}, goods="tools", items=d.items(["@bow:3"]), owner="the bow-maker", amount="some", why="resin, feathers and a chisel over the shavings")])
     # the top floor: where the trapper teaches, under the roots of the crown
     for i, k in enumerate((3, 5)):
@@ -445,7 +445,7 @@ def sedge_lodge():
             [dict(id="bed-3", piece="sleeping pallet", role="bed", put={"against": "w", "in": A, "along": .97}, user=who, must=True, why="the weaver's, out of the draught")],
             d.group("chest", wall="e", zone=A, along=.5, who=who), d.group("wall weave", wall="w", zone=A, along=.62), d.group("nets", wall="w", zone=A, along=.25),
             d.group("buyer", wall="w", zone=A, along=.12, who="the archer"),
-            [dict(id="shields", piece="shield stand", role="dressing", put={"against": "s", "in": A, "along": .82}, user="the captain of the Wardens", why="woven shields faced with hide, ready by the door"),
+            [dict(id="shields", piece="shield stand", role="dressing", put={"against": "s", "in": A, "along": .74}, user="the captain of the Wardens", why="woven shields faced with hide, ready by the door"),
              dict(id="baskets", role="goods", put={"against": "s", "in": A, "along": .28}, goods="for sale", items=d.items(["@weave:3", "basket"]), owner=who, amount="some", wide=1.0, why="baskets for sale, nested by size")])
     lodge_end(r, l, M, 2.8)
     r.gives = [dict(kind="trade", what="pelts bought, woven baskets sold", at=["table", "baskets"]), dict(kind="teacher", what="Archery from the archer", at=["bed-2"])]

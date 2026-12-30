@@ -1,0 +1,288 @@
+{
+ "room": "TappingYard",
+ "kind": "works",
+ "whose": "the gatherers",
+ "about": "Jars and coils lie where the gatherers left them, and somebody has lit the fire since.",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "bed-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "s1"
+   },
+   "why": "slept in last night",
+   "user": "a zealot",
+   "pose": [
+    0.8,
+    1.2,
+    -0.035,
+    0.35
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "s2"
+   },
+   "why": "rings and knives, each with a name scratched off",
+   "owner": "the zealots",
+   "contents": "household",
+   "lock": 2,
+   "pose": [
+    2.2,
+    1.9,
+    -0.031,
+    0.35
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "crate",
+   "piece": "crate",
+   "role": "store",
+   "put": {
+    "fills": "s9"
+   },
+   "why": "prised open",
+   "pose": [
+    3.0,
+    -2.2,
+    0.033,
+    3.7708
+   ],
+   "form": "ware:OpenCrate"
+  },
+  {
+   "id": "hides",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "fills": "s10"
+   },
+   "why": "hides for the shelters",
+   "pose": [
+    -4.7,
+    2.0,
+    -0.094,
+    1.8708
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "tallj",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "s11"
+   },
+   "why": "sealed with pitch, and still full",
+   "pose": [
+    1.0,
+    3.5,
+    -0.094,
+    6.2832
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "s12"
+   },
+   "why": "rice",
+   "pose": [
+    4.7,
+    1.8,
+    -0.024,
+    4.7708
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "s13"
+   },
+   "why": "kicked back from the fire",
+   "user": "a zealot",
+   "pose": [
+    -0.3,
+    -3.0,
+    -0.037,
+    1.0292
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "fills": "s3"
+   },
+   "why": "empty, and stacked with care",
+   "pose": [
+    3.8,
+    -1.2,
+    0.064,
+    4.3708
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "stone",
+   "piece": "saxhleel small table",
+   "role": "table",
+   "put": {
+    "fills": "s14"
+   },
+   "why": "set like an altar, between the fire and the river",
+   "user": "a zealot",
+   "pose": [
+    2.0,
+    -3.5,
+    -0.039,
+    3.7708
+   ],
+   "form": "King of the Murkmire.esp:0259F7"
+  },
+  {
+   "id": "amber",
+   "role": "goods",
+   "put": {
+    "on": "stone"
+   },
+   "goods": "offerings",
+   "items": [
+    "Skyrim.esm:063B5F",
+    "ccBGSSSE025-AdvDSGS.esm:000BC7",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA1"
+   ],
+   "owner": "the zealots",
+   "amount": "some",
+   "why": "amber, laid out in a row, and nobody touches it"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "s4"
+   },
+   "why": "for letting a gatherer down over the head",
+   "pose": [
+    -3.7,
+    -0.8,
+    -0.154,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "log",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "s5"
+   },
+   "why": "drawn up to the fire",
+   "user": "a zealot",
+   "pose": [
+    -1.6,
+    -3.6,
+    -0.054,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "s6"
+   },
+   "why": "root is never burnt here, only driftwood",
+   "pose": [
+    -3.5,
+    -2.5,
+    -0.121,
+    1.8708
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "fills": "s7"
+   },
+   "why": "bone taps, pulled out one by one",
+   "pose": [
+    4.3,
+    0.5,
+    0.038,
+    4.6708
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "pot",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "fills": "s8"
+   },
+   "why": "flakes of old sap",
+   "pose": [
+    -0.4,
+    3.3,
+    -0.051,
+    6.2832
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "way",
+   "at": "zone:A",
+   "why": "the way through is kept clear"
+  },
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "open to the marsh"
+  }
+ ]
+}

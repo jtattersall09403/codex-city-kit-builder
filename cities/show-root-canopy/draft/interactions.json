@@ -1,0 +1,312 @@
+[
+ {
+  "id": "show-root-canopy/TrunkHouse",
+  "slot": "TrunkHouse",
+  "building": "crown-village",
+  "kind": "entry",
+  "key": "ARGRcnLeaf",
+  "pos": [
+   0.0,
+   -231.3,
+   308.0
+  ],
+  "turn": 3.1416,
+  "middle": [
+   0.0,
+   -231.3,
+   308.0
+  ],
+  "arrival": [
+   0.0,
+   -336.3,
+   308.0
+  ],
+  "facing": 3.1416,
+  "leaf": true,
+  "clear": [
+   1.32,
+   2.26
+  ],
+  "what": "the hunters' door, a round-headed leaf of split board",
+  "partner": "show-root-canopy/TrunkHouse/door"
+ },
+ {
+  "id": "show-root-canopy/HungGuest",
+  "slot": "HungGuest",
+  "building": "crown-village",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   -1039.4,
+   359.0,
+   448.0
+  ],
+  "turn": 0.3,
+  "middle": [
+   -1039.4,
+   359.0,
+   448.0
+  ],
+  "arrival": [
+   -1008.4,
+   459.3,
+   448.0
+  ],
+  "facing": 0.3,
+  "leaf": false,
+  "clear": [
+   1.15,
+   1.95
+  ],
+  "what": "the round mouth of the hanging room, a hide drawn aside",
+  "partner": "show-root-canopy/HungGuest/door"
+ },
+ {
+  "id": "show-root-canopy/HungFamily",
+  "slot": "HungFamily",
+  "building": "crown-village",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   1130.8,
+   19.6,
+   343.0
+  ],
+  "turn": 0.1,
+  "middle": [
+   1130.8,
+   19.6,
+   343.0
+  ],
+  "arrival": [
+   1141.2,
+   124.0,
+   343.0
+  ],
+  "facing": 0.1,
+  "leaf": false,
+  "clear": [
+   1.15,
+   1.95
+  ],
+  "what": "the round mouth of the hanging room, a hide drawn aside",
+  "partner": "show-root-canopy/HungFamily/door"
+ },
+ {
+  "id": "show-root-canopy/RootRoad",
+  "slot": "RootRoad",
+  "building": "tapped-root",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   15400.0,
+   280.0,
+   38.5
+  ],
+  "turn": 3.1416,
+  "middle": [
+   15400.0,
+   280.0,
+   38.5
+  ],
+  "arrival": [
+   15400.0,
+   175.0,
+   38.5
+  ],
+  "facing": 3.1416,
+  "leaf": false,
+  "clear": [
+   2.6,
+   2.6
+  ],
+  "what": "the dark between the roots",
+  "partner": "show-root-canopy/RootRoad/door"
+ },
+ {
+  "id": "show-root-canopy/MinderLodge",
+  "slot": "MinderLodge",
+  "building": "egg-bank",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   -618.0,
+   14720.0,
+   84.0
+  ],
+  "turn": 2.7916,
+  "middle": [
+   -618.0,
+   14720.0,
+   84.0
+  ],
+  "arrival": [
+   -582.0,
+   14621.4,
+   84.0
+  ],
+  "facing": 2.7916,
+  "leaf": false,
+  "clear": [
+   1.3,
+   2.1
+  ],
+  "what": "a hide hung in a hoop of bent poles",
+  "partner": "show-root-canopy/MinderLodge/door"
+ },
+ {
+  "id": "show-root-canopy/EggGallery",
+  "slot": "EggGallery",
+  "building": "egg-bank",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   -1022.0,
+   15988.0,
+   80.5
+  ],
+  "turn": 3.1416,
+  "middle": [
+   -1022.0,
+   15988.0,
+   80.5
+  ],
+  "arrival": [
+   -1022.0,
+   15883.0,
+   80.5
+  ],
+  "facing": 3.1416,
+  "leaf": false,
+  "clear": [
+   2.6,
+   2.6
+  ],
+  "what": "the dark between the rootlets",
+  "partner": "show-root-canopy/EggGallery/door"
+ },
+ {
+  "id": "show-root-canopy/SedgeLodge",
+  "slot": "SedgeLodge",
+  "building": "egg-bank",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   959.9,
+   15873.3,
+   43.4
+  ],
+  "turn": 3.4216,
+  "middle": [
+   959.9,
+   15873.3,
+   43.4
+  ],
+  "arrival": [
+   930.8,
+   15772.4,
+   43.4
+  ],
+  "facing": 3.4216,
+  "leaf": false,
+  "clear": [
+   1.3,
+   2.1
+  ],
+  "what": "the lodge's door, a hide hung in a hoop of poles",
+  "partner": "show-root-canopy/SedgeLodge/door"
+ },
+ {
+  "id": "show-root-canopy/GillHall",
+  "slot": "GillHall",
+  "building": "three-caps",
+  "kind": "entry",
+  "key": null,
+  "pos": [
+   15400.0,
+   15157.1,
+   50.4
+  ],
+  "turn": 3.1416,
+  "middle": [
+   15400.0,
+   15157.1,
+   50.4
+  ],
+  "arrival": [
+   15400.0,
+   15052.1,
+   50.4
+  ],
+  "facing": 3.1416,
+  "leaf": false,
+  "clear": [
+   1.4,
+   2.25
+  ],
+  "what": "a doorway sawn open again in a bulge of new flesh",
+  "partner": "show-root-canopy/GillHall/door"
+ },
+ {
+  "id": "show-root-canopy/StemLodging",
+  "slot": "StemLodging",
+  "building": "three-caps",
+  "kind": "entry",
+  "key": "ARGRcnLeaf",
+  "pos": [
+   15598.9,
+   15327.4,
+   252.0
+  ],
+  "turn": 1.9208,
+  "middle": [
+   15598.9,
+   15327.4,
+   252.0
+  ],
+  "arrival": [
+   15697.5,
+   15291.4,
+   252.0
+  ],
+  "facing": 1.9208,
+  "leaf": true,
+  "clear": [
+   1.32,
+   2.26
+  ],
+  "what": "the boatmen's door, half way up the stem",
+  "partner": "show-root-canopy/StemLodging/door"
+ },
+ {
+  "id": "show-root-canopy/TrunkHall",
+  "slot": "TrunkHall",
+  "building": "fallen-tree",
+  "kind": "entry",
+  "key": "ARGRcnLeaf",
+  "pos": [
+   7700.0,
+   -14843.5,
+   66.5
+  ],
+  "turn": 3.1416,
+  "middle": [
+   7700.0,
+   -14843.5,
+   66.5
+  ],
+  "arrival": [
+   7700.0,
+   -14948.5,
+   66.5
+  ],
+  "facing": 3.1416,
+  "leaf": true,
+  "clear": [
+   1.32,
+   2.26
+  ],
+  "what": "the door cut in the trunk's flank",
+  "partner": "show-root-canopy/TrunkHall/door"
+ }
+]

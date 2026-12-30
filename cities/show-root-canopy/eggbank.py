@@ -80,5 +80,5 @@ def outside():
     P.put("CaneScreen", 9.2, 12.4, None, 1.7, "a drying screen of cane", works.screen(2.2, 1.75, rk.FIBRE, rk.WOOD, "cane", loose=.1, broken=.05, seed=5))
     P.put("Boat", -.6, -9.0, -.1, 1.45, "a reed-cutter's boat", works.boat(4.4, 1.15, .45, rk.WOOD, "lapped", rk.FIBRE, seed=9))
     far(P, ((-25, 12, .2), (25, 18, 1.3), (3, 25, 2.8), (-9, 24, 4), (28, 2, .8), (-29, -6, 2.0), (27, -16, 5)))
-    P.start = (3.6, -14.0, .6, 345)
+    P.start = (8.6, -11.6, .6, 325)
     return P

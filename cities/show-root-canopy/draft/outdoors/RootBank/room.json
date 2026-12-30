@@ -1,0 +1,165 @@
+{
+ "shell": "RootBank",
+ "title": "Under the root's hump",
+ "outdoors": true,
+ "scene": "egg-bank",
+ "world": [
+  -1022.0,
+  15148.0,
+  80.5
+ ],
+ "turn": 0,
+ "operator": "the egg-minder",
+ "arrival": [
+  2.0,
+  -1.0,
+  0,
+  1.0427
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    2.0,
+    -1.0,
+    0,
+    1.0427
+   ],
+   "arrival": [
+    2.0,
+    -1.0,
+    0,
+    1.0427
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "s1",
+   "role": "store",
+   "position": [
+    -0.8,
+    1.2,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    1.6,
+    1.56,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s2",
+   "role": "store",
+   "position": [
+    1.0,
+    1.6,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s3",
+   "role": "store",
+   "position": [
+    -2.3,
+    -0.7,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.9,
+    0.82,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s6",
+   "role": "store",
+   "position": [
+    1.6,
+    1.0,
+    0.0,
+    -3.7708
+   ],
+   "extent": [
+    0.56,
+    0.56,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s5",
+   "role": "store",
+   "position": [
+    2.1,
+    -1.4,
+    0.0,
+    1.0292
+   ],
+   "extent": [
+    0.9,
+    1.05,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s4",
+   "role": "store",
+   "position": [
+    0.0,
+    -1.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -2.2,
+    0
+   ],
+   "hi": [
+    3.0,
+    2.2,
+    3.4
+   ],
+   "floor": 26.4,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "gives": [],
+ "held": [],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

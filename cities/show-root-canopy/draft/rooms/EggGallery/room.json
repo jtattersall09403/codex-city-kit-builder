@@ -464,6 +464,16 @@
   {
    "id": "show-root-canopy/285518a69b9ad17c",
    "key": "ARGRcnGallery",
+   "mesh": "ARGRcnGallery",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
    "pos": [
     0.0,
     0.0,
@@ -476,6 +486,16 @@
   {
    "id": "show-root-canopy/303b94e213755254",
    "key": "ARGRcnNestRoom",
+   "mesh": "ARGRcnNestRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.75,
+    14.55,
+    -0.6
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
    "pos": [
     -2.75,
     14.55,

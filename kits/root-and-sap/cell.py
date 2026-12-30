@@ -12,7 +12,7 @@ import numpy as np
 from shapely import Polygon
 
 import rootkit as rk
-from lite import craft, mesh
+from lite import craft, mesh, strand
 from rootkit import FLESH, HEART, HIDE, LIVE, STOREY, STRAND, WOOD, loft, sheet, spline, tube, unit
 import decks
 
@@ -251,30 +251,11 @@ class Cell:
 def leaf(w=1.26, h=2.16, seed=1, knob=True):
     """The lane's door: three split boards cut round at the head, two withy bands, a root for a pull. Its hinge line is the z axis; it lies along +x, its outer face to -y."""
     M = mesh.Mesh()
-    g = rk.rng(seed)
-    A = rk.arch(w, h, 25)
-    x0 = np.linspace(-w/2, w/2, 5)
+    strand.leaf(M, w, h, WOOD, seed=seed)
     d = .032
-    for i, (a, b) in enumerate(zip(x0, x0[1:])):
-        a_, b_ = a+.006, b-.006
-        u = np.unique(np.r_[a_, A[(A[:, 0] > a_) & (A[:, 0] < b_), 0], b_])
-        top = np.interp(u, A[:, 0], A[:, 1])
-        Q = np.array([(a_, .015), (b_, .015)]+[(p, q) for p, q in zip(u[::-1], np.maximum(top[::-1], .3))])
-        v0, v1 = WOOD.rows[f"board{i % 4}"]
-        off = g.random()
-        uv = np.column_stack([Q[:, 1]/2.+off, np.interp(Q[:, 0], [a_, b_], [v0+.006, v1-.006])])
-        t = g.uniform(-.004, .004)
-        M.poly("RooWood", np.column_stack([Q[:, 0]+w/2, np.full(len(Q), -d+t), Q[:, 1]]), uv, g.uniform(.75, .95))
-        M.poly("RooWood", np.column_stack([Q[:, 0]+w/2, np.full(len(Q), d+t), Q[:, 1]])[::-1], uv[::-1], g.uniform(.7, .9))
-        P = np.column_stack([Q[:, 0]+w/2, np.full(len(Q), t), Q[:, 1]])
-        for p, q in zip(P, np.roll(P, -1, 0)):
-            if np.linalg.norm(p-q) > 1e-4:
-                M.quad("RooWood", p-(0, d, 0), p+(0, d, 0), q+(0, d, 0), q-(0, d, 0), [(0, .82), (.04, .82), (.04, .86), (0, .86)], .5)
-                P9 = M.parts["RooWood"][-1]
     for z in (.42, 1.45):
         for y in (-1, 1):
             tube(M, [(.02, y*(d+.012), z), (w*.5, y*(d+.022), z+.02), (w-.03, y*(d+.012), z)], [.036, .030, .036], 5, "RooWood" if False else STRAND, LIVE*.7, tip=True)
     for y in (-1, 1):
         tube(M, spline([(w-.20, y*d, .92), (w-.17, y*(d+.09), 1.02), (w-.17, y*(d+.09), 1.16), (w-.20, y*d, 1.26)], 7), [.022, .020, .022], 5, STRAND, LIVE*1.1, tip=False)
-    M.solid((w/2, 0, h/2), (w, .08, h))
     return M

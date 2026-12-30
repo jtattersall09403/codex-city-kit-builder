@@ -80,7 +80,7 @@ def outside():
         x, y = 15.5+i*1.15, -3.4+.6*math.sin(i*2)
         P.put(f"Stake{i%3}", x, y, None, i, "a grave-stake", lodge.stake((2.0, 2.7, 3.3)[i % 3], 20+i) if i < 3 else None)
     far(P, ((-16, 17, .2), (16, 18, 1.3), (-1, 24, 2.8), (-28, 12, 4), (30, 14, .8), (24, -2, 2.0), (-20, -3, 5)))
-    P.start = (4.5, -8.0, .6, 345)
+    P.start = (5.2, -10.6, .7, 340)
     return P
 
 

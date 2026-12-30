@@ -281,6 +281,16 @@
   {
    "id": "show-root-canopy/9ec53e0b5bec20f3",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    2.92
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/HungFamily",
    "pos": [
     0.0,
     0.0,
@@ -293,6 +303,16 @@
   {
    "id": "show-root-canopy/c1a92478c8354278",
    "key": "ARGRcnHungFamilyIn",
+   "mesh": "ARGRcnHungFamilyIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/HungFamily",
    "pos": [
     0.0,
     0.0,

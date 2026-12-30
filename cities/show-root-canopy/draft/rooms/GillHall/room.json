@@ -362,6 +362,16 @@
   {
    "id": "show-root-canopy/a0e156f6cb575fd0",
    "key": "ARGRcnHallWay",
+   "mesh": "ARGRcnHallWay",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
    "pos": [
     0.0,
     0.0,
@@ -374,6 +384,16 @@
   {
    "id": "show-root-canopy/e1bc13f73f38dfff",
    "key": "ARGRcnGillHall",
+   "mesh": "ARGRcnGillHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    10.4,
+    -0.5
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
    "pos": [
     0.0,
     10.4,
@@ -386,6 +406,16 @@
   {
    "id": "show-root-canopy/6ba997318b17ff15",
    "key": "ARGRcnShutDoor",
+   "mesh": "ARGRcnShutDoor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.1017,
+    15.8058,
+    -0.5
+   ],
+   "yaw": -0.3708,
+   "section": "show-root-canopy/GillHall",
    "pos": [
     2.1017,
     15.8058,
@@ -398,6 +428,16 @@
   {
    "id": "show-root-canopy/1d071cdc8d7596e2",
    "key": "ARGRcnClosedRoom",
+   "mesh": "ARGRcnClosedRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.4062,
+    19.1612,
+    -0.5
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
    "pos": [
     3.4062,
     19.1612,

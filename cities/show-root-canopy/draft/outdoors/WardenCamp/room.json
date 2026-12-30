@@ -1,0 +1,277 @@
+{
+ "shell": "WardenCamp",
+ "title": "The Sedge-Wardens' weaving ground",
+ "outdoors": true,
+ "scene": "egg-bank",
+ "world": [
+  630.0,
+  15750.0,
+  37.8
+ ],
+ "turn": 0,
+ "operator": "the Sedge-Wardens",
+ "arrival": [
+  -4.0,
+  -4.4,
+  0,
+  -0.7378
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -4.0,
+    -4.4,
+    0,
+    -0.7378
+   ],
+   "arrival": [
+    -4.0,
+    -4.4,
+    0,
+    -0.7378
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "s1",
+   "role": "store",
+   "position": [
+    -0.4,
+    -2.4,
+    0.0,
+    -2.5708
+   ],
+   "extent": [
+    0.45,
+    0.45,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s2",
+   "role": "store",
+   "position": [
+    0.6,
+    -1.9,
+    0.0,
+    -2.7708
+   ],
+   "extent": [
+    0.45,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s3",
+   "role": "store",
+   "position": [
+    2.9,
+    0.2,
+    0.0,
+    1.7292
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s4",
+   "role": "store",
+   "position": [
+    -2.8,
+    2.6,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.9,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s5",
+   "role": "store",
+   "position": [
+    2.4,
+    -2.4,
+    0.0,
+    1.0292
+   ],
+   "extent": [
+    1.15,
+    0.65,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s10",
+   "role": "store",
+   "position": [
+    3.3,
+    1.3,
+    0.0,
+    1.7292
+   ],
+   "extent": [
+    0.5,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s11",
+   "role": "store",
+   "position": [
+    -3.5,
+    -1.4,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s12",
+   "role": "store",
+   "position": [
+    3.6,
+    -1.0,
+    0.0,
+    1.6292
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s13",
+   "role": "store",
+   "position": [
+    -1.6,
+    4.0,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.45,
+    0.35,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s6",
+   "role": "store",
+   "position": [
+    -0.1,
+    1.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    1.05,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s7",
+   "role": "store",
+   "position": [
+    -3.4,
+    -0.1,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s8",
+   "role": "store",
+   "position": [
+    -2.8,
+    -2.8,
+    0.0,
+    -0.5708
+   ],
+   "extent": [
+    0.55,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s9",
+   "role": "store",
+   "position": [
+    2.2,
+    3.4,
+    0.0,
+    2.0292
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.8,
+    -5.2,
+    0
+   ],
+   "hi": [
+    4.8,
+    5.2,
+    3.4
+   ],
+   "floor": 99.8,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "gives": [],
+ "held": [],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

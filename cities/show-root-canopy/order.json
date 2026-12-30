@@ -1,0 +1,87 @@
+[
+ {
+  "space": "TrunkHouse",
+  "made_by": "rooms.py:trunk_house",
+  "for": "three floors of a hunters' family in a hollow cypress"
+ },
+ {
+  "space": "HungGuest",
+  "made_by": "rooms.py:hung_guest",
+  "for": "a hanging room let to guests"
+ },
+ {
+  "space": "HungFamily",
+  "made_by": "rooms.py:hung_family",
+  "for": "a hanging room for a young family"
+ },
+ {
+  "space": "HouseDeck",
+  "made_by": "spaces.py:house_deck",
+  "for": "the deck round the house"
+ },
+ {
+  "space": "SmokingFloor",
+  "made_by": "spaces.py:smoking_floor",
+  "for": "where all that burns is kept"
+ },
+ {
+  "space": "RootRoad",
+  "made_by": "rooms.py:root_road",
+  "for": "a delve inside a root of the Hist"
+ },
+ {
+  "space": "TappingYard",
+  "made_by": "spaces.py:tapping_yard",
+  "for": "the gatherers' yard, taken over by zealots"
+ },
+ {
+  "space": "EggGallery",
+  "made_by": "rooms.py:egg_gallery",
+  "for": "the clutch at the end of a rootlet passage"
+ },
+ {
+  "space": "MinderLodge",
+  "made_by": "rooms.py:minder_lodge",
+  "for": "the egg-minders' woven room"
+ },
+ {
+  "space": "SedgeLodge",
+  "made_by": "rooms.py:sedge_lodge",
+  "for": "the Sedge-Wardens' long lodge"
+ },
+ {
+  "space": "WardenCamp",
+  "made_by": "spaces.py:warden_camp",
+  "for": "their weaving ground"
+ },
+ {
+  "space": "RootBank",
+  "made_by": "spaces.py:root_bank",
+  "for": "the hunter's drying place"
+ },
+ {
+  "space": "StemLodging",
+  "made_by": "rooms.py:stem_lodging",
+  "for": "two rooms sawn in a living stem"
+ },
+ {
+  "space": "GillHall",
+  "made_by": "rooms.py:gill_hall",
+  "for": "the white hall and the healed door"
+ },
+ {
+  "space": "CapsShore",
+  "made_by": "spaces.py:landing",
+  "for": "the shore under the great cap"
+ },
+ {
+  "space": "TrunkHall",
+  "made_by": "rooms.py:trunk_hall",
+  "for": "a carvers' hall in a fallen trunk"
+ },
+ {
+  "space": "ShapingYard",
+  "made_by": "spaces.py:shaping_yard",
+  "for": "their yard"
+ }
+]

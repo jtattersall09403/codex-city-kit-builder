@@ -12,7 +12,7 @@ import math
 import numpy as np
 
 import rootkit as rk
-from lite import mesh
+from lite import mesh, strand
 from rootkit import FIBRE, HIDE, LIVE, STRAND, loft, sheet, spline, tube, unit
 import decks
 
@@ -42,7 +42,6 @@ class Basket:
         A = s.off-math.pi/2-math.pi/s.ribs*0+np.linspace(0, 2*math.pi, n+1)
         Z = np.arange(0, s.h-.05, BAND)
         Z = np.append(Z, s.h*.985)
-        v0, v1 = FIBRE.rows["mat"]
         da = dw/2/s.r
         for i, (z0, z1) in enumerate(zip(Z, Z[1:])):
             z = np.array([z0, (z0+z1)/2, z1])
@@ -62,8 +61,7 @@ class Basket:
                     sheet(M, HIDE, P, U, N, 1.)
                 else:
                     w = float(s.prof(z).mean())
-                    U = np.stack([np.broadcast_to(((a-A[0])*max(w, .4)/2.)[None], P.shape[:2]), np.broadcast_to(np.array([v0+.004, (v0+v1)/2, v1-.004])[:, None], P.shape[:2])], -1)
-                    sheet(M, FIBRE.mat, P, U, N, np.array([.95, .98, .82])*s.tint*(.55 if inside else 1.)*s.g.uniform(.72, 1.05))
+                    strand.weave(M, P, N, FIBRE, ((a-A[0])*max(w, .4))[None], np.array([.95, .98, .82])*s.tint*(.55 if inside else 1.)*s.g.uniform(.72, 1.05))
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
             if door and -.25 < z-s.fz < dh+.1:
@@ -71,7 +69,7 @@ class Basket:
             rk.wand(M, s.at(q, z, (-.05 if inside else .025)), .026, row="cane", sides=5, col=s.g.uniform(.6, .9))
         q = np.linspace(0, 2*math.pi, 17)          # shut at the top, round the knot
         T = np.stack([s.at(q, s.h*.985, .02), s.at(q, s.h*.985)*np.array([.4, .4, 1])+(0, 0, .16), s.at(q, s.h*.985)*np.array([.02, .02, 1])+(0, 0, .20)])
-        sheet(M, FIBRE.mat, T, np.stack([np.broadcast_to(q[None]*.3, T.shape[:2]), np.broadcast_to(np.array([v0+.004, (v0+v1)/2, v1-.004])[:, None], T.shape[:2])], -1), np.broadcast_to((0, 0, -1. if inside else 1.), T.shape), .5 if inside else .8)
+        strand.weave(M, T, np.broadcast_to((0, 0, -1. if inside else 1.), T.shape), FIBRE, q[None]*.6, .5 if inside else .8)
         zz = np.linspace(.02*s.h, s.h*.985, 11)
         for k in range(s.ribs):
             a = A[0]+k*2*math.pi/s.ribs

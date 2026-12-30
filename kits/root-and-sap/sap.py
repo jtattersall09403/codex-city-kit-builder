@@ -9,6 +9,7 @@ import math
 import numpy as np
 
 import rootkit as rk
+from lite import strand
 from rootkit import AMBER, STRAND, mesh, sheet, spline, tube, unit
 
 BONE = np.array([1.5, 1.42, 1.20])
@@ -82,13 +83,7 @@ def tap(M, p, out, r=.022, long=.22, cup=False, clay=None, seed=0):
         c = e-(0, 0, .30)
         rk.wand(M, [e+(0, 0, .02), c+(0, 0, .16)+o*.07], .006, row="rope", sides=3)
         rk.wand(M, [e+(0, 0, .02), c+(0, 0, .16)-o*.07], .006, row="rope", sides=3)
-        v0, v1 = rk.GOODS.rows["ware0"]
-        a = np.linspace(0, 2*math.pi, 10)
-        q, z = np.array([.045, .085, .105, .100, .090, .06, 0]), np.array([0, .03, .10, .16, .155, .11, .10])
-        X = np.stack([c[0]+q[:, None]*np.cos(a), c[1]+q[:, None]*np.sin(a), np.broadcast_to(c[2]+z[:, None], (7, 10))], -1)
-        N = unit(np.stack([np.array([1, 1, 1, 0, -1, -1, 0])[:, None]*np.cos(a), np.array([1, 1, 1, 0, -1, -1, 0])[:, None]*np.sin(a), np.broadcast_to(np.array([-.5, -.2, 0, 1, .3, .6, 1])[:, None], (7, 10))], -1))
-        sheet(M, rk.GOODS.mat, X[:5], np.stack([np.broadcast_to(a/6.28*.6, (5, 10)), np.broadcast_to(np.interp(z[:5], [0, .16], [v0+.01, v1-.01])[:, None], (5, 10))], -1), N[:5], 1.)
-        sheet(M, AMBER, X[4:], X[4:, :, :2]*2, N[4:], 1.1)
+        strand.cup(M, c, rk.GOODS, "ware0", fill=AMBER)
 
 
 def taps(M, face, n=24, seed=1, cups=.35, keep=None):

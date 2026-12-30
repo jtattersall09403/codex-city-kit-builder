@@ -258,6 +258,16 @@
   {
    "id": "show-root-canopy/ee4d95e8446715a2",
    "key": "ARGRcnMinderLodgeIn",
+   "mesh": "ARGRcnMinderLodgeIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/MinderLodge",
    "pos": [
     0.0,
     0.0,
@@ -270,6 +280,16 @@
   {
    "id": "show-root-canopy/b0e49a474a0af05c",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.296,
+    0.2,
+    2.78
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/MinderLodge",
    "pos": [
     -1.296,
     0.2,
@@ -282,6 +302,16 @@
   {
    "id": "show-root-canopy/bbebb29a60962a4c",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.296,
+    0.2,
+    2.78
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/MinderLodge",
    "pos": [
     1.296,
     0.2,

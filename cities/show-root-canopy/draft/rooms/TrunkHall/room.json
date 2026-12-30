@@ -352,6 +352,16 @@
   {
    "id": "show-root-canopy/c65ec2ebc8c25943",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.0,
+    0.0,
+    3.54
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHall",
    "pos": [
     -5.0,
     0.0,
@@ -364,6 +374,16 @@
   {
    "id": "show-root-canopy/08efd1250ddaae50",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2,
+    0.0,
+    3.54
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHall",
    "pos": [
     -1.2,
     0.0,
@@ -376,6 +396,16 @@
   {
    "id": "show-root-canopy/44fc45e9033b7f04",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    0.0,
+    3.54
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHall",
    "pos": [
     2.2,
     0.0,
@@ -388,6 +418,16 @@
   {
    "id": "show-root-canopy/b1c54fe258761854",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.6,
+    0.0,
+    3.54
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHall",
    "pos": [
     5.6,
     0.0,
@@ -400,6 +440,16 @@
   {
    "id": "show-root-canopy/9d07a7b26b4ae1fd",
    "key": "ARGRcnTrunkHallIn",
+   "mesh": "ARGRcnTrunkHallIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/TrunkHall",
    "pos": [
     0.0,
     0.0,
@@ -412,6 +462,16 @@
   {
    "id": "show-root-canopy/79c337c5d7a6d7a3",
    "key": "ARGRcnLeaf",
+   "mesh": "ARGRcnLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.63,
+    -2.53,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "section": "show-root-canopy/TrunkHall",
    "pos": [
     0.63,
     -2.53,

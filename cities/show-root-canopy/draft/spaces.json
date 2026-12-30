@@ -1,0 +1,536 @@
+{
+ "spaces": [
+  {
+   "id": "HouseDeck",
+   "name": "The deck before the hollow tree's door",
+   "use": "yard",
+   "for": "Whoever comes up the root is met here, and the skins that are dry are looked over before they go in.",
+   "holder": "the trapper",
+   "ground": 308.0,
+   "outline": [
+    [
+     -343.0,
+     -483.0
+    ],
+    [
+     343.0,
+     -483.0
+    ],
+    [
+     343.0,
+     -273.0
+    ],
+    [
+     -343.0,
+     -273.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -217.0,
+      -413.0,
+      308.0
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -217.0,
+       -413.0,
+       308.0
+      ],
+      [
+       0.0,
+       -392.0,
+       308.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -217.0,
+      -413.0,
+      423.5
+     ],
+     "target": [
+      0.0,
+      -392.0,
+      378.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SmokingFloor",
+   "name": "The smoking floor by the landing",
+   "use": "yard",
+   "for": "All that burns is kept down here on the mud. The catch is smoked, the pot is on, and boats are met.",
+   "holder": "the daughter-in-law",
+   "ground": 41.4,
+   "outline": [
+    [
+     112.0,
+     -1176.0
+    ],
+    [
+     728.0,
+     -1176.0
+    ],
+    [
+     728.0,
+     -616.0
+    ],
+    [
+     112.0,
+     -616.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      210.0,
+      -1134.0,
+      41.4
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       210.0,
+       -1134.0,
+       44.0
+      ],
+      [
+       420.0,
+       -882.0,
+       41.3
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      210.0,
+      -1134.0,
+      159.5
+     ],
+     "target": [
+      420.0,
+      -882.0,
+      111.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "TappingYard",
+   "name": "The yard under the tapped root",
+   "use": "yard",
+   "for": "Jars and coils lie where the gatherers left them, and somebody has lit the fire since.",
+   "holder": "the gatherers",
+   "ground": 40.6,
+   "outline": [
+    [
+     15610.0,
+     -462.0
+    ],
+    [
+     16394.0,
+     -462.0
+    ],
+    [
+     16394.0,
+     126.0
+    ],
+    [
+     15610.0,
+     126.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      15778.0,
+      -490.0,
+      40.6
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       15778.0,
+       -490.0,
+       34.6
+      ],
+      [
+       15960.0,
+       -182.0,
+       39.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      15778.0,
+      -490.0,
+      150.1
+     ],
+     "target": [
+      15960.0,
+      -182.0,
+      110.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WardenCamp",
+   "name": "The Sedge-Wardens' weaving ground",
+   "use": "yard",
+   "for": "Cut sedge is dried, split and woven here between the lodge and the young Hist.",
+   "holder": "the Sedge-Wardens",
+   "ground": 37.8,
+   "outline": [
+    [
+     294.0,
+     15386.0
+    ],
+    [
+     966.0,
+     15386.0
+    ],
+    [
+     966.0,
+     16114.0
+    ],
+    [
+     294.0,
+     16114.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      350.0,
+      15442.0,
+      37.8
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       350.0,
+       15442.0,
+       28.5
+      ],
+      [
+       630.0,
+       15750.0,
+       37.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      350.0,
+      15442.0,
+      144.0
+     ],
+     "target": [
+      630.0,
+      15750.0,
+      107.8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RootBank",
+   "name": "Under the root's hump",
+   "use": "yard",
+   "for": "The hunter who feeds the egg-minders dries his skins between their room and the root.",
+   "holder": "the egg-minder",
+   "ground": 80.5,
+   "outline": [
+    [
+     -1232.0,
+     14994.0
+    ],
+    [
+     -812.0,
+     14994.0
+    ],
+    [
+     -812.0,
+     15302.0
+    ],
+    [
+     -1232.0,
+     15302.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -882.0,
+      15078.0,
+      80.5
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -882.0,
+       15078.0,
+       80.5
+      ],
+      [
+       -1050.0,
+       15176.0,
+       80.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -882.0,
+      15078.0,
+      196.0
+     ],
+     "target": [
+      -1050.0,
+      15176.0,
+      150.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CapsShore",
+   "name": "The shore under the great cap",
+   "use": "quay",
+   "for": "Crews leave here what they will not carry up the stair.",
+   "holder": "the lodging-keeper",
+   "ground": 42.6,
+   "outline": [
+    [
+     15148.0,
+     14833.0
+    ],
+    [
+     15792.0,
+     14833.0
+    ],
+    [
+     15792.0,
+     15071.0
+    ],
+    [
+     15148.0,
+     15071.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      15190.0,
+      14980.0,
+      42.6
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       15190.0,
+       14980.0,
+       23.8
+      ],
+      [
+       15540.0,
+       14980.0,
+       40.1
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      15190.0,
+      14980.0,
+      139.3
+     ],
+     "target": [
+      15540.0,
+      14980.0,
+      112.6
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ShapingYard",
+   "name": "The shaping yard by the long trunk",
+   "use": "yard",
+   "for": "Timber is split, bent over steam and left to season against the trunk.",
+   "holder": "the bow-shaper",
+   "ground": 29.5,
+   "outline": [
+    [
+     7112.0,
+     -15358.0
+    ],
+    [
+     7784.0,
+     -15358.0
+    ],
+    [
+     7784.0,
+     -14938.0
+    ],
+    [
+     7112.0,
+     -14938.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      7770.0,
+      -15316.0,
+      29.5
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       7770.0,
+       -15316.0,
+       -7.7
+      ],
+      [
+       7420.0,
+       -15148.0,
+       30.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      7770.0,
+      -15316.0,
+      107.8
+     ],
+     "target": [
+      7420.0,
+      -15148.0,
+      99.5
+     ]
+    }
+   ]
+  }
+ ]
+}

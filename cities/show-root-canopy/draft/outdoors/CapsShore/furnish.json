@@ -1,0 +1,171 @@
+{
+ "room": "CapsShore",
+ "kind": "works",
+ "whose": "the lodging-keeper",
+ "about": "Crews leave here what they will not carry up the stair.",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "fills": "s1"
+   },
+   "why": "river salt",
+   "pose": [
+    3.5,
+    -0.2,
+    -0.116,
+    4.5708
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "fills": "s2"
+   },
+   "why": "cargo for Blackrose",
+   "pose": [
+    2.2,
+    -1.0,
+    -0.09,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "net",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "s3"
+   },
+   "why": "floats and eel line",
+   "pose": [
+    -3.6,
+    -0.8,
+    -0.478,
+    2.1708
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "s4"
+   },
+   "why": "spare mooring",
+   "pose": [
+    -2.6,
+    -1.1,
+    -0.081,
+    2.3708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "bench",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "s5"
+   },
+   "why": "for taking boots off",
+   "user": "a boatman",
+   "pose": [
+    0.4,
+    -1.2,
+    -0.066,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  },
+  {
+   "id": "till",
+   "piece": "saxhleel small table",
+   "role": "table",
+   "put": {
+    "fills": "s7"
+   },
+   "why": "where the keeper weighs salt",
+   "user": "the lodging-keeper",
+   "pose": [
+    -1.4,
+    -1.3,
+    -0.07,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0259F7"
+  },
+  {
+   "id": "till-goods",
+   "role": "goods",
+   "put": {
+    "on": "till"
+   },
+   "goods": "for sale",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:074A19"
+   ],
+   "owner": "the lodging-keeper",
+   "amount": "some",
+   "why": "a shell and a bag of salt"
+  },
+  {
+   "id": "sack",
+   "piece": "sack",
+   "role": "store",
+   "put": {
+    "fills": "s6"
+   },
+   "why": "rice, and nobody is watching it",
+   "pose": [
+    3.0,
+    1.1,
+    -0.115,
+    4.8708
+   ],
+   "form": "Skyrim.esm:10E886"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "way",
+   "at": "zone:A",
+   "why": "the way through is kept clear"
+  },
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "open to the marsh"
+  }
+ ]
+}

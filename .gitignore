@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 shell.npy
 cities/gideon/interior/rooms/*/shell.npz
+
+# The made models and sheets of a city: tools/export.py sends them on a branch of their own
+/cities/*/draft/Data/

@@ -1,0 +1,12 @@
+{"room": "HouseDeck", "kind": "works", "whose": "the trapper", "about": "Whoever comes up the root is met here, and the skins that are dry are looked over before they go in.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "bench", "piece": "short street bench", "role": "seat", "put": {"fills": "s1"}, "why": "the old man sits here to see who comes", "user": "the trapper", "pose": [2.35, 0.3, 0.0, 0.42], "form": "ArgoniaOwn.esp:0F70E9"},
+  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "s2"}, "why": "rain water, caught from the broken head", "pose": [3.35, 0.8, 0.0, 0.6], "form": "ware:OilJar"},
+  {"id": "wood", "piece": "small firewood stack", "role": "store", "put": {"fills": "s3"}, "why": "never more than a day's worth up here", "pose": [1.35, 0.25, 0.0, 0.2], "form": "ArgoniaOwn.esp:0F70C5"},
+  {"id": "basket", "piece": "deep basket", "role": "store", "put": {"fills": "s4"}, "why": "tails and claws", "pose": [-4.2, 0.9, 0.0, 5.5332], "form": "ware:DeepBasket"},
+  {"id": "rope", "piece": "rope coil", "role": "store", "put": {"fills": "s5"}, "why": "for hauling a carcass up", "pose": [-1.55, 0.2, 0.0, 6.0832], "form": "ware:RopeCoil"},
+  {"id": "jug", "piece": "murk jar", "role": "store", "put": {"fills": "s6"}, "why": "oil for the lamps", "pose": [3.95, 1.25, 0.0, 0.7], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "tray", "piece": "saxhleel small table", "role": "table", "put": {"fills": "s7"}, "why": "where a skin is laid out for a buyer", "user": "the trapper", "pose": [0.5, 0.25, 0.0, 6.2832], "form": "King of the Murkmire.esp:0259F7"},
+  {"id": "dry", "role": "goods", "put": {"on": "tray"}, "goods": "for sale", "items": ["Skyrim.esm:0DB5D2", "Skyrim.esm:0800E4", "Skyrim.esm:06BC02"], "owner": "the trapper", "amount": "few", "why": "leather, strips and a claw"}
+ ],
+ "left_free": [{"id": "way", "at": "zone:A", "why": "the way through is kept clear"}, {"id": "open-n", "at": "zone:A", "wall": "n", "why": "open to the marsh"}, {"id": "open-e", "at": "zone:A", "wall": "e", "why": "open to the marsh"}, {"id": "open-s", "at": "zone:A", "wall": "s", "why": "open to the marsh"}, {"id": "open-w", "at": "zone:A", "wall": "w", "why": "open to the marsh"}]}

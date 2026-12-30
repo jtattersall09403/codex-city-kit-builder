@@ -10,7 +10,7 @@ import math
 import numpy as np
 
 import rootkit as rk
-from lite import cover, craft, mesh, works
+from lite import cover, craft, mesh, strand, works
 from rootkit import FIBRE, LIVE, STRAND, WOOD, loft, sheet, spline, tube, unit
 import decks
 
@@ -118,15 +118,11 @@ class Lodge:
         s.sol = []
         dw, dh = s.door
         decks.deckboards(M, box(-s.l/2-.05, -s.w/2-.05, s.l/2+.05, s.w/2+.05), (0, 1), 0.)
-        v0, v1 = FIBRE.rows["thatch"]
         for k in (-1, 1):          # the underside of the thatch
             u, t = np.meshgrid(np.linspace(0, 1, 13), np.linspace(.03, 1, 9))
             P = s.roof(u, t, k, -.17)
             N = np.where(True, unit(np.array([0, 0, 1.])-P*(0, 1, 1)), 0)
-            U = np.stack([t*2.+u*.0, v0+.01+(v1-v0-.02)*(u*7 % 1.)], -1)
-            for i in range(12):
-                U = np.stack([t[:, i:i+2]*2.2+i*.3, np.broadcast_to(np.array([v0+.006, v1-.006])[None], (9, 2))], -1)
-                sheet(M, FIBRE.mat, P[:, i:i+2], U, N[:, i:i+2], np.interp(t[:, i:i+2], [0, 1], [.75, .38])[..., None]*SEDGE)
+            strand.overhead(M, P, N, FIBRE, np.interp(t, [0, 1], [.75, .38])[..., None]*SEDGE)
             for z in (.30, .55, .80):
                 rk.wand(M, s.roof(np.linspace(0, 1, 9), z, k, -.20), .024, row="cane", sides=4, col=.6)
         day = np.array([1., 1., 1.])

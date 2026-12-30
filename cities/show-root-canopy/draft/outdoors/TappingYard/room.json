@@ -1,0 +1,293 @@
+{
+ "shell": "TappingYard",
+ "title": "The yard under the tapped root",
+ "outdoors": true,
+ "scene": "tapped-root",
+ "world": [
+  16002.0,
+  -168.0,
+  40.6
+ ],
+ "turn": 0,
+ "operator": "the gatherers",
+ "arrival": [
+  -3.2,
+  -4.6,
+  0,
+  -0.5337
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -3.2,
+    -4.6,
+    0,
+    -0.5337
+   ],
+   "arrival": [
+    -3.2,
+    -4.6,
+    0,
+    -0.5337
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "s1",
+   "role": "store",
+   "position": [
+    0.8,
+    1.2,
+    0.0,
+    -2.7916
+   ],
+   "extent": [
+    0.95,
+    2.1,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s2",
+   "role": "store",
+   "position": [
+    2.2,
+    1.9,
+    0.0,
+    -2.7916
+   ],
+   "extent": [
+    0.75,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s9",
+   "role": "store",
+   "position": [
+    3.0,
+    -2.2,
+    0.0,
+    0.6292
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s10",
+   "role": "store",
+   "position": [
+    -4.7,
+    2.0,
+    0.0,
+    -1.2708
+   ],
+   "extent": [
+    0.9,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s11",
+   "role": "store",
+   "position": [
+    1.0,
+    3.5,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s12",
+   "role": "store",
+   "position": [
+    4.7,
+    1.8,
+    0.0,
+    1.6292
+   ],
+   "extent": [
+    0.5,
+    0.45,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s13",
+   "role": "store",
+   "position": [
+    -0.3,
+    -3.0,
+    0.0,
+    1.0292
+   ],
+   "extent": [
+    0.45,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s3",
+   "role": "store",
+   "position": [
+    3.8,
+    -1.2,
+    0.0,
+    1.2292
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s14",
+   "role": "store",
+   "position": [
+    2.0,
+    -3.5,
+    0.0,
+    0.6292
+   ],
+   "extent": [
+    0.56,
+    0.56,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s4",
+   "role": "store",
+   "position": [
+    -3.7,
+    -0.8,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s5",
+   "role": "store",
+   "position": [
+    -1.6,
+    -3.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s6",
+   "role": "store",
+   "position": [
+    -3.5,
+    -2.5,
+    0.0,
+    -1.2708
+   ],
+   "extent": [
+    0.65,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s7",
+   "role": "store",
+   "position": [
+    4.3,
+    0.5,
+    0.0,
+    1.5292
+   ],
+   "extent": [
+    0.45,
+    0.45,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s8",
+   "role": "store",
+   "position": [
+    -0.4,
+    3.3,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.6,
+    -4.2,
+    0
+   ],
+   "hi": [
+    5.6,
+    4.2,
+    3.4
+   ],
+   "floor": 94.1,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "gives": [],
+ "held": [],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

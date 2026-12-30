@@ -68,12 +68,21 @@ def by_hand(text):
     return sorted(out.items())
 
 
-def files(city, ref=None):
-    """{path: text} of a city's Python."""
+def folders(city, register):
+    """Where a city's code is: its own folder, and each kit folder that a row of the register names beside it. The shared `kits/core` answers for itself."""
     d = f'cities/{city}'
+    rows = register.get('kits', []) if isinstance(register, dict) else register
+    more = {f.rstrip('/') for k in rows for f in k.get('folders', ()) if any(g.rstrip('/') == d or g.startswith(d + '/') for g in k.get('folders', ()))}
+    return [d, *sorted(f for f in more if f.startswith('kits/') and not f.startswith('kits/core'))]
+
+
+def files(city, ref=None):
+    """{path: text} of a city's Python, in its own folder and in its kits'."""
     if ref:
-        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+        D = folders(city, json.loads(git('show', f'{ref}:kits/register.json') or '[]'))
+        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, *D).splitlines() if f.endswith('.py')}
+    D = folders(city, json.loads((ROOT / 'kits/register.json').read_text(encoding='utf-8')))
+    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for d in D for p in ([ROOT / d] if d.endswith('.py') else sorted((ROOT / d).rglob('*.py'))) if p.is_file()}
 
 
 def painters(texts):

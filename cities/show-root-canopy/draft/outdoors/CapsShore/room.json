@@ -1,0 +1,181 @@
+{
+ "shell": "CapsShore",
+ "title": "The shore under the great cap",
+ "outdoors": true,
+ "scene": "three-caps",
+ "world": [
+  15470.0,
+  14952.0,
+  42.6
+ ],
+ "turn": 0,
+ "operator": "the lodging-keeper",
+ "arrival": [
+  -4.0,
+  0.4,
+  0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -4.0,
+    0.4,
+    0,
+    -1.5708
+   ],
+   "arrival": [
+    -4.0,
+    0.4,
+    0,
+    -1.5708
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "s1",
+   "role": "store",
+   "position": [
+    3.5,
+    -0.2,
+    0.0,
+    1.4292
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s2",
+   "role": "store",
+   "position": [
+    2.2,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.45,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s3",
+   "role": "store",
+   "position": [
+    -3.6,
+    -0.8,
+    0.0,
+    -0.9708
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s4",
+   "role": "store",
+   "position": [
+    -2.6,
+    -1.1,
+    0.0,
+    -0.7708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s5",
+   "role": "store",
+   "position": [
+    0.4,
+    -1.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s7",
+   "role": "store",
+   "position": [
+    -1.4,
+    -1.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.56,
+    0.56,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "s6",
+   "role": "store",
+   "position": [
+    3.0,
+    1.1,
+    0.0,
+    1.7292
+   ],
+   "extent": [
+    0.6,
+    0.85,
+    1.2
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.6,
+    -1.7,
+    0
+   ],
+   "hi": [
+    4.6,
+    1.7,
+    3.4
+   ],
+   "floor": 31.3,
+   "headroom": 2.6
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "gives": [],
+ "held": [],
+ "built": {
+  "by": "Saxhleel"
+ }
+}

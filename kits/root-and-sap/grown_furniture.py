@@ -12,6 +12,7 @@ import math
 import numpy as np
 
 import rootkit as rk
+from lite import strand
 from rootkit import FIBRE, HEART, LIVE, STRAND, WOOD, sheet, spline, tube, unit
 
 
@@ -85,11 +86,10 @@ def bunk(M, i, c, n, l=2.12, deep=.98, z=.42, seed=1, floor=0.):
     n3 = np.append(np.asarray(n, float)[:2], 0)
     t = np.array([-n3[1], n3[0], 0])
     c = np.asarray(c, float)*(1, 1, 0)+(0, 0, floor)
-    v0, v1 = FIBRE.rows["mat"]
     for q0, q1 in ((0, .5), (.5, 1)):
         a, b = c+n3*(deep*q0)-t*l/2+(0, 0, z), c+n3*(deep*q1)+t*l/2+(0, 0, z)
         X = np.array([[a, a+t*l], [b-t*l, b]])
-        sheet(M, FIBRE.mat, X, np.array([[(0, v0), (l/2, v0)], [(0, v1), (l/2, v1)]]), np.broadcast_to((0, 0, 1.), X.shape), .8)
+        strand.weave(M, X, np.broadcast_to((0, 0, 1.), X.shape), FIBRE, np.array([[0, l]]), .8)
     for q, r in ((.0, .05), (1.03, .070)):
         P = c+n3*(deep*q)+(0, 0, z-.045)
         tube(M, spline([P-t*(l/2+.12)-(0, 0, .05), P-t*l*.2+(0, 0, .01), P+t*l*.2-(0, 0, .005), P+t*(l/2+.12)-(0, 0, .05)], 9), [r, r*.9, r], 6, STRAND, LIVE*.95, tip=True)

@@ -20,7 +20,7 @@ for p in (ROOT/"kits/spore-tree", ROOT/"kits/canopy", HERE, ROOT/"kits/core"):
         sys.path.insert(0, str(p))
 import grown  # noqa: E402
 from grown import SKIN, STRAND, frames, sheet, spline, tube, unit  # noqa: E402,F401
-from lite import craft, mesh, wares  # noqa: E402
+from lite import craft, mesh, strand, wares  # noqa: E402
 from sheets import cloth, fibre, field, goods, leaf, moss, wood  # noqa: E402
 
 MAPS = ROOT/"work/root-canopy/maps"
@@ -115,25 +115,12 @@ def spread(P, n):
     return np.stack([np.interp(w, s, P[:, i]) for i in range(3)], -1)
 
 
-def arch(w, h, n=14, square=.62):
-    """A round-headed opening as (across, up), from one foot over the top to the other."""
-    a = np.linspace(math.pi, 0, n)
-    c, s = np.cos(a), np.sin(a)
-    return np.stack([np.sign(c)*abs(c)**square*w/2, abs(s)**.75*h], -1)
+arch = strand.arch
 
 
 def wand(M, P, r, stock=None, row="cane", sides=5, col=1., tip=False):
-    """A withy, a rope or a pole along P, taken from one row of a stock's sheet."""
-    stock = stock or FIBRE
-    P = np.asarray(P, float)
-    R = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, np.size(r)), np.atleast_1d(r).astype(float))
-    T, A, B = frames(P)
-    th = np.linspace(0, 2*math.pi, sides+1)
-    d = A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]
-    v0, v1 = stock.rows[row]
-    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/stock.metres+(P[0, 0]*.37+P[0, 1]*.73)
-    UV = np.stack(np.broadcast_arrays(s[:, None], np.linspace(v0+.004, v1-.004, sides+1)[None]), -1)
-    sheet(M, stock.mat, P[:, None]+d*R[:, None, None], UV, d, col)
+    """The library's, in this lane's own fibre."""
+    strand.wand(M, P, r, stock or FIBRE, row, sides, col)
 
 
 def ngon(r, n=8, turn=EIGHTH/2, a0=0, a1=None):

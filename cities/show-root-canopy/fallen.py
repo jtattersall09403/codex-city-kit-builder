@@ -84,7 +84,7 @@ def outside():
     a_, b_ = np.array([-3.6, 1.0, 5.45]), np.array([-13.2, 6.0, 7.0])
     P.put("CutBridge", 0, 0, 0, 0, "a rope bridge, cut", decks.bridge(a_, b_, seed=4, cut=.35))
     far(P, ((-26, 12, .2), (29, 0, 1.3), (3, 22, 2.8), (-9, 21, 4), (-28, -14, .8), (27, -17, 2.0)))
-    P.start = (2.5, -13.5, .3, 355)
+    P.start = (1.4, -7.4, .5, 355)
     return P
 
 

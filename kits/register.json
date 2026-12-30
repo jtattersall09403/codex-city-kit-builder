@@ -346,7 +346,7 @@
    "id": "root-and-sap",
    "name": "Root and Sap (the Root-Roads)",
    "kind": "family",
-   "state": "planned",
+   "state": "building",
    "look": "Living and dead root tunnels, root arches and knots, amber sap",
    "own": [
     "a dungeon that is alive"
@@ -372,9 +372,14 @@
     "outpost-m9-m99",
     "tribal-camp-m12-m74"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
+   "by": "root-canopy lane, pull request 32",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
+   "folders": [
+    "cities/show-root-canopy",
+    "kits/root-and-sap"
+   ],
+   "branch": "kits/id-root-canopy"
   },
   {
    "id": "drowned-xanmeer",
@@ -525,7 +530,7 @@
    "id": "spore-tree",
    "name": "Spore Tree",
    "kind": "family",
-   "state": "planned",
+   "state": "building",
    "look": "Halls and shelf stairs inside a tree as tall as a hill",
    "own": [
     "a living tree that lets people in"
@@ -539,9 +544,14 @@
    "places": [
     "outpost-2-m96"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
+   "by": "root-canopy lane, pull request 32",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
+   "folders": [
+    "cities/show-root-canopy",
+    "kits/spore-tree"
+   ],
+   "branch": "kits/id-root-canopy"
   },
   {
    "id": "woven-reed",
@@ -594,7 +604,7 @@
    "id": "canopy",
    "name": "Canopy and hung rooms",
    "kind": "family",
-   "state": "planned",
+   "state": "building",
    "look": "Decks in the crowns of trees, hung ball and basket rooms, rope bridges, stick nests",
    "own": [
     "a village with nothing on the ground"
@@ -618,9 +628,14 @@
     "tribal-camp-28-m76",
     "yuva-goli"
    ],
-   "by": "minor places lane",
-   "updated": "2026-12-23",
-   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+   "by": "root-canopy lane, pull request 32",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\"",
+   "folders": [
+    "cities/show-root-canopy",
+    "kits/canopy"
+   ],
+   "branch": "kits/id-root-canopy"
   },
   {
    "id": "floating",

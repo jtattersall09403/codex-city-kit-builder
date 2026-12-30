@@ -69,11 +69,11 @@ def outside():
     a, b = np.array([-3.2, -15.6, .55]), rim(HOUSE, 6.30, -S-.62, DECK)
     P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", recentre(roots.ramp(a, b, .72, 1.35, seed=3), mid(a, b)), True)
     # hung rooms
-    for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (16.3, -2.9), 4.9, (16.2, -3.0, 13.6), math.pi-.1, 2)):
+    for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (15.9, -2.25), 4.9, (15.8, -2.4, 13.6), math.pi-.1, 2)):
         b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13))
         c, q = math.cos(-yaw), math.sin(-yaw)
         v = np.array(top)-(x, y, z)
-        P.put(key, x, y, z, yaw, "a room that hangs in the tree", b.outside(to=(c*v[0]-q*v[1], q*v[0]+c*v[1], v[2])))
+        P.put(key, x, y, z, yaw, "a room that hangs in the tree", b.outside(to=(c*v[0]-q*v[1], q*v[0]+c*v[1], v[2])), True)
         w = -b.prof(b.fz)
         P.door(room, dict(at=(0, w-.05, z), angle=-S, w=1.15, h=1.95), x, y, yaw, "the round mouth of the hanging room, a hide drawn aside", leaf=None)
     # the landing and the smoking floor
@@ -94,7 +94,7 @@ def outside():
     # the forest that closes it in
     far(P, ((-25, -7, .3), (27, 18, 1.9), (4, 25, 4.), (-9, 27, 5.2), (32, -9, 2.6), (-27, 16, 1.1), (19, 27, .6)))
     P.put("Skins", 9.8, -14.6, None, 2.2, "skins of the hunters' catch drying on a line", skins(3.4))
-    P.start = (-6.5, -19.5, .55, 25)
+    P.start = (1.2, -15.6, .55, 340)
     return P
 
 

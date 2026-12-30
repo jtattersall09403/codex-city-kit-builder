@@ -628,6 +628,16 @@
   {
    "id": "show-root-canopy/c0a4e5b042b47fca",
    "key": "ARGRcnRoadIn",
+   "mesh": "ARGRcnRoadIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     0.0,
     0.0,
@@ -640,6 +650,16 @@
   {
    "id": "show-root-canopy/2b974bfcd8b6f118",
    "key": "ARGRcnRoadFork",
+   "mesh": "ARGRcnRoadFork",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.6,
+    14.9,
+    -1.2
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     1.6,
     14.9,
@@ -652,6 +672,16 @@
   {
    "id": "show-root-canopy/594dd739790f96c4",
    "key": "ARGRcnRoadShort",
+   "mesh": "ARGRcnRoadShort",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     0.0,
     0.0,
@@ -664,6 +694,16 @@
   {
    "id": "show-root-canopy/514b6ef6b088bb8b",
    "key": "ARGRcnSapHollow",
+   "mesh": "ARGRcnSapHollow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.027,
+    18.7062,
+    -1.2
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     12.027,
     18.7062,
@@ -676,6 +716,16 @@
   {
    "id": "show-root-canopy/2f11600a28d6f860",
    "key": "ARGRcnRoadDown",
+   "mesh": "ARGRcnRoadDown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     0.0,
     0.0,
@@ -688,6 +738,16 @@
   {
    "id": "show-root-canopy/dcdb5aa61a9a3c62",
    "key": "ARGRcnKnot",
+   "mesh": "ARGRcnKnot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.2,
+    32.2,
+    -3.6
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     -6.2,
     32.2,
@@ -700,6 +760,16 @@
   {
    "id": "show-root-canopy/0d5d45e17ba05401",
    "key": "ARGRcnDeadDen",
+   "mesh": "ARGRcnDeadDen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.4,
+    41.6,
+    -2.6
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     -13.4,
     41.6,
@@ -712,6 +782,16 @@
   {
    "id": "show-root-canopy/9cc06aef62c7f92b",
    "key": "ARGRcnDeadRoad",
+   "mesh": "ARGRcnDeadRoad",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     0.0,
     0.0,
@@ -724,6 +804,16 @@
   {
    "id": "show-root-canopy/e51fe7a46d93b96a",
    "key": "ARGRcnDeadLoop",
+   "mesh": "ARGRcnDeadLoop",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     0.0,
     0.0,
@@ -736,6 +826,16 @@
   {
    "id": "show-root-canopy/af7a4f6bc0df8920",
    "key": "ARGRcnFallenEnd",
+   "mesh": "ARGRcnFallenEnd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -15.6952,
+    44.7531,
+    -2.6
+   ],
+   "yaw": 2.2,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     -15.6952,
     44.7531,
@@ -748,6 +848,16 @@
   {
    "id": "show-root-canopy/bbf448e5d60e2cb7",
    "key": "ARGRcnLedgeSteps",
+   "mesh": "ARGRcnLedgeSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     0.0,
     0.0,
@@ -760,6 +870,16 @@
   {
    "id": "show-root-canopy/492df910b44e6edd",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.027,
+    18.7062,
+    1.42
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
    "pos": [
     12.027,
     18.7062,

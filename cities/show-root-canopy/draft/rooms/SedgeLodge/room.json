@@ -266,6 +266,16 @@
   {
    "id": "show-root-canopy/519a440665d414d5",
    "key": "ARGRcnSedgeLodgeIn",
+   "mesh": "ARGRcnSedgeLodgeIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/SedgeLodge",
    "pos": [
     0.0,
     0.0,
@@ -278,6 +288,16 @@
   {
    "id": "show-root-canopy/504fe0fecc2b9259",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.968,
+    0.2,
+    3.38
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/SedgeLodge",
    "pos": [
     -1.968,
     0.2,
@@ -290,6 +310,16 @@
   {
    "id": "show-root-canopy/d4282c8ae8edc03a",
    "key": "ARGRcnLamp",
+   "mesh": "ARGRcnLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.968,
+    0.2,
+    3.38
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/SedgeLodge",
    "pos": [
     1.968,
     0.2,

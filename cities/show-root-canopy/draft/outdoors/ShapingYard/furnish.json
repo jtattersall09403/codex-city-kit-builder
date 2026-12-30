@@ -1,0 +1,238 @@
+{
+ "room": "ShapingYard",
+ "kind": "works",
+ "whose": "the bow-shaper",
+ "about": "Timber is split, bent over steam and left to season against the trunk.",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "fills": "s1"
+   },
+   "why": "under the hides, out of the drip",
+   "user": "the bow-shaper",
+   "pose": [
+    -1.0,
+    0.2,
+    -0.061,
+    6.2832
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "bench-work",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "tools",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "Dragonborn.esm:03CD8E",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0E7ED0",
+    "Skyrim.esm:0F5D0A"
+   ],
+   "owner": "the bow-shaper",
+   "amount": "some",
+   "why": "a saw, a chisel and a stave's worth of feathers"
+  },
+  {
+   "id": "rib",
+   "piece": "boat's rib on trestles",
+   "role": "dressing",
+   "put": {
+    "fills": "s2"
+   },
+   "why": "being bent for the boatmen",
+   "pose": [
+    2.4,
+    -1.2,
+    -0.411,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70A9"
+  },
+  {
+   "id": "block",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "fills": "s3"
+   },
+   "why": "for splitting",
+   "user": "her son",
+   "pose": [
+    -3.6,
+    -0.4,
+    -0.139,
+    1.9708
+   ],
+   "form": "Skyrim.esm:02F590"
+  },
+  {
+   "id": "offcuts",
+   "piece": "heap of offcuts",
+   "role": "dressing",
+   "put": {
+    "fills": "s4"
+   },
+   "why": "nothing is wasted",
+   "pose": [
+    -2.0,
+    -2.0,
+    -0.623,
+    2.7708
+   ],
+   "form": "ArgoniaOwn.esp:0F70D7"
+  },
+  {
+   "id": "grind",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "fills": "s5"
+   },
+   "why": "its trough filled at dawn",
+   "user": "the bow-shaper",
+   "pose": [
+    4.0,
+    0.8,
+    0.117,
+    4.6708
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "s6"
+   },
+   "why": "for the steam",
+   "pose": [
+    -3.8,
+    1.6,
+    0.184,
+    1.5708
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "s7"
+   },
+   "why": "pitch",
+   "pose": [
+    2.7,
+    2.0,
+    0.347,
+    6.2832
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "shav",
+   "piece": "heap of shavings",
+   "role": "dressing",
+   "put": {
+    "fills": "s9"
+   },
+   "why": "raked up at dusk",
+   "pose": [
+    0.3,
+    -0.8,
+    -0.307,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70E2"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "s10"
+   },
+   "why": "for binding a split",
+   "pose": [
+    -4.3,
+    0.7,
+    0.108,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "fills": "s11"
+   },
+   "why": "water, for the steam",
+   "pose": [
+    -2.3,
+    2.0,
+    0.255,
+    6.2832
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "carve",
+   "piece": "half-carved block",
+   "role": "dressing",
+   "put": {
+    "fills": "s8"
+   },
+   "why": "a heron, or it will be",
+   "pose": [
+    0.9,
+    -2.2,
+    -0.69,
+    2.9708
+   ],
+   "form": "ArgoniaOwn.esp:0F70B4"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "way",
+   "at": "zone:A",
+   "why": "the way through is kept clear"
+  },
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "open to the marsh"
+  }
+ ]
+}

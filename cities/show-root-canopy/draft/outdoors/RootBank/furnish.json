@@ -1,0 +1,154 @@
+{
+ "room": "RootBank",
+ "kind": "works",
+ "whose": "the egg-minder",
+ "about": "The hunter who feeds the egg-minders dries his skins between their room and the root.",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "frame",
+   "piece": "hide frame",
+   "role": "dressing",
+   "put": {
+    "fills": "s1"
+   },
+   "why": "a swamp-cat's skin",
+   "pose": [
+    -0.8,
+    1.2,
+    -0.01,
+    6.2832
+   ],
+   "form": "Black Marsh.esm:1DE970"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "s2"
+   },
+   "why": "for the pool",
+   "pose": [
+    1.0,
+    1.6,
+    -0.01,
+    6.2832
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "basket",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "fills": "s3"
+   },
+   "why": "new moss",
+   "pose": [
+    -2.3,
+    -0.7,
+    -0.01,
+    1.5708
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "tray",
+   "piece": "saxhleel small table",
+   "role": "table",
+   "put": {
+    "fills": "s6"
+   },
+   "why": "where a skin is scraped",
+   "user": "the hunter",
+   "pose": [
+    1.6,
+    1.0,
+    -0.01,
+    5.654
+   ],
+   "form": "King of the Murkmire.esp:0259F7"
+  },
+  {
+   "id": "knife",
+   "role": "goods",
+   "put": {
+    "on": "tray"
+   },
+   "goods": "tools",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:034CDD"
+   ],
+   "owner": "the hunter",
+   "amount": "some",
+   "why": "a knife and bone meal for the hide"
+  },
+  {
+   "id": "rack",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "s5"
+   },
+   "why": "eels for the pool",
+   "pose": [
+    2.1,
+    -1.4,
+    -0.01,
+    4.1708
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "log",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "fills": "s4"
+   },
+   "why": "worn by waiting fathers",
+   "user": "whoever waits",
+   "pose": [
+    0.0,
+    -1.6,
+    -0.01,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "way",
+   "at": "zone:A",
+   "why": "the way through is kept clear"
+  },
+  {
+   "id": "open-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "open to the marsh"
+  },
+  {
+   "id": "open-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "open to the marsh"
+  }
+ ]
+}

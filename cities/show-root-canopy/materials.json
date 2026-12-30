@@ -1,0 +1,44 @@
+{
+ "RooWood": {
+  "by": "wood.timber"
+ },
+ "RooFibre": {
+  "by": "fibre.sheet"
+ },
+ "RooLeaf": {
+  "by": "leaf.leaf"
+ },
+ "RooMoss": {
+  "by": "moss.moss"
+ },
+ "RooCloth": {
+  "by": "cloth.cloth"
+ },
+ "RooGoods": {
+  "by": "goods.goods"
+ },
+ "RooStrand": {
+  "by": "root.strand"
+ },
+ "RooMud": {
+  "by": "root.mud"
+ },
+ "RooHeart": {
+  "by": "root.heart"
+ },
+ "RooHide": {
+  "by": "root.hide"
+ },
+ "RooSap": {
+  "by": "root.sap"
+ },
+ "SpoFlesh": {
+  "by": "root.flesh"
+ },
+ "SpoCap": {
+  "by": "root.cap"
+ },
+ "SpoGlow": {
+  "by": "root.glow"
+ }
+}
