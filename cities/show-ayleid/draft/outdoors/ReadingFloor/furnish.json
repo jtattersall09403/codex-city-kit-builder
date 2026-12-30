@@ -1,0 +1,7 @@
+{"room": "ReadingFloor", "kind": "home", "about": "spell tomes; the brothers' packs; the Fenlord's chest", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "reading-table-made", "made": "AyTable2: 2.0 by 0.9, 0.86 high. Tried first: stone tables of the game are Nordic", "fixed": "part of the building, cut or set with it", "role": "table", "put": {"fills": "reading-table"}, "why": "the last table where a book can be laid down", "owner": "free"},
+  {"id": "reading-bench-made", "made": "AyBench: 1.6 by 0.46, 0.44 high. Tried first: held benches are timber", "fixed": "part of the building, cut or set with it", "role": "seat", "put": {"fills": "reading-bench"}, "why": "a scholar of Stormhold sat here last spring", "owner": "free"},
+  {"id": "reading-table-goods-0", "role": "goods", "put": {"on": "reading-table"}, "goods": "papers", "owner": "free", "amount": "some", "items": ["Skyrim.esm:01ACB9", "Skyrim.esm:033761"], "why": "the books she was copying, and her notes"}
+ ],
+ "left_free": []}

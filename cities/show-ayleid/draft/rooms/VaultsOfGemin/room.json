@@ -1,0 +1,1927 @@
+{
+ "shell": "VaultsOfGemin",
+ "slot": "ayleid/gemin",
+ "title": "VaultsOfGemin",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the kit ayleid-white",
+  "holder": ""
+ },
+ "gives": "the way itself, learned by touch; the Orma's chest",
+ "arrival": [
+  -0.0,
+  0.6,
+  0.0,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "ayleid/gemin/in",
+   "base": "ARGAyGeminDark",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "ayleid/gemin",
+   "position": [
+    0.0,
+    1.9,
+    0.0,
+    3.1416
+   ],
+   "arrival": [
+    -0.0,
+    0.6,
+    0.0,
+    3.1416
+   ],
+   "clear": [
+    1.4,
+    2.5
+   ],
+   "says": "up into the light"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -18.742,
+   -49.6045,
+   -7.5504
+  ],
+  "hi": [
+   30.0665,
+   3.0896,
+   2.809
+  ]
+ },
+ "zones": [
+  {
+   "zone": "first way",
+   "lo": [
+    -1.6,
+    -14.0,
+    -1.6
+   ],
+   "hi": [
+    1.0,
+    2.0,
+    2.7
+   ],
+   "floor": 41.6,
+   "headroom": 4.3
+  },
+  {
+   "zone": "listening room",
+   "lo": [
+    -4.6,
+    -24.6,
+    -1.6
+   ],
+   "hi": [
+    4.6,
+    -16.4,
+    2.6
+   ],
+   "floor": 75.4,
+   "headroom": 4.2
+  },
+  {
+   "zone": "sleeping vault",
+   "lo": [
+    17.0,
+    -16.8,
+    -3.4
+   ],
+   "hi": [
+    24.0,
+    -4.2,
+    -0.3
+   ],
+   "floor": 88.2,
+   "headroom": 3.1
+  },
+  {
+   "zone": "cistern",
+   "lo": [
+    -17.6,
+    -42.0,
+    -6.4
+   ],
+   "hi": [
+    -9.4,
+    -33.0,
+    -1.6
+   ],
+   "floor": 73.8,
+   "headroom": 4.8
+  },
+  {
+   "zone": "foot vault",
+   "lo": [
+    5.4,
+    -46.6,
+    -7.4
+   ],
+   "hi": [
+    16.6,
+    -35.4,
+    -1.0
+   ],
+   "floor": 125.4,
+   "headroom": 6.4
+  }
+ ],
+ "reserves": [
+  {
+   "id": "ringing",
+   "role": "store",
+   "position": [
+    0.0,
+    -22.9,
+    -1.6,
+    0.0
+   ],
+   "extent": [
+    2.2,
+    1.0,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "id": "seat-0",
+   "role": "seat",
+   "position": [
+    -3.6,
+    -18.2,
+    -1.6,
+    0.8
+   ],
+   "extent": [
+    1.7,
+    0.5,
+    0.44
+   ],
+   "built": true
+  },
+  {
+   "id": "seat-1",
+   "role": "top",
+   "position": [
+    3.4,
+    -23.2,
+    -1.16,
+    2.6
+   ],
+   "extent": [
+    1.5,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "bowls",
+   "role": "top",
+   "position": [
+    20.4,
+    -10.4,
+    -2.88,
+    0.2
+   ],
+   "extent": [
+    1.6,
+    0.9,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "heart",
+   "role": "chest",
+   "position": [
+    11.0,
+    -47.9,
+    -6.92,
+    3.1416
+   ],
+   "extent": [
+    1.3,
+    0.8,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "pale-0",
+   "at": [
+    -0.8,
+    -5.6,
+    0.48
+   ],
+   "radius": 6.5,
+   "strength": 0.41,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-1",
+   "at": [
+    0.7,
+    -12.6,
+    -0.675
+   ],
+   "radius": 6.5,
+   "strength": 0.46,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-2",
+   "at": [
+    -4.1,
+    -17.4,
+    -0.85
+   ],
+   "radius": 6.5,
+   "strength": 0.82,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-3",
+   "at": [
+    4.2,
+    -17.7,
+    -0.85
+   ],
+   "radius": 6.5,
+   "strength": 0.68,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-4",
+   "at": [
+    1.6,
+    -24.6,
+    -0.85
+   ],
+   "radius": 6.5,
+   "strength": 0.82,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-5",
+   "at": [
+    11.2,
+    -20.6,
+    -1.257
+   ],
+   "radius": 6.5,
+   "strength": 0.46,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-6",
+   "at": [
+    18.4,
+    -16.2,
+    -2.65
+   ],
+   "radius": 6.5,
+   "strength": 0.68,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-7",
+   "at": [
+    23.6,
+    -11.2,
+    -2.65
+   ],
+   "radius": 6.5,
+   "strength": 0.82,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-8",
+   "at": [
+    18.0,
+    -4.6,
+    -2.65
+   ],
+   "radius": 6.5,
+   "strength": 0.68,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-9",
+   "at": [
+    -9.6,
+    -23.2,
+    -1.925
+   ],
+   "radius": 6.5,
+   "strength": 0.49,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-10",
+   "at": [
+    -13.7,
+    -29.4,
+    -3.93
+   ],
+   "radius": 6.5,
+   "strength": 0.49,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-11",
+   "at": [
+    -10.4,
+    -33.9,
+    -5.65
+   ],
+   "radius": 6.5,
+   "strength": 0.82,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-12",
+   "at": [
+    -3.2,
+    -39.6,
+    -5.05
+   ],
+   "radius": 6.5,
+   "strength": 0.49,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-13",
+   "at": [
+    28.0,
+    -4.8,
+    -4.366
+   ],
+   "radius": 6.5,
+   "strength": 0.49,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-14",
+   "at": [
+    28.2,
+    -14.6,
+    -5.727
+   ],
+   "radius": 6.5,
+   "strength": 0.49,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-15",
+   "at": [
+    24.4,
+    -26.2,
+    -6.65
+   ],
+   "radius": 6.5,
+   "strength": 0.49,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-16",
+   "at": [
+    6.0,
+    -36.4,
+    -6.65
+   ],
+   "radius": 6.5,
+   "strength": 1.23,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-17",
+   "at": [
+    16.6,
+    -39.6,
+    -6.65
+   ],
+   "radius": 6.5,
+   "strength": 1.23,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-18",
+   "at": [
+    12.6,
+    -46.6,
+    -6.15
+   ],
+   "radius": 6.5,
+   "strength": 0.95,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "pale-19",
+   "at": [
+    6.2,
+    -45.8,
+    -6.65
+   ],
+   "radius": 6.5,
+   "strength": 1.09,
+   "colour": [
+    0.58,
+    0.95,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "pale fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "the-20",
+   "at": [
+    -15.8,
+    -36.0,
+    -5.7
+   ],
+   "radius": 6,
+   "strength": 1.55,
+   "colour": [
+    0.5,
+    1.0,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "the fungus that grows under water"
+  },
+  {
+   "kind": "glow",
+   "id": "the-21",
+   "at": [
+    -11.6,
+    -40.4,
+    -5.7
+   ],
+   "radius": 6,
+   "strength": 1.55,
+   "colour": [
+    0.5,
+    1.0,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "the fungus that grows under water"
+  },
+  {
+   "kind": "glow",
+   "id": "the-22",
+   "at": [
+    -14.0,
+    -39.8,
+    -5.7
+   ],
+   "radius": 6,
+   "strength": 1.55,
+   "colour": [
+    0.5,
+    1.0,
+    0.82
+   ],
+   "shadow": false,
+   "fixture": "the fungus that grows under water"
+  },
+  {
+   "kind": "daylight",
+   "id": "cleft-day",
+   "at": [
+    0.0,
+    1.4,
+    2.0
+   ],
+   "radius": 7,
+   "strength": 1.18,
+   "colour": [
+    0.85,
+    0.92,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "what day comes down the cleft"
+  },
+  {
+   "kind": "glow",
+   "id": "the-24",
+   "at": [
+    11.0,
+    -41.0,
+    -3.6
+   ],
+   "radius": 12,
+   "strength": 1.6,
+   "colour": [
+    0.62,
+    0.85,
+    0.95
+   ],
+   "shadow": false,
+   "fixture": "the glow of all the fungus in the foot vault"
+  }
+ ],
+ "waters": [
+  {
+   "outline": [
+    [
+     -7.9,
+     -37.5
+    ],
+    [
+     -8.0908,
+     -35.9471
+    ],
+    [
+     -8.6503,
+     -34.5
+    ],
+    [
+     -9.5402,
+     -33.2574
+    ],
+    [
+     -10.7,
+     -32.3038
+    ],
+    [
+     -12.0506,
+     -31.7044
+    ],
+    [
+     -13.5,
+     -31.5
+    ],
+    [
+     -14.9494,
+     -31.7044
+    ],
+    [
+     -16.3,
+     -32.3038
+    ],
+    [
+     -17.4598,
+     -33.2574
+    ],
+    [
+     -18.3497,
+     -34.5
+    ],
+    [
+     -18.9092,
+     -35.9471
+    ],
+    [
+     -19.1,
+     -37.5
+    ],
+    [
+     -18.9092,
+     -39.0529
+    ],
+    [
+     -18.3497,
+     -40.5
+    ],
+    [
+     -17.4598,
+     -41.7426
+    ],
+    [
+     -16.3,
+     -42.6962
+    ],
+    [
+     -14.9494,
+     -43.2956
+    ],
+    [
+     -13.5,
+     -43.5
+    ],
+    [
+     -12.0506,
+     -43.2956
+    ],
+    [
+     -10.7,
+     -42.6962
+    ],
+    [
+     -9.5402,
+     -41.7426
+    ],
+    [
+     -8.6503,
+     -40.5
+    ],
+    [
+     -8.0908,
+     -39.0529
+    ]
+   ],
+   "level": -5.25,
+   "what": "the cistern: the fourth level is flooded"
+  }
+ ],
+ "views": {},
+ "people": [],
+ "refs": [
+  {
+   "id": "ayleid/VaultsOfGemin/0",
+   "mesh": "ARGAyGemin00",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/1",
+   "mesh": "ARGAyGemin01",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/2",
+   "mesh": "ARGAyGemin02",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/3",
+   "mesh": "ARGAyGemin10",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/4",
+   "mesh": "ARGAyGemin11",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/5",
+   "mesh": "ARGAyGemin12",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/6",
+   "mesh": "ARGAyGemin13",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/7",
+   "mesh": "ARGAyGemin14",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/8",
+   "mesh": "ARGAyGemin20",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/9",
+   "mesh": "ARGAyGemin21",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/10",
+   "mesh": "ARGAyGemin22",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/11",
+   "mesh": "ARGAyGemin23",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/12",
+   "mesh": "ARGAyGemin30",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/13",
+   "mesh": "ARGAyGemin31",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/14",
+   "mesh": "ARGAyGemin32",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/15",
+   "mesh": "ARGAyGemin33",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/16",
+   "mesh": "ARGAyGemin34",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/17",
+   "mesh": "ARGAyGemin42",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/18",
+   "mesh": "ARGAyGemin43",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/19",
+   "mesh": "ARGAyGeminRail13L0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/20",
+   "mesh": "ARGAyGeminRail14L0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/21",
+   "mesh": "ARGAyGeminRail13L8",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/22",
+   "mesh": "ARGAyGeminRail22L16",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/23",
+   "mesh": "ARGAyGeminRail13L16",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/24",
+   "mesh": "ARGAyGeminRail12L16",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/25",
+   "mesh": "ARGAyGeminRail12L24",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/26",
+   "mesh": "ARGAyGeminRail02L24",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/27",
+   "mesh": "ARGAyGeminRail34L32",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/28",
+   "mesh": "ARGAyGeminRail33L32",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/29",
+   "mesh": "ARGAyGeminRail32L32",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/30",
+   "mesh": "ARGAyGeminRail34L40",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/31",
+   "mesh": "ARGAyGeminRail02L48",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/32",
+   "mesh": "ARGAyGeminRail43L48",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/33",
+   "mesh": "ARGAyGeminRail11L56",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/34",
+   "mesh": "ARGAyGeminRail43L56",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/35",
+   "mesh": "ARGAyGeminRail11L64",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/36",
+   "mesh": "ARGAyGeminRail01L64",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/37",
+   "mesh": "ARGAyGeminRail00L64",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/38",
+   "mesh": "ARGAyGeminRail43L64",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/39",
+   "mesh": "ARGAyGeminRail42L64",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/40",
+   "mesh": "ARGAyGeminRail11L74",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/41",
+   "mesh": "ARGAyGeminRail32L74",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/42",
+   "mesh": "ARGAyGeminRail31L74",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/43",
+   "mesh": "ARGAyGeminRail21L74",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/44",
+   "mesh": "ARGAyGeminRail20L74",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/45",
+   "mesh": "ARGAyGeminRail30L74",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/46",
+   "mesh": "ARGAyFloorWay0",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/47",
+   "mesh": "ARGAyFloorWay1",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/48",
+   "mesh": "ARGAyFloorWay2",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/49",
+   "mesh": "ARGAyFloorWay3",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/50",
+   "mesh": "ARGAyFloorWay4",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/51",
+   "mesh": "ARGAyFloorWay5",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/52",
+   "mesh": "ARGAyFloorWay6",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/53",
+   "mesh": "ARGAyFloorWay7",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/54",
+   "mesh": "ARGAyFloorWay8",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/55",
+   "mesh": "ARGAyFloorWay9",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/56",
+   "mesh": "ARGAyFloorWay10",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/57",
+   "mesh": "ARGAyFloorWay11",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/58",
+   "mesh": "ARGAyFloorWay12",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/59",
+   "mesh": "ARGAyFloorWay13",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/60",
+   "mesh": "ARGAyFloorWay14",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/61",
+   "mesh": "ARGAyFloorWay15",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/62",
+   "mesh": "ARGAyFloorWay16",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/63",
+   "mesh": "ARGAyFloorWay17",
+   "type": "STAT",
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/64",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    -5.5205,
+    -21.4463,
+    0.33
+   ],
+   "yaw": 4.90088
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/65",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    -4.4729,
+    -23.5574,
+    0.63
+   ],
+   "yaw": 5.3627
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/66",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    -2.4883,
+    -25.028,
+    0.33
+   ],
+   "yaw": 5.82451
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/67",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    0.0177,
+    -25.55,
+    0.63
+   ],
+   "yaw": 6.28633
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/68",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    2.5199,
+    -25.0139,
+    0.33
+   ],
+   "yaw": 6.74814
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/69",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    4.4942,
+    -23.5321,
+    0.63
+   ],
+   "yaw": 7.20996
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/70",
+   "mesh": "ARGAyEchoJar",
+   "type": "STAT",
+   "position": [
+    5.527,
+    -21.4151,
+    0.33
+   ],
+   "yaw": 7.67177
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/71",
+   "mesh": "ARGAyRingingStones",
+   "type": "STAT",
+   "position": [
+    0.0,
+    -22.9,
+    -1.6
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/72",
+   "mesh": "ARGAyKnobWall0",
+   "type": "STAT",
+   "position": [
+    -1.22,
+    -10.4,
+    -1.0
+   ],
+   "yaw": -1.7708
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/73",
+   "mesh": "ARGAyKnobWall1",
+   "type": "STAT",
+   "position": [
+    17.2,
+    -5.4,
+    -3.4
+   ],
+   "yaw": -1.0208
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/74",
+   "mesh": "ARGAyKnobWall0",
+   "type": "STAT",
+   "position": [
+    3.95,
+    -44.7,
+    -7.4
+   ],
+   "yaw": -1.0208
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/75",
+   "mesh": "ARGAyKnobWall1",
+   "type": "STAT",
+   "position": [
+    18.0,
+    -44.5,
+    -7.4
+   ],
+   "yaw": 1.0708
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/76",
+   "mesh": "ARGAyWornBench",
+   "type": "STAT",
+   "position": [
+    -3.6,
+    -18.2,
+    -1.6
+   ],
+   "yaw": 0.8
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/77",
+   "mesh": "ARGAyWornBench",
+   "type": "STAT",
+   "position": [
+    3.4,
+    -23.2,
+    -1.6
+   ],
+   "yaw": 2.6
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/78",
+   "mesh": "ARGAyWornTable",
+   "type": "STAT",
+   "position": [
+    20.4,
+    -10.4,
+    -3.4
+   ],
+   "yaw": 0.2
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/79",
+   "mesh": "ARGAyOrmaChest",
+   "type": "STAT",
+   "position": [
+    11.0,
+    -47.9,
+    -6.92
+   ],
+   "yaw": 3.14159
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/80",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    -0.8,
+    -5.6,
+    -0.2401
+   ],
+   "yaw": 3.72854
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/81",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    0.7,
+    -12.6,
+    -1.3953
+   ],
+   "yaw": 3.32727
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/82",
+   "mesh": "ARGAyFoxfire2",
+   "type": "STAT",
+   "position": [
+    -4.1,
+    -17.4,
+    -1.57
+   ],
+   "yaw": 2.66033
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/83",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    4.2,
+    -17.7,
+    -1.57
+   ],
+   "yaw": 5.10446
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/84",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    1.6,
+    -24.6,
+    -1.57
+   ],
+   "yaw": 0.92849
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/85",
+   "mesh": "ARGAyFoxfire2",
+   "type": "STAT",
+   "position": [
+    11.2,
+    -20.6,
+    -1.9767
+   ],
+   "yaw": 1.6636
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/86",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    18.4,
+    -16.2,
+    -3.37
+   ],
+   "yaw": 2.21658
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/87",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    23.6,
+    -11.2,
+    -3.37
+   ],
+   "yaw": 0.93545
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/88",
+   "mesh": "ARGAyFoxfire2",
+   "type": "STAT",
+   "position": [
+    18.0,
+    -4.6,
+    -3.37
+   ],
+   "yaw": 0.91701
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/89",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    -9.6,
+    -23.2,
+    -2.6447
+   ],
+   "yaw": 0.4349
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/90",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    -13.7,
+    -29.4,
+    -4.65
+   ],
+   "yaw": 1.90413
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/91",
+   "mesh": "ARGAyFoxfire2",
+   "type": "STAT",
+   "position": [
+    -10.4,
+    -33.9,
+    -6.37
+   ],
+   "yaw": 2.06796
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/92",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    -3.2,
+    -39.6,
+    -5.77
+   ],
+   "yaw": 5.01722
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/93",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    28.0,
+    -4.8,
+    -5.0859
+   ],
+   "yaw": 1.44735
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/94",
+   "mesh": "ARGAyFoxfire2",
+   "type": "STAT",
+   "position": [
+    28.2,
+    -14.6,
+    -6.4471
+   ],
+   "yaw": 2.64749
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/95",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    24.4,
+    -26.2,
+    -7.37
+   ],
+   "yaw": 1.05267
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/96",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    6.0,
+    -36.4,
+    -7.37
+   ],
+   "yaw": 4.95101
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/97",
+   "mesh": "ARGAyFoxfire2",
+   "type": "STAT",
+   "position": [
+    16.6,
+    -39.6,
+    -7.37
+   ],
+   "yaw": 4.12824
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/98",
+   "mesh": "ARGAyFoxfire0",
+   "type": "STAT",
+   "position": [
+    12.6,
+    -46.6,
+    -6.87
+   ],
+   "yaw": 3.71777
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/99",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    6.2,
+    -45.8,
+    -7.37
+   ],
+   "yaw": 1.3906
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/100",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    -15.8,
+    -36.0,
+    -6.36
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/101",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    -11.6,
+    -40.4,
+    -6.36
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/102",
+   "mesh": "ARGAyFoxfire1",
+   "type": "STAT",
+   "position": [
+    -14.0,
+    -39.8,
+    -6.36
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "ayleid/VaultsOfGemin/103",
+   "mesh": "ARGAyGeminDark",
+   "type": "DOOR",
+   "position": [
+    0.0,
+    1.9,
+    0.0
+   ],
+   "yaw": 0.0
+  }
+ ]
+}

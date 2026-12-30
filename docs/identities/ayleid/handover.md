@@ -41,7 +41,7 @@ SIZE=700x430 SPP=8 python look.py gemin outside           # or inside, then view
 python record.py gemin                                    # the room's record and its check
 ```
 
-The sheets, pictures and `draft/` are not in the repository: the lines above make them again. The model writer needs nifly at `108d7d61` in `work/scratch/nifly`, built as `targets/skyrim-se/compile.sh` does.
+The sheets and pictures are not in the repository: the lines above make them again. The room records in `cities/show-ayleid/draft/rooms` and `draft/outdoors` are, as the stopped run left them: some may be older than the code, so run `record.py` before trusting them. The model writer needs nifly at `108d7d61` in `work/scratch/nifly`, built as `targets/skyrim-se/compile.sh` does.
 
 Triangles placed, outside and inside: theatre 27,150 and 57,382; sculptor 22,182 and 54,836; bath 22,961 and 47,793; library 15,956 and 48,187; gemin 14,093 and 91,636; arches 25,457 and 17,871. Two pieces of Gemin's skin are at or near the 6,000 a kit piece may have (`AyGemin12` is 6,077).
 
