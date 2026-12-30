@@ -18,6 +18,7 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 
 | Problem | Use | Why this one | Cost |
 | --- | --- | --- | --- |
+| The piece a scene is known by: a figure, a hearth, a great root, a nest, a shell | `kits/core/lite/sculpt.py`: a study's thing, alone, made into a sculpt and baked down. See "A piece from a sculpt" below | Set beside the studies by a cold reader, drawn boxes, lathes and tubes stayed short however often they were refined; the first sculpts were called nearly as good | 2,000 to 6,400 triangles each, four to a sheet of 2048; about 5 minutes and $0.55 a piece |
 | Timber: boards, beams, cut ends | `kits/core/sheets/wood.py`, `timber(Wood(...))` | Gideon's growth rings, knots and drying cracks were the most convincing of five attempts ([compared](images/materials/compare-wood.jpg)). Here they share one sheet, so a timber house is one draw | 1 sheet of 1024, 6 to 17 s to paint |
 | Stone walls and paving of any kind | `kits/core/sheets/masonry.py`, `stone(Stone(...))` | A real stone grain is cut afresh for every block, so no two match ([compared](images/materials/compare-stone.jpg)). You set the kind of stone, the size and lay of the blocks, the tool that dressed it, how flush the joints are, chips, moss, rain runs and wear. Courses or slabs. [Three cities](images/materials/recipe-stone.jpg) | 1 sheet of 2048, 14 to 21 s |
 | Plaster, limewash, daub | `kits/core/sheets/plaster.py`, `plaster(Plaster(...))`, laid with `parts.walled(..., lay=Lay(face, mat))`; `decals(...)` for plaster that has fallen, laid with `parts.mark` | It builds the wall in the order a plasterer does (stone, brick, laths or mud, then a rough coat, then washes) and lets weather take it off again. You set each of those, the tool, the cracks, the rain and the damp. See "A plastered wall is painted as a wall" below. [Three cities](images/materials/recipe-plaster.jpg) | 1 sheet of 2048, 14 to 18 s, and 1 cut-out sheet of 1024 for the whole city |
@@ -31,6 +32,13 @@ What must stay your own: the outline of the buildings, the wall's build-up from 
 | Leaves, ferns, creepers, grass | `kits/core/sheets/leaf.py`, `leaf(Leaf(...))` | Eight pictures on one sheet, chosen from fourteen with `plants`, so all of a street's green is one draw. `leaf.CLIMBER` is the four a climber needs. [Three cities](images/materials/recipe-leaf.jpg) | 1 cut-out sheet, 4 to 7 s |
 | Cliffs, river banks, outcrops | `kits/core/lite/cliff.py` with `kits/core/sheets/cliff.py`, `face(Face(...))` and `cover()` | Say once how a country's rock breaks (`Country`: beds, joints, lean, foot), and every run, corner and end made from it meets every other at turns up to 20 degrees. The face sheet is a scan coloured by the country; turf, rubble, pebbles, hanging turf, bark and wattle share one sheet | 60 to 900 triangles a boulder, up to 1,500 a run; 2 sheets of 2048 |
 | Creepers, flowering climbers, green over a parapet | `kits/core/lite/climber.py`, `wall`, `climb`, `spill` | Built in depth from many small bent pieces, and shaped to your own wall, its lean, doors and windows. See "What makes a plant look grown" below | 900 to 2,600 triangles each, in the wall's own model |
+| Anything of mud, clay or earth that swells: a house, a mound, a kiln, a room dug out | `kits/core/lite/clay.py`, `Clay` | Shapes are added and cut as one body and skinned once, so no joint shows, and its painted bands end where a line says | You name the triangles |
+| Caves, shafts, drifts, holed cliffs | `kits/core/lite/hollow.py`, `Hollow`, `skin` | Rock keeps its own beds, joints and lost blocks in every wall. Any end is cut to a ring that every other piece of that width shares | You name the triangles |
+| Stains, hand prints, dye, a dried crust, moss in a patch | `kits/core/sheets/stains.py`, laid with `Clay.mark` | A copy of the wall's own triangles a hair over it, so it bends with the wall and never floats. Keep each small and few: a large one reads as stuck on | 1 sheet of 1024, 10 to 60 triangles each |
+| Clay laid in coils; ashlar with a carved course; silk lit from within | `plaster.coiled`, `masonry.curled`, `glass.silk` | Kiln walls and jars; fine halls; lanterns in three colours on one sheet | 1 sheet each |
+| Bone, horn, shell, hide sewn in bands | `kits/core/sheets/beast.py` with `lite/beasts.py`; pale hide to paint and hide with a lamp behind it, `sheets/hide.py` with `cover.skin` | Rows for each on one sheet. The pale hide takes your people's paint from vertex colour | 1 sheet |
+| Root, bark, heartwood, sap, fungus; shell banks, glowing mould, big leaves, river stone; sand; net | `kits/core/sheets/root.py`, `wild.py`, `sand.py`, `net.py` | One painter for each, coloured by you ([pictures](solved-materials.md)) | 1 sheet each |
+| Ships and boats | `kits/core/lite/hull.py` | Outside, inside, decks and ribs are cut from one set of lines, so a hull can be sawn, holed or laid over | 1,600 to 4,100 triangles a hull |
 | Potted plants, ferns, bushes, garden trees | `kits/core/lite/plants.py` | You say what grows where and how tall; the game's own plant goes there ([plants](plant-kit.md)) | None: no such plant is ever exported |
 | Joints, bindings, ropes, chains | `kits/core/lite/craft.py` | See "What makes a made thing look made" below | 28 triangles a timber, 24 a band, 48 a turn of `lashing` for close work or 16 a turn of `turns` for the rest, 18 a pin's head |
 | Awnings, canopies, screens, lanterns, full baskets and barrels, boats, jetties, ladders, stairs | `kits/core/lite/wares.py`, `works.py`, `rooms.py` | One call each, in your own sheets. [Which to call](light-kit.md#5-the-pieces-every-place-needs-call-them-do-not-model-them-again) | 165 to 3,140 triangles |
@@ -61,6 +69,23 @@ Gideon's dock cranes are the best made things we have. We took them apart to see
 9. **Do not repeat exactly.** Slide the grain, lean a band by one degree, turn a beam end for end. The helpers do this from a seed.
 10. **Put the wear where work happens.** Metal is bright where the rope rubs, stone is dark under a drip and pale where feet pass, and rust runs below each iron fixing.
 11. **Spend triangles on the outline and at eye height.** A chain and its links cost more than every timber in the crane.
+
+## A piece from a sculpt
+
+For the few things that a scene is known by, and for any figure. Walls, roofs, floors and joinery stay code: they must fit a plan, and a sculpt fits nothing.
+
+1. **One thing alone.** Give your study to the picture maker as its reference and ask for that one thing, whole, from the front, on a plain flat grey ground, in even light with no shadow. Say what it is made of and where it ends. Name what must not be there: flames, goods, people, the floor.
+2. **The sculpt.** An image-to-model maker, medium detail, textured. Keep the file out of the repository.
+3. **Bake it:** `python kits/core/lite/sculpt.py bake DIR kits/<kit>/made/<sheet> name=height:triangles ...`, four to a sheet. The tool keeps the outside alone (a sculpt is full of shells nobody sees, which would take half the triangles), then bakes colour, normals and the shade in the folds.
+4. **Look at it from two sides** before you place it. It looks to -y. What was thin in the picture may have closed up: thin sticks want more triangles.
+5. **Lay it with `sculpt.place`**, once as a stored model that you then turn and scale, so that many cost one. Sink its foot a little, and give it a simple block to walk into.
+   * **A slab of rock is four slabs.** `roll` turns it by quarters in its own plane, `edge` bends its rim back into the wall so that no square shows, `lay` puts it on a floor or under a roof. Let it stand out of the wall by a hand: sunk to its middle, nothing of it is seen.
+   * **What is higher than three metres wears a sheet at its own scale**: `tile=(material, metres)`. A quarter of a sheet is a blur on a tree of ten metres. The sculpt's light and dark stay, at the corners.
+   * **A bank or a shore follows the floor**: `ground=` takes the carved space.
+   * **What must carry a walker stays code.** Draw the sculpt over it, bent along the same line and a hand higher.
+6. **Fire or lit glass in a sculpt** gets its glow sheet from its own colour: what is orange or red gives light, and nothing else (`made` in `kits/wild-deep/paint.py`).
+
+`kits/wild-deep/growth.py`, `made`, is the pattern.
 
 ## What makes a plant look grown
 
@@ -162,6 +187,20 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Wood grain runs along the member.** Up a post, along a beam, along a board. Wrapping boards round a post is the first thing an eye rejects. In `wood.py` the grain always runs along U. `craft.turned` does it for a round pole too: a wooden piece longer than two widths takes its grain up its length and its rings on its ends. A wheel or a collar takes the picture round it.
 * **Cut ends need their own picture.** Side grain on the end of a beam looks like cardboard. Use the `end` row.
 * **Green runs down in the game's normal maps.** Measured on 271 of Skyrim's own: 242 run down, 23 up, and 6 could not be told. Blender wants the opposite. A sheet packed the wrong way is lit from below and every joint stands out like a ridge. `dds.pack` now measures which way your folder was painted and turns it for you. It stops if a folder mixes the two.
+* **On a body with no flat side, choose how the sheet lies by neighbourhood, never by face.** Average the faces' directions over ten steps of neighbours, then choose. Chosen face by face, single triangles stand out as shards. `Clay.lay` does it. Run a chart's line well behind the face it lays: on the face, the sheet turns over at every bump and swirls.
+* **Paint ends where a line says, not where a triangle ends.** Cut the triangles along the edge of the painted part first (`clay.cut` takes any true-or-false test of a point), and leave openings out of a painted band by their own shape.
+* **Light a corner by the faces that turn less than 48 degrees from it.** A bend is then round and an edge is an edge. One smooth direction for every corner blurs the edges; one for each face shows every triangle.
+* **Give small things a body of their own.** In one mass with a hill, a house's door comes out faceted, because the triangles go to the hill.
+* **Set a small thing on the wall that was built, not on the wall that was planned.** A rough wall swells and falls by several centimetres, so a bead, a hook or a lamp set on the ideal face hangs before the hollows. Ask the built face by a ray, and give a loose bead a stone or a cup of its own to sit in.
+* **Rubble needs two layers.** A sheet of laid fieldstone with even, flat stones (`masonry.Stone(flat=, even=)`), and over it one real stone in eight that stands 2 to 6 cm out of the wall. The sheet alone reads as wallpaper; modelled stones alone cost too much. What is modelled stone by stone wears a sheet with no joints in it, or it reads as noise. Behind stones that are chipped or loose goes a dark strip, or the sky shows between them.
+* **Cut a figure's head finer than its robe.** Head and hands at a step of 7.5 mm, the robe at 17 mm, with the hollows darkened from the solid itself, on a sheet with a calm grain: on speckled granite a face cannot be seen. What was made to stand has no underside: close it before you throw it down.
+* **A window seen from inside needs its day.** A lit card a hand behind the opening, with a blind or bars before it, or it is a black hole; a glowing pane in the opening itself reads as a sticker. A room seen from outside through an open door needs dark inner faces, or its far wall reads as a filled doorway.
+* **Weed, sails, shell and hanging leaf are form, not a picture.** Flat cards were faulted in ten pictures of one kit. Make narrow straps, cloth in uneven folds with a hem, and dense clumps. And no two breaks alike: a plank ends in a slanting split, one splinter, or a few uneven teeth, with its thickness seen from within too.
+* **A thing hung is seen to be carried.** Its cord ends on an iron, a peg or a beam, and that ends on something that bears. Look at the top end of every rope and chain.
+* **A tint darkens and never lightens.** The file cuts vertex colour at 1. Paint the sheet as light as its lightest use.
+* **A sheet that gives light shows at full strength, whatever the corner's colour.** Coloured panes and tinted crystal need a glow of their own colour, or a sheet without one. Judge it in the explorer, not in Cycles.
+* **Make the sheet's repeat equal to the kit's square,** and no joint between two pieces shows.
+* **A key with `rack`, `shelf` or `table` in it is taken for a thing that goods lie on,** and the export tests it so. Give no other piece such a name.
 * **Rain runs go down the wall.** In `field.noise`, a `stretch` above 1 draws marks up and down, and one below 1 draws them sideways. Look at the sheet on an upright wall before you trust it.
 * **An even dark outline round every stone reads as a cartoon.** Vary the joint's width, let some stones touch, and break the corners.
 * **Put weather in the sheet if the sheet knows where it is, and in vertex colour if only the building knows.** Rain from the eaves and damp at the foot belong to every wall, so a sheet laid from eaves to foot carries them. Soot over a hearth and a run below a sill belong to one place. A sheet that repeats both ways holds only grain, pores and small chips.
@@ -175,6 +214,12 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **After trimming a model, look at it from arm's length as well as from the street.** A before-and-after pair at street distance hides a rope that has become a striped box.
 * **A strip that stands out from a wall has a top when any street is higher than it is.** In a city on terraces that is most of them.
 * **What places things reads fixed sizes, not the model's own.** Otherwise a rock with fewer triangles moves every rock scattered after it.
+* **Set a small thing on the wall that was built, not on the wall that was planned.** A rough wall swells and falls by several centimetres, so a bead, a hook or a lamp set on the ideal face hangs before the hollows. Read the built face first (`flatten` in `kits/kothringi-stone/ko_stone.py`), and give a loose bead a cobble of its own to sit in (`setting`).
+* **Rubble needs two layers.** A sheet of laid fieldstone with even, flat stones (`masonry.Stone(flat=, even=)`), and over it one real stone in eight that stands 2 to 6 cm out of the wall (`ko_base.stick`). The sheet alone reads as wallpaper; modelled stones alone cost too much.
+* **Cut a figure's head finer than its robe.** Head and hands at a step of 7.5 mm, the robe at 17 mm, with the hollows darkened from the solid itself. Use a sheet with a calm grain: on speckled granite a face cannot be seen (`ko_carve`).
+* **A window seen from inside needs its day.** A lit card just behind the opening (`ko_dress.day`), or it is a black hole. A room seen from outside through an open door needs dark inner faces, or its far wall reads as a filled doorway.
+* **A lashing goes round one timber at a time.** Turns round the lintel on both sides of a post, and turns round the post's head under it. One loop round both passes through the wood.
+* **Two runs of one gallery read the same path.** Their ends then meet without a slit (`ko_deep.Part`). What stands on a sloping floor stands on a levelled slab.
 
 ## How a lesson gets here
 
