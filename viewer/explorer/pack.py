@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 for p in (HERE, ROOT/'kits/core'):
     if str(p) not in sys.path: sys.path.insert(0, str(p))
 import goods, props                                                       # noqa: E402
-from lite import fire, readback                                          # noqa: E402
+from lite import fire, readback, water as falling                                          # noqa: E402
 
 U = 70.
 MOST = 24_000_000                                                         # no file is larger
@@ -111,7 +111,7 @@ def pack(space, mats):
     loose = {}
     for key, (S, Ms) in by.items():
         n = sum(len(s['I']) for s in S)
-        if len(Ms) >= 4 and n > 40 and not any(mirrored(M) for M in Ms):
+        if len(Ms) >= 4 and (n*len(Ms) > 9000 or key.startswith('plant:')) and not any(mirrored(M) for M in Ms):
             for s in S: mesh(mat(s), s['P'], s['UV'], s['N'], s['C'], s['I'], Ms)
             continue
         for M in Ms:
@@ -220,9 +220,9 @@ def outlines(city, scene, L, centre, R):
     out = []; W = load(city.draft/'water.json'); W = W if isinstance(W, list) else W.get('waters') or W.get('rows') or []
     for w in W:
         o = w.get('outline'); 
-        if not o: continue
+        if not o or w.get('type') == 'sap' or w.get('kind') in ('puddle', 'basin'): continue
         P = city.metres([[*p[:2], w.get('level', w['at'][2] if w.get('at') else 0.)] for p in o]); 
-        if np.linalg.norm(P[:, :2]-centre, axis=1).min() < R: out.append(dict(outline=P[:, :2], z=float(P[0, 2]), kind=str(w.get('kind') or 'pool'), what=str(w.get('what', ''))[:200], colour=w.get('colour')))
+        if np.linalg.norm(P[:, :2]-centre, axis=1).min() < R: out.append(dict(outline=P[:, :2], z=float(P[0, 2]), kind=str(w.get('kind') or 'pool'), what=str(w.get('what', ''))[:200], colour=w.get('tint') or (None if isinstance(w.get('colour'), str) else w.get('colour'))))
     level = scene.get('water', None)
     if level is None and not W and L is not None and (L['z'] < -.25).mean() > .02: level = 0.
     if level is not None: q = R*1.02; c = centre; out.append(dict(outline=np.array([(c[0]-q, c[1]-q), (c[0]+q, c[1]-q), (c[0]+q, c[1]+q), (c[0]-q, c[1]+q)]), z=float(level), kind='marsh', what='', colour=None))
@@ -268,6 +268,13 @@ def scatter(shop, space, L, centre, radius, seed=11):
     rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(60000, math.pi*R*R*6)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
     at = lambda A: A[j0, i0]*(1-u)*(1-v)+A[j0, i0+1]*u*(1-v)+A[j0+1, i0]*(1-u)*v+A[j0+1, i0+1]*u*v
     z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*np.clip(1.25*(1-(r/R)**2), 0, 1); reeds = ~grass & (w > -.60) & (w < .16) & (q < .06) & (at(L['level']) > -50)
+    from embreex.rtcore_scene import EmbreeScene
+    from embreex.mesh_construction import TriangleMesh
+    own = [move(M, s['P'])[s['I']] for key, G, M in space.parts if not key.startswith(('plant:', 'far:')) for s in G]
+    if own:                                                                       # nothing grows up through a deck, a boat or a floor
+        E = EmbreeScene(); TriangleMesh(E, np.concatenate(own).astype('f4')); clear = E.run(np.stack([x, y, z-.3], 1).astype('f4'), np.tile(np.array([0, 0, 1], 'f4'), (n, 1)), query='DISTANCE', dists=np.full(n, 5., 'f4')) >= 4.99; grass &= clear; reeds &= clear
+    low = grass & (g > .75) & (rng.random(n) < .012); grass &= ~low
+    for e in np.flatnonzero(low)[:160]: key, M = shop.plant(dict(kind=('fern', 'leafy', 'shrub')[int(e) % 3], tall=float(rng.uniform(.28, .62)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
     for k, on, lo, hi in (('grass', grass, .09, .42), ('reed', reeds, 1.0, 1.9)):
         for e in np.flatnonzero(on)[:26000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(lo+(hi-lo)*rng.random()**2.2), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
 
@@ -306,7 +313,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
 def logs(shop, space, fires, metres):
     """The wood on a hearth: the game's own flame brings its logs, so here ours lie under it."""
     for n, f in enumerate(fires):
-        if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('firewood', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
+        if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('charred', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
 
 
 def cube(lo, hi): from scipy.spatial import ConvexHull; P = np.array([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]); return P[ConvexHull(P).simplices]
@@ -357,7 +364,9 @@ def scene(city, S, out, shop=None):
         if q is not None: rooms.append(q); taken[name] = q
     join(city, W, taken, world, near, S)
     if L is not None: roads = [q['arrive'][:2] for q in W.extra['doors']]; W.extra['land'] = ground(W, L, waters, (0, 0), radius, roads, lambda: scatter(shop, W, L, (0., 0.), radius))
-    W.extra['water'] = [water(w) for w in waters]
+    W.extra['water'] = [water(w) for w in waters]; M = load(d/'moving_water.json', {}).get('rows') or []; M = [dict(r, at=world(r['at']), turn=-r['turn'], **({'level': world([*r['at'][:2], r['level']])[2]} if r.get('level') is not None else {})) for r in M if near(world(r['at']), 1.3)]
+    slow = [dict(q, outline=[world([*p[:2], q['level']])[:2] for p in q['outline']], level=world([*q['outline'][0][:2], q['level']])[2]) for q in (load(d/'water.json') if isinstance(load(d/'water.json'), list) else load(d/'water.json').get('rows') or []) if (q.get('type') == 'sap' or q.get('kind') in ('puddle', 'basin')) and near(world([*q['outline'][0][:2], 0]), 1.3)]
+    if M or slow: W.extra['moving'] = falling.drawn(M, slow)
     z = [move(M, s['P'])[:, 2] for k, G, M in W.parts if not k.startswith(('far:', 'plant:')) for s in G]; z0, z1 = (min(a.min() for a in z), max(a.max() for a in z)) if z else (0., 10.)
     with ThreadPoolExecutor(4) as ex:
         light = lambda q: q.extra.__setitem__('volume', volume(q, q.extra['lo'], q.extra['hi'], .34, False)) if q.parts else None; jobs = [ex.submit(light, q) for q in rooms]
@@ -401,17 +410,26 @@ def water(w):
     return dict(z=round(w['z'], 3), kind=w['kind'], colour=c, v=P.round(2).ravel().tolist(), i=[int(i) for i in earcut.triangulate_float64(P[:, :2], np.array([len(P)], 'u4'))])
 
 
+def unit(rec):
+    """What a room's rows are written in: metres, or the game's units as the outside's are. The room's own bounds say which. In the game's
+    units a turn is clockwise too, as in refs.jsonl."""
+    b = rec.get('bounds'); P = np.array([r['position'][:3] for r in rec.get('refs') or [] if r.get('position')], float)
+    if not b or not len(P): return 1.
+    return U if np.abs(P).max() > 2.5*np.abs([b['lo'], b['hi']]).max()+12 else 1.                 # a piece may stand out of the bounds, never several rooms' length away
+
+
 def room(city, shop, name, S):
     f = city.draft/'rooms'/name; rec = load(f/'room.json', {})
     if not rec: city.wrong.append(f"{S['id']}: rooms/{name}/room.json is not there"); return None, 0
-    R = Space(name); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
+    R = Space(name); each = unit(rec); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
     for r in rec.get('refs') or []:
         if not r.get('mesh'): continue
-        R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.), r['position'], float(r.get('scale') or 1.)), city.solid(r['mesh']))
+        R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.)*(1 if each == 1 else -1), np.array(r['position'][:3], float)/each, float(r.get('scale') or 1.)), city.solid(r['mesh']))
     R.fires = flames(rec.get('fires') or [], same); R.lights = lamps([q for q in rec.get('lights') or [] if q.get('kind') not in fire.KINDS], same, False, rec.get('fires') or [])
     if not any(q['kind'] == 'day' for q in R.lights):
         for w in (rec.get('windows') or [])[:6]: y = float(w.get('yaw') or 0.); n = np.array([math.sin(y), -math.cos(y)]); m = np.mean([rec['bounds']['lo'][:2], rec['bounds']['hi'][:2]], 0)-w['at'][:2]; n = n if n@m > 0 else -n; R.lights.append(dict(at=same([*(np.array(w['at'][:2])+n*.45), w['at'][2]]), colour=[.80, .90, 1.], reach=6., strength=6., flicker=0., kind='day', shadow=False))
     logs(shop, R, rec.get('fires') or [], same)
+    if not R.lights: city.wrong.append(f"{S['id']}: {name} has no light of any kind (`fires`, `lights`, `windows`): a visitor sees it by a lamp in the hand")
     for q in rec.get('plants') or []: k, M = shop.plant(q); R.add(k, shop.made[k], turn(float(q.get('turn') or 0.), q['at'])@M)
     n = furnish(city, shop, R, f, rec, np.eye(4), same)
     if not R.parts: city.wrong.append(f'rooms/{name}: no model is placed in it (`refs` of room.json is empty)'); return None, 0
@@ -419,6 +437,10 @@ def room(city, shop, name, S):
     if b: lo, hi = np.maximum(lo, np.array(b['lo'])-.4), np.minimum(hi, np.array(b['hi'])+.4)
     R.extra.update(lo=lo.round(2).tolist(), hi=hi.round(2).tolist(), title=rec.get('title') or '', turn=rec.get('turn') or 0, ambient=rec.get('ambient'), fog=rec.get('fog'), arrival=rec.get('arrival')); R.rec = rec; R.extra['doors'] = []
     if rec.get('water') is not None: w = float(rec['water']); q = [(lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1])]; R.extra['water'] = [water(dict(outline=q, z=w, kind='cave', what='', colour=[.08, .12, .12]))]
+    pools = [w for w in rec.get('waters') or [] if len(w.get('outline') or []) > 2]
+    if pools: R.extra['water'] = [water(dict(outline=[p[:2] for p in w['outline']], z=float(w.get('level', w['outline'][0][-1])), kind='cave', what=str(w.get('what', '')), colour=w.get('colour') or [.10, .16, .15])) for w in pools]
+    for q in [q for q in rec.get('still_water') or [] if q.get('type') != 'sap' and 'low' not in q and q.get('kind') not in ('puddle', 'basin')]: R.extra['water'] = (R.extra.get('water') or [])+[water(dict(outline=q['outline'], z=float(q['level']), kind='cave' if q['deep'] > 1.2 else 'pool', what='', colour=q.get('tint') or [.08, .12, .12]))] if q.get('how') != 'cell' or rec.get('water') is None else R.extra['water']
+    if rec.get('moving_water') or rec.get('still_water'): R.extra['moving'] = falling.drawn(rec.get('moving_water') or [], rec.get('still_water') or [])
     return R, n
 
 
