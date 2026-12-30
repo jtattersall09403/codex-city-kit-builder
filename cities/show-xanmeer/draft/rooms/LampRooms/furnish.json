@@ -467,6 +467,298 @@
     "Dwarfsphere.esp:501865",
     "Dwarfsphere.esp:501866"
    ]
+  },
+  {
+   "id": "net",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:B",
+    "along": 0.9,
+    "height": 1.8
+   },
+   "why": "nets, for the look of it",
+   "pose": [
+    1.172,
+    0.13,
+    -2.515,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "mat-b",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "middle": "eat"
+   },
+   "why": "off somebody's ship",
+   "pose": [
+    5.415,
+    2.0,
+    -3.95,
+    0.0
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "casks-b",
+   "piece": "narrow barrel stand",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.6
+   },
+   "why": "brandy, for the crew",
+   "pose": [
+    2.992,
+    0.473,
+    -3.95,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70A6"
+  },
+  {
+   "id": "bag-2",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.5
+   },
+   "why": "all one of them owns",
+   "pose": [
+    3.658,
+    0.341,
+    -3.95,
+    3.1416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "rack",
+   "piece": "saxhleel wall rack",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:B",
+    "along": 0.42,
+    "height": 1.7
+   },
+   "why": "curved blades, oiled",
+   "pose": [
+    7.127,
+    2.567,
+    -2.348,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0259F4"
+  },
+  {
+   "id": "stool-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "front"
+   },
+   "why": "one of the crew",
+   "pose": [
+    5.409,
+    1.255,
+    -3.95,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "crate-b",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.42
+   },
+   "why": "bottles in straw",
+   "pose": [
+    4.19,
+    0.266,
+    -3.95,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "fish-b",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:B",
+    "where": [
+     0.22,
+     0.22
+    ]
+   },
+   "why": "their supper for a week",
+   "pose": [
+    1.609,
+    1.609,
+    -1.433,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "cloaks",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.36,
+    "height": 1.7
+   },
+   "why": "oilskins",
+   "pose": [
+    2.783,
+    7.095,
+    -2.835,
+    0.0
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "coil-b",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:B",
+    "along": 0.96
+   },
+   "why": "for the shaft",
+   "pose": [
+    0.619,
+    0.352,
+    -3.95,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "barrels-a",
+   "piece": "narrow barrel stand",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.4
+   },
+   "why": "brandy that is waiting for a boat",
+   "pose": [
+    2.996,
+    6.831,
+    0.0,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70A6"
+  },
+  {
+   "id": "net-a",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.12,
+    "height": 1.85
+   },
+   "why": "nets, for the look of it",
+   "pose": [
+    6.029,
+    0.13,
+    1.485,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "sack-a",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "sand, for fires",
+   "pose": [
+    3.996,
+    6.981,
+    0.0,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "casks-c",
+   "piece": "wide barrel stand",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:C",
+    "along": 0.52
+   },
+   "why": "brandy from Morrowind",
+   "pose": [
+    3.538,
+    0.496,
+    -7.9,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70A7"
+  },
+  {
+   "id": "rope-c2",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:C",
+    "along": 0.55,
+    "height": 1.8
+   },
+   "why": "for lowering jars",
+   "pose": [
+    7.213,
+    3.339,
+    -6.301,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "sack-c",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:C",
+    "along": 0.1
+   },
+   "why": "moon sugar under saltrice",
+   "pose": [
+    6.972,
+    6.366,
+    -7.9,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
   }
  ],
  "left_free": [
@@ -574,5 +866,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

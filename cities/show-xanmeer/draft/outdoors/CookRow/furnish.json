@@ -241,6 +241,254 @@
     "Skyrim.esm:023D77",
     "Skyrim.esm:0318FA"
    ]
+  },
+  {
+   "id": "hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.21,
+     0.62
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    -16.985,
+    4.107,
+    7.212,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "hang-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.28,
+     0.7
+    ]
+   },
+   "why": "healing herbs, hung head down",
+   "pose": [
+    -16.108,
+    4.45,
+    7.501,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "hang-3",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.38,
+     0.59
+    ]
+   },
+   "why": "river fish, split and smoked",
+   "pose": [
+    -14.854,
+    3.979,
+    7.082,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.46,
+     0.68
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    -13.852,
+    4.364,
+    7.618,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "b-hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.59,
+     0.6
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    -12.223,
+    4.022,
+    7.196,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "b-hang-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.66,
+     0.68
+    ]
+   },
+   "why": "healing herbs, hung head down",
+   "pose": [
+    -11.345,
+    4.364,
+    7.48,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "b-hang-3",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.76,
+     0.57
+    ]
+   },
+   "why": "river fish, split and smoked",
+   "pose": [
+    -10.092,
+    3.893,
+    7.059,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "b-hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.84,
+     0.66
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    -9.089,
+    4.279,
+    7.615,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "seat-2",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "right"
+   },
+   "why": "whoever comes sits",
+   "pose": [
+    -12.888,
+    5.209,
+    4.928,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "seat-3",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "table",
+    "side": "front"
+   },
+   "why": "whoever comes sits",
+   "pose": [
+    -13.899,
+    4.527,
+    4.928,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "urn",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "lamp oil",
+   "pose": [
+    -7.307,
+    3.396,
+    4.928,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.985
+   },
+   "why": "yams",
+   "pose": [
+    -7.536,
+    5.451,
+    4.928,
+    0.0
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "basket-3",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "gourds from the roof",
+   "pose": [
+    -7.55,
+    4.868,
+    4.928,
+    4.7124
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
   }
  ],
  "left_free": [
@@ -264,5 +512,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

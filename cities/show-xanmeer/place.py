@@ -11,24 +11,37 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path[:0] = [str(p) for p in (ROOT/'kits/core', ROOT/'kits/xanmeer-stone', ROOT/'kits/drowned-xanmeer', HERE)]
+sys.path[:0] = [str(p) for p in (ROOT/'kits/core', ROOT/'kits/xanmeer-stone', ROOT/'kits/xanmeer-ruin', ROOT/'kits/drowned-xanmeer', HERE)]
 import look                                                 # noqa: E402,F401
 import carved                                               # noqa: E402
 import fittings                                             # noqa: E402
 import inside                                               # noqa: E402
 import outside                                              # noqa: E402
 from lite.mesh import Mesh                                  # noqa: E402
-from stones import U, drown                                 # noqa: E402,F401
+import halls                                                # noqa: E402,F401
+import relics                                               # noqa: E402,F401
+import ruins                                                # noqa: E402,F401
+from drowned import drown                                   # noqa: E402
+from stones import U                                        # noqa: E402,F401
 
 MADE = {}                      # every piece asked for so far, by its key
 STORE, STAMP = ROOT/'work/xanmeer/pieces', {}       # made pieces are remembered until their file changes
+
+
+CALLS = dict(stones=(), outside=('stones',), inside=('stones', 'outside'), fittings=('stones',), halls=('stones', 'inside'), ruins=('stones', 'outside'), relics=('stones', 'fittings'), carved=('stones',), drowned=('stones', 'inside'))
+
+
+def stamp(src):
+    """What a piece's file and the kit files it calls hold now: a made piece is thrown away when any of them changes."""
+    src = Path(src); more = [ROOT/'kits/xanmeer-stone'/f'{n}.py' for n in CALLS.get(src.stem, ('stones', 'outside', 'inside', 'fittings'))]
+    return hashlib.sha1(b''.join(q.read_bytes() for q in dict.fromkeys((src, *more)))).hexdigest()[:10]
 
 
 def piece(f, kw, wet=None, tide=.35):
     """The piece and its key: one for each set of arguments, and one for each height the water stands at on it."""
     s = f'{f.__name__}{sorted(kw.items())!r}{None if wet is None else round(wet, 2)}'; k = ''.join(w.capitalize() for w in f.__name__.split('_'))+hashlib.sha1(s.encode()).hexdigest()[:4].upper()
     if k not in MADE:
-        src = inspect.getsourcefile(f); src not in STAMP and STAMP.update({src: hashlib.sha1(b''.join(Path(q).read_bytes() for q in (src, ROOT/'kits/xanmeer-stone/stones.py', ROOT/'kits/xanmeer-stone/outside.py' if 'inside' in src else src))).hexdigest()[:10]}); box = STORE/f'{k}-{STAMP[src]}.pkl'
+        src = inspect.getsourcefile(f); src not in STAMP and STAMP.update({src: stamp(src)}); box = STORE/f'{k}-{STAMP[src]}.pkl'
         if box.exists(): m = pickle.loads(box.read_bytes())
         else:
             m = f(**kw)
@@ -137,7 +150,7 @@ def pyramid(P, sizes, z0, h=2.44, who='old', state='worn', broken=(), at=(0, 0),
             for i, r in enumerate(runs(n-2)):
                 fell = (t, s, i) in broken; p = (*X(x, -half), z)
                 if (t, s, i) in skip: pass
-                elif fell: P.put(outside.breach, p, a, L=round(r*U, 4), h=h, who=who, seed=1+(i+s) % 3)
+                elif fell: P.put(ruins.breach, p, a, L=round(r*U, 4), h=h, who=who, seed=1+(i+s) % 3)
                 else: P.put(outside.tier, p, a, L=round(r*U, 4), h=h, who=who, state=state, band=mark, seed=1+(i+s+t) % 2)
                 if deep: o = 1.75/U if fell else .18; P.put(outside.paving, (*X(x, -half+o), z+h-.02), a, w=round(r*U, 4), d=round((deep+.12-o)*U, 4), seed=1+i % 2)
                 x += r

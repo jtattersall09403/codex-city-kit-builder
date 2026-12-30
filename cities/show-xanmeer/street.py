@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 
+import relics
 import carved
 import fittings
 import inside
@@ -43,7 +44,7 @@ def outdoors():
     P.put(outside.flight, (1.2*U, RIVER+.2, 0-0.), 0., w=u(2.0), h=Q, cheeks=.40, who='sleeper', down=2.6)
     for i in range(6): P.put(outside.paving, ((-11+i*3.667)*U, RIVER+.6, Q), 0., w=round(3.667*U, 4), d=round(Y1-RIVER-.4, 4), seed=1+i % 4)
     for x, y, a, k in ((-9.6*U, RIVER+5.2, .1, dict(nx=2, ny=1, seed=4)), (-6.0*U+.2, RIVER+5.0, 1.5, dict(nx=2, ny=1, nz=1, seed=5)), (9.4*U, RIVER+5.4, .06, dict(nx=2, ny=2, nz=1, seed=6))): P.put(outside.blocks, (x, y, Q), a, **k)       # cut stone that waits for a boat
-    P.put(fittings.sledge, (-7.7*U, RIVER+6.6, Q), 1.2)
+    P.put(relics.sledge, (-7.7*U, RIVER+6.6, Q), 1.2)
     for x in (-9.2, -5.6, 5.6, 9.4): P.put(outside.mooring, (x*U, RIVER+.62, Q), x)
     P.put(outside.crane, (-7.6*U, RIVER+2.9, Q), -math.pi/2)
     P.put(boat, (9.7*U, RIVER-1.5, .02), .25, dry=True); P.put(boat, (-3.4*U, RIVER-1.7, .02), .06, dry=True); P.put(boat, (7.4*U, RIVER-1.9, .02), 3.0, dry=True)
@@ -77,7 +78,7 @@ def outdoors():
         P.put(outside.paving, (sx-(w/2-.18)*U, o-(d/2-.18)*U, z3+(t+1)*1.22-.02), 0., w=u(w-.36), d=u(d-.36), seed=2)
     P.put(outside.flight, (sx-1.7*U, o-1.5*U, z3), 0., w=u(1.3), h=2.44, cheeks=.40, who='sleeper'); top = z3+2.44
     for x, y in ((-1.9, -.9), (1.9, -.9), (-1.9, .9), (1.9, .9)): P.put(outside.pier, (sx+x*U, o+y*U, top), 0., h=3.0, w=.66, who='sleeper', panel='tree')
-    P.put(outside.house, (sx, o, top+3.0-.30), 0., w=u(4.6), d=u(2.6), h=.30, crown='wave', parapet=.38, who='sleeper', doors=()); P.put(inside.ceiling, (sx-2.2*U, o-1.2*U, top+3.0), 0., w=u(4.4), d=u(2.4), kind='sleeper', beams=1); P.put(fittings.altar, (sx, o+.2, top), 0., w=1.7, who='sleeper'); P.put(fittings.firebowl, (sx-1.15*U, o-.2, top), 0.); P.put(fittings.firebowl, (sx+1.15*U, o-.2, top), 0.)
+    P.put(outside.house, (sx, o, top+3.0-.30), 0., w=u(4.6), d=u(2.6), h=.30, crown='wave', parapet=.38, who='sleeper', doors=()); P.put(inside.ceiling, (sx-2.2*U, o-1.2*U, top+3.0), 0., w=u(4.4), d=u(2.4), kind='sleeper', beams=1); P.put(relics.altar, (sx, o+.2, top), 0., w=1.7, who='sleeper'); P.put(fittings.firebowl, (sx-1.15*U, o-.2, top), 0.); P.put(fittings.firebowl, (sx+1.15*U, o-.2, top), 0.)
     P.put(carved.head, (fx, o-2.5*U-.05, z3+.02), 0., L=1.7)
     # the water: out of the head, along the street, over three edges
     w0 = 1.0; P.put(outside.channel, (fx, o-2.5*U-1.75, z3), -math.pi/2, L=round(o-2.5*U-1.75-(Y2+.6), 4), w=w0, spout=True); P.put(outside.fall, (fx, Y2-.2, z), 0., w=w0-.1, h=S+.1, tag='game'); P.falls.append(dict(id='upper', at=[fx, Y2-.4, z+S+.1], high=S, wide=w0, turn=0.))
@@ -104,10 +105,11 @@ def outdoors():
     for x, y, zz in ((-14.6, Y1-.62, Q), (-6.0, RIVER+.62, Q), (3.7, Y1-.62, Q), (15.2, RIVER+.62, Q), (-12.6, Y1+5.75, z), (.6, Y1+5.75, z), (13.6, Y1+5.75, z), (14.9, Y3+.6, z3)):
         P.put(outside.lamp, (x, y, zz), 0.); P.lights.append(dict(kind='lantern', at=[x, y, zz+1.42], radius=7.3, strength=1., colour=[1., .72, .40], shadow=False, fixture='a stone lamp'))
     P.open = [dict(id=i, name=t, use=k, **{'for': f}, holder='the hamlet', outline=[(a, b), (c, b), (c, d), (a, d)], ground=zz, ways_in=[{'at': (a+1, b, zz), 'from': 'the street', 'main': True}], ways=[dict(line=[(a+1, b-1.2, zz), (c-1, b-1.2, zz)], wide=1.6, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(a, b-2, zz+1.6), target=((a+c)/2, d, zz+1.))]) for i, t, k, f, a, b, c, d, zz in (('BoatStore', 'The boat store', 'market', 'river fish, herbs and passage', WF[1]+.5, Y1+.65, W-.5, Y1+4.9, Q), ('CookRow', "The cooks' row", 'court', 'the hamlet cooks and eats here', -11*U+.5, Y2+.65, -3.6*U-.5, Y2+4.9, z), ('Quay', 'The quay', 'quay', 'boats and cut stone', -W, RIVER+.5, W, Y1-.4, Q), ('MiddleStreet', 'The middle street', 'street', 'the way between the rows', -W, Y1+5.5, W, Y2-.3, z), ('ShrineCourt', "The spring's court", 'shrine', 'the spring, and the fire over it', -W, Y3, W, Y3+12, z3))]
+    for i, (x, y, zz, w_, dye) in enumerate(((-8.3*U, Y1, Q, 1.3, 'jade'), (-7.2*U, Y1, Q, 1.1, 'red'), (-.2*U, Y1, Q, 1.2, 'straw'), (.7*U, Y1, Q, 1.0, 'red'), (8.6*U, Y1, Q, 1.3, 'jade'), (-6.8*U, Y2, z, 1.2, 'red'), (-5.9*U, Y2, z, 1.1, 'straw'), (.2*U, Y2, z, 1.2, 'jade'), (-8.4*U, Y3, z3, 1.3, 'red'))): P.put(outside.drape, (x, y, zz+S-.22), 0., w=w_, dye=dye, seed=1+i % 3, front=(.62, .8, .5)[i % 3])
     P.land = land; P.ground = ground(land, (-52, -46), (52, 50)); jungle(P, land, (-52, RIVER-1), (52, 50), lambda x, y: max(abs(x)-W-1.8, y-Y3-13.8) if y > RIVER+1 else abs(x)-W-1.8, tries=2600, seed=8, trees=.40, belt=1.6)
     for x, y, zz, L, d in ((WF[0]-1.6, Y1-.0, Q+S+.5, 1.5, 1.3), (WF[1]+.1, Y1-.0, Q+S+.4, 1.6, 1.1), (WF[0]-1.4, Y2, z+S+.5, 1.3, 1.2), (WF[1]+.1, Y2, z+S-.05, 1.8, 1.0)): P.put(outside.creeper, (x, y-.12, zz-S), 0., L=L, h=S, seed=int(x*3) % 7, full=.9)      # green where the spray falls
     for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((-3.3*U, Y1+5.7), (-2.9*U, Y1+7.6), z, 3, 5), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.5), (10.6*U, RIVER+.5), Q, 9, 12)): seam(P, a, b, zz, n, q)
-    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-W+1.2, RIVER+1.6, Q+1.7), (6, Y1+1, 3.6), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-W+1.4, Y1+3.0, z+1.7), (fx+2, Y2+1.6, z+1.7), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from the hill': ((-33, 4, 17.5), (0, -4, 5.5), 28), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
+    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-6.9*U, Y1+6.6, z+1.7), (fx+4, Y2-.9, z+1.5), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from the hill': ((-33, 4, 17.5), (0, -4, 5.5), 28), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
     P.z, P.z3, P.top, P.o, P.fx = z, z3, top, o, fx; return P
 
 
@@ -140,8 +142,9 @@ def sleepers():
 
 def elder():
     n = WF[0]/U+3.6; P, x = room('ElderHouse', n, (.34,), ((.70, 1.15, .62, .82),), ((.30, 1.15, .8, .9),), seed=51, n=dict(niches=((2.0, .9, 1.3, 1.1, .42), (5.6, .9, 1.3, 1.1, .42)))); L, d = P.L, P.d
-    P.door('elder-in', (x, 0, 0), math.pi, 'out to the middle street'); P.put(fittings.bed_ledge, (0, 3.2, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.hearth, (5.6, 2.35, 0), 0., w=1.35); P.put(fittings.offering_shelf, (L-1.5, d, 0), 0., w=2.2, as_='offerings'); P.put(fittings.basin, (L-.62, 2.5, 0), math.pi/2, w=1.5, d=1.0)
+    P.door('elder-in', (x, 0, 0), math.pi, 'out to the middle street'); P.put(fittings.bed_ledge, (0, 3.2, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.hearth, (5.6, 2.35, 0), 0., w=1.35); P.put(relics.offering_shelf, (L-1.5, d, 0), 0., w=2.2, as_='offerings'); P.put(fittings.basin, (L-.62, 2.5, 0), math.pi/2, w=1.5, d=1.0)
     P.use('cook', (5.6, 1.3, 0), (1.2, .7), 'supper'); P.use('kneel', (7.5, 1.9, 0), (1.4, 1.4), 'hearing people'); P.use('listen-at', (3.75, 3.15, 0), (.8, .8), 'hearing people'); P.use('wait', (9.3, 2.9, 0), (1.6, .9), 'the elder trades old things'); P.use('trade', (L-1.6, d-1.4, 0), (1.6, .9), 'the elder trades old things'); P.info.update(title="The elder's house", about="The elder lives beside the falling water and can hear if it changes. She keeps a store of old bronze and jade and trades it only for things as old.", holder='the elder', who='the elder', sleeps=1, gives=[dict(kind='trade', what='old jade and bronze and one ceremonial spear, for things of equal age', new=True, at=['offerings']), dict(kind='rest', what='a guest bed', new=True, at=['guest'])], people=[dict(who='the elder', at='chair', side='front', does='listens to the water')], lives=[dict(who='the elder', use='berth', at='ledge-1')])
+    P.lights += [dict(kind='lamp', at=[2.0, d+.02, 1.5], radius=2.6, strength=.9, colour=[1., .66, .32], shadow=False, fixture='a clay lamp in the niche', watts=14, size=.05), dict(kind='lamp', at=[L-1.5, d-.75, 1.5], radius=3., strength=.8, colour=[1., .70, .38], shadow=False, fixture='clay lamps on the steps', watts=16, size=.05)]
     P.views = {'in the elder\'s house': ((x-.9, .6, 1.65), (L-1.6, d, .9), 16), 'from her offerings': ((L-.7, d-.8, 1.65), (1.8, 1.2, .8), 16)}; return P
 
 

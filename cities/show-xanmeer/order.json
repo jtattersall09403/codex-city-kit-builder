@@ -53,5 +53,40 @@
   "space": "IdolHall",
   "made_by": "pit.py:hall",
   "for": "the gods thrown down, and what was offered to them"
+ },
+ {
+  "space": "QuayWest",
+  "made_by": "street.py:STRIPS",
+  "for": "finished heads wait before the carver's door"
+ },
+ {
+  "space": "QuayMiddle",
+  "made_by": "street.py:STRIPS",
+  "for": "the quarrymen sit before their door"
+ },
+ {
+  "space": "QuayEdge",
+  "made_by": "street.py:STRIPS",
+  "for": "nets and fish dry over the water"
+ },
+ {
+  "space": "MiddleStreet",
+  "made_by": "street.py:STRIPS",
+  "for": "the elder's sister weaves in the street"
+ },
+ {
+  "space": "RoofEdge",
+  "made_by": "street.py:STRIPS",
+  "for": "roots and washing dry in the sun"
+ },
+ {
+  "space": "ShrineCourt",
+  "made_by": "street.py:STRIPS",
+  "for": "what people bring to the spring"
+ },
+ {
+  "space": "LampLanding",
+  "made_by": "lamp.py:landing",
+  "for": "the crew lands its cargo"
  }
 ]

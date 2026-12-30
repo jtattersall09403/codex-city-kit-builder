@@ -1,0 +1,39 @@
+# Xanmeer ruin: the wild and broken places
+
+What the Argonians built before the Duskfall, as it stands now: bleached stone with traces of paint, high dry-laid courses, no mortar. Tier, flight, paving, walls and stones come from `kits/xanmeer-stone`; add both folders to the path. Call those with `who='old'` and `state='whole'`, `'worn'` or `'broken'`.
+
+## The pieces
+
+| File | Pieces |
+| --- | --- |
+| `ruins.py` | breach (a run of tier that has fallen in), tumble, portal, drum, claw, roots, lianas, curtain of moss |
+| `halls.py` | vault (closed, or open as a light well), gable, passage (level or in steps), shaft_floor (shut, fallen, ragged, hung) |
+| `carved.py` | head (reptile, or a crocodile as long as a house with a way in), serpent pier, idol in three poses, leaning at any angle |
+| `relics.py` | altar, offering_shelf, star_table, vakka, bier, great_lamp, sun_disc, slab_door, jaw_bar; the thieves' tripod, sledge, saw |
+| `furnish.json` | what the priests left in rows, and what smugglers and robbers bring |
+
+## How it joins
+
+- A `breach` has the length and height of the tier it replaces. Put a `tumble` at its foot and `roots` over its edge.
+- `roots` stands on the edge of a step: the game's tree goes at (0, 0.7, h), and the piece is its foot.
+- A hall is walls, then `vault` lengths along it over their heads, then a `gable` at each end. Give one length `open_=True` for the light.
+- `curtain` and `lianas` hang from z 0. Keep them off the line from the door to what the room is for.
+- A thrown god is `idol(lean=1.4)`; stand a `tripod` over one and it tells who is here now.
+- A room stands at a slope when every piece of it is turned as one about a corner. `Place.put` turns a piece about the upright alone, so a tilted hall needs a turn of its own there, and its walks measured by hand.
+
+## Six outlines
+
+1. **The drowned temple** (shown): five steps, one corner torn open by a fig, beast heads low on the stair.
+2. **The crocodile light** (shown): a head on a round landing in open sea.
+3. **The idol pit** (shown): five leaning gods over a pyramid turned inside out.
+4. **Stone Claws**: four `claw` round a low cap, `shaft_floor` rooms under it.
+5. **Tarak Shan**: `tier` with half its runs `breach`, a ramp of wreckage against it and a shut `portal`.
+6. **Bucalos**: one side of the pyramid left off, `chamber` rooms open to the air behind it, `tumble` before.
+
+## Who can borrow
+
+Any place with something older under it: Hixinoag's sunk head, Sunken Grove's round chamber with its lintel of heads, Ninth Shaft's small xanmeer, Leaning Idols. The passages and vaults serve any old Argonian delve.
+
+## Left for the place
+
+A turtle as large as a house, the hands and bearers of The Open Hands, wraxu reliefs, siege ramps, the onyx bath, and all puzzles: the slab's sockets, the jaw bar and the floors that drop are shapes without a working.

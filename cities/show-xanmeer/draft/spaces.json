@@ -445,6 +445,80 @@
    ]
   },
   {
+   "id": "LampLanding",
+   "name": "The landing",
+   "use": "quay",
+   "for": "the crew lands its cargo here",
+   "holder": "the smugglers",
+   "outline": [
+    [
+     30543.97,
+     -812.0
+    ],
+    [
+     31056.03,
+     -812.0
+    ],
+    [
+     31056.03,
+     -427.95
+    ],
+    [
+     30543.97,
+     -427.95
+    ]
+   ],
+   "ground": 91.0,
+   "ways_in": [
+    {
+     "at": [
+      30800.0,
+      -812.0,
+      91.0
+     ],
+     "from": "the sea stair",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       30800.0,
+       -812.0,
+       91.0
+      ],
+      [
+       30800.0,
+       -427.95,
+       91.0
+      ]
+     ],
+     "wide": 1.4,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      30800.0,
+      -882.0,
+      203.0
+     ],
+     "target": [
+      30870.0,
+      -532.0,
+      133.0
+     ]
+    }
+   ]
+  },
+  {
    "id": "QuarryYard",
    "name": "The quarry ledge",
    "use": "yard",

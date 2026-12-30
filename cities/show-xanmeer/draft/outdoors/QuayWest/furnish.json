@@ -1,0 +1,131 @@
+{
+ "room": "QuayWest",
+ "kind": "works",
+ "things": [
+  {
+   "id": "jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.567
+   },
+   "why": "rain water",
+   "pose": [
+    -12.99,
+    -8.555,
+    1.27,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "jar-2",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.7
+   },
+   "why": "ash for the beds",
+   "pose": [
+    -12.451,
+    -8.543,
+    1.27,
+    0.0
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "jar-3",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.833
+   },
+   "why": "seed yams",
+   "pose": [
+    -11.896,
+    -8.539,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
+  },
+  {
+   "id": "crates",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "carved heads, packed for Soulrest",
+   "pose": [
+    -13.76,
+    -8.498,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "wall-goods",
+   "role": "goods",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.985
+   },
+   "goods": "household",
+   "owner": "the carver",
+   "amount": "few",
+   "why": "a bucket and a basket of chips",
+   "items": [
+    "Skyrim.esm:012FDF",
+    "Skyrim.esm:012FE8"
+   ],
+   "wide": 0.5,
+   "pose": [
+    -11.294,
+    -8.53,
+    1.27,
+    0.0
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the front of the houses"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the open quay"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the stair to the street above"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the way along the quay"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

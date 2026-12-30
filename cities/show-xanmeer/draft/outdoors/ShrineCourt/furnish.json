@@ -1,0 +1,108 @@
+{
+ "room": "ShrineCourt",
+ "kind": "works",
+ "things": [
+  {
+   "id": "row-1",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.33
+   },
+   "why": "set down with its painted side out",
+   "pose": [
+    10.479,
+    10.535,
+    8.585,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "row-2",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.53
+   },
+   "why": "its lid tied and sealed",
+   "pose": [
+    11.324,
+    10.539,
+    8.585,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "row-3",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.73
+   },
+   "why": "cracked by its own oil",
+   "pose": [
+    12.179,
+    10.539,
+    8.585,
+    0.0
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "seat",
+   "piece": "short street bench",
+   "role": "seat",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.96
+   },
+   "why": "people wait here for the water to speak",
+   "pose": [
+    13.044,
+    10.72,
+    8.585,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70E9"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the first step of the shrine"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the open court"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the way round"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the way round"
+  }
+ ],
+ "no_loose": "what is brought is put into the urns, out of the rain",
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

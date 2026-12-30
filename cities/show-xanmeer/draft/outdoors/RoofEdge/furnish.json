@@ -1,0 +1,86 @@
+{
+ "room": "RoofEdge",
+ "kind": "works",
+ "things": [
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "middle": "walk"
+   },
+   "why": "washing, dyed red and jade",
+   "pose": [
+    -17.556,
+    -2.1,
+    4.928,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "dry"
+   },
+   "why": "roots and peppers dry on it",
+   "pose": [
+    -14.265,
+    -2.3,
+    4.928,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "gourds",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.54
+   },
+   "why": "gourds, just cut",
+   "pose": [
+    -17.031,
+    -3.99,
+    4.928,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the way"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the beds"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the way"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the stair's head"
+  }
+ ],
+ "no_loose": "roots dry on the mat, and anything smaller would blow or roll into the street below",
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

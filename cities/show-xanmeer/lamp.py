@@ -3,6 +3,9 @@ import math
 
 import numpy as np
 
+import ruins
+import halls
+import relics
 import carved
 import fittings
 import inside
@@ -29,8 +32,8 @@ def oil(h=1.55, seed=1): return wares.jar(wares.shelf(look.CLAY, 'XanGoods'), 'w
 
 def outdoors():
     P = Place('CrocodileLight', water=0.); u = lambda n: round(n*U, 4)
-    for i in range(2): P.put(outside.drum, (0, 0, F-.7-3.6*(2-i)), 0., r=7.9, h=3.66, taper=.15, cope=False, n=28, seed=1+i)
-    P.put(outside.drum, (0, 0, F-.7), 0., r=8.3, h=.70, n=28, band=None, seed=3); P.put(disc, (0, 0, F-.01), 0., r=7.9)
+    for i in range(2): P.put(ruins.drum, (0, 0, F-.7-3.6*(2-i)), 0., r=7.9, h=3.66, taper=.15, cope=False, n=28, seed=1+i)
+    P.put(ruins.drum, (0, 0, F-.7), 0., r=8.3, h=.70, n=28, band=None, seed=3); P.put(disc, (0, 0, F-.01), 0., r=7.9)
     # the landing before the jaws, with its stairs down into the sea
     w = 4; y0 = -11.6
     for a, b, n in (((-w/2*U, y0), 0., w), ((w/2*U, y0), math.pi/2, 3), ((-w/2*U, y0+3*U), -math.pi/2, 3)): P.put(outside.tier, (*a, F-3.66), b, L=u(n), h=3.66, state='worn', band='eye')
@@ -43,12 +46,12 @@ def outdoors():
     P.put(fittings.firebowl, (-.0, NECK-L*.80, JAW), 0., h=.72, r=.62)
     for x, y, n, r_, h_, k in ((-19, 6, 3, 3.1, 3.4, 1), (17, 14, 4, 2.7, 3.3, 2), (21, -10, 2, 3.3, 3.9, 3), (-16, -15, 3, 2.5, 2.7, 4)):          # the drowned town's towers
         g = float(land(np.array(float(x)), np.array(float(y))))-.6
-        for i in range(n): P.put(outside.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
-        P.put(outside.tumble, (x+1.4, y-.6, g+n*h_), k, w=r_*1.2, d=r_, n=6, seed=k, big=.8); P.put(outside.tumble, (x+r_*1.4, y-1, g+.4), k*2, w=4., d=3., n=10, seed=k+1, big=1.1); P.put(outside.creeper, (x-1.3, y-r_-.0, g+(n-1)*h_), 0., L=2.6, h=round(h_, 3), seed=k, full=.5)
+        for i in range(n): P.put(ruins.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
+        P.put(ruins.tumble, (x+1.4, y-.6, g+n*h_), k, w=r_*1.2, d=r_, n=6, seed=k, big=.8); P.put(ruins.tumble, (x+r_*1.4, y-1, g+.4), k*2, w=4., d=3., n=10, seed=k+1, big=1.1); P.put(outside.creeper, (x-1.3, y-r_-.0, g+(n-1)*h_), 0., L=2.6, h=round(h_, 3), seed=k, full=.5)
     P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, .02), .35, dry=True)
-    for x, y, a, s in ((-.42*U, NECK-L*.97, 0., 1), (.05*U, NECK-L*.985, 0., 2)): P.put(outside.curtain, (x, y, F+.30*L), a, L=.8, drop=.5, y=0., seed=s)
+    for x, y, a, s in ((-.42*U, NECK-L*.97, 0., 1), (.05*U, NECK-L*.985, 0., 2)): P.put(ruins.curtain, (x, y, F+.30*L), a, L=.8, drop=.5, y=0., seed=s)
     for g in (-1, 1):
-        for k, (u_, d) in enumerate(((.30, .8), (.52, .6), (.70, .5))): P.put(outside.curtain, (g*(.245-.09*u_)*L, NECK-(u_ if g < 0 else u_+.11)*L, F+.355*L), -g*-math.pi/2 if g > 0 else -math.pi/2, L=1.2, drop=d, y=-.10, seed=3+k)
+        for k, (u_, d) in enumerate(((.30, .8), (.52, .6), (.70, .5))): P.put(ruins.curtain, (g*(.245-.09*u_)*L, NECK-(u_ if g < 0 else u_+.11)*L, F+.355*L), -g*-math.pi/2 if g > 0 else -math.pi/2, L=1.2, drop=d, y=-.10, seed=3+k)
     for q, (a0, a1) in enumerate(((.2, 1.1), (1.9, 2.9), (3.4, 4.2))): seam(P, (7.4*math.cos(a0), 7.4*math.sin(a0)), (7.4*math.cos(a1), 7.4*math.sin(a1)), F, 6, 20+q, (.45, .9))
     seam(P, (-2.9, NECK), (-2.9, NECK-5), F, 5, 31); seam(P, (2.9, NECK), (2.9, NECK-5), F, 5, 32)
     P.land = land; P.ground = ground(land, (-46, -46), (46, 46), 2.); P.open = [dict(id='LampLanding', name='The landing', use='quay', **{'for': 'the crew lands its cargo here'}, holder='the smugglers', outline=[(-w/2*U, y0), (w/2*U, y0), (w/2*U, y0+3*U), (-w/2*U, y0+3*U)], ground=F, ways_in=[{'at': (0, y0, F), 'from': 'the sea stair', 'main': True}], ways=[dict(line=[(0, y0, F), (0, y0+3*U, F)], wide=1.4, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(0, y0-1, F+1.6), target=(1., y0+4, F+.6))])]
@@ -101,19 +104,19 @@ def rooms():
         P.chamber(f'Room{i+1}', W, W, H, 'old', at=(0, 0), z=z, n=n, e=e, wst=w_, s=dict(doors=((round(W/2, 3),),)) if i == 0 else dict(niches=((W/2, 1.05, 1.4, 1.1, .5),)), roof='flat' if i == 0 else 'none', floor=False, band=('eye', 'glyph', 'fret')[i], seed=61+i*7)
         x = W-sw/2 if east else sw/2
         if i < 2:
-            slot = (round(x-sw/2, 3), 1.2, round(x+sw/2, 3), round(1.2+run, 3)); P.put(inside.shaft_floor, (0, 0, z), 0., w=W, d=W, hole=1.7, state=('fallen', 'hung')[i], stair=slot, seed=i+1)
+            slot = (round(x-sw/2, 3), 1.2, round(x+sw/2, 3), round(1.2+run, 3)); P.put(halls.shaft_floor, (0, 0, z), 0., w=W, d=W, hole=1.7, state=('fallen', 'hung')[i], stair=slot, seed=i+1)
             P.put(outside.flight, (x, 1.2+run, z-STEP), 0., w=sw, h=round(STEP, 4), rise=round(STEP/k, 4), going=.27, cheeks=0, seed=i+1); xk = slot[0]-.0 if east else slot[2]
             P.put(outside.kerb, (xk, 1.2 if not east else 1.2+run-.9, z), math.pi/2*(1 if not east else -1), L=round(run-.9, 4), h=.70, w=.22, seed=i+1)
         else: P.put(outside.paving, (0, 0, z), 0., w=W, d=W, seed=4)
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
-    P.put(fittings.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0); P.put(outside.lianas, (W/2-.8, W/2+.8, z2-.5), 0., L=1.6, drop=1.4, n=5, seed=3)
-    P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(fittings.jaw_bar, (1.9, 0, 0), math.pi); P.put(outside.tumble, (W/2, W/2, z3), .4, w=2.2, d=1.8, n=8, seed=2, big=.8); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
+    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0); P.put(ruins.lianas, (W/2-.8, W/2+.8, z2-.5), 0., L=1.6, drop=1.4, n=5, seed=3)
+    P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(ruins.tumble, (W/2, W/2, z3), .4, w=2.2, d=1.8, n=8, seed=2, big=.8); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)
     P.put(fittings.bench, (W/2+1.9, W, z2), 0., L=2.0, as_='seat-1', role='seat')
     P.use('arrive', (W/2, 1.2, 0), (1.6, 1.0), 'way in'); P.use('watch', (1.6, 3.4, 0), (1., 1.4), 'the lamp'); P.use('eat', (W-1.9, 2.0, z2), (1.6, .9), 'the crew'); P.use('store', (W-2.0, W-2.2, z3), (1.6, 1.2), 'the cargo')
     P.info = dict(title='The rooms under the light', about='A stair goes down the throat to square rooms one under another. A lever once dropped the floors, and a shaft still falls through all of them. A crew keeps oil, bales and beds here between cargoes.', kind='store', by='the Argonians before the Duskfall', holder='the smugglers', who='the smugglers', sleeps=2, dark='the shaft and the corners behind the jars', gives=[dict(kind='treasure', what="the captain's chest, with brandy and moon sugar", new=True, at=['captain-chest']), dict(kind='treasure', what='old temple bronzes not yet sold, in the niches', new=True, at=['niche-1']), dict(kind='route', what='the fallen shaft: three floors in one jump into the bales', new=True, at=['store'])], people=[dict(who='a smuggler', at='stool-1', side='front', does='eats')])
     P.lights = [dict(kind='daylight', at=[W/2, .9, 1.9], radius=5., strength=1., colour=[.85, .93, 1.], shadow=False, fixture='the open jaws beyond the door', watts=70, size=.5)]
-    P.views = {'down the throat': ((W/2-.6, .7, 1.65), (W/2+.5, W, .6), 16), 'the crew room': ((W-.7, W-.8, z2+1.65), (1.4, 1.4, z2+.8), 16), 'the oil store': ((W-.8, 1.0, z3+1.65), (1.4, W-.6, z3+.9), 16), 'up the shaft': ((W/2+1.2, W/2-1.3, z3+1.3), (W/2-.1, W/2+.1, 1.), 16)}
+    P.views = {'down the throat': ((W/2-.6, .7, 1.65), (W/2+.5, W, .6), 16), 'the crew room': ((W-.7, W-.8, z2+1.65), (1.4, 1.4, z2+.8), 16), 'the oil store': ((W-.8, 1.0, z3+1.65), (1.4, W-.6, z3+.9), 16), 'up the shaft': ((W-.9, 1.3, z3+1.5), (W/2-.6, W/2+.9, z3+3.1), 16)}
     return P

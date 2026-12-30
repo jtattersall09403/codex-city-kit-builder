@@ -1,0 +1,158 @@
+{
+ "room": "LampLanding",
+ "kind": "works",
+ "things": [
+  {
+   "id": "cask-1",
+   "piece": "narrow barrel stand",
+   "role": "store",
+   "put": {
+    "fills": "casks"
+   },
+   "why": "brandy from Morrowind",
+   "pose": [
+    -2.652,
+    -7.4,
+    1.29,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70A6"
+  },
+  {
+   "id": "crates",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "at": "cask-1",
+    "side": "right",
+    "gap": 0.15
+   },
+   "why": "silk and paper, off a wreck",
+   "pose": [
+    -2.652,
+    -6.713,
+    1.29,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "at": "chest",
+    "side": "right",
+    "gap": 0.15
+   },
+   "why": "moon sugar under saltrice",
+   "pose": [
+    2.652,
+    -7.983,
+    1.29,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "chest"
+   },
+   "why": "not yet carried in",
+   "owner": "the smugglers",
+   "contents": "cargo",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    2.652,
+    -7.2,
+    1.29,
+    4.7124
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "cask-1",
+    "side": "left",
+    "gap": 0.2
+   },
+   "why": "a boat's line",
+   "pose": [
+    -2.652,
+    -8.181,
+    1.29,
+    1.5708
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "at": "chest",
+    "side": "left",
+    "gap": 0.15
+   },
+   "why": "lamp oil",
+   "pose": [
+    2.652,
+    -6.408,
+    1.29,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "cargo-goods",
+   "role": "goods",
+   "put": {
+    "on": "chest"
+   },
+   "goods": "household",
+   "owner": "the smugglers",
+   "amount": "few",
+   "why": "a bottle and a coin",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "King of the Murkmire.esp:19DFC8"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the way to the jaws"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the stair to the sea"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the edge"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the edge"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

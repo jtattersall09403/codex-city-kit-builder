@@ -221,6 +221,122 @@
    "items": [
     "Skyrim.esm:01397E"
    ]
+  },
+  {
+   "id": "fish-1",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.3,
+     0.6
+    ]
+   },
+   "why": "smoked over the cooks' fire",
+   "pose": [
+    12.38,
+    -4.778,
+    3.423,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "fish-2",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.38,
+     0.64
+    ]
+   },
+   "why": "the same",
+   "pose": [
+    13.207,
+    -4.607,
+    3.4,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "herb-1",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.62,
+     0.62
+    ]
+   },
+   "why": "healing herbs from up the river",
+   "pose": [
+    15.688,
+    -4.693,
+    3.816,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "herb-2",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.68,
+     0.66
+    ]
+   },
+   "why": "the same",
+   "pose": [
+    16.309,
+    -4.521,
+    3.938,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "baskets",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.25
+   },
+   "why": "for crabs",
+   "pose": [
+    9.624,
+    -6.13,
+    1.27,
+    1.5708
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.84
+   },
+   "why": "he mends nets here",
+   "pose": [
+    19.319,
+    -6.506,
+    1.27,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
   }
  ],
  "left_free": [
@@ -244,5 +360,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

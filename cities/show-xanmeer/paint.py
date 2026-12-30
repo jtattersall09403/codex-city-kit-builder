@@ -1,5 +1,6 @@
 """python cities/show-xanmeer/paint.py [sheet ...]     Every sheet of the xanmeer kits into work/xanmeer/maps, four at once; one whose settings stand is left."""
 import hashlib
+import inspect
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -46,7 +47,7 @@ def own(name):
 
 
 def key(name):
-    return hashlib.sha1((Path(__file__).read_text()+repr((look.STONE.get(name), look.TIMBER, look.FIBRE, look.METALS, look.LEAF, look.PANE, look.CLAY))).encode()).hexdigest()
+    return hashlib.sha1((Path(__file__).read_text()+(inspect.getsource(stone.hide) if name == 'XanCarve' else '')+repr((look.STONE.get(name), look.TIMBER, look.FIBRE, look.METALS, look.LEAF, look.PANE, look.CLAY))).encode()).hexdigest()
 
 
 def one(name):

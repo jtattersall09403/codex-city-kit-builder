@@ -268,9 +268,62 @@
     2.3,
     4.7124
    ]
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sort"
+   },
+   "why": "finds are wiped here",
+   "pose": [
+    23.25,
+    -8.85,
+    1.05,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.5
+   },
+   "why": "water: nobody drinks from the lake",
+   "pose": [
+    19.532,
+    -9.981,
+    1.05,
+    1.5708
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "net-2",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.6
+   },
+   "why": "sieves the mud",
+   "pose": [
+    24.049,
+    -9.637,
+    1.05,
+    4.7124
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
   }
  ],
  "left_free": [],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

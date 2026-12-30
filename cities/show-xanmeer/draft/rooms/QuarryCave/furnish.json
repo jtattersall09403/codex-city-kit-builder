@@ -252,14 +252,14 @@
    "put": {
     "against": "e",
     "in": "zone:A",
-    "along": 0.9
+    "along": 0.84
    },
    "why": "meal",
    "pose": [
-    8.721,
-    0.816,
+    8.703,
+    1.124,
     0.0,
-    4.7124
+    4.7425
    ],
    "form": "Skyrim.esm:10E886"
   },
@@ -379,6 +379,177 @@
     "ArgonianLakeHouse.esl:00000C",
     "King of the Murkmire.esp:19DFC9"
    ]
+  },
+  {
+   "id": "hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.27,
+     0.62
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    2.469,
+    3.628,
+    2.137,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "hang-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.34,
+     0.7
+    ]
+   },
+   "why": "healing herbs, hung head down",
+   "pose": [
+    3.109,
+    4.096,
+    2.421,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "hang-3",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.44,
+     0.59
+    ]
+   },
+   "why": "river fish, split and smoked",
+   "pose": [
+    4.023,
+    3.453,
+    2.002,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.52,
+     0.68
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    4.755,
+    3.979,
+    2.557,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "mat-eat",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "eat",
+    "faces": "e"
+   },
+   "why": "woven at Chasepoint",
+   "pose": [
+    4.572,
+    2.7,
+    0.0,
+    1.5708
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "board-2",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.72,
+    "height": 1.65
+   },
+   "why": "wedges, picks and saws in order",
+   "pose": [
+    2.76,
+    0.208,
+    1.342,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
+  },
+  {
+   "id": "armour",
+   "piece": "armour stand",
+   "role": "dressing",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.985
+   },
+   "why": "the steel he trains in",
+   "pose": [
+    8.902,
+    0.483,
+    0.0,
+    4.7124
+   ],
+   "form": "SolsthDungeonPack.esp:165CD5"
+  },
+  {
+   "id": "hang",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.22,
+    "height": 1.7
+   },
+   "why": "from the old quarter of Soulrest",
+   "pose": [
+    0.259,
+    1.52,
+    1.149,
+    1.5708
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "night",
+   "piece": "small wide basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.72
+   },
+   "why": "what he takes off at night",
+   "pose": [
+    8.98,
+    1.715,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
   }
  ],
  "left_free": [
@@ -408,5 +579,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

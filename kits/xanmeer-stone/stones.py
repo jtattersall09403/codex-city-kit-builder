@@ -122,16 +122,6 @@ def weather(m, foot=0., damp=.9, green=.5, skip=('XanGlow', 'XanMetal', 'XanLeaf
     return m
 
 
-def drown(m, z, tide=.35):
-    """The same piece after the water rose to z: black and furred below, a pale line where it stops, slime between."""
-    for k, rows in m.parts.items():
-        if k in ('XanGlow',): continue
-        for i, (P, UV, C, N) in enumerate(rows):
-            p = P.reshape(-1, 3); h = p[:, 2]-z+.10*noise(p, 1.7, 1.); c = np.interp(h, [-4, -1.2, -.25, .03, tide, tide+.9], [.46, .52, .60, .58, .82, 1.]); line = np.exp(-((h-tide)/.07)**2)*.30; g = np.clip(1.05-abs(h+.1)*.9, 0, 1)*(.7+.4*noise(p, 1.3, 4.))
-            rows[i] = (P, UV, np.clip(C*(np.stack([c*(1-.32*g), c*(1-.04*g), c*(1-.46*g)], 1)*(1+line)[:, None]).reshape(P.shape), 0, 1), N)
-    return m
-
-
 def hull(m, P): m.hull(np.asarray(P, float).reshape(-1, 3))
 
 

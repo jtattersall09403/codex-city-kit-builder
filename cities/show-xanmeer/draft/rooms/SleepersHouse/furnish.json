@@ -325,9 +325,10 @@
    "goods": "household",
    "owner": "the quarrymen",
    "amount": "few",
-   "why": "his flute",
+   "why": "his flute and a candle",
    "items": [
-    "King of the Murkmire.esp:098ECC"
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
@@ -371,6 +372,213 @@
    "items": [
     "ArgonianLakeHouse.esl:00000B"
    ]
+  },
+  {
+   "id": "hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.51,
+     0.62
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    5.595,
+    2.905,
+    2.566,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "hang-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.58,
+     0.7
+    ]
+   },
+   "why": "healing herbs, hung head down",
+   "pose": [
+    6.363,
+    3.28,
+    2.871,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "hang-3",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.68,
+     0.59
+    ]
+   },
+   "why": "river fish, split and smoked",
+   "pose": [
+    7.46,
+    2.765,
+    2.157,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.76,
+     0.68
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    8.337,
+    3.186,
+    2.971,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "mat",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sit"
+   },
+   "why": "a reed mat, worn pale down the middle",
+   "pose": [
+    8.3,
+    2.0,
+    0.0,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "mat-2",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "middle": "sleep"
+   },
+   "why": "where the brother puts his feet down",
+   "pose": [
+    4.3,
+    2.936,
+    0.0,
+    0.0
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "water",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.16
+   },
+   "why": "water, a dipper on its rim",
+   "pose": [
+    0.39,
+    0.731,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "dream",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "cook",
+    "where": [
+     0.5,
+     0.5
+    ]
+   },
+   "why": "spoons, and salt out of the damp",
+   "pose": [
+    6.3,
+    0.72,
+    2.609,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "jars",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.8
+   },
+   "why": "pickled roots and oil",
+   "pose": [
+    2.354,
+    0.33,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "net",
+   "piece": "hanging basket",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.84,
+     0.4
+    ]
+   },
+   "why": "eggs, out of reach of the rats",
+   "pose": [
+    9.215,
+    1.874,
+    2.587,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "sign",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.9,
+    "height": 1.8
+   },
+   "why": "red and jade, from Tsonac",
+   "pose": [
+    10.898,
+    0.801,
+    1.25,
+    4.7124
+   ],
+   "form": "ware:WallCloth"
   }
  ],
  "left_free": [
@@ -388,5 +596,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

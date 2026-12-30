@@ -304,6 +304,78 @@
     "King of the Murkmire.esp:098ECC",
     "King of the Murkmire.esp:0B7A9B"
    ]
+  },
+  {
+   "id": "n-crate",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.35
+   },
+   "why": "a face is in it already",
+   "pose": [
+    8.222,
+    0.268,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "lamp-t",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.66
+   },
+   "why": "their lantern stands on it at night",
+   "pose": [
+    4.452,
+    0.272,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "saws",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "bread and wedges",
+   "pose": [
+    12.453,
+    0.714,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "chips",
+   "piece": "heap of offcuts",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.74
+   },
+   "why": "pieces of a face that split",
+   "pose": [
+    3.507,
+    0.291,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D7"
   }
  ],
  "left_free": [
@@ -381,5 +453,8 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {
+  "ARGXanSaw007E": "it stands wedged in its cut in the stone, two men long"
+ },
  "narrow": []
 }

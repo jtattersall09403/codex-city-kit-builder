@@ -14,8 +14,8 @@
    "why": "picks are sold and mended here",
    "must": true,
    "pose": [
-    2.621,
-    11.163,
+    0.128,
+    11.317,
     -3.05,
     0.0
    ],
@@ -28,12 +28,12 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.29
+    "along": 0.985
    },
    "why": "for picks, and for anybody's blade",
    "pose": [
-    0.661,
-    10.807,
+    7.921,
+    10.769,
     -3.05,
     0.0
    ],
@@ -56,36 +56,18 @@
    "form": "King of the Murkmire.esp:1AD601"
   },
   {
-   "id": "stool",
-   "piece": "stool",
-   "role": "seat",
-   "put": {
-    "at": "bench",
-    "side": "right",
-    "gap": 0.1
-   },
-   "why": "to watch the pot",
-   "pose": [
-    3.682,
-    11.163,
-    -3.05,
-    1.5708
-   ],
-   "form": "King of the Murkmire.esp:08EAD4"
-  },
-  {
    "id": "wood",
    "piece": "short firewood",
    "role": "store",
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.72
+    "along": 0.76
    },
    "why": "for the pot",
    "pose": [
-    4.594,
-    11.405,
+    7.358,
+    11.571,
     -3.05,
     0.0
    ],
@@ -96,14 +78,14 @@
    "piece": "lidded basket",
    "role": "store",
    "put": {
-    "at": "bench",
-    "side": "left",
-    "gap": 0.08
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.86
    },
    "why": "nails",
    "pose": [
-    1.586,
-    11.163,
+    8.642,
+    11.56,
     -3.05,
     0.0
    ],
@@ -126,6 +108,24 @@
     "HearthFires.esm:003011",
     "Skyrim.esm:02F2F4"
    ]
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.36
+   },
+   "why": "water from the drip",
+   "pose": [
+    4.266,
+    11.352,
+    -3.05,
+    0.0
+   ],
+   "form": "ware:OilJar"
   }
  ],
  "left_free": [
@@ -155,5 +155,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

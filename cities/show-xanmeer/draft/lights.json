@@ -2,9 +2,9 @@
  {
   "kind": "lantern",
   "at": [
-   14427.08,
-   -595.0,
-   262.5
+   14378.0,
+   -603.4,
+   186.9
   ],
   "radius": 7.3,
   "strength": 1.0,
@@ -14,14 +14,14 @@
    0.4
   ],
   "shadow": false,
-  "fixture": "a hung lantern"
+  "fixture": "a stone lamp"
  },
  {
   "kind": "lantern",
   "at": [
-   15374.4,
-   -595.0,
-   262.5
+   14980.0,
+   -1146.6,
+   186.9
   ],
   "radius": 7.3,
   "strength": 1.0,
@@ -31,14 +31,14 @@
    0.4
   ],
   "shadow": false,
-  "fixture": "a hung lantern"
+  "fixture": "a stone lamp"
  },
  {
   "kind": "lantern",
   "at": [
-   14772.72,
-   21.0,
-   518.53
+   15659.0,
+   -603.4,
+   186.9
   ],
   "radius": 7.3,
   "strength": 1.0,
@@ -48,7 +48,92 @@
    0.4
   ],
   "shadow": false,
-  "fixture": "a hung lantern"
+  "fixture": "a stone lamp"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   16464.0,
+   -1146.6,
+   186.9
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a stone lamp"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   14518.0,
+   -157.5,
+   442.93
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a stone lamp"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   15442.0,
+   -157.5,
+   442.93
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a stone lamp"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   16352.0,
+   -157.5,
+   442.93
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a stone lamp"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   16443.0,
+   714.0,
+   698.96
+  ],
+  "radius": 7.3,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.72,
+   0.4
+  ],
+  "shadow": false,
+  "fixture": "a stone lamp"
  },
  {
   "kind": "lantern",

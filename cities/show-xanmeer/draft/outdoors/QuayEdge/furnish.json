@@ -1,0 +1,160 @@
+{
+ "room": "QuayEdge",
+ "kind": "works",
+ "things": [
+  {
+   "id": "line",
+   "piece": "drying line between posts",
+   "role": "store",
+   "put": {
+    "middle": "edge"
+   },
+   "why": "fish and washing, on one line",
+   "pose": [
+    -4.755,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C4"
+  },
+  {
+   "id": "nets",
+   "piece": "rope and net on a post",
+   "role": "store",
+   "put": {
+    "at": "line",
+    "side": "left",
+    "gap": 0.5
+   },
+   "why": "nets, drying",
+   "pose": [
+    -6.439,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70D9"
+  },
+  {
+   "id": "fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "at": "line",
+    "side": "right",
+    "gap": 0.5
+   },
+   "why": "this morning",
+   "pose": [
+    -2.906,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "at": "fish",
+    "side": "right",
+    "gap": 0.3
+   },
+   "why": "a boat's line",
+   "pose": [
+    -1.923,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "pots",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "at": "nets",
+    "side": "left",
+    "gap": 0.3
+   },
+   "why": "for crabs",
+   "pose": [
+    -7.311,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "crate",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "at": "pots",
+    "side": "left",
+    "gap": 0.25
+   },
+   "why": "floats and hooks",
+   "pose": [
+    -8.055,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "jar",
+   "piece": "murk jar",
+   "role": "store",
+   "put": {
+    "at": "coil",
+    "side": "right",
+    "gap": 0.3
+   },
+   "why": "pitch",
+   "pose": [
+    -1.218,
+    -15.7,
+    1.27,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0A3261"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "wall-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the way along the quay"
+  },
+  {
+   "id": "wall-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "the river"
+  },
+  {
+   "id": "wall-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the water stair"
+  },
+  {
+   "id": "wall-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the crane"
+  }
+ ],
+ "no_loose": "the edge is wet, and what lies loose there goes into the river",
+ "table": "7f5db1dcb1d9",
+ "fixed": {},
+ "narrow": []
+}

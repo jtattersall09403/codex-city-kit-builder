@@ -94,14 +94,18 @@ def slab(seed=51):
     return c, h.astype('f4'), .16, 4.0
 
 
-def hide(seed=61, scute=(.20, .16), block=(4/3, .8), worn=.6):
-    """Stone carved as a beast's hide: rows of square scutes, each a low dome, worn away in patches, over the joints of the great blocks
-    a figure is built of. For colossal heads and gods. scute, block: metres across and high, whole numbers of them in 4 m; worn: 0 none, 1 half gone."""
-    c, h, s, m = slab(); y, x = np.mgrid[0:N, 0:N].astype('f4')*4/N; x = x+.012*noise(seed, 2, 30, 1.2); y = y+.012*noise(seed+1, 2, 30, 1.2)
-    def cells(w, t): r = np.floor(y/t); u = (x/w+.5*(r % 2)) % 1; v = (y/t) % 1; return np.minimum(np.minimum(u, 1-u)*w, np.minimum(v, 1-v)*t)
-    dome = np.clip(cells(*scute)/.030, 0, 1)**.6; keep = ease(noise(seed+2, 1, 9, 1.4), -1.7+worn, -.5+worn); joint = np.exp(-(cells(*block)/.009)**2)
-    dark = (1-.50*keep*(1-dome)-.70*joint)[..., None]; g = (np.clip(noise(seed+3, 2, 20, 1.3), 0, 1.4)*.35*(1-.6*dome*keep))[..., None]
-    return (c*dark*(1-g+g*np.array([.72, .86, .50], 'f4'))).astype('f4'), (h+.011*dome*keep-.026*joint).astype('f4'), s, m
+def hide(seed=61, scale=(.25, .17), block=(4/3, .8), worn=.8):
+    """Stone carved as a reptile's hide: rows of rounded scales, each lying over the next, worn away in patches, over the joints of the great
+    blocks a figure is built of. For colossal heads and gods. scale, block: metres across and high, whole numbers of them in 4 m, rows an
+    even number; worn: 0 none, 1.5 half gone."""
+    c, h, s, m = slab(); y, x = np.mgrid[0:N, 0:N].astype('f4')*4/N; x = x+.010*noise(seed, 2, 30, 1.2); y = y+.010*noise(seed+1, 2, 30, 1.2); w, t = scale; t = 4/(2*round(2/t)); w = 4/round(4/w)
+    edge = np.zeros((N, N), 'f4'); done = np.zeros((N, N), bool); slope = np.zeros((N, N), 'f4')
+    for k in (1, 0):
+        r = np.floor(y/t)-k; dx = ((x/w+.5*(r % 2)) % 1-.5)*w; dy = y-r*t; d = 1-np.hypot(dx/(w*.53), dy/(t*1.45)); on = (d > 0) & ~done; edge[on] = d[on]; slope[on] = (dy/(t*1.45))[on]; done |= on
+    dome = np.clip(edge/.16, 0, 1)**.7*(.62+.38*slope); keep = ease(noise(seed+2, 1, 9, 1.4), -1.7+worn, -.4+worn)
+    a, b = block; r = np.floor(y/b); u = (x/a+.5*(r % 2)) % 1; v = (y/b) % 1; joint = np.exp(-(np.minimum(np.minimum(u, 1-u)*a, np.minimum(v, 1-v)*b)/.008)**2)
+    dark = np.clip(1-.58*keep*(1-dome)-.55*joint, .08, None)[..., None]; g = (np.clip(noise(seed+3, 2, 20, 1.3), 0, 1.4)*.35*(1-.6*dome*keep))[..., None]
+    return (c*dark*(1-g+g*np.array([.72, .86, .50], 'f4'))).astype('f4'), (h+.012*dome*keep-.022*joint).astype('f4'), s, m
 
 
 def basalt(seed=71):

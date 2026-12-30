@@ -290,6 +290,175 @@
     "ArgonianLakeHouse.esl:00000B",
     "ArgonianLakeHouse.esl:00000C"
    ]
+  },
+  {
+   "id": "hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.47,
+     0.3
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    3.781,
+    1.406,
+    2.572,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "hang-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.54,
+     0.38
+    ]
+   },
+   "why": "healing herbs, hung head down",
+   "pose": [
+    4.344,
+    1.781,
+    2.868,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "hang-3",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.64,
+     0.27
+    ]
+   },
+   "why": "river fish, split and smoked",
+   "pose": [
+    5.255,
+    1.265,
+    2.157,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.72,
+     0.36
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    5.792,
+    1.687,
+    2.982,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "mat",
+   "piece": "woven rug",
+   "role": "dressing",
+   "put": {
+    "middle": "buy"
+   },
+   "why": "a reed mat, worn pale down the middle",
+   "pose": [
+    3.7,
+    2.0,
+    0.0,
+    0.0
+   ],
+   "form": "Journey to Baan Malur.esp:230F44"
+  },
+  {
+   "id": "sign",
+   "piece": "small hanging",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.6,
+    "height": 1.75
+   },
+   "why": "the sign of his family, in red and jade",
+   "pose": [
+    4.743,
+    4.614,
+    1.2,
+    0.0
+   ],
+   "form": "ware:WallCloth"
+  },
+  {
+   "id": "offcuts",
+   "piece": "heap of offcuts",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "pieces too good to throw out",
+   "pose": [
+    0.294,
+    2.862,
+    0.0,
+    1.5708
+   ],
+   "form": "ArgoniaOwn.esp:0F70D7"
+  },
+  {
+   "id": "arrows",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.97
+   },
+   "why": "arrows, points down in sand",
+   "pose": [
+    7.662,
+    0.405,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "wide",
+   "piece": "lidded basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.4
+   },
+   "why": "straw to pack a head in",
+   "pose": [
+    3.263,
+    4.32,
+    0.0,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADC"
   }
  ],
  "left_free": [
@@ -307,5 +476,6 @@
   }
  ],
  "table": "7f5db1dcb1d9",
+ "fixed": {},
  "narrow": []
 }

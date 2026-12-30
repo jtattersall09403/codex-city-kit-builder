@@ -86,6 +86,10 @@ def head(kind='reptile', L=1.3, tris=None, way=None, seed=1):
         for i in range(5): a = math.pi*(.02+.115*i); c, s = math.sin(a), math.cos(a); F = np.minimum(F, box(Q, (.36*c*.86+.02, -.01-.012*i, .52+.40*s), (.11, .14, .34), .025, np.array([[s, 0, c], [0, 1, 0], [-c, 0, s]])))        # the feather ruff
         return F*L
     w = .62*L if not croc else .30*L; m = sculpt(f, (-w, -1.04*L, -.04*L), (w, .02*L, (1.02 if not croc else .74)*L), L/(88 if not croc else 120), tris or (2600 if not croc else 14000), rough=.0022*L if not croc else .0007*L, open_=None if croc else 3, seed=seed, mat='XanCarve' if L > 1.2 else SLAB)
+    if croc:                       # its teeth are single stones, without hide or joints
+        P, UV, C, N = m.parts['XanCarve'][0]; q = P.mean(1)/L; q[:, 0] = abs(q[:, 0]); d = np.full(len(q), 9.)
+        for i in range(10): u = .34+.066*i; w_ = .21-.080*(u-.36)/.63; d = np.minimum(d, np.minimum(bar(q, (w_-.022, -u, .275), (w_-.014, -u, .205+.02*(i % 3)), .024, .006), bar(q, (w_-.030, -u-.033, .105), (w_-.022, -u-.033, .17-.02*(i % 2)), .021, .006)))
+        g = d < .006; m.parts['XanCarve'][0] = (P[~g], UV[~g], C[~g], N[~g]); m.tris(SLAB, P[g], UV[g], C[g]*1.12, N[g])
     if croc:                       # a course of signs let into each side of the snout, and a key along the jaw
         for name, z0, z1, w0, w1, u0, u1, o in (('glyph', .345, .405, .42, .27, .42, .94, .014), ('fret', .035, .072, .48, .25, .10, .96, .010)):
             for g in (-1, 1):
@@ -128,6 +132,9 @@ def idol(h=5.2, pose='knees', lean=0., roll=0., tris=7500, seed=1):
             hd = join(box(X, (0, -.02, .77), (.25, .24, .22), .04), taper(X, .06, .32, .22, .15, (.70, .80), (.70, .765), r=.025), taper(X, .02, .29, .21, .14, (.645, .685), (.65, .68), r=.015), bar(X, (.105, -.09, .845), (.085, -.20, .82), .022, .016), k=.025); hd = np.minimum(hd, egg(X, (.112, -.12, .80), (.022, .032, .028)))
             crest = np.minimum(np.minimum(box(X, (0, .02, .90), (.36, .15, .05), .012), box(X, (0, .03, .95), (.27, .13, .06), .012)), box(X, (.150, .02, .79), (.085, .12, .24), .012)); crest = np.minimum(crest, box(X, (0, .055, .79), (.32, .07, .26), .012)); F = np.minimum(join(F, hd, k=.03), crest)
         else: F = join(F, box(X, (0, .0, .67), (.17, .16, .09), .03), k=.03)
+        if pose != 'broken':                                                    # fangs over the lower jaw, a row of teeth, nostrils, a heavy brow
+            for x, y, r_ in ((.055, -.300, .013), (.066, -.255, .010), (.074, -.205, .010), (.082, -.155, .010), (.020, -.312, .009)): F = np.minimum(F, bar(X, (x, y, .706), (x, y-.004, .652 if r_ > .012 else .668), r_, .003))
+            F = np.maximum(F, -egg(X, (.032, -.318, .752), (.014, .018, .010))); F = join(F, box(X, (.085, -.145, .838), (.085, .13, .022), .008, tilt(-.12)), k=.01)
         F = F+.004*np.cos(Q[..., 2]*95)*((Q[..., 2] > .86) & (Q[..., 2] < .99))
         return F*h
     m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4, seed=seed, mat='XanCarve')

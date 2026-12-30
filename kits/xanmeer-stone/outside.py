@@ -56,46 +56,6 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
     return weather(m)
 
 
-def rubble(m, F, nx, ny, mat='XanRock', tone=.8, k=4.):
-    """A broken surface from F(s, t) with s and t from 0 to 1, faceted."""
-    S, T = np.meshgrid(np.linspace(0, 1, nx+1), np.linspace(0, 1, ny+1)); P = np.array([[F(s, t) for s, t in zip(a, b)] for a, b in zip(S, T)]); UV = np.stack([P[..., 0]/k+P[..., 1]*.13, P[..., 2]/k+P[..., 1]/k*.8], -1); m.grid(mat, P, UV, tone*(1+.16*noise(P, 2.4).reshape(P.shape[:2]))[..., None]*np.ones(3), smooth=False)
-
-
-def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
-    """A run of the same length and height that has fallen in: its ends still stand in courses, its core shows, its stones lie before it."""
-    m = Mesh(); R = random.Random(f'breach{L:.2f}{h}{seed}'); b = batter(h); rows, _ = profile(h, who); n = max(3, round(h/.44)); H = h/n; half = L*bite/2; mid = L/2+R.uniform(-.06, .06)*L
-    edge = lambda s, z: half*(.42+.58*(z/h)**.8)+.18*math.sin(5*z+s*2+seed)
-    face = lambda z: b+(.03-b)*min(z/(.52*h), 1)+(.10 if z > .55*h else 0)
-    for i in range(n):
-        z = i*H; e0, e1 = edge(-1, z+H/2), edge(1, z+H/2)
-        for a, c, tip in ((0, mid-e0, 1), (mid+e1, L, 0)):
-            if c-a < .12: continue
-            q = cuts(R, c-a, .95, .22)
-            for j, (s, e) in enumerate(zip(q, q[1:])):
-                last = j == (len(q)-2 if tip else 0); D = .5+R.uniform(0, .5); block(m, (a+(s+e)/2, D/2-face(z+H/2)+R.uniform(-.02, .02), z), (e-s-.008, D, H-.006), rot(R.uniform(-.05, .05)*last), .032, 'd' if last else 'kd', SLAB if last or i == n-1 else WALL[who], R=R, rough=.30 if last else .08)
-    lump = np.random.default_rng(seed+9).uniform(-1, 1, (9, 13))
-    def core(s, t):
-        x = .15+s*(L-.3); w = np.clip(1-abs(x-mid)/(half*.95), 0, 1)
-        if t > .999: return x, deep+.45, h-.03
-        t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
-    rubble(m, core, 12, 8)
-    for i in range(int(9*spill*L/7)):                          # what came out of it
-        far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
-        A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*.62), A, .04, '', R=R, rough=.25); hull(m, q)
-    for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
-        if e-s > .3: hull(m, [(x, y, z) for x in (s, e) for y, z in ((-b, 0), (.9, 0), (-.05, h), (.9, h))])
-    hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
-
-
-def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
-    """A heap of fallen blocks to lie at the foot of anything broken."""
-    m = Mesh(); R = random.Random(f'tumble{w}{d}{n}{seed}')
-    for i in range(n):
-        s = big*R.uniform(.45, 1.); r = R.random()**.7; a = R.uniform(0, 6.28); z = max(-.15*s, (.55-r)*big*1.0) if i > n//3 else -.12*s
-        hull(m, block(m, (r*w/2*math.cos(a), r*d/2*math.sin(a), z), (s*R.uniform(.9, 1.6), s*R.uniform(.6, 1.), s*.6), rot(R.uniform(0, 6.3), R.uniform(-.45, .45), R.uniform(-.35, .35)), .045, '', R=R, rough=.28))
-    return weather(m)
-
-
 def cheek(m, x, w, y0, z0, y1, z1, R, rise=.34, who='old', loose=.01, down=None):
     """The sloped side of a stair at x: its coping of long stones over a wall. It falls from (y0, z0) at the head to (y1, z1) at the foot."""
     L = math.hypot(y1-y0, z1-z0); p = math.atan2(z1-z0, y0-y1); q = cuts(R, L, 1.5); f = lambda s: (x, y0+(y1-y0)*s/L, z0+(z1-z0)*s/L)
@@ -223,23 +183,6 @@ def leaf():
     m.solid((w/2, 0, h/2), (w, t, h)); return m
 
 
-def portal(w=2.1, h=3.1, who='old', lintel='eye', teeth=0, seed=1, deep=1.1):
-    """A gateway that stands by itself or against a wall: two battered piers, a lintel of one stone, a carved band. teeth: fangs hanging from it."""
-    m = Mesh(); R = random.Random(f'portal{w}{h}{who}{lintel}{teeth}{seed}')
-    for s in (-1, 1):
-        z = 0.; x = s*(w/2+.52)
-        block(m, (x+s*.03, 0, 0), (1.24, deep+.24, .32), None, .045, 'd', R=R, rough=.1); z = .32
-        while z < h-.05: q = min(R.uniform(.55, .85), h-z); q = h-z if h-z-q < .3 else q; block(m, (x+R.uniform(-.015, .015)+s*.05*(1-z/h), R.uniform(-.015, .015), z), (1.02+.12*(1-z/h), deep+.10*(1-z/h), q-.006), None, .04, 'd', R=R, rough=.12); z += q
-        hull(m, [(x+i*.62, y*(deep/2+.1), k) for i in (-1, 1) for y in (-1, 1) for k in (0, h)])
-        x0, y0, x1, y1 = look.PANEL[('keeper', 'tree', 'serpent', 'maze')[(seed+(s > 0)) % 4]]
-        for f in (-1, 1): Q = [(x+f*a*-1*-.36, f*(deep/2+.075), b) for a, b in ((-1, .55), (1, .55), (1, .55+1.44), (-1, .55+1.44))]; Q = Q if f < 0 else [(2*x-q[0], q[1], q[2]) for q in Q]; Q = [(q[0], q[1], q[2]) for q in Q]; m.quad('XanRelief', *(Q if np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0 else Q[::-1]), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)] if np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0 else [(x0, y1), (x1, y1), (x1, y0), (x0, y0)], 1.1)
-    W = w+2.5; block(m, (0, 0, h), (W, deep+.16, .74), None, .05, '', R=R, rough=.06); v0, v1, z = look.BAND[lintel]; k = z/.56/4
-    for f in (-1, 1): Q = [(-f*-1*a*(W/2-.12), f*(deep/2+.09), h+.09+b*.56) for a, b in ((-1, 0), (1, 0), (1, 1), (-1, 1))]; Q = Q if f < 0 else [(-q[0], q[1], q[2]) for q in Q]; g = np.cross(np.subtract(Q[1], Q[0]), np.subtract(Q[2], Q[0]))[1]*f > 0; uv = [(0, v0), (W*k, v0), (W*k, v1), (0, v1)]; m.quad(TRIM[who], *(Q if g else Q[::-1]), uv if g else uv[::-1], 1.05)
-    block(m, (0, 0, h+.74), (W+.34, deep+.44, .26), None, .05, '', R=R, rough=.08); block(m, (0, 0, h+1.0), (W*.52, deep*.8, .34), None, .05, 'd', R=R, rough=.1); m.solid((0, 0, h+.5), (W, deep+.2, 1.))
-    for i in range(teeth): x = (i-(teeth-1)/2)*w/teeth; long = .62-.16*abs(i-(teeth-1)/2)/max(1, teeth/2); block(m, (x, 0, h+.01), (.30, .34, long), rot(0, 0, math.pi), .03, 'd', R=R, taper=.82)
-    return weather(m)
-
-
 def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
     """A square pier of single stones, wider at the foot, with a carved face and a stepped head."""
     m = Mesh(); R = random.Random(f'pier{h}{w}{who}{panel}{seed}'); loose, _, rough = WORN[state]; block(m, (0, 0, 0), (w+.30, w+.30, .30), None, .045, 'd', R=R, rough=rough); block(m, (0, 0, .30), (w+.14, w+.14, .22), None, .04, 'd', R=R, rough=rough); z = .52; top = h-.60; n = max(2, round((top-z)/.72))
@@ -249,18 +192,6 @@ def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
         for i in range(4): A = rot(i*math.pi/2); m.quad('XanRelief', *[A @ np.array((s*a, -w/2-.012+.05*w*q*b/(top-z), z+.10+q*b)) for s, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.1)
     for k, (o, q) in enumerate(((.06, .16), (.24, .18), (.44, .26))): block(m, (0, 0, top+sum((.16, .18, .26)[:k])), (w+o, w+o, q), None, .04, '', R=R, rough=rough*.6)
     m.solid((0, 0, h/2), (w+.05, w+.05, h)); return weather(m)
-
-
-def drum(r=2.4, h=3.66, who='old', taper=.0, band=None, n=20, seed=1, cope=True):
-    """A round wall of coursed stone, for a tower or a column: it stacks. band: a carved ring at its head."""
-    m = Mesh(); R = random.Random(f'drum{r}{h}{seed}'); a = np.linspace(0, math.tau, n+1); k = round(math.tau*r/4)/n; r1 = r-taper; top = h-(.26 if cope else 0)
-    m.lathe(WALL[who], (0, 0, 0), [(r, 0), (r+(r1-r)*.5, top*.5), (r1, top)], n, wraps=max(1, round(math.tau*r/4)), smooth=True)
-    if band: v0, v1, z = look.BAND[band]; t = z*1.15; w = max(1, round(math.tau*r1*z/t/4)); [m.quad(TRIM[who], *[((r1+.05)*math.cos(q), (r1+.05)*math.sin(q), top-.16-t*(1-v)) for q, v in ((a[i], 0), (a[i+1], 0), (a[i+1], 1), (a[i], 1))], [(w*i/n, v0), (w*(i+1)/n, v0), (w*(i+1)/n, v1), (w*i/n, v1)]) for i in range(n)]
-    if cope:
-        c = max(8, round(math.tau*r1/1.25))
-        for i in range(c): q = math.tau*(i+.5)/c; block(m, ((r1-.12)*math.cos(q), (r1-.12)*math.sin(q), top+R.uniform(-.01, .01)), (math.tau*(r1+.14)/c-.01, .62, .26), rot(q+math.pi/2), .04, '', R=R, rough=.08)
-    for i in range(8): q = math.tau*(i+.5)/8; m.solid(((r-.5)*math.cos(q), (r-.5)*math.sin(q), h/2), (2*r*math.tan(math.pi/8), 1., h), q+math.pi/2)
-    return weather(m)
 
 
 def channel(L=2*U, w=.55, seed=1, spout=False):
@@ -285,9 +216,6 @@ def mooring(seed=1):
 def creeper(L=3., h=2.4, seed=1, full=.8):
     """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier."""
     m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1); climber.spill(m, f, .1, L-.1, c, drop=min(h*.8, 1.9), back=.35, seed=seed); return m
-
-
-PIECES = {f.__name__: f for f in (tier, breach, tumble, flight, newel, paving, kerb, house, leaf, portal, pier, drum, channel, quay, mooring, creeper)}
 
 
 def storey(crown='wave'):
@@ -332,9 +260,6 @@ def fall(w=1.1, h=3.4, seed=1):
     return m
 
 
-PIECES.update({f.__name__: f for f in (loggia, crane, fall)})
-
-
 EARTH = np.array([.40, .31, .22])
 
 
@@ -360,9 +285,6 @@ def flue(h=.85, seed=1):
     m = Mesh(); R = random.Random(f'flue{h}{seed}')
     for i in range(4): A = rot(i*math.pi/2); block(m, A @ np.array((.11, -.36, 0)), (.72, .22, h-.30), A, .03, 'd', R=R, rough=.06); block(m, A @ np.array((.36, -.36, h-.30)), (.18, .18, .20), A, .02, 'd', R=R)
     m.quad(SLAB, (-.26, -.26, h-.45), (.26, -.26, h-.45), (.26, .26, h-.45), (-.26, .26, h-.45), None, .10); block(m, (0, 0, h-.10), (1.12, 1.12, .12), None, .035, '', R=R, rough=.06); m.solid((0, 0, h/2), (.96, .96, h)); return weather(m, damp=.2, green=.15)
-
-
-PIECES.update({f.__name__: f for f in (bed, crossing, flue)})
 
 
 def ramp(L=4*U, w=2*U, h=2.44, seed=1):
@@ -402,9 +324,6 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
     return weather(m, green=.3)
 
 
-PIECES.update({f.__name__: f for f in (ramp, blocks, quarry)})
-
-
 def lamp(h=1.1, w=.46, seed=1):
     """A street lamp of this people: a post of one stone, a box with four panes of horn, a stepped lid. The light is a row at h+.32."""
     m = Mesh(); R = random.Random(f'lamp{h}{seed}'); block(m, (0, 0, 0), (w+.22, w+.22, .16), None, .035, 'd', R=R, rough=.05); block(m, (0, 0, .16), (w, w, h-.30), None, .035, 'd', R=R, taper=.16); block(m, (0, 0, h-.14), (w+.14, w+.14, .14), None, .03, '', R=R, rough=.05); s = w/2
@@ -414,44 +333,13 @@ def lamp(h=1.1, w=.46, seed=1):
     m.solid((0, 0, (h+.7)/2), (w+.12, w+.12, h+.7)); return weather(m, damp=.4, green=.3)
 
 
-PIECES['lamp'] = lamp
+def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
+    """A cloth hung over the parapet of a roof to air: its foot line is the front of the wall, z 0 is the under edge of the coping, as `storey` puts it (.22 under the roof). over: the parapet's thickness, its height and how far the coping stands out."""
+    import paint
+    from lite import wares
+    st = wares.dyes(paint.CLOTHS, 'XanCloth'); m = Mesh(); g = np.random.default_rng(seed); t, h, o = over; top = .26+h; path = craft.smooth_path([(t+.05, top-back), (t+.04, top-.05), (t-.04, top+.025), (.03, top+.025), (-.05, top-.05), (-.055, .33), (-.10, .285), (-o-.04, .275), (-o-.075, .18), (-o-.07, .22-front)], .14) if False else np.array([(t+.05, top-back), (t+.045, top-.10), (t, top+.02), (.02, top+.022), (-.05, top-.03), (-.06, .40), (-.09, .30), (-o-.03, .282), (-o-.075, .20), (-o-.075, .20-front*.5), (-o-.07, .20-front)])
+    run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]; run /= run[-1]; n = 7; X = np.linspace(-w/2, w/2, n); hang = np.clip((.2-path[:, 1])/front, 0, 1)
+    P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
 
 
-def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
-    """A root or a liana along a path, thinning from r0 to r1."""
-    P = np.asarray(path, float); n = len(P); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; g = np.random.default_rng(seed); a = np.linspace(0, math.tau, sides+1); ref = np.where(np.abs(T[:, 2:]) > .9, [[1., 0, 0]], [[0, 0, 1.]]); A = np.cross(T, ref); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-9)[:, None]; B = np.cross(T, A)
-    r = (r0+(r1-r0)*np.linspace(0, 1, n))*g.uniform(.88, 1.14, n); V = P[:, None]+r[:, None, None]*(np.cos(a)[None, :, None]*A[:, None]+np.sin(a)[None, :, None]*B[:, None]); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack([np.tile(np.linspace(0, .5, sides+1), (n, 1)), np.tile(run[:, None]/2, (1, sides+1))], -1); shade = g.uniform(.8, 1.05, n)[:, None, None]*np.asarray(col)
-    q = V[1, 1]-V[0, 0]; flip = np.dot(np.cross(V[0, 1]-V[0, 0], V[1, 0]-V[0, 0]), V[0, 0]-P[0]) < 0; m.grid(mat, V, UV, np.broadcast_to(shade, V.shape), flip=flip)
-
-
-def roots(h=2.44, wide=3.4, n=11, r=.17, out=1.5, trunk=True, seed=1):
-    """The roots of a tree that has taken hold on a step: they grip its edge, run down its face and go in at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there."""
-    m = Mesh(); R = random.Random(f'roots{h}{wide}{seed}'); b = batter(h); col = (.60, .50, .37)
-    for i in range(n):
-        t = (i+.5)/n*2-1; x1 = t*wide/2+R.uniform(-.2, .2); x0 = t*.35; q = R.uniform(.55, 1.); far = R.uniform(.35, 1.)*out; w = lambda k: R.uniform(-k, k)
-        path = [(x0*.6, .62, h+.55*q), (x0, .30, h+.22), (x0+(x1-x0)*.25, -.05, h+.10), (x0+(x1-x0)*.38, -.32, h-.10), (x0+(x1-x0)*.55+w(.1), -.24, h*.72), (x0+(x1-x0)*.72+w(.16), -.22-b*.2, h*.48), (x0+(x1-x0)*.88+w(.16), -.22-b*.7, h*.22), (x1, -.40-b, .06), (x1+w(.3), -.40-b-far*.5, .03), (x1+w(.5), -.40-b-far, -.12)]
-        tube(m, craft.smooth_path(path, .34), r*q, r*q*.32, col, 5, seed=i+seed*50)
-        for j in range(2):                                     # finer ones that leave it and find their own way down
-            k = R.randrange(3, 6); p = np.array(path[k]); tube(m, craft.smooth_path([p, p+(w(.35), -.05, -h*.16), p+(w(.6), -.03-b*.3, -h*.34), (p[0]+w(.7), -.30-b, .0)], .45), r*.32*q, r*.10, col, 4, seed=i*7+j)
-    if trunk: a = np.linspace(0, math.tau, 13); m.lathe('XanRock', (0, .7, h-.05), [(.86, 0), (.60, .30), (.46, .75), (.40, 1.5), (.37, 2.2)], 12, [.45, .52, .56, .58, .6], wraps=2); m.solid((0, .7, h+1.), (.9, .9, 2.1))
-    return weather(m, damp=.6, green=.4)
-
-
-def curtain(L=2.4, drop=1.0, y=-.30, seed=1):
-    """Hanging moss along an edge: it starts at the origin and hangs from z 0. For lips, lintels, jaws and the slot of a roof."""
-    m = Mesh(); R = random.Random(f'curtain{L}{drop}{seed}'); x = 0.
-    while x < L-.2:
-        w = R.uniform(.45, .9); d = drop*R.uniform(.55, 1.15); c = R.randrange(4); k = R.randrange(2); u0, u1 = c*.25+.012, c*.25+.238; v1, v0 = (.998, .56) if k == 0 else (.485, .06); yy = y+R.uniform(-.05, .05); o = R.uniform(-.06, .10)
-        m.quad('XanMoss', (x, yy-o, -d), (x+w, yy+o, -d), (x+w, yy, .02), (x, yy, .02), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], R.uniform(.7, .95)); x += w*R.uniform(.6, 1.3)
-    return m
-
-
-def lianas(L=3.6, drop=2.6, n=9, seed=1):
-    """Roots that have come through a roof and hang: along x from the origin, from z 0 down."""
-    m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}')
-    for i in range(n):
-        x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); tube(m, craft.smooth_path([(x, y, .3), (x+q*.2, y, -d*.3), (x+q*.8, y+q*.3, -d*.65), (x+q*.6, y+q*.5, -d)], .3), R.uniform(.03, .08), .008, (.60, .48, .34), 5, seed=i)
-    return m
-
-
-PIECES.update({f.__name__: f for f in (roots, curtain, lianas)})
+PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, creeper, loggia, crane, fall, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}
