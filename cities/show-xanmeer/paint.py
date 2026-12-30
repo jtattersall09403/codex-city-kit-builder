@@ -51,10 +51,14 @@ def own(name):
 
 
 def key(name):
+    if name in look.CARVED: return hashlib.sha1(b''.join((ROOT/f'kits/xanmeer-ruin/made/{look.CARVED[name]}_{q}.jpg').read_bytes() for q in 'dn')).hexdigest()
     return hashlib.sha1((Path(__file__).read_text()+(inspect.getsource(stone.hide) if name == 'XanCarve' else '')+repr((look.STONE.get(name), look.TIMBER, look.FIBRE, look.METALS, look.LEAF, look.PANE, look.CLAY))).encode()).hexdigest()
 
 
 def one(name):
+    if name in look.CARVED:                 # baked with its sculpt: as it is
+        from PIL import Image
+        f = ROOT/f'kits/xanmeer-ruin/made/{look.CARVED[name]}'; d, n = (Image.open(f'{f}_{q}.jpg').convert('RGB') for q in 'dn'); d.save(OUT/f'{name}.png', compress_level=1); g = np.asarray(d.convert('L'), 'f4')/255; Image.fromarray(np.dstack([np.asarray(n), np.rint(np.clip(.10+.55*g, 0, 1)*255)]).astype('u1')).save(OUT/f'{name}_n.png', compress_level=1); (OUT/f'{name}.key').write_text(key(name)); return name, g.shape
     r = own(name); kw = {}
     if name == 'XanGlow': kw['glow'] = r[4] if len(r) > 4 else r[-1]
     elif len(r) > 4: kw['alpha'] = r[4]

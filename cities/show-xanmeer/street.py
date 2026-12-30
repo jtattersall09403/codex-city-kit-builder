@@ -102,6 +102,9 @@ def outdoors():
     for i, (x, y, zz, n) in enumerate(beds):
         P.put(outside.bed, (x*U, y, zz), 0., L=u(n), seed=1+i % 3); seam(P, ((x-n/2)*U, y-.56), ((x+n/2)*U, y-.56), zz, 3+i % 3, 40+i, (.45, .7))
         for k in range(int(n*2.3)): P.plants.append(dict(id=f'roof-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'leafy', 'shrub')[(i+k) % 4], at=[round(x*U+(k+.5-int(n*2.3)/2)*U/2.3, 2), round(y+r.uniform(-.12, .12), 2), round(zz+.36, 2)], tall=round(r.uniform(.66, 1.05), 2)))
+    for i, (x, y, zz, n) in enumerate(beds):
+        if zz != z: continue
+        for g_ in (-1, 1): P.put(outside.wall_creeper, (x*U+g_*n/2*U, y+g_*(.475-.20), zz), 0. if g_ < 0 else math.pi, L=u(n*.92), h=.50, seed=i+3*(g_ > 0), full=.8)       # ivy over the rims
     for x, y, zz in ((-8.4, Y1+3.9, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
     for x, y, zz, w_, l_, dye, q in ((9.0, Y1+3.6, z, 3.4, 2.6, 'red', 1), (-3.6, Y2+3.4, z3, 3.4, 2.6, 'jade', 2), (-3.0, Y3+5.0, z3, 4.0, 3.0, 'straw', 3)): P.put(shade, (x*U, y, zz), .0, w=w_, l=l_, dye=dye, seed=q)
     P.put(outside.wall_creeper, (-10.4*U, Y3+3*U+.1, z3+.5), math.pi, L=3.2, h=S, seed=4, full=.8) if False else None; P.put(ladder, (-5.55*U, Y3-.25, z3), math.pi, h=S)
@@ -150,7 +153,7 @@ def room(name, mods, doors, windows=(), east=(), seed=1, **walls):
 def carver():
     P, x = room('CarverShop', 5, (.36,), ((.74, 1.05, 1.1, .95),), seed=31, n=dict(niches=((1.5, 1.05, 1.1, .8, .36), (6.4, 1.05, .8, .8, .36)))); L, d = P.L, P.d
     P.door('carver-in', (x, 0, 0), math.pi, 'out to the quay'); P.put(fittings.counter, (4.9, 2.55, 0), math.pi/2+math.pi, L=2.3, as_='counter'); P.put(fittings.shelf, (L-1.35, d, 0), 0., L=2.0, boards=3, as_='shelf-1'); P.put(fittings.shelf, (L, d-2.6, 0), -math.pi/2, L=1.7, boards=2, foot=.8, as_='shelf-2')
-    P.put(outside.newel, (3.98, d-1.0, 0), .35, w=.62, h=.62, who='sleeper'); P.put(carved.head, (3.86, d-.68, .62), .35, L=.84, tris=4200); P.put(ruins.tumble, (1.15, d-.75, 0), .2, w=1.1, d=.9, n=5, big=.42, seed=4); P.put(fittings.workpiece, (.62, d-1.62, 0), 1.2); P.put(fittings.hearth, (2.6, d-1.35, 0), 0., w=1.05, uprights=True); P.fires[-1].update(kind='cook', width=.57)
+    P.put(fittings.workpiece, (3.95, d-.98, 0), .45, L=.92); P.put(ruins.grit, (3.9, d-1.35, 0), .3, w=2.0, d=1.3, n=70, seed=8); P.put(ruins.tumble, (1.15, d-.75, 0), .2, w=1.1, d=.9, n=5, big=.42, seed=4); P.put(outside.blocks, (.66, d-1.70, 0), 1.45, nx=1, ny=1, nz=2, size=(.92, .56, .40), seed=3); P.put(fittings.hearth, (2.6, d-1.35, 0), 0., w=1.05, uprights=True); P.fires[-1].update(kind='cook', width=.57)
     P.use('sell', (6.5, 2.55, 0), (.9, 1.2), 'the counter'); P.use('buy', (3.7, 2.0, 0), (1., 1.2), 'the counter'); P.use('carve', (1.2, 2.40, 0), (1.0, 1.0), 'the carver'); P.info.update(title="The carver's shop", kind='shop', about='A carver of the Stone-Sleepers works at a head for the stair and sells rope, lamps, arrows and picks to people who go up to the mesa.', holder='the carver', who='the carver', sleeps=0, open='by day', gives=[dict(kind='trade', what='picks, rope, lamps, arrows, river fish and stone beads', new=True, at=['counter']), dict(kind='work', what='a grindstone', new=True, at=['grind'])], people=[dict(who='the carver', at='counter', side='back', does='sells')], lives=[])
     P.lights.append(dict(kind='daylight', at=[x, .8, 1.6], radius=4., strength=.8, colour=[.9, .95, 1.], shadow=False, fixture='the open door', watts=50, size=.5)); P.views = {'in the carver\'s shop': ((x-.3, .55, 1.65), (6.2, d, 1.1), 16), 'from behind the counter': ((L-.6, .7, 1.65), (1.2, d-.6, 1.0), 16)}; return P
 

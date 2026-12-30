@@ -67,21 +67,10 @@ def great_lamp(h=2.6, r=.72, seed=1):
     m.lathe('XanMetal', (0, 0, z), [(.26, 0), (.30, .10), (r*.80, .26), (r, .50), (r+.04, .54), (r-.02, .55), (r*.76, .32), (.03, .24)], 18, [.8, .8, .95, 1.1, 1.2, 1., .5, .35], wraps=3, vscale=1.7); m.solid((0, 0, .27), (1.7, 1.7, .54)); m.solid((0, 0, h/2), (1.05, 1.05, h)); m.fire = ('brazier', (0, 0, z+.36), 1.1); return m
 
 
-def sun_disc(r=1.5, seed=1):
-    """The sun in beaten bronze, hung flat on a wall: its back at y 0, its middle at the origin. Rays, a rim and a boss, each with its own thickness."""
-    m = Mesh(); n = 32; a = np.linspace(0, math.tau, n+1); ring = lambda k, y: np.column_stack((k*np.cos(a), np.full(n+1, y), k*np.sin(a))); S = [(r*1.0, 0, .8), (r*1.0, -.07, 1.2), (r*.955, -.10, 1.3), (r*.90, -.07, .9), (r*.87, -.035, .75), (r*.34, -.035, .85), (r*.31, -.09, 1.2), (r*.27, -.11, 1.3), (r*.20, -.12, 1.1), (r*.10, -.20, 1.2), (.001, -.22, 1.3)]; run = 0.
-    for (k0, y0, c0), (k1, y1, c1) in zip(S, S[1:]):
-        P, Q = ring(k0, y0), ring(k1, y1); q = np.stack([P, Q]); lo = .62 if abs(k0+k1-1.21*r) < .1*r or k1 > .95*r else .27; uv = np.stack([np.stack([V[:, 0]*.5, lo+.17*V[:, 2]/r], -1) for V in (P, Q)]); [m.quad('XanMetal', P[i], P[i+1], Q[i+1], Q[i], [uv[0, i], uv[0, i+1], uv[1, i+1], uv[1, i]], [c0, c0, c1, c1]) for i in range(n)]
-    for i in range(16):
-        b = math.tau*i/16; long = .84 if i % 2 == 0 else .66; w = .085 if i % 2 == 0 else .06; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); A, B, C, D = d*r*.35-s*w*r, d*r*long, d*r*.35+s*w*r, d*r*.42+np.array([0, -.085, 0]); [q.__iadd__([0, -.036, 0]) for q in (A, B, C)]
-        for t in ((A, B, D), (B, C, D)): v = np.cross(t[1]-t[0], t[2]-t[0]); t = t if v[1] < 0 else (t[0], t[2], t[1]); m.tris('XanMetal', t, [(q[0]*.5, .27+.17*(q[2]/r)) for q in t], 1.)
-    for q, k_, s_, y_ in ((36, .925, .026, -.085), (24, .565, .020, -.036), (16, .295, .018, -.10)):       # rows of beaten studs
-        for i in range(q): b = math.tau*(i+.5)/q; c = np.array((k_*r*math.cos(b), y_, k_*r*math.sin(b))); w_ = s_*r; tip = c+(0, -w_*.9, 0); o = [c+(w_*math.cos(t), 0, w_*math.sin(t)) for t in np.linspace(0, math.tau, 7)[:-1]]; [m.tris('XanMetal', [o[j], o[(j+1) % 6], tip], [(p[0]*.5, .62+.17*(p[2]/r)) for p in (o[j], o[(j+1) % 6], tip)], 1.25) for j in range(6)]
-    for i in range(48):                                                        # a ring of short strokes outside the rays
-        b = math.tau*i/48; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); q_ = [d*r*.79-s*.012*r, d*r*.79+s*.012*r, d*r*.86+s*.018*r, d*r*.86-s*.018*r]; q_ = [p+(0, -.052, 0) for p in q_]; v = np.cross(q_[1]-q_[0], q_[2]-q_[0]); m.quad('XanMetal', *(q_ if v[1] < 0 else q_[::-1]), [(p[0]*.5, .62+.17*(p[2]/r)) for p in (q_ if v[1] < 0 else q_[::-1])], 1.15)
-    for rows in m.parts.values():                                              # three thousand years of green in what lies deep, and run down from it
-        for i, (P, UV, C, N) in enumerate(rows): p = P.reshape(-1, 3); g = np.clip(.45+.5*np.sin(p[:, 0]*9+2.2*np.sin(p[:, 2]*3))*np.sin(p[:, 2]*5+1.3)+(p[:, 1] > -.06)*.55-(p[:, 2]/r)*.18, 0, 1)[:, None]; rows[i] = (P, UV, np.clip(C.reshape(-1, 3)*(1-g*(.34, .12, .10))+g*(.0, .035, .03), 0, 1.4).reshape(P.shape), N)
-    m.solid((0, -.06, 0), (r*1.6, .12, r*1.6)); return m
+def sun_disc(r=1.5):
+    """The sun in beaten bronze, gone green where the damp lies, hung flat on a wall: its back at y 0, its middle at the origin."""
+    import carved
+    m = Mesh(); carved.laid(m, 'sun', r); m.solid((0, -.06, 0), (r*1.6, .12, r*1.6)); return m
 
 
 def slab_door(w=1.5, h=2.5, sockets=3, seed=1):
@@ -95,7 +84,7 @@ def slab_door(w=1.5, h=2.5, sockets=3, seed=1):
 def jaw_bar(seed=1):
     """A bronze bar between carved jaws, set in a wall at the height of a hand: its back is at y 0."""
     import carved
-    m = Mesh(); block(m, (0, -.05, .72), (.86, .16, .98), None, .03, 'k', R=random.Random(1)); h = carved.head('reptile', .62, 1500); m.add(h, (0, -.10, .86)); m.hulls = []; craft.member(m, (0, -.36, 1.12), (0, -.92, 1.16), .05, .05, look.BRONZE, 'bar', col=1.2); block(m, (0, -.92, 1.08), (.24, .06, .06), None, .01, '', 'XanMetal', 1.2); m.solid((0, -.35, 1.1), (.5, .6, .6)); return m
+    m = Mesh(); block(m, (0, -.05, .72), (.86, .16, .98), None, .03, 'k', R=random.Random(1)); h = carved.head('reptile', .62); m.add(h, (0, -.10, .86)); m.hulls = []; craft.member(m, (0, -.36, 1.12), (0, -.92, 1.16), .05, .05, look.BRONZE, 'bar', col=1.2); block(m, (0, -.92, 1.08), (.24, .06, .06), None, .01, '', 'XanMetal', 1.2); m.solid((0, -.35, 1.1), (.5, .6, .6)); return m
 
 
 def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
@@ -133,7 +122,9 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
     craft.member(m, (-w/2, -L*.50, .27), (w/2, -L*.50, .27), .07, .07, look.WOOD, 'beam0'); m.solid((0, 0, .1), (w, L, .2))
     if load:
         import carved
-        h = carved.head('reptile', .92, 1700, whole=True); m.add(h, (0, -.46, .20), math.pi); m.hulls = []; m.solid((0, 0, .5), (.62, 1.05, .62)); [craft.turns(m, (0, y, .50), (0, 1, 0), .72, .66, 2, .016, look.REED, 'rope', up=(1, 0, 0)) for y in (.22, -.12)]
+        carved.laid(m, 'half', .80, (0, -.42, .30), math.pi); m.solid((0, 0, .5), (.70, 1.05, .70))
+        for i in range(9): x = (i-4)*w*.115; craft.bent(m, [(x, -L*.40, .215), (x+R.uniform(-.04, .04), 0, .225+.02*(i % 2)), (x, L*.42, .205)], .10, .04, look.REED, 'thatch')      # straw under it
+        for y in (-.30, .02, .30): craft.rope(m, craft.smooth_path([(-.47, y, .17), (-.45, y, .45), (-.42, y+.02, .98), (-.30, y, 1.05), (.30, y, 1.05), (.42, y-.02, .98), (.45, y, .45), (.47, y, .17)], .2), .017, look.REED, tail=False)
     return m
 
 

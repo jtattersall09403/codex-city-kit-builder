@@ -33,6 +33,8 @@ def outdoors():
     for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y-.30, 1.62), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
     P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
     for x_, y_, a_, L_ in ((-2.5*U, .55*U-1.5*U-.13, 0., 5*U), (2.5*U+.13, .55*U-1.5*U, math.pi/2, 3*U), (-2.5*U-.13, .55*U+1.5*U, -math.pi/2, 3*U)): P.put(outside.frieze, (x_, y_, z+2.36), a_, L=round(L_, 4), H=.50)
+    fw = round(1.3*U, 4); P.put(outside.flight, (-3.5*U, .9*U, 0), -math.pi/2, w=fw, h=round(z, 4), cheeks=.55, state='worn', down=3.0, seed=3)       # the priests' own stair, on the west flank
+    for g in (-1, 1): y_ = .9*U+g*(.65*U+.27); x_ = -3.5*U-.30*(z-3.6)/.203; P.put(outside.newel, (x_, y_, 3.35), -math.pi/2, w=.80, h=.95, seed=5+g); P.put(carved.head, (x_-.30, y_, 4.25), -math.pi/2, L=1.35, seed=2)
     P.door('temple-top', (0, .55*U-1.5*U-.10, z), 0., 'into the hall under the temple')
     for x, y, zz, n_, q in ((-9.6, -15.4, -1.1, 11, 1), (-12.4, -13.2, -1.3, 8, 2), (14.8, 2.2, -1.2, 8, 3), (-8.2, -11.2, .9, 6, 4), (-13.8, -9.4, -1.0, 9, 1), (-11.0, -17.2, -2.0, 9, 3)): P.put(ruins.tumble, (x, y, zz), q*1.3, n=n_, seed=q, w=3.6, d=2.8, big=1.1)
     for t, x, L, q, side in ((2, 2.3, 2.2, 1, 0), (3, -8.6, 2.4, 2, 0), (3, 5.4, 2.4, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3), (1, 3.6, 2.6, 10, 0), (4, 3.4, 1.8, 12, 0), (3, 4.4, 3.2, 15, 1), (2, 2.2, 4.0, 16, 1), (4, 1.4, 3.0, 17, 1), (3, -7.6, 3.4, 18, 1)):
@@ -51,8 +53,8 @@ def outdoors():
     P.open = [dict(id='DiversCamp', name="The divers' camp", use='yard', **{'for': 'the divers sort and sell what they bring up'}, holder='the divers', outline=[(X+.3+i*2.55, Y+.35+j*2.73) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ground=base+.03, ways_in=[{'at': (X-3.2, Y+.35, base), 'from': 'the lake stair', 'main': True}], ways=[dict(line=[(X-4.2, Y+.2, base), (X-1.2, Y+.35, base)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(X-3.4, Y+.3, base+1.6), target=(X+1., Y+.3, base+.8))])]
     P.land = land; P.ground = ground(land, (-46, -44), (56, 50)); jungle(P, land, (-46, -44), (56, 50), lambda x, y: min(max(abs(x-X), abs(y-Y))-6.4, max(abs(x)-19, abs(y)-17), 9 if not (X+4 < x < X+17 and abs(y-Y-1) < 2.6) else -1), wet=.25, tries=2800, seed=5, trees=.42, belt=2.)
     b = .9-2*H
-    P.put(ruins.roots, (-6.2*U, -STEPS[2][1]/2*U, b+2*H), 0., h=H, wide=4.6, n=13, r=.20, out=1.9, seed=2); P.plants.append(dict(id='temple-strangler', kind='tree', at=[round(-6.2*U, 2), round(-STEPS[2][1]/2*U+.7, 2), round(b+3*H-.1, 2)], tall=12.5, wide=8., fixture='joint', why='the tree that broke this corner: its roots are the kit\'s own'))
-    P.put(ruins.roots, (4.6*U, STEPS[3][1]/2*U, b+3*H), math.pi, h=H, wide=3.6, n=9, r=.14, out=1.2, seed=3); P.plants.append(dict(id='temple-fig', kind='tree', at=[round(4.6*U, 2), round(STEPS[3][1]/2*U-.7, 2), round(b+4*H-.1, 2)], tall=8.5, wide=6., fixture='joint', why='a second fig, on the far side'))
+    P.put(ruins.roots, (-6.2*U, -STEPS[2][1]/2*U, b+2*H), 0., h=H, wide=4.8, seed=2); P.plants.append(dict(id='temple-strangler', kind='tree', at=[round(-6.2*U, 2), round(-STEPS[2][1]/2*U+.7, 2), round(b+3*H-.1, 2)], tall=12.5, wide=8., fixture='joint', why='the tree that broke this corner: its roots are the kit\'s own'))
+    P.put(ruins.roots, (4.6*U, STEPS[3][1]/2*U, b+3*H), math.pi, h=H, wide=3.8, seed=3); P.plants.append(dict(id='temple-fig', kind='tree', at=[round(4.6*U, 2), round(STEPS[3][1]/2*U-.7, 2), round(b+4*H-.1, 2)], tall=8.5, wide=6., fixture='joint', why='a second fig, on the far side'))
     for t in (2, 3, 4):
         w_, d_ = STEPS[t-1]; w1, d1 = STEPS[t]; zz = b+t*H
         for s, (a_, b_) in enumerate((((-w1/2*U, -d1/2*U-.55), (-1.9*U, -d1/2*U-.55)), ((1.9*U, -d1/2*U-.55), (w1/2*U, -d1/2*U-.55)), ((w1/2*U+.55, -d1/2*U), (w1/2*U+.55, d1/2*U)), ((-w1/2*U-.55, -d1/2*U), (-w1/2*U-.55, d1/2*U)))): seam(P, a_, b_, zz, 5, t*7+s, (.5, 1.1), ('fern', 'leafy', 'fern', 'shrub'))
@@ -82,12 +84,12 @@ def hall():
     for g in (-1, 1): P.put(outside.paving, (-W2 if g < 0 else e, 2*U, FL), 0., w=round(1.5*U, 4), d=round(7*U, 4), seed=3+g)
     P.put(outside.paving, (-e, 2*U, DEEP), 0., w=round(5*U, 4), d=round(7*U, 4), seed=5)
     # the faces that hold the ledges up, with the drowned doorway to the west
-    y0 = CH[1]+.5*U; P.wall((-e, 2*U), (-e, 9*U), DEEP, low, band='meander', head=low-.10, doors=((round(y0-2*U, 3), 1.3, 1.95),), plinth=False); P.wall((e, 9*U), (e, 5.5*U), DEEP, low, band='meander', head=low-.10, plinth=False, niches=((round(2*U, 3), .5, 1.0, 1.5, .5),)); P.wall((e, 5.5*U), (e, 2*U), DEEP, low, band='meander', head=low-.10, plinth=False, niches=((round(1.5*U, 3), .5, 1.0, 1.5, .5), *((x, zz, .34, .42, .26) for x in (.45, 1.1, 4.4, 5.05, 5.7) for zz in (.55, 1.25, 1.95))))
+    y0 = CH[1]+.5*U; P.wall((-e, 2*U), (-e, 9*U), DEEP, low, band=None, bays=tuple(round(v*U, 3) for v in (.35, 2.1, 3.95, 5.25, 6.65)), niches=((round(1.2*U, 3), 1.45, 1.1, 1.45, .8), (round(3.05*U, 3), 1.45, 1.1, 1.45, .8)), doors=((round(y0-2*U, 3), 1.3, 1.95),), plinth=False); P.wall((e, 9*U), (e, 5.5*U), DEEP, low, band=None, plinth=False, bays=(.6, round(2.9*U, 3)), niches=((round(1.75*U, 3), 1.45, 1.2, 1.5, .8),)); P.wall((e, 5.5*U), (e, 2*U), DEEP, low, band=None, plinth=False, bays=(.5, round(1.9*U, 3), 5.9), niches=((round(1.1*U, 3), 1.45, 1.2, 1.5, .8), (round(2.6*U, 3), 1.45, 1.1, 1.5, .8)))
     P.wall((e, 2*U), (-e, 2*U), DEEP, low, band=None, plinth=False, seed=2); P.wall((-e, 9*U), (e, 9*U), DEEP, low, band=None, plinth=False, seed=3)
     w = round(2*U, 4); P.put(outside.flight, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn'); P.put(outside.flight, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2)
     for g in (-1, 1):
-        P.put(outside.kerb, (g*e+(0 if g < 0 else 0), 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.34, w=.56, seed=2+g)
-        for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.kerb, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.22, w=.42, seed=3)
+        P.put(outside.kerb, (g*e+(0 if g < 0 else 0), 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.40, w=.60, seed=2+g)
+        for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.kerb, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.36, w=.50, seed=3)
         for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=2.3, seed=1+i % 2)
     niche = lambda *x: tuple((round(v*U, 3), .85, 1.15, 1.55, .80) for v in x)
     P.wall((-W2, 0), (-W2, 4*U), FL, h, niches=niche(3.6)); P.wall((-W2, 4*U), (-W2, 8*U), FL, h, niches=niche(1.45, 3.35), seed=2); P.wall((-W2, 8*U), (-W2, 12*U), FL, h, doors=((round(2.5*U, 3), 1.5, 2.5),), seed=3)
@@ -101,8 +103,8 @@ def hall():
     for x, y, s in ((-.86, 7.3*U, 1), (.40, 8.6*U, 2)): P.put(ruins.lianas, (x, y, FL+h+4.45), 0., L=.45, drop=2.4, n=3, seed=s)
     for g in (-1, 1):
         for y, s in ((2.3, 5), (3.2, 1), (4.7, 4), (6.4, 2), (7.3, 6), (8.0, 3)): P.put(ruins.curtain, (g*e, (y if g > 0 else y+1.1)*U, FL+.02), g*-math.pi/2, L=1.9, drop=.95, y=-.06, seed=s+(g > 0)*3)
-    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low, 4), wide=2.0, n=8, r=.09, out=.8, trunk=False, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.0, n=11, r=.17, out=1.0, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.3, n=6, r=.09, out=.45, trunk=False, seed=7)
-    P.put(ruins.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, n=7, r=.10, out=.9, trunk=False, seed=4)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low, 4), wide=2.2, trunk=False, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=2.8, thick=1.15, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.9, trunk=False, seed=7)
+    P.put(ruins.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, trunk=False, seed=4)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
     for x_, y_, w_, d_, q_ in ((-2.4*U, 1.2*U, 2.6, 1.8, 1), (2.8*U, 1.0*U, 2.4, 1.6, 2), (-3.3*U, 6.2*U, 1.2, 3.6, 3), (3.3*U, 4.6*U, 1.2, 3.4, 4), (1.6*U, 10.2*U, 3.0, 1.8, 5)): P.put(ruins.grit, (x_, y_, FL), 0., w=w_, d=d_, n=46, seed=q_)

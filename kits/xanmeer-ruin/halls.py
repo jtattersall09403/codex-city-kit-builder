@@ -19,9 +19,15 @@ def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', 
             n = max(1, round(L/1.9))
             for j in range(n):
                 x0, x1 = L*j/n, L*(j+1)/n; o = R.random(); q = [(x0, Y(a), z), (x1, Y(a), z), (x1, Y(b), z), (x0, Y(b), z)]; q = q if side else q[::-1]; q = q if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[2] < 0 else q[::-1]; m.quad(mat, *q, None, t*.72)
-            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z, min(.40, up*.6), 0., .34, R, 1.15, .05, 'k', .030, gone=.0, rough=.24, tone=t)
-            f0 = z+min(.40, up*.6); e = .03; q = [(0, Y(b-e), f0), (L, Y(b-e), f0), (L, Y(b-e), z+up+.02), (0, Y(b-e), z+up+.02)]; g = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[1]; m.quad(mat, *(q if g*(1 if side == 0 else -1) > 0 else q[::-1]), None, t*.84)
+            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z-.02, min(.46, up*.68), .05, .42, R, 1.05, .06, 'k', .045, gone=.0, rough=.42, tone=t*np.array((1., .97, .88)))
+            f0 = z-.02; e = .03; q = [(0, Y(b-e), f0), (L, Y(b-e), f0), (L, Y(b-e), z+up+.02), (0, Y(b-e), z+up+.02)]; g = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[1]; m.quad(mat, *(q if g*(1 if side == 0 else -1) > 0 else q[::-1]), None, t*.84)
     z = spring+rise; c = cuts(R, L, 1.4)
+    if open_:                                  # the edge of the hole, broken: stones that still hang on, and what is left of the slab that shut it
+        for y, g in ((span/2-gap/2, 1), (span/2+gap/2, -1)):
+            x = .1
+            while x < L-.25:
+                w = R.uniform(.35, .85); o = R.uniform(.06, .50) if R.random() < .75 else .02; block(m, (min(x+w/2, L-.2), y+g*(o/2-.25), z-R.uniform(.02, .10)), (w-.02, o+.5, R.uniform(.24, .40)), rot(R.uniform(-.14, .14), R.uniform(-.05, .05), g*R.uniform(-.02, .12)), .05, '', R=R, rough=.55, tone=R.uniform(.62, .9)); x += w
+                for k in range(2): block(m, (min(x, L-.2), y+g*R.uniform(-.05, .10), z+.35+k*.42), (R.uniform(.3, .7), .34, .30), rot(R.uniform(-.2, .2)), .05, '', R=R, rough=.5, tone=R.uniform(.55, .8))
     if open_: [m.quad(mat, *(q if g else q[::-1]), None, .7) for g, y in ((0, span/2-gap/2), (1, span/2+gap/2)) for q in ([(0, y, z), (L, y, z), (L, y, z+1.6), (0, y, z+1.6)],)]; [m.quad(mat, *(q if g else q[::-1]), None, .7) for g, x in ((1, 0), (0, L)) for q in ([(x, span/2-gap/2, z), (x, span/2+gap/2, z), (x, span/2+gap/2, z+1.6), (x, span/2-gap/2, z+1.6)],)]; return m
     for a, b in zip(c, c[1:]): block(m, ((a+b)/2, span/2, z-R.uniform(0, .03)), (b-a-.012, gap+.5, .3), None, .03, 'uk', R=R, tone=.7)
     return m

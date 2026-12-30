@@ -6,12 +6,18 @@
     idol(h, pose)             a seated figure: 'knees' hands on its knees, 'bowl' hands held up under a bowl, 'broken' without its head
 """
 import math
+import random
+from pathlib import Path
 
 import numpy as np
 
 import xanlook as look
+from lite import sculpt as sculpt_
 from lite.mesh import Mesh
-from stones import SLAB, hull, noise, weather
+from stones import SLAB, block, hull, noise, rot, weather
+
+MADE = Path(__file__).resolve().parent/'made'
+SHEET = dict(god_bowl='gods', god_knees='gods', head='beasts', cobra='beasts', half='beasts', sun='beasts', torn='earth', grip='earth', hanging='earth')
 
 
 def box(P, c, s, r=.05, A=None):
@@ -65,8 +71,16 @@ def sculpt(f, lo, hi, cell, tris, mat=SLAB, rough=.004, open_=None, seed=1, crea
     m = Mesh(); m.tris(mat, p, uv, np.repeat(C[T][..., None], 3, -1), N); return m
 
 
+def laid(m, name, k=1., at=(0, 0, 0), yaw=0., **kw):
+    """A sculpt of sculpts.py, k times the size it was carved at."""
+    sheet = SHEET[name]; sculpt_.place(m, MADE, sheet, name, 'Xan'+sheet.capitalize(), at, yaw, tall=k*sculpt_._figure(MADE, sheet, name)[0][..., 2].max(), solid=False, **kw); return m
+
+
 def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
-    """L: from the back of the neck to the tip of the snout. whole: its neck is closed too, for one that lies loose."""
+    """L: from the back of the neck to the tip of the snout. The reptile is a sculpt, closed at the neck; whole: it lies loose."""
+    if kind == 'reptile':
+        m = Mesh(); laid(m, 'head', L)
+        hull(m, [(x*L, -y*L, z*L) for x in (-.26, .26) for y, z in ((0, .1), (.95, .1), (0, .9), (.55, .8), (1., .65))]); return weather(m, green=.40)
     croc = kind == 'crocodile'
     def f(P):
         Q = P/L; X = np.abs(Q[..., 0]); Q = np.stack([X, Q[..., 1], Q[..., 2]], -1)
@@ -106,39 +120,21 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
     return weather(m, green=.40)
 
 
-def rearing(k=1., tris=2300, seed=1):
+def rearing(k=1.):
     """A snake's neck and head that rears off a pier: it leaves the stone at the origin, rises over a metre in an S, spreads its hood and looks down along -y with its jaws open."""
-    from scipy.spatial import cKDTree
-    from stones import block, rot
-    import random
-    K = np.array([(0, .10, -.10), (0, -.10, .04), (0, -.30, .26), (0, -.36, .52), (0, -.30, .78), (0, -.36, 1.00), (0, -.54, 1.10)]); u = np.linspace(0, len(K)-1, 160); from scipy.interpolate import CubicSpline; C = CubicSpline(np.arange(len(K)), K)(u); T = cKDTree(C); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; H = np.array((0, -.50, 1.10)); a = .32; D = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
-    def f(P):
-        d, i = T.query(P.reshape(-1, 3), workers=4); v = u[i]/(len(K)-1); R = .165-.055*v; body = (d-R).reshape(P.shape[:3]); X = (P-H) @ D; X = np.stack([np.abs(X[..., 0]), X[..., 1], X[..., 2]], -1)
-        hood = egg(P*np.array((1, 1, 1)), (0, -.315, .74), (.30, .105, .36)); belly = .010*np.cos(P[..., 2]*62)*(P[..., 1] < -.30)*(np.abs(P[..., 0]) < .11)
-        skull = join(egg(X, (0, -.05, .02), (.165, .24, .105)), taper(X, .02, .46, .27, .15, (-.045, .085), (-.030, .045), r=.03), egg(X, (.10, -.08, .055), (.075, .13, .060)), k=.05); jaw = taper((X-(0, 0, -.05)) @ np.array([[1, 0, 0], [0, math.cos(.42), math.sin(.42)], [0, -math.sin(.42), math.cos(.42)]]), -.02, .40, .22, .11, (-.055, .0), (-.04, .0), r=.02)
-        brow = bar(X, (.135, .02, .105), (.095, -.24, .085), .034, .018); F = join(join(body, hood, k=.07)+belly, skull, k=.05); F = join(F, jaw, brow, k=.022); F = np.maximum(F, -egg(X, (.045, -.445, .035), (.014, .022, .012)))
-        for x, y, r_, l in ((.055, -.40, .022, .15), (.062, -.31, .012, .06), (.070, -.24, .012, .05)): F = np.minimum(F, bar(X, (x, y, -.02), (x*.96, y+.02, -.02-l), r_, .004))
-        return F
-    m = sculpt(f, (-.42, -1.05, -.22), (.42, .24, 1.36), .0185, tris, rough=.0012, seed=seed, mat='XanCarve'); P, UV, C_, N = m.parts['XanCarve'][0]; m.parts['XanCarve'][0] = (P, UV*2.6, C_, N); R = random.Random(seed)
-    for g in (-1, 1):
-        c = H+D @ np.array((g*.142, -.135, .052)); q = .034; T_ = np.linspace(0, math.tau, 9); V = np.linspace(-math.pi/2, math.pi/2, 6); m.grid('XanMetal', [[c+q*np.array((math.cos(v)*math.cos(t), math.cos(v)*math.sin(t)*1.3, math.sin(v))) for t in T_] for v in V], [[(t/20, .30+v/30) for t in T_] for v in V], 1.1)
-    for rows in m.parts.values():
-        for i, (P, UV, C_, N) in enumerate(rows): rows[i] = (P*k, UV, C_, N)
-    return m
+    m = Mesh(); laid(m, 'cobra', k); return m
 
 
 def serpent(h=3.66, w=.80, coils=2.6, tris=2700, seed=1, thick=1.35, low=1.75, rear=1.):
     """A pier with a serpent round it that rears its head off the stone. It bears weight as a pier of the same height does. thick: the body's; low: how far under the capital it leaves the pier; rear: the size of its neck and head."""
     from scipy.spatial import cKDTree
-    import random
-    from stones import block
     t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t); r = w*.62; z = .72+(h-1.55-low)*t; C = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
     def f(P):
         d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = thick*(.045+.095*np.clip(q*3.2, 0, 1)); body = (d-R).reshape(P.shape[:3]); n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(body, core)
     o = .15*(thick-1); m = sculpt(f, (-w*.95-o, -w*.95-o, .5), (w*.95+o, w*.95+o, h-.42), .036, tris, rough=.002, seed=seed)
     P, UV, C_, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.045+.105*np.clip(t[i]*3.2, 0, 1)); k = i[g]; tan = C[np.minimum(k+1, 419)]-C[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); Q = P[g]-C[k][:, None]
     a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C_[~g], N[~g]); m._put('XanCarve', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))*.62, a*.155*thick*.62], -1), C_[g]*1.06, N[g])
-    m.add(rearing(rear, seed=seed), tuple(top+(0, .02, .02))); R = random.Random(seed)
+    m.add(rearing(rear), tuple(top+(0, .02, .02))); R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd' if z0 < h/2 else '', R=R, rough=.16)
     G4 = [np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1.]]) for c_, s_ in ((1, 0), (0, 1), (-1, 0), (0, -1))]; b = w*.42+.012
     for A in G4:                # signs cut in relief under the capital, a key over the foot
@@ -157,55 +153,15 @@ def raised(m, at, rects, out, mat=SLAB, col=1.):
         for j, t in enumerate((.45, .70, 1.05, .70)): k = (j+1) % 4; m.quad(mat, O[j], O[k], I[k], I[j], None, c*t)
 
 
-def idol(h=5.2, pose='knees', lean=0., roll=0., tris=9000, seed=1):
-    """A seated god of the old country on its own block, reptile-faced, square-shouldered. Its middle is the origin, it looks towards -y. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
-    def f(P):
-        Q = P/h; X = np.stack([np.abs(Q[..., 0]), Q[..., 1], Q[..., 2]], -1)
-        F = join(taper(X*(1, 1, 1), -.17, .15, .36, .32, (.10, .62), (.10, .56), r=.03), box(X, (.0, .03, .60), (.50, .22, .13), .04), k=.05)                 # trunk and shoulders
-        leg = join(box(X, (.145, -.17, .205), (.17, .40, .135), .035), box(X, (.150, -.315, .11), (.145, .13, .20), .03), box(X, (.15, -.37, .035), (.15, .22, .07), .02), k=.02); F = join(F, leg, k=.02)
-        F = np.minimum(F, join(box(X, (0, .02, .085), (.50, .44, .13), .015), box(X, (0, .19, .30), (.46, .08, .42), .015), k=.01))      # the seat and its back
-        if pose == 'bowl': F = join(F, box(X, (.262, .005, .50), (.125, .17, .27), .03), bar(X, (.262, -.02, .41), (.12, -.31, .41), .055, .046), k=.02); r = np.linalg.norm(X[..., :2]-(0, -.34), axis=-1); F = np.minimum(F, np.maximum(np.maximum(r-(.11+.7*(X[..., 2]-.42)), np.abs(X[..., 2]-.465)-.045), -np.maximum(r-(.08+.7*(X[..., 2]-.42)), .445-X[..., 2])))
-        else: F = join(F, box(X, (.262, .005, .50), (.125, .17, .27), .03), box(X, (.225, -.16, .345), (.115, .34, .105), .025, tilt(.30)), box(X, (.18, -.345, .292), (.13, .11, .05), .015), k=.015); F = np.minimum(F, box(X, (.262, -.0, .555), (.145, .19, .035), .008))
-        F = np.minimum(F, np.maximum(np.abs(np.linalg.norm(Q[..., (0, 2)]-(0, .50), axis=-1)-.085)-.018, np.abs(Q[..., 1]+.15)-.03))                         # the ring on its breast
-        if pose != 'broken':
-            hd = join(box(X, (0, -.02, .77), (.25, .24, .22), .04), taper(X, .06, .32, .22, .15, (.70, .80), (.70, .765), r=.025), taper(X, .02, .29, .21, .14, (.645, .685), (.65, .68), r=.015), bar(X, (.105, -.09, .845), (.085, -.20, .82), .022, .016), k=.025); hd = np.minimum(hd, egg(X, (.112, -.12, .80), (.022, .032, .028)))
-            crest = np.minimum(np.minimum(box(X, (0, .02, .90), (.36, .15, .05), .012), box(X, (0, .03, .95), (.27, .13, .06), .012)), box(X, (.150, .02, .79), (.085, .12, .24), .012)); crest = np.minimum(crest, box(X, (0, .055, .79), (.32, .07, .26), .012)); F = np.minimum(join(F, hd, k=.03), crest)
-        else: F = join(F, box(X, (0, .0, .67), (.17, .16, .09), .03), k=.03)
-        if pose != 'broken':                                                    # fangs over the lower jaw, a row of teeth, nostrils, a heavy brow
-            for x, y, r_ in ((.055, -.300, .013), (.066, -.255, .010), (.074, -.205, .010), (.082, -.155, .010), (.020, -.312, .009)): F = np.minimum(F, bar(X, (x, y, .706), (x, y-.004, .652 if r_ > .012 else .668), r_, .003))
-            F = np.maximum(F, -egg(X, (.032, -.318, .752), (.014, .018, .010))); F = join(F, box(X, (.085, -.145, .838), (.085, .13, .022), .008, tilt(-.12)), k=.01)
-        F = F+.004*np.cos(Q[..., 2]*95)*((Q[..., 2] > .86) & (Q[..., 2] < .99))
-        return F*h
-    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4 if max(abs(lean), abs(roll)) < .5 else None, seed=seed, mat='XanCarve')
-    m.parts['XanCarve'] = [(P, UV*1.35, C, N) for P, UV, C, N in m.parts['XanCarve']]
-    def strip(name, x, y, z0, z1, u=0.): v0, v1, t = look.BAND[name]; k = t/((z1-z0)*h)/4; m.quad('XanTrim', *[(i*x*h, y*h, z*h) for i, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))], [(u, v0), (u+2*x*h*k, v0), (u+2*x*h*k, v1), (u, v1)], 1.)
-    strip('fret', .243, -.2025, .022, .068)
-    def frame(P0, ex, ez, w_, h_, panel, b=.030):
-        b = min(b, h_*.17)
-        #        # a panel in low relief inside a border of signs, on a flat face of the seat: seen when a god lies on its face
-        P0, ex, ez = (np.asarray(v, float) for v in (P0, ex, ez)); n_ = np.cross(ex, ez)*.004*h; at = lambda x, z: P0*h+ex*x*h+ez*z*h+n_
-        up = lambda x, z, o: P0*h+ex*x*h+ez*z*h+np.cross(ex, ez)*o*h
-        m.quad(SLAB, up(0, 0, .007), up(w_, 0, .007), up(w_, h_, .007), up(0, h_, .007), None, .36); R_ = [(0, w_, 0, b*.8), (0, w_, h_-b*.8, h_), (0, b*.8, b*.8, h_-b*.8), (w_-b*.8, w_, b*.8, h_-b*.8)]; nn = max(1, round((w_-2*b)/max((h_-2*b)*.62, .05)))
-        for i in range(nn):                                 # rings of a key, one inside another
-            x0, x1 = b+(w_-2*b)*i/nn+.006, b+(w_-2*b)*(i+1)/nn-.006; z0, z1 = b+.006, h_-b-.006; q = .017
-            while x1-x0 > 2.6*q and z1-z0 > 2.6*q: R_ += [(x0, x1, z0, z0+q), (x0, x1, z1-q, z1), (x0, x0+q, z0+q, z1-q), (x1-q, x1, z0+q*(2.2 if len(R_) % 3 else 1), z1-q)]; x0, x1, z0, z1 = x0+2*q, x1-2*q, z0+2*q, z1-2*q
-        if h_ < .2:             # a narrow side: signs, each in its own frame, two bars and a boss
-            R_ = R_[:4]; H_ = h_-2*b; n2 = max(2, round((w_-2*b)/H_)); wd = (w_-2*b)/n2
-            for i in range(n2):
-                x0, x1, z0, z1 = b+wd*i+.004, b+wd*(i+1)-.004, b+.004, h_-b-.004; q = .008; R_ += [(x0, x1, z0, z0+q), (x0, x1, z1-q, z1), (x0, x0+q, z0+q, z1-q), (x1-q, x1, z0+q, z1-q)]; c0, c1, d0, d1 = x0+2*q, x1-2*q, z0+2*q, z1-2*q; m_ = (d0+d1)/2
-                R_ += [[(c0, c1, d0, d0+q), (c0, c0+q, d0+q, d1), (c0+2*q, c1, m_, m_+q), (c1-q, c1, d0+q, m_)], [(c0, c1, d1-q, d1), ((c0+c1)/2-q, (c0+c1)/2+q, d0, d1-2*q), (c0, c0+q, d0, m_), (c1-q, c1, d0, m_)], [(c0+q, c1-q, d0+q, d1-q), (c0, c0+q*.6, d0, d1), (c1-q*.6, c1, d0, d1)]][i % 3]
-        raised(m, lambda x, z, o: up(x, z, o+.006), R_, .011)
-        for x0, x1, z0, z1 in ((b*.8, w_-b*.8, h_-b*.72, h_-b*.08), (b*.8, w_-b*.8, b*.08, b*.72)):
-            v0, v1, t_ = look.BAND['glyph']; k = t_/((z1-z0)*h)/4*(x1-x0)*h; m.quad('XanTrim', up(x0, z0, .0178), up(x1, z0, .0178), up(x1, z1, .0178), up(x0, z1, .0178), [(0, v0), (k, v0), (k, v1), (0, v1)], 1.35)
-    frame((.225, .2305, .10), (-1, 0, 0), (0, 0, 1), .45, .405, ('serpent', 'maze', 'tree'))                       # the back of the seat
-    for g in (-1, 1): frame((g*.2505, -.195 if g > 0 else .235, .025), (0, g, 0), (0, 0, 1), .43, .12, ('maze',))         # its sides
-    if max(abs(lean), abs(roll)) > .5: frame((-.24, .23, .0195), (1, 0, 0), (0, -1, 0), .48, .42, ('keeper', 'tree', 'serpent'))      # and what stood on the ground
-    if pose != 'broken': strip('glyph', .172, -.0585, .880, .920, .2); strip('meander', .128, -.0385, .925, .975)
-    weather(m, damp=1.6, green=.5); A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
+def idol(h=5.2, pose='knees', lean=0., roll=0.):
+    """A seated god of the old country on its own block, crocodile-faced, in a crown of steps. Its middle is the origin, it looks towards -y. pose: 'knees', 'bowl' or 'broken'. lean: radians it has tipped forward, roll: over to its left; a thrown one lies at 1.4."""
+    m = Mesh(); k = h/4.02; laid(m, 'god_bowl' if pose == 'bowl' else 'god_knees', k, below=.640 if pose == 'broken' else None)
+    if pose == 'broken': R = random.Random(int(h*10)); block(m, (0, .26*k, 2.36*k), (.92*k, .80*k, .30*k), None, .05, 'd', R=R, rough=.45); block(m, (.08*k, .22*k, 2.62*k), (.60*k, .52*k, .20*k), rot(.3, .12), .05, 'd', R=R, rough=.6)          # what is left of the neck
+    A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     for rows in m.parts.values():
-        for k, (P, UV, C, N) in enumerate(rows): rows[k] = (P @ A.T, UV, C, N @ A.T)
-    for x, y, z in ((.27, (-.48, .24), (0, .26)), (.27, (-.18, .24), (.26, .66)), (.18, (-.30, .12), (.66, .98))): hull(m, np.array([(i*x*h, j*h, k*h) for i in (-1, 1) for j in y for k in z]) @ A.T)
-    return m
+        for i, (P, UV, C, N) in enumerate(rows): rows[i] = (P @ A.T, UV, C, N @ A.T)
+    for x, y, z in ((.27, (-.35, .25), (0, .26)), (.27, (-.18, .25), (.26, .66)), (.18, (-.30, .12), (.66, .98)))[:2 if pose == 'broken' else 3]: hull(m, np.array([(i*x*h, j*h, q*h) for i in (-1, 1) for j in y for q in z]) @ A.T)
+    return weather(m, foot=min(0., (m.bounds()[0][2])), damp=1.2, green=.42)
 
 
 PIECES = {f.__name__: f for f in (head, serpent, idol, rearing)}

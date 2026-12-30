@@ -120,8 +120,12 @@ def paving(w=2*U, d=2*U, seed=1, lie=.010):
 
 
 def kerb(L=2*U, h=.24, seed=1, w=.5):
-    """The edge of a court or a causeway."""
-    m = Mesh(); course(m, (0, 0), (L, 0), 0, h, 0, w, random.Random(f'kerb{L}{seed}'), 1.2, .04, 'd', .02, rough=.1); m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
+    """The edge of a court or a causeway. From .3 high it is a coping of thick worn stones that stands out over a row of corbels."""
+    m = Mesh(); R = random.Random(f'kerb{L}{seed}')
+    if h < .3: course(m, (0, 0), (L, 0), 0, h, 0, w, R, 1.2, .04, 'd', .02, rough=.1)
+    else:
+        course(m, (0, 0), (L, 0), 0, h, .14, w+.14, R, 1.0, .075, '', .040, rough=.34); course(m, (0, 0), (L, 0), -.26, .25, .06, .3, R, .8, .04, 'ku', .02, rough=.25, tone=.85); n = max(1, round(L/.62)); [block(m, (L*(i+.5)/n+R.uniform(-.05, .05), -.02, -.52), (.24, .22, .26), rot(R.uniform(-.05, .05)), .045, 'k', R=R, rough=.3, tone=.8) for i in range(n)]
+    m.solid((L/2, w/2, h/2), (L, w, h)); return weather(m)
 
 
 def _hole(m, f, s, h0, w, high, lean, deep, R, who, back=None, door=True, lintel='glyph'):
@@ -286,9 +290,13 @@ def bed(L=2*U, w=.95, h=.44, seed=1):
     m = Mesh(); R = random.Random(f'bed{L}{w}{seed}'); t = .20
     for i in range(4):
         A = rot(i*math.pi/2); a, y = ((L, w) if i % 2 == 0 else (w-2*t, L)); q = cuts(R, a, .95)
-        for s, e in zip(q, q[1:]): block(m, A @ np.array(((s+e)/2-a/2, -y/2+t/2, 0)), (e-s-.008, t, h), A, .035, 'd', R=R, rough=.10)
+        for s, e in zip(q, q[1:]): block(m, A @ np.array(((s+e)/2-a/2, -y/2+t/2, 0)), (e-s-.008, t, h-.12+R.uniform(-.015, .015)), A, .035, 'd', R=R, rough=.16); block(m, A @ np.array(((s+e)/2-a/2+R.uniform(-.01, .01), -y/2+t/2-.02, h-.12)), (e-s-.012, t+.07, .125+R.uniform(-.012, .02)), A @ rot(R.uniform(-.012, .012)), .05, '', R=R, rough=.26)
         m.solid(A @ np.array((0, -y/2+t/2, h/2)), (a, t, h), i*math.pi/2)
-    n = max(2, round(L/.6)); X = np.linspace(-L/2+t-.02, L/2-t+.02, n+1); g = np.random.default_rng(seed); P = np.array([[(x, y, h-.09+g.uniform(-.03, .04)) for x in X] for y in (-w/2+t-.02, 0, w/2-t+.02)]); m.grid('XanRock', P, P[..., :2]/2, EARTH*.9); m.solid((0, 0, h/2-.06), (L-.1, w-.1, h-.12)); return weather(m, damp=.3, green=.35)
+    [block(m, (i*(L/2-t/2), j*(w/2-t/2), 0), (t+.12, t+.12, h+.10+.05*R.random()), None, .055, 'd', R=R, rough=.22) for i in (-1, 1) for j in (-1, 1)]; [block(m, (i*(L/2-t/2), j*(w/2-t/2), h+.10), (t*.80, t*.80, .13), None, .05, 'd', R=R, rough=.3) for i in (-1, 1) for j in (-1, 1)]      # its corners step up
+    n = max(3, round(L/.24)); X = np.linspace(-L/2+t-.02, L/2-t+.02, n+1); g = np.random.default_rng(seed); P = np.array([[(x, y, h-.10+g.uniform(-.045, .055)) for x in X] for y in np.linspace(-w/2+t-.02, w/2-t+.02, 5)]); m.grid('XanRock', P, P[..., :2]/2, (EARTH*.62)[None, None]*g.uniform(.6, 1.25, P.shape[:2])[..., None], smooth=False)
+    for i in range(int(L*13)):                              # clods and old leaves
+        s = g.uniform(.02, .055); block(m, (g.uniform(-L/2+t, L/2-t), g.uniform(-w/2+t, w/2-t), h-.115), (s*1.8, s*1.2, s), rot(g.uniform(0, 6), g.uniform(-.4, .4)), s*.25, 'd', 'XanRock', EARTH*g.uniform(.45, 1.1), R, .5)
+    m.solid((0, 0, h/2-.06), (L-.1, w-.1, h-.12)); return weather(m, damp=.3, green=.35)
 
 
 def crossing(w=1.0, wide=1.5, h=.40, seed=1):
@@ -334,6 +342,12 @@ def _sawn(m, P, x0, x1, z0, z1, o, t, R, i):
         for k in range(4): l = (k+1) % 4; m.quad(SLAB, P(*f[k], o-.03), P(*f[l], o-.03), P(*r[l], q), P(*r[k], q), None, t*(.95 if k == 2 else .5))
 
 
+def _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u):
+    """A slab of the living rock as the wedge left it: it swells and breaks in facets, true only at its rim."""
+    nx, nz = max(2, round((x1-x0)/.42)), max(2, round((z1-z0)/.38)); X, Z = np.meshgrid(np.linspace(x0, x1, nx+1), np.linspace(z0, z1, nz+1)); D = g.uniform(-.09, .13, X.shape); D[[0, -1]] = 0; D[:, [0, -1]] = 0; X[1:-1, 1:-1] += g.uniform(-.10, .10, X[1:-1, 1:-1].shape); Z[1:-1, 1:-1] += g.uniform(-.09, .09, Z[1:-1, 1:-1].shape)
+    Q = np.array([[P(X[i, j], Z[i, j], o+D[i, j]) for j in range(nx+1)] for i in range(nz+1)]); C = t*(1+1.4*D+g.uniform(-.06, .06, D.shape)); m.grid('XanRock', Q, np.stack([(run+X)/4+u, Z/4+u], -1), C[..., None]*np.ones(3), smooth=False)
+
+
 def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
     """A bench of a quarry: the living rock cut back in slabs, with the grooves of the picks, ledges where a block came away, and a row of wedge holes. Runs and corners as `tier`."""
     m = Mesh(); R = random.Random(f'quarry{L}{h}{corner}{seed}'); g = np.random.default_rng(seed*7+int(L*10)); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); n = 4; Z = [0, h*.30, h*.62, h*.86, h]; run = 0.
@@ -341,7 +355,7 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
         a, c = np.array(path[i], float), np.array(path[i+1], float); Q = np.hypot(*(c-a)); d = (c-a)/Q; nn = np.array([d[1], -d[0]]); k = max(2, round(Q/1.25)); xs = np.r_[0, np.sort((np.arange(1, k)+g.uniform(-.25, .25, k-1))*Q/k), Q]; O = np.zeros((k, n)); O = .06+g.uniform(0, .20, (k, n)); O[0] = O[-1] = .06
         for j in range(k):
             for z in range(n):
-                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; m.quad('XanRock', P(x0, z0, o), P(x1, z0, o), P(x1, z1, o), P(x0, z1, o), [((run+x)/4+u, y/4+u) for x, y in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))], t) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
+                o = O[j, z]; P = lambda x, zz, q: (*(a+d*x+nn*q), zz); t = R.uniform(.84, 1.04); u = R.random(); x0, x1, z0, z1 = xs[j], xs[j+1], Z[z], Z[z+1]; _hewn(m, P, x0, x1, z0, z1, o, t, g, run, u) if (j*3+z*2+seed) % 5 not in (0, 3) else _sawn(m, P, x0, x1, z0, z1, o, t, R, i)
                 up = O[j, z+1] if z < n-1 else -.3
                 if abs(o-up) > .005: q = [P(x0, z1, o), P(x1, z1, o), P(x1, z1, up), P(x0, z1, up)]; m.quad('XanRock', *q, None, 1.02 if o > up else .5)
                 if j < k-1 and abs(o-O[j+1, z]) > .005: v = O[j+1, z]; q = [P(x1, z0, o), P(x1, z0, v), P(x1, z1, v), P(x1, z1, o)]; m.quad('XanRock', *q, None, .74)
@@ -372,4 +386,28 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
 
 
-PIECES = {f.__name__: f for f in (tier, frieze, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}
+def washing(L=3.2, high=1.85, dyes=('red', 'straw', 'dun'), seed=1):
+    """A rope between two poles with cloths hung to dry: along x, its middle at the origin."""
+    import paint
+    from lite import wares, works
+    m = Mesh(); g = np.random.default_rng(seed); st = wares.dyes(paint.CLOTHS, 'XanCloth')
+    for i, s in enumerate((-1, 1)): works.pole(m, (s*(L/2+.04), 0, -.12), (s*L/2, 0, high+.12), .042, look.WOOD, seed=seed+i); m.solid((s*L/2, 0, high/2), (.12, .12, high))
+    sag = lambda x: high-.10*(1-(2*x/L)**2); craft.rope(m, [(x, 0, sag(x)) for x in np.linspace(-L/2, L/2, 9)], .012, look.REED, tail=False); x = -L/2+.18
+    for i, d in enumerate(dyes):
+        w = (L-.5)/len(dyes)*g.uniform(.72, .92); drop = g.uniform(.62, 1.05); back = drop*g.uniform(.35, .8); X = np.linspace(x, x+w, 7); T = np.r_[np.linspace(-1, 0, 4), np.linspace(0, 1, 5)[1:]]; f = g.uniform(0, 6)
+        P = np.array([[(q+.015*math.sin(7*t+q*9), (.035 if t < 0 else -.035)*min(1, abs(t)*4)+(-.03*max(t, 0)+.02*min(t, 0))*math.sin(11*q+f), sag(q)+.018*(t == 0)-abs(t)*(back if t < 0 else drop)) for q in X] for t in T]); UV = np.array([[((q-x)/2+.17*i, float(st.v(d, (t+1)/2))) for q in X] for t in T]); m.grid('XanCloth', P, UV, .92*np.ones((*P.shape[:2], 3))); x += w+(L-.5)/len(dyes)*.12
+    return m
+
+
+def rack(L=1.7, h=1.75, seed=1):
+    """A drying frame against a face of rock: two leaning poles and rails with reed bundles over them. Its foot is at y -.45, its head at y 0."""
+    from lite import works
+    m = Mesh(); at = lambda s, t: np.array((s*L/2, -.45*(1-t), h*t))
+    for i, s in enumerate((-1, 1)): works.pole(m, at(s, -.03), at(s, 1.06), .040, look.WOOD, seed=seed+i)
+    for i, t in enumerate((.30, .56, .82)):
+        works.pole(m, at(-1.08, t)+(0, -.05, 0), at(1.08, t)+(0, -.05, 0), .028, look.WOOD, seed=seed+5+i); [craft.turns(m, at(s, t)+(0, -.02, 0), (0, .25, 1), .10, .10, 3, .009, look.REED, 'rope') for s in (-1, 1)]
+        for k in range(5): x = -.80+.40*k; q = at(x, t)+(0, -.085, .03); craft.bent(m, [q+(0, .10, -.30), q+(0, .05, -.05), q+(.01, 0, .035), q+(.015, -.05, -.06), q+(.02, -.07, -.34+.05*(k % 2))], .15, .035, look.REED, 'thatch')
+    m.solid((0, -.24, h/2), (L, .50, h)); return m
+
+
+PIECES = {f.__name__: f for f in (tier, frieze, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape, washing, rack)}
