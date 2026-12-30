@@ -17,8 +17,8 @@ def cells(names=CELLS): return {k: ((i % 4)/4+.004, 1-(i//4+1)/4+.004, (i % 4+1)
 
 
 def stains(cells=CELLS, colours=COLOURS, n=1024):
-    """Sixteen stains and prints on nothing, four rows of four: (colour, relief, shine, metres, alpha). cells: their names in order, any of KINDS with a colour after a dash.
-    A cell is laid on a wall as a copy of the wall's own triangles, a hair over it (kits/red-clay-mound/clay.py, Clay.mark), so that it bends with it."""
+    """Sixteen stains and prints on nothing, four rows of four: (colour, relief, shine, metres, alpha). n: 2048 or a half of it, and a half of that. cells: their names in order, any of KINDS with a colour after a dash.
+    A cell is laid on a wall as a copy of the wall's own triangles, a hair over it (lite/clay.py, Clay.mark), so that it bends with it."""
     g = np.random.default_rng(97); N = 2048; q = N//4; A = Image.new('L', (N, N), 0); D = ImageDraw.Draw(A); C = np.zeros((N, N, 3), 'f4'); f = lambda k, a, b, e=1.: field.noise(k, a, b, e, shape=(N, N)); rag = f(98, 8, 60)+.6*f(99, 60, 400, .5); alpha = np.zeros((N, N), 'f4')
     col = {**COLOURS, **colours}
     def hand(cx, cy, s, a0):
@@ -39,4 +39,4 @@ def stains(cells=CELLS, colours=COLOURS, n=1024):
         if kind in ('hands', 'splash', 'run'): alpha[sl] = np.clip(a[sl]*1.3-.16*np.clip(w, -1, 3), 0, 1); continue
         edge = np.maximum(np.abs(xx), np.abs(yy)); round_ = np.hypot(xx, yy); base = dict(moss=.40-round_+.10*w, soot=.40-np.hypot(xx, (yy-.08)*.8)+.06*w, patch=.42-round_*.8-edge*.25+.03*f(100, 3, 9)[sl], dry=.44-round_+.03*w, slick=.43-round_+.05*w)[kind]; alpha[sl] = np.clip(.5+base*9, 0, 1)*(edge < .488)
         if kind == 'dry': cr = np.abs(f(104, 5, 16)[sl]); line = np.exp(-(cr/.09)**2); C[sl] *= (1-.62*line)[..., None]
-    C = C*(1+.16*f(101, 6, 60)+.12*f(102, 80, 600, .5))[..., None]; h = .0008*alpha+.0003*f(103, 20, 300, .6); half = lambda X: np.asarray(X, 'f4').reshape(n, 2, n, 2, -1).mean((1, 3)).squeeze(); return half(C).clip(0, 1), half(h).astype('f4'), np.full((n, n), .12, 'f4'), 2., half(alpha)
+    C = C*(1+.16*f(101, 6, 60)+.12*f(102, 80, 600, .5))[..., None]; h = .0008*alpha+.0003*f(103, 20, 300, .6); half = lambda X: np.asarray(X, 'f4').reshape(n, N//n, n, N//n, -1).mean((1, 3)).squeeze(); return half(C).clip(0, 1), half(h).astype('f4'), np.full((n, n), .12, 'f4'), 2., half(alpha)
