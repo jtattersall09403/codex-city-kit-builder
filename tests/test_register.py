@@ -62,3 +62,13 @@ def test_places_follow_the_designs():
     k = [FAM | dict(places=['old', 'gone'])]
     R.set_places(k, [dict(place_id='gone', method='kit', kit='other'), dict(place_id='new', method='kit', kit='fam (the fort set), other')])
     assert k[0]['places'] == ['new', 'old']
+
+
+def test_target_module_can_share_a_name_with_city_code():
+    files = {'cities/a/make.py': 'import export',
+             'cities/b/export.py': 'def other(): pass'}
+    assert R.where(R.Tree(files=files), 'export', 'cities/a/make.py') == 'cities/b/export.py'
+    files['targets/example/export.py'] = 'def bake(): pass'
+    tree = R.Tree(files=files)
+    assert R.where(tree, 'export', 'cities/a/make.py') is None
+    assert R.where(tree, 'export', 'cities/b/make.py') == 'cities/b/export.py'
