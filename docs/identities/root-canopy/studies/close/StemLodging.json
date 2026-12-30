@@ -1,0 +1,172 @@
+{
+ "study_sha": "40fb73f5076027cf2fa40702e170858f79d9b2523c1b6ff9ccb7963708394e2f",
+ "renders": [
+  "stem-lodging.jpg"
+ ],
+ "renders_sha": [
+  "964c5606de5cbb1d5506512aa71d94492da39f07885e5448a752db8548e2a560"
+ ],
+ "whole": {
+  "says": "Study benches and walls are full (alembic, jars, herbs, cloaks, nets, crates, tubs, sacks, straw); ours is sparse with a bare mat in the middle, big pots and thin litter.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "streaked plaster-like stem wall, ceiling beam, corner post with hanging dried herb vine, arched window head",
+   "ours": [
+    0,
+    0,
+    2.7,
+    3
+   ],
+   "render": 1,
+   "says": "No hanging herb vine on the corner post; window head pale with no darker timber.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "plank ceiling with beams, hung root bundle, herb vine on post, faceted lantern",
+   "ours": [
+    2.4,
+    0,
+    5.4,
+    3.2
+   ],
+   "render": 1,
+   "says": "No herb vine; hung root bundle reduced to a tiny dark scrap.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "lantern, hanging fishing net, green chime on cord, spiral stair treads, ceiling planks",
+   "ours": [
+    4.7,
+    0,
+    7.6,
+    3.3
+   ],
+   "render": 1,
+   "says": "No fishing net; five-tube chime is a single green rod.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "thick bracket-fungus stair treads on posts with handrail, window head below",
+   "ours": [
+    6.8,
+    0,
+    10,
+    3.2
+   ],
+   "render": 1,
+   "says": "Stair treads are thin sheets with striped smeared gills hanging in ragged points, no solid bracket bodies, no sloping handrail.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "copper alembic on tripod, jars with contents, herbs, scrolls, mortar and pestle, sacks, ladder shelf",
+   "ours": [
+    0,
+    3.2,
+    3.1,
+    7
+   ],
+   "render": 1,
+   "says": "No alembic, filled jars, herbs, scrolls, mortar; two plain oversized pots; grey bottle is a smooth untextured lathe shape.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "saws and knives on peg rail, wall shelf with tools, two crates, stool, fungi on post, herb bunch",
+   "ours": [
+    2.9,
+    3,
+    5.3,
+    6.8
+   ],
+   "render": 1,
+   "says": "No crates, saw, frame saw, hanging fungi on the post or herb bunch; shelf nearly bare.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "cloaks and net bags on pegs, table with bread, cups, jug, bowls beneath, stool, glow fungi, hammock end",
+   "ours": [
+    4.7,
+    3.6,
+    7,
+    6.8
+   ],
+   "render": 1,
+   "says": "No cloaks or net bags, bread, cups or bowls; table small and near empty; glow fungi tiny.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "arched barred window, knotted-net hammock, stair treads, barrel top",
+   "ours": [
+    6.6,
+    2.9,
+    9.8,
+    6
+   ],
+   "render": 1,
+   "says": "Hammock is a stiff solid woven trough crossing the window, not a knotted net; rope rings and broom crowd the window.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "shelf with sack and folded bolts, table legs, wooden tub with pestle, tied sacks, strapped chest, straw",
+   "ours": [
+    0,
+    5.6,
+    3.1,
+    9.8
+   ],
+   "render": 1,
+   "says": "Under the bench is empty: no tub, sacks, chest, bolts or straw.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "glow fungi, green herb sprig, straw scatter on cracked floor",
+   "ours": [
+    2.3,
+    6.2,
+    5,
+    9.5
+   ],
+   "render": 1,
+   "says": "No herb sprig or straw heaps; litter is black wire sticks.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "floor with straw heaps, crate, bamboo roll end",
+   "ours": [
+    4.5,
+    6,
+    7.2,
+    9.8
+   ],
+   "render": 1,
+   "says": "Straw heaps replaced by black wire sticks; mat is flat with comb-tooth fringe.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "two tied bamboo mat rolls, barrel, large braced crate, straw heap",
+   "ours": [
+    6.5,
+    5,
+    10,
+    9.8
+   ],
+   "render": 1,
+   "says": "No braced crate or straw heap; paired bamboo rolls not here; mushrooms faceted flat caps on stick stems.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "53ef703bf1101f8c384cb52e24d09d02db1c9287ceb5b51bb8d0cb83f60ee17c"
+}

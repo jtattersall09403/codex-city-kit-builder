@@ -1,0 +1,172 @@
+{
+ "study_sha": "2d3121d5ae5e833a3687f9a8fbfe77f59cefc3c9a8d3cef2310452556343aa91",
+ "renders": [
+  "gill-hall.jpg"
+ ],
+ "renders_sha": [
+  "3835314a92c31575cf73dc7a8155b56055a013db69ceb582b0474f60a166bb5c"
+ ],
+ "whole": {
+  "says": "Study gills are veined blades, caps are flaring solid cups, floor is dense with mushroom drifts, pale twig mats and wet pools; ours striped flat sheets, thin flat shelves, sparse floor.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "long hanging gill blades with vein detail, a blue bracket cap on the wall",
+   "ours": [
+    1,
+    0,
+    3.5,
+    3.3
+   ],
+   "render": 1,
+   "says": "No veined blades or blue cap; flat sheets with ruled vertical stripes.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "layered hanging gill curtains in ragged tiers, stem, pale translucent frond on top",
+   "ours": [
+    2.3,
+    0,
+    5.4,
+    3.3
+   ],
+   "render": 1,
+   "says": "No layered ragged tiers; broad flat sheets with smooth edges and barcode stripes.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "thick furrowed stem with a ribbed blue bracket cap, hanging gills",
+   "ours": [
+    5.6,
+    0,
+    8,
+    3.3
+   ],
+   "render": 1,
+   "says": "Cap is a striped card collar wrapped on the stem, not a flaring ribbed bracket; hollow underside and ragged edge.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "tiers of hanging veined gill plates, a ribbed blue cap",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "says": "Plates lack veins and overlapping depth; blue cap missing.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "tall mottled wall, gills above, ladder-back chair, pale dead twigs",
+   "ours": [
+    0.8,
+    3,
+    3,
+    6.8
+   ],
+   "render": 1,
+   "says": "No chair or pale dead twigs; shelf is a flat striped fin.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "bracket caps up stems, wooden table with objects, chair, mushrooms",
+   "ours": [
+    2,
+    3.3,
+    5,
+    7.2
+   ],
+   "render": 1,
+   "says": "No table with things on it; chair-like frame is a flat bench; brackets are thin plates with no cup shape.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "arched doorway to a lit room, furrowed great stem, caps",
+   "ours": [
+    4.8,
+    3,
+    7,
+    7.5
+   ],
+   "render": 1,
+   "says": "Arch ends in dark, no lit room beyond the door.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "wall, stem with gill folds, caps, pale twig bush",
+   "ours": [
+    7.4,
+    3,
+    9.8,
+    7
+   ],
+   "render": 1,
+   "says": "No curled gill folds on the stem or twig bush; slab chunks show under the gills.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "dense clusters of blue mushrooms, rock, pale dead twig mats on cracked earth",
+   "ours": [
+    0,
+    6.5,
+    3,
+    10
+   ],
+   "render": 1,
+   "says": "Few small mushrooms where the study banks them thick; no rocks or twig mats.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "path with mushroom drifts, twig mats, puddle, wooden chest",
+   "ours": [
+    2.4,
+    6.3,
+    5.6,
+    9.6
+   ],
+   "render": 1,
+   "says": "Sparse mushrooms, few brown sticks for pale twig mats, no puddle, crate is a plain box.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "great furrowed stem base with glossy highlight, mushroom cluster, twigs, clay jar",
+   "ours": [
+    4.8,
+    6,
+    8,
+    10
+   ],
+   "render": 1,
+   "says": "No pool, twigs at the stem foot or glossy bark; mushrooms faceted and thinly lined.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "wet pool with reflections, mushroom banks, dead bushes, crate, soil heap",
+   "ours": [
+    7.4,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "No wet pool, dead bushes, crate or soil heap; a big flat shelf slab fills the place; small dark plant card.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "dde41a6e2c7908aee6cf68514e02d2de887a34cf638efce520261be0ca84bf22"
+}

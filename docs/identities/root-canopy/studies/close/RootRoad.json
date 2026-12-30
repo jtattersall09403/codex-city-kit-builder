@@ -1,0 +1,172 @@
+{
+ "study_sha": "4fe245134d35157a21c8248bfb27a5c79f46f73705e0891a2494d2c8504d56fe",
+ "renders": [
+  "root-inside.jpg"
+ ],
+ "renders_sha": [
+  "ef6b4d03bb989dcdc15022b4788e10aa984f80599cf0c973d989e2b925f10d91"
+ ],
+ "whole": {
+  "says": "Study richer: sap strings and pools in rims, gnarled round arches with moss and rootlets, flaring root feet, bowls, pots, wicker screens, bed. Ours is smooth plank-like slabs, almost empty, one flat blotched patch for a pool.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "ridged bark arch with moss, wet sheen, hanging rootlets",
+   "ours": [
+    0,
+    0,
+    3,
+    3.3
+   ],
+   "render": 1,
+   "says": "Study richer: deep bark ridges, moss, hanging rootlets. Ours is a flat striped slab.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "arched roof roots, amber sap gathered and falling in thick strings, hair roots",
+   "ours": [
+    3,
+    0,
+    5.4,
+    3.3
+   ],
+   "render": 1,
+   "says": "Study richer: a gathered sap mass with long glossy drips, hair roots, ridged arch. Ours has no sap here, only flat straight sticks hanging from the lintel.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "forking trunk rising into roof roots, sap drips",
+   "ours": [
+    4.6,
+    0,
+    7,
+    3.3
+   ],
+   "render": 1,
+   "says": "Study richer: trunk forking into roof roots, drips. Ours is flat faceted bands and straight sticks, drips absent.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "arch of ridged bark, moss, hanging rootlets",
+   "ours": [
+    7,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "says": "Study richer: ridged, mossy arch with rootlets. Ours is two flat faces with a hard edge.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "gnarled jamb with moss, fine rootlets, sheen; curtain beyond",
+   "ours": [
+    0.6,
+    2.8,
+    3.2,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: gnarled jamb with moss, fine roots, wet glints. Ours is a flat grained board.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "round opening with wicker screen and pots, twisted root column with sap",
+   "ours": [
+    2.6,
+    1.6,
+    4.8,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: round opening with wicker screen and pots, sap on a twisted root. Ours has a small empty doorway, no screen or pot, no sap.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "twisted root columns, sap strings, wicker screen and moss bed",
+   "ours": [
+    4.2,
+    1.4,
+    6.6,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: deeply twisted rope roots with sap, wicker and moss bed. Ours has columns with applied straight strips, an odd flat orange sap shape and a pale box, no screen or bed.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "wicker and curtain, ridged jamb with sap seeping down",
+   "ours": [
+    6.6,
+    2.8,
+    9.4,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: sap seeping down a ridged jamb, rootlets, wicker screen, pot. Ours is a smooth slab with a pale open seam at its edge; no dressing.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "flaring root foot with deep bark, wet highlights, moss",
+   "ours": [
+    0.6,
+    5.6,
+    3,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: flaring roots over the floor, deep bark, moss, wet shine. Ours is a straight post meeting the floor with no flare.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "floor roots, amber pools with worn rim, bowl under a wound, moss",
+   "ours": [
+    2.4,
+    6,
+    5,
+    9.6
+   ],
+   "render": 1,
+   "says": "Study richer: roots across the floor, amber pools with rims, bowl under a wound, moss cover. Ours is flat textured dirt with leaf cards and flat sticks.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "flared column foot, bowl catching a drip, amber pools",
+   "ours": [
+    4.4,
+    5.8,
+    7.6,
+    9.8
+   ],
+   "render": 1,
+   "says": "Study richer: glossy pools in worn rims, bowl catching a drip, flared foot. Ours is one flat cut-out blotch with a hard edge; no bowl or drip.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "great root flank with moss, pot and bowl",
+   "ours": [
+    7.4,
+    5.6,
+    9.6,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: great buttress root with moss, pot and bowl. Ours is a straight flat post; no vessels.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "7a8e3f835b88e499803c7ca1e3eeb50a5f2d0dbed22eff1d3ed975a66306d02d"
+}

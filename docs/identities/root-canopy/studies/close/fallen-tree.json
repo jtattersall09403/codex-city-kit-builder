@@ -1,0 +1,172 @@
+{
+ "study_sha": "c6765b02701caa7aa679e25b9766c9f62934c3f522b76cbfff6b2ddfc93dfeb4",
+ "renders": [
+  "fallen-tree.jpg"
+ ],
+ "renders_sha": [
+  "a30d5b4fbcf85e65d3b65c362b33f31479c9c7ad1d20ea31006a037d643edb68"
+ ],
+ "whole": {
+  "says": "Study richer: dark littered mud, thick reeds and lily pads, drawn-up canoe, plank jetty, worked yard, rooted earth on the log end, bark relief. Ours is flat pale sand, a sunk canoe, no jetty, a smooth green-painted log.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "big near cypress crown with trailing moss and vines",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.3
+   ],
+   "render": 1,
+   "says": "Ours is as full.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A2",
+   "shows": "pointed broken trunk rising above a flat crown",
+   "ours": [
+    3,
+    0.4,
+    5.6,
+    3.6
+   ],
+   "render": 1,
+   "says": "Far crowns and broken trunk; only far plants differ.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "A3",
+   "shows": "cypress crown, rail posts, root tips",
+   "ours": [
+    5.2,
+    1,
+    7.6,
+    3.8
+   ],
+   "render": 1,
+   "says": "Ours is as full.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A4",
+   "shows": "upturned root fan and woven nest platform",
+   "ours": [
+    7,
+    1.6,
+    9.6,
+    3.8
+   ],
+   "render": 1,
+   "says": "Study richer: a bristle of fine twigs and rootlets among the root horns. Ours has a few thick smooth roots.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "near buttressed trunk, ferns, awning post",
+   "ours": [
+    0,
+    2.8,
+    2.6,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: tall grasses, dense undergrowth and a fallen branch over dark soil at the foot. Ours is sand with separate ferns.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "mossy barked log, awning, barrel, staves, woodpile, lit window, door, pot, chimney",
+   "ours": [
+    1.8,
+    3.5,
+    5.4,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study richer: sagging ragged awning, barred lit window, bark furrows, moss turf on the log, workbench with vessels, round woodpile with cut ends, barrels. Ours is a flat orange sheet, an almost bare bench, smooth green log.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "lantern, rail deck, ladder, moss and soil with fine roots, stones, fungus",
+   "ours": [
+    5,
+    3.6,
+    7.6,
+    7
+   ],
+   "render": 1,
+   "says": "Study richer: deep bark, thick moss and turf, hanging root tuft, soil with stones, fungus. Ours is a smooth green-washed cylinder with a few flat leaf cards and bare sand below.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "root mass with soil and fine roots, lantern post, plank stair, nest on posts",
+   "ours": [
+    7.4,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "says": "Study richer: earth clods and hundreds of fine roots in the root mass. Ours has smooth pale limbs with a flat wood face and no soil.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "reeds, lily pads, basket, stump, trestle at dark muddy shore",
+   "ours": [
+    0,
+    6.2,
+    2.8,
+    9.2
+   ],
+   "render": 1,
+   "says": "Study richer: thick green reed clumps, lily pads, littered dark mud. Ours has thin single stalks, loose boards and bare sand.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "stacked poles, shaving horse with chips, pail, canoe drawn up",
+   "ours": [
+    2.4,
+    6.2,
+    5,
+    9.2
+   ],
+   "render": 1,
+   "says": "Study richer: canoe drawn up on the bank, stacked poles, wood chips, pail. Ours canoe is sunk to its tips, no chips, no pole stack.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "canoe bow, cattails, lily pads, mossy mud bank",
+   "ours": [
+    4.2,
+    6.4,
+    6.8,
+    9.2
+   ],
+   "render": 1,
+   "says": "Study richer: canoe with thwarts, mossy mud bank, cattails, lily pads. Ours shows only two gunwale tips out of the water and sparse stalks on sand.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "plank jetty with roped post, reeds, shrub",
+   "ours": [
+    7,
+    6,
+    10,
+    9
+   ],
+   "render": 1,
+   "says": "Study richer: plank jetty with roped post over a mud bank. Ours has no jetty at all.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "af7995cad6e0ec698f4541be63be07c8e7142046b2883349f786568cb9f56d1d"
+}

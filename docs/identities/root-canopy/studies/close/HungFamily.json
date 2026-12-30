@@ -1,0 +1,172 @@
+{
+ "study_sha": "95c7c883af9dc6f26d0d606ab8e98e65f7f120e42bb5477783604d0fddb50087",
+ "renders": [
+  "hung-family.jpg"
+ ],
+ "renders_sha": [
+  "c3eaa31538f4d1b59b65e732e79de7704acdeab85fea4c897a7ac73ab6a86c78"
+ ],
+ "whole": {
+  "says": "Study richer throughout: flat tiled wall, slab bedding without furs or weave, fewer hung goods (no bow, quiver, sack, meat), flat mat.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "hide window with stitched seams and laced battens, lashed post, wicker, cord of teeth, shells, feathers, herb bundle",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.6
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; window stitching is a blurred painted stripe, not raised lacing; hide pale.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "bow with string, leather quiver of fletched arrows, charm cord, wicker, lashed posts, window, lantern edge",
+   "ours": [
+    2,
+    1,
+    4.7,
+    4.6
+   ],
+   "render": 1,
+   "says": "Study richer: no bow or quiver; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "faceted hide lantern with stitched ribs, window, net bag with gourds, herb bunches, lashings",
+   "ours": [
+    4,
+    0,
+    7,
+    3.6
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; window seams flat blur; herb bunches nearly none.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "dense irregular wicker with moss, lashed post, smoked sausages, herb bunches, burlap sack",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.6
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; no smoked meat or burlap sack.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "tall hide window, post, wicker, herbs and tooth/feather charms, edge of fur",
+   "ours": [
+    0,
+    3,
+    2.5,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: seam a soft blur, no lacing; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "bow, quiver, far bed with stitched pads, fur throw, log frame, window",
+   "ours": [
+    2.5,
+    3.3,
+    5.5,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study richer: no fur throw; bedding is smooth hard-edged slabs, one salmon pink; no quiver or bow; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "net of gourds, shelf with lit candle, wooden bowl, tool, knife; fur on bed; woven cradle",
+   "ours": [
+    4,
+    1.9,
+    7.6,
+    7.2
+   ],
+   "render": 1,
+   "says": "Study richer: no fur on bed; no candle; net of gourds small; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "wicker wall with curved lashed post, sausages, herbs, sack, cradle edge",
+   "ours": [
+    7,
+    3,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; wall bare of sausages, sack.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "near bed: fur pelt, coarse burlap pillows and blanket, woven side band, pegged timber",
+   "ours": [
+    0,
+    6,
+    3.2,
+    10
+   ],
+   "render": 1,
+   "says": "Study far richer: no fur, no burlap weave; mattresses are stiff smooth slabs with streaked stretched texture.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "bed rail with moss, fur edge, herringbone mat with fringe, worn planks",
+   "ours": [
+    2,
+    6.5,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: no fur; mat is a flat check, not thick herringbone; dark stray slivers lie on the floor.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "herringbone fringed mat, worn planks, bench leg, cradle",
+   "ours": [
+    4.5,
+    6.5,
+    8,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: mat flat with orange cord edge and black spike fringe, no herringbone or wear; dark slivers on floor.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "iron-banded domed chest with hasp and rivets, coiled rope on lid, cradle",
+   "ours": [
+    6.9,
+    5.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "Chest is a stand-in for the game's own (not counted), but the coiled rope is absent.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "b3d49b47120818281795ea988ed13d209ac527c838d1b30eb3e2d4eda3c71cdd"
+}

@@ -1,0 +1,172 @@
+{
+ "study_sha": "6529c571a8daa5ab6909a074a7a9591c4aa0e1036b7948f3925250771650c8c0",
+ "renders": [
+  "trunk-hall.jpg"
+ ],
+ "renders_sha": [
+  "50fdfb338eae29c066e7f1e8f2bbddbe64e9466a391086c94730a82f35d13c85"
+ ],
+ "whole": {
+  "says": "Study benches, shelves and walls are loaded (tools, figures, masks, hides, herbs, reeds); ours shelves and right wall are thin, shapes on shelves read as untextured blanks.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "adzed wooden vault wall, first arch rib",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.3
+   ],
+   "render": 1,
+   "says": "Adzed wall and rib hold up.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A2",
+   "shows": "ribbed arches, porthole window, roof hatch with ropes, lantern",
+   "ours": [
+    2.3,
+    0,
+    5.2,
+    3.6
+   ],
+   "render": 1,
+   "says": "Roof hatch is a flat painted polygon with no depth or rope bracing.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "lantern on rope, hatch with rope bracing, arches, window",
+   "ours": [
+    4.6,
+    0,
+    7.6,
+    3.6
+   ],
+   "render": 1,
+   "says": "Hatch has no rope bracing or frame; reads as a decal.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "arch rib and adzed wall",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "says": "Wall and rib as good.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B1",
+   "shows": "shelf top with red clay crab-like figures, lidded basket, chisels in rack, two carved masks",
+   "ours": [
+    0,
+    4.3,
+    2.6,
+    7.2
+   ],
+   "render": 1,
+   "says": "Pale faceted dumbbell blanks where figures and basket stand; no chisel rack in the shelf, no masks.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "leaning drying frame with bows and staves, end wall, table and stool",
+   "ours": [
+    2.5,
+    3.6,
+    5.3,
+    7.6
+   ],
+   "render": 1,
+   "says": "Stave rack, end wall and table carry as much form.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B3",
+   "shows": "bed with furs, clay jar, hung hides and herbs, masks, work table with tools and cup of sticks",
+   "ours": [
+    5,
+    3.8,
+    7.6,
+    7
+   ],
+   "render": 1,
+   "says": "No masks, hung hides, herb bunch or tall clay jar; bed without furs.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "tool board, stacked staves, herb bunches and tied sticks on a rope, basket",
+   "ours": [
+    7.4,
+    4.2,
+    10,
+    7.2
+   ],
+   "render": 1,
+   "says": "No herb bunches, tied sticks on a rope or tool board; bare wall under a tool row.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "shelves full of chisels, mallets, wood blocks, baskets",
+   "ours": [
+    0,
+    6.2,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "says": "Shelves nearly bare: flat pale and green faceted shapes, no tools, blocks or baskets.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "basket of bow staves, shavings, woven mat on planks",
+   "ours": [
+    2.2,
+    7,
+    4.8,
+    10
+   ],
+   "render": 1,
+   "says": "Basket, rack, shavings and mat hold up.",
+   "verdict": "equal"
+  },
+  {
+   "square": "C3",
+   "shows": "plank floor, stool, shaving heaps, basket",
+   "ours": [
+    5,
+    6.5,
+    8,
+    10
+   ],
+   "render": 1,
+   "says": "Shavings and stools as full or fuller.",
+   "verdict": "equal"
+  },
+  {
+   "square": "C4",
+   "shows": "workbench with vice, tools, bundle of reeds, stool",
+   "ours": [
+    7,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "Few tools, no reed bundle or basket on the bench; pale bone-like blanks.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "177875c1054babe6bfe7bf252403f7a9fde5e9bf41e5e380e937d5817c25fd86"
+}

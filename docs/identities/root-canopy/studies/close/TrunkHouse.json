@@ -1,0 +1,172 @@
+{
+ "study_sha": "ecfe76f71aac81452a58960b6086fe74d755aa6a49bd03908e626106e2f326c6",
+ "renders": [
+  "trunk-house.jpg"
+ ],
+ "renders_sha": [
+  "70d3361d3314a4ebc2aad15952b1e0d2b230f8f478b9c85a5f4daf83ec259d59"
+ ],
+ "whole": {
+  "says": "Study fuller: embers in the hearth, set food, stocked shelf with hung fish, fur pelts on a pole and floor, mats and straw. Ours is bare in places, pelts are flat orange cut-outs, the wall has a scale-like repeat.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "beams, dark grained plank wall, bow ends, wall post",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.2
+   ],
+   "render": 1,
+   "says": "Study richer: wall boards with vertical grain and relief, bow. Ours has a flat repeating honeycomb pattern on the wall and nothing hung there.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "ceiling with rope-bound hatch rim, beams, hung hide shield, lantern",
+   "ours": [
+    2.4,
+    0,
+    5.2,
+    3.6
+   ],
+   "render": 1,
+   "says": "Study richer: rope-bound hatch rim, stitched hide shield with tusk. Ours has a smooth dark strip for the rope and a plain faceted white shield.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "ceiling opening with stitched rim, beams, lantern, hanging cord, vines on post",
+   "ours": [
+    4.8,
+    0,
+    7.4,
+    3.4
+   ],
+   "render": 1,
+   "says": "Study richer: stitched rim round the opening, vines twisted on the post. Ours rim is a plain line and the post bare.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "underside of wood stair, beams, supports",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "says": "Stair and beams match.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B1",
+   "shows": "rack of poles (left out), bow, hearth back with bowls, hung basket, twisted post",
+   "ours": [
+    0,
+    2.8,
+    2.8,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer (pole rack left out): strung bow, hung basket, dishes on the hearth back. Ours has a tool rail, no bow, nothing on the hearth back.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "baskets, window with shelves and crockery, pots, bundles, food on table",
+   "ours": [
+    2.6,
+    3,
+    5.2,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: hung basket and reed holder, bundle under the shelf, bowls of food. Ours has these missing; the shelf frame is plain.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "shelf full of baskets, pots, hanging fish and herbs, rolls; baskets; vines",
+   "ours": [
+    4.6,
+    2.8,
+    7,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study richer: shelf packed with baskets, rolls, pots, hung fish and herbs; two big baskets. Ours is half empty, showing a flat diamond-patterned back, no fish.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "pole hung with pelts, herb bunches, hung basket",
+   "ours": [
+    7.2,
+    2.8,
+    9.8,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: two fur pelts with legs and fur, herb bunch, hung basket on a pole. Ours has flat orange paper-like hides on frames and rolled mats.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "clay hearth with embers, pot, bowl with spoon, mortar, woven mat",
+   "ours": [
+    0,
+    5.8,
+    3,
+    9.8
+   ],
+   "render": 1,
+   "says": "Study richer: glowing embers, pot, bowl with spoon, mortar basket, mat. Ours is a plain clay block with a plate of pale lumps, no glow.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "woven mats, stool, trunk table, pelt under it",
+   "ours": [
+    2.2,
+    6.2,
+    5,
+    9.6
+   ],
+   "render": 1,
+   "says": "Study richer: woven mats and a pelt under the table. Ours has one mat corner, no pelt.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "table, stool, strewn straw, boards, pelt",
+   "ours": [
+    5.2,
+    6,
+    7.6,
+    9.6
+   ],
+   "render": 1,
+   "says": "Study richer: loose straw and pelt. Ours straw is thin black sticks that read as cracks; no pelt.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "pelt rug, straw litter, stair newel post, basket",
+   "ours": [
+    7.4,
+    5.8,
+    10,
+    9.8
+   ],
+   "render": 1,
+   "says": "Study richer: fur rug, fine straw, stair newel post, basket. Ours has no rug or post, black stick litter.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "6a1653170c0f8714014c99c55ba6623bdc5dc1ce142d4d8fd9434c601a208571"
+}

@@ -1,0 +1,172 @@
+{
+ "study_sha": "d41b6681f2705ecbfda9668b87ca17604241a405a3f0829b01be1c151ba28ec9",
+ "renders": [
+  "sedge-lodge.jpg"
+ ],
+ "renders_sha": [
+  "b794125cc9e607a7f4779d8a9b2826ca0211ac75ae0bb991f7ebae4e72d3743b"
+ ],
+ "whole": {
+  "says": "Study richer: baskets, fish traps, masks, hats, rush bundles, folded bedding and pot missing; right half bare; straw reads as black needles.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "lantern, reed thatch roof with lashed ribs, big tied sheaves of rush in green, tan, pale",
+   "ours": [
+    0,
+    0,
+    2.8,
+    2.8
+   ],
+   "render": 1,
+   "says": "Study richer: sheaves are thick bundles of fine stems; ours flat ribbon strips and square leaf cards; thatch a flat speckled streak texture.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "row of dense sheaves on a rail, reed roof, ribs",
+   "ours": [
+    2.8,
+    0.5,
+    5.8,
+    3
+   ],
+   "render": 1,
+   "says": "Study richer: a dense row of full sheaves; ours thinner and sparser; thatch flat, no reed layers or rail ties.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "curved ribs, reed roof, lantern",
+   "ours": [
+    5,
+    0,
+    7.8,
+    3
+   ],
+   "render": 1,
+   "says": "Study richer: reed thatch has courses and ribs are lashed; ours streaky flat texture, ribs without lashing.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "tall slatted reed wall, diagonal braces, woven hat and mask",
+   "ours": [
+    7.5,
+    0.8,
+    10,
+    4.5
+   ],
+   "render": 1,
+   "says": "Study richer: masks and woven hats absent (flat discs instead); slats are thin flat bars with bright gaps.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "slat wall, post lashing, stacked baskets, rolled reed mat",
+   "ours": [
+    0,
+    3.8,
+    2.5,
+    7.5
+   ],
+   "render": 1,
+   "says": "Study richer: nested woven baskets absent; ours has a big smooth orange jar and coarse rolls; wall glows through.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "tall loom with warp threads and zigzag weaving, stool, trough of rushes, rushes bundle",
+   "ours": [
+    2,
+    3.5,
+    5,
+    7.6
+   ],
+   "render": 1,
+   "says": "Study richer: no trough of rushes or rush bundles beside the loom, fewer warp threads; loom itself near.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "hung woven fish traps, baskets of several sizes, rolled mat, hammock, bed with cloth",
+   "ours": [
+    4,
+    3.3,
+    7.6,
+    7.2
+   ],
+   "render": 1,
+   "says": "Study far richer: no hung fish traps with body (thin wire outlines), no group of baskets, no rolled mat or bed cloth.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "masks and hats on wall, hammock with rope fan, wicker screen",
+   "ours": [
+    6.4,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "says": "Study richer: no masks or hats, no wicker screen (a second woven panel), one hammock not two.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "bed, baskets, rush bundle, woven mats",
+   "ours": [
+    0,
+    6.2,
+    3,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: no rush bundle or baskets on floor; mats flat with cord edge and black spike fringe.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "stool, trough, two thick woven mats with fringe",
+   "ours": [
+    2,
+    6.8,
+    5,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: no trough; mats thin and flat, not thick fibre; black slivers scattered.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "mat, strewn straw, rush bundle, fire bowl on stones with hung pot",
+   "ours": [
+    4.3,
+    6.3,
+    7.3,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: straw reads as black needles, no hung pot, no ash or soil, fire bowl faceted plain.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "fire bowl with pot, bed with folded blankets, mat with striped cloth",
+   "ours": [
+    5.7,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: no folded blankets, striped cloth or pot; a plain lidded box (stand-in) and bare mat.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "b25f066bd303bbdcbbcfb25535a47558d3bc276f983007338573279c45879265"
+}

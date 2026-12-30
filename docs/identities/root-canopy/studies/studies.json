@@ -6,11 +6,12 @@
   "picture": "crown-village.jpg",
   "take": "Moss under decks and boughs, lights hung at many heights, basket work that can be read, treads let into a living root",
   "leave": "Iron chains, the pointed dormers",
-  "against": "cities/show-root-canopy/progress/pairs/crown-village.jpg",
+  "against": "docs/identities/root-canopy/studies/close/crown-village.jpg",
   "verdict": "short",
-  "says": "Short: smooth striped balls, bare boughs, an open horizon. Cured: wicker with withies that stand out, beards of moss, ivy on the trunks, lamps on cords from the boughs, a ring of forest behind. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Lacks hanging moss, vines and the closed canopy depth, leaving bare trunks against empty space; central stump-house has no door, shelf fungi or root stairs; bark and decks are smooth and clean with no moss or wear; flat warm light without layered haze.",
+  "says": "the whole: Study richer: dense layered forest, moss and ropes everywhere, long rope bridges, root stair, gnarled house tree. Ours is open and sparse, trunks smooth and alike, foliage flat, lanterns one repeated ribbed globe. A1: Study richer: hide panes, lashed lattice, iron chain, moss beards. Ours is a flat regular grid with two plain lit strips; no chain links, moss strips are flat cards. A2: Study richer: looping ropes, moss drapes, knotted limbs. Ours has no rope web; limbs are smooth tubes with blunt cut ends, moss is flat ribbons. A3: Study richer: jagged snag crown under overhanging leaves and moss. Ours shows a smooth tapered trunk running out of frame, flat plank flags on its edge, no snag or canopy over it. A4: Study richer: lashed limb, chain, stringy grey moss, mossed bark. Ours has no lashing or chain; moss is flat blunt tongues, foliage is flat sheets. B1: Study far richer: arched living root, twisted vines, ferns, moss. Ours is a straight ramp stair with straight rails; no arch, no vines. B2: Study richer: heavy deck beams, mossed bark, ivy curtain, rope bridge, two lanterns. Ours is a thin deck with a few flat leaf cards on a smooth trunk. B3: Study richer: gnarled ridged trunk with deep set door and round windows, shelf fungi, rope bridge. Ours is a smooth cone with decals of windows, small door, little depth. B4: Study richer: irregular stitched hide and wicker, rope-wrapped shaggy trunk with ivy. Ours is a regular ribbed globe; no hide, stitching or trunk beside it. C1: Study far richer: broad gapped mossy planks, lashed posts, twisted rope rail. Ours has only the stair foot on sand; no foreground deck, posts or rope rail. C2: Study richer: long sagging rope bridge, thick twisted rope, fungus steps, mist-wrapped roots. Ours is a short stiff railed deck; no sag, no thick rope, no fungus. C3: Study richer: door deck, fungus step cluster, deeply splayed knotted roots with moss. Ours roots are smooth broad fins; no fungus steps. C4: Study richer: chunky worn planks, stout posts, hanging moss, heavy braces. Ours planks edge-on and thin, posts slender, moss flat cards.",
   "priced": "made by the lead before this lane; its price is not in this row",
-  "reader": "short"
+  "reader": "short",
+  "close": "close/crown-village.json"
  },
  {
   "of": [
@@ -19,11 +20,12 @@
   "picture": "root-inside.jpg",
   "take": "Sap that wells from a wound and falls in strings, pools in a worn rim, round openings, hair roots",
   "leave": "The mirrored rooms and the curtains",
-  "against": "cities/show-root-canopy/progress/pairs/root-inside.jpg",
+  "against": "docs/identities/root-canopy/studies/close/RootRoad.jpg",
   "verdict": "short",
-  "says": "Short: ways cut square, black slots at their floors, drips hanging from nothing, flat bright pools. Cured in road.chamber and sap.py: jambs and heads of root round every way, a floor that runs under, a collar at each joint, roots over the floor, darker walls so that the sap lights them. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: No twisted root arches, rootlets, moss or bark relief, only smooth streaked surfaces; no amber pools, bowls, wicker screens, curtains or beds, so the room is almost empty; resin drips are flat cut-outs; murky dark light with no golden glow or depth.",
+  "says": "the whole: Study richer: sap strings and pools in rims, gnarled round arches with moss and rootlets, flaring root feet, bowls, pots, wicker screens, bed. Ours is smooth plank-like slabs, almost empty, one flat blotched patch for a pool. A1: Study richer: deep bark ridges, moss, hanging rootlets. Ours is a flat striped slab. A2: Study richer: a gathered sap mass with long glossy drips, hair roots, ridged arch. Ours has no sap here, only flat straight sticks hanging from the lintel. A3: Study richer: trunk forking into roof roots, drips. Ours is flat faceted bands and straight sticks, drips absent. A4: Study richer: ridged, mossy arch with rootlets. Ours is two flat faces with a hard edge. B1: Study richer: gnarled jamb with moss, fine roots, wet glints. Ours is a flat grained board. B2: Study richer: round opening with wicker screen and pots, sap on a twisted root. Ours has a small empty doorway, no screen or pot, no sap. B3: Study richer: deeply twisted rope roots with sap, wicker and moss bed. Ours has columns with applied straight strips, an odd flat orange sap shape and a pale box, no screen or bed. B4: Study richer: sap seeping down a ridged jamb, rootlets, wicker screen, pot. Ours is a smooth slab with a pale open seam at its edge; no dressing. C1: Study richer: flaring roots over the floor, deep bark, moss, wet shine. Ours is a straight post meeting the floor with no flare. C2: Study richer: roots across the floor, amber pools with rims, bowl under a wound, moss cover. Ours is flat textured dirt with leaf cards and flat sticks. C3: Study richer: glossy pools in worn rims, bowl catching a drip, flared foot. Ours is one flat cut-out blotch with a hard edge; no bowl or drip. C4: Study richer: great buttress root with moss, pot and bowl. Ours is a straight flat post; no vessels.",
   "priced": "made by the lead before this lane; its price is not in this row",
-  "reader": "short"
+  "reader": "short",
+  "close": "close/RootRoad.json"
  },
  {
   "of": [
@@ -33,10 +35,11 @@
   "price": 0.0587,
   "take": "Rootlets out of the cut bank, a dark torn head, skins of sap under the shelter",
   "leave": "The pines",
-  "against": "cities/show-root-canopy/progress/pairs/tapped-root.jpg",
+  "against": "docs/identities/root-canopy/studies/close/tapped-root.jpg",
   "verdict": "short",
-  "says": "Short: the head read as a boulder. Cured: the root now runs along the bank and out over the river, bark in ropes, taps along its whole under side. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Camp under the root (cauldron fire, pots, baskets, drying rack, boat) is nearly absent or tiny; bank is smooth bare earth without exposed roots and undergrowth; tunnel mouth is dark with no warm glow; flat light and little foreground depth.",
-  "reader": "short"
+  "says": "the whole: Ours bank is a smooth bare wall with a shallow tunnel, no rootlets or undercut; no boat or cauldron; far fewer things crowd the shelter. B1: Study's bank has a turf lip, overhang with root hairs and buttressed trunks; ours is a smooth mud wall with flat ribbon roots painted down it. B2: Study's roots grip an undercut lip and drop a fringe of fine rootlets; ours has no lip, no rootlets, only flat strips. B3: Study's tunnel runs deep and lit, with coiled ropes, racks, fern and torn roots about it; ours is a shallow blank recess in smooth earth. B4: Study has a thick arching root, a fallen limb over the awning, hair roots and hung skins under it; ours has a flat mossy slab, no log, no rootlets, a row of small identical pods. C1: Study's bank is broken and pebbled with tufts and a fish trap; ours is a straight smooth edge of bare sand. C2: Trough is as good; ours ground is bare sand, without the leaf litter and shrub. C4: Study has a hung iron cauldron, a moored dugout and a sleeping mat in clear view; ours has no cauldron and no boat.",
+  "reader": "short",
+  "close": "close/tapped-root.json"
  },
  {
   "of": [
@@ -46,23 +49,25 @@
   "price": 0.0484,
   "take": "Ropy bark on the arch, ferns and hanging rootlets, withies that can be counted",
   "leave": "The pines, the smoke",
-  "against": "cities/show-root-canopy/progress/pairs/egg-bank.jpg",
+  "against": "docs/identities/root-canopy/studies/close/egg-bank.jpg",
   "verdict": "short",
-  "says": "Short: a bare arch with loose treads, an open horizon. Cured: rootlets, moss, treads let into a root at each side, forest behind. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Arched root has little moss, hanging greenery or damp staining; banks are clean smooth sand with no roots, mud or reeds; right-hand yard lacks pots, baskets, fire and hut smoke; flat bright light with weak contact shadows.",
-  "reader": "near"
+  "says": "the whole: Structures match; ours water margins are bare and straight, with no roots, lily pads or thick reeds, and the right-hand yard is nearly empty of goods. B1: Lodge is as built, but its doorway lacks the study's hide curtain and the small lit lantern by the post. B2: Arch foot is as good; the bank below is a smooth bare slope with no reeds or fern clumps. B3: Study's ferns stand off the arch in thick clumps with dense ivy trails; ours are small flat leaf cards. Rootlets and bark are as good. B4: Study shows fish on the rack, fire, clay pot and woven traps; ours rack is bare, no fire or pot in sight, one tall fern clump covers the yard. C1: Study's bank has tangled bare roots and lily pads; ours is a smooth sand mound with flat leaf tufts. C2: Boat and bridge are as good; no lily pads or reeds beside the boat. C3: Bridge is as good; no lily pads and no roots at the near edge. C4: Study has reeds, lily pads, gnarled roots and driftwood under the bridge; ours is a straight hard-edged sand bank with no roots.",
+  "reader": "near",
+  "close": "close/egg-bank.json"
  },
  {
   "of": [
-   "egg-bank"
+   "wardens-camp"
   ],
   "picture": "wardens-camp.jpg",
   "price": 0.0604,
   "take": "The zigzag screen, stooks, the half-made great basket, litter on the ground",
   "leave": "The curtain in the door",
-  "against": "cities/show-root-canopy/progress/pairs/wardens-camp.jpg",
+  "against": "docs/identities/root-canopy/studies/close/wardens-camp.jpg",
   "verdict": "short",
-  "says": "Short: nothing woven in the weavers' yard. Cured with hang.py and cover.patterned; the thatch has a cut end over its gables. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Ground is flat clean sand instead of mud, grass, straw and puddles; no cookfire pot, reed sheaves, ropes or tools; thatch is smooth layered sheets with no ragged straw or lashing poles; doorway lacks curtain and depth.",
-  "reader": "short"
+  "says": "the whole: Ground is bare pale sand, not littered mud with grass; no cook fire; thatch is flat cards. A2: Study thatch is shaggy with a ragged edge and twisted rope ties; ours is flat straw cards with straight cut edges and bare sticks for ties. A3: Trunk and finial are as good; ours ridge has no lashed lattice. B1: Screen weave is detailed but its zigzag is faint beside the study's green on straw; no wattle fence behind it. B2: Study's thatch hangs in deep ragged tiers; ours is thin flat bands. B3: Study's eave rolls in thick tiers over an open door, with baskets and stones; ours is flat card thatch and the screen blocks the doorway (curtain not counted). B4: Study has ferns and thick grass and reeds round the hut end; ours is bare sand with one stiff frond clump and two stooks. C1: Great basket is as good; no trough of rushes, knife, rope coils, grass or cook pot; ground is bare pale sand. C2: No tripod, cook pot, stones or embers: the hearth is a smooth tan lump; no rope coils; litter is sparse black sticks, not straw. C3: Study ground is cracked mud, straw, moss and tufts; ours is flat speckled sand (the goods on it are plentiful). C4: Study has tufts, ground cover and a rooted fern; ours is bare sand with fronds and leaf cards floating without a stem by the table.",
+  "reader": "short",
+  "close": "close/wardens-camp.json"
  },
  {
   "of": [
@@ -72,10 +77,11 @@
   "price": 0.0483,
   "take": "Close gills, a torn veil, scaled caps, copper chimes, brackets with a thick foot",
   "leave": "The warm shutters",
-  "against": "cities/show-root-canopy/progress/pairs/three-caps.jpg",
+  "against": "docs/identities/root-canopy/studies/close/three-caps.jpg",
   "verdict": "short",
-  "says": "Short: brackets that touched at a corner, a slab for a landing, coarse gills, cyan light. Cured in fungus.py; the caps' light halved. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: No moss, fallen mossy log, debris or reeds on the islets; stems and caps are smooth and clean with little weathering; door and windows barely lit; trees lack hanging moss and the light is flat with no dusk mood.",
-  "reader": "short"
+  "says": "the whole: Study richer: door and lanterns, mossy rooted log, dark littered islets, wood stair with rope rail, ragged veil, deep gills, bark folds. Ours is smooth and clean. A2: Study richer: grass tufts and ragged torn veil over the rim, deep separate gills, peeling flap on stem. Ours has a clean smooth band at the rim, faint shallow gills, leaf sprigs. A3: Study richer: deep radiating gills, hanging veil shreds, grass. Ours is a flat faintly lined underside and a smooth rim band; chime tubes read as dark sticks. B2: Study richer: folded cracked bark, deep window frames, plank door under a heavy head with two lanterns. Ours is a smooth streaked stem, an empty door opening with no door and no lanterns. B3: Study richer: thick wooden treads with rope rail, cracked bark. Ours is a thin grey ladder-like stair on a smooth stem. B4: Study richer: long hanging moss strands, dead branches, broken twigs. Ours has bare smooth boughs with short moss tabs. C1: Study richer: shelf shells on the islet, dark littered soil, sticks, thick reeds. Ours is bare smooth sand and mud with plants set apart. C2: Study richer: plank door, lit lanterns, crates, planters, heaped net. Ours has an empty doorway, two baskets and bare ground. C3: Study richer: mossy barked log, litter, debris, crates, glowing mushroom cluster in view, wood stair. Ours is a smooth pale cylinder on a bare mud mound, mushrooms hidden by ferns. C4: Study richer: broken log end with spreading roots and branches, reed clump, lily pads. Ours has none of these, only ferns on a smooth mound.",
+  "reader": "short",
+  "close": "close/three-caps.json"
  },
  {
   "of": [
@@ -85,10 +91,11 @@
   "price": 0.0623,
   "take": "Moss and ferns along the top, round windows, plates of bark, earth between hundreds of roots, staves leant to season",
   "leave": "The stove pipe",
-  "against": "cities/show-root-canopy/progress/pairs/fallen-tree.jpg",
+  "against": "docs/identities/root-canopy/studies/close/fallen-tree.jpg",
   "verdict": "short",
-  "says": "Short: a smooth tube with a flat disc of horns. Cured: roots.disc made anew, trunk.plates, trunk.porthole, moss, stubs of boughs, a nest with logs under it. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Log trunk lacks moss, turf and soil on its top and root mass; work awning is nearly empty (no barrels, woodpile, chips, canoe); ground is bare uniform sand instead of dark littered mud; flat light with weak shadows.",
-  "reader": "short"
+  "says": "the whole: Study richer: dark littered mud, thick reeds and lily pads, drawn-up canoe, plank jetty, worked yard, rooted earth on the log end, bark relief. Ours is flat pale sand, a sunk canoe, no jetty, a smooth green-painted log. A4: Study richer: a bristle of fine twigs and rootlets among the root horns. Ours has a few thick smooth roots. B1: Study richer: tall grasses, dense undergrowth and a fallen branch over dark soil at the foot. Ours is sand with separate ferns. B2: Study richer: sagging ragged awning, barred lit window, bark furrows, moss turf on the log, workbench with vessels, round woodpile with cut ends, barrels. Ours is a flat orange sheet, an almost bare bench, smooth green log. B3: Study richer: deep bark, thick moss and turf, hanging root tuft, soil with stones, fungus. Ours is a smooth green-washed cylinder with a few flat leaf cards and bare sand below. B4: Study richer: earth clods and hundreds of fine roots in the root mass. Ours has smooth pale limbs with a flat wood face and no soil. C1: Study richer: thick green reed clumps, lily pads, littered dark mud. Ours has thin single stalks, loose boards and bare sand. C2: Study richer: canoe drawn up on the bank, stacked poles, wood chips, pail. Ours canoe is sunk to its tips, no chips, no pole stack. C3: Study richer: canoe with thwarts, mossy mud bank, cattails, lily pads. Ours shows only two gunwale tips out of the water and sparse stalks on sand. C4: Study richer: plank jetty with roped post over a mud bank. Ours has no jetty at all.",
+  "reader": "short",
+  "close": "close/fallen-tree.json"
  },
  {
   "of": [
@@ -98,10 +105,11 @@
   "price": 0.0558,
   "take": "Dark folds, living roots coming in, pelts and bunches on lines, mats, strings of shell",
   "leave": "The rack of plain poles",
-  "against": "cities/show-root-canopy/progress/pairs/trunk-house.jpg",
+  "against": "docs/identities/root-canopy/studies/close/TrunkHouse.jpg",
   "verdict": "short",
-  "says": "Short: one pale grain over bare walls. Cured: darker wood with its own folds, creepers, skins, hanks, nets, rolled mats, a full table. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Table has one vase instead of set food; shelves lack jars and hanging fish; walls lack racks, baskets and fur pelts (hides are flat cut-outs); no floor mats or furs and the hearth is a plain orange block without embers.",
-  "reader": "short"
+  "says": "the whole: Study fuller: embers in the hearth, set food, stocked shelf with hung fish, fur pelts on a pole and floor, mats and straw. Ours is bare in places, pelts are flat orange cut-outs, the wall has a scale-like repeat. A1: Study richer: wall boards with vertical grain and relief, bow. Ours has a flat repeating honeycomb pattern on the wall and nothing hung there. A2: Study richer: rope-bound hatch rim, stitched hide shield with tusk. Ours has a smooth dark strip for the rope and a plain faceted white shield. A3: Study richer: stitched rim round the opening, vines twisted on the post. Ours rim is a plain line and the post bare. B1: Study richer (pole rack left out): strung bow, hung basket, dishes on the hearth back. Ours has a tool rail, no bow, nothing on the hearth back. B2: Study richer: hung basket and reed holder, bundle under the shelf, bowls of food. Ours has these missing; the shelf frame is plain. B3: Study richer: shelf packed with baskets, rolls, pots, hung fish and herbs; two big baskets. Ours is half empty, showing a flat diamond-patterned back, no fish. B4: Study richer: two fur pelts with legs and fur, herb bunch, hung basket on a pole. Ours has flat orange paper-like hides on frames and rolled mats. C1: Study richer: glowing embers, pot, bowl with spoon, mortar basket, mat. Ours is a plain clay block with a plate of pale lumps, no glow. C2: Study richer: woven mats and a pelt under the table. Ours has one mat corner, no pelt. C3: Study richer: loose straw and pelt. Ours straw is thin black sticks that read as cracks; no pelt. C4: Study richer: fur rug, fine straw, stair newel post, basket. Ours has no rug or post, black stick litter.",
+  "reader": "short",
+  "close": "close/TrunkHouse.json"
  },
  {
   "of": [
@@ -111,10 +119,11 @@
   "price": 0.0477,
   "take": "Coarse withies over stakes, a string of teeth, a net of gourds, bunches along the ribs",
   "leave": "The iron-bound chest",
-  "against": "cities/show-root-canopy/progress/pairs/hung-family.jpg",
+  "against": "docs/identities/root-canopy/studies/close/HungFamily.jpg",
   "verdict": "short",
-  "says": "Short: matting for a wall and nothing on it. Cured: the wicker sheet and what hangs on it. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Bedding is smooth flat pads with no pelts or weave; wall lacks bow, quiver, herbs, meat, net and sack; rug is a flat pink decal and the chest is a dark crude shape; wickerwork reads as a flat printed texture.",
-  "reader": "short"
+  "says": "the whole: Study richer throughout: flat tiled wall, slab bedding without furs or weave, fewer hung goods (no bow, quiver, sack, meat), flat mat. A1: Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; window stitching is a blurred painted stripe, not raised lacing; hide pale. A2: Study richer: no bow or quiver; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss. A3: Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; window seams flat blur; herb bunches nearly none. A4: Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; no smoked meat or burlap sack. B1: Study richer: seam a soft blur, no lacing; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss. B2: Study richer: no fur throw; bedding is smooth hard-edged slabs, one salmon pink; no quiver or bow; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss. B3: Study richer: no fur on bed; no candle; net of gourds small; wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss. B4: Study richer: wicker is a flat regular tile of dashes and spindles with black gaps, no woven rods, depth or moss; wall bare of sausages, sack. C1: Study far richer: no fur, no burlap weave; mattresses are stiff smooth slabs with streaked stretched texture. C2: Study richer: no fur; mat is a flat check, not thick herringbone; dark stray slivers lie on the floor. C3: Study richer: mat flat with orange cord edge and black spike fringe, no herringbone or wear; dark slivers on floor. C4: Chest is a stand-in for the game's own (not counted), but the coiled rope is absent.",
+  "reader": "short",
+  "close": "close/HungFamily.json"
  },
  {
   "of": [
@@ -124,10 +133,11 @@
   "price": 0.0482,
   "take": "Green withies, a hammock, a wind-string, bunches",
   "leave": "The open window",
-  "against": "cities/show-root-canopy/progress/pairs/hung-guest.jpg",
+  "against": "docs/identities/root-canopy/studies/close/HungGuest.jpg",
   "verdict": "short",
-  "says": "Short: the same room as the family's. Cured: another colour of withy, a hammock, a hat, its own strings. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Missing the open window with foliage, the hanging cloak and satchel, herb bundles and the crockery and fruit on the stool; wall weave is a flat green-yellow pattern without relief or lashings; chest is plainer.",
-  "reader": "near"
+  "says": "the whole: Study richer: tiled wall, no window opening, no cloak or satchel, bare stool, hammock a solid trough, stray black slivers. A1: Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; herb bunches are brown twig fans without leaf or flower. A2: Study richer: hammock is a stiff solid woven trough, not an open slung net; window has no zigzag lacing; wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss. A3: Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; no zigzag lacing; herbs are thin straw tufts. Charm strings are equal. A4: Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; no leafy herbs (straw tassels), no peg rail. B1: Study richer: no window opening with sill rails and green beyond; blank tiled wall under the hammock trough. B2: Study richer: no window opening beside the hide panel; no zigzag lacing; wicker tile. B3: Study richer: no hanging cloak, no folded cloth; blanket is a smooth salmon slab; no lacing. B4: Study richer: no cloak, satchel or candle; shelf holds broken-looking pink faceted shapes on sticks. C1: Chest is a stand-in (not counted); wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; dark slivers on the floor. C2: Study cleaner: mat lacks the stripes and diamonds; black spike fringe and dark slivers litter floor. C3: Study cleaner: no mat pattern; black spike fringe; slivers lie on mat and boards. C4: Study richer: stool is bare, no bowl, jug, cup or fruit; rim faceted.",
+  "reader": "near",
+  "close": "close/HungGuest.json"
  },
  {
   "of": [
@@ -137,10 +147,11 @@
   "price": 0.0485,
   "take": "A wall of rootlets, stones laid round each nest, strings of shell",
   "leave": "The squared end of the root",
-  "against": "cities/show-root-canopy/progress/pairs/egg-gallery.jpg",
+  "against": "docs/identities/root-canopy/studies/close/EggGallery.jpg",
   "verdict": "short",
-  "says": "Short: a pale wall with a few roots on it. Cured: eighty rootlets that wander and fork, darker earth, ringed nests, one root and not two that met. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Lacks stool, lit oil lamp, bowls and potted fern at left; wall roots are smooth and flat with no fine rootlets, moss or stones; floor and log are dry and matte with little wet sheen; less tonal contrast and depth.",
-  "reader": "near"
+  "says": "the whole: Study richer: wall dense with rootlets, moss and stones against ours smooth repeated root bars over flat brown; no stool, pot, bowls, cloth or lit lamp; no wet amber. A1: Study has fine rootlets and depth; ours bare bars on a flat backing, a plank patch shows behind, a dark bracket sticks out by the hung hide. A2: No rootlets, moss or wall depth; hung piece reads as a ragged rag, not bones; plank patch behind roots. A3: Study has a mat of fine rootlets; ours straight faceted rods with flat gaps. A4: No rootlets, moss or stones; rods end in sawn stubs, kinked polygon bends. B1: Missing stool, folded cloth, lit oil lamp, stacked bowls; fern is a small spiky card; ours basket and chest do not make it up. B2: Eggs faceted in outline, pebble ring is identical walnut shapes, no bowls, no mossy wall. B3: Eggs hover above the nest hollow with a gap; pebbles one repeated shape; no fallen leaves. B4: No squared cut timber, no wet gloss or stones; greenery is flat cards with black edges. C1: No stool, clay pot or lamp; straw is thin black wire lines; floor flatter. C2: No amber smear or root cords; black wire twigs. C3: Slab flat with a straight-faceted outline, thick lumpy glossy rim and amber drips missing. C4: No split timber end, moss or amber resin runs; dry matte grain stretched.",
+  "reader": "near",
+  "close": "close/EggGallery.json"
  },
  {
   "of": [
@@ -150,10 +161,11 @@
   "price": 0.0481,
   "take": "Sedge and battens overhead, dyed hanks, hats as a group, eel traps, rolled mats, a woven screen by the beds",
   "leave": "The masks",
-  "against": "cities/show-root-canopy/progress/pairs/sedge-lodge.jpg",
+  "against": "docs/identities/root-canopy/studies/close/SedgeLodge.jpg",
   "verdict": "short",
-  "says": "Short: a green vault over an empty floor. Cured: stalk ends and seven battens, hanks, traps, hats, hammock, stooks, the zigzag screen. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: No fire hearth and pot, baskets, reed bundles or cut-reed litter; loom holds a blank orange block; hanging bunches are flat leaf cards; roof thatch is a smooth flat texture and rugs look like decals.",
-  "reader": "short"
+  "says": "the whole: Study richer: baskets, fish traps, masks, hats, rush bundles, folded bedding and pot missing; right half bare; straw reads as black needles. A1: Study richer: sheaves are thick bundles of fine stems; ours flat ribbon strips and square leaf cards; thatch a flat speckled streak texture. A2: Study richer: a dense row of full sheaves; ours thinner and sparser; thatch flat, no reed layers or rail ties. A3: Study richer: reed thatch has courses and ribs are lashed; ours streaky flat texture, ribs without lashing. A4: Study richer: masks and woven hats absent (flat discs instead); slats are thin flat bars with bright gaps. B1: Study richer: nested woven baskets absent; ours has a big smooth orange jar and coarse rolls; wall glows through. B2: Study richer: no trough of rushes or rush bundles beside the loom, fewer warp threads; loom itself near. B3: Study far richer: no hung fish traps with body (thin wire outlines), no group of baskets, no rolled mat or bed cloth. B4: Study richer: no masks or hats, no wicker screen (a second woven panel), one hammock not two. C1: Study richer: no rush bundle or baskets on floor; mats flat with cord edge and black spike fringe. C2: Study richer: no trough; mats thin and flat, not thick fibre; black slivers scattered. C3: Study richer: straw reads as black needles, no hung pot, no ash or soil, fire bowl faceted plain. C4: Study richer: no folded blankets, striped cloth or pot; a plain lidded box (stand-in) and bare mat.",
+  "reader": "short",
+  "close": "close/SedgeLodge.json"
  },
  {
   "of": [
@@ -163,10 +175,11 @@
   "price": 0.0547,
   "take": "Living roots pushed through the weave, eggshell strings, bunches in a row",
   "leave": "The glass bottles",
-  "against": "cities/show-root-canopy/progress/pairs/minder-lodge.jpg",
+  "against": "docs/identities/root-canopy/studies/close/MinderLodge.jpg",
   "verdict": "short",
-  "says": "Short: the same as a hung room. Cured: roots come in through the wall, strings and bunches. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: No egg basket, hung cloaks, herb clusters or mortar and bottles on the shelf; bedding is smooth and textureless; wall weave is flatter with less relief; small dressing reads as sparse toys.",
-  "reader": "near"
+  "says": "the whole: Study richer: tiled wall, smooth bedding, no egg, robe, towel, lamp or apothecary shelf; red ball and pink spider shape read as errors; plain mat, stray slivers. A1: Study richer: no hung fibrous forked root (ours a smooth faceted branch post); wicker is a flat regular tile of dashes and spindles on black, no woven rods. A2: Study richer: no pale egg/shell clusters or fine root bundle (small dull beads); wicker is a flat regular tile of dashes and spindles on black, no woven rods. A3: Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods; root is a smooth bent pole; herbs and peg rail gone from beside window. A4: Study richer: herbs are flat leaf cards and straw, no seed heads; no peg rail; wicker is a flat regular tile of dashes and spindles on black, no woven rods. B1: Study richer: no hung fibrous root, cushions are smooth; wicker is a flat regular tile of dashes and spindles on black, no woven rods. B2: Study richer: cushions and pillows have no weave, smooth slabs; no root on wall; wicker is a flat regular tile of dashes and spindles on black, no woven rods. B3: Study far richer: no egg in mossy basket (a huge red apple-like ball), no robe, no oil lamp; bedding smooth salmon. B4: Study far richer: no mortar, bottles, jars, towel; a pink low-poly spider-like shape stands on the shelf. C1: Study richer: cushions lack weave (smooth, streaked); no moss litter. C2: Study richer: mat has no diamond pattern; black spike fringe; no moss on boards. C3: Study richer: mat without pattern; black slivers scattered on mat and floor; no leaf litter. C4: Study richer: the two baskets of moss beside the stool are absent; black slivers.",
+  "reader": "near",
+  "close": "close/MinderLodge.json"
  },
  {
   "of": [
@@ -176,10 +189,11 @@
   "price": 0.0481,
   "take": "Small brackets in the corners, a hammock, chimes, things on every wall, litter",
   "leave": "The copper still",
-  "against": "cities/show-root-canopy/progress/pairs/stem-lodging.jpg",
+  "against": "docs/identities/root-canopy/studies/close/StemLodging.jpg",
   "verdict": "short",
-  "says": "Short: two bare rooms. Cured: brackets, hammocks, hats, nets, a cask, boxes, litter. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Workbench lacks the still, jars, herbs and sacks; back wall lacks tool rack, cloaks and nets; no crates, rolled mats or straw, leaving a large bare floor; flatter light.",
-  "reader": "short"
+  "says": "the whole: Study benches and walls are full (alembic, jars, herbs, cloaks, nets, crates, tubs, sacks, straw); ours is sparse with a bare mat in the middle, big pots and thin litter. A1: No hanging herb vine on the corner post; window head pale with no darker timber. A2: No herb vine; hung root bundle reduced to a tiny dark scrap. A3: No fishing net; five-tube chime is a single green rod. A4: Stair treads are thin sheets with striped smeared gills hanging in ragged points, no solid bracket bodies, no sloping handrail. B1: No alembic, filled jars, herbs, scrolls, mortar; two plain oversized pots; grey bottle is a smooth untextured lathe shape. B2: No crates, saw, frame saw, hanging fungi on the post or herb bunch; shelf nearly bare. B3: No cloaks or net bags, bread, cups or bowls; table small and near empty; glow fungi tiny. B4: Hammock is a stiff solid woven trough crossing the window, not a knotted net; rope rings and broom crowd the window. C1: Under the bench is empty: no tub, sacks, chest, bolts or straw. C2: No herb sprig or straw heaps; litter is black wire sticks. C3: Straw heaps replaced by black wire sticks; mat is flat with comb-tooth fringe. C4: No braced crate or straw heap; paired bamboo rolls not here; mushrooms faceted flat caps on stick stems.",
+  "reader": "short",
+  "close": "close/StemLodging.json"
  },
  {
   "of": [
@@ -189,10 +203,11 @@
   "price": 0.0485,
   "take": "Gills as long curtains side by side, caps in tufts, threads over the floor, a bunk the caps have taken",
   "leave": "The upturned blue bowls",
-  "against": "cities/show-root-canopy/progress/pairs/gill-hall.jpg",
+  "against": "docs/identities/root-canopy/studies/close/GillHall.jpg",
   "verdict": "short",
-  "says": "Short: flat triangles for gills, five lamps for beds. Cured: fungus.ceiling hangs from the roof's own curve; tufts; a round arch at the healed door. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Shelf fungi are flat slabs with cyan edges instead of gilled caps; ceiling gills are blunt flat sheets; mushroom clusters are sparse, with no dead twigs, debris or wet floor patches; fewer furnishings and weaker light contrast.",
-  "reader": "short"
+  "says": "the whole: Study gills are veined blades, caps are flaring solid cups, floor is dense with mushroom drifts, pale twig mats and wet pools; ours striped flat sheets, thin flat shelves, sparse floor. A1: No veined blades or blue cap; flat sheets with ruled vertical stripes. A2: No layered ragged tiers; broad flat sheets with smooth edges and barcode stripes. A3: Cap is a striped card collar wrapped on the stem, not a flaring ribbed bracket; hollow underside and ragged edge. A4: Plates lack veins and overlapping depth; blue cap missing. B1: No chair or pale dead twigs; shelf is a flat striped fin. B2: No table with things on it; chair-like frame is a flat bench; brackets are thin plates with no cup shape. B3: Arch ends in dark, no lit room beyond the door. B4: No curled gill folds on the stem or twig bush; slab chunks show under the gills. C1: Few small mushrooms where the study banks them thick; no rocks or twig mats. C2: Sparse mushrooms, few brown sticks for pale twig mats, no puddle, crate is a plain box. C3: No pool, twigs at the stem foot or glossy bark; mushrooms faceted and thinly lined. C4: No wet pool, dead bushes, crate or soil heap; a big flat shelf slab fills the place; small dark plant card.",
+  "reader": "short",
+  "close": "close/GillHall.json"
  },
  {
   "of": [
@@ -202,9 +217,10 @@
   "price": 0.0517,
   "take": "Knot-holes with the day in them, shavings in heaps, staves, darker wood, things over the benches",
   "leave": "The carved faces",
-  "against": "cities/show-root-canopy/progress/pairs/trunk-hall.jpg",
+  "against": "docs/identities/root-canopy/studies/close/TrunkHall.jpg",
   "verdict": "short",
-  "says": "Short: a pale stretched barrel. Cured: the grain laid by true length, darker, round windows that the outside shares, hanks and nets over the benches. Then racks and herbs on the walls, fuller shelves, undergrowth, darker walls and weaker sap light. Then the hewn wood repainted, whole gills, moss laid flat. Still short, by a reader who saw only the pair: Shelves and benches lack the dense carving tools, masks and wood blanks; oversized plain basket and bone blank the foreground and benches; hung plants are flat cards; no round windows with light shafts, little shaving drift.",
-  "reader": "short"
+  "says": "the whole: Study benches, shelves and walls are loaded (tools, figures, masks, hides, herbs, reeds); ours shelves and right wall are thin, shapes on shelves read as untextured blanks. A2: Roof hatch is a flat painted polygon with no depth or rope bracing. A3: Hatch has no rope bracing or frame; reads as a decal. B1: Pale faceted dumbbell blanks where figures and basket stand; no chisel rack in the shelf, no masks. B3: No masks, hung hides, herb bunch or tall clay jar; bed without furs. B4: No herb bunches, tied sticks on a rope or tool board; bare wall under a tool row. C1: Shelves nearly bare: flat pale and green faceted shapes, no tools, blocks or baskets. C4: Few tools, no reed bundle or basket on the bench; pale bone-like blanks.",
+  "reader": "short",
+  "close": "close/TrunkHall.json"
  }
 ]

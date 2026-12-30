@@ -1,0 +1,172 @@
+{
+ "study_sha": "bc6848d638e31dd39cdb7b23b48bf78bff99c6379603c3dabadd9a60608f463f",
+ "renders": [
+  "tapped-root.jpg"
+ ],
+ "renders_sha": [
+  "701cde08e9ab36c18fce2b8c2d0728717c89c4260bdf0d2ba37bf1e30c67cfe2"
+ ],
+ "whole": {
+  "verdict": "short",
+  "says": "Ours bank is a smooth bare wall with a shallow tunnel, no rootlets or undercut; no boat or cauldron; far fewer things crowd the shelter."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "tall trunks with limbs, leaf sprays and hanging moss against more forest",
+   "ours": [
+    8,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "says": "Background conifers and haze (row says leave the pines); trunks, limbs and moss are the same kit tree.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "A2",
+   "shows": "swollen cut end of the tapped limb, a dense row of taps with green vials, sap drops",
+   "ours": [
+    1.8,
+    1.2,
+    4.8,
+    4
+   ],
+   "render": 1,
+   "says": "Ours has more taps and sap falls; catch pots are brown, no green vials.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A3",
+   "shows": "tree with broken top and limbs, moss; far wood behind",
+   "ours": [
+    6,
+    0,
+    7.8,
+    4.4
+   ],
+   "render": 1,
+   "says": "Far trees and sky only; row says leave the pines.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "A4",
+   "shows": "great mossed trunk with limbs, far conifers",
+   "ours": [
+    8,
+    0,
+    10,
+    4.6
+   ],
+   "render": 1,
+   "says": "Same mossed trunk and limbs, with climbing leaves.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B1",
+   "shows": "bank with buttressed trunks, root hair, curved lantern post",
+   "ours": [
+    0,
+    3.6,
+    2,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study's bank has a turf lip, overhang with root hairs and buttressed trunks; ours is a smooth mud wall with flat ribbon roots painted down it.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "tapped tree's base gripping the bank edge, hanging root hairs",
+   "ours": [
+    0.6,
+    2.6,
+    3.4,
+    6.4
+   ],
+   "render": 1,
+   "says": "Study's roots grip an undercut lip and drop a fringe of fine rootlets; ours has no lip, no rootlets, only flat strips.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "lit root tunnel running deep, ropes, racks, fern, roots on the bank",
+   "ours": [
+    3.4,
+    4.4,
+    5.6,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study's tunnel runs deep and lit, with coiled ropes, racks, fern and torn roots about it; ours is a shallow blank recess in smooth earth.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "thick bent root, cloth awning, hair roots, hung game",
+   "ours": [
+    5.6,
+    3.8,
+    8.4,
+    7
+   ],
+   "render": 1,
+   "says": "Study has a thick arching root, a fallen limb over the awning, hair roots and hung skins under it; ours has a flat mossy slab, no log, no rootlets, a row of small identical pods.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "water edge with reeds, broken bank, fish trap",
+   "ours": [
+    0,
+    7,
+    3,
+    10
+   ],
+   "render": 1,
+   "says": "Study's bank is broken and pebbled with tufts and a fish trap; ours is a straight smooth edge of bare sand.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "hollowed log trough, leaf litter, shrub, mooring post",
+   "ours": [
+    3.4,
+    6.4,
+    5.3,
+    8
+   ],
+   "render": 1,
+   "says": "Trough is as good; ours ground is bare sand, without the leaf litter and shrub.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "patterned baskets, jars, pipe bundle, reeds, jetty end",
+   "ours": [
+    5,
+    6,
+    6.8,
+    7.7
+   ],
+   "render": 1,
+   "says": "Jars, woven baskets, pipe bundles and reeds are as full.",
+   "verdict": "equal"
+  },
+  {
+   "square": "C4",
+   "shows": "iron cauldron on hearth, stools, sleeping mat, moored dugout boat",
+   "ours": [
+    6.3,
+    5.7,
+    9.3,
+    9
+   ],
+   "render": 1,
+   "says": "Study has a hung iron cauldron, a moored dugout and a sleeping mat in clear view; ours has no cauldron and no boat.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "ad23365630c2d975a15ae2291dd555db034c29e16e03c243073379ebec8357cb"
+}

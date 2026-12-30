@@ -1,0 +1,172 @@
+{
+ "study_sha": "9d6378a8e620532b85a1643544091d848148a1d1b871d120bc5ea60ff73e4172",
+ "renders": [
+  "crown-village.jpg"
+ ],
+ "renders_sha": [
+  "92dd71bdb5b31606c13e2fddfc518c544b710091a3cceccbf60889a16f713c12"
+ ],
+ "whole": {
+  "says": "Study richer: dense layered forest, moss and ropes everywhere, long rope bridges, root stair, gnarled house tree. Ours is open and sparse, trunks smooth and alike, foliage flat, lanterns one repeated ribbed globe.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "woven lantern with stitched hide panes on a chain from a limb; fine layered foliage, moss beards",
+   "ours": [
+    0,
+    1.8,
+    1.8,
+    5.3
+   ],
+   "render": 1,
+   "says": "Study richer: hide panes, lashed lattice, iron chain, moss beards. Ours is a flat regular grid with two plain lit strips; no chain links, moss strips are flat cards.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "trunk and crooked limbs hung with many ropes and moss; woven lantern",
+   "ours": [
+    0.8,
+    0.6,
+    3.4,
+    3.8
+   ],
+   "render": 1,
+   "says": "Study richer: looping ropes, moss drapes, knotted limbs. Ours has no rope web; limbs are smooth tubes with blunt cut ends, moss is flat ribbons.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "jagged broken snag crown of the house tree, leaves and moss strands",
+   "ours": [
+    3.7,
+    0,
+    5.6,
+    2.4
+   ],
+   "render": 1,
+   "says": "Study richer: jagged snag crown under overhanging leaves and moss. Ours shows a smooth tapered trunk running out of frame, flat plank flags on its edge, no snag or canopy over it.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "heavy limb with rope lashing, iron chain, long grey moss, furrowed bark",
+   "ours": [
+    6.2,
+    1.2,
+    8.2,
+    4.2
+   ],
+   "render": 1,
+   "says": "Study richer: lashed limb, chain, stringy grey moss, mossed bark. Ours has no lashing or chain; moss is flat blunt tongues, foliage is flat sheets.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "great arched living root carrying a stair, moss, ferns, vines, crooked rail",
+   "ours": [
+    3.6,
+    5,
+    6,
+    8.2
+   ],
+   "render": 1,
+   "says": "Study far richer: arched living root, twisted vines, ferns, moss. Ours is a straight ramp stair with straight rails; no arch, no vines.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "strutted plank deck round a trunk, post rail, ivy, rope bridge, lanterns",
+   "ours": [
+    1,
+    4.3,
+    2.9,
+    6.3
+   ],
+   "render": 1,
+   "says": "Study richer: heavy deck beams, mossed bark, ivy curtain, rope bridge, two lanterns. Ours is a thin deck with a few flat leaf cards on a smooth trunk.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "gnarled house tree with plank door, round lit windows, fungus shelves, rope bridge",
+   "ours": [
+    3.9,
+    1.9,
+    5.8,
+    5.6
+   ],
+   "render": 1,
+   "says": "Study richer: gnarled ridged trunk with deep set door and round windows, shelf fungi, rope bridge. Ours is a smooth cone with decals of windows, small door, little depth.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "big lantern of wicker and stitched hide; red shaggy trunk with ropes and ivy",
+   "ours": [
+    7,
+    4.1,
+    9.2,
+    6.2
+   ],
+   "render": 1,
+   "says": "Study richer: irregular stitched hide and wicker, rope-wrapped shaggy trunk with ivy. Ours is a regular ribbed globe; no hide, stitching or trunk beside it.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "broad weathered plank deck with mossy gaps, root stair, lashed posts, rope rail",
+   "ours": [
+    3.6,
+    7,
+    6,
+    9.9
+   ],
+   "render": 1,
+   "says": "Study far richer: broad gapped mossy planks, lashed posts, twisted rope rail. Ours has only the stair foot on sand; no foreground deck, posts or rope rail.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "sagging rope bridge with thick twisted rope rail, fungus steps, buttress roots",
+   "ours": [
+    2.4,
+    4.6,
+    4.6,
+    6
+   ],
+   "render": 1,
+   "says": "Study richer: long sagging rope bridge, thick twisted rope, fungus steps, mist-wrapped roots. Ours is a short stiff railed deck; no sag, no thick rope, no fungus.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "round deck before the door, fungus steps below, splayed buttress roots in water",
+   "ours": [
+    2.7,
+    5,
+    6.5,
+    8.6
+   ],
+   "render": 1,
+   "says": "Study richer: door deck, fungus step cluster, deeply splayed knotted roots with moss. Ours roots are smooth broad fins; no fungus steps.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "deck with stout posts, diagonal log braces, hanging moss",
+   "ours": [
+    4.8,
+    4.8,
+    6.6,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: chunky worn planks, stout posts, hanging moss, heavy braces. Ours planks edge-on and thin, posts slender, moss flat cards.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "d4c60fe204a23986ae8f33cc20053e34c30722c953a79230978b53194e290ec1"
+}

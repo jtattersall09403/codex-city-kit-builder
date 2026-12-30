@@ -1,0 +1,172 @@
+{
+ "study_sha": "44f50b2871fac05a950bf3d2478f889c9f64cf3e137021facf295f902f07fb6e",
+ "renders": [
+  "hung-guest.jpg"
+ ],
+ "renders_sha": [
+  "2086d5c1b1251a1bfcf7ef78a00c98af23c8ea972d9a0acfa8d57b04cf7f8d86"
+ ],
+ "whole": {
+  "says": "Study richer: tiled wall, no window opening, no cloak or satchel, bare stool, hammock a solid trough, stray black slivers.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "round rod wicker with moss, two full flowering herb bunches, lashed post, net hammock end, green outside through gaps",
+   "ours": [
+    1.5,
+    0,
+    3.5,
+    3
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; herb bunches are brown twig fans without leaf or flower.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "zigzag-laced hide window, slung net hammock, lantern",
+   "ours": [
+    0,
+    0,
+    5,
+    4.5
+   ],
+   "render": 1,
+   "says": "Study richer: hammock is a stiff solid woven trough, not an open slung net; window has no zigzag lacing; wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "lantern, laced window, two herb bunches, long charm string of shells and stones",
+   "ours": [
+    4.5,
+    0,
+    7.8,
+    3.5
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; no zigzag lacing; herbs are thin straw tufts. Charm strings are equal.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "lashed curved post, rod wicker with moss, two leafy herb bunches, peg rail",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "says": "Study richer: wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; no leafy herbs (straw tassels), no peg rail.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "open window onto green, sill rails, lashed post, mossy wicker, chest top",
+   "ours": [
+    0,
+    3,
+    2.5,
+    6.6
+   ],
+   "render": 1,
+   "says": "Study richer: no window opening with sill rails and green beyond; blank tiled wall under the hammock trough.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "window opening, laced hide panel, bed head with pillow, bench post",
+   "ours": [
+    2.5,
+    3.2,
+    5,
+    7
+   ],
+   "render": 1,
+   "says": "Study richer: no window opening beside the hide panel; no zigzag lacing; wicker tile.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "bed with green blanket, folded cloth, laced window, hanging cloak",
+   "ours": [
+    4,
+    4.8,
+    7.3,
+    7.4
+   ],
+   "render": 1,
+   "says": "Study richer: no hanging cloak, no folded cloth; blanket is a smooth salmon slab; no lacing.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "cloak and leather satchel on peg rail, lit candle on shelf, lashed post",
+   "ours": [
+    7.6,
+    2.8,
+    10,
+    7
+   ],
+   "render": 1,
+   "says": "Study richer: no cloak, satchel or candle; shelf holds broken-looking pink faceted shapes on sticks.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "iron-banded chest, angled post, rod wicker, planks",
+   "ours": [
+    0,
+    6,
+    3,
+    9.5
+   ],
+   "render": 1,
+   "says": "Chest is a stand-in (not counted); wicker is a flat regular tile of dashes and spindles on black, no woven rods or moss; dark slivers on the floor.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "chest, planks with dappled light, mat with border stripes and diamonds",
+   "ours": [
+    1.8,
+    6.5,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "says": "Study cleaner: mat lacks the stripes and diamonds; black spike fringe and dark slivers litter floor.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "bench, planks, patterned green mat",
+   "ours": [
+    4.5,
+    6.5,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "says": "Study cleaner: no mat pattern; black spike fringe; slivers lie on mat and boards.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "stool with bowl, jug, cup and fruit dish",
+   "ours": [
+    7.3,
+    7.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "Study richer: stool is bare, no bowl, jug, cup or fruit; rim faceted.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "86591473466cd1483c99096fb7d8c02df0f4833f3855b2f1a3e177345efd1561"
+}

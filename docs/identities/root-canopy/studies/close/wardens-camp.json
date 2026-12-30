@@ -1,0 +1,172 @@
+{
+ "study_sha": "0906ac255f6c7dad31e994056d271cdfd0daa7cd25cc204319d027aea9b24d1f",
+ "renders": [
+  "wardens-camp.jpg"
+ ],
+ "renders_sha": [
+  "13f7b2cac7d5e55c05f88b1dfa772f1302b5168280755c826546aec96b602f29"
+ ],
+ "whole": {
+  "verdict": "short",
+  "says": "Ground is bare pale sand, not littered mud with grass; no cook fire; thatch is flat cards."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "overhanging leaves, sky, roof corner",
+   "ours": [
+    0,
+    0,
+    2.6,
+    2.6
+   ],
+   "render": 1,
+   "says": "Trunk, limb and leaves overhead; fuller than the study.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A2",
+   "shows": "roof end with crossed ties, ridge sheaf finial, leafy boughs with moss",
+   "ours": [
+    2.3,
+    0,
+    5,
+    3.6
+   ],
+   "render": 1,
+   "says": "Study thatch is shaggy with a ragged edge and twisted rope ties; ours is flat straw cards with straight cut edges and bare sticks for ties.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "big furrowed trunk with limbs and moss, second finial, lashed thatch ridge",
+   "ours": [
+    5.4,
+    0,
+    7.6,
+    3
+   ],
+   "render": 1,
+   "says": "Trunk and finial are as good; ours ridge has no lashed lattice.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "leaf boughs and sky",
+   "ours": [
+    8,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "says": "Sky, a far bough and the roof tip.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "B1",
+   "shows": "green and straw zigzag screen on posts, wattle fence, grass, sheaf",
+   "ours": [
+    5.6,
+    4.2,
+    7.3,
+    6.8
+   ],
+   "render": 1,
+   "says": "Screen weave is detailed but its zigzag is faint beside the study's green on straw; no wattle fence behind it.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "shaggy thatch tiers with ties, lashed poles, lantern on hooked post",
+   "ours": [
+    2.6,
+    3,
+    5.6,
+    7.4
+   ],
+   "render": 1,
+   "says": "Study's thatch hangs in deep ragged tiers; ours is thin flat bands.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "thatch swept up over the doorway, tied-back curtain, reed wall, baskets, stones",
+   "ours": [
+    4.4,
+    3.6,
+    7.4,
+    7
+   ],
+   "render": 1,
+   "says": "Study's eave rolls in thick tiers over an open door, with baskets and stones; ours is flat card thatch and the screen blocks the doorway (curtain not counted).",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "thatch hut end, ferns, grass, reeds to the water",
+   "ours": [
+    7.4,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "says": "Study has ferns and thick grass and reeds round the hut end; ours is bare sand with one stiff frond clump and two stooks.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "half-made great basket, mat, trough of rushes, knife, rope coils, pot on tripod",
+   "ours": [
+    0,
+    5.8,
+    4,
+    9.9
+   ],
+   "render": 1,
+   "says": "Great basket is as good; no trough of rushes, knife, rope coils, grass or cook pot; ground is bare pale sand.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "tripod, cook pot, fire with stones, straw litter, rope coils, sheaf",
+   "ours": [
+    1.2,
+    6.5,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "says": "No tripod, cook pot, stones or embers: the hearth is a smooth tan lump; no rope coils; litter is sparse black sticks, not straw.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "trodden mud with straw, puddles, grass tufts, rope, bundle",
+   "ours": [
+    5,
+    6.4,
+    8,
+    10
+   ],
+   "render": 1,
+   "says": "Study ground is cracked mud, straw, moss and tufts; ours is flat speckled sand (the goods on it are plentiful).",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "grass tufts, puddle, fern, ground cover, root",
+   "ours": [
+    7.6,
+    6.2,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "Study has tufts, ground cover and a rooted fern; ours is bare sand with fronds and leaf cards floating without a stem by the table.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "ed676d34d8269a998a87f3b678cd110909f4889f5e8b5bf69bc8a90137a5eab4"
+}

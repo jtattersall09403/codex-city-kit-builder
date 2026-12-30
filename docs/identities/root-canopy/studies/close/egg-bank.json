@@ -1,0 +1,172 @@
+{
+ "study_sha": "503e06f25fdf7006d22f75d9df07f359bfb60a4113fba1b0fb68d7d8b70f2c59",
+ "renders": [
+  "egg-bank.jpg"
+ ],
+ "renders_sha": [
+  "d0e03ef90b2d746f2331df3d32bccd4c8496f5ec99c956d9d37249b94cba7730"
+ ],
+ "whole": {
+  "verdict": "short",
+  "says": "Structures match; ours water margins are bare and straight, with no roots, lily pads or thick reeds, and the right-hand yard is nearly empty of goods."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "conifer boughs and smoke above the lodge's smoke-hole poles",
+   "ours": [
+    0,
+    0.8,
+    2.5,
+    4
+   ],
+   "render": 1,
+   "says": "Far pines and smoke, both left out by the row.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "A2",
+   "shows": "tall mossed trunk with leaf pads and moss, far pines",
+   "ours": [
+    1.6,
+    0,
+    4,
+    4
+   ],
+   "render": 1,
+   "says": "Trunks, leaf pads and moss are the same; only the far pines differ.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A3",
+   "shows": "two tall trunks with leaf pads and hanging moss behind the arch rail",
+   "ours": [
+    3.6,
+    0.4,
+    6.4,
+    4
+   ],
+   "render": 1,
+   "says": "Trunks, limbs, pads, moss and arch rail are as full.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A4",
+   "shows": "leaf pads, a pine and sky",
+   "ours": [
+    7,
+    0,
+    9,
+    4
+   ],
+   "render": 1,
+   "says": "A far pine and sky.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "B1",
+   "shows": "round withy lodge: woven wall, ropy ribs, hide door, amber panes, lantern, carved post",
+   "ours": [
+    0,
+    2.6,
+    3.2,
+    6.6
+   ],
+   "render": 1,
+   "says": "Lodge is as built, but its doorway lacks the study's hide curtain and the small lit lantern by the post.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "living arch foot: ropy bark, ivy, fern, stair rail, reeds at bank",
+   "ours": [
+    3,
+    3.6,
+    5.2,
+    6.8
+   ],
+   "render": 1,
+   "says": "Arch foot is as good; the bank below is a smooth bare slope with no reeds or fern clumps.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "arched root with moss, ferns, ivy trails, hanging rootlets, plank treads",
+   "ours": [
+    4.6,
+    3,
+    8,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study's ferns stand off the arch in thick clumps with dense ivy trails; ours are small flat leaf cards. Rootlets and bark are as good.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "thatch house, fish rack, fire, pot, fish traps, moss-grown root mound, ferns",
+   "ours": [
+    7.8,
+    3.4,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "says": "Study shows fish on the rack, fire, clay pot and woven traps; ours rack is bare, no fire or pot in sight, one tall fern clump covers the yard.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "earth bank with bare tangled roots, lily pads, post",
+   "ours": [
+    0,
+    6,
+    2.4,
+    8.6
+   ],
+   "render": 1,
+   "says": "Study's bank has tangled bare roots and lily pads; ours is a smooth sand mound with flat leaf tufts.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "rope bridge over moored dugout, lily pads, reeds",
+   "ours": [
+    3,
+    6.6,
+    5.2,
+    8.4
+   ],
+   "render": 1,
+   "says": "Boat and bridge are as good; no lily pads or reeds beside the boat.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "plank bridge with pole rail, lily pads, roots at the edge",
+   "ours": [
+    4.4,
+    6.6,
+    7,
+    8.8
+   ],
+   "render": 1,
+   "says": "Bridge is as good; no lily pads and no roots at the near edge.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "plank bridge, reeds, fern, lily pads, roots and driftwood on the near bank",
+   "ours": [
+    7,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "Study has reeds, lily pads, gnarled roots and driftwood under the bridge; ours is a straight hard-edged sand bank with no roots.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "91475fe8bb168b1e83babb5961329958495f08502ade6628fb6ca1ccfaabfd3e"
+}
