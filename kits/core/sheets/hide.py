@@ -216,7 +216,7 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
         g = np.random.default_rng(look.seed+31); wx, wy = 26*noise(look.seed+911, 3, 30, 1.3, shape=(N, n)), 26*noise(look.seed+912, 3, 30, 1.3, shape=(N, n))
         k = max(1, round(look.sewn)); Q = np.array([((i+.5*(j % 2)+g.uniform(.15, .85))*w/1.5, (j+g.uniform(.2, .8))*t/k) for i in range(-1, 6) for j in range(-1, 2*k+1)])
         d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(N, n).astype('f4'); i0 = i[:, 0].reshape(N, n)
-        seam, rim, each = np.exp(-(far/3.2)**2), np.exp(-far/26.), g.uniform(.62, 1.08, len(Q)).astype('f4')[i0]
+        seam, rim, each = np.exp(-(far/4.6)**2), np.exp(-far/34.), g.uniform(.34, 1.12, len(Q)).astype('f4')[i0]
         along = np.sin((xx+yy)*.17+3*wob)*np.sin((xx-yy)*.17-3*wob); seam = np.maximum(seam, ((far < 11) & (along > .52)).astype('f4')*.85)
         c = mix(c, lin(look.dark), (.55*rim+.30*(1.1-each)).clip(0, .8)); h = h+.0022*rim-.003*seam
     c = mix(c, lin(look.paint), M*.93)

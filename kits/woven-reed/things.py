@@ -96,7 +96,7 @@ def _rice(m, P):
 def _face(k):
     def f(m, P):
         import lived as L
-        m.add(L.mask(P, k, (.40, .44, .38, .46, .42, .40)[k]))
+        m.add(L.mask(P, k, (.54, .60, .50, .62, .56, .52)[k]))
     return f
 
 

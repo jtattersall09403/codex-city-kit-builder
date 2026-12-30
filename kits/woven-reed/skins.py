@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from lite import craft
+from lite import cover, craft  # noqa: E402
 
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
@@ -75,10 +75,15 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
         W = np.array(W)
         o = np.asarray(out((us[i]+us[i+1])/2, ts[1]), float)
         m.grid(F.mat, W, np.array(UV), np.array(c), True, flip=bool(np.cross(W[1, 2]-W[1, 1], W[2, 1]-W[1, 1]) @ o < 0))
+        for _ in range(int(g.random() < .55)+int(g.random() < .30)):          # reed that has worked loose, and hangs by one end
+            j = int(g.integers(1, len(ts)-1))
+            p, w_ = W[j, 1]*.5+W[j, 2]*.5+o*.012, unit(W[j, 2]-W[j, 1])*g.uniform(.06, .12)
+            d = unit(W[j-1, 1]-W[j, 1])+unit(w_)*g.uniform(-.35, .35)
+            cover.fringe(m, p-w_, p+w_, unit(d if d[2] < 0 else -d), g.uniform(.22, .55), o, F, np.asarray(c[j][1])*g.uniform(.9, 1.9), g)
     return m
 
 
-def wicker(m, S, out, P, age=.2, seed=0, course=.21, stake=.36, deep=.050, two=.30, patches=(), foot=0.):
+def wicker(m, S, out, P, age=.2, seed=0, course=.185, stake=.40, deep=.050, two=.30, patches=(), foot=0.):
     """two: how much darker every fourth course is. patches: (u, t, how wide, how high) in metres, mended with this year's cane."""
     F, g = P.fibre, np.random.default_rng(seed+9)
     U, a, T, b = _measure(S, .35)
@@ -244,33 +249,55 @@ BEASTS = dict(fish=[[(-.42, 0), (-.15, .20), (.18, .17), (.36, 0), (.18, -.17), 
 
 
 def band(m, S, out, P, t0, t1, seed=0, n=None, tones=None, off=.012, plain=False):
-    """A border right round a wall between the heights t0 and t1: a line below and above, teeth that point inwards, small beasts in the field. plain: no beasts."""
-    from shapely import Polygon
+    """A border painted right round a clay wall between the heights t0 and t1: a broad line over it and under it, a field between with a hill to every second bay and
+    small people, fish, birds and boats walking round it. The paint is thin, on the wall's own clay, and has flaked. plain: no beasts."""
+    from dataclasses import replace
+
+    from shapely import Polygon, union_all
     from paint import _face
     g = np.random.default_rng(seed+41)
     U, a, T, b = _measure(S, (t0+t1)/2)
     L, H = a[-1], (t1-t0)*b[-1]
     C = tones or (P.paints[:-1] if P.paints else ((.78, .40, .24), (.90, .80, .58), (.34, .24, .18)))
-    dark = P.paints[-1] if P.paints else (.10, .07, .05)
-    n = n or max(8, round(L/.42))
+    C = [np.asarray(C[k % len(C)], float) for k in range(6)]
+    red, teal, gold, plum, blue = C[0], C[1], C[2]*.5+V(.80, .66, .40)*.5, C[3], C[4]
+    thin = craft.Stock(P.skin.mat, {**P.skin.rows, "hide": P.skin.rows["bone"]}, P.skin.metres)          # the smoothest pale row of the sheet, with fine cracks
+    Q = replace(P, skin=thin)
+    n = n or max(6, round(L/.62))
     X = lambda x, y: (x/L, t0+(t1-t0)*y)
-    put = lambda q, c, d: _face(m, P, S, out, [X(*p) for p in q], np.asarray(c, float)*g.uniform(.72, 1.02), off+d, int(g.integers(9999)))
+    chips = union_all([Polygon([(x+r*k*1.5*math.cos(q), y+r*k*math.sin(q)/H) for q, k in zip(np.linspace(0, TAU, 9)[:-1], g.uniform(.4, 1.2, 8))]).buffer(0) for x, y, r in zip(g.uniform(0, L, 5*n), g.uniform(0, 1, 5*n), g.uniform(.008, .040, 5*n))])
+    def put(q, c, d):
+        for r in getattr(Polygon(q).buffer(0)-chips, "geoms", None) or [Polygon(q).buffer(0)-chips]:
+            if r.geom_type == "Polygon" and r.area > 1e-5:
+                _face(m, Q, S, out, [X(*p) for p in list(r.exterior.coords)[:-1]], np.asarray(c, float)*g.uniform(.86, 1.02), off+d, int(g.integers(9999)))
+    e = lambda x, y, rx, ry, k=9, a0=0.: [(x+rx*math.cos(q+a0), y+ry*math.sin(q+a0)/H) for q in np.linspace(0, TAU, k+1)[:-1]]
+    def person(x, y, s, c):
+        put([(x-.055*s, y-.17*s/H), (x+.055*s, y-.17*s/H), (x+.028*s, y+.07*s/H), (x-.028*s, y+.07*s/H)], c, .007)          # a robe, two arms, a head
+        put([(x-.026*s, y+.055*s/H), (x-.085*s, y+.005*s/H), (x-.075*s, y-.012*s/H), (x-.02*s, y+.03*s/H)], c, .007)
+        put([(x+.026*s, y+.055*s/H), (x+.095*s, y+.075*s/H), (x+.092*s, y+.055*s/H), (x+.02*s, y+.03*s/H)], c, .007)
+        put(e(x, y+.105*s/H, .026*s, .030*s, 7), c, .007)
+    def fish(x, y, s, c, d):
+        q = [(-.15, 0), (-.08, .036), (.0, .048), (.08, .036), (.13, .006), (.19, .046), (.175, 0), (.19, -.046), (.13, -.008), (.07, -.034), (-.01, -.042), (-.09, -.028)]
+        put([(x+d*u*s, y+v*s/H) for u, v in q], c, .007)
+        put([(x+d*(-.02)*s, y+.044*s/H), (x+d*.05*s, y+.078*s/H), (x+d*.055*s, y+.036*s/H)], c, .007)
     for i in range(n):
-        x0, x1 = L*i/n+.004, L*(i+1)/n-.004
-        put([(x0, .13), (x1, .13), (x1, .87), (x0, .87)], C[2 % len(C)] if len(C) > 3 else C[1], .0)
-        put([(x0, 0), (x1, 0), (x1, .12), (x0, .12)], C[0], .001)
-        put([(x0, .88), (x1, .88), (x1, 1), (x0, 1)], C[4 % len(C)] if len(C) > 4 else C[0], .001)
-        put([(x0, .13), (x1, .13), ((x0+x1)/2, .36)], C[(1+i) % 2*4 % len(C)], .004)
-        put([(x0, .87), ((x0+x1)/2, .66), (x1, .87)], C[(i % 2)*3 % len(C)], .004)
-        if not plain:
-            k = ("fish", "reader", "fish", "heron", "boat", "fish")[(i+seed) % 6]
-            s, c = H*.58, (x0+x1)/2+(x1-x0)/2
-            for q in BEASTS[k]:
-                q = [(c+x*s*(1 if i % 4 < 2 else -1), .5+y*.52) for x, y in q]
-                q = Polygon(q).buffer(0)
-                if q.geom_type == "Polygon":
-                    put(list(q.exterior.coords)[:-1], np.asarray((dark, C[0], dark, C[3 % len(C)])[(i+seed) % 4])*(1. if (i+seed) % 2 == 0 else .55), .008)
-            for j, (u, v) in enumerate(((-.32, .44), (.30, .56), (.02, .47))):          # and between the beasts, small things that fly and swim
-                x, y, r = (x0+x1)/2+u*(x1-x0)*.5, v, .022+.008*(j % 2)
-                put([(x-r, y), (x, y-r*.7/H), (x+r, y), (x, y+r*.7/H)], C[(i+j) % len(C)], .006)
+        x0, x1 = L*i/n, L*(i+1)/n
+        w, c = x1-x0, (x0+x1)/2
+        put([(x0, .16), (x1, .16), (x1, .80), (x0, .80)], gold, .0)
+        put([(x0, .0), (x1, .0), (x1, .15), (x0, .15)], blue, .001)
+        put([(x0, .86), (x1, .86), (x1, 1), (x0, 1)], red, .001)
+        put([(x0, .81), (x1, .81), (x1, .85), (x0, .85)], teal, .001)
+        if i % 2 == 0:                                      # a hill, and the sky let down on both sides of it
+            put([(c-.15, .165), (c+.15, .165), (c, .66)], red, .003)
+            for s_ in (-1, 1):
+                put([(c+s_*.10, .795), (c+s_*.24, .795), (c+s_*.17, .55)], teal, .003)
+        if plain:
+            continue
+        for j, u in enumerate((-.34, .34) if i % 2 == 0 else (-.30, .02, .33)):
+            k, x, t = (i*3+j+seed) % 5, c+u*w, (red, blue*1.3, plum, red, teal*.8)[(i*2+j) % 5]
+            if k in (0, 3): person(x, .44, H*1.35, t)
+            elif k in (1, 4): fish(x, .48+.06*(j % 2), .62*H/.4, t, 1 if i % 4 < 2 else -1)
+            else:
+                for q in BEASTS["boat" if (i+j) % 2 else "heron"]:
+                    put([(x+a_*H*.42, .46+b_*.42) for a_, b_ in q], t, .007)
     return m

@@ -56,7 +56,7 @@ def profile(kind, t):
     if kind == "cone":                                      # a little hollow under the tip, a little full at the foot
         return (1-t)**1.02*(1+.12*math.sin(math.pi*t)), t
     if kind == "basket":                                    # an upturned creel: out to the shoulder, then drawn in
-        x = 1+.16*math.sin(min(1, t/.52)*math.pi)*(t < .52)
+        x = 1-.05*math.sin(min(1, t/.18)*math.pi)*(t < .18)+.21*math.sin(max(0., min(1, (t-.10)/.46))*math.pi)
         return x*(1-max(0, (t-.40)/.60)**2.2)**.62, t
     if kind == "quill":                                     # slender, drawn in above the foot, flared at the lip
         lip = .84                                           # past the lip a low roof closes it
@@ -540,7 +540,7 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
     So, _ = path.skin(sec, lift, slump, seed)
     if ridge and skin in ("thatch",) and not slope:
         q = [So(u, .5)-Z*.05 for u in np.linspace(-.0, 1, 2*path.bays+1)]
-        cover.ridge(m, q, P.fibre, r=.20, col=1., seed=seed, tie=1.1)
+        cover.ridge(m, q, P.fibre, r=.27, col=1., seed=seed, tie=1.1)
         for rows in m.parts[P.fibre.mat][-(len(q)*40):]:
             pass
     if bands:
@@ -550,6 +550,14 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
         if skin == "thatch":                                # and two lines along, each a withy rope that dips between the bands
             for s in ((.17, .33, .67, .83) if not slope else (.35, .7)):
                 craft.rope(m, [So(u, s)+Z*(.02 if i % 2 == 0 else -.03) for i, u in enumerate(np.linspace(0, 1, 2*path.bays+1))], .024, P.fibre, "rope", sides=4, col=.8, tail=False)
+    if under and not slope:                                 # open at an end: the frame inside it, and what ties it
+        Si, _ = path.skin(sec, -.16 if skin == "thatch" else -.07)
+        for i in range(path.bays*2+1):
+            rib(m, P, hoop(Si, min(max(i/(2*path.bays), .02), .98), 13), .070 if i % 2 == 0 else .045, "reed" if i % 2 == 0 else "pole", seed+60+i, min(1, age+.2), dim=.55)
+        for s in (.18, .34, .50, .66, .82):
+            q = [Si(u, s)+(Si(u, .5)-Si(u, s))*.03 for u in np.linspace(.02, .98, 2*path.bays+1)]
+            for a, b in zip(q, q[1:]):
+                works.pole(m, a-unit(b-a)*.06, b+unit(b-a)*.06, .030, P.wood, sides=5, caps=(False, False), seed=seed+int(s*40), col=.40)
     for e, (u, look) in enumerate(((0., -1), (1., 1))):
         if ends[e]:
             gable(m, P, path, u, ends[e], look, sec, age, seed+20+e, skin=skin)

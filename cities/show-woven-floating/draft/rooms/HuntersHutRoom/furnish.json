@@ -2,7 +2,7 @@
  "things": [
   {"id": "supper", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "two hunters", "amount": "few", "items": ["Here There Be Monsters - Curse of Cipactli.esp:43AECC", "King of the Murkmire.esp:000867", "Skyrim.esm:01397E", "Here There Be Monsters - Curse of Cipactli.esp:36F368"], "why": "a joint, a knife and a claw they are carving"},
   {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack-spot"}, "why": "salt for the hides", "pose": [0.0, 1.034, -0.003, 3.1416], "form": "ware:TiedSack"},
-  {"id": "jar", "piece": "murk jar", "role": "store", "put": {"fills": "jar-spot"}, "why": "water", "pose": [0.775, -0.423, -0.004, 1.0706], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "jar", "piece": "murk jar", "role": "store", "put": {"fills": "jar-spot"}, "why": "water", "pose": [1.485, -0.811, 0.0, 1.0706], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "basket", "piece": "small lidded basket", "role": "store", "put": {"fills": "basket-spot"}, "why": "feathers and gut", "pose": [-1.496, -0.801, -0.001, 5.2038], "form": "ArgoniaOwn.esp:0F70D1"}
  ],
  "left_free": [{"id": "floor", "at": "zone:A", "why": "there is room for two men and no more"}]}

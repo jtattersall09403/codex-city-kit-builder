@@ -63,6 +63,18 @@ def build():
     d = np.array([12.4, 4.4, 0])
     ld = math.pi+.12
     sc.put("ShellDome", W.round_(P, **SHELL, skin="shell", doors=(0.,), windows=((2.3, 1.7), (-2.3, 1.7)), age=.15, seed=2, bays=9), d+[0, 0, DECK], ld, "a dome scaled with waste shell", big=True)
+    grown = mesh.Mesh()                                     # no two shells alike: great ones, broken ones, and what the damp has grown between them
+    T_, g_s = W.Turn(SHELL["r"], SHELL["h"], "dome"), np.random.default_rng(12)
+    for i in range(74):
+        a_, z_ = g_s.uniform(0, TAU), g_s.uniform(.25, 3.7)
+        if abs(math.remainder(a_, TAU)) < .34 or min(abs(math.remainder(a_-q, TAU)) for q in (2.3, -2.3)) < .24 and 1.0 < z_ < 2.5:
+            continue
+        t_ = T_.height(z_)
+        o_ = T_.out(a_, t_)
+        TH.valve(grown, P, T_.at(a_, t_, .22), o_+[0, 0, g_s.uniform(-.1, .5)], np.array([g_s.uniform(-.5, .5), g_s.uniform(-.5, .5), -1.]), g_s.uniform(.10, .27), i, np.array((.92, .80, .68))*g_s.uniform(.40, 1.05))
+    TH.moss_on(grown, P, [T_.at(q, .02, .26) for q in np.linspace(.4, TAU-.4, 30)], 60, 4, (.12, .34))
+    TH.moss_on(grown, P, [T_.at(q, T_.height(1.1+.5*math.sin(q*5)), .26) for q in np.linspace(.5, TAU-.5, 30)], 34, 8, (.10, .26))
+    sc.put("ShellGrown", grown, d+[0, 0, DECK], ld, "great shells and moss on the dome", big=True)
     sc.put("ShellSkirt", skirt(P, SHELL["r"], DECK+.05, -2.5), d, .3, "the dome's wall, going down under the water", big=True)
     sc.door("shell-dome", type("q", (), dict(id="ShellRoom")), d+[0, 0, DECK]+spin(ld) @ W.door_at(SHELL["r"], SHELL["h"], "dome", 0.)[0], ld, "LeafMat", "ShellDome", "the small door strangers use")
     k = np.array([16.6, -3.6, 0])
@@ -77,6 +89,21 @@ def build():
     sc.put("RoofMat", F.shade(P, 3.2, 2.6, 2.5, 5), (-16.8, -.4, .56), .15, "mats on poles: a room in the sedge with no walls of its own")
     sc.put("BedRush", F.berth(P, 1.9, .9, .24, 4)[0], (-17.3, .1, .56), .2, "a low bed of cut rushes")
     sc.put("SedgeTable", F.low_table(P, 1.4, .66, .36, 6)[0], (-15.6, -1.0, .56), .5, "a low table for cutting and tying")
+    sc.put("StoresSedge", L_.cluster(P, 12, 5), (-15.2, .75, .56), 2.6, "what the mat-makers eat and drink from")
+    loom = mesh.Mesh()                                      # a mat half made, pegged out on the ground where its makers sit
+    W.torn_mat(loom, P, (0, 0), 0., 1.7, 1.0, .02, 4, 1.05)
+    for i in range(26):
+        x = -.82+.0656*i
+        cover.bundle(loom, [(x, .40, .03), (x+.01, .85, .035), (x+.03*math.sin(i*2), 1.25+.12*math.sin(i*5), .02)], [.011, .010, .004], P.fibre, tie=9, sides=4, rope=0, col=P.age(.1)*(.8+.3*(i % 3)/2), seed=i)
+    for x in (-1.0, 1.0):
+        works.pole(loom, (x, -.62, .04), (x, 1.05, .05), .030, P.wood, seed=3, sides=6)
+    works.pole(loom, (-1.08, .46, .06), (1.08, .46, .06), .026, P.wood, seed=5, sides=6)
+    sc.put("MatOnGround", loom, (-16.3, -.75, .56), .15, "a mat half woven, its warp still loose")
+    rail = mesh.Mesh()
+    rail.add(L_.pegs(P, 1.6, ("coil", "bag", "net", "gourd"), 6), (0, 0, 1.45))
+    for x in (-.85, .85):
+        works.pole(rail, (x, .06, -.2), (x, .04, 1.75), .040, P.wood, seed=4, sides=6)
+    sc.put("SedgeRail", rail, (-17.55, 1.05, .56), .15, "their tools on a rail")
     sc.put("SedgeCreel", F.creel(P, 1.0, .32, 3), (-18.0, -1.5, .56), 0., "a creel of marsh birds")
     sc.put("SheavesSmall", D.sheaves(P, 3, 2.0, 5), (-14.6, 1.4, .56), 1.4, "sedge tied for the mat-makers")
     sc.put("Stook", D.stook(P, 1.9, 3), (-3.6, 8.4, .52), .2, "reed stood up to dry")
@@ -220,6 +247,13 @@ def broken(P):
     T = W.Turn(2.6, 4.4, "dome")
     S, out = T.surface(0, TAU, 0, .30)
     cover.scales(m, lambda u, t: S(u, t*(.72+.28*math.sin(u*TAU*2+1)*math.sin(u*TAU*5))), P.skin, size=.46, seed=8, out=out, col=(.92, .92, .86), under=.30)
+    g = np.random.default_rng(21)                           # great shells among the small, some turned, some broken off short; and what grows in the wet between them
+    for i in range(46):
+        a_, z_ = g.uniform(0, TAU), g.uniform(.15, 2.7)
+        t_ = T.height(z_)
+        TH.valve(m, P, T.at(a_, t_, .20), T.out(a_, t_)+[0, 0, g.uniform(-.1, .5)], np.array([g.uniform(-.6, .6), g.uniform(-.6, .6), -1.]), g.uniform(.09, .30), i, np.array((.92, .80, .68))*g.uniform(.38, 1.05))
+    TH.moss_on(m, P, [T.at(q, .02, .26) for q in np.linspace(0, TAU, 30)], 70, 4, (.14, .40))
+    TH.moss_on(m, P, [T.at(q, T.height(1.0+.6*math.sin(q*4)), .26) for q in np.linspace(0, TAU, 40)], 44, 8, (.10, .30))
     for i in range(10):
         a = i*TAU/10
         k = (1, 1, .62, 1, 1, .45, .8, 1, 1, .7)[i]
@@ -317,7 +351,6 @@ def basket_room():
     m, ends = W.round_inside(P, **BASKET, skin="woven", doors=(-TAU/4,), windows=((2.0-TAU/4, 1.6), (-2.0-TAU/4, 1.6), (3.14-TAU/4, 3.4)), age=.22, seed=6, bays=10, floor=None, hoops=4)
     w = (.75, .35)
     A.round_floor(m, P, BASKET["r"]-.24, [w], .3, 6, mat=((-1.15, -.1), .95))
-    m.add(works.ladder(2.6, P.wood, P.fibre, w=.38, lean=.03, past=.7), (w[0]+.62, w[1], -1.9), TAU/4)
     r = Room("BasketRoom", "The basket hall", m, (2.2, 2.2), 4.4, "a grandmother and her sons", "home", "a fishing family lives over its own trap and goes down to it by a well", "tower-and-shell")
     r.door("basket-hall", *ends[0], "LeafMat", "out to the plank walk")
     for i, q in enumerate((.45, 2.70, 1.62)):

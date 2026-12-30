@@ -273,7 +273,7 @@ def lantern_room():
         r.bed(f"bunk{i+1}", P, k, 1.95, .82, .40, i, long=.55)
         r.bed(f"loft-bunk{i+1}", P, ("bark", "teal", "red", "bark")[i], 1.8, .74, .26, i+4, long=.6)
     for i, q in enumerate((1.78, 2.46, 3.14)):              # a hide between one sleeper and the next, tied back by day
-        m.add(F.curtain(P, 1.05, 2.05, i, open_=.30), W.spin(q)*3.86, q)
+        m.add(F.curtain(P, 1.05, 2.05, i, ("teal", "red", "teal")[i], open_=.30), W.spin(q)*3.86, q)
     hang = lambda q, z, d=1.13: W.spin(q)*(T.radius(zg)-d)+Z*z
     for i, (q0, q1, k) in enumerate(((1.55, 2.05, "cloth"), (2.55, 3.0, "cloth"), (3.65, 4.05, "herb"), (4.15, 4.6, "both"))):
         L_.line(m, P, hang(q0, zg+.90) if k == "cloth" else hang(q0, zg-.18), hang(q1, zg+.90) if k == "cloth" else hang(q1, zg-.18), k, 3+i)
@@ -324,6 +324,9 @@ def great_lamp(P):
     for a in (.4, .4+TAU/3, .4+2*TAU/3):
         craft.turned(m, W.spin(a)*.42, Z, [(0, .16), (.10, .12), (.24, .13), (.30, .10)], craft.Stock(P.earth, dict(all=(0, 1)), 3.), "all", sides=8)
     craft.turned(m, (0, 0, .28), Z, [(0, .22), (.05, .48), (.16, .60), (.24, .64), (.26, .60), (.20, .54), (.16, .02)], P.metal, row, sides=16)
+    for i in range(6):                                      # what burns in it
+        a = i*TAU/6+.3
+        works.pole(m, W.spin(a)*.50+Z*.50, W.spin(a+2.6)*.16+Z*.66, .045, P.wood, sides=6, seed=i, col=.10)
     for i in range(8):
         a = i*TAU/8
         craft.bent(m, [W.spin(a)*.62+Z*.42, W.spin(a)*.80+Z*1.05, W.spin(a)*.58+Z*1.75, W.spin(a)*.30+Z*2.05], .035, .035, P.wood, "beam1", up=(-math.sin(a), math.cos(a), 0), arris=.008, seed=i)
@@ -335,7 +338,7 @@ def great_lamp(P):
 
 
 def hull_store():
-    m = W.run_inside(P, [(-4.2, 0), (4.2, 0)], 5.2, 2.75, sec="loaf", skin="plank", ends=("door", "wall"), age=.55, seed=8, bays=5, ribs="pole", floor="boards")
+    m = W.run_inside(P, [(-4.2, 0), (4.2, 0)], 5.2, 2.75, sec="loaf", skin="plank", ends=("door", "wall"), age=.55, seed=8, bays=8, ribs="pole", floor="boards")
     r = Room("HullStore", "The store in the hull", m, (3.9, 1.9), 2.4, "the pilot's widow", "store", "spare hides hang here, and something is hidden behind a painted panel", "lantern-inn")
     r.door("store-ladder", (-4.1, 0), math.pi, "LeafAmber", "up the ladder to the inn", partner="inn-hatch")
     r.add(figure_screen(P), (3.55, .55, 0), TAU/4+.06)

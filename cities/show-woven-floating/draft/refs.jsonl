@@ -341,9 +341,6 @@
 {"id": "show-woven-floating/bdab956f3f0bb99b", "key": "ARGWfNeck", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the bones of its neck"}
 {"id": "show-woven-floating/d7460cbe761a2502", "key": "ARGWfRibCage", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the beast's ribs, standing outside its house"}
 {"id": "show-woven-floating/1091be2b96d0756b", "key": "ARGWfCampMud", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "trodden mud"}
-{"id": "show-woven-floating/2c731c993934d894", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-821.1, 13940.0, 44.8], "turn": -0.3, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
-{"id": "show-woven-floating/03b47f5592a28d89", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-996.7, 13893.1, 42.1], "turn": -2.6, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
-{"id": "show-woven-floating/c7e2cfa6288a62d6", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-641.4, 13704.6, 46.5], "turn": -1.1, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
 {"id": "show-woven-floating/7cc2debb331be6b3", "key": "ARGWfStoresCamp", "section": "leviathan-camp", "pos": [-405.0, 13689.9, 41.3], "turn": 1.037088, "scale": 1.0, "what": "pots and baskets by the door"}
 {"id": "show-woven-floating/18ddebcc1b997ee3", "key": "ARGWfSmallHide", "section": "leviathan-camp", "pos": [-453.5, 13799.4, 39.2], "turn": 0.737088, "scale": 1.0, "what": "a hide laced in a frame to dry"}
 {"id": "show-woven-floating/034732190a8d191a", "key": "ARGWfCreelCamp", "section": "leviathan-camp", "pos": [-549.6, 13783.3, 45.4], "turn": -0.0, "scale": 1.0, "what": "an eel trap"}
@@ -381,30 +378,37 @@
 {"id": "show-woven-floating/7526b657767bad6a", "key": "ARGWfLilies1", "section": "leviathan-camp", "pos": [-1078.0, 12810.0, 0.0], "turn": -1.7, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/ed3db07164a59af7", "key": "ARGWfLilies0", "section": "leviathan-camp", "pos": [1232.0, 14896.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/73fd41786d158fe3", "key": "ARGWfLilies1", "section": "leviathan-camp", "pos": [980.0, 15022.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
-{"id": "show-woven-floating/cf24781cad7c12c6", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [111.4, 13583.7, 164.5], "turn": -0.211392, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/4f86fabcd6ec515d", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [111.4, 13583.7, 164.5], "turn": -0.211392, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/b0adeccc8bf6b57d", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [395.9, 13656.4, 164.5], "turn": -0.203271, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/1afb341b38dca296", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [137.1, 13707.0, 164.5], "turn": 2.726915, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/5ff493d7b71a02b0", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [168.9, 13715.2, 164.5], "turn": 2.97208, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/88a4529f3227b305", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [224.9, 13729.5, 164.5], "turn": 2.913377, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/6c677f62c839d485", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [319.0, 13753.5, 164.5], "turn": 2.758651, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/9c6a6430e6afe3c9", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [375.5, 13767.9, 164.5], "turn": 3.085276, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/0ae18fc34286366b", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [183.3, 13620.8, 228.1], "turn": -0.252007, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/d224b047a23fadc0", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [222.9, 13630.9, 228.1], "turn": -0.287233, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/50fe2863e0d3f3ac", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [256.9, 13639.5, 228.1], "turn": -0.482381, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/350ce1bf0cb470d8", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [283.9, 13646.4, 228.1], "turn": -0.277548, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/d9d86a7dfdbb5d1a", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [292.6, 13728.1, 228.1], "turn": 3.109581, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/971cb3b2d9c7944e", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [102.4, 13618.8, 291.8], "turn": -0.19282, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/7f0c53fb349b22e1", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [133.3, 13626.7, 291.8], "turn": -0.412015, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/423ba78454e519d9", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [166.0, 13635.0, 291.8], "turn": -0.203002, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/11ed028d06b26740", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [206.3, 13645.3, 291.8], "turn": -0.483849, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/7a10ca8d4bbf665d", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [377.7, 13689.1, 291.8], "turn": -0.102511, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/024c6f7b98767ae6", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [405.3, 13696.1, 291.8], "turn": -0.409144, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/b77812dd67765103", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [151.3, 13673.3, 291.8], "turn": 2.847347, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/11c67dd1a17ce4ff", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [200.3, 13685.8, 291.8], "turn": 2.695902, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/0d706c66013f0702", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [145.6, 13592.4, 164.5], "turn": -0.341532, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/77c14a1a92f9814f", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [252.4, 13619.7, 164.5], "turn": -0.387782, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/88de9a10fc6097ee", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [281.1, 13627.0, 164.5], "turn": -0.235455, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/7d2993baa8cdef5d", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [343.0, 13642.8, 164.5], "turn": -0.339906, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/8869f05ee4571d64", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [395.9, 13656.4, 164.5], "turn": -0.203271, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/bfedcea447fd79e4", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [83.4, 13693.3, 164.5], "turn": 2.9225, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/d29348225bd2db0a", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [168.9, 13715.2, 164.5], "turn": 2.97208, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/176f70505d924bae", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [224.9, 13729.5, 164.5], "turn": 2.913377, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/01930949c5825abb", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [263.8, 13739.4, 164.5], "turn": 2.949045, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/955aab0ac0f8c5b5", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [183.3, 13620.8, 228.1], "turn": -0.252007, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/d2c657cd37b89817", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [222.9, 13630.9, 228.1], "turn": -0.287233, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/b88f720d3e0fdc5e", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [283.9, 13646.4, 228.1], "turn": -0.277548, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/486d5307b2fce9a4", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [397.7, 13675.5, 228.1], "turn": -0.055184, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/ce54cdc44948b554", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [292.6, 13728.1, 228.1], "turn": 3.109581, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/65b0cc5a1f2aa3e9", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [357.9, 13744.8, 228.1], "turn": 2.744715, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/e45c9ae04ee11563", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [381.9, 13750.9, 228.1], "turn": 2.834279, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/9bddd52c40b04009", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [102.4, 13618.8, 291.8], "turn": -0.19282, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/01b037d326936c22", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [133.3, 13626.7, 291.8], "turn": -0.412015, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/e0af9ec20dcfa25f", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [166.0, 13635.0, 291.8], "turn": -0.203002, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/83cd477ee3ce0e67", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [274.9, 13662.8, 291.8], "turn": -0.279689, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/3dce633184cc099d", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [377.7, 13689.1, 291.8], "turn": -0.102511, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/41ecbbfea482eda4", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [92.3, 13658.3, 291.8], "turn": 3.019263, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/476a165ea3f890ca", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [200.3, 13685.8, 291.8], "turn": 2.695902, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/b683576231af3d5c", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [260.7, 13701.3, 291.8], "turn": 2.78634, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/102ee902857f72d0", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [296.8, 13710.5, 291.8], "turn": 3.007721, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/8dcbdfa37bad1ea0", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [388.8, 13734.0, 291.8], "turn": 3.064837, "scale": 1.0, "what": "taken from where it hangs"}
@@ -415,49 +419,49 @@
 {"id": "show-woven-floating/5d67c2b1fae04ff5", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [151.6, 13612.7, 228.1], "turn": -0.225292, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/d1a84ede067a14cf", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [337.6, 13660.1, 228.1], "turn": -0.463583, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/fd1d3839dda406fa", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [374.4, 13669.6, 228.1], "turn": -0.148313, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/a989c001308225ea", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [87.8, 13675.8, 228.1], "turn": 2.982396, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/853fe43000bc2f20", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [111.8, 13681.9, 228.1], "turn": 2.958573, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/d2f9063f1c61a321", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [144.1, 13690.1, 228.1], "turn": 3.067611, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/5a3e45f6a46526cd", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [170.8, 13697.0, 228.1], "turn": 2.990441, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/59dcfc2e9de84e64", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [204.7, 13705.6, 228.1], "turn": 2.686776, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/efbfd10c4b7c716c", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [259.6, 13719.7, 228.1], "turn": 3.037063, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/865c03474b353ef5", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [318.9, 13734.8, 228.1], "turn": 2.807247, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/333729a1380af504", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [310.5, 13671.9, 291.8], "turn": -0.274346, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/11fbba2399996b28", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [338.7, 13679.1, 291.8], "turn": -0.001593, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/52ec89c6925b830a", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [126.7, 13667.0, 291.8], "turn": 2.792931, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/6508fe49634005b9", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [227.6, 13692.8, 291.8], "turn": 2.946289, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/1afb341b38dca296", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [137.1, 13707.0, 164.5], "turn": 2.726915, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/6c677f62c839d485", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [319.0, 13753.5, 164.5], "turn": 2.758651, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/9c6a6430e6afe3c9", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [375.5, 13767.9, 164.5], "turn": 3.085276, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/50fe2863e0d3f3ac", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [256.9, 13639.5, 228.1], "turn": -0.482381, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/19715b446bd03404", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [87.8, 13675.8, 228.1], "turn": 2.982396, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/36d12dcd6a682400", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [111.8, 13681.9, 228.1], "turn": 2.958573, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/335a94f730914036", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [170.8, 13697.0, 228.1], "turn": 2.990441, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/6378e663ec6f4cc5", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [318.9, 13734.8, 228.1], "turn": 2.807247, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/11ed028d06b26740", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [206.3, 13645.3, 291.8], "turn": -0.483849, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/024c6f7b98767ae6", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [405.3, 13696.1, 291.8], "turn": -0.409144, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/fbf51b3d699944c6", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [126.7, 13667.0, 291.8], "turn": 2.792931, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/b77812dd67765103", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [151.3, 13673.3, 291.8], "turn": 2.847347, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/10887d29069e74e3", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [324.4, 13717.5, 291.8], "turn": 2.993883, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/f2ef2557dd23fef4", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-421.3, 14603.6, 164.7], "turn": 0.388608, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/10634bca0cdc7fbc", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [324.4, 13717.5, 291.8], "turn": 2.993883, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/e03027f827572319", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-421.3, 14603.6, 164.7], "turn": 0.388608, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/b361b1ea84256fcb", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-145.4, 14502.9, 164.7], "turn": 0.396729, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/48bb738ba0eb2ef3", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-330.4, 14690.9, 164.7], "turn": -2.956271, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/7e8455d4298f77c7", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-299.6, 14679.6, 164.7], "turn": -2.711105, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/28911669bd4560b1", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-245.3, 14659.8, 164.7], "turn": -2.769808, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/8fcb859adf5bddc3", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-154.1, 14626.5, 164.7], "turn": -2.924534, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/79142b9372525339", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-99.3, 14606.5, 164.7], "turn": -2.597909, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/83e70d307f5f244e", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-341.0, 14593.5, 228.4], "turn": 0.347993, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/aee1d1aadf5e8ee0", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-302.6, 14579.5, 228.4], "turn": 0.312767, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/1301e967b0984a4f", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-269.7, 14567.5, 228.4], "turn": 0.117619, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/c90e4aa212d6a044", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-243.5, 14557.9, 228.4], "turn": 0.322452, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/d94bc40bf9f1d78a", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-190.2, 14620.4, 228.4], "turn": -2.573605, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/aad053cf473c0fc3", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-408.9, 14637.6, 292.0], "turn": 0.40718, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/ac349fc2ad6410fb", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-378.9, 14626.6, 292.0], "turn": 0.187985, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/85e02418ab74a01c", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-347.2, 14615.1, 292.0], "turn": 0.396998, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/fbd26f7e40f6544b", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-308.2, 14600.8, 292.0], "turn": 0.116151, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/601a378edbf43f20", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-142.0, 14540.1, 292.0], "turn": 0.497489, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/bd0bcc2a27b4deab", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-115.2, 14530.4, 292.0], "turn": 0.190856, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/3fe84c634a6c04a9", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-337.8, 14655.0, 292.0], "turn": -2.835838, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/d14fedc85ab516ca", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-290.2, 14637.7, 292.0], "turn": -2.987283, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/4d94b5c8faa78a0c", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-388.1, 14591.5, 164.7], "turn": 0.258468, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/9e778bbd4aa8730c", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-284.6, 14553.7, 164.7], "turn": 0.212218, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/4f186cf7ac3aee84", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-256.8, 14543.5, 164.7], "turn": 0.364545, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/bbe74727a97d047e", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-196.8, 14521.6, 164.7], "turn": 0.260094, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/c125ce91f9f3c9cc", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-145.4, 14502.9, 164.7], "turn": 0.396729, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/a13c287b71e78c34", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-382.5, 14709.9, 164.7], "turn": -2.760686, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/1f09678b2f340836", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-299.6, 14679.6, 164.7], "turn": -2.711105, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/36be672c395d7c00", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-245.3, 14659.8, 164.7], "turn": -2.769808, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/df841e95ca9cbce0", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-207.6, 14646.0, 164.7], "turn": -2.73414, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/4483a6fe8cffbd10", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-341.0, 14593.5, 228.4], "turn": 0.347993, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/bb1e04219309d10c", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-302.6, 14579.5, 228.4], "turn": 0.312767, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/352bf4aef9daa1b0", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-243.5, 14557.9, 228.4], "turn": 0.322452, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/256fd9d154f7e029", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-133.2, 14517.7, 228.4], "turn": 0.544816, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/fee3605dfc46471f", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-190.2, 14620.4, 228.4], "turn": -2.573605, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/62cc053343212644", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-126.9, 14597.3, 228.4], "turn": -2.93847, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/97adabfe8e3aa766", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-103.6, 14588.8, 228.4], "turn": -2.848907, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/33a63976b3f0f43c", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-408.9, 14637.6, 292.0], "turn": 0.40718, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/ca865990f0b39cb5", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-378.9, 14626.6, 292.0], "turn": 0.187985, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/e1b450d1aef56ce6", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-347.2, 14615.1, 292.0], "turn": 0.396998, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/f9bc5be98f1450e3", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-241.7, 14576.5, 292.0], "turn": 0.320311, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/91217945b5a6b63a", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-142.0, 14540.1, 292.0], "turn": 0.497489, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/dbb4f80ec8b8326b", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-394.9, 14675.9, 292.0], "turn": -2.663923, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/1d59751f816d07cd", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-290.2, 14637.7, 292.0], "turn": -2.987283, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/2ed63ee35cc025d5", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-231.7, 14616.3, 292.0], "turn": -2.896845, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/ea0b0fb51ec7aaa8", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-196.7, 14603.5, 292.0], "turn": -2.675464, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/f6fae18b9d4ad259", "key": "ARGWfHungMeat2", "section": "leviathan-camp", "pos": [-107.5, 14570.9, 292.0], "turn": -2.618348, "scale": 1.0, "what": "taken from where it hangs"}
@@ -468,25 +472,18 @@
 {"id": "show-woven-floating/817e8c468d7465c1", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-371.7, 14604.7, 228.4], "turn": 0.374708, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/8ac5b27410a451dd", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-191.5, 14539.0, 228.4], "turn": 0.136417, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/a0362a39e5da0854", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-155.7, 14525.9, 228.4], "turn": 0.451687, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/4a46f3c2a3ead531", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-388.7, 14692.9, 228.4], "turn": -2.700789, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/8e415aab5c6afc1e", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-365.5, 14684.4, 228.4], "turn": -2.724612, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/62ab4cc4c649a128", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-334.2, 14673.0, 228.4], "turn": -2.615574, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/ded9cb0a30d1a99d", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-308.3, 14663.5, 228.4], "turn": -2.692744, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/e1d325c6c4cc2b75", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-275.4, 14651.5, 228.4], "turn": -2.996409, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/8fbafcbead4aca88", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-222.2, 14632.1, 228.4], "turn": -2.646123, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/7738b85382e6d9f4", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-164.7, 14611.1, 228.4], "turn": -2.875938, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/e041e6c8fac64ef5", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-207.1, 14563.9, 292.0], "turn": 0.325654, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/9ba7afc7f12369de", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-179.8, 14554.0, 292.0], "turn": 0.598407, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/26f42643db8d18d7", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-361.6, 14663.7, 292.0], "turn": -2.890254, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/a3325567d01db84b", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-263.8, 14628.0, 292.0], "turn": -2.736896, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/48bb738ba0eb2ef3", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-330.4, 14690.9, 164.7], "turn": -2.956271, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/8fcb859adf5bddc3", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-154.1, 14626.5, 164.7], "turn": -2.924534, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/79142b9372525339", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-99.3, 14606.5, 164.7], "turn": -2.597909, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/1301e967b0984a4f", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-269.7, 14567.5, 228.4], "turn": 0.117619, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/4e9a7e62c7bdd6ba", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-388.7, 14692.9, 228.4], "turn": -2.700789, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/df0c6bf188afe64b", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-365.5, 14684.4, 228.4], "turn": -2.724612, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/03d905435014d148", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-308.3, 14663.5, 228.4], "turn": -2.692744, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/d782554b56589ec1", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-164.7, 14611.1, 228.4], "turn": -2.875938, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/fbd26f7e40f6544b", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-308.2, 14600.8, 292.0], "turn": 0.116151, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/bd0bcc2a27b4deab", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-115.2, 14530.4, 292.0], "turn": 0.190856, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/15856497120148e1", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-361.6, 14663.7, 292.0], "turn": -2.890254, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/3fe84c634a6c04a9", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-337.8, 14655.0, 292.0], "turn": -2.835838, "scale": 1.0, "what": "taken from where it hangs"}
-{"id": "show-woven-floating/f5f17d803e479036", "key": "ARGWfHungMeat1", "section": "leviathan-camp", "pos": [-169.9, 14593.7, 292.0], "turn": -2.689303, "scale": 1.0, "what": "taken from where it hangs"}
+{"id": "show-woven-floating/9efa06a6f03f71d7", "key": "ARGWfHungMeat0", "section": "leviathan-camp", "pos": [-169.9, 14593.7, 292.0], "turn": -2.689303, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/34b7209f80852414", "key": "ARGWfHungFish2", "section": "leviathan-camp", "pos": [-670.2, 14381.7, 93.4], "turn": -0.575865, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/0505628a864d054e", "key": "ARGWfHungFish2", "section": "leviathan-camp", "pos": [-654.8, 14397.5, 93.4], "turn": -1.039384, "scale": 1.0, "what": "taken from where it hangs"}
 {"id": "show-woven-floating/8b762dc11bacd2a6", "key": "ARGWfHungFish2", "section": "leviathan-camp", "pos": [-590.9, 14463.3, 93.4], "turn": -0.643168, "scale": 1.0, "what": "taken from where it hangs"}
@@ -642,6 +639,7 @@
 {"id": "show-woven-floating/50bc3040ebbead88", "key": "ARGWfOuterFence", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "an outer fence of the trap"}
 {"id": "show-woven-floating/60dad1c2ecfd2189", "key": "ARGWfRingWall", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the pound under the hall"}
 {"id": "show-woven-floating/7434aaa8c6241f09", "key": "ARGWfShellDome", "section": "tower-and-shell", "pos": [14868.0, 14308.0, 43.4], "turn": 3.021593, "scale": 1.0, "what": "a dome scaled with waste shell"}
+{"id": "show-woven-floating/526473ac41156e1e", "key": "ARGWfShellGrown", "section": "tower-and-shell", "pos": [14868.0, 14308.0, 43.4], "turn": 3.021593, "scale": 1.0, "what": "great shells and moss on the dome"}
 {"id": "show-woven-floating/fa49d195e4000247", "key": "ARGWfShellSkirt", "section": "tower-and-shell", "pos": [14868.0, 14308.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "the dome's wall, going down under the water"}
 {"id": "show-woven-floating/165ca7c02fbd6e0b", "key": "ARGWfLeafMat", "section": "tower-and-shell", "pos": [14635.2, 14279.9, 43.4], "turn": 1.450796, "scale": 1.0, "what": "a door of mat in a pole frame"}
 {"id": "show-woven-floating/c672b783e9283107", "key": "ARGWfShellBroken", "section": "tower-and-shell", "pos": [15162.0, 13748.0, 0.0], "turn": -0.7, "scale": 1.0, "what": "a dome begun or fallen: its frame, and shell half way up"}
@@ -654,6 +652,9 @@
 {"id": "show-woven-floating/409f01e17e3eb232", "key": "ARGWfRoofMat", "section": "tower-and-shell", "pos": [12824.0, 13972.0, 39.2], "turn": -0.15, "scale": 1.0, "what": "mats on poles: a room in the sedge with no walls of its own"}
 {"id": "show-woven-floating/d34e7c50bf377eac", "key": "ARGWfBedRush", "section": "tower-and-shell", "pos": [12789.0, 14007.0, 39.2], "turn": -0.2, "scale": 1.0, "what": "a low bed of cut rushes"}
 {"id": "show-woven-floating/04045b08c6e3d2ba", "key": "ARGWfSedgeTable", "section": "tower-and-shell", "pos": [12908.0, 13930.0, 39.2], "turn": -0.5, "scale": 1.0, "what": "a low table for cutting and tying"}
+{"id": "show-woven-floating/cbe25a0fdd725b40", "key": "ARGWfStoresSedge", "section": "tower-and-shell", "pos": [12936.0, 14052.5, 39.2], "turn": -2.6, "scale": 1.0, "what": "what the mat-makers eat and drink from"}
+{"id": "show-woven-floating/5d1ca4c33052c08d", "key": "ARGWfMatOnGround", "section": "tower-and-shell", "pos": [12859.0, 13947.5, 39.2], "turn": -0.15, "scale": 1.0, "what": "a mat half woven, its warp still loose"}
+{"id": "show-woven-floating/9372b408fcdb581a", "key": "ARGWfSedgeRail", "section": "tower-and-shell", "pos": [12771.5, 14073.5, 39.2], "turn": -0.15, "scale": 1.0, "what": "their tools on a rail"}
 {"id": "show-woven-floating/e3795c4b7d268522", "key": "ARGWfSedgeCreel", "section": "tower-and-shell", "pos": [12740.0, 13895.0, 39.2], "turn": -0.0, "scale": 1.0, "what": "a creel of marsh birds"}
 {"id": "show-woven-floating/061da2ebe75bbdd6", "key": "ARGWfSheavesSmall", "section": "tower-and-shell", "pos": [12978.0, 14098.0, 39.2], "turn": -1.4, "scale": 1.0, "what": "sedge tied for the mat-makers"}
 {"id": "show-woven-floating/5fe5491ee547c02f", "key": "ARGWfStook", "section": "tower-and-shell", "pos": [13748.0, 14588.0, 36.4], "turn": -0.2, "scale": 1.0, "what": "reed stood up to dry"}

@@ -95,8 +95,15 @@ def planes(m, S, out, P, seed=0, bays=4, pattern=None, off=.0, wall=False):
             q = Polygon([(p[0]+.03*math.sin(p[1]*5+seed), p[1]) for p in e]).buffer(-.022, join_style="mitre")
             if q.geom_type != "Polygon" or q.is_empty:
                 continue
-            Q.append(q)
-            tones.append(np.asarray(C[(k+seed) % len(C)])*g.uniform(.80, 1.05))
+            c_, r_ = np.array(q.centroid.coords[0]), g.uniform(.35, 1.2)*(1 if (k+len(Q)) % 2 else -1)          # and most are two hides, joined on a slant
+            d_ = V(math.cos(r_), math.sin(r_))*30
+            half = Polygon([c_-d_, c_+d_, c_+d_+V(-d_[1], d_[0]), c_-d_+V(-d_[1], d_[0])])
+            for h_, (z, more) in enumerate(((q & half, 0), (q-half, 2)) if g.random() < .8 else ((q, 0),)):
+                z = z.buffer(-.012, join_style="mitre")
+                for z in getattr(z, "geoms", [z]):
+                    if z.geom_type == "Polygon" and z.area > .04:
+                        Q.append(z)
+                        tones.append(np.asarray(C[(k+more+seed) % len(C)])*g.uniform(.80, 1.05))
         for x, y, r in zip(g.uniform(.05, .95, 4)*L, g.uniform(.12, .75, 4)*H, g.uniform(.28, .55, 4)):          # torn, and mended with a hide nobody painted
             w = Polygon([(x+r*k_*math.cos(q), y+1.2*r*k_*math.sin(q)) for q, k_ in zip(np.linspace(0, TAU, 9)[:-1], g.uniform(.65, 1.15, 8))]).buffer(0)
             Q, tones = [*[q-w for q in Q], w], [*tones, V(.80, .66, .48)*g.uniform(.8, 1.1)]

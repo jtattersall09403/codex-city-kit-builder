@@ -105,7 +105,11 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
 def on_wall(m, P, T, a, z, w=.8, l=1.1, tone=(.46, .32, .20), seed=0, off=-.10):
     """A hide pegged to the wall of a round house (woven.Turn) at the angle a, its middle z high."""
     at = lambda x, y: T.at(a-x/T.radius(z+y), T.height(z+y), off)
-    pelt(m, P, at, w, l, tone, seed, lambda x, y: -T.out(a-x/T.radius(z), T.height(z+y)))
+    way_ = lambda x, y: -T.out(a-x/T.radius(z), T.height(z+y))
+    pelt(m, P, at, w, l, tone, seed, way_)
+    for x, y in ((-w*.50, l*.28), (w*.50, l*.28), (-w*.50, -l*.40), (w*.50, -l*.40), (0, l*.50)):          # a peg of bone at each corner of it
+        p, o = np.asarray(at(x, y), float), way_(x, y)
+        works.pole(m, p-o*.10, p+o*.07, .013, P.wood, sides=5, seed=seed, col=.8)
     for x, y in ((0, l*.49), (w*.42, l*.38), (-w*.42, l*.38), (w*.42, -l*.38), (-w*.42, -l*.38)):
         p, n = at(x, y), -T.out(a, T.height(z))
         works.pole(m, p, p+n*.05, .011, P.wood, sides=5)
@@ -142,13 +146,13 @@ def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150):
     m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
     st = P.skin
     for i in range(n):
-        a, z, r = TAU*(i+g.uniform(0, .8))/n, g.uniform(z0+.05, z1-.05), g.uniform(.022, .058)
+        a, z, r = TAU*(i+g.uniform(0, .8))/n, g.uniform(z0+.05, z1-.05), g.uniform(.018, .044)
         p, o = T.at(a, T.height(z), off-.056), -T.out(a, T.height(z))
         x = V(-math.sin(a), math.cos(a), 0)
         y = np.cross(o, x)
         e = [p+(x*math.cos(q)*g.uniform(.6, 1.2)+y*math.sin(q)*g.uniform(.6, 1.2))*r for q in np.linspace(0, TAU, 6+i % 3)[:-1]]
         e = e if np.cross(e[1]-e[0], e[2]-e[1]) @ o > 0 else e[::-1]
-        t = (V(.80, 1.02, 1.0), V(1.05, .88, .96), V(1.05, 1.02, .90), V(.86, .92, 1.10))[i % 4]*g.uniform(.85, 1.25)
+        t = (V(.46, .66, .64), V(.70, .52, .56), V(.72, .66, .50), V(.50, .54, .68))[i % 4]*g.uniform(.6, 1.05)
         k = int(g.integers(5))
         m.poly(st.mat, e, [((k+.5+(q-p) @ x*2)/5, st.v("shell", .6+(q-p) @ y*2)) for q in e], t)
     return m
@@ -268,7 +272,7 @@ def herb(m, P, at, k=.5, seed=0):
 def whole_fish(m, P, at, l=.42, yaw=0., seed=0):
     """A fish hung by its gills, whole, silver going brown. 60 triangles."""
     g = np.random.default_rng(seed)
-    c = np.array(((.40, .38, .33), (.40, .25, .15), (.28, .31, .31))[seed % 3])*g.uniform(.85, 1.1)
+    c = np.array(((.24, .20, .155), (.27, .16, .09), (.16, .17, .16))[seed % 3])*g.uniform(.85, 1.1)
     x, y = spin(yaw), spin(yaw+TAU/4)
     prof = [(0, .10, .06), (.10, .30, .16), (.30, .46, .20), (.55, .36, .15), (.80, .12, .06), (.86, .10, .03)]
     A = np.linspace(0, TAU, 9)
@@ -342,18 +346,23 @@ def _leaf(m, P, p, yaw, seed):
     paint = P.paints and seed % 3 == 0
     for d in (1, -1):
         if paint:
-            for i, (u0, t0, u1, t1) in enumerate(((.08, .08, .52, .5), (.5, .1, .92, .48), (.1, .5, .5, .92), (.52, .5, .9, .92))):
-                e = [S(u0, t0), S(u1, t0), S(u0 if i % 2 else u1, t1)]
-                e = [q+y*.008*d for q in e]
-                e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
-                m.tris(P.skin.mat, e, [(0, v("hide", .2)), (.1, v("hide", .2)), (.05, v("hide", .4))], np.asarray(P.paints[(seed+i) % 5])*.55)
+            for i, (b_, s_, ox, oy) in enumerate((("fish", .60, .50, .30), ("boat", .52, .46, .66), ("reader", .34, .80, .72))[:2+seed % 2]):          # a study for a raft: beasts in the people's colours
+                from skins import BEASTS
+                for q in BEASTS[b_]:
+                    e = [S(ox+a_*s_, oy-c_*s_*.72)+y*.008*d for a_, c_ in q]
+                    e = e if (np.cross(e[1]-e[0], e[2]-e[1]) @ y)*d > 0 else e[::-1]
+                    m.poly(P.skin.mat, e, [(.02*j_, v("hide", .2+.02*j_)) for j_ in range(len(e))], np.asarray(P.paints[(seed+i*2) % 5])*.6)
         else:
             for t in np.arange(.14, .88, .085):
-                u1 = g.uniform(.6, .9)
-                e = [S(.12, t), S(u1, t), S(u1, t+.009), S(.12, t+.009)]
-                e = [q+y*.007*d for q in e]
-                e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
-                m.quad(P.skin.mat, *e, [(0, v("horn", .3)), (.1, v("horn", .3)), (.1, v("horn", .4)), (0, v("horn", .4))], .9)
+                u, u1 = .12, g.uniform(.6, .9)               # words: runs of unlike length, some with a tall stroke or a tail
+                while u < u1:
+                    w_, r_ = g.uniform(.035, .11), g.random()
+                    a_, b_ = (t-.022 if r_ < .35 else t-.004), (t+.026 if r_ > .75 else t+.009)
+                    e = [S(u, t+g.uniform(-.004, .004)), S(u+w_*.45, a_), S(u+w_, t+.002), S(u+w_*.55, b_)]
+                    e = [q+y*.007*d for q in e]
+                    e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
+                    m.quad(P.skin.mat, *e, [(0, v("horn", .3)), (.1, v("horn", .3)), (.1, v("horn", .4)), (0, v("horn", .4))], .9)
+                    u += w_+g.uniform(.018, .045)
     for u in (.12, .88):                                      # split pegs
         works.pole(m, S(u, 0)+Z*.035, S(u, 0)-Z*.045, .010, P.wood, sides=4)
 
@@ -415,7 +424,7 @@ def mask(P, seed=0, h=.56):
             r.append(V(u*half, -max(z, .004), t*h/2))
             q = a if abs(u) > .62 or t > .55 else b if t > -.25 else c
             q = b if abs(abs(u)-.75) < .10 and abs(t) < .4 else q
-            d.append(np.asarray(q)*V(.62, .56, .48)*(1-.93*max(eye, jaws))*(.45+.62*min(1, z/.12))*g.uniform(.70, 1.08))
+            d.append(np.asarray(q)*V(.44, .40, .35)*(1-.93*max(eye, jaws))*(1-.45*(math.sin(u*23+seed)*math.sin(t*19) > .72))*(.45+.62*min(1, z/.12))*g.uniform(.70, 1.08))
         G.append(r), D.append(d)
     G = np.array(G)
     m.grid(P.skin.mat, G, np.array([[(u*w/2, P.skin.v("hide", .5+.4*t)) for u in U] for t in T]), np.array(D), True, flip=np.cross(G[3, 4]-G[3, 3], G[4, 3]-G[3, 3])[1] > 0)
@@ -576,7 +585,12 @@ def scraped(P, w=.62, h=.86, seed=0, tone=(.60, .42, .28)):
     for x, y in ((-w*.42, h*.33), (w*.42, h*.33), (-w*.42, -h*.31), (w*.42, -h*.31), (0, h*.40), (0, -h*.42)):
         p = at(x, y)
         e = S(math.copysign(w/2, x), p[2]) if abs(x) > .05 else S(x, h if y > 0 else .10)
-        craft.rope(m, [p, e], .006, P.fibre, sides=3, tail=False)
+        for k_ in (-.03, .03):                              # laced to the poles
+            craft.rope(m, [p+V(0, -.02, k_), e+V(0, -.02, k_*1.6)], .009, P.fibre, sides=4, tail=False)
+    for t_ in (-.18, .02, .20):
+        for s_ in (-1, 1):
+            p = at(s_*w*.36, h*t_)
+            craft.rope(m, [p+V(0, -.02, 0), S(s_*w/2, p[2]+.03)+V(0, -.02, 0)], .009, P.fibre, sides=4, tail=False)
     del out
     m.solid((0, -.10, h/2), (w, .24, h))
     return m

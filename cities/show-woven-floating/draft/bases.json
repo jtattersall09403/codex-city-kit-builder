@@ -3,8 +3,8 @@
   "model": "Argonia\\WovenFloating\\ARGWfIslandMoot.nif",
   "sig": "STAT",
   "obnd": [
-   -890,
-   -756,
+   -895,
+   -754,
    -249,
    970,
    733,
@@ -244,11 +244,11 @@
   "sig": "STAT",
   "obnd": [
    -119,
-   -128,
+   -127,
    -22,
    119,
    99,
-   199
+   200
   ]
  },
  "ARGWfStrings": {
@@ -282,7 +282,7 @@
    -507,
    -523,
    -247,
-   464,
+   467,
    535,
    269
   ]
@@ -327,8 +327,8 @@
   "model": "Argonia\\WovenFloating\\ARGWfIslandCook.nif",
   "sig": "STAT",
   "obnd": [
-   -503,
-   -411,
+   -501,
+   -405,
    -246,
    513,
    391,
@@ -773,7 +773,7 @@
   "obnd": [
    -203,
    -215,
-   -8,
+   -16,
    203,
    203,
    243
@@ -807,11 +807,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfRaftRound.nif",
   "sig": "STAT",
   "obnd": [
-   -318,
+   -320,
    -318,
    -34,
+   317,
    323,
-   313,
    38
   ]
  },
@@ -819,11 +819,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfTowerRead.nif",
   "sig": "STAT",
   "obnd": [
-   -211,
-   -193,
+   -212,
+   -192,
    -31,
-   229,
-   253,
+   235,
+   255,
    726
   ]
  },
@@ -855,11 +855,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfRaftSmall.nif",
   "sig": "STAT",
   "obnd": [
-   -231,
-   -231,
+   -232,
+   -233,
    -34,
-   233,
    237,
+   236,
    38
   ]
  },
@@ -868,10 +868,10 @@
   "sig": "STAT",
   "obnd": [
    -157,
-   -166,
+   -169,
    -3,
    165,
-   115,
+   117,
    852
   ]
  },
@@ -880,10 +880,10 @@
   "sig": "STAT",
   "obnd": [
    -146,
-   -138,
+   -139,
    -3,
-   174,
-   180,
+   172,
+   183,
    575
   ]
  },
@@ -963,11 +963,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDeckHall.nif",
   "sig": "STAT",
   "obnd": [
-   -467,
-   -472,
-   -35,
-   458,
-   466,
+   -464,
+   -462,
+   -38,
+   468,
+   467,
    38
   ]
  },
@@ -1124,7 +1124,7 @@
    -22,
    109,
    88,
-   191
+   193
   ]
  },
  "ARGWfBellStrings": {
@@ -1323,72 +1323,72 @@
   "model": "Argonia\\WovenFloating\\ARGWfFace0.nif",
   "sig": "STAT",
   "obnd": [
-   -13,
-   -12,
-   -14,
-   6,
-   11,
-   23
+   -16,
+   -15,
+   -19,
+   8,
+   15,
+   31
   ]
  },
  "ARGWfFace1": {
   "model": "Argonia\\WovenFloating\\ARGWfFace1.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
    -14,
-   -16,
-   10,
+   -18,
+   -21,
    13,
-   25
+   17,
+   34
   ]
  },
  "ARGWfFace2": {
   "model": "Argonia\\WovenFloating\\ARGWfFace2.nif",
   "sig": "STAT",
   "obnd": [
-   -12,
-   -12,
-   -14,
-   11,
-   11,
-   22
+   -16,
+   -15,
+   -18,
+   15,
+   14,
+   29
   ]
  },
  "ARGWfFace3": {
   "model": "Argonia\\WovenFloating\\ARGWfFace3.nif",
   "sig": "STAT",
   "obnd": [
-   -13,
-   -14,
    -17,
-   12,
-   8,
-   26
+   -17,
+   -22,
+   16,
+   11,
+   35
   ]
  },
  "ARGWfFace4": {
   "model": "Argonia\\WovenFloating\\ARGWfFace4.nif",
   "sig": "STAT",
   "obnd": [
-   -14,
+   -19,
    -11,
-   -15,
-   14,
-   7,
-   24
+   -20,
+   18,
+   9,
+   32
   ]
  },
  "ARGWfFace5": {
   "model": "Argonia\\WovenFloating\\ARGWfFace5.nif",
   "sig": "STAT",
   "obnd": [
-   -16,
-   -12,
+   -21,
    -14,
-   16,
-   6,
-   23
+   -19,
+   20,
+   7,
+   30
   ]
  },
  "ARGWfTowerRoom": {
@@ -1421,7 +1421,7 @@
   "obnd": [
    -315,
    -327,
-   -6,
+   -14,
    315,
    315,
    628
@@ -1457,7 +1457,7 @@
   "obnd": [
    -113,
    0,
-   -5,
+   -18,
    113,
    231,
    155
@@ -1497,18 +1497,6 @@
    875,
    742,
    55
-  ]
- },
- "ARGWfLooseBones": {
-  "model": "Argonia\\WovenFloating\\ARGWfLooseBones.nif",
-  "sig": "STAT",
-  "obnd": [
-   -67,
-   -165,
-   -9,
-   122,
-   63,
-   10
   ]
  },
  "ARGWfStoresCamp": {
@@ -1567,7 +1555,7 @@
    -948,
    -90,
    779,
-   -185,
+   -177,
    189
   ]
  },
@@ -1799,18 +1787,6 @@
    42
   ]
  },
- "ARGWfHungMeat0": {
-  "model": "Argonia\\WovenFloating\\ARGWfHungMeat0.nif",
-  "sig": "STAT",
-  "obnd": [
-   -3,
-   -7,
-   -51,
-   11,
-   7,
-   3
-  ]
- },
  "ARGWfHungMeat1": {
   "model": "Argonia\\WovenFloating\\ARGWfHungMeat1.nif",
   "sig": "STAT",
@@ -1820,6 +1796,18 @@
    -78,
    16,
    12,
+   3
+  ]
+ },
+ "ARGWfHungMeat0": {
+  "model": "Argonia\\WovenFloating\\ARGWfHungMeat0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -7,
+   -51,
+   11,
+   7,
    3
   ]
  },
@@ -1853,8 +1841,8 @@
   "obnd": [
    -150,
    -166,
-   -6,
-   155,
+   -16,
+   150,
    150,
    187
   ]
@@ -1887,11 +1875,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfRaftGreat.nif",
   "sig": "STAT",
   "obnd": [
-   -537,
-   -537,
+   -528,
+   -544,
    -34,
-   534,
-   534,
+   536,
+   530,
    38
   ]
  },
@@ -2331,11 +2319,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfBasketHall.nif",
   "sig": "STAT",
   "obnd": [
-   -273,
-   -276,
+   -285,
+   -287,
    -28,
-   273,
-   276,
+   285,
+   287,
    481
   ]
  },
@@ -2435,6 +2423,18 @@
    434
   ]
  },
+ "ARGWfShellGrown": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellGrown.nif",
+  "sig": "STAT",
+  "obnd": [
+   -265,
+   -264,
+   -11,
+   253,
+   264,
+   272
+  ]
+ },
  "ARGWfShellSkirt": {
   "model": "Argonia\\WovenFloating\\ARGWfShellSkirt.nif",
   "sig": "STAT",
@@ -2451,10 +2451,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfShellBroken.nif",
   "sig": "STAT",
   "obnd": [
-   -208,
+   -211,
    -207,
    -225,
-   207,
+   210,
    207,
    280
   ]
@@ -2540,7 +2540,7 @@
    -22,
    130,
    113,
-   202
+   204
   ]
  },
  "ARGWfSedgeTable": {
@@ -2553,6 +2553,42 @@
    49,
    25,
    26
+  ]
+ },
+ "ARGWfStoresSedge": {
+  "model": "Argonia\\WovenFloating\\ARGWfStoresSedge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -33,
+   0,
+   48,
+   20,
+   48
+  ]
+ },
+ "ARGWfMatOnGround": {
+  "model": "Argonia\\WovenFloating\\ARGWfMatOnGround.nif",
+  "sig": "STAT",
+  "obnd": [
+   -76,
+   -47,
+   0,
+   76,
+   96,
+   6
+  ]
+ },
+ "ARGWfSedgeRail": {
+  "model": "Argonia\\WovenFloating\\ARGWfSedgeRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -19,
+   -15,
+   63,
+   7,
+   123
   ]
  },
  "ARGWfSedgeCreel": {
@@ -2693,7 +2729,7 @@
   "obnd": [
    -287,
    -299,
-   -4,
+   -14,
    287,
    287,
    754
@@ -2703,11 +2739,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfBasketRoom.nif",
   "sig": "STAT",
   "obnd": [
-   -252,
-   -249,
+   -261,
+   -260,
    -183,
-   252,
-   249,
+   261,
+   260,
    362
   ]
  },

@@ -115,7 +115,14 @@ def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15):
 def log_seat(P, l=1.9, r=.21, seed=0, age=.1):
     """The seat of a hall: one great bundle of reed, as thick as a thigh is long, bound hand by hand and laid on two chocks. Along x; sit at 2r."""
     m = Mesh()
-    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.40, sides=11, seed=seed, col=P.age(age), rope=.018, brush=(True, True), pinch=.94, row="reed")
+    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.40, sides=14, seed=seed, col=P.age(age), rope=.022, brush=(True, True), pinch=.90, row="reed")
+    g = np.random.default_rng(seed+3)
+    for i in range(round(l*9)):                             # stalks that have sprung from it
+        a, x = g.uniform(.2, math.pi-.2), g.uniform(-l*.46, l*.46)
+        o = V(0, math.cos(a), math.sin(a))
+        p = V(x, 0, r+.03)+o*r*1.0
+        s_ = np.cross(o, V(1, 0, 0))*.07
+        cover.fringe(m, p-s_, p+s_, V(1 if i % 2 else -1, 0, 0)+o*.12, g.uniform(.2, .45), o, P.fibre, P.age(age+.2)*g.uniform(.6, 1.1), g)
     for x in (-l*.32, l*.32):
         for s in (-1, 1):
             _pole(m, P, (x, s*r*.85, -.02), (x, s*r*.62, .13), .05, seed+int(x*9))
@@ -357,7 +364,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
                         continue
                     which, yaw = g.random(), g.uniform(-.25, .25)+(0 if s < 0 else math.pi)
                     p = V(x, y, z-r*.5)
-                    if kind == "trunk": hang(m, "HungMeat0" if which < .34 else "HungMeat1" if which < .62 else "HungMeat2", p, yaw)
+                    if kind == "trunk": hang(m, "HungMeat0" if which < .46 else "HungMeat1" if which < .82 else "HungMeat2", p, yaw)
                     else: hang(m, "HungFish2" if which < .52 else "HungFish1" if which < .70 else "HungFish0" if which < .88 else "HungMeat2", p, yaw)
                     x += g.uniform(.24, .33) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
@@ -368,7 +375,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
 
 def strip(m, P, at, l, yaw, g, r=.03):
     """A strip of meat hung over a rail, its two ends uneven and curled. 24 triangles."""
-    w, k, col = g.uniform(.05, .11), g.uniform(.55, 1.), V(*((.34, .15, .10), (.42, .24, .15), (.28, .17, .12))[int(g.integers(3))])*g.uniform(.8, 1.3)
+    w, k, col = g.uniform(.05, .11), g.uniform(.55, 1.), V(*((.20, .085, .055), (.24, .13, .08), (.15, .09, .065))[int(g.integers(3))])*g.uniform(.8, 1.3)
     c, s = spin(yaw), spin(yaw+TAU/4)
     prof = [(-r-.02, -l, .5), (-r-.006, -l*.5, 1.1), (-r, 0, .9), (0, r+.008, .9), (r, 0, .9), (r+.006, -l*k*.5, 1.05), (r+.03, -l*k, .6)]
     for d in (1, -1):
@@ -381,7 +388,7 @@ def split_fish(m, P, at, l, yaw, g):
     c, s = math.cos(yaw), math.sin(yaw)
     R = lambda x, y, z: at+V(c*x-s*y, s*x+c*y, z)
     w = l*.17
-    tone = V(.74, .56, .40)*g.uniform(.65, 1.05)
+    tone = V(.50, .34, .22)*g.uniform(.65, 1.05)
     v = P.skin.v
     prof = [(0, .16), (-.12, .34), (-.45, 1.), (-.78, .82), (-1., .12)]
     b = g.uniform(.03, .10)
@@ -472,7 +479,7 @@ def float_lamp(P, seed=0):
         q = spin(a*TAU/4+TAU/8)
         _pole(m, P, q*.21+Z*.06, q*.05+Z*.92, .018, a, sides=5)
     craft.bind(m, Z*.88, Z, .055, 3, P.fibre, .012)
-    l, f = wares.lantern("gourd", "rope", P.metal, P.glass, P.fibre, P.wood, s=.9, drop=.12)
+    l, f = lamp(P, "rope", .12, seed, .9)
     m.add(l, (0, 0, .82))
     return m, [dict(q, at=[q["at"][0], q["at"][1], q["at"][2]+.82]) for q in f]
 
@@ -561,7 +568,12 @@ def shade(P, l=2.8, w=2.2, h=2.45, seed=0):
         z = (top[-1]*(1-s)+top[1]*(1+s))/2+.045
         _pole(m, P, (-l/2-.25, s*w/2, z), (l/2+.25, s*w/2, z), .034, seed+7+s)
     q = [(-l/2-.2, w/2+.25, top[1]+.06), (l/2+.2, w/2+.25, top[1]+.06), (l/2+.2, -w/2-.35, top[-1]+.12), (-l/2-.2, -w/2-.35, top[-1]+.12)]
-    cover.mat_over(m, q, P.fibre, sag=.10, fringe=.30, seed=seed)
+    q = [V(*p) for p in q]                                  # two mats, one lapped over the other and sewn along the pole between
+    mid = [(q[0]+q[1])/2, (q[3]+q[2])/2]
+    k_ = V(.10, 0, 0)
+    cover.mat_over(m, [q[0], mid[0]+k_, mid[1]+k_, q[3]], P.fibre, sag=.09, fringe=.30, seed=seed, col=P.age(.30))
+    cover.mat_over(m, [mid[0]-k_+Z*.03, q[1]+Z*.03, q[2]+Z*.03, mid[1]-k_+Z*.03], P.fibre, sag=.13, fringe=.30, seed=seed+5, col=P.age(.62))
+    _pole(m, P, mid[0]-Z*.05-V(0, .1, 0), mid[1]-Z*.05, .034, seed+12)
     for a, b in ((q[0], q[1]), (q[3], q[2])):               # bound along a batten, front and back
         cover.bundle(m, [V(*a)-Z*.02, (V(*a)+V(*b))/2-Z*.05, V(*b)-Z*.02], .042, P.fibre, tie=.34, sides=6, col=P.age(.35), rope=.010, seed=seed)
     return m
@@ -658,6 +670,11 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     fold = np.array([[(.80+.42*math.sin(u*n*TAU+.5*math.sin(u*7+seed)+.9))*(.62+.38*min(1, t/.3))*(.9+.12*math.sin(u*23+t*9)) for u in U] for t in T_])
     st, k = (P.fibre, "cane") if row else (P.skin, "hide")
     uv = np.array([[(u*(x1+w/2)*1.5/1.5, st.v(k, .05+.9*abs((t*h/.7) % 2-1))) for u in U] for t in T_])
+    if row and P.soft:                                      # a blanket hung up: its border along the floor
+        from lived import WOOL, _cell
+        at_, tone = _cell(WOOL[row][0]), V(*WOOL[row][1])*.8
+        st = type("q", (), dict(mat=P.soft))
+        uv = np.array([[at_((u*(x1+w/2)*1.25) % 1. if False else u, min(1., t*1.6)) for u in U] for t in T_])
     for s_ in (1, -1):
         m.grid(st.mat, G+V(0, -.006*s_, 0), uv, fold[..., None]*tone*(1. if s_ > 0 else .8), True, flip=s_ < 0)
     for i in range(n+1):

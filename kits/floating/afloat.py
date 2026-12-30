@@ -380,10 +380,10 @@ def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True):
         d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
         a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
         cover.fringe(m, a-t, a+t, d, g.uniform(.34, .72), o+Z*.4, P.fibre, P.age(g.uniform(.2, .8))*col*g.uniform(.7, 1.3), g)
-        if weed and g.random() < .34:
+        if weed and g.random() < .60:
             pts.append(p+o*.24+Z*g.uniform(.0, .16))
     if pts:
-        cover.moss(m, np.array(pts), P.roots, seed=seed, long=(.18, .5), wide=(.18, .36), col=.62)
+        cover.moss(m, np.array(pts), P.roots, seed=seed, long=(.20, .55), wide=(.22, .46), col=.72)
     return m
 
 

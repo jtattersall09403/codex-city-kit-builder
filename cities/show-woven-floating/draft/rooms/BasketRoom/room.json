@@ -70,13 +70,13 @@
  ],
  "bounds": {
   "lo": [
-   -3.592,
-   -3.549,
+   -3.717,
+   -3.701,
    -2.6
   ],
   "hi": [
-   3.592,
-   3.549,
+   3.717,
+   3.701,
    5.16
   ]
  },
@@ -662,9 +662,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.694,
-    2.439,
-    2.633
+    -0.757,
+    2.662,
+    2.419
    ],
    "yaw": 1.20674,
    "scale": 1.0,
@@ -677,9 +677,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.386,
-    2.417,
-    2.583
+    0.322,
+    2.639,
+    2.358
    ],
    "yaw": -2.73286,
    "scale": 1.0,
@@ -692,9 +692,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.415,
-    2.433,
-    2.595
+    -0.478,
+    2.656,
+    2.379
    ],
    "yaw": -0.33886,
    "scale": 1.0,
@@ -707,9 +707,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.71,
-    2.41,
-    2.619
+    0.647,
+    2.633,
+    2.387
    ],
    "yaw": 0.97873,
    "scale": 1.0,
@@ -722,21 +722,36 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.146,
-    2.428,
-    2.575
+    -0.21,
+    2.651,
+    2.358
    ],
    "yaw": -0.28447,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": true
+  },
+  {
+   "id": "show-woven-floating/d5ba3112759ae86a",
+   "mesh": "ARGWfHungHerb3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.914,
+    2.627,
+    2.427
+   ],
+   "yaw": 2.03142,
    "scale": 1.0,
    "section": "tower-and-shell/BasketRoom",
    "taken": true
   }
  ],
  "cost": {
-  "triangles": 36301,
+  "triangles": 36283,
   "draws": 8,
-  "placed": 19,
+  "placed": 20,
   "models": 2,
-  "solids": 65
+  "solids": 64
  }
 }

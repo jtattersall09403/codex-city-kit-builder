@@ -58,7 +58,7 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
     for low in (False, True):
         t = np.linspace(0, 1, 30 if l > 1.5 else 16) if not low else np.linspace(.08, 1, 13)
         w = np.interp(t, T, W)*(1. if not low else .86)
-        h = np.interp(t, T, H)*(1. if not low else .40)
+        h = np.interp(t, T, H)*(1. if not low else .62)
         rows, uv, col = [], [], []
         tilt = gape*l*.30
         for i, q in enumerate(t):

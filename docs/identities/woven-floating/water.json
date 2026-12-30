@@ -1,0 +1,67 @@
+[
+ {
+  "scene": "reed-island",
+  "room": "MootRoom",
+  "kind": "pool",
+  "top": [
+   0.0,
+   2.7,
+   -0.62
+  ],
+  "foot": [
+   0.0,
+   2.7,
+   -2.12
+  ],
+  "wide": 1.24,
+  "deep": 1.5,
+  "colour": "dark lake green",
+  "why": "the lake, dark green, still, seen down the well"
+ },
+ {
+  "scene": "tower-and-shell",
+  "room": "BasketRoom",
+  "kind": "pool",
+  "top": [
+   0.75,
+   0.35,
+   -1.05
+  ],
+  "foot": [
+   0.75,
+   0.35,
+   -2.55
+  ],
+  "wide": 1.24,
+  "deep": 1.5,
+  "colour": [
+   0.07,
+   0.32,
+   0.22
+  ],
+  "why": "river water, a crocodile's length down"
+ },
+ {
+  "scene": "tower-and-shell",
+  "room": "ShellRoom",
+  "kind": "pool",
+  "top": [
+   0.0,
+   0.0,
+   -0.55
+  ],
+  "foot": [
+   0.0,
+   0.0,
+   -2.65
+  ],
+  "wide": 6.32,
+  "deep": 2.1,
+  "colour": [
+   0.3,
+   1.35,
+   1.0
+  ],
+  "why": "the lagoon, clear and lit by the lamps, open under the wall to a swimmer"
+ }
+]

@@ -88,9 +88,6 @@ def build():
     sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]
-    for i, (x, y, a) in enumerate(((3.1, -1.3, .3), (5.6, -2.0, 2.6), (2.6, 2.9, 1.1))):
-        p = near+spin(look) @ np.array([x, y, 0])
-        sc.put("LooseBones", loose_bones(P) if i == 0 else None, p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])], a, "gnawed bones trodden into the mud")
     p = near+spin(look) @ np.array([-.4, 3.1, 0])
     sc.put("StoresCamp", L_.cluster(P, 8, 5), p*[1, 1, 0]+[*(spin(look) @ np.array([.2, 1.7, 0]))[:2], g_(sc, *p[:2])], look+TAU/4, "pots and baskets by the door")
     sc.put("SmallHide", L_.scraped(P, 1.15, 1.6, 2, (.62, .44, .30)), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.03], look+TAU/4+.3, "a hide laced in a frame to dry")
@@ -177,15 +174,6 @@ def build():
     return sc
 
 
-def loose_bones(P):
-    m, g = mesh.Mesh(), np.random.default_rng(3)
-    for i in range(4):
-        p, d = np.array([*g.normal(0, .75, 2), .0]), W.spin(g.uniform(0, TAU))*g.uniform(.28, .52)+Z*g.uniform(-.05, .05)
-        k = g.uniform(.042, .066)          # long bones, half trodden in
-        cover.bundle(m, [p-d, p-d*.8, p, p+d*.8, p+d], [k*1.7, k, k*.85, k, k*1.6], P.skin, tie=2, sides=6, row="bone", col=np.array((.66, .56, .42))*g.uniform(.45, 1.05), rope=0, pinch=.97)
-    return m
-
-
 def bare(P):
     m = mesh.Mesh()
     t = np.linspace(0, 1, 13)
@@ -245,14 +233,17 @@ def false_bank(P, line):
         k0, k1 = max(0, i/8-.012), min(1, (i+1)/8+.012)
         a, b = path.at(k0), path.at(k1)
         q = [S(k0, 1.)+a[2]*.30+Z*(.05+.03*(i % 2)), S(k1, 1.)+b[2]*.30+Z*(.05+.03*(i % 2)), b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
-        cover.mat_over(m, q, P.fibre, sag=.06, fringe=.20, seed=i, col=P.age(.5)*.9)
+        cover.mat_over(m, q, P.fibre, sag=.06+.05*(i % 3), fringe=.30, seed=i, col=P.age((.35, .7, .5)[i % 3])*(.95, .8, .9)[i % 3])
     for i, u in enumerate((.14, .32, .55, .76)):            # what is kept behind it for a long wait: a seat, arrows by the sheaf, spears, water
         p, f, l, w, h = path.at(u)
         q, a = p-l*(w-.75), math.atan2(f[1], f[0])
         z_ = shore_at(q[0], q[1]-.4)-.34
         m.add(F.bench(P, 1.7, .42, .38, 3+i, .5)[0], (*q[:2], z_), a)
-        q = p-l*(w-.75)+f*1.5
-        m.add(L_.cluster(P, 30+i, 4), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a)
+        q = p-l*(w-(.75, 2.6, .9, 2.4)[i])+f*(1.5, -1.2, 1.9, .6)[i]
+        m.add(L_.cluster(P, 30+i*7, (5, 3, 4, 6)[i]), (*q[:2], shore_at(q[0], q[1]-.4)-.34), a+(0, 1.9, .5, 2.6)[i])
+        if i % 2:
+            m.add(F.creel(P, 1.0, .32, i, lie=i > 1), (*(p-l*(w-1.6)+f*.4)[:2], shore_at(*(p-l*(w-1.6)+f*.4)[:2])-.34), a+.7)
+            m.add(L_.pegs(P, 1.5, ("coil", "net", "bag"), i), (*(p-l*(w+1.80)+f*1.4)[:2], 1.62), a+TAU/2)
         q = p-l*(w+1.85)+f*.30
         for j in range(4):
             works.pole(m, (*(q+f*.10*j)[:2], shore_at(q[0], q[1]-.4)-.36), q*[1, 1, 0]-l*.12+f*(.10*j-.08)+Z*(2.12+.2*(j % 2)), .017, P.wood, seed=j, sides=5)
@@ -414,7 +405,7 @@ def rib_hall():
     r.goods("skins", dict(on="skinning"), "tools", ITEMS["hunt"], "a knife, claws and tusks sorted by size", "full")
     r.goods("shelf0", dict(on="shelf.tier0"), "household", ITEMS["bowls"], "bowls and a drum of oil", "full")
     r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["curios"], "a skull that nobody will explain", "full")
-    for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .345, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .625, -1, "snares and their cord"), ("small lidded basket", .20, 1, "feathers for the arrows"), ("tall jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
+    for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .345, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .625, -1, "snares and their cord"), ("small lidded basket", .20, 1, "feathers for the arrows"), ("murk jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
         p, f, l, w, h = path.at(u)
         r.by_wall(f"store{i+1}", n, math.atan2(l[1]*s, l[0]*s), why, start=p[:2], skip=.8)
     r.left = [dict(id="way", at="zone:A", why="the way down the middle stays open: they go out at night without a lamp")]
