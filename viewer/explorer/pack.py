@@ -111,7 +111,7 @@ def pack(space, mats):
     loose = {}
     for key, (S, Ms) in by.items():
         n = sum(len(s['I']) for s in S)
-        if len(Ms) >= 4 and n > 40 and not any(mirrored(M) for M in Ms):
+        if len(Ms) >= 4 and (n*len(Ms) > 9000 or key.startswith('plant:')) and not any(mirrored(M) for M in Ms):
             for s in S: mesh(mat(s), s['P'], s['UV'], s['N'], s['C'], s['I'], Ms)
             continue
         for M in Ms:
@@ -401,17 +401,26 @@ def water(w):
     return dict(z=round(w['z'], 3), kind=w['kind'], colour=c, v=P.round(2).ravel().tolist(), i=[int(i) for i in earcut.triangulate_float64(P[:, :2], np.array([len(P)], 'u4'))])
 
 
+def unit(rec):
+    """What a room's rows are written in: metres, or the game's units as the outside's are. The room's own bounds say which. In the game's
+    units a turn is clockwise too, as in refs.jsonl."""
+    b = rec.get('bounds'); P = np.array([r['position'][:3] for r in rec.get('refs') or [] if r.get('position')], float)
+    if not b or not len(P): return 1.
+    lo, hi = np.array(b['lo'])-3, np.array(b['hi'])+3; fits = lambda Q: ((Q >= lo) & (Q <= hi)).all(1).mean(); return U if fits(P/U) > fits(P)+.02 else 1.
+
+
 def room(city, shop, name, S):
     f = city.draft/'rooms'/name; rec = load(f/'room.json', {})
     if not rec: city.wrong.append(f"{S['id']}: rooms/{name}/room.json is not there"); return None, 0
-    R = Space(name); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
+    R = Space(name); each = unit(rec); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
     for r in rec.get('refs') or []:
         if not r.get('mesh'): continue
-        R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.), r['position'], float(r.get('scale') or 1.)), city.solid(r['mesh']))
+        R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.)*(1 if each == 1 else -1), np.array(r['position'][:3], float)/each, float(r.get('scale') or 1.)), city.solid(r['mesh']))
     R.fires = flames(rec.get('fires') or [], same); R.lights = lamps([q for q in rec.get('lights') or [] if q.get('kind') not in fire.KINDS], same, False, rec.get('fires') or [])
     if not any(q['kind'] == 'day' for q in R.lights):
         for w in (rec.get('windows') or [])[:6]: y = float(w.get('yaw') or 0.); n = np.array([math.sin(y), -math.cos(y)]); m = np.mean([rec['bounds']['lo'][:2], rec['bounds']['hi'][:2]], 0)-w['at'][:2]; n = n if n@m > 0 else -n; R.lights.append(dict(at=same([*(np.array(w['at'][:2])+n*.45), w['at'][2]]), colour=[.80, .90, 1.], reach=6., strength=6., flicker=0., kind='day', shadow=False))
     logs(shop, R, rec.get('fires') or [], same)
+    if not R.lights: city.wrong.append(f"{S['id']}: {name} has no light of any kind (`fires`, `lights`, `windows`): a visitor sees it by a lamp in the hand")
     for q in rec.get('plants') or []: k, M = shop.plant(q); R.add(k, shop.made[k], turn(float(q.get('turn') or 0.), q['at'])@M)
     n = furnish(city, shop, R, f, rec, np.eye(4), same)
     if not R.parts: city.wrong.append(f'rooms/{name}: no model is placed in it (`refs` of room.json is empty)'); return None, 0
@@ -419,6 +428,8 @@ def room(city, shop, name, S):
     if b: lo, hi = np.maximum(lo, np.array(b['lo'])-.4), np.minimum(hi, np.array(b['hi'])+.4)
     R.extra.update(lo=lo.round(2).tolist(), hi=hi.round(2).tolist(), title=rec.get('title') or '', turn=rec.get('turn') or 0, ambient=rec.get('ambient'), fog=rec.get('fog'), arrival=rec.get('arrival')); R.rec = rec; R.extra['doors'] = []
     if rec.get('water') is not None: w = float(rec['water']); q = [(lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1])]; R.extra['water'] = [water(dict(outline=q, z=w, kind='cave', what='', colour=[.08, .12, .12]))]
+    pools = [w for w in rec.get('waters') or [] if len(w.get('outline') or []) > 2]
+    if pools: R.extra['water'] = [water(dict(outline=[p[:2] for p in w['outline']], z=float(w.get('level', w['outline'][0][-1])), kind='cave', what=str(w.get('what', '')), colour=w.get('colour') or [.10, .16, .15])) for w in pools]
     return R, n
 
 
