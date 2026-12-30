@@ -1,0 +1,18 @@
+{"spots": [
+  {"id": "thorn-seat-spot", "at": [28.0, -38.6], "looks": "w", "size": [0.65, 0.6]}
+ ],
+ "things": [
+  {"id": "thorn-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "thorn-seat-spot"}, "must": true, "serves": ["thorn-gate"], "why": "the guard's place through a long day"},
+  {"id": "thorn-jar", "piece": "tall jar", "role": "store", "put": {"beside": "thorn-seat", "to": "right", "gap": 0.1, "against": "LowWatch 1"}, "owner": "the watch", "serves": ["thorn-gate"], "why": "water for people off the Thorn road"},
+  {"id": "thorn-blocks", "piece": "block pile", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.95}, "owner": "the watch", "why": "stone to mend the causeway"},
+  {"id": "thorn-rack", "piece": "shield stand", "role": "store", "put": {"at": "thorn-blocks", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "shields the watch takes up at the gate"},
+  {"id": "thorn-basket", "piece": "deep basket", "role": "store", "put": {"at": "thorn-jar", "side": "front", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "what was taken off a smuggler"},
+  {"id": "thorn-coil", "piece": "rope coil", "role": "store", "put": {"at": "thorn-blocks", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the watch", "why": "to haul out a cart"},
+  {"id": "thorn-floor", "role": "goods", "put": {"against": "e", "in": "zone:A", "along": 0.08}, "goods": "stores", "owner": "the watch", "amount": "some", "why": "flour, salt and a bucket of coal, held till their owner pays", "wide": 1.4}
+ ],
+ "people": [
+  {"who": "a guard", "at": "thorn-seat", "side": "right", "does": "standing watch", "when": "day and night"}
+ ],
+ "left_free": [
+  {"id": "road", "at": "zone:A", "why": "the road from Thorn, with a drain of carts all day"}
+ ]}

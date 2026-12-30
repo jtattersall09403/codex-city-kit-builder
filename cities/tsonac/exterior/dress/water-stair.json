@@ -1,0 +1,14 @@
+{"spots": [
+
+ ],
+ "things": [
+  {"id": "stair-jar", "piece": "tall jar", "role": "store", "put": {"against": "n", "in": "zone:B", "along": 0.93}, "owner": "the caravan owners", "why": "drinking water for people coming up from the rafts"},
+  {"id": "stair-basket", "piece": "tied sack", "role": "store", "put": {"at": "built bench 1", "side": "right", "gap": 0.12}, "owner": "a passenger", "why": "a passenger's bundle, waiting"},
+  {"id": "stair-floor", "role": "goods", "put": {"against": "n", "in": "zone:A", "along": 0.5}, "goods": "household", "owner": "a passenger", "amount": "few", "why": "boots, a shirt and a loaf, set down on the way up", "wide": 0.8}
+ ],
+ "people": [
+  {"who": "a passenger", "at": "built bench 1", "side": "front", "does": "getting their breath", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "passage", "at": "zone:B", "why": "a covered stair is kept clear from end to end"}
+ ]}
