@@ -1,6 +1,6 @@
 # Root-canopy: handed over, 30 December 2026, evening
 
-The kit is **not finished**. Everything but the look passes its checks. The bar for the look is 95 of 100 against each study, for the whole picture and for the mean of its squares (`docs/studies.md`). No scene or room is there: the best is egg-bank at 92, the worst RootRoad at 48, and the average is 78. So nothing is exported or merged into main, and the register's three rows stay `in work`. `tools/studied.py check` and `tools/handover.py check` fail on that.
+The kit is **not finished**. The build, joints, loose things, furnishing, cost and the explorer's 20 doors pass; the look, the walk check and the last sitting do not (see "What `tools/handover.py check` still finds"). The bar for the look is 95 of 100 against each study, for the whole picture and for the mean of its squares (`docs/studies.md`). No scene or room is there: the best is egg-bank at 92, the worst RootRoad at 48, and the average is 78. So nothing is exported or merged into main, and the register's three rows stay `in work`. `tools/studied.py check` and `tools/handover.py check` fail on that.
 
 ## Where each stands
 
@@ -84,3 +84,18 @@ A changed painter: `rootkit.paint(["RooStrand"])`, then build. One model over it
 - **Outdoors, a lamp within 8.4 m of a lit fire or lamp glows and gives no light** (`build.py` does it).
 - **Inside a woven room the weave is a model of its own**, as are furs, moss, twigs and blades: each keeps its model under the limit, and blades and twigs are left out of the corner shade, which turns them black.
 - **No more generated pictures** (the owner, 30 December, evening): the sixteen studies are the bar.
+
+## What `tools/handover.py check` still finds
+
+Run on 30 December at 20:33 UTC, after the last build. None of these is cured.
+
+- **Every study is short of 95.** The scores are above.
+- **The walk, 8 faults.** The explorer's own walk through the 20 doors finds none of them; this check walks the collision itself.
+  - Outside, a solid hangs in the way: `ARGRcnVilHungEast` (71 walked points, one at -76.0, -10.5, 4.0), `ARGRcnVilHungWest` (70, one at -107.5, -7.5, 5.7), `ARGRcnEggMinderBall` (59, one at -101.5, 201.5, 1.0) and the ground beside it (20, one at -101.5, 203.0, 0.5). Look first whether a player really walks under these hung houses; if so, bring the solid in to what is drawn.
+  - RootRoad, a foot falls through: `ARGRcnKnotSap` (53, one at -2.5, 29.5, -3.5), `ARGRcnKnotFit` (17, one at -4.5, 28.0, -3.6) and `ARGRcnKnotHair` (9, one at -5.0, 29.5, -3.1). Either the floor under them needs a solid, or the drawn thing stands where the walk should not go.
+  - TrunkHouse, a solid hangs in the way: `ARGRcnTrunkHouseIn` (9, one at 2.5, -0.5, 6.4).
+- **The sitting is old.** `cities/show-root-canopy/draft/seen.json` is from before most of this session's work. So the check lists new models as in no picture, and its `broken` lines describe earlier pictures: some are cured, some not, and nobody has gone through them again. Take a new sitting before curing from that list.
+
+## The test suite
+
+The full run on this branch gave 21 failed, 1839 passed, 18 skipped and 10 errors. The 10 errors (`tests/test_tsonac_rooms.py`) are the missing module `bpy`. Of the failures, `test_tsonac_exterior` also fails on main. The other 20 (`test_pack.py` 18, `test_profile_lod.py` 2) pass when their files are run by themselves, here and on main, and fail only in the full run. Whether main's own full run fails the same way is not known: that run was stopped at the wrap-up before it finished.
