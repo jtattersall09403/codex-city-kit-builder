@@ -104,8 +104,8 @@ def hide(seed=61, scale=(.25, .17), block=(4/3, .8), worn=.8):
         r = np.floor(y/t)-k; dx = ((x/w+.5*(r % 2)) % 1-.5)*w; dy = y-r*t; d = 1-np.hypot(dx/(w*.53), dy/(t*1.45)); on = (d > 0) & ~done; edge[on] = d[on]; slope[on] = (dy/(t*1.45))[on]; done |= on
     dome = np.clip(edge/.16, 0, 1)**.7*(.62+.38*slope); keep = ease(noise(seed+2, 1, 9, 1.4), -1.7+worn, -.4+worn)
     a, b = block; r = np.floor(y/b); u = (x/a+.5*(r % 2)) % 1; v = (y/b) % 1; joint = np.exp(-(np.minimum(np.minimum(u, 1-u)*a, np.minimum(v, 1-v)*b)/.008)**2)
-    dark = np.clip(1-.58*keep*(1-dome)-.55*joint, .08, None)[..., None]; g = (np.clip(noise(seed+3, 2, 20, 1.3), 0, 1.4)*.35*(1-.6*dome*keep))[..., None]
-    return (c*dark*(1-g+g*np.array([.72, .86, .50], 'f4'))).astype('f4'), (h+.012*dome*keep-.022*joint).astype('f4'), s, m
+    dark = np.clip(1-.78*keep*(1-dome)-.80*joint, .08, None)[..., None]; g = (np.clip(noise(seed+3, 2, 20, 1.3), 0, 1.4)*.35*(1-.6*dome*keep))[..., None]
+    return (c*dark*(1-g+g*np.array([.72, .86, .50], 'f4'))).astype('f4'), (h+.016*dome*keep-.030*joint).astype('f4'), s, m
 
 
 def basalt(seed=71):

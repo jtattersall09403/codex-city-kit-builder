@@ -159,3 +159,15 @@ have_ = {r.get('put', {}).get('on') for r in ROOMS['WaterHall']['things']}
 for i_, w_, *g_ in ((16, 'a jade fish and a dish at the priest\'s head', 'ingot malachite', 'dish', 'shell'), (17, 'his flute, a cup and feathers', 'saxhleel bone flute', 'beaker', 'hackwing feathers'), (18, 'old silver in a bowl', 'ingot silver', 'bowl'), (19, 'a skull and two teeth', 'skull', 'lizard tooth'), (20, 'gold, and resin to burn', 'ingot gold', 'resin')):
     if f'niche-{i_}' not in have_: ROOMS['WaterHall']['things'].append(goods(f'niche-{i_}-goods', {'on': f'niche-{i_}'}, 'offerings', 'free', 'some', w_, *g_))
 ROOMS['WaterHall']['things'] += G_(RUIN, 'offerings in a row', pre='t-', wall='s', along=.40, long=5, **{'in': 'zone:T'})
+
+# the third layer: a light and a small thing of his own in each niche, and work left where it was done
+def add(room, *rows): ROOMS[room]['things'] += rows
+def more(room, on, *items): next(r for r in ROOMS[room]['things'] if r['id'] == on)['items'] += ids(*items)
+
+
+for r_, on_ in (('SleepersHouse', ('niche-1-goods', 'niche-2-goods', 'niche-3-goods', 'niche-4-goods')), ('CarverShop', ('niche-goods-1',)), ('LampRooms', ('niche-1-goods', 'niche-5-goods'))):
+    for q_ in on_: more(r_, q_, 'candle')
+more('ElderHouse', 'niche-1-goods', 'candle', 'doll turtle', 'shell'); more('ElderHouse', 'niche-2-goods', 'skull', 'candle'); more('ElderHouse', 'offering-goods', 'gem emerald', 'shell', 'turtle shell', 'candle', 'doll'); more('LampRooms', 'table-goods', 'candle', 'bowl:2', 'bread', 'bottle')
+add('LampRooms', t('map-2', 'small wall map', 'dressing', {'hung': 'n', 'in': 'zone:B', 'along': .60, 'height': 1.7}, 'the shoals round the light, with the wrecks marked'))
+add('QuarryYard', t('crate', 'stack of crates', 'store', {'against': 'n', 'in': 'zone:A', 'along': .46}, 'cut tiles in straw'), t('cloaks', 'cloak pegs', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .42, 'height': 1.75}, 'work clothes'), t('board', "mason's tool board", 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .16, 'height': 1.8}, 'picks and wedges for sale'))
+add('CookRow', t('board-s', 'plate rail', 'dressing', {'hung': 'n', 'in': 'zone:A', 'along': .80, 'height': 1.75}, 'the hamlet\'s plates'))

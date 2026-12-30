@@ -83,6 +83,8 @@ def main(argv):
     n_ = 1.5; x = np.arange(-54, 220*(len(scenes.OUT)-1)+66.1, n_); y = np.arange(-54, 60.1, n_); X, Y = np.meshgrid(x, y); Z = np.full(X.shape, -4.); own = np.clip(np.rint(X/220.), 0, len(scenes.OUT)-1).astype(int)
     for i, s in enumerate(scenes.OUT): g = own == i; Z[g] = P[s].land(X[g]-OFFSET[s][0], Y[g]-OFFSET[s][1])
     np.savez_compressed(D/'land.npz', x=x*G, y=y*G, height=(Z*G).astype('f4'), z=(Z*G).astype('f4'), weight=np.ones(Z.shape, 'f4'))
+    from lite import water
+    water.write(D, [dict(r, at=[r['at'][0]+OFFSET[s][0], r['at'][1]+OFFSET[s][1], r['at'][2]]) for s in scenes.OUT for r in P[s].moving], (0, 0, 0))
     dump = lambda f, v: (D/f).write_text(json.dumps(v, indent=1)+'\n'); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in refs)); dump('interactions.json', doors); dump('fires.json', fires); dump('lights.json', lights); dump('plants.json', plants); dump('counts.json', dict(anchor=[0, 0], placements=len(refs), models=len(N), doors=len(doors), rooms=len(scenes.ROOM))); dump('spaces.json', dict(spaces=spaces))
     maps = ROOT/'work/xanmeer/maps'; worn = sorted({m for k in used for m in MADE[k].parts}); print(dds.pack(maps, D/'Data/textures/Argonia/Xanmeer', worn, {k: 2048 if k in look.STONE or k in ('XanTrim', 'XanPaint', 'XanSlab') else 1024 for k in worn}, 4) and len(worn), 'sheets;', len(N), 'models,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside'); return n
 

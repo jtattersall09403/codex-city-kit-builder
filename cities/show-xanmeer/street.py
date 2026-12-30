@@ -10,7 +10,7 @@ import inside
 import outside
 import ruins
 import paint
-from lite import wares, works
+from lite import wares, works, water
 from place import U, Place, ground, jungle, look, seam
 from stones import noise
 
@@ -82,24 +82,26 @@ def outdoors():
     P.put(outside.house, (sx, o, top+3.0-.30), 0., w=u(4.6), d=u(2.6), h=.30, crown='wave', parapet=.38, who='sleeper', doors=()); P.put(inside.ceiling, (sx-2.2*U, o-1.2*U, top+3.0), 0., w=u(4.4), d=u(2.4), kind='sleeper', beams=1); P.put(relics.altar, (sx, o+.2, top), 0., w=1.7, who='sleeper'); P.put(fittings.firebowl, (sx-1.15*U, o-.2, top), 0.); P.put(fittings.cold_brazier, (sx+1.15*U, o-.2, top), 0.)       # one burns, one is for water: two fires so near cost what one does not
     P.put(carved.head, (fx, o-2.5*U-.05, z3+.02), 0., L=1.7)
     # the water: out of the head, along the street, over three edges
-    w0 = 1.0; P.put(outside.channel, (fx, o-2.5*U-1.75, z3), -math.pi/2, L=round(o-2.5*U-1.75-(Y2+.6), 4), w=w0, spout=True);
-    P.put(outside.channel, (fx, Y2-.9, z), -math.pi/2, L=round(Y2-.9-(Y1+.6), 4), w=w0, spout=True); P.put(outside.channel, (fx, Y1-.9, Q), -math.pi/2, L=round(Y1-.9-(RIVER+.6), 4), w=w0, spout=True)
+    w0 = 1.0; P.put(outside.channel, (fx, o-2.5*U-1.75, z3), -math.pi/2, L=round(o-2.5*U-1.75-(Y2+.6), 4), w=w0, spout=True, mouth=.78);
+    P.put(outside.channel, (fx, Y2-1.62, z), -math.pi/2, L=round(Y2-1.62-(Y1+.6), 4), w=w0, spout=True, mouth=.78); P.put(outside.channel, (fx, Y1-1.62, Q), -math.pi/2, L=round(Y1-1.62-(RIVER+.6), 4), w=w0, spout=True, mouth=1.02)
     for y, zz, d in ((Y1, Q, 5.5), (Y2, z, 5.5)):       # the back and the bed of the slot
         P.put(outside.paving, (WF[0]-.3, y-.35, zz-.015), 0., w=round(WF[1]-WF[0]+.6, 4), d=1.75, seed=5); P.put(outside.paving, (WF[0]-.45, y+1.0, zz+S-.035), 0., w=round(WF[1]-WF[0]+.9, 4), d=round(d+3.3-1.0, 4), seed=6)      # the slot's floor, and what shuts the joints of the street over it
-        P.wall((WF[0], y+1.3), (WF[1], y+1.3), zz, S-.1, kind='sleeper', band=None, plinth=False); P.put(outside.paving, (WF[0], y+.9, zz+S), 0., w=round(WF[1]-WF[0], 4), d=round(d+3.3-.9, 4), seed=4); P.put(fittings.basin, (fx, y-.62, zz), 0., w=1.75, d=1.3)
-    # the water itself is the water lane's: each spot is a row of docs/identities/xanmeer/water.json, written by water.py from these
-    heads = ((o-2.5*U-1.75, Y2+.6, z3), (Y2-.9, Y1+.6, z), (Y1-.9, RIVER+.6, Q)); W_ = P.waters
-    for n_, (ya, yb, zz) in zip(('upper', 'middle', 'lower'), heads): W_.append(dict(kind='channel', top=[fx, ya, zz+.20], foot=[fx, yb-.8, zz+.20], wide=w0, deep=.18, why=f'the spring runs along the {n_} street in a cut channel'))
-    for n_, y, zz, foot in (('upper', Y2, z3, z+.38), ('middle', Y1, z, Q+.38), ('last', RIVER, Q, 0.)): W_.append(dict(kind='fall', top=[fx, y-.2, zz+.20], foot=[fx, y-.62, foot], wide=w0-.1, deep=.18, why=f'the {n_} fall: over a stone spout '+('into the river' if n_ == 'last' else 'into a basin that spills into the next channel')))
-    for n_, y, zz in (('upper', Y2, z), ('lower', Y1, Q)): W_.append(dict(kind='pool', top=[fx, y-.62, zz+.38], foot=[fx, y-.62, zz+.10], wide=1.32, deep=.28, why=f'the {n_} basin that takes the fall'))
-    W_.append(dict(kind='spout', top=[fx, o-2.5*U-1.6, z3+.45], foot=[fx, o-2.5*U-1.75, z3+.20], wide=.5, deep=.1, why='the spring comes out of the stone head\'s mouth'))
-    for y, zz in ((RIVER+4.0, Q), (Y1-3.2, Q), (Y1+6.9, z), (Y3+.2, z3)): P.put(outside.crossing, (fx, y, zz), 0., w=w0)
+        P.wall((WF[0], y+1.3), (WF[1], y+1.3), zz, S-.1, kind='sleeper', band=None, plinth=False); P.put(outside.paving, (WF[0], y+.9, zz+S), 0., w=round(WF[1]-WF[0], 4), d=round(d+3.3-.9, 4), seed=4); P.put(fittings.basin, (fx, y-.87, zz), 0., w=2.2, d=2.2, out=.9)
+    # the falls are the game's own, picked and measured by lite.water, and the stone is cut to them; the rows go out with the export and to water.json
+    W_ = P.waters; OUT_ = .18; bed_ = .20; pool_ = .42; lip_ = .20
+    for n_, ya, yb, zz in (('upper', o-2.5*U-1.75, Y2+.6, z3), ('middle', Y2-1.62, Y1+.6, z), ('lower', Y1-1.62, RIVER+.6, Q)): W_.append(dict(kind='channel', top=[fx, ya, zz+bed_], foot=[fx, yb-.5, zz+bed_], wide=w0, deep=.08, why=f'the spring runs along the {n_} street in a cut channel'))
+    for n_, y, zz, foot, deep, wide in (('upper', Y2, z3, z+pool_, .32, .9), ('middle', Y1, z, Q+pool_, .32, .9), ('last', RIVER, Q, 0., 1.4, .7)):
+        f_ = water.fall(drop=round(zz+lip_-foot, 3), deep=deep, wide=wide); at_ = (fx, round(y-.32-OUT_, 3), zz+lip_); P.moving += f_.put(at_, 0., f'{n_}-fall'); P.falling.append((f_, at_))
+        W_.append(dict(kind='fall', top=list(at_), foot=[fx, y-.32-OUT_-.55, foot], wide=wide, deep=deep, why=f'the {n_} fall: over a stone spout '+('into the river' if n_ == 'last' else 'into a basin that runs over into the next channel')))
+    for n_, y, zz in (('upper', Y2, z), ('lower', Y1, Q)):
+        W_.append(dict(kind='pool', top=[fx, y-.87, zz+pool_], foot=[fx, y-.87, zz+.10], wide=1.66, deep=.32, why=f'the {n_} basin that takes the fall')); W_.append(dict(kind='chute', top=[fx, y-1.95, zz+pool_-.01], foot=[fx, y-2.35, zz+bed_], wide=.8, deep=.05, why=f'the {n_} basin runs over its sill into the channel'))
+    W_.append(dict(kind='spout', top=[fx, o-2.5*U-1.6, z3+.45], foot=[fx, o-2.5*U-1.75, z3+bed_], wide=.5, deep=.1, why='the spring comes out of the stone head\'s mouth'))
     # what is grown and kept on the roofs
     beds = [(-9.2, Y1+1.35, z, 3.4), (-7.2, Y1+3.6, z, 1.6), (-1.6, Y1+1.35, z, 3.0), (1.4, Y1+1.35, z, 2.4), (7.4, Y1+1.35, z, 3.6), (9.7, Y1+3.4, z, 1.8), (-9.2, Y2+1.35, z3, 3.2), (-5.6, Y2+1.35, z3, 2.8), (-1.8, Y2+1.35, z3, 2.6), (1.4, Y2+1.35, z3, 2.6), (9.5, Y2+1.4, z3, 2.2), (9.5, Y2+3.4, z3, 2.2), (-9.4, Y3+1.35, z3+S, 2.4), (-6.8, Y3+1.35, z3+S, 2.4), (8.6, Y3+4, z3, 3.4), (8.6, Y3+6.2, z3, 3.4), (8.6, Y3+8.4, z3, 3.4)]
     r = np.random.default_rng(4)
     for i, (x, y, zz, n) in enumerate(beds):
         P.put(outside.bed, (x*U, y, zz), 0., L=u(n), seed=1+i % 3)
-        for k in range(int(n*1.7)): P.plants.append(dict(id=f'roof-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'leafy', 'shrub')[(i+k) % 4], at=[round(x*U+(k+.5-int(n*1.7)/2)*U/1.7, 2), round(y+r.uniform(-.12, .12), 2), round(zz+.36, 2)], tall=round(r.uniform(.66, 1.05), 2)))
+        for k in range(int(n*2.3)): P.plants.append(dict(id=f'roof-plant-{len(P.plants)+1}', kind=('leafy', 'fern', 'leafy', 'shrub')[(i+k) % 4], at=[round(x*U+(k+.5-int(n*2.3)/2)*U/2.3, 2), round(y+r.uniform(-.12, .12), 2), round(zz+.36, 2)], tall=round(r.uniform(.66, 1.05), 2)))
     for x, y, zz in ((-8.4, Y1+3.9, z), (.6, Y1+4.0, z), (-6.2, Y2+3.8, z3), (-.6, Y2+3.9, z3), (-8.0, Y3+3.7, z3+S)): P.put(outside.flue, (x*U, y, zz), .0)
     for x, y, zz, w_, l_, dye, q in ((9.0, Y1+3.6, z, 3.4, 2.6, 'red', 1), (-3.6, Y2+3.4, z3, 3.4, 2.6, 'jade', 2), (-3.0, Y3+5.0, z3, 4.0, 3.0, 'straw', 3)): P.put(shade, (x*U, y, zz), .0, w=w_, l=l_, dye=dye, seed=q)
     P.put(outside.wall_creeper, (-10.4*U, Y3+3*U+.1, z3+.5), math.pi, L=3.2, h=S, seed=4, full=.8) if False else None; P.put(ladder, (-5.55*U, Y3-.25, z3), math.pi, h=S)
@@ -109,7 +111,10 @@ def outdoors():
         P.put(outside.tier, (s*W, Y3-.05 if s > 0 else Y3+12, z3-2.44), s*math.pi/2, L=12., h=2.44, who='sleeper'); P.put(outside.tier, (s*W, RIVER+.4 if s > 0 else Y1, Q-1.22), s*math.pi/2, L=round(Y1-RIVER-.4, 4), h=1.22, who='sleeper')
         P.put(outside.newel, (s*(W-.4), RIVER+.7, Q), 0., who='sleeper'); P.put(outside.kerb, (s*W-(0 if s > 0 else 0), Y3 if s > 0 else Y3+12, z3), s*math.pi/2, L=12., h=.5, w=.42, seed=3)
     P.put(outside.tier, (W, Y3+12, z3-1.22), math.pi, L=round(2*W, 4), h=1.22, who='sleeper')
-    for x, y, zz, L, q in ((-10.6, Y1, Q, 2.6, 1), (.6, Y1, Q, 2.0, 2), (9.0, Y1, Q, 3.0, 3), (-9.0, Y2, z, 3.4, 4), (.6, Y2, z, 2.2, 5), (8.4, Y2, z, 3.2, 6), (-8.6, Y3, z3, 3.0, 7)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.6)
+    for x, y, zz, L, q in ((-10.6, Y1, Q, 2.6, 1), (.6, Y1, Q, 2.0, 2), (9.0, Y1, Q, 3.0, 3), (-9.0, Y2, z, 3.4, 4), (.6, Y2, z, 2.2, 5), (8.4, Y2, z, 3.2, 6), (-8.6, Y3, z3, 3.0, 7)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.95)
+    for x, y, zz, L, q in ((-6.4, Y2, z, 2.8, 8), (-4.6, Y2, z, 2.2, 9), (-1.6, Y2, z, 2.4, 10), (-7.0, Y1, Q, 2.6, 11), (-2.4, Y1, Q, 2.4, 12), (5.2, Y1, Q, 2.8, 13), (-3.6, Y3, z3, 2.6, 14), (5.4, Y2, z, 2.6, 15)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.85)
+    P.put(shade, (-6.2*U, Y2-1.9, z), .0, w=3.0, l=2.4, dye='red', seed=5)
+    for x, y, zz, q in ((-10.4*U, RIVER+2.2, Q, 1), (9.7*U, Y1-1.6, Q, 2)): P.put(outside.blocks, (x, y, zz), .15*q, nx=2, ny=1, nz=2, seed=q+4)
     for x, y, zz in ((-18.5, Y1-.62, Q), (-6.0, RIVER+.62, Q), (3.7, Y1-.62, Q), (15.2, RIVER+.62, Q), (-11.55, Y1+4.7, z), (-1.9, Y1+5.75, z), (13.6, Y1+5.75, z), (14.9, Y3+.6, z3)):
         P.put(outside.lamp, (x, y, zz), 0.)
     P.open = [dict(id=i, name=t, use=k, **{'for': f}, holder='the hamlet', outline=[(a, b), (c, b), (c, d), (a, d)], ground=zz, ways_in=[{'at': (a+1, b, zz), 'from': 'the street', 'main': True}], ways=[dict(line=[(a+1, b-1.2, zz), (c-1, b-1.2, zz)], wide=1.6, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(a, b-2, zz+1.6), target=((a+c)/2, d, zz+1.))]) for i, t, k, f, a, b, c, d, zz in (('BoatStore', 'The boat store', 'market', 'river fish, herbs and passage', WF[1]+.5, Y1+.65, W-.5, Y1+4.9, Q), ('CookRow', "The cooks' row", 'court', 'the hamlet cooks and eats here', -11*U+.5, Y2+.65, -3.6*U-.5, Y2+4.9, z), ('Quay', 'The quay', 'quay', 'boats and cut stone', -W, RIVER+.5, W, Y1-.4, Q), ('MiddleStreet', 'The middle street', 'street', 'the way between the rows', -W, Y1+5.5, W, Y2-.3, z), ('ShrineCourt', "The spring's court", 'shrine', 'the spring, and the fire over it', -W, Y3, W, Y3+12, z3))]

@@ -100,18 +100,18 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
     return weather(m, green=.40)
 
 
-def serpent(h=3.66, w=.80, coils=2.6, tris=3400, seed=1):
-    """A pier with a serpent round it. It bears weight as a pier of the same height does."""
+def serpent(h=3.66, w=.80, coils=2.6, tris=3400, seed=1, big=1., thick=1., low=0.):
+    """A pier with a serpent round it. big: the head's size; thick: the body's; low: how far under the capital the head comes out. It bears weight as a pier of the same height does."""
     from scipy.spatial import cKDTree
-    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t)+.0; r = w*.62; z = .72+(h-1.55)*t; C = C_ = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
+    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t)+.0; r = w*.62; z = .72+(h-1.55-low)*t; C = C_ = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
     H = top+(0, .06, .02)
     def f(P):
-        d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = .055+.095*np.clip(q*3.2, 0, 1); body = (d-R*(1+.05*np.cos(s[i]*52))).reshape(P.shape[:3]); Q = P-H; X = np.stack([np.abs(Q[..., 0]), Q[..., 1], Q[..., 2]], -1)
+        d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = thick*(.055+.095*np.clip(q*3.2, 0, 1)); body = (d-R*(1+.05*np.cos(s[i]*52))).reshape(P.shape[:3]); Q = (P-H)/big; X = np.stack([np.abs(Q[..., 0]), Q[..., 1], Q[..., 2]], -1)
         hd = join(taper(X, -.12, .32, .36, .46, (-.03, .26), (.0, .29), r=.05), taper(X, .24, .74, .44, .24, (.02, .24), (.05, .17), r=.04), k=.06); jaw = taper(X, -.05, .58, .32, .18, (-.16, -.05), (-.21, -.13), r=.03); hd = join(hd, jaw, bar(X, (.13, -.10, .24), (.12, -.38, .23), .045, .03), k=.03); hd = np.minimum(hd, egg(X, (.165, -.27, .17), (.045, .06, .05))); hd = np.minimum(hd, bar(X, (.085, -.55, .05), (.085, -.55, -.10), .025, .006))
-        n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(np.minimum(body, join(hd, body, k=.05)), core)
-    m = sculpt(f, (-w*.95, -w*.62-.75, .5), (w*.95, w*.95, h-.42), .036, tris, rough=.002, seed=seed); import random; from stones import block
+        hd = hd*big; n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(np.minimum(body, join(hd, body, k=.05)), core)
+    m = sculpt(f, (-w*.95-.15*(thick-1), -w*.62-.75*big, .5), (w*.95+.15*(thick-1), w*.95+.1*(thick-1), h-.42), .036, tris, rough=.002, seed=seed); import random; from stones import block
     # its skin is the carved scales of the sheet, laid along it
-    P, UV, C, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < .055+.105*np.clip(t[i]*3.2, 0, 1); g &= np.linalg.norm(mid-H-(0, -.25, .1), axis=1) > .42; k = i[g]; tan = C_[np.minimum(k+1, 419)]-C_[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C_[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); v0, v1, _ = look.BAND['scales']; Q = P[g]-C_[k][:, None]
+    P, UV, C, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.055+.105*np.clip(t[i]*3.2, 0, 1)); g &= np.linalg.norm(mid-H-np.array((0, -.25, .1))*big, axis=1) > .42*big; k = i[g]; tan = C_[np.minimum(k+1, 419)]-C_[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C_[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); v0, v1, _ = look.BAND['scales']; Q = P[g]-C_[k][:, None]
     a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C[~g], N[~g]); m._put('XanTrim', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))/2.2, v0+(v1-v0)*np.clip(np.abs(a)/math.pi, .03, .97)], -1), C[g], N[g])
     R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd', R=R)
@@ -140,6 +140,15 @@ def idol(h=5.2, pose='knees', lean=0., roll=0., tris=7500, seed=1):
     m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4 if max(abs(lean), abs(roll)) < .5 else None, seed=seed, mat='XanCarve')
     def strip(name, x, y, z0, z1, u=0.): v0, v1, t = look.BAND[name]; k = t/((z1-z0)*h)/4; m.quad('XanTrim', *[(i*x*h, y*h, z*h) for i, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))], [(u, v0), (u+2*x*h*k, v0), (u+2*x*h*k, v1), (u, v1)], 1.)
     strip('fret', .243, -.2025, .022, .068)
+    def frame(P0, ex, ez, w_, h_, panel, b=.030):        # a panel in low relief inside a border of signs, on a flat face of the seat: seen when a god lies on its face
+        P0, ex, ez = (np.asarray(v, float) for v in (P0, ex, ez)); n_ = np.cross(ex, ez)*.004*h; at = lambda x, z: P0*h+ex*x*h+ez*z*h+n_
+        for name, x0, x1, z0, z1, turn in (('glyph', 0, w_, h_-b, h_, 0), ('glyph', 0, w_, 0, b, 0), ('meander', 0, b, b, h_-b, 1), ('meander', w_-b, w_, b, h_-b, 1)):
+            v0, v1, t_ = look.BAND[name]; q = [at(x0, z0), at(x1, z0), at(x1, z1), at(x0, z1)]; k = t_/(b*h)/4*(x1-x0 if not turn else z1-z0)*h; m.quad('XanTrim', *q, [(0, v0), (k, v0), (k, v1), (0, v1)] if not turn else [(0, v1), (0, v0), (k, v0), (k, v1)], 1.02)
+        nn = max(1, round((w_-2*b)/((h_-2*b)*.5)))
+        for i in range(nn): x0, y0, x1, y1 = look.PANEL[panel[i % len(panel)]]; a0, a1 = b+(w_-2*b)*i/nn, b+(w_-2*b)*(i+1)/nn; m.quad('XanRelief', at(a0, b), at(a1, b), at(a1, h_-b), at(a0, h_-b), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.)
+    frame((.225, .2305, .10), (-1, 0, 0), (0, 0, 1), .45, .405, ('serpent', 'maze', 'tree'))                       # the back of the seat
+    for g in (-1, 1): frame((g*.2505, -.195 if g > 0 else .235, .025), (0, g, 0), (0, 0, 1), .43, .12, ('maze',))         # its sides
+    if max(abs(lean), abs(roll)) > .5: frame((-.24, .23, -.0005), (1, 0, 0), (0, -1, 0), .48, .42, ('keeper', 'tree', 'serpent'))      # and what stood on the ground
     if pose != 'broken': strip('glyph', .172, -.0585, .880, .920, .2); strip('meander', .128, -.0385, .925, .975)
     weather(m, damp=1.6, green=.5); A = np.array([[1, 0, 0], [0, math.cos(lean), -math.sin(lean)], [0, math.sin(lean), math.cos(lean)]]) @ np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     for rows in m.parts.values():

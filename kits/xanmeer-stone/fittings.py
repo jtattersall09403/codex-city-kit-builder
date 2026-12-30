@@ -62,10 +62,14 @@ def shelf(L=1.8, boards=3, d=.44, gap=.46, foot=.52, seed=1):
     m.boards = [foot+gap*i+.07 for i in range(boards)]; return m
 
 
-def basin(w=1.8, d=1.3, h=.52, seed=1):
-    """A stone trough for running water, or for washing. Its water is the game's."""
+def basin(w=1.8, d=1.3, h=.52, seed=1, out=None):
+    """A stone trough for running water, or for washing. Its water is the game's. out: how wide a sill is cut in its front, where it runs over into the next channel."""
     m = Mesh(); R = random.Random(f'basin{w}{d}{seed}'); t = .22
-    for i in range(4): A = rot(i*math.pi/2); a, y = ((w, d) if i % 2 == 0 else (d-2*t, w)); block(m, A @ np.array((0, -y/2+t/2, 0)), (a, t, h), A, .035, 'd', R=R, rough=.05); m.solid(A @ np.array((0, -y/2+t/2, h/2)), (a, t, h), i*math.pi/2); _band(m, 'ripple', -a/2+.06, a/2-.06, .12, h-.28, -y/2-.010, 'XanPaint', A)
+    for i in range(4):
+        A = rot(i*math.pi/2); a, y = ((w, d) if i % 2 == 0 else (d-2*t, w))
+        if out and i == 0:
+            e = (w-out)/2; [block(m, (g*(out/2+e/2), -d/2+t/2, 0), (e, t, h), None, .035, 'd', R=R, rough=.05) for g in (-1, 1)]; block(m, (0, -d/2+t/2, 0), (out+.01, t, h-.13), None, .03, 'd', R=R, rough=.05); m.solid((0, -d/2+t/2, (h-.13)/2), (w, t, h-.13)); [_band(m, 'ripple', g*(out/2+e/2)-e/2+.03, g*(out/2+e/2)+e/2-.03, .12, h-.28, -d/2-.010, 'XanPaint') for g in (-1, 1)]; continue
+        block(m, A @ np.array((0, -y/2+t/2, 0)), (a, t, h), A, .035, 'd', R=R, rough=.05); m.solid(A @ np.array((0, -y/2+t/2, h/2)), (a, t, h), i*math.pi/2); _band(m, 'ripple', -a/2+.06, a/2-.06, .12, h-.28, -y/2-.010, 'XanPaint', A)
     m.quad(SLAB, *[(x*(w/2-t), y*(d/2-t), .10) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .4); m.solid((0, 0, .05), (w, d, .1)); return weather(m, damp=.4, green=.35)
 
 

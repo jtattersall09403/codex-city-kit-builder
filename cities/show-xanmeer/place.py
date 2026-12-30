@@ -54,7 +54,7 @@ def piece(f, kw, wet=None, tide=.35):
 
 class Place:
     def __init__(self, name, water=None, sky=False):
-        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []
+        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.waters = [], [], [], [], [], []; self.moving, self.falling = [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []
 
     def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, as_=None, role='top', **kw):
         """Stands a piece. Where the water of the place reaches it, it is the drowned one."""

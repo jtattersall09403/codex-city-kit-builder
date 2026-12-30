@@ -1,0 +1,141 @@
+{
+"units": "game",
+"turns": "clockwise",
+"rows": [
+{
+"piece": "fxwaterfallthin512x128",
+"base": "FXWaterfallThin512x128",
+"id": "Skyrim.esm:02BCAB",
+"at": [
+15912.55,
+21.0,
+613.56
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.508,
+"why": "the fall",
+"spot": "upper-fall"
+},
+{
+"piece": "fxrapidsringheavy",
+"base": "FxRapidsRingHeavy",
+"id": "Skyrim.esm:01B368",
+"at": [
+15912.06,
+-16.02,
+372.9
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.1,
+"why": "rings run out from where it lands",
+"spot": "upper-fall"
+},
+{
+"piece": "fxsplashsmallparticles",
+"base": "FXSplashSmallParticles",
+"id": "Skyrim.esm:02BCA5",
+"at": [
+15912.06,
+-19.52,
+375.87
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.471,
+"why": "spray at its foot",
+"spot": "upper-fall"
+},
+{
+"piece": "fxwaterfallthin512x128",
+"base": "FXWaterfallThin512x128",
+"id": "Skyrim.esm:02BCAB",
+"at": [
+15912.55,
+-595.0,
+357.53
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.508,
+"why": "the fall",
+"spot": "middle-fall"
+},
+{
+"piece": "fxrapidsringheavy",
+"base": "FxRapidsRingHeavy",
+"id": "Skyrim.esm:01B368",
+"at": [
+15912.06,
+-632.02,
+116.87
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.1,
+"why": "rings run out from where it lands",
+"spot": "middle-fall"
+},
+{
+"piece": "fxsplashsmallparticles",
+"base": "FXSplashSmallParticles",
+"id": "Skyrim.esm:02BCA5",
+"at": [
+15912.06,
+-635.52,
+119.84
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.471,
+"why": "spray at its foot",
+"spot": "middle-fall"
+},
+{
+"piece": "fxwaterfallthin128x128",
+"base": "FXWaterfallThin128x128",
+"id": "Skyrim.esm:1033F3",
+"at": [
+15912.41,
+-1225.0,
+101.5
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.67,
+"why": "the fall",
+"spot": "last-fall"
+},
+{
+"piece": "fxrapidsringheavy",
+"base": "FxRapidsRingHeavy",
+"id": "Skyrim.esm:01B368",
+"at": [
+15912.06,
+-1269.32,
+0.0
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.1,
+"why": "rings run out from where it lands",
+"spot": "last-fall"
+},
+{
+"piece": "fxsplashsmallparticles",
+"base": "FXSplashSmallParticles",
+"id": "Skyrim.esm:02BCA5",
+"at": [
+15912.06,
+-1272.82,
+3.19
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.506,
+"why": "spray at its foot",
+"spot": "last-fall"
+}
+]
+}

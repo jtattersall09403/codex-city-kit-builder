@@ -68,7 +68,7 @@ def outdoors():
     for t, ((w_, d_), zz) in enumerate(zip(TOPS, (-B, -2*B, -3*B))):
         for s in range(4):
             a = s*math.pi/2; c, q = math.cos(a), math.sin(a); n, half = (w_, d_/2) if s % 2 == 0 else (d_, w_/2); G = lambda x, y, z_: ((c*x-q*y)*U, (q*x+c*y)*U, z_)
-            for k in range(3 if t == 0 else 2):
+            for k in range(4 if t == 0 else 3):
                 x = r.uniform(-n/2+.6, n/2-2.4); L_ = 2.8+(r.uniform(2., 3.8)-2.)*.6
                 if t == 0 and s > 1 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
                 P.put(outside.wall_creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.8)

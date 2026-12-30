@@ -33,10 +33,12 @@ def oil(h=1.55, seed=1): return wares.jar(wares.shelf(look.CLAY, 'XanGoods'), 'w
 def outdoors():
     P = Place('CrocodileLight', water=0.); u = lambda n: round(n*U, 4)
     for i in range(2): P.put(ruins.drum, (0, 0, F-.7-3.6*(2-i)), 0., r=7.9, h=3.66, taper=.15, cope=False, n=28, seed=1+i)
-    P.put(ruins.drum, (0, 0, F-.7), 0., r=8.3, h=.70, n=28, band=None, seed=3); P.put(disc, (0, 0, F-.01), 0., r=7.9)
+    P.put(ruins.drum, (0, 0, F-.7), 0., r=8.3, h=.70, n=28, band='glyph', seed=3); P.put(disc, (0, 0, F-.01), 0., r=7.9)
     # the landing before the jaws, with its stairs down into the sea
     w = 4; y0 = -11.6
     for a, b, n in (((-w/2*U, y0), 0., w), ((w/2*U, y0), math.pi/2, 3), ((-w/2*U, y0+3*U), -math.pi/2, 3)): P.put(outside.tier, (*a, F-3.66), b, L=u(n), h=3.66, state='worn', band='eye')
+    for i, (a0, L_, d_) in enumerate(((3.6, 2.6, 1.6), (4.05, 2.2, 1.2), (5.6, 2.8, 1.7), (.4, 2.4, 1.4), (1.5, 3.0, 1.8), (2.6, 2.6, 1.3))): P.put(outside.wall_creeper, (8.2*math.cos(a0), 8.2*math.sin(a0), F-2.4), a0+math.pi/2, L=L_, h=2.4, seed=2+i, full=.9)
+    for x, y, n_, q in ((3.0, y0+1.0, 5, 3), (-6.6, -3.6, 5, 5)): P.put(ruins.tumble, (x, y, F), q*.7, n=n_, w=1.5, d=1.2, seed=q, big=.55)
     P.put(outside.paving, (-w/2*U, y0, F-.02), 0., w=u(w), d=u(3)); P.put(outside.flight, (0, y0, F-2.6), 0., w=u(1.6), h=2.6, cheeks=.45, state='worn', down=2.4)
     for g in (-1, 1): P.put(outside.newel, (g*(w/2*U-.5), y0+.5, F), 0., w=.66); P.put(outside.mooring, (g*(w/2*U-.45), y0+2.7, F), g*.3)
     P.put(carved.head, (0, NECK, F), 0., kind='crocodile', L=L, way=WAY)

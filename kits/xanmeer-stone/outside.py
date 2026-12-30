@@ -28,8 +28,19 @@ def profile(h, who='old', band='fret'):
     w, t, b = WALL[who], TRIM[who], batter(h)
     if h < 1.5:            # a low step: a plain foot under one framed line of carving
         k = h-COPE; e = k-.34 if h > .9 else k; return [(b, 0, .05, e, w, None)]+([(.05, e, .12, e, SLAB, .5), (.12, e, .12, e+.07, SLAB, None), (.12, e+.07, .03, e+.07, SLAB, .85), (.03, e+.07, .03, k, t, 'meander' if who == 'old' else 'fret')] if h > .9 else []), None
-    e = max(.95, .52*h); r = .17; k = h-COPE; f0, f1 = e+r, k-r
-    return [(b, 0, .03, e-.03, w, None), (.03, e-.03, .17, e, SLAB, .55), (.17, e, .17, e+r-.03, SLAB, None), (.17, e+r-.03, .14, e+r, SLAB, .95), (.14, e+r, .0, f0, SLAB, .8), (.0, f0, .0, f1, t, band), (.0, f1, .14, f1, SLAB, .42), (.14, f1, .17, f1+.03, SLAB, .8), (.17, f1+.03, .17, k, SLAB, None)], (f0, f1)
+    e = max(.95, .52*h) if band != 'keys' else .33*h; r = .17; k = h-COPE; f0, f1 = e+r, k-r
+    return [(b, 0, .03, e-.03, w, None), (.03, e-.03, .17, e, SLAB, .55), (.17, e, .17, e+r-.03, SLAB, None), (.17, e+r-.03, .14, e+r, SLAB, .95), (.14, e+r, .0, f0, SLAB, .8), (.0, f0, .0, f1, *((t, band) if band != 'keys' else (SLAB, .36))), (.0, f1, .14, f1, SLAB, .42), (.14, f1, .17, f1+.03, SLAB, .8), (.17, f1+.03, .17, k, SLAB, None)], (f0, f1)
+
+
+def keys(m, a, c, z, H, out=.085, seed=1):
+    """A row of stepped keys cut deep between a and c, H high from z: the great fret of a pyramid's step. Each key is five squared bars that stand `out` from the ground of the panel."""
+    a, c = np.asarray(a, float), np.asarray(c, float); L = float(np.hypot(*(c-a))); d = (c-a)/L; n = np.array([d[1], -d[0]]); k = max(1, round(L/(H*1.5))); w = L/k; t = H/5.2; R = random.Random(f'keys{L:.2f}{H:.2f}{seed}'); P = lambda u, o, v: (*(a+d*u+n*o), z+v)
+    for i in range(k):
+        u = i*w; q = w-1.1*t
+        for x0, x1, y0, y1 in ((0, t, 0, H), (t, q, H-t, H), (q-t, q, 1.9*t, H-t), (2.*t, q-t, 1.9*t, 2.9*t), (t, w, 0, .8*t)):
+            x0, x1 = u+x0+.012, u+x1-.004; c_ = R.uniform(.86, 1.06); o = out*R.uniform(.88, 1.05)
+            m.quad(SLAB, P(x0, o, y0+.01), P(x1, o, y0+.01), P(x1, o, y1-.01), P(x0, o, y1-.01), None, c_); m.quad(SLAB, P(x0, o, y1-.01), P(x1, o, y1-.01), P(x1, 0, y1), P(x0, 0, y1), None, c_*1.02)
+            m.quad(SLAB, P(x0, 0, y0), P(x1, 0, y0), P(x1, o, y0+.01), P(x0, o, y0+.01), None, .34); m.quad(SLAB, P(x0, 0, y0), P(x0, o, y0+.01), P(x0, o, y1-.01), P(x0, 0, y1), None, .55); m.quad(SLAB, P(x1, o, y0+.01), P(x1, 0, y0), P(x1, 0, y1), P(x1, o, y1-.01), None, .55)
 
 
 def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed=1):
@@ -44,6 +55,7 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
         if state != 'whole': m.quad(SLAB, *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP+.2, 1), (-DEEP+.2, 0))], None, .5)        # the bed the fallen stones have left
         s, e = (0 if not i else (ends(b+.14)-.3 if corner == 'out' else ends(b+.14))), np.hypot(*(c-a))+(ends(b+.14) if corner and i == 0 else 0)
         course(m, a+d*s, a+d*e, 0, .30, b+.14, .34, R, 1.5, .04, 'kd', loose, 0, rough=rough)
+        if panel and band == 'keys': g = np.hypot(*(c-a)); s_, e_ = (.24 if not i else .24, g-(.24 if corner != 'in' else .5)); keys(m, a+d*s_, a+d*e_, panel[0]+.02, panel[1]-panel[0]-.05, seed=seed+i)
         if panel:           # uprights that part the band, one a two modules
             n_ = max(1, round(np.hypot(*(c-a))/(2*U)))
             for j in range(n_+1):
@@ -198,12 +210,12 @@ def pier(h=3.66, w=.92, who='old', panel='serpent', state='whole', seed=1):
     m.solid((0, 0, h/2), (w+.05, w+.05, h)); return weather(m)
 
 
-def channel(L=2*U, w=.55, seed=1, spout=False):
-    """A dry stone water channel; the water in it, and its fall from the spout, are the game's own."""
+def channel(L=2*U, w=.55, seed=1, spout=False, mouth=None):
+    """A dry stone water channel; the water in it, and its fall from the spout, are the game's own. mouth: the clear width between the spout's cheeks, the `notch` that lite.water gives for the fall that stands there (docs/water.md). The lip lies .92 past the end, .14 over the foot."""
     m = Mesh(); R = random.Random(f'channel{L}{seed}{spout}')
     for s in (-1, 1): course(m, (0, s*(w/2+.17)+.17), (L, s*(w/2+.17)+.17), 0, .40, 0, .34, R, 1.1, .035, 'd', .015, rough=.1); m.solid((L/2, s*(w/2+.17), .2), (L, .34, .4))
     m.quad(SLAB, (0, -w/2-.05, .12), (L, -w/2-.05, .12), (L, w/2+.05, .12), (0, w/2+.05, .12), None, .55); m.solid((L/2, 0, 0), (L, w, .24))
-    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*(w/2+.06), .14), (1.0, .16, .20), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+c, .30), None, .05, 'd', R=R, rough=.08) for a, b, c, z in ((-.16, 1.6, .10, -.36), (-.42, 1.08, -.12, -.66))]      # two courses that step out and carry the spout
+    if spout: block(m, (L+.42, 0, -.06), (1.0, w+.30, .20), None, .04, '', R=R); [block(m, (L+.42, s*((mouth or w-.04)/2+w/2+.14)/2, .14), (1.0, w/2+.14-(mouth or w-.04)/2, .31), None, .035, 'd', R=R) for s in (-1, 1)]; m.solid((L+.42, 0, .04), (1., w+.3, .2)); [block(m, (L+a, 0, z), (b, w+c, .30), None, .05, 'd', R=R, rough=.08) for a, b, c, z in ((-.16, 1.6, .10, -.36), (-.42, 1.08, -.12, -.66))]      # two courses that step out and carry the spout
     return weather(m)
 
 

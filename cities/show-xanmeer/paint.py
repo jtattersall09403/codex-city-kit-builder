@@ -29,7 +29,7 @@ def own(name):
     """(colour, height, shine, metres[, alpha][, glow]) of one sheet."""
     if name in look.STONE: return masonry.stone(look.STONE[name])
     if name == 'XanSlab': c, h, s, m = stone.slab(); return bleach(c, 0., 1)*1.05, h, s, m
-    if name == 'XanCarve': c, h, s, m = stone.hide(); return bleach(c, 0., 1)*1.05, h, s, m
+    if name == 'XanCarve': c, h, s, m = stone.hide(scale=(.1333, .1111), block=(1., .6667), worn=.6); return bleach(c, 0., 1)*1.05, h, s, m
     if name == 'XanRock': c, h, s, m = stone.rock(); return bleach(c, .5, 2), h, s, m
     if name == 'XanTrim': c, h, s, m = trim.trim(); return bleach(c, .75, 3), h, s, m
     if name == 'XanPaint': return trim.trim()

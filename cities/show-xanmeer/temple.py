@@ -27,14 +27,14 @@ def land(x, y):
 
 def outdoors():
     P = Place('DrownedTemple', water=0.)
-    z = pyramid(P, STEPS, .9-2*H, H, broken={(1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1)}, band=('fret', 'glyph', 'eye', 'fret', 'glyph'))
+    z = pyramid(P, STEPS, .9-2*H, H, broken={(1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1)}, band=('keys', 'keys', 'keys', 'keys', 'keys'))
     w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', down=3.0)
     n = 41; s = .2/.30
     for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y-.30, 1.62), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
     P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
     P.door('temple-top', (0, .55*U-1.5*U-.10, z), 0., 'into the hall under the temple')
     for x, y, zz, n_, q in ((-9.6, -15.4, -1.1, 11, 1), (-12.4, -13.2, -1.3, 8, 2), (14.8, 2.2, -1.2, 8, 3), (-8.2, -11.2, .9, 6, 4), (-13.8, -9.4, -1.0, 9, 1), (-11.0, -17.2, -2.0, 9, 3)): P.put(ruins.tumble, (x, y, zz), q*1.3, n=n_, seed=q, w=3.6, d=2.8, big=1.1)
-    for t, x, L, q, side in ((2, 2.3, 4.2, 1, 0), (3, -8.6, 4.8, 2, 0), (3, 3.4, 4.6, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3)):
+    for t, x, L, q, side in ((2, 2.3, 4.2, 1, 0), (3, -8.6, 4.8, 2, 0), (3, 3.4, 4.6, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3), (2, -6.6, 2.6, 9, 0), (1, 3.6, 5.2, 10, 0), (1, -4.2, 2.4, 11, 0), (4, 3.4, 2.8, 12, 0), (2, 7.0, 3.6, 13, 0), (3, 4.4, 3.2, 15, 1), (2, 2.2, 4.0, 16, 1), (4, 1.4, 3.0, 17, 1), (3, -7.6, 3.4, 18, 1)):
         w_, d_ = STEPS[t]; half = (d_ if side % 2 == 0 else w_)/2*U; a = side*math.pi/2; c, s_ = math.cos(a), math.sin(a); P.put(outside.wall_creeper, (c*x+s_*half, s_*x-c*half, .9-2*H+t*H), a, L=L, h=H, seed=q)
     # the priests' house on its own low step, roofless, and the way to it
     X, Y = CAMP; base = BASE; h = 1.22; q = 5
@@ -87,7 +87,7 @@ def hall():
     for g in (-1, 1):
         P.put(outside.kerb, (g*e+(0 if g < 0 else 0), 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.22, w=.42, seed=2+g)
         for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.kerb, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.22, w=.42, seed=3)
-        for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=3.4, seed=1+i % 2)
+        for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=2.7, tris=4200, seed=1+i % 2, big=1.28, thick=1.35, low=1.05)
     niche = lambda *x: tuple((round(v*U, 3), 1.05, .95, 1.25, .5) for v in x)
     P.wall((-W2, 0), (-W2, 4*U), FL, h, niches=niche(3.6)); P.wall((-W2, 4*U), (-W2, 8*U), FL, h, niches=niche(1.45, 3.35), seed=2); P.wall((-W2, 8*U), (-W2, 12*U), FL, h, doors=((round(2.5*U, 3), 1.5, 2.5),), seed=3)
     P.wall((W2, 12*U), (W2, 8*U), FL, h, niches=niche(1.5, 3.4), seed=4); P.wall((W2, 8*U), (W2, 4*U), FL, h, niches=niche(1.45, 2.5), seed=5); P.wall((W2, 4*U), (W2, 0), FL, h, niches=niche(.4, 2.6), seed=6)
@@ -100,6 +100,7 @@ def hall():
     for x, y, s in ((-.86, 7.3*U, 1), (.40, 8.6*U, 2)): P.put(ruins.lianas, (x, y, FL+h+4.45), 0., L=.45, drop=2.4, n=3, seed=s)
     for g in (-1, 1):
         for y, s in ((3.2, 1), (6.4, 2), (8.0, 3)): P.put(ruins.curtain, (g*e, (y if g > 0 else y+1.1)*U, FL+.02), g*-math.pi/2, L=1.9, drop=.95, y=-.06, seed=s+(g > 0)*3)
+    P.put(ruins.roots, (e, 7.6*U, DEEP), math.pi/2, h=round(low, 4), wide=2.0, n=8, r=.09, out=.8, trunk=False, seed=6); P.put(ruins.roots, (W2, 6.4*U, FL), -math.pi/2, h=h, wide=1.5, n=7, r=.10, out=.5, trunk=False, seed=5); P.put(ruins.roots, (-W2, 2.6*U, FL), math.pi/2, h=h, wide=1.3, n=6, r=.09, out=.45, trunk=False, seed=7)
     P.put(ruins.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, n=7, r=.10, out=.9, trunk=False, seed=4)
     import drowned
     for x, y, a, w_, d_, h_, c_, q in ((-e, 2*U, math.pi/2, 2.6, 1.7, .7, True, 1), (e, 9*U, -math.pi/2, 2.8, 1.8, .8, True, 2), (e, 2.9*U, -math.pi/2, 2.2, 1.2, .45, False, 3)): P.put(drowned.silt, (x+(0 if c_ is False else 0), y+(1.3 if a > 0 else -1.4)*(1 if c_ else 0), DEEP), a, w=w_, d=d_, h=h_, corner=c_, seed=q)
