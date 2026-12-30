@@ -880,11 +880,11 @@
   "sig": "STAT",
   "obnd": [
    -330,
-   -253,
+   -256,
    -29,
-   239,
-   234,
-   285
+   238,
+   242,
+   282
   ]
  },
  "ARGRcnRoadDown": {
@@ -896,7 +896,7 @@
    -272,
    81,
    1820,
-   130
+   132
   ]
  },
  "ARGRcnKnot": {
@@ -907,7 +907,7 @@
    -562,
    -73,
    497,
-   505,
+   497,
    606
   ]
  },
@@ -920,7 +920,7 @@
    -29,
    324,
    319,
-   297
+   298
   ]
  },
  "ARGRcnDeadRoad": {
@@ -944,7 +944,7 @@
    -191,
    326,
    3492,
-   94
+   101
   ]
  },
  "ARGRcnFallenEnd": {
@@ -981,6 +981,18 @@
    7,
    2703,
    293
+  ]
+ },
+ "ARGRcnKnotHair": {
+  "model": "Argonia\\RootCanopy\\ARGRcnKnotHair.nif",
+  "sig": "STAT",
+  "obnd": [
+   -920,
+   1731,
+   -286,
+   9,
+   2725,
+   222
   ]
  },
  "ARGRcnEggArch": {
@@ -1161,6 +1173,18 @@
    1366,
    825,
    198
+  ]
+ },
+ "ARGRcnEggCampSward": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggCampSward.nif",
+  "sig": "STAT",
+  "obnd": [
+   425,
+   -15,
+   34,
+   1413,
+   1022,
+   75
   ]
  },
  "ARGRcnEggHearth": {
@@ -1376,7 +1400,7 @@
    -37,
    276,
    316,
-   286
+   285
   ]
  },
  "ARGRcnNestFit": {
@@ -1808,7 +1832,7 @@
    -29,
    191,
    187,
-   255
+   264
   ]
  },
  "ARGRcnHallCaps": {
