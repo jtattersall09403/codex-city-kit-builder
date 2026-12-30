@@ -28,6 +28,8 @@ def main():
     if not S: raise SystemExit('no scene to pack: none has "review": true' if not want else f'no scene called {a.scenes}: there are {[s["id"] for s in rows]}')
     for s in S: bad += [f"{s['id']}: scenes.json gives no `{k}`" for k in ('title', 'centre', 'radius', 'start', 'views') if k not in s]
     if bad: raise SystemExit('\n'.join(bad))
+    mid = lambda s: [c+a for c, a in zip(s['centre'], s.get('at') or (0, 0))]
+    bad += [f"{a_['id']} and {b['id']} lie on one another: each scene's `centre` is in the city's metres, or give each its `at`" for i, a_ in enumerate(S) for b in S[:i] if sum((p-q)**2 for p, q in zip(mid(a_), mid(b))) < 100]
     out = ROOT/'work/explore'/a.city; out.mkdir(parents=True, exist_ok=True)
     if not a.drawn:
         with ProcessPoolExecutor(min(2, len(S))) as ex:

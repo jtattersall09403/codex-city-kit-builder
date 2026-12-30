@@ -63,6 +63,12 @@ class Unmet(unittest.TestCase):
         T = box(s=6.); T[8] = T[8][::-1]; m = Piece(); one = np.ones((len(T), 3, 3)); m.parts = {'plaster': [(T, one[..., :2], one, one)]}; eyes = np.array([[100., 0, 2], [0, 100., 2], [0, -100., 2], [-100., 0, 2]]); refs = [('Tower', (0, 0, 0), 0., 1.)]
         self.assertFalse(faces.backs(T, eyes)); self.assertTrue(faces.backs(T, eyes, reach=160.)); g = np.random.default_rng(1).uniform(-20, 20, (3000, 2)); g = g[(abs(g) > 8).any(1)]; faces.seal({'Tower': m}, refs, np.concatenate([np.column_stack((g, np.zeros(len(g))+.2)), eyes])); W, _ = faces.world({'Tower': m}, refs, ()); self.assertEqual(len(W), len(T)+1); self.assertFalse(faces.backs(W, eyes, reach=160.))
 
+    def test_a_face_with_its_other_side_laid_on_it_is_closed_from_every_low_angle(self):
+        """Tsonac's rooms: along its edge a low ray passes between the two, and random looks went on finding faces that were already closed."""
+        x = np.array([[0, -1, 0], [0, 1, 0], [0, 1, .1]], float); T = np.array([x, x[[2, 1, 0]], x+[5, 0, 0]]); g = np.random.default_rng(1); eyes = np.stack([g.uniform(-.2, .2, 400), g.uniform(-4, 4, 400), g.uniform(-1, 1, 400)], 1)
+        self.assertEqual(list(faces.twinned(T)), [True, True, False])
+        for k in range(6): self.assertFalse({0, 1} & set(faces.backs(T, eyes, seed=k)))
+
     def test_a_closed_post_shows_no_back(self):
         T = box(s=1.); T = np.concatenate([T*[.02, .02, 2], T+[3, 0, 0]]); g = np.random.default_rng(1); a = g.uniform(0, 7, 4000); eyes = np.stack([np.cos(a), np.sin(a), g.uniform(0, 2, 4000)], 1)
         self.assertFalse(faces.backs(T, eyes, least=1e-4))
