@@ -32,3 +32,8 @@ def test_doors_join_by_partner_both_ways():
 def test_a_scene_in_its_own_metres_is_moved_to_the_citys():
     S = dict(centre=[0, 4], start=[1, 2, 3, 90], views=[dict(eye=[0, 0, 1], look=[0, 1, 1]), dict(room='R', eye=[0, 0, 1], look=[0, 1, 1])]); q = pack.moved(dict(S, at=[180, 0]))
     assert q['centre'] == [180, 4] and q['start'] == [181, 2, 3, 90] and q['views'][0]['eye'] == [180, 0, 1] and q['views'][1]['eye'] == [0, 0, 1] and pack.moved(S) is S
+
+
+def test_a_rooms_rows_are_read_in_metres_or_in_the_games_units():
+    b = dict(lo=[-5, -5, 0], hi=[5, 5, 4]); m = [[4, 4, 1], [-4, 2, 0]]
+    assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in m])) == 1 and pack.unit(dict(bounds=b, refs=[dict(position=[v*70 for v in p]) for p in m])) == 70 and pack.unit(dict(bounds=b, refs=[dict(position=[0, 0, 0])])) == 1
