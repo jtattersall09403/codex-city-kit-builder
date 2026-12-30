@@ -15,12 +15,14 @@
   "ARGSrdDRoseHouseStatue": "dressing, part of the building: a small ancestor with barnacles 7, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseFrames": "dressing, part of the building: picture frames without pictures 8, tied, sewn or pegged where it is",
   "ARGSrdDRoseHouseRolls": "dressing, part of the building: carpets, rolled 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 15, tied, sewn or pegged where it is"
+  "ARGSrdDRoseHouseCrate": "dressing, part of the building: a crate with straw in it, and jars out of a villa 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseMatRug": "dressing, part of the building: the carpet a buyer stands on 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseFrame": "dressing, part of the building: posts and knees under the bedroom 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseSeat": "dressing, part of the building: a seat for buyers 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseShelfW": "dressing, part of the building: vases with the weed still on 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseScales": "dressing, part of the building: scales for gold, screwed to the counter 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseHangB": "dressing, part of the building: a cloth over her stock 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoseHouseLineB": "dressing, part of the building: shells 17, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -35,7 +37,7 @@
    "why": "what the water gave back",
    "pose": [
     -0.551,
-    2.401,
+    2.397,
     0.0,
     0.0
    ],
@@ -64,16 +66,16 @@
    "piece": "armour stand",
    "role": "dressing",
    "put": {
-    "against": "e",
+    "against": "w",
     "in": "zone:A",
-    "along": 0.88
+    "along": 0.1
    },
    "why": "a centurion's, less one plate",
    "pose": [
-    1.66,
-    -0.009,
+    -1.767,
+    -1.817,
     0.0,
-    4.712
+    1.571
    ],
    "form": "SolsthDungeonPack.esp:165CD5"
   },
@@ -119,24 +121,6 @@
    "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
-   "id": "rug",
-   "piece": "small rug",
-   "role": "dressing",
-   "put": {
-    "at": "counter",
-    "side": "front",
-    "gap": 0.15
-   },
-   "why": "for the customer",
-   "pose": [
-    -0.75,
-    -1.044,
-    0.0,
-    0.0
-   ],
-   "form": "Skyrim.esm:0BF9D1"
-  },
-  {
    "id": "paint",
    "piece": "painting",
    "role": "dressing",
@@ -148,8 +132,8 @@
    },
    "why": "somebody's grandmother: nobody has asked for her",
    "pose": [
-    1.864,
-    2.048,
+    1.861,
+    2.018,
     1.212,
     4.712
    ],
@@ -247,7 +231,7 @@
    "why": "silvered in Gideon",
    "pose": [
     0.778,
-    2.488,
+    2.489,
     3.86,
     0.0
    ],
@@ -346,9 +330,15 @@
     "Skyrim.esm:0319E4",
     "King of the Murkmire.esp:0B7A9B",
     "Skyrim.esm:0B9BE0",
-    "Journey to Baan Malur.esp:07DC85"
+    "Journey to Baan Malur.esp:07DC85",
+    "Skyrim.esm:0F2014",
+    "Skyrim.esm:01ACB9",
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0F2012",
+    "_ResourcePack.esl:000118"
    ],
-   "why": "a glazed bowl, an ewer, a skull with a gold tooth"
+   "why": "a glazed bowl, an ewer, dishes and bottles off the sea floor, a skull with a gold tooth"
   },
   {
    "id": "ledger",
@@ -383,12 +373,11 @@
     "King of the Murkmire.esp:19DFC8",
     "Skyrim.esm:063B44",
     "Skyrim.esm:00000A",
-    "King of the Murkmire.esp:03611A",
     "Skyrim.esm:01ACB9",
     "Skyrim.esm:0B9BE0",
-    "Skyrim.esm:0C5348"
+    "Skyrim.esm:063B44"
    ],
-   "why": "a sapphire, a coin, picks and a certificate that she wrote herself"
+   "why": "sapphires, a coin, picks and the book where she writes down what each of them was"
   },
   {
    "id": "find",

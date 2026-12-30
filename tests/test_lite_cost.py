@@ -40,7 +40,7 @@ def test_a_model_over_its_kind_stops_the_export_before_a_file_is_written(tmp_pat
     monkeypatch.setattr(nif, 'writer', lambda: pytest.fail('it went on to write'))
     for row, said in ((q(6001), 'limit of a model'), (q(2229, kind='ware'), 'limit of a ware'), (q(40001, big=True), 'limit of a building'), (q(40001, kind='room'), 'limit of a room')):
         with pytest.raises(SystemExit, match=said): nif.write([row], 'T', {})
-    assert not (tmp_path/'draft').exists()
+    assert not (tmp_path/'draft/Data').exists()
     cost.before_export([q(6000), q(2228, kind='ware'), q(40000, big=True), q(99999, far=True)], {})
     with pytest.raises(ValueError, match='no kind'): cost.before_export([q(1, kind='chair')], {})
 

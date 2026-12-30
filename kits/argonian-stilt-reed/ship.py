@@ -16,50 +16,122 @@ def lines(l, b, d):
     return at
 
 
-def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0, post=.55, cut=None, enddoor=None, skirt=True, end=True):
+def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0, post=.55, cut=None, enddoor=None, skirt=True, end=True, lights=(), strakes=14):
     """A hull upside down along x, its rail at z = post, its keel at post + d: strakes, a tarred keel, patches of plank and lead. inside: the same from within, with its ribs. door: (side, s0, s1) cut in its flank with a framed way out
-    standing square to it; wins: [(side, s)] small ports. cut: only from this share of its length (a hull sawn in two). enddoor: a door's middle (y) in the boarded end. A low plank wall closes it from the floor (z = 0) to its rail; skirt=False leaves it open on its posts, end=False leaves the sawn end open."""
+    standing square to it; wins: [(side, s)] small ports. cut: only from this share of its length (a hull sawn in two). enddoor: a door's middle (y) in the boarded end. A low plank wall closes it from the floor (z = 0) to its rail; skirt=False leaves it open on its posts, end=False leaves the sawn end open.
+    lights: [(side, s, t)] small framed windows let into her planks, seen from both sides. Each strake is planks of its own length, lapped or butted, with a step and a shadow under it."""
     m = Mesh()
     R = chance(("hull", seed))
     at = lines(l, b, d)
     flip = lambda p: V(p[0], p[1], post+d-p[2])
-    ns, nt = 22, 9
+    ns, nt = 22, strakes
     S = np.linspace(cut or 0, 1, ns+1)
     T = np.linspace(0, 1, nt+1)
     wood = who.wood if inside else WOOD          # outside she has bleached: her tar is gone but in the seams
     k_in = .93
     ds = None if door is None else (door[1], door[2])
+    paint = np.array([.40, .58, .60])
+
+    def place(side):          # a point of her skin, and one `d` outside it (inside: `d` towards the room)
+        def at0(s, t):
+            p = flip(at(s, max(0., t)))*(1, side, 1)
+            return V(p[0]*.985, p[1]*k_in, post+(p[2]-post)*.965) if inside else p
+
+        def f(s, t, d=0.):
+            p = at0(s, t)
+            a, b_ = at0(min(1, s+.01), t)-at0(max(0, s-.01), t), at0(s, min(1, t+.02))-at0(s, max(0, t-.02))
+            n = unit(np.cross(a, b_))
+            if n[1]*side+n[2]*.7 < 0:
+                n = -n
+            return p+n*d*(-1 if inside else 1)
+        return f
     for side in (-1, 1):
         G = np.array([[flip(at(s, t))*(1, side, 1) for s in S] for t in T])
-        for j in range(nt):          # a strake at a time, each its own plank row and tone, lapped a little
-            tone = R.uniform(.62, 1.0)*np.array([1., .95, .88]) if not inside else R.uniform(.55, 1.2)*np.array([1., R.uniform(.92, 1.02), R.uniform(.84, 1.)])
-            if j in (3, 7) and nt > 6:          # a strake with some of her old paint on it
-                tone = tone*np.array([.55, .82, .80])*1.1
-            row = works.BOARDS[j % 4]
-            va, vb = float(wood.v(row, .03)), float(wood.v(row, .97))
-            u0 = R.random()
-            for i in range(ns):
-                sm, tm = (S[i]+S[i+1])/2, (T[j]+T[j+1])/2
-                if ds and side == door[0] and ds[0] < sm < ds[1] and tm > .24:
-                    continue
-                if any(w[0] == side and abs(sm-w[1]) < .55*(S[1]-S[0]) and j == nt-4 for w in wins):
-                    continue
-                for face in ((1,) if not inside else (-1,)):
-                    q = [G[j, i], G[j, i+1], G[j+1, i+1], G[j+1, i]]
-                    lap = .030
-                    if face > 0:
-                        q[2], q[3] = (p+V(0, side*lap, -.02) for p in (q[2], q[3]))
-                    else:
-                        q = [V(p[0]*.985, p[1]*k_in, post+(p[2]-post)*.965) for p in q]
-                    n = np.cross(q[1]-q[0], q[3]-q[0])
-                    out = V(0, side, .5)
-                    uv = [(u0+S[i]*l/2, va), (u0+S[i+1]*l/2, va), (u0+S[i+1]*l/2, vb), (u0+S[i]*l/2, vb)]
-                    if (n @ out)*face < 0:
-                        q, uv = q[::-1], uv[::-1]
-                    m.quad(wood.mat, *q, uv, tone*(1. if face > 0 else .80)*R.uniform(.95, 1.04))
-        if inside:          # the caulking stands out of her seams
-            for j in range(1, nt):
-                craft.rope(m, [V(p[0]*.985, p[1]*k_in*.992, post+(p[2]-post)*.962) for p in G[j]], .013, wood, "beam1", sides=3, tail=False, col=.22)
+        P = place(side)
+
+        def lay(rows, ss, mat, uv, c, smooth=True):          # rows of (t, d) over stations ss
+            Q = np.array([[P(s, t, d) for s in ss] for t, d in rows])
+            n = np.cross(Q[0, 1]-Q[0, 0], Q[-1, 0]-Q[0, 0])
+            o = Q[0, 0]-P(ss[0], rows[0][0], rows[0][1]-.1)
+            m.grid(mat, Q, uv, c, smooth, flip=bool(n @ o < 0))
+        gone = lambda sm, tm: (ds and side == door[0] and ds[0] < sm < ds[1] and tm > .24) or any(w[0] == side and abs(sm-w[1]) < .55*(S[1]-S[0]) and abs(tm-.60) < .06 for w in wins)
+        for i in range(ns):          # the dark behind her seams
+            for j in range(0, nt, 2):
+                sm, tm = (S[i]+S[i+1])/2, (T[j]+T[min(nt, j+2)])/2
+                if not gone(sm, tm):
+                    lay([(T[j], -.012), (T[min(nt, j+2)], -.012)], S[i:i+2], wood.mat, [[(0, .9), (.1, .9)], [(0, .92), (.1, .92)]], .10)
+        for j in range(nt):
+            row, i0, k = works.BOARDS[j % 4], 0, 0
+            old_paint = (j*5+(side > 0)*2) % 7 == 3
+            while i0 < ns:
+                i1 = min(ns, i0+(R.randint(2, 4) if k == 0 else R.randint(4, 7)))
+                if ns-i1 < 2:
+                    i1 = ns
+                k += 1
+                c = R.uniform(.60, 1.02)*np.array([1., .95, .88]) if not inside else .84*R.uniform(.60, 1.2)*np.array([1., R.uniform(.92, 1.02), R.uniform(.84, 1.)])
+                u0, w, sag_ = R.random(), T[1]-T[0], R.uniform(-.004, .004)
+                run = []
+                for i in range(i0, i1+1):          # broken where a door or a port goes through
+                    dead = i < i1 and gone((S[i]+S[i+1])/2, (T[j]+T[j+1])/2)
+                    if i < i1 and not dead:
+                        run.append(i)
+                    if run and (dead or i == i1):
+                        ss = S[run[0]:run[-1]+2].copy()
+                        ss[0] += .0007 if run[0] == i0 else 0
+                        ss[-1] -= .0007 if run[-1] == i1-1 else 0
+                        U = u0+(ss-S[0])*l/2
+                        if inside:
+                            rows, shade_ = [(T[j]+.02*w, -.012), (T[j]+.09*w, .004+sag_), (T[j+1]-.09*w, .004-sag_), (T[j+1]-.02*w, -.012)], (.30, 1., 1., .30)
+                            vs = (.03, .10, .90, .97)
+                        else:
+                            rows, shade_ = [(T[j]-.01*w, .004), (T[j]+.30*w, .020+sag_), (T[j+1]-.10*w, .046+sag_), (T[j+1]+.02*w, .040+sag_)], (.50, .92, 1., 1.06)
+                            vs = (.03, .33, .90, .97)
+                        uv = np.stack(np.broadcast_arrays(U[None], np.array([float(wood.v(row, v)) for v in vs])[:, None]), -1)
+                        C = np.array(shade_)[:, None, None]*c*np.ones((4, len(ss), 1))*np.array([R.uniform(.95, 1.04) for _ in ss])[None, :, None]
+                        lay(rows, ss, wood.mat, uv, C)
+                        if not inside:          # the under edge of the lap, in its own shadow
+                            e = [(T[j+1]+.02*w, .040+sag_), (T[j+1]+.03*w, .002)]
+                            lay(e, ss, wood.mat, uv[2:], np.array([.5, .28])[:, None, None]*c*np.ones((2, len(ss), 1)), False)
+                        elif k:          # its nails, two at a rib
+                            for s in ss[1:-1:2]:
+                                for t in (.22, .78):
+                                    q = P(s, T[j]+t*w, .0055)
+                                    a, b_ = unit(P(s+.01, T[j]+t*w, .0055)-q)*.009, unit(P(s, T[j]+(t+.1)*w, .0055)-q)*.009
+                                    q = [q-a-b_, q+a-b_, q+a+b_, q-a+b_]
+                                    f_ = np.cross(q[1]-q[0], q[2]-q[0]) @ (P(s, T[j]+t*w, .1)-P(s, T[j]+t*w, 0)) < 0
+                                    m.quad(IRON.mat, *(q[::-1] if f_ else q), [(.1, .93), (.12, .93), (.12, .95), (.1, .95)], .30)
+                        if old_paint or R.random() < .06:          # what is left of her paint: long flakes that broke along the grain
+                            for _ in range(max(1, round((ss[-1]-ss[0])*l*1.5))):
+                                a = R.uniform(ss[0], ss[-1])
+                                L_ = min(R.uniform(.25, 1.1)/l, ss[-1]-a-.002)
+                                if L_*l < .12:
+                                    continue
+                                mid, hh = R.uniform(.35, .65), R.uniform(.18, .38)
+                                X = a+L_*np.sort(np.r_[0, [R.random() for _ in range(8)], 1])
+                                hi = np.array([mid-hh*R.uniform(.35, 1.)*(0 < n_ < 9) for n_ in range(10)])
+                                lo_ = np.array([mid+hh*R.uniform(.35, 1.)*(0 < n_ < 9)+.01 for n_ in range(10)])
+                                D = (lambda t: .0065+sag_*(1-2*t)) if inside else (lambda t: float(np.interp(t, [0, .3, .9], [.004, .020, .046]))+sag_+.004)
+                                Q = np.array([[P(x, T[j]+q[n_]*w, D(q[n_])) for n_, x in enumerate(X)] for q in (hi, lo_)])
+                                o = P(X[0], T[j]+mid*w, .1)-P(X[0], T[j]+mid*w, 0)
+                                f_ = np.cross(Q[0, 5]-Q[0, 4], Q[1, 4]-Q[0, 4]) @ o < 0
+                                uv2 = np.array([[(.2+(x-a)*l/4, .90+.05*q[n_]) for n_, x in enumerate(X)] for q in (hi, lo_)])
+                                m.grid("SrWhite", Q, uv2, paint*R.uniform(.62, 1.0)*(1. if inside else 1.05), False, flip=bool(f_))
+                        run = []
+                i0 = i1
+        for ls in lights:          # a small window in her side: a frame of its own, two bars, oiled skin or glass
+            if ls[0] != side:
+                continue
+            c = P(ls[1], ls[2], .05)
+            a, n = unit(P(ls[1]+.02, ls[2], .05)-P(ls[1]-.02, ls[2], .05)), unit(P(ls[1], ls[2], .1)-P(ls[1], ls[2], 0))
+            b_ = np.cross(n, a)
+            W_, H_ = .24, .20
+            q = [c-a*W_-b_*H_, c+a*W_-b_*H_, c+a*W_+b_*H_, c-a*W_+b_*H_]
+            m.quad("SrGlass", *(q if np.cross(q[1]-q[0], q[2]-q[0]) @ n > 0 else q[::-1]), [(.1, .2), (.1+2*W_, .2), (.1+2*W_, .2+2*H_), (.1, .2+2*H_)], (.95, .66, .34) if not inside else (.70, .72, .74))
+            for k in (-1, 1):
+                craft.member(m, c+b_*k*(H_+.03)-a*(W_+.09)+n*.012, c+b_*k*(H_+.03)+a*(W_+.09)+n*.012, .09, .08, WOOD, "beam1", up=b_, arris=.008, col=.82, seed=k)
+                craft.member(m, c+a*k*(W_+.03)-b_*H_+n*.01, c+a*k*(W_+.03)+b_*H_+n*.01, .08, .08, WOOD, "beam0", up=a, arris=.008, col=.80, seed=k+3)
+            craft.member(m, c-b_*H_+n*.02, c+b_*H_+n*.02, .03, .03, WOOD, "beam1", up=a, arris=0, col=.7)
+            craft.member(m, c-a*W_+n*.02, c+a*W_+n*.02, .03, .03, WOOD, "beam1", up=b_, arris=0, col=.7)
         for i in range(0, ns, 3):
             for j in range(0, nt, 3):
                 a = [G[min(j+dj, nt), min(i+di, ns)] for di in (0, 3) for dj in (0, 3)]
@@ -77,23 +149,22 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
             for s in np.linspace((cut or 0)+.05, .92, 10):
                 if ds and side == door[0] and ds[0]-.02 < s < ds[1]+.02:
                     continue
-                q = [flip(at(s, t))*(1, side*.90, 1) for t in np.linspace(.03, 1, 8)]
+                q = [flip(at(s, t))*(1, side*.90, 1) for t in np.linspace(.03, 1, 10)]
                 q = [V(p[0], p[1], post+(p[2]-post)*.945) for p in q]
-                craft.bent(m, q, .13, .12, wood, "beam1", up=(1, 0, 0), col=.9, seed=int(s*50))
+                craft.bent(m, q, .14, .15, wood, "beam1", up=(1, 0, 0), arris=.022, col=R.uniform(.84, 1.02), seed=int(s*50))
     keel = [flip(at(s, 0))+Z*.08 for s in np.linspace(cut or 0, 1, 9)]
     if not inside:
         craft.bent(m, keel, .16, .30, wood, "beam0", up=(0, 0, 1), col=.75, seed=seed)
         for a, k in ((V(l/2-.02, 0, post+d-.34*d), 1),):          # the stem, upside down, and lead patches
             craft.bent(m, [flip(at(1., t))*(1, 0, 1)+V(.06, 0, 0) for t in np.linspace(0, 1, 6)], .14, .22, wood, "beam0", up=(1, 0, 0), col=.8)
-        for _ in range(4):
-            s, t, side = R.uniform(.2, .8), R.uniform(.25, .7), R.choice((-1, 1))
-            if ds and side == door[0] and ds[0]-.08 < s < ds[1]+.08:
+        for k in range(4):          # sheets of lead and copper nailed over what leaked
+            s, t, side = (cut or 0)+(.92-(cut or 0))*(k+R.uniform(.2, .8))/4, R.uniform(.12, .5), R.choice((-1, 1))
+            if ds and side == door[0] and ds[0]-.08 < s < ds[1]+.08 or any(q[0] == side and abs(q[1]-s) < .07 for q in lights):
                 continue
-            p = [flip(at(s+a, t+b_))*(1, side, 1)+V(0, side*.05, .03) for a, b_ in ((0, 0), (.06, .0), (.06, .13), (0, .13))]
-            n = np.cross(p[1]-p[0], p[3]-p[0])
-            if n @ V(0, side, .5) < 0:
-                p = p[::-1]
-            m.quad(IRON.mat, *p, [(.1, .1), (.4, .1), (.4, .3), (.1, .3)], .9)
+            P, w = place(side), R.uniform(.022, .038)
+            g_ = np.array([[P(s+w*(a-.5)+.002*(b_ % 2), t+.085*b_, .056+.004*((a*4+b_) % 2)) for a in np.linspace(0, 1, 5)] for b_ in np.linspace(0, 1, 4)])
+            n = np.cross(g_[0, 1]-g_[0, 0], g_[1, 0]-g_[0, 0]) @ (P(s, t, .2)-P(s, t, 0.))
+            m.grid(IRON.mat, g_, np.array([[(.1+.9*a, .99-.24*b_) for a in np.linspace(0, 1, 5)] for b_ in np.linspace(0, 1, 4)]), .85, False, flip=bool(n < 0))
     else:
         craft.bent(m, [V(p[0], 0, post+(p[2]-post)*.93) for p in keel], .22, .20, wood, "beam0", col=.75, seed=seed)
     e0 = [flip(at(cut or 0, t)) for t in np.linspace(0, 1, 7)]          # her stern, or where she was sawn: boarded across
@@ -252,7 +323,7 @@ def capstan(r=.52, high=1.7, bars=6, reach=2.4, who=SOUL, seed=0):
 def hullroof(l=10., b=4.6, d=2.2, high=2.35, cut=.30, who=SOUL, seed=5):
     """The other half of the ship, stood higher on posts with its sawn end open: a roof for a smith, a market or a boat. z = 0 is the ground."""
     m = Mesh()
-    kw = dict(l=l, b=b, d=d, post=high, cut=cut, who=who, seed=seed, skirt=False, end=False)
+    kw = dict(l=l, b=b, d=d, post=high, cut=cut, who=who, seed=seed, skirt=False, end=False, strakes=10)
     m.add(hull(**kw))
     q = hull(inside=True, **kw)
     m.add(q)

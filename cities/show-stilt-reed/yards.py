@@ -12,6 +12,7 @@ import gallery
 import harbour
 import spike
 import steps
+import weave
 import weir
 
 HERE = base.HERE
@@ -22,7 +23,8 @@ _S = {}
 
 def site(k):
     if k not in _S:
-        _S[k] = SCENES[k][0].build()
+        with weave.seen(False):
+            _S[k] = SCENES[k][0].build()
     return _S[k]
 
 

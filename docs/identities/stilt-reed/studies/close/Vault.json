@@ -7,183 +7,183 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "a9c22b45b98baf1149c550491d6df4677277a8bdaa98eb661300a24b761ec57b",
-  "b99b1f134018b60371789fc00642d709d6d8ef38974bab377cda1a14381ab521",
-  "0ffe0342d276d649731a5a50b01be2c03934bdd02fe2edf112ad11ff927a5cdd"
+  "80ac2cc633e96fd3ab288d4b4f93ed3f3b0aa1191f7c0f4662c8b345e347ead7",
+  "ab268e5f0cbbbd70b87f67b4948b3a5f59b9939147b9cee97b782a4ea7e744fa",
+  "6885a04a8ea5935f34c8d30e9805e0ee34e3a955b79d94b1101affdbd9d61b91"
  ],
  "whole": {
-  "says": "vault and brickwork match; the goods do not: flat paper-box lanterns, a blank disc where the scales stand, flat orange shellfish, no heaped net or coiled rope, flatter floor",
-  "score": 82
+  "says": "Brick, stone, floor and joinery as rich as the study. Short in the lanterns, the clerk's table goods, the net, rope and shellfish on the bench, and crates of one weave texture",
+  "score": 86
  },
  "squares": [
   {
    "square": "A1",
    "shows": "dressed stone outer arch with pitted blocks; uneven brick vault with deep mortar; beam end",
    "ours": [
-    0.0,
-    0.0,
+    0,
+    0,
     2.6,
     3.0
    ],
    "render": 1,
-   "there": "same stone arch, brick vault",
-   "says": "the two are equally rich in stone pitting, brick relief and mortar depth",
-   "score": 100
+   "there": "dressed outer arch and brick vault",
+   "says": "equal in brick and stone",
+   "score": 97
   },
   {
    "square": "A2",
    "shows": "iron-strapped timber beam, hanging chain, barred iron lantern with flame on a chain, brick vault",
    "ours": [
-    2.5,
-    0.0,
-    5.2,
-    3.6
+    2.4,
+    0,
+    5.0,
+    4.4
    ],
    "render": 1,
-   "there": "timber beam, paper lantern in a plain frame, brick vault with moss",
-   "says": "study richer: black iron cage lantern with bars, rings and a visible flame on a chain, iron straps on the beam; ours is a low-poly cream box in a smooth brown frame, floating, beam bare",
-   "score": 55
+   "there": "timber beam with iron straps, lantern on rope, brick vault",
+   "says": "study richer lantern: iron cage, clear panes, real flame, chain; ours flat orange stripes, a plain glow with no flame",
+   "score": 75
   },
   {
    "square": "A3",
    "shows": "brick vault, stone inner arch rib, iron rod rail, far lantern",
    "ours": [
-    4.8,
-    0.0,
+    5.0,
+    0,
     7.4,
-    3.6
+    4.2
    ],
    "render": 1,
-   "there": "brick vault, beam, stone rib, far lantern",
-   "says": "vault as rich; no iron rail at the rib, far lantern is the same plain box",
-   "score": 88
+   "there": "brick vault, beam, rail, stone rib, far lantern",
+   "says": "ours as rich",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "brick vault meeting the dressed stone outer arch",
    "ours": [
     7.4,
-    0.0,
-    10.0,
-    2.8
+    0,
+    10,
+    3.0
    ],
    "render": 1,
-   "there": "brick vault and stone arch",
-   "says": "the two are equally rich in brick relief and dressed stone; study only adds a lime patch",
+   "there": "brick vault meeting dressed stone",
+   "says": "neither is richer: brick, mortar depth and dressed stone equally detailed",
    "score": 100
   },
   {
    "square": "B1",
    "shows": "brick wall with stone jamb, mossed bricks, crate top and stick basket",
    "ours": [
-    0.0,
+    0,
     3.0,
-    2.7,
-    7.0
+    2.8,
+    7.2
    ],
    "render": 1,
-   "there": "brick wall, jamb, crates, stick basket",
-   "says": "the two are equally rich in brick form, mortar depth and moss",
-   "score": 100
+   "there": "brick wall, jamb, moss, crate and stick basket",
+   "says": "equal brick and growth; ours plaster patch is a flat paper-edged cut-out",
+   "score": 92
   },
   {
    "square": "B2",
    "shows": "iron hook on chain, stone pilaster, clay pots on a shelf, lit water hatch with ladder and timber frame",
    "ours": [
     3.6,
-    1.2,
+    0.8,
     8.0,
     8.6
    ],
    "render": 2,
-   "there": "pots on a shelf, two chain hooks, hatch with ladder, pale pilaster",
-   "says": "near as rich; hatch timbers and pilaster smooth and pale, hooks are plain bent bar, hatch opening reads black under the ladder",
-   "score": 90
+   "there": "chains and hook, pilaster, pots on shelf, water hatch with ladder",
+   "says": "as full; hatch lining reads as flat pale tiles and the plaster flake as a pasted shape",
+   "score": 88
   },
   {
    "square": "B3",
    "shows": "barred lantern, barrel, stacked kegs, stool, table with brass scales, ledger, oil lamp and stamps, coiled cords on pegs",
    "ours": [
-    1.6,
-    1.0,
-    6.8,
+    2.0,
+    1.8,
+    7.4,
     9.2
    ],
    "render": 3,
-   "there": "lantern, barrel, kegs, stool, table with a pale octagon drum and second lantern, rope loops",
-   "says": "study richer: brass scales, ledger, oil lamp, stamps, hooked cord bundles; ours has an unreadable blank disc in a frame, two sticks and a box lantern, rope loops flat",
-   "score": 60
+   "there": "barrel, kegs, stool, table with two paper lanterns and two small pots, coiled ropes",
+   "says": "study richer: brass scales, ledger, oil lamp, stamps; ours table holds only two plain lanterns and pots",
+   "score": 75
   },
   {
    "square": "B4",
    "shows": "tally board with chalk marks, rope coil, rough brick wall with lime patches",
    "ours": [
-    6.0,
-    2.0,
-    9.4,
-    8.8
+    5.8,
+    2.6,
+    10,
+    9.4
    ],
    "render": 3,
-   "there": "tally board in timber frame, rope coils, brick wall",
-   "says": "board good but marks are one stamped pattern; wall lacks lime patches and worn bricks",
-   "score": 88
+   "there": "tally board, ropes, brick wall",
+   "says": "board and rope as rich; study has lime patches on the brick",
+   "score": 94
   },
   {
    "square": "C1",
    "shows": "roped crates, sacking bale, woven basket of sticks, wall foot",
    "ours": [
-    0.0,
-    6.2,
-    4.2,
-    10.0
+    0,
+    6.4,
+    4.0,
+    10
    ],
    "render": 2,
-   "there": "crates and basket with rope, pots",
-   "says": "all one woven texture, no sacking bale or plank crates, little wear or grime at the foot",
-   "score": 78
+   "there": "roped crates, stick basket, wall foot",
+   "says": "study richer: sacking bale and plank grain; ours every crate and basket has one flat weave texture",
+   "score": 80
   },
   {
    "square": "C2",
    "shows": "wet worn plank floor with nails and grit, hatch glow, pots and crate",
    "ours": [
-    1.8,
+    1.6,
     6.0,
-    5.0,
-    9.8
+    5.4,
+    10
    ],
    "render": 1,
-   "there": "plank floor, crates, pots",
-   "says": "planks read as one streaked texture: faint joints, no nails, grit or raised edges",
-   "score": 75
+   "there": "plank floor, crates and pots",
+   "says": "boards as rich; study's nails and grit slightly more",
+   "score": 95
   },
   {
    "square": "C3",
    "shows": "plank floor, heaped net, bench with coiled rope and netted shellfish",
    "ours": [
     4.6,
-    6.0,
+    6.2,
     8.8,
-    10.0
+    10
    ],
    "render": 1,
-   "there": "plank floor, bench with flat net and orange shapes",
-   "says": "study richer: heaped net with folds, coiled rope, a pile of modelled shells; ours is a flat lattice over flat orange discs",
-   "score": 45
+   "there": "netted sack, trough of shells under a rope lattice",
+   "says": "study richer: draped net, coiled rope, dark ridged shellfish; ours a smooth ball for the net, pale faceted shells, no coil",
+   "score": 65
   },
   {
    "square": "C4",
    "shows": "bench end with net and shellfish, brick wall with damp green foot, stone jamb",
    "ours": [
     6.8,
-    7.2,
-    10.0,
-    10.0
+    7.0,
+    10,
+    10
    ],
    "render": 1,
-   "there": "bench with net, brick wall, stone jamb",
-   "says": "shellfish and net flat as in C3; wall foot lacks the damp green growth",
-   "score": 60
+   "there": "shell trough under lattice, brick wall, jamb",
+   "says": "study richer shellfish, soft net and damp green foot; ours low-polygon pale lumps",
+   "score": 65
   }
  ],
- "whole_sha": "7e39e3db4c6c675b843ef4c2307bfcce2025ff0f9bb9e3282f020c43d3297f62"
+ "whole_sha": "0ad269c08421f3c67322044edc8458b578c7da631e3ca39290e782ff417ba97c"
 }

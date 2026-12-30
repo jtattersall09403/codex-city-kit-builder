@@ -2,7 +2,7 @@
 import base  # noqa: F401
 from base import *  # noqa: F403
 
-BURNT = House(BURNER, square(4.8, 3.6), [Door(2, 2.4), Win(0, 1.4), Win(1, 1.8)], roof="flare", over=.55, pitch=.75, high=2.35, wall="charred", wash=(1.05, .98, .92), seed=41)
+BURNT = House(BURNER, square(4.8, 3.6), [Door(2, 2.4), Win(0, 1.4), Win(1, 1.8)], roof="flare", over=.55, pitch=.75, high=2.35, wall="charred", wash=(1.05, .98, .92), seed=41, sky="dusk")
 B, U = burnt.BAY, burnt.UP
 Y0 = 0.
 
@@ -41,7 +41,7 @@ def build():
         if i != 3:
             s.put(f"Burnt{i}", lambda a=a, b=b, i=i: bone.stakes([(x, y, g(x, y)) for x, y in ((b, -15.2+.5*math.sin(b*.5)), ((a+b)/2, -15.2+.5*math.sin((a+b)*.25)), (a, -15.2+.5*math.sin(a*.5)))], 1.8, BURNER, seed=i, burnt=True, bones=0, every=.34), (0, 0, 0), 0, f"burnt stakes {i}")
     s.put("JettyB", lambda: works.jetty([(0, 0), (0, -5.6)], 1.8, DARK, REED, z=.75, start=False, foot=-2.2), (3.2, -14.6, 0), 0, "the landing")
-    s.put("CanoeB", lambda: water.boat(4.8, 1.1, .44, DARK, "smooth", seats=2, seed=8), (5.0, -18.6, -.06), 1.5, "a canoe")
+    s.put("CanoeB", lambda: water.boat(4.8, 1.1, .44, DARK, "smooth", seats=2, seed=8, deep=.10), (5.0, -18.6, -.06), 1.5, "a canoe")
     for i, (x, y) in enumerate(((-1.6, -7.4), (-.4, -8.0), (.8, -7.2))):
         s.put(f"GraveB{i}", lambda i=i: bone.totem((2.2, 2.7, 1.9)[i], .15, BURNER, "stake", i+2, paint=False), (x, y, g(x, y)), i, f"a burnt grave-post {i}")
     s.put("LampB", lambda: gear.lamp(BURNER, "post"), (4.7, -13.6, g(4.7, -13.6)), 0, "lamp at the landing")
@@ -67,7 +67,7 @@ def rim():
             a, b = i*math.pi/4+.2+.06*(k % 2), (i+1)*math.pi/4+.2+.06*(k % 2)
             p, q = V(r*math.cos(a), r*math.sin(a), z), V(r*math.cos(b), r*math.sin(b), z)
             e = unit(q-p)*.12
-            craft.member(m, p-e, q+e, .26, .36, DARK, f"beam{(i+k) % 2}", col=max(.10, burnt.CHAR*1.2-.10*k), seed=i+k, arris=.02 if k < 3 else 0)
+            craft.member(m, p-e, q+e, .26, .36, burnt.BLACK, f"beam{(i+k) % 2}", col=max(.16, 1.-.15*k), seed=i+k, arris=.02 if k < 3 else 0)
             if k == 0:
                 m.solid((p+q)/2, (np.linalg.norm(q-p), .28, .5), math.atan2(*(q-p)[1::-1]))
     return m

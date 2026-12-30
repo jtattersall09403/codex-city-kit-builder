@@ -14,11 +14,14 @@ G, RISE, THICK = 2.4, 2.4, .05
 TIDE = .35                      # how far over still water the wood is dark
 
 
+WARM = {"murkmire-coast": np.array([1., .80, .60]), "archon-harbour": np.array([1., .84, .66])}          # whose piles are of red wood, not grey
+
+
 def pile(m, x, y, top, foot, r=.13, who=RIVER, water=0., lean=(0, 0), seed=0, cap=True, solid=True):
     """One pile from the ground at foot to its head at top; its water line is on it. top, foot and water in one frame."""
     R = chance((seed, round(x, 2), round(y, 2)))
     a, b = V(x+lean[0], y+lean[1], foot-.5), V(x+R.uniform(-.03, .03), y+R.uniform(-.03, .03), top)
-    works.pole(m, a, b, r*R.uniform(.88, 1.12), who.wood, tide=water+TIDE, seed=R.randrange(999), sides=8, taper=.88, caps=(False, cap))
+    works.pole(m, a, b, r*R.uniform(.88, 1.12), who.wood, tide=water+TIDE, seed=R.randrange(999), sides=8, taper=.88, caps=(False, cap), col=WARM.get(who.id, 1.)*.88)
     if solid:
         m.hull([p+V(dx, dy, 0) for p in (a, b) for dx in (-r, r) for dy in (-r, r)])
     return b
@@ -184,11 +187,11 @@ def stair(rise=2.4, run=None, w=1.2, who=RIVER, rails="ns", seed=0):
     n = max(3, round(rise/.24))
     for i in range(1, n):
         x, z = run*(i-.5)/n+.04, rise*i/n
-        craft.member(m, (x, -w/2-.04, z-.03), (x, w/2+.04, z-.03+R.uniform(-.006, .006)), run/n+.05, .055, who.wood, R.choice(works.BOARDS), arris=.006, col=R.uniform(.8, 1.1), seed=i)
+        craft.member(m, (x, -w/2-.04, z-.03), (x, w/2+.04, z-.03+R.uniform(-.006, .006)), run/n+.05, .078, who.wood, R.choice(works.BOARDS), arris=.014, col=R.uniform(.8, 1.1), seed=i)
         m.solid((x, 0, z-.07), (run/n+.05, w, .14))
     d = V(run, 0, rise)
     for y in (-w/2+.05, w/2-.05):
-        craft.member(m, V(-.05, y, -.12), d+V(-.05, y, -.12-.02), .07, .24, who.wood, "beam1", col=.85, seed=int(y*10)+seed)
+        craft.member(m, V(-.05, y, -.12), d+V(-.05, y, -.12-.02), .09, .27, who.wood, "beam1", arris=.012, col=.85, seed=int(y*10)+seed)
     for s in rails:
         y = (w/2+.03)*(1 if s == "n" else -1)
         for t in (.06, .94) if rise < 1.5 else (.06, .5, .94):

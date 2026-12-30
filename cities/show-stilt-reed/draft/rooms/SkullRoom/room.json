@@ -350,14 +350,14 @@
  ],
  "bounds": {
   "lo": [
-   -3.613,
-   -2.912,
+   -3.6,
+   -2.6,
    -0.4
   ],
   "hi": [
-   4.872,
-   2.846,
-   3.499
+   1.851,
+   2.611,
+   3.795
   ]
  },
  "refs": [
@@ -482,37 +482,22 @@
    "what": "SkullRoom: trophy"
   },
   {
-   "id": "stilt-reed/e90d7a14e2f2918e",
-   "mesh": "ARGSrdDSkullRoomTrophies",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.93,
-    0.0,
-    1.92
-   ],
-   "yaw": -1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: what is left of the beaten 1"
-  },
-  {
-   "id": "stilt-reed/89a989b8ca0f187d",
+   "id": "stilt-reed/2be32bc10f5f9432",
    "mesh": "ARGSrdDSkullRoomBlanket",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.75,
+    -1.02,
     1.62,
-    0.5
+    0.485
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a Legion cloak for a blanket 2"
+   "what": "SkullRoom: a Legion cloak for a blanket 1"
   },
   {
-   "id": "stilt-reed/9fdf0f11413a951b",
+   "id": "stilt-reed/1835f544bc50c3c6",
    "mesh": "ARGSrdDSkullRoomMatA",
    "type": "STAT",
    "slot": null,
@@ -524,82 +509,22 @@
    "yaw": 0.05,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a mat by the bed 3"
+   "what": "SkullRoom: a mat by the bed 2"
   },
   {
-   "id": "stilt-reed/c245759918f2b6f3",
+   "id": "stilt-reed/5b9af732b4c1a7fa",
    "mesh": "ARGSrdDSkullRoomMatB",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.35,
-    -0.15,
+    -1.78,
+    -0.52,
     0.0
    ],
-   "yaw": 1.5,
+   "yaw": 1.45,
    "scale": 1.0,
    "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: a mat by the way in 4"
-  },
-  {
-   "id": "stilt-reed/8d4c1ba00f5c9073",
-   "mesh": "ARGSrdDSkullRoomTeeth0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.5,
-    0.0,
-    2.5
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: teeth of the beaten and of what they ate 5"
-  },
-  {
-   "id": "stilt-reed/093475de122a616c",
-   "mesh": "ARGSrdDSkullRoomTeeth1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.5,
-    0.0,
-    2.62
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: teeth of the beaten and of what they ate 6"
-  },
-  {
-   "id": "stilt-reed/b26b1d055c79032d",
-   "mesh": "ARGSrdDSkullRoomTeeth2",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.2,
-    0.0,
-    2.62
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: teeth of the beaten and of what they ate 7"
-  },
-  {
-   "id": "stilt-reed/87d7a1218e19a738",
-   "mesh": "ARGSrdDSkullRoomRidge",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/SkullRoom",
-   "what": "SkullRoom: the crown of the skull, corded where it cracked 8"
+   "what": "SkullRoom: a mat by the way in 3"
   }
  ]
 }

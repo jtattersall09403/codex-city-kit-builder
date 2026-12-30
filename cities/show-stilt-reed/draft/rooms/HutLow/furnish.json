@@ -24,15 +24,19 @@
   "ARGSrdDHutLowBags": "dressing, part of the building: herbs and gourds over the bed 16, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 4, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSheet0": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 17, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSheet1": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 18, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSheet2": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 19, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSheet3": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 20, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowGloves": "dressing, part of the building: the wooden hands she dips, on their pegs 21, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMask": "dressing, part of the building: the face that keeps the storm out, cut in the post's own wood 22, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowMask2": "dressing, part of the building: her mother's face, cut in the post 23, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowHide": "dressing, part of the building: a mat for whoever has come to buy 24, tied, sewn or pegged where it is",
-  "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 25, tied, sewn or pegged where it is"
+  "ARGSrdDHutLowSap": "dressing, part of the building: sap she is thickening by the fire, and its stick 17, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet0": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 18, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet1": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 19, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet2": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 20, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSheet3": "dressing, part of the building: a sheet of rubber as long as a person, pinned up to cure 21, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowGloves": "dressing, part of the building: the wooden hands she dips, on their pegs 22, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask": "dressing, part of the building: the face that keeps the storm out, cut in the post's own wood 23, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowMask2": "dressing, part of the building: her mother's face, cut in the post 24, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowHide": "dressing, part of the building: a spotted hide for whoever has come to buy 25, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCordsA": "dressing, part of the building: waxed cord 26, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowCordsB": "dressing, part of the building: waxed cord 27, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowPaint": "dressing, part of the building: her mother's marks, painted on the posts 28, tied, sewn or pegged where it is",
+  "ARGSrdDHutLowSpark": "dressing, part of the building: they hold the charge for years 29, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -91,14 +95,17 @@
    },
    "goods": "for sale",
    "owner": "the Hutan-Tzel",
-   "amount": "some",
+   "amount": "full",
    "items": [
     "King of the Murkmire.esp:080CB0",
-    "Here There Be Monsters - Curse of Cipactli.esp:0BDB98",
     "Journey to Baan Malur.esp:019D0C",
-    "King of the Murkmire.esp:098ECC"
+    "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:0800E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0A5B51",
+    "Here There Be Monsters - Curse of Cipactli.esp:440027",
+    "Skyrim.esm:0DB5D2"
    ],
-   "why": "rubber sap, scales to be sewn and a hide"
+   "why": "rubber sap, scales to be sewn, hides and strips"
   },
   {
    "id": "food",
@@ -138,20 +145,6 @@
     "argonian-stilt-reed:raw-rubber"
    ],
    "why": "sheets of raw rubber"
-  },
-  {
-   "id": "sap-goods",
-   "role": "goods",
-   "put": {
-    "on": "sap"
-   },
-   "goods": "stores",
-   "owner": "the Hutan-Tzel",
-   "amount": "some",
-   "items": [
-    "King of the Murkmire.esp:080CB0"
-   ],
-   "why": "warm sap in a bowl"
   },
   {
    "id": "boots-goods",

@@ -106,10 +106,10 @@
    "id": "c-4",
    "role": "store",
    "position": [
-    -0.75,
-    1.75,
+    0.92,
+    1.72,
     0.0,
-    3.141592653589793
+    2.691592653589793
    ],
    "extent": [
     0.8,
@@ -278,14 +278,14 @@
  ],
  "bounds": {
   "lo": [
-   -2.781,
+   -2.801,
    -3.612,
    -0.15
   ],
   "hi": [
-   2.781,
+   2.801,
    2.916,
-   2.471
+   2.441
   ]
  },
  "refs": [
@@ -471,13 +471,13 @@
   },
   {
    "id": "stilt-reed/9f6c2b7a7f99a622",
-   "mesh": "ARGSrdDClayCellarRootsA",
+   "mesh": "ARGSrdDClayCellarRoots0",
    "type": "STAT",
    "slot": null,
    "position": [
     -0.7,
-    0.3,
-    2.34
+    0.35,
+    2.3022
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -486,36 +486,66 @@
   },
   {
    "id": "stilt-reed/1f436ccb2f815926",
-   "mesh": "ARGSrdDClayCellarRootsB",
+   "mesh": "ARGSrdDClayCellarRoots1",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.9,
-    -0.7,
-    2.3
+    0.95,
+    -0.35,
+    2.2764
    ],
-   "yaw": 1.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
    "what": "ClayCellar: roots through the roof 11"
   },
   {
-   "id": "stilt-reed/ac8be07c6672edae",
+   "id": "stilt-reed/d87a6d216c33e4aa",
+   "mesh": "ARGSrdDClayCellarRoots2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1,
+    1.25,
+    2.2305
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: roots through the roof 12"
+  },
+  {
+   "id": "stilt-reed/54add653cf975c0c",
    "mesh": "ARGSrdDClayCellarMoulds",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.22,
+    -2.1,
     -0.25,
     0.0
    ],
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 12"
+   "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 13"
   },
   {
-   "id": "stilt-reed/20fda3408cb94775",
+   "id": "stilt-reed/4b7286bab304be2a",
+   "mesh": "ARGSrdDClayCellarCandleDish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.57,
+    0.3,
+    0.802
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/ClayCellar",
+   "what": "ClayCellar: a dish with a stub of tallow 14"
+  },
+  {
+   "id": "stilt-reed/c61bf7871727ce24",
    "mesh": "ARGSrdDClayCellarBroken",
    "type": "STAT",
    "slot": null,
@@ -527,7 +557,7 @@
    "yaw": 0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a jar that nobody swept up 13"
+   "what": "ClayCellar: a jar that nobody swept up 15"
   }
  ]
 }

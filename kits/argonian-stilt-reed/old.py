@@ -1,8 +1,10 @@
 """What was here before: drowned villas, columns, the Company's brick arcade and the white harbour floor. Walls are thick, plastered or bare, and break off where the
 flood or a builder took them. Only the joint with the new work is this kit's: whole Imperial buildings are the imperial-frontier kit's."""
 from stock import *  # noqa: F403
-from stock import BRICK, PLASTER, TILE, WHITE, WOOD, Mesh, V, Z, chance, craft, math, mesh, np, parts, unit, works
+from stock import BRICK, IRON, PLASTER, TILE, WHITE, WOOD, Mesh, V, Z, chance, craft, math, mesh, np, parts, unit, works
 from shapely.geometry import Polygon
+
+import mason
 
 TONE = {PLASTER: (.95, .95, .92), BRICK: (.95, .92, .90), WHITE: (1., .99, .94)}
 
@@ -81,6 +83,7 @@ def thick(m, a, b, z0, tops, holes=(), mat=PLASTER, core=BRICK, w=.42, tide=0., 
             solid(m, A, u, x0, x1, y0, y1, T, w)
         at = s1
     solid(m, A, u, at, L, 0, None, T, w)
+    return T
 
 
 STONE = craft.Stock(WHITE, dict(all=(.006, .119)), 4., "stone")
@@ -98,9 +101,46 @@ def solid(m, A, u, x0, x1, y0, y1, T, w):
         m.hull([A+u*s+Z*z+n*d for s, hh in ((a, h[0]), (b, h[1])) for z in (y0, max(hh, y0+.02)) for d in (-w/2, w/2)])
 
 
-def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(), tide=0., seed=0, mat=PLASTER, roof=None, floor=None):
+def _dress(m, a, b, foot, T, holes, share, tide, seed):
+    """A brick wall's outside: what plaster is left of it, a low arch of brick on end over each opening, a stone sill, bricks that stand out where it wears, and the loose ones on its head."""
+    import shapely
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    L = np.hypot(*(b-a))
+    u = V(*(b-a)/L, 0)
+    n = V(u[1], -u[0], 0)
+    R = chance(("dress", seed))
+    o = V(*a, 0)+n*.21
+    open_ = shapely.union_all([shapely.box(s0-.10, h0-.1, s1+.10, h1+.42) for s0, s1, h0, h1 in holes]) if holes else Polygon()
+    base = -foot+tide
+    high = max(h for _, h in T)
+    at = lambda s: float(np.interp(s, [t[0] for t in T], [t[1] for t in T]))
+    top = shapely.box(.42, base+.25, L-.42, high) & Polygon([(0, 0), (L, 0), *[(s, h-.10) for s, h in T[::-1]]]).buffer(-.001)
+    if share < .5:
+        k = max(2, round(share*L*1.4))
+        g = shapely.union_all([mason.blob(R.uniform(.8, L-.8), base+R.uniform(.7, max(.8, high-base-.5)), R.uniform(.5, 1.25), R.uniform(.35, .85), seed*10+i) for i in range(k)])
+    else:
+        k = max(2, round((1-share)*L*1.6))
+        g = top-shapely.union_all([mason.blob(R.uniform(0, L), base+R.uniform(.0, high-base), R.uniform(.5, 1.2), R.uniform(.3, .8), seed*10+i) for i in range(k)]+[mason.blob(L*(i+.5)/5, base+.1, L/7, R.uniform(.35, .8), seed*10+50+i) for i in range(5)])
+    g = shapely.simplify((g & top)-open_, .012)
+    pa, pb = o[:2], (o+u*L)[:2]
+    mason.coat(m, pa, pb, g, foot, .04, PLASTER, lambda P: np.array([.92, .88, .82])*(.72+.28*np.clip((P[:, 2]-tide-.2)/1.2, 0, 1))[:, None])
+    for s0, s1, h0, h1 in holes:
+        mason.arch(m, o+u*(s0+s1)/2+Z*(foot+h1), (s1-s0)/2+.02, .16, .27, .20, .035, max(7, 2*round((s1-s0)/.18)+1), n, mason.CLAYS, lambda P: mason.RED[0]*.86*_weather(P, tide), seed+int(s0*7), False, e=.007)
+        craft.member(m, o+u*(s0-.02)+Z*(foot+h1+.02)-n*.14, o+u*(s1+.02)+Z*(foot+h1+.02)-n*.14, .26, .12, WOOD, "beam0", col=.55, seed=seed)
+        if h0 > .3:
+            craft.member(m, o+u*(s0-.12)+Z*(foot+h0-.06)-n*.10, o+u*(s1+.12)+Z*(foot+h0-.06)-n*.10, .36, .13, STONE, "all", col=.88, seed=seed, arris=.02)
+    clear = lambda s, h: h+foot > tide-.2 and h < at(s)-.08 and .4 < s < L-.4 and not open_.contains(shapely.Point(s, h)) and not g.contains(shapely.Point(s, h))
+    worn = shapely.union_all([mason.blob(R.uniform(.5, L-.5), base+R.uniform(.1, high-base), R.uniform(.5, 1.1), R.uniform(.2, .5), seed*20+i) for i in range(7)])
+    mason.laid(m, pa, pb, foot+base-.2, foot+high-.05, keep=lambda s, h: worn.contains(shapely.Point(s, h+base-.2)) and clear(s, h+base-.2) and R.random() < .75, bed=False, seed=seed, col=lambda P: _weather(P, tide))
+    for i in range(int(L*1.3)):          # and those that lie loose where it broke off
+        s = R.uniform(.5, L-.5)
+        mason.stone(m, V(*a, 0)+u*s+n*R.uniform(-.12, .14)+Z*(foot+min(at(s-.1), at(s+.1))-.02), (R.uniform(.12, .24), .11, .075), math.atan2(u[1], u[0])+R.uniform(-.5, .5), 0, mason.CLAYS, R.choice(mason.RED)*R.uniform(.7, 1.), seed*30+i)
+
+
+def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(), tide=0., seed=0, mat=PLASTER, roof=None, floor=None, coats=None):
     """The upper storey of a drowned villa about its middle, walls from `foot` (the ground) to broken heads: heights over z = 0 at its four corners from the south-west round. doors: (edge, at, sill z, wide, high);
-    wins: the same. roof: (from, to) shares of the length where the tiles still lie. floor: the height of a floor that still lies in it."""
+    wins: the same. roof: (from, to) shares of the length where the tiles still lie. floor: the height of a floor that still lies in it.
+    coats: the walls are brick, and this share of their plaster is still on, in torn sheets with a thick lip; each opening then has its own low arch of brick."""
     m = Mesh()
     P = [(-w/2, -l/2), (w/2, -l/2), (w/2, l/2), (-w/2, l/2)]
     R = chance(("villa", seed))
@@ -110,8 +150,13 @@ def villa(w=7.2, l=9.6, foot=-3.6, heads=(1.6, 2.4, 1.0, .4), doors=(), wins=(),
         L = math.dist(a, b)
         H = [(e[1]-e[3]/2, e[1]+e[3]/2, e[2]-foot, e[2]-foot+e[4]) for e in (*doors, *wins) if e[0] == i]
         bite = R.uniform(.35, .65)
-        thick(m, a, b, foot, [(0, h0), (bite, (h0+h1)/2-R.uniform(.2, 1.0)*(roof is None)), (1, h1)], H, mat, tide=tide, seed=seed*5+i)
-        craft.member(m, V(*a, foot), V(*a, foot+min(h0, 3.4)), .52, .52, STONE, "all", col=np.array([.60, .66, .55]), seed=i, arris=.03)
+        T = thick(m, a, b, foot, [(0, h0), (bite, (h0+h1)/2-R.uniform(.2, 1.0)*(roof is None)), (1, h1)], H, mat if coats is None else BRICK, tide=tide, seed=seed*5+i, sills=coats is None)
+        if coats is not None:
+            _dress(m, a, b, foot, T, H, coats, tide, seed*5+i)
+        for k in range(int(min(h0, 7.)/.42)):          # the corner's own stones, long and short by turns
+            z = foot+.42*k
+            if z > -1.3 or k == 0:
+                mason.stone(m, (a[0], a[1], z), ((.74, .56)[(k+i) % 2], (.56, .74)[(k+i) % 2], .42 if z > -1.3 else 2.2), 0, 0, STONE, lambda P: _weather(P, tide+.1), seed*90+i*20+k, .025)
         for z in (-.62,):          # a string course where the storeys met
             u = V(*(np.array(b)-a)/L, 0)
             n = V(u[1], -u[0], 0)
@@ -155,7 +200,7 @@ def column(high=3.6, r=.26, broken=False, fallen=False, foot=-.4, tide=None, see
     R = chance(("column", seed))
     st = craft.Stock(WHITE, dict(all=(.006, .119)), 4., "stone")
     n = max(2, round(high/.9))
-    c = lambda z: np.array([1., .99, .95]) if tide is None or z > tide+.2 else np.array([.52, .58, .44])
+    c = lambda z: np.array([1., .95, .86]) if tide is None or z > tide+.2 else np.array([.56, .50, .36])
     if not fallen:
         m.box(WHITE, (0, 0, foot), (r*3, r*3, .30-foot*0+.1), col=c(foot))
         z = foot+.40
@@ -164,7 +209,13 @@ def column(high=3.6, r=.26, broken=False, fallen=False, foot=-.4, tide=None, see
         for k in range(n):
             h = high/n
             w = r*(1-.12*z/high)
-            craft.turned(m, (R.uniform(-.015, .015), R.uniform(-.015, .015), z), Z, [(0, w*.95), (.03, w), (h-.03, w*.985), (h-.002, w*.94)], st, "all", sides=14, col=c(z)*R.uniform(.88, 1.02), cap=k == n-1)
+            o, q, e = (R.uniform(-.015, .015), R.uniform(-.015, .015), z), R.uniform(.88, 1.02), 0 if tide is None else tide+.2-z
+            prof = [(0, w*.95), (.03, w), (h-.03, w*.985), (h-.002, w*.94)]
+            if .06 < e < h-.06:          # the drum the water stands at: slimed below, pale above
+                craft.turned(m, o, Z, [*prof[:2], (e-.03, w*.997), (e, w*1.004)], st, "all", sides=14, col=c(z)*q, cap=False)
+                craft.turned(m, o, Z, [(e-.002, w*.997), *prof[2:]], st, "all", sides=14, col=c(z+h)*q, cap=k == n-1)
+            else:
+                craft.turned(m, o, Z, prof, st, "all", sides=14, col=c(z)*q, cap=k == n-1)
             z += h
         if not broken:
             craft.turned(m, (0, 0, z), Z, [(0, r*.9), (.05, r*1.0), (.16, r*1.35), (.22, r*1.4)], st, "all", sides=14, col=1.)
@@ -188,26 +239,70 @@ def arc(w, z0, rise, n=8, s0=0.):
     return [(s0+w/2+w/2*math.cos(a), z0+rise*math.sin(a)) for a in np.linspace(0, math.pi, n+1)]
 
 
+def _weather(P, tide=0., top=None, soot=.80):
+    """How an old face of brick or stone darkens: slime under the tide line and in tongues above it, soot under what stands out at `top`, and no two square metres of one tone."""
+    P = np.asarray(P, float).reshape(-1, 3)
+    s = P[:, 0]+P[:, 1]*.83
+    w = np.sin(s*1.9+P[:, 2]*.7)*.5+np.sin(s*.77-P[:, 2]*1.6+2.)*.5
+    c = green(P, tide+.30+.30*w)*(.90+.10*np.sin(s*2.7+1.3*P[:, 2]+np.sin(P[:, 2]*2.1)))[:, None]
+    if top is not None:
+        c = c*(soot+(1-soot)*np.clip((top-P[:, 2])/.8, 0, 1))[:, None]
+    return np.clip(c, 0, 1)
+
+
+def buttress(m, x, y, low, high, w=.82, d=.44, ring=False, seed=0):
+    """A pier against a wall's face at y, its middle at x: a foot of white stone in courses with a splay, a shaft of brick with stone let into its corners, and a weathered cap."""
+    R = chance(("buttress", seed, round(x, 1)))
+    m.box(WHITE, (x, y-.31, low), (w+.16, .62, -.45-low), col=(.50, .60, .46))
+    for k in range(3):
+        z = -.45+.34*k
+        c = lambda P: _weather(P, .1)
+        if k % 2:
+            mason.stone(m, (x, y-.30, z), (w+.18, .62, .34), 0, 0, STONE, c, seed*9+k, .02)
+        else:
+            for s in (-1, 1):
+                mason.stone(m, (x+s*(w+.18)/4, y-.30, z), ((w+.18)/2-.012, .62, .34), 0, 0, STONE, c, seed*9+k*3+s, .02)
+    z0, z1 = .57, high
+    m.box(BRICK, (x, y-d/2+.02, z0), (w-.03, d, z1-z0), col=.88)
+    n = max(2, round((z1-z0)/.80))
+    for k in range(n):          # a long stone and a short one by turns, let into each corner
+        z = z0+(z1-z0)*(k+R.uniform(.3, .6))/n
+        for s in (-1, 1):
+            q = R.uniform(.20, .34)
+            mason.stone(m, (x+s*(w/2-q/2+.012), y-d/2-.012, z), (q, d+.03, .21), 0, 0, STONE, R.uniform(.80, .98), seed*50+k*2+s, .02)
+    mason.laid(m, (x-w/2+.02, y-d+.02), (x+w/2-.02, y-d+.02), z0, z1, keep=lambda s, h: R.random() < .30, bed=False, seed=seed, proud=.016)
+    craft.member(m, (x-w/2-.10, y-d/2-.03, z1+.06), (x+w/2+.10, y-d/2-.03, z1+.06), d+.20, .13, STONE, "all", arris=.02, col=.98, seed=seed)
+    f, b = y-d-.05, y+.02
+    P = [V(x-w/2-.02, f, z1+.12), V(x+w/2+.02, f, z1+.12), V(x+w/2+.02, b, z1+.46), V(x-w/2-.02, b, z1+.46)]          # its cap leans back into the wall
+    mason.block(m, P, [V(p[0], p[1]+.02, z1+.10) for p in P], STONE, .02, .92, seed)
+    if ring:
+        mason.stone(m, (x, y-d-.005, .98), (.26, .06, .26), 0, 0, STONE, .82, seed+3, .03)
+        craft.rope(m, [V(x+.13*math.sin(a), y-d-.07-.02*math.cos(a), 1.0+.13*math.cos(a)) for a in np.linspace(0, 2*math.pi, 13)], .019, IRON, "bar", sides=6, tail=False, col=.75)
+        craft.pin(m, V(x, y-d+.02, 1.14), V(x, y-d-.09, 1.14), .026, IRON, "bar")
+    m.solid((x, y-d/2, (low+high)/2), (w, d, high-low))
+
+
 def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upper=True, seed=0, back=False, doorleaf=True):
-    """One bay of the Company's arcade along x, its front at y = 0 looking to -y, its road-roof at z = high. A round brick arch over a door on the quay (z = quay), and under it, under
-    water, a second arch down to the harbour floor (z = low), with white stone at its springs and its foot. The bay's own wall is behind the arch, .9 back."""
+    """One bay of the Company's arcade along x, its front at y = 0 looking to -y, its road-roof at z = high. A round arch in two orders, white stone outside and brick within, over a door on
+    the quay (z = quay). Under it a second arch goes down through the water to the harbour floor (z = low), its crown out of the water. The bay's own wall is .9 back, and a pier stands at x = 0."""
     m = Mesh()
     r = chance(("bay", seed))
     s0 = (w-arch)/2
     f = mesh.Face(V(0, 0, low), V(w, 0, low), V(0, 0, high), V(w, 0, high))
+    f.u0 = seed*1.73
     H = lambda z: z-low
-    up = [(s0+arch, H(quay)), *arc(arch, H(quay)+1.72, .86, 9, s0), (s0, H(quay))][::-1] if upper else None
-    lo = [(s0+arch, 0.), *arc(arch, 1.5, .95, 9, s0), (s0, 0.)][::-1] if lower else None
+    spring, lsp, lri = quay+1.60, -.62, 1.20
+    up = [(s0+arch, H(quay)), *arc(arch, H(spring), 1.0, 12, s0), (s0, H(quay))][::-1] if upper else None
+    lo = [(s0+arch, 0.), *arc(arch, H(lsp), lri, 12, s0), (s0, 0.)][::-1] if lower else None
     ops = [o for o in (up, lo) if o]
     import shapely
     g = shapely.box(0, 0, w, H(high))
     for o in ops:
         g = g-Polygon(o)
-    for t in shapely.get_parts(shapely.constrained_delaunay_triangles(shapely.segmentize(g, 1.3))):
+    for t in shapely.get_parts(shapely.constrained_delaunay_triangles(shapely.segmentize(g, .85))):
         c = np.array(shapely.orient_polygons(t).exterior.coords)[:3]
         P = f.at(c[:, 0], c[:, 1])
-        k = WHITE if c[:, 1].mean() < .0 else BRICK
-        m.tris(k, P, f.uv(c[:, 0], c[:, 1], k), np.clip(green(P, .0), 0, 1), None)
+        m.tris(BRICK, P, f.uv(c[:, 0], c[:, 1], BRICK), _weather(P, .1, high-.3), None)
     for o in ops:
         under = o is lo
         for (a, b), (c, d) in zip(o, o[1:]):          # the arch's thickness
@@ -216,45 +311,69 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
             mid = f.at(np.array([w/2]), np.array([(H(quay)+1.2) if not under else .9]), np.array([-.45]))[0]
             if n @ (mid-P.mean(0)) < 0:
                 P = P[::-1]
-            m.quad(BRICK, *P, None, np.clip(green(P, 0.)*.80, 0, 1))
-        ring = [q for q in o[1:-1]]          # voussoirs, every third of white stone, standing a little proud
-        for i, ((a, b), (c, d)) in enumerate(zip(ring, ring[1:])):
-            cx, cz = w/2, (1.5 if under else H(quay)+1.72)
-            k = 1.27
-            q = [(a, b), (c, d), (cx+(c-cx)*k, cz+(d-cz)*k), (cx+(a-cx)*k, cz+(b-cz)*k)]
-            P = np.array([f.at(np.array([x]), np.array([y]), np.array([.09]))[0] for x, y in q])
-            if np.cross(P[1]-P[0], P[2]-P[0]) @ f.out < 0:
-                P, q = P[::-1], q[::-1]
-            mat = WHITE
-            m.quad(mat, *P, f.uv(np.array([x for x, _ in q]), np.array([y for _, y in q]), mat), np.clip(green(P, 0.)*(1.25 if mat == WHITE else .80), 0, 1))
-        for x in (s0, s0+arch):
-            z = quay+1.68 if not under else low+1.42
-            craft.member(m, V(x-.24, -.04, z), V(x+.24, -.04, z), .20, .18, STONE, "all", col=np.array([.6, .66, .54]) if under else 1.)
-    if upper:          # the wall behind the arch: brick, with its door
+            m.quad(BRICK, *P, None, np.clip(green(P, 0.)*np.where(P[:, 1] > .5, .52, .80)[:, None], 0, 1))
+        z = lsp if under else spring
+        c = lambda P: _weather(P, .05)
+        mason.arch(m, (w/2, 0, z), arch/2, lri if under else 1.0, .30, .34, .10, 13, col=c, seed=seed*3+under)
+        for x in (s0-.02, s0+arch+.02):          # its springers, and the stones of its jambs
+            craft.member(m, V(x-.27, -.05, z-.10), V(x+.27, -.05, z-.10), .34, .18, STONE, "all", col=np.array([.6, .66, .54]) if under else .98, arris=.02)
+        if not under:
+            for s in (-1, 1):
+                x = w/2+s*(arch/2+.15)
+                for k in range(4):
+                    q = (.42, .28)[(k+(s > 0)) % 2]
+                    h = (spring-.20-quay)/4
+                    mason.stone(m, (x+s*(q-.30)/2, .13, quay+h*k), (q, .40, h-.010), 0, 0, STONE, r.uniform(.82, 1.0), seed*40+k*2+(s > 0), .015)
+            a2 = arch/2-.15          # the second order, of brick, a hand inside the first
+            mason.arch(m, (w/2, .36, spring), a2, .85, .17, .22, 0., 21, stock=mason.CLAYS, col=mason.RED[0]*.9, seed=seed+7, key=False, e=.008, joint=None)
+            for s in (-1, 1):
+                x = w/2+s*(a2+.085)
+                m.box(BRICK, (x, .47, quay), (.19, .22, spring-quay), col=.74)
+    if upper:          # the wall behind the arch: brick, its door under a low arch
         y = .9
         fb = mesh.Face(V(s0-.02, y, quay), V(s0+arch+.02, y, quay), V(s0-.02, y, quay+3.), V(s0+arch+.02, y, quay+3.))
         d = (arch+.04-1.3)/2
-        parts.walled(m, fb, PLASTER, holes=[[(d, 0), (d+1.3, 0), (d+1.3, 2.15), (d, 2.15)]] if doorleaf else (), tint=lambda P: np.ones((len(P), 3))*(.92, .86, .80), lay=parts.Lay(fb, PLASTER, crest=False))
+        parts.walled(m, fb, BRICK, holes=[[(d, 0), (d+1.3, 0), (d+1.3, 2.15), (d, 2.15)]] if doorleaf else (), tint=lambda P: np.ones((len(P), 3))*(.60, .57, .54), lay=parts.Lay(fb, BRICK, crest=False))
         if doorleaf:
             for x in (d, d+1.3):
-                craft.member(m, V(s0-.02+x, y-.02, quay), V(s0-.02+x, y-.02, quay+2.2), .12, .16, WOOD, "beam0")
-            craft.member(m, V(s0-.02+d-.12, y-.03, quay+2.2), V(s0-.02+d+1.42, y-.03, quay+2.2), .18, .14, WOOD, "beam1")
-    for x0, x1, z0, z1 in ((0, s0, low, high), (s0+arch, w, low, high), (s0, s0+arch, low+2.45, quay-.02), (s0, s0+arch, quay+2.9, high)):
+                craft.member(m, V(s0-.02+x, y-.03, quay), V(s0-.02+x, y-.03, quay+2.16), .14, .20, WOOD, "beam0", col=.80)
+            craft.member(m, V(s0-.02+d-.10, y-.04, quay+2.2), V(s0-.02+d+1.40, y-.04, quay+2.2), .20, .15, WOOD, "beam1", col=.80)
+    for x0, x1, z0, z1 in ((0, s0, low, high), (s0+arch, w, low, high), (s0, s0+arch, lsp+lri, quay-.02), (s0, s0+arch, quay+2.9, high)):
         m.solid(((x0+x1)/2, .45, (z0+z1)/2), (x1-x0, .9, z1-z0))
+    if lower:          # over the swimmers' door the arch is walled up, dark and wet
+        z0 = low+2.40
+        P = [V(s0, .84, z0), V(s0+arch, .84, z0), V(s0+arch, .84, .62), V(s0, .84, .62)]
+        m.quad(BRICK, *P, None, (.20, .24, .19))
+        m.solid((w/2, .9, (z0+.6)/2), (arch, .12, .6-z0))
     if upper:
         m.solid((w/2, 1.05, quay+1.5), (arch, .3, 3.))
         m.solid((w/2, .4, quay-.1), (arch, 1., .2))
         m.quad(WHITE, V(s0, -.02, quay), V(s0+arch, -.02, quay), V(s0+arch, .95, quay), V(s0, .95, quay), None, .9)
-    for z, o in ((high-.32, .10), (quay-.12, .08), (0.30, .05)):
-        craft.member(m, V(0, -o/2, z), V(w, -o/2, z), .12+o, .20, STONE, "all", col=.95 if z > .5 else np.array([.62, .68, .54]), seed=int(z*9), ends=(False, False))
-    for x in (0, ):          # the buttress between bays
-        m.box(BRICK, (x, -.16, low), (.62, .34, high-low-.5), col=.92)
-        m.box(WHITE, (x, -.18, high-.5), (.70, .42, .16), col=1.)
-        m.solid((x, -.16, (low+high-.5)/2), (.62, .34, high-low-.5))
+    for z, o, h in ((high-.12, .15, .16), (quay-.12, .10, .20)):          # courses of cut stone, no two of one length
+        X = np.r_[0, np.sort([w*(i+r.uniform(-.2, .2))/5 for i in range(1, 5)]), w]
+        for i, (a, b) in enumerate(zip(X, X[1:])):
+            craft.member(m, V(a+.004, -o/2+.06, z), V(b-.004, -o/2+.06, z), .24+o*r.uniform(.85, 1.1), h, STONE, "all", col=r.uniform(.84, 1.), seed=i, arris=.016)
+    n = 16
+    for i in range(n):          # a course of bricks on end, every other one out, carries the upper one
+        x = w*(i+.5)/n
+        q = [V(x-.055, -.085, high-.36), V(x+.055, -.085, high-.36), V(x+.055, -.085, high-.20), V(x-.055, -.085, high-.20)]
+        mason.block(m, q, [p+V(0, .085, 0) for p in q], mason.CLAYS, .008, r.choice(mason.RED)*r.uniform(.72, .95), i, (1, 1, 0, 1))
+    R2 = chance(("proud", seed))
+    P_ = Polygon(up).buffer(.45) if up else Polygon()
+    L_ = Polygon(lo).buffer(.40) if lo else Polygon()
+    patch = shapely.unary_union([mason.blob(R2.uniform(.4, w-.4), H(R2.uniform(.4, high-.6)), R2.uniform(.4, .9), R2.uniform(.2, .5), seed*9+i) for i in range(5)])-P_-L_
+    keep = lambda s, h: h > .1 and h < high-.45 and not (abs(h-quay+.12) < .16) and .45 < s < w-.45 and patch.contains(shapely.Point(s, h-low)) and R2.random() < .72
+    mason.laid(m, (0, 0), (w, 0), 0., high-.4, keep=lambda s, h: keep(s, h), bed=False, seed=seed, proud=.018, col=lambda P: _weather(P, .1))
+    buttress(m, 0, 0, low, high-.95, ring=True, seed=seed)
     m.quad(WHITE, V(0, -.1, high), V(w, -.1, high), V(w, depth, high), V(0, depth, high), None, .88)          # the road on its roof, and its parapet
     m.solid((w/2, depth/2, high-.15), (w, depth+.1, .3))
-    m.box(BRICK, (w/2, -.02, high), (w, .24, .62), col=.9, skip="ew")
-    craft.member(m, V(0, -.02, high+.68), V(w, -.02, high+.68), .36, .13, STONE, "all", arris=.02, ends=(False, False))
+    P = lambda x0, x1, y, z0, z1: [V(x0, y, z0), V(x1, y, z0), V(x1, y, z1), V(x0, y, z1)]
+    m.quad(BRICK, *P(0, w, -.14, high-.02, high+.62), None, .86)
+    m.quad(BRICK, *P(0, w, .10, high, high+.62)[::-1], None, .9)
+    X = np.r_[0, np.sort([w*(i+r.uniform(-.2, .2))/6 for i in range(1, 6)]), w]
+    for i, (a, b) in enumerate(zip(X, X[1:])):          # its coping, stone by stone, one of them slipped
+        t = r.uniform(-.012, .012)
+        craft.member(m, V(a+.005, -.02+t, high+.68), V(b-.005, -.02-t, high+.68+t*.5), .40*r.uniform(.94, 1.04), .13, STONE, "all", arris=.022, col=r.uniform(.84, 1.02), seed=i)
     m.solid((w/2, -.02, high+.37), (w, .3, .74))
     if back:
         m.quad(BRICK, V(w, depth, low), V(0, depth, low), V(0, depth, high), V(w, depth, high), None, .8)
@@ -351,10 +470,14 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
         ribs = Y[1:-1:2]
         if well:
             Y = np.sort(np.r_[Y[np.min(np.abs(Y[:, None]-[well[1], well[3]]), 1) > .1], well[1], well[3]])
+        if not well:          # a row of its own for the damp at the foot
+            ring = [ring[0], (-w/2, z0+.55), *ring[1:-1], (w/2, z0+.55), ring[-1]]
         d = np.r_[0, np.cumsum([math.dist(a, b) for a, b in zip(ring, ring[1:])])]
         P = np.array([[V(x, y, z) for x, z in ring] for y in Y])
         UV = np.array([[(y/4, q/4) for q in d] for y in Y])
         C = green(P.reshape(-1, 3), tide).reshape(P.shape)*np.array([.90, .86, .82])
+        if not well:
+            C = C*(1-np.clip(1-(P[..., 2:3]-z0)/.5, 0, 1)*np.array([.58, .40, .56]))
         f = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0])[0] < 0
         open_ = lambda x, y: well and x < well[2]-.01 and well[1] < y < well[3]
         if not well:
@@ -386,7 +509,24 @@ def vault(w=4.2, l=8.4, floor=0., low=-3.0, spring=1.7, rise=1.3, hatch=(-.6, 2.
         m.hull([V(s*w/2, y, floor+spring) for y in (y0, y1)]+[V(s*w*.33, y, floor+spring+rise*.76) for y in (y0, y1)]+[V(s*w/2+s*.2, y, floor+spring+rise) for y in (y0, y1)])
     m.solid((0, 0, floor+spring+rise+.05), (w, l, .2))
     g = shapely.box(-w/2, y0, w/2, y1)-shapely.box(*hatch)
-    cover.boards_over(m, g, (1, 0), floor, WOOD, .28, .06, .85, (0, 0), seed=seed)
+    R = chance(("vault", seed))
+    y = y0
+    while y < y1-.02:          # each board its own, worn hollow at its edges, nailed at its ends, no two level
+        b = min(R.uniform(.22, .31), y1-y)
+        t = floor-.03+R.uniform(-.006, .003)
+        clear = hatch[1]-.01 < y+b/2 < hatch[3]+.01
+        X = [hatch[2], w/2] if clear else [-w/2, w/2]
+        cut = X[0]+(X[1]-X[0])*R.uniform(.25, .75)
+        X = [X[0], cut, X[1]] if R.random() < .7 else X
+        for i, (p, q) in enumerate(zip(X, X[1:])):
+            c = R.uniform(.60, .94)*np.array([1., R.uniform(.92, .99), R.uniform(.82, .94)])
+            craft.member(m, V(p+.003, y+b/2, t), V(q-.003, y+b/2, t+R.uniform(-.004, .004)), b-.009, .06, WOOD, works.BOARDS[R.randrange(len(works.BOARDS))], arris=.011, col=c, seed=R.randrange(9999))
+            for x in (p+.05, q-.05):
+                for e in (-.27, .27):
+                    n = V(x+R.uniform(-.008, .008), y+b*(.5+e), t+.031)
+                    m.quad("SrMetal", n+V(-.009, -.008, 0), n+V(.009, -.009, 0), n+V(.008, .009, 0), n+V(-.009, .008, 0), [(.3, .3), (.31, .3), (.31, .31), (.3, .31)], (.75, .52, .38))
+        y += b
+    m.quad(WOOD.mat, V(hatch[2], y0, floor-.09), V(w/2, y0, floor-.09), V(w/2, y1, floor-.09), V(hatch[2], y1, floor-.09), None, .12)
     for q in shapely.get_parts(shapely.constrained_delaunay_triangles(g)):
         m.hull([(*k, floor+z) for k in np.array(q.exterior.coords)[:-1] for z in (-.18, 0)])
     for y in np.arange(y0+.4, y1, 1.0):
