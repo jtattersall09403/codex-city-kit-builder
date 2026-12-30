@@ -37,8 +37,7 @@
 {"id":"xanmeer/cad8be256459c108","mesh":"ARGXanArch934E","type":"STAT","slot":null,"position":[0.0,3.6,1.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
 {"id":"xanmeer/5f684682ac48a78c","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[-0.02,3.6,1.0],"yaw":1.5708,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
 {"id":"xanmeer/788ffbe337613a45","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[9.164,3.6,1.0],"yaw":-1.5708,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
-{"id":"xanmeer/d18baddc7793c406","mesh":"ARGXanFigure7440","type":"STAT","slot":null,"position":[1.92,6.0322,1.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
-{"id":"xanmeer/0c28266cc006ee3d","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[1.38,5.8322,1.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
-{"id":"xanmeer/a6cff339b2393121","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[7.764,5.8322,1.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
-{"id":"xanmeer/922098bc9717ac80","mesh":"ARGXanGrit6B0F","type":"STAT","slot":null,"position":[1.2,1.2,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
-{"id":"xanmeer/e097108d88b28b0e","mesh":"ARGXanGrit2E0D","type":"STAT","slot":null,"position":[7.744,2.0,0.0],"yaw":1.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":13235,"draws":38,"placed":26,"models":21,"lights":5}}
+{"id":"xanmeer/6a0e83c3161342c7","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[1.38,5.8322,1.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
+{"id":"xanmeer/0c28266cc006ee3d","mesh":"ARGXanOilLampD356","type":"STAT","slot":null,"position":[7.764,5.8322,1.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
+{"id":"xanmeer/86009a11d96d87ce","mesh":"ARGXanGrit6B0F","type":"STAT","slot":null,"position":[1.2,1.2,0.0],"yaw":0.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"},
+{"id":"xanmeer/619e1d7ae8eb9986","mesh":"ARGXanGrit2E0D","type":"STAT","slot":null,"position":[7.744,2.0,0.0],"yaw":1.0,"scale":1.0,"section":"show-xanmeer/QuarryCave"}],"refs_say":"metres from the room's own zero, turned counter-clockwise","cost":{"triangles":5605,"draws":36,"placed":25,"models":20,"lights":5}}

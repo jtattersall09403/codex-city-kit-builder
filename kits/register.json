@@ -270,13 +270,13 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 100,878 triangles and 19 draws once joined, 10 sheets; heaviest 25 squares 101,884 triangles, 19 draws; a room 25,000 to 90,000 triangles",
+   "cost": "Rebuilt 30 December: 596 models, 555,593 triangles; inside the measured limits (nothing wrong in the explorer); the carved gods take 7,600 triangles each, heads 4,600",
    "held": [
     "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
     "every loose thing a player can take, and the hung herbs that are harvested",
     "skeletons on the biers"
    ],
-   "pieces": "34 functions that take their sizes: outside 22, inside 3, fittings 9, and 14 furnishing groups",
+   "pieces": "39 functions that take their sizes: outside 23, inside 3, fittings 13, and 14 furnishing groups",
    "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py",
    "parts": [
     "kits/xanmeer-stone/"
@@ -298,7 +298,7 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 100,878 triangles and 19 draws once joined, 10 sheets; heaviest 25 squares 101,884 triangles, 19 draws; a room 25,000 to 90,000 triangles",
+   "cost": "Rebuilt 30 December: 596 models, 555,593 triangles; inside the measured limits (nothing wrong in the explorer); the carved gods take 7,600 triangles each, heads 4,600",
    "held": [
     "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
     "every loose thing a player can take, and the hung herbs that are harvested",
@@ -316,7 +316,7 @@
     "culture.sky-blue",
     "delve"
    ],
-   "pieces": "27 functions that take their sizes: ruins 8, halls 4, carved 3, relics 12, and 9 furnishing groups",
+   "pieces": "30 functions that take their sizes: ruins 9, halls 4, carved 4, relics 13, and 9 furnishing groups",
    "take": "kits/xanmeer-ruin/USE.md; worked examples temple.py, lamp.py and pit.py in cities/show-xanmeer",
    "folders": [
     "kits/xanmeer-ruin"
@@ -495,7 +495,7 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 100,878 triangles and 19 draws once joined, 10 sheets; heaviest 25 squares 101,884 triangles, 19 draws; a room 25,000 to 90,000 triangles",
+   "cost": "Rebuilt 30 December: 596 models, 555,593 triangles; inside the measured limits (nothing wrong in the explorer); the carved gods take 7,600 triangles each, heads 4,600",
    "held": [
     "every flame, plant, all water and every Hist tree: a row here (water: docs/identities/xanmeer/water.json)",
     "every loose thing a player can take, and the hung herbs that are harvested",
