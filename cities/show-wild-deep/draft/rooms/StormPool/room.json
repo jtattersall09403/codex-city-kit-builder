@@ -27,11 +27,11 @@
   "says": "the air of the place",
   "near": 6.0,
   "far": 50.0,
-  "most": 0.35,
+  "most": 0.22,
   "colour": [
-   0.08,
-   0.13,
-   0.22
+   0.05,
+   0.09,
+   0.16
   ]
  },
  "built": {
@@ -56,9 +56,9 @@
  "lives": [],
  "operator": "wamasu",
  "arrival": [
-  -7.2,
-  22.6,
-  0.0,
+  -7.1,
+  24.2,
+  -2.418,
   3.1416
  ],
  "doors": [
@@ -75,9 +75,9 @@
     0.0
    ],
    "arrival": [
-    -7.2,
-    22.6,
-    0.0,
+    -7.1,
+    24.2,
+    -2.418,
     3.1416
    ],
    "clear": [
@@ -561,13 +561,27 @@
    "yaw": -1.5708,
    "scale": 1.0,
    "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/12",
+   "mesh": "ARGWilSkyCrack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
   }
  ],
  "cost": {
-  "triangles": 37190,
-  "draws": 17,
-  "placed": 12,
-  "models": 12,
+  "triangles": 37200,
+  "draws": 18,
+  "placed": 13,
+  "models": 13,
   "solids": 1613
  }
 }

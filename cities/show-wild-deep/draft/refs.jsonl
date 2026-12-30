@@ -30,6 +30,7 @@
 {"id": "show-wild-deep/FallStacks/29", "key": "ARGWilClamDoor", "section": "FallStacks", "pos": [23272.0, -197.5, 602.0], "turn": 0.58306, "scale": 1.0, "what": "the pilot-elder's"}
 {"id": "show-wild-deep/FallStacks/30", "key": "ARGWilSternDoor", "section": "FallStacks", "pos": [23002.0, -95.6, 245.0], "turn": -3.14159, "scale": 1.0, "what": "the lodging in a stern"}
 {"id": "show-wild-deep/FallStacks/31", "key": "ARGWilDarkEar", "section": "FallStacks", "pos": [22421.0, 707.0, 105.0], "turn": -0.0, "scale": 1.0, "what": "the cave behind the water"}
+{"id": "show-wild-deep/FallStacks/32", "key": "ARGWilCliffFall", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/0", "key": "ARGWilWhiteCliffA0", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/1", "key": "ARGWilWhiteCliffA1", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/2", "key": "ARGWilWhiteCliffA2", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -69,9 +70,10 @@
 {"id": "show-wild-deep/FeatherRock/36", "key": "ARGWilFeatherBridge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/37", "key": "ARGWilRopeLadder", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/38", "key": "ARGWilHideFly", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/39", "key": "ARGWilRoostHatchOut", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1250.9], "turn": -0.0, "scale": 1.0, "what": "down into the roost"}
-{"id": "show-wild-deep/FeatherRock/40", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
-{"id": "show-wild-deep/FeatherRock/41", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
+{"id": "show-wild-deep/FeatherRock/39", "key": "ARGWilRoostLanding", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/40", "key": "ARGWilRoostHatchOut", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1250.9], "turn": -0.0, "scale": 1.0, "what": "down into the roost"}
+{"id": "show-wild-deep/FeatherRock/41", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
+{"id": "show-wild-deep/FeatherRock/42", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
 {"id": "show-wild-deep/BurnerYard/0", "key": "ARGWilYardGroundA0", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/1", "key": "ARGWilYardGroundA1", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/2", "key": "ARGWilYardGroundA2", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}

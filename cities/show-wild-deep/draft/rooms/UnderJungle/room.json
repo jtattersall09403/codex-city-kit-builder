@@ -25,13 +25,13 @@
  },
  "fog": {
   "says": "the air of the place",
-  "near": 6.0,
-  "far": 62.0,
-  "most": 0.42,
+  "near": 12.0,
+  "far": 95.0,
+  "most": 0.3,
   "colour": [
-   0.22,
-   0.31,
-   0.26
+   0.13,
+   0.19,
+   0.15
   ]
  },
  "built": {
@@ -130,9 +130,9 @@
     3.1416
    ],
    "arrival": [
-    -19.4,
-    -17.8,
-    -0.45,
+    -19.6,
+    -19.2,
+    -2.142,
     0.0
    ],
    "clear": [
@@ -150,7 +150,7 @@
   ],
   "hi": [
    34.36,
-   37.34,
+   37.4,
    20.58
   ]
  },
@@ -164,10 +164,10 @@
    ],
    "hi": [
     34.36,
-    37.34,
+    37.4,
     20.58
    ],
-   "floor": 4219.7,
+   "floor": 4224.2,
    "headroom": 3.0
   }
  ],
@@ -1392,13 +1392,41 @@
    "yaw": 3.14159,
    "scale": 1.0,
    "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/32",
+   "mesh": "ARGWilRiverFall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/33",
+   "mesh": "ARGWilSkyJungle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
   }
  ],
  "cost": {
-  "triangles": 91491,
+  "triangles": 91755,
   "draws": 53,
-  "placed": 32,
-  "models": 28,
+  "placed": 34,
+  "models": 30,
   "solids": 3111
  }
 }
