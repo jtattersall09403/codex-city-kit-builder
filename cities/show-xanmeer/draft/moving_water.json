@@ -8,14 +8,15 @@
 "id": "Skyrim.esm:02BCAB",
 "at": [
 15912.55,
-21.0,
+17.5,
 613.56
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.508,
+"scale": 0.493,
 "why": "the fall",
-"spot": "upper-fall"
+"spot": "upper-fall",
+"level": 372.9
 },
 {
 "piece": "fxrapidsringheavy",
@@ -23,14 +24,15 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 15912.06,
--16.02,
+-17.82,
 372.9
 ],
 "turn": 0.0,
 "lean": 0.0,
 "scale": 0.1,
 "why": "rings run out from where it lands",
-"spot": "upper-fall"
+"spot": "upper-fall",
+"level": 372.9
 },
 {
 "piece": "fxsplashsmallparticles",
@@ -38,14 +40,15 @@
 "id": "Skyrim.esm:02BCA5",
 "at": [
 15912.06,
--19.52,
-375.87
+-21.32,
+376.17
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.471,
-"why": "spray at its foot",
-"spot": "upper-fall"
+"scale": 0.519,
+"why": "spray along its foot",
+"spot": "upper-fall",
+"level": 372.9
 },
 {
 "piece": "fxwaterfallthin512x128",
@@ -53,14 +56,15 @@
 "id": "Skyrim.esm:02BCAB",
 "at": [
 15912.55,
--595.0,
+-598.5,
 357.53
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.508,
+"scale": 0.493,
 "why": "the fall",
-"spot": "middle-fall"
+"spot": "middle-fall",
+"level": 116.87
 },
 {
 "piece": "fxrapidsringheavy",
@@ -68,14 +72,15 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 15912.06,
--632.02,
+-633.82,
 116.87
 ],
 "turn": 0.0,
 "lean": 0.0,
 "scale": 0.1,
 "why": "rings run out from where it lands",
-"spot": "middle-fall"
+"spot": "middle-fall",
+"level": 116.87
 },
 {
 "piece": "fxsplashsmallparticles",
@@ -83,14 +88,15 @@
 "id": "Skyrim.esm:02BCA5",
 "at": [
 15912.06,
--635.52,
-119.84
+-637.32,
+120.14
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.471,
-"why": "spray at its foot",
-"spot": "middle-fall"
+"scale": 0.519,
+"why": "spray along its foot",
+"spot": "middle-fall",
+"level": 116.87
 },
 {
 "piece": "fxwaterfallthin128x128",
@@ -98,14 +104,15 @@
 "id": "Skyrim.esm:1033F3",
 "at": [
 15912.41,
--1225.0,
+-1228.5,
 101.5
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.67,
+"scale": 0.679,
 "why": "the fall",
-"spot": "last-fall"
+"spot": "last-fall",
+"level": 0.0
 },
 {
 "piece": "fxrapidsringheavy",
@@ -113,14 +120,15 @@
 "id": "Skyrim.esm:01B368",
 "at": [
 15912.06,
--1269.32,
+-1271.82,
 0.0
 ],
 "turn": 0.0,
 "lean": 0.0,
 "scale": 0.1,
 "why": "rings run out from where it lands",
-"spot": "last-fall"
+"spot": "last-fall",
+"level": 0.0
 },
 {
 "piece": "fxsplashsmallparticles",
@@ -128,14 +136,15 @@
 "id": "Skyrim.esm:02BCA5",
 "at": [
 15912.06,
--1272.82,
-3.19
+-1275.32,
+3.63
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.506,
-"why": "spray at its foot",
-"spot": "last-fall"
+"scale": 0.576,
+"why": "spray along its foot",
+"spot": "last-fall",
+"level": 0.0
 }
 ]
 }

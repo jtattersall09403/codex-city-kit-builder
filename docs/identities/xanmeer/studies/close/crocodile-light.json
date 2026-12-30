@@ -7,13 +7,13 @@
   "crocodile-light-9.jpg"
  ],
  "renders_sha": [
-  "3576378f989b8c2d8285b68d90cbd00f16911b19016e14b915f26824a7c3795a",
-  "7457758b795a23f6ba9f06f367846bbaaafd77210cb6a793815723f36b552170",
-  "530419d25c8741dac696bd9729008bdc05b1cf1d86d5e6715b2b6a88b1c532fc"
+  "2d09d84d7f1be50eb3a7e8d9a5b1d171618018731fefca2b8d2dd83c65ea5891",
+  "3b045dbb0afbca0ddeb4a85a1859ea15b1eaa3fcb4edb814f739c8e391160716",
+  "1e35790d7dcebf8ef216a29bff46ed40c71a0b26a4e783e15f8fe1fa1130624a"
  ],
  "whole": {
-  "says": "same composition and as rich: head, teeth, fire bowl, towers, stair, ruins with growth; study has a block heap by the stair and a brighter painted panel",
-  "score": 96
+  "says": "As rich overall; study a little ahead in the head's coursed relief and in the things on the platform by the stair",
+  "score": 95
  },
  "squares": [
   {
@@ -21,8 +21,8 @@
    "shows": "plain evening sky with cloud",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "only plain evening sky in this square, not counted",
+   "there": "nothing",
+   "says": "not counted: sky",
    "score": null
   },
   {
@@ -35,9 +35,9 @@
     3.7
    ],
    "render": 1,
-   "there": "crest blocks of the head's back, scaled jointed stone",
-   "says": "ours as rich or richer: scales, joints, moss",
-   "score": 100
+   "there": "the head crest blocks, scaled stone with moss",
+   "says": "Equal: ours has scales and moss; study has slightly deeper joints",
+   "score": 95
   },
   {
    "square": "A3",
@@ -49,17 +49,17 @@
     3.6
    ],
    "render": 2,
-   "there": "nostril domes of the snout, scaled stone with moss",
-   "says": "as rich; ours a little flat across the front face, domes slightly faceted",
-   "score": 96
+   "there": "the snout nostril bumps from the close render",
+   "says": "Equal: ours has scales, cracks, moss; front face a little flat and faceted",
+   "score": 95
   },
   {
    "square": "A4",
    "shows": "plain evening sky with cloud",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "only plain evening sky in this square, not counted",
+   "there": "nothing",
+   "says": "not counted: sky",
    "score": null
   },
   {
@@ -72,8 +72,8 @@
     7.0
    ],
    "render": 1,
-   "there": "ruined tower with zigzag band, tilted blocks, leafy growth",
-   "says": "ours as rich: courses, band, blocks, fuller growth",
+   "there": "the near ruin, zigzag band, tilted blocks, growth",
+   "says": "Equal or richer in ours",
    "score": 100
   },
   {
@@ -86,9 +86,9 @@
     6.7
    ],
    "render": 1,
-   "there": "side of the head, tower, glyph band, teeth, platform with glyph course and plants",
-   "says": "ours as rich; study's stone courses cut a little deeper than our scale skin",
-   "score": 96
+   "there": "head side, tower, teeth, glyph band, platform, plants",
+   "says": "Study richer in form: deep coursed blocks and brow ledges; ours a flat fish-scale skin with less relief",
+   "score": 93
   },
   {
    "square": "B3",
@@ -100,8 +100,8 @@
     6.9
    ],
    "render": 1,
-   "there": "jaws with fire bowl, round tower, pedestals, pots, stair with balustrades",
-   "says": "study richer: heap of cut blocks on the quay, painted panel reads clearly, planked boats; ours deck beside the stair is nearly bare and the panel under the pedestal is dark and muddy",
+   "there": "jaws, fire bowl, round tower, jars, pedestals, stair, boat",
+   "says": "Study richer: painted panel under the platform, broken rubble mass right of the stair, crisper boats; ours dark flat stair-side wall and bare platform edge there",
    "score": 90
   },
   {
@@ -114,9 +114,9 @@
     6.6
    ],
    "render": 1,
-   "there": "low ring platform with one fallen stone on the water",
-   "says": "study's platform carries three or four stones; ours one, otherwise as well jointed",
-   "score": 90
+   "there": "the far low platform with stone",
+   "says": "Equal in edges, material and moss",
+   "score": 100
   },
   {
    "square": "C1",
@@ -128,8 +128,8 @@
     7.7
    ],
    "render": 1,
-   "there": "near ruin wall hung with long vines, patterned band",
-   "says": "ours as rich or richer",
+   "there": "vine-hung ruin wall",
+   "says": "Equal or richer in ours",
    "score": 100
   },
   {
@@ -137,8 +137,8 @@
    "shows": "open water and reflections, no built thing",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "open water and reflection, not counted",
+   "there": "nothing",
+   "says": "not counted: open water and reflection, nothing built",
    "score": null
   },
   {
@@ -146,8 +146,8 @@
    "shows": "open water and reflections, no built thing (a game boat)",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "open water, not counted",
+   "there": "nothing",
+   "says": "not counted: open water and reflection, nothing built",
    "score": null
   },
   {
@@ -155,10 +155,10 @@
    "shows": "open water and reflections, no built thing",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "open water, not counted",
+   "there": "nothing",
+   "says": "not counted: open water and reflection, nothing built",
    "score": null
   }
  ],
- "whole_sha": "bd080bbb80e64d7905c3aac908e0011b4fead18b99e656fa65c2f3a599c94a9e"
+ "whole_sha": "aba0da116ffa4c0b98ca6bf81fdf82db1e64845e3b76a167577d19f7f5c7566b"
 }

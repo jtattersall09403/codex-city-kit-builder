@@ -1,17 +1,17 @@
 {
- "leave": "The banded chest with a dragon's look. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs, chest, chairs, spear, bedding, wares, pot and flames, jars, baskets, mats, hangings.",
+ "leave": "The banded chest with a dragon's look. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung herbs, chest, chairs, spear, bedding, wares, pot and flames, jars, baskets, mats, hangings, wall hangings, hooks and cords overhead.",
  "study_sha": "cd748545e2914772e1d05984ab605b5d4021b1bbcfda1881d4373a4f693dd59b",
  "renders": [
   "stair-street-8.jpg",
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "ffa6f903e9fafcf76305f3a3521c716777fc972689d2ebc70760173e6508ff11",
-  "98d04ef246b5c12ef6130c7576c9a837075d97928681d77c08ea8f272a825601"
+  "8491cb06539089f1e88a1892c993e865972f8bba2bd2e98373865a0aa0592852",
+  "89637b084adfca24f561196aa0cf47cc605e81e6226f4e3f50153d9e081bd97c"
  ],
  "whole": {
-  "says": "Walls, frieze, ceiling, window, hangings and floor match. Short: niche is three identical flat serpent panels, ferns are two identical flat bright clumps, no bench by the hearth, thin bar floating at the hearth; in render 2 a large faceted grey-white lump fills the lower right corner. Stand-ins not counted.",
-  "score": 92
+  "says": "The same room with as rich walls, frieze, ceiling and floor; study somewhat fuller at the mask niche and shelves. Stand-ins not counted.",
+  "score": 95
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "Frieze, ashlar, hung stand-ins",
-   "says": "Wall and frieze equal; hung bunches not counted",
-   "score": 100
+   "there": "Frieze, cornice, ceiling slats, hung stand-ins",
+   "says": "Frieze and ashlar as rich as the study's; hung herbs not counted",
+   "score": 99
   },
   {
    "square": "A2",
@@ -38,8 +38,8 @@
     2.8
    ],
    "render": 1,
-   "there": "Frieze, cornice, ceiling slats and beam",
-   "says": "Equal relief and wear",
+   "there": "Serpent frieze, cornice, ceiling with moss",
+   "says": "Ours is as rich in relief and tile, with added moss",
    "score": 100
   },
   {
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Ceiling, beam, frieze, hung baskets",
-   "says": "Boards and beam as rich; moss is flat green patches",
-   "score": 94
+   "there": "Ceiling beam and slats, frieze corner, two hung baskets",
+   "says": "Ceiling as rich, with moss; cord and hung things not counted",
+   "score": 98
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Ceiling, cornice, big side wall",
-   "says": "Equal in cornice edges, stone depth and wear",
-   "score": 100
+   "there": "Cornice, side wall of big ashlar, window head",
+   "says": "Neither is richer: same masonry depth and wear; hung things not counted",
+   "score": 99
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     6
    ],
    "render": 1,
-   "there": "Ashlar and niche jamb",
-   "says": "Equal in block relief, joints and wear",
+   "there": "Ashlar wall and niche jamb",
+   "says": "Neither is richer: same block depth, joints and wear",
    "score": 100
   },
   {
@@ -94,8 +94,8 @@
     6.9
    ],
    "render": 1,
-   "there": "Niche with three serpent panels and candles, hanging, jars, stone steps",
-   "says": "Stone and hanging equal; niche back is one panel repeated three times, shallow and washed by candle glow, against varied relief with real depth",
+   "there": "Niche with flat pale relief panels and candles, hanging, jar, stone steps",
+   "says": "Study richer: its niche holds carved masks and a shell in deep relief; ours is a flat pale printed-looking panel washed by the candles. Chair and spear not counted",
    "score": 88
   },
   {
@@ -108,9 +108,9 @@
     6.6
    ],
    "render": 1,
-   "there": "Stone tub, planter with two ferns, window, hanging, floor",
-   "says": "Tub, window, hanging equal; two identical flat bright ferns against varied potted ferns",
-   "score": 89
+   "there": "Stone trough, window, hanging, ferns, shelf end",
+   "says": "Trough and window equal; study fuller in shelves and ferns, ours a little barer",
+   "score": 95
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     7.6
    ],
    "render": 1,
-   "there": "Side wall, window reveal, cloth",
-   "says": "Equal in stone depth, reveal and cloth",
+   "there": "Side wall ashlar, window reveal with cloth",
+   "says": "Neither is richer: same relief, cracks and staining",
    "score": 100
   },
   {
@@ -136,8 +136,8 @@
     9.6
    ],
    "render": 1,
-   "there": "Plain chest stand-in on floor",
-   "says": "Chest and mat both not counted",
+   "there": "Plain box chest with a lid and two straps",
+   "says": "The chest is the game's own and left out by name; not counted",
    "score": null
   },
   {
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "Hearth blocks and posts, fire, pot on legs",
-   "says": "Kerb and floor equal; no ember or ash bed in the hearth, glare washes it out",
-   "score": 93
+   "there": "Hearth kerb blocks, uprights, fire, flagstones",
+   "says": "Kerb and floor as rich; fire and pot not counted",
+   "score": 98
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.4
    ],
    "render": 1,
-   "there": "Hearth blocks, pot, mats, bed foot, floor",
-   "says": "Blocks and floor equal; the wooden bench is absent, only a thin bar there",
-   "score": 88
+   "there": "Hearth blocks, flagstones, flat mats",
+   "says": "Kerb and floor as rich; bench, mats and bed not counted",
+   "score": 98
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Kerb, ashlar, floor",
-   "says": "Equal in kerb edges, ashlar relief and floor wear",
+   "there": "Stone kerb at the wall foot, ashlar, flags",
+   "says": "Neither is richer: same kerb, wall depth and growth",
    "score": 100
   }
  ],
- "whole_sha": "4cbeff1a8677feb6a64c4a5610426c1629a1b2841461932c613bcc4a9aca9c73"
+ "whole_sha": "9114d65b50db39796ad911480874554199610c66487c1f9854161cea1a5e6430"
 }

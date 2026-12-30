@@ -6,12 +6,12 @@
   "stair-street-1.jpg"
  ],
  "renders_sha": [
-  "5f6475bfd13bd4bb7ed46808968a55b17e3251b8ea45008264b0774e57de4136",
-  "2b8619e33d0338bc2e51ee9a3a5c98004676ad221120baebe498a1ce4066e101"
+  "90472fa10067c3f778b194306b5c56c16acaf58c2a5aef2f1b1ce77f5c1e0fec",
+  "6a43b9a1e4c1e689dff0b4a0fe747ca9d623fa587d01220a1060aab64cb88f7b"
  ],
  "whole": {
-  "says": "Study richer: trailing growth along roof edge and planters, weeds and ferns at joints and bases, a hearth seen at street level; our near bay is dark and bare and the stone paler and flatter",
-  "score": 88
+  "says": "The colonnade, frieze, wall and flags hold up. The planter side is far poorer: large smooth slabs with moss painted on in flat patches, no ivy or ferns growing on or between them, smooth bare soil, and open water beyond where the study has a full terrace. The cooking bays read dark and nearly empty.",
+  "score": 86
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     2.8
    ],
    "render": 1,
-   "there": "Coping, serpent frieze, trailing vines at the right, striped cloths",
-   "says": "Vines hang only at the far end; the near half of the roof edge is bare, and thin green streaks hang under the cloth",
-   "score": 90
+   "there": "Frieze, coping, hanging vine strings, striped cloth",
+   "says": "Study is fuller: a thick mat of growth lies on the coping and spills down; ours is separate thin flat strings, and the frieze paint looks smeared",
+   "score": 92
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Parapet, serpent frieze, thick trailing vines, striped cloth",
-   "says": "Equal in depth and growth; no roof awning here",
-   "score": 97
+   "there": "Parapet with frieze, striped cloth, heavy vines, fern",
+   "says": "Ours is as rich in edges, growth and material",
+   "score": 100
   },
   {
    "square": "A3",
@@ -48,7 +48,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Not counted: only sky and free-standing trees",
+   "says": "Sky and free-standing trees only, not counted",
    "score": null
   },
   {
@@ -57,7 +57,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "Not counted: only sky and far trees",
+   "says": "Sky and far trees only, not counted",
    "score": null
   },
   {
@@ -70,8 +70,8 @@
     6.3
    ],
    "render": 2,
-   "there": "Cooking bay with pillars, stone wall, frieze and lit hearth, seen from high and far",
-   "says": "Study richer: stone-ringed hearth, sharp coursed wall and carved pillar; our hearth is a plain box. Small crop, needs a closer render",
+   "there": "Hearth bay from above: fire on a stand, jars, barrel, washing on poles, stone wall, carved pillar",
+   "says": "Study richer: a stone-ringed hearth is built and the bay has a clear rail and depth; ours has a fire stand on bare floor with no stone ring",
    "score": 88
   },
   {
@@ -84,8 +84,8 @@
     8.2
    ],
    "render": 1,
-   "there": "Arcade pillars, coursed wall, door, firewood under the red awning",
-   "says": "Built work nearly equal; no creepers falling over frieze and pillars, bays dark and bare",
+   "there": "Pillars, stacked wood, mat, basket, fern, wall, under a red awning",
+   "says": "Stonework equal; the woodpile is identical smooth cylinders in a neat prism, and no vine curtains fall over this stretch of cornice as seen",
    "score": 93
   },
   {
@@ -98,9 +98,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Stone planter walls, lantern, pole frames, sparse grass",
-   "says": "Study richer: growth spills over the planter walls; ours are bare mossed blocks",
-   "score": 92
+   "there": "Stone lamp post, smooth planter walls, thin grass, bare awning frame far off",
+   "says": "Study richer: planters read as stepped, full beds with red awning and cloths behind; ours is broad bare slabs with flat moss patches and a far bare frame",
+   "score": 85
   },
   {
    "square": "B4",
@@ -112,9 +112,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Stone planter corner with capped block and grass",
-   "says": "Study richer: trailing leaves over the wall face and crisper block edges",
-   "score": 90
+   "there": "Planter corner of smooth blocks, grass and shrub, water",
+   "says": "Study richer in growth: ivy trails down the planter face; ours is bare smooth block with no trailing leaves",
+   "score": 82
   },
   {
    "square": "C1",
@@ -126,9 +126,9 @@
     9.6
    ],
    "render": 1,
-   "there": "Flagstones with mossy joints, pillar base, mat",
-   "says": "Flags good but paler and flatter; no ferns at the pillar base, no tufts",
-   "score": 92
+   "there": "Flagstones with mossy joints, woven mat, woodpile, pillar base",
+   "says": "Flags equal; no ferns or tufts at the pillar base or breaking the joints, and the light on the indoor floor shows no mat",
+   "score": 90
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Flagstones with mossy joints, pillar base",
-   "says": "Flags equal in form; almost no weeds growing in the joints",
-   "score": 92
+   "there": "Flagstones with moss joints, pole, grass tuft, lamp base",
+   "says": "Flags nearly equal in relief and cracks; far fewer weeds in the joints and along the fitting",
+   "score": 93
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     8.8
    ],
    "render": 1,
-   "there": "Planter walls of plain blocks and a lantern post",
-   "says": "Study richer: stepped block ends, mouldings, ferns and ivy in the gaps; ours are smooth slabs",
-   "score": 87
+   "there": "Lamp post on flags between large smooth planter slabs",
+   "says": "Study much richer: stepped moulded block ends, pitted stone, ferns in every gap, ivy; ours is plain rounded slabs with painted moss and nothing growing between",
+   "score": 78
   },
   {
    "square": "C4",
@@ -168,10 +168,10 @@
     9.8
    ],
    "render": 1,
-   "there": "Stone trough with soil, tall grass, shrub, palm",
-   "says": "Soil is a flat smooth sheet against litter; no ivy or moss over the near rim",
-   "score": 90
+   "there": "Stone trough with soil, shrub, tall grass, palm fronds",
+   "says": "Plants equal; soil is a flat smooth brown with no litter or clods, and no ivy or moss grows over the rim",
+   "score": 87
   }
  ],
- "whole_sha": "40ff0663f3acbbbf13e8ad777d329f19acaeb4760c5ec1c47d3dbc9c06fe4481"
+ "whole_sha": "c809a1589216d6fc8c7cd9ef780c688c0400a69954174dab47d8875121a2f47d"
 }

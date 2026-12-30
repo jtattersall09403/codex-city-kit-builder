@@ -1,17 +1,17 @@
 {
- "leave": "The hammocks: nobody holds one that a person can lie in. Papers pinned to the wall are the game's own maps. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: table, wares, casks, crates, bales, baskets, maps, cloaks, bedding, rugs, lanterns, flames.",
+ "leave": "The hammocks: nobody holds one that a person can lie in. Papers pinned to the wall are the game's own maps. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: table, wares, casks, crates, bales, baskets, maps, cloaks, bedding, rugs, lanterns, flames, barrel racks, peg boards, what stands in the niche.",
  "study_sha": "e7fc6861946afb21608d8ba21f6ee41c2ceecdac1a117b283d6ef2d7e2a88697",
  "renders": [
   "crocodile-light-6.jpg",
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "3288f2aeb86ac35ebc4906a3d4780bb283870f4d5b7935af51230e403253fce1",
-  "57abe0c81705ca402ba0305605150beed93b8866bf2ed396f7e53a85a27d1d0b"
+  "c848bce237303758664c4c006968ae22850d8fd2325e2774a1522b514dc10d62",
+  "5520327ab6b50487a8a707359724eceedb0e8864a453b3e92cee215d44ded250"
  ],
  "whole": {
-  "says": "study richer: ours left wall is darker and barer, a mossed slat rack reads as flat strips, the hoist has no pulley and the benches are bare upright slabs; ceiling, frieze, curb and floor are as rich",
-  "score": 92
+  "says": "The room itself (walls, ceiling, floor, shaft) is as rich; the cargo net and the hoist fitting in the middle of the view are stiffer and cruder than the study's",
+  "score": 94
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.5
    ],
    "render": 1,
-   "there": "painted glyph frieze, mouldings and ashlar behind a lantern",
-   "says": "as rich; faint tile grid across our glyph panels",
-   "score": 96
+   "there": "frieze, ashlar, lantern, beam end",
+   "says": "Study a little richer: its frieze keeps paint; ours on the left wall is grey and dim",
+   "score": 95
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "timber beam, joists, lintel, glyph frieze",
-   "says": "ours richer in structure; beam grain repeats in bands",
-   "score": 96
+   "there": "ceiling ribs, long timber beam, frieze",
+   "says": "Ours has more form; the beam grain is stretched and streaky",
+   "score": 97
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.2
    ],
    "render": 1,
-   "there": "beam with a pale ribbed block where the rope passes, rope, shaft, frieze",
-   "says": "study richer: it has a wooden pulley wheel with lashing; ours has a plain fluted cream block that reads as a placeholder, no wheel or lashing",
+   "there": "ceiling, frieze, beam with hoist fitting and rope",
+   "says": "Ceiling and frieze equal; study hoist far richer (strapped wheel, lashing): ours has a pale ribbed plug and a plain wooden box",
    "score": 88
   },
   {
@@ -66,8 +66,8 @@
     3.5
    ],
    "render": 1,
-   "there": "painted glyph frieze with mouldings, ceiling, large ashlar",
-   "says": "equal or richer: relief, colour, moss",
+   "there": "frieze, ceiling, wall blocks",
+   "says": "Equal in carving, paint and block relief",
    "score": 100
   },
   {
@@ -80,9 +80,9 @@
     7.0
    ],
    "render": 1,
-   "there": "ashlar wall, long mossed slats of a rack, table and stool",
-   "says": "study richer: ours rack is flat green strips with smeared texture and no visible fixing; wall behind is lumpy and near black",
-   "score": 82
+   "there": "wall, table, stool, mossy slat rack",
+   "says": "Wall equal; the rest are stand-ins",
+   "score": 97
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.7
    ],
    "render": 1,
-   "there": "niche with stone frame, a glowing block inside, peg board, empty hook rail, sack",
-   "says": "study richer: ours niche holds no statuettes or cups, only a bare glowing light; hook rail hangs empty where study has blades and cloak",
-   "score": 85
+   "there": "niche frame on wall, stand-ins, net edge",
+   "says": "Study richer: a deep dark recess; ours is a shallow lit frame with flat wall behind, reads as a window surround",
+   "score": 93
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.6
    ],
    "render": 1,
-   "there": "cargo net with block-shaped goods, low stone slabs along the wall, bowl",
-   "says": "study richer: ours bench is bare thin upright slabs with gaps and no seat; goods in the net are identical dark blocks; two small pale lozenges sit odd on the wall",
-   "score": 82
+   "there": "hanging net of blocks, slab bench, fire bowl edge",
+   "says": "Study richer: heavy sagging knotted net and a thick seated bench; ours a symmetrical wire-like balloon and a row of thin blank slabs",
+   "score": 85
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     6.8
    ],
    "render": 1,
-   "there": "fire bowl on stone pedestal, ashlar wall",
-   "says": "as rich; bowl rim burns out to flat white",
+   "there": "fire bowl on pedestal, ashlar wall",
+   "says": "Wall equal; study bowl has embers and a rounder lip, ours a faceted bowl with a blank white top",
    "score": 96
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstone floor with moss, slat rack foot, rug",
-   "says": "floor as rich",
-   "score": 96
+   "there": "flagstones, rug, rack",
+   "says": "Flagstones equal",
+   "score": 100
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.6
    ],
    "render": 1,
-   "there": "shaft curb with moss, worn flagstones",
-   "says": "equal in form, material and wear",
+   "there": "shaft curb, flagstones",
+   "says": "Equal or richer",
    "score": 100
   },
   {
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "shaft curb, mossed flagstone joints, wet shine",
-   "says": "equal in form, material and wear",
-   "score": 100
+   "there": "shaft curb, mossy flagstones",
+   "says": "Equal; study wet shine slightly stronger",
+   "score": 97
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, bed, chair back",
-   "says": "floor as rich; a few flat plain greenish slabs by the wall behind the bed",
-   "score": 95
+   "there": "flagstones, bed, chair",
+   "says": "Flagstones equal; bedding is a stand-in",
+   "score": 100
   }
  ],
- "whole_sha": "385a36a6b130a816f06ca5f4e6bcc10762503411bd3028ac539d9d05ba93b96e"
+ "whole_sha": "43142c3212521ee594c91f4a90780026361c6b8c418960f3541cc54ade24bdd7"
 }

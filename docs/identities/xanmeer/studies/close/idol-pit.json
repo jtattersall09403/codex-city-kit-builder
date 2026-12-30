@@ -8,14 +8,14 @@
   "idol-pit-9.jpg"
  ],
  "renders_sha": [
-  "80d7a1905ddf14e8e0054188a646775ce63167cbec6983f760aae0445389ce49",
-  "993d6f3caa5208ef6c98bbfb71098f8e7b31eec704507b09f2773484b8061c7c",
-  "4b690e0eb515aa340165706717bb2ad18e8d842e7194cddda2622490ec0639c9",
-  "fa8ac7b60d85ad4b72befda818dbdd5f1a15c8ea03a5a0c22642645fb709a5ab"
+  "5513700c50c95a2fb6d8957e71ac2a630330df5c6d17aa55c09516128cb2fe54",
+  "1eb5bd4c68215ff2d265adf1d7ac67604e55f9da6e80a93f29813cb188f7c795",
+  "41c95d99196309ed73bc60aada3dcbfe92a4aebbfc31daf9b4046e5d88ec5d1c",
+  "044bf943e32e9b3c45aa35cc5bc0682b602b97d21eeb56ef4b80b5b5eb150b7f"
  ],
  "whole": {
-  "says": "study richer: ours is paler and flatter in the pit; walls read as an even grid of flat slabs with painted streaks where study has eroded, chiselled rock; fewer ladders and long ivy curtains; idols and crane are as rich or richer",
-  "score": 92
+  "says": "Idols, crane, stair and paving are as rich; the pit's walls read as flat repeating slabs, the ledge camps are nearly bare and the far view is washed out",
+  "score": 90
  },
  "squares": [
   {
@@ -28,8 +28,8 @@
     3.7
    ],
    "render": 1,
-   "there": "seated crocodile idol with disc and headdress band",
-   "says": "equal or richer: scales, teeth, moss",
+   "there": "seated idol with disc and headdress band",
+   "says": "Equal or richer: scales, joints, moss",
    "score": 100
   },
   {
@@ -42,8 +42,8 @@
     3.8
    ],
    "render": 1,
-   "there": "two idols, one holding a bowl",
-   "says": "equal or richer in modelling and wear",
+   "there": "two idols, one with bowl",
+   "says": "Ours richer in scales, joints and moss",
    "score": 100
   },
   {
@@ -57,7 +57,7 @@
    ],
    "render": 1,
    "there": "broken idol and bowl idol",
-   "says": "equal or richer in modelling and wear",
+   "says": "Equal; the study smoke is not counted",
    "score": 100
   },
   {
@@ -70,8 +70,8 @@
     4.2
    ],
    "render": 1,
-   "there": "timber crane with treadwheel, lashings, hook and hung block",
-   "says": "equal or richer: lashings, hook, block",
+   "there": "treadwheel crane with lashings, hook and block",
+   "says": "Ours richer in timber grain and rigging",
    "score": 100
   },
   {
@@ -84,9 +84,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wall corner, idol legs, hanging roots and ivy, fallen block on the walk",
-   "says": "study a little richer: carved bands on the legs; ours roots are smooth bare tubes that read as poles or pipes",
-   "score": 92
+   "there": "wall corner, idol legs, block, roots, plants",
+   "says": "Study a little richer: rough cut wall with deeper relief and ivy; ours roots are smooth bare poles",
+   "score": 93
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     7.2
    ],
    "render": 1,
-   "there": "walled ledges, idol legs, plank door, striped awning, a few blocks and a bench",
-   "says": "study richer: eroded wall faces and ivy curtains over the lower wall; ours wall is flat even blocks with slanted paint streaks and bare",
-   "score": 88
+   "there": "ledge wall, striped awning, door, small table, blocks",
+   "says": "Study far fuller: awning camp, drying rack, ivy trails; ours long bare runs of thin flat coursed slabs",
+   "score": 85
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     7.0
    ],
    "render": 1,
-   "there": "awning camp with fire on the ledge, a ladder, door, walls, hanging roots",
-   "says": "study richer: two sturdy ladders, rough chiselled rock, trailing ivy; ours one thin faint ladder and flat slab walls",
-   "score": 88
+   "there": "red awning with fire, door, ladder, ledges",
+   "says": "Study fuller: two more ladders, rack, frame, hung washing, rock-cut relief; ours ledge and lower court nearly empty, wall flat",
+   "score": 85
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     7.3
    ],
    "render": 1,
-   "there": "terraced walls, stair with balustrades, ivy on the lower ledge",
-   "says": "stair equal; study richer: ivy hangs from the upper wall and the rock is eroded and uneven; ours upper wall is a bare grid of thin flat slabs",
-   "score": 88
+   "there": "terraced ashlar walls, stair, ivy",
+   "says": "Study richer in wall relief and long hanging ivy; ours walls are flat slabs in repeating strips with short clumped growth, pale",
+   "score": 90
   },
   {
    "square": "C1",
@@ -140,9 +140,9 @@
     10
    ],
    "render": 1,
-   "there": "flagged walks, broken wall edge, fallen block, plants",
-   "says": "equal in relief, material and growth",
-   "score": 100
+   "there": "flagged walkways, wall edge, block",
+   "says": "Equal in flag edges, wear and moss",
+   "score": 98
   },
   {
    "square": "C2",
@@ -154,9 +154,9 @@
     9.4
    ],
    "render": 1,
-   "there": "pit wall with vines, curb, ladder, walk above",
-   "says": "study a little richer: long stemmed vines and crisp wall relief; ours wall is hazy and flat, ladder faint; water not counted",
-   "score": 90
+   "there": "pit wall, ladder, plants, ledge",
+   "says": "Study richer: long vines with stems and rough cut face; ours wall flat and hazy, growth a short fringe, little on the ledge",
+   "score": 88
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     9.6
    ],
    "render": 1,
-   "there": "fallen blocks and idol pieces in the pit, near flagstones",
-   "says": "flags as rich; blocks in the pit washed out, ours has no ladder",
-   "score": 96
+   "there": "fallen idol pieces and blocks in pit, near flags",
+   "says": "Study blocks read crisper with deeper shade; ours hazy, faint and low in contrast; flags equal",
+   "score": 92
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     10
    ],
    "render": 1,
-   "there": "near flagstones and the stair foot",
-   "says": "equal; study's small block stack by the stair is not in ours",
-   "score": 96
+   "there": "near flagstones, stair foot",
+   "says": "Flags and stair equal; the study block stack is absent from this view",
+   "score": 95
   }
  ],
- "whole_sha": "560be961d41098e299df96b24a509ec81bee9d76132ad389c6800acbacb57889"
+ "whole_sha": "d192e293c6f71e586558336ed6e548b3abdf4f71e35c4e92f212b869d35c0365"
 }

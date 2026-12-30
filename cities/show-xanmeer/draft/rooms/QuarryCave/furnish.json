@@ -107,7 +107,7 @@
    "lock": 1,
    "must": true,
    "pose": [
-    2.028,
+    2.364,
     0.418,
     0.0,
     3.1416
@@ -185,7 +185,7 @@
    "why": "washing",
    "pose": [
     0.228,
-    0.875,
+    0.407,
     0.0,
     1.5708
    ],
@@ -215,7 +215,7 @@
    "put": {
     "against": "n",
     "in": "zone:A",
-    "along": 0.94
+    "along": 0.885
    },
    "goods": "stores",
    "owner": "the household",
@@ -227,10 +227,10 @@
     "_ResourcePack.esl:00011A",
     "_ResourcePack.esl:000118"
    ],
-   "wide": 1.15,
+   "wide": 1.0,
    "pose": [
-    8.081,
-    5.49,
+    7.7,
+    5.476,
     0.0,
     0.0
    ]
@@ -246,8 +246,8 @@
    },
    "why": "for the sledge",
    "pose": [
-    0.66,
-    0.164,
+    0.625,
+    0.166,
     0.0,
     3.1055
    ],
@@ -385,7 +385,8 @@
    "why": "one bowl and the face of a small god",
    "items": [
     "ArgonianLakeHouse.esl:00000C",
-    "King of the Murkmire.esp:19DFC9"
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:07EBC2"
    ]
   },
   {
@@ -493,7 +494,7 @@
    "why": "what he takes off at night",
    "pose": [
     8.986,
-    1.715,
+    1.869,
     0.0,
     4.7124
    ],
