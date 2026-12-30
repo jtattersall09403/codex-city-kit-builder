@@ -108,7 +108,7 @@ def ground(seed, base, dark, pale, metres=4., n=2048, stones=620, threads=330, c
 def dug(base=(104, 78, 54), dark=(62, 47, 35), pale=(138, 108, 76), seed=31, **k):
     """The wall of a dug room, a bank, a grave's side."""
     C, H, s = ground(seed, base, dark, pale, **k)
-    return (*field.develop(C.clip(0, 1).astype("f4"), H.astype("f4"), s, 4., "plaster", .30), 4., None)
+    return (*field.develop(C.clip(0, 1).astype("f4"), H.astype("f4"), s, 4., "plaster", .14), 4., None)
 
 
 def trodden(base=(108, 86, 64), dark=(70, 55, 42), pale=(136, 112, 82), seed=37):
@@ -143,7 +143,7 @@ def limewash(wash=(206, 192, 160), old_=(176, 152, 112), daub=((128, 98, 68), (8
     C = C*(1-.72*line)[..., None]*(1-.10*np.clip(soft, 0, 1))[..., None]
     C = field.mix(C, lin((226, 216, 190)), .55*lip)
     C = field.mix(C, under*(.80-.35*np.clip(gaussian_filter(1-gone, 9)*2, 0, 1))[..., None], gone)
-    h = .014*big+.0006*brush+.0005*fine+.0002*grit+.0040*mid-.0075*line+.004*lip-.0025*old+.0035*soft
+    h = .014*big+.0006*brush+.0005*fine+.0002*grit+.0015*mid-.0075*line+.004*lip-.0025*old+.0035*soft
     h = h*(1-gone)+(hu*.8-.020)*gone
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.10+.03*big).clip(.03, .3).astype("f4"), 4., "plaster", .22), 4., None)
 
