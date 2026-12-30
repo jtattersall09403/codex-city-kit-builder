@@ -58,3 +58,14 @@ def test_nothing_hangs_past_an_open_end():
     H.port((0, 0, 0), (-1, 0), 'walk').port((4, 0, 0), (1, 0), 'walk').way([(0, 0, 0), (2, 0, 0), (4, 0, 0)], 'walk')
     V = H.cut(900)
     assert V.V[V.T].mean(1)[:, 0].min() > -.8 and V.V[V.T].mean(1)[:, 0].max() < 4.8
+
+
+@pytest.mark.parametrize("make", ("way", "shelf"))
+def test_a_long_slope_has_no_step(make):
+    """A line is carved by lengths; where one length ends the floor goes on as it was."""
+    H = hollow.Hollow((-2, -4, -3), (22, 4, 11), hollow.Rock(out=0., join=0., rough=0., sway=0.), h=.2)
+    line = [(0, 0, 6.), (10, 0, 3.), (20, 0, 0.)]
+    H.way(line, (3., 3.)) if make == "way" else H.way(line, (5., 6.)).shelf([(x, y, z+.6) for x, y, z in line], 2.4, thick=.8)
+    H.cut(4000)
+    z = np.array([H.drop((x, 0., 7.6-.3*x)) for x in np.arange(2., 18., .4)])
+    assert np.abs(np.diff(z)).max() < .3
