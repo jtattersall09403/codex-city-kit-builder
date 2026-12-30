@@ -434,6 +434,7 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
             if not t.flat and t.lo < a[2] + HEADWAY - .05 and t.hi > a[2] + .02 and t.plan.intersects(way):
                 say(i, 'it stands in the way in from a door')
     filled = {r['put'].get('fills') for r in rows if r.get('put')}
+    built_berths = {q['id'] for q in record.get('reserves') or [] if q.get('built') and q['role'] in ('berth', 'watch bunk')}
     spots = {'the room': (arrive[0], .45), **{f'door {n + 2}': (a, .45) for n, a in enumerate(arrive[1:])},
              **{k: (p, .55 if k in filled else .45) for k, p in (record.get('checks') or {}).items()},
              **{q.get('id') or q['role']: (q['position'], .45) for q in record.get('reserves') or [] if q['role'] == 'wake'},
@@ -496,8 +497,8 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
                     low = z + .3 - np.median(world.cast(np.column_stack((xs, np.full(len(xs), z + .3))), [0, 0, -1]))
                     if o.on and not base and z - 1. < low < z:      # a pot in a hearth, a thing on a ledge: used from the floor before it
                         pass
-                    elif k['kind'] == 'bed' and 'fills' in (o.row.get('put') or {}) and z - .5 < low < z:      # a berth built up off the floor: he climbs in from below it
-                        pass
+                    elif k['kind'] == 'bed' and (o.row.get('put') or {}).get('fills') in built_berths and z - .5 < low < z:
+                        pass                           # a built bunk is climbed into from below
                     elif abs(low - z) > .15:
                         by = f'the floor there is {abs(z - low):.2f} m {"lower" if low < z else "higher"}'
                     elif not floors.stepped([*xy, z]):
