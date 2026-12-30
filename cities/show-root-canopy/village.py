@@ -126,8 +126,18 @@ def recentre(m, c):
     return mesh.Mesh().add(m, (-c[0], -c[1], 0))
 
 
-def far(P, rows, key="FarTrunk"):
-    """Plain trees of the swamp, two shapes of them, turned and turned about."""
+def far(P, rows, key="FarTrunk", ring=11):
+    """Plain trees of the swamp, two shapes of them, turned and turned about: those asked for, and `ring` more behind them that close the view in, never between the eye that arrives and the place."""
+    g = rk.rng(sum(map(ord, P.scene)))
+    rows = list(rows)
+    for i in range(200):
+        if ring <= 0:
+            break
+        a, r = g.uniform(-.35, math.pi+.35), g.uniform(31, 41)
+        x, y = r*math.cos(a), r*math.sin(a)
+        if all(math.hypot(x-u, y-v) > 7.5 for u, v, _ in rows):
+            rows.append((x, y, g.uniform(0, 6.28)))
+            ring -= 1
     for i, (x, y, a) in enumerate(rows):
         k = f"{key}{i % 2}"
         if k not in P.P:

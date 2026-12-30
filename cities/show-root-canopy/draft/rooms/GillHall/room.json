@@ -548,6 +548,28 @@
    "turn": 0.0,
    "scale": 1,
    "what": "the bedroom behind it"
+  },
+  {
+   "id": "show-root-canopy/dbe14c4f73659a48",
+   "key": "ARGRcnHallCaps",
+   "mesh": "ARGRcnHallCaps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    10.4,
+    -0.5
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    10.4,
+    -0.5
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "the lamp caps that have spread"
   }
  ]
 }

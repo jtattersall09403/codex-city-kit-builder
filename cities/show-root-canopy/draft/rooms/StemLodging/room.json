@@ -279,6 +279,54 @@
     1.2
    ],
    "built": false
+  },
+  {
+   "id": "crate-b-spot",
+   "role": "store",
+   "position": [
+    1.747,
+    2.1,
+    0.0,
+    2.3562
+   ],
+   "extent": [
+    0.46,
+    0.36,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "cask-spot",
+   "role": "store",
+   "position": [
+    2.242,
+    1.365,
+    0.0,
+    2.3562
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-a-spot",
+   "role": "store",
+   "position": [
+    -1.577,
+    -2.171,
+    0.0,
+    5.4978
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
   }
  ],
  "fires": [

@@ -198,7 +198,7 @@ def stake(h=2.4, seed=1, old=.5):
             z += [z[-1]+.02, z[-1]+d*1.4]
             R += [r*.80, r*.92]
         r *= .975
-    n = 9
+    n = 14
     th = np.linspace(0, 2*math.pi, n+1)
     z, R = np.array(z), np.array(R)
     lean = g.uniform(-.03, .03, 2)

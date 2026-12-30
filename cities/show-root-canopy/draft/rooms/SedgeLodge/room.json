@@ -156,7 +156,72 @@
   }
  ],
  "serves": [],
- "reserves": [],
+ "reserves": [
+  {
+   "id": "nest-a-spot",
+   "role": "store",
+   "position": [
+    2.3,
+    2.42,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "nest-b-spot",
+   "role": "store",
+   "position": [
+    2.86,
+    2.44,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.46,
+    0.46,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "urn-spot",
+   "role": "store",
+   "position": [
+    -2.35,
+    2.2,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.95,
+    0.8,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "mat-loom-spot",
+   "role": "store",
+   "position": [
+    -2.35,
+    0.15,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    1.1,
+    1.2
+   ],
+   "built": false
+  }
+ ],
  "fires": [
   {
    "id": "lamp-0",

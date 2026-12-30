@@ -7,6 +7,10 @@ from PIL import Image
 
 from place import CITY, HERE, ROOT
 
+DRAFT = HERE/"draft/seen.json"
+before = {r["picture"].split("/")[-1]: r for r in json.loads(DRAFT.read_text())} if DRAFT.exists() else {}          # what a reader said of the last picture of each view stays beside the new one
+how = " ".join(sys.argv[1:])          # what was done since, in a sentence
+
 out = HERE/"progress/pictures"
 out.mkdir(parents=True, exist_ok=True)
 for s in json.loads((HERE/"scenes.json").read_text())["scenes"]:
@@ -22,3 +26,12 @@ for s in json.loads((HERE/"scenes.json").read_text())["scenes"]:
         r = subprocess.run(a+["--what", v["name"]], capture_output=True, text=True)
         if r.returncode:
             print(p.name, (r.stdout+r.stderr).strip()[-300:])
+rows = json.loads(DRAFT.read_text())
+for r in rows:
+    r["picture"] = f"cities/{CITY}/progress/pictures/"+r["picture"].split("/")[-1]
+    o = before.get(r["picture"].split("/")[-1])
+    if o and o.get("read") and how:
+        r["was"] = o.get("was", [])+[dict(picture=o["picture"].split("/")[-1], read=o["read"], says=o.get("says", ""), cured=how)]
+    elif o and o.get("was"):
+        r["was"] = o["was"]
+DRAFT.write_text("[\n"+",\n".join(json.dumps(r, ensure_ascii=False) for r in rows)+"\n]\n")

@@ -179,7 +179,11 @@ class Cell:
             for j in range(8):
                 if (j-k) % 8 >= n:
                     d, t = s.dirs(j)
+                    A_ = np.linspace((j-.5)*E8, (j+.5)*E8, 3)          # a wedge, as it is drawn: a box would stand out into the stair's well
+                    M.hull(np.array([(q*math.cos(u), q*math.sin(u), v) for u in A_ for q in (s.ri-.03, s.a/math.cos((u-j*E8) if abs(u-j*E8) < .5 else 0)+.05) for v in (z, z-.40)]))
+                    n_ = len(M.boxes)
                     s.box(d*(s.ri+s.a)/2+(0, 0, z-.20), (s.a-s.ri+.1, s.L, .40), j*E8)
+                    del M.boxes[n_:]          # the furnishing check reads a box; the game gets the wedge
             d, t = s.dirs(k)
             b = -(.5-.30*n)*s.L if False else None
             a0 = (k-.5)*E8

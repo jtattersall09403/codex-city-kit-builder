@@ -136,7 +136,7 @@
   "sig": "STAT",
   "obnd": [
    -221,
-   -222,
+   -245,
    -115,
    216,
    220,
@@ -148,7 +148,7 @@
   "sig": "STAT",
   "obnd": [
    -221,
-   -222,
+   -245,
    -114,
    220,
    219,
@@ -519,7 +519,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnRooStake1.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
+   -12,
    -22,
    -42,
    22,
@@ -531,7 +531,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnRooStake2.nif",
   "sig": "STAT",
   "obnd": [
-   -11,
+   -12,
    -12,
    -42,
    24,
@@ -724,7 +724,7 @@
   "sig": "STAT",
   "obnd": [
    -241,
-   -242,
+   -249,
    -112,
    236,
    239,
@@ -1293,6 +1293,18 @@
    201,
    202,
    251
+  ]
+ },
+ "ARGRcnHallCaps": {
+  "model": "Argonia\\RootCanopy\\ARGRcnHallCaps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -301,
+   -330,
+   -3,
+   358,
+   331,
+   61
   ]
  },
  "ARGRcnFalLongTrunk": {

@@ -121,6 +121,9 @@ def treads(M, path, wide=1.25, seed=2, rise=.24, r=0., stock=None):
             Y = np.stack([X[e], X[e]+f*sgn*.055-(0, 0, .07), X[e]+f*sgn*.02-(0, 0, .20)])
             NN = np.stack([np.broadcast_to(unit(f*sgn*.4+(0, 0, 1.)), X[e].shape), np.broadcast_to(f*sgn, X[e].shape), np.broadcast_to(unit(f*sgn-(0, 0, .8)), X[e].shape)])
             sheet(M, STRAND, Y, np.stack([np.broadcast_to(u/2.4+a*.17, (3, n)), np.broadcast_to(np.array([0, .04, .1])[:, None]+a*.23, (3, n))], -1), NN, LIVE*g.uniform(.7, .95))
+        for e, sgn in ((0, -1), (-1, 1)):          # its two sawn ends
+            Y = np.stack([np.stack([X[0, e], X[1, e]]), np.stack([X[0, e], X[1, e]])-(0, 0, .20)-side*sgn*.04])
+            sheet(M, HEART, Y, np.stack([np.stack([[0, d], [0, d]]), np.stack([[0, 0], [.2, .2]])], -1)/2.4+a*.17, np.broadcast_to(side*sgn, Y.shape), .8)
         M.hull(np.array([[*(c+side*i*w/2+f*j*d/2)[:2], v] for i in (-1, 1) for j in (-1, 1) for v in (top, top-.22)]))
         out.append((c+(0, 0, top), f))
     return out

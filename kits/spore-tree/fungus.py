@@ -44,7 +44,7 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     s = np.r_[0, np.cumsum(np.hypot(np.diff(q)*R, np.diff(z)))]
     rep = max(2, round(2*math.pi*R*.62/3.))
     U = np.stack([np.broadcast_to(a[None]/(2*math.pi)*rep, X.shape[:2]), np.broadcast_to(s[:, None]/3., X.shape[:2])], -1)
-    tone = np.array([1.15, 1.1, 1.0, .95, .95, 1., 1.1, 1.25, 1.35, 1.2])
+    tone = np.array([.95, .90, .82, .76, .74, .78, .88, 1.05, 1.2, 1.05])
     sheet(M, CAP, X, U, N, np.repeat(np.broadcast_to(tone[:, None], X.shape[:2])[..., None], 3, -1)*np.array([1, .95, .9]))
     # gills: a skin folded from the lip in to the stem
     m = folds*3 if folds*3 % 2 == 0 else folds*3+1
