@@ -5,11 +5,11 @@
   "trunk-house.jpg"
  ],
  "renders_sha": [
-  "6864b248f2822a47bc477a7e9ffd7ce5c84332024d83798cacdb19278ef74d6a"
+  "dda33e07ee0b2b72041405b98136819ba074395cce8f91a8b90203de2604dd03"
  ],
  "whole": {
-  "says": "close in layout and fittings; study richer: rippled deep-grained walls, furry pelts, window, filled shelves, woven mats, straw litter, stair newel rail; ours flatter wall, flat hides, sparser",
-  "score": 85
+  "says": "study richer: hung pelts with fur, window, full shelf with hanging fish and herbs, straw, vines on posts; ours flat stiff hides in frames, no window, sparse shelf, flat-cut pelt rug, clean floor. Beams, stair, table and stools equal",
+  "score": 81
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.2
    ],
    "render": 1,
-   "there": "beams, plank wall",
-   "says": "study slightly richer: rippled wavy wall grain with depth, bows; ours flat fine streaks, beams equal",
-   "score": 88
+   "there": "beams, plank wall, post",
+   "says": "study richer: wall with knots, gaps and lashed fittings; ours one even streaked grain with little relief; beams equal",
+   "score": 80
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "hatch rim, beams, hide shield, lantern",
-   "says": "study richer: rope-bound braided hatch rim, stitched leather shield edge; ours plain rim, shield a smooth faceted pale shell",
-   "score": 84
+   "there": "ceiling, hatch rim, beams, hide shield, lantern",
+   "says": "study richer: rope bound along the hatch rim, stitched worn shield; ours thin bare rim, shield plain pale faceted",
+   "score": 74
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "hatch, beams, lantern",
-   "says": "study richer: stitched rim, hanging vines on post; ours plain rim edge; beams and lantern equal",
-   "score": 92
+   "there": "hatch rim, beams, lantern, hanging pole",
+   "says": "study richer: stitched hatch edge, twisted vines on the post; ours bare rim strip, no vines; beams and lantern equal",
+   "score": 81
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.4
    ],
    "render": 1,
-   "there": "stair, beams, supports",
-   "says": "equal in form and wear",
+   "there": "stair underside, beams, struts",
+   "says": "nearly equal: same build and wood; ours as rich",
    "score": 96
   },
   {
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "tool rail, hearth back, post",
-   "says": "study a little richer: rippled wall, bow, hung basket; ours tool rail fair, wall flat (pole rack left out)",
-   "score": 86
+   "there": "tool rail, hearth back, post, pot",
+   "says": "study richer: strung bow, hung basket, knotted twisted post, bowls on the hearth back; ours a good tool rail on an otherwise bare wall (pole rack left out)",
+   "score": 76
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "shelves, bottles, pots, basket",
-   "says": "study far richer: framed window with branch surround, hung baskets, bundles; ours two plain shelves on bare wall, no window",
-   "score": 76
+   "there": "two shelves, crockery, pot, basket, hung line",
+   "says": "study richer: barred window framed in bent wood, hung baskets and holder; ours no window, no hung basket, plain shelves",
+   "score": 68
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "shelf unit with pots, candle",
-   "says": "study richer: shelves full of baskets, hanging fish and herbs, rolls, vines on post; ours shelves half empty, small pots",
-   "score": 72
+   "there": "woven-back shelf, jars, baskets, hung bundles above",
+   "says": "study richer: shelf packed with baskets and rolls, hanging fish and herbs, vines beside; ours sparse shelves, nothing hung on them, a candle flame glare on the middle shelf, no vines",
+   "score": 66
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "two frames with hides, mats, herbs",
-   "says": "study far richer: furred pelts with shape and colour, herb bunch, basket; ours flat orange cut-outs, plain tubes",
-   "score": 66
+   "there": "two stretched hides in frames, rolled mats, bundles",
+   "says": "study far richer: furred pelts with shaped edges, leafy herb bunch, hung basket; ours flat brown sheets with no fur or thickness",
+   "score": 62
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "hearth, tray, mat",
-   "says": "study richer: embers and glow, woven rush mat, mortar with pestle; ours dead pebbles on tray, mortar absent, smooth block",
-   "score": 74
+   "there": "clay hearth with round lumps, mat corner",
+   "says": "study richer: worn clay, glowing embers, bowl with spoon, mortar; ours sharp clean clay blocks, pale round lumps and no embers, no mortar (loose pots not counted)",
+   "score": 68
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.6
    ],
    "render": 1,
-   "there": "trunk table, stool, rug",
-   "says": "study slightly richer: two woven mats and furry pelt under table; ours one mat edge, flat dark patch",
-   "score": 88
+   "there": "stool, trunk table, mat, floor",
+   "says": "nearly equal: stool, trunk and boards as good; study pelt under the table has fur, ours a dim flat patch",
+   "score": 90
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "table, stool, boards",
-   "says": "study slightly richer: strewn straw and furred pelt; ours few straws, flat hide",
-   "score": 90
+   "there": "stool, table, boards, pelt edge",
+   "says": "nearly equal: study has more straw and a furred pelt",
+   "score": 91
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.8
    ],
    "render": 1,
-   "there": "hide rug, rolls, basket",
-   "says": "study richer: furred pelt with ragged pale edge, straw litter, log newel post and rail; ours flat brown sheet, no post, bare boards",
-   "score": 62
+   "there": "flat pelt rug, rolled mats, basket",
+   "says": "study richer: furred pelt with ragged edge, straw litter, log newel post and rail; ours flat hard-cornered brown sheet, clean boards, no newel",
+   "score": 55
   }
  ],
- "whole_sha": "17917ea7a68d94c0e4d275e2abf5582683f3385a305e89bf842d2bfc712a20f1"
+ "whole_sha": "6b9947ac3f7ef810bcd421899feaaac359d4949b7c2107c01af12f581e040d8f"
 }

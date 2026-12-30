@@ -5,10 +5,10 @@
   "hung-guest.jpg"
  ],
  "renders_sha": [
-  "56ef761242f861193febd69287d9b2f1b2e79d3306283d82ae63ed8807bf559a"
+  "309b74e2e40c847249d8bcc64532b8d55ced75e84e4ff985000f33bff8cc1b8e"
  ],
  "whole": {
-  "says": "study richer: finer mossy wicker, cross-lashed joints, fuller herbs, fine-mesh hammock; ours coarser uniform weave, flat leaf bundles",
+  "says": "study richer: finer mossy wicker, cross-lashed joints, fuller herbs, fine-mesh hammock; ours coarse uniform weave, flat leaf bundles, flat hide over the bed",
   "score": 84
  },
  "squares": [
@@ -22,9 +22,9 @@
     3
    ],
    "render": 1,
-   "there": "mossy-tint wicker, two leaf bundles, posts, hammock end",
+   "there": "wicker, two herb bunches, lashed ribs, hammock end",
    "says": "study finer rods, moss, flowering herbs with stems; ours coarse thick rods, flat leaf cards",
-   "score": 78
+   "score": 80
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.5
    ],
    "render": 1,
-   "there": "hammock, laced window, lantern",
-   "says": "study fine net mesh, finer lacing; ours coarse rope lattice on a flat dark slab",
-   "score": 82
+   "there": "hammock, laced window, lantern, herbs",
+   "says": "study fine net mesh and wound lacing; ours coarse rope lattice over a flat dark slab, flat zigzag",
+   "score": 81
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.5
    ],
    "render": 1,
-   "there": "window, lantern, two bundles, bead mobile",
-   "says": "study wound lacing, shaped shells, green herbs; ours faceted beads, drawn zigzag, brown thin bundles",
+   "there": "lantern, window, two bunches, charm strings",
+   "says": "study shaped shells, wound lacing, green herbs; ours faceted beads, drawn zigzag down the pane, dull brown bundles",
    "score": 84
   },
   {
@@ -64,9 +64,9 @@
     3.8
    ],
    "render": 1,
-   "there": "curved post, wicker, straw bundles, rope ring",
-   "says": "study moss, thick twine lashings, finer rods; ours coarse rods, sharp leaf cards",
-   "score": 80
+   "there": "ribbed post, herbs and straw bundles, rope ring",
+   "says": "study moss, thick twine lashings, finer rods; ours thin lashings, coarse rods, hard-edged leaf and straw cards",
+   "score": 82
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wicker wall and post under hammock",
-   "says": "study cross lashings at every rail, moss; ours few lashings, smooth rods (window left out)",
-   "score": 80
+   "there": "wicker wall and post under the hammock (window left out)",
+   "says": "study cross lashings at every rail, moss; ours almost no lashings, smooth uniform rods",
+   "score": 81
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "laced window, bed head, wicker",
-   "says": "nearly equal; study wound rope lacing and lashed joints, ours flat black zigzag",
-   "score": 84
+   "there": "laced window, bed head, pillow, bench post",
+   "says": "near; study wound rope lacing and lashed joints, ours flat black zigzag",
+   "score": 86
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.4
    ],
    "render": 1,
-   "there": "bed with pillow and hide cover",
-   "says": "study neat stitched padding and folded cloth; ours flat jagged hide sheet hovering over the frame, smooth cushions",
-   "score": 76
+   "there": "bed with cream pad, red pad and hide",
+   "says": "study neat stitched padding and folded cloth; ours flat jagged hide sheet with ragged card edge standing over the frame, smooth red slab",
+   "score": 74
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "wicker, post, shelf with two cups",
-   "says": "study thick lashings on post; ours none visible, cups plain; cloak and satchel left out",
-   "score": 80
+   "there": "post, wicker, straw bundles, rope ring, shelf with cups",
+   "says": "study thick lashings on the post; ours almost none; cloak and satchel left out",
+   "score": 81
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     9.5
    ],
    "render": 1,
-   "there": "wicker, post, floor, plain box with two hoops",
-   "says": "wall and floor nearly equal; the box is a stand-in for the chest, not counted",
+   "there": "wall, post and floor (chest stand-in not counted)",
+   "says": "near equal; study wicker finer",
    "score": 90
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "planks and patterned mat",
-   "says": "ours richer mat weave; floor equal (dappled light not counted)",
-   "score": 100
+   "there": "patterned woven mat, planks, bench leg",
+   "says": "ours richer in weave relief, pattern and bound edge; the study mat is a flat print",
+   "score": 96
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "bench, planks, patterned mat",
-   "says": "ours equal or richer",
-   "score": 100
+   "there": "patterned mat, bench, planks",
+   "says": "ours richer in weave relief, pattern and bound edge; the study mat is a flat print",
+   "score": 97
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "three-leg stool, wicker, post",
-   "says": "study stool rounder with worked rim and grain, lashed post; ours twelve-sided top, blurred texture; dishes are loose",
+   "there": "three-legged stool",
+   "says": "study round top with worked rim and grain, lashed post; ours twelve-sided top, blurred texture (dishes are loose)",
    "score": 80
   }
  ],
- "whole_sha": "f38cdb41a4d02b32d4bc1fbbe189413930bf384439b3eeb905f856d0e04c0a8c"
+ "whole_sha": "ba1976cdf0f3c33db1939bdb3f5222d868d5bbebd02fe1e8b22484a0195fde47"
 }

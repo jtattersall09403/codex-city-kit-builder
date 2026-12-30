@@ -5,11 +5,11 @@
   "hung-family.jpg"
  ],
  "renders_sha": [
-  "3de9bf4ffe071f813a48807be8193085ee12b41796c89d97aa46720f55f104e1"
+  "94fe5c93adb323472738829a9fb38c227384ad306567e7c74a02842baa414bc2"
  ],
  "whole": {
-  "says": "study richer: bedding weave and fur, finer mossy wicker, hide stitching, leather bow and quiver; ours smooth bedding, flat drawn zigzags",
-  "score": 80
+  "says": "study richer: woven bedding and deep fur, finer mossy wicker, stitched hide, bow and quiver, sack and herbs; ours smooth streaked bedding, flat ragged hide sheets, flat drawn zigzags",
+  "score": 81
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.6
    ],
    "render": 1,
-   "there": "hide window, post, strung beads, leaf bunch",
-   "says": "study: stitched seam, lashed battens, teeth and feathers, moss; ours flat black zigzag, faceted black beads, leaf cards",
+   "there": "same hide window, post, charm cord, herbs",
+   "says": "study stitched seam with depth, moss, teeth and feathers; ours flat black zigzag, faceted beads, leaf cards",
    "score": 78
   },
   {
@@ -36,8 +36,8 @@
     4.6
    ],
    "render": 1,
-   "there": "wicker, post, hung rope, reed bundles, net bag",
-   "says": "study finer wicker, moss, strung bow and leather quiver; ours coarser smooth rods, thinner pieces",
+   "there": "wicker, post, rope, stick bundles, gourd net, window edge",
+   "says": "study finer wicker, moss, clear bow and leather quiver; ours smoother coarser rods, plain stick bundles",
    "score": 80
   },
   {
@@ -50,8 +50,8 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, two windows, net bag",
-   "says": "study lantern stitched ribs, mottled hide, denser herbs; ours flat painted lines",
+   "there": "same lantern, two windows, gourd net",
+   "says": "study stitched lantern ribs, mottled hide, dense herbs; ours flat black zigzag, flecked lantern frame, thin hangings",
    "score": 82
   },
   {
@@ -65,7 +65,7 @@
    ],
    "render": 1,
    "there": "wicker, post, herb bunches, rope ring",
-   "says": "study finer mossy wicker, dense herbs; ours coarse smooth rods, flat leaf cards",
+   "says": "study finer mossy wicker, dense herbs, sacking; ours coarse smooth rods, flat leaf cards, no sack",
    "score": 80
   },
   {
@@ -78,8 +78,8 @@
     6.6
    ],
    "render": 1,
-   "there": "hide window, post, wicker, fur edge",
-   "says": "study stitched seams; ours black drawn zigzag, smooth hide",
+   "there": "same hide window, post, wicker",
+   "says": "study stitched seams and lashed battens; ours black drawn zigzag, flat",
    "score": 80
   },
   {
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "wicker, window, far bed with cloth",
-   "says": "study coarse weave pads and deep fur; ours smooth pillows, flat ragged sheet",
-   "score": 78
+   "there": "far bed with pads and hide, wall, window",
+   "says": "study coarse weave pads, deep fur; ours smooth pillows, plain red disc cushion, flat ragged sheet standing off the bed",
+   "score": 77
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "far bed, shelf with cups, cradle, windows",
-   "says": "study deep fur, coarse cloth, mottled hide; ours smooth cushions, flat cloth",
-   "score": 82
+   "there": "bed, shelf with two cups, gourd net, cradle",
+   "says": "study deep fur, coarse cloth, mottled hide; ours flat jagged sheet, smooth cushion (candle and tools not counted)",
+   "score": 80
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wicker wall, curved post, cradle",
-   "says": "study twine cross lashings, moss, finer rods; ours fewer lashings, smoother rods",
-   "score": 84
+   "there": "curved post, wicker wall, cradle hood",
+   "says": "study cross twine lashings, moss, finer rods, fuller hangings; ours few lashings, smooth rods",
+   "score": 83
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "near bed with flat hide and smooth pillows",
-   "says": "study coarse burlap weave, plump pillows, deep fur; ours streaked smooth cloth with no weave, flat hide, hard shadow blot",
-   "score": 52
+   "there": "near bed: hide sheet, two long cushions, cream blanket",
+   "says": "study coarse burlap weave, plump pillows, deep fur; ours streaked smooth surfaces with no weave, flat hide, pillow reads as a hard shadowed slab",
+   "score": 56
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed rail, mat, planks",
-   "says": "nearly equal; study herringbone depth and thick fringe, ours flat basket check",
-   "score": 88
+   "there": "bed rail, checker mat, planks",
+   "says": "mat and floor near; study herringbone with thick fringe; ours hide edge flat jagged cards",
+   "score": 86
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "mat, planks, cradle, bench leg",
-   "says": "nearly equal; ours mat flatter, thin fringe",
+   "there": "checker mat, planks, bench leg, cradle",
+   "says": "near equal; study herringbone and fringe have more relief",
    "score": 90
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "cradle and a plain box with two hoops",
-   "says": "cradle and wall nearly equal; chest is left out and the plain box standing for it is not counted",
-   "score": 88
+   "there": "cradle, wall, floor (chest stand-in not counted)",
+   "says": "cradle and wall near equal; study cradle lined with fur, ours a smooth pink pad",
+   "score": 87
   }
  ],
- "whole_sha": "4bdd891a0f731d526e189e960850b92c35437876333460234ec954e1abd3b670"
+ "whole_sha": "d3f1cf20ba31e54d764b503f8fbd3885c143528d334eba4f826c6088f7f2cf95"
 }

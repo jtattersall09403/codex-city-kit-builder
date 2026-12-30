@@ -68,6 +68,17 @@ def outside():
     # the Wardens: a long lodge, a pen of cane round the young Hist
     l = lodge.Lodge(5.6, 8.2, 3.8, seed=2)
     P.put("WardenLodge", 14.5, 9.5, None, -.28, "the Sedge-Wardens' long lodge", l.outside(), True)
+    HD = mesh.Mesh()          # the hide that hangs in the lodge's door, drawn to one side and tied
+    u_, v_ = np.meshgrid(np.linspace(0, 1, 13), np.linspace(0, 1, 12))
+    pinch = 1-.62*np.exp(-((v_-.60)/.22)**2)-.30*v_
+    X_ = np.stack([-.66+u_*.95*pinch, -2.93-.05*np.sin(u_*17+v_*2)*(.5+v_), 2.06-1.98*v_], -1)
+    N_ = rk.unit(np.cross(np.gradient(X_, axis=0), np.gradient(X_, axis=1))+(0, -1e-3, 0))
+    N_ = np.where(N_[..., 1:2] > 0, -N_, N_)
+    w0, w1 = rk.strand.rise(rk.DYES, "hide")
+    for k in (1, -1):
+        rk.sheet(HD, rk.CLOTH, X_-(0, .004*k, 0), np.stack([u_*.5, w0+(w1-w0)*(.04+.92*v_)], -1), N_*k, np.repeat((.95-.35*np.cos(u_*17+v_*2)*.5)[..., None], 3, -1)*np.array([.95, .72, .50])*(1 if k > 0 else .6))
+    rk.wand(HD, [(-.70, -2.93, .90), (-.45, -3.02, .87), (-.22, -2.93, .90)], .014, row="rope", sides=5, col=.8)
+    P.put("LodgeHide", 14.5, 9.5, None, -.28, "the hide in the lodge's door, tied back", HD)
     P.put("WardenFringe", 14.5, 9.5, None, -.28, "the loose ends of its sedge", l.fringe(), True)
     P.door("SedgeLodge", dict(at=(0, -2.85, .05+float(g(14.5, 9.5))), angle=-S, w=1.3, h=2.1), 14.5, 9.5, -.28, "the lodge's door, a hide hung in a hoop of poles", leaf=None)
     hx, hy = 15.5, -7.5
@@ -94,7 +105,29 @@ def outside():
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 3100, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
     P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth())
-    P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.55), .3, "it hangs from the bar over the fire, black with use")
+    TR = mesh.Mesh()          # three poles tied at their heads over the fire, straw where they sit, coils of rope left by it
+    hz = float(g(7.8, 3.6))
+    top_ = np.array([0, 0, 2.05])
+    for k in range(3):
+        t_ = k*2.094+.5
+        decks.pole(TR, np.array([1.05*math.cos(t_), 1.05*math.sin(t_), -.1]), top_+np.array([-.16*math.cos(t_), -.16*math.sin(t_), .28]), .036, .7, 6)
+    hang.bound(TR, top_, (0, 0, 1.), .075, 6, .013, .8, 9)
+    rk.wand(TR, [top_, (.01, 0, 1.45), (0, 0, .98)], .011, row="rope", sides=5, col=.7)
+    gg = rk.rng(37)
+    for i in range(900):
+        q_, b_, h_ = 1.15+2.0*gg.random()**1.4, gg.uniform(0, 6.28), gg.uniform(0, 6.28)
+        x_, y_ = q_*math.cos(b_), q_*math.sin(b_)
+        d_ = np.array([math.cos(h_), math.sin(h_), 0])*gg.uniform(.06, .17)
+        p_ = np.array([x_, y_, float(g(7.8+x_, 3.6+y_))-hz+.012+.02*gg.random()])
+        hang.straw(TR, [p_-d_, p_+(0, 0, .012), p_+d_], [.007, .011, .004], np.array([1., .84, .54])*gg.uniform(.6, 1.05))
+    for x_, y_ in ((1.55, -1.1), (-1.5, 1.35)):
+        z_ = float(g(7.8+x_, 3.6+y_))-hz
+        for i in range(9):
+            t_ = np.linspace(0, 2*math.pi, 17)
+            R_ = .24-.018*(i % 3)
+            rk.wand(TR, np.stack([x_+R_*np.cos(t_)+.012*math.sin(i*2), y_+R_*np.sin(t_), 0*t_+z_+.03+.026*(i//3)+.006*np.sin(t_*3+i)], 1), .016, row="rope", sides=5, col=.75+.05*(i % 4))
+    P.put("CampFire", 7.8, 3.6, None, 0, "three poles over the fire, straw and rope about it", TR, True)
+    P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.62), .3, "it hangs from the poles over the fire, black with use")
     P.fire("camp", "cook", (7.8, 3.6, float(g(7.8, 3.6))+.13), .8)
     for i, (x, y) in enumerate(((-18.5, -4), (-20.3, -2.2), (-19.2, .4), (-21.6, 1.4), (-22.3, -4.6), (-17.8, -7.4))):
         P.put(f"Stake{i%3}", x, y, None, i*1.3, "a grave-stake", lodge.stake((2.2, 2.9, 4.6)[i % 3], 40+i) if i < 3 else None)

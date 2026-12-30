@@ -207,7 +207,7 @@ class Lodge:
 
 
 def screen(a, b, h=1.7, seed=1):
-    """A fence of cane between two points of the ground (x, y, z)."""
+    """A woven fence between two points of the ground (x, y, z)."""
     M = mesh.Mesh()
     l = Lodge(seed=seed)
     a, b = np.asarray(a, float), np.asarray(b, float)
@@ -217,7 +217,7 @@ def screen(a, b, h=1.7, seed=1):
         decks.pole(M, p-(0, 0, .5), p+(0, 0, h+.22), .055, .75, 6)
     for i in range(n):
         p, q = a+(b-a)*i/n, a+(b-a)*(i+1)/n
-        l.canes(M, p[:2], q[:2], (p[2]+q[2])/2-.05, (p[2]+q[2])/2+h, gap=.10)
+        cover.wattle(M, p[:2], q[:2], (p[2]+q[2])/2-.05, (p[2]+q[2])/2+h, FIBRE, WOOD, gap=.30, seed=seed*7+i)
         m = (p+q)/2
         M.solid((*m[:2], m[2]+h/2), (np.hypot(*(q-p)[:2]), .12, h), math.atan2(*(q-p)[[1, 0]]))
     return M

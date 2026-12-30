@@ -5,11 +5,11 @@
   "minder-lodge.jpg"
  ],
  "renders_sha": [
-  "f9a7edf6ca512567aa6bd1a4133c3365e4c26ea860a291fafead1e53db5487af"
+  "53e96c60a93a78b396ae25feee2e03c74349ef5e97f7a6dfbfd4107580942ab0"
  ],
  "whole": {
-  "says": "study richer: woven cushions, patterned mat, robes, egg in mossy basket, litter; ours smooth bedding, plain mat, red ball for the egg",
-  "score": 82
+  "says": "study richer: woven cushions, strongly patterned mat, egg in mossy basket, moss litter; ours smooth blank bedding, flat hide, faint mat, plain red ball for the egg",
+  "score": 81
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.5
    ],
    "render": 1,
-   "there": "window edge, big twisted root, round charm",
-   "says": "nearly equal; ours thick root, but study finer weave and root hairs",
-   "score": 90
+   "there": "hide window, thick barked root on wicker, coil disc",
+   "says": "roots equal; study has fine forked rootlets and shells, ours flat black zigzag",
+   "score": 86
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.2
    ],
    "render": 1,
-   "there": "bead strings, window, root",
+   "there": "bead strings, hoop chime, window, root",
    "says": "study pale shaped shells and eggs on twigs; ours small dark faceted beads that barely read",
-   "score": 76
+   "score": 75
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern, two roots, windows, mobile",
-   "says": "nearly equal; study hanging herbs finer",
-   "score": 88
+   "there": "lantern, two windows, two roots, chime",
+   "says": "near; study hanging herbs finer, ours flat zigzag",
+   "score": 87
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.5
    ],
    "render": 1,
-   "there": "herb bunches on hide window",
+   "there": "herb bunches, rods and rope against hide window",
    "says": "study fine sprigs with stems and seed heads; ours flat dark leaf cards",
-   "score": 80
+   "score": 82
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "window edge, roots, wicker, round charm, bed edge",
-   "says": "study root tendrils and coarse cushion weave; ours roots equal, cushion smooth",
-   "score": 84
+   "there": "window edge, root, coil, cushion end",
+   "says": "roots equal; study hairy rootlets and coarse cushion weave, ours cushion smooth",
+   "score": 85
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "two beds, window, wicker, forked roots",
+   "there": "two beds, window, root wall",
    "says": "study woven textured cushions; ours smooth blank pads",
-   "score": 78
+   "score": 80
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "bed with hide, red ball on a basket",
-   "says": "study woven cushion, speckled egg in mossy handled basket, lamp; ours plain red ball, flat jagged hide, smooth pillow",
-   "score": 65
+   "there": "bed with flat hide, red ball on a basket",
+   "says": "study woven cushion and speckled egg in a mossy handled basket; ours plain red ball, ragged flat hide, smooth pillow (robe and lamp not counted)",
+   "score": 62
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "shelf with mushrooms and sprig, windows, rope rings",
-   "says": "study full shelf; mortar and bottles left out; ours thin dressing, flat leaf card over the window",
-   "score": 80
+   "there": "shelf with mushrooms and a green stalk rack, hangings",
+   "says": "study full shelf and deep window foot; ours thin dressing and flat stalk and leaf cards floating over the shelf (mortar, bottles, lamp left out)",
+   "score": 77
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "bed frame, mat, basket, pillows",
-   "says": "study coarse straw cushions and floor moss; ours frame and basket equal, pads smooth and blank",
-   "score": 78
+   "there": "bed with cream pads, patterned basket",
+   "says": "study coarse straw cushions and floor moss; frame and basket equal, ours pads smooth and blank",
+   "score": 76
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "bed frame, mat, planks",
-   "says": "study crisp diamond pattern and moss litter; ours faint pattern, clean floor",
-   "score": 80
+   "there": "mat, bed frame, planks",
+   "says": "study crisp diamond pattern and moss litter; ours faint pattern, bare clean floor",
+   "score": 79
   },
   {
    "square": "C3",
@@ -163,7 +163,7 @@
    ],
    "render": 1,
    "there": "mat, planks, basket",
-   "says": "study bold diamond mat and litter; ours plain mat, no litter",
+   "says": "study bold diamond mat and litter; ours nearly plain mat, no litter",
    "score": 80
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "stool, chest stand-in, jar, wicker",
-   "says": "study two baskets of moss beside stool; ours none; stool equal",
-   "score": 72
+   "there": "stool, jar, floor",
+   "says": "study two baskets of moss beside the stool; ours none; stool and wall equal",
+   "score": 73
   }
  ],
- "whole_sha": "daadd80c5e43cf3de335dbed53f28df46a8c25c910d86a5edc7e4717266f153c"
+ "whole_sha": "df74f5dc2a835f0c9d8cbf36deeb95b024fbe4137d6066600cc542a4c0d8715d"
 }

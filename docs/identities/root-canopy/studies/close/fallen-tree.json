@@ -5,11 +5,11 @@
   "fallen-tree.jpg"
  ],
  "renders_sha": [
-  "dbc740027e1fc8e11793ea98336753545aeb8c3372e024c62fa36296121149fe"
+  "3163ede656eb8370694631b44e3f416e687fb1f8c5199bd76fc78bb0192bad4a"
  ],
  "whole": {
-  "says": "study richer: deeply furrowed mossy log with fine roots and soil, full cloth awning, dark mud bank with thick grass and cattails; ours flat speckled bark, smooth pale sand, stick-like reeds",
-  "score": 76
+  "says": "study richer: dark mossed and littered ground, deep furrowed log with soil and hanging roots, one ragged cloth awning, fine root tangle at the butt, full yard litter; ours bare smooth sand, flat-barked log, awning in separate flaps, smooth thick roots. Light and water not counted",
+  "score": 77
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "near cypress crown",
-   "says": "free-standing tree: not counted",
+   "there": "big cypress crown with trailing moss",
+   "says": "free-standing tree, the game's own: not counted",
    "score": null
   },
   {
@@ -36,8 +36,8 @@
     3.6
    ],
    "render": 1,
-   "there": "tree crown and snag",
-   "says": "free-standing tree: not counted",
+   "there": "broken trunk and flat crowns",
+   "says": "free-standing tree, the game's own: not counted",
    "score": null
   },
   {
@@ -50,9 +50,9 @@
     4.2
    ],
    "render": 1,
-   "there": "rail posts and upturned roots",
-   "says": "study a little richer: fine twigs in the root tips; ours thick smooth root arms, orange blank patches; rail equal",
-   "score": 84
+   "there": "crowns, rail deck, root tips",
+   "says": "study richer: gnarled root tips thick with fine twigs and soil; ours rail as good, root tips smooth tapering stubs (the trees behind not counted)",
+   "score": 78
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.2
    ],
    "render": 1,
-   "there": "root fan and nest platform",
-   "says": "study richer: many fine twigs and roots; ours nest is a solid bark slab with sticks stuck on, smooth root arms",
-   "score": 80
+   "there": "root fan and woven nest platform",
+   "says": "study richer: many fine twisting twigs and tight woven nest; ours few smooth thick horns, nest a log slab stuck with sticks",
+   "score": 72
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     7
    ],
    "render": 1,
-   "there": "awning post, ferns, stacked wood, log end",
-   "says": "study richer: one sagging fringed awning cloth, grass and litter underfoot; ours separate tan flaps with gaps, bare sand",
+   "there": "awning post corner, woodpile, trestle, trunk behind",
+   "says": "study richer: ragged sagging cloth roof with fringe, ferns and litter round the woodpile; ours flat torn flaps with gaps, plants set on bare sand (trunk not counted)",
    "score": 68
   },
   {
@@ -92,9 +92,9 @@
     7
    ],
    "render": 1,
-   "there": "log, awning, spears, woodpile, pot, door",
-   "says": "study richer: furrowed log, continuous cloth awning, round logs with end grain, lit window; ours flat bark, gappy awning, squared woodpile",
-   "score": 70
+   "there": "mossy log, awning, door, staves, woodpile, pot",
+   "says": "study richer: deep furrowed bark with moss blanket, whole cloth awning, stove pipe, lit window by the door, stacked end-grain woodpile; ours flat tiled bark, awning read as hung hides, leaf sprigs stuck on, no pipe",
+   "score": 68
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.9
    ],
    "render": 1,
-   "there": "lantern, rail deck, ladder, window, barrel, hide",
-   "says": "study far richer: deep bark furrows, thick moss, hanging root tuft, stones and fungus; ours flat bark, thin moss, bare foot",
-   "score": 66
+   "there": "lantern, deck rail, ladder, window, fungus, root clumps, plants",
+   "says": "study richer: moss mats, hanging root beards, stones at the foot; ours flat bark, fungus as repeated floating discs, root clumps like stuck-on nests, no stones",
+   "score": 68
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "root mass, lantern, stair, nest on posts",
-   "says": "study richer: dense fine roots clotted with soil; ours smooth coarse roots and banded orange lumps; stair and nest near equal",
-   "score": 82
+   "there": "root mass, lantern, plank stair, nest on posts",
+   "says": "study richer: root mass with soil and hundreds of fine roots; ours smooth tubes and striped bulbs; stair, rail and lantern equal",
+   "score": 76
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.9
    ],
    "render": 1,
-   "there": "basket of rods, reeds, pads, flat trays on sand",
-   "says": "study richer: dark mud, dense green grass, trestle; ours bare pale sand, straw-like reeds, flat brown slabs on the shore",
-   "score": 70
+   "there": "reeds, lily pads, basket, stump, trestle on sand",
+   "says": "study richer: dense grass clumps, dark trodden soil and chips; ours thin pale stalks, smooth sand with flat orange patches",
+   "score": 68
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     8.7
    ],
    "render": 1,
-   "there": "canoe, shaving horse, basket",
-   "says": "study richer: thwarts in canoe, wood chips, pail, logs at water edge; ours canoe inside plain, no chips",
-   "score": 72
+   "there": "canoe, shaving horse, pole basket",
+   "says": "study richer: canoe with thwarts, heap of wood chips, pail, log stack; ours long shallow hull with bare inside, no chips to be seen, smooth sand",
+   "score": 68
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.2
    ],
    "render": 1,
-   "there": "canoe bow, reeds, pads",
-   "says": "study richer: mossy mud bank, cattail heads; ours flat sand with a straight waterline, thin pale reeds",
-   "score": 65
+   "there": "canoe bow, reeds, lily pads, sand bank",
+   "says": "study richer: canoe ribs and seats, dense cattails, mossy mud bank, duckweed; ours plain hull, sparse stalks, bare sand edge",
+   "score": 66
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.4
    ],
    "render": 1,
-   "there": "jetty, roped post",
-   "says": "study slightly richer: separate uneven planks, grass and shrub bank; ours tight flat planks; post and rope equal",
-   "score": 86
+   "there": "plank jetty, roped post, reeds, ferns",
+   "says": "nearly equal: ours planks and roped post as good; study has thicker reed clumps and a broken wet bank",
+   "score": 87
   }
  ],
- "whole_sha": "b439b35ce1bb30f44f47236fdca73b1bf1cc2f77ada3667c30b48817dedd696a"
+ "whole_sha": "c52b4d7a781ef51ae17090f4fb2d5342be19a923513f88ee9cd40a24607864c2"
 }

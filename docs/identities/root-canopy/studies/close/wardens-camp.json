@@ -5,11 +5,11 @@
   "wardens-camp.jpg"
  ],
  "renders_sha": [
-  "c3a98f674bae3f921978acf54f5f7a848cfe9e6a7489e421090884548fa03c0e"
+  "17dc905126a9a5d44769c0b307eb91c3c155ac7b238177d13f0a22a7f47c3f95"
  ],
  "whole": {
-  "says": "hut and yard goods read well; study richer in shaggy thatch depth, cook tripod, zigzag screen and wattle fence, dark littered damp ground; ours ground flat and pale with evenly spaced pale blades, thatch in hard-edged cards",
-  "score": 75
+  "says": "hut, thatch ties and yard goods read well; study richer in shaggy thatch depth, cook tripod, zigzag screen and wattle fence, dark littered ground; ours ground flat and pale with evenly spaced pale blades",
+  "score": 76
  },
  "squares": [
   {
@@ -23,7 +23,7 @@
    ],
    "render": 1,
    "there": "gable end, lashed sheaf, ridge poles",
-   "says": "near equal; ours thatch flat slabs with hard cut edges",
+   "says": "near equal; ours thatch in flat slabs with hard cut edges",
    "score": 90
   },
   {
@@ -36,8 +36,8 @@
     3.6
    ],
    "render": 1,
-   "there": "ridge end, sheaf, thatch with ties",
-   "says": "study richer: ragged fibrous thatch, thick lashed ties; ours flat cards, ties faint, black stray sticks",
+   "there": "ridge end, sheaf, thatch with tie poles",
+   "says": "study richer: ragged fibrous thatch, thick lashed ties; ours flat overlapping cards, ties faint, black stray sticks",
    "score": 82
   },
   {
@@ -51,7 +51,7 @@
    ],
    "render": 1,
    "there": "ridge, sheaf, thatch",
-   "says": "study richer: lattice of lashed ties on the ridge; ours ties sparse, black slivers poking out",
+   "says": "study richer: clear lattice of lashed ties; ours ties sparse, black slivers lying loose on the thatch",
    "score": 80
   },
   {
@@ -78,8 +78,8 @@
     6.6
    ],
    "render": 1,
-   "there": "plain stick screen, post with hanging mat strip, rope",
-   "says": "study far richer: woven zigzag screen and long wattle fence; ours plain sticks, a strip of mat, a bare hanging rope, no fence or zigzag seen",
+   "there": "plain stick screen, two posts with a mat strip, rope",
+   "says": "study far richer: woven zigzag screen and long wattle fence; ours plain sticks, a narrow strip of mat, a bare hanging rope, no fence",
    "score": 55
   },
   {
@@ -92,8 +92,8 @@
     7.4
    ],
    "render": 1,
-   "there": "thatch wall, pole frame, hook lantern",
-   "says": "study richer: deep shaggy tiers with rope courses, lashed crossed poles; ours flat planes of straw texture, poles unlashed",
+   "there": "thatch wall, poles, hook lantern",
+   "says": "study richer: deep shaggy tiers with rope courses, lashed crossed poles; ours flat planes of straw texture with sharp lower edges, poles unlashed",
    "score": 75
   },
   {
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "eave over doorway, wall, baskets",
-   "says": "study richer: ragged layered eave, stones and bundles at the sill (curtain left out); ours eave flat, angular cut, sill bare",
-   "score": 76
+   "there": "eave over doorway, wall, baskets, jar",
+   "says": "study richer: ragged layered eave, stones and bundles at the sill (curtain left out); ours eave cut in straight angles, sill nearly bare",
+   "score": 75
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     7
    ],
    "render": 1,
-   "there": "roof end, large palm-like fern, two sheaves",
-   "says": "study richer: shaggy tiers, low fern and reed bank; ours stepped card edges, one oversize palm frond plant",
+   "there": "roof end, palm-like fern, two sheaves",
+   "says": "study richer: shaggy tiers, low fern and reed bank; ours stepped card edges, one oversize frond plant",
    "score": 72
   },
   {
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "half-made basket, mat, pot, stones",
-   "says": "study richer: rush trough, knife, rope coils, straw, lashed tripod; ours basket good, mat and pot plain, pot stands with nothing holding it",
+   "there": "half-made basket, mat, pot, hearth stones",
+   "says": "study richer: rush trough, knife, rope coils, straw, lashed tripod; ours basket good, pot plain with nothing holding it, one bare mat",
    "score": 65
   },
   {
@@ -148,7 +148,7 @@
     10
    ],
    "render": 1,
-   "there": "pot on stone rim, mat, rolls, hanging rope",
+   "there": "pot on stone rim, mat, rolls, post",
    "says": "study far richer: lashed tripod with hung pot, embers, straw litter, rope coils; ours no tripod, smooth lumpy hearth, bare ground",
    "score": 55
   },
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "rolls, bundles, stool, basket of greens on pale ground",
+   "there": "mat rolls, bundles, stool, basket of greens on pale ground",
    "says": "goods rich, but study ground far richer: trodden mud, cracks, straw; ours flat pale dirt with evenly spaced pale blades",
-   "score": 65
+   "score": 66
   },
   {
    "square": "C4",
@@ -181,5 +181,5 @@
    "score": 70
   }
  ],
- "whole_sha": "1495f63473289766bfa41720ffcb0f56d6a71b3628f97a27468427ec47d10f21"
+ "whole_sha": "ebcc2d98ebe91d5b0c423301801368e52be73abe1d7feef25c19e07509cc6af6"
 }

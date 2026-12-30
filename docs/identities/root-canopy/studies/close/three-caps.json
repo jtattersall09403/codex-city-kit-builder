@@ -5,11 +5,11 @@
   "three-caps.jpg"
  ],
  "renders_sha": [
-  "f7caef91022d4d98bc9ad189c676d68e12b983b87ecbad44610ea8581d363fba"
+  "b168bf67a612780621bf6f59b05cbbbed9775b08e117f21b140d09fa968de724"
  ],
  "whole": {
-  "says": "study richer: deep gill blades and torn cap veil, framed lit door with lanterns, crates, nets, dark littered ground with shells, broken rooted log; ours smoother stems and gills, bare sand islets, plain log",
-  "score": 74
+  "says": "study richer: deep gill blades and torn cap veil, framed lit plank-width doorway with lanterns, crates and nets, dark littered ground with shells, broken rooted log; ours mottled smooth gill underside, shallow windows, bare smooth sand islets, plain orange log",
+  "score": 73
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     4
    ],
    "render": 1,
-   "there": "cap with tufts, gill underside, chimes",
-   "says": "study richer: deep radiating gill blades and ragged veil flaps at rim; ours gills read as mottled stone, rim a smooth pale band, no torn veil",
-   "score": 68
+   "there": "cap with tufts, rim band, gill underside, chimes",
+   "says": "study richer: deep radiating gill blades and ragged veil flaps over the rim; ours gills read as mottled stone, rim a smooth pale band, no torn veil",
+   "score": 66
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "cap rim, gills, chime",
-   "says": "study richer: crisp deep gills and hanging tatters; ours faint shallow gills, clean band at rim; chime fair",
-   "score": 70
+   "there": "cap rim, gill underside, two chimes",
+   "says": "study richer: crisp deep gills and hanging tatters; ours faint shallow gills, clean rim band; chime as good",
+   "score": 69
   },
   {
    "square": "A4",
@@ -64,7 +64,7 @@
     3.3
    ],
    "render": 1,
-   "there": "tree crown with moss",
+   "there": "cypress crown with moss",
    "says": "free-standing tree and sky: not counted",
    "score": null
   },
@@ -79,8 +79,8 @@
    ],
    "render": 1,
    "there": "left cap, stem, shelf brackets",
-   "says": "study richer: ridged stem, blotched weathered bark, thick brackets; ours smoother stem, thin identical fan brackets",
-   "score": 77
+   "says": "study richer: ridged stem, blotched weathered bark, thick brackets; ours smoother stem, thin repeated fan brackets",
+   "score": 76
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.3
    ],
    "render": 1,
-   "there": "main stem, windows, door head, brackets, lamp",
-   "says": "study far richer: cracked peeling bark, deep framed windows with sills, moulded door head with lanterns; ours flat speckle texture, small shallow windows, plain lintel",
+   "there": "main stem, windows, door head, shelf brackets, lamp",
+   "says": "study far richer: cracked peeling bark folds, deep framed windows with sills, moulded door head with lanterns; ours flat speckle texture, small shallow windows, plain lintel",
    "score": 62
   },
   {
@@ -106,9 +106,9 @@
     7.1
    ],
    "render": 1,
-   "there": "stair, window, lantern, third cap",
-   "says": "study richer: thick wooden treads with rope rail, deep window; ours thin pale slabs floating, wire-like metal rail",
-   "score": 68
+   "there": "stair with metal rail, window, lantern, third cap",
+   "says": "study richer: thick wooden treads with rope rail, deep framed window; ours thin pale slabs that look to float, wire-thin rail",
+   "score": 67
   },
   {
    "square": "B4",
@@ -134,8 +134,8 @@
     9.2
    ],
    "render": 1,
-   "there": "islet, reeds, canoe",
-   "says": "study richer: plank canoe with thwarts, shelf shells, dark litter and soil; ours thin open hull, smooth bare sand, no shells",
+   "there": "left islet, reeds, sunk canoe",
+   "says": "study richer: plank canoe with thwarts, shelf shells, dark littered soil; ours thin open hull, smooth bare sand, no shells",
    "score": 62
   },
   {
@@ -148,9 +148,9 @@
     8.9
    ],
    "render": 1,
-   "there": "doorway, pier, baskets, lamp",
-   "says": "study far richer: crates, nets, planters, door lanterns, boat; ours a few baskets, plain dark doorway jambs; pier nearly equal",
-   "score": 70
+   "there": "doorway, pier, baskets, post lamp",
+   "says": "study far richer: crates, nets, planters, door lanterns, small boat; ours a few baskets and a plain dark doorway; pier nearly equal",
+   "score": 69
   },
   {
    "square": "C3",
@@ -163,8 +163,8 @@
    ],
    "render": 1,
    "there": "stair, log, ferns, mushrooms",
-   "says": "study richer: rough mossy bark log, litter, stones, clear blue mushrooms; ours smooth orange log, bare smooth bank, mushrooms hidden",
-   "score": 62
+   "says": "study richer: rough mossy barked log, pebbles and stick litter, clear cluster of blue mushrooms; ours smooth orange log, bare smooth bank, mushrooms hidden behind ferns",
+   "score": 60
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     8.2
    ],
    "render": 1,
-   "there": "log end, ferns, reeds",
-   "says": "study far richer: splintered log end with spreading roots and branches; ours blunt smooth log hidden by ferns, no roots",
-   "score": 48
+   "there": "log end, ferns, reeds, bank",
+   "says": "study far richer: splintered log end with spreading roots and branches; ours blunt smooth log buried in ferns, no roots, smooth mud bank",
+   "score": 46
   }
  ],
- "whole_sha": "7c3924d0dca247406d8db663eff3b4649ec123aa6ac329bc921fa253887e934e"
+ "whole_sha": "aaf7ca8eeeda6e48044ab764016573db7e6a69200d06a662732ab9e28e542b94"
 }

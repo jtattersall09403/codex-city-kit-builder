@@ -5,11 +5,11 @@
   "sedge-lodge.jpg"
  ],
  "renders_sha": [
-  "def105b5ef09ca13fb9ca30eea254a62150f889610e7eef78dfe3ad6f718d9ca"
+  "b0297237fd6f96d289e562ea1887377ebfb5e5b78440439b2ff1e3b88adbeeaa"
  ],
  "whole": {
-  "says": "study fuller: stacks of baskets, rush bundles, hammocks, screen, pot on fire, straw litter; ours large bare floor and wall stretches, simpler pieces",
-  "score": 82
+  "says": "study fuller: stacks of baskets, rush bundles lying, reed hammocks, hung pot, deep reed thatch; ours bare floor, thin net hammock, streaked flat thatch, floor mats thin",
+  "score": 81
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     2.8
    ],
    "render": 1,
-   "there": "lantern, thatch, ribs, hung sheaves and leaf bunches",
-   "says": "study crisp tied sheaves with fine stems; ours flat strips and leaf cards, streaky blurred thatch",
+   "there": "sheaves and leaf bunches on rails under thatch, lantern",
+   "says": "study crisp tied sheaves with fine stems; ours flat strips and leaf cards over streaked blurred thatch",
    "score": 82
   },
   {
@@ -36,9 +36,9 @@
     3
    ],
    "render": 1,
-   "there": "sheaf row, thatch, ribs",
-   "says": "study dense full sheaves in a tight row; ours thinner, sparser, flat; thatch without layered reed depth",
-   "score": 80
+   "there": "row of sheaves and leaf bunches on rails",
+   "says": "study dense full sheaves in a tight row, layered reed thatch; ours thinner, gappier, flat",
+   "score": 81
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3
    ],
    "render": 1,
-   "there": "thatch, ribs, lantern, bunches",
-   "says": "study round ribs with lashings and coursed reeds; ours ribs sunk in the thatch and barely read, no lashings",
+   "there": "ribs, thatch, sheaves, lantern",
+   "says": "study round ribs with rope lashings and coursed reeds; ours ribs sunk into the thatch, no lashings",
    "score": 78
   },
   {
@@ -64,9 +64,9 @@
     4.5
    ],
    "render": 1,
-   "there": "slat wall, braces, round woven discs",
-   "says": "wall near equal; ours slats thinner with blank glow behind; masks left out",
-   "score": 86
+   "there": "slat wall, braces, round plaited discs (masks not counted)",
+   "says": "study deep domed hats and tied slats; ours flat cartwheel discs that do not read as hats, few slat ties",
+   "score": 82
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.5
    ],
    "render": 1,
-   "there": "slat wall, post lashing, rolled mats, pot, sheaves",
-   "says": "study stacked woven baskets; ours as full with pot and rolls, pot plain with coarse faceted form",
-   "score": 90
+   "there": "slat wall, rolled mats, sheaves, one basket, large jar",
+   "says": "study stack of four fine-woven baskets; ours one coarse basket and a smooth faceted jar",
+   "score": 83
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.6
    ],
    "render": 1,
-   "there": "loom with zigzag, stool, post",
-   "says": "study dense warp and trough of rushes; ours warp faint, no trough",
-   "score": 86
+   "there": "loom with zigzag weave, stool, rush basket",
+   "says": "loom near equal; study denser warp and a trough of rushes",
+   "score": 89
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "basket, traps, screen, mattress, red flat stack",
-   "says": "study baskets of many sizes, hammock, bed with cloth; ours one basket, bare wall foot, an unreadable red slab, hollow lattice traps",
-   "score": 68
+   "there": "hung lattice traps, one basket, red slab, mat screen, bed pad",
+   "says": "study baskets of many sizes, reed hammock, bed with cloth; ours one basket, bare wall foot, an unreadable red slab, hollow pale traps",
+   "score": 66
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "woven screen, net hammock, discs, green mattress",
-   "says": "study slung reed hammocks with cords and a wicker screen; ours hammock a thin stringy net that hardly reads, screen flat",
-   "score": 74
+   "there": "net hammock, woven screen, discs, bed pad",
+   "says": "study slung reed hammocks with many cords and a wicker screen with relief; ours hammock a thin stringy net that barely reads, screen a flat printed panel",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "mats, floor, pot foot",
-   "says": "study bed, baskets, tied rush bundle lying; ours mats and floor only, bare",
-   "score": 76
+   "there": "mats and planks, foot of jar and basket",
+   "says": "study bed, baskets and a tied rush bundle lying; ours mats and floor only",
+   "score": 75
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "stool, fringed mat, planks",
-   "says": "study two thick mats and a trough of rushes; ours one thin mat, bare planks",
-   "score": 80
+   "there": "mat under stool, planks, straw bits",
+   "says": "study two thick fringed mats and a trough of rushes; ours one thin flat mat, bare planks",
+   "score": 81
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "fire bowl on stones, planks, mat edge",
-   "says": "study pot hung on hook, rush bundle, straw strewn, mat; ours no pot, bare floor, blown-out flame",
-   "score": 68
+   "there": "fire bowl on stones, mat edge, planks",
+   "says": "study hung pot, rush bundle, thick strewn straw; ours no pot, bare floor, sticks as fire",
+   "score": 71
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "fire bowl, mattress, chest stand-in, mat",
-   "says": "study made-up bed, hung pot, wicker screen base; ours thin bare mattress, no pot, empty floor (folded cloths loose, chest stand-in not counted)",
-   "score": 66
+   "there": "fire bowl, green bed pad, chest stand-in, mat",
+   "says": "study made-up bed, hung pot, wicker screen base; ours thin bare pad, no pot, empty floor (folded cloths and chest not counted)",
+   "score": 69
   }
  ],
- "whole_sha": "f2329fdb9650ac3dec41160d6466d685cc162181ffae9f86132a656496534b7c"
+ "whole_sha": "f66f49d787d32238d7f73f6fb5d5eab8b113fbba0c78556c086f61e5b98d3cf2"
 }

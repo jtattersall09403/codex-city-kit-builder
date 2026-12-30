@@ -5,11 +5,11 @@
   "tapped-root.jpg"
  ],
  "renders_sha": [
-  "fdce135768cc9b4b49d6298f90a177871cab05148196fdca18d2f3f2a2c5efeb"
+  "a820267ca6aafb22f3af5c14faec15882e67c1da7b5f3ea85c52a56fe222f4cd"
  ],
  "whole": {
-  "says": "close in layout and goods; study richer in the bank (broken lip, hair-root fringe), the deep lit tunnel, ground litter, boat and iron cauldron; ours bank is a smooth sloped wall with painted-looking root strips",
-  "score": 77
+  "says": "close in layout and goods, bark of the root now rich; study richer in the bank (broken lip, hair-root fringe), the deep lit tunnel, ground litter, boat and iron cauldron; ours bank and tunnel are smooth clay, drips are flat orange sheets",
+  "score": 76
  },
  "squares": [
   {
@@ -36,9 +36,9 @@
     3.8
    ],
    "render": 1,
-   "there": "dead root with taps, cups, sap drips",
-   "says": "study slightly richer: dense furred row of bone taps with round green vials; ours taps thinner and sparser, small brown cups, drips flat ragged orange sheets",
-   "score": 85
+   "there": "root limb with rough bark, dark taps and cups, sap drips",
+   "says": "study slightly richer: dense fringe of taps with round green vials; ours bark good but taps thin, dark and lost in shadow, drips flat ragged orange sheets",
+   "score": 80
   },
   {
    "square": "A3",
@@ -50,7 +50,7 @@
     4.4
    ],
    "render": 1,
-   "there": "the game's own free trees",
+   "there": "cut end of the root and free trees",
    "says": "not counted: free-standing trees only",
    "score": null
   },
@@ -64,7 +64,7 @@
     4.6
    ],
    "render": 1,
-   "there": "the game's own free trees",
+   "there": "the game's own free tree",
    "says": "not counted: free-standing trees only",
    "score": null
   },
@@ -78,9 +78,9 @@
     7
    ],
    "render": 1,
-   "there": "bank under the root head, lantern post",
-   "says": "study richer: rounded broken bank, projecting root, hair roots, tufts; ours one smooth wall with flat root strips",
-   "score": 70
+   "there": "bank with painted root strips, small stones, lantern post",
+   "says": "study richer: broken overhanging lip, hair roots, tufts; ours one smooth slope with flat root strips and stuck-on pebbles",
+   "score": 68
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     6.4
    ],
    "render": 1,
-   "there": "head of the root and bank",
-   "says": "study richer: base grips an overhanging lip with a dense fringe of hair roots; ours no lip or fringe, flat bank under it",
+   "there": "root head over the bank",
+   "says": "study richer: lip gripped by the base with a dense hair-root fringe; ours no lip or fringe, flat bank meets the root head",
    "score": 65
   },
   {
@@ -106,9 +106,9 @@
     7
    ],
    "render": 1,
-   "there": "root arch in the bank",
-   "says": "study far richer: deep lit tunnel, rope coils, rail racks, knotted roots; ours a blank shallow alcove of smooth clay, smooth plain wall above",
-   "score": 52
+   "there": "root arch against a smooth clay wall, ferns, jars",
+   "says": "study far richer: deep lit tunnel, rope coils, rail racks, knotted roots; ours blank shallow alcove, no depth, wall above smooth and ruler-straight",
+   "score": 50
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     7.2
    ],
    "render": 1,
-   "there": "root, awning, fire, hung goods",
-   "says": "study richer: bark-ridged bent root and hair roots behind the shelter; ours mossy tapered stump, bank behind smooth",
+   "there": "awning, fire, hung goods, mossy stump, bank",
+   "says": "study richer: bent ridged root arching over the shelter and hair roots behind; ours tapered stump beside it, bank behind smooth, hung pieces identical discs",
    "score": 80
   },
   {
@@ -135,8 +135,8 @@
    ],
    "render": 1,
    "there": "reeds, lily pads, logs, bank",
-   "says": "study richer: broken stony bank and fish trap; ours smooth bank edge (water not counted)",
-   "score": 80
+   "says": "study richer: broken stony bank edge and fish trap; ours smooth straight edge, identical blade cards (water not counted)",
+   "score": 76
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     8.4
    ],
    "render": 1,
-   "there": "hollow log trough on ground",
-   "says": "study richer: leaf litter, shrub, post; ours trough good but ground bare speckle and end faces flat polygons",
-   "score": 82
+   "there": "hollow log trough on bare ground",
+   "says": "study richer: leaf litter, shrub, mooring post; ours ground bare speckle, log ends flat polygons",
+   "score": 80
   },
   {
    "square": "C3",
@@ -163,7 +163,7 @@
    ],
    "render": 1,
    "there": "jars, patterned basket, stacked poles, jetty",
-   "says": "near equal; ours ground barer, fewer packed goods",
+   "says": "near equal in goods; ours ground barer",
    "score": 90
   },
   {
@@ -176,10 +176,10 @@
     9
    ],
    "render": 1,
-   "there": "fire, pot, stools, goods, jetty",
-   "says": "study richer: big iron cauldron, moored dugout boat, sleeping mat; ours tiny pot, no boat seen",
-   "score": 83
+   "there": "fire, small pot, stools, jars, racks, jetty",
+   "says": "study richer: big iron cauldron, moored dugout, sleeping mat; ours pot tiny, no boat seen; goods otherwise full",
+   "score": 82
   }
  ],
- "whole_sha": "86486d378784756793c45e064b9bac20a5c83a3829195f899ca09b7c65173809"
+ "whole_sha": "7f099ab605cc793e212f14900cb853e9594df4c88fe82cf4c7361df9a887cc97"
 }

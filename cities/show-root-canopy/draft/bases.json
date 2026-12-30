@@ -1139,6 +1139,18 @@
    415
   ]
  },
+ "ARGRcnEggLodgeHide": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggLodgeHide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -213,
+   5,
+   21,
+   -199,
+   145
+  ]
+ },
  "ARGRcnEggWardenFringe": {
   "model": "Argonia\\RootCanopy\\ARGRcnEggWardenFringe.nif",
   "sig": "STAT",
@@ -1269,6 +1281,18 @@
    85,
    74,
    126
+  ]
+ },
+ "ARGRcnEggCampFire": {
+  "model": "Argonia\\RootCanopy\\ARGRcnEggCampFire.nif",
+  "sig": "STAT",
+  "obnd": [
+   -221,
+   -218,
+   -9,
+   226,
+   213,
+   165
   ]
  },
  "ARGRcnEggStake0": {

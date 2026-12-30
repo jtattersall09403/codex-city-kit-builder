@@ -5,11 +5,11 @@
   "trunk-hall.jpg"
  ],
  "renders_sha": [
-  "b6d982b911827d5c82049e1f234c4ae1d5bec7e5194a541be62f5e7d20c7e58c"
+  "730dfd4dd5cf34d6cc081ecf3f7063c0c75588b5053caaa4461ce198d41ae072"
  ],
  "whole": {
-  "says": "same vaulted hall, ribs, lanterns, benches, shelves, shavings, bed and table",
-  "score": 90
+  "score": 89,
+  "says": "Close. Study is fuller on the left shelves, the hanging line on the right wall and the roof hatch with ropes; ours has emptier shelves and benches, a flat hatch disc and candle glare."
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "grained vault and first rib",
-   "says": "near equal; study vault a little richer in adze scoops and knots than ours",
+   "there": "adzed vault and arch rib",
+   "says": "Near equal; study's grain has deeper gouges and the rib is a moulded timber.",
    "score": 93
   },
   {
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "ribs, hatch, lanterns, grain",
-   "says": "ribs equal or better; study richer: roof hatch with depth, ropes and a beam; ours hatch is a flat faceted patch",
-   "score": 88
+   "there": "arches, lanterns, hatch panel, wall",
+   "says": "Arches equal; study's hatch is a dark opening with rope bracing and frame, ours a flat faint octagon panel.",
+   "score": 87
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "hatch, lantern, ribs",
-   "says": "study richer: deep hatch with rope bracing; ours a flat octagon with a drawn outline, reads as a decal",
-   "score": 84
+   "there": "hatch panel, lantern, arches",
+   "says": "Study richer at the hatch: ropes, depth, beam; ours a pale flat disc the lantern cord runs into.",
+   "score": 86
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "rib and grained wall",
-   "says": "near equal; study wall a little richer in adze scoops and knots than ours",
-   "score": 93
+   "there": "arch rib and vault wall",
+   "says": "Equal in form, grain and depth.",
+   "score": 96
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.2
    ],
    "render": 1,
-   "there": "tool rail, shelf top with a flat boat-shaped dish, post",
-   "says": "tools equal; study richer: figures, lidded basket, rack of chisels on the shelf (masks left out); ours shelf top nearly empty",
-   "score": 82
+   "there": "shelf top with one long wooden dish, tool rail, mallet",
+   "says": "Masks left out. Study still richer: lidded basket, two clay figures, a turned billet, knife racks; ours one smooth lozenge dish on a mostly bare top.",
+   "score": 73
   },
   {
    "square": "B2",
@@ -92,8 +92,8 @@
     7.6
    ],
    "render": 1,
-   "there": "stave frame lashed with cord, table and stool, end wall",
-   "says": "near; study frame has a solid board with bows and stave ends, more depth",
+   "there": "stave drying frame, end wall, table, stool",
+   "says": "Frame with staves and lashings nearly as rich; study has strung bows and pegged pieces on a solid board.",
    "score": 90
   },
   {
@@ -106,9 +106,9 @@
     7
    ],
    "render": 1,
-   "there": "bed, small jar, bench, tool rail, cords",
-   "says": "study richer: hanging hides and herbs, furs on the bed, tall jar, many bench tools and cup of sticks (masks left out); ours bed pads plain, wall between ribs bare",
-   "score": 76
+   "there": "bed, clay pot, wall ties, work bench with candles",
+   "says": "Study richer: furs on the bed, hung hides and herbs, tall jar, bowl and cup of sticks; our bed has flat plain pads and the wall is nearly bare.",
+   "score": 81
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.2
    ],
    "render": 1,
-   "there": "tool rail, poles, leaf bunch",
-   "says": "study richer: slung rope with dried bunches and tied stakes, tool board, basket; ours leaf bunch is flat cards, no hung rope, long bare wall under the rail",
-   "score": 80
+   "there": "tool rail, staves, one herb bunch on the arch post",
+   "says": "Study richer: tool board and a rope strung with several dried bunches and tied stakes; ours has no hanging line, and leaf-card bunch.",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "three shelves with a few tools, blocks, basket behind",
-   "says": "study far fuller: rows of chisels and mallets, baskets, block stacks; ours thin, a plain pale green object with no detail",
-   "score": 72
+   "there": "shelves with few tools, pale green lumpy object, candles, basket",
+   "says": "Study much richer: shelves packed with chisels, mallets, blocks and baskets; ours sparse, with a plain pale green lump that reads as nothing.",
+   "score": 70
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "stave basket, mat, shavings, planks",
-   "says": "near equal; study shelf end holds baskets",
-   "score": 92
+   "there": "stave basket, shavings, woven mat",
+   "says": "Near equal; study's shavings are fine and heaped by the frame, baskets finer.",
+   "score": 91
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "planks, stool, shaving heaps",
-   "says": "equal or richer",
+   "there": "plank floor, stool, shaving heaps, basket",
+   "says": "Equal or richer.",
    "score": 96
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "bench with a few tools, plank stacks below, stool",
-   "says": "study richer: tied reed bundle, many hand tools, vice with a bow stave; ours bench top sparse, pale flat shapes",
-   "score": 80
+   "there": "work bench, timber stock, stool, candle",
+   "says": "Study richer in the bench top: bound reed bundle, several handled tools, offcuts; ours mostly bare with a candle.",
+   "score": 84
   }
  ],
- "whole_sha": "cc67e9cefd2e14fdc3ecdba0caa657c1f986ef512c95b57fe885fd0bdec5ea4c"
+ "whole_sha": "a75e89246e2c0891759a1ce0ceb9d9ff6fab3a1c81659e46460c57ffab290d8d"
 }
