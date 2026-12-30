@@ -6,20 +6,20 @@ Written 30 December 2026, on the lead's order in `orders.md`: the first session 
 
 - `requirements.md`, written by `requirements.py`: 65 parts, of which the scenes are planned to show 62. The share was counted from the plan, not checked piece by piece against what was built. See "Not begun", 5.
 - The kit's code. `kits/kothringi-stone/`: `ko_base` (sheets, `stones`, `skin`, arches), `ko_stone` (walls, domes, towers, pillars, terraces, steps, blades, cairns), `ko_metal` (wire, chimes, bells, decks, gates), `ko_carve` (figures, faces), `ko_gear` (fixed furniture), `ko_paint` (13 sheets), `furnish.json` with `ko_furnish.py` (the furnishing set). `kits/kothringi-deep/ko_deep.py`: galleries, shafts, caverns, joints, the clay wall.
-- Five scenes in `cities/show-kothringi/` with 11 rooms and 12 outdoor spaces: `hill.py`, `under.py` (scene `deep`), `pool.py`, `knights.py`, `seam.py`. The furnishing check found no fault in any of them on its last run.
+- Five scenes in `cities/show-kothringi/` with 11 rooms and 11 outdoor spaces: `hill.py`, `under.py` (scene `deep`), `pool.py`, `knights.py`, `seam.py`. The furnishing check found no fault in any of them on its last run.
 - The export builds here: 187 models, 443,660 triangles, 39 far models. It has **not** been pushed with `tools/export.py`.
-- `tools/solved.py check` and `tools/furnished.py check` pass. In the explorer all 22 door crossings were walked without a fault, before the last changes; `hill` and `deep` were walked again after them.
+- `tools/solved.py check` and `tools/furnished.py check` pass. In the explorer all 22 door crossings were walked on the last build without a fault.
 - Two shared tools changed: `tools/furnished.py` also takes ids of takeable things from `measures.jsonl`; `tools/solved.py` reads the `kits/` folders that a show's register row names. Neither has a test yet.
 
 ## Half done
 
-- **Pictures.** The set from before the last changes was looked at, small, by the session alone. The cures made since (below) have not been looked at in a picture.
+- **Pictures.** The last set was looked at once, small, by the session alone. These cures show in it, but for the shelves:
   - Outdoor fires were drawn 70 times too wide: `build.py` now writes `width` in metres.
   - The pool had no water: `build.py` now writes `water.json` as an outline and a level.
-  - Goods on built shelves floated: `site_.py` gives each such spot `top: 0`.
+  - Goods on built shelves floated: `site_.py` gives each such spot `top: 0`. Nothing floats now, but the shelves in the relic-smith's shop and the founder's house look nearly bare: not cured.
   - A black gap over the front wall in the founder's house: `rockroom` in `seam.py`.
   - A torch stood in a carved singer's head: `under.py`.
-- **Faults seen and not cured.** Windows show black in the explorer (a room's `windows` rows are not written). `cost.py` says two lamps stand 7.0 m apart where 8.4 is the least: `pool.py`, the `LampPost` rows. The carved figures are lumpy close to: `ko_carve._cut`, step and triangles. Chimes read as flat slats from below.
+- **Faults seen and not cured.** Windows show black in the explorer (a room's `windows` rows are not written). `cost.py` says two lamps stand 7.0 m apart where 8.4 is the least: `pool.py`, the `LampPost` rows. **The carved singer reads as a headless lump, which is basic**: `ko_carve`, its head and its rock, and the step and triangles in `_cut`. Chimes read as flat slats from below.
 - **Register rows** of both kits say `in work`, with folders and branch. Pieces, cost, places, picture and how to take them are not filled in.
 
 ## Not begun, in the order to do it
