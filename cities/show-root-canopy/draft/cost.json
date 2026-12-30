@@ -576,19 +576,17 @@
 "radius": 290.6
 },
 "ARGRcnEggHearth": {
-"triangles": 4094,
+"triangles": 3974,
 "sheets": [
-"RooFibre",
 "RooHeart",
-"RooMud",
-"RooStrand"
+"RooMud"
 ],
 "middle": [
-0.1,
+0.0,
 1.6,
-45.0
+9.3
 ],
-"radius": 136.7
+"radius": 102.6
 },
 "ARGRcnEggHistPool": {
 "triangles": 1928,

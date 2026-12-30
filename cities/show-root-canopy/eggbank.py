@@ -104,7 +104,7 @@ def outside():
     for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4000, 91, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("CampSward", 0, 0, 0, 0, "trodden grass and fallen sedge in the Wardens' yard", hang.margin(g, (6.5, .5, 20, 14), 3100, 95, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-8.9, y-5.6) > 1.05 and math.hypot(x-6.2, y-.9) > 1.05 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.4, (y-9.)/3.) > 1)[1], True)
-    P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth())
+    P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth(False))
     TR = mesh.Mesh()          # three poles tied at their heads over the fire, straw where they sit, coils of rope left by it
     hz = float(g(7.8, 3.6))
     top_ = np.array([0, 0, 2.05])

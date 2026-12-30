@@ -193,7 +193,8 @@ def far(P, rows, key="FarTrunk", ring=11):
         P.put(k, x, y, None, a, "a swamp cypress")
 
 
-def hearth():
+def hearth(bar=True):
+    """A ring of clay and stones with its embers. bar: two forked poles and a rail over it for a pot; without, the place stands three poles of its own."""
     M = mesh.Mesh()
     a = np.linspace(0, 2*math.pi, 21)
     q, z = np.array([1.30, 1.16, 1.0, .86, .72, .0]), np.array([-.08, .20, .30, .26, .10, .12])
@@ -211,11 +212,13 @@ def hearth():
     for i in range(6):
         t = i*1.05+.3
         rk.tube(M, [(.62*math.cos(t), .62*math.sin(t), .24), (.10*math.cos(t), .10*math.sin(t), .20+.02*i)], [.055, .04], 7, rk.HEART, np.array([.45, .36, .30])*g.uniform(.5, 1.1), tip=True)
-    rk.wand(M, [(0, 0, 1.56), (.01, 0, 1.10), (0, 0, .92)], .010, row="rope", sides=4, col=.7)
-    for k in (-1, 1):          # two forked poles and the bar a pot hangs from
+    if bar:
+        rk.wand(M, [(0, 0, 1.56), (.01, 0, 1.10), (0, 0, .92)], .010, row="rope", sides=4, col=.7)
+    for k in (-1, 1) if bar else ():          # two forked poles and the bar a pot hangs from
         decks.pole(M, (k*1.02, 0, -.5), (k*.98, 0, 1.55), .055, .7, 6)
         rk.tube(M, [(k*.98, 0, 1.42), (k*1.0, .10, 1.62), (k*1.0, .16, 1.76)], [.04, .03], 5, rk.STRAND, rk.LIVE*.7)
-    decks.pole(M, (-1.18, 0, 1.58), (1.18, 0, 1.58), .04, .6, 6)
+    if bar:
+        decks.pole(M, (-1.18, 0, 1.58), (1.18, 0, 1.58), .04, .6, 6)
     M.hull(np.array([(.98*math.cos(t), .98*math.sin(t), v) for t in np.arange(8)*rk.EIGHTH for v in (0, .27)]))
     return M
 

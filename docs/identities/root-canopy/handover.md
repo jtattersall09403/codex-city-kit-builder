@@ -1,68 +1,73 @@
-# Root-canopy: handed over, 30 December 2026
+# Root-canopy: handed over, 30 December 2026, evening
 
-The kit is **not finished**. The code, the furnishing, the doors, the cost and the three register rows pass their checks. The look does not: every scene and room now has a Fal study, and none of our pictures is yet its equal. `tools/handover.py check show-root-canopy` and `tools/studied.py check show-root-canopy` fail on that, so nothing is exported or merged into main, and the register's rows stay `in work`.
+The kit is **not finished**. Everything but the look passes its checks. The bar for the look is 95 of 100 against each study, for the whole picture and for the mean of its squares (`docs/studies.md`). No scene or room is there: the best is TrunkHall at 89, the worst RootRoad at 48, and the average is 77. So nothing is exported or merged into main, and the register's three rows stay `in work`. `tools/studied.py check` and `tools/handover.py check` fail on that.
+
+## Where each stands
+
+Whole picture / mean of its squares, each by a fresh reader. Two readers of the same picture differ by up to about 5, so a change smaller than that says little.
+
+| Scene or room | First scored reading | Fifth, the last |
+|---|---|---|
+| RootRoad | 45 / 33 | 48 / 36 |
+| crown-village | 55 / 46 | 68 / 65 |
+| three-caps | 70 / 62 | 73 / 64 |
+| GillHall | 70 / 65 | 73 / 70 |
+| wardens-camp | 76 / 74 | 76 / 72 |
+| tapped-root | 68 / 69 | 76 / 75 |
+| fallen-tree | 80 / 68 | 77 / 72 |
+| EggGallery | 70 / 66 | 78 / 76 |
+| TrunkHouse | 88 / 80 | 81 / 76 |
+| SedgeLodge | 76 / 71 | 81 / 77 |
+| MinderLodge | 73 / 68 | 81 / 78 |
+| HungFamily | 72 / 68 | 81 / 80 |
+| HungGuest | 74 / 74 | 84 / 84 |
+| egg-bank | 82 / 86 | 85 / 84 |
+| StemLodging | 82 / 81 | 87 / 85 |
+| TrunkHall | 88 / 86 | 89 / 85 |
+| **Average** | **73 / 69** | **77 / 74** |
+
+After the fifth reading these were changed and **not read again**: the Wardens' camp (three poles over the fire, straw, coils of rope, a hide in the lodge's door, no bar over the hearth) and the fence round the young Hist, now woven. The readers' words for every square are in `studies/close/*.json`.
 
 ## Start here
 
 ```
-pip install -r requirements.txt bpy                       # bpy only for a look in Cycles; the explorer needs none
-git clone https://github.com/ousnius/nifly (at 108d7d6), build libnifly.a as targets/skyrim-se/compile.sh does
-NIFLY=<nifly> python cities/show-root-canopy/build.py [village rootroad eggbank caps fallen]     # about 25 s for all; a scene named is made again, the rest is remembered
-python tools/explore.py show-root-canopy --scenes crown-village --pictures --walk                 # run the five side by side: about 90 s in all
-python cities/show-root-canopy/seen.py                    # the explorer's pictures, small, into progress/pictures and seen.json
-python cities/show-root-canopy/rooms.py trunk_house       # one room and its furnishing check: 2 s
+pip install -r requirements.txt
+git clone https://github.com/ousnius/nifly (at 108d7d6), build libnifly.a as targets/skyrim-se/compile.sh does; export NIFLY=<nifly>
+python cities/show-root-canopy/build.py                        # all five scenes, one to two minutes. Read its last line: "N models written", or nothing was
+python cities/show-root-canopy/look.py root_road:3             # one room, one view, half a minute; egg-bank:0,1 for a scene
+python tools/explore.py show-root-canopy --all                 # packs the scenes; without --all the long trunk is left as it was
+python cities/show-root-canopy/wide.py [study ...]             # each study's own view at 2560 pixels, for tools/closeup.py; two minutes for all
 ```
 
-A scene's code changed and nothing moved: name the scene, or `build.py` uses what it remembers (`work/root-canopy/*.pkl`). `draft/Data` is ignored by git on purpose; `tools/export.py` sends it.
+A changed painter: `rootkit.paint(["RooStrand"])`, then build. One model over its cost stops the whole write, and the pictures then show the build before.
 
-## Done
+## What moved the scores, and what did not
 
-- **Requirements** ([requirements.md](requirements.md)): 45 places read, 37 shared parts, all used by the five scenes.
-- **Studies**: 16 (14 made here for 0.73 dollars, two the lead's), prompts and judgements in [studies/README.md](studies/README.md), the verdict of each in `studies/studies.json`. `cities/show-root-canopy/pairs.py` sets each beside our picture.
-- **Kit code** as each kit's USE.md lists it. New since the first session: `hang.py` (all that is hung, laid down or left lying, and the undergrowth), `trunk.porthole` and `plates`, `fungus.ceiling` and `threads`, the `wicker` sheet.
-- **Five scenes, ten rooms**: 234 things placed, 131 models, 828,000 triangles before the far cuts; the explorer walks 20 doors with no fault.
+- **A wrong surface on a good shape** cost most. Withies wore chair caning; with bark on them three rooms rose by 6 to 12 at once. Bark, hewn wood, fungus flesh and earth were repainted next, and are on main.
+- **A thing seen from the wrong place.** The village and the hall of the braid are now seen from where their studies are.
+- **More things strewn about did not help**, and pale straw on floors was marked down each time.
+- The lessons, a row each: `cities/show-root-canopy/lessons.md`.
 
-## The look, as last read
+## What is left, worst first
 
-A fresh sitting of 40 pictures, two readers: **14 good, 14 basic, 12 broken** (this session began at 0, 20 and 20; Thorn and Tsonac, set among them unnamed, read good). A third reader, shown only the 16 pairs: **0 equal, 4 near** (egg-bank, egg-gallery, hung-guest, minder-lodge), **12 short**. Three rounds of cures moved the sitting and hardly moved the pairs. Their words are in `draft/seen.json` and `studies/studies.json`.
-
-A warning on the way these were recorded: a commit of this session holds, for a while, the first sitting's rows under the second's name, because the file was read before the readers had written it. The rows there now are the last sitting's.
-
-## What is left, by what owns it
-
-| Fault | Owner |
-|---|---|
-| Hewn wood in the fallen trunk reads as smeared stripes, on the ribs too: it needs planks, joints and tool marks in the mesh, or a second sheet for the ribs | `rooms.trunk_hall`, `sheets/root.py` heart |
-| Pools of sap are a flat bright shape; the wall of sap has a cut edge | `sap.pool`, `sap.glaze` |
-| Wicker is flat: the study's withies stand out from the wall | `hung.py`, the wicker sheet's relief |
-| Bracket fungi are plates with a painted rim; gills are sheets with no ribs | `fungus.shelf`, `fungus.ceiling` |
-| Banks are bare smooth earth; little moss and few vines on trunks | `hang.undergrowth`, `crown.py`, and the preview's own ground |
-| Rooms hold far less than their studies: tools, cloaks, pots, baskets, pelts | the `furnish.json` sets and each room's rows |
-| A plank from the roof of the white hall ends in the air; hammock cords and a string of beads end on nothing | `rooms.gill_hall`, `stem_lodging`, `egg_gallery` |
-| Solids a little wider than what is drawn at the hung rooms and the egg-minders' ball | `hung.py`; the walk's lines of `handover.py check` |
-
-The flat rugs, blank loom cloth and hide frame, smooth bed covers, two-box clay stove, pale hanging disc and eggs with stalks are the explorer's stand-ins for held pieces. They take marks in nearly every room. They are not answered with `meant` yet: do that picture by picture, once what is ours in it is cured.
-
-## Next, in order
-
-1. Change the method, not the numbers: three rounds of adding things have stopped paying. Take one room (TrunkHall, the worst) to its study by itself, with relief in the mesh and twice the held goods, and learn from it what the others need. 2. The table above. 3. A sitting and the pairs again. 4. Only when both checks pass: `tools/export.py push`, the register's rows, the merge into main, the closing comment.
+| Where | What the readers name | Owner |
+|---|---|---|
+| RootRoad | The jambs of the round mouth are straight posts: they need roots that flare into the floor, moss and rootlets. Pools need a rim and depth; columns should fork into the roof; the wall of sap and a basket show through the gap in the braid | `road.chamber`, `sap.pool`, `sap.glaze`, `rooms.root_road` |
+| crown-village | The root stair is a straight slab with block treads; no struts seen under the deck; thin bridge ropes; no ropes or lashings on the limbs; lanterns all of one make | `roots.ramp`, `decks.ring`, `decks.bridge`, `crown`, `village.basket_lamp` |
+| GillHall | Gills are thin sheets with a sawtooth hem; brackets are flat discs; the floor wants fine pale twigs and wet hollows | `fungus.ceiling`, `fungus.shelf`, `fungus.twigs` |
+| three-caps | Stair treads thin and its rail like wire; log ends blunt; shallow gills and no torn veil; nothing by the door | `decks.winder`, `trunk.lay`, `fungus.cap`, `caps.py` |
+| tapped-root | The way in is a shallow blank recess: the ground closes it after three metres. The bank has no overhanging lip | `rootroad.ground`, `road.mouth` |
+| fallen-tree | The awning reads as flaps with gaps; canoe bare inside; fungus all of one shape | `fallen.py`, `works.canopy`, `works.boat` |
+| Woven rooms | Smooth bedding, drawn-looking zigzags, few lashings, leaf bunches like cards | `hung.py`, `herbs.py`; the pallet is the shared reed pallet |
+| Sedge lodge | Bare floor, thin fish traps, no pot over the fire, ribs not lashed | `lodge.py`, `rooms.sedge_lodge` |
+| TrunkHall, StemLodging, TrunkHouse | Half-empty shelves and benches; roof hatch flat; hides seen as flat | the rooms' `goods` rows, `cell.py`, `trade.stretched` |
 
 ## Decisions, and why
 
 - **One trunk for three kits, eight sides, one storey of 3.2 m**: any deck, stair, door or floor fits any trunk, and a round room has flat walls that furniture stands against.
 - **Every piece of the root road ends in the same ring** (3.5 m wide, 3.05 high), so any piece follows any other.
-- **The egg-minders live in a woven ball and the Wardens in a long thatched lodge.** Both lived in lodges at first, and the two peoples could not be told apart.
-- **The Wardens' roof ends in an upright sheaf.** It was a bent horn first, which read as Nordic.
+- **The egg-minders live in a woven ball and the Wardens in a long thatched lodge**, so that the two peoples can be told apart.
+- **The Wardens' roof ends in an upright sheaf.** A bent horn read as Nordic.
 - **Outdoors, a lamp within 8.4 m of a lit fire or lamp glows and gives no light** (`build.py` does it).
-
-## Learned, and not in a shared page yet
-
-- A lamp's own body throws a disc of shadow: give its fire row a `light_at` under the lamp.
-- A built shelf's reserve has its `position` at the floor and its height in `extent[2]`; with the height in `position`, goods float.
-- `boards_over` takes the height of the boards' top.
-- A chamber's floor must not turn up at its edge where a way goes out: it reads as a black line across the door.
-- The ground is packed on a one-metre grid: with two metres, a bank fills the mouth of a tunnel.
-- `room.json` wants `mesh`, `position` and `yaw` in each of its `refs`, or the explorer draws an empty room.
-- A panel of herbs is worth more than ten tassels: leaf cards tied by their stalks (`hang.bunch`) read as herbs, repeated cones do not.
-- A curtain with folds needs at least four points to each fold, or its hem is a row of torn points.
-- Give each reading a new file name: an old file is easily taken for the new one.
+- **Inside a woven room the weave is a model of its own**, as are furs, moss, twigs and blades: each keeps its model under the limit, and blades and twigs are left out of the corner shade, which turns them black.
+- **No more generated pictures** (the owner, 30 December, evening): the sixteen studies are the bar.
