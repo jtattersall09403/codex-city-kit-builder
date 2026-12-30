@@ -727,7 +727,105 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/9-HerbBunch1",
+   "id": "show-kothringi/GuestHouse/9-HerbBunch0",
+   "mesh": "ARGKoHerbBunch0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.932,
+    0.767,
+    2.27
+   ],
+   "yaw": 2.7805,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/10-HerbBunch1",
+   "mesh": "ARGKoHerbBunch1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.861,
+    0.963,
+    2.27
+   ],
+   "yaw": 4.0682,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/11-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.785,
+    1.172,
+    2.27
+   ],
+   "yaw": 4.5012,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/12-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.73,
+    1.323,
+    2.27
+   ],
+   "yaw": 3.2317,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/13-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.647,
+    1.551,
+    2.27
+   ],
+   "yaw": 2.1155,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/14-HerbBunch0",
+   "mesh": "ARGKoHerbBunch0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.567,
+    1.771,
+    2.27
+   ],
+   "yaw": 4.8699,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/15-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.494,
+    1.97,
+    2.27
+   ],
+   "yaw": 2.8668,
+   "scale": 1.0,
+   "section": "show-kothringi/GuestHouse"
+  },
+  {
+   "id": "show-kothringi/GuestHouse/16-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,
@@ -741,7 +839,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/10-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/17-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -755,7 +853,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/11-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/18-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -769,7 +867,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/12-HerbBunch0",
+   "id": "show-kothringi/GuestHouse/19-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,
@@ -783,7 +881,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/13-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/20-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -797,7 +895,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/14-HerbBunch1",
+   "id": "show-kothringi/GuestHouse/21-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,
@@ -811,7 +909,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/15-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/22-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -825,7 +923,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/16-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/23-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -839,7 +937,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/17-HerbBunch1",
+   "id": "show-kothringi/GuestHouse/24-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,
@@ -853,7 +951,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/18-HerbBunch0",
+   "id": "show-kothringi/GuestHouse/25-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,
@@ -867,7 +965,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/19-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/26-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -881,7 +979,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/20-HerbBunch1",
+   "id": "show-kothringi/GuestHouse/27-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,
@@ -895,7 +993,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/21-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/28-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -909,7 +1007,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/22-HerbBunch1",
+   "id": "show-kothringi/GuestHouse/29-HerbBunch1",
    "mesh": "ARGKoHerbBunch1",
    "type": "STAT",
    "slot": null,
@@ -923,7 +1021,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/23-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/30-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -937,7 +1035,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/24-HerbBunch2",
+   "id": "show-kothringi/GuestHouse/31-HerbBunch2",
    "mesh": "ARGKoHerbBunch2",
    "type": "STAT",
    "slot": null,
@@ -951,7 +1049,7 @@
    "section": "show-kothringi/GuestHouse"
   },
   {
-   "id": "show-kothringi/GuestHouse/25-HerbBunch0",
+   "id": "show-kothringi/GuestHouse/32-HerbBunch0",
    "mesh": "ARGKoHerbBunch0",
    "type": "STAT",
    "slot": null,

@@ -6,12 +6,12 @@
   "deep-5.jpg"
  ],
  "renders_sha": [
-  "65de32f683ccb1cebf43e289b8ac00c228f99bb36b8e6d24ffa9af0d73afb21f",
-  "161cf32b686a0c7d187a535a9ea655ed77c091ac404ea2b54ed60993b4d6d1a8"
+  "3b714fc5bfa02624d737c621b5df1653b74f8bce40cfaa873e190c5a778ff9b6",
+  "f08eab57f8d2f79f4461d8465ba3c762bd0af710109d49dc9393039e82a4ead5"
  ],
  "whole": {
-  "score": 53,
-  "says": "Arches, niches, window and flagged floor are built. Study stone has depth, grit and wear, carved grave slabs with bones and vessels, chimes on chain with bead strings. Ours is one flat crazy-paving sheet over walls and vault, blank slabs, smooth tubes and nearly empty niches."
+  "says": "Study is richer: coursed stones with depth, carved slabs, stacked niches, grit. Ours has real arches and ledges, but most wall is a flat crazy-paving sheet, window jambs are loose jagged slabs, the niche front is plain bars.",
+  "score": 45
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "The same upper left wall with the window arch stones at the corner",
-   "says": "Study stones project, each with a broken face, moss and grit. Ours is a flat sheet of puzzle shapes with even black grooves; the arch stones cut into it as loose facets.",
-   "score": 45
+   "there": "Flat crazy-paving wall sheet with loose slab corners poking in",
+   "says": "Study far richer: separate stones with depth, broken faces, moss; ours a printed pattern on a smooth skin",
+   "score": 35
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4
    ],
    "render": 2,
-   "there": "Rib arch of wedge stones, vault behind, far chimes",
-   "says": "Wedge stones are built and have some thickness, but flat-faced with one speckle, no chips, mortar or roots; the vault behind is the flat paving sheet.",
-   "score": 58
+   "there": "Wedge-stone rib arch over paving-textured wall and vault",
+   "says": "Study richer: wall around the arch is built stone with roots; ours arch stones are fair but the wall is flat paving",
+   "score": 55
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.9
    ],
    "render": 1,
-   "there": "Near chime row on its beam",
-   "says": "Tubes (shape left out on purpose) are plain cylinders with two collars, one flat colour each, on thin rods: no chain links, bead strings or verdigris and rust mottling.",
-   "score": 48
+   "there": "Near chime row: collared tubes on thin pegs from an iron bar, roots faint behind",
+   "says": "Study richer: forged chain links, bead strings, patina; ours plain tubes, no beads, no links",
+   "score": 55
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.9
    ],
    "render": 1,
-   "there": "The same chime row, right half",
-   "says": "No beads, chain or patina; identical straight rods and a plain rusty bar.",
-   "score": 48
+   "there": "Same tube row from the same bar",
+   "says": "Study richer: beads, chain, mottled long pipes; ours uniform short tubes",
+   "score": 55
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7
    ],
    "render": 1,
-   "there": "Round-headed window of blocks with a sill",
-   "says": "Study has a deep fitted reveal and a view into a lit shaft. Ours is a ring of loose blocks with gaps and crossing faces standing proud of the wall, the stretched wall sheet filling the back: no depth or shaft.",
-   "score": 40
+   "there": "Blind niche with jagged overlapping slabs for jambs and a paving-textured back",
+   "says": "Study far richer: clean voussoir window with depth; ours slabs ragged, misaligned, flat back",
+   "score": 30
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     8.8
    ],
    "render": 2,
-   "there": "Window jamb, pier and the passage beyond",
-   "says": "Study has tall coursed piers and a narrow window with mouldings and sill. Ours is stacked speckled boxes with a jagged head, meeting the flat wall anyhow.",
-   "score": 45
+   "there": "Niche jamb slabs and arch pier, paving wall",
+   "says": "Study richer: dressed pier and slim window with sill; ours slabs misaligned, pattern sheet between",
+   "score": 40
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7
    ],
    "render": 2,
-   "there": "Grave bays with shelves, pier and a candle",
-   "says": "Frames and shelves are now built, but the slabs are blank and rough, the shelves bare, no arched lamp niche, skull, dish or bracket; the pier has light leaking through its joints.",
-   "score": 42
+   "there": "Two bays of long plain ledges on rough slabs, a pier, a candle",
+   "says": "Study far richer: framed stacked niches of individual blocks, carved hands, lamp niche, bracket; ours bars and blank panels",
+   "score": 40
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.6
    ],
    "render": 2,
-   "there": "One grave bay seen close",
-   "says": "A plain framed slab and two ledges in one noisy grain: no carved hands, no jointed frame stones, no offerings or bones.",
-   "score": 34
+   "there": "One blank noisy slab between two rounded ledge bars",
+   "says": "Study far richer: carved hand slabs in block frames and shelves; ours no carving, extruded bars, noise texture only",
+   "score": 30
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.5
    ],
    "render": 2,
-   "there": "Window jamb and sill over the coursed wall",
-   "says": "Sill is one smooth slab and jambs are speckled blocks; no worn edges, deep courses or grime; paper-like sheets lie in the opening.",
-   "score": 40
+   "there": "Sill slab and stacked jamb slabs over paving wall",
+   "says": "Study richer: fitted jamb blocks and worn jointed sill; ours one-piece sill, jamb blocks askew",
+   "score": 45
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Sill, wall foot and floor edge",
-   "says": "Flat stone sheet meets the floor with no pier, footing or grit; a single large bright leaf stands in for litter.",
-   "score": 46
+   "there": "Sill over crazy-paving wall foot, flags, a fern",
+   "says": "Study richer: coursed pier and wall foot with grit; ours flat pattern wall, loose sill, no grit",
+   "score": 40
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     10
    ],
    "render": 1,
-   "there": "Flagged floor and bench ends",
-   "says": "Flags, joints and moss are close. No loose grit, pebbles, chips or wet patch; flatter relief.",
+   "there": "Large flags with dark joints, a few leaves",
+   "says": "Near: flags well made; study has worn edges, grit and pebbles, ours flatter and clean",
    "score": 70
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Low niches and bench with a wicker box",
-   "says": "Study has built niche piers, coursed bench, skull, urn and beads. Ours has thin slab legs, a dark gap, a box on a block and little in the niches.",
-   "score": 34
+   "there": "Bar ledges, a block, paving wall strip in shadow",
+   "says": "Study far richer: coursed block niches between piers with sills; ours intersecting bars and slabs with no coursing",
+   "score": 35
   }
  ],
- "whole_sha": "512dd62e9e9c6733c2b20b1f95985c7bfd2e4678d90a05ef27a046cd3448313f"
+ "whole_sha": "bb1c95e6e6bd8d9c940ef9333b512b6415792aa41782a56ef3975e419e1119e5"
 }

@@ -6,12 +6,12 @@
   "knights-7.jpg"
  ],
  "renders_sha": [
-  "63b7708c58c1d27fe5501e56bb6a139c55fb0252a9d519cd9818f0a13d2ee1e7",
-  "c3161234dc24a95295ab83e6ffcd938c00578f02b68de25c2fae2cdf3771efb8"
+  "16a0fcc5d13032f35766d6a95a9636e52d793df68e9a974a7a83d862a77d1dcf",
+  "64413d0d635d29446d358f5bf9e289363a672c93f5615291f707818a7d8d8315"
  ],
  "whole": {
-  "score": 69,
-  "says": "Vault, ribs, bunks, sick-beds, table, rack and door are all built and the vault is near the study. Study has wall arms (shields, mail, helmets), skeleton, cloth, straw, leaves, cobweb and worn surfaces; ours is clean and bare."
+  "says": "Very near: vault, ribs, stone bunks, rack, table and flags are all there and well made. Ours lacks the litter and growth (leaves, straw, moss, cobweb), the floor twigs read as drawn lines, and the near wall stones are flatter.",
+  "score": 85
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4
    ],
    "render": 1,
-   "there": "Upper left vault stones with the window head and rib",
-   "says": "Stones and rib are close; flatter, one finish, no cobweb; stones near the window stretched into slanting slivers.",
-   "score": 70
+   "there": "Paving vault and rib foot",
+   "says": "Study a little richer: rounder deeper stones, cobweb at the window; ours flatter",
+   "score": 84
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Vault of small stones, rib arch and hanging bowl",
-   "says": "Vault and rib nearly as rich; flatter faces, rib blocks in one speckle, the lamp hangs on a thin green thread, not chains.",
-   "score": 82
+   "there": "Small-stone vault, dressed rib, a bowl lamp on a thin rod",
+   "says": "Vault as rich; study lamp has chains, ours a thin line",
+   "score": 88
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Right of the vault with its ribs and a hanging bowl",
-   "says": "Close in density and depth; ribs smooth and regular without chips.",
-   "score": 82
+   "there": "Vault courses, dressed rib, bowl lamp",
+   "says": "As rich; study courses a little more relieved",
+   "score": 92
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Near right vault stones",
-   "says": "Study stones are domed, pitted and mossed in the joints; ours are flat pale polygons with thin even grooves.",
-   "score": 75
+   "there": "Large near wall stones",
+   "says": "Study richer: deeper relief, moss in joints; ours smooth flat faces",
+   "score": 80
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Window reveal, wall, a bunk end and a pier",
-   "says": "Window blocks and wall are built; no shield, rack, spear or helmet, plain wooden cross in a blank white opening.",
-   "score": 40
+   "there": "Window arch of blocks, sill bunk, wall",
+   "says": "Built parts near; study jamb chunkier; rack and helmet are stand-ins",
+   "score": 84
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "Rack, stone bunks, stool and jar down the left wall",
-   "says": "Rack and bunks are built; no skeleton, shields, rags or litter; a smooth dummy torso and flat green slips for pegs.",
-   "score": 57
+   "there": "Bunks down the wall, timber rack, window, flags",
+   "says": "Study a little richer: worn rack, debris at the foot; ours rack flat with painted green bands",
+   "score": 82
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.3
    ],
    "render": 1,
-   "there": "Far door, sick-beds, table goods",
-   "says": "Door, beds and pots are there; pots plain turnings, no candle, shields or cobweb on the right wall; a blown-out glow spot.",
-   "score": 66
+   "there": "Far door, bunks, pallets, table, pots",
+   "says": "As rich in form; door carries a flat printed roundel instead of iron-strapped planks, fewer worn details",
+   "score": 86
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.5
    ],
    "render": 1,
-   "there": "The right window niche",
-   "says": "No mail shirt, peg rack, weapon or rolls; niche blocks are speckled boxes with gaps and a bare cross.",
-   "score": 45
+   "there": "Window niche of blocks with iron cross bars and sill",
+   "says": "Study richer: chunky separate reveal blocks, peg rack; ours one-piece sill, flat blank sky, thin bar frame",
+   "score": 76
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "Stone bunk ends on the flags",
-   "says": "Bunks have capped tops but are clean even boxes; no fallen blanket, straw or dead leaves, one bright leaf.",
-   "score": 56
+   "there": "Stone bunks with mats on flags",
+   "says": "Bunks well made; study has litter of leaves and straw, worn edges",
+   "score": 82
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Cane sick-bed with pad and pillow",
-   "says": "Frame and woven mat are as good; bedding is a smooth wood-grained lozenge with faceted outline, no cloth folds, blanket or stains.",
-   "score": 68
+   "there": "Cane pallet (stand-in) on flags with twig lines",
+   "says": "Floor only: flags as well made; litter is thin drawn lines, no leaves",
+   "score": 84
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.5
    ],
    "render": 1,
-   "there": "Table, stool, pots and flags",
-   "says": "Table is as good; pots plainer, no candle or blanket, no leaves; thin stick spikes float under the table.",
-   "score": 73
+   "there": "Table, stool, flags, bunk",
+   "says": "Table and floor as well made; study has leaf litter, ours almost bare",
+   "score": 86
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Near right bunk end and mat",
-   "says": "No helmet, mail, straw, cloth or rolls; a flat grille emblem, a flat woven mat and a faceted tan lump in the corner.",
-   "score": 40
+   "there": "Stone bunk end with carved mark and mat",
+   "says": "Block as well made; no straw, mat is a flat printed weave, a lumpy stand-in cuts the corner",
+   "score": 80
   }
  ],
- "whole_sha": "0389f8c01ee42e16e4bdb6d4055e09ac119ef72357cd63ca40ce6c94458b1e87"
+ "whole_sha": "7109b6c85545207f5bbc0ef6c505c962d2704c3d429fd805d25ee33a2d7eb3b8"
 }

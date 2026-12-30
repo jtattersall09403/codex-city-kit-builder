@@ -6,12 +6,12 @@
   "deep-6.jpg"
  ],
  "renders_sha": [
-  "6dd33334e6c9a84051c747363713b5da47027adcd50cbe32df65aba26a360d05",
-  "4457da1260e79640bd84fd1f2c876723c7192778ae0505a4fd5a3e216020d152"
+  "d944d72119f1f87fa3457012c59cbd14bd218ec4a753b3451b5a78279e3f67cf",
+  "67d8c48edb51bed41e688090325af785140c8693a9a88c43889326dac0a4031a"
  ],
  "whole": {
-  "says": "All the large things are there and built well: cairns, pool, breach, gate, statues, tomb chest, bed, jars, hanging bowl. The study is richer in the vault (broken skylight, stalactites, root masses, deep fissures), in shade that models the forms, in offerings and in black reflecting water. Ours is an evenly lit tan dome of busy repeated rock texture, with blown-out white flame blobs and a flat grey pool ringed by like square slabs.",
-  "score": 73
+  "says": "The hall with its cairns, pool, breach, gate, statues and chest is all there and close in making. The study's rock vault has deeper fissures and bigger relief, a broken skylight with hanging roots and moss, and a darker cracked floor.",
+  "score": 84
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "layered rock vault with stuck-on lumps, no stalactites",
-   "says": "no hanging stalactite or deep fissure; ours one repeated rock sheet with pasted blocks and visible tile joins",
-   "score": 55
+   "there": "rock vault with layered blocks and thin stalactites",
+   "says": "study richer: deep dark fissures and big folded relief, heavy stalactites; ours reads as one repeated block texture, shallow",
+   "score": 75
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.0
    ],
    "render": 1,
-   "there": "rock vault with a few hair-thin root strings",
-   "says": "no broken opening, hanging moss, roots mass or stalactites; only a few straight threads, mirrored texture with a visible seam",
-   "score": 40
+   "there": "rock vault with many pale smooth stalactites",
+   "says": "no broken skylight opening, no hanging roots or moss; stalactites are smooth pale cones stuck on the face",
+   "score": 60
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4.3
    ],
    "render": 1,
-   "there": "cord with green bells over rock",
-   "says": "cord and bells made; no root mass or stalactite, bells tiny and dull, rock tiled",
-   "score": 57
+   "there": "layered rock, cord with green bells, thin stalactites",
+   "says": "cord and bells are made well; no root tangle, and the rock is flatter and more regular",
+   "score": 70
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4.0
    ],
    "render": 1,
-   "there": "cord with two bells over rock",
-   "says": "no stalactite; rock shallower with repeated lumps; bells tiny, fewer",
-   "score": 56
+   "there": "rock vault, stalactites, bell cord",
+   "says": "less depth and fracture; stalactites thin and smooth against the study's ridged one",
+   "score": 75
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.8
    ],
    "render": 1,
-   "there": "breach in fieldstone with dressed wall behind, fallen blocks, red jar",
-   "says": "nearly equal; edge stones a little smoother, slightly less rubble, no small dish",
-   "score": 92
+   "there": "breach in a fieldstone wall, pale dressed stone behind, fallen blocks, jar",
+   "says": "equal in form and stone; study has a little more rubble and crisper broken edges",
+   "score": 93
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.4
    ],
    "render": 1,
-   "there": "block cairn with beads, banded jar, lamps",
-   "says": "nearly equal; study stone has more wear and wet glint, ours blocks more alike and beads plain balls",
-   "score": 89
+   "there": "cairn of laid blocks set with beads, jar, lamps on the wall",
+   "says": "blocks as good; the beads are plain round balls, fewer and less glinting than the study's flecks",
+   "score": 93
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.9
    ],
    "render": 1,
-   "there": "gate with bead strings, carved figure stone, tomb chest, cairn, hanging bowl, jars",
-   "says": "as rich in carving and beads; candle flames are white blobs that swallow candles and lamps, offering jars and bowls missing",
-   "score": 83
+   "there": "barred gate with bead strings and scrollwork, carved standing stone, carved tomb chest, cairn, hanging lamp",
+   "says": "as rich or richer: the carved figure and chest beat the study's rough stone",
+   "score": 95
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     7.2
    ],
    "render": 1,
-   "there": "seated figure, jar, cairn, candles, beads",
-   "says": "near equal; candle glare burns out the figure base and the candles",
+   "there": "seated stone figure, jar, cairn, fieldstone wall",
+   "says": "figure is smooth and simple in face, hair and drapery; the study's is pitted, weathered stone",
    "score": 87
   },
   {
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "cairn blocks, cracked floor, pool slabs",
-   "says": "stone near equal; ours blocks have an even speckle and shallower joints, beads stuck on as bright blue pills",
-   "score": 85
+   "there": "near cairn's blocks, floor, pool edge",
+   "says": "equal blocks and floor; less moss on the blocks",
+   "score": 93
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "cairn in grey water, square slabs, rock floor",
-   "says": "water flat grey with no reflection; slabs are like rounded squares; floor cracks shallower",
-   "score": 68
+   "there": "cairn foot in the pool, stepping stones, rock floor",
+   "says": "floor cracks are shallow and even against the study's deep broken slabs; pool rim is plain",
+   "score": 85
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "floor, pool slabs, bed head, chest plinth",
-   "says": "floor well textured but cracks softer; no offering bowls, food or jar by the bed; water flat",
-   "score": 68
+   "there": "rock floor, pool edge, stepping block, chest plinth",
+   "says": "floor is a fine-grained texture with little relief; the study's has long deep cracks and lifted plates",
+   "score": 82
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "bed on timber frame, floor, candles",
-   "says": "frame and pillow well made; cover is one smooth ochre with no woven blanket; no bowls; candles burnt out",
-   "score": 77
+   "there": "rock floor about the bed",
+   "says": "floor paler and flatter, less deeply cracked; bedding not counted",
+   "score": 85
   }
  ],
- "whole_sha": "8c5d07a43c27a76491b790a9a4de3e79b851932136e3cf60fad05469c69a8377"
+ "whole_sha": "335965d930954722415912a88cf804c0ff943d89847b616cbed45f8bf7ac3887"
 }

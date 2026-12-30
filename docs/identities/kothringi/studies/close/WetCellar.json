@@ -5,11 +5,11 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "3368647cfa3257cf0bd55e18be4ad6a5c91769ae2f2c1a7ca152e5b3be878493"
+  "4df2720c73642acb072027973d9109b3486d5c0d7c5a45a34b569ab700f4d96f"
  ],
  "whole": {
-  "score": 74,
-  "says": "Ring ledges, chained lamp, baskets, pen, barrel and nets are built and close. Study is richer in moss, roots and slime, clear water with jars in it, wet mossy plank joints, a stave-and-rivet barrel and the group of cloth-lidded jars."
+  "says": "Close: same make of ringed stone wall, pool, pen, plank floor. Ours lacks moss in the plank joints and wet shine, roots are stiff stick twigs, ledges plain.",
+  "score": 75
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Upper left wall between stone rings, two bent poles and a rope shelf",
-   "says": "Stone ring ledges are built and the stone is close; no hanging roots or dip net, thin pale slivers lie across the wall as broken courses, poles plain.",
-   "score": 68
+   "there": "Ringed crazy-stone wall with two ledge bars and stick roots",
+   "says": "Study somewhat richer: relief in the stones, fine hanging roots; ours stick twigs, sliver seams in wall",
+   "score": 70
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.7
    ],
    "render": 1,
-   "there": "Wall with stone rings, chain and lamp bowl, hanging traps behind",
-   "says": "Chain links and rings are as good; study has mossy hanging roots and two dense woven traps against the wall where ours traps are sparse and hidden behind the lamp.",
-   "score": 76
+   "there": "Wall, ledges, lamp chain and bowl, hanging traps behind",
+   "says": "Chain and bowl equal; study has trailing moss and fine roots, ours stick twigs, flatter wall",
+   "score": 75
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Lamp bowl on three chains before the wall rings",
-   "says": "Bowl and chain are good; wall has no salt drip, roots or damp variation, one even cold tone.",
-   "score": 76
+   "there": "Wall, ledges, chain and bowl, stick roots, cage traps",
+   "says": "Study richer: salt drip, fine roots, stone arch; ours wall plainer, twigs",
+   "score": 72
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Upper right wall rings with a hanging trap",
-   "says": "No thick roots or moss; thin floating slivers and a plain green cord cross the stone.",
-   "score": 66
+   "there": "Upper right wall, ledge bars, stick roots, a net frame on a cord",
+   "says": "Study richer: thick roots and moss; ours forked sticks stuck on the wall, sliver gaps",
+   "score": 65
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7
    ],
    "render": 1,
-   "there": "The hooped barrel",
-   "says": "Staves are only a streaky grain with no joints, hoops flat brown bands without rust or rivets; no wicker basket or eel trap beside it.",
-   "score": 68
+   "there": "Barrel, lidded basket (stand-ins, not counted) and the stone wall behind",
+   "says": "Judged on wall only: study stones have relief and moss, ours dim flat paving",
+   "score": 70
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Drowned arch, woven pen in water, plank and rope kerb",
-   "says": "Pen and arch are built. Water is a flat opaque sheet with no ripple, bed or depth, no jars in it, no hatch or floats in the pen, a rope ring lies on the surface.",
-   "score": 65
+   "there": "Woven eel pen on posts in water under a niche arch",
+   "says": "Pen about as well made; study has hatch, floats, ripples, worn kerb timbers; ours kerb a smooth pole, niche shallow",
+   "score": 75
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.4
    ],
    "render": 1,
-   "there": "The patterned lidded basket",
-   "says": "As well made and as rich as the study's.",
-   "score": 96
+   "there": "Lidded basket (stand-in), wall and barred window",
+   "says": "Judged on built parts: study niche arch of wedge stones over clear water; ours none here, plain wall and grille",
+   "score": 68
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.6
    ],
    "render": 1,
-   "there": "A large pot and the edge of another",
-   "says": "Study groups several jars with tied cloth lids and cords before mossy stone. Ours is one faceted pot with plain banding, little mottling or wear.",
-   "score": 50
+   "there": "Pots (stand-ins) with wall and stone block behind",
+   "says": "Judged on wall only: study wall stones slimy, raised; ours flatter",
+   "score": 72
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.7
    ],
    "render": 1,
-   "there": "A coil of rope on the planks",
-   "says": "A two-turn ring with straight polygon segments, no loose coils or frayed end; no wicker basket.",
-   "score": 64
+   "there": "Rope coil on plank floor",
+   "says": "Study richer: round coiled rope with tail, moss in joints; ours a faceted polygon ring, flat boards",
+   "score": 62
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Plank floor with a rope end",
-   "says": "Grain is good; planks are flush with drawn black ticks for end joints, no open seams, moss or wet sheen.",
-   "score": 66
+   "there": "Plank floor, rope end, cast shadow",
+   "says": "Study richer: raised boards, mossy joints, wet shine; ours flat texture with drawn lines for joints",
+   "score": 65
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "Plank floor under the basket",
-   "says": "Same flat planks: no raised edges, moss in joints or wet shine.",
+   "there": "Plank floor under the basket foot",
+   "says": "Study richer: gaps, moss, sheen; ours flat grain with thin black dashes",
    "score": 65
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "Pots on planks",
-   "says": "Pots are plain faceted turnings without cloth lids or incised lines, the small jug is absent, floor bare of moss.",
-   "score": 64
+   "there": "Plank floor beside pots (stand-ins)",
+   "says": "Planks only: study joints open and mossy; ours flat with drawn lines",
+   "score": 70
   }
  ],
- "whole_sha": "6f0bc92607b170e063daf9a7de50acf304858d31d101c36ab7f4be82fb90fbe5"
+ "whole_sha": "8bc56a320da25d2889697c274c84b50e0cfcfd8f97b3ff09873e9f9f91376c9c"
 }

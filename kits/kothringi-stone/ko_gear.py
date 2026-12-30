@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from ko_base import (CLAY, COPPER, FIELD, IRON, LAMP, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, skin, stones, tone, wave)  # noqa: F401
+from ko_base import (CLAY, COPPER, EMBER, FIELD, IRON, LAMP, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, skin, stones, tone, wave)  # noqa: F401
 import ko_metal as T
 import ko_stone as K
 from lite import cover
@@ -24,12 +24,26 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
     m.grid(CLAY, P, P[..., :2]/4, .10 if not cold else .32)
     if not cold:                                             # what burns: round billets laid to one middle, charred to their hearts, on a bed of coals
         import ko_green
-        for i in range(7):
-            a = i*math.tau/7+.4*g.random()
+        for i in range(8):                                   # split billets and round ones, bark on, burnt black where they meet
+            a = i*math.tau/8+.5*g.random()
             d, e = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
-            ko_green.limb(m, [d*.03+[0, 0, .20+.035*(i % 3)], d*r*.42+e*.02*(i % 2)+[0, 0, .16+.02*(i % 3)], d*r*g.uniform(.72, .86)+[0, 0, .11]], .052, .040, i+seed, 7, (.36, .30, .25))
-        heap(m, (0, 0, .07), r*.66, .07, 34, g, (.05, .11), mat=CLAY, bevel=.02, col=(.17, .13, .12))
-        heap(m, (0, 0, .09), r*.4, .06, 16, g, (.04, .08), mat=CLAY, bevel=.015, col=(.50, .20, .10))      # coals still red under their ash
+            hi, L_ = .19+.045*(i % 3), r*g.uniform(.66, .86)
+            P = np.array([d*(.02+(L_-.02)*t)+e*.025*math.sin(t*4+i)+[0, 0, hi+(.10-hi)*t] for t in np.linspace(0, 1, 7)])
+            q, k_ = g.uniform(.034, .052), 9
+            A_, R_ = np.linspace(0, math.tau, k_+1), g.uniform(.80, 1.14, k_)
+            R_ = np.r_[R_, R_[0]]
+            split = np.where(np.cos(A_-i*2.1) > .45, .62, 1.)
+            Q = np.array([p+q*(1-.12*(1-t))*((R_*split*(1+.10*np.sin(A_*4+t*9+i)))[:, None]*(np.cos(A_)[:, None]*e+np.sin(A_)[:, None]*[0, 0, 1.])) for p, t in zip(P, np.linspace(0, 1, 7))])
+            v0, v1 = TIMBER.v("beam0", .05), TIMBER.v("beam0", .95)
+            char = np.array([.05, .07, .12, .26, .46, .56, .60])[:, None, None]*np.array([1., .86, .72])*np.ones((7, k_+1, 3))
+            m.grid(TIMBER.mat, Q, np.stack(np.broadcast_arrays((np.linspace(0, L_, 7)*.6+i*.3)[:, None], (v0+(v1-v0)*np.linspace(0, .5, k_+1))[None]), -1), char)
+            for end, c_ in ((0, .05), (-1, .62)):
+                o = Q[end][:-1]
+                m.poly(TIMBER.mat, o if end else o[::-1], [(.02*math.cos(b), v0+.02+.02*math.sin(b)) for b in A_[:-1]], c_)
+                m.poly(TIMBER.mat, o[::-1] if end else o, [(.02*math.cos(b), v0+.02+.02*math.sin(b)) for b in A_[:-1]], c_)
+        B_ = np.array([[(q*math.cos(b), q*math.sin(b), z+.012*math.sin(b*5+q*20)) for b in np.linspace(0, math.tau, 15)] for q, z in ((r*.78, .055), (r*.55, .105), (r*.28, .135), (0., .145))])
+        m.grid(EMBER, B_, B_[..., :2]/.8, 1.)
+        heap(m, (0, 0, .09), r*.66, .06, 30, g, (.035, .075), mat=CLAY, bevel=.014, col=(.12, .10, .095))
     else:                                                    # what went out five hundred years ago: ends of billets in a heap of ash
         for i in range(4):
             a = i*1.7+g.random()

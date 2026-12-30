@@ -182,11 +182,24 @@ def lamplight(n=256):
     return c.clip(0, 1), z, z, 1., (c*.95).clip(0, 1)
 
 
+def embers(n=512):
+    """A fire's bed: black coals under grey ash, with the heat showing in the cracks between them. It gives its own light, and only there."""
+    a, b, d = noise(5, 9, 70, 1.3, shape=(n, n)), noise(6, 2, 9, 1.4, shape=(n, n)), noise(7, 14, 120, 1., shape=(n, n))
+    heat = np.exp(-(a/.30)**2)*ease(b, -1.1, .9)
+    ash = ease(a+.5*d, .5, 1.7)
+    c = np.array([.030, .024, .021], "f4")*(1+.5*d)[..., None].clip(.4, 2)
+    c = mix(c, np.array([.30, .27, .24], "f4"), .8*ash)
+    c = mix(c, np.array([.80, .22, .03], "f4"), .85*heat)
+    h = (.012*np.abs(a)-.004*heat).astype("f4")
+    return c.clip(0, 1).astype("f4"), h, np.full((n, n), .05, "f4"), 1., (heat[..., None]*np.array([1., .30, .045], "f4")).clip(0, 1).astype("f4")
+
+
+MAKE["KoEmber"] = embers
 MAKE["KoLamp"] = lamplight
 MAKE["KoDay"] = daylight
 MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, pits=.2, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
 MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN)
-METRES = {"KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2.}
+METRES = {"KoEmber": 1., "KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2.}
 
 
 def one(out, k):
@@ -195,7 +208,7 @@ def one(out, k):
     a = g = None
     if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf"):
         a = next((x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 2), None)
-    if k in ("KoBead", "KoDay", "KoLamp"):
+    if k in ("KoBead", "KoDay", "KoLamp", "KoEmber"):
         g = next(x for x in r[3:] if isinstance(x, np.ndarray))
     field.save(out, k, *r[:3], METRES.get(k, 1.), alpha=a, glow=g)
     p = Path(out)

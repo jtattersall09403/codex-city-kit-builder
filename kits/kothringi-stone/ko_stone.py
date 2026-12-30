@@ -289,6 +289,10 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
                 for q_ in (1/3, 2/3):
                     a = (i+q_)*math.tau/n+.1
                     craft.rope(m, [S(a, t)-way(a, t)*.095 for t in np.linspace(.02, .80 if q_ < .5 else .72, 7)], .019, wood_, sides=4, col=.80, tail=False)
+            reed_ = stock
+            g_ = np.random.default_rng(seed+5)
+            for t in np.arange(.045, .90, .115/max(1., rise/3)):              # bundles of reed bound round the dome, one over another, each as thick as an arm: the relief under a thatch
+                craft.rope(m, [S(a, t+.004*math.sin(a*9+t*40))-way(a, t)*.035 for a in np.linspace(0, math.tau, max(18, n*2)+1)], .040*g_.uniform(.8, 1.15), reed_, sides=5, col=g_.uniform(.62, .95), tail=False)
             T_ = np.linspace(.13, .88, max(5, round(rise/.55)))
             for t0_, t1_ in zip(T_, T_[1:]):                 # and a thin lath between each two
                 t = (t0_+t1_)/2
@@ -296,7 +300,7 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             for i in range(n):
                 for t in T_:
                     a = i*math.tau/n+.1
-                    cord(m, S(a, t)-way(a, t)*.11, S(a, t+.02)-S(a, t-.02), .13, .13, 2, .014, **({} if stock is NEW else dict(col=(.62, .54, .40))))
+                    cord(m, S(a, t)-way(a, t)*.11, S(a, t+.02)-S(a, t-.02), 0.145, .145, 3, .017, **({} if stock is NEW else dict(col=(.62, .54, .40))))
     if knot and not any(q[3] > .95 for q in gone):
         c = S(0, 1.)*[0, 0, 1]
         def cap(u, t):                                     # one last sheaf bound over the crown, drawn in at a neck and let out in a tuft
@@ -545,7 +549,7 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
     L_ = [cuboid((0, 0, z), (wide*k_, thick*q_, h_), 0) for z, k_, q_, h_ in ((-.62, 1.02, 1.10, .13), (-.49, 1.12, 1.30, .13), (.20, 1.12, 1.34, .11), (.31, 1.03, 1.14, .10))]
     stones(m, [c @ M.T+p for c in L_], STONE, tone(g, 4, .84, .98)*np.array([.93, .97, .86]), .035, .006, g)
     for s in (-1, 1):
-        disc_cut(m, p+M @ np.array([0, s*(deep_(0.)+.025), -.03]), (0, s, 0), wide*.44, "tri1", up=tuple(d))
+        disc_cut(m, p+M @ np.array([0, s*(deep_(0.)+.025), -.03]), (0, s, 0), wide*.30, "tri1", up=tuple(d))
         for q in (-1, 1):                                    # the scroll it ends in, its picture let into its own round
             c_ = np.array([q*wide*1.02, 0, top_(1.)-.13])
             K_ = np.array([[(c_[0]+rr*math.cos(a_), yy, c_[2]+rr*math.sin(a_)) for a_ in np.linspace(0, math.tau, 15)] for rr, yy in ((.0, -deep_(1.)-.02), (.25, -deep_(1.)-.02), (.29, -deep_(1.)+.02), (.29, deep_(1.)-.02), (.25, deep_(1.)+.02), (.0, deep_(1.)+.02))]) @ M.T+p
@@ -867,6 +871,17 @@ def beads(m, f, s0, s1, z0, z1, n, seed=0, r=(.022, .05), depth=.012, on=None):
     q, P = g.uniform(r[0], (r[0]+r[1])/2, len(s))*.85, np.asarray(f(s, z, .004))
     N = np.asarray(f(s, z, .10))-P
     bead(m, P+N/np.linalg.norm(N, axis=1)[:, None]*q[:, None]*.30, q, c)
+
+
+def frieze(m, r, z, h=.20, cell="band0", col=(1.15, .42, .22), a0=0., a1=360.):
+    """A painted band round the inside of a wall of radius r, its foot at z: one of the carved sheet's bands, in ochre."""
+    from ko_paint import CELLS
+    row, q = divmod(CELLS.index(cell), 4)
+    k = max(1, round(math.radians(a1-a0)*r/(h*2.2)))
+    A = np.radians(np.linspace(a0, a1, k+1))
+    for a, b in zip(A, A[1:]):
+        P = [(r*math.cos(w), r*math.sin(w), z+v) for w, v in ((b, 0), (a, 0), (a, h), (b, h))]
+        m.quad(CARVE, *P, [((q+.03+.94*u)/4, 1-(row+.5-v*.24)/4) for u, v in ((0, -1), (1, -1), (1, 1), (0, 1))], col)
 
 
 def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):

@@ -5,11 +5,11 @@
   "pool-5.jpg"
  ],
  "renders_sha": [
-  "012e547bfa44c49440a7fa5705e325007833df6a79542a35a4df416932f0dfe7"
+  "b7eee9f5efc8b89344260788148439219e0647ebe7740494e295b201d44691b2"
  ],
  "whole": {
-  "says": "shell, screen, bench, weaves and floor match; the workshop is half empty: no armour, shields, chest, scales, baskets of scrap, grindstone or blankets, and the roof lattice is flat",
-  "score": 72
+  "says": "Same room, wall, bench and screens well made. The thatch is a flatter square grid with sparse tab lashings; the arms rack is a thin frame; shelves and floor corners are barer.",
+  "score": 90
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.7
    ],
    "render": 1,
-   "there": "thatch, ribs, straight battens, a few red ties, chain lamp, fat green tube chime",
-   "says": "lamp and plate as good; no crossed withies in layers, ties only here and there, chime is plain thick pipes with black open ends",
-   "score": 74
+   "there": "thatch dome, ribs, lath grid, red ties, wall plate, chain lamp, chime",
+   "says": "study's crossed, slanting laths with red cord and wrapped rib lashings give more depth; ours a regular square grid, ties are flat tabs",
+   "score": 85
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "thatch, ribs, grid of battens, hanging herb rail",
-   "says": "roof is a square grid over a striped texture, flatter than the study's crossed red-tied withies; no bead string",
-   "score": 68
+   "there": "thatch, ribs, lath grid, ties, hanging herb rack",
+   "says": "same: no crossing laths or cord lines, ribs thinner, lashings few and flat",
+   "score": 84
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, ribs, chain lamp, green tube chime",
-   "says": "lamp chain is finer work and as good; lattice flat and square, chime thick plain tubes",
-   "score": 75
+   "there": "thatch, ribs, chain lamp, bamboo chime",
+   "says": "lamp and chain as rich or richer; thatch behind poorer in the same way",
+   "score": 87
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.5
    ],
    "render": 1,
-   "there": "thatch, ribs, battens, wall plate, stone",
-   "says": "ribs and plate good; no crossed laths, few lashings, shallow relief",
-   "score": 72
+   "there": "thatch, ribs, wall plate, stone top",
+   "says": "no diagonal laths or wrapped lashings; surface reads as printed grid",
+   "score": 84
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.6
    ],
    "render": 1,
-   "there": "arched niche window, cracked plaster, stone course, lamp, loom post",
-   "says": "window, plaster and stone as rich; the basket of tools at the wall foot is missing",
-   "score": 86
+   "there": "arched niche of blocks, plaster with damage, stone course, lamp, loom post",
+   "says": "stonework equal; plaster damage a little flatter, niche has a bare bar in place of a shutter",
+   "score": 92
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.3
    ],
    "render": 1,
-   "there": "woven screen, hung green rings, jug, plain dome, bench",
-   "says": "screen and wall equal; bench goods few: no bead bowl or cups, the helmet is a smooth dome with no rim, ribs or cheek pieces",
-   "score": 80
+   "there": "woven screen, stone course, plaster, jars, rings, bench end",
+   "says": "screen as deep; slightly more uniform and washed",
+   "score": 94
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.4
    ],
    "render": 1,
-   "there": "shelf frame, window, stone shelves with plain jars, hamper, plank and tools",
-   "says": "study crowded with helmets, boxes, scales, a sword on a cloth and folded stacks; ours sparse plain lathe shapes, blocks for goods, a bare timber for the work",
-   "score": 52
+   "there": "shelf frame, barred window, stone shelves, bench top",
+   "says": "shelves and frame as well made; window a blank flat pane with thin bars, bench top plain",
+   "score": 90
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.2
    ],
    "render": 1,
-   "there": "a rack of thin rods with flat brown blades against bare wall",
-   "says": "no armour, tags, studded shields or iron-bound chest; spear heads are flat brown paddles with no metal or socket",
-   "score": 28
+   "there": "spear rack: two posts and two rails against plaster",
+   "says": "study's rack is heavier with pegs, lashed joints, plank base; ours thin sticks with bare joints (arms not counted)",
+   "score": 80
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "bed frame with a smooth orange pad and pillow, big woven basket, bare flags",
-   "says": "frame as good; bedding is one glossy lozenge on a flat sheet with no folds or weave; no mat, no baskets of scrap",
-   "score": 40
+   "there": "bed frame on flagstones",
+   "says": "flags equal in edge and wear",
+   "score": 95
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flags with moss, patterned mat, carved bench leg, bed end",
-   "says": "flags, carving and mat as rich; mat lies dead flat with no fringe",
-   "score": 93
+   "there": "flagstones, carved bench leg, mat",
+   "says": "flags and leg equal; less moss and grime in joints",
+   "score": 94
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.0
    ],
    "render": 1,
-   "there": "woven bench front, carved hand stone, flags",
-   "says": "weave, carving and floor as good; no grindstone on its frame beside",
-   "score": 85
+   "there": "woven bench front, carved stone legs, flags",
+   "says": "equal weave, carving and floor",
+   "score": 97
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "woven red frame screen with rope rim and posts",
-   "says": "weave, rim and posts as fine as the study",
+   "there": "red woven frame screen with rope edge and post",
+   "says": "equal weave and binding",
    "score": 96
   }
  ],
- "whole_sha": "bf05d4741a32458eb5c86db584f17d574614faf5c6b74c1c28a18390d1737734"
+ "whole_sha": "97ea8b5de66cc05b53ff65d56a0f0fb86491b1cdeabf2ab43d26e125f040ea30"
 }

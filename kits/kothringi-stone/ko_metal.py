@@ -177,18 +177,18 @@ def bell(r=.8, h=None, seed=0, clapper=True):
     """A cast bell, its crown at z = 0: waisted, banded and green. r is its mouth's radius, from a hand to a house."""
     m = Mesh()
     h = h or r*1.75
-    prof = [(1., 0), (.97, .04), (.80, .16), (.66, .34), (.60, .58), (.55, .78), (.44, .92), (.22, .985), (.0, 1.)]
-    A = np.linspace(0, math.tau, 19)
+    prof = [(1., 0), (1.0, .025), (.95, .06), (.86, .12), (.77, .19), (.69, .29), (.64, .42), (.605, .58), (.575, .72), (.53, .84), (.44, .925), (.30, .97), (.15, .992), (.0, 1.)]
+    A = np.linspace(0, math.tau, 25)
     v0, v1 = COPPER.v("plate", .02), COPPER.v("plate", .98)
     P = np.array([[(q*r*math.cos(a), q*r*math.sin(a), -h+h*z) for a in A] for q, z in prof])
-    U = np.array([[(i/18*math.tau*r/2, v0+(v1-v0)*z) for i in range(19)] for _, z in prof])
+    U = np.array([[(i/24*math.tau*r/2, v0+(v1-v0)*z) for i in range(25)] for _, z in prof])
     C = old(P, 1., seed+3, .8*r)*.94
     m.grid(METAL, P, U, C)
     I = P[:-1]*[.90, .90, 1]+[0, 0, .02]
     m.grid(METAL, I, U[:-1], .30, back=True)
     m.grid(METAL, np.stack([I[0], P[0]]), np.stack([U[0], U[0]+[0, .02]]), .9)
     for z, k in ((.13, .845), (.62, .60), (.70, .585)):
-        craft.rope(m, [(k*r*math.cos(a), k*r*math.sin(a), -h+h*z) for a in A], .022*max(1, r), WIRE, sides=4, col=(1., .98, .84), tail=False)
+        craft.rope(m, [(k*r*math.cos(a), k*r*math.sin(a), -h+h*z) for a in A], .024*r, WIRE, sides=4, col=(1., .98, .84), tail=False)
     for i in range(4):                      # the crown's loops
         a = i*math.pi/2+.4
         Q = [np.array([.17*r*math.cos(a)*math.sin(t), .17*r*math.sin(a)*math.sin(t), -.03+.24*r*(1-math.cos(t))/2*1.2]) for t in np.linspace(0.6, math.pi, 5)]

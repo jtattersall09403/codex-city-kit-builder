@@ -118,10 +118,10 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         if wet is not None:
             c = c*(1-np.clip((wet+.12-P[:, 2])/.25, 0, 1)[:, None]*np.array([.5, .42, .45]))
         return c
-    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], seed=seed, grain=grain)
+    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/min(cell, .5))+1)), [v for q, *_ in H for v in (q["s"]-q["w"]/2, q["s"], q["s"]+q["w"]/2) if 0 < v < path.L]]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], seed=seed, grain=grain)
     if mat == FIELD:                                         # stones stand proud of the two walls; none out of the vault, where it would seem to fall
         for v0, v1 in ((0., wall), (V-wall, V)):
-            stick(m, region & box(0, v0, path.L, v1), f, .85, False, shade, seed)
+            stick(m, region & box(0, v0, path.L, v1), f, 1.5, False, shade, seed, STONE, (.18, .52), (.025, .085))
     if mat == ROCK:                                          # broken rock: blocks and ledges that stand out of the cut face, so it is never one smooth sheet
         stick(m, region & box(0, .1, path.L, V-.1), f, .95, False, shade, seed+5, ROCK, (.30, 1.0), (.05, .19))
         stick(m, region & box(0, .1, path.L, V-.1), f, .8, False, shade, seed+6, ROCK, (.14, .34), (.03, .11))
@@ -145,6 +145,13 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                     z1 = q.get("z", 0.)
             if z1 > .05:
                 m.hull([(*(path.at(s)[0][:2]+np.array([-path.at(s)[1][1], path.at(s)[1][0]])*k*x), path.at(s)[0][2]+z) for s in (a, b) for x in (R, R+.4) for z in (z0-.2, z1)])
+    if mat == FIELD:                                         # grit and chips along the foot of both walls
+        for k in range(round(path.L*7)):
+            s, x = g.uniform(.1, path.L-.1), g.choice((-1, 1))*(R-abs(g.normal(.04, .16)))
+            if any(q.get("kind") == "door" and abs(s-q["s"]) < q["w"]/2 for q, *_ in H):
+                continue
+            r_ = g.uniform(.015, .055)
+            stones(m, [cuboid(tuple(np.asarray(fl(np.array(s), np.array(x))).reshape(3)-[0, 0, r_*.3]), (r_*2.2, r_*1.5, r_*1.2), g.uniform(0, 3))], STONE, g.uniform(.5, .9), .02, .008, g)
     if ribs:
         # a rib goes where nothing is cut in either wall: the free places are found first, then one is taken about every `rib` metres
         S = np.arange(.14, path.L-.13, .06)
@@ -181,7 +188,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         kind = q.get("kind", "niche")
         dp = q.get("depth", .62)
         fb = lambda s, v, dp=dp: f(s, v, dp)
-        reveal(m, mat, o, f, fb, .92, foot=q.get("foot", q.get("z", 0.) > .05), inner=.68)
+        reveal(m, STONE if kind == "window" else mat, o, f, fb, .92, foot=q.get("foot", q.get("z", 0.) > .05), inner=.68)
         if kind == "window":                                  # its sill: one worn slab through the wall's whole thickness, standing out into the way
             v = (lambda z: z) if side == "l" else (lambda z: V-z)
             zz, a0, a1 = q.get("z", 0.), q["s"]-q["w"]/2-.10, q["s"]+q["w"]/2+.10
@@ -194,7 +201,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
                 bars.append((s0-.13, s1+.13, z1-.005, z1+.12, .11))
             stones(m, [[f(a, v(z), .10) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]+[f(a, v(z), -d*g.uniform(.85, 1.1)) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))] for a0, a1, b0, b1, d in bars], STONE, tone(g, len(bars), .80, .98), .022, .008, g)
         if q.get("frame", kind in ("door", "window")):
-            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.22, .025, .12, .26) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
+            surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.24, .07, .12, .27) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])
@@ -209,7 +216,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             v = (lambda z: z) if side == "l" else (lambda z: V-z)
             at4 = [(q["s"]+u*(q["w"]/2+.03), v(z)) for u, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
             stones(m, [[f(a, b, d0+.10) for a, b in at4]+[f(a, b, d0) for a, b in at4]], STONE, .9*np.array([1, .99, .95]), .03, .008, g)
-            mid = np.asarray(f(q["s"], v((z0+z1)/2), d0-.018)).reshape(3)
+            mid = np.mean([np.asarray(f(a, b, d0)).reshape(3) for a, b in at4], 0)-nn*.022      # the middle of the flat slab, not of the curve behind it
             K.disc_cut(m, mid, -nn, min(q["h"]*.92, .72), q.get("cell", "hand"), col=1.05)
         if kind == "opened":
             t_ = np.array([math.cos(yaw), math.sin(yaw), 0])      # its slab lies along the wall's foot, broken in two, with what broke off it
@@ -270,7 +277,7 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
         c = .62+.30*np.clip(P[:, 2]/1.5, 0, 1)*np.clip(1.3-P[:, 2]/h, 0, 1)
         c = c*(1+.22*wave(P, 1.6, seed+2))
         return np.stack([c*.98, c, c*.97], 1)
-    skin(m, mat, region, f, flip=True, tint=shade, xs=np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), zs=np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))], level=.72)
+    skin(m, mat, region, f, flip=True, tint=shade, xs=np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), zs=np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))], level=.72, grain=.55)
     for q_, o in O:
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)

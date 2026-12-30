@@ -126,17 +126,24 @@ def models():
     piece("TombDome", tombdome, big=True)
     piece("TombDoor", lambda: tombdoor())
     def captain():
-        m = G.bier(seed=2, lid="shut").add(V.effigy(2.0, tris=7600, mat=MOON), (0, 0, .87))
-        q = V.face("long", .06, .33, 1500, 4, MOON)          # the mask he was buried in, laid over the carved face
-        for k, v in q.parts.items():                         # it looked to -y with its crown up: now it looks up, its crown to -x
-            m.parts.setdefault(k, []).extend((P @ np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]]).T+[-.735, 0, 1.165], U, C, N @ np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]]).T) for P, U, C, N in v)
-        C = [np.array([(-.74+rr*math.cos(a+da), rr*math.sin(a+da), z) for z in (.90, .965) for rr, da in ((.17, -.07), (.40, -.06), (.40, .06), (.17, .07))]) for a in np.linspace(math.pi*.56, math.pi*1.44, 9)]
-        stones(m, C, MOON, .92, .016, .003)                  # the fan of plates behind his head
-        craft.member(m, (-.26, 0, 1.205), (.86, 0, 1.155), .085, .022, COPPER, "strap", up=(0, 1, 0), arris=.006, col=.8)
-        craft.member(m, (-.30, -.17, 1.21), (-.30, .17, 1.21), .045, .04, COPPER, "bar", up=(0, 0, 1), arris=.008)
-        craft.member(m, (-.31, 0, 1.21), (-.52, 0, 1.22), .034, .034, IRON, "bar", arris=.006)
-        for x in (-.44, -.02, .36):
-            craft.member(m, (x, -.23, 1.06), (x, .23, 1.06), .055, .018, COPPER, "strap", up=(0, 0, 1), arris=.004)
+        """His coffin: a coped lid cut with his sword from end to end and the wind's spirals on both slopes, the kings' three-armed sign at its head."""
+        m, g = G.bier(seed=2, lid="shut"), np.random.default_rng(12)
+        L_, w_, z_ = 2.16, .92, .868
+        prof = lambda x: 1-.10*(abs(x)/(L_/2))**3
+        for s in (-1, 1):                                    # the two slopes, a flat ridge between them
+            C = [np.array([(x0, s*w_/2*prof(x0), z_), (x1, s*w_/2*prof(x1), z_), (x1, s*.13, z_), (x0, s*.13, z_), (x0, s*w_/2*prof(x0), z_+.045), (x1, s*w_/2*prof(x1), z_+.045), (x1, s*.13, z_+.20), (x0, s*.13, z_+.20)]) for x0, x1 in zip(np.linspace(-L_/2, L_/2, 4), np.linspace(-L_/2, L_/2, 4)[1:])]
+            stones(m, C, STONE, tone(g, 3, .88, .98), .018, .004, g)
+            for i in range(6):
+                x = -L_/2+.24+i*(L_-.48)/5
+                K.disc_cut(m, (x, s*.292, z_+.135), (0, s*.155, .33), .25, ("spiral", "wind", "ring0")[i % 3], up=(0, -s, 0))
+            C = [cuboid((x, s*(w_/2*prof(x)-.02), z_+.03), (.115, .05, .035), 0) for x in np.linspace(-L_/2+.08, L_/2-.08, 17)]
+            stones(m, C, STONE, .96, .012, .002, g)          # a rope of small blocks along the edge
+        stones(m, [cuboid((0, 0, z_), (L_, .27, .205), 0)], STONE, .95, .014, .003, g)
+        z = z_+.205                                          # the sword, in high relief: a spine down its blade, a scroll at each end of its guard
+        S_ = [np.array([(-.36, s*.0, z), (.96, s*.0, z), (.86, s*.062, z), (-.36, s*.070, z), (-.36, 0, z+.050), (.94, 0, z+.030), (.86, s*.058, z+.012), (-.36, s*.066, z+.012)]) for s in (-1, 1)]
+        stones(m, S_, STONE, 1.05, .006, .001, g)
+        stones(m, [cuboid((-.41, 0, z), (.085, .46, .062), 0), cuboid((-.60, 0, z), (.30, .055, .055), 0), *[cuboid((-.60+q, 0, z), (.022, .074, .066), 0) for q in np.linspace(-.12, .12, 5)], *[cuboid((-.41, s*.23, z), (.13, .10, .075), 0) for s in (-1, 1)]], STONE, 1.04, .012, .002, g)
+        K.disc_cut(m, (-.83, 0, z+.045), (0, 0, 1), .235, "tri1", up=(-1, 0, 0))
         return m
     piece("CaptainBier", captain, big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
@@ -159,7 +166,7 @@ def fallen():
     for mat, rows in b.parts.items():
         for P, UV, C, Nn in rows:
             R = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0.]])
-            m._put(mat, P @ R.T+[0, 0, .3], UV, C, Nn @ R.T)
+            m._put(mat, P @ R.T+[0, 0, .14], UV, C, Nn @ R.T)
     m.hull([(x, y, z) for x in (-.6, 1.6) for y in (0, H*.5) for z in (0, .6)])
     return m
 
@@ -182,7 +189,7 @@ def tombdress():
         for i in range(5-row):
             b = (-22+17*i+8*row)*D
             C.append(cuboid((2.92*math.cos(b), 2.92*math.sin(b), z), (.42, .84, h), b, top=.985))
-    stones(m, C, STONE, np.array([.30, .31, .32])*g.uniform(.8, 1.1, len(C))[:, None], .035, .008, g)
+    stones(m, C, STONE, np.array([.50, .51, .52])*g.uniform(.8, 1.1, len(C))[:, None], .035, .008, g)
     for i, b in enumerate((-13, 4, 21)):
         K.disc_cut(m, (2.695*math.cos(b*D), 2.695*math.sin(b*D), .33), (-math.cos(b*D), -math.sin(b*D), 0), .46, ("ring0", "wave0", "ring0")[i], col=.32)
     X.litter(m, (0, -1.6, .012), 3.2, 1.8, 50, 9)

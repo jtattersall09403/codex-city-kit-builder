@@ -15,8 +15,8 @@ from lite import shade
 from site_ import CITY, DRAFT, PRE, U
 
 FOLDER = "Kothringi"
-SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp"]
-SMALL = {"KoLamp", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods"}
+SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp", "KoEmber"]
+SMALL = {"KoLamp", "KoEmber", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods"}
 
 
 def key_of(k):
@@ -28,7 +28,7 @@ def far(m, share=8):
     import fast_simplification as fs
     out = Mesh()
     for mat, (P, UV, C, N) in m.merged().items():
-        if mat in ("KoBead", "KoCloth", "KoLeaf", "KoDay", "KoLamp"):
+        if mat in ("KoBead", "KoCloth", "KoLeaf", "KoDay", "KoLamp", "KoEmber"):
             continue
         n = max(24, len(P)//share)
         V, k = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)
@@ -112,7 +112,7 @@ def main():
     P = {k: m for k, m in site_.PIECES.items() if k in used}
     outside = {r["key"] for s in S for r in s.refs}
     refs = [(r["key"], np.array(r["at"])+[*s.o, 0], r["yaw"], r["scale"], s.name) for s in S for r in s.refs]
-    shade.place({k: P[k] for k in outside}, refs, low=.42, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp"), store=DRAFT/"maps/shade.pkl", reach=3.5)
+    shade.place({k: P[k] for k in outside}, refs, low=.42, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp", "KoEmber"), store=DRAFT/"maps/shade.pkl", reach=3.5)
     for s in S:
         for R in s.rooms.values():
             keys = {r["key"] for r in R.refs}-outside
@@ -120,7 +120,7 @@ def main():
                 m = Mesh()
                 m.parts = {q: list(v) for q, v in P[k].parts.items()}
                 return m
-            shade.place({r["key"]: P[r["key"]] if r["key"] in keys and not getattr(P[r["key"]], "done", False) else copy(r["key"]) for r in R.refs}, [(r["key"], r["at"], r["yaw"], 1., R.name) for r in R.refs], low=.5, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp"), store=DRAFT/f"maps/shade-{R.name}.pkl", reach=2.5)
+            shade.place({r["key"]: P[r["key"]] if r["key"] in keys and not getattr(P[r["key"]], "done", False) else copy(r["key"]) for r in R.refs}, [(r["key"], r["at"], r["yaw"], 1., R.name) for r in R.refs], low=.5, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp", "KoEmber"), store=DRAFT/f"maps/shade-{R.name}.pkl", reach=2.5)
             for k in keys:
                 P[k].done = True
     if not only:

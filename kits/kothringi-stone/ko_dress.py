@@ -61,10 +61,11 @@ def coil(m, at, r=.2, turns=4, wire=True, seed=0, lie=False):
     """A coil of rope or of metal wire, hung on a peg at `at` with its back to y = 0, or lying flat."""
     g, at = np.random.default_rng(seed), np.asarray(at, float)
     P = []
-    for i in range(turns*12+1):
-        a = i*math.tau/12
-        q, o = r*(1+.05*math.sin(i*.7+seed)), .016*(i/12-turns/2)*1.3
-        P.append(at+([q*math.cos(a), q*math.sin(a), .02+.5*abs(o)+.012*math.sin(i)] if lie else [q*math.sin(a)*.9, -.05+o, -r*.94+q*math.cos(a)*1.06]))
+    seg = 20 if lie else 14
+    for i in range(turns*seg+1):
+        a = i*math.tau/seg
+        q, o = r*(1+.05*math.sin(i*.7+seed)), .016*(i/seg-turns/2)*1.3
+        P.append(at+([(q-.018*(i/seg % 3))*math.cos(a), (q-.018*(i/seg % 3))*math.sin(a), .018+.020*int(i/seg/3)+.006*math.sin(i*1.3)] if lie else [q*math.sin(a)*.9, -.05+o, -r*.94+q*math.cos(a)*1.06]))
     if wire:
         T.wire(m, P, .014, sides=4)
     else:
@@ -298,7 +299,7 @@ def hanging_cloth(w=1.3, h=1.15, colour="red", seed=0):
     S, Q = np.linspace(0, 1, k*6+1), np.linspace(0, 1, 8)
     dip = np.abs(np.sin(S*k*math.pi))
     P = np.array([[(-w/2+w*s_*(1-.02*t), -.065-(.018+.020*t)*math.cos(s_*k*math.tau)-.012*math.sin(s_*7+t*3+seed), -.03-.035*d*(1-t)-h*t*(1+.012*math.sin(s_*4+seed))) for s_, d in zip(S, dip)] for t in Q])
-    U = np.stack(np.broadcast_arrays(S*w*1.05/st.metres, np.asarray(st.v(colour, .04+.92*Q))[:, None]), -1)
+    U = np.stack(np.broadcast_arrays(S*w*1.05/st.metres, np.asarray(st.v(colour, .12+.66*Q))[:, None]), -1)
     C = np.clip((.84+.16*np.cos(S*k*math.tau))[None]*np.linspace(1., .86, 8)[:, None], 0, 1)[..., None]*np.ones(3)
     m.grid(st.mat, P, U, C)
     for i in range(k+1):

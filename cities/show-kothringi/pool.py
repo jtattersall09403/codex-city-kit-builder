@@ -598,6 +598,8 @@ def hangings():
         around(m, X.hanging_cloth(w, 1.2, c, int(abs(a))), 4.44, a, 2.2)
     for i, (x, y) in enumerate(((1.9, .9), (-.6, -1.6), (-2.4, .2))):
         X.hung(m, T.cluster(5, .55, .13, i+3), (x, y, 3.7), K.under(5.55, 2.52, 3.9, x, y))
+    K.frieze(m, 4.41, 2.24, .20)
+    X.hang(m, X.herbs(1.5, 7, 9, .4, .30), (3.72, 1.35, 2.30), 1.92)
     lampwires(m, ((-1.6, 1.9, 3.1), (2.4, -1.4, 3.1)), lambda x, y: K.under(5.55, 2.52, 3.9, x, y))
     shutters(m, 4.5, GUEST)
     for x, y, z, a, n, s in ((2.2, 1.9, 3.0, -.7, 6, 2), (-1.9, -1.9, 3.05, .8, 5, 4), (-.2, 3.0, 3.0, .0, 6, 7)):

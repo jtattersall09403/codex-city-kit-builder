@@ -56,5 +56,10 @@
   "new": "a lit room behind a window, on a sheet that glows",
   "tried": "glass.window: these openings have no glass",
   "since": "2026-12-30"
+ },
+ "KoEmber": {
+  "new": "a fire's bed that glows only in the cracks between its coals",
+  "tried": "goods.goods and metal.pair: neither gives light; the held fires bring their own flames and no bed",
+  "since": "2026-12-30"
  }
 }

@@ -42,7 +42,7 @@ def models():
     holes = []
     OPEN.clear()
     for i, a in enumerate(WINDOWS):
-        holes.append(dict(side="l", s=at(a), w=.95, h=1.25, z=.72, kind="window", depth=.60))
+        holes.append(dict(side="l", s=at(a), w=1.12, h=1.42, z=.66, kind="window", depth=.60))
     kinds = ("grave", "opened", "grave", "niche", "grave", "grave", "opened", "grave", "niche", "grave", "grave", "niche", "opened", "grave")
     for i, k in enumerate(kinds):
         s = 3.4+i*(PATH.L-6)/len(kinds)
@@ -59,10 +59,11 @@ def models():
         s0, s1 = PATH.L*j/n, PATH.L*(j+1)/n
         part = Q.Part(PATH, s0, s1)
         piece(f"Gallery{j}", lambda part=part, s0=s0, s1=s1, j=j: Q.gallery(part, W, WALL, [dict(q, s=q["s"]-s0) for q in holes if s0+.0 <= q["s"] < s1], rib=2.2, seed=3, moss=.10, grain=1.4, stout=.20, out=.26, sill=('r', .27), ends=(j == 0, True))[0], big=True)
-    top = [dict(a=a % 360, w=.95, h=1.25, z=10.+PATH.at(at(a))[0][2]+.72, day=False) for a in WINDOWS]
+    top = [dict(a=a % 360, w=1.25, h=1.85, z=10.+PATH.at(at(a))[0][2]+.46, day=False) for a in WINDOWS]
     for j in range(n):                                    # a burial way: lamp smoke on its stone, darker overhead
         site_.PIECES[f"Gallery{j}"].shade(lambda P, N: np.array([.80, .74, .66])*(1-.22*np.clip(-N[:, 2:], 0, 1)))
     piece("Shaft", lambda: Q.shaft(RS, 13.4, top, seed=6, rings=4.4), big=True)
+    site_.PIECES["Shaft"].shade(lambda P, N: np.array([.42, .52, .66])*(1-.35*np.clip((7-P[:, 2:])/7, 0, 1)))          # lit by nothing but the sky far over it
     piece("ShaftTop", lambda: K.corbel(RS, 13.3, 3.2, 6, side="in", eye=.9, seed=4))
     piece("ShaftFloor", lambda: Q.cavefloor(RS*1.02, 3, (0, 0, 2.7, .9)))
     piece("ChimeRail", rail)
@@ -192,9 +193,9 @@ def bank():
         def at(self, s, up, d=0.):
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
             x, y = self.x0+s, 1.5+3.5*up/self.H
-            return np.stack([x, y-d*.7, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.7], -1)
+            return np.stack([x, y-d*.25, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.35], -1)
     for i, (x0, w) in enumerate(((-16., 3.6), (-12.8, 3.8), (-9.4, 3.2), (-6.9, 2.9), (4.0, 3.1), (6.8, 3.4), (9.9, 3.6), (13.2, 3.2))):
-        L.climber.spill(m, Slope(x0, w), .1, w-.1, L.LOOK, drop=(1.3, .8, 1.7, 1.0)[i % 4], seed=i+50, back=.6)
+        L.climber.spill(m, Slope(x0, w), .1, w-.1, L.LOOK, drop=(2.6, 1.6, 3.2, 2.0)[i % 4], seed=i+50, back=.6)
         if i % 2:
             L.climber.climb(m, Slope(x0, w), w*.4, L.LOOK, high=2.2, wide=1.8, seed=i*2+70)
     for i, (x, y, r) in enumerate(((-5.2, 2.2, .55), (-7.9, 3.5, .8), (-8.4, 2.0, .5), (-11.2, 3.4, .9), (-10.9, 2.0, .6), (-14.4, 3.0, .9), (5.4, 2.4, .6), (8.2, 3.6, .9), (8.0, 2.0, .45), (11.2, 3.5, 1.0), (11.0, 2.2, .6), (14.6, 3.4, .9), (-6.0, 4.4, .6), (6.4, 4.5, .7), (-9.6, 4.8, .7), (10.2, 4.8, .7))):
@@ -244,8 +245,8 @@ def caverndress():
             x, y, L0, r0 = q*math.cos(a)+g2.normal(0, .35), q*math.sin(a)+g2.normal(0, .35), g2.uniform(.4, 1.9), g2.uniform(.09, .24)
             A_, T_ = np.linspace(0, math.tau, 10), np.linspace(0, 1, 7)
             P = np.array([[(x+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.cos(b)+.03*math.sin(t*5+j), y+r0*(1-t)**.75*(1+.16*math.sin(t*17+i))*math.sin(b), z+.5-(L0+.5)*t) for b in A_] for t in T_])
-            m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.62, .92, 7)[:, None]*np.ones((7, 10)))
-            m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.62, .92, 7)[:, None]*np.ones((7, 10)), back=True)
+            m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.42, .66, 7)[:, None]*(1+.25*np.sin(A_*3+i))[None]*np.ones((7, 10)))
+            m.grid(ROCK, P, np.stack(np.broadcast_arrays((A_*r0/4)[None], (T_*L0/4)[:, None]), -1), np.linspace(.42, .66, 7)[:, None]*(1+.25*np.sin(A_*3+i))[None]*np.ones((7, 10)), back=True)
     L.hanging(m, [(5.2*math.cos(a+.3), 5.2*math.sin(a+.3), 8.6) for a in A[::2]], (.8, 2.2), .04, 9, 3)
     W_ = T.span((-8.2, 3.4, 4.6), (7.6, 4.6, 4.8), 1.0, 22)
     T.wire(m, W_, .02)
@@ -389,9 +390,10 @@ def gallery(S):
     p, y = PATH.frame(1.6)
     q, _ = PATH.frame(8.6)
     R.view("coming in", p+[0, 0, 1.7], q+[0, 0, 1.4], 18)
-    p, y = PATH.frame(14.9)
-    q, y2 = PATH.frame(19.6)
-    q = q+[-.25*math.sin(y2), .25*math.cos(y2), 0]
+    p, y = PATH.frame(15.1)
+    p = p+[.55*math.sin(y), -.55*math.cos(y), 0]
+    q, y2 = PATH.frame(18.9)
+    q = q+[-.75*math.sin(y2), .75*math.cos(y2), 0]
     R.view("half way down", p+[.80*math.sin(y), -.80*math.cos(y), 1.7], q+[0, 0, 1.25], 17)
     a = WINDOWS[2]*D
     z = float(PATH.at(at(WINDOWS[2]))[0][2])

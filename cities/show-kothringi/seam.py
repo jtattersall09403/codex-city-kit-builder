@@ -73,7 +73,7 @@ def cliff():
         g = np.exp(-((z-seamline(s)-GAP*.45)/1.5)**2)*(.75+.35*wave(P, 1.3, 9))          # the stain of the copper, along the seam and running down from it
         g = np.clip(np.maximum(g, .7*np.exp(-np.clip(seamline(s)-z, 0, 9)/2.4)*(z < seamline(s))*np.clip(wave(P*[2.4, 1, .25], 1.4, 6)+.25, 0, 1)), 0, 1)[:, None]
         return np.stack([c, c, c*.97], 1)*(1-g*np.array([.62, .12, .34]))
-    skin(m, ROCK, region, face, .62, tint=shade)
+    skin(m, ROCK, region, face, .62, tint=shade, grain=.5)
     stick(m, region.buffer(-.2), face, .30, False, shade, 7, ROCK, (.6, 2.2), (.10, .42))         # ledges and split blocks, large and small
     stick(m, region.buffer(-.2), face, .55, False, shade, 8, ROCK, (.22, .7), (.05, .20))
     for h in holes:

@@ -5,10 +5,10 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "4c4a655c3fc93379fd328de64d32e80c95eec0139bd300848be8059fd8390886"
+  "7fb50e107ceacdda0d47af6ef551d731eacd6688bbb5c680fec91f52e199e662"
  ],
  "whole": {
-  "says": "Same room with loom, rope rail, shelves, hearth and bench, well furnished. Study richer: fibrous roof with red lashings, window, red wall hanging and lamp bracket, herbs and cane baskets, thick rope coils; ours has smooth thin roof rods, a bare left wall, flat-ringed coils, uniform hearth blocks.",
+  "says": "Plaster, flags and hung rope are good. Short in the roof (flat blurred reed sheet, faint lashings), no window, smooth tube logs with no ember bed, ring-shaped coils, a glossy hanging with a detached fringe, and no sagging rope line.",
   "score": 75
  },
  "squares": [
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "smooth roof rods, plank wall plate, flat stone band over plaster",
-   "says": "roof thin and unfibred with barely any lashing; no coil of twisted rope here and no window jamb; stone flatter",
-   "score": 65
+   "there": "Flat reed roof, timber wall plate, stone band, pole and top of the red hanging",
+   "says": "Study richer: stick-by-stick thatch, thick poles with red cord lashings, a twisted coil and window jamb; ours is a flat sheet and a plain plank.",
+   "score": 62
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "herb rack, rail hung with whipped rope hanks, stone band",
-   "says": "hanks well made but small and alike, roof smoother, no deep-set window with shutter",
-   "score": 74
+   "there": "Reed roof, herb rack, hanks tied to the wall plate, stone band",
+   "says": "Hanks are well twisted and the herbs good; roof is flat with no depth or lashing, the line does not sag, no window.",
+   "score": 66
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "chime, rail with rope hanks, stone band, smooth roof",
-   "says": "study roof and fibre sheaves fuller and rougher; ours hanks thin and repeated",
-   "score": 72
+   "there": "Reed roof, green tube chime, hanks on the wall plate",
+   "says": "Roof flat and banded dark against the study's lashed pole lattice; hanks stiff and uniform, no loose fibre sheaves.",
+   "score": 65
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "rail with long hanks and ring coils, stone band",
-   "says": "rope twist is good; roof and lashing poorer, stones flatter",
-   "score": 76
+   "there": "Hanks on the wall plate, rope rings on a rail, stone band, roof",
+   "says": "Rope twist is good; roof blurred, hanks end in blunt cut strands and do not knot or loop.",
+   "score": 70
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.8
    ],
    "render": 1,
-   "there": "plain cracked plaster wall, edge of loom frame with rings",
-   "says": "no red hanging, no lamp on its bracket, no window: a bare wall where the study has three things",
-   "score": 50
+   "there": "Red striped hanging with pointed hem, rail, plaster",
+   "says": "Study's cloth is woven with thread detail and a corded hanger; ours is glossy smooth with flat stripes, hangs off its rail, and the fringe floats below as separate sticks; no lamp bracket, no window. Plaster equal.",
+   "score": 60
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "loom frame with rings hung over it, plaster, flags",
-   "says": "frame as well made; rings overlap and cross the frame, no window",
-   "score": 78
+   "there": "Upright loom frame with green bars, rope rings over it, stand-in jars",
+   "says": "Frame is made of thin slats with no pegs or joinery, rings overlap it without hooks; window missing.",
+   "score": 74
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "corbel shelves, tripod and pot, bench, plaster wall",
-   "says": "no hanging herbs, no baskets of canes, bench bare of spools and tools",
-   "score": 60
+   "there": "Stone shelves, iron pot frame, table and jar stand-ins",
+   "says": "Shelves and frame as sound; the wall lacks the hung dried herbs and the cane bundles, shelves nearly bare of built detail.",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "row of ring coils on a rail, bench, plaster",
-   "says": "coils are flat perfect hoops, some plain green, study coils hang slack under their weight; wall equal",
-   "score": 80
+   "there": "Rope coils on a rail, plaster wall",
+   "says": "Plaster equal; coils are near-perfect closed rings, evenly overlapped like tyres, against hanks that sag from pegs.",
+   "score": 76
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     8.8
    ],
    "render": 1,
-   "there": "cracked plaster and flag floor around the bed (bed not counted)",
-   "says": "floor and wall as rich as the study's",
+   "there": "Flag floor and plaster wall round the pallet",
+   "says": "Cot, rug and chest not counted; floor and wall foot about as good.",
    "score": 90
   },
   {
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "hearth ring of pale speckled blocks, burning logs, flags",
-   "says": "ring stones alike, pale and faceted; logs smooth tubes; study stones rounded and sooty with ember bed",
-   "score": 70
+   "there": "Hearth stones, logs, flame, pot post",
+   "says": "Stones pale, blown out and spaced; logs smooth tubes, no ember bed. Post equal.",
+   "score": 76
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "hearth ring, logs, bench legs, flags",
-   "says": "same blocks and tube logs, no ember bed, no woven tray under the bench",
-   "score": 68
+   "there": "Hearth ring, stacked logs, flame, flags",
+   "says": "Study richer: charred split logs, red embers, dark weighty stones; ours logs are untextured brown cylinders with caps over a flat tan base.",
+   "score": 70
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "flag floor and plaster wall around the boxes (boxes not counted)",
-   "says": "flags and plaster equal in relief and wear",
-   "score": 90
+   "there": "Flag floor and plaster foot, chest stand-ins",
+   "says": "Only the floor and wall counted; nearly equal.",
+   "score": 92
   }
  ],
- "whole_sha": "eeaff9fbd413caca5027338cb9e2b74f4ecbbdb7e592f0c511160f2c56dbe4de"
+ "whole_sha": "9e5762c40e2e0cbc71008bbe8ead5ec5322bbe1b6bed2c8204d3971112a80b99"
 }

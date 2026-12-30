@@ -6,12 +6,12 @@
   "hill-6.jpg"
  ],
  "renders_sha": [
-  "50477c114a5c980385e7b762290b2babaeff87a8d742c44fb1c2f20126033567",
-  "4bf4b004b9c6ea2fbba5391ef6ca5ea33117e599f89ef369a4f40dad8016d64e"
+  "8ab322490808293dff5f9dd604057846aab39c720014a5db832aab7f5c722d9b",
+  "4cfbc4be4d2c07759d18d47649292601462d42fbc17ecb6adbc5cd077c572427"
  ],
  "whole": {
-  "says": "Same room, fully fitted. Study richer: hairy lashed reed roof, deeply rounded wall stones, bead string, niche with idol, mossy littered floor. Ours has smooth thin roof rods, flatter stones with stray pale slabs stuck on, no niche, cleaner plainer materials.",
-  "score": 72
+  "says": "Ours is the same room with less in its making: the roof reads as thin flat reed sheets on slight unlashed poles, the light is even and flat, the floor is clean and pale with no moss or grime, and the hearth has no ash heap. The study is richer in depth and wear. Wall paving and stand-ins not counted.",
+  "score": 74
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3.6
    ],
    "render": 1,
-   "there": "thin bamboo-like roof rods and laths, plain plank wall plate, flat crazy stone wall with a pale slab stuck on it",
-   "says": "study richer: thick reeds with stray fibres, lashed poles, deeper stone joints; ours roof smooth, unlashed, stone flatter",
+   "there": "Reed roof on thin poles, a plank wall plate, wall",
+   "says": "Study richer: thick round poles with cord lashings and stick-by-stick reed with depth; ours is a flat blurred reed sheet, thin poles, no lashing.",
    "score": 70
   },
   {
@@ -38,8 +38,8 @@
     3.6
    ],
    "render": 1,
-   "there": "thin roof laths, herb rack on cords, plank plate, flat stones",
-   "says": "study richer in roof fibre and lashings and stone depth; herb rack is a good detail",
+   "there": "Reed roof, pole grid, a rack of hanging herbs, wall plate",
+   "says": "Study richer in the roof's depth, lashings and pale roots; ours herbs are a good addition but the roof is flat with stick-thin lattice.",
    "score": 72
   },
   {
@@ -52,9 +52,9 @@
     3.6
    ],
    "render": 1,
-   "there": "roof rods, hanging withy bundle, plank plate, stone wall",
-   "says": "study richer: lashed lattice, fine pale roots; ours bundle is crude straight sticks",
-   "score": 68
+   "there": "Reed roof, pole grid, a hanging bundle of brown sticks at the smoke hole",
+   "says": "Study richer: fine branching pale roots and lashed poles; ours roots are flat brown straps and the reed behind is a blurred sheet with a hard black top.",
+   "score": 62
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     3.6
    ],
    "render": 1,
-   "there": "hanging chime of five plain green tubes on a ring, roof laths, stone wall",
-   "says": "study chime has many cast bells on knotted cords; ours is plain cylinders, roof thinner",
+   "there": "Green tube chime on a ring against reed roof",
+   "says": "Study richer: many cast bells on knotted cords; ours is six smooth plain tubes of flat colour, and the roof is flat behind.",
    "score": 65
   },
   {
@@ -80,9 +80,9 @@
     7
    ],
    "render": 1,
-   "there": "flat stone wall, carved stone seat end, candle, mat-topped bench",
-   "says": "no beads in this stretch of wall, stones flatter and joints shallower; carved end matches",
-   "score": 72
+   "there": "Carved stone seat end with triple spiral, cushions and cup stand-ins",
+   "says": "Seat end about as well made; its spiral is shallower and the stone smoother. Wall and cushion not counted; no beads set in the wall in this view.",
+   "score": 88
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "stone shelves on corbels, flat wall, pots, tripod",
-   "says": "the niche with carved idol is absent: plain wall; shelves well made; wall flatter",
-   "score": 62
+   "there": "Arched niche with small pale figure, stone shelves on corbels, pots",
+   "says": "Niche and shelves as well built; the idol is a flat thin pale figure against the study's rounded carved one; fern is a few blades.",
+   "score": 80
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone shelves, tripod with chain and pot, flat wall",
-   "says": "no carved mask, iron frame thin, wall flatter and without beads",
-   "score": 70
+   "there": "Stone shelves, iron pot frame and chain, fern sprig",
+   "says": "Shelves equal; the pot frame is flat orange bar stock, the carved mask on the lower shelf has no match, the fern is very thin.",
+   "score": 74
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.4
    ],
    "render": 1,
-   "there": "flat small stone wall with a pale slab stuck proud of it",
-   "says": "study stones bulge with depth and carry beads; ours flat, the pale block reads as a fault",
-   "score": 65
+   "there": "Wall, chest and bench stand-ins",
+   "says": "Not counted: the square holds only the wall paving, stand-ins (chest, jug, bedding) and one bead.",
+   "score": null
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "stone bench with grid-textured mat, table, wall",
-   "says": "bench top is a flat check-pattern sheet, stone edges clean; study bench worn, mossy and solid",
-   "score": 70
+   "there": "Stone bench under a woven mat beside the table",
+   "says": "Bench only counted (table, bowl, mug, cloth are stand-ins): the study's slab is thicker-worn with mottled stone; ours is mostly a regular checked mat with a thin edge.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "hearth ring of speckled blocks, flag floor, table",
-   "says": "ring stones alike and clean with granite speckle; study floor has moss, grit and leaves in relief",
-   "score": 72
+   "there": "Hearth ring stones and flag floor, table stand-in",
+   "says": "Stones nearly as good; floor is pale, smooth and clean with even black joints, no moss, debris or soil about the hearth.",
+   "score": 76
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "hearth ring with charcoal chunks on flat sand disc, flags",
-   "says": "no ash heap, flat bed, little moss or soil in joints, leaves are green chips",
-   "score": 72
+   "there": "Hearth ring with sticks and pebbles on a flat grey disc; flags",
+   "says": "Study richer: ash heap, soot, mossy joints, leaf litter; ours ash bed is a smooth flat disc with square-cut sticks and leaves are tiny green flecks.",
+   "score": 74
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone slab bench on legs with mat over it",
-   "says": "well formed; material uniform and clean, mat a flat grid, less wear than study",
-   "score": 80
+   "there": "Stone bench on stone legs with a mat and pale lumps",
+   "says": "Legs and slab well made; the top is hidden under a uniform checked mat and ribbed edge, less worn and chipped than the study's slab.",
+   "score": 82
   }
  ],
- "whole_sha": "f015c1ecf40cf06638a323c544edc34c80de56a00e6be47dc53facc1b58f849b"
+ "whole_sha": "f5e53300f46d89aa11ffc50efaca4452b0962af59c800667e624adec83b7cb71"
 }
