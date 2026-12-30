@@ -311,10 +311,10 @@ def curtain(w=.9, h=1.2, row="rose", drawn=.55, col=1., seed=0, rail=True):
     """A curtain on a cord along x at z = 0, gathered to -x: it covers `drawn` of the width."""
     m = Mesh()
     R = chance(("curtain", seed))
-    n = 34
+    n = 46
     X = np.linspace(0, 1, n)
-    G = np.array([[V(-w/2+u*w*drawn*(1+.05*t), -.075*math.sin(u*n*.55+R.uniform(-.1, .1))*(.5+.5*t), -.03-(h-.03)*t*(1+.012*math.sin(8*u))) for u in X] for t in np.linspace(0, 1, 6)])
-    _drape(m, G, DYES, row, np.asarray(col, float)*(.66+.34*np.sin(X*n*.55))[None, :, None]*np.ones(3))
+    G = np.array([[V(-w/2+u*w*drawn*(1+.05*t), -.060*math.sin(u*n*.95+R.uniform(-.1, .1))*(.5+.5*t), -.03-(h-.03)*t*(1+.012*math.sin(8*u))) for u in X] for t in np.linspace(0, 1, 6)])
+    _drape(m, G, DYES, row, np.asarray(col, float)*(.66+.34*np.sin(X*n*.95))[None, :, None]*np.ones(3))
     if rail:
         works.pole(m, (-w/2-.05, 0, 0), (w/2+.05, 0, 0), .014, WOOD, sides=5)
     return m
@@ -467,12 +467,16 @@ def roots(w=1.4, n=9, long=.7, seed=0):
     m = Mesh()
     R = chance(("roots", seed))
     for i in range(n):
-        p = V(R.uniform(-w/2, w/2), R.uniform(-w/3, w/3), .05)
-        P = [p]
-        for k in range(4):
-            P.append(P[-1]+V(R.uniform(-.06, .06), R.uniform(-.06, .06), -long/4*R.uniform(.5, 1.2)))
-        r = R.uniform(.005, .013)
-        beasts.bone(m, P, [r*1.3, r, r*.7, r*.45, .002], WOOD, "beam0", 5, step=.12, col=np.array([.95, .70, .50])*R.uniform(.5, 1.))
+        p = V(R.uniform(-w/2, w/2), R.uniform(-w/3, w/3), .12)
+        L, a, b = long*R.uniform(.45, 1.15), R.uniform(0, 6.3), R.uniform(0, 6.3)
+        P = [p+V(.10*t*math.cos(a)+.028*math.sin(7*t+b)*t, .10*t*math.sin(a)+.028*math.sin(9*t+a)*t, -L*t) for t in np.linspace(0, 1, 8)]
+        r = R.uniform(.007, .015)
+        c = np.array([.95, .70, .50])*R.uniform(.5, 1.)
+        beasts.bone(m, P, [r*2.6, r*1.5, r*1.1, r*.9, r*.7, r*.5, r*.3, .002], WOOD, "beam0", 5, step=.12, col=c)
+        if R.random() < .6:          # a rootlet off it
+            q = P[3]
+            d = V(math.cos(b), math.sin(b), 0)
+            beasts.bone(m, [q, q+d*.05-Z*.06, q+d*.06-Z*L*.30], [r*.5, r*.4, .001], WOOD, "beam0", 4, step=.12, col=c)
     return m
 
 
@@ -676,20 +680,21 @@ def mosaic(w=1.4, l=2.2, seed=0):
 
 
 def statue(h=1.75, seed=0, coat_=False):
-    """A headless robed figure in white stone from the drowned streets, weed at its foot; used for coats and hats."""
+    """A robed figure in white stone from the drowned streets, weed at its foot; used for coats and hats."""
     m = Mesh()
     g = chance(("statue", seed))
     p = g.uniform(0, 6)
-    H = np.array([0, .04, .06, .30, .50, .60, .72, .80, .84, .86])*h
-    X = np.array([.27, .27, .20, .17, .175, .135, .18, .20, .11, .065])*h/1.6
-    Y = np.array([.23, .23, .16, .135, .14, .11, .125, .11, .07, .06])*h/1.6
+    H = np.array([0, .04, .06, .30, .50, .60, .72, .80, .84, .87])*h
+    X = np.array([.27, .27, .20, .17, .175, .135, .18, .195, .10, .045])*h/1.6
+    Y = np.array([.23, .23, .16, .135, .14, .11, .125, .11, .065, .045])*h/1.6
     A = np.linspace(0, 2*math.pi, 29)
     G = np.array([[V(x*math.cos(a)*(1+f*.10*math.sin(9*a+z*2+p)), y*math.sin(a)*(1+f*.10*math.sin(9*a+z*2+p)), z) for a in A] for z, x, y, f in zip(H, X, Y, (0, 0, 1, 1, .9, .8, .5, .2, 0, 0))])
     uv = np.stack([np.broadcast_to(A[None]/12, G.shape[:2]), G[..., 2]/12+.02], -1)
     c = np.clip(np.interp(G[..., 2], [0, .25*h, .5*h], [.55, .85, 1.05]), 0, 1.1)[..., None]*np.stack([np.interp(G[..., 2], [0, .35*h], [.72, 1]), np.ones(G.shape[:2]), np.interp(G[..., 2], [0, .35*h], [.70, 1])], -1)
     c = c*(1-.35*np.maximum(0, -np.sin(9*A+p))[None, :, None])
     m.grid(WHITE, G, uv, c, True)
-    m.poly(WHITE, [G[-1, i]+Z*.01*(i % 3) for i in range(28)], None, .8)
+    k_ = h/1.6
+    m.add(head(), (0, 0, .86*h-.20*k_), .3*math.sin(p), k_*.92, tint=.95)
     for s, cut in ((-1, .30), (1, .52)):          # one arm broken at the shoulder, one at the wrist, held across
         P = [V(s*.19*h/1.6, 0, .79*h), V(s*.24*h/1.6, -.03, .66*h), V(s*.12*h/1.6, -.17*h/1.6, .60*h)][:2 if cut < .4 else 3]
         beasts.bone(m, P, [.055*h/1.6, .048*h/1.6, .035*h/1.6][:len(P)], STONE, "all", 8)
@@ -805,6 +810,15 @@ def bust():
     c = np.array([.86, .88, .80])
     craft.turned(m, (0, 0, 0), Z, [(0, .11), (.03, .115), (.05, .07), (.09, .06)], st, "all", sides=12, col=c)
     beasts.bone(m, [V(-.15, 0, .13), V(-.07, -.01, .185), V(.07, -.01, .185), V(.15, 0, .13)], [.05, .085, .085, .05], st, "all", 10, col=c)
+    m.add(head())
+    return m
+
+
+def head():
+    """A head of white stone on its neck, z = 0 the foot of the bust it belongs to."""
+    m = Mesh()
+    st = craft.Stock(WHITE, dict(all=(.02, .11)), 4., "stone")
+    c = np.array([.86, .88, .80])
     beasts.bone(m, [V(0, 0, .16), V(0, -.005, .30)], [.055, .046], st, "all", 10, col=c*.95)
     X, Y = np.linspace(0, 2*math.pi, 49), np.linspace(0, 1, 31)
     G, C = np.zeros((31, 49, 3)), np.ones((31, 49, 3))

@@ -131,6 +131,12 @@ def steps(s, g):
         return m
     s.put("Y_SunkRoof", sunkroof, (-9.2, 3.4, .92), 0, "the ridge of the drowned roof")
     s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 3.0, COAST, "", seed=14), (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
+    def treads():          # closed boards under each tread: the flight is seen from the water
+        m = Mesh()
+        for k in range(10):
+            craft.member(m, V(.13+.26*k, -1.45, .12+.24*k), V(.13+.26*k, 1.45, .12+.24*k), .03, .22, WOOD, works.BOARDS[k % 4], up=(1, 0, 0), arris=0, col=.62)
+        return m
+    s.put("Y_Treads", treads, (10.6, -12.2, ZL-2.4), math.pi/2, "the boards behind the treads")
     # statues to the waist in the water
     for i, (x, y, z, a) in enumerate(((6.4, -14.6, -1.25, .4), (-8.4, -13.8, -1.35, -.5))):
         s.put(f"Y_Statue{i}", lambda i=i: hang.statue(3.1, i+8), (x, y, z), a, f"a statue of the drowned street {i}")
@@ -261,7 +267,7 @@ def harbour(s, g):
         m.solid((0, 0, .3), (8.4, .5, .6))
         return m
     s.put("Y_Wreck", wreck, (11.4, -4.6, g(11.8, -4.6)-.12), 1.15, "the ribs of one that was taken apart last")
-    for i, (x, y, t) in enumerate(((10.4, -8.6, .9), (13.6, -8.0, 1.3), (14.2, -1.6, .8), (12.4, 3.6, 1.1), (18.0, -6.6, .7), (23.4, -4.8, 1.0))):
+    for i, (x, y, t) in enumerate(((10.4, -8.6, .9), (13.6, -8.0, 1.3), (12.4, 3.6, 1.1), (18.0, -6.6, .7), (23.4, -4.8, 1.0))):
         s.plant(("leafy", "fern", "reed")[i % 3], (x, y, g(x, y)-.03), t, "it has grown up between the wrecks", i*1.9)
     s.put("Y_Strakes", None, (24.6, -7.6, g(24.6, -7.6)), 1.9, "her planks, sorted, by the slip")
 
@@ -294,6 +300,11 @@ def gallery(s, g):
         s.put("Y_StreetCoil", lambda: hang.hung_coil(.20, 6, .016, .8, 19), (x+.95, 1.12, F+1.62), 0, f"a line on its peg {i}")
     for i, (x, y) in enumerate(((-2.5, -2.5), (2.5, -2.5), (2.5, 2.5), (-2.5, 2.5))):
         s.put("Y_Footing", lambda: base.many([lambda m: [m.box("SrBrick", (0, 0, -2.2), (.85, .85, 2.25), col=(.42, .38, .36)), m.box("SrWhite", (0, 0, .03), (.70, .70, .14), col=.55), m.solid((0, 0, -1.0), (.85, .85, 2.3))]]), (9.6+x, -9.0+y, g(9.6, -5.5)), i*math.pi/2, f"footing of the headframe {i}")
+    s.put("Y_ShaftDeck", lambda: frame.ring(2.45, 4.0, BURNER, seed=61, edge=False), (9.6, -9.0, g(9.6, -5.5)+.10), 0, "boards laid round the shaft's mouth")
+    for i, (x, a_) in enumerate(((B*1.35, 0.), (B*3.0, 0.))):
+        s.put("Y_StreetBench", lambda: gear.seat(1.7, .34, .44, BURNER, "plank"), (x, .92, F), a_, f"a bench along the street {i}")
+    s.put("Y_StreetBale", lambda: base.many([lambda m, k=k: m.add(hang.bale(.75, .5, .42, k+61), ((0, .82, .4)[k], 0, (0, 0, .43)[k]), .05*k) for k in range(3)]), (B*4.45, .85, F), 0, "bales at the street's end")
+    s.put("Y_StreetCloth", lambda: hang.hanging(1.3, 1.6, "blood", 1.7, 63), (B*4.95, 0, F+2.05), -math.pi/2, "a cloth over the street's end")
     s.put("Y_WatchDeck", lambda: frame.deck(4.8, 3.0, who=BURNER, edges="nesw", gaps=[("s", 3.4, 4.6)], seed=31), (B*2.5, .1, F+3*U+.80), 0, "the floor of the street's watch")
     s.put("Y_WatchLegs", lambda: frame.piles([(B*2.5+x, .1+y) for x in (-2.2, 2.2) for y in (-1.3, 1.3)], F+3*U-.1, BURNER, -9., top=F+3*U+.55, brace=False, r=.10), (0, 0, 0), 0, "its legs")
     s.put("Y_Watch", lambda: house.shelter(4.0, 2.5, 2.1, BURNER, "flare", 33, 1.1), (B*2.5, .15, F+3*U+.80), 0, "the watch, under a roof of tarred reed", kind="building")

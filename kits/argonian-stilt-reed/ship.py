@@ -26,13 +26,13 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
     ns, nt = 22, 9
     S = np.linspace(cut or 0, 1, ns+1)
     T = np.linspace(0, 1, nt+1)
-    wood = who.wood
+    wood = who.wood if inside else WOOD          # outside she has bleached: her tar is gone but in the seams
     k_in = .93
     ds = None if door is None else (door[1], door[2])
     for side in (-1, 1):
         G = np.array([[flip(at(s, t))*(1, side, 1) for s in S] for t in T])
         for j in range(nt):          # a strake at a time, each its own plank row and tone, lapped a little
-            tone = R.uniform(1.0, 1.75)*np.array([1., .95, .88]) if not inside else R.uniform(.55, 1.2)*np.array([1., R.uniform(.92, 1.02), R.uniform(.84, 1.)])
+            tone = R.uniform(.62, 1.0)*np.array([1., .95, .88]) if not inside else R.uniform(.55, 1.2)*np.array([1., R.uniform(.92, 1.02), R.uniform(.84, 1.)])
             if j in (3, 7) and nt > 6:          # a strake with some of her old paint on it
                 tone = tone*np.array([.55, .82, .80])*1.1
             row = works.BOARDS[j % 4]

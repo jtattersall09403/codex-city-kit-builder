@@ -54,6 +54,12 @@ class D:
 
 def WeirHouse(r):
     d = D(r, weir.WEIR)
+    d("PoolCoil", lambda: hang.hung_coil(.19, 6, .015, .8, 31), (-2.90, 2.2, -.62), W, "a wet line over the ledge")
+    d("PoolGaffs", lambda: hang.gaffs(3, .55, 1.55, 32), (-2.92, -1.1, -1.90), W, "gaffs and a rake for the pool")
+    d("PoolBag", lambda: hang.netbag(.17, .5, .9, 33), (-2.45, .55, -.35), 0, "floats over the pool")
+    d("PoolBag2", lambda: hang.netbag(.19, .55, .8, 34), (2.35, -2.2, -.35), 0, "a keep-net")
+    d("PoolTrap", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .1*k) for k in range(2)]), (2.42, 2.6, -1.90), P2, "gar traps, drying")
+    d("PoolLine", lambda: hang.line(2.2, ["float", "shell", "float"], 13, 35, False, .2), (-2.86, -3.2, -.55), W, "floats on the wall")
     d.over("BagA", lambda: hang.netbag(.19, .55, .8, 1), 2.3, -.2, 2.05, 0, .1, "a bag of floats")
     d.over("BagB", lambda: hang.netbag(.16, .48, .6, 2), -2.0, .9, 2.0, 0, .1, "a bag of floats")
     d("CoilD", lambda: hang.hung_coil(.20, 6, .015, .9, 8), (-2.90, -.75, 1.60), W, "a wet line")
@@ -62,7 +68,7 @@ def WeirHouse(r):
     d.over("FishB", lambda: hang.line(1.0, "fish", 8, 2), .45, 1.95, 2.80, -.05, .8, "more of the same")
     d("Pot", lambda: hang.cauldron(.21, .34), (.25, 1.5, 1.14), .6, "the pot on its chain")
     d("NetFrame", lambda: hang.frame_net(1.4, 1.35, 3), (-2.02, 3.80, 0), math.pi/4, "a net that is being mended")
-    d.shelf("ShelfN", 1.5, 3, RIVER, (.0, 4.70, 1.45), N, "her pots", ['ewer', 'bottle#3', 'beaker#2', 'beaker#3'], 'household')
+    d.shelf("ShelfN", 1.5, 3, RIVER, (.0, 4.70, 1.45), N, "her pots", ['ewer', 'King of the Murkmire.esp:9849CB', 'bottle#3', 'beaker#2', 'beaker#3'], 'household')
     d.shelf("ShelfNE", 1.25, 8, RIVER, (2.02, 3.82, 1.50), -math.pi/4, "bowls", ['beaker', 'beaker#2', 'bottle', 'ewer'], 'household')
     d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .44), 0, "her blanket")
     d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .44), E, "his and his wife's blanket")
@@ -127,7 +133,7 @@ def PostHouse(r):
 def _hut(r, h, high):
     d = D(r, h)
     R = 2.50
-    for i, (a, k, z) in enumerate(((20, "teeth", 2.42), (160, "teeth", 2.42), (55, "joint", 2.50), (125, "joint", 2.50))):
+    for i, (a, k, z) in enumerate(((20, "teeth", 2.42), (160, "teeth", 2.42), (55, ["joint", "skull", "shell", "feather", "joint"], 2.50), (125, ["skull", "joint", "feather", "joint", "shell"], 2.50))):
         (x, y), t = d.ring(a, 1.55)
         d.over(f"Line{i}", lambda k=k, i=i: hang.line(1.1, k, 16 if k == "teeth" else 7, i, False, .16, None, 1.25), x, y, z, t, 1.1, "teeth and joints on a cord")
     for i, (a, k) in enumerate(((75, "feather"), (105, "feather"), (270, "feather"))):
@@ -237,7 +243,7 @@ def SkullRoom(r):
         m = Mesh()
         for k in range(9):          # the cords and joints of the crown, seen from within
             x = -2.9+k*.42
-            bone.vertebra(m, V(x, 0, 2.80+.04*math.sin(k)), V(x+.40, 0, 2.80+.04*math.sin(k+1)), .34, k, wings=False, col=(3.2, 2.5, 1.7))
+            bone.vertebra(m, V(x, 0, 2.80+.04*math.sin(k)), V(x+.40, 0, 2.80+.04*math.sin(k+1)), .34, k, wings=False, col=np.array([.92, .84, .68]), row="bone")
             if k % 2:
                 craft.bind(m, V(x, 0, 3.02), (1, 0, 0), .22, 3, REED, .018, sides=8, col=.6)
         return m
@@ -260,6 +266,11 @@ def _shells(m, a, b, z, seed=0):
 def StiltHall(r):
     h = steps.HALL
     d = D(r, h)
+    d("WetNet", lambda: hang.netdrape(2.2, 1.6, .55, 41, 3), (1.6, -1.6, -.45), .3, "a net hung to dry over the water")
+    d("WetBag", lambda: hang.netbag(.20, .6, .9, 42), (-1.2, -2.0, -.45), 0, "a keep-net")
+    d("WetCoil", lambda: hang.hung_coil(.22, 6, .018, .7, 43), (3.30, .2, -1.55), E, "a mooring line")
+    d("WetGaffs", lambda: hang.gaffs(4, .8, 1.9, 44), (3.32, -1.4, -3.30), E, "gaffs, for what floats in")
+    d("WetShells", lambda: hang.line(1.8, ["float", "shell", "gourd", "float"], 11, 45, False, .15), (3.32, 1.9, -1.35), E, "floats and shells")
     d("StatueS", lambda: hang.statue(1.72, 2), (3.02, -4.20, 0), -.7, "somebody's ancestor")
     d("RopeRail", lambda: base.many([lambda m: [works.pole(m, (x, 0, 0), (x, 0, .98), .045, WOOD, sides=7) for x in (-1.1, 0, 1.1)], lambda m: [craft.rope(m, [V(a, 0, z), V(a+.55, 0, z-.10), V(a+1.1, 0, z)], .022, REED, sides=5, tail=False) for a in (-1.1, 0) for z in (.92, .55)]]), (-1.62, 2.7, 0), P2, "a rope rail at the stair")
     d.over("Herb3", lambda: hang.line(1.6, ["herb", "fish", "onion", "herb", "fish"], 14, 27), .9, -.5, 2.85, .4, 1.4, "herbs and fish")
@@ -290,7 +301,7 @@ def StiltHall(r):
     d("HangN", lambda: hang.hanging(.85, 1.35, "rose", 1.1, 2), (3.10, 4.66, 2.02), N, "rose cloth of the coast")
     d("HangE", lambda: hang.hanging(.90, .98, "indigo", 1.6, 3), (3.46, -1.15, 2.02), E, "blue cloth of the coast")
     d("HangE2", lambda: hang.hanging(.75, .95, "rose", 1., 4), (3.46, 1.45, 2.02), E, "a cloth given for a debt")
-    d.shelf("ShelfE", 1.5, 12, COAST, (3.46, .25, 1.62), E, "gourds and jugs", ['ewer', 'bottle', 'bottle#2', 'beaker#3'], 'household')
+    d.shelf("ShelfE", 1.5, 12, COAST, (3.46, .25, 1.62), E, "gourds and jugs", ['ewer', 'King of the Murkmire.esp:9849BE', 'King of the Murkmire.esp:A98EB8', 'bottle', 'beaker#3'], 'household')
     d.shelf("Mugs", 1.7, 15, COAST, (.30, 4.66, 1.86), N, "cups", ['beaker', 'beaker#2', 'beaker#3'], 'household')
     d("Coil", lambda: hang.coil(.26, 4), (2.2, -4.25, 0), 0, "a diver's line")
 
@@ -401,7 +412,7 @@ def RoofHouse(r):
     d("LineR", lambda: hang.line(1.2, ["herb", "fish", "onion", "herb"], 9, 26), (.5, -1.1, 2.45), .3, "fish and herbs from the harbour")
     d("Chart", lambda: hang.chart(.95, .72, 1.62, 1), (2.32, 1.38, 0), E, "soundings of the harbour, corrected every year")
     d("CoilA", lambda: hang.hung_coil(.13, 6, .008, 1., 7), (2.32, 2.05, 1.20), E, "a sounding line, knotted")
-    d.shelf("ShelfN", .95, 31, ARCHON, (1.52, 2.32, 1.75), N, "her jars", ['ewer', 'beaker', 'bottle#2'], 'household')
+    d.shelf("ShelfN", .95, 31, ARCHON, (1.52, 2.32, 1.75), N, "her jars", ['ewer', 'King of the Murkmire.esp:9849C0', 'King of the Murkmire.esp:9849BD', 'beaker', 'bottle#2'], 'household')
 
     for i, (x, y) in enumerate(((2.22, -.25), (2.22, .02), (2.22, .27))):
         d("Pot", lambda: hang.pot("bowl", .105, 5, fill=hang.TAR), (x, y, 1.0), i, "a pot of earth set into the sill, planted")
@@ -430,7 +441,7 @@ def HullHouse(r):
     d("BagA", lambda: hang.netbag(.21, .62, 1., 6), (.15, .95, 2.75), 0, "a bag of floats")
     d("BagB", lambda: hang.netbag(.17, .50, .7, 7), (.55, -.95, 2.65), 0, "a bag of floats")
     d("BagC", lambda: hang.netbag(.19, .55, .9, 8), (1.6, .15, 2.80), 0, "a bag of floats")
-    d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "leather strips", "chisel"], "what she is splicing with")
+    d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
     d("Stove", lambda: hang.stove(1.25, .66, .74, 2.55, (.0, -.35), 1), (-1.05, 1.78, 0), 0, "the ship's galley stove, bricked in again")
     d.lay("stove-top", (-1.24, 1.76, .82), 0, .75, .5, "household", ["pot#2", "ewer"], "the galley's pot and a jug")
     d("Wash", lambda: hang.washing(1.5, 5, 2), (.62, 1.30, 2.10), .02, "washing over the stove's warmth")
@@ -475,7 +486,7 @@ def BurntRoom(r):
     d.lay("knives", (-2.12, -.10, 0), W, .8, .4, "for sale", ["Skyrim.esm:0139A6", "obsidian"], "a knife of black glass, and the stone it came from")
     d.lay("offerings", (-1.05, 1.18, 0), 0., .7, .3, "household", ["beaker", "teeth"], "a cup and a tooth for the mine")
     d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .62, .20, 2.0, 7), (1.15, -1.25, .44), math.pi, "a rust-red blanket")
-    d.shelf("ShelfS", 1.05, 41, BURNER, (.62, -1.74, 1.50), S, "clay cups", ['beaker', 'beaker#2', 'bottle#3'], 'household')
+    d.shelf("ShelfS", 1.05, 41, BURNER, (.62, -1.74, 1.50), S, "clay cups", ['beaker', 'King of the Murkmire.esp:A98EB6', 'King of the Murkmire.esp:9849B9', 'beaker#2', 'bottle#3'], 'household')
 
     def shrine():
         m = Mesh()

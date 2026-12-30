@@ -46,6 +46,7 @@ def takeable():
             ids.add(r['id'])
     from loose import HANGS
     ids |= HANGS
+    ids |= {json.loads(x)['id'] for x in (ROOT / 'kits/core/furnish/books.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()}
     for f in (ROOT / 'kits').glob('*/items.json'):
         ids |= {f"{f.parent.name}:{r.get('id')}" for r in json.loads(f.read_text(encoding='utf-8'))}
     return ids

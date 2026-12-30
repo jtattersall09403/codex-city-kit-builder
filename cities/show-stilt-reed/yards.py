@@ -50,7 +50,7 @@ class Yard(Room):
     def lay(self, id, x, y, kind, items, why, amount="some", w=.8, dz=0., **more):
         """Goods on a stretch of floor."""
         dz = self.g(x, y)-self.z if self.ground else dz
-        self.reserve(f"floor-{id}", "store", (x, y, dz), 0., (w, .6, 1.))
+        self.reserve(f"floor-{id}", "store", (x, y, dz), 0., (w, .6, .02))
         self.goods(id, dict(on=f"floor-{id}"), kind, items, why, amount, **more)
 
     def close(self, folder):
@@ -238,7 +238,7 @@ def SquatVilla():
     r.at("crates", "stack of crates", "store", 11.2, 11.1, 180, "a merchant's: the seals are whole")
     r.at("coil", "rope coil", "store", 13.9, 10.3, 0, "a diver's line")
     r.at("urn", "painted urn", "store", 13.0, 11.2, 180, "the family's that lived here")
-    r.goods("spread", dict(on="table"), "household", ["lockpick", "coin", "food wine bottle", "gem garnet", "chart"], "picks, a coin, wine and a chart of the villas", "full")
+    r.goods("spread", dict(on="table"), "household", ["lockpick", "coin", "food wine bottle", "gem garnet", "chart", "King of the Murkmire.esp:781FDA"], "picks, a coin, wine, a chart of the villas and the notice that told people to leave", "full")
     r.lay("pot", 11.6, 9.0, "kitchen", ["bowl", "foul fish soup", "ladle"], "soup, by the smell of it")
     r.lay("clothes", 13.2, 6.2, "household", ["boot", "hat", "clothes", "bottle"], "boots, a hat and yesterday's shirt", w=1.)
     r.lay("salvage", 15.2, 9.6, "stores", ["ewer", "hinge", "nail", "candle"], "hinges, an ewer and a candle", w=1.)

@@ -707,7 +707,127 @@
    "what": "StiltHall: ledge"
   },
   {
-   "id": "stilt-reed/603716d18f9f7e93",
+   "id": "stilt-reed/4f50923802ef51f4",
+   "mesh": "ARGSrdDStiltHallWetNet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.6,
+    -1.6,
+    -0.45
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a net hung to dry over the water 1"
+  },
+  {
+   "id": "stilt-reed/ef9befa1e453078f",
+   "mesh": "ARGSrdDStiltHallWetBag",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.2,
+    -2.0,
+    -0.45
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a keep-net 2"
+  },
+  {
+   "id": "stilt-reed/becc0966c8c7e293",
+   "mesh": "ARGSrdDStiltHallWetCoil",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.3,
+    0.2,
+    -1.55
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: a mooring line 3"
+  },
+  {
+   "id": "stilt-reed/4d419dc6bbcdc11d",
+   "mesh": "ARGSrdDStiltHallWetGaffs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    -1.4,
+    -3.3
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: gaffs, for what floats in 4"
+  },
+  {
+   "id": "stilt-reed/405137019852ab37",
+   "mesh": "ARGSrdDStiltHallWetShells",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    1.9,
+    -1.35
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5"
+  },
+  {
+   "id": "stilt-reed/dd46075d82cadc59",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    2.3959,
+    -1.4645
+   ],
+   "yaw": 2.459967,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5: gourd 2"
+  },
+  {
+   "id": "stilt-reed/a2f56e27c658912e",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    1.7461,
+    -1.5056
+   ],
+   "yaw": 4.302594,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5: gourd 6"
+  },
+  {
+   "id": "stilt-reed/94c907e3085210c9",
+   "mesh": "ARGSrdHungGourd0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.32,
+    1.0681,
+    -1.3818
+   ],
+   "yaw": 2.142658,
+   "scale": 1.0,
+   "section": "show-stilt-reed/StiltHall",
+   "what": "StiltHall: floats and shells 5: gourd 10"
+  },
+  {
+   "id": "stilt-reed/a4e9b95b1a35f21c",
    "mesh": "ARGSrdDStiltHallStatueS",
    "type": "STAT",
    "slot": null,
@@ -719,10 +839,10 @@
    "yaw": -0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: somebody's ancestor 1"
+   "what": "StiltHall: somebody's ancestor 6"
   },
   {
-   "id": "stilt-reed/af8bc3c24c753745",
+   "id": "stilt-reed/5fc62bee482020c3",
    "mesh": "ARGSrdDStiltHallRopeRail",
    "type": "STAT",
    "slot": null,
@@ -734,10 +854,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a rope rail at the stair 2"
+   "what": "StiltHall: a rope rail at the stair 7"
   },
   {
-   "id": "stilt-reed/8db51f1290f8c76c",
+   "id": "stilt-reed/7544856a17d32f26",
    "mesh": "ARGSrdDStiltHallHerb3",
    "type": "STAT",
    "slot": null,
@@ -749,10 +869,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3"
+   "what": "StiltHall: herbs and fish 8"
   },
   {
-   "id": "stilt-reed/9c8c682aaf71f49e",
+   "id": "stilt-reed/be3f0a3f86f6d5cf",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -764,10 +884,10 @@
    "yaw": 4.818083,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: herb 0"
+   "what": "StiltHall: herbs and fish 8: herb 0"
   },
   {
-   "id": "stilt-reed/3a3e213ef841edaa",
+   "id": "stilt-reed/359937c79ecea6ec",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -779,10 +899,10 @@
    "yaw": 0.624313,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: fish 1"
+   "what": "StiltHall: herbs and fish 8: fish 1"
   },
   {
-   "id": "stilt-reed/39f238eb2ce7a398",
+   "id": "stilt-reed/c20347f3786d45f4",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -794,10 +914,10 @@
    "yaw": 2.430212,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: onion 2"
+   "what": "StiltHall: herbs and fish 8: onion 2"
   },
   {
-   "id": "stilt-reed/2929242f3a7d44ec",
+   "id": "stilt-reed/11bf13363df078af",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -809,10 +929,10 @@
    "yaw": 1.115826,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: herb 3"
+   "what": "StiltHall: herbs and fish 8: herb 3"
   },
   {
-   "id": "stilt-reed/8329f63f17335729",
+   "id": "stilt-reed/2871549e900da604",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -824,10 +944,10 @@
    "yaw": 3.071949,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: fish 4"
+   "what": "StiltHall: herbs and fish 8: fish 4"
   },
   {
-   "id": "stilt-reed/f820aab042079de8",
+   "id": "stilt-reed/d0ab5e70e435023e",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -839,10 +959,10 @@
    "yaw": 3.481235,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: herb 5"
+   "what": "StiltHall: herbs and fish 8: herb 5"
   },
   {
-   "id": "stilt-reed/7bdc662ff111eebe",
+   "id": "stilt-reed/2f731fcfc2a62843",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -854,10 +974,10 @@
    "yaw": 3.380327,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: fish 6"
+   "what": "StiltHall: herbs and fish 8: fish 6"
   },
   {
-   "id": "stilt-reed/aac5029595850705",
+   "id": "stilt-reed/89dd21cc79a70f1d",
    "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
@@ -869,10 +989,10 @@
    "yaw": 4.714151,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: onion 7"
+   "what": "StiltHall: herbs and fish 8: onion 7"
   },
   {
-   "id": "stilt-reed/d0d662d8069e6be8",
+   "id": "stilt-reed/e667938da42557d3",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -884,10 +1004,10 @@
    "yaw": 5.501759,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: herb 8"
+   "what": "StiltHall: herbs and fish 8: herb 8"
   },
   {
-   "id": "stilt-reed/cb1c7f1fb41a6c99",
+   "id": "stilt-reed/2807a5860e662673",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -899,10 +1019,10 @@
    "yaw": 5.568789,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: fish 9"
+   "what": "StiltHall: herbs and fish 8: fish 9"
   },
   {
-   "id": "stilt-reed/b2fea9433bb376c5",
+   "id": "stilt-reed/5b6794d6c1a0f97e",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -914,10 +1034,10 @@
    "yaw": 4.6741,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: herb 10"
+   "what": "StiltHall: herbs and fish 8: herb 10"
   },
   {
-   "id": "stilt-reed/d7714fd941db8193",
+   "id": "stilt-reed/0110657bd3260f47",
    "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
@@ -929,10 +1049,10 @@
    "yaw": 6.525407,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: fish 11"
+   "what": "StiltHall: herbs and fish 8: fish 11"
   },
   {
-   "id": "stilt-reed/e3d0c0343aff04ea",
+   "id": "stilt-reed/776aedf9a309bb4c",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -944,10 +1064,10 @@
    "yaw": 3.748681,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: onion 12"
+   "what": "StiltHall: herbs and fish 8: onion 12"
   },
   {
-   "id": "stilt-reed/5d8eeed8c905dac8",
+   "id": "stilt-reed/41f53305fc31328c",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -959,10 +1079,10 @@
    "yaw": 3.557184,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and fish 3: herb 13"
+   "what": "StiltHall: herbs and fish 8: herb 13"
   },
   {
-   "id": "stilt-reed/ccbe05d24567ac1b",
+   "id": "stilt-reed/adc0c6d2a0ce1840",
    "mesh": "ARGSrdDStiltHallHerb3Cords",
    "type": "STAT",
    "slot": null,
@@ -974,10 +1094,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 4"
+   "what": "StiltHall: its cords 9"
   },
   {
-   "id": "stilt-reed/597e8ed64388e0fd",
+   "id": "stilt-reed/21e85280387994db",
    "mesh": "ARGSrdDStiltHallBagA",
    "type": "STAT",
    "slot": null,
@@ -989,10 +1109,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: floats in a bag 5"
+   "what": "StiltHall: floats in a bag 10"
   },
   {
-   "id": "stilt-reed/ff41f35ed1ea59d5",
+   "id": "stilt-reed/5af4e56e9f97c2fd",
    "mesh": "ARGSrdDStiltHallBagACords",
    "type": "STAT",
    "slot": null,
@@ -1004,10 +1124,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 6"
+   "what": "StiltHall: its cords 11"
   },
   {
-   "id": "stilt-reed/2b2c1dcd77ceb58c",
+   "id": "stilt-reed/6555cf4e506f03b3",
    "mesh": "ARGSrdDStiltHallBagB",
    "type": "STAT",
    "slot": null,
@@ -1019,10 +1139,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: floats in a bag 7"
+   "what": "StiltHall: floats in a bag 12"
   },
   {
-   "id": "stilt-reed/a33db5c4d38eb6f2",
+   "id": "stilt-reed/7645f409aca3d35e",
    "mesh": "ARGSrdDStiltHallBagBCords",
    "type": "STAT",
    "slot": null,
@@ -1034,10 +1154,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 8"
+   "what": "StiltHall: its cords 13"
   },
   {
-   "id": "stilt-reed/897e312dbebee0a4",
+   "id": "stilt-reed/0a4aaa9b01979441",
    "mesh": "ARGSrdDStiltHallBand",
    "type": "STAT",
    "slot": null,
@@ -1049,10 +1169,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a band of shells round the hall 9"
+   "what": "StiltHall: a band of shells round the hall 14"
   },
   {
-   "id": "stilt-reed/13c2c73d7506f575",
+   "id": "stilt-reed/725f79c6d36c20af",
    "mesh": "ARGSrdDStiltHallNetA",
    "type": "STAT",
    "slot": null,
@@ -1064,10 +1184,10 @@
    "yaw": 0.15,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a net with its glass floats 10"
+   "what": "StiltHall: a net with its glass floats 15"
   },
   {
-   "id": "stilt-reed/542aa8ffa1e7aacc",
+   "id": "stilt-reed/24bbe5b147dc5b17",
    "mesh": "ARGSrdDStiltHallNetACords",
    "type": "STAT",
    "slot": null,
@@ -1079,10 +1199,10 @@
    "yaw": 0.15,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 11"
+   "what": "StiltHall: its cords 16"
   },
   {
-   "id": "stilt-reed/eb73ecbfdd46522a",
+   "id": "stilt-reed/4a02b9312a192130",
    "mesh": "ARGSrdDStiltHallNetB",
    "type": "STAT",
    "slot": null,
@@ -1094,10 +1214,10 @@
    "yaw": 1.2,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a net with its glass floats 12"
+   "what": "StiltHall: a net with its glass floats 17"
   },
   {
-   "id": "stilt-reed/3a3aa637bdf1eeca",
+   "id": "stilt-reed/fe07a6fcfba49ec4",
    "mesh": "ARGSrdDStiltHallNetBCords",
    "type": "STAT",
    "slot": null,
@@ -1109,10 +1229,10 @@
    "yaw": 1.2,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 13"
+   "what": "StiltHall: its cords 18"
   },
   {
-   "id": "stilt-reed/171ec5cc8780a5fa",
+   "id": "stilt-reed/f5ccd8ecd669a7d9",
    "mesh": "ARGSrdDStiltHallFish",
    "type": "STAT",
    "slot": null,
@@ -1124,10 +1244,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14"
+   "what": "StiltHall: fish and onions 19"
   },
   {
-   "id": "stilt-reed/1152adedcc7dd56b",
+   "id": "stilt-reed/356286b2c358bfc7",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1139,10 +1259,10 @@
    "yaw": 6.217875,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: fish 0"
+   "what": "StiltHall: fish and onions 19: fish 0"
   },
   {
-   "id": "stilt-reed/8d9f390366ce47f7",
+   "id": "stilt-reed/b156fb352efd4643",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1154,10 +1274,10 @@
    "yaw": 3.407641,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: fish 1"
+   "what": "StiltHall: fish and onions 19: fish 1"
   },
   {
-   "id": "stilt-reed/c8ba4790273a38bc",
+   "id": "stilt-reed/1c87e61c663d6731",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -1169,10 +1289,10 @@
    "yaw": 4.453003,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: onion 2"
+   "what": "StiltHall: fish and onions 19: onion 2"
   },
   {
-   "id": "stilt-reed/8975d8ecd1263802",
+   "id": "stilt-reed/3f1a1612ae86d7d8",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1184,10 +1304,10 @@
    "yaw": 2.317504,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: fish 3"
+   "what": "StiltHall: fish and onions 19: fish 3"
   },
   {
-   "id": "stilt-reed/50cdd52b61b3f053",
+   "id": "stilt-reed/0720048d903a0f5f",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1199,10 +1319,10 @@
    "yaw": 7.468325,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: fish 4"
+   "what": "StiltHall: fish and onions 19: fish 4"
   },
   {
-   "id": "stilt-reed/7c684cd3cf032542",
+   "id": "stilt-reed/93ab8aa976a4743b",
    "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
@@ -1214,10 +1334,10 @@
    "yaw": 6.37568,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: onion 5"
+   "what": "StiltHall: fish and onions 19: onion 5"
   },
   {
-   "id": "stilt-reed/6e10beb83ff5beb0",
+   "id": "stilt-reed/bb5dc20a71c4c2f5",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1229,10 +1349,10 @@
    "yaw": 6.356656,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: fish 6"
+   "what": "StiltHall: fish and onions 19: fish 6"
   },
   {
-   "id": "stilt-reed/5661a4d2dc5d2f09",
+   "id": "stilt-reed/ecf9e4d3f4c96715",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1244,10 +1364,10 @@
    "yaw": 4.321911,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: fish 7"
+   "what": "StiltHall: fish and onions 19: fish 7"
   },
   {
-   "id": "stilt-reed/7b461d1ebf4105a2",
+   "id": "stilt-reed/16890040c9486b3d",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -1259,10 +1379,10 @@
    "yaw": 3.248177,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish and onions 14: onion 8"
+   "what": "StiltHall: fish and onions 19: onion 8"
   },
   {
-   "id": "stilt-reed/cb5e42081c4d3c40",
+   "id": "stilt-reed/249711b35d26fad7",
    "mesh": "ARGSrdDStiltHallFishCords",
    "type": "STAT",
    "slot": null,
@@ -1274,10 +1394,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 15"
+   "what": "StiltHall: its cords 20"
   },
   {
-   "id": "stilt-reed/a9f341498dd71c3e",
+   "id": "stilt-reed/0835e75282d0ed18",
    "mesh": "ARGSrdDStiltHallHerbs",
    "type": "STAT",
    "slot": null,
@@ -1289,10 +1409,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16"
+   "what": "StiltHall: herbs over the counter 21"
   },
   {
-   "id": "stilt-reed/7ea5494e302254d9",
+   "id": "stilt-reed/0b4d7e24b17360e6",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1304,10 +1424,10 @@
    "yaw": 5.729265,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 0"
+   "what": "StiltHall: herbs over the counter 21: herb 0"
   },
   {
-   "id": "stilt-reed/66644625dcb32f00",
+   "id": "stilt-reed/7754af6571624dc1",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1319,10 +1439,10 @@
    "yaw": 0.885917,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 1"
+   "what": "StiltHall: herbs over the counter 21: herb 1"
   },
   {
-   "id": "stilt-reed/be7dbfc451cccc03",
+   "id": "stilt-reed/9f980cfd183f872c",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1334,10 +1454,10 @@
    "yaw": 4.728189,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 2"
+   "what": "StiltHall: herbs over the counter 21: herb 2"
   },
   {
-   "id": "stilt-reed/713d0f92d094d3f6",
+   "id": "stilt-reed/26d0f91520ae1f7c",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1349,10 +1469,10 @@
    "yaw": 0.604269,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 3"
+   "what": "StiltHall: herbs over the counter 21: herb 3"
   },
   {
-   "id": "stilt-reed/d648e5a6bc15b5ee",
+   "id": "stilt-reed/67b1f74d6ce9e8a3",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1364,10 +1484,10 @@
    "yaw": 5.118361,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 4"
+   "what": "StiltHall: herbs over the counter 21: herb 4"
   },
   {
-   "id": "stilt-reed/c1758a6fde91e84d",
+   "id": "stilt-reed/aacf8209672dbd84",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1379,10 +1499,10 @@
    "yaw": 1.504136,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 5"
+   "what": "StiltHall: herbs over the counter 21: herb 5"
   },
   {
-   "id": "stilt-reed/d45f02b95f3de5a9",
+   "id": "stilt-reed/a8b603c29d272343",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1394,10 +1514,10 @@
    "yaw": 0.728137,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 6"
+   "what": "StiltHall: herbs over the counter 21: herb 6"
   },
   {
-   "id": "stilt-reed/499db5bc5f125a4d",
+   "id": "stilt-reed/eb5e26f453ad28be",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1409,10 +1529,10 @@
    "yaw": 3.913291,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 7"
+   "what": "StiltHall: herbs over the counter 21: herb 7"
   },
   {
-   "id": "stilt-reed/e1f9b3900b71c4ee",
+   "id": "stilt-reed/9884bb1c7e324998",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1424,10 +1544,10 @@
    "yaw": 2.547905,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs over the counter 16: herb 8"
+   "what": "StiltHall: herbs over the counter 21: herb 8"
   },
   {
-   "id": "stilt-reed/5c0bfdd2db7833fb",
+   "id": "stilt-reed/e053026c4b2cd200",
    "mesh": "ARGSrdDStiltHallHerbsCords",
    "type": "STAT",
    "slot": null,
@@ -1439,10 +1559,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 17"
+   "what": "StiltHall: its cords 22"
   },
   {
-   "id": "stilt-reed/495dae613ba1ac52",
+   "id": "stilt-reed/f3a0c53da341b13c",
    "mesh": "ARGSrdDStiltHallFish2",
    "type": "STAT",
    "slot": null,
@@ -1454,10 +1574,10 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18"
+   "what": "StiltHall: fish over the long table 23"
   },
   {
-   "id": "stilt-reed/856c1a94cf1ab402",
+   "id": "stilt-reed/4a73d7dd717ad76a",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1469,10 +1589,10 @@
    "yaw": 0.782053,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: fish 0"
+   "what": "StiltHall: fish over the long table 23: fish 0"
   },
   {
-   "id": "stilt-reed/4a23a497f44f31cb",
+   "id": "stilt-reed/b7693d8cbb33cce4",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -1484,10 +1604,10 @@
    "yaw": 3.720648,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: herb 1"
+   "what": "StiltHall: fish over the long table 23: herb 1"
   },
   {
-   "id": "stilt-reed/3ac72f3d87734526",
+   "id": "stilt-reed/01f8030021d342cb",
    "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
@@ -1499,10 +1619,10 @@
    "yaw": 5.560551,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: fish 2"
+   "what": "StiltHall: fish over the long table 23: fish 2"
   },
   {
-   "id": "stilt-reed/d1552da25200bd30",
+   "id": "stilt-reed/42e66788d3d7e60e",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1514,10 +1634,10 @@
    "yaw": 3.590636,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: fish 4"
+   "what": "StiltHall: fish over the long table 23: fish 4"
   },
   {
-   "id": "stilt-reed/a061fa1c351a1a38",
+   "id": "stilt-reed/a52511b5ef92e638",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1529,10 +1649,10 @@
    "yaw": 1.663314,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: herb 5"
+   "what": "StiltHall: fish over the long table 23: herb 5"
   },
   {
-   "id": "stilt-reed/0a6ac75c6d9205da",
+   "id": "stilt-reed/5754b463a54ab90f",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -1544,10 +1664,10 @@
    "yaw": 4.476636,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: fish 6"
+   "what": "StiltHall: fish over the long table 23: fish 6"
   },
   {
-   "id": "stilt-reed/1ec708bb689011c9",
+   "id": "stilt-reed/b784f708fc10948f",
    "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
@@ -1559,10 +1679,10 @@
    "yaw": 5.783594,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: fish 8"
+   "what": "StiltHall: fish over the long table 23: fish 8"
   },
   {
-   "id": "stilt-reed/d1b0d7a46d3b325e",
+   "id": "stilt-reed/b8ef4d39b5382b4e",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1574,10 +1694,10 @@
    "yaw": 3.109476,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: herb 9"
+   "what": "StiltHall: fish over the long table 23: herb 9"
   },
   {
-   "id": "stilt-reed/8daf5fad36a2cc7a",
+   "id": "stilt-reed/01e53397fb920aa4",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -1589,10 +1709,10 @@
    "yaw": 3.43463,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: fish over the long table 18: fish 10"
+   "what": "StiltHall: fish over the long table 23: fish 10"
   },
   {
-   "id": "stilt-reed/7fa6659ef2d6687b",
+   "id": "stilt-reed/9fc53383110eb250",
    "mesh": "ARGSrdDStiltHallFish2Cords",
    "type": "STAT",
    "slot": null,
@@ -1604,10 +1724,10 @@
    "yaw": 0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 19"
+   "what": "StiltHall: its cords 24"
   },
   {
-   "id": "stilt-reed/008193bbcff02729",
+   "id": "stilt-reed/c1210386ab65d3e7",
    "mesh": "ARGSrdDStiltHallHerb2",
    "type": "STAT",
    "slot": null,
@@ -1619,10 +1739,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20"
+   "what": "StiltHall: herbs and onions 25"
   },
   {
-   "id": "stilt-reed/a1ee09683b3cf84b",
+   "id": "stilt-reed/8e592592d330639b",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1634,10 +1754,10 @@
    "yaw": 3.598561,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: herb 0"
+   "what": "StiltHall: herbs and onions 25: herb 0"
   },
   {
-   "id": "stilt-reed/b95ed54a6a4bdee1",
+   "id": "stilt-reed/508de225ffd46731",
    "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
@@ -1649,10 +1769,10 @@
    "yaw": 5.553306,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: onion 1"
+   "what": "StiltHall: herbs and onions 25: onion 1"
   },
   {
-   "id": "stilt-reed/34df151d2519c66b",
+   "id": "stilt-reed/eda8516536faad38",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1664,10 +1784,10 @@
    "yaw": 0.759446,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: herb 2"
+   "what": "StiltHall: herbs and onions 25: herb 2"
   },
   {
-   "id": "stilt-reed/0ec15f232ad43171",
+   "id": "stilt-reed/2693c30f44550514",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1679,10 +1799,10 @@
    "yaw": 6.163532,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: herb 3"
+   "what": "StiltHall: herbs and onions 25: herb 3"
   },
   {
-   "id": "stilt-reed/8e335e2a83ae3ecf",
+   "id": "stilt-reed/2e60ca0aefa8784e",
    "mesh": "ARGSrdHungOnion0",
    "type": "STAT",
    "slot": null,
@@ -1694,10 +1814,10 @@
    "yaw": 0.681208,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: onion 4"
+   "what": "StiltHall: herbs and onions 25: onion 4"
   },
   {
-   "id": "stilt-reed/b2d46be37d1c31ae",
+   "id": "stilt-reed/b18371b62a859cd0",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1709,10 +1829,10 @@
    "yaw": 5.975271,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: herb 5"
+   "what": "StiltHall: herbs and onions 25: herb 5"
   },
   {
-   "id": "stilt-reed/bc57b16cf0b8c70f",
+   "id": "stilt-reed/0975586a657cfe0c",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -1724,10 +1844,10 @@
    "yaw": 1.868934,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: herb 6"
+   "what": "StiltHall: herbs and onions 25: herb 6"
   },
   {
-   "id": "stilt-reed/bbccd48a4c0af417",
+   "id": "stilt-reed/70902f3d46eb962e",
    "mesh": "ARGSrdHungOnion1",
    "type": "STAT",
    "slot": null,
@@ -1739,10 +1859,10 @@
    "yaw": 4.009901,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: onion 7"
+   "what": "StiltHall: herbs and onions 25: onion 7"
   },
   {
-   "id": "stilt-reed/92279e4e493e4004",
+   "id": "stilt-reed/99b26f6df597f096",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -1754,10 +1874,10 @@
    "yaw": 3.59848,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: herbs and onions 20: herb 8"
+   "what": "StiltHall: herbs and onions 25: herb 8"
   },
   {
-   "id": "stilt-reed/69c495b564dcf869",
+   "id": "stilt-reed/6e356150a5821e0c",
    "mesh": "ARGSrdDStiltHallHerb2Cords",
    "type": "STAT",
    "slot": null,
@@ -1769,10 +1889,10 @@
    "yaw": 0.3,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: its cords 21"
+   "what": "StiltHall: its cords 26"
   },
   {
-   "id": "stilt-reed/c97c71ed5b12220d",
+   "id": "stilt-reed/675caf79365d3ab7",
    "mesh": "ARGSrdDStiltHallPot",
    "type": "STAT",
    "slot": null,
@@ -1784,10 +1904,10 @@
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: the stew 22"
+   "what": "StiltHall: the stew 27"
   },
   {
-   "id": "stilt-reed/a85d01a90a733b4e",
+   "id": "stilt-reed/15f9e0e3ea33d9f3",
    "mesh": "ARGSrdDStiltHallCurtainL0",
    "type": "STAT",
    "slot": null,
@@ -1799,10 +1919,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps 23"
+   "what": "StiltHall: a curtain for whoever sleeps 28"
   },
   {
-   "id": "stilt-reed/7a8cba24d169e271",
+   "id": "stilt-reed/18f97f4bd3df8b81",
    "mesh": "ARGSrdDStiltHallCurtainU0",
    "type": "STAT",
    "slot": null,
@@ -1814,10 +1934,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps above 24"
+   "what": "StiltHall: a curtain for whoever sleeps above 29"
   },
   {
-   "id": "stilt-reed/fb84f1a3685e67be",
+   "id": "stilt-reed/64c14ecef0113991",
    "mesh": "ARGSrdDStiltHallBlankL0",
    "type": "STAT",
    "slot": null,
@@ -1829,10 +1949,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a blanket 25"
+   "what": "StiltHall: a blanket 30"
   },
   {
-   "id": "stilt-reed/f08bfa0e288c1141",
+   "id": "stilt-reed/7d0767bd2588417c",
    "mesh": "ARGSrdDStiltHallCurtainL1",
    "type": "STAT",
    "slot": null,
@@ -1844,10 +1964,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps 26"
+   "what": "StiltHall: a curtain for whoever sleeps 31"
   },
   {
-   "id": "stilt-reed/b22ebcd4f8ae6826",
+   "id": "stilt-reed/caa2fa8daa93a406",
    "mesh": "ARGSrdDStiltHallCurtainU1",
    "type": "STAT",
    "slot": null,
@@ -1859,10 +1979,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a curtain for whoever sleeps above 27"
+   "what": "StiltHall: a curtain for whoever sleeps above 32"
   },
   {
-   "id": "stilt-reed/4187ec3c4f475414",
+   "id": "stilt-reed/618980de6d6f204f",
    "mesh": "ARGSrdDStiltHallBlankL1",
    "type": "STAT",
    "slot": null,
@@ -1874,10 +1994,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a blanket 28"
+   "what": "StiltHall: a blanket 33"
   },
   {
-   "id": "stilt-reed/f67f839a10f35854",
+   "id": "stilt-reed/0bb014fabf71a65c",
    "mesh": "ARGSrdDStiltHallHangN2",
    "type": "STAT",
    "slot": null,
@@ -1889,10 +2009,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blue cloth behind the ancestor 29"
+   "what": "StiltHall: blue cloth behind the ancestor 34"
   },
   {
-   "id": "stilt-reed/19fcf07b748476e0",
+   "id": "stilt-reed/b7319df72f57ea01",
    "mesh": "ARGSrdDStiltHallStatue",
    "type": "STAT",
    "slot": null,
@@ -1904,10 +2024,10 @@
    "yaw": 2.6,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: somebody's ancestor 30"
+   "what": "StiltHall: somebody's ancestor 35"
   },
   {
-   "id": "stilt-reed/dcba254e6ca471d8",
+   "id": "stilt-reed/ee8927255dcad1ba",
    "mesh": "ARGSrdDStiltHallMosaic",
    "type": "STAT",
    "slot": null,
@@ -1919,10 +2039,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a piece of a villa's floor 31"
+   "what": "StiltHall: a piece of a villa's floor 36"
   },
   {
-   "id": "stilt-reed/60f195d7243d3e16",
+   "id": "stilt-reed/329df1b767bd5a04",
    "mesh": "ARGSrdDStiltHallHangN",
    "type": "STAT",
    "slot": null,
@@ -1934,10 +2054,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: rose cloth of the coast 32"
+   "what": "StiltHall: rose cloth of the coast 37"
   },
   {
-   "id": "stilt-reed/2adbd984ca9ec974",
+   "id": "stilt-reed/6adf824966c6c350",
    "mesh": "ARGSrdDStiltHallHangE",
    "type": "STAT",
    "slot": null,
@@ -1949,10 +2069,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: blue cloth of the coast 33"
+   "what": "StiltHall: blue cloth of the coast 38"
   },
   {
-   "id": "stilt-reed/97761d2d8b8392b3",
+   "id": "stilt-reed/af9e0bb401490781",
    "mesh": "ARGSrdDStiltHallHangE2",
    "type": "STAT",
    "slot": null,
@@ -1964,10 +2084,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a cloth given for a debt 34"
+   "what": "StiltHall: a cloth given for a debt 39"
   },
   {
-   "id": "stilt-reed/401666512615eb38",
+   "id": "stilt-reed/84b7f6691a038fc0",
    "mesh": "ARGSrdDStiltHallShelfE",
    "type": "STAT",
    "slot": null,
@@ -1979,10 +2099,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a shelf: gourds and jugs 35"
+   "what": "StiltHall: a shelf: gourds and jugs 40"
   },
   {
-   "id": "stilt-reed/5a23abcfd5f5b1b7",
+   "id": "stilt-reed/52ae51bdbb4685a5",
    "mesh": "ARGSrdDStiltHallMugs",
    "type": "STAT",
    "slot": null,
@@ -1994,10 +2114,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a shelf: cups 36"
+   "what": "StiltHall: a shelf: cups 41"
   },
   {
-   "id": "stilt-reed/a3a2944827153af6",
+   "id": "stilt-reed/8aa6990862dd28f7",
    "mesh": "ARGSrdDStiltHallCoil",
    "type": "STAT",
    "slot": null,
@@ -2009,7 +2129,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/StiltHall",
-   "what": "StiltHall: a diver's line 37"
+   "what": "StiltHall: a diver's line 42"
   }
  ]
 }

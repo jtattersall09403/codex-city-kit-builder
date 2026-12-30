@@ -4,13 +4,13 @@ from stock import BEAST, COPPER, DARK, DYES, IRON, NAGA, REED, SPIKE, WOOD, Mesh
 
 
 # ------------------------------------------------------------------------------------------------ black bone: the storm mast set
-def vertebra(m, a, b, r, seed=0, wings=True, col=1.):
+def vertebra(m, a, b, r, seed=0, wings=True, col=1., row="black"):
     """One tail bone from a to b: a waisted body and four blunt wings where the muscle hung."""
     R = chance(("vert", seed))
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit(b-a)
     L = np.linalg.norm(b-a)
-    beasts.bone(m, [a, (a+b)/2, b], [r*1.12, r*.72, r*.98], BEAST, "black", 8, knob=(1.12, 1.15), seed=seed, step=L/4, col=col)
+    beasts.bone(m, [a, (a+b)/2, b], [r*1.12, r*.72, r*.98], BEAST, row, 8 if row == "black" else 12, knob=(1.12, 1.15), seed=seed, step=L/4, col=col)
     if not wings:
         return
     x = unit(np.cross(f, V(.3, .9, .1)))
@@ -322,9 +322,9 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
                 beasts.bone(m, [p, p+n3*L*.5+V(-.12*L, 0, 0), p+n3*L*(.62 if cut else .95)+V(-.55*L*(.6 if cut else 1), 0, 0)], [w3, w3*.72, w3*.5 if cut else .008], BEAST, "horn", 7, seed=int(q*50), step=.3)
         if teeth:
             for k, q in enumerate(ROOTS):
-                p = at(q, s*.985, .02)
+                p = at(q, s*.965, -.03)
                 L, back_, r_ = (.70, .42, .60, .26, .66, .50, .34)[k % 7], (.16, .05, .10, .02, .20, .08, .12)[k % 7], (.13, .085, .115, .07, .12, .10, .08)[k % 7]          # each curved back, none like the next
-                beasts.bone(m, [p+Z*.20, p+V(.03, s*.06, -L*.30), p+V(-back_*.4, s*.05, -L*.66), p+V(-back_, s*.0, -L)], [r_*1.05, r_, r_*.62, .006], BEAST, "horn", 8, seed=k, step=.12, col=np.array([1., .93, .80])*(.72+.04*(k % 7)))
+                beasts.bone(m, [p+Z*.20, p+V(.03, s*.06, -L*.30), p+V(-back_*.4, s*.05, -L*.66), p+V(-back_, s*.0, -L)], [r_*1.05, r_, r_*.62, .006], BEAST, "bone", 10, seed=k, step=.12, col=np.array([1., .92, .76])*(.80+.03*(k % 7)))
                 craft.turned(m, p+Z*.03, -Z, [(0, r_*1.5), (.05, r_*1.45), (.09, r_*1.05)], BEAST, "bone", sides=9, col=np.array([.62, .50, .40]), cap=False)
     for s in (-1, 1):          # thin skins laced over the openings: the light comes through them
         for n, o in enumerate(HOLES):

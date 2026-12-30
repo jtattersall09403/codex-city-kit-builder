@@ -87,7 +87,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdSkull.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdSkull_lod_0.nif",
-  "triangles": 4431
+  "triangles": 4503
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdVilla.nif",
@@ -157,7 +157,7 @@
  {
   "model": "Argonia\\StiltReed\\ARGSrdY_SunkRoof.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdY_SunkRoof_lod_0.nif",
-  "triangles": 417
+  "triangles": 431
  },
  {
   "model": "Argonia\\StiltReed\\ARGSrdBayQ0.nif",
@@ -288,5 +288,10 @@
   "model": "Argonia\\StiltReed\\ARGSrdHeadframe.nif",
   "lod": "Argonia\\StiltReed\\ARGSrdHeadframe_lod_0.nif",
   "triangles": 102
+ },
+ {
+  "model": "Argonia\\StiltReed\\ARGSrdY_ShaftDeck.nif",
+  "lod": "Argonia\\StiltReed\\ARGSrdY_ShaftDeck_lod_0.nif",
+  "triangles": 209
  }
 ]
