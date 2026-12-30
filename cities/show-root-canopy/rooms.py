@@ -439,7 +439,7 @@ def root_road():
                 q_ = P_[k_]+e_*np.linspace(0, .8, 7)[:, None]
                 q_[:, 2] = np.linspace(P_[k_][2], -.02, 7)
                 rk.tube(hr, q_, [R_*.45, R_*.3, R_*.1], 6, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*.9, tip=True)
-    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 90, 24, (.009, .028), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
+    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 78, 24, (.009, .028), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
     J = H.ends[0][0]*.93+road.ring((0, 0, 0), ka[0])          # and round the arch one comes in by
     hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "mat", "mat", "trails"), 1.3, (.78, .84, .44))
     HR.add(hr, tuple(kn), 0.)
