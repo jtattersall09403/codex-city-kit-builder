@@ -6,7 +6,8 @@
 
 Rows run along U and close on themselves. `bone` (pale) and `black` (a wamasu's, blue where the light slides) have their cracks and
 pores along the bone. `scraped` is thin amber hide with veins, `scale` dark lizard hide, `croc` broad plates in rows, `eel` a ringed wet
-skin, `shell` lapped waste shell, `horn` layered growth. A hide's row is as high as one skin: lay it in bands, sewn edge to edge, and the
+skin, `shell` lapped waste shell, `horn` layered growth. `beast.bone()` is a whole sheet of old bone out of the ground, for what is larger than a house.
+Pale hide that is painted, or lit from behind, and single shells to lay as scales are `sheets/hide.py`. A hide's row is as high as one skin: lay it in bands, sewn edge to edge, and the
 seam with its holes is already along each row's two edges. Yours to set: the colours, how old it is, how wet.
 """
 from dataclasses import dataclass
@@ -218,3 +219,17 @@ def rawhide(shape, px, base=(180, 136, 98), blood=(118, 46, 32), seed=6):
     c = c*(1-.35*ease(N(7, 14, 60, .5), 1.9, 2.8))[..., None]
     z = .0050*np.minimum(fold, 1.3)+.0016*mid+.0011*vein+.0005*fine+.004*broad
     return c, z, .20+.16*ease(mid+.3*broad, -.2, 1.6)
+
+
+def bone(pale=(206, 188, 146), deep=(150, 116, 72)):
+    """One bone over the whole sheet, for ribs and beasts larger than a house. It has lain in earth: ivory, stained brown in clouds, its grain and its cracks along its length (the sheet's across), a few pores. Two metres a repeat."""
+    N = 1024
+    n = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
+    big, cloud, grain, fine, crack, pore = n(71, 2, 6, 1.4), n(75, 3, 16, 1.4), n(72, 10, 160, .9, stretch=.06), n(73, 60, 480, .5, stretch=.05), n(74, 5, 40, 1., stretch=.05), n(76, 60, 200, .5, stretch=.35)
+    C = field.mix(np.broadcast_to(lin(pale), (N, N, 3)), lin(deep), .85*field.ease(.7*big+.6*cloud, -.1, 1.6))
+    C = C*(1+.10*grain+.06*fine)[..., None]
+    c = np.exp(-(crack/.035)**2)*field.ease(big+.5*cloud, .0, .8)
+    k = field.ease(pore, 2.0, 2.6)
+    C = field.mix(C, lin((74, 54, 36)), np.maximum(.65*c, .5*k))
+    h = .003*big+.0007*grain+.0003*fine-.003*c-.0015*k
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.24+.05*grain).clip(.05, .5).astype("f4"), 2., "stone", .5), 2., None)

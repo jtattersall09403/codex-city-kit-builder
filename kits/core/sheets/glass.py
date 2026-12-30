@@ -12,6 +12,7 @@ How bright a window glows is a number in the shader, and it is judged in the gam
 """
 from dataclasses import dataclass, replace
 import numpy as np
+from . import field
 from .field import ease, mix, noise
 from .masonry import lin
 
@@ -129,3 +130,10 @@ def four(looks, n=1024, metres=1.):
     join = lambda i: np.concatenate([np.concatenate([parts[0][i], parts[1][i]], 1), np.concatenate([parts[2][i], parts[3][i]], 1)], 0)
     cells = {k: (i % 2 / 2 + .002, i // 2 / 2 + .002, i % 2 / 2 + .498, i // 2 / 2 + .498) for i, k in enumerate(looks)}
     return (join(0), join(1), join(2), 2 * metres, join(4)), cells
+
+
+def silk(colours=((236, 168, 92), (206, 62, 44), (92, 120, 176)), n=256, bright=1.):
+    """Oiled silk or paper with a flame behind it, one colour beside another across the sheet, for lanterns: (window(...)'s five). The third colour of three has u from 2/3 to 1."""
+    f = lambda k, a, b, **q: field.noise(k, a, b, shape=(n, n), **q); y, x = np.mgrid[0:n, 0:n] / n; hue = np.array([lin(c) for c in colours], 'f4')[np.minimum((x * len(colours)).astype(int), len(colours) - 1)]
+    thread = field.noise(132, 60, 120, .5, stretch=4., shape=(n, n)); c = np.clip(.74 + .06 * f(131, 2, 12) + .05 * thread, 0, 1)[..., None] * hue
+    return c, (.001 * thread).astype('f4'), np.full((n, n), .3, 'f4'), 1., c * ((.40 + .35 * np.sin(np.pi * y)) * bright)[..., None]
