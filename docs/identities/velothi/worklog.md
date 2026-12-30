@@ -152,3 +152,22 @@ The stranger recognised the hide workers, dining room, pens and loft. The angula
 The iron stays of the cooking pot were clear of its belly in the shared preview. Seat them inside the ring, with a test against the inscribed radius of the polygon at the height of each stay. The pot at the place keeps its held measure. The bare floor and vacant peg boards are meant here. Crooked Causeway expressly calls for a bare barn that locks. The square bedcover belongs to the preview of the held Dunmer bed. Leave the place its own bed. No model, image or other data from the game goes into the kit.
 
 The repaired frames and stonework bring the heaviest farm view to 49,436 triangles. They keep nine draws and nine sheets. The 4,140 points of the outside walk and every room pass again. The count of 236 models and 71 far pieces includes the earlier scenes. The export inventory still matches all 28 of the kit's texture files. The 77 tests for the kit and the explorer pass.
+
+## Left at 90, Crooked Causeway
+
+- The road shows the roofs and hides first. The barn's use is easiest to read from the reverse view and its interior.
+- The porch doors share their casting across the three domes. The roof size, frame and working yard mark the different uses.
+- The view at the smoke vent puts the pot across a part of the middle bed. Take a step to the side to see it.
+- The lower board beside the loom still has room for more yarn.
+- The bright spot on the kingpost comes from the middle slit. The beam crosses the upper edges of the other slits.
+- The second vat is lower and its wet surface is darker at the back.
+- The measured bed shows a straight cloth edge in the explorer. The kit does not duplicate the bed.
+- The shared preview casts sharper shadows than the studies beneath the driver's stair and in the breach at Dralas.
+
+## Crooked Causeway, second reading
+
+The reader now recognised the tools, pots and hides and the stone joints. The bare barn remains the place's own direction. The first wet mark in the vat read as sticks above the surface. Change the method. Divide the inside face of each stave at a continuous irregular waterline, with a dark stain below it. Raise a ripple in the surface itself and fade its height out across the liquid. Give brine and jelly different colours and set each disturbance off centre. The first liquid test found that the polygon filler skipped collinear vertices in the innermost ring. Join every point to the centre and check that every open edge of the liquid is against the wood.
+
+The finer surface brought a collision fault into the walk. The half-full brine vat carried a foot on an invisible lid at rim height. Carry the foot at the liquid height instead. Leave all fourteen staves solid up to their rims and test that no stave reaches the centre.
+
+The final close view shows blue jelly and green brine below a continuous dark wet line. The final farm view counts 53,312 triangles in nine draws on nine sheets with four lights. The outside walk passed 4,138 points, 11 room walks passed and the reader covered 52 pictures. All 79 kit and explorer tests pass.

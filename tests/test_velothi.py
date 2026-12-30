@@ -249,8 +249,7 @@ def test_drying_rail_carries_the_lower_ties(w,h,n):
 def test_surface_meets_inner_staves(r,h,full):
     vat = made.vat(r,h,full)
     pos,uv,_,normals = vat.merged()[stock.ASH]
-    # Five rings of fourteen points plus the centre, before the foam crests.
-    assert np.all(normals[:124,...,2] > 0)
+    assert np.all(normals[...,2] > 0)
     assert np.isfinite(uv).all()
     assert pos[...,2].max() < h
     rim = np.linalg.norm(pos[...,:2],axis=-1).max()
@@ -291,3 +290,27 @@ def test_raw_hide_has_two_sides_and_a_cut_edge():
     assert np.count_nonzero(np.isclose(across, .036, atol=1e-5)) > 60
     assert np.isfinite(uv).all()
     assert np.ptp(colour) > .5
+
+
+def test_vat_has_one_unbroken_liquid_surface():
+    from collections import Counter
+
+    m = made.vat(.74, .98, .73)
+    tri = m.merged()[stock.ASH][0].round(5)
+    edges = Counter(tuple(sorted((tuple(p), tuple(q)))) for t in tri for p,q in zip(t,np.roll(t,1,axis=0)))
+    assert set(edges.values()) == {1, 2}
+    # Every free edge lies on the inside of the tub, including the
+    # straight parts of the fourteen-sided rim between its corners.
+    rim = [p for edge,n in edges.items() if n == 1 for p in edge]
+    assert len(rim) == 2*4*14
+    assert np.linalg.norm(np.array(rim)[:,:2],axis=1).min() > .90*.74
+
+
+def test_half_empty_vat_carries_feet_only_at_fill_height():
+    from shapely.geometry import MultiPoint, Point
+    m = made.vat(.59, .78, .55)
+    assert not m.boxes
+    centre = [p for p in m.hulls if MultiPoint(p[:,:2]).convex_hull.contains(Point(0.,0.))]
+    assert len(centre) == 1
+    assert np.isclose(centre[0][:,2].max(), .78*.55)
+    assert np.isclose(max(p[:,2].max() for p in m.hulls), .78)

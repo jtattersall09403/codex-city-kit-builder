@@ -559,7 +559,15 @@ def vat(r=.72, h=.92, full=.8):
         G = np.array([[(q*math.cos(a), q*math.sin(a), z) for a in A] for q, z in ((q0, z0), (q1, z1))])
         v = [WOOD.v("board0", t) if hasattr(WOOD, "v") else t for t in (.05, .95)]
         uv = np.stack(np.broadcast_arrays(np.array([z0, z1])[:, None]/2, np.array([v[i % 2] for i in range(n+1)])[None]), -1)
-        m.grid(WOOD.mat, G, uv, .8 if out > 0 else .5, False)
+        if out > 0:
+            m.grid(WOOD.mat, G, uv, .8, False)
+        else:
+            # A continuous soaked band follows the inside of each stave.
+            front = .66+.06*np.sin(3*A+full*9)+.07*np.cos(5*A)
+            f = np.array([np.zeros_like(A),front-.06,front,front+.13,np.ones_like(A)])[...,None]
+            tint = np.array([.75,.61,.35,.21,.16])[:,None,None]*np.ones_like(f)
+            m.grid(WOOD.mat, G[0]+f*(G[1]-G[0]), uv[0]+f*(uv[1]-uv[0]),
+                   np.repeat(tint,3,2), False)
     G = np.array([[(q*math.cos(a), q*math.sin(a), h) for a in A] for q in (r*1.10, r*1.02)])
     m.grid(WOOD.mat, G, np.stack(np.broadcast_arrays((A*r/2)[None], np.array([.05, .09])[:, None]), -1), 1.05, False)
     T.assert_out(m, WOOD.mat, (0, 0, 1))
@@ -568,27 +576,32 @@ def vat(r=.72, h=.92, full=.8):
         for a, b in zip(A, A[1:]):
             craft.member(m, (q*math.cos(a), q*math.sin(a), z), (q*math.cos(b), q*math.sin(b), z), .012, .055, BRZ, "strap", arris=0.)
     zf = h*full
-    # A narrow line of pale froth breaks around the staves. Reuse the
-    # fine mineral grain in blue, with a different edge on every ring.
-    rings = [(.96,.014),(.925,.009),(.84,0),(.61,.005),(.32,-.002)]
-    G = np.array([[(r*q*math.cos(a),r*q*math.sin(a),zf+dz) for a in A] for q,dz in rings])
-    uv = G[...,:2]*.28
-    tint = np.array([(.71,.89,1.),(.85,1.,1.),(.33,.61,.95),(.34,.58,.84),(.3,.48,.74)])
-    m.grid(ASH,G,uv,np.broadcast_to(tint[:,None,:],G.shape))
-    m.poly(ASH,G[-1,:-1],uv[-1,:-1],tint[-1])
-    # A skin of jelly dries on the wet staves above the surface.
-    # Curved pale crests surround the point where the ladle was lifted.
-    for j in range(n):
-        t = (.20+.18*math.sin(j*2.3))*(1-full)
-        q = r*(.94+.08*(.20+.18*math.sin(j*2.3))-.006)
-        pts = [(q*math.cos(a),q*math.sin(a),zf+h*t) for a in A[j:j+2]]
-        tube(m,ASH,pts,.009,5,(.54,.84,.93),cap=True)
-    for j in range(3):
-        a = np.linspace(j*.8, j*.8+3.8, 15)
-        d = r*(.19+.15*j)
-        points = np.c_[.14*r+d*np.cos(a),-.11*r+d*np.sin(a),zf+.002+.001*np.cos(a*4)]
-        tube(m,ASH,points,.009+.003*j,5,(.78,.91,1.),cap=True)
-    m.solid((0, 0, h/2), (r*1.9, r*1.9, h))
+    # Sample the staves themselves at the meniscus. Fade ripples across
+    # a single continuous sheet, with a different centre at each fill level.
+    side = np.c_[np.cos(A), np.sin(A)]
+    rim = (side[:-1,None]+np.arange(4)[None,:,None]/4*np.diff(side,axis=0)[:,None]).reshape(-1,2)
+    t = np.linspace(1.,.04,24)[:,None]
+    xy = r*.946*t[...,None]*np.vstack([rim,rim[0]])
+    x,y = xy.transpose(2,0,1)/r
+    d = np.hypot(x-.31*np.sin(15*full),y+.24*np.cos(9*full))
+    wave = np.sin(d*32+3*full)*np.exp(-3*d)*(1-t)*np.minimum(1,t*6)
+    z = zf+.017*wave+.006*t**22
+    G = np.dstack([xy,z])
+    uv = xy*.11
+    rgb = np.array([.21,.43,.84]) if full > .8 else np.array([.24,.58,.52])
+    C = np.clip(rgb+(wave*.65+t**19*(.44+.10*np.cos(x*16+y*11)))[...,None],.04,1.)
+    m.grid(ASH,G,uv,C)
+    centre = np.broadcast_to([0.,0.,zf], G[-1,:-1].shape)
+    end = np.stack([centre,G[-1,:-1],G[-1,1:]],1)
+    m.tris(ASH,end,end[...,:2]*.11,
+           np.stack([np.broadcast_to(rgb,centre.shape),C[-1,:-1],C[-1,1:]],1))
+    # A foot reaches the liquid between the staves. An enclosing box
+    # would give a half-empty vat an invisible lid.
+    m.hull([(q*math.cos(a),q*math.sin(a),z) for a in A[:-1]
+            for q,z in ((r,0.),(r*(1+.1*full),zf))])
+    for a,b in zip(A,A[1:]):
+        m.hull([(q*math.cos(t),q*math.sin(t),z) for t in (a,b)
+                for q,z in ((r*.94,zf),(r*(1+.1*full),zf),(r*1.02,h),(r*1.10,h))])
     return m
 
 
