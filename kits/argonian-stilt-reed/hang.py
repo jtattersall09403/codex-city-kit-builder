@@ -1349,7 +1349,7 @@ def modelboat(l=.34, seed=0, col=(.30, .46, .40)):
     S, A = np.linspace(-1, 1, 15), np.linspace(-1, 1, 11)
     B = lambda s: l*.15*(1-abs(s)**2.6)
     G = np.array([[V(s*l/2*(1+.05*abs(a)), B(s)*math.sin(a*1.45), l*.008+l*.055*abs(s)**3+(l*.17+l*.09*s*s)*(1-math.cos(a*1.45))) for a in A] for s in S])
-    v = WOOD.v("board1", np.linspace(.05, .95, 11))
+    v = WOOD.v("beam0", np.linspace(.05, .95, 11))
     uv = np.stack(np.broadcast_arrays((S*l/2)[:, None], np.asarray(v)[None]), -1)
     tone = np.array([1. if abs(a) < .85 else 2.2 for a in A])[None, :, None]*np.asarray(col, float)
     m.grid(WOOD.mat, G, uv, np.clip(tone*np.ones(G.shape), 0, 1), True, flip=True)
