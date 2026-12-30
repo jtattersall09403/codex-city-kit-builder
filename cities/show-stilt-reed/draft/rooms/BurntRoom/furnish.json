@@ -5,9 +5,9 @@
  "whose": "the smith's family",
  "narrow": [],
  "fixed": {
-  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a rust-red blanket 1, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 2, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomPoints": "dressing, part of the building: arrowheads of black glass sewn to a red cloth 3, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomTools": "dressing, part of the building: the splitter's tools 1, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a rust-red blanket 2, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 3, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 4, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 5, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChainCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
@@ -131,8 +131,8 @@
    },
    "why": "tongs and wedges",
    "pose": [
-    2.214,
-    0.922,
+    2.26,
+    -0.938,
     1.242,
     4.712
    ],

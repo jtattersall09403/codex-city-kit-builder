@@ -92,7 +92,18 @@ def steps(s, g):
     for q, z in zip(s.plants[-7:], (ZH, ZH, ZR, ZR, ZR, ZR, ZL)):
         q["at"][2] += z
 
-    s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 1.7, COAST, "", seed=14), (12.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
+    def scars():          # the villa's plaster has come off in sheets: brick, with a broken lip of plaster round it
+        m = Mesh()
+        R = chance("scars")
+        for x, z, w, h in ((-2.4, .5, 1.1, .8), (-.9, 1.7, .9, .6), (.8, .3, 1.5, .7), (2.5, 1.5, 1.0, .9), (-3.0, 2.4, .8, .5), (1.6, 2.6, 1.1, .45)):
+            n = 13
+            Q = [V(x+w/2*math.cos(a)*R.uniform(.72, 1.1), -.018, z+h/2*math.sin(a)*R.uniform(.72, 1.1)) for a in np.linspace(0, 2*math.pi, n+1)[:-1]]
+            m.poly("SrBrick", Q, None, (.80, .74, .70))
+            for a, b in zip(Q, Q[1:]+Q[:1]):
+                craft.member(m, a-V(0, .012, 0), b-V(0, .012, 0), .05, .035, craft.Stock("SrRose", dict(all=(.01, .06)), 4., "stone"), "all", arris=0, col=(.86, .80, .74))
+        return m
+    s.put("Y_Scars", scars, (0, -9.6/2-.22, 0), 0, "where the villa's plaster fell")
+    s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 3.0, COAST, "", seed=14), (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
     for i, (x, y, z, a) in enumerate(((6.4, -14.6, -1.25, .4), (-8.4, -13.8, -1.35, -.5))):
         s.put(f"Y_Statue{i}", lambda i=i: hang.statue(3.1, i+8), (x, y, z), a, f"a statue of the drowned street {i}")
@@ -151,13 +162,22 @@ def harbour(s, g):
         t = V(lean*h*math.cos(yaw), lean*h*math.sin(yaw), h-.4)
         F_ = [V(2.6*math.cos(a), 2.6*math.sin(a), .05) for a in (.3, .95, 2.4, 3.05, 4.6)]
         for q in F_:
-            craft.rope(m, [q, (q+t)/2-Z*.12, t], .020, REED, sides=4, tail=False, col=.6)
+            craft.rope(m, [q, (q+t)/2-Z*.12, t], .038, REED, sides=4, tail=False, col=.6)
             works.pole(m, q-Z*.4, q+Z*.35, .05, DARK, sides=6)
         for a, b in ((0, 1), (2, 3)):
             for s_ in np.linspace(.06, .74, 13):
                 p, q = (F_[a]+(t-F_[a])*s_-Z*.48*s_*(1-s_), F_[b]+(t-F_[b])*s_-Z*.48*s_*(1-s_))
-                craft.rope(m, [p, (p+q)/2-Z*.04, q], .010, REED, sides=3, tail=False, col=.7)
+                craft.rope(m, [p, (p+q)/2-Z*.04, q], .018, REED, sides=3, tail=False, col=.7)
         return m
+    s.put("Y_RigNet", lambda: hang.netdrape(6.4, 2.6, 1.1, 10, 9), (16.4, 1.1, g(16.4, 1.1)+7.2), -.13, "a hauling net hung up between the masts")
+    for i, x in enumerate((1.5, 3.5)):
+        s.put("Y_AwnQuayB", lambda: works.canopy(2.7, 1.7, DYES, "rose", WOOD, REED, high=2.5, bury=.02), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
+    s.put("Y_BarrelQ", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (-14.9, -.75, QZ), 0, "a barrel on the landing")
+    s.put("Y_BarrelQ", None, (-14.2, -.60, QZ), 1.1, "a second barrel")
+    s.put("Y_BalesW", lambda: base.many([lambda m, k=k: m.add(hang.bale(.8, .5, .44, k+11), ((0, .88, .42)[k], 0, (0, 0, .45)[k]), .05*k) for k in range(3)]), (-9.4, -.62, QZ), 0, "bales for the hoist")
+    for i in (2, 3, 4):
+        s.plant("fern", (X0+BAYW*i+.55, -.18, RZ-.42), .7, "it has rooted in the brick", i*1.3)
+        s.plant("leafy", (X0+BAYW*i-.5, -.15, .5), .6, "it grows where the tide leaves the pier", i*2.)
     s.put("Y_RigA", lambda: rig(12., .10, .5), (12.4, 1.6, g(12.4, 1.6)), 0, "the stays of the first mast")
     s.put("Y_RigB", lambda: rig(9.5, -.12, .2), (20.4, .6, g(20, .6)), 0, "the stays of the leaning mast")
     for i in range(5):

@@ -88,8 +88,9 @@ def trap(l=1.3, r=.27, seed=0, cord=1.):
 
 
 def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9):
-    """A drying rack: two A-frames, poles between them, split fish or eels tied over the poles by their tails (made: they are tied, smoked black, part of the rack)."""
+    """A drying rack: two A-frames and poles between them. The split fish on it are items of their own, harvested where they hang: `hung`, which Site.put lays."""
     m = Mesh()
+    m.hung = []
     R = chance(("rack", seed))
     for x in (-w/2, w/2):
         for s in (-1, 1):
@@ -102,16 +103,7 @@ def rack(w=3.0, high=2.1, who=RIVER, rows=2, fish=True, seed=0, deep=.9):
         works.pole(m, (-w/2-.22, y, z), (w/2+.22, y, z), .034, who.wood, seed=int(z*9), sides=6)
         x = -w/2+.18
         while fish and x < w/2-.12:
-            L, b = R.uniform(.34, .62), R.uniform(.07, .12)
-            tw = R.uniform(-.5, .5)
-            d = V(math.cos(tw), math.sin(tw), 0)
-            o = V(-d[1], d[0], 0)
-            c = np.array([1., .86, .70])*R.uniform(.5, .85)
-            t = V(x, y, z-.05)
-            prof = [(.03, 0), (.30, .16), (.80, .42), (1.0, .80), (.70, .97), (.12, 1.0)]
-            both = [(sgn, k, h) for sgn, seq in ((1, prof), (-1, prof[::-1])) for k, h in seq]
-            beasts.cutout(m, [t+d*b*k*sgn-Z*L*h for sgn, k, h in both], [.5+.46*k*sgn for sgn, k, _ in both], BEAST, "eel", c, seed=int(x*50)+rows)
-            craft.rope(m, [t+Z*.09, t-Z*.01], .012, REED, sides=3, tail=False)
+            m.hung.append(("fish", V(x, y, z-.02), R.uniform(-.6, .6)+(math.pi if R.random() < .5 else 0), R.randrange(99)))
             x += R.uniform(.16, .30)
     return m
 
@@ -200,6 +192,11 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
                         cover.mat(m, s, e, -depth, high+depth, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
                         m.solid((*(s+e)/2, (high-depth)/2), (np.hypot(*(e-s)), .14, high+depth), math.atan2(u[1], u[0]))
                 cover.mat(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high-.75, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
+                for k_ in range(13):          # what keeps the gars in and the river's light coming
+                    q_ = a+u*(L/2-.88+1.76*k_/12)
+                    works.pole(m, (*q_, -depth), (*q_, .80), .026, who.wood, tide=.15, seed=k_, sides=5, caps=(False, False))
+                for z_ in (.12, .42, .70):
+                    craft.rope(m, [V(*(a+u*(L/2-.9)), z_), V(*(a+u*(L/2+.9)), z_)], .02, REED, 'bark', sides=4, tail=False)
                 m.solid((*(a+b)/2, .8+high/2), (L, .14, high-.7), math.atan2(u[1], u[0]))
             else:
                 cover.mat(m, a, b, -depth, high+depth, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)

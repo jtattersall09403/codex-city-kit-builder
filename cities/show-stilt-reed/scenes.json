@@ -658,16 +658,16 @@
      "name": "The pilot's house on the roof",
      "room": "RoofHouse",
      "eye": [
-      -1.2,
-      -1.7,
+      -1.9,
+      1.0,
       1.7
      ],
      "look": [
-      0.5,
-      1.4,
+      1.6,
+      -0.3,
       0.9
      ],
-     "lens": 14
+     "lens": 13
     },
     {
      "name": "In half a ship",
@@ -764,12 +764,12 @@
     {
      "name": "The lower street",
      "eye": [
-      400.8,
-      0.4,
+      402.3,
+      0.2,
       2.6
      ],
      "look": [
-      410,
+      412,
       -0.2,
       2.2
      ],

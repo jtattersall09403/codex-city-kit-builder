@@ -70,7 +70,6 @@ def WeirHouse():
     r.held("jar", "wide jar", "store", dict(at="barrel", side="left", gap=.1), "fish oil for the lamp")
     r.held("wood", "short firewood", "store", A("hearth", "left", .2), "driftwood, dry")
     r.held("lamp", "hanging lantern", "light", dict(over="table", where=[.5, .5], foot=1.95), "over the table, where the mending is done")
-    r.held("herbs", "drying frost mirriam", "dressing", O(.32, .72), "for the pot")
     r.held("star", "woven star", "dressing", H("w", .80, 1.55), "she wove it the year her son was hatched")
     r.held("basket", "fish basket", "store", W("w", .06), "the morning's catch goes in it")
     r.held("rope", "rope coil", "store", A("basket", "front", .12), "a line for the trap")
@@ -449,7 +448,7 @@ def Vault():
     r.held("jar-u3", "wide jar", "store", W("w", .32, "U"), "live clams, with a stone on the lid")
     r.held("basket-u", "net basket", "store", W("n", .55, "U"), "crabs, not for long")
     r.held("basket-u2", "fish basket", "store", W("e", .86, "U"), "clams by the hundred")
-    r.goods("papers", dict(on="desk"), "papers", ["book", "ink", "pen", "certificate"], "a ledger, ink and a letter of marque")
+    r.goods("papers", dict(on="desk"), "papers", ["book", "lantern", "ink", "pen", "certificate"], "a ledger, a lamp, ink and a letter of marque")
     r.goods("prizes", dict(on="rack"), "for sale", ["iron dagger", "blade", "claw", "potent shein", "greef", "horn"], "a dagger, a horn, shein and greef from a Dunmer hold", amount="full")
     r.goods("wet", dict(on="rack-u"), "stores", ["shell", "oyster meat", "ingot iron", "ingot steel", "turtle shell"], "oysters, shell and iron that waits for the smith", amount="full")
     r.rec["lights"].append(dict(kind="daylight", id="fanlight", at=[0, -3.6, 2.35], radius=6., strength=1.1, colour=[1., .86, .66], shadow=False, fixture="the gap over the quay door"))
@@ -484,7 +483,7 @@ def RoofHouse():
     r.goods("votive", W("w", .84), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.5)
     r.free("roof-s", "zone:A", "the door and her other window", wall="s")
     r.free("roof-w", "zone:A", "two windows' worth of harbour", wall="w")
-    r.view("door", (-.9, -2.05, 1.7), (.4, 1.7, .9), 14)
+    r.view("door", (-1.7, .2, 1.7), (1.7, -.4, .9), 13)
     r.view("back", (1.9, 1.9, 1.7), (-1.6, -1.5, .9), 14)
     return r
 

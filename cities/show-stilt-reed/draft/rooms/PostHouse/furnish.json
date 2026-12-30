@@ -5,25 +5,28 @@
  "whose": "the gar-hunters",
  "narrow": [],
  "fixed": {
-  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 1, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGaffs": "dressing, part of the building: gaffs and eel rakes, tied in the rail 1, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBag": "dressing, part of the building: a bag of floats 2, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBagCords": "dressing, part of the building: its cords 3, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTrapsB": "dressing, part of the building: an eel trap 4, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 5, tied, sewn or pegged where it is",
   "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
   "ARGSrdHungFish1": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
   "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseFishCords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseGourds": "dressing, part of the building: gourds 3, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseFishCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGourds": "dressing, part of the building: gourds 7, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 4, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseCoil": "dressing, part of the building: a line 4, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseCoil2": "dressing, part of the building: metal rope 5, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseGate": "dressing, part of the building: the rope that drops the gate 6, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseShelfW": "dressing, part of the building: cups and hooks 7, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseChime": "dressing, part of the building: chimes in the window 8, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseTeeth": "dressing, part of the building: a tooth of every fish worth the telling 9, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseHerb": "dressing, part of the building: herbs against the flies 10, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseCoil": "dressing, part of the building: a line 8, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseCoil2": "dressing, part of the building: metal rope 9, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGate": "dressing, part of the building: the rope that drops the gate 10, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseChime": "dressing, part of the building: chimes in the window 11, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTeeth": "dressing, part of the building: a tooth of every fish worth the telling 12, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseHerb": "dressing, part of the building: herbs against the flies 13, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseHerbCords": "dressing, part of the building: its cords 11, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseSlot": "dressing, part of the building: the slot they watch the lane through 12, tied, sewn or pegged where it is"
+  "ARGSrdDPostHouseHerbCords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseSlot": "dressing, part of the building: the slot they watch the lane through 15, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -117,10 +120,10 @@
    },
    "why": "all they want within reach",
    "pose": [
-    1.524,
-    -1.447,
+    1.485,
+    -1.465,
     1.378,
-    4.712
+    4.828
    ],
    "form": "ArgoniaOwn.esp:0F70F6"
   },
@@ -194,27 +197,11 @@
    "why": "a bucket and a kettle",
    "wide": 0.6,
    "pose": [
-    1.418,
-    -0.3,
+    1.206,
+    -0.789,
     0.0,
-    4.7124
+    4.8277
    ]
-  },
-  {
-   "id": "on-shelfw-goods",
-   "role": "goods",
-   "put": {
-    "on": "on-shelfw"
-   },
-   "goods": "household",
-   "owner": "the gar-hunters",
-   "amount": "some",
-   "items": [
-    "Skyrim.esm:0319E3",
-    "Skyrim.esm:0F2013",
-    "Skyrim.esm:06BC04"
-   ],
-   "why": "cups and hooks"
   }
  ],
  "left_free": [

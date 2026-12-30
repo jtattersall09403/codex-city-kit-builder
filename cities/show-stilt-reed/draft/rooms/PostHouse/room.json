@@ -101,22 +101,6 @@
     0.9
    ],
    "built": true
-  },
-  {
-   "id": "on-shelfw",
-   "role": "top",
-   "position": [
-    -1.57,
-    -0.02000000000000001,
-    1.91,
-    4.71238898038469
-   ],
-   "extent": [
-    0.79,
-    0.27999999999999997,
-    0.03
-   ],
-   "built": true
   }
  ],
  "windows": [
@@ -411,7 +395,67 @@
    "what": "PostHouse: traps"
   },
   {
-   "id": "stilt-reed/6b79b48c0fe787f4",
+   "id": "stilt-reed/ea67e3b0fd0870fe",
+   "mesh": "ARGSrdDPostHouseGaffs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.76,
+    -1.1,
+    0.0
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/PostHouse",
+   "what": "PostHouse: gaffs and eel rakes, tied in the rail 1"
+  },
+  {
+   "id": "stilt-reed/15e2d44431cd538b",
+   "mesh": "ARGSrdDPostHouseBag",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.05,
+    1.1,
+    2.15
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/PostHouse",
+   "what": "PostHouse: a bag of floats 2"
+  },
+  {
+   "id": "stilt-reed/b9037e6b4c790174",
+   "mesh": "ARGSrdDPostHouseBagCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.05,
+    1.1,
+    2.15
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/PostHouse",
+   "what": "PostHouse: its cords 3"
+  },
+  {
+   "id": "stilt-reed/b8adc9213dac1e5c",
+   "mesh": "ARGSrdDPostHouseTrapsB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.18,
+    1.72,
+    0.0
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/PostHouse",
+   "what": "PostHouse: an eel trap 4"
+  },
+  {
+   "id": "stilt-reed/f6ee561f5a98dd58",
    "mesh": "ARGSrdDPostHouseFish",
    "type": "STAT",
    "slot": null,
@@ -423,10 +467,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1"
+   "what": "PostHouse: a string of fish 5"
   },
   {
-   "id": "stilt-reed/2604b843736e11e4",
+   "id": "stilt-reed/8e978d12d10d5ccb",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -438,10 +482,10 @@
    "yaw": 2.303445,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 0"
+   "what": "PostHouse: a string of fish 5: fish 0"
   },
   {
-   "id": "stilt-reed/fe54799b8b54d43f",
+   "id": "stilt-reed/1c2d6cfc88612eb9",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -453,10 +497,10 @@
    "yaw": 1.315976,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 1"
+   "what": "PostHouse: a string of fish 5: fish 1"
   },
   {
-   "id": "stilt-reed/39cc3b20c3eb594b",
+   "id": "stilt-reed/ed9c2b0635219da1",
    "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
@@ -468,10 +512,10 @@
    "yaw": 1.770412,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 2"
+   "what": "PostHouse: a string of fish 5: fish 2"
   },
   {
-   "id": "stilt-reed/1535bd75548b99af",
+   "id": "stilt-reed/48107396bd6599e9",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -483,10 +527,10 @@
    "yaw": 4.795305,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 3"
+   "what": "PostHouse: a string of fish 5: fish 3"
   },
   {
-   "id": "stilt-reed/a748d9d8bf4861c9",
+   "id": "stilt-reed/f517f0dcc798c1ec",
    "mesh": "ARGSrdHungFish1",
    "type": "STAT",
    "slot": null,
@@ -498,10 +542,10 @@
    "yaw": 5.073685,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 4"
+   "what": "PostHouse: a string of fish 5: fish 4"
   },
   {
-   "id": "stilt-reed/339f2aeb032702c8",
+   "id": "stilt-reed/e70162d4c86b946d",
    "mesh": "ARGSrdHungFish2",
    "type": "STAT",
    "slot": null,
@@ -513,10 +557,10 @@
    "yaw": 3.056772,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 5"
+   "what": "PostHouse: a string of fish 5: fish 5"
   },
   {
-   "id": "stilt-reed/34ca4da9d66b7a2d",
+   "id": "stilt-reed/cf9fe99986c53eb0",
    "mesh": "ARGSrdHungFish0",
    "type": "STAT",
    "slot": null,
@@ -528,10 +572,10 @@
    "yaw": 0.27377,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a string of fish 1: fish 6"
+   "what": "PostHouse: a string of fish 5: fish 6"
   },
   {
-   "id": "stilt-reed/72cb199abeeab813",
+   "id": "stilt-reed/c82d30dfbcdf6d2a",
    "mesh": "ARGSrdDPostHouseFishCords",
    "type": "STAT",
    "slot": null,
@@ -543,10 +587,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: its cords 2"
+   "what": "PostHouse: its cords 6"
   },
   {
-   "id": "stilt-reed/e3aceecb48a36c08",
+   "id": "stilt-reed/9470d041adecbefd",
    "mesh": "ARGSrdDPostHouseGourds",
    "type": "STAT",
    "slot": null,
@@ -558,10 +602,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: gourds 3"
+   "what": "PostHouse: gourds 7"
   },
   {
-   "id": "stilt-reed/b2192608632f9aed",
+   "id": "stilt-reed/4a91e441cf7d2de4",
    "mesh": "ARGSrdHungGourd0",
    "type": "STAT",
    "slot": null,
@@ -573,10 +617,10 @@
    "yaw": -1.435732,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: gourds 3: gourd 0"
+   "what": "PostHouse: gourds 7: gourd 0"
   },
   {
-   "id": "stilt-reed/5cb71b998a875d2d",
+   "id": "stilt-reed/de5619212be1ec86",
    "mesh": "ARGSrdHungGourd0",
    "type": "STAT",
    "slot": null,
@@ -588,10 +632,10 @@
    "yaw": 2.600543,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: gourds 3: gourd 2"
+   "what": "PostHouse: gourds 7: gourd 2"
   },
   {
-   "id": "stilt-reed/7f43e2cb90a9fdf2",
+   "id": "stilt-reed/f010042261f90ea0",
    "mesh": "ARGSrdHungGourd0",
    "type": "STAT",
    "slot": null,
@@ -603,10 +647,10 @@
    "yaw": -0.82781,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: gourds 3: gourd 4"
+   "what": "PostHouse: gourds 7: gourd 4"
   },
   {
-   "id": "stilt-reed/a1d3d43fef626d1b",
+   "id": "stilt-reed/b00d6a4d25c8718c",
    "mesh": "ARGSrdDPostHouseCoil",
    "type": "STAT",
    "slot": null,
@@ -618,10 +662,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a line 4"
+   "what": "PostHouse: a line 8"
   },
   {
-   "id": "stilt-reed/64c6c7d984d4dfe6",
+   "id": "stilt-reed/fd4f4dde84f64399",
    "mesh": "ARGSrdDPostHouseCoil2",
    "type": "STAT",
    "slot": null,
@@ -633,10 +677,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: metal rope 5"
+   "what": "PostHouse: metal rope 9"
   },
   {
-   "id": "stilt-reed/5ede318bad56e511",
+   "id": "stilt-reed/302e885fa17b915f",
    "mesh": "ARGSrdDPostHouseGate",
    "type": "STAT",
    "slot": null,
@@ -648,25 +692,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: the rope that drops the gate 6"
+   "what": "PostHouse: the rope that drops the gate 10"
   },
   {
-   "id": "stilt-reed/04a938e1daef2f6b",
-   "mesh": "ARGSrdDPostHouseShelfW",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.72,
-    -0.02,
-    1.92
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a shelf: cups and hooks 7"
-  },
-  {
-   "id": "stilt-reed/643a462f2a6d6803",
+   "id": "stilt-reed/ef7fc756c07426b1",
    "mesh": "ARGSrdDPostHouseChime",
    "type": "STAT",
    "slot": null,
@@ -678,10 +707,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: chimes in the window 8"
+   "what": "PostHouse: chimes in the window 11"
   },
   {
-   "id": "stilt-reed/e54b6bf9354e382e",
+   "id": "stilt-reed/74b60cc938ab3df8",
    "mesh": "ARGSrdDPostHouseTeeth",
    "type": "STAT",
    "slot": null,
@@ -693,100 +722,100 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: a tooth of every fish worth the telling 9"
+   "what": "PostHouse: a tooth of every fish worth the telling 12"
   },
   {
-   "id": "stilt-reed/e1acc3272a0d81e8",
+   "id": "stilt-reed/5d0c405a7cb06d37",
    "mesh": "ARGSrdDPostHouseHerb",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.05,
-    -0.9,
+    1.15,
+    0.2,
     2.05
    ],
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: herbs against the flies 10"
+   "what": "PostHouse: herbs against the flies 13"
   },
   {
-   "id": "stilt-reed/b480234597310a0d",
+   "id": "stilt-reed/61d7d856a11599b5",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.2504,
-    -0.9847,
+    0.9496,
+    0.1153,
     2.04
    ],
    "yaw": 3.98609,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: herbs against the flies 10: herb 0"
+   "what": "PostHouse: herbs against the flies 13: herb 0"
   },
   {
-   "id": "stilt-reed/6e7c0170f31257eb",
+   "id": "stilt-reed/d958e5d235688d24",
    "mesh": "ARGSrdHungHerb1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.0921,
-    -0.9178,
+    1.1079,
+    0.1822,
     2.04
    ],
    "yaw": 1.147704,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: herbs against the flies 10: herb 1"
+   "what": "PostHouse: herbs against the flies 13: herb 1"
   },
   {
-   "id": "stilt-reed/413c91d4e6832a4f",
+   "id": "stilt-reed/bc1cbaafccbf39fc",
    "mesh": "ARGSrdHungHerb2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.9611,
-    -0.8624,
+    1.2389,
+    0.2376,
     2.04
    ],
    "yaw": 0.883177,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: herbs against the flies 10: herb 2"
+   "what": "PostHouse: herbs against the flies 13: herb 2"
   },
   {
-   "id": "stilt-reed/3175bcc1fb442eda",
+   "id": "stilt-reed/802451aef549fdd5",
    "mesh": "ARGSrdHungHerb0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.8492,
-    -0.8151,
+    1.3508,
+    0.2849,
     2.04
    ],
    "yaw": 6.203066,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: herbs against the flies 10: herb 3"
+   "what": "PostHouse: herbs against the flies 13: herb 3"
   },
   {
-   "id": "stilt-reed/8e311036b90481f2",
+   "id": "stilt-reed/a41c071fe1ea7679",
    "mesh": "ARGSrdDPostHouseHerbCords",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.05,
-    -0.9,
+    1.15,
+    0.2,
     2.05
    ],
    "yaw": 0.4,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: its cords 11"
+   "what": "PostHouse: its cords 14"
   },
   {
-   "id": "stilt-reed/7c7c3955c84e617e",
+   "id": "stilt-reed/90856ce973a7829c",
    "mesh": "ARGSrdDPostHouseSlot",
    "type": "STAT",
    "slot": null,
@@ -798,7 +827,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/PostHouse",
-   "what": "PostHouse: the slot they watch the lane through 12"
+   "what": "PostHouse: the slot they watch the lane through 15"
   }
  ]
 }

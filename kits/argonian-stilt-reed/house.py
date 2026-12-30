@@ -586,6 +586,13 @@ def inside(h, floor=True):
             wall(m, h, i, z, h.high+(.14 if f == h.floors-1 and h.roof != "flat" else 0), inside=True, floor=f)
         posts(m, h, z, z+h.high, True)
     roof(m, h, top, inside=True)
+    if h.wall == "charred":          # everything of wood here has been through a fire, and the smoke still hangs under the roof
+        top_ = top+.2
+        for k, f in (("SrDark", .50), ("SrWood", .55)):
+            if k in m.parts:
+                m.parts[k] = [(P, U, C*f, N) for P, U, C, N in m.parts[k]]
+        if "SrReed" in m.parts:
+            m.parts["SrReed"] = [(P, U, C*np.clip(1.05-.62*P[..., 2:3]/top_, .30, 1.), N) for P, U, C, N in m.parts["SrReed"]]
     return m
 
 

@@ -421,7 +421,22 @@
    "what": "BurntRoom: bench"
   },
   {
-   "id": "stilt-reed/0c45da05222662fc",
+   "id": "stilt-reed/f9b09ecc626c2691",
+   "mesh": "ARGSrdDBurntRoomTools",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.32,
+    0.72,
+    1.95
+   ],
+   "yaw": -1.570796,
+   "scale": 1.0,
+   "section": "show-stilt-reed/BurntRoom",
+   "what": "BurntRoom: the splitter's tools 1"
+  },
+  {
+   "id": "stilt-reed/ed857c381d6326c4",
    "mesh": "ARGSrdDBurntRoomBlanket",
    "type": "STAT",
    "slot": null,
@@ -433,10 +448,10 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a rust-red blanket 1"
+   "what": "BurntRoom: a rust-red blanket 2"
   },
   {
-   "id": "stilt-reed/50804051f0ea743d",
+   "id": "stilt-reed/cfe898e6207b13a8",
    "mesh": "ARGSrdDBurntRoomShelfS",
    "type": "STAT",
    "slot": null,
@@ -448,22 +463,7 @@
    "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a shelf: clay cups 2"
-  },
-  {
-   "id": "stilt-reed/cdc3ded6a746b6df",
-   "mesh": "ARGSrdDBurntRoomPoints",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.32,
-    0.72,
-    1.98
-   ],
-   "yaw": -1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: arrowheads of black glass sewn to a red cloth 3"
+   "what": "BurntRoom: a shelf: clay cups 3"
   },
   {
    "id": "stilt-reed/8d852d6180d7b707",

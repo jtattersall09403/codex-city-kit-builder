@@ -5,10 +5,13 @@
  "whose": "the haulers' family",
  "narrow": [],
  "fixed": {
-  "ARGSrdDHullHouseStove": "dressing, part of the building: the ship's galley stove, bricked in again 1, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseWash": "dressing, part of the building: washing over the stove's warmth 2, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseNetA": "dressing, part of the building: a net full of nothing 3, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 4, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBagA": "dressing, part of the building: a bag of floats 1, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBagB": "dressing, part of the building: a bag of floats 2, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBagC": "dressing, part of the building: a bag of floats 3, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseStove": "dressing, part of the building: the ship's galley stove, bricked in again 4, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseWash": "dressing, part of the building: washing over the stove's warmth 5, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseNetA": "dressing, part of the building: a net full of nothing 6, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 7, tied, sewn or pegged where it is",
   "ARGSrdHungOnion0": "dressing, part of the building: onion 0, tied, sewn or pegged where it is",
   "ARGSrdHungFish1": "dressing, part of the building: fish 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
@@ -16,15 +19,15 @@
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 4, tied, sewn or pegged where it is",
   "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 7, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 5, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 6, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 7, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 8, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 9, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable 10, tied, sewn or pegged where it is",
-  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 11, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 12, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBoat": "dressing, part of the building: floats 13, tied, sewn or pegged where it is"
+  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 8, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 9, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 10, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 11, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 12, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable 13, tied, sewn or pegged where it is",
+  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 14, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 15, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBoat": "dressing, part of the building: floats 16, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -273,6 +276,22 @@
     1.571
    ],
    "form": "ware:ReedPallet"
+  },
+  {
+   "id": "splice-goods",
+   "role": "goods",
+   "put": {
+    "on": "splice"
+   },
+   "goods": "tools",
+   "owner": "the haulers' family",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:05CAE1",
+    "Skyrim.esm:0800E4",
+    "Journey to Baan Malur.esp:04EF1F"
+   ],
+   "why": "what she is splicing with"
   },
   {
    "id": "stove-top-goods",

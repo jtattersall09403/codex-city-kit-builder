@@ -328,7 +328,7 @@ def UpperGallery():
     r.at("basket", "small wide basket", "store", 5.4, .95, 180, "reed for the panels", size=(.5, .5))
     r.at("bench", "short street bench", "seat", 10.6, .9, 180, "over the yard", user="the smith's family", size=(1.2, .6))
     r.at("shelf", "stack of jars", "store", 1.4, .9, 180, "oil", size=(1., .5))
-    r.at("wood", "short firewood", "store", 7.6, .95, 180, "for the wet months", size=(.7, .5))
+    r.at("wood", "short firewood", "store", 4.9, .95, 180, "for the wet months", size=(.7, .5))
     r.lay("toys", 2.6, .9, "household", ["doll spriggan", "coin", "charcoal"], "a doll, a tag and charcoal")
     return r
 

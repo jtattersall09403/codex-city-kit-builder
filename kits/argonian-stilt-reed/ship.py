@@ -32,7 +32,7 @@ def hull(l=11., b=4.6, d=2.5, inside=False, door=None, wins=(), who=SOUL, seed=0
     for side in (-1, 1):
         G = np.array([[flip(at(s, t))*(1, side, 1) for s in S] for t in T])
         for j in range(nt):          # a strake at a time, each its own plank row and tone, lapped a little
-            tone = R.uniform(.72, 1.05)*np.ones(3) if not inside else R.uniform(.55, 1.2)*np.array([1., R.uniform(.92, 1.02), R.uniform(.84, 1.)])
+            tone = R.uniform(1.0, 1.75)*np.array([1., .95, .88]) if not inside else R.uniform(.55, 1.2)*np.array([1., R.uniform(.92, 1.02), R.uniform(.84, 1.)])
             if j in (3, 7) and nt > 6:          # a strake with some of her old paint on it
                 tone = tone*np.array([.55, .82, .80])*1.1
             row = works.BOARDS[j % 4]

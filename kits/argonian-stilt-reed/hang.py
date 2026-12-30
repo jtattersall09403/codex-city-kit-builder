@@ -39,7 +39,7 @@ def _one(m, kind, p, R, s=1.):
         prof = np.interp(S, [0, .10, .22, .55, .85, 1], [.75, .28, .35, 1., .75, .12])
         G = np.array([[q-Z*L*u+d*w*k*t+o*(.018*(1-t*t)+.012*math.sin(5*u)) for t in T] for u, k in zip(S, prof)])
         for f in (1, -1):
-            beasts.plate(m, G, BEAST, "eel", out=lambda i, j, p, f=f: o*f, col=c*(1 if f > 0 else .8))
+            beasts.skin(m, G, BEAST, "eel" if f > 0 else "scraped", out=o*f, tone=np.array([[c*(.45+.75*math.sin(math.pi*min(1, .12+u*.86)))*(1-.35*abs(t)) for t in T] for u in S]))
     elif kind == "herb":
         L = R.uniform(.28, .44)*s
         c = np.array(R.choice([(.62, .80, .46), (.80, .86, .52), (.92, .72, .48), (.70, .62, .70)]))*R.uniform(.7, 1.)
@@ -202,12 +202,12 @@ def shield(r=.36, row="scraped", face=True, seed=0, split=False, col=(.72, .52, 
             u, v = q*math.cos(a), q*math.sin(a)
             _, p, e = _face(u*1.15, v*1.15, "plain")
             G[i, j] = V(u*r, -.03-.07*(1-q*q), up+v*r)
-            C[i, j] = CHALK*.95 if face and (p or e > .5) else np.asarray(col)*(.62 if face else 1.)*(1-.35*(q > .92))
+            C[i, j] = np.array([.98, .95, .86]) if face and p else np.array([.05, .04, .04]) if face and e > .45 else np.asarray(col)*(np.array([.40, .26, .18]) if face else 1.)*(1-.35*(q > .92))
     if split:
         G[..., 0] += np.where(np.cos(A)[None] > 0, .045, -.02)
         G[..., 2] += np.where(np.cos(A)[None] > 0, -.05, 0)
     for f, k in ((1, 1.), (-1, .3)):
-        beasts.plate(m, G, BEAST, "bone" if face else row, out=lambda i, j, p, f=f: V(0, -f, 0), col=lambda i, j, k=k: C[i:i+2, j:j+2].mean((0, 1))*k)
+        beasts.skin(m, G, BEAST, "bone" if face else row, out=(0, -f, 0), tone=C*k)
     if split:
         return m
     craft.rope(m, [V(r*math.cos(a), -.03, up+r*math.sin(a)) for a in np.linspace(0, 2*math.pi, 19)], .018, REED, "bark", sides=5, tail=False, col=.7)
@@ -292,10 +292,10 @@ def curtain(w=.9, h=1.2, row="rose", drawn=.55, col=1., seed=0, rail=True):
     """A curtain on a cord along x at z = 0, gathered to -x: it covers `drawn` of the width."""
     m = Mesh()
     R = chance(("curtain", seed))
-    n = 22
+    n = 34
     X = np.linspace(0, 1, n)
-    G = np.array([[V(-w/2+u*w*drawn*(1+.05*t), -.062*math.sin(u*n*.85+R.uniform(-.1, .1))*(.5+.5*t), -.03-(h-.03)*t*(1+.012*math.sin(8*u))) for u in X] for t in np.linspace(0, 1, 6)])
-    _drape(m, G, DYES, row, col)
+    G = np.array([[V(-w/2+u*w*drawn*(1+.05*t), -.075*math.sin(u*n*.55+R.uniform(-.1, .1))*(.5+.5*t), -.03-(h-.03)*t*(1+.012*math.sin(8*u))) for u in X] for t in np.linspace(0, 1, 6)])
+    _drape(m, G, DYES, row, np.asarray(col, float)*(.66+.34*np.sin(X*n*.55))[None, :, None]*np.ones(3))
     if rail:
         works.pole(m, (-w/2-.05, 0, 0), (w/2+.05, 0, 0), .014, WOOD, sides=5)
     return m
@@ -533,7 +533,7 @@ def bale(w=.8, d=.5, h=.45, seed=0):
 def hoist(l=2.2, drop=1.0, seed=0):
     """A beam with a sheave, a chain and a hook: the beam along x at z = 0."""
     m = Mesh()
-    craft.member(m, (-l/2, 0, 0), (l/2, 0, 0), .16, .20, DARK, "beam0", arris=.015, col=1.2)
+    craft.member(m, (-l/2, 0, 0), (l/2, 0, 0), .16, .20, WOOD, "beam0", arris=.015, col=.85)
     craft.hoop(m, (0, 0, 0), (1, 0, 0), .19, .23, .06, IRON, "strap")
     craft.turned(m, (-.03, 0, -.22), (1, 0, 0), [(0, .09), (.02, .07), (.04, .07), (.06, .09)], IRON, "plate", sides=12, col=.8)
     craft.chain(m, [V(0, .08, -.22), V(0, .08, -.22-drop)], IRON, "bar", .07, .012, col=.8)
@@ -702,7 +702,7 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
     m.box("SrDark", (0, -d/2-.004, .16), (.34, .02, .26), col=.12)
     for k in range(9):          # the fire behind its door
         x, z = -.13+.13*(k % 3), .10+.055*(k//3)
-        craft.turned(m, (x, -d/2-.012, z), (0, -1, 0), [(0, .055), (.012, .04), (.02, .01)], GLOW, "all", sides=6, col=np.array([1., .36, .08])*(1-.22*(k//3)))
+        craft.turned(m, (x, -d/2-.012, z), (0, -1, 0), [(0, .055), (.012, .04), (.02, .01)], craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass"), "all", sides=6, col=np.array([1., .30, .06])*(1-.25*(k//3)))
     for k in range(4):
         craft.member(m, (-.15+.10*k, -d/2-.045, .12), (-.15+.10*k, -d/2-.045, .42), .016, .016, IRON, "bar", arris=0, col=.45)
     for k in range(7):          # its wood, at its side
@@ -712,12 +712,12 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
     craft.member(m, (-.22, -d/2-.02, .45), (.22, -d/2-.02, .45), .05, .04, IRON, "strap", arris=0)
     P = [V(w*.30, d*.10, h+.04), V(w*.30, d*.10, h+.9), V(w*.30+bend[0], d*.10+bend[1], pipe-.3), V(w*.30+bend[0], d*.10+bend[1], pipe)]
     for a, b in zip(P, P[1:]):
-        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], IRON, "plate", sides=10, col=.36, cap=False)
+        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], DARK, "beam0", sides=10, col=np.array([.62, .56, .54]), cap=False)
         L_ = np.linalg.norm(b-a)
         for s in np.arange(.35, L_-.2, .42):          # riveted collars
             craft.turned(m, a+(b-a)/L_*s, b-a, [(0, .086), (.004, .095), (.045, .095), (.05, .086)], IRON, 'plate', sides=10, col=.30, cap=False)
     for q in P[1:-1]:          # an elbow at each bend
-        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], IRON, "plate", sides=10, col=.5)
+        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], DARK, "beam0", sides=10, col=np.array([.62, .56, .54]))
     m.solid((0, 0, h/2), (w, d, h))
     m.fires = [dict(kind="coals", at=[0, -d/2-.03, .14], width=.20, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]
     return m
@@ -772,6 +772,69 @@ def oars(n=2, l=2.4, seed=0):
         works.pole(m, a, b, .022, WOOD, sides=6, seed=i)
         d = unit(b-a)
         craft.member(m, b-d*.55, b, .15, .022, WOOD, "board1", up=(0, -1, .2), arris=0, col=1.1)
+    return m
+
+
+def netbag(r=.17, h=.5, full=.6, seed=0):
+    """A bag of net on its cord, z = 0 the knot it hangs by, floats and a sounding stone in it."""
+    m = Mesh()
+    R = chance(("netbag", seed))
+    prof = lambda t: r*(.12+.88*math.sin(math.pi*min(1, t*.92+.06))**.7)*(.75+.45*t)
+    n, k = 11, 7
+    for s in (-1, 1):
+        for i in range(n):
+            craft.rope(m, [V(prof(t)*math.cos(i*2*math.pi/n+s*t*1.5), prof(t)*math.sin(i*2*math.pi/n+s*t*1.5), -.10-h*t) for t in np.linspace(0, 1, k)], .006, REED, sides=3, tail=False, col=.8)
+    craft.rope(m, [V(0, 0, 0), V(0, 0, -.12)], .010, REED, sides=4, tail=False)
+    craft.bind(m, (0, 0, -.10), Z, .03, 4, REED, .010, sides=6)
+    for i in range(int(12*full)):
+        a, q = R.uniform(0, 6.3), r*.62*R.random()**.5
+        craft.turned(m, V(q*math.cos(a), q*math.sin(a), -.08-h+.09*(i//4)+R.uniform(0, .03)), Z, [(0, .02), (.03, .05), (.07, .05), (.10, .02)], WOOD, "beam0", sides=7, col=np.array([1., .84, .62])*R.uniform(.7, 1.1))
+    return m
+
+
+def gaffs(n=3, w=.7, l=2.0, seed=0):
+    """Hooked poles and eel rakes leaned in a rack on a wall: tools of the boats, tied in by their necks."""
+    m = Mesh()
+    R = chance(("gaffs", seed))
+    for i in range(n):
+        x, L = ((i+.5)/n-.5)*w, l*R.uniform(.84, 1.)
+        a, b = V(x+.03, -.22, .10), V(x, -.13, L)
+        works.pole(m, a, b, .017, WOOD, sides=6, seed=i, taper=.9)
+        d = unit(b-a)
+        craft.bind(m, b-d*.05, d, .019, 5, REED, .008, sides=6)
+        if i % 2 == 0:
+            craft.rope(m, [b-d*.08, b+d*.10, b+d*.17+V(.03, -.02, 0), b+d*.16+V(.09, -.03, 0), b+d*.08+V(.11, -.03, 0)], .010, IRON, "bar", sides=5, tail=False, col=.7)
+        else:
+            craft.member(m, b+d*.02-V(.09, 0, 0), b+d*.02+V(.09, 0, 0), .03, .03, WOOD, "beam1", arris=0)
+            for k in range(5):
+                q = b+d*.03+V(-.08+.04*k, 0, 0)
+                craft.rope(m, [q, q+d*.08, q+d*.14+V(0, -.03, 0)], .006, IRON, "bar", sides=4, tail=False, col=.8)
+        craft.rope(m, [V(x-.03, -.02, L*.80), V(x, -.17, L*.80), V(x+.03, -.02, L*.80)], .007, REED, sides=3, tail=False)
+    return m
+
+
+def tools(w=.9, seed=0, kinds=("mallet", "tongs", "saw", "adze", "awl")):
+    """A lath on a wall with a craft's own tools hung on its pegs."""
+    m = Mesh()
+    craft.member(m, (-w/2, -.02, 0), (w/2, -.02, 0), .035, .09, WOOD, "board1", up=(0, 0, 1), col=.8)
+    for i, k in enumerate(kinds):
+        x = ((i+.5)/len(kinds)-.5)*w
+        works.pole(m, (x, -.02, .0), (x, -.10, .02), .009, WOOD, sides=5)
+        p = V(x, -.075, -.02)
+        if k == "mallet":
+            works.pole(m, p, p-Z*.30, .013, WOOD, sides=6)
+            craft.member(m, p-Z*.30-V(.07, 0, 0), p-Z*.30+V(.07, 0, 0), .075, .075, WOOD, "beam0", arris=.01, col=.9)
+        elif k == "tongs":
+            for s in (-1, 1):
+                craft.rope(m, [p+V(s*.030, 0, 0), p+V(s*.022, 0, -.20), p+V(-s*.012, 0, -.28), p+V(-s*.035, 0, -.34), p+V(-s*.008, 0, -.41)], .008, IRON, "bar", sides=5, tail=False, col=.6)
+        elif k == "saw":
+            works.pole(m, p, p-Z*.10, .016, WOOD, sides=6)
+            craft.member(m, p-Z*.10, p-Z*.44, .06, .006, IRON, "strap", up=(1, 0, 0), arris=0, col=.8)
+        elif k == "adze":
+            works.pole(m, p-Z*.02, p-Z*.42, .014, WOOD, sides=6)
+            craft.member(m, p-Z*.05-V(.02, 0, 0), p-Z*.09+V(.12, 0, 0), .055, .018, IRON, "strap", arris=0, col=.75)
+        else:
+            craft.turned(m, p-Z*.02, -Z, [(0, .016), (.09, .020), (.11, .008), (.24, .001)], BEAST, "bone", sides=6)
     return m
 
 

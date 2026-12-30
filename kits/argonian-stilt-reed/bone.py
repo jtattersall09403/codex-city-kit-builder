@@ -174,7 +174,8 @@ def bonegate(w=2.6, high=3.2, seed=0):
     m = Mesh()
     for s in (-1, 1):
         beasts.bone(m, [V(0, s*(w/2+.25), -.5), V(.05, s*(w/2+.12), high*.55), V(0, s*(w/2-.10), high)], [.20, .15, .19], BEAST, "black", 8, knob=(None, 1.35), seed=s+2)
-        beasts.bone(m, [V(0, s*(w/2-.15), high-.05), V(.10, s*w*.28, high+.42), V(0, .06*s, high+.30)], [.17, .13, .20], BEAST, "bone", 8, knob=(1.2, 1.2), seed=s+5)
+        beasts.bone(m, [V(0, s*(w/2-.15), high-.05), V(.10, s*w*.28, high+.42), V(0, .06*s, high+.30)], [.17, .13, .20], BEAST, "bone", 8, knob=(1.2, 1.2), seed=s+5, col=np.array([.78, .70, .58]))
+        craft.bind(m, (.06, s*w*.40, high+.20), (.1, -s, .9), .19, 6, REED, .024, sides=8, col=.6)
         beasts.bone(m, [V(0, s*(w/2-.05), high+.05), V(-.15, s*(w/2+.45), high+.75), V(-.05, s*(w/2+.40), high+1.7)], [.12, .09, .006], BEAST, "black", 6, seed=s+8)
         for z in (.5, high*.6, high-.12):
             craft.bind(m, (.02, s*(w/2+.20-.26*z/high), z), Z, .20, 5, REED, .026, sides=8, col=.65)
@@ -258,7 +259,7 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
             d += np.interp(u, [.72, .95, 1.], [0, 1, .8])*((.075*root(s)-.02)*np.interp(s, [.44, .50], [0, 1])+.05*np.interp(s, [.05, .2, .44, .5], [0, 1, 1, 0]))          # each root swells the jaw
             for ps, pt, pr in PITS:
                 g = ((s-ps)/pr)**2+((u-pt)/(pr*2.6))**2
-                if g < 6: d -= .075*math.exp(-g)
+                if g < 6: d -= .105*math.exp(-g)
         return V(x, W*k+(np.sign(t)*brow*.6+d*math.sin(a)), H*math.cos(a)**.80+crest+brow*.5+d*math.cos(a)+(.04*(1-root(s))*max(0., u-.88)/.12 if s > .48 and full else 0))
 
     def shell(ns, nt):          # the points, and what colour each is
@@ -279,7 +280,7 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
                 u = abs(t)
                 dark = .55*math.exp(-min(ring(s, t, o)-1 for o in HOLES if ring(s, t, o) >= .99)/.22) if all(ring(s, t, o) >= .99 for o in HOLES) else .6
                 dark += .50*np.interp(u, [.80, .97], [0, 1])*(1-.35*root(s))+.16*(math.sin(27*s+4*t)*math.sin(19*t-8*s)+math.sin(71*s)*math.sin(43*t+5))
-                dark += sum(.8*math.exp(-((s-a)/b)**2-((u-c)/(b*2.6))**2) for a, c, b in PITS if abs(s-a) < .04)
+                dark += sum(1.05*math.exp(-((s-a)/b)**2-((u-c)/(b*2.6))**2) for a, c, b in PITS if abs(s-a) < .04)
                 wet = np.interp(u, [.62, 1.], [0, .8])*(.7+.3*math.sin(23*s))
                 moss = max(0., math.sin(13*s+2.1)*math.sin(9*t+1.3)-.15)*1.0*(1-.6*u)+.5*np.interp(u, [.85, 1.], [0, 1])*max(0., math.sin(31*s))
                 C[i, j] = 1.02*np.clip(1-dark, .12, 1.15)*(1-np.array([.18, .30, .42])*wet)*(1-moss*np.array([.75, .45, .9]))
@@ -307,7 +308,7 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
                 cut = q == .17 and s > 0
                 beasts.bone(m, [p, p+n3*L*.5+V(-.12*L, 0, 0), p+n3*L*(.62 if cut else .95)+V(-.55*L*(.6 if cut else 1), 0, 0)], [w3, w3*.72, w3*.5 if cut else .008], BEAST, "horn", 7, seed=int(q*50), step=.3)
             for a, b, c, e, f in ((.02, .27, .50, .46, 1), (.43, .80, .36, .31, 2), (.60, .74, .55, .84, 3), (.70, .97, .60, .52, 5)):          # seams and cracks, each its own crooked way
-                craft.rope(m, [at(q, s*(c+(e-c)*k/44+.008*math.sin(k*.55*f+f)+.0012*math.sin(k*1.7)), +.010) for k, q in enumerate(np.linspace(a, b, 45))], .008, BEAST, "black", sides=3, tail=False, col=.4)
+                craft.rope(m, [at(q, s*(c+(e-c)*k/44+.010*math.sin(k*.37*f+f)+.006*math.sin(k*.21*f)), +.010) for k, q in enumerate(np.linspace(a, b, 45))], .008, BEAST, "black", sides=3, tail=False, col=.4)
         if teeth:
             for k, q in enumerate(ROOTS):
                 p = at(q, s*.985, .02)
@@ -320,6 +321,15 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
             S4 = lambda u, t, s=s, a=a, b=b, c=c, e=e, k=k: at(a+(b-a)*u, s*(c+(e-c)*t), k, False)*((1, 1, 1) if not inside else (1, .94, .955))
             lit = np.array([.80, .52, .38]) if not inside else np.array([.42, .27, .20])
             beasts.hide(m, S4, BEAST, "scraped", out=lambda u, t, s=s: V(0, s, .6), wide=.22, bands=(2, 3, 1, 2, 1)[n], vary=.30, seed=s+3+n*7, back=.85, tint=lambda P: np.clip(.62+.38*np.sin(P[:, 0]*5.1+s)*np.sin(P[:, 2]*4.3+P[:, 0]*2), .30, 1.)[:, None]*np.array([1., .92, .88]), col=lit if n in (0, 1, 3) else .25)
+            if n in (0, 1, 3):          # its edge laced to the bone, a patch or two sewn over what tore
+                A3 = np.linspace(0, 2*math.pi, 33)
+                lift = .03 if not inside else -.05
+                f3 = (lambda p: p) if not inside else (lambda p: p*(1, .94, .955))
+                craft.rope(m, [f3(at(o[0]+(1.02 if q % 2 else .80)*o[2]*math.cos(t), s*(o[1]+(1.02 if q % 2 else .80)*o[3]*math.sin(t)), (lift if q % 2 else k+(.05 if not inside else -.05)), False)) for q, t in enumerate(A3)], .013, REED, sides=4, tail=False, col=.62)
+                for q in range(2):
+                    c0, c1, w0, w1 = o[0]+o[2]*(-.35+.6*q), o[1]+o[3]*(.25-.5*q), o[2]*.34, o[3]*.30
+                    S5 = lambda u, t, c0=c0, c1=c1, w0=w0, w1=w1: f3(at(c0+w0*(2*u-1), s*(c1+w1*(2*t-1)), k+(.035 if not inside else -.035), False))
+                    beasts.hide(m, S5, BEAST, "scraped", out=lambda u, t, s=s: V(0, s*(1 if not inside else -1), .3), wide=.2, bands=1, seed=s+q+n*3, back=None, col=lit*(.62, .66, .74) if q else lit*(1.12, 1.2, 1.3))
     if inside:          # a curtain of hide where the snout narrows
         w6, h6 = _skull(.60, l, w, h)
         beasts.hide(m, lambda u, t: V(l*(.60-.42), (2*u-1)*w6*.92*math.cos(max(0, t-.35)*1.9), h6*.93*t), BEAST, "croc", out=(-1, 0, 0), wide=.3, seed=6)

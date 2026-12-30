@@ -5,36 +5,42 @@
  "whose": "the weir-keepers",
  "narrow": [],
  "fixed": {
-  "ARGSrdDWeirHouseFishA": "dressing, part of the building: split fish in the smoke 1, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagA": "dressing, part of the building: a bag of floats 1, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagACords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagB": "dressing, part of the building: a bag of floats 3, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBagBCords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilD": "dressing, part of the building: a wet line 5, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilE": "dressing, part of the building: a mending line 6, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishA": "dressing, part of the building: split fish in the smoke 7, tied, sewn or pegged where it is",
   "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
   "ARGSrdHungFish1": "dressing, part of the building: fish 7, tied, sewn or pegged where it is",
   "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFishACords": "dressing, part of the building: its cords 2, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFishB": "dressing, part of the building: more of the same 3, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFishBCords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHousePot": "dressing, part of the building: the pot on its chain 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseNetFrame": "dressing, part of the building: a net that is being mended 6, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseShelfN": "dressing, part of the building: her pots 7, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseShelfNE": "dressing, part of the building: bowls 8, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseBlankN": "dressing, part of the building: her blanket 9, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseBlankW": "dressing, part of the building: his and his wife's blanket 10, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseMatDoor": "dressing, part of the building: a mat by the door 11, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseMatHearth": "dressing, part of the building: a mat by the fire 12, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel traps 13, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 14, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishACords": "dressing, part of the building: its cords 8, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishB": "dressing, part of the building: more of the same 9, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFishBCords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHousePot": "dressing, part of the building: the pot on its chain 11, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseNetFrame": "dressing, part of the building: a net that is being mended 12, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfN": "dressing, part of the building: her pots 13, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseShelfNE": "dressing, part of the building: bowls 14, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBlankN": "dressing, part of the building: her blanket 15, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseBlankW": "dressing, part of the building: his and his wife's blanket 16, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatDoor": "dressing, part of the building: a mat by the door 17, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseMatHearth": "dressing, part of the building: a mat by the fire 18, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel traps 19, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 20, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 8, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 15, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 16, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 17, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 18, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 19, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 21, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 22, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 23, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 24, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 25, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 20, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 21, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 22, tied, sewn or pegged where it is"
+  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 26, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 27, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 28, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -153,27 +159,6 @@
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
-  },
-  {
-   "id": "herbs",
-   "piece": "drying frost mirriam",
-   "role": "dressing",
-   "put": {
-    "over": "zone:A",
-    "where": [
-     0.32,
-     0.72
-    ],
-    "foot": 1.95
-   },
-   "why": "for the pot",
-   "pose": [
-    -1.358,
-    2.099,
-    1.95,
-    0.0
-   ],
-   "form": "Skyrim.esm:034D2C"
   },
   {
    "id": "star",
