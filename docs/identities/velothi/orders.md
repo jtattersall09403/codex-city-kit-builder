@@ -90,3 +90,7 @@ His words: "Looks like we're out of Fal credit so no more generating for this se
 - A scene or room without a study of its own is held against the existing study of yours nearest to it in kind (a room against a room, a street against a street). Say in its row of `studies.json` which one it was. Never pass it without a reading.
 - Sculpts and pictures already made stay in use. What still needs a sculpt is built from the shared code (`lite/clay.py`, `hollow.py`, `hull.py`, `strand.py`, `beasts.py`), or uses one you already have again.
 - Commit every study and sculpt source of your own making that is not pushed yet, so none is lost.
+
+## The Claude lanes are wrapping up; you carry on (20:32 UTC, 30 December)
+
+You run on another allowance, so go on to the bar as ordered. From now on keep `docs/identities/<lane>/handover.md` whole and true at every push (scores of each scene and room, how to build and draw, what is left and what failed), so that you can stop at any time and lose nothing. If your own allowance runs out, the last comment starts with `Handed over at <time>`.
