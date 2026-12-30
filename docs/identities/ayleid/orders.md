@@ -62,3 +62,12 @@ The owner has seen the studies: "That reference image for the hallway made of bo
 - **`BookTunnels` becomes book stacks**: white vaulted Ayleid aisles, three levels down, lined with shelves and niches: books, then scrolls, then clay tablets. The vault, ribs and floor are stone. Some bays stand full, some are half empty, some have given way into a heap with a narrow path trodden through it. A reading stand holds the one Alteration tome. Behind the tablets is the tomb's door.
 - **Studies**: make `library` and `tunnels` anew from these words, and drop the old two. Judge them for sense before you build from them.
 - **Books**: single thick books with bands and page edges at all angles, scrolls that are round. Most are part of the shelf or heap. Lay at least two dozen real ones through the dome and the stacks, chosen by title: books from every land and age, since the library calls them, and the spell tomes and skill books of Alteration, Enchanting and Illusion that the record gives.
+
+## The bar against a study is quality and detail, not likeness (changes the order above)
+
+The owner: "our images don't have to end up looking *exactly* like the reference images. The references are generated so they may have visual oddities or illogical/impossible things in them, and we may want to intentionally author our things to look a bit different anyway ... So they can be *slightly* different, as long as the overall *quality* and *detail* bar is met to like 95%".
+
+1. Merge `origin/main` again: `tools/closeup.py` now takes a score for each square, not a word. It passes at 95 per cent of the study's quality and detail, for the whole and for the mean of the squares that count. One weaker square no longer fails a picture.
+2. Another shape, colour or design that is as well made and as rich scores full. What is odd or impossible in the study, or that you leave out on purpose, goes under "leave" in its row and to the reader, and is not counted.
+3. A pair must show the same thing. A square of trees is held against our trees or not counted, never against a wall.
+4. Do not change a design to look more like its study. Raise what is poorer made.
