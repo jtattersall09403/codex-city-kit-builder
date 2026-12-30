@@ -5,11 +5,11 @@
   "lantern-inn-7.jpg"
  ],
  "renders_sha": [
-  "3c9ab957fc05193988fb52a3bd5d8aa4aae1f921bc7dc8c82964fcb7d033cef9"
+  "4239e066998b8e9ba7c728bb4534bc139889f9ef058c2049246bf61f53db69d9"
  ],
  "whole": {
-  "says": "Layout, ribs, ropes, nets and stores are as full as the study; ours wood is smoother and cleaner (no splits, nail wear, moss), hides and rolls read as flat cards and logs, the light is flat and bright",
-  "score": 83
+  "says": "The same hold, well filled, with good ribs, nets and goods. Study is richer in worn, split, mossy timber, frayed woven patches and rough cloth, iron and leather; ours timber reads clean and evenly grained, several goods smooth and low-poly.",
+  "score": 80
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.33
    ],
    "render": 1,
-   "there": "deck planks, deck beam, poles, rope rail, curved rib, ladder top",
-   "says": "study richer: split, stained, knotted planks and carved ribs, frayed woven patches; ours smooth striped grain, soft edges",
-   "score": 78
+   "there": "plank ceiling, ribs, a rope along the top, poles",
+   "says": "Study richer: deeply split dark planks with nail wear and frayed woven patches; ours planks are smooth with one repeating grain and no patches.",
+   "score": 73
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4.4
    ],
    "render": 1,
-   "there": "planks, ribs, overhead poles, roped caged lamp, painted panel top",
-   "says": "study richer in worn plank and beam surface and woven patch; ours lamp a plainer glowing blob, beam textures smeared",
-   "score": 80
+   "there": "ribs, planks, long poles, glowing lamp",
+   "says": "Study richer: cracked timber, frayed mat patch, chain and caged glass lamp; ours lamp is a blown-out faceted blob on a rope, timber smooth.",
+   "score": 77
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.33
    ],
    "render": 1,
-   "there": "plank ceiling, beams, hide pole and post with hide tops",
-   "says": "near in form; study planks more cracked and uneven; ours beams blurred grain, pole end a bare hexagon, hides ragged cards",
-   "score": 82
+   "there": "planks, curved beams, hide pole and post",
+   "says": "Forms match; grain smeared and even, a black blot on one beam, post ends pale and faceted.",
+   "score": 78
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "three long bare poles under deck, ribs, ladder top",
-   "says": "study richer: carved bracket rack that holds the shafts, iron bindings; ours poles run with no rack or bracket, pale smooth",
-   "score": 65
+   "there": "three long poles under the ribs",
+   "says": "Study has carved bracket cradles, ferrules, lashings and net floats; ours is bare plain poles with no rack.",
+   "score": 68
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.9
    ],
    "render": 1,
-   "there": "hull planks, rib, woven mat, hung net with floats",
-   "says": "nets richer in ours; planking and rib smooth and clean against split, stained boards; mat has no frayed edge",
-   "score": 85
+   "there": "plank wall, rib, woven mat under a hung net with floats",
+   "says": "Net adds detail; study planks are split, mossed and dark with a ragged woven patch, ours planks smooth and clean, mat edge straight.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "ribs, ropes, nets, two lamps, painted bird panel, cask on stand, pot, bottle, stacked jars",
-   "says": "about equal; study has mossy hull foot and crisper wood",
-   "score": 93
+   "there": "painted heron panel, cask on stand, lamps, ropes, pot, bottle, jars",
+   "says": "Close and full; lamps cruder and blown out, timber lacks moss and wear.",
+   "score": 86
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.67
    ],
    "render": 1,
-   "there": "hung hides on pole and post, crate, cage, basket, hull",
-   "says": "study richer: hides with stitched edges, folds and sheen, stacked crates and barrel behind; ours hides flat fuzzy cut-outs",
-   "score": 80
+   "there": "row of hung hides, post, cage, small crate, basket",
+   "says": "Study hides have folds, stitched seams and translucent variation with casks and sacks behind; ours are flat brown cut-outs, less cargo behind.",
+   "score": 76
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.67
    ],
    "render": 1,
-   "there": "rib, rope coils, knotted net with floats, woven patch",
-   "says": "equal or richer in rope and net; only the coil centres faceted",
-   "score": 96
+   "there": "rope net over many coils and a woven mat",
+   "says": "As full as the study or fuller; a faceted pale lump shows at the right and the mat patch is small and straight-edged.",
+   "score": 87
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "iron pot with bail on a slatted bench, sacks, hull boards, net",
-   "says": "study richer: rust pitting, mossy boards, roped wrapped crate; ours pot smooth, boards clean",
-   "score": 74
+   "there": "cauldron on a slatted bench, sacks, hung net, plank wall",
+   "says": "Study richer: rusty pitted iron, roped wrapped crate, burlap sacks, mossy planks; ours cauldron smooth brown, no crate, sacks read as smooth pots.",
+   "score": 68
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "sacks, two slatted benches, deck planks with gaps, straw",
-   "says": "study richer: split, nailed, mossy planks, water in gaps; ours planks ruled and uniform, bench a corrugated sheet, sacks smooth",
-   "score": 75
+   "there": "benches, two sacks or pots, deck planks, straw",
+   "says": "Study planks split, broken-ended and mossed with water in gaps, cloth sacks; ours boards are straight and uniform, bench top a ridged corrugated strip.",
+   "score": 70
   },
   {
    "square": "C3",
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "deck planks, three rolls, post, barrel, straw",
-   "says": "study richer: ragged split planks, soft layered hide rolls; ours rolls read as turned wooden logs with polygon ends",
+   "there": "deck, rolled bundles, post, barrel",
+   "says": "Study planks worn and split, hide rolls with curled layered ends, netted crate; ours rolls are smooth orange faceted rods, boards regular.",
    "score": 72
   },
   {
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "barrels of grain with hoops, netted crate, basket, rope lattice",
-   "says": "near equal; ours hoops and barrel rims faceted and flat",
-   "score": 90
+   "there": "hooped barrels of grain, a netted crate, rope net on the wall",
+   "says": "Barrels and net are good; study has more varied forms with rope bindings and rims, ours barrels faceted with flat hoops, the netted crate low and cut off.",
+   "score": 80
   }
  ],
- "whole_sha": "232e879358cf6f7b24e42a6767470df656febd0de7b04d2ccc303640bc60171e"
+ "whole_sha": "049e14dac90f92415a17173885bcb8ef9de7b3b1d464e9942993b2106401ca2a"
 }

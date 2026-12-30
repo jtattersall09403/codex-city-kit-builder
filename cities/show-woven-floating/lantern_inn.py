@@ -55,7 +55,7 @@ def build():
     sc.put("Cabin", W.run(P, [(-1.7, 0), (1.9, 0)], 2.7, 2.25, skin="hide", sec="round", ends=("open", "open"), age=.35, seed=5, bays=3, ribs="pole"), c+[0, 0, RAFT], ca, "a cabin of hide on bent cane, open at both ends", big=True)
     sc.put("CabinBed", F.berth(P, 1.9, .80, .26, 4)[0], c+spin(ca) @ np.array([.15, .72, RAFT]), ca, "the pilot's bed")
     sc.put("CabinMast", cabin_mast(P), c+spin(ca) @ np.array([2.9, 0, RAFT]), ca, "a mast with a sail of matting, furled")
-    sc.put("BoatPlank", works.boat(4.6, 1.3, .55, P.wood, "lapped", P.fibre, seed=4), (3.4, -10.0, 0), .5, "a plank boat with its oars")
+    sc.put("BoatPlank", works.boat(4.6, 1.3, .55, P.wood, "lapped", P.fibre, seed=4), (3.4, -10.0, -.06), .5, "a plank boat with its oars")
     sc.put("BoatNew", A.boat(THREE, 5.4, 1.2, 2), (-3.4, -13.2, 0), 1.45, "a reed boat, come down with rice")
     # ---- on the raft and the landing
     sc.put("ScreenHeron", figure_screen(P), (4.7, -4.6, RAFT), .8, "a spare panel of the lantern in its frame")

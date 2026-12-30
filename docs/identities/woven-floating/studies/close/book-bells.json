@@ -7,13 +7,13 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "a56505851110cc52151604291bfec6396a840a90403368c528a6b3e7e1741f88",
-  "da2732d86fb1fa4dfe26a4817fd5e28ef68dbccb8cedd1a86201939bcd94ec1a",
-  "95725958d875cdb17a539c3baedecec2faa38cf34483ff704e755ec974f8a5e5"
+  "22810a16a8e92da797cf397871b7ad255a27a067d415b950bc9d075525db6063",
+  "7b1f1c3c4f4efc82ec93bb1d47f3450436307e3a5750c172910f64d8145920e1",
+  "a9afdb3c2454b88a6d50c6623bb0bb6f02ce5c5975ec9496c50b65fe3ac3bd0f"
  ],
  "whole": {
-  "says": "Three houses, rafts, bell lines and float lanterns read as richly; study ahead in stitched seams and hide material on the two towers and in the ragged fringe and weathering of the rafts. Ours is harder-edged and flatter there. Sky, haze, water and plants not counted.",
-  "score": 88
+  "says": "Forms, painted shields, rafts, lanterns, bell lines, ladder and lean-to are all there. The study is richer in the towers' hide work (stitched seams, stand-off brackets, pegged patch, grime at the foot) and in the rafts' dry reed fringe; ours reads cleaner and flatter.",
+  "score": 90
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     5
    ],
    "render": 1,
-   "there": "Our free-standing broadleaf tree",
-   "says": "Not counted: a free-standing tree is the game's own.",
+   "there": "A round-leaf tree and the cone house's edge",
+   "says": "A free-standing tree is the game's own; not counted.",
    "score": null
   },
   {
@@ -40,8 +40,8 @@
     3.4
    ],
    "render": 1,
-   "there": "Cone house top: pointed painted shields, bound pole bundle, edge of the middle tower",
-   "says": "Equal: shields have the same layering, paint wear and a well bound finial.",
+   "there": "Cone top of pointed painted shields, bound pole finial, dark edge of the middle tower",
+   "says": "The cone top and finial match in form and wear. The tower's edge is a dark, flat silhouette without the study's clear frame.",
    "score": 96
   },
   {
@@ -54,9 +54,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Flared top of the middle tower: hide strips, ribs, finial",
-   "says": "Study richer: stitched seams along every panel, tight closed rim, bent outer frame brackets and small triangle patterning; ours is loose flat strips with ragged ends sticking past the rim, no stitching, almost no brackets.",
-   "score": 74
+   "there": "Flared top of the middle tower: strips of coloured hide between ribs, ragged top, finial rod",
+   "says": "The study is richer: rows of stitching, patterned panels and stand-off frame brackets. Ours has loose flat strips with a torn-card top edge and one embossed noise on every panel.",
+   "score": 81
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Top of the far tower: peaked cap, pole ring, struts, finial, hide panels",
-   "says": "Close: same structure; ours hide panels are blotchier and lack seams.",
-   "score": 91
+   "there": "Far tower's peaked cap, bound pole ring, hide panels, finial",
+   "says": "Cap, ring and finial are equal. The study has stand-off struts and sharper panel joints; ours has blotchy panels and no stitching.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.9
    ],
    "render": 1,
-   "there": "Cone house left foot on reed raft: jars, a bench with hide, triangle screen",
-   "says": "Study a little richer: covered crates and basket trap, ragged dry fringe on the raft; ours raft rim is smooth.",
-   "score": 90
+   "there": "Cone house foot on its reed raft, jars, a bench with a hide, the diamond screen",
+   "says": "Shields and screen are equal. The study's raft has a dry fringe and covered crates with a basket trap; ours has a clean rim.",
+   "score": 91
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.9
    ],
    "render": 1,
-   "there": "Cone house body and door, screens, lamp post, hanging cloths",
-   "says": "Near equal in shields, door and screens; ours has no small reed boat at the front and no fringe on the raft.",
-   "score": 92
+   "there": "Cone house body, reed-arch door, diamond screen, standing screen, lamp post, a line of hanging strips",
+   "says": "Shields, hoops, door and screens are as rich. Ours lacks the small reed boat and basket at the foot.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Middle tower waist with oval lattice window and thatched lean-to",
-   "says": "Study richer: stitched and chained seams, narrow triangle piecework, pegged pale hide patch, grime at the foot; ours is broad clay-like panels with a plain grey patch and no stitching. Lean-to and window equal.",
-   "score": 78
+   "there": "Middle tower waist with oval lattice window, coloured panels, thatched lean-to",
+   "says": "Window and lean-to are equal. The study's stitched and chained seams, pegged pale hide patch and grimed foot are missing; our panels are smooth colour with one lumpy noise.",
+   "score": 83
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Far tower shaft with ladder, struts, bell line, raft",
-   "says": "Ladder, struts and raft equal; ours panels read as painted-on shapes (stray hexagon patches) with no seams or layered edges.",
-   "score": 87
+   "there": "Far tower shaft with angular patches, ladder, struts, bell line, raft foot",
+   "says": "Ladder and raft are close. Our patches read as blotchy clay with plain dark seams, fewer lashed struts and no stitching or battens.",
+   "score": 86
   },
   {
    "square": "C1",
@@ -138,8 +138,8 @@
     7.4
    ],
    "render": 1,
-   "there": "Lantern float, mooring post with rope, raft edge with jars",
-   "says": "Lantern float and raft as well made; ours raft has no dry fringe at the waterline. Rushes not counted.",
+   "there": "Lantern float with its frame, mooring post and rope, raft rim with jars",
+   "says": "The lantern float is as rich. The raft rim is cleaner and lacks the dry fringe. Rushes not counted.",
    "score": 94
   },
   {
@@ -152,9 +152,9 @@
     7.4
    ],
    "render": 1,
-   "there": "Raft rim bundles under the cone house and the middle raft's reed boat prow",
-   "says": "Study richer: ragged dry fringe hanging over the water, frayed binding, a reed boat alongside; ours rims are smooth clean tubes.",
-   "score": 80
+   "there": "Raft rims of bound bundles, foot of the screens, horns of the reed bundles",
+   "says": "The study's rim has a ragged dry fringe, rounder rolls and a whole reed boat here; ours has faceted clean rolls with no fringe.",
+   "score": 86
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     7.8
    ],
    "render": 1,
-   "there": "Middle raft rim, reed boat, post with rope, crates, deck planks",
-   "says": "Ours has boat and cargo, but the rolls are clean faceted tubes with no dry ragged fringe or wet weathering.",
-   "score": 84
+   "there": "Middle raft rim of bound reed rolls, mooring post with rope, crates, deck",
+   "says": "Rolls, lashings and post are there. No dry fringe, angular joints in the rolls and one straw texture repeated throughout.",
+   "score": 87
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     7.4
    ],
    "render": 1,
-   "there": "Back raft rim, lantern float, post",
-   "says": "Near equal; ours rim lacks the fringe. Cattails not counted.",
-   "score": 92
+   "there": "Back raft rim of bound rolls, two lantern floats, mooring post",
+   "says": "Floats and post are as good. The rim lacks the dry fringe and wear at the waterline. Cattails not counted.",
+   "score": 91
   }
  ],
- "whole_sha": "be1f1201ddfd0a5e508203033c724680ad6d37a3f9914482c4b60ff69533daa6"
+ "whole_sha": "b23abca726ab66c83d9cc5c902e8f8a39d03f80b6dc8de00fd5873b45d3d6537"
 }

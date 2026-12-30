@@ -799,7 +799,7 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
-    if cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
+    if top and cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
         cover.bundle(m, [T.at(q, .992, lift+.03) for q in np.linspace(0, TAU, 2*bays+1)], .085, P.fibre, tie=.5, sides=7, seed=seed+9, col=P.age(age+.1), rope=.014)
         c_, k_ = T.mid(1)*V(1, 1, 0)+Z*(T.at(0, .985)[2]), T.radius(h)
         for i in range(2*bays):                               # and closed over: hides drawn up to the finial in gores, over a hoop

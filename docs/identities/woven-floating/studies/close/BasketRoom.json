@@ -5,10 +5,10 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "882eacb711616cfa3387685df0da4fa2454a505a211631b85d04b0e802e900f2"
+  "2e87f0bf7aec5576578a61cc5cbf9c0dda3e0f0a0acc43418da623c26794b17e"
  ],
  "whole": {
-  "says": "Nearly as rich: walls, ribs, windows, lamps, baskets and hatch are equal; study has fuller, softer bedding and hides, a lit hearth with fish, and a few more fitted things (shelf, stores).",
+  "says": "Close to equal: same weave walls, ribs, windows, nets, ladder hatch and cots, baskets rich. Study a little richer in thick fur, the hanging shelf, the cooking fire and goods under and around the cots.",
   "score": 92
  },
  "squares": [
@@ -18,13 +18,13 @@
    "ours": [
     1.7,
     0,
-    3.4,
-    2.6
+    3.8,
+    2.8
    ],
    "render": 1,
-   "there": "diamond mat wall, lashed rib, float net, lamp",
-   "says": "Equal weave, rope and lashing detail.",
-   "score": 97
+   "there": "diamond mat wall, lashed rib, float net with rope floats, lamp",
+   "says": "neither clearly richer: ours equal in weave, net and rib; study's shell floats slightly more varied",
+   "score": 96
   },
   {
    "square": "A2",
@@ -32,27 +32,27 @@
    "ours": [
     2.6,
     1.5,
-    4.3,
-    4.4
+    4.4,
+    4.5
    ],
    "render": 1,
-   "there": "pinned hide under a net on the mat wall",
-   "says": "Study hide has soft fur, folds and shaded thickness; ours is a flat brown cut-out with a jagged edge and dark printed bands.",
-   "score": 84
+   "there": "pinned hide on the mat wall behind a net",
+   "says": "study richer: deep shaggy fur with folds; ours hide is a flat cut-out with a saw edge",
+   "score": 86
   },
   {
    "square": "A3",
    "shows": "window, float line, net, amber lamp, mat wall, rib",
    "ours": [
-    5.0,
+    4.6,
     0,
     7.3,
     3.0
    ],
    "render": 1,
-   "there": "window, rib, float line, net, herb bunches",
-   "says": "Equal in form and material.",
-   "score": 97
+   "there": "window, rib, float line, hung herbs, rails",
+   "says": "neither clearly richer: window rim, rib, float line and herbs as full and well made as the study's lamp and floats",
+   "score": 96
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.0
    ],
    "render": 1,
-   "there": "mat wall, lashed rib, rails, window edge",
-   "says": "Equal; study lashings a touch more worn and varied.",
-   "score": 96
+   "there": "mat wall, lashed cane rib, rails",
+   "says": "neither clearly richer: ours equal; ours rib bends in visible facets",
+   "score": 95
   },
   {
    "square": "B1",
@@ -75,40 +75,40 @@
     0,
     2.6,
     2.2,
-    5.4
+    5.6
    ],
    "render": 1,
-   "there": "oval window with bound reed rim, rails, mat wall",
-   "says": "Equal; ours rim is slightly more faceted.",
-   "score": 96
+   "there": "oval window with reed rim, rails, mat wall",
+   "says": "near equal; ours rim is straight flat segments and the rail kinks",
+   "score": 93
   },
   {
    "square": "B2",
    "shows": "spears, drying fish on a rack over fire, pot, cots with patchwork, hide",
    "ours": [
     2.3,
-    4.5,
-    4.5,
-    6.6
+    4.6,
+    4.6,
+    6.9
    ],
    "render": 1,
-   "there": "cot with hide, fish on a rack, bowl, mat wall, rib",
-   "says": "Study far richer: a lit fire with smoke, shaped fish, pot and layered bedding; ours fish are flat slabs printed with basket weave, no fire, hide a flat sheet.",
-   "score": 62
+   "there": "cot with hide, drying fish on a rack, bowl, rib",
+   "says": "study richer: fire under the rack with pot and smoke; ours fish are flat identical leaf shapes over a plain tub, no flame",
+   "score": 76
   },
   {
    "square": "B3",
    "shows": "slung net bags, hanging shelf, cot with fur, big pots, ladder posts",
    "ours": [
-    5.5,
+    4.4,
     3.4,
-    7.3,
+    7.2,
     6.8
    ],
    "render": 1,
-   "there": "lidded basket, reed basket, blanket cot, hung ropes and bag, rib",
-   "says": "Study fuller: rope-hung shelf, hung net bags, fur on the cot and a cluster of big pots; ours good baskets but barer.",
-   "score": 88
+   "there": "cot with cloth, lidded basket, ropes, rods, ladder top",
+   "says": "study richer: hanging shelf on ropes, slung net bags, fur; ours cloth is good but the wall above the cot is barer",
+   "score": 85
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.8
    ],
    "render": 1,
-   "there": "curved lashed rib, rope coil, cot with bedroll and hide, window edge",
-   "says": "Rib and wall equal; study has a rope-hung shelf and layered bedding, ours hide is one flat sheet.",
-   "score": 91
+   "there": "rib, rope coil, cot with hide and bedroll, window",
+   "says": "study richer: the hanging shelf and its ropes; ours hide thin and flat",
+   "score": 89
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.2
    ],
    "render": 1,
-   "there": "baskets, reed stems, cot with roll, floor mat, table edge",
-   "says": "Equal, ours as full.",
-   "score": 96
+   "there": "lidded baskets, rod basket, cot, bedroll, table edge, reed floor",
+   "says": "neither clearly richer: ours equal, ours as full and well made",
+   "score": 97
   },
   {
    "square": "C2",
@@ -144,26 +144,26 @@
    "ours": [
     1.3,
     7.0,
-    4.2,
+    4.6,
     10
    ],
    "render": 1,
-   "there": "low round reed table on woven mats",
-   "says": "Table and mats well made; its centre is a flat printed disc that reads as a painted patch.",
-   "score": 93
+   "there": "low round table with rim and centre mat, floor mats",
+   "says": "near equal; ours rim bundle plainer without lashings, centre piece flat and faceted",
+   "score": 92
   },
   {
    "square": "C3",
    "shows": "hatch with thick bound reed bolster ring, ladder, water",
    "ours": [
-    4.8,
-    6.6,
-    8.0,
+    4.7,
+    6.0,
+    8.2,
     10
    ],
    "render": 1,
-   "there": "bound reed bolster ring, ladder, hatch lining",
-   "says": "Equal; water not counted.",
+   "there": "hatch with bound reed ring, ladder, rope coil, water",
+   "says": "near equal in ring and ladder; water not counted",
    "score": 96
   },
   {
@@ -176,10 +176,10 @@
     9.4
    ],
    "render": 1,
-   "there": "cot with a hide, bolster ring edge, reed floor",
-   "says": "Study richer: thick fur with a woven pad and a basket under the cot; ours is one flat ragged sheet with a square black hole in it, nothing under.",
-   "score": 74
+   "there": "cot with flat hide, reed floor, ring edge",
+   "says": "study richer: thick fur, woven pad and a basket under the cot; ours hide flat and nothing under",
+   "score": 83
   }
  ],
- "whole_sha": "351373d72393333acde9462343ede88737a271a028ad08bf9e321834add1524a"
+ "whole_sha": "efe4207f48afcbf07cb205db4d176bd79030153b1cb168dfdbc97c6fee3e2775"
 }

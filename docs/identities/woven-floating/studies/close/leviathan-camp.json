@@ -6,11 +6,11 @@
   "leviathan-camp-4.jpg"
  ],
  "renders_sha": [
-  "8efa210f731bd8ba891d014d374542f4e45005135e6446b51832ac571b09b117",
-  "1d0c3fe2f38efaaaf0bfa9313e8c48c14bba3b6982d8a780fc186b4c6df4e6e0"
+  "b9c47566ca13b939f387695d294019891b1b0e6a74e3c5e7e61eaa4705dca816",
+  "55aab34fdafad39710a1e5c8504b3f9376ebeaf44a9357a0b4dfdb52eb5161a4"
  ],
  "whole": {
-  "says": "Ours has the whole composition: hide lodge with reed arches, spine crest, skull, racks of meat, baskets and pots. It falls short in bone (smooth, faceted, toy-like skull), flat uniform hide, repeated netted hams and a thinner, cleaner foot of the walls.",
+  "says": "layout and racks are as full; study far richer in weathered bone, torn stitched hides and grime; ours skull and bones smooth like clay, hide flat",
   "score": 72
  },
  "squares": [
@@ -24,9 +24,9 @@
     4
    ],
    "render": 1,
-   "there": "left drying rack top: lashed poles, netted hams, red strips, rope coil on a fore rail",
-   "says": "Rack poles, lashings and rope are close in make. The study has modelled fish with fins, tails and cords; ours hangs flat orange slabs for the strips and identical hams with a printed diamond net.",
-   "score": 77
+   "there": "lashed drying rack with netted hams and hanging strips",
+   "says": "rack as good; study has fish of two kinds on cords and thick rope coil, ours flat orange strips and one repeated ham",
+   "score": 82
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4.9
    ],
    "render": 1,
-   "there": "hide roof edge, bone rib, bound thatch roll, neck spines",
-   "says": "Study rib is jointed knobbed bone lashed with cord, vertebrae are sculpted, the hide is seamed and stained. Ours is a smooth tube with stuck-on cones, plain tan spikes, flat hide.",
-   "score": 65
+   "there": "bone rib over hide roof, thatch roll, spiked neck spine",
+   "says": "study richer: knobbed weathered vertebrae, rope-bound rib, torn stitched hides; ours smooth pale cone-spiked bone, flat panels, few ties",
+   "score": 70
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.8
    ],
    "render": 1,
-   "there": "spine crest with spikes over a bound reed arch, rail of strung bones",
-   "says": "Reed arch and rail are nearly as good. Our crest vertebrae are faceted cylinders and cones, intersecting, without pitting or the dirt and grain of the study bone.",
-   "score": 78
+   "there": "spine crest over bound reed arch with strung bones",
+   "says": "arch and crest nearly as good; study bone is grained and seated, charms fuller; ours crest a jumble of smooth cones, strings sparser",
+   "score": 83
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4.4
    ],
    "render": 1,
-   "there": "right drying rack top with hams",
-   "says": "Lashed frame and a full load of hams, well filled; hams repeat one shape with a printed net and the lashing blocks are faceted. Little short of the study at this distance.",
-   "score": 88
+   "there": "right drying rack full of hung hams",
+   "says": "ours as full and well built; lashing knots a little blocky",
+   "score": 93
   },
   {
    "square": "B1",
@@ -76,13 +76,13 @@
    "ours": [
     1.5,
     3,
-    3.3,
+    3.5,
     5.4
    ],
    "render": 1,
-   "there": "rack of hanging hams, reeds and water behind, skull crown spikes",
-   "says": "Study hams are varied, creased, with necks and cords. Ours are a few copied diamond-netted bulbs and flat cut-out strips with no cords or folds.",
-   "score": 68
+   "there": "rack of hams over reeds, neck spine and skull crown",
+   "says": "study hams are creased, varied and glossy, skull weathered; ours one netted shape repeated, flat strips, smooth skull",
+   "score": 75
   },
   {
    "square": "B2",
@@ -94,22 +94,22 @@
     7
    ],
    "render": 1,
-   "there": "neck vertebrae, skull back, bound reed post, hide wall",
-   "says": "Reed post is good. Skull is smooth clay-like with ring eye sockets like pipe ends, vertebrae are pegs with cones; hide is flat with no ragged edges, raised patches or heavy stitching.",
-   "score": 55
+   "there": "skull brow, spiked neck, reed post, hide wall",
+   "says": "post as good; study skull and vertebrae deeply modelled and stained, ragged layered hides; ours a smooth plastic skull with ring eye sockets and flat clay-like wall",
+   "score": 52
   },
   {
    "square": "B3",
    "shows": "arched bound-reed door of stitched hides, bone and fish-skeleton charms",
    "ours": [
     4.6,
-    3.2,
-    6.4,
-    6
+    3.4,
+    6.6,
+    6.4
    ],
    "render": 1,
-   "there": "arched reed door in patched hide, bone charms on cords",
-   "says": "Door arch and rails are close. Hide is one orange tone with soft patches and thin tick stitches, no raised edges or thongs; charms are single pegs, no fish skeletons, tooth necklace or clusters; a gap shows at the arch head.",
+   "there": "bound reed door with stitched hides and hung bone charms",
+   "says": "study richer: torn overlapping hides, fish-skeleton and tooth charms; ours sparse bone sticks, smooth flat patches, plain dabbed stitches",
    "score": 68
   },
   {
@@ -118,13 +118,13 @@
    "ours": [
     6.8,
     4,
-    9.3,
+    9.8,
     6.9
    ],
    "render": 1,
-   "there": "rib and reed post, stretched hide edge, hams, fish trap, baskets, pots, shed behind",
-   "says": "Baskets, trap and pots are rich. The hide is a thin cut-out with no stretching frame and thongs read poorly; the cooking fire is not seen here; the rib is smooth with plain bands.",
-   "score": 80
+   "there": "meat rack, hide, baskets, trap, pots, shelter",
+   "says": "ours as full with good baskets and jars; study hide is laced on its own frame with smoking fire, ours hide is a flat card half hidden by a plain rib",
+   "score": 85
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.9
    ],
    "render": 1,
-   "there": "leviathan jaw and teeth, ground with straw and streak pattern",
-   "says": "Teeth are plain cones on a smooth tube jaw, no sockets, wear or stain; no bones or sticks of note strewn here. Ground itself not counted.",
-   "score": 52
+   "there": "skull jaw and teeth on the ground",
+   "says": "study teeth and jaw are grooved, stained bone with tufts and debris round it; ours plain cones on a smooth untextured jaw",
+   "score": 55
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     8.3
    ],
    "render": 1,
-   "there": "bound reed post foot, a reed roll, two bones and a stick",
-   "says": "Post foot is as good. The leaning rib bones and lashed foot rolls of the study are mostly absent, bones are small smooth toys, no mud heaped or splashed on the foot.",
+   "there": "reed post foot, skull edge, bones",
+   "says": "study has curved weathered ribs and lashed rolls into the mud, grime up the hide; ours post as good but no ribs, clean wall, two small bones",
    "score": 65
   },
   {
@@ -164,24 +164,24 @@
     8.3
    ],
    "render": 1,
-   "there": "door post feet, hide wall foot, straw clumps, bones",
-   "says": "Posts and rail are fair. Hide meets the ground in a clean line: no mud splash, heaped earth or wear at the foot; straw clumps and smooth bones lie flat.",
+   "there": "door post feet, rail, wall foot, straw and bones",
+   "says": "study hide is mud-caked and stitched down to the ground with banked foot; ours flat clean wall meeting the ground hard, straw dabs",
    "score": 68
   },
   {
    "square": "C4",
    "shows": "post foot, basket, poles, pots, bones, grass, litter on wet mud",
    "ours": [
-    6.6,
-    5.8,
-    9.3,
-    8.8
+    6.8,
+    5.4,
+    9.8,
+    8.6
    ],
    "render": 1,
-   "there": "post foot, fish trap, baskets, pots, bones, straw",
-   "says": "Trap, baskets and pots equal or exceed the study. Bones are identical smooth pieces, straw patches are flat decals, little small litter or matter around the post foot.",
-   "score": 82
+   "there": "post foot, trap, baskets, jars, bones, straw",
+   "says": "ours as full and varied; bones smoother than the study's and litter thinner near the post",
+   "score": 90
   }
  ],
- "whole_sha": "5e665a8d2e2ff670cc28b97741a1f8c13fa0541e689715036f75d75ec165adcb"
+ "whole_sha": "d4e20c5b709596d3ef6a5d0f8797b092aa4a62a5b540c6e6f161a3d96e1c1c14"
 }

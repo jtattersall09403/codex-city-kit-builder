@@ -395,7 +395,7 @@ def mask(P, seed=0, h=.56):
 
 
 def trestle(P, l=2.9, h=.66, seed=0):
-    """A rider's raft on two trestles, half its paint on: pots and drips under it."""
+    """A rider's raft on two trestles, half its paint on, drips under it. The pots of colour are goods, laid on it."""
     from paint import blade
     m = Mesh()
     b = blade(P, l, .82, seed)
@@ -413,11 +413,6 @@ def trestle(P, l=2.9, h=.66, seed=0):
                 _pole(m, P, (x+s*.26, y*1.22, 0), (x+s*.02, y, h-.06), .030, seed+int(x*7))
     g = np.random.default_rng(seed)
     C = P.paints[:-1] or ((.6, .3, .2),)
-    for i in range(6):                                        # pots with the skin of paint in them
-        x, y = (-l*.12+.15*i, g.uniform(-.30, .30)) if i < 3 else (g.uniform(-l*.4, l*.3), g.uniform(-.7, -.5))
-        z = h+.10 if i < 3 else 0
-        r, k = g.uniform(.050, .075), g.uniform(.07, .10)
-        pot(m, P, (x, y, z), r, k, C[i % len(C)])
     for i in range(16):                                       # drips
         p = V(g.uniform(-l*.45, l*.3), g.normal(0, .35), .022)
         r = g.uniform(.012, .06)
@@ -425,16 +420,6 @@ def trestle(P, l=2.9, h=.66, seed=0):
         m.poly(P.skin.mat, e, [(.1+q[0]*.2, P.skin.v("hide", .5+.2*math.sin(q[1]))) for q in e], np.asarray(C[i % len(C)])*.9)
     m.solid((0, 0, h/2+.05), (l*.9, .78, h+.1))
     return m
-
-
-def pot(m, P, at, r=.06, h=.09, paint=None, brush=True):
-    """A small clay pot, fast where it stands, paint dried in it and down its side."""
-    at = np.asarray(at, float)
-    m.lathe(P.earth, at, [(r*.62, 0), (r*.98, h*.45), (r*.92, h*.88), (r*1.02, h), (r*.86, h*.98), (r*.84, h*.80)], n=9, col=(1.0, .72, .54))
-    q = [at+spin(a)*r*.85+Z*h*.80 for a in np.linspace(0, TAU, 9)[:-1]]
-    m.poly(P.skin.mat, q, [(.2+p[0]*.2, P.skin.v("hide", .5)) for p in q], np.asarray(paint) if paint is not None else (.2, .15, .1))
-    if brush:
-        _pole(m, P, at+V(0, 0, h*.5), at+V(r*1.3, r*.8, h+.13), .006, 1, sides=4)
 
 
 def spatter(m, P, at, spread=.5, n=20, z=.022, seed=0):

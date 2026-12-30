@@ -2330,12 +2330,11 @@
 "big": true
 },
 "ARGWfLantern": {
-"triangles": 29620,
+"triangles": 22902,
 "sheets": [
 "WrFibre",
 "WrLit",
 "WrMetal",
-"WrSkin",
 "WrWood"
 ],
 "middle": [
@@ -3314,7 +3313,7 @@
 "big": true
 },
 "ARGWfRiderRoom": {
-"triangles": 68013,
+"triangles": 67317,
 "sheets": [
 "WrEarth",
 "WrFibre",

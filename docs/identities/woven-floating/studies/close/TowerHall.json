@@ -5,11 +5,11 @@
   "tower-and-shell-5.jpg"
  ],
  "renders_sha": [
-  "6764e86012c95c817035e332b5df39cf5416e67820d894f5a945a5d96b7a753a"
+  "c83664513eadeca6fd6a1877e85f91cdf8245c80c5b8e207d5505b4ef32418fa"
  ],
  "whole": {
-  "says": "Nearly as rich; study has more strung and hung goods, a fuller ground level and hearth, and finer, more varied reed grain; ours boat, stair, galleries and brackets are equal.",
-  "score": 91
+  "says": "Very close in structure, fittings and light. Study still richer in fine wear: broken stained reed on the walls, strung goods, sacks and nets, knotted lashings, stone hearth, cracked daub.",
+  "score": 86
  },
  "squares": [
   {
@@ -22,23 +22,23 @@
     3.2
    ],
    "render": 1,
-   "there": "herringbone gallery underside, post, rope bracket, herbs",
-   "says": "Equal in form, material and depth.",
-   "score": 97
+   "there": "herringbone underside, post, rope bracket, herbs",
+   "says": "near equal; ours has no net under the gallery",
+   "score": 92
   },
   {
    "square": "A2",
    "shows": "gallery rim bundle, struts, reed boat slung on ropes, herb bunches, rails, poles",
    "ours": [
-    2.5,
+    2.6,
     0,
     5.2,
-    3.2
+    3.4
    ],
    "render": 1,
-   "there": "gallery rim, struts, hung reed boat, herbs, rails",
-   "says": "Close; study boat shows its slings and bindings clearly, ours boat is streaked and smooth with few lashings.",
-   "score": 93
+   "there": "gallery rim, struts, large reed boat, herbs, net of floats",
+   "says": "rim and struts equal; ours boat is a soft smooth mass, its rope slings and lashings barely read, fine stripes shimmer",
+   "score": 82
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "post, upper rim, struts, hanging herb sheaves",
-   "says": "Study has a slung net and finer wall depth; ours sheaves are good, no net.",
-   "score": 92
+   "there": "post, upper rim and struts, herb bunches, rails",
+   "says": "near; study has a draped net and more kinds of dried sheaf",
+   "score": 89
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.2
    ],
    "render": 1,
-   "there": "post bracket, bamboo rib, reed wall, herbs",
-   "says": "Bracket equal; study herbs are fuller with a hung rope, and its reeds have finer grain than our broad stripes.",
-   "score": 91
+   "there": "rope bracket, post, herbs at one corner, reed wall and ribs",
+   "says": "bracket equal; study richer in hung herbs, a hanging rope and finer broken reed",
+   "score": 87
   },
   {
    "square": "B1",
@@ -78,23 +78,23 @@
     6.8
    ],
    "render": 1,
-   "there": "posts, coiled rope bundle, net, lamp, gallery edge",
-   "says": "Study richer: sack, shell strings, herbs and baskets with soft form; ours coil is faceted and the post pegs are flat jagged slabs.",
-   "score": 84
+   "there": "posts with flat dark shard-like bindings, coiled rope roll, net, lamp",
+   "says": "study richer: sack, shell strings, herbs and baskets under a shelf; ours bindings are flat jagged plates sticking off the posts",
+   "score": 70
   },
   {
    "square": "B2",
    "shows": "two galleries with rails and lashed rim bundles, posts, strung goods, pots",
    "ours": [
     2.7,
-    3.2,
+    3.0,
     5.6,
-    7.0
+    6.8
    ],
    "render": 1,
-   "there": "galleries with rails, ladders, coiled ropes, pots, window",
-   "says": "Close; study has more strung goods under the gallery and rounder reed rim.",
-   "score": 93
+   "there": "galleries with rails and rim bundles, ladder, rope coils, window",
+   "says": "near; study has more strung small goods and darker worn reed",
+   "score": 90
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "central post, round window, stair and rope rail",
-   "says": "Equal in form, edges and material.",
-   "score": 96
+   "there": "post, round window, stair treads, rope rail",
+   "says": "study a little richer: draped net, herbs and darker stained reed behind the stair; ours structure and window as good",
+   "score": 93
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.0
    ],
    "render": 1,
-   "there": "reed wall, ribs, rope rail, stair head",
-   "says": "Study wall has fine grain, staining and broken reeds; ours reads as broad regular stripes.",
-   "score": 93
+   "there": "reed wall, ribs, rope rail, post, stair head",
+   "says": "rails equal; study wall has broken, stained reed, ours is even clean stripes",
+   "score": 86
   },
   {
    "square": "C1",
@@ -134,23 +134,23 @@
     10
    ],
    "render": 1,
-   "there": "posts, patterned baskets, pots, plaster wall",
-   "says": "Baskets are good; study has bound joints, a hung straw bunch and a textured daub; ours wall is smooth and pegs are flat jagged pieces. Floor bunks left out on purpose.",
-   "score": 84
+   "there": "posts with shard bindings, patterned baskets, pots, plaster wall",
+   "says": "bunks not counted; baskets good, but the post bindings are flat dark shards where the study has knotted lashing and straw tufts",
+   "score": 74
   },
   {
    "square": "C2",
    "shows": "lashed shelves and ladders, bedding, shell strings, bench, pots, tied reed bundles, hearth",
    "ours": [
     2.6,
-    6.8,
+    6.6,
     5.3,
     10
    ],
    "render": 1,
-   "there": "ladder, shelves with pots and mugs, tied reed bundles, tripod, pot",
-   "says": "Study richer: rope-bound rungs, shell strings, hung goods, hearth stones; ours ladders are plainly joined and the shelves sparse.",
-   "score": 84
+   "there": "ladders, open shelves with cups and pots, reed bundles, pot on tripod",
+   "says": "study richer: knotted lashed shelves and ladders, shell strings, crowded pots, hearth stones; ours joints plain and shelves thin",
+   "score": 73
   },
   {
    "square": "C3",
@@ -162,24 +162,24 @@
     10
    ],
    "render": 1,
-   "there": "tripod, cauldron with flame, shelves, post, mats",
-   "says": "Study has a real hearth of stones and fire under a chained pot, sack and baskets; ours flame stands out of the liquid in the pot, no hearth to be seen, shelves thin.",
-   "score": 77
+   "there": "tripod, cauldron with flame inside its mouth, shelves of cups, post",
+   "says": "study richer: chain and handled cauldron over a stone-ringed fire, bowl, sack, baskets; ours flame is a flat blade in the pot and there is no hearth",
+   "score": 68
   },
   {
    "square": "C4",
    "shows": "open stair underside, cracked daub wall, bench with bowls, jars, baskets",
    "ours": [
-    7.0,
-    6.8,
+    6.6,
+    6.7,
     10,
     10
    ],
    "render": 1,
-   "there": "stair underside, daub wall, crates, rolled mats, lidded basket",
-   "says": "Equally full; study daub has deeper cracks and layered wear, ours is a flatter orange.",
-   "score": 94
+   "there": "stair underside, smooth daub, crates, rolled mats, basket",
+   "says": "stair equal and goods rich; daub is flat and barely cracked",
+   "score": 89
   }
  ],
- "whole_sha": "6d104fa47d5538287bd65d9f3aa1f89ebd17f66f26f0ce8caa6781f066788199"
+ "whole_sha": "5de00c1d22f8e676620e103857ec3067bb9cb2c5f28f6663971c0d25efef57e5"
 }

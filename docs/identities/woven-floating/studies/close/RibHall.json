@@ -6,12 +6,12 @@
   "leviathan-camp-6.jpg"
  ],
  "renders_sha": [
-  "65845ab476a8f4c9f623bf0f9469a4e4ea3056885193e241bef6f361d95725dc",
-  "6b78b3e363f1e5098017296249403165aaaf1b3a8f32cb77175cf3ab60f96769"
+  "40efc06f503381c63eb2edc61ab08152a83ddb83e1cf4d9dc95d3dbc7217b772",
+  "785c71c8f1da92eae7b2585006a79633d676955a47ea3de53585435fc3559e60"
  ],
  "whole": {
-  "says": "Ours is a full, warm hall with a hearth, hung catch, benches, curtain and goods. Its shell is far less well made than the study: hide walls and roof are flat blotched sheets, ribs and posts smooth and unlashed, the floor a repeating print, with harsh orange light.",
-  "score": 65
+  "says": "Ours is warm and well furnished, but the shell is much poorer: flat painted hide on wall and roof and smooth unlashed bone tubes, against a study where every part of wall and roof is layered, bound and deep",
+  "score": 66
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "roof covering in depth, bound reed rib, lashed pole rail, wall head, rope lashings",
-   "says": "Roof against roof: study layers fibre, many-strand rib and rope lashings with depth. Ours is a flat smeared wood-like hide with dark hard-edged patches, a smooth clay-like rib and unlashed poles.",
-   "score": 52
+   "there": "Hide wall head, smooth bone rib, two thin poles, hanging herbs, feathers and fish",
+   "says": "Study far richer (wall head and roof, not its thatch): many-rod rib, rope lashings, layered roof with depth; ours flat hide sheet, smooth rib, thin poles with no lashing",
+   "score": 45
   },
   {
    "square": "A2",
@@ -38,8 +38,8 @@
     3.4
    ],
    "render": 1,
-   "there": "lashed reed arches, rafters, roof covering, hung shelf, skylight",
-   "says": "Ours has ribs, spine and purlins, but ribs are plain smooth tubes, the spine is white faceted blocks, the hide flat with blotchy angular patches, and there are no lashings.",
+   "there": "Spine of ridge vertebrae over smooth bone arches, patched hide roof, herbs, lamp",
+   "says": "Study's roof has purlins, lashed arches, a deep textured cover and a smoke hole; ours hide patches are flat painted shapes with no edge or depth, arches unlashed, vertebrae faceted and repeated",
    "score": 55
   },
   {
@@ -52,8 +52,8 @@
     3.9
    ],
    "render": 1,
-   "there": "roof on lashed rails, rafters, hung ring of bells, rope shelf",
-   "says": "Roof structure is thin: few unlashed rails on a printed hide; the spine vertebrae repeat as hard white blocks. Lamp and hung catch give some interest in place of bells.",
+   "there": "Bone arches, spine, hide roof, hide lamp, hung net bag",
+   "says": "Same: study's rafters and lashings give depth everywhere; ours a smooth shell with few thin poles",
    "score": 55
   },
   {
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thick shaggy roof, heavy bound rib, pole grid, rope shelf",
-   "says": "Study has deep fibrous texture, a ribbed bundle with rope bindings. Ours is a flat orange sheet with a smooth rib and two rails; the hung herbs are good.",
-   "score": 52
+   "there": "Bone rib, hide wall and roof, pole, hung herbs",
+   "says": "Study richer: thick shaggy cover, bundled rib wound with rope, many rails; ours plain hide with blurred grain, smooth rib, two poles",
+   "score": 45
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     8.7
    ],
    "render": 2,
-   "there": "bound reed rib, wattle wall, net bag, herbs, table",
-   "says": "The trap, rope coil, roll and basket are well made. The wall is a flat blotchy sheet without weave, stitching or relief and the post is smooth with no lashing, against deep wattle and bound bundles.",
-   "score": 65
+   "there": "Hide wall, smooth bone post, peg rail, fish trap, rope coil, mat roll, lidded basket",
+   "says": "Study's wall and post have deep weave, bindings and light through; ours good hung gear on a flat hide wall and a plain trunk-like post",
+   "score": 60
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     9.6
    ],
    "render": 1,
-   "there": "pots, chest basket, poles, clay hearth with fire",
-   "says": "Hearth with tripod and cauldron is good form; the clay is soft and blotched, the logs are plain pale rods without embers or char, fire is a white glare, and there are no stones or ash.",
-   "score": 78
+   "there": "Clay hearth with fire, tripod and pot, hide curtain, jars, baskets beyond",
+   "says": "Hearth and pot well made; study has charred logs and embers and a lashed pole frame behind, ours pale uniform sticks, a blown-out glow and a plain ribbed curtain",
+   "score": 75
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.9
    ],
    "render": 1,
-   "there": "hammocks, nets, pots and baskets, stacked mats, wall",
-   "says": "Benches, hides, rolls, baskets and window are decent. Fewer pots, two shapes of jar, no nets or hanging bedding, and the wall behind is flat.",
-   "score": 75
+   "there": "Beds with hide throws, jars, baskets, mat rolls, barred window, hide wall with bone posts",
+   "says": "Study richer in sheer count and depth: hammocks, nets, rows of pots, stacked mats on a woven wall; ours well furnished below but the wall is flat",
+   "score": 68
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     8.4
    ],
    "render": 1,
-   "there": "wall with deep weave, lashed bound post, hammock, herbs, baskets",
-   "says": "Wall against wall: study is rich weave with lashed structure. Ours is a flat stained sheet with a printed hide patch, a smooth bare post, a thin frame and one bag.",
-   "score": 48
+   "there": "Hide wall with a pelt, bone post, pole frame with pelt, hung gourd",
+   "says": "Study far richer: woven wall with openings, lashed bundled post, rails, herbs; ours almost bare flat hide and one smooth post",
+   "score": 42
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.3
    ],
    "render": 2,
-   "there": "lidded baskets, big clay jar, bound post foot, mat edge",
-   "says": "Basket, jar and hide over a patterned bed are nearly as full; the jar is smooth with printed bands, the post foot is bare, the hide is a flat card with a painted patch.",
-   "score": 80
+   "there": "Lidded basket, open basket, bed with patterned cloth and pelt, big jar, matting",
+   "says": "Baskets and jar as fine and as full; the post foot is plain and unbound",
+   "score": 88
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "cracked clay floor, fringed mats, hearth rim",
-   "says": "Floor is one tiled mat pattern wall to wall with flat straw decals: no separate fringed mats with edges, no bare earth, cracks or wear.",
-   "score": 65
+   "there": "Woven matting floor, straw tufts, clay hearth rim, low table, rope coil",
+   "says": "Study's floor has separate fringed mats with thickness on cracked clay; ours one flat tiled weave texture with flat straw cards",
+   "score": 72
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "reed mats and stacked mats by the hearth (hatch left out)",
-   "says": "Same flat printed mat sheet, no layered mats with thickness, stacked bedding or raised edges; straw lies flat.",
-   "score": 60
+   "there": "Matting floor, hearth, jar, bed foot, straw (hatch left out)",
+   "says": "Study's layered mats, hurdle weave and stacked mats have relief; ours a flat repeated pattern",
+   "score": 70
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stacked mats, reed hurdle, large baskets, incised jar, mats",
-   "says": "Bench, jar and hide frame give furniture, but there are no large woven baskets or stacked mats here, the jar is plain and the floor is flat.",
+   "there": "Bed with pelt, jar, pelt frame, matting, straw",
+   "says": "Study richer: stacked mats, two large baskets, incised jar, layered mats; ours sparser, flat floor, plain jar",
    "score": 68
   }
  ],
- "whole_sha": "20d818648e0c221e2e02870b98f5ea80897f1630aea708616e464d814b758756"
+ "whole_sha": "02e32c81999f6c9a9b7e6dea7e080c5955ab1a7a619fbf07c2f8bd84ace9a2b3"
 }

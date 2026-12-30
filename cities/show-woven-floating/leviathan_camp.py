@@ -120,7 +120,8 @@ def build():
         p, a, l = spot(*p[:2]), g.uniform(0, math.tau), g.uniform(.10, .42)*(1.5 if i % 9 == 0 else 1)
         d = spin(a) @ np.array([l/2, 0, 0])
         r = l*g.uniform(.045, .075)+.004
-        c = np.array((.92, .86, .74))*g.uniform(.55, 1.)
+        c = np.array((.74, .66, .54))*g.uniform(.45, 1.)
+        p = p-[0, 0, r*1.15]                                # trodden half into the mud: nobody lifts it, so nobody looks to
         if i % 5 < 3:                                       # a limb bone, knuckled at both ends
             craft_ = [p-d+[0, 0, r*.9], p-d*.82+[0, 0, r*1.1], p-d*.55+[0, 0, r], p+d*.55+[0, 0, r*.9], p+d*.82+[0, 0, r*1.1], p+d+[0, 0, r*.9]]
             cover.bundle(waste, craft_, [r*1.3, r*1.75, r*.8, r*.75, r*1.65, r*1.2], P.skin, tie=l/2.5, sides=6, row="bone", col=c, rope=0, pinch=1., seed=i)

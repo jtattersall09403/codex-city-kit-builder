@@ -31,7 +31,7 @@
 - **The riders' wall has reed between the rafts.** Raft against raft all round was too loud to see a mask on.
 - **No loose thing was modelled:** bow, quiver, boots and spears in the studies are the game's own and lie as goods.
 
-- **What a player can take, from 16:15.** Tables had been laid with bowls, books and quills cast into the room. All of it came out: tables and shelves are laid by `goods` rows, what hangs to be eaten is thirteen small harvest models, the riders' faces are six items, and small jars grew to near half a metre. [takeable.py](../../../cities/show-woven-floating/takeable.py) answers a reader's 219 lines, one by one.
+- **What a player can take, from 16:15.** Tables had been laid with bowls, books and quills cast into the room. All of it came out: tables and shelves are laid by `goods` rows, what hangs to be eaten is thirteen small harvest models, the riders' faces are six items, and small jars grew to near half a metre. Each thing a reader would have put in a bag has its answer in `cities/show-woven-floating/takeable.json`, written by hand from the goods of that very room: 386 lines, 83 of them items.
 - **Books.** Most of a shelf is old books past reading, part of the shelf. Among them stand 30 real ones chosen by title: the missions' books on the marsh and its tribes in the bell, the scholar's own by his bed, adventures and cookery on the stall.
 - **What moved the rooms most, in order:** wear laid over everything (`lite.weather`), wool and fur from `sheets/soft.py` in place of flat cloths, stores and gear in the empty corners, mats laid askew. Finer meshes moved them least.
 - **The lit hides are drawn at the wall's own shape.** A panel of the sheet stood 2.5 times too tall on the lantern's wall, and its seams read as wood grain. `Hide.tall` in `sheets/hide.py` cures it for anybody.
@@ -43,6 +43,11 @@
 - **Corners are filled by models of their own.** A room's shell has a limit of 40,000 triangles, and four rooms stood at it. `kits/woven-reed/dress.py` holds nine heavy things in the detail of something seen close, and a hook sets them where the room wants them. The rooms gained the most from this, 5 to 11 points.
 - **A ring drawn as a bar.** `cover.bundle` sampled an untied path at three points, so the rims of a skull's sockets were rods across them. It keeps the path's own bends now.
 - **The rib hall has no study of its own kind.** `woven-hall-inside` came with the brief and shows a hall of wattle and thatch. One was to be made from our own picture at about 20:00, and the Fal account had no credit left. Its verdict is against another building.
+
+- **The holes in the blankets.** Six readings named dark squares in beds, hides and fish. A sheet with a cut-out is drawn from both its sides, so a second face laid close behind the first fights it for the same depth. One face marked `two=True` cures it, for half the triangles. `docs` and the lessons say so now.
+- **A cure that went too far.** The roof that closes the cup-shaped tower was laid over the inn's brass cap too, and two readings marked the cap down for bare rods. It is on towers with a finial only.
+- **Cold readers after this session's cures.** Good pictures of 40: 32, 23, 33. The one still broken in the last, a boat that floated over the water, sits at its waterline now.
+- **The squares have levelled off.** Whole pictures: 66 to 94 of 100, none at 95, after five readings. Two readings of one unchanged room lie up to 6 points apart. What is left is listed in the [hand-over](handover.md).
 
 ## Left at 90
 

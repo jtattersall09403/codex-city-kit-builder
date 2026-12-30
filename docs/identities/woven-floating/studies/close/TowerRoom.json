@@ -5,26 +5,26 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "e8e0bb8af7f3620c889691782a7ccbb0586c9c1891d028329b710df7cf202eb3"
+  "26eaddc601a112f8fabd90361e3c60d053bb149361be6360656bd03d9822e000"
  ],
  "whole": {
-  "says": "A close match in wall, windows, screen, mat and baskets. Study ahead in the scribe's desk, rope lashings on posts, finer reed wall with wear, and softer painted sheets; ours has black holes in the bench blanket.",
-  "score": 91
+  "says": "The same room in equal light: oval windows, painted screen, bench, diamond mat, hung shelf, pegged line. The study's reed walls are finer, with nodes, stains and a patch; ours are fat smooth rods and a little barer.",
+  "score": 93
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Reed-bound window on the left wall with bars, the screen's top rail with ties, a lashed post",
    "ours": [
-    1.4,
-    0.6,
-    3.4,
-    3.4
+    0.4,
+    0.4,
+    3.2,
+    3.3
    ],
    "render": 1,
-   "there": "Window on the left with bars, screen top rail with ties, post with a sleeve binding; hung herbs over it",
-   "says": "Window and rail equal; our post binding is a ribbed sleeve where the study has turns of rope and a block.",
-   "score": 93
+   "there": "Oval bound window, screen rail with ties, hanging herb bunches, post",
+   "says": "Window, rail and ties are equal; the herbs add fullness. The post's rope lashing is weaker.",
+   "score": 96
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Rope-hung cane shelf with candle and a scroll; reed wall with a cane rail",
-   "says": "Shelf and ropes as well made (contents are loose items, not counted); our wall reeds are wider and smoother.",
-   "score": 93
+   "there": "Rope-hung cane shelf with a candle and a white spool-shaped thing, rail, reed wall",
+   "says": "Books and pots not counted. Ours has a smooth blank white scroll that reads untextured, and coarser, evener reeds than the study's.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.4
    ],
    "render": 1,
-   "there": "Oval lattice window in a bound reed frame",
-   "says": "Equal: same frame layering, ties and lattice.",
+   "there": "Oval lattice window in a bound frame, rail, reed wall",
+   "says": "Frame, ties and lattice are equal.",
    "score": 97
   },
   {
@@ -64,9 +64,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Line with wooden pegs holding three hide sheets; lashed post",
-   "says": "Pegs and rope equal; study sheets have soft torn edges, stain and a painted design; ours are jagged low-poly cut-outs with stamped triangle dots and one tiny mark.",
-   "score": 81
+   "there": "Line with pegs holding three hides, post behind",
+   "says": "Line and pegs are as good. The hides are flat with straight polygon edges, and the post's lashing is mostly hidden. Reeds coarser.",
+   "score": 91
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Painted triangle screen, its frame and a post with binding",
-   "says": "Screen equal; post binding is a clay-like lump against the study's rope lashing and pegged block.",
-   "score": 93
+   "there": "Painted triangle screen, lashed post, bench end with a rolled mat",
+   "says": "Screen is equal; the post joint is a little plainer.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Bench with rolled mat and a fringed blanket; reed wall with cane rail",
-   "says": "Blanket and bench are rich but the blanket is broken by black square holes, a plain fault; the wall has no sewn patch or other wear.",
-   "score": 80
+   "there": "Bench with a woven top and a striped blanket, rolled mat, post, rail, reed wall",
+   "says": "Bench and blanket are rich. The sewn sacking patch is gone and the wall has no stains or nodes; its rods are fat and even.",
+   "score": 91
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.9
    ],
    "render": 1,
-   "there": "Trestle table with cups and a closed book; reed wall",
-   "says": "Study desk richer: slanted framed top, worn boards; ours is a thin flat trestle and the wall coarser. Loose things not counted.",
-   "score": 87
+   "there": "Trestle table with mugs and a book against the reed wall",
+   "says": "Loose things not counted. The table is well worn but is a plain trestle, without the desk's slanted top and framed joinery; wall coarser.",
+   "score": 93
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.2
    ],
    "render": 1,
-   "there": "Reed wall with a post, sleeve binding and cane rail",
-   "says": "Study richer: fine reeds with stain at the foot and rope lashing; ours reeds are wide uniform tubes and the binding a lumpy sleeve.",
-   "score": 87
+   "there": "Reed wall, lashed post, cane rail, hides above",
+   "says": "The study's thin reeds have nodes and uneven lines; ours are thick half-round rods, repeated, with a smeared post texture.",
+   "score": 88
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     9.3
    ],
    "render": 1,
-   "there": "Screen foot, bench end and leg, mat",
-   "says": "Equal in edges, grain, joinery and weave; neither is richer.",
+   "there": "Foot of the painted screen, bench end, mat, straw",
+   "says": "As rich as the study.",
    "score": 97
   },
   {
@@ -148,9 +148,9 @@
     8.3
    ],
    "render": 1,
-   "there": "Bench, patterned mat, closed round hatch with bound rim",
-   "says": "Mat and hatch as well made; the blanket's black holes show here; rim a little faceted. Hatch closed as the notes allow.",
-   "score": 91
+   "there": "Bench front, diamond mat, bound round hatch lid with a bar",
+   "says": "Mat and bench are equal. The lid's rim is faceted; the way down is shut on purpose.",
+   "score": 96
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Diamond-weave floor mat, hatch rim, paint spots",
-   "says": "Mat equal; our paint spots are flat hard-edged discs like stickers.",
-   "score": 93
+   "there": "Diamond mat, edge of the hatch lid, coloured spots",
+   "says": "Weave is equal. The paint spots read as scattered flat petals.",
+   "score": 95
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.8
    ],
    "render": 1,
-   "there": "Lidded woven basket, table legs, cane floor and straw",
-   "says": "Basket equal; wall foot staining absent from ours; pots and brushes not counted.",
-   "score": 96
+   "there": "Lidded woven basket on the mat, table legs, straw, wall foot",
+   "says": "The basket is equal; pots, brushes and rag not counted.",
+   "score": 97
   }
  ],
- "whole_sha": "bc58195f77a85beda1af7cb5f341a56aaad1e3944f66d1005587a15f9580b7fd"
+ "whole_sha": "df69563bc5a73f916a7b263c8aa94b5127e4aeaacfbc7376d08e3e7f46bd68f2"
 }

@@ -595,7 +595,7 @@
     "cities/show-woven-floating"
    ],
    "repo": "kits",
-   "cost": "heaviest view 185,422 triangles, 22 draws once joined, 8 sheets; inside the limits",
+   "cost": "heaviest view 260,178 triangles, 37 draws once joined, 14 sheets; inside the limits",
    "pieces": "kits/woven-reed/USE.md",
    "held": [
     "every Hist tree",
@@ -611,7 +611,7 @@
    "models": [
     "show-woven-floating:ARGWf"
    ],
-   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; studies are still owed, docs/identities/woven-floating/handover.md"
+   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; its 17 studies are not yet equalled, docs/identities/woven-floating/handover.md"
   },
   {
    "id": "canopy",
@@ -680,7 +680,7 @@
     "kits/floating"
    ],
    "repo": "kits",
-   "cost": "heaviest view 185,422 triangles, 22 draws once joined, 8 sheets; inside the limits",
+   "cost": "heaviest view 260,178 triangles, 37 draws once joined, 14 sheets; inside the limits",
    "pieces": "kits/floating/USE.md",
    "held": [
     "every Hist tree",
@@ -696,7 +696,7 @@
    "models": [
     "show-woven-floating:ARGWf"
    ],
-   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; studies are still owed, docs/identities/woven-floating/handover.md"
+   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; its 17 studies are not yet equalled, docs/identities/woven-floating/handover.md"
   },
   {
    "id": "wreck-timber",
