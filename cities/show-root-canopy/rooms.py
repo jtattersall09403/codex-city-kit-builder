@@ -397,7 +397,7 @@ def root_road():
     k0 = e2+db*3.4+np.array([.4, 2.2, 0])*0+np.array([0, 0, -1.7])
     kn = np.array([-6.2, 32.2, -3.6])
     ka = [-1.15, 2.6, (.75, 1.7)]
-    H = road.chamber(6.6, 7.8, ka, 3, rk.LIVE*np.array([.70, .58, .44]), out=7.6, roots=22, hair=9)
+    H = road.chamber(6.6, 7.8, ka, 3, rk.LIVE*np.array([.70, .58, .44]), out=7.6, roots=21, hair=8)
     hk = kn+H.ends[0][0]
     q = road.road([e2, e2+db*2.2+(0, 0, -.5), (e2+hk)/2+(-.4, .3, .15), hk-np.array([math.cos(-1.15), math.sin(-1.15), 0])*-2.0+(0, 0, .35), hk], 7, rk.LIVE, n=16)
     Q.append(("RoadDown", q.M, (0, 0, 0)))
@@ -437,21 +437,28 @@ def root_road():
                 q_ = P_[k_]+e_*np.linspace(0, .8, 7)[:, None]
                 q_[:, 2] = np.linspace(P_[k_][2], -.02, 7)
                 rk.tube(hr, q_, [R_*.45, R_*.3, R_*.1], 6, rk.STRAND, rk.LIVE*np.array([.82, .70, .54])*.9, tip=True)
-    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 78, 24, (.009, .028), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
+    hang.rootlets(hr, lambda u, v: (H.skin(W_(u), .03+v*.7), H.inward(W_(u), .03+v*.7)), 52, 24, (.014, .040), .5, rk.LIVE*np.array([1., .8, .58]), .9, top=.9, across=.35)
     J = H.ends[0][0]*.93+road.ring((0, 0, 0), ka[0])          # and round the arch one comes in by
     hang.green(hr, J, np.full(len(J), .24), 70, 25, .5, ("mat", "mat", "mat", "trails"), 1.3, (.78, .84, .44))
+    g8 = rk.rng(88)
+    for i in range(150):
+        u_, v_ = g8.random(), g8.uniform(.02, .62)**1.3
+        p_, o_ = H.skin(W_(u_), v_), H.inward(W_(u_), v_)
+        s_ = rk.unit(np.cross((0, 0, 1.), o_))
+        t_ = g8.uniform(.4, .95)
+        rk.card(hr, p_+o_*.05-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.74, .82, .42))*g8.uniform(.6, 1.05), bend=.05, out=o_)
     HR.add(hr, tuple(kn), 0.)
     hang.creepers(G_, lambda u, v: (H.skin(W_(u), .06+v*.86), H.inward(W_(u), .06+v*.86)), 80, 23, (.006, .022), rk.LIVE*np.array([.80, .66, .50]), 1., .8, .2)
-    for i, (t, w_) in enumerate(((.05, 1.9), (2.15, 1.8))):          # the gatherers' screens still stand
+    for i, (t, w_) in enumerate(((2.15, 1.8),)):          # the gatherers' screens still stand
         p, e_ = np.array([4.7*math.cos(t), 4.7*math.sin(t)]), np.array([-math.sin(t), math.cos(t)])
         hang.zigzag(G_, p-e_*w_/2, p+e_*w_/2, .10, 1.72, ("straw", "brown", "straw", "brown"), .07, 7, 3+i)
         r.sol.append(axis_box((*(kn[:2]+p), kn[2]+.9), (w_, .16, 1.8), t+S))
     for i, (x, y) in enumerate(((1.75, -2.35), (-1.55, 2.75), (2.85, 1.0), (4.9, -3.7))):          # cups set where it falls
         r.stand(f"cup-{i}", held("bowl")[0], "a bowl set where the sap falls", np.array([x, y, .04])+kn, i*1.3, "the gatherers' own, to be taken")
-    for x, y, t, l in ((3.0, -.8, 2.5, 1.2), (-1.9, 2.4, -.6, .9), (2.4, 2.1, 1.0, 1.0)):
-        sap.run(G_, [(x, y, .05), (x+l*.4*math.cos(t), y+l*.4*math.sin(t), .045), (x+l*math.cos(t), y+l*math.sin(t), .04)], .09)
+    for i, (x, y, r_) in enumerate(((2.3, -3.6, .42), (1.4, -4.6, .30), (4.9, -.9, .36), (-.6, -3.9, .34), (-3.9, -1.6, .38), (.2, 4.9, .34), (3.3, 3.6, .30))):          # where it has dripped and gathered, a pool in every hollow of the floor
+        sap.pool(G_, sap.blob(x, y, r_, 20+i, 1.5, i*.9), .02)
     F.add(G_, tuple(kn), 0.)
-    hang.mossy(M, .8, low=0., seed=6, foot=1.1)
+    hang.mossy(M, 1., low=0., seed=6, foot=3.2, sides=.35)
     # three: the dead road round, and back over the ledge into the hall
     g1 = kn+H.ends[1][0]
     g2 = kn+H.ends[2][0]
@@ -508,7 +515,7 @@ def root_road():
         r.stand(f"stuck-{i}", held(name)[0], want, stuck(u, v, -.05)+kn, i*1.2, "things set fast in the wall of sap")
     r.stand("first-tap", held("iron dagger")[0], "the first tap, a bronze spike driven into the braid", np.array([1.05, -.95, 1.35])+kn, .8, "what the leader came for")
     for i, (p, rad, st) in enumerate((((3.6, -2.2, 1.9), 7.0, .80), ((-2.6, 3.7, 1.7), 5.0, .6), ((-2.0, 3.0, 2.6), 5.0, .45), ((3.6, 1.2, 2.4), 5.5, .4), ((.2, -.2, 5.6), 6.0, .55))):
-        r.glow(f"sap-{i}", np.array(p)+kn, rad, [1., .72, .36], st*1.25, "light in the sap itself")
+        r.glow(f"sap-{i}", np.array(p)+kn, rad, [1., .72, .36], st*.85, "light in the sap itself")
     sap.pool(f.M, sap.blob(.9, -1.0, .55, 8), .03)
     r.glow("fork", fc+(.9, -1., 1.9), 6.0, [1., .64, .28], .6, "a pool at the fork")
     sap.run(q.M if False else den.M, [(1.2, -2.4, .02), (.4, -1.2, .02), (-.3, -.6, .02)], .12)
@@ -914,10 +921,10 @@ def gill_hall():
         M.hull(np.array([(x+.4*math.cos(t), y+.4*math.sin(t), v) for t in np.arange(8)*E8 for v in (0, 4.)]))
         for j in range(1 if i == 3 else 0, 5):
             b = a+math.pi+(j*2.1-4.2)*.55
-            fungus.shelf(M, (x+.26*math.cos(b), y+.26*math.sin(b), .85+j*.52+.1*(i % 2)), b, .72-.07*j, .95-.09*j, 80+i*5+j, lit=(i+j) % 2 == 0, thick=.13, back=.14, top_=rk.FLESH)
+            fungus.shelf(M, (x+.26*math.cos(b), y+.26*math.sin(b), .85+j*.52+.1*(i % 2)), b, .72-.07*j, .95-.09*j, 80+i*5+j, lit=(i+j) % 2 == 0, thick=.10, back=.14, top_=rk.FLESH)
     for i, (u, v) in enumerate(((-.98, .34), (-2.6, .40), (2.5, .36), (.2, .42), (-.6, .30), (3.0, .5), (-2.1, .52), (.75, .30), (2.1, .54), (-3.0, .26))):          # brackets on the hall's own wall
         p = h.skin(u, v)
-        fungus.shelf(M, p+(0, 0, 0), u+math.pi, .7+.12*(i % 3), 1.3, 95+i, lit=i % 3 == 0, thick=.2, top_=rk.FLESH)
+        fungus.shelf(M, p+(0, 0, 0), u+math.pi, .7+.12*(i % 3), 1.3, 95+i, lit=i % 3 == 0, thick=.10, top_=rk.FLESH)
     X, Y = mesh.Mesh(), r.deco.setdefault('ClosedRoom', mesh.Mesh())
     RF = mesh.Mesh()          # the gills of its roof, a model of their own
     fungus.ceiling(RF, 5.1, 5.6, 26, 1.9, 7, under=2.35, r0=.62)
@@ -961,7 +968,7 @@ def gill_hall():
         r.glow(f"caps-{i}", np.array([x, y, .9])+c, rad, [.66, .92, .84], st, "beds of glowing caps")
     fungus.ceiling(n.M, 2.62, 3.4, 18, .62, 8, under=2.3, r0=.45, r1=.86)
     for i, (x, y) in enumerate(((2.2, 1.6), (-2.4, .6), (.6, -2.6))):
-        r.glow(f"gills-{i}", np.array([x, y, 3.5])+c, 3.6, [.50, .92, .84], .5, "light that comes down the gills")
+        r.glow(f"gills-{i}", np.array([x, y, 3.5])+c, 3.6, [.66, .86, .88], .38, "light that comes down the gills")
     fungus.bed(Y, [(-1.55*de[1]-.75*de[0], 1.55*de[0]-.75*de[1], .02, .32), (1.7*de[1]-.9*de[0], -1.7*de[0]-.9*de[1], .02, .30)], 7, 1., 9)
     fungus.threads(Y, [(-1.5*de[1]-.7*de[0], 1.5*de[0]-.7*de[1], .02), (1.6*de[1], -1.6*de[0], .02)], 8, 7, .9)
     r.glow("closed", nc+np.array([-1.2*de[1], 1.2*de[0], .8]), 4.2, [.66, .92, .84], .6, "caps that came through the floor")

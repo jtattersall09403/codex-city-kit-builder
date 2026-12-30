@@ -18,7 +18,7 @@ PALE, DIM = np.array([1., .97, .90]), np.array([.72, .66, .58])
 
 
 def stem(r=2.8, h=14., seed=1, **k):
-    q = dict(flare=.75, foot=1.7, lobes=9, taper=.30, flute=.13, ridge=.95, top="flat", mat=FLESH, inner=FLESH, tint=PALE, curve=.8)
+    q = dict(flare=.75, foot=1.7, lobes=9, taper=.30, flute=.19, ridge=1.25, top="flat", mat=FLESH, inner=FLESH, tint=PALE, curve=.8)
     q.update(k)
     return Trunk(r, h, seed, **q)
 
@@ -56,12 +56,17 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     zz = np.interp(p, [.12, .5, .8, .93, .985], [.42, .30, .10, -.10, -.27])*h
     Y = np.stack([c[0]+p[:, None]*w*R*np.cos(b), c[1]+p[:, None]*w*R*np.sin(b), c[2]+zz[:, None]+d*p[:, None]**3-sag*p[:, None]**4-deep[:, None]*(np.arange(m+1) % 2)], -1)
     col = np.where((np.arange(m+1) % 2)[None, :, None] > 0, 1.05, .22)*PALE*np.interp(p, [.1, .96], [.72, 1.])[:, None, None]
-    sheet(M, FLESH, Y, np.stack([np.broadcast_to((1-p)[:, None]*R/2, Y.shape[:2]), np.broadcast_to(np.arange(m+1)[None]*.21, Y.shape[:2])], -1), np.broadcast_to((0, 0, -1.), Y.shape), col)
+    UV_ = np.stack([np.broadcast_to((1-p)[:, None]*R/2, Y.shape[:2]), np.broadcast_to(np.arange(m+1)[None]*.21, Y.shape[:2])], -1)
+    for i in range(m):          # each side of a fold is lit by the way it faces: lit alike from below, the folds are a flat painted fan
+        e_ = np.gradient(Y[:, i], axis=0)
+        n_ = unit(np.cross(e_, Y[:, i+1]-Y[:, i]))
+        n_ = np.where(n_[:, 2:] > 0, -n_, n_)
+        sheet(M, FLESH, Y[:, i:i+2], UV_[:, i:i+2], np.broadcast_to(n_[:, None], (len(p), 2, 3)), col[:, i:i+2])
     tc = np.linspace(0, 2*math.pi, n*5+1)          # what is left of the veil: a torn hem of flesh round the rim
     wl, wd = np.interp(tc, a, lip), np.interp(tc, a, drop)
-    l = R*.050*(.25+.5*np.abs(np.sin(tc*5+ph[0]))**2+1.5*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.55*np.abs(np.sin(tc*29))*np.abs(np.sin(tc*17+1)))
+    l = R*.026*(.25+.5*np.abs(np.sin(tc*5+ph[0]))**2+1.5*np.clip(np.sin(tc*13+ph[1])*np.sin(tc*7+ph[2]), 0, 1)+.55*np.abs(np.sin(tc*29))*np.abs(np.sin(tc*17+1)))
     l[-1] = l[0]
-    H = np.stack([np.stack([c[0]+k_*wl*R*np.cos(tc), c[1]+k_*wl*R*np.sin(tc), c[2]-.24*h+wd-sag-v_*l], -1) for k_, v_ in ((.992, -.3), (.985, .35), (.955, 1.))])
+    H = np.stack([np.stack([c[0]+k_*wl*R*np.cos(tc), c[1]+k_*wl*R*np.sin(tc), c[2]-.24*h+wd-sag-v_*l], -1) for k_, v_ in ((.992, -.4), (.985, .35), (.965, 1.))])
     rr = np.stack([np.cos(tc), np.sin(tc), 0*tc], -1)
     for w_ in (1, -1):
         sheet(M, FLESH, H-rr*w_*-.012, np.stack([np.stack([0*l, l*.6, l])/2, np.broadcast_to(tc*R/2, (3, len(tc)))], -1), np.broadcast_to(rr*w_, H.shape), np.array([.7, .95, 1.15])[:, None, None]*np.ones((1, len(tc), 1))*PALE)
@@ -101,12 +106,12 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
         t = 1. if mat == GLOW else 2.
         if mat == rk.GILL:          # leaves of flesh from its foot to its rim, a real one every hand's breadth
             sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(s1[None]/1., bot[i:j].shape[:2]), np.broadcast_to(rows[i:j, None]/1., bot[i:j].shape[:2])], -1), N[i:j], np.clip(c[i:j]*(np.array([1.2, 1.38, 1.4]) if lit else np.array([1.12, 1.0, .84])), 0, 1))
-            m_ = int(np.clip(round(s1[-1]/.085), 8, 20)) if wide > .35 else 0
+            m_ = int(np.clip(round(s1[-1]/.045), 12, 34)) if wide > .35 else 0
             for h_ in np.linspace(.06, .94, m_):
                 L_ = np.stack([[np.interp(h_*s1[-1], s1, bot[q, :, w]) for w in range(3)] for q in range(1, 6)])
                 e_ = unit(np.gradient(L_, axis=0))
                 o_ = unit(np.cross(e_, (0, 0, 1.))+1e-6)
-                b_ = L_-(0, 0, 1.)*np.array([.0, .020, .032, .030, .008])[:, None]*min(1.4, .5+wide)
+                b_ = L_-(0, 0, 1.)*np.array([.0, .007, .012, .010, .002])[:, None]*min(1.4, .5+wide)
                 X_ = np.stack([L_+(0, 0, .01), b_])
                 U_ = np.stack([np.stack([0*rows[1:6]+h_*7, 0*rows[1:6]+h_*7+.012]), np.stack([rows[1:6]/1.]*2)], -1)
                 for k_ in (1, -1):
@@ -128,7 +133,7 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         a0 = i*math.pi/n+g.uniform(-.015, .015)
         far = np.linspace(.2, r1, 80)
         r1_ = float(far[roof(far) > under+.35].max(initial=.3))          # past there the roof is too low for a gill: what was left of it hung in the air as a plank
-        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), r1_, 17 if short else 29)          # enough of them to carry its folds: with half as many the hem is a row of torn points
+        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), r1_, 27 if short else 45)          # enough of them to carry its folds: with half as many the hem is a row of torn points
         a = a0+sweep*(q-.5)+.025*np.sin(q*9+i)
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
@@ -223,8 +228,8 @@ def toad(M, at, r=.12, h=.22, lit=True, lean=(0, 0), n=8, seed=0, small=False):
     q, z = np.array([0, .42, .76, 1., .60, .15]), np.array([.62, .54, .32, -.02, .10, .06])*r*1.5
     X = np.stack([top[0]+q[:, None]*r*np.cos(a), top[1]+q[:, None]*r*np.sin(a), np.broadcast_to(top[2]+z[:, None], (6, n+1))], -1)
     N = unit(np.stack([q[:, None]*np.cos(a), q[:, None]*np.sin(a), np.broadcast_to(np.array([1, .9, .3, -.3, -1, -1])[:, None], (6, n+1))], -1))
-    U = np.stack([np.broadcast_to(a/6.28, (6, n+1)), np.broadcast_to(q[:, None]*.3+seed*.17, (6, n+1))], -1)
-    sheet(M, GLOW if lit else CAP, X[:4], U[:4], N[:4], np.array([.62, .56, .42, .80])[:, None, None]*np.array([.82, 1., 1.])*np.ones((1, n+1, 1))*(.84+.05*(seed*7 % 5)))
+    U = np.stack([np.broadcast_to(a/6.28*.22+seed*.13, (6, n+1)), np.broadcast_to(q[:, None]*.10+seed*.17, (6, n+1))], -1)
+    sheet(M, GLOW if lit else CAP, X[:4], U[:4], N[:4], np.array([.34, .36, .46, .95])[:, None, None]*np.array([.74, 1., 1.04])*np.ones((1, n+1, 1))*(.84+.05*(seed*7 % 5)))
     if not small:
         sheet(M, GLOW if lit else FLESH, X[3:], U[3:], N[3:], .8)
 
@@ -256,8 +261,8 @@ def twigs(M, spots, seed=1, n=9, long=.7, col=(1.0, .98, .92)):
             p = np.array([x, y, z])+d*g.uniform(0, .3)+e*g.uniform(-.2, .2)
             t = g.uniform(.006, .013)
             P = np.stack([p, p+d*l*.35+e*.05*l+(0, 0, .10*l), p+d*l*.7-e*.04*l+(0, 0, .16*l*g.random()), p+d*l+(0, 0, .02)])
-            tube(M, P, [t, t*.9, t*.6, t*.25], 4, FLESH, np.array(col)*g.uniform(.6, 1.), tip=True)
+            tube(M, P, [t, t*.9, t*.6, t*.25], 3, rk.GILL, np.array(col)*g.uniform(.6, 1.), tip=True)
             for k in (1, 2):
                 for v in (-1, 1):
                     h = unit(d+e*v*g.uniform(.6, 1.3)+(0, 0, g.uniform(-.1, .5)))
-                    tube(M, [P[k], P[k]+h*l*.16, P[k]+h*l*.30-(0, 0, .02)], [t*.6, t*.4, t*.15], 3, FLESH, np.array(col)*g.uniform(.6, 1.), tip=True)
+                    tube(M, [P[k], P[k]+h*l*.32-(0, 0, .015)], [t*.6, t*.15], 3, rk.GILL, np.array(col)*g.uniform(.6, 1.), tip=True)

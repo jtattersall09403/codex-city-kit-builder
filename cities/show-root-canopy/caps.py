@@ -69,7 +69,7 @@ def outside():
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
-    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=True, shelf=lambda *a, **k: fungus.shelf(*a, top_=rk.FLESH, **k))
+    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=True, shelf=lambda *a, **k: fungus.shelf(*a, **{**k, "top_": rk.FLESH, "plain": True, "thick": .12}))
     P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w, True)
     M = mesh.Mesh()
     fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.42)
@@ -82,7 +82,7 @@ def outside():
         rk.wand(M, rk.spline([q_+(0, 0, z_-.05*(i % 2)) for i, q_ in enumerate(Q)], 21), .018, row="rope", sides=5, col=.85)
     for i, (q, z, w_, dd) in enumerate(((1.1, 5.2, 1.6, 2.6), (2.0, 6.4, 1.2, 2.0), (-1.2, 7.6, 1.5, 2.2), (2.9, 4.4, 1.7, 2.4), (.4, 9.2, 1.2, 1.9), (-2.4, 9.6, 1.4, 2.2))):
         fungus.shelf(M, t.point(q, z, -.15), q, w_, dd, 20+i, lit=i % 2 == 0, thick=.26)
-    P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M)
+    P.put("Shelves", 0, 0, 0, 0, "the landing before the door, and shelves that give light", M, True)
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
         q.build()
@@ -113,12 +113,14 @@ def outside():
     q = fungus.stem(.75, 5.0, 31, curve=.3, top="flat")
     q.build(solid=False)
     import trunk
+    hang.stained(q.M, (rk.FLESH,), 1., 7, low=0., foot=9.)
     b, _ = trunk.lay(q.M, (0, 0, .30), 2.5, .02)
+    hang.mossy(b, 1., (rk.FLESH,), seed=12)
     M.add(b)
     P.put("Fallen", 2.6, -10.9, None, 0, "a stem that was knocked down, half sunk", M)
     F, G = mesh.Mesh(), lambda x, y: float(g(x, y))
     A_, r_ = roots.great(F, [(4.8, -9.4, .42), (7.2, -8.8, .62), (9.8, -7.6, .30), (12.0, -6.4, -.5)], [.62, .58, .48, .34], rk.DEAD, sides=14, plies=2, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
-    hang.green(F, A_, r_, 70, 62, .9, ("mat", "mat", "mat", "fern", "trails"), 1.0, (.66, .76, .40))
+    hang.green(F, A_, r_, 150, 62, .9, ("mat", "mat", "mat", "fern", "trails"), 1.0, (.66, .76, .40))
     for k_, (a_, l_) in enumerate(((.6, 1.6), (-.4, 1.2), (1.5, 1.0))):
         p_ = A_[len(A_)*(k_+1)//4]
         rk.tube(F, [p_, p_+(l_*.4*math.cos(a_), l_*.4*math.sin(a_), l_*.5), p_+(l_*math.cos(a_), l_*math.sin(a_), l_*.8)], [.16, .10, .03], 6, rk.STRAND, rk.DEAD*.85)
