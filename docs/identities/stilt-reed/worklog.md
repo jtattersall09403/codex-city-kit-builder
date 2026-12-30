@@ -19,3 +19,8 @@ Decisions, each with its reason.
 - **The skull was remade**: roots, pits, five openings, seams and laced hides.
 - **`harbour/vault-under` keeps its four lines in the door walk.** It is a door on the harbour floor, and the explorer's walker cannot dive.
 - **`tools/furnished.py` now reads every takeable id.** `faults()` still asked the old short list and refused the kit's own items and held weapons.
+- **Four lanes worked side by side from about 18:10 UTC** (bone, cloth, houses, stone and ships), each in its own worktree with its own files and scenes. Each had two or three readings; all are merged here. The branches `kits/id-stilt-reed-bone`, `-cloth`, `-house` and `-stone` hold nothing that this branch does not.
+- **Nothing was generated after Fal's credit ran out.** All 17 studies were made before.
+- **`craft.cross` left the shared code**, because main had `craft.wrap` for the same work by then. The kit keeps its own `house.cross` over it.
+- **The last build is not read.** The lead asked for no new reading after 20:32 UTC, so the cures of the last round have no score. The handover says which.
+- **Earlier counts of the heaviest 25 squares were too low** where `place.py --quick` had kept old models. Delete `draft/maps/written.json` before a count that is to be believed.
