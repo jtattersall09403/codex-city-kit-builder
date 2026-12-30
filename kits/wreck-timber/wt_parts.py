@@ -39,7 +39,7 @@ def shell(L, P, holes=(), lost=None, x0=None, x1=None, inner=False, strake=.30, 
         for _ in range(patches):
             x, q = g.uniform(a+1.2, b-2.4), g.uniform(.25, .7); w = g.uniform(.8, 1.5); z = float(L.z(x, q))
             if any(h.side == s and h.x0-1.6 < x < h.x1+.4 for h in holes) or lost is not None and lost(x, z, .3): continue
-            if g.random() < .62: from wt_dress import patch; patch(m, L, P, x+w/2, q, s, w+.2, 2+int(g.random() < .5), int(g.integers(99)))
+            if g.random() < .9: from wt_dress import patch; patch(m, L, P, x+w/2, q, s, w+.2, 2+int(g.random() < .5), int(g.integers(99)))
             else: quilt(m, L, P.patch, x, x+w, q, q+.16, s, .035, sag=0, seed=int(g.integers(99))); [craft.pin(m, L.skin(u, L.z(u, v), s, .02), L.skin(u, L.z(u, v), s, .052), .016, P.metal, 'worn', 5, (False, True)) for u in np.linspace(x+.05, x+w-.05, 5) for v in (q+.006, q+.154)]; [craft.bent(m, [L.skin(u, L.z(u, v), s, .042) for u in np.linspace(x, x+w, 5)], .012, .045, P.deck, 'edge', up=Z, arris=0, col=.7) for v in (q+.004, q+.156)]
     return painted(m, L, P, wales) if bands else m
 
@@ -97,12 +97,12 @@ def _skirt(m, P, p, q, z, g):
 
 
 def leaf(P, w=DOOR[0]-.05, h=DOOR[1]-.04, lift=False):
-    """A door of ship's plank, hung at x = 0 and shut along +x, its outside to -y. Straps, a ring and a name."""
+    """A door of ship's plank, hung at x = 0 and shut along +x, its outside to -y. Battens, a ring and a name."""
     m = Mesh(); g = np.random.default_rng(4); n = 4
     for i in range(n): plank(m, (w*(i+.5)/n, 0, 0), (w*(i+.5)/n, 0, h), w/n-.006, .055, P.trim, seed=i, col=g.uniform(.8, 1.05), up=(0, 1, 0))
     for z in (.32, h-.34):
-        craft.member(m, (.0, -.036, z), (w*.86, -.036, z), .012, .075, P.metal, 'strap', arris=.002); craft.turned(m, (.0, -.045, z-.06), Z, [(0, .022), (.12, .022)], P.metal, 'worn', 7); plank(m, (.04, .042, z), (w-.04, .042, z), .035, .15, P.trim, seed=7)
-        for x in (.18, .5, .8): craft.pin(m, (x, -.03, z), (x, -.045, z), .012, P.metal, 'worn', 5, (False, True))
+        plank(m, (.03, -.04, z), (w-.05, -.04, z), .025, .11, P.trim, seed=11, col=.7); craft.turned(m, (.0, -.045, z-.06), Z, [(0, .022), (.12, .022)], P.metal, 'worn', 7); plank(m, (.04, .042, z), (w-.04, .042, z), .035, .15, P.trim, seed=7)
+        for x in (.18, .5, .8): craft.pin(m, (x, -.04, z), (x, -.057, z), .012, P.metal, 'worn', 5, (False, True))
     A = np.linspace(0, math.tau, 11); craft.rope(m, [(w-.15+.055*math.cos(a), -.052-.012*math.cos(a), h*.47+.055*math.sin(a)) for a in A], .008, P.metal, 'worn', 5, tail=False); craft.member(m, (w-.15, -.034, h*.47+.0), (w-.15, -.034, h*.47+.12), .05, .012, P.metal, 'plate', up=(0, 1, 0), arris=.002)
     m.solid((w/2, 0, h/2), (w, .08, h)); return m
 
@@ -352,8 +352,10 @@ def netting(P, quad, sag=.5, floats=True, nx=10, ny=6, seed=0, hem=True):
 def heap_net(P, r=.9, seed=0):
     """A net thrown down in a heap, corks showing."""
     m = Mesh(); g = np.random.default_rng(seed); A = np.linspace(0, math.tau, 15); R = np.linspace(0, 1, 6); H = .42*r*(1-R**1.6)
-    for k in range(2): W = np.array([[(q*r*(1+.16*math.sin(3*a+k+seed))*math.cos(a), q*r*(1+.16*math.sin(3*a+k+seed))*math.sin(a), h*(1-.18*k)*(1+.22*math.sin(5*a+k*2)*min(1, q*2))+.015) for a in A] for q, h in zip(R, H)]); m.grid(NET, W, W[..., :2]*1.7+[.3*k, W[..., 2:3].mean()], .75-.15*k, True, flip=False)
-    for a in g.uniform(0, 6.28, 7): q = g.uniform(.3, .9); craft.turned(m, (q*r*math.cos(a), q*r*math.sin(a), .42*r*(1-q**1.6)*.95), (math.cos(a), math.sin(a), .3), [(0, .03), (.03, .06), (.09, .065), (.12, .04)], SALTW, 'edge', 6, col=1.45)
+    top = lambda q, a, k=0: h_(q)*(1-.18*k)*(1+.22*math.sin(5*a+k*2)*min(1, q*2)); h_ = lambda q: .42*r*(1-q**1.6); rad = lambda a, k=0: r*(1+.16*math.sin(3*a+k+seed))
+    for k in range(2): W = np.array([[(q*rad(a, k)*math.cos(a), q*rad(a, k)*math.sin(a), top(q, a, k)-(.10 if q == 1 else 0)+.012) for a in A] for q in R]); m.grid(NET, W, W[..., :2]*1.7+[.3*k, W[..., 2:3].mean()], .75-.15*k, True, flip=False)
+    W = np.array([[(q*.97*rad(a, 1)*math.cos(a), q*.97*rad(a, 1)*math.sin(a), top(q, a, 1)*.9-(.12 if q == 1 else .012)) for a in A] for q in R]); m.grid(D.mat, W, np.stack((W[..., 0]/D.metres, np.broadcast_to(D.v('tarred', .1+.8*np.linspace(0, 1, 6))[:, None], W.shape[:2])), -1), np.array([.42, .38, .30]), True)          # the wet mass of it under the mesh: a heap, never two sheets in the air
+    for a in g.uniform(0, 6.28, 9): q = g.uniform(.3, .85); z = top(q, a, 0); craft.turned(m, (q*rad(a)*math.cos(a), q*rad(a)*math.sin(a), z-.035), (math.cos(a), math.sin(a), .3), [(0, .03), (.03, .06), (.09, .065), (.12, .04)], SALTW, 'edge', 6, col=1.45)
     return m
 
 
@@ -490,6 +492,7 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, only_in=False):
         for s in (-1, 1):
             q = R(l/2)-.10; x = s*(l/2-.16); H = (box(-DOOR[0]/2, .30, DOOR[0]/2, .30+DOOR[1]) if s > 0 and door else None); disc = Point(0, c).buffer(q, 12); disc = disc.difference(H) if H is not None else disc; ys = np.linspace(-q, q, 13); L_ = []
             hull.boarded(m, disc, lambda s_, h_, o_, x=x, s=s: np.column_stack((np.full(len(s_), x+s*o_), s_, h_)), W, 2*q/12, seed=5+s, col=P.tone, lift=0.)
+            B_ = [(x-s*.13, (q+.05)*math.cos(t), c+(q+.05)*math.sin(t)) for t in np.arange(24)*math.tau/24]; m.poly(TARW.mat, B_ if s > 0 else B_[::-1], [(.2+.1*math.cos(t), float(TARW.v('edge', .5))) for t in np.arange(24)*math.tau/24], .06)          # dark behind the head: no seam lets the sky through
             A = np.linspace(0, math.tau, staves+1); ring = lambda x_, q_: [(x_, q_*math.cos(a), c+q_*math.sin(a)) for a in A]; e0, e1 = (float(W.v('edge', v)) for v in (.2, .8)); U = lambda v: [(a*r/k, v) for a in A]; rim = [ring(x, q+.02), ring(s*l/2, q+.02), ring(s*l/2, R(l/2))]; m.grid(W.mat, rim, [U(e0), U(e1), U(e0)], .7*P.tone, False, back=s > 0)
             if H is not None: frame(m, P, (x+.05, 0, .30), math.pi/2)
             for z in (c-r*.55, c+r*.62): w = math.sqrt(max(q*q-(z-c)**2, .1)); timber(m, (x+s*.05, -w, z), (x+s*.05, w, z), .22, .09, P.trim, seed=2, up=(1, 0, 0)) if s < 0 or z > c+.8 else None

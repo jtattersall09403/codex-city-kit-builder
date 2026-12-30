@@ -64,8 +64,8 @@
 {"id": "freebooters-berth/9-Walk2", "key": "ARGWtWalk2", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the plank street round her bow"}
 {"id": "freebooters-berth/10-HallPorch", "key": "ARGWtHallPorch", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the sail and the threshold before the hall's door"}
 {"id": "freebooters-berth/11-BerthBracket", "key": "ARGWtBerthBracket", "section": "freebooters-berth", "pos": [12565.0, -262.5, 241.5], "turn": -0.0, "scale": 1.0, "what": "BerthBracket"}
-{"id": "freebooters-berth/12-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [11368.0, -553.0, 100.1], "turn": -0.6, "scale": 1.0, "what": "PostLamp"}
-{"id": "freebooters-berth/13-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [13034.0, -560.0, 100.1], "turn": -1.57, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/12-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [11368.0, -553.0, 100.1], "turn": -2.3, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/13-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [13034.0, -560.0, 100.1], "turn": -0.1, "scale": 1.0, "what": "PostLamp"}
 {"id": "freebooters-berth/14-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [13650.0, -469.0, 100.1], "turn": -2.2, "scale": 1.0, "what": "PostLamp"}
 {"id": "freebooters-berth/15-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [11144.0, 350.0, 15.4], "turn": -0.0, "scale": 1.0, "what": "PostLamp"}
 {"id": "freebooters-berth/16-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [14042.0, 315.0, 24.1], "turn": -3.1, "scale": 1.0, "what": "PostLamp"}
@@ -120,38 +120,39 @@
 {"id": "hung-boats/28-HulkSteps", "key": "ARGWtHulkSteps", "section": "hung-boats", "pos": [25398.2, -1599.1, 70.0], "turn": -5.861593, "scale": 1.0, "what": "steps up her side"}
 {"id": "hung-boats/29-HulkLanding", "key": "ARGWtHulkLanding", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "HulkLanding"}
 {"id": "hung-boats/30-HulkBridge", "key": "ARGWtHulkBridge", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "HulkBridge"}
-{"id": "hung-boats/31-LandingLamp", "key": "ARGWtLandingLamp", "section": "hung-boats", "pos": [25700.3, -1815.2, 66.5], "turn": -5.861593, "scale": 1.0, "what": "LandingLamp"}
-{"id": "hung-boats/32-LandingLamp", "key": "ARGWtLandingLamp", "section": "hung-boats", "pos": [25249.0, -252.0, 59.6], "turn": -2.4, "scale": 1.0, "what": "LandingLamp"}
-{"id": "hung-boats/33-HulkChain", "key": "ARGWtHulkChain", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one chain that holds her"}
-{"id": "hung-boats/34-RunBoat", "key": "ARGWtRunBoat", "section": "hung-boats", "pos": [24780.0, -322.0, 53.9], "turn": -1.2, "scale": 1.0, "what": "a run boat drawn up"}
-{"id": "hung-boats/35-RunBoat", "key": "ARGWtRunBoat", "section": "hung-boats", "pos": [24878.0, -1085.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "RunBoat"}
-{"id": "hung-boats/36-CampNet", "key": "ARGWtCampNet", "section": "hung-boats", "pos": [25550.0, 602.0, 71.7], "turn": -0.0, "scale": 1.0, "what": "CampNet"}
-{"id": "hung-boats/37-CampCoil", "key": "ARGWtCampCoil", "section": "hung-boats", "pos": [25046.0, 182.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampCoil"}
-{"id": "hung-boats/38-CampAnchor", "key": "ARGWtCampAnchor", "section": "hung-boats", "pos": [24598.0, -154.0, 49.2], "turn": -0.8, "scale": 1.0, "what": "CampAnchor"}
-{"id": "hung-boats/39-CampShrine", "key": "ARGWtCampShrine", "section": "hung-boats", "pos": [24878.0, 392.0, 66.5], "turn": 1.0, "scale": 1.0, "what": "a board of knotted cords for boats that did not come back"}
-{"id": "hung-boats/40-CampBale0", "key": "ARGWtCampBale0", "section": "hung-boats", "pos": [24892.0, 483.0, 64.4], "turn": -1.4, "scale": 1.0, "what": "CampBale0"}
-{"id": "hung-boats/41-CampBale1", "key": "ARGWtCampBale1", "section": "hung-boats", "pos": [24556.0, 273.0, 64.4], "turn": -0.3, "scale": 1.0, "what": "CampBale1"}
-{"id": "hung-boats/42-CampBale2", "key": "ARGWtCampBale2", "section": "hung-boats", "pos": [25529.0, 532.0, 68.8], "turn": -0.9, "scale": 1.0, "what": "CampBale2"}
-{"id": "hung-boats/43-CampHeap", "key": "ARGWtCampHeap", "section": "hung-boats", "pos": [24794.0, 105.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampHeap"}
-{"id": "hung-boats/44-CampHeap", "key": "ARGWtCampHeap", "section": "hung-boats", "pos": [25662.0, 252.0, 70.9], "turn": -1.0, "scale": 1.0, "what": "CampHeap"}
-{"id": "hung-boats/45-CampCoil", "key": "ARGWtCampCoil", "section": "hung-boats", "pos": [25473.0, 84.0, 66.5], "turn": -0.8, "scale": 1.0, "what": "CampCoil"}
-{"id": "hung-boats/46-SmokeKeg", "key": "ARGWtSmokeKeg", "section": "hung-boats", "pos": [25928.0, 560.0, 73.5], "turn": -0.4, "scale": 1.0, "what": "brine"}
-{"id": "hung-boats/47-SmokeKeg", "key": "ARGWtSmokeKeg", "section": "hung-boats", "pos": [25900.0, 609.0, 73.5], "turn": -1.5, "scale": 1.0, "what": "SmokeKeg"}
-{"id": "hung-boats/48-SmokePot", "key": "ARGWtSmokePot", "section": "hung-boats", "pos": [26292.0, 511.0, 73.5], "turn": -1.0, "scale": 1.0, "what": "a crab pot"}
-{"id": "hung-boats/49-SmokeTub", "key": "ARGWtSmokeTub", "section": "hung-boats", "pos": [25991.0, 511.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "a tub to gut into"}
-{"id": "hung-boats/50-SmokeBranch", "key": "ARGWtSmokeBranch", "section": "hung-boats", "pos": [25942.0, 812.0, 73.5], "turn": -1.1, "scale": 1.0, "what": "wood for the smoke"}
-{"id": "hung-boats/51-Wrack20", "key": "ARGWtWrack20", "section": "hung-boats", "pos": [23660.0, -379.4, 19.5], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/52-Wrack21", "key": "ARGWtWrack21", "section": "hung-boats", "pos": [24220.0, -441.0, 21.4], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/53-Wrack22", "key": "ARGWtWrack22", "section": "hung-boats", "pos": [24780.0, -448.0, 18.0], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/54-Wrack23", "key": "ARGWtWrack23", "section": "hung-boats", "pos": [25340.0, -435.4, 21.9], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/55-Wrack24", "key": "ARGWtWrack24", "section": "hung-boats", "pos": [25900.0, -320.6, 18.1], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/56-Wrack25", "key": "ARGWtWrack25", "section": "hung-boats", "pos": [26460.0, -254.8, 17.7], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/57-Wrack26", "key": "ARGWtWrack26", "section": "hung-boats", "pos": [26880.0, -301.0, 20.2], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
-{"id": "hung-boats/58-CampPot", "key": "ARGWtCampPot", "section": "hung-boats", "pos": [24668.0, 182.0, 66.5], "turn": -0.5, "scale": 1.0, "what": "a crab pot"}
-{"id": "hung-boats/59-CampPot", "key": "ARGWtCampPot", "section": "hung-boats", "pos": [24626.0, 245.0, 66.5], "turn": -1.9, "scale": 1.0, "what": "CampPot"}
-{"id": "hung-boats/60-CampKeg", "key": "ARGWtCampKeg", "section": "hung-boats", "pos": [25543.0, 238.0, 67.9], "turn": -0.6, "scale": 1.0, "what": "an empty cask"}
-{"id": "hung-boats/61-CampLimb", "key": "ARGWtCampLimb", "section": "hung-boats", "pos": [25634.0, -238.0, 44.9], "turn": -2.2, "scale": 1.0, "what": "driftwood"}
-{"id": "hung-boats/62-CampLimb", "key": "ARGWtCampLimb", "section": "hung-boats", "pos": [24290.0, -154.0, 36.6], "turn": -0.4, "scale": 1.0, "what": "CampLimb"}
+{"id": "hung-boats/31-HulkLadder", "key": "ARGWtHulkLadder", "section": "hung-boats", "pos": [25631.2, -1678.3, 70.0], "turn": -5.861593, "scale": 1.0, "what": "the ladder from the planks to her rail"}
+{"id": "hung-boats/32-LandingLamp", "key": "ARGWtLandingLamp", "section": "hung-boats", "pos": [25700.3, -1815.2, 66.5], "turn": -5.861593, "scale": 1.0, "what": "LandingLamp"}
+{"id": "hung-boats/33-LandingLamp", "key": "ARGWtLandingLamp", "section": "hung-boats", "pos": [25249.0, -252.0, 59.6], "turn": -2.4, "scale": 1.0, "what": "LandingLamp"}
+{"id": "hung-boats/34-HulkChain", "key": "ARGWtHulkChain", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one chain that holds her"}
+{"id": "hung-boats/35-RunBoat", "key": "ARGWtRunBoat", "section": "hung-boats", "pos": [24780.0, -322.0, 53.9], "turn": -1.2, "scale": 1.0, "what": "a run boat drawn up"}
+{"id": "hung-boats/36-RunBoat", "key": "ARGWtRunBoat", "section": "hung-boats", "pos": [24878.0, -1085.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "RunBoat"}
+{"id": "hung-boats/37-CampNet", "key": "ARGWtCampNet", "section": "hung-boats", "pos": [25550.0, 602.0, 71.7], "turn": -0.0, "scale": 1.0, "what": "CampNet"}
+{"id": "hung-boats/38-CampCoil", "key": "ARGWtCampCoil", "section": "hung-boats", "pos": [25046.0, 182.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampCoil"}
+{"id": "hung-boats/39-CampAnchor", "key": "ARGWtCampAnchor", "section": "hung-boats", "pos": [24598.0, -154.0, 49.2], "turn": -0.8, "scale": 1.0, "what": "CampAnchor"}
+{"id": "hung-boats/40-CampShrine", "key": "ARGWtCampShrine", "section": "hung-boats", "pos": [24878.0, 392.0, 66.5], "turn": 1.0, "scale": 1.0, "what": "a board of knotted cords for boats that did not come back"}
+{"id": "hung-boats/41-CampBale0", "key": "ARGWtCampBale0", "section": "hung-boats", "pos": [24892.0, 483.0, 64.4], "turn": -1.4, "scale": 1.0, "what": "CampBale0"}
+{"id": "hung-boats/42-CampBale1", "key": "ARGWtCampBale1", "section": "hung-boats", "pos": [24556.0, 273.0, 64.4], "turn": -0.3, "scale": 1.0, "what": "CampBale1"}
+{"id": "hung-boats/43-CampBale2", "key": "ARGWtCampBale2", "section": "hung-boats", "pos": [25529.0, 532.0, 68.8], "turn": -0.9, "scale": 1.0, "what": "CampBale2"}
+{"id": "hung-boats/44-CampHeap", "key": "ARGWtCampHeap", "section": "hung-boats", "pos": [24794.0, 105.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampHeap"}
+{"id": "hung-boats/45-CampHeap", "key": "ARGWtCampHeap", "section": "hung-boats", "pos": [25662.0, 252.0, 70.9], "turn": -1.0, "scale": 1.0, "what": "CampHeap"}
+{"id": "hung-boats/46-CampCoil", "key": "ARGWtCampCoil", "section": "hung-boats", "pos": [25473.0, 84.0, 66.5], "turn": -0.8, "scale": 1.0, "what": "CampCoil"}
+{"id": "hung-boats/47-SmokeKeg", "key": "ARGWtSmokeKeg", "section": "hung-boats", "pos": [25928.0, 560.0, 73.5], "turn": -0.4, "scale": 1.0, "what": "brine"}
+{"id": "hung-boats/48-SmokeKeg", "key": "ARGWtSmokeKeg", "section": "hung-boats", "pos": [25900.0, 609.0, 73.5], "turn": -1.5, "scale": 1.0, "what": "SmokeKeg"}
+{"id": "hung-boats/49-SmokePot", "key": "ARGWtSmokePot", "section": "hung-boats", "pos": [26292.0, 511.0, 73.5], "turn": -1.0, "scale": 1.0, "what": "a crab pot"}
+{"id": "hung-boats/50-SmokeTub", "key": "ARGWtSmokeTub", "section": "hung-boats", "pos": [25991.0, 511.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "a tub to gut into"}
+{"id": "hung-boats/51-SmokeBranch", "key": "ARGWtSmokeBranch", "section": "hung-boats", "pos": [25942.0, 812.0, 73.5], "turn": -1.1, "scale": 1.0, "what": "wood for the smoke"}
+{"id": "hung-boats/52-Wrack20", "key": "ARGWtWrack20", "section": "hung-boats", "pos": [23660.0, -379.4, 19.5], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/53-Wrack21", "key": "ARGWtWrack21", "section": "hung-boats", "pos": [24220.0, -441.0, 21.4], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/54-Wrack22", "key": "ARGWtWrack22", "section": "hung-boats", "pos": [24780.0, -448.0, 18.0], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/55-Wrack23", "key": "ARGWtWrack23", "section": "hung-boats", "pos": [25340.0, -435.4, 21.9], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/56-Wrack24", "key": "ARGWtWrack24", "section": "hung-boats", "pos": [25900.0, -320.6, 18.1], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/57-Wrack25", "key": "ARGWtWrack25", "section": "hung-boats", "pos": [26460.0, -254.8, 17.7], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/58-Wrack26", "key": "ARGWtWrack26", "section": "hung-boats", "pos": [26880.0, -301.0, 20.2], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed and sticks"}
+{"id": "hung-boats/59-CampPot", "key": "ARGWtCampPot", "section": "hung-boats", "pos": [24668.0, 182.0, 66.5], "turn": -0.5, "scale": 1.0, "what": "a crab pot"}
+{"id": "hung-boats/60-CampPot", "key": "ARGWtCampPot", "section": "hung-boats", "pos": [24626.0, 245.0, 66.5], "turn": -1.9, "scale": 1.0, "what": "CampPot"}
+{"id": "hung-boats/61-CampKeg", "key": "ARGWtCampKeg", "section": "hung-boats", "pos": [25543.0, 238.0, 67.9], "turn": -0.6, "scale": 1.0, "what": "an empty cask"}
+{"id": "hung-boats/62-CampLimb", "key": "ARGWtCampLimb", "section": "hung-boats", "pos": [25634.0, -238.0, 44.9], "turn": -2.2, "scale": 1.0, "what": "driftwood"}
+{"id": "hung-boats/63-CampLimb", "key": "ARGWtCampLimb", "section": "hung-boats", "pos": [24290.0, -154.0, 36.6], "turn": -0.4, "scale": 1.0, "what": "CampLimb"}
 {"id": "sawn-street/0-StoreLength", "key": "ARGWtStoreLength", "section": "sawn-street", "pos": [37800.0, 0.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "the waist of the ship, a house the full width of her"}
 {"id": "sawn-street/1-StoreLeaf", "key": "ARGWtStoreLeaf", "section": "sawn-street", "pos": [38138.1, -38.5, 165.9], "turn": -1.570796, "scale": 1.0, "what": "the store's door in the sawn face"}
 {"id": "sawn-street/2-StoreSteps", "key": "ARGWtStoreSteps", "section": "sawn-street", "pos": [38227.0, 0.0, 112.0], "turn": -3.141593, "scale": 1.0, "what": "steps up from the street"}

@@ -6,12 +6,12 @@
   "freebooters-berth-2.jpg"
  ],
  "renders_sha": [
-  "dc7539fd4cc2edf34d52baeec5770663434b79f4ccb0c7dacb24961255d2983c",
-  "902f552e40679d487492cb7c8800da826061fc30653028297cbcada4f7d3f980"
+  "188c8d495433ed3ff85a337841b79bb9f505f3dccd2d66c7d35209227597bd97",
+  "3f9a9db22270096320463554ec7c7f529168f12af968b83cd3f8c3ebcb8fc53c"
  ],
  "whole": {
-  "says": "Ours has the whole ship, gallery, jetty, rigging and boats. Study is richer in hull relief and red strake, carving, furled canvas, glazing, rigging density and the mud bank and weed under the jetty; our upper hull reads as one dark flat plank wall.",
-  "score": 68
+  "says": "Ship, gallery, jetty, stair and awning all stand; study is richer in carving, hull wear and paint, rigging and dressing along the hull and jetty; our sail rags read as flat orange blades",
+  "score": 70
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.4
    ],
    "render": 1,
-   "there": "stern crest with scroll hooks, shells, pegs, lantern, name board",
-   "says": "study richer in carving: ours are sparse separate hooks and flat fan shells, pegs thin",
-   "score": 68
+   "there": "crest with separate flat scroll hooks and flat shells, pegs, name board, lantern",
+   "says": "study richer: joined painted scrollwork in relief with a frame; ours loose flat cut-outs on bare planks",
+   "score": 52
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.6
    ],
    "render": 1,
-   "there": "upper hull planking, mast, shrouds, jagged striped sail ends",
-   "says": "study richer: rail cap, channel with deadeyes, ropes; ours a plain plank wall, sail tails are flat pointed blades",
-   "score": 55
+   "there": "dark planked side, mast, ratlines, hanging flat orange strips",
+   "says": "study richer: rail cap, channel with deadeyes, ropes, furled canvas; ours has a bare top edge and no depth, the strips are flat blades",
+   "score": 48
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.8
    ],
    "render": 1,
-   "there": "mast with coopered top, yard with striped furled sail, stays",
-   "says": "study richer in furled canvas folds and rigging lines; ours a smooth striped sausage, few stays",
+   "there": "mast, coopered top, one yard with striped furled sail, ratlines",
+   "says": "study richer in stays, blocks and draped sail; ours sail is a plain banded tube",
    "score": 70
   },
   {
@@ -61,8 +61,8 @@
    "shows": "sky only",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: the square holds only sky",
+   "there": "none",
+   "says": "sky, far trees or water only; not counted",
    "score": null
   },
   {
@@ -75,9 +75,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stern windows, railed gallery on curved brackets, lower windows",
-   "says": "study richer: carved window posts, fine glazing bars, warm glass; ours flat cream panes with few bars",
-   "score": 72
+   "there": "lit windows, open rail gallery on brackets, lower windows",
+   "says": "study richer: carved figure posts, turned balusters, small leaded panes with depth; ours flat bright panes and stick rail",
+   "score": 58
   },
   {
    "square": "B2",
@@ -89,9 +89,9 @@
     7
    ],
    "render": 1,
-   "there": "dark hull side, lantern post, shore braces, hung fenders, small ports, cask",
-   "says": "study richer: red strake, rope-net fenders, port lids, traps, weed; ours very dark, fenders smooth pale turnings",
-   "score": 55
+   "there": "dark hull side, smooth buoys on cords, lantern post, braces, casks, small ports",
+   "says": "study richer: red strake, netted fenders, port lids, traps, weed; ours reads as one dark flat wall with little wear",
+   "score": 50
   },
   {
    "square": "B3",
@@ -103,17 +103,17 @@
     7.8
    ],
    "render": 2,
-   "there": "awning over lit door, stair up the hull, washing line, rails, lanterns",
-   "says": "study slightly richer: port lids, casks by the door, stair landing tower; ours hull above is flat",
-   "score": 74
+   "there": "striped awning, lit door and windows, stair up hull, washing, rails, rope coils, lanterns",
+   "says": "nearly as full; study richer in casks at the foot, stair platform framing and hull trim",
+   "score": 80
   },
   {
    "square": "B4",
    "shows": "far trees and water",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: only far trees and water",
+   "there": "none",
+   "says": "sky, far trees or water only; not counted",
    "score": null
   },
   {
@@ -126,9 +126,9 @@
     10
    ],
    "render": 1,
-   "there": "jetty corner: planks, braced piles, rope rail",
-   "says": "planks and braces nearly as good; no crate or sack, bare sand with no mud or debris under",
-   "score": 83
+   "there": "plank decking, braced piles, rope rail",
+   "says": "boards, braces and rope well made; study has weathering, gaps, crate and sack corner and mud; ours piles are smoother and the corner is bare",
+   "score": 80
   },
   {
    "square": "C2",
@@ -140,9 +140,9 @@
     9.3
    ],
    "render": 1,
-   "there": "jetty walk with planks, braces, rope rail, casks",
-   "says": "planks and joinery close; no weed or wet wear on hull and piles",
-   "score": 84
+   "there": "plank walk, joists, pegged braces, rope rail, casks",
+   "says": "close; study has wetter darker wear and weed on the hull behind",
+   "score": 86
   },
   {
    "square": "C3",
@@ -154,19 +154,19 @@
     8.8
    ],
    "render": 1,
-   "there": "two rowing boats, chained piles, jetty",
-   "says": "study richer: clinker strakes, thwarts, barnacles, mud bank with debris; ours thin dark shells, bare bank",
-   "score": 58
+   "there": "two boats, chained posts, jetty piles, plain mud",
+   "says": "study richer: clinker boat with ribs and thwarts, barnacled pile, debris on bank; ours boat floor is thin and see-through, bank bare",
+   "score": 62
   },
   {
    "square": "C4",
    "shows": "water only, edge of a boat",
    "ours": null,
    "render": 1,
-   "there": "nothing",
-   "says": "not counted: only water and the edge of a boat counted in C3",
+   "there": "none",
+   "says": "sky, far trees or water only; not counted",
    "score": null
   }
  ],
- "whole_sha": "dc3bb25a317a0803d701c429bf1f91bcfc845ec945070c0962ff46ddbb6a6a04"
+ "whole_sha": "cf09d8ae370606631f264f67909f57dfd2f36fbc56b2f6e3e05c176e2353ae74"
 }

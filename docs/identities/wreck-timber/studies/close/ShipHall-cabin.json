@@ -5,11 +5,11 @@
   "freebooters-berth-7.jpg"
  ],
  "renders_sha": [
-  "2e9d2ee51043123e76a96e0779efe0952cfb36058076dbac26b46dc417f7889e"
+  "7e866ebca86f8e737d3768acd5170d9d6952e4b5e0f8a09bacff1a9a842291ed"
  ],
  "whole": {
-  "says": "Study richer: turned columns, cushioned window seat, stocked bookcase, carved cupboard, iron-bound chests, even dark timber. Ours has the beams, stern windows, table and lantern, but speckled grain, scaly red panels, thin shelves and much bare floor.",
-  "score": 60
+  "says": "Ceiling, great beam, posts and knees close to the study. Study richer: turned columns, cushioned stern seat, full book shelf, carved work, riveted iron. Ours has bare shelves and floor room, pale raw furniture and a pale slab of light on the ceiling",
+  "score": 66
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.5
    ],
    "render": 1,
-   "there": "ceiling planks, great beam with strap and one stud",
-   "says": "Ours: grain is coarse speckle, beam face shows a repeating checker of blocks, strap is flat with one bright stud.",
-   "score": 70
+   "there": "dark planked ceiling, great beam, iron strap",
+   "says": "nearly on a par; study strap has two round rivets and more beam relief, ours one small faceted stud and coarser streaked grain",
+   "score": 82
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ceiling planks, seams, beam, strap",
-   "says": "Ours: speckled streaky grain, less warm depth; seams sound.",
-   "score": 72
+   "there": "broad planks with open seams over a beam, strap",
+   "says": "on a par in seams and beam; ours grain streakier and paler",
+   "score": 85
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.5
    ],
    "render": 1,
-   "there": "ceiling planks over beam with a hard-edged pale patch",
-   "says": "Ours: a sharp-edged pale polygon across the planks reads as a fault; grain coarse.",
-   "score": 66
+   "there": "planks, seams, beam",
+   "says": "a hard-edged pale quadrilateral lies across the planks like a glitch; no strap seen on the beam here",
+   "score": 68
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.5
    ],
    "render": 1,
-   "there": "broad ceiling planks with seams and grain",
-   "says": "Ours nearly as rich; grain thinner and more repetitive.",
-   "score": 80
+   "there": "planks with seams over a beam",
+   "says": "very close; ours seams even and ruled, grain repeats",
+   "score": 86
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.5
    ],
    "render": 1,
-   "there": "posts, knees, plank wall, strap, curtain, jar",
-   "says": "Forms match the study closely; ours lacks weathered red planking and edge wear, beam has blocky repeat, grain noisy.",
-   "score": 74
+   "there": "hewn posts, curved knees, red and green planking, strap",
+   "says": "joinery as good; study richer in flaking red paint and plank relief, riveted straps; ours paint muddy",
+   "score": 80
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stern windows, plain plank bench, curtain, table with rolls, bare pole stand",
-   "says": "Study: turned columns, moulded frames, cushioned seat with drawer fronts. Ours: flat mullions, no columns, bare bench, flat curtain.",
-   "score": 50
+   "there": "stern lights, red curtains, window bench, table",
+   "says": "study richer: turned columns between lights, cushioned seat, deep frames; ours flat frames, bare plank bench, pale blank panes",
+   "score": 58
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "chart table, lantern on rope, rolls, box bed, curtain",
-   "says": "Study: carved shrine, gathered curtain, iron lantern detail. Ours: plain lantern box, flat curtain, bare bed, no shrine.",
-   "score": 57
+   "there": "lantern on a chain, curtain, box bed, table",
+   "says": "lantern, curtain and bed are built; study richer: iron scrollwork on the lantern, carved shrine, carved chest; ours plain bed rails, no shrine",
+   "score": 64
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7
    ],
    "render": 1,
-   "there": "thin open shelves with two jars and two rolls, red scaly panels",
-   "says": "Study: stocked bookcase with rails, iron-bound chest, carved cupboard. Ours: sticks for shelves, near empty, panel texture reads as scales.",
-   "score": 40
+   "there": "bracketed shelf boards on posts over red panels",
+   "says": "study richer: carved, full shelves; ours thin rails, three pale sacks and a candle, mostly empty; panels below flat",
+   "score": 48
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "plank shelves, dark lumpy block with sacks, wall panels",
-   "says": "Study: iron-strapped chest with rope handle. Ours: shelves ok, the block is a formless rough slab; chest itself stand-in, not counted.",
-   "score": 52
+   "there": "plank shelves, posts, red planking; the counter and sacks are stand-ins",
+   "says": "study richer: corner packed with iron-bound chests; ours thin shelves, one plain block, nothing banded or fitted",
+   "score": 58
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "floor boards, table legs, stacked small crates",
-   "says": "Ours: boards present but grain speckled, white glints along seams, less wear and relief.",
-   "score": 68
+   "there": "dark floor boards, table leg",
+   "says": "study richer: broad worn boards with relief and lamp pool; ours narrower grain noisy, white speckle along a seam",
+   "score": 78
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "stool and flat rug on floor",
-   "says": "Not counted: stool and woven rug, both stand-ins, fill the square.",
-   "score": null
+   "there": "floor boards; stool and rug are stand-ins",
+   "says": "boards near the study; ours flatter, grain noisy, less wear",
+   "score": 80
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9
    ],
    "render": 1,
-   "there": "floor, pale plain bench with an iron hook, wall panels",
-   "says": "Study: iron-bound chest and carved panelled cupboard. Ours: plain plank box, no carving or ironwork, hooked rod floats across it.",
-   "score": 45
+   "there": "floor, red wall panels, posts, a pale box bench",
+   "says": "study corner is filled with chest and carved cupboard; ours floor good but a pale raw box with a bent rod reads unfinished",
+   "score": 68
   }
  ],
- "whole_sha": "14e4f95484ee6a3f488b59d1e8d045f6152a61b83e260b3ee60a13e836d88aca"
+ "whole_sha": "6b00308e833ae6c3412b455359232672219810fbf371552c3d06be1039038bd5"
 }

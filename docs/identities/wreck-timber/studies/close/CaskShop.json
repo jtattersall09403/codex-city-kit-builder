@@ -5,11 +5,11 @@
   "keel-beach-7.jpg"
  ],
  "renders_sha": [
-  "c13e2994e7f02be07c30bf765105ff8fe5f72f07ed9270dddd6773e4b8206dca"
+  "7f2cbc8fcfc7b6cfb72d51212ece0f9a6be5d3fb46ff5e4b5d35f7f2fd5a528f"
  ],
  "whole": {
-  "says": "hoops, kegged counter and name board built; study far richer: porthole, curtain, bed corner, stacked crates, full pegs and shelves, deep pitted wine-dark wood; ours streaked flat planks, pale upper vault, bare floor and end wall",
-  "score": 66
+  "says": "the study is far richer: relief-cut planks, forged hoops, a bed nook with porthole and curtain and goods on every wall; ours has flat printed boards, a bare rack in front of the back wall and an empty floor",
+  "score": 55
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     4
    ],
    "render": 1,
-   "there": "riveted hoops, plank shelf frame, bottles, cork floats",
-   "says": "study richer: deep pitted planks, rusty thick hoop, hung lantern, bracketed shelf; ours flat streaked planks, thin frame, no lantern",
-   "score": 68
+   "there": "shelf board and frame on the planked hull with two hoop arcs, bottle stand-ins",
+   "says": "study richer: bracketed shelf, hanging lantern on a ring, pitted relief and rusted hoop; ours has a plain square-slat rack, flat printed boards and no lantern",
+   "score": 50
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "lantern on chain, end planking, name board",
-   "says": "lantern on a par; no net or rope coil, no curved rim or rail on the end, planks a flat bleached print",
-   "score": 62
+   "there": "lit hanging lantern, flat planked end wall, name board",
+   "says": "study richer: curved end rim, rail, net on pegs and rope coil; ours lantern is well made but the end wall is a flat print with no rim or rail",
+   "score": 50
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     5.6
    ],
    "render": 1,
-   "there": "rope coils on peg rail, net with floats, two ribs",
-   "says": "rope good; study fuller: fish rail, shelf, rusty riveted hoop; ours ribs thin and net flat",
-   "score": 70
+   "there": "peg rail with two rope coils and a hanging net between hoops",
+   "says": "study richer: hung goods, a stocked bracket shelf and a long loose coil; ours coils are stiff small rings and the net is a flat card",
+   "score": 55
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.4
    ],
    "render": 1,
-   "there": "peg rail, rope coil, net, rib",
-   "says": "study richer in plank relief, hoop rust and hung goods; ours smooth planks with stretched grain",
-   "score": 68
+   "there": "peg rail with rope coil and net on planks, riveted hoop",
+   "says": "study richer in plank relief, forged pegs and hung goods; ours boards are flat print and the hoop thin and plain",
+   "score": 65
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.2
    ],
    "render": 1,
-   "there": "open ladder shelf, net and floats",
-   "says": "study richer: bracketed shelves with folded goods, filled net bag; ours a crude ladder frame, mostly bare",
-   "score": 62
+   "there": "crude shelf rack with pale stand-ins, hoop and flat net",
+   "says": "study richer: bracketed shelves neatly filled, a full net bag and fish; ours rack is square slats and the net a flat diamond sheet",
+   "score": 50
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.2
    ],
    "render": 1,
-   "there": "tall shelf unit, sliver of bunk behind it",
-   "says": "study far richer: bed, braced crates, porthole, keg; ours a plain shelf hides the bunk, no porthole, bare end wall",
-   "score": 45
+   "there": "a tall near-empty shelf unit before the back wall, bed barely showing behind it, counter edge",
+   "says": "study far richer: made bed, pillow and blanket, braced crates, chest, porthole, curtain; ours has almost none of the nook and the rack hides it",
+   "score": 30
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.4
    ],
    "render": 1,
-   "there": "counter on kegs, shelf rack, lanterns",
-   "says": "study richer: gathered curtain, three filled bracketed shelves; ours no curtain, open thin rack",
-   "score": 58
+   "there": "counter on two casks with stand-ins and a slat rack behind, hanging lanterns",
+   "says": "study richer: three bracketed shelves and a hung curtain; ours rack is bare sticks, no curtain; counter itself is fair",
+   "score": 55
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.6
    ],
    "render": 1,
-   "there": "rib and hull planking",
-   "says": "study's planks pitted and ridged, hoop broad and rusty; ours flat streaks, hoop thin with few rivets",
-   "score": 70
+   "there": "planking, hoop with rivets, a rack upright and net edge",
+   "says": "study richer: deeply pitted boards with seams and a broad rusted hoop; ours grain is printed with no relief and the seam is a drawn line",
+   "score": 65
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "planks, rib, shelf foot, basket",
-   "says": "study's wood darker and deeply worn; ours noisy streaked grain, plain shelf posts",
-   "score": 68
+   "there": "rack boards and post over the hoop and dark floor, basket top",
+   "says": "study richer in pitted planking and a corded parcel; ours boards are plain slabs and the lower wall is murky",
+   "score": 60
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "bare plank floor and rib foot",
-   "says": "sack, chest and mat are stand-ins, but study's corner is full and ours empty",
+   "there": "bare plank floor with a hoop end",
+   "says": "study fuller: sack, chest and mat corner the room; ours floor is empty and its boards flat with printed nail dots",
    "score": 45
   },
   {
@@ -162,9 +162,9 @@
     8.7
    ],
    "render": 1,
-   "there": "two hooped casks with name board",
-   "says": "close: casks, hoops and board built; ours staves read as noisy stripes with less depth, hoops thin",
-   "score": 85
+   "there": "two hooped staved casks with chains and the name board, floor, a jar",
+   "says": "study richer: rounder staves with edges, iron hoops with depth, a worn carved board; ours staves are streaked print and the hoops thin bands",
+   "score": 70
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "dark planking",
-   "says": "study richer: ridges, pits, knots, tone changes; ours flat with printed grain",
-   "score": 68
+   "there": "planking with a hoop and a rack upright, shadows",
+   "says": "study richer in pits, knots and seams; ours is flat grain print, very dark",
+   "score": 65
   }
  ],
- "whole_sha": "753640638df0f0c039d3927c90bf006e8cc93749423dcef76f04409dcd1661cd"
+ "whole_sha": "dd60b0ee19d4189b05ca2762353822d3fef6b97c226c853effdbfb044cd7bcb0"
 }

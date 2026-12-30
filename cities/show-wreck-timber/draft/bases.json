@@ -257,10 +257,10 @@
   "obnd": [
    -66,
    -71,
-   1,
+   -9,
    72,
    63,
-   28
+   29
   ]
  },
  "ARGWtCoil": {
@@ -306,8 +306,8 @@
    358,
    -46,
    299,
-   1093,
-   463,
+   1130,
+   457,
    484
   ]
  },
@@ -1419,6 +1419,18 @@
   "model": "Argonia\\WreckTimber\\ARGWtCabinLamp.nif",
   "sig": "STAT",
   "obnd": [
+   -11,
+   -11,
+   -51,
+   11,
+   11,
+   10
+  ]
+ },
+ "ARGWtFenceLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtFenceLamp.nif",
+  "sig": "STAT",
+  "obnd": [
    -13,
    -13,
    -78,
@@ -1804,10 +1816,10 @@
   "sig": "STAT",
   "obnd": [
    -461,
-   -164,
+   -167,
    111,
    457,
-   167,
+   165,
    425
   ]
  },
@@ -1991,6 +2003,18 @@
    187
   ]
  },
+ "ARGWtHulkLadder": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -10,
+   -3,
+   26,
+   59,
+   173
+  ]
+ },
  "ARGWtLandingLamp": {
   "model": "Argonia\\WreckTimber\\ARGWtLandingLamp.nif",
   "sig": "STAT",
@@ -2033,7 +2057,7 @@
   "obnd": [
    -79,
    -68,
-   1,
+   -9,
    74,
    79,
    31
@@ -2117,7 +2141,7 @@
   "obnd": [
    -76,
    -88,
-   1,
+   -9,
    90,
    84,
    34
@@ -3460,10 +3484,10 @@
   "sig": "STAT",
   "obnd": [
    -1040,
-   -297,
+   -302,
    -110,
    531,
-   351,
+   354,
    554
   ]
  },

@@ -1838,7 +1838,7 @@
    "at": [
     -11.0,
     0.0,
-    4.762
+    5.1
    ],
    "light": true,
    "id": "cabin-lamp-0-1",
@@ -2510,8 +2510,8 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/39-CabinLamp",
-   "mesh": "ARGWtCabinLamp",
+   "id": "freebooters-berth/ShipHall/39-FenceLamp",
+   "mesh": "ARGWtFenceLamp",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -2524,8 +2524,8 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/40-CabinLamp",
-   "mesh": "ARGWtCabinLamp",
+   "id": "freebooters-berth/ShipHall/40-FenceLamp",
+   "mesh": "ARGWtFenceLamp",
    "type": "STAT",
    "slot": null,
    "position": [

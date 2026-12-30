@@ -6,12 +6,12 @@
   "broken-ship-8.jpg"
  ],
  "renders_sha": [
-  "de7a408d850e82015ef0d4eee4ce823a1fbada1e2f0a9ad2946d3aa2cc406102",
-  "3e0cc38c342343c6250ed73129bce39adb58cbdcc76b6a562ac0dc800a2e143e"
+  "48df6ed278811263441ae6f38bf63f432fb6f062b07010c2a93b37101875e461",
+  "6b82cbb9f8404a79f482e3666e2d323fdda006b3be7170f24e651e9e94a7b984"
  ],
  "whole": {
-  "says": "same hold with ribs, crossed beams and sand, well built; study richer: broken deck over water, hammock and lantern, sacks, jars, rope, weed and shells; ours intact floor, flat white slots for holes, only casks and crates",
-  "score": 71
+  "says": "ribs, beams, bulkhead and sand as well built; study has a broken deck over water, hammock, lit lantern, moss and wet grime; ours deck is whole, ropes bare, windows glare",
+  "score": 78
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "ribs, plank slots with daylight, fallen beam, a few blades",
-   "says": "lost-plank slots are flat white bands with straight or spike edges; hung weed scant, no iron ring or sling",
-   "score": 66
+   "there": "ribs, planks, window gaps, leaning beam",
+   "says": "timber equal; hardly any hanging moss, gaps glare flat white with a sharp spike shard",
+   "score": 82
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     5.6
    ],
    "render": 2,
-   "there": "hung net with floats on rope, planks, slots",
-   "says": "study richer: sagging hammock with cords and eyes, lantern, weed; ours thin open mesh, pale cord, no torn cloth or iron eyes",
-   "score": 56
+   "there": "hung net with floats and rope",
+   "says": "no hammock or lantern here; net is clean, new-looking, little moss",
+   "score": 68
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "pale ropes hung before end wall, beam",
-   "says": "ropes clean and pale with knob ends, no chain weight or hung weed and moss",
-   "score": 62
+   "there": "hung ropes on bulkhead",
+   "says": "smooth evenly hung cords with drop ends, no moss, vines or rot",
+   "score": 65
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.3
    ],
    "render": 1,
-   "there": "knee, beam, net, lost-plank gap",
-   "says": "knee and timbers equal; gap edge flat white, no splinter",
-   "score": 79
+   "there": "knee brace, planks, net line",
+   "says": "brace and planks as rich; no looped ropes or moss",
+   "score": 90
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "ribs, planked side, small cask",
-   "says": "ribs and planks smoother, crushed under heavy shadow; weed flat tan strips",
-   "score": 75
+   "there": "curved ribs and hull planks, weed, sand edge",
+   "says": "ribs as good; very dark, plank face smoother, weed flat strips",
+   "score": 85
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "crossed fallen beams over crates",
-   "says": "beams good but flat-ended with no splinter; no sacks, jars or rope coil beneath",
-   "score": 70
+   "there": "crossed fallen beams, crates",
+   "says": "beams as rich; no rope coil or loose debris under them",
+   "score": 85
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     8
    ],
    "render": 1,
-   "there": "casks and crates, stand-ins",
-   "says": "mostly stand-ins (casks, crates)",
+   "there": "casks and crates",
+   "says": "not counted: crop is almost all stand-in casks and crates",
    "score": null
   },
   {
@@ -122,9 +122,9 @@
     7.6
    ],
    "render": 1,
-   "there": "ribs, planked side, gap",
-   "says": "ribs good; planks ruled with white seam lines, no ragged splintered hole",
-   "score": 72
+   "there": "ribs and hull planks",
+   "says": "ribs good; planks ruled and smoother, less split and weathered",
+   "score": 85
   },
   {
    "square": "C1",
@@ -136,8 +136,8 @@
     10
    ],
    "render": 1,
-   "there": "rippled sand, flat blades, net edge",
-   "says": "sand ripples good; weed is flat angular strips, no shells or pebbles",
+   "there": "sand with weed strands",
+   "says": "sand ripple good; weed is flat angular blades, no shells or small litter",
    "score": 65
   },
   {
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "intact floor, net, faceted floats, a plank",
-   "says": "study richer: broken deck over water with split ends; ours whole floor, faceted floats, flat lattice net",
-   "score": 52
+   "there": "whole plank deck, net with floats",
+   "says": "no broken planks or water hole; flat deck with a net of thin lines",
+   "score": 50
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "floor and loose planks among stand-in casks",
-   "says": "built floor and boards square-cut, no broken deck edge, sacks or chock; casks not counted for make",
-   "score": 66
+   "there": "deck planks, stand-in casks and crates",
+   "says": "deck planks good; no hole, water or wet sheen",
+   "score": 75
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "ribs, floor, stand-in crate",
-   "says": "ribs and deck close; a little less depth and wear",
-   "score": 83
+   "there": "rib and deck planks, stand-in crates",
+   "says": "rib and planks as rich, a little smoother",
+   "score": 88
   }
  ],
- "whole_sha": "3e73178616c5bfc11a7c278ef86569e139383fa6e930ff4ce2f8749bc62e0a31"
+ "whole_sha": "d56b3e5f3f5e8c3c61e24b77fe590346c9501466daa6dd8f879fc494a7cd39a8"
 }

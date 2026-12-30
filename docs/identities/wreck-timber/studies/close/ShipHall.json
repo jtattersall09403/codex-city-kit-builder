@@ -6,12 +6,12 @@
   "freebooters-berth-6.jpg"
  ],
  "renders_sha": [
-  "837b94ce6f7b29ab959576358fce388c6c45708d0f6e19af1679bf3154d104f2",
-  "4dca17b6b63f4c199af1898d2a51db8c79897cb93e4881c69223e40592378457"
+  "88b52af98aa5db0e64c80ec45fec90f19ccc5eb75f9b8dbed1d84351427f5626",
+  "47d2f6e08e282b8ed12f7f975902ce3aa9137131f9f960a40da0e1dbb6f8f681"
  ],
  "whole": {
-  "says": "same hall, well framed; study richer: warm candle pools, striped bunk curtains, hung nets and end-wall fittings; ours plain end wall, paper-white lamps and windows, flat sails, streaky grain",
-  "score": 73
+  "says": "hull structure, cabin front, grating and lamps as well built; study richer in canvas cloth, dressed end wall, filled tables and grime; ours end wall is a dark void and the sail flat",
+  "score": 78
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "planked wall, beam, curved knee, stove pipe, hung herbs",
-   "says": "equal build; ours grain streaky and red-banded, knee has no bolt or clean edge",
-   "score": 84
+   "there": "planks, beam, knee, stove pipe, hung herbs",
+   "says": "equal build; no knee bolt, red plank stripes",
+   "score": 92
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "hanging lantern, plain awning",
-   "says": "study richer: candle in clear glass, woven sail with rope hem; ours flat glowing cards with stuck dashes, smooth untextured sail",
-   "score": 64
+   "there": "iron lantern on rope, canopy",
+   "says": "lantern panes blown white with flat chevron bars, no flame; canopy smooth with no weave, rope or folds",
+   "score": 72
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "sails overhead, hung lamp, pale blocky strip",
-   "says": "study richer: rope-hemmed burlap, skylight; ours flat untextured sheets, pale blocky strip and block (cage lamp left out)",
-   "score": 53
+   "there": "sail canopy, striped awning, deckhead, hung lamp chain",
+   "says": "canvas is a flat untextured sheet, no roped edge or stitching; blocky pixelated hanging strip",
+   "score": 48
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4
    ],
    "render": 1,
-   "there": "upper planks, braces, two name boards",
-   "says": "boards and lettering equal; planks paler and a little flatter",
-   "score": 90
+   "there": "name boards on plank front, knees",
+   "says": "boards, lettering and knees as rich",
+   "score": 94
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.2
    ],
    "render": 1,
-   "there": "curved rib, wall, stove and pipe, hung coil and net",
-   "says": "stove and pipe close; stove less detailed in a glow, planks streaked red",
-   "score": 85
+   "there": "rib, planks, stove and pipe, rope coil, net",
+   "says": "stove and hull equal, plainer stove trim",
+   "score": 92
   },
   {
    "square": "B2",
@@ -94,8 +94,8 @@
     7
    ],
    "render": 1,
-   "there": "wall and ribs, shelf, post; tables, ware and casks are stand-ins",
-   "says": "built wall and ribs: study richer in hung cords, lamp and relief; ours dark streaked wall, pale white windows, thin hangings",
+   "there": "shelf unit with ware, casks, table (stand-ins), hull",
+   "says": "built shelves and hull good; shelf thinner and dark, tables less full, windows are bare white holes",
    "score": 72
   },
   {
@@ -108,9 +108,9 @@
     7
    ],
    "render": 1,
-   "there": "end wall, lettering, bunks with curtains",
-   "says": "study richer: nets with floats, figurehead, chart, blades, plaid gathered curtains, bedding; ours bare dark wall, thin flat curtain strips, plain box bunks",
-   "score": 50
+   "there": "end wall with sign, bunks, curtains, baskets",
+   "says": "study wall hung with nets, floats, map, blades, figurehead, hammock; ours nearly black and bare, curtains thin strips",
+   "score": 45
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     8.2
    ],
    "render": 1,
-   "there": "door, framed lattice window",
-   "says": "frames good; door has no iron straps or studs; lattice coarse, flat white, no depth",
-   "score": 69
+   "there": "plank door and paper lattice window",
+   "says": "frame equal; door lacks iron straps and studs, lattice coarse and flat, glare",
+   "score": 80
   },
   {
    "square": "C1",
@@ -136,8 +136,8 @@
     10
    ],
    "render": 1,
-   "there": "long table and loose ware, stand-ins",
-   "says": "mostly stand-ins: long table and loose ware",
+   "there": "long table, bread and bowls",
+   "says": "not counted: long table and all ware are stand-ins",
    "score": null
   },
   {
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "floor under stand-in table and stools",
-   "says": "built floor only: study has strewn litter and a mat; ours clean flat floor with hard round light patch",
-   "score": 74
+   "there": "table and stools (stand-ins), plank floor",
+   "says": "built floor planks good; no strewn straw, a hard round light blot on floor",
+   "score": 80
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "grating, planks, rug",
-   "says": "grating as good; floor equal in boards, no litter",
-   "score": 89
+   "there": "floor grating, planks, mat",
+   "says": "grating and planks as rich; no straw or wear litter",
+   "score": 90
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "window sill and wall, a crate where study has barrel and stool",
-   "says": "sill and frame built well; streaked planks; one crate where study has barrel and stool",
-   "score": 66
+   "there": "window sill and cabin front, jar and cask (stand-ins)",
+   "says": "sill and boards well built; flatter, over-bright",
+   "score": 88
   }
  ],
- "whole_sha": "8fd1b2c55096badc816ab25eecc65f3cc0b55259a91112d7825ee7826e4683cf"
+ "whole_sha": "639f72672c0da50e01fa3b1a5288b90f9aa32872e02e73fec0fa72fa0beff89e"
 }

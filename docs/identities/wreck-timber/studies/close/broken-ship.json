@@ -6,11 +6,11 @@
   "broken-ship-2.jpg"
  ],
  "renders_sha": [
-  "8f713d1927e81196c4179c33bfa0f0ce7cdd56a827325578cb22921cbf9e2517",
-  "219ccc45deff1b66c0abd89e66183ca2ffdc2c7c481ab7d2403021765fd393ee"
+  "eb43d79e3047245c9148c18731b33193bd4250213d3021951f135fd225f21bd3",
+  "f332dc70e0d13ca15d36248f7a06f680ebe2ccc58808a2034a2cd49ebd7e5022"
  ],
  "whole": {
-  "says": "Ours has the whole hulk, broken midships, ramp, figurehead, rocks and wreckage. Study is far richer in growth and wear (weed mats, barnacle crust, rust, silvered planks), rippled mud and bank litter; ours reads clean, dark and smooth with flat blade weed and bare sand.",
+  "says": "Hulk, broken gap, mast, figurehead and trestle ramp read as well; study far richer in weed, barnacle crust, rust and bleached wear, stern window bay, wreck litter and rippled sand",
   "score": 70
  },
  "squares": [
@@ -24,9 +24,9 @@
     3.9
    ],
    "render": 1,
-   "there": "yard, shrouds with ratlines, torn striped sail",
-   "says": "yard and ratlines as good; sail tails are flat hard-edged blades where the study has frayed cloth",
-   "score": 85
+   "there": "yard with striped torn sail, shrouds, mast, rail planks",
+   "says": "as full as the study's yard tip; sail is flat cut strips with pinholes",
+   "score": 92
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.9
    ],
    "render": 1,
-   "there": "mast, yard with striped rag, shrouds, stay, broken rail posts",
-   "says": "study richer: frayed rags, weed on the stay, rigging lashings; ours flat striped cloth and a bare stay",
-   "score": 74
+   "there": "mast, yard, sail, ratlines, bare stay, broken rail",
+   "says": "mast and ratlines equal; study has ragged mossy cloth and weed on the stay",
+   "score": 84
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     4
    ],
    "render": 1,
-   "there": "ragged strakes with ports, rail, spiked post, scaffold ramp",
-   "says": "near in form; study richer in silvered grain, rust streaks, nails; ours dark and even, weed a few flat tufts",
-   "score": 80
+   "there": "planked side with holes, rail, posts, spiked stump, trestle",
+   "says": "planks and break well made; study has bleaching, rust runs and more board relief",
+   "score": 87
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.8
    ],
    "render": 1,
-   "there": "bow, rail, broken planks, carved figurehead, ramp posts and rope",
-   "says": "nearly equal in form; study richer in weathering and moulded wales at the bow",
-   "score": 87
+   "there": "broken bow planks, rail, figurehead, trestle with rope",
+   "says": "near equal; figurehead stands detached from the stem, study's is carved into it; less wear",
+   "score": 83
   },
   {
    "square": "B1",
@@ -80,8 +80,8 @@
     6.8
    ],
    "render": 1,
-   "there": "stern with strakes, two port lids, shelf with deadeyes, thin hanging blades",
-   "says": "study richer: carved twin-window bay, hanging crate, weed mats, rust, barnacled foot; ours plain stern",
+   "there": "stern planking, two shutters, channel shelf, weed strips",
+   "says": "study much richer: carved window bay, hanging crate, rust, crusted weed; ours a plain plank end",
    "score": 55
   },
   {
@@ -94,9 +94,9 @@
     6.4
    ],
    "render": 1,
-   "there": "broken planking with holes and bare ribs, thin flat weed",
-   "says": "study richer: barnacle crust, clumped weed, framed port, litter; ours plank ends are flat spikes",
-   "score": 66
+   "there": "holed planking, bare ribs, thin weed blades",
+   "says": "break as good; study has barnacle crust, clumped weed, rust and litter at the foot",
+   "score": 65
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8
    ],
    "render": 2,
-   "there": "holed hull bottom, ribs, flat weed strips, sand with grass",
-   "says": "study much richer: weed mats, thick barnacle crust, rippled sand; ours smooth bottom, green paper-like strips",
-   "score": 52
+   "there": "broken side, ribs, flat weed cards, smooth sand",
+   "says": "study far richer: thick weed mats and barnacles along the bottom, rippled sand; ours weed is sparse flat blades",
+   "score": 55
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "rock under the bow, braced ramp posts",
-   "says": "rock and posts nearly as good; no barnacle crust or weed on the bow foot",
-   "score": 83
+   "there": "grey rocks under the bow, braced posts",
+   "says": "rocks and posts as good; hull above lacks crust and weed",
+   "score": 85
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8
    ],
    "render": 1,
-   "there": "sunk bent timbers and dark post tip",
-   "says": "timbers as good as the study's; water not counted",
-   "score": 85
+   "there": "two bent timbers out of the water, barrel",
+   "says": "sunk timbers present and as solid; water not counted",
+   "score": 92
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     7.8
    ],
    "render": 1,
-   "there": "cask, bent timber on planks, twig litter on the bank",
-   "says": "study richer: stones, anchor, ribs of wood and iron litter on wet dark mud; ours dry pale sand, thin litter",
+   "there": "bent timber and planks, barrel, twigs",
+   "says": "study has stones, anchor, tools and more litter; ours timbers are plain extruded bars",
    "score": 68
   },
   {
@@ -164,9 +164,9 @@
     8.2
    ],
    "render": 1,
-   "there": "bent driftwood rib, planks, cask on smooth sand",
-   "says": "rib and planks good; no rope coils or sunk trap here, sand has no texture or wet edge",
-   "score": 66
+   "there": "bent driftwood beam, planks, barrel",
+   "says": "study has a gnarled rib, rope coils and wicker trap; ours beam is a faceted straight-segment bar",
+   "score": 68
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "fish trap, rope coil, driftwood, twig strips, flat sand",
-   "says": "trap is well made; study richer in long rope coils and rippled mud; ours sand flat, twigs flat ribbons",
-   "score": 60
+   "there": "wicker-wire trap, one rope coil, driftwood, flat twigs, grass",
+   "says": "trap well made; study has long rope coils and rippled mud; ours ground smooth, twigs flat",
+   "score": 70
   }
  ],
- "whole_sha": "cae7fad321e8783d87a823fa5f9576ef342197f540d0c219667e13b3965ab036"
+ "whole_sha": "05c6b0d5eeaa9114ee5aae55b2b0b46b7efda8d14a548b578ab6a88b2feeda91"
 }
