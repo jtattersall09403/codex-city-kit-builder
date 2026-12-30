@@ -27,16 +27,9 @@ rid = lambda *a: f"{CITY}/"+hashlib.sha1("|".join(map(str, a)).encode()).hexdige
 
 
 def held(*names):
-    """Ids of held loose things by their names, one each."""
-    out = []
-    for n in names:
-        q = [i for i, r in HELD.items() if r["name"] == n]
-        if not q:
-            q = [i for i, r in HELD.items() if n in r["name"]]
-        if not q:
-            raise KeyError(f"no held thing is called {n}")
-        out.append(q[0])
-    return out
+    """Ids of held loose things by their names, one each; a book by its title."""
+    import dress
+    return [dress.ids(n)[0] for n in names]
 
 
 class Place:

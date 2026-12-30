@@ -3,7 +3,7 @@
     rows = Dress("root-folk", seed=4).group("sleep", berth="bed-1", who="the trapper") + ...
 
 kits/<kit>/furnish.json holds, for each people, `groups`: the rows of furnish.json that belong together, with $words for what a room says of itself, and
-`loose`: the small held things of each trade by name. `@bow:3` in `items` takes three of them, other ones for another seed. `kinds` says which groups a
+`loose`: the small held things of each trade by name. `@bow:3` in `items` takes three of them, other ones for another seed. A book is named by its whole title in kits/core/furnish/books.jsonl. `kinds` says which groups a
 kind of room has. Every row is checked and placed by kits/core/furnish/check.py, as ever.
 """
 import json
@@ -17,7 +17,12 @@ HELD = json.loads((KITS/"core/furnish/held.json").read_text())
 HELD = HELD.get("things", HELD) if isinstance(HELD, dict) else HELD
 
 
+BOOKS = {r["title"]: r["id"] for r in map(json.loads, (KITS/"core/furnish/books.jsonl").read_text().splitlines())}
+
+
 def ids(name):
+    if name in BOOKS:          # a real book, by its whole title
+        return [BOOKS[name]]
     q = [i for i, r in HELD.items() if r["name"] == name] or [i for i, r in HELD.items() if name in r["name"]]
     if not q:
         raise KeyError(f"no held loose thing is called {name}: python tools/furnished.py held")

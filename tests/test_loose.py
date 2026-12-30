@@ -37,3 +37,11 @@ def test_a_thing_that_looks_loose_is_an_item_or_fixed(tmp_path):
     assert len(loose.check('show-x', tmp_path)) == 2
     rows = [dict(where='s', none=True), dict(where='R', thing='a cup', item='a:1'), dict(where='R', thing='a knife')]
     (c/'takeable.json').write_text(json.dumps(rows)); assert loose.check('show-x', tmp_path) == ['R: a knife looks as if one could take it, and nobody can']
+
+
+def test_a_real_book_chosen_by_title_may_lie_on_a_table():
+    import furnished
+    ids = loose.books()
+    assert len(ids) > 800
+    row = dict(id='top', role='goods', items=[sorted(ids)[0]])
+    assert furnished.bare(dict(things=[dict(id='t', piece='table', role='table'), row])) == []
