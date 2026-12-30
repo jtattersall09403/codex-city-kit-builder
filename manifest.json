@@ -1,0 +1,1105 @@
+{
+ "made_at": "86065eab8c5d9415ad991333f14ece76fb0d30d5",
+ "files": {
+  "LOD/meshes/Argonia/WreckTimber/ARGWtBigBoat_lod_0.nif": {
+   "bytes": 41760,
+   "sha256": "92f8d279e38e73fa16ee696fa3cbddcf3029bb8c96cbaa71048127e26e440d1c"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtBoatShed_lod_0.nif": {
+   "bytes": 49574,
+   "sha256": "309dfb687a03ab87b681e0f8c0d03ae65239edb057da2b90df2c3b85e0088296"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtBoatSlings_lod_0.nif": {
+   "bytes": 12330,
+   "sha256": "3f34c8403bd8f490f046c7b5c8a208f231d04789e6036934a018baafe421dbc5"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtBowForge_lod_0.nif": {
+   "bytes": 77889,
+   "sha256": "600a5a8052c910f9109bcb22aebb0044504a0d8d75c461d20cf3d068995f8150"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtBowRock_lod_0.nif": {
+   "bytes": 24668,
+   "sha256": "3a5e484680f0318c2883c1c29e4d2f5b58d0af788d7d88bfdbba2af4991467f1"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtCampWalk_lod_0.nif": {
+   "bytes": 33684,
+   "sha256": "d7f6dde14bec1e119d42be4f8266bbd4fd5e92eb179dc543453235d2ea55f5f3"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtCapstanRope_lod_0.nif": {
+   "bytes": 1445,
+   "sha256": "e44f92e3a07ee6f3988ec036b08ef45de6088c3e450dfacb2b8c3a49c01aab7f"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtCapstan_lod_0.nif": {
+   "bytes": 8133,
+   "sha256": "f8208479b45ecaea7bb74b15e6723683b41711cafbef768af6d580649faa5eb2"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtChains_lod_0.nif": {
+   "bytes": 60978,
+   "sha256": "227871fb6cb30b9c9d531d99107bb467870a6a577edd762c13f2c705ea0a2c1e"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtFallenMast_lod_0.nif": {
+   "bytes": 8392,
+   "sha256": "3ddc1aa2abf446d14f56accf4c222ddf113cb02bb2619057221348b7620eab82"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtForecastle_lod_0.nif": {
+   "bytes": 20021,
+   "sha256": "626fce5edec5e6b433fde6612f2e634a2a0b1e5ed5bed12a516a1ae99b53f6d6"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtGarlands_lod_0.nif": {
+   "bytes": 7338,
+   "sha256": "9e76a0b51d8e2775385730a50697b932e42121ea968b24d70573ea8ac84c9e87"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtHulkChain_lod_0.nif": {
+   "bytes": 45555,
+   "sha256": "246e52e0d332c674e47427865a5ee0b8501da78e0bb58c8227e585b2a4701376"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtHulkDeck_lod_0.nif": {
+   "bytes": 24809,
+   "sha256": "6b4b815fbbd9367e813477ecf22567fb03405fde78b566253f6ab11f5923777b"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtHulk_lod_0.nif": {
+   "bytes": 69589,
+   "sha256": "8cbb333dbeebf50e0b8c67a0fdd0f1945e3a5db33ea09d78c122865b84be3a8c"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtJetty_lod_0.nif": {
+   "bytes": 38537,
+   "sha256": "f7933335e0136a938ea7de9c4eed142c10e6b89512390b811c7f69a74376d634"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtKeelHouse_lod_0.nif": {
+   "bytes": 88643,
+   "sha256": "a1449873aae1efae1c7264f3e531c1a12919ad0a77416c195ca1513d60ed820f"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtNetMast1_lod_0.nif": {
+   "bytes": 5098,
+   "sha256": "38698e11187bd46c80416ab555b95e2753aaf66210bef7d146d97acb7e7af705"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtNetMast2_lod_0.nif": {
+   "bytes": 5488,
+   "sha256": "e3e6d6633c30a4694f871820a893b09937e2c0c646abadcdd6c1e8c9891da6f0"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtNetMast3_lod_0.nif": {
+   "bytes": 4260,
+   "sha256": "60fa3ab136cf8d5db3188c0770845c06a39bc045f0e26bd0eafb51519d3f9352"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtNetMast4_lod_0.nif": {
+   "bytes": 5516,
+   "sha256": "6c98bdb48eceae0c1236adcb99d1f57b21f42c175b4412fe285f45d7c2a4be02"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtNetMast5_lod_0.nif": {
+   "bytes": 5154,
+   "sha256": "6c7145b1a2b3267ae4ff8b6a74721225b00fa83a8df193e4a359a84710c1a4b7"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtNetTent_lod_0.nif": {
+   "bytes": 9529,
+   "sha256": "7f53b722b2914267b0d90e10306d14b55b1258df0a04e24fe12aa50c13825362"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtPoop_lod_0.nif": {
+   "bytes": 57208,
+   "sha256": "e62a3094d5c97fbc3d462fbab9434e07a1d34765819ab45c8673152d60b7cf05"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtRibHouse_lod_0.nif": {
+   "bytes": 62947,
+   "sha256": "3a740759aab9cc66f43d71115ebea04817722d5a4038ca1c227db1df18152e5c"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtRig_lod_0.nif": {
+   "bytes": 32764,
+   "sha256": "d18f4f976488f8f03763ec681439f11acd2d98614592df845ac3174a9d41d546"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtScavengers_lod_0.nif": {
+   "bytes": 21154,
+   "sha256": "e37f4211ae321dacabdae2c845580c2dceca8a162015b04d52749f267fbb387d"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtShipAft_lod_0.nif": {
+   "bytes": 63602,
+   "sha256": "51ff4b8f7310d5488d0a2b24b12e9df05c3d13a353de6a5405509f8c0a1bade1"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtShipDeck_lod_0.nif": {
+   "bytes": 20573,
+   "sha256": "4ae36dadf413dd9ad0bfa7c82f96fe5ac6883bc401abec34f72f49259e77435f"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtShipFore_lod_0.nif": {
+   "bytes": 25621,
+   "sha256": "59aeb0a214961dd4c2a8598e53b430a6057bd03be96b084afc30b6b972469306"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtShores_lod_0.nif": {
+   "bytes": 15062,
+   "sha256": "20e7bfc8e6e4b47cac4005d11acfae4b27eb7d9906ad2b060ac2204f742e4bfb"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtSledgeBeams_lod_0.nif": {
+   "bytes": 2627,
+   "sha256": "1be37bf2ad0dd559ec965e97151685eb0a2c01ae6b21bf9e65f5cf9d5a282097"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtSleepBoat_lod_0.nif": {
+   "bytes": 33664,
+   "sha256": "4fa074985ac3c6f5b1e38e11d9f962084d344124f718a25fecbb274110b2ebc5"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtSlip_lod_0.nif": {
+   "bytes": 6605,
+   "sha256": "0c2a1946db19d423c87efea391d1b3fbc18503cd62e6cab7afde2f520ab6b28f"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtSmallBoat_lod_0.nif": {
+   "bytes": 34586,
+   "sha256": "1c227fa883f2c3d174e77b4dd6ec400479f7d737e4d95fe048f4bcb42ff8d01d"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtStack4_lod_0.nif": {
+   "bytes": 18341,
+   "sha256": "9204a680929a459d7f3c11cad4970804faa9a6b538d3744a597f0a5ff681c4df"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtStairHead_lod_0.nif": {
+   "bytes": 10721,
+   "sha256": "bdcd052a575470ebb95d3e500e3249d2d80df6283c8a65d619c2333abb357ac6"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtSternHouse_lod_0.nif": {
+   "bytes": 57801,
+   "sha256": "1fb133b3ce025fe192e1e05ba3ddfbbcf54f26acfa93d364a0bbdfddd4d590ac"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtStoreLength_lod_0.nif": {
+   "bytes": 64702,
+   "sha256": "5464d11148cc57f15ca0cc4d8e100a8ba2efe66770f2e90fa9870aab74c68685"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtSunkBarge_lod_0.nif": {
+   "bytes": 54042,
+   "sha256": "73d8fda459571cf699648506cf177ea1521a675a770769256b6205389a8dd44a"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtWalk1_lod_0.nif": {
+   "bytes": 79017,
+   "sha256": "b0e594aa86e8ad8358d58204863ce40ca4dc1fa24e7fab3d41fcb583b94e0fb1"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtWalk2_lod_0.nif": {
+   "bytes": 32357,
+   "sha256": "681b270cb70b6ec7dd59f7f62f3eaab8879d211945262d14e633ff38173d4838"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtWreckAft_lod_0.nif": {
+   "bytes": 70588,
+   "sha256": "09d1947ca42a411d20bce79c9cf98cd5ccc670796629146d5463d53eafb19044"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtWreckDecks_lod_0.nif": {
+   "bytes": 59944,
+   "sha256": "726db749825741aa1e98e045465b3940b872da1af329bb911a199679c374923b"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtWreckFore_lod_0.nif": {
+   "bytes": 38069,
+   "sha256": "dfb3fe9863700fb54c6769c6f9051894a9b522beade37f430e02db1dc560d377"
+  },
+  "LOD/meshes/Argonia/WreckTimber/ARGWtWreckRigging_lod_0.nif": {
+   "bytes": 1156,
+   "sha256": "f0c5e15868b8cbd75b7a10ade3d03d287154627eea5797aebb0c279695c76a8d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtAnchor.nif": {
+   "bytes": 15876,
+   "sha256": "34c7d517031ff2d4a26a12e9d3589498f506b1060c1fbe04952ef10c587d4142"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBackShelf.nif": {
+   "bytes": 24419,
+   "sha256": "894d0f397d61c3ba6671b838fd4d5183e70cd66b98635646ea4cae4b8dbd74e6"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBar.nif": {
+   "bytes": 57840,
+   "sha256": "d8fd03e5cdb6094a60f37d758debb6540accd7d5950c7dc8961526a6e3705522"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBeachWalk.nif": {
+   "bytes": 33261,
+   "sha256": "2fc055d94972e048dd8f34c098c303edcbfedb2ace38e946681047a0ae2af86f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBerth.nif": {
+   "bytes": 53079,
+   "sha256": "14487ee33b55baa8edb83e36d7f83905004fce4f081d27ab9ab22763c65f3861"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBerthAnchor.nif": {
+   "bytes": 15878,
+   "sha256": "4695d317ef68499f29dfa20c461e8e0eb43e3be13e581e9330ae8243b20bd819"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBerthBollard.nif": {
+   "bytes": 10744,
+   "sha256": "468f59f34b251e1f800eff8b7e6b99286552ef3b14be0720375598cfda2704ad"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBerthBracket.nif": {
+   "bytes": 37746,
+   "sha256": "eee091da2016aad156bccbe3a2768e86334f10905e2ab9d029e35c8e5800a88b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBerthCoil.nif": {
+   "bytes": 50056,
+   "sha256": "db4ff160e69278882a5e30a72b29dc4995dab71bf909528a05f48da1abc2fa69"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBerthed.nif": {
+   "bytes": 100741,
+   "sha256": "fb974f6ddc34d1e4a2d364151a018be411eb78634e99f46e48cd1013d850d95e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBigBoat.nif": {
+   "bytes": 336841,
+   "sha256": "62bf31d248f315531d90c098659cb6bf63c05833c308282e70e46fe9e8bd16d4"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoatOnStocks.nif": {
+   "bytes": 92623,
+   "sha256": "122475ba8e8b719d841b974e905c7b16350f0582c246371a07af8dbdf6deaba4"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoatShed.nif": {
+   "bytes": 388681,
+   "sha256": "43458efb8dff7b7b7675585d3644eca2cb734528066bc6364359453aa557550e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoatSlings.nif": {
+   "bytes": 57523,
+   "sha256": "3fa28ec3f4482c7a474792ebe89d4566ad16d9d52c3739acd70c7dba3b1bc971"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBollard.nif": {
+   "bytes": 10346,
+   "sha256": "786f3c0faa8c91b5611cb3a8cc854fbd0ced1a9437d53c57baa6ee29906c3459"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder1.nif": {
+   "bytes": 17978,
+   "sha256": "f00c059d22c0f3ce8687c32abeb0f6e47a0c050f98919fcd7e9105ac33490486"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder2.nif": {
+   "bytes": 13102,
+   "sha256": "74d2dcd8cba30e20f91697db16cf190eb14719e79f94c98f07b6747dd6ca7302"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder3.nif": {
+   "bytes": 22842,
+   "sha256": "e918df07074df82d1543e2598db47bd1443048ef0150766950cd1ddb99458531"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder4.nif": {
+   "bytes": 25198,
+   "sha256": "80714d2ea9ff2a7ef00e63a1b2dec99d0b52d100151339f856816591de8739d3"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder5.nif": {
+   "bytes": 19166,
+   "sha256": "0b30b4dbc240ef4422505ea9d2da2d7ea77909737d8cd9d842012a66367911ec"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder6.nif": {
+   "bytes": 21170,
+   "sha256": "b0fdc8820687f886bb087fb4d4aa611ef1f1e9ed7f481f6b1678a9549d9edf44"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder7.nif": {
+   "bytes": 16406,
+   "sha256": "877c122dd2bdfb8fe63e601cc4949d2abc67639bbf6c0165417db65ff9ca4fab"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBoulder8.nif": {
+   "bytes": 35534,
+   "sha256": "72c2250159e784cda93a1f9ea2192d49a66926024b9b70d4f63631b081cbe92c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBowForge.nif": {
+   "bytes": 540206,
+   "sha256": "3b5af28796585214f763cba8f4c31b875acca9c58ade9a2a508cb0b208d22629"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBowRock.nif": {
+   "bytes": 185901,
+   "sha256": "6f9b9da781b93ce4a2a8f232460ccfbf7304aae198c22a082e92ef43b231fc19"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBracketLamp.nif": {
+   "bytes": 37745,
+   "sha256": "bf0b49c21d2de664495300f2f34785e3fd993565a78113126925814425edc5b9"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBunk.nif": {
+   "bytes": 53081,
+   "sha256": "85f3ea24c5b5ef7e9197c7809c5fe50c2fdab106e9e53027fd7a15ee857dbca7"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtBunk1.nif": {
+   "bytes": 34050,
+   "sha256": "0eb8e04a6c7e31debc12c9a1160181e772d0d55382679c83a1ca244abc8a875f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCabinCloths.nif": {
+   "bytes": 83525,
+   "sha256": "0a8332c865c47685a26fdc5572848bc215d2835e34bac99fb8871c4d7a176b77"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCabinLamp.nif": {
+   "bytes": 16726,
+   "sha256": "65109a14b7cf41fe6d3f46e7b86d1c24a8acfdd60e46de0e8f11b4bac26c8ecc"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCabinRack.nif": {
+   "bytes": 18627,
+   "sha256": "5c2ed3387ffe2ca88ac757ceb5481319d4b7ca1011d8f71f5d8a4f96b6e27584"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCabinShelf.nif": {
+   "bytes": 19172,
+   "sha256": "a6d878f2e1909720c1720a2359c25c311376acf2b98ef2699d0227fa4d7d5354"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCableIn.nif": {
+   "bytes": 82582,
+   "sha256": "dfcedeba94f93717097de806a53bd3f026558167f51802ca8cb73dfbf45f6266"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCableUp.nif": {
+   "bytes": 4927,
+   "sha256": "6013547fc541995636d5e6899c35f967f3b17bd43efee2299918617596998861"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampAnchor.nif": {
+   "bytes": 15877,
+   "sha256": "e343e1add240f785391c3f5d34d11233b7ba1e3bcd03b49c1a0d17d8c57b56a2"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampCoil.nif": {
+   "bytes": 25871,
+   "sha256": "ce81d03ed01a489a16c6db21a32f9abd0313b98f41fbff789737b365bd2d29ca"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampFire.nif": {
+   "bytes": 67846,
+   "sha256": "dff0e95e313461153e99091dc3ace7cb5e73ba579113ee9d1ef06eda7e14e608"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampLamp.nif": {
+   "bytes": 33085,
+   "sha256": "7f1a8ca47d65c6aa5f1c92c23c19101ee70cd482be2cbc8eafe4bf3772d834be"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampNet.nif": {
+   "bytes": 17909,
+   "sha256": "994fa08e4c91c632978c553a30b3d759f2574570a907e98212ada90b7e2cc9eb"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampShrine.nif": {
+   "bytes": 119747,
+   "sha256": "fb7d4b23fd2afa7ba2a557e0adc6835d53cfcf93b1c1dae50a1554c5291915fc"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCampWalk.nif": {
+   "bytes": 217891,
+   "sha256": "aeb58474587d42e7ea97cf66960af47da97b40f1475479f4c16cac1b604716e1"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCapstan.nif": {
+   "bytes": 43638,
+   "sha256": "617e408c0e6d0769edda3179996114bb67369d5bf80aa66730d2d23488506c0a"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCapstanRope.nif": {
+   "bytes": 6803,
+   "sha256": "b86e0e173d71210d93643c01d634d34a0b3e639c4657c403161e5e9a12db2599"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaptainBunk.nif": {
+   "bytes": 34053,
+   "sha256": "8fea2ae33ed9f539cf965070f6d8146aab871d54c118fe3eadf59080cf360018"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaptainTable.nif": {
+   "bytes": 42554,
+   "sha256": "a65b6088e2d472b8ac303db8ed7fb5ecca67f1c1df426c239ddabc26864665cf"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaskCounter.nif": {
+   "bytes": 46059,
+   "sha256": "8bcc9037e6c04adc2906943e3370ebc500c183373a71ee83ffe30e3b26bc0dc8"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaskIn.nif": {
+   "bytes": 47017,
+   "sha256": "7d1f2e82298f9ca90655f02548d44f1ce5ea7dbc8aa95c202e8a4e9739d87f0c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaskLamp.nif": {
+   "bytes": 33085,
+   "sha256": "a2076dfb576860de3ab1b36e5996b57903e135ce55195fab93c8d44b26d34480"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaskShelf.nif": {
+   "bytes": 21941,
+   "sha256": "055397a6b5539e647854ceeb6603624a2751990ebbf6ec3b5e04c32531240466"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaskShop.nif": {
+   "bytes": 76030,
+   "sha256": "0201950d5ce5724c1ea7b85adb18fada8d020409d876d0d89bbed0628632d3d7"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCaskStep.nif": {
+   "bytes": 8210,
+   "sha256": "3f67d4bb66e98b5a7f57790282b052fd27234ee67769b99e1f0d010e0380ba18"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCeilingTable.nif": {
+   "bytes": 70501,
+   "sha256": "303e33f36f29cd464b9983c67509a5b224b74bd8adb8d33602ef66c02551530b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtChains.nif": {
+   "bytes": 176394,
+   "sha256": "7c321d209fe3fe8d4f7454ae740b1e735b762886bcb92c28e386d8e8763dce2c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCoil.nif": {
+   "bytes": 25867,
+   "sha256": "49aadd34445a6afc7f1a69b417d3a6fce8bf1d44890fdc12105b24805c8e87ce"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtCords.nif": {
+   "bytes": 60765,
+   "sha256": "c46149acb36bffa7790cd12bb80f9acd96e092f9fbb3cb7870dc16d5312899da"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDoorAwning.nif": {
+   "bytes": 63175,
+   "sha256": "93b7f62ca9430e2271c3b504a71a1e9194b44c6e05c710e5cbf31a9d949a2be7"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage1.nif": {
+   "bytes": 7517,
+   "sha256": "3a97e0e2d56f9c1ebee7792ddd69fb813b3b3a84226283496e378f8ddb854d3d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage2.nif": {
+   "bytes": 9197,
+   "sha256": "e6785597521880fdf512635220098bc50ab801ec4004862176cfc8adf7bb5143"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage3.nif": {
+   "bytes": 9197,
+   "sha256": "5bfbb14955f98e3a871d543f303555e7524ff4173080b0a7bd5e36d65367d90f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage4.nif": {
+   "bytes": 9197,
+   "sha256": "a1ee270fa7f911005b427cab05dde7a4b111b6463cf20cbe6628cb05dcd79989"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage5.nif": {
+   "bytes": 7517,
+   "sha256": "ab59075440a9657bd04e76e8c7d8843c25193ddf5c2ab1ccc2f3a4dc382aa584"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage6.nif": {
+   "bytes": 8357,
+   "sha256": "be5b7274c6aca73017111fcf05ecca37a44a8333484768d2a26271de894b37a4"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtDunnage7.nif": {
+   "bytes": 10877,
+   "sha256": "3dd89d31bae2cb7e9834c69ac6670ff25c528f1ce397d2914d1971ba6e79b579"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtFallenMast.nif": {
+   "bytes": 39521,
+   "sha256": "b560a0437eb6fbdc666187a76780c597f6f9fdcd2b01444def45f573d79762b6"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtFenceCounter.nif": {
+   "bytes": 49465,
+   "sha256": "c1acb1c5e4e3d61b4e414f09ff6424c69ce3bdb96cf706700c4f774a74f4a492"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtFenceShelf.nif": {
+   "bytes": 27828,
+   "sha256": "b624fbf12775df366a7f4d78e30cc99447b6a4099e2248a38789d1147d9db869"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtFlotsam.nif": {
+   "bytes": 11564,
+   "sha256": "090227c51b9a792535f4f54bbcf1a36b32e9617b75d3f00d9a12ad8c81836b33"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtForecastle.nif": {
+   "bytes": 120976,
+   "sha256": "cb22aba57488074a83eb3a0abc902d9d07117dfda3f3d91b05871c6c03f85451"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtForgeLamp.nif": {
+   "bytes": 33086,
+   "sha256": "9e2d040fc79fe6edaf7193f602e2f78f3ba7ff87ad7c3ff3338fad6873683c33"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtGarlands.nif": {
+   "bytes": 57632,
+   "sha256": "4a272ad58543dbc6bf0f607891594574f9042b6160c7308a576d2f6eadc644d7"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtGrooves.nif": {
+   "bytes": 17054,
+   "sha256": "eb564a600556dd53ab08a1148df27fcc950d09c2a99f4581f25c0bad35c2e07f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHall1.nif": {
+   "bytes": 596991,
+   "sha256": "9bea01a6d94526e3254a553dd20cb99057638d02c3baa651d6a674f512372141"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHall2.nif": {
+   "bytes": 350427,
+   "sha256": "1f448c6e339f734512acae915f2191908e04700f6d70c6fc4877a072103cb28b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHall3.nif": {
+   "bytes": 259406,
+   "sha256": "bd7ef4c5781c799a39d3bf71de8bf4ae1db1059c20979484a63f665aee230f69"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHallCloths.nif": {
+   "bytes": 158848,
+   "sha256": "a9759a3d73a1c6fde7b074aa25b9a3eb3c4317c357e6604a386586aac5287c0f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHallCords.nif": {
+   "bytes": 94154,
+   "sha256": "e876e9f7ad4d3814c9e631c2b7312a1f3b27b9fbc52af288e0feb65cb1ada378"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHallLamp.nif": {
+   "bytes": 33085,
+   "sha256": "cab65d6011910113f2f5eaef56966189c6a762e005343fb16e7eb92753ab105c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHallLeaf.nif": {
+   "bytes": 24521,
+   "sha256": "04b2d4abd8f171202cf6ba507202b9a4b596bf1619145787f2a3b6c21e242a41"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHallPorch.nif": {
+   "bytes": 58787,
+   "sha256": "df42b07ef801d87ee73c36a99b0fa2c20c4effd54db69de7c079ac74da05a437"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHallStove.nif": {
+   "bytes": 25551,
+   "sha256": "ec6421e100395d3157de77bfb520b8377ab90b7c651ae3c1c53d39a961ffae3f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHammock.nif": {
+   "bytes": 12696,
+   "sha256": "379f7f061fcf4cad3a9907684cfc0c5c966ad58c8747e18d2abf4c6c9f043c4c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHeron.nif": {
+   "bytes": 97716,
+   "sha256": "6a480999b46abcdf31122caf315c31996155b3745b2de77cae32d4deefbd1ec8"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHold1.nif": {
+   "bytes": 491876,
+   "sha256": "ec0b5e9b01e8e634534592e4b74b2a6bf5501cc47fc3b1623a4aac51361248a0"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHold2.nif": {
+   "bytes": 445961,
+   "sha256": "ba6d55400bbe6094fec8a155c11970186dd89e6f4b5d2df2b71ba91b2f1eaa9a"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHold3.nif": {
+   "bytes": 261076,
+   "sha256": "ec8b5e7ccd9df0f6099974301e6f5aa302909e93f9865ac9e2adbbea03686c26"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHoldHatch.nif": {
+   "bytes": 14543,
+   "sha256": "ef6235f469fbe9ae48899c10fd6abda4685ebc7aa10a0b48ad6033923cc15a58"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulk.nif": {
+   "bytes": 582553,
+   "sha256": "cba8e39683af0ca8aaf7870854a0292b8305bd77bc155254916636a0b5c73769"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkBridge.nif": {
+   "bytes": 22068,
+   "sha256": "149b4d89879fc29ccdc25b61ef914197c5d585874aedccfce08b50daf15c9650"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkBunk.nif": {
+   "bytes": 53082,
+   "sha256": "4d56a75df6bd7ea19f9ea28625c48b9c0f955731c57bc458393848d1b211d0c0"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkChain.nif": {
+   "bytes": 132935,
+   "sha256": "9360372ff45e7d7f9ec515c3d3bdddc6090ec37b6d9f26c1f73e8a4b190bf131"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkCloth.nif": {
+   "bytes": 7924,
+   "sha256": "db55e63ef65231be950a993bfd1571db53eb2d6f8a88d9d31c1e00af922e827e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkDeck.nif": {
+   "bytes": 170156,
+   "sha256": "78f2594812178654d38bec9ec2fcdb7c71073ac12ac939b71674302158f30956"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkHammock.nif": {
+   "bytes": 12700,
+   "sha256": "b65f682ab60178460e7842268deff5d46629f50ff3829ec15fb98fe336435996"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkIn.nif": {
+   "bytes": 666428,
+   "sha256": "78b6061acb63478e86a9d17f79b6e77d029cd689c94d59a40e95539e89c0af3b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkLamp.nif": {
+   "bytes": 16725,
+   "sha256": "7a2a706c7177971c75f353618309d3347e2259fbdbe05095f8e45f385d9ca456"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkLanding.nif": {
+   "bytes": 42085,
+   "sha256": "0514b0717105508aee9d0ae510259dcb2b9308d9638b188ad1882ea3a7ae4860"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkRack.nif": {
+   "bytes": 18626,
+   "sha256": "db8613044c814324d7c720da32a981e5071eddcb37e1f8271dc006c3ada66857"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkShelf.nif": {
+   "bytes": 27827,
+   "sha256": "b0b6e1612cc6174f2f9af22dc227747d97a7b1fa24543ba85783ab08161b0577"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHulkSteps.nif": {
+   "bytes": 20505,
+   "sha256": "83f8029f2ce28e56e6ef021463dfa02cf6e7636d36f2b6c976e3121e7117fea2"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtHungLamp.nif": {
+   "bytes": 33085,
+   "sha256": "0c63d8502bbdcaf17dfa866d10a84d2ef3eb1b93cf01f3161ccab355e4a72d35"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtJetty.nif": {
+   "bytes": 219256,
+   "sha256": "f1b0080302aa6b3dd6144cbc4309591c7555bc86b3ee68f017f92f1416cfde97"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtKeelHouse.nif": {
+   "bytes": 734737,
+   "sha256": "403c85a49b312f466e966f534c58f95abae35ff0a5cc4f172e18983678ee4e3f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtKeelHouseIn.nif": {
+   "bytes": 660438,
+   "sha256": "f58e6a35ed946a9bd0144f294f50379de350d09456311356656ea2b116475a6d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtLandingLamp.nif": {
+   "bytes": 43432,
+   "sha256": "71f58140b26fcdccef15e4760daa77c6026670f1d99a623d1c001384613dfaf8"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtLeaf.nif": {
+   "bytes": 24520,
+   "sha256": "31740272ef07e8550578cf81e77e410f787b1ade12780f906fb73d30bbb0aa0c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtLocker.nif": {
+   "bytes": 15591,
+   "sha256": "3c3ac2a03bd93a85d84fe01b2a4582b990f867c85ca3b77399fa1c914526ac68"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtLoftLadder.nif": {
+   "bytes": 24364,
+   "sha256": "d0a22c60c04a75311b49e14e7fda79b7342bc3c0171887774d2852066daf4092"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtLoftLamp.nif": {
+   "bytes": 16725,
+   "sha256": "37ae6b79efc2f6f3b01faea51dd647beeea63a22b0d3505a64fcfba28560e843"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtMendingNet.nif": {
+   "bytes": 25436,
+   "sha256": "271cb1b1006072b59879fa4727c94e8ba52c04ec5867b193d9bb448257c06363"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetHeap.nif": {
+   "bytes": 17909,
+   "sha256": "316f5fefc951cc5bae2c63a384a8945ba5fb28b245da393840d0e55c451d8e52"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetMast1.nif": {
+   "bytes": 20973,
+   "sha256": "f17c41689b01abaff6979c8a7d46f2876c2c69bd72d5433c4b4e505c6a4e14ad"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetMast2.nif": {
+   "bytes": 23237,
+   "sha256": "46523a47a49eadaf92e765ae157aba0ed9bda019e2772e05ce95c1a974d8da98"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetMast3.nif": {
+   "bytes": 16373,
+   "sha256": "b05d62bbb6ab837a841d377e43ec2db6faefdc0fb5bd572e2af3f260b2493082"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetMast4.nif": {
+   "bytes": 23237,
+   "sha256": "350fa451bd8c3eb43a10d2cbbda388e14a66f6c4eebe2b49c6616c2dad2679db"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetMast5.nif": {
+   "bytes": 20973,
+   "sha256": "030cb89f03dd3ed203b07f5ef412b96f7ba8331c5f1eff58cd627c0bdab86ec4"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtNetTent.nif": {
+   "bytes": 77801,
+   "sha256": "14f58c87add36174c9c72d718cc3dce602ef1e39f71ccf7def1c06a93894cf1f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtPlankPile.nif": {
+   "bytes": 13515,
+   "sha256": "0d17b0a08fbff0380845fdd4c1c8cfb2abbb2961775eb919812a953c51bf1224"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtPoop.nif": {
+   "bytes": 347912,
+   "sha256": "5a260b492d8b74f5a736a145631a70b947bb9a2ac769cf985d6176b5dc73cb99"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtPostLamp.nif": {
+   "bytes": 43429,
+   "sha256": "022ee5df7e664218b543789e444a9f2d1623d928e7a1d3a852ce9360a2279f20"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtPrizeNames.nif": {
+   "bytes": 7359,
+   "sha256": "d2c27968778d8444d25f25fc7b6a300bbfe89a833ddc6895e7f7c48140ac3b33"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtQuayWoman.nif": {
+   "bytes": 86569,
+   "sha256": "a85b65625a3a0d2d7ceef1c84c91059fee9050c6847ac711ec199e9cd600b29d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtRampHead.nif": {
+   "bytes": 21818,
+   "sha256": "262fcbd8973c8a88254a526363eafdd018637d18ac0f419e8949d4418e640077"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtRibHouse.nif": {
+   "bytes": 394491,
+   "sha256": "33d0e20e9798913ff5bd26a7f449c56427cdea0980628925e8a0395d1975f962"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtRig.nif": {
+   "bytes": 252980,
+   "sha256": "0b8ab311fc0f9a59926488b4499b07c709e38abeaa715513b0320cd81a03196e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtRoofNet.nif": {
+   "bytes": 24665,
+   "sha256": "f7f6bfcd991d7a3340545cdc7d7dec6d6047699a807b55f546ce6ea8b4065252"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtRunBoat.nif": {
+   "bytes": 98795,
+   "sha256": "fa80d68286df10af2e3fb3ea6ebced2f924c4e899aceed9c1ed4e4e950d03357"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtScavengers.nif": {
+   "bytes": 133589,
+   "sha256": "7993dba766ac11ed5519442aa3371a9fdd33256e0642807c673f8dbaddebd390"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSeaHammock.nif": {
+   "bytes": 12699,
+   "sha256": "7d32c15bfe4911e4c6e280ca837b4a37708b4d0e1e4c5836ce496ea53db13005"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtShelf.nif": {
+   "bytes": 24418,
+   "sha256": "a72d4de20a3bb1fabc0b7f7585a6ff5da565c6ebff9afaf8bb169d2631fb003b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtShipAft.nif": {
+   "bytes": 559542,
+   "sha256": "5e44a90cdc118dd042206303dc410736d1752af73e9ec8cc5ae08f0842f65cde"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtShipDeck.nif": {
+   "bytes": 183142,
+   "sha256": "7f1d0469ecbc3a1617463da098bc185540d26f71385e00825c6c719114a60b12"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtShipFore.nif": {
+   "bytes": 290550,
+   "sha256": "8ad41b38421015fe71fcf49124bc094cd42fdaa2f5df232bb05e67282903689c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtShipStair.nif": {
+   "bytes": 46065,
+   "sha256": "72b853a7ba75ae6cf93b3d3f15a4a23f28352d417d00fc9b29a1630a9df6d9ba"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtShores.nif": {
+   "bytes": 92593,
+   "sha256": "593a1489f628b70d1b6c16e709781df3cf1de375778b8500e9b2d82c36b1440f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSkiff.nif": {
+   "bytes": 97640,
+   "sha256": "cd2c96ea59de6823995e4822731a5f29518f16ae843bfc1445f099b29ab0f3ea"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSkiffTurned.nif": {
+   "bytes": 92011,
+   "sha256": "960b27bea63e1c9b257edeb07158eccc8fb556b9c41e93b95398d8f91e211d32"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSledgeBeams.nif": {
+   "bytes": 15973,
+   "sha256": "cc5c2da7e97a2634227b0a02fd9226a93655a001a108ab2bf4e78e072802f3df"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSleepBoat.nif": {
+   "bytes": 243017,
+   "sha256": "c8369ddc335fc18bea904b2cf26a6c881bf487d3212beedcf992b136305f9079"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSlip.nif": {
+   "bytes": 34730,
+   "sha256": "c85be600a80367f5a7a2ceaeaf6f75d0415fdd4af9526b299bd7ebea2e135fb6"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSmallBoat.nif": {
+   "bytes": 250297,
+   "sha256": "a75ded8528d8370b58408d633711daa8cc02579375ebea5448d3350ea393fcab"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSmokeFire.nif": {
+   "bytes": 68905,
+   "sha256": "f8575648c2f04278f48973004bd42aee2d74c13ec192d29a28809639bd115426"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSparLamp.nif": {
+   "bytes": 33085,
+   "sha256": "573e9cd566e291bf66394779da20bc10deed5b816625cd0aefe9f2865f2d959b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStack1.nif": {
+   "bytes": 118220,
+   "sha256": "d65488dafaceed145c51b5641ab885c49f55bc0058d5f99e5470928ff284fa6e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStack2.nif": {
+   "bytes": 113442,
+   "sha256": "b4627035d43640ac82c368c3532b6e0ba50368a6599c13dd7930aeae138b20db"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStack3.nif": {
+   "bytes": 136300,
+   "sha256": "d03cc3edbb717cb2bfc9c919a88e2f062166792bd9df2cfe8585495da6a918cf"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStack4.nif": {
+   "bytes": 135980,
+   "sha256": "84e51a048b2d8e74b79c2b443a86a1156360816954f01835e9e2cf668434b1ce"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStack5.nif": {
+   "bytes": 117436,
+   "sha256": "51f5479643c3bb63bf03468e6979c71a53ac5cd440bd44d424043aba4bc655ba"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStack6.nif": {
+   "bytes": 93224,
+   "sha256": "0a6daca0595f5ac0b9a740f5c85988d3b6a96790aa32b771b1636214ca2bae7d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStairHead.nif": {
+   "bytes": 63552,
+   "sha256": "8e6956ee7e9c458b88045178a5f9e5c8caf33c828efa00b87fdb618a20f61a2b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternBunk.nif": {
+   "bytes": 53083,
+   "sha256": "ae9c83d04d06b682b3be9ed0b4aa0bf6f69feaa0f21f88e876e7e29f18412487"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternDress.nif": {
+   "bytes": 70751,
+   "sha256": "55cfa9faf49c907c51c7a7e2e29b830867209b74116a9c6b5bb4765505ea7e58"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternHammock.nif": {
+   "bytes": 12701,
+   "sha256": "39c6bffe491f51a01f389bd2608bdaea2d5f95f9234edc1230bf133745e0162d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternHouse.nif": {
+   "bytes": 433803,
+   "sha256": "8846a5002a1e97ba7e09ff42309e48b3d8554cb7a5b0615262d52a45fbd40fd7"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternIn.nif": {
+   "bytes": 316332,
+   "sha256": "cc01f666a3a90484d0c493fbb45cd7a6556b0708b0a9afdb7e5558c31b2057e2"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternLamp.nif": {
+   "bytes": 16726,
+   "sha256": "2a13d2156ae8c0eeee01a42391f27aca145eb11219c173b26f52beb08e75f455"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternLocker.nif": {
+   "bytes": 15593,
+   "sha256": "101b8a685f07dc4fc1fd36a3efdfbe971cc227ae22dfc9e2f2ca72475f486ba3"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternSeat.nif": {
+   "bytes": 15591,
+   "sha256": "0710d43323be22bde499749a546c0e421f1d1836f1e1cdaec2a733a98ab7ca12"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternShelf.nif": {
+   "bytes": 19172,
+   "sha256": "afbf062b2c3f93ad17fce3c3ca8dfaead706ca60a2424b50efcf162dec48396b"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternSteps.nif": {
+   "bytes": 15394,
+   "sha256": "2c24a90ecb15dbc4af27ae544cfae97396e3eb86b3dee134c1f99b43e03d81d2"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSternStove.nif": {
+   "bytes": 25552,
+   "sha256": "48ca813d5060a10000b532a01f32ee5a4a5f9d1dcad18dff3bbaae47f656bd4f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStocks.nif": {
+   "bytes": 6602,
+   "sha256": "469a571384798cdf10acc40f574e9d0a699e50501e8077b2bef7d044fc385b4e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreBunk.nif": {
+   "bytes": 34051,
+   "sha256": "edb3982f98fc97336b05f2a068283f2ef2cad7c8deddc0aab326afca5ba6b9f6"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreCounter.nif": {
+   "bytes": 52873,
+   "sha256": "9c8f5cb03313c6f4a243f0b7a50d733b30a4a59fa6bf390a8cbcfe739943630e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreDress.nif": {
+   "bytes": 34683,
+   "sha256": "14eacde5d4b8d4fa6d46792f9dd141485332f010679f240204e49d507ec68ff7"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreFront.nif": {
+   "bytes": 29608,
+   "sha256": "221aa05878eeb40ab9432ef2a14daa47d0b95f0c793e156aeff9d21f8de2a038"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreIn.nif": {
+   "bytes": 489813,
+   "sha256": "5c2010cc1fc4eb9650b324d3906db9521737fe3b0def8598303b8c7dd5ab49e0"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreLamp.nif": {
+   "bytes": 33086,
+   "sha256": "503ee7124616a956a7a925abeda7ee36e3c72d07395d2303089036ce5253bf84"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreLamp2.nif": {
+   "bytes": 16727,
+   "sha256": "34c2c46340b4a365f1a58fba6fe2ac719cd108f87c339f36715bd13c574de66d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreLeaf.nif": {
+   "bytes": 24522,
+   "sha256": "30a6888406f238aa2d2a8282c49b15de25f575f0bcc2b979c21d340b253d97d4"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreLength.nif": {
+   "bytes": 523684,
+   "sha256": "bff86fb29cfb86f871054d3f267d486179a64e9db3be70e4d6d42ff48c8c1318"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreLocker.nif": {
+   "bytes": 15593,
+   "sha256": "55b1baa31cbf81285801d6ac73a96ab3086cf6cbe8f2add74c3dbe1a156b7f9a"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStorePoles.nif": {
+   "bytes": 23324,
+   "sha256": "68b8d1ebea51380cffdc8f981528708e6c1ba0a6b2967c4e1febbe94e1156b9e"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreRack.nif": {
+   "bytes": 20331,
+   "sha256": "e38be58a4f3ae69dcdc8a4d3d3ab65f715f1fd096ea645c744443b71eeaf4460"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreShelf.nif": {
+   "bytes": 27828,
+   "sha256": "3895a0e6ffcd3c88c06221ecd212826808164074d94b700962ee0977c63ddf39"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStoreSteps.nif": {
+   "bytes": 11986,
+   "sha256": "45996ce7aec849d6df63711950c5bc7bcbf0cf3f61f03722a63632a4b0934955"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStove.nif": {
+   "bytes": 25547,
+   "sha256": "429e11bbb5d1da3d006e1e1500428f38cb1020b81b6db9514e2cab67609fead6"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStreetAnchor.nif": {
+   "bytes": 15879,
+   "sha256": "c318343c3c2c7eb8b7520f54951cfc34ce1825a2186b372e562943ea57e03c87"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStreetCapstan.nif": {
+   "bytes": 40185,
+   "sha256": "c810e1d1b2c526a5be3f50c61cee57b002e363ece913e790337babe1a206a1e9"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStreetCoil.nif": {
+   "bytes": 38177,
+   "sha256": "331b1e2598a228d9caeccc4007d82da263e9a49b83e342bd36243a730d6192b9"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStreetLamp.nif": {
+   "bytes": 37744,
+   "sha256": "3ff7b335a8f23a6c13d0e3caddf400eee77032a1e7046719e65fd5335afbf6d1"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtStreetNet.nif": {
+   "bytes": 28524,
+   "sha256": "15bbb066366ff40216559142703cf8de7e63557b2f7ea2520921b97d86afa542"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtSunkBarge.nif": {
+   "bytes": 451343,
+   "sha256": "0f251c7fd81d9a1872a0272775767f427cea1d96739428ae40fcf17267fb23c4"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWalk1.nif": {
+   "bytes": 522790,
+   "sha256": "2a0c88377160c6f9e1e4e36a7916b641b68b422e88198288dea434303c3bee42"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWalk2.nif": {
+   "bytes": 207060,
+   "sha256": "0a4bebccae00f630ad4d5862d216393356082b985a18a1e2be1fc685e32f04cc"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckAft.nif": {
+   "bytes": 583529,
+   "sha256": "6a02373aafe2e9c75e02f59c6949496d6c5345dfdc48d395ed63d5ad786b1f84"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckAnchor.nif": {
+   "bytes": 15878,
+   "sha256": "40c8f403a2ef30859365e9b1f32be94c5de868fa1a9826e4c22eb5d9631c5863"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckBunk.nif": {
+   "bytes": 34319,
+   "sha256": "328e82cad4f89fec3598b59c1fda9294e7c518a5544f8db8af4edef0b54ee685"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckCoil.nif": {
+   "bytes": 25872,
+   "sha256": "1b94376bc2f04a51f29c2cc9e53923ef33b168d89aec3e7d78f28bb71b67e785"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckCords.nif": {
+   "bytes": 48491,
+   "sha256": "b51766ed44b1263c84ae9d68bb006727ac8697b04d6c8cacf3bd68d43d81ce94"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckDecks.nif": {
+   "bytes": 445441,
+   "sha256": "ef55d151e77d2b9a117c15a8922d583589f0814f4167a0c0bee7d780b0f74ac5"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckFire.nif": {
+   "bytes": 68137,
+   "sha256": "2e697c805cbbebac5dde22eb7194def23be6e4e2d3dd413e13bcdb0429b07df9"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckFore.nif": {
+   "bytes": 361706,
+   "sha256": "1cc9af089ccf9f73f06c2c5a76c7f47a84012f6d963e95d78299ca0e46eafcd9"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckHammock.nif": {
+   "bytes": 12701,
+   "sha256": "ed2156ec2eb0c4746fe716f62e03601982d143bcef4eebb11de45ed8c6451e9d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckLamp.nif": {
+   "bytes": 33086,
+   "sha256": "fa3238f465003f5f2279413d6709bbaea48b0930dbd1c25990a3eadf0e994c3f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckLid.nif": {
+   "bytes": 14668,
+   "sha256": "881faf981f0ee054edfa86d99f6e4cca87163fa37eb46f90dc712699cacb4e1c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckPost.nif": {
+   "bytes": 43433,
+   "sha256": "298275d4505895710a8407cccce7194f84a90fd8ce86901ef83f758bde72256f"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRigging.nif": {
+   "bytes": 9037,
+   "sha256": "2eedec7209180b026f86439a9e2f832a1ad06efbedf0ddbaef83b3a61bfc2162"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRock0.nif": {
+   "bytes": 29026,
+   "sha256": "c2552b0c0c1bdb22d1653b87c2c2e0dabdd8cb481c4a50774c43fbddb57eb576"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRock1.nif": {
+   "bytes": 31936,
+   "sha256": "fd15bd9151b5a32f892d5a8cdcd7625b544c23c75c11fd676d495007c6da5e0c"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRock2.nif": {
+   "bytes": 25060,
+   "sha256": "37771cbbe45ff080bcfb273f2c1daa8484ac9d9ccc1641c4326a25f32a0768a6"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRock3.nif": {
+   "bytes": 21000,
+   "sha256": "1965b4b72ed25d31c97f689aa34e70a7c69452df19d4942909bf0e43a389463d"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRock4.nif": {
+   "bytes": 22192,
+   "sha256": "a9b7fd3d3d587504fa2b80198aa6c83fe2d78624c1d515b62b9a4a2966ff48ce"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckRock5.nif": {
+   "bytes": 31068,
+   "sha256": "a4f8ba376fb3c6c2fb830dbf9b5dfe008e045d7ed2548159ef3415c914077a72"
+  },
+  "meshes/Argonia/WreckTimber/ARGWtWreckTable.nif": {
+   "bytes": 42140,
+   "sha256": "d40160b977bb7bf62d8ec986f2d9d3f5f0011b9c27ffb5fc7802705bbe2da2c5"
+  },
+  "textures/Argonia/WreckTimber/WtFibre.dds": {
+   "bytes": 1398256,
+   "sha256": "f3bab8a687f96a02f764215844dcd01d55424820334520d5c99bacc4dc68911a"
+  },
+  "textures/Argonia/WreckTimber/WtFibre_n.dds": {
+   "bytes": 1398256,
+   "sha256": "029155da02e23e2c10eaaa2f07355ed05445a14143dbc537814bc9805f61d6f0"
+  },
+  "textures/Argonia/WreckTimber/WtGlass.dds": {
+   "bytes": 174904,
+   "sha256": "29856947855db471934bb8abaccdaca8994e01e998c4c25f31d9983021686485"
+  },
+  "textures/Argonia/WreckTimber/WtGlass_g.dds": {
+   "bytes": 174904,
+   "sha256": "2ebe6e7934706a9d5f7eee30c390f193d4b59b73d2d2b11d13b9cf276f3f633f"
+  },
+  "textures/Argonia/WreckTimber/WtGlass_n.dds": {
+   "bytes": 349680,
+   "sha256": "52a6450e2f71238841421bd642da67ddb199d3736ac88ecc26f5e832c0095191"
+  },
+  "textures/Argonia/WreckTimber/WtIron.dds": {
+   "bytes": 699192,
+   "sha256": "85b4f67265ee8835c8450f8c22418a26cde9bc4b522cee045ce0b4346f575e7a"
+  },
+  "textures/Argonia/WreckTimber/WtIron_n.dds": {
+   "bytes": 1398256,
+   "sha256": "daaccb690111d6b9f949ebbb967e9e7fba429e64a41a9662b53de995dee5eeb2"
+  },
+  "textures/Argonia/WreckTimber/WtName.dds": {
+   "bytes": 699192,
+   "sha256": "5967665d37069790b4578e4141d1a40946342a113eb173675c5d4275aa999cda"
+  },
+  "textures/Argonia/WreckTimber/WtName_n.dds": {
+   "bytes": 1398256,
+   "sha256": "bc6d7db786e422d73c8c2cff58256378832b305ad785255b540b723d5f3df7b6"
+  },
+  "textures/Argonia/WreckTimber/WtNet.dds": {
+   "bytes": 349680,
+   "sha256": "5d472788592b6aaf70258f09f6a9633ce09bdeef84a606c58a85e562eadac0cf"
+  },
+  "textures/Argonia/WreckTimber/WtNet_n.dds": {
+   "bytes": 349680,
+   "sha256": "7b6423e4bd0f1167aabe07fe7b7ab7ea0980806a8856b126aa6ef423dbc92db2"
+  },
+  "textures/Argonia/WreckTimber/WtOak.dds": {
+   "bytes": 699192,
+   "sha256": "165dd20c7da12eece05ad429513720cd9588730f102a7cadb8d3cd7f4bfa1275"
+  },
+  "textures/Argonia/WreckTimber/WtOak_n.dds": {
+   "bytes": 1398256,
+   "sha256": "8e02474896b1d651e47dd5415cf5bc9e81bf9d2251af92ba45c360f91cda292c"
+  },
+  "textures/Argonia/WreckTimber/WtRock.dds": {
+   "bytes": 699192,
+   "sha256": "0c2a6f178a9bec70d187bd4efaac64bf4fdfcfbf2413600187ed4340e97fb288"
+  },
+  "textures/Argonia/WreckTimber/WtRock_n.dds": {
+   "bytes": 1398256,
+   "sha256": "9bd24ea6e1ad301845cb22a33f060a96f9b36b3d88373b8510af3025d42584f0"
+  },
+  "textures/Argonia/WreckTimber/WtSail.dds": {
+   "bytes": 1398256,
+   "sha256": "eeb1a7bd69818a925a527e7893f2b001c371faa4dbe1541075a5f9d819315363"
+  },
+  "textures/Argonia/WreckTimber/WtSail_n.dds": {
+   "bytes": 1398256,
+   "sha256": "4b91251a3c1e2863ce8713bc3a64fd742bdc3060e6b1bdeb1fe9241f49d50884"
+  },
+  "textures/Argonia/WreckTimber/WtSalt.dds": {
+   "bytes": 699192,
+   "sha256": "4c2ff1b828ff568f9a0d094143e7bd91e508c4279ee0733429bbd53199e6b174"
+  },
+  "textures/Argonia/WreckTimber/WtSalt_n.dds": {
+   "bytes": 1398256,
+   "sha256": "65d0dae72447637cf82c3d4120881d6f3e65f8afec9f4c2cdc35463f15d14765"
+  },
+  "textures/Argonia/WreckTimber/WtSand.dds": {
+   "bytes": 699192,
+   "sha256": "df7cea5cb70d538ea90de5a5049b236783894bb30d20a4e9435744cc54a1c44c"
+  },
+  "textures/Argonia/WreckTimber/WtSand_n.dds": {
+   "bytes": 1398256,
+   "sha256": "86628b0418c4c5a625fe653dce98a89151df81afa1824ac933c70b57797250f9"
+  },
+  "textures/Argonia/WreckTimber/WtTar.dds": {
+   "bytes": 699192,
+   "sha256": "974c7b2376104a970d5982f58d43b4822582790dcf51c5a0be022103987d7d09"
+  },
+  "textures/Argonia/WreckTimber/WtTar_n.dds": {
+   "bytes": 1398256,
+   "sha256": "b0610b6e7b3e45d3f92675a596f7c7e73ba9df64378726c16e76041eb9fc7b56"
+  },
+  "textures/Argonia/WreckTimber/WtWeed.dds": {
+   "bytes": 349680,
+   "sha256": "a6320f229dc2e0e535634515cec769eb4ae3c3cf2e2745007078ba11108aff03"
+  },
+  "textures/Argonia/WreckTimber/WtWeed_n.dds": {
+   "bytes": 349680,
+   "sha256": "b0f214f7e6fdb7ecfe343c17487ec7a5943438b5f45fbaa8a79004aa4d509fdf"
+  }
+ }
+}
