@@ -70,6 +70,42 @@
   "id": "red-clay/hill/kiln0-0-4"
  },
  {
+  "kind": "coals",
+  "at": [
+   664.0,
+   -1168.0,
+   26.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "width": 0.53,
+  "id": "red-clay/hill/kiln1-0-5"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   925.0,
+   -1036.2,
+   26.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "width": 0.53,
+  "id": "red-clay/hill/kiln2-0-6"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   108.3,
+   -1194.9,
+   26.6
+  ],
+  "light": false,
+  "fixture": "built in",
+  "width": 0.53,
+  "id": "red-clay/hill/kiln3-0-7"
+ },
+ {
   "kind": "cook",
   "at": [
    -91.1,
@@ -84,7 +120,7 @@
    212.5
   ],
   "width": 0.56,
-  "id": "red-clay/hill/oven-0-5"
+  "id": "red-clay/hill/oven-0-8"
  },
  {
   "id": "red-clay/wallow/wallow-pit-0",
@@ -116,6 +152,42 @@
   ]
  },
  {
+  "id": "red-clay/wallow/hood-0-2",
+  "kind": "smoke",
+  "at": [
+   13916.0,
+   434.0,
+   7.2
+  ],
+  "light": false,
+  "why": "smoke",
+  "fixture": "ARGRcSmokeHood"
+ },
+ {
+  "id": "red-clay/wallow/hood-1-3",
+  "kind": "smoke",
+  "at": [
+   14154.0,
+   798.0,
+   -91.8
+  ],
+  "light": false,
+  "why": "smoke",
+  "fixture": "ARGRcSmokeHood"
+ },
+ {
+  "id": "red-clay/wallow/hood-2-4",
+  "kind": "smoke",
+  "at": [
+   14021.0,
+   -14.0,
+   134.1
+  ],
+  "light": false,
+  "why": "smoke",
+  "fixture": "ARGRcSmokeHood"
+ },
+ {
   "kind": "smoke",
   "at": [
    -44.7,
@@ -142,16 +214,16 @@
  {
   "kind": "cook",
   "at": [
-   -1150.4,
-   14003.6,
-   46.2
+   -1151.9,
+   14000.7,
+   53.2
   ],
   "light": true,
   "fixture": "built in",
   "light_at": [
-   -1174.2,
-   13956.8,
-   62.0
+   -1175.7,
+   13953.9,
+   69.0
   ],
   "width": 0.56,
   "id": "red-clay/lakewall/shoreoven0-0-2"
@@ -159,16 +231,16 @@
  {
   "kind": "cook",
   "at": [
-   967.8,
-   13914.0,
-   46.2
+   969.1,
+   13911.0,
+   53.2
   ],
   "light": true,
   "fixture": "built in",
   "light_at": [
-   989.9,
-   13866.4,
-   62.0
+   991.3,
+   13863.4,
+   69.0
   ],
   "width": 0.56,
   "id": "red-clay/lakewall/shoreoven1-0-3"

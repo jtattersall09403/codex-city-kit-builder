@@ -271,14 +271,14 @@
   "kind": "entry",
   "key": "ARGRcLeafLow",
   "pos": [
-   -123.5,
-   13891.4,
+   -124.8,
+   13866.9,
    3.5
   ],
   "turn": 0.0524,
   "middle": [
-   -123.5,
-   13891.4,
+   -124.8,
+   13866.9,
    84.0
   ],
   "arrival": [
@@ -286,7 +286,7 @@
    13765.6,
    3.5
   ],
-  "facing": 3.1944,
+  "facing": 3.194,
   "partner": "red-clay/street/in",
   "what": "into BuriedStreet"
  },
