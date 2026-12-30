@@ -365,6 +365,25 @@ def turns(m, at, axis, w, h, n, r, stock, row='rope', up=(0, 0, 1), col=1.):
     m.grid(stock.mat, rows[::-1], uv[::-1], np.repeat(dark, 5, 1)[..., None] * np.broadcast_to(np.asarray(col, float), 3), True)
 
 
+def cross(m, at, a, b, see, r, stock, seed=0, rope=.0085, col=.9, fine=True):
+    """Two poles that cross, tied: cord over the crossing both ways, cornerwise, on the side that is seen. a, b: how the two run. r: the nearer one's radius. 64 triangles, 32 when it is not fine."""
+    a, b, see = unit(a), unit(b), unit(see)
+    for k, d in enumerate((unit(a+b), unit(a-b))):
+        d = unit(d-see*(d @ see))
+        side = np.cross(d, see)
+        W = r*1.30
+        T = np.linspace(-.35, math.pi+.35, 5)
+        P, uv, C = [], [], []
+        for i, x in enumerate((-2, -1, 0, 1, 2) if fine else (-1.5, 0, 1.5)):
+            up = rope*(.2 if i % 2 == 0 else 1.7)
+            P.append([at+d * math.cos(t)*(W*1.15+up)+see*(math.sin(t)*(r*1.10+k*.004)+up*max(0, math.sin(t)))+side*x*rope*1.15 for t in T])
+            uv.append([(t*W/stock.metres+.13*i+.07*seed, float(stock.v("rope", .5 if i % 2 else .02))) for t in T])
+            C.append([col*(1. if i % 2 else .5)]*5)
+        P = np.array(P)
+        good = np.cross(P[0, 3]-P[0, 1], P[-1, 2]-P[0, 2]) @ see > 0
+        m.grid(stock.mat, P, np.array(uv), np.array(C), True, flip=not good)
+
+
 def bind(m, at, axis, r, n, fibre, rope=.011, sides=6, col=1.):
     """n turns of rope round something round, a pole or a pile of radius r: `turns` with its two ends down on the wood, so nothing shows between."""
     at = np.asarray(at); f, x, y = frame(at, at+np.asarray(axis)); A = np.linspace(0, math.tau, sides+1); k = 2*n+1; o = 1/math.cos(math.pi/sides); R = np.asarray([r-.003 if i in (0, k-1) else r*o+rope*(1.5 if i % 2 else .3) for i in range(k)]); s = (np.arange(k)-n)*rope

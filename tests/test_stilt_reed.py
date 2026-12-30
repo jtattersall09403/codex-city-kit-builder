@@ -44,3 +44,56 @@ def test_a_house_and_its_room_agree():
     h = house.House(COAST, house.square(4.8, 7.2), [house.Door(0, 2.4), house.Win(1, 2.)])
     a, b = house.outside(h).bounds(), house.inside(h).bounds()
     assert b[1][2] <= a[1][2]+.02 and (np.abs(b[0][:2]) <= np.abs(a[0][:2])+.02).all()
+
+
+def test_a_roof_seen_from_below_is_round_bundles_that_lie_along_it():
+    """An unseen roof, steeper than any in the show and in five courses: relief under it, nothing gone through it, no fringe that hangs free and is seen on edge."""
+    from stock import WATTLE, Mesh, cover
+    S = lambda u, t: np.array([3.7*u, 2.9*t, 2.2+3.3*t])
+    up = np.cross([3.7, 0, 0], [0, 2.9, 3.3])
+    up /= np.linalg.norm(up)
+    m = Mesh()
+    cover.soffit(m, S, lambda u, t: up, WATTLE, [0, .19, .41, .6, .83, 1.], seed=23)
+    P = np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for rows in m.parts.values() for r in rows])
+    deep = -(P-S(0, 0)) @ up
+    assert deep.min() > -.02 and .07 < deep.max() < .20
+    assert m.count < 90*3.7*np.hypot(2.9, 3.3)
+
+
+def test_a_woven_wall_closes_at_every_height():
+    """The last course of a withy wall reaches the top: a wall a finger higher than the row once stopped short."""
+    from stock import WATTLE, Mesh, cover
+    for high in (.31, .99, 1.0, 1.01, 1.7, 2.05, 3.1):
+        m = Mesh()
+        cover.withy(m, (.3, -1.1), (2.9, .4), .2, .2+high, WATTLE, 3)
+        lo, hi = m.bounds()
+        assert abs(hi[2]-.2-high) < .12 and lo[2] < .25, (high, lo, hi)
+
+
+def test_a_fringe_is_solid_at_its_root_and_ragged_at_its_end():
+    from sheets import strand
+    a = strand.wattle(n=512)[-1]
+    v0 = strand.ROWS["withy"]+strand.ROWS["under"]
+    n = a.shape[0]
+    row = a[int((v0+.02)*n/strand.METRES):int((v0+strand.ROWS["tuft"]-.02)*n/strand.METRES)]
+    q = n//4
+    for k in range(4):
+        assert row[:, k*q+3:k*q+int(.05*n/strand.METRES)].mean() > .97
+        assert .02 < row[:, k*q+int(.75*q):k*q+q-3].mean() < .6
+
+
+def test_a_laden_boat_is_dry():
+    import water
+    from stock import DARK
+    a, b = (water.boat(5.4, 1.3, .55, DARK, "lapped", seats=3, seed=4, deep=d) for d in (0., .13))
+    assert abs(a.bounds()[1][2]-b.bounds()[1][2]-.13) < .03          # she is let down
+    P = np.concatenate([np.asarray(r[0], float).reshape(-1, 3) for rows in b.parts.values() for r in rows])
+    mid = P[(np.abs(P[:, 0]) < 1.) & (np.abs(P[:, 1]) < .3)]
+    assert ((mid[:, 2] > .02) & (mid[:, 2] < .16)).any()          # and has boards over the water inside her
+
+
+def test_the_riverside_things_stay_small():
+    import riverside
+    for f, a in ((riverside.creel, ()), (riverside.firering, ()), (riverside.tub, ()), (riverside.tray, ()), (riverside.driftwood, (1.3, 77)), (riverside.growth, (.11, 41, .3))):
+        lo, hi = f(*a).bounds()
+        assert (hi-lo).max() < 3, f.__name__

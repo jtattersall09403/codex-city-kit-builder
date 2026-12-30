@@ -278,13 +278,13 @@
    "id": "stove-top",
    "role": "top",
    "position": [
-    -1.24,
+    -1.02,
     1.76,
-    0.7899999999999999,
+    0.7999999999999999,
     3.141592653589793
    ],
    "extent": [
-    0.75,
+    0.5,
     0.5,
     0.03
    ],
@@ -1059,22 +1059,67 @@
    "what": "HullHouse: a mat 15"
   },
   {
-   "id": "stilt-reed/0617f928363cc22c",
+   "id": "stilt-reed/35783be0ee754b2f",
    "mesh": "ARGSrdDHullHouseCoilA",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.35,
-    -1.05,
+    -1.72,
+    -1.62,
     0.0
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: hauling cable 16"
+   "what": "HullHouse: hauling cable, by the chest 16"
   },
   {
-   "id": "stilt-reed/12e99be1afaf8e17",
+   "id": "stilt-reed/4c50408e63863763",
+   "mesh": "ARGSrdDHullHouseCoilT",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.42,
+    0.02,
+    0.76
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: the line that is being spliced 17"
+  },
+  {
+   "id": "stilt-reed/524641cd48a102ea",
+   "mesh": "ARGSrdDHullHouseCoilU",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.62,
+    -0.02,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: cable under the table 18"
+  },
+  {
+   "id": "stilt-reed/25a9f2d1c7d55bab",
+   "mesh": "ARGSrdDHullHouseHanks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.55,
+    -1.9,
+    1.62
+   ],
+   "yaw": 3.141593,
+   "scale": 1.0,
+   "section": "show-stilt-reed/HullHouse",
+   "what": "HullHouse: small stuff, made up 19"
+  },
+  {
+   "id": "stilt-reed/78dbb9c15ff3eb67",
    "mesh": "ARGSrdDHullHousePort",
    "type": "STAT",
    "slot": null,
@@ -1086,10 +1131,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: a round light from her stern 17"
+   "what": "HullHouse: a round light from her stern 20"
   },
   {
-   "id": "stilt-reed/95c30192bce96dea",
+   "id": "stilt-reed/799b15a1aaa7c89e",
    "mesh": "ARGSrdDHullHouseLady",
    "type": "STAT",
    "slot": null,
@@ -1101,10 +1146,10 @@
    "yaw": 2.641593,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: her figurehead, brought in out of the rain 18"
+   "what": "HullHouse: her figurehead, brought in out of the rain 21"
   },
   {
-   "id": "stilt-reed/8b21765e28eb1ba2",
+   "id": "stilt-reed/0d151939242c38a8",
    "mesh": "ARGSrdDHullHouseBoat",
    "type": "STAT",
    "slot": null,
@@ -1116,7 +1161,7 @@
    "yaw": 0.15,
    "scale": 1.0,
    "section": "show-stilt-reed/HullHouse",
-   "what": "HullHouse: floats 19"
+   "what": "HullHouse: floats 22"
   }
  ]
 }

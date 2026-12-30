@@ -22,6 +22,18 @@ def weir(s, g):
     s.put("Y_FloatMend", lambda: hang.line(3.0, ["float", "float", "gourd"], 14, 5, False, .16), (9.98, -.9, 2.2+2.05), math.pi/2, "floats under the mending roof")
     s.put("Y_WashWeir", lambda: hang.washing(2.6, 5, 4), (6.4, -5.06, 2.2+1.35), 0, "washing on the walk's rail")
     s.put("Y_Mat", lambda: hang.garment(.9, .8, "sail", (1.05, .82, .52), 3), (.6, -5.08, 2.2+1.02), 0, "a blanket airing on the rail")
+    # what the river and the work leave: weed and shell on the piles, creels and floats where they were put down, sticks at the bank
+    for i, (x, y) in enumerate([(sx, sy) for sy in (-8.3, -10.6, -13.15) for sx in (-8.25, -6.15)]):
+        s.put(f"Y_Growth{i % 3}", lambda i=i: riverside.growth(.150, i), (x, y, 0), i*1.1, f"weed and shell on a pile of the landing {i}")
+    for i, (x, y) in enumerate(((-10.3, -6.3), (-7, -6.3), (-3.7, -6.3), (1.6, -5.2), (3.6, -5.2), (8.6, -4.9), (13.4, -4.9), (9.9, -3.0), (14.1, -3.0))):
+        s.put(f"Y_GrowthP{i % 3}", lambda i=i: riverside.growth(.125, i+5, .30, 40), (x, y, 0), i*.9, f"weed and shell on a leg {i}")
+    s.put("Y_CreelA", lambda: riverside.creel(.62, .22, 1), (-6.45, -2.25, 2.2), 0, "a creel on the deck")
+    s.put("Y_CreelB", lambda: base.many([lambda m, k=k: m.add(water.trap(.8, .19, k+3, 0), ((0, .06, .03)[k], (0, .40, .20)[k], (0, 0, .33)[k]), .1*k) for k in range(3)]), (-8.0, -6.15, 2.2), .1, "eel traps in a heap")
+    s.put("Y_CreelA", None, (-5.05, -6.2, 2.2), 1.7, "another by it")
+    s.put("Y_FloatHeap", lambda: riverside.floatheap(12, 5), (-7.55, -9.6, 1.0), .4, "net floats on the landing")
+    s.put("Y_Tray", lambda: riverside.tray(.7, .8, 3, .06), (-8.7, -1.98, 2.2+1.55), 0, "a reed tray hung on the house")
+    for i, (x, y, a) in enumerate(((13.6, -12.5, .3), (-14.6, -12.2, 1.2), (15.0, -7.6, 2.0))):
+        s.put("Y_Drift", lambda: riverside.driftwood(1.9, 4), (x, y, max(g(x, y), 0)-.03), a, f"what the river left {i}")
     s.put("Y_CoilW", lambda: hang.coil(.30, 5), (-7.8, -12.6, 1.0), 0, "a line on the landing")
     s.put("Y_CoilG", lambda: hang.coil(.22, 6, .014, 3, (.55, .95, .80)), (-5.2, -5.9, 2.2), 0, "metal rope of the Kothringi")
     s.put("Y_OarsW", lambda: hang.oars(3, 2.6, 5), (-5.0, -1.92, 2.2), 0, "oars by the wall")
@@ -270,6 +282,14 @@ def harbour(s, g):
 
 def gallery(s, g):
     F, U, B = .95, burnt.UP, burnt.BAY
+    for i, (x, y, a) in enumerate(((-3.2, -16.2, .2), (8.4, -16.0, 2.4), (.4, -16.4, 1.1), (12.6, -16.1, .7))):
+        s.put("Y_DriftB", lambda: riverside.driftwood(1.8, 9), (x, y, max(g(x, y), 0)-.03), a, f"driftwood at the stakes' foot {i}")
+    s.put("Y_TubB", lambda: riverside.tub(.34, .46, 6), (.3, -7.3, g(.3, -7.3)), .4, "water by the fire")
+    for i, (x, y) in enumerate(((7.2, -5.2), (3.9, -3.2), (6.9, -4.2))):
+        s.put("Y_SticksB", lambda: riverside.sticks(13, 1.05, .11, 5), (x, y, g(x, y)-.02), i*1.4, f"split props for the fire {i}")
+    for i, (x, y) in enumerate(((2.15, -20.0), (4.25, -20.0))):
+        s.put("Y_GrowthB", lambda: riverside.growth(.150, 3, .26), (x, y, 0), i*2., f"weed and shell on the landing's piles {i}")
+    s.put("Y_WatchFire", lambda: burnt.firebox(), (B*2.5, .1, F+3*U+.80), 0, "the watch's fire, in its box")
     for i, x in enumerate((B*1.2, B*2.5, B*3.8)):
         s.put("Y_LampTop", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, .3, F+3*U-.42), 0, f"a lamp in the third gallery {i}")
 

@@ -6,7 +6,7 @@
  "narrow": [],
  "fixed": {
   "ARGSrdDBurntRoomTools": "dressing, part of the building: the splitter's tools 1, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a rust-red blanket 2, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a Legion cloak for a blanket 2, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 3, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 4, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 5, tied, sewn or pegged where it is",
@@ -36,8 +36,8 @@
    "owner": "the smith's family",
    "lock": 1,
    "pose": [
-    -0.329,
-    -1.408,
+    -0.328,
+    -1.425,
     0.0,
     3.185
    ],

@@ -53,6 +53,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
     surface(u, t): the roof's face as a point; u 0 to 1 along it, t 0 at the eave to 1 at the ridge. It may curve both ways and narrow to a point.
     out: roughly which way is up and out, a vector or a function of (u, t). fine: every sheaf rounded, for a roof within 4 m of an eye.
     under: what is seen from below, dark reed on its battens, or the name of another row (`thatch`, for a room open to its roof). tint(point): a colour or a number, for soot, a new patch, a wet side.
+    under may also be a function: then only that is called, with (m, S, normal), and no roof is laid over it: a room's own lining (`soffit`).
     About 25 triangles a square metre; 45 with fine."""
     S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
@@ -71,6 +72,9 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
         e = 1e-3
         n = np.cross(S(u+e, t)-S(u-e, t), S(u, t+e)-S(u, t-e))
         return unit(n if n @ way(u, t) > 0 else -n)
+    if callable(under):
+        under(m, S, normal)
+        return D
     for c in range(K):
         d0, d1 = D[c], D[c+1]
         wide = np.linalg.norm(np.diff([S(u, d0+1e-4) for u in U], axis=0), axis=1).sum()
@@ -113,6 +117,51 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
                 q = [S(u, d)-normal(u, max(d, .01))*.05 for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]
                 _sheet(m, stock.mat, q, [(0, V[0]), (La, V[0]), (La, V[1]), (0, V[1])], .46*col, -normal((j+.5)/k, (d0+d1)/2))
     return D
+
+
+def soffit(m, S, normal, stock, cuts, sheaf=.36, hang=.055, belly=.030, col=1., seed=0, tint=None, loose=.26):
+    """Thatch as it is seen from the room under it: bundles of straw, each round, its foot come down over the lath below and its ends loose. S and normal: as `thatch` hands them to its `under`.
+
+    cuts: where the laths run, as shares of the way from eave to ridge, 0 and 1 included. stock: rows `under` and `tuft` (sheets/strand.py). About 10 triangles a bundle, 55 a square metre."""
+    g = np.random.default_rng(seed+15)
+    shade = (lambda p: 1.) if tint is None else tint
+    s3, T = np.array([0., .5, 1.]), np.array([0., .55, 1.])
+    for d1, d0 in zip(cuts[1:], cuts[:-1]):          # d1 the higher
+        U = np.linspace(0, 1, 9)
+        wide = np.linalg.norm(np.diff([S(u, (d0+d1)/2) for u in U], axis=0), axis=1).sum()
+        if wide < .10:
+            continue
+        N = max(1, round(wide/sheaf))
+        cut = np.linspace(0, 1, N+1)
+        cut[1:-1] += g.uniform(-.16, .16, N-1)/N
+        for j in range(N):
+            u0, u1 = cut[j], cut[j+1]
+            um = (u0+u1)/2
+            n = -normal(um, (d0+d1)/2)
+            fall = unit(S(um, d0)-S(um, d1))
+            long = np.linalg.norm(S(um, d0)-S(um, d1))
+            low, fat = hang*g.uniform(.6, 1.35), belly*g.uniform(.6, 1.4)
+            past = g.uniform(.03, .09)
+            P = np.array([[S(u0+(u1-u0)*s, d1+(d0-d1)*t)+n*(.012+low*t**1.3+fat*math.sin(math.pi*s)*(.35+.65*t))+fall*(past*t if t > .9 else 0) for s in s3] for t in T])
+            k = stock.metres
+            w = np.linalg.norm(P[-1, -1]-P[-1, 0])
+            lay = min(.96, max(w, .12)/stock.tall('under'))
+            v0, f = g.uniform(.02, .98-lay), g.random()
+            uv = np.array([[(f+t*(long+past)/k, float(stock.v('under', v0+lay*s))) for s in s3] for t in T])
+            c = np.asarray(col, float)*g.uniform(.74, 1.12)*np.broadcast_to(np.asarray(shade(P[1, 1]), float), 3)
+            C = np.array([[c*a*b for b in (.72, 1., .72)] for a in (.58, .94, 1.)])          # dark where it goes up behind the bundle over it
+            out = np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ n > 0
+            m.grid(stock.mat, P, uv, C, True, flip=not out)
+            cell = .25*int(g.integers(4))+.002
+            run = loose*g.uniform(.7, 1.25)
+            h = min(.94, w/stock.tall('tuft'))
+            t0 = g.uniform(0, .97-h)
+            va, vb = stock.v('tuft', t0+.01), stock.v('tuft', t0+h)
+            way = unit(fall-[0, 0, .10]-n*.10)          # it lies along the roof: a fringe that hangs free is seen on edge from the floor and breaks into crumbs
+            a, b = P[-1, 0]-fall*.07+n*.006, P[-1, 2]-fall*.07+n*.006
+            mid = P[-1, 1]-fall*.07+n*.008
+            for x0, x1, y0, y1 in ((a, mid, va, (va+vb)/2), (mid, b, (va+vb)/2, vb)):
+                craft._quad(m, stock.mat, [x0, x1, x1+way*run, x0+way*run], [(cell, y0), (cell, y1), (cell+.24, y1), (cell+.24, y0)], [c*1.02]*2+[c*.8]*2, [n]*4)
 
 
 def verge(m, surface, u, stock, thick=.15, col=1., steps=6, outward=None):
@@ -640,3 +689,37 @@ def scales(m, surface, stock, row='shell', size=.40, cells=5, col=1., seed=0, ou
                 m.tris(stock.mat, tri, w, np.array(sh)[:, None]*tone, nn)
     if under is not None:
         skin(m, surface, stock, row, out, wide=.9, high=.6, col=under, off=-.01)
+
+
+def withy(m, a, b, z0, z1, stock, col=1., seed=0, close=False, both=True, foot=None, wet=None):
+    """Withies woven round stakes from a to b, on the sheet that is laid stem by stem: it bellies between its uprights, and is dark at the foot where the wet comes up.
+    wet=(z, h): it stands in water whose top is z, and is black and green to h above it.
+    close: seen from a stride away, so it is cut finer. foot: over what height it darkens."""
+    high = z1-z0
+    a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]
+    L = np.hypot(*(b-a))
+    u = (b-a)/L
+    o = np.array([u[1], -u[0]])
+    g = np.random.default_rng([abs(int(seed)), int(L*100), int(high*100)])
+    nx, nz = max(1, round(L/(.31 if close else .8))), max(1, round(high/(.33 if close else .99)))
+    row = stock.tall('withy')
+    Zs = np.unique(np.r_[np.linspace(0, high, nz+1), np.arange(row, high-.02, row), [z for z in ((wet[0]-z0, wet[0]+wet[1]*.5-z0, wet[0]+wet[1]-z0) if wet else ()) if .05 < z < high-.05]])
+    Zs = Zs[np.r_[True, np.diff(Zs) > 1e-4]]
+    S = np.linspace(0, 1, nx+1)
+    off = g.uniform(-1, 1, (len(Zs), nx+1))*(.013 if close else .010)
+    off[:, [0, -1]] *= .3
+    u0 = .125*int(g.integers(16))
+    foot = foot or .45
+    for lo in np.arange(0, high-.021, row):          # one width of the sheet over the next
+        k = [i for i, z in enumerate(Zs) if lo-1e-6 <= z <= lo+row+.0211]          # the last course is drawn out over what is less than a withy
+        if len(k) < 2:
+            continue
+        shift = .0 if high > row else g.uniform(0, max(1e-3, 1-high/row-.02))
+        P = np.array([[[*(a+u*L*s+o*off[i, j]), z0+Zs[i]] for j, s in enumerate(S)] for i in k])
+        uv = np.array([[((L*s)/stock.metres+u0+.125*round(lo*9), float(stock.v('withy', 1-min(1, shift+(Zs[i]-lo)/row)))) for s in S] for i in k])
+        c = np.asarray(col, float)*np.ones(3)*(1-.34*np.clip(1-(Zs[k]+(0 if z0 < .3 else 9))/foot, 0, 1))[:, None, None]*(1+.10*g.uniform(-1, 1, (len(k), nx+1)))[..., None]
+        if wet:
+            q = np.clip(1-(Zs[k]+z0-wet[0])/wet[1], 0, 1)[:, None, None]
+            c = c*(1-q)+c*q*np.array([.30, .40, .24])
+        for d in (1, -1) if both else (1,):
+            m.grid(stock.mat, P+np.array([*o, 0])*.004*d, uv, c, True, flip=d < 0)
