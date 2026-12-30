@@ -1,5 +1,5 @@
 {
- "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed.",
+ "leave": "Spears and crates are the game's own. The stepped block in the middle foreground: ours has a causeway of slabs over the heap, so that the hall can be crossed. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: crates, tool boxes, lanterns, rope, flames.",
  "study_sha": "9dd6d675551cafde38c66b3b260f0f8fb1355a99a664558fd6c4253398a72cea",
  "renders": [
   "idol-pit-6.jpg",
@@ -7,13 +7,13 @@
   "idol-pit-8.jpg"
  ],
  "renders_sha": [
-  "459ede4bf5e94e4034638bf0b05428ebeb5b494755231fc18a2659681c7d5133",
-  "b036f5fb18139abe6e2bc1a4693f88d39f863cb4765e2321ce0f309d442c231f",
-  "ccdc15175382175a678560450e95316390d73badb5cbf97ce578cf73be9239d1"
+  "2767d199f18a5e7dd260e485f83df6843f242e4aaedafb79d877069cc1e7ca94",
+  "36fd00b8992610494411bea5677a99fbe6a83e71c38629d72fda9896d708cf10",
+  "5fa08a8fb3aed4a809835b4e6a3d661535862f0fc4814e349a9728fe84033515"
  ],
  "whole": {
-  "says": "masonry and ceiling match, but the heap and idol are blocky with one repeated scale texture, carved slabs are flat prints, the vault has no broken opening and hangs blade-like roots, little rubble, and floor lamps blow out the stone",
-  "score": 65
+  "says": "vault, masonry and frieze match; the heap and idol are faceted boxes under one repeated scale texture, carved slabs are flat printed strips, no broken opening, roots are straw-like blades, little rubble, pale see-through bands on walls and a see-through slab at the right; no tripod or sledge shows",
+  "score": 64
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "corbel courses, painted glyph frieze, coursed wall",
-   "says": "equal: same depth, edges, frieze and crack detail, with moss on ours",
-   "score": 100
+   "there": "corbel courses over the glyph frieze and wall blocks",
+   "says": "near equal; pale dashes on the course edges and a see-through pale band down the wall",
+   "score": 90
   },
   {
    "square": "A2",
@@ -40,8 +40,8 @@
     3.2
    ],
    "render": 1,
-   "there": "corbel courses, hanging pale strips, top of the idol",
-   "says": "courses equal; ours has no broken opening, the roots are flat pale blades like spikes hanging in a row, no hanging moss, and the idol headdress is a smeared plain block with banded shading",
+   "there": "corbel courses, straw-like hanging blades, idol head",
+   "says": "study richer: broken open vault with rubble, fine roots, hanging moss. Ours has flat pale blades like straw, no opening, a blocky headdress with see-through striping",
    "score": 55
   },
   {
@@ -54,8 +54,8 @@
     3.2
    ],
    "render": 1,
-   "there": "corbel courses, hanging pale strips, idol top",
-   "says": "study richer: ragged broken vault with rubble, branching fine roots, moss trails. Ours roots are straight flat blades and there is no opening",
+   "there": "corbel courses, hanging blades, idol head",
+   "says": "study richer: ragged broken opening with rubble, branching roots, moss trails. Ours roots are flat straight blades, no opening",
    "score": 55
   },
   {
@@ -68,9 +68,9 @@
     3.3
    ],
    "render": 1,
-   "there": "corbel courses, painted glyph frieze, wall",
-   "says": "equal in masonry, edges and frieze",
-   "score": 100
+   "there": "corbel courses over frieze and wall blocks",
+   "says": "near equal; pale see-through vertical bands on the wall",
+   "score": 90
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.6
    ],
    "render": 1,
-   "there": "leaning painted slab and scale-textured blocks",
-   "says": "study far richer: deep carved glyph bands and relief on a thick moulded frame. Ours slab is a flat printed panel of repeated rectangles and the blocks are boxes under one tiled scale pattern",
-   "score": 55
+   "there": "leaning flat frame with printed strips, scale-textured boxes",
+   "says": "study far richer: deep carved glyph bands and relief on a thick moulded frame. Ours thin printed strips, boxes under one scale texture, a see-through patch",
+   "score": 45
   },
   {
    "square": "B2",
@@ -96,8 +96,8 @@
     6.4
    ],
    "render": 1,
-   "there": "heap of scaled blocks and the seated idol with bowl",
-   "says": "study has modelled heads with eyes, nostrils and graded scales and a carved idol with headdress and hands. Ours heap reads as stacked boxes in one scale texture, the idol blocky with a featureless face",
+   "there": "heap of scaled boxes, causeway slabs, seated idol",
+   "says": "study has modelled heads with eyes and graded scales, a carved idol and a timber hoist. Ours heap reads as stacked boxes, idol face blank, no hoist in view",
    "score": 55
   },
   {
@@ -110,8 +110,8 @@
     7.0
    ],
    "render": 1,
-   "there": "fallen scaled blocks, painted slab, claw shapes",
-   "says": "study's fallen head reads as a head with carving and relief frames; ours is a jumble of faceted boxes with a flat printed slab",
+   "there": "tilted scaled boxes, a frame, prong-like head parts",
+   "says": "study fallen head reads as a head with carving and relief frames; ours a jumble of faceted boxes with flat printed frame; no ladder or saw in view",
    "score": 55
   },
   {
@@ -124,9 +124,9 @@
     6.4
    ],
    "render": 1,
-   "there": "coursed wall, frieze and painted slab leaning on the right",
-   "says": "wall equal; ours carved slab is a flat printed panel where the study's is a deep carved frame",
-   "score": 85
+   "there": "coursed wall and a hollow printed frame",
+   "says": "wall equal; frame is a flat printed strip box, a see-through slab hangs beside it and pale bands cross the wall",
+   "score": 75
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.8
    ],
    "render": 1,
-   "there": "painted slab, a hand-like stone claw and scaled blocks",
-   "says": "study's two slabs are deeply carved in relief with worn edges; ours is a flat decal of repeated rectangles. Crate and tool box not counted",
-   "score": 50
+   "there": "printed frame strips, scale boxes, pronged head parts",
+   "says": "study two tall deeply carved glyph slabs; ours none, only thin flat printed strips. Crate and tool box not counted",
+   "score": 45
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10.0
    ],
    "render": 1,
-   "there": "fallen reptile head with claw, teeth and scales",
-   "says": "ours head has good bulk but faceted flat planes, no eye or nostril carving, no rubble or cracked floor, and is blown out pale by the floor lamp; loose things not counted",
-   "score": 70
+   "there": "a scaled serpent head with flat snout and finger-like horns",
+   "says": "study head has eyes, nostrils and graded scales over a rubble hollow; ours is faceted flat planes, one scale tile, no rubble. Loose things not counted",
+   "score": 60
   },
   {
    "square": "C3",
@@ -166,24 +166,19 @@
     10.0
    ],
    "render": 1,
-   "there": "causeway of stepped slabs over the floor",
-   "says": "study's blocks are thick, cracked, chipped and strewn with grit and rubble; ours are near identical clean bevelled slabs with flat moss speckle, washed out, no grit",
-   "score": 65
+   "there": "causeway of clean bevelled slabs",
+   "says": "the stepped block is left out on purpose (ours is a causeway); not counted",
+   "score": null
   },
   {
    "square": "C4",
    "shows": "a carved stone lashed on a timber sledge with straw and rope, broad cracked floor slabs, loose blocks",
-   "ours": [
-    7.2,
-    5.8,
-    10.0,
-    10.0
-   ],
+   "ours": null,
    "render": 1,
-   "there": "a fallen reptile head with cone teeth beside a floor lamp",
-   "says": "no sledge with lashed stone, no loose rubble or slab floor detail; ours teeth are plain cones and the head is washed out by a bare glowing lamp dish",
-   "score": 55
+   "there": "",
+   "says": "no sledge with lashed stone visible in any of the three renders; a serpent head stands in this corner. If the sledge is in the hall, it needs a render that shows it",
+   "score": 0
   }
  ],
- "whole_sha": "a78d36d659ed2a4592e817c193202662ab405ff103f6e78fe70782d5dea15a7a"
+ "whole_sha": "d3beae549022bbb4338f89c5fc559e9f4ae151cf51aec2185550381dde24aded"
 }

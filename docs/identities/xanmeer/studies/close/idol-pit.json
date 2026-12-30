@@ -1,5 +1,5 @@
 {
- "leave": "The water in the pit: the way into the hall is at its foot.",
+ "leave": "The water in the pit: the way into the hall is at its foot. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: pots, barrels, washing, racks, bales on the ledges.",
  "study_sha": "d73ffe6770910a458371000e90d3288b132cdc71ab232acf55bb6d497dad5ba8",
  "renders": [
   "idol-pit-1.jpg",
@@ -8,14 +8,14 @@
   "idol-pit-9.jpg"
  ],
  "renders_sha": [
-  "4bc0b8a491da41331123138588625abea672ac341478ef268115efb4b750afe7",
-  "f55c38278cfcbb298606a0ce55c4cf0dfcfb83ff184a18261d26f2389c57912d",
-  "a9c5c9b1696f50b49e9629d59864b7fe17ae252d08f4d9614b67b750a6a87ff7",
-  "3a5b93142bc66d9dd2f7a6759b035681d4d20435b376526afc373d9bfc09183b"
+  "68208e2d7ec03a0ece7926522ed42b69ae3f540012fee6660d07d500648453f1",
+  "79a2b35366c88c87de908984d11c8061a94b45c53b2086380eaa15be987e1682",
+  "1e2a4cf3c17846279d5849f0ba06a464daebe33e67f62e487f2ff4d7f5381445",
+  "84168fc5c65d6f526ad835c3468b81036e48a7c2c2f6bc37f14cd05c5efcb840"
  ],
  "whole": {
-  "says": "stonework, idols and crane stand with the study; it is richer in the ledge camp (awning, pots, rack, washing), longer vines and deeper contrast, where ours is hazy and bare",
-  "score": 86
+  "says": "The study is richer: deeper rugged wall relief, long hanging vines on every tier and crisp contrast; ours is paler, its walls carry thin stacked slab courses and stiff bare root poles. Idols, crane and floors are as good.",
+  "score": 93
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.7
    ],
    "render": 1,
-   "there": "the first idol with disc and headdress band",
-   "says": "as rich: carved band, scales, moss and joints; the study has a finer collar",
-   "score": 97
+   "there": "seated crocodile idol with disc and headdress",
+   "says": "Scales and moss are rich; the study has more carved ornament on collar, shoulders and arms.",
+   "score": 95
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.8
    ],
    "render": 1,
-   "there": "two idols, one with a bowl",
-   "says": "as rich: heads, bowl, scales and moss carry as much detail",
-   "score": 97
+   "there": "two idols, one holding a bowl",
+   "says": "As strong in form; the study has more carved ornament on collar, shoulders and arms.",
+   "score": 95
   },
   {
    "square": "A3",
@@ -56,9 +56,9 @@
     4.0
    ],
    "render": 1,
-   "there": "the broken idol and the bowl idol",
-   "says": "as rich: same broken form and bowl, with scales and moss",
-   "score": 97
+   "there": "broken idol and bowl idol",
+   "says": "As strong in form and wear; slightly less carved ornament than the study.",
+   "score": 96
   },
   {
    "square": "A4",
@@ -70,8 +70,8 @@
     4.2
    ],
    "render": 1,
-   "there": "treadwheel crane with lashings, hook and block",
-   "says": "as rich or richer: lashed timbers, pulley, wheel and load",
+   "there": "timber treadwheel crane with lashings, hook and block",
+   "says": "Ours is as detailed or more: lashings, wheel, pulley and hung block.",
    "score": 100
   },
   {
@@ -84,9 +84,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wall corner, idol legs, roots, block, ladder",
-   "says": "as rich: ashlar, roots, ivy and the fallen block",
-   "score": 100
+   "there": "wall corner, idol legs, fallen block, roots, ferns",
+   "says": "The study is richer: ivy and ferns grow from the joints and the legs are carved; ours has stiff bare poles leaning on the wall and reading as sticks.",
+   "score": 90
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     7.2
    ],
    "render": 1,
-   "there": "two wall terraces, door, a small table, a jar, three small ferns",
-   "says": "study far richer: no awning, pots, bales or drying rack and little ivy on the walls; ours ledges are bare and the wall is washed pale",
-   "score": 50
+   "there": "ledge and wall, plank door, bench, plants, awning, blocks",
+   "says": "The study is richer: rugged face and long ivy curtains; ours is a wall of thin stacked slabs that read as boards, with bare middle face.",
+   "score": 89
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     7.0
    ],
    "render": 1,
-   "there": "fire, a jar, a few crates, one ladder, roots",
-   "says": "study richer: barrels, frames, washing and two stout ladders fill both ledges; ours things are few and small, the ladder thread-thin",
-   "score": 65
+   "there": "fire and awning on the ledge, ladder, door, ashlar walls",
+   "says": "The study is richer: two or three sturdy ladders with depth, rugged walls and hanging ivy; ours has one spindly ladder and flat pale faces.",
+   "score": 89
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     7.3
    ],
    "render": 1,
-   "there": "terraced ashlar walls, ivy clumps and the stair",
-   "says": "stone as rich; study slightly richer: long trailing ivy against ours flat clumps under the rim, and a milky haze flattens ours",
-   "score": 90
+   "there": "terraced ashlar walls, ivy, stair with balustrades",
+   "says": "Stair and courses are as good; the study has longer ivy and rougher relief, ours thin slab bands.",
+   "score": 93
   },
   {
    "square": "C1",
@@ -140,8 +140,8 @@
     10
    ],
    "render": 1,
-   "there": "flagged walkways, broken wall, ferns, block",
-   "says": "as rich: flags, broken edge, block and growth",
+   "there": "flagged walkways, broken wall edge, plants, fallen block",
+   "says": "Equal flags, wall edge and block.",
    "score": 100
   },
   {
@@ -154,9 +154,9 @@
     9.4
    ],
    "render": 1,
-   "there": "pit wall with ivy, ladder, a timber frame, ferns (water left out)",
-   "says": "study a little richer: long hanging vines and things on the ledge; ours wall is hazed and low in contrast with short ivy clumps",
-   "score": 85
+   "there": "pit wall with hanging vines, ladder, curb",
+   "says": "Ours has vines, ferns and ladder as full as the study's; its wall relief is a little flatter.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -168,9 +168,9 @@
     9.6
    ],
    "render": 1,
-   "there": "stone idol remains and blocks in the pit, near flags",
-   "says": "as rich in blocks and flags; study has a slightly clearer ladder and depth",
-   "score": 95
+   "there": "fallen blocks and broken idol in the pit, near flagstones",
+   "says": "Flags and fallen pieces as rich; the edges in the pit are washed out by haze.",
+   "score": 96
   },
   {
    "square": "C4",
@@ -182,10 +182,10 @@
     10
    ],
    "render": 1,
-   "there": "near flagstones and the stair foot",
-   "says": "flags as rich; the study has a stack of cut blocks by the stair where ours has none",
-   "score": 93
+   "there": "near flagstones and stair foot",
+   "says": "Flagstones as deep and worn as the study's.",
+   "score": 100
   }
  ],
- "whole_sha": "627eee918fcf471867b42e5068669394a61762a7ff8e323242dfea16ec2eaca1"
+ "whole_sha": "7d78508eb5e9c1c11fc7fca57567f5ea5dae6c12c761a6c5f20cf6446d246f7c"
 }

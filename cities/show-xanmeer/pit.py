@@ -131,11 +131,11 @@ def hall():
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(i % 3))
     for x, y, z, a, l_, q in ((4.35, 3.7, 0, -.5, 1.4, 3), (8.05, 4.35, 0, .45, 1.35, 4)): fallen_head(P, (x, y, z), a, l_, q)      # heads that broke off, with their faces to the door
     for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): P.put(ruins.tumble, (x, y, 0), q*.9, n=n_, w=1.7, d=1.2, seed=q, big=.28)      # chips and grit
-    for x, y, q in ((HW/2-.75, 3.1*U, 5), (HW/2-.5, 4.0*U, 6), (HW/2-.8, 4.95*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=1.4, drop=3.4, n=8, seed=q)
+    for x, y, q in ((HW/2-.95, 3.02*U, 5), (HW/2-.2, 3.02*U, 6), (HW/2-.6, 4.98*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=.9, drop=2.1, n=5, seed=q)
+    for x, a_, q in ((HW/2-.92, -math.pi/2, 2), (HW/2+.92, math.pi/2, 4)): P.put(ruins.curtain, (x, (4.9 if a_ < 0 else 3.1)*U, h+3.0), a_, L=round(1.8*U, 3), drop=1.1, y=0., seed=q, tone=.8)
     P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.9, 2.3, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for x, y in ((3.1, 2.0), (10.9, 3.6), (12.2, 5.8), (5.1, 10.9)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
     P.put(ruins.tumble, (5.2, 3.75, 0), .8, w=1.6, d=.9, n=7, big=.36, seed=8); P.put(ruins.tumble, (8.3, 3.9, 0), 2.1, w=1.8, d=.9, n=7, big=.4, seed=9)
-    for y, s in ((3.5*U, 1), (4.6*U, 2)): P.put(ruins.lianas, (HW/2-.75, y, h+3.0), 0., L=1.5, drop=2.8, n=6, seed=s)
     for x, y, a, s in ((0, 9.0, -math.pi/2, 1), (HW, 4.4, math.pi/2, 2)): P.put(ruins.roots, (x, y, 0), a, h=h, wide=2.6, n=7, r=.11, out=1.0, trunk=False, seed=6+s)
     for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-2.7, HD-3.3), (HW/2+2.7, HD-3.3)): P.put(fittings.firebowl if y > 3 else fittings.cold_brazier, (x, y, 0), 0.)
     zs = [P.top(8.2+dx*.75, 6.6+dy*.65, 4.) for dx, dy in ((-1, -1), (0, 0), (1, 1))]; P.put(relics.saw, (8.2, 6.6, round(max(zs)-.10, 3)), .72)       # left in its cut
@@ -143,8 +143,8 @@ def hall():
     P.use('arrive', (HW/2, 1.6, 0), (2., 1.4), 'way in'); P.use('offer', (HW/2+2.6, HD-1.6, 0), (1.2, 1.2), 'the largest god'); P.reserve('chest', (1.2, HD-.62, 0), 0., role='chest', extent=[1.5, .85, .9])
     P.spots = [dict(id='thief-1', kind='person', at=[3.0, 1.8, 0], **{'for': 'a thief sawing at a face'}), dict(id='leader', kind='person', at=[HW-2.4, HD-2.2, 0], **{'for': 'the leader of the thieves'})]
     P.info = dict(title='The hall under the pit', about='The old Argonians threw their gods in here from above until the hall was half full, and closed it. The way across is over the backs of the fallen. Thieves have come to saw the faces off.', kind='temple', by='the Argonians before the Duskfall', holder='nobody', who='nobody', dark='between the fallen', gives=[dict(kind='treasure', what='the offering chest at the feet of the largest god', new=True, at=['chest']), dict(kind='treasure', what='jade and gold in the niches', new=True, at=['niche-1'])])
-    P.lights = [dict(kind='well', at=[HW/2, 4*U, h+2.6], radius=12., strength=2.3, colour=[.95, .92, .80], shadow=True, fixture='the slot the gods were thrown in by', watts=1500, size=.7)]
-    P.views = {'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((HW/2-3.6, HD-4.4, 1.6), (HW/2+.6, HD-1.6, 2.7), 18), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
+    P.lights = [dict(kind='well', at=[HW/2, 4*U, h+2.2], radius=12., strength=2.3, colour=[.95, .92, .80], shadow=True, fixture='the slot the gods were thrown in by', watts=1500, size=.7)]
+    P.views = {'the thieves at work': ((5.6, .8, 1.65), (10.6, 3.6, .9), 16), 'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((HW/2-3.6, HD-4.4, 1.6), (HW/2+.6, HD-1.6, 2.7), 18), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
     return P
 
 

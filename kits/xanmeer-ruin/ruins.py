@@ -37,9 +37,9 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
         if t > .999: return x, deep+.45, h-.03
         t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
     rubble(m, core, 12, 8, tone=np.array([.52, .46, .38])*1.)
-    for i in range(int(14*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
-        t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.20, .60); block(m, (x, y+.04+R.uniform(0, .10), z-.12), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
-    for i in range(int(9*spill*L/7)):                          # what came out of it
+    for i in range(int(10*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
+        t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.30, .82); block(m, (x, y+.05+R.uniform(0, .12), z-.16), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
+    for i in range(int(13*spill*L/7)):                          # what came out of it
         far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
         A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.42); hull(m, q)
     for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
@@ -106,12 +106,12 @@ def roots(h=2.44, wide=3.4, n=11, r=.17, out=1.5, trunk=True, seed=1):
     return weather(m, damp=.6, green=.4)
 
 
-def curtain(L=2.4, drop=1.0, y=-.30, seed=1):
+def curtain(L=2.4, drop=1.0, y=-.30, seed=1, tone=1.):
     """Hanging moss along an edge: it starts at the origin and hangs from z 0. For lips, lintels, jaws and the slot of a roof."""
     m = Mesh(); R = random.Random(f'curtain{L}{drop}{seed}'); x = 0.
     while x < L-.2:
         w = R.uniform(.45, .9); d = drop*R.uniform(.55, 1.15); c = R.randrange(4); k = R.randrange(2); u0, u1 = c*.25+.012, c*.25+.238; v1, v0 = (.998, .56) if k == 0 else (.485, .06); yy = y+R.uniform(-.05, .05); o = R.uniform(-.06, .10)
-        m.quad('XanMoss', (x, yy-o, -d), (x+w, yy+o, -d), (x+w, yy, .02), (x, yy, .02), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], R.uniform(.7, .95)); x += w*R.uniform(.6, 1.3)
+        m.quad('XanMoss', (x, yy-o, -d), (x+w, yy+o, -d), (x+w, yy, .02), (x, yy, .02), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], R.uniform(.7, .95)*tone); x += w*R.uniform(.6, 1.3)
     return m
 
 

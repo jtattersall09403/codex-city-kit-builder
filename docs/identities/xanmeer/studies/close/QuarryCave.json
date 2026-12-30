@@ -1,17 +1,17 @@
 {
- "leave": "The knight's armour: his is the game's own steel, on a held stand.",
+ "leave": "The knight's armour: his is the game's own steel, on a held stand. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: hung food, tools and tool boards, wares, table, stools, bedding, curtain, jars, lanterns, armour, mats.",
  "study_sha": "b6b7a8ef83cdd814114c07cef66d18489b8bd9abf928d5eb50f24131ccba8ce1",
  "renders": [
   "idol-pit-5.jpg",
   "idol-pit-11.jpg"
  ],
  "renders_sha": [
-  "7beba7e43e97dd6b409ce47dc25b4330d418dee97d43c1d87e21960c67dbde9e",
-  "4e76b692646d4f6965afbe782eb73ab90c74791300c170aeb5089c066240c489"
+  "8102adbc910235b0056dd1521b9a6ac06be4edb5c81f843e1291de76bf499c2a",
+  "07f4be94bdd9dec5bc3610fd7e21e95146237a22fefb3f61ef6f6df74e251245"
  ],
  "whole": {
-  "says": "Architecture, floor and rock hold up; dressing is thin and flat: no hung food, few pots, drawn tools, slab bedding, bare corners; the pillar moss repeats as mirrored blotches",
-  "score": 68
+  "says": "Ceiling, beams, rock walls, pillars, shelves and flags are as rich as the study's; the study is richer in its lit niches (it has arched niches by the beds, ours has one, burnt out white) and in stone surface, ours carrying the same mirrored moss stamp on pillar after pillar",
+  "score": 92
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4.6
    ],
    "render": 1,
-   "there": "Mossy ceiling beams, rock wall, a flat slatted board with slits, part of the big lantern",
-   "says": "Ceiling and rock as rich; the tool board is a flat smeared slab with five dark slits against two modelled pickaxes; the lantern is a huge plain shape in the foreground",
-   "score": 65
+   "there": "Beams, mossed ceiling, rock wall, tool board",
+   "says": "Ceiling and rock wall equal in relief and material; tools not counted",
+   "score": 99
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Joists, mossy ceiling slabs, a flat card stack on a stick",
-   "says": "Joists and ceiling as rich; no hung food or tools on the wall below, and the hung object is flat angular olive strips that read as a placeholder",
-   "score": 70
+   "there": "Joists, ceiling slabs, rock wall, hung reeds",
+   "says": "Ceiling, joists and wall equal; ours moss, study soot; hung things not counted",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.4
    ],
    "render": 2,
-   "there": "Stepped pillar capital with moss, joists, lantern",
-   "says": "Capital as well formed and textured; lantern hangs clear and plainer, no iron bracket or binding",
-   "score": 90
+   "there": "Stepped pillar capital, lantern, joists",
+   "says": "Capital equal in form and edges; study's stone grain is richer, ours moss reads as flat stamped tufts",
+   "score": 93
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.2
    ],
    "render": 1,
-   "there": "A flat stack of olive cards on a bent stick under the joists",
-   "says": "Study far richer: rounded herbs, onions, garlic, curtain. Ours is flat untextured blades",
-   "score": 15
+   "there": "Joist, ceiling, rock wall, hung reeds",
+   "says": "Ceiling and wall equal; curtain and hung food not counted",
+   "score": 99
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.5
    ],
    "render": 1,
-   "there": "Three corbelled shelves with bottles, jugs, cups, candles, small stick bundles",
-   "says": "Shelves as good; wares fewer and simpler, the bundles are flat sticks, candle glows are flat discs, no pegs with rope or tools",
-   "score": 65
+   "there": "Three stone shelves on corbels with wares",
+   "says": "Shelves, corbels and wall equal; wares not counted",
+   "score": 100
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Arched niche, tool board with thin line drawings of tools, shelves, small table with mugs",
-   "says": "Study much fuller: modelled saws and knives, figurines, laid table, big jars. Ours tools are flat outline drawings on a plank",
-   "score": 50
+   "there": "Arched niche with lamp, table, tool board, shelves",
+   "says": "Shelves and framed niche equal; table, wares, tools not counted; glare judged at B4",
+   "score": 97
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Mossed pillar, bed pad on logs, mat",
-   "says": "Pillar form equal but nothing hung on it and the moss is a mirrored blotch decal; bed pad a smooth flat slab, no pillow, no lit niche or curtain",
-   "score": 55
+   "there": "Stepped pillar with moss, bed on plinth, rock wall",
+   "says": "Study richer in stone surface and in the lit niche by the bed, which ours lacks; ours moss is one mirrored patch pattern, flat like a decal",
+   "score": 90
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     5.2
    ],
    "render": 1,
-   "there": "Arched niche blown out by white light with a small stack of pale discs",
-   "says": "Niche form is there; contents are lost in glare, no candles or lamp to be seen",
-   "score": 55
+   "there": "Arched niche in dressed stone with lamp and stacked discs, blown out white",
+   "says": "Study richer: warm glow shows its rough carved inside and things in it; ours arch and back are burnt out to white, the lamp a flat glare",
+   "score": 85
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     7.2
    ],
    "render": 1,
-   "there": "Table with mugs and plate, chair, flagstones",
-   "says": "Table and chair sound but thin and plain; no pot, stack or rush mat under them",
-   "score": 70
+   "there": "Table, chair, flags",
+   "says": "Flags equal in depth and wear; furniture, pot, mat not counted",
+   "score": 100
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Three-legged stool, red jar, flagstones",
-   "says": "Floor equal; stool simpler, no rungs; no table, blocks or mats so the corner is bare",
-   "score": 60
+   "there": "Stool against wall, flags, tall jar",
+   "says": "Flags equal; study's stack of squared blocks has no counterpart",
+   "score": 95
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Moulded pillar base, patterned mat, flagstones",
-   "says": "Base, mat and floor as rich",
-   "score": 95
+   "there": "Moulded pillar base and flags",
+   "says": "Equal in moulding, carving and flags; mat not counted",
+   "score": 100
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     7.6
    ],
    "render": 1,
-   "there": "Painted plinth with logs and a smooth brown pad",
-   "says": "Plinth as rich; bedding is a hard glossy slab with no blanket, pillow or folds, no rubble or post",
-   "score": 65
+   "there": "Bed frame on painted plinth, bolster stones",
+   "says": "Plinth and painted band equal; study's rubble at the foot and timber post are absent",
+   "score": 96
   }
  ],
- "whole_sha": "af6f12fe3d15f8cf72891b5bf5bdfdcf57b4e3d8da088df14ded53126b94b3df"
+ "whole_sha": "1866b84086184494126e40571b6efcf73abf61b51fb0fe2b53402693a1067923"
 }

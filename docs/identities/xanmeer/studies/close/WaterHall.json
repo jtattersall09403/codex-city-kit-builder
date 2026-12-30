@@ -1,5 +1,5 @@
 {
- "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way.",
+ "leave": "The branching side stairs and the platform in the pool: ours has one straight stair at each end so that the pool can be swum. The dark: ours is lit so that a player sees the way. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: jars, urns, offerings. What lies under the water: the preview's water hides it.",
  "study_sha": "10f6560095ec3efa54fa214869954bac2c87b0e5d6393e54e4546caad7fced1d",
  "renders": [
   "drowned-temple-5.jpg",
@@ -7,13 +7,13 @@
   "drowned-temple-7.jpg"
  ],
  "renders_sha": [
-  "83675cc7468a31e525fc4868be4572133d87255225e04db8c0024f92689b051b",
-  "24afbeebf869d6575956c6a88af7552f64e672d75d496d972e48aadb56ebbc4f",
-  "4a897cdd88e10c5c776c94daa5e1abae4c6ba2415cd1f515d485d5e076b59c21"
+  "09426aad2c3c00766096767d9a15e688680b282e7c3ca881d2f84c3c5135cd5e",
+  "8a86bddf133516bf87510752450af583411d19e24086cfe6a9a018623540247b",
+  "c05c55e841c40dc205a5dbe5e549e612f615cb32780371c2b9e2178507e34fb1"
  ],
  "whole": {
-  "says": "ours is lit and well coursed but poorer in carving, wear and growth: blunt-headed serpents, flat sun disc, plain orange jars, cane-like roots, no drowned doorways or side masonry in the pool, and a green wash over the stone",
-  "score": 70
+  "says": "ours is lit and well coursed but poorer in carving, wear and growth: serpents end in blunt slab heads, flat sun disc, painted capital bands, cane-like roots, a flat green wash for moss. Jars, dark, water and side stairs not counted",
+  "score": 73
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.8
    ],
    "render": 1,
-   "there": "serpent-wound square columns with stepped capitals",
-   "says": "study much richer: an S-coiled serpent with eyes, fangs and carved head under a carved capital band. Ours heads are flat blunt beaks with no eyes or teeth, the column and capital plain slabs",
+   "there": "serpent coils on a pillar with a stepped capital and painted glyph band",
+   "says": "study much richer: S-coiled serpent with eyes and carved head under a carved capital. Ours head is flat slab jaws with no eye or brow, cone teeth, pillar plain, band a flat print; no niche here",
    "score": 60
   },
   {
@@ -40,9 +40,9 @@
     3.9
    ],
    "render": 1,
-   "there": "corbel vault, skylight shaft, end wall with the top of the sun disc",
-   "says": "vault courses are well made; ours shaft holds flat pale paper-like strips for roots and the corbel courses are straighter with fewer chipped edges",
-   "score": 75
+   "there": "corbel vault, sky shaft, end wall with top of the disc",
+   "says": "vault courses good; study has more, chipped courses and a cut stone shaft. Ours shaft holds pale stick strips for roots and a plain dark block",
+   "score": 80
   },
   {
    "square": "A3",
@@ -55,8 +55,8 @@
    ],
    "render": 1,
    "there": "corbel courses, stepped capitals, serpent heads",
-   "says": "courses near; study's edges are broken and mossed with a reared open-jawed head, ours capitals are clean boxes and the heads flat stubs",
-   "score": 70
+   "says": "courses near; study edges broken and mossed, open-jawed head. Ours capitals are clean boxes and heads flat stubs",
+   "score": 75
   },
   {
    "square": "A4",
@@ -68,8 +68,8 @@
     4.4
    ],
    "render": 1,
-   "there": "column with stepped capital, serpent body and head, coursed wall with painted band",
-   "says": "study far richer: a hooded cobra with fangs and belly plates under a deeply carved band. Ours head is a flat stub and nothing is carved in relief",
+   "there": "pillar, capital band, serpent head and wall with zigzag frieze",
+   "says": "study far richer: reared cobra with fangs and belly plates, deep carved band. Ours head a flat stub, nothing carved in relief",
    "score": 60
   },
   {
@@ -82,9 +82,9 @@
     7.0
    ],
    "render": 1,
-   "there": "serpent columns, jar, niche, mossed ledge",
-   "says": "ours scaled coils and coursed wall are strong; study has thicker ledge mouldings, heavier moss, finer jars and roots over the edge, ours jars are smooth plain shapes",
-   "score": 80
+   "there": "coiled serpent pillars on bases, ledge, niche, jars (not counted)",
+   "says": "coils and wall strong; study has thicker ledge mouldings, heavier moss and roots over the edge; ours moss is a green wash",
+   "score": 82
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.7
    ],
    "render": 1,
-   "there": "sun disc on end wall, altar, one stair",
-   "says": "study richer: a many-ringed metal disc with verdigris and raised rays in a deep framed bay. Ours disc is a flat orange wood-like wheel with little relief, the bay two thin strips",
-   "score": 65
+   "there": "sun disc on coursed wall between two thin pilasters, altar, one stair",
+   "says": "study richer: many-ringed metal disc with verdigris and raised rays in a deep framed bay. Ours disc is a flat glossy wheel, the bay two thin strips",
+   "score": 70
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7.0
    ],
    "render": 1,
-   "there": "serpent columns on the pool ledge with jars and hanging sticks",
-   "says": "study has a great gripping root trunk, deep niches with pots and a lower doorway. Ours roots are smooth bare canes hanging loose, the wall behind shallow and flat",
-   "score": 65
+   "there": "serpent pillars, ledge, bare cane roots, shallow wall",
+   "says": "study has a great gripping root trunk, deep niches and a lower doorway. Ours roots are smooth bare canes hanging loose, wall shallow and flat",
+   "score": 68
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.6
    ],
    "render": 1,
-   "there": "serpent column, shallow niche frame and one jar on the ledge",
-   "says": "study richer: a deep canted niche with two shaped pots and more jars on a mossed corbelled ledge. Ours has no filled niche here and one plain jar",
-   "score": 65
+   "there": "serpent pillar, coursed wall, one jar",
+   "says": "study richer: deep canted niche on a mossed corbelled ledge with a root. Ours no niche in view, plain ledge",
+   "score": 72
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9.6
    ],
    "render": 1,
-   "there": "pool wall with moss, carved strip and ledge",
-   "says": "ours wall is coursed and mossed; study has roots, a sunken doorway and drowned masonry under the water, ours has none and the moss reads as a flat green wash",
-   "score": 65
+   "there": "pool wall with trim band and drip-shaped moss",
+   "says": "study wall has roots and a sunken doorway; ours none, moss reads as flat hanging strips and a green wash. Underwater not counted",
+   "score": 68
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     9.5
    ],
    "render": 1,
-   "there": "stair going down into the pool",
-   "says": "ours drowned stair reads; study adds a flagged drowned floor, doorway and broken parapet, ours pool floor is bare and a small white lump stands in the water (also render 2)",
-   "score": 70
+   "there": "stair running down into the pool",
+   "says": "stair reads well; study adds worn chipped nosings and a doorway. A small white lump stands in the water at the lower left (renders 1, 2). Underwater not counted",
+   "score": 80
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10.0
    ],
    "render": 1,
-   "there": "pool wall with pegs and the near parapet",
-   "says": "study far richer: drowned side stairs and floor behind a worn thick parapet. Ours under water is plain wall and empty floor, the near curb a flat stretched slab",
-   "score": 55
+   "there": "pool wall and plain slab curb",
+   "says": "study has a thick worn broken parapet; ours flat thin strips with stretched moss. Underwater and side stairs not counted",
+   "score": 65
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10.0
    ],
    "render": 3,
-   "there": "flagged floor with curb stones",
-   "says": "ours flags are good; study's wall blocks and raised curb give more depth, and ours has an untextured flat grey slab and a bare stick across the foreground",
-   "score": 70
+   "there": "flagstones, curb blocks, a flat grey slab and a bare stick",
+   "says": "flags good; study has raised curb and large wall blocks with more depth. Ours has an untextured flat grey slab and a stick across the foreground",
+   "score": 73
   }
  ],
- "whole_sha": "4278500d949a82729b3fdbf1a02d929a782f5c361dd7de69702c4a03c111d8a9"
+ "whole_sha": "edc700f5bad781eebca7f9eb051085087dd270af66405cbba2c8073d4f83f717"
 }

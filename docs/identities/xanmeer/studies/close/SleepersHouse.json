@@ -1,17 +1,17 @@
 {
- "leave": "The iron tripod: our pot stands on the hearth stones.",
+ "leave": "The iron tripod: our pot stands on the hearth stones. Drawn here as plain stand-ins, because they are the game's own and stand there finished in the game, so not to be counted either way: bedding, cloaks, tool board, hung food, wares on shelves, pot and flames, table and stools, jars, baskets, mats.",
  "study_sha": "c7d8f342b58463ce86218fb647159251229caa3864d210eed09332be1797f554",
  "renders": [
   "stair-street-7.jpg",
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "5ab80943fe5b6ac719d74fd9cd2ec729e1cfad940f4ab062da0f07bc845a2659",
-  "2513dfbf358a17145a22d1b6eb3f9d945206fe28d0fb9b81cc65e105ce896d88"
+  "ed92ff75f0dd93161f48eea7be2c57b9160f0a16e54482256f51a9dd1ff70d4c",
+  "be0176fd0026ce1944f5f36756f95635d6d91cc24282479f9a8150968050d419"
  ],
  "whole": {
-  "says": "Same room and masonry, as rich in stone and floor; poorer in hung food, soft cloth, pottery and the fire; flat placeholder shapes show",
-  "score": 78
+  "says": "Room, frieze, ashlar, ceiling, niches, plinths, shelves and lantern are as rich as the study's; ours a touch poorer by the right wall's flat pale hanging and missing chest",
+  "score": 95
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     2.5
    ],
    "render": 1,
-   "there": "Same serpent relief on green tile, cornice and ashlar",
-   "says": "Equal; ours a little sharper, with moss",
+   "there": "Serpent frieze, cornice and red-jointed ashlar",
+   "says": "Equal in relief, tile and wear",
    "score": 100
   },
   {
@@ -38,9 +38,9 @@
     3.1
    ],
    "render": 1,
-   "there": "Same lantern, frieze, mossy ceiling, a hanging herb rack",
-   "says": "Lantern as good as study",
-   "score": 98
+   "there": "Hanging lantern, frieze, ceiling and ashlar",
+   "says": "Equal; ours adds moss",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Flat angular yellow-green cards on thin frames and a dark box slab hung from rods, one patterned basket",
-   "says": "Study far richer: rounded strung food and fish. Ours herb bundles read as flat paper blades on rectangles, the dark box as an untextured block",
-   "score": 35
+   "there": "Plank ceiling, beam and frieze with hung stand-ins and a basket",
+   "says": "Ceiling and beam equal; hung things not counted",
+   "score": 97
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3
    ],
    "render": 1,
-   "there": "Two patterned hanging baskets, ceiling boards, frieze turning, shutter head",
-   "says": "Baskets well woven; a flat round dark and brown disc painted on the ceiling over the basket; less variety than fish and garlic",
-   "score": 85
+   "there": "Ceiling boards, frieze corner, shutter head, hung baskets",
+   "says": "As rich in depth, edges and material as the study's",
+   "score": 98
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.3
    ],
    "render": 1,
-   "there": "Peg bar and a flat board of matting with five dark slits",
-   "says": "Study richer: draped cloth with folds, flask, coiled rope. Ours is a flat rigid slab with a smeared blurry texture and painted-on looking blades",
-   "score": 35
+   "there": "Tool board and wooden bar on big ashlar",
+   "says": "Ashlar equal; cloak and tool board are stand-ins",
+   "score": 97
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "Lintelled niche with candle, rope rack, bed with mat pad and pillow",
-   "says": "Stonework equal; bed pad is a smooth flat slab with no folded blanket; fewer hung things",
-   "score": 85
+   "there": "Lamp niche with candle, rope rack, bed frame on plinth",
+   "says": "Equal in depth and wear; bedding not counted",
+   "score": 98
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.9
    ],
    "render": 1,
-   "there": "Shelves with small bowls, basket, barrel, fire as a white glowing block beside a stone post, shallow tray, flat rug",
-   "says": "Study fuller and deeper: many big jars, cauldron, real flames and embers. Ours fire is a blown-out white slab with no flame shape, shelves thinly stocked, no pot on the hearth",
-   "score": 55
+   "there": "Shelves, barrel, hung basket, wall and hearth",
+   "says": "Shelves, barrel and wall equal; wares, pot, flames not counted",
+   "score": 96
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.2
    ],
    "render": 1,
-   "there": "Pale diamond hanging, basket, stacked sticks, shutter on window",
-   "says": "Shutter and wall equal; no chest or leaning tools, hanging flatter and washed out",
-   "score": 75
+   "there": "Pale diamond hanging, log stack, basket, shutter and window",
+   "says": "Study richer: its hanging has weave, bands and fringe, ours is a flat washed-out sheet; its banded chest and leaning hammers have no counterpart",
+   "score": 85
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Bed on timber frame on inlaid plinth, pillow, red and tan covers",
-   "says": "Frame and plinth equal; covers are flat rigid sheets with hard polygon edge against a draped woven blanket; no floor mat",
-   "score": 75
+   "there": "Bed frame on plinth with inlaid stepped band",
+   "says": "Equal; bedding and mat not counted",
+   "score": 98
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.3
    ],
    "render": 1,
-   "there": "Inlaid plinth, patterned red rug, mossy flagstones",
-   "says": "As rich; rug is flat without fringe but well patterned",
-   "score": 95
+   "there": "Plinth inlay, patterned mat, mossy broken flags",
+   "says": "As rich in detail; ours has a sharper mat pattern and more moss",
+   "score": 100
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     9.4
    ],
    "render": 1,
-   "there": "Stool, hearth kerb, table legs, flagstones",
-   "says": "Equal in form, edges and wear of stool, table legs and cracked flagstones",
+   "there": "Cracked mossy flags and hearth kerb",
+   "says": "Equal; stool and table not counted",
    "score": 100
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Slatted table, mug, flat disc tray and two red ovals",
-   "says": "Table equal; food is flat red ovals and a flat disc against flatbread, fish and bowls",
-   "score": 80
+   "there": "Flags and wall kerb behind the table",
+   "says": "Equal; table and wares not counted",
+   "score": 98
   }
  ],
- "whole_sha": "887a26073481a312b3c7a03aeea93fad5bbf11f44aa85e222b6c1b3ad819cd7b"
+ "whole_sha": "6694573c71128134d302f426f7d94d47fd2be57c2039d153704d6a0af4d38ca8"
 }

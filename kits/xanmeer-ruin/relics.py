@@ -76,7 +76,7 @@ def sun_disc(r=1.5, seed=1):
         b = math.tau*i/16; long = .84 if i % 2 == 0 else .66; w = .085 if i % 2 == 0 else .06; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); A, B, C, D = d*r*.35-s*w*r, d*r*long, d*r*.35+s*w*r, d*r*.42+np.array([0, -.085, 0]); [q.__iadd__([0, -.036, 0]) for q in (A, B, C)]
         for t in ((A, B, D), (B, C, D)): v = np.cross(t[1]-t[0], t[2]-t[0]); t = t if v[1] < 0 else (t[0], t[2], t[1]); m.tris('XanMetal', t, [(q[0]*.5, .27+.17*(q[2]/r)) for q in t], 1.)
     for q, k_, s_, y_ in ((36, .925, .026, -.085), (24, .565, .020, -.036), (16, .295, .018, -.10)):       # rows of beaten studs
-        for i in range(q): b = math.tau*(i+.5)/q; c = np.array((k_*r*math.cos(b), y_, k_*r*math.sin(b))); w_ = s_*r; tip = c+(0, -w_*.9, 0); o = [c+(w_*math.cos(t), 0, w_*math.sin(t)) for t in np.linspace(0, math.tau, 7)[:-1]]; [m.tris('XanMetal', [o[j], tip, o[(j+1) % 6]], [(p[0]*.5, .62+.17*(p[2]/r)) for p in (o[j], tip, o[(j+1) % 6])], 1.25) for j in range(6)]
+        for i in range(q): b = math.tau*(i+.5)/q; c = np.array((k_*r*math.cos(b), y_, k_*r*math.sin(b))); w_ = s_*r; tip = c+(0, -w_*.9, 0); o = [c+(w_*math.cos(t), 0, w_*math.sin(t)) for t in np.linspace(0, math.tau, 7)[:-1]]; [m.tris('XanMetal', [o[j], o[(j+1) % 6], tip], [(p[0]*.5, .62+.17*(p[2]/r)) for p in (o[j], o[(j+1) % 6], tip)], 1.25) for j in range(6)]
     for i in range(48):                                                        # a ring of short strokes outside the rays
         b = math.tau*i/48; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); q_ = [d*r*.79-s*.012*r, d*r*.79+s*.012*r, d*r*.86+s*.018*r, d*r*.86-s*.018*r]; q_ = [p+(0, -.052, 0) for p in q_]; v = np.cross(q_[1]-q_[0], q_[2]-q_[0]); m.quad('XanMetal', *(q_ if v[1] < 0 else q_[::-1]), [(p[0]*.5, .62+.17*(p[2]/r)) for p in (q_ if v[1] < 0 else q_[::-1])], 1.15)
     for rows in m.parts.values():                                              # three thousand years of green in what lies deep, and run down from it
@@ -107,12 +107,12 @@ def tripod(h=3.1, spread=1.25, drop=1.2, load='face', seed=1):
     [block(m, top-(g*.07, 0, .62), (.05, .26, .42), None, .02, '', 'XanWood', .7, R) for g in (-1, 1)]; craft.pin(m, top-(.13, 0, .42), top-(-.13, 0, .42), .022, look.BRONZE, 'bar'); craft.pin(m, top-(.04, 0, .42), top-(-.04, 0, .42), .105, look.WOOD, 'beam0', sides=12, heads=(False, False)); craft.rope(m, [top-(0, 0, .1), top-(0, 0, .35)], .018, look.REED); craft.rope(m, [top-(0, .05, .40), end], .016, look.REED); craft.rope(m, craft.smooth_path([top-(0, -.08, .40), (spread*.35, .3, h*.45), (spread*.6, .5, .02), (spread*.4, .75, .02), (spread*.15, .62, .02)], .15), .016, look.REED)
     if load == 'face': q = block(m, end-(0, 0, .95), (.95, .34, .72), rot(.3, .06), .04, '', R=R, rough=.12); hull(m, q); [craft.rope(m, [end, end+rot(.3) @ np.array((s*.36, 0, -.24))], .014, look.REED) for s in (-1, 1)]; [craft.turns(m, end+rot(.3) @ np.array((s*.30, 0, -.60)), rot(.3) @ np.array((1., 0, 0)), .40, .80, 2, .016, look.REED, 'rope') for s in (-1, 1)]
     if load == 'net':
-        c = end-(0, 0, .78); a = np.linspace(0, math.tau, 9)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
-        for i, (x, y, z, s) in enumerate(((-.16, -.12, -.44, .5), (.18, .12, -.42, .46), (.02, -.02, -.10, .52))): block(m, c+(x, y, z), (s, s*.72, s*.62), rot(i*1.1, .12), .09, '', 'XanFibre' if False else 'XanWood', .85, R)
+        c = end-(0, 0, .78); a = np.linspace(0, math.tau, 14)[:-1]; hull(m, [c+(x, y, z) for x in (-.38, .38) for y in (-.38, .38) for z in (-.5, .3)])
+        for i, (x, y, z, s) in enumerate(((-.16, -.12, -.44, .5), (.18, .12, -.42, .46), (.02, -.02, -.10, .52), (-.18, .16, -.16, .40), (.20, -.17, -.14, .42), (.0, .05, .16, .40))): block(m, c+(x, y, z), (s, s*.72, s*.62), rot(i*1.1, .12), .09, '', 'XanFibre' if False else 'XanWood', .85, R)
         rad = lambda z: .50*math.sqrt(max(0, 1-((z+.06)/.62)**2))+.03
-        for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .019, look.REED, sides=5, tail=False) for g in (-1, 1)]
+        for t in a: [craft.rope(m, [c+(rad(z)*math.cos(t+g*(z+.6)*1.1), rad(z)*math.sin(t+g*(z+.6)*1.1), z) for z in np.linspace(-.62, .44, 7)]+[end], .011, look.REED, sides=4, tail=False) for g in (-1, 1)]
         for z in np.linspace(-.42, .30, 4):          # a knot where two cords cross
-            for t in a: u = t+(z+.6)*1.1; block(m, c+(rad(z)*math.cos(u), rad(z)*math.sin(u), z-.028), (.062, .062, .056), rot(u), .02, '', 'XanFibre', .9, R)
+            for t in a: u = t+(z+.6)*1.1; block(m, c+(rad(z)*math.cos(u), rad(z)*math.sin(u), z-.028), (.040, .040, .036), rot(u), .02, '', 'XanFibre', .9, R)
     return m
 
 

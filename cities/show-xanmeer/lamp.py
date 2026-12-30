@@ -38,13 +38,13 @@ def outdoors():
     w = 4; y0 = -11.6
     for a, b, n in (((-w/2*U, y0), 0., w), ((w/2*U, y0), math.pi/2, 3), ((-w/2*U, y0+3*U), -math.pi/2, 3)): P.put(outside.tier, (*a, F-3.66), b, L=u(n), h=3.66, state='worn', band='eye')
     for i, (a0, L_, d_) in enumerate(((3.6, 2.6, 1.6), (4.05, 2.2, 1.2), (5.6, 2.8, 1.7), (.4, 2.4, 1.4), (1.5, 3.0, 1.8), (2.6, 2.6, 1.3))): P.put(outside.wall_creeper, (8.2*math.cos(a0), 8.2*math.sin(a0), F-2.4), a0+math.pi/2, L=L_, h=2.4, seed=2+i, full=.9)
-    for x, y, n_, q in ((3.0, y0+1.0, 5, 3), (-6.6, -3.6, 5, 5)): P.put(ruins.tumble, (x, y, F), q*.7, n=n_, w=1.5, d=1.2, seed=q, big=.55)
+    for x, y, n_, q in ((-6.6, -3.6, 6, 5), (6.2, -4.4, 8, 3)): P.put(ruins.tumble, (x, y, F), q*.7, n=n_, w=1.9, d=1.5, seed=q, big=.80)
     P.put(outside.paving, (-w/2*U, y0, F-.02), 0., w=u(w), d=u(3)); P.put(outside.flight, (0, y0, F-2.6), 0., w=u(1.6), h=2.6, cheeks=.45, state='worn', down=2.4)
     for g in (-1, 1): P.put(outside.newel, (g*(w/2*U-.5), y0+.5, F), 0., w=.66); P.put(outside.mooring, (g*(w/2*U-.45), y0+2.7, F), g*.3)
     P.put(carved.head, (0, NECK, F), 0., kind='crocodile', L=L, way=WAY)
     s = JAW-F; P.put(outside.flight, (0, NECK-L+.35, F), 0., w=1.5, h=round(s, 4), rise=.21, going=.30, cheeks=.30, state='worn')
     P.put(outside.house, (0, NECK+1.75, F), 0., w=5.4, d=2.4, h=round(JAW-F+2.5+.95, 4), doors=(), who='old', state='worn', crown='glyph', parapet=.35); P.put(portal_in, (0, NECK-.16, JAW), 0.)
-    for (x_, y_), a_, L_ in (((-w/2*U, y0), 0., 3.0), ((w/2*U-3.0, y0), 0., 2.8), ((-w/2*U, y0+3*U-.3), -math.pi/2, 4.4), ((w/2*U, y0+.4), math.pi/2, 4.4)): P.put(ruins.curtain, (x_, y_, F-.05), a_, L=L_, drop=.95, y=-.20, seed=int(L_*3) % 5+1)      # weed that hangs from the landing's edge
+    for (x_, y_), a_, L_ in (((-w/2*U, y0), 0., 3.0), ((w/2*U-3.0, y0), 0., 2.8), ((-w/2*U, y0+3*U-.3), -math.pi/2, 4.4), ((w/2*U, y0+.4), math.pi/2, 4.4)): P.put(ruins.curtain, (x_, y_, F-.05), a_, L=L_, drop=.95, y=-.20, seed=int(L_*3) % 5+1, tone=.55)      # weed that hangs from the landing's edge
     P.door('throat', (0, NECK-.13, JAW), 0., 'down the throat')
     P.put(fittings.firebowl, (-.0, NECK-L*.80, JAW), 0., h=.72, r=.62)
     for x, y, n, r_, h_, k in ((-19, 6, 3, 3.1, 3.4, 1), (17, 14, 4, 2.7, 3.3, 2), (21, -10, 2, 3.3, 3.9, 3), (-16, -15, 3, 2.5, 2.7, 4)):          # the drowned town's towers
@@ -111,7 +111,7 @@ def rooms():
         else: P.put(outside.paving, (0, 0, z), 0., w=W, d=W, seed=4)
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
-    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W*.62, 3)); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0)
+    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W*.62, 3)); P.put(relics.hoist, (W/2, W/2+.02, z2+H-.75), 0., L=round(W*.60, 3), seed=2); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0)
     P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(ruins.tumble, (W/2, W/2, z3), .4, w=2.2, d=1.8, n=8, seed=2, big=.8); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)

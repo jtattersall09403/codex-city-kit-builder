@@ -57,9 +57,10 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
         a, c = np.array(path[i], float), np.array(path[i+1], float); d = (c-a)/np.hypot(*(c-a)); n = np.array([d[1], -d[0]]); at = i and corner; ends = lambda o: (o if corner == 'out' else -o)
         s, e = (0 if not i else (ends(.22)-DEEP if corner == 'out' else ends(.22))), (np.hypot(*(c-a))+(ends(.22) if corner and i == 0 else 0))
         course(m, a+d*s, a+d*e, h-COPE, COPE, .22, DEEP, R, 1.25, .035, 'd' if state != 'whole' else 'kd', loose, gone, rough=rough)
-        if state != 'whole': m.quad(SLAB, *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP+.2, 1), (-DEEP+.2, 0))], None, .5)        # the bed the fallen stones have left
+        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP+.2, 1), (-DEEP+.2, 0))], None, .62)        # the bed the fallen stones have left
         s, e = (0 if not i else (ends(b+.14)-.3 if corner == 'out' else ends(b+.14))), np.hypot(*(c-a))+(ends(b+.14) if corner and i == 0 else 0)
         course(m, a+d*s, a+d*e, 0, .30, b+.14, .34, R, 1.5, .04, 'kd', loose, 0, rough=rough)
+        if panel and band == 'keys': s2, e2 = (0 if not i else (ends(b*.6+.10)-.3 if corner == 'out' else ends(b*.6+.10))), np.hypot(*(c-a))+(ends(b*.6+.10) if corner and i == 0 else 0); course(m, a+d*s2, a+d*e2, .30, panel[0]-.17-.33, b*.6+.10, .30, R, 1.15, .04, 'kd', loose, 0, rough=rough, mat=WALL[who])
         if panel and band == 'keys': g = np.hypot(*(c-a)); s_, e_ = (.24 if not i else .24, g-(.24 if corner != 'in' else .5)); keys(m, a+d*s_, a+d*e_, panel[0]+.02, panel[1]-panel[0]-.05, seed=seed+i)
         if panel:           # uprights that part the band, one a two modules
             n_ = max(1, round(np.hypot(*(c-a))/(2*U)))
@@ -250,7 +251,7 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
     m = Mesh(); R = random.Random(f'loggia{L}{d}{crown}{bays}{seed}'); h = storey(crown); low = 2.70; w = .62
     def add(p, at, yaw=0.): m.add(p, at, yaw)
     add(inner(L=round(L-.9, 4), h=low+.5, kind=who, band=None, seed=seed, niches=((round((L-.9)*.5, 3), 1.05, 1.1, .8, .36),)), (.45, d-.5, 0)); add(inner(L=round(d-.7, 4), h=low+.5, kind=who, band=None, seed=seed+1), (.45, .2, 0), math.pi/2); add(inner(L=round(d-.7, 4), h=low+.5, kind=who, band=None, seed=seed+2), (L-.45, d-.5, 0), -math.pi/2)
-    add(ceiling(round(L-.6, 4), round(d-.5, 4), who, 0, seed), (.3, .1, low+.36)); m.quad('XanFlag', (.4, -.06, .02), (L-.4, -.06, .02), (L-.4, d-.45, .02), (.4, d-.45, .02), None, .85); m.solid((L/2, d/2, -.18), (L, d, .4))
+    add(ceiling(round(L-.9, 4), round(d-.95, 4), who, 0, seed), (.45, .52, low+.36)); m.quad('XanFlag', (.4, -.06, .02), (L-.4, -.06, .02), (L-.4, d-.45, .02), (.4, d-.45, .02), None, .85); m.solid((L/2, d/2, -.18), (L, d, .4))
     n = bays; xs = [w/2+.10+(L-w-.2)*i/n for i in range(n+1)]
     for i, x in enumerate(xs):
         block(m, (x, .28, 0), (w+.22, w+.22, .26), None, .04, 'd', R=R); block(m, (x, .28, .26), (w, w, low-.62), None, .035, 'du', R=R, taper=.08); block(m, (x, .28, low-.36), (w+.06, w+.06, .14), None, .03, '', R=R); block(m, (x, .28, low-.22), (w+.34, w+.12, .24), None, .04, '', R=R); m.solid((x, .28, low/2), (w+.05, w+.05, low))
