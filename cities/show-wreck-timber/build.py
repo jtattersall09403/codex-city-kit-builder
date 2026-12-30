@@ -24,7 +24,7 @@ def rows():
         SCENES[S.name] = S; MODELS.update(P_); ROOMS.update(Q_); print(said.rstrip())
         for i, r in enumerate(S.rows):
             pos, turn = S.world(r['at']), round(-r['yaw'], 6); refs.append(dict(id=f"{S.name}/{i}-{r['key']}", key=PRE+r['key'], section=S.name, pos=pos, turn=turn, scale=1., what=r['what']))
-            if 'door' in r: d = r['door']; doors.append(dict(id=r['slot'], slot=r['slot'], building=S.name, room=d['room'], kind='trap' if 'Hatch' in r['key'] or 'Lid' in r['key'] else 'entry', key=PRE+r['key'], pos=pos, turn=turn, middle=S.world(d['mid']), arrival=S.world(d['arrival']), facing=round(-d['facing'], 4), what=r['what'], partner=r['slot']+'/in'))
+            if 'door' in r: d = r['door']; doors.append(dict(id=r['slot'], slot=r['slot'], building=S.name, leads=d['room'], kind='trap' if 'Hatch' in r['key'] or 'Lid' in r['key'] else 'entry', key=PRE+r['key'], pos=pos, turn=turn, middle=S.world(d['mid']), arrival=S.world(d['arrival']), facing=round(-d['facing'], 4), what=r['what'], partner=r['slot']+'/in'))
         fires += [dict(f, at=S.world(f['at']), **({'light_at': S.world(f['light_at'])} if 'light_at' in f else {})) for f in S.fires]; plants += [dict(p, at=S.world(p['at'])) for p in S.plants]
         for R in S.spaces:
             _, cx, cy, z, use = R.out; lo, hi = R.zones[0]['lo'], R.zones[0]['hi']; q = lambda x, y, h=0.: S.world((cx+x, cy+y, S.z(cx+x, cy+y)+h)); a = R.arrival; mid = q(0, 0)
