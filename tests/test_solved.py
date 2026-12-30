@@ -67,7 +67,7 @@ def test_a_built_space_is_furnished_with_loose_things_by_id():
     assert F.bare(ROOM, known) == []
     assert 'bare' in F.bare(None, known)[0]
     assert 'ids in `items`' in F.bare(dict(things=[ROOM['things'][0], dict(id='top', role='goods')]), known)[0]
-    assert 'not in' in F.bare(dict(things=[ROOM['things'][0], dict(id='top', role='goods', items=['x:1'])]), known)[0]
+    assert 'no thing one can carry' in F.bare(dict(things=[ROOM['things'][0], dict(id='top', role='goods', items=['x:1'])]), known)[0]
     assert F.bare(dict(things=ROOM['things'][:1], no_loose='a flooded shaft, nothing would stay'), known) == []
 
 
