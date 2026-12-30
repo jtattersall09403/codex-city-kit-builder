@@ -268,6 +268,13 @@ def scatter(shop, space, L, centre, radius, seed=11):
     rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(60000, math.pi*R*R*6)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
     at = lambda A: A[j0, i0]*(1-u)*(1-v)+A[j0, i0+1]*u*(1-v)+A[j0+1, i0]*(1-u)*v+A[j0+1, i0+1]*u*v
     z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*np.clip(1.25*(1-(r/R)**2), 0, 1); reeds = ~grass & (w > -.60) & (w < .16) & (q < .06) & (at(L['level']) > -50)
+    from embreex.rtcore_scene import EmbreeScene
+    from embreex.mesh_construction import TriangleMesh
+    own = [move(M, s['P'])[s['I']] for key, G, M in space.parts if not key.startswith(('plant:', 'far:')) for s in G]
+    if own:                                                                       # nothing grows up through a deck, a boat or a floor
+        E = EmbreeScene(); TriangleMesh(E, np.concatenate(own).astype('f4')); clear = E.run(np.stack([x, y, z-.3], 1).astype('f4'), np.tile(np.array([0, 0, 1], 'f4'), (n, 1)), query='DISTANCE', dists=np.full(n, 5., 'f4')) >= 4.99; grass &= clear; reeds &= clear
+    low = grass & (g > .75) & (rng.random(n) < .012); grass &= ~low
+    for e in np.flatnonzero(low)[:160]: key, M = shop.plant(dict(kind=('fern', 'leafy', 'shrub')[int(e) % 3], tall=float(rng.uniform(.28, .62)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
     for k, on, lo, hi in (('grass', grass, .09, .42), ('reed', reeds, 1.0, 1.9)):
         for e in np.flatnonzero(on)[:26000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(lo+(hi-lo)*rng.random()**2.2), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
 
@@ -306,7 +313,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
 def logs(shop, space, fires, metres):
     """The wood on a hearth: the game's own flame brings its logs, so here ours lie under it."""
     for n, f in enumerate(fires):
-        if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('firewood', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
+        if f.get('kind') == 'hearth' and not f.get('own_logs'): k = shop.draw('charred', n); w = float(f.get('width') or 1.)*.72; space.add(k, shop.made[k], turn(n*1.3, metres(f['at']))@shop.fit(k, (w, w*.7, w*.26)))
 
 
 def cube(lo, hi): from scipy.spatial import ConvexHull; P = np.array([(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]); return P[ConvexHull(P).simplices]
