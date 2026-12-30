@@ -57,6 +57,12 @@ def test_a_lit_window_glows_to_whoever_looks_in():
     import earth
     import houses
     import rooms
-    s = border.stone('Slit', 1); border.slit(s, (0, 0, 1.), 0.); assert s.m.parts['RcGlass'][0][3][..., 0].min() > .9
+    s = border.stone('Slit', 1); border.slit(s, (0, 0, 1.), 0.); assert s.m.parts['RcSilk'][0][3][..., 0].min() > .9
     s = earth.Site('Tall', 1); houses.window(s, np.array([0, 0, 1.5]), 0., .35, tall=1.); assert s.m.parts['RcGlass'][0][3][..., 0].min() > .9
     s = rooms.Room('Day', 1); rooms.chamber(s, (0, 0), 3., 0, 3.); rooms.tall_window(s, 0.); assert s.m.parts['RcDay'][0][3][..., 0].max() < -.9
+
+
+def test_a_coat_ends_in_crumbled_plaster_and_its_strips_face_the_room():
+    b = body(); b.rule(lambda C, n: C[:, 2] > 1.4, 'RcOchre'); m = b.skin(Mesh(), 5000, 'RcRed', h=.12); P, U, C, N = (np.concatenate([r[i] for r in m.parts['RcEdges']]) for i in range(4)); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])
+    assert len(P) > 60 and abs(P[..., 2].max()-1.45) < .05 and P[..., 2].min() > 1.4-.25          # it hangs from the edge of the upper coat over the lower
+    assert (np.einsum('ni,ni->n', n, N.mean(1)) > 0).mean() > .98

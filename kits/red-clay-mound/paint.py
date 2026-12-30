@@ -23,7 +23,7 @@ CLAYS = {
 SWEPT = dict(RcRed=(.0085, 1.), RcOchre=(.0085, 1.), RcSlip=(.0065, .8), RcTrodden=(.0060, 1.3), RcCoil=(.0060, .9))          # how deep the hands went, and how wide
 
 
-UNDER = dict(RcRed=(104, 56, 40), RcOchre=(134, 88, 58), RcSlip=(150, 92, 62), RcTrodden=(78, 50, 38), RcCoil=(84, 48, 38))          # what shows where the coat is off
+UNDER = dict(RcRed=(104, 56, 40), RcOchre=(124, 86, 58), RcSlip=(150, 116, 84), RcTrodden=(78, 50, 38), RcCoil=(84, 48, 38))          # what shows where the coat is off
 SPALLS = dict(RcRed=5, RcOchre=5, RcSlip=6, RcTrodden=0, RcCoil=3)
 
 
@@ -41,7 +41,7 @@ def swept(c, h, s, seed, deep=.005, wide=1., n=2048, metres=4., spalls=0, under=
     dab = field.noise(seed+7, 9, 26, 1., shape=(n, n)); dab = np.sign(dab)*np.abs(dab)**.8; tone = H+.18*dab; H = H+1.15*dab          # pats of clay the size of a palm: for the light to find, never a colour
     straw = np.asarray(I.filter(ImageFilter.GaussianBlur(.6)), 'f4')/255; H = field.blur(H, 1.5); tone = field.blur(tone, 1.5); low = np.clip((tone-field.blur(tone, 40))*.8, -1.2, .45); c = c*(1+.24*low)[..., None]*(1+.05*np.clip(tone, -2, 1.2))[..., None]; c = c*(1-.55*straw[..., None])+plaster.lin((206, 176, 120))*(.55*straw*(c.mean(-1)/c.mean()))[..., None]
     if spalls:          # where a hand's breadth of the coat has come away: a dark broken lip, the rough earth of the wall in it, thin flakes loose about it
-        F = field.noise(seed+11, 3, 34, 1.1, shape=(n, n)); G_ = field.noise(seed+12, 30, 300, .6, shape=(n, n)); Y, X = np.mgrid[0:n, 0:n]; Q = np.full((n, n), 9., 'f4')
+        F = field.noise(seed+11, 3, 34, 1.1, shape=(n, n)); G_ = field.noise(seed+12, 9, 420, 1.15, shape=(n, n)); Y, X = np.mgrid[0:n, 0:n]; Q = np.full((n, n), 9., 'f4')
         for _ in range(spalls): x, y, r, k = *g.uniform(0, n, 2), g.uniform(.10, .26)*px, g.uniform(.6, 1.5); Q = np.minimum(Q, np.hypot(((X-x+n/2) % n-n/2)*k, ((Y-y+n/2) % n-n/2)/k)/r)
         Q = Q+.42*F+.07*G_; gone, thin = field.ease(1-Q, -.02, .05), field.ease(1.38-Q, -.02, .05)*(1-field.ease(1-Q, -.02, .05)); lip = np.exp(-((Q-1.03)/.05)**2); rim = np.exp(-((Q-.93)/.07)**2)*(Q < 1); c = c*(1+.10*thin+.16*lip)[..., None]; c = c*(1-gone[..., None])+(plaster.lin(under)*(1+.30*G_+.16*F)[..., None])*gone[..., None]; c = c*(1-.55*rim)[..., None]; H = H+(-2.6*gone-.45*thin+.35*lip+.5*gone*G_)
     return c.clip(0, 1).astype('f4'), (h+deep*H+.0012*straw).astype('f4'), s
@@ -53,8 +53,9 @@ def edges(n=2048):
     H8 = n//8; C, H, S, A = np.zeros((n//2, n, 3), 'f4'), np.zeros((n//2, n), 'f4'), np.zeros((n//2, n), 'f4'), np.zeros((n//2, n), 'f4'); H8 = n//16; v = (np.arange(H8)/H8)[:, None]
     for i, k in enumerate(('RcTrodden', 'RcSlip', 'RcOchre', 'RcRed', 'RcTrodden', 'RcSlip', 'RcOchre', 'RcRed')):
         c, h, s, _ = plaster.plaster(CLAYS[k], n) if i < 4 else got[i-4]; got = {**(got if i else {}), i: (c, h, s, _)}; y = slice(300, 300+H8); f = lambda q, a, b, e=1.: field.noise(500+10*i+q, a, b, e, shape=(n, n))[y]          # noqa: B023
-        far = np.clip(.46+.20*f(1, 2, 14)[:1]+.13*f(2, 14, 60)[:1]+.05*f(3, 60, 260)[:1], .10, .93); d = far-v+.10*f(4, 20, 120)+.05*f(5, 90, 420); flake = (f(6, 26, 90) > 1.25+1.6*np.clip(v-far, 0, 1)) & (v < far+.32) & (v < .95); a = np.where((d > 0) | flake, 1., 0.)*(v < .97); lip = np.exp(-(np.maximum(d, 0)/.05)**2); C[i*H8:(i+1)*H8] = c[y]*(1+.18*lip-.10*np.exp(-((d-.13)/.05)**2))[..., None]; H[i*H8:(i+1)*H8] = h[y]*.6-.010*np.exp(-(np.maximum(d, 0)/.035)**2); S[i*H8:(i+1)*H8] = s[y] if np.ndim(s) == 2 else s; A[i*H8:(i+1)*H8] = a
-    return C.clip(0, 1), H, S, 4., A, None
+        far = np.clip(.58+.15*f(1, 2, 14)[:1]+.10*f(2, 14, 60)[:1]+.05*f(3, 60, 260)[:1], .32, .93); near = np.clip(.13+.05*f(7, 4, 30)[:1]+.04*f(8, 30, 200)[:1], .02, .22); d = far-v+.10*f(4, 20, 120)+.05*f(5, 90, 420); flake = (f(6, 26, 90) > 1.25+1.6*np.clip(v-far, 0, 1)) & (v < far+.32) & (v < .95); a = np.where((d > 0) | flake, 1., 0.)*(v < .97)*(v > near+.03*f(9, 60, 300)); lip = np.exp(-(np.maximum(d, 0)/.05)**2); C[i*H8:(i+1)*H8] = c[y]*(1+.18*lip-.10*np.exp(-((d-.13)/.05)**2))[..., None]; H[i*H8:(i+1)*H8] = h[y]*.6-.010*np.exp(-(np.maximum(d, 0)/.035)**2); S[i*H8:(i+1)*H8] = s[y] if np.ndim(s) == 2 else s; A[i*H8:(i+1)*H8] = a
+    half = lambda a: (a[:, ::2]+a[:, 1::2])/2          # square, as a sheet must be
+    return half(C).clip(0, 1), half(H), half(S), 4., (half(A) > .4).astype('f4'), None
 
 
 def mud(n=2048):

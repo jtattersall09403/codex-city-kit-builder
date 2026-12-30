@@ -363,7 +363,8 @@ def _crumble(m, parts, sheet, wide, rows):
     if not len(a): return
     fa, sa, fb = f[a], side[a], f[b]; p, q = P[fa, sa], P[fa, (sa+1) % 3]; n = np.cross(P[fb, 1]-P[fb, 0], P[fb, 2]-P[fb, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); e = q-p; long = np.linalg.norm(e, axis=1); e = e/np.maximum(long, 1e-9)[:, None]; d = np.cross(n, e); d *= np.sign((d*(P[fb].mean(1)-(p+q)/2)).sum(1))[:, None]; i, j = ident[fa, sa], ident[fa, (sa+1) % 3]; top = ident.max()+1; D, N, col, cnt = np.zeros((top, 3)), np.zeros((top, 3)), np.zeros((top, 3)), np.zeros(top)
     for v, c in ((i, C[fa, sa]), (j, C[fa, (sa+1) % 3])): np.add.at(D, v, d); np.add.at(N, v, n); np.add.at(col, v, c); np.add.at(cnt, v, 1)
-    D /= np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); col /= np.maximum(cnt, 1)[:, None]; run = np.full(top, np.nan); near = {}
+    good = (np.linalg.norm(N, axis=1) > .35*cnt) & (np.linalg.norm(D, axis=1) > .35*cnt); D /= np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); col /= np.maximum(cnt, 1)[:, None]; good &= col.mean(1) > .30          # where a line doubles back, and in what is painted black, there is none
+    run = np.full(top, np.nan); near = {}
     for r, (x, y) in enumerate(zip(i, j)): near.setdefault(x, []).append((y, r)); near.setdefault(y, []).append((x, r))
     at = np.zeros((top, 3)); at[i], at[j] = p, q; done = np.zeros(len(i), bool); line = []; mine = own[fa]
     for s in sorted(near, key=lambda v: len(near[v])):          # each line is walked from its end, so that the crumbling runs on; points a hand apart are enough for it
@@ -377,8 +378,10 @@ def _crumble(m, parts, sheet, wide, rows):
             if last is not None and last[0] != x: line.append((*last, x, t, kind))
             if kind is None: break
     if not line: return
+    line = [r for r in line if good[r[0]] and good[r[2]]]
+    if not line: return
     from .mesh import TILE
-    i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift, at[j]+N[j]*lift; A2, B2 = A+D[i]*wide, B+D[j]*wide; ca, cb = col[i], col[j]; flip = (np.cross(B-A, B2-A)*(N[i]+N[j])).sum(1) < 0
+    i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift-D[i]*wide*.3, at[j]+N[j]*lift-D[j]*wide*.3; A2, B2 = A+D[i]*wide*1.3, B+D[j]*wide*1.3; ca, cb = col[i], col[j]; flip = (np.cross(B-A, B2-A)*(N[i]+N[j])).sum(1) < 0
     for turn in (False, True):
         g = flip == turn
         if not g.any(): continue

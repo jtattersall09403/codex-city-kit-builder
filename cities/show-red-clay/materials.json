@@ -75,7 +75,7 @@
   "only_here": "only dye works have it"
  },
  "RcCoil": {
-  "by": "plaster.coiled"
+  "by": "plaster.plaster"
  },
  "RcCarved": {
   "by": "masonry.curled"
@@ -91,5 +91,8 @@
  },
  "RcRock": {
   "by": "cliff.face"
+ },
+ "RcEdges": {
+  "by": "plaster.plaster"
  }
 }
