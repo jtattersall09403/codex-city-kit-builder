@@ -1,0 +1,10 @@
+# Ayleid workshop
+
+| Date | Problem | What failed | What worked | File and function | Cost | Picture |
+| --- | --- | --- | --- | --- | --- | --- |
+| 30 Dec | Gallery camera hid the figures' faces | A long lens inside the first pair | Set the eye on the last descending step and look up into the arch | theatre.py VIEWS | one extra detail camera | among-the-keystones |
+| 30 Dec | Review at 2560 took nearly eight minutes per exterior | Rebuilding in Blender for each view | Cache the actual geometry with Embree for the camera group and sample AgX once | quick_ay.py main | about 30 s setup and 10 s per exterior | from-the-top-row |
+| 30 Dec | Black speckling over marble faces | One jittered shadow ray near a crystal inside a bronze cup | Use the point source and move it clear of the setting | quick_ay.cpp trace | no extra rays | before-the-witnesses |
+| 30 Dec | A press intersected the foot of a pillar | Fitting by the width of its shaft | Put the springing over the entrance and measure again with the whole base | theatre.py inside | same mesh count | among-the-keystones |
+| 30 Dec | Route reported a low ceiling under moss | A tall fern over the walking line | Lowered growth near the socket, clipped the outer fronds at the seat ends and checked the drawn and solid paths separately | roots_ay.fringe and works_ay.disc | 3.79 m drawn clearance | from-the-top-row |
+| 30 Dec | Bronze read as black against stone | The show ignored the optional mirror slot | Pass the kit's environment entry to the preview, including the core's three measured colours | view_ay.SKINS and quick_ay.maps | no new game map | at-the-broken-door |

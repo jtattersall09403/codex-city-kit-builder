@@ -28,7 +28,9 @@ def outside():
         if i in (0, 3, 4, 5, 8):
             P.put("AyLintel", W.lintel, 0, 0, Z+8.84, a+math.pi/24)
     roots_ay.dress(P,Z)
-    P.put("AyStage", W.disc, 0, 0, Z+.015)
+    P.put("AyStage",lambda:W.disc(n=84,separate=True),0,0,Z+.015)
+    for j in range(3):
+        P.put(f"AyChased{j}",lambda:W.chased(j),0,0,Z+.015)
     for i in range(10):                                      # the floor between stage and wall, and the wall
         x = -13.5+3*i
         k = "way" if abs(x-WAY) < .1 else "grate"
@@ -37,6 +39,8 @@ def outside():
         if k!="way":
             P.put(f"AyScaleApron{i%3}",lambda:bloom.apron(seed=i%3),x,-8.4,Z)
             P.put("AyTreeInBronze",bloom.tree,x,-8.4,Z)
+            P.put(f"AyBower{vine}",lambda:bloom.overgrowth(vine),x,-8.4,Z)
+        P.put("AyFanScales",bloom.spandrel,x,-8.4,Z)
         P.put(f"AyCanopy{vine}",lambda:bloom.hanging(vine,3.,1.25+.63*vine),x,-8.4,Z+6.42)
         P.put("AyWingFoot", lambda: W.coping(rise=.25), x, -8.55, Z-.25)
         for j in range(3):
@@ -87,6 +91,8 @@ def outside():
     for q in (-1, 1):
         P.put("AyWallPlain1", lambda: bays.wall("plain", 1), WAY+q*1.5, -10.4, Z, q*math.pi/2)
     P.put("AyCeilPlain0", lambda: bays.ceiling("plain"), WAY, -10.4, Z+4.5)
+    for y in (-9.02,-10.76):
+        P.put("AyReceding",bloom.throat,WAY,y,Z)
     P.put("AyWallDoor", lambda: bays.wall("door"), WAY, -11.4, Z, 0)
     P.put("AyLeaf", W.leaf, WAY, -11.65, Z+.02, 0)
     P.light((WAY-1.08, -10., Z+2.7), colour=(.14,.55,1.), watts=330, why="a crystal in the way")
@@ -122,6 +128,7 @@ def outside():
 
 
 def inside():
+    import processional_ay as nave
     h = Halls("KeystoneHall", mix=dict(plain=4, arch=5, niche=1.2, broken=.8), seed=4)
     h.room(0, 0, 1, 1, name="head").stair(0, 1, "s", -1.5)
     h.room(0, 2, 1, 1, -1.5).stair(0, 3, "s", -3.)
@@ -129,11 +136,12 @@ def inside():
     h.room(3, 4, 1, 1, -6., name="landing").hall(4, 4, 1, 1, -6.)
     h.hall(3, 5, 1, 1, -6.)
     h.room(1, 6, 5, 4, -6., 7.5, name="guard")
-    h.hall(3, 10, 1, 1, -6.).stair(3, 11, "s", -7.5)
+    h.stair(3, 10, "s", -7.5).stair(3, 11, "s", -9., 6.)
     h.room(2, 12, 3, 7, -7.5, 9., name="keystones")
+    h.stair(3, 12, "n", -9., 9.)
     h.stair(3, 19, "n", -7.5, 7.5)
     h.room(2, 20, 3, 2, -6., 7.5, name="tomb")
-    h.open((3, 5), (3, 6), "door"), h.open((3, 10), (3, 9), "door"), h.open((3, 11), (3, 12), "wide")
+    h.open((3, 5), (3, 6), "door"), h.open((3, 10), (3, 9), "door")
     h.wall((4, 4), "e", ("AyCaveMouth", W.cave_mouth))
     h.wall((0, 0), "s", "door")
     for i in (2, 4):
@@ -148,9 +156,30 @@ def inside():
     for cell in [(1, 6), (5, 9), (2, 17), (4, 17), (2, 21)]:
         h.set(*cell, slab="slab")
     h.finish()
+    h.refs=[r for r in h.refs if not (r[0]=="AyStair" and r[2]==36.)]
+    h.put("AyStairChoir",nave.steps,9.,36.,-9.)
+    h.put("AyNarthexArch",nave.bridge,9.,40.19,-3.685)
+    for q in (-1,1):
+        x=9+q*4.5
+        h.put("AyArcadedEdge",nave.arcaded_edge,9+q*1.5,36.,-9.,q*math.pi/2)
+        for j in (12,13,14):
+            h.put("AyCopperWash"+str(j),lambda:nave.tide(seed=j),x,3*j,-7.5,q*math.pi/2)
+        for y in (37.5,40.5):
+            h.refs=[r for r in h.refs if not (r[0]=="AyPierHalf" and r[1:3]==(x,y))]
+            h.put("AyLotusPier",nave.fluted_pier,x,y,-7.5,q*math.pi/2)
+            h.put("AyWelkPlait",nave.braid,x,y,-7.5,q*math.pi/2)
+            h.light((x-q*.82,y,-4.003),(.51,.73,1.),32,4.8,"the forked wall crystal")
+    for q in (-1,1):
+        h.put("AyWelkWall",W.lamp_wall,9+q*1.42,34.17,-5.78,q*math.pi/2)
+        h.light((9+q*1.002,34.17,-5.44),(.93,.91,.79),108,6.5,"crystal over the lower stair")
+    # The arcade behind the press holds the metal dies.
+    h.refs=[r for r in h.refs if not (r[0]=="AyWallGrate0" and r[1:3]==(4.5,39.))]
+    h.put("AyWallArch0",lambda:bays.wall("arch"),4.5,39.,-7.5,-math.pi/2)
+    h.put("AyLapidaryAlcove",nave.alcove,4.712,39.,-7.5,-math.pi/2)
+    h.put("AyDrumScatter",nave.scatter,12.07,38.,-7.5)
     # Keep sound stones beneath fittings without changing the lottery in other bays.
-    h.bearing((1,9), (4,20), (4,21), (2,20), (4,6), (5,6), (1,7))
-    for j in (13, 15, 17):
+    h.bearing((3,21), (5,9), (1,9), (4,20), (4,21), (2,20), (4,6), (5,6), (1,7))
+    for j in (14, 16, 17):
         h.put("AyWelkWall",W.lamp_wall,11.55,3*j+1.29,-5.19,math.pi)
         h.light((11.55, 3*j+1.04, -4.81), colour=(.37, .69, 1.), watts=76, radius=5.8, why="the flower of glass on the column")
     for i in (6, 9, 12):                                      # guard hall: four columns, one down
@@ -158,31 +187,36 @@ def inside():
             if i != 9:
                 n = 3.4 if (i, j) == (12, 25.) else 0
                 h.put(f"AyColumnHall{n}", lambda n=n: W.column(7.5, .34, n, 3), i, j, -6.)
-    h.put("AyDrums4", lambda: W.drums(4, .34, 2), 12.7, 24.4, -6., .5)
+    h.put("AyDrums4", lambda: W.drums(4, .34, 2), 12.96, 24.8, -6., -1.55)
     # Keep the aisle open beside a single procession of captive stones.
     # Six consecutive canopies, plus the return above the top step.
     for j in range(7):
         y=36.+3*j
-        if j:
+        if j>=2:
             h.put("AyNaveFan",bloom.vault,9.,y,-2.48)
-            h.put("AyNavePalm",bloom.palm,9.,y+1.5,-.51)
+            h.put("AyNavePalm",bloom.palm,9.,y-1.5,-.51)
         else:
             for col in range(-2,3):
                 for k in range(-1,2):
-                    h.put("AyPetalCoffer",bloom.relief,9.+col,y+k,-2.48)
-        h.put("AyChoirLines",bloom.choir_lines,9,y,-7.486)
+                    if col==1 and j==1 and k==-1:
+                        h.put("AyBreach",nave.breach,9.+col,y+k,-2.16)
+                    else:
+                        h.put("AyPetalCoffer",bloom.relief,9.+col,y+k,-2.16,math.pi)
+        if j:
+            h.put("AyChoirLines",bloom.choir_lines,9,y,-7.49)
         for q in (-1,1):
-            if j:
+            if j>=2:
                 h.put("AyNaveFlower",lambda:bloom.shaft(5.02,.29),9+q*2.55,y+1.5,-7.5)
             h.put("AySideFan",lambda:bloom.vault(1.95,3.,1.39),9+q*3.525,y,-2.48)
     for q in (-1,1):
-        h.put("AyWitnessNiche",bloom.canopy,9+q*2.55,39.40,-7.5,math.pi)
+        h.put("AyWitnessNiche",bloom.canopy,9+q*2.97,40.42,-7.5,math.pi)
         h.put("AyNaveFlower",lambda:bloom.shaft(5.02,.29),9+q*2.55,34.16,-7.5)
-    h.thing("visor-seat","AyBench",W.bench,5.14,40.16,-7.5,-math.pi/2,
-            role="seat",size=(1.6,.46,.44),why="The lapidary waited here for the bronze to cool.",
+    h.thing("visor-seat","AyBench",W.bench,5.30,38.83,-7.5,-math.pi/2,
+            role="seat",size=(1.6,.46,.44),top=(1.4,.40,.44),why="The lapidary waited here for the bronze to cool.",
             tried="The held benches are wooden.")
-    h.put("AyHallStump",lambda:W.column(9.,.32,1.64,8),12.63,38.0,-7.5)
-    h.put("AyHallDrums",lambda:W.drums(2,.31,7),12.67,39.12,-7.5,math.pi/2)
+    h.goods("visor-seat",[sets.SILVER,sets.MOON,sets.SILVER],"Silver and moonstone to cast the pins.", "tools","some")
+    h.put("AyHallStump",nave.stump,11.97,37.61,-7.5)
+    h.put("AyHallDrums",lambda:W.drums(2,.31,7),12.78,37.41,-7.5,math.pi/2)
     for i, y in enumerate((38.5, 41.5, 44.5, 47.5, 50., 53.)):
         live = i == 5
         key = "AyOvalLive" if live else f"AyOvalSpent{i % 3}"
@@ -193,11 +227,11 @@ def inside():
     h.light((10.27, 52.63, -5.53), (.09, .52, 1.), 310, 6, "the last keystone")
     h.bearing(*[(i,j) for i in (2,3,4) for j in range(12,19)])
     for q in (-1, 1):
-        x = 9+q*2.55
-        h.thing("procession-east" if q > 0 else "procession-west", "AyWitness"+("East" if q>0 else "West"), lambda:bloom.witness(hand=q), x, 38.87,-7.5, math.pi,
-                role="dressing", size=(1.27,1.12,4.36), why="A veiled witness on either side of the captive stones.",
+        x = 9+q*2.97
+        h.thing("procession-east" if q > 0 else "procession-west", "AyWitness"+("East" if q>0 else "West"), lambda:bloom.witness(hand=q), x, 39.94,-7.5, math.pi,
+                role="dressing", size=(1.01,.89,4.36), why="A veiled witness on either side of the captive stones.",
                 tried="The held statues have no sockets for the blue glass.")
-        h.light((x, 37.93, -4.39), (.28,.62,1.), 66, 4.1, "welkynd in cupped hands")
+        h.light((x, 38.63, -4.26), (.60,.82,1.), 26, 4.6, "welkynd in cupped hands")
     h.thing("lord", "AyTomb", W.tomb, 9, 63.2, -6., math.pi, role="container", size=(3.1, 1.75, 1.35), why="the lord lies at the head of what he took", tried="the game's stone coffins are Nordic")
     h.thing("lords-chest", "AyCoffer", W.coffer, 6.05, 63.5, -6., math.pi-.0, role="container", size=(1.2, .7, .75), lock=5, why="glass arms and gold; its lock is a master's", tried="held ayleid reliquary: a record only, and grey")
     h.thing("enchanter", "AyTable2", W.table, 12.6, 61.8, -6., math.pi/2, top=(1.9, .8, .86), size=(2., .9, .86), why="the Enchanter's own table: silver and ground bone remain on it", tried="stone tables of the game are Nordic")
@@ -223,10 +257,10 @@ def inside():
                 x,y,-6., role="store", size=(.7,.7,1.), why="Oil pots gathered by the entrance, one split open.",
                 tried="The held jar has no paired broken state.")
     sets.dress(h, "guard", "arms", .75), sets.dress(h, "keystones", "shrine", .9), sets.dress(h, "tomb", "tomb", .8), sets.dress(h, "landing", "camp", .9, most=1)
-    h.thing("stone-clamp","AyCrystalClamp",bloom.press,5.17,38.11,-7.5,-math.pi/2,
-            role="dressing",size=(1.28,.67,2.17),why="The screw holds a pendant while the pin is driven in.",
+    h.thing("stone-clamp","AyCrystalClamp",bloom.press,6.01,36.63,-7.5,.69,
+            role="dressing",size=(1.28,.84,1.91),why="The screw holds a pendant while the pin is driven in.",
             tried="A smith's bench has no vertical screw.")
-    h.thing("stone-oil","AyUrn",sets.urn,5.26,36.73,-7.5,role="store",size=(.7,.7,1.),
+    h.thing("stone-oil","AyUrn",sets.urn,5.39,37.55,-7.5,role="store",size=(.7,.7,1.),
             why="Polishing oil for the bronze.",tried="The held barrel has no sealing lip.")
     # The two cups beside the upper flight are local lights. A full hall
     # radius would wash out the last stone and overlap eight emitters here.
@@ -249,7 +283,13 @@ def inside():
 
 
 VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "from the top row": ((-10.46, 8.41, 9.64), (1., -.92, 6.4), 24), "from the stage": ((-2.5, -5.2, Z+1.65), (3, 9, Z+2.6), 18), "at the broken door": ((3.4, -1.6, Z+1.7), (7.8, -9.4, Z+1.7), 24), "from behind": ((18, 14, 10.7), (-4, 0, 8.5), 22)},
-             inside={"before the witnesses": ((9.,36.72,-5.87),(6.39,38.85,-5.12),18),
-                     "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((9., 34.58, -5.94), (9., 42.6, -4.76), 14), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
+             inside={"before the witnesses": ((8.46,35.13,-6.28),(5.91,37.90,-5.72),18),
+                     "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((9.55, 34.07, -6.72), (8.46, 42.6, -5.13), 12.92), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
+CLOSE = {"inside":{"at the fallen pier": ((10.88,35.95,-6.19),(9.74,40.6,-5.87),16)}}
 HOUR = "dusk"
 EXPOSURE = dict(outside=.4, inside=.18)
+CLOSE["outside"] = {
+    "at the socket": ((-2.47,3.88,Z+1.43),(.18,-.22,Z+1.71),24),
+    "under the roots": ((5.13,-1.8,Z+1.46),(11.59,1.85,Z+2.29),24),
+    "at the bronze": ((-4.19,-3.39,Z+2.18),(-1.66,-8.3,Z+3.46),18),
+}

@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -279,3 +279,31 @@ def test_takeable_reading_stock_is_reachable_and_fits(kit):
     m = works.bookcase(seed=9, clear=(2,))
     bars = np.concatenate([p for p,*_ in m.parts[stock.BRONZE.mat]])
     assert not np.any((bars[...,2] > 1.13) & (bars[...,2] < 1.50))
+
+
+@pytest.mark.parametrize("width,height", [(3.,6.35),(3.3,6.75),(2.85,5.78)])
+def test_theatre_threshold_takes_the_grille(kit,width,height):
+    import bloom_ay as bloom
+    blank = bloom.screen(width,height)
+    way = bloom.screen(width,height,door=True)
+    gate = bloom.tree(width,height)
+    half = width*.362
+    for x,_,z,w,_,h,*_ in way.boxes:
+        if z+h/2>.01 and z-h/2<2.45:
+            assert abs(x)-w/2 >= half-1e-6
+    assert any(abs(x)<.01 and w>=width and h>=height for x,_,_,w,_,h,*_ in blank.boxes)
+    pts = gate.merged()[kit[0].METAL][0]
+    assert abs(pts[...,0]).max() < half+.08
+    assert pts[...,2].max() < height
+    assert not gate.boxes
+
+
+def test_chasing_follows_the_flags(kit):
+    stock,works = kit
+    for course in range(3):
+        band = works.chased(course)
+        p,uv,c,n = band.merged()[stock.METAL]
+        assert p[...,2].min() > 0 and p[...,2].max() < .012
+        assert np.isfinite(uv).all() and np.isfinite(c).all()
+        assert np.min(n[...,2]) > .5
+        assert band.count <= 6000 and not band.boxes

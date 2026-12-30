@@ -47,16 +47,16 @@
         {
           "name": "from the top row",
           "eye": [
-            -10.1,
-            6.4,
-            8.77
+            -10.46,
+            8.41,
+            9.64
           ],
           "look": [
-            2.0,
-            -4.0,
-            6.5
+            1.0,
+            -0.92,
+            6.4
           ],
-          "lens": 22
+          "lens": 24
         },
         {
           "name": "from the stage",
@@ -119,16 +119,16 @@
         {
           "name": "among the keystones",
           "eye": [
-            9.82,
-            35.05,
-            -5.85
+            9.55,
+            34.07,
+            -6.72
           ],
           "look": [
-            8.28,
-            41.5,
-            -5.93
+            8.46,
+            42.6,
+            -5.13
           ],
-          "lens": 20,
+          "lens": 12.92,
           "room": "KeystoneHall"
         },
         {
@@ -159,6 +159,21 @@
             8.5
           ],
           "lens": 22
+        },
+        {
+          "name": "before the witnesses",
+          "eye": [
+            8.46,
+            35.13,
+            -6.28
+          ],
+          "look": [
+            5.91,
+            37.9,
+            -5.72
+          ],
+          "lens": 18,
+          "room": "KeystoneHall"
         }
       ],
       "stands_for": [

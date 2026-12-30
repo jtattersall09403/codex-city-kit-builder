@@ -1,45 +1,48 @@
 {
+ "leave": "The raised dais interrupts the walk to the broken grille.",
  "study_sha": "6d44a0513cbf28d7c5556bac1740464f5431ea234b98dbde390062eaac1593de",
  "renders": [
   "from-the-top-row.jpg",
-  "from-the-stage.jpg",
-  "at-the-broken-door.jpg"
+  "at-the-broken-door.jpg",
+  "from-the-stage.jpg"
  ],
  "renders_sha": [
-  "ae0b191d65b3167406c03b9f2047b7ad9f7a5f34e680fe3233a67f8cbab76106",
-  "3081229303073dd42c2d1293e99d91f5557719a3aa94c4755cea1f47928fa3ed",
-  "348617f1526089cf5c67a062b6c62e9e8404c73efa4e97254cab86acef8721d0"
+  "4c7a50763c3b9392907cfdad303399f289adfd1f72cf79e2744fac22f5a6e1d6",
+  "79aa8cf153643c87ad358dc6e1cd270c1c9e556a41b6e2450bd7b06f59a9d441",
+  "04cee5d5ae379e869267a99e5505734f14c5b5000708400ee742f82981c6232c"
  ],
  "whole": {
-  "says": "Our flat, pale floor and clean seat edges dominate the bowl. The study ties them to the arcade with damp mottling, fine metal highlights and growth concentrated in joints.",
-  "verdict": "short"
+  "score": 72,
+  "says": "The split feather, inscribed rings and branching screens give the space a clear centre and rhythm. The study is richer in close surface transitions. Clean bench faces, uniform paving and repeating tufts keep the roots and foliage visually separate from the ruin."
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Thick foreground tree with tangled buttress roots, hanging vines and ferns",
    "ours": [
-    1.3,
-    1.8,
+    1.2,
+    0.5,
     3.5,
-    5.7
+    5.1
    ],
    "render": 1,
-   "says": "Our stump has polygonal bark panels and sparse straight root tips. The study layers twisted buttresses, rough bark and hanging vines.",
-   "verdict": "short"
+   "there": "Forked stump grips the seats with looping roots and trailing vines.",
+   "says": "The study has finer branching, bark furrows and contact with masonry. Ours has flat facets, pointed ends and several roots suspended over steps.",
+   "score": 59
   },
   {
    "square": "A2",
    "shows": "Flared left end of arcade with nested scallops, pointed blue stones and branching metal screens",
    "ours": [
-    0.7,
-    0,
-    3.6,
-    3.9
+    4.1,
+    1.6,
+    5.8,
+    4.3
    ],
-   "render": 3,
-   "says": "Our shallow isolated scallops end abruptly above the arch. The study fills the space between ribs with nested mouldings and inset blue stones.",
-   "verdict": "short"
+   "render": 1,
+   "there": "The arcade ends in layered pierced stone, mounted lights, hanging leaves and bronze twigs.",
+   "says": "The study resolves the cap, metal sockets and relief edges more clearly. Foliage hides our top joint and the crystals look opaque.",
+   "score": 78
   },
   {
    "square": "A3",
@@ -51,21 +54,23 @@
     3.3
    ],
    "render": 1,
-   "says": "Our coping carries an even hedge with long bare strands. The study piles overlapping fronds and thick roots high behind the coping.",
-   "verdict": "short"
+   "there": "Coping carries flowering vines over nested stone ribs and luminous lozenges.",
+   "says": "There is real depth here. The study varies growth and traces runoff into the carving, while our vines form a dense uniform strip.",
+   "score": 79
   },
   {
    "square": "A4",
    "shows": "Deep round heads under flaring pale arches, blue lancets in gold mounts and curling screen tips",
    "ours": [
-    7.7,
     1,
-    10,
-    4.6
+    0,
+    3.7,
+    3.6
    ],
-   "render": 1,
-   "says": "Our upper jewels appear as disconnected white slivers behind the ribs. The study exposes full blue stones in fine gold cradles above layered fans.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Stone loops end in squared tips over tree screens. Bright inserts sit in forked metal plates.",
+   "says": "The study carries profiles cleanly around the opening. Our cut ends hang in space and metal and crystal have little surface detail.",
+   "score": 70
   },
   {
    "square": "B1",
@@ -77,8 +82,9 @@
     6.6
    ],
    "render": 1,
-   "says": "Our long pale seat lips lack the study’s block joints and chipped ends. Green patches recur across the risers independently of seams.",
-   "verdict": "short"
+   "there": "Coursed benches have carved bands, intervening stairs and tufts against roots.",
+   "says": "Rich carving, but edges lack local knocks and each joint gets much the same triangular patch of growth. The study varies both.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -90,8 +96,9 @@
     7.1
    ],
    "render": 1,
-   "says": "Our feather has evenly ruled veins and a closed spine. The study separates the two twisting vanes with a long slit and flares the stained foot.",
-   "verdict": "short"
+   "there": "Veined stone blades enclose a metal seam over a finely lettered ring.",
+   "says": "The ring is richer here. The study has more varied incisions, a tapering split and moss that binds the base to the paving.",
+   "score": 87
   },
   {
    "square": "B3",
@@ -102,35 +109,38 @@
     10,
     8.6
    ],
-   "render": 3,
-   "says": "Our dark metal branches stand against blank masonry. The study shows gold ridges against recessed leaves and streaks of moss down the flared feet.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Slabs on a scalloped ledge meet flared shafts and a branching grille with tufts behind.",
+   "says": "The study connects growth to the stone with dark stains. Ours has rectangular curtains of ivy and isolated tufts apparently stuck to a bare wall.",
+   "score": 66
   },
   {
    "square": "B4",
-   "shows": "Stair ascending through a broken grille past curled metal fragments onto the wet stage",
+   "shows": "Broken metal grille with splayed ribs at the threshold, worn paving and a deep blue-lit stair beyond",
    "ours": [
-    3.3,
-    2,
+    3.2,
+    0.9,
     6.4,
     9.7
    ],
-   "render": 3,
-   "says": "The level walk is intentional. Our fallen panel has straight crossbars and leaves a clean arch. The study carries snapped curling branches from the arch onto the threshold.",
-   "verdict": "short"
+   "render": 2,
+   "there": "A fallen bronze panel lies across paving in front of a blue vestibule with carved bands.",
+   "says": "The study shows delicate bent ends still connected to the frame and depth beyond it. Our bars are blunt and the broad inner wall looks untouched. The level route is exempt.",
+   "score": 61
   },
   {
    "square": "C1",
    "shows": "Close bench tops with chipped lips, mossy joints, leaf litter and rain pools",
    "ours": [
-    5.6,
-    4.3,
-    8.1,
-    6.7
+    0,
+    4.6,
+    1.9,
+    7.4
    ],
-   "render": 2,
-   "says": "Our risers carry rectangular clumps below sharp continuous edges. The study shows moss tracking split joints across rounded lips and litter caught underneath.",
-   "verdict": "short"
+   "render": 1,
+   "there": "Rounded bench caps, carved fronts, a few dry leaves and low tufts flank stair blocks.",
+   "says": "The study shows chipped lips, dirt and pooling along individual joints. Our caps have a repeated smooth radius and clean vertical faces.",
+   "score": 63
   },
   {
    "square": "C2",
@@ -142,8 +152,9 @@
     10
    ],
    "render": 1,
-   "says": "Our rim has isolated spots of growth and angular dark bands. The study fits ferns in the gaps and fine smooth inlay into worn stone.",
-   "verdict": "short"
+   "there": "A lettered floor border meets outlined petals, seat caps, scattered leaves and small ferns.",
+   "says": "The script is fine, but the study has finer metal rims, broken joints and a graduated spread of damp and moss across surfaces.",
+   "score": 72
   },
   {
    "square": "C3",
@@ -154,9 +165,10 @@
     6.9,
     10
    ],
-   "render": 2,
-   "says": "Our petals taper into long points with broad dark outlines on nearly uniform stone. The study overlaps round scallops with fine glinting rims, patina and irregular staining.",
-   "verdict": "short"
+   "render": 3,
+   "there": "Broad outlined petals meet a ring of script and scattered dark rectangular patches.",
+   "says": "The study gives the metal layered edges and wear, with mineral stains and fine fractures across the stone. Our bands kink and broad areas share one cloudy texture.",
+   "score": 65
   },
   {
    "square": "C4",
@@ -168,9 +180,10 @@
     10
    ],
    "render": 1,
-   "says": "Our roots bend at sharp elbows among repeated pointed leaves. The study interlaces rounded roots with glossy broad leaves and arching fern fronds.",
-   "verdict": "short"
+   "there": "A pair of straight dark roots crosses spikes and ferns beside the engraved floor rim.",
+   "says": "The study interweaves branching roots of many sizes with leaf layers and stained stone. Here the roots run parallel above the plants and the rim is clean.",
+   "score": 52
   }
  ],
- "whole_sha": "e45775dc4c4b89482b152ab6190ff0015115c5c012b8fff263da7f97309d087b"
+ "whole_sha": "515d9523c34b456ce3d3ed3eca59dbb477b1ce72185381b933a4472e33574bb7"
 }

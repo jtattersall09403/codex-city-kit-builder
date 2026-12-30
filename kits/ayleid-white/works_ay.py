@@ -440,15 +440,15 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             cuts[j] += damp.uniform(-.19,.19)*(hi-lo)/count
         for j,(left,right) in enumerate(zip(cuts,cuts[1:])):
             size = (right-left)*r
-            t = np.array([0.,.018,.059,.49,.946,.983,1.])
-            t[1:-1] += damp.uniform(-1,1,5)*[.007,.017,.20,.018,.007]
+            chip = damp.uniform(.18,.81)
+            t = np.array([0.,.027,.088,chip-.049,chip,chip+.039,.919,.978,1.])
             theta = left+(right-left)*t
-            inset = np.array([1.,.35,.08,0.,.08,.35,1.])
-            breakage = inset*damp.uniform(.027,.087)
-            breakage[damp.integers(1,6)] += damp.uniform(.025,.103)
-            spall = breakage + damp.uniform(0.,.016,len(t))
-            thread = np.sin(2.5*t+row*.9+seed)
-            wet = np.clip(.48*inset+.21*thread+.23+damp.uniform(-.23,.28,len(t)),0.,1.)
+            inset = np.array([1.,.38,.091,0.,0.,0.,.07,.32,1.])
+            spall = inset*damp.uniform(.013,.081)
+            damage = damp.uniform(.024,.127) if damp.random()<.64 else .012
+            spall[3:6] = np.array([.18,1.,.34])*damage
+            spall += damp.uniform(0.,.012,len(t))
+            wet = np.clip(.66*inset+.15+damp.uniform(-.22,.43,len(t))+1.9*spall,0.,1.)
             # Head of the lip, chamfer, worn seat and sloping drainage channel.
             radii = np.array([.067,.05,-.020+out,-.029+out,.008+out,.079,.53*deep,deep+.077])
             heights = np.array([-.16,.62,.747,.915,.991,1.,.979,.911])*rise
@@ -458,8 +458,8 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
             dist[:,[0,-1]] = r+np.array([.067,.10,.103,.098,.105,.135,.53*deep,deep+.077])[:,None]
             level[:,[0,-1]] = z+heights[:,None]-np.array([0.,0.,.045,.075,.079,.073,.054,.018])[:,None]
             P = np.stack((dist*np.cos(theta),dist*np.sin(theta),level),axis=-1)
-            wetness = wet[None,:,None]*np.array([1.1,.95,.71,.92,.73,.64,.83,1.])[:,None,None]
-            c = np.maximum(.074,1.-wetness*np.array([.88,.81,.98]))
+            wetness = wet[None,:,None]*np.array([1.22,1.15,.87,1.04,.84,.62,.94,1.])[:,None,None]
+            c = np.maximum(.043,1.-wetness*np.array([.95,.84,1.19]))**1.46
             c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
             c[:,[0,-1]] *= .34
             for mat,start,stop in ((TRIM,0,2),(WHITE,1,7),(PAVE,6,8)):
@@ -470,6 +470,16 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
                     v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/4+damp.uniform(.1,.75)
                 uv = np.stack(np.meshgrid(u,v),axis=2)
                 m.grid(mat,P[start:stop],uv,c[start:stop],True,back=True)
+            if damage>.064:
+                # A flake of stone has split forward at the scar and lodged in its bed.
+                face = P[3,4]
+                outwards = -np.array([math.cos(theta[4]),math.sin(theta[4]),0.])
+                side = np.array([-outwards[1],outwards[0],0.])
+                a = face + outwards*(damage+.084)+(0.,0.,z-face[2]-.026)
+                q = np.array([a+side*damage*.58,a-side*damage,a+outwards*damage,
+                              a+(0.,0.,damage*.71)])
+                for f in ((0,1,3),(1,2,3),(2,0,3)):
+                    toward(m,PAVE,q[list(f)],q[list(f)].mean(0)*2-q.mean(0),.53)
     a0, a1 = -span/2, span/2
     n = 3
     for i in range(rows):
@@ -589,16 +599,18 @@ def _rib(m, points, normal, width, proud, stone=False):
         m.grid(mat, P[:, pair], UV[:, pair], tone[:, pair])
 
 
-def _petals(m, radius, count=9, metal=BRONZE):
+def _petals(m, radius, count=9, metal=BRONZE, course=None):
     """Three courses of shallow rounded lobes. Each bears two on the next course."""
     half = math.pi/count
     g = rng("wire")
     for tier, (lo, hi) in enumerate(((.271, .421), (.421, .64), (.64, .916))):
+        if course is not None and tier!=course:
+            continue
         # Cut only the crown of the ellipse. The feet meet the prior scallop on the tangent.
         foot = radius*lo*math.cos(half)
         centre = foot-.38*(radius*hi-foot)
         arc_end = math.acos((foot-centre)/(radius*hi-centre))
-        t = np.linspace(-arc_end, arc_end, 17)
+        t = np.linspace(-arc_end, arc_end, 37 if course is not None else 17)
         x = centre+(radius*hi-centre)*np.cos(t)
         y = radius*lo*math.sin(half)*np.sin(t)/math.sin(arc_end)
         for j in range(count):
@@ -607,18 +619,32 @@ def _petals(m, radius, count=9, metal=BRONZE):
             spine = np.column_stack((x*c-y*s, y*c+x*s, t*0.))
             across = unit(np.cross(np.gradient(spine, axis=0), (0., 0., 1.)))
             # A gilt crest over a bronze bed, chased dark to either side.
-            width = radius*.0062*g.uniform(.9, 1.08, len(t))
-            width[[0, -1]] *= .4
+            width = radius*.0051*g.uniform(.98, 1.02, len(t))
+            width[[0, -1]] *= .69
             profile = across[:, None]*width[:, None, None]*np.array([-1., -.64, .64, 1.])[None, :, None]
             P = spine[:, None]+profile
             P[..., 2] = np.array([.002, .010, .008, .002])-.00065*tier
             length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(spine, axis=0), axis=1))]
             patina = g.uniform(.42, 1.04, (len(t), 1, 1))
+            if course is not None:
+                # Thin concentric cuts pick up algae in the shade of the bead.
+                for q in [-1,1]:
+                    rim=P[:,0 if q<0 else -1]
+                    T=rim[:,None]+across[:,None]*q*np.array([0.,.012,.028,.037])[None,:,None]
+                    T[...,2]=[.002,.003,.005,.001]
+                    uv=np.stack(np.broadcast_arrays(length[:,None],metal.v("worn",[.1,.31,.72,.94])), -1)
+                    m.grid(metal.mat,T,uv,np.broadcast_to([.21,.34,1.46,.43],T.shape[:2]),back=q<0)
             for k in range(3):
                 stock, row = (SILVER, "worn") if k == 1 else (metal, "bar")
                 uv = np.stack(np.broadcast_arrays(length[:, None]*2, stock.v(row, [0., 1.])), -1)
                 tone = patina*np.array([[(1.55, .91, .34), (1.16, .63, .18)]]) if k == 1 else (.65, .67, .47)
                 m.grid(stock.mat, P[:, k:k+2], uv, tone)
+
+
+def chased(course,r=7.5,metal=BRONZE):
+    m=Mesh()
+    _petals(m,r,metal=metal,course=course)
+    return m
 
 
 def _wash(m, stone, r, n, g):
@@ -655,7 +681,7 @@ def _fissures(m, stone, r, g):
                 start = P[g.integers(2, 7)]
 
 
-def disc(r=7.5, n=48, mark=True, moss=True, stone=WHITE, metal=BRONZE):
+def disc(r=7.5, n=48, mark=True, moss=True, stone=WHITE, metal=BRONZE, separate=False):
     """The singers' stage. Engraved borders enclose a single veined bed of marble."""
     m = Mesh()
     g = rng("quill")
@@ -671,7 +697,8 @@ def disc(r=7.5, n=48, mark=True, moss=True, stone=WHITE, metal=BRONZE):
         tone = (.65, .61, .48) if mark else .95
         m.grid(mat, P, uv, tone, False)
     if mark:
-        _petals(m, r, metal=metal)
+        if not separate:
+            _petals(m, r, metal=metal)
         for fraction, width in ((.115, .016), (.17, .026), (.214, .023), (.255, .028),
                                 (.27, .011), (.93, .029), (.968, .013)):
             radius = r*fraction
@@ -877,7 +904,21 @@ def keystone(live=True, oval=False, chip=0):
         # A slotted foot takes two forked bronze braces. They spring apart to
         # clasp an oval hoop. Only the undamaged pendant still gives light.
         slab(m, TRIM, -.48, -.48, .48, .48, 0, .12, .022, row=band("mould"))
-        slab(m, TRIM, -.40, -.40, .40, .40, .12, .70, .01, row=band("wells"))
+        slab(m, WHITE, -.40, -.40, .40, .40, .12, .70, .023, .78)
+        from bloom_ay import bead, folio
+        for j in range(4):
+            facing=np.array([math.cos(j*math.pi/2),math.sin(j*math.pi/2),0.])
+            side=np.cross((0,0,1),facing)
+            root=facing*.394+(0,0,.12)
+            for i in range(-2,3):
+                a=i*.604
+                folio(m,root+side*(.017*i),
+                      root+side*.369*math.sin(a)+(0,0,.556-.058*i*i),
+                      facing,.093,.045,.01,WHITE,.87,n=4)
+            for q in [-1,1]:
+                t=np.linspace(0,math.pi/2,9)[:,None]
+                bead(m,root+.381*q*side*np.cos(t)+np.sin(t)*[0,0,.555],
+                     .024,TRIM,normal=facing,n=4)
         slab(m, TRIM, -.46, -.46, .46, .46, .70, .79, .015, row=band("mould"), under=True)
         for q in (-1, 1):
             for y in (-.095, .095):
@@ -889,17 +930,23 @@ def keystone(live=True, oval=False, chip=0):
                        .065, .165, BRONZE, "bar", up=(0, 1, 0), taper=.45, arris=.006)
             _bearing(m, .48*q, 1.49, .116)
         _bearing(m, 0., 2.80, .152)
-        craft.turned(m, (0,0,2.32), (0,0,1), [(0,.089),(.035,.09),(.104,.055),(.175,.045)],
-                     BRONZE, "strap", sides=8)
+        # Blackened wire links alternate planes. The lowest one catches the
+        # silver ferrule just above the fractured pendant.
+        for j in range(8):
+            t=np.linspace(0,math.tau,10)
+            a=.023*np.cos(t)
+            path=np.stack((a if j%2 else a*0,a*0 if j%2 else a,
+                           2.39+.061*j+.041*np.sin(t)),1)
+            bead(m,path,.0075,BRONZE.mat if j%2 else SILVER.mat,
+                 normal=(0,1,0) if j%2 else (1,0,0),n=5)
+        craft.turned(m,(0,0,2.326),(0,0,1),[(0,.045),(.019,.053),(.054,.02),(.073,.023)],
+                     SILVER,"worn",sides=8)
         # Two half rings with their scarf joints on the vertical centre line.
         for q in (-1, 1):
             path = [(q*.57*math.sin(a), 0, 1.99-.88*math.cos(a)) for a in np.linspace(0, math.pi, 18)]
             craft.bent(m, path, .053, .077, BRONZE, "strap", up=(0, 1, 0), arris=.012)
-            lip = [(.963*x, .054*q, 1.99+.974*(z-1.99)) for x, _, z in path]
+            lip = [(.963*x, .039*q, 1.99+.974*(z-1.99)) for x, _, z in path]
             craft.bent(m, lip, .015, .012, SILVER, "worn", up=(0, 1, 0), arris=.002)
-        craft.member(m, (0, 0, 2.39), (0, 0, 2.88), .017, .017, BRONZE, "bar", up=(0,1,0), arris=.004)
-        for z in (2.46, 2.68, 2.81):
-            craft.member(m, (0, 0, z), (0, 0, z+.043), .069, .069, SILVER, "bar", up=(0,1,0), arris=.006)
         # Each broken shard ends on its own oblique fracture plane.
         n = 7
         angles = np.arange(n)*math.tau/n+.39*chip
@@ -908,11 +955,15 @@ def keystone(live=True, oval=False, chip=0):
         end = (0, 0, 1.40) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
         for i, point in enumerate(waist):
             other = waist[(i+1)%n]
-            for a, b, tip in ((point, other, (0, 0, 2.46)), (other, point, end)):
+            for a, b, tip in ((point, other, (0, 0, 2.37)), (other, point, end)):
                 if live:
                     m.tris(WELK, [a,b,tip], [(0,0), (.18,0), (.08,.47)], .94)
                 else:
-                    # Cold silver facets catch the neighbouring crystals.
+                    # A quartz splinter retains silver on the broken side.
+                    if i in (0,2,3,5,6):
+                        m.tris(WHITE,[a,b,tip],[(.01,.35),(.11,.32),(.07,.94)],
+                               np.array([.38,.69,1.])*[.43,.94,.74,.61,.91,1.,.62][i])
+                        continue
                     v = SILVER.v("worn", .15)
                     m.tris(SILVER.mat, [a,b,tip], [(0,v), (.16,v), (.08,SILVER.v("worn", .86))],
                            [.53, .86, 1.16, .68, .92, .46, 1.08][i])

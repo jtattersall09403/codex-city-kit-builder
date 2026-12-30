@@ -23,7 +23,7 @@ joint = stock.shoulder(width=7.32, opening=3., depth=.60, height=.45)
 
 |Place|Assembly|
 |---|---|
-|Loriasel and Daystone Cut|Turn twelve `seats` wedges through 15° each. Set two aisles, alternate whole and worn, break the outer rows. Use `stage_bay` across the chord. At Daystone change the row count to twelve, enclose and flood the foot.|
+|Loriasel and Daystone Cut|Turn twelve `seats` wedges through 15° each. Set two aisles, alternate whole and worn, break the outer rows. Use `bloom_ay.screen` across the chord. At Daystone change the row count to twelve, enclose and flood the foot.|
 |Aransel and White-Tooth|Use a single `tusk_arch` above a shaft or bury the stems of `column` in a `silt` bank. Leave a dry stair to the gallery.|
 |Stormhold and Orestheia|Step galleries down behind the fall or off the drowned street. Terminate with `shoulder` against fieldstone. Keep the waterfall and the sap pool separate.|
 |Joxhi|Stack `ring_room` levels with a turning stair inside clay. Vary the wall openings at each landing.|
@@ -49,3 +49,9 @@ The show covers sections of places. Leave named rewards, posed bodies, trade own
 **The occupied road.** At Hixinoag, set three openings on 6.3 m centres. Take `arches_ay.front` and `porch` for the occupied bays and `stair` for the broken end. The inhabited floor begins .28 m above the yard and the loft another 5.55 m up. Inside, call `underroad_ay.furnish(h, "kitchen", x, y, z)` at the bay centre. Choose groups from the frontier list in `furnish.json`. Put the landing in before the lodgers to share a night table. Give `furnish` a `seed` to change the order of goods on each surface. For a Gul-Tej stall, set `river_ay.yard(p,x,y,z,shade=False)` under the market canopy. Put the southwest corner of zone yard at (x − 2.85, y − 2.15) with the top of the paving at z + .045. Leave 7.6 by 6.2 m clear. Umpholo could take just the counter on capitals or the creek landing. Fit each riverbank and any working chapel to the place.
 
 **Reading stock.** Leave a usable board with `works_ay.bookcase(clear=(2,))`. Only the swollen courses sit behind bronze guards. Give the dry board its own top, then lay held volumes by `goods`. For a find on the slope set `library_ay.shelf_end()` into the bank. Reserve 0.64 by 0.50 m at 0.56 m above its origin, inside the bevel. A tattered note fits. A 0.79 m roll needs the reading table. The book banks and tunnel lining are compacted building material. Mark every independent readable book in the pickup list.
+
+### The singers' wall and the lower nave
+
+At Loriasel put a `bloom_ay.screen` every three metres, fronts towards +Y. Set `spandrel` at its origin and a `shaft(6.36,.303)` with a `fork` at each seam, 12 cm forward. In a blind bay add `tree`, `apron` and `overgrowth` on the screen datum. For the way through use `door=True` and omit all three. Carry the opening into a corridor with `throat` at least 60 cm behind the screen. Match the width and height of the bronze tree to the screen. The grille stands 8 cm inside its reveal.
+
+White-Tooth can use the shaft alone with half its base below silt. At Daystone pair the wedge and `roots_ay.patina` with matching radii, row count and tread. Keep the two aisle wedges free of roots. `roots_ay.dress` sets both cut ends of the Loriasel bowl. For a different radius place its crowns, runners and skirts separately, +X uphill. For an Anutasil side chapel take one `vault` per three metres with its origin at springing height, across X, then place the pendant `palm` at the ridge on the transverse joint. A full bay spans 5.10 m with a rise of 1.97 m. Use the narrower 1.95 m span and 1.39 m rise for a side aisle.

@@ -1,5 +1,5 @@
 """CPU review views only. python cities/show-ayleid/quick_ay.py theatre outside [from-the-stage ...]
-SIZE=2560x1568, THREADS=2, AO=2, CLEAN=1 to omit planning trees as in look.py.
+QUICK_OUT=/tmp/quick, SIZE=2560x1568, THREADS=2, AO=2, CLEAN=1 to omit planning trees as in look.py.
 Requires g++, libembree4.so.4 and the workshop's Python environment.
 """
 import ctypes as ct
@@ -21,13 +21,13 @@ import stock
 import view_ay
 from lite import plants, fire
 from lite.mesh import Mesh
-from lite.show import stand_apart
+from lite.show import CUBES, stand_apart
 
 CUT = {stock.LEAF, stock.COVER, stock.FIBRE}
 BOTH = CUT | {"land", "water", stock.CLOTH, "preview-leaf", "preview-trunk"}
 SKINS = {**view_ay.SKINS, "preview-leaf": (1, (.055,.10,.022), 10,.5),
          "preview-trunk": (1, (.10,.07,.045), 10,.5)}
-OUT = Path("/tmp/quick")
+OUT = Path(os.getenv("QUICK_OUT","/tmp/quick"))
 
 
 def agx(tmp):
@@ -56,7 +56,7 @@ def ptr(a):
 
 
 def maps(key, inside, hour, arrays, lib):
-    _, rgb, gloss, spec = SKINS[key]
+    _, rgb, gloss, spec, *mirror_slot = SKINS[key]
     def sheet(suffix):
         file = stock.HERE/"draft"/"maps"/f"{key}{suffix}.png"
         if not file.exists():
@@ -70,7 +70,15 @@ def maps(key, inside, hour, arrays, lib):
     energy = 4.6 if key == stock.PANE and not inside else (2.6 if inside or hour == "night" else 1.4)
     props = np.array([*rgb, gloss, spec, energy, key in CUT, key in BOTH,
                       key == "water", key == stock.PANE and inside], "f4")
-    return lib.material(ptr(props), w,h, ptr(d), ptr(normal), ptr(glow))
+    mid = lib.material(ptr(props), w,h, ptr(d), ptr(normal), ptr(glow))
+    # Stage.metal takes the optional mirror slot from the material record.
+    mirror = mirror_slot[0] if mirror_slot else stock.LOOKS.get(key, {}).get("env")
+    if mirror:
+        name, scale = mirror
+        ramp = (np.asarray(CUBES[name])/255.)**2.2
+        ramp = np.asarray(2.*scale*ramp, "f4")
+        lib.mirror(mid,ptr(ramp))
+    return mid
 
 
 def geometry(P, extra):
@@ -170,7 +178,8 @@ def lighting(P, hour, inside, eye, aim):
 def main(scene,side="outside",*want):
     start = time.monotonic()
     M = importlib.import_module(scene)
-    views = {k.replace(" ","-"):v for k,v in M.VIEWS[side].items()}
+    cameras = {**M.VIEWS[side], **getattr(M,"CLOSE",{}).get(side,{})}
+    views = {k.replace(" ","-"):v for k,v in cameras.items()}
     inside = side != "outside"
     hour = "day" if inside else M.HOUR
     exposure = getattr(M,"EXPOSURE",{}).get(side,1. if inside else .3)

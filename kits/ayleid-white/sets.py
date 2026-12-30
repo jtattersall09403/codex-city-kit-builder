@@ -27,7 +27,23 @@ def urn(seed=0, broken=False):
     p = [(.17, 0, "plain"), (.21, .05, "plain"), (.16, .12, "mould"), (.33, .42, "wells"), (.35, .62, "wells")]
     if not broken:
         p += [(.20, .84, "mould"), (.15, .92, "mould"), (.21, 1.0, "plain"), (.17, 1.0, "plain"), (.11, .9, "plain")]
-        bays.spun(m, (0, 0, 0), p, 12)
+        from bloom_ay import bead, folio
+        from stock import BRONZE
+        # Extend the neck into a hollow, return the clay to a closed heel.
+        p += [(.174,.831,"plain"),(.32,.608,"plain"),(.294,.431,"plain"),
+              (.128,.143,"plain"),(.003,.143,"plain")]
+        bays.spun(m, (0, 0, 0), p, 28)
+        for j in range(12):
+            a=j*math.tau/12
+            v=np.array([math.cos(a),math.sin(a),0])
+            folio(m,v*.156+(0,0,.111),v*.339+(0,0,.596),v,
+                  .087,.078,.021,WHITE,.85,n=7)
+            folio(m,v*.147+(0,0,.918),v*.313+(0,0,.67),v,
+                  .062,.027,.032,BRONZE.mat,1.45,n=6)
+        for r,z in [(.209,.05),(.35,.616),(.176,.88),(.196,.98)]:
+            a=np.linspace(0,math.tau,33)
+            bead(m,np.stack((r*np.cos(a),r*np.sin(a),0*a+z),1),
+                 .013,BRONZE.mat,normal=(0,0,1),tone=1.41,n=5)
     else:
         g = bays.rng(f"urn{seed}")
         bays.spun(m, (0, 0, 0), p, 12)
