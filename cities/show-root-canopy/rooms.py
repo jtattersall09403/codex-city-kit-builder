@@ -39,7 +39,7 @@ class Room:
     def __init__(s, name, title, kind, whose, line, scene):
         s.name, s.title, s.kind, s.whose, s.line, s.scene = name, title, kind, whose, line, scene
         s.P, s.big, s.refs, s.sol, s.res, s.fires, s.lights, s.held, s.zones, s.checks, s.views, s.routes, s.uses, s.things, s.free, s.doors, s.serves, s.people = {}, {}, [], [], [], [], [], [], [], {}, {}, {}, [], [], [], [], [], []
-        s.gives, s.deco = [], {}
+        s.gives, s.deco, s.fixed = [], {}, {}
 
     def add(s, key, m, at=(0, 0, 0), yaw=0., what="", big=True):
         s.P[key] = m
@@ -112,7 +112,7 @@ class Room:
                 s.P[k].add(m)
             else:
                 s.add(k, m), s.refs.pop()
-        (f/"furnish.json").write_text(json.dumps(dict(room=s.name, kind=s.kind, whose=s.whose, about=s.line, things=s.things, left_free=s.free), indent=1)+"\n")
+        (f/"furnish.json").write_text(json.dumps(dict(room=s.name, kind=s.kind, whose=s.whose, about=s.line, things=s.things, left_free=s.free, **({"fixed": s.fixed} if s.fixed else {})), indent=1)+"\n")
         return s
 
 
@@ -167,12 +167,13 @@ def trunk_house():
     t1 = np.array([-n1[1], n1[0], 0])
     F = r.deco["TrunkHouseFit"] = mesh.Mesh()
     for u, w_, h_, sd in ((.62, .82, 1.22, 2), (-.40, .70, 1.05, 3)):
-        trade.stretched(F, n1*3.60+t1*u+(0, 0, .32), -n1, w_, h_, sd, lean=-.05)
+        trade.stretched(r.deco.setdefault("TrunkHides", mesh.Mesh()), n1*3.60+t1*u+(0, 0, .32), -n1, w_, h_, sd, lean=-.05, col=((.74, .56, .40), (.60, .50, .42))[sd % 2], fur=3200)
     trade.mat(F, (.55, -1.45, .002), .1, 1.05, 1.9, "straw", 3)
     trade.mat(F, (-1.75, -1.35, .002), .75, .95, 1.6, "brown", 5, "red")
     trade.mat(F, (0, .1, 3.202), .0, 1.1, 2.0, "straw", 8)
-    hang.pelt(F, (1.75, .55, .012), .5, 1.25, 1.7, .10, 51, (.60, .46, .33), 5200)
-    hang.pelt(F, (-.15, -.75, .012), 1.7, .95, 1.3, .06, 52, (.44, .36, .29), 4200)
+    FU = r.deco["TrunkFurs"] = mesh.Mesh()          # the furs: a model of their own
+    hang.pelt(FU, (1.75, .55, .012), .5, 1.25, 1.7, .10, 51, (.60, .46, .33), 5200)
+    hang.pelt(FU, (-.15, -.75, .012), 1.7, .95, 1.3, .06, 52, (.44, .36, .29), 4200)
     trade.mat(F, (0, .2, 6.402), .4, 1.6, 2.3, "straw", 9, "green")
     def rail(f, k, l, u0, u1, z, *a_, **kw):
         q_ = c.face(k, l)
@@ -261,6 +262,7 @@ def trunk_house():
     r.sol = c.sol+[axis_box((-.55, .25, .39), (.95, .95, .78))]+r.sol_more
     r.add("TrunkHouseIn", M, what="the inside of the hollow cypress")
     leaf_in(r, a)
+    r.fixed = {"ARGRcnTrunkHides": "raw skins laced wet, tongue by tongue, into frames that are pegged to the wall: they come off when they are cured"}
     return r
 
 
@@ -666,7 +668,22 @@ def egg_gallery():
         a_ = i*1.3+.4
         sap.run(M, [(.15+.40*math.cos(a_), -.95+.40*math.sin(a_), .045), (.15+.6*math.cos(a_+.2), -.95+.6*math.sin(a_+.2), .02), (.15+.8*math.cos(a_+.1), -.95+.8*math.sin(a_+.1), .012)], .014, i)
     HAIR = mesh.Mesh()
-    hang.rootlets(HAIR, lambda u, v: (n.skin((u*2-1)*math.pi, .02+v*.92), n.inward((u*2-1)*math.pi, .02+v*.92)), 82, 88, (.007, .020), .46, rk.LIVE*np.array([1.2, .88, .62]), .95, top=.74, across=.35)
+    hang.rootlets(HAIR, lambda u, v: (n.skin((u*2-1)*math.pi, .02+v*.92), n.inward((u*2-1)*math.pi, .02+v*.92)), 58, 88, (.007, .022), .50, rk.LIVE*np.array([1.2, .88, .62]), .95, top=.74, across=.35)
+    g9, NM = rk.rng(909), mesh.Mesh()
+    for i in range(230):          # moss that has taken the clay between the roots, and leaves that blew in
+        u_, v_ = g9.uniform(-3.1, 3.1), g9.uniform(.02, .70)
+        p_, o_ = n.skin(u_, v_), n.inward(u_, v_)
+        s_ = rk.unit(np.cross((0, 0, 1.), o_))
+        t_ = g9.uniform(.18, .55)
+        rk.card(NM, p_+o_*.03-(0, 0, t_*.4), s_*t_*.9, (0, 0, t_*.8), "mat", np.array((.80, .86, .50))*g9.uniform(.55, 1.05), bend=.05, out=o_)
+    for i in range(420):
+        q_, b_ = 3.6*math.sqrt(g9.random()), g9.uniform(0, 6.28)
+        x_, y_, h_ = q_*math.cos(b_), q_*math.sin(b_), g9.uniform(0, 6.28)
+        if math.hypot(x_-.15, y_+.95) < .62:
+            continue
+        d_ = np.array([math.cos(h_), math.sin(h_), 0])*g9.uniform(.03, .075)
+        hang.straw(NM, [np.array([x_, y_, .008])-d_, np.array([x_, y_, .020]), np.array([x_, y_, .010])+d_], [.008, .034, .004], np.array([(1.0, .66, .36), (.80, .58, .34), (.58, .62, .30)][i % 3])*g9.uniform(.5, 1.), row="bark")
+    r.deco["NestMoss"] = mesh.Mesh().add(NM, tuple(c), 0.)
     r.deco["NestHair"] = mesh.Mesh().add(HAIR, tuple(c), 0.)
     r.deco["NestRoots"] = mesh.Mesh().add(ROOTS, tuple(c), 0.)
     hang.green(F, [F2(1.4, -5.2, .1), F2(2.1, -2.2, .35), F2(2.7, .6, .45), F2(1.7, 2.9, .6), F2(-.6, 3.9, 1.4)], .60, 60, 5, .55, ("mat", "mat", "mat", "fern"), .8, (.62, .72, .42))
@@ -862,6 +879,14 @@ def stem_lodging():
         q_ = n_*(a-.05-o_)+e_*.0+(0, 0, z_)
         hang.rolled(F, q_+(-.10, 0, 0), q_+(1.05, 0, 0), .095, ("straw", "brown", "straw")[i])
     r.sol_more.append(axis_box((.47, a-.28, .18), (1.15, .42, .36)))
+    g_ = rk.rng(71)
+    for x_, y_, r_, n_ in ((1.55, .55, .55, 520), (1.25, -.95, .45, 380), (-1.75, .95, .5, 380), (.55, 1.95, .40, 260)):          # bedding straw shaken out of the mats, in heaps
+        for i in range(n_):
+            q_, b_, h_ = r_*abs(g_.normal(0, .5)), g_.uniform(0, 6.28), g_.uniform(0, 6.28)
+            z_ = .010+.11*max(0, 1-(q_/r_)*1.5)*g_.random()
+            d_ = np.array([math.cos(h_), math.sin(h_), g_.uniform(-.12, .12)])*g_.uniform(.05, .13)
+            p_ = np.array([x_+q_*math.cos(b_), y_+q_*math.sin(b_), z_])
+            hang.straw(F, [p_-d_, p_+(0, 0, .012), p_+d_], [.006, .009, .004], np.array([1., .80, .50])*g_.uniform(.55, 1.05))
     trade.mat(F, (-.35, .35, .006), .5, 1.2, 2.0, "straw", 12, "green")
     trade.mat(F, (.75, -1.05, 3.206), S, 1.0, 1.9, "brown", 13)
     hang.litter(F, (1.0, 1.0, .006), 1.5, 90, 61, (1.2, 1.05, .75))
@@ -965,6 +990,9 @@ def gill_hall():
     fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 6, 8, 1.3)
     fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 11, .85)
     fungus.twigs(U_, [(4.4*math.cos(q), 4.4*math.sin(q), .02) for q in np.arange(9)*.7+.2], 19, 10, 1.1)
+    TW = mesh.Mesh()
+    fungus.twigs(TW, [(x+.35*math.cos(q), y+.35*math.sin(q), .015) for x, y, *_ in beds[:8] for q in (0., 2.1, 4.2)], 29, 13, .85, (1.15, 1.13, 1.08))
+    r.deco["HallTwigs"] = mesh.Mesh().add(TW, tuple(c), 0.)
     V.add(U_, tuple(c), 0.)
     s_ = fungus.shut(2.7, 2.7, True, 5)
     r.add("ShutDoor", s_, e-de*.2, 1.2-S, "a doorway that had healed, sawn through")

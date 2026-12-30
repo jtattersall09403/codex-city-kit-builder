@@ -6,6 +6,7 @@ import numpy as np
 from place import Place, rk
 import crown
 import decks
+import fungus
 import hang
 import hung
 import roots
@@ -58,6 +59,21 @@ def outside():
         p_ = np.array([x_, 1.0, z0])+o_*(1, 2.7, 2.7)
         rk.tube(M, [p_-o_*.3, p_+o_*l_*.5+(0, 0, .05), p_+o_*l_], [.34, .24, .17], 8, rk.STRAND, rk.DEAD*.85, tip=False)
         rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .10], 7, rk.HEART, .45, tip=True)
+    g5 = rk.rng(55)
+    for i in range(34):          # shelf fungus in steps along its flank, where the bark is wet
+        x_ = g5.uniform(-8.6, 8.2)
+        if abs(x_) < 1.7:
+            continue
+        a_ = g5.uniform(-.55, .25)
+        p_ = np.array([x_, 1.0-2.98*math.cos(a_), z0+2.98*math.sin(a_)])
+        fungus.shelf(M, p_+(0, .10, 0), -S, g5.uniform(.16, .34), g5.uniform(.3, .6), 400+i, thick=.05, back=.05)
+    for x_ in (3.3, 6.1, -4.6, -7.2, 7.6):          # and mats of root that hang where the earth fell out from under
+        for i in range(26):
+            u_, l_ = x_+g5.normal(0, .32), g5.uniform(.4, 1.35)
+            a_ = -.12
+            t_ = np.linspace(0, 1, 8)
+            Q_ = np.stack([u_+g5.uniform(-.3, .3)*t_+.05*np.sin(t_*9+i), 1.0-3.02*math.cos(a_)-.05-.10*np.sin(t_*3), z0+3.02*math.sin(a_)-l_*t_], 1)
+            rk.tube(M, Q_, [.020, .012, .004], 4, rk.STRAND, rk.DEAD*np.array([.9, .74, .56])*g5.uniform(.6, 1.1), tip=True)
     hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
@@ -120,6 +136,13 @@ def outside():
     U_ = mesh.Mesh()
     hang.undergrowth(U_, g, ((6.4, -4.2, 2.6, 34), (-9.6, -2.4, 2.8, 34), (4.6, -8.6, 2.8, 30), (-10.6, -9.6, 3., 30), (-1.2, -9.4, 2.6, 24), (12.4, -4.6, 2.4, 28), (-6., -2.6, 1.8, 16), (15.6, -7.8, 2.4, 20)), 45, keep=lambda x, y: abs(x) > 1.3 or y < -7.8)
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper round the trunk", U_)
+    BK = mesh.Mesh()          # stones and moss along the foot of the trunk
+    g5 = rk.rng(56)
+    for i in range(170):
+        x_, y_ = g5.uniform(-9, 9), -2.0-abs(g5.normal(0, .55))
+        if abs(x_) > 1.4:
+            trade.stone(BK, (x_, y_, G(x_, y_)+.02), g5.uniform(.05, .20), g5, (.90, .88, .80))
+    P.put("TrunkFoot", 0, 0, 0, 0, "stones at the foot of the trunk", BK, True)
     F = mesh.Mesh()          # the shaping yard: a bench, staves on their frame, blanks and split wood
     P.bench = trade.bench(F, "yard-bench", (-5.3, -5.35, G(-5.3, -5.6)-.02), (0, -1.), 1.9, .66, .82, 21, 1)
     trade.staves(F, (-2.4, -4.9, G(-2.4, -4.9)-.03), .25, 1.35, 1.72, 7, 24)

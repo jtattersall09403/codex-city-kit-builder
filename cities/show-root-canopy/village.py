@@ -96,7 +96,7 @@ def outside():
     P_ += [np.array([cx+r_*math.cos(a), cy+r_*math.sin(a), z]) for (cx, cy), z, r_ in ((WEST, 6.3, 3.9), (EAST, 4.8, 3.7)) for a in np.linspace(.2, 6.4, 13)[:-1]]
     from lite import cover
     cover.moss(M, [p for i, p in enumerate(P_) if i % 3], rk.MOSS, 5, (.4, 1.5), (.35, .7))
-    crown.vines(M, P_, 2, 1.5, 12)
+    crown.vines(M, P_, 4, 2.2, 12)
     for A_, B_ in ((rim(HOUSE, 6.35, 2.42, DECK), rim(WEST, 4.15, -.72, 6.4)), (rim(HOUSE, 6.35, .36, DECK), rim(EAST, 3.95, math.pi-.15, 4.9))):          # and from the bridges
         q_ = np.linspace(.06, .94, 11)
         s_ = np.array([-(B_-A_)[1], (B_-A_)[0], 0])/np.linalg.norm((B_-A_)[:2])*.6

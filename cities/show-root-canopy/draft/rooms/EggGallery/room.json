@@ -66,10 +66,10 @@
   "lo": [
    -6.876,
    -0.554,
-   -1.126
+   -1.071
   ],
   "hi": [
-   2.551,
+   2.513,
    19.05,
    3.463
   ]
@@ -528,7 +528,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/b9a2d5d6a64956a4",
+   "id": "show-root-canopy/a151db9f05efd52d",
+   "key": "ARGRcnNestMoss",
+   "mesh": "ARGRcnNestMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/427821da9af5d131",
    "key": "ARGRcnNestHair",
    "mesh": "ARGRcnNestHair",
    "type": "STAT",
@@ -550,7 +572,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/3788feb34c0691cf",
+   "id": "show-root-canopy/37096e21539d94fa",
    "key": "ARGRcnNestRoots",
    "mesh": "ARGRcnNestRoots",
    "type": "STAT",

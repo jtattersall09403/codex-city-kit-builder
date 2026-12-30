@@ -259,7 +259,7 @@ def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75
             X.append(np.asarray(p, float)+np.asarray(o, float)*h[i])
         if np.linalg.norm(np.diff(X, axis=0), axis=1).max() > .28*max(1., np.linalg.norm(X[-1]-X[0])):          # it would leap over a doorway
             return
-        rk.wand(M, np.array(X), [t, t*.75, t*.25], None, "bark", 4 if deep == 0 else 3, np.asarray(col)*g.uniform(.65, 1.25))
+        rk.wand(M, spline(np.array(X), round(1.6*m)), [t, t*.75, t*.25], None, "bark", 4 if deep == 0 else 3, np.asarray(col)*g.uniform(.65, 1.25))
         if deep < 2:
             for k in range(forks if deep == 0 else 1):
                 i = int(g.integers(1, m-1))

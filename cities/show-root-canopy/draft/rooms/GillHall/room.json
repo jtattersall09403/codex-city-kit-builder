@@ -689,7 +689,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/1c2c075acb4ba2fe",
+   "id": "show-root-canopy/c6d79f1e8fbc6609",
+   "key": "ARGRcnHallTwigs",
+   "mesh": "ARGRcnHallTwigs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/3c28cb3387b70c64",
    "key": "ARGRcnHallCaps",
    "mesh": "ARGRcnHallCaps",
    "type": "STAT",

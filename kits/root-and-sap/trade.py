@@ -283,8 +283,8 @@ def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5, 
             hang.straw(M, [e-f*k*.02+UP*.004, e+d-UP*(e[2]-at[2]-.012)], [.014, .007], np.array(DYE[dye])*g.uniform(1., 1.5))
 
 
-def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0):
-    """A skin laced wet into a frame of withies: p the middle of its foot, out the way it looks. Too big and too wet for the bag."""
+def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0, fur=0):
+    """A skin laced wet into a frame of withies: p the middle of its foot, out the way it looks. Too big and too wet for the bag. fur: how many tufts of hair are left on it."""
     g = rk.rng(seed)
     p, o = np.asarray(p, float), level(out)
     f = np.array([-o[1], o[0], 0])
@@ -308,6 +308,14 @@ def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0):
     shade = np.array([1.12, 1.05, .95, .80, .62])[:, None]*(1+.10*np.sin(3*t+q[:, None]*4+seed))
     for k in (1, -1):
         sheet(M, rk.CLOTH, P+o*.003*k, U, N*k, np.clip(shade[..., None]*np.array(col)*(1 if k > 0 else .5), 0, 1.4))
+    for _ in range(fur):          # hair by hair, lying down the back and out to the flanks, thin where the knife has been
+        a_, i_ = 4*g.random()**.55, g.random()*n
+        j_, k_ = min(int(a_), 3), min(int(i_), n-1)
+        u_, w_ = a_-j_, i_-k_
+        e_ = (P[j_, k_]*(1-u_)+P[j_+1, k_]*u_)*(1-w_)+(P[j_, k_+1]*(1-u_)+P[j_+1, k_+1]*u_)*w_
+        d_ = unit(-up*1.1+f*np.sign(f @ (e_-p))*.5+f*g.normal(0, .35)+o*.12)
+        l_ = g.uniform(.030, .060)
+        hang.straw(M, [e_+o*.003, e_+d_*l_*.6+o*.012, e_+d_*l_+o*.006], [.013, .010, .002], np.clip(np.array(col)*(.40+.45*np.exp(-((f @ (e_-p))/(.10*w/.72))**2))*g.uniform(.7, 1.25), 0, 1), row="bark", up=unit(o+up*.3))
     for i in range(0, n, 2):          # laced to the frame, every tongue of it
         e = X[-1, i]
         x, z = e[0], (e[1]-.5)*2

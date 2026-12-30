@@ -19,7 +19,7 @@ from lite import mesh, shade
 
 SCENES = ("village", "rootroad", "eggbank", "caps", "fallen")
 WORK = ROOT/"work/root-canopy"
-BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip"          # a blade's foot stands in the mud: shaded like a solid it goes black
+BLADES = "Reeds", "Sward", "CampSward", "CapTurf", "WardenFringe", "BankLip", "HallTwigs", "KnotMoss", "NestMoss", "TrunkFurs"          # a blade's foot stands in the mud: shaded like a solid it goes black
 SKIP = (rk.LEAF, rk.MOSS, rk.HIDE, rk.AMBER, rk.GLOW)
 TEX = r"Argonia\RootAndSap"
 
@@ -88,7 +88,7 @@ def make(name):
         if ROOM_OF[f.__name__] == name:
             r = f().write()
             r.P.update({k: v for k, v in place.shared().items()})
-            shade.place({k: v for k, v in r.P.items() if k not in place.SHARED}, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k not in place.SHARED], low=.42, reach=1.8, skip=SKIP, store=WORK/f"{r.name}.shade")
+            shade.place({k: v for k, v in r.P.items() if k not in place.SHARED and k not in BLADES}, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k not in place.SHARED and k not in BLADES], low=.42, reach=1.8, skip=SKIP, store=WORK/f"{r.name}.shade")
             print("==", r.name)
             check.main([str(D/"rooms"/r.name)])
             R.append(r)

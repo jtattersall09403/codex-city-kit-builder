@@ -1,4 +1,4 @@
-{"room": "TrunkHouse", "kind": "home", "whose": "the trapper", "about": "An old trapper, his daughter-in-law and two young hunters live on three round floors, one over another, and trade in skins and bows.", "narrow": [], "table": "7f5db1dcb1d9",
+{"room": "TrunkHouse", "kind": "home", "whose": "the trapper", "about": "An old trapper, his daughter-in-law and two young hunters live on three round floors, one over another, and trade in skins and bows.", "fixed": {"ARGRcnTrunkHides": "raw skins laced wet, tongue by tongue, into frames that are pegged to the wall: they come off when they are cured"}, "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "burner", "piece": "wood burner", "role": "station", "put": {"against": "w", "in": "zone:A", "along": 0.28}, "why": "clay all round it: fire is never bare in a tree", "user": "the trapper", "must": true, "pose": [-3.303, -0.632, 0.0, 1.5708], "form": "King of the Murkmire.esp:1AD5CF"},
   {"id": "hang", "piece": "hanging fish", "role": "dressing", "put": {"over": "zone:A", "where": [0.2, 0.62], "foot": 2.0}, "why": "smoked over the burner", "pose": [-2.319, 0.908, 2.0, 0.0], "form": "Valenwood.esp:091DC9"},

@@ -32,7 +32,7 @@ def one(name, views):
     t = time.time()
     r = getattr(rooms, name)().write()
     build.WORK.mkdir(parents=True, exist_ok=True)
-    shade.place(r.P, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k in r.P], low=.42, reach=1.8, skip=build.SKIP, store=build.WORK/f"{r.name}.shade")
+    shade.place({k: v for k, v in r.P.items() if k not in build.BLADES}, [(k, np.array([x, y, z]), q, 1., "") for k, x, y, z, q, _ in r.refs if k in r.P and k not in build.BLADES], low=.42, reach=1.8, skip=build.SKIP, store=build.WORK/f"{r.name}.shade")
     check.main([str(D/"rooms"/r.name)])
     P = {**{k: m for k, m in r.P.items() if k not in place.SHARED}, **{k: m for k, m in place.shared().items() if any(q[0] == k for q in r.refs)}}
     nif.write([dict(path=D/"Data/meshes/Argonia/RootCanopy"/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, big=k not in place.SHARED) for k, m in P.items()], build.TEX, rk.LOOKS)
