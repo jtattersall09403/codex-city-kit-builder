@@ -1,6 +1,6 @@
 # Ayleid kit · PR 26 · work in progress
 
-Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `89bc72a06`, included in `edf8a3baa`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
+Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `5ff48d3c1`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
 ## Independent readings
 
@@ -8,7 +8,7 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 
 | Space | Whole | Square mean | Status and next work |
 |---|---:|---:|---|
-| [theatre](studies/close/theatre.json) | 90 | 90.17 | Short. C4 blunt root tips, C1 seat lips and scraps, A1 grain at the forks, B3 runoff at the stage edge. Break up repeated mats on the floor. |
+| [theatre](studies/close/theatre.json) | 90 | 90.58 | Short. C4 root forks still look cut, C1 dark litter and bright triangles, B4 exposed pillar supports, B3 spotless cap. Next fit a stepped base at the passage and continue the runoff round the lip. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
 | sculptor | — | — | Unread. Smooth fluted horns and leaves at their feet. |
 | SculptorsCourt | — | — | Unread. Flower columns, hanging growth, rods and occupied niches. |
@@ -30,7 +30,7 @@ From the repository root run `bash tools/codex_setup.sh` and use its final line 
 ```bash
 export OPENBLAS_NUM_THREADS=1
 python kits/ayleid-white/sheets_ay.py
-python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz
+python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz AyShed AyLocks AyWash
 python -m pytest -q tests/test_ayleid_stock.py
 cd cities/show-ayleid
 python plan.py
@@ -46,7 +46,7 @@ The drawer writes under `$QUICK_OUT/theatre`. CLEAN drops large held plant proxi
 
 ## Results and failures
 
-All 36 stock tests and the isolated theatre export passed. The trial produced 176 models, 18 distant versions, 13 sheets and 453 solids. The heaviest view had 414,242 triangles, 35 joined draws, ten sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.79 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,641 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners.
+All 37 stock tests and the isolated theatre export passed. The trial produced 178 models, 18 distant versions, 16 sheets and 455 solids. The heaviest view had 408,259 triangles, 45 joined draws, 13 sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.78 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,660 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners.
 
 ## Still owed
 
