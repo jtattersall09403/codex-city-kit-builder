@@ -184,7 +184,7 @@ def ash_floor():
             soil=np.exp(-((x-cx)**2+(y-cy)**2)/width**2)
             colour*=1.-soil[...,None]*[.42,.48,.56]
         return colour
-    return H.drift([(-4.55,0),(4.55,0),(4.55,15.5),(-4.55,15.5)],level,col=grey,cell=.21)
+    return H.drift([(-4.55,0),(4.55,0),(4.55,15.5),(-4.55,15.5)],level,col=grey,cell=.127)
 
 
 def street():
@@ -192,13 +192,15 @@ def street():
     r=Room("AshWalk","The street of the dead",s,"temple","the family of Dralas","ash gives way to mud and then to water",
            dict(who="the tomb robbers",before="the family from Archon",use="temple",open="always",lock="none",
                 gives=[dict(kind="treasure",what="funeral beakers and bonemold",new=False,at=["robbery"])]),
-           ambient=(.21,.235,.24))
+           ambient=(.285,.301,.31))
     r.water=.44
     r.hall("street","gg gg ww bg uu ta uu pp",9.,None,None,seed=27)
     r.put("AshEnd",lambda:H.end(9.,"door",with_rib=False),0,0,0,1.15)
     r.put("OldEnd",lambda:H.end(9.,"door"),0,24,P,.68)
     r.put("ShipSill",lambda:W.stair(2.54,4,.17,.37,cheeks=False),0,21.22)
     r.put("OldLanding",lambda:W.paving([(-1.3,22.68),(1.3,22.68),(1.3,24.55),(-1.3,24.55)],.68,kerb=False,thick=.8,gone=0),0,0)
+    for side in (-1,1):
+        r.put("WashedSill"+("East" if side>0 else "West"),lambda side=side:bank.sill_wash(23+side,side))
     r.put("OldFace",lambda:B.front(3.5,4.56,door=False,mark="ship"),0,23.91,0,.68)
     r.put("Crossing",D.crossing,0,23.79,0,3.71)
     r.door("velothi/mound/in",0,-.41,1.15,P,"to the mound","velothi/mound")
@@ -209,6 +211,10 @@ def street():
         r.put(f"BankGrit{i}",lambda i=i,a=y0,b=y1:bank.scree(133+i,a,b,225))
     # Fine grains left by the feet of the men crossing between heaps.
     r.put("PowderTrail",bank.grains)
+    for i,(low,high) in enumerate(((1.1,3.62),(3.94,6.85),(7.16,10.19))):
+        r.put(f"LeeAsh{i}",lambda i=i,lo=low,hi=high:bank.alluvium(i+4,lo,hi))
+    for i,(y,h) in enumerate(((9.75,2.06),(10.14,2.29),(10.75,2.31),(11.26,2.08))):
+        r.put(f"BreachVine{i}",lambda i=i:G.seam(.61,.47+i*.096,781+i),-4.17,y,P/2,h)
     for y in range(3,25,3):
         r.put("BankKeystone",bank.vault_key,0,y)
     r.put("BankRoot",R.breach,-4.04,10.5,0,.58)
@@ -234,6 +240,8 @@ def street():
         if i>=3:
             grave=V.tide(grave,h-r.water,seed=i,inland=True)
         r.put(f"StreetTomb{i}",grave,x,y,sign*P/2,h)
+        if not angle:
+            r.put(f"StreetSalt{i}",lambda i=i,sgn=sign:bank.bloom(i,sgn),x,y,sign*P/2,h)
         q=(1.61+.1*(i%3))*.72-.28
         r.fire(f"ruby-{i}","lantern",(x+sign*(.34*math.cos(angle)+q*math.sin(angle)),y-1.43,h+q*math.cos(angle)-.34*math.sin(angle)),None,f"StreetTomb{i}",light=i==6,colour=(1.,.16,.05),why="the stars light the graves")
     r.top("opened",-2.58,5,1.77,-P/2,(1.86,.74,.68),"beaker|bowl|coin|chitin plate","household","the half-cleared burial","the family","full")
@@ -246,21 +254,26 @@ def street():
             r.goods("g-"+q["id"],"household","what the tide leaves in the shelf","beaker|old velothi ingot|bowl|nightshade",on=q["id"],amount="full")
     for side in (-1,1):
         r.put("AshDuckboard",lambda:bank.drying_boards(depth=2.42),side*2.83,2.14,0,1.15)
-    r.top("haul",-2.57,2.72,1.232,-P/2,(1.06,.65,.41),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
-    r.top("wrap",2.36,1.79,1.232,.35,(1.,.62,.48),"beaker|coin|chitin plate|netch leather|leather strips|coin|bowl|beaker","household","a plate and silver to wrap before the journey","the tomb robbers","full")
+    r.put("SpoilFrame",lambda:bank.packing_frame(.93,.63,.51,271),-2.52,2.75,P/2,1.232)
+    r.put("WrapFrame",lambda:bank.packing_frame(.96,.59,.68,279),2.49,1.66,0.,1.232)
+    r.top("haul",-2.52,2.75,1.742,-P/2,(.93,.63,.47),"glazed bowl|coin|beaker|coin|gem ruby|coin|shell|leather strips","household","the beakers and small change left over after the first division","the tomb robbers","full")
+    r.top("wrap",2.49,1.66,1.912,0.,(.96,.59,.48),"beaker|coin|chitin plate|netch leather|leather strips|coin|bowl|beaker","household","a plate and silver to wrap before the journey","the tomb robbers","full")
     r.stand("robbery","dunmer box",-3.39,2.59,-P/2,"container","the first sale of the day",z=1.232,contents="household",lock=1)
     r.stand("bag","tied sack",-3.52,1.59,.4,why="the new beakers",z=1.232)
     r.stand("pail","ashlander basket",-2.68,1.79,.25,why="ash to sift",z=1.232)
     r.stand("tools","small crate",2.45,2.56,.17,why="wrapped chisels",z=1.232)
     r.stand("leather","tied sack",3.39,2.36,.4,why="packing leather",z=1.232)
     r.stand("drink","tall jar",3.34,1.57,.4,why="clean water",z=1.232)
-    r.hold("pick","Skyrim.esm:0E3C16",-2.02,2.41,1.272,why="to lever up the lids")
+    r.stand("reserve","tied sack",3.19,3.025,-.24,why="the unsorted fittings",z=1.232)
+    r.top("sift",2.35,3.055,1.232,0.,(.76,.37,.41),"coin|coin|gem ruby|beaker|shell","household",
+          "shells and small coin caught in the bottom of the basket","the tomb robbers","full")
+    r.hold("pick","Skyrim.esm:0E3C16",-2.01,2.41,1.272,why="to lever up the lids")
     for i,(side,v) in enumerate([(-1,15.76),(1,14.86),(-1,18.46),(1,19.05),(-1,22.6),(1,22.58)]):
         r.stand("jar"+str(i),"tall jar" if i%3 else "woven urn",side*(3.82-.09*(i%3)),v,.32*i,why="burial oil sealed against the flood")
     for i,side in enumerate([-1,1]):
         r.stand(f"urn{i}","dunmer urn",side*5.,19.08,side*P/2,why="an older burial",z=1.46)
     r.free("road","the dry way down to the flooded passage","zone:street")
-    r.views={"the constellation":((.37,.19,3.04),(-.42,10.2,2.63),14),
+    r.views={"the constellation":((1.16,.37,3.11),(-.97,10.2,2.49),15),
              "the broken wall":((-.73,11.58,2.35),(-3.68,10.31,1.42),20),
              "the oldest grave":((-.45,16.1,1.54),(.21,23.91,2.28),20)}
 

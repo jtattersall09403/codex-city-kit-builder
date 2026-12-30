@@ -130,7 +130,7 @@ SPACES = {
         "digging": group("Leave one burial half cleared. Lay the pick flat on the dry landing, clear of the descent.",
                          ["opened-goods pick"], ["pail", "tools"], (1, 2)),
         "packing": group("Lock the first sale away from the damp. Keep the new beakers wrapped for the journey to Archon.",
-                         ["robbery bag haul-goods wrap-goods"], ["leather", "drink"], (0, 2)),
+                         ["robbery bag haul-goods wrap-goods reserve sift-goods"], ["leather", "drink"], (0, 2)),
         "tideline": group("Give each family a beaker on both ledges. A sealed lower grave takes gifts only above its lid.",
                           [], ["g-street-4w-low g-street-4w-high", "g-street-4e-low g-street-4e-high",
                                "g-street-5w-high"], (1, 3)),

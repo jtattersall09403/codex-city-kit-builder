@@ -179,6 +179,7 @@ def burial(angle,seed,sign):
                 t = j*.39-.78
                 craft.turned(q,(t,.682*side,z+.022),(0,side,0),
                              [(0,.031),(.062,.032),(.079,.019)],BRZ,"plate",7)
+    clasps(q,z,seed)
     s,c = math.sin(angle),math.cos(angle)
     rot=np.array([[1,0,0],[0,c,-s],[0,s,c]])
     for k,(p,uv,col,n) in q.merged().items():
@@ -229,4 +230,116 @@ def drying_boards(w=1.97, depth=1.83, seed=16):
             x=side*(w/2-.18)
             craft.turned(m,(x,y,.078),(0,0,1),[(0,.012),(.005,.015),(.008,.01)],BRZ,"plate",6)
     m.solid((0,0,.032),(w,depth,.10))
+    return m
+
+
+def packing_frame(w, depth, height, seed):
+    """Pegged travelling trestle. The central boards lift out for carrying."""
+    from vs_stock import WOOD, CLOTH, DYES, ROPE
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for side in (-1,1):
+        x=side*(w/2-.103)
+        for y in (-depth/2+.089,depth/2-.089):
+            craft.member(m,(x,y,.003),(x*.88,y,height-.052),.079,.086,DARK,"beam0",arris=.009)
+        craft.member(m,(x*.88,-depth/2,height-.093),(x*.88,depth/2,height-.093),.096,.087,WOOD,"beam0",arris=.009)
+        craft.member(m,(-w/2+.053,side*(depth/2-.088),.14),(w/2-.053,side*(depth/2-.088),.14),
+                     .059,.067,DARK,"beam0",arris=.009)
+    for i in range(5):
+        y=depth*((i+.5)/5-.5)
+        craft.member(m,(-w/2,y,height-.026),(w/2,y,height-.026),depth/5-.003,.052,WOOD,
+                     "board0",arris=.005,seed=seed+i,col=rng.uniform(.71,.98))
+        for x in (-w/2+.134,w/2-.134):
+            craft.turned(m,(x,y,height-.013),(0,0,1),[(0,.012),(.014,.019),(.019,.008)],BRZ,"strap",7)
+    m.solid((0,0,height*.5),(w,depth,height))
+    # Short strips of worn madder silk are held by brass studs on the
+    # outside rail. They leave the working surface free for the finds.
+    u,v=np.meshgrid(np.linspace(-.5,.5,47),np.linspace(0,1,22))
+    fall=(height-.061)*(.84-.16*np.sin(u*11)+.054*np.cos(u*47))
+    crease=np.sin(u*39+.74*np.sin(v*6+u*8))+.42*np.sin(68*u-v*5)
+    y=-depth*.5-.009-(.046*crease+.071)*v
+    x=w*(u*.78+.07)+.039*v*np.sin(8*u-v*2)
+    z=height-.024-v*fall
+    p=np.stack([x,y,z],2)
+    uv=np.stack([.18+.47*u,DYES.v("red",.073+.68*v)],2)
+    m.grid(CLOTH,p,uv,(.74+.14*crease-.26*v)[...,None]*[.89,.69,.81],True,flip=True)
+    for j in range(0,47,5):
+        craft.turned(m,p[0,j]+[0,.025,0],(0,-1,0),[(0,.008),(.027,.017),(.039,.011)],BRZ,"plate",7)
+    for j,a in enumerate(p[-1]):
+        b=a+[.007*math.sin(j),-.009,-rng.uniform(.023,.068)]
+        tube(m,ROPE.mat,[a,(a+b)*.5+[.004,-.007,0],b],.004,3,col=(1.24,.77,.31))
+    return m
+
+
+def alluvium(seed, low, high):
+    """Fine lips of powder and little washed stones beside the tread."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for i in range(17):
+        sign=1 if i%2 else -1
+        cx=sign*rng.uniform(.61,1.39)
+        cy=rng.uniform(low,high)
+        u,v=np.meshgrid(np.linspace(-1,1,15),np.linspace(-1,1,8))
+        x=cx+u*rng.uniform(.34,.79)
+        y=cy+v*rng.uniform(.096,.26)+sign*.21*u+.067*np.sin(2.95*u+i)
+        thick=rng.uniform(.075,.129)*(1-u*u)*np.maximum(0,1-abs(v+.27))**1.35
+        h=level(x,y)+thick-.017
+        p=np.stack((x,y,h),2)
+        m.grid(ASH,p,p[:,:,:2]/2.5,(.82+.12*v+.13*np.cos(6*u+i))[...,None]*[.96,.94,.93])
+        for j in range(7):
+            col=rng.uniform(.44,.84)
+            a=p[4,rng.integers(2,13)].copy()
+            r=rng.uniform(.018,.047)
+            t=np.linspace(.0,math.tau,6)
+            stone=np.stack((np.cos(t),np.sin(t),t*0),1)*r
+            stone=np.stack([stone+[0,0,-.006],stone*.73+[.003,0,r*.51],stone*.13+[.007,0,r*.79]])+a
+            m.grid(ASH,stone,stone[:,:,:2]/2.5,col,False)
+    return m
+
+
+def bloom(seed, sign):
+    """Flood salts at the seam below the straps and on the stepped plinth."""
+    from vs_island import _efflorescence
+    m=Mesh()
+    rng=rand(("traces",seed,sign))
+    z=(1.61+.1*(seed%3))*.72
+    for side in (-1,1):
+        for h,x,y,d in ((z-.115,1.162,.618,.37),(.136,1.37,.832,.17)):
+            _efflorescence(m,[[-x,side*y,h],[x,side*y,h]],np.array([0,side,0]),rng,d,True)
+    return m
+
+
+def clasps(m, z, seed):
+    """The end of each strap turns across the corner under a riveted petal."""
+    rng=rand(("clasps",seed))
+    for i in (-1,1):
+        for j in (-1,1):
+            t=np.linspace(0,math.pi/2,10)
+            for h in (z-.052,z+.026):
+                curve=np.stack([i*(1.235+.094*np.cos(t)),j*(.651+.096*np.sin(t)),h+0*t],1)
+                tube(m,METAL,curve,.041,7,rng.uniform(.85,1.34))
+            x=1.09*i
+            for k in (-1,1):
+                t=np.linspace(0,1,13)
+                path=np.stack([x+k*.082*np.sin(math.pi*t),j*(.747-.124*t**.4),z-.055-.254*t],1)
+                tube(m,METAL,path,.014,5,rng.uniform(.92,1.38))
+            craft.turned(m,(x,.713*j,z-.019),(0,j,0),
+                         [(0,.085),(.041,.087),(.054,.049),(.083,.029)],BRZ,"plate",10,col=1.28)
+
+
+def sill_wash(seed,side):
+    """Mud and bits of the stair swept against the landing's two shoulders."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    u,v=np.meshgrid(np.linspace(-1,1,31),np.linspace(0,1,21))
+    x=side*(.99+.29*u)
+    y=23.88-v*(.91+.27*np.sin(3*u+side))
+    h=np.maximum(0.,1-u*u)*(.14+.061*np.sin(11*v+8*u)+.032*np.sin(17*u-4*v))
+    z=.671+h*(1-v)**1.7+.012*np.sin(24*u+17*v)
+    p=np.stack([x,y,z],2)
+    m.grid(ASH,p,p[...,:2]*.64,(.47+.27*v)[...,None]*[.63,.52,.4],flip=side==1)
+    for i in range(25):
+        at=p[rng.integers(1,14),rng.integers(3,28)]
+        r=rng.uniform(.017,.067)
+        block(m,at,(r,r*.84,r*.72),rand((seed,i)),yaw=i,solid=False)
     return m

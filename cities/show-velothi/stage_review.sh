@@ -15,15 +15,20 @@ stage=$(mktemp -d "$PWD/work/velothi-${source:0:8}.XXXXXXXX")
 printf 'Source %s\nExport %s\n' "$source" "$snapshot" | tee "$stage/revisions.txt"
 echo "Staging in $stage"
 git archive "$source" "cities/$city/draft" "cities/$city/scenes.json" \
-    docs/identities/velothi/studies/close docs/identities/velothi/handover.md |
+    docs/identities/velothi/studies/studies.json docs/identities/velothi/studies/close docs/identities/velothi/handover.md |
     tar -x -C "$stage"
 # Use the lead's local explorer revision, keeping its output separate from the last copy.
 git archive HEAD tools/explore.py viewer/explorer kits/core cities/dressing | tar -x -C "$stage"
 env -u GIT_ALTERNATE_OBJECT_DIRECTORIES python tools/export.py take "$city" "$source" "$stage/cities/$city/draft/Data"
 cd "$stage"
-# Keep the two browser passes separate on CPU rendering hosts.
-python tools/explore.py "$city" --all --walk
-python tools/explore.py "$city" --all --drawn --pictures
+# A shared software renderer can time out with two cities open at
+# once. Pack together, then run a single browser at a time.
+python tools/explore.py "$city" --all
+scenes=$(python -c 'import json; print(*(x["id"] for x in json.load(open("cities/show-velothi/scenes.json"))["scenes"]))')
+for scene in $scenes; do
+    python tools/explore.py "$city" --scenes "$scene" --drawn --walk
+    python tools/explore.py "$city" --scenes "$scene" --drawn --pictures
+done
 # Write the index only once the packs, pictures, scores and door walks agree.
 python - "$source" "$snapshot" <<'PY'
 import json

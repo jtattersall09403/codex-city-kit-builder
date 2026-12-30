@@ -8,19 +8,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.231,
-   0.2585,
-   0.264
+   0.3135,
+   0.3311,
+   0.341
   ],
   "down": [
-   0.168,
-   0.188,
-   0.192
+   0.22799999999999998,
+   0.24080000000000001,
+   0.248
   ],
   "sides": [
-   0.21,
-   0.235,
-   0.24
+   0.285,
+   0.301,
+   0.31
   ]
  },
  "haze": 0.0,
@@ -313,31 +313,31 @@
    "id": "haul",
    "role": "top",
    "position": [
-    -2.57,
-    2.72,
-    1.112,
+    -2.52,
+    2.75,
+    1.622,
     -1.5708
    ],
    "extent": [
-    1.06,
-    0.65,
+    0.93,
+    0.63,
     0.12
    ],
-   "head": 0.41,
+   "head": 0.47,
    "built": true
   },
   {
    "id": "wrap",
    "role": "top",
    "position": [
-    2.36,
-    1.79,
-    1.112,
-    0.35
+    2.49,
+    1.66,
+    1.792,
+    0.0
    ],
    "extent": [
-    1.0,
-    0.62,
+    0.96,
+    0.59,
     0.12
    ],
    "head": 0.48,
@@ -438,6 +438,39 @@
     1.04
    ],
    "built": false
+  },
+  {
+   "id": "reserve.spot",
+   "role": "store",
+   "position": [
+    3.19,
+    3.025,
+    1.232,
+    -0.24
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "sift",
+   "role": "top",
+   "position": [
+    2.35,
+    3.055,
+    1.112,
+    0.0
+   ],
+   "extent": [
+    0.76,
+    0.37,
+    0.12
+   ],
+   "head": 0.41,
+   "built": true
   },
   {
    "id": "jar0.spot",
@@ -942,7 +975,7 @@
    ],
    "item": "Skyrim.esm:0E3C16",
    "at": [
-    -2.02,
+    -2.01,
     2.41,
     1.272
    ],
@@ -1120,6 +1153,34 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/0dfde42b7360c53c",
+   "mesh": "ARGVsWashedSillWest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/9ec4d8e4b15e2da6",
+   "mesh": "ARGVsWashedSillEast",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/c6f00f01d17b2d95",
    "mesh": "ARGVsOldFace",
    "type": "STAT",
@@ -1256,6 +1317,104 @@
     0.0
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/c12b6bbf2012391b",
+   "mesh": "ARGVsLeeAsh0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/21a4303b6890ec7e",
+   "mesh": "ARGVsLeeAsh1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/de54acec3550f6ae",
+   "mesh": "ARGVsLeeAsh2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/99aac4ea9ba5b2f1",
+   "mesh": "ARGVsBreachVine0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.17,
+    9.75,
+    2.06
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/974dae9991752f68",
+   "mesh": "ARGVsBreachVine1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.17,
+    10.14,
+    2.29
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/452d2cdfa92df378",
+   "mesh": "ARGVsBreachVine2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.17,
+    10.75,
+    2.31
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/524883ab76274efc",
+   "mesh": "ARGVsBreachVine3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.17,
+    11.26,
+    2.08
+   ],
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "velothi/AshWalk"
   },
@@ -1806,6 +1965,20 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/b38549bfed541b6e",
+   "mesh": "ARGVsStreetSalt0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.58,
+    5.0,
+    1.35
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/50937b8abd36284b",
    "mesh": "ARGVsStreetTomb1",
    "type": "STAT",
@@ -1820,8 +1993,36 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/fe52754eafda8eef",
+   "mesh": "ARGVsStreetSalt1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    4.7,
+    1.46
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/d32cf495a1726d0b",
    "mesh": "ARGVsStreetTomb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.58,
+    8.6,
+    1.13
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/a50358c887f17cc1",
+   "mesh": "ARGVsStreetSalt2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1940,6 +2141,34 @@
     2.83,
     2.14,
     1.15
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/db74691bb236e6e9",
+   "mesh": "ARGVsSpoilFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.52,
+    2.75,
+    1.232
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/c52775ed9dca0aca",
+   "mesh": "ARGVsWrapFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.49,
+    1.66,
+    1.232
    ],
    "yaw": 0.0,
    "scale": 1.0,

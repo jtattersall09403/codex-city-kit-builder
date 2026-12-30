@@ -5512,7 +5512,9 @@
               "robbery",
               "bag",
               "haul-goods",
-              "wrap-goods"
+              "wrap-goods",
+              "reserve",
+              "sift-goods"
             ]
           ],
           "optional": [
@@ -5822,11 +5824,11 @@
           "why": "the beakers and small change left over after the first division",
           "on": "haul",
           "extent": [
-            1.06,
-            0.65,
+            0.93,
+            0.63,
             0.12
           ],
-          "head": 0.41
+          "head": 0.47
         },
         "wrap-goods": {
           "id": "wrap-goods",
@@ -5847,8 +5849,8 @@
           "why": "a plate and silver to wrap before the journey",
           "on": "wrap",
           "extent": [
-            1.0,
-            0.62,
+            0.96,
+            0.59,
             0.12
           ],
           "head": 0.48
@@ -5956,6 +5958,45 @@
             0.574,
             1.04
           ]
+        },
+        "reserve": {
+          "id": "reserve",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the family of Dralas",
+          "why": "the unsorted fittings",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "sift-goods": {
+          "id": "sift-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the tomb robbers",
+          "amount": "full",
+          "items": [
+            "King of the Murkmire.esp:19DFC8",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:063B42",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "shells and small coin caught in the bottom of the basket",
+          "on": "sift",
+          "extent": [
+            0.76,
+            0.37,
+            0.12
+          ],
+          "head": 0.41
         },
         "jar0": {
           "id": "jar0",
