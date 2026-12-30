@@ -48,24 +48,35 @@ def strands(N, seed, count, wide, sway, layers=3, ratio=1.):
 
 
 def strand(N=2048, metres=2.4, seed=5, age=.5):
-    H, I, X = strands(N, seed, 620, (8, 58), 1.15)
-    g = np.random.default_rng(seed+1)
-    lo = np.percentile(H, .5)
-    H = np.clip(H, lo, None)
-    fib = noise(seed+2, 6, 500, .7, stretch=.06, shape=(N, N))       # fibres along the root
-    ring = noise(seed+3, 30, 260, .5, stretch=1.6, shape=(N, N))       # the small wrinkles across it
-    crack = np.clip(noise(seed+4, 8, 240, .8, stretch=.12, shape=(N, N))-1.15, 0, 1)
-    h = (H-lo)*.030+fib*.00055+ring*.00022-crack*.0032*(H > lo+.05)
-    hue = g.random((620, 3))
-    a, b, c = lin(128, 116, 98), lin(98, 84, 68), lin(148, 141, 126)
-    t, q = hue[I, 0], hue[I, 1]
-    C = mix(mix(a, b, t), c, ease(q, .62, 1.)*.8)
-    depth = np.clip((H-lo)/(H.max()-lo), 0, 1)
-    C = C*(.36+.74*ease(depth, .05, .75))[..., None]*(1+.13*fib+.03*ring)[..., None]
-    C = mix(C, C*lin(120, 142, 92)*3.0, ease(noise(seed+7, 2, 24, 1.3, shape=(N, N)), .35, 1.7)*.55)       # a green damp in patches
-    C = mix(C, lin(40, 32, 25), np.clip(crack*1.6, 0, .85))
-    shine = np.clip(.20+.22*(1-depth)+.05*fib, 0, 1)
-    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), shine.astype("f4"), metres, "wood", .75)
+    """Old bark over roots that grew together: furrows that part and join along it, plates between them broken across, a rough skin, moss that roots in the furrows and
+    climbs out. One hue throughout: strands each of a tone of their own, and damp laid on as a tint, read as camouflage cloth."""
+    s = (N, N)
+    H, I, X = strands(N, seed, 300, (14, 74), 1.15)
+    H = blur(np.clip(H, np.percentile(H, .5), None), 1.6)
+    H = (H-H.min())/(H.max()-H.min())
+    net = np.full(s, 9., "f4")          # the furrows: where any of three long wandering fields crosses nought
+    for k, (lo, hi, st, w) in enumerate(((2, 9, .11, .20), (4, 20, .12, .19), (10, 60, .13, .30))):
+        net = np.minimum(net, abs(noise(seed+10+k, lo, hi, 1.25, stretch=st, shape=s))/w)
+    plate = ease(net, .10, .95)          # 0 in a furrow, 1 on a plate
+    snap = np.clip(1-abs(noise(seed+20, 14, 90, 1.1, stretch=2.6, shape=s))/.10, 0, 1)*ease(noise(seed+21, 3, 24, 1.2, shape=s), -.2, .9)          # breaks across the plates
+    fib = noise(seed+2, 8, 520, .75, stretch=.10, shape=s)
+    grain = noise(seed+3, 40, 700, .55, shape=s)
+    flake = noise(seed+4, 10, 90, 1., stretch=.35, shape=s)
+    deep = np.full(s, 9., "f4")          # and the great ones, a hand apart: what a trunk shows from across a yard
+    for k, (lo, hi) in enumerate(((1, 3.2), (1.5, 6))):          # waves along it; six times as many across
+        deep = np.minimum(deep, abs(noise(seed+30+k, lo, hi, .6, stretch=(.17, .15)[k], shape=s)+.10*noise(seed+40+k, 6, 50, 1.2, stretch=.3, shape=s))/(.62, .50)[k])
+    ridge = ease(deep, .04, .95)
+    top = plate*(1-.75*snap)*(.25+.75*ridge)
+    h = H*.014+ridge*.024+top*.0090+flake*.0009*plate+fib*.0006+grain*.00035
+    damp = ease(noise(seed+7, 3, 60, 1.15, shape=s)+.35*(1-plate)-.25*flake,  .95, 1.9)
+    tuft = noise(seed+8, 60, 640, .7, shape=s)
+    C = mix(lin(38, 30, 23), mix(lin(98, 83, 66), lin(136, 122, 101), ease(flake+.6*fib, -1.1, 1.5)), np.clip(top*.92+.08, 0, 1))
+    C = C*(.30+.80*ridge)[..., None]*(1+.12*fib+.11*grain)[..., None]
+    g = np.clip(damp*(.75+.45*tuft), 0, 1)
+    C = mix(C, mix(lin(36, 42, 22), lin(88, 98, 52), ease(tuft, -1.2, 1.6))*(.72+.4*plate)[..., None], g*.88)
+    h = h+g*(.0022+.0016*tuft)
+    shine = np.clip(.24+.10*(1-top)+.05*fib-.12*g, 0, 1)
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), shine.astype("f4"), metres, "wood", .85)
     return C, h, shine, metres
 
 
