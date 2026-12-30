@@ -1,0 +1,1612 @@
+{
+ "shell": "ShipHall",
+ "slot": "freebooters-berth/ShipHall",
+ "title": "The hall in the ship",
+ "turn": 0,
+ "about": "a freebooters' hall in a ship's hold: drink and berths forward, a fence behind bars under the poop, the captain of the port above him",
+ "built": {
+  "by": "freebooters of every people",
+  "holder": "the captain of the port"
+ },
+ "gives": {
+  "gives": [
+   {
+    "kind": "shop",
+    "what": "the bar: fish stew, rice-wine and greef"
+   },
+   {
+    "kind": "shop",
+    "what": "the fence: contraband, sap; he buys stolen goods"
+   },
+   {
+    "kind": "bed",
+    "what": "a berth for the night"
+   },
+   {
+    "kind": "treasure",
+    "what": "the captain's chest"
+   }
+  ],
+  "use": "inn",
+  "open": "day and night"
+ },
+ "operator": "the captain of the port",
+ "arrival": [
+  0.35,
+  -2.32,
+  1.3,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "berth/hall/in",
+   "base": "ARGWtHallLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "berth/hall",
+   "position": [
+    0.35,
+    -3.72,
+    1.32,
+    0.0
+   ],
+   "arrival": [
+    0.35,
+    -2.32,
+    1.3,
+    0.0
+   ],
+   "clear": [
+    1.05,
+    2.0
+   ],
+   "says": "out to the plank street"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -16.45,
+   -5.069,
+   0.511
+  ],
+  "hi": [
+   11.48,
+   4.516,
+   6.579
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.4,
+    -3.5,
+    1.3
+   ],
+   "hi": [
+    10.4,
+    3.5,
+    5.64
+   ],
+   "floor": 110.6,
+   "headroom": 4.3
+  },
+  {
+   "zone": "F",
+   "lo": [
+    -15.0,
+    -2.9,
+    1.3
+   ],
+   "hi": [
+    -7.2,
+    2.9,
+    3.45
+   ],
+   "floor": 45.2,
+   "headroom": 2.1
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -15.0,
+    -3.7,
+    3.8
+   ],
+   "hi": [
+    -7.2,
+    3.7,
+    5.64
+   ],
+   "floor": 57.7,
+   "headroom": 1.9
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "bar",
+   "role": "top",
+   "position": [
+    5.2,
+    2.0,
+    2.32,
+    -3.1416
+   ],
+   "extent": [
+    3.2,
+    0.6,
+    0.7
+   ],
+   "built": true
+  },
+  {
+   "id": "backshelf",
+   "role": "top",
+   "position": [
+    4.4,
+    4.072,
+    2.25,
+    -3.1416
+   ],
+   "extent": [
+    2.3,
+    0.28,
+    0.34
+   ],
+   "built": true
+  },
+  {
+   "id": "stove",
+   "role": "hearth",
+   "position": [
+    0.6,
+    3.623,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    1.25,
+    0.95,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-0",
+   "role": "berth",
+   "position": [
+    4.3,
+    -3.713,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.9,
+    1.95
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-1",
+   "role": "berth",
+   "position": [
+    6.6,
+    -3.519,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.9,
+    1.95
+   ],
+   "built": true
+  },
+  {
+   "id": "berth-2",
+   "role": "berth",
+   "position": [
+    8.9,
+    -3.151,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    2.05,
+    0.9,
+    1.95
+   ],
+   "built": true
+  },
+  {
+   "id": "charts",
+   "role": "top",
+   "position": [
+    -11.3,
+    -0.1,
+    4.66,
+    -1.5708
+   ],
+   "extent": [
+    1.9,
+    0.9,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "sternseat",
+   "role": "top",
+   "position": [
+    -14.45,
+    0.0,
+    4.26,
+    1.5708
+   ],
+   "extent": [
+    3.2,
+    0.42,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "cbunk",
+   "role": "berth",
+   "position": [
+    -12.9,
+    2.744,
+    3.8,
+    -3.1416
+   ],
+   "extent": [
+    2.05,
+    1.05,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "id": "cshelf",
+   "role": "top",
+   "position": [
+    -10.3,
+    3.486,
+    4.75,
+    -3.1416
+   ],
+   "extent": [
+    1.7,
+    0.28,
+    0.34
+   ],
+   "built": true
+  },
+  {
+   "id": "crack",
+   "role": "top",
+   "position": [
+    -10.0,
+    -3.529,
+    4.54,
+    0.0
+   ],
+   "extent": [
+    1.4,
+    0.2,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "id": "fence",
+   "role": "top",
+   "position": [
+    -8.07,
+    -1.75,
+    2.32,
+    -1.5708
+   ],
+   "extent": [
+    1.8,
+    0.5,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "fshelf-0",
+   "role": "top",
+   "position": [
+    -10.6,
+    3.302,
+    2.3,
+    -3.1416
+   ],
+   "extent": [
+    1.9,
+    0.28,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "id": "fshelf-1",
+   "role": "top",
+   "position": [
+    -13.0,
+    2.939,
+    2.3,
+    -3.1416
+   ],
+   "extent": [
+    1.9,
+    0.28,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "id": "fshelf-2",
+   "role": "top",
+   "position": [
+    -11.2,
+    -3.22,
+    2.3,
+    0.0
+   ],
+   "extent": [
+    1.9,
+    0.28,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "id": "at-board-0",
+   "role": "store",
+   "position": [
+    -2.9,
+    0.1,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    3.066,
+    1.502,
+    0.93
+   ],
+   "built": false
+  },
+  {
+   "id": "at-board-1",
+   "role": "store",
+   "position": [
+    1.35,
+    0.25,
+    1.3,
+    -1.5708
+   ],
+   "extent": [
+    3.066,
+    1.502,
+    0.93
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-0",
+   "role": "store",
+   "position": [
+    -3.6,
+    1.15,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-1",
+   "role": "store",
+   "position": [
+    -2.2,
+    1.15,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-2",
+   "role": "store",
+   "position": [
+    -3.7,
+    -0.95,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-3",
+   "role": "store",
+   "position": [
+    -2.3,
+    -0.95,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-4",
+   "role": "store",
+   "position": [
+    0.3,
+    0.9,
+    1.3,
+    1.5708
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-5",
+   "role": "store",
+   "position": [
+    0.3,
+    -0.4,
+    1.3,
+    1.5708
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-6",
+   "role": "store",
+   "position": [
+    2.4,
+    -0.5,
+    1.3,
+    -1.5708
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-7",
+   "role": "store",
+   "position": [
+    -1.05,
+    0.1,
+    1.3,
+    -1.5708
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-8",
+   "role": "store",
+   "position": [
+    4.2,
+    1.25,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.44099999999999995,
+    0.44099999999999995,
+    0.7010000000000001
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-9",
+   "role": "store",
+   "position": [
+    5.4,
+    1.25,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.44099999999999995,
+    0.44099999999999995,
+    0.7010000000000001
+   ],
+   "built": false
+  },
+  {
+   "id": "at-seat-10",
+   "role": "store",
+   "position": [
+    6.6,
+    1.25,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.44099999999999995,
+    0.44099999999999995,
+    0.7010000000000001
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g0",
+   "role": "store",
+   "position": [
+    7.6,
+    2.5,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.62,
+    0.682,
+    0.943
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g1",
+   "role": "store",
+   "position": [
+    6.2,
+    3.0,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.62,
+    0.682,
+    0.943
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g2",
+   "role": "store",
+   "position": [
+    2.2,
+    2.75,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g3",
+   "role": "store",
+   "position": [
+    -4.3,
+    -2.65,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g4",
+   "role": "store",
+   "position": [
+    -5.1,
+    -2.0,
+    1.3,
+    -2.8416
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g5",
+   "role": "store",
+   "position": [
+    8.2,
+    -1.0,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g6",
+   "role": "store",
+   "position": [
+    9.6,
+    -0.6,
+    1.3,
+    -2.7416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g7",
+   "role": "store",
+   "position": [
+    9.5,
+    0.1,
+    1.3,
+    -1.7416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g8",
+   "role": "store",
+   "position": [
+    -0.5,
+    2.8,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g9",
+   "role": "store",
+   "position": [
+    1.45,
+    2.95,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.62,
+    0.382,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g10",
+   "role": "store",
+   "position": [
+    9.8,
+    -1.3,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g11",
+   "role": "store",
+   "position": [
+    -5.1,
+    -2.65,
+    1.3,
+    -2.9416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g12",
+   "role": "store",
+   "position": [
+    -13.9,
+    -1.6,
+    1.3,
+    -1.5708
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g13",
+   "role": "store",
+   "position": [
+    -14.3,
+    0.1,
+    1.3,
+    -1.5708
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g14",
+   "role": "store",
+   "position": [
+    -9.2,
+    1.9,
+    1.3,
+    -2.6416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g15",
+   "role": "store",
+   "position": [
+    -9.4,
+    1.3,
+    1.3,
+    -3.0416
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g16",
+   "role": "store",
+   "position": [
+    -12.3,
+    -1.75,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.41,
+    0.466,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g17",
+   "role": "store",
+   "position": [
+    -13.0,
+    0.6,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-fencechest",
+   "role": "chest",
+   "position": [
+    -12.4,
+    0.0,
+    1.3,
+    -1.5708
+   ],
+   "extent": [
+    1.135,
+    0.634,
+    0.655
+   ],
+   "built": false
+  },
+  {
+   "id": "at-fencestool",
+   "role": "store",
+   "position": [
+    -9.05,
+    -1.75,
+    1.3,
+    1.5708
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-capchair",
+   "role": "store",
+   "position": [
+    -12.35,
+    -0.1,
+    3.8,
+    1.5708
+   ],
+   "extent": [
+    0.916,
+    0.9510000000000001,
+    1.027
+   ],
+   "built": false
+  },
+  {
+   "id": "at-guest",
+   "role": "store",
+   "position": [
+    -10.3,
+    -0.1,
+    3.8,
+    -1.5708
+   ],
+   "extent": [
+    0.45399999999999996,
+    0.493,
+    0.475
+   ],
+   "built": false
+  },
+  {
+   "id": "at-capchest",
+   "role": "chest",
+   "position": [
+    -8.4,
+    2.3,
+    3.8,
+    -3.1416
+   ],
+   "extent": [
+    1.426,
+    0.75,
+    0.728
+   ],
+   "built": false
+  },
+  {
+   "id": "at-scrolls",
+   "role": "store",
+   "position": [
+    -14.0,
+    -2.4,
+    3.8,
+    -1.5708
+   ],
+   "extent": [
+    0.7160000000000001,
+    0.44299999999999995,
+    0.633
+   ],
+   "built": false
+  },
+  {
+   "id": "at-caprug",
+   "role": "store",
+   "position": [
+    -9.3,
+    -0.3,
+    3.8,
+    -1.5708
+   ],
+   "extent": [
+    1.409,
+    2.0919999999999996,
+    0.044
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "stove",
+   "kind": "cook",
+   "at": [
+    0.6,
+    3.683,
+    1.72
+   ],
+   "light": true,
+   "fixture": "built in",
+   "width": 0.55,
+   "light_at": [
+    0.6,
+    3.023,
+    1.9
+   ]
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.2,
+    -0.4,
+    4.018
+   ],
+   "light": true,
+   "id": "lamp-0-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    3.4,
+    -2.0,
+    4.018
+   ],
+   "light": true,
+   "id": "lamp-1-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    6.2,
+    0.4,
+    4.018
+   ],
+   "light": true,
+   "id": "lamp-2-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -5.0,
+    0.2,
+    4.018
+   ],
+   "light": true,
+   "id": "lamp-3-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -11.0,
+    0.0,
+    4.762
+   ],
+   "light": true,
+   "id": "cabin-lamp-0-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -9.4,
+    0.2,
+    2.592
+   ],
+   "light": true,
+   "id": "cabin-lamp-1-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -13.0,
+    -0.2,
+    2.592
+   ],
+   "light": true,
+   "id": "cabin-lamp-2-1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "grate",
+   "at": [
+    4.65,
+    0.0,
+    5.4
+   ],
+   "radius": 5.5,
+   "strength": 0.9,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "side",
+   "at": [
+    -1.6,
+    -3.0,
+    2.8
+   ],
+   "radius": 4.0,
+   "strength": 0.6,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "stern",
+   "at": [
+    -14.0,
+    0.0,
+    4.9
+   ],
+   "radius": 5.0,
+   "strength": 0.9,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "stern-low",
+   "at": [
+    -14.0,
+    0.0,
+    2.5
+   ],
+   "radius": 3.6,
+   "strength": 0.4,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "people": [
+  {
+   "who": "the hall-keeper",
+   "at": "bar",
+   "side": "back",
+   "does": "pours"
+  },
+  {
+   "who": "the fence",
+   "at": "fence",
+   "side": "back",
+   "does": "buys and sells"
+  },
+  {
+   "who": "the captain of the port",
+   "at": "charts",
+   "side": "back",
+   "does": "takes mooring fees"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "freebooters-berth/ShipHall/0-Hall1",
+   "mesh": "ARGWtHall1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/1-Hall2",
+   "mesh": "ARGWtHall2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/2-Hall3",
+   "mesh": "ARGWtHall3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/3-HallLeaf",
+   "mesh": "ARGWtHallLeaf",
+   "type": "DOOR",
+   "slot": "berth/hall/in",
+   "position": [
+    -14.0,
+    -260.4,
+    92.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/4-Bar",
+   "mesh": "ARGWtBar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    364.0,
+    164.5,
+    91.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/5-BackShelf",
+   "mesh": "ARGWtBackShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    308.0,
+    296.2,
+    91.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/6-HallStove",
+   "mesh": "ARGWtHallStove",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    42.0,
+    281.6,
+    91.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/7-Berth",
+   "mesh": "ARGWtBerth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    301.0,
+    -290.7,
+    91.0
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/8-Berth",
+   "mesh": "ARGWtBerth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    462.0,
+    -277.1,
+    91.0
+   ],
+   "yaw": -3.0916,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/9-Berth",
+   "mesh": "ARGWtBerth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    623.0,
+    -251.4,
+    91.0
+   ],
+   "yaw": -3.0416,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/10-SeaHammock",
+   "mesh": "ARGWtSeaHammock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    399.0,
+    0.0,
+    276.5
+   ],
+   "yaw": -0.5,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/11-SeaHammock",
+   "mesh": "ARGWtSeaHammock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    518.0,
+    -14.0,
+    276.5
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/12-CableIn",
+   "mesh": "ARGWtCableIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    658.0,
+    105.0,
+    91.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/13-CableUp",
+   "mesh": "ARGWtCableUp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/14-HallCords",
+   "mesh": "ARGWtHallCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    733.6,
+    -14.0,
+    322.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/15-HallLamp",
+   "mesh": "ARGWtHallLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -84.0,
+    -28.0,
+    394.8
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/16-HallLamp",
+   "mesh": "ARGWtHallLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    238.0,
+    -140.0,
+    394.8
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/17-HallLamp",
+   "mesh": "ARGWtHallLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    434.0,
+    28.0,
+    394.8
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/18-HallLamp",
+   "mesh": "ARGWtHallLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -350.0,
+    14.0,
+    394.8
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/19-CabinLamp",
+   "mesh": "ARGWtCabinLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -770.0,
+    0.0,
+    394.8
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/20-CabinLamp",
+   "mesh": "ARGWtCabinLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -658.0,
+    14.0,
+    242.9
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/21-CabinLamp",
+   "mesh": "ARGWtCabinLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -910.0,
+    -14.0,
+    242.9
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/22-CaptainTable",
+   "mesh": "ARGWtCaptainTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -791.0,
+    -7.0,
+    266.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/23-SternSeat",
+   "mesh": "ARGWtSternSeat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1030.4,
+    0.0,
+    266.0
+   ],
+   "yaw": -4.7124,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/24-CaptainBunk",
+   "mesh": "ARGWtCaptainBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -903.0,
+    227.0,
+    266.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/25-CabinShelf",
+   "mesh": "ARGWtCabinShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -721.0,
+    254.5,
+    266.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/26-CabinRack",
+   "mesh": "ARGWtCabinRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -700.0,
+    -257.6,
+    266.0
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/27-FenceCounter",
+   "mesh": "ARGWtFenceCounter",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -584.5,
+    -122.5,
+    91.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/28-FenceShelf",
+   "mesh": "ARGWtFenceShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -742.0,
+    242.3,
+    91.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/29-FenceShelf",
+   "mesh": "ARGWtFenceShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -910.0,
+    216.9,
+    91.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/30-FenceShelf",
+   "mesh": "ARGWtFenceShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -784.0,
+    -236.6,
+    91.0
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  }
+ ]
+}

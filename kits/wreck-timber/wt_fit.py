@@ -174,3 +174,23 @@ def ceiling_table(P, l=1.5, w=.8, h=.62):
 def sand(outline, high, seed=0, mat='WtSand', n=22):
     """Sand that has blown or washed in: a drift over a flat outline (shapely), high(x, y) over the floor."""
     m = Mesh(); a, c, b, d = outline.bounds; X, Y = np.linspace(a, b, n), np.linspace(c, d, max(5, int(n*(d-c)/(b-a)))); g = lambda x, y: high(x, y)+.03*np.sin(x*3.1+seed)*np.sin(y*2.7)+.012*np.sin(x*9+y*7); W = np.array([[(x, y, g(x, y)) for x in X] for y in Y]); m.grid(mat, W, W[..., :2]/3., 1., True); return m
+
+
+def curb(P, A, z0, z1, st=None, solid=True):
+    """The low wall between a turned hull's rail and the floor under it, inside: two boards round the outline A (shapely), seen from within."""
+    m = Mesh(); C = np.array(A.simplify(.02).exterior.coords); C = C if A.exterior.is_ccw else C[::-1]; n = max(1, round((z1-z0)/.26))
+    for i, (a, b) in enumerate(zip(C, C[1:])):
+        if np.linalg.norm(b-a) < .05: continue
+        for k in range(n): h = z0+(k+.5)*(z1-z0)/n; plank(m, (*a, h), (*b, h), .05, (z1-z0)/n+.01, st or O, seed=i*3+k, col=.8)
+        if solid: c = (a+b)/2; m.solid((*c, (z0+z1)/2), (np.linalg.norm(b-a), .10, z1-z0), math.atan2(*(b-a)[::-1]))
+    return m
+
+
+def garland(P, a, b, drop=.4, n=9, seed=0):
+    """Corks, shells and bronze rings strung on a line between two points."""
+    m = Mesh(); L = craft.sag(a, b, drop, 14); craft.rope(m, L, .012, P.fibre, sides=4, tail=False); g = np.random.default_rng(seed)
+    for t in (np.arange(n)+.5)/n:
+        p = np.array([np.interp(t, np.linspace(0, 1, len(L)), np.array(L)[:, i]) for i in range(3)]); h = g.uniform(.08, .24); craft.rope(m, [p, p-Z*h], .006, P.fibre, sides=3, tail=False)
+        if g.random() < .55: craft.turned(m, p-Z*(h+.12), Z, [(0, .03), (.03, .065), (.09, .07), (.13, .035)], SALTW, 'edge', 6, col=1.45)
+        else: fan(m, P, p-Z*(h+.08), (0, -1, 0), .09)
+    return m

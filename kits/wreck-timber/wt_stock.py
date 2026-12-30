@@ -47,7 +47,7 @@ class Set:
 
 
 FREE = Set()
-KIN = Set(hull=S, trim=S, deck=S, sail='blue', patch='canvas', figure='heron', tone=.95, pitch=.86, paint=(.50, .72, .86))
+KIN = Set(hull=S, trim=S, deck=S, sail='blue', patch='canvas', figure='heron', tone=.95, pitch=.86, paint=(.60, 1.0, 1.30))
 of = replace
 
 

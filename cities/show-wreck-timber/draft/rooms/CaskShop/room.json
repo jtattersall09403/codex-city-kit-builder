@@ -1,0 +1,430 @@
+{
+ "shell": "CaskShop",
+ "slot": "keel-beach/CaskShop",
+ "title": "The cask shop",
+ "turn": 0,
+ "about": "a shop in one great cask, everything on shelves bent to its staves",
+ "built": {
+  "by": "Argonians",
+  "holder": "the trader"
+ },
+ "gives": {
+  "gives": [
+   {
+    "kind": "shop",
+    "what": "lamps, tools, salt, pearls and what divers bring"
+   }
+  ],
+  "use": "shop",
+  "open": "by day"
+ },
+ "operator": "the trader",
+ "arrival": [
+  1.88,
+  0.0,
+  0.3,
+  1.5708
+ ],
+ "doors": [
+  {
+   "slot": "keel-beach/cask/in",
+   "base": "ARGWtLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "keel-beach/cask",
+   "position": [
+    3.18,
+    0.0,
+    0.32,
+    1.5708
+   ],
+   "arrival": [
+    1.88,
+    0.0,
+    0.3,
+    1.5708
+   ],
+   "clear": [
+    1.05,
+    2.0
+   ],
+   "says": "out to the beach"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.3,
+   -2.395,
+   -0.16
+  ],
+  "hi": [
+   4.277,
+   2.26,
+   4.442
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -1.5,
+    0.3
+   ],
+   "hi": [
+    3.0,
+    1.5,
+    2.8
+   ],
+   "floor": 18.0,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "from the door": [
+   [
+    2.2,
+    -0.35,
+    1.95
+   ],
+   [
+    -2.6,
+    0.35,
+    1.35
+   ],
+   15
+  ],
+  "from the bed": [
+   [
+    -2.7,
+    0.2,
+    1.95
+   ],
+   [
+    2.5,
+    0.1,
+    1.2
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "counter",
+   "role": "top",
+   "position": [
+    -0.5,
+    0.74,
+    1.32,
+    -1.5708
+   ],
+   "extent": [
+    1.25,
+    0.45,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-0",
+   "role": "top",
+   "position": [
+    -2.1,
+    1.88,
+    1.48,
+    -3.1416
+   ],
+   "extent": [
+    1.4,
+    0.3,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-1",
+   "role": "top",
+   "position": [
+    1.6,
+    1.88,
+    1.48,
+    -3.1416
+   ],
+   "extent": [
+    1.4,
+    0.3,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-2",
+   "role": "top",
+   "position": [
+    0.9,
+    -1.88,
+    1.48,
+    0.0
+   ],
+   "extent": [
+    1.4,
+    0.3,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "bed",
+   "role": "berth",
+   "position": [
+    -2.5,
+    0.0,
+    0.3,
+    0.0
+   ],
+   "extent": [
+    0.95,
+    2.05,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "stool",
+   "role": "seat",
+   "position": [
+    -1.45,
+    0.62,
+    0.3,
+    1.5708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "jars",
+   "role": "store",
+   "position": [
+    1.95,
+    1.05,
+    0.3,
+    -3.1416
+   ],
+   "extent": [
+    0.35,
+    0.35,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "sack",
+   "role": "store",
+   "position": [
+    1.35,
+    1.0,
+    0.3,
+    -3.1416
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "casks",
+   "role": "store",
+   "position": [
+    1.6,
+    -1.05,
+    0.3,
+    0.0
+   ],
+   "extent": [
+    1.15,
+    0.4,
+    0.75
+   ],
+   "built": false
+  },
+  {
+   "id": "box",
+   "role": "chest",
+   "position": [
+    0.3,
+    -1.0,
+    0.3,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.55,
+    0.55
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    0.7,
+    0.0,
+    3.056
+   ],
+   "light": true,
+   "id": "lamp-1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -2.2,
+    -0.3,
+    3.056
+   ],
+   "light": true,
+   "id": "back-lamp-1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [],
+ "people": [
+  {
+   "who": "the trader",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "keel-beach/CaskShop/0-CaskIn",
+   "mesh": "ARGWtCaskIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/1-Leaf",
+   "mesh": "ARGWtLeaf",
+   "type": "DOOR",
+   "slot": "keel-beach/cask/in",
+   "position": [
+    222.6,
+    -38.5,
+    22.4
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/2-CaskCounter",
+   "mesh": "ARGWtCaskCounter",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -52.5,
+    51.8,
+    21.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/3-CaskShelf",
+   "mesh": "ARGWtCaskShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -147.0,
+    143.5,
+    21.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/4-CaskShelf",
+   "mesh": "ARGWtCaskShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    112.0,
+    143.5,
+    21.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/5-CaskShelf",
+   "mesh": "ARGWtCaskShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    63.0,
+    -143.5,
+    21.0
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/6-CaskLamp",
+   "mesh": "ARGWtCaskLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    49.0,
+    0.0,
+    301.7
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/7-CaskLamp",
+   "mesh": "ARGWtCaskLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -154.0,
+    -21.0,
+    301.7
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  }
+ ]
+}

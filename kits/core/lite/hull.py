@@ -132,7 +132,7 @@ def _put(m, mat, P, uv, col, N, T, flip):
     if bad.any(): m.parts[mat][-1] = tuple(np.where(bad[:, None, None], A[:, ::-1], A) for A in (P2, U, C, N2))
 
 
-def spine(m, L, stock, w=.26, keel=True, stem=True, stern=True, rudder=False, col=.9, x0=None, x1=None, iron=None):
+def spine(m, L, stock, w=.26, helm=.86, keel=True, stem=True, stern=True, rudder=False, col=.9, x0=None, x1=None, iron=None):
     """Keel, stem and stern post, and the rudder with its irons."""
     a, b = -L.H*.94 if x0 is None else x0, L.H*.88 if x1 is None else x1
     if keel: craft.member(m, (a, 0, -.10), (b, 0, -.10), w, w*1.25, stock, 'beam0', arris=.02, col=col)
@@ -140,7 +140,7 @@ def spine(m, L, stock, w=.26, keel=True, stem=True, stern=True, rudder=False, co
         if not on or s < 0 and L.kind == 'ship': continue
         z = np.linspace(-.12, float(L.top(s*L.H))+.35*(s > 0), 8); craft.bent(m, [(float(L.rake(s*L.H, max(v, 0)))+s*.05-(s*.22 if i == 0 else 0), 0, v) for i, v in enumerate(z)], w*.9, w*1.1, stock, 'beam1', up=(0, 1, 0), arris=.02, col=col)
     if rudder:
-        z1 = float(L.deck(-L.H))*.86; x = lambda v: float(L.rake(-L.H, max(v, 0)))-.10; hi = z1+.5; wd = lambda v: .95*L.L/28+.35-(.3*L.L/28)*v/z1
+        z1 = float(L.deck(-L.H))*helm; x = lambda v: float(L.rake(-L.H, max(v, 0)))-.10; hi = z1+.5; wd = lambda v: .95*L.L/28+.35-(.3*L.L/28)*v/z1
         for i in range(3):
             f0, f1 = i/3, (i+1)/3; craft.member(m, (x(0)-wd(0)*(f0+f1)/2-.05, 0, -.15), (x(z1)-wd(z1)*(f0+f1)/2-.05, 0, z1+(.4 if i == 0 else -.25*i)), .11, (wd(0)+wd(z1))/6, stock, f'board{i}', up=(1, 0, 0), arris=.012, col=col*(.9+.07*i))
         if iron:
@@ -177,8 +177,28 @@ def deck(m, L, stock, z, x0=None, x1=None, holes=(), off=.12, wide=.26, thick=.0
         part = A & box(a+(b-a)*i/n, -99, a+(b-a)*(i+1)/n, 99)
         if worn: part = part.difference(shapely.unary_union([box(u, v, u+g.uniform(.6, 2.4), v+wide*g.integers(1, 3)) for u, v in zip(g.uniform(a, b, int(worn*A.area)), g.uniform(-L.B/2, L.B/2, int(worn*A.area)))])) if int(worn*A.area) else part
         cover.boards_over(m, part, (1, 0), z, stock, wide, thick, col, (0, .004), seed=seed+i, under=under)
+    dark(m, stock, A, z)
     if solid: slab(m, A, z)
     return A
+
+
+def ceiling(m, L, stock, z, x0=None, x1=None, holes=(), solid=True, **k):
+    """A deck seen from below: the same boards, looking down, their faces at z. holes lie evenly to both sides."""
+    from .mesh import Mesh
+    q = Mesh(); A = outline(L, -L.H if x0 is None else x0, L.H if x1 is None else x1, z, k.pop('off', .05))
+    for h in holes: A = A.difference(h)
+    w = k.get('wide', .3); a, _, b, _ = A.bounds
+    for i, (u, v) in enumerate(zip(np.arange(a, b, 4.8), [*np.arange(a, b, 4.8)[1:], b])): cover.boards_over(q, A & box(u, -99, v, 99), (1, 0), 0., stock, w, .05, k.get('col', .9), (0, .004), seed=k.get('seed', 0)+i, under=False)
+    dark(q, stock, A, 0.); pose(q, math.pi, at=(0, 0, z)); m.add(q)
+    if solid: slab(m, A, z+.14)
+    return A
+
+
+def dark(m, stock, A, z, down=.045):
+    """What shows in the joints of a floor: the dark under it. A is the floor's outline."""
+    for p in shapely.get_parts(A.simplify(.01)):
+        if p.geom_type != 'Polygon' or p.area < .05: continue
+        p = shapely.orient_polygons(p); R = [np.column_stack((np.array(r.coords)[:-1], np.full(len(r.coords)-1, z-down))) for r in (p.exterior, *p.interiors)]; n = sum(map(len, R)); m.poly(stock.mat, R[0], np.tile([.1, float(stock.v('edge', .5))], (n, 1)), .16, holes=R[1:])
 
 
 def slab(m, A, z, thick=.12, wide=2.4):

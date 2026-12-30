@@ -20,10 +20,10 @@ def plank(m, a, b, w, t, st, seed=0, col=.92, **k): craft.member(m, a, b, w, t, 
 
 
 # ------------------------------------------------------------------------------------------------ hulls
-def shell(L, P, holes=(), lost=None, x0=None, x1=None, inner=False, strake=.30, step=hull.STEP, lap=.014, bands=True, rails=True, wales=(.52, .74), keel=True, rudder=False, seed=0, stem=True, q1=1., patches=0, iron=True):
+def shell(L, P, holes=(), lost=None, x0=None, x1=None, inner=False, strake=.30, step=hull.STEP, lap=.014, bands=True, rails=True, wales=(.52, .74), keel=True, rudder=False, helm=.86, seed=0, stem=True, q1=1., patches=0, iron=True):
     """A hull's outside in a people's set: skin, wales, cap rail, keel, stem, and canvas or plank patches nailed over old damage."""
     m = Mesh(); a, b = -L.H if x0 is None else x0, L.H if x1 is None else x1; hull.planking(m, L, P.hull, a, b, holes=holes, lost=lost, strake=strake, step=step, inner=inner, lap=lap, q1=q1, col=P.tone, seed=seed)
-    hull.spine(m, L, P.trim, w=.10+L.B*.02, keel=keel, stem=stem and b > L.H-.1, stern=a < -L.H+.1, rudder=rudder, col=.85*P.tone, iron=P.metal if iron else None, x0=max(a, -L.H*.94), x1=min(b, L.H*.88)); big = L.B > 5; g = np.random.default_rng(seed+8)
+    hull.spine(m, L, P.trim, w=.10+L.B*.02, keel=keel, stem=stem and b > L.H-.1, stern=a < -L.H+.1, rudder=rudder, helm=helm, col=.85*P.tone, iron=P.metal if iron else None, x0=max(a, -L.H*.94), x1=min(b, L.H*.88)); big = L.B > 5; g = np.random.default_rng(seed+8)
     def run(q, s, w, t, col):
         X = L.stations(a, b, 1.2); keep = []
         for x in X:
@@ -323,7 +323,7 @@ def drop(P, a, b, high, row, seed=0, tied=True, lean=.35):
 def netting(P, quad, sag=.5, floats=True, nx=10, ny=6, seed=0, hem=True):
     """A net slung between four points (as `wares.cloth`: back left, back right, front right, front left), corks along its head rope."""
     m = Mesh(); q = np.asarray(quad, float); s, t = np.meshgrid(np.linspace(0, 1, nx+1), np.linspace(0, 1, ny+1)); g = np.random.default_rng(seed); W = ((1-t)*(1-s))[..., None]*q[0]+((1-t)*s)[..., None]*q[1]+(t*s)[..., None]*q[2]+(t*(1-s))[..., None]*q[3]; W[..., 2] -= sag*(4*s*(1-s)*.55+4*t*(1-t)*.45)+.05*np.sin(s*9+seed)*np.sin(t*7); lu, lv = np.linalg.norm(q[1]-q[0]), np.linalg.norm(q[3]-q[0])
-    m.grid(NET, W, np.stack([s*round(lu*1.1), t*max(1, round(lv*1.1))], -1), g.uniform(.8, 1.05), True)
+    m.grid(NET, W, np.stack([s*max(1, round(lu*.45)), t*max(1, round(lv*.45))], -1), g.uniform(.8, 1.05), True)
     if hem:
         for line in (W[0], W[-1], W[:, 0], W[:, -1]): craft.rope(m, list(line), .014, P.fibre, sides=4, tail=False)
     if floats:
@@ -347,7 +347,7 @@ def walk(P, line, w=1.8, z=1., foot=-1.5, rope=True, sides=(-1, 1), every=2.4, s
         L = np.linalg.norm((b-a)[:2]); u = craft.unit((b-a)*[1, 1, 0]); v = arr(-u[1], u[0], 0); up = (b-a)[2]/L; n = max(1, round(L/.27)); yaw = math.atan2(u[1], u[0])
         for k in range(n):
             s = (k+.5)*L/n; c = a+u*s+Z*(up*s-.03+g.uniform(-.006, .006)); e = w/2+g.uniform(0, .10)
-            plank(m, c-v*e, c+v*(w/2+g.uniform(0, .10)), L/n-g.uniform(.006, .03), .055, P.deck, seed=int(g.integers(99)), col=(g.uniform(.72, 1.) if g.random() > .07 else 1.25)*P.tone, up=(-u[0]*up, -u[1]*up, 1))
+            plank(m, c-v*e, c+v*(w/2+g.uniform(0, .10)), L/n-g.uniform(.006, .03), .055, P.deck, arris=0, seed=int(g.integers(99)), col=(g.uniform(.72, 1.) if g.random() > .07 else 1.25)*P.tone, up=(-u[0]*up, -u[1]*up, 1))
         for s in (-1, 1): timber(m, a+v*s*w*.34-Z*.15, b+v*s*w*.34-Z*.15, .13, .18, P.trim, seed=s+1, col=.75*P.tone)
         m.hull([p+v*s*(w/2+.03)-Z*d for p in (a, b) for s in (-1, 1) for d in (0, .14)]); k = max(1, round(L/every)); S = np.linspace(.18, L-.18, k+1)
         for s in (-1, 1):
@@ -451,20 +451,20 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, upright=False, only_in=False, va
     """A cask as a house, lying along x with its bilge on the ground at z = 0 (sunk by .25), a door in the +x head. only_in: the room within; vault: the lower third is left for a floor. Returns the Mesh; the floor is at .30."""
     m = Mesh(); X = np.linspace(-l/2, l/2, 9); R = lambda x: r*(1-.13*(2*x/l)**2); W = P.hull; g = np.random.default_rng(3); c = r-.25; k = W.metres
     for i in range(staves):
-        a0, a1 = i*math.tau/staves+.004, (i+1)*math.tau/staves-.004; row, u0, t = f'board{i % 4}', g.random(), g.uniform(.72, 1.06)*P.tone; am = (a0+a1)/2
+        a0, a1 = i*math.tau/staves-.0005, (i+1)*math.tau/staves+.0005; row, u0, t = f'board{i % 4}', g.random(), g.uniform(.72, 1.06)*P.tone; am = (a0+a1)/2
         for off, inn in ((0, False), (-.09, True)):
             if inn != only_in: continue
-            Pp = np.array([[(x, (R(x)+off)*math.cos(a), c+(R(x)+off)*math.sin(a)) for x in X] for a in (a0, a1)]); uv = np.stack(np.broadcast_arrays((u0+X/k)[None], W.v(row, arr(.04, .96))[:, None]), -1); m.grid(W.mat, Pp, uv, t, True, back=not inn)
+            Pp = np.array([[(x, (R(x)+off)*math.cos(a), c+(R(x)+off)*math.sin(a)) for x in X] for a in (a0, a1)]); uv = np.stack(np.broadcast_arrays((u0+X/k)[None], W.v(row, arr(.04, .96))[:, None]), -1); m.grid(W.mat, Pp, uv, t*np.array([.62, 1.])[:, None]*np.ones((2, 9)), True, back=not inn)
     if not only_in:
         for x in (-l/2+.10, -l/2+.75, -l*.17, l*.17, l/2-.75, l/2-.10): q = R(x); craft.turned(m, (x-.07, 0, c), (1, 0, 0), [(0, q+.004), (.01, q+.022), (.13, q+.022), (.14, q+.004)], P.metal, 'strap', staves, cap=False)
         for s in (-1, 1):
             q = R(l/2)-.10; x = s*(l/2-.16); H = (box(-DOOR[0]/2, .30, DOOR[0]/2, .30+DOOR[1]) if s > 0 and door else None); disc = Point(0, c).buffer(q, 12); disc = disc.difference(H) if H is not None else disc; ys = np.linspace(-q, q, 13); L_ = []
             for i, (y0, y1) in enumerate(zip(ys, ys[1:])):
                 import shapely
-                for p in shapely.get_parts(disc & box(y0+.005, -9, y1-.005, 9)):
+                for p in shapely.get_parts(disc & box(y0, -9, y1, 9)):
                     if p.geom_type != 'Polygon' or p.area < .01: continue
-                    V = np.array(shapely.orient_polygons(p).exterior.coords)[:-1]; uv = np.column_stack((.13*i+V[:, 1]/k, W.v(f'board{i % 4}', .04+.92*(V[:, 0]-y0)/(y1-y0)))); pts = np.column_stack((np.full(len(V), x), V)); m.poly(W.mat, pts if s > 0 else pts[::-1], uv if s > 0 else uv[::-1], g.uniform(.75, 1.05)*P.tone)
-            craft.turned(m, (s*(l/2) if s < 0 else l/2-.16, 0, c), (1, 0, 0), [(0, R(l/2)-.10), (.16, R(l/2)-.09), (.161, R(l/2))], P.hull, 'edge', staves, cap=False, col=.9)
+                    V = np.array(shapely.orient_polygons(p).exterior.coords)[:-1]; uv = np.column_stack((.13*i+V[:, 1]/k, W.v(f'board{i % 4}', .04+.92*(V[:, 0]-y0)/(y1-y0)))); pts = np.column_stack((np.full(len(V), x), V)); m.poly(W.mat, pts if s > 0 else pts[::-1], uv if s > 0 else uv[::-1], g.uniform(.70, 1.05)*P.tone)
+            A = np.linspace(0, math.tau, staves+1); ring = lambda x_, q_: [(x_, q_*math.cos(a), c+q_*math.sin(a)) for a in A]; e0, e1 = (float(W.v('edge', v)) for v in (.2, .8)); U = lambda v: [(a*r/k, v) for a in A]; rim = [ring(x, q+.02), ring(s*l/2, q+.02), ring(s*l/2, R(l/2))]; m.grid(W.mat, rim, [U(e0), U(e1), U(e0)], .7*P.tone, False, back=s < 0)
             if H is not None: frame(m, P, (x+.05, 0, .30), math.pi/2)
             for z in (c-r*.55, c+r*.62): w = math.sqrt(max(q*q-(z-c)**2, .1)); timber(m, (x+s*.05, -w, z), (x+s*.05, w, z), .22, .09, P.trim, seed=2, up=(1, 0, 0)) if s < 0 or z > c+.8 else None
         for a, b in zip(X[::2], X[2::2]): m.hull([(x, R(x)*math.cos(t), c+R(x)*math.sin(t)) for x in (a, b) for t in np.arange(12)*math.pi/6])

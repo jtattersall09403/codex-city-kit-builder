@@ -1,0 +1,123 @@
+"""The ground of the show, and what a scene and a room are: rows of models, doors, fires and lights, written the way the game's side reads them.
+
+Kit metres everywhere, the sea at z = 0, the shore running along x with the land to the north. A model's turn is counter-clockwise here and is written
+clockwise in refs.jsonl, as Skyrim turns. Scenes stand SPACING apart along the shore.
+"""
+import contextlib, importlib, io, json, math, sys
+from pathlib import Path
+import numpy as np
+HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
+sys.path[:0] = [str(HERE), str(ROOT/'kits/wreck-timber'), str(ROOT/'kits/core')]
+from lite import craft, fire, hull  # noqa: E402
+from lite.mesh import Mesh, TILE  # noqa: E402
+import wt_stock  # noqa: E402
+check = importlib.import_module('furnish.check')
+DRAFT, U, PRE, FOLDER, SPACING = HERE/'draft', 70., 'ARGWt', 'WreckTimber', 180.
+TILE['WtSand'] = 3.; LOOKS = {**wt_stock.LOOKS, 'WtSand': dict(gloss=18, spec=.12, solid='dirt', sheet=f'{FOLDER}\\WtSand')}
+PIECES = json.loads((ROOT/'kits/core/furnish/table.json').read_text())['pieces']
+HELD = json.loads((ROOT/'kits/core/furnish/held.json').read_text())['things']
+r3 = lambda q: [round(float(v), 3) for v in q]
+MODELS, SCENES, ROOMS = {}, {}, {}          # {key: (Mesh, options)}
+
+
+def noise(x, y, seed=0):
+    g = np.random.default_rng(seed); out = 0.
+    for i, f in enumerate((.05, .11, .23, .5)):
+        for _ in range(3): a, p = g.uniform(0, 6.28, 2); out = out+.55**i*np.sin(f*(x*math.cos(a)+y*math.sin(a))*6.28*.5+p)
+    return out/3.
+
+
+class Scene:
+    def __init__(s, n, name, shore=-6., slope=.075):
+        s.n, s.name, s.o, s.shore, s.slope = n, name, np.array([n*SPACING, 0.]), shore, slope; s.rows, s.doors, s.fires, s.spaces, s.plants, s.pads, s.lights, s.solid_extra = [], [], [], [], [], [], [], []; SCENES[name] = s
+    def ground(s, x, y):
+        """The sand here, in the scene's own metres. pads: (x, y, radius, height, blend) are levelled places, holes and heaps."""
+        x, y = np.asarray(x, float), np.asarray(y, float); d = y-s.shore+2.5*np.sin(x*.045+s.n)+1.2*np.sin(x*.13+2*s.n); z = np.where(d > 0, 2.6*(1-np.exp(-d*s.slope/2.6)), -5.*(1-np.exp(d*s.slope*1.5/5.))); z = z+np.clip(d/14, 0, 1)*.30*noise(x, y, 3+s.n)+np.clip((d-34)/20, 0, 1)*(3.2+1.6*noise(x*.6, y*.6, 9+s.n))
+        for px, py, r, h, b in s.pads: k = np.clip((np.hypot(x-px, y-py)-r)/b, 0, 1); k = k*k*(3-2*k); z = z*k+h*(1-k)
+        return z
+    def z(s, x, y): return float(s.ground(x, y))
+    def put(s, key, m=None, at=(0, 0, 0), yaw=0., what='', big=False, sig='STAT', kind=None):
+        if m is not None: MODELS[key] = (m, dict(big=big, sig=sig, kind=kind))
+        at = (at[0], at[1], s.z(*at)) if len(at) == 2 else at; s.rows.append(dict(key=key, at=np.array(at, float), yaw=float(yaw), what=what or key)); return s.rows[-1]
+    def door(s, slot, key, at, yaw, room, what, out=1.3, w=1.1):
+        """A leaf hung at `at`, shut along its own +x, its outside to its own -y."""
+        c, q = math.cos(yaw), math.sin(yaw); at = np.array(at, float); mid = at+[c*w/2, q*w/2, 0]; a = mid+[q*out, -c*out, 0]; s.rows.append(dict(key=key, at=at, yaw=yaw, what=what, slot=slot, door=dict(room=room, mid=mid, arrival=a, facing=yaw+math.pi))); return a
+    def lit(s, fires, at, yaw=0., id='lamp', fixture='built in', scale=1.):
+        c, q = math.cos(yaw), math.sin(yaw)
+        for i, f in enumerate(fires): p = np.array(f['at'])*scale; s.fires.append(dict(f, id=f'{s.name}/{id}-{i+1}', at=np.array([p[0]*c-p[1]*q, p[0]*q+p[1]*c, p[2]])+np.array(at, float), fixture=fixture))
+    def fire(s, id, kind, at, **k): s.fires.append(dict(id=f'{s.name}/{id}', kind=kind, at=np.array(at, float), light=k.pop('light', kind != 'smoke'), fixture=k.pop('fixture', 'built in'), **k))
+    def plant(s, id, kind, x, y, tall, **k): s.plants.append(dict(id=f'{s.name}/{id}', kind=kind, at=np.array([x, y, s.z(x, y)]), tall=tall, **k))
+    def world(s, p): return [round((p[0]+s.o[0])*U, 1), round((p[1]+s.o[1])*U, 1), round(p[2]*U, 1)]
+
+
+def spin(a): c, s = math.cos(a), math.sin(a); return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
+
+
+def boxed(m, at=(0, 0, 0), a=0., least=.3):
+    """A mesh's collision as boxes for the furnishing check: a slanted hull becomes a row of upright slices."""
+    R, at, out = spin(a), np.asarray(at, float), [(tuple(spin(a) @ np.array(b[:3])+at), tuple(b[3:6]), spin(b[6]+a)) for b in m.boxes]
+    for h in m.hulls:
+        h = np.asarray(h, float); size = np.ptp(h, 0); climb = [abs(np.dot(h[:, i]-h[:, i].mean(), h[:, 2]-h[:, 2].mean()))/max(size[i], 1e-6) for i in (0, 1)]; k = int(climb[1] > climb[0] if max(climb) > .01 else size[1] > size[0]); n = max(1, math.ceil(size[k]/least)) if min(size[:2]) > .1 and size[2] > .2 else 1; E = np.linspace(h[:, k].min(), h[:, k].max(), n+1)
+        from scipy.spatial import ConvexHull
+        try: eq = ConvexHull(h).equations
+        except Exception: continue
+        for lo, hi in zip(E, E[1:]):
+            c = (lo+hi)/2; q = [p+(r-p)*(c-p[k])/(r[k]-p[k]) for i, p in enumerate(h) for r in h[i+1:] if (p[k]-c)*(r[k]-c) < 0]
+            if not q: continue
+            q0, q1 = np.min(q, 0), np.max(q, 0); q0[k], q1[k] = lo, hi; j = 1-k
+            for z0, z1 in [(q0[2]+(q1[2]-q0[2])*i/w, q0[2]+(q1[2]-q0[2])*(i+1)/w) for w in (max(1, math.ceil((q1[2]-q0[2])/.35)),) for i in range(w)]:          # in height too, so a round side is not a block
+                z = (z0+z1)/2; A = [(e[j], -(e[k]*c+e[2]*z+e[3])) for e in eq]; hi_ = min([v/a_ for a_, v in A if a_ > 1e-6], default=q1[j]); lo_ = max([v/a_ for a_, v in A if a_ < -1e-6], default=q0[j])
+                if hi_-lo_ < .01: continue
+                b0, b1 = np.empty(3), np.empty(3); b0[k], b1[k], b0[j], b1[j], b0[2], b1[2] = lo, hi, lo_, hi_, z0, z1; out.append((tuple(R @ ((b0+b1)/2)+at), tuple(b1-b0), R))
+    return out
+
+
+def held(name):
+    ids = [k for k, v in HELD.items() if v['name'] == name]
+    if not ids: raise KeyError(name)
+    return min(ids, key=lambda k: (not k.startswith('Skyrim.esm'), k))
+
+
+class Room:
+    """A room in its own metres. models: rows of (key, mesh, at, yaw). things: furnish.json's rows."""
+    def __init__(s, name, scene, title, about, whose, kind='home', by='', **k):
+        s.name, s.scene, s.title, s.about, s.whose, s.kind, s.by = name, scene, title, about, whose, kind, by; s.models, s.doors, s.res, s.fires, s.lights, s.zones, s.things, s.left, s.people, s.views, s.plants, s.gives, s.serves = [], [], [], [], [], [], [], [], [], {}, [], None, []; s.k = k; ROOMS[name] = s; s.arrival = None; s.floor = 0.
+    def put(s, key, m=None, at=(0, 0, 0), yaw=0., big=False, sig='STAT', kind=None, slot=None):
+        if m is not None: MODELS[key] = (m, dict(big=big, sig=sig, kind=kind))
+        s.models.append((key, np.array(at, float), float(yaw), slot))
+    def door(s, slot, key, at, yaw, partner, says, inn=1.35, w=1.1, floor=None):
+        """at, yaw as outside: the leaf's outside is its own -y, so the room is on its +y."""
+        c, q = math.cos(yaw), math.sin(yaw); at = np.array(at, float); mid = at+[c*w/2, q*w/2, 0]; a = mid+[-q*inn, c*inn, 0]
+        if floor is not None: a[2] = floor
+        turn = yaw; s.put(key, None, at, yaw, slot=slot); face = yaw; s.doors.append(dict(slot=slot, base=PRE+key, kind='entry', leaves=1, partner=partner, position=[*r3(mid), round(turn, 4)], arrival=[*r3(a), round(face, 4)], clear=[1.05, 2.0], says=says)); s.arrival = s.arrival or [*r3(a), round(face, 4)]
+    def spot(s, id, role, at, yaw, size, built=False):          # yaw: as a model turned with its front to its own -y; the record says the way it looks along +y
+        s.res.append(dict(id=id, role=role, position=[*r3(at), round((float(yaw)+2*math.pi) % math.tau-math.pi, 4)], extent=list(size), built=built))
+    def fire(s, id, kind, at, **k): s.fires.append(dict(id=id, kind=kind, at=r3(at), light=k.pop('light', kind not in ('smoke', 'shut')), fixture=k.pop('fixture', 'built in'), **k))
+    def lit(s, fires, at, yaw=0., id='lamp', scale=1.):
+        for i, f in enumerate(fires): s.fires.append(dict(f, id=f'{id}-{i+1}', at=r3(spin(yaw) @ (np.array(f['at'])*scale)+np.array(at, float)), fixture='built in'))
+    def day(s, id, at, radius=5., strength=.8, colour=(.86, .94, .90)): s.lights.append(dict(kind='daylight', id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture='the day in the window'))
+    def zone(s, z, lo, hi, head=2.4): s.zones.append(dict(zone=z, lo=r3(lo), hi=r3(hi), floor=round((hi[0]-lo[0])*(hi[1]-lo[1]), 1), headroom=head))
+    def it(s, id, piece, role, why, **k): put = {a: k.pop(a) for a in list(k) if a in ('against', 'corner', 'fills', 'at', 'on', 'hung', 'over', 'middle', 'in', 'along', 'beside', 'to', 'gap', 'side', 'faces', 'slide', 'where', 'board', 'turn', 'height', 'foot', 'head', 'back')}; put = {('in' if a == 'in' else a): v for a, v in put.items()}; s.things.append(dict(id=id, piece=piece, role=role, put=put, **{'user' if role not in ('container',) else 'owner': k.pop('who', s.whose)}, **k, why=why))
+    def lay(s, id, piece, x, y, yaw=0., why='', role='store', z=None, size=None, slack=.03, **k):
+        """A held piece on a spot of its own: its real size is reserved for it, and the row fills it."""
+        d = size or PIECES[piece]['size']; s.spot(f'at-{id}', 'berth' if role == 'bed' else 'chest' if role == 'container' else 'store', (x, y, s.floor if z is None else z), yaw, (d[0]+slack, d[1]+slack, d[2]+slack)); s.it(id, piece, role, why, fills=f'at-{id}', **k)
+    def goods(s, id, kind, items, why, amount='some', owner=None, wide=None, **put): s.things.append(dict(id=id, role='goods', put={k.rstrip('_'): v for k, v in put.items()}, **({'wide': wide} if wide else {}), goods=kind, owner=owner or s.whose, amount=amount, items=[held(n) for n in items.split('|')], why=why))
+    def free(s, id, at, why, wall=None): s.left.append(dict(id=id, at=at, **({'wall': wall} if wall else {}), why=why))
+    def solids(s): return [b for k, at, yaw, slot in s.models if not slot for b in boxed(MODELS[k][0], at, yaw)]
+    def write(s, say=True):
+        f = DRAFT/'rooms'/s.name; f.mkdir(parents=True, exist_ok=True); B = [np.array(MODELS[k][0].bounds())+at for k, at, _, _ in s.models]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0)
+        refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=[round(float(v)*U, 1) for v in at], yaw=round(-yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
+        L = fire.lights(s.fires); rec = dict(shell=s.name, slot=f'{s.scene}/{s.name}', title=s.title, turn=0, about=s.about, built=dict(by=s.by, holder=s.whose), gives=s.gives, operator=s.whose, arrival=s.arrival, doors=s.doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=s.zones, checks={}, routes={}, views=s.views, uses=[], serves=s.serves, reserves=s.res, spots=[], held=[], walls=[], windows=[], plants=s.plants, fires=s.fires, lights=s.lights, people=s.people, faults=[], refs=refs, **s.k)
+        (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left), indent=1)+'\n')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            try: check.main([str(f), '--plan', str(DRAFT/'maps'/f'plan-{s.name}.png')])
+            except SystemExit as e: print(e)
+        if say: print('==', s.name); print('\n'.join(q[:260] for q in out.getvalue().rstrip().split('\n')[:26]))
+
+
+def sand_sheet(n=1024):
+    """Beach sand, 3 m: wind ripples that fork and die, broken shell, damp in the hollows. The library's painters give rock, mud plates or plaster, none of which lies loose."""
+    from sheets import field
+    f = lambda s, a, b, k=1., **q: field.noise(s, a, b, k, shape=(n, n), **q); y = (np.arange(n)/n)[:, None]; big, mid, fine = f(61, 2, 8, 1.4), f(62, 10, 60, 1.), f(63, 150, 500, .3); r = np.sin(math.tau*(y*22+.55*big+.12*mid)); fade = field.ease(f(64, 2, 9, 1.2), -.5, .9); shell = field.ease(f(65, 90, 320, .3), 2.5, 2.9)
+    h = .006*r*fade+.007*big+.002*mid+.0006*fine+.003*shell; C = np.array((.42, .36, .265), 'f4')*(1+.10*r*fade+.08*big+.07*mid+.09*fine)[..., None]; C = field.mix(C, np.array((.70, .66, .58), 'f4'), .8*shell); return (*field.develop(C.clip(0, 1).astype('f4'), h.astype('f4'), (.10+0*h).astype('f4'), 3., 'plaster', .8), 3.)

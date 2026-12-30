@@ -1,0 +1,307 @@
+{
+ "kit": "wreck-timber",
+ "scenes": [
+  {
+   "id": "keel-beach",
+   "title": "The keel beach",
+   "peoples": [
+    "boat families"
+   ],
+   "review": true,
+   "line": "A boat family lives under the boats that it has worn out. The table is still bolted to what is now the ceiling, and a trader has a shop in a giant cask next door.",
+   "centre": [
+    0,
+    4
+   ],
+   "radius": 40,
+   "rooms": [
+    "KeelHouse",
+    "CaskShop"
+   ],
+   "start": [
+    3.2,
+    -20.0,
+    0.9,
+    0
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the jetty",
+     "eye": [
+      3.4,
+      -17,
+      2.7
+     ],
+     "look": [
+      0.5,
+      6,
+      3.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the door",
+     "eye": [
+      7.6,
+      0.2,
+      2.9
+     ],
+     "look": [
+      0.5,
+      7.0,
+      2.4
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the shop and the nets",
+     "eye": [
+      6.0,
+      3.2,
+      2.9
+     ],
+     "look": [
+      17,
+      9.0,
+      2.9
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the dunes",
+     "eye": [
+      -17,
+      25,
+      6.4
+     ],
+     "look": [
+      2,
+      6,
+      2.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the door",
+     "room": "KeelHouse",
+     "eye": [
+      1.2,
+      -2.0,
+      1.75
+     ],
+     "look": [
+      -5.5,
+      1.2,
+      1.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "to the loft",
+     "room": "KeelHouse",
+     "eye": [
+      -7.4,
+      -1.6,
+      1.8
+     ],
+     "look": [
+      4.0,
+      0.5,
+      2.3
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the shop door",
+     "room": "CaskShop",
+     "eye": [
+      2.2,
+      -0.35,
+      1.95
+     ],
+     "look": [
+      -2.6,
+      0.35,
+      1.35
+     ],
+     "lens": 15
+    }
+   ],
+   "stands_for": [
+    "acra-tiin",
+    "salaxul",
+    "olvani",
+    "natai",
+    "homestead-29-m88"
+   ],
+   "covers": []
+  },
+  {
+   "id": "freebooters-berth",
+   "title": "The freebooters' berth",
+   "peoples": [
+    "pirates and smugglers"
+   ],
+   "review": true,
+   "line": "A great ship was shored up at the water's edge and never left. Her side is opened for a drinking hall, a fence trades behind bars, and the captain of the port has the cabin in her stern.",
+   "centre": [
+    0,
+    3
+   ],
+   "radius": 42,
+   "rooms": [
+    "ShipHall"
+   ],
+   "start": [
+    -20.0,
+    8.0,
+    1.45,
+    180
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the plank street",
+     "eye": [
+      -24,
+      -12,
+      3.0
+     ],
+     "look": [
+      -2,
+      -1,
+      5.0
+     ],
+     "lens": 22
+    },
+    {
+     "name": "at the opened side",
+     "eye": [
+      7.5,
+      -15.5,
+      3.4
+     ],
+     "look": [
+      -1.5,
+      -3.5,
+      4.4
+     ],
+     "lens": 24
+    },
+    {
+     "name": "under her stern",
+     "eye": [
+      -26,
+      7,
+      2.6
+     ],
+     "look": [
+      -13,
+      -0.5,
+      6.2
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the rib house",
+     "eye": [
+      -7,
+      11.5,
+      3.5
+     ],
+     "look": [
+      6,
+      19,
+      3.6
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from her bow",
+     "eye": [
+      31,
+      -13,
+      4.0
+     ],
+     "look": [
+      6,
+      -1,
+      6.5
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the hall",
+     "room": "ShipHall",
+     "eye": [
+      -3.9,
+      -2.3,
+      2.95
+     ],
+     "look": [
+      7.5,
+      1.4,
+      2.7
+     ],
+     "lens": 16
+    },
+    {
+     "name": "towards the cabin",
+     "room": "ShipHall",
+     "eye": [
+      8.6,
+      1.2,
+      3.0
+     ],
+     "look": [
+      -7,
+      -0.2,
+      3.6
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the captain's cabin",
+     "room": "ShipHall",
+     "eye": [
+      -7.7,
+      -2.6,
+      5.45
+     ],
+     "look": [
+      -14.6,
+      1.2,
+      4.75
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the fence",
+     "room": "ShipHall",
+     "eye": [
+      -7.7,
+      1.6,
+      3.0
+     ],
+     "look": [
+      -14,
+      -0.8,
+      2.0
+     ],
+     "lens": 15
+    }
+   ],
+   "stands_for": [
+    "yulca",
+    "outlaw-camp-38-m77",
+    "mir-xal",
+    "chasepoint",
+    "aphon-belvedere",
+    "khariton",
+    "soulrest"
+   ],
+   "covers": []
+  }
+ ]
+}
