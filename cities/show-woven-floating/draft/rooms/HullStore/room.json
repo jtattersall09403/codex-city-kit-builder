@@ -260,6 +260,17 @@
    "light": true,
    "id": "lamp2",
    "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -2.5,
+    -1.35,
+    1.5
+   ],
+   "light": true,
+   "id": "lamp3",
+   "fixture": "built in"
   }
  ],
  "lights": [],
@@ -297,7 +308,7 @@
   }
  ],
  "cost": {
-  "triangles": 23964,
+  "triangles": 24764,
   "draws": 5,
   "placed": 2,
   "models": 2,

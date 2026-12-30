@@ -41,6 +41,9 @@ def room(people, kind, name):
             for k in ("piece", "lot"):
                 if isinstance(row.get(k), list):
                     row[k] = str(g.choice(row[k]))
+            if isinstance(row.get("what"), list):           # one word for a line or a blanket, two or three for a rail
+                k = int(g.integers(2, 4)) if row["made"].endswith("pegs") else 1
+                row["what"] = [str(q) for q in g.permutation(row["what"])[:k]]
             if isinstance(row.get("count"), list):
                 row["count"] = int(g.integers(row["count"][0], row["count"][1]+1))
             if isinstance(row.get("age"), list):

@@ -35,6 +35,21 @@ G = {                                                       # groups: what stand
     "moored boats": g("moored boats", dict(made="afloat.boat", count=[1, 3], age=[.1, .7]), dict(made="afloat.moor", count=[1, 2])), "lamps on the water": g("lamps on the water", dict(made="fittings.float_lamp", count=[2, 4], stands="10 m apart, where a boat turns")), "under the floor": g("under the floor", dict(made="afloat.under"), dict(made="afloat.hung_net", count=[2, 5])),
     "smoke pots": g("smoke pots", dict(made="show: smoke_pot", count=[2, 3], stands="in a line, 5 m apart: a lane no fly crosses")), "hides out": g("hides out", dict(made="show: hide_frame", count=[1, 2]), dict(piece="hide frame")), "gardens": g("gardens", dict(made="afloat.bed", count=[1, 4]), dict(made="afloat.plank")),
 }
+G.update({                                                  # what makes a room somebody's: kits/woven-reed/lived.py
+    "gear on pegs": g("gear on pegs", dict(made="lived.pegs", what=["coil", "bag", "teeth", "gourd", "net", "shell", "creel"], stands="on a wall between two ribs, 1.6 to 1.8 m up, clear of the windows", count=[1, 3])),
+    "catch on a line": g("catch on a line", dict(made="lived.line", what=["fish", "herb", "both"], stands="from wall to wall over the beds, 2.1 m up or more", count=[1, 3])),
+    "net in a swag": g("net in a swag", dict(made="lived.swag", stands="from two pegs under the roof", count=[1, 2])),
+    "sheets drying": g("sheets drying", dict(made="lived.line", what=["leaves"], stands="by the window"), dict(made="lived.scrolls", stands="below it"), dict(made="lived.spatter", stands="on the floor between")),
+    "raft being painted": g("raft being painted", dict(made="lived.trestle", lot="colour", amount="some"), dict(made="lived.spatter", stands="round it"), dict(piece=["tall jar", "wide jar"], stands="at its end")),
+    "masks": g("masks", dict(made="lived.mask", count=[3, 7], stands="in a loose row where a stair or a door passes them")),
+    "hide in the making": g("hide in the making", dict(made="lived.scraped", stands="against the wall by the light"), dict(made="lived.rolls", some=.6, stands="on the floor beside it")),
+    "hide on the wall": g("hide on the wall", dict(made="lived.on_wall", stands="where the first look from the door falls")),
+    "fish over smoke": g("fish over smoke", dict(made="lived.smoker", fire="smoke", stands="under the smoke hole or by a wall")),
+    "waste shell": g("waste shell", dict(made="lived.shell_heap", count=[1, 2], stands="under the bench it fell from"), dict(made="lived.clams", count=[2, 4], stands="in the water")),
+    "loose reed": g("loose reed", dict(made="lived.litter", stands="over the whole floor, thick along the walls, none under what stands")),
+})
+for k in ("bed by the wall", "bunk between ribs"):
+    G[k]["rows"].insert(1, dict(made="lived.blanket", what=["teal", "red", "ochre", "bark"], stands="over its foot"))
 P = {
     "three-waters": dict(kit="floating", colours=["straw gold where it is new", "grey where it is old", "white shell", "one dyed cloth to a mast, red or ochre"], never=["stone", "a chair", "a painted wall"],
         habits=["They sit on the floor or on bundles, and eat from tables a hand and a half high.", "Beds and benches stand along the walls and the middle stays open.", "A well is in the floor of every hall and by every door, with a creel or a lid beside it.", "Each family hangs its own weaving where it sits.", "Lamps hang low, and on the water lower still."],
@@ -50,6 +65,15 @@ P = {
         rooms={"hall": (["hearth", "bunk between ribs", "skull"], ["skinning bench", "counter of salves", "hung shelf", "bone strings", "stores", "smoke overhead", "low meal"], [4, 6]), "home": (["bed by the wall", "low meal"], ["stores", "bone strings", "skinning bench", "water by the door", "hammock"], [2, 3]), "gallery": (["bunk between ribs", "skinning bench"], ["stores", "hearth", "smoke overhead", "bone strings"], [2, 3]),
                "yard": (["meat", "smoke pots", "hearth"], ["hides out", "drying yard", "skull", "moored boats", "reed for the next laying"], [3, 4])}),
 }
+
+MORE = {"three-waters": dict(hall=["catch on a line", "net in a swag"], home=["gear on pegs", "catch on a line", "net in a swag", "fish over smoke"], inn=["gear on pegs", "catch on a line"], shop=["gear on pegs"], workshop=["waste shell", "gear on pegs", "net in a swag"]),
+        "agaceph": dict(library=["sheets drying"], home=["sheets drying", "masks", "gear on pegs"], hall=["raft being painted", "masks", "sheets drying"], shop=["sheets drying"]),
+        "tumnatu": dict(hall=["gear on pegs", "catch on a line", "hide in the making", "hide on the wall"], home=["gear on pegs", "catch on a line", "hide in the making", "hide on the wall"])}
+for n, R in MORE.items():
+    for r, q in R.items():
+        if r in P[n]["rooms"]:
+            a, c, (lo, hi) = P[n]["rooms"][r]
+            P[n]["rooms"][r] = ([*a, "loose reed"], [*c, *q], [lo+1, hi+min(2, len(q))])
 
 
 def main():

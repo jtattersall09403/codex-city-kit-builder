@@ -52,11 +52,11 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
     T = np.array([0, .10, .22, .36, .50, .66, .82, .94, 1.])
     W = np.array([.17, .27, .33, .29, .200, .150, .140, .135, .04])*l
     H = np.array([.15, .235, .265, .235, .165, .125, .112, .092, .03])*l
-    n = 26
+    n = 26 if l > 1.5 else 14
     hump = lambda x, c, w: math.exp(-((x-c)/w)**2)
     hole = lambda x, c, w: math.exp(-((x-c)/w)**4)
     for low in (False, True):
-        t = np.linspace(0, 1, 30) if not low else np.linspace(.08, 1, 13)
+        t = np.linspace(0, 1, 30 if l > 1.5 else 16) if not low else np.linspace(.08, 1, 13)
         w = np.interp(t, T, W)*(1. if not low else .86)
         h = np.interp(t, T, H)*(1. if not low else .40)
         rows, uv, col = [], [], []
@@ -67,7 +67,7 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
             ring = []
             for j in range(n+1):
                 a = math.pi*j/n
-                c, s = math.cos(a), math.sin(a)
+                c, s = math.cos(a), max(0., math.sin(a))
                 k = math.copysign(abs(c)**.8, c)
                 e = abs(c)
                 z, o, dark = s**.85*h[i], 0., .9+.10*math.sin(q*30+j)*math.sin(j*1.7)
@@ -98,7 +98,7 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
             for i in range(len(t)-1):
                 q = [G[i, j], G[i+1, j], inner[i+1, j], inner[i, j]]
                 craft._quad(m, P.skin.mat, q, [(i*.1, P.skin.v("bone", .2)), (i*.1+.1, P.skin.v("bone", .2)), (i*.1+.1, P.skin.v("bone", .3)), (i*.1, P.skin.v("bone", .3))], BONE*.7, [Z*(1 if low else -1)]*4)
-                if teeth and (i > 11 and i % 2 or low and i > 3):
+                if teeth and (i > (11 if l > 1.5 else 6) and i % 2 or low and i > 3):
                     for r in (.5,):
                         p = G[i, j]*(1-r)+G[i+1, j]*r
                         d = Z*(1 if low else -1)*l*g.uniform(.040, .075)*(1.7 if (i//2) % 4 == 1 else .8)

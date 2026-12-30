@@ -26,7 +26,8 @@
      "always": [
       "great hearth",
       "well",
-      "water by the door"
+      "water by the door",
+      "loose reed"
      ],
      "choose": [
       "wall of baskets",
@@ -36,17 +37,20 @@
       "hung shelf",
       "stores",
       "long meal",
-      "music"
+      "music",
+      "catch on a line",
+      "net in a swag"
      ],
      "of": [
-      5,
-      7
+      6,
+      9
      ]
     },
     "home": {
      "always": [
       "low meal",
-      "bed by the wall"
+      "bed by the wall",
+      "loose reed"
      ],
      "choose": [
       "hearth",
@@ -56,18 +60,23 @@
       "strings",
       "well",
       "wall of baskets",
-      "water by the door"
+      "water by the door",
+      "gear on pegs",
+      "catch on a line",
+      "net in a swag",
+      "fish over smoke"
      ],
      "of": [
-      3,
-      5
+      4,
+      7
      ]
     },
     "inn": {
      "always": [
       "great hearth",
       "bunk between ribs",
-      "counter of food"
+      "counter of food",
+      "loose reed"
      ],
      "choose": [
       "low meal",
@@ -75,45 +84,53 @@
       "smoke overhead",
       "hammock",
       "ring of shelves",
-      "great lamp"
+      "great lamp",
+      "gear on pegs",
+      "catch on a line"
      ],
      "of": [
-      3,
-      4
+      4,
+      6
      ]
     },
     "shop": {
      "always": [
       "dart bench",
-      "stores"
+      "stores",
+      "loose reed"
      ],
      "choose": [
       "hung shelf",
       "strings",
       "nets on the wall",
       "water by the door",
-      "low meal"
+      "low meal",
+      "gear on pegs"
      ],
      "of": [
-      2,
-      3
+      3,
+      4
      ]
     },
     "workshop": {
      "always": [
       "jeweller's bench",
-      "ledge and water"
+      "ledge and water",
+      "loose reed"
      ],
      "choose": [
       "hung shelf",
       "strings",
       "bed by the wall",
       "stores",
-      "reader's place"
+      "reader's place",
+      "waste shell",
+      "gear on pegs",
+      "net in a swag"
      ],
      "of": [
-      2,
-      3
+      3,
+      5
      ]
     },
     "cook-house": {
@@ -201,42 +218,49 @@
     "library": {
      "always": [
       "round shelves",
-      "reader's place"
+      "reader's place",
+      "loose reed"
      ],
      "choose": [
       "bell strings",
       "water by the door",
       "stores",
-      "painted screen"
+      "painted screen",
+      "sheets drying"
      ],
      "of": [
-      2,
-      3
+      3,
+      4
      ]
     },
     "home": {
      "always": [
       "painted screen",
       "bed by the wall",
-      "low meal"
+      "low meal",
+      "loose reed"
      ],
      "choose": [
       "round shelves",
       "bell strings",
       "hung shelf",
       "paint bench",
-      "stores"
+      "stores",
+      "sheets drying",
+      "masks",
+      "gear on pegs"
      ],
      "of": [
-      2,
-      4
+      3,
+      6
      ]
     },
     "hall": {
      "always": [
       "hearth",
       "rafts of the dead",
-      "paint bench"
+      "paint bench",
+      "loose reed"
      ],
      "choose": [
       "ring of shelves",
@@ -244,27 +268,32 @@
       "painted screen",
       "stores",
       "bed by the wall",
-      "low meal"
+      "low meal",
+      "raft being painted",
+      "masks",
+      "sheets drying"
      ],
      "of": [
-      3,
-      5
+      4,
+      7
      ]
     },
     "shop": {
      "always": [
       "painted screen",
-      "round shelves"
+      "round shelves",
+      "loose reed"
      ],
      "choose": [
       "reader's place",
       "bell strings",
       "low meal",
-      "stores"
+      "stores",
+      "sheets drying"
      ],
      "of": [
-      2,
-      3
+      3,
+      4
      ]
     },
     "landing": {
@@ -293,6 +322,16 @@
    "rows": [
     {
      "made": "fittings.berth"
+    },
+    {
+     "made": "lived.blanket",
+     "what": [
+      "teal",
+      "red",
+      "ochre",
+      "bark"
+     ],
+     "stands": "over its foot"
     },
     {
      "piece": "small lidded basket",
@@ -330,9 +369,37 @@
      "width": 0.84
     },
     {
+     "made": "lived.blanket",
+     "what": [
+      "teal",
+      "red",
+      "ochre",
+      "bark"
+     ],
+     "stands": "over its foot"
+    },
+    {
      "made": "fittings.curtain",
      "stands": "across the room past the last bunk",
      "some": 0.5
+    }
+   ]
+  },
+  "catch on a line": {
+   "group": "catch on a line",
+   "rows": [
+    {
+     "made": "lived.line",
+     "what": [
+      "fish",
+      "herb",
+      "both"
+     ],
+     "stands": "from wall to wall over the beds, 2.1 m up or more",
+     "count": [
+      1,
+      3
+     ]
     }
    ]
   },
@@ -396,6 +463,16 @@
     }
    ]
   },
+  "fish over smoke": {
+   "group": "fish over smoke",
+   "rows": [
+    {
+     "made": "lived.smoker",
+     "fire": "smoke",
+     "stands": "under the smoke hole or by a wall"
+    }
+   ]
+  },
   "gardens": {
    "group": "gardens",
    "rows": [
@@ -408,6 +485,28 @@
     },
     {
      "made": "afloat.plank"
+    }
+   ]
+  },
+  "gear on pegs": {
+   "group": "gear on pegs",
+   "rows": [
+    {
+     "made": "lived.pegs",
+     "what": [
+      "coil",
+      "bag",
+      "teeth",
+      "gourd",
+      "net",
+      "shell",
+      "creel"
+     ],
+     "stands": "on a wall between two ribs, 1.6 to 1.8 m up, clear of the windows",
+     "count": [
+      1,
+      3
+     ]
     }
    ]
   },
@@ -538,6 +637,15 @@
     }
    ]
   },
+  "loose reed": {
+   "group": "loose reed",
+   "rows": [
+    {
+     "made": "lived.litter",
+     "stands": "over the whole floor, thick along the walls, none under what stands"
+    }
+   ]
+  },
   "low meal": {
    "group": "low meal",
    "rows": [
@@ -550,6 +658,19 @@
     {
      "piece": "small rug",
      "stands": "one side of it"
+    }
+   ]
+  },
+  "masks": {
+   "group": "masks",
+   "rows": [
+    {
+     "made": "lived.mask",
+     "count": [
+      3,
+      7
+     ],
+     "stands": "in a loose row where a stair or a door passes them"
     }
    ]
   },
@@ -608,6 +729,19 @@
     }
    ]
   },
+  "net in a swag": {
+   "group": "net in a swag",
+   "rows": [
+    {
+     "made": "lived.swag",
+     "stands": "from two pegs under the roof",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
   "nets on the wall": {
    "group": "nets on the wall",
    "rows": [
@@ -648,6 +782,27 @@
     {
      "made": "paint.panel",
      "stands": "1 m off a wall, a bed or a store behind it"
+    }
+   ]
+  },
+  "raft being painted": {
+   "group": "raft being painted",
+   "rows": [
+    {
+     "made": "lived.trestle",
+     "lot": "colour",
+     "amount": "some"
+    },
+    {
+     "made": "lived.spatter",
+     "stands": "round it"
+    },
+    {
+     "piece": [
+      "tall jar",
+      "wide jar"
+     ],
+     "stands": "at its end"
     }
    ]
   },
@@ -724,6 +879,26 @@
       "curios"
      ],
      "amount": "full"
+    }
+   ]
+  },
+  "sheets drying": {
+   "group": "sheets drying",
+   "rows": [
+    {
+     "made": "lived.line",
+     "what": [
+      "leaves"
+     ],
+     "stands": "by the window"
+    },
+    {
+     "made": "lived.scrolls",
+     "stands": "below it"
+    },
+    {
+     "made": "lived.spatter",
+     "stands": "on the floor between"
     }
    ]
   },
@@ -839,6 +1014,27 @@
     }
    ],
    "stands": "0.5 m apart on one wall"
+  },
+  "waste shell": {
+   "group": "waste shell",
+   "rows": [
+    {
+     "made": "lived.shell_heap",
+     "count": [
+      1,
+      2
+     ],
+     "stands": "under the bench it fell from"
+    },
+    {
+     "made": "lived.clams",
+     "count": [
+      2,
+      4
+     ],
+     "stands": "in the water"
+    }
+   ]
   },
   "water by the door": {
    "group": "water by the door",

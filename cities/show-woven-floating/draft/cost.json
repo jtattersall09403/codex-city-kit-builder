@@ -443,7 +443,7 @@
 "radius": 181.8
 },
 "ARGWfBoneHeap": {
-"triangles": 2964,
+"triangles": 3204,
 "sheets": [
 "WrSkin"
 ],
@@ -968,7 +968,7 @@
 "kind": "room"
 },
 "ARGWfHullStore": {
-"triangles": 23964,
+"triangles": 24764,
 "sheets": [
 "WrFibre",
 "WrLit",
@@ -2035,7 +2035,7 @@
 "big": true
 },
 "ARGWfRibHall": {
-"triangles": 66988,
+"triangles": 67228,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -2384,16 +2384,16 @@
 "big": true
 },
 "ARGWfSkull": {
-"triangles": 2352,
+"triangles": 5640,
 "sheets": [
 "WrSkin"
 ],
 "middle": [
 0.0,
 90.0,
-52.5
+52.0
 ],
-"radius": 188.1,
+"radius": 188.3,
 "big": true
 },
 "ARGWfSleeve": {

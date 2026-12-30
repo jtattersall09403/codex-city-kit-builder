@@ -25,7 +25,8 @@
      "always": [
       "hearth",
       "bunk between ribs",
-      "skull"
+      "skull",
+      "loose reed"
      ],
      "choose": [
       "skinning bench",
@@ -34,28 +35,37 @@
       "bone strings",
       "stores",
       "smoke overhead",
-      "low meal"
+      "low meal",
+      "gear on pegs",
+      "catch on a line",
+      "hide in the making",
+      "hide on the wall"
      ],
      "of": [
-      4,
-      6
+      5,
+      8
      ]
     },
     "home": {
      "always": [
       "bed by the wall",
-      "low meal"
+      "low meal",
+      "loose reed"
      ],
      "choose": [
       "stores",
       "bone strings",
       "skinning bench",
       "water by the door",
-      "hammock"
+      "hammock",
+      "gear on pegs",
+      "catch on a line",
+      "hide in the making",
+      "hide on the wall"
      ],
      "of": [
-      2,
-      3
+      3,
+      5
      ]
     },
     "gallery": {
@@ -103,6 +113,16 @@
      "made": "fittings.berth"
     },
     {
+     "made": "lived.blanket",
+     "what": [
+      "teal",
+      "red",
+      "ochre",
+      "bark"
+     ],
+     "stands": "over its foot"
+    },
+    {
      "piece": "small lidded basket",
      "stands": "at its foot"
     }
@@ -125,9 +145,37 @@
      "width": 0.84
     },
     {
+     "made": "lived.blanket",
+     "what": [
+      "teal",
+      "red",
+      "ochre",
+      "bark"
+     ],
+     "stands": "over its foot"
+    },
+    {
      "made": "fittings.curtain",
      "stands": "across the room past the last bunk",
      "some": 0.5
+    }
+   ]
+  },
+  "catch on a line": {
+   "group": "catch on a line",
+   "rows": [
+    {
+     "made": "lived.line",
+     "what": [
+      "fish",
+      "herb",
+      "both"
+     ],
+     "stands": "from wall to wall over the beds, 2.1 m up or more",
+     "count": [
+      1,
+      3
+     ]
     }
    ]
   },
@@ -174,6 +222,28 @@
     }
    ]
   },
+  "gear on pegs": {
+   "group": "gear on pegs",
+   "rows": [
+    {
+     "made": "lived.pegs",
+     "what": [
+      "coil",
+      "bag",
+      "teeth",
+      "gourd",
+      "net",
+      "shell",
+      "creel"
+     ],
+     "stands": "on a wall between two ribs, 1.6 to 1.8 m up, clear of the windows",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
   "hammock": {
    "group": "hammock",
    "rows": [
@@ -201,6 +271,29 @@
       3
      ],
      "stands": "round it, 1.7 m off"
+    }
+   ]
+  },
+  "hide in the making": {
+   "group": "hide in the making",
+   "rows": [
+    {
+     "made": "lived.scraped",
+     "stands": "against the wall by the light"
+    },
+    {
+     "made": "lived.rolls",
+     "some": 0.6,
+     "stands": "on the floor beside it"
+    }
+   ]
+  },
+  "hide on the wall": {
+   "group": "hide on the wall",
+   "rows": [
+    {
+     "made": "lived.on_wall",
+     "stands": "where the first look from the door falls"
     }
    ]
   },
@@ -232,6 +325,15 @@
       "dry food"
      ],
      "amount": "some"
+    }
+   ]
+  },
+  "loose reed": {
+   "group": "loose reed",
+   "rows": [
+    {
+     "made": "lived.litter",
+     "stands": "over the whole floor, thick along the walls, none under what stands"
     }
    ]
   },
