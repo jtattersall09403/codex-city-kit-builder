@@ -81,7 +81,7 @@ def channel(path, wide, deep, name, speed=None, colour='clear', white=1.):
 def chute(path, wide, deep, name, colour='clear', speed=None):
     """Water down a slope steeper than 1 in 6: it quickens from a channel's speed to a fall's. End it over a basin or on a channel's head."""
     L = smooth(path, .3, .35); lo, hi = speed or (SPEED['channel'][1], SPEED['chute'][1]); fell = np.maximum.accumulate(L[0, 2]-L[:, 2]); q = lo+(hi-lo)*np.sqrt(np.clip(fell/max(fell[-1], .01), 0, 1)); w = wide+.10; tile = 2.2
-    S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'whitefall', (.50, .66, .78, .80), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
+    S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'whitefall', (.50, .66, .78, .80), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q*1.22, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
     c = Own('chute', name, S, wide=wide, deep=deep, over=.18); c.line = L; c.rows[0].update(type='creek flow', heading=round(math.degrees(math.atan2(L[-1, 0]-L[0, 0], L[-1, 1]-L[0, 1])) % 360, 1)); return c
 
 
@@ -93,7 +93,7 @@ def wet_wall(path, wide, name, out=(0, -1, 0), colour='clear', speed=None):
 
 def sap(path, wide, name, out=(0, 0, 1), speed=None, thick=.10):
     """Thick sap that runs, on a floor in a groove (out up) or down a root (out the way its face looks): slow, whole, rounded, its glow in itself. A pool of it is the Hist's sap plane, not this."""
-    L = smooth(path, .25, .3); v = speed or SPEED['sap'][1]; w = np.atleast_1d(wide); S = [sheet('sap', L, w, v, 1.4, 'sap', (0, .9, 1, 1, 1, 1, 1, 1, 1, .9, 0), 7, up=out, lift=-.04, bow=thick+.03, edge=0., drift=None, colour='sap'), sheet('light', L, w*.7, v*1.0, .9, 'glint', (0, .5, .5, 0), 5, up=out, lift=.004, bow=thick, order=1, shift=(.4, .2), drift=None, colour='sap')]
+    L = smooth(path, .25, .3); v = speed or SPEED['sap'][1]; w = np.atleast_1d(wide); k = max(4, int(np.linalg.norm(np.diff(L, axis=0), axis=1).sum()/.3)); S = [sheet('sap', L, w, v, 1.4, 'sap', (0, .9, *[1]*k, .9, 0), 7, up=out, lift=-.04, bow=thick+.03, edge=0., drift=None, colour='sap'), sheet('light', L, w*.7, v*1.0, .9, 'glint', (0, .5, .5, 0), 5, up=out, lift=.004, bow=thick, order=1, shift=(.4, .2), drift=None, colour='sap')]
     return Own('sap', name, S, wide=float(w.max()), thick=thick)
 
 

@@ -321,10 +321,10 @@ def lattices(r):
         elif s.get('outline'):
             O = _arr(s['outline'])[::-1]*k; turns = abs(O[1][1]-O[1][2]) < .1*k*70/7; top = np.array([hi[2], O[0, 1], O[0, 2], max(O[0, 4], hi[1]*.98), max(O[0, 4], hi[1]*.98)])
             if q['kind'] in ('fall', 'leak', 'spout') and not turns and hi[2] > O[0, 0]: O = np.vstack([top, O])
-            m = max(9, min(33, int(abs(O[-1, 0]-O[0, 0])/.5)+2)); t = np.linspace(0, 1, m)**1.25; Z = O[0, 0]+(O[-1, 0]-O[0, 0])*t; Z = np.unique(np.r_[Z, O[:, 0]])[::-1]; G = np.array([PchipInterpolator(O[::-1, 0], O[::-1, j])(Z) for j in range(1, 5)]).T; X = np.linspace(-1, 1, cu)
+            m = max(9, min(33, int(abs(O[-1, 0]-O[0, 0])/.5)+2)); t = np.linspace(0, 1, m)**1.25; Z = O[0, 0]+(O[-1, 0]-O[0, 0])*t; Z = np.unique(np.r_[Z, O[:, 0], [z for z in O[0, 0]-_arr([.03, .08, .15, .25, .38]) if z > O[-1, 0]]])[::-1]; G = np.array([PchipInterpolator(O[::-1, 0], O[::-1, j])(Z) for j in range(1, 5)]).T; X = np.linspace(-1, 1, cu)
             if turns: wide = (G[:, 3]-G[:, 2])/2; P = np.stack([np.outer(wide, X)*.5+G[:, :1], np.broadcast_to(((G[:, 2]+G[:, 3])/2)[:, None], (len(Z), cu)), np.broadcast_to(Z[:, None], (len(Z), cu))], -1); base['look'] = 'turns'
-            else: w = np.clip((O[0, 0]-Z)/.6, 0, 1)[:, None]; bulge = 1-w*X**2*(1 if n else .55); x = G[:, :1]+(G[:, 1]-G[:, 0])[:, None]*(X+1)/2; y = G[:, 3:4]+(G[:, 2]-G[:, 3])[:, None]*bulge; P = np.stack([x, y, np.broadcast_to(Z[:, None], x.shape)], -1)
-            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = np.cos(X*math.pi/2)**.8; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, .86, 1], [0, a[0]+.05, max(a[1], .8*a[0] if q['kind'] == 'spout' else 0), .75*a[1]+.25*low, low])[:, None]*np.where((O[0, 0]-Z)[:, None] < .35, np.minimum(1, e*3), e)/max(max(a), .3)*.9*(1.25 if q['kind'] == 'spout' else 1)
+            else: G[:, 2] = (G[:, 2]+G[:, 3])/2+(G[:, 2]-G[:, 3])/2*np.clip((O[0, 0]-Z)/.5, 0, 1); w = np.clip((O[0, 0]-Z)/.6, 0, 1)[:, None]; bulge = 1-w*X**2*(1 if n else .55); x = G[:, :1]+(G[:, 1]-G[:, 0])[:, None]*(X+1)/2; y = G[:, 3:4]+(G[:, 2]-G[:, 3])[:, None]*bulge; P = np.stack([x, y, np.broadcast_to(Z[:, None], x.shape)], -1)
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = np.cos(X*math.pi/2)**.8; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, .86, 1], [0, a[0]+.05, max(a[1], .8*a[0] if q['kind'] == 'spout' else 0), .75*a[1]+.25*low, low])[:, None]*np.where((O[0, 0]-Z)[:, None] < .35, np.minimum(1, e*1.7), e)/max(max(a), .3)*.9*(1.25 if q['kind'] == 'spout' else 1)
         else: continue
         F = F*min(1., max(a)/.5) if flat else F
         if flat and q['kind'] in ('ring', 'boil') and s['look'] == 'white': base['look'] = 'ripple'; base['size'] = float(half[:2].mean())
@@ -362,14 +362,18 @@ def drawn(rows, still=()):
             if q.get('size'): w['size'] = round(q['size'], 3); w['mid'] = P.reshape(-1, 3).mean(0)[:2].round(3).tolist()
             if q.get('colour') or r.get('tint'): w['colour'] = q.get('colour') or list(COLOUR[r['tint']])
             if falls and r.get('level') is not None: w['level'] = r['level']
+            if r.get('rides'): w['rise'] = r['rides']
             k = next((x.get('stretch') for x in HELD.get(r.get('piece'), {}).get('sheets', []) if q['name'].endswith(':'+x['name'])), None)
             if k: w['stretch'] = [round(max(x[1] for x in k)-1, 4), k[-1][0]]
             S.append(w)
         for d in [dict(d, **({'colour': list(COLOUR[r['tint']])} if r.get('tint') not in (None, 'sap') else {})) for d in drops(r)]: D.append(dict(d, at=(R @ _arr(d['at'])+at).round(3).tolist(), cs=[round(c, 4), round(s, 4)], level=r.get('level')) if r.get('level') is not None else dict(d, at=(R @ _arr(d['at'])+at).round(3).tolist(), cs=[round(c, 4), round(s, 4)]))
-        if kind == 'drop ring': D.append(dict(at=(at+[0, 0, .015]).round(3).tolist(), half=[round(79*r['scale']/U, 3)]*2, pulse=1.667, kind='ring'))
+        if kind == 'drop ring' and not r.get('rides'): D.append(dict(at=(at+[0, 0, .015]).round(3).tolist(), half=[round(79*r['scale']/U, 3)]*2, pulse=1.667, kind='ring'))
+    for e in [e for e in D if e.get('pulse')]:                 # each drop of a drip draws its own ring, where and when it lands
+        d = next((d for d in D if d['kind'] == 'drip' and math.dist(d['at'][:2], e['at'][:2]) < .3 and 0 < d['at'][2]-e['at'][2] < .5*d['pull']*d['life']**2), None)
+        if d: e['drip'] = {k: d[k] for k in ('at', 'half', 'round', 'rate', 'life', 'pull', 'most', 'cs', 'speed', 'kind')}
     for q in [q for q in still if 'low' in q]:                 # what falls into water that rises ends at its level of the moment
         P = _arr(q['outline']); lo, hi = P.min(0), P.max(0)
-        for w in S+D: c = _arr(w['p']).reshape(-1, 3)[-1] if 'p' in w else _arr(w['at']); w.update({'over': [q['low'], round(q['high']-q['low'], 3), q['seconds']]} if 'rise' not in w and (c[:2] > lo-.05).all() and (c[:2] < hi+.05).all() and w.get('kind') != 'ring' else {})
+        for w in S+D: c = _arr(w['p']).reshape(-1, 3)[-1] if 'p' in w else _arr(w['at']); w.update({'over': [q['low'], round(q['high']-q['low'], 3), q['seconds']]} if 'rise' not in w and not w.get('rides') and (c[:2] > lo-.05).all() and (c[:2] < hi+.05).all() and w.get('kind') != 'ring' else {})
     return dict(sheets=S, drops=D)
 
 
