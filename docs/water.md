@@ -39,7 +39,7 @@ A fall under two metres is at least a metre wide, and one of three to five metre
 The words of `f.hole`, in metres from the lip at (0, 0, 0):
 
 - **`notch`** is the opening. It is a little narrower than the sheet, so that the sheet's two edges end inside your cheeks. **`cheek`** is how far the cheeks stand forward of the wall, **`over`** how high they stand over the lip, **`reach`** how far back the sill is flat. A lip without cheeks shows the bare edge of the sheet.
-- **`sill`** is the top of the stone under the water, just below the lip. Under a wide fall the river above stands **`feed`** metres over the lip, so the sheet begins under it.
+- **`sill`** is the top of the stone under the water, just below the lip. The water that feeds it stands **`feed`** metres over the lip (0.5 for a wide fall, about 0.1 for a thin one): lay the channel's surface at that height, right up to the lip, so that the sheet rises out of it. A fall that starts lower shows its cut top.
 - **`wall`** is where the wall below the lip stands: this far behind it. Nothing of yours may be nearer the water than `keep`, the sheet's left, right, front and back at each height. For a way behind the water leave 1.2 m more.
 - **`under`** is how far the foot goes under the water. It is always less than your depth. If you make the basin shallower later, ask again: a foot that comes out under the floor hangs in the room below.
 - **`basin`** is the least pool. A wider one is better: the rings then have room.
@@ -50,7 +50,7 @@ More than one: `water.curtain(drop, deep, wide)` for a wall of water, `water.tie
 
 | Kind | Call | What your stone gives it |
 |---|---|---|
-| Trickle from a crack, a pipe, a gutter | `water.leak(drop)` | a mouth 0.4 to 0.9 wide. It may end in the air |
+| Trickle from a crack, a pipe, a gutter | `water.leak(drop)` | a mouth 0.4 to 0.9 wide that stands 0.3 out of the wall, and a small basin or a drain where it lands. `floor=True` makes a puddle, which reads worse |
 | Drip | `water.drip(drop, wet, wide)` | clear air under it. It says how far its drops live: usually 5.8 m |
 | Spout, a stone mouth | `water.spout(drop, deep)` | a mouth of `mouth`, the origin 0.1 m inside it, 0.3 to 5 m of drop for the light one |
 | Channel, runnel, ditch | `water_own.channel(path, wide, deep, name)` | `c.trough(stone)`: a bed and two sides, falling 1 in 6 at most. Coping is yours |
@@ -62,7 +62,7 @@ More than one: `water.curtain(drop, deep, wide)` for a wall of water, `water.tie
 | Flooded room | `water.flooded(outline, floor, level, ceiling)` | see below |
 | Water that rises or drains | `water.rising(outline, floor, low, high, seconds)` | walls watertight up to the high level, and a way out at both |
 
-A sluice gate, a weir's boards and a pipe are yours. The water at them is a chute, a curtain of low falls or a spout. A run of water is joined end to end: channel, lip, fall, basin, next channel. The worked example is `cities/show-water/scene.py`: a great fall with its race and sluice, two runs that step down a terrace, and a hall with a cistern, a dive and a tank that fills.
+A sluice gate, a weir's boards and a pipe are yours. The water at them is a chute, a curtain of low falls or a spout. A run of water is joined end to end: channel, lip, fall, basin, next channel. Where a level race turns into a slope, make both with one `chute` line: two sheets show their joint. A tank or a pool has something that fills it, in sight. The worked example is `cities/show-water/scene.py`: a great fall with its race and sluice, two runs that step down a terrace, and a hall with a cistern, a dive and a tank that fills.
 
 ## Still water, and what makes it wet
 

@@ -11,6 +11,8 @@ Decisions with their reasons. What a builder needs is in [docs/water.md](../../w
 - **0 and T in a strip** are taken with every sheet at the end of its own loop, because sheets in one view have loops of different lengths. Then the two pictures must be the same, and are.
 - **The scene** stands on the xanmeer kit's stone and the root kit's root, read at one commit of each lane's branch by `cities/show-water/kits.py`, since neither is on main yet.
 
+- **Four sittings of readers over the strips.** None ever saw a jump, a wrong direction or an unknown substance twice. What they refused led to rules, now in the page and the code: a fall rises out of its feeding water, a trickle lands in a basin, race and sluice are one sheet, a wide foot has spray along all of it, foam drifts from where the water lands, a film darkens its wall. The third and fourth were told not to count colour and shine, as the owner ruled for the explorer.
+
 ## Left at 90
 
 - The quarry's face is one straight wall with square ends.
