@@ -73,7 +73,7 @@ def sheets(which):
     from sheets import cliff, field
     grounds()
     for k in which or ['cover', *countries.SHEETS]:
-        t = time.time(); field.save(MAPS, k, *(cliff.cover() if k == 'cover' else countries.SHEETS[k]() if callable(countries.SHEETS[k]) else cliff.face(countries.SHEETS[k]))); shutil.move(MAPS / f'{k}_d.png', MAPS / f'{k}.png'); print(k, round(time.time() - t, 1), 's')
+        t = time.time(); field.save(MAPS, k, *(cliff.cover() if k == 'cover' else countries.SHEETS[k]() if callable(countries.SHEETS[k]) else cliff.face(countries.SHEETS[k])), under=False); shutil.move(MAPS / f'{k}_d.png', MAPS / f'{k}.png'); print(k, round(time.time() - t, 1), 's')
 
 
 def skins(): return {**{k: SKIN for k in countries.SHEETS}, **dict.fromkeys(('cover', 'covered'), (4., (.3, .4, .15), 20, .15))}

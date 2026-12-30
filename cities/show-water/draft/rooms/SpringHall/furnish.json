@@ -1,0 +1,412 @@
+{
+ "room": "SpringHall",
+ "kind": "works",
+ "things": [
+  {
+   "id": "jar-1",
+   "piece": "great urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.04
+   },
+   "why": "filled and left to be fetched when it is cooler",
+   "pose": [
+    13.424,
+    0.726,
+    0.0,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"
+  },
+  {
+   "id": "jar-2",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.135
+   },
+   "why": "the same household's second jar",
+   "pose": [
+    12.334,
+    0.494,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "basket",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.28
+   },
+   "why": "let down into the cistern to keep food cool",
+   "pose": [
+    10.381,
+    0.399,
+    0.0,
+    3.1416
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "stool",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "w",
+    "in": "zone:S",
+    "along": 0.52
+   },
+   "why": "whoever waits for a jar to fill sits here",
+   "pose": [
+    0.361,
+    1.783,
+    0.0,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "casks",
+   "piece": "stack of small casks",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.685
+   },
+   "why": "casks for the boats, rinsed and stacked",
+   "pose": [
+    4.848,
+    0.327,
+    0.0,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
+  },
+  {
+   "id": "deep",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.875
+   },
+   "why": "wet moss to pack round a jar",
+   "pose": [
+    2.057,
+    0.354,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "barrel-2",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:S",
+    "along": 0.36
+   },
+   "why": "a second barrel, for the quay's kitchen",
+   "pose": [
+    9.082,
+    0.467,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "basket-2",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:M",
+    "along": 0.5
+   },
+   "why": "moss is carried out of the cistern in it",
+   "pose": [
+    9.975,
+    10.565,
+    0.0,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "against": "w",
+    "in": "zone:S",
+    "along": 0.22
+   },
+   "why": "a diver's, with what lay at the bottom of the well",
+   "owner": "free",
+   "contents": "salvage",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    0.374,
+    1.0,
+    0.0,
+    1.5708
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "fish",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "against": "w",
+    "in": "zone:S",
+    "along": 0.8
+   },
+   "why": "eels that came down with the spring",
+   "pose": [
+    0.511,
+    2.463,
+    0.0,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "net",
+   "piece": "rope and net on a post",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:S",
+    "along": 0.85
+   },
+   "why": "the net that strains leaves out of the cistern",
+   "pose": [
+    14.344,
+    0.751,
+    0.0,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70D9"
+  },
+  {
+   "id": "barrel",
+   "piece": "store barrel",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:S",
+    "along": 0.12
+   },
+   "why": "drinking water for the quay",
+   "pose": [
+    14.162,
+    2.718,
+    0.0,
+    4.7124
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "tall",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:M",
+    "along": 0.22
+   },
+   "why": "left near the well, half full",
+   "pose": [
+    9.446,
+    10.587,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "wide",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:M",
+    "along": 0.8
+   },
+   "why": "for washing",
+   "pose": [
+    10.518,
+    10.586,
+    0.0,
+    0.0388
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "wicker",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:S",
+    "along": 0.42
+   },
+   "why": "for carrying moss",
+   "pose": [
+    14.112,
+    1.917,
+    0.0,
+    4.7124
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "bench-goods",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "stores",
+   "owner": "free",
+   "amount": "full",
+   "why": "dippers and cups, for anybody who is thirsty",
+   "items": [
+    "Skyrim.esm:0319E5",
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0C5348",
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B",
+    "ArgonianLakeHouse.esl:000009",
+    "ccBGSSSE037-Curios.esl:00081E"
+   ]
+  },
+  {
+   "id": "shelf-goods",
+   "role": "goods",
+   "put": {
+    "on": "shelf"
+   },
+   "goods": "stores",
+   "owner": "free",
+   "amount": "full",
+   "why": "what people leave here from one day to the next",
+   "items": [
+    "Skyrim.esm:0318FA",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2012",
+    "ArgonianLakeHouse.esl:00000C",
+    "Journey to Baan Malur.esp:07DC85",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:012FE6",
+    "Skyrim.esm:0319E5"
+   ]
+  },
+  {
+   "id": "shelf-low",
+   "role": "goods",
+   "put": {
+    "on": "shelf-low0"
+   },
+   "goods": "stores",
+   "owner": "free",
+   "amount": "full",
+   "why": "jars small enough to carry",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:0318FA",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:0B9BD2"
+   ]
+  },
+  {
+   "id": "shelf-mid",
+   "role": "goods",
+   "put": {
+    "on": "shelf-low1"
+   },
+   "goods": "stores",
+   "owner": "free",
+   "amount": "full",
+   "why": "moss and shells from the cistern",
+   "items": [
+    "Dragonborn.esm:01FF75",
+    "King of the Murkmire.esp:0B7A9B",
+    "King of the Murkmire.esp:0B7A9B",
+    "ccBGSSSE037-Curios.esl:00081E",
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0F2012"
+   ]
+  }
+ ],
+ "left_free": [
+  {
+   "id": "s-wall",
+   "at": "zone:S",
+   "wall": "s",
+   "why": "bare stone over the jars, dark with splashing"
+  },
+  {
+   "id": "e-wall",
+   "at": "zone:S",
+   "wall": "e",
+   "why": "the broken gutter leaks here: nothing is hung where it is wet"
+  },
+  {
+   "id": "w-wall",
+   "at": "zone:S",
+   "wall": "w",
+   "why": "the stone head looks out over this end"
+  },
+  {
+   "id": "m-n",
+   "at": "zone:M",
+   "wall": "n",
+   "why": "wet stone between the fall and the well"
+  },
+  {
+   "id": "n-side",
+   "at": "zone:S",
+   "wall": "n",
+   "why": "open to the cistern"
+  },
+  {
+   "id": "m-w",
+   "at": "zone:M",
+   "wall": "w",
+   "why": "the cistern's edge, kept clear to draw water"
+  },
+  {
+   "id": "m-e",
+   "at": "zone:M",
+   "wall": "e",
+   "why": "the well's edge"
+  },
+  {
+   "id": "m-s",
+   "at": "zone:M",
+   "wall": "s",
+   "why": "the way between the two"
+  }
+ ],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

@@ -12,10 +12,12 @@
   "ARGSrdDClayCellarSparks1": "dressing, part of the building: blue fire on the bone 7, tied, sewn or pegged where it is",
   "ARGSrdDClayCellarScorch2": "dressing, part of the building: where the lightning went into the clay 8, tied, sewn or pegged where it is",
   "ARGSrdDClayCellarSparks2": "dressing, part of the building: blue fire on the bone 9, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarRootsA": "dressing, part of the building: roots through the roof 10, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarRootsB": "dressing, part of the building: roots through the roof 11, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarMoulds": "dressing, part of the building: hands and feet of wood, dipped and hung to dry 12, tied, sewn or pegged where it is",
-  "ARGSrdDClayCellarBroken": "dressing, part of the building: a jar that nobody swept up 13, tied, sewn or pegged where it is"
+  "ARGSrdDClayCellarRoots0": "dressing, part of the building: roots through the roof 10, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRoots1": "dressing, part of the building: roots through the roof 11, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarRoots2": "dressing, part of the building: roots through the roof 12, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarMoulds": "dressing, part of the building: hands and feet of wood, dipped and hung to dry 13, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarCandleDish": "dressing, part of the building: a dish with a stub of tallow 14, tied, sewn or pegged where it is",
+  "ARGSrdDClayCellarBroken": "dressing, part of the building: a jar that nobody swept up 15, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -78,10 +80,10 @@
    "lock": 2,
    "owner": "the Hutan-Tzel",
    "pose": [
-    -0.75,
-    1.75,
+    0.92,
+    1.72,
     0.0,
-    0.0
+    5.833
    ],
    "form": "ware:OakChestSmallStore"
   },
@@ -137,10 +139,10 @@
    "why": "a skull, a bucket and snail slime",
    "wide": 0.8,
    "pose": [
-    0.869,
-    1.973,
+    -0.755,
+    2.031,
     0.0,
-    6.2264
+    0.05
    ]
   }
  ],

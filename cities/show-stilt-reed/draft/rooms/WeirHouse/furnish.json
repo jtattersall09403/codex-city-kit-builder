@@ -32,27 +32,21 @@
   "ARGSrdDWeirHouseBlankW": "dressing, part of the building: his and his wife's blanket 22, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseMatDoor": "dressing, part of the building: a mat by the door 23, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseMatHearth": "dressing, part of the building: a mat by the fire 24, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseMatBed": "dressing, part of the building: a mat by her bed 25, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseLampChain": "dressing, part of the building: the lantern's chain 26, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel creels 27, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseTray": "dressing, part of the building: a tray of split reed, for drying 28, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseTrayCords": "dressing, part of the building: its cords 29, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFloatHeap": "dressing, part of the building: floats off a net 30, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFloatLine": "dressing, part of the building: cork wheels on their line 31, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 32, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseTraps": "dressing, part of the building: eel traps 25, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseFloats": "dressing, part of the building: floats on a line 26, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 8, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 33, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 34, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 35, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 36, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 37, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilA": "dressing, part of the building: a hauling line 27, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseCoilB": "dressing, part of the building: metal rope of the Kothringi 28, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseOars": "dressing, part of the building: two oars and a gaff 29, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 30, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 31, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 5, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 38, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 39, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 40, tied, sewn or pegged where it is"
+  "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 32, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 33, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 34, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -70,8 +64,8 @@
    "lock": 2,
    "must": true,
    "pose": [
-    -2.612,
-    -1.292,
+    -2.602,
+    -1.296,
     0.0,
     1.571
    ],
@@ -88,8 +82,8 @@
    },
    "why": "what they sell to whoever ties up: clubs, hooks, smoked fish",
    "pose": [
-    2.532,
-    0.328,
+    2.53,
+    0.31,
     0.0,
     4.712
    ],
@@ -108,8 +102,8 @@
    "owner": "the weir-keepers",
    "contents": "stores",
    "pose": [
-    2.491,
-    -2.346,
+    2.552,
+    -2.501,
     0.0,
     4.712
    ],
@@ -126,8 +120,8 @@
    },
    "why": "fish oil for the lamp",
    "pose": [
-    2.491,
-    -1.631,
+    2.552,
+    -1.786,
     0.0,
     4.712
    ],
@@ -145,7 +139,7 @@
    "why": "driftwood, dry",
    "pose": [
     0.25,
-    0.396,
+    0.371,
     0.0,
     1.571
    ],
@@ -165,8 +159,8 @@
    },
    "why": "over the table, where the mending is done",
    "pose": [
-    0.9,
-    -1.1,
+    1.005,
+    -0.98,
     1.95,
     0.0
    ],
@@ -184,8 +178,8 @@
    },
    "why": "she wove it the year her son was hatched",
    "pose": [
-    -2.706,
-    2.002,
+    -2.727,
+    1.907,
     1.214,
     1.571
    ],
@@ -202,8 +196,8 @@
    },
    "why": "the morning's catch goes in it",
    "pose": [
-    -2.471,
-    -2.508,
+    -2.473,
+    -2.497,
     0.0,
     1.571
    ],
@@ -220,8 +214,8 @@
    },
    "why": "a line for the trap",
    "pose": [
-    -1.723,
-    -2.508,
+    -1.725,
+    -2.497,
     0.0,
     1.571
    ],
@@ -281,7 +275,7 @@
    "wide": 0.7,
    "pose": [
     2.481,
-    -0.702,
+    -0.696,
     0.0,
     4.7124
    ]

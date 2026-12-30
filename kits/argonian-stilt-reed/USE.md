@@ -15,7 +15,8 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 |---|---|
 | `frame.py` | piles, rails, decks, ring decks, walks, stairs, rope walks, a spiral stair, mooring posts |
 | `house.py` | the house: square, round or chamfered plan; reed, plank, plaster, hide walls; flared, backed, cone, tent or flat roof; leaves, smoke caps, open shelters |
-| `bone.py` | storm mast, bone post, stakes, totems, gate, ribs and spine, skull house, jaw, lean-to, hide wall, spears, trophies, living willow |
+| `bone.py` | storm mast, bone post, stakes, totems, gate, ribs, backbone joints, skull house (outside and as a room), jaw, lean-to, hide wall, hide frame, spears, trophies, small skulls, bone pile, cloak, stool, logs, rush mat, dipped hands, roots through a roof, wound rope, living willow |
+| `leviathan.py` | the great head's form and its own picture (`SrSkull`): change an opening or a tooth there and mesh, stain and socket all follow |
 | `water.py` | weir, fish maze, traps, rack, nets, floats, chimes, the pool under a floor, a boat (`deep=` lets a laden one down and keeps her dry) |
 | `gear.py` | hammock, sling bed, bunk, hearth, counter, tables, seats, rails for spears, pegs and nets, benches, lamps |
 | `old.py` | the drowned villa, columns, the quay's vaulted bay, quay, water stair, lamp stone, bench, vault |
@@ -23,6 +24,9 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 | `burnt.py` | leaning props, gallery, woven hurdle panels, shaft casing, fire basket, fire box, headframe with its wheel and chain, peat on fire |
 | `riverside.py` | what a river house works with: creels, a stone fire ring, a clay fire basin, a pulley, floats, a drying tray, harpoons, hooks, a tub, sticks, driftwood, weed and shell on a pile |
 | `hang.py` | what dresses a room and is fixed there: hung coils, net bags, gaffs, a tool lath, shelves, curtains, hangings, blankets, a stove with its pipe, a niche and a bust, a mosaic floor, painted hide faces, dipped hands, strung charms, a hoist, scorched clay; and the hung fish, herbs, bulbs and gourds that a player harvests |
+| `mason.py` | dressed blocks, a course of bars, an arch of wedge stones on one radius with its joint behind, brick laid one by one where the render has fallen, a torn coat of render, a rough footing |
+| `sculpt.py` | carved heads, a bust and a standing figure from distance fields: `fine=` sets the triangles, `tide=` the line where the water stood |
+| `fit.py` | riveted pipe and collar, a brick stove, a niche, a hoist, stuffed pads, carpets flat and rolled, heaped and spread netting with corks, shells, a catch, jars, packed crates, knee braces, rope hanks, lashed cases, a furled sail |
 | `items.json` | the kit's own five items: four hung bunches and the sheet of raw rubber |
 | `room.py`, `assemble.py` | one furnished room; one outdoor scene with its doors, fires and lights |
 | `sets.py`, `furnish.json` | the furnishing sets of the eight peoples |

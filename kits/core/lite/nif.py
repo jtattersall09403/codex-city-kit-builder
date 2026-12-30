@@ -18,8 +18,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
-try: from . import cost, shelved
-except ImportError: import cost, shelved
+try: from . import cost, shelved, whole
+except ImportError: import cost, shelved, whole
 
 U = 70.                          # game units a metre
 HK = 70/69.99125                 # Havok units a metre: one Havok unit is 69.99125 game units
@@ -121,7 +121,25 @@ def resolid(models):
 
 def write(models, folder, looks, jobs=4):
     """Writes every model; returns {file stem: counts}. Several writers run side by side."""
-    models = list(models); allowed(models, looks); exe = writer(); out = {}
+    models = list(models)
+    with whole.writing(q['path'] for q in models): return _write(models, folder, looks, jobs)
+
+
+def near(parts, step=4.):
+    """The parts of a model with each face's place on its sheet moved by whole repeats back to nought. The game keeps that place in half precision, and far from nought a picture turns to
+    stripes at close quarters. For ground, long walls and whatever is laid by world metres; step: how many repeats at a time, so that neighbours move together."""
+    out = {}
+    for k, (P, UV, C, N) in parts.items():
+        UV = np.array(UV, float)
+        if np.abs(UV).max(initial=0) > step*1.5: UV -= (np.round(UV.reshape(-1, 3, 2).mean(1)/step)*step)[:, None]
+        out[k] = (P, UV, C, N)
+    return out
+
+
+def _write(models, folder, looks, jobs):
+    allowed(models, looks); exe = writer(); out = {}; twice = {}
+    for q in models:
+        if twice.setdefault(str(q['path']), q) is not q: raise SystemExit(f"two models are written to {q['path']}: give each its own name")
     for q in models: Path(q['path']).parent.mkdir(parents=True, exist_ok=True)
     def run(part):
         R = [pack(q, folder, looks) for q in part]; p = subprocess.run([str(exe)], input=struct.pack('<I', len(R))+b''.join(r[0] for r in R), capture_output=True)

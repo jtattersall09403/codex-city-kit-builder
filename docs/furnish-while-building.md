@@ -25,6 +25,7 @@ Before you build a room, write what it gives the player: a thing got, a service 
 3. Write `furnish.json`. Move a wall, a window or a reserve where the furniture asks for it: the room is still yours to change.
    Keep `furnish.json` where an export does not delete it.
 4. Run `python kits/core/furnish/check.py ROOM_FOLDER --plan plan.png`. Read the lines and the drawing. Cure each fault by changing the relation, the piece or the room.
+   A large room goes faster a zone at a time: settle each zone by itself, then check the room once whole.
 5. Look at the room with its furniture in it. `furnish.check.shapes(room)` gives every piece as plain upright blocks for your own renderer. Judge it from the eyes in `views` as a stranger would.
 6. Push `room.json`, `furnish.json` and `solids.json` together, and the shell they were made with.
 
@@ -87,13 +88,23 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - Every need of the room is served, and every sleeper has a bed.
 - The room is not bare, no wall is blank and nowhere people are is dark at night (below).
 
+How it reads what you give it:
+
+- A zone reaches the wall itself, or nothing can stand against that wall. A door stands at the edge of the nearest zone: give each door a small zone of its own, or a bed across the room is said to lie in its swing.
+- Floors less than 2 m apart are one storey, and the first floor is looked for at height 0.
+- The board of a shelf, a counter or a niche is a reserve, written as [rooms made to be furnished](rooms-for-furnishing.md) says: its foot in `position`, its height in `extent[2]`. With the height in `position` the goods float. A stretch of bare floor for goods is 0.02 high.
+- The free floor is read off the mesh. Loose reed or rubble over 3 cm high, and a kerb over 16 cm round a fire, take the standing room away.
+- What you hang on a wall (strings, bunches, creepers) stays a mesh of its own while the room is checked and is joined to the shell after. Joined before, the check finds no flat wall behind a peg rail. Before a front where someone stands, it hangs above 2.1 m.
+- A held piece is laid level. On a slope or in a wreck it stands on a small level frame of yours.
+- Run the check after each thing you add for dressing: the thing in the way is then the last one.
+
 ## Rules
 
 **Owners.** Every container and every lot of goods has an `owner`: the person or household whose it is, in the word `room.json` uses for them. What a customer may take without theft has the owner `free`, and that is rare.
 
-**Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Pieces of the kind `store` look like stores and do not open.
+**Containers.** A home has one main chest with `contents` `household`. A shop has one for its trade (`stock`), away from the customers and behind the counter where there is one. Add a barrel or a second chest only for someone who would have one. `lock` is 0 (open) to 5; most are 0, and a locked one says in `why` who has the key. Place it for its open lid and for whoever stands before it together; in a tight aisle slide it along the wall, not away from it. Pieces of the kind `store` look like stores and do not open.
 
-**Small things.** You choose them. Look them up by name in the list of the game's own loose things, `python tools/furnished.py held [WORD] [--kind food] [--wide .3]`, and put the ids of what lies there in `items`: `"items": ["Skyrim.esm:0B9BDC", "Skyrim.esm:064B2E"]`. The list has each thing's name, kind and true size (`kits/core/furnish/held.json`). A thing that must be there for the story of the room is on it once; a kind of which there are many is on it once and `amount` says how many. You never write a position. Write one `goods` row for each surface or stretch of wall that has any: what kind, whose, and `few`, `some` or `full`. The code lays them out on the real tops, on the floor or on the wall:
+**Small things.** You choose them. Look them up by name in the list of the game's own loose things, `python tools/furnished.py held [WORD] [--kind food] [--wide .3]`, and put the ids of what lies there in `items`: `"items": ["Skyrim.esm:0B9BDC", "Skyrim.esm:064B2E"]`. The list has each thing's name, kind and true size (`kits/core/furnish/held.json`). A thing that must be there for the story of the room is on it once; a kind of which there are many is on it once and `amount` says how many. For a board between uprights, a niche or a locker, try each thing's three sizes against the clear width, the depth and the height to the board above, and for things that must all be there add their widths with a finger between. A word such as `bowl` or `beaker` covers very different sizes, so choose by id. A shelf has a place for goods on every board, and one full of ruined stock leaves a board clear for what can be taken. You never write a position. Write one `goods` row for each surface or stretch of wall that has any: what kind, whose, and `few`, `some` or `full`. The code lays them out on the real tops, on the floor or on the wall:
 
 - `put: {"on": "bench"}` fills a top, every board of a shelf.
 - `put: {"against": "e", "in": "zone:A", "along": 0.2}` with `wide: 1.5` fills a metre and a half of floor along that wall with jars, baskets, sacks and crates.

@@ -37,10 +37,14 @@ KINDS = {
     'slim': dict(least=3.6, most=11., spread=.47, pot=False, say='the narrowest garden tree, for where a cypress would stand'),
     'tree': dict(least=3.6, most=13., spread=.65, pot=False, say='a round-headed garden tree with a real trunk'),
     'tallpalm': dict(least=6., most=19., spread=.75, pot=False, say='a full palm'),
+    # what stands in water or in a flooded bed. Heights from kits/core/furnish/measures.jsonl (saltrice, reed small and medium, lily pads), 30 December 2026
+    'rice': dict(least=.35, most=1.1, spread=.6, pot=False, say='a tuft of saltrice in a flooded or a floating bed: one row a tuft'),
+    'reed': dict(least=.7, most=3.1, spread=.55, pot=False, say='a stand of lake reed: `at` is the bed it grows from, under the water or at its edge'),
+    'lily': dict(least=.1, most=.6, spread=5., pot=False, say='lily pads that lie on the water: `at` is the water'),
 }
 POT = re.compile(r'(plant|flower)_?-?(pot|tub|bed|box|trough)|planter|jardini', re.I)
 GROWN = re.compile(r'\b(shrub|bush|fern|palm|tree|cypress|banana|reed|hist|frond|sapling)s?\b|\b(bloom|ivy|creeper|vine)s?( (hang|climb))?$', re.I)
-MADE_FOR = re.compile(r'ring|grate|guard|pot|tub|planter|stand|bed|stump|bark|carv|mosaic|frieze|relief|empty|wall|spill|climber|hall|house|sheaves|sheaf', re.I)     # a thing about a plant, a building named for one, cut reed, or a climber on its wall: no plant of the kit's own
+MADE_FOR = re.compile(r'ring|grate|guard|pot|tub|planter|stand|bed|stump|bark|carv|mosaic|frieze|relief|empty|wall|spill|climber|hall|house|sheaves|sheaf|trunk|pool', re.I)     # a thing about a plant, a building named for one, cut reed, a trunk as thick as a house that a deck, a stair or a room is built on (no plant of the game's is over 19 m, and none is cut for a door), the pool a Hist stands in, or a climber on its wall: no plant of the kit's own
 
 
 def words(key): return ' '.join(re.findall('[A-Z]?[a-z]+|[A-Z]+(?![a-z])', key))
@@ -69,13 +73,31 @@ def faults(plants, models=(), unit=1.):
             out.append(f"{i}: {p['tall']} m tall; a {p['kind']} is {k['least']} to {k['most']}"+(f" (this height suits {', '.join(fit)})" if fit else ''))
         elif p.get('wide') and p['wide'] < k['spread']*p['tall']*.6: out.append(f"{i}: a {p['kind']} {p['tall']} m tall spreads about {k['spread']*p['tall']:.1f} m and has {p['wide']}: lower it, or choose a narrower kind")
         if p.get('fixture') == 'joint' and not p.get('why'): out.append(f'{i}: planted in a joint of the paving, and does not say `why`')
-        if p.get('fixture') and not k['pot']: out.append(f"{i}: a {p['kind']} does not stand in a pot")
+        if p.get('fixture') not in (None, '', 'joint') and not k['pot']: out.append(f"{i}: a {p['kind']} does not stand in a pot")
     for key, at, reach in models:
         if pot(key) and not any(math.dist(p['at'][:2], at[:2]) <= reach+.1*unit and abs(p['at'][2]-at[2]) < 2.5*unit for p in plants if p.get('at')): out.append(f'{key} at {[round(float(v), 1) for v in at]}: a pot with no plant in it (name it empty if it is)')
     seen = {}
     for key, *_ in models:
         if grown(key): seen[key] = seen.get(key, 0)+1
     return out+[f'{key}: {n} placed of a plant the kit modelled: write each as a row, and take the model out' for key, n in seen.items()]
+
+
+def unfounded(plants, T, give=.12):
+    """The rows with nothing under their foot: [(id, how far down the first thing is, None where there is nothing)]. T [n,3,3]: every drawn triangle of the space, its ground too, in the
+    unit of `at`; give: how far a foot may stand over what bears it, in the same unit."""
+    try: from .walked import _drop, _scene
+    except ImportError: from walked import _drop, _scene
+    P = np.array([p['at'] for p in plants], float).reshape(-1, 3); d = _drop(_scene(np.asarray(T)), P+[0, 0, give], 1e6)[0]-give
+    return [(p.get('id'), float(h) if np.isfinite(h) else None) for p, h in zip(plants, d) if h > give]
+
+
+def roofed(T, least=.004):
+    """roofed(T)(x, y, z, clear=.12): whether anything built lies over a spot of ground, so that no reed comes up through a deck, a boat or a stair. T [n,3,3]: what is built, without
+    the ground and its plants, in metres. Ask it of each root before the row is written."""
+    try: from .walked import _scene
+    except ImportError: from walked import _scene
+    T = np.asarray(T, float); S = _scene(T[np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1)/2 > least]); a = np.arange(8)*math.pi/4; R = np.vstack(([0, 0], .3*np.column_stack((np.cos(a), np.sin(a)))))
+    return lambda x, y, z, clear=.12: bool((S.run(np.column_stack((R+[x, y], np.full(len(R), z+clear))).astype('f4'), np.tile(np.array([0, 0, 1], 'f4'), (len(R), 1))) >= 0).any())
 
 
 def _json(p, empty=()): return json.loads(p.read_text()) if p.exists() else empty
@@ -109,7 +131,14 @@ def stand_in(p, unit=1., seed=5):
         t = np.linspace(0, 1, 5); s = np.array([-d[1], d[0], 0]); P = c+np.outer(t*L, d)+np.outer(rise*t-fall*t**2, (0, 0, 1)); W = (w*np.sin(np.pi*np.clip(t*.9+.1, 0, 1)))[:, None]*s
         for i in range(4): a, b, e, f = P[i]-W[i], P[i]+W[i], P[i+1]+W[i+1], P[i+1]-W[i+1]; G.extend([(a, b, e), (a, e, f)])
     way = lambda a: np.array([math.cos(a), math.sin(a), 0])
-    if p['kind'] in ('fern', 'leafy', 'palm', 'shrub', 'flowering'):
+    if p['kind'] in ('rice', 'reed'):
+        for i in range(16 if p['kind'] == 'rice' else 40):
+            a = r.uniform(0, 6.28); leaf(at+way(a)*R*r.uniform(0, .5), way(a+r.normal(0, .5)), R*r.uniform(.3, .9), max(.006, H*.0042), H*r.uniform(1., 1.5), H*r.uniform(.15, .55))
+    elif p['kind'] == 'lily':
+        for i in range(7):
+            c, q = at+way(r.uniform(0, 6.28))*R*r.uniform(0, .8)+[0, 0, .015*(i+1)/7+.01], r.uniform(.14, .30); a0 = r.uniform(0, 6.28); G.extend([(c, c+way(a0+j*.72)*q, c+way(a0+(j+1)*.72)*q) for j in range(8)])
+        for i in range(6): leaf(at, way(i*1.05), R*.10, R*.03, H*1.3, H*.35)          # its flower
+    elif p['kind'] in ('fern', 'leafy', 'palm', 'shrub', 'flowering'):
         n = dict(fern=16, leafy=18, palm=14).get(p['kind'], 60)
         for i in range(n):
             q = r.uniform(.3, 1); up = H*(1.12-.5*q) if n < 60 else 0

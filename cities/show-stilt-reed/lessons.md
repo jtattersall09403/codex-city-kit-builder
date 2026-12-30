@@ -12,6 +12,9 @@
 | A tint above 1 did nothing in the file | Vertex colours are cut to 1: lighten the sheet, darken with the tint |
 | Words of a reader turned into item ids by a rule gave answers that passed the check and were false | Each answer is written by hand from the goods rows that lie in that very space |
 | One reader's verdict moved by five pairs of 17 between two sittings of the same work | Score square by square with `tools/closeup.py` |
+| Arch stones set by hand at even angles stood apart | `mason.arch` cuts every stone to its neighbour's joint and lays the mortar behind |
+| A bust put together from balls stayed a lump at any count | `sculpt.py` lets a grid down onto one distance field, dense at the face |
+| A net drawn as a flat lattice read as wire | `fit.netting` lays its cords over a heap's own height field |
 | Thatch from below drawn with the sheet of the roof's top read as a smeared streak with a comb at each course | `cover.soffit`: a round bundle at a time over each lath, on a sheet of single stems (`strand.wattle`, `strand.shag`) |
 | A fringe that hung free of the roof was seen on edge from the floor and broke into crumbs | It lies along the bundle, solid at its root, ragged at its end |
 | Boards painted black with crossed cracks read as reptile scale | `strand.char`: long splits along the grain first, short cracks between them, brown wood where the coal fell off |

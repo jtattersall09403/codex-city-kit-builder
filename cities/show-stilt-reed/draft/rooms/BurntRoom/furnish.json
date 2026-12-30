@@ -6,22 +6,20 @@
  "narrow": [],
  "fixed": {
   "ARGSrdDBurntRoomTools": "dressing, part of the building: the splitter's tools 1, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a rust-red blanket 2, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomBlanket": "dressing, part of the building: a Legion cloak for a blanket 2, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShelfS": "dressing, part of the building: clay cups 3, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomShrine": "dressing, part of the building: a burnt stake, for the mine they came out of 4, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChain": "dressing, part of the building: a rail and a chain out of the mine 5, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomChainCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomBlock": "dressing, part of the building: the splitting block, and chips 7, tied, sewn or pegged where it is",
   "ARGSrdDBurntRoomMat": "dressing, part of the building: a mat 8, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomSticks": "dressing, part of the building: split props tied for the fire 9, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomTub": "dressing, part of the building: the quenching tub 10, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 11, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomHerbs": "dressing, part of the building: herbs 9, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 0, tied, sewn or pegged where it is",
   "ARGSrdHungGourd1": "dressing, part of the building: gourd 3, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 4, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 12, tied, sewn or pegged where it is",
-  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 13, tied, sewn or pegged where it is"
+  "ARGSrdDBurntRoomHerbsCords": "dressing, part of the building: its cords 10, tied, sewn or pegged where it is",
+  "ARGSrdDBurntRoomOre": "dressing, part of the building: black glass warming in the coals 11, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -38,8 +36,8 @@
    "owner": "the smith's family",
    "lock": 1,
    "pose": [
-    -0.32,
-    -1.403,
+    -0.328,
+    -1.425,
     0.0,
     3.185
    ],
@@ -56,8 +54,8 @@
    },
    "why": "one bowl each",
    "pose": [
-    -1.831,
-    0.358,
+    -1.826,
+    0.288,
     0.0,
     1.571
    ],
@@ -75,8 +73,8 @@
    "why": "his",
    "user": "the glass-splitter",
    "pose": [
-    -1.069,
-    0.358,
+    -1.064,
+    0.288,
     0.0,
     1.571
    ],
@@ -94,7 +92,7 @@
    "why": "water: a hot flake goes in it",
    "pose": [
     1.387,
-    1.481,
+    1.48,
     0.0,
     0.0
    ],
@@ -114,7 +112,7 @@
    },
    "why": "over the table",
    "pose": [
-    0.458,
+    0.489,
     -0.24,
     1.95,
     0.0
@@ -134,7 +132,7 @@
    "why": "tongs and wedges",
    "pose": [
     2.158,
-    0.922,
+    1.132,
     1.242,
     4.712
    ],
@@ -170,10 +168,10 @@
    },
    "why": "a cord for each who went down",
    "pose": [
-    1.48,
-    -1.658,
+    -1.826,
+    -1.605,
     1.375,
-    3.142
+    3.061
    ],
    "form": "ArgoniaOwn.esp:0F70EB"
   },
@@ -188,13 +186,11 @@
    "amount": "full",
    "items": [
     "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
-    "Skyrim.esm:05CAE1",
     "Skyrim.esm:0AEBF7",
     "Skyrim.esm:033760",
-    "Journey to Baan Malur.esp:04EF1F",
     "Skyrim.esm:0800E4"
    ],
-   "why": "black glass, a hammer to split it, a blade and leather to bind it"
+   "why": "black glass, a blade and leather to bind it"
   },
   {
    "id": "bowls",
@@ -208,10 +204,9 @@
    "items": [
     "ArgonianLakeHouse.esl:00000C",
     "Here There Be Monsters - Curse of Cipactli.esp:805D0E",
-    "ArgonianLakeHouse.esl:00000B",
-    "Skyrim.esm:05CAE0"
+    "ArgonianLakeHouse.esl:00000B"
    ],
-   "why": "chowder and a beaker, and the tongs he forgot"
+   "why": "chowder and a beaker"
   },
   {
    "id": "pallet-1",
@@ -259,22 +254,6 @@
     "Skyrim.esm:06BC04"
    ],
    "why": "a cup and a tooth for the mine"
-  },
-  {
-   "id": "chest-top-goods",
-   "role": "goods",
-   "put": {
-    "on": "chest-top"
-   },
-   "goods": "household",
-   "owner": "the smith's family",
-   "amount": "some",
-   "items": [
-    "ArgonianLakeHouse.esl:00000C",
-    "Skyrim.esm:0319E3",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
-   ],
-   "why": "a bowl, a cup and a piece of black glass"
   },
   {
    "id": "on-shelfs-goods",

@@ -1,5 +1,5 @@
 {
- "leave": "spears, a bow and a quiver as part of the room",
+ "leave": "spears, a bow and a quiver as part of the room. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (lidded basket, small chest, small wide basket); loose items (bird egg, bowl, claw, hackwing egg, saxhleel bone spear, saxhleel metal pot, snail meat, snail meat cooked).",
  "study_sha": "2e5fc80271363e570c6289d3cc1676e1de3bcd94bd56d4873d2771f85690b184",
  "renders": [
   "HutHigh.jpg",
@@ -7,13 +7,13 @@
   "HutHigh-right.jpg"
  ],
  "renders_sha": [
-  "ee2c64af23112212e403efb669dfb7b07ec4c3707e2cff3dc97f3da7e9e5889d",
-  "ad5c6b0a2592eca01073b3711e4c6e26c61497c592f2fdeffd7b62d4ac9640fa",
-  "03fb13c7e9287570bcd5694a88b1b1526d9a90d1439570973422065781093911"
+  "529f73199b594a6f167a592281513c0077be7981d8beaa2b981ad34763f39ca4",
+  "a21912296d2f591aa6b6d4d14e1a6f528a492106c2dfe2f32048b600ac72fcae",
+  "33c3368db01efb9b990a27a6bc7667fa07fc77b81063ea7609a22f1f4c86a694"
  ],
  "whole": {
-  "says": "same room and layout, walls and frame close; loose goods sparse and low-poly, cots flat",
-  "score": 72
+  "says": "shell as rich; study richer in the hearth embers, cloth folds, real skulls, bowls and small things on the floor",
+  "score": 84
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.8
    ],
    "render": 1,
-   "there": "posts, rope, hide cells, tooth string, hanging rail",
-   "says": "near; teeth are flat blades and no corded hanging stick",
-   "score": 87
+   "there": "rafter, rope binding, hide cells, tooth string, hung rail",
+   "says": "as rich; ours has no lashed sapling rail, but the tooth string makes up for it",
+   "score": 95
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.8
    ],
    "render": 1,
-   "there": "bone string, blade cards, painted shield, spears",
-   "says": "study teeth are curved and varied; ours faceted bones and flat feather cards read crude",
-   "score": 78
+   "there": "tooth and bone string, feathers, poles, painted shield",
+   "says": "as full; bones are smooth blank shapes, poorer in surface than the study teeth",
+   "score": 90
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.8
    ],
    "render": 1,
-   "there": "bone string, skull blanks, pots",
-   "says": "study skulls are true bird skulls with sockets; ours are faceted blobs with two holes",
-   "score": 65
+   "there": "bone string, feathers, shield, hung rolls",
+   "says": "study has modelled skulls with sockets; ours are smooth white blobs with no detail",
+   "score": 82
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "rafter joint, rope, pole rail",
-   "says": "near; wall panel shows a hard seam line at the window",
-   "score": 88
+   "there": "rafter joint, rope binding, window rail, hide wall",
+   "says": "nearly equal; a hard straight panel joint runs down the hide wall",
+   "score": 93
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7
    ],
    "render": 2,
-   "there": "window, post, rail of pots, straw tufts and a skull blank",
-   "says": "study pouches are rounded leather; ours flat straw tufts and faceted pots; no throw on cot; wall panel seam",
-   "score": 65
+   "there": "window, post, hung pouches, cot head",
+   "says": "study richer: pouches are creased leather, ours faceted and smooth; no patch stitching on the wall",
+   "score": 88
   },
   {
    "square": "B2",
@@ -96,37 +96,37 @@
     7.5
    ],
    "render": 2,
-   "there": "cot with bolster, plain chest, pole rack",
-   "says": "basket, bowls of food and cot cloth missing; poles end in bare hooks, no heads; chest is a plain block",
-   "score": 52
+   "there": "cot with roll, chest, bare spear poles",
+   "says": "cot has no thrown cloth, and no bowls of food on the floor; study much fuller",
+   "score": 68
   },
   {
    "square": "B3",
    "shows": "two painted shields, hide drum, carved stake and shavings, cot with rumpled cloth; bow and quiver left out",
    "ours": [
-    2.5,
+    3,
     0.5,
-    8.5,
-    9
+    8.8,
+    9.6
    ],
    "render": 3,
-   "there": "painted shields, carved stake, chips, cot with zigzag cloth",
-   "says": "no drum; cloth is a flat faceted checker sheet; shield paint is blurred; shavings are flat triangles",
-   "score": 55
+   "there": "painted shields, hide drum, stake and shavings, cot with flat red cloth",
+   "says": "study cot cloth is deeply rumpled and the drum has bark and a beater; ours flat cloth and plainer drum",
+   "score": 82
   },
   {
    "square": "B4",
    "shows": "window with hide flap, post, stitched wall, hung rolls",
    "ours": [
-    7,
+    4.6,
     0.5,
     10,
     6.5
    ],
    "render": 3,
-   "there": "slat window, hung pots and tufts, post",
-   "says": "comparable wall and post; no hide flap or hung rolls, wall panels split by straight seams",
-   "score": 75
+   "there": "window with slats, hung pouches and rolls, post, wall",
+   "says": "as much in it; straight panel joints, no patch stitching, no hide flap depth",
+   "score": 90
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "cot with bare flat hide, game mat",
-   "says": "folded blanket and bowl of nuts missing; cot sheet flat orange with no weave or sag",
-   "score": 45
+   "there": "cot with thin folded mats, lashed joint, game mat",
+   "says": "study blanket is thick soft folded cloth and there is a full bowl; ours thin flat sheets, no bowl",
+   "score": 75
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "striped mat with pegs, hearth",
-   "says": "hearth stones faceted with white glare for embers; pieces are plain pegs; second woven mat missing",
-   "score": 55
+   "there": "patterned mat with peg pieces, hearth with pale balls and sticks",
+   "says": "hearth has no glowing coals, only a white spark in a pale dish; pieces are plain pegs, not carved bone",
+   "score": 68
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth, stake, chips, bare floor",
-   "says": "water skin, box under cot and mat missing",
-   "score": 45
+   "there": "hearth, stake shavings, hung bag, mat edge",
+   "says": "no embers, no box under the cot, bare floor scratches fewer; study richer",
+   "score": 74
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 3,
-   "there": "cot end with faceted bolster",
-   "says": "bolster a ten-sided log against rolled cloth; lashings are stiff pale slats; knob joints low-poly",
-   "score": 55
+   "there": "cot end with tied roll and lashings",
+   "says": "equal in form and material; a straight panel joint behind",
+   "score": 96
   }
  ],
- "whole_sha": "03ac3edc1761d9c7a06e3aebbb690750ec3063572c8601cfadf047cc8ca09ca5"
+ "whole_sha": "27e7e70b27f0763f71aae347d4399408c5d035668dd96140193a4e42f3c159f0"
 }

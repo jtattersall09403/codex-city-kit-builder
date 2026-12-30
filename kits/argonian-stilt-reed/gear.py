@@ -3,6 +3,7 @@
 What was tried first, by its word in kits/core/furnish/table.json: `bench`, `stool` and `work table` (King of the Murkmire's, turned and inlaid: right for a house, too fine for a
 weir or a camp), `cot` (a Legion one), `weapon rack` (sawn, iron-shod), `counter` (panelled). A thing that already looks right is taken from the table.
 """
+import weave
 from stock import *  # noqa: F403
 from stock import BEAST, CLAY, COAST, DYES, IRON, NAGA, REED, RIVER, SKIN, SOUL, SPIKE, WOOD, DARK, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, wares, works
 
@@ -29,23 +30,44 @@ def hammock(l=2.7, w=.8, who=RIVER, posts=True, seed=0):
     return m
 
 
-def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0):
-    """A hide laced over a low frame of bone: a bed for people who keep no metal. Head at +x."""
+def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
+    """A bed for people who keep no metal: a hide, or a cloth (row: a name of weave.DYE), laced turn by turn over a frame of bone, sagging where it is lain in. Head at +x, with a roll for it."""
     m = Mesh()
     row = row or "scraped"
+    woven = row in weave.DYE
     bone_ = "black" if who.trim == "spike" else "bone"
     for s in (-1, 1):
-        beasts.bone(m, [V(-l/2-.08, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.08, s*w/2, .47)], [.05, .042, .05], BEAST, bone_, 6, knob=(1.5, 1.5), seed=s+1)
-        beasts.bone(m, [V(s*l/2, -w/2-.05, .44), V(s*l/2, w/2+.05, .44)], [.042, .042], BEAST, bone_, 6, knob=(1.4, 1.4), seed=s+4)
+        beasts.bone(m, [V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], [.044, .038, .044], BEAST, bone_, 8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(6.5 if weave.NEAR[0] else 3)))
+        beasts.bone(m, [V(s*l/2, -w/2-.07, .44), V(s*l/2, w/2+.07, .44)], [.038, .038], BEAST, bone_, 8, knob=(1.3, 1.3), seed=s+4, step=.3)
         for q in (-1, 1):
-            beasts.bone(m, [V(s*(l/2-.03), q*w/2, 0), V(s*l/2, q*w/2, .60)], [.055, .045], BEAST, bone_, 6, knob=(1.3, 1.4), seed=s+q+7)
-            craft.bind(m, (s*l/2, q*w/2, .44), Z, .062, 3, REED, .014)
-    S = lambda u, t: V(-l/2+.05+(l-.1)*u, -w/2+.04+(w-.08)*t, .47-.05*math.sin(math.pi*u)*math.sin(math.pi*t))
-    beasts.hide(m, S, BEAST, row, out=(0, 0, 1), seed=seed, bands=2, wide=.35, back=.6, col=(.62, .50, .42))
-    for s in (-1, 1):          # laced to its frame
-        T = np.linspace(-l/2+.12, l/2-.12, 23)
-        craft.rope(m, [V(x, s*(w/2+(.045 if k % 2 else -.055)), .485 if k % 2 else .478) for k, x in enumerate(T)], .010, REED, sides=4, tail=False, col=.8)
-    beasts.bone(m, [V(l/2-.24, -w*.30, .53), V(l/2-.24, w*.30, .53)], [.09, .09], BEAST, "scraped", 8, flat=1.3, seed=3)
+            beasts.bone(m, [V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], [.052, .042, .046], BEAST, bone_, *((10,) if weave.NEAR[0] else (7,)), knob=(1.25, 1.22), seed=s+q+7, step=.14 if weave.NEAR[0] else .3)
+            weave.lash(m, (s*l/2, q*w/2, .455), Z, .066, 3, .0125, 2, turn=.6*s*q, per=7, sides=3)
+    n = 12 if weave.NEAR[0] else 5                                   # laces a side
+    nx, ny = 2*n+1, 9 if weave.NEAR[0] else 6
+    pull = lambda t: math.sin(math.pi*t)**2                          # between two laces the edge draws in
+    E = lambda u, s: V(-l/2+.085+(l-.17)*u, s*(w/2-.050-.026*pull(u*n)), .462)
+    G = []
+    for i in range(nx):
+        u = i/(nx-1)
+        a, b = E(u, -1), E(u, 1)
+        G.append([a+(b-a)*t+V((.024*pull(t*4) if i == 0 else -.024*pull(t*4) if i == nx-1 else 0), 0,
+                  -.075*(math.sin(math.pi*u)**.7)*math.sin(math.pi*t)**.8+.007*math.cos(2*math.pi*u*n)*math.exp(-min(t, 1-t)*w/.09)+.006*math.sin(9*u+5*t+seed)*math.sin(math.pi*t)) for t in np.linspace(0, 1, ny)])
+    G = np.array(G)
+    c = np.asarray(col if col is not None else (1., 1., 1.) if woven else (.62, .50, .42), float)
+    weave.cloth(m, G, c*np.array(weave.PLAIN[row]) if woven else c, "cane" if woven else row, 1.7 if woven else 1.25, .012, None, hem="lrtb" if weave.NEAR[0] else "", stock=None if woven else BEAST, under=.5)
+
+    def lace(e0, e1, out):          # from the hem up over the rail, under it and back
+        mid = (e0+e1)/2
+        o = np.asarray(out, float)
+        craft.rope(m, [e0-o*.012-Z*.004, e0-o*.004+Z*.012, mid*.35+e0*.65+o*.052+Z*.040, mid+o*.105-Z*.012, mid*.35+e1*.65+o*.055-Z*.052, e1-o*.004-Z*.018], .0065, REED, sides=3, tail=False, col=.95)
+    for s in (-1, 1):
+        for k in range(n):
+            lace(E(k/n, s), E((k+1)/n, s), (0, s, 0))
+        for k in range(4):
+            y0, y1 = (V(s*(l/2-.085), (w-.10)*(t-.5), .462) for t in (k/4, (k+1)/4))
+            lace(y0, y1, (s, 0, 0))
+    if head:
+        weave.roll(m, V(l/2-.25, 0, .462-.018+.085), w*.60, .088, 1. if woven else (.95, .80, .66), "sack", seed=seed+3)
     m.solid((0, 0, .24), (l, w, .48))
     return m
 
@@ -64,7 +86,7 @@ def bunk(l=2.1, w=.95, tiers=1, who=COAST, seed=0, gap=1.25):
             craft.member(m, (-l/2-.10, y, z-.07), (l/2+.10, y, z-.07), .05, .12, who.wood, "beam1", col=.9, seed=t)
         for x in (-l/2, l/2):
             for y in (-w/2, w/2):
-                craft.bind(m, (x, y, z-.07), Z, .068, 3, REED, .013)
+                weave.lash(m, (x, y, z-.07), Z, .062, 4, .012, 2, per=7, sides=3)
         m.solid((0, 0, z-.06), (l, w, .12))
     if tiers > 1:
         for z in (.62, 1.02):
@@ -77,22 +99,22 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     """A clay tray on a boarded floor with its fire, stones round the bed, a pot hook over it. hood: the height of a smoke hood of wattle and clay above it, up to the roof."""
     m = Mesh()
     R = chance(("hearth", seed))
-    n = 12
+    n = 40
     A = np.linspace(0, 2*math.pi, n+1)
-    sq = lambda a, k: V(math.copysign(abs(math.cos(a))**.6, math.cos(a))*w/2*k, math.copysign(abs(math.sin(a))**.6, math.sin(a))*d/2*k, 0)
-    G = np.array([[sq(a, k)+Z*z for a in A] for k, z in ((1.0, 0), (1.03, .10), (.97, .20), (.80, .21), (.72, .12), (.0, .11))])
-    c = np.array([.62, .74, .80, .36, .14, .05])[:, None, None]*np.ones((6, n+1, 3))
-    m.grid(CLAY, G, np.stack([G[..., 0]/4+G[..., 2]/4+seed*.3, G[..., 1]/4+G[..., 2]/4], -1), c, True)
-    for i in range(9):
-        a = i*2*math.pi/9+R.uniform(-.1, .1)
-        p = sq(a, .62)+Z*.15
-        craft.turned(m, p-Z*.07, Z, [(0, .06), (.05, .095), (.12, .07), (.15, .02)], craft.Stock(CLAY, dict(all=(0, .06)), 4., "stone"), "all", sides=6, col=R.uniform(.14, .34))
-    for i in range(16):          # what burns: black lumps with fire in their cracks
-        a, q = R.uniform(0, 6.3), R.uniform(.05, .50)
-        p = sq(a, q)+Z*.12
-        r = R.uniform(.030, .055)
-        craft.turned(m, p-Z*.02, Z, [(0, r), (r*.8, r*.95), (r*1.5, r*.25)], DARK, 'beam0', sides=5, col=.10)
-        craft.turned(m, p-Z*.02, Z, [(0, r*1.25), (r*.35, r*1.1)], craft.Stock('SrGlass', dict(all=(.20, .235)), 1., 'glass'), 'all', sides=5, col=np.array([1., .34, .08]), cap=False)
+    p_ = R.uniform(0, 6)
+    sq = lambda a, k: V(math.copysign(abs(math.cos(a))**.62, math.cos(a))*w/2*k, math.copysign(abs(math.sin(a))**.62, math.sin(a))*d/2*k, 0)
+    hand = lambda a, z: 1+(.012*math.sin(3*a+p_)+.009*math.sin(7*a+2*p_)+.006*math.sin(13*a+30*z))          # pressed up by hand
+    prof = ((.96, 0), (1.01, .03), (1.035, .09), (1.03, .15), (1.0, .195), (.95, .218), (.89, .214), (.84, .185), (.80, .14), (.76, .115), (.0, .11))
+    G = np.array([[sq(a, k*hand(a, z))+Z*(z+(.008*math.sin(4*a+p_)+.005*math.sin(9*a) if z > .18 else 0)) for a in A] for k, z in prof])
+    soot = np.array([.50, .66, .78, .84, .84, .74, .48, .28, .17, .11, .06])[:, None]*(1-.22*np.clip(np.sin(3*A+p_), 0, 1)[None]*np.array([0, 0, 0, .3, .8, 1, 1, 1, .5, 0, 0])[:, None])
+    run_ = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip([(k*(w+d)/4, z) for k, z in prof], [(k*(w+d)/4, z) for k, z in prof][1:])])]
+    m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+seed*.3, run_[:, None]/4+.1), -1), soot[..., None]*np.ones(3), True)
+    k_ = max(9, round((w+d)*4.6))
+    for i in range(k_):          # river stones set round the bed, black where the fire licks them
+        a = i*2*math.pi/k_+R.uniform(-.12, .12)
+        r = (w+d)*.043*R.uniform(.82, 1.22)
+        weave.lump(m, sq(a, .655)+Z*(.13+r*.52), (r*1.08, r*R.uniform(.85, 1.05), r), None, "all", np.array([.40, .39, .40])*R.uniform(.55, 1.15) if R.random() < .7 else np.array([.44, .34, .28])*R.uniform(.7, 1.), i+seed*20, 11, 7, .84, .12)
+    weave.embers(m, w*1.06*.5, d*1.06*.5, .118, seed, 26)
     m.solid((0, 0, .10), (w, d, .20))
     m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
@@ -170,8 +192,8 @@ def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
             b = "black" if who.trim == "spike" else "bone"
             for x in (-l*.36, l*.36):
                 for s in (-1, 1):
-                    beasts.bone(m, [V(x, s*d*.46, 0), V(x+.02, 0, high*.52), V(x, -s*d*.42, high-.05)], [.055, .042, .055], BEAST, b, 6, knob=(1.4, 1.4), seed=s+3)
-                craft.bind(m, (x, 0, high*.52), Z, .085, 4, REED, .016)
+                    beasts.bone(m, [V(x+s*.02, s*d*.46, 0), V(x+s*.03, 0, high*.52), V(x+s*.02, -s*d*.42, high-.05)], [.052, .040, .052], BEAST, b, 10, knob=(1.3, 1.3), seed=s+3, step=.12)
+                weave.lash(m, (x, 0, high*.52), Z, .078, 5, .014, 3, per=8, sides=4)
     m.solid((0, 0, high-.10), (l, d, .20))
     for x in (-l*.36, l*.36):
         m.solid((x, 0, (high-.2)/2), (.14, d*.8, high-.2))
@@ -182,10 +204,24 @@ def seat(l=.55, d=.40, high=.44, who=NAGA, kind="vertebra", seed=0):
     """Something to sit on: `vertebra`, one great joint of backbone; `log`, a cut round; `plank`, a board on two posts let into the floor (l long)."""
     m = Mesh()
     if kind == "vertebra":
-        beasts.bone(m, [V(0, 0, 0), V(0, 0, high*.5), V(0, 0, high-.03)], [d*.62, d*.40, d*.66], BEAST, "black" if who.trim == "spike" and who.id != "naga" else "bone", 16, knob=(1.08, 1.05), seed=seed, step=.1)
-        for k in range(3):
-            a = 1.2+k*1.3
-            beasts.bone(m, [V(0, 0, high*.55), V(math.cos(a)*d*.8, math.sin(a)*d*.8, high*.62), V(math.cos(a)*d*1.15, math.sin(a)*d*1.15, high*.40)], [.08, .055, .03], BEAST, "bone" if who.id == "naga" else "black", 8, step=.05, seed=k)
+        nk = 28
+        A = np.linspace(0, 2*math.pi, nk+1)
+        S = np.array([0, .05, .16, .32, .48, .62, .76, .88, .955, 1.0, .985])
+        rad = np.array([.60, .62, .50, .34, .29, .33, .46, .60, .66, .60, .46])*d*1.12
+        wing = np.array([.55, .55, .50, .34, .12, .14, .22, .22, .20, .15, 0.])          # how far its processes stand out: four feet, five lobes over them
+        t0 = seed*.7+.4
+        lobe = lambda a, k: max(0., math.cos(k*a/2+t0))**2*2-.55
+        at = lambda a, s, r, q: V(math.cos(a), math.sin(a)*.92, 0)*r*(1+q*lobe(a+.06*math.sin(9*s), 4 if s < .5 else 5)+.02*math.sin(7*a+9*s))+Z*(high*s-.012*math.sin(3*a+t0)*(s > .8))
+        G = np.array([[at(a, *q) for a in A] for q in zip(S, rad, wing)])
+        for j in range(nk+1):          # it stands on its feet
+            G[0, j, 2] = max(0., .030*high/.44*(1-2.2*max(0., math.cos(2*A[j]+t0))**2))
+        dark = np.array([.55, .80, .82, .66, .56, .60, .72, .92, 1., 1., .94])
+        b_ = "black" if who.trim == "spike" and who.id != "naga" else "bone"
+        tone = dark[:, None]*np.array([[.80+.20*min(1, max(0, lobe(a, 5 if s > .5 else 4)+.4)) for a in A] for s in S])
+        hue = np.array([.94, .86, .72]) if b_ == "bone" else np.ones(3)
+        weave.tube(m, G, BEAST, b_, lambda p: p-V(0, 0, high*.45), tone[..., None]*hue)
+        rim, mid = lambda a: at(a, S[-1], rad[-1], wing[-1]), V(0, 0, high*.945)          # its worn face, dished by sitting, a ring round the marrow
+        weave.disc(m, lambda a, q: mid+(rim(a)-mid)*q*1.06+Z*(-.002*q+(mid-rim(a))[2]*(q**4-q)*-1+.006*math.exp(-((q-.42)/.10)**2)), BEAST, b_, lambda a, q: hue*(.70+.24*q-.22*math.exp(-((q-.30)/.10)**2)), 9)
     elif kind == "log":
         craft.turned(m, (0, 0, 0), Z, [(0, d*.52), (.05, d*.50), (high-.03, d*.47), (high, d*.44)], who.wood, "beam0", sides=11, col=.95)
     else:
@@ -266,10 +302,73 @@ def bench_(l=1.9, d=.65, high=.86, who=RIVER, kind="fish", seed=0):
     return m
 
 
-def matfloor(w=2.0, l=1.4, seed=0, who=RIVER):
-    """A reed mat laid on a floor."""
+def matfloor(w=2.0, l=1.4, seed=0, who=RIVER, row="mat", fine=1., col=None, fringe=.10):
+    """A mat laid on a floor, its corners lifted a little, bound round its edge and knotted at both ends: row `mat` is plaited in two colours, `cane` a plain coarse weave. fine: how many times smaller the plait is laid."""
     m = Mesh()
-    cover.mat_over(m, [(-w/2, -l/2, .02), (w/2, -l/2, .02), (w/2, l/2, .02), (-w/2, l/2, .02)], REED, fringe=.10, col=np.asarray(who.tint)*.9, seed=seed, out=(0, 0, 1))
+    R = chance(("mat", seed))
+    p = R.uniform(0, 6)
+    nx, ny = max(7, round(w/.16)), max(7, round(l/.16))
+    c = np.asarray(col if col is not None else np.asarray(who.tint)*.95, float)
+    lift = lambda u, v: .013+.004*math.sin(7*u*w+p)*math.sin(6*v*l+2*p)+.016*max(0, abs(u)*2-.82)*max(0, abs(v)*2-.78)*25*(math.sin(3*u+5*v+p) > 0)
+    G = np.array([[V(u*w+.006*math.sin(8*v*l+p), v*l+.006*math.sin(7*u*w+p), lift(u, v)) for v in np.linspace(-.5, .5, ny)] for u in np.linspace(-.5, .5, nx)])
+    weave.cloth(m, G, c, row, fine, .012, None, hem=False, under=None, deep=.5)
+    ring = [*G[:, 0], *G[-1, 1:], *G[-2::-1, -1], *G[0, -2::-1]]
+    craft.rope(m, [q+Z*.002 for q in ring], .013, REED, "rope", sides=5, tail=False, col=c*.8)
+    if fringe:
+        for s, E in ((-1, G[0]), (1, G[-1])):          # its warp ends, knotted by the hand
+            k = round(l/.042)
+            for i in range(k):
+                t = (i+.5)/k*(ny-1)
+                j = min(ny-2, int(t))
+                a = E[j]+(E[j+1]-E[j])*(t-j)
+                L, b = fringe*R.uniform(.7, 1.1), R.uniform(-.35, .35)
+                craft.rope(m, [a, V(a[0]+s*L*.45, a[1]+b*L*.3, .012), V(a[0]+s*L*math.cos(b), a[1]+L*math.sin(b), .006)], .0055, REED, sides=3, tail=False, col=c*R.uniform(.75, 1.))
+    return m
+
+
+def bowl(r=.24, h=.15, fill=(.86, .56, .26), seed=0, row="ware0"):
+    """A great clay bowl on the floor, too heavy to carry off, with thick sap or paste in it and the stick that stirs it. fill: its colour, None for an empty one."""
+    from stock import GOODS
+    m = Mesh()
+    craft.turned(m, (0, 0, 0), Z, [(0, r*.50), (.012, r*.54), (h*.35, r*.82), (h*.72, r*.97), (h*.93, r*1.02), (h, r*1.0), (h*1.01, r*.94), (h*.93, r*.90), (h*.70, r*.86)], GOODS, row, sides=28, col=.92, cap=False)
+    if fill is None:          # empty: what lies in it is an item
+        craft.turned(m, (0, 0, 0), Z, [(h*.70, r*.86), (h*.40, r*.70), (h*.18, r*.42), (h*.14, .003)], GOODS, row, sides=28, col=.62, cap=False)
+        m.solid((0, 0, h*.3), (r*1.6, r*1.6, h*.6))
+        return m
+    stir = lambda a, q: math.sin(34*q-1.6*a)*min(1., 4*q)          # stirred, and slow to settle
+    weave.disc(m, lambda a, q: V(r*.875*q*math.cos(a), r*.875*q*math.sin(a), h*.76+.0045*stir(a, q)*(1-q)**.5+.007*q**8), BEAST, "scraped", lambda a, q: np.asarray(fill, float)*(.86+.14*stir(a, q))*(1-.35*q**6), 17)
+    works.pole(m, (r*.25, r*.1, h*.62), (r*1.35, r*.55, h*1.9), .012, WOOD, sides=7)
+    m.solid((0, 0, h/2), (r*2, r*2, h))
+    return m
+
+
+def hiderug(l=1.5, w=1.05, row="scraped", col=(1., .84, .66), spots=(1., .93, .78), seed=0):
+    """A spotted hide for the floor, scraped and in its beast's own outline, legs and neck and tail, its edge dried up off the boards."""
+    m = Mesh()
+    R = chance(("hiderug", seed))
+    p = R.uniform(0, 6)
+    n = 56
+    A = np.linspace(0, 2*math.pi, n+1)
+
+    def rim(a):
+        x, y = math.cos(a), math.sin(a)
+        q = .62+.10*math.cos(2*a)+.38*sum(math.exp(-((math.atan2(math.sin(a-b), math.cos(a-b)))/.17)**2) for b in (.62, -.62, 2.50, -2.50))+.26*math.exp(-(math.atan2(math.sin(a), math.cos(a))/.20)**2)+.20*math.exp(-(math.atan2(math.sin(a-math.pi), math.cos(a-math.pi))/.10)**2)
+        q *= 1+.035*math.sin(11*a+p)+.02*math.sin(23*a+2*p)
+        return V(x*q*l*.56, y*q*w*.72, 0)
+    E = [rim(a) for a in A]
+    Q = (0., .25, .5, .72, .88, .97, 1.)
+    at = lambda i, q: E[i]*q+Z*(.008+.007*math.sin(5*A[i]+6*q+p)*q+.030*max(0, q-.80)*5*(.5+.5*math.sin(4*A[i]+p))**2)
+    G = np.array([[at(i, q) for i in range(n+1)] for q in Q])
+    c = np.asarray(col, float)
+    T = np.array([[c*((.60+.4*min(1, abs(G[j, i, 1])/(w*.16)))*(1-.35*(Q[j] > .95))) for i in range(n+1)] for j in range(len(Q))])          # dark along its spine
+    beasts.skin(m, G, BEAST, row, tone=T)
+    beasts.skin(m, G-Z*.006, BEAST, row, out=(0, 0, -1), tone=T*.5)
+    for _ in range(90):
+        i, q = R.randrange(n), R.uniform(.12, .86)
+        o = at(i, q)*.5+at(i+1, q)*.5
+        r, a0, k = R.uniform(.010, .026), R.uniform(0, 3), R.uniform(.6, 1.)
+        P = [o+V(r*math.cos(a+a0), r*k*math.sin(a+a0), .0045) for a in np.linspace(0, 2*math.pi, 8)[:-1]]
+        beasts.cutout(m, P, [.5+.2*math.sin(x) for x in range(7)], BEAST, "bone", np.asarray(spots)*R.uniform(.7, .95), .001)
     return m
 
 

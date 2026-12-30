@@ -127,13 +127,14 @@ def hut(id, h, slot, key, title, about, high):
     r.zone("A", (-2.05, -2.05, 0), (2.05, 2.05, 2.9))
     r.windows(h, light=(.80, .90, 1.), strength=.8)
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (0, .25, 0), 0, (.95, .85, .5), use="warm")
-    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
+    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who, "sack" if high else "scale", col=(.80, .74, .66) if high else (.95, .90, .84)), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
     if high:
         r.built("bed-2", "berth", "Sling"+n, None, (-1.75, .35, 0), math.pi/2, (2.1, .9, .5))
         r.built("watch-seat", "seat", "SeatBlack", lambda: gear.seat(kind="vertebra", who=SPIKE), (-1.0, -1.1, 0), 0, (.5, .5, .44))
     else:
         r.built("table", "top", "TableHut", lambda: gear.table(1.2, .65, .70, SPIKE, "bone"), (-1.45, .55, 0), math.pi/2, (1.2, .65, .70))
-        r.built("seat-1", "seat", "SeatBlack", lambda: gear.seat(kind="vertebra", who=SPIKE), (-1.2, -.75, 0), 0, (.5, .5, .44))
+        r.built("seat-1", "seat", "SeatJoint", lambda: gear.seat(d=.36, high=.40, who=NAGA, seed=2), (-.92, -.42, 0), 0, (.5, .5, .44))
+        r.built("seat-2", "seat", "SeatJoint", None, (.86, 1.28, 0), 1.1, (.5, .5, .44))
     r.built("rail", "wall", "RailBlack", lambda: gear.spearrail(1.3, SPIKE, 5), (.0, 2.42, 0), 0, (1.3, .3, 1.7))
     r.reserve("nook-1", "store", (1.15, 1.75, 0), 2.4, (.5, .5, 1.))
     r.reserve("nook-2", "store", (-1.15, 1.70, 0), -2.4, (.8, .62, 1.))
@@ -143,7 +144,7 @@ def hut(id, h, slot, key, title, about, high):
     r.held("offcuts", "small wide basket", "store", dict(fills="nook-4"), "feathers, one for each storm they have lived through")
     if not high:
         r.held("sorter", "deep basket", "store", dict(fills="nook-3"), "gloves, sorted by the hand")
-        r.goods("work", dict(on="table"), "for sale", ["resin", "wamasu scales", "gwar hide", "saxhleel bone flute"], "rubber sap, scales to be sewn and a hide", amount="some")
+        r.goods("work", dict(on="table"), "for sale", ["resin", "gwar hide", "saxhleel bone flute", "leather strips", "swamp rat hide", "ripper eel scales", "leather"], "rubber sap, scales to be sewn, hides and strips", amount="full")
     else:
         r.held("box", "small chest", "container", dict(fills="nook-2"), "what the guards share", contents="stores", owner="the Hutan-Tzel")
     r.goods("food", A("rail", "left", .5) if False else W("s", .10), "household", ["bowl", "snail meat cooked", "claw"], "a bowl of snails and a claw with a hole in it", wide=.5)
@@ -165,26 +166,50 @@ def HutHigh():
 def cellar(r=2.7, high=2.3):
     """The clay cellar where the bone posts end: rings of baked clay, three posts coming down through the roof, a wet floor on one side."""
     m = Mesh()
-    n = 20
-    Al = np.linspace(0, 2*math.pi, n+1)
+    top = lambda q: bone.clayroof(q, r)
     prof = [(r*.98, 0), (r*1.03, .35), (r, .7), (r*1.03, 1.05), (r*.97, 1.4), (r*.88, 1.75), (r*.66, 2.08), (r*.3, high), (0., high+.04)]
-    P = np.array([[V(q*math.cos(a), q*math.sin(a), z) for a in Al] for q, z in prof])
-    gone = lambda j: abs((((Al[j]+Al[j+1])/2+math.pi/2+math.pi) % (2*math.pi))-math.pi) < .22
-    for i in range(len(prof)-1):
+    A0 = np.linspace(0, 2*math.pi, 21)
+    P = np.array([[V(q*math.cos(a), q*math.sin(a), z) for a in A0] for q, z in prof])
+    gone = lambda a, w: abs(((a+math.pi/2+math.pi) % (2*math.pi))-math.pi) < w
+    for i in range(len(prof)-1):          # what stops a walker: broad plates behind the clay
+        for j in range(20):
+            if not (i < 5 and gone((A0[j]+A0[j+1])/2, .22)):
+                q = [P[i, j+1], P[i, j], P[i+1, j], P[i+1, j+1]]
+                m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
+    n = 60          # the wall: pressed on by hand, so it swells and dips between its coils
+    Al = np.linspace(0, 2*math.pi, n+1)
+    zs = [0, .10, .22, .35, .47, .59, .71, .83, .95, 1.06, 1.18, 1.30, 1.41, 1.53, 1.65, 1.76]
+    swell = lambda a, z: .030*math.sin(5*a+2.1*z)*math.sin(4.3*z+3*a)+.016*math.sin(13*a-5*z)*math.sin(9*z+a)
+    wall = lambda a, z: np.interp(z, [p[1] for p in prof[:6]], [p[0] for p in prof[:6]])+swell(a, z)
+    G = np.array([[V(wall(a, z)*math.cos(a), wall(a, z)*math.sin(a), z) for a in Al] for z in zs])
+    damp = lambda a, z: 1-.42*max(0, math.sin(a*1.+.6))**2*max(0, 1-z/1.3)-.30*max(0, math.sin(9*a+1.7*math.sin(3*a)))**8*min(1, z)
+    C = np.array([[np.clip((.62-.10*math.cos(2*math.pi*z/.355)+3.0*swell(a, z))*damp(a, z), .12, .9)*np.array([1., .90, .82]) for a in Al] for z in zs])
+    UV = np.array([[(a*r/4, z/4) for a in Al] for z in zs])
+    N = np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0))
+    N *= -np.sign((N*G*(1, 1, 0)).sum())/np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
+    N[:, 0] = N[:, -1] = N[:, 0]
+    for i in range(len(zs)-1):
         for j in range(n):
-            if i < 5 and gone(j):
+            if zs[i+1] < 1.42 and gone((Al[j]+Al[j+1])/2, .30):
                 continue
-            q = [P[i, j+1], P[i, j], P[i+1, j], P[i+1, j+1]]
-            c = (.62 if i % 2 else .50)*(1 if i < 6 else .8)*np.array([1., .90, .82])
-            m.quad("SrClay", *q, [(p[0]/4+.5, p[1]/4+.5) for p in q] if i > 4 else [(Al[j+1]*r/4, i*.09), (Al[j]*r/4, i*.09), (Al[j]*r/4, i*.09+.09), (Al[j+1]*r/4, i*.09+.09)], c)
-            m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
+            q = [(i, j+1), (i, j), (i+1, j), (i+1, j+1)]
+            m.quad("SrClay", *(G[e] for e in q), [UV[e] for e in q], np.array([C[e] for e in q]), [N[e] for e in q])
+    Q = np.array([.88, .80, .72, .64, .55, .45, .34, .23, .12, .0])*r          # the roof: dragged smooth towards its middle, cracked and smoked
+    drag = lambda a, q: (.012*math.sin(17*a+2*math.sin(5*a))+.007*math.sin(29*a+q))*min(1, q/.9)+.030*math.sin(3*a+q*2.2)*math.sin(q*3+a)*min(1, q/.8)
+    G = np.array([[V(q*math.cos(a), q*math.sin(a), top(q)-(drag(a, q) if q < r*.87 else 0)) for a in Al] for q in Q])
+    G[0] = [V(wall(a, 1.76)*math.cos(a), wall(a, 1.76)*math.sin(a), 1.76) for a in Al]
+    C = np.array([[np.clip((.50+5.*drag(a, q))*(1-.45*math.exp(-(math.hypot(q*math.cos(a)+1.5, q*math.sin(a)-.6)/.65)**2)), .10, .8)*(1-.35*max(0, math.sin(11*a+2*math.sin(4*a)))**6*min(1, q/1.2))*np.array([1., .88, .79]) for a in Al] for q in Q])
+    m.grid("SrClay", G, G[..., :2]/4+.5, C, True, flip=True)
     coil = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
     for z, q in ((.02, .98), (.36, 1.0), (.72, .985), (1.07, 1.0), (1.42, .955), (1.76, .87), (2.09, .65)):          # the coils it was built of, thumbed together
         for a0, a1 in (((-math.pi/2+.24, 1.5*math.pi-.24),) if z < 1.8 else ((0, 2*math.pi),)):
-            A2 = np.linspace(a0, a1, 25)
-            craft.rope(m, [V(r*q*.985*math.cos(a), r*q*.985*math.sin(a), z+.012*math.sin(7*a)) for a in A2], .062, coil, "all", sides=5, tail=False, col=np.array([1., .88, .78])*(.34 if z < .3 else .52))
-    k = [V(q*math.cos(a), q*math.sin(a), z) for q, a, z in ((r*1.02, a, 0.) for a in Al[:-1])]
-    m.poly("SrClay", k, None, np.array([.50, .46, .40]))
+            A2 = np.linspace(a0, a1, 49)
+            craft.rope(m, [V((r*q*.985+.012*math.sin(11*a+z*5))*math.cos(a), (r*q*.985+.012*math.sin(11*a+z*5))*math.sin(a), z+.012*math.sin(7*a)) for a in A2], .058, coil, "all", sides=7, tail=False, col=np.array([1., .88, .78])*(.34 if z < .3 else .52))
+    Qf = np.array([0, .16, .32, .48, .62, .76, .89, 1.02])*r          # the floor, trodden: wet and dark towards one side
+    wet = lambda x, y: math.exp(-(((x-.55)/.95)**2+((y+.75)/.55)**2)**1.6)*(1+.35*math.sin(5*x+3*y))
+    G = np.array([[V(q*math.cos(a), q*math.sin(a), 0) for a in Al] for q in Qf])
+    C = np.array([[np.array([.50, .46, .40])*np.clip((1-.72*wet(p[0], p[1])-.38*min(1, math.hypot(p[0], p[1])/r)**5)*(1+.10*math.sin(4*p[0]+1)*math.sin(5*p[1])), .15, 1.1) for p in g] for g in G])
+    m.grid("SrClay", G, G[..., :2]/4+.5, C, True, flip=True)
     m.solid((0, 0, -.1), (2*r, 2*r, .2))
     for x in (-.5, .5):          # the way in
         for f in (1, -1):
@@ -201,9 +226,14 @@ def cellar(r=2.7, high=2.3):
             d = V(math.cos(t), math.sin(t), 0)*.10
             beasts.bone(m, [V(x*.88, y*.88, high+.1)+d*.6, V(x*.95, y*.95, 1.15)+d*1.3, V(x, y, -.1)+d*1.1], [.10, .075, .11], BEAST, "black", 7, knob=(1.3, 1.5), seed=k2)
         for z in (.45, 1.0, 1.6):
-            craft.bind(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .20, 4, REED, .022, sides=8, col=.6)
+            bone.wound(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .195, 5, .021, .66, seed=int(z*20)+int(a*9), loose=.26 if z > .9 else 0)
+        px, py, zt = x*.90, y*.90, top(q*.90)          # where it comes through the roof: clay pressed up round it, and burnt
+        B = np.linspace(0, 2*math.pi, 19)
+        jag = [1+.13*math.sin(3*b+a*5)+.08*math.sin(7*b+a) for b in B]
+        G = [[V(px+w3*j*math.cos(b), py+w3*j*math.sin(b), (top(math.hypot(px+w3*j*math.cos(b), py+w3*j*math.sin(b))) if dz is None else zt)+(dz if dz is not None else .015)) for b, j in zip(B, jag)] for w3, dz in ((.44, None), (.33, -.055), (.25, -.13), (.205, -.17), (.15, -.12))]
+        m.grid("SrClay", G, [[(p[0]/4+.5, p[1]/4+.5) for p in g] for g in G], np.array([.40, .33, .20, .11, .06])[:, None, None]*np.array([1., .88, .78])*np.ones((5, 19, 3)), True, flip=True)
         craft.rope(m, [V(x+.22*math.cos(z*5+a), y+.22*math.sin(z*5+a), z) for z in np.linspace(.15, 1.9, 12)], .007, craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass"), "all", sides=3, tail=False, col=np.array([.45, .70, 1.]))
-        craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=10, col=.16)
+        craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=20, col=.16)
         m.solid((x, y, 1.), (.4, .4, 2.))
     return m
 
@@ -214,7 +244,7 @@ def ClayCellar():
     r.shell("InCellar", lambda: cellar())
     r.door("spike/cellar", (0, -3.5, 0), 0., "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.7, "plank", 3))
     r.zone("A", (-2.3, -2.3, 0), (2.3, 2.3, 2.3))
-    for i, (x, y, a, w, d) in enumerate(((2.15, -.35, math.pi/2, .55, .55), (2.05, -1.0, 1.2, .55, .55), (1.75, -1.55, .8, .55, .55), (-.75, 1.75, math.pi, .8, .6), (-1.75, 1.2, -2.0, .9, .7))):
+    for i, (x, y, a, w, d) in enumerate(((2.15, -.35, math.pi/2, .55, .55), (2.05, -1.0, 1.2, .55, .55), (1.75, -1.55, .8, .55, .55), (.92, 1.72, math.pi-.45, .8, .6), (-1.75, 1.2, -2.0, .9, .7))):
         r.reserve(f"c-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("trays", "top", "TraysIn", lambda: gear.bench_(1.7, .6, .80, SPIKE, "rubber"), (-1.75, -.45, 0), math.pi/2, (1.7, .6, .8))
     r.held("jar-1", "tall jar", "store", dict(fills="c-1"), "sap, sealed with clay")
@@ -260,7 +290,7 @@ def SkullRoom():
         r.reserve(f"s-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("bed", "berth", "SlingNaga", lambda: gear.slingbed(2.05, .9, NAGA), (-.75, 1.62, 0), 0, (2.1, .95, .5))
     r.built("table", "top", "TableNaga", lambda: gear.table(1.3, .7, .72, NAGA, "bone"), (-.6, -1.45, 0), math.pi, (1.3, .7, .72))
-    r.built("seat", "seat", "SeatBone", lambda: gear.seat(kind="vertebra", who=NAGA), (-.55, -.62, 0), 0, (.5, .5, .44))
+    r.built("seat", "seat", "SeatBone", lambda: bone.stool(), (-.55, -.62, 0), 0, (.5, .5, .44))
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (.30, .38, 0), 0, (.95, .85, .5))
     r.built("trophy", "wall", "TrophyIn", lambda: bone.trophies(1.7, 2.0, 8, NAGA), (1.0, 0, 0), -math.pi/2, (1.7, .3, 2.2))
     r.held("chest", "small chest", "container", dict(fills="s-1"), "what was taken this season", contents="valuables", lock=3, owner="the band's leader", must=True)
@@ -391,10 +421,9 @@ def RoseHouse():
     r.built("counter", "top", "CounterRose", lambda: gear.counter(1.7, .62, COAST, 9, "mat"), (-.75, .55, 0), 0, (1.7, .62, .95))
     r.held("shelves", "wide shop shelves", "store", W("n", .30), "what the water gave back")
     r.held("case", "narrow tall book shelves", "store", W("w", .60), "ledgers: who lost what, and where it lay")
-    r.held("armour", "armour stand", "dressing", W("e", .88), "a centurion's, less one plate")
+    r.held("armour", "armour stand", "dressing", W("w", .10), "a centurion's, less one plate")
     r.held("stool", "stool", "seat", A("counter", "back", .12, slide=-.5), "hers", user="the antiquary")
     r.held("lamp", "hanging lantern", "light", dict(over="counter", where=[.4, .5], foot=1.78), "to look at a stone by")
-    r.held("rug", "small rug", "dressing", A("counter", "front", .15), "for the customer")
     r.held("paint", "painting", "dressing", H("e", .16, 1.55), "somebody's grandmother: nobody has asked for her")
     r.held("jar", "painted urn", "store", W("n", .72), "from the third villa on the left")
     r.held("bed", "saxhleel bed", "bed", W("w", .68, "B"), "she sleeps over her stock", user="the antiquary", must=True)
@@ -405,14 +434,14 @@ def RoseHouse():
     r.held("chair", "saxhleel chair", "seat", A("desk", "front", .06), "for the cleaning", user="the antiquary")
     r.held("lamp-b", "hanging lantern", "light", O(.45, .35, "B"), "over the desk and the bed")
     r.held("cloth", "small hanging", "dressing", H("n", .20, 1.75, "B"), "indigo, from the coast")
-    r.goods("shown", dict(on="shelves"), "for sale", ["glazed bowl", "ewer", "old velothi scrap", "skull", "shell", "candle", "napkin"], "a glazed bowl, an ewer, a skull with a gold tooth", amount="full")
+    r.goods("shown", dict(on="shelves"), "for sale", ["glazed bowl", "ewer", "old velothi scrap", "skull", "shell", "candle", "napkin", "bottle#3", "book", "beaker", "dish", "bottle", "crock"], "a glazed bowl, an ewer, dishes and bottles off the sea floor, a skull with a gold tooth", amount="full")
     r.goods("ledger", dict(on="case"), "papers", ["King of the Murkmire.esp:332E47", "King of the Murkmire.esp:332E48", "King of the Murkmire.esp:9849C1", "King of the Murkmire.esp:A75073", "chart", "ink", "pen"], "ledgers, a chart and ink")
-    r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "certificate", "book", "candle", "ewer"], "a sapphire, a coin, picks and a certificate that she wrote herself", amount="full")
+    r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "book", "candle", "gem sapphire"], "sapphires, a coin, picks and the book where she writes down what each of them was", amount="full")
     r.goods("find", dict(on="desk"), "tools", ["blade", "ingot silver", "soap", "old velothi ingot"], "a blade half cleaned, and soap")
     r.goods("book", dict(on="drawers"), "household", ["King of the Murkmire.esp:9849C2", "candle"], "Sighs of Blackwood, and a candle to read it by")
     r.free("stair-n", "zone:A", "the stair goes up along it", wall="e")
     r.free("rose-e", "zone:B", "the stair comes up here", wall="e")
-    r.view("door", (.95, -2.35, 1.7), (-1.0, 1.4, 1.0), 14)
+    r.view("door", (-.10, -2.40, 1.7), (-.05, 1.4, 1.0), 14)
     r.view("counter", (-1.6, 2.2, 1.7), (1.0, -1.8, .9), 14)
     r.view("above", (1.5, -2.2, 4.3), (-1.4, 1.4, 3.3), 14)
     return r
@@ -438,14 +467,12 @@ def Vault():
     r.held("casks", "stack of small casks", "store", W("n", .88), "rum with the pirate's mark burnt off")
     r.held("barrel", "store barrel", "container", W("n", .46), "nails and hooks", contents="stores", owner="the factor")
     r.held("rope", "rope coils on a rail", "dressing", H("e", .55, 1.45), "for the hoist")
-    r.held("lamp", "hanging lantern", "light", O(.5, .30), "over the desk")
-    r.held("lamp-2", "hanging lantern", "light", O(.62, .74), "over the stair")
     r.held("jar-u", "tall jar", "store", W("w", .10, "U"), "sealed with wax: water does it no harm")
     r.held("jar-u2", "tall jar", "store", A("jar-u", "left", .08), "the same")
     r.held("jar-u3", "wide jar", "store", W("w", .32, "U"), "live clams, with a stone on the lid")
     r.held("basket-u", "net basket", "store", W("n", .55, "U"), "crabs, not for long")
     r.held("basket-u2", "fish basket", "store", W("e", .86, "U"), "clams by the hundred")
-    r.goods("papers", dict(on="desk"), "papers", ["King of the Murkmire.esp:332E49", "King of the Murkmire.esp:2E5CCD", "lantern", "ink", "pen", "certificate"], "a ledger, a lamp, ink and a letter of marque")
+    r.goods("papers", dict(on="desk"), "papers", ["King of the Murkmire.esp:332E49", "King of the Murkmire.esp:2E5CCD", "lantern", "ink", "pen"], "a ledger, a lamp, ink and a letter of marque")
     r.goods("prizes", dict(on="rack"), "for sale", ["iron dagger", "blade", "claw", "potent shein", "greef", "horn"], "a dagger, a horn, shein and greef from a Dunmer hold", amount="full")
     r.goods("wet", dict(on="rack-u"), "stores", ["shell", "oyster meat", "ingot iron", "ingot steel", "turtle shell"], "oysters, shell and iron that waits for the smith", amount="full")
     r.rec["lights"].append(dict(kind="daylight", id="fanlight", at=[0, -3.6, 2.35], radius=6., strength=1.1, colour=[1., .86, .66], shadow=False, fixture="the gap over the quay door"))
@@ -475,12 +502,11 @@ def RoofHouse():
     r.built("burner", "hearth", "StoveRoof", lambda: hang.stove(.85, .58, .70, 3.1, (0, -.15), 3), (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
     r.held("jar", "tall jar", "store", W("w", .06), "sweet water, carried up")
     r.held("lamp", "hanging lantern", "light", O(.42, .45), "it is seen from the bar")
-    r.held("rug", "round rug", "dressing", dict(middle="zone:A", faces="s"), "the floor is cold over brick")
     r.goods("breakfast", dict(on="table"), "kitchen", ["dish", "red snapper meat cooked", "beaker", "food gourd"], "snapper, a gourd and one beaker")
-    r.goods("votive", W("w", .84), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.5)
+    r.goods("votive", W("w", .27), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.5)
     r.free("roof-s", "zone:A", "the door and her other window", wall="s")
     r.free("roof-w", "zone:A", "two windows' worth of harbour", wall="w")
-    r.view("door", (-1.7, .2, 1.7), (1.7, -.4, .9), 13)
+    r.view("door", (-1.75, -2.0, 1.7), (.7, 1.2, .8), 13)
     r.view("back", (1.9, 1.9, 1.7), (-1.6, -1.5, .9), 14)
     return r
 

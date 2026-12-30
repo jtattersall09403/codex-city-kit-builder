@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]/"kits"/"argonian-stilt-reed"))
 from stock import PAINT  # noqa: E402
+import leviathan  # noqa: E402,F401  (adds SrSkull)
 from sheets import field  # noqa: E402
 
 LIT = "SrGlass", "SrDay"          # sheets that give light
