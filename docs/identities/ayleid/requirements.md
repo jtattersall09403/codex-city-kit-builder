@@ -126,7 +126,7 @@ Metres, +Z up. Face +Y into the room, turn anticlockwise in radians. Centre bays
 |Gandranen|Split the ribbed dome above two galleries. Step down three levels of vaulted shelves for books, scrolls and clay tablets before the tomb.|
 |Gemin|Pinch the mouth between slabs, turn a rounded gallery around a listening hollow and step down to water.|
 
-The six inherited layouts are the plan. Theatre tests 12–14, sculptor tests 10 and 18, bath tests 16, library tests 20–21, Gemin tests 24–26 and arches tests 27. Removing any one loses a distinctive use or an entire people. The union of covers in scenes.json targets 28/28, with 24 required to reach 85%. The four review walks are theatre, bath, Gemin and arches. The other two prove the narrow shaft and a room cut through books. See the proof table below for the built examples.
+The six inherited layouts are the plan. Theatre tests 12–14, sculptor tests 10 and 18, bath tests 16, library tests 20–21, Gemin tests 24–26 and arches tests 27. Removing any one loses a distinctive use or an entire people. The union of covers in scenes.json targets 28/28, with 24 required to reach 85%. All six walks are on the review list, including the narrow shaft and the unfinished library. See the proof table below for the built examples.
 
 ## Proof by scene
 

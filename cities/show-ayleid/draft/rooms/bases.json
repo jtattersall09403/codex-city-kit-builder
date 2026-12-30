@@ -12,6 +12,58 @@
    28
   ]
  },
+ "ARGAyAnatomy0": {
+  "edid": "ARGAyAnatomy0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyAnatomy0.nif",
+  "obnd": [
+   -49,
+   -9,
+   -1,
+   49,
+   13,
+   161
+  ]
+ },
+ "ARGAyAnatomy1": {
+  "edid": "ARGAyAnatomy1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyAnatomy1.nif",
+  "obnd": [
+   -49,
+   -9,
+   -1,
+   49,
+   13,
+   161
+  ]
+ },
+ "ARGAyAnatomy2": {
+  "edid": "ARGAyAnatomy2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyAnatomy2.nif",
+  "obnd": [
+   -49,
+   -9,
+   -1,
+   49,
+   13,
+   161
+  ]
+ },
+ "ARGAyArcadedEdge": {
+  "edid": "ARGAyArcadedEdge",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyArcadedEdge.nif",
+  "obnd": [
+   -108,
+   0,
+   14,
+   108,
+   8,
+   85
+  ]
+ },
  "ARGAyArmBooks0Flight": {
   "edid": "ARGAyArmBooks0Flight",
   "sig": "STAT",
@@ -506,6 +558,32 @@
    178
   ]
  },
+ "ARGAyBearerVeil": {
+  "edid": "ARGAyBearerVeil",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyBearerVeil.nif",
+  "obnd": [
+   -29,
+   7,
+   22,
+   30,
+   34,
+   175
+  ]
+ },
+ "ARGAyBenchPendant": {
+  "edid": "ARGAyBenchPendant",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyBenchPendant.nif",
+  "obnd": [
+   -57,
+   -50,
+   0,
+   57,
+   50,
+   174
+  ]
+ },
  "ARGAyBoardStair": {
   "edid": "ARGAyBoardStair",
   "sig": "STAT",
@@ -558,6 +636,19 @@
    63
   ]
  },
+ "ARGAyBreach": {
+  "edid": "ARGAyBreach",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyBreach.nif",
+  "obnd": [
+   -38,
+   -38,
+   -79,
+   38,
+   38,
+   44
+  ]
+ },
  "ARGAyCabinet": {
   "edid": "ARGAyCabinet",
   "sig": "STAT",
@@ -571,6 +662,32 @@
    147
   ]
  },
+ "ARGAyCarvedSurround": {
+  "edid": "ARGAyCarvedSurround",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCarvedSurround.nif",
+  "obnd": [
+   -82,
+   -7,
+   22,
+   82,
+   18,
+   267
+  ]
+ },
+ "ARGAyCarvedTomb": {
+  "edid": "ARGAyCarvedTomb",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCarvedTomb.nif",
+  "obnd": [
+   -109,
+   -62,
+   -3,
+   123,
+   136,
+   67
+  ]
+ },
  "ARGAyCatchDrain": {
   "edid": "ARGAyCatchDrain",
   "sig": "STAT",
@@ -578,7 +695,7 @@
   "obnd": [
    -105,
    -105,
-   -11,
+   -16,
    105,
    105,
    2
@@ -675,6 +792,71 @@
    0
   ]
  },
+ "ARGAyChestLock": {
+  "edid": "ARGAyChestLock",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyChestLock.nif",
+  "obnd": [
+   -41,
+   -27,
+   6,
+   41,
+   34,
+   52
+  ]
+ },
+ "ARGAyChoirLines": {
+  "edid": "ARGAyChoirLines",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyChoirLines.nif",
+  "obnd": [
+   -105,
+   -106,
+   -1,
+   105,
+   106,
+   1
+  ]
+ },
+ "ARGAyChoirPaving0": {
+  "edid": "ARGAyChoirPaving0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyChoirPaving0.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyChoirPaving1": {
+  "edid": "ARGAyChoirPaving1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyChoirPaving1.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyChoirPaving2": {
+  "edid": "ARGAyChoirPaving2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyChoirPaving2.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
  "ARGAyCoffer": {
   "edid": "ARGAyCoffer",
   "sig": "STAT",
@@ -727,19 +909,6 @@
    420
   ]
  },
- "ARGAyColumnTall": {
-  "edid": "ARGAyColumnTall",
-  "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyColumnTall.nif",
-  "obnd": [
-   -56,
-   -56,
-   0,
-   56,
-   56,
-   630
-  ]
- },
  "ARGAyCookBoard": {
   "edid": "ARGAyCookBoard",
   "sig": "STAT",
@@ -753,16 +922,55 @@
    62
   ]
  },
+ "ARGAyCopperWash12": {
+  "edid": "ARGAyCopperWash12",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCopperWash12.nif",
+  "obnd": [
+   -104,
+   0,
+   140,
+   104,
+   1,
+   279
+  ]
+ },
+ "ARGAyCopperWash13": {
+  "edid": "ARGAyCopperWash13",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCopperWash13.nif",
+  "obnd": [
+   -104,
+   0,
+   140,
+   104,
+   1,
+   279
+  ]
+ },
+ "ARGAyCopperWash14": {
+  "edid": "ARGAyCopperWash14",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCopperWash14.nif",
+  "obnd": [
+   -104,
+   0,
+   140,
+   104,
+   1,
+   279
+  ]
+ },
  "ARGAyCourtColumn": {
   "edid": "ARGAyCourtColumn",
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCourtColumn.nif",
   "obnd": [
-   -57,
-   -57,
+   -61,
+   -61,
    0,
-   57,
-   57,
+   61,
+   61,
    420
   ]
  },
@@ -771,12 +979,116 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyCourtOculus.nif",
   "obnd": [
-   -315,
-   -315,
-   -144,
-   315,
-   315,
-   119
+   -325,
+   -325,
+   -36,
+   325,
+   325,
+   539
+  ]
+ },
+ "ARGAyCourtTendril0": {
+  "edid": "ARGAyCourtTendril0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCourtTendril0.nif",
+  "obnd": [
+   -41,
+   10,
+   -10,
+   78,
+   131,
+   422
+  ]
+ },
+ "ARGAyCourtTendril1": {
+  "edid": "ARGAyCourtTendril1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCourtTendril1.nif",
+  "obnd": [
+   -33,
+   4,
+   -21,
+   103,
+   127,
+   421
+  ]
+ },
+ "ARGAyCourtTendril2": {
+  "edid": "ARGAyCourtTendril2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCourtTendril2.nif",
+  "obnd": [
+   -100,
+   -5,
+   -20,
+   80,
+   83,
+   422
+  ]
+ },
+ "ARGAyCourtTendril3": {
+  "edid": "ARGAyCourtTendril3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCourtTendril3.nif",
+  "obnd": [
+   -35,
+   2,
+   -18,
+   117,
+   107,
+   422
+  ]
+ },
+ "ARGAyCrownLeaf0": {
+  "edid": "ARGAyCrownLeaf0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf0.nif",
+  "obnd": [
+   -62,
+   -39,
+   -147,
+   84,
+   95,
+   230
+  ]
+ },
+ "ARGAyCrownLeaf1": {
+  "edid": "ARGAyCrownLeaf1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf1.nif",
+  "obnd": [
+   -73,
+   -60,
+   -161,
+   135,
+   105,
+   258
+  ]
+ },
+ "ARGAyCrownLeaf3": {
+  "edid": "ARGAyCrownLeaf3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrownLeaf3.nif",
+  "obnd": [
+   -66,
+   -47,
+   -164,
+   104,
+   91,
+   207
+  ]
+ },
+ "ARGAyCrush1": {
+  "edid": "ARGAyCrush1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCrush1.nif",
+  "obnd": [
+   -99,
+   -125,
+   -12,
+   87,
+   59,
+   26
   ]
  },
  "ARGAyCrust1": {
@@ -803,6 +1115,58 @@
    107,
    15,
    -3
+  ]
+ },
+ "ARGAyCutFloor62": {
+  "edid": "ARGAyCutFloor62",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCutFloor62.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyCutFloor63": {
+  "edid": "ARGAyCutFloor63",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCutFloor63.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyCutFloor64": {
+  "edid": "ARGAyCutFloor64",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyCutFloor64.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyDarkLintel": {
+  "edid": "ARGAyDarkLintel",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyDarkLintel.nif",
+  "obnd": [
+   -105,
+   -9,
+   1,
+   107,
+   16,
+   139
   ]
  },
  "ARGAyDeposit0Flight": {
@@ -1364,6 +1728,19 @@
    254
   ]
  },
+ "ARGAyDrumScatter": {
+  "edid": "ARGAyDrumScatter",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyDrumScatter.nif",
+  "obnd": [
+   -98,
+   -119,
+   -14,
+   90,
+   68,
+   27
+  ]
+ },
  "ARGAyDrums4": {
   "edid": "ARGAyDrums4",
   "sig": "STAT",
@@ -1533,40 +1910,27 @@
    252
   ]
  },
- "ARGAyFloorDrain1": {
-  "edid": "ARGAyFloorDrain1",
+ "ARGAyFanPendant": {
+  "edid": "ARGAyFanPendant",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyFloorDrain1.nif",
+  "model": "Argonia\\Ayleid\\ARGAyFanPendant.nif",
+  "obnd": [
+   -189,
+   -22,
+   -151,
+   189,
+   22,
+   4
+  ]
+ },
+ "ARGAyFloorDrain2": {
+  "edid": "ARGAyFloorDrain2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyFloorDrain2.nif",
   "obnd": [
    -105,
    -105,
    -1,
-   105,
-   105,
-   3
-  ]
- },
- "ARGAyFloorGlow1": {
-  "edid": "ARGAyFloorGlow1",
-  "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyFloorGlow1.nif",
-  "obnd": [
-   -105,
-   -105,
-   0,
-   105,
-   105,
-   3
-  ]
- },
- "ARGAyFloorGlow2": {
-  "edid": "ARGAyFloorGlow2",
-  "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyFloorGlow2.nif",
-  "obnd": [
-   -105,
-   -105,
-   0,
    105,
    105,
    3
@@ -2084,12 +2448,25 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHallDrums.nif",
   "obnd": [
-   -11,
-   -14,
+   -40,
+   -30,
+   -1,
+   106,
+   27,
+   46
+  ]
+ },
+ "ARGAyHallScree": {
+  "edid": "ARGAyHallScree",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHallScree.nif",
+  "obnd": [
+   -93,
+   -87,
    -4,
-   145,
-   44,
-   45
+   75,
+   68,
+   30
   ]
  },
  "ARGAyHallStump": {
@@ -2097,12 +2474,64 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyHallStump.nif",
   "obnd": [
-   -40,
-   -40,
-   0,
-   40,
-   40,
-   124
+   -38,
+   -38,
+   -3,
+   38,
+   38,
+   158
+  ]
+ },
+ "ARGAyHighLeaf0": {
+  "edid": "ARGAyHighLeaf0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHighLeaf0.nif",
+  "obnd": [
+   -106,
+   -51,
+   -87,
+   117,
+   53,
+   42
+  ]
+ },
+ "ARGAyHighLeaf1": {
+  "edid": "ARGAyHighLeaf1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHighLeaf1.nif",
+  "obnd": [
+   -121,
+   -51,
+   -108,
+   112,
+   53,
+   40
+  ]
+ },
+ "ARGAyHighLeaf2": {
+  "edid": "ARGAyHighLeaf2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHighLeaf2.nif",
+  "obnd": [
+   -113,
+   -49,
+   -124,
+   118,
+   55,
+   41
+  ]
+ },
+ "ARGAyHighLeaf3": {
+  "edid": "ARGAyHighLeaf3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHighLeaf3.nif",
+  "obnd": [
+   -114,
+   -47,
+   -120,
+   119,
+   51,
+   43
   ]
  },
  "ARGAyHomeDeck0": {
@@ -2482,6 +2911,32 @@
    346
   ]
  },
+ "ARGAyHuntersCanvas0": {
+  "edid": "ARGAyHuntersCanvas0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHuntersCanvas0.nif",
+  "obnd": [
+   -102,
+   8,
+   73,
+   102,
+   42,
+   253
+  ]
+ },
+ "ARGAyHuntersCanvas1": {
+  "edid": "ARGAyHuntersCanvas1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyHuntersCanvas1.nif",
+  "obnd": [
+   -102,
+   8,
+   73,
+   102,
+   43,
+   252
+  ]
+ },
  "ARGAyIngleSeat": {
   "edid": "ARGAyIngleSeat",
   "sig": "STAT",
@@ -2521,13 +2976,26 @@
    0
   ]
  },
+ "ARGAyLapidaryAlcove": {
+  "edid": "ARGAyLapidaryAlcove",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLapidaryAlcove.nif",
+  "obnd": [
+   -57,
+   -15,
+   0,
+   57,
+   18,
+   201
+  ]
+ },
  "ARGAyLedge": {
   "edid": "ARGAyLedge",
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyLedge.nif",
   "obnd": [
    -105,
-   -21,
+   -3,
    0,
    105,
    9,
@@ -2560,17 +3028,82 @@
    182
   ]
  },
- "ARGAyLotusInlay": {
-  "edid": "ARGAyLotusInlay",
+ "ARGAyLotusCrown": {
+  "edid": "ARGAyLotusCrown",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyLotusInlay.nif",
+  "model": "Argonia\\Ayleid\\ARGAyLotusCrown.nif",
+  "obnd": [
+   -55,
+   -2,
+   261,
+   55,
+   53,
+   334
+  ]
+ },
+ "ARGAyLotusInlay0": {
+  "edid": "ARGAyLotusInlay0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLotusInlay0.nif",
   "obnd": [
    -253,
    -253,
-   0,
+   -1,
    253,
    253,
    1
+  ]
+ },
+ "ARGAyLotusInlay1": {
+  "edid": "ARGAyLotusInlay1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLotusInlay1.nif",
+  "obnd": [
+   -181,
+   28,
+   -1,
+   60,
+   250,
+   1
+  ]
+ },
+ "ARGAyLotusInlay2": {
+  "edid": "ARGAyLotusInlay2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLotusInlay2.nif",
+  "obnd": [
+   -250,
+   -181,
+   -1,
+   -28,
+   59,
+   1
+  ]
+ },
+ "ARGAyLotusInlay3": {
+  "edid": "ARGAyLotusInlay3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLotusInlay3.nif",
+  "obnd": [
+   -60,
+   -250,
+   -1,
+   181,
+   -28,
+   1
+  ]
+ },
+ "ARGAyLotusPier": {
+  "edid": "ARGAyLotusPier",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyLotusPier.nif",
+  "obnd": [
+   -35,
+   0,
+   0,
+   35,
+   35,
+   420
   ]
  },
  "ARGAyMasonBlock": {
@@ -2604,12 +3137,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyMountFallen.nif",
   "obnd": [
-   -32,
+   -47,
    -23,
    0,
    32,
-   149,
-   63
+   146,
+   64
   ]
  },
  "ARGAyMountStanding": {
@@ -2625,17 +3158,82 @@
    171
   ]
  },
- "ARGAyNaveArch": {
-  "edid": "ARGAyNaveArch",
+ "ARGAyNarthexArch": {
+  "edid": "ARGAyNarthexArch",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyNaveArch.nif",
+  "model": "Argonia\\Ayleid\\ARGAyNarthexArch.nif",
   "obnd": [
-   -209,
-   -35,
+   -197,
+   -11,
+   -83,
+   197,
+   24,
+   117
+  ]
+ },
+ "ARGAyNaveFan": {
+  "edid": "ARGAyNaveFan",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyNaveFan.nif",
+  "obnd": [
+   -188,
+   -113,
+   -9,
+   188,
+   113,
+   139
+  ]
+ },
+ "ARGAyNaveFlower": {
+  "edid": "ARGAyNaveFlower",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyNaveFlower.nif",
+  "obnd": [
    -42,
-   209,
+   -42,
+   0,
+   42,
+   42,
+   352
+  ]
+ },
+ "ARGAyOffcuts0": {
+  "edid": "ARGAyOffcuts0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyOffcuts0.nif",
+  "obnd": [
+   -49,
+   -37,
+   -5,
+   56,
    35,
-   417
+   10
+  ]
+ },
+ "ARGAyOffcuts1": {
+  "edid": "ARGAyOffcuts1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyOffcuts1.nif",
+  "obnd": [
+   -54,
+   -39,
+   -4,
+   51,
+   35,
+   9
+  ]
+ },
+ "ARGAyOffcuts2": {
+  "edid": "ARGAyOffcuts2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyOffcuts2.nif",
+  "obnd": [
+   -55,
+   -34,
+   -4,
+   51,
+   38,
+   9
   ]
  },
  "ARGAyOrmaBars": {
@@ -3111,12 +3709,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyOvalLive.nif",
   "obnd": [
-   -43,
+   -42,
    -34,
    0,
-   43,
+   42,
    34,
-   204
+   203
   ]
  },
  "ARGAyOvalSpent0": {
@@ -3124,12 +3722,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyOvalSpent0.nif",
   "obnd": [
-   -43,
+   -42,
    -34,
    0,
-   43,
+   42,
    34,
-   204
+   203
   ]
  },
  "ARGAyOvalSpent1": {
@@ -3137,12 +3735,12 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyOvalSpent1.nif",
   "obnd": [
-   -43,
+   -42,
    -34,
    0,
-   43,
+   42,
    34,
-   204
+   203
   ]
  },
  "ARGAyOvalSpent2": {
@@ -3150,12 +3748,51 @@
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAyOvalSpent2.nif",
   "obnd": [
-   -43,
+   -42,
    -34,
    0,
-   43,
+   42,
    34,
-   204
+   203
+  ]
+ },
+ "ARGAyPetalCoffer": {
+  "edid": "ARGAyPetalCoffer",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyPetalCoffer.nif",
+  "obnd": [
+   -35,
+   -35,
+   -11,
+   35,
+   35,
+   16
+  ]
+ },
+ "ARGAyPetalReturn": {
+  "edid": "ARGAyPetalReturn",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyPetalReturn.nif",
+  "obnd": [
+   -73,
+   -3,
+   344,
+   73,
+   69,
+   441
+  ]
+ },
+ "ARGAyPierUpHalf": {
+  "edid": "ARGAyPierUpHalf",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyPierUpHalf.nif",
+  "obnd": [
+   -30,
+   0,
+   0,
+   30,
+   29,
+   105
   ]
  },
  "ARGAyPierUpIn": {
@@ -3249,6 +3886,123 @@
    58
   ]
  },
+ "ARGAyRainLeaf0": {
+  "edid": "ARGAyRainLeaf0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainLeaf0.nif",
+  "obnd": [
+   -92,
+   -51,
+   -137,
+   111,
+   51,
+   41
+  ]
+ },
+ "ARGAyRainLeaf1": {
+  "edid": "ARGAyRainLeaf1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainLeaf1.nif",
+  "obnd": [
+   -101,
+   -51,
+   -123,
+   106,
+   53,
+   40
+  ]
+ },
+ "ARGAyRainLeaf2": {
+  "edid": "ARGAyRainLeaf2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainLeaf2.nif",
+  "obnd": [
+   -95,
+   -49,
+   -100,
+   112,
+   55,
+   41
+  ]
+ },
+ "ARGAyRainLeaf3": {
+  "edid": "ARGAyRainLeaf3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainLeaf3.nif",
+  "obnd": [
+   -98,
+   -47,
+   -183,
+   112,
+   51,
+   42
+  ]
+ },
+ "ARGAyRainRoot0": {
+  "edid": "ARGAyRainRoot0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainRoot0.nif",
+  "obnd": [
+   -18,
+   -17,
+   -1,
+   19,
+   164,
+   441
+  ]
+ },
+ "ARGAyRainRoot1": {
+  "edid": "ARGAyRainRoot1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainRoot1.nif",
+  "obnd": [
+   -15,
+   -17,
+   -1,
+   19,
+   157,
+   441
+  ]
+ },
+ "ARGAyRainRoot2": {
+  "edid": "ARGAyRainRoot2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainRoot2.nif",
+  "obnd": [
+   -15,
+   -17,
+   -1,
+   17,
+   205,
+   441
+  ]
+ },
+ "ARGAyRainRoot3": {
+  "edid": "ARGAyRainRoot3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainRoot3.nif",
+  "obnd": [
+   -15,
+   -16,
+   -1,
+   20,
+   220,
+   441
+  ]
+ },
+ "ARGAyRainRoot4": {
+  "edid": "ARGAyRainRoot4",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRainRoot4.nif",
+  "obnd": [
+   -15,
+   -17,
+   -1,
+   19,
+   170,
+   441
+  ]
+ },
  "ARGAyReadingFloor": {
   "edid": "ARGAyReadingFloor",
   "sig": "STAT",
@@ -3275,6 +4029,19 @@
    100
   ]
  },
+ "ARGAyReturnBracket": {
+  "edid": "ARGAyReturnBracket",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyReturnBracket.nif",
+  "obnd": [
+   -31,
+   -31,
+   -52,
+   31,
+   31,
+   31
+  ]
+ },
  "ARGAyRingHook": {
   "edid": "ARGAyRingHook",
   "sig": "STAT",
@@ -3286,6 +4053,84 @@
    13,
    32,
    7
+  ]
+ },
+ "ARGAyRodDrawers": {
+  "edid": "ARGAyRodDrawers",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRodDrawers.nif",
+  "obnd": [
+   -68,
+   3,
+   10,
+   68,
+   47,
+   136
+  ]
+ },
+ "ARGAyRodVice": {
+  "edid": "ARGAyRodVice",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRodVice.nif",
+  "obnd": [
+   -106,
+   -39,
+   8,
+   106,
+   37,
+   101
+  ]
+ },
+ "ARGAyRootVeil0": {
+  "edid": "ARGAyRootVeil0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRootVeil0.nif",
+  "obnd": [
+   -87,
+   -48,
+   -104,
+   83,
+   56,
+   42
+  ]
+ },
+ "ARGAyRootVeil1": {
+  "edid": "ARGAyRootVeil1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRootVeil1.nif",
+  "obnd": [
+   -94,
+   -49,
+   -175,
+   81,
+   50,
+   46
+  ]
+ },
+ "ARGAyRootVeil2": {
+  "edid": "ARGAyRootVeil2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRootVeil2.nif",
+  "obnd": [
+   -94,
+   -49,
+   -112,
+   82,
+   52,
+   42
+  ]
+ },
+ "ARGAyRootVeil3": {
+  "edid": "ARGAyRootVeil3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyRootVeil3.nif",
+  "obnd": [
+   -84,
+   -51,
+   -156,
+   87,
+   52,
+   44
   ]
  },
  "ARGAyRubble12": {
@@ -3353,17 +4198,30 @@
    25
   ]
  },
- "ARGAyRubble8": {
-  "edid": "ARGAyRubble8",
+ "ARGAyRunnel": {
+  "edid": "ARGAyRunnel",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyRubble8.nif",
+  "model": "Argonia\\Ayleid\\ARGAyRunnel.nif",
   "obnd": [
-   -95,
-   -86,
-   -4,
-   103,
-   95,
-   25
+   -23,
+   -7,
+   -36,
+   23,
+   64,
+   11
+  ]
+ },
+ "ARGAySculptorsKnife": {
+  "edid": "ARGAySculptorsKnife",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySculptorsKnife.nif",
+  "obnd": [
+   -5,
+   -9,
+   0,
+   5,
+   34,
+   4
   ]
  },
  "ARGAyShaftHead": {
@@ -3377,6 +4235,58 @@
    414,
    414,
    112
+  ]
+ },
+ "ARGAyShiver0": {
+  "edid": "ARGAyShiver0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShiver0.nif",
+  "obnd": [
+   -44,
+   -35,
+   -7,
+   43,
+   34,
+   50
+  ]
+ },
+ "ARGAyShiver1": {
+  "edid": "ARGAyShiver1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShiver1.nif",
+  "obnd": [
+   -50,
+   -33,
+   -6,
+   48,
+   36,
+   48
+  ]
+ },
+ "ARGAyShiver2": {
+  "edid": "ARGAyShiver2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShiver2.nif",
+  "obnd": [
+   -43,
+   -38,
+   -5,
+   43,
+   37,
+   35
+  ]
+ },
+ "ARGAyShopInlay": {
+  "edid": "ARGAyShopInlay",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyShopInlay.nif",
+  "obnd": [
+   -129,
+   -129,
+   0,
+   129,
+   129,
+   1
   ]
  },
  "ARGAyShortBooks": {
@@ -3405,6 +4315,19 @@
    252
   ]
  },
+ "ARGAySideFan": {
+  "edid": "ARGAySideFan",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySideFan.nif",
+  "obnd": [
+   -72,
+   -113,
+   -35,
+   72,
+   113,
+   98
+  ]
+ },
  "ARGAySlateCandle": {
   "edid": "ARGAySlateCandle",
   "sig": "STAT",
@@ -3431,17 +4354,56 @@
    511
   ]
  },
+ "ARGAySpall0": {
+  "edid": "ARGAySpall0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpall0.nif",
+  "obnd": [
+   -54,
+   -23,
+   -7,
+   56,
+   40,
+   62
+  ]
+ },
+ "ARGAySpall1": {
+  "edid": "ARGAySpall1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpall1.nif",
+  "obnd": [
+   -49,
+   -23,
+   -7,
+   53,
+   37,
+   60
+  ]
+ },
  "ARGAySpiralCourt": {
   "edid": "ARGAySpiralCourt",
   "sig": "STAT",
   "model": "Argonia\\Ayleid\\ARGAySpiralCourt.nif",
   "obnd": [
-   -106,
-   0,
-   -14,
+   -108,
+   -1,
+   -39,
    106,
-   125,
-   63
+   128,
+   65
+  ]
+ },
+ "ARGAySpireLight": {
+  "edid": "ARGAySpireLight",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAySpireLight.nif",
+  "obnd": [
+   -21,
+   -21,
+   0,
+   21,
+   21,
+   199
   ]
  },
  "ARGAyStair": {
@@ -3455,6 +4417,32 @@
    105,
    105,
    129
+  ]
+ },
+ "ARGAyStairChoir": {
+  "edid": "ARGAyStairChoir",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairChoir.nif",
+  "obnd": [
+   -105,
+   -106,
+   -2,
+   105,
+   108,
+   105
+  ]
+ },
+ "ARGAyStairDetritus": {
+  "edid": "ARGAyStairDetritus",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStairDetritus.nif",
+  "obnd": [
+   -102,
+   -95,
+   9,
+   103,
+   106,
+   107
   ]
  },
  "ARGAyStairHead": {
@@ -3481,6 +4469,19 @@
    265,
    5,
    72
+  ]
+ },
+ "ARGAyStoneVise": {
+  "edid": "ARGAyStoneVise",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyStoneVise.nif",
+  "obnd": [
+   -50,
+   -30,
+   0,
+   50,
+   30,
+   134
   ]
  },
  "ARGAyStripMid": {
@@ -3587,17 +4588,17 @@
    94
   ]
  },
- "ARGAyTombOpen": {
-  "edid": "ARGAyTombOpen",
+ "ARGAyTombPendant": {
+  "edid": "ARGAyTombPendant",
   "sig": "STAT",
-  "model": "Argonia\\Ayleid\\ARGAyTombOpen.nif",
+  "model": "Argonia\\Ayleid\\ARGAyTombPendant.nif",
   "obnd": [
-   -109,
-   -62,
-   -3,
-   123,
-   136,
-   67
+   -57,
+   -50,
+   0,
+   57,
+   50,
+   247
   ]
  },
  "ARGAyTombSill": {
@@ -3650,6 +4651,45 @@
    196,
    12,
    252
+  ]
+ },
+ "ARGAyVigilHands": {
+  "edid": "ARGAyVigilHands",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyVigilHands.nif",
+  "obnd": [
+   -32,
+   -2,
+   178,
+   32,
+   41,
+   222
+  ]
+ },
+ "ARGAyVigilHead": {
+  "edid": "ARGAyVigilHead",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyVigilHead.nif",
+  "obnd": [
+   -31,
+   -27,
+   199,
+   31,
+   39,
+   306
+  ]
+ },
+ "ARGAyViseBed": {
+  "edid": "ARGAyViseBed",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyViseBed.nif",
+  "obnd": [
+   -46,
+   -36,
+   -1,
+   46,
+   37,
+   118
   ]
  },
  "ARGAyWallBegun0": {
@@ -3756,6 +4796,19 @@
    315
   ]
  },
+ "ARGAyWelkPlait": {
+  "edid": "ARGAyWelkPlait",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWelkPlait.nif",
+  "obnd": [
+   -29,
+   -2,
+   108,
+   29,
+   48,
+   265
+  ]
+ },
  "ARGAyWelkyndCup": {
   "edid": "ARGAyWelkyndCup",
   "sig": "STAT",
@@ -3767,6 +4820,123 @@
    20,
    19,
    62
+  ]
+ },
+ "ARGAyWestInlay": {
+  "edid": "ARGAyWestInlay",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWestInlay.nif",
+  "obnd": [
+   -165,
+   -165,
+   0,
+   165,
+   165,
+   1
+  ]
+ },
+ "ARGAyWetCourt0": {
+  "edid": "ARGAyWetCourt0",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWetCourt0.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyWetCourt1": {
+  "edid": "ARGAyWetCourt1",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWetCourt1.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyWetCourt2": {
+  "edid": "ARGAyWetCourt2",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWetCourt2.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyWetCourt3": {
+  "edid": "ARGAyWetCourt3",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWetCourt3.nif",
+  "obnd": [
+   -105,
+   -105,
+   -20,
+   105,
+   105,
+   0
+  ]
+ },
+ "ARGAyWitnessEast": {
+  "edid": "ARGAyWitnessEast",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWitnessEast.nif",
+  "obnd": [
+   -33,
+   -26,
+   0,
+   33,
+   30,
+   255
+  ]
+ },
+ "ARGAyWitnessNiche": {
+  "edid": "ARGAyWitnessNiche",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWitnessNiche.nif",
+  "obnd": [
+   -48,
+   -24,
+   0,
+   48,
+   13,
+   382
+  ]
+ },
+ "ARGAyWitnessWest": {
+  "edid": "ARGAyWitnessWest",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWitnessWest.nif",
+  "obnd": [
+   -33,
+   -26,
+   0,
+   33,
+   30,
+   255
+  ]
+ },
+ "ARGAyWorkshopFiligree": {
+  "edid": "ARGAyWorkshopFiligree",
+  "sig": "STAT",
+  "model": "Argonia\\Ayleid\\ARGAyWorkshopFiligree.nif",
+  "obnd": [
+   -62,
+   -11,
+   13,
+   62,
+   3,
+   227
   ]
  }
 }

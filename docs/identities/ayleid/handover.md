@@ -2,9 +2,9 @@
 
 Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `b6accabf8`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
-**Checkpoint, 22:23 UTC.** The Aransel measurements below cover the last successful isolated export. A further pass on crown fractures, cap joints and approach cameras is in source. The crown seam tests pass. Recheck export costs, walks and the full comparisons before sign-off. The newest readings below cover these changes. The published model export is older.
+**Review build, 22:41 UTC.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where the independent scores are short. This export is for review. The register stays in work.
 
-[See the latest Aransel preview](../../../cities/show-ayleid/progress/aransel.md). A fresh export of all six pairs is in progress.
+The joint build produced 736 models, 62 distant versions and 52 texture maps from 25 sheets. The worst view used 412,253 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 403,005 built triangles and 13,285 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,982 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
 ## Independent readings
 
@@ -56,7 +56,7 @@ The Aransel revision passed 50 stock tests, both furnishing checks (89 pieces in
 
 ## Still owed
 
-The prior six-scene export and review pictures predate this work. Do not use them as sign-off. Apply [water](../../water.md) to [the recorded basins](water.json), check movement and dry routes, and audit pickups using the measured stock in `kits/core/furnish`. Choose at least 24 actual books by title for Gandranen, including the specified spell and skill books. Replace generic volumes in the yard and house. Keep game files, their geometry and pictures private. Held goods, bodies, interactions, swimming and final lighting need intake checks.
+The older review pictures predate this work. Do not use them as sign-off. Apply [water](../../water.md) to [the recorded basins](water.json), check movement and dry routes, and audit pickups using the measured stock in `kits/core/furnish`. Choose at least 24 actual books by title for Gandranen, including the specified spell and skill books. Replace generic volumes in the yard and house. Keep game files, their geometry and pictures private. Held goods, bodies, interactions, swimming and final lighting need intake checks.
 
 After all six pairs pass, run from `cities/show-ayleid`:
 

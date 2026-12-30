@@ -47,7 +47,7 @@ def write():
         a, b, z, yaw = start
         if z is None:
             z = max(.05, float(ground.ground(x+a, y+b)))
-        scenes.append(dict(id=name, title=title, peoples=[people], review=name in ("theatre","bath","gemin","arches"),
+        scenes.append(dict(id=name, title=title, peoples=[people], review=True,
                            line=use, centre=[x,y], radius=62, rooms=[room], start=[*world([a,b,z]),yaw],
                            hour=module.HOUR, water=0., views=views, stands_for=clients, covers=parts))
         if name in YARDS:

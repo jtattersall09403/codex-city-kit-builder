@@ -1,16 +1,16 @@
 {
  "ARGAyBathCauseway0": {
-  "full": 775,
+  "full": 774,
   "far": 102,
   "shapes": 1
  },
  "ARGAyBathCauseway1": {
-  "full": 752,
+  "full": 754,
   "far": 100,
   "shapes": 1
  },
  "ARGAyBathCauseway2": {
-  "full": 758,
+  "full": 759,
   "far": 100,
   "shapes": 1
  },
@@ -52,6 +52,16 @@
  "ARGAyBrokenShoulder": {
   "full": 634,
   "far": 84,
+  "shapes": 1
+ },
+ "ARGAyChased1": {
+  "full": 5976,
+  "far": 801,
+  "shapes": 1
+ },
+ "ARGAyChased2": {
+  "full": 5976,
+  "far": 687,
   "shapes": 1
  },
  "ARGAyChimney": {
@@ -180,8 +190,8 @@
   "shapes": 1
  },
  "ARGAyRoundFloor121": {
-  "full": 1176,
-  "far": 157,
+  "full": 3576,
+  "far": 478,
   "shapes": 1
  },
  "ARGAySeatEnd": {
@@ -190,43 +200,43 @@
   "shapes": 1
  },
  "ARGAySeatsBroken0": {
-  "full": 762,
-  "far": 100,
+  "full": 4450,
+  "far": 596,
   "shapes": 1
  },
  "ARGAySeatsBroken2": {
-  "full": 531,
-  "far": 70,
+  "full": 4350,
+  "far": 582,
   "shapes": 1
  },
  "ARGAySeatsWhole0": {
-  "full": 302,
-  "far": 40,
+  "full": 3838,
+  "far": 515,
   "shapes": 1
  },
  "ARGAySeatsWhole1": {
-  "full": 302,
-  "far": 40,
+  "full": 3920,
+  "far": 526,
   "shapes": 1
  },
  "ARGAySeatsWorn0Aisle": {
-  "full": 720,
-  "far": 94,
+  "full": 3694,
+  "far": 495,
   "shapes": 1
  },
  "ARGAySeatsWorn1": {
-  "full": 480,
-  "far": 61,
+  "full": 4356,
+  "far": 584,
   "shapes": 1
  },
  "ARGAySeatsWorn2": {
-  "full": 424,
-  "far": 55,
+  "full": 3954,
+  "far": 529,
   "shapes": 1
  },
  "ARGAySeatsWorn2Aisle": {
-  "full": 738,
-  "far": 98,
+  "full": 3868,
+  "far": 517,
   "shapes": 1
  },
  "ARGAyShelfCrown": {
@@ -237,6 +247,16 @@
  "ARGAySilt": {
   "full": 1566,
   "far": 209,
+  "shapes": 1
+ },
+ "ARGAySiltPocket0": {
+  "full": 2792,
+  "far": 373,
+  "shapes": 1
+ },
+ "ARGAySiltPocket1": {
+  "full": 2792,
+  "far": 374,
   "shapes": 1
  },
  "ARGAySleepingSpines0": {
@@ -265,8 +285,8 @@
   "shapes": 1
  },
  "ARGAyStage": {
-  "full": 1392,
-  "far": 186,
+  "full": 4572,
+  "far": 613,
   "shapes": 1
  },
  "ARGAyTusk0": {
@@ -276,12 +296,7 @@
  },
  "ARGAyTusk1": {
   "full": 337,
-  "far": 45,
-  "shapes": 1
- },
- "ARGAyTuskTall": {
-  "full": 3873,
-  "far": 519,
+  "far": 44,
   "shapes": 1
  },
  "ARGAyYardWay2": {
