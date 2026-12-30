@@ -1,0 +1,1085 @@
+{
+ "made_at": "782339dc01d203d10980359dc8e2bc0ac42bc23b",
+ "files": {
+  "LOD/meshes/Argonia/RedClay/ARGRcArchHigh_lod_0.nif": {
+   "bytes": 39740,
+   "sha256": "60473ebcdf39ed321067cc261a961c542b4d81461a30142b0652ee282738e244"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcArch_lod_0.nif": {
+   "bytes": 52394,
+   "sha256": "edb9bb946a579e6c07c47c2b63d9d8229fd1c60f7aef35cb49cad601a05fa7e2"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcBankEast_lod_0.nif": {
+   "bytes": 72744,
+   "sha256": "cca210aacf2e9450b09151e570d557ed5a947e637528a58e20fbdded37bfb482"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcBankStones_lod_0.nif": {
+   "bytes": 17277,
+   "sha256": "e7ee3aafbb4fbe20012ed00e53a6f2841de3fa69e05eff46b2319cdc1316221e"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcBankWest_lod_0.nif": {
+   "bytes": 76762,
+   "sha256": "126444915d261e2486469735213f5ceb68485f4cab8ac15c8ac7323e9b1fb164"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcBench_lod_0.nif": {
+   "bytes": 33429,
+   "sha256": "b5d6fbae1b14962ee1b23738d0942dddac7ddbf9fb23d50a582393f369673769"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcBridgeA_lod_0.nif": {
+   "bytes": 64506,
+   "sha256": "75a92c7c0d98cd967fe004bb9ff4ab1f43219d108493a7589191226d5c204e1f"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcBridgeB_lod_0.nif": {
+   "bytes": 55643,
+   "sha256": "31a0e2e2cadc45c0e1038ec7726bcfa0354f801cc54965699646d298922ed2f6"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcCausewayA_lod_0.nif": {
+   "bytes": 23690,
+   "sha256": "5cd9182448416a06a2d3c66feafab406f8965c359506387e143c681d7a801342"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcCausewayB_lod_0.nif": {
+   "bytes": 20660,
+   "sha256": "c05332b615a0f911d4354ccaeed037636b3b9c82f1eefa4f097030f316be265c"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcCliffA_lod_0.nif": {
+   "bytes": 71832,
+   "sha256": "c78dcbe5e628e2fca0a4d66621a3bd1b587ceb839ab3f1b1c4e64e24473600f2"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcCliffB_lod_0.nif": {
+   "bytes": 69934,
+   "sha256": "b7f245973c5a70a913e79121af5132a06b601f735e5ff53d2e384a1673febe9d"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcCliffC_lod_0.nif": {
+   "bytes": 75340,
+   "sha256": "41d861d0eebab1e18dc2d0568e8cc8c8cdbf3accd3d717dfc55831fe46f46a4d"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcClimber_lod_0.nif": {
+   "bytes": 85142,
+   "sha256": "7205266ed8b35060a836ff723df0777cb362dc0b3fc1c360687be7449df4077c"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcFoot_lod_0.nif": {
+   "bytes": 59269,
+   "sha256": "1d852cc805c272e085d96028533590d0af89e82a93b872b2f3394f2267e4a97a"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHall_lod_0.nif": {
+   "bytes": 44161,
+   "sha256": "0aa8ddb1e59d454921b60425347c66b53790398d21550d67b84f8e908e9d114b"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHerbHut_lod_0.nif": {
+   "bytes": 121334,
+   "sha256": "e67627511bf8fc32dfd19a075c97a26657c1f7429e62fe50b39edbaf30fac417"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHillA_lod_0.nif": {
+   "bytes": 122435,
+   "sha256": "53ecd78e05591f6b5836cf9aa06922acb073d28b850fc72f11042be5d73e7cb1"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHillB_lod_0.nif": {
+   "bytes": 136908,
+   "sha256": "67b906c0574fa97556a76c94aad00829801fc997bdd19b685cd2aae02bf19b45"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHillC_lod_0.nif": {
+   "bytes": 66268,
+   "sha256": "8fb7033304d8f77798f5260aa0e3af3d58f2f7559a0eab051f2cbb23018e7422"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHillD_lod_0.nif": {
+   "bytes": 73682,
+   "sha256": "12751c8e8362e0b5006fd4dab2873a2fbde75b6232121fcca249bd6b26f45608"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHumpsA_lod_0.nif": {
+   "bytes": 117130,
+   "sha256": "88156c4065e911504815cec1ba0409b148c74d6876ec59ecd62cdde40fa7f9c9"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHumpsB_lod_0.nif": {
+   "bytes": 37215,
+   "sha256": "96ad4248495bace54910abb56d2c58c922cc79e6e4e9a944725c5eec5ed6e3a5"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcHumpsD_lod_0.nif": {
+   "bytes": 41109,
+   "sha256": "e66f2dc35be448b9d18758f007b62d3980ed21b3a0589d99704026f6bd77cede"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcLandingL_lod_0.nif": {
+   "bytes": 21859,
+   "sha256": "68c8ffaa7ddd0c225be78d0d28bea1a1c06564cdd186ca117144a7fae5bbd2ab"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcLanding_lod_0.nif": {
+   "bytes": 11058,
+   "sha256": "c364f4973162e6068af8ebb25196b17ac41a598d736fdbfff017707821be5c46"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcLowSpan_lod_0.nif": {
+   "bytes": 8770,
+   "sha256": "e3a18ec5737c9123d667713d08dfb852b6c51ef75cf59d9986b255a90df7b80a"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcMouthFloor_lod_0.nif": {
+   "bytes": 97792,
+   "sha256": "a98487752f1716a2820f1fee3435150b842caa8d719ac138a8f45bb1252261bd"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcOldDome_lod_0.nif": {
+   "bytes": 97136,
+   "sha256": "75dea27237ecd8bd18ae2a44074606dafa26dee370a6642a8f2f25bd483441f2"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcPoolFloor_lod_0.nif": {
+   "bytes": 38443,
+   "sha256": "82774c3a2653c1c73422c7d9d03c7080c056f59f469a9b72a887ecb5b87f5dab"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcPotter_lod_0.nif": {
+   "bytes": 113386,
+   "sha256": "7f86eb291cc175f46752301b7b9c394e004091f30ebdea211dd772cec693218a"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcRoadHouse_lod_0.nif": {
+   "bytes": 87483,
+   "sha256": "7afc967bd6d649c8ca246727c7d75ac0c991b7a0760b715ba9f0f0836dfdadb9"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShelfClimber_lod_0.nif": {
+   "bytes": 57393,
+   "sha256": "91f3ef2478994bff910b897298c2f28abddc6010fd19cec4629ce40441421660"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShelfEast_lod_0.nif": {
+   "bytes": 46010,
+   "sha256": "2dda8362b94d8da0ecb49eccc5018d74f8dd7a947897c0fa30427e5e3ea491d8"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShelfWestA_lod_0.nif": {
+   "bytes": 18335,
+   "sha256": "70cdaed3c582835dd0ba39b4cd02c47b352a83c804b3e7180454dd71d65cffea"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShelfWestB_lod_0.nif": {
+   "bytes": 13285,
+   "sha256": "fb632e66ad8232d024e7bcc6fcfe861fa35b97c141d24087c6757f8e52387e19"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShelter_lod_0.nif": {
+   "bytes": 43965,
+   "sha256": "a167cd07b2dba042d505f74e119642741fe1bfbff96f78ed03df377d0b335154"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShop_lod_0.nif": {
+   "bytes": 62860,
+   "sha256": "ba19133846427a7e38283882044def98278dda6715601290a6b450c04772072a"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcShoreFloor_lod_0.nif": {
+   "bytes": 118159,
+   "sha256": "f0e94b353e2f2fe0c6029568cab1b07f99dd90312f475d458d9a9321c7f9d343"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcSpan_lod_0.nif": {
+   "bytes": 4351,
+   "sha256": "4b0a52f59d1862ebac9a4b33d42674129f5c8d96086c8aa144e0d24e7c834e22"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcStallFloor_lod_0.nif": {
+   "bytes": 35304,
+   "sha256": "334795c9038620da0f8eff41343ed04ef42750a85659a8483564a19379f2923b"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcStreetFloor_lod_0.nif": {
+   "bytes": 42993,
+   "sha256": "d2ca1741406e313949679db64b0a9205327c557a79ff2c1b0c8d896658009a14"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcTowerB_lod_0.nif": {
+   "bytes": 40135,
+   "sha256": "9407bda015ab52d3152e21fb3a53a81d3be4379337552d1020f70588f98d8cac"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcTower_lod_0.nif": {
+   "bytes": 42060,
+   "sha256": "58f2aebe7b038ced1386cf476c3bd230902fa3d7d3fdfe7eebf4bc1f09c9c49c"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcUpperHouse_lod_0.nif": {
+   "bytes": 54078,
+   "sha256": "633a7ddd822389fe1d685ad8eabc9c7dab165db49be27e65974614ec839e0fd5"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallA_lod_0.nif": {
+   "bytes": 57969,
+   "sha256": "04df3ec256833d2a09a2d2443fa42606721a28e22f0c33672c179150ddc46b07"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallB_lod_0.nif": {
+   "bytes": 56249,
+   "sha256": "bdc87ea8edf75b5302239daafaab193b59430a08f2c5dcb64762e25e2f611a48"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallC_lod_0.nif": {
+   "bytes": 104517,
+   "sha256": "4e9c74d5c60ef5da6ebad681a2aa0b4fefa27052ef88e31a2525dcfdb298b334"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallD_lod_0.nif": {
+   "bytes": 120623,
+   "sha256": "84b85abf31ac6f09fdc0fbdca848dc70940b8bae6ec896bd0ad349fefeea5e9e"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallE_lod_0.nif": {
+   "bytes": 96958,
+   "sha256": "e525e3ccde5db8baebbfcc045fe9d0276e7420e7a79e2f5b3ce856cc2a18202c"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallF_lod_0.nif": {
+   "bytes": 100229,
+   "sha256": "59f1ac3000dcb1ea7a42b253e782eaf9ba2532d6328508e6f86c3767a2bde49a"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallG_lod_0.nif": {
+   "bytes": 52754,
+   "sha256": "37dfc2bb829e4e46f7277acf71a8f7b56bacc5167876d967a5812daa9ccced81"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcWallH_lod_0.nif": {
+   "bytes": 40228,
+   "sha256": "76ebe642db424b312cdf724a55708904d1c57ae1a74d9af373aaa1c378328cd9"
+  },
+  "LOD/meshes/Argonia/RedClay/ARGRcYardFloor_lod_0.nif": {
+   "bytes": 58215,
+   "sha256": "5cf25e0abc275100ada168da6019d689cb5bf5124e6e0995e2910e1ea3bf5b3e"
+  },
+  "meshes/Argonia/RedClay/ARGRcArch.nif": {
+   "bytes": 461667,
+   "sha256": "f22310781867cccc4fccdb93ff2b778e30f5c7df1c8727afb0656e8d4c7e1572"
+  },
+  "meshes/Argonia/RedClay/ARGRcArchHigh.nif": {
+   "bytes": 353863,
+   "sha256": "a17ad1853183e96e8ad88d90b901ce4dca2aadbd06af694c4406ab3f3b3afff5"
+  },
+  "meshes/Argonia/RedClay/ARGRcAwning.nif": {
+   "bytes": 56609,
+   "sha256": "0eeee6b41eb3cf4bef490239fcc28f4020f642ddee6794c02cc0768e33eaa81a"
+  },
+  "meshes/Argonia/RedClay/ARGRcBankEast.nif": {
+   "bytes": 258048,
+   "sha256": "e774b95ce1255528c753871430d371552e5648a9c1efa089b55b82865bd01158"
+  },
+  "meshes/Argonia/RedClay/ARGRcBankStones.nif": {
+   "bytes": 186995,
+   "sha256": "4e80ca0188c13f2dc9bf0c7dcc040b19da6131d2a7085f616ca9986654f5cb13"
+  },
+  "meshes/Argonia/RedClay/ARGRcBankWest.nif": {
+   "bytes": 259416,
+   "sha256": "e114aa04ef70fe9bdca41e44f5f211ec8661270189bb7f2f9713eb3d1ac649c8"
+  },
+  "meshes/Argonia/RedClay/ARGRcBench.nif": {
+   "bytes": 256600,
+   "sha256": "d03eadf49b210cc726698425aa0ebd2388390e966416739a4b4dd0ee14db4670"
+  },
+  "meshes/Argonia/RedClay/ARGRcBoat.nif": {
+   "bytes": 100890,
+   "sha256": "94355e84990f9f213780941b6708053aa0dac8bf76e07ced82bddde486be7639"
+  },
+  "meshes/Argonia/RedClay/ARGRcBoatB.nif": {
+   "bytes": 101067,
+   "sha256": "2f27794ac4e7e14fdc66fe6745050e280b6684657f84fdc5e21dd025e72e2202"
+  },
+  "meshes/Argonia/RedClay/ARGRcBoatL.nif": {
+   "bytes": 101067,
+   "sha256": "7e8cdb204cd4be30653167f8cb1091c254f07815c550711ee0c0f178e893482d"
+  },
+  "meshes/Argonia/RedClay/ARGRcBowl.nif": {
+   "bytes": 15321,
+   "sha256": "2ac8533004548ed6fa6206542ff385e2edc85bf5ffed0990994eb65357976181"
+  },
+  "meshes/Argonia/RedClay/ARGRcBowlPlain.nif": {
+   "bytes": 16971,
+   "sha256": "52a4c6eaa1e53262eb78c7499d194f8f9bfc7b0debd2f91a0ada67f5739e5322"
+  },
+  "meshes/Argonia/RedClay/ARGRcBridgeA.nif": {
+   "bytes": 401953,
+   "sha256": "dbc7380359d5c6bd3b280c4aa3132884a9b7663e1518238d15be4b84259e7a2e"
+  },
+  "meshes/Argonia/RedClay/ARGRcBridgeB.nif": {
+   "bytes": 349718,
+   "sha256": "3b3bf2627beefaec7cfb3675d1cbb5c0ece80e2b541a9705045a5f9aabd6dca9"
+  },
+  "meshes/Argonia/RedClay/ARGRcBunchBeard.nif": {
+   "bytes": 10301,
+   "sha256": "75142de5907400ff7d84d3332d81c3af69711aab9f639bcdde9ba030071e2054"
+  },
+  "meshes/Argonia/RedClay/ARGRcBunchBush.nif": {
+   "bytes": 10332,
+   "sha256": "d4493893f79da1af20014e2a9aeb6be94483acb20813a2489b44dc47442d90bf"
+  },
+  "meshes/Argonia/RedClay/ARGRcBunchFern.nif": {
+   "bytes": 10364,
+   "sha256": "46e74f97e8877155193f41059264ed8900910980f3ca421e13c197a490889066"
+  },
+  "meshes/Argonia/RedClay/ARGRcBunchMadder.nif": {
+   "bytes": 59477,
+   "sha256": "a7e9962846bdefd9958628b54d35b98c249a2e346ff201b31862a6995f67cadc"
+  },
+  "meshes/Argonia/RedClay/ARGRcBunchMat.nif": {
+   "bytes": 10363,
+   "sha256": "c7b2e1191574a83804e5b227c4dc327c04dec3d31c7d940eb9d79696829b7e8a"
+  },
+  "meshes/Argonia/RedClay/ARGRcBunchReed.nif": {
+   "bytes": 69319,
+   "sha256": "cc25d5a6c59495872e9e2292fe0a11320dfbaab38d63cbbf04f31295f32b4c4b"
+  },
+  "meshes/Argonia/RedClay/ARGRcBuriedStreet.nif": {
+   "bytes": 5667748,
+   "sha256": "03fab397fc7718ac820d6936ef014a2f5c3538c7df999657bc941783eed2c06d"
+  },
+  "meshes/Argonia/RedClay/ARGRcBuriedStreetThings.nif": {
+   "bytes": 39808,
+   "sha256": "8f2a116c3f768519d7d870ca9540a103e3095f17412d23ff85838340b2069c2a"
+  },
+  "meshes/Argonia/RedClay/ARGRcBurrow.nif": {
+   "bytes": 5180175,
+   "sha256": "95cbe6a5ec3f99bd948701a09221a047ef415c6fa35603d58a120e2aa5e90ae7"
+  },
+  "meshes/Argonia/RedClay/ARGRcBurrowThings.nif": {
+   "bytes": 301677,
+   "sha256": "2e49a8bef1900dd2888a64875b125171a93c76a46bff2ad0e61a1d69d6271ce6"
+  },
+  "meshes/Argonia/RedClay/ARGRcCausewayA.nif": {
+   "bytes": 134841,
+   "sha256": "9f1bbf3b82c770fb470a207e6f03aa14402c4047c5ee1ca52b3fb8991db9e519"
+  },
+  "meshes/Argonia/RedClay/ARGRcCausewayB.nif": {
+   "bytes": 120457,
+   "sha256": "c543816b7687b4ed77c28950ece4c490029c403f5b817d230475d6e836d7c7c1"
+  },
+  "meshes/Argonia/RedClay/ARGRcCliffA.nif": {
+   "bytes": 732033,
+   "sha256": "7273c962f429ffcfe324f1ed1754d6c075d0849e1bf2bfb246cee6bde3d9ff83"
+  },
+  "meshes/Argonia/RedClay/ARGRcCliffB.nif": {
+   "bytes": 696368,
+   "sha256": "c7910b5ce80470f6f557cd71c8a58166275c2a869069a2cf3bbd08eb9b0892a1"
+  },
+  "meshes/Argonia/RedClay/ARGRcCliffC.nif": {
+   "bytes": 751433,
+   "sha256": "cf99cf493bc3e4b1f818e6a4d2ec6fbc114646d97b60017b45cda0634a6d2a41"
+  },
+  "meshes/Argonia/RedClay/ARGRcClimber.nif": {
+   "bytes": 548060,
+   "sha256": "459ebb053ad3fb8114b88dbbe7fd5f14bbf345cee64c5b13a12bb2053c80dc30"
+  },
+  "meshes/Argonia/RedClay/ARGRcClothRackA.nif": {
+   "bytes": 29346,
+   "sha256": "453f11e5cafd27034ab6fe75d44882fa4d08ada69eaf9724d30779a8c6726a08"
+  },
+  "meshes/Argonia/RedClay/ARGRcClothRackB.nif": {
+   "bytes": 19914,
+   "sha256": "7a31cb4cc1b5dedd80cc47e03902e07b763b5aab5b3de96b112aab065087f9d5"
+  },
+  "meshes/Argonia/RedClay/ARGRcCounter.nif": {
+   "bytes": 16183,
+   "sha256": "79a2709b5afa451898dac4e15c87d2480b27527d674d88852fc6ca31e3310cbe"
+  },
+  "meshes/Argonia/RedClay/ARGRcDyeBlue.nif": {
+   "bytes": 25501,
+   "sha256": "db044c11ab10eefffcd3adec3a2240d87acbf9644d10a8685acd6c55f65dd3a5"
+  },
+  "meshes/Argonia/RedClay/ARGRcDyeRed.nif": {
+   "bytes": 25500,
+   "sha256": "2b578d6970c4b97fd624585245f5578fdb6faee74671495e7f992969ed3dc53a"
+  },
+  "meshes/Argonia/RedClay/ARGRcDyeShop.nif": {
+   "bytes": 1498528,
+   "sha256": "a26c0957604bbee0eab8eea1aefa220be949897f7d26e70af7c67a7cedb4485e"
+  },
+  "meshes/Argonia/RedClay/ARGRcDyeShopThings.nif": {
+   "bytes": 218376,
+   "sha256": "87ed6f235803db3eeff21192f4c3be7da5440a5edb58883c608be4b6bdcbb57a"
+  },
+  "meshes/Argonia/RedClay/ARGRcDyeYellow.nif": {
+   "bytes": 25503,
+   "sha256": "aa09003d144405caa1bec0f3b986905daafe94678d02e7e94429fa4bf8502aec"
+  },
+  "meshes/Argonia/RedClay/ARGRcEelRack.nif": {
+   "bytes": 10371,
+   "sha256": "75e35fbcd0e2850c6ef38424d8f84f5d30670aa7c1ce3be3e397dfba8d0fc9f2"
+  },
+  "meshes/Argonia/RedClay/ARGRcFirewood.nif": {
+   "bytes": 31074,
+   "sha256": "53f6e4477cdcaaa28039e759c6751e23e203ad3a04079abab785b57120cd9797"
+  },
+  "meshes/Argonia/RedClay/ARGRcFoot.nif": {
+   "bytes": 324818,
+   "sha256": "2403ee5923923773ac63be5e4eb65fc8b54b59da054be4ec6c2e4447bce53b0d"
+  },
+  "meshes/Argonia/RedClay/ARGRcGourd.nif": {
+   "bytes": 25450,
+   "sha256": "78af8d02273241fbc0dd8f082e69c28374425a9692ebfd14d06e4b55ef0f7396"
+  },
+  "meshes/Argonia/RedClay/ARGRcGranary.nif": {
+   "bytes": 209602,
+   "sha256": "e1215a3054d820505e21a4396c840acfbf50e17c29075cc5aefe91ffe670af73"
+  },
+  "meshes/Argonia/RedClay/ARGRcHall.nif": {
+   "bytes": 311133,
+   "sha256": "eeec79dc39a6ef273ddad534aca2db7560f3a96cb0bbe0ce758282d5cc236ca2"
+  },
+  "meshes/Argonia/RedClay/ARGRcHerbHouse.nif": {
+   "bytes": 1620161,
+   "sha256": "69cc83d4650f81dcad0d3e039a3799f00cc3a320be749d827c4c532880ee9a59"
+  },
+  "meshes/Argonia/RedClay/ARGRcHerbHouseThings.nif": {
+   "bytes": 274204,
+   "sha256": "b4d047d23081645a8bce40c54090ca569cd35864546360af2d1c824763df308f"
+  },
+  "meshes/Argonia/RedClay/ARGRcHerbHut.nif": {
+   "bytes": 1002048,
+   "sha256": "4f8b7ab073f49d89e9feb6a566d5d20d217ec444ced9d9c1d1d50bbf41e25d66"
+  },
+  "meshes/Argonia/RedClay/ARGRcHerbRack.nif": {
+   "bytes": 10372,
+   "sha256": "cac7ccca7b3d796dee022569f7aacce4ae8642563434c900c59164b0eb688fda"
+  },
+  "meshes/Argonia/RedClay/ARGRcHideRack.nif": {
+   "bytes": 112980,
+   "sha256": "34a393f4147e1e4689d8a8d18cc90cc422bde9276af0cffb835f1ef6feabeaec"
+  },
+  "meshes/Argonia/RedClay/ARGRcHillA.nif": {
+   "bytes": 906543,
+   "sha256": "7886c1496fb304623a79567f4a01fdb1a216c934cd00fb8071e99bd1655cdf89"
+  },
+  "meshes/Argonia/RedClay/ARGRcHillB.nif": {
+   "bytes": 1096343,
+   "sha256": "095bf5c900f43babdc5806a83576ea6b1fca49d3e43ec0687a06f9cbf2381bf7"
+  },
+  "meshes/Argonia/RedClay/ARGRcHillC.nif": {
+   "bytes": 528189,
+   "sha256": "56dda9271f1a87fe8540151e582f8364c2b6b8b1a04ba764f6db5529e923a005"
+  },
+  "meshes/Argonia/RedClay/ARGRcHillCloth.nif": {
+   "bytes": 21997,
+   "sha256": "dc1c447998e2c12b59be153f7a7d2b300d2a49b7e586eb51610ba3901f18df74"
+  },
+  "meshes/Argonia/RedClay/ARGRcHillD.nif": {
+   "bytes": 621014,
+   "sha256": "aa65fa5e6d9baae526cbda8b21dcad94152828f93a460912bb3e5bd960f092e5"
+  },
+  "meshes/Argonia/RedClay/ARGRcHumpsA.nif": {
+   "bytes": 907261,
+   "sha256": "c1e4c57073dc1d87e813b202293639d1b812e4e8fbae34b5f72056152a9cb958"
+  },
+  "meshes/Argonia/RedClay/ARGRcHumpsB.nif": {
+   "bytes": 293498,
+   "sha256": "e3d1a380a5e866271b45078c508f2a6e3be822632ffaae6289a5a7a573d1923e"
+  },
+  "meshes/Argonia/RedClay/ARGRcHumpsC.nif": {
+   "bytes": 28332,
+   "sha256": "00e61139f214ea15985d3c17a26ff8c801e53f1abc064de1c7311eaa721feffc"
+  },
+  "meshes/Argonia/RedClay/ARGRcHumpsD.nif": {
+   "bytes": 351372,
+   "sha256": "2747fb88375ed00af06d07e971061c6c031f04d53a7c5b5d4d327d6b4e9c90af"
+  },
+  "meshes/Argonia/RedClay/ARGRcHungEel.nif": {
+   "bytes": 6904,
+   "sha256": "7b050caca996a8696352eb1a0b2e1531da6436c107a5452ee70dae600312a3a6"
+  },
+  "meshes/Argonia/RedClay/ARGRcHurdle.nif": {
+   "bytes": 27298,
+   "sha256": "5826e62b36bf812f7c3e58633a3ce90bf57eb78352a08dce52d77eab59bb72e8"
+  },
+  "meshes/Argonia/RedClay/ARGRcJar.nif": {
+   "bytes": 14582,
+   "sha256": "a899334efff2c21a47c0c9279dcb4e2cfb67539a336274fe677f7191316b8297"
+  },
+  "meshes/Argonia/RedClay/ARGRcJarB.nif": {
+   "bytes": 11183,
+   "sha256": "c795a66817d3d6df97398a9ef6fbda9dff6254852b77aefa0a95b543494154fb"
+  },
+  "meshes/Argonia/RedClay/ARGRcJarGreen.nif": {
+   "bytes": 22889,
+   "sha256": "1d9e260df2486568974cf36dfbf89a44e02d184e0fa8402587966b9e61188676"
+  },
+  "meshes/Argonia/RedClay/ARGRcJug.nif": {
+   "bytes": 26972,
+   "sha256": "c9e47a73a0f3e4fd51416c70604d1799a61176874fcd51a87b2f0963e90c065f"
+  },
+  "meshes/Argonia/RedClay/ARGRcKiln.nif": {
+   "bytes": 3592136,
+   "sha256": "5f2dcbab54abb596741be28aa4c7840dc7cb103b0f03e6e2e856cbc9b97cf8d1"
+  },
+  "meshes/Argonia/RedClay/ARGRcKiln0.nif": {
+   "bytes": 235136,
+   "sha256": "4915da58546f2848c28ef9541492591a82a10bbf55af4a6be9f23ac22055c2e3"
+  },
+  "meshes/Argonia/RedClay/ARGRcKiln1.nif": {
+   "bytes": 237792,
+   "sha256": "36c9e19bb925e34d97e0320094130389b5171bfeb07de37aa4301d756efb4cdd"
+  },
+  "meshes/Argonia/RedClay/ARGRcKiln2.nif": {
+   "bytes": 235468,
+   "sha256": "44db1a4e8fe4f3b5c36a68ef3dbdc1f7c6b42dea3b848a29f53a18f59c1fd70b"
+  },
+  "meshes/Argonia/RedClay/ARGRcKiln3.nif": {
+   "bytes": 233160,
+   "sha256": "4dfb322dfc3ee6accb234dfaf9c05a6082f91248ca4bbab0f545eff4952a236c"
+  },
+  "meshes/Argonia/RedClay/ARGRcKilnShelf.nif": {
+   "bytes": 80829,
+   "sha256": "af3ba3ff067ee3552c995c466eb4b44a9324809a6004aff0ecb415595b2ec611"
+  },
+  "meshes/Argonia/RedClay/ARGRcKilnThings.nif": {
+   "bytes": 37064,
+   "sha256": "7626dad40eff02b1465bd1c13043b5d94344890ca1e8f6d39e3f2eee875a0a25"
+  },
+  "meshes/Argonia/RedClay/ARGRcLampPost.nif": {
+   "bytes": 27036,
+   "sha256": "a9f0b37010fa715a540ea589a065883a556fdc70fe4fb5adb2db2523ea99d12c"
+  },
+  "meshes/Argonia/RedClay/ARGRcLanding.nif": {
+   "bytes": 72143,
+   "sha256": "ab7ebd0984d75a0ba67dc7ac31b7b440d252ff6cd063184f929bbb07d769c547"
+  },
+  "meshes/Argonia/RedClay/ARGRcLandingL.nif": {
+   "bytes": 153352,
+   "sha256": "c5d8c299568de3d0facaa75564719fab4a8dbc7aa6c5df49bd495c1c2654670e"
+  },
+  "meshes/Argonia/RedClay/ARGRcLeaf.nif": {
+   "bytes": 22440,
+   "sha256": "0565a3b8289db6773cac9fce59edabb6101e8348c6a014f15e06e95b77288012"
+  },
+  "meshes/Argonia/RedClay/ARGRcLeafLow.nif": {
+   "bytes": 21603,
+   "sha256": "b35077f718172d5c4a8c735c7cd0fde29cdf1ae66379c087135499d792dec76d"
+  },
+  "meshes/Argonia/RedClay/ARGRcLeafMat.nif": {
+   "bytes": 32775,
+   "sha256": "d58061fdb4ce40c1c683daf109c1d5253a5541d73d0d5303d327440c3b7e76ca"
+  },
+  "meshes/Argonia/RedClay/ARGRcLidBasket.nif": {
+   "bytes": 76097,
+   "sha256": "b7bc2bc858aa7124b67f036ddd66bc4cd8429bc7aa54a00c8830bfd7e0a5ae9f"
+  },
+  "meshes/Argonia/RedClay/ARGRcLowSpan.nif": {
+   "bytes": 64887,
+   "sha256": "318fa5784b0e742b5e467df125b8782ea006341751690c3b762667df18a88ca8"
+  },
+  "meshes/Argonia/RedClay/ARGRcMouthFloor.nif": {
+   "bytes": 400206,
+   "sha256": "c2d09614bf4c8820b7c0f77876c0e560579816a287440c2985930f6469649bfe"
+  },
+  "meshes/Argonia/RedClay/ARGRcNetRack.nif": {
+   "bytes": 135611,
+   "sha256": "8803f2e26d37797479a9509df7a1e34dc7c17e8ad8bd1e9f3750ef5f34c3fede"
+  },
+  "meshes/Argonia/RedClay/ARGRcOldDome.nif": {
+   "bytes": 770445,
+   "sha256": "e4c4893663472209322fe27b1b6b73b190dbecf7ebcf17745a342c489a6c1ecd"
+  },
+  "meshes/Argonia/RedClay/ARGRcOven.nif": {
+   "bytes": 240258,
+   "sha256": "03dd4fbb3004777d5f97147caf74f62e250cdfea19d61abcf79e425ee2236ffc"
+  },
+  "meshes/Argonia/RedClay/ARGRcOvenBasket.nif": {
+   "bytes": 64169,
+   "sha256": "c43a7de1daf3b04377af028a328d123f4aa79c5464c20442920f2583abc6c9a6"
+  },
+  "meshes/Argonia/RedClay/ARGRcOvenShelf.nif": {
+   "bytes": 20621,
+   "sha256": "dbf74b2fe8c6c3d11eead808cbb3cf7c3a55e927c46a80d78d06707b96b2db99"
+  },
+  "meshes/Argonia/RedClay/ARGRcOvenWood.nif": {
+   "bytes": 65932,
+   "sha256": "75de48bd14afa24f8d99fe53619a67e64b653deb95c5423d3ddf5a44c168aec2"
+  },
+  "meshes/Argonia/RedClay/ARGRcPoolBlue.nif": {
+   "bytes": 149731,
+   "sha256": "11b00cbf1c0a0a2c96cf6a0bb267fb43774c5162c631894a05a2b4e4bac13a8f"
+  },
+  "meshes/Argonia/RedClay/ARGRcPoolFloor.nif": {
+   "bytes": 156535,
+   "sha256": "8aed9537a44615c44f25ef70bf7e6432a3ea4d497588ff61e75a779b3731185b"
+  },
+  "meshes/Argonia/RedClay/ARGRcPoolRed.nif": {
+   "bytes": 153726,
+   "sha256": "b56e3368f28cfb84775ec76cffce5675260744a384455f90eae687ae6cdd1c7e"
+  },
+  "meshes/Argonia/RedClay/ARGRcPoolYellow.nif": {
+   "bytes": 149169,
+   "sha256": "5e059712b71a11aa867f4f516b44394cb67151a0c7c0be8902699667852d0fc8"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotPlain.nif": {
+   "bytes": 21914,
+   "sha256": "e1d5e3bc38858ee75d1d01640fe2b17f1d3d71a935bbc842e6ddd116fa7034d5"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotRackA.nif": {
+   "bytes": 26144,
+   "sha256": "a94a54727af5073d4e4a4fd421196df0ae77a8ec7abff8812537acbbe26c6b92"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotRackB.nif": {
+   "bytes": 20620,
+   "sha256": "543a45256ebad89d37000ecd567901ca0f0a7d269e6a4412129304b9f82d813d"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotSmall.nif": {
+   "bytes": 15325,
+   "sha256": "741a977293c5ded10447ab2817cfa65d68419c96fc1cd0ced1b278b016986c0d"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotTall.nif": {
+   "bytes": 15324,
+   "sha256": "f784ce40d95d0fde85157361141caf0771f88662290af32deba250ef9269d94c"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotter.nif": {
+   "bytes": 979682,
+   "sha256": "c43413b5530c43a9d736ecb20e26491b0cae27bb2be6e13089149db71e7afed9"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotterHouse.nif": {
+   "bytes": 1536545,
+   "sha256": "6b1986e3ae99fc9b934167bcf3a8f0be46b777d47b432701827073a591a4655f"
+  },
+  "meshes/Argonia/RedClay/ARGRcPotterHouseThings.nif": {
+   "bytes": 178360,
+   "sha256": "2b53b14b53e189f60206148de2296264e42d1d5826cd5205e9b5d54d0a32be32"
+  },
+  "meshes/Argonia/RedClay/ARGRcQuay.nif": {
+   "bytes": 28293,
+   "sha256": "8ddc1657b5964446149011a02a6d8d0b5103cff57356d3aa6152ecb962ac61c6"
+  },
+  "meshes/Argonia/RedClay/ARGRcRawBowl.nif": {
+   "bytes": 15318,
+   "sha256": "d0e478ff2920b97d59c2a4b7d567181fa72b7e12a578a225a243087a0a63cecf"
+  },
+  "meshes/Argonia/RedClay/ARGRcRawPot.nif": {
+   "bytes": 15317,
+   "sha256": "337c8d5ecd6a54f1967eacbd7c621085d0fefb3e046c6bd53c6192ca84e5a4f5"
+  },
+  "meshes/Argonia/RedClay/ARGRcReedBasket.nif": {
+   "bytes": 63113,
+   "sha256": "da62913e11dbf9ea04473694ccc124e4a2c9708c48e8fc34e00773aa2fd0faea"
+  },
+  "meshes/Argonia/RedClay/ARGRcRoadHouse.nif": {
+   "bytes": 771930,
+   "sha256": "2caf80b3be15a276c67e792ddfb8f5173dc8b70c58e19c128fc2c40c45cc5188"
+  },
+  "meshes/Argonia/RedClay/ARGRcShards.nif": {
+   "bytes": 371901,
+   "sha256": "8acf6b60e4c1a4e352871deec99cde3793f24be2bc39e8684a4c9010364c20fc"
+  },
+  "meshes/Argonia/RedClay/ARGRcShardsLow.nif": {
+   "bytes": 371984,
+   "sha256": "e9414e75116b3c78b0ed2d015ce1563ecea624f89a667aed63aeb15a477760ab"
+  },
+  "meshes/Argonia/RedClay/ARGRcShelfClimber.nif": {
+   "bytes": 423501,
+   "sha256": "b9f2eec2a2c915b7f685227ff7653949f25ca602791b745aa2d3ccb3fa2d626e"
+  },
+  "meshes/Argonia/RedClay/ARGRcShelfEast.nif": {
+   "bytes": 345028,
+   "sha256": "d2026d7fb47f0db2bacb59d6e72cf9458dd8b5ae02915cffcb56016280df99e5"
+  },
+  "meshes/Argonia/RedClay/ARGRcShelfWestA.nif": {
+   "bytes": 124184,
+   "sha256": "1f9eb5a16288320f6614b5412f6ca41a3d4c2548ecde9a9667618b43842848d8"
+  },
+  "meshes/Argonia/RedClay/ARGRcShelfWestB.nif": {
+   "bytes": 95354,
+   "sha256": "e8e37df959deb06cba9ee44386a503de0c535f10133dc1e8b8fcdb5c9c651112"
+  },
+  "meshes/Argonia/RedClay/ARGRcShelter.nif": {
+   "bytes": 389900,
+   "sha256": "daaa0d38efc3e6028d427a98c77fbc72ad2faa5880c5a0dfa10f677574426c87"
+  },
+  "meshes/Argonia/RedClay/ARGRcShop.nif": {
+   "bytes": 471130,
+   "sha256": "314161feab0a3ffaa577e4a1ee2ec44e98d3123557e1edb5a3fdf9212aebe806"
+  },
+  "meshes/Argonia/RedClay/ARGRcShoreBasket.nif": {
+   "bytes": 64170,
+   "sha256": "e785b714f17b0d7223747a05dc1dafe5835b4d92521dd2881726d94d5d7afb49"
+  },
+  "meshes/Argonia/RedClay/ARGRcShoreBasketB.nif": {
+   "bytes": 76100,
+   "sha256": "5e813b966b9ab94046e900aaf1c3c253c191e760b181e9e8d029cbf3dcab06f9"
+  },
+  "meshes/Argonia/RedClay/ARGRcShoreBucket.nif": {
+   "bytes": 20960,
+   "sha256": "ed84e785f91c40629ba84f2933784b67f4a60005fa9af6b0900dafc0ac68c6fc"
+  },
+  "meshes/Argonia/RedClay/ARGRcShoreFloor.nif": {
+   "bytes": 553919,
+   "sha256": "1de5d5bb1015715e446164df1f312beb1f3045042243e5d83c0c2860c065ca24"
+  },
+  "meshes/Argonia/RedClay/ARGRcShoreOven0.nif": {
+   "bytes": 216252,
+   "sha256": "6ec2572bb767cd8b25c9207b2304d794b4fd0d123d96e4115748827130e382f8"
+  },
+  "meshes/Argonia/RedClay/ARGRcShoreOven1.nif": {
+   "bytes": 206276,
+   "sha256": "8feaa7124047584c2f2eb0748469b8525473fc0ed055cc6f792bbe86dfb671ba"
+  },
+  "meshes/Argonia/RedClay/ARGRcSideHouse.nif": {
+   "bytes": 529079,
+   "sha256": "a5861c369317d0bb2ab8ccaa9f40d929985df6e418c2018349b4dab4ec487a54"
+  },
+  "meshes/Argonia/RedClay/ARGRcSmallHouse.nif": {
+   "bytes": 565995,
+   "sha256": "a87bdbb4df51a8a13e5663d0f65d1ce4531c83aec2e754fac04ff8ad9e17ee1b"
+  },
+  "meshes/Argonia/RedClay/ARGRcSmokeHood.nif": {
+   "bytes": 40957,
+   "sha256": "6b94f83db93c56af16e67f8880f5b775420944135a4158919c717ff31249663d"
+  },
+  "meshes/Argonia/RedClay/ARGRcSmokePit.nif": {
+   "bytes": 72840,
+   "sha256": "c41eaaf17ba61bdb04d37c5a5276ee650743ac7c509a647117324a99017caed9"
+  },
+  "meshes/Argonia/RedClay/ARGRcSpan.nif": {
+   "bytes": 81278,
+   "sha256": "d5632ec79f6c10952bbc10b47bfa234286cc15d43db74e8fdaa07f2a2a28427d"
+  },
+  "meshes/Argonia/RedClay/ARGRcStakes.nif": {
+   "bytes": 9362,
+   "sha256": "31496b34f5e1431bbe866e1d8969b1851f3c85ce7d5c07199cd0f9f71cdab5ae"
+  },
+  "meshes/Argonia/RedClay/ARGRcStall.nif": {
+   "bytes": 52249,
+   "sha256": "3b134062db4fe280729385b4c01d468767697c8b8c342624c9d16221fc133169"
+  },
+  "meshes/Argonia/RedClay/ARGRcStallFloor.nif": {
+   "bytes": 128636,
+   "sha256": "040f7eb0b98ecb36329ba42b3eacc519947d720445d38f27555a83bd83559e8e"
+  },
+  "meshes/Argonia/RedClay/ARGRcStoneHall.nif": {
+   "bytes": 1567809,
+   "sha256": "335af18354469bd108b3032969a43e8067959d929e6dfe09a3328248632e49f2"
+  },
+  "meshes/Argonia/RedClay/ARGRcStoneHallThings.nif": {
+   "bytes": 372333,
+   "sha256": "e56ba49be913e00b3f808fbaf859797c4e999fdc8c95997895efd9d430db5a95"
+  },
+  "meshes/Argonia/RedClay/ARGRcStreetFloor.nif": {
+   "bytes": 150333,
+   "sha256": "f457a98e74fb7cff464266f12ba51b0d3ea2370a17cd56316547682454131c1e"
+  },
+  "meshes/Argonia/RedClay/ARGRcTotem.nif": {
+   "bytes": 467476,
+   "sha256": "dcce65ac6b7ccd3e9637dace87dd6828236badb42506526fadc8b821c95607ce"
+  },
+  "meshes/Argonia/RedClay/ARGRcTower.nif": {
+   "bytes": 278004,
+   "sha256": "567439b0ab48b51867496929f4b7d23c293c3011e2718b9784ab6ec205dfd69b"
+  },
+  "meshes/Argonia/RedClay/ARGRcTowerB.nif": {
+   "bytes": 292765,
+   "sha256": "1d33c604f4847a9e3acbb78e20ee8660a1a2fc6ed249d0c2411ef8d355bc4f9d"
+  },
+  "meshes/Argonia/RedClay/ARGRcUpperHouse.nif": {
+   "bytes": 407264,
+   "sha256": "1f481a4de8d5443b30837f3d66617f7d01b0b80aabdb7878ac9f4277b0b0543f"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallA.nif": {
+   "bytes": 354421,
+   "sha256": "a6da17753fcd9513ccb57907db29a209be4e4865a9c666f019015a5b38a7311e"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallB.nif": {
+   "bytes": 377497,
+   "sha256": "4ec1e14e9d6ba5d803ef6098b076faf508a3d80ebc4af6963a00abc63553fe8f"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallC.nif": {
+   "bytes": 690985,
+   "sha256": "9d7b864ba221fefc6fad2b28d3c679aab98bc85579f144b76675e94a5d495e4a"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallD.nif": {
+   "bytes": 806981,
+   "sha256": "0818ecea96ad8823f83830b975ef6ff5ffd840c2421fe3551bcf4cff99979447"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallE.nif": {
+   "bytes": 663464,
+   "sha256": "3a492e0826acf719269373ee1b2e3e627dc5fe67e7d80c471b1dfa2f1b589c4d"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallF.nif": {
+   "bytes": 651533,
+   "sha256": "2053777015907055be3fb17a766059f0bb8b64d9e87372a31aef47cb319ff516"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallG.nif": {
+   "bytes": 330898,
+   "sha256": "c94426fd6586805e33c55a066d44ef409822a3db57e2ada33d776ad4ae9a9d04"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallH.nif": {
+   "bytes": 261019,
+   "sha256": "ec85d17d6cb2207c241a42afe931e0fd69bbfac33375123fc6ce1833a8a875a9"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallRoom.nif": {
+   "bytes": 1464528,
+   "sha256": "a55ee261508b1d4444b0918e1ce6681c9814c57dab7a84a4dc3088463118311f"
+  },
+  "meshes/Argonia/RedClay/ARGRcWallRoomThings.nif": {
+   "bytes": 367984,
+   "sha256": "bf3e8d50d8782b592f9ea5ccb71a47b8cb2deddbdf675d3d0a8a3cfa1300e69d"
+  },
+  "meshes/Argonia/RedClay/ARGRcWovenScreen.nif": {
+   "bytes": 12739,
+   "sha256": "0d7f25be5b511ac39e84a97e136d642ec6e25256027a8003d711d57a7492c3bb"
+  },
+  "meshes/Argonia/RedClay/ARGRcYardBucket.nif": {
+   "bytes": 20971,
+   "sha256": "3a7ebc713a28aaf5561c682e0f94be59ab138fa4a1df45a62900ab5d1da7fc5a"
+  },
+  "meshes/Argonia/RedClay/ARGRcYardFloor.nif": {
+   "bytes": 277287,
+   "sha256": "c705a7a3564e435fe1552b0ba46503b2d89194705e12e5ccca2cfd9256fd1fa6"
+  },
+  "meshes/Argonia/RedClay/ARGRcYardWood.nif": {
+   "bytes": 26268,
+   "sha256": "0f9879b7ff45e6e7dad7d9ea9fd4958f3df3eec3d6971f4cdfdaba97cf275851"
+  },
+  "textures/Argonia/RedClay/RcBand.dds": {
+   "bytes": 2796344,
+   "sha256": "5d0200e0789594328cee67e2195585d7e088bf0f53cf0a9806c504118c6415d1"
+  },
+  "textures/Argonia/RedClay/RcBand_n.dds": {
+   "bytes": 5592560,
+   "sha256": "e1100fcef1461565a9747cc97df5190f22721be4471cd297797355dedf533ca2"
+  },
+  "textures/Argonia/RedClay/RcBank.dds": {
+   "bytes": 2796344,
+   "sha256": "c342101463fda109f13f71964756581c4b7922d114f54931dcd8314ce7fbd376"
+  },
+  "textures/Argonia/RedClay/RcBank_n.dds": {
+   "bytes": 5592560,
+   "sha256": "6d32b9bd336542b90d55a658a648cc525c7c81b9b5a40a4005ce852b4883e43f"
+  },
+  "textures/Argonia/RedClay/RcBrick.dds": {
+   "bytes": 699192,
+   "sha256": "fe13b14f8a08c5aa68067e715ed5ad52e671be2553fd4c70c4294c8b6a2557d8"
+  },
+  "textures/Argonia/RedClay/RcBrick_n.dds": {
+   "bytes": 1398256,
+   "sha256": "b740774e778339b97ca5615cfb64abc5fdffbbab56cbca1494d722cef790ee8c"
+  },
+  "textures/Argonia/RedClay/RcCarved.dds": {
+   "bytes": 2796344,
+   "sha256": "0826ae59baaaabe90f629087a76b385256021c66723dbe4935f52d8844180323"
+  },
+  "textures/Argonia/RedClay/RcCarved_n.dds": {
+   "bytes": 5592560,
+   "sha256": "25c32e14e4669d9ef6c17b2a1a4141b6e7a156695d81dcff3ec3fe65ea5cb58d"
+  },
+  "textures/Argonia/RedClay/RcChar.dds": {
+   "bytes": 2796344,
+   "sha256": "c18715fd10de9dfaf027c5a6de8c4b56df2c1770f1356ffb77e09d9b81e7ec1b"
+  },
+  "textures/Argonia/RedClay/RcChar_n.dds": {
+   "bytes": 5592560,
+   "sha256": "e2ac3b8005e1cf890d067cdde083b800a54386f2d65c582ffc29f0ebb7fd84e4"
+  },
+  "textures/Argonia/RedClay/RcCloth.dds": {
+   "bytes": 1398256,
+   "sha256": "fb5bc7be02284523cba3c21e8d79681eae07e43de88e127bce43452793de88ed"
+  },
+  "textures/Argonia/RedClay/RcCloth_n.dds": {
+   "bytes": 1398256,
+   "sha256": "cffc83be75f6f93394efea93ada19abe5c665357a52b73f46d5c5bfbd0285ab2"
+  },
+  "textures/Argonia/RedClay/RcCoats.dds": {
+   "bytes": 699192,
+   "sha256": "bd33c90382bc86c8dc96374f108838c2d21216a060bad392b4b124ed09fd812a"
+  },
+  "textures/Argonia/RedClay/RcCoats_n.dds": {
+   "bytes": 1398256,
+   "sha256": "354f6d14110fd9e95b91c8b09f3dbc8fe7c5f7f99306098919e86a6e25ec3962"
+  },
+  "textures/Argonia/RedClay/RcCoil.dds": {
+   "bytes": 2796344,
+   "sha256": "2b1e717cc9ec410395f834373334688a13ee519cc352283d2a8f916572f823e9"
+  },
+  "textures/Argonia/RedClay/RcCoil_n.dds": {
+   "bytes": 5592560,
+   "sha256": "9b855d4938de0e65bbaaabf1f09904a713441c74fedcc215629cd56c8ec35ad8"
+  },
+  "textures/Argonia/RedClay/RcDay.dds": {
+   "bytes": 43832,
+   "sha256": "8e5835c5cb3e41d0feef32cac1999456ff50914debbd224218b9a93231b2f877"
+  },
+  "textures/Argonia/RedClay/RcDay_g.dds": {
+   "bytes": 43832,
+   "sha256": "4e37d0e151177736728057d1cec47ae568a0198dc7ed4f04c2023b3573d19f6d"
+  },
+  "textures/Argonia/RedClay/RcDay_n.dds": {
+   "bytes": 87536,
+   "sha256": "d61253684c50c5ef3ee4bd04239ce1190c3faee00d8d19f6b70c024779f57d0c"
+  },
+  "textures/Argonia/RedClay/RcDunmer.dds": {
+   "bytes": 2796344,
+   "sha256": "7b3befc5f061c87565d7623e44fa1835bf369cb436f69b10d86c8fac592d479f"
+  },
+  "textures/Argonia/RedClay/RcDunmer_n.dds": {
+   "bytes": 5592560,
+   "sha256": "b634250ecc4dd73fcbea0f1e1c799e5988bfe6726790e64f48477127b4b99070"
+  },
+  "textures/Argonia/RedClay/RcDye.dds": {
+   "bytes": 43832,
+   "sha256": "061318a49406030c23520fe1c851cf2b0b6830ae985b7f6e82acd643b94ab070"
+  },
+  "textures/Argonia/RedClay/RcDye_n.dds": {
+   "bytes": 87536,
+   "sha256": "658f0acaa0caedc96084cf98e90039909f0c32d51bd6d72ac9ae5ef91df7b5f1"
+  },
+  "textures/Argonia/RedClay/RcEdges.dds": {
+   "bytes": 1398256,
+   "sha256": "65b051678ebc815ec7185e301c9446bcfac45eb277a418686a8cace2872abd92"
+  },
+  "textures/Argonia/RedClay/RcEdges_n.dds": {
+   "bytes": 1398256,
+   "sha256": "215b2a71893a21ba6ea914116706ba75a3b7ee8e522303afd792b44dd138dd00"
+  },
+  "textures/Argonia/RedClay/RcFret.dds": {
+   "bytes": 349680,
+   "sha256": "11cf025f747adf3eb09ca17c67265d77ffa804b1dee0df4cb4d80987707fe504"
+  },
+  "textures/Argonia/RedClay/RcFret_n.dds": {
+   "bytes": 349680,
+   "sha256": "9c8ce882e705242615916cfab69c2ee4cd9071ad2d48b8f9b57ea77e3300657f"
+  },
+  "textures/Argonia/RedClay/RcGlass.dds": {
+   "bytes": 699192,
+   "sha256": "0a6758d65a74ad514dccfe799ed764d05b7027c430757e9e29ae3a56858b3249"
+  },
+  "textures/Argonia/RedClay/RcGlass_g.dds": {
+   "bytes": 699192,
+   "sha256": "0912d77b54b60a8d304e243c399742f8c41fa0159a837f266d5965864ebe0a93"
+  },
+  "textures/Argonia/RedClay/RcGlass_n.dds": {
+   "bytes": 1398256,
+   "sha256": "0457e05f7814fcd38bc64851cf41fcc6b4f48e3169575cd5e28357a62713b1b7"
+  },
+  "textures/Argonia/RedClay/RcGlaze.dds": {
+   "bytes": 699192,
+   "sha256": "5f062ac553f112f2bc1f9a8793cb67defd7c2c40d802d948e85e81c7ad77034b"
+  },
+  "textures/Argonia/RedClay/RcGlaze_n.dds": {
+   "bytes": 1398256,
+   "sha256": "ad4d1eda2446facd0bd2232b2383bfc7dea85524c996cd803903708fd03718a7"
+  },
+  "textures/Argonia/RedClay/RcGoods.dds": {
+   "bytes": 699192,
+   "sha256": "2d8fa0b2bd44bc47889e11f5d7403705563f2f158113c8be64d82672a742f1cc"
+  },
+  "textures/Argonia/RedClay/RcGoods_n.dds": {
+   "bytes": 1398256,
+   "sha256": "efa68d101eb87e118ed53ea00aa8dcbe91c3f2d8fb827bf0107ea473ea566bea"
+  },
+  "textures/Argonia/RedClay/RcLeaf.dds": {
+   "bytes": 1398256,
+   "sha256": "4c5707b9fe105214631eebad92f618eacb4af74a1e0a9b0b652f1c06028f297d"
+  },
+  "textures/Argonia/RedClay/RcLeaf_n.dds": {
+   "bytes": 1398256,
+   "sha256": "062645af691563a16be235f8abe936d361761f16ccb965cc0fa4bb26b5765823"
+  },
+  "textures/Argonia/RedClay/RcMarks.dds": {
+   "bytes": 1398256,
+   "sha256": "046fe10ec7bcedc4aeb6cc68339b90ace473fc424d2340bb282429ab1cc2671f"
+  },
+  "textures/Argonia/RedClay/RcMarks_n.dds": {
+   "bytes": 1398256,
+   "sha256": "2ef1be83a7eed94c908d7050d2e70482aba6b677db5c5f136ec1c53e5c31cde7"
+  },
+  "textures/Argonia/RedClay/RcMetal.dds": {
+   "bytes": 699192,
+   "sha256": "d3fa5aee364f6a92c5de81124d6a6d2d5d7ae01b39fb0711ab8e3611102ef3ed"
+  },
+  "textures/Argonia/RedClay/RcMetal_n.dds": {
+   "bytes": 1398256,
+   "sha256": "03b6b4ee8691963d8c7d540d793dee293d3d7e58df2234ef2fc77f7a5c039855"
+  },
+  "textures/Argonia/RedClay/RcMud.dds": {
+   "bytes": 2796344,
+   "sha256": "06c3513137fa7dda122f22337aa6a7eac87ab722cc3ce5654411f1017c45803c"
+  },
+  "textures/Argonia/RedClay/RcMud_n.dds": {
+   "bytes": 5592560,
+   "sha256": "0f0a4b0877739322b607dcc8a16f21729374f2a899edcaebbf4803421d597288"
+  },
+  "textures/Argonia/RedClay/RcOchre.dds": {
+   "bytes": 2796344,
+   "sha256": "57613aa512da16fc4173ccd24b8a18ad338b0c0bbb37d83632cbabff51d82d30"
+  },
+  "textures/Argonia/RedClay/RcOchre_n.dds": {
+   "bytes": 5592560,
+   "sha256": "09a21f0065e769c9932ef340b34906b4bc2fea0443a611ed762c89637d6584ba"
+  },
+  "textures/Argonia/RedClay/RcRed.dds": {
+   "bytes": 2796344,
+   "sha256": "2a8803b20a45cc51ea6836699e5f36765642c06b7a9f3aa1eea7e61e67df02c0"
+  },
+  "textures/Argonia/RedClay/RcRed_n.dds": {
+   "bytes": 5592560,
+   "sha256": "bec73862c53e8ce6d8dc68f5dd953e6efc7360f3020727a2344e8d1c1905bb02"
+  },
+  "textures/Argonia/RedClay/RcReed.dds": {
+   "bytes": 1398256,
+   "sha256": "e486af5567a891f8e4db3cf2577001bd6eae766d99935db667916bb399c56048"
+  },
+  "textures/Argonia/RedClay/RcReed_n.dds": {
+   "bytes": 1398256,
+   "sha256": "a620063c5506035eb6d3c3a125b33f0056f8e32626336ce67423d749e7f31273"
+  },
+  "textures/Argonia/RedClay/RcRock.dds": {
+   "bytes": 2796344,
+   "sha256": "4f4a82415710b334e47fe13db3eb16bb754b6ecdf5b1f90a771e0ec9f99af582"
+  },
+  "textures/Argonia/RedClay/RcRock_n.dds": {
+   "bytes": 5592560,
+   "sha256": "af5dae8a6ca825782eb3fcab7b055b034db07c3b403b74a5ff7315a852504ae5"
+  },
+  "textures/Argonia/RedClay/RcRug.dds": {
+   "bytes": 699192,
+   "sha256": "fb837c8b1d96b68fd0b3596bb37fac7cd878f6a0b5f2d978f08772e3b4a02e1b"
+  },
+  "textures/Argonia/RedClay/RcRug_n.dds": {
+   "bytes": 1398256,
+   "sha256": "5a598e15d424f3dd029dd42e81f98d0ddfad9c9edb58db1c7e22e5462548e11b"
+  },
+  "textures/Argonia/RedClay/RcSilk.dds": {
+   "bytes": 43832,
+   "sha256": "18458b6ba929ff6c7e4160d948f79bca28ec36c76acd3b5957cbd8e6d8d610f8"
+  },
+  "textures/Argonia/RedClay/RcSilk_g.dds": {
+   "bytes": 43832,
+   "sha256": "db6e721fbaf064d51462294e2c098161051190518741c62d560b62f3329aa3ef"
+  },
+  "textures/Argonia/RedClay/RcSilk_n.dds": {
+   "bytes": 87536,
+   "sha256": "7658f7124cebbfa18de39f5984d20d2557d9ca685b5833b1fa09ce5ee87f38c5"
+  },
+  "textures/Argonia/RedClay/RcSlip.dds": {
+   "bytes": 2796344,
+   "sha256": "94a4c0c5f7fbe37c0bd2e00b2b957f96664cf65abfe99a413ad0c2161410b38f"
+  },
+  "textures/Argonia/RedClay/RcSlip_n.dds": {
+   "bytes": 5592560,
+   "sha256": "aba20a61cdeda4d749dbca95f0c93ffd50c21c294fa950a148f418d8722b2681"
+  },
+  "textures/Argonia/RedClay/RcStraw.dds": {
+   "bytes": 5592560,
+   "sha256": "df3d353bb241cde8274da681d9c0d3da8d1d4a7b858d2cde901052e8528917cf"
+  },
+  "textures/Argonia/RedClay/RcStraw_n.dds": {
+   "bytes": 5592560,
+   "sha256": "9a66444645d81572d166768eb343504af0127042e2bcadd6c2ddbdf42ca63105"
+  },
+  "textures/Argonia/RedClay/RcTrodden.dds": {
+   "bytes": 2796344,
+   "sha256": "fe918e0322e0430b8fc2b9c35f46b4cbf7f77b81ae3a76ab5efebf72b5135b5b"
+  },
+  "textures/Argonia/RedClay/RcTrodden_n.dds": {
+   "bytes": 5592560,
+   "sha256": "dbd7a0eba86061e22dd833dd04afc3c6bb40c39496fbe685a7d0a312ceb9c2a2"
+  },
+  "textures/Argonia/RedClay/RcView.dds": {
+   "bytes": 174904,
+   "sha256": "7762ab942d0b100a88d72f8ebf01f78d5205c804d0acac4b41cbad1a362176d1"
+  },
+  "textures/Argonia/RedClay/RcView_g.dds": {
+   "bytes": 174904,
+   "sha256": "fcdeb0469118b36b2e384038bffdb2a9e060d6e7454f5c4778e113668c429afa"
+  },
+  "textures/Argonia/RedClay/RcView_n.dds": {
+   "bytes": 349680,
+   "sha256": "a26d59fec731cec87abc8660a393c21678b284eecd74ba505f11be035e44acd7"
+  },
+  "textures/Argonia/RedClay/RcWater.dds": {
+   "bytes": 349680,
+   "sha256": "a0fe7b8281c034fce60d3610ffc15b269a9b36c3289b89e59e293f7488181abc"
+  },
+  "textures/Argonia/RedClay/RcWater_n.dds": {
+   "bytes": 349680,
+   "sha256": "d24156a5e2887b4368ed565ac14a7cde8facd0f0174be6c33c2c1833dd977f6a"
+  },
+  "textures/Argonia/RedClay/RcWhite.dds": {
+   "bytes": 2796344,
+   "sha256": "ecb6c202ad83844406f40f64769291fe6157031d1c7ef8b952ea40e7c937cad1"
+  },
+  "textures/Argonia/RedClay/RcWhite_n.dds": {
+   "bytes": 5592560,
+   "sha256": "1e40b68cb1b2a0583acb7df5e1e5f6a501401b42201066d5930b1f704e167be4"
+  },
+  "textures/Argonia/RedClay/RcWood.dds": {
+   "bytes": 699192,
+   "sha256": "3fb981a4f403e6992a4228e44ae49c7966d8065f4b258da605804e9ccfe348c7"
+  },
+  "textures/Argonia/RedClay/RcWood_n.dds": {
+   "bytes": 1398256,
+   "sha256": "7bd20ff555a98df132837f4f8d973c6358696aaeaa68852e8f10235f3af6644e"
+  }
+ }
+}
