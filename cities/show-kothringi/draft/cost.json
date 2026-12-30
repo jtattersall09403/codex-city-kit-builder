@@ -370,7 +370,7 @@
 "big": true
 },
 "ARGKoCaptainBier": {
-"triangles": 4543,
+"triangles": 4556,
 "sheets": [
 "KoCarve",
 "KoStone"
@@ -378,9 +378,9 @@
 "middle": [
 -0.1,
 0.2,
-42.2
+44.7
 ],
-"radius": 105.8,
+"radius": 107.0,
 "big": true
 },
 "ARGKoCavern": {
@@ -739,52 +739,56 @@
 "radius": 171.7
 },
 "ARGKoFigure0": {
-"triangles": 5599,
+"triangles": 8993,
 "sheets": [
 "KoMoon"
 ],
 "middle": [
--0.0,
--3.0,
+0.3,
+-8.3,
 80.9
 ],
-"radius": 114.9
+"radius": 117.1,
+"big": true
 },
 "ARGKoFigure1": {
-"triangles": 5599,
+"triangles": 8991,
 "sheets": [
 "KoMoon"
 ],
 "middle": [
--0.0,
-5.9,
-80.9
+0.3,
+4.3,
+81.0
 ],
-"radius": 111.6
+"radius": 112.1,
+"big": true
 },
 "ARGKoFigure2": {
-"triangles": 5598,
+"triangles": 8991,
 "sheets": [
 "KoMoon"
 ],
 "middle": [
--0.0,
--5.9,
+0.3,
+-6.0,
 80.9
 ],
-"radius": 116.2
+"radius": 116.1,
+"big": true
 },
 "ARGKoFigure3": {
-"triangles": 5595,
+"triangles": 8993,
 "sheets": [
 "KoMoon"
 ],
 "middle": [
--0.0,
-5.9,
+0.3,
+3.3,
 80.9
 ],
-"radius": 111.6
+"radius": 112.4,
+"big": true
 },
 "ARGKoForge": {
 "triangles": 1984,
@@ -2078,16 +2082,17 @@
 "radius": 86.2
 },
 "ARGKoReader": {
-"triangles": 5797,
+"triangles": 7992,
 "sheets": [
 "KoMoon"
 ],
 "middle": [
 0.0,
--12.2,
+-12.3,
 76.7
 ],
-"radius": 101.7
+"radius": 101.7,
+"big": true
 },
 "ARGKoRidge": {
 "triangles": 1004,

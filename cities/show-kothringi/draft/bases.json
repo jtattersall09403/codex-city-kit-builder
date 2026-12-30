@@ -891,8 +891,8 @@
   "model": "Argonia\\Kothringi\\ARGKoFigure0.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
-   -50,
+   -61,
+   -61,
    -5,
    62,
    44,
@@ -903,8 +903,8 @@
   "model": "Argonia\\Kothringi\\ARGKoFigure1.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
-   -32,
+   -61,
+   -36,
    -5,
    62,
    44,
@@ -915,7 +915,7 @@
   "model": "Argonia\\Kothringi\\ARGKoFigure2.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
+   -61,
    -56,
    -5,
    62,
@@ -927,8 +927,8 @@
   "model": "Argonia\\Kothringi\\ARGKoFigure3.nif",
   "sig": "STAT",
   "obnd": [
-   -62,
-   -32,
+   -61,
+   -38,
    -5,
    62,
    44,
@@ -2480,7 +2480,7 @@
    -4,
    86,
    43,
-   89
+   94
   ]
  },
  "ARGKoTombDress": {

@@ -57,6 +57,37 @@ def _head(P, c=(0, 0, 0), s=1., turn=0., nod=0., hair="bun", eyes=True, beard=Fa
     return d*s
 
 
+def _hewn(P, c, r, seed, n=34):
+    """A block as the pick left it: flat facets about a middle, each with the strokes of the chisel across it."""
+    g = np.random.default_rng(seed+40)
+    D = g.normal(size=(n, 3))
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    r = np.asarray(r, float)
+    Q = (P-np.asarray(c, float))/r
+    best, at = np.full(P.shape[:-1], -9.), np.zeros(P.shape[:-1], int)
+    for i, k in enumerate(D):
+        v = Q@k-g.uniform(.72, 1.)
+        at = np.where(v > best, i, at)
+        best = np.maximum(best, v)
+    A = np.cross(D, [.3, .2, 1.])
+    A /= np.linalg.norm(A, axis=1)[:, None]
+    return best*min(r)+.007*np.sin((P*A[at]).sum(-1)*95)
+
+
+def _hand(P, h, to, s):
+    """A hand at h that points along `to`: a flat palm, four fingers together and a thumb."""
+    f = np.asarray(to, float)/np.linalg.norm(to)
+    x = np.cross(f, (0, -.5, 1.))
+    x /= np.linalg.norm(x)
+    y = np.cross(x, f)
+    q = np.stack([(P-h)@x, (P-h)@f, (P-h)@y], -1)
+    d = _egg(q, (0, .035, 0), (.044, .058, .022))
+    for i in range(4):
+        u = -.033+.022*i
+        d = _join(d, _cap(q, (u, .07, 0), (u*1.1, .145+.018*(i in (1, 2)), -.012), .0125, .010), .006)
+    return _join(d, _cap(q, (s*.034, .02, 0), (s*.072, .075, -.01), .014, .011), .012)
+
+
 def _body(P, pose, seated=False, drum=False, book=False, head=True):
     """A robed figure 1.75 high standing at the origin, looking toward -y. pose: hands left and right as points."""
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
@@ -79,7 +110,7 @@ def _body(P, pose, seated=False, drum=False, book=False, head=True):
         e = mid+out/np.linalg.norm(out)*math.sqrt(max(.30**2-(L/2)**2, .0004))
         d = _join(d, _cap(P, sh, e, .072, .056), .05)
         d = _join(d, _cap(P, e, h, .060, .040)+.008*np.sin(z*60), .03)
-        d = _join(d, _egg(P, h, (.040, .045, .055)), .02)
+        d = _join(d, _hand(P, h, h-e, -s), .02)
     d = _join(d, _cap(P, (0, .02, 1.33+dz), (0, .0, 1.50+dz), .060, .052), .05)
     d = _join(d, _cap(P, (-.15, .02, 1.34+dz), (.15, .02, 1.34+dz), .075), .05)
     if head:
@@ -110,9 +141,8 @@ def _cut(kind, pose, step, tris, rock, wear, seed):
         q = POSES[pose]
         d = _body(P, q, pose == "reader", pose == "drummer", pose == "reader", False)
         if rock:                                      # what the chisel has not freed: rough stone to the waist, and behind the back
-            n = .05*wave(P, .32, seed)
-            r = np.minimum(_egg(P, (0, .42, .80), (.74, .30, 1.12))*1.3+n*1.6, _egg(P, (0, .12, .02), (.60, .50, rock))+n)
-            d = _join(d, np.maximum(r, np.maximum(np.abs(P[..., 0])-.70, np.maximum(P[..., 2]-1.90, P[..., 1]-.5))), .05)
+            r = np.minimum(_hewn(P, (0, .50, .85), (.80, .36, 1.35), seed), _hewn(P, (0, .16, rock*.2), (.66, .56, rock*.95), seed+1))+.012*wave(P, .3, seed)
+            d = _join(d, np.maximum(r, np.maximum(np.abs(P[..., 0])-.70, np.maximum(P[..., 2]-1.90, P[..., 1]-.5))), .018)
     elif kind == "head":                              # a figure's own head, cut at a third of the robe's step: a face is what the eye goes to
         q = POSES[pose]
         d = _head(P, (0, 0, 0), 1.22, q.get("turn", 0.), q.get("nod", 0.), q.get("hair", "bun"), beard=q.get("beard", False))
@@ -156,9 +186,9 @@ def _lay(m, P, N, mat, scale, dark, o=1.):
 def figure(pose="praying", rock=.95, wear=.15, tris=4200, seed=0, scale=1.25, mat=MOON):
     """A moonstone figure, 1.95 high at this scale. rock: how high the unworked stone still holds it, 0 for one that stands free (`reader` sits, a book in her lap)."""
     m = Mesh()
-    P, N, O = _cut("figure", pose, .017, round(tris*.68), rock, wear, seed)
+    P, N, O = _cut("figure", pose, .013, round(tris*.72), rock, wear, seed)
     _lay(m, P, N, mat, scale, 1., O)
-    P, N, O = _cut("head", pose, .0075, round(tris*.32), 0., min(wear, .25), seed)
+    P, N, O = _cut("head", pose, .0075, round(tris*.28), 0., min(wear, .25), seed)
     _lay(m, P+[0, -.02, 1.63-(.02 if pose == "reader" else 0)], N, mat, scale, 1., O)
     m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])
     return m

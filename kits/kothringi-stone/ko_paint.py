@@ -23,9 +23,19 @@ def beads():
     return glass.four({'rbgn'[i]: glass.Window(pattern="square", panes=(1, 1), tints=(c,), lead=tuple(int(v*.8) for v in c[0]), bar=.002, raised=.001, clear=.9, tilt=.1, lamp=(255, 236, 205), inside=1., even=1., dirt=.05, seed=i+3) for i, c in enumerate(t)})
 
 
-def dim(r, k=.30):
-    """Beads give a third of their light: more, and they lose their round and read as paint."""
-    return tuple(v*k if i > 3 and isinstance(v, np.ndarray) else v for i, v in enumerate(r))
+def gems(r, k=.34):
+    """Each quarter of the beads' sheet is one ball of glass seen from the front: dark at its rim, a deep middle, lit low where the light leaves it and a glint high where it comes in.
+    A bead of one colour, or one that glows all over, reads as a paper dot."""
+    r = r[0] if isinstance(r[0], tuple) else r
+    n = r[0].shape[0]
+    y, x = (np.mgrid[0:n, 0:n].astype("f4")+.5)/n
+    u, v = (x*2 % 1-.5)/.16, (y*2 % 1-.5)/.16                # the bead's edge lies at 1: ko_stone.bead lays .16 of a sheet from its middle to its rim (half a quarter is .25)
+    u, v = u/2, v/2
+    d = np.hypot(u, v)
+    lit = (.10+.55*np.exp(-((u-.12)**2+(v-.42)**2)/.16)+.22*(1-ease(d, .55, 1.)))
+    glint = np.exp(-((u+.30)**2+(v+.40)**2)/.012)
+    put = lambda a, w: (a*lit[..., None]*w+glint[..., None]*.8*w).clip(0, 1).astype("f4")
+    return tuple(put(a, 1.) if i == 0 else put(a, k) if i > 3 and isinstance(a, np.ndarray) and a.ndim == 3 else a for i, a in enumerate(r))
 
 
 # ---- carving: one metre cells, four across and four down the sheet, cut into the plain stone. 'cell' in ko_carve picks one.
@@ -140,7 +150,7 @@ FE = metal.Metal(base=(58, 48, 42), bright=(120, 104, 90), skin=(40, 30, 24), ru
 CLOTH_LOOK = cloth.Cloth(cells=dict(red=((158, 44, 34), (214, 168, 84), "dagged:band"), blue=((44, 74, 122), (206, 178, 120), "fringe:step"), yellow=((206, 156, 58), (138, 48, 36), "scallop:stripe"), hide=((122, 96, 68), (84, 62, 44), "hide")), fade=.35, dirt=.4, folds=.6, seed=74)
 MAKE = {
     "KoField": lambda: masonry.stone(FIELD), "KoStone": lambda: masonry.stone(PLAIN), "KoPave": lambda: masonry.stone(PAVE), "KoRock": rock, "KoCarve": carving,
-    "KoMetal": lambda: metal.pair(CU, FE), "KoBead": lambda: dim(beads()),
+    "KoMetal": lambda: metal.pair(CU, FE), "KoBead": lambda: gems(beads()),
     "KoFibre": lambda: fibre.sheet(fibre.Fibre(straw=(172, 154, 116), cane=(140, 122, 90), rope=(128, 114, 88), dark=(66, 56, 42), age=.6, wet=.25, seed=71)),
     "KoReed": lambda: fibre.sheet(fibre.Fibre(straw=(178, 146, 88), cane=(156, 122, 72), rope=(150, 126, 88), dye=(150, 52, 38), weave="lozenge", age=.22, wet=.08, seed=72)),
     "KoWood": lambda: wood.timber(wood.Wood(base=(98, 76, 56), grey=.42, wear=.5, checks=.75, seed=73)),

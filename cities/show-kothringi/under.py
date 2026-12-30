@@ -73,8 +73,8 @@ def models():
     piece("Joint", lambda: Q.joint(4.6, 3.6, 4)[0])
     piece("OldWall", oldwall)
     for i, (p, r) in enumerate((("reaching", 1.0), ("singer", .85), ("drummer", .8), ("listening", 1.05))):
-        piece(f"Figure{i}", lambda p=p, r=r: V.figure(p, r*.82, .04, 5600))
-    piece("Reader", lambda: V.figure("reader", 0, .03, 5800))
+        piece(f"Figure{i}", lambda p=p, r=r: V.figure(p, r*.55, .02, 9000), big=True)
+    piece("Reader", lambda: V.figure("reader", 0, .02, 8000), big=True)
     piece("RingWall", lambda: ringwall())
     piece("Bier", lambda: G.bier(seed=1, lid="slid"))
     piece("BierShut", lambda: G.bier(seed=2, lid="shut"))
@@ -388,6 +388,6 @@ def cairns(S):
         R.flames(q, 6, i, lit=i in (0, 3), few=3)
     R.gives = [dict(kind="treasure", what="the chest, the headman's shield"), dict(kind="knowledge", what="the book in the statue's lap")]
     for i, a in enumerate((73, 128, -122, -36)):
-        R.fires.append(dict(id=f"f{i}", kind="candle", fixture="held", at=[7.4*math.cos((a+4)*D), 7.4*math.sin((a+4)*D), .05], light=True, why="set down before the carved singer"))
+        R.fires.append(dict(id=f"f{i}", kind="candle", fixture="held", at=[7.3*math.cos((a+9)*D), 7.3*math.sin((a+9)*D), .05], light=True, why="set down before the carved singer"))
     R.view("a singer in the rock", (1.5, 4.6, 1.7), (8.4*math.cos(73*D), 8.4*math.sin(73*D), 1.4), 26)
     R.view("from the way out", (1.4, -8.4, 1.8), (-.8, 1.5, 1.7), 17); R.view("across the pool", (3.2, 5.6, 1.8), (-6, -1.6, 1.4), 18); R.view("the older wall", (-6.2, .8, 1.7), (-9.6, -.2, 1.6), 20); R.view("the finished statue", (4.6, 1.7, 1.7), (7.3, .1, 1.1), 24); R.view("from the way up", (.2, 8.2, 1.9), (.4, -3, 1.3), 16)
