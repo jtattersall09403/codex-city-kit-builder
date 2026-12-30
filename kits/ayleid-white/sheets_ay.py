@@ -86,9 +86,12 @@ def rainstone():
     """Polished underfoot and still wet. Leave the high grain above the film."""
     c,h,shine,metres=floodstone(526)
     wet=field.ease(shine+field.noise(644,2,53,1.19)*.17,.047,.36)
-    c=c*(1.-.57*wet[...,None])
-    h=h*(1.-.971*wet)+.00012*field.noise(646,3,58,1.28)
-    return c,h,.47+.53*wet,metres
+    # Calcium has filled most pits in this course. The surviving dark
+    # specks follow the depressions without breaking up the reflected arch.
+    c=c*.39+np.array([.31,.268,.214],"f4")
+    c=c*(1.-.35*wet[...,None])
+    h=h*(1.-.989*wet)*.45+.000058*field.noise(646,3,58,1.28)
+    return c,h,.72+.28*wet,metres
 
 
 def carved(n=2048, seed=44):

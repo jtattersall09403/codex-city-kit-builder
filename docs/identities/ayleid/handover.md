@@ -8,7 +8,7 @@ The first verified review source is `28acb2849f42f34ab0b3b98d80d07afeeceb7fd5` o
 
 The joint build produced 736 models, 62 distant versions and 52 texture maps from 25 sheets. The worst view used 412,253 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 403,005 built triangles and 13,285 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,982 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The branch now has a newer court paving, silver edge and rubble pass, plus a clearer first view of the theatre. Placement and routes pass. The fourth court reading covers the wet floor. All fourteen browser door directions passed individually on the published version. The concurrent picture pass timed out. Use the published source and export pair for the page until the next full verification. The shared packer writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp.
+The branch now has a newer court paving, silver edge and rubble pass, plus a clearer first view of the theatre. Placement and routes pass. The fourth court reading covers the first wet floor. The calmer floor and opened bronze returns now pass the 50 stock tests and both furnishing and route checks. They await the next reading and joint export. All fourteen browser door directions passed individually on the published version. The concurrent picture pass timed out. Use the published source and export pair for the page until the next full verification. The shared packer writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp.
 
 ## Independent readings
 

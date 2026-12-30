@@ -76,11 +76,12 @@ def _silver(m, center, profile, n=12, band=None):
     # A wide polished face, a narrow facet and a strip left dark in the channel.
     cut=np.interp(t/math.tau,np.arange(13)/12,
                   [.26,.46,1.,.19,.92,.61,.24,.52,.99,.17,.96,.56,.26])
-    tone*=cut[None,:,None]**2*1.56
+    tone*=cut[None,:,None]**2*2.56
     tone*=np.clip(.78+5.1*(c-.75),.22,1.48)[:,None,None]
     tone*= (.68+.73*face+.69*face**8)[None,:,None]
     if band is None:
-        m.grid(QUARTZ,p+center,uv,tone)
+        # Each hammer flat has its own reflection at the turn.
+        m.grid(QUARTZ,p+center,uv,tone,smooth=False)
         return
     # Abrasion brightens the two rolls but leaves the inset strap dark.
     for part in (slice(None,band+1),slice(band+1,None)):
@@ -268,9 +269,10 @@ def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
                 flags=np.floor((xy+.001)/.75)
                 joints=np.flatnonzero(np.any(np.diff(flags,axis=0),axis=1))+1
                 wear[:,joints]=.86+.14*wear[:,joints]
-                P[:,:,2]-=.009*wear
+                P[:,:,2]*=.61
+                P[:,:,2]-=.006*wear
                 P[:,:,:2]-=normal*.008*(wear*s)[...,None]
-                tone=(.51-.39*wear)*(.84+.21*np.cos(14*r+a))
+                tone=(.36-.31*wear)*(.9+.13*np.cos(14*r+a))
             for j,k in ((0,1),(1,2),(2,4),(4,5),(5,6)):
                 Q = P[j:k+1]
                 if j in (1,4):

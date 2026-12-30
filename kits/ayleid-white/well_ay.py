@@ -127,7 +127,23 @@ def torch(height=2.83):
                     BRONZE.mat,n=6)
     for z,r in ((.46,.155),(.52,.148),(1.59,.112),(1.66,.127),(1.86,.165)):
         m.lathe(TRIM,(0,0,0),[(r-.031,z-.028),(r,z-.012),(r,z+.012),(r-.031,z+.028)],18,.84)
+    # Seven pierced returns echo the tall arch. Open the last split
+    # around a blue heart and let the side faces of the jewel go cold.
+    t=np.linspace(0,1,7)
+    for i in range(7):
+        a=math.tau*i/7
+        for sign in (-1,1):
+            q=a+sign*.292*np.sin(math.pi*t)
+            r=.101+.159*np.sin(math.pi*.72*t)
+            path=np.stack([r*np.cos(q),r*np.sin(q),1.84+.606*t],1)
+            bloom.bead(m,path,.016,BRONZE.mat,roots.direction(a),.92,
+                       taper=1.15-.75*t**3,n=4)
     W.crystal(m,(0,0,1.91),.92,.199,sides=8)
+    from stock import WELK, QUARTZ
+    rows=m.parts[WELK]
+    for i in (21,19,17,15,13,11,9,7,5,3,1):
+        xyz,uv,c,n=rows.pop(i)
+        m._put(QUARTZ,xyz,uv,c*[.38,.63,.88],n)
     m.solid((0,0,1.11),(.33,.33,2.22))
     return Mesh().add(m,scale=height/2.83)
 
