@@ -77,3 +77,7 @@
 ## Final build
 
 The thinner gravel costs 3,709 triangles. Checked the new gate beside Thorn. The washed stone still follows the high part of the bank and its two broken wings remain visible. The reader’s picture is the one with the denser gravel. All 23 focused tests and twelve source route checks passed. The combined export has 529 models, 59 distant versions, 19 sheets, 531 exterior and 2,501 interior placements, 2,858 solids and 2,805 planting positions. The busiest exterior view uses 66,073 triangles in 24 joined draws. Compared all seven paired doors, placements, model paths and map sizes with the generated files. All agree.
+
+## The new orders at 16:15
+
+Merged main. The central checker now accepts measured items, hanging harvests and newly priced items. Its whole-city entry still passed only the short list of held objects. Pass the same complete set there as in the room check. Both teaching volumes and the smith's blade are present in measures.jsonl. No new weapons, clothing or armour are needed here. A fresh reader looked at all thirty pictures for pickups alone. Check the pressed shelves, damp paper and the resonators that can be mistaken for jugs. No further viewer edits. Keep the earlier fixes to room coordinates, dives and carried light separate from judgement of the kit. The water positions are already recorded.
