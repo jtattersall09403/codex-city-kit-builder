@@ -28,6 +28,8 @@ class Dig:
         self.n += 1; self.refs.append(dict(id=id or f'{self.name}/{self.n}', key=key, at=tuple(float(v) for v in at), yaw=float(yaw), scale=scale, section=section)); return KEEP[key]
 
     def own(self, key, mesh, at=(0, 0, 0), yaw=0., section='shell'):
+        
+        if not mesh.count: return mesh                                                    # a creeper that found no wall to hold
         KEEP['ARGWrk'+key] = mesh; self.n += 1; self.refs.append(dict(id=f'{self.name}/{self.n}', key='ARGWrk'+key, at=tuple(map(float, at)), yaw=float(yaw), scale=1., section=section)); return mesh
 
     def lamp(self, id, at, yaw=0., hang='bracket', body='cage', **k):

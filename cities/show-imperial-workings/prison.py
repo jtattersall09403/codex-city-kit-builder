@@ -74,7 +74,7 @@ def shape(X, Y):
 
 
 def gate():
-    d = Space('prison-gate', 'The prison gate', 'works', 'blackguard-heirs', 'the heirs\' watch at the gate, who will take a toll or a fight', outside=True); T = tower; Z = .42
+    d = Space('prison-gate', 'The prison gate', 'ring', 'blackguard-heirs', 'the heirs\' watch at the gate, who will take a toll or a fight', outside=True); T = tower; Z = .42
     # the curtain between two bastions, the gate in its middle
     for i, k, b in ((-2, 'slits', 0), (-1, 'slits', 0), (0, 'gate', 0), (1, 'slits', 0), (2, 'arch', 1)): d.put(T.fortwall, (i*BAY, 0, Z), kind=k, broken=bool(b), high=6.6, seed=abs(i), **({'lift': 2.15} if k == 'gate' else {}))
     for x in (-1.5, -.5, .5, 1.5): d.put(T.buttress, (x*BAY, 0, Z), seed=int(abs(x)), high=5.4)
@@ -110,8 +110,8 @@ def gate():
     m = Mesh(); from lite import wares as WR; A_, B_ = np.array([W_[0]+4.6, W_[1]-3.0, Z+7.4]), np.array([-6.4, -.3, Z+7.0]); craft.rope(m, craft.sag(A_, B_, .35, 8), .012, F)
     for i, t in enumerate((.2, .42, .66, .84)): p = A_+(B_-A_)*t-[0, 0, .35*4*t*(1-t)+.02]; u = (B_-A_)/np.linalg.norm(B_-A_)*(.34+.1*(i % 2)); drop = .8+.25*(i % 3); cover.mat(m, (p-u)[:2], (p+u)[:2], p[2]-drop, drop, F, sag=.06, lean=.02*(i % 3), seed=i, col=1.1)
     d.own('PrisonWashing', m, section='mending')
-    d.zone('A', (2.8, -3.8, Z), (5.7, -.05, Z+3), 'before the gate', 'w'); d.zone('B', (-10.0, -4.0, Z), (-6.9, -.05, Z+3), 'under the west curtain', 'e')
-    H = dict(held=held, owner='blackguard-heirs'); sets.lay(d, 'A', 'yard', 2, 2.4, walls='n', **H); sets.lay(d, 'B', 'camp', 3, 1.8, walls='n', **H)
+    d.zone('A', (2.8, -7.0, Z), (8.8, -1.6, Z+3), 'before the gate', 'w'); d.zone('B', (-10.0, -4.0, Z), (-6.9, -.05, Z+3), 'under the west curtain', 'e')
+    H = dict(held=held, owner='blackguard-heirs'); sets.camp(d, 'A', (5.6, -4.4, Z), 3, 'blackguard-heirs', held); d.fire('watch', 'hearth', (5.6, -4.4, Z+.06), 1.0); sets.lay(d, 'B', 'yard', 3, 3., walls='n', **H)
     land.green(d, shape, 60, 40, 5, clear=((-3, -30, 3, 0, .5),), wet=(-.25, .42), min_r=6.); d.shape = shape
     land.trees(d, ((-24, -14), (-29, 3), (22, -17), (28, -3), (-20, 24), (19, 26), (31, 14), (-33, 17), (-15, -27), (15, -29)), shape)
     return d

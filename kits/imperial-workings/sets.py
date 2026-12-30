@@ -2,6 +2,7 @@
 
 `settle(space, check)` then works the rows out and moves, turns to another wall or drops whatever does not fit, so what is written is what stands."""
 import json
+import math
 from pathlib import Path
 import numpy as np
 TABLE = json.loads((Path(__file__).resolve().parents[1]/'core/furnish/table.json').read_text())['pieces']
@@ -53,3 +54,21 @@ def settle(space, check, rounds=7, drop=False, reason='the lamp, the irons and w
     for i, w in F:
         if i.startswith('zone:') and 'wall is blank' in w: s = w.split('its ')[1][0]; space.free.append(dict(id=f'plain-{i[5:]}{s}', at=i, wall=s, why=reason))
     return check()
+
+
+FIRE = [('short street bench', 'seat', 'back', .5, ['out of the smoke', 'the long seat, for whoever came first']), ('stool', 'seat', 'left', .5, ['whoever is on watch', 'the cook\'s']), ('firewood', 'store', 'right', .7, ['bunks and props, split for the fire', 'the night\'s wood']), ('stool', 'seat', 'front', .6, ['pulled up by a stranger who was asked to sit', 'nobody\'s in particular'])]
+
+
+def camp(space, zone, at, seed=0, owner='the crew', held=lambda i: i, more=True):
+    """A fire on open ground and what is set down round it: seats, wood, a few things landed or stolen. at: the middle of the fire's bed, on the ground. Everything stands by the fire, so it needs no wall."""
+    g = np.random.default_rng(seed); x, y, z = at; f = f'fire{seed}'; space.reserve(f, 'fire', at, 0, (1.1, 1.1, .3)); pick = lambda q: q[int(g.integers(len(q)))]; T = space.things; n = lambda k: f'{f}-{k}'
+    for k, (piece, role, side, gap, why) in enumerate(FIRE[:3+(seed % 2)]): T.append(dict(id=n(k), piece=piece, role=role, put={'at': f, 'side': side, 'gap': gap}, why=pick(why), **({'must': True} if k == 0 else {})))
+    big = pick(['stack of crates', 'stack of small casks']); T.append(dict(id=n('goods'), piece=big, role='store', put={'at': n(2), 'side': 'right', 'gap': .25}, why=pick(['landed last night', 'off a cart that took the wrong road'])))
+    T.append(dict(id=n('cask'), piece='store barrel', role='container', put={'at': n('goods'), 'side': 'left', 'gap': .15}, owner=owner, contents='food', lock=0, why='rainwater'))
+    import dress                                                          # a slab on two blocks from the ruin is the camp's table
+    space.put(dress.ledge, (x-1.75, y+1.75, z), math.pi*.25, wide=1.1, deep=.5, high=.5, section='camp'); space.reserve(n('slab'), 'top', (x-1.75+.18, y+1.75-.18, z), math.pi*.25, (1.0, .42, .5)); T.append(dict(id=n('slab-on'), role='goods', put={'on': n('slab')}, goods='kitchen', owner=owner, amount='some', items=[held(t) for t in ('bread', 'bowl', 'ale', 'iron dagger', 'candle')], why='bread, bowls, ale and a dagger, among them a candle'))
+    if more:
+        T.append(dict(id=n('sack'), piece=pick(['tied sack', 'sack']), role='store', put={'at': n('goods'), 'side': 'right', 'gap': .12}, why='meal, half used')); T.append(dict(id=n('rope'), piece=pick(['rope coil', 'wide basket']), role='store', put={'at': n(0), 'side': 'left', 'gap': .35}, why='set down by the seat')); T.append(dict(id=n('pallet'), piece='sleeping pallet', role='bed', put={'at': n(0), 'side': 'back', 'gap': 1.0}, why='for whoever has the late watch', user='the watch')); T.append(dict(id=n('small'), piece='small crate', role='store', put={'at': n(1), 'side': 'back', 'gap': .15}, why='a table for one'))
+        T.append(dict(id=n('small-on'), role='goods', put={'on': n('small')}, goods='household', owner=owner, amount='few', items=[held(t) for t in ('bowl', 'ale', 'candle')], why='a bowl, ale and a candle'))
+    T.append(dict(id=n('on'), role='goods', put={'on': n('goods')}, goods='household', owner=owner, amount='few', items=[held(t) for t in pick([('lantern', 'bottle', 'bread'), ('bread', 'cheese', 'iron dagger'), ('hammer', 'lantern', 'ale')])], why='a lantern, something to eat, something to drink'))
+    [space.free.append(dict(id=f'open-{zone}{s}', at=f'zone:{zone}', wall=s, why='it is open ground')) for s in 'nesw']

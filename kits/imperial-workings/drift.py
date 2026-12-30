@@ -235,7 +235,7 @@ def hut(w=6.6, d=5.2, high=2.7, seed=0, outside=True, door=.6, window=(-1.6,), s
             for lo, hi in S:
                 if hi-lo < .08: continue
                 if outside: p = a+u*s+o*(.03+t); craft.member(m, (*p, lo), (*(p+u*g.uniform(-.01, .01)), hi), L/q-.006, .035, W, f'board{i % 4}', seed=k, col=T(), up=(*o, 0), arris=.004)
-                else: p = a+u*s-o*.0; m.quad('iwwood', *[(*(p+u*e*L/q/2), z) for e, z in ((1, lo if lo > 0 else 0), (-1, lo if lo > 0 else 0), (-1, hi), (1, hi))], [(z/2+i*.37, W.v(f'board{i % 4}', v)) for z, v in ((lo, .05), (lo, .95), (hi, .95), (hi, .05))], T()*.85)
+                else: p = a+u*s-o*.02; craft.member(m, (*p, max(lo, 0)), (*p, hi), L/q-.004, .04, W, f'board{i % 4}', seed=k, col=T()*.85, up=(*o, 0), arris=0)
                 k += 1
         for x, hw, lo, hi in op:                                           # each opening's frame, on both faces of the wall
             for e in (-1, 1): p = a+u*(x+e*(hw+.03)); craft.member(m, (*p, max(lo-.02, 0)), (*p, hi+.06), .10, .17, W, 'beam0', seed=k, col=T()*.9, up=(*o, 0))
@@ -257,7 +257,7 @@ def hut(w=6.6, d=5.2, high=2.7, seed=0, outside=True, door=.6, window=(-1.6,), s
         craft.member(m, (door-.75, -hy-.35, -.08), (door+.75, -hy-.35, -.08), .55, .14, W, 'board1', col=T())
         if stove: block_pipe(m, (hx-.9, .9, high+.4), 2.2)
     else:
-        for s in (-1, 1): m.quad('iwwood', (-hx, s*hy, high), (-hx, 0, high+rise), (hx, 0, high+rise), (hx, s*hy, high), [(0, W.v('board0', .0)), (0, W.v('board0', 1.)), (w/2, W.v('board0', 1.)), (w/2, W.v('board0', 0.))], .34) if s > 0 else m.quad('iwwood', (hx, -hy, high), (hx, 0, high+rise), (-hx, 0, high+rise), (-hx, -hy, high), [(0, W.v('board1', .0)), (0, W.v('board1', 1.)), (w/2, W.v('board1', 1.)), (w/2, W.v('board1', 0.))], .34)
+        for s in (-1, 1): [craft.member(m, (-hx, s*hy*(1-r), high+rise*r+.03), (hx, s*hy*(1-r), high+rise*r+.03), hy*1.07/8, .03, W, f'board{q % 4}', seed=q+40, col=T()*.45, up=(0, s*.6, 1), arris=0) for q, r in enumerate((np.arange(8)+.5)/8)]
         for i in range(6): x = -hx+.3+i*(w-.6)/5; [craft.member(m, (x, s*(hy-.02), high-.02), (x, 0, high+rise-.10), .10, .15, W, 'beam1', seed=i, col=T()*.72) for s in (-1, 1)]; craft.member(m, (x, -hy, high+.02), (x, hy, high+.02), .14, .18, W, 'beam0', seed=i, col=T()*.72) if i % 2 == 0 else None
         for r in (.30, .62): [craft.member(m, (-hx, s*hy*(1-r), high+rise*r+.02), (hx, s*hy*(1-r), high+rise*r+.02), .28, .03, W, f'board{int(r*9) % 4}', seed=int(r*50)+s, col=T()*.55, up=(0, s*.5, 1)) for s in (-1, 1)]
         n = round(d/.25)

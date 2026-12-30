@@ -64,7 +64,7 @@ def stable():
     d.glow((X(1), X(1), 3.7), (.62, .84, .66), 6.5, watts=150.); d.glow((0, 0, 3.6), (.62, .82, .70), 4.5, watts=45.)
     d.zone('A', (-1.9, -1.9, 0), (X(1)+1.9, 1.9, 3.3), 'the aisle', 'e'); d.zone('B', (X(1)-.9, X(1)-1.9, 0), (X(1)+1.9, X(1)+.4, 3.3), 'under the great root', 's'); d.zone('C', (X(2)-1.9, X(1)-1.9, 0), (X(2)+1.9, X(1)+1.9, 3.3), 'the pen', 's'); d.zone('D', (X(2)-1.9, -1.9, 0), (X(2)+1.9, 1.9, 3.3), 'the stolen goods', 'w'); d.zone('E', (X(3)-1.9, -1.9, 0), (X(3)+1.9, 1.9, 3.3), 'the road-warden\'s room', 'w')
     H = dict(held=held, owner='outlaws'); L = lambda *a, **k: sets.lay(d, *a, **{**H, **k})
-    L('A', 'yard', 1, 1., walls='sw'); L('C', 'cell', 2, 1., walls='ne', owner='the captives'); L('D', 'vault-store', 3, 1.3, walls='s'); L('E', 'office', 4, 1.2, walls='nse', user='the road-warden')
+    L('A', 'yard', 1, 1.8, walls='sw'); L('C', 'cell', 2, 1., walls='ne', owner='the captives'); L('D', 'vault-store', 3, 2., walls='se'); L('B', 'yard', 5, 1.4, walls='nw'); L('E', 'office', 4, 1.2, walls='nse', user='the road-warden')
     return d
 
 
@@ -98,10 +98,7 @@ def outside():
     for i, x in enumerate((ox-1, ox+9.5, ox+13.2, ox+16.5)): d.put(dress.reeds, (x, oy+.8, (5.35, 5.0, 4.3, 4.0)[i]), seed=i % 3, section='green')
     d.pool([(-70, -70), (70, -70), (70, 70), (-70, 70)], -.45)
     d.zone('A', (-17.2, -17.4, .52), (-12.6, -13.6, 3.6), 'the bank', 'e')
-    g = np.random.default_rng(2); A = d.add
-    A('log', 'bench', 'seat', 'dragged up to the fire', put={'middle': 'zone:A', 'faces': 'n'}) if False else None
-    d.reserve('fire', 'fire', (-14.2, -15.4, .52), 0, (1.1, 1.1, .3)); A('seat-1', 'short street bench', 'seat', 'out of the smoke', True, put={'at': 'fire', 'side': 'back', 'gap': .5}); A('seat-2', 'stool', 'seat', 'the cook\'s', put={'at': 'fire', 'side': 'left', 'gap': .5}); A('wood', 'firewood', 'store', 'bunks, broken up', put={'at': 'fire', 'side': 'right', 'gap': .7}); A('crates', 'stack of crates', 'store', 'landed last night', put={'at': 'wood', 'side': 'right', 'gap': .2}); A('cask', 'store barrel', 'container', 'rainwater', put={'at': 'crates', 'side': 'back', 'gap': .2}, owner='outlaws', contents='food', lock=0); d.goods('landed', {'on': 'crates'}, ['lantern', 'bottle', 'bread'], 'a lantern, a bottle and bread', 'outlaws', 'household', 'few')
-    [d.leave(f'open-{s}', 'zone:A', 'it is open ground', wall=s) for s in 'nesw']
+    sets.camp(d, 'A', (-14.2, -15.4, .52), 1, 'outlaws', held)
     land.green(d, shape, 90, 44, 7, wet=(-.55, .3), min_r=8.5, tall=(.6, 1.7), clear=((-18, -18, 9, -10, 0),)); land.trees(d, ((-21, 4), (-25, -9), (-12, 21), (4, 25), (22, 23), (34, 12), (30, -9), (12, -20), (-27, 17), (-22, -25), (37, -2), (24, -22)), shape, (9, 15))
     return d
 

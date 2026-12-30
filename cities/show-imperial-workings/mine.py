@@ -33,7 +33,7 @@ def lay(d, plan, z, skip=()):
 
 
 def levels():
-    d = Space('MineLevels', 'The levels', 'hall', 'outlaws', 'gold in the burnt gallery; the concession\'s payroll behind a broken wall; a way through to the cavern the Empire walled off')
+    d = Space('MineLevels', 'The levels', 'works', 'outlaws', 'gold in the burnt gallery; the concession\'s payroll behind a broken wall; a way through to the cavern the Empire walled off')
     U = lay(d, UPPER, 0., skip={(1, 3, 'n')}); L = lay(d, LOWER, LOW, skip={(4, 0, 'n'), (0, 1, 'n'), (4, 0, 'e')})
     # down from the upper level in two slopes, side by side with a landing: 4.2 m in all
     d.put(drift.drift, (X(4), X(1), 0), 0, kind='down', seed=0); d.put(drift.drift, (X(4), X(0), -BAY/2), 0, kind='down', seed=1)
@@ -86,7 +86,7 @@ def levels():
     z = lambda l, i, j, zz, u, way, a=1.15, b=1.15: d.zone(l, (X(i)-a, X(j)-b, zz), (X(i)+a, X(j)+b, zz+2.4), u, way)
     z('A', 0, 0, 0, 'the outlaws\' hole', 'e', 1.6, 1.3); z('B', 1, 3, 0, 'the way in', 's', 1.1, 1.9); z('C', 3, 2, 0, 'the burnt gallery', 'w', 1.9, 1.1); z('D', 2, 0, LOW, 'the low drift', 'e', 1.9, 1.1); z('E', 0, 1, LOW, 'before the seal', 's', 1.3, 1.2); d.zone('F', (ex-1.7, ey-1.85, LOW), (ex+1.9, ey+1.85, LOW+3.2), 'the overseers\' strongroom', 'w'); d.zone('G', (C0[0]+2.2, C0[1]-2.6, LOW), (C0[0]+6.6, C0[1]+1.6, LOW+3), 'the shore of the cavern', 'w')
     H = dict(held=held, owner='outlaws'); L_ = lambda *a, **q: sets.lay(d, *a, **{**H, **q})
-    L_('A', 'camp', 1, 1.2, walls='wn', user='an outlaw', hang=0); L_('B', 'station', 2, 1., walls='ew', owner='outlaws', hang=0); L_('C', 'station', 3, .9, walls='ns', hang=0); L_('D', 'station', 4, .9, walls='ns', hang=0); L_('E', 'station', 5, 1.1, walls='ew', hang=0); L_('F', 'vault-store', 6, 1.3, walls='ns', owner='the concession')
+    L_('A', 'camp', 1, 2., walls='wns', user='an outlaw', hang=0); L_('B', 'station', 2, 2.4, walls='ew', owner='outlaws', hang=0); L_('C', 'station', 3, 2.6, walls='ns', hang=0); L_('D', 'station', 4, 2.6, walls='ns', hang=0); L_('E', 'station', 5, 2.4, walls='ew', hang=0); L_('F', 'vault-store', 6, 1.3, walls='ns', owner='the concession')
     d.reserve('pay', 'top', (ex+.2, ey+1.92, LOW), 0, (1.1, .34, .75)); d.add('payroll', 'strongbox', 'container', 'the payroll that was never paid', True, put={'on': 'pay', 'where': [.5, .5]}, owner='free', contents='treasure', lock=3); d.goods('pay-things', {'on': 'pay'}, ['ingot gold', 'coin', 'pen'], 'a bar of gold, some coin and the clerk\'s pen', 'free', 'for sale', 'few')
     d.goods('shore', {'against': 's', 'in': 'zone:G', 'along': .5}, ['root', 'mushroom', 'shell'], 'mushrooms, shells and roots at the water\'s edge', 'free', 'stores', 'some', wide=1.2)
     return d
@@ -104,7 +104,7 @@ def winch_house():
     d.zone('A', (-3.24, -2.64, 0), (.1, 2.64, 2.6), 'the chief\'s end', 'e'); d.zone('B', (.1, -2.64, 0), (3.24, -1.2, 2.6), 'by the door', 'w')
     d.add('bed', 'cot', 'bed', 'the chief\'s, where he can see the door', True, put={'against': 'w', 'in': 'zone:A', 'along': .3}, user='the chief'); d.add('chest', 'household chest', 'container', 'he wears its key', True, put={'against': 'w', 'in': 'zone:A', 'along': .85}, owner='the chief', contents='treasure', lock=3)
     d.add('table', 'small table', 'table', 'for shares and dice', put={'against': 's', 'in': 'zone:A', 'along': .75}, user='the chief'); d.add('chair', 'chair', 'seat', 'his', put={'at': 'table', 'side': 'front'}, user='the chief'); d.goods('table-things', {'on': 'table'}, ['coin', 'ale', 'iron dagger', 'bread', 'candle'], 'coin, ale, a dagger and bread', 'the chief', 'household', 'some'); H = dict(held=held, owner='the chief')
-    sets.lay(d, 'A', 'station', 1, .5, walls='nsw', hang=1.2, **H); sets.lay(d, 'B', 'station', 2, 1., walls='es', hang=1., **H); return d
+    sets.lay(d, 'A', 'station', 1, .5, walls='nsw', hang=1.2, **H); sets.lay(d, 'B', 'station', 2, 2.4, walls='es', hang=1., **H); return d
 
 
 def ease(a, lo, hi): t = np.clip((a-lo)/(hi-lo), 0, 1); return t*t*(3-2*t)
@@ -134,8 +134,7 @@ def outside():
     for i in range(17): x = -20+i*1.55+g.uniform(-.3, .3); y = -8.4+1.2*math.sin(i*.5); (abs(x+8.5) > 2.4) and works.pole(m, (x, y, Z(x, y)-.4), (x+g.uniform(-.25, .25), y+g.uniform(-.25, .1), Z(x, y)+g.uniform(1.1, 2.1)), .10, W, col=.22, seed=i)
     works.pole(m, (-5.4, -8.8, Z(-5.4, -8.8)-.4), (-5.3, -8.8, 3.6), .08, W, col=1.25, seed=5); craft.member(m, (-5.75, -8.8, 3.3), (-4.9, -8.8, 3.45), .12, .05, W, 'board1', col=1.3); d.own('MineStakes', m, section='works')
     d.lamp('adit', (ax+1.62, ay-1.15, 2.75), 0) if False else d.lamp('adit', (ax-2.6, ay-3.2, .62), 0, hang='post', high=2.6); d.lamp('door', (hx-.35, hy-2.76, hz+1.95), 0); d.lamp('yard', (4.2, -3.2, Z(4.2, -3.2)), 1., hang='post', high=2.6); d.fire('camp', 'hearth', (-1.6, -4.2, Z(-1.6, -4.2)+.08), 1.0)
-    fz = Z(-1.6, -4.2)+.02; d.zone('A', (-4.8, -6.6, fz), (1.6, -2.0, fz+3), 'the fire', 's'); d.reserve('fire', 'fire', (-1.6, -4.2, fz), 0, (1.1, 1.1, .3)); A = d.add
-    A('seat-1', 'short street bench', 'seat', 'out of the smoke', True, put={'at': 'fire', 'side': 'back', 'gap': .5}); A('seat-2', 'stool', 'seat', 'whoever is on watch', put={'at': 'fire', 'side': 'left', 'gap': .5}); A('wood', 'firewood', 'store', 'burnt props split for the fire', put={'at': 'fire', 'side': 'right', 'gap': .7}); A('crates', 'stack of crates', 'store', 'off a Soulrest cart', put={'at': 'wood', 'side': 'right', 'gap': .2}); A('cask', 'store barrel', 'container', 'water from the hollow', put={'at': 'crates', 'side': 'back', 'gap': .2}, owner='outlaws', contents='food', lock=0); d.goods('on-crates', {'on': 'crates'}, ['lantern', 'bread', 'bottle'], 'a lantern, bread and a bottle', 'outlaws', 'household', 'few'); [d.leave(f'open-{s}', 'zone:A', 'it is open ground', wall=s) for s in 'nesw']
+    fz = Z(-1.6, -4.2)+.02; d.zone('A', (-4.8, -6.6, fz), (1.6, -2.0, fz+3), 'the fire', 's'); sets.camp(d, 'A', (-1.6, -4.2, fz), 2, 'outlaws', held)
     d.pool([(18, -22), (44, -22), (44, 26), (18, 26)], -2.75)
     S = d.shell(); [d.own(f'MineCreeper{i}', dress.creeper(S, p, o, w_, h, seed=i+9), section='green') for i, (p, o, w_, h) in enumerate((((hx-3.35, hy+.4, hz), (-1, 0, 0), 2.6, 2.4),))]
     land.green(d, shape, 110, 44, 9, wet=(-2.9, 14), min_r=15., tall=(.6, 1.8), kinds=('fern', 'leafy', 'shrub', 'fern'), clear=((-22, -8, 12, 14, 0),)); land.trees(d, ((-22, 20), (-13, 25), (-4, 27), (6, 25), (14, 22), (-29, 9), (24, 18), (34, 17), (38, 2), (28, -9), (17, -13), (-26, -6), (22, 2), (-17, -20), (8, -22), (31, 25)), shape, (8, 14)); return d
