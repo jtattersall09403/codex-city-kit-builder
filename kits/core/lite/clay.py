@@ -212,6 +212,7 @@ class Clay:
     hollows, seams = 0., 1.        # how dark a corner of the body is (.62 for a room of clay), and how dark the edge where two sheets meet (.66): both cost nothing, and give a bare wall its depth
     ragged_edge = None             # (a cut-out sheet, how wide, {sheet: (v at the coat's own edge, v where it has crumbled away)}): the coats that lie over others, uppermost first, end in crumbled plaster and not in a line
     cells = None                   # {name: (u0, v0, u1, v1)} of it; none: those of sheets/stains.py
+    hollows, seams = 0., 1.        # how dark a corner of the body is (.62 for a room of clay), and how dark the edge where two sheets meet (.66): both cost nothing, and give a bare wall its depth
 
     def __init__(self, seed=0, air=False, uneven=(.045, 1.7), hand=(.012, .42), rain=(0., .8)):
         """uneven, hand: how far and at what size the skin wanders: the builder's eye, and his palm. rain: how deep the rain has cut its runnels, and how far apart."""
@@ -297,7 +298,9 @@ class Clay:
         from .mesh import TILE
         P, N, G = self.faces(tris, **k); lay = self.lay(P); A = (P, G, N)
         L = np.repeat(lay[:, None], 3, 1).astype(float)[..., None]; out = []
-        if self.marks: from stock import MARKS
+        if self.marks and self.cells is None:
+            from sheets.stains import cells
+            self.cells = cells()
         for at, o, w, h, cell, turn, mtint, mmat, deep in self.marks:
             o = o/np.linalg.norm(o); u = np.array([-o[1], o[0], 0.]) if abs(o[2]) < .9 else np.array([1., 0, 0]); u /= np.linalg.norm(u); v = np.cross(o, u); u, v = u*math.cos(turn)+v*math.sin(turn), v*math.cos(turn)-u*math.sin(turn); r = math.hypot(w, h)/2+deep
             i = np.flatnonzero(((P.max(1) > at-r) & (P.min(1) < at+r)).all(1))
@@ -319,6 +322,9 @@ class Clay:
         for where, rmat, rtint in [*self.rules, (lambda C, n: np.ones(len(C), bool), mat, tint)]:
             T, N_, w = take(where)
             if len(T): out.append((rmat, T, self.uv(T, w, TILE.get(rmat, 1.), rmat in self.courses), rtint, N_))
+        if self.seams == 1. and not self.hollows and not self.ragged_edge:
+            for rmat, T, uv, rtint, N_ in out: m.tris(rmat, T, uv, _tint(rtint, T, N_), N_)
+            return m
         dark = _seams([(q[0], q[1]) for q in out], self.seams)
         for (rmat, T, uv, rtint, N_), d in zip(out, dark):
             c = np.broadcast_to(np.asarray(_tint(rtint, T, N_), float), T.shape) if np.size(rtint) != 1 or callable(rtint) else np.full(T.shape, float(rtint)); m.tris(rmat, T, uv, c*((self.hollow(T, N_, self.hollows) if self.hollows else 1.)*d)[..., None], N_)
@@ -430,3 +436,10 @@ def _tint(t, P, N):
     if callable(t): t = np.asarray(t(P.reshape(-1, 3), N.reshape(-1, 3)), float)
     else: t = np.asarray(t, float)
     return (np.repeat(t[:, None], 3, 1) if t.ndim == 1 and len(t) == 3*len(P) and len(t) != 3 else t).reshape(P.shape) if t.ndim and t.size != 3 else t
+
+
+def _seams(parts, dark):
+    """Where two sheets meet, the corners of both are darkened: dirt lies along the broken edge of a coat of plaster, and no colour ends like cut paper."""
+    if not parts: return []
+    size = [len(T) for _, T in parts]; P = np.concatenate([T.reshape(-1, 3) for _, T in parts]); w = np.repeat([sorted({m for m, _ in parts}).index(m) for m, _ in parts], np.array(size)*3); _, i = np.unique(np.round(P, 3), axis=0, return_inverse=True); i = i.ravel(); lo, hi = np.full(i.max()+1, 999), np.full(i.max()+1, -1); np.minimum.at(lo, i, w); np.maximum.at(hi, i, w)
+    out = np.where((lo != hi)[i], dark, 1.).reshape(-1, 3); return np.split(out, np.cumsum(size)[:-1])

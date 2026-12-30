@@ -69,9 +69,9 @@ class Drawing:
     def build(self):
         if self.L.build(): raise RuntimeError('quick: Embree could not take the scene')
 
-    def render(self, eye, aim, lens, size, sun=((0, 0, 1), (0, 0, 0)), sky=((0, 0, 0),)*3, stop=.275, top=.55, inside=False, ambient=(0, 0, 0), lamps=(), exposure=0., rays=4):
+    def render(self, eye, aim, lens, size, sun=((0, 0, 1), (0, 0, 0)), sky=((0, 0, 0),)*3, stop=.275, top=.55, inside=False, ambient=(0, 0, 0), gleam=1., lamps=(), exposure=0., rays=4):
         """sun: the way to it and its light. lamps: rows of place, light, shadow, beam, size, axis, face."""
-        w, h = size; out = np.empty((h, w, 3), 'u1'); a = np.array(lamps, 'f4').reshape(-1, 13); W = np.array([*sun[0], *sun[1], *np.ravel(sky), stop, top, inside, *ambient], 'f4')
+        w, h = size; out = np.empty((h, w, 3), 'u1'); a = np.array(lamps, 'f4').reshape(-1, 13); W = np.array([*sun[0], *sun[1], *np.ravel(sky), stop, top, inside, *ambient, gleam if np.any(ambient) else 0.], 'f4')
         self.L.render(ptr(np.array([*eye, *aim, lens, 2.**exposure], 'f4')), ptr(W), ptr(a) if len(a) else None, len(a), w, h, int(rays), ptr(out)); return out
 
 
@@ -156,13 +156,13 @@ def light(S):
     for o in S.s.objects:
         if o.type != 'LIGHT' or o.hide_render: continue
         L, M = o.data, np.array(o.matrix_world); c = np.array(L.color)*L.energy; at, ax = M[:3, 3], -M[:3, 2]/np.linalg.norm(M[:3, 2])
-        if L.type == 'SUN': suns.append((L.use_shadow, -ax, c/math.pi)); continue
+        if L.type == 'SUN': suns.append((L.use_shadow, -ax, c/math.pi, L.specular_factor)); continue
         area = L.type == 'AREA'; size = max(.03, (L.size*.5 if area else L.shadow_soft_size)); lamps.append([*at, *(c/(math.pi**2 if area else 4*math.pi**2)), L.use_shadow, L.spot_size if L.type == 'SPOT' else 0., size, *ax, area])
-    suns.sort(key=lambda s: (s[0], s[2].sum())); main = suns.pop() if suns and suns[-1][0] else (1, np.array((0, 0, 1.)), np.zeros(3)); fill = sum((s[2] for s in suns), np.zeros(3))/6
+    suns.sort(key=lambda s: (s[0], s[2].sum())); main = suns.pop() if suns and suns[-1][0] else (1, np.array((0, 0, 1.)), np.zeros(3)); fill = sum((s[2] for s in suns), np.zeros(3))/6; gleam = max((s[3] for s in suns), default=0.)
     n = S.s.world.node_tree.nodes; bg = next(q for q in n if q.type == 'BACKGROUND'); k = bg.inputs[1].default_value; r = next((q for q in n if q.type == 'VALTORGB'), None) if bg.inputs[0].links else None; stop, top = .275, .55
     if r: e = r.color_ramp.elements; top = e[-1].position; stop = e[1].position if len(e) > 2 else (e[0].position+top)/2; sky = [k*np.array(r.color_ramp.evaluate(z)[:3]) for z in (0., stop, top)]
     else: sky = [k*np.array(bg.inputs[0].default_value[:3])]*3
-    return dict(sun=main[1:], sky=sky, stop=stop, top=top, inside=not main[2].any(), ambient=fill, lamps=lamps)
+    return dict(sun=main[1:3], sky=sky, stop=stop, top=top, inside=not main[2].any(), ambient=fill, gleam=gleam, lamps=lamps)
 
 
 def shoot(S, path, eye, aim, lens=28, size=(1500, 940), exposure=0.):

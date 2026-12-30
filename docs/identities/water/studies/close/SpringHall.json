@@ -7,12 +7,12 @@
   "hall-right-0.jpg"
  ],
  "renders_sha": [
-  "0fa275e4e039e0d890db16c892f20293075fe6955b617cf609afbfc7ace129de",
-  "4210524355b4f964f5566ce45c5936ffd837132595d7f07434eceda9438d0848",
-  "f93a92127509be106ec6dc09e26144b6f9956f01a6858466467b5742930dba2b"
+  "44738b2d24858a17b21382eab532283bd935fe4cd6141bd467cdb52a62714102",
+  "651777496fa9cec21fecea9c4f063fe39c547295aa1710888a1a64df6ec91b94",
+  "665689294c61c912f5c4133c746003e6f8176d85ac4419034e3fc232c398b1c6"
  ],
  "whole": {
-  "says": "Study richer: heavy corbel runs, laid stone ceiling, fine hanging roots, wet mossy walls, stepped cistern, wet cobbles. Ours: smooth slab ceiling, stick roots, block stack hiding the spout, dry paving, shallow cistern, floating grey drops.",
+  "says": "Study richer: heavy corbel runs, laid stone ceiling, fine hanging roots, wet mossy walls, stepped cistern, wet cobbles. Ours: smooth slab ceiling, stick roots, a stacked block screen at left that hides the spout's basin, dry clean walls and paving, no steps in the cistern.",
   "score": 55
  },
  "squares": [
@@ -26,8 +26,8 @@
     3.2
    ],
    "render": 1,
-   "there": "one corbel stack per bay, shrub card, smooth slab ceiling",
-   "says": "study richer: heavy stepped corbel runs, laid stone ceiling, hanging dead moss; ours small lone corbel, ceiling a smooth slab with ruled lines, leaf clump a flat pad across the frieze",
+   "there": "small corbel, leaf clump, slab ceiling",
+   "says": "study richer: heavy stepped corbel runs, laid stone ceiling, hanging dead moss; ours a lone small corbel, smooth ceiling slab with ruled lines, a fresh leaf clump across the frieze",
    "score": 55
   },
   {
@@ -40,9 +40,9 @@
     3.2
    ],
    "render": 1,
-   "there": "stick roots from a ceiling beam, smooth slabs, lintel over the fall",
-   "says": "study richer: cracked masonry with fine root mass, lintel and corbels; ours thick smooth rods with blunt ends that start below the ceiling with no crack, smooth ceiling",
-   "score": 35
+   "there": "roots through a framed hole in the ceiling",
+   "says": "study richer: cracked masonry with a fine root mass, lintel and corbels; ours thick bare rods hanging from a ring of loose kerb blocks, smooth ceiling, no crack",
+   "score": 40
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.2
    ],
    "render": 1,
-   "there": "smooth ceiling slabs, one plank-like beam, corbel, stick roots, white oval drops",
-   "says": "study richer: coursed ceiling, lintel, root tangle, deep doorway head; ours blank slabs with ruled seams, a beam ending in mid air short of the wall, spike roots, grey ovals floating as drops",
-   "score": 30
+   "there": "ceiling beam and roots on the right",
+   "says": "study richer: coursed ceiling, lintel on corbels, root tangle, tall doorway head; ours blank slabs with ruled seams, a plain beam ending in mid air short of the wall, spike roots",
+   "score": 35
   },
   {
    "square": "A4",
@@ -68,23 +68,23 @@
     3.6
    ],
    "render": 3,
-   "there": "two small corbels, moss fringe card, two leaf clumps, coursed wall",
-   "says": "study richer: continuous corbel course and wet mossy weeping wall; ours moss fringe is a flat white-grey card with a straight top edge, floating ovals, no wet or moss on the wall",
-   "score": 45
+   "there": "wall with the two thin falls, corbels",
+   "says": "study richer: continuous corbel course and wet mossy weeping wall; ours separate corbels, dry wall, water off a thin flat shelf with a gap behind it",
+   "score": 50
   },
   {
    "square": "B1",
    "shows": "carved serpent head pouring into a long stone trough, brazier, pilaster",
    "ours": [
-    3.6,
-    4.4,
-    5.3,
-    6.6
+    5.0,
+    4.3,
+    6.6,
+    6.9
    ],
    "render": 2,
-   "there": "serpent head over a box trough, brazier in front",
-   "says": "study richer: clean-read head arcing water from its mouth into a long stone trough; ours head carved with depth but topped by loose lumps, brazier hides the mouth so the flame sits in the jaws, water a soft smear, trough a plain block box",
-   "score": 65
+   "there": "serpent head, trough, brazier",
+   "says": "study richer: crisp carved head with a lipped, moulded trough, worn and mossed; ours head carved but its crest is loose flat tiles, trough a plain block box, bowl burnt white",
+   "score": 75
   },
   {
    "square": "B2",
@@ -96,23 +96,23 @@
     7.8
    ],
    "render": 1,
-   "there": "flat coursed wall behind the cistern fall, one fern, block stack at left",
-   "says": "study richer: pilasters aside, corner with ferns, growth, damp; ours flat wall, one fern, no moss or damp, plain kerb; stonework itself good",
+   "there": "back wall, fern, cistern by the fall",
+   "says": "study richer: broken corner, ferns in growth, moss and damp; ours one flat wall, one fern, no moss or damp; stonework itself good",
    "score": 55
   },
   {
    "square": "B3",
    "shows": "fall foot, pilaster, tall dark doorway to a passage, drips, runnel",
    "ours": [
-    1.0,
+    1.8,
     3.4,
-    2.8,
-    6.6
+    3.9,
+    6.8
    ],
    "render": 2,
-   "there": "shallow door frame on the wall, barrels and jars",
-   "says": "study richer: deep open passage with wet stone beyond; ours flat frame stuck on the wall with no opening depth",
-   "score": 40
+   "there": "plank door with a lintel",
+   "says": "study richer: deep open passage with coursed stone inside; ours a flat frame and door stuck on the wall with no reveal depth, no damp or growth",
+   "score": 55
   },
   {
    "square": "B4",
@@ -124,23 +124,23 @@
     7.2
    ],
    "render": 3,
-   "there": "faint water sheet on dry wall, moss card, brazier",
-   "says": "study richer: wet darkened wall, moss, running streaks; ours a faint ghost sheet and a dark blot, no wet, moss or channel at the foot",
-   "score": 40
+   "there": "thin fall on the right wall",
+   "says": "study richer: wet darkened wall, moss, running streaks, kerb at the foot; ours dry clean stone behind a faint sheet, no moss or wet",
+   "score": 45
   },
   {
    "square": "C1",
    "shows": "brazier on carved pedestal, fern, trough, bamboo spout into a runnel, wet paving",
    "ours": [
-    3.6,
-    5.2,
-    6.6,
-    6.8
+    4.6,
+    5.0,
+    6.8,
+    7.2
    ],
    "render": 2,
-   "there": "brazier on a tapered post, box trough, block stack",
-   "says": "study richer: coursed carved pedestal, fern, bamboo spout, wet paving; ours smooth post, plain box trough, unfinished-looking block stack beside it",
-   "score": 45
+   "there": "brazier on post, trough",
+   "says": "study richer: coursed pedestal, moulded trough, spout, fern, wet paving; ours smooth post, plain box trough, white bowl, a fern mostly hidden, paving dry",
+   "score": 50
   },
   {
    "square": "C2",
@@ -152,23 +152,23 @@
     8.0
    ],
    "render": 1,
-   "there": "three jars and a fern against the far wall, dry paving",
-   "says": "study richer: handled jars and ladle at the cistern edge, steps into water, wet cobbles; ours jars plain banded, no handles or ladle, away from the water, paving flat and dry",
-   "score": 50
+   "there": "jars and basket by the kerb",
+   "says": "study richer: handled jars and a ladle at the water's edge, wet cobbles; ours plain banded jars, no handles or ladle, set against the back wall, dry paving",
+   "score": 60
   },
   {
    "square": "C3",
    "shows": "cistern steps and kerb, drips making ripple rings in puddles, wet cobbles",
    "ours": [
-    3.6,
-    6.2,
-    7.6,
-    9.4
+    2.6,
+    6.4,
+    6.6,
+    9.8
    ],
-   "render": 2,
-   "there": "grey disc puddle with drawn circles, low kerb cistern",
-   "says": "study richer: stepped cistern, drips with rings in real wet sheen; ours a flat pale grey blob that reads as a decal, no drip string, no steps in the cistern",
-   "score": 30
+   "render": 1,
+   "there": "cistern and kerb",
+   "says": "study richer: cistern with steps down into it, stacked coping, wet cobbles; ours a shallow box pool with no steps, soft flat kerb blocks, dry flags",
+   "score": 45
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.4
    ],
    "render": 1,
-   "there": "brazier on plain pedestal, pale green basin, dry paving",
-   "says": "study richer: water spill with foam, fern, coursed pedestal, wet paving; ours smooth pedestal, bowl burnt white, empty pale basin, no spill, no fern",
-   "score": 40
+   "there": "right brazier on pedestal",
+   "says": "study richer: coursed pedestal with fern, thrown bowl with rim; ours smooth tapered post, faceted bowl burnt white, no fern or growth at the foot",
+   "score": 45
   }
  ],
- "whole_sha": "4ca3952441e2debdf2e50c93181b93efd7c0cd8cff51802c97a046d056e47f6d"
+ "whole_sha": "7d2dfc24a073d2e843e151821f865227e86eb959ba4aeea719b1d817a1d64937"
 }
