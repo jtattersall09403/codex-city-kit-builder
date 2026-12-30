@@ -47,6 +47,19 @@ def far(m):
     return out
 
 
+def near(parts):
+    """The game keeps a texture's place in half precision: far from nought a picture turns to stripes. Each face is moved a whole number of repeats back to nought."""
+    out = {}
+    for k, (P, UV, C, N) in parts.items():
+        UV = np.array(UV, float)
+        if np.abs(UV).max(initial=0) > 6:
+            c = UV.reshape(-1, 3, 2).mean(1)
+            step = 4.                                       # by fours, so that most neighbours move together and share their corners
+            UV -= (np.round(c/step)*step)[:, None]
+        out[k] = (P, UV, C, N)
+    return out
+
+
 def main(argv=()):
     s, R = build.records([a for a in argv if not a.startswith("-")])
     P = dict(s.pieces)
@@ -65,7 +78,7 @@ def main(argv=()):
         b = big.get(k)
         n = m.count
         kind = dict(kind="hall") if b == "hall" else dict(kind="room") if b == "room" else dict(kind="building") if b or n > 6000 else {}
-        rows.append(dict(path=mesh/f"{rec.PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, goods=False, **kind))
+        rows.append(dict(path=mesh/f"{rec.PRE}{k}.nif", parts=near(m.merged()), boxes=m.boxes, hulls=m.hulls, goods=False, **kind))
     n = nif.write(rows, "Argonia", D.LOOKS)
     L = {k: q for k, m in s.pieces.items() if np.ptp(np.array(m.bounds()), 0)[:3].max() > 7 and (q := far(m))}
     nif.write([dict(path=rec.DRAFT/"Data"/"LOD"/"meshes"/"Argonia"/FOLDER/f"{rec.PRE}{k}_lod_0.nif", name=f"{rec.PRE}{k}_lod_0", far=True, parts=q) for k, q in L.items()], "Argonia", D.LOOKS)

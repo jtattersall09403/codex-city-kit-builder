@@ -89,14 +89,14 @@
  ],
  "bounds": {
   "lo": [
-   -16.221,
+   -16.387,
    -21.3,
    -0.12
   ],
   "hi": [
    16.75,
-   17.736,
-   12.73
+   17.751,
+   12.743
   ]
  },
  "zones": [
@@ -166,16 +166,16 @@
  "views": {
   "from the ramp's head": [
    [
-    0.9,
+    0.2,
     -6.9,
     8.620000000000001
    ],
    [
-    -1.2,
-    3.5,
-    4.6
+    -2.9,
+    2.0,
+    4.9
    ],
-   17
+   16
   ],
   "from the water": [
    [
@@ -260,6 +260,182 @@
  "serves": [],
  "reserves": [
   {
+   "id": "k-niche-0",
+   "role": "top",
+   "position": [
+    13.25,
+    6.245,
+    1.94,
+    -3.0924
+   ],
+   "extent": [
+    0.264,
+    0.2592,
+    0.384
+   ],
+   "built": true
+  },
+  {
+   "id": "k-niche-1",
+   "role": "top",
+   "position": [
+    12.531,
+    6.122,
+    1.94,
+    -2.8524
+   ],
+   "extent": [
+    0.264,
+    0.2592,
+    0.384
+   ],
+   "built": true
+  },
+  {
+   "id": "k-niche-2",
+   "role": "top",
+   "position": [
+    11.861,
+    5.831,
+    1.94,
+    -2.6124
+   ],
+   "extent": [
+    0.264,
+    0.2592,
+    0.384
+   ],
+   "built": true
+  },
+  {
+   "id": "k-niche-3",
+   "role": "top",
+   "position": [
+    11.454,
+    0.854,
+    1.94,
+    -0.6924
+   ],
+   "extent": [
+    0.264,
+    0.2592,
+    0.384
+   ],
+   "built": true
+  },
+  {
+   "id": "k-niche-4",
+   "role": "top",
+   "position": [
+    12.068,
+    0.458,
+    1.94,
+    -0.4524
+   ],
+   "extent": [
+    0.264,
+    0.2592,
+    0.384
+   ],
+   "built": true
+  },
+  {
+   "id": "s-niche-0",
+   "role": "top",
+   "position": [
+    -15.08,
+    7.024,
+    1.41,
+    -2.4324
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.2736,
+    0.41600000000000004
+   ],
+   "built": true
+  },
+  {
+   "id": "s-niche-1",
+   "role": "top",
+   "position": [
+    -16.141,
+    5.177,
+    1.41,
+    -1.7524
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.2736,
+    0.41600000000000004
+   ],
+   "built": true
+  },
+  {
+   "id": "s-niche-2",
+   "role": "top",
+   "position": [
+    -15.805,
+    3.073,
+    1.41,
+    -1.0724
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.2736,
+    0.41600000000000004
+   ],
+   "built": true
+  },
+  {
+   "id": "s-niche-3",
+   "role": "top",
+   "position": [
+    -14.098,
+    1.613,
+    1.44,
+    -0.3524
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.2736,
+    0.41600000000000004
+   ],
+   "built": true
+  },
+  {
+   "id": "bench-l",
+   "role": "top",
+   "position": [
+    5.318,
+    12.599,
+    0.732,
+    1.0383
+   ],
+   "extent": [
+    0.8,
+    0.3,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "bench-r",
+   "role": "top",
+   "position": [
+    -0.4,
+    15.175,
+    0.732,
+    -1.8849
+   ],
+   "extent": [
+    0.8,
+    0.3,
+    0.5
+   ],
+   "built": true
+  },
+  {
    "id": "shelf-0",
    "role": "top",
    "position": [
@@ -295,13 +471,13 @@
    "id": "shelf-2",
    "role": "top",
    "position": [
-    5.57,
-    16.232,
-    1.172,
-    2.1708
+    6.141,
+    14.023,
+    1.372,
+    1.5208
    ],
    "extent": [
-    1.38,
+    0.78,
     0.336,
     0.4
    ],
@@ -311,10 +487,10 @@
    "id": "shelf-3",
    "role": "top",
    "position": [
-    -0.572,
-    15.898,
-    1.172,
-    -2.0624
+    -0.869,
+    13.466,
+    1.372,
+    -1.3624
    ],
    "extent": [
     0.78,
@@ -356,13 +532,13 @@
    "built": true
   },
   {
-   "id": "basket-0",
+   "id": "basket-11",
    "role": "store",
    "position": [
-    11.457,
-    5.289,
+    11.297,
+    5.127,
     0.36,
-    -2.3924
+    -2.3124
    ],
    "extent": [
     0.44,
@@ -372,7 +548,7 @@
    "built": false
   },
   {
-   "id": "basket-1",
+   "id": "basket-12",
    "role": "store",
    "position": [
     10.788,
@@ -388,13 +564,13 @@
    "built": false
   },
   {
-   "id": "sack-2",
+   "id": "sack-13",
    "role": "store",
    "position": [
-    15.985,
-    4.386,
+    15.538,
+    5.075,
     0.36,
-    2.0008
+    2.2908
    ],
    "extent": [
     0.53,
@@ -404,7 +580,7 @@
    "built": false
   },
   {
-   "id": "stack-3",
+   "id": "stack-14",
    "role": "store",
    "position": [
     16.181,
@@ -420,13 +596,13 @@
    "built": false
   },
   {
-   "id": "jar-4",
+   "id": "jar-15",
    "role": "store",
    "position": [
-    11.643,
-    1.038,
+    12.65,
+    0.516,
     0.36,
-    -0.6824
+    -0.2724
    ],
    "extent": [
     0.55,
@@ -436,13 +612,13 @@
    "built": false
   },
   {
-   "id": "basket-5",
+   "id": "basket-16",
    "role": "store",
    "position": [
-    11.054,
-    1.459,
+    10.508,
+    3.612,
     0.36,
-    -0.9324
+    -1.7124
    ],
    "extent": [
     0.33,
@@ -468,13 +644,13 @@
    "built": false
   },
   {
-   "id": "basket-7",
+   "id": "basket-18",
    "role": "store",
    "position": [
-    13.84,
-    0.307,
+    13.461,
+    0.275,
     0.36,
-    0.1508
+    0.0208
    ],
    "extent": [
     0.33,
@@ -484,13 +660,13 @@
    "built": false
   },
   {
-   "id": "crate-8",
+   "id": "crate-19",
    "role": "store",
    "position": [
-    13.131,
-    0.294,
+    13.944,
+    0.333,
     0.36,
-    -0.0924
+    0.1876
    ],
    "extent": [
     0.42,
@@ -500,13 +676,13 @@
    "built": false
   },
   {
-   "id": "basket-9",
+   "id": "basket-20",
    "role": "store",
    "position": [
-    14.504,
-    0.496,
+    14.82,
+    0.647,
     0.36,
-    0.3876
+    0.5076
    ],
    "extent": [
     0.33,
@@ -516,7 +692,7 @@
    "built": false
   },
   {
-   "id": "basket-10",
+   "id": "basket-21",
    "role": "store",
    "position": [
     16.268,
@@ -532,98 +708,18 @@
    "built": false
   },
   {
-   "id": "crate-13",
+   "id": "chest-24",
    "role": "store",
    "position": [
-    5.717,
-    14.576,
+    2.053,
+    17.217,
     0.36,
-    1.6908
-   ],
-   "extent": [
-    0.42,
-    0.32,
-    0.32
-   ],
-   "built": false
-  },
-  {
-   "id": "basket-14",
-   "role": "store",
-   "position": [
-    -0.528,
-    14.487,
-    0.36,
-    -1.6624
-   ],
-   "extent": [
-    0.33,
-    0.32,
-    0.33
-   ],
-   "built": false
-  },
-  {
-   "id": "chest-15",
-   "role": "store",
-   "position": [
-    4.662,
-    11.931,
-    0.36,
-    0.7376
+    -2.9624
    ],
    "extent": [
     0.72,
     0.44,
     0.62
-   ],
-   "built": false
-  },
-  {
-   "id": "basket-16",
-   "role": "store",
-   "position": [
-    3.642,
-    11.231,
-    0.36,
-    0.3376
-   ],
-   "extent": [
-    0.33,
-    0.31,
-    0.18
-   ],
-   "built": false
-  },
-  {
-   "id": "foot-17",
-   "role": "store",
-   "position": [
-    3.944,
-    17.05,
-    0.36,
-    2.7008
-   ],
-   "extent": [
-    0.36,
-    0.3,
-    0.61
-   ],
-   "built": false
-  },
-  {
-   "id": "bench-18",
-   "role": "store",
-   "position": [
-    0.312,
-    12.706,
-    0.36,
-    -0.9924
-   ],
-   "extent": [
-    2.31,
-    0.73,
-    0.47
    ],
    "built": false
   },
@@ -644,13 +740,13 @@
    "built": true
   },
   {
-   "id": "jar-22",
+   "id": "jar-28",
    "role": "store",
    "position": [
-    -10.31,
-    5.089,
+    -10.388,
+    5.408,
     0.36,
-    1.7508
+    1.8708
    ],
    "extent": [
     0.52,
@@ -660,7 +756,7 @@
    "built": false
   },
   {
-   "id": "washstand-23",
+   "id": "washstand-29",
    "role": "store",
    "position": [
     -10.879,
@@ -676,7 +772,7 @@
    "built": false
   },
   {
-   "id": "basket-24",
+   "id": "basket-30",
    "role": "store",
    "position": [
     -10.289,
@@ -692,13 +788,13 @@
    "built": false
   },
   {
-   "id": "basket-25",
+   "id": "basket-31",
    "role": "store",
    "position": [
-    -10.503,
-    5.964,
+    -12.657,
+    7.425,
     0.36,
-    2.0708
+    3.0208
    ],
    "extent": [
     0.33,
@@ -708,13 +804,13 @@
    "built": false
   },
   {
-   "id": "foot-26",
+   "id": "foot-32",
    "role": "store",
    "position": [
-    -13.32,
-    1.768,
+    -10.749,
+    6.347,
     0.36,
-    -0.1124
+    2.2308
    ],
    "extent": [
     0.36,
@@ -724,11 +820,91 @@
    "built": false
   },
   {
+   "id": "crate-35",
+   "role": "store",
+   "position": [
+    0.399,
+    13.734,
+    0.36,
+    0.4
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-36",
+   "role": "store",
+   "position": [
+    3.82,
+    12.369,
+    0.36,
+    0.2
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-37",
+   "role": "store",
+   "position": [
+    12.21,
+    2.371,
+    0.36,
+    0.5
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-38",
+   "role": "store",
+   "position": [
+    13.908,
+    5.031,
+    0.36,
+    0.5
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-39",
+   "role": "store",
+   "position": [
+    -12.953,
+    3.351,
+    0.36,
+    0.5
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
    "id": "chest",
    "role": "chest",
    "position": [
-    3.817,
-    -4.097,
+    3.34,
+    -3.585,
     0.0,
     0.75
    ],
@@ -1084,7 +1260,7 @@
     0.9
    ],
    "radius": 9.0,
-   "strength": 1.6,
+   "strength": 2.33,
    "colour": [
     0.66,
     0.8,
@@ -1266,6 +1442,20 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
+   "id": "show-lilmothiit/46d62174f6a8af0e",
+   "mesh": "ARGLmSoftKitchen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.4,
+    3.2,
+    0.36
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
    "id": "show-lilmothiit/3b3e8caf4e47a5b9",
    "mesh": "ARGLmSchool",
    "type": "STAT",
@@ -1280,8 +1470,36 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
+   "id": "show-lilmothiit/1f2b1e22b466ab03",
+   "mesh": "ARGLmSoftSchool",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.6,
+    14.2,
+    0.36
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
    "id": "show-lilmothiit/155bf3819cba1846",
    "mesh": "ARGLmSickroom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.0,
+    4.6,
+    0.36
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/542be785e49524e2",
+   "mesh": "ARGLmSoftSick",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1309,10 +1527,10 @@
   }
  ],
  "cost": {
-  "triangles": 56019,
-  "draws": 56,
-  "placed": 15,
-  "models": 15,
-  "solids": 1016
+  "triangles": 102771,
+  "draws": 76,
+  "placed": 18,
+  "models": 18,
+  "solids": 1039
  }
 }

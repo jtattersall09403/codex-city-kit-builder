@@ -5,6 +5,8 @@ import numpy as np
 
 import den_fit as K
 import den_form as F
+import den_green as E_
+import den_room as M_
 import den_turf as T
 import den_wild as N
 import land
@@ -21,7 +23,7 @@ SPINE = [(8.5, -11.), (12.5, -5.), (14.8, 2.), (14.5, 9.), (12., 15.5)]
 def SCENE(v):
     k = "mould"
     return dict(id="mould-halls", key=k, title="The halls that light themselves", peoples=["lilmothiit"], review=False, line="Glowing mould lights the flooded halls where the fox-folk's clans met. A passage from them runs under the backbone of a giant crocodile.", radius=34, rooms=["MouldHalls"], start=(-9., -19., 25.), hour="dusk",
-                views=[v(k, "from the paddies", (-11.5, -19.), (3., 0., 5.2), 24), v(k, "the bone hill", (2.8, -13.5), (13., 1.5, 3.8), 24), v(k, "among the plates", (19.5, 13.5), (13.8, 3., 4.), 24), v(k, "down in the hollow", (-2.4, -2.9), (.6, 3.3, 1.8), 20), v(k, "from the lip", (-6.8, 2.8), (2., -.5, 2.2), 24)],
+                views=[v(k, "from the paddies", (-11.5, -19.), (3., 0., 5.2), 24), v(k, "the bone hill", (3.6, -14.6), (12.6, 1.5, 3.2), 20), v(k, "among the plates", (5.6, 6.6), (13.6, 1., 3.4), 22), v(k, "down in the hollow", (-2.4, -2.9), (.6, 3.3, 1.8), 20), v(k, "from the lip", (-6.8, 2.8), (2., -.5, 2.2), 24)],
                 inside=("MouldHalls", "s_mould", "halls"), stands_for=["lilmothiit-ruin-19-m110", "lilmothiit-ruin-20-m105", "lilmothiit-ruin-1-m107", "lilmothiit-ruin-m6-m97"],
                 covers=["mould", "flood", "map-wall", "bamboo", "bone-roof", "plates", "ridge", "mouth", "den-door", "chamber", "run", "clay-shelf", "store-jars"])
 
@@ -54,7 +56,33 @@ def outside(s):
     m = Mesh()
     b = T.Bank([(x, y, gz(x, y)-.2) for x, y in SPINE], (3., 6.5, 8.5, 7.5, 3.5), 3.1, 73, split=.75, ends=(3., 3.), dry=.3)
     b.build(m, plants=6.)
+    lift = lambda x, y: land.ground(CX+np.asarray(x), CY+np.asarray(y))
+    g = np.random.default_rng(4)
+    up_ = lambda x, y: float(b.top(x, y)) if hasattr(b, "top") else 0.
+    P = []
+    x_ = np.linspace(-1, 1, 11)
+    for q in range(1900):                                    # grass and fern over the whole hill, thick on its flanks
+        i = int(g.integers(1, b.r.n)); u = float(g.uniform(-.97, .97))
+        if abs(u) < .10:
+            continue
+        k = b.section(i)
+        w = np.interp(i/b.r.n, np.linspace(0, 1, 5), (3., 6.5, 8.5, 7.5, 3.5))/2
+        h_ = math.cos(u*math.pi/2)**.75*(1-.85*math.exp(-(u*float(np.mean((3., 6.5, 8.5, 7.5, 3.5)))/2/.75)**2))*3.1*k
+        P.append(b.r.P[i]+b.r.S[i]*u*w*(.55+.45*k)+np.array([0, 0, h_-.02]))
+    P = np.array(P)
+    E_.sward(m, P[::3], 5, "fern")
+    E_.sward(m, np.delete(P, slice(0, None, 3), 0), 6, "mixed", (.16, .46))
     s.put("BoneHill", m, o, 0., "building")
+    m = Mesh()                                              # its flank has slid twice: the backbone shows, and the ends of ribs
+    for i, (t, sd, l) in enumerate(((.40, 1, 5.0), (.68, 1, 4.2), (.52, -1, 4.6))):
+        j = int(t*b.r.n)
+        q = b.r.P[j]+b.r.S[j]*sd*3.55
+        n_ = math.atan2(*(b.r.S[j]*sd)[[1, 0]])
+        N.scar(m, (q[0], q[1], float(lift(q[0], q[1]))+.15), n_, l, 1.75, .95, i+3, 4+i % 2, i != 1)
+        for k in range(5):
+            r_ = q+K.side(n_)*(k-2)*.9+K.out(n_)*g.uniform(.7, 1.6)
+            E_.boulder(m, (r_[0], r_[1], float(lift(r_[0], r_[1]))+.05), g.uniform(.12, .30), i*9+k)
+    s.put("BoneScars", m, o)
     r, n = b.r, 15
     for i in range(n):
         t = .10+.80*i/(n-1)
@@ -64,7 +92,7 @@ def outside(s):
         size = "high" if k > .86 else "mid" if k > .5 else "low"
         m = Mesh()
         N.plate(m, (0, 0, 0), 0., size, i, .9)
-        s.put(f"BackPlate{i}", m, p-o*[1, 1, 0]*0+o+[0, 0, 3.1*k*.42+.25], math.atan2(d[1], d[0])+(.12 if i % 2 else -.1))
+        s.put(f"BackPlate{i}", m, p-o*[1, 1, 0]*0+o+[0, 0, 3.1*k*.42+.15], math.atan2(d[1], d[0])+(.12 if i % 2 else -.1))
     e = r.P[int(r.n*.985)]
     a = math.atan2(*(r.T[-1][[1, 0]]))
     q = o+[e[0]+.2, e[1]+.3, gz(e[0], e[1]+1.5)]
@@ -80,16 +108,38 @@ def outside(s):
     s.put("BoneMouth", m, q)
     s.put("DenDoorOne", K.door(w, hh, 3), q+p, a)
     s.slot("mould/bone", "DomeBone", "DenDoorOne", q+p, a, hh, "the hole behind the last plate")
+    wet = lambda x, y: any(math.hypot((x-a_)/1.25, y-b_) < r_-.3 for a_, b_, r_ in land.PADDIES)
+    hill = lambda x, y: min(math.hypot(x-u, y-v) for u, v in SPINE)
+    grow = lambda x, y: not wet(x, y) and hill(x, y) > 3.4 and math.hypot(x, y) > 2.5 and math.hypot(x+9.4, y+1.5) > 2.2 and math.hypot(x-.2, y-6.4) > 3.6
+    for i, (x0, y0, x1, y1) in enumerate(((-24, -21, 0, 0), (0, -21, 25, 0), (-24, 0, 0, 21), (0, 0, 25, 21))):
+        m = Mesh()
+        E_.sod(m, lift, (x0-.5, y0-.5, x1+.5, y1+.5), lambda x, y: x0-.1 <= x <= x1+.1 and y0-.1 <= y <= y1+.1 and not wet(x, y), 1., .03, i)
+        P = E_.strew(lift, (x0, y0, x1, y1), 1150, i+3, grow, 2.8, .35)
+        E_.sward(m, P[::4], i, "fern")
+        E_.sward(m, np.delete(P, slice(0, None, 4), 0), i+9, "grass", (.2, .60))
+        for a_, b_, r_ in land.PADDIES:                     # rushes round each field's edge
+            if x0 <= a_ < x1 and y0 <= b_ < y1:
+                T_ = np.linspace(0, math.tau, 46)
+                q = np.column_stack([a_+1.25*(r_-.35)*np.cos(T_), b_+(r_-.35)*np.sin(T_)])
+                E_.sward(m, np.column_stack([q, lift(q[:, 0], q[:, 1])]), i+30, "dune", (.4, 1.0))
+        s.put(f"MarshSward{i}", m, o, 0., "building")
+    for i, (a_, b_, r_) in enumerate(land.PADDIES):
+        s.water.append(dict(id=f"show-lilmothiit/paddy-{i}", what="a flooded field: brown, still, a hand deep", level=round(1.72*land.U, 1), at=land.world(CX+a_, CY+b_, 1.72), outline=[land.world(CX+a_+1.25*(r_+.2)*math.cos(t), CY+b_+(r_+.2)*math.sin(t))[:2] for t in np.linspace(0, math.tau, 28, endpoint=False)], flow=0))
     g = np.random.default_rng(8)
     c = 0
     while c < 60:
         x, y = g.uniform(-31, 31), g.uniform(-31, 31)
-        if math.hypot(x, y) < 6.8 or min(math.hypot(x-u, y-v) for u, v in SPINE) < 5.5 or (abs(x+9) < 3 and y < -12):
+        if math.hypot(x, y) < 6.8 or hill(x, y) < 5.5 or (abs(x+9) < 3 and y < -12) or wet(x, y):
             continue
-        s.plant("fern" if c % 3 else "leafy", CX+x, CY+y, g.uniform(.6, 1.3), c)
+        k = ("fern", "leafy", "fern", "shrub")[c % 4]
+        s.plant(k, CX+x, CY+y, g.uniform(.7, 1.3) if k != "shrub" else g.uniform(1.1, 2.), c)
         c += 1
-    for x, y, k, t in ((-21, 14, "tree", 11.), (25, 22, "banana", 7.), (-17, -23, "palm", 2.4), (27, -12, "tree", 12.), (-3, 28, "tallpalm", 13.)):
-        s.plant(k, CX+x, CY+y, t, x)
+    ring = [(27, "tree", 12.6), (30, "tallpalm", 13.), (31, "tree", 11.), (28, "banana", 5.5), (29, "tree", 12.9), (33, "tree", 12.), (28, "palm", 2.5), (32, "tallpalm", 15.)]
+    for i in range(34):
+        t = -1.75+i*(math.tau-.95)/34+.05*math.sin(i*5)
+        r, k, h_ = ring[i*3 % 8]
+        q = r+1.5*math.sin(i*2.7)
+        s.plant(k, CX+q*math.cos(t), CY+q*math.sin(t), h_*(.86+.14*math.sin(i*1.9)**2), t)
 
 
 def lip(s):
@@ -119,24 +169,62 @@ def halls():
     for k, c in zip("ABCD", (A_, B_, C_, D_)):
         m = Mesh()
         c.build(m)
-        K.roots(m, c, 7, ord(k), (.5, 1.5))
-        if k == "C":                                        # the clans' coast, cut in the clay of the last hall, on a wall that they rubbed clean
-            T_ = F.tiles(__import__("shapely").geometry.box(c.R*1.12, .75, c.R*1.98, 2.95), np.linspace(c.R*1.12, c.R*1.98, 12), np.linspace(.75, 2.95, 6))
-            ax = lambda P: F.unit(np.stack([c.at[0]-P[..., 0], c.at[1]-P[..., 1], .3*(c.at[2]+1.5-P[..., 2])], -1))
-            F.skin(m, "LmEarth", T_, lambda u, v: (lambda P: P+ax(P)*(.05-.06*np.clip(np.maximum(abs(u/c.R-1.55)/.43, abs(v-1.85)/1.1), 0, 1.1)**8)[..., None])(c.f(u, v)), lambda P, u, v: np.stack([u/4, v/4], -1), ax, lambda P, n: np.full(P.shape, 1.0))
-            K.painting(m, c, 1.55, .85, 4.3, 2.0, "coast", off=.075)
+        K.roots(m, c, 16, ord(k), (.5, 1.7))
+        soft = Mesh()
+        M_.lips(m, c, .055, "LmEarth", .9)
+        if k != "D":
+            st_ = dict(A=.62, B=.2, C=.42)[k]
+            M_.ribs(m, c, dict(A=7, B=6, C=8)[k], st_, dict(A=.13, B=.12, C=.16)[k], None, (.62,), .62, seed=ord(k))
+            for i in range(dict(A=9, B=7, C=13)[k]):        # mould stands out of the wall in shelves
+                t = st_+.45+i*math.tau/dict(A=9, B=7, C=13)[k]
+                if k == "C" and abs(math.remainder(t-1.72, math.tau)) < .46:
+                    continue
+                M_.brackets(m, c, t, 1.2+.75*(i*7 % 3), .17+.05*(i % 3), 4+i % 3, i)
+            for t0, t1 in dict(A=((2.0, 2.55), (3.55, 4.3)), B=((2.0, 3.6), (4.0, 5.2)), C=((2.5, 3.5), (.0, .75)))[k]:      # a ledge at the water's level, to set things down on
+                M_.bench(m, c, t0, t1, .52, .62, .8, .95, int(t0*9))
+            K.peg_rail(m, c, dict(A=5.45, B=4.6, C=2.55)[k], 1.75, 1.8, 7, 2, toys=False)
+            K.peg_rail(m, c, dict(A=3.9, B=2.7, C=.35)[k], 1.75, 1.8, 7, 3, toys=False)
+            for i, t in enumerate(dict(A=(2.2, 2.62, 3.7), B=(2.3, 3.2, 4.5), C=(2.2, 2.7, .2, .6))[k]):
+                K.jar(m, c.at+c.dir(t)*(c.rz(.5)-.32)+[0, 0, .50], .30+.06*(i % 3), .11+.02*(i % 2), i % 2, i+ord(k), i == 1, state="smashed" if i == 2 else "whole")
+        if k == "C":                                        # the clans' coast, cut in the clay of the last hall, and the mould has grown in the cuts
+            M_.coast(m, c, 1.72, .95, 4.6, 2.2)
         if k == "D":                                        # what the beast's neck left: two ribs of a side cage round the room
             for t in np.arange(8)*math.tau/8+.45:
                 if any(abs(math.remainder(t-g[0], math.tau)) < .42 for g in c.gates) or abs(math.remainder(t+.9, math.tau)) < .4:
                     continue
                 P = [c.f(np.array(t*c.R), np.array(v))-c.dir(t)*.05 for v in np.linspace(-.05, c.v_[-1]*.93, 9)]
                 F.limb(m, P, np.linspace(.10, .05, 9), N.B, "all", 7, np.array(N.OLD)*.95)
+            M_.mats(soft, [(c.at[0]+.6, c.at[1]+.4, .5, 1.8, 1.1)], 3, c.at[2]+.018)
+            M_.litter(soft, c.at, 2.6, 30, 5, (.06, .14))
+            M_.pegs(m, c, -1.15, 1.6, 1.3, "bnb-h", 5)
+            M_.drift(soft, c.at+c.dir(-2.2)*2.5, 1.1, .34, "LmEarth", 4, 4., .9)
+            for i in range(9):                              # what the beasts brought in
+                t = 2.0+.23*i
+                q = c.at+c.dir(t)*(1.2+.35*(i % 3))+[0, 0, .04]
+                F.limb(soft, [q, q+K.out(t*2.3)*(.22+.05*(i % 3))+[0, 0, .02]], [.035, .028], N.B, "all", 6, N.OLD)
+            import den_lake
+            den_lake.hoop_skin(m, c.at+c.dir(.12)*(c.rz(1.6)-.12)+[0, 0, 1.75], .12+math.pi, .42, "eel", 3)
+            den_lake.hoop_skin(m, c.at+c.dir(-2.05)*(c.rz(1.6)-.12)+[0, 0, 1.70], -2.05+math.pi, .38, "hide", 4)
+            K.nest(m, c.at+c.dir(2.55)*1.75, 2.55+H, 1.7, 1.4, 3)
+            for i in range(7):                              # eggs in it
+                q = c.at+c.dir(2.55)*1.75+[.20*math.cos(i*2.4)*math.sqrt(i/7)*1.5, .20*math.sin(i*2.4)*math.sqrt(i/7)*1.5, .24]
+                m.lathe("LmBone", q, [(.01, -.05), (.055, -.03), (.07, .02), (.055, .08), (.01, .115)], 8, 1.3)
         R.here("Mould"+k, m, c.at, "room")
+        R.here("SoftMould"+k, soft, c.at) if soft.count else None
     for k, r in runs+[("Bone", bone)]:
         m = Mesh()
         r.build(m)
         if k == "Bone":
             N.backbone(m, r, .05, .95, .84, 4)
+            g = np.random.default_rng(6)
+            for i, t in enumerate((.10, .22, .37, .52, .66, .83)):      # charms and teeth from rib to rib, a lamp's niche, bones and boughs on the floor
+                p, a, w, h = r.at(t)
+                p2, a2, w2, h2 = r.at(t+.07)
+                e = 1 if i % 2 else -1
+                K.charms(m, p+K.side(a)*e*w*.80+[0, 0, h*.72], p2+K.side(a2)*e*w2*.80+[0, 0, h2*.72], .16, 5, i, .13)
+                q = p-K.side(a)*e*w*.62
+                E_.boulder(m, q+[0, 0, .03], g.uniform(.10, .2), i, .6, (.7, .62, .5), .1)
+                F.limb(m, [q+K.out(a)*.3+[0, 0, .03], q+K.out(a)*.62+K.side(a)*.1+[0, 0, .05]], [.035, .03], N.B, "all", 6, N.OLD)
         elif k == "AD":
             N.backbone(m, r, .12, .88, .84, 5)
         R.here("MouldRun"+k, m, r.P[r.n//2], "room" if k == "Bone" else None)
@@ -146,13 +234,13 @@ def halls():
     R.door("mould/bone", "DenDoorOne", "", db, -H-.05, *F.WIDTHS["one"], "out behind the last plate")
     for i, (p, a, size) in enumerate(A):
         R.top(f"shelf-{i}", p, a, size)
-    M_ = (.42, .95, .76)
-    for k, c, w in (("a", A_, 150), ("b", B_, 105), ("c", C_, 230)):
-        R.glow(f"mould-{k}", c.at+[0, 0, c.H*.62], w, M_, 8., 1.6, "the mould's own light, off every wall")
-        R.glow(f"water-{k}", c.at+[.4, -.3, .7], w*.35, M_, 5., 1.0, "the same, thrown back by the water")
+    GLOW = (.42, .95, .76)
+    for k, c, w in (("a", A_, 90), ("b", B_, 65), ("c", C_, 150)):
+        R.glow(f"mould-{k}", c.at+[0, 0, c.H*.62], w, GLOW, 8., 1.6, "the mould's own light, off every wall")
+        R.glow(f"water-{k}", c.at+[.4, -.3, .7], w*.35, GLOW, 5., 1.0, "the same, thrown back by the water")
     for k, r in runs[:4]:
         p, a, w, h = r.at(.5)
-        R.glow(f"run-{k}", p+[0, 0, 1.4], 24, M_, 3.6, .6, "the mould's own light")
+        R.glow(f"run-{k}", p+[0, 0, 1.4], 24, GLOW, 3.6, .6, "the mould's own light")
     p, a, w, h = bone.at(.30)
     m, L = Mesh(), []
     L.append(K.lantern(m, p+[0, 0, h-.42], .36, .14))
@@ -173,15 +261,17 @@ def halls():
     st(D_, (-1.75, "small chest", "a snake-hunter's: his bow, his arrows and gold", "chest"), (-.45, "deep basket", "crocodile eggs in reed"), (-2.35, "wide basket", "shed hide"), (2.0, "small wide basket", "teeth"), (.35, "crate", "a hunter's, chewed"))
     k = next(i for i, q in enumerate(X) if q["id"] == "chest")
     X[k] = box("chest", "small chest", "treasure", 1, "a snake-hunter's: his bow, his arrows and gold, on the one dry floor", FREE, fills="chest")
-    st(A_, (3.6, "tall jar", "water that somebody meant to come back for"), (1.95, "wide basket", "mould, still shining", "mould"), who=WHO)
-    st(B_, (2.3, "tall jar", "dry once"), (-1.6, "wide jar", "dry once"))
-    st(C_, (-1.7, "tall jar", "the clans' water"), (3.4, "wide jar", "the clans' cups"), (.95, "tall jar", "the clans' water"), (3.75, "bench", "clan mothers sat to look at the coast"))
+    st(A_, (3.27, "tall jar", "water that somebody meant to come back for"), (1.78, "wide basket", "mould, still shining", "mould"), who=WHO)
+    R.by(B_, 2.3, 2.55, .4, "tall jar", "dry once", FREE)
+    R.by(B_, 4.6, 2.5, .8, "wide jar", "dry once", FREE)
+    st(C_, (-1.7, "tall jar", "the clans' water"), (4.15, "wide jar", "the clans' cups"), (.95, "tall jar", "the clans' water"))
+    R.by(C_, 1.72, 2.4, 1.72-H, "bench", "clan mothers sat to look at the coast", FREE)
     X += [goods("s0", "shelf-0", "stores", "a gatherer's bottle, a candle and mushrooms", WHO, "bottle|candle|mushroom", "some"), goods("s1", "shelf-1", "offerings", "beakers set down by people who stood up to go", FREE, "beaker|dish", "some"), goods("s2", "shelf-2", "offerings", "a garnet at the place of a den that is not there", FREE, "gem garnet|bowl|beaker", "some"),
           goods("s3", "shelf-3", "offerings", "a drum and a flute", FREE, "drum|flute|bowl", "some"), goods("s4", "shelf-4", "stores", "a crocodile's hide and an iron dagger", FREE, "crocodile pelt|iron dagger", "some")]
     R.gives = dict(who=FREE, before="a hole full of bamboo", use="dungeon", open="by day", lock="none", gives=[dict(kind="goods", what="a basket of mould that still shines", new=False, at=["mould"]), dict(kind="treasure", what="the hunter's chest", new=False, at=["chest"]), dict(kind="knowledge", what="where three other dens lie", new=False, at=["shelf-2"])], why="no lamp burns, and he can see")
     R.view("the first hall", (.9, -3.5, 1.7), (-1.0, 2.2, 1.35), 17, .2)
     R.view("the second hall", tuple(B_.at+[2.6, -.9, 1.7]), tuple(B_.at+[-2.0, 1.2, 1.2]), 17, .2)
-    R.view("the coast on the wall", tuple(C_.at+[1.2, -4.1, 1.7]), tuple(C_.at+[-.1, 4.0, 1.75]), 17, .2)
+    R.view("the coast on the wall", tuple(C_.at+[.6, -1.9, 1.7]), tuple(C_.at+[-.75, 4.0, 1.95]), 18, .2)
     p, a, w, h = bone.at(.08)
     q = bone.at(.55)[0]
     R.view("under the backbone", tuple(p+[0, 0, 1.55]), tuple(q+[0, 0, 1.55]), 19, .2)

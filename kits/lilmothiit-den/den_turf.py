@@ -336,7 +336,10 @@ class Bank:
             u[flip] = u[flip][:, ::-1]
             m.tris(sheet, P, np.stack([u/3, P[..., 2]/3+.004*P[..., 1]], -1), np.clip(np.full(P.shape, .95)*(1+.1*F.noise3(P, self.seed+8, .8, 2))[..., None], 0, 1), NN)
         else:
-            cliff.lay(m, "turf", P, P[..., 0]*.94+P[..., 2]*.5, P[..., 1]*.94+P[..., 2]*.34, np.clip((GREEN*(1-k)+DRY*k)*1.4*(1+.12*F.noise3(P, self.seed+8, .8, 2))[..., None], 0, 1), NN)
+            across = np.concatenate([np.zeros((len(G), 1)), np.cumsum(np.linalg.norm(np.diff(G, axis=1), axis=2), 1)], 1)
+            u, w = np.repeat(np.asarray(r.s)[:, None], n, 1).reshape(-1)[t]*.9, across.reshape(-1)[t]*.9      # by the turf's own length and girth, so that a steep flank is not drawn out
+            u[flip], w[flip] = u[flip][:, ::-1], w[flip][:, ::-1]
+            cliff.lay(m, "turf", P, u, w+.07*u, np.clip((GREEN*(1-k)+DRY*k*.85)*1.15*(1+.12*F.noise3(P, self.seed+8, .8, 2))[..., None], 0, 1), NN)
         if plants:
             g = np.random.default_rng(self.seed+1)
             c = int(plants*r.length)

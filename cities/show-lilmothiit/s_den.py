@@ -121,7 +121,7 @@ def outside(s):
     for i, (x0, y0, x1, y1) in enumerate(((-22, -17, 0, 1.4), (0, -17, 20, 1.4), (-22, 1.4, 0, 23), (0, 1.4, 20, 23))):
         m = Mesh()
         E_.sod(m, lift, (x0-.4, y0-.4, x1+.4, y1+.4), lambda x, y: x0-.1 <= x <= x1+.1 and y0-.1 <= y <= y1+.1 and not wet(x*1.01, y) and way.distance(Point(x, y)) > .25 and not yard.contains(Point(x, y)), .8, .03, i)
-        P = E_.strew(lift, (x0, y0, x1, y1), 520, i+3, grow, 2.6, .30)
+        P = E_.strew(lift, (x0, y0, x1, y1), 860, i+3, grow, 2.6, .30)
         E_.sward(m, P[::3], i, "fern")
         E_.sward(m, np.delete(P, slice(0, None, 3), 0), i+9, "grass")
         P = np.concatenate([E_.along(L, 60, 1.3, lift, i*7+j, True, .72) for j, L in enumerate(line)])
@@ -174,11 +174,11 @@ def village(s):
     """The ground before the great dome, where the digger works by day."""
     S = Space(s, "DenField", "Before the great dome", "a digger's finds laid out to dry between the pool and the door, and a cold camp fire", CX-.2, CY+4.1, (4.2, 1.7), whose=WHO)
     S.reserve("crates", "store", 2.4, .9, 2.6, (.65, .45, .4))
-    S.reserve("table", "table", 1.3, -.7, .2, (.95, .9, .9))
+    S.reserve("table", "table", .8, -.1, .2, (.95, .9, .9))
     S.reserve("basket", "store", 3.2, .2, 2., (.5, .5, .6))
     S.reserve("barrel", "store", -3.3, .9, math.pi*1.0, (.7, .7, 1.))
     S.things += [it("crates", "crate", "store", "packed with straw for Blackrose", WHO, fills="crates"), it("table", "small table", "table", "finds are brushed clean here in the light", WHO, fills="table"), it("basket", "deep basket", "store", "earth to be sieved", WHO, fills="basket"),
-                 it("stool", "stool", "seat", "the digger sits with the dome behind", WHO, at="table", side="front", gap=.14), it("barrel", "store barrel", "store", "rain water: nobody drinks from the pool", WHO, fills="barrel"),
+                 it("stool", "stool", "seat", "the digger sits with the dome behind", WHO, at="table", side="right", gap=.14), it("barrel", "store barrel", "store", "rain water: nobody drinks from the pool", WHO, fills="barrel"),
                  goods("finds", "table", "tools", "a chipped bowl, a beaker and a ladle", WHO, "bowl|beaker|broom", "some")]
     S.write((-1.2, 1.2, 3.1), "the way from the pool to the door")
 
@@ -355,9 +355,9 @@ def warren():
     X += [it("table", "small table", "table", "he eats and draws his plans on it", WHO, fills="table"), it("stool", "stool", "seat", "he sits with his back to the wall", WHO, at="table", side="front", gap=.06),
           goods("on-table", "table", "kitchen", "his supper: a bowl of soup, bread and a beaker, and a candle", WHO, "bowl|bread|beaker|candle", "some")]
     st(hearth, (5.68, "small firewood stack", "for the night"), (5.94, "crate", "finds for Blackrose, packed in straw", "crate"), (6.14, "deep basket", "earth to be sieved"), (1.93, "tied sack", "saltrice"))
-    for t, r, a, p, w in ((1.90, 1.18, 1.0, "iron cooking pot", "soup, off the fire"), (2.72, 2.92, 0., "small lidded basket", "string and labels"), (1.16, 2.84, .3, "small lidded basket", "nails and cord"), (4.2, 2.2, .3, "small wide basket", "ash"), (.80, 2.86, .4, "wide basket", "roots"), (1.52, 2.88, 2., "small wide basket", "sherds of one bowl"), (3.72, 2.86, 1., "small lidded basket", "beads"), (3.94, 2.80, 1., "wide jar", "saltrice"), (5.44, 2.55, .2, "firewood", "bog oak, dug out and dried")):
+    for t, r, a, p, w in ((1.90, 1.18, 1.0, "iron cooking pot", "soup, off the fire"), (2.72, 2.92, 0., "small lidded basket", "string and labels"), (1.16, 2.84, .3, "small lidded basket", "nails and cord"), (4.2, 2.2, .3, "small wide basket", "ash"), (.80, 2.86, .4, "wide basket", "roots"), (1.52, 2.88, 2., "small wide basket", "sherds of one bowl"), (3.72, 2.86, 1., "small lidded basket", "beads"), (3.94, 2.80, 1., "wide jar", "saltrice"), (3.02, 2.70, .2, "firewood", "bog oak, dug out and dried")):
         R.by(hearth, t, r, a, p, w, WHO, "wood" if p == "firewood" else None)
-    R.by(hearth, 4.90, 2.95, 1., "store barrel", "water from the rain butt", WHO)
+    R.by(hearth, 5.02, 2.85, 5.02+H, "store barrel", "water from the rain butt", WHO)
     R.fill("niche", N, [("a bowl of the fox-folk's, too small for a grown hand", "bowl|beaker"), ("herbs, tied and put by", "herb|garlic"), ("two pots that he has mended", "crock"), ("a candle burnt down, and a stone somebody liked", "candle|gem garnet"), ("a dish and a ladle", "dish|ladle"), ("his books, out of the damp", "book|book"), ("roots", "root|garlic")], WHO)
     R.fill("elder-niche", NE, [("a candle and ink", "candle|ink"), ("a doll nobody has claimed", "doll"), ("small bottles", "bottle|bottle")], WHO)
     R.fill("sleep-niche", NS, [("a flute", "flute"), ("shells that somebody chose", "shell|shell"), ("a beaker", "beaker")], "free")
@@ -365,7 +365,7 @@ def warren():
     X += [it("rug", "woven rug", "dressing", "his bed until he found the elder's room", WHO, middle="zone:S", faces="n")]
     st(store, (1.98, "wide basket", "sherds"), (5.60, "crate", "empty"), (3.12, "stack of small casks", "the digger's own: lamp oil and ale"), (3.62, "small crate", "straw"), (.22+5.9, "tied sack", "sifted earth"), (5.0, "tied sack", "sifted earth"), (2.98-.7, "small lidded basket", "beads, counted"))
     X += [goods("shelf-c", "shelf-0", "stores", "jars that he has numbered", WHO, "pot|bowl|pot", "some"), goods("shelf-d", "shelf-1", "stores", "roots and garlic", WHO, "garlic|food leek|root", "some")]
-    st(sleep, (1.02, "lidded basket", "small clothes, folded"), (3.95, "wide jar", "dry"), (4.35, "deep basket", "nutshells, and a doll's arm"), (2.05, "small wide basket", "acorns that have gone to dust"), (2.72, "small lidded basket", "beads"), (4.88, "small wide basket", "dust"), (1.83, "small lidded basket", "a kit's shoes"), who="free")
+    st(sleep, (1.02, "lidded basket", "small clothes, folded"), (3.95, "wide jar", "dry"), (4.35, "deep basket", "nutshells, and a doll's arm"), (2.34, "small wide basket", "acorns that have gone to dust"), (2.72, "small lidded basket", "beads"), (4.88, "small wide basket", "dust"), (1.83, "small lidded basket", "a kit's shoes"), who="free")
     X += [goods("shelf-e", "shelf-2", "papers", "a candle, ink and a letter", WHO, "candle|ink|certificate", "some"),
           goods("shelf-f", "shelf-3", "offerings", "an amethyst and a beaker, put by for a child who did not come back for them", "free", "gem amethyst|beaker", "few"), goods("shelf-g", "shelf-4", "offerings", "a garnet and two coins in a bowl, a kit's whole treasure", "free", "gem garnet|coin|bowl", "some")]
     R.wall("kit-chest", kits, .02, (.45, .35, .3), "chest")

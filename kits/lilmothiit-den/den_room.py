@@ -11,7 +11,7 @@ import numpy as np
 import den_fit as K
 import den_form as F
 from den_paint import MURALS, PAPERS
-from den_stock import CARVE, CLOTH, EARTH, FIBRE, LEAF, LIME, MOULD, PAPER, S, SHELL, STONE, W, craft
+from den_stock import CARVE, CLOTH, EARTH, FIBRE, LEAF, LIME, PAPER, S, SCREE, SHINE, SHELL, STONE, W, craft
 from lite import cliff, cover
 from lite.mesh import Mesh
 
@@ -212,7 +212,7 @@ def wall_herbs(m, c, a0, a1, z, n=6, seed=0, off=.24):
         herbs(m, p, q, max(2, round(n/k)), .07, seed+i)
 
 
-def coat(m, at, a, h=.80, w=.44, row="brown", col=(.75, .66, .55), seed=0):
+def coat(m, at, a, h=.80, w=.44, row="brown", col=(.62, .54, .45), seed=0):
     """A small coat on a peg: shoulders over the peg, two sleeves, its folds falling open."""
     s, o = K.side(a), K.out(a)
     at = np.asarray(at, float)
@@ -264,9 +264,24 @@ def pegs(m, c, a, z=1.62, w=1.6, what="hbcn", seed=0):
         elif k in "bn":
             bag(m, e, .44, .13, seed*5+i, k == "n")
         elif k == "c":
-            coat(m, e+c.dir(q)*.02, q+math.pi, .78, .42, "brown" if i % 2 else "hide", (.80, .66, .52) if i % 2 else (.8, .55, .36), seed+i)
+            coat(m, e+c.dir(q)*.02, q+math.pi, .78, .42, "brown" if i % 2 else "hide", (.62, .52, .42) if i % 2 else (.58, .42, .30), seed+i)
         elif k == "t":
             K.toy(m, e, q+math.pi/2, (seed+i) % 3)
+
+
+def sheet(m, q, col=(1.5, 1.42, 1.25), sag=.05, seed=0, rows=6, cols=6, rag=.12):
+    """Undyed cloth over four corners (top left, top right, bottom right, bottom left), in soft folds, its last edge torn: a curtain between beds, a blanket, a shroud."""
+    g = np.random.default_rng(seed)
+    a, b, c, d = (np.asarray(v, float) for v in q)
+    n = F.unit(np.cross(b-a, d-a))
+    X, Y = np.linspace(0, 1, cols+1), np.linspace(0, 1, rows+1)
+    e = 1-rag*g.random(cols+1)
+    G = np.array([[(a*(1-x)+b*x)*(1-y*k)+(d*(1-x)+c*x)*y*k+n*(sag*math.sin(x*11+seed)*(.35+.65*y)+sag*.6*math.sin(y*5+x*3)) for x, k in zip(X, e)] for y in Y])
+    L = np.linalg.norm(b-a)
+    UV = np.stack(np.broadcast_arrays((X*L/S.metres+.3*seed % 1)[None], S.v("cane", .03+.94*np.abs((Y*2+1) % 2-1))[:, None]), -1)
+    C = np.array(col)*(.80+.20*np.sin(X*11+seed))[None, :, None]*(1-.25*Y[:, None, None]**2)
+    for back in (False, True):
+        m.grid(S.mat, G+n*(.006 if back else 0), UV, C, True, back=back)
 
 
 # ---------------------------------------------------------------- on the floor
@@ -312,7 +327,7 @@ def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
     for k in (1, -1):
         G = np.array([[np.asarray(at, float)+n*h/2+u*f(x)*w/2*(1-.07*(1-abs(y)))+v*f(y)*d/2*(1-.07*(1-abs(x)))+n*k*h/2*(.16+((1-x**4)*(1-y**4))**.55*(1-(.22 if k > 0 else 0)*math.exp(-(x*x+y*y)*3))+.02*g.normal()*(abs(x) < 1 and abs(y) < 1)) for x in X] for y in X])
         UV = np.stack(np.broadcast_arrays((.10+.11*(X+1)/2+.13*seed % .7)[None], D.v(row, .52+.42*(X+1)/2)[:, None]), -1)
-        m.grid(CLOTH, G, UV, np.array((1., .95, .88))*g.uniform(.72, 1.), True, back=k < 0)
+        m.grid(CLOTH, G, UV, np.array((.80, .70, .62))*g.uniform(.72, 1.), True, back=k < 0)
 
 
 def stool(m, at, a=0., w=.44, d=.28, h=.34, seed=0):
@@ -358,7 +373,7 @@ def litter(m, at, r, n=30, seed=0, size=(.09, .19), floor=None, free=None):
         m.grid(LEAF, G, [[((k+.5+y*.48)/4, t) for y in (-1, 0, 1)] for t in (.98, .02)], np.array((.95, .82, .68))*g.uniform(.55, 1.05), True, back=True)
 
 
-def drift(m, at, r=1.2, h=.30, mat=SHELL, seed=0, tile=3., col=1., squash=1., yaw=0., bed=None):
+def drift(m, at, r=1.2, h=.30, mat=SCREE, seed=0, tile=2., col=1., squash=1., yaw=0., bed=None):
     """A heap that has slid: shell under a broken wall, earth under a fallen roof, sand by a door. Runs out to nothing."""
     A, K_ = np.linspace(0, TAU, 19), np.linspace(0, 1, 6)
     at = np.asarray(at, float)
@@ -376,7 +391,8 @@ def drift(m, at, r=1.2, h=.30, mat=SHELL, seed=0, tile=3., col=1., squash=1., ya
         G.append(row)
     G = np.array(G)
     G[:, -1] = G[:, 0]
-    m.grid(mat, G, G[..., :2]/tile, np.interp(K_, [0, .7, 1.], [1.05, .95, .6])[:, None, None]*np.ones(G.shape)*col, True)
+    UV = G[..., :2]/tile
+    m.grid(mat, G, UV, np.interp(K_, [0, .7, 1.], [1.05, .95, .6])[:, None, None]*np.ones(G.shape)*col, True, back=bool(np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0))
 
 
 def sherds(m, at, r=.6, n=14, seed=0, col=(.95, .8, .72)):
@@ -447,7 +463,92 @@ def collar(m, c, r, z, seed=0, h=.55, grass=True):
             cliff.card(m, p+s, p-s, np.array([0, 0, -L])-K.out(a)*.12, row="fringe", slide=i*.61, bow=.05, col=(1.35, 1.2, .75), N=-K.out(a)+[0, 0, .7])
 
 
+def ring_of(c, step, gap=.12, start=0., z=1.):
+    """Turns round a chamber's wall every `step` metres that no way through cuts."""
+    n = max(3, round(TAU*c.R/step))
+    return [a for a in (start+i*TAU/n for i in range(n)) if z > 2.6 or clear(c, a, gap)]
+
+
+def jar_mouths(m, c, turns, z=.6, r=.17, seed=0, out=.20):
+    """Store jars bedded in a wall, seen from the shoulder: open, stopped with clay, or broken. Light enough for whole rings of them."""
+    g = np.random.default_rng(seed)
+    n = 13
+    A = np.linspace(0, TAU, n)
+    for i, a in enumerate(turns):
+        k = r*g.uniform(.86, 1.14)
+        zz = z+g.normal(0, .025)
+        o, s = -c.dir(a), c.side(a)
+        u = F.unit(np.array([0, 0, 1.])*math.cos(.16)+o*math.sin(.16)*0)
+        p = c.at+c.dir(a)*c.rz(zz)+[0, 0, zz]
+        o = F.unit(o+[0, 0, g.uniform(.0, .22)])
+        kind = int(g.choice(3, p=(.55, .27, .18)))
+        ware = .25*0
+        v = lambda t: 1-(.01+.24*t)
+        prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.45*out, .92, 1.), (.72*out, .66, 1.), (.86*out, .60, .95), (1.0*out, .72, 1.1), (1.02*out, .60, .8), (.75*out, .50, .35), (.10*out, .48, .10), (.10*out, .01, .06)]
+        if kind == 2:                                       # its neck is gone
+            prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.42*out, .93, 1.), (.40*out, .86, .6), (.0, .84, .25), (-.10, .80, .10), (-.12, .01, .06)]
+        j = g.uniform(-.06, .06, n)*(kind == 2)
+        j[-1] = j[0]
+        G = np.array([[p+o*(d+(j[b] if 1 < q < 4 else 0))+(s*math.cos(t)+u*math.sin(t))*k*f for b, t in enumerate(A)] for q, (d, f, _) in enumerate(prof)])
+        w = .5*(i % 2)
+        UV = np.stack(np.broadcast_arrays(np.linspace(0, .6, n)[None]+.3*i % 1, np.array([v(.12+.80*q/len(prof)) for q in range(len(prof))])[:, None]-.25*(i % 2)), -1)
+        back = np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0]) @ (G[2, 0]-p) < 0
+        m.grid("LmGoods", G, UV, np.array([q[2] for q in prof])[:, None, None]*np.ones(G.shape)*g.uniform(.8, 1.05), True, back=bool(back))
+        if kind == 1:
+            e = p+o*out*.98
+            m.poly(EARTH, [e+(s*math.cos(t)+u*math.sin(t))*k*.60 for t in (A[:-1] if np.cross(s, u) @ o > 0 else A[:-1][::-1])], None, (1.05, .95, .82))
+
+
+def boughs(m, run, t, seed=0, n=3, r=.06):
+    """Driftwood set round the mouth of a cut: crooked boughs that follow its arch, lapped and wedged."""
+    g = np.random.default_rng(seed)
+    p, a, w, h = run.at(t)
+    s, o = K.side(a), K.out(a)
+    for i in range(n):
+        B = F.arch(2*w-.10+.05*i, h-.06+.03*i, 13)
+        q = B[:9] if i % 2 == 0 else B[4:]
+        P = [p+s*x+o*((i-1)*.09+g.normal(0, .025))+[0, 0, max(-.1, z)]+s*g.normal(0, .02) for x, z in q]
+        F.limb(m, P, np.linspace(r*1.2, r*.7, len(P)) if i % 2 == 0 else np.linspace(r*.7, r*1.2, len(P)), W, "beam0", 6, (1.55, 1.5, 1.38), tip=True)
+
+
 # ---------------------------------------------------------------- mould, stone
+def mould_line(m, c, P, wide=.028, off=.022):
+    """A line cut in a chamber's wall where the mould has taken: P, points (metres along the wall from the turn 0, height)."""
+    P = np.asarray(P, float)
+    d = np.gradient(P, axis=0)
+    d /= np.maximum(np.hypot(*d.T), 1e-6)[:, None]
+    q = np.stack([-d[:, 1], d[:, 0]], -1)
+    G = []
+    for e in (-1, 0, 1):
+        u = P+q*wide*e
+        X = c.f(u[:, 0], np.interp(u[:, 1], c.z_, c.v_))
+        n = F.unit(np.stack([c.at[0]-X[:, 0], c.at[1]-X[:, 1], .3*(c.at[2]+c.H*.4-X[:, 2])], -1))
+        G.append(X+n*(off if e == 0 else off*.2))
+    G = np.array(G)
+    s = np.arange(len(P))
+    UV = np.stack(np.broadcast_arrays((.5+.02*np.sin(s*.9))[None], np.array([.485, .5, .515])[:, None]), -1)
+    back = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ (c.at+[0, 0, 1.5]-G[0, 0]) < 0
+    m.grid(SHINE, G, UV, 1., True, back=bool(back))
+
+
+COAST = [(0, 640), (60, 560), (40, 470), (120, 420), (170, 330), (140, 250), (230, 190), (330, 210), (370, 130), (470, 90), (560, 120), (640, 60)]
+RIVERS = [[(330, 210), (350, 300), (320, 390), (380, 470), (360, 560)], [(170, 330), (250, 360), (300, 340)], [(470, 90), (480, 200), (540, 280), (530, 400), (600, 480)], [(120, 420), (190, 470), (200, 560), (260, 610)]]
+DENS = [(120, 330), (210, 480), (320, 340), (430, 240), (470, 430), (330, 590), (580, 330), (540, 560)]
+
+
+def coast(m, c, a, z=.85, w=4.2, h=2.0):
+    """The clans' map on a wall: the coast, its rivers and a ring for each den, all of it shining."""
+    from den_paint import bez
+    put = lambda P: np.stack([c.R*a-w/2+w*(1-np.asarray(P, float)[:, 0]/660), z+h*(1-np.asarray(P, float)[:, 1]/680)], -1)
+    line = lambda P, k: put(bez(P, 7)[:(len(P)-1)*7+1])
+    mould_line(m, c, line(COAST, 0), .034)
+    for R in RIVERS:
+        mould_line(m, c, line(R, 0), .014)
+    for i, (x, y) in enumerate(DENS):
+        for r, t in ((24, .013), (6, .016)):
+            mould_line(m, c, put([(x+r*math.cos(b), y+r*math.sin(b)) for b in np.linspace(0, TAU, 13)]), t)
+
+
 def brackets(m, c, a, z, size=.20, n=4, seed=0, grow=None):
     """Shelves of glowing mould, one over another, out of a chamber's wall."""
     g = np.random.default_rng(seed)
@@ -465,11 +566,11 @@ def brackets(m, c, a, z, size=.20, n=4, seed=0, grow=None):
         G = np.array([f(.02, .035), f(.55, .030), f(.92, .004), f(1., -.018), f(.90, -.030), f(.3, -.05)])
         uv = lambda k: [(.5+.028*k*math.cos(b), .5+.028*k*math.sin(b)) for b in B]
         k = np.cross(G[1, 3]-G[0, 3], G[1, 4]-G[1, 3])[2]
-        m.grid(MOULD, G, [uv(k) for k in (.1, .5, .8, 1., .9, .3)], np.array([.35, .6, 1.2, 1.35, 1.1, .5])[:, None, None]*np.ones(G.shape), True, back=k < 0)
+        m.grid(SHINE, G, [uv(k) for k in (.1, .5, .8, 1., .9, .3)], np.array([.25, .4, .8, 1., .7, .3])[:, None, None]*np.ones(G.shape), True, back=k < 0)
 
 
-def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1.):
-    """A course of carved stone round a stone chamber at the height z, standing a little proud, stopped at each way through. half 0: the foxes; 1: the ring of tails."""
+def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1., outside=False):
+    """A course of carved stone round a stone chamber at the height z, standing a little proud, stopped at each way through. outside: on a dome's outer face. half 0: the foxes; 1: the ring of tails."""
     n = max(24, round(TAU*c.R/.45))
     A = np.linspace(0, TAU, n+1) if a0 is None else np.linspace(a0, a1, max(3, round((a1-a0)*c.R/.45))+1)
     k = max(1, round((A[-1]-A[0])*c.R/2.))/(A[-1]-A[0])
@@ -481,9 +582,9 @@ def carved_band(m, c, z=1.75, h=.52, a0=None, a1=None, half=0, proud=.05, col=1.
         if a is None:
             if len(run) > 1:
                 sec = ((-.02, 0, v0+.004), (proud, .02, v0+.01), (proud, h-.02, v1-.01), (-.02, h, v1-.004))
-                G = np.array([[c.at+c.dir(b)*(c.rz(z+q)-o)+[0, 0, z+q] for q in [q]][0] for b in run for o, q, _ in sec]).reshape(len(run), 4, 3)
-                UV = np.array([[(-b*k, v) for _, _, v in sec] for b in run])
-                m.grid(CARVE, G, UV, np.array([.7, 1., 1., .8])[None, :, None]*np.ones(G.shape)*col, True, back=bool(np.cross(G[1, 1]-G[0, 1], G[0, 2]-G[0, 1]) @ (c.at-G[0, 1]+[0, 0, z]) < 0))
+                G = np.array([[c.at+c.dir(b)*(c.rz(z+q)-(-o if outside else o))+[0, 0, z+q] for q in [q]][0] for b in run for o, q, _ in sec]).reshape(len(run), 4, 3)
+                UV = np.array([[((b if outside else -b)*k, v) for _, _, v in sec] for b in run])
+                m.grid(CARVE, G, UV, np.array([.7, 1., 1., .8])[None, :, None]*np.ones(G.shape)*col, True, back=bool(np.cross(G[1, 1]-G[0, 1], G[0, 2]-G[0, 1]) @ (c.at-G[0, 1]+[0, 0, z])*(-1 if outside else 1) > 0))
             run = []
         else:
             run.append(a)
@@ -498,7 +599,7 @@ def notched_log(m, a, b, r=.13, seed=0):
     for i in range(1, n):
         t = i/n
         P += [a+d*(t-.10/n), a+d*(t+.02/n)]
-        R += [r*.72, r*(1.12-.2*t)]
+        R += [r*.80, r*(1.06-.2*t)]
     P.append(b)
     R.append(r*.85)
-    F.limb(m, P, R, W, "beam0", 8, np.tile((1.05, .95, .82), (len(P), 1))*np.resize([1.2, .7], len(P))[:, None])
+    F.limb(m, P, R, W, "beam0", 8, np.tile((1.05, .95, .82), (len(P), 1))*np.resize([1.05, .85], len(P))[:, None])

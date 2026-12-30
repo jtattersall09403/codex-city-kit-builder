@@ -2,8 +2,8 @@
  "things": [
   {"id": "crates", "piece": "stack of crates", "role": "store", "put": {"fills": "crates"}, "user": "the smugglers", "why": "moon sugar under straw", "pose": [2.9, -1.2, 0.069, 0.0], "form": "ArgoniaOwn.esp:0F70C0"},
   {"id": "cart", "piece": "handcart on its legs", "role": "store", "put": {"fills": "cart"}, "user": "the smugglers", "why": "for the road to Lilmoth", "pose": [-2.7, 0.4, 0.063, 3.5416], "form": "ArgoniaOwn.esp:0F70C6"},
-  {"id": "cask", "piece": "store barrel", "role": "store", "put": {"fills": "cask"}, "user": "the smugglers", "why": "water for the boat", "pose": [1.3, -0.7, 0.002, 0.0], "form": "ware:OakBarrelStore"},
-  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "cask", "side": "left", "gap": 0.1}, "user": "the smugglers", "why": "sugar", "pose": [0.58, -0.7, 0.002, 0.0], "form": "ware:TiedSack"},
+  {"id": "cask", "piece": "store barrel", "role": "store", "put": {"fills": "cask"}, "user": "the smugglers", "why": "water for the boat", "pose": [3.3, 0.8, 0.127, 4.7124], "form": "ware:OakBarrelStore"},
+  {"id": "sack", "piece": "tied sack", "role": "store", "put": {"at": "cask", "side": "left", "gap": 0.1}, "user": "the smugglers", "why": "sugar", "pose": [3.3, 1.52, 0.127, 4.7124], "form": "ware:TiedSack"},
   {"id": "rope", "piece": "rope coil", "role": "store", "put": {"fills": "rope"}, "user": "the smugglers", "why": "from a wreck", "pose": [-2.1, -1.1, 0.06, 3.1416], "form": "ware:RopeCoil"},
   {"id": "on-cask", "role": "goods", "put": {"on": "cask"}, "goods": "household", "owner": "the smugglers", "amount": "few", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:0318EC"], "why": "a bottle and a lantern"}
  ],

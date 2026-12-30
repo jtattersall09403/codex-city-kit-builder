@@ -97,7 +97,7 @@ def cliff_stone(m, at, size, seed, mat=None, col=(.86, .84, .78)):
     rr = np.append(g.uniform(.82, 1.1, 8), 0)
     rr[-1] = rr[0]
     G = np.array([[(at[0]+size*k*q*math.cos(a), at[1]+size*k*q*math.sin(a), at[2]+z) for a, q in zip(A, rr)] for k, z in ((1., 0.), (1.02, .11), (.80, .17), (0., .18))])
-    m.grid(mat or STONE, G, np.stack([G[..., 0]*.4+G[..., 2], G[..., 1]*.4+G[..., 2]*.5], -1)/4+seed*.137, col, True)
+    m.grid(mat or STONE, G, np.stack(np.broadcast_arrays(A[None]*size*.42+seed*.137 % 1, np.array([0., .11, .26, .26+size*.8])[:, None]*.5+seed*.31 % 1), -1), col, True)
 
 
 def mouth(m, at, a, w, h, seed=0, charms_=True, cloth=True):
@@ -554,6 +554,11 @@ def line_pole(m, at, bend, h=3.2, pipe=None, seed=0):
     if pipe is not None:
         e = vent(m, pipe, .34, .10, seed)
         craft.rope(m, craft.sag(P[-1], e, .12, 6), .006, S, sides=3, tail=False)
+        if seed % 3 != 1:                                   # a streamer of oiled paper that has torn in the wind
+            d = np.array([*(bend/max(.01, np.hypot(*bend))), 0.])
+            t = np.linspace(0, 1, 6)
+            top = P[-3]
+            card(m, [[top+d*1.5*x+np.array([0, 0, -.22*y*(1-.5*x)-.30*x*x+.10*math.sin(x*8+seed)]) for x in t] for y in (0., 1.)], PAPERS["ribbon"], col=1.05)
         kite_scrap = [[P[-2]+[x*.12, .02*x, -y*.3] for x in (-.5, .5)] for y in (0, .5, 1.)]
         card(m, kite_scrap, PAPERS["charm2"])
 

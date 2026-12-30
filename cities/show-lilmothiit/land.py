@@ -11,6 +11,7 @@ import den_form as F  # noqa: E402
 
 U = 70.
 AT = dict(den=(0., 0.), kites=(210., 0.), shell=(420., 0.), lake=(0., 210.), mould=(210., 210.))
+PADDIES = ((-15., -9., 5.2), (-18., 4.5, 5.4), (-2.5, -15.5, 4.6), (-8.5, 15., 5.), (22.5, -12., 5.), (25., 6., 5.2))
 STEP = 1.
 XS, YS = np.arange(-70, 491, STEP), np.arange(-70, 281, STEP)
 
@@ -40,6 +41,8 @@ def ground(x, y):
     q = 1.2+5.4*np.clip(1-(d/22.)**2, 0, 1)**1.25+.16*wander(x, y, 7, 8.)*ease(d, 3, 12)
     way = np.exp(-(u/2.6)**4)*(1-ease(v, -14.8, -12.6))*ease(v, -26, -19)     # a hollow way cut to the door
     q = q*(1-way)+1.25*way
+    lee = 1-ease(np.hypot(u-11.2, v-21.2), 3.4, 5.6)          # the scholar's level ground
+    q = q*(1-lee)+1.22*lee
     z = z*(1-k)+q*k
     k, u, v = near("shell", 34, 54)                         # the beach: the sea to the south, the bank behind it
     q = 1.3-2.6*(1-ease(v, -26, -9))+.10*wander(x, y, 8, 8.)+.2*ease(v, 6, 20)
@@ -50,6 +53,9 @@ def ground(x, y):
     k, u, v = near("mould", 30, 50)                         # paddies round a sunk hollow, and the long bone hill beside it
     q = 2.1+.12*wander(x, y, 10, 9.)
     q = q-1.85*(1-ease(np.hypot(u, v), 3.0, 5.4))+.75*np.exp(-((np.hypot(u, v)-6.3)/1.2)**2)
+    for a, b, r in PADDIES:                                 # flooded fields, a step lower, with their banks between
+        e = np.hypot((u-a)/1.25, v-b)+.35*wander(x, y, 12, 4.)
+        q = q-.62*(1-ease(e, r-.9, r+.1))+.16*np.exp(-((e-r-.5)/.45)**2)
     z = z*(1-k)+q*k
     return z
 

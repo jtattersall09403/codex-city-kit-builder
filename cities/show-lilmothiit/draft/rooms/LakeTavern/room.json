@@ -167,16 +167,16 @@
  "views": {
   "from the door": [
    [
-    3.25,
-    -2.45,
+    4.55,
+    -2.75,
     5.62
    ],
    [
-    -2.4,
-    1.1,
-    5.2
+    -2.6,
+    0.9,
+    5.25
    ],
-   18
+   17
   ],
   "from the counter": [
    [
@@ -286,8 +286,8 @@
    "id": "counter",
    "role": "table",
    "position": [
-    2.55,
-    1.16,
+    2.35,
+    1.02,
     4.0,
     3.1416
    ],
@@ -302,8 +302,8 @@
    "id": "counter-2",
    "role": "table",
    "position": [
-    0.58,
-    1.16,
+    0.38,
+    1.02,
     4.0,
     3.1416
    ],
@@ -318,7 +318,7 @@
    "id": "shelf-back",
    "role": "store",
    "position": [
-    2.75,
+    1.45,
     2.98,
     4.0,
     3.1416
@@ -334,7 +334,7 @@
    "id": "shelf-back-2",
    "role": "store",
    "position": [
-    3.75,
+    4.45,
     2.8,
     4.0,
     3.1416
@@ -350,10 +350,10 @@
    "id": "burner",
    "role": "station",
    "position": [
-    4.64,
-    -1.75,
+    1.35,
+    -2.71,
     4.0,
-    1.5708
+    0.0
    ],
    "extent": [
     1.3,
@@ -399,7 +399,7 @@
    "role": "table",
    "position": [
     4.35,
-    -0.1,
+    -0.9,
     4.0,
     1.5708
    ],
@@ -430,8 +430,8 @@
    "id": "cask-1",
    "role": "store",
    "position": [
-    4.6,
-    2.76,
+    0.3,
+    2.74,
     4.0,
     3.1416
    ],
@@ -446,7 +446,7 @@
    "id": "basket-w",
    "role": "store",
    "position": [
-    1.6,
+    -2.5,
     -2.95,
     4.0,
     0.0
@@ -574,8 +574,8 @@
    "id": "c-crate",
    "role": "store",
    "position": [
-    3.05,
-    0.45,
+    2.95,
+    0.85,
     0.32,
     1.5708
    ],
@@ -601,6 +601,22 @@
     0.55
    ],
    "built": false
+  },
+  {
+   "id": "hearth-top",
+   "role": "top",
+   "position": [
+    -1.15,
+    -1.75,
+    0.17,
+    0.0
+   ],
+   "extent": [
+    0.9,
+    0.9,
+    0.6
+   ],
+   "built": true
   }
  ],
  "held": [],
@@ -651,6 +667,39 @@
    ],
    "light": true,
    "fixture": "built in"
+  },
+  {
+   "id": "offering-0",
+   "kind": "candle",
+   "at": [
+    -1.35,
+    -1.6,
+    0.34
+   ],
+   "light": true,
+   "fixture": "hearth-top"
+  },
+  {
+   "id": "offering-1",
+   "kind": "candle",
+   "at": [
+    -0.95,
+    -1.95,
+    0.34
+   ],
+   "light": false,
+   "fixture": "hearth-top"
+  },
+  {
+   "id": "offering-2",
+   "kind": "candle",
+   "at": [
+    -1.05,
+    -1.5,
+    0.34
+   ],
+   "light": false,
+   "fixture": "hearth-top"
   }
  ],
  "water": 0.0,
@@ -950,6 +999,34 @@
    "section": "show-lilmothiit/LakeTavern"
   },
   {
+   "id": "show-lilmothiit/8d56172062939f55",
+   "mesh": "ARGLmTavernHung",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
+   "id": "show-lilmothiit/c12d0f3302cf680f",
+   "mesh": "ARGLmSoftTavern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
    "id": "show-lilmothiit/2b1f781c45b85ad4",
    "mesh": "ARGLmDrownedRoom",
    "type": "STAT",
@@ -1048,6 +1125,20 @@
    "section": "show-lilmothiit/LakeTavern"
   },
   {
+   "id": "show-lilmothiit/1e40c2c446c84da3",
+   "mesh": "ARGLmCellarThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern"
+  },
+  {
    "id": "show-lilmothiit/b99d9b067850a53e",
    "mesh": "ARGLmTavernLamps",
    "type": "STAT",
@@ -1063,10 +1154,10 @@
   }
  ],
  "cost": {
-  "triangles": 13677,
-  "draws": 25,
-  "placed": 9,
-  "models": 9,
-  "solids": 123
+  "triangles": 29581,
+  "draws": 40,
+  "placed": 12,
+  "models": 12,
+  "solids": 124
  }
 }

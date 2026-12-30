@@ -13,7 +13,20 @@ from lite import cliff, cover
 
 TAU = math.tau
 SHADE, SUN = np.array((.82, .92, .62)), np.array((1.35, 1.25, .78))
-BED = dict(grass=(("tuft",)*4+("fern2",), (.28, .62)), fern=(("fern", "fern", "tuft", "fern2"), (.34, .72)), low=(("moss", "weed", "tuft", "moss"), (.12, .26)), mixed=(("tuft", "tuft", "fern", "tuft", "fern2", "moss"), (.22, .60)))
+BED = dict(grass=(("tuft",)*5, (.18, .46)), dune=(("tuft",)*3, (.45, 1.0)), fern=(("fern", "fern", "tuft", "fern2", "fern"), (.26, .58)), low=(("moss", "weed", "tuft", "moss"), (.12, .26)), mixed=(("tuft", "tuft", "fern", "tuft", "fern2", "moss"), (.16, .46)))
+
+
+def leaf(m, a, b, down, cell, N, col):
+    """A cell of the turf's sheet as a card with a face to each side, both of one outline: a single sheet is lit from below where its back is seen."""
+    from sheets.cliff import CELL, ROWS
+    p, q = ROWS["cells"]
+    i = CELL.index(cell)
+    u0, u1, v0, v1 = (i+.02)/8, (i+.98)/8, 1-(p+(q-p)*.01), 1-(p+(q-p)*.99)
+    n = np.broadcast_to(np.asarray(N, float), (4, 3))
+    o = np.cross(b-a, down)
+    o = o/max(np.linalg.norm(o), 1e-9)*.003
+    m.quad("cover", a-o, a+down-o, b+down-o, b-o, [(u0, v0), (u0, v1), (u1, v1), (u1, v0)], col, n)
+    m.quad("cover", a+o, b+o, b+down+o, a+down+o, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], col, n)
 
 
 def sward(m, P, seed=0, kind="mixed", tall=None, N=None, wind=.10):
@@ -26,17 +39,18 @@ def sward(m, P, seed=0, kind="mixed", tall=None, N=None, wind=.10):
         up = np.array([wind*g.normal(1, .5), wind*g.normal(0, .5), 1.])
         up = F.unit(up if N is None else up+.6*np.asarray(N[i]))
         c = cells[int(g.integers(len(cells)))]
-        wide = h*(.80 if c != "moss" else 1.5)
+        wide = h*(1.05 if c == "tuft" else .80 if c != "moss" else 1.5)
         col = SHADE+(SUN-SHADE)*g.random()
         a = g.uniform(0, math.pi)
-        for q in (a, a+1.05, a+2.1)[:3 if h > .34 else 2]:
+        for q in (a, a+1.05, a+2.1)[:3 if h > .55 else 2]:
             d = K.out(q)*wide*.62
             t = np.asarray(p)-[0, 0, .04]
-            cliff.card(m, t+up*h-d, t+up*h+d, -up*h*1.05, c, N=up, col=np.clip(col*g.uniform(.8, 1.12), 0, 1.35))
+            k = np.clip(col*g.uniform(.8, 1.12), 0, 1.35)
+            leaf(m, t+up*h-d, t+up*h+d, -up*h*1.05, c, up, k)
 
 
-def sod(m, lift, box, keep, step=.8, up=.03, seed=0):
-    """A skin of turf over the ground wherever keep(x, y) says that grass grows, so that a sward never stands on bare soil."""
+def sod(m, lift, box, keep, step=.8, up=.03, seed=0, mat=None, col=1.):
+    """A skin of turf over the ground wherever keep(x, y) says that grass grows, so that a sward never stands on bare soil. mat: another sheet than turf, for a beach or a trodden yard."""
     x0, y0, x1, y1 = box
     X, Y = np.arange(x0, x1+1e-6, step), np.arange(y0, y1+1e-6, step)
     gx, gy = np.meshgrid(X, Y)
@@ -51,6 +65,9 @@ def sod(m, lift, box, keep, step=.8, up=.03, seed=0):
     t = np.concatenate([np.stack([q[:-1, :-1], q[:-1, 1:], q[1:, 1:]], -1).reshape(-1, 3), np.stack([q[:-1, :-1], q[1:, 1:], q[1:, :-1]], -1).reshape(-1, 3)])
     t = t[ok.reshape(-1)[t].any(1)]
     p, n = P.reshape(-1, 3)[t], N.reshape(-1, 3)[t]
+    if mat:
+        m.tris(mat, p, p[..., :2]/4, np.clip(np.asarray(col, float)*(1+.10*F.noise3(p, seed+8, 1.4, 2))[..., None], 0, 1.3), n)
+        return
     k = np.clip(.5+.5*F.noise3(p, seed+4, 3.1, 3), 0, 1)[..., None]*.7
     cliff.lay(m, "turf", p, p[..., 0]*.9, p[..., 1]*.9, np.clip(((1., 1., .92)*(1-k)+np.array((1.25, 1.05, .72))*k)*1.35*(1+.14*F.noise3(p, seed+8, .9, 2))[..., None], 0, 1.6), n)
 
@@ -133,7 +150,7 @@ def boulder(m, at, r, seed=0, squash=.68, col=(.74, .74, .68), moss=.5):
     G = at+D*q[..., None]*ax*r
     top = np.clip(D[..., 2:]*1.2-.15, 0, 1)*moss
     C = np.array(col)*(.62+.38*np.clip(D[..., 2:]+.7, 0, 1))*(1-top)+np.array((.55, .78, .34))*top*.9
-    m.grid(ROCK, G, np.stack([G[..., 0]*.32+G[..., 2]*.21+seed*.13, G[..., 1]*.32+G[..., 2]*.24], -1), C*g.uniform(.85, 1.1), True)
+    m.grid(ROCK, G, np.stack(np.broadcast_arrays(A[None]*r*.42+seed*.13 % 1, B[:, None]*r*.42+seed*.29 % 1), -1), C*g.uniform(.85, 1.1), True)
 
 
 def stone_bank(m, line, h=.8, lift=None, seed=0, r=(.20, .42), into=(0, 0)):

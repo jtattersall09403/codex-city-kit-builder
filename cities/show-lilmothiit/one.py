@@ -37,7 +37,8 @@ def main(out, *want):
         say = (d/"build.log").read_text().splitlines()
         print("\n".join(say[-14:] if k in bad else [x for x in say if not x.startswith("==") and "(no fault)" not in x]))
     if bad:
-        raise SystemExit(f"not built: {bad}")
+        print(f"NOT BUILT: {bad}")
+        todo = {k: v for k, v in todo.items() if k not in bad}
     if os.environ.get("NODRAW"):
         return
     subprocess.run([sys.executable, str(HERE/"scenes_make.py")], check=True, stdout=subprocess.DEVNULL)

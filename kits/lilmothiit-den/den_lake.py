@@ -12,7 +12,7 @@ from shapely.geometry import Polygon, box
 
 import den_fit as K
 import den_form as F
-from den_stock import CLOTH, G, PANE, R as S, STONE, craft
+from den_stock import CLOTH, G, PANE, R as S, STONE, W, craft
 from lite import cover, wares, works
 
 DOOR = (1.12, 2.14)
@@ -134,29 +134,32 @@ class House:
         from sheets import cloth
         from den_paint import CLOTHS
         c0 = cloth.cells(CLOTHS)
-        for k in (-1, 1):
-            d = half+.02
+        for k in (-1, 1):                                   # hides and eel skins of every size, each lapped over the one below, none the colour of its neighbour
+            d = half+.05
             course = 0
-            while d > .15:
-                top = max(0., d-1.05)
-                x = -X-.1+(.35 if course % 2 else 0.)
-                while x < X-.2:
-                    w = g.uniform(.80, 1.02)
+            while d > .12:
+                long = g.uniform(1.15, 1.45)
+                top = max(0., d-long)
+                x = -X-.12+(.5 if course % 2 else 0.)*g.uniform(.5, 1.)
+                x = -X-.12 if course % 2 == 0 else x-.5
+                while x < X:
+                    w = g.uniform(.95, 1.65)
                     if g.random() >= gone:
-                        i, cell = int(g.integers(4)), c0["eel" if g.random() < .8 else "hide"]
-                        u0 = i/4
-                        G_ = []
-                        for t in (0., .5, 1.):
-                            dd = top+(d-top)*t
-                            y = yy(min(dd, half-.01), k)
-                            G_.append([P(np.clip(x+w*s_, -X-.12, X+.12), y, 0)+N(y)*(.035+.03*(t == .5)+.045*t+.012*course % .03) for s_ in (0., .5, 1.)])
-                        G_ = np.array(G_)
-                        UV = np.array([[(u0+.005+.24*s_, 1-cell[1]-(cell[3]-cell[1])*(.015+.97*t)) for s_ in (0., .5, 1.)] for t in (0., .5, 1.)])
-                        tone = g.uniform(.75, 1.2)
-                        m.grid(CLOTH, G_, UV, (tone, tone*g.uniform(.92, 1.), tone*g.uniform(.84, .98)), True, back=k > 0)
-                    x += w*.80
-                d -= .62
+                        i, cell = int(g.integers(4)), c0["eel" if g.random() < .45 else "hide"]
+                        up = .03+.022*(int(x*7) % 3)+.02*(course % 2)
+                        s_, t_ = np.linspace(0, 1, 5), np.linspace(0, 1, 5)
+                        rag = g.uniform(-.09, .07, 5)
+                        G_ = np.array([[P(np.clip(x+w*q, -X-.14, X+.14), yy(min(top+(d-top)*t+rag[j]*(t == 1.), half-.01), k), 0)+N(yy(min(top+(d-top)*t, half-.01), k))*(up+.05*t+.035*math.sin(q*math.pi)*math.sin(t*math.pi)+.012*g.normal()) for j, q in enumerate(s_)] for t in t_])
+                        UV = np.array([[((i+.30+.40*q)/4, 1-cell[1]-(cell[3]-cell[1])*(.20+.58*t)) for q in s_] for t in t_])
+                        tone = np.array(((.95, .80, .62), (.72, .70, .52), (1.15, .66, .40), (.62, .58, .52), (.88, .84, .66))[int(g.integers(5))])*g.uniform(.72, 1.12)
+                        edge = np.ones((5, 5))
+                        edge[[0, -1]], edge[:, [0, -1]] = .72, .78
+                        m.grid(CLOTH, G_, UV, edge[..., None]*tone, True, back=k > 0)
+                    x += w*.84
+                d -= long*.72
                 course += 1
+            for q in np.linspace(.22, .92, 3):              # battens lashed over them against the wind
+                F.limb(m, [P(x_, yy(half*q, k), 0)+N(yy(half*q, k))*(.15+.02*math.sin(x_*3)) for x_ in np.linspace(-X-.2, X+.2, 9)], .028, G, "beam1", 5, .92)
         for x in (-X-.02, *self.xs[1:-1:2], X+.02):         # hoops: the two at the ends stand clear and carry the outline
             e = abs(x) > self.X
             Q = [P(x, y, .10 if e else .12) for y in Yo*np.sin(np.linspace(-1, 1, 11)*math.pi/2)]
@@ -249,6 +252,120 @@ def door(w=DOOR[0], h=DOOR[1], seed=0):
     F.limb(m, [(.05+.05*math.sin(t*math.pi), -w/2+.15, 1.02+.26*t) for t in np.linspace(0, 1, 6)], .013, S, "rope", 6)
     m.solid((0, 0, h/2), (.12, w-.04, h-.02))
     return m
+
+
+def hoop_skin(m, at, a, r=.42, kind="hide", seed=0, tall=1.25):
+    """A skin laced in a bent hoop to dry, hung by a cord. at: its middle; a: the way it looks."""
+    g = np.random.default_rng(seed)
+    at, s, o = np.asarray(at, float), K.side(a), K.out(a)
+    up = np.array([0, 0, 1.])
+    A = np.linspace(0, math.tau, 17)
+    R = np.array([at+s*math.cos(t)*r+up*math.sin(t)*r*tall for t in A])
+    F.limb(m, R, .017, W, "beam1", 5, (1.2, 1.05, .85), tip=False)
+    from sheets import cloth
+    from den_paint import CLOTHS
+    c = cloth.cells(CLOTHS)[kind]
+    i = int(g.integers(4))
+    X, Y = np.linspace(-1, 1, 5), np.linspace(-1, 1, 5)
+    tone = np.array((1., .92, .80))*g.uniform(.75, 1.15)
+    Q = np.array([[at+s*x*r*.80+up*y*r*tall*.80+o*.03*(1-x*x)*(1-y*y)*(1+.4*g.normal()) for x in X] for y in Y])
+    for k in (1, -1):
+        m.grid(CLOTH, Q+o*.004*k, [[((i+.5+.49*x)/4, 1-c[1]-(c[3]-c[1])*(.5-.49*y)) for x in X] for y in Y], tone, True, back=bool((np.cross(Q[0, 1]-Q[0, 0], Q[1, 0]-Q[0, 0]) @ o < 0) == (k > 0)))
+    for j in range(10):                                     # its lacing
+        t = j*math.tau/10+.3
+        d = s*math.cos(t)*r+up*math.sin(t)*r*tall
+        F.limb(m, [at+d, at+d*.72], .005, S, "rope", 3, 1., tip=False)
+    craft.rope(m, [at+up*r*tall, at+up*(r*tall+.22)], .007, S, sides=3, tail=False)
+
+
+def net(m, q, nu=9, nv=6, sag=.25, seed=0, floats=True):
+    """A fishing net hung over four corners (top left, top right, bottom right, bottom left): crossing cords that belly out, cork and gourd along its head."""
+    a, b, c, d = (np.asarray(v, float) for v in q)
+    n = F.unit(np.cross(b-a, d-a))
+    f = lambda u, v: (a*(1-u)+b*u)*(1-v)+(d*(1-u)+c*u)*v+n*sag*.35*math.sin(math.pi*u)*math.sin(math.pi*v)-np.array([0, 0, sag])*math.sin(math.pi*u)*(.35+.65*v)
+    for i in range(nu+1):
+        for e in (-1, 1):                                   # both ways on the slant, as a net hangs
+            P = [f(u, v) for v in np.linspace(0, 1, 5) for u in [i/nu+e*v*.45] if -.001 <= u <= 1.001]
+            if len(P) > 1:
+                F.limb(m, P, .006, S, "rope", 3, (.78, .74, .62), tip=False)
+    craft.rope(m, [f(u, 0) for u in np.linspace(0, 1, 7)], .013, S, sides=4, tail=False)
+    craft.rope(m, [f(u, 1) for u in np.linspace(0, 1, 7)], .010, S, sides=3, tail=False)
+    if floats:
+        for u in np.linspace(.08, .92, 6):
+            ball(m, f(u, 0)-[0, 0, .05], .055, (1.05, .85, .6) if int(u*10) % 2 else (.8, .5, .35))
+
+
+def ball(m, at, r, col=1., tall=1.):
+    """A cork, a gourd's belly, a float of clay."""
+    B = np.linspace(-math.pi/2, math.pi/2, 6)
+    m.lathe("LmGoods", at, [(max(.004, r*math.cos(b)), r*tall*math.sin(b)) for b in B], 8, np.interp(np.arange(6), [0, 5], [.75, 1.]))
+
+
+def gourd(m, at, h=.34, seed=0):
+    """A bottle gourd on a cord."""
+    g = np.random.default_rng(seed)
+    at = np.asarray(at, float)
+    craft.rope(m, [at+[0, 0, .06], at], .006, S, sides=3, tail=False)
+    m.lathe("LmGoods", at-[0, 0, h], [(.01, 0), (h*.24, h*.06), (h*.30, h*.22), (h*.22, h*.42), (h*.10, h*.56), (h*.13, h*.70), (h*.07, h*.90), (.012, h)], 10, np.array([.6, .8, .95, 1., .85, 1., .9, .7])*g.uniform(.8, 1.1))
+
+
+def eel(m, at, h=.85, seed=0):
+    """An eel split and hung to smoke."""
+    g = np.random.default_rng(seed)
+    at = np.asarray(at, float)
+    P = [at+[.03*math.sin(t*7+seed), .02*math.cos(t*5+seed), -h*t] for t in np.linspace(0, 1, 8)]
+    F.limb(m, P, np.array([.012, .030, .036, .036, .032, .026, .018, .005]), S, "bark", 6, np.array((.62, .58, .48))*g.uniform(.7, 1.1))
+
+
+def strung(m, a, b, n=7, seed=0, kinds="ge", sag=.10):
+    """A cord across a room or a gallery with things on it to dry: g gourds, e eels, h herbs, s a strip of shells."""
+    import den_room
+    P = np.array(craft.sag(a, b, sag, 8))
+    craft.rope(m, P, .011, S, sides=4, tail=False)
+    g = np.random.default_rng(seed)
+    for i in range(n):
+        t = (i+.5+g.uniform(-.2, .2))/n*8
+        p = np.array([np.interp(t, range(len(P)), P[:, k]) for k in range(3)])
+        k = kinds[int(g.integers(len(kinds)))]
+        if k == "g":
+            gourd(m, p-[0, 0, .03], g.uniform(.24, .40), seed*9+i)
+        elif k == "e":
+            eel(m, p, g.uniform(.6, .95), seed*9+i)
+        elif k == "h":
+            den_room.bunch(m, p, .40, seed*9+i)
+        else:
+            for j in range(6):
+                m.lathe("LmShell", p-[0, 0, .07+.085*j], [(.004, -.012), (.045, 0), (.004, .014)], 7, 1.2)
+            craft.rope(m, [p, p-[0, 0, .52]], .004, S, sides=3, tail=False)
+
+
+def board_shelf(m, a, b, z, deep=.32, seed=0):
+    """A plank shelf between two points of a wall, on two pegged brackets. a, b: its back edge's ends; it stands out to the left of a to b. Returns (its top's middle, the turn it looks out by, (long, deep, high))."""
+    a, b = np.array([*a, z], float), np.array([*b, z], float)
+    d = F.unit(b-a)
+    n = np.array([-d[1], d[0], 0])
+    craft.member(m, a+n*deep/2-[0, 0, .02], b+n*deep/2-[0, 0, .02], deep, .04, G, f"board{seed % 4}", col=.98, seed=seed)
+    L = float(np.linalg.norm(b-a))
+    for t in (.14, .86):
+        p = a+d*L*t
+        craft.member(m, p+n*.02-[0, 0, .04], p+n*deep*.92-[0, 0, .04], .06, .06, W, "beam1", col=.9)
+        F.limb(m, [p+n*.03-[0, 0, .30], p+n*deep*.80-[0, 0, .06]], [.026, .022], W, "beam1", 5, .95)
+    m.solid((a+b)/2+n*deep/2-[0, 0, .03], (L, deep, .06), math.atan2(d[1], d[0]))
+    return (a+b)/2+n*deep/2+[0, 0, .004], math.atan2(n[1], n[0]), (L-.06, deep-.04, .34)
+
+
+def pipe(m, at, h=1.6, r=.11, seed=0):
+    """A crooked chimney of clay pipes stuck one in another, with a hat of bent tin. Returns where the smoke comes out."""
+    at = np.asarray(at, float)
+    p = at
+    for i in range(3):
+        q = p+[.05*math.sin(seed+i*2), .05*math.cos(seed+i*3), h/3]
+        F.limb(m, [p-[0, 0, .05], p+(q-p)*.12, p+(q-p)*.16, q], [r*1.22, r*1.22, r, r*.97], S, "cane", 9, (.52, .42, .34))
+        p = q
+    F.limb(m, [p+[0, 0, .10], p+[0, 0, .22]], [r*1.9, .02], G, "beam1", 9, .5)
+    for k in range(3):
+        F.limb(m, [p+K.out(k*2.1)*r*.9-[0, 0, .05], p+K.out(k*2.1)*r*1.3+[0, 0, .14]], .010, G, "beam1", 4, .6)
+    return p+[0, 0, .08]
 
 
 def rail(m, line, z, posts=1.6, gaps=(), high=.95):

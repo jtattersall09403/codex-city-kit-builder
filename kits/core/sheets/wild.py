@@ -48,8 +48,9 @@ def shell(n=2048, pal=((236, 230, 214), (214, 208, 194), (186, 184, 180), (150, 
         bed = np.maximum(bed, np.exp(-(np.abs((yy-y+wav+.5) % 1-.5)/t)**4))
     H = (.05+.05*mid).astype("f4")
     C = (lin(earth)*(1+.18*mid+.12*fine)[..., None]).astype("f4")
-    size = np.concatenate([g.uniform(.014, .026, 5200), g.uniform(.026, .050, 4600), g.uniform(.045, .078, 1100)])*ppm
-    top = np.concatenate([g.uniform(0, .5, 5200), g.uniform(.15, .8, 4600), g.uniform(.35, 1., 1100)])
+    m = (np.array((5200, 4600, 1100))*(metres/3)**2).astype(int)
+    size = np.concatenate([g.uniform(*q, k) for q, k in zip(((.014, .026), (.026, .050), (.045, .078)), m)])*ppm
+    top = np.concatenate([g.uniform(*q, k) for q, k in zip(((0, .5), (.15, .8), (.35, 1.)), m)])
     for i in np.argsort(top+g.uniform(0, .25, len(top))):   # the deep ones first
         r = size[i]
         x, y = g.uniform(0, N), g.uniform(0, N)
@@ -80,17 +81,15 @@ def shell(n=2048, pal=((236, 230, 214), (214, 208, 194), (186, 184, 180), (150, 
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.08+.42*(H > .3)*(1-dirt)*(1-bed)).astype("f4"), metres, "stone", .8), metres, None)
 
 
-def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150, 246, 214), cover=.30, seed=9, metres=3., bright=(.5, .5, .055)):
+def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150, 246, 214), cover=.17, seed=9, metres=3.):
     """Dark clay on which mould shines blue-green: velvet mats that grow in drifts, brightest at their torn edges, running out in threads and single specks; most of the wall stays dark.
-    clay: (colour, height) of a painted sheet to grow on, or none. cover: the share of the wall that is furred. bright: a spot (u, v, radius) that is always furred, for what is modelled in mould."""
+    clay: (colour, height) of a painted sheet to grow on, or none. cover: the share of the wall that is furred."""
     g = np.random.default_rng(seed)
     N = n
     f = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
     big, mid, fine, hair = f(13, 2, 7, 1.3), f(14, 14, 160, 1.0), f(15, 160, 1000, .3), f(16, 60, 420, .5, stretch=.35)
     level = np.quantile(big+.42*mid, 1-cover)
     d = big+.42*mid+.10*hair-level                          # over 0 it is furred
-    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
-    d = np.maximum(d, (1-np.hypot(xx-bright[0], 1-yy-bright[1])/bright[2])*1.2+.22*mid+.10*hair)
     mat = field.ease(d, -.02, .16)
     rim = np.exp(-((d-.10)/.11)**2)
     vein = np.zeros((N, N), "f4")                            # threads that feel their way out over bare clay
@@ -122,9 +121,17 @@ def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150
     pile = np.clip(.62+.30*fine+.26*hair+.16*mid, .05, 1.5)
     base, hb = clay if clay is not None else (lin((60, 48, 38))*(1+.2*mid+.1*fine)[..., None], .006*mid)
     C = field.mix(base, lin(fur)*(.55+.5*pile)[..., None], .85*mat)
-    glow = lin(light)*(mat*pile*(.20+.30*np.clip(d, 0, 1))+rim*pile*.55+vein*.55+spot*.9)[..., None]+lin(edge)*(rim**2*pile*.30+spot**2*.6+.25*vein)[..., None]
+    glow = lin(light)*(mat*pile*(.050+.10*np.clip(d, 0, 1))+rim*pile*.17+vein*.16+spot*.42)[..., None]+lin(edge)*(rim**2*pile*.05+spot**2*.30+.05*vein)[..., None]
+    glow = glow*.62
     h = hb+.012*mat*(.6+.4*pile)+.002*vein
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.22-.14*mat).astype("f4"), metres, "plaster", 1.1), metres, None, glow.clip(0, 1).astype("f4"))
+
+
+def shine(n=128, light=(110, 232, 200), fur=(120, 170, 150)):
+    """Mould so thick that it is all light: for lines, shelves and threads that are modelled. Small, and the same everywhere."""
+    f = field.noise(17, 6, 60, .6, shape=(n, n))
+    C = lin(fur)*(1+.2*f)[..., None]
+    return (*field.develop(C.clip(0, 1).astype("f4"), (.002*f).astype("f4"), np.full((n, n), .1, "f4"), .5, "plaster", .8), .5, None, (lin(light)*(.42+.12*f)[..., None]).clip(0, 1).astype("f4"))
 
 
 LEAVES = [((150, 110, 60), (96, 66, 36)), ((178, 138, 72), (120, 82, 40)), ((126, 116, 62), (82, 74, 40)), ((134, 92, 52), (78, 50, 30))]
@@ -160,14 +167,15 @@ def leaf(n=1024, pal=LEAVES):
     return (*field.develop(C.clip(0, 1).astype("f4"), H.astype("f4"), np.full((N, N), .2, "f4"), 1., "wood", .8), 1., A)
 
 
-def bone(pale=(196, 172, 122), deep=(140, 104, 62)):
-    """Bone that has lain in earth: yellow, long pores, cracks along its length."""
+def bone(pale=(206, 188, 146), deep=(150, 116, 72)):
+    """Bone that has lain in earth: ivory, stained brown in clouds, its grain and its cracks along its length (the sheet's across), a few pores. Two metres a repeat."""
     N = 1024
     n = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
-    big, mid, pore, crack = n(71, 2, 8, 1.3), n(72, 12, 120, .9), n(73, 60, 480, .5, stretch=.05), n(74, 8, 90, .8, stretch=.05)
-    k = field.ease(-pore, 1.2, 1.9)
-    c = np.exp(-(crack/.05)**2)*field.ease(big, .1, .9)
-    C = field.mix(np.broadcast_to(lin(pale), (N, N, 3)), lin(deep), field.ease(.7*big+.5*mid, -.3, 1.5))
-    C = field.mix(C, lin((54, 38, 26)), np.maximum(.75*k, .85*c))
-    h = .004*big+.002*mid-.0025*k-.003*c
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.2+.1*mid).clip(.05, .5).astype("f4"), 2., "stone", .8), 2., None)
+    big, cloud, grain, fine, crack, pore = n(71, 2, 6, 1.4), n(75, 3, 16, 1.4), n(72, 10, 160, .9, stretch=.06), n(73, 60, 480, .5, stretch=.05), n(74, 5, 40, 1., stretch=.05), n(76, 60, 200, .5, stretch=.35)
+    C = field.mix(np.broadcast_to(lin(pale), (N, N, 3)), lin(deep), .85*field.ease(.7*big+.6*cloud, -.1, 1.6))
+    C = C*(1+.10*grain+.06*fine)[..., None]
+    c = np.exp(-(crack/.035)**2)*field.ease(big+.5*cloud, .0, .8)
+    k = field.ease(pore, 2.0, 2.6)
+    C = field.mix(C, lin((74, 54, 36)), np.maximum(.65*c, .5*k))
+    h = .003*big+.0007*grain+.0003*fine-.003*c-.0015*k
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.24+.05*grain).clip(.05, .5).astype("f4"), 2., "stone", .5), 2., None)

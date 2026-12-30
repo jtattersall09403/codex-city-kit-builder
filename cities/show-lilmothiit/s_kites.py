@@ -53,7 +53,7 @@ def outside(s):
             continue
         b = (1.5+g.uniform(-.2, .3), .5+g.uniform(-.2, .2))
         q = (x+b[0]*.8, y+b[1]*.8)
-        K.line_pole(m, (CX+x, CY+y, gz(x, y)-.2), b, g.uniform(3.6, 5.4), (CX+q[0], CY+q[1], gz(*q)-.05), i)
+        K.line_pole(m, (CX+x, CY+y, gz(x, y)-.2), b, g.uniform(5.0, 7.2), (CX+q[0], CY+q[1], gz(*q)-.05), i)
     s.here("HillPoles", m, (CX, CY, 6.))
     m = Mesh()
     for x in (-3.4, 3.4):                                   # posts down the hollow way, charms between
@@ -85,9 +85,9 @@ def outside(s):
         m = Mesh()
         ok = lambda x, y: x0-.1 <= x <= x1+.1 and y0-.1 <= y <= y1+.1 and path.distance(Point(x, y)) > .2 and not camp.contains(Point(x, y))
         E_.sod(m, lift, (x0-.5, y0-.5, x1+.5, y1+.5), ok, .95, .03, i)
-        P = E_.strew(lift, (x0, y0, x1, y1), 620 if i < 2 else 440, i+3, grow, 2.6, .35)
+        P = E_.strew(lift, (x0, y0, x1, y1), 1000 if i < 2 else 760, i+3, grow, 2.6, .35)
         E_.sward(m, P[::4], i, "fern")
-        E_.sward(m, np.delete(P, slice(0, None, 4), 0), i+9, "grass", (.28, .75))
+        E_.sward(m, np.delete(P, slice(0, None, 4), 0), i+9, "grass", (.2, .56))
         s.put(f"KiteSward{i}", m, (CX, CY, 0.), 0., "building")
     m = Mesh()
     P = np.concatenate([E_.along([(k*2.3, -14.6), (k*2.6, -19.6), (k*3., -24.)], 110, .7, lift, 8+k, True) for k in (-1, 1)])
@@ -128,10 +128,10 @@ def outside(s):
 
 def lee(s):
     S = Space(s, "KiteLee", "The scholar's camp", "a hide over two hoops, a fire and a table of drawings, on the side of the hill where no wind comes", CX+11.6, CY+21.4, (3.0, 2.2), whose=SCHOLAR)
-    S.reserve("table", "table", 1.7, .5, 0., (.95, .9, .9))
+    S.reserve("table", "table", 1.9, .3, 0., (.95, .9, .9))
     S.reserve("crate", "store", -1.6, 1.5, math.pi, (.65, .5, .4))
-    S.reserve("chest", "chest", -1.9, -.4, -1.4, (.75, .52, .55))
-    S.things += [it("table", "small table", "table", "he draws what he may not touch", SCHOLAR, fills="table"), it("stool", "stool", "seat", "he sits facing the fire", SCHOLAR, at="table", side="back", gap=.12), it("crate", "crate", "store", "paper, kept dry", SCHOLAR, fills="crate"),
+    S.reserve("chest", "chest", -2.2, .2, 1.7, (.75, .52, .55))
+    S.things += [it("table", "small table", "table", "he draws what he may not touch", SCHOLAR, fills="table"), it("stool", "stool", "seat", "he sits facing the fire", SCHOLAR, at="table", side="back", gap=.16), it("crate", "crate", "store", "paper, kept dry", SCHOLAR, fills="crate"),
                  box("chest", "small chest", "household", 1, "his money and three kite-poles that he was told to leave", SCHOLAR, fills="chest"), goods("drawings", "table", "papers", "a letter, ink, a pen and a candle", SCHOLAR, "certificate|ink|pen|candle", "some")]
     S.write((0., -1.7, 0.), "the ground between his table and his fire")
 
@@ -183,7 +183,7 @@ def hall():
         a = a0-.55-i*.46
         z = zr(a)+2.72
         if z < 9.5:
-            M_.runners(m, c, a-.225, a+.225, z, .50, i*.3)
+            M_.runners(m, c, a-.235, a+.235, z, 1.0, i*.49)
     for i, a in enumerate(np.arange(a0-.8, a1+.3, -1.05)):  # pegs with small things on them where the wall between the holes is wide
         z = zr(a)+2.45
     R.here("KiteHall", m, (0, 0, 0), "hall")
@@ -218,7 +218,9 @@ def hall():
     m = Mesh()                                              # what holds the hill up: great bent poles to a ring at the crown, two rings of withies, roots
     for i in range(9):
         t = i*math.tau/9+.12
-        v0 = float(np.interp(8.4 if abs(math.remainder(t-a_in, math.tau)) > .4 else 10., c.z_, c.v_))
+        near = (a0-t) % math.tau                            # it springs from over the holes, wherever the ramp is there
+        foot = 10. if abs(math.remainder(t-a_in, math.tau)) < .4 else min(9.4, zr(a0-near)+3.9)
+        v0 = float(np.interp(foot, c.z_, c.v_))
         k = int(np.argmax(c.r_ < 1.62))
         P = np.array([c.f(np.array(t*c.R), np.array(v))-c.dir(t)*.16 for v in np.linspace(v0, c.v_[k], 12)])
         P[-1, 2] -= .1
@@ -226,6 +228,8 @@ def hall():
         b = P[0]+c.dir(t)*.34-[0, 0, .55]
         F.limb(m, [b, P[0]+[0, 0, .1]], [.17, .15], W, "beam1", 7, .85)
         for z in (9.6, 11.0):
+            if z < P[0, 2]:
+                continue
             j = int(np.argmin(abs(P[:, 2]-z)))
             craft.bind(m, P[j], P[min(j+1, 11)]-P[j-1], .23, 4, K.S, rope=.02, sides=8, col=(1.1, .85, .6))
     for z in (9.6, 11.0):
@@ -336,8 +340,7 @@ def hall():
         p = sick.at+sick.dir(t)*2.06
         K.nest(m, p, t+H, 1.0, .74, i)
         M_.cushion(soft, p+sick.side(t)*.27+[0, 0, .20], t+math.pi, .32, .24, .09, "brown", i)
-        q = [p+sick.side(t)*x+sick.dir(t)*y+[0, 0, .235+.02*(abs(y) < .2)] for x, y in ((-.42, .27), (.05, .30), (.08, -.30), (-.45, -.28))]
-        soft.add(K.wares.cloth(q, K.dyes(), "brown", sag=.02, hem="raw", col=(1.1, 1.05, .95), seed=i))
+        M_.sheet(soft, [p+sick.side(t)*x+sick.dir(t)*y+[0, 0, .245] for x, y in ((-.44, .28), (-.44, -.28), (.10, -.30), (.10, .30))], (1.35, 1.25, 1.08), .018, i, 4, 4, .06)
         M_.wheel(m, sick.at+sick.dir(t)*(sick.rz(1.6)-.05)+[0, 0, 1.78], t+math.pi, .34, i)
         M_.signs(m, sick, [(t, 1.22)], .28)
     K.mask(soft, sick.at+sick.dir(3.30)*1.92+[0, 0, .33], 3.30+math.pi, 0, .22)
@@ -345,7 +348,7 @@ def hall():
     for i, t in enumerate((2.285, 3.64)):                   # undyed cloth between two beds, worn to holes
         p = sick.at+sick.dir(t)*(sick.rz(1.9)-.40)
         o = sick.dir(t)
-        m.add(K.wares.cloth([p-o*.60+[0, 0, 2.08], p+o*.28+[0, 0, 2.10], p+o*.30+[0, 0, .42], p-o*.46+[0, 0, .50]], K.dyes(), "brown", sag=.07, hem="raw", torn=.3, col=(1.9, 1.9, 1.75), seed=i))
+        M_.sheet(m, [p-o*.60+[0, 0, 2.08], p+o*.28+[0, 0, 2.10], p+o*.30+[0, 0, .42], p-o*.46+[0, 0, .50]], (1.5, 1.42, 1.25), .06, i, 6, 7, .3)
     K.painting(m, sick, .60, .8, 1.6, .55, "tally")
     K.roots(m, sick, 10, 4, (.4, 1.2))
     p = sick.at+[.35, -.1, 0]                               # a cold brazier of clay on three feet
@@ -391,17 +394,19 @@ def hall():
         R.zone(n_, q)
     X = R.things
     st = lambda q, *rows, who=WHO: [R.stand(q, t, p, w, who, i[0] if i else None) for t, p, w, *i in rows]
-    st(kitchen, (2.32, "wide basket", "dye-root, cut this spring"), (3.05-.3, "deep basket", "peel"), (.45-.02, "tied sack", "old flour, gone to stone"), (-.28, "small firewood stack", "driftwood"), (4.05-.02, "tall jar", "dry"), (3.74, "small lidded basket", "string"), (-2.12, "crate", "paste pots", "crate"), (-1.42, "small wide basket", "nutshells"), (4.62, "small crate", "orange paper in rolls"), (5.1, "small lidded basket", "canes cut to length"), (.2, "small wide basket", "more dye-root"))
+    st(kitchen, (2.40, "wide basket", "dye-root, cut this spring"), (3.05-.3, "deep basket", "peel"), (.72, "tied sack", "old flour, gone to stone"), (-.28, "small firewood stack", "driftwood"), (4.44, "tall jar", "dry"), (3.0, "small lidded basket", "string"), (-2.12, "crate", "paste pots", "crate"), (-1.55, "small wide basket", "nutshells"), (4.90, "small crate", "orange paper in rolls"), (5.22, "small lidded basket", "canes cut to length"), (.2, "small wide basket", "more dye-root"))
     X += [goods("k-shelf", "shelf-0", "kitchen", "bowls, a pot and a ladle, all of them small", "free", "bowl|pot|ladle|dish", "full"), goods("k-shelf-2", "shelf-1", "stores", "dye-root and garlic", WHO, "root|garlic|dye", "some")]
-    st(school, (5.62, "scroll chest", "the school's few books, swollen shut"), (5.05, "small wide basket", "acorns to count with"), (4.42, "small crate", "slates"), who="free")
+    st(school, (1.75, "scroll chest", "the school's few books, swollen shut"), who="free")
     R.reserve("teacher", "top", q := 2.6, 15.75, 0., (.75, .75, .6), .74, True) if False else R.reserve("teacher", "top", 2.6, 15.75, 0., (.75, .75, .6), .73, True)
     X += [goods("teacher-top", "teacher", "papers", "a pen, ink and a letter that stops in the middle", "free", "pen|ink|certificate", "some"), goods("l-shelf", "shelf-2", "household", "a flute and a doll", "free", "flute|doll", "some"), goods("l-shelf-2", "shelf-3", "papers", "a candle", "free", "candle|ink", "few")]
-    st(sick, (.18, "wide jar", "water, once"), (-.62, "washstand", "for the healers' hands"), (5.98, "small lidded basket", "linen"), (.95-.45, "small wide basket", "rags"), (4.6, "tall jar on a foot", "vinegar"), who="free")
+    st(sick, (.30, "wide jar", "water, once"), (-.62, "washstand", "for the healers' hands"), (5.98, "small lidded basket", "linen"), (1.45, "small wide basket", "rags"), (.66, "tall jar on a foot", "vinegar"), who="free")
     X += [goods("s-shelf", "shelf-4", "offerings", "a mortar, nightshade and a bottle: what they tried", "free", "mortar|nightshade|bottle|mountain flower blue", "some"), goods("s-shelf-2", "shelf-5", "offerings", "a garnet, given to whoever would sit up", "free", "gem garnet|beaker", "few")]
-    R.spot("chest", c, a_in+.75, 5.6, a_in+.75+H, (.75, .52, .55), "chest")
+    for q, t, r, a, p, w in ((school, 3.35, 2.25, .4, "small crate", "slates"), (school, 5.30, 2.2, .2, "small wide basket", "acorns to count with"), (kitchen, 3.75, 1.45, .5, "deep basket", "dye-root, scraped and ready"), (kitchen, 1.3, 1.9, .5, "small wide basket", "onion skins, for the yellow"), (sick, 4.75, 1.25, .5, "small lidded basket", "lint")):
+        R.by(q, t, r, a, p, w, WHO if q is kitchen else "free")
+    R.spot("chest", c, a_in+.75, 4.9, a_in+.75+H, (.75, .52, .55), "chest")
     X += [box("chest", "small chest", "treasure", 2, "the teacher's: silver, and a light coat; it stands in the water under the ramp's foot", "free", fills="chest")]
     R.gives = dict(who=WHO, before="a painted way", use="dungeon", open="by day", lock="none", gives=[dict(kind="treasure", what="the teacher's chest", new=False, at=["chest"]), dict(kind="goods", what="dye-root, a flute and medicines", new=False, at=["k-shelf-2", "s-shelf"])], why="eighty holes, and somebody has hung a kite before each")
-    R.view("from the ramp's head", (.9, -6.9, TOP+1.62), (-1.2, 3.5, 4.6), 17)
+    R.view("from the ramp's head", (.2, -6.9, TOP+1.62), (-2.9, 2.0, 4.9), 16)
     R.view("from the water", (-4.2, -4.6, 1.65), (1.6, 1.8, 5.2), 16)
     R.view("the painted way", (.15, -18.6, TOP+2.05), (.3, -9.5, TOP+1.25), 22)
     p = c.dir(a0-1.5)*6.7

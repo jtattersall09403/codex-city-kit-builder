@@ -122,12 +122,12 @@
   "lo": [
    -15.271,
    -11.741,
-   -0.12
+   -0.149
   ],
   "hi": [
    17.094,
    26.332,
-   5.132
+   5.169
   ]
  },
  "zones": [
@@ -223,16 +223,16 @@
   ],
   "the coast on the wall": [
    [
-    -4.8,
-    10.3,
+    -5.4,
+    12.5,
     1.7
    ],
    [
-    -6.1,
+    -6.75,
     18.4,
-    1.75
+    1.95
    ],
-   17
+   18
   ],
   "under the backbone": [
    [
@@ -428,10 +428,10 @@
    "id": "jar-5",
    "role": "store",
    "position": [
-    -3.576,
-    -1.765,
+    -3.955,
+    -0.511,
     0.0,
-    -1.1124
+    -1.4424
    ],
    "extent": [
     0.55,
@@ -444,10 +444,10 @@
    "id": "mould",
    "role": "store",
    "position": [
-    -1.494,
-    3.749,
+    -0.838,
+    3.948,
     0.0,
-    -2.7624
+    -2.9324
    ],
    "extent": [
     0.44,
@@ -460,10 +460,10 @@
    "id": "jar-7",
    "role": "store",
    "position": [
-    -13.322,
-    5.375,
+    -12.899,
+    4.902,
     0.0,
-    -2.4124
+    0.4
    ],
    "extent": [
     0.55,
@@ -476,10 +476,10 @@
    "id": "jar-8",
    "role": "store",
    "position": [
-    -11.293,
-    -0.195,
+    -11.48,
+    0.516,
     0.0,
-    -0.0292
+    0.8
    ],
    "extent": [
     0.52,
@@ -508,10 +508,10 @@
    "id": "jar-10",
    "role": "store",
    "position": [
-    -11.028,
-    13.071,
+    -8.773,
+    10.001,
     0.0,
-    -1.3124
+    -0.5624
    ],
    "extent": [
     0.52,
@@ -540,10 +540,10 @@
    "id": "bench-12",
    "role": "store",
    "position": [
-    -10.085,
-    11.555,
+    -6.357,
+    16.773,
     0.0,
-    -0.9624
+    0.1492
    ],
    "extent": [
     2.31,
@@ -965,7 +965,7 @@
     2.418
    ],
    "radius": 8.0,
-   "strength": 0.5,
+   "strength": 0.3,
    "colour": [
     0.42,
     0.95,
@@ -983,7 +983,7 @@
     0.7
    ],
    "radius": 5.0,
-   "strength": 0.17,
+   "strength": 0.1,
    "colour": [
     0.42,
     0.95,
@@ -1001,7 +1001,7 @@
     2.046
    ],
    "radius": 8.0,
-   "strength": 0.35,
+   "strength": 0.22,
    "colour": [
     0.42,
     0.95,
@@ -1019,7 +1019,7 @@
     0.7
    ],
    "radius": 5.0,
-   "strength": 0.12,
+   "strength": 0.08,
    "colour": [
     0.42,
     0.95,
@@ -1037,7 +1037,7 @@
     3.1
    ],
    "radius": 8.0,
-   "strength": 0.77,
+   "strength": 0.5,
    "colour": [
     0.42,
     0.95,
@@ -1055,7 +1055,7 @@
     0.7
    ],
    "radius": 5.0,
-   "strength": 0.27,
+   "strength": 0.17,
    "colour": [
     0.42,
     0.95,
@@ -1197,6 +1197,20 @@
    "section": "show-lilmothiit/MouldHalls"
   },
   {
+   "id": "show-lilmothiit/bab10089bae8a024",
+   "mesh": "ARGLmSoftMouldD",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.6,
+    5.4,
+    0.46
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
    "id": "show-lilmothiit/4c5d0448482033a3",
    "mesh": "ARGLmMouldRunIn",
    "type": "STAT",
@@ -1324,10 +1338,10 @@
   }
  ],
  "cost": {
-  "triangles": 24086,
-  "draws": 38,
-  "placed": 13,
-  "models": 13,
-  "solids": 529
+  "triangles": 54078,
+  "draws": 61,
+  "placed": 14,
+  "models": 14,
+  "solids": 566
  }
 }
