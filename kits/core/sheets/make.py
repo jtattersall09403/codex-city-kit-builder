@@ -9,7 +9,7 @@ HERE = Path(__file__).parent
 
 
 def mark(name):
-    files = ('field.py', 'stone.py') + (('trim.py',) if name in trim.SHEETS else ())
+    files = ('field.py', 'stone.py') + (('wood.py',) if name == 'timber' else ()) + (('trim.py',) if name in trim.SHEETS else ())
     return hashlib.sha256(b''.join((HERE / f).read_bytes() for f in files)).hexdigest()
 
 

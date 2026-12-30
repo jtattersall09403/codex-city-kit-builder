@@ -83,9 +83,9 @@ def shapes(raw):
             off += 4
             paths.append(raw[off:off+length].decode().replace(chr(92),'/'))
             off += length
-        if len(paths)<2 or not all(paths[:2]) or any(paths[2:]):
+        if len(paths)<2 or not all(paths[:2]) or any(paths[3:]):        # the third is a glow map
             raise ValueError('Unexpected texture slots')
-        for path in paths[:2]:
+        for path in filter(None, paths[:3]):
             if not path.startswith('textures/') or '..' in Path(path).parts:
                 raise ValueError('Unexpected DDS path')
         points = np.ndarray((nv,3),'<f4',buffer=raw,offset=o+116,strides=(stride,4))
@@ -167,7 +167,7 @@ def summarize(d,index):
     return result
 
 
-def scan(root, *, data=None, lights=None, stock=None, writer=None):
+def scan(root, *, folder='Gideon', far=None, data=None, lights=None, stock=None, writer=None):
     from tools.navmesh.nif import collision
     place = root/'survey/placements.json'
     if not place.exists():
@@ -183,8 +183,11 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
     ids,light_data = lamps([] if lights is None else lights)
     dds = {}
     levels = {}
-    mesh_root = root/'Data/meshes/Argonia/Gideon'
     data = data or root/'Data'
+    mesh_root = root/'Data/meshes/Argonia'/folder
+    if not mesh_root.exists():
+        mesh_root = data/'meshes/Argonia'/folder
+    far_root = far/'meshes/Argonia'/folder if far else mesh_root
     for label,suffix in (('near',''),('far','_lod_0')):
         digest = hashlib.sha256(place.read_bytes())
         classes = defaultdict(totals)
@@ -194,7 +197,7 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
         overrides = {}
         checks = {k:Counter() for k in ('sphere','box','vertex')}
         for mesh,instances in sorted(refs.items()):
-            source = mesh_root/(mesh+suffix+'.nif')
+            source = (far_root if suffix else mesh_root)/(mesh+suffix+'.nif')
             if suffix and not source.exists():
                 missing.append(mesh)
                 continue
@@ -271,10 +274,11 @@ def scan(root, *, data=None, lights=None, stock=None, writer=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('root',type=Path)
-    for name in ('data','lights','stock','shapes','out'):
+    ap.add_argument('--folder',default='Gideon',help='mesh folder under meshes/Argonia')
+    for name in ('far','data','lights','stock','shapes','out'):
         ap.add_argument('--'+name,type=Path)
     a = ap.parse_args()
-    opts = dict(data=a.data,lights=read(a.lights) if a.lights else None,
+    opts = dict(folder=a.folder,far=a.far,data=a.data,lights=read(a.lights) if a.lights else None,
                 stock=read(a.stock) if a.stock else None)
     if a.shapes:
         with a.shapes.open('x',newline='') as stream:
