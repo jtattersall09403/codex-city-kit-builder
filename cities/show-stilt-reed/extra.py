@@ -38,23 +38,16 @@ def spike(s, g):
     for i, y in enumerate((-5.6, -.4, 4.4)):
         s.put(f"Y_Swag{i}", lambda i=i: hang.line(6.2, ["teeth", "joint", "teeth", "skull"], 26, i, False, .7, None, 1.8), (RIBS, y, z0+4.9), 0, f"teeth strung from rib to rib {i}")
 
-    def bones():
-        m = Mesh()
-        R = chance("bones")
-        for k in range(16):
-            a, r = R.uniform(0, 6.3), R.uniform(0, .7)
-            p, t = V(r*math.cos(a), r*math.sin(a), .05+.16*(1-r)*R.random()), R.uniform(0, 6.3)
-            L = R.uniform(.25, .7)
-            beasts.bone(m, [p, p+V(L*math.cos(t), L*math.sin(t), R.uniform(-.02, .08))], [.03, .026], BEAST, "bone", 5, knob=(1.6, 1.6), seed=k, col=R.uniform(.7, 1.))
-        return m
     for i, (x, y) in enumerate(((19.4, -9.6), (20.0, 3.8), (28.9, -9.4), (-24.6, -2.2))):
-        s.put("Y_Bones", bones, (x, y, g(x, y)), i*1.4, f"bones thrown out {i}")
+        s.put("Y_Bones", bone.bonepile, (x, y, g(x, y)), i*1.4, f"bones thrown out {i}")
     s.put("Y_RackN", lambda: water.rack(2.6, 2.1, NAGA, seed=9), (18.9, 1.2, .45), 1.3, "meat in the smoke")
     s.light("spike/cheek", (18.6, -12.2, 1.4), (1., .46, .18), 6., .6, "firelight through the hide in the skull's cheek")
     s.put("Y_Shield0", lambda: hang.shield(.40, "scraped", True, 3, col=(.9, .45, .32)), (19.86, -6.02, .45+1.6), 2.2, "a shield with the band's face on it")
     for i, (x, y, a) in enumerate(((-19.9, -3.2, 1.2), (-13.2, 4.0, -.6))):
         s.put(f"Y_Mask{i}", lambda i=i: base.many([lambda m: [works.pole(m, (0, 0, -.3), (0, 0, 2.3), .07, DARK, sides=7), m.add(hang.mask(.46, .70, "beast", "black", i+3), (0, -.07, 1.9)), m.add(hang.line(.5, "feather", 3, i+2), (0, -.05, 1.45))]]), (x, y, g(x, y)), a, f"a face on a post {i}")
-    s.put("Y_Moulds", lambda: hang.moulds(1.6, 6, 1.5, 4), (-22.0, -7.4, g(-22, -7.4)), .9, "rubber drying in the yard")
+    s.put("Y_Moulds", lambda: bone.dipped(1.2, 2, 1.5, 1, 4), (-22.0, -7.4, g(-22, -7.4)), .9, "rubber drying in the yard")
+    s.put("Y_HideFrame", lambda: bone.hideframe(1.7, 2.0, 3), (17.9, -5.2, g(17.9, -5.2)), .75, "a skin being scraped")
+    s.put("Y_SpearsRow", lambda: bone.spears([(-1.3, 0), (1.3, .15)], 1.7, 21, .40, dressed=.8), (17.2, -7.2, g(17.2, -7.2)), .5, "spears of the beaten by the way in")
 
 
 def steps(s, g):

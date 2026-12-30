@@ -341,3 +341,46 @@ def horn(m, p, way, long, r, stock, row='horn', rise=.22, snap=False, sides=8, r
         q = list(G[-1, :-1])
         q = q if np.cross(q[1]-q[0], q[2]-q[1]) @ w > 0 else q[::-1]
         m.poly(stock.mat, q, [(.5+.02*np.cos(a), float(stock.v(row, .5+.4*np.sin(a)))) for a in A[:-1]], .5)
+
+
+def dipped(m, c, U, V_, N, L, stock, kind="hand", seed=0, row="horn", col=(1., .52, .20)):
+    """A hand (fingers down) or foot, half sunk in its board: dipped in sap or wax, one swelling skin over the fingers, pale where it is thin, dark where it ran thick, its drops hanging. U, V_: across and up; N: out of the board."""
+    g = np.random.default_rng(abs(int(seed))+77)
+    cap = [((0, .34), (0, .06), .155, .125)]          # from, to, radius at each: in lengths of the hand
+    if kind == "hand":
+        for x0, x1, y1, r in ((-.115, -.26, -.36, .027), (-.045, -.095, -.47, .030), (.030, .065, -.45, .030), (.105, .215, -.35, .027)):
+            cap.append(((x0, .0), (x1+g.uniform(-.02, .02), y1+g.uniform(-.03, .03)), r*1.25, r))
+        cap.append(((.12, .20), (.33, -.04), .050, .031))
+    else:
+        cap += [((0, .1), (.02, -.28), .12, .135)]+[((x*.9, -.28), (x, -.42+.05*abs(i)), .045, .038) for i, x in enumerate((-.11, -.05, .01, .07, .12))]
+    drops = [(g.uniform(-.22, .22), g.uniform(-.30, .10), g.uniform(.05, .14)) for _ in range(5)]
+    for x, y, d in drops:
+        cap.append(((x, y), (x+.01, y-d), .018, .024))
+    nx, ny = 24, 32
+    X, Y = np.meshgrid(np.linspace(-.36, .36, nx+1), np.linspace(-.58, .52, ny+1), indexing="ij")
+    f = np.zeros(X.shape)
+    for (x0, y0), (x1, y1), r0, r1 in cap:
+        dx, dy = x1-x0, y1-y0
+        t = np.clip(((X-x0)*dx+(Y-y0)*dy)/(dx*dx+dy*dy), 0, 1)
+        r = r0+(r1-r0)*t
+        d = np.hypot(X-x0-dx*t, Y-y0-dy*t)
+        z = np.sqrt(np.clip(r*r-d*d, 0, None))*(.72 if r0 > .1 else 1.05)-np.clip(d-r, 0, .03)*1.5
+        f = np.maximum(f, z)+.012*np.exp(-((f-z)/.018)**2)*((f > 0) | (z > 0))
+    keep = np.maximum.reduce([f[:-1, :-1], f[1:, :-1], f[1:, 1:], f[:-1, 1:]]) > .004
+    rough = .006*np.sin(X*41+seed)*np.sin(Y*33)+.004*np.sin(X*77-Y*50)
+    H = np.where(f > .002, f+rough*np.clip(f/.03, 0, 1), -.012)
+    P = np.asarray(c, float)+L*(X[..., None]*U+Y[..., None]*V_+H[..., None]*N)
+    G = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))
+    G /= np.maximum(np.linalg.norm(G, axis=-1), 1e-12)[..., None]
+    G *= np.sign((G @ N).sum()) or 1
+    I, J = np.nonzero(keep)
+    q = np.stack([np.stack([I, J], -1), np.stack([I+1, J], -1), np.stack([I+1, J+1], -1), np.stack([I, J+1], -1)], 1)
+    e = P[q[:, :, 0], q[:, :, 1]]
+    if (np.cross(e[:, 1]-e[:, 0], e[:, 2]-e[:, 0])*G[I, J]).sum() < 0:
+        q = q[:, ::-1]
+    a, b = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 2).T
+    thick = np.clip(f/.11, 0, 1)
+    tone = np.asarray(col, float)*g.uniform(.72, 1.)
+    C = (tone*(.50+.50*(1-thick)**.7)[..., None]) if kind == "hand" else tone*(.35+.5*(1-thick))[..., None]
+    uv = np.stack([X*L*.35+.31*(seed % 3)+.2, np.asarray(stock.v(row, np.clip(.40+.2*(Y+.58)/1.1, 0, 1)))], -1)
+    m.tris(stock.mat, P[a, b], uv[a, b], np.clip(C[a, b], 0, 1), G[a, b])

@@ -17,7 +17,7 @@ WRAP = 1.17
 LONG, ROUND = 8.4, 4.4          # metres that the head's picture covers along s, and across u
 ROWS = dict(head=(.002, .398), old=(.402, .698), raw=(.702, .998))
 # an opening: s, u, half its length behind and before its middle, half its height, how much it narrows forward, how thick its lip
-HOLES = ((.335, .585, .052, .056, .175, .0, 1.5), (.492, .700, .068, .125, .150, .55, 1.0), (.668, .660, .018, .024, .055, .0, .55), (.205, .725, .046, .044, .135, .0, .9), (.872, .400, .040, .062, .085, .45, .9))
+HOLES = ((.335, .585, .052, .056, .175, .0, 1.5), (.492, .700, .068, .125, .150, .55, 1.0), (.668, .660, .018, .024, .055, .0, .55), (.205, .725, .046, .044, .135, .0, .9), (.858, .480, .042, .058, .118, .45, .9))
 #   where each tooth stands and how long it is: none like the next, two gone
 TEETH = ((.468, .34), (.500, .50), (.538, .30), (.572, .62), (.613, .40), (.645, .54), (.690, .72), (.726, .36), (.768, .56), (.800, .28), (.840, .80), (.880, .46), (.915, .66), (.950, .40))
 GONE = (4, 9)
@@ -55,7 +55,8 @@ def forms(s, u):
     d -= .07*bell(u-.52, .10)*bell(s-.115, .035)
     d -= .075*bell(u-.17, .055)*np.interp(s, [.10, .20, .38, .46], [0, 1, 1, 0])
     jaw = np.interp(u, [.80, .93, 1.02, WRAP], [0, 1., 1.1, .7])
-    d += jaw*np.interp(s, [.43, .47, .97, .99], [0, 1, 1, 0])*(.075*roots(s)-.022)
+    d += jaw*np.interp(s, [.38, .50, .97, .99], [0, 1, 1, 0])*(.075*roots(s)-.022)
+    d += (.085*bell(u-.965, .045)-.06*bell(u-.875, .035))*np.interp(s, [.05, .14, .38, .50], [0, 1, 1, 0])          # the cheek bone's rolled edge, the groove over it
     d += .030*np.sin(9*s+5*u)*np.sin(7*u-4*s)+.012*np.sin(37*s+3*u)*np.sin(19*u+6*s)
     return d
 
@@ -121,12 +122,12 @@ def paint(n=2048):
     # the bone runs up from each root in ribs, and radiates from the openings
     N = lambda i_, lo, hi, b, st: field.noise(700+i_, lo, hi, b, stretch=st, shape=(n, n))[:h]
     up = N(1, 30, 420, .8, 9.)
-    face = np.interp(u, [.66, .80, 1.0], [0, 1, .5])*np.interp(s, [.44, .50, .97], [0, 1, 1])
-    z += .0035*up*face
-    dark += .16*ease(-up, .3, 1.6)*face
+    face = np.interp(u, [.66, .80, 1.0], [0, 1, .5])*np.interp(s, [.38, .56, .97], [0, 1, 1])
+    z += .0019*up*face
+    dark += .09*ease(-up, .3, 1.6)*face
     broad = N(2, 3, 26, 1.1, 1.)
     rt = roots(s)
-    gum = np.interp(u, [.90, .985, 1.04, WRAP], [0, .55, 1., 1.])*np.interp(s, [.44, .48], [0, 1])
+    gum = np.interp(u, [.90, .985, 1.04, WRAP], [0, .55, 1., 1.])*np.interp(s, [.37, .54], [.35, 1])
     socket = np.max([np.exp(-(np.hypot((s-q)*LONG, (u-1.075)*1.9)/(.095+.085*L))**4) for q, L in TEETH], axis=0)          # where a tooth goes in: a black ring with a raised rim
     rim = np.max([bell(np.hypot((s-q)*LONG, (u-1.075)*1.9)/(.095+.085*L)-1.35, .22) for q, L in TEETH], axis=0)
     z += .012*rim-.03*socket

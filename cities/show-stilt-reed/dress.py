@@ -211,16 +211,23 @@ def ClayCellar(r):
         x, y = q*math.cos(a), q*math.sin(a)
         d(f"Scorch{i}", lambda i=i: hang.scorch(.75, 8, i), (x, y, .0), i, "where the lightning went into the clay")
         d(f"Sparks{i}", lambda i=i: hang.sparks(.21, 1.9, 4, i), (x*.95, y*.95, 0), i*2., "blue fire on the bone")
-    d("RootsA", lambda: hang.roots(1.3, 26, .60, 1), (-.7, .3, 2.34), 0, "roots through the roof")
-    d("RootsB", lambda: hang.roots(1.1, 22, .50, 2), (.9, -.7, 2.30), 1, "roots through the roof")
-    d("Moulds", lambda: hang.moulds(1.3, 5, 1.55, 1), (-2.22, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
+    for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 11, .50), (.1, 1.25, 5, .30))):
+        d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .78, i+3), (x, y, bone.clayroof(math.hypot(x, y))), 0, "roots through the roof")
+    d("Moulds", lambda: bone.dipped(1.25, 3, 1.62, 2, 1), (-2.10, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
 
+    def dish():          # what the flame stands on
+        m = Mesh()
+        clay = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
+        craft.turned(m, (0, 0, 0), (0, 0, 1), [(0, .045), (.004, .060), (.018, .074), (.021, .070), (.009, .055), (.008, 0)], clay, "all", sides=18, col=.50, cap=False)
+        craft.turned(m, (0, 0, .007), (0, 0, 1), [(0, .040), (.004, .030), (.012, .020), (.045, .017), (.050, .014), (.046, 0)], BEAST, "bone", sides=12, col=np.array([1., .90, .66]), cap=False)
+        return m
+    d("CandleDish", dish, (-1.57, .30, .802), 0, "a dish with a stub of tallow")
     r.rec["fires"].append(dict(id="clay-lamp", kind="candle", at=[-1.57, .30, .86], light=True, fixture="held: the candle on the bench", light_at=[-1.35, .20, 1.25]))
 
     def broken():
         m = Mesh()
-        craft.turned(m, (0, 0, .16), (1, .2, .1), [(0, .12), (.12, .20), (.24, .19)], hang.GOODS, "ware0", sides=11, col=.9, cap=False)
-        craft.turned(m, (0, 0, .16), (1, .2, .1), [(.24, .175), (.12, .185), (0, .10)], hang.GOODS, "ware0", sides=11, col=.45, cap=False)
+        craft.turned(m, (0, 0, .16), (1, .2, .1), [(0, .12), (.12, .20), (.24, .19)], hang.GOODS, "ware0", sides=26, col=.9, cap=False)
+        craft.turned(m, (0, 0, .16), (1, .2, .1), [(.24, .175), (.12, .185), (0, .10)], hang.GOODS, "ware0", sides=26, col=.45, cap=False)
         for k in range(4):
             a = k*1.4
             p = V(.36+.12*math.cos(a), .16*math.sin(a), .012)
@@ -233,8 +240,8 @@ def SkullRoom(r):
     d = D(r)
     d.lay("taken", (-2.95, -1.15, 0), .5, 1.2, .7, "tools", ["Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
     d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
-    d("MatA", lambda: gear.matfloor(1.5, .8, 7, NAGA), (-.95, .72, 0), .05, "a mat by the bed")
-    d("MatB", lambda: gear.matfloor(1.3, .75, 8, NAGA), (-2.35, -.15, 0), 1.5, "a mat by the way in")
+    d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
+    d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
 
 
 

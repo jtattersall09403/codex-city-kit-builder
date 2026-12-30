@@ -155,9 +155,9 @@ def naga(s, g):
             s.put(f"HideW{i}", lambda i=i: bone.hidewall(2.76, 3.0, .25, "scraped", i+5), (RIBS-3.95, y+2.76, z0), -math.pi/2, f"hide wall west {i}")
     for key, make, x, y, a, what in (
             ("FireNaga", lambda: gear.hearth(1.6, 1.3, NAGA, seed=7), RIBS, 1.6, 0, "the band's fire"),
-            ("SeatBone", lambda: bone.stool(), RIBS-1.7, 2.6, 1, "a joint to sit on"),
-            ("SeatBone", None, RIBS+1.8, .7, 3, "a joint to sit on, east"),
-            ("SeatBone", None, RIBS-1.6, .3, 5, "a joint to sit on, west"),
+            ("SeatYard", lambda: bone.stool(sides=18), RIBS-1.7, 2.6, 1, "a joint to sit on"),
+            ("SeatYard", None, RIBS+1.8, .7, 3, "a joint to sit on, east"),
+            ("SeatYard", None, RIBS-1.6, .3, 5, "a joint to sit on, west"),
             ("Sling", lambda: gear.slingbed(2.05, .9, NAGA), RIBS+2.8, -3.2, math.pi/2, "a sling bed"),
             ("Sling", None, RIBS+2.8, -5.9, math.pi/2, "a sling bed, south"),
             ("LeanA", lambda: bone.lean(3.8, 2.6, 2.2, NAGA, "scraped", 4), 17.2, 5.4, 2.3, "a hide shelter"),
@@ -165,7 +165,7 @@ def naga(s, g):
             ("Trophy", lambda: bone.trophies(2.6, 2.5, 1, NAGA), 19.3, -2.6, 1.45, "what they have beaten"),
             ("TrophyB", lambda: bone.trophies(2.2, 2.6, 6, NAGA), RIBS+1.2, 9.6, .1, "what they have beaten, north"),
             ("LampNaga", lambda: gear.lamp(NAGA, "post"), 19.9, -6.2, 0, "lamp by the way in")):
-        s.put(key, make, (x, y, max(g(x, y), z0-.1) if key not in ("FireNaga", "SeatBone") else z0+.32*(key == "FireNaga")), a, what)
+        s.put(key, make, (x, y, max(g(x, y), z0-.1) if key not in ("FireNaga", "SeatYard") else z0+.32*(key == "FireNaga")), a, what)
     c = (17.6, 3.2)
     for i in range(4):
         A0 = math.radians(95+42*i)

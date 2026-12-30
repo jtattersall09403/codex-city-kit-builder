@@ -15,7 +15,8 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 |---|---|
 | `frame.py` | piles, rails, decks, ring decks, walks, stairs, rope walks, a spiral stair, mooring posts |
 | `house.py` | the house: square, round or chamfered plan; reed, plank, plaster, hide walls; flared, backed, cone, tent or flat roof; leaves, smoke caps, open shelters |
-| `bone.py` | storm mast, bone post, stakes, totems, gate, ribs and spine, skull house, jaw, lean-to, hide wall, spears, trophies, living willow |
+| `bone.py` | storm mast, bone post, stakes, totems, gate, ribs, backbone joints, skull house (outside and as a room), jaw, lean-to, hide wall, hide frame, spears, trophies, small skulls, bone pile, cloak, stool, logs, rush mat, dipped hands, roots through a roof, wound rope, living willow |
+| `leviathan.py` | the great head's form and its own picture (`SrSkull`): change an opening or a tooth there and mesh, stain and socket all follow |
 | `water.py` | weir, fish maze, traps, rack, nets, floats, chimes, the pool under a floor |
 | `gear.py` | hammock, sling bed, bunk, hearth, counter, tables, seats, rails for spears, pegs and nets, benches, lamps |
 | `old.py` | the drowned villa, columns, the quay's vaulted bay, quay, water stair, lamp stone, bench, vault |

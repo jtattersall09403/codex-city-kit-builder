@@ -167,26 +167,50 @@ def HutHigh():
 def cellar(r=2.7, high=2.3):
     """The clay cellar where the bone posts end: rings of baked clay, three posts coming down through the roof, a wet floor on one side."""
     m = Mesh()
-    n = 20
-    Al = np.linspace(0, 2*math.pi, n+1)
+    top = lambda q: bone.clayroof(q, r)
     prof = [(r*.98, 0), (r*1.03, .35), (r, .7), (r*1.03, 1.05), (r*.97, 1.4), (r*.88, 1.75), (r*.66, 2.08), (r*.3, high), (0., high+.04)]
-    P = np.array([[V(q*math.cos(a), q*math.sin(a), z) for a in Al] for q, z in prof])
-    gone = lambda j: abs((((Al[j]+Al[j+1])/2+math.pi/2+math.pi) % (2*math.pi))-math.pi) < .22
-    for i in range(len(prof)-1):
+    A0 = np.linspace(0, 2*math.pi, 21)
+    P = np.array([[V(q*math.cos(a), q*math.sin(a), z) for a in A0] for q, z in prof])
+    gone = lambda a, w: abs(((a+math.pi/2+math.pi) % (2*math.pi))-math.pi) < w
+    for i in range(len(prof)-1):          # what stops a walker: broad plates behind the clay
+        for j in range(20):
+            if not (i < 5 and gone((A0[j]+A0[j+1])/2, .22)):
+                q = [P[i, j+1], P[i, j], P[i+1, j], P[i+1, j+1]]
+                m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
+    n = 60          # the wall: pressed on by hand, so it swells and dips between its coils
+    Al = np.linspace(0, 2*math.pi, n+1)
+    zs = [0, .10, .22, .35, .47, .59, .71, .83, .95, 1.06, 1.18, 1.30, 1.41, 1.53, 1.65, 1.76]
+    swell = lambda a, z: .030*math.sin(5*a+2.1*z)*math.sin(4.3*z+3*a)+.016*math.sin(13*a-5*z)*math.sin(9*z+a)
+    wall = lambda a, z: np.interp(z, [p[1] for p in prof[:6]], [p[0] for p in prof[:6]])+swell(a, z)
+    G = np.array([[V(wall(a, z)*math.cos(a), wall(a, z)*math.sin(a), z) for a in Al] for z in zs])
+    damp = lambda a, z: 1-.42*max(0, math.sin(a*1.+.6))**2*max(0, 1-z/1.3)-.30*max(0, math.sin(9*a+1.7*math.sin(3*a)))**8*min(1, z)
+    C = np.array([[np.clip((.62-.10*math.cos(2*math.pi*z/.355)+3.0*swell(a, z))*damp(a, z), .12, .9)*np.array([1., .90, .82]) for a in Al] for z in zs])
+    UV = np.array([[(a*r/4, z/4) for a in Al] for z in zs])
+    N = np.cross(np.gradient(G, axis=1), np.gradient(G, axis=0))
+    N *= -np.sign((N*G*(1, 1, 0)).sum())/np.maximum(np.linalg.norm(N, axis=-1), 1e-9)[..., None]
+    N[:, 0] = N[:, -1] = N[:, 0]
+    for i in range(len(zs)-1):
         for j in range(n):
-            if i < 5 and gone(j):
+            if zs[i+1] < 1.42 and gone((Al[j]+Al[j+1])/2, .30):
                 continue
-            q = [P[i, j+1], P[i, j], P[i+1, j], P[i+1, j+1]]
-            c = (.62 if i % 2 else .50)*(1 if i < 6 else .8)*np.array([1., .90, .82])
-            m.quad("SrClay", *q, [(p[0]/4+.5, p[1]/4+.5) for p in q] if i > 4 else [(Al[j+1]*r/4, i*.09), (Al[j]*r/4, i*.09), (Al[j]*r/4, i*.09+.09), (Al[j+1]*r/4, i*.09+.09)], c)
-            m.hull(q+[p*(1.12, 1.12, 1)+V(0, 0, .02*(i > 5)) for p in q])
+            q = [(i, j+1), (i, j), (i+1, j), (i+1, j+1)]
+            m.quad("SrClay", *(G[e] for e in q), [UV[e] for e in q], np.array([C[e] for e in q]), [N[e] for e in q])
+    Q = np.array([.88, .80, .72, .64, .55, .45, .34, .23, .12, .0])*r          # the roof: dragged smooth towards its middle, cracked and smoked
+    drag = lambda a, q: (.012*math.sin(17*a+2*math.sin(5*a))+.007*math.sin(29*a+q))*min(1, q/.9)+.030*math.sin(3*a+q*2.2)*math.sin(q*3+a)*min(1, q/.8)
+    G = np.array([[V(q*math.cos(a), q*math.sin(a), top(q)-(drag(a, q) if q < r*.87 else 0)) for a in Al] for q in Q])
+    G[0] = [V(wall(a, 1.76)*math.cos(a), wall(a, 1.76)*math.sin(a), 1.76) for a in Al]
+    C = np.array([[np.clip((.50+5.*drag(a, q))*(1-.45*math.exp(-(math.hypot(q*math.cos(a)+1.5, q*math.sin(a)-.6)/.65)**2)), .10, .8)*(1-.35*max(0, math.sin(11*a+2*math.sin(4*a)))**6*min(1, q/1.2))*np.array([1., .88, .79]) for a in Al] for q in Q])
+    m.grid("SrClay", G, G[..., :2]/4+.5, C, True, flip=True)
     coil = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
     for z, q in ((.02, .98), (.36, 1.0), (.72, .985), (1.07, 1.0), (1.42, .955), (1.76, .87), (2.09, .65)):          # the coils it was built of, thumbed together
         for a0, a1 in (((-math.pi/2+.24, 1.5*math.pi-.24),) if z < 1.8 else ((0, 2*math.pi),)):
-            A2 = np.linspace(a0, a1, 25)
-            craft.rope(m, [V(r*q*.985*math.cos(a), r*q*.985*math.sin(a), z+.012*math.sin(7*a)) for a in A2], .062, coil, "all", sides=5, tail=False, col=np.array([1., .88, .78])*(.34 if z < .3 else .52))
-    k = [V(q*math.cos(a), q*math.sin(a), z) for q, a, z in ((r*1.02, a, 0.) for a in Al[:-1])]
-    m.poly("SrClay", k, None, np.array([.50, .46, .40]))
+            A2 = np.linspace(a0, a1, 49)
+            craft.rope(m, [V((r*q*.985+.012*math.sin(11*a+z*5))*math.cos(a), (r*q*.985+.012*math.sin(11*a+z*5))*math.sin(a), z+.012*math.sin(7*a)) for a in A2], .058, coil, "all", sides=7, tail=False, col=np.array([1., .88, .78])*(.34 if z < .3 else .52))
+    Qf = np.array([0, .16, .32, .48, .62, .76, .89, 1.02])*r          # the floor, trodden: wet and dark towards one side
+    wet = lambda x, y: math.exp(-(((x-.55)/.95)**2+((y+.75)/.55)**2)**1.6)*(1+.35*math.sin(5*x+3*y))
+    G = np.array([[V(q*math.cos(a), q*math.sin(a), 0) for a in Al] for q in Qf])
+    C = np.array([[np.array([.50, .46, .40])*np.clip((1-.72*wet(p[0], p[1])-.38*min(1, math.hypot(p[0], p[1])/r)**5)*(1+.10*math.sin(4*p[0]+1)*math.sin(5*p[1])), .15, 1.1) for p in g] for g in G])
+    m.grid("SrClay", G, G[..., :2]/4+.5, C, True, flip=True)
     m.solid((0, 0, -.1), (2*r, 2*r, .2))
     for x in (-.5, .5):          # the way in
         for f in (1, -1):
@@ -203,9 +227,14 @@ def cellar(r=2.7, high=2.3):
             d = V(math.cos(t), math.sin(t), 0)*.10
             beasts.bone(m, [V(x*.88, y*.88, high+.1)+d*.6, V(x*.95, y*.95, 1.15)+d*1.3, V(x, y, -.1)+d*1.1], [.10, .075, .11], BEAST, "black", 7, knob=(1.3, 1.5), seed=k2)
         for z in (.45, 1.0, 1.6):
-            craft.bind(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .20, 4, REED, .022, sides=8, col=.6)
+            bone.wound(m, (x*(1-.05*z), y*(1-.05*z), z), Z, .195, 5, .021, .66, seed=int(z*20)+int(a*9), loose=.26 if z > .9 else 0)
+        px, py, zt = x*.90, y*.90, top(q*.90)          # where it comes through the roof: clay pressed up round it, and burnt
+        B = np.linspace(0, 2*math.pi, 19)
+        jag = [1+.13*math.sin(3*b+a*5)+.08*math.sin(7*b+a) for b in B]
+        G = [[V(px+w3*j*math.cos(b), py+w3*j*math.sin(b), (top(math.hypot(px+w3*j*math.cos(b), py+w3*j*math.sin(b))) if dz is None else zt)+(dz if dz is not None else .015)) for b, j in zip(B, jag)] for w3, dz in ((.44, None), (.33, -.055), (.25, -.13), (.205, -.17), (.15, -.12))]
+        m.grid("SrClay", G, [[(p[0]/4+.5, p[1]/4+.5) for p in g] for g in G], np.array([.40, .33, .20, .11, .06])[:, None, None]*np.array([1., .88, .78])*np.ones((5, 19, 3)), True, flip=True)
         craft.rope(m, [V(x+.22*math.cos(z*5+a), y+.22*math.sin(z*5+a), z) for z in np.linspace(.15, 1.9, 12)], .007, craft.Stock("SrGlass", dict(all=(.20, .235)), 1., "glass"), "all", sides=3, tail=False, col=np.array([.45, .70, 1.]))
-        craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=10, col=.16)
+        craft.turned(m, (x, y, 0), Z, [(0, .42), (.05, .36), (.09, .20)], craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone"), "all", sides=20, col=.16)
         m.solid((x, y, 1.), (.4, .4, 2.))
     return m
 
@@ -216,7 +245,7 @@ def ClayCellar():
     r.shell("InCellar", lambda: cellar())
     r.door("spike/cellar", (0, -3.5, 0), 0., "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.7, "plank", 3))
     r.zone("A", (-2.3, -2.3, 0), (2.3, 2.3, 2.3))
-    for i, (x, y, a, w, d) in enumerate(((2.15, -.35, math.pi/2, .55, .55), (2.05, -1.0, 1.2, .55, .55), (1.75, -1.55, .8, .55, .55), (-.75, 1.75, math.pi, .8, .6), (-1.75, 1.2, -2.0, .9, .7))):
+    for i, (x, y, a, w, d) in enumerate(((2.15, -.35, math.pi/2, .55, .55), (2.05, -1.0, 1.2, .55, .55), (1.75, -1.55, .8, .55, .55), (.92, 1.72, math.pi-.45, .8, .6), (-1.75, 1.2, -2.0, .9, .7))):
         r.reserve(f"c-{i+1}", "store", (x, y, 0), a, (w, d, 1.2))
     r.built("trays", "top", "TraysIn", lambda: gear.bench_(1.7, .6, .80, SPIKE, "rubber"), (-1.75, -.45, 0), math.pi/2, (1.7, .6, .8))
     r.held("jar-1", "tall jar", "store", dict(fills="c-1"), "sap, sealed with clay")
