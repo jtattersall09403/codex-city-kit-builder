@@ -6,7 +6,7 @@ import numpy as np
 import bays
 from lite import cliff
 from lite.mesh import Mesh
-from stock import ORT, sweep
+from stock import ORT, WORN, sweep, slab as ledge
 
 
 def dark():
@@ -141,6 +141,15 @@ def ribs(sign, start, end):
         z = .008+.016*np.sin(2*y+.33*i)-.076*np.clip(4.-y,0,1)
         sweep(m,ORT,np.column_stack((sign*x,y,z)),ring,smooth=True,
               caps=(True,True),col=.91+.09*np.cos(.67*y))
+        # Raised transverse sockets, grouped at a foot's interval.
+        # Each group marks the next stepping stone by touch.
+        for k in range(4+i,22,5):
+            if y[k]<5.:
+                continue
+            cx = sign*x[k]
+            ledge(m,ORT,cx-.093,y[k]-.14,cx+.093,y[k]+.14,-.38,.052,.016,.65)
+            for dy in (-.075,.075):
+                ledge(m,WORN,cx-.087,y[k]+dy-.022,cx+.087,y[k]+dy+.022,.025,.126,.012)
     return m
 
 

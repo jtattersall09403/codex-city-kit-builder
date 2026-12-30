@@ -1,0 +1,54 @@
+[
+ {
+  "kind": "lantern",
+  "at": [
+   30728.6,
+   15179.5,
+   204.54
+  ],
+  "light": true,
+  "id": "arches-door-lamp-0",
+  "fixture": "AyHouseLamp",
+  "light_at": [
+   30800.0,
+   15180.9,
+   207.9
+  ]
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   30871.4,
+   15179.5,
+   204.54
+  ],
+  "light": false,
+  "id": "arches-door-lamp-1",
+  "fixture": "AyHouseLamp",
+  "why": "Shares the pool between the porch wicks."
+ },
+ {
+  "id": "arches-smoke",
+  "kind": "smoke",
+  "at": [
+   31168.2,
+   15520.4,
+   798.0
+  ],
+  "light": false,
+  "why": "the hearth's smoke",
+  "fixture": "AyChimney"
+ },
+ {
+  "id": "arches-yard-fire",
+  "kind": "cook",
+  "at": [
+   31430.0,
+   14966.0,
+   65.45
+  ],
+  "width": 0.79,
+  "light": true,
+  "fixture": "AyYardFirePit"
+ }
+]

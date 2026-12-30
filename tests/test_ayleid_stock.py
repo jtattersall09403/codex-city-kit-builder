@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -221,3 +221,34 @@ def test_causeway_has_footing_beyond_the_road(kit):
         for x in np.arange(-road.LX+.3, road.LX, .98):
             assert supports(loft.boxes, (x, sign*3.17, -.04))
             assert not supports(loft.boxes, (x+.38, sign*3.17, -.04))
+
+
+def test_bindings_keep_their_length_on_a_steep_bank(kit):
+    import library_ay as library
+    x, y = np.meshgrid(np.arange(-20.,21.),np.arange(-20.,21.),indexing="ij")
+    # Both planes stay above the soil, giving the same random draws.
+    def edges(gradient):
+        grid = np.stack((x,y,100+gradient*x),axis=-1)
+        pieces = library.bindings(grid, -1, count=20).parts[library.BOOK]
+        result = []
+        for top, *_ in pieces[::5]:
+            a,b,c = top[0]
+            assert abs((b-a)@(c-b)) < 1e-6
+            result.append([np.linalg.norm(b-a), np.linalg.norm(c-b)])
+        return np.array(result)
+    assert edges(0).shape == (20,2)
+    np.testing.assert_allclose(edges(0), edges(4), atol=1e-6)
+
+
+def test_twisted_bank_uses_metric_soil_on_both_faces(kit):
+    import library_ay as library
+    m = library.Mesh()
+    q = np.array([[6.,-8.,0.], [6.625,-8.,.25], [6.625,-7.375,2.], [6.,-7.375,.8]])
+    library._tread(m, q, .7, np.random.default_rng(0))
+    assert library.BOOK not in m.parts
+    faces = m.parts[library.SILT]
+    assert len(faces) == 2
+    for p, uv, *_ in faces:
+        def lengths(points):
+            return np.linalg.norm(points-np.roll(points,1,axis=1),axis=-1)
+        np.testing.assert_allclose(lengths(p),2*lengths(uv),atol=1e-6)

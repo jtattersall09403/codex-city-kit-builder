@@ -49,7 +49,7 @@ def passage(x,y):
     return dx*math.cos(.55)-dy*math.sin(.55),-dx*math.sin(.55)-dy*math.cos(.55)
 
 
-def _tread(m, q, ax, tone, g):
+def _tread(m, q, tone, g):
     """Cut the path through the actual slope triangles, leaving their grade intact."""
     # Fallen rows follow local slides, not a single bookshelf extending
     # across the hill. Keep the denser impression dark under exposed leather.
@@ -58,9 +58,26 @@ def _tread(m, q, ax, tone, g):
     orient = np.array([[c,s],[-s,c]])*g.uniform(.51,.85)
     origin = g.uniform(.0,1.,2)
     def project(points):
-        return (points[:,ax]-q[0,ax]) @ orient+origin
+        # Use metres along the facet, including the steep side of the cut.
+        u = q[1]-q[0]
+        u /= np.linalg.norm(u)
+        v = np.cross(np.cross(u,q[3]-q[0]),u)
+        v /= np.linalg.norm(v)
+        return (points-q[0]) @ np.column_stack((u,v)) @ orient+origin
 
-    signed = np.array([x-trail(y)+.046*math.sin(4.9*y) for x,y,_ in q])
+    # Expose the soil core at the scarp. Each triangle has a separate
+    # tangent plane here, and the books on it are individual bindings.
+    if np.ptp(q[:,2]) > .50:
+        for ids in ([0,1,2],[0,2,3]):
+            p = q[ids]
+            u = p[1]-p[0]
+            u /= np.linalg.norm(u)
+            v = np.cross(np.cross(u,p[2]-p[0]),u)
+            v /= np.linalg.norm(v)
+            m.poly(SILT,p,(p-p[0]) @ np.column_stack((u,v))/2.,tone*.74)
+        return
+
+    signed = np.array([x-trail(y)+.116*math.sin(4.9*y)+.048*math.cos(8.*x-y) for x,y,_ in q])
     if signed.min()>.673 or signed.max()<-.673 or q[:,1].min()>=0.:
         m.quad(BOOK,*q,project(q),tone)
         return
@@ -112,10 +129,8 @@ def slope(high, step=.625):
             if q[:,2].min() > 4.999:
                 m.quad(PAVE,*q,q[:,:2]/4,.76)
             else:
-                n = np.cross(q[2]-q[0],q[3]-q[1])
-                ax = ((1,2),(0,2),(0,1))[np.argmax(abs(n))]
                 tone = g.uniform(.56,.85)*np.interp(h,[.0,1.,3.],[.49,.76,.82])
-                _tread(m,q,ax,tone,g)
+                _tread(m,q,tone,g)
             # Full resolution under the path, its shoulders and the entrance.
             close = (wear<2.2 and yc<.75) or (abs(xc-6.)<2.5 and yc< -6.)
             key = (i,j,1) if close or np.ptp(q[:,2]) > .23 else (i//2,j//2,2)
@@ -153,7 +168,7 @@ def bindings(grid, sign, count=475, seed=4):
     for _ in range(count):
         for attempt in range(36):
             y = g.uniform(-16.,-.54)
-            x = trail(y)+sign*(1.02+g.random()**1.68*10.)
+            x = trail(y)+sign*(.695+g.random()**1.68*10.)
             z = height_at(grid,x,y)
             side,out = passage(x,y)
             if z>.06 and not (abs(side)<1.52 and out>-.8):
@@ -164,11 +179,18 @@ def bindings(grid, sign, count=475, seed=4):
         w,d = g.uniform(.115,.185),g.uniform(.153,.223)
         f,t = np.array([math.cos(a),math.sin(a)]),np.array([-math.sin(a),math.cos(a)])
         h = g.uniform(.055,.144)
-        corners = np.array([(x,y)+i*w*f+j*d*t for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))])
         gradient = np.array([height_at(grid,x+.11,y)-height_at(grid,x-.11,y),
                              height_at(grid,x,y+.11)-height_at(grid,x,y-.11)])/.22
         lean = gradient*.78+g.uniform(-.29,.29,2)
-        top = np.column_stack((corners,z+h+(corners-(x,y)) @ lean))
+        # Embedded books keep their own dimensions even at the vertical
+        # cut. Project the binding onto the local tangent plane.
+        axis = np.array([*f, f@lean])
+        axis /= np.linalg.norm(axis)
+        normal = np.array([-lean[0],-lean[1],1.])
+        normal /= np.linalg.norm(normal)
+        across = np.cross(normal,axis)
+        top = np.array([(x,y,z+h)+i*w*axis+j*d*across
+                        for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))])
         lower = top-(0,0,h+.096)
         u0,u1 = ((.132,.258),(.27,.371),(.39,.518),(.762,.882))[g.integers(4)]
         tint = g.uniform(.63,1.23)
@@ -207,6 +229,7 @@ def spill(grid, low, high, seed=8, bands=10):
             grade = np.array([height_at(grid,x+.14,y)-height_at(grid,x-.14,y),
                               height_at(grid,x,y+.14)-height_at(grid,x,y-.14)])/.28
             grade += g.uniform(-.26,.26,2)
+            grade /= max(1.,np.linalg.norm(grade)/.72)
             ends = []
             for sign in (-1,1):
                 delta = axis*(sign*w)+cross*profile[:,:1]*d

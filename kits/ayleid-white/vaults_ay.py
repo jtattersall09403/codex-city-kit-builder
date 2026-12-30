@@ -327,14 +327,17 @@ def flowstone(seed=0, height=2.96):
             base = side*(.64+i*.176)+g.uniform(-.038,.038)
             bottom = g.uniform(.01,1.42) if i<6 else -.5
             top = height+g.uniform(-.13,.16)
-            z = np.array([bottom,bottom+.07,bottom+.22,(bottom+top)*.5,top-.22,top])
+            # Bulbs of successive deposits merge into a flared root.
+            z = bottom+(top-bottom)*np.array([0,.038,.11,.21,.24,.27,.46,.57,.58,.61,.79,.88,.94,1.,1.09])
             width = g.uniform(.052,.14)
-            q = np.linspace(0,math.tau,7)
+            q = np.linspace(0,math.tau,9)
             freq = g.uniform(2.,4.)
             P = np.array([np.stack([base+.042*np.sin(freq*b)+width*r*np.cos(q),
                       -.074+.32*(abs(base)/2.)**3+width*r*np.sin(q),q*0+b],1)
-                         for r,b in zip((.05,.52,.76,.89,1.28,1.13),z)])
-            _grid(m,P,q[None]*.14,P[...,2],g.uniform(.73,1.08),WORN)
+                         for r,b in zip((.06,.34,.48,.68,.83,.69,.85,.96,1.13,.97,1.2,1.18,1.46,1.94,2.35),z)])
+            P[...,1] += .021*np.cos(3*q+.65*P[...,2])
+            tint = g.uniform(.73,1.08)*(.85+.19*np.cos(17*P[...,2]+q[None]*0))
+            _grid(m,P,q[None]*.14,P[...,2],tint,WORN)
     return m
 
 

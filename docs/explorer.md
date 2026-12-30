@@ -58,3 +58,7 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 For a connected flooded room, give `room.json` one `water` height in metres and set `dive` to true. Keep every dry landing above this plane. Leave depth below a low lintel and a last tread that a swimmer can rise onto. Hold Q to descend, swim forward and release Q to rise where the ceiling allows.
 
 For a room built to be navigated in darkness, set `visitor_light` to true. The viewer carries a warm light in the first available shadow slot only when the room has no fixed sources. It follows the visitor and leaves no emitter in the game files.
+
+### Headless pictures with Mesa
+
+On Linux with a working X11 display and Mesa WebGL 2, set `EXPLORER_MESA=1` for the screenshot and walk commands. To use the CPU, set `LIBGL_ALWAYS_SOFTWARE=1`. This selects the OpenGL backend of ANGLE for Chromium. Picture size, materials and shadows stay the same. On a slow machine `EXPLORER_LOAD_MS` sets the timeout in milliseconds while the page opens. The default backend remains SwiftShader.

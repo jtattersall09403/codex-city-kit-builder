@@ -179,14 +179,28 @@ def ward(h=2., carved=True, seed=0):
                       for p in (-axis*.25, path[-1])]))
     return m
 
-def fan(x0, y0, x1, y1, high, seed=1):
+def fan(x0, y0, x1, y1, high, seed=1, flood=False):
     """Silt with wet green edges. 'high' includes the local ground height."""
-    m = works.silt(x0, y0, x1, y1, high, seed, -9)
+    m = works.silt(x0, y0, x1, y1, high, seed, -9, step=.245 if flood else .7)
     for p, _, c, _ in m.parts[SILT]:
         x, y = p[..., 0], p[..., 1]
         r = np.hypot((x-(x0+x1)/2)/(x1-x0), (y-(y0+y1)/2)/(y1-y0))
         wet = np.clip((r-.15)*5.+.19*np.sin(2*x+y), 0., 1.)[...,None]
         c *= (1.-wet)*(.94,.83,.72)+wet*(.36,.41,.22)
+        if flood:
+            # Flood deposits sort by height, with small fragments left on
+            # the exposed ridges. Sample the actual triangles for each foot.
+            z = p[...,2]+.055*np.sin(4*x+1.4*y)
+            c *= np.interp(z,[.55,.67,.71,.85,1.,1.08,1.10,1.37,1.41,1.8],
+                           [.55,1.52,.86,1.35,1.2,1.64,.90,1.25,1.59,1.12])[...,None]
+            g = bays.rng("wash"+str(seed))
+            for tri in p:
+                point = tri.mean(0)
+                if point[2] < .56 or g.random() > .067:
+                    continue
+                size = g.uniform(.055,.21)
+                bays.block(m,point-(0,0,size*.18),g,size,
+                           DARK if g.random()<.77 else WHITE,g.uniform(.42,.93))
     return m
 
 

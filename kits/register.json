@@ -735,7 +735,7 @@
    "id": "ayleid-white",
    "name": "Ayleid white stone",
    "kind": "family",
-   "state": "in work",
+   "state": "exported",
    "look": "White wells and broken arches above the marsh, a pressed book slide and dark Orma vaults",
    "own": [
     "Loriasel’s rising theatre",
@@ -771,9 +771,13 @@
    "evidence": "docs/identities/ayleid/requirements.md",
    "branch": "kits/id-ayleid",
    "folders": [
-    "kits/ayleid-white"
+    "kits/ayleid-white",
+    "cities/show-ayleid"
    ],
-   "take": "Use kits/ayleid-white/USE.md for dimensions, turns, lighting and furnishing groups."
+   "take": "Start with kits/ayleid-white/USE.md and the room groups in furnish.json. The six working plans are in cities/show-ayleid.",
+   "pieces": "Three-metre wall bays, stairs, wells, curved seats, crystal fittings, ward stakes, paired rods, flower altars, book deposits, tactile galleries, frontier infill and household groups.",
+   "models": 529,
+   "cost": "529 models and 59 distant versions. Largest exterior view 66,073 triangles in 24 joined draws. 19 sheets."
   },
   {
    "kind": "city",

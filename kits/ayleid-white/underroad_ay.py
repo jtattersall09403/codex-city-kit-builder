@@ -248,7 +248,7 @@ def hearth():
     return m
 
 
-def settle(w=1.22):
+def settle(w=1.22, side=1):
     """A worn seat bridged between two feet cut from the road coping."""
     m=Mesh()
     for x in (w/2-.12,.12-w/2):
@@ -258,8 +258,16 @@ def settle(w=1.22):
     for x in (-w/2+.063,w/2-.063):
         slab(m,TRIM,x-.052,-.24,x+.052,.24,.46,.55,.014,row=bays.band("plain"))
     X,Y=np.meshgrid(np.linspace(-w/2+.103,w/2-.103,21),np.linspace(-.22,.22,10))
-    Z=.461+.09*(1-(X/(w/2-.103))**6)*(1-(Y/.22)**4)+.004*np.cos(39*X)
-    m.grid(CLOTH,np.stack([X,Y,Z],-1),np.stack([X/2+.45,.877+Y*.39],-1),.92,True)
+    Z=.466+.09*(1-(X/(w/2-.103))**6)*(1-(Y/.22)**4)+.004*np.cos(39*X+side)
+    shade = (.95,.71,.54) if side<0 else (.48,.67,.82)
+    m.grid(CLOTH,np.stack([X,Y,Z],-1),np.stack([X/2+.45,.877+Y*.39],-1),
+           np.broadcast_to(shade,(*X.shape,3)).copy(),True)
+    for j in (0,-1):
+        # Piped hems and leather ties under the end stones.
+        craft.bent(m,np.stack([X[j],Y[j],Z[j]],-1),.027,.027,W,"board1",arris=.005,col=.57)
+        for i in (1,18):
+            craft.member(m,(X[j,i],Y[j,i],.407),(X[j,i],Y[j,i],.484),.049,.031,
+                         BRONZE,"strap",up=(0,1,0),arris=.004)
     m.solid((0,0,.248),(w,.56,.496))
     return m
 
@@ -362,9 +370,9 @@ def furnish(h,room,x,y,z=0,*,seed=None):
         goods("table",[S.DISH,S.BEAKER,S.CUP,"King of the Murkmire.esp:005C43","King of the Murkmire.esp:1C1C86"],
               "Saltrice flatbread, stew, two cups and a serving plate.")
         for side in (-1,1):
-            h.thing("inglenook"+str(side),"AyIngleSeat",settle,x+2.04*side,y+2.08,z,p,role="seat",
-                    size=(1.22,.58,.46),why="Dry out on the warm stone beside the hearth.",
-                    tried="The cushionless hearth seats reuse broken pieces of the road coping.")
+            h.thing("inglenook"+str(side),"AyIngleSeat"+("Rust" if side<0 else ""),lambda side=side:settle(side=side),x+2.04*side,y+2.08,z,p,role="seat",
+                    size=(1.22,.58,.56),why="Dry out on the warm stone beside the hearth.",
+                    tried="The padded hearth seats reuse broken pieces of the road coping.")
         h.held("pegs","short cloak pegs","dressing",{"hung":"s","in":"zone:common","along":.8,"height":1.7},"Wet coats by the door.")
         along("water","wide jar","store","s",.22,"The last of the settled water.")
         along("wood","short firewood","store","e",.82,"Split wood kept away from sparks.")

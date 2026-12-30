@@ -1,0 +1,173 @@
+[
+ {
+  "id": "theatre-a-0",
+  "at": [
+   449.4,
+   -700.0,
+   511.0
+  ],
+  "colour": [
+   0.14,
+   0.55,
+   1.0
+  ],
+  "watts": 330,
+  "radius": 6.0,
+  "shadow": false,
+  "fixture": "a crystal in the way",
+  "kind": "glow",
+  "strength": 1.6
+ },
+ {
+  "id": "theatre-welkynd-1",
+  "at": [
+   308.0,
+   112.0,
+   378.0
+  ],
+  "colour": [
+   0.8,
+   0.93,
+   1.0
+  ],
+  "watts": 40,
+  "radius": 5,
+  "shadow": false,
+  "fixture": "welkynd grown through the stage",
+  "kind": "glow",
+  "strength": 0.36
+ },
+ {
+  "id": "theatre-welkynd-2",
+  "at": [
+   -301.0,
+   154.0,
+   378.0
+  ],
+  "colour": [
+   0.8,
+   0.93,
+   1.0
+  ],
+  "watts": 40,
+  "radius": 5,
+  "shadow": false,
+  "fixture": "welkynd grown through the stage",
+  "kind": "glow",
+  "strength": 0.36
+ },
+ {
+  "id": "sculptor-shining-0",
+  "at": [
+   17200.68,
+   -1151.08,
+   218.89
+  ],
+  "colour": [
+   0.8,
+   0.93,
+   1.0
+  ],
+  "watts": 60,
+  "radius": 6,
+  "shadow": false,
+  "fixture": "shining stones the diggers uncovered",
+  "kind": "glow",
+  "strength": 0.55
+ },
+ {
+  "id": "sculptor-a-1",
+  "at": [
+   15540.0,
+   -182.0,
+   140.0
+  ],
+  "colour": [
+   0.8,
+   0.93,
+   1.0
+  ],
+  "watts": 90,
+  "radius": 6,
+  "shadow": false,
+  "fixture": "a crystal in its cup",
+  "kind": "glow",
+  "strength": 0.82
+ },
+ {
+  "id": "bath-great-0",
+  "at": [
+   29720.6,
+   0.0,
+   236.6
+  ],
+  "colour": [
+   0.34,
+   0.81,
+   1.0
+  ],
+  "watts": 265,
+  "radius": 8,
+  "shadow": false,
+  "fixture": "great stone above the spring",
+  "kind": "glow",
+  "strength": 1.6
+ },
+ {
+  "id": "library-reading-crystal",
+  "at": [
+   -171.5,
+   15673.0,
+   539.7
+  ],
+  "colour": [
+   0.8,
+   0.93,
+   1.0
+  ],
+  "watts": 145,
+  "radius": 6,
+  "shadow": false,
+  "fixture": "the crystal in the reading cup",
+  "kind": "glow",
+  "strength": 1.32
+ },
+ {
+  "id": "arches-arch-pane-creek",
+  "at": [
+   30287.6,
+   15123.5,
+   561.4
+  ],
+  "colour": [
+   1.0,
+   0.53,
+   0.21
+  ],
+  "watts": 108,
+  "radius": 6.2,
+  "shadow": false,
+  "fixture": "light through leaded glass",
+  "kind": "glow",
+  "strength": 0.98
+ },
+ {
+  "id": "arches-arch-pane-back",
+  "at": [
+   31206.0,
+   15654.8,
+   555.8
+  ],
+  "colour": [
+   1.0,
+   0.53,
+   0.21
+  ],
+  "watts": 108,
+  "radius": 6.2,
+  "shadow": false,
+  "fixture": "light through leaded glass",
+  "kind": "glow",
+  "strength": 0.98
+ }
+]

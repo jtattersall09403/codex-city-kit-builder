@@ -1,0 +1,191 @@
+[
+ {
+  "id": "ay-0515333325a50bf7",
+  "key": "ARGAyLeaf",
+  "pos": [
+   525.0,
+   -815.5,
+   323.4
+  ],
+  "turn": 0.0,
+  "scale": 1.0,
+  "cell": [
+   0,
+   -1
+  ],
+  "section": "theatre",
+  "slot": "ayleid/theatre",
+  "partner": "ayleid/theatre/in",
+  "kind": "entry",
+  "building": "theatre",
+  "says": "down to the hall of keystones",
+  "arrival": [
+   525.0,
+   -724.5,
+   322.0
+  ],
+  "facing": 0.0
+ },
+ {
+  "id": "ay-13813761fb6d49b9",
+  "key": "ARGAyLeaf",
+  "pos": [
+   15400.0,
+   -409.367,
+   15.4
+  ],
+  "turn": 0.0,
+  "scale": 1.0,
+  "cell": [
+   3,
+   -1
+  ],
+  "section": "sculptor",
+  "slot": "ayleid/sculptor",
+  "partner": "ayleid/sculptor/in",
+  "kind": "entry",
+  "building": "sculptor",
+  "says": "into the court of the dead",
+  "arrival": [
+   15400.0,
+   -318.367,
+   14.0
+  ],
+  "facing": 0.0
+ },
+ {
+  "id": "ay-bc5aee4f7755f404",
+  "key": "ARGAyLeaf",
+  "pos": [
+   31636.507,
+   -836.507,
+   39.9
+  ],
+  "turn": 5.4977871,
+  "scale": 1.0,
+  "cell": [
+   7,
+   -1
+  ],
+  "section": "bath",
+  "slot": "ayleid/bath",
+  "partner": "ayleid/bath/in",
+  "kind": "entry",
+  "building": "bath",
+  "says": "down to the bath halls",
+  "arrival": [
+   31572.161,
+   -772.161,
+   38.5
+  ],
+  "facing": 5.4977871
+ },
+ {
+  "id": "ay-e5ce251b83320dae",
+  "key": "ARGAyBookDoor",
+  "pos": [
+   497.0,
+   14840.0,
+   67.9
+  ],
+  "turn": 3.6915927,
+  "scale": 1.0,
+  "cell": [
+   0,
+   3
+  ],
+  "section": "library",
+  "slot": "ayleid/library",
+  "partner": "ayleid/library/in",
+  "kind": "entry",
+  "building": "library",
+  "says": "into the tunnels",
+  "arrival": [
+   449.435,
+   14762.42,
+   66.5
+  ],
+  "facing": 3.6915927
+ },
+ {
+  "id": "ay-118ce47fbcb83d33",
+  "key": "ARGAyGeminDark",
+  "pos": [
+   15400.0,
+   15400.0,
+   9.8
+  ],
+  "turn": 0.0,
+  "scale": 1.0,
+  "cell": [
+   3,
+   3
+  ],
+  "section": "gemin",
+  "slot": "ayleid/gemin",
+  "partner": "ayleid/gemin/in",
+  "kind": "entry",
+  "building": "gemin",
+  "says": "into the dark",
+  "arrival": [
+   15400.0,
+   15491.0,
+   9.8
+  ],
+  "facing": 0.0
+ },
+ {
+  "id": "ay-ae40d8183475f8de",
+  "key": "ARGAyOakLeaf",
+  "pos": [
+   30800.0,
+   15222.9,
+   72.1
+  ],
+  "turn": 3.1415927,
+  "scale": 1.0,
+  "cell": [
+   7,
+   3
+  ],
+  "section": "arches",
+  "slot": "ayleid/arches",
+  "partner": "ayleid/arches/in",
+  "kind": "entry",
+  "building": "arches",
+  "says": "into the house in the arches",
+  "arrival": [
+   30800.0,
+   15131.9,
+   72.1
+  ],
+  "facing": 3.1415927
+ },
+ {
+  "id": "ay-94dab84b9c2e8ae0",
+  "key": "ARGAyOakLeaf",
+  "pos": [
+   31473.4,
+   15400.0,
+   460.6
+  ],
+  "turn": 1.5707963,
+  "scale": 1.0,
+  "cell": [
+   7,
+   3
+  ],
+  "section": "arches",
+  "slot": "ayleid/arches/loft",
+  "partner": "ayleid/arches/loft/in",
+  "kind": "entry",
+  "building": "arches",
+  "says": "into the loft",
+  "arrival": [
+   31564.4,
+   15400.0,
+   460.6
+  ],
+  "facing": 1.5707963
+ }
+]

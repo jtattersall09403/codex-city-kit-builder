@@ -747,6 +747,22 @@ def half_dome(r=8.5, foot=3.2, part=12, seed=0):
     return m
 
 
+def _bearing(m, x, z, span):
+    """The two cast cheeks and bright ends of a transverse suspension pin."""
+    craft.turned(m, (x, 0, z), (0, 1, 0),
+                 [(-span, .073), (-span+.016, .098), (-span+.04, .098),
+                  (-span+.048, .067), (span-.048, .067), (span-.04, .098),
+                  (span-.016, .098), (span, .073)], BRONZE, "bar", sides=8)
+    craft.pin(m, (x, -span, z), (x, span, z), .032, SILVER, "worn", sides=8)
+
+
+def _shoe(m, x, y, z):
+    """Flared silver shoe driven into a stone mortise."""
+    craft.turned(m, (x, y, z), (0, 0, 1),
+                 [(-.012, .093), (.035, .093), (.074, .062), (.13, .051)],
+                 SILVER, "worn", sides=8)
+
+
 def keystone(live=True, oval=False, chip=0):
     """A keystone on its stand: a tall wedge of white stone that hangs in a bone of bronze over a glowing well."""
     m = Mesh()
@@ -758,11 +774,16 @@ def keystone(live=True, oval=False, chip=0):
         slab(m, TRIM, -.46, -.46, .46, .46, .70, .79, .015, row=band("mould"), under=True)
         for q in (-1, 1):
             for y in (-.095, .095):
+                _shoe(m, .15*q, y, .79)
                 fork = [(.15*q, y, .78), (.17*q, y, .95), (.24*q, .7*y, 1.10),
                         (.37*q, .35*y, 1.26), (.485*q, 0, 1.47)]
                 craft.bent(m, fork, .065, .060, BRONZE, "strap", up=(0, 1, 0), taper=.64, arris=.007)
             craft.bent(m, [(.15*q, 0, .78), (.10*q, 0, .98), (0., 0, 1.12)],
                        .065, .165, BRONZE, "bar", up=(0, 1, 0), taper=.45, arris=.006)
+            _bearing(m, .48*q, 1.49, .116)
+        _bearing(m, 0., 2.80, .152)
+        craft.turned(m, (0,0,2.32), (0,0,1), [(0,.089),(.035,.09),(.104,.055),(.175,.045)],
+                     BRONZE, "strap", sides=8)
         # Two half rings with their scarf joints on the vertical centre line.
         for q in (-1, 1):
             path = [(q*.57*math.sin(a), 0, 1.99-.88*math.cos(a)) for a in np.linspace(0, math.pi, 18)]
@@ -793,12 +814,20 @@ def keystone(live=True, oval=False, chip=0):
         return m
     slab(m, TRIM, -.62, -.62, .62, .62, 0, .18, .02, row=band("mould"))
     slab(m, TRIM, -.44, -.44, .44, .44, .18, .62, 0., row=band("wells"))
-    slab(m, TRIM, -.50, -.50, .50, .50, .62, .72, .02, row=band("plain"))
+    slab(m, TRIM, -.60, -.36, .60, .36, .62, .72, .02, row=band("plain"), under=True)
     o = bone(1.0, 1.75, 8)
     for y in (-.20, .20):
+        for side in (-1, 1):
+            _shoe(m, .50*side, y, .72)
         craft.bent(m, [np.array((x, y, .72+z)) for x, z in o[1:]]+[np.array((o[0][0], y, .72))], .05, .06, BRONZE, "strap", up=(0, 1, 0), arris=.006)
     # A cross pin carries the stone even after the light has failed.
-    craft.member(m, (0, -.24, 2.45), (0, .24, 2.45), .065, .065, BRONZE, "bar", arris=.005)
+    _bearing(m, 0., 2.395, .286)
+    for q in (-1, 1):
+        _bearing(m, .445*q, 1.34, .266)
+        for y in (-.20, .20):
+            craft.bent(m, [(.445*q, y, 1.34), (.329*q, y, 1.65),
+                           (.262*q, y, 1.98), (0, y, 2.395)],
+                       .055, .039, SILVER, "worn", up=(0, 1, 0), arris=.006)
     craft.member(m, (0, 0, 1.92), (0, 0, 2.45), .045, .045, BRONZE, "bar", up=(0,1,0), arris=.004)
     slab(m, TRIM, -.195, -.14, .195, .14, 1.92, 2.02, .02, row=band("mould"))
     P = [(-.22, 1.95), (.22, 1.95), (.19, 1.18), (0, .91), (-.185, 1.18)]
@@ -843,10 +872,10 @@ def sluice(open_=.25):
     return m
 
 
-def silt(x0, y0, x1, y1, high, seed=0, edge=.04, base=0.):
+def silt(x0, y0, x1, y1, high, seed=0, edge=.04, base=0., step=.7):
     """A drift of grey silt over a floor or a fen. high(x, y): how deep it lies."""
     m, g = Mesh(), rng(f"silt{seed}")
-    nx, ny = max(2, round((x1-x0)/.7)), max(2, round((y1-y0)/.7))
+    nx, ny = max(2, round((x1-x0)/step)), max(2, round((y1-y0)/step))
     X, Y = np.linspace(x0, x1, nx+1), np.linspace(y0, y1, ny+1)
     P = np.array([[(x, y, high(x, y)+(.05*math.sin(x*2.3)*math.sin(y*1.9) if high(x, y) > .1 else 0)) for y in Y] for x in X])
     C = np.clip(.62+.25*np.clip(P[..., 2]-base, 0, 1.4)+g.uniform(-.06, .06, P.shape[:2]), .3, 1.)
@@ -1277,9 +1306,21 @@ def oak_leaf(w=1.2, h=2.22):
         x = -w/2+(i+.5)*w/n
         craft.member(m, (x, 0, .02), (x, 0, h), w/n-.008, .055, OAK, f"board{i % 4}", up=(0, 1, 0), col=.8+.05*(i % 3), arris=.004)
     for z in (.45, 1.7):
-        craft.member(m, (-w/2+.02, -.035, z), (w/2-.12, -.035, z), .09, .016, BRONZE, "strap", up=(0, 0, 1), arris=0.)
-        craft.member(m, (-w/2+.02, .035, z), (w/2-.02, .035, z), .14, .03, OAK, "board1", up=(0, 0, 1), arris=0.)
-    craft.pin(m, (w/2-.14, -.09, 1.08), (w/2-.14, .09, 1.08), .022, BRONZE, "worn")
+        # Face and return both need fittings. The broad dimension of the
+        # strap must follow the height of the door, not its depth.
+        for side in (-1,1):
+            craft.member(m, (-w/2+.02, side*.04, z), (w*.32, side*.04, z),
+                         .024, .132, BRONZE, "strap", arris=.006, taper=.62)
+            craft.turned(m,(-w/2+.035,side*.045,z),(0,0,1),
+                         [(-.106,.036),(-.072,.047),(.072,.047),(.106,.036)],BRONZE,"bar",8)
+        for x in (-w*.39,-w*.22,.0,w*.22):
+            craft.pin(m,(x,-.051,z),(x,.051,z),.017,SILVER,"worn")
+    x = w/2-.19
+    for sign in (-1,1):
+        craft.turned(m,(x,0,1.14),(0,sign,0),[(.025,.107),(.053,.088),(.058,.043),(.103,.041)],BRONZE,"bar")
+        craft.bent(m,[(x+.09*math.sin(a),sign*.083,1.04+.11*math.cos(a))
+                      for a in np.linspace(0,math.tau,20)],.029,.03,BRONZE,"worn",up=(0,1,0),arris=.006)
+    craft.pin(m,(x,-.101,1.14),(x,.101,1.14),.029,SILVER,"worn")
     m.solid((0, 0, h/2), (w, .1, h))
     return m
 

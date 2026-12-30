@@ -38,6 +38,8 @@ The public art shows the made stone, timbers, vegetation, furniture and fittings
 
 The [proof table](requirements.md#proof-by-scene) links all 28 kit parts to rooms and yards. The six layouts place 62 groups of loose things, with 173 individual item reservations. The seven pairs of doors include both approaches to the river house. The show uses 59 named cameras, of which the first eight per review scene are drawn for the owner’s page.
 
-## Progress
+## Review
 
-Six layouts are built and the twelve study comparisons have been made. The first joint export exposed a light-spacing error and five spots on the causeway edge with no solid underfoot. Both are corrected in source. The new light and fire rows pass, and the new supports pass 1,546 points on the last scene. Finish the second joint export and walks, the independent picture reading and cures, the checks and the export branch.
+The six layouts and twelve comparisons are in the lane. The independent reader’s findings, answers and repairs are in [seen.json](../../../cities/show-ayleid/draft/seen.json). See [the work log](work.md#left-at-90) for the remaining small marks, [viewer notes](viewer.md) for the differences at intake and [water positions](water.json) for the water lane. The four scenes for the page are the theatre, bath, Gemin and the river house.
+
+The source routes test the visible surfaces and their solids separately. They cover about 873 m on foot and 104 m in water including the return dives. The joint checks also test the files written for intake. The last two corrections were the exposed soil beside the library door and the cost of the gravel at the silted gate.

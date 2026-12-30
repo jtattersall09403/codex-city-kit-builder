@@ -24,6 +24,7 @@ def courses(length, height, stratum="books", seed=0, sides=8):
     and the last hard clay is pressed into leaf-shaped seals.
     """
     g = bays.rng(f"under{seed}{stratum}")
+    wear = bays.rng(f"parchment{seed}")
     mat = {"clay":SILT,"books":BOOK,"rolls":WHITE}[stratum]
     faces, maps, tones = [], [], []
     def quad(a, b, c, d, uv, col):
@@ -73,18 +74,24 @@ def courses(length, height, stratum="books", seed=0, sides=8):
                 for i in range(count):
                     cx = x+(i+.5)*(end-x)/count
                     cz = (top+bottom)/2
-                    r = min(high,(end-x)/count)*.49
+                    r = min(high,(end-x)/count)*wear.uniform(.34,.488)
+                    phase = wear.uniform(0,math.tau)
+                    lip = wear.uniform(.023,.092)
+                    skew = wear.uniform(-.22,.24)
                     def curl(a, s, y):
-                        return cx+r*s*math.cos(a), deep+y, cz+r*s*math.sin(a)
-                    for a in np.linspace(0,math.tau,sides+1)[:-1]:
-                        b = a+math.tau/sides
-                        quad(curl(a,.94,.038),curl(b,.94,.038),curl(b,1,0),curl(a,1,0),uv,col)
-                        quad(curl(b,.94,.038),curl(a,.94,.038),curl(a,.52,.035),curl(b,.52,.035),uv,col*.92)
-                        quad(curl(b,.52,.035),curl(a,.52,.035),curl(a,.46,0),curl(b,.46,0),uv,col*.6)
-                    for j in range(sides+2):
-                        a,b = j*math.tau/sides,(j+1)*math.tau/sides
-                        k = .57-j*.039
-                        quad(curl(b,k-.039,.042),curl(a,k,.042),curl(a,k-.076,.042),curl(b,k-.115,.042),uv,col)
+                        a += phase
+                        return cx+r*s*math.cos(a), deep+y, cz+r*s*math.sin(a)*(1-abs(skew))
+                    # Follow a single torn sheet into its own shadow. The
+                    # outside turn overlaps the first and peels off the roll.
+                    n = max(10,sides)
+                    for j in range(n+3):
+                        a,b = j*math.tau/n,(j+1)*math.tau/n
+                        u,v = 1.-.49*j/n,1.-.49*(j+1)/n
+                        back = -.014 if j<n else .004
+                        h = lip*(1.-.42*j/n)
+                        t = h+wear.uniform(-.006,.007)
+                        quad(curl(a,u,h),curl(b,v,t),curl(b,v,back),curl(a,u,back),uv,col*(.67 if j>=n else 1.))
+                        quad(curl(b,v,t),curl(a,u,h),curl(a,u-.102,h-.004),curl(b,v-.102,t-.004),uv,col*1.17)
             elif stratum=="clay":
                 quad(*front,uv,col)
                 cx,cz = (x+end)/2,(top+bottom)/2
@@ -246,6 +253,13 @@ def mason_block(width=1.3, depth=.86, high=.80):
     for i in range(6):
         x = -.51+i*.086
         slab(m,TRIM,x,-b-.024,x+.067,-b+.03,.05,.63-i*.04,.008,row=bays.band('flutes'))
+    # Expose the interrupted moulding on the aisle side of the work.
+    for i in range(9):
+        x = -a+.045+i*.081
+        slab(m,TRIM,x,b-.014,x+.061,b+.044,.06,.64-.018*i,.009,row=bays.band("flutes"))
+    for i in range(5):
+        z = .09+i*.082
+        slab(m,TRIM,-a-.036,-b+.04,-a+.02,b-.03,z,z+.038,.007,row=bays.band("mould"))
     m.solid((0,0,high/2),(width,depth,high))
     return m
 

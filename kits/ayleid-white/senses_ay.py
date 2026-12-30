@@ -38,8 +38,15 @@ def bars(n=7, width=1.94, high=2.12):
     for i,x in enumerate(np.linspace(-width*.41,width*.41,n)):
         top = high-(high-.84)*.69*i/(n-1)
         r = min(.089,.35*width/n)
-        m.lathe(WORN,(x,0,0),[(r*1.3,.34),(r*1.26,.40),(r,.45),(r*.85,top-.075),
-                                 (r*.68,top-.016),(.01,top)],10,.95)
+        m.lathe(WORN,(x,0,0),[(r*1.3,.34),(r*1.26,.40),(r,.45),
+                              (r*.82,top-.15),(r*1.2,top-.024),(r*1.16,top),
+                              (r*.84,top),(r*.53,top-.09),(.001,top-.17)],
+                12,[.58,.9,.75,.84,.97,1.15,.84,.29,.06])
+        # A blind hand can count the pitch at the foot of each bar.
+        for j in range(1+i%3):
+            z = .48+.068*j
+            m.lathe(ORT,(x,0,0),[(r*.94,z),(r*1.23,z+.021),(r*.95,z+.049)],10,.67)
+        slab(m,ORT,x-.048,.087,x+.048,.266,.348,.388,.009,.63)
         m.solid((x,0,(top+.36)/2),(2*r,2*r,top-.36))
     return m
 
@@ -95,5 +102,23 @@ def chest(width=1.3, depth=.81, high=.82):
         for sign in (-1,1):
             craft.member(m,(-a-.03,sign*b,z),(a+.03,sign*b,z),.046,.055,SILVER,"bar",arris=.004,col=.52)
     craft.member(m,(0,b+.027,high*.49),(0,b+.027,high*.93),.16,.04,SILVER,"worn",up=(0,1,0),col=.65)
+    # Hinge knuckles straddle the lid joint. The hasp folds over an
+    # iron staple with a loose drop ring on the visitor's side.
+    for q in (-1,1):
+        x = q*.54*a
+        for i in (-1,0,1):
+            craft.turned(m,(x+i*.073,-b-.03,.735*high),(1,0,0),
+                         [(-.035,.033),(.035,.033)],SILVER,"bar",8,.8)
+        for t in (1.,1/.54):
+            for z in (.18,.54,.85):
+                craft.pin(m,(x*t,-b-.034,z*high),(x*t,b+.034,z*high),
+                          .018,SILVER,"worn")
+        craft.member(m,(q*a,-b+.02,.735*high),(q*a,b-.02,.735*high),
+                     .032,.036,SILVER,"bar",col=.76)
+    craft.turned(m,(0,b+.015,.62*high),(0,1,0),[(0,.06),(.10,.057)],SILVER,"bar")
+    angles = np.linspace(0,math.tau,20)
+    craft.bent(m,[(.085*math.sin(t),b+.092,.62*high-.095+.086*math.cos(t))
+                  for t in angles],.03,.033,SILVER,"worn",up=(0,1,0),arris=.005)
+    craft.pin(m,(0,b,.62*high),(0,b+.115,.62*high),.032,SILVER,"worn")
     m.solid((0,0,.47*high),(width,depth,.94*high))
     return m

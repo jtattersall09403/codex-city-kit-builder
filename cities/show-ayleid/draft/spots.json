@@ -1,0 +1,122 @@
+[
+ {
+  "id": "ayleid/theatre/arrival",
+  "kind": "stand",
+  "at": [
+   525.0,
+   -724.5,
+   322.0
+  ],
+  "metres": [
+   7.5,
+   -10.35,
+   4.6
+  ],
+  "turn": 0.0
+ },
+ {
+  "id": "ayleid/sculptor/arrival",
+  "kind": "stand",
+  "at": [
+   15400.0,
+   -318.367,
+   14.0
+  ],
+  "metres": [
+   220.0,
+   -4.548100000000001,
+   0.2
+  ],
+  "turn": 0.0
+ },
+ {
+  "id": "ayleid/bath/arrival",
+  "kind": "stand",
+  "at": [
+   31572.161,
+   -772.161,
+   38.5
+  ],
+  "metres": [
+   451.0308714285714,
+   -11.030871428571428,
+   0.55
+  ],
+  "turn": 5.4977871
+ },
+ {
+  "id": "ayleid/library/arrival",
+  "kind": "stand",
+  "at": [
+   449.435,
+   14762.42,
+   66.5
+  ],
+  "metres": [
+   6.4205,
+   210.8917142857143,
+   0.95
+  ],
+  "turn": 3.6915927
+ },
+ {
+  "id": "ayleid/library/reading",
+  "kind": "stand",
+  "at": [
+   0.0,
+   15470.0,
+   416.5
+  ],
+  "metres": [
+   0.0,
+   221.0,
+   5.95
+  ],
+  "turn": 0.0
+ },
+ {
+  "id": "ayleid/gemin/arrival",
+  "kind": "stand",
+  "at": [
+   15400.0,
+   15491.0,
+   9.8
+  ],
+  "metres": [
+   220.0,
+   221.3,
+   0.14
+  ],
+  "turn": 0.0
+ },
+ {
+  "id": "ayleid/arches/arrival",
+  "kind": "stand",
+  "at": [
+   30800.0,
+   15131.9,
+   72.1
+  ],
+  "metres": [
+   440.0,
+   216.17,
+   1.03
+  ],
+  "turn": 3.1415927
+ },
+ {
+  "id": "ayleid/arches/loft/arrival",
+  "kind": "stand",
+  "at": [
+   31564.4,
+   15400.0,
+   460.6
+  ],
+  "metres": [
+   450.92,
+   220.0,
+   6.58
+  ],
+  "turn": 1.5707963
+ }
+]

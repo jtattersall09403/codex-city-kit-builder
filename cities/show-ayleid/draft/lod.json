@@ -1,0 +1,297 @@
+{
+ "ARGAyBathCauseway0": {
+  "full": 775,
+  "far": 102,
+  "shapes": 1
+ },
+ "ARGAyBathCauseway1": {
+  "full": 752,
+  "far": 100,
+  "shapes": 1
+ },
+ "ARGAyBathCauseway2": {
+  "full": 758,
+  "far": 100,
+  "shapes": 1
+ },
+ "ARGAyBathColumn0": {
+  "full": 1060,
+  "far": 140,
+  "shapes": 1
+ },
+ "ARGAyBathColumn2": {
+  "full": 1060,
+  "far": 140,
+  "shapes": 1
+ },
+ "ARGAyBathColumn3": {
+  "full": 1060,
+  "far": 140,
+  "shapes": 1
+ },
+ "ARGAyBathColumn5": {
+  "full": 1060,
+  "far": 141,
+  "shapes": 1
+ },
+ "ARGAyBathColumn6": {
+  "full": 1060,
+  "far": 140,
+  "shapes": 1
+ },
+ "ARGAyBathColumn7": {
+  "full": 1060,
+  "far": 140,
+  "shapes": 1
+ },
+ "ARGAyBookSlope": {
+  "full": 2966,
+  "far": 397,
+  "shapes": 1
+ },
+ "ARGAyBrokenShoulder": {
+  "full": 634,
+  "far": 84,
+  "shapes": 1
+ },
+ "ARGAyChimney": {
+  "full": 257,
+  "far": 32,
+  "shapes": 1
+ },
+ "ARGAyCreekWay": {
+  "full": 954,
+  "far": 126,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds0": {
+  "full": 2340,
+  "far": 312,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds1": {
+  "full": 2340,
+  "far": 312,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds11": {
+  "full": 1300,
+  "far": 172,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds2": {
+  "full": 2340,
+  "far": 312,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds3": {
+  "full": 1300,
+  "far": 172,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds4": {
+  "full": 2340,
+  "far": 312,
+  "shapes": 1
+ },
+ "ARGAyGeminBeds5": {
+  "full": 2340,
+  "far": 312,
+  "shapes": 1
+ },
+ "ARGAyGeminLeanA": {
+  "full": 4369,
+  "far": 586,
+  "shapes": 1
+ },
+ "ARGAyGeminLeanB": {
+  "full": 4362,
+  "far": 584,
+  "shapes": 1
+ },
+ "ARGAyGeminThreadsEast0": {
+  "full": 1626,
+  "far": 218,
+  "shapes": 1
+ },
+ "ARGAyGeminThreadsEast1": {
+  "full": 1794,
+  "far": 240,
+  "shapes": 1
+ },
+ "ARGAyGeminThreadsWest0": {
+  "full": 1626,
+  "far": 218,
+  "shapes": 1
+ },
+ "ARGAyGeminThreadsWest1": {
+  "full": 1794,
+  "far": 239,
+  "shapes": 1
+ },
+ "ARGAyHalfDome": {
+  "full": 4660,
+  "far": 624,
+  "shapes": 1
+ },
+ "ARGAyLoft": {
+  "full": 4288,
+  "far": 574,
+  "shapes": 1
+ },
+ "ARGAyLoftRoof": {
+  "full": 1317,
+  "far": 175,
+  "shapes": 1
+ },
+ "ARGAyLoftShutters": {
+  "full": 3607,
+  "far": 276,
+  "shapes": 1
+ },
+ "ARGAyLoftStair": {
+  "full": 1728,
+  "far": 230,
+  "shapes": 1
+ },
+ "ARGAyLoftTiles0": {
+  "full": 2211,
+  "far": 295,
+  "shapes": 1
+ },
+ "ARGAyLoftTiles1": {
+  "full": 2001,
+  "far": 267,
+  "shapes": 1
+ },
+ "ARGAyPages": {
+  "full": 760,
+  "far": 101,
+  "shapes": 1
+ },
+ "ARGAyRiverApron": {
+  "full": 1080,
+  "far": 141,
+  "shapes": 1
+ },
+ "ARGAyRoadPier": {
+  "full": 810,
+  "far": 108,
+  "shapes": 1
+ },
+ "ARGAyRoundFloor121": {
+  "full": 1176,
+  "far": 157,
+  "shapes": 1
+ },
+ "ARGAySeatEnd": {
+  "full": 180,
+  "far": 22,
+  "shapes": 1
+ },
+ "ARGAySeatsBroken0": {
+  "full": 762,
+  "far": 100,
+  "shapes": 1
+ },
+ "ARGAySeatsBroken2": {
+  "full": 531,
+  "far": 70,
+  "shapes": 1
+ },
+ "ARGAySeatsWhole0": {
+  "full": 302,
+  "far": 40,
+  "shapes": 1
+ },
+ "ARGAySeatsWhole1": {
+  "full": 302,
+  "far": 40,
+  "shapes": 1
+ },
+ "ARGAySeatsWorn0Aisle": {
+  "full": 720,
+  "far": 94,
+  "shapes": 1
+ },
+ "ARGAySeatsWorn1": {
+  "full": 480,
+  "far": 61,
+  "shapes": 1
+ },
+ "ARGAySeatsWorn2": {
+  "full": 424,
+  "far": 55,
+  "shapes": 1
+ },
+ "ARGAySeatsWorn2Aisle": {
+  "full": 738,
+  "far": 98,
+  "shapes": 1
+ },
+ "ARGAyShelfCrown": {
+  "full": 1038,
+  "far": 139,
+  "shapes": 1
+ },
+ "ARGAySilt": {
+  "full": 1566,
+  "far": 209,
+  "shapes": 1
+ },
+ "ARGAySleepingSpines0": {
+  "full": 5321,
+  "far": 713,
+  "shapes": 1
+ },
+ "ARGAySleepingSpines1": {
+  "full": 5321,
+  "far": 713,
+  "shapes": 1
+ },
+ "ARGAySleepingSpines2": {
+  "full": 5292,
+  "far": 710,
+  "shapes": 1
+ },
+ "ARGAySlideEast": {
+  "full": 4750,
+  "far": 636,
+  "shapes": 1
+ },
+ "ARGAySlideWest": {
+  "full": 4750,
+  "far": 636,
+  "shapes": 1
+ },
+ "ARGAyStage": {
+  "full": 1392,
+  "far": 186,
+  "shapes": 1
+ },
+ "ARGAyTusk0": {
+  "full": 434,
+  "far": 58,
+  "shapes": 1
+ },
+ "ARGAyTusk1": {
+  "full": 337,
+  "far": 45,
+  "shapes": 1
+ },
+ "ARGAyTuskTall": {
+  "full": 3873,
+  "far": 519,
+  "shapes": 1
+ },
+ "ARGAyYardWay2": {
+  "full": 756,
+  "far": 100,
+  "shapes": 1
+ },
+ "ARGAyYardWay3": {
+  "full": 648,
+  "far": 90,
+  "shapes": 1
+ }
+}
