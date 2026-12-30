@@ -289,7 +289,7 @@ def ledge(P, R, r, z=0., seed=0, gap=None):
     n = max(10, round(TAU*R/1.0))
     A = np.linspace(0, TAU, n+1)
     F = P.fibre
-    for s, c in ((1, .80), (-1, .28)):
+    for s, c in ((1, .50), (-1, .28)):
         k = max(1, round((R-r)/F.tall("reed")))
         G = np.array([[spin(a)*(r+(R+.05-r)*j/k)+Z*(z-(0 if s > 0 else .10)) for a in A] for j in range(k+1)])
         m.grid(F.mat, G, np.array([[(a*R/2, F.v("reed", .06 if j % 2 else .94)) for a in A] for j in range(k+1)]), P.age(.3)*c, True, flip=s > 0)

@@ -233,7 +233,7 @@ def broken(P):
 # ---------------------------------------------------------------------------------------------- rooms
 def tower_hall():
     R, H = TOWER["r"], TOWER["h"]
-    m, ends = W.round_inside(P, **TOWER, doors=(-TAU/4,), windows=((2.4-TAU/4, 2.4), (-1.6-TAU/4, 4.3), (1.2-TAU/4, 5.4)), age=.30, seed=5, hoops=6, bays=12, floor="mat", flood=1.25)
+    m, ends = W.round_inside(P, **TOWER, doors=(-TAU/4,), windows=((2.4-TAU/4, 2.4), (-1.6-TAU/4, 4.3), (1.2-TAU/4, 5.4)), age=.52, seed=5, hoops=6, bays=12, floor="mat", flood=1.25)
     T = W.Turn(R-.24, H-.24, "cone")
     r = Room("TowerHall", "The straw tower", m, (2.7, 2.7), 8.0, "the five families of the rice fields", "hall", "five families keep their seed rice here, and live on its shelves when the river is up", "tower-and-shell")
     r.door("straw-tower", *ends[0], "LeafMat", "out to the silt")
@@ -341,10 +341,13 @@ def shell_room():
     R, w = SHELL["r"]-.24, 1.45
     m.add(F.ledge(P, R, w, 0., 3))
     # what is under the ledge: the wall going down, and the bed with its clams in rows
-    m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=22, col=(.34, .40, .36))
+    m.lathe(P.earth, (0, 0, 0), [(R*.98, -2.7), (R*1.02, -1.4), (R*1.02, -.12)], n=22, col=(.07, .38, .29))
     low = m.parts[P.earth][-1]
     m.parts[P.earth][-1] = tuple(q[:, ::-1]*(-1 if j == 3 else 1) for j, q in enumerate(low))
-    m.poly(P.earth, [W.spin(a)*R-Z*2.65 for a in np.linspace(0, TAU, 20, endpoint=False)], None, (.36, .40, .34))
+    n = 26                                                  # its bed, with the light that the ripples throw on it
+    X, Y = np.meshgrid(np.linspace(-R, R, n+1), np.linspace(-R, R, n+1))
+    k = np.abs(np.sin(X*3.1+1.3*np.sin(Y*2.3))+np.sin(Y*3.7+1.1*np.sin(X*2.9)))
+    m.grid(P.earth, np.stack([X, Y, -2.65+.05*np.sin(X*2)*np.sin(Y*3)], -1), np.stack([X/3, Y/3], -1), (.45+1.3*np.exp(-(k/.22)**2))[..., None]*np.array([.10, .62, .46]), True)
     m.solid((0, 0, -2.85), (2*R, 2*R, .4))
     g = np.random.default_rng(4)
     for y in (-.85, -.3, .25, .8):
@@ -369,6 +372,7 @@ def shell_room():
     r.litter(P, 40, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), g.uniform(1.7, R-.1)), 6, .4)
     for i, a in enumerate((.9, 3.6)):
         r.glow(f"pool-glow{i}", W.spin(a)*.7-Z*.35, (.30, .95, .74), 4., 1.1, "the lagoon's own light, thrown up on the wall")
+    A.weed(m, P, 34, lambda g: W.spin(g.uniform(0, TAU))[:2]*(w-.12)*math.sqrt(g.uniform(.25, 1)), -.54, 12)          # what floats on it, and shows where its surface is
     r.waters.append(dict(id="lagoon", at=[0, 0, -.55], radius=R, colour=[.40, 1.7, 1.2], what="the lagoon, clear and lit by the lamps, open under the wall to a swimmer"))
     m.add(works.ladder(2.3, P.wood, P.fibre), W.spin(.0)*(w-.02)-Z*2.3, TAU/4)
     for i, (q, l) in enumerate(((2.75, 1.5), (.62, 1.5))):

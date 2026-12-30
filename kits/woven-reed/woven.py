@@ -195,17 +195,17 @@ def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thi
         raise ValueError(skin)
 
 
-def rib(m, P, line, r=.07, kind=None, seed=0, age=.2, feet=.25):
+def rib(m, P, line, r=.07, kind=None, seed=0, age=.2, feet=.25, dim=1.):
     """What holds a skin up or down, along a line: a bundle of reed, a bent pole, a bone."""
     kind, L = kind or P.rib, np.asarray(line, float)
     if kind == "reed":
-        cover.bundle(m, L, r, P.fibre, tie=.62 if r < .14 else .46, sides=6 if r < .14 else 10, seed=seed, col=P.age(age)*.92, rope=.012 if r < .14 else .020, row="reed", pinch=.90 if r < .14 else .95)
+        cover.bundle(m, L, r, P.fibre, tie=.62 if r < .14 else .46, sides=6 if r < .14 else 10, seed=seed, col=P.age(age)*.92*dim, rope=.012 if r < .14 else .020, row="reed", pinch=.90 if r < .14 else .95)
     elif kind == "pole":
-        craft.bent(m, L, r*1.5, r*1.5, P.wood, "beam0", up=unit(np.cross(L[-1]-L[0], L[len(L)//2]-L[0])+1e-9), arris=r*.4, col=.86, seed=seed)
+        craft.bent(m, L, r*1.5, r*1.5, P.wood, "beam0", up=unit(np.cross(L[-1]-L[0], L[len(L)//2]-L[0])+1e-9), arris=r*.4, col=.80*dim, seed=seed)
     elif kind == "bone":
         n = len(L)
         R = r*(1.45-.75*np.abs(np.linspace(-1, 1, n))**1.5)
-        cover.bundle(m, L, R, P.skin, tie=.8, sides=7, seed=seed, col=(.92, .88, .78), pinch=.97, row="bone", rope=0)
+        cover.bundle(m, L, R, P.skin, tie=.8, sides=7, seed=seed, col=np.array((.92, .88, .78))*dim, pinch=.97, row="bone", rope=0)
     else:
         raise ValueError(kind)
 
@@ -481,7 +481,7 @@ def _hide_end(m, P, at, line, w, h, look, kind, d, age, seed):
     q = Polygon([(a*(w-.03)+w, b*(h-.03)) for a, b in line]).buffer(0)
     if kind == "door":
         q = q-Polygon([(a+w, b) for a, b in arch(DOOR_W+.06, DOOR_H+.03, 13)]).buffer(0)
-    K.pelts(m, lambda u, t: at(w*(2*u-1), h*t, d), lambda u, t: look, P, seed, age, (1.0, .85), shape=lambda L, H: q)
+    K.pelts(m, lambda u, t: at(w*(2*u-1), h*t, d), lambda u, t: look, P, seed, age, (.72, .62), shape=lambda L, H: q)
 
 
 def lattice(m, P, at, outline, look, age=.2, seed=0, day=(1., .93, .80)):
@@ -612,13 +612,13 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
     big = max(.115, .068*float(np.mean(path.w))) if kind == "reed" else .085 if kind == "pole" else .16
     for i in range(path.bays+1):
         u = min(max(i/path.bays, .012), .988)
-        rib(m, P, hoop(Sf, u, 19), big, kind, seed+i, age)
+        rib(m, P, hoop(Sf, u, 19), big, kind, seed+i, age, dim=.72)
     if purlins:
         Sp, _ = path.skin(sec, -.05)
         for s in ((.16, .29, .42, .58, .71, .84) if not slope else (.3, .55, .8)):
             q = [Sp(u, s) for u in np.linspace(.01, .99, path.bays+1)]
             for a, b in zip(q, q[1:]):
-                works.pole(m, a-unit(b-a)*.08, b+unit(b-a)*.08, .034, P.wood, sides=5, caps=(False, False), seed=seed+int(s*50), col=.78)
+                works.pole(m, a-unit(b-a)*.08, b+unit(b-a)*.08, .034, P.wood, sides=5, caps=(False, False), seed=seed+int(s*50), col=.50)
         for i in range(1, path.bays):                       # tied where they cross, at the height of an eye and over it
             for s in (.16, .29, .71, .84):
                 craft.turns(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .30 if kind == "reed" else .24, .16, 4, .012, P.fibre)
@@ -669,7 +669,7 @@ def ground(m, P, path, floor, seed=0, age=.2, wells=()):
                 q = [a[0]-a[2]*a[3]*k, a[0]+a[2]*a[3]*k, b[0]+b[2]*b[3]*k, b[0]-b[2]*b[3]*k]
                 if Polygon([v[:2] for v in q]).intersects(holes.buffer(.35)):
                     continue
-                cover.skin(m, lambda u, t: q[0]*(1-u)*(1-t)+q[1]*(1-u)*t+q[2]*u*t+q[3]*u*(1-t), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(.1)*g.uniform(.72, .95), seed=seed+i, off=.024+.003*(i % 2))
+                cover.skin(m, lambda u, t: q[0]*(1-u)*(1-t)+q[1]*(1-u)*t+q[2]*u*t+q[3]*u*(1-t), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.024+.003*(i % 2))
         for q in wells:
             m.add(afloat.well(P, seed=seed, age=age), (*q, 0))
         return
@@ -703,7 +703,7 @@ def ground(m, P, path, floor, seed=0, age=.2, wells=()):
         for i in range(path.bays):
             u0, u1 = (i+.04)/path.bays, (i+.96)/path.bays
             k = g.uniform(.50, .62)
-            cover.skin(m, lambda u, t, u0=u0, u1=u1, k=k: X(u0+(u1-u0)*u, .5+(t-.5)*k), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(.1)*g.uniform(.72, .95), seed=seed+i, off=.012+.003*(i % 2))
+            cover.skin(m, lambda u, t, u0=u0, u1=u1, k=k: X(u0+(u1-u0)*u, .5+(t-.5)*k), P.fibre, "mat", (0, 0, 1), wide=1.2, col=P.age(.45)*g.uniform(.50, .72), seed=seed+i, off=.012+.003*(i % 2))
 
 
 def _end_inside(m, P, path, u, kind, look, sec, age, seed, skin="thatch"):
@@ -801,18 +801,18 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     elif skin == "shell":
         cover.skin(m, S, P.fibre, "mat", inn, wide=.62, col=lambda u, t: np.array((.90, .88, .82))*(.95-.42*t)*(1-.5*max(0, 1-t/.16)), seed=seed)
     else:
-        K.bundled(m, S, inn, P, age, seed, flood=flood)
+        K.bundled(m, S, inn, P, age, seed, *((.17, .045) if h > 6 else ()), flood=flood, row="thatch" if h > 6 else "reed")          # a tower's is its own straw, tied as it came
     kindr = ribs or P.rib
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):
         a = d0+(i+.5)*TAU/bays
-        rib(m, P, [T.at(a, t, -.07) for t in np.linspace(0, .97*cut, 13)], big, kindr, seed+i, age)
+        rib(m, P, [T.at(a, t, -.07) for t in np.linspace(0, .97*cut, 13)], big, kindr, seed+i, age, dim=.72)
     for i in range(hoops):
         t = T.height((h-wall)*(i+1)/(hoops+1)*cut)
         A = np.linspace(0, TAU, 2*bays+1)
         ring = [T.at(a, t, -.06) for a in A]
         for p, q in zip(ring, ring[1:]):
-            works.pole(m, p-unit(q-p)*.03, q+unit(q-p)*.03, .032, P.wood, sides=5, caps=(False, False), seed=seed+i, col=.8)
+            works.pole(m, p-unit(q-p)*.03, q+unit(q-p)*.03, .032, P.wood, sides=5, caps=(False, False), seed=seed+i, col=.50)
         for k in range(bays):
             if i < 2:
                 a = d0+(k+.5)*TAU/bays
@@ -862,7 +862,7 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
         X = np.sqrt(np.maximum(0, R*R-np.clip(Y, -R, R)**2))
         va, vb = P.fibre.v("mat", .04), P.fibre.v("mat", .96)
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in (-1, 0, 1)] for x, y in zip(X, Y)])
-        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in (-1, 0, 1)] for x, y in zip(X, Y)]), P.age(age)*(.92-.08*(i % 2)), True)
+        m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in (-1, 0, 1)] for x, y in zip(X, Y)]), P.age(age+.2)*(.70-.08*(i % 2)), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
 
 

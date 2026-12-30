@@ -131,12 +131,12 @@ def build():
             sc.plants.append(dict(id=f"near{j}-{i}", kind="reed", at=[*map(float, q), max(float(shore(*q)), -.9)], tall=round(float(g.uniform(1.9, 2.9)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
     # the near water: reed up to the eye, lilies, and the marsh's own trees far out
     sc.stand([(-15.5, -25.5, 1.5, 34), (-3.0, -26.5, 1.3, 26), (1.8, -23.0, .9, 12), (-22., -21., 2.4, 26), (-14., 27.5, 1.5, 26), (-2., 27.8, 1.2, 18), (33., 14., 1.6, 26), (32., 2.2, 1.2, 16), (13.5, -17.5, 1.6, 20), (-11.5, 13.5, 1.4, 18)], 5, clear=((-9, -24, 1.5), (-8, 26, 1.5), (36, 8, 1.8)))
-    sc.drift([(-11.2, -20.2, .3), (-5.0, -21.6, 1.7), (-13.5, 18.6, .9), (-3.2, 21.0, 2.4), (28.6, 5.4, .4), (30.4, 11.4, 2.), (10.6, -16.2, 1.2), (-16.6, 1.0, 1.4)], P, 3)
+    sc.drift([(-7.2, -19.2, .3), (-3.6, -18.4, 1.9), (-10.4, -18.6, 2.6), (-5.0, -21.6, 1.7), (-13.5, 18.6, .9), (-3.2, 21.0, 2.4), (28.6, 5.4, .4), (30.4, 11.4, 2.), (10.6, -16.2, 1.2), (-16.6, 1.0, 1.4)], P, 3)
     for i, (a, b, k) in enumerate((((7.4, 3.6, DECK+2.6), (3.0, 7.4, DECK+2.2), "cloth"), ((15.1, -5.2, DECK+2.1), (17.2, -3.9, DECK+2.3), "bell"))):
         sc.put(f"Line{i}", L_.line(mesh.Mesh(), P, a, b, k, 4+i), (0, 0, 0), 0., "washing on a line" if i == 0 else "clay bells on a line")
     sc.put("LinePost", post(P), (3.0, 7.4, DECK), 0., "a pole for a line")
     sc.put("LinePost", None, (15.1, -5.2, DECK), 1.)
-    sc.frame(((-9, -24), (3, 0)), ((-8, 26), (4, 0)), ((36, 8), (8, 1)))
+    sc.frame(((-9, -24), (3, 0)), ((-8, 26), (4, 0)), ((36, 8), (8, 1)), n=20)
     sc.far(islets(13, 46, 64, 4), 4, trees=3.6)
     sc.rooms = [moot_room(), home_room()]
     sc.outlines = dict(main=main, home=home+ho[:2], cook=cook+co[:2])
@@ -188,7 +188,7 @@ def moot_room():
     r.door("moot-hall", (0, -5.90), -TAU/4, "LeafMat", "out to the island")
     hy = -12*(.5-.4167)
     r.add(F.hearth(P, .74, 5), (0, hy, 0), .5)
-    r.fires.append(dict(id="hearth", kind="hearth", at=[0, r3([hy])[0], .22], width=.90, light=True, fixture="built in"))
+    r.fires.append(dict(id="hearth", kind="cook", at=[0, r3([hy])[0], .22], width=.90, light=True, fixture="built in"))
     for i, (x, y, l) in enumerate(((-1.86, -2.4, 2.2), (-1.86, .5, 2.2), (1.86, -2.4, 2.2), (1.86, .5, 2.2))):
         r.add(F.log_seat(P, l, .21, 11+i), (x, y, 0), TAU/4 if x > 0 else -TAU/4, id=f"bench{i+1}")
     r.add(F.low_table(P, 1.5, .62, .34, 3), (-1.12, -4.35, 0), .12, id="fish-table")

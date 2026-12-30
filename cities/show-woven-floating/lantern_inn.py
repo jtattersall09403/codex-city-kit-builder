@@ -317,8 +317,9 @@ def hull_store():
     r.goods("stock2", dict(on="shelf2"), "stores", ITEMS["smuggled"], "bottles with no mark, a good bowl and a small red stone", "full")
     for i, (n, x, s, why) in enumerate((("stack of small casks", -2.9, 1, "rice wine"), ("wide barrel stand", 2.55, 1, "lamp oil"), ("tied sack", -2.9, -1, "rice"), ("stack of jars", 3.0, -1, "empty jars"), ("deep basket", -2.05, -1, "dried fish"), ("crate", 1.95, -1, "not hers, and she does not ask"))):
         r.by_wall(f"store{i+1}", n, s*TAU/4, why, start=(x, 0), skip=.2)
-    r.lamp(F.lamp(P, "rope", .40, 3), (-1.0, .2, 2.38), 0., "lamp1")
-    r.lamp(F.lamp(P, "rope", .40, 5), (2.2, .2, 2.38), 0., "lamp2")
+    r.lamp(F.lamp(P, "rope", .40, 3, .6), (-.55, 1.05, 2.36), 0., "lamp1")
+    r.lamp(F.lamp(P, "rope", .40, 5, .6), (3.0, -.35, 2.30), 0., "lamp2")
+    r.lamp(F.lamp(P, "rope", .30, 6, .5), (-2.5, -1.35, 2.02), 0., "lamp3")
     r.left = [dict(id="way", at="zone:A", why="casks are rolled down the middle")]
     r.gives = [dict(kind="treasure", what="smugglers' silver and moon sugar behind the painted heron", new=True)]
     return r

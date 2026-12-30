@@ -28,4 +28,4 @@ m = A.ground(P, isle, wells=[(5.6, -5.6)], horns=[1, 8, 14], age=.22)        # w
 
 **Left for a place**: the carved oars of Lujei Ferry, the half houses of Hixinoag, Uluo's channel banks, the Hist (always the held tree) and its pool of sap.
 
-Water lilies round a raft are rows of the kind `lily` in `plants.json`, at the water's level. The preview cannot draw them, so the show has none.
+**The water's edge.** `ground` and round rafts trail frayed reed and weed by themselves (`fray`). `pads` is a drift of lily leaves and duckweed, 14 triangles a leaf; a place that has the game's held lilies lays those as rows of the kind `lily` instead. In the show `Scene.frame` stands reed at both edges of a view and `Scene.far` puts tree islets in the distance: scenery for the pictures, never part of the kit.

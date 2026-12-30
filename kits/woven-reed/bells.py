@@ -92,15 +92,15 @@ def bell_inside(P, r=2.1, h=2.7, seed=0, door=0., foot="shut", hatch=None, secon
     rad = lambda z: float(np.interp(z/H, [_prof(t)[1] for t in np.linspace(0, 1, 60)], [_prof(t)[0]*R for t in np.linspace(0, 1, 60)]))
     import skins as K
     W = lambda u, t: spin(u*TAU)*_prof(t)[0]*(R-.03)+Z*_prof(t)[1]*(H-.03)
-    K.band(m, W, lambda u, t: -spin(u*TAU)-Z*.4, P, .425, .535, seed, tones=[np.asarray(c)*.92 for c in P.paints[:-1]] if P.paints else None)
+    K.band(m, W, lambda u, t: -spin(u*TAU)-Z*.4, P, .425, .535, seed, tones=[np.asarray(c)*.72 for c in P.paints[:-1]] if P.paints else None)
     for t, q in ((.408, .050), (.553, .040)):               # two ribs of clay, one either side of the paint
-        cover.bundle(m, [W(u, t)-spin(u*TAU)*.01 for u in np.linspace(0, 1, 33)], q, craft.Stock(P.earth, dict(all=(.1, .3)), 3.), tie=9, sides=7, row="all", col=(1.0, .82, .66), rope=0, pinch=.97)
+        cover.bundle(m, [W(u, t)-spin(u*TAU)*.01 for u in np.linspace(0, 1, 33)], q, craft.Stock(P.earth, dict(all=(.1, .3)), 3.), tie=.36, sides=7, row="all", col=(1.0, .82, .66), rope=0, pinch=.97)
     g = np.random.default_rng(seed+8)
-    for i in range(7):                                      # where it cracked, and was run full of sap
+    for i in range(4):                                      # where it cracked, and was run full of sap
         a, t = g.uniform(0, 1), g.uniform(.06, .22)
         q = [(a, t)]
         for _ in range(int(g.integers(4, 8))):
-            a, t = a+g.normal(0, .012), t+g.uniform(.02, .055)
+            a, t = a+g.normal(0, .004), t+g.uniform(.02, .055)
             q.append((a, t))
         for (a0, t0), (a1, t1) in zip(q, q[1:]):
             for d0, d1, c in ((-.0013, 0, (.20, .08, .02)), (0, .0013, (.40, .17, .04))):

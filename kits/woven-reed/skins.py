@@ -39,7 +39,7 @@ def smoked(z, top, k=.5):
     return 1-k*min(1., max(0., z/top-.45)/.55)**1.3
 
 
-def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0.):
+def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0., row="reed"):
     """flood: how high the river comes each year; below it the reed is grey with dried mud, and a brown line is left along it.
     mirror: the surface runs from foot to foot over a roof, so both its ends are damp."""
     F, g = P.fibre, np.random.default_rng(seed+5)
@@ -57,15 +57,15 @@ def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=
         up = np.array(sorted([*[q for q in up if abs(q-y) > .12], y-.07, y-.01, y+.05]))
     ts, us = np.interp(up, b, T), np.interp(np.linspace(0, a[-1], n+1), a, U)
     H = top or max(float(np.asarray(S(.5, t), float)[2]) for t in (.5, 1.))
-    va, vb = F.v("reed", .03), F.v("reed", .97)
-    half = min(1., wide/F.tall("reed"))
+    va, vb = F.v(row, .03), F.v(row, .97)
+    half = min(1., wide/F.tall(row))
     X = np.array([0., .26, .74, 1.])
     D, C = np.array([0., .92, .92, 0.]), np.array([.30, .98, .90, .30])
     for i in range(n):
         q = us[i]+(us[i+1]-us[i])*X
         k = proud*g.uniform(.75, 1.25)
         r = g.random()
-        tone = P.age(max(0, age-.3) if r < .10 else min(1, age+.28) if r > .84 else age)*g.uniform(.62, .98)*V(.94, .86, .78)
+        tone = P.age(max(0, age-.3) if r < .10 else min(1, age+.28) if r > .84 else age)*g.uniform(.62, .98)*(V(.94, .86, .78) if row == "reed" else V(.82, .60, .40))
         W = [[np.asarray(S(u, t), float)+np.asarray(out(us[i]*.5+us[i+1]*.5, t), float)*(k*d*(1-.16*(j % 2))) for u, d in zip(q, D)] for j, t in enumerate(ts)]
         c = [[tone*e*((wet(p[2]-foot, p[0], p[1]) if damp else 1.)*smoked(p[2]-foot, H, soot)) for p, e in zip(row, C)] for row in W]
         if flood:
@@ -184,7 +184,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
             done.add(key)
             f = (r-p)/np.linalg.norm(r-p)
             c = V(-f[1], f[0])*g.uniform(.036, .055)+f*g.uniform(-.012, .012)
-            a, b, w = p-c, p+c, f*.0075
+            a, b, w = p-c, p+c, f*.0095
             n = unit(np.asarray(way(*p), float))
             E = [np.asarray(at(*v), float)+n*(lap+.012) for v in (a-w, a+w, b+w, b-w)]
             M = np.asarray(at(*p), float)+n*(lap+.030)
@@ -195,7 +195,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
     return m
 
 
-HIDES = ((.50, .33, .20), (.36, .21, .12), (.24, .14, .08), (.58, .42, .28), (.33, .23, .16), (.42, .24, .12), (.19, .12, .08))
+HIDES = ((.46, .29, .17), (.30, .17, .09), (.17, .10, .06), (.60, .44, .30), (.27, .19, .13), (.40, .20, .09), (.13, .085, .06))
 
 
 def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=None, foot=0., bays=0, stitch=.13, damp=True, sag=.07, cell=.34):
@@ -215,7 +215,7 @@ def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=Non
     return sewn(m, P, at, way, q, c, seed, cell, stitch, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
 
 
-def planks(m, S, out, P, seed=0, wide=.27, tone=.30, long=1.6, foot=0., slime=True):
+def planks(m, S, out, P, seed=0, wide=.27, tone=.17, long=1.6, foot=0., slime=True):
     """Strakes along u, each lapping the one below it a finger's breadth, tar in the seams, green where the bilge has stood."""
     st, g = P.wood, np.random.default_rng(seed+21)
     U, a, T, b = _measure(S, .3)
@@ -262,9 +262,9 @@ def band(m, S, out, P, t0, t1, seed=0, n=None, tones=None, off=.012, plain=False
         put([(x0, .87), ((x0+x1)/2, .66), (x1, .87)], C[(i % 2)*3 % len(C)], .004)
         if not plain:
             k = ("fish", "reader", "fish", "heron", "boat", "fish")[(i+seed) % 6]
-            s, c = H*.72, (x0+x1)/2+(x1-x0)/2
+            s, c = H*.58, (x0+x1)/2+(x1-x0)/2
             for q in BEASTS[k]:
-                q = [(c+x*s*(1 if i % 4 < 2 else -1), .5+y*.72) for x, y in q]
+                q = [(c+x*s*(1 if i % 4 < 2 else -1), .5+y*.52) for x, y in q]
                 q = Polygon(q).buffer(0)
                 if q.geom_type == "Polygon":
                     put(list(q.exterior.coords)[:-1], dark, .008)

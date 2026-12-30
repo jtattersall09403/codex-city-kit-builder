@@ -17,11 +17,21 @@
 
 - **Two sittings of a cold reader.** The first called 22 of 38 pictures broken, most for one cause: a square pane behind an oval frame. It was cured in `woven.window` and with it every house. The second called 6 broken and the third 1. What each said, and its cure, is in `draft/seen.json`.
 - **Sedge walls are tied sheaves with rails now.** Leaning cards read as cards from every distance.
-- **No water lilies in the show.** Plants are rows and never models of ours, and the preview has no lily: it drew a tuft of fern in mid-air. A place adds rows of the kind `lily` at the water's level.
+- **Lily leaves are a piece of ours** (`afloat.pads`), because every study has growth up to the eye and the preview draws no lily. A place with the held ones uses those.
 - **Stripes of day in the riders' hall are gone.** Three readers took them for holes, so a player would.
-- **The export's own `Finished` is not written.** Ten rooms and four scenes have no study, and the three studies that exist are not yet equalled.
+## The second session, with the Fal tools
+
+30 December 2026.
+
+- **Fourteen studies, all kept at the first try, 0.78 dollars.** Price, prompt and judgement of each: [studies](studies/README.md). Our own picture was the reference each time, so what differs is what was missing.
+- **The first look at them said one thing of every room:** our walls were flat sheets and nobody lived there. So the cure went into the kit and not into the rooms: `skins.py` gives walls depth, damp and smoke, `lived.py` holds bedding, gear, catch, nets and litter.
+- **The hull store became a hull.** It had been a reed room with another name.
+- **The leviathan's skull and neck** now join the house beside its door, and great ribs stand outside it, so that it reads as a beast before it reads as a house.
+- **The second mouth in the bell is lashed shut,** as Icalca's record says, where the study drew an open stair.
+- **The riders' wall has reed between the rafts.** Raft against raft all round was too loud to see a mask on.
+- **No loose thing was modelled:** bow, quiver, boots and spears in the studies are the game's own and lie as goods.
 
 ## Left at 90
 
-- The mat's lozenge is on many walls; a second weave would need a second sheet.
+- The mat's lozenge is still on many walls inside; outside, `wicker` has taken its place on the basket hall.
 - The bank's slits cannot be seen from the river, which the place asks for, and hardly from near.

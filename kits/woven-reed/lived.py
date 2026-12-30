@@ -17,7 +17,7 @@ from lite.mesh import Mesh
 
 unit, TAU = craft.unit, math.tau
 Z = np.array([0, 0, 1.])
-CLOTHS = dict(teal=(.30, .52, 1.05), red=(.95, .34, .22), ochre=(1.15, .72, .30), bark=(.72, .62, .50))      # dyes over one plain cloth: indigo, madder, bark, and undyed
+CLOTHS = dict(teal=(.17, .34, 1.15), red=(.62, .20, .20), ochre=(.95, .60, .30), bark=(.52, .48, .56))      # dyes over one plain cloth: indigo, madder, bark, and undyed
 
 
 def V(*q): return np.array(q, float)
@@ -31,10 +31,10 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.24, tone
     m, g = Mesh(), np.random.default_rng(seed)
     f = g.uniform(0, TAU, 4)
     x1, x0 = l/2-.05, l/2-.05-l*long
-    n, k = 13, 11
+    n, k = 17, 17
     run = w-.10+over
     G, C, UV = [], [], []
-    va, vb = P.cloth.v("bark", .05), P.cloth.v("bark", .80)
+    va, vb = P.fibre.v("cane", .06), P.fibre.v("cane", .94)
     c = np.asarray(tone if tone is not None else CLOTHS[row])
     for j in range(k):
         s = run*j/(k-1)
@@ -43,19 +43,20 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.24, tone
             t = i/(n-1)
             x = x0+(x1-x0)*t+.10*math.sin(3*s/run+f[0])*(1-t)**2-(.05*t*math.sin(5*s+f[2]))
             push = (1-t)**3                                  # the folds at its head
-            y, z = w/2-.06-s, h+.058+.020*math.sin(9*t+f[1]+4*s)+.055*push*(1+math.sin(11*s+f[3]))+.018*math.sin(6*s+7*t)
+            y, z = w/2-.06-s, h+.082+.020*math.sin(9*t+f[1]+4*s)+.055*push*(1+math.sin(11*s+f[3]))+.018*math.sin(6*s+7*t)
             if y < -w/2-.02:
                 d = -w/2-.02-y
                 y, z = -w/2-.045-.03*math.sin(8*t+f[0])*min(1, d/.1)-.012, z-d*(1+.25*math.sin(5*t+f[1]))
             r.append(V(x, y, z))
             fold = .72+.30*math.sin(9*t+f[1]+4*s+.9)*.5+.18*math.sin(11*s+f[3])*push+.14
-            cc.append(c*fold*(.80 if y < -w/2 else 1.))
-            uv.append(((x-x0)*.62+f[0], va+(vb-va)*s/run))
+            edge = j in (1, 3) or j == k-2 or i in (1, n-2)          # undyed bands near its hem
+            cc.append((c*.35+V(.62, .52, .40)*.75 if edge else c*(.86+.10*math.sin(j*2.1)))*fold*(.80 if y < -w/2 else 1.))
+            uv.append(((x-x0)/P.fibre.metres+f[0], va+(vb-va)*abs((s/P.fibre.tall('cane')) % 2-1)))
         G.append(r), C.append(cc), UV.append(uv)
     G = np.array(G)
     up = np.cross(G[2, 3]-G[2, 2], G[3, 2]-G[2, 2])[2] > 0
-    m.grid(P.cloth.mat, G, np.array(UV), np.array(C), True, flip=not up)
-    m.grid(P.cloth.mat, G-Z*.006, np.array(UV), np.array(C)*.45, True, flip=up)
+    m.grid(P.fibre.mat, G, np.array(UV), np.array(C), True, flip=not up)
+    m.grid(P.fibre.mat, G+np.where(G[..., 1:2] < -w/2-.03, V(0, .010, 0), -Z*.010), np.array(UV), np.array(C)*.45, True, flip=up)
     return m
 
 
@@ -73,7 +74,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None):
     import skins as K
     way = way or (lambda x, y: Z)
     K.sewn(m, P, at, way, [Polygon(skin_outline(w, l, seed)).buffer(0)], [np.asarray(tone, float)*.62], seed, .22, 0, .55, .012,
-           col=lambda x, y, p: .60+.55*min(1, (abs(x)/(w*.32))**1.5)*(1 if abs(y) < l*.4 else .8))
+           col=lambda x, y, p: .34+.80*min(1, (abs(x+.02*math.sin(y*23))/(w*.34))**1.3)*(.86+.22*math.sin(x*41+y*9)*math.sin(y*33))*(1 if abs(y) < l*.4 else .8))
     return m
 
 
@@ -113,7 +114,7 @@ def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150):
     g = np.random.default_rng(seed)
     A = np.linspace(0, TAU, 49)
     G = np.array([[T.at(a, T.height(z), off-d-.008*math.sin(9*a+3*z)) for a in A] for z, d in ((z0-.03, 0), (z0, .035), ((z0+z1)/2, .045), (z1, .035), (z1+.03, 0))])
-    c = np.array([[V(.40, .26, .17)*k*(.85+.2*math.sin(5*a)) for a in A] for k in (.4, .9, 1.05, .95, .5)])
+    c = np.array([[V(.24, .175, .13)*k*(.85+.2*math.sin(5*a)) for a in A] for k in (.4, .9, 1.05, .95, .5)])
     m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
     st = P.skin
     for i in range(n):
@@ -170,13 +171,13 @@ def _strip(m, P, at, seed=0, row="red"):
     g = np.random.default_rng(seed)
     w, h = g.uniform(.30, .42), g.uniform(.55, .85)
     F = lambda s, y: np.array([[at+V((u-.5)*w*(.55+.45*t), y-.03-.03*math.sin(u*9+seed)*(1-.3*t), -h*t+.03*math.sin(u*5+seed)*t) for u in np.linspace(0, 1, 6)] for t in np.linspace(0, 1, 5)])
-    UV = np.array([[(u*w, P.cloth.v("bark", .05+.74*t)) for u in np.linspace(0, 1, 6)] for t in np.linspace(0, 1, 5)])
+    UV = np.array([[(u*w/P.fibre.metres, P.fibre.v("cane", .06+.88*abs((t*h/P.fibre.tall("cane")) % 2-1))) for u in np.linspace(0, 1, 6)] for t in np.linspace(0, 1, 5)])
     c = np.asarray(CLOTHS[row])
     for y, k in ((0, .5), (-.008, 1.)):
         G = F(0, y)
         C = np.array([[c*k*(.75+.35*math.sin(u*9+seed+1)) for u in np.linspace(0, 1, 6)] for _ in range(5)])
         want = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[1] > 0
-        m.grid(P.cloth.mat, G, UV, C, True, flip=bool(want) if y < 0 else not want)
+        m.grid(P.fibre.mat, G, UV, C, True, flip=bool(want) if y < 0 else not want)
 
 
 def pegs(P, l=1.8, what=("coil", "bag", "teeth"), seed=0):
@@ -505,7 +506,7 @@ def clams(P, depth=1.2, n=3, seed=0):
     for i in range(n):
         z = -depth*(i+1)/n
         q = wares.basket("shell", P.fibre, P.goods, r=.17, h=.17, ears=False, seed=seed+i)
-        m.add(q, (0, 0, z), i*1.3)
+        m.add(q, (0, 0, z), i*1.3, tint=.22)
         for a in np.arange(3)*TAU/3:
             craft.rope(m, [V(0, 0, z+.42), spin(a)*.16+Z*(z+.17)], .008, P.fibre, sides=3, col=.7, tail=False)
     return m

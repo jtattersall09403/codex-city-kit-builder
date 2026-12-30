@@ -32,6 +32,7 @@ class Hide:
     paint: tuple = (44, 30, 24)         # what the figures are drawn with
     lamp: tuple = (255, 168, 78)        # the light that comes through
     seed: int = 1
+    power: float = 1.                   # `panels` only: how bright the lamp behind them is
     sewn: float = 0.                    # `panels` only: how many hides are sewn into the height of one panel, 0 for one hide a panel
 
 
@@ -221,6 +222,6 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(n, n))).clip(.10, 1.2)*(1-.93*M)*(1-.90*seam)*(1-.60*rim)*each
     y = (np.arange(n) % t)/t
     glow = lin(look.lamp)*(through*((.55, .30)[look.sewn > 0]+(.45, .78)[look.sewn > 0]*np.sin(math.pi*(.12+.80*y))**(1., 1.4)[look.sewn > 0])[:, None])[..., None]
-    glow = glow*np.stack([np.ones_like(through), .72+.28*through.clip(0, 1), .45+.55*through.clip(0, 1)], -1)
+    glow = look.power*glow*np.stack([np.ones_like(through), .72+.28*through.clip(0, 1), .45+.55*through.clip(0, 1)], -1)
     q = develop(c.clip(0, 1), h+.0008*M, np.full((n, n), .2, 'f4'), 2., 'plaster', .8)
     return *q, 2., None, glow.clip(0, 1).astype('f4')

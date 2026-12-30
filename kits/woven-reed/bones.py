@@ -50,11 +50,13 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
     m, g = Mesh(), np.random.default_rng(seed)
     # half widths and heights along its length, back to snout
     T = np.array([0, .10, .22, .36, .50, .66, .82, .94, 1.])
-    W = np.array([.20, .29, .34, .30, .215, .165, .150, .135, .04])*l
-    H = np.array([.16, .235, .255, .225, .150, .110, .098, .080, .03])*l
-    n = 14
+    W = np.array([.17, .27, .33, .29, .200, .150, .140, .135, .04])*l
+    H = np.array([.15, .235, .265, .235, .165, .125, .112, .092, .03])*l
+    n = 26
+    hump = lambda x, c, w: math.exp(-((x-c)/w)**2)
+    hole = lambda x, c, w: math.exp(-((x-c)/w)**4)
     for low in (False, True):
-        t = T if not low else np.array([.08, .2, .36, .5, .66, .82, .94, 1.])
+        t = np.linspace(0, 1, 30) if not low else np.linspace(.08, 1, 13)
         w = np.interp(t, T, W)*(1. if not low else .86)
         h = np.interp(t, T, H)*(1. if not low else .40)
         rows, uv, col = [], [], []
@@ -67,21 +69,25 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
                 a = math.pi*j/n
                 c, s = math.cos(a), math.sin(a)
                 k = math.copysign(abs(c)**.8, c)
-                z = s**.85*h[i]
+                e = abs(c)
+                z, o, dark = s**.85*h[i], 0., .9+.10*math.sin(q*30+j)*math.sin(j*1.7)
                 if not low:
-                    brow = math.exp(-((q-.30)/.06)**2)*math.exp(-((abs(c)-.62)/.22)**2)
-                    eye = math.exp(-((q-.40)/.055)**2)*math.exp(-((abs(c)-.80)/.20)**2)
-                    z += (.055*brow-.02*eye)*l
-                    k *= 1-.34*eye+.06*brow
-                    nose = math.exp(-((q-.90)/.035)**2)*math.exp(-((abs(c)-.45)/.2)**2)
-                    z -= .03*nose*l
-                    dark = 1-.80*eye-.6*nose
+                    z += l*(.060*hump(q, .27, .06)*hump(e, .66, .20)+.030*hump(q, .55, .20)*hump(e, .0, .16)+.022*hump(q, .93, .04)*hump(e, .30, .22))          # brow, the ridge of its nose, the lip
+                    eye = hole(q, .375, .058)*hole(e, .80, .155)                     # the sockets, and a window behind and before each
+                    back, fore = hole(q, .165, .050)*hole(e, .84, .13), hole(q, .555, .060)*hole(e, .84, .11)
+                    nose = hole(q, .895, .030)*hole(e, .42, .16)
+                    pit = max(eye, .9*back, .8*fore, .85*nose)
+                    o = -.30*eye-.22*back-.16*fore
+                    z -= l*(.040*eye+.030*nose+.02*back)
+                    k *= 1+.10*hump(q, .27, .05)*hump(e, .8, .25)+.12*hump(q, .40, .10)*hump(e, 1., .10)          # brow and cheek stand out
+                    dark *= 1-.95*pit
+                    dark *= .80+.20*abs(math.sin(q*13+2*math.sin(j*.9)))**.4*(1 if e > .1 else .9)          # old cracks
                 else:
-                    z, dark = -s**.9*h[i], .85
-                ring.append(V(k*w[i], y, base+z))
-                col.append(BONE*dark*(.92+.08*math.sin(q*30+j)))
+                    z, dark = -s**.9*h[i], .85*dark
+                ring.append(V(k*w[i]*(1+o), y, base+z))
+                col.append(BONE*V(1., .93, .80)*.80*dark*(.62+.38*min(1, (z+.02*l)/(.10*l)) if not low else .7))
             rows.append(ring)
-            uv.append([(y/2, P.skin.v("bone", .05+.9*abs((j/5) % 2-1))) for j in range(n+1)])
+            uv.append([(y/2, P.skin.v("bone", .05+.9*abs((j/9) % 2-1))) for j in range(n+1)])
         G = np.array(rows)
         C = np.array(col).reshape(len(t), n+1, 3)
         m.grid(P.skin.mat, G, np.array(uv), C, True, flip=not low)
@@ -92,10 +98,10 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
             for i in range(len(t)-1):
                 q = [G[i, j], G[i+1, j], inner[i+1, j], inner[i, j]]
                 craft._quad(m, P.skin.mat, q, [(i*.1, P.skin.v("bone", .2)), (i*.1+.1, P.skin.v("bone", .2)), (i*.1+.1, P.skin.v("bone", .3)), (i*.1, P.skin.v("bone", .3))], BONE*.7, [Z*(1 if low else -1)]*4)
-                if teeth and i > 1:
-                    for r in np.linspace(.15, .85, 2 if i < len(t)-2 else 1):
+                if teeth and (i > 11 and i % 2 or low and i > 3):
+                    for r in (.5,):
                         p = G[i, j]*(1-r)+G[i+1, j]*r
-                        d = Z*(1 if low else -1)*l*g.uniform(.045, .085)*(1.3 if i % 2 else 1)
+                        d = Z*(1 if low else -1)*l*g.uniform(.040, .075)*(1.7 if (i//2) % 4 == 1 else .8)
                         cover.bundle(m, [p-d*.3, p+d*.4+V(0, .012*l, 0), p+d+V(0, .0, 0)], [.013*l, .010*l, .001], P.skin, tie=2, sides=5, row="bone", col=(1., .97, .86), rope=0, pinch=1.)
     for s in (-1, 1):                                       # horns swept back from the brow
         b = V(s*.22*l, .24*l, .42*l)

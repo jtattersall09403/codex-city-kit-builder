@@ -427,6 +427,16 @@ def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
     return m
 
 
+def weed(m, P, n, where, z=.014, seed=0):
+    """Duckweed on still water, at the height z. where(g): (x, y)."""
+    g = np.random.default_rng(seed)
+    for i in range(n):
+        c, r = V(*where(g), z), g.uniform(.02, .055)
+        e = [c+spin(q)*r*g.uniform(.7, 1.2) for q in np.linspace(0, TAU, 7)[:-1]]
+        m.poly(P.skin.mat, e, [(p[0]*.5, P.skin.v("hide", .3)) for p in e], V(.16, .34, .09)*g.uniform(.7, 1.3))
+    return m
+
+
 def rows(l, w, at, yaw, key, seed=0, gap=.55, kind="saltrice", high=.7, z=.18):
     """Rows for plants.json over a bed that stands at `at`, turned by yaw."""
     g, out = np.random.default_rng(seed), []

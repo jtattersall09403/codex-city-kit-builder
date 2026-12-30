@@ -51,13 +51,13 @@ def build():
     d0 = np.array([LINE[1][0]-LINE[0][0], LINE[1][1]-LINE[0][1]])/math.dist(LINE[0], LINE[1])
     look = math.atan2(-d0[1], -d0[0])
     # its neck comes down off the ridge beside the door and the head lies on the mud, jaw open: whoever comes in walks past its teeth
-    sk, sa = b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([.75, -2.75, 0]), look-TAU/4-.30
+    sk, sa = b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([-1.0, -3.0, 0]), look-TAU/4-.16
     sk = sk*[1, 1, 0]+[0, 0, g_(sc, *sk[:2])-.10]
     sc.put("Skull", O.skull(P, 3.3, 2, .62), sk, sa, "the leviathan's skull", big=True)
     neck = mesh.Mesh()
     nape = sk+spin(sa) @ np.array([0, .10, .98])
     a0 = top[0]+b
-    k0 = np.array([*(a0[:2]*.55+nape[:2]*.45), 0])+spin(look) @ np.array([-1.2, -.5, 0])
+    k0 = np.array([*(a0[:2]*.55+nape[:2]*.45), 0])+spin(look) @ np.array([-2.6, -1.0, 0])
     line_ = A._smooth([top[1]+b, a0+[0, 0, .05], k0*[1, 1, 0]+[0, 0, 2.55], nape-spin(look) @ np.array([.55, 0, 0])+[0, 0, .35], nape], 4)
     O.spine(neck, P, line_, .21, 6, .40)
     for p_, q_ in zip(line_[::3], line_[3::3]):
@@ -69,6 +69,8 @@ def build():
         u = (i+.02)/6.04
         pt, f_, l_, w_, h_ = path.at(u)
         for s in (-1, 1):
+            if s > 0 and i < 2:                             # the neck comes down here
+                continue
             foot = pt+l_*s*(w_+.85+.12*math.sin(i*2.1+s))
             foot = foot*[1, 1, 0]+b*[1, 1, 0]+[0, 0, g_(sc, *(foot+b)[:2])-.35]
             whole = {(0, 1): .36, (2, -1): .46, (3, 1): .72, (5, -1): .40, (6, 1): .55}.get((i, s), 1.)
@@ -81,7 +83,7 @@ def build():
     X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-6.4, 10.6, ny+1))
     e = np.clip(np.minimum(np.minimum(X+17.5, 12.5-X), np.minimum(Y+6.4, 10.6-Y))/2.2, 0, 1)*np.clip(1.35-np.hypot((X+2.5)/15, (Y-2)/8.5), 0, .35)/.35
     rough = .022*np.sin(X*5.1+Y*1.3)*np.sin(Y*4.3-X*.7)+.014*np.sin(X*11+2*Y)*np.sin(9*Y)
-    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.030*e-.07*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), (np.array([.20, .145, .10])*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
+    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.030*e-.07*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), (np.array([.092, .088, .082])*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
     sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]
@@ -136,7 +138,7 @@ def build():
     sc.put("Weir", D.weir(P, [(13.2, 4.2), (15.4, 5.6), (17.8, 6.2), (20.2, 5.8)], -1.8, .75, 3, broken=.2), (0, 0, 0), 0., "stakes and withies that turn the fish")
     sc.put("Stairs", works_plank(P), (-17.9, -3.4, 0), .35, "a trunk laid to land by")
     sc.lamp("LampPost", F.lamp(P, "post", seed=2), (-12.6, 4.4, g_(sc, -12.6, 4.4)), .8, "lamp-post", what="a gourd lamp on a post")
-    for i, (x, y, r, n) in enumerate(((-11.6, 6.8, 1.0, 12), (-14.6, 6.0, 1.2, 14), (-7.6, 8.6, 1.0, 10), (6.4, 6.6, .9, 10), (-15.6, -2.4, .8, 8), (-10.0, 8.8, 1.2, 12))):
+    for i, (x, y, r, n) in enumerate(((-11.6, 6.8, 1.0, 12), (-14.6, 6.0, 1.2, 14), (-7.6, 8.6, 1.0, 10), (6.4, 6.6, .9, 10), (-10.0, 8.8, 1.2, 12))):
         sc.stand([(x, y, r, n)], 30+i, f"camp{i}", (1.3, 2.2))
     sc.drift([(-19.0, -14.6, .3), (-15.4, -17.0, 1.7), (17.6, 12.8, .9), (14.0, 14.6, 2.4)], P, 3)
     sc.frame(((-20, -20), (-1, -3)), ((21, 16), (2, 1)), n=14)

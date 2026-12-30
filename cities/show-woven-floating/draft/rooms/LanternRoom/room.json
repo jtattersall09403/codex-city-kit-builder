@@ -455,22 +455,6 @@
     1.033
    ],
    "built": false
-  },
-  {
-   "role": "store",
-   "id": "store7-spot",
-   "position": [
-    1.872,
-    3.264,
-    0.0,
-    2.621
-   ],
-   "extent": [
-    0.52,
-    0.454,
-    0.686
-   ],
-   "built": false
   }
  ],
  "spots": [
@@ -642,8 +626,8 @@
   }
  ],
  "cost": {
-  "triangles": 44640,
-  "draws": 8,
+  "triangles": 49024,
+  "draws": 7,
   "placed": 3,
   "models": 2,
   "solids": 134

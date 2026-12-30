@@ -9,7 +9,7 @@
   "leave": "the thatched cone with a finial, and the lamps' paper shades",
   "against": "cities/show-woven-floating/progress/pairs/floating-village.jpg",
   "verdict": "short",
-  "says": "Given with the brief. Round 1 gave the cut island tied rolls, boats and a mast. Still short: the study is ringed by reed beds, rice beds and lily pads right up to the eye, and its deck edge is frayed; ours stands in open water with clean edges"
+  "says": ""
  },
  {
   "of": [
@@ -21,7 +21,7 @@
   "leave": "the bare floor boards",
   "against": "cities/show-woven-floating/progress/pairs/moot-longhouse.jpg",
   "verdict": "short",
-  "says": "Given with the brief. Round 1 doubled the arches, opened the end wall and made the seats single bundles. Round 2 put the smoke hole between two arches. Still short: loose wet reed on the floor, darker and wetter tones low on the walls, smoke in the light, a second thing hung in each bay"
+  "says": ""
  },
  {
   "of": [
@@ -33,6 +33,174 @@
   "leave": "its square trapdoor and its painted board, which belong to other peoples",
   "against": "cities/show-woven-floating/progress/pairs/woven-hall-inside.jpg",
   "verdict": "short",
-  "says": "Given with the brief, and nearest to this room, though it shows reed and not hide. Still short: fewer things hang from the roof, the floor has no worn or wet places, and no day falls in patches"
+  "says": ""
+ },
+ {
+  "of": [
+   "book-bells"
+  ],
+  "picture": "book-bells.jpg",
+  "price": 0.054,
+  "take": "hides sewn and patched, mud splashed up the foot, lines from roof to roof, growth in front and behind",
+  "leave": "the weeping willows, and the haze, which is the hour's and not the kit's",
+  "against": "cities/show-woven-floating/progress/pairs/book-bells.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "TowerRoom"
+  ],
+  "picture": "tower-room.jpg",
+  "price": 0.048,
+  "take": "the high shelf, the drying sheets, scrolls and pots at the desk's foot, paint walked into the mat",
+  "leave": "the ladder standing up out of the hatch: the hatch is a door of ours",
+  "against": "cities/show-woven-floating/progress/pairs/tower-room.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "BellRoom"
+  ],
+  "picture": "bell-room.jpg",
+  "price": 0.073,
+  "take": "coils, the border between two ribs of clay, the second mouth",
+  "leave": "the open stair in the mouth: the place says that this way is lashed shut, so ours is",
+  "against": "cities/show-woven-floating/progress/pairs/bell-room.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "RiderRoom"
+  ],
+  "picture": "rider-room.jpg",
+  "price": 0.057,
+  "take": "rafts of peeling plank with reed between, masks, the trestle and its pots, bedding",
+  "leave": "the ring of round stones about the fire",
+  "against": "cities/show-woven-floating/progress/pairs/rider-room.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "leviathan-camp"
+  ],
+  "picture": "leviathan-camp.jpg",
+  "price": 0.06,
+  "take": "skull, neck, outer ribs, patched hides on wall and end, worked mud",
+  "leave": "puddles, which the game's own ground gives",
+  "against": "cities/show-woven-floating/progress/pairs/leviathan-camp.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "HuntersHutRoom"
+  ],
+  "picture": "hunters-hut.jpg",
+  "price": 0.056,
+  "take": "the rail of gear, the hung catch, pelts on the beds, the little frame, the litter",
+  "leave": "bow and quiver, which are the game's own things and lie as goods",
+  "against": "cities/show-woven-floating/progress/pairs/hunters-hut.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "lantern-inn"
+  ],
+  "picture": "lantern-inn.jpg",
+  "price": 0.056,
+  "take": "sewn panels, darker edges, gear on the raft, growth about it",
+  "leave": "the verdigris: the cap stays dark brass",
+  "against": "cities/show-woven-floating/progress/pairs/lantern-inn.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "LanternRoom"
+  ],
+  "picture": "lantern-room.jpg",
+  "price": 0.049,
+  "take": "bedding, hides between sleepers, drum seats, washing on the rail, gourds over the counter",
+  "leave": "the soup pot on the lamp's own foot",
+  "against": "cities/show-woven-floating/progress/pairs/lantern-room.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "HullStore"
+  ],
+  "picture": "hull-store.jpg",
+  "price": 0.06,
+  "take": "strakes, a loose floor over black water, hides cut as hides, rolls, coils, oars overhead",
+  "leave": "the ladder in the middle: the way up is the door at the end",
+  "against": "cities/show-woven-floating/progress/pairs/hull-store.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "tower-and-shell"
+  ],
+  "picture": "tower-and-shell.jpg",
+  "price": 0.054,
+  "take": "courses of cane in relief, the patch, weed on the shell, nets and creels",
+  "leave": "the second fence in the foreground",
+  "against": "cities/show-woven-floating/progress/pairs/tower-and-shell.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "TowerHall"
+  ],
+  "picture": "tower-hall.jpg",
+  "price": 0.055,
+  "take": "the flood line, blankets and tokens, sheaves, the hung boat, ladders",
+  "leave": "the third shelf ring near the floor, which would leave no way round",
+  "against": "cities/show-woven-floating/progress/pairs/tower-hall.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "BasketRoom"
+  ],
+  "picture": "basket-room.jpg",
+  "price": 0.049,
+  "take": "nets, smoker, hide, blankets, light in the well",
+  "leave": "boots on the table, which are goods",
+  "against": "cities/show-woven-floating/progress/pairs/basket-room.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "ShellRoom"
+  ],
+  "picture": "shell-room.jpg",
+  "price": 0.056,
+  "take": "the pearl band, the lit bed, baskets, ladder, shell heaps",
+  "leave": "the shelf of jars at the left, where the door is",
+  "against": "cities/show-woven-floating/progress/pairs/shell-room.jpg",
+  "verdict": "short",
+  "says": ""
+ },
+ {
+  "of": [
+   "HomeRoom"
+  ],
+  "picture": "home-room.jpg",
+  "price": 0.055,
+  "take": "bedding, shelf, lines, pegs, the new sheaf, litter",
+  "leave": "pillows of cloth: they lay their heads on rolled mats",
+  "against": "cities/show-woven-floating/progress/pairs/home-room.jpg",
+  "verdict": "short",
+  "says": ""
  }
 ]

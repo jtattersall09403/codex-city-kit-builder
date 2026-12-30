@@ -110,12 +110,12 @@ class Scene:
                     continue
                 self.plants.append(dict(id=f"{key}{j}-{i}", kind="reed", at=[*map(float, q), max(float(self.ground(*q)), -.7)], tall=round(float(g.uniform(*tall)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
 
-    def frame(self, *views, n=22, seed=0):
+    def frame(self, *views, n=14, seed=0):
         """Reed at both edges of what somebody sees from the water: (eye, look), each (x, y) in the scene's own metres."""
         for k, (e, l) in enumerate(views):
             a = math.atan2(l[1]-e[1], l[0]-e[0])
             spots = [(e[0]+d*math.cos(a+s*w), e[1]+d*math.sin(a+s*w), r, c) for s in (-1, 1) for w, d, r, c in ((.62, 4.2, .75, n), (.50, 7.5, 1.0, n*2//3), (.60, 12., 1.6, n*2//3))]
-            self.stand(spots, seed+k, f"frame{k}", (1.0, 1.9), clear=((*e, 1.6),))
+            self.stand(spots, seed+k, f"frame{k}", (.9, 1.6), clear=((*e, 1.6),))
 
     def drift(self, spots, P, seed=0):
         """Drifts of lily leaves: (x, y, turn). One model for all of a scene, turned."""

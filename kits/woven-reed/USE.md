@@ -17,16 +17,18 @@ room = W.run_inside(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windo
 | --- | --- | --- |
 | Long house | `W.run`, `run_inside` | a path; a width and a height, or one a point; section `round`, `loaf`, `ogive`, `slope` (one side: a bank, a lean-to); ends `door`, `wall`, `open` |
 | Round house | `W.round_`, `round_inside` | foot radius, height, profile `dome`, `hump`, `cone`, `basket`, `quill`, `lantern`; a lean; a door at each angle |
-| Skin of either | `skin=` | `thatch`, `woven` (two tones), `painted`, `hide`, `lit` (figures, a lamp behind), `shell`, `turf`, `reed`, `none` |
+| Skin of either | `skin=` | `thatch`, `woven` (mats in two tones), `wicker` (courses of cane in relief, with a mended patch), `painted` (hides sewn and patched), `hide` (many hides, stitched), `lit` (figures, a lamp behind), `shell`, `turf`, `reed` (bundles), `plank` (a hull), `none` |
+| The same skins on a surface of your own | `skins.bundled`, `wicker`, `pelts`, `planks`, `band` | any `S(u, t)`; they darken at a damp foot and a smoked roof by themselves; `flood=` draws the river's line |
 | What holds it | `ribs=` | `reed` (bundles), `pole`, `bone` |
 | Door, window, smoke hole, tops | `W.leaf`, `mouth`, `window`, `smoke_cap`, `finial`, `vane`, `token` | one door size fits every house |
 | Legs | `W.stakes` | an outline, the floor's height and the mud's |
 | Built furniture | `F.hearth`, `berth`, `bench`, `low_table`, `counter`, `hung_shelf`, `round_shelf`, `old_books`, `round_desk`, `hammock`, `curtain` | each gives back the tops where goods lie |
 | Up a round wall | `F.ring_shelf`, `round_stair`, `ledge` | the wall's own radius at a height |
+| What makes it somebody's | `lived.blanket`, `pegs`, `line`, `swag`, `pelt`, `mask`, `trestle`, `scrolls`, `rolls`, `scraped`, `smoker`, `shell_heap`, `clams`, `rope_ladder`, `pearled`, `drum`, `litter` | what hangs on a rail or a line is a list of words: `coil`, `bag`, `teeth`, `gourd`, `net`, `shell`; `fish`, `herb`, `leaves`, `cloth`, `bell` |
 | Yard | `F.rack` (`reed`, `trunk`), `net`, `creel`, `drying_mat`, `shade`, `strings`, `mast`, `float_lamp`; `fields.sedge`, `weir`, `stook`, `sheaves`, `turf` | |
 | Paint | `paint.planes`, `panel`, `blade`, `lit_wall` | a people's colours, a pattern `sails`, `steps`, `shards` |
 | Bone | `bones.rib`, `spine`, `skull`, `jaw` | |
-| Under water | `bells.bell`, `bell_inside`, `sleeve`, `tether` | a foot shut or open, a sleeve whole or torn |
+| Under water | `bells.stopped` (a sleeve lashed shut), `bells.bell`, `bell_inside`, `sleeve`, `tether` | a foot shut or open, a sleeve whole or torn |
 
 ## How they join
 

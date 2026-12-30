@@ -25,7 +25,7 @@ def _face(m, P, S, out, poly, col, off, seed, cells=8, foot=None):
     for a in np.arange(math.floor(x0*8)/8, x1, 1/8):
         for b in np.arange(math.floor(y0*cells)/cells, y1, 1/cells):
             for c in get_parts(q & box(a, b, a+1/8, b+1/cells)):
-                if c.geom_type != "Polygon" or c.area < 2e-5:
+                if c.geom_type != "Polygon" or c.area < 2e-7:
                     continue
                 for t in constrained_delaunay_triangles(c).geoms:
                     uv = np.array(t.exterior.coords)[:3]

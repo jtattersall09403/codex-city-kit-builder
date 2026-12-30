@@ -688,7 +688,7 @@
   "sig": "STAT",
   "obnd": [
    -211,
-   -190,
+   -193,
    -31,
    229,
    253,
@@ -748,7 +748,7 @@
   "sig": "STAT",
   "obnd": [
    -146,
-   -137,
+   -138,
    -3,
    174,
    180,
@@ -1251,19 +1251,19 @@
   "model": "Argonia\\WovenFloating\\ARGWfNeck.nif",
   "sig": "STAT",
   "obnd": [
-   -744,
-   -49,
-   98,
-   -513,
-   156,
-   319
+   -646,
+   -48,
+   99,
+   -462,
+   262,
+   320
   ]
  },
  "ARGWfRibCage": {
   "model": "Argonia\\WovenFloating\\ARGWfRibCage.nif",
   "sig": "STAT",
   "obnd": [
-   -699,
+   -593,
    -201,
    10,
    394,

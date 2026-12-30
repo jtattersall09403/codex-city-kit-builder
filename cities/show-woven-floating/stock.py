@@ -29,7 +29,7 @@ PAINT = {
     FIBRE: lambda: fibre.sheet(fibre.Fibre(straw=(252, 212, 128), cane=(214, 174, 106), rope=(142, 114, 74), dark=(58, 44, 28), dye=(150, 108, 58), age=.10, weave="twill", strand=.019, seed=4)),
     WOOD: lambda: _five(wood.timber(wood.Wood(base=(112, 86, 60), grey=.42, tool="adze", rings=95, checks=.8, joints=False, seed=4))),
     SKIN: lambda: _five(hide.hide(hide.Hide(seed=2))),
-    LIT: lambda: hide.panels(hide.Hide(base=(196, 142, 84), smoke=.5, seed=3, sewn=3., lamp=(228, 118, 40))),
+    LIT: lambda: hide.panels(hide.Hide(base=(196, 142, 84), smoke=.5, seed=3, sewn=3., lamp=(240, 140, 40), power=.36)),
     EARTH: lambda: _five(plaster.plaster(plaster.Plaster(base=(150, 112, 78), under=(118, 86, 58), beneath="mud", beneathcolour=(112, 84, 58), joint=(84, 62, 42), grain="clay_plaster", trowel=.2, relief=.003, flaked=.04, fallen=.0, cracks=.6, runs=0, damp=0, drift=.10, seed=4), 1024)),
     TURF: lambda: cliff.cover(4),
     METAL: lambda: _five(metal.pair(metal.BRONZE, metal.IRON)),
@@ -40,7 +40,7 @@ PAINT = {
 }
 CUT = (FIBRE, TURF, CLOTH, ROOTS)
 SIZE = {LIT: 2048}
-LOOKS = {FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), WOOD: dict(gloss=26, spec=.25, solid="wood"), SKIN: dict(gloss=34, spec=.3, solid="cloth"), LIT: dict(gloss=30, spec=.3, glow=1., solid="cloth"),
+LOOKS = {FIBRE: dict(gloss=16, spec=.2, cutout=True, solid="wood"), WOOD: dict(gloss=26, spec=.25, solid="wood"), SKIN: dict(gloss=34, spec=.3, solid="cloth"), LIT: dict(gloss=30, spec=.3, glow=.45, solid="cloth"),
          EARTH: dict(gloss=20, spec=.2, solid="dirt"), TURF: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), METAL: dict(**{k: v for k, v in metal.LOOK.items() if k != "sheet"}, solid="metal"), PANE: dict(gloss=60, spec=.4, glow=1., solid="wood"),
          CLOTH: dict(gloss=10, spec=.1, cutout=True, two=True, solid="cloth"), GOODS: dict(gloss=40, spec=.35, solid="stone"), ROOTS: dict(gloss=12, spec=.12, cutout=True, solid="wood")}
 
