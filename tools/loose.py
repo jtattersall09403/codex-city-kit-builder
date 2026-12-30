@@ -41,7 +41,7 @@ def item(r, worth, size):
     out, kin = [], [worth[k] for k in r.get('like', ()) if k in worth]
     if r.get('kind') not in KINDS: return [f"the kind {r.get('kind')!r} is not one of {', '.join(KINDS)}: armour and clothes are not made"]
     out += [f'no `{k}`' for k in ('id', 'name', 'model', 'size', 'why') if not r.get(k)]
-    if r['kind'] == 'harvest': return out+([] if worth.get(r.get('gives'), {}).get('kind') in ('ingredient', 'food or potion') else ['`gives` is no held ingredient or food (tools/loose.py like WORD)'])
+    if r['kind'] == 'harvest': return out+([] if worth.get(r.get('gives'), {}).get('kind') in ('ingredient', 'food', 'food or potion') else ['`gives` is no held ingredient or food (tools/loose.py like WORD)'])
     if len(kin) < 2: out.append('`like` needs two or more held things of its sort that are in worth.jsonl (tools/loose.py like WORD)')
     for k in ('weight', 'value'):
         v = r.get(k)

@@ -1,0 +1,87 @@
+{
+ "LmEarth": {
+  "by": "plaster.plaster",
+  "note": "dug earth; the marks of claws, stones and roots are laid over it"
+ },
+ "LmFloor": {
+  "by": "plaster.plaster"
+ },
+ "LmLime": {
+  "by": "plaster.plaster"
+ },
+ "LmStone": {
+  "by": "masonry.stone"
+ },
+ "LmFlag": {
+  "by": "masonry.stone"
+ },
+ "LmCover": {
+  "by": "cliff.cover"
+ },
+ "LmWood": {
+  "by": "wood.timber"
+ },
+ "LmGrey": {
+  "by": "wood.timber"
+ },
+ "LmFibre": {
+  "by": "fibre.sheet"
+ },
+ "LmReed": {
+  "by": "fibre.sheet"
+ },
+ "LmCloth": {
+  "by": "cloth.cloth"
+ },
+ "LmGoods": {
+  "by": "goods.goods"
+ },
+ "LmIron": {
+  "by": "metal.pair"
+ },
+ "LmPane": {
+  "by": "glass.window"
+ },
+ "LmShell": {
+  "by": "wild.shell"
+ },
+ "LmMould": {
+  "by": "wild.mould"
+ },
+ "LmLeaf": {
+  "by": "wild.leaf"
+ },
+ "LmBone": {
+  "by": "wild.bone"
+ },
+ "LmPaper": {
+  "new": "oiled paper cut as kites, masks and charms",
+  "tried": "cloth.cloth: a woven hem and folds, no cut figure and no translucent sheet",
+  "since": "2026-12-30",
+  "only_here": "the fox-folk's own figures"
+ },
+ "LmMural": {
+  "new": "old wall paintings to lay on plaster",
+  "tried": "trim.trim: carved bands with relief, and no figure in it",
+  "since": "2026-12-30",
+  "only_here": "the fox-folk's own pictures"
+ },
+ "LmCarve": {
+  "new": "stone carved with the fox-folk's running foxes and rings of tails",
+  "tried": "trim.trim: carved bands of leaf and key, no figure in relief that can be given",
+  "since": "2026-12-30",
+  "only_here": "the fox-folk's own carving"
+ },
+ "LmRock": {
+  "by": "wild.river_stone"
+ },
+ "LmSand": {
+  "by": "wild.sand"
+ },
+ "LmScree": {
+  "by": "wild.shell"
+ },
+ "LmShine": {
+  "by": "wild.shine"
+ }
+}

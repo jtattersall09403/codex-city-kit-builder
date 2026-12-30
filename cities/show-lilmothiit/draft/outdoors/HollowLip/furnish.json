@@ -1,0 +1,8 @@
+{"room": "HollowLip", "kind": "works", "whose": "household", "about": "a mould-gatherer's baskets on the turf above the bamboo", "no_loose": "what he carried is beside his body, below", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "basket", "piece": "deep basket", "role": "store", "put": {"fills": "basket"}, "user": "a mould-gatherer who did not come home", "why": "mould, gone dark", "pose": [-0.9, 0.8, 0.022, 3.1416], "form": "ware:DeepBasket"},
+  {"id": "basket-2", "piece": "wide basket", "role": "store", "put": {"fills": "basket-2"}, "user": "a mould-gatherer who did not come home", "why": "empty", "pose": [-0.2, 1.0, 0.032, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "crate"}, "user": "a mould-gatherer who did not come home", "why": "jars packed for the road", "pose": [0.4, 1.5, 0.047, 3.5416], "form": "ware:OpenCrate"},
+  {"id": "stool", "piece": "stool", "role": "seat", "put": {"at": "crate", "side": "front", "gap": 0.3}, "user": "a mould-gatherer who did not come home", "why": "he sat here", "pose": [0.097, 2.218, 0.047, 3.5416], "form": "King of the Murkmire.esp:08EAD4"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "where he sat to sort it"}, {"id": "wall-n", "at": "zone:A", "wall": "n", "why": "open ground"}, {"id": "wall-e", "at": "zone:A", "wall": "e", "why": "open ground"}, {"id": "wall-s", "at": "zone:A", "wall": "s", "why": "open ground"}, {"id": "wall-w", "at": "zone:A", "wall": "w", "why": "open ground"}]}

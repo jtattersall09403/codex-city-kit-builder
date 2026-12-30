@@ -1,0 +1,1090 @@
+{
+ "kit": "lilmothiit",
+ "scenes": [
+  {
+   "id": "den-village",
+   "title": "A fox-folk den village",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": true,
+   "line": "An empty village of the Lilmothiit, the fox-folk, round a pool. Someone from Blackrose has made camp under the great dome, and has not found the room behind the fire.",
+   "radius": 36,
+   "rooms": [
+    "Warren"
+   ],
+   "start": [
+    -3.5,
+    -24.0,
+    1.2,
+    8.0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the path",
+     "eye": [
+      -4.2,
+      -11.2,
+      2.81
+     ],
+     "look": [
+      -0.6,
+      6.0,
+      2.6
+     ],
+     "lens": 21
+    },
+    {
+     "name": "across the pool",
+     "eye": [
+      9.4,
+      -10.6,
+      2.67
+     ],
+     "look": [
+      -4.0,
+      7.0,
+      2.58
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the great door",
+     "eye": [
+      -3.4,
+      3.4,
+      2.84
+     ],
+     "look": [
+      -0.6,
+      7.6,
+      2.5
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the fallen dome",
+     "eye": [
+      6.8,
+      1.6,
+      2.87
+     ],
+     "look": [
+      12.4,
+      6.8,
+      2.61
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the back door",
+     "eye": [
+      -7.4,
+      1.8,
+      2.88
+     ],
+     "look": [
+      -13.0,
+      8.4,
+      2.3
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the bank",
+     "eye": [
+      1.6,
+      21.8,
+      3.1
+     ],
+     "look": [
+      -1.6,
+      4.0,
+      2.2
+     ],
+     "lens": 22
+    },
+    {
+     "name": "at the hearth",
+     "room": "Warren",
+     "eye": [
+      1.75,
+      -2.75,
+      1.62
+     ],
+     "look": [
+      -0.9,
+      1.6,
+      1.28
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the door",
+     "room": "Warren",
+     "eye": [
+      -0.95,
+      -7.4,
+      1.95
+     ],
+     "look": [
+      -0.1,
+      0.0,
+      1.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "sleeping-holes",
+     "room": "Warren",
+     "eye": [
+      7.5,
+      1.4,
+      1.6
+     ],
+     "look": [
+      11.8,
+      3.3,
+      1.05
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the stores",
+     "room": "Warren",
+     "eye": [
+      7.8,
+      9.8,
+      0.85
+     ],
+     "look": [
+      5.8,
+      12.8,
+      0.2
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the elder's room",
+     "room": "Warren",
+     "eye": [
+      -6.9,
+      -2.5,
+      1.6
+     ],
+     "look": [
+      -10.1,
+      -4.1,
+      0.95
+     ],
+     "lens": 19
+    },
+    {
+     "name": "behind the fire",
+     "room": "Warren",
+     "eye": [
+      -8.55,
+      7.95,
+      1.55
+     ],
+     "look": [
+      -9.9,
+      5.2,
+      0.85
+     ],
+     "lens": 18
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-m6-m97",
+    "lilmothiit-ruin-14-m113",
+    "lilmothiit-ruin-23-m103",
+    "lilmothiit-ruin-10-m103",
+    "lilmothiit-ruin-m6-m104"
+   ],
+   "covers": [
+    "dome",
+    "leaf-crown",
+    "mouth",
+    "den-door",
+    "vent",
+    "ridge",
+    "chamber",
+    "run",
+    "coil",
+    "hoops",
+    "holes",
+    "false-wall",
+    "kit-cache",
+    "hearth",
+    "clay-shelf",
+    "neck-jars",
+    "charms",
+    "murals",
+    "fox-bed",
+    "toys",
+    "store-jars"
+   ],
+   "centre": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "kite-hall",
+   "title": "The hall of kites",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": true,
+   "line": "The fox-folk dug this hall under a hill to hide their children from raiders. New paper kites hang before the sleeping-holes, and dead water stands on the floor.",
+   "radius": 34,
+   "rooms": [
+    "KiteHall"
+   ],
+   "start": [
+    210.0,
+    -27.0,
+    1.24,
+    0.0
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the hollow way",
+     "eye": [
+      211.2,
+      -26.0,
+      2.78
+     ],
+     "look": [
+      210.0,
+      -11.0,
+      4.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the door",
+     "eye": [
+      208.4,
+      -21.4,
+      2.9
+     ],
+     "look": [
+      210.1,
+      -15.5,
+      2.7
+     ],
+     "lens": 26
+    },
+    {
+     "name": "on the hill among the poles",
+     "eye": [
+      203.5,
+      -5.2,
+      7.31
+     ],
+     "look": [
+      213.5,
+      5.0,
+      7.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the road",
+     "eye": [
+      198.4,
+      -23.6,
+      2.74
+     ],
+     "look": [
+      211.0,
+      -6.0,
+      4.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the scholar's camp",
+     "eye": [
+      225.5,
+      15.8,
+      2.73
+     ],
+     "look": [
+      221.0,
+      21.0,
+      1.8
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the ramp's head",
+     "room": "KiteHall",
+     "eye": [
+      0.2,
+      -6.9,
+      8.62
+     ],
+     "look": [
+      -2.9,
+      2.0,
+      4.9
+     ],
+     "lens": 16
+    },
+    {
+     "name": "from the water",
+     "room": "KiteHall",
+     "eye": [
+      -4.2,
+      -4.6,
+      1.65
+     ],
+     "look": [
+      1.6,
+      1.8,
+      5.2
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the painted way",
+     "room": "KiteHall",
+     "eye": [
+      0.15,
+      -17.3,
+      8.62
+     ],
+     "look": [
+      0.3,
+      -9.5,
+      8.4
+     ],
+     "lens": 20
+    },
+    {
+     "name": "half way down",
+     "room": "KiteHall",
+     "eye": [
+      -6.45,
+      -2.14,
+      7.46
+     ],
+     "look": [
+      -3.81,
+      6.34,
+      5.7
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the school",
+     "room": "KiteHall",
+     "eye": [
+      2.2,
+      11.6,
+      1.96
+     ],
+     "look": [
+      2.7,
+      16.2,
+      1.26
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the sickroom",
+     "room": "KiteHall",
+     "eye": [
+      -10.9,
+      3.9,
+      1.96
+     ],
+     "look": [
+      -14.5,
+      5.1,
+      1.06
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the kitchen",
+     "room": "KiteHall",
+     "eye": [
+      11.1,
+      2.8,
+      1.96
+     ],
+     "look": [
+      14.8,
+      3.4,
+      1.46
+     ],
+     "lens": 18
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-1-m107",
+    "lilmothiit-ruin-23-m103",
+    "lilmothiit-ruin-m6-m97",
+    "lilmothiit-ruin-12-m110"
+   ],
+   "covers": [
+    "mouth",
+    "den-door",
+    "vent",
+    "chamber",
+    "run",
+    "ramp",
+    "holes",
+    "hearth",
+    "clay-shelf",
+    "kites",
+    "charms",
+    "murals",
+    "fox-bed",
+    "low-set",
+    "toys",
+    "store-jars",
+    "flood",
+    "hoops"
+   ],
+   "centre": [
+    210.0,
+    0.0
+   ]
+  },
+  {
+   "id": "shell-pits",
+   "title": "The store pits in the shell bank",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": false,
+   "line": "The fox-folk kept their stores in pits dug in a bank of old shells. The sea has broken one open, smugglers use another, and a great crab sits in front of the last.",
+   "radius": 34,
+   "rooms": [
+    "ShellPits"
+   ],
+   "start": [
+    400.0,
+    -9.0,
+    1.32,
+    60.0
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "from the beach",
+     "eye": [
+      441.5,
+      -10.6,
+      2.89
+     ],
+     "look": [
+      424.0,
+      0.0,
+      1.5
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the broken pit",
+     "eye": [
+      432.6,
+      -7.4,
+      2.91
+     ],
+     "look": [
+      435.2,
+      -0.3,
+      2.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the sunken domes",
+     "eye": [
+      398.0,
+      -5.0,
+      2.98
+     ],
+     "look": [
+      405.5,
+      1.5,
+      1.9
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the smugglers' door",
+     "eye": [
+      424.6,
+      13.0,
+      3.01
+     ],
+     "look": [
+      422.6,
+      5.0,
+      2.2
+     ],
+     "lens": 26
+    },
+    {
+     "name": "from the tide",
+     "eye": [
+      424.0,
+      -15.5,
+      2.12
+     ],
+     "look": [
+      429.0,
+      0.0,
+      2.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the first pit",
+     "room": "ShellPits",
+     "eye": [
+      -2.2,
+      0.9,
+      1.62
+     ],
+     "look": [
+      1.9,
+      -0.5,
+      1.0
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the smugglers' pit",
+     "room": "ShellPits",
+     "eye": [
+      18.5,
+      -2.0,
+      1.22
+     ],
+     "look": [
+      15.5,
+      0.4,
+      0.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the great pit",
+     "room": "ShellPits",
+     "eye": [
+      23.0,
+      0.4,
+      0.82
+     ],
+     "look": [
+      28.2,
+      2.8,
+      0.4
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the last pit",
+     "room": "ShellPits",
+     "eye": [
+      33.9,
+      2.2,
+      1.02
+     ],
+     "look": [
+      35.7,
+      -1.0,
+      0.0
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the fox's house",
+     "room": "ShellPits",
+     "eye": [
+      10.0,
+      7.9,
+      0.12
+     ],
+     "look": [
+      9.1,
+      12.1,
+      -0.4
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-12-m110",
+    "lilmothiit-ruin-14-m113",
+    "shalaia",
+    "lilmothiit-ruin-23-m103"
+   ],
+   "covers": [
+    "dome",
+    "mouth",
+    "den-door",
+    "pit",
+    "shell-bank",
+    "shell-wall",
+    "neck-jars",
+    "smugglers",
+    "chamber",
+    "run",
+    "hearth",
+    "murals",
+    "fox-bed",
+    "clay-shelf",
+    "store-jars",
+    "kit-cache"
+   ],
+   "centre": [
+    420.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lake-tavern",
+   "title": "A landing at Blackrose",
+   "peoples": [
+    "lake-people",
+    "lilmothiit"
+   ],
+   "review": true,
+   "line": "The lake people of Blackrose built their tavern on stilts over a drowned house of the fox-folk. Its cellar is the old stone room, with the lake standing in it, and a swimmer can leave by the old door.",
+   "radius": 36,
+   "rooms": [
+    "LakeTavern",
+    "HalfShop"
+   ],
+   "start": [
+    8.5,
+    228.5,
+    0.33,
+    200.0
+   ],
+   "hour": "night",
+   "views": [
+    {
+     "name": "from the landing",
+     "eye": [
+      9.3,
+      198.4,
+      2.75
+     ],
+     "look": [
+      -0.5,
+      210.5,
+      4.6
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the shore",
+     "eye": [
+      4.6,
+      228.6,
+      1.65
+     ],
+     "look": [
+      -1.5,
+      212.0,
+      4.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from a boat",
+     "eye": [
+      -17.0,
+      196.5,
+      1.0
+     ],
+     "look": [
+      -2.0,
+      211.0,
+      3.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the half dome",
+     "eye": [
+      15.4,
+      222.8,
+      1.65
+     ],
+     "look": [
+      13.5,
+      229.6,
+      3.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "under the tavern",
+     "eye": [
+      5.6,
+      216.6,
+      0.75
+     ],
+     "look": [
+      -0.6,
+      210.2,
+      1.6
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the lake",
+     "eye": [
+      17.0,
+      195.0,
+      1.4
+     ],
+     "look": [
+      0.0,
+      214.0,
+      4.4
+     ],
+     "lens": 28
+    },
+    {
+     "name": "along the room",
+     "room": "LakeTavern",
+     "eye": [
+      4.55,
+      -2.75,
+      5.62
+     ],
+     "look": [
+      -2.6,
+      0.9,
+      5.25
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the counter",
+     "room": "LakeTavern",
+     "eye": [
+      1.6,
+      2.35,
+      5.62
+     ],
+     "look": [
+      -1.2,
+      -2.6,
+      5.1
+     ],
+     "lens": 18
+    },
+    {
+     "name": "down the stair",
+     "room": "LakeTavern",
+     "eye": [
+      -4.75,
+      1.2,
+      5.6
+     ],
+     "look": [
+      -0.4,
+      1.2,
+      0.9
+     ],
+     "lens": 17
+    },
+    {
+     "name": "in the drowned room",
+     "room": "LakeTavern",
+     "eye": [
+      1.9,
+      0.75,
+      1.94
+     ],
+     "look": [
+      -2.9,
+      -0.9,
+      0.5
+     ],
+     "lens": 16
+    },
+    {
+     "name": "from the water",
+     "room": "LakeTavern",
+     "eye": [
+      2.2,
+      -2.6,
+      0.55
+     ],
+     "look": [
+      -1.0,
+      1.9,
+      1.3
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the door",
+     "room": "HalfShop",
+     "eye": [
+      -2.35,
+      -0.7,
+      1.62
+     ],
+     "look": [
+      0.9,
+      2.5,
+      1.45
+     ],
+     "lens": 16
+    },
+    {
+     "name": "from the back",
+     "room": "HalfShop",
+     "eye": [
+      1.9,
+      2.75,
+      1.62
+     ],
+     "look": [
+      -1.0,
+      -0.9,
+      1.35
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "blackrose",
+    "blackrose-prison",
+    "shalaia",
+    "lujei",
+    "ka-asei",
+    "amalaja"
+   ],
+   "covers": [
+    "stone-dome",
+    "half-front",
+    "stone-door",
+    "stilts",
+    "lake-house",
+    "deck",
+    "floor-hatch",
+    "far-lamps",
+    "drying",
+    "bar",
+    "flood",
+    "clay-shelf",
+    "store-jars",
+    "murals"
+   ],
+   "centre": [
+    0.0,
+    210.0
+   ]
+  },
+  {
+   "id": "mould-halls",
+   "title": "The halls that light themselves",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": false,
+   "line": "Glowing mould lights the flooded halls where the fox-folk's clans met. A passage from them runs under the backbone of a giant crocodile.",
+   "radius": 34,
+   "rooms": [
+    "MouldHalls"
+   ],
+   "start": [
+    201.0,
+    191.0,
+    1.91,
+    25.0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the paddies",
+     "eye": [
+      198.5,
+      191.0,
+      3.66
+     ],
+     "look": [
+      213.0,
+      210.0,
+      5.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the bone hill",
+     "eye": [
+      212.6,
+      200.6,
+      3.65
+     ],
+     "look": [
+      223.2,
+      213.2,
+      3.3
+     ],
+     "lens": 19
+    },
+    {
+     "name": "among the plates",
+     "eye": [
+      216.2,
+      205.6,
+      4.6
+     ],
+     "look": [
+      223.4,
+      212.6,
+      3.9
+     ],
+     "lens": 18
+    },
+    {
+     "name": "down in the hollow",
+     "eye": [
+      207.6,
+      207.1,
+      2.24
+     ],
+     "look": [
+      210.6,
+      213.3,
+      1.8
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the lip",
+     "eye": [
+      203.2,
+      212.8,
+      4.03
+     ],
+     "look": [
+      212.0,
+      209.5,
+      2.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the first hall",
+     "room": "MouldHalls",
+     "eye": [
+      0.9,
+      -3.5,
+      1.7
+     ],
+     "look": [
+      -1.0,
+      2.2,
+      1.35
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the second hall",
+     "room": "MouldHalls",
+     "eye": [
+      -8.6,
+      2.1,
+      1.7
+     ],
+     "look": [
+      -13.2,
+      4.2,
+      1.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the coast on the wall",
+     "room": "MouldHalls",
+     "eye": [
+      -5.4,
+      12.5,
+      1.7
+     ],
+     "look": [
+      -6.75,
+      18.4,
+      1.95
+     ],
+     "lens": 18
+    },
+    {
+     "name": "under the backbone",
+     "room": "MouldHalls",
+     "eye": [
+      13.63,
+      10.02,
+      2.07
+     ],
+     "look": [
+      16.24,
+      17.76,
+      2.5
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the dry room",
+     "room": "MouldHalls",
+     "eye": [
+      9.6,
+      4.2,
+      2.08
+     ],
+     "look": [
+      13.0,
+      5.7,
+      1.46
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-19-m110",
+    "lilmothiit-ruin-20-m105",
+    "lilmothiit-ruin-1-m107",
+    "lilmothiit-ruin-m6-m97"
+   ],
+   "covers": [
+    "mould",
+    "flood",
+    "map-wall",
+    "bamboo",
+    "bone-roof",
+    "plates",
+    "ridge",
+    "mouth",
+    "den-door",
+    "chamber",
+    "run",
+    "clay-shelf",
+    "store-jars"
+   ],
+   "centre": [
+    210.0,
+    210.0
+   ]
+  }
+ ]
+}

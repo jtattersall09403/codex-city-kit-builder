@@ -1,0 +1,2566 @@
+{
+ "shell": "Warren",
+ "slot": "show-lilmothiit/Warren",
+ "title": "The warren under the great dome",
+ "turn": 0,
+ "about": "five dug rooms joined in a ring behind a round hearth, a digger's camp in the first of them, and a sixth room that he has not found",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.05,
+   0.042,
+   0.034
+  ],
+  "down": [
+   0.03,
+   0.025,
+   0.02
+  ],
+  "sides": [
+   0.042,
+   0.035,
+   0.028
+  ]
+ },
+ "built": {
+  "for": "the digger who has made camp",
+  "by": "Lilmothiit",
+  "holder": "the digger who has made camp"
+ },
+ "gives": {
+  "who": "the digger who has made camp",
+  "before": "a way behind the hearth",
+  "use": "dungeon",
+  "open": "by day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the kits' hidden box",
+    "new": false,
+    "at": [
+     "kit-chest"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the digger's chest",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   }
+  ],
+  "why": "a player who asks why a wall has roots on one side alone finds the kits' room"
+ },
+ "operator": "the digger who has made camp",
+ "arrival": [
+  -0.842,
+  -8.451,
+  0.55,
+  -0.0508
+ ],
+ "doors": [
+  {
+   "slot": "show-lilmothiit/den/warren/in",
+   "base": "ARGLmDenDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/den/warren",
+   "position": [
+    -0.9,
+    -9.6,
+    0.55,
+    -0.0508
+   ],
+   "arrival": [
+    -0.842,
+    -8.451,
+    0.55,
+    -0.0508
+   ],
+   "clear": [
+    1.5,
+    2.2
+   ],
+   "says": "out to the pool"
+  },
+  {
+   "slot": "show-lilmothiit/den/back/in",
+   "base": "ARGLmDenDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/den/back",
+   "position": [
+    -3.4,
+    16.2,
+    0.35,
+    -1.5708
+   ],
+   "arrival": [
+    -2.25,
+    16.2,
+    0.35,
+    -1.5708
+   ],
+   "clear": [
+    1.5,
+    2.2
+   ],
+   "says": "out behind the store"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -11.975,
+   -10.541,
+   -0.902
+  ],
+  "hi": [
+   14.108,
+   17.086,
+   4.499
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.8,
+    -2.8,
+    0.0
+   ],
+   "hi": [
+    2.8,
+    2.8,
+    2.88
+   ],
+   "floor": 50.3,
+   "headroom": 2.7
+  },
+  {
+   "zone": "S",
+   "lo": [
+    7.23,
+    0.43,
+    0.0
+   ],
+   "hi": [
+    11.57,
+    4.77,
+    2.4
+   ],
+   "floor": 30.2,
+   "headroom": 2.25
+  },
+  {
+   "zone": "T",
+   "lo": [
+    4.31,
+    9.11,
+    -0.75
+   ],
+   "hi": [
+    8.09,
+    12.89,
+    1.53
+   ],
+   "floor": 22.9,
+   "headroom": 2.14
+  },
+  {
+   "zone": "E",
+   "lo": [
+    -10.49,
+    -5.09,
+    0.0
+   ],
+   "hi": [
+    -6.71,
+    -1.31,
+    2.28
+   ],
+   "floor": 22.9,
+   "headroom": 2.14
+  },
+  {
+   "zone": "K",
+   "lo": [
+    -10.84,
+    5.06,
+    0.0
+   ],
+   "hi": [
+    -7.76,
+    8.14,
+    1.96
+   ],
+   "floor": 15.2,
+   "headroom": 1.84
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "at the hearth": [
+   [
+    1.75,
+    -2.75,
+    1.62
+   ],
+   [
+    -0.9,
+    1.6,
+    1.28
+   ],
+   17
+  ],
+  "from the door": [
+   [
+    -0.95,
+    -7.4,
+    1.95
+   ],
+   [
+    -0.1,
+    0.0,
+    1.0
+   ],
+   24
+  ],
+  "sleeping-holes": [
+   [
+    7.5,
+    1.4000000000000001,
+    1.6
+   ],
+   [
+    11.8,
+    3.3,
+    1.05
+   ],
+   20
+  ],
+  "the stores": [
+   [
+    7.800000000000001,
+    9.8,
+    0.8500000000000001
+   ],
+   [
+    5.8,
+    12.8,
+    0.19999999999999996
+   ],
+   20
+  ],
+  "the elder's room": [
+   [
+    -6.8999999999999995,
+    -2.5,
+    1.6
+   ],
+   [
+    -10.1,
+    -4.1000000000000005,
+    0.95
+   ],
+   19
+  ],
+  "behind the fire": [
+   [
+    -8.55,
+    7.949999999999999,
+    1.55
+   ],
+   [
+    -9.9,
+    5.199999999999999,
+    0.85
+   ],
+   18
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "shelf-0",
+   "role": "top",
+   "position": [
+    6.825,
+    8.215,
+    0.162,
+    0.2208
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "shelf-1",
+   "role": "top",
+   "position": [
+    4.824,
+    8.553,
+    0.312,
+    -0.5124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "shelf-2",
+   "role": "top",
+   "position": [
+    -11.02,
+    -1.744,
+    1.012,
+    -2.1124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "shelf-3",
+   "role": "top",
+   "position": [
+    -7.366,
+    5.277,
+    0.812,
+    0.9708
+   ],
+   "extent": [
+    0.78,
+    0.336,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "shelf-4",
+   "role": "top",
+   "position": [
+    -11.647,
+    6.934,
+    0.712,
+    -1.7124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "bed",
+   "role": "berth",
+   "position": [
+    -9.779,
+    -3.992,
+    0.0,
+    -0.9792
+   ],
+   "extent": [
+    2.05,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    -6.572,
+    -4.18,
+    0.0,
+    1.1208
+   ],
+   "extent": [
+    0.8,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-3",
+   "role": "store",
+   "position": [
+    -7.604,
+    -0.974,
+    0.0,
+    2.7208
+   ],
+   "extent": [
+    0.32,
+    0.32,
+    0.39
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-4",
+   "role": "store",
+   "position": [
+    -9.681,
+    -1.12,
+    0.0,
+    -2.6624
+   ],
+   "extent": [
+    0.44,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-5",
+   "role": "store",
+   "position": [
+    -8.549,
+    -0.762,
+    0.0,
+    3.1208
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-6",
+   "role": "store",
+   "position": [
+    -7.184,
+    -5.181,
+    0.0,
+    0.6208
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "table",
+   "role": "table",
+   "position": [
+    1.83,
+    -2.85,
+    0.0,
+    0.5708
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "stack-10",
+   "role": "store",
+   "position": [
+    3.045,
+    -2.097,
+    0.0,
+    0.9676
+   ],
+   "extent": [
+    0.53,
+    0.36,
+    0.44
+   ],
+   "built": false
+  },
+  {
+   "id": "crate",
+   "role": "store",
+   "position": [
+    3.42,
+    -1.222,
+    0.0,
+    1.2276
+   ],
+   "extent": [
+    0.68,
+    0.48,
+    0.34
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-12",
+   "role": "store",
+   "position": [
+    3.591,
+    -0.518,
+    0.0,
+    1.4276
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-13",
+   "role": "store",
+   "position": [
+    -1.282,
+    3.414,
+    0.0,
+    -2.7824
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "pot-14",
+   "role": "store",
+   "position": [
+    -0.381,
+    1.117,
+    0.0,
+    1.0
+   ],
+   "extent": [
+    0.58,
+    0.55,
+    0.76
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-15",
+   "role": "store",
+   "position": [
+    -2.664,
+    1.195,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-16",
+   "role": "store",
+   "position": [
+    1.134,
+    2.604,
+    0.0,
+    0.3
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-17",
+   "role": "store",
+   "position": [
+    -1.079,
+    -1.917,
+    0.0,
+    0.3
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-18",
+   "role": "store",
+   "position": [
+    1.993,
+    2.052,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-19",
+   "role": "store",
+   "position": [
+    0.146,
+    2.876,
+    0.0,
+    2.0
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-20",
+   "role": "store",
+   "position": [
+    -2.395,
+    -1.564,
+    0.0,
+    1.0
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-21",
+   "role": "store",
+   "position": [
+    -1.954,
+    -2.005,
+    0.0,
+    1.0
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "wood",
+   "role": "store",
+   "position": [
+    -2.68,
+    0.327,
+    0.0,
+    0.2
+   ],
+   "extent": [
+    1.03,
+    0.47,
+    0.55
+   ],
+   "built": false
+  },
+  {
+   "id": "barrel-23",
+   "role": "store",
+   "position": [
+    0.863,
+    -2.716,
+    0.0,
+    0.3076
+   ],
+   "extent": [
+    0.72,
+    0.71,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "niche-0",
+   "role": "top",
+   "position": [
+    2.959,
+    2.296,
+    1.98,
+    2.2308
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-1",
+   "role": "top",
+   "position": [
+    2.444,
+    2.839,
+    1.98,
+    2.4308
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-2",
+   "role": "top",
+   "position": [
+    1.831,
+    3.267,
+    1.98,
+    2.6308
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-3",
+   "role": "top",
+   "position": [
+    0.784,
+    3.663,
+    1.98,
+    2.9308
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-4",
+   "role": "top",
+   "position": [
+    0.04,
+    3.745,
+    1.98,
+    3.1308
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-5",
+   "role": "top",
+   "position": [
+    -3.21,
+    1.931,
+    1.98,
+    -2.1124
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-6",
+   "role": "top",
+   "position": [
+    -3.554,
+    1.184,
+    1.98,
+    -1.8924
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-7",
+   "role": "top",
+   "position": [
+    -3.325,
+    -1.724,
+    1.98,
+    -1.0924
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-8",
+   "role": "top",
+   "position": [
+    -2.916,
+    -2.351,
+    1.98,
+    -0.8924
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-9",
+   "role": "top",
+   "position": [
+    -1.965,
+    -3.188,
+    1.98,
+    -0.5524
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-10",
+   "role": "top",
+   "position": [
+    1.134,
+    -3.57,
+    1.98,
+    0.3076
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-11",
+   "role": "top",
+   "position": [
+    1.821,
+    -3.273,
+    1.98,
+    0.5076
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-12",
+   "role": "top",
+   "position": [
+    2.952,
+    -2.306,
+    1.98,
+    0.9076
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "niche-13",
+   "role": "top",
+   "position": [
+    3.351,
+    -1.674,
+    1.98,
+    1.1076
+   ],
+   "extent": [
+    0.28600000000000003,
+    0.288,
+    0.41600000000000004
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "elder-niche-0",
+   "role": "top",
+   "position": [
+    -7.665,
+    -0.795,
+    1.53,
+    2.7708
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "elder-niche-1",
+   "role": "top",
+   "position": [
+    -8.546,
+    -0.62,
+    1.53,
+    3.1208
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "elder-niche-2",
+   "role": "top",
+   "position": [
+    -9.017,
+    -5.746,
+    1.53,
+    -0.1624
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "sleep-niche-0",
+   "role": "top",
+   "position": [
+    7.538,
+    4.906,
+    1.58,
+    -2.4624
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "sleep-niche-1",
+   "role": "top",
+   "position": [
+    6.86,
+    4.128,
+    1.58,
+    -2.1124
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "sleep-niche-2",
+   "role": "top",
+   "position": [
+    8.631,
+    -0.263,
+    1.58,
+    -0.2624
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "sleep-niche-3",
+   "role": "top",
+   "position": [
+    9.659,
+    -0.353,
+    1.58,
+    0.0876
+   ],
+   "extent": [
+    0.25300000000000006,
+    0.2592,
+    0.36800000000000005
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "bench-a",
+   "role": "top",
+   "position": [
+    2.254,
+    2.96,
+    0.412,
+    2.4908
+   ],
+   "extent": [
+    0.9,
+    0.3,
+    0.5
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "basket-47",
+   "role": "store",
+   "position": [
+    5.265,
+    13.155,
+    -0.75,
+    -2.7324
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-48",
+   "role": "store",
+   "position": [
+    8.0,
+    9.535,
+    -0.75,
+    0.8876
+   ],
+   "extent": [
+    0.68,
+    0.48,
+    0.34
+   ],
+   "built": false
+  },
+  {
+   "id": "casks-49",
+   "role": "store",
+   "position": [
+    3.876,
+    11.05,
+    -0.75,
+    -1.5924
+   ],
+   "extent": [
+    1.14,
+    0.39,
+    0.73
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-50",
+   "role": "store",
+   "position": [
+    4.056,
+    9.888,
+    -0.75,
+    -1.0924
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-51",
+   "role": "store",
+   "position": [
+    8.509,
+    10.62,
+    -0.75,
+    1.4076
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-52",
+   "role": "store",
+   "position": [
+    6.864,
+    8.756,
+    -0.75,
+    0.2876
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-53",
+   "role": "store",
+   "position": [
+    4.625,
+    12.835,
+    -0.75,
+    -2.4324
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-56",
+   "role": "store",
+   "position": [
+    10.827,
+    4.923,
+    0.0,
+    2.5908
+   ],
+   "extent": [
+    0.44,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-57",
+   "role": "store",
+   "position": [
+    7.526,
+    0.638,
+    0.0,
+    -0.7624
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-58",
+   "role": "store",
+   "position": [
+    8.434,
+    0.052,
+    0.0,
+    -0.3624
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-59",
+   "role": "store",
+   "position": [
+    7.435,
+    4.63,
+    0.0,
+    -2.3724
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-60",
+   "role": "store",
+   "position": [
+    6.827,
+    3.754,
+    0.0,
+    -1.9924
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-61",
+   "role": "store",
+   "position": [
+    9.871,
+    -0.186,
+    0.0,
+    0.1676
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-62",
+   "role": "store",
+   "position": [
+    8.677,
+    5.326,
+    0.0,
+    -2.8824
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "kit-chest",
+   "role": "chest",
+   "position": [
+    -7.405,
+    6.638,
+    0.0,
+    1.5908
+   ],
+   "extent": [
+    0.45,
+    0.35,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-67",
+   "role": "store",
+   "position": [
+    -10.911,
+    7.683,
+    0.0,
+    -2.1624
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-68",
+   "role": "store",
+   "position": [
+    -11.077,
+    5.831,
+    0.0,
+    -1.1624
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-69",
+   "role": "store",
+   "position": [
+    -10.668,
+    5.223,
+    0.0,
+    -0.7824
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  }
+ ],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "hearth",
+   "at": [
+    0.0,
+    0.0,
+    0.16
+   ],
+   "light": true,
+   "fixture": "built in",
+   "width": 0.62
+  },
+  {
+   "id": "lantern-1",
+   "kind": "lantern",
+   "at": [
+    -8.418,
+    6.779,
+    1.81
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-2",
+   "kind": "lantern",
+   "at": [
+    8.901,
+    3.691,
+    2.43
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-3",
+   "kind": "lantern",
+   "at": [
+    -8.041,
+    -2.495,
+    2.26
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-4",
+   "kind": "lantern",
+   "at": [
+    5.867,
+    11.727,
+    1.58
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-5",
+   "kind": "lantern",
+   "at": [
+    1.124,
+    -2.12,
+    2.51
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-6",
+   "kind": "lantern",
+   "at": [
+    -0.998,
+    -8.161,
+    2.379
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "water": null,
+ "waters": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "crown",
+   "at": [
+    0.0,
+    0.0,
+    3.75
+   ],
+   "radius": 7.0,
+   "strength": 20.0,
+   "colour": [
+    0.74,
+    0.86,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the day down the smoke hole",
+   "look": [
+    0.2,
+    0.3,
+    0.0
+   ]
+  },
+  {
+   "kind": "glow",
+   "id": "crown-sky",
+   "at": [
+    0.0,
+    0.0,
+    4.05
+   ],
+   "radius": 2.5,
+   "strength": 0.53,
+   "colour": [
+    0.74,
+    0.86,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day at the smoke hole's rim"
+  },
+  {
+   "kind": "glow",
+   "id": "kits-crack",
+   "at": [
+    -9.0,
+    6.8,
+    2.0
+   ],
+   "radius": 5.0,
+   "strength": 0.57,
+   "colour": [
+    0.72,
+    0.86,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "a crack in the crown, no wider than a hand, where the day comes in"
+  }
+ ],
+ "people": [
+  {
+   "who": "the digger who has made camp",
+   "at": "table",
+   "side": "left",
+   "does": "draws the den by lamplight"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-lilmothiit/f13c59047433ad51",
+   "mesh": "ARGLmRoomHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/51c52e88dd0c0bc4",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.761,
+    2.635,
+    1.36
+   ],
+   "yaw": -5.63736,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/1ee7b4f5c8a22657",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.311,
+    3.037,
+    1.36
+   ],
+   "yaw": -1.80213,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/5ef876fd7b82e577",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.03,
+    -2.32,
+    1.36
+   ],
+   "yaw": -5.12593,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/a8e06e1dd7d36529",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.347,
+    -3.009,
+    1.36
+   ],
+   "yaw": -4.50765,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/2229283c07ecf83a",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.364,
+    -2.996,
+    1.36
+   ],
+   "yaw": -4.15739,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/62b68324add86f27",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.003,
+    -2.356,
+    1.36
+   ],
+   "yaw": -4.35685,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/d8c32efce8f0171f",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.269,
+    1.846,
+    2.578
+   ],
+   "yaw": -1.47278,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/ef6630615418fb9d",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.591,
+    1.363,
+    2.581
+   ],
+   "yaw": -1.97175,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/c6fc633dc99c659a",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.713,
+    1.105,
+    2.586
+   ],
+   "yaw": -3.38874,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/c1c41f52285a1f93",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.882,
+    0.51,
+    2.581
+   ],
+   "yaw": -4.35685,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/d4ecb5d688b63526",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.575,
+    -2.868,
+    2.586
+   ],
+   "yaw": -3.38874,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/fd320c02e853baae",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.23,
+    -2.651,
+    2.581
+   ],
+   "yaw": -4.35685,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/9dd04cb67a02cc73",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.686,
+    -2.367,
+    2.556
+   ],
+   "yaw": -3.60797,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/48d130895ff13ac3",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.092,
+    -2.048,
+    2.588
+   ],
+   "yaw": -4.51705,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/b0d7c67ac6e55def",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.372,
+    -1.684,
+    2.559
+   ],
+   "yaw": -3.25609,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/47fdf1f06fee26bf",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.601,
+    -1.314,
+    2.568
+   ],
+   "yaw": -4.3531,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/05100942084df7ba",
+   "mesh": "ARGLmFoxMask0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.204,
+    3.192,
+    2.42
+   ],
+   "yaw": -4.35159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:fox-mask-0"
+  },
+  {
+   "id": "show-lilmothiit/1c1e59c52a0cedd3",
+   "mesh": "ARGLmFoxMask1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.11,
+    -3.436,
+    2.18
+   ],
+   "yaw": -7.54159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:fox-mask-1"
+  },
+  {
+   "id": "show-lilmothiit/f38f964058c7546e",
+   "mesh": "ARGLmSoftHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/0d010c470673272b",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.872,
+    2.519,
+    0.4
+   ],
+   "yaw": -3.86159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-orange"
+  },
+  {
+   "id": "show-lilmothiit/1b1c087ab43aa9ea",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.128,
+    3.172,
+    0.4
+   ],
+   "yaw": -4.12159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/951ef82915769d87",
+   "mesh": "ARGLmSoftCushionBrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.194,
+    3.815,
+    0.4
+   ],
+   "yaw": -4.66159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-brown"
+  },
+  {
+   "id": "show-lilmothiit/0e265e6b826ade4c",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.312,
+    1.903,
+    0.4
+   ],
+   "yaw": -5.76159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-orange"
+  },
+  {
+   "id": "show-lilmothiit/230de3afe8498549",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.599,
+    1.28,
+    0.4
+   ],
+   "yaw": -5.94159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/1ab6465e6cb4354d",
+   "mesh": "ARGLmSoftCushionBrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.239,
+    -2.024,
+    0.4
+   ],
+   "yaw": -6.84159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-brown"
+  },
+  {
+   "id": "show-lilmothiit/6e2ad6a0848abce0",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.319,
+    -3.035,
+    0.4
+   ],
+   "yaw": -7.20159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-orange"
+  },
+  {
+   "id": "show-lilmothiit/35e81edcd6dbe718",
+   "mesh": "ARGLmRoomSleep",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.4,
+    2.6,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/e1cdc7426415a2b2",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.384,
+    4.44,
+    2.264
+   ],
+   "yaw": -5.71928,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/64a57e19a4f45123",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.96,
+    4.148,
+    2.28
+   ],
+   "yaw": -0.47659,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/307931dcac808d77",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.72,
+    3.877,
+    2.275
+   ],
+   "yaw": -4.3489,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/8466e79fcc0438a7",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.485,
+    3.463,
+    2.263
+   ],
+   "yaw": -6.22953,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/c1c2aaef4de2040b",
+   "mesh": "ARGLmSoftSleep",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.4,
+    2.6,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/9d98a4c4e754b73b",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.83,
+    -0.454,
+    0.46
+   ],
+   "yaw": 0.95,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/0a5e549bc6da8068",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.245,
+    3.265,
+    0.46
+   ],
+   "yaw": -0.12,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/8610d19220de56b4",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.356,
+    5.147,
+    0.46
+   ],
+   "yaw": -0.66,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/228835b20a123289",
+   "mesh": "ARGLmRoomStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.2,
+    11.0,
+    -0.75
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/574c8e1ca35fe6cb",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.455,
+    12.882,
+    1.238
+   ],
+   "yaw": -0.992,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/58678ffee54c5ab8",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.123,
+    12.906,
+    1.252
+   ],
+   "yaw": -5.89088,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/d75117165a0f15e1",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.686,
+    12.827,
+    1.236
+   ],
+   "yaw": -0.4903,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/3a914fffff561e1c",
+   "mesh": "ARGLmHungBunchB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.346,
+    12.711,
+    1.262
+   ],
+   "yaw": -3.77713,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/c3ba79e93e41c96b",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.305,
+    11.114,
+    1.264
+   ],
+   "yaw": -6.13737,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/cc33f007487a55dd",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.384,
+    10.489,
+    1.252
+   ],
+   "yaw": -0.37503,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/b0820ac3e8156473",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.53,
+    10.11,
+    1.258
+   ],
+   "yaw": -0.02803,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/2133e4792d825755",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.832,
+    9.72,
+    1.239
+   ],
+   "yaw": -5.41599,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/7eb4b46e755cb556",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.359,
+    9.327,
+    1.238
+   ],
+   "yaw": -4.78961,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/ea067c1a7b488187",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.82,
+    9.143,
+    1.261
+   ],
+   "yaw": -6.02216,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/334cb8f45ffe0f0e",
+   "mesh": "ARGLmSoftStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.2,
+    11.0,
+    -0.75
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/e3d287a6db783a2e",
+   "mesh": "ARGLmRoomElder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.6,
+    -3.2,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/9f1501cf7ff34d82",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -7.981,
+    -1.54,
+    2.116
+   ],
+   "yaw": -3.60797,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/59ed88517ceed389",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.516,
+    -1.391,
+    2.148
+   ],
+   "yaw": -4.51705,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/077965c348358430",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.991,
+    -1.468,
+    2.119
+   ],
+   "yaw": -3.25609,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/21e9479a1154ee91",
+   "mesh": "ARGLmHungBunchC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -9.433,
+    -1.619,
+    2.128
+   ],
+   "yaw": -4.3531,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/8d36da2773c1570e",
+   "mesh": "ARGLmHungBunchA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -10.914,
+    -3.187,
+    1.64
+   ],
+   "yaw": -4.0304,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/cd70ff0a2f1defbf",
+   "mesh": "ARGLmSoftElder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.6,
+    -3.2,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/9b7be3c3a85bed2c",
+   "mesh": "ARGLmSoftCushionOrange",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -9.34,
+    -4.878,
+    0.22
+   ],
+   "yaw": -0.59159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-orange"
+  },
+  {
+   "id": "show-lilmothiit/ef0b5efe74fa15c8",
+   "mesh": "ARGLmRoomKits",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -9.3,
+    6.6,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/8a480ef0235bc35d",
+   "mesh": "ARGLmSoftKits",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -9.3,
+    6.6,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/eb2925dc37254a30",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.858,
+    5.284,
+    0.2
+   ],
+   "yaw": -1.69159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/67026d28d471c9be",
+   "mesh": "ARGLmSoftCushionPlain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -9.936,
+    5.366,
+    0.2
+   ],
+   "yaw": -0.89159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren",
+   "item": "lilmothiit-den:cushion-plain"
+  },
+  {
+   "id": "show-lilmothiit/0fd8714ab904536c",
+   "mesh": "ARGLmRunIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.198,
+    -7.044,
+    0.257
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/d50e6382c4a9b653",
+   "mesh": "ARGLmRunSleep",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.454,
+    1.064,
+    0.026
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/4569d6682e53bd19",
+   "mesh": "ARGLmRunStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.185,
+    8.734,
+    -0.43
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/c5e89a2e890534cf",
+   "mesh": "ARGLmRunBack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.803,
+    15.195,
+    -0.316
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/9f73d28d017d1665",
+   "mesh": "ARGLmRunElder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.025,
+    -0.771,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/fbe7845b9e4333d1",
+   "mesh": "ARGLmRunCrawl",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.671,
+    7.721,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/3814ae17dab663f1",
+   "mesh": "ARGLmFalseWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.189,
+    3.348,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/3f7da13d5780a6cd",
+   "mesh": "ARGLmDenDoor",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/den/warren/in",
+   "position": [
+    -0.9,
+    -9.6,
+    0.55
+   ],
+   "yaw": -1.52,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/5d04a2055b6a0dec",
+   "mesh": "ARGLmDenDoor",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/den/back/in",
+   "position": [
+    -3.4,
+    16.2,
+    0.35
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  },
+  {
+   "id": "show-lilmothiit/28a04e40269b2725",
+   "mesh": "ARGLmLanterns",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/Warren"
+  }
+ ],
+ "cost": {
+  "triangles": 81522,
+  "draws": 173,
+  "placed": 70,
+  "models": 27,
+  "solids": 493
+ }
+}

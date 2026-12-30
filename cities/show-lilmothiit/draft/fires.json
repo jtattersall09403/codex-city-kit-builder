@@ -1,0 +1,110 @@
+[
+ {
+  "id": "show-lilmothiit/den-vent-0",
+  "kind": "smoke",
+  "at": [
+   -224.0,
+   924.0,
+   300.8
+  ],
+  "fixture": "ARGLmVent0"
+ },
+ {
+  "id": "show-lilmothiit/den-vent-1",
+  "kind": "smoke",
+  "at": [
+   -539.0,
+   1029.0,
+   194.5
+  ],
+  "fixture": "ARGLmVent1"
+ },
+ {
+  "id": "show-lilmothiit/scholar-fire",
+  "kind": "cook",
+  "at": [
+   15512.0,
+   1484.0,
+   93.8
+  ],
+  "light": true,
+  "fixture": "built in",
+  "width": 0.6
+ },
+ {
+  "id": "show-lilmothiit/lake-chimney",
+  "kind": "smoke",
+  "at": [
+   -224.6,
+   14815.7,
+   733.6
+  ],
+  "fixture": "ARGLmLakeHung"
+ },
+ {
+  "id": "show-lilmothiit/lake-lamp-0",
+  "kind": "lantern",
+  "at": [
+   704.0,
+   13831.1,
+   279.3
+  ],
+  "light": true,
+  "fixture": "ARGLmLampPole0"
+ },
+ {
+  "id": "show-lilmothiit/lake-lamp-1",
+  "kind": "lantern",
+  "at": [
+   -898.9,
+   14095.2,
+   314.3
+  ],
+  "light": true,
+  "fixture": "ARGLmLampPole1"
+ },
+ {
+  "id": "show-lilmothiit/lake-lamp-2",
+  "kind": "lantern",
+  "at": [
+   -1281.6,
+   15099.6,
+   335.3
+  ],
+  "light": true,
+  "fixture": "ARGLmLampPole2"
+ },
+ {
+  "id": "show-lilmothiit/lake-lamp-3",
+  "kind": "lantern",
+  "at": [
+   435.9,
+   15348.8,
+   272.3
+  ],
+  "light": true,
+  "fixture": "ARGLmLampPole3"
+ },
+ {
+  "id": "show-lilmothiit/lake-lamp-4",
+  "kind": "lantern",
+  "at": [
+   1419.0,
+   14432.6,
+   328.3
+  ],
+  "light": true,
+  "fixture": "ARGLmLampPole4"
+ },
+ {
+  "id": "show-lilmothiit/lake-door-lamp",
+  "kind": "lantern",
+  "at": [
+   301.0,
+   14423.5,
+   408.1
+  ],
+  "light": true,
+  "fixture": "built in"
+ }
+]

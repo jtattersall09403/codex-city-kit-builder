@@ -1,0 +1,132 @@
+{
+ "shell": "SmugglersYard",
+ "title": "Behind the shell bank",
+ "outdoors": true,
+ "about": "sailcloth over a square door, crates that came in by night",
+ "world": [
+  29596.0,
+  602.0,
+  85.0
+ ],
+ "turn": 0,
+ "operator": "the smugglers",
+ "arrival": [
+  0.0,
+  1.5,
+  0.047,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.0,
+    1.5,
+    0.047,
+    3.1416
+   ],
+   "arrival": [
+    0.0,
+    1.5,
+    0.047,
+    3.1416
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "crates",
+   "role": "store",
+   "position": [
+    2.9,
+    -1.2,
+    0.07,
+    3.1416
+   ],
+   "extent": [
+    0.95,
+    0.42,
+    0.72
+   ],
+   "built": false
+  },
+  {
+   "id": "cart",
+   "role": "store",
+   "position": [
+    -2.7,
+    0.4,
+    0.068,
+    0.4
+   ],
+   "extent": [
+    1.42,
+    0.42,
+    0.72
+   ],
+   "built": false
+  },
+  {
+   "id": "cask",
+   "role": "store",
+   "position": [
+    3.3,
+    0.8,
+    0.128,
+    1.5708
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "rope",
+   "role": "store",
+   "position": [
+    -2.1,
+    -1.1,
+    0.063,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.2
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.0,
+    -1.9,
+    0.0
+   ],
+   "hi": [
+    4.0,
+    1.9,
+    3.0
+   ],
+   "floor": 30.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [],
+ "built": {
+  "by": "Lilmothiit"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "shell": "KiteLee",
+ "title": "The scholar's camp",
+ "outdoors": true,
+ "about": "a hide over two hoops, a fire and a table of drawings, on the side of the hill where no wind comes",
+ "world": [
+  15512.0,
+  1498.0,
+  85.4
+ ],
+ "turn": 0,
+ "operator": "a scholar from Blackrose",
+ "arrival": [
+  0.0,
+  -1.7,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.0,
+    -1.7,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -1.7,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "id": "table",
+   "role": "table",
+   "position": [
+    1.9,
+    0.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.95,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "crate",
+   "role": "store",
+   "position": [
+    -1.6,
+    1.5,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.65,
+    0.5,
+    0.4
+   ],
+   "built": false
+  },
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    -2.2,
+    0.2,
+    0.0,
+    1.7
+   ],
+   "extent": [
+    0.75,
+    0.52,
+    0.55
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -2.2,
+    0.0
+   ],
+   "hi": [
+    3.0,
+    2.2,
+    3.0
+   ],
+   "floor": 26.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [],
+ "built": {
+  "by": "Lilmothiit"
+ }
+}

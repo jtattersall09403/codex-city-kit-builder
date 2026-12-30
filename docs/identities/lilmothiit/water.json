@@ -1,0 +1,14 @@
+[
+{"scene": "den-village", "room": null, "kind": "pool", "top": [1, -5, 0], "foot": [1, -5, -1.2], "wide": 15.0, "deep": 1.2, "colour": "brown, still, its bed out of sight", "why": "the den field's pool, with lilies: people draw from it"},
+{"scene": "kite-hall", "room": "KiteHall", "kind": "flooded", "top": [0, 0, 0.2], "foot": [0, 0, 0], "wide": 11.0, "deep": 0.2, "colour": "black, still", "why": "rain has stood on the hall's floor since the children left; fallen kites lie in it"},
+{"scene": "shell-pits", "room": null, "kind": "pool", "top": [0, -30, 0], "foot": [0, -16, -0.6], "wide": 120.0, "deep": 3.0, "colour": "grey-green, a slow swell", "why": "the sea at the bank's foot: it wears the bank away and only needs its edge to come and go"},
+{"scene": "lake-tavern", "room": null, "kind": "pool", "top": [0, 0, 0], "foot": [0, 0, -2.75], "wide": 120.0, "deep": 2.75, "colour": "brown, slow", "why": "the lake of Blackrose round the tavern's posts and the sunken dome"},
+{"scene": "lake-tavern", "room": "LakeTavern", "kind": "flooded", "top": [0, 0, 0], "foot": [0, 0, -2.6], "wide": 9.8, "deep": 2.6, "colour": "dim green, clearer than the lake", "why": "the lake stands in the old dome; a swimmer comes in by the door under it. One sheet with the lake's own level, so nothing flows"},
+{"scene": "mould-halls", "room": "MouldHalls", "kind": "flooded", "top": [-6, 14.4, 0.35], "foot": [-6, 14.4, 0], "wide": 11.0, "deep": 0.35, "colour": "black, the walls' light in it", "why": "three halls flooded to the shin, all at one level"},
+{"scene": "mould-halls", "room": null, "kind": "pool", "top": [-15.0, -9.0, 1.72], "foot": [-15.0, -9.0, 1.5], "wide": 13.0, "deep": 0.2, "colour": "brown, still", "why": "a flooded field"},
+{"scene": "mould-halls", "room": null, "kind": "pool", "top": [-18.0, 4.5, 1.72], "foot": [-18.0, 4.5, 1.5], "wide": 13.5, "deep": 0.2, "colour": "brown, still", "why": "a flooded field"},
+{"scene": "mould-halls", "room": null, "kind": "pool", "top": [-2.5, -15.5, 1.72], "foot": [-2.5, -15.5, 1.5], "wide": 11.5, "deep": 0.2, "colour": "brown, still", "why": "a flooded field"},
+{"scene": "mould-halls", "room": null, "kind": "pool", "top": [-8.5, 15.0, 1.72], "foot": [-8.5, 15.0, 1.5], "wide": 12.5, "deep": 0.2, "colour": "brown, still", "why": "a flooded field"},
+{"scene": "mould-halls", "room": null, "kind": "pool", "top": [22.5, -12.0, 1.72], "foot": [22.5, -12.0, 1.5], "wide": 12.5, "deep": 0.2, "colour": "brown, still", "why": "a flooded field"},
+{"scene": "mould-halls", "room": null, "kind": "pool", "top": [25.0, 6.0, 1.72], "foot": [25.0, 6.0, 1.5], "wide": 13.0, "deep": 0.2, "colour": "brown, still", "why": "a flooded field"}
+]

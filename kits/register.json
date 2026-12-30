@@ -315,7 +315,7 @@
    "id": "lilmothiit-den",
    "name": "Lilmothiit den",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Low turf domes, spirals and leaf roofs over dug warrens",
    "own": [
     "rooms for a people smaller than the player"
@@ -339,8 +339,14 @@
     "lilmothiit-ruin-m6-m97"
    ],
    "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3"
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3",
+   "repo": "kits",
+   "branch": "kits/id-lilmothiit",
+   "folders": [
+    "kits/lilmothiit-den",
+    "cities/show-lilmothiit"
+   ]
   },
   {
    "id": "root-and-sap",

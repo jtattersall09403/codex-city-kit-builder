@@ -1,0 +1,1044 @@
+{
+ "kit": "lilmothiit-den",
+ "how": "Each group is called whole with den_sets.group(NAME, prefix, user). `built` is modelled by the kit's code (USE.md); `pieces` are words of kits/core/furnish/table.json; `goods` name held things (held.json) and lie on the piece, niche or shelf that `on` names; `takes` hang as pieces of items.json. A group is placed by its first piece; the rest stand to it by relation. Take one group to each 6 to 10 square metres and leave the middle of a round room free.",
+ "peoples": {
+  "lilmothiit": {
+   "title": "Fox-folk, a head shorter than a man, gone from their dens for an age",
+   "colours": {
+    "earth": "#8a5a34 walls, floors and seats",
+    "lime": "#c9b48c patched over earth, in the rooms of children and elders",
+    "orange": "#d4622a paper, cloth and painted foxes: the one bright colour",
+    "rust": "#7a3a20 carved posts",
+    "pale": "#d8c8a4 tail tips, cords, the inside of a niche"
+   },
+   "habits": [
+    "Everything is at a child's height: shelves at 0.95 m, seats at 0.3, pegs at 1.35 to 1.6.",
+    "Things live in holes in the wall. The floor holds mats, the hearth and what is too big for a hole.",
+    "They sat in a ring round a fire in the middle; nobody's back is to a way in.",
+    "A den has a second way out and a place too small for a grown man, and the best thing is there.",
+    "Whoever lives in it now is a stranger: one clean corner of theirs among what was left."
+   ],
+   "never": [
+    "a high bed or chair",
+    "iron fittings",
+    "a bare round wall",
+    "anything Nordic"
+   ],
+   "groups": {
+    "hearth-ring": {
+     "for_": "a clan's hearth room: 7 to 9 m across",
+     "built": [
+      "den_fit.hearth",
+      "den_room.withy_hood",
+      "den_room.bench x2 to 3",
+      "den_room.stool x3",
+      "den_room.mats x4"
+     ],
+     "pieces": [
+      {
+       "id": "wood",
+       "piece": "small firewood stack",
+       "role": "store",
+       "put": {},
+       "why": "for the night"
+      },
+      {
+       "id": "pot",
+       "piece": "iron cooking pot",
+       "role": "store",
+       "put": {},
+       "why": "soup, off the fire"
+      },
+      {
+       "id": "roots",
+       "piece": "wide basket",
+       "role": "store",
+       "put": {},
+       "why": "roots to be peeled"
+      },
+      {
+       "id": "ash",
+       "piece": "small wide basket",
+       "role": "store",
+       "put": {},
+       "why": "ash"
+      }
+     ],
+     "goods": [
+      {
+       "on": "built:bench",
+       "goods": "tools",
+       "items": [
+        "broom",
+        "ladle"
+       ],
+       "amount": "some",
+       "why": "what was last used"
+      }
+     ],
+     "takes": [
+      "HungBunchA",
+      "HungBunchC"
+     ],
+     "amount": "22 to 40 things, half of them in niches"
+    },
+    "wall-of-niches": {
+     "for_": "any round room's wall, two rows of holes",
+     "built": [
+      "den_room.niches",
+      "den_room.lips",
+      "den_room.runners under the rows"
+     ],
+     "pieces": [],
+     "goods": [
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "bowl",
+        "beaker"
+       ],
+       "amount": "few",
+       "why": "a bowl too small for a grown hand"
+      },
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "crock"
+       ],
+       "amount": "few",
+       "why": "two pots, mended"
+      },
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "garlic",
+        "root"
+       ],
+       "amount": "few",
+       "why": "put by"
+      },
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "candle",
+        "shell"
+       ],
+       "amount": "few",
+       "why": "a candle end, and a shell somebody chose"
+      },
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "dish",
+        "ladle"
+       ],
+       "amount": "few",
+       "why": "for the table"
+      }
+     ],
+     "takes": [],
+     "amount": "one niche in four stands empty"
+    },
+    "stores": {
+     "for_": "a store room, or a wall of a shell pit",
+     "built": [
+      "den_fit.jar 0.7 to 0.9 m x3",
+      "den_room.jar_mouths two rows",
+      "den_room.sherds"
+     ],
+     "pieces": [
+      {
+       "id": "jar",
+       "piece": "wide jar",
+       "role": "store",
+       "put": {},
+       "why": "saltrice"
+      },
+      {
+       "id": "jar-2",
+       "piece": "tall jar",
+       "role": "store",
+       "put": {},
+       "why": "oil"
+      },
+      {
+       "id": "basket",
+       "piece": "lidded basket",
+       "role": "store",
+       "put": {},
+       "why": "dry things"
+      },
+      {
+       "id": "basket-2",
+       "piece": "deep basket",
+       "role": "store",
+       "put": {},
+       "why": "nutshells"
+      },
+      {
+       "id": "sack",
+       "piece": "tied sack",
+       "role": "store",
+       "put": {},
+       "why": "saltrice"
+      }
+     ],
+     "goods": [
+      {
+       "on": "shelf",
+       "goods": "stores",
+       "items": [
+        "pot",
+        "bowl"
+       ],
+       "amount": "some",
+       "why": "numbered jars"
+      },
+      {
+       "on": "shelf",
+       "goods": "stores",
+       "items": [
+        "garlic",
+        "food leek",
+        "root"
+       ],
+       "amount": "some",
+       "why": "roots and garlic"
+      }
+     ],
+     "takes": [
+      "HungBunchB"
+     ],
+     "amount": "14 to 24, along the wall, none in the middle"
+    },
+    "sleeping-holes": {
+     "for_": "a sleeping room or the wall of a great hall",
+     "built": [
+      "den_room.niches 0.8 x 0.6 m, 1.4 deep",
+      "den_fit.nest x2 to 5",
+      "den_fit.cloth_panel over one hole in three"
+     ],
+     "pieces": [
+      {
+       "id": "clothes",
+       "piece": "lidded basket",
+       "role": "store",
+       "put": {},
+       "why": "small clothes, folded"
+      },
+      {
+       "id": "beads",
+       "piece": "small lidded basket",
+       "role": "store",
+       "put": {},
+       "why": "beads"
+      }
+     ],
+     "goods": [
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "flute"
+       ],
+       "amount": "few",
+       "why": "a flute"
+      },
+      {
+       "on": "niche",
+       "goods": "household",
+       "items": [
+        "doll",
+        "beaker"
+       ],
+       "amount": "few",
+       "why": "tucked in"
+      }
+     ],
+     "takes": [],
+     "amount": "8 to 14"
+    },
+    "elder": {
+     "for_": "one old person's room, lime on its walls",
+     "built": [
+      "den_fit.nest long 2.1, for a sleeping pallet",
+      "den_fit.painting",
+      "den_room.pegs 'cbh'"
+     ],
+     "pieces": [
+      {
+       "id": "chest",
+       "piece": "small chest",
+       "role": "container",
+       "put": {},
+       "why": "notes and money"
+      },
+      {
+       "id": "letters",
+       "piece": "small lidded basket",
+       "role": "store",
+       "put": {},
+       "why": "letters"
+      },
+      {
+       "id": "table",
+       "piece": "small table",
+       "role": "table",
+       "put": {},
+       "why": "eats and writes here"
+      },
+      {
+       "id": "stool",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "table",
+        "side": "front",
+        "gap": 0.06
+       },
+       "why": "back to the wall"
+      }
+     ],
+     "goods": [
+      {
+       "on": "table",
+       "goods": "kitchen",
+       "items": [
+        "bowl",
+        "bread",
+        "beaker",
+        "candle"
+       ],
+       "amount": "some",
+       "why": "a supper"
+      },
+      {
+       "on": "chest",
+       "goods": "papers",
+       "items": [
+        "certificate",
+        "pen",
+        "ink"
+       ],
+       "amount": "some",
+       "why": "a letter, a pen and ink"
+      }
+     ],
+     "takes": [],
+     "amount": "12 to 18"
+    },
+    "school": {
+     "for_": "a teacher and small seats",
+     "built": [
+      "den_room.log_seat x5",
+      "den_room.cushion x4",
+      "den_fit.low_table",
+      "den_room.garland",
+      "den_room.bench x2"
+     ],
+     "pieces": [
+      {
+       "id": "books",
+       "piece": "scroll chest",
+       "role": "container",
+       "put": {},
+       "why": "the few books"
+      },
+      {
+       "id": "slates",
+       "piece": "small crate",
+       "role": "store",
+       "put": {},
+       "why": "slates"
+      },
+      {
+       "id": "acorns",
+       "piece": "small wide basket",
+       "role": "store",
+       "put": {},
+       "why": "acorns to count with"
+      }
+     ],
+     "goods": [
+      {
+       "on": "built:bench",
+       "goods": "household",
+       "items": [
+        "doll turtle",
+        "doll",
+        "flute"
+       ],
+       "amount": "some",
+       "why": "toys, left in a row"
+      },
+      {
+       "on": "built:low-table",
+       "goods": "papers",
+       "items": [
+        "pen",
+        "ink",
+        "certificate"
+       ],
+       "amount": "some",
+       "why": "a letter that stops in the middle"
+      }
+     ],
+     "takes": [
+      "FoxMask0",
+      "FoxMask1"
+     ],
+     "amount": "14 to 22"
+    },
+    "sickroom": {
+     "for_": "small beds in a half ring, a brazier in the middle",
+     "built": [
+      "den_fit.nest x4",
+      "den_room.sheet hung between two beds",
+      "den_room.wheel over each bed",
+      "den_room.wall_herbs round the room"
+     ],
+     "pieces": [
+      {
+       "id": "wash",
+       "piece": "washstand",
+       "role": "table",
+       "put": {},
+       "why": "for the healers' hands"
+      },
+      {
+       "id": "linen",
+       "piece": "small lidded basket",
+       "role": "store",
+       "put": {},
+       "why": "linen"
+      },
+      {
+       "id": "rags",
+       "piece": "small wide basket",
+       "role": "store",
+       "put": {},
+       "why": "rags"
+      },
+      {
+       "id": "vinegar",
+       "piece": "tall jar on a foot",
+       "role": "store",
+       "put": {},
+       "why": "vinegar"
+      }
+     ],
+     "goods": [
+      {
+       "on": "shelf",
+       "goods": "offerings",
+       "items": [
+        "mortar",
+        "nightshade",
+        "bottle"
+       ],
+       "amount": "some",
+       "why": "what they tried"
+      },
+      {
+       "on": "shelf",
+       "goods": "offerings",
+       "items": [
+        "gem garnet",
+        "beaker"
+       ],
+       "amount": "few",
+       "why": "given to whoever would sit up"
+      }
+     ],
+     "takes": [
+      "HungBunchA",
+      "HungBunchB"
+     ],
+     "amount": "14 to 20"
+    },
+    "hidden-kits": {
+     "for_": "the hidden room, too low for a man",
+     "built": [
+      "den_fit.false_wall or a crawl",
+      "den_fit.nest long 1.0 x2",
+      "den_fit.kite 'kit'",
+      "den_room.garland"
+     ],
+     "pieces": [
+      {
+       "id": "hoard",
+       "piece": "strongbox",
+       "role": "container",
+       "put": {},
+       "why": "what the clan hid with its children"
+      },
+      {
+       "id": "foxes",
+       "piece": "small lidded basket",
+       "role": "store",
+       "put": {},
+       "why": "carved foxes"
+      },
+      {
+       "id": "nuts",
+       "piece": "small wide basket",
+       "role": "store",
+       "put": {},
+       "why": "nuts"
+      }
+     ],
+     "goods": [
+      {
+       "on": "shelf",
+       "goods": "offerings",
+       "items": [
+        "gem amethyst",
+        "beaker"
+       ],
+       "amount": "few",
+       "why": "put by for one who did not come back"
+      }
+     ],
+     "takes": [],
+     "amount": "6 to 9: the best thing in the den is here"
+    },
+    "meeting-water": {
+     "for_": "a flooded hall lit by mould",
+     "built": [
+      "den_room.coast on one wall",
+      "den_room.brackets x9 to 13",
+      "den_room.bench at the water's level"
+     ],
+     "pieces": [
+      {
+       "id": "water",
+       "piece": "tall jar",
+       "role": "store",
+       "put": {},
+       "why": "the clans' water"
+      },
+      {
+       "id": "cups",
+       "piece": "wide jar",
+       "role": "store",
+       "put": {},
+       "why": "the clans' cups"
+      },
+      {
+       "id": "bench",
+       "piece": "bench",
+       "role": "seat",
+       "put": {},
+       "why": "clan mothers sat to look at the coast"
+      }
+     ],
+     "goods": [
+      {
+       "on": "shelf",
+       "goods": "offerings",
+       "items": [
+        "beaker",
+        "bowl"
+       ],
+       "amount": "few",
+       "why": "set down by people who stood up to go"
+      },
+      {
+       "on": "shelf",
+       "goods": "offerings",
+       "items": [
+        "drum",
+        "flute"
+       ],
+       "amount": "some",
+       "why": "a drum and a flute"
+      }
+     ],
+     "takes": [],
+     "amount": "6 to 10, all above the water"
+    },
+    "den-field": {
+     "for_": "outdoors, between domes round a pool",
+     "built": [
+      "den_fit.charms from post to post",
+      "den_fit.vent x3",
+      "den_fit.line_pole",
+      "den_green.sward and pads"
+     ],
+     "pieces": [
+      {
+       "id": "barrel",
+       "piece": "store barrel",
+       "role": "store",
+       "put": {},
+       "why": "rain water"
+      },
+      {
+       "id": "table",
+       "piece": "small table",
+       "role": "table",
+       "put": {},
+       "why": "work done in the light"
+      },
+      {
+       "id": "stool",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "table",
+        "side": "right",
+        "gap": 0.14
+       },
+       "why": "with the dome behind"
+      },
+      {
+       "id": "earth",
+       "piece": "deep basket",
+       "role": "store",
+       "put": {},
+       "why": "earth to be sieved"
+      }
+     ],
+     "goods": [
+      {
+       "on": "table",
+       "goods": "tools",
+       "items": [
+        "bowl",
+        "beaker",
+        "ladle"
+       ],
+       "amount": "some",
+       "why": "finds, brushed clean"
+      }
+     ],
+     "takes": [],
+     "amount": "5 to 9 round one work place; the rest of the field is grass"
+    },
+    "robbers": {
+     "for_": "outlaws in a pit that is not theirs",
+     "built": [
+      "den_wild shored door",
+      "a sailcloth on two poles"
+     ],
+     "pieces": [
+      {
+       "id": "table",
+       "piece": "work table",
+       "role": "table",
+       "put": {},
+       "why": "the count is made here"
+      },
+      {
+       "id": "stool",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "table",
+        "side": "front",
+        "gap": 0.12
+       },
+       "why": "the headman's"
+      },
+      {
+       "id": "box",
+       "piece": "strongbox",
+       "role": "container",
+       "put": {},
+       "why": "coin and stolen blades"
+      },
+      {
+       "id": "crates",
+       "piece": "stack of crates",
+       "role": "store",
+       "put": {},
+       "why": "contraband"
+      },
+      {
+       "id": "casks",
+       "piece": "stack of small casks",
+       "role": "store",
+       "put": {},
+       "why": "spirits"
+      },
+      {
+       "id": "sack",
+       "piece": "tied sack",
+       "role": "store",
+       "put": {},
+       "why": "sugar"
+      }
+     ],
+     "goods": [
+      {
+       "on": "table",
+       "goods": "papers",
+       "items": [
+        "moon sugar",
+        "coin",
+        "pen",
+        "candle"
+       ],
+       "amount": "full",
+       "why": "the count"
+      }
+     ],
+     "takes": [],
+     "amount": "8 to 12 in one lit corner"
+    }
+   }
+  },
+  "lake-people": {
+   "title": "The lake people of Blackrose: Argonians who build over the fox-folk's drowned stone",
+   "colours": {
+    "silver": "#8c8778 weathered plank",
+    "stone": "#6f7362 the old domes, mossed",
+    "skins": "#7d5a36 and #4e5a3c hide and eel, patched over roofs",
+    "lamp": "#f2c27a paper lamps, few and far apart",
+    "rag": "#b5502e one red mat to a room"
+   },
+   "habits": [
+    "Everything hangs: eels, gourds, nets, a canoe. The floor is for people and water comes up through it.",
+    "Whatever may float away has a rope on it.",
+    "The fox-folk's niches are used, and one is always left for the fox: a shell, a candle, a stone.",
+    "Hides are money.",
+    "No two planks, windows or stools are alike; each thing came out of the lake or off a boat."
+   ],
+   "never": [
+    "paint on a whole wall",
+    "straight new timber",
+    "a rug under everything",
+    "anything Nordic"
+   ],
+   "groups": {
+    "bar": {
+     "for_": "a keeper behind a counter",
+     "built": [
+      "den_lake.LakeHouse",
+      "den_lake.strung across the ties"
+     ],
+     "pieces": [
+      {
+       "id": "counter",
+       "piece": "counter",
+       "role": "counter",
+       "put": {},
+       "why": "between the keeper and the room"
+      },
+      {
+       "id": "back",
+       "piece": "wide shop shelves",
+       "role": "store",
+       "put": {},
+       "why": "bottles and cups, behind the keeper"
+      },
+      {
+       "id": "cask",
+       "piece": "narrow barrel stand",
+       "role": "store",
+       "put": {},
+       "why": "the cask that is open"
+      },
+      {
+       "id": "burner",
+       "piece": "wood burner",
+       "role": "store",
+       "put": {},
+       "why": "fish stew, all day"
+      }
+     ],
+     "goods": [
+      {
+       "on": "counter",
+       "goods": "for sale",
+       "items": [
+        "beaker",
+        "bottle",
+        "murkmire stew",
+        "ale"
+       ],
+       "amount": "full",
+       "why": "what is asked for"
+      },
+      {
+       "on": "back",
+       "goods": "for sale",
+       "items": [
+        "bottle",
+        "bog brew",
+        "ale",
+        "beaker",
+        "sujamma poisoned"
+       ],
+       "amount": "full",
+       "why": "what is not asked for"
+      }
+     ],
+     "takes": [
+      "HungEel",
+      "HungGourd",
+      "HungBunchC"
+     ],
+     "amount": "10 to 14"
+    },
+    "drinkers": {
+     "for_": "one table and who sits at it; no two alike",
+     "built": [
+      "den_room.mats"
+     ],
+     "pieces": [
+      {
+       "id": "table",
+       "piece": "round table",
+       "role": "table",
+       "put": {},
+       "why": "for four who know each other"
+      },
+      {
+       "id": "s1",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "table",
+        "side": "left",
+        "gap": 0.1
+       },
+       "why": "a seat"
+      },
+      {
+       "id": "s2",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "table",
+        "side": "right",
+        "gap": 0.1
+       },
+       "why": "a seat"
+      },
+      {
+       "id": "s3",
+       "piece": "stool",
+       "role": "seat",
+       "put": {
+        "at": "table",
+        "side": "back",
+        "gap": 0.1
+       },
+       "why": "a seat"
+      }
+     ],
+     "goods": [
+      {
+       "on": "table",
+       "goods": "kitchen",
+       "items": [
+        "beaker",
+        "beaker",
+        "candle"
+       ],
+       "amount": "some",
+       "why": "half drunk"
+      }
+     ],
+     "takes": [],
+     "amount": "4 to 6 with its goods; one in three tables seats one person only"
+    },
+    "drowned-cellar": {
+     "for_": "the old stone room under the floor",
+     "built": [
+      "den_form.Chamber 'stone'",
+      "den_room.carved_band",
+      "den_lake.flight and a half deck a hand over the water"
+     ],
+     "pieces": [
+      {
+       "id": "cask",
+       "piece": "wide barrel stand",
+       "role": "store",
+       "put": {},
+       "why": "it stays cold here all summer"
+      },
+      {
+       "id": "crate",
+       "piece": "stack of crates",
+       "role": "store",
+       "put": {},
+       "why": "saltrice, over the water"
+      },
+      {
+       "id": "chest",
+       "piece": "small chest",
+       "role": "container",
+       "put": {},
+       "why": "what is found on the old floor"
+      }
+     ],
+     "goods": [
+      {
+       "on": "shelf",
+       "goods": "stores",
+       "items": [
+        "cheese",
+        "garlic",
+        "food leek"
+       ],
+       "amount": "some",
+       "why": "in the fox-folk's niche"
+      },
+      {
+       "on": "built:hearth",
+       "goods": "offerings",
+       "items": [
+        "candle",
+        "candle",
+        "shell",
+        "gem amethyst"
+       ],
+       "amount": "full",
+       "why": "left by people who swam in to leave them"
+      }
+     ],
+     "takes": [],
+     "amount": "6 to 9, all on the dry half"
+    },
+    "skinner": {
+     "for_": "a half-round shop",
+     "built": [
+      "den_lake.half_front",
+      "den_lake.hoop_skin x5",
+      "den_lake.board_shelf x2"
+     ],
+     "pieces": [
+      {
+       "id": "counter",
+       "piece": "counter",
+       "role": "counter",
+       "put": {},
+       "why": "hides are turned over here"
+      },
+      {
+       "id": "frame",
+       "piece": "cloth rack",
+       "role": "store",
+       "put": {},
+       "why": "tanned skins by the yard"
+      },
+      {
+       "id": "chest",
+       "piece": "household chest",
+       "role": "container",
+       "put": {},
+       "why": "money, and the best skins"
+      },
+      {
+       "id": "claws",
+       "piece": "wide basket",
+       "role": "store",
+       "put": {},
+       "why": "claws"
+      },
+      {
+       "id": "salt",
+       "piece": "tied sack",
+       "role": "store",
+       "put": {},
+       "why": "salt"
+      },
+      {
+       "id": "bark",
+       "piece": "store barrel",
+       "role": "store",
+       "put": {},
+       "why": "tanning bark"
+      }
+     ],
+     "goods": [
+      {
+       "on": "counter",
+       "goods": "for sale",
+       "items": [
+        "crocodile pelt",
+        "swamp leviathan claws",
+        "pen",
+        "coin"
+       ],
+       "amount": "some",
+       "why": "a hide on the table"
+      },
+      {
+       "on": "shelf",
+       "goods": "for sale",
+       "items": [
+        "tusk",
+        "lizard tooth",
+        "claw"
+       ],
+       "amount": "full",
+       "why": "teeth and tusks"
+      }
+     ],
+     "takes": [],
+     "amount": "13 to 20"
+    },
+    "landing": {
+     "for_": "outdoors on planks over water",
+     "built": [
+      "den_lake.deck",
+      "den_lake.lamp_pole every 12 m",
+      "den_lake.skin_rack",
+      "den_lake.net"
+     ],
+     "pieces": [
+      {
+       "id": "casks",
+       "piece": "stack of small casks",
+       "role": "store",
+       "put": {},
+       "why": "up from a boat this morning"
+      },
+      {
+       "id": "fish",
+       "piece": "fish basket",
+       "role": "store",
+       "put": {},
+       "why": "gar, still moving"
+      },
+      {
+       "id": "rope",
+       "piece": "rope coil",
+       "role": "store",
+       "put": {},
+       "why": "a boat's line"
+      },
+      {
+       "id": "net",
+       "piece": "rope and net on a post",
+       "role": "store",
+       "put": {},
+       "why": "wants mending"
+      },
+      {
+       "id": "bench",
+       "piece": "short street bench",
+       "role": "seat",
+       "put": {},
+       "why": "for whoever waits for a canoe"
+      }
+     ],
+     "goods": [],
+     "takes": [
+      "HungEel",
+      "HungGourd"
+     ],
+     "amount": "6 to 10, all along one edge; a man can always pass"
+    }
+   }
+  }
+ }
+}
