@@ -95,14 +95,14 @@
  ],
  "bounds": {
   "lo": [
-   -4.3,
-   -4.432,
+   -4.343,
+   -4.436,
    -0.2
   ],
   "hi": [
-   3.888,
-   7.043,
-   4.131
+   3.892,
+   7.088,
+   4.136
   ]
  },
  "zones": [
@@ -254,8 +254,8 @@
    "role": "berth",
    "id": "berth",
    "position": [
-    -3.292,
-    4.406,
+    -3.331,
+    4.412,
     0.0,
     4.5728
    ],
@@ -350,8 +350,8 @@
    "role": "top",
    "id": "niche-e",
    "position": [
-    -0.879,
-    6.718,
+    -0.886,
+    6.757,
     1.0,
     3.3161
    ],
@@ -462,8 +462,8 @@
    "role": "table",
    "id": "board-spot",
    "position": [
-    1.812,
-    4.155,
+    1.772,
+    4.152,
     0.0,
     1.6406
    ],
@@ -590,8 +590,8 @@
    "role": "store",
    "id": "x1-1",
    "position": [
-    -2.365,
-    2.911,
+    -2.33,
+    2.93,
     0,
     5.2185
    ],
@@ -752,6 +752,96 @@
   },
   {
    "id": "red-clay/DyeShop/take-0",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.455,
+    6.335,
+    1.6
+   ],
+   "yaw": -2.7669,
+   "scale": 0.583,
+   "section": "red-clay/DyeShop",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/DyeShop/take-1",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.602,
+    6.227,
+    1.6
+   ],
+   "yaw": -2.455,
+   "scale": 0.569,
+   "section": "red-clay/DyeShop",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/DyeShop/take-2",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.714,
+    6.145,
+    1.6
+   ],
+   "yaw": -5.9177,
+   "scale": 0.737,
+   "section": "red-clay/DyeShop",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/DyeShop/take-3",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.867,
+    6.032,
+    1.6
+   ],
+   "yaw": -3.8411,
+   "scale": 0.623,
+   "section": "red-clay/DyeShop",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/DyeShop/take-4",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -1.994,
+    5.939,
+    1.6
+   ],
+   "yaw": -0.4401,
+   "scale": 0.564,
+   "section": "red-clay/DyeShop",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/DyeShop/take-5",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -2.155,
+    5.82,
+    1.6
+   ],
+   "yaw": -4.8798,
+   "scale": 0.551,
+   "section": "red-clay/DyeShop",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/DyeShop/take-6",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -766,7 +856,7 @@
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/DyeShop/take-1",
+   "id": "red-clay/DyeShop/take-7",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -781,7 +871,7 @@
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/DyeShop/take-2",
+   "id": "red-clay/DyeShop/take-8",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -796,7 +886,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/DyeShop/take-3",
+   "id": "red-clay/DyeShop/take-9",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -811,7 +901,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/DyeShop/take-4",
+   "id": "red-clay/DyeShop/take-10",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -826,7 +916,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/DyeShop/take-5",
+   "id": "red-clay/DyeShop/take-11",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -841,7 +931,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/DyeShop/take-6",
+   "id": "red-clay/DyeShop/take-12",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -856,7 +946,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/DyeShop/take-7",
+   "id": "red-clay/DyeShop/take-13",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -871,7 +961,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/DyeShop/take-8",
+   "id": "red-clay/DyeShop/take-14",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -886,7 +976,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/DyeShop/take-9",
+   "id": "red-clay/DyeShop/take-15",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -901,7 +991,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/DyeShop/take-10",
+   "id": "red-clay/DyeShop/take-16",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -916,7 +1006,7 @@
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/DyeShop/take-11",
+   "id": "red-clay/DyeShop/take-17",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -931,7 +1021,7 @@
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/DyeShop/take-12",
+   "id": "red-clay/DyeShop/take-18",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -946,7 +1036,7 @@
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/DyeShop/take-13",
+   "id": "red-clay/DyeShop/take-19",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -961,7 +1051,7 @@
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/DyeShop/take-14",
+   "id": "red-clay/DyeShop/take-20",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -976,7 +1066,7 @@
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/DyeShop/take-15",
+   "id": "red-clay/DyeShop/take-21",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -991,7 +1081,7 @@
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/DyeShop/take-16",
+   "id": "red-clay/DyeShop/take-22",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -1006,7 +1096,7 @@
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/DyeShop/take-17",
+   "id": "red-clay/DyeShop/take-23",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1022,8 +1112,8 @@
   }
  ],
  "cost": {
-  "triangles": 29811,
+  "triangles": 31776,
   "draws": 14,
-  "solids": 548
+  "solids": 667
  }
 }

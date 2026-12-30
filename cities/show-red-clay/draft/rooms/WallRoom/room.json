@@ -95,14 +95,14 @@
  ],
  "bounds": {
   "lo": [
-   -8.866,
-   -3.954,
+   -8.876,
+   -3.962,
    -0.2
   ],
   "hi": [
-   8.836,
-   2.85,
-   3.096
+   8.848,
+   2.856,
+   3.106
   ]
  },
  "zones": [
@@ -237,15 +237,31 @@
    "role": "seat",
    "id": "sill-bench",
    "position": [
-    2.5,
-    -2.013,
+    1.783,
+    1.663,
     0,
-    -0.182
+    3.0116
    ],
    "extent": [
-    2.492,
-    0.5,
+    1.261,
+    0.48,
     0.46
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "berth-2",
+   "position": [
+    2.428,
+    -2.595,
+    0.44,
+    -0.2269
+   ],
+   "extent": [
+    2.12,
+    0.98,
+    1.1
    ],
    "built": true
   },
@@ -301,8 +317,8 @@
    "role": "top",
    "id": "niche-c",
    "position": [
-    4.864,
-    1.303,
+    4.851,
+    1.265,
     1.0,
     2.8185
    ],
@@ -365,10 +381,10 @@
    "role": "berth",
    "id": "mat-spot",
    "position": [
-    -2.644,
-    -1.553,
+    -2.708,
+    -1.565,
     0.0,
-    0.2094
+    0.1571
    ],
    "extent": [
     2.054,
@@ -381,10 +397,10 @@
    "role": "store",
    "id": "shelf-spot",
    "position": [
-    -7.888,
-    -2.844,
+    -7.084,
+    -0.586,
     0.0,
-    5.428
+    3.2812
    ],
    "extent": [
     0.996,
@@ -397,10 +413,10 @@
    "role": "store",
    "id": "x0-0",
    "position": [
-    -6.916,
-    -0.429,
+    -8.249,
+    -2.525,
     0,
-    3.159
+    5.0964
    ],
    "extent": [
     0.46,
@@ -413,10 +429,10 @@
    "role": "store",
    "id": "x0-1",
    "position": [
-    -7.531,
-    -0.598,
+    -7.834,
+    -3.063,
     0,
-    3.5779
+    5.5676
    ],
    "extent": [
     0.55,
@@ -429,10 +445,10 @@
    "role": "store",
    "id": "x0-2",
    "position": [
-    -7.089,
-    -3.401,
+    -7.164,
+    -3.388,
     0,
-    6.1436
+    6.0912
    ],
    "extent": [
     0.568,
@@ -445,10 +461,10 @@
    "role": "store",
    "id": "x0-3",
    "position": [
-    -6.417,
-    -3.347,
+    -6.478,
+    -3.408,
     0,
-    6.6148
+    6.5624
    ],
    "extent": [
     0.54,
@@ -477,10 +493,10 @@
    "role": "store",
    "id": "x1-1",
    "position": [
-    6.861,
-    -0.354,
+    5.738,
+    -2.941,
     0,
-    3.159
+    5.4105
    ],
    "extent": [
     0.67,
@@ -493,10 +509,10 @@
    "role": "store",
    "id": "x1-2",
    "position": [
-    5.751,
-    -3.036,
+    7.117,
+    -0.356,
     0,
-    5.4629
+    3.002
    ],
    "extent": [
     0.342,
@@ -565,8 +581,8 @@
    "kind": "daylight",
    "id": "day-1",
    "at": [
-    -2.304,
-    -1.72,
+    -2.296,
+    -1.76,
     1.27
    ],
    "radius": 4.2,
@@ -583,8 +599,8 @@
    "kind": "daylight",
    "id": "day-2",
    "at": [
-    0.0,
-    -1.45,
+    0.089,
+    -1.41,
     1.27
    ],
    "radius": 4.2,
@@ -601,26 +617,8 @@
    "kind": "daylight",
    "id": "day-3",
    "at": [
-    2.304,
-    -1.72,
-    1.27
-   ],
-   "radius": 4.2,
-   "strength": 0.75,
-   "colour": [
-    0.86,
-    0.82,
-    0.72
-   ],
-   "shadow": false,
-   "fixture": "the window"
-  },
-  {
-   "kind": "daylight",
-   "id": "day-4",
-   "at": [
-    4.589,
-    -2.486,
+    4.722,
+    -2.54,
     1.27
    ],
    "radius": 4.2,
@@ -672,11 +670,86 @@
    "yaw": -3.14159,
    "scale": 1.0,
    "section": "red-clay/WallRoom"
+  },
+  {
+   "id": "red-clay/WallRoom/take-0",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.568,
+    0.169,
+    1.6
+   ],
+   "yaw": -5.5552,
+   "scale": 0.624,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-bush"
+  },
+  {
+   "id": "red-clay/WallRoom/take-1",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.43,
+    0.24,
+    1.6
+   ],
+   "yaw": -1.8633,
+   "scale": 0.744,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/WallRoom/take-2",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.224,
+    0.345,
+    1.6
+   ],
+   "yaw": -3.2322,
+   "scale": 0.634,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/WallRoom/take-3",
+   "mesh": "ARGRcBunchMadder",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    6.055,
+    0.431,
+    1.6
+   ],
+   "yaw": -5.5685,
+   "scale": 0.668,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-madder"
+  },
+  {
+   "id": "red-clay/WallRoom/take-4",
+   "mesh": "ARGRcBunchBush",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    5.927,
+    0.497,
+    1.6
+   ],
+   "yaw": -3.6795,
+   "scale": 0.743,
+   "section": "red-clay/WallRoom",
+   "item": "red-clay-mound:bunch-bush"
   }
  ],
  "cost": {
-  "triangles": 38273,
+  "triangles": 36724,
   "draws": 11,
-  "solids": 594
+  "solids": 779
  }
 }

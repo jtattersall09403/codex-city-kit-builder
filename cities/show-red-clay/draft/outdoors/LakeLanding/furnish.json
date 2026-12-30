@@ -8,7 +8,7 @@
   {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "every household", "why": "plaster", "pose": [0.046, -4.5, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "rope", "piece": "rope coil", "role": "store", "put": {"fills": "rope-spot"}, "user": "the netters", "why": "mooring line", "pose": [-5.9, -3.4, 0.0, 3.1416], "form": "ware:RopeCoil"},
   {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "crate-spot"}, "user": "the cook", "why": "eel-paste, for the rowers", "pose": [-6.9, -4.1, 0.0, 3.3161], "form": "ware:OpenCrate"},
-  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"fills": "barrel-spot"}, "owner": "the cook", "contents": "stores", "lock": 0, "why": "palm ale", "pose": [6.2, -2.3, 0.0, 0.0], "form": "ware:OakBarrelStore"},
+  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"fills": "barrel-spot"}, "owner": "the cook", "contents": "stores", "lock": 0, "why": "palm ale", "pose": [8.3, -1.8, 0.0, 0.0], "form": "ware:OakBarrelStore"},
   {"id": "frame", "piece": "fish frame", "role": "store", "put": {"fills": "frame-spot"}, "user": "the netters", "why": "drying", "pose": [9.127, -4.7, 0.0, 6.1087], "form": "ArgonianLakeHouse.esl:000036"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}

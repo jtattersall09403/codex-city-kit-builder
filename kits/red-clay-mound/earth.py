@@ -21,7 +21,7 @@ RISE, GOING, SLOPE = .2, .32, .2/.32
 class Site:
     """One mass of earth and all that is joined to it. b: its body; m: what is not earth; fires, doors, plants, spots: rows in the place's metres."""
     def __init__(self, name, seed=0, wall=RED, climate=HOT, air=False, uneven=(.045, 1.7), hand=(.012, .42), rain=(0., .8)):
-        self.name, self.seed, self.wall, self.climate, self.b, self.m = name, seed, wall, climate, Clay(seed, air, uneven, hand, rain), Mesh(); self.fires, self.doors, self.soot, self.g, self.feet = [], [], [], np.random.default_rng(seed), []; self.tops = []; self.tint = None
+        self.name, self.seed, self.wall, self.climate, self.b, self.m = name, seed, wall, climate, Clay(seed, air, uneven, hand, rain), Mesh(); self.fires, self.doors, self.soot, self.g, self.feet = [], [], [], np.random.default_rng(seed), []; self.tops = []; self.tint = None; self.age = {}
 
     def fire(self, kind, at, width=None, **k): r = dict(kind=kind, at=[round(float(v), 3) for v in at], light=True, fixture='built in', **k); r |= dict(width=width) if width else {}; r['id'] = f'{self.name.lower()}-{len(self.fires)}'; self.fires.append(r); return r
 
@@ -39,6 +39,7 @@ class Site:
     def finish(self, tris, h=.13, run=18., tint=1., part=True, sills=(), keep=None, reach=5., flood=None, **k):
         """Skin the mass, weather it, shade its corners, and cut it into models no wider than `run`."""
         m = self.b.skin(Mesh(), tris, self.wall, self.tint or tint, h=h, keep=keep, **k)
+        import age; age.wear(m, self.seed, self.foot, self.soot, **{'damp': .55, 'high': .5, 'stain': .4, **self.age})
         weather.apply(m, self.climate, KIND, foot=self.foot, fires=self.soot, sills=sills)
         weather.apply(self.m, self.climate, KIND, foot=lambda x, y: self.foot(x, y)-2., fires=self.soot); m.add(self.m)
         if flood: m.shade(lambda P, N: np.where(P[:, 2:] < flood, np.array([.70, .66, .60]), 1.)*np.where(np.abs(P[:, 2:]-flood-.05) < .07, 1.22, 1.))
@@ -179,12 +180,12 @@ def fin(s, at, yaw, z0, z1, w=.75, deep=1.5):
     r = deep+.8; s.b.put(clay.Shape(f, (a[0]-r, a[1]-r, z0-.8), (a[0]+r, a[1]+r, z1)), k=.35); s.m.hull([(*(a+np.array([c*u-q*v, q*u+c*v])), z) for z, d in ((z0-.5, deep), (z1, deep*.38)) for u in (-.5, d) for v in (-w/2, w/2)])
 
 
-def bridge(s, a, b, w, z, hump=1.2, arches=3, thick=.5, pier=1.3, water=0., foot=-2.):
-    """A humped bridge of fired clay on round arches: the way over it w wide, z over the water at its ends. Returns its line."""
-    a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; T = np.linspace(0, 1, 13); line = [(*(a+(b-a)*t), z+hump*math.sin(math.pi*t)) for t in T]
+def bridge(s, a, b, w, z, hump=1.2, arches=3, thick=.5, pier=1.3, water=0., foot=-2., level=0.):
+    """A humped bridge of fired clay on round arches: the way over it w wide, z over the water at its ends. level: metres at its start that do not rise yet, where a stair or a door comes in. Returns its line."""
+    a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; T = np.r_[0, np.linspace(level/L, 1, 12)] if level else np.linspace(0, 1, 13); rise = lambda t: hump*math.sin(math.pi*max(0., (t*L-level)/(L-level))); line = [(*(a+(b-a)*t), z+rise(t)) for t in T]
     def body(P): d, _, _, h = clay._line(line, P); return clay.smax(d-w/2, np.maximum(P[:, 2]-h, foot-P[:, 2]), .3)
     lo, hi = np.minimum(a, b)-w/2, np.maximum(a, b)+w/2; s.b.put(clay.Shape(body, (*lo, foot), (*hi, z+hump)), k=.4); span = (L-pier*(arches+1))/arches; yaw = math.atan2(u[1], u[0])
-    for i in range(arches): t = (pier*(i+1)+span*(i+.5))/L; p = a+(b-a)*t; top = z+hump*math.sin(math.pi*t)-thick; s.b.dig(_arch(p, foot-.5, yaw, span, top, w+2, water), k=.25)
+    for i in range(arches): t = (pier*(i+1)+span*(i+.5))/L; p = a+(b-a)*t; top = z+rise(t)-thick; s.b.dig(_arch(p, foot-.5, yaw, span, top, w+2, water), k=.25)
     s.b.chart(Along([a, b], w/2+1.5)); v = np.array([-u[1], u[0]])
     for i in range(12):
         p, q = np.array(line[i]), np.array(line[i+1]); s.m.hull([np.r_[r[:2]+o*v*(w/2-.25), r[2]-.02-d] for r in (p, q) for o in (-1, 1) for d in (0, thick*.9)])

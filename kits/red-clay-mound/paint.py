@@ -31,7 +31,7 @@ def mud(n=2048):
                 for ox in (-n, 0, n):
                     for oy in (-n, 0, n): d.line([(u+ox, v+oy) for u, v in q], fill=int(g.uniform(150, 255)), width=max(2, int(.017*px)), joint='curve')
     k = np.asarray(I.filter(ImageFilter.GaussianBlur(.004*px)), 'f4')/255; k *= field.ease(field.noise(76, 2, 9, shape=(n, n)), -.9, .7); rim = np.clip(field.blur(k, 9)-k, 0, 1)
-    return c*(1-.42*k+.45*rim)[..., None], h-.009*k+.006*rim, np.clip(s+.10*k, 0, 1), m
+    return c*(1-.30*k+.30*rim)[..., None], h-.0060*k+.004*rim, np.clip(s+.10*k, 0, 1), m
 
 
 def coats(n=1024):
@@ -53,8 +53,10 @@ def band(n=2048):
     for i, name in enumerate(ROWS):
         y = i*.5
         if name == 'steps':
-            rail(y)
-            for x in np.arange(0, 4, .5): poly('white', [(x+a, y+b) for a, b in ((.02, .42), (.02, .32), (.10, .32), (.10, .22), (.18, .22), (.18, .10), (.27, .10), (.27, .22), (.35, .22), (.35, .32), (.43, .32), (.43, .42))]); poly('black', [(x+a, y+b) for a, b in ((.13, .42), (.13, .33), (.19, .33), (.19, .25), (.26, .25), (.26, .33), (.32, .33), (.32, .42))])
+            rail(y); [line('ochre', [(x, y+v+.004*np.sin(x*math_tau)) for x in X], .016) for v in (.035, .465)]
+            for x in np.arange(0, 4, .5):
+                if round(x*2) % 2 == 0: poly('white', [(x+a, y+b) for a, b in ((.02, .42), (.02, .32), (.10, .32), (.10, .22), (.18, .22), (.18, .10), (.27, .10), (.27, .22), (.35, .22), (.35, .32), (.43, .32), (.43, .42))]); poly('black', [(x+a, y+b) for a, b in ((.13, .42), (.13, .33), (.19, .33), (.19, .25), (.26, .25), (.26, .33), (.32, .33), (.32, .42))])
+                else: T = np.linspace(0, 1, 40); q = [(x+.25+(.03+.14*t)*np.cos(-2.2+t*9.6), y+.24+(.03+.14*t)*np.sin(-2.2+t*9.6)) for t in T]; [line('white', q[n:n+3], .020+.026*T[n]) for n in range(37)]; line('white', [q[-1], (x+.44, y+.40), (x+.50, y+.42)], .040); dot('ochre', x+.25, y+.24, .022, .022)
         if name == 'water': [line(k, [(x, y+v+.030*np.sin(x*math_tau*2+p)) for x in X], w) for v, k, w, p in ((.09, 'ochre', .030, 0), (.18, 'white', .040, .8), (.28, 'white', .026, 1.6), (.37, 'ochre', .034, 2.4), (.44, 'black', .016, 3.))]
         if name == 'teeth':
             rail(y, 'black', .018)
@@ -93,7 +95,7 @@ S = masonry.Stone
 BLOCKS = S(base=(92, 84, 80), pale=(132, 122, 112), joint=(48, 44, 42), others=(((108, 92, 80), .22), ((76, 72, 74), .2)), grain='dark_rock', high=(.34, .58), long=(.55, 1.35), split=.12, chips=.7, tool='comb', tooled=.45, vary=.6, deep=.016, proud=.008, corner=.018, gap=.012, moss=.12, stain=.5, belly=.006, seed=77)
 MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
         'RcBrick': lambda: (*masonry.stone(S(base=(142, 84, 56), pale=(176, 116, 80), joint=(96, 64, 48), others=(((120, 68, 48), .3), ((164, 108, 74), .2)), grain='rock_05', high=(.10, .14), long=(.26, .40), gap=.018, deep=.014, proud=.010, corner=.026, crooked=.009, chips=.9, flush=.35, pits=.5, seed=76), 1024), None, None),
-        'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.085, .055, .042), (.30, .20, .145), (.50, .36, .26)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
+        'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.080, .042, .030), (.30, .155, .098), (.50, .30, .20)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
         'RcDunmer': lambda: (*masonry.stone(BLOCKS), None, None),
         'RcWhite': lambda: (*masonry.stone(S(base=(224, 220, 206), pale=(240, 238, 228), joint=(140, 134, 118), others=(((210, 208, 196), .2),), grain='rock_01', high=(.40, .66), long=(.7, 1.5), chips=.6, tool='none', vary=.4, deep=.012, proud=.004, corner=.014, gap=.007, pits=.6, moss=.12, runs=.25, stain=.3, depth=.7, seed=78)), None, None),
         'RcWood': lambda: (*wood.timber(wood.Wood(base=(140, 102, 70), grey=.30, smoke=.04, wear=.5, checks=.8, knots=7., tool='adze', moss=.04, seed=63)), None, None),

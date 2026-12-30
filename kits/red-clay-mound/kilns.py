@@ -33,7 +33,8 @@ def mouth(s, at, a, w=.85, h=.9, deep=1.3, z=0., lit=True, hood=.3):
     o = np.array([math.cos(a), math.sin(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; yaw = a+math.pi/2
     s.b.put(clay.door(at-o*.1, yaw, w+2*hood, h+hood, .7, low=.2), k=.22); s.b.dig(clay.door(at-o*(deep/2-.5), yaw, w, h, deep+.7, low=-.02), k=.08); s.soot.append((*(at+o*.15)[:2], z+h*.8, .7))
     v = np.array([-o[1], o[0], 0]); s.b.rule(lambda C, n: ((C-at) @ o < .22) & ((C-at) @ o > -deep-.2) & (np.abs((C-at) @ v) < w/2+.03) & (C[:, 2] < z+h+.03) & (C[:, 2] > z-.06), RED, SOOT)
-    if lit: p = at-o*(deep*.5); s.fire('coals', (*p[:2], z+.06), max(.56, round(w*.8, 2)), light_at=[round(float(q), 3) for q in at+o*.35+[0, 0, h*.62]])
+    if lit == 'embers': p = at-o*(deep*.5); s.fire('coals', (*p[:2], z+.06), max(.5, round(w*.7, 2)))['light'] = False
+    elif lit: p = at-o*(deep*.5); s.fire('coals', (*p[:2], z+.06), max(.56, round(w*.8, 2)), light_at=[round(float(q), 3) for q in at+o*.35+[0, 0, h*.62]])
 
 
 def kiln(s, c, z=0., r=1.25, high=2., door=-math.pi/2, lit=True, seed=0):
@@ -69,8 +70,9 @@ def climbing_kiln(s, line, r=(2., 2.3), door=None, holes=True, lit=True):
 def oven(s, c, z=0., door=-math.pi/2, r=.72, stand=.75, lit=True):
     """A bread oven on a clay stand, wood kept under it."""
     o = np.array([math.cos(door), math.sin(door)]); s.b.put(clay.block((*c, z+stand/2-.1), (r*2.3, r*2.2, stand+.2), door+math.pi/2, .14), k=.12); s.b.put(clay.blob((*c, z+stand+.05), (r, r, .72)), k=.12); p = np.asarray(c)+o*(r*1.12); s.b.dig(clay.door((*p, z), door+math.pi/2, .62, .56, .95, low=-.03), k=.06); mouth(s, np.asarray(c)+o*r*.93, door, .52, .46, .8, z+stand, lit, .14)
+    e_ = np.r_[np.asarray(c)+o*r*.55, z+stand]; s.m.lathe(SLIP, e_, [(.24, -.02), (.18, .03), (.07, .05), (.001, .05)], 11, .36); [works.pole(s.m, e_+np.r_[o, 0]*(.02*i)+np.r_[-o[1], o[0], 0]*(.09*i-.13)+[0, 0, .05], e_-np.r_[o, 0]*(.20-.03*i)+np.r_[-o[1], o[0], 0]*(.06*i-.05)+[0, 0, .08], .026, WOOD, sides=6, seed=i, col=.22) for i in range(4)]
     if lit: s.fires[-1].update(kind='cook', width=.56)
-    v = np.array([-o[1], o[0]]); [works.pole(s.m, (*(p-o*.50+v*x), z+.08+h), (*(p-o*.02+v*x), z+.09+h), .055, WOOD, sides=6, seed=int(x*50)+i) for i, (x, h) in enumerate(((-.18, 0), (-.05, 0), (.09, .0), (.2, .02), (-.11, .1), (.03, .1), (.14, .11)))]
+    v = np.array([-o[1], o[0]]); [works.pole(s.m, (*(p-o*.50+v*x), z+.08+h), (*(p-o*.02+v*x), z+.09+h), .055*(1+.35*math.sin(i*2.3)), WOOD, sides=8, seed=int(x*50)+i, col=.62+.22*math.sin(i*3.1)) for i, (x, h) in enumerate(((-.18, 0), (-.05, 0), (.09, .0), (.2, .02), (-.11, .1), (.03, .1), (.14, .11)))]
     s.m.solid((*c, z+stand/2), (r*2.3, r*2.1, stand), door+math.pi/2); s.m.solid((*c, z+stand+.3), (r*1.4, r*1.4, .7), door)
 
 
@@ -84,8 +86,9 @@ def hearth(s, at, a, z=0., r=.92, high=1.5, top=3.4, lit=True, id='hearth', wood
     def flue(P): h = np.clip((P[:, 2]-z-high*.55)/(top-high*.55), 0, 1); return np.maximum(np.hypot(P[:, 0]-c[0]+o[0]*.25*h, P[:, 1]-c[1]+o[1]*.25*h)-(r*.62*(1-h)**1.6+.27), z+high*.5-P[:, 2])
     s.b.put(clay.Shape(flue, (*(c[:2]-r), z+high*.5), (*(c[:2]+r), z+top+.6)), k=.2); p = c+o*(r*.80)
     s.b.dig(clay.door(p-o*.15+[0, 0, .52], yaw, 1.02, .78, 1.05), k=.08); s.b.flat(clay.block(p-o*.18+[0, 0, .45], (1.14, 1.0, .12), yaw, .01), cut=s.b.air, k=.0)
-    if wood: s.b.dig(clay.door(p+[0, 0, .05], yaw, .66, .34, .8), k=.05); v = np.array([-o[1], o[0], 0]); [works.pole(s.m, p-o*.45+v*x+[0, 0, .10+h], p+o*.06+v*x+[0, 0, .10+h], .05, WOOD, sides=6, seed=i) for i, (x, h) in enumerate(((-.2, 0), (-.08, .0), (.05, .01), (.18, 0), (-.13, .09), (.0, .09), (.12, .09)))]
+    if wood: s.b.dig(clay.door(p+[0, 0, .05], yaw, .66, .34, .8), k=.05); v = np.array([-o[1], o[0], 0]); [works.pole(s.m, p-o*.45+v*x+[0, 0, .10+h], p+o*(.06+.05*math.sin(i*2.7))+v*x+[0, 0, .10+h], .05*(1+.35*math.sin(i*1.9)), WOOD, sides=8, seed=i, col=.62+.22*math.sin(i*3.3)) for i, (x, h) in enumerate(((-.2, 0), (-.08, .0), (.05, .01), (.18, 0), (-.13, .09), (.0, .09), (.12, .09)))]
     edge = clay.door(p-o*.15+[0, 0, .50], yaw, 1.10, .86, 1.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < 0) & ((C-p) @ o < .12), RED, SOOT, edge); s.soot.append((*(p+o*.12)[:2], z+1.05, .5))
+    g = np.random.default_rng(int(abs(c[0]*31+c[1]*7))); b = p-o*.20+[0, 0, .53]; w_ = np.array([-o[1], o[0], 0]); s.m.lathe(SLIP, b-[0, 0, .03], [(.40, 0), (.30, .035), (.12, .05), (.001, .05)], 11, .42); [works.pole(s.m, b+w_*(.30*math.cos(q))+o*.22*math.sin(q)+[0, 0, .05], b-w_*.10*math.cos(q)+[0, 0, .11+.03*n], .042, WOOD, sides=7, seed=n+3, col=.26) for n, q in enumerate((.2, 1.4, 2.7, 3.6, 5.3))]
     if lit: s.fire('cook', (*(p-o*.20)[:2], z+.53), .62, light_at=[round(float(q), 3) for q in p+o*.75+[0, 0, .95]], id=id)
     A = np.linspace(0, math.tau, 9)[:-1]; s.m.hull([(c[0]+r*math.cos(t), c[1]+r*math.sin(t), z+h) for t in A for h in (0, .5)]); s.m.hull([(c[0]-o[0]*.35+r*.6*math.cos(t), c[1]-o[1]*.35+r*.6*math.sin(t), z+h) for t in A for h in (.5, 1.9)]); getattr(s, 'levels', set()).update({z+.51})
     if hasattr(s, 'hold'): s.hold(id, 'hearth', c+o*(r*.2), a-math.pi/2, (2*r, 2*r, 1.6), z)

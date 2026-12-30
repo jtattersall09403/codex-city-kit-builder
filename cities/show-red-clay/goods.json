@@ -1342,7 +1342,7 @@
      "put": {
       "hung": "n",
       "height": 1.45,
-      "along": 0.6,
+      "along": 0.52,
       "in": "zone:A"
      },
      "user": "the cook",
@@ -1355,7 +1355,7 @@
      "put": {
       "hung": "n",
       "height": 1.45,
-      "along": 0.93,
+      "along": 0.98,
       "in": "zone:A"
      },
      "user": "a guest",
@@ -1374,6 +1374,20 @@
      "items": [
       "_ResourcePack.esl:0000EC",
       "ArgonianLakeHouse.esl:00000C"
+     ]
+    },
+    {
+     "id": "bed-2",
+     "piece": "sleeping pallet",
+     "role": "bed",
+     "put": {
+      "fills": "berth-2"
+     },
+     "user": "a guest",
+     "why": "in the wall, a guest's",
+     "must": true,
+     "serves": [
+      "sleep"
      ]
     }
    ],
@@ -2617,9 +2631,9 @@
      "piece": "small hanging",
      "role": "dressing",
      "put": {
-      "hung": "s",
+      "hung": "w",
       "height": 1.9,
-      "along": 0.42,
+      "along": 0.8,
       "in": "zone:A"
      },
      "user": "the merchant",
@@ -3278,8 +3292,8 @@
      "the cook",
      "palm ale",
      [
-      7.0,
-      -2.3,
+      8.3,
+      -1.6,
       180
      ],
      {}

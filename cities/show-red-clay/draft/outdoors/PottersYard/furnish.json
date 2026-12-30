@@ -6,7 +6,7 @@
   {"id": "urn", "piece": "great urn", "role": "store", "put": {"fills": "urn-spot"}, "user": "the potter's daughter", "why": "too large to carry: it is the sign of the yard", "pose": [7.6, -21.2, 0.0, 0.0], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"},
   {"id": "seat-1", "piece": "stool", "role": "seat", "put": {"fills": "seat-1-spot"}, "user": "a stoker", "why": "where he can see two fires", "pose": [7.4, -19.2, 0.0, 0.3491], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "seat-2", "piece": "stool", "role": "seat", "put": {"fills": "seat-2-spot"}, "user": "a stoker", "why": "for whoever has the next watch", "pose": [6.3, -19.5, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood-spot"}, "user": "the stokers", "why": "driftwood and cut reed root", "pose": [2.2, -18.4, 0.0, 4.7124], "form": "ware:SplitLogs"},
+  {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood-spot"}, "user": "the stokers", "why": "driftwood and cut reed root", "pose": [2.0, -18.746, 0.0, 4.7124], "form": "ware:SplitLogs"},
   {"id": "water", "piece": "wide jar", "role": "store", "put": {"fills": "water-spot"}, "user": "the stokers", "why": "the stokers drink more than the clay does", "pose": [5.3, -20.2, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "cart", "piece": "handcart on its legs", "role": "store", "put": {"fills": "cart-spot"}, "user": "the stokers", "why": "clay up from the pits", "pose": [1.2, -21.4, 0.0, 4.1888], "form": "ArgoniaOwn.esp:0F70C6"},
   {"id": "clay", "piece": "deep basket", "role": "store", "put": {"fills": "clay-spot"}, "user": "the stokers", "why": "clay", "pose": [2.6, -20.2, 0.0, 3.1416], "form": "ware:DeepBasket"},

@@ -110,11 +110,12 @@ def tunnel(path, w, h, p=2.8, floor=True):
     return Shape(f, *_box(L, w/2, L[:, 2].min()-.2*h*(not floor), L[:, 2].max()+h))
 
 
-def door(at, yaw, w=1.5, h=2.3, deep=1.2, z=None, square=False, low=0.):
-    """A round-topped opening through a face that looks along -y when yaw is 0. low: how far it goes below its own foot."""
+def door(at, yaw, w=1.5, h=2.3, deep=1.2, z=None, square=False, low=0., point=False):
+    """A round-topped opening through a face that looks along -y when yaw is 0. low: how far it goes below its own foot. point: a pointed head, of two arcs."""
     c, s = math.cos(yaw), math.sin(yaw); x0, y0 = at[:2]; z0 = at[2] if len(at) > 2 else 0. if z is None else z
     def f(P):
         x, y = P[:, 0]-x0, P[:, 1]-y0; u, v, t = x*c+y*s, -x*s+y*c, P[:, 2]-z0
+        if point: g = h-.95*w; e = np.where(t > g, np.hypot(np.abs(u)+.70*w, t-g)-1.20*w, np.abs(u)-w/2); return np.maximum(np.maximum(e, -t-low), np.abs(v)-deep/2)
         e = np.maximum(np.abs(u)-w/2, t-h) if square else np.where(t > h-w/2, np.hypot(u, t-h+w/2)-w/2, np.abs(u)-w/2)
         return np.maximum(np.maximum(e, -t-low), np.abs(v)-deep/2)
     r = math.hypot(w, deep)/2; return Shape(f, (x0-r, y0-r, z0-low), (x0+r, y0+r, z0+h), True)
@@ -156,7 +157,7 @@ class Round:
         q = np.hypot(*(P[:, :2]-self.c).T); d = np.abs(q-self.r); return np.where((P[:, 2] > self.z0) & (P[:, 2] < self.z1), np.where((q > self.r*.42) & (q < self.r), 0, d) if self.dome else d, 1e3)-self.reach
     def away(self, P): v = P[:, :2]-self.c; return np.column_stack((v/np.maximum(np.linalg.norm(v, axis=1), 1e-6)[:, None], np.zeros(len(P))))
     def uv(self, T, k):
-        n = max(1, round(math.tau*self.r/k)); a = np.arctan2(T[..., 1]-self.c[1], T[..., 0]-self.c[0]); a = a[:, :1]+(a-a[:, :1]+math.pi) % math.tau-math.pi; q = np.hypot(T[..., 0]-self.c[0], T[..., 1]-self.c[1]); return np.stack((a/math.tau*n, (T[..., 2]+self.dome*.75*np.maximum(self.r-.10-q, 0))/k), -1)
+        n = max(1, round(math.tau*self.r/k)); a = np.arctan2(T[..., 1]-self.c[1], T[..., 0]-self.c[0]); a = a[:, :1]+(a-a[:, :1]+math.pi) % math.tau-math.pi; q = np.hypot(T[..., 0]-self.c[0], T[..., 1]-self.c[1]); return np.stack((a/math.tau*n, (T[..., 2]+self.dome*.75*np.maximum(self.r-.10-q, 0)*np.clip((T[..., 2]-self.z0-.45*(self.z1-self.z0))/.6, 0, 1))/k), -1)
 
 
 class Along:
@@ -312,13 +313,14 @@ class Clay:
         return m
 
     def lay(self, P):
-        """How the sheet is laid on each triangle, chosen by the way its whole neighbourhood looks and never by its own: 0 from above, 1 to 8 from a side, 9 on by a chart."""
-        w = self.way; C = P.mean(1); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); side = lambda q: 1+np.round(np.arctan2(q[:, 1], q[:, 0])/(math.pi/4)).astype(int) % 8; steep = np.abs(n[:, 2]) < .985; out = np.where((np.abs(w[:, 2]) > .74) | (np.abs(n[:, 2]) > .93), 0, side(w)); a = (out-1)*math.pi/4; bad = (out > 0) & (np.abs(n[:, 0]*np.cos(a)+n[:, 1]*np.sin(a)) < .5) & steep; out[bad] = np.where(np.abs(n[bad, 2]) > .7, 0, side(n[bad]))
+        """How the sheet is laid on each triangle, chosen by the way its whole neighbourhood looks and never by its own: 0 from above, 1 to 8 from a side,
+        101 to 108 from a side and half above, 201 to 208 from a side and half below, 9 on by a chart. A slope laid from the side or from above is drawn out into streaks."""
+        w = self.way; C = P.mean(1); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); out = _way(w); bad = np.abs((n*_look(out)).sum(1)) < .55; out[bad] = _way(n[bad])
         if self.charts:
             d = np.stack([c.off(C) for c in self.charts]); d = np.where((d < 0) & np.array([getattr(c, 'first', False) for c in self.charts])[:, None], d-9., d); near = d.argmin(0); hit = d.min(0) < 0
             for i, c in enumerate(self.charts):
-                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .74) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[(v > .45) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid)]] = 9+i          # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
-        return out
+                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .80) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[(v > .66) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid)]] = 9+i          # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
+        return _together(P, n, out)
 
     def uv(self, T, lay, k, flat=False):
         lay = np.asarray(lay); out = np.zeros((*T.shape[:2], 2))
@@ -326,9 +328,29 @@ class Clay:
         for q in np.unique(lay):
             i = lay == q
             if q == 0: out[i] = T[i][..., :2]/k
+            elif q > 100: a = (q % 100-1)*math.pi/4; h = T[i][..., 0]*math.cos(a)+T[i][..., 1]*math.sin(a); out[i] = np.stack((T[i][..., 0]*-math.sin(a)+T[i][..., 1]*math.cos(a), (T[i][..., 2]+(h if q > 200 else -h))*math.sqrt(.5)), -1)/k
             elif q < 9: a = (q-1)*math.pi/4; out[i] = np.stack((T[i][..., 0]*-math.sin(a)+T[i][..., 1]*math.cos(a), T[i][..., 2]), -1)/k
             else: out[i] = self.charts[q-9].uv(T[i], k)
         return out
+
+
+def _together(P, n, q, times=4):
+    """A face that is laid otherwise than two of the three beside it takes their lay, where that does not draw it out."""
+    pairs = neighbours(np.unique(np.round(P, 4).reshape(-1, 3), axis=0, return_inverse=True)[1].reshape(-1, 3)); i, j = np.concatenate((pairs, pairs[:, ::-1])).T; o = np.argsort(i, kind='stable'); i, j = i[o], j[o]; nth = np.arange(len(i))-np.searchsorted(i, i); k = nth < 3; i, j, nth = i[k], j[k], nth[k]; B = np.full((len(q), 3), -1); B[i, nth] = j
+    for _ in range(times):
+        N = np.where(B >= 0, q[B], -1-np.arange(3)); two = np.where((N[:, 0] == N[:, 1]) | (N[:, 0] == N[:, 2]), N[:, 0], np.where(N[:, 1] == N[:, 2], N[:, 1], -9)); m = (two >= 0) & (two != q); chart = (two > 8) & (two < 100); fits = np.abs((n*_look(np.where(chart | (two < 0), 0, two))).sum(1)) > .55; m &= np.where(chart, np.abs(n[:, 2]) < .72, fits); q = np.where(m, two, q)
+        if not m.any(): break
+    return q
+
+
+def _way(n):
+    """The nearest of the ways a sheet is laid from, for each way of looking: level, eight sides, and the eight halfway up and halfway down."""
+    side = 1+np.round(np.arctan2(n[:, 1], n[:, 0])/(math.pi/4)).astype(int) % 8; z = n[:, 2]/np.maximum(np.linalg.norm(n, axis=1), 1e-9); return np.where(np.abs(z) > .90, 0, np.where(np.abs(z) > .45, np.where(z > 0, 100, 200)+side, side))
+
+
+def _look(q):
+    """The way each of them looks."""
+    a = (q % 100-1)*math.pi/4; up = np.where(q > 200, -1., np.where(q > 100, 1., 0.)); D = np.column_stack((np.cos(a), np.sin(a), up))/np.sqrt(1+up**2)[:, None]; D[q == 0] = (0, 0, 1.); return D
 
 
 def _sides(T, n, k):

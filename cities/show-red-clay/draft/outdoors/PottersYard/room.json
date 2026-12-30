@@ -54,6 +54,30 @@
    ],
    "width": 0.61,
    "id": "kiln0-0"
+  },
+  {
+   "kind": "coals",
+   "at": [
+    9.486,
+    -16.686,
+    0.38
+   ],
+   "light": false,
+   "fixture": "built in",
+   "width": 0.53,
+   "id": "kiln1-0"
+  },
+  {
+   "kind": "coals",
+   "at": [
+    1.547,
+    -17.07,
+    0.38
+   ],
+   "light": false,
+   "fixture": "built in",
+   "width": 0.53,
+   "id": "kiln3-0"
   }
  ],
  "reserves": [
@@ -157,8 +181,8 @@
    "role": "store",
    "id": "wood-spot",
    "position": [
-    2.2,
-    -18.4,
+    2.0,
+    -18.746,
     0.0,
     1.5708
    ],

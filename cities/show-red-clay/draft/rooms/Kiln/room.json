@@ -97,14 +97,14 @@
  ],
  "bounds": {
   "lo": [
-   -2.65,
-   -6.987,
+   -2.665,
+   -6.992,
    -6.621
   ],
   "hi": [
    21.875,
-   18.217,
-   7.268
+   18.221,
+   7.272
   ]
  },
  "zones": [
@@ -534,10 +534,10 @@
    "role": "store",
    "id": "fuel",
    "position": [
-    -1.504,
-    -0.46,
+    -1.411,
+    -0.599,
     0.0,
-    5.0091
+    5.1138
    ],
    "extent": [
     1.048,
@@ -566,10 +566,10 @@
    "role": "store",
    "id": "ware-rack",
    "position": [
-    -1.454,
-    6.056,
+    -1.474,
+    5.957,
     1.0,
-    4.0841
+    4.1364
    ],
    "extent": [
     0.996,
@@ -646,10 +646,10 @@
    "role": "store",
    "id": "x3-1",
    "position": [
-    -2.022,
-    16.218,
+    -1.302,
+    13.934,
     3.0,
-    4.4157
+    5.62
    ],
    "extent": [
     0.998,
@@ -662,10 +662,10 @@
    "role": "store",
    "id": "x3-2",
    "position": [
-    -1.23,
-    14.026,
+    -1.795,
+    16.476,
     3.0,
-    5.62
+    4.2586
    ],
    "extent": [
     0.568,
@@ -796,6 +796,23 @@
   {
    "kind": "coals",
    "at": [
+    1.153,
+    7.836,
+    2.08
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    0.846,
+    8.465,
+    2.39
+   ],
+   "id": "kiln-0",
+   "width": 0.5
+  },
+  {
+   "kind": "coals",
+   "at": [
     0.0,
     -1.95,
     0.07
@@ -807,7 +824,7 @@
     -1.2,
     0.7
    ],
-   "id": "kiln-0",
+   "id": "kiln-1",
    "width": 0.9
   },
   {
@@ -819,7 +836,7 @@
    ],
    "light": true,
    "fixture": "built in",
-   "id": "kiln-1"
+   "id": "kiln-2"
   },
   {
    "kind": "candle",
@@ -830,7 +847,7 @@
    ],
    "light": true,
    "fixture": "built in",
-   "id": "kiln-2"
+   "id": "kiln-3"
   },
   {
    "kind": "lantern",
@@ -1475,7 +1492,7 @@
   },
   {
    "id": "red-clay/Kiln/take-32",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1484,13 +1501,13 @@
     2.58
    ],
    "yaw": -2.66,
-   "scale": 0.861,
+   "scale": 0.734,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:bowl"
   },
   {
    "id": "red-clay/Kiln/take-33",
-   "mesh": "ARGRcPotTall",
+   "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
@@ -1501,10 +1518,40 @@
    "yaw": -2.66,
    "scale": 0.763,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:pot-small"
   },
   {
    "id": "red-clay/Kiln/take-34",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.838,
+    9.253,
+    3.0
+   ],
+   "yaw": -2.2246,
+   "scale": 1.045,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/Kiln/take-35",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.697,
+    8.989,
+    3.0
+   ],
+   "yaw": -3.0405,
+   "scale": 1.059,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-36",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -1519,7 +1566,7 @@
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/Kiln/take-35",
+   "id": "red-clay/Kiln/take-37",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -1534,7 +1581,7 @@
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/Kiln/take-36",
+   "id": "red-clay/Kiln/take-38",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -1549,7 +1596,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-37",
+   "id": "red-clay/Kiln/take-39",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -1564,7 +1611,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/Kiln/take-38",
+   "id": "red-clay/Kiln/take-40",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -1579,7 +1626,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-39",
+   "id": "red-clay/Kiln/take-41",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -1594,7 +1641,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/Kiln/take-40",
+   "id": "red-clay/Kiln/take-42",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -1609,7 +1656,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/Kiln/take-41",
+   "id": "red-clay/Kiln/take-43",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -1624,7 +1671,7 @@
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/Kiln/take-42",
+   "id": "red-clay/Kiln/take-44",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -1639,7 +1686,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-43",
+   "id": "red-clay/Kiln/take-45",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -1654,7 +1701,7 @@
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-44",
+   "id": "red-clay/Kiln/take-46",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -1670,8 +1717,8 @@
   }
  ],
  "cost": {
-  "triangles": 73178,
+  "triangles": 78582,
   "draws": 12,
-  "solids": 1543
+  "solids": 1596
  }
 }

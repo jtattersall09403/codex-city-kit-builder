@@ -11,7 +11,7 @@
   {"id": "c", "role": "goods", "put": {"on": "niche-c"}, "goods": "household", "owner": "the herbalist", "amount": "full", "why": "bread, a book and her pots", "items": ["Skyrim.esm:065C97", "Skyrim.esm:01ACB9", "Skyrim.esm:0B9BD2", "ArgonianLakeHouse.esl:00000C"]},
   {"id": "x0-0", "piece": "tall jar", "role": "store", "put": {"fills": "x0-0"}, "user": "the herbalist", "why": "spirit", "pose": [0.639, 3.005, 0.0, 6.0738], "form": "ware:OilJar"},
   {"id": "x0-1", "piece": "wide jar", "role": "store", "put": {"fills": "x0-1"}, "user": "the herbalist", "why": "leeches", "pose": [-2.568, -1.482, 0.0, 2.0944], "form": "ware:StoreJar"},
-  {"id": "x0-2", "piece": "wide basket", "role": "store", "put": {"fills": "x0-2"}, "user": "the herbalist", "why": "moss", "pose": [-2.262, -2.037, 0.0, 2.3038], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "x0-2", "piece": "wide basket", "role": "store", "put": {"fills": "x0-2"}, "user": "the herbalist", "why": "moss", "pose": [-2.232, -2.01, 0.0, 2.3038], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "x0-3", "piece": "murk jar", "role": "store", "put": {"fills": "x0-3"}, "user": "the herbalist", "why": "salve", "pose": [0.165, 3.149, 0.0, 6.2308], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "x0-4", "piece": "lidded basket", "role": "store", "put": {"fills": "x0-4"}, "user": "the herbalist", "why": "bark", "pose": [-1.823, -2.509, 0.0, 2.5133], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "x0-6", "piece": "small crate", "role": "store", "put": {"fills": "x0-6"}, "user": "the herbalist", "why": "roots", "pose": [-1.484, -2.913, 0.0, 2.6703], "form": "ArgoniaOwn.esp:0F70BF"},

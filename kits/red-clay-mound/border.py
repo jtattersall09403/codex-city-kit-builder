@@ -82,8 +82,8 @@ def span(a, b, w=1.7, sag=.35, seed=0):
 
 def white_arch(s, at, a, w=5., h=7.5, thick=1.1, broken=False):
     """A pale arch of the elves, tall and round-shouldered, on slender paired piers. It holds the place of the Ayleid lane's own."""
-    o, v = rooms._out(a), rooms._out(a+math.pi/2); at = np.asarray(at, float); yaw = a+math.pi/2; s.b.put(clay.door(at-[0, 0, .5], yaw, w+2.4, h+1.5, thick), k=0.); s.b.dig(clay.door(at-[0, 0, .6], yaw, w, h+.6, thick+1), k=0.); s.b.dig(clay.door(at-[0, 0, .6], yaw, w+.5, h+.95, .30, low=0), k=0.) if False else None
-    ring = clay.door(at-[0, 0, .5], yaw, w+.7, h+.85, thick+.34); s.b.put(clay.Shape(lambda P: np.maximum(ring(P), -clay.door(at-[0, 0, .6], yaw, w, h+.6, 9.)(P)), ring.lo, ring.hi), k=0.)
+    o, v = rooms._out(a), rooms._out(a+math.pi/2); at = np.asarray(at, float); yaw = a+math.pi/2; s.b.put(clay.door(at-[0, 0, .5], yaw, w+2.4, h+2.4, thick, point=True), k=0.); s.b.dig(clay.door(at-[0, 0, .6], yaw, w, h+.6, thick+1, point=True), k=0.); s.b.dig(clay.door(at-[0, 0, .6], yaw, w+.5, h+.95, .30, low=0), k=0.) if False else None
+    ring = clay.door(at-[0, 0, .5], yaw, w+.7, h+1.15, thick+.34, point=True); outer = clay.door(at-[0, 0, .5], yaw, w+1.7, h+1.9, thick+.16, point=True); mid_ = clay.door(at-[0, 0, .5], yaw, w+1.25, h+1.55, 9., point=True); s.b.put(clay.Shape(lambda P: np.maximum(outer(P), -mid_(P)), outer.lo, outer.hi), k=0.); s.b.put(clay.Shape(lambda P: np.maximum(ring(P), -clay.door(at-[0, 0, .6], yaw, w, h+.6, 9., point=True)(P)), ring.lo, ring.hi), k=0.)
     for x in (-1, 1):
         for y in (-.4, .4): p = at+v*x*(w/2+1.45)+o*y*thick*1.6; s.b.put(clay.drum(p[:2], .32, at[2]-.5, at[2]+h*.62, .0, .10, uneven=0., soft=.03), clay.block((*p[:2], at[2]+h*.62+.12), (.95, .95, .28), yaw, .03), clay.block((*p[:2], at[2]-.1), (1., 1., .5), yaw, .03), k=0.)
         s.m.solid(at+v*x*(w/2+.7)+[0, 0, h*.4], (1.6, thick+.6, h*.8+1), yaw)
@@ -105,8 +105,10 @@ def hall(s, w=9., d=7., high=3.6, piers=(4, 3)):
         for sg in (-1, 1):
             for path in ([(-w/2, sg*d/2), (w/2, sg*d/2)], [(sg*w/2, -d/2), (sg*w/2, d/2)]): s.b.band(clay.Along(path, .22), z0, .62, (.8455, 1.0), CARVED, .95)
     for x in np.linspace(-w/2, w/2, 5)[1:-1]: craft.member(s.m, (x, -d/2-.05, high-.13), (x, d/2+.05, high-.13), .30, .36, WOOD, 'beam0', col=.58, seed=int(x*9)+20, arris=.018); s.m.solid((x, 0, high-.13), (.30, d, .36))
-    for y in np.linspace(-d/2, d/2, 6)[1:-1]:
-        for a, b in zip(np.linspace(-w/2, w/2, 5), np.linspace(-w/2, w/2, 5)[1:]): craft.member(s.m, (a+.13, y, high-.06), (b-.13, y, high-.06), .17, .20, WOOD, 'beam1', col=.66, seed=int(a*7+y*5)+50, arris=.012)
+    for y in np.linspace(-d/2, d/2, 9)[1:-1]:
+        for a, b in zip(np.linspace(-w/2, w/2, 5), np.linspace(-w/2, w/2, 5)[1:]): craft.member(s.m, (a+.13, y, high-.12), (b-.13, y, high-.12), .15, .22, WOOD, 'beam1', col=.66, seed=int(a*7+y*5)+50, arris=.012)
+    for a, b in zip(np.linspace(-w/2, w/2, 5), np.linspace(-w/2, w/2, 5)[1:]):          # and the small pieces between, that close each square
+        for y0, y1 in zip(np.linspace(-d/2, d/2, 9), np.linspace(-d/2, d/2, 9)[1:]): craft.member(s.m, ((a+b)/2, y0+.07, high-.11), ((a+b)/2, y1-.07, high-.11), .12, .18, WOOD, 'beam1', col=.6, seed=int(a*5+y0*9)+90, arris=.010)
     for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high-.035), (w/2+.05, q, high-.035), d/24-.004, .05, WOOD, f'board{i % 4}', col=.34+.06*(i % 3), seed=i, arris=0.)
     return s
 
@@ -115,6 +117,7 @@ def pier(s, c, z, high, r=.34):
     """A round pier of drums on a square foot, its head stepped out to carry a beam."""
     s.b.put(clay.drum(c, r, z-.1, z+high+.2, 1/60, .0, uneven=0., soft=.02), k=0.); s.b.put(clay.block((*c, z+.14), (2.5*r, 2.5*r, .34), 0, .03), clay.drum(c, r*1.18, z+.2, z+.46, 0, 0, uneven=0., soft=.05), k=0.)
     for i, q in enumerate((1.12, 1.30, 1.50)): s.b.put(clay.drum(c, r*q, z+high-.86+.17*i, z+high-.70+.17*i+(.4 if i == 2 else 0), 0, 0, uneven=0., soft=.03), k=0.)
+    s.b.band(clay.Round(c, r, z+high-1.36, z+high-.94, .12), z+high-1.33, .34, (.8455, 1.0), CARVED, 1.05); [s.m.lathe(DUNMER, (*c, z+h), [(r*.96, 0), (r*1.10, .015), (r*1.15, .05), (r*1.10, .085), (r*.96, .10)], 16, .92) for h in (high-1.42, high-.98, .50)]          # a carved ring between two rolls
     s.b.chart(clay.Round(c, r, z+.3, z+high, .22)); s.m.solid((*c, z+high/2), (1.9*r, 1.9*r, high), 0)
 
 
@@ -125,6 +128,12 @@ def hood_hearth(s, at, high, w=2.5, deep=.95):
     def f(P): h = np.clip((P[:, 2]-1.5)/(high-1.5), 0, 1); k = (1-h)**2.2; return np.maximum(np.maximum(np.abs(P[:, 0]-x)-(.46+(w/2-.42)*k), np.abs(P[:, 1]-y)-(.36+(deep-.36)*k)), np.maximum(1.45-P[:, 2], P[:, 2]-high-.1))*.8
     b.put(clay.Shape(f, (x-w/2, y-deep, 1.45), (x+w/2, y+.4, high+.1)), k=.03); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < w/2) & (C[:, 1] > y-deep-.02) & (C[:, 1] < y+.1) & (C[:, 2] > 1.52) & (f(C) < .03), SLIP, (.30, .26, .235)); b.band(clay.Along([(x-w/2-.15, y-deep), (x+w/2+.15, y-deep)], .30), 1.02, .27, (.862, .986), CARVED, 1.)
     b.dig(clay.door((x, y-deep/2+.1, .16), 0, 1.42, .98, deep+.5), k=0.); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < .715) & (C[:, 1] > y-deep+.02) & (C[:, 1] < y+.6) & (C[:, 2] < 1.16), 'RcBrick', (.40, .34, .31)); s.fire('hearth', (x, y-deep/2+.05, .20), .9, id='hearth', light_at=[x, y-deep-.45, .9]); s.hold('hearth', 'hearth', (x, y-deep/2), math.pi, (w+.3, deep+.35, 1.7)); s.m.solid((x, y-deep/2+.05, high/2), (w-.3, deep-.2, high)); s.soot.append((x, y-deep, 1.2, .5))
+    import houses
+    houses.rim(s.m, (x, y-deep-.03, .17), -math.pi/2, 1.50, 1.03, .062, DUNMER, .95, True, 3); houses.rim(s.m, (x, y-deep-.03, .17), -math.pi/2, 1.76, 1.17, .040, DUNMER, .80, True, 5)          # two rolls round the arch
+    K = [(1-h_)**2.2 for h_ in np.linspace(.01, .97, 12)]; stone_ = craft.Stock(DUNMER, {'beam0': (0., .32), 'end': (.4, .5)}, 4., 'stone')
+    for sg in (-1, 1):
+        L = [np.array([x+sg*(.46+(w/2-.42)*q-.03), y-(.36+(deep-.36)*q)-.02, 1.5+(high-1.5)*h_]) for q, h_ in zip(K, np.linspace(.01, .97, 12))]; [craft.member(s.m, p0, p1, .10, .09, stone_, 'beam0', col=.8, seed=i_, arris=.02) for i_, (p0, p1) in enumerate(zip(L, L[1:]))]; b.put(clay.block((x+sg*(w/2-.02), y-deep-.10, 1.20), (.26, .26, .26), 0, .03), clay.block((x+sg*(w/2-.02), y-deep-.14, 1.32), (.34, .36, .12), 0, .03), k=0.)
+    s.m.lathe(DUNMER, (x, y-.80, 2.02), [(.001, .0)], 3, 1.) if False else None; b.band(clay.Along([(x-w/2-.2, y-deep+.1), (x+w/2+.2, y-deep+.1)], .50), 1.62, .30, (.8455, 1.0), CARVED, 1.1)
 
 
 def shrine(s, at, a, z=.98, w=.86, h=1.15):
@@ -134,6 +143,7 @@ def shrine(s, at, a, z=.98, w=.86, h=1.15):
     o = rooms._out(a); v = rooms._out(a+math.pi/2); p = np.r_[np.asarray(at, float), z]; yaw = a-math.pi/2; s.b.put(clay.door(p-o*.02-[0, 0, .10], yaw, w+.40, h+.34, .26, low=.0), clay.block(p-o*.12-[0, 0, .12], (w+.62, .46, .16), yaw, .03), k=0.); s.b.dig(clay.door(p+o*.2, yaw, w, h, .8), k=0.); s.b.flat(clay.block(p+o*.2-[0, 0, .05], (w+.1, .75, .1), yaw, .0), cut=True, k=0.); s.levels |= {z}
     yard.hang(s.m, p-o*.32-v*(w/2+.12)-[0, 0, .05], p-o*.32+v*(w/2+.12)-[0, 0, .05], .52, 'red', 5, .03, .06); s.hold('shrine', 'top', p+o*.14, a+math.pi/2, (w-.1, .42, .02), z)
     for sg in (-1, 1): s.fire('candle', p-o*.12+v*sg*.33+[0, 0, .0], id=f'shrine-{sg+1}')
+    A, R = np.linspace(-.12, math.pi+.12, 55), np.linspace(.05, 1., 6); q0 = p+o*.36+[0, 0, .16]; G = np.array([[q0+v*(w*.47*r_*math.cos(t))+[0, 0, (h-.20)*r_*max(math.sin(t), -.1)]-o*(.02+.075*r_*abs(math.sin(4.5*t))+.05*r_**2) for t in A] for r_ in R]); f_ = np.cross(G[2, 21]-G[2, 20], G[3, 20]-G[2, 20]) @ -o < 0; s.m.grid(DUNMER, G, np.stack((G @ v/4, G[..., 2]/4), -1), np.linspace(.45, .95, 6)[:, None, None]*np.ones((6, 55, 3)), True, flip=f_)          # the back is a shell
 
 
 def silk_lantern(s, at, top, colour='amber', seed=0, r=.17):

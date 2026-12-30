@@ -10,9 +10,11 @@ from pathlib import Path
 
 import numpy as np
 
+from lite import craft
 from lite.mesh import Mesh
+from stock import FIBRE
 
-ITEMS = {'PotSmall': 'pot-small', 'PotTall': 'pot-tall', 'Bowl': 'bowl', 'RawPot': 'raw-pot', 'RawBowl': 'raw-bowl', 'BunchMat': 'bunch-mat', 'BunchFern': 'bunch-fern', 'BunchBush': 'bunch-bush', 'BunchBeard': 'bunch-beard', 'BunchReed': 'bunch-reed', 'BunchMadder': 'bunch-madder'}
+ITEMS = {'PotSmall': 'pot-small', 'PotTall': 'pot-tall', 'Bowl': 'bowl', 'RawPot': 'raw-pot', 'RawBowl': 'raw-bowl', 'BunchMat': 'bunch-mat', 'BunchFern': 'bunch-fern', 'BunchBush': 'bunch-bush', 'BunchBeard': 'bunch-beard', 'HungEel': 'hung-eel', 'BunchReed': 'bunch-reed', 'BunchMadder': 'bunch-madder'}
 SIZE = {'PotSmall': (.115, .19), 'PotTall': (.115, .30), 'Bowl': (.135, .125), 'RawPot': (.12, .24), 'RawBowl': (.13, .12)}          # half its width, its height
 
 
@@ -38,9 +40,12 @@ def made(key):
     import rooms
     import yard
     m = Mesh()
-    if key.startswith('Bunch'):
+    if key == 'HungEel':
+        from stock import SHELF
+        L = [(0, 0, .02), (.01, 0, -.06), (-.012, .008, -.25), (.014, -.006, -.45), (.004, .01, -.62), (.02, 0, -.74)]; craft.rope(m, [(0, 0, .06), (0, 0, -.03)], .006, FIBRE, sides=3, tail=False); P = craft.smooth_path(np.array(L), .07); n = len(P); A = np.linspace(0, math.tau, 8); w = np.interp(np.linspace(0, 1, n), (0, .06, .16, .7, 1), (.018, .034, .036, .028, .006)); G = np.array([[p+np.array([r*.72*math.cos(a), r*math.sin(a), 0]) for a in A] for p, r in zip(P, w)]); m.grid('RcGlaze', G[::-1], np.stack(np.broadcast_arrays((A/math.tau*.1)[None], (np.linspace(0, .5, n))[:, None]), -1), np.array([.26, .17, .10]), True); z0, z1, q = -.74, 0., .035
+    elif key.startswith('Bunch'):
         i = {'BunchMat': 0, 'BunchFern': 1, 'BunchBush': 2, 'BunchBeard': 3}.get(key); L, r = (.56, .12) if i is None else (.52, .13)
-        rooms.bunch(m, (0, 0, 0), L, r, {None: (.85, .66, .28), 0: (.62, .70, .42), 1: (.70, .74, .46), 2: (.66, .68, .44), 3: (.70, .60, .42)}[i] if key != 'BunchMadder' else (.80, .40, .22), {None: 7}.get(i, i), 'reed' if i is None else 'leaf'); z0, z1, q = -L*.95, -.03, r*.7
+        rooms.bunch(m, (0, 0, 0), L, r, {None: (1., .86, .52), 0: (.62, .62, .38), 1: (.66, .62, .36), 2: (.58, .60, .36), 3: (.72, .60, .38)}[i] if key != 'BunchMadder' else (.95, .50, .36), {None: 7}.get(i, i), 'reed' if i is None else 'leaf'); z0, z1, q = -L*.95, -.03, r*.7
     else:
         r, h = SIZE[key]; q, z0, z1 = r*.86, 0., h
         m.add(yard.small_pot(r, h, {'PotSmall': 11, 'PotTall': 4, 'Bowl': 8, 'RawPot': 3, 'RawBowl': 21}[key], raw=key.startswith('Raw')))

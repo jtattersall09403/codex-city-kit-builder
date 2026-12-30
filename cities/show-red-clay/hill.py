@@ -27,7 +27,9 @@ def make():
     sc.part('Potter', 11, 9000, lambda s: houses.round_house(s, (-7.2, -6.0), 3.9, 2., door=-58*DEG, windows=(-112*DEG, -8*DEG, 168*DEG), band='steps', seed=11, rise=2.9, over=1.05, shag=1.)); a = -50*DEG
     sc.part('Shop', 12, 7000, lambda s: houses.front(s, (-1.4+8.0*math.cos(a), 3.4+8.0*math.sin(a)), a, 5.6, 3.1, 2., band='water', over=.9, tall=True), wall=OCHRE); sc.part('Shelter', 13, 3000, lambda s: shelter(s, T2, 7.))
     sc.part('Climber', 14, 10500, lambda s: (kilns.climbing_kiln(s, KILN, (1.9, 2.35), door=(1, -28*DEG)), earth.stair(s, [(19.9, -7.6, 0.), (18.3, -6.75, 1.), (17.5, -6.35, 1.), (16.4, -5.8, 1.)], 1.7)), h=.11)
-    for i, (x, y, a, lit) in enumerate(((5.6, -17.0, -96, 1), (9.4, -16.2, -80, 0), (13.0, -14.4, -62, 0))): sc.part(f'Kiln{i}', i, 3200, lambda s: kilns.kiln(s, (x, y), 0., 1.2+.1*(i % 2), 2.05, a*DEG, bool(lit), i), h=.08)
+    for i, (x, y, a, lit) in enumerate(((5.6, -17.0, -96, 1), (9.4, -16.2, -80, 'embers'), (13.0, -14.4, -62, 'embers'), (1.7, -16.6, -108, 'embers'))): sc.part(f'Kiln{i}', i, 3200, lambda s: kilns.kiln(s, (x, y), 0., 1.2+.1*(i % 2), 2.05, a*DEG, lit, i), h=.08)
+    sc.part('SmallHouse', 23, 4800, lambda s: closed(s, (-2.6, -2.7), 2.15, 4.6, -104*DEG, 'teeth', 23, 2.0, (-40*DEG, -168*DEG))); sc.part('SideHouse', 24, 4800, lambda s: closed(s, (4.7, 1.9), 1.95, 4.6, -44*DEG, 'eels', 24, 1.9, (20*DEG,)), wall=OCHRE)
+    sc.part('RoadHouse', 25, 7000, lambda s: closed(s, (-13.2, -15.4), 3.2, 0., -48*DEG, 'water', 25, 2.5, (-100*DEG, 5*DEG)))
     b = -152*DEG; sc.part('UpperHouse', 22, 6000, lambda s: houses.front(s, (-1.4+7.7*math.cos(b), 3.4+7.7*math.sin(b)), b, 6.4, 3.0, 2., windows=(-2.0, 0., 2.0), band='hands', leaf=None, over=1., tall=True), wall=OCHRE)
     sc.part('Oven', 15, 4600, lambda s: kilns.oven(s, (-1.2, -9.4), 2., -112*DEG), h=.05); t = (-16.8, 6.4); sc.part('Tower', 16, 5000, lambda s: houses.tower(s, t, 1.8, 0., 9.4, None, (.5, -.35), poles=5, band='eels', rim=.28, windows=((-150*DEG, 3.4), (-60*DEG, 5.6), (170*DEG, 6.6))), rain=(.05, .9))
     C = {'red': (.40, .05, .03), 'yellow': (.56, .33, .04), 'blue': (.05, .13, .26)}
@@ -38,9 +40,9 @@ def make():
     for i in range(5):
         a = math.tau*i/5+.4; o = np.array([math.cos(a), math.sin(a)]); c = np.array(t)+np.array([.5, -.35])*.92; yard.hang(m, [*(c+o*1.80), 8.92], [*(c+o*3.05), 8.98], (5.2, 6.1, 4.6, 5.6, 6.4)[i], 'red' if i != 2 else 'yellow', i, .30, .06)
     sc.put('HillCloth', m)
-    sc.small('PotRackA', yard.pot_rack(2.6, 3, 1), (2.4, -8.6, 2., 14*DEG), (4.4, -14.2, 0., 24*DEG)); sc.small('PotRackB', yard.pot_rack(1.9, 2, 5), (9.4, -6.0, 2., 60*DEG))
+    sc.small('PotRackA', yard.pot_rack(2.6, 3, 1), (2.4, -8.6, 2., 14*DEG), (3.6, -13.4, 0., 14*DEG)); sc.small('PotRackB', yard.pot_rack(1.9, 2, 5), (9.4, -6.0, 2., 60*DEG))
     sc.small('ClothRackA', yard.drying_rack(5., 2.7, ('red', 'yellow', 'red'), seed=2), (-22.8, 7.4, 0., 74*DEG)); sc.small('ClothRackB', yard.drying_rack(3.4, 2.5, ('brown', 'red'), 1.7, 1, seed=7), (6.4, 9.2, 2., 140*DEG), (-14.4, -10.6, 0., -20*DEG))
-    sc.small('Granary', yard.granary(seed=4), (-11.0, 5.2, 2., 200*DEG), (-18.4, -8.6, 0., 40*DEG)); sc.small('Shards', yard.shards(2.3, .65, 150, 3), (17.6, -14.8, -.05, .4)); sc.small('KilnShelf', yard.kiln_shelf(1.7, 3, .46, 12), (3.4, -16.0, 0., .15), (11.3, -18.4, 0., 2.9))
+    sc.small('Granary', yard.granary(seed=4), (-11.0, 5.2, 2., 200*DEG), (-18.4, -8.6, 0., 40*DEG), (-6.6, -17.6, 0., 74*DEG)); sc.small('Shards', yard.shards(2.3, .65, 150, 3), (17.6, -14.8, -.05, .4)); sc.small('KilnShelf', yard.kiln_shelf(1.7, 3, .46, 12), (3.4, -16.0, 0., .15), (11.3, -18.4, 0., 2.9))
     sc.small('Jar', wares.jar(SHELF, 'ware0', .86, .28), (-3.4, -8.9, 2., .3), (-7.4, -9.9, 2., 1.3), (7.6, -2.0, 2., 2.), (15.6, -12.6, 0., 0.), (-17.6, -5.4, 0., 0.)); sc.small('JarB', wares.jar(SHELF, 'ware1', .62, .22), (-8.1, -9.4, 2., .3), (7.9, -2.7, 2., .7), (1.6, -5.4, 2., 1.7), *[(13.0*math.cos(q*DEG), 13.0*math.sin(q*DEG), .06, q) for q in (-119.4, -107.8, -101)])
     sc.small('Firewood', wood_stack(), (7.6, -14.6, 0., 1.2), (11.4, -13.9, 0., 1.3))
     sc.ground = lambda x, y: -.02-.6*np.clip((np.hypot(x-2, y+1)-26)/16, 0, 1)+.05*np.sin(x*.3)*np.sin(y*.27); sc.bare = lambda x, y: np.clip((25+3*np.sin(np.arctan2(y, x)*5)-np.hypot(x-1, y+3))/7, 0, 1)
@@ -54,6 +56,12 @@ def make():
 
 from stock import weather  # noqa: E402
 HOT_WET = weather.Climate(damp=1., foot=.45, green=.45, runs=.5, dust=.05, moss=.22, bleach=.05, depth=1.3)
+
+
+def closed(s, c, r, z, door, band, seed, rise, windows):
+    """A round house whose family is out: its door is shut, a leaf of planks that opens nowhere."""
+    houses.round_house(s, c, r, z, door=door, windows=windows, band=band, seed=seed, rise=rise, over=.72, shag=1., leaf=None, high=2.35 if r < 3 else 2.45); o = np.array([math.cos(door), math.sin(door)]); s.m.add(houses.leaf('plank'), (*(np.array(c)+o*(r-.42)), z), door+math.pi/2)
+    j = np.array([math.cos(door+.62), math.sin(door+.62)]); [s.m.add(wares.jar(SHELF, 'ware0' if i else 'ware1', .62-.12*i, .22-.03*i), (*(np.array(c)+(r+.45+.1*i)*np.array([math.cos(door+.62+.16*i), math.sin(door+.62+.16*i)])), z)) for i in range(2)]; del j
 
 
 def shelter(s, c, z):
