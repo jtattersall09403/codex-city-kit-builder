@@ -54,3 +54,12 @@ What the cures taught:
 - **What a player takes** (the owner's rule of 30 December): coats, bags and cushions are no longer modelled, and shells are gone from the tide's line. Held rope coils on open floors were replaced by stores too big to carry. Smoked fish is a new harvested thing in `kits/wreck-timber/items.json`.
 - **The hold of the wreck had no solid sides.** The line that lays them stood behind a comment mark. The door walk found it; no picture could.
 - `viewer/explorer/goods.py` is main's own again. My change to it (the free height over a built board) was undone by the rule that no lane changes the explorer.
+
+## The scores against the studies, 30 December, evening
+
+After those sittings a fresh reader scored each render against its study, whole and by twelve squares, with `tools/closeup.py`. Three rounds; the bar is 95 and nothing reached it. The table is in [handover.md](handover.md).
+
+- Round 1 was cured with weathered plank, flames in the lamps, coopered staves, mats of weed, driftwood and bales. Round 2 was cured with blocks, a pole rack, bins, coils, deeper shelf boards and a quieter plank sheet.
+- The rounds levelled off. Eleven of the thirteen wholes ended 1 to 7 points higher than they began, one was level and one was 2 lower. The same room moves by ten points or more between readers (cask shop 48, 66, 55), so a gain under ten proves little.
+- Read alone, 36 of our 38 pictures were good in the last sitting. The same pictures are short of the studies. The two readings answer different questions, and the study is the bar.
+- After the third round: cask heads closed behind, so that no sky shows through; the iron straps of the doors, which burned white in lamplight, are now battens of wood. Neither has a score. The last single picture read, before the battens, was `basic`: the strap, and the net heap's flat facets.

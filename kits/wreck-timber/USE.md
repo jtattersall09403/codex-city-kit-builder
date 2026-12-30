@@ -30,8 +30,8 @@ Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft
 | Shore | `walk`, `steps`, `bollard`, `capstan`, `anchor`, `cable_coil`, `netting`, `heap_net`, `garland`; jetties and boats are `works.jetty` and `works.boat` |
 | On her sides | `port` with its lid open, propped or shut, `channel` with deadeyes, `fender`, `patch`, `barnacles`, `weedy`, `crust` |
 | Rooms | `inside`, `hull.ceiling`, `hull.beams`, `curb`, `post`, `ladder`, `bars`, `sand` |
-| Fittings | `berth` (made up, one or two high), `hammock`, `sideshelf`, `curtain`, `pegs`, `panels`, `keg`, `keg_counter`, `grating`, `stove`, `chart_table`, `locker`, `counter`, `armrack`, `irons`, `cords`, `ceiling_table` |
-| Beach and yard | `wrack` (the tide's line), `branch`, `crabpot`, `oars`, `stack_planks`, `sawhorse`, `tub` |
+| Fittings | `berth` (made up, one or two high), `hammock`, `sideshelf`, `curtain`, `pegs`, `panels`, `keg`, `keg_counter`, `grating`, `stove`, `polerack`, `blockbin`, `ship_wheel`, `tackle` (blocks on a fall), `hangcoil`, `hung_fish`, `hung_herbs`, `chart_table`, `locker`, `counter`, `armrack`, `irons`, `cords`, `ceiling_table` |
+| Beach and yard | `wrack` (the tide's line), `growth` (a mat of weed), `bale`, `staves` (any coopered tub or keg), `branch`, `crabpot`, `oars`, `stack_planks`, `sawhorse`, `tub` |
 
 ## In a room
 
@@ -39,7 +39,7 @@ Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft
 - A sling hangs from two irons, and each iron must be in something: `rib_at(L, x, z, side)` gives a rib's face; between beams, give the faces of two beams.
 - A curtain has its own pole. `up` is how far over it the beam or rib is that carries it.
 - A room's own panes take the day behind them: `of(P, glass=GD)`. A port cut outside is cut in the lining by the same `Hole`.
-- Hung gear on `pegs` is rope, net, floats and lead line. Clothes, bags, cushions and tools that lie loose are items: a `goods` row lays them. `hung_fish` is harvested where it hangs (`items.json`).
+- Hung gear on `pegs` is rope, net, floats and lead line. Clothes, bags, cushions and tools that lie loose are items: a `goods` row lays them. `hung_fish` and `hung_herbs` are harvested where they hang (`items.json`). A lamp's panes take the stock `GL`, a flame behind horn.
 - Leave the knees out over a run of shelves: say so in `hull.beams(knees=lambda x, side: ...)`, or a brace comes down through the boards.
 - Lamps, goods and slings hang from what is built. If nothing is there, put a beam there first.
 

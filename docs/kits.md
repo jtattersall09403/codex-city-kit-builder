@@ -35,7 +35,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | ![Woven reed](images/kits/woven-reed.jpg)<br>**Woven reed** | Thatch over bent poles in domes, humps, cones and tunnels; open screens | planned | 28 | buildings as large as a hall and as light as a basket |
 | ![Canopy and hung rooms](images/kits/canopy.jpg)<br>**Canopy and hung rooms** | Decks in the crowns of trees, hung ball and basket rooms, rope bridges, stick nests | planned | 13 | a village with nothing on the ground |
 | ![Floating villages](images/kits/floating.jpg)<br>**Floating villages** | Rafts of reed and timber houses, rice beds and painted screens, lying still on the water | planned | 12 | a village that floats |
-| ![Wreck timber](images/kits/wreck-timber-made.jpg)<br>**Wreck timber** | Hulls stood keel up, sawn, opened or stripped and lived in: tar and red sail for freebooters, salt grey and blue for boat families | exported, `kits/id-wreck-timber` | 37 | houses that were ships; the opened side of the great ship; the name boards of lost ships; the veiled woman and the heron |
+| ![Wreck timber](images/kits/wreck-timber-made.jpg)<br>**Wreck timber** | Hulls stood keel up, sawn, opened or stripped and lived in: tar and red sail for freebooters, salt grey and blue for boat families | in work, `kits/id-wreck-timber` | 37 | houses that were ships; the opened side of the great ship; the name boards of lost ships; the veiled woman and the heron |
 | ![Velothi stone](images/kits/velothi-stone.jpg)<br>**Velothi stone** | Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen | planned | 12 | twelve black ruins of twelve plans |
 | ![Ayleid white stone](images/kits/ayleid-white.jpg)<br>**Ayleid white stone** | White arches, broken colonnades, curved seats and light wells | planned | 9 | an amphitheatre and a sunken court in white stone |
 
@@ -93,7 +93,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Wreck timber | dds, inside, mesh, nif, show | none | cloth, fibre, field, glass, masonry, metal, moss, net, sand, wood | cliff, cover, craft, fire, hull, plants, wares, works | glass (1); noise (1); gear (1); joinery (1); openings (1); weather (1) |
+| Wreck timber | dds, inside, mesh, nif, show | none | cloth, fibre, field, glass, masonry, metal, moss, net, sand, wood | cliff, cover, craft, fire, hull, plants, wares, works | glass (1); noise (1); timber (1); gear (1); joinery (1); openings (1); weather (1) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
