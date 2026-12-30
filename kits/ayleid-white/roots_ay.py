@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 import bays
-from stock import PAVE, TRIM, W, unit
+from stock import FLOOD, PAVE, TRIM, W, unit
 from lite import cliff
 from lite.mesh import Mesh
 
@@ -31,22 +31,19 @@ def _rosette(cover, g, at, scale):
 
 
 def _wash(cover, g, foot, side, d, length, height):
-    """One side of a weeping joint. Split the edge into unequal tongues."""
-    from sheets.cliff import CELL, ROWS
-    t = np.array([0.,.19,.42,.64,.82,1.])
-    p,q = ROWS["cells"]
-    k = CELL.index("moss")
-    edge = g.uniform(.17,1.06,6)*height
-    edge[[0,-1]] *= g.uniform(.02,.45)
-    edge[g.integers(1,5)] *= .08
-    lip = foot+side*(t[:,None]-.5)*length
-    lip -= d*g.uniform(0.,.045,(6,1))
-    top = lip+(0.,0.,1.)*edge[:,None]-d*edge[:,None]*.23 + side*g.uniform(-.09,.09)
-    v = np.stack(np.meshgrid((k+.09+t*.79)/8,1-np.array([p+.01,q-.01])),axis=2)
-    cover.grid('cover',np.stack((top,lip)),v,np.array([.85,.45])[:,None]*np.ones((2,6)),True,back=True)
-    reach = edge*g.uniform(.22,.81,6)
-    toe = lip-d*reach[:,None]+(0.,0.,.009)
-    cover.grid('cover',np.stack((lip,toe)),v,np.array([.59,.87])[:,None]*np.ones((2,6)),True)
+    """Layer small moss islands along the joint, each returning onto the paving."""
+    for i in range(5):
+        u=g.uniform(-.41,.41)
+        r=min(length*.27,height)*g.uniform(.32,.88)
+        centre=foot+side*u*length-d*g.uniform(.016,.069)
+        lift=height*(1.-abs(u))*g.uniform(.16,.79)
+        top=centre+(0.,0.,lift)-d*g.uniform(.014,.042)
+        width=side*r
+        cliff.card(cover,top-width,top+width,centre-top,'moss',
+                   col=g.uniform(.85,1.49),bow=r*.18,N=unit(-d+(0.,0.,.6)))
+        spread=-d*r*g.uniform(.67,1.76)+(0.,0.,.009)
+        cliff.card(cover,centre-width,centre+width,spread,'moss',
+                   col=g.uniform(.65,1.12),N=(0.,0.,1.))
 
 
 def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
@@ -59,6 +56,12 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
             angles = np.arctan2(p[..., 1], p[..., 0])
             present[round(low/rise)].append((angles.min(), angles.max()))
     cover = bays.m_cover(m)
+    # Lay the shed leaves on the actual sloping treads. Keep the leaf
+    # folded down its midrib and let one edge disappear into the grit.
+    beds = np.concatenate([p for p,*_ in m.parts[FLOOD]])
+    side1,side2 = beds[:,1]-beds[:,0],beds[:,2]-beds[:,0]
+    normal = np.cross(side1,side2)
+    beds = beds[normal[:,2]>.003]
     for i in range(rows):
         r, z = r0+i*deep, i*rise
         for lo, hi in present[i]:
@@ -69,10 +72,10 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                     continue
                 d, side = direction(a), direction(a+math.pi/2)
                 foot = d*(r+.024)+(0.,0.,z-.016 if i else .024)
-                _wash(cover,g,foot,side,d,g.uniform(.16,.98),g.uniform(.09,.45))
+                _wash(cover,g,foot,side,d,g.uniform(.16,.98),g.uniform(.071,.32))
                 if g.random()<.34:
                     lip = foot+(0.,0.,rise-.023)-.041*d
-                    width = side*g.uniform(.035,.12)
+                    width = side*g.uniform(.032,.073)
                     cliff.card(cover,lip-width,lip+width,d*.03+(0.,0.,-g.uniform(.09,.37)),
                                'beard',col=g.uniform(.62,.95),N=unit(-d+(0,0,.35)))
             if g.random()<.21:
@@ -84,20 +87,27 @@ def patina(m, seed=0, rows=10, r0=7.5, deep=.8, rise=.42, span=math.pi/12):
                            N=unit(-d+(0,0,.31)))
         # Copper-coloured shed leaves collect in back eddies, well below foot height.
         sector = g.uniform(-.36, .36)*span
-        for _ in range(int(g.integers(11, 24))):
+        row=beds[abs(beds[:,:,2].mean(1)-z-rise)<.058]
+        if not len(row):
+            continue
+        for _ in range(int(g.integers(5, 12))):
             a = sector+g.uniform(-.031,.031)
-            if not any(lo<a<hi for lo, hi in present[i]):
-                continue
-            at = direction(a)*(r+deep*g.uniform(.43,.95))
-            at[2] = z+rise+g.uniform(-.022, -.006)
-            turn = g.uniform(0., 2*math.pi)
-            half = direction(turn)*g.uniform(.023, .095)
-            across = direction(turn+math.pi/2)*np.linalg.norm(half)*.42
-            colour = np.array([.31,.135,.052])*g.uniform(.4,1.4)
-            mid = at+(0,0,.008)
-            end = at+half+(0,0,.012)
-            m.quad(PAVE,at-half,at-across,mid+half*.34,at+across,col=colour)
-            m.tris(PAVE,[at-across,end,at+across],[(0.,.01),(.021,.021),(0.,.03)],colour*.74)
+            target=direction(a)*(r+deep*g.uniform(.43,.92))
+            delta=row.mean(1)[:,:2]-target[:2]
+            triangle=row[np.argmin(np.sum(delta*delta,axis=1))]
+            at=g.dirichlet([2.,2.,2.])@triangle
+            u,v=triangle[1:]-triangle[0]
+            n=unit(np.cross(u,v))
+            turn=g.uniform(0,math.tau)
+            half=unit(np.cross(n,direction(turn)))*g.uniform(.05,.118)
+            across=np.cross(n,half)*g.uniform(.32,.51)
+            colour=np.array([.31,.135,.052])*g.uniform(.51,1.34)
+            tip,tail=at+half+n*.007,at-half+n*.003
+            mid=at+n*.008
+            for sign,tint in [(1.,.82),(-1.,1.13)]:
+                edge=at+sign*across+n*.002
+                corners=[edge,tail,mid,tip]
+                m.quad(PAVE,*(corners if sign>0 else corners[::-1]),col=colour*tint)
     return m
 
 
@@ -270,26 +280,29 @@ def fall(seed=0,hand=1):
     cover = bays.m_cover(m)
     for i in range(7):
         phase = i*2.4
-        y = -(.55+.78*i)
-        side = .37*math.sin(phase)
-        reach = g.uniform(1.68,3.8)
+        y = -(.72,1.07,1.63,3.37,3.61,4.24,5.65)[i]
+        side = .16+.48*math.sin(phase)
+        reach = g.uniform(1.03,3.22)
+        bias = (.59,.72,.13,-.98,-.47,-.36,.18)[i]
+        girth = (.39,.16,.12,.21,.34,.11,.17)[i]
         path = _curve([[.58,hand*y,4.16],[.35,hand*(y+.12),4.69],
                        [-.15,hand*(y-.08),4.73],[-.36,hand*(y-.23),4.36],
-                       [-.29,hand*(y+side),3.39],[-.24,hand*(y+.26),2.52],
-                       [-.31,hand*(y-side),1.83],[-.18,hand*(y-.16),.87],
-                       [-.36,hand*y,.31],[-.72,hand*(y+.12),.09],
-                       [-reach*.74,hand*(y+side),.04],[-reach,hand*(y-.21),-.13]],32)
+                       [-.26,hand*(y+side*.6),3.39+.28*side],[-.21,hand*(y+.42*bias),2.52+side*.54],
+                       [-.22,hand*(y+bias*.71-side*.29),1.83],[-.21,hand*(y+bias),.87],
+                       [-.31,hand*(y+bias),.31],[-.62,hand*(y+bias*.93),.09],
+                       [-reach*.74,hand*(y+bias+side*.37),.04],[-reach,hand*(y+bias+.3*side),-.13]],39)
         t = np.linspace(0,1,len(path))
-        _bark(cover,path,.26*(1-.97*t)**.87,10,phase,g.uniform(.73,1.07))
+        _bark(cover,path,girth*(1-.97*t)**.81,8 if i in (0,4) else 7,phase,g.uniform(.73,1.07))
         # Each last fork grips a different paving seam before it disappears.
-        shoulder = path[23]
+        shoulder = path[25+i%4]
+        y += bias
         split = hand*.58*math.cos(phase)
         foot = _curve([shoulder, shoulder+(-.11,split*.67,-.14),
                        [-.88,hand*y+split,.061],
                        [-1.2,hand*y+split*1.27,.043],
                        [-1.53,hand*y+split*1.1,-.115]],13)
         _bark(cover,foot,np.linspace(.061,.005,len(foot)),6,phase,.92)
-        for j in (5,11,17,21):
+        for j in (5,11,17,21,29):
             p = path[j]-(.08,0,0)
             w = np.array([0.,g.uniform(.15,.32),0.])
             cliff.card(cover,p-w,p+w,(-.14,0.,-g.uniform(.48,1.25)),'beard',

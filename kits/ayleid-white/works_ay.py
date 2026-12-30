@@ -950,7 +950,7 @@ def keystone(live=True, oval=False, chip=0):
         # Each broken shard ends on its own oblique fracture plane.
         n = 7
         angles = np.arange(n)*math.tau/n+.39*chip
-        radius = .235 if live else .089
+        radius = .235 if live else .119
         waist = np.stack([radius*np.cos(angles), radius*np.sin(angles), 1.98+.045*np.sin(angles)], 1)
         end = (0, 0, 1.40) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
         for i, point in enumerate(waist):
@@ -967,6 +967,21 @@ def keystone(live=True, oval=False, chip=0):
                     v = SILVER.v("worn", .15)
                     m.tris(SILVER.mat, [a,b,tip], [(0,v), (.16,v), (.08,SILVER.v("worn", .86))],
                            [.53, .86, 1.16, .68, .92, .46, 1.08][i])
+        if not live:
+            # Parallel shards cleave along old growth lines. Frosted outer
+            # faces turn around a darker mineral core at the snapped end.
+            for j in range(5):
+                angle=angles[j]+.47*j
+                ray=np.array([math.cos(angle),math.sin(angle),0.])
+                centre=ray*.096+[0,0,1.971+.037*math.sin(5*angle)]
+                top=centre-ray*.088+[0,0,.231+.046*math.cos(angle)]
+                toe=centre+ray*.033+[0,0,-.135-.088*math.sin(3*angle+chip)]
+                ring=centre+.047*np.stack([np.cos(angles),np.sin(angles),.37*np.sin(2*angles)],1)
+                for k,v in enumerate(ring):
+                    u=ring[(k+1)%n]
+                    c=np.array([.39,.68,.92])*(.76+.24*math.sin(angle+k))
+                    m.tris(WHITE,[v,u,top],[(0,.4),(.021,.4),(.01,.47)],c)
+                    m.tris(WHITE,[u,v,toe],[(0,.4),(.021,.4),(.01,.36)],c*.69)
         m.solid((0, 0, .395), (.93, .93, .79))
         m.solid((0, 0, 1.84), (1.1, .24, 2.10))
         return m
@@ -1473,17 +1488,24 @@ def oak_leaf(w=1.2, h=2.22):
 def cascade(seed=0, rows=10, r0=7.5, deep=.8, rise=.42, thickness=.21):
     """A woody runner lodged in the broken tiers, anchored at the upper walk."""
     m, g = Mesh(), rng(f"cascade{seed}")
+    from roots_ay import _curve, _bark
+    from bays import m_cover
     spine = []
+    cover = m_cover(m)
     for i in reversed(range(rows)):
         r = r0+(i+1)*deep
-        y = .32*math.sin(i*1.4+seed)
-        spine.extend([(r+.03,y,(i+1)*rise+.08), (r-.18,y+.07,(i+1)*rise+.09),
-                      (r-.75,y-.06,(i+1)*rise+.02)])
+        y = .36*math.sin(i*1.4+seed)+g.uniform(-.13,.13)
+        z = (i+1)*rise
+        spine.extend([(r+.06,y,z+.104),(r-.31,y+.097,z+.056),
+                      (r-deep+.066,y-.06,z+.063)])
         if i % 2:
             q = g.choice([-1,1])
-            root(m,[spine[-2],(r-.3,y+q*.42,(i+1)*rise+.04),
-                    (r-.5,y+q*.73,(i+1)*rise-.09)],thickness*.4,.66,4)
-    root(m, spine, thickness,.61,5)
+            path=_curve([spine[-2],(r-.25,y+q*.23,z+.103),
+                         (r-.43,y+q*.53,z+.043),(r-.61,y+q*.78,z-.113)],10)
+            _bark(cover,path,thickness*np.linspace(.39,.035,len(path)),5,i,.81)
+    spine.append((r0-.11,y,-.18))
+    path=_curve(spine,8*rows)
+    _bark(cover,path,thickness*np.linspace(1.,.15,len(path)),7,seed,.78)
     return m
 
 

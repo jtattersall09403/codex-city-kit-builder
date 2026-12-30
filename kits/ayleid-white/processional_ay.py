@@ -5,7 +5,7 @@ import numpy as np
 import bays
 import works_ay as W
 from bloom_ay import bead, folio, outline
-from stock import FLOOD, WHITE, TRIM, BRONZE, SILT, DARK, slab, jag
+from stock import WHITE, TRIM, BRONZE, SILT, DARK, slab, jag
 from lite import cliff
 from lite.mesh import Mesh
 
@@ -20,9 +20,9 @@ def steps(run=3.,rise=1.5,width=3.,n=10,seed=8):
         seams=[-width/2,*sorted(g.uniform(-width*.32,width*.32,2)),width/2]
         if seams[2]-seams[1]<.25:
             seams.pop(2)
-        slab(m,FLOOD,-width/2,y+.045,width/2,y+d,z-.02,z+h-.029,.006,.57)
+        slab(m,WHITE,-width/2,y+.045,width/2,y+d,z-.02,z+h-.029,.006,.57)
         for x,u in zip(seams,seams[1:]):
-            slab(m,FLOOD,x+.001,y+.023,u-.001,y+d,z-.016,z+h,.012,.95)
+            slab(m,WHITE,x+.001,y+.023,u-.001,y+d,z-.016,z+h,.012,.95)
             k=g.integers(13,24)
             a=np.linspace(x+.003,u-.003,k)[None]
             chip=g.uniform(.0,.009,k)*g.choice([.14,1.,1.4],k)
@@ -33,7 +33,10 @@ def steps(run=3.,rise=1.5,width=3.,n=10,seed=8):
             P=np.stack(np.broadcast_arrays(a,Y+y,Z+z+h),2)
             shade=.84+.06*np.sin(a*27+i)-.24*np.abs(a/1.56)**2
             tone=shade-chip[None]*8.+np.arange(5)[:,None]*.035
-            m.grid(FLOOD,P,P[...,[0,2]]/4,tone.clip(.16,1.),True)
+            # Unroll the rounded lip so its horizontal return has texture depth.
+            v=np.cumsum(np.r_[0.,np.linalg.norm(np.diff(P[:,0,1:],axis=0),axis=1)])
+            uv=np.stack(np.broadcast_arrays(a,v[:,None]),2)/4
+            m.grid(WHITE,P,uv+g.random(2),tone.clip(.35,1.),True)
         m.solid((0,y+d/2,z+h-.245),(width,d,.49))
     return m
 
@@ -144,17 +147,6 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
         seam(a0,z0,.66,.31,.005,22)
         seam(a0,z0,-.24,.13,.004,9)
         seam(a0,z0,.14,-.23,.003,11)
-    cover=bays.m_cover(m)
-    for angle in (2.87,3.5,4.22,5.13,5.49):
-        for i in range(6):
-            t=angle+g.normal(0,.098)
-            c=np.array([math.cos(t),math.sin(t),0.])
-            d=np.array([-c[1],c[0],0])*g.uniform(.012,.065)
-            at=c*.326+[0,0,g.uniform(.51,1.03)]
-            cliff.card(cover,at+d,at-d,c*.018+[0,0,.399-at[2]],'beard',
-                       col=1.3,N=c)
-            at=c*.475+[0,0,.196]
-            cliff.card(cover,at+d,at-d,c*.104+[0,0,-.215],'weed',N=c)
     m.solid((0,0,.17),(.85,.85,.34))
     m.solid((0,0,high*.47),(radius*2,radius*2,high*.94))
     return m

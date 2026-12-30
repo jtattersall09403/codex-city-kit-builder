@@ -321,3 +321,21 @@ def test_foliage_lives_on_its_own_course(kit):
             low,high=m.bounds()
             assert max(np.subtract(high,low)) < 7
             assert m.count*2 <= 6000
+
+
+@pytest.mark.parametrize("height", [4.38, 3.75])
+def test_witness_carving(kit, height):
+    """Both eyelids use the face grid even after the first arm has been built."""
+    import bloom_ay
+    stock, _ = kit
+    pieces = bloom_ay.witness(height=height, upper=True).merged()
+    assert sum(len(p[0]) for p in pieces.values()) <= 6000
+    points, uv, tint, normals = pieces[stock.WHITE]
+    assert all(np.isfinite(a).all() for a in (points, uv, tint, normals))
+    vertices = points.reshape(-1, 3)
+    eyes = vertices[(abs(vertices[:, 2]/height - .856) < .009) & (vertices[:, 1] > .14)]
+    for q in (-1, 1):
+        assert (q*eyes[:, 0] > .045).sum() > 40
+    gem = pieces[stock.WELK][0].reshape(-1, 3)
+    assert abs(gem[:, 0].mean()) < .01
+    assert .64 < gem[:, 2].min()/height < .66

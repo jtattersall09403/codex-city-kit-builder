@@ -288,11 +288,16 @@ VIEWS = dict(outside={"from the fens": ((-18, -14, 10.75), (11, 3, 9.6), 22), "f
              inside={"before the witnesses": ((8.46,35.13,-6.28),(5.91,37.90,-5.72),18),
                      "down the stair": ((0, .6, 1.65), (0, 9, -1.6), 16), "in the guard hall": ((9., 18.2, -4.35), (13.8, 26.1, -4.3), 19), "among the keystones": ((9.55, 34.07, -6.72), (8.46, 42.6, -5.13), 12.92), "at the tomb": ((9., 59.5, -4.35), (8., 63.1, -4.9), 15)})
 CLOSE = {"inside":{"across the break": ((10.3,35.56,-6.04),(12.25,37.56,-6.54),28),"at the fallen pier": ((10.88,35.95,-6.19),(9.74,40.6,-5.87),16)}}
-HOUR = "dusk"
-EXPOSURE = dict(outside=.4, inside=.18)
+HOUR = "morning"
+EXPOSURE = dict(outside=-.32, inside=.86)
 CLOSE["outside"] = {
     "at the socket": ((-2.47,3.88,Z+1.43),(.18,-.22,Z+1.71),24),
     "under the roots": ((5.13,-1.8,Z+1.46),(11.59,1.85,Z+2.29),24),
     "at the bronze": ((-4.19,-3.39,Z+2.18),(-1.66,-8.3,Z+3.46),18),
 }
 CLOSE["outside"]["along the seats"] = ((-2.,10.15,Z+2.69),(2.3,10.86,Z+1.81),23)
+
+CLOSE["inside"].update({
+    "at the vise": ((7.68,34.91,-6.12),(5.99,36.68,-6.56),22),
+    "hands of the witness": ((11.48,37.63,-4.13),(11.97,39.72,-4.12),22),
+})

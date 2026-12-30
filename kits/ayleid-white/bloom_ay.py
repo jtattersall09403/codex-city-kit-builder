@@ -264,20 +264,30 @@ def witness(height=4.38,stone=WHITE,hand=1,upper=False):
         y=.096+shape*np.cos(a)+.043*np.exp(-((z-3.546)/.09)**2)
         def relief(u,v,w,d):
             return np.exp(-((abs(x)-u)/w)**2-((z-v)/d)**2)*np.maximum(0.,np.cos(a))
-        y+=.065*relief(0.,3.682,.034,.093)+.033*relief(.032,3.671,.022,.019)
-        y-=.028*relief(.083,3.778,.059,.045)
-        y+=.009*relief(.082,3.765,.051,.015)+.012*relief(.081,3.826,.071,.022)
+        y+=.091*relief(0.,3.682,.032,.082)+.033*relief(.032,3.671,.022,.019)
+        y-=.043*relief(.083,3.778,.059,.045)
+        y+=.017*relief(.082,3.765,.051,.015)+.026*relief(.081,3.826,.071,.022)
         y+=.018*relief(.103,3.715,.051,.033)
         y+=.017*relief(.017,3.61,.048,.012)+.019*relief(0.,3.584,.058,.012)
-        y-=.009*relief(.019,3.598,.041,.008)
-        tone=.886-.22*relief(.071,3.772,.052,.011)-.19*relief(.015,3.598,.047,.008)
-        P=np.stack((x,y+.144*(z-3.71),z-.144*(y-.11)),2)
-        m.grid(stone,P,np.stack(np.broadcast_arrays(.5+a/8,z/4),2),tone,True)
+        y-=.017*relief(.019,3.598,.041,.008)
+        tone=.98-.14*relief(.085,3.778,.066,.046)-.27*relief(.071,3.772,.052,.011)-.31*relief(.015,3.598,.047,.008)
+        # The shaded undercuts remain in the stone even under a frontal lamp.
+        tone-=.51*relief(.029,3.655,.022,.013)+.42*relief(.073,3.758,.057,.012)
+        tone-=.34*relief(.022,3.598,.05,.009)+.27*relief(.104,3.81,.055,.015)
+        tone-=.25*relief(.048,3.699,.018,.047)+.19*relief(0.,3.565,.064,.017)
+        P=np.stack((x,y+.224*(z-3.71),z-.224*(y-.11)),2)
+        face=P
+        m.grid(stone,P,np.stack(np.broadcast_arrays(.57+a*.043,z/4),2),tone,True)
         for q in (-1,1):
             # A fine raised edge traces the closed upper lid.
-            bead(m,curve([(q*.038,.277,3.744),(q*.071,.265,3.733),
-                          (q*.103,.238,3.742),(q*.137,.207,3.761)],7),
-                 .007,stone,tone=.82,taper=np.sin(np.linspace(.19,2.98,7)),n=5)
+            for k,h in [(16,.006),(18,.011)]:
+                # Follow the actual sculpted surface, including the bowed outer canthus.
+                arc=face[k,13:20].copy()
+                arc[:,0]*=-q
+                arc[:,1]+=.002
+                arc[:,2]-=np.sin(np.linspace(0,pi,len(arc)))*(.009 if k==16 else -.008)
+                bead(m,arc,h,stone,tone=.54 if k==16 else .72,
+                     taper=np.sin(np.linspace(.09,3.05,len(arc))),n=5)
             # French curve at the crown, rolled towards the chin on its return.
             line=curve([[0.,.339,4.326],[q*.112,.352,4.295],[q*.213,.368,4.188],
                         [q*.269,.367,4.028],[q*.267,.325,3.813],[q*.25,.277,3.651],
@@ -303,7 +313,7 @@ def witness(height=4.38,stone=WHITE,hand=1,upper=False):
             a=np.linspace(0,2*pi,11)[None,:]
             P=path[:,None,:]+side[:,None,:]*(rows[:,3:4]*np.cos(a))[...,None]
             P+=up[:,None,:]*(rows[:,4:]*np.sin(a))[...,None]
-            m.grid(stone,P,np.stack(np.broadcast_arrays(a/20,rows[:,2:3]/4),2),.94,True)
+            m.grid(stone,P,np.stack(np.broadcast_arrays(a/47,np.cumsum(np.linalg.norm(np.gradient(path,axis=0),axis=1))[:,None]/4),2),.94,True)
             # Fingers turn at two joints, each a different length. The thumbs
             # curve back to the high facet while the little fingers pair below.
             for i in range(4):
@@ -312,7 +322,7 @@ def witness(height=4.38,stone=WHITE,hand=1,upper=False):
                 path=curve([(q*.126,u-.009,2.797),(q*.082,u,2.819),
                             (q*(.036+d),u+.013,2.849-d),(q*(.013+d),u+.024,2.884-d),
                             (q*(.019+d),u+.021,2.914-i*.012)],7)
-                bead(m,path,.018-i*.0006,stone,(0,1,0),.96,[.96,1.,.91,.94,.84,.69,.09],n=6)
+                bead(m,path,.018-i*.0006,stone,(0,1,0),.92-.11*i,[.96,1.,.89,.97,.84,.69,.09],n=6)
             path=curve([(q*.184,.536,2.772),(q*.145,.505,2.813),(q*.099,.491,2.864),
                         (q*.071,.499,2.907),(q*.062,.509,2.916)],9)
             bead(m,path,.025,stone,taper=[1.08,1.24,1.19,1.,.92,.81,.77,.57,.12],n=6)
@@ -447,13 +457,13 @@ def press(w=1.16,deep=.82,high=1.68):
     m=Mesh()
     for q in (-1,1):
         x=q*(w/2-.094)
-        craft.member(m,(x,-deep/2,.073),(x,deep/2,.073),.206,.146,oak,"board1",arris=.011)
+        craft.member(m,(x,-deep/2,.073),(x,deep/2,.073),.206,.146,oak,"beam0",arris=.011)
         craft.member(m,(x,0,.121),(x,0,high),.158,.214,oak,"board1",up=(0,1,0),arris=.013)
         for j in (-1,1):
-            craft.member(m,(x,j*.081,.74),(x,j*(deep/2-.053),.123),.095,.135,oak,"board1",arris=.007)
+            craft.member(m,(x,j*.081,.74),(x,j*(deep/2-.053),.123),.095,.135,oak,"beam0",arris=.007)
         for z in (.605,high-.334):
             craft.member(m,(x,0,z),(x,0,z+.067),.178,.229,BRONZE,"strap",up=(0,1,0),arris=.006)
-        craft.member(m,(x,0,high-.519),(x*.45,0,high-.191),.106,.132,oak,"board1",arris=.009)
+        craft.member(m,(x,0,high-.519),(x*.45,0,high-.191),.106,.132,oak,"beam0",arris=.009)
         craft.pin(m,(x,-.141,high-.106),(x,.141,high-.106),.039,BRONZE,"bar",8)
         for j in (-1,1):
             craft.pin(m,(x-.056,j*.278,.211),(x+.056,j*.278,.211),.021,BRONZE,"bar",7)
@@ -461,7 +471,7 @@ def press(w=1.16,deep=.82,high=1.68):
         bead(m,[(q*w*.548,-.136,high-.183),(q*w*.458,-.136,high-.145),
                 (q*w*.417,-.136,high-.149),(q*w*.321,-.136,high-.122)],
              .006,DARK,taper=[2.,1.14,.76,.21],n=4)
-    craft.member(m,(-w*.55,0,high-.111),(w*.55,0,high-.111),.269,.212,oak,"board1",arris=.016)
+    craft.member(m,(-w*.55,0,high-.111),(w*.55,0,high-.111),.269,.212,oak,"beam0",arris=.016)
     for k,z in enumerate((.008,.175,.341)):
         r=.426-.018*k
         m.lathe(WHITE,(0,0,z),[(r-.036,0),(r,.023),(r,.145),(r-.025,.168),(.001,.168)],28,[.53,.7,.78,.87,.69],.86)
@@ -490,13 +500,15 @@ def press(w=1.16,deep=.82,high=1.68):
         for pos,uv,c,norm in rows:
             x,y,z=pos.transpose(2,0,1)
             damp=np.clip(.94-z*3.85+.12*np.sin(66*x)+.17*np.sin(45*y),0,1)
-            c*=1.-damp[...,None]*np.array([.57,.51,.64])
+            c*=1.-damp[...,None]*np.array([.27,.21,.34])
+            if rows is m.parts[oak.mat]:
+                c*=1.28
     m.lathe(WHITE,(0,0,.508),[(.21,0),(.223,.027),(.212,.219),(.169,.238),(.001,.238)],18,.92)
     bead(m,[(0,0,.74),(0,0,high+.23)],.078,BRONZE.mat,n=16)
     a=np.linspace(0,pi*28,257)
     bead(m,np.stack((.083*np.cos(a),.083*np.sin(a),.749+(high-.918)*a/a[-1]),1),
          .015,BRONZE.mat,(0,0,1.),tone=1.61,n=4)
-    craft.member(m,(-.39,-.10,high+.153),(.39,.10,high+.153),.049,.063,oak,"board1",arris=.01)
+    craft.member(m,(-.39,-.10,high+.153),(.39,.10,high+.153),.049,.063,oak,"beam0",arris=.01)
     m.solid((0,0,.38),(w,deep,.76))
     m.solid((0,0,high*.5+.35),(w,.35,high-.59))
     return m
