@@ -1,0 +1,760 @@
+{
+ "kit": "wreck-timber",
+ "about": "What people who live in ships own, and how they set it out, as groups a builder calls. Take one group for each use a room has, change its places and leave out a third of it, and no two rooms are alike. `pieces` are words of kits/core/furnish/table.json, `made` are calls of wt_fit.py, `loose` are ids of held.json. A made shelf is .30 to .34 deep with .33 to .45 between boards: a jug, a book, a helm or a boot fits it; an arms rack takes a cutlass of 1.19 by .25; a pole rack takes harpoons.",
+ "peoples": {
+  "free": {
+   "name": "Freebooters, pirates and smugglers",
+   "set": "wt_stock.FREE",
+   "colours": "tar, tanned red with a black stripe, iron, amber lamps",
+   "habit": "Nothing is bought new. Every table is somebody's, every mug has another ship's mark. Lamps are many and hang low. Name boards of prizes are nailed up where a guest sees them first. What is worth money lies behind bars or under the captain."
+  },
+  "kin": {
+   "name": "Boat families",
+   "set": "wt_stock.KIN",
+   "colours": "bleached grey, bare canvas with a blue band, white corks, bronze gone green",
+   "habit": "One long room, the stove amidships, beds aft, work under the loft. Things hang: nets, floats, herbs, fish. The floor is swept of sand toward the door. A knotted cord for each who did not come home hangs by the stove."
+  },
+  "cutters": {
+   "name": "Wreck-cutters",
+   "set": "of(FREE, hull=O, trim=T, sail='blue')",
+   "colours": "fresh oak, pitch, green paint, cart iron",
+   "habit": "Everything has its price chalked on it. Stock stands by the door and by weight."
+  }
+ },
+ "rooms": {
+  "one_room_house": [
+   {
+    "what": "table and seats",
+    "pieces": [
+     "woven table",
+     "stool",
+     "long bench"
+    ],
+    "made": [
+     "ceiling_table"
+    ],
+    "loose": {
+     "top": {
+      "items": [
+       "Skyrim.esm:03199A",
+       "Skyrim.esm:065C98",
+       "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+       "ccBGSSSE001-Fish.esm:000EFE",
+       "Skyrim.esm:0319E5"
+      ],
+      "names": [
+       "bowl",
+       "bread",
+       "oyster meat",
+       "crab",
+       "ladle"
+      ]
+     }
+    },
+    "amount": "some",
+    "habit": "a meal half eaten, never laid for guests",
+    "stands": "amidships under the lamp"
+   },
+   {
+    "what": "beds",
+    "pieces": [
+     "sleeping pallet",
+     "small chest"
+    ],
+    "made": [
+     "bunk",
+     "hammock"
+    ],
+    "loose": {
+     "chest top": {
+      "items": [
+       "King of the Murkmire.esp:0B7A9B",
+       "HearthFires.esm:00C1DE",
+       "Skyrim.esm:0B9BE0"
+      ],
+      "names": [
+       "shell",
+       "doll",
+       "candle"
+      ]
+     }
+    },
+    "amount": "few",
+    "habit": "two bunks one over another, a child in the hammock",
+    "stands": "aft, against her side"
+   },
+   {
+    "what": "stove",
+    "pieces": [
+     "short firewood",
+     "murk jar"
+    ],
+    "made": [
+     "stove"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "jars of oil and pitch stand clear of the fire",
+    "stands": "at her side, its pipe through the planks"
+   },
+   {
+    "what": "stores",
+    "pieces": [
+     "store barrel",
+     "net basket",
+     "tied sack",
+     "lidded basket",
+     "rope coil",
+     "fish basket"
+    ],
+    "made": [
+     "shelf",
+     "locker"
+    ],
+    "loose": {
+     "shelf": {
+      "items": [
+       "_ResourcePack.esl:000118",
+       "King of the Murkmire.esp:0B7A9B",
+       "Skyrim.esm:0B9BE0",
+       "Skyrim.esm:0C5348",
+       "Skyrim.esm:0F2012",
+       "ArgonianLakeHouse.esl:000009"
+      ],
+      "names": [
+       "crock",
+       "shell",
+       "candle",
+       "ewer",
+       "bottle",
+       "dish"
+      ]
+     }
+    },
+    "amount": "full",
+    "habit": "heavy things low and against the ribs",
+    "stands": "between the frames"
+   },
+   {
+    "what": "work",
+    "pieces": [
+     "boat's rib on trestles",
+     "unfinished basket",
+     "deep basket"
+    ],
+    "made": [],
+    "loose": {
+     "locker top": {
+      "items": [
+       "HearthFires.esm:00300F",
+       "Skyrim.esm:05CAE1",
+       "Skyrim.esm:0F5D0A",
+       "Journey to Baan Malur.esp:04EF1F"
+      ],
+      "names": [
+       "nail",
+       "hammer",
+       "saw",
+       "chisel"
+      ]
+     }
+    },
+    "amount": "few",
+    "habit": "a job begun",
+    "stands": "under the loft"
+   },
+   {
+    "what": "overhead",
+    "pieces": [
+     "drying net",
+     "hanging fish",
+     "hanging basket",
+     "broad-leaved herb bunch",
+     "wind chimes"
+    ],
+    "made": [
+     "cords",
+     "netting",
+     "garland"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "nothing hangs over the way in lower than a tall man",
+    "stands": "from the beams"
+   }
+  ],
+  "hall": [
+   {
+    "what": "drinking tables",
+    "pieces": [
+     "long table",
+     "round table",
+     "stool"
+    ],
+    "made": [],
+    "loose": {
+     "top": {
+      "items": [
+       "King of the Murkmire.esp:1C1C86",
+       "Skyrim.esm:065C98",
+       "Skyrim.esm:03199A",
+       "Skyrim.esm:0F2012",
+       "King of the Murkmire.esp:19DFC8"
+      ],
+      "names": [
+       "murkmire stew",
+       "bread",
+       "bowl",
+       "bottle",
+       "coin"
+      ]
+     }
+    },
+    "amount": "some",
+    "habit": "crews keep to their own table",
+    "stands": "clear of the stair and the door"
+   },
+   {
+    "what": "bar",
+    "pieces": [
+     "high stool",
+     "narrow barrel stand",
+     "stack of small casks"
+    ],
+    "made": [
+     "counter",
+     "shelf"
+    ],
+    "loose": {
+     "counter": {
+      "items": [
+       "Skyrim.esm:034C5E",
+       "Skyrim.esm:0F2012",
+       "ArgonianLakeHouse.esl:000009",
+       "Skyrim.esm:065C98",
+       "Skyrim.esm:03133B"
+      ],
+      "names": [
+       "ale",
+       "bottle",
+       "dish",
+       "bread",
+       "food wine alto"
+      ]
+     },
+     "back shelf": {
+      "items": [
+       "Journey to Baan Malur.esp:000A1A",
+       "Skyrim.esm:0F2012",
+       "Skyrim.esm:034C5E",
+       "King of the Murkmire.esp:01AAD6",
+       "_ResourcePack.esl:000118",
+       "Skyrim.esm:0B91D7"
+      ],
+      "names": [
+       "greef",
+       "bottle",
+       "ale",
+       "bog brew",
+       "crock",
+       "wedl cyrodilic brandy"
+      ]
+     }
+    },
+    "amount": "full",
+    "habit": "the counter is hatch covers, the best bottles out of reach",
+    "stands": "on the side away from the door"
+   },
+   {
+    "what": "berths",
+    "pieces": [
+     "small chest"
+    ],
+    "made": [
+     "bunk",
+     "hammock",
+     "drop"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "a red sail between two berths is as private as it gets",
+    "stands": "forward"
+   },
+   {
+    "what": "fence",
+    "pieces": [
+     "household chest",
+     "stack of crates",
+     "tied sack"
+    ],
+    "made": [
+     "bars",
+     "counter",
+     "shelf"
+    ],
+    "loose": {
+     "shelf": {
+      "items": [
+       "Skyrim.esm:0D8E3F",
+       "King of the Murkmire.esp:080CB0",
+       "HearthFires.esm:00303F",
+       "Skyrim.esm:016FFF",
+       "Skyrim.esm:012FE6"
+      ],
+      "names": [
+       "moon sugar",
+       "resin",
+       "horn",
+       "boot",
+       "kettle"
+      ]
+     },
+     "counter": {
+      "items": [
+       "Skyrim.esm:063B45",
+       "King of the Murkmire.esp:19DFC8",
+       "Skyrim.esm:00000A",
+       "Skyrim.esm:05ACE3"
+      ],
+      "names": [
+       "gem garnet",
+       "coin",
+       "lockpick",
+       "ingot silver"
+      ]
+     }
+    },
+    "amount": "full",
+    "habit": "honest things in front",
+    "stands": "low, behind bars, one way in"
+   }
+  ],
+  "captains_cabin": [
+   {
+    "what": "charts",
+    "pieces": [
+     "armchair",
+     "stool",
+     "scroll chest"
+    ],
+    "made": [
+     "chart_table"
+    ],
+    "loose": {
+     "top": {
+      "items": [
+       "King of the Murkmire.esp:0F26BF",
+       "Skyrim.esm:04C3C6",
+       "Skyrim.esm:04C3C8",
+       "Skyrim.esm:0B9BE0",
+       "King of the Murkmire.esp:19DFC8"
+      ],
+      "names": [
+       "chart",
+       "ink",
+       "pen",
+       "candle",
+       "coin"
+      ]
+     }
+    },
+    "amount": "full",
+    "habit": "his chair looks at the door and the light comes over his shoulder",
+    "stands": "before the stern lights"
+   },
+   {
+    "what": "his own",
+    "pieces": [
+     "fine chest",
+     "woven rug"
+    ],
+    "made": [
+     "bunk",
+     "locker",
+     "shelf",
+     "armrack"
+    ],
+    "loose": {
+     "shelf": {
+      "items": [
+       "Skyrim.esm:01ACB9",
+       "HearthFires.esm:00303F",
+       "King of the Murkmire.esp:0B7A9B",
+       "Skyrim.esm:0319E4",
+       "Skyrim.esm:0F2012"
+      ],
+      "names": [
+       "book",
+       "horn",
+       "shell",
+       "skull",
+       "bottle"
+      ]
+     },
+     "rack": {
+      "items": [
+       "Skyrim.esm:01397E",
+       "Skyrim.esm:0AEBF7",
+       "Skyrim.esm:02F2F4"
+      ],
+      "names": [
+       "iron dagger",
+       "blade",
+       "axe"
+      ]
+     }
+    },
+    "amount": "full",
+    "habit": "blades of whoever dines with him hang on his rack",
+    "stands": "along both sides"
+   }
+  ],
+  "store": [
+   {
+    "what": "stock",
+    "pieces": [
+     "stack of crates",
+     "rope coil",
+     "crate",
+     "narrow barrel stand",
+     "deep basket"
+    ],
+    "made": [
+     "shelf",
+     "armrack",
+     "counter"
+    ],
+    "loose": {
+     "arms": {
+      "items": [
+       "Skyrim.esm:0AEBF7",
+       "Skyrim.esm:02F2F4",
+       "Skyrim.esm:01397E"
+      ],
+      "names": [
+       "blade",
+       "axe",
+       "iron dagger"
+      ]
+     },
+     "lamps": {
+      "items": [
+       "Skyrim.esm:0318EC",
+       "Skyrim.esm:01D4EC",
+       "HearthFires.esm:003011",
+       "HearthFires.esm:00300F",
+       "Skyrim.esm:012FE6"
+      ],
+      "names": [
+       "lantern",
+       "torch",
+       "hinge",
+       "nail",
+       "kettle"
+      ]
+     },
+     "tools": {
+      "items": [
+       "Skyrim.esm:0F5D0A",
+       "Journey to Baan Malur.esp:04EF1F",
+       "Skyrim.esm:05CAE1",
+       "Skyrim.esm:05CAE0",
+       "Skyrim.esm:02F2F4"
+      ],
+      "names": [
+       "saw",
+       "chisel",
+       "hammer",
+       "tong",
+       "axe"
+      ]
+     },
+     "clothes": {
+      "items": [
+       "Skyrim.esm:016FFF",
+       "Skyrim.esm:10CFE4",
+       "Skyrim.esm:01BCA7",
+       "HearthFires.esm:00303F",
+       "Skyrim.esm:0DABA9"
+      ],
+      "names": [
+       "boot",
+       "cloak",
+       "hat",
+       "horn",
+       "drum"
+      ]
+     }
+    },
+    "amount": "full",
+    "habit": "one kind to a shelf",
+    "stands": "walls full, the middle clear"
+   }
+  ],
+  "hulk_hold": [
+   {
+    "what": "crew",
+    "pieces": [
+     "narrow table",
+     "stool",
+     "small chest"
+    ],
+    "made": [
+     "bunk",
+     "hammock",
+     "shelf"
+    ],
+    "loose": {
+     "top": {
+      "items": [
+       "King of the Murkmire.esp:19DFC8",
+       "Skyrim.esm:0F2012",
+       "Skyrim.esm:034C5E",
+       "Skyrim.esm:0B9BE0"
+      ],
+      "names": [
+       "coin",
+       "bottle",
+       "ale",
+       "candle"
+      ]
+     }
+    },
+    "amount": "some",
+    "habit": "cards and shares",
+    "stands": "aft under the stern lights"
+   },
+   {
+    "what": "cage",
+    "pieces": [
+     "sleeping pallet",
+     "tied sack"
+    ],
+    "made": [
+     "bars",
+     "irons"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "one bed, one basket",
+    "stands": "forward of a bulkhead of bars"
+   },
+   {
+    "what": "cargo",
+    "pieces": [
+     "stack of crates",
+     "stack of small casks",
+     "crate",
+     "tied sack"
+    ],
+    "made": [],
+    "loose": {},
+    "amount": "",
+    "habit": "ready to go over the side in a minute",
+    "stands": "by the ladder"
+   }
+  ],
+  "wreck": [
+   {
+    "what": "what slid",
+    "pieces": [
+     "crate",
+     "narrow barrel stand",
+     "rope coil",
+     "stack of small casks"
+    ],
+    "made": [
+     "sand",
+     "irons"
+    ],
+    "loose": {
+     "top": {
+      "items": [
+       "King of the Murkmire.esp:0F26BF",
+       "King of the Murkmire.esp:19DFC8",
+       "Skyrim.esm:0F2012",
+       "Skyrim.esm:0319E4"
+      ],
+      "names": [
+       "chart",
+       "coin",
+       "bottle",
+       "skull"
+      ]
+     }
+    },
+    "amount": "few",
+    "habit": "everything lies at the low end or jammed on a fallen beam; a thing that must stand level stands on dunnage",
+    "stands": "by the slope"
+   },
+   {
+    "what": "the prize",
+    "pieces": [
+     "strongbox"
+    ],
+    "made": [
+     "chart_table",
+     "bunk"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "always at the hardest end to reach",
+    "stands": "the last dry place"
+   }
+  ]
+ },
+ "spaces": {
+  "working_beach": [
+   {
+    "what": "catch",
+    "pieces": [
+     "fish frame",
+     "fish basket",
+     "net basket"
+    ],
+    "made": [
+     "netting",
+     "heap_net",
+     "walk"
+    ],
+    "loose": {
+     "bench": {
+      "items": [
+       "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+       "King of the Murkmire.esp:0B7A9B",
+       "Skyrim.esm:01397E",
+       "Skyrim.esm:03199A"
+      ],
+      "names": [
+       "oyster meat",
+       "shell",
+       "iron dagger",
+       "bowl"
+      ]
+     }
+    },
+    "amount": "some",
+    "habit": "racks stand where the wind comes off the water",
+    "stands": "above the tide line"
+   },
+   {
+    "what": "boats",
+    "pieces": [
+     "rope coil",
+     "rope and net on a post"
+    ],
+    "made": [
+     "slip",
+     "capstan",
+     "anchor",
+     "works.boat"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "keel up when not wanted",
+    "stands": "side by side"
+   }
+  ],
+  "plank_street": [
+   {
+    "what": "mooring",
+    "pieces": [
+     "rope coil",
+     "stack of crates"
+    ],
+    "made": [
+     "walk",
+     "bollard",
+     "anchor",
+     "cable_coil",
+     "lantern on a post"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "a lamp each 10 to 14 m, none closer than 8.4 m",
+    "stands": "along the water side"
+   }
+  ],
+  "camp_under_boats": [
+   {
+    "what": "fire",
+    "pieces": [
+     "stool",
+     "short firewood"
+    ],
+    "made": [
+     "firepit"
+    ],
+    "loose": {},
+    "amount": "",
+    "habit": "one fire to a boat, clear of the sail",
+    "stands": "at the open side"
+   },
+   {
+    "what": "shares",
+    "pieces": [
+     "narrow table",
+     "small chest",
+     "stack of crates",
+     "stack of small casks",
+     "tied sack"
+    ],
+    "made": [
+     "hung",
+     "drop",
+     "garland"
+    ],
+    "loose": {
+     "top": {
+      "items": [
+       "Skyrim.esm:0D8E3F",
+       "Skyrim.esm:0F2012",
+       "King of the Murkmire.esp:19DFC8",
+       "Skyrim.esm:0B9BE0"
+      ],
+      "names": [
+       "moon sugar",
+       "bottle",
+       "coin",
+       "candle"
+      ]
+     }
+    },
+    "amount": "some",
+    "habit": "all of it can be carried in one trip",
+    "stands": "against the sail wall"
+   }
+  ],
+  "cutters_yard": [
+   {
+    "what": "stock",
+    "pieces": [
+     "handcart on its legs",
+     "stack of crates",
+     "rope and net on a post",
+     "tied sack"
+    ],
+    "made": [],
+    "loose": {
+     "board": {
+      "items": [
+       "Skyrim.esm:0318EC",
+       "Skyrim.esm:02F2F4",
+       "Skyrim.esm:05CAE1",
+       "HearthFires.esm:00303F"
+      ],
+      "names": [
+       "lantern",
+       "axe",
+       "hammer",
+       "horn"
+      ]
+     }
+    },
+    "amount": "some",
+    "habit": "a cart must still get through: 3 m",
+    "stands": "along the cut faces"
+   }
+  ]
+ }
+}

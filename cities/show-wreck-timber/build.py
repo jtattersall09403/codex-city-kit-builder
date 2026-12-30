@@ -32,10 +32,20 @@ def rows():
     J = lambda f, v: (DRAFT/f).write_text(json.dumps(v, indent=1)+'\n'); J('interactions.json', doors); J('fires.json', fires); J('plants.json', plants); J('spaces.json', dict(spaces=spaces)); J('lights.json', []); J('occlusion.json', []); J('reservations.json', []); J('counts.json', dict(anchor=[0, 0])); (DRAFT/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in refs))
     x = np.arange(-70, 4*SPACING+70.1, 1.5); y = np.arange(-70, 60.1, 1.5); X, Y = np.meshgrid(x, y); Zz = np.zeros(X.shape)
     for S in SCENES.values(): k = np.abs(X-S.o[0]) <= SPACING/2; Zz[k] = S.ground(X[k]-S.o[0], Y[k])
-    np.savez_compressed(DRAFT/'land.npz', z=(Zz*U).astype('f4'), x=(x*U).astype('f4'), y=(y*U).astype('f4')); J('water.json', [dict(id='sea', what='the sea, clear green over sand', at=[0, 0, 0], level=0, depth=5, outline=[[float(a)*U, float(b)*U] for a, b in ((-70, -70), (4*SPACING+70, -70), (4*SPACING+70, 40), (-70, 40))])])
+    np.savez_compressed(DRAFT/'land.npz', z=(Zz*U).astype('f4'), x=(x*U).astype('f4'), y=(y*U).astype('f4')); J('water.json', [dict(id=f'sea-{S.name}', what='the sea, clear green over sand', at=[round(float(S.o[0])*U, 1), -20*U, 0], level=0, depth=5, outline=[[(float(S.o[0])+a)*U, float(b)*U] for a, b in ((-90, -70), (90, -70), (90, 40), (-90, 40))]) for S in SCENES.values() if S.shore > -50])
     B = {}
     for k, (m, o) in MODELS.items(): lo, hi = m.bounds(); B[PRE+k] = dict(model=f'Argonia\\{N}\\{PRE}{k}.nif', sig=o['sig'], obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
     J('bases.json', B)
+
+
+def scenes():
+    """scenes.json from views.json, where each scene is written about its own middle."""
+    d = json.loads((HERE/'views.json').read_text())
+    for i, q in enumerate(d['scenes']):
+        o = i*SPACING; q['centre'][0] += o; q['start'][0] += o
+        for v in q['views']:
+            if not v.get('room'): v['eye'][0] += o; v['look'][0] += o
+    (HERE/'scenes.json').write_text(json.dumps(d, indent=1)+'\n')
 
 
 def far(m, keep):
@@ -56,4 +66,4 @@ def models():
 
 
 if __name__ == '__main__':
-    rows(); '--rows' in sys.argv or models()
+    scenes(); '--views' in sys.argv and sys.exit(); rows(); '--rows' in sys.argv or models()

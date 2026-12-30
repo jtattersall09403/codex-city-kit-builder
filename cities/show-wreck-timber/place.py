@@ -173,7 +173,7 @@ class Room:
         if say: print('==', s.name); print('\n'.join(q[:260] for q in text.split('\n')[:26]))
     def once(s):
         o = getattr(s, 'out', None); f = DRAFT/('outdoors' if o else 'rooms')/s.name; f.mkdir(parents=True, exist_ok=True); B = [np.array([s.zones[0]['lo'], s.zones[0]['hi']])] if o else [np.array(MODELS[k][0].bounds())+at for k, at, _, _ in s.models]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0)
-        refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=[round(float(v)*U, 1) for v in at], yaw=round(-yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
+        refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=r3(at), yaw=round(yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
         L = fire.lights(s.fires); rec = dict(shell=s.name, slot=f'{s.scene}/{s.name}', title=s.title, turn=0, about=s.about, built=dict(by=s.by, holder=s.whose), gives=s.gives, operator=s.whose, arrival=s.arrival, doors=s.doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=s.zones, checks={}, routes={}, views=s.views, uses=[], serves=s.serves, reserves=s.res, spots=[], held=[], walls=[], windows=[], plants=s.plants, fires=s.fires, lights=s.lights, people=s.people, faults=[], refs=refs, **s.k)
         if o: rec.update(outdoors=True, world=o[0].world((o[1], o[2], o[3]))); [rec.pop(k, None) for k in ('refs', 'slot')]
         (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left), indent=1)+'\n')
@@ -192,7 +192,7 @@ def sand_sheet():
 def rock_sheet():
     """The shore's own dark stone, the library's cliff in Skeith's grey."""
     from sheets import cliff
-    return cliff.face(cliff.Face(ramp=((.055, .055, .053), (.115, .112, .105), (.20, .195, .18)), contrast=.5, beds=3, bed=.35, runs=.35, dust=.1, shine=.14, seed=4))
+    return cliff.face(cliff.Face(ramp=((.060, .060, .057), (.105, .102, .095), (.145, .140, .128)), contrast=.4, beds=3, bed=.35, runs=.35, dust=.1, shine=.14, seed=4))
 TILE['WtRock'] = 3.2; LOOKS['WtRock'] = dict(gloss=30, spec=.25, solid='stone', sheet=f'{FOLDER}\\WtRock')
 
 

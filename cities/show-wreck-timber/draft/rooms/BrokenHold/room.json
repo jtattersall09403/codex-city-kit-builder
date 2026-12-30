@@ -353,7 +353,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -367,7 +367,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -381,7 +381,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -391,11 +391,11 @@
    "type": "DOOR",
    "slot": "wreck/hatch/in",
    "position": [
-    385.3,
-    4.8,
-    521.8
+    5.504,
+    0.069,
+    7.454
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -405,11 +405,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    618.9,
-    186.3,
-    328.6
+    8.842,
+    2.661,
+    4.694
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -419,11 +419,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    607.8,
-    -15.6,
-    348.0
+    8.683,
+    -0.223,
+    4.971
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -433,11 +433,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    725.6,
-    -24.6,
-    523.8
+    10.366,
+    -0.352,
+    7.483
    ],
-   "yaw": 1.5708,
+   "yaw": -1.5708,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -447,11 +447,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -720.5,
-    124.2,
-    170.5
+    -10.292,
+    1.774,
+    2.436
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -461,11 +461,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    719.7,
-    85.3,
+    10.281,
+    1.219,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -475,11 +475,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    681.7,
-    -88.7,
+    9.739,
+    -1.267,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -489,11 +489,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    87.2,
-    22.3,
+    1.246,
+    0.319,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -503,11 +503,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -41.2,
-    112.8,
+    -0.589,
+    1.612,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -517,11 +517,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    240.3,
-    126.8,
+    3.433,
+    1.811,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -531,11 +531,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    124.0,
-    140.7,
+    1.771,
+    2.01,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -545,11 +545,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -445.6,
-    126.8,
+    -6.366,
+    1.811,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   },
@@ -559,14 +559,14 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    280.7,
-    138.6,
-    445.9
+    4.01,
+    1.98,
+    6.37
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "broken-ship/BrokenHold"
   }
  ],
- "water": -0.85
+ "water": -0.62
 }

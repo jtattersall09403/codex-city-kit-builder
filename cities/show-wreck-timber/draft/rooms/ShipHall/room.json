@@ -1137,6 +1137,118 @@
    "built": false
   },
   {
+   "id": "at-bf08",
+   "role": "store",
+   "position": [
+    -7.55,
+    -3.55,
+    3.8,
+    1.5708
+   ],
+   "extent": [
+    0.686,
+    0.413,
+    0.603
+   ],
+   "built": false
+  },
+  {
+   "id": "at-bf09",
+   "role": "store",
+   "position": [
+    -7.35,
+    -1.55,
+    3.8,
+    2.7489
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "at-bf010",
+   "role": "store",
+   "position": [
+    -8.85,
+    -3.55,
+    3.8,
+    -1.1781
+   ],
+   "extent": [
+    0.41,
+    0.466,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-bf011",
+   "role": "store",
+   "position": [
+    -11.65,
+    -3.05,
+    3.8,
+    0.0
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff012",
+   "role": "store",
+   "position": [
+    -14.65,
+    -1.55,
+    1.3,
+    -0.3927
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff013",
+   "role": "store",
+   "position": [
+    -7.55,
+    0.55,
+    1.3,
+    1.9635
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-ff014",
+   "role": "store",
+   "position": [
+    -13.45,
+    -1.85,
+    1.3,
+    -1.1781
+   ],
+   "extent": [
+    0.49,
+    0.493,
+    0.626
+   ],
+   "built": false
+  },
+  {
    "id": "at-af10",
    "role": "store",
    "position": [
@@ -1360,7 +1472,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1374,7 +1486,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1388,7 +1500,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1398,11 +1510,11 @@
    "type": "DOOR",
    "slot": "berth/hall/in",
    "position": [
-    -14.0,
-    -260.4,
-    92.4
+    -0.2,
+    -3.72,
+    1.32
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1412,11 +1524,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    364.0,
-    164.5,
-    91.0
+    5.2,
+    2.35,
+    1.3
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1426,11 +1538,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    308.0,
-    296.2,
-    91.0
+    4.4,
+    4.232,
+    1.3
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1440,11 +1552,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    42.0,
-    281.6,
-    91.0
+    0.6,
+    4.023,
+    1.3
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1454,11 +1566,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    301.0,
-    -290.7,
-    91.0
+    4.3,
+    -4.153,
+    1.3
    ],
-   "yaw": -3.1416,
+   "yaw": 3.1416,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1468,11 +1580,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    462.0,
-    -277.1,
-    91.0
+    6.6,
+    -3.959,
+    1.3
    ],
-   "yaw": -3.0916,
+   "yaw": 3.0916,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1482,11 +1594,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    623.0,
-    -251.4,
-    91.0
+    8.9,
+    -3.591,
+    1.3
    ],
-   "yaw": -3.0416,
+   "yaw": 3.0416,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1496,11 +1608,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    399.0,
+    5.7,
     0.0,
-    276.5
+    3.95
    ],
-   "yaw": -0.5,
+   "yaw": 0.5,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1510,11 +1622,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    518.0,
-    -14.0,
-    276.5
+    7.4,
+    -0.2,
+    3.95
    ],
-   "yaw": 0.3,
+   "yaw": -0.3,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1524,11 +1636,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    658.0,
-    105.0,
-    91.0
+    9.4,
+    1.5,
+    1.3
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1542,7 +1654,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1552,11 +1664,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    733.6,
-    -14.0,
-    322.0
+    10.48,
+    -0.2,
+    4.6
    ],
-   "yaw": 1.5708,
+   "yaw": -1.5708,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1566,11 +1678,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -84.0,
-    -28.0,
-    394.8
+    -1.2,
+    -0.4,
+    5.64
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1580,11 +1692,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    238.0,
-    -140.0,
-    394.8
+    3.4,
+    -2.0,
+    5.64
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1594,11 +1706,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    434.0,
-    28.0,
-    394.8
+    6.2,
+    0.4,
+    5.64
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1608,11 +1720,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -350.0,
-    14.0,
-    394.8
+    -5.0,
+    0.2,
+    5.64
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1622,11 +1734,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -770.0,
+    -11.0,
     0.0,
-    394.8
+    5.64
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1636,11 +1748,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -658.0,
-    14.0,
-    242.9
+    -9.4,
+    0.2,
+    3.47
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1650,11 +1762,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -910.0,
-    -14.0,
-    242.9
+    -13.0,
+    -0.2,
+    3.47
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1664,11 +1776,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -791.0,
-    -7.0,
-    266.0
+    -11.3,
+    -0.1,
+    3.8
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1678,11 +1790,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1030.4,
+    -14.72,
     0.0,
-    266.0
+    3.8
    ],
-   "yaw": -4.7124,
+   "yaw": 4.7124,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1692,11 +1804,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -903.0,
-    227.0,
-    266.0
+    -12.9,
+    3.244,
+    3.8
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1706,11 +1818,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -721.0,
-    254.5,
-    266.0
+    -10.3,
+    3.636,
+    3.8
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1720,11 +1832,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -700.0,
-    -257.6,
-    266.0
+    -10.0,
+    -3.679,
+    3.8
    ],
-   "yaw": -3.1416,
+   "yaw": 3.1416,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1734,11 +1846,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -584.5,
-    -122.5,
-    91.0
+    -8.35,
+    -1.75,
+    1.3
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1748,11 +1860,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -742.0,
-    242.3,
-    91.0
+    -10.6,
+    3.462,
+    1.3
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1762,11 +1874,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -910.0,
-    216.9,
-    91.0
+    -13.0,
+    3.099,
+    1.3
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1776,11 +1888,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -784.0,
-    -236.6,
-    91.0
+    -11.2,
+    -3.38,
+    1.3
    ],
-   "yaw": -3.1416,
+   "yaw": 3.1416,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
@@ -1794,12 +1906,26 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/32-HallCloths",
+   "id": "freebooters-berth/ShipHall/32-CabinCloths",
+   "mesh": "ARGWtCabinCloths",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/33-HallCloths",
    "mesh": "ARGWtHallCloths",
    "type": "STAT",
    "slot": null,
@@ -1808,7 +1934,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   }

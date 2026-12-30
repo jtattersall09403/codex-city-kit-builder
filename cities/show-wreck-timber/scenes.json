@@ -13,7 +13,7 @@
    "review": true,
    "line": "A boat family lives under the boats that it has worn out. The table is still bolted to what is now the ceiling, and a trader has a shop in a giant cask next door.",
    "centre": [
-    0,
+    0.0,
     4
    ],
    "radius": 40,
@@ -65,7 +65,7 @@
       2.9
      ],
      "look": [
-      17,
+      17.0,
       9.0,
       2.9
      ],
@@ -74,12 +74,12 @@
     {
      "name": "from the dunes",
      "eye": [
-      -17,
+      -17.0,
       25,
       6.4
      ],
      "look": [
-      2,
+      2.0,
       6,
       2.0
      ],
@@ -149,7 +149,7 @@
    "review": true,
    "line": "A great ship was shored up at the water's edge and never left. Her side is opened for a drinking hall, a fence trades behind bars, and the captain of the port has the cabin in her stern.",
    "centre": [
-    0,
+    180.0,
     3
    ],
    "radius": 42,
@@ -157,22 +157,22 @@
     "ShipHall"
    ],
    "start": [
-    -20.0,
-    8.0,
-    1.45,
-    180
+    160.7,
+    -3,
+    1.47,
+    150
    ],
    "hour": "dusk",
    "views": [
     {
      "name": "from the plank street",
      "eye": [
-      -24,
-      -12,
+      155.0,
+      -14,
       3.0
      ],
      "look": [
-      -2,
+      178.0,
       -1,
       5.0
      ],
@@ -181,12 +181,12 @@
     {
      "name": "at the opened side",
      "eye": [
-      7.5,
+      187.5,
       -15.5,
       3.4
      ],
      "look": [
-      -1.5,
+      178.5,
       -3.5,
       4.4
      ],
@@ -195,12 +195,12 @@
     {
      "name": "under her stern",
      "eye": [
-      -26,
+      154.0,
       7,
       2.6
      ],
      "look": [
-      -13,
+      167.0,
       -0.5,
       6.2
      ],
@@ -209,12 +209,12 @@
     {
      "name": "the rib house",
      "eye": [
-      -7,
+      173.0,
       11.5,
       3.5
      ],
      "look": [
-      6,
+      186.0,
       19,
       3.6
      ],
@@ -223,12 +223,12 @@
     {
      "name": "from her bow",
      "eye": [
-      31,
+      211.0,
       -13,
       4.0
      ],
      "look": [
-      6,
+      186.0,
       -1,
       6.5
      ],
@@ -253,8 +253,8 @@
      "name": "towards the cabin",
      "room": "ShipHall",
      "eye": [
-      8.6,
-      1.2,
+      8.9,
+      0.6,
       3.0
      ],
      "look": [
@@ -315,7 +315,7 @@
    "review": true,
    "line": "Smugglers live under boats that hang upside down between the rocks. A sail is the wall. The dead ship moored off the beach has their bunks in it, and a cage.",
    "centre": [
-    1,
+    361.0,
     -3
    ],
    "radius": 40,
@@ -323,7 +323,7 @@
     "HulkHold"
    ],
    "start": [
-    0,
+    360.0,
     -3,
     1.0,
     0
@@ -333,12 +333,12 @@
     {
      "name": "from the water",
      "eye": [
-      -9,
+      351.0,
       -14,
       2.4
      ],
      "look": [
-      1.5,
+      361.5,
       7,
       3.4
      ],
@@ -347,12 +347,12 @@
     {
      "name": "under the largest boat",
      "eye": [
-      5.4,
+      365.4,
       1.2,
       2.6
      ],
      "look": [
-      -1.5,
+      358.5,
       8.0,
       2.9
      ],
@@ -361,12 +361,12 @@
     {
      "name": "the smoking fire",
      "eye": [
-      6.5,
+      366.5,
       5.0,
       2.7
      ],
      "look": [
-      14,
+      374.0,
       11,
       2.2
      ],
@@ -375,12 +375,12 @@
     {
      "name": "the hulk",
      "eye": [
-      -7,
+      353.0,
       -9.5,
       2.6
      ],
      "look": [
-      7,
+      367.0,
       -20,
       2.8
      ],
@@ -389,12 +389,12 @@
     {
      "name": "from her deck",
      "eye": [
-      1.5,
+      361.5,
       -13.6,
       5.0
      ],
      "look": [
-      1,
+      361.0,
       8,
       2.8
      ],
@@ -450,7 +450,7 @@
    "review": false,
    "line": "A merchant ship was sawn across and dragged into a wood. Her bow is a forge and her waist is a store, and an old net-maker lives in half a boat on runners.",
    "centre": [
-    0,
+    540.0,
     3
    ],
    "radius": 40,
@@ -459,7 +459,7 @@
     "SternHouse"
    ],
    "start": [
-    7,
+    547.0,
     -12,
     3.3,
     0
@@ -469,12 +469,12 @@
     {
      "name": "down the street",
      "eye": [
-      7.4,
+      547.4,
       -13.5,
       3.4
      ],
      "look": [
-      5.8,
+      545.8,
       3,
       4.4
      ],
@@ -483,12 +483,12 @@
     {
      "name": "the store",
      "eye": [
-      13.2,
+      553.2,
       -7.5,
       3.6
      ],
      "look": [
-      2,
+      542.0,
       0,
       4.6
      ],
@@ -497,12 +497,12 @@
     {
      "name": "the forge in the bow",
      "eye": [
-      3.8,
+      543.8,
       -8.5,
       3.4
      ],
      "look": [
-      13,
+      553.0,
       0,
       4.0
      ],
@@ -511,12 +511,12 @@
     {
      "name": "the stern house",
      "eye": [
-      -23,
+      517.0,
       1.5,
       3.6
      ],
      "look": [
-      -10,
+      530.0,
       8,
       3.8
      ],
@@ -525,12 +525,12 @@
     {
      "name": "from the capstan",
      "eye": [
-      -2.2,
+      537.8,
       13.5,
       3.5
      ],
      "look": [
-      -10,
+      530.0,
       7.5,
       3.4
      ],
@@ -616,7 +616,7 @@
    "review": true,
    "line": "A galleon ran up the beach at full sail and broke. Her stern is under water and her bow is on a rock, and the captain's strongbox is in the cabin at the top.",
    "centre": [
-    0,
+    720.0,
     3
    ],
    "radius": 42,
@@ -624,7 +624,7 @@
     "BrokenHold"
    ],
    "start": [
-    24,
+    744.0,
     -6,
     1.1,
     300
@@ -634,12 +634,12 @@
     {
      "name": "from the beach",
      "eye": [
-      17,
+      737.0,
       -15,
       3.0
      ],
      "look": [
-      1,
+      721.0,
       5,
       4.4
      ],
@@ -648,12 +648,12 @@
     {
      "name": "her ribs",
      "eye": [
-      0,
+      720.0,
       -7.5,
       2.4
      ],
      "look": [
-      3,
+      723.0,
       6,
       4.0
      ],
@@ -662,12 +662,12 @@
     {
      "name": "under the veiled woman",
      "eye": [
-      26,
+      746.0,
       2.0,
       2.8
      ],
      "look": [
-      15.5,
+      735.5,
       8.8,
       8.0
      ],
@@ -676,12 +676,12 @@
     {
      "name": "from the water",
      "eye": [
-      -26,
+      694.0,
       -7,
       2.6
      ],
      "look": [
-      -6,
+      714.0,
       5,
       4.5
      ],
@@ -690,12 +690,12 @@
     {
      "name": "from the dunes",
      "eye": [
-      9,
+      729.0,
       25,
       6.6
      ],
      "look": [
-      0,
+      720.0,
       6,
       3.4
      ],
@@ -719,14 +719,14 @@
     {
      "name": "the drowned end",
      "eye": [
-      -6.29,
-      0.52,
-      1.84
+      -6.52,
+      1.24,
+      1.93
      ],
      "look": [
-      -13.02,
-      -0.15,
-      -1.2
+      -12.51,
+      -0.16,
+      -1.19
      ],
      "lens": 16,
      "room": "BrokenHold"

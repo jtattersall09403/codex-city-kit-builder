@@ -3,7 +3,7 @@
   "id": "keel-beach/house",
   "slot": "keel-beach/house",
   "building": "keel-beach",
-  "room": "KeelHouse",
+  "leads": "KeelHouse",
   "kind": "entry",
   "key": "ARGWtLeaf",
   "pos": [
@@ -30,7 +30,7 @@
   "id": "keel-beach/cask",
   "slot": "keel-beach/cask",
   "building": "keel-beach",
-  "room": "CaskShop",
+  "leads": "CaskShop",
   "kind": "entry",
   "key": "ARGWtLeaf",
   "pos": [
@@ -57,7 +57,7 @@
   "id": "berth/hall",
   "slot": "berth/hall",
   "building": "freebooters-berth",
-  "room": "ShipHall",
+  "leads": "ShipHall",
   "kind": "entry",
   "key": "ARGWtHallLeaf",
   "pos": [
@@ -84,7 +84,7 @@
   "id": "camp/hulk",
   "slot": "camp/hulk",
   "building": "hung-boats",
-  "room": "HulkHold",
+  "leads": "HulkHold",
   "kind": "trap",
   "key": "ARGWtHoldHatch",
   "pos": [
@@ -111,7 +111,7 @@
   "id": "street/store",
   "slot": "street/store",
   "building": "sawn-street",
-  "room": "SawnStore",
+  "leads": "SawnStore",
   "kind": "entry",
   "key": "ARGWtStoreLeaf",
   "pos": [
@@ -138,7 +138,7 @@
   "id": "street/stern",
   "slot": "street/stern",
   "building": "sawn-street",
-  "room": "SternHouse",
+  "leads": "SternHouse",
   "kind": "entry",
   "key": "ARGWtStoreLeaf",
   "pos": [
@@ -165,7 +165,7 @@
   "id": "wreck/hatch",
   "slot": "wreck/hatch",
   "building": "broken-ship",
-  "room": "BrokenHold",
+  "leads": "BrokenHold",
   "kind": "trap",
   "key": "ARGWtWreckLid",
   "pos": [

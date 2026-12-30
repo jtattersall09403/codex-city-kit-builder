@@ -375,6 +375,22 @@
 ],
 "radius": 86.6
 },
+"ARGWtCabinCloths": {
+"triangles": 2164,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-791.8,
+-11.9,
+328.9
+],
+"radius": 344.2
+},
 "ARGWtCabinLamp": {
 "triangles": 420,
 "sheets": [

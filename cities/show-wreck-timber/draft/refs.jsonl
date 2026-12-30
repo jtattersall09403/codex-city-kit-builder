@@ -78,7 +78,7 @@
 {"id": "hung-boats/15-BoatSlings", "key": "ARGWtBoatSlings", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the ropes that lower it in a minute, and the sails that are its walls"}
 {"id": "hung-boats/16-CampLamp", "key": "ARGWtCampLamp", "section": "hung-boats", "pos": [25241.5, 483.3, 446.6], "turn": -0.0, "scale": 1.0, "what": "CampLamp"}
 {"id": "hung-boats/17-CampLamp", "key": "ARGWtCampLamp", "section": "hung-boats", "pos": [25022.6, 532.8, 446.6], "turn": -0.0, "scale": 1.0, "what": "CampLamp"}
-{"id": "hung-boats/18-CampFire", "key": "ARGWtCampFire", "section": "hung-boats", "pos": [25291.0, 280.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampFire"}
+{"id": "hung-boats/18-CampFire", "key": "ARGWtCampFire", "section": "hung-boats", "pos": [25382.0, 182.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampFire"}
 {"id": "hung-boats/19-SmokeFire", "key": "ARGWtSmokeFire", "section": "hung-boats", "pos": [26068.0, 651.0, 77.0], "turn": -0.0, "scale": 1.0, "what": "SmokeFire"}
 {"id": "hung-boats/20-SmallBoat", "key": "ARGWtSmallBoat", "section": "hung-boats", "pos": [26124.0, 672.0, 77.0], "turn": -0.5, "scale": 1.0, "what": "a smaller boat over the smoking fire"}
 {"id": "hung-boats/21-SleepBoat", "key": "ARGWtSleepBoat", "section": "hung-boats", "pos": [24374.0, 658.0, 81.4], "turn": 0.7, "scale": 1.0, "what": "another, over four bedrolls"}
@@ -105,7 +105,7 @@
 {"id": "sawn-street/3-StoreFront", "key": "ARGWtStoreFront", "section": "sawn-street", "pos": [37800.0, 0.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "StoreFront"}
 {"id": "sawn-street/4-StreetLamp", "key": "ARGWtStreetLamp", "section": "sawn-street", "pos": [38141.6, 70.0, 304.5], "turn": -1.570796, "scale": 1.0, "what": "StreetLamp"}
 {"id": "sawn-street/5-BowForge", "key": "ARGWtBowForge", "section": "sawn-street", "pos": [37912.0, 0.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "her bow, open at the cut: the forge"}
-{"id": "sawn-street/6-ForgeLamp", "key": "ARGWtForgeLamp", "section": "sawn-street", "pos": [38584.0, -112.0, 472.5], "turn": -0.0, "scale": 1.0, "what": "ForgeLamp"}
+{"id": "sawn-street/6-ForgeLamp", "key": "ARGWtForgeLamp", "section": "sawn-street", "pos": [38570.0, -161.0, 430.5], "turn": -0.0, "scale": 1.0, "what": "ForgeLamp"}
 {"id": "sawn-street/7-SledgeBeams", "key": "ARGWtSledgeBeams", "section": "sawn-street", "pos": [37800.0, 0.0, 108.5], "turn": -0.0, "scale": 1.0, "what": "the beams she was dragged on"}
 {"id": "sawn-street/8-SternHouse", "key": "ARGWtSternHouse", "section": "sawn-street", "pos": [36995.0, 525.0, 132.3], "turn": -0.42, "scale": 1.0, "what": "a lugger's stern on runners, a net-maker's house"}
 {"id": "sawn-street/9-StoreLeaf", "key": "ARGWtStoreLeaf", "section": "sawn-street", "pos": [36935.9, 456.5, 186.2], "turn": -1.990796, "scale": 1.0, "what": "the door in her sawn face"}

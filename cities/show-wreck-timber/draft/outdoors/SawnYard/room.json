@@ -104,26 +104,10 @@
    "id": "at-y2",
    "role": "store",
    "position": [
-    -1.9,
-    4.2,
+    -2.1,
+    3.9,
     0.01,
     1.5708
-   ],
-   "extent": [
-    0.945,
-    0.4,
-    0.715
-   ],
-   "built": false
-  },
-  {
-   "id": "at-y3",
-   "role": "store",
-   "position": [
-    -1.6,
-    5.3,
-    0.01,
-    -2.7416
    ],
    "extent": [
     0.649,
@@ -133,7 +117,7 @@
    "built": false
   },
   {
-   "id": "at-y4",
+   "id": "at-y3",
    "role": "store",
    "position": [
     -2.1,
@@ -149,7 +133,7 @@
    "built": false
   },
   {
-   "id": "at-y5",
+   "id": "at-y4",
    "role": "store",
    "position": [
     -2.4,
@@ -165,7 +149,7 @@
    "built": false
   },
   {
-   "id": "at-y6",
+   "id": "at-y5",
    "role": "store",
    "position": [
     -2.2,
@@ -181,7 +165,7 @@
    "built": false
   },
   {
-   "id": "at-y7",
+   "id": "at-y6",
    "role": "store",
    "position": [
     2.4,
@@ -197,7 +181,7 @@
    "built": false
   },
   {
-   "id": "at-y8",
+   "id": "at-y7",
    "role": "store",
    "position": [
     2.3,
@@ -213,7 +197,7 @@
    "built": false
   },
   {
-   "id": "at-y9",
+   "id": "at-y8",
    "role": "store",
    "position": [
     1.9,
@@ -232,10 +216,10 @@
    "id": "at-board",
    "role": "store",
    "position": [
-    -1.7,
-    1.2,
+    -1.55,
+    5.3,
     0.01,
-    1.5708
+    -3.1416
    ],
    "extent": [
     1.405,
@@ -265,9 +249,9 @@
    "role": "store",
    "position": [
     -2.75,
-    6.15,
+    1.25,
     0.01,
-    1.1781
+    1.5708
    ],
    "extent": [
     0.5,
@@ -280,10 +264,10 @@
    "id": "at-af01",
    "role": "store",
    "position": [
-    2.45,
-    -0.95,
+    -2.05,
+    0.25,
     0.01,
-    1.9635
+    -1.5708
    ],
    "extent": [
     0.649,
@@ -296,8 +280,8 @@
    "id": "at-af02",
    "role": "store",
    "position": [
-    1.25,
-    -4.45,
+    -2.15,
+    -3.15,
     0.01,
     -1.9635
    ],
@@ -312,10 +296,10 @@
    "id": "at-af03",
    "role": "store",
    "position": [
-    -2.05,
-    6.05,
+    2.45,
+    0.05,
     0.01,
-    -1.5708
+    1.1781
    ],
    "extent": [
     0.473,
@@ -328,10 +312,10 @@
    "id": "at-af04",
    "role": "store",
    "position": [
-    -2.05,
-    -2.65,
+    2.55,
+    1.95,
     0.01,
-    -1.5708
+    1.5708
    ],
    "extent": [
     0.945,
@@ -344,10 +328,10 @@
    "id": "at-af05",
    "role": "store",
    "position": [
-    -2.65,
-    -3.25,
+    1.15,
+    -4.55,
     0.01,
-    2.3562
+    -2.7489
    ],
    "extent": [
     0.292,

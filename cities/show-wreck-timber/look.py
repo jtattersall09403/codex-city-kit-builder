@@ -1,4 +1,4 @@
-"""python cities/show-wreck-timber/look.py OUT SCENE [view ...]     Working pictures of a scene from scenes.json's own views, out of doors and in its rooms. SIZE, SPP."""
+"""python cities/show-wreck-timber/look.py OUT SCENE [view ...]     Working pictures of a scene from views.json's own views, out of doors and in its rooms. SIZE, SPP."""
 import json, os, sys, time
 from place import *
 from importlib import import_module
@@ -55,7 +55,7 @@ def indoors(out, R, views):
     for l in R.lights: point(T, l['at'], l['colour'], 60*l['strength'], .5)
     for v in views: shoot(T, out, R.name, v, .5)
 def main(out, name, want):
-    Path(out).mkdir(parents=True, exist_ok=True); M = import_module(MODS[name]); S = M.scene(); M.rooms(); [R.write(False) for R in S.spaces]; sc = next(q for q in json.loads((HERE/'scenes.json').read_text())['scenes'] if q['id'] == name); V = sc['views']; pick = lambda v: not want or any(w in v['name'] for w in want)
+    Path(out).mkdir(parents=True, exist_ok=True); M = import_module(MODS[name]); S = M.scene(); M.rooms(); [R.write(False) for R in S.spaces]; sc = next(q for q in json.loads((HERE/'views.json').read_text())['scenes'] if q['id'] == name); V = sc['views']; pick = lambda v: not want or any(w in v['name'] for w in want)
     if 'write' in want or not want: [ROOMS[r].write(False) for r in sc['rooms']]
     o = [v for v in V if not v.get('room') and pick(v)]; outdoors(out, S, o, os.environ.get('HOUR', sc['hour'])) if o else None
     for r in sc['rooms']:

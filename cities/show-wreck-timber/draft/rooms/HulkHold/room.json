@@ -285,47 +285,15 @@
    "id": "at-g5",
    "role": "chest",
    "position": [
-    -1.9,
-    1.7,
+    -7.3,
+    -0.3,
     0.55,
-    -3.1416
+    -1.5708
    ],
    "extent": [
     0.724,
     0.487,
     0.524
-   ],
-   "built": false
-  },
-  {
-   "id": "at-g6",
-   "role": "store",
-   "position": [
-    5.2,
-    1.0,
-    0.55,
-    -2.1416
-   ],
-   "extent": [
-    0.5,
-    0.434,
-    0.666
-   ],
-   "built": false
-  },
-  {
-   "id": "at-g7",
-   "role": "store",
-   "position": [
-    5.2,
-    -0.9,
-    0.55,
-    -3.1416
-   ],
-   "extent": [
-    0.465,
-    0.467,
-    0.535
    ],
    "built": false
   },
@@ -349,8 +317,8 @@
    "id": "at-g9",
    "role": "berth",
    "position": [
-    4.2,
-    0.0,
+    4.5,
+    -0.4,
     0.55,
     -3.1416
    ],
@@ -365,7 +333,7 @@
    "id": "at-af00",
    "role": "store",
    "position": [
-    -1.35,
+    -0.95,
     -1.75,
     0.55,
     0.0
@@ -381,7 +349,7 @@
    "id": "at-af02",
    "role": "store",
    "position": [
-    -0.25,
+    -0.05,
     -1.75,
     0.55,
     0.0
@@ -397,10 +365,10 @@
    "id": "at-af03",
    "role": "store",
    "position": [
-    -7.85,
-    0.35,
+    1.05,
+    -1.35,
     0.55,
-    -3.1416
+    0.0
    ],
    "extent": [
     0.649,
@@ -413,8 +381,8 @@
    "id": "at-af04",
    "role": "store",
    "position": [
-    0.35,
-    -1.35,
+    -7.85,
+    -0.35,
     0.55,
     0.0
    ],
@@ -429,10 +397,10 @@
    "id": "at-af05",
    "role": "store",
    "position": [
-    1.05,
-    -1.35,
+    -0.35,
+    -1.15,
     0.55,
-    0.0
+    -2.3562
    ],
    "extent": [
     0.41,
@@ -461,10 +429,10 @@
    "id": "at-af07",
    "role": "store",
    "position": [
-    -6.65,
     0.35,
+    -1.15,
     0.55,
-    -3.1416
+    0.0
    ],
    "extent": [
     0.5,
@@ -493,8 +461,8 @@
    "id": "at-af09",
    "role": "store",
    "position": [
-    -6.85,
-    -0.35,
+    2.35,
+    -0.95,
     0.55,
     0.0
    ],
@@ -509,8 +477,8 @@
    "id": "at-af010",
    "role": "store",
    "position": [
-    2.15,
-    -0.85,
+    1.35,
+    -0.65,
     0.55,
     -1.9635
    ],
@@ -541,10 +509,10 @@
    "id": "at-cf012",
    "role": "store",
    "position": [
-    4.75,
-    1.35,
+    2.85,
+    -1.55,
     0.55,
-    -3.1416
+    0.3927
    ],
    "extent": [
     0.5,
@@ -554,7 +522,39 @@
    "built": false
   },
   {
-   "id": "at-af10",
+   "id": "at-cf10",
+   "role": "store",
+   "position": [
+    4.95,
+    1.25,
+    0.55,
+    2.7489
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-cf11",
+   "role": "store",
+   "position": [
+    3.35,
+    1.55,
+    0.55,
+    -3.1416
+   ],
+   "extent": [
+    0.465,
+    0.467,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af12",
    "role": "store",
    "position": [
     -2.75,
@@ -668,7 +668,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -678,11 +678,11 @@
    "type": "DOOR",
    "slot": "camp/hulk/in",
    "position": [
-    -120.4,
-    -40.6,
-    272.3
+    -1.72,
+    -0.58,
+    3.89
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -692,11 +692,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -294.0,
-    193.8,
-    38.5
+    -4.2,
+    2.768,
+    0.55
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -706,11 +706,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -462.0,
-    168.6,
-    38.5
+    -6.6,
+    2.409,
+    0.55
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -720,11 +720,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -448.0,
-    -171.3,
-    38.5
+    -6.4,
+    -2.447,
+    0.55
    ],
-   "yaw": -3.1416,
+   "yaw": 3.1416,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -734,11 +734,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    63.0,
-    -205.1,
-    38.5
+    0.9,
+    -2.93,
+    0.55
    ],
-   "yaw": -3.1416,
+   "yaw": 3.1416,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -748,11 +748,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    84.0,
-    206.1,
-    38.5
+    1.2,
+    2.944,
+    0.55
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -762,11 +762,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -532.0,
-    21.0,
-    182.0
+    -7.6,
+    0.3,
+    2.6
    ],
-   "yaw": 0.1,
+   "yaw": -0.1,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -780,7 +780,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -790,11 +790,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -280.0,
+    -4.0,
     0.0,
-    238.7
+    3.41
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -804,11 +804,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    28.0,
-    84.0,
-    238.7
+    0.4,
+    1.2,
+    3.41
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   },
@@ -818,11 +818,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    294.0,
+    4.2,
     0.0,
-    238.7
+    3.41
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "hung-boats/HulkHold"
   }
