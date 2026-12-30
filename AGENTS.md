@@ -28,6 +28,8 @@ A building, a room or an outdoor space is built, furnished, dressed and given it
 
 Before modelling a place, look in `cities/<place>/concept/` for the owner's own art, then make its [studies](docs/studies.md) yourself and judge each by [what the owner likes](docs/owner-taste.md): the fewest key views that cover every relevant area, then up to one for each room and each outdoor scene. At most three tries for one study. One that stays weak is dropped and that part designed from scratch.
 
+Every render is held against its study by a fresh reader, whole and then square by square, with `python tools/closeup.py` ([how](docs/studies.md#hold-your-render-against-it)). The tool writes the verdict, never you, and no hand-over passes without it.
+
 ## You hand over by yourself
 
 Read [handing over](docs/handover.md). The cold read is your own: start a reader subagent with the message `python tools/handover.py reader <city>` prints, cure what it finds, record its rows, push, and begin your next item at once. Send nothing to the lead for a verdict. Never wait for an answer: decide from the brief and the files, and write the reason in your work log.
