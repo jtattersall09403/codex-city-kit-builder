@@ -13,7 +13,8 @@ VILLA = dict(w=7.2, l=9.6, foot=-3.4, heads=(3.2, 3.2, 3.2, 3.2), wins=[(1, 2.0,
 def ground(x, y):
     r = np.hypot(x-2, y-2)
     shore = np.interp(y-.25*x+2*np.sin(x*.13), [-60, 20, 25, 31, 46], [-3.3, -3.1, -.6, .9, 2.0])
-    return np.where(shore > -1, shore, -3.4+.22*np.sin(x*.35)*np.cos(y*.31)+.004*np.clip(r-20, 0, 40))
+    isle = sum(h*np.exp(-((x-a)**2+(y-b)**2)/r**2) for a, b, r, h in ((-20, 13, 5.5, 4.2), (21.5, 12, 5., 4.1), (-22, -11, 4., 3.9), (23, -10, 3.6, 3.8)))          # what the mud has made of the outer streets
+    return isle+np.where(shore > -1, shore, -3.4+.22*np.sin(x*.35)*np.cos(y*.31)+.004*np.clip(r-20, 0, 40))
 
 
 def build():
@@ -37,7 +38,7 @@ def build():
     legs("LegsTurn", [(-7.0, -8.2), (-7.0, -6.2), (-5.0, -8.2), (-5.0, -6.2)], ZH)
     s.put("StairC", lambda: frame.stair(2.4, who=COAST), (-6.0, -6.0, ZH), math.pi/2, "stair to the upper deck")
     s.put("WalkUp", lambda: frame.walk(2.4, 1.8, COAST, "s", seed=4), (-6.0, -3.6, ZR), math.pi/2, "way to the merchant's deck")
-    dk("DeckRose", 7.2, 9.6, -8.9, 3.6, ZR, edges="nwe", gaps=[("e", 7.0, 8.6)], seed=3)
+    dk("DeckRose", 7.2, 9.6, -8.9, 3.6, ZR, edges="nwe", gaps=[("e", 7.0, 8.6), ("n", 2.8, 4.4)], seed=3)
     legs("LegsRose", [(x, y) for x in (-12.2, -8.9, -5.6) for y in (-.9, 2.1, 5.1, 8.1)], ZR)
     s.put("RoseHouse", lambda: outside(ROSE), (*RO, ZR+.02), 0, "the merchant's rose house", kind="building")
     d = ROSE.doors()[0][1]
@@ -82,7 +83,9 @@ def build():
     s.put("LampStone", lambda: old.lampstone(1.5), (3.9, -12.6, g(4, -12)), 0, "a drowned lamp of the old street")
     s.light("steps/drownlamp", (3.9, -12.6, g(4, -12)+1.2), (.45, .95, .85), 5., .9, "the drowned lamp")
     s.put("TotemHist", lambda: bone.totem(3.0, .22, COAST, "stake", 3), (4.2, -9.2, ZH-1.2), 0, "a grave-stake at the square's corner")
-    base.green(s, ground, (-40, 22, 40, 44), 46, 12, trees=.35)
+    import extra
+    extra.steps(s, g)
+    base.jungle(s, ground, [(-14, -26, 18, 21)], 12, mid=(0, 14), near=12., trees=110, low=130)
     s.pieces = None
     return s
 

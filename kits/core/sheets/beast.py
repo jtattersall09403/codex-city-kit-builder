@@ -88,15 +88,15 @@ def beast(look=Beast(), n=2048):
         base = lin(getattr(look, k))
         edge = np.minimum(np.arange(h), np.arange(h)[::-1])[:, None]/ppm      # metres from the row's edge
         if k in ('bone', 'black', 'horn'):
-            crack = ease(np.abs(noise(s+7+len(k), 3, 120, 1., stretch=.05, shape=(n, n))[q]), .055, .0)*ease(B, -.3, .7)
+            crack = ease(np.abs(noise(s+7+len(k), 3, 120, 1., stretch=.05 if k != 'bone' else .22, shape=(n, n))[q]), .055 if k != 'bone' else .038, .0)*ease(B, -.3 if k != 'bone' else .0, .7)
             pore = ease(noise(s+9, 90, 600, .2, stretch=.35, shape=(n, n))[q], 1.5, 2.3)
             ring = np.sin(np.arange(n)[None]/n*2*np.pi*(46 if k == 'horn' else 9)+1.6*B+.5*M)
-            z = .0016*L+.0005*F-.006*crack-.0022*pore+(.0026 if k == 'horn' else .0008)*ring
-            c = base*(1+.13*L+.10*B+.05*F)[..., None]
+            z = (.0016 if k != 'bone' else .0007)*L+(.0011*M if k == 'bone' else 0)+.0005*F-.006*crack-.0022*pore+(.0026 if k == 'horn' else .0008)*ring
+            c = base*((1+.13*L+.10*B+.05*F) if k != 'bone' else (1+.045*L+.13*B+.10*M+.05*F))[..., None]          # old bone is mottled and pitted; only a little of it runs with the grain
             if k == 'black':
-                c = mix(c, lin(look.sheen), .55*ease(L+.6*M, .5, 1.9))
+                c = mix(c, lin(look.sheen), .50*ease(.45*L+.9*M+.3*B, .3, 1.9))
             else:
-                c = mix(c, base*np.array([.52, .43, .32], 'f4'), (.25+.6*look.age)*ease(-L-.5*M+.6*B, .3, 2.))
+                c = mix(c, base*np.array([.52, .43, .32], 'f4'), (.25+.6*look.age)*(ease(-L-.5*M+.6*B, .3, 2.) if k != 'bone' else ease(-.35*L-.8*M-.8*B, .2, 1.9)))
                 c = mix(c, np.array([.10, .115, .055], 'f4'), .5*look.age*ease(M+B, 1.1, 2.6))
             c = c*(1-.72*crack-.5*pore)[..., None]
             shine = .22+.12*ease(L, 0, 2)+(.18 if k == 'black' else 0)

@@ -463,22 +463,7 @@
    "what": "RoofHouse: her jars 3"
   },
   {
-   "id": "stilt-reed/738a9d897a22c5bb",
-   "mesh": "ARGSrdDRoofHouseBlanket",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.05,
-    1.84,
-    0.6
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a striped blanket 4"
-  },
-  {
-   "id": "stilt-reed/59071fab5ff9a135",
+   "id": "stilt-reed/6f87b54003e65e68",
    "mesh": "ARGSrdDRoofHouseBoat",
    "type": "STAT",
    "slot": null,
@@ -490,10 +475,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a boat her father carved 5"
+   "what": "RoofHouse: a boat her father carved 4"
   },
   {
-   "id": "stilt-reed/60160b3b8d94d291",
+   "id": "stilt-reed/6f7d66a3948f21d9",
    "mesh": "ARGSrdDRoofHousePot",
    "type": "STAT",
    "slot": null,
@@ -505,10 +490,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a broken pot with something growing in it 6"
+   "what": "RoofHouse: a broken pot with something growing in it 5"
   },
   {
-   "id": "stilt-reed/60e460dd8b5e928d",
+   "id": "stilt-reed/60160b3b8d94d291",
    "mesh": "ARGSrdDRoofHousePot",
    "type": "STAT",
    "slot": null,
@@ -520,10 +505,10 @@
    "yaw": 1.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a broken pot with something growing in it 7"
+   "what": "RoofHouse: a broken pot with something growing in it 6"
   },
   {
-   "id": "stilt-reed/c332ab39bf0757ea",
+   "id": "stilt-reed/60e460dd8b5e928d",
    "mesh": "ARGSrdDRoofHousePot",
    "type": "STAT",
    "slot": null,
@@ -535,25 +520,10 @@
    "yaw": 2.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a broken pot with something growing in it 8"
+   "what": "RoofHouse: a broken pot with something growing in it 7"
   },
   {
-   "id": "stilt-reed/b28f32a65c696375",
-   "mesh": "ARGSrdDRoofHouseOars",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.3,
-    -1.35,
-    0.0
-   ],
-   "yaw": 1.570796,
-   "scale": 1.0,
-   "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: her oars 9"
-  },
-  {
-   "id": "stilt-reed/9a0e661ac54f3a9b",
+   "id": "stilt-reed/d7d28f54de49383a",
    "mesh": "ARGSrdDRoofHouseCoat",
    "type": "STAT",
    "slot": null,
@@ -565,10 +535,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: oilskins 10"
+   "what": "RoofHouse: oilskins 8"
   },
   {
-   "id": "stilt-reed/47d09fcb432dbf93",
+   "id": "stilt-reed/ad8059400554d99f",
    "mesh": "ARGSrdDRoofHouseCoat2",
    "type": "STAT",
    "slot": null,
@@ -580,10 +550,10 @@
    "yaw": 1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a coat 11"
+   "what": "RoofHouse: a coat 9"
   },
   {
-   "id": "stilt-reed/6ac096e5bc0ad5c8",
+   "id": "stilt-reed/3d71b542be7bad04",
    "mesh": "ARGSrdDRoofHouseNest",
    "type": "STAT",
    "slot": null,
@@ -595,10 +565,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: the hatchling's nest, with half of the egg in it 12"
+   "what": "RoofHouse: the hatchling's nest, with half of the egg in it 10"
   },
   {
-   "id": "stilt-reed/037f10d30b82ca4e",
+   "id": "stilt-reed/d8e5ec286deab16c",
    "mesh": "ARGSrdDRoofHouseShells",
    "type": "STAT",
    "slot": null,
@@ -610,10 +580,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: shells for the hatchling to look at 13"
+   "what": "RoofHouse: shells for the hatchling to look at 11"
   },
   {
-   "id": "stilt-reed/a07d510d46ed0d7b",
+   "id": "stilt-reed/bd70cfe51d4026f6",
    "mesh": "ARGSrdDRoofHouseGlass",
    "type": "STAT",
    "slot": null,
@@ -625,10 +595,10 @@
    "yaw": 0.8,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a brass glass, screwed down 14"
+   "what": "RoofHouse: a brass glass, screwed down 12"
   },
   {
-   "id": "stilt-reed/371f111283fa9520",
+   "id": "stilt-reed/b317839337838003",
    "mesh": "ARGSrdDRoofHouseDado",
    "type": "STAT",
    "slot": null,
@@ -640,7 +610,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a skirting board 15"
+   "what": "RoofHouse: a skirting board 13"
   }
  ]
 }

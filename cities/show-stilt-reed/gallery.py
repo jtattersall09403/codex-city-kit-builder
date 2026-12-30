@@ -20,7 +20,7 @@ def build():
     F = .95
     for i in range(5):          # the long arm
         side = ("panel" if i in (0, 3) else "rail", "plank" if i != 2 else "panel")
-        s.put(f"Gal{i}", lambda i=i, side=side: burnt.gallery(2, side, ("rail" if i == 0 else None, None), seed=i, doors=(None, 1.2 if i == 1 else None), last=i == 4), (B*i, Y0, F), 0, f"gallery bay {i}", kind="building")
+        s.put(f"Gal{i}", lambda i=i, side=side: burnt.gallery(3 if i in (1, 2, 3) else 2, side, ("rail" if i == 0 else None, None), seed=i, doors=(None, 1.2 if i == 1 else None), last=i == 4), (B*i, Y0, F), 0, f"gallery bay {i}", kind="building")
     s.put("GalTurn", lambda: burnt.gallery(2, ("rail", "plank"), (None, "panel"), seed=9), (B*5+.3, Y0, F), 0, "gallery, its turn", kind="building")
     for i in range(3):          # the short arm, turned
         s.put(f"GalT{i}", lambda i=i: burnt.gallery(1 if i == 2 else 2, ("panel" if i == 1 else "rail", "panel" if i != 1 else "rail"), (None, None), seed=12+i, last=True), (B*5+.3+1.2, -1.8-B*i, F), -math.pi/2, f"gallery, the short arm {i}", kind="building")
@@ -51,7 +51,9 @@ def build():
     for i, (x, y, z) in enumerate(((1.25, .4, F), (9.7, .4, F), (5.6, .4, F+U))):
         s.put("LampRope", lambda: gear.lamp(BURNER, "rope", drop=.35), (x, y, z+U-.40), 0, f"a lamp hung in the gallery {i}")
     s.put("HamB", lambda: gear.hammock(2.5, who=BURNER, posts=True), (B*3.4, .55, F+U+.01), 0, "a net bed in the upper gallery")
-    base.green(s, ground, (-34, -14, 36, 40), 60, 18, keep=[(-9, -17, 19, 7)], trees=.4)
+    import extra
+    extra.gallery(s, g)
+    base.jungle(s, ground, [(-9, -30, 19, 6.5)], 18, near=9., trees=110, low=150)
     return s
 
 

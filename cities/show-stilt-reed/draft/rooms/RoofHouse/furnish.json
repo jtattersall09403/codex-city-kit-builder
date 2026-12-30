@@ -8,16 +8,14 @@
   "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 1, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 2, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 3, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBlanket": "dressing, part of the building: a striped blanket 4, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBoat": "dressing, part of the building: a boat her father carved 5, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHousePot": "dressing, part of the building: a broken pot with something growing in it 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseOars": "dressing, part of the building: her oars 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseCoat": "dressing, part of the building: oilskins 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseCoat2": "dressing, part of the building: a coat 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseGlass": "dressing, part of the building: a brass glass, screwed down 14, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 15, tied, sewn or pegged where it is"
+  "ARGSrdDRoofHouseBoat": "dressing, part of the building: a boat her father carved 4, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePot": "dressing, part of the building: a broken pot with something growing in it 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoat": "dressing, part of the building: oilskins 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoat2": "dressing, part of the building: a coat 9, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 10, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseGlass": "dressing, part of the building: a brass glass, screwed down 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 13, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -177,7 +175,7 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.36
+    "along": 0.84
    },
    "goods": "household",
    "owner": "the pilot",
@@ -188,10 +186,10 @@
     "King of the Murkmire.esp:19DFC9"
    ],
    "why": "a votive bowl with a shell in it, and a doll",
-   "wide": 0.6,
+   "wide": 0.5,
    "pose": [
-    -2.1,
-    -1.78,
+    -2.103,
+    -1.23,
     0.0,
     1.5708
    ]

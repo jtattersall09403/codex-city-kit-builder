@@ -84,7 +84,9 @@ def build():
     s.put("LandWest", lambda: works.jetty([(0, 0), (4.6, 0)], 1.8, DARK, REED, z=.9, foot=-2.6), (-7.6, 5.2, 0), 0, "the Hutan-Tzel's landing")
     s.put("Canoe3", lambda: works.boat(5.0, 1.1, .44, DARK, "smooth", REED, seats=2, seed=5), (-4.4, 3.4, 0), .1, "a bark canoe")
     naga(s, g)
-    base.green(s, ground, (-44, -40, 44, 40), 90, 8, keep=[(-41, -17, -4, 19), (8, -23, 34, 16)], trees=.32)
+    import extra
+    extra.spike(s, g)
+    base.jungle(s, ground, [(-34, -17, -4, 20), (8, -20, 31, 15), (-26, 19, -20, 27)], 8, near=10., trees=130, low=190)
     return s
 
 

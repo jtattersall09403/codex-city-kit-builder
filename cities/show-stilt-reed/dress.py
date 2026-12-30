@@ -28,6 +28,13 @@ class D:
         if top-z > .12:
             self(key+"Cords", lambda: hang.cords(top-z+.10, w), (x, y, z), yaw, "its cords")
 
+    def lamp(self, key, who, at, drop=.45, reach=None):
+        """A lamp of the people's own on a rope, lit, its rope's top at `at`."""
+        self(key, lambda: gear.lamp(who, "rope", drop=drop), at, 0, "a lamp")
+        m = self.r.site.made[f"D{self.r.id}{key}"]
+        for k, f in enumerate(m.fires):
+            self.r.rec["fires"].append(dict(id=f"{key.lower()}-{k+1}", **{**f, "at": self.r.site.to(at, 0, f["at"])}))
+
     def ring(self, a, r):
         """A spot on a round wall at a bearing in degrees, and the turn of a thing with its back to it."""
         t = math.radians(a)
@@ -45,8 +52,8 @@ def WeirHouse(r):
     d("BlankN", lambda: hang.blanket(1.95, .86, "sail", .60, .20, (1.1, .86, .50), 1), (0, 4.22, .44), 0, "her blanket")
     d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .44), E, "his and his wife's blanket")
     d("MatDoor", lambda: gear.matfloor(1.7, 1.25, 1, RIVER), (-.55, -3.55, 0), .06, "a mat by the door")
-    d("MatHearth", lambda: gear.matfloor(1.9, 1.15, 2, RIVER), (-.55, 2.75, 0), -.04, "a mat by the fire")
-    d("Traps", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .12*k) for k in range(2)]), (1.92, -3.62, 0), .80, "eel traps")
+    d("MatHearth", lambda: gear.matfloor(2.0, 1.25, 2, RIVER), (-.80, .25, 0), -.04, "a mat by the fire")
+    d("Traps", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .12*k) for k in range(2)]), (1.20, -3.55, 0), .35, "eel traps")
     d("Floats", lambda: hang.line(1.1, ["float", "float", "gourd"], 9, 4, False, .10), (2.02, -3.80, 1.62), -3*math.pi/4, "floats on a line")
     d("CoilA", lambda: hang.hung_coil(.17, 5, .013, 1., 1), (-2.90, -2.72, 1.55), W, "a hauling line")
     d("CoilB", lambda: hang.hung_coil(.13, 6, .009, (.55, .95, .80), 2), (-2.90, 2.35, 1.62), W, "metal rope of the Kothringi")
@@ -54,7 +61,10 @@ def WeirHouse(r):
     d("Chime", lambda: water.chimes(.55, 5, 3, (.10, .24)), (2.88, -1.52, 1.76), P2, "chimes in the window")
     d.over("Herbs", lambda: hang.line(.9, "herb", 6, 5), 1.35, -.55, 2.42, P2, .7, "herbs for the pot")
     d("Hang", lambda: hang.hanging(.55, .95, "sail", (1.1, .72, .40), 1), (-2.90, 1.98, 1.95), W, "a cloth in the family's ochre")
-    r.glow("hatch", (-2.22, .6, -.55), (.36, .86, .66), 2.6, 1.5, "daylight off the pool, up through the hatch")
+    d.lamp("LampN", RIVER, (-.95, 3.05, 2.95), .55)
+    for f in r.rec["fires"]:          # six lights are the most the game shows at one spot: the pool has the lane's daylight
+        f["light"] = f["light"] and f["id"] != "pool-lamp"
+    r.glow("hatch", (-2.22, .6, -.55), (.36, .86, .66), 2.2, 1.6, "daylight off the pool, up through the hatch")
 
 
 def PostHouse(r):
@@ -108,7 +118,7 @@ def _hut(r, h, high):
 
 def HutLow(r):
     d, R = _hut(r, spike.LOW, False)
-    for i, (a, row, c) in enumerate(((112, "horn", AMBER*.95), (120, "horn", hang.TAR), (128, "horn", AMBER*.6))):
+    for i, (a, row, c) in enumerate(((110, "horn", AMBER*.80), (121, "horn", hang.TAR), (132, "horn", AMBER*.45))):
         (x, y), t = d.ring(a, R-.05)
         d(f"Coat{i}", lambda row=row, c=c, i=i: hang.coat(row, c, 1.02, .42, i), (x, y, 1.72), t, "a rubber coat for sale")
     for i, (a, c) in enumerate(((112, AMBER*.8), (119, hang.TAR), (126, AMBER*.5), (133, hang.TAR))):
@@ -126,9 +136,10 @@ def HutLow(r):
 
     def spark():
         m = Mesh()
-        craft.turned(m, (0, 0, 0), Z, [(0, .07), (.10, .12), (.20, .11), (.27, .055), (.30, .065)], hang.GLOW, "all", sides=9, col=(.25, .55, .95), cap=False)
-        for k in range(5):
-            beasts.bone(m, [V(.02*k-.04, .01*(k % 3), .04), V(.03*k-.06, .02*(k % 2), .24+.03*(k % 3))], [.010, .004], BEAST, "bone", 4, col=(1.1, 1.5, 2.))
+        m.add(hang.pot("dish", .15, 6))
+        for k in range(9):
+            a = k*2.4
+            beasts.bone(m, [V(.02*math.cos(a), .02*math.sin(a), .03), V(.11*math.cos(a), .11*math.sin(a), .10+.02*(k % 4))], [.011, .003], BEAST, "bone", 4, col=(.75, 1.3, 2.2))
         return m
     d("Spark", spark, (.50, 1.95, 0), 0, "splinters of a struck bone in a jar: they hold the charge for years")
     r.glow("spark", (.50, 1.80, .35), (.45, .68, 1.), 1.7, .8, "struck bone in a jar")
@@ -196,7 +207,7 @@ def ClayCellar(r):
         m = Mesh()
         A = np.linspace(0, 2*math.pi, 21)[:-1]
         P = [V((.62+.12*math.sin(3*a)+.08*math.sin(5*a+1))*math.cos(a), (.42+.08*math.sin(2*a+2)+.05*math.sin(6*a))*math.sin(a), .012) for a in A]
-        beasts.cutout(m, P, [.5+.3*math.sin(a) for a in A], BEAST, "black", (.42, .44, .48), .004)
+        beasts.cutout(m, P, [.5+.3*math.sin(a) for a in A], BEAST, "black", (.42, .30, .20), .004)
         for k in range(4):
             a = k*1.7
             p = V(.3*math.cos(a), .2*math.sin(a), .02)
@@ -229,7 +240,7 @@ def SkullRoom(r):
         m = Mesh()
         for k in range(9):          # the cords and joints of the crown, seen from within
             x = -2.9+k*.42
-            bone.vertebra(m, V(x, 0, 3.02+.04*math.sin(k)), V(x+.40, 0, 3.02+.04*math.sin(k+1)), .19, k, col=.72)
+            bone.vertebra(m, V(x, 0, 3.06+.04*math.sin(k)), V(x+.40, 0, 3.06+.04*math.sin(k+1)), .17, k, wings=False, col=.72)
             if k % 2:
                 craft.bind(m, V(x, 0, 3.02), (1, 0, 0), .22, 3, REED, .018, sides=8, col=.6)
         return m
@@ -278,7 +289,7 @@ def _shells(m, a, b, z, seed=0):
     n = max(1, round(L/.24))
     for i in range(n):
         p = a+u*L*(i+.5)/n+o*.068
-        craft.turned(m, p, o, [(0, .068), (.018, .055), (.030, .012)], BEAST, "shell", sides=7, col=1.15 if i % 2 else .95)
+        craft.turned(m, p, o, [(0, .068), (.018, .055), (.030, .012)], BEAST, "shell", sides=7, col=.80 if i % 2 else .66)
 
 
 def StiltHall(r):
@@ -365,7 +376,7 @@ def RoseHouse(r):
         craft.turned(m, (.20, -.13, .02), unit(V(-.03, .06, 1)), [(0, .075), (1.10, .075)], hang.DYES, "indigo", sides=10, col=1.1)
         return m
     d("Rolls", roll, (1.88, 2.42, 0), N, "carpets, rolled")
-    d("Crate", lambda: wares.crate("roots", WOOD, hang.GOODS, .70, .50, .36, 2), (-1.62, -1.72, 0), P2, "a crate with straw in it")
+    d("Crate", lambda: wares.crate("roots", WOOD, hang.GOODS, .70, .50, .36, 2), (1.70, -1.78, 0), P2, "a crate with straw in it")
 
     def amphora():
         m = Mesh()
@@ -373,9 +384,9 @@ def RoseHouse(r):
         for s in (-1, 1):
             craft.rope(m, [V(.42, s*.09, .12), V(.54, s*.13, .16), V(.60, s*.04, .17)], .013, craft.Stock(CLAY, dict(all=(.05, .3)), 4., "stone"), "all", sides=5, tail=False)
         return m
-    d("Amphora", amphora, (-1.62, -2.0, .40), P2, "wine that has been under water for a hundred years")
-    d("Seat", lambda: hang.locker(1.15, .42, .44, 3, "blood", who=COAST), (.35, -2.28, 0), S, "a seat for buyers")
-    d("ShelfW", lambda: hang.shelf(1.15, 21, COAST, ("jar", "gourd", "jar", "dish")), (-1.98, -.55, 1.78), W, "vases with the weed still on")
+    d("Amphora", amphora, (1.70, -2.06, .40), P2, "wine that has been under water for a hundred years")
+    d("Seat", lambda: hang.locker(1.15, .42, .44, 3, "blood", who=COAST), (-1.76, -.62, 0), W, "a seat for buyers")
+    d("ShelfW", lambda: hang.shelf(1.15, 21, COAST, ("jar", "gourd", "jar", "dish")), (-1.98, -1.62, 1.80), W, "vases with the weed still on")
 
     def scales():
         m = Mesh()
@@ -444,7 +455,6 @@ def RoofHouse(r):
     d("Chart", lambda: hang.chart(.95, .72, 1.62, 1), (2.32, 1.38, 0), E, "soundings of the harbour, corrected every year")
     d("CoilA", lambda: hang.hung_coil(.13, 6, .008, 1., 7), (2.32, 2.05, 1.20), E, "a sounding line, knotted")
     d("ShelfN", lambda: hang.shelf(.95, 31, ARCHON, ("jar", "cup", "bowl")), (1.52, 2.32, 1.75), N, "her jars")
-    d("Blanket", lambda: hang.blanket(1.95, .98, "sail", .66, .30, (1.35, .80, .42), 3), (0.05, 1.84, .60), 0, "a striped blanket")
 
     def boat():
         m = Mesh()
@@ -456,9 +466,8 @@ def RoofHouse(r):
     for i, (x, y) in enumerate(((2.22, -.25), (2.22, .02), (2.22, .27))):
         d("Pot", lambda: hang.pot("bowl", .085, 5), (x, y, 1.0), i, "a broken pot with something growing in it")
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.05], tall=.24, turn=i*1.3, why="what grows on a pilot's sill"))
-    d("Oars", lambda: hang.oars(2, 2.0, 4), (-2.30, -1.35, 0), W, "her oars")
-    d("Coat", lambda: hang.coat("horn", hang.TAR*1.6, 1.0, .44, 5), (-2.30, -.72, 1.78), W, "oilskins")
-    d("Coat2", lambda: hang.coat("scraped", (.9, .75, .5), .8, .36, 6), (-2.30, .82, 1.78), W, "a coat")
+    d("Coat", lambda: hang.coat("horn", hang.TAR*1.1, 1.0, .44, 5), (-2.30, -.72, 1.78), W, "oilskins")
+    d("Coat2", lambda: hang.coat("scraped", (.52, .46, .36), .8, .36, 6), (-2.30, .82, 1.78), W, "a coat")
 
     def nest():
         m = Mesh()
@@ -561,7 +570,7 @@ def BurntRoom(r):
             beasts.bone(m, [V(0, 0, .15+.12*k), V(.10*math.cos(k*2.), .10*math.sin(k*2.), .22+.12*k)], [.010, .003], BEAST, "horn", 4, col=(.5, .3, .2))
         return m
     d("Shrine", shrine, (-1.05, 1.50, 0), N, "a burnt stake, for the mine they came out of")
-    d("Apron", lambda: hang.coat("scraped", (.62, .40, .28), .85, .40, 3), (-.55, -1.74, 1.70), S, "a leather apron")
+    d("Apron", lambda: hang.coat("scraped", (.36, .25, .19), .85, .40, 3), (-.55, -1.74, 1.70), S, "a leather apron")
 
     def chain():
         m = Mesh()

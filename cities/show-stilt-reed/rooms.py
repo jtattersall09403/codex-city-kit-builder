@@ -45,7 +45,7 @@ def leaves(r, h, i, slot, key, make, dz=0., **k):
 
 def WeirHouse():
     h = weir.WEIR
-    r = Room("WeirHouse", "weir/house", "The weir-keepers' house", "the weir-keepers", about="One long round-backed room over its own pool. A grandmother, her son and his wife rear gars here; the hatch goes down to the fish.", water=-2.2,
+    r = Room("WeirHouse", "weir/house", "The weir-keepers' house", "the weir-keepers", ambient=.60, about="One long round-backed room over its own pool. A grandmother, her son and his wife rear gars here; the hatch goes down to the fish.", water=-2.2,
              people=[dict(who="the grandmother", at="table", side="front", does="mends a bridle"), dict(who="the gar-keeper", at="pool-ledge", side="front", does="feeds the gars")],
              gives=[dict(kind="trade", what="gar-toothed clubs and smoked fish from the shelf by the door"), dict(kind="treasure", what="the family chest at the head of the grandmother's bed, locked"), dict(kind="way", what="the hatch: a swimmer can come and go by the pool")])
     r.shell("InWeir", lambda: inside(h))
@@ -84,8 +84,7 @@ def WeirHouse():
     r.held("lamp-pool", "murk jar", "store", dict(fills="ledge-spot"), "feed for the gars")
     r.lamp("pool-lamp", (1.6, -1.2, -.75), fixture="built in")
     r.site.put("LampPool", lambda: gear.lamp(RIVER, "rope", drop=.35), (1.6, -1.2, -.22), 0, "the pool's lamp")
-    r.glow("lane", (2.4, .2, -1.7), (.62, .80, .66), 3., 1.6, "daylight that comes in along the lane, green off the water")
-    r.glow("lane-2", (.2, -2.4, -1.5), (.62, .80, .66), 2.4, 1., "the same, on the ceiling")
+    r.glow("lane", (2.4, .2, -1.7), (.62, .80, .66), 2.0, 1.8, "daylight that comes in along the lane, green off the water")
     r.free("pool-ledge", "zone:P", "the ledge is walked wet: nothing stands on it but what is wanted now", wall="e")
     r.free("pool-wall", "zone:P", "a wall of wattle over the water", wall="w")
     r.view("door", (-1.2, -4.2, 1.7), (.6, 1.6, .9), 16)
@@ -482,7 +481,7 @@ def RoofHouse():
     r.held("lamp", "hanging lantern", "light", O(.42, .45), "it is seen from the bar")
     r.held("rug", "round rug", "dressing", dict(middle="zone:A", faces="s"), "the floor is cold over brick")
     r.goods("breakfast", dict(on="table"), "kitchen", ["dish", "red snapper meat cooked", "beaker", "food gourd"], "snapper, a gourd and one beaker")
-    r.goods("votive", W("w", .36), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.6)
+    r.goods("votive", W("w", .84), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.5)
     r.free("roof-s", "zone:A", "the door and her other window", wall="s")
     r.free("roof-w", "zone:A", "two windows' worth of harbour", wall="w")
     r.view("door", (-.9, -2.05, 1.7), (.4, 1.7, .9), 14)

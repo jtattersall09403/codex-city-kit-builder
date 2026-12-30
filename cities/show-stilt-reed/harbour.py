@@ -73,7 +73,9 @@ def build():
         s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")
     s.put("Lighter", lambda: works.boat(6.4, 1.9, .7, WOOD, "lapped", REED, seats=2), (X0+7.6, -6.0, 0), .05, "a lighter at the quay")
     east(s, g)
-    base.green(s, ground, (-46, 8, 46, 44), 60, 15, keep=[(8, 0, 34, 26), (-30, -1, 0, 9)], trees=.34)
+    import extra
+    extra.harbour(s, g)
+    base.jungle(s, ground, [(7, -14, 32, 17), (-33, -12, 0, 7.5)], 15, near=9., trees=120, low=170)
     return s
 
 

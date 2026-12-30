@@ -103,7 +103,9 @@ def build():
     s.put("Trap2", lambda: water.trap(1.5, .3, 2, 0), (-14.2, 2.3, -.1), .1, "an eel trap in the weir")
     s.put("Float", lambda: water.shoal(), (5.5, -9.0, 0), .6, "bait line")
     s.put("Float", lambda: water.shoal(), (-2.6, -11.5, 0), 1.9, "bait line, south")
-    base.green(s, ground, (-30, -26, 30, 26), 60, 5, keep=[(-21, -7, 21, 9)], tall=((8, 13), (.6, 1.4)))
+    import extra
+    extra.weir(s, g)
+    base.jungle(s, ground, [(-19, -7, 21.5, 9), (-12, -30, 12, 30)], 5, near=9., trees=120, low=170)
     return s
 
 

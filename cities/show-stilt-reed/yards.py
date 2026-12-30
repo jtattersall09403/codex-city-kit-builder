@@ -113,7 +113,7 @@ def WeirDeck():
     r.top("bench", -4.4, -5.6, math.pi/2+math.pi, (1.9, .65, .86))
     r.at("tub", "store barrel", "container", -5.6, -6.1, 0, "salt", contents="stores", owner="the weir-keepers")
     r.at("basket", "fish basket", "store", -5.2, -2.6, 180, "the morning's catch")
-    r.at("wood", "short firewood", "store", -9.9, -2.4, 180, "for the smoke")
+    r.at("wood", "short firewood", "store", -10.1, -3.0, -90, "for the smoke")
     r.at("jar", "murk jar", "store", -6.5, -6.2, 0, "brine")
     r.at("rope", "rope coil", "store", -7.9, -2.5, 180, "a trap's line")
     r.goods("cut", dict(on="bench"), "for sale", ["trogfish meat", "argonia mullet", "iron dagger", "swamp ray meat"], "trogfish, ray and the knife", "full")

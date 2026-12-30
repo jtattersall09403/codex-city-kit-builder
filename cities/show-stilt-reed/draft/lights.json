@@ -1,6 +1,24 @@
 [
  {
   "kind": "glow",
+  "id": "spike/cheek",
+  "at": [
+   155302.0,
+   139146.0,
+   98.0
+  ],
+  "colour": [
+   1.0,
+   0.46,
+   0.18
+  ],
+  "radius": 420,
+  "strength": 0.6,
+  "shadow": false,
+  "fixture": "firelight through the hide in the skull's cheek"
+ },
+ {
+  "kind": "glow",
   "id": "steps/drownlamp",
   "at": [
    140273.0,
@@ -16,6 +34,60 @@
   "strength": 0.9,
   "shadow": false,
   "fixture": "the drowned lamp"
+ },
+ {
+  "kind": "glow",
+  "id": "steps/shine0",
+  "at": [
+   139874.0,
+   152810.0,
+   38.5
+  ],
+  "colour": [
+   0.4,
+   0.9,
+   0.85
+  ],
+  "radius": 280,
+  "strength": 0.35,
+  "shadow": false,
+  "fixture": "the shines that drift over the old streets"
+ },
+ {
+  "kind": "glow",
+  "id": "steps/shine2",
+  "at": [
+   139048.0,
+   153398.0,
+   49.0
+  ],
+  "colour": [
+   0.4,
+   0.9,
+   0.85
+  ],
+  "radius": 280,
+  "strength": 0.35,
+  "shadow": false,
+  "fixture": "the shines that drift over the old streets"
+ },
+ {
+  "kind": "glow",
+  "id": "steps/shine3",
+  "at": [
+   141302.0,
+   153440.0,
+   63.0
+  ],
+  "colour": [
+   0.4,
+   0.9,
+   0.85
+  ],
+  "radius": 280,
+  "strength": 0.35,
+  "shadow": false,
+  "fixture": "the shines that drift over the old streets"
  },
  {
   "kind": "glow",
@@ -88,5 +160,23 @@
   "strength": 1.3,
   "shadow": false,
   "fixture": "the burning peat"
+ },
+ {
+  "kind": "glow",
+  "id": "gallery/peat",
+  "at": [
+   167538.0,
+   139580.0,
+   97.4
+  ],
+  "colour": [
+   1.0,
+   0.42,
+   0.14
+  ],
+  "radius": 420,
+  "strength": 1.2,
+  "shadow": false,
+  "fixture": "peat that has burned since the rising"
  }
 ]

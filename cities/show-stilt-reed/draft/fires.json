@@ -116,6 +116,17 @@
  {
   "kind": "lantern",
   "at": [
+   139706.0,
+   155078.0,
+   537.6
+  ],
+  "light": true,
+  "fixture": "built in",
+  "id": "stilt-reed/4012f1f286023440"
+ },
+ {
+  "kind": "lantern",
+  "at": [
    152411.0,
    154038.5,
    430.9
@@ -229,6 +240,17 @@
   "id": "stilt-reed/23c3c4d19b373e26"
  },
  {
+  "kind": "lantern",
+  "at": [
+   152432.0,
+   154203.0,
+   555.1
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/f3f7212b07a20526"
+ },
+ {
   "kind": "brazier",
   "at": [
    168672.0,
@@ -295,5 +317,50 @@
   "light": false,
   "fixture": "built in",
   "id": "stilt-reed/08bcfac736984635"
+ },
+ {
+  "kind": "candle",
+  "at": [
+   168201.6,
+   140021.0,
+   523.2
+  ],
+  "light": true,
+  "fixture": "built in",
+  "id": "stilt-reed/2ebd49937f70832a"
+ },
+ {
+  "kind": "candle",
+  "at": [
+   168420.0,
+   140021.0,
+   523.2
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/3f0959dacbeb14b8"
+ },
+ {
+  "kind": "candle",
+  "at": [
+   168638.4,
+   140021.0,
+   523.2
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "stilt-reed/7c53d885cbe121c3"
+ },
+ {
+  "kind": "coals",
+  "at": [
+   167538.0,
+   139580.0,
+   85.0
+  ],
+  "width": 0.84,
+  "light": true,
+  "fixture": "the burning peat",
+  "id": "stilt-reed/ad79291c7807c5dd"
  }
 ]

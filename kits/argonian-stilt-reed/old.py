@@ -196,7 +196,7 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
     s0 = (w-arch)/2
     f = mesh.Face(V(0, 0, low), V(w, 0, low), V(0, 0, high), V(w, 0, high))
     H = lambda z: z-low
-    up = [(s0+arch, H(quay)), *arc(arch, H(quay)+1.75, 1.15, 9, s0), (s0, H(quay))][::-1] if upper else None
+    up = [(s0+arch, H(quay)), *arc(arch, H(quay)+1.72, .86, 9, s0), (s0, H(quay))][::-1] if upper else None
     lo = [(s0+arch, 0.), *arc(arch, 1.5, .95, 9, s0), (s0, 0.)][::-1] if lower else None
     ops = [o for o in (up, lo) if o]
     import shapely
@@ -219,14 +219,14 @@ def bay(w=4.8, high=4.4, low=-3.0, quay=1.2, depth=6., arch=2.6, lower=True, upp
             m.quad(BRICK, *P, None, np.clip(green(P, 0.)*.80, 0, 1))
         ring = [q for q in o[1:-1]]          # voussoirs, every third of white stone, standing a little proud
         for i, ((a, b), (c, d)) in enumerate(zip(ring, ring[1:])):
-            cx, cz = w/2, (1.5 if under else H(quay)+1.75)
-            k = 1.20
+            cx, cz = w/2, (1.5 if under else H(quay)+1.72)
+            k = 1.27
             q = [(a, b), (c, d), (cx+(c-cx)*k, cz+(d-cz)*k), (cx+(a-cx)*k, cz+(b-cz)*k)]
-            P = np.array([f.at(np.array([x]), np.array([y]), np.array([.05]))[0] for x, y in q])
+            P = np.array([f.at(np.array([x]), np.array([y]), np.array([.09]))[0] for x, y in q])
             if np.cross(P[1]-P[0], P[2]-P[0]) @ f.out < 0:
                 P, q = P[::-1], q[::-1]
-            mat = WHITE if i % 3 == 1 else BRICK
-            m.quad(mat, *P, f.uv(np.array([x for x, _ in q]), np.array([y for _, y in q]), mat), np.clip(green(P, 0.)*(1.05 if mat == WHITE else .82), 0, 1))
+            mat = WHITE if i % 2 == 0 else BRICK
+            m.quad(mat, *P, f.uv(np.array([x for x, _ in q]), np.array([y for _, y in q]), mat), np.clip(green(P, 0.)*(1.25 if mat == WHITE else .80), 0, 1))
         for x in (s0, s0+arch):
             z = quay+1.68 if not under else low+1.42
             craft.member(m, V(x-.24, -.04, z), V(x+.24, -.04, z), .20, .18, STONE, "all", col=np.array([.6, .66, .54]) if under else 1.)

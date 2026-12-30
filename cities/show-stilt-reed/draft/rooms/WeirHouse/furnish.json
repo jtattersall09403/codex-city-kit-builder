@@ -25,7 +25,8 @@
   "ARGSrdDWeirHouseChime": "dressing, part of the building: chimes in the window 18, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHerbs": "dressing, part of the building: herbs for the pot 19, tied, sewn or pegged where it is",
   "ARGSrdDWeirHouseHerbsCords": "dressing, part of the building: its cords 20, tied, sewn or pegged where it is",
-  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 21, tied, sewn or pegged where it is"
+  "ARGSrdDWeirHouseHang": "dressing, part of the building: a cloth in the family's ochre 21, tied, sewn or pegged where it is",
+  "ARGSrdDWeirHouseLampN": "dressing, part of the building: a lamp 22, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -138,7 +139,7 @@
    },
    "why": "over the table, where the mending is done",
    "pose": [
-    0.982,
+    0.996,
     -0.98,
     1.95,
     0.0

@@ -7,7 +7,7 @@ Ceiling things hang down from z = 0. Wall things have their back at y = 0 and lo
 from stock import *  # noqa: F403
 from stock import BEAST, CLAY, COPPER, DARK, DYES, GOODS, IRON, PLASTER, REED, WHITE, WOOD, Mesh, V, Z, beasts, chance, cover, craft, math, mesh, np, unit, wares, works
 
-AMBER, TAR, CHALK = np.array([1.35, .78, .26]), np.array([.30, .27, .25]), np.array([1.5, 1.45, 1.35])
+AMBER, TAR, CHALK = np.array([.98, .60, .22]), np.array([.30, .27, .25]), np.array([1.5, 1.45, 1.35])
 STONE = craft.Stock(WHITE, dict(all=(.01, .115)), 4., "stone")
 POT = craft.Stock(CLAY, dict(all=(.05, .30)), 4., "stone")
 GLOW = craft.Stock("SrGlass", dict(all=(.02, .98)), 1., "glass")
@@ -33,12 +33,13 @@ def _one(m, kind, p, R, s=1.):
     elif kind == "herb":
         L = R.uniform(.28, .44)*s
         c = np.array(R.choice([(.62, .80, .46), (.80, .86, .52), (.92, .72, .48), (.70, .62, .70)]))*R.uniform(.7, 1.)
-        craft.turned(m, q, -Z, [(0, .02), (.05, .026), (L*.45, .06*s), (L*.82, .085*s), (L*.86, .03)], REED, "thatch", sides=6, col=c)
-        craft.bind(m, q-Z*.06, Z, .026, 2, REED, .008, sides=5)
-        for k in range(5):
-            b = a+k*1.26
-            e = q-Z*L*R.uniform(.9, 1.25)+V(math.cos(b), math.sin(b), 0)*.10*s
-            m.poly(REED.mat, [q-Z*L*.4+V(math.cos(b+1.2), math.sin(b+1.2), 0)*.03, q-Z*L*.4+V(math.cos(b-1.2), math.sin(b-1.2), 0)*.03, e], [(0, .05), (.03, .05), (.02, .15)], c*.9)
+        for k in range(4):          # stalks tied by their ends, their leaf ends loose
+            b = a+k*math.pi/4
+            e = V(math.cos(b), math.sin(b), 0)*.075*s
+            for f in (1, -1):
+                cover.fringe(m, q-e*f-Z*.04, q+e*f-Z*.04, -Z, L*R.uniform(.85, 1.15), np.cross(e, Z)*f, REED, c*1.35)
+        craft.turned(m, q+Z*.03, -Z, [(0, .012), (.03, .030*s), (.10, .034*s), (.12, .02)], REED, "bark", sides=6, col=c*.8)
+        craft.bind(m, q-Z*.05, Z, .036*s, 3, REED, .009, sides=6)
     elif kind == "teeth":
         L = R.uniform(.05, .11)*s
         beasts.bone(m, [p, p-Z*L*.5+d*.012, p-Z*L], [.014*s, .011*s, .002], BEAST, "bone", 4, step=.05, col=R.uniform(.8, 1.15))
@@ -53,7 +54,7 @@ def _one(m, kind, p, R, s=1.):
             b = a+k*1.5
             e = V(math.cos(b), math.sin(b), 0)
             o = np.cross(e, Z)
-            c = np.array(R.choice([(.34, .34, .40), (.26, .28, .34), (.75, .72, .66), (.5, .2, .16)]))
+            c = np.array(R.choice([(.34, .34, .40), (.26, .28, .34), (.30, .36, .36), (.95, .88, .74)]))
             P = [q, q-Z*L*.35+o*.035+e*.03, q-Z*L*.8+o*.028+e*.06, q-Z*L+e*.08, q-Z*L*.8-o*.022+e*.06, q-Z*L*.35-o*.030+e*.03]
             beasts.cutout(m, P, [.5, .9, .9, .5, .1, .1], BEAST, "black" if c[0] < .4 else "horn", c*2.2 if c[0] < .4 else c, .006)
     elif kind in ("onion", "gourd", "float"):
@@ -166,7 +167,7 @@ def mask(w=.34, h=.52, kind="beast", row="black", seed=0, up=0.):
 def shield(r=.36, row="scraped", face=True, seed=0, split=False, col=(.72, .52, .40), up=0.):
     """A round shield on a wall, its middle at z = `up`: hide on a hoop with a face painted on it, or a beaten one, split."""
     m = Mesh()
-    N, K = 24, 7
+    N, K = 34, 13
     A, Q = np.linspace(0, 2*math.pi, N+1), np.linspace(0, 1, K+1)
     G, C = np.zeros((K+1, N+1, 3)), np.zeros((K+1, N+1, 3))
     for i, q in enumerate(Q):
@@ -174,12 +175,12 @@ def shield(r=.36, row="scraped", face=True, seed=0, split=False, col=(.72, .52, 
             u, v = q*math.cos(a), q*math.sin(a)
             _, p, e = _face(u*1.15, v*1.15, "plain")
             G[i, j] = V(u*r, -.03-.07*(1-q*q), up+v*r)
-            C[i, j] = CHALK*.8 if face and (p or e > .5) else np.asarray(col)*(1-.35*(q > .92))
+            C[i, j] = CHALK*.95 if face and (p or e > .5) else np.asarray(col)*(.62 if face else 1.)*(1-.35*(q > .92))
     if split:
         G[..., 0] += np.where(np.cos(A)[None] > 0, .045, -.02)
         G[..., 2] += np.where(np.cos(A)[None] > 0, -.05, 0)
     for f, k in ((1, 1.), (-1, .3)):
-        beasts.plate(m, G[:, ::1], BEAST, row, out=lambda i, j, p, f=f: V(0, -f, 0), col=lambda i, j, k=k: C[i:i+2, j:j+2].mean((0, 1))*k)
+        beasts.plate(m, G, BEAST, "bone" if face else row, out=lambda i, j, p, f=f: V(0, -f, 0), col=lambda i, j, k=k: C[i:i+2, j:j+2].mean((0, 1))*k)
     if split:
         return m
     craft.rope(m, [V(r*math.cos(a), -.03, up+r*math.sin(a)) for a in np.linspace(0, 2*math.pi, 19)], .018, REED, "bark", sides=5, tail=False, col=.7)
@@ -205,7 +206,7 @@ def _drape(m, G, stock, row, col, two=True):
     """A cloth over a grid of points, its pattern running with it."""
     G = np.asarray(G, float)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, G.shape[1]//2], axis=0), axis=1))]
-    v = np.linspace(.04, .96, G.shape[1])
+    v = np.linspace(.04, .96 if stock is not DYES else .56, G.shape[1])          # a dyed row ends in its own cut hem: that is for what hangs by its head
     uv = np.stack(np.broadcast_arrays((s/stock.metres)[:, None], np.asarray(stock.v(row, v))[None]), -1)
     c = np.ones(G.shape)*np.asarray(col, float)
     m.grid(stock.mat, G, uv, c, True)
@@ -278,10 +279,16 @@ def hanging(w=.7, h=1.1, row="indigo", col=1., seed=0, stock=None, fringe=True):
     m = Mesh()
     n = 9
     G = np.array([[V((u-.5)*w, -.025-.012*math.sin(6*u+seed)-.02*t, -h*t) for u in np.linspace(0, 1, n)] for t in np.linspace(0, 1, 5)])
-    _drape(m, G, stock or DYES, row, col)
+    if stock is None:          # its pattern runs across it, and its foot is the row's own cut hem
+        uv = np.array([[((u-.5)*w/4+.5+seed*.13, float(DYES.v(row, .05+.94*t))) for u in np.linspace(0, 1, n)] for t in np.linspace(0, 1, 5)])
+        c = np.ones(G.shape)*np.asarray(col, float)
+        m.grid(DYES.mat, G, uv, c, True)
+        m.grid(DYES.mat, G, uv, c*.55, True, flip=True)
+    else:
+        _drape(m, G, stock, row, col)
     works.pole(m, (-w/2-.06, -.02, .012), (w/2+.06, -.02, .012), .018, WOOD, sides=6)
     craft.rope(m, [V(-w/2, -.02, .02), V(0, -.01, .20), V(w/2, -.02, .02)], .007, REED, sides=3, tail=False)
-    if fringe:
+    if fringe and stock is not None:
         for k in range(14):
             x = (k+.5)/14-.5
             craft.rope(m, [V(x*w, -.045, -h), V(x*w+.01, -.045, -h-.10)], .006, REED, sides=3, tail=False, col=.8)
@@ -580,9 +587,9 @@ def mosaic(w=1.4, l=2.2, seed=0):
     """A slab of Imperial floor brought up and let into the boards: a border, a lozenge, some stones gone."""
     m = Mesh()
     R = chance(("mosaic", seed))
-    nx, ny = round(w/.11), round(l/.11)
+    nx, ny = round(w/.135), round(l/.135)
     m.poly(WHITE, [(-w/2, -l/2, .008), (w/2, -l/2, .008), (w/2, l/2, .008), (-w/2, l/2, .008)], None, .35)
-    pal = dict(a=(.42, .58, .52), b=(1.05, .92, .72), c=(.78, .36, .28), d=(.30, .32, .32))
+    pal = dict(a=(.40, .52, .48), b=(.82, .74, .60), c=(.62, .34, .27), d=(.28, .30, .30))
     for i in range(nx):
         for j in range(ny):
             if R.random() < .06:
@@ -591,7 +598,7 @@ def mosaic(w=1.4, l=2.2, seed=0):
             e = min(i, nx-1-i, j, ny-1-j)
             q = abs(u)+abs(((v*2.) % 2)-1)
             k = "d" if e == 0 else "b" if e == 1 else "c" if .38 < q < .72 else "a" if q <= .38 else "b" if (i+j) % 3 else "a"
-            x, y, s = -w/2+(i+.5)*w/nx, -l/2+(j+.5)*l/ny, .046
+            x, y, s = -w/2+(i+.5)*w/nx, -l/2+(j+.5)*l/ny, .058
             P = [(x+dx*s*R.uniform(.88, 1.06), y+dy*s*R.uniform(.88, 1.06), .014) for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
             m.poly(WHITE, P, None, np.array(pal[k])*R.uniform(.75, 1.15))
     return m
