@@ -12087,6 +12087,36 @@
 "spot": "sluice"
 },
 {
+"piece": "fxrapidsringheavy",
+"base": "FxRapidsRingHeavy",
+"id": "Skyrim.esm:01B368",
+"at": [
+0.0,
+-1200.5,
+0.0
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 0.26,
+"why": "rings and foam where the sluice meets the river",
+"spot": "sluice foot"
+},
+{
+"piece": "fxsplashsmallparticleslong",
+"base": "FXSplashSmallParticlesLong",
+"id": "Skyrim.esm:02BCA7",
+"at": [
+0.0,
+-1179.5,
+3.5
+],
+"turn": 0.0,
+"lean": 0.0,
+"scale": 1.0,
+"why": "spray along its foot",
+"spot": "sluice foot"
+},
+{
 "piece": "fxwaterjetlight",
 "base": "FXWaterJetLight",
 "id": "Skyrim.esm:0466A9",
