@@ -781,7 +781,7 @@
           ]
         },
         "sleep": {
-          "habit": "Keep the previous family's boots paired on the low board. Give the new occupant the bed and a lock.",
+          "habit": "Keep the previous family’s boots beside the child’s story on the short shelf. Give the new occupant the bed and a lock.",
           "always": [
             [
               "bed",
@@ -918,14 +918,14 @@
           "owner": "the archer",
           "amount": "full",
           "items": [
-            "Skyrim.esm:01ACB9",
+            "ccBGSSSE037-Curios.esl:000827",
             "Skyrim.esm:0319E3",
             "Skyrim.esm:04C3C6",
             "Skyrim.esm:04C3C8",
             "Skyrim.esm:033761",
             "Skyrim.esm:0C5348"
           ],
-          "why": "the archer's pay slip kept dry between a songbook and his ink",
+          "why": "the archer's pay slip sealed with wax beside his ink",
           "on": "low-high",
           "extent": [
             1.85,
@@ -1184,13 +1184,14 @@
           "owner": "the first household",
           "amount": "some",
           "items": [
-            "Skyrim.esm:016FFF",
-            "Skyrim.esm:016FFF",
+            "Skyrim.esm:0EB090",
             "HearthFires.esm:00C1DE",
-            "Skyrim.esm:01ACB9"
+            "Skyrim.esm:016FFF",
+            "Skyrim.esm:016FFF"
           ],
-          "why": "the driver's boots, a child's doll and her book on the short shelf",
-          "on": "shelf"
+          "why": "the driver's boots, a child's doll and her copy of Olaf and the Dragon on the short shelf",
+          "on": "shelf",
+          "board": 1
         },
         "night": {
           "id": "night",
@@ -1345,7 +1346,7 @@
       ],
       "groups": {
         "tally": {
-          "habit": "Keep a clear view of the stair from the desk. The books go above the meal.",
+          "habit": "Keep a clear view of the stair from the desk. Keep The Apprentice’s Assistant above the meal.",
           "always": [
             [
               "desk",
@@ -1817,10 +1818,10 @@
             "HearthFires.esm:00303F",
             "Skyrim.esm:0319E3",
             "King of the Murkmire.esp:0F26BF",
-            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:0DB5D2",
             "Dragonborn.esm:02B04E"
           ],
-          "why": "drove books, a chart of the way south and the captain's horn",
+          "why": "a leather patch, a chart of the way south and the captain's horn",
           "on": "cap-a-high",
           "extent": [
             1.85,
@@ -1855,17 +1856,18 @@
           "role": "goods",
           "goods": "papers",
           "owner": "the tally man",
-          "amount": "full",
+          "amount": "some",
           "items": [
-            "Skyrim.esm:01ACB9",
-            "Skyrim.esm:01ACB9",
+            "ccBGSSSE037-Curios.esl:000827",
+            "Skyrim.esm:033760",
             "Skyrim.esm:04C3C6",
             "Skyrim.esm:033761",
             "Skyrim.esm:0C5348",
             "Skyrim.esm:04C3C8",
-            "King of the Murkmire.esp:19DFC8"
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:0EDA8F"
           ],
-          "why": "the captain's books among the tally man's ink, receipts and change",
+          "why": "The Apprentice's Assistant borrowed by the captain’s apprentice, beside the tally man's receipts and change",
           "on": "cap-b-high",
           "extent": [
             1.85,
@@ -2609,10 +2611,10 @@
           "amount": "some",
           "items": [
             "King of the Murkmire.esp:0F26BF",
-            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:0800E4",
             "HearthFires.esm:00303F"
           ],
-          "why": "the driver's chart, book and horn",
+          "why": "the driver's chart, spare reins and horn",
           "on": "gifts-1",
           "extent": [
             1.5,
@@ -3330,7 +3332,7 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:01ACB9",
+            "Journey to Baan Malur.esp:0A9185",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
             "King of the Murkmire.esp:0B7A9B"
@@ -3501,7 +3503,7 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:01ACB9",
+            "Journey to Baan Malur.esp:0A9185",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
             "King of the Murkmire.esp:0B7A9B"
@@ -3612,15 +3614,15 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "full",
+          "amount": "some",
           "items": [
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:01ACB9",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
-            "King of the Murkmire.esp:0B7A9B"
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:0FF227"
           ],
-          "why": "burial gifts of the household",
+          "why": "Atlas of Dragons, the pilot’s guide to the places she kept clear of",
           "on": "pilot-crown",
           "extent": [
             1.85,
@@ -3770,7 +3772,7 @@
           ]
         },
         "family": {
-          "habit": "Put the father’s horn above his cup. Give the sons books and shells, one son on each floor.",
+          "habit": "Put the father’s horn above his cup. Give each son a shell. Leave The Wispmother upstairs with the elder.",
           "always": [
             [
               "father-urn",
@@ -3951,7 +3953,7 @@
           "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:01ACB9",
+            "Journey to Baan Malur.esp:0A9185",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
             "King of the Murkmire.esp:0B7A9B"
@@ -4119,15 +4121,15 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "full",
+          "amount": "some",
           "items": [
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:01ACB9",
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
-            "King of the Murkmire.esp:0B7A9B"
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:083B3B"
           ],
-          "why": "burial gifts of the household",
+          "why": "The Wispmother, the elder son’s story of strange lights over the water",
           "on": "son2-crown",
           "extent": [
             1.85,
@@ -4512,6 +4514,16 @@
               "tide-0e"
             ],
             [
+              "urn-1w",
+              "bowl-1w-goods",
+              "tide-1w"
+            ],
+            [
+              "urn-1e",
+              "bowl-1e-goods",
+              "tide-1e"
+            ],
+            [
               "urn-2w",
               "bowl-2w-goods",
               "tide-2w"
@@ -4522,6 +4534,11 @@
               "tide-2e"
             ],
             [
+              "urn-3w",
+              "bowl-3w-goods",
+              "tide-3w"
+            ],
+            [
               "urn-3e",
               "bowl-3e-goods",
               "tide-3e"
@@ -4529,7 +4546,7 @@
           ],
           "take": [
             2,
-            4
+            7
           ]
         },
         "salvage": {
@@ -4557,7 +4574,7 @@
           "piece": "dunmer urn",
           "role": "store",
           "user": "the family of the drowned lord",
-          "why": "the ashes of a lord above the tide",
+          "why": "the ashes below the bronze memorial",
           "size": [
             0.734,
             0.734,
@@ -4574,18 +4591,18 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
-            "Skyrim.esm:03199A",
-            "Skyrim.esm:0319E3",
-            "King of the Murkmire.esp:19DFC8"
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
-          "why": "the offering above the water",
+          "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-0w",
           "extent": [
-            0.86,
-            0.75,
-            0.64
+            0.47,
+            0.47,
+            0.53
           ]
         },
         "tide-0w": {
@@ -4602,9 +4619,9 @@
           "why": "a few heavy things that the sea has not taken",
           "on": "tide-0w-low",
           "extent": [
-            2.05,
-            0.8,
-            1.0
+            1.0,
+            0.85,
+            0.91
           ]
         },
         "urn-0e": {
@@ -4612,7 +4629,7 @@
           "piece": "dunmer urn",
           "role": "store",
           "user": "the family of the drowned lord",
-          "why": "the ashes of a lord above the tide",
+          "why": "the ashes below the bronze memorial",
           "size": [
             0.734,
             0.734,
@@ -4629,18 +4646,18 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
-            "Skyrim.esm:03199A",
-            "King of the Murkmire.esp:0B7A9B",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:02F44C",
+            "King of the Murkmire.esp:19DFC8"
           ],
-          "why": "the offering above the water",
+          "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-0e",
           "extent": [
-            0.86,
-            0.75,
-            0.64
+            0.47,
+            0.47,
+            0.53
           ]
         },
         "tide-0e": {
@@ -4657,9 +4674,119 @@
           "why": "a few heavy things that the sea has not taken",
           "on": "tide-0e-low",
           "extent": [
-            2.05,
-            0.8,
-            1.0
+            1.0,
+            0.85,
+            0.91
+          ]
+        },
+        "urn-1w": {
+          "id": "urn-1w",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes below the bronze memorial",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-1w-goods": {
+          "id": "bowl-1w-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
+          ],
+          "why": "fruit laid on the bronze dish of the memorial",
+          "on": "bowl-1w",
+          "extent": [
+            0.47,
+            0.47,
+            0.53
+          ]
+        },
+        "tide-1w": {
+          "id": "tide-1w",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-1w-low",
+          "extent": [
+            1.0,
+            0.85,
+            0.91
+          ]
+        },
+        "urn-1e": {
+          "id": "urn-1e",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes below the bronze memorial",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-1e-goods": {
+          "id": "bowl-1e-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:02F44C",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "fruit laid on the bronze dish of the memorial",
+          "on": "bowl-1e",
+          "extent": [
+            0.47,
+            0.47,
+            0.53
+          ]
+        },
+        "tide-1e": {
+          "id": "tide-1e",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-1e-low",
+          "extent": [
+            1.0,
+            0.85,
+            0.91
           ]
         },
         "urn-2w": {
@@ -4667,7 +4794,7 @@
           "piece": "dunmer urn",
           "role": "store",
           "user": "the family of the drowned lord",
-          "why": "the ashes of a lord above the tide",
+          "why": "the ashes below the bronze memorial",
           "size": [
             0.734,
             0.734,
@@ -4684,18 +4811,18 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
-            "Skyrim.esm:03199A",
-            "Skyrim.esm:0319E3",
-            "King of the Murkmire.esp:19DFC8"
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
-          "why": "the offering above the water",
+          "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-2w",
           "extent": [
-            0.86,
-            0.75,
-            0.64
+            0.47,
+            0.47,
+            0.53
           ]
         },
         "tide-2w": {
@@ -4712,9 +4839,9 @@
           "why": "a few heavy things that the sea has not taken",
           "on": "tide-2w-low",
           "extent": [
-            2.05,
-            0.8,
-            1.0
+            1.0,
+            0.85,
+            0.91
           ]
         },
         "urn-2e": {
@@ -4722,7 +4849,7 @@
           "piece": "dunmer urn",
           "role": "store",
           "user": "the family of the drowned lord",
-          "why": "the ashes of a lord above the tide",
+          "why": "the ashes below the bronze memorial",
           "size": [
             0.734,
             0.734,
@@ -4739,18 +4866,18 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
-            "Skyrim.esm:03199A",
-            "King of the Murkmire.esp:0B7A9B",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:02F44C",
+            "King of the Murkmire.esp:19DFC8"
           ],
-          "why": "the offering above the water",
+          "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-2e",
           "extent": [
-            0.86,
-            0.75,
-            0.64
+            0.47,
+            0.47,
+            0.53
           ]
         },
         "tide-2e": {
@@ -4767,9 +4894,64 @@
           "why": "a few heavy things that the sea has not taken",
           "on": "tide-2e-low",
           "extent": [
-            2.05,
-            0.8,
-            1.0
+            1.0,
+            0.85,
+            0.91
+          ]
+        },
+        "urn-3w": {
+          "id": "urn-3w",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes below the bronze memorial",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-3w-goods": {
+          "id": "bowl-3w-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
+          ],
+          "why": "fruit laid on the bronze dish of the memorial",
+          "on": "bowl-3w",
+          "extent": [
+            0.47,
+            0.47,
+            0.53
+          ]
+        },
+        "tide-3w": {
+          "id": "tide-3w",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-3w-low",
+          "extent": [
+            1.0,
+            0.85,
+            0.91
           ]
         },
         "urn-3e": {
@@ -4777,7 +4959,7 @@
           "piece": "dunmer urn",
           "role": "store",
           "user": "the family of the drowned lord",
-          "why": "the ashes of a lord above the tide",
+          "why": "the ashes below the bronze memorial",
           "size": [
             0.734,
             0.734,
@@ -4794,18 +4976,18 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
-            "Skyrim.esm:03199A",
-            "Skyrim.esm:0319E3",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:02F44C",
             "King of the Murkmire.esp:19DFC8"
           ],
-          "why": "the offering above the water",
+          "why": "fruit laid on the bronze dish of the memorial",
           "on": "bowl-3e",
           "extent": [
-            0.86,
-            0.75,
-            0.64
+            0.47,
+            0.47,
+            0.53
           ]
         },
         "tide-3e": {
@@ -4822,9 +5004,9 @@
           "why": "a few heavy things that the sea has not taken",
           "on": "tide-3e-low",
           "extent": [
-            2.05,
-            0.8,
-            1.0
+            1.0,
+            0.85,
+            0.91
           ]
         },
         "heirloom": {
@@ -5907,13 +6089,13 @@
           "owner": "the family of Dralas",
           "amount": "some",
           "items": [
-            "Skyrim.esm:01ACB9",
             "Skyrim.esm:04C3C6",
             "Skyrim.esm:04C3C8",
             "Skyrim.esm:033761",
-            "Skyrim.esm:0319E3"
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0ED04F"
           ],
-          "why": "the hand that wrote the names",
+          "why": "The Third Era Timeline beside the ink the scribe used to record the years",
           "on": "scribe-crown",
           "extent": [
             1.85,
@@ -6045,7 +6227,7 @@
           "items": [
             "HearthFires.esm:00C1DE",
             "King of the Murkmire.esp:0B7A9B",
-            "Skyrim.esm:01ACB9",
+            "Dragonborn.esm:03CD8E",
             "Skyrim.esm:064B2E"
           ],
           "why": "a shell and a doll that came all the way from home",
@@ -8338,15 +8520,6 @@
         0.46
       ]
     },
-    "Skyrim.esm:01ACB9": {
-      "name": "book",
-      "kind": "clutter",
-      "size": [
-        0.27,
-        0.33,
-        0.06
-      ]
-    },
     "Skyrim.esm:01BCA7": {
       "name": "hat",
       "kind": "clutter",
@@ -8399,6 +8572,15 @@
         0.46,
         0.11,
         0.16
+      ]
+    },
+    "Skyrim.esm:033760": {
+      "name": "charcoal",
+      "kind": "clutter",
+      "size": [
+        0.04,
+        0.21,
+        0.03
       ]
     },
     "Skyrim.esm:033761": {
@@ -8577,6 +8759,20 @@
         0.07
       ]
     },
+    "Skyrim.esm:083B3B": {
+      "name": "the wispmother",
+      "kind": "book",
+      "lo": [
+        -0.13,
+        -0.17,
+        -0.03
+      ],
+      "hi": [
+        0.13,
+        0.17,
+        0.03
+      ]
+    },
     "Skyrim.esm:098620": {
       "name": "beaker",
       "kind": "clutter",
@@ -8654,6 +8850,48 @@
         0.1
       ]
     },
+    "Skyrim.esm:0EB090": {
+      "name": "olaf and the dragon",
+      "kind": "book",
+      "lo": [
+        -0.13,
+        -0.17,
+        -0.03
+      ],
+      "hi": [
+        0.13,
+        0.17,
+        0.03
+      ]
+    },
+    "Skyrim.esm:0ED04F": {
+      "name": "the third era timeline",
+      "kind": "book",
+      "lo": [
+        -0.17,
+        -0.22,
+        -0.04
+      ],
+      "hi": [
+        0.17,
+        0.22,
+        0.05
+      ]
+    },
+    "Skyrim.esm:0EDA8F": {
+      "name": "the apprentice's assistant",
+      "kind": "book",
+      "lo": [
+        -0.13,
+        -0.17,
+        -0.03
+      ],
+      "hi": [
+        0.13,
+        0.17,
+        0.03
+      ]
+    },
     "Skyrim.esm:0F2012": {
       "name": "bottle",
       "kind": "clutter",
@@ -8661,6 +8899,20 @@
         0.25,
         0.24,
         0.36
+      ]
+    },
+    "Skyrim.esm:0FF227": {
+      "name": "atlas of dragons",
+      "kind": "book",
+      "lo": [
+        -0.13,
+        -0.17,
+        -0.03
+      ],
+      "hi": [
+        0.13,
+        0.17,
+        0.03
       ]
     },
     "Skyrim.esm:104B40": {

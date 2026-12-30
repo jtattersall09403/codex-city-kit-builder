@@ -79,6 +79,32 @@ def low(L=2.5, w=1.25, h=1.35, open_=False, seed=0, sunk=.4, *, dressed=False, l
     if lantern:
         from vs_made import _glass
         from vs_stock import LAMP
+        # The robbers lifted the lid. The bronze end plate below it
+        # still binds the lower courses even on the opened grave.
+        u=lantern
+        f=Face((u*(L/2-.01),-u*w/2,0),(u*(L/2-.01),u*w/2,0),
+               (u*(L/2-.06),-u*w/2,h),(u*(L/2-.06),u*w/2,h))
+        o=egg(w/2,.055,.48*w,h*.57,foot=.96)
+        T.surround(m,f,o,.105,.151,"names",False)
+        m.poly(METAL,f.at(o[:,0],o[:,1],.11),o*.34,.58)
+        for t in (.18,.37):
+            craft.member(m,f.at(.31*w,t*h,.128),f.at(.69*w,t*h,.128),
+                         .036,.047,BRZ,"strap",arris=.004)
+            for side in (.34,.66):
+                craft.turned(m,f.at(side*w,t*h,.133),f.out,
+                             [(0,.029),(.034,.025),(.044,.012)],BRZ,"plate",8)
+        a=np.linspace(0,math.tau,19)
+        tube(m,METAL,f.at(w/2+.106*np.cos(a),.37*h-.106+.106*np.sin(a),.193),.021,7,1.46)
+        craft.turned(m,f.at(.5*w,.37*h,.141),f.out,
+                     [(0,.062),(.031,.045),(.082,.038)],BRZ,"plate",10)
+        for i in range(2):
+            z=h*.72-.052+i*.078
+            c=A(L+.07,w+.086,z)
+            for a,b in zip(c,c[1:]+c[:1]):
+                craft.member(m,a,b,.077,.075,BRZ,"strap",arris=.012)
+            for k in range(9):
+                craft.turned(m,(u*(L/2+.066),(k-4)*w*.118,z),f.out,
+                             [(0,.027),(.022,.023)],BRZ,"plate",6)
         x, y, z = lantern*(L/2+.18), -.34, h*.72-.28
         craft.member(m, (x-lantern*.34, y, z+.29), (x+lantern*.045, y, z+.29),
                      .07, .055, BRZ, "bar", arris=.006)

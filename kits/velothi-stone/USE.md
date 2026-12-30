@@ -36,3 +36,10 @@ supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 ## What stays local
 
 Omit groups for a whole furnishing set. Use complete=True for all its choices. Keep each bundle on its support and fit the stated clear paths around it. Supply the family names, owners, locks, goods worth stealing and door destinations. Run the furnishing solver and check that the preview places every bundle with cities/show-velothi/loose.py.
+
+### Carving, salt and the way down
+
+* `vs_mound.crossing(w)` gives the pilot's ship for a shrine, lintel or altar, seen from negative Y. Seat the origin .055w behind the face and allow .36w above the bottom. `plinth()` puts a pair under the founders' table. `tide_ring(r,n)` sets out its processional inlay.
+* `vs_mound.drum(r,base,h)` follows the six courses of a breached `vs_tomb.shell` opening east. Plant the ledges with `vs_green.fringe`. Put a cage in each `light_house()` with its hook at 1.82 m, .22 m into the hood.
+* `vs_relief.stele(w,h,seed)` and `crest(w)` are carved fittings for the captain's household. `vs_relief.frame` follows an existing outline in face metres. Use the open bottom on a door.
+* `vs_tide.bay`, `grate` and `pendant` belong to the sea graves. The large lidded shrines are secured to the ledges. Small burial gifts still need goods rows. The stair and home can borrow the pendant where the cage has room to swing.

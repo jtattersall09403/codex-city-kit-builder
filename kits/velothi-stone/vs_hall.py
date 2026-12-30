@@ -55,15 +55,21 @@ def shelf_tops(kind, seed, side):
             yield "low", .22, 2.05, .80, .85
 
 
-def wall_side(m, f, kind, R, z=0., high=None, shut_low=None):
+def wall_side(m, f, kind, R, z=0., high=None, shut_low=None, *, carved=False):
     """One side of a room, three metres or so of it, seen from within."""
+    from vs_relief import fan, frame
+    surround = frame if carved else T.surround
+    n = 10 if carved else 4
     c, holes = f.L/2, []
     tint = low
     if kind == "p":
-        o = egg(c, .30, min(1.5, f.L*.6), 1.98)
+        o = egg(c, .30, min(1.5, f.L*.6), 1.98, n=n)
         parts.opening(m, f, o, .16, TRIM, back=False, col=.8, inner=.6)
         m.poly(WALL, f.at(o[:, 0], o[:, 1], -.16), None, .74)
-        T.surround(m, f, o, .15, .05, "rib", notch=False)
+        surround(m, f, o, .17 if carved else .15, .095 if carved else .05, "rib", notch=False)
+        if carved:
+            fan(m,f,c,2.285,.103)
+            fan(m,f,c,.15,.103,.24)
         holes.append(o)
     elif kind in "uta":
         w, t, b, deep = dict(u=(2.35, 2.36, .28, .98), t=(2.34, 2.12, .22, .92), a=(2.2, 2.42, 0., 1.15))[kind]
@@ -71,12 +77,14 @@ def wall_side(m, f, kind, R, z=0., high=None, shut_low=None):
         if kind == "t":
             o = np.array([(c-w/2, b), (c+w/2, b), (c+w/2, b+t-.12), (c+w/2-.12, b+t), (c-w/2+.12, b+t), (c-w/2, b+t-.12)])
         else:
-            o = egg(c, b, w, t, foot=.94)
+            o = egg(c, b, w, t, foot=.94, n=n)
         holes.append(o)
         parts.opening(m, f, o, deep, WALL, back=False, col=.72, inner=.42)
         I = f.at(o[:, 0], o[:, 1], -deep)
         m.poly(WALL, I, None, .5)
-        T.surround(m, f, o, .16, .06, "rib", notch=kind == "a")
+        surround(m, f, o, .16, .075 if carved else .06, "rib", notch=kind == "a")
+        if carved and kind == "u":
+            fan(m,f,c,b+t,.09)
         if kind in "ut":
             y1 = b+(1.18 if kind == "u" else 1.0)
             craft.member(m, f.at(c-w/2, y1-.06, -deep/2+.02), f.at(c+w/2, y1-.06, -deep/2+.02), deep, .12, STONE, "a", arris=0., col=.95)
@@ -110,21 +118,23 @@ def wall_side(m, f, kind, R, z=0., high=None, shut_low=None):
             T.assert_out(m, ASH, (0, 0, 1))
             m.solid(f.at(c, .22, -.55), (w*.94, 1.05, .44), f.yaw())
     elif kind in "do":
-        o = egg(c, 0, *T.DOOR)
+        o = egg(c, 0, *T.DOOR, n=n)
         holes.append(o)
         parts.opening(m, f, o, .55, TRIM, back=False if kind == "o" else None, backmat=METAL, rect=lambda uv: uv*.02+.3, col=.85, inner=.55)
-        T.surround(m, f, o, .28, .12, "web")
+        surround(m, f, o, .28, .15 if carved else .12, "web", notch=True)
+        if carved:
+            fan(m,f,c,2.71,.159,.39)
         if kind == "d":
             m.parts[METAL][-1] = tuple(v*.12 if i == 2 else v for i, v in enumerate(m.parts[METAL][-1]))
             m.solid(f.at(c, 1.35, -.75), (1.7, .4, 2.7), f.yaw())
     elif kind == "g":
-        o = egg(c, .95, 1.3, 1.9)
+        o = egg(c, .95, 1.3, 1.9, n=n)
         holes.append(o)
         parts.opening(m, f, o, .55, TRIM, back=False, col=.95, inner=1.)
         m.poly(LAMP, f.at(o[:, 0], o[:, 1], -.55), np.stack([(o[:, 0]-c)*1.7, o[:, 1]*1.7], 1), 1.)
         for x in (-.36, 0, .36):
             craft.member(m, f.at(c+x, .97, -.38), f.at(c+x, 2.78-abs(x)*.5, -.38), .05, .05, BRZ, "bar", arris=0., up=f.out)
-        T.surround(m, f, o, .2, .07, "names", notch=False)
+        surround(m, f, o, .22 if carved else .2, .10 if carved else .07, "names", notch=False)
         craft.member(m, f.at(c-.8, .88, .05), f.at(c+.8, .88, .05), .34, .13, STONE, "a", arris=.02, col=1.05)
     elif kind == "b":
         g = np.random.default_rng(R.randrange(9999))
@@ -338,7 +348,7 @@ def flight(m, x0, y0, z0, z1, run, w=1.15, along=(1, 0), R=None, rail=None):
     return n
 
 
-def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=True):
+def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=True, *, carved=False):
     """One floor of a tower: sides south, east, north, west. up / down: the stair to the next floor climbs along the north wall from west to east; its hole is in this ceiling / this floor. Beams carry the floor over it."""
     m, R = Mesh(), rand(f"room{w}{sides}{seed}")
     a = w/2
@@ -351,9 +361,12 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
         for j, (u, v) in enumerate(zip(E, E[1:])):
             f = Face((*u, 0), (*v, 0), (*u, h-.02), (*v, h-.02))
             f.u0 = j*f.L
-            wall_side(m, f, L[j], R)
+            wall_side(m, f, L[j], R, carved=carved)
     Q = C[::-1]
     parts.ringstrip(m, Q[::1], h-.62, h-.36, .09, TRIM, strip("rib"), col=1.05, back=.05)
+    if carved:
+        for z in (h-.67,h-.42):
+            parts.ringstrip(m,Q,z,z+.056,.119,TRIM,strip("plain"),col=.94,back=.04)
     for x, y in C:                                          # a rib in each corner
         o = unit([-x, -y, 0.])
         P = np.array([(x, y, 0), (x, y, 1.), (x, y, h-1.2), (x*.985, y*.985, h-.5)])
@@ -408,6 +421,9 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
         m.solid((0, 0, -.2), (w+.8, w+.8, .4))
     if up:
         flight(m, -a+.75, a-.62, 0., h, (a-.9) - (-a+.75), 1.10, (1, 0), R, rail=-1)
+        if carved:
+            from vs_relief import stair_trim
+            stair_trim(m,-a+.75,a-.62,h,w-1.65)
     return m
 
 
@@ -509,9 +525,9 @@ def drift(outline, high, mat=ASH, col=(.62, .61, .60), cell=.8, z=0., solid=True
     return m
 
 
-def well_bay(w=7.4, sides="pp", r=1., depth=4., lip=.5, seed=1):
+def well_bay(w=7.4, sides="pp", r=1., depth=4., lip=.5, seed=1, *, shell=None):
     """One flooded bay. Leave a real shaft in both paving and collision."""
-    m=bay(w,sides,seed,floor=False)
+    m=bay(w,sides,seed,floor=False) if shell is None else shell
     mid=np.array([0.,BAY/2,0.])
     angles=np.linspace(0,math.tau,25)
     corners=np.arctan2([BAY,BAY,-BAY,-BAY],[w,-w,-w,w]) % math.tau
@@ -532,9 +548,6 @@ def well_bay(w=7.4, sides="pp", r=1., depth=4., lip=.5, seed=1):
                 below[i]+D[i]*.2,below[j]+D[j]*.2])
     m.poly(FLOOR,below[:-1],None,.42)
     m.solid((0,BAY/2,-depth-.15),(2*r,2*r,.3))
-    R=rand(f"well{seed}")
-    for i in range(20):
-        a=i*math.tau/20
-        c=mid+np.array([math.cos(a),math.sin(a),0])*(r+.15)
-        block(m,c,(.3,(r+.12)*math.tau/20,lip+R.uniform(-.04,.05)),R,yaw=a)
+    from vs_tide import coping
+    coping(m,mid,r,lip,rand(f"well{seed}"))
     return m

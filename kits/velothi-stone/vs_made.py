@@ -30,21 +30,46 @@ def lamp(kind="cage", drop=1.2, upright=False):
     """cage: hangs at z = 0 by its chain, `drop` long. star: eight bronze points round the glass. bracket: from a wall at y = 0, out to -y, its hook at z = 0. post: stands at z = 0, 3.1 high."""
     m = Mesh()
     if kind in ("cage", "star"):
-        craft.chain(m, [(0, 0, 0), (0, 0, -drop+.42)], BRZ, "bar", link=.11, bar=.010) if drop < 1.6 else tube(m, METAL, [(0, 0, 0), (0, 0, -drop+.42)], .012, 5)
+        craft.chain(m, [(0, 0, 0), (0, 0, -drop+.42)], BRZ, "bar", link=.11, bar=.010) if kind=="cage" or drop < 3.2 else tube(m, METAL, [(0, 0, 0), (0, 0, -drop+.42)], .012, 5)
         c = np.array([0, 0, -drop-.02])
         _glass(m, c, .17, .40)
+        if kind=="cage":
+            # The leading crosses diagonally between two uprights on each
+            # plane. Keep the central belt level where the pane changes slope.
+            P,U,C,N = m.parts[LAMP][-1]
+            m.parts[LAMP][-1] = (P, U*2.7, C*[.86,.31,.25], N)
+            levels = [(.17*.72*.6,0), (.17,.168), (.153,.288), (.085,.40)]
+            def corner(i,level):
+                r,z = levels[level]
+                a = i*math.pi/3
+                return c+[(r+.004)*math.cos(a),(r+.004)*math.sin(a),z]
+            for i in range(6):
+                for j in (0,1,2):
+                    a,b = (i,i+1) if (i+j)%2 else (i+1,i)
+                    craft.member(m,corner(a,j),corner(b,j+1),.010,.009,BRZ,"bar",arris=0.)
+                for j in (1,2):
+                    craft.member(m,corner(i,j),corner(i+1,j),.016,.021,BRZ,"strap",arris=0.)
+            craft.turned(m,c,Z,[(.377,.092),(.394,.122),(.409,.12),(.423,.091),
+                         (.446,.094),(.46,.076),(.493,.052)],BRZ,"plate",12,1.13)
+            craft.turned(m,c,-Z,[(.004,.086),(.025,.089),(.047,.054),(.084,.034),
+                         (.10,.045),(.128,.019),(.158,.005)],BRZ,"plate",10,1.09)
         if kind == "star" and upright:
-            Y = np.array([0.,1.,0.])
-            for i in range(8):
-                a = i*math.tau/8
-                e = np.array([math.cos(a), 0., math.sin(a)])
-                s = np.array([-e[2], 0., e[0]])
-                tip = c+e*(.58 if i%2 else .46)
-                ring = [c+e*.155+d*.091 for d in (s,Y,-s,-Y)]
-                for j in range(4):
-                    p = [ring[j-1], ring[j], tip]
-                    if np.dot(np.cross(p[1]-p[0],tip-p[0]),p[0]-c) < 0: p.reverse()
-                    m.tris(METAL,p,[(.1,.6),(.2,.65),(.1,.81)],1.25)
+            # Two pierced bronze faces enclose the panes, gathered at
+            # each star point. The fire stays visible through the centre.
+            o=c+[0,0,.18]
+            a=np.linspace(0,math.tau,33)
+            for side in (-1,1):
+                y=.12*side
+                tube(m,METAL,o+np.stack([.181*np.cos(a),a*0+y,.181*np.sin(a)],1),.018,6,1.41)
+                for i in range(8):
+                    b=i*math.pi/4
+                    e=np.array([math.cos(b),0.,math.sin(b)])
+                    s=np.array([-e[2],0.,e[0]])
+                    tip=o+e*(.51 if i%2==0 else .412)
+                    base=o+e*.167+[0,y,0]
+                    tube(m,METAL,[base-.071*s,tip,base+.071*s],.019,6,1.48)
+                    tube(m,METAL,[base,tip*.71+base*.29],.012,5,1.18)
+                    craft.turned(m,base,[0,side,0],[(0,.024),(.026,.014)],BRZ,"plate",6)
         elif kind == "star":
             o = c+[0, 0, .18]
             for i in range(8):
@@ -146,6 +171,16 @@ def bowl(r=.62, h=.95):
     k = [(h*.54, r*.34), (h*.66, r*.66), (h*.84, r*.95), (h-.03, r*1.02), (h, r*.98), (h-.05, r*.88), (h-.17, r*.70)]
     craft.turned(m, (0, 0, 0), Z, k, BRZ, "plate", 12, cap=False)
     m.poly(ASH, [(r*.71*math.cos(a), r*.71*math.sin(a), h-.16) for a in np.arange(12)*math.tau/12], None, .16)
+    # Chased rims and upright ribs hold the bowl in its foot.
+    for z,rad in ((.52,.39),(.72,.81),(.94,1.0)):
+        craft.turned(m,(0,0,h*z),Z,[(-.021,r*rad),(-.011,r*(rad+.044)),
+                     (.008,r*(rad+.044)),(.023,r*rad)],BRZ,"strap",24,cap=False)
+    for a in np.arange(12)*math.tau/12:
+        n=np.array([math.cos(a),math.sin(a),0.])
+        tube(m,METAL,[n*r*b+[0,0,h*z] for z,b in
+             ((.51,.33),(.66,.67),(.85,.946),(.94,.985))],.022,6,1.26)
+        craft.turned(m,n*.824*r+[0,0,h*.768],n,
+                     [(-.024,.046),(.013,.047),(.044,.02)],BRZ,"plate",8)
     for i in range(3):
         a = i*math.tau/3+.4
         P = curve([(r*.5*math.cos(a), r*.5*math.sin(a), h*.42), (r*1.0*math.cos(a), r*1.0*math.sin(a), h*.62), (r*1.12*math.cos(a), r*1.12*math.sin(a), h+.02), (r*.98*math.cos(a), r*.98*math.sin(a), h+.20)], 3)
@@ -162,6 +197,9 @@ def rack(w=1.9, h=1.9, reins=()):
         P = curve([(x, -.26, .02), (x, .02, .16), (x, .12, .7), (x, .14, h-.2), (x, .04, h)], 3)
         for a, b in zip(P, P[1:]):
             craft.member(m, a, b, .055, .055, BRZ, "strap", arris=0., up=(0, -1, .1))
+        for z in (.55,1.45):
+            craft.hoop(m,(x,.126,z),Z,.082,.09,.138,BRZ,"plate",col=1.26)
+        craft.turned(m,(x,.04,h),Z,[(0,.044),(.03,.062),(.08,.038),(.125,.008)],BRZ,"plate",8)
         craft.member(m, (x, -.30, .035), (x, .26, .035), .09, .06, BRZ, "strap", arris=0.)
     for z, y in ((1.45, .10), (.55, .08)):
         craft.member(m, (-w/2, y, z), (w/2, y, z), .06, .10, DARK, "beam0", arris=.01)
@@ -175,10 +213,17 @@ def rack(w=1.9, h=1.9, reins=()):
         path = [(x, -.01, 1.48), (x+.045, -.018, 1.39), (x+.098, -.03, bottom+.12),
                 (x, -.03, bottom), (x-.098, -.03, bottom+.12), (x-.045, -.018, 1.39)]
         points = curve([path[-1], *path, *path[:2]], 4)
-        for a, b in zip(points, points[1:]):
-            craft.member(m, a, b, .025, .038, DARK, "board0", arris=0., up=(0, 1, 0))
-        for z in (bottom+.1, bottom+.16):
-            craft.member(m, (x+.06, -.052, z), (x+.13, -.052, z), .026, .018, BRZ, "bar", arris=0.)
+        craft.bent(m,points[4:-4],.061,.033,WOOD,"board0",arris=.006,
+                   up=(0,1,0),col=(1.26,1.05,.82),seed=i)
+        # A through tongue, two cheeks and a bright roller around the strap.
+        for z in (bottom+.12,bottom+.216):
+            craft.member(m,(x+.032,-.061,z),(x+.149,-.061,z),.032,.025,BRZ,"plate",arris=.004,col=1.3)
+        for dx in (.042,.14,.09):
+            craft.member(m,(x+dx,-.061,bottom+.12),(x+dx,-.061,bottom+.217),
+                         .021,.026,BRZ,"bar",arris=0.,col=1.22)
+        for z in (.3,.39):
+            craft.pin(m,(x+.078,-.026,bottom+z),(x+.078,-.051,bottom+z),.011,
+                      BRZ,"plate",heads=(False,True),col=1.30)
     craft.member(m, (-w/2, -.04, .16), (w/2, -.04, .16), .34, .035, DARK, "board0", arris=.006)
     m.solid((0, .1, h/2), (w, .14, h))
     m.solid((0, -.04, .16), (w, .34, .05))

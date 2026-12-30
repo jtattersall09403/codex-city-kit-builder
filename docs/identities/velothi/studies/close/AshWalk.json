@@ -1,0 +1,174 @@
+{
+ "study_sha": "d2ce5bb320b9004508478d6839c3489495f6badf7498d7c47f3fbaeae1a45ca3",
+ "renders": [
+  "large-ash-street-3.jpg",
+  "large-ash-street-5.jpg"
+ ],
+ "renders_sha": [
+  "8a6aa2160a75d414b1a98c806a5f20ef5d05fe73c3a4f9f76272c852e240cbe9",
+  "1c7ac0c786bf937f51ec6b996ffa2c4eea93d395383479b0457a1d72100164d1"
+ ],
+ "whole": {
+  "says": "The study leads from exposed loot across deep ash banks to sunken tombs. Our robbery is cropped out, the aisle nearly flat and the distant tombs still show their bases.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Green opening in deep masonry, ivy strands and moss trailing over projecting courses.",
+   "ours": [
+    3,
+    0,
+    8,
+    8
+   ],
+   "render": 2,
+   "says": "The study grows moss and trailing leaves over a deep sill. Our one opening has a flat olive backing and bare edges behind the root.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Gilt piercing and bright panes on six pointed stars suspended from individual chain links at uneven heights.",
+   "ours": [
+    3,
+    0,
+    6,
+    4
+   ],
+   "render": 1,
+   "says": "The study carries pierced gold and glass into each point on linked chains. Our opaque spikes sit below a bright bulb on a thin line.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Nested vault ribs showing weathered stone joints with stars scattered across the span.",
+   "ours": [
+    3,
+    0,
+    8,
+    4
+   ],
+   "render": 1,
+   "says": "The study scatters small stars across uninterrupted ribs. Our broad central beam divides the vault and the lamps bunch beneath it.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "Deeply splayed round windows cut through the right springing, moss below.",
+   "ours": [
+    7,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "says": "The place calls for a single fracture, excluding these extra windows.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "B1",
+   "shows": "Rounded tomb cap over a corroded metal band and red pierced lantern on a curled hook.",
+   "ours": [
+    1,
+    5,
+    4,
+    8
+   ],
+   "render": 1,
+   "says": "The study has pitted stone, corroded binding and a pierced red lamp on a scroll. Our open box repeats wall bricks with a plain yellow cage on a bar.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "Tree roots divide and weave over ash beside a partly buried tomb and an open recess spilling cloth and brass.",
+   "ours": [
+    2,
+    3,
+    7,
+    10
+   ],
+   "render": 2,
+   "says": "The study weaves fine rootlets into the bank. Our widely spaced glossy prongs end abruptly above it, with a gap along the wall.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "Opposing tilted tombs half sunk under a relief of a ship with curled ends, sail and waves above the far portal.",
+   "ours": [
+    4,
+    3,
+    6,
+    6
+   ],
+   "render": 1,
+   "says": "The study sinks the leaning tombs to their handles under a carved ship and waves. Our tilted tombs expose their lower ledges and a small repeated emblem replaces the ship.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Staggered tombs with medallions, stepped shoulders, verdigris trim and red caged lamps.",
+   "ours": [
+    6,
+    3,
+    10,
+    7
+   ],
+   "render": 1,
+   "says": "The study varies the shoulders with round badges and oxidized edges. Ours repeats stepped lids with small knobs and broad plain rims.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Open studded chest with bowls and patterned silk, worn shovels leaning beside tied sacks.",
+   "ours": [
+    0,
+    7,
+    4,
+    10
+   ],
+   "render": 1,
+   "says": "The study displays metal bowls, draped cloth, spades and sacks. Only a cropped shut box and a sliver of basket read here.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Second open chest with a hanging necklace, side handle and sacks nestled in stony ash.",
+   "ours": [
+    1,
+    5,
+    4,
+    9
+   ],
+   "render": 1,
+   "says": "The study beds a second jewelry chest in rubble. Our open tomb stands over a bare patch with no visible haul.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Unequal overlapping ash crests taper to a scoop at the water with stones and twigs in hollows.",
+   "ours": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "render": 1,
+   "says": "The study layers steep crumbling ridges with stones in the troughs. Our low ripples repeat across clean sand.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Ring pull on a recessed plank door, ash banking around its sill with loose stones.",
+   "ours": [
+    7,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "The study banks ash against a recessed door with a bronze pull. Our paired plaques sit above a fully exposed square base.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "294a3f0dbe9b32cfc60771cc2309d6b8688656188d70f8cd44f556e7f232037a"
+}

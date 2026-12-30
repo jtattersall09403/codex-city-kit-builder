@@ -1,0 +1,172 @@
+{
+ "study_sha": "312f7460b450dae990ed419c202f6f9ee17681aba625c650d3113bb5f0e21e27",
+ "renders": [
+  "large-ash-street-1.jpg"
+ ],
+ "renders_sha": [
+  "adee4701bc592fd328270ac5ae4ddaede04faa30c4e1be4a52054c41c1f7a80d"
+ ],
+ "whole": {
+  "verdict": "short",
+  "says": "The study joins a planted, stepped mound to the street through roots and a continuous spill of ash. Our bare drum rises behind straight walls. A vertical slot ends above an isolated heap, and the ship and offerings lose definition."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Left shoulder, stepped courses, recessed red lamp under hanging moss.",
+   "ours": [
+    2,
+    1,
+    4,
+    4
+   ],
+   "render": 1,
+   "says": "The study breaks the slope with an inset lamp and stone lips. Ours rounds straight into a bare wall.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Chain and red glass in deep oval stone surround, ferns between projecting courses.",
+   "ours": [
+    3,
+    1,
+    5,
+    4
+   ],
+   "render": 1,
+   "says": "The study has several planted ledges and a deep chain-lit opening. Ours has uninterrupted brickwork above one strip.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Staggered broken terraces clasp many root forks beside a second lamp niche.",
+   "ours": [
+    4,
+    1,
+    6,
+    5
+   ],
+   "render": 1,
+   "says": "The study splinters stone around tapering roots that cross the facade. Ours hangs angular forks inside a straight black slot with sky visible through it.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "Right flank curves away in mossy ledges past another inset lantern.",
+   "ours": [
+    6,
+    1,
+    8,
+    4
+   ],
+   "render": 1,
+   "says": "The study carries its stepped planting and recessed lights around the curve. Our shoulder ends in a smooth rib.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "Red flower spikes and broad leaves climb with roots over sloped masonry.",
+   "ours": [
+    0,
+    2,
+    3,
+    6
+   ],
+   "render": 1,
+   "says": "The study weaves flowers and roots down the masonry. Our serrated fronds crowd above two bare retaining walls.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "Rigged ship and curling waves in weathered bronze over ringed columns under roots.",
+   "ours": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "render": 1,
+   "says": "The study makes the ship legible in raised sails, rigging and waves. Ours has a low hull and five dots beneath a row of fans, little bronze color and no root crossing the lintel.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "Rubble and powder descend through ledges beside a deep vaulted recess and embossed brazier.",
+   "ours": [
+    4,
+    4,
+    7,
+    8
+   ],
+   "render": 1,
+   "says": "The study traces ash through broken blocks beside a deep vault and bossed vessel. Our wall is intact above the heap, the hearth shallow and the bowl plain.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Torn patterned silk sags between rings on a planted arch.",
+   "ours": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "render": 1,
+   "says": "The study gathers silk in worn folds between rings. Our straight split banner lacks sag, holes and fraying. A frond cuts across it.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Wet crossing roots, waxy leaves and a fallen block amid shoots.",
+   "ours": [
+    0,
+    7,
+    3,
+    10
+   ],
+   "render": 1,
+   "says": "The study layers roots and shoots around weathered stone. Our bare blocks abut an exposed strip of soil and a sack.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Ring pulls, raised waves and rivets above irregular paving strewn with leaves.",
+   "ours": [
+    3,
+    6,
+    5,
+    10
+   ],
+   "render": 1,
+   "says": "The study has raised metalwork, mottled patina and leaf litter between uneven slabs. Our single leaf has faint ribs, no clear pull or edge studs and clean regular paving.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Powder fans around broken stone below plates of cut and whole fruit on mossy sill.",
+   "ours": [
+    4,
+    7,
+    7,
+    10
+   ],
+   "render": 1,
+   "says": "The study scatters rubble through ash and heaps fruit on dishes. Ours has an isolated cone and a few separated fruits beside empty dishes.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Bananas and dangling silk framed by red flowers, glossy leaves and roots by pool.",
+   "ours": [
+    6,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "The study interlaces near roots and broad leaves below bright fruit. Our terraced wall and angular debris leave the foreground bare of growth. Pools excluded as specified.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "947ba29d8fb4fd87a6fa82ce7cc0994ffc744e1a624e781eba08571c11944ffa"
+}

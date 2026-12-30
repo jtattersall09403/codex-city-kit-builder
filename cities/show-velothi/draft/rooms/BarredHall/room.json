@@ -106,7 +106,7 @@
     3.0
    ],
    "floor": 88.8,
-   "headroom": 3.0
+   "headroom": 3
   }
  ],
  "checks": {},
@@ -116,182 +116,12 @@
  "serves": [],
  "reserves": [
   {
-   "id": "tide-0w-low",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    -4.16,
-    1.5,
-    0.28,
-    -1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-0w-high",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    -4.16,
-    1.5,
-    1.46,
-    -1.5708
-   ],
-   "extent": [
-    1.5,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-0e-low",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    4.16,
-    1.5,
-    0.28,
-    1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-0e-high",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    4.16,
-    1.5,
-    1.46,
-    1.5708
-   ],
-   "extent": [
-    1.5,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-2w-low",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    -4.16,
-    7.5,
-    0.28,
-    -1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-2w-high",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    -4.16,
-    7.5,
-    1.46,
-    -1.5708
-   ],
-   "extent": [
-    1.5,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-2e-low",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    4.16,
-    7.5,
-    0.28,
-    1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-2e-high",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    4.16,
-    7.5,
-    1.46,
-    1.5708
-   ],
-   "extent": [
-    1.5,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-3e-low",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    4.16,
-    10.5,
-    0.28,
-    1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "tide-3e-high",
-   "role": "top",
-   "top": 0.0,
-   "position": [
-    4.16,
-    10.5,
-    1.46,
-    1.5708
-   ],
-   "extent": [
-    1.5,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
    "id": "urn-0w.spot",
    "role": "store",
    "position": [
-    -4.12,
-    1.12,
-    1.46,
+    -4.31,
+    0.99,
+    0.08,
     -1.5708
    ],
    "extent": [
@@ -306,15 +136,32 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    -4.12,
-    2.0,
-    1.46,
+    -3.466,
+    2.105,
+    1.772,
     -1.5708
    ],
    "extent": [
-    0.86,
-    0.75,
-    0.64
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-0w-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.31,
+    2.0,
+    0.08,
+    -1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
    ],
    "built": true
   },
@@ -322,9 +169,9 @@
    "id": "urn-0e.spot",
    "role": "store",
    "position": [
-    4.12,
-    1.12,
-    1.46,
+    4.31,
+    0.99,
+    0.08,
     1.5708
    ],
    "extent": [
@@ -339,15 +186,132 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    4.12,
-    2.0,
-    1.46,
+    3.466,
+    2.105,
+    1.772,
     1.5708
    ],
    "extent": [
-    0.86,
-    0.75,
-    0.64
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-0e-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.31,
+    2.0,
+    0.08,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
+   ],
+   "built": true
+  },
+  {
+   "id": "urn-1w.spot",
+   "role": "store",
+   "position": [
+    -4.31,
+    3.99,
+    0.08,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "bowl-1w",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.466,
+    5.105,
+    1.772,
+    -1.5708
+   ],
+   "extent": [
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-1w-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.31,
+    5.0,
+    0.08,
+    -1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
+   ],
+   "built": true
+  },
+  {
+   "id": "urn-1e.spot",
+   "role": "store",
+   "position": [
+    4.31,
+    3.99,
+    0.08,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "bowl-1e",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    3.466,
+    5.105,
+    1.772,
+    1.5708
+   ],
+   "extent": [
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-1e-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.31,
+    5.0,
+    0.08,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
    ],
    "built": true
   },
@@ -355,9 +319,9 @@
    "id": "urn-2w.spot",
    "role": "store",
    "position": [
-    -4.12,
-    7.12,
-    1.46,
+    -4.31,
+    6.99,
+    0.08,
     -1.5708
    ],
    "extent": [
@@ -372,15 +336,32 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    -4.12,
-    8.0,
-    1.46,
+    -3.466,
+    8.105,
+    1.772,
     -1.5708
    ],
    "extent": [
-    0.86,
-    0.75,
-    0.64
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-2w-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.31,
+    8.0,
+    0.08,
+    -1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
    ],
    "built": true
   },
@@ -388,9 +369,9 @@
    "id": "urn-2e.spot",
    "role": "store",
    "position": [
-    4.12,
-    7.12,
-    1.46,
+    4.31,
+    6.99,
+    0.08,
     1.5708
    ],
    "extent": [
@@ -405,15 +386,82 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    4.12,
-    8.0,
-    1.46,
+    3.466,
+    8.105,
+    1.772,
     1.5708
    ],
    "extent": [
-    0.86,
-    0.75,
-    0.64
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-2e-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.31,
+    8.0,
+    0.08,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
+   ],
+   "built": true
+  },
+  {
+   "id": "urn-3w.spot",
+   "role": "store",
+   "position": [
+    -4.31,
+    9.99,
+    0.08,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "bowl-3w",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.466,
+    11.105,
+    1.772,
+    -1.5708
+   ],
+   "extent": [
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-3w-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -4.31,
+    11.0,
+    0.08,
+    -1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
    ],
    "built": true
   },
@@ -421,9 +469,9 @@
    "id": "urn-3e.spot",
    "role": "store",
    "position": [
-    4.12,
-    10.12,
-    1.46,
+    4.31,
+    9.99,
+    0.08,
     1.5708
    ],
    "extent": [
@@ -438,15 +486,32 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    4.12,
-    11.0,
-    1.46,
+    3.466,
+    11.105,
+    1.772,
     1.5708
    ],
    "extent": [
-    0.86,
-    0.75,
-    0.64
+    0.47,
+    0.47,
+    0.53
+   ],
+   "built": true
+  },
+  {
+   "id": "tide-3e-low",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.31,
+    11.0,
+    0.08,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.85,
+    0.91
    ],
    "built": true
   },
@@ -454,8 +519,8 @@
    "id": "heirloom.spot",
    "role": "chest",
    "position": [
-    2.84,
-    5.23,
+    2.41,
+    7.12,
     0.0,
     1.5708
    ],
@@ -509,15 +574,15 @@
    "kind": "lantern",
    "at": [
     0.0,
-    2.2,
-    3.87
+    4.5,
+    3.26
    ],
    "light": true,
-   "fixture": "ARGVsLampCage22",
+   "fixture": "ARGVsSaltRuby0",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.31,
+    0.19
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -526,16 +591,16 @@
    "id": "grate-1",
    "kind": "lantern",
    "at": [
-    -1.32,
-    6.9,
-    3.27
+    -1.74,
+    6.0,
+    2.9
    ],
    "light": true,
-   "fixture": "ARGVsLampCage22",
+   "fixture": "ARGVsSaltRuby1",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.31,
+    0.19
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -544,34 +609,91 @@
    "id": "grate-2",
    "kind": "lantern",
    "at": [
-    1.32,
-    9.8,
-    3.27
+    1.74,
+    6.0,
+    2.9
    ],
-   "light": true,
-   "fixture": "ARGVsLampCage22",
+   "light": false,
+   "fixture": "ARGVsSaltRuby2",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.31,
+    0.19
    ],
+   "why": "the next chain lights this bay",
    "reach": 3.7,
-   "strength": 1.0
+   "strength": 0.0
   },
   {
    "id": "grate-3",
    "kind": "lantern",
    "at": [
     0.0,
-    14.38,
-    3.87
+    9.0,
+    2.72
    ],
    "light": true,
-   "fixture": "ARGVsLampCage22",
+   "fixture": "ARGVsSaltRuby3",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.31,
+    0.19
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "grate-4",
+   "kind": "lantern",
+   "at": [
+    -2.13,
+    10.5,
+    2.72
+   ],
+   "light": false,
+   "fixture": "ARGVsSaltRuby4",
+   "colour": [
+    1.0,
+    0.31,
+    0.19
+   ],
+   "why": "the next chain lights this bay",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "grate-5",
+   "kind": "lantern",
+   "at": [
+    2.13,
+    10.5,
+    2.72
+   ],
+   "light": false,
+   "fixture": "ARGVsSaltRuby5",
+   "colour": [
+    1.0,
+    0.31,
+    0.19
+   ],
+   "why": "the next chain lights this bay",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "grate-6",
+   "kind": "lantern",
+   "at": [
+    0.0,
+    14.38,
+    3.04
+   ],
+   "light": true,
+   "fixture": "ARGVsSaltRuby6",
+   "colour": [
+    1.0,
+    0.31,
+    0.19
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -582,9 +704,9 @@
    "id": "sea",
    "kind": "daylight",
    "at": [
-    -3.52,
-    10.5,
-    1.9
+    3.46,
+    5.83,
+    3.21
    ],
    "reach": 4.0,
    "strength": 1.0,
@@ -601,8 +723,36 @@
  "held": [],
  "refs": [
   {
-   "id": "velothi/77f0b75006e620fb",
-   "mesh": "ARGVsBay74uu2",
+   "id": "velothi/342848d5ad1a8539",
+   "mesh": "ARGVsTideArrival",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/3c0914b9a5f6ffd6",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/sea-2/in",
+   "position": [
+    0.0,
+    -0.43,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/40dba60908242698",
+   "mesh": "ARGVsTideArcade0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -629,8 +779,8 @@
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/678832b853c1a8e2",
-   "mesh": "ARGVsBay74uu1",
+   "id": "velothi/47c72061ddfa17a9",
+   "mesh": "ARGVsTideArcade2",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -643,8 +793,8 @@
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/09cdebe5b7d0c712",
-   "mesh": "ARGVsBay74gu2",
+   "id": "velothi/1b51939075b89815",
+   "mesh": "ARGVsTideArcade3",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -657,13 +807,13 @@
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/2488daddad980d81",
-   "mesh": "ARGVsEnd74DoorStart",
+   "id": "velothi/69365142ff3fab55",
+   "mesh": "ARGVsTideWicket",
    "type": "STAT",
    "slot": null,
    "position": [
     0.0,
-    0.0,
+    11.92,
     0.0
    ],
    "yaw": 0.0,
@@ -671,55 +821,13 @@
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/4361651a27693561",
-   "mesh": "ARGVsEnd74Bars",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    12.0,
-    0.0
-   ],
-   "yaw": 3.14159,
-   "scale": 1.0,
-   "section": "velothi/BarredHall"
-  },
-  {
-   "id": "velothi/3c0914b9a5f6ffd6",
-   "mesh": "ARGVsLeaf",
-   "type": "DOOR",
-   "slot": "velothi/sea-2/in",
-   "position": [
-    0.0,
-    -0.43,
-    0.0
-   ],
-   "yaw": 3.14159,
-   "scale": 1.0,
-   "section": "velothi/BarredHall"
-  },
-  {
-   "id": "velothi/f825f8fdebd54f58",
-   "mesh": "ARGVsGrate",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    12.37,
-    0.0
-   ],
-   "yaw": 3.14159,
-   "scale": 1.0,
-   "section": "velothi/BarredHall"
-  },
-  {
-   "id": "velothi/bfcd38d5402aab4c",
+   "id": "velothi/f2c86e2f38bc7723",
    "mesh": "ARGVsLastBay",
    "type": "STAT",
    "slot": null,
    "position": [
     0.0,
-    12.8,
+    12.0,
     0.0
    ],
    "yaw": 0.0,
@@ -755,50 +863,120 @@
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/f14e2c57334eeea8",
-   "mesh": "ARGVsLampCage22",
+   "id": "velothi/f90240e05a3c2f11",
+   "mesh": "ARGVsTidePanel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.32,
+    15.46,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/1b92ef641291f0fc",
+   "mesh": "ARGVsTidePanel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.32,
+    15.46,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/5e685c9aec88de58",
+   "mesh": "ARGVsSaltRuby0",
    "type": "STAT",
    "slot": null,
    "position": [
     0.0,
-    2.2,
-    5.93
+    4.5,
+    5.31
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/e40c91c6f2ffddc6",
-   "mesh": "ARGVsLampCage22",
+   "id": "velothi/9b74599096087860",
+   "mesh": "ARGVsSaltRuby1",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.32,
-    6.9,
-    5.33
+    -1.74,
+    6.0,
+    5.06
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/ed2fbad50498a11b",
-   "mesh": "ARGVsLampCage22",
+   "id": "velothi/395641f910186020",
+   "mesh": "ARGVsSaltRuby2",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.32,
-    9.8,
-    5.33
+    1.74,
+    6.0,
+    5.06
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/BarredHall"
   },
   {
-   "id": "velothi/e2ce0fe1760b4d32",
-   "mesh": "ARGVsLampCage22",
+   "id": "velothi/fcb82d8576a499e7",
+   "mesh": "ARGVsSaltRuby3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    9.0,
+    5.31
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/d733779907498fca",
+   "mesh": "ARGVsSaltRuby4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.13,
+    10.5,
+    4.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/a5e0a1951fa2cc97",
+   "mesh": "ARGVsSaltRuby5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.13,
+    10.5,
+    4.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/152634b0b1de3791",
+   "mesh": "ARGVsSaltRuby6",
    "type": "STAT",
    "slot": null,
    "position": [

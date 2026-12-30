@@ -1,0 +1,174 @@
+{
+ "study_sha": "f6672d18f6115021ecf24ccaf49af4d1153570b08700f9ff7931b0baaa9e455d",
+ "renders": [
+  "large-high-doors-5.jpg",
+  "large-high-doors-6.jpg"
+ ],
+ "renders_sha": [
+  "ad9c80874e54ac778f3daeb0c11dcdf419e8a0551af711b4410b91d628274385",
+  "acb3aa089c3a7f41649f1150831186a8bc4ec62eb17be07b40ac5e63cc39a30f"
+ ],
+ "whole": {
+  "verdict": "short",
+  "says": "The study makes the stepped block and the high doors it serves legible together. Ours shows a narrow stair between two dominant façades. The landings turn away, the camp scatters over bare paving and repeated flat banners dominate the doors."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Horned tiered crown with wall plants, deep round cavity and hanging lamp",
+   "ours": [
+    1.4,
+    0,
+    3.7,
+    3.6
+   ],
+   "render": 1,
+   "says": "The study gives the lamp a deep hollow with a visible chain and growth on the ribs. Our upper recess ends at a small glazed window partly hidden by a banner.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Layered tapering crowns, one broken, with hooked ribs",
+   "ours": [
+    5.5,
+    1.4,
+    7,
+    3.4
+   ],
+   "render": 1,
+   "says": "Our hooked corners and scallops stand clear, but the study has deeper stepped courses, segmented horn surfaces and weathered, broken edges.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Forest canopy against sun and mist above a distant horned roof",
+   "ours": [
+    6.6,
+    1.2,
+    9.6,
+    3.9
+   ],
+   "render": 1,
+   "says": "The comparison here is chiefly distant trees, sky and haze. The study has denser far foliage. Roof detail is assessed separately.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "A4",
+   "shows": "Flanking horns and recessed red pendant, silk gathered at the horn",
+   "ours": [
+    5.5,
+    1.4,
+    7,
+    4
+   ],
+   "render": 1,
+   "says": "The study gathers silk around a projecting horn and suspends a lamp inside the hollow. Our silk starts flat across a lower window and the upper grille has little depth.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "Two windblown perforated silk tails under embossed double doors and twin lamps",
+   "ours": [
+    0,
+    0,
+    2.6,
+    6.4
+   ],
+   "render": 2,
+   "says": "The study has holes through the silk, deep folds from point ties and tails lifting apart. Our straight hanging sheet ends in clean triangular cuts.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "Sagging bridge with lashings, projecting crosspieces and loose ropes under high doors",
+   "ours": [
+    0,
+    0,
+    5.4,
+    5.1
+   ],
+   "render": 2,
+   "says": "The study shows individual plank ends, underside crosspieces, frequent ties and slack rope ends. Ours reads as a continuous beam with widely spaced uprights.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "Stairhead and rope bridge rising to doors with lights on each jamb",
+   "ours": [
+    4.8,
+    1,
+    9.6,
+    6.4
+   ],
+   "render": 2,
+   "says": "The study carries ropes below the deck, with a second rail and a heavy stepped shoulder at the landing. Ours has a thin lone rail each side and a bare abrupt stairhead.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Patinated green double doors with raised fans and rings, projecting sill, lamp brackets and silk",
+   "ours": [
+    0,
+    0,
+    1.6,
+    2.5
+   ],
+   "render": 2,
+   "says": "Our carved arch has detail but the pale radial door and single boss lack the study’s patinated relief, projecting ring hardware and flanking lamp brackets.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Layers of reeds, broad leaves and trailing growth up the tower foot",
+   "ours": [
+    0,
+    6,
+    2.8,
+    9.8
+   ],
+   "render": 1,
+   "says": "The study layers different leaf widths and carries growth up masonry seams. Our repeated fern fronds sit above scattered tufts with bare sand between.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Wide tiered dismounting block with shell bosses, moss and rutted verge",
+   "ours": [
+    3.8,
+    5,
+    5.9,
+    8.4
+   ],
+   "render": 1,
+   "says": "The study’s broad terraces extend well beyond the stair with shell bosses at the turns and growth along worn ledges. Our tiers hug the stairs and their bare edges merge into one steep wedge.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Chipped stairs with grass at the edges, wheel tracks, baggage and pot over fire",
+   "ours": [
+    3.7,
+    5.4,
+    6.1,
+    8.7
+   ],
+   "render": 1,
+   "says": "The study has uneven eroded treads and dense overlapping baggage around the fire. Ours has regular straight borders, bare paving and widely separated boxes.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Shell saddle on trestle, stirrups, loose cloth, buckled roll and stacked crates",
+   "ours": [
+    3.3,
+    6.8,
+    5.6,
+    8.3
+   ],
+   "render": 1,
+   "says": "The study groups a shell saddle, trestle, hanging straps and rolled bedding around the crates. Our camp shows no comparable harness silhouette or layered gear among the jars and barrels.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "a406606e859737540183426c7974703cf5a4d950eb3e0d65c042a53e0273d9e7"
+}

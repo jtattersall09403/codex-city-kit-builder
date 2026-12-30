@@ -1,0 +1,185 @@
+{
+ "leave": "Keep three sleeping places here. The fourth belongs over the calves. Leave out the open windows in the hide.",
+ "study_sha": "d888eb3e27102b879e68edf0fe32da420e0979bd423b052a8a65f765c01ae806",
+ "renders": [
+  "large-netch-farm-1.jpg"
+ ],
+ "renders_sha": [
+  "df48dd63b181f801d348a50b84d3987b698cd04dfc4ab5cfa1613815a87e6d4f"
+ ],
+ "whole": {
+  "says": "The study has distinct textures and shaped edges across furniture, textiles and hearth. Our repeated plank furniture, bare work surfaces and sparse floor coverings lose this detail across the lower half.",
+  "score": 51
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Chain-hung red glass lantern with fluted cage, brass finials and side chains",
+   "ours": [
+    3.2,
+    1,
+    4.6,
+    4.3
+   ],
+   "render": 1,
+   "there": "A faceted red pendant in a dark cage on a thin cord.",
+   "says": "The study has linked suspension, layered metal fittings and highlights within the glass. Our panes glow uniformly.",
+   "score": 54
+  },
+  {
+   "square": "A2",
+   "shows": "Luminous fibrous hide panels lashed to bowed timber ribs with separate loops at the seams",
+   "ours": [
+    1.5,
+    0,
+    4,
+    3
+   ],
+   "render": 1,
+   "there": "Bow ribs with bands against mottled hide with dark patch seams.",
+   "says": "The study gives the hide a fibrous grain and the stitches raised loops. Ours has smooth panels with thin contour lines.",
+   "score": 73
+  },
+  {
+   "square": "A3",
+   "shows": "Upper dome with bound radial ribs, stitched panel edges and an inset metal crown",
+   "ours": [
+    4,
+    0,
+    6.5,
+    2.8
+   ],
+   "render": 1,
+   "there": "Ribs crossing a narrow hoop with identical collars at the joints.",
+   "says": "The study gives each binding separate turns and a deep ornamented hoop. Our upper joints look stamped out alike.",
+   "score": 68
+  },
+  {
+   "square": "A4",
+   "shows": "Curved rib bound to the stitched edge of the hide above a deep stone sill",
+   "ours": [
+    6.8,
+    1.5,
+    8.6,
+    5.6
+   ],
+   "render": 1,
+   "there": "Curved side timber with ridged collars and a narrow footing above the wall.",
+   "says": "The study shows how panel edges pull against individual ties. Our seams wander past the rib without visible attachments.",
+   "score": 71
+  },
+  {
+   "square": "B1",
+   "shows": "Dining table with a glazed ewer and individual bowls of food on a striped runner",
+   "ours": [
+    0,
+    5.1,
+    1.9,
+    7.6
+   ],
+   "render": 1,
+   "there": "Bare plank top with angular cups, empty bowls and an unadorned jug.",
+   "says": "The study has more distinct vessel rims, handles, glaze and visible food. Our dishes blend into the grain of the table.",
+   "score": 43
+  },
+  {
+   "square": "B2",
+   "shows": "Bentwood beds with plump pillows and draped patterned covers edged in fringe",
+   "ours": [
+    2.9,
+    5.1,
+    4.2,
+    6.9
+   ],
+   "render": 1,
+   "there": "Slat headboard, plain cushion and flat cover hanging over one side.",
+   "says": "The study has rounded rails, soft compression and a detailed woven hem. Our cover bends at a sharp angle and has little surface relief.",
+   "score": 52
+  },
+  {
+   "square": "B3",
+   "shows": "Steaming cauldron hanging by a chain over coals in a decorated stone fire ring",
+   "ours": [
+    3.8,
+    5.2,
+    5.6,
+    8.2
+   ],
+   "render": 1,
+   "there": "Dark pot on thin legs over bright flame in a shallow polygonal brazier.",
+   "says": "The study has separate coals, worked metal, a substantial rim and steaming contents. The bright centre of ours obscures the fuel.",
+   "score": 49
+  },
+  {
+   "square": "B4",
+   "shows": "Loom with striped work, spindles, baskets of fibre and a shelf of small wares",
+   "ours": [
+    7.4,
+    3.5,
+    10,
+    7.5
+   ],
+   "render": 1,
+   "there": "Upright loom with separate warp threads and a flat tan strip beside mostly empty shelves.",
+   "says": "The study has visible rollers, patterned weft, winding gear and fibre supplies. Our station lacks the tools and work in progress.",
+   "score": 48
+  },
+  {
+   "square": "C1",
+   "shows": "Dining table base with a flared leg and a hanging fringed runner",
+   "ours": [
+    0,
+    6.8,
+    1.6,
+    10
+   ],
+   "render": 1,
+   "there": "Square timber leg with a thin stretcher below a plank top.",
+   "says": "The study gives the leg shaped transitions, rounded wear and a textile edge. Our bare boards meet abruptly.",
+   "score": 39
+  },
+  {
+   "square": "C2",
+   "shows": "Left end of patterned rug beside a bound mat, fine woven surfaces and rolled edges",
+   "ours": [
+    2.5,
+    8.5,
+    4.6,
+    10
+   ],
+   "render": 1,
+   "there": "Sharp rug corner with a wide flat stripe against tiles.",
+   "says": "The study has a thick bound edge and interwoven strands of different gauges. Our edge has no visible thickness.",
+   "score": 34
+  },
+  {
+   "square": "C3",
+   "shows": "Right end of the rug with curling dark motif, narrow borders and adjoining straw mat",
+   "ours": [
+    4.3,
+    8.6,
+    6.4,
+    10
+   ],
+   "render": 1,
+   "there": "Faint grid across a red field with two diamonds and a band.",
+   "says": "The study carries woven variation, worn markings and several widths of stitching through the border. Our pattern looks printed on a plane.",
+   "score": 36
+  },
+  {
+   "square": "C4",
+   "shows": "Worktable with stitched fabric draped over the edge and tightly woven storage beneath",
+   "ours": [
+    8.1,
+    7,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Bare planks holding two low vessels, with open space beneath.",
+   "says": "The study has storage with layered wicker rims, lids and folded fabric with visible repairs. Our table has little beyond wood grain.",
+   "score": 28
+  }
+ ],
+ "whole_sha": "71c981129e99fa56c657316f14c7d185bc3cb4a6f082e29a3cd1b436c0ee4fc1"
+}

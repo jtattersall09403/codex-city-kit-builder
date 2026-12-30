@@ -45,13 +45,13 @@ SPACES = {
                         ["driver-urn urns-low-goods urns-high-goods"]),
         "pantry": group("Keep provisions below the pay slips. Stand the heavy vessels together at the stair foot.",
                         ["low-low-goods low-high-goods"], ["k-jar", "k-basket", "k-urn", "k-sack", "k-crate"], (2, 5)),
-        "sleep": group("Keep the previous family's boots paired on the low board. Give the new occupant the bed and a lock.",
+        "sleep": group("Keep the previous family’s boots beside the child’s story on the short shelf. Give the new occupant the bed and a lock.",
                        ["bed chest shelf b-west"], ["night night-top", "rug2", "b-basket", "b-jar"], (1, 4)),
         "stitching": group("Put the strap oil beside the spare buckles where the light reaches the needle.",
                            ["stitching strap-oil"], ["remnants"], (0, 1)),
     }),
     "HarnessHall": ("rooms", {"metal": "rubbed bronze", "cloth": "greyed red", "hide": "smoke brown", "inlay": "garnet"}, {
-        "tally": group("Keep a clear view of the stair from the desk. The books go above the meal.",
+        "tally": group("Keep a clear view of the stair from the desk. Keep The Apprentice’s Assistant above the meal.",
                        ["desk desk-top desk-chair", "cap-b-low-goods cap-b-high-goods"],
                        ["cap-rug", "cap-table cap-table-top cap-chair", "cap-urn", "cap-jar"], (1, 4)),
         "drove": group("Keep feed below the charts, in the same recess as the horn. Box the reins dry.",
@@ -98,7 +98,7 @@ SPACES = {
     "SecondTomb": ("rooms", {"shell": "pearl grey", "weave": "faded madder", "glass": "sea blue", "metal": "old gold"}, {
         "navigator": group("Lay the horn between two bowls on the altar. Line the opposite wall with the three oarsmen.",
                            ["port-goods horn-goods starboard-goods"], ["oar-0 oar-1 oar-2"], (0, 1)),
-        "family": group("Put the father’s horn above his cup. Give the sons books and shells, one son on each floor.",
+        "family": group("Put the father’s horn above his cup. Give each son a shell. Leave The Wispmother upstairs with the elder.",
                         [burial("father")], [burial("son"), burial("sister"), burial("son2")], (1, 3)),
         "charts": group("Keep the captain’s seal above the tide line. Spread the woven coast before the boxes.",
                         ["heirloom"], ["box", "rug"], (1, 2)),
@@ -116,7 +116,7 @@ SPACES = {
     "BarredHall": ("rooms", {"stone":"salt white", "glass":"blood red", "water":"deep teal"}, {
         "offerings": group("Keep urn and bowl above the wet line. Only heavy things are left on the drowned shelf.",
                            ["urn-0w bowl-0w-goods tide-0w"],
-                           [f"urn-{k} bowl-{k}-goods tide-{k}" for k in ("0e","2w","2e","3e")], (2,4)),
+                           [f"urn-{k} bowl-{k}-goods tide-{k}" for k in ("0e","1w","1e","2w","2e","3w","3e")], (2,7)),
         "salvage": group("The heavy box has sunk. The broken offerings lie against the opposite wall.",
                          ["heirloom"], ["lost lost2"], (0,1)),
     }),
@@ -217,6 +217,8 @@ def collect(name, folder, palette, groups, pieces, items):
             row["at"], row["side"] = put["at"], put["side"]
         elif "on" in put:
             row["on"] = put["on"]
+            if "board" in put:
+                row["board"] = put["board"]
             if row["on"] in reserves:
                 row["extent"] = reserves[row["on"]]["extent"]
         else:

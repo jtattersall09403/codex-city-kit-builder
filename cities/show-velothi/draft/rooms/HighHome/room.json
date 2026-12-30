@@ -663,6 +663,20 @@
    "section": "velothi/HighHome"
   },
   {
+   "id": "velothi/ca94cae6b9cd4e8a",
+   "mesh": "ARGVsDriverRings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -2.9,
+    1.54
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
    "id": "velothi/79ab4001c504f5ba",
    "mesh": "ARGVsLampCage15",
    "type": "STAT",

@@ -140,3 +140,30 @@ def breach(seed=1):
     knot([1.19, .64, .49], [.86, -.38, .63], .148)
     knot([-.05, .21, 1.23], [.4, .97, .2], .244)
     return m
+
+
+def curtain(r=7., h=6., seed=14):
+    """The split feeds a fan of long roots over the lintel and around the foot of the shell."""
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    leader=np.array([(3.4,.1,5.51,.24),(5.63,-.02,4.89,.37),(6.42,-.53,4.19,.33),
+        (7.14,-.72,3.42,.28),(7.35,-.38,2.75,.33),(7.41,-.69,2.01,.24),
+        (7.53,-1.2,1.4,.21),(7.37,-1.91,1.18,.20),(7.11,-2.53,.81,.18),
+        (6.81,-3.49,.35,.14),(6.2,-4.1,-.11,.13),(5.53,-4.63,-.53,.08)])
+    for i in range(7):
+        path=leader.copy()
+        if i:
+            t=np.linspace(0,7,len(path))
+            path[:,0]+=.17*np.cos(t*1.94+i)+.14
+            path[:,1]+=.28*np.sin(t*1.74+i)+(.16 if i%2 else -.13)
+            path[:,2]+=.21*np.cos(t*2.6+i)
+            path[:,3]*=rng.uniform(.18,.47)
+        _limb(m,rng,path*[r/7,r/7,h/6,min(r/7,h/6)],7,3)
+    for i in range(11):
+        a=rng.uniform(.13,.43)
+        z=rng.uniform(.46,1.43)
+        path=np.array([(7.18,-.42,3.33,.11),(7.41,-a,2.28,.086),
+                       (7.44+a,-.38+i*.045,z,.063),(7.72,-a,z-.53,.044),
+                       (7.63,-a-.03,-.43,.027),(7.31,-a,-1.13,.018)])
+        _limb(m,rng,path*[r/7,r/7,h/6,1],5,2)
+    return m

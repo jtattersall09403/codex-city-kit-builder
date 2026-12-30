@@ -9,6 +9,8 @@ import vs_wall as W
 import vs_hall as H
 import vs_set as V
 import vs_root as R
+import vs_green as G
+import vs_mound as D
 from founders import founders
 
 s=Site("ash-street", CENTRE["ash"])
@@ -19,9 +21,27 @@ z=1.38
 def east():
     s.put("SplitDome",lambda:V.part(B.shell,r=7.,h=6.,crack=0.,colours={S.WALL:(.72,.87,.65)}),0,0,0,5.45)
     s.put("SplitRoot",R.crown,0,0,0,5.45)
+    s.put("SplitMantle",D.drum,0,0,0,5.45)
+    s.put("RootCurtain",R.curtain,0,0,0,5.45)
+    s.put("AshThroat",lambda:D.spill(5.88),7.38,-.24,0,z)
+    for j,a in enumerate((-.96,-.39,.39,.96)):
+        def radial(r):
+            return r*math.cos(a),r*math.sin(a)
+        s.put("KeeperHood",D.light_house,*radial(7.66),a+P/2,7.12)
+        s.lamp("crown-"+str(j),"cage",*radial(7.44),8.94,a,drop=1.1,light=False,
+               colour=(1.,.21,.12),why="sealed votive glass in the upper drum")
+    for j,(r0,h) in enumerate(((7.54,6.50),(7.24,6.91),(7.14,7.75),(6.88,8.9),(6.26,9.73))):
+        for i,a in enumerate(np.linspace(-1.46,1.46,13)):
+            a+=.038*math.sin(j*8+i)
+            if abs(a)<.12 or j in (2,3) and min(abs(abs(a)-q) for q in (.39,.96))<.13:
+                continue
+            v=(i+3*j)%6
+            s.put("MoundMoss"+str(v),lambda v=v:G.fringe(1.13+.105*v,.42+.112*v,87+v),
+                  *radial(r0-.065),a+P/2,h)
     s.put("ShipGate",lambda:B.front(3.56,4.05,mark="ship"),7.55,-2.15,P/2,z)
+    s.put("Crossing",D.crossing,7.69,-2.15,P/2,z+3.03)
     s.put("Fresh",lambda:B.niche(3.5,4.12),7.55,1.67,P/2,z)
-    s.put("FreshSilk",lambda:M.banner(.72,2.25,torn=True),7.78,2.87,P/2,z+3.32)
+    s.put("FreshSilk",lambda:M.banner(.83,2.46,torn=True,frayed=True),7.78,2.87,P/2,z+3.32)
     s.put("OfferingBowl",lambda:M.bowl(.43,.75),7.19,1.67,0,z+.82)
     s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl")
     s.door("velothi/mound","AshWalk",7.16,-2.15,z,P/2,says="the ship door",out=1.6)
@@ -43,6 +63,10 @@ def east():
             if reverse:
                 top=[(7.1-x,h) for x,h in reversed(top)]
             return W.run(7.1,4.56,thick=1.12,top=top,coping=True)
+        for k,(xx,h) in enumerate(((.54,4.56),(1.58,3.9),(2.93,2.89),(4.52,1.91),(6.06,.86))):
+            v=(k+2*i)%6
+            s.put("MoundMoss"+str(v),lambda v=v:G.fringe(1.13+.105*v,.42+.112*v,87+v),
+                  7.3+xx,-yy+.55*side,P if side==1 else 0,h+1.03)
         s.put(f"MoundCheek{i}",cheek,7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put("MoundFall"+str(i),lambda i=i:W.fall(.9,9,10+i),13.16,-yy*.84,.83*i,z-.09)
     for i,(x,y) in enumerate([(-6,5),(4,-7)]):
@@ -91,7 +115,7 @@ def ash_floor():
         bed=1.15*np.clip((15.-y)/11,0,1)
         bank=np.exp(-((abs(x)-2.7)/1.12)**2)
         foot=np.clip((y-3.8)/2,0,1)*np.clip((14.6-y)/2,0,1)
-        return bed+foot*(.11*np.cos(y*1.8+x)*bank+.38*bank+.06*S.noise2(x,y,62)+.045*np.sin(4*x+y*.7))
+        return bed+foot*(.22*np.cos(y*1.8+x)*bank+.74*bank+.17*np.cos(x*3.4-y*2.4)+.065*np.sin(x*8+y*2)+.06*S.noise2(x,y,62)+.045*np.sin(4*x+y*.7))
     def grey(x,y):
         mud=np.clip((y-6.+np.sin(x*1.7))/7.,0,1)[...,None]
         return (1-mud)*[.96,.96,1.]+mud*[.34,.27,.21]
@@ -104,16 +128,20 @@ def street():
                 gives=[dict(kind="treasure",what="funeral beakers and bonemold",new=False,at=["robbery"])]),
            ambient=(.21,.235,.24))
     r.water=.44
-    r.hall("street","pp pp ww bp uu ta uu pp",9.,None,None,seed=27)
+    r.hall("street","gg gg ww bg uu ta uu pp",9.,None,None,seed=27)
     r.put("AshEnd",lambda:H.end(9.,"door",with_rib=False),0,0,0,1.15)
     r.put("OldEnd",lambda:H.end(9.,"door"),0,24,P,.68)
     r.put("ShipSill",lambda:W.stair(2.54,4,.17,.37,cheeks=False),0,21.22)
     r.put("OldLanding",lambda:W.paving([(-1.3,22.68),(1.3,22.68),(1.3,24.55),(-1.3,24.55)],.68,kerb=False,thick=.8,gone=0),0,0)
     r.put("OldFace",lambda:B.front(3.5,4.56,door=False,mark="ship"),0,23.91,0,.68)
+    r.put("Crossing",D.crossing,0,23.79,0,3.71)
     r.door("velothi/mound/in",0,-.41,1.15,P,"to the mound","velothi/mound")
     r.door("velothi/founders",0,24.4,.68,0,"down to the first graves","velothi/founders/in",kind="inside")
     r.put("AshStreet",ash_floor,big=True)
     r.put("BankRoot",R.breach,-4.04,10.5,0,.58)
+    for j,(side,along) in enumerate([(-1,1.5),(1,1.5),(-1,4.5),(1,4.5),(1,10.5),(-1,10.5)]):
+        r.put("MoundMoss"+str(j),lambda j=j:G.fringe(1.13+.105*j,.42+.112*j,87+j),
+              side*4.41,along,-side*P/2,2.89 if j!=5 else 2.21)
     r.day("breach",-3.92,10.5,1.9,reach=4.6,strength=.93,colour=(.50,1.,.63))
     for i,(x,y,drop) in enumerate([(-1.1,2.8,2.1),(1.4,4.7,1.7),(.15,6.2,2.4),(-1.23,8,1.6),
                                     (.7,11.7,2.6),(1.6,14.6,2.),(-1.55,16.35,2.55),(-.6,19.2,1.8),(.85,21.5,2.8)]):

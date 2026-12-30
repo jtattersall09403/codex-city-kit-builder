@@ -1100,6 +1100,20 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/c4c12fe74555cc6f",
+   "mesh": "ARGVsCrossing",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    23.79,
+    3.71
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/06dded34b735884b",
    "mesh": "ARGVsLeaf",
    "type": "DOOR",

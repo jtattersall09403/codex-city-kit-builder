@@ -1527,6 +1527,230 @@
    "section": "velothi/HarnessHall"
   },
   {
+   "id": "velothi/46215e00bc009407",
+   "mesh": "ARGVsCaptainCrescent",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.8,
+    -25.7,
+    3.08
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/6c620e7a9eeba8c2",
+   "mesh": "ARGVsDriverCrown",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.43,
+    -9.2,
+    3.06
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/cd0bbb6c079db6e1",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -6.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/cbffb11467b3656a",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -15.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/7c833a9ebf29f475",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -21.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/c5d07f31ec6bb14a",
+   "mesh": "ARGVsDriverMemorial",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.05,
+    -24.2,
+    0.48
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/612be03d4af0fbc8",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -7.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/7b38426b89396e91",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -7.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/4a237479a3813aa9",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -10.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/397a88f71055b0a2",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -10.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/1912456a12986975",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -16.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/ec9c92bb1df10380",
+   "mesh": "ARGVsDriverPier1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -16.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/a366a0db4a678b37",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -19.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/b8fda6b08fa4cc2f",
+   "mesh": "ARGVsDriverPier2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -19.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/9847f8b9bb1a982e",
+   "mesh": "ARGVsDriverPier0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.33,
+    -22.7,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/878d64c92b39bc42",
+   "mesh": "ARGVsDriverPier0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.73,
+    -22.7,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
    "id": "velothi/e0978a78ebb3df8e",
    "mesh": "ARGVsStrider0",
    "type": "STAT",

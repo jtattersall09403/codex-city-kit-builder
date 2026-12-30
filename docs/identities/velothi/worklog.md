@@ -207,3 +207,15 @@ Read the 16 revised views and paired the gate and the well with their studies ag
 The reader cleared all twelve revised pictures in the second sitting. Keep the angular slack at the end of each thread. At this scale the finest loose ends still break into individual pixels. Keep the larger turn between the three gates for Virtluush even though it hides the third gate until one is well inside.
 
 The complete set covers all 51 rows. Checks on the kit and explorer passed 88 tests. The export inventory is 353 near models, 98 distant models and 28 sheet files, all from this kit. The four selected examples stay on the review page. The silk courts are the additional example for anyone building a shrine.
+
+## Reopened after the lead’s review
+
+My earlier equality calls were too generous. Reset the fifteen identified by the lead to short. The two closest rooms also need a whole and twelve-square independent reading before their verdicts count. Use a local 2560 by 1440 capture of the shared explorer with its original lens and camera data. Keep the viewer unchanged. Take HighHome and HarnessHall first, then the mound and flooded hall as the first pair of deeper corrections. The plan, doors and inventory stand. Use real titles from the measured book catalogue in place of generic reading matter.
+
+## Second reading, 30 December
+
+The lead's correction on main at 7e6f2563 changes the test to 95 percent both overall and averaged across matched details. Keep the existing room plans. Send new captures back to fresh readers to score, including the two rooms that were closest. Earlier word-only readings are useful lists of faults, not passes.
+
+The first readers kept finding small near objects without depth. A new cast leaf has studs at its web junctions, raised strapwork and a larger pull. Chased bowls and pierced upright star pendants replace plain rims and solid spikes. In the two drivers' rooms deepen the carving, give the rack its fittings and set the timber grip on the stair. Place a different measured book by title in each of five rooms because the owner's new rule calls for individual usable copies. Keep the viewer's plain book representation.
+
+The well coping and urn tiers in BarredHall robbed the heirloom chest of its lid clearance. Moving it toward the aisle alone put the user's feet against the well. Moving it to (2.41, 7.12) cleared both tests. On the mound, separate the knocked courses and hang growth off their edges, put the votive lights in hoods, carry the ash between the two openings and work the crossing in bronze. Carry that relief down to the end of AshWalk. Set raised ring plates into the ends of the low tombs where a visitor can see them and let the ash rise against their sides.

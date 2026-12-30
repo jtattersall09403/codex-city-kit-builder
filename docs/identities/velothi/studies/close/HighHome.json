@@ -1,0 +1,172 @@
+{
+ "study_sha": "a1540a39a2f28653c22663e4b17600c25e0b7fb356cb28ff36260307b81c45f5",
+ "renders": [
+  "large-high-doors-1.jpg"
+ ],
+ "renders_sha": [
+  "8e9f2f9f2241a1631b4d807e518d878e39df7aab922d7e42eeecb3cbedd17ff2"
+ ],
+ "whole": {
+  "says": "The study has a lived-in writing and supper table, carved recesses and solid bronze hardware. Our repeated mugs, angular mouldings and broken ring silhouettes lose that detail.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Jointed stair trim, tread ends, fan over recess.",
+   "ours": [
+    0.0,
+    0.0,
+    2.5,
+    3.33
+   ],
+   "render": 1,
+   "says": "The study has a raised fan over the niche. Ours has a bare angular joint.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Wood joists above multi-course cornice, rough blocks and carved doorway crown.",
+   "ours": [
+    2.5,
+    0.0,
+    5.0,
+    3.33
+   ],
+   "render": 1,
+   "says": "The study has pitted block faces and a carved crown. Ours has broad streaks and thin lines at the crown.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Linked chain, capped lantern with patterned red panes and dark leadwork, corner pier.",
+   "ours": [
+    5.0,
+    0.0,
+    7.5,
+    3.33
+   ],
+   "render": 1,
+   "says": "Our lantern lacks the fine red glass pattern, diagonal leading and stepped metal cap of the study.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "Scored stone, ribbed cornice and two rows of curls on window rim.",
+   "ours": [
+    7.5,
+    0.0,
+    10.0,
+    3.33
+   ],
+   "render": 1,
+   "says": "Our window rim bends in straight segments that pinch the curls along the inner edge. The study carries both rows evenly around the curve.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "Worn stair rail and projecting treads against deep braided niche.",
+   "ours": [
+    0.0,
+    3.33,
+    2.5,
+    6.67
+   ],
+   "render": 1,
+   "says": "Our stair rail has smooth bands where the study shows nicks, grain and fine worn edges.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "Interlaced door surround, bronze spokes with small studs and raised boss.",
+   "ours": [
+    2.5,
+    3.33,
+    5.0,
+    6.67
+   ],
+   "render": 1,
+   "says": "Our door surround reads as pale web outlines. The study has deep dark relief, a rounded boss and studded bronze straps.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "Ring pull and arched niche behind slat chair, striped quills in tall pot, cup and filled bowl.",
+   "ours": [
+    5.0,
+    3.33,
+    7.5,
+    6.67
+   ],
+   "render": 1,
+   "says": "Our repeated mugs omit the tall pot of striped quills, loose writing tools and filled bowl. The niche above lacks its carved crest.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Two dark metal rings and pointed fittings next to scrolled window reveal.",
+   "ours": [
+    7.5,
+    3.33,
+    10.0,
+    6.67
+   ],
+   "render": 1,
+   "says": "Our wall rings appear as thin broken arcs against pale pegs. The study shows two complete thick bronze loops with collars.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Lower stair rail with seams and sheen, fan carved into base of niche.",
+   "ours": [
+    0.0,
+    6.67,
+    2.5,
+    10.0
+   ],
+   "render": 1,
+   "says": "Our plain niche base lacks the carved fan and the lower rail loses its scuffed surface.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Clasped chest, worn flagstones and rug fringe.",
+   "ours": [
+    2.5,
+    6.67,
+    5.0,
+    10.0
+   ],
+   "render": 1,
+   "says": "Our chest lacks a visible clasp and lid straps. The study also has a frayed rug edge and finer scratches on the floor.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Loose feather and scraps, plate, worn table rim and splayed feet over woven rug.",
+   "ours": [
+    5.0,
+    6.67,
+    7.5,
+    10.0
+   ],
+   "render": 1,
+   "says": "Our table loses the loose feather, scraps and plated food. The feet have square edges and the rug lacks the dense weave.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Slatted chair with rounded edges, seat plank seams and figured grain by sill.",
+   "ours": [
+    7.5,
+    6.67,
+    10.0,
+    10.0
+   ],
+   "render": 1,
+   "says": "Our chair seat reads as one blurred slab. The study shows individual boards with worn rounded ends.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "1c81a2e8d6892d22481b4fbe824035cbd68ef97c19c5e3dd547907b2a56e59fe"
+}

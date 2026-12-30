@@ -3,6 +3,7 @@ import math
 
 from place import M, Room
 import vs_hall as H
+import vs_mound as D
 
 
 def founders(s):
@@ -30,6 +31,8 @@ def founders(s):
               (i-3)*.424, 3.18, 0., .58)
 
     r.put("DralasTable", lambda: M.slab(2.76, 1.32, .71), 0., 0.)
+    r.put("CrossingInlay", D.tide_ring, 0., 0.)
+    r.put("TableShip", D.plinth, 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
     r.put("DralasFringe", lambda: M.banner(.75, .56), 0., -.58, 0., .61)
     for key, x in (("west-cup", -.91), ("east-cup", .91)):
@@ -42,10 +45,10 @@ def founders(s):
     bequests = (
         ("shipwright", "hammer|chisel|old velothi scrap|wax", "his tools and the last of the ship’s bronze"),
         ("pilot", "chart|horn|beaker|shell", "her horn and the chart of the southern passage"),
-        ("scribe", "book|ink|pen|certificate|beaker", "the hand that wrote the names"),
+        ("scribe", "ink|pen|certificate|beaker|Skyrim.esm:0ED04F", "The Third Era Timeline beside the ink the scribe used to record the years"),
         ("guard", "chitin plate|leather strips|iron dagger|wax", "the guard’s knife and the ties of her armour"),
         ("healer", "nightshade|glazed pot|ash salts|beaker", "his medicines in a glazed pot"),
-        ("child", "doll|shell|book|apple", "a shell and a doll that came all the way from home"),
+        ("child", "doll|shell|tern feathers|apple", "a shell and a doll that came all the way from home"),
     )
     # The two local stone cases are .44 x .69 and .38 x .86. Keep each
     # beside its own beaker, with the smaller ones pulled towards the lip.

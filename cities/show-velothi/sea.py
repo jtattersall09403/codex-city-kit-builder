@@ -98,8 +98,16 @@ def offerings(r, key, x, y, z, angle, sign=1):
     r.stand(key+"-urn","woven urn",x,y+sign*.52,angle,why="the ashes of a member of the household",z=z+.28)
     r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade","household",
           "the offering left beside the sealed urn","the family","some")
-    high="bowl|horn|chitin plate|old velothi scrap|ewer" if sign>0 else "beaker|book|nightshade|bowl|shell"
-    r.top(key+"-crown",x,y,z+1.46,angle,(1.85,.8,.72),high,"household","burial gifts of the household","the family","full")
+    high="bowl|horn|chitin plate|old velothi scrap|ewer" if sign>0 else "beaker|ash salts|nightshade|bowl|shell"
+    why="burial gifts of the household"
+    if key=="pilot":
+        high="beaker|nightshade|bowl|shell|Skyrim.esm:0FF227"
+        why="Atlas of Dragons, the pilot’s guide to the places she kept clear of"
+    elif key=="son2":
+        high="beaker|nightshade|bowl|shell|Skyrim.esm:083B3B"
+        why="The Wispmother, the elder son’s story of strange lights over the water"
+    r.top(key+"-crown",x,y,z+1.46,angle,(1.85,.8,.72),high,"household",why,"the family",
+          "some" if key in ("pilot","son2") else "full")
 
 
 def first():
@@ -172,30 +180,47 @@ def barred():
     r=tomb("BarredHall","The barred hall","the flooded lower graves of the last three lords","the tide keeper’s ring")
     r.water=.43
     r.ambient=(.025,.15,.245)
-    r.hall("tide","uu pp uu gu",7.4,"door","bars",seed=14)
+    import vs_tide as D
+    r.zone("tide",(-3.7,0,0),(3.7,12,3))
+    r.put("TideArrival",lambda:H.end(7.4,"door",with_rib=False))
     r.door("velothi/sea-2/in",0,-.43,0,P,"up to the last bridge","velothi/sea-2")
-    for i,(key,x,y,a,h) in enumerate(r.refs):
-        if key.startswith("Bay") and y==3.:
-            r.refs[i]=("TideShaft",x,y,a,h)
-    from place import PIECES
-    PIECES["TideShaft"]=V.tide(lambda:H.well_bay(lip=.78,seed=45),-.43)
-    r.put("Grate",lambda:M.grille(2.4,3.5),0,12.37,P)
-    r.put("LastBay",lambda:H.bay(7.4,"pp",32),0,12.8)
+    for j in range(4):
+        def course(j=j):
+            m=D.bay(seed=14+j,floor=j!=1,split=j in (1,2))
+            return H.well_bay(lip=.78,seed=45,shell=m) if j==1 else m
+        r.put("TideShaft" if j==1 else f"TideArcade{j}",course,0,3*j,big=True)
+    r.put("TideWicket",D.grate,0,11.92)
+    r.put("LastBay",lambda:S.Mesh().add(H.bay(7.4,"pp",32),scale=(1,3.8/3,1)),0,12)
     r.put("LastWall",lambda:H.end(7.4,"altar",36),0,15.8,P)
     r.put("LastName",lambda:M.tablet(1.4,2.25),0,16.2)
-    for i,(x,y) in enumerate([(0,2.2),(-1.32,6.9),(1.32,9.8),(0,14.38)]):
-        r.lamp(f"grate-{i}","cage",x,y,5.33 if x else 5.93,drop=2.24)
-    r.day("sea",-3.52,10.5,1.9,colour=(.4,.85,1.))
-    for i,(k,side,y) in enumerate([("0w",-1,1.5),("0e",1,1.5),("2w",-1,7.5),("2e",1,7.5),("3e",1,10.5)]):
-        r.stand("urn-"+k,"dunmer urn",side*4.12,y-.38,side*P/2,why="the ashes of a lord above the tide",z=1.46)
-        r.top("bowl-"+k,4.12*side,y+.5,1.46,side*P/2,(.86,.75,.64),
-              "bowl|shell|nightshade" if i%2 else "bowl|beaker|coin","household","the offering above the water","the family","some")
-        r.goods("tide-"+k,"household","a few heavy things that the sea has not taken","old velothi ingot|chitin plate|bowl",amount="some",on="tide-"+k+"-low")
-    r.stand("heirloom","fine chest",2.84,5.23,P/2,"container","a keeper’s strongbox below the tide",contents="household",lock=2)
+    for i in (-1,1):
+        r.put("TidePanel",lambda:M.tablet(1.42,3.34,lean=.04),i*2.32,15.46)
+    for i,(x,y,h,drop) in enumerate([(0,4.5,5.31,2.05),(-1.74,6,5.06,2.16),(1.74,6,5.06,2.16),
+                                       (0,9,5.31,2.59),(-2.13,10.5,4.94,2.22),(2.13,10.5,4.94,2.22),
+                                       (0,14.38,5.93,2.89)]):
+        key=f"SaltRuby{i}"
+        r.put(key,lambda d=drop:D.pendant(d),x,y,0,h)
+        live=i in (0,1,3,6)
+        r.fire(f"grate-{i}","lantern",(x,y,h-drop),None,key,light=live,
+               colour=(1.,.31,.19),**({} if live else {"why":"the next chain lights this bay"}))
+    r.day("sea",3.46,5.83,3.21,colour=(.4,.85,1.))
+    for i in range(8):
+        side=1 if i%2 else -1
+        y=1.5+3*(i//2)
+        k=f"{i//2}{'e' if side>0 else 'w'}"
+        r.stand("urn-"+k,"dunmer urn",side*4.31,y-.51,side*P/2,why="the ashes below the bronze memorial",z=.08)
+        r.top("bowl-"+k,3.466*side,y+.605,1.772,side*P/2,(.47,.47,.53),
+              "apple|nightshade|coin" if i%2 else "apple|apple|gem ruby","household",
+              "fruit laid on the bronze dish of the memorial","the family","full")
+        r.top("tide-"+k+"-low",side*4.31,y+.5,.08,side*P/2,(1.,.85,.91))
+        r.goods("tide-"+k,"household","a few heavy things that the sea has not taken",
+                "old velothi ingot|chitin plate|bowl",amount="some",on="tide-"+k+"-low")
+    r.stand("heirloom","fine chest",2.41,7.12,P/2,"container","a keeper’s strongbox below the tide",contents="household",lock=2)
     r.stand("lost","tall jar",-2.93,5.12,-P/2,why="part of the collapsed burial")
     r.stand("lost2","woven urn",-2.85,4.06,-P/2,why="a weighted urn fallen from the ledge")
     r.free("pit","the coping shows the mouth of the deeper shaft, pass to either side","zone:tide")
-    r.views={"the lower water":((.04,.75,1.53),(0,9.75,1.55),17)}
+    r.views={"the lower water":((.04,.49,1.58),(0,9.75,1.79),17),
+             "the shelf of the lord":((1.48,2.38,1.75),(3.53,4.59,1.84),23)}
 
 
 barred()

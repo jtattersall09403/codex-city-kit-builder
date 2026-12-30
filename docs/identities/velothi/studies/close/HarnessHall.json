@@ -1,0 +1,172 @@
+{
+ "study_sha": "b3c38b66383fb7b6431ca3ff85fdc7f90cf480e0f0294d906bd48e9e2e291edd",
+ "renders": [
+  "large-high-doors-2.jpg"
+ ],
+ "renders_sha": [
+  "3e782969745cde13e97c5933c95019e1abf8f2061398bc95a1230ced7afce015"
+ ],
+ "whole": {
+  "verdict": "short",
+  "says": "The hard cut of the silt across the flags and the bare end wall flatten the aisle. The harness blends into the rack."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Pointed red niches with carved floral tablets and double rims beneath the vault",
+   "ours": [
+    0,
+    0,
+    2.8,
+    4.6
+   ],
+   "render": 1,
+   "says": "The study has inset floral reliefs in double pointed frames. Ours has bare masonry and a low shelf arch.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Chain-hung red lantern with streaked panes, suspension straps and ceiling rings",
+   "ours": [
+    2.9,
+    0,
+    5,
+    4
+   ],
+   "render": 1,
+   "says": "The study has streaked glass and a stepped lantern cap. Our panes are plain and the cap disappears.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Stepped ribs curving around the vaulted ceiling with individual block joints",
+   "ours": [
+    4.7,
+    0,
+    7,
+    3.7
+   ],
+   "render": 1,
+   "says": "Our layered ribs and individual worn vault blocks carry comparable relief through the hall.",
+   "verdict": "equal"
+  },
+  {
+   "square": "A4",
+   "shows": "Wall cornice and fluted pier with broad spalled patch above the rack",
+   "ours": [
+    6.8,
+    0,
+    8.9,
+    4.4
+   ],
+   "render": 1,
+   "says": "The study shows a broken lip and coarse exposed stone where ours has faint surface cracks.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "Hollow corrugated shell end edged in green-flecked bronze with fine swirling marks",
+   "ours": [
+    0.8,
+    3.7,
+    3.3,
+    7
+   ],
+   "render": 1,
+   "says": "Our green-flecked end shoe and raised rivets add depth to the hollow corrugated shell.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B2",
+   "shows": "Sagging studded rim, ribbed shell flank and second suspended shell",
+   "ours": [
+    2.9,
+    3.3,
+    5.5,
+    7
+   ],
+   "render": 1,
+   "says": "Our stirrup straps and overlapping suspended shells add depth and hardware to the ribbed flanks.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B3",
+   "shows": "Distant stepped crescent dais and pointed recess beyond bundles, jars and crates",
+   "ours": [
+    5,
+    3.7,
+    6.8,
+    6.8
+   ],
+   "render": 1,
+   "says": "Our aisle ends at a bare wall and partly hidden arch. The study has steps, a crescent and a pointed recess.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Bronze rack with upturned hooks and armour beside a chipped pier",
+   "ours": [
+    6.6,
+    3.6,
+    8.6,
+    7
+   ],
+   "render": 1,
+   "says": "The armour is intentionally gone. The red reins merge into the wood and their buckles are hard to distinguish from the pegs.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Silt thinning into broken lines over flags below the shell belly",
+   "ours": [
+    0,
+    6.2,
+    3,
+    10
+   ],
+   "render": 1,
+   "says": "Our silt ends in a clean diagonal. The study shows thin broken crust over the joints.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Cracked silt with ragged edges exposing paving in the central aisle",
+   "ours": [
+    2.7,
+    6.6,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "says": "Our silt has sharp polygon corners and a straight break across the aisle. The study has crumbling margins and fine fissures.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Strapped pack and bedroll beside plank crate and bench on worn flags",
+   "ours": [
+    4.9,
+    6,
+    6.8,
+    9.2
+   ],
+   "render": 1,
+   "says": "The study groups a strapped pack and bedroll beside the crate. Ours leaves the crate isolated.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Lower rack pegs, rolled goods, greaves and deeply flaked pier base",
+   "ours": [
+    6.6,
+    6.4,
+    8.9,
+    10
+   ],
+   "render": 1,
+   "says": "Our rolls have flat polygon ends and the pier lacks the deeply flaked edges of the study. Empty hooks suit the stripped hall.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "e7b452c9807b834a834257b4c6a3b03df6e38367269dc1160db5ca2d3f3f6afa"
+}

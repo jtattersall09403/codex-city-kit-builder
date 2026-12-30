@@ -1,0 +1,182 @@
+{
+ "study_sha": "f695273f1c687cab3d276715272592a866ac05acd010efcd2b2ac0c91f276cc9",
+ "renders": [
+  "large-sea-tombs-7.jpg",
+  "large-sea-tombs-8.jpg"
+ ],
+ "renders_sha": [
+  "b066e5b1451755e166b048c40a1c34827e4c23a3b21fb68948ac688b8584402a",
+  "b4f105052875b12dde441c6239ad0c226e157cb266befb7d41e764b26c9ce307"
+ ],
+ "whole": {
+  "says": "The pale uniform stripe at the tower feet and the bare mound around the ruin lose the drowned coast. Neither view brings the broken approach, catchers’ gear and three rising towers together.",
+  "score": 63
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Twisted foreground branches with furrowed bark, glossy leaves and long moss curtains.",
+   "ours": null,
+   "render": 2,
+   "says": "The free-standing tree belongs to the game and grows clear of the buildings.",
+   "score": null,
+   "there": "No tree"
+  },
+  {
+   "square": "A2",
+   "shows": "Far tower’s paired hooked tips under hanging moss.",
+   "ours": [
+    6.1,
+    3.3,
+    8,
+    5
+   ],
+   "render": 1,
+   "says": "Our hooked tips have fluted sides and clear taper against the sky.",
+   "score": 100,
+   "there": "Two fluted tapering hooks beside the scalloped roof"
+  },
+  {
+   "square": "A3",
+   "shows": "Middle crown of loose stepped blocks between high hooks over red slits and a barred opening.",
+   "ours": [
+    3.5,
+    1.5,
+    5.1,
+    3.8
+   ],
+   "render": 1,
+   "says": "The ribbed claws, layered shrine and deep arch reveals give comparable depth and detail to the study’s broken courses.",
+   "score": 96,
+   "there": "Stepped shrine with carved scallops, ribbed claws and deep framed recesses"
+  },
+  {
+   "square": "A4",
+   "shows": "Tall hooks around broken courses above a pointed grille, recessed green door with boss and paired slits.",
+   "ours": [
+    0.8,
+    0.8,
+    3,
+    4.8
+   ],
+   "render": 1,
+   "says": "The tallest roof reads as a shallow stair. The study breaks the skyline with separate piles of rough blocks between taller hooks.",
+   "score": 73,
+   "there": "Tall tower with narrow stepped crown and recessed lights"
+  },
+  {
+   "square": "B1",
+   "shows": "Low lintelled ruin with lichen on tumbled blocks and a ribbed bronze fire bowl.",
+   "ours": [
+    2,
+    3.7,
+    5,
+    6.4
+   ],
+   "render": 2,
+   "says": "The carved arch has depth but its clean stepped ends lack the chipped orange-stained faces. The wall hides most of the fire bowl.",
+   "score": 75,
+   "there": "Broken gate wall and partly occluded bowl"
+  },
+  {
+   "square": "B2",
+   "shows": "Small tower flares at water, inset door and brazier on a projecting landing beside slender bridge.",
+   "ours": [
+    5,
+    3.3,
+    8.2,
+    8
+   ],
+   "render": 1,
+   "says": "The level deck suits the route. Four blind arches dominate the view and hide the contrast of recessed glass and projecting door landing seen in the study.",
+   "score": 80,
+   "there": "Small tower, corner ribs and bridge"
+  },
+  {
+   "square": "B3",
+   "shows": "Middle landing, red slits and angled feet under the spring of a thin arched walk.",
+   "ours": [
+    2.5,
+    2.8,
+    5.1,
+    8
+   ],
+   "render": 1,
+   "says": "Eight near-identical recesses flatten the middle face. The study sets a landing and slit windows over a broad angled footing.",
+   "score": 68,
+   "there": "Middle face and bridge spring"
+  },
+  {
+   "square": "B4",
+   "shows": "Tall tower lower buttresses with orange colonies over green and crusts of white salt.",
+   "ours": [
+    0,
+    4.3,
+    2.9,
+    8
+   ],
+   "render": 1,
+   "says": "Our salt reads as a smooth pale stripe and the orange as isolated flecks. The study has broken white crust over dark wet joints and clustered orange growth higher up.",
+   "score": 43,
+   "there": "Lower tower face with stripe at the foot and sparse orange patches"
+  },
+  {
+   "square": "C1",
+   "shows": "Weathered box, ribbed trap and ropes among reeds on low masonry by the fire.",
+   "ours": [
+    3.2,
+    4.8,
+    4.3,
+    6.3
+   ],
+   "render": 2,
+   "says": "Two separated pale containers by the fire give little of the study’s crowded timber, wicker and reeds.",
+   "score": 32,
+   "there": "Goods beside the fire, two tied containers"
+  },
+  {
+   "square": "C2",
+   "shows": "Hanging net, coiled rope and reeds in gaps beside moss-covered quay stones.",
+   "ours": [
+    1,
+    5.8,
+    3.5,
+    8
+   ],
+   "render": 2,
+   "says": "A bare bank meets the road where the study layers rope, netting and reeds over broken weed-fringed masonry.",
+   "score": 15,
+   "there": "Bank under ruin beside road with a few tufts"
+  },
+  {
+   "square": "C3",
+   "shows": "Approach of worn irregular slabs with open seams, puddles and staggered curb blocks.",
+   "ours": [
+    1,
+    6.1,
+    5.8,
+    10
+   ],
+   "render": 2,
+   "says": "Our straight thin curbs and flush rectangular flags lack the study’s staggered blocks, chipped seams and growth.",
+   "score": 50,
+   "there": "Paved approach with straight narrow edging"
+  },
+  {
+   "square": "C4",
+   "shows": "Isolated salt-flecked stumps and broken orange-crusted curb along submerged edge.",
+   "ours": [
+    5,
+    6,
+    7.6,
+    9.8
+   ],
+   "render": 2,
+   "says": "The shore slopes straight into the sea without the study’s scattered encrusted stone stumps.",
+   "score": 20,
+   "there": "Right causeway edge and sparse bank"
+  }
+ ],
+ "leave": "The level walk must meet the next door without a hump. Keep the broken stone stacked at the top.",
+ "whole_sha": "b483d4df9e8a44fb159eb1b8011445da1ac07b18048036b58f8a7041e80fe616"
+}

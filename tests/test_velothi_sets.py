@@ -159,3 +159,25 @@ def test_water_handover_matches_built_room_levels():
         assert q["top"][2] == flooded.get(q["room"], 0)
         assert q["top"][2] - q["foot"][2] == pytest.approx(q["deep"])
         assert min(q["wide"], q["deep"]) > 0
+
+
+def test_each_reading_place_has_its_own_loose_title():
+    catalogue = {b["id"]: b for b in map(json.loads, (KIT.parent/"core/furnish/books.jsonl").read_text().splitlines())}
+    placed = {}
+    for name, room in SPACES.items():
+        for row in room["things"].values():
+            for item in row.get("items", []):
+                if item not in catalogue:
+                    continue
+                book = catalogue[item]
+                assert book["sort"] == "book" and row["role"] == "goods" and row["on"]
+                assert book["title"] in row["why"]
+                assert name not in placed
+                placed[name] = book["title"]
+    assert placed == {
+        "HighHome": "Olaf and the Dragon",
+        "HarnessHall": "The Apprentice's Assistant",
+        "FirstTomb": "Atlas of Dragons",
+        "SecondTomb": "The Wispmother",
+        "Founders": "The Third Era Timeline",
+    }

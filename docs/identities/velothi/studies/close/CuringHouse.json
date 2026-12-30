@@ -1,0 +1,180 @@
+{
+ "leave": "Give the room a closed skin. The shape comes from the dark hoops.",
+ "study_sha": "eac1c9efacefd8c5e4b17f9c8bb1c2cb45bcbc7f279379d2275b9adc993008b7",
+ "renders": [
+  "large-netch-farm-2.jpg"
+ ],
+ "renders_sha": [
+  "c443d7f4a50af1a44c65bc4418659fce30d41b03de677ca0c708615d407afc54"
+ ],
+ "whole": {
+  "score": 68,
+  "says": "The study shows use through gathered folds, lashings, crusted vats and spills. The render loses much of that depth in flat hides, clean edges and a dark, sparsely furnished lower half. The planned closed skin is exempt."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Dark grain follows the sweep of a broad side rib. A bronze bracket and caged lamp stand out from its face beside stitched hide.",
+   "ours": [
+    0,
+    0,
+    2.4,
+    5.4
+   ],
+   "render": 1,
+   "there": "A dark curved rib has transverse stripes, a projecting collar and a rail crossing it.",
+   "says": "Our wood grain runs across the bend. The study adds depth with a layered bronze lamp fitting and raised lacing.",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "Raked timbers join a round rail with crossed lashings. Thick stitches loop over uneven hide seams.",
+   "ours": [
+    2.4,
+    0,
+    4.7,
+    3.4
+   ],
+   "render": 1,
+   "there": "Two grainy hoops meet curved rails at stepped bindings over finely marked panels.",
+   "says": "The study has open loops of thread and crossed turns of rope. Our seam marks blur together and the lashings resemble solid collars.",
+   "score": 80
+  },
+  {
+   "square": "A3",
+   "shows": "Roof bays show mottled hide, raised lacing and a bound ring above the red lamp.",
+   "ours": [
+    4.6,
+    0,
+    7.6,
+    3.5
+   ],
+   "render": 1,
+   "there": "A pointed red cage hangs on a straight line between bound hoops.",
+   "says": "The study has separate chain links, metal rims, mottled glass and laces casting shadows. Ours loses those small changes in relief.",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "The right rib carries a patinated mounting plate and hooked lantern over leather panels with looping seams.",
+   "ours": [
+    7.7,
+    0,
+    10,
+    5.5
+   ],
+   "render": 1,
+   "there": "A segmented hoop with a ridged cuff crosses the right panels.",
+   "says": "The joint is angular and the hoop lacks the study’s projecting metalwork and long grain along the curve.",
+   "score": 70
+  },
+  {
+   "square": "B1",
+   "shows": "There are thick, individually cut vat staves around a glossy, heaving surface.",
+   "ours": [
+    0,
+    6.7,
+    3.6,
+    9.2
+   ],
+   "render": 1,
+   "there": "A thin segmented rim surrounds a flat blue swirl.",
+   "says": "The study gives each stave a worn, rounded top. Our rim has sharp uniform edges and the fill has no visible relief.",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "A spotted skin pulls into scallops around dozens of small lashings down the rack.",
+   "ours": [
+    2.35,
+    3.25,
+    3.95,
+    6.15
+   ],
+   "render": 1,
+   "there": "A jagged orange hide hangs by spaced ties with little ring fittings.",
+   "says": "The study shows puckering at each tie, repeated wraps around the poles and fine spotting. Our hide has long unsupported flat edges.",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "Skins with thin speckled edges stretch on tied poles above rope-netted storage jars.",
+   "ours": [
+    5.85,
+    3.4,
+    7.6,
+    6.3
+   ],
+   "render": 1,
+   "there": "A thin angular skin spans two uprights with several long paired cords.",
+   "says": "The study pulls the hide into folds all round the frame. Our lower edge hangs loose with sharp straight cuts and few surface marks.",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "Layers of folded hide, a curved scraping blade and loose ends hang over a heavily abraded bench.",
+   "ours": [
+    6.5,
+    6.1,
+    10,
+    8.4
+   ],
+   "render": 1,
+   "there": "Flat scraps and slim tools lie between lidded pots on rough boards.",
+   "says": "Our scraps lack layered folds and trailing ends. The study gives the bench a softened stained lip and the tool a distinct blade and wrapped grip.",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "A knotted rope crosses distinct stave ends, riveted corroded bands and salt deposits.",
+   "ours": [
+    0,
+    7.8,
+    3.55,
+    10
+   ],
+   "render": 1,
+   "there": "A dark narrow hoop crosses streaked wood below a sharp rim.",
+   "says": "No visible rivets, salt, draped rope or patina break up the vat face. The staves merge below the rim.",
+   "score": 40
+  },
+  {
+   "square": "C2",
+   "shows": "The floor along the vats has irregular pools, granular mud and salt spilled along the edges.",
+   "ours": [
+    3.4,
+    7,
+    5.6,
+    10
+   ],
+   "render": 1,
+   "there": "Dark paving with pale joints meets the vats.",
+   "says": "The study builds up crust at the vat foot and breaks the floor into patches of standing liquid. Our paving shows no trace of spills.",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "The work floor shows rough patches, small pits and splashes under the bench.",
+   "ours": [
+    5.4,
+    7,
+    7.8,
+    10
+   ],
+   "render": 1,
+   "there": "Large mottled slabs run under square legs.",
+   "says": "Our floor has broad joint lines but little local abrasion or ground-in residue at the feet.",
+   "score": 70
+  },
+  {
+   "square": "C4",
+   "shows": "Wicker basket piled with curling leather strips draped over its lip under the table.",
+   "ours": null,
+   "render": 1,
+   "there": "No filled strip basket is visible.",
+   "says": "The woven basket and spill of curled leather strips are absent.",
+   "score": 0
+  }
+ ],
+ "whole_sha": "3cce88432df1b84ad7baab8698ea1b226a9c70aaca4264eb0cfee511c4952a20"
+}

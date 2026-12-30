@@ -1,0 +1,174 @@
+{
+ "study_sha": "1eeabf4bf3dde949acb6ba03d3bbf3f8ed4c98f77b4f095fdcb44721db0e30b7",
+ "renders": [
+  "large-ash-street-4.jpg",
+  "large-ash-street-6.jpg"
+ ],
+ "renders_sha": [
+  "100d22c68bb20b0403be4a556d4d3a0ba1c5664d334e214093669606b25efd41",
+  "c6fc773b06416e788afe9904e230980a8f0b97b6ca32e30766c6777c07f6273a"
+ ],
+ "whole": {
+  "says": "The study fills each bay with clustered memorial vessels and carries the altar carving into the surrounding floor and cornice. Our broad empty shelves and plain table leave the vault sparse.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Rough arch, squared capitals and a green wave frieze beneath curving ribs",
+   "ours": [
+    0,
+    0,
+    2.6,
+    3.8
+   ],
+   "render": 1,
+   "says": "The study steps the frieze out onto projecting capitals. Our thin patterned strip disappears behind uninterrupted fluting.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Domed courses gather between deep ribs above a stepped carved cornice and chain",
+   "ours": [
+    2,
+    0,
+    4.5,
+    3.7
+   ],
+   "render": 1,
+   "says": "The study shows deep converging ribs and close courses of vault stones. Our visible ribs kink above oversized wall courses with little dome visible.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Linked chain and star of framed translucent triangular panes with gold scrolls above cloth rod",
+   "ours": [
+    4,
+    0,
+    6,
+    3.7
+   ],
+   "render": 1,
+   "says": "The study makes the star itself a lantern with filigree panes in every point. Our plain spikes sit behind a separate cage whose lower point meets the cloth.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "Carved frieze turns over arch and stepped pier head at foot of vault",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3.8
+   ],
+   "render": 1,
+   "says": "The study has a thick worn arch and a raised cornice turning around the pier. Our narrow striped molding lacks that depth.",
+   "verdict": "short"
+  },
+  {
+   "square": "B1",
+   "shows": "Arched return with layered openings and lamps",
+   "ours": [
+    1.7,
+    1.8,
+    4.2,
+    7.1
+   ],
+   "render": 2,
+   "says": "The place calls for a closed vault with one return to the wet landing, so the extra view down the study arcade is excluded.",
+   "verdict": "not counted"
+  },
+  {
+   "square": "B2",
+   "shows": "Two oval bays of graduated lidded urns on three levels and a caged pendant",
+   "ours": [
+    1.8,
+    3.4,
+    4.4,
+    7.1
+   ],
+   "render": 1,
+   "says": "The study packs vessels of several heights into each recess. Our left upper shelf has only low dishes and candles above one large jar and scattered cups.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "Faded torn sun cloth over framed round tablets incised with branching leaves beside ruby lamp",
+   "ours": [
+    3.9,
+    3.3,
+    6.1,
+    6.8
+   ],
+   "render": 1,
+   "says": "The study carries relief up each tablet and has fine worn strands in the cloth. Ours leaves broad blank tablet faces around narrow repeated bands and cuts the cloth in large sharp teeth.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Broad and narrow urns, gilded leaves, finials and bands inside deep twin niches",
+   "ours": [
+    4.4,
+    2.2,
+    9.9,
+    6.8
+   ],
+   "render": 2,
+   "says": "The study groups tall and squat urns shoulder to shoulder. Our broad bays leave most of the height above the small offerings empty and isolate one jar per lower shelf.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Open engraved chests with hanging beads, bunched cloth, fallen vessel and spilled coins",
+   "ours": [
+    0,
+    6.9,
+    2.7,
+    9.8
+   ],
+   "render": 1,
+   "says": "The study spills cloth, necklaces and coins from open chests down to the paving. Our shut boxes have no comparable spread of bequests.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Chipped octagonal slab on recessed wave panels with bronze floor border, dish and sprig",
+   "ours": [
+    2.5,
+    6.2,
+    4.5,
+    9.8
+   ],
+   "render": 1,
+   "says": "The study sets a thick chamfered altar on a carved continuous plinth within a patterned floor ring. Our slab stands on plain separate legs over bare paving.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Tied rolls and leafy offerings over a worn patterned runner falling down the altar face",
+   "ours": [
+    4.2,
+    6.4,
+    7.1,
+    9.4
+   ],
+   "render": 1,
+   "says": "The study runs worn cloth under the rolls and over the edge between sprigs and trinkets. Our stiff pennant hangs below a bare top with only bowls and scrolls.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Projecting stone plinths flank a patterned octagonal pavement band",
+   "ours": [
+    7.1,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "The study steps the wall foot out in blocks beside inlaid paving. Our slim shelf edge and unbroken field of dark tiles lose both layers.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "9c654e835d92af281d292258bdce5c7ac0248855f290fc124b557dc1539bbf92"
+}

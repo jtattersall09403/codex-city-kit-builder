@@ -1,0 +1,174 @@
+{
+ "study_sha": "cf27b51a96c0ed0ab70eb8c576882b7a6a64132122c9b26002dae84280fa1d5a",
+ "renders": [
+  "large-sea-tombs-4.jpg",
+  "large-sea-tombs-6.jpg"
+ ],
+ "renders_sha": [
+  "c380a1dbcfe034242ef1fd793deff5312eb735aef3855e67fc27ceae53bdc79b",
+  "e6f5c07d83bdb5a88b40a1a2a239f6e784f0d7745ab14c0945925ed6a4df0734"
+ ],
+ "whole": {
+  "says": "The study repeats the star and waves from lamp to carved altar to rug. Our centerpiece reads as a bone, the star almost disappears edge-on and the shelves give little sense of what these sailors carried.",
+  "verdict": "short"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Deep arched niche with a red glass globe on three fine chains, capped in brass.",
+   "ours": [
+    0,
+    1,
+    3.5,
+    4.7
+   ],
+   "render": 2,
+   "says": "The study fills the arch with a globe, brass finial and three chains. Our moulded arch frames mostly bare brick.",
+   "verdict": "short"
+  },
+  {
+   "square": "A2",
+   "shows": "Chain-hung star above a second compass star, against salt-streaked boards and ceiling beams.",
+   "ours": [
+    2,
+    0,
+    5.9,
+    4.3
+   ],
+   "render": 1,
+   "says": "The study's glass points meet at a bright hub above a matching carved star. Our lantern has thin horizontal spokes and no matching star below.",
+   "verdict": "short"
+  },
+  {
+   "square": "A3",
+   "shows": "Chipped stair rising to an open well, green metal posts and suspended rings between rails.",
+   "ours": [
+    2.1,
+    1.4,
+    5.7,
+    6.6
+   ],
+   "render": 1,
+   "says": "The study has ring drops, collared posts and pitted stone treads. Ours has widely spaced square posts on a clean straight stringer.",
+   "verdict": "short"
+  },
+  {
+   "square": "A4",
+   "shows": "Deep curved window reveal beside another lamp niche and worn door edge.",
+   "ours": [
+    8,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "says": "Our window's incised curls, stepped reveal and overlapping scales match the detail of the study's curved rim and adjacent arch.",
+   "verdict": "equal"
+  },
+  {
+   "square": "B1",
+   "shows": "Armillary sphere and dial above a clasped chest, shell, coral and trailing net, beside a ring pull.",
+   "ours": [
+    0.2,
+    3.9,
+    3.5,
+    7.4
+   ],
+   "render": 2,
+   "says": "The study layers delicate metal instruments over a clasped chest and spilling net. Our bone, jug and plain pot leave both shelves sparse.",
+   "verdict": "short"
+  },
+  {
+   "square": "B2",
+   "shows": "Relief ship riding combed waves over a brass-bound horn on a carved rest and a footed bowl. Books and coral in adjacent niche.",
+   "ours": [
+    3.5,
+    3.6,
+    5.1,
+    7.2
+   ],
+   "render": 1,
+   "says": "The study's horn has a hollow flared mouth, metal bindings and decorated cradle below a ship on carved waves. Ours lies flat with a solid knuckle end beneath a blurred emblem.",
+   "verdict": "short"
+  },
+  {
+   "square": "B3",
+   "shows": "Tapered horn tip and bowl above a weathered altar pier, three wave-banded lidded urns with loop handles.",
+   "ours": [
+    4.9,
+    3.7,
+    8.2,
+    7.9
+   ],
+   "render": 1,
+   "says": "Placement beside the altar suits the passage. Our three open clay jars lack the study's fitted lids, paired handles and raised wave bands.",
+   "verdict": "short"
+  },
+  {
+   "square": "B4",
+   "shows": "Globe and chest with tiny marine gifts on two tiers beside a round window and door pull.",
+   "ours": [
+    5.9,
+    3.3,
+    10,
+    7
+   ],
+   "render": 1,
+   "says": "The study fills two levels beside the window with a globe, shells and chest. Our arch behind the urns looks empty.",
+   "verdict": "short"
+  },
+  {
+   "square": "C1",
+   "shows": "Net fringe hangs above streaked skirting and paving with an inset border.",
+   "ours": [
+    0,
+    6.2,
+    3.6,
+    9.5
+   ],
+   "render": 2,
+   "says": "The study drapes ragged netting over salt-stained trim. Our shelf ends in a clean straight lip above unbordered flags.",
+   "verdict": "short"
+  },
+  {
+   "square": "C2",
+   "shows": "Stone bench on block legs behind a fringed rug with compass star and curling waves.",
+   "ours": [
+    4,
+    7.7,
+    7,
+    10
+   ],
+   "render": 1,
+   "says": "The study frames a fringed star rug in nested stone borders. Our view cuts off the bench and shows bare paving between it and the altar.",
+   "verdict": "short"
+  },
+  {
+   "square": "C3",
+   "shows": "Striped cloth folded over bench with knotted ends above bound carpet edge.",
+   "ours": [
+    6.5,
+    7.6,
+    8.5,
+    10
+   ],
+   "render": 1,
+   "says": "The study folds woven stripes and loose tassels over the seat. Our moulded bench end is bare.",
+   "verdict": "short"
+  },
+  {
+   "square": "C4",
+   "shows": "Mineral runs down wall panels onto raised footing above double border of flags near door ring.",
+   "ours": [
+    8.1,
+    5.9,
+    10,
+    10
+   ],
+   "render": 1,
+   "says": "The study carries mineral streaks over a raised footing to bordered flags. Our wall meets the floor in a straight dark seam.",
+   "verdict": "short"
+  }
+ ],
+ "whole_sha": "a5e4b4603c60d15fd57b57642ae3ff20cefa69efb34367f696458566494501a8"
+}

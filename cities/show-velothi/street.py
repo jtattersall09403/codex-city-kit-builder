@@ -131,12 +131,13 @@ def camp():
 
 
 def high_home():
+    import vs_relief as D
     r = Room("HighHome", "The driver's house", s, "home", "the archer", "two floors entered from the air: a strider driver's house, where a hired archer sleeps now",
              dict(who="the archer", before="a walk along a plank", use="home", open="always", lock="none", gives=[dict(kind="treasure", what="the driver's boots and his chest", new=False, at=["b-west", "chest"])]), ["the archer"])
     w = 5.8
     a = w/2
-    r.put("Home0", lambda: H.tower_room(w, "gdwu", up=True, seed=1), big=True)
-    r.put("Home1", lambda: H.tower_room(w, "wgwg", down=True, seed=2), 0, 0, 0, 4., big=True)
+    r.put("Home0", lambda: H.tower_room(w, "gdwu", up=True, seed=1, carved=True), big=True)
+    r.put("Home1", lambda: H.tower_room(w, "wgwg", down=True, seed=2, carved=True), 0, 0, 0, 4., big=True)
     r.door("velothi/high-home/in", a+.48, -w/4, 0., -P2, "out on the stone lip, over the street", "velothi/high-home")
     r.zone("A", (-a, -a, 0), (a, a, 3.4))
     r.zone("B", (-a, -a, 4.), (a, a, 7.4))
@@ -145,7 +146,7 @@ def high_home():
     r.top("urns-low", -a-.48, .94, .28, -P2, (.96, .8, 1.), "bowl|beaker|dish|ewer", "household", "the driver's bowl and beaker beside her water jug", "the first household", "full")
     r.top("urns-high", -a-.48, 1.45, 1.46, -P2, (1.85, .8, .72), "beaker|old velothi scrap|horn|leather|chitin plate|wax", "household", "a horn to call the beast in, a chitin patch and waxed leather", "the first household", "full")
     r.top("low-low", -a-.48, -1.45, .28, -P2, (2., .8, 1.), "greef|baked ash yam|saltrice porridge|cheese|glazed pot|salt", "kitchen", "a pot of porridge beside the archer's greef, salt and yams", "the archer", "full")
-    r.top("low-high", -a-.48, -1.45, 1.46, -P2, (1.85, .8, .72), "book|beaker|ink|pen|certificate|ewer", "household", "the archer's pay slip kept dry between a songbook and his ink", "the archer", "full")
+    r.top("low-high", -a-.48, -1.45, 1.46, -P2, (1.85, .8, .72), "wax|beaker|ink|pen|certificate|ewer", "household", "the archer's pay slip sealed with wax beside his ink", "the archer", "full")
     r.stand("table", "dunmer round table", .35, -1.0, 0., "table", "in the light of the red window")
     r.stand("chair", "dunmer chair", .35, -2.05, 0., "seat", "he sits with his back to the glass and his face to the door")
     r.stand("chair2", "dunmer chair", -.70, -1.0, -P2, "seat", "for whoever brings him his pay")
@@ -156,6 +157,7 @@ def high_home():
     r.rank(-a, -a+.42, P2, -P2, [("k-jar", "tall jar", "saltrice, a third full"), ("k-basket", "ashlander basket", "kindling and dry moss"), .05, ("k-urn", "dunmer urn", "water, carried up the planks"), ("k-sack", "tied sack", "meal")])
     r.stand("k-crate", "small crate", 2.45, .62, P2, why="arrows, by the bundle")
     r.goods("south-wall", "tools", "the archer’s hat, boots and carrying basket", "hat|boot|basket", "the archer", "some", .82, hung="s", along=.50, height=1.55, **{"in": "zone:A"})
+    r.put("DriverRings", D.stirrups, 0., -a, math.pi, 1.54)
     r.day("driver-south", -w/4, -a+.15, 1.9, reach=1.99, strength=1.7)
     for side in (-1, 1):
         r.day(f"bed-{side}", side*(a-.15), -w/4, 5.9, reach=1.79 if side==1 else 4., strength=1.55 if side==1 else 1.)
@@ -164,7 +166,7 @@ def high_home():
     r.stand("bed", "dunmer bed", 1.75, -1.35, 0., "bed", "the driver's own bed, new blankets", z=4., head="left", must=True, user="the archer")
     r.rank(-a, -a+.45, P2, -P2, [("chest", "fine chest", "the driver's: a coat of shell plates, a purse; the key is on a nail behind it", dict(contents="household", lock=1)), ("shelf", "dunmer short shelf", "hers: thread, a doll and little boxes")], z=4.)
     # The lower board has 1.14 by .56 m and .63 m above it. Each boot is .35 by .39 by .46.
-    r.goods("b-west", "household", "the driver's boots, a child's doll and her book on the short shelf", "Skyrim.esm:016FFF|Skyrim.esm:016FFF|doll|book", "the first household", "some", on="shelf")
+    r.goods("b-west", "household", "the driver's boots, a child's doll and her copy of Olaf and the Dragon on the short shelf", "Skyrim.esm:0EB090|doll|Skyrim.esm:016FFF|Skyrim.esm:016FFF", "the first household", "some", on="shelf", board=1)
     r.stand("night", "dunmer round table", .25, -2.1, 0., "table", "a lamp stood here; now his supper does", z=4.)
     r.goods("night-top", "household", "a candle by the archer's late supper of yam and bread, with greef poured into a cup",
             "greef|beaker|baked ash yam|bread|candle", on="night", amount="some")
@@ -182,11 +184,12 @@ def high_home():
 
 
 def harness_hall():
+    import vs_relief as D
     r = Room("HarnessHall", "The harness hall", s, "hall", "House Cardruhn's hired men", "the long hall under all the houses, where the riding shells hang and the bronze is being packed; the captain lies at its far end",
              dict(who="the hired men's leader", before="the hired men and what nests in the shells", use="hall", open="always", lock="none", gives=[dict(kind="armour", what="bonemold armour on the racks", new=True, at=["rack-0-0"]), dict(kind="treasure", what="the leader's chest in the crypt", new=True, at=["coin"])]), ["the hired men's leader"], haze=.02)
     w, a = 7.2, 3.6
-    r.put("Captain1", lambda: H.tower_room(w, "gupd", down=True, seed=3), 0, 0, 0, 4., big=True)
-    r.put("Captain0", lambda: H.tower_room(w, "opwp", up=True, seed=4), big=True)
+    r.put("Captain1", lambda: H.tower_room(w, "gupd", down=True, seed=3, carved=True), 0, 0, 0, 4., big=True)
+    r.put("Captain0", lambda: H.tower_room(w, "opwp", up=True, seed=4, carved=True), big=True)
     r.door("velothi/harness-hall/in", -a-.48, -w/4, 4., P2, "out on the captain's lip", "velothi/harness-hall")
     r.zone("up", (-a, -a, 4.), (a, a, 7.4))
     r.zone("foot", (-a, -a, 0.), (a, a, 3.4))
@@ -197,8 +200,26 @@ def harness_hall():
     r.put("Crypt34", lambda: H.round_room(3.4, "oupuaupu", 2.5, 3.0, 5), x, yc, math.pi)
     r.zone("crypt", (x-2.5, yc-2.5, 0), (x+2.5, yc+2.5, 3.))
     # silt from the street has come down the stair; it lies thick only at the broken bay and in the middle of the way
-    dz = lambda u, v: .30*S.np.exp(-((v-19.6)/1.3)**2-((u+3.4)/1.5)**2)+.05*S.np.exp(-(u/1.6)**2)+.035*S.noise2(u, v, 3)+.016*S.noise2(11*u, 11*v, 71)-.03
-    r.put("HallSilt", lambda: H.drift([(-2.4, 0), (2.4, 0), (2.4, 17.6), (3.7, 17.6), (3.7, 21), (-3.7, 21), (-3.7, 17.6), (-2.4, 17.6)], dz, col=(.42, .36, .29), cell=.17, solid=False, grit=4600), x, y0, math.pi, .012)
+    def dz(u,v):
+        np = S.np
+        track = u+.26*np.sin(v*1.45)+.15*np.sin(v*3.62)
+        bank = .30*np.exp(-((v-19.6)/1.3)**2-((u+3.4)/1.5)**2)
+        grains = S.noise2(u*17,v*17,71)
+        skin = .065*np.exp(-(track/1.21)**2)+.039*S.noise2(u,v,3)+.055*grains-.046
+        # Bury all four edges below the flags before the mesh ends.
+        margin = np.minimum.reduce([v,n-v,3.7-abs(u)])
+        return np.minimum(skin+bank,margin*.5-.052)
+    r.put("HallSilt", lambda: H.drift([(-3.7,0),(3.7,0),(3.7,n),(-3.7,n)], dz,
+          col=(.42,.36,.29), cell=.086, solid=False, grit=6800), x, y0, math.pi, .012, big=True)
+    # The crypt remains open below the three courses of its lintel.
+    r.put("CaptainCrescent", D.crest, x, y0-n, math.pi, 3.08)
+    r.put("DriverCrown", lambda: D.stele(.96,1.14,deep=.51), x+3.23, y0-4.5, -P2, 3.06)
+    for i in (0,3,5,6):
+        r.put("DriverMemorial", lambda: D.stele(.98,1.60), x+3.85, y0-3*i-1.5, -P2, .48)
+    for i in (1,2,4,5,6):
+        for side in (-1,1):
+            r.put(f"DriverPier{i%3}", lambda i=i: D.chipped_pier(i%3),
+                  x+side*3.53, y0-3*i, side*P2)
     for i, v in enumerate((4.6, 10.4, 16.4)):               # the riding hollows, hung down the middle
         r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 4.21)[i], seed=i)), x+(.25, -.25, .1)[i], y0-v, P2+(.12, -.2, .06)[i], 5.93)
     for i, v in enumerate((1.7, 7.5, 13.4, 19.3)):
@@ -218,9 +239,9 @@ def harness_hall():
     r.thing("cap-chair", "dunmer chair", "seat", "whoever keeps the tally man company", at="cap-table", side="left")
     r.stand("cap-grain", "woven urn", a+.48, 1.26, P2, why="wickwheat for the beasts in a travelling urn", z=4.28)
     r.top("cap-a-low", a+.48, 2.31, 4.28, P2, (.96, .8, 1.), "bowl|wickwheat|beaker|bantam guar egg", "household", "a cracked bowl, a beaker and a handful of grain", "the captain, long dead", "full")
-    r.top("cap-a-high", a+.48, 1.8, 5.46, P2, (1.85, .8, .72), "old velothi scrap|horn|beaker|chart|book|chitin plate", "household", "drove books, a chart of the way south and the captain's horn", "the captain, long dead", "full")
+    r.top("cap-a-high", a+.48, 1.8, 5.46, P2, (1.85, .8, .72), "old velothi scrap|horn|beaker|chart|leather|chitin plate", "household", "a leather patch, a chart of the way south and the captain's horn", "the captain, long dead", "full")
     r.top("cap-b-low", a+.48, -1.8, 4.28, P2, (2., .8, 1.), "greef|saltrice flatbread|cheese|crock|glazed pot|apple", "kitchen", "the tally man's dinner and a pot of greef for his visitors", "the tally man", "full")
-    r.top("cap-b-high", a+.48, -1.8, 5.46, P2, (1.85, .8, .72), "book|book|ink|certificate|ewer|pen|coin", "papers", "the captain's books among the tally man's ink, receipts and change", "the tally man", "full")
+    r.top("cap-b-high", a+.48, -1.8, 5.46, P2, (1.85, .8, .72), "wax|charcoal|ink|certificate|ewer|pen|coin|Skyrim.esm:0EDA8F", "papers", "The Apprentice's Assistant borrowed by the captain’s apprentice, beside the tally man's receipts and change", "the tally man", "some")
     # the foot of the stair
     r.rank(a, -a+.42, P2, P2, [("f-crates", "stack of crates", "ready to go up"), ("f-crate", "crate", "packed, not nailed"), ("f-sack", "tied sack", "straw for packing"), ("f-jars", "stack of jars", "oil, for the bronze"), ("f-nails", "small crate", "nails for the crate lids"), ("f-straps", "small lidded basket", "short straps for bundling loose blades")])
     r.rank(-a, -.6, P2, -P2, [("f-bench", "dunmer bench", "whoever waits to carry")])
@@ -275,14 +296,14 @@ def harness_hall():
     r.top("prised-loose", x-.53, yc-.30, 1.46, 0., (.68, .62, .8), "chisel|coin|gem garnet|lockpick", "tools",
           "a chisel left beside two coins and a garnet prised from the lid", "the hired men's leader", "some")
     # The four diagonal niches look in toward the captain.
-    for i, keepsakes in ((1, "chart|book|horn"), (3, "old velothi ingot|bowl|gem ruby"),
+    for i, keepsakes in ((1, "chart|leather strips|horn"), (3, "old velothi ingot|bowl|gem ruby"),
                          (5, "chitin plate|leather strips|wax"), (7, "shell|ewer|nightshade")):
         turn = i*math.pi/4
         sx, sy = -math.sin(turn), math.cos(turn)
         cx, cy = x+3.88*sx, yc+3.88*sy
         r.stand(f"family-{i}", "woven urn", cx, cy, turn+math.pi, why="a sealed urn below the family's offerings", z=.28)
         r.top(f"gifts-{i}", cx, cy, 1.46, turn+math.pi, (1.5, .8, .8), keepsakes, "offerings",
-              ("the driver's chart, book and horn", "bronze and a ruby beside the offering bowl",
+              ("the driver's chart, spare reins and horn", "bronze and a ruby beside the offering bowl",
                "the mender's wax, leather and chitin", "a shell, ewer and nightshade")[i//2], "the captain's family", "some")
     r.stand("bed", "sleeping pallet", x+1.75, yc-.3, 0., "bed", "the leader sleeps beside the captain, with his boots on", must=True, user="the hired men's leader")
     r.stand("coin", "dunmer box", x-1.95, yc-.5, -P2, "container", "House Cardruhn's coin, black soul gems and a letter. The leader wears the key", contents="household", lock=3, user="the hired men's leader")

@@ -1,0 +1,185 @@
+{
+ "leave": "Leave enough headroom above the loft for a grown man and light the stable through hide.",
+ "study_sha": "fd9ecdfe533175e46575eb8c2a8726df26ab2118103daac89330827079a3b091",
+ "renders": [
+  "large-netch-farm-3.jpg"
+ ],
+ "renders_sha": [
+  "fcf3526ae98259a67bb726c4ce54cd9a4a3509c01fbe6f19f7119cb5d51a69a4"
+ ],
+ "whole": {
+  "score": 61,
+  "says": "The bright hide leaves the lower room in heavy shadow. The study keeps individual rails, hinges, feed and worn floor edges legible from the doorway to the far wall."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper stair posts and rails tied with fraying cords below the rib ends, a wicker hamper on the landing.",
+   "ours": [
+    1.8,
+    2,
+    3.9,
+    5
+   ],
+   "render": 1,
+   "there": "Straight spindles, heavy square post and three even rope turns.",
+   "says": "The study gives the landing more depth in layered joints, knots, dangling fibres and worn rail ends.",
+   "score": 66
+  },
+  {
+   "square": "A2",
+   "shows": "Hide canopy over the loft, curling seams on bowed timbers above a rail and layered bedding.",
+   "ours": [
+    3.5,
+    0,
+    6,
+    4.5
+   ],
+   "render": 1,
+   "there": "Stitched hide, narrow ring timber, glowing cage and one broad folded cover behind straight rails.",
+   "says": "The study has much more variation in hide thickness and stitch relief. The bedding here has little weight or layering.",
+   "score": 62
+  },
+  {
+   "square": "A3",
+   "shows": "Roof spokes in a studded crown, tied to concentric courses of irregular stitched hide.",
+   "ours": [
+    3.1,
+    0,
+    6.7,
+    2.9
+   ],
+   "render": 1,
+   "there": "Radial ribs cross a narrow hoop with identical collars around a hanging lamp.",
+   "says": "The study articulates the spoke joints with sockets and studs. The visible crossings here have plain bands and flat seams.",
+   "score": 60
+  },
+  {
+   "square": "A4",
+   "shows": "Outer roof with thick arch feet in metal shoes, looped hide seams and loose tie ends.",
+   "ours": [
+    7.2,
+    1,
+    9.9,
+    6.2
+   ],
+   "render": 1,
+   "there": "Wavy stitched lines, patches of dark staining and rib bindings above pens.",
+   "says": "The study has raised loops, tied edges and substantial rib feet. Here the same dark stains recur across smooth panels.",
+   "score": 63
+  },
+  {
+   "square": "B1",
+   "shows": "Stairs with irregular tread noses and thick rope bindings at handrail joints.",
+   "ours": [
+    0.5,
+    3.8,
+    3.3,
+    7.7
+   ],
+   "render": 1,
+   "there": "Open treads, narrow spindles and broad diagonal stringers with wood grain.",
+   "says": "The study shows more edge wear and joint detail. Here the treads have sharp repeated profiles and identical grain breaks.",
+   "score": 72
+  },
+  {
+   "square": "B2",
+   "shows": "Pen under braced deck with interlocking bent rails, lashed uprights and metal gate straps.",
+   "ours": [
+    2.5,
+    4.3,
+    4.4,
+    8
+   ],
+   "render": 1,
+   "there": "Strapped gate, paired arches and braced posts in deep shade.",
+   "says": "The study separates the gate boards, hinges, ties and rails in depth. The dark straps and rear rails here nearly disappear.",
+   "score": 57
+  },
+  {
+   "square": "B3",
+   "shows": "Deep round opening in the rear wall, concentric stepped reveals and offset masonry.",
+   "ours": [
+    4.2,
+    5.1,
+    6.3,
+    7.4
+   ],
+   "render": 1,
+   "there": "Backlit hide over a low dark stone course between straight posts.",
+   "says": "The study has much deeper wall construction. The hide meets a thin straight cap above almost unreadable stone joints.",
+   "score": 43
+  },
+  {
+   "square": "B4",
+   "shows": "Side wall with thick splayed lights, a glowing lantern in ornate metalwork and pen arches below.",
+   "ours": [
+    6,
+    3.9,
+    8.4,
+    7.3
+   ],
+   "render": 1,
+   "there": "A faceted lantern under the brace beside a hide bay over curved pen rails.",
+   "says": "The study has richer depth around the light source, with modelled metal rims, suspension detail and highlights across the wall.",
+   "score": 64
+  },
+  {
+   "square": "C1",
+   "shows": "Foot of stairs with chipped bark edges, worn treads and supplies behind.",
+   "ours": [
+    0,
+    6.4,
+    2,
+    10
+   ],
+   "render": 1,
+   "there": "Even stair treads behind straight balusters and a long stringer.",
+   "says": "The study varies the wear across every step. Here sharp edges and uninterrupted grain run down to a bare floor.",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "Raised manger with hewn cheeks and scattered hay along its feet.",
+   "ours": [
+    6.5,
+    7.65,
+    8.4,
+    10
+   ],
+   "render": 1,
+   "there": "Straight plank manger on feet with three dishes inside.",
+   "says": "The study has thicker shaped ends, split edges, fibrous feed and spill around the feet. The box here looks unused.",
+   "score": 53
+  },
+  {
+   "square": "C3",
+   "shows": "Aisle surface with churned ridges, scattered straw and little pools of reflected colour.",
+   "ours": [
+    2.9,
+    7.6,
+    6.6,
+    10
+   ],
+   "render": 1,
+   "there": "Glossy rectangular paving with irregular joints and hard shadows.",
+   "says": "The study shows traffic in the surface. The paving lacks local scuffs, dirt caught in joints and litter by the pens.",
+   "score": 49
+  },
+  {
+   "square": "C4",
+   "shows": "Feed stores by pen with a cinched, creased sack against coarse grain basket weave.",
+   "ours": [
+    4.1,
+    6.1,
+    5.1,
+    7.5
+   ],
+   "render": 1,
+   "there": "Smooth tapered sack with a narrow tie beside a lidded woven bin.",
+   "says": "The study gives the sack gathered folds, a slumped base and rough cloth. Here the stiff sack and regular weave lose almost all surface relief.",
+   "score": 42
+  }
+ ],
+ "whole_sha": "5c82735d3238ecd325511ba0f487780d059f5943b372e806acc7fdc65cea0a0d"
+}

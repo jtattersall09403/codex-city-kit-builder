@@ -1,0 +1,180 @@
+{
+ "leave": "The windows must match the cuts in the outside. Keep the bare space under lock.",
+ "study_sha": "d8df3e762273e7e0176064e199e6d641a70a7a6049f931a257dfc5b07b7c6d48",
+ "renders": [
+  "large-netch-farm-4.jpg"
+ ],
+ "renders_sha": [
+  "a64b15e5353106ec7ee23abf6fb62b62bcf87c734bcf2b66e341706b8fbe9c35"
+ ],
+ "whole": {
+  "score": 67,
+  "says": "Plain posts and beam ends dominate. Much of the wall lies in deep uniform shade. Little separation of base, pier and wall, limited visible metalwork or wear, and no view of the door leaves or threshold."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Left eaves joint with weathered post, strapped tie, pegged brace and rough stone soffit.",
+   "ours": [
+    0,
+    0,
+    3,
+    4
+   ],
+   "render": 1,
+   "there": "Post through beam with a two-stud wrap and straight brace.",
+   "says": "Study has deeper joint shadows, pegs, battered corners and more varied metal wear.",
+   "score": 73
+  },
+  {
+   "square": "A2",
+   "shows": "Left span, split and pegged tie beam below layered stone courses and sloping timbers.",
+   "ours": [
+    2,
+    0,
+    5,
+    3
+   ],
+   "render": 1,
+   "there": "Clean grain across a straight tie below broad slabs.",
+   "says": "Study gives depth to slab edges and shows cracks, pegs and wear along the tie.",
+   "score": 70
+  },
+  {
+   "square": "A3",
+   "shows": "Right span, riveted wrap below king post, knee and worn timber edges.",
+   "ours": [
+    4.5,
+    0,
+    8,
+    3
+   ],
+   "render": 1,
+   "there": "King post, angular struts and a flat band with two faint studs.",
+   "says": "Study separates the rivets, strap bends and split beam edges more clearly.",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "Right roof corner with separate wall plate, folded tie and brace above a post.",
+   "ours": [
+    7,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "Projecting beam end with narrow wrap and square brace.",
+   "says": "Study has more convincing brace seating, surface wear and thickness in the metal.",
+   "score": 74
+  },
+  {
+   "square": "B1",
+   "shows": "Left entrance pier, projecting cap, stacked rough blocks and continuous raised course.",
+   "ours": [
+    1.8,
+    3,
+    3.5,
+    7.6
+   ],
+   "render": 1,
+   "there": "Stone pier supporting the left timber, with narrow masonry strips.",
+   "says": "Study distinguishes cap, ledge and shaft in relief. Here joints run into the edges and the pier blends into the wall.",
+   "score": 61
+  },
+  {
+   "square": "B2",
+   "shows": "Left rear wall with recessed vent, ledge and stained base.",
+   "ours": [
+    2.6,
+    2,
+    5,
+    7.6
+   ],
+   "render": 1,
+   "there": "High lit cut behind the tie and dark masonry with short rail.",
+   "says": "Study models the reveal and lower ledge more deeply and shows distinct moisture wear at floor level.",
+   "score": 63
+  },
+  {
+   "square": "B3",
+   "shows": "Right rear wall with vent, projecting pier and damp lower courses.",
+   "ours": [
+    5,
+    2,
+    8.2,
+    7.8
+   ],
+   "render": 1,
+   "there": "High cut, rear pier, hook rail and loops against shadowed stone.",
+   "says": "Study gives the vent edges, pier and lower courses clearer relief and varied wear.",
+   "score": 66
+  },
+  {
+   "square": "B4",
+   "shows": "Right inner wall beside entry with hanging cage lantern, curved bracket and raised stone band.",
+   "ours": [
+    7.6,
+    3,
+    9.3,
+    7.5
+   ],
+   "render": 1,
+   "there": "Bare stone return with some yellow flecking.",
+   "says": "Study has much more depth and detail from the bracket, lantern cage and projecting stonework.",
+   "score": 46
+  },
+  {
+   "square": "C1",
+   "shows": "Lower left door leaf with individual planks, thick edge and corroded studded strap.",
+   "ours": null,
+   "render": 1,
+   "there": "No door leaf visible in this view.",
+   "says": "Cannot see the plank construction, hardware or edge.",
+   "score": 0
+  },
+  {
+   "square": "C2",
+   "shows": "Left paving with worn wet surfaces, broken seams and raised sill.",
+   "ours": [
+    2,
+    7.5,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "Scored slabs separated by dark seams.",
+   "says": "Study has finer edge breakup, surface hollows, varied sheen and a separate threshold.",
+   "score": 74
+  },
+  {
+   "square": "C3",
+   "shows": "Right paving, pitted flags with glints in the hollows and chipped front edge.",
+   "ours": [
+    5,
+    7.5,
+    8,
+    10
+   ],
+   "render": 1,
+   "there": "Long scratched slabs with dark wavy joints.",
+   "says": "Study has stronger relief at corners and more variation in roughness and wear.",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "Right entrance paving meeting mottled foot of wall with weathered threshold.",
+   "ours": [
+    7.5,
+    7,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Flat flags against a dark wall and square post foot.",
+   "says": "Study has deeper sill relief and localized staining and wear where wall meets floor.",
+   "score": 62
+  }
+ ],
+ "whole_sha": "1c93537d5b3d98f3155f9b2b169d9553f1184cb8ccde10d873a92e14d89bfd69"
+}
