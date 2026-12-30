@@ -57,7 +57,7 @@ def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed
         a, c = np.array(path[i], float), np.array(path[i+1], float); d = (c-a)/np.hypot(*(c-a)); n = np.array([d[1], -d[0]]); at = i and corner; ends = lambda o: (o if corner == 'out' else -o)
         s, e = (0 if not i else (ends(.22)-DEEP if corner == 'out' else ends(.22))), (np.hypot(*(c-a))+(ends(.22) if corner and i == 0 else 0))
         course(m, a+d*s, a+d*e, h-COPE, COPE, .22, DEEP, R, 1.25, .035, 'd' if state != 'whole' else 'kd', loose, gone, rough=rough)
-        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP+.2, 1), (-DEEP+.2, 0))], None, .62)        # the bed the fallen stones have left
+        if state != 'whole': m.quad('XanRock', *[(*(a+n*q+d*(np.hypot(*(c-a)) if t else 0)), h-COPE) for q, t in ((.17, 0), (.17, 1), (-DEEP-.25, 1), (-DEEP-.25, 0))], None, .62)      # it looks up        # the bed the fallen stones have left
         s, e = (0 if not i else (ends(b+.14)-.3 if corner == 'out' else ends(b+.14))), np.hypot(*(c-a))+(ends(b+.14) if corner and i == 0 else 0)
         course(m, a+d*s, a+d*e, 0, .30, b+.14, .34, R, 1.5, .04, 'kd', loose, 0, rough=rough)
         if panel and band == 'keys': s2, e2 = (0 if not i else (ends(b*.6+.10)-.3 if corner == 'out' else ends(b*.6+.10))), np.hypot(*(c-a))+(ends(b*.6+.10) if corner and i == 0 else 0); course(m, a+d*s2, a+d*e2, .30, panel[0]-.17-.33, b*.6+.10, .30, R, 1.15, .04, 'kd', loose, 0, rough=rough, mat=WALL[who])
@@ -83,7 +83,7 @@ def cheek(m, x, w, y0, z0, y1, z1, R, rise=.34, who='old', loose=.01, down=None)
     low = min(z0, z1) if down is None else down
     for s in (-1, 1):
         X = x+s*w/2; a, b = (X, y0, z0+rise-.2), (X, y1, z1+rise-.2); c, d = (X, y1, low), (X, y0, low); Q = [d, c, b, a] if s > 0 else [a, b, c, d]; Q = Q if s < 0 else [d, a, b, c]; P = np.array([d, c, b, a] if s < 0 else [c, d, a, b], float); n = np.cross(P[1]-P[0], P[2]-P[0]); P = P if n[0]*s > 0 else P[::-1]
-        m.poly(WALL[who], P, np.stack([P[:, 1]/4, P[:, 2]/4], 1), .92)
+        m.poly(WALL[who], P, np.stack([P[:, 1]/7, P[:, 2]/4], 1), .92)
     m.quad(WALL[who], (x-w/2, y1, low), (x+w/2, y1, low), (x+w/2, y1, z1+rise-.1), (x-w/2, y1, z1+rise-.1), None, .9)
     hull(m, [(x+i*w/2, y, z) for i in (-1, 1) for y, z in ((y0, z0+rise), (y1, z1+rise), (y1, low), (y0, low))])
 

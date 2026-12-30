@@ -80,7 +80,7 @@ def sun_disc(r=1.5, seed=1):
     for i in range(48):                                                        # a ring of short strokes outside the rays
         b = math.tau*i/48; d, s = np.array([math.cos(b), 0, math.sin(b)]), np.array([-math.sin(b), 0, math.cos(b)]); q_ = [d*r*.79-s*.012*r, d*r*.79+s*.012*r, d*r*.86+s*.018*r, d*r*.86-s*.018*r]; q_ = [p+(0, -.052, 0) for p in q_]; v = np.cross(q_[1]-q_[0], q_[2]-q_[0]); m.quad('XanMetal', *(q_ if v[1] < 0 else q_[::-1]), [(p[0]*.5, .62+.17*(p[2]/r)) for p in (q_ if v[1] < 0 else q_[::-1])], 1.15)
     for rows in m.parts.values():                                              # three thousand years of green in what lies deep, and run down from it
-        for i, (P, UV, C, N) in enumerate(rows): p = P.reshape(-1, 3); g = np.clip(.45+.5*np.sin(p[:, 0]*9+2.2*np.sin(p[:, 2]*3))*np.sin(p[:, 2]*5+1.3)+(p[:, 1] > -.06)*.55-(p[:, 2]/r)*.18, 0, 1)[:, None]; rows[i] = (P, UV, np.clip(C.reshape(-1, 3)*(1-g*(.62, .18, .30))+g*(.02, .10, .08), 0, 1.4).reshape(P.shape), N)
+        for i, (P, UV, C, N) in enumerate(rows): p = P.reshape(-1, 3); g = np.clip(.45+.5*np.sin(p[:, 0]*9+2.2*np.sin(p[:, 2]*3))*np.sin(p[:, 2]*5+1.3)+(p[:, 1] > -.06)*.55-(p[:, 2]/r)*.18, 0, 1)[:, None]; rows[i] = (P, UV, np.clip(C.reshape(-1, 3)*(1-g*(.34, .12, .10))+g*(.0, .035, .03), 0, 1.4).reshape(P.shape), N)
     m.solid((0, -.06, 0), (r*1.6, .12, r*1.6)); return m
 
 
@@ -120,7 +120,7 @@ def hoist(L=2.6, seed=1):
     """A squared beam over a shaft with a sheave slung from it in a strop of rope: its middle at the origin, along x."""
     m = Mesh(); craft.member(m, (-L/2, 0, 0), (L/2, 0, 0), .17, .20, look.WOOD, 'beam0', seed=seed); craft.turns(m, (0, 0, 0), (1, 0, 0), .20, .23, 6, .020, look.REED, 'rope'); R = random.Random(seed)
     for g in (-1, 1): block(m, (g*.055, 0, -.56), (.04, .24, .40), None, .015, '', 'XanWood', .75, R); craft.rope(m, [(g*.03, g*.02, -.10), (g*.045, 0, -.22)], .018, look.REED, tail=False)
-    craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); craft.pin(m, (.03, 0, -.36), (-.03, 0, -.36), .115, look.WOOD, 'beam0', sides=14, heads=(False, False))
+    craft.pin(m, (.10, 0, -.36), (-.10, 0, -.36), .020, look.BRONZE, 'bar'); q_ = Mesh(); q_.lathe('XanWood', (0, 0, -.034), [(.004, 0), (.045, 0), (.05, .008), (.115, .008), (.120, .016), (.098, .034), (.120, .052), (.115, .060), (.05, .060), (.045, .068), (.004, .068)], 18, [.5, .8, .5, .95, 1., .45, 1., .95, .5, .8, .5], wraps=1); q_ = {k: [(P @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])+(0, 0, -.36), UV, C, N @ np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]])) for P, UV, C, N in v] for k, v in q_.parts.items()}; [m._put(k, *r) for k, v in q_.items() for r in v]
     for g in (-1, 1): craft.turns(m, (g*(L/2-.22), 0, 0), (1, 0, 0), .19, .22, 3, .016, look.REED, 'rope')
     return m
 
@@ -133,7 +133,7 @@ def sledge(L=1.9, w=.85, load=True, seed=1):
     craft.member(m, (-w/2, -L*.50, .27), (w/2, -L*.50, .27), .07, .07, look.WOOD, 'beam0'); m.solid((0, 0, .1), (w, L, .2))
     if load:
         import carved
-        h = carved.head('reptile', .92, 1700, whole=True); m.add(h, (0, .50, .20), 0.); m.hulls = []; m.solid((0, 0, .5), (.62, 1.05, .62)); [craft.turns(m, (0, y, .50), (0, 1, 0), .72, .66, 2, .016, look.REED, 'rope', up=(1, 0, 0)) for y in (.22, -.12)]
+        h = carved.head('reptile', .92, 1700, whole=True); m.add(h, (0, -.46, .20), math.pi); m.hulls = []; m.solid((0, 0, .5), (.62, 1.05, .62)); [craft.turns(m, (0, y, .50), (0, 1, 0), .72, .66, 2, .016, look.REED, 'rope', up=(1, 0, 0)) for y in (.22, -.12)]
     return m
 
 

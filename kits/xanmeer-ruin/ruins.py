@@ -33,18 +33,33 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
                 last = j == (len(q)-2 if tip else 0); D = .5+R.uniform(0, .5); block(m, (a+(s+e)/2, D/2-face(z+H/2)+R.uniform(-.02, .02), z), (e-s-.008, D, H-.006), rot(R.uniform(-.05, .05)*last), .032, 'd' if last else 'kd', SLAB if last or i == n-1 else WALL[who], R=R, rough=.30 if last else .08)
     lump = np.random.default_rng(seed+9).uniform(-1, 1, (9, 13))
     def core(s, t):
-        x = .15+s*(L-.3); w = np.clip(1-abs(x-mid)/(half*.95), 0, 1)
+        x = -.04+s*(L+.08); w = np.clip(1-abs(x-mid)/(half*.95), 0, 1)
         if t > .999: return x, deep+.45, h-.03
         t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
     rubble(m, core, 12, 8, tone=np.array([.52, .46, .38])*1.)
-    for i in range(int(10*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
-        t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.30, .82); block(m, (x, y+.05+R.uniform(0, .12), z-.16), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
+    def fill(p, w, d, h_, A, tone):                            # a stone of the fill: a box with its corners knocked, twelve triangles
+        q = np.array([(i, j, k) for k in (-1, 1) for j in (-1, 1) for i in (-1, 1)], float)*(w/2, d/2, h_/2)*np.array([[R.uniform(.62, 1.05) for _ in range(3)] for _ in range(8)]) @ A.T+p
+        for f_ in ((0, 1, 5, 4), (1, 3, 7, 5), (3, 2, 6, 7), (2, 0, 4, 6), (4, 5, 7, 6)): m.quad(SLAB if R.random() < .55 else 'XanRock', *q[list(f_)], None, tone*R.uniform(.85, 1.1))
+    ny = max(5, round(h/.27)); nx = max(6, round(L/.40))
+    for j in range(ny):
+        for i in range(nx): s, t = (i+.5+.5*(j % 2)+R.uniform(-.3, .3))/nx, (j+.5+R.uniform(-.25, .25))/ny*.90; s = min(max(s, .0), 1.); x, y, z = core(s, t); w = L/nx*R.uniform(.85, 1.45); fill(np.array((x, y+.06+R.uniform(-.05, .09), z)), w, R.uniform(.34, .55), h/ny*R.uniform(.85, 1.35), rot(R.uniform(-.35, .35), R.uniform(-.16, .16), R.uniform(-.25, .25)), R.uniform(.55, .95))
     for i in range(int(13*spill*L/7)):                          # what came out of it
-        far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
+        far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.16*s, (.62-far*1.7)*h*.30) if y > -b else -.18*s
         A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.7, 1.7), s*R.uniform(.5, 1.05), s*R.uniform(.42, .72)), A, .05, '', R=R, rough=.42); hull(m, q)
     for s, e in ((0, mid-edge(-1, h/2)), (mid+edge(1, h/2), L)):
         if e-s > .3: hull(m, [(x, y, z) for x in (s, e) for y, z in ((-b, 0), (.9, 0), (-.05, h), (.9, h))])
     hull(m, [(mid-half, .25, 0), (mid+half, .25, 0), (mid-half, deep*.9, h*.95), (mid+half, deep*.9, h*.95), (mid-half, deep+.6, 0), (mid+half, deep+.6, 0)]); return weather(m)
+
+
+def grit(w=3., d=2., n=70, seed=1):
+    """What the fall of great stones leaves on a floor: chips from a thumb's to a fist's size, thick near the middle, a few larger. No solid: a foot does not feel it."""
+    m = Mesh(); R = random.Random(f'grit{w}{d}{n}{seed}')
+    for i in range(n):
+        r = R.random()**.75; a = R.uniform(0, 6.283); s = .035+.13*R.random()**3; p = np.array((r*w/2*math.cos(a), r*d/2*math.sin(a), 0)); k = 5; T = [R.uniform(0, .5)+j*math.tau/k for j in range(k)]; Q = [p+(s*R.uniform(.7, 1.2)*math.cos(t), s*R.uniform(.7, 1.2)*math.sin(t), -.005) for t in T]; U_ = [p+(q-p)*R.uniform(.45, .8)+(0, 0, s*R.uniform(.45, .95)) for q in Q]; c = R.uniform(.55, 1.1); mat = SLAB if R.random() < .7 else 'XanRock'
+        for j in range(k): m.quad(mat, Q[j], Q[(j+1) % k], U_[(j+1) % k], U_[j], None, c*.8)
+        o = sum(U_)/k
+        for j in range(k): m.tris(mat, [U_[j], U_[(j+1) % k], o], [(v[0]/4, v[1]/4) for v in (U_[j], U_[(j+1) % k], o)], c)
+    return m
 
 
 def tumble(w=2.6, d=2., n=9, seed=1, big=.9):
@@ -101,6 +116,8 @@ def roots(h=2.44, wide=3.4, n=11, r=.17, out=1.5, trunk=True, seed=1):
         S = np.linspace(0, 1, 10); face = [(x0+(x1-x0)*s**.75+a0*math.sin(3.2*s*math.pi+f0)*s+a1*math.sin(8*s+f1)*s, -.27-b*s-.05*math.sin(5*s+f1)*(s > .1), (h-.12)*(1-s)+.05) for s in S]; e = np.array(face[-1])
         path = [(x0*.7, .60, h+.50*big), (x0*.9, .28, h+.20), (x0, -.06, h+.12), (x0, -.27, h+.0), *face[1:], e+(R.uniform(-.12, .22)*np.sign(t+.01), -far*.4, -.01), e+(R.uniform(-.1, .5)*np.sign(t+.01), -far*.8, .0), e+(R.uniform(.0, .7)*np.sign(t+.01), -far, -.14)]
         tube(m, np.array(path, float), r*big, r*big*.30, col, 5, seed=i+seed*50)
+        for q_ in range(2):                                     # threads that let go of it and find a joint
+            k = R.randrange(4, len(path)-3); p = np.array(path[k], float); g = R.choice((-1, 1)); l_ = R.uniform(.25, .6); tube(m, craft.smooth_path([p, p+(g*l_*.35, -.02, -l_*.25), p+(g*l_*.55, .01, -l_*.7), p+(g*l_*.9, -.01, -l_*R.uniform(.8, 1.2))], .12), .026, .006, tuple(c_*.85 for c_ in col), 4, seed=i*7+q_)
         if i % 2: k = R.randrange(5, 9); p = np.array(path[k], float); g = R.choice((-1, 1)); tube(m, [p, p+(g*.12, -.03, -.16*h*.5), p+(g*.20, -.04-b*.1, -.16*h), (p[0]+g*.30, p[1]-.10-b*.2, max(-.05, p[2]-.42*h))], r*.34*big, r*.10, col, 4, seed=i*7)
     if trunk: a = np.linspace(0, math.tau, 13); m.lathe('XanRock', (0, .7, h-.05), [(.90, 0), (.58, .30), (.42, .80), (.33, 1.6), (.27, 2.4), (.24, 2.9)], 12, [.5, .55, .6, .6, .6, .6], wraps=2); P_, UV_, C_, N_ = m.parts['XanRock'][-1]; m.parts['XanRock'][-1] = (P_, UV_, C_*np.array([1., .80, .58]), N_); m.solid((0, .7, h+1.), (.9, .9, 2.1))
     return weather(m, damp=.6, green=.4)
@@ -131,4 +148,4 @@ def claw(h=3.7, lean=1.35, r=.46, seed=1):
     return weather(m, damp=.8, green=.35)
 
 
-PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw)}
+PIECES = {f.__name__: f for f in (breach, tumble, portal, drum, roots, curtain, lianas, claw, grit)}

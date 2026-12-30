@@ -83,7 +83,7 @@ def _frame():
 
 def works_ladder(h=3.):
     from lite import works
-    return works.ladder(h, look.WOOD, look.REED)
+    return works.ladder(h, look.WOOD, look.REED, w=.58)
 
 
 def landing():
@@ -111,7 +111,7 @@ def rooms():
         else: P.put(outside.paving, (0, 0, z), 0., w=W, d=W, seed=4)
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
-    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W*.62, 3)); P.put(relics.hoist, (W/2, W/2+.02, z2+H-.75), 0., L=round(W*.60, 3), seed=2); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0)
+    P.put(relics.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(relics.hoist, (W/2, W/2, H-.42), 0., L=round(W+.30, 3)); P.put(relics.hoist, (W/2, W/2+.02, z2+H-.75), 0., L=round(W+.30, 3), seed=2); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0)
     P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(relics.jaw_bar, (1.9, 0, 0), math.pi); P.put(ruins.tumble, (W/2, W/2, z3), .4, w=2.2, d=1.8, n=8, seed=2, big=.8); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)

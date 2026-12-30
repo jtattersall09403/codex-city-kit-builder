@@ -19,7 +19,7 @@ def vault(L=4*U, span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', 
             n = max(1, round(L/1.9))
             for j in range(n):
                 x0, x1 = L*j/n, L*(j+1)/n; o = R.random(); q = [(x0, Y(a), z), (x1, Y(a), z), (x1, Y(b), z), (x0, Y(b), z)]; q = q if side else q[::-1]; q = q if np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[2] < 0 else q[::-1]; m.quad(mat, *q, None, t*.72)
-            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z, min(.40, up*.6), 0., .34, R, 1.5, .035, 'k', .012, tone=t)
+            course(m, *(((L, b), (0, b)) if side == 0 else ((0, Y(b)), (L, Y(b)))), z, min(.40, up*.6), 0., .34, R, 1.15, .05, 'k', .030, gone=.0, rough=.24, tone=t)
             f0 = z+min(.40, up*.6); e = .03; q = [(0, Y(b-e), f0), (L, Y(b-e), f0), (L, Y(b-e), z+up+.02), (0, Y(b-e), z+up+.02)]; g = np.cross(np.subtract(q[1], q[0]), np.subtract(q[2], q[0]))[1]; m.quad(mat, *(q if g*(1 if side == 0 else -1) > 0 else q[::-1]), None, t*.84)
     z = spring+rise; c = cuts(R, L, 1.4)
     if open_: [m.quad(mat, *(q if g else q[::-1]), None, .7) for g, y in ((0, span/2-gap/2), (1, span/2+gap/2)) for q in ([(0, y, z), (L, y, z), (L, y, z+1.6), (0, y, z+1.6)],)]; [m.quad(mat, *(q if g else q[::-1]), None, .7) for g, x in ((1, 0), (0, L)) for q in ([(x, span/2-gap/2, z), (x, span/2+gap/2, z), (x, span/2+gap/2, z+1.6), (x, span/2-gap/2, z+1.6)],)]; return m
