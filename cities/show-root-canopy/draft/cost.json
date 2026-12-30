@@ -252,11 +252,12 @@
 "big": true
 },
 "ARGRcnClosedRoom": {
-"triangles": 17875,
+"triangles": 18068,
 "sheets": [
 "RooFibre",
 "RooStrand",
 "SpoFlesh",
+"SpoGill",
 "SpoGlow"
 ],
 "middle": [
@@ -1042,11 +1043,12 @@
 "big": true
 },
 "ARGRcnGillHall": {
-"triangles": 34812,
+"triangles": 39514,
 "sheets": [
 "RooFibre",
 "RooStrand",
 "SpoFlesh",
+"SpoGill",
 "SpoGlow"
 ],
 "middle": [
@@ -1058,17 +1060,31 @@
 "big": true
 },
 "ARGRcnHallCaps": {
-"triangles": 37047,
+"triangles": 34551,
 "sheets": [
 "SpoFlesh",
 "SpoGlow"
 ],
 "middle": [
-9.3,
-10.5,
-30.2
+12.7,
+18.7,
+22.3
 ],
-"radius": 510.6,
+"radius": 455.9,
+"big": true
+},
+"ARGRcnHallThreads": {
+"triangles": 19560,
+"sheets": [
+"RooStrand",
+"SpoFlesh"
+],
+"middle": [
+-2.9,
+731.1,
+-28.4
+],
+"radius": 495.9,
 "big": true
 },
 "ARGRcnHallWay": {
@@ -1257,6 +1273,23 @@
 "radius": 817.6,
 "big": true
 },
+"ARGRcnKnotFit": {
+"triangles": 19036,
+"sheets": [
+"RooFibre",
+"RooGoods",
+"RooLeaf",
+"RooSap",
+"RooStrand"
+],
+"middle": [
+-435.7,
+2251.8,
+-18.4
+],
+"radius": 704.0,
+"big": true
+},
 "ARGRcnLamp": {
 "triangles": 392,
 "sheets": [
@@ -1330,6 +1363,23 @@
 112.0
 ],
 "radius": 375.6,
+"big": true
+},
+"ARGRcnNestFit": {
+"triangles": 21770,
+"sheets": [
+"RooFibre",
+"RooLeaf",
+"RooMud",
+"RooStrand",
+"RooWick"
+],
+"middle": [
+-197.3,
+961.8,
+95.3
+],
+"radius": 442.5,
 "big": true
 },
 "ARGRcnNestRoom": {
@@ -1762,8 +1812,45 @@
 "radius": 146.5,
 "big": true
 },
+"ARGRcnStemFit": {
+"triangles": 11101,
+"sheets": [
+"RooFibre",
+"RooHeart",
+"RooIron",
+"RooMud",
+"RooWick",
+"RooWood"
+],
+"middle": [
+-9.1,
+23.4,
+175.7
+],
+"radius": 318.8,
+"big": true
+},
+"ARGRcnStemHung": {
+"triangles": 21219,
+"sheets": [
+"RooFibre",
+"RooHeart",
+"RooStrand",
+"SpoCap",
+"SpoFlesh",
+"SpoGill",
+"SpoGlow"
+],
+"middle": [
+0.0,
+-0.3,
+218.8
+],
+"radius": 373.6,
+"big": true
+},
 "ARGRcnStemIn": {
-"triangles": 38042,
+"triangles": 21496,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -1771,6 +1858,7 @@
 "RooStrand",
 "SpoCap",
 "SpoFlesh",
+"SpoGill",
 "SpoGlow"
 ],
 "middle": [

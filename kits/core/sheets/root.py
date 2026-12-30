@@ -233,9 +233,9 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(58, 22, 4), lin(186, 100, 20), k**1.4)
-    C = mix(mix(C, lin(238, 170, 66), B*.55), lin(44, 26, 14), D*.8)
-    G = mix(lin(48, 10, 0), lin(224, 116, 18), k**1.8)*(.22+.70*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    C = mix(lin(44, 16, 3), lin(148, 84, 10), k**1.4)
+    C = mix(mix(C, lin(206, 144, 40), B*.55), lin(44, 26, 14), D*.8)
+    G = mix(lin(40, 12, 0), lin(196, 116, 12), k**1.8)*(.16+.60*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
     h = (.0018*swirl+.0022*B+.0012*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
@@ -255,6 +255,21 @@ def flesh(N=1024, metres=2., seed=101):
     C = mix(C, lin(112, 86, 58), np.clip(edge*.40+bruise*.24+pore*.35, 0, .7))
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.full(s, .20, "f4"), metres, "plaster", .9)
     return C, h, shine, metres
+
+
+def gill(N=512, metres=.5, seed=131, n=34):
+    """The under side of a fungus: thin leaves of flesh side by side, running along v from stem to rim, deep and dark between. It gives no light of its own: what is lit under a cap is its rim."""
+    s = (N, N)
+    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
+    g = np.random.default_rng(seed)
+    w = xx*n+.10*noise(seed, 1, 5, 1.6, stretch=5., shape=s)
+    i, q = np.floor(w).astype(int) % n, abs((w % 1)*2-1)
+    short = (i % 2 == 1)*ease(np.sin(yy*2*math.pi+g.uniform(0, 6, n)[i]), -.3, .6)          # a short one between two long ones, coming and going
+    blade = np.clip(1-q*1.25, 0, 1)**.7*(1-.65*short)
+    fib, mid = noise(seed+1, 5, 200, .8, stretch=8., shape=s), noise(seed+2, 1, 8, 1.4, shape=s)
+    tone = g.uniform(.82, 1.12, n)[i]
+    C = mix(lin(34, 44, 46), lin(172, 184, 180), blade)*(tone*(1+.10*fib+.08*mid))[..., None]
+    return np.clip(C, 0, 1).astype("f4"), (.0065*blade+.0003*fib).astype("f4"), np.full(s, .16, "f4"), metres
 
 
 def cap(N=1024, metres=3., seed=111):

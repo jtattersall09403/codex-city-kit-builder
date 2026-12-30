@@ -194,14 +194,14 @@
   ],
   "the hall of the braid": [
    [
-    -3.5,
-    26.800000000000004,
-    -1.9500000000000002
+    -3.1500000000000004,
+    25.300000000000004,
+    -1.9000000000000001
    ],
    [
-    -6.6000000000000005,
+    -6.7,
     33.400000000000006,
-    -0.8999999999999999
+    -1.7000000000000002
    ],
    16
   ],
@@ -489,10 +489,10 @@
    "radius": 7.0,
    "colour": [
     1.0,
-    0.62,
-    0.24
+    0.72,
+    0.36
    ],
-   "strength": 0.8,
+   "strength": 1.0,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -507,10 +507,10 @@
    "radius": 5.0,
    "colour": [
     1.0,
-    0.62,
-    0.24
+    0.72,
+    0.36
    ],
-   "strength": 0.6,
+   "strength": 0.75,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -525,10 +525,10 @@
    "radius": 5.0,
    "colour": [
     1.0,
-    0.62,
-    0.24
+    0.72,
+    0.36
    ],
-   "strength": 0.45,
+   "strength": 0.5625,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -543,10 +543,10 @@
    "radius": 5.5,
    "colour": [
     1.0,
-    0.62,
-    0.24
+    0.72,
+    0.36
    ],
-   "strength": 0.4,
+   "strength": 0.5,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -561,10 +561,10 @@
    "radius": 6.0,
    "colour": [
     1.0,
-    0.62,
-    0.24
+    0.72,
+    0.36
    ],
-   "strength": 0.55,
+   "strength": 0.6875,
    "shadow": false,
    "why": "light in the sap itself"
   },
@@ -615,10 +615,10 @@
    "radius": 5.5,
    "colour": [
     1.0,
-    0.6,
-    0.26
+    0.7,
+    0.36
    ],
-   "strength": 0.4,
+   "strength": 0.45,
    "shadow": false,
    "why": "sap that weeps through the wall"
   },
@@ -626,17 +626,17 @@
    "id": "seep-1",
    "kind": "glow",
    "at": [
-    -3.3,
-    24.4,
-    0.3
+    -3.0,
+    24.0,
+    -0.6
    ],
    "radius": 5.5,
    "colour": [
     1.0,
-    0.6,
-    0.26
+    0.7,
+    0.36
    ],
-   "strength": 0.4,
+   "strength": 0.95,
    "shadow": false,
    "why": "sap that weeps through the wall"
   },
@@ -651,10 +651,10 @@
    "radius": 5.5,
    "colour": [
     1.0,
-    0.6,
-    0.26
+    0.7,
+    0.36
    ],
-   "strength": 0.4,
+   "strength": 0.45,
    "shadow": false,
    "why": "sap that weeps through the wall"
   },
@@ -669,10 +669,10 @@
    "radius": 5.5,
    "colour": [
     1.0,
-    0.6,
-    0.26
+    0.7,
+    0.36
    ],
-   "strength": 0.4,
+   "strength": 0.45,
    "shadow": false,
    "why": "sap that weeps through the wall"
   }
@@ -1025,7 +1025,29 @@
    "what": "a lamp of hide"
   },
   {
-   "id": "show-root-canopy/81bf4e5dad9a14a1",
+   "id": "show-root-canopy/78a1da1eafc7f02d",
+   "key": "ARGRcnKnotFit",
+   "mesh": "ARGRcnKnotFit",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/f11df3959fbc1404",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",

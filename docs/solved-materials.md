@@ -58,7 +58,7 @@ cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)
 | ![lit hide](images/solved/root.jpg) | **lit hide**<br>Scraped hide laced on withies with the light behind it: a window, a lamp | `C, h, s, m, _, g = root.hide(); field.save(out, 'RooHide', C, h, s, m, glow=g)` | `root.hide` | 1 sheet with its light | the root-canopy lane |
 | ![wicker](images/solved/root.jpg) | **wicker**<br>Basket work as strong as a wall: thick withies over and under upright stakes, for a woven room, a trap or a great basket | `field.save(out, 'RooWick', *root.wicker())` | `root.wicker` | 1 sheet of 1024 | the root-canopy lane |
 | ![Hist sap](images/solved/root.jpg) | **Hist sap**<br>Sap in a pool, a drip or set over a wall: a deep liquid that glows | `C, h, s, m, _, g = root.sap(); field.save(out, 'RooSap', C, h, s, m, glow=g)` | `root.sap` | 1 sheet with its light | the root-canopy lane |
-| ![fungus](images/solved/root.jpg) | **fungus**<br>The white flesh, the dark cap and the lit skin of a giant fungus | `field.save(out, 'SpoFlesh', *root.flesh())` | `root.flesh` | 3 sheets of 1024 | the root-canopy lane |
+| ![fungus](images/solved/root.jpg) | **fungus**<br>The white flesh, the dark cap, the gills and the lit skin of a giant fungus | `field.save(out, 'SpoFlesh', *root.flesh())` | `root.flesh` | 3 sheets of 1024, 1 of 512 | the root-canopy lane |
 
 ## Your list
 

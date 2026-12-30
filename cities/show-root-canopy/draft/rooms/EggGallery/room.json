@@ -504,6 +504,28 @@
    "turn": 0.0,
    "scale": 1,
    "what": "the nest room"
+  },
+  {
+   "id": "show-root-canopy/e465ba5dbc481b47",
+   "key": "ARGRcnNestFit",
+   "mesh": "ARGRcnNestFit",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
   }
  ]
 }
