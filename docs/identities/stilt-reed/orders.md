@@ -44,3 +44,7 @@ The owner, today: "Keep getting the skills and reusable codebase stuff updated t
 5. Keep `cities/show-<lane>/lessons.md`: a row when something works after it first failed. No lane has one yet: write yours now from what you remember, ten rows at most.
 
 `tools/handover.py check` now fails while `tools/shared.py owed` lists anything. The recipe: the last section of `docs/materials-and-methods.md`.
+
+## Push after every round
+
+Nothing of yours has been pushed for about an hour. Commit and push what stands now, faults and all, then after each round of cures: a session that ends takes unpushed work with it. Merge main in the same step (the joined shared code, and new: `lite/sculpt.py`, `lite/winding.py`), and build only the scenes a cure touches.
