@@ -63,7 +63,9 @@ def tube(m, at, L, r=.028, seed=0, sides=8, tip=0.):
     m.grid(METAL, P, U, old(P, c, seed))
     m.poly(METAL, P[-1, :-1], [(.1, v0)]*sides, .7)
     m.poly(METAL, P[0, :-1][::-1]+[0, 0, .012], [(.1, v0)]*sides, .10)
-    m.beam(METAL, at, top, .008, .008, .8, (v0, v0+.01))
+    for q, w, k_ in ((top-[0, 0, .012], .010, 1.16), (top-[0, 0, .055], .007, 1.10), (bot+[0, 0, .05], .009, 1.12)):      # a rolled rim at its head, a bead under it and a collar at its mouth
+        wire(m, [(q[0]+r*k_*math.cos(a), q[1]+r*k_*math.sin(a), q[2]) for a in np.linspace(0, math.tau, 9)], w, sides=3)
+    wire(m, [at, top+[0, 0, .015]], .006, sides=3)
 
 
 def cluster(n=5, L=1.1, r=.17, seed=0):
@@ -206,12 +208,15 @@ def wave_(P, r):
 def lamp(seed=0, drop=.7):
     """A shallow copper bowl on three wires from one ring: the flame's bed is at (0, 0, -drop+.05), .16 wide. Gives (mesh, fire row at the origin)."""
     m = Mesh()
-    m.lathe(METAL, (0, 0, -drop), [(.0, 0), (.11, .01), (.19, .06), (.21, .10)], 12, .95)
-    m.lathe(METAL, (0, 0, -drop+.012), [(.0, 0), (.10, .01), (.18, .055), (.205, .09)], 12, .45)
+    m.lathe(METAL, (0, 0, -drop), [(.0, 0), (.11, .01), (.19, .06), (.205, .092), (.222, .098), (.222, .108), (.21, .10)], 20, .95)
+    m.lathe(METAL, (0, 0, -drop+.012), [(.0, 0), (.10, .01), (.18, .055), (.205, .09)], 20, .45)
     P, U, C, N = m.parts[METAL][-1]
     m.parts[METAL][-1] = (P[:, ::-1], U[:, ::-1], C[:, ::-1], -N[:, ::-1])
     for a in (0, 2.09, 4.19):
-        wire(m, [(.2*math.cos(a), .2*math.sin(a), -drop+.10), (.03*math.cos(a), .03*math.sin(a), -.06), (0, 0, 0)], .006, sides=3)
+        craft.chain(m, [(.205*math.cos(a), .205*math.sin(a), -drop+.095), (.025*math.cos(a), .025*math.sin(a), -.05)], IRON, "bar", .052, .0055)
+        stones(m, [cuboid((.205*math.cos(a), .205*math.sin(a), -drop+.075), (.03, .03, .03), a)], IRON.mat, .9, .008, .001)
+    wire(m, [(.032*math.cos(a), .032*math.sin(a), -.055) for a in np.linspace(0, math.tau, 9)], .008, sides=4)
+    wire(m, [(0, 0, 0), (0, 0, -.055)], .010, sides=4)
     return m, dict(kind="lamp", at=[0, 0, -drop+.05], width=.12)
 
 

@@ -11,7 +11,7 @@ import ko_green as L_
 import ko_gear as G
 import ko_metal as T
 import ko_stone as K
-from ko_base import CLAY, COPPER, FIELD, IRON, METAL, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, reveal, skin, stones, tone, wave
+from ko_base import CLAY, COPPER, FIELD, IRON, METAL, NEW, OLD, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, reveal, skin, stick, stones, tone, wave
 from lite import cover, works
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
@@ -74,6 +74,8 @@ def cliff():
         g = np.clip(np.maximum(g, .7*np.exp(-np.clip(seamline(s)-z, 0, 9)/2.4)*(z < seamline(s))*np.clip(wave(P*[2.4, 1, .25], 1.4, 6)+.25, 0, 1)), 0, 1)[:, None]
         return np.stack([c, c, c*.97], 1)*(1-g*np.array([.62, .12, .34]))
     skin(m, ROCK, region, face, .62, tint=shade)
+    stick(m, region.buffer(-.2), face, .30, False, shade, 7, ROCK, (.6, 2.2), (.10, .42))         # ledges and split blocks, large and small
+    stick(m, region.buffer(-.2), face, .55, False, shade, 8, ROCK, (.22, .7), (.05, .20))
     for h in holes:
         o = np.array(h.exterior.coords)[:-1]
         if Polygon(o).exterior.is_ccw is False:
@@ -150,7 +152,7 @@ def models():
     piece("FrontHigh", lambda: housefront(*LEDGES[2], 6, 1.1, -1.4), big=True)
     piece("DoorFlapS", lambda: K.leaf(1.05, 2.03, "hide", 3))
     piece("Ledge", ledge, big=True)
-    piece("Forge", lambda: G.forge(3, GAP+1.0)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2)); piece("KilnCold", lambda: K.kiln(.9, 5))
+    piece("Forge", lambda: G.forge(3, GAP+1.0)); piece("Moulds", lambda: G.moulds(8, 2.8, 4)); piece("Kiln", lambda: K.kiln(1.25, 2, True)); piece("KilnCold", lambda: K.kiln(.9, 5))
     piece("Pit", lambda: K.pit(1.7, 1.5, 3)); piece("Bell", lambda: T.bell(1.05)); piece("BellFrame", bellframe)
     piece("Props", lambda: props(), big=True); piece("PropDoor", lambda: G.prop(2.45, 2.0, 1))
     piece("Slag", slag); piece("WayYard", lambda: K.way([(-8.5, -34), (-6.5, -24), (-1.2, -17.5), (.4, -12), (-3.2, -7.2), (-8.6, -4.4)], 2.4, lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0]), 8, ragged=.7)); piece("Chimney5", lambda: K.chimney(5.2, .45, 4)); piece("Chimney3", lambda: K.chimney(3.4, .40, 6))

@@ -1,0 +1,187 @@
+{
+ "leave": "the round-cornered crazy paving of its wall",
+ "study_sha": "05d0236b4ffdbd5f33cb16b85864a467655bf99bb22dc6ca7fc10480abfc1f6b",
+ "renders": [
+  "hill-5.jpg",
+  "hill-6.jpg"
+ ],
+ "renders_sha": [
+  "e86aadcea158bd77b5a56e0b0b3c77400da281186cea80c2252ef0e2c4a76b59",
+  "579fd33e3ad63c84e44308b5c3663da9449ea0dce96004c977c0fc378f808fff"
+ ],
+ "whole": {
+  "says": "The study is richer in depth, wear and fullness: deep-jointed stone, lashed roof, moss and leaf litter, idol niche, baskets, mask, cloth, bread. Ours is a flat, clean, evenly lit shell with sparse, smooth, repeated props and a pale unreadable lump on the bench.",
+  "score": 52
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark roof of packed reed sticks on lashed poles and rafters; wall of big stones with deep joints",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.6
+   ],
+   "render": 1,
+   "there": "striped cane roof, plank eaves beam, stone wall",
+   "says": "study richer: roof sticks in relief with lashed poles; ours a smooth striped texture, unlashed thin rods; wall joints shallow and stones smooth; beam a stretched flat board",
+   "score": 58
+  },
+  {
+   "square": "A2",
+   "shows": "reed roof with lashed pole lattice, hanging roots at the skylight; stone wall; small pots",
+   "ours": [
+    2.3,
+    0,
+    4.8,
+    3.6
+   ],
+   "render": 1,
+   "there": "cane roof, eaves beam, herb rack on two ropes, stone wall",
+   "says": "study richer in lashed lattice and stick relief; ours flat blurred cane, herbs flat cards; wall flat",
+   "score": 60
+  },
+  {
+   "square": "A3",
+   "shows": "roof lattice with lashings, pale hanging roots at smoke hole; stone wall; two jars",
+   "ours": [
+    4.6,
+    0,
+    7.1,
+    3.6
+   ],
+   "render": 1,
+   "there": "cane roof with hanging brown rods, beam, wall",
+   "says": "study richer: fine branching roots and lashed lattice; ours roots are straight canes with no branching, lattice sparse, black gap at top",
+   "score": 48
+  },
+  {
+   "square": "A4",
+   "shows": "bell chime on cords from a wooden ring with many cast green bells, roof lattice, stone wall",
+   "ours": [
+    7,
+    0,
+    9.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "tube chime of flat slats on a ring, roof, beam, wall",
+   "says": "study richer: a dozen cast bells on cords; ours five flat open slats and a pale blob; roof unlashed, wall flat",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "stone wall with coloured beads set in it; carved stone seat end; stitched cushion on bench",
+   "ours": [
+    0,
+    3.4,
+    3.1,
+    7
+   ],
+   "render": 1,
+   "there": "stone wall, carved stone seat, stacked boards, candle",
+   "says": "study richer in stone depth, mortar shadow and pitting, beads, cushion with stitching; ours flat smooth stones, plain stacked boards for soft goods",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "wall niche with carved idol, stone shelves with pots, big red jars, two woven baskets, fern",
+   "ours": [
+    2.8,
+    3.2,
+    5.4,
+    7
+   ],
+   "render": 1,
+   "there": "shelves with three bottles, two jars, hearth frame",
+   "says": "study much fuller: idol niche, many pots, two woven baskets, sack, fern; ours has none of niche, baskets or plant and near empty shelves",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "shelves with varied pots, carved mask, iron chain and cauldron, basket, banded wooden chest, fern",
+   "ours": [
+    4.2,
+    3.4,
+    8.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "shelves with bottles, chain and pot, box chest",
+   "says": "study richer: varied turned pots, carved mask, iron-banded chest, basket, fern; ours copies of one bottle, chest a stretched-grain box with wire hoops and a square tab",
+   "score": 42
+  },
+  {
+   "square": "B4",
+   "shows": "stone wall with bead, iron-banded chest, handled clay jug, roll on bench",
+   "ours": [
+    6.7,
+    3,
+    9.6,
+    7.4
+   ],
+   "render": 1,
+   "there": "stone wall, box chest, bench end with pale lumps",
+   "says": "study richer in wall relief, banded chest, handled jug; ours flat wall, box chest, no jug",
+   "score": 42
+  },
+  {
+   "square": "C1",
+   "shows": "round plank table, turned bowl of grain, clay mug, fringed woven cloth on stone bench",
+   "ours": [
+    0,
+    6.2,
+    3.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "round table with bowl, mugs, plate, boards, dome on woven bench",
+   "says": "study richer: planked wood with grain and wear, fringed cloth, shaped mug; ours faceted polygon rim and plate, smeared tabletop texture, painted blot under bowl, no cloth",
+   "score": 52
+  },
+  {
+   "square": "C2",
+   "shows": "wooden plate with a broken loaf and crumbs, table edge, hearth ring stones, mossy flags, dead leaves",
+   "ours": [
+    2.2,
+    6.4,
+    5.2,
+    9.4
+   ],
+   "render": 1,
+   "there": "table with empty plate, hearth stones, flag floor",
+   "says": "study much richer: broken loaf and crumbs, moss, leaves, grit; ours empty faceted plate, clean flat floor, identical speckled stones",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "ring of weathered hearth stones with ash heap, flag floor with moss in joints and fallen leaves",
+   "ours": [
+    4.1,
+    6,
+    7.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "ring of faceted stones with sticks, flag floor, mat edge",
+   "says": "study richer: weathered irregular stones, ash heap, moss and leaves; ours cloned granite-speckle blocks, flat disc bed, clean floor",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "stone slab bench on stone legs, rolled corded blanket",
+   "ours": [
+    7.4,
+    5.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "stone bench with woven mat and pale bone-like shapes",
+   "says": "study much richer: corded blanket roll, worn mottled slab, litter; ours the pale smooth lumps read as an untextured bone or dough, no bedding",
+   "score": 32
+  }
+ ],
+ "whole_sha": "1d0bb90d924ae70ba7b2b97b3aae44f826f297c23128701f20355dd60a001150"
+}

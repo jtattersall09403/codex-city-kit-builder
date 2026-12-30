@@ -1,0 +1,177 @@
+{
+ "leave": "the bare grass in front",
+ "study_sha": "364a6b254b1ef1e56445bac4fb00cff856c2e1aff79721353220cd6ee7714b34",
+ "renders": [
+  "deep-1.jpg",
+  "deep-2.jpg"
+ ],
+ "renders_sha": [
+  "1808a25c8308e0f5c73d6043f9cf201fb180aa9705848023a22cf2dae2f79835",
+  "11d15379a9420e380f8ded6e655f120e4ba7adf7dcdf9fdbf58cd816b689dcd1"
+ ],
+ "whole": {
+  "says": "wall, discs and gate are close; the hill is not: bare vertical earth cutting, roots as evenly spaced stems, trees in a row on a flat top, no roots over the wall, near pillars plain cylinders",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "free tree, far woods, mossed boulders, ferns, the top of a tapered standing stone",
+   "ours": [
+    2.3,
+    3.5,
+    3.0,
+    5.0
+   ],
+   "render": 1,
+   "there": "top of the left standing stone with leaves behind",
+   "says": "study tip is a broken, pitted weathered head; ours a flat sawn top with smooth sides and no lichen or chips. Only 179 px wide: needs a closer render",
+   "score": 80
+  },
+  {
+   "square": "A2",
+   "shows": "free-standing great trees hung with creeper, far rocks",
+   "ours": null,
+   "render": 1,
+   "there": "nothing: free-standing trees",
+   "says": "not counted: free-standing trees are the game's own",
+   "score": null
+  },
+  {
+   "square": "A3",
+   "shows": "leaning timber hoist with pulley wheel, rope, hook, bead-strung wire; small stone cairn top",
+   "ours": [
+    5.2,
+    1.0,
+    6.5,
+    3.0
+   ],
+   "render": 1,
+   "there": "timber hoist with wheel, ropes, bead string",
+   "says": "study has crossbar, hook and iron at the head clear; ours crossbar and hook lost behind fern fronds, pulley a plain disc, cairn at its side missing; bead string equal",
+   "score": 82
+  },
+  {
+   "square": "A4",
+   "shows": "free-standing tree and hanging moss against sky",
+   "ours": null,
+   "render": 1,
+   "there": "nothing: free-standing tree",
+   "says": "not counted: the game's own tree and sky",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "bank thick with ferns and ground creeper, mossed boulder shelf, cairn steps, two standing stones",
+   "ours": [
+    0.0,
+    3.3,
+    2.6,
+    6.3
+   ],
+   "render": 1,
+   "there": "near-vertical bare brown earth with smooth ringed root trunks, a few lumpy rocks, sparse shrubs",
+   "says": "study is far richer: ferns and ground creeper cover the bank, a long mossed boulder shelf; ours a bare cut face, rocks are rounded blobs, roots read as palm stems",
+   "score": 45
+  },
+  {
+   "square": "B2",
+   "shows": "left half of tomb wall: deep-jointed fieldstone, carved discs, voussoir arch, creeper, great roots over the top, standing stone, jar",
+   "ours": [
+    1.5,
+    1.5,
+    5.7,
+    8.0
+   ],
+   "render": 2,
+   "there": "left half of wall: fieldstone, disc, arch, ivy, jar, sack, candles",
+   "says": "masonry, discs and voussoirs about equal; study's great gnarled roots over the wall top are absent, ivy is flat same-size leaf cards, jambs a thin edge",
+   "score": 82
+  },
+  {
+   "square": "B3",
+   "shows": "right half of tomb wall: fieldstone, disc, stepped coping, roots gripping it, beads, basket, mossed rock ledge and creeper",
+   "ours": [
+    4.6,
+    0.8,
+    9.8,
+    8.0
+   ],
+   "render": 2,
+   "there": "right half of wall: fieldstone, disc, ivy, basket",
+   "says": "masonry equal; no roots gripping the coping, no mossed ledge or hanging creeper beside; ivy a uniform card mat hiding the stone",
+   "score": 78
+  },
+  {
+   "square": "B4",
+   "shows": "carved standing stone, beaded cairn with dark mouth, fern bank, mossed ledge, rooted tree",
+   "ours": [
+    7.3,
+    4.6,
+    9.0,
+    7.4
+   ],
+   "render": 1,
+   "there": "standing stone with waves; cairn hidden by a near pillar; bare bank",
+   "says": "stone as good; cairn and its mouth mostly hidden; fern bank, mossed ledge and rooted tree missing, ours bare earth and blob rocks",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "beaded cairn foot with tumbled stones, bare earth, grass tufts",
+   "ours": [
+    0.0,
+    5.4,
+    2.0,
+    8.5
+   ],
+   "render": 1,
+   "there": "cairn foot with stones and beads, bare earth, grass",
+   "says": "cairn stones and beads as good; ground smoother, flatter, less textured than the study's",
+   "score": 88
+  },
+  {
+   "square": "C2",
+   "shows": "offering jars, box, candle bowls before gate, broken paving stones, grass",
+   "ours": [
+    1.1,
+    6.0,
+    5.0,
+    9.6
+   ],
+   "render": 2,
+   "there": "clay jar, plain crate with shrubs, sack, candle stubs in a white glare, paving",
+   "says": "paving as rich; jar faceted, crate a plain box with no goods, no candle bowls, the candle glare burns out the stubs",
+   "score": 78
+  },
+  {
+   "square": "C3",
+   "shows": "woven basket, candle bowls, barrel, fallen rubble, paving, grass",
+   "ours": [
+    5.8,
+    6.3,
+    10,
+    10
+   ],
+   "render": 2,
+   "there": "basket, rubble, plants, a dark half-buried lit thing with a bowl on it",
+   "says": "basket and rubble as rich; the lower object does not read as barrel or lamp, no candle bowls, earth flat with speckle noise",
+   "score": 80
+  },
+  {
+   "square": "C4",
+   "shows": "standing stone foot, rubble, earth, thick grass",
+   "ours": [
+    7.6,
+    6.3,
+    9.6,
+    9.2
+   ],
+   "render": 1,
+   "there": "foot of the right pillar on bare earth",
+   "says": "study stone foot is bedded in rubble and tufts; ours a smooth shaft meeting flat ground with a clean seam, no rubble",
+   "score": 75
+  }
+ ],
+ "whole_sha": "b052fb857c0576181ced012969c4948eac766683bcd12af2ead44822b2f4ff02"
+}

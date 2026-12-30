@@ -28,7 +28,7 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
             d, e = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
             ko_green.limb(m, [d*.03+[0, 0, .20+.035*(i % 3)], d*r*.42+e*.02*(i % 2)+[0, 0, .16+.02*(i % 3)], d*r*g.uniform(.72, .86)+[0, 0, .11]], .052, .040, i+seed, 7, (.36, .30, .25))
         heap(m, (0, 0, .07), r*.66, .07, 34, g, (.05, .11), mat=CLAY, bevel=.02, col=(.17, .13, .12))
-        stones(m, [cuboid((r*.5*q*math.cos(b), r*.5*q*math.sin(b), .10), tuple(g.uniform(.05, .09, 3)), b) for q, b in zip(g.uniform(.1, 1, 12), g.uniform(0, 6.3, 12))], LAMP, (1., .50, .20), .012, .008, g)
+        heap(m, (0, 0, .09), r*.4, .06, 16, g, (.04, .08), mat=CLAY, bevel=.015, col=(.50, .20, .10))      # coals still red under their ash
     else:                                                    # what went out five hundred years ago: ends of billets in a heap of ash
         for i in range(4):
             a = i*1.7+g.random()

@@ -394,7 +394,7 @@ def hatch():
 
 
 def cellar(S):
-    piece("CellarIn", lambda: K.drum(3.3, 1.6, holes=[dict(a=160, w=.9, h=1.0, z=.3), dict(a=100, w=.9, h=1.0, z=.45), dict(a=40, w=.9, h=1.0, z=.45)], side="in", seed=61, wet=.75, moss=.3).add(K.corbel(3.3, 1.6, 1.9, 9, side="in", seed=6)).add(K.string(3.3, 1.62, 7)).add(K.disc(Mesh(), 3.42, 0, seed=9)), big=True)
+    piece("CellarIn", lambda: K.drum(3.3, 1.6, holes=[dict(a=160, w=.9, h=1.0, z=.3), dict(a=100, w=.9, h=1.0, z=.45), dict(a=40, w=.9, h=1.0, z=.45)], side="in", seed=61, wet=.75, moss=.3).add(K.corbel(3.3, 1.6, 1.9, 9, side="in", seed=6)).add(K.string(3.3, 1.62, 7)).add(K.string(3.3*math.sqrt(1-(.42*.985)**2.1)+.02, 1.6+1.9*.42, 8, high=.13)).add(K.string(3.3*math.sqrt(1-(.72*.985)**2.1)+.02, 1.6+1.9*.72, 9, high=.12)).add(K.disc(Mesh(), 3.42, 0, seed=9)), big=True)
     piece("NicheBack", lambda: K.drum(3.85, 1.7, .1, side="in", seed=62, a0=0, a1=190, moss=.2, foot=False, cap=False))
     piece("CellarStage", stage); piece("LadderC", lambda: works.ladder(3.0, TIMBER, NEW)); piece("ShelfW", lambda: G.curved_shelf(3.3, -26, 26, (.85, 1.3)))
     R = Space(S, "WetCellar", "The wet cellar", "a drowned house under the shop: a dry stage of planks, jars in rows, and eels in the black water", "store", "the relic-smith", by="Chime-Keepers", ambient=.05, tone=(.75, .92, 1.), tall=2.6, exposure=.9, zone=(-3.0, -3.0, 3.0, 3.0))
@@ -522,9 +522,8 @@ def shopdress():
     around(m, X.drape(1.5, 1.75, "blue", 2, 7, .6), 4.44, 215, 2.05)
     X.hang(m, X.herbs(1.1, 5, 6, .36, K.under(5.55, 2.52, 3.7, -2.4, 2.2)-2.95), (-2.4, 2.2, 2.95), .8)
     for a, c, w in ((-12, "red", 1.1), (236, "yellow", 1.0)):
-        q = Mesh().add(awning([(-w/2, -.06, .95), (w/2, -.06, .95), (w/2, -.06, 2.15), (-w/2, -.06, 2.15)], c, abs(int(a))+9))
-        craft.member(q, (-w/2-.1, -.05, 2.17), (w/2+.1, -.05, 2.17), .045, .045, TIMBER, "beam0", arris=.006)
-        around(m, q, 4.44, a)
+        q = X.hanging_cloth(w, 1.2, c, abs(int(a))+9)
+        around(m, q, 4.44, a, 2.15)
     for i, (x, y) in enumerate(((2.0, 1.4), (-1.6, -1.9))):
         X.hung(m, T.cluster(5, .5, .13, i+13), (x, y, 3.6), K.under(5.55, 2.52, 3.7, x, y))
     around(m, T.curtain(1.0, .62, 7, 5, .1), 4.40, -62, 2.10)
@@ -542,6 +541,8 @@ def cellardress():
     for i, (x, y, z) in enumerate(((-1.6, 1.9, 2.25), (-1.15, 2.15, 2.1), (1.15, 1.75, 2.2))):      # traps hung to dry from the vault
         m.add(X.creel(.85+.1*i, .15, i), (x, y, z), i)
         T.wire(m, [(x, y, z+.26), (x, y, K.under_corbel(3.3, 1.6, 1.9, x, y))], .008, sides=3)
+    for i, a in enumerate((205, 232, 262, 330, 352, 14)):
+        X.sprout(m, (3.16*math.cos(a*D), 3.16*math.sin(a*D), .78), .28, i, (-math.cos(a*D), -math.sin(a*D)))
     X.coil(m, (-.9, -1.2, .79), .30, 6, False, 3, True); X.coil(m, (-2.3, .1, .79), .22, 5, False, 4, True)
     for i, a in enumerate((30, 75, 118, 150, 200, 320)):      # roots that have found the joints of the vault, and run down it
         for q in range(2):
@@ -592,9 +593,7 @@ def hangings():
     for a, c, w in ((122, "red", 1.7), (-164, "blue", 1.2), (-62, "yellow", 1.0)):
         q = 4.40-(4.5-math.sqrt(4.5**2-(w/2)**2))
         d, t = np.array([math.cos(a*D), math.sin(a*D)]), np.array([-math.sin(a*D), math.cos(a*D)])
-        L, R = d*q+t*w/2, d*q-t*w/2
-        craft.member(m, (*(L+t*.12), 2.22), (*(R-t*.12), 2.22), .045, .045, TIMBER, "beam0", arris=.006)
-        m.add(awning([(*L, 1.05), (*R, 1.05), (*R, 2.20), (*L, 2.20)], c, int(abs(a))))
+        around(m, X.hanging_cloth(w, 1.2, c, int(abs(a))), 4.44, a, 2.2)
     for i, (x, y) in enumerate(((1.9, .9), (-.6, -1.6), (-2.4, .2))):
         X.hung(m, T.cluster(5, .55, .13, i+3), (x, y, 3.7), K.under(5.55, 2.52, 3.9, x, y))
     lampwires(m, ((-1.6, 1.9, 3.1), (2.4, -1.4, 3.1)), lambda x, y: K.under(5.55, 2.52, 3.9, x, y))

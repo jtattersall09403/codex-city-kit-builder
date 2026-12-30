@@ -1,0 +1,185 @@
+{
+ "leave": "the folding screens: the beds are open to the fire here",
+ "study_sha": "460ea21937d02da9096fb2cde0c1e9fc35e2e2eea78bbba0d7eee05ca7fdfd96",
+ "renders": [
+  "pool-7.jpg"
+ ],
+ "renders_sha": [
+  "5e593c64f7b199e38e1be237ca6d35408275b4f36394779b627d38d77ed3cbdf"
+ ],
+ "whole": {
+  "says": "Room, roof, wall, floor, hearth and beds are made as well as the study. The study is richer in furnishing and woven work: wicker screens, many baskets, fringed patterned rugs, hanging food, painted band, a soft window glow. Ours is emptier, its rugs are flat coloured sheets and its wall has long bare runs.",
+  "score": 82
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "domed roof of reed bundles on poles with red lashings, wall plate beam, painted stone band",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.6
+   ],
+   "render": 1,
+   "there": "reed roof, poles, lashings, hanging leaves",
+   "says": "roof as rich and herbs add; painted band on the stone course missing",
+   "score": 94
+  },
+  {
+   "square": "A2",
+   "shows": "reed roof, hanging green chimes, lamp chains",
+   "ours": [
+    2.5,
+    0,
+    5.0,
+    3.6
+   ],
+   "render": 1,
+   "there": "roof, chimes, lamp",
+   "says": "equal; lashings a little smaller and fainter",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "reed roof with lashings and a chime",
+   "ours": [
+    5.0,
+    0,
+    7.5,
+    3.4
+   ],
+   "render": 1,
+   "there": "roof, chime, herb racks",
+   "says": "equal or fuller with the herb racks",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "reed roof, wall plate, hanging lamp dish, painted band",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "roof, herbs, lamp dish",
+   "says": "roof near equal, some purlins stick out as loose sticks that do not reach the rafters; no painted band",
+   "score": 90
+  },
+  {
+   "square": "B1",
+   "shows": "woven tapestry on a rod, wicker folding screens, lidded baskets, plastered stone wall",
+   "ours": [
+    0,
+    3.2,
+    3.1,
+    7.0
+   ],
+   "render": 1,
+   "there": "blue hanging, wooden chest, bare plaster",
+   "says": "no wicker screens, no lidded basket or wicker chest; hanging is a stiff flat sheet with no fringe or weave; long bare wall",
+   "score": 50
+  },
+  {
+   "square": "B2",
+   "shows": "wicker screen, stone bench with cushions, round table with vessels, stools, wicker chest, mat, lamp",
+   "ours": [
+    2.0,
+    3.4,
+    5.7,
+    7.0
+   ],
+   "render": 1,
+   "there": "red cloth, bench, table, chest, stools",
+   "says": "bench and table made; cloth is a flat glossy sheet with no weave in place of the wicker screen; no cushions, no mat under the table; no painted band",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "lit window, wicker screens, cauldron on chain, jars, hanging herbs, bed",
+   "ours": [
+    4.4,
+    3.8,
+    8.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "window, cauldron, jars, bed, sack jar",
+   "says": "no wicker screens, no hanging herbs on the wall; window plain; cauldron has a flat glowing disc for contents",
+   "score": 74
+  },
+  {
+   "square": "B4",
+   "shows": "rail of herbs, garlic and chillies, two shelves with glazed jars, jugs, baskets, big jar",
+   "ours": [
+    7.5,
+    3.8,
+    10,
+    6.4
+   ],
+   "render": 1,
+   "there": "shelves with jars and jugs, big jar",
+   "says": "no herb, garlic and chilli rail, no baskets or bowls, shelves half as full; jars low-facet",
+   "score": 60
+  },
+  {
+   "square": "C1",
+   "shows": "bed of poles with striped cover and pillow, fringed reed mat, basket",
+   "ours": [
+    0,
+    6.4,
+    3.8,
+    10
+   ],
+   "render": 1,
+   "there": "bed of poles, flat orange rug",
+   "says": "bed equal; rug is a flat card with printed blocks, no weave, fringe or thickness; no basket",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "flagstone floor, fringed woven rugs with patterned borders, hearth with grille",
+   "ours": [
+    2.4,
+    6.4,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "two flat coloured rugs, flagstones, hearth",
+   "says": "floor equal; rugs are plain tinted sheets, no fibre, pattern or fringe against the study's woven ones",
+   "score": 58
+  },
+  {
+   "square": "C3",
+   "shows": "hearth ring with embers, fire and iron grille, three-legged stool, rugs",
+   "ours": [
+    4.6,
+    6.4,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "hearth, logs, stool, rugs",
+   "says": "hearth and stool good; no grille, no embers bed, flame blows out; pale green plain sheet for a rug",
+   "score": 74
+  },
+  {
+   "square": "C4",
+   "shows": "flagstones, reed mat, three baskets, bed with blanket",
+   "ours": [
+    7.0,
+    6.4,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "flagstones, patterned mat, bed corner",
+   "says": "floor equal; no baskets at all, no reed mat; wall meets the floor bare",
+   "score": 62
+  }
+ ],
+ "whole_sha": "7df2a80619cab591c4c92fa7a46d743919cf602f555d793bb31476d14cd0e0df"
+}

@@ -1,0 +1,185 @@
+{
+ "leave": "nothing",
+ "study_sha": "5d86d76e6ac6e581001b9674ea3e222ce7ccaf744e281c3e56521aa7c159896e",
+ "renders": [
+  "pool-8.jpg"
+ ],
+ "renders_sha": [
+  "44198863a8c71cfe2d128428061a6ade33c2ad4c67de087e35a531fcd59722c2"
+ ],
+ "whole": {
+  "says": "Room reads well and close: broken plaster, flags, ropes, fire. Study is richer in lashed roof depth, fullness of the work corner (baskets, canes, spools, herbs, tools, stool) and in made soft things (rugs with fringe, cloth, blanket); ours bed, chests, pots and jars are smooth simple solids.",
+  "score": 66
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "reed-and-pole roof with red cord lashings, thick coil of twisted rope, stone band over broken plaster, window jamb",
+   "ours": [
+    0,
+    0,
+    2.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "cane roof, plank beam, stone band over plaster",
+   "says": "study richer: thick coil of rope, red lashings, straw in relief, window jamb; ours no coil, striped cane texture, stretched plank beam",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "lashed roof, sagging rope line with hanks and fibre bunch, deep-set stone window with shutter",
+   "ours": [
+    2.4,
+    0,
+    5,
+    3.6
+   ],
+   "render": 1,
+   "there": "cane roof, herb rack, hanks on the beam",
+   "says": "study richer in lashed lattice and the looped hanks; ours hanks are identical flat strands with orange bands, herbs flat cards",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "lashed roof, rope line with fibre sheaves and hank, stone band",
+   "ours": [
+    5,
+    0,
+    7.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "cane roof, tube chime, short hanks",
+   "says": "study richer: fibre sheaves and lashed lattice; ours hanks small and repeated, roof flat texture",
+   "score": 60
+  },
+  {
+   "square": "A4",
+   "shows": "lashed roof, long rope hanks on line, stone band",
+   "ours": [
+    7.4,
+    0.8,
+    9.8,
+    4
+   ],
+   "render": 1,
+   "there": "beam with rope hanks, rings below",
+   "says": "rope well made; study richer in knotted long hanks, roof lashing and stone relief",
+   "score": 74
+  },
+  {
+   "square": "B1",
+   "shows": "red woven hanging on cords, oil lamp on stone bracket, cracked and patched plaster, window corner",
+   "ours": [
+    0,
+    2.8,
+    2.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "cracked plaster wall, end of rope frame",
+   "says": "study richer: red woven cloth, oil lamp on bracket, window; ours a bare wall with painted patches",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "small loom frame with pegs, gourd jar, stone shelves with pots, window, flags",
+   "ours": [
+    2,
+    3,
+    4.6,
+    6.6
+   ],
+   "render": 1,
+   "there": "cane frame with rings, two jars",
+   "says": "study richer in pegged frame joinery, window, shelf pots; ours thin frame and rods, smooth jars, hung rings clip over the frame",
+   "score": 72
+  },
+  {
+   "square": "B3",
+   "shows": "shelves of bowls and balls, hanging herbs, baskets of canes, lidded basket, workbench with spools and tools, stool, cauldron",
+   "ours": [
+    4.4,
+    3.4,
+    7.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "two shelves, few bottles and jugs, cauldron, table corner, big jar",
+   "says": "study far fuller: bowls, baskets of canes, lidded basket, herbs, spools, tools, stool; ours a near empty corner",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "three rope coils on a peg rail, bench with dishes, pots on chests, plaster wall",
+   "ours": [
+    6.8,
+    3,
+    9.4,
+    7.4
+   ],
+   "render": 1,
+   "there": "rope rings on rail, slatted table, crate",
+   "says": "study richer: dishes of dye or seed, two shaped pots, spools; ours a pale bone-like lump and two flat coloured hexagons on the table",
+   "score": 52
+  },
+  {
+   "square": "C1",
+   "shows": "rope-strung cot with turned posts, blue blanket, rolled mat, jute rug with fringe, chest",
+   "ours": [
+    0.6,
+    6.2,
+    4,
+    8.8
+   ],
+   "render": 1,
+   "there": "log-framed bed with mat, blanket and pillow",
+   "says": "study richer: turned posts, rope lacing, rolled mat, fringed rug, chest; ours blanket and pillow are smooth featureless slabs",
+   "score": 50
+  },
+  {
+   "square": "C2",
+   "shows": "cot end, jute rugs, fire stones with embers, pot post",
+   "ours": [
+    3,
+    6.4,
+    6,
+    9.4
+   ],
+   "render": 1,
+   "there": "bed end, fire stones, logs, patterned mat",
+   "says": "stones faceted copies and logs plain tubes; study richer in embers, stone wear, fringe; mat pattern good but flat",
+   "score": 60
+  },
+  {
+   "square": "C3",
+   "shows": "fire ring of dark stones with logs and embers, rug, bench legs, woven tray basket",
+   "ours": [
+    4.2,
+    6.4,
+    7.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "fire ring, logs, mat, table legs, straw strands",
+   "says": "study richer: dark worn stones, ember bed, woven tray; ours pale cloned blocks, tube logs, needle-like straw",
+   "score": 56
+  },
+  {
+   "square": "C4",
+   "shows": "three-leg stool, plank chests with iron fittings, cloth-covered box",
+   "ours": [
+    7.8,
+    6.2,
+    10,
+    9.2
+   ],
+   "render": 1,
+   "there": "two plank crates, one with a hoop handle",
+   "says": "study richer: joined stool, iron-fitted chests, cloth, pots; ours stretched-grain boxes, no stool",
+   "score": 50
+  }
+ ],
+ "whole_sha": "60a7152ca8e5bdfae7344919b93d06f96c01fca136030227d21d4d5e51c36979"
+}

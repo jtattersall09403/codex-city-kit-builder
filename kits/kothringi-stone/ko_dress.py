@@ -90,11 +90,11 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     """A curtain drawn along a rail (x, z = 0) to `drawn` of its width: cloth in deep folds, tied back by a cord. Hides a bed in an alcove or a store."""
     m, st = Mesh(), wares.dyes(CLOTH_LOOK, CLOTH)
     craft.member(m, (-w/2-.12, 0, .03), (w/2+.12, 0, .03), .045, .045, TIMBER, "beam0", arris=.008)
-    S, Q = np.linspace(0, 1, folds*4+1), np.linspace(0, 1, 7)
+    S, Q = np.linspace(0, 1, folds*8+1), np.linspace(0, 1, 9)
     waist = 1-.38*np.exp(-((Q-.62)/.20)**2)
-    P = np.array([[(-w/2+w*drawn*(s*k+(1-k)*.15), (.075*math.sin(s*folds*math.tau+seed)*(.55+.45*t)+.02*math.sin(s*9+t*5))*(1-.4*(1-k)), -h*t+.015*math.sin(s*folds*math.tau)) for s in S] for t, k in zip(Q, waist)])
+    P = np.array([[(-w/2+w*drawn*(s*k+(1-k)*.15), (.075*math.sin(s*folds*math.tau+seed)*(.55+.45*t)+.02*math.sin(s*9+t*5))*(1-.4*(1-k)), -h*t+.012*t*math.sin(s*5+seed)) for s in S] for t, k in zip(Q, waist)])
     U = np.stack(np.broadcast_arrays(S*w*1.5/st.metres, np.asarray(st.v(colour, .04+.50*Q))[:, None]), -1)
-    C = np.clip((.70+.30*np.cos(S*folds*math.tau+seed-.4))[None]*np.linspace(1., .85, 7)[:, None], 0, 1)[..., None]*np.ones(3)
+    C = np.clip((.70+.30*np.cos(S*folds*math.tau+seed-.4))[None]*np.linspace(1., .85, 9)[:, None], 0, 1)[..., None]*np.ones(3)
     m.grid(st.mat, P, U, C)
     for i in range(folds+1):
         x = -w/2+w*drawn*i/folds
@@ -260,4 +260,52 @@ def straw(m, at, w, l, n=70, seed=0, yaw=0.):
     for i in range(n):
         x, y, a, k = g.uniform(-w/2, w/2), g.uniform(-l/2, l/2), g.uniform(0, math.pi), g.uniform(.05, .13)
         p, d = np.array([at[0]+c*x-s_*y, at[1]+s_*x+c*y, at[2]+g.uniform(.006, .028)]), np.array([math.cos(a)*k, math.sin(a)*k, g.uniform(0, .012)])
-        craft.rope(m, [p-d, p+d], .0045, NEW, sides=3, col=g.uniform(.6, 1.), tail=False)
+        craft.rope(m, [p-d, p+d], .0055, NEW, sides=3, col=g.uniform(.9, 1.35), tail=False)
+
+
+def litter(m, at, w, l, n=80, seed=0):
+    """Dead leaves blown in and never swept: w by l metres about `at`, each lying a little curled."""
+    g, at = np.random.default_rng(seed), np.asarray(at, float)
+    u0, v0, u1, v1 = CELL["ivy"]
+    for i in range(n):
+        p, a, k = at+[g.uniform(-w/2, w/2), g.uniform(-l/2, l/2), g.uniform(.006, .02)], g.uniform(0, 6.3), g.uniform(.022, .045)
+        d, e = np.array([math.cos(a), math.sin(a), 0])*k*1.3, np.array([-math.sin(a), math.cos(a), 0])*k*.8
+        cu, cv, q = u0+(u1-u0)*g.uniform(.38, .62), 1-(v0+(v1-v0)*g.uniform(.38, .62)), .025
+        P = np.array([[p-d, p-e*.9+[0, 0, .012]], [p+e*.9+[0, 0, .012], p+d+[0, 0, g.uniform(0, .02)]]])
+        m.grid(LEAF, P, np.array([[(cu-q, cv-q), (cu+q, cv-q)], [(cu-q, cv+q), (cu+q, cv+q)]]), np.array([1.15, .74, .44])*g.uniform(.5, 1.))
+
+
+def sprout(m, at, h=.45, seed=0, out=(0, 0), kind="fern"):
+    """A small fern that has rooted in a floor's joint or a wall's foot; out: which way it leans, away from the wall."""
+    g, at = np.random.default_rng(seed), np.asarray(at, float)
+    u0, v0, u1, v1 = CELL[kind]
+    for i in range(7):
+        a = i*math.tau/7+g.uniform(-.3, .3)
+        d = np.array([math.cos(a)+out[0]*1.2, math.sin(a)+out[1]*1.2, 0])*.5
+        e = np.array([-math.sin(a), math.cos(a), 0])*h*.30
+        k = h*g.uniform(.75, 1.1)
+        L = [at+d*k*(t**1.3)*1.2+[0, 0, k*(1.35*t-.75*t*t)-.02] for t in (0, .35, .7, 1.)]
+        P = np.array([[q-e*(.5+.5*t), q+e*(.5+.5*t)] for q, t in zip(L, (0, .35, .7, 1.))])
+        V = np.array([[(u0, 1-(v0+(v1-v0)*t)), (u1, 1-(v0+(v1-v0)*t))] for t in (0, .35, .7, 1.)])
+        m.grid(LEAF, P, V, np.clip(np.array([.5, .75, .95, 1.])[:, None, None]*np.array([.85, 1., .7])*g.uniform(.75, 1.), 0, 1)*np.ones((4, 2, 3)))
+
+
+def hanging_cloth(w=1.3, h=1.15, colour="red", seed=0):
+    """A dyed cloth hung on a wall by loops from a pole (x, z = 0, the wall at y = 0): it hangs in soft folds from loop to loop, heavier at its foot, with a fringe of knotted cords."""
+    m, st, g = Mesh(), wares.dyes(CLOTH_LOOK, CLOTH), np.random.default_rng(seed)
+    craft.member(m, (-w/2-.14, -.07, .035), (w/2+.14, -.07, .035), .045, .045, TIMBER, "beam0", arris=.014)
+    k = max(4, round(w/.24))
+    S, Q = np.linspace(0, 1, k*6+1), np.linspace(0, 1, 8)
+    dip = np.abs(np.sin(S*k*math.pi))
+    P = np.array([[(-w/2+w*s_*(1-.02*t), -.065-(.018+.020*t)*math.cos(s_*k*math.tau)-.012*math.sin(s_*7+t*3+seed), -.03-.035*d*(1-t)-h*t*(1+.012*math.sin(s_*4+seed))) for s_, d in zip(S, dip)] for t in Q])
+    U = np.stack(np.broadcast_arrays(S*w*1.05/st.metres, np.asarray(st.v(colour, .04+.92*Q))[:, None]), -1)
+    C = np.clip((.84+.16*np.cos(S*k*math.tau))[None]*np.linspace(1., .86, 8)[:, None], 0, 1)[..., None]*np.ones(3)
+    m.grid(st.mat, P, U, C)
+    for i in range(k+1):
+        x = -w/2+w*i/k
+        craft.rope(m, [(x, -.05, .0), (x, -.10, .03), (x, -.07, .072), (x, -.04, .03), (x, -.05, .0)], .008, NEW, sides=3, col=(.8, .7, .5), tail=False)
+    for i in range(round(w/.045)):
+        s_ = (i+.5)/round(w/.045)
+        a = np.array([np.interp(s_, S, P[-1, :, c]) for c in range(3)])
+        craft.rope(m, [a+[0, 0, .012], a-[g.uniform(-.01, .01), .004, .085*g.uniform(.8, 1.2)]], .0055, NEW, sides=3, col=(.86, .70, .44), tail=False)
+    return m

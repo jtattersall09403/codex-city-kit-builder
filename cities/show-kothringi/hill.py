@@ -113,7 +113,7 @@ def models():
     for r, z, n in ((R1, TOP-MID, "15"), (R2, MID-LOW, "26")):
         piece("TerraceEnd"+n, lambda r=r, z=z: K.terrace(r, z+.1, 0, 10.9 if r > 20 else 8.7, seed=7, moss=.6))
     for i in range(6):
-        piece(f"Wire{i}", lambda i=i: wires(i))
+        piece(f"Wire{i}", lambda i=i: wires(i), big=True)
     G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
     arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
     piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 3.0, G_, 2, ragged=.55))
@@ -267,7 +267,7 @@ def hall(S):
 def house(S):
     piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=HOUSE, side="in", seed=31, moss=.05, glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
     piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.34), big=True)
-    piece("HouseDress", lambda: housedress())
+    piece("HouseDress", lambda: housedress(), big=True)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
     R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.045)
     for k in ("HouseIn", "HouseRoof", "HouseDress"):
@@ -312,6 +312,9 @@ def housedress():
     L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .032, 5, 4)
     f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
     X.day(m, f, 3.4, 3.0, 0., 0.)
+    X.litter(m, (.2, .6, .012), 3.6, 3.4, 110, 3); X.litter(m, (0, -2.2, .012), 2.0, 1.6, 40, 4)
+    for i, a in enumerate((48, 62, 116, 128, 152, 24, -8)):
+        X.sprout(m, (3.12*math.cos(a*D), 3.12*math.sin(a*D), 0), .34+.05*(i % 3), i, (-math.cos(a*D), -math.sin(a*D)), ("fern", "broad")[i % 3 == 2])
     X.hang(m, X.herbs(1.2, 5, 3, .4, K.under(4.35, 2.62, 3.1, -1.5, 1.9)-2.95), (-1.5, 1.9, 2.95), .7)
     X.hung(m, T.cluster(5, .42, .11, 8), (1.75, 1.15, 3.5), K.under(4.35, 2.62, 3.1, 1.75, 1.15))
     return m

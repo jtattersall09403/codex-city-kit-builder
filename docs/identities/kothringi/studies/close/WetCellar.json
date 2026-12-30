@@ -1,0 +1,185 @@
+{
+ "leave": "nothing",
+ "study_sha": "db2d4f603a1d60d21333d3ff13ed252a68bde2522c29324a07be37c992aba7f8",
+ "renders": [
+  "pool-6.jpg"
+ ],
+ "renders_sha": [
+  "f4ed08d21453457b8fbd92de8542fd7e63a043d787e15f4bff91ec7756d2c8ca"
+ ],
+ "whole": {
+  "score": 66,
+  "says": "Basket, barrel, pen and planks are close. Study is richer in the wall (relief, stone rings, roots, slime, drips), the water, the planks with moss and wet shine, and the crowd of jars, nets and traps."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper left wall of big fieldstones with deep joints, dark ledge course, hanging roots, a dip net",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "Upper left wall with two curved poles and a shelf edge",
+   "says": "Study stones stand out with deep joints, ledge course, roots, a netted hoop. Ours is a flat paving sheet crossed by thin seam lines, two plain bent sticks.",
+   "score": 52
+  },
+  {
+   "square": "A2",
+   "shows": "Wall with moss and roots under stone rings, two hanging eel traps, lamp chain and bowl",
+   "ours": [
+    4,
+    0,
+    5.8,
+    3.7
+   ],
+   "render": 1,
+   "there": "Wall, lamp bowl on rods, two cages",
+   "says": "Study has vault rings, moss, hanging roots, fine woven traps, chain links. Ours is a flat pale sheet, three smooth green rods for chain, coarse square cages.",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "Upper wall right of lamp: stone rings, white salt drip, chain and lit copper bowl, roots",
+   "ours": [
+    4.3,
+    0,
+    6.5,
+    3.8
+   ],
+   "render": 1,
+   "there": "Lamp bowl and rods against the wall",
+   "says": "No ledge rings, drip or roots; lamp bowl is a faceted dish on plain green rods where the study has a linked chain.",
+   "score": 42
+  },
+  {
+   "square": "A4",
+   "shows": "Upper right vault stones with thick roots and moss",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "Upper right wall with a hanging cage",
+   "says": "No thick roots, moss or stone ledge; flat stone tile with stretched streak seams and a single green rod.",
+   "score": 46
+  },
+  {
+   "square": "B1",
+   "shows": "Iron-hooped barrel, wicker basket, eel trap, dip net against mossy wall",
+   "ours": [
+    0,
+    3.9,
+    2.1,
+    7
+   ],
+   "render": 1,
+   "there": "The hooped barrel",
+   "says": "Ours barrel has no separate staves or rivets, one streaky wood smear, flat thin hoops; the eel trap, net and wicker basket beside it are not there.",
+   "score": 64
+  },
+  {
+   "square": "B2",
+   "shows": "Drowned arch niche with jars in water, eel trap, plank kerb, woven eel pen with hatch and floats",
+   "ours": [
+    2.7,
+    3.7,
+    5.5,
+    6.7
+   ],
+   "render": 1,
+   "there": "Drowned arch, woven pen in water, plank kerb",
+   "says": "Pen and arch are built. Water is an opaque flat sheet with no bed, ripple or reflections; no jars in water, hatch, floats or traps; pen weave is flat strips.",
+   "score": 62
+  },
+  {
+   "square": "B3",
+   "shows": "Patterned lidded basket, woven pen, arch with jars in clear water",
+   "ours": [
+    6,
+    4,
+    7.8,
+    7.4
+   ],
+   "render": 1,
+   "there": "The patterned lidded basket",
+   "says": "Basket is as well made and as rich as the study one.",
+   "score": 96
+  },
+  {
+   "square": "B4",
+   "shows": "Sealed clay jars with tied cloth lids standing in water and on planks, big pot with cord, slimy wall stones",
+   "ours": [
+    8,
+    5,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "A large pot and the edge of another",
+   "says": "Study has a group of jars with tied cloth lids, cords and small jug before mossy stones. Ours is a faceted smooth orange pot with no cloth, little surface wear.",
+   "score": 48
+  },
+  {
+   "square": "C1",
+   "shows": "Coiled rope and wicker basket on wet planks with moss in joints",
+   "ours": [
+    1.4,
+    6.8,
+    3.2,
+    8.7
+   ],
+   "render": 1,
+   "there": "A coil of rope on the planks",
+   "says": "Rope is a two-turn polygon ring with visible straight segments; study has a loose many-turn coil with a frayed end; no wicker basket.",
+   "score": 62
+  },
+  {
+   "square": "C2",
+   "shows": "Wet plank floor with mossy joints, knots, sheen",
+   "ours": [
+    2.5,
+    7,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "Plank floor with a rope end",
+   "says": "Grain is good; planks are flat with drawn black ticks for joints, no open gaps, moss or wet sheen.",
+   "score": 66
+  },
+  {
+   "square": "C3",
+   "shows": "Wet planks with moss and shine under the basket foot",
+   "ours": [
+    5,
+    6.5,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "there": "Plank floor under the basket",
+   "says": "Flat planks with line joints: no moss, raised edges or wet shine.",
+   "score": 68
+  },
+  {
+   "square": "C4",
+   "shows": "Small jug, cloth-lidded jar and large pot on planks",
+   "ours": [
+    8,
+    6.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Two pots on planks",
+   "says": "Pots are plain faceted turnings without cloth lids or incised bands; small jug absent; floor flat without moss.",
+   "score": 62
+  }
+ ],
+ "whole_sha": "5283347be34576b772baad9a5d0f1b2743ebec1c05ce0c25fbceb36a9cf723d7"
+}

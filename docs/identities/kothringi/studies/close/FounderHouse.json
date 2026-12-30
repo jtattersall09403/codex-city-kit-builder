@@ -1,0 +1,187 @@
+{
+ "leave": "nothing",
+ "study_sha": "bd1f3b86371195efcf2e6cc55e0647208020911430e500de432feb013177d976",
+ "renders": [
+  "seam-5.jpg",
+  "seam-7.jpg"
+ ],
+ "renders_sha": [
+  "60e48d4a6ee135e21b7a2e735971c8698c16d9bf0465f2beb2b898e2b5762a17",
+  "36ba97c10dfbb23128e49f910b3dc3a8538688fc5f460fedf6f47546316bf14c"
+ ],
+ "whole": {
+  "says": "cave shell, timber and table are good; goods, textiles and fire are far poorer: empty shelves, plastic curtains and bed, no rugs, pipe-like logs, plain tube chimes",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "cracked rock vault, chained copper bowl lamp, beam end, herb bunch, bells",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.2
+   ],
+   "render": 1,
+   "there": "faceted bowl on three straight rods, rock",
+   "says": "rock nearly as good; study has linked iron chains, hammered copper and a flame; ours smooth rods, a visibly polygonal bowl, no flame, no herb bunch",
+   "score": 68
+  },
+  {
+   "square": "A2",
+   "shows": "rock vault, great timber beam, iron straps, bead strings, cloth, copper pipes and bells",
+   "ours": [
+    2.3,
+    0.8,
+    5.0,
+    3.4
+   ],
+   "render": 1,
+   "there": "beam, ribbed red curtain on a lath, jagged leaf mass on a root, thin green rods",
+   "says": "beam and rock good; no iron straps, rope, bead strings, copper pipes or bells; the leaf mass is a broken low-poly blob and the curtain top a zigzag of flat folds",
+   "score": 50
+  },
+  {
+   "square": "A3",
+   "shows": "rock vault, beam, rope-bound post, hung bells and pipes",
+   "ours": [
+    4.8,
+    0.8,
+    7.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "rock vault, beam, rope lashings, green tubes",
+   "says": "beam and lashing good; rock shallower, fewer deep cracks; bells missing, tubes plain cylinders",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "cracked rock vault",
+   "ours": [
+    7.2,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "rock vault, fern, a lath and blue curtain",
+   "says": "rock softer with weaker fissures, stretched smeared texture in places",
+   "score": 82
+  },
+  {
+   "square": "B1",
+   "shows": "rock wall, shelf of bells, table with clay mould, dish, bells, lit oil lamp, tools",
+   "ours": [
+    0,
+    3.2,
+    2.6,
+    7.0
+   ],
+   "render": 1,
+   "there": "table with one jar, dish, candle, lath shelf with no bells",
+   "says": "study has clay mould, rows of bells, oil lamp, tongs and tools; ours three plain pieces and an empty shelf",
+   "score": 48
+  },
+  {
+   "square": "B2",
+   "shows": "tied woven curtain, post, stone shelves crowded with pots and bells, bedding",
+   "ours": [
+    2.5,
+    2.3,
+    5.4,
+    7.2
+   ],
+   "render": 1,
+   "there": "red curtain, two stone shelves with three small pieces, orange pad bed",
+   "says": "study cloth is a woven patterned drape with soft folds; ours flat plastic-looking pleats with saw-tooth hem; shelves nearly empty, no post beads, no bedding",
+   "score": 42
+  },
+  {
+   "square": "B3",
+   "shows": "copper pipe rack, post, pot frame, woven hamper",
+   "ours": [
+    5.3,
+    2.7,
+    8.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "green tube rack, post, pot frame, hamper, blue curtain",
+   "says": "hamper, post and frame as good; tubes plain sticks, no bells or shelf pots",
+   "score": 82
+  },
+  {
+   "square": "B4",
+   "shows": "layered cracked rock wall",
+   "ours": [
+    7.5,
+    2.8,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "layered rock wall",
+   "says": "as deep and broken as the study, a little blockier and smeared",
+   "score": 90
+  },
+  {
+   "square": "C1",
+   "shows": "stone table on braced legs with tools, stool, flags",
+   "ours": [
+    0,
+    6.4,
+    3.0,
+    10
+   ],
+   "render": 1,
+   "there": "stone table on braced legs, stool, flags, candle",
+   "says": "table, legs, stool and flags as good; tools replaced by a plain brown block",
+   "score": 88
+  },
+  {
+   "square": "C2",
+   "shows": "striped reed rugs, post on stone foot, bed edge with blankets, stool",
+   "ours": [
+    2.6,
+    6.4,
+    5.4,
+    10
+   ],
+   "render": 1,
+   "there": "pleated curtain, smooth orange pad on frame, bare flags with scattered twigs",
+   "says": "no reed rugs, blankets or folded cloth; pad is a glossy lozenge; straw reads as crossed wire sticks",
+   "score": 40
+  },
+  {
+   "square": "C3",
+   "shows": "fire of logs on embers in stone ring, iron cauldron",
+   "ours": [
+    5.0,
+    6.0,
+    7.9,
+    10
+   ],
+   "render": 1,
+   "there": "logs like jointed pipes on a pale floor, white cubes, glaring flame, faceted pot, block ring",
+   "says": "study has charred bark logs, glowing embers, round river stones, an iron cauldron with liquid; ours smooth bamboo-like tubes, sugar-cube chips, no embers, blown-out fire",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "stone bench with cushion and folded mats, stones, jar",
+   "ours": [
+    7.3,
+    6.6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "stone bench, flat woven top, green slabs",
+   "says": "bench as good; cushion is a flat sheet with no thickness, folded mats are three smooth green plates",
+   "score": 70
+  }
+ ],
+ "whole_sha": "21c1fc59be98fb14a5d0d3a6d285bddba4feaa43edac44fc5ca8f12e99180f04"
+}

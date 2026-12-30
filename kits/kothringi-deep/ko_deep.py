@@ -122,6 +122,9 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
     if mat == FIELD:                                         # stones stand proud of the two walls; none out of the vault, where it would seem to fall
         for v0, v1 in ((0., wall), (V-wall, V)):
             stick(m, region & box(0, v0, path.L, v1), f, .85, False, shade, seed)
+    if mat == ROCK:                                          # broken rock: blocks and ledges that stand out of the cut face, so it is never one smooth sheet
+        stick(m, region & box(0, .1, path.L, V-.1), f, .95, False, shade, seed+5, ROCK, (.30, 1.0), (.05, .19))
+        stick(m, region & box(0, .1, path.L, V-.1), f, .8, False, shade, seed+6, ROCK, (.14, .34), (.03, .11))
     # the floor
     fl = lambda s, x: (lambda p, t: np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], (p[..., 2]+.022*wave(np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], p[..., 2:]*0], -1), .9 if rough < .1 else 1.5, seed+9)*(1 if rough < .1 else 1.2))[..., None]], -1))(*path.at(s))
     skin(m, floor, box(0, -R-.12-rough, path.L, R+.12+rough), fl, 1.1, tint=lambda P, s, x: (.94-.22*np.clip((np.abs(x)-R*.45)/(R*.5), 0, 1))*(1+.07*wave(P, 1.6, seed+6)))
@@ -179,6 +182,17 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         dp = q.get("depth", .62)
         fb = lambda s, v, dp=dp: f(s, v, dp)
         reveal(m, mat, o, f, fb, .92, foot=q.get("foot", q.get("z", 0.) > .05), inner=.68)
+        if kind == "window":                                  # its sill: one worn slab through the wall's whole thickness, standing out into the way
+            v = (lambda z: z) if side == "l" else (lambda z: V-z)
+            zz, a0, a1 = q.get("z", 0.), q["s"]-q["w"]/2-.10, q["s"]+q["w"]/2+.10
+            stones(m, [[f(a, v(z), d) for a, z in ((a0, zz-.14), (a1, zz-.14), (a1, zz+.02), (a0, zz+.02))]+[f(a, v(z), d) for d in (-.13,) for a, z in ((a0, zz-.14), (a1, zz-.14), (a1, zz+.02), (a0, zz+.02))] for d in (dp*.96,)], STONE, .92, .025, .006, g)
+        if kind in ("niche", "grave", "opened"):               # a grave has its own frame: a sill and a lintel on two uprights, a hand proud of the rubble
+            v = (lambda z: z) if side == "l" else (lambda z: V-z)
+            z0, z1, s0, s1 = q.get("z", 0.), q.get("z", 0.)+q["h"], q["s"]-q["w"]/2, q["s"]+q["w"]/2
+            bars = [(s0-.13, s1+.13, z0-.12, z0+.005, .13), (s0-.11, s0+.005, z0, z1, .08), (s1-.005, s1+.11, z0, z1, .08)]
+            if q.get("square"):
+                bars.append((s0-.13, s1+.13, z1-.005, z1+.12, .11))
+            stones(m, [[f(a, v(z), .10) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]+[f(a, v(z), -d*g.uniform(.85, 1.1)) for a, z in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))] for a0, a1, b0, b1, d in bars], STONE, tone(g, len(bars), .80, .98), .022, .008, g)
         if q.get("frame", kind in ("door", "window")):
             surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, *((.20, .05, .12, .24) if kind == "window" else (min(.34, .16+q["w"]*.14), .06, .12, .38)), g=g)
         if q.get("day"):
@@ -196,7 +210,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
             at4 = [(q["s"]+u*(q["w"]/2+.03), v(z)) for u, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))]
             stones(m, [[f(a, b, d0+.10) for a, b in at4]+[f(a, b, d0) for a, b in at4]], STONE, .9*np.array([1, .99, .95]), .03, .008, g)
             mid = np.asarray(f(q["s"], v((z0+z1)/2), d0-.018)).reshape(3)
-            K.disc_cut(m, mid, -nn, min(q["h"]*.78, .62), q.get("cell", "hand"))
+            K.disc_cut(m, mid, -nn, min(q["h"]*.92, .72), q.get("cell", "hand"), col=1.05)
         if kind == "opened":
             t_ = np.array([math.cos(yaw), math.sin(yaw), 0])      # its slab lies along the wall's foot, broken in two, with what broke off it
             stones(m, [cuboid(face-nn*.33-t_*q["w"]*.21+[0, 0, -.02], (q["w"]*.52, .46, .10), yaw), cuboid(face-nn*.35+t_*q["w"]*.27+[0, 0, -.02], (q["w"]*.38, .44, .10), yaw+.05)], STONE, None, .025, .012, g)
@@ -260,6 +274,9 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
     for q_, o in O:
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)
+    if mat == ROCK:
+        stick(m, region & box(0, .4, math.tau*r, V*.86), f, .42, True, shade, seed+5, ROCK, (.45, 1.5), (.08, .30))
+        stick(m, region & box(0, .3, math.tau*r, V*.55), f, .6, True, shade, seed+6, ROCK, (.18, .5), (.04, .15))
     if beads:
         K.bead_on(m, (mat,), beads, seed, (.026, .048), lambda P, N: (P[:, 2] > 1.) & (P[:, 2] < 3.7) & (wave(P, 1.5, seed+9) > .12), .2)      # in drifts, as stars lie
     for a in np.linspace(0, math.tau, 25)[:-1]:

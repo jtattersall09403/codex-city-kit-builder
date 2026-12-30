@@ -284,11 +284,19 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             P = [np.array([q*math.cos(a), q*math.sin(a), z+.04]) for a in np.linspace(0, math.tau, k+1)]
             for a, b in zip(P, P[1:]):
                 craft.member(m, a-(b-a)*.04, b+(b-a)*.04, .20, .17, TIMBER, "beam1", arris=.02, col=.95)
-            if stock is NEW:
-                for i in range(n):
-                    for t in np.linspace(.13, .88, max(5, round(rise/.55)))[::2]:
-                        a = i*math.tau/n+.1
-                        cord(m, S(a, t)-way(a, t)*.11, S(a, t+.02)-S(a, t-.02), .13, .13, 2, .014)
+            wood_ = craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.)
+            for i in range(n):                               # two withies between each pair of poles, laid over the laths and tied: a roof of reed is woven before it is thatched
+                for q_ in (1/3, 2/3):
+                    a = (i+q_)*math.tau/n+.1
+                    craft.rope(m, [S(a, t)-way(a, t)*.095 for t in np.linspace(.02, .80 if q_ < .5 else .72, 7)], .019, wood_, sides=4, col=.80, tail=False)
+            T_ = np.linspace(.13, .88, max(5, round(rise/.55)))
+            for t0_, t1_ in zip(T_, T_[1:]):                 # and a thin lath between each two
+                t = (t0_+t1_)/2
+                craft.rope(m, [S(a, t)-way(a, t)*.075 for a in np.linspace(0, math.tau, max(12, n)+1)], .017, wood_, sides=3, col=.84, tail=False)
+            for i in range(n):
+                for t in T_:
+                    a = i*math.tau/n+.1
+                    cord(m, S(a, t)-way(a, t)*.11, S(a, t+.02)-S(a, t-.02), .13, .13, 2, .014, **({} if stock is NEW else dict(col=(.62, .54, .40))))
     if knot and not any(q[3] > .95 for q in gone):
         c = S(0, 1.)*[0, 0, 1]
         def cap(u, t):                                     # one last sheaf bound over the crown, drawn in at a neck and let out in a tuft
@@ -333,7 +341,7 @@ def corbel(r, z, rise, rings=10, side="both", eye=0., thick=.45, seed=0, door=No
     if side != "out" and eye < .05:
         m.poly(STONE, [(R(1)*1.1*math.cos(a), R(1)*1.1*math.sin(a), z+rise-.01) for a in A[:-1]][::-1], None, .5)
     if side != "in":
-        for a, b in zip(E[::2], np.r_[E[2::2], 1.]):
+        for a, b in ((a, b) for a, b in zip(E[::2], np.r_[E[2::2], 1.]) if b > a):
             m.hull([((R(a)+thick)*math.cos(v), (R(a)+thick)*math.sin(v), z+rise*a) for v in A[:-1:3]]+[((R(b)+thick*.6)*math.cos(v), (R(b)+thick*.6)*math.sin(v), z+rise*b) for v in A[:-1:3]])
     return m
 
@@ -522,39 +530,59 @@ def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
     p, d = S(guard), S(guard+.02)-S(guard-.02)
     a = math.atan2(d[0], d[2])
     M = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-    G = [cuboid((s*wide*.42, 0, -.26+.10*0), (wide*.86, thick*1.32, .46), 0, top=.92, lean=(s*.10, 0)) for s in (-1, 1)]+[cuboid((s*wide*.86, 0, -.18), (.50, thick*1.16, .50), 0, top=.7, lean=(s*.12, 0)) for s in (-1, 1)]
-    stones(m, [c @ M.T+p for c in G], STONE, tone(g, 4, .86, 1.)*np.array([.93, .97, .84]), .05, .012, g)
+    # the guard is one carved arm to a side: it leaves the shaft broad, narrows and lifts, and ends in a scroll. Mouldings above and below bed it on the shaft
+    G = []
+    X_ = np.linspace(0, 1, 6)
+    top_, half_, deep_ = (lambda u: .20-.02*u+.16*u**2), (lambda u: .46-.17*u-.03*u*u), (lambda u: thick*(.70-.16*u))
     for s in (-1, 1):
-        disc_cut(m, p+M @ np.array([0, s*(thick*.66+.035), .02]), (0, s, 0), wide*.62, "tri1", up=tuple(d))
-        for q in (-1, 1):
-            disc_cut(m, p+M @ np.array([q*wide*.60, s*(thick*.66+.02), -.03]), (0, s, 0), wide*.34, "spiral", up=tuple(d))
-    G2 = [cuboid((s*wide*1.06, 0, -.10), (.34, thick*1.02, .34), 0, top=.72) for s in (-1, 1)]
-    stones(m, [c @ M.T+p for c in G2], STONE, tone(g, 2, .84, .98), .11, .012, g)      # each end of the guard is closed by a knob
-    fil, T_ = [], np.linspace(guard+.07, min(upto, .93)-.02, max(3, round(h*(upto-guard)/1.1)))
-    for a_, b_ in zip(T_, T_[1:]):                           # two raised bands up each face, as a sword has beside its spine
+        for u0, u1 in zip(X_, X_[1:]):
+            q = []
+            for lo in (True, False):
+                for x_, y_ in ((u0, -1), (u1, -1), (u1, 1), (u0, 1)):
+                    q.append(np.array([s*wide*1.22*x_, y_*deep_(x_), top_(x_)-(half_(x_) if lo else 0.)]))
+            G.append(np.array(q))
+    stones(m, [c @ M.T+p for c in G], STONE, np.array([.93, .97, .84])*g.uniform(.90, .98), .022, .003, g)
+    L_ = [cuboid((0, 0, z), (wide*k_, thick*q_, h_), 0) for z, k_, q_, h_ in ((-.62, 1.02, 1.10, .13), (-.49, 1.12, 1.30, .13), (.20, 1.12, 1.34, .11), (.31, 1.03, 1.14, .10))]
+    stones(m, [c @ M.T+p for c in L_], STONE, tone(g, 4, .84, .98)*np.array([.93, .97, .86]), .035, .006, g)
+    for s in (-1, 1):
+        disc_cut(m, p+M @ np.array([0, s*(deep_(0.)+.025), -.03]), (0, s, 0), wide*.44, "tri1", up=tuple(d))
+        for q in (-1, 1):                                    # the scroll it ends in, its picture let into its own round
+            c_ = np.array([q*wide*1.24, 0, top_(1.)-.13])
+            K_ = np.array([[(c_[0]+rr*math.cos(a_), yy, c_[2]+rr*math.sin(a_)) for a_ in np.linspace(0, math.tau, 15)] for rr, yy in ((.0, -deep_(1.)-.02), (.25, -deep_(1.)-.02), (.29, -deep_(1.)+.02), (.29, deep_(1.)-.02), (.25, deep_(1.)+.02), (.0, deep_(1.)+.02))]) @ M.T+p
+            m.grid(STONE, K_, np.stack(np.broadcast_arrays(np.linspace(0, .7, 15)[None], np.linspace(0, .45, 6)[:, None]), -1), .9)
+            m.grid(STONE, K_, np.stack(np.broadcast_arrays(np.linspace(0, .7, 15)[None], np.linspace(0, .45, 6)[:, None]), -1), .9, back=True)
+            disc_cut(m, p+M @ (c_+[0, s*(deep_(1.)+.03), 0]), (0, s, 0), .50, "spiral", up=tuple(d))
+    fil = []
+    for i in range(n):                                       # two raised bands up each face, cut on the courses' own stones, as a sword has beside its spine
+        a_, b_ = i/n, (i+.988)/n
+        if a_ < guard+.05 or b_ > min(upto, .97):
+            continue
         for u_ in (-1, 1):
             for v_ in (-1, 1):
                 q = []
-                for d_ in (-.02, .055):
+                for d_ in (-.02, .06):
                     for t, x_ in ((a_, -1), (b_, -1), (b_, 1), (a_, 1)):
                         p_, e_ = S(t), S(t+.01)-S(t-.01)
                         e_ /= np.linalg.norm(e_)
                         o_ = np.array([e_[2], 0, -e_[0]])
                         w_, k_ = wide*(1-.93*((t-guard)/(1-guard))**1.7), thick*(1-.72*t)
-                        x0 = u_*w_*.25+x_*.045
+                        x0 = u_*w_*.24+x_*w_*.045
                         q.append(p_+o_*x0+np.array([0, v_*(k_*(.5-.37*abs(x0)/(w_/2))+d_), 0]))
                 fil.append(q)
-    stones(m, fil, STONE, tone(g, len(fil), .84, 1.), .018, .003, g, skip=(0,))
+    if fil:
+        stones(m, fil, STONE, tone(g, len(fil), .84, 1.), .022, .006, g, skip=(0,))
     if upto == 1.:
         for t in (.46, .66, .84):
             q = S(t)
             u = (S(t+.02)-S(t-.02))/np.linalg.norm(S(t+.02)-S(t-.02))
             o = np.array([u[2], 0, -u[0]])
-            w, k = wide*(1-.93*((t-guard)/(1-guard))**1.7)*1.02+.02, thick*(1-.72*t)*1.03+.02
+            w, k = wide*(1-.93*((t-guard)/(1-guard))**1.7)*1.05+.05, thick*(1-.72*t)*1.08+.06
             K_ = [q-o*w/2-[0, k*.14, 0], q-[0, k/2, 0], q+o*w/2-[0, k*.14, 0], q+o*w/2+[0, k*.14, 0], q+[0, k/2, 0], q-o*w/2+[0, k*.14, 0]]
             for a_, b_ in zip(K_, K_[1:]+K_[:1]):
                 v0, v1 = COPPER.v("strap", .1), COPPER.v("strap", .9)
-                m.quad(COPPER.mat, a_-u*.06, b_-u*.06, b_+u*.06, a_+u*.06, [(0, v0), (.3, v0), (.3, v1), (0, v1)], (.8, 1., .92))
+                m.quad(COPPER.mat, a_-u*.07, b_-u*.07, b_+u*.07, a_+u*.07, [(0, v0), (.3, v0), (.3, v1), (0, v1)], (.72, .80, .70))
+                for e_ in (-.07, .07):
+                    craft.member(m, a_+u*e_, b_+u*e_, .035, .035, COPPER, "strap", arris=0)
     return m
 
 
@@ -875,7 +903,12 @@ def cairn(h, shape="hive", seed=0, glass=26, opened=False, size=.42, r=None):
 def kiln(r=1.25, seed=0, lit=False):
     """A domed kiln with a stoke hole toward -y and a vent: for pots, beads or bread by its size."""
     m = drum(r-.1, .75, .45, holes=[dict(a=-90, w=.62, h=.66)], seed=seed, side="both", cap=False, moss=.1, batter=.02)
-    m.add(corbel(r-.1, .75, r*1.05, 9, eye=.16, thick=.45, seed=seed, seg=20, mat=CLAY))
+    m.add(corbel(r-.1, .75, r*1.05, 12, eye=.16, thick=.45, seed=seed, seg=32, mat=CLAY))
+    A = np.linspace(0, math.tau, 33)                         # a lip of clay laid over the joint of drum and dome, thumbed unevenly
+    L_ = np.array([[((r+q)*math.cos(a), (r+q)*math.sin(a), .75+z+.025*math.sin(a*7+seed)) for a in A] for q, z in ((.33, -.10), (.42, -.05), (.42, .05), (.34, .13), (.27, .17))])
+    m.grid(CLAY, L_, np.stack(np.broadcast_arrays(np.linspace(0, 2., 33)[None], np.linspace(0, .1, 5)[:, None]), -1), .95)
+    if lit:                                                  # the fire is deep in: its bed glows through the mouth
+        m.quad("KoLamp", (-.28, -r+.15, .04), (.28, -r+.15, .04), (.26, -r+.15, .46), (-.26, -r+.15, .46), [(.2, .2), (.8, .2), (.8, .8), (.2, .8)], (1., .55, .25))
     surround(m, lambda x, z, d=0.: np.stack(np.broadcast_arrays(np.asarray(x, float), -math.sqrt(max((r+.35)**2-.09, .1))-np.asarray(d, float), np.asarray(z, float)), -1), arch(0, 0, .62, .66, 8), .22, .10, .22, .24, col=.78)
     P_ = m.parts[CLAY]
     m.parts[CLAY] = [(P, U, np.clip(np.asarray(C)*np.array([.74, .54, .40]), 0, 1), N) for P, U, C, N in P_]

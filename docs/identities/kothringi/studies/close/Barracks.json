@@ -1,0 +1,187 @@
+{
+ "leave": "the hides",
+ "study_sha": "3c435c5e6457f7afdde2fa6b0369e916e57b2a52fd36788e7a95ff2aabf82a7f",
+ "renders": [
+  "knights-5.jpg",
+  "knights-7.jpg"
+ ],
+ "renders_sha": [
+  "759f6b3ae0cf6cf75a7782ab351ed3eb7cd03ab9290484dd6807176005ba689e",
+  "b0940206021edd8baf90ac95d29b71c9cbd7b8da038a8d8b415fad9d9a0e0396"
+ ],
+ "whole": {
+  "score": 68,
+  "says": "Vault, ribs, bunks, sick-beds and table are all built. Study is richer in deep worn stone, cloth, straw, leaves, cobweb, the skeleton, wall arms (shields, mail, helmets) and bars of day light; ours is clean, bare and flat."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Upper left vault stones with deep joints, window head with cobweb, rib arch at the right",
+   "ours": [
+    0,
+    0,
+    2.5,
+    4
+   ],
+   "render": 1,
+   "there": "Upper left vault and the top of the side window",
+   "says": "Vault is a flat tiled sheet with even grooves; no stone stands out, no cobweb or wear.",
+   "score": 62
+  },
+  {
+   "square": "A2",
+   "shows": "Vault of small stones, dressed rib arch, hanging copper bowl lamp on chains",
+   "ours": [
+    2.3,
+    0,
+    5.2,
+    3.3
+   ],
+   "render": 1,
+   "there": "Vault, rib arch and a small hanging bowl",
+   "says": "Rib and small stones compare well in layout; ours stones have no relief or moss, rib blocks uniform speckle, lamp on thin green thread instead of chain.",
+   "score": 72
+  },
+  {
+   "square": "A3",
+   "shows": "Vault courses with a dressed rib of single stones and hanging bowls",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.5
+   ],
+   "render": 1,
+   "there": "Right side of the vault with its ribs",
+   "says": "Close in density; flatter, drawn-on joints, ribs smooth and regular without chips.",
+   "score": 72
+  },
+  {
+   "square": "A4",
+   "shows": "Near right vault: big weathered stones with moss in the joints",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "Near right vault stones",
+   "says": "Study stones are domed, pitted and mossed; ours are flat pale puzzle shapes of one finish.",
+   "score": 62
+  },
+  {
+   "square": "B1",
+   "shows": "Window reveal blocks, round bronze shield on a rack with spear, helmet on the bunk end",
+   "ours": [
+    0,
+    3.3,
+    2.8,
+    6.8
+   ],
+   "render": 1,
+   "there": "Window reveal, wall and a bunk end",
+   "says": "No shield, rack, spear or helmet; wall flat; window blocks plain with a bare cross frame.",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "Skeleton on a stone bunk, timber rack, stool, bunks and jar down the left wall",
+   "ours": [
+    1.7,
+    3.8,
+    5,
+    7
+   ],
+   "render": 1,
+   "there": "Rack, bunks and jar down the left wall",
+   "says": "Rack and bunks are built, but no skeleton, shields, rags or litter; a smooth dummy torso; no light bars; rack pegs are flat green slips.",
+   "score": 58
+  },
+  {
+   "square": "B3",
+   "shows": "Far door, rack with shields, table goods: bottle, bowl, lit candle; beds beyond",
+   "ours": [
+    4.6,
+    3.8,
+    7.3,
+    7.3
+   ],
+   "render": 1,
+   "there": "Far door, beds, table goods",
+   "says": "Door, beds and pots are there; pots are smooth plain turnings, no lit candle, no shields or cobweb on the right wall.",
+   "score": 66
+  },
+  {
+   "square": "B4",
+   "shows": "Mail shirt on a wall peg rack, weapon, window niche blocks with rolled bandage",
+   "ours": [
+    8,
+    3.5,
+    10,
+    7.5
+   ],
+   "render": 1,
+   "there": "The right window niche with its blocks",
+   "says": "No mail shirt, peg rack or weapon, no rolls or cobweb; niche blocks are loose speckled boxes with gaps and a bare frame.",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "Stone bunks with fallen blanket, straw, dead leaves at the foot",
+   "ours": [
+    0,
+    6,
+    2.8,
+    10
+   ],
+   "render": 1,
+   "there": "Two stone bunk ends on the flags",
+   "says": "Bunks are clean speckled boxes with sharp even edges; no fallen blanket, straw or leaves.",
+   "score": 55
+  },
+  {
+   "square": "C2",
+   "shows": "Cane sick-bed with stained cover and pillow on the flags",
+   "ours": [
+    2.8,
+    6.8,
+    4.9,
+    9.8
+   ],
+   "render": 1,
+   "there": "Cane sick-bed with mat and pillow",
+   "says": "Frame and woven mat are good; bedding is a smooth glossy wood-grain lozenge with faceted outline, no cloth folds or stains; no straw.",
+   "score": 68
+  },
+  {
+   "square": "C3",
+   "shows": "Table on thin legs, stool, leaves on the flags, blanket on a bunk",
+   "ours": [
+    5,
+    6,
+    7.3,
+    9.5
+   ],
+   "render": 1,
+   "there": "Table, stool, pots and flags",
+   "says": "Table is as well made; pots plainer, no blanket on the bunk, no leaves; thin stray spikes lie under the table.",
+   "score": 72
+  },
+  {
+   "square": "C4",
+   "shows": "Near right bunk: helmet with mail on the end block, straw, rolled cloth",
+   "ours": [
+    7.3,
+    6.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Near right bunk end and bed",
+   "says": "No helmet, mail, straw, cloth or rolls; a carved grille motif, a flat mat and a faceted tan lump poking into the frame.",
+   "score": 40
+  }
+ ],
+ "whole_sha": "df9c3124130e9367004156c74b114a811fc243a6618ae93499b003ecc239f890"
+}

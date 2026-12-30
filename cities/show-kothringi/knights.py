@@ -105,8 +105,8 @@ def front():
 
 def models():
     piece("Paving", paving)
-    piece("Blade", lambda: sword(1))
-    piece("Blade2", lambda: sword(5))
+    piece("Blade", lambda: sword(1), big=True)
+    piece("Blade2", lambda: sword(5), big=True)
     piece("BladeBroken", lambda: sword(3, .46))
     piece("Ridge", ridge)
     piece("BladeTip", fallen)
@@ -125,7 +125,20 @@ def models():
         return m
     piece("TombDome", tombdome, big=True)
     piece("TombDoor", lambda: tombdoor())
-    piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0, tris=7600, mat=MOON), (0, 0, .87)), big=True)
+    def captain():
+        m = G.bier(seed=2, lid="shut").add(V.effigy(2.0, tris=7600, mat=MOON), (0, 0, .87))
+        q = V.face("long", .06, .33, 1500, 4, MOON)          # the mask he was buried in, laid over the carved face
+        for k, v in q.parts.items():                         # it looked to -y with its crown up: now it looks up, its crown to -x
+            m.parts.setdefault(k, []).extend((P @ np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]]).T+[-.735, 0, 1.165], U, C, N @ np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]]).T) for P, U, C, N in v)
+        C = [np.array([(-.74+rr*math.cos(a+da), rr*math.sin(a+da), z) for z in (.90, .965) for rr, da in ((.17, -.07), (.40, -.06), (.40, .06), (.17, .07))]) for a in np.linspace(math.pi*.56, math.pi*1.44, 9)]
+        stones(m, C, MOON, .92, .016, .003)                  # the fan of plates behind his head
+        craft.member(m, (-.26, 0, 1.165), (.86, 0, 1.115), .085, .022, COPPER, "strap", up=(0, 1, 0), arris=.006, col=.8)
+        craft.member(m, (-.30, -.17, 1.17), (-.30, .17, 1.17), .045, .04, COPPER, "bar", up=(0, 0, 1), arris=.008)
+        craft.member(m, (-.31, 0, 1.17), (-.52, 0, 1.18), .034, .034, IRON, "bar", arris=.006)
+        for x in (-.44, -.02, .36):
+            craft.member(m, (x, -.23, 1.06), (x, .23, 1.06), .055, .018, COPPER, "strap", up=(0, 0, 1), arris=.004)
+        return m
+    piece("CaptainBier", captain, big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
     piece("Cairn4", lambda: K.cairn(1.7, "hive", 4, 26, True, .46))
     piece("ShelfC2", lambda: G.curved_shelf(2.9, -32, 32, (.8, 1.3)))
@@ -172,6 +185,9 @@ def tombdress():
     stones(m, C, STONE, np.array([.30, .31, .32])*g.uniform(.8, 1.1, len(C))[:, None], .035, .008, g)
     for i, b in enumerate((-13, 4, 21)):
         K.disc_cut(m, (2.695*math.cos(b*D), 2.695*math.sin(b*D), .33), (-math.cos(b*D), -math.sin(b*D), 0), .46, ("ring0", "wave0", "ring0")[i], col=.32)
+    X.litter(m, (0, -1.6, .012), 3.2, 1.8, 50, 9)
+    for i, a in enumerate((-70, -112, -125, 60, 118)):
+        X.sprout(m, (2.74*math.cos(a*D), 2.74*math.sin(a*D), 0), .28, i, (-math.cos(a*D), -math.sin(a*D)))
     k = 26
     R_ = [cuboid((1.62*math.cos(q), .55+1.62*math.sin(q), -.17), (.26, math.tau*1.62/k*.97, .20), q) for q in np.linspace(0, math.tau, k+1)[:-1]]
     stones(m, R_, STONE, tone(g, k, .8, 1.), .02, .006, g)
@@ -201,6 +217,9 @@ def barracksdress():
             if (s, j) not in ((-1, 2), (1, 3)):
                 X.straw(m, (s*(W/2-.51), y, .50), .8, 1.8, 130, j+7*s+20)
                 X.straw(m, (s*(W/2-1.25), y, .02), .8, 2.0, 60, j+7*s+60)
+    X.litter(m, (0, 1.6, .012), 3.4, 2.4, 90, 5); X.litter(m, (0, 8., .012), 2.6, 13., 130, 6)
+    for i, (x, y) in enumerate(((-2.6, .5), (2.6, .9), (-2.6, 3.4), (2.6, 6.0), (-2.6, 8.6), (2.6, 12.2), (-2.62, 14.8))):
+        X.sprout(m, (x, y, 0), .30+.05*(i % 3), i, (-x/2.6, 0))
     for i in range(23):                                     # days, cut in fives beside the door
         x = -1.9+.055*(i % 5)+.42*(i//5 % 3)
         m.beam(STONE, (x, .30, 1.45-.32*(i//15)), (x+.01, .30, 1.65-.32*(i//15)), .014, .012, .30)

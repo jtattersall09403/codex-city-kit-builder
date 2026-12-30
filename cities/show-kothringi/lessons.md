@@ -1,0 +1,14 @@
+# Lessons of the Kothringi lane
+
+| Date | Problem | What failed | What worked | File and function |
+|---|---|---|---|---|
+| 2026-12-30 | Glass beads in a wall read as floating, in four sittings | Setting them on the planned face; deeper; each in a cobble of its own | Pressing them into the triangles that were built, and drawing a pattern with them | `ko_stone.bead_on`, `ko_stone.beads` |
+| 2026-12-30 | A fieldstone wall reads as crazy paving | Even stones, thin joints, relief under 2 cm in the sheet | Uneven sizes (`even=1`), joints 6 cm deep and nearly black, faces that swell and lean 4.5 cm, `depth=1`; and a real stone standing out here and there | `ko_paint.FIELD`, `ko_base.stick` |
+| 2026-12-30 | A thatched dome shows a step from eave to crown | Two lengths laid edge to edge | Each length laps the next by a degree and lies 12 mm over it | `ko_stone.dome` |
+| 2026-12-30 | A broken roof looks cut with a knife | Three large missing sectors | Twelve-degree sectors, each with its own height, the poles left standing | `hill.HGONE` |
+| 2026-12-30 | A lamp hung in the air though its arm was built | Two scenes gave one name to two models: the first one won | A name of its own for each model | `site_.piece` |
+| 2026-12-30 | A lashing went through the wood | One loop round post and lintel | Turns round the lintel on both sides, and round the post's head | `ko_gear.prop` |
+| 2026-12-30 | Creepers on a bank stood off it like curtains | Climbers laid one beside another | Rock of every size, roots that hug the slope, a short spill from the brow | `under.bank` |
+| 2026-12-30 | A figure's face could not be read | More triangles on speckled granite | A calm sheet, the head cut at 7.5 mm, hollows darkened from the solid | `ko_carve` |
+| 2026-12-30 | `the walk: not made` at each hand-over check | `land.npz` with `height` only | `z` beside it: the walk reads that name | `build.records` |
+| 2026-12-30 | A name decides what a check takes a model for | `DoorReed` was a plant, `DoorHide` a thing to take, `Kiln2` a fire without a fire | Plain names: `DoorFlap`, `KilnCold` | `build.py` |

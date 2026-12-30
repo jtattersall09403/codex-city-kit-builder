@@ -12,9 +12,9 @@ from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 
 S = masonry.Stone
 GREY = dict(base=(188, 185, 173), pale=(226, 222, 210), joint=(124, 115, 95), others=(((164, 162, 152), .24), ((200, 190, 168), .22), ((148, 148, 140), .12), ((178, 168, 154), .12)))
-FIELD = S(**GREY, grain="rock_08", lay="slabs", slabs=290, flat=2., even=2, gap=.007, deep=.019, proud=.020, tilt=.016, rough=.0036, corner=.034, crooked=.010, chips=.5, vary=.5, belly=.010, moss=.10, stain=.45, seed=61, depth=.60)
+FIELD = S(**{**GREY, "joint": (44, 39, 30)}, grain="rock_08", lay="slabs", slabs=225, flat=1.7, even=1, gap=.012, deep=.060, proud=.045, tilt=.045, rough=.008, corner=.010, crooked=.003, chips=.8, vary=.65, belly=.045, moss=.16, stain=.45, seed=61, depth=1.)
 PLAIN = S(base=(188, 185, 174), pale=(224, 220, 208), joint=(188, 185, 174), grain="rock_08", lay="slabs", slabs=1, tool="peck", gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0030, chips=.0, vary=.1, belly=.0, moss=.08, stain=.30, seed=62, depth=.34)
-PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.25, seed=63, depth=.7)
+PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.42, belly=.012, seed=63, depth=.9)
 
 
 def beads():

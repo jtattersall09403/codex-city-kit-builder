@@ -1,0 +1,189 @@
+{
+ "leave": "the same even height of all roofs: ours has taller towers",
+ "study_sha": "54241f6d0169d7eb522e58319b04ede0b5ae04b92cbbdbbd6310f4eb433a0205",
+ "renders": [
+  "hill-1.jpg",
+  "hill-2.jpg",
+  "hill-7.jpg"
+ ],
+ "renders_sha": [
+  "b3083dd5cec74125f7b8444e3ff7032362f6c3396c1b24fb5dc16a3d7241c5a2",
+  "ec2153ec43c5c62bc10a8ab43f02e46b2bdcd2083d3fed4a074a1c7a61b73cd7",
+  "7897edc511f14c7ef1d1a3dfead3a576cb59e74a7802e1a63c4997056dc681cc"
+ ],
+ "whole": {
+  "says": "Town, towers, chimes, domes and gate are all there and well made. The study is richer in ground (litter, mud, moss, broken paving, fallen jars), in growth binding wall foot to ground, in the enclosing great trees with hanging moss, and in the ruin of the domes (bare rib cages). Ours stands on a bare flat sand-and-grass lawn under a flat blue sky, the walls meet the ground as a clean line.",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "a great swamp tree with hanging moss against haze; nothing built",
+   "ours": [
+    0,
+    0,
+    2.2,
+    4.5
+   ],
+   "render": 1,
+   "there": "broadleaf tree of separate flat leaf cards on straight sticks",
+   "says": "free-standing tree, the game's own: not counted",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "crown of a stone tower: capped head, curved iron arms, bundles of green tubes, a wire with a hanger; sky and trees",
+   "ours": [
+    3.8,
+    1.7,
+    5.0,
+    3.2
+   ],
+   "render": 1,
+   "there": "tower head, curved arms, ringed tube bundles, wire and bead string",
+   "says": "ours as rich or richer: arms, rings, beads all made",
+   "score": 100
+  },
+  {
+   "square": "A3",
+   "shows": "tower of small fieldstones with capital and iron arms; wire with tube bundles and bead strings",
+   "ours": [
+    5.4,
+    0.2,
+    7.3,
+    2.4
+   ],
+   "render": 1,
+   "there": "tower, iron arms, wire with tube bundles and beads",
+   "says": "equal in form and parts; ours stone has softer joints and less depth, a smeared mossy tint on the shaft, arms are flat-faceted bars",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "tower head with chimes beside a great tree (tree not counted)",
+   "ours": [
+    6.2,
+    0.2,
+    7.3,
+    1.6
+   ],
+   "render": 1,
+   "there": "tower head with arms and chimes",
+   "says": "equal; ours a little smoother, capstones plain blocks",
+   "score": 95
+  },
+  {
+   "square": "B1",
+   "shows": "broken tower stump with moss, bare dome ribs over a ruined round house, stepped broken front wall with ivy",
+   "ours": [
+    0,
+    4.5,
+    3.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "stepped broken wall, dome ribs behind, round house with thatch",
+   "says": "study richer: a standing tower stump, open rib cage fully read against the trees, ivy trails on the wall, rubble steps. Ours ribs half hidden and thin, no ivy on the front wall, crenel-like stepped blocks read as battlements rather than a broken edge",
+   "score": 72
+  },
+  {
+   "square": "B2",
+   "shows": "round house with layered thatch and stone chimney, coursed wall, broken front wall with ivy; the great ribbed dome behind",
+   "ours": [
+    1.9,
+    3.7,
+    5.3,
+    7.1
+   ],
+   "render": 1,
+   "there": "round thatched house with chimney, great hall dome, front terrace wall",
+   "says": "thatch and stone near the study; ours front wall is straight and flat with little ivy and no broken stepped courses, great dome nearly whole where the study's is a deep rib cage with ragged thatch, wall stones shallower",
+   "score": 80
+  },
+  {
+   "square": "B3",
+   "shows": "ribbed dome, standing stones, terrace walls, stair, storage jars and crates, gate pier with carved discs and ivy",
+   "ours": [
+    1.2,
+    1.8,
+    5.6,
+    9.0
+   ],
+   "render": 2,
+   "there": "gate pier with discs and ivy, stair, terrace walls, jar",
+   "says": "gate and stair well made; study richer: stored jars and crates in a group, earth bank, standing stones in view. Ours wall face is a flat painted crazy paving with wide dark joint lines, ivy is stiff clumps of same-sized leaf cards hiding the discs",
+   "score": 76
+  },
+  {
+   "square": "B4",
+   "shows": "gate arch of wedge stones with carved discs and ivy; a rooted swamp tree behind; a tower shaft",
+   "ours": [
+    3.6,
+    1.0,
+    8.4,
+    9.7
+   ],
+   "render": 2,
+   "there": "gate arch, discs, ivy",
+   "says": "stones of the arch good; ivy is a heaped mass of identical leaves with no stems, covering two discs, the study's trails thinly and follows the joints; gate wall face flatter, little moss or staining, no broken top",
+   "score": 74
+  },
+  {
+   "square": "C1",
+   "shows": "wall foot, stones and leaf litter under broad leaves and ferns",
+   "ours": [
+    0,
+    6.2,
+    3.0,
+    8.8
+   ],
+   "render": 1,
+   "there": "straight wall foot, grass tufts and ferns on flat sand",
+   "says": "study has stones, leaf litter, dense layered growth and dark wet soil against the wall; ours ground is a flat tone with sparse tufts, no stones or litter",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "cobbled way of set stones with moss in the joints, leaf litter at its edges, wall foot behind",
+   "ours": [
+    5.0,
+    7.0,
+    8.2,
+    10
+   ],
+   "render": 1,
+   "there": "path of large flat polygon flags with a kerb of boulders",
+   "says": "study: individually raised worn setts with moss in deep joints and litter; ours a flat decal of crazy paving, clean, no moss, hard edges, patches of sand showing through as holes",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "domed mossed cairn, broken jar, loose kerb stones, jars by the stair, wet litter",
+   "ours": [
+    3.0,
+    6.6,
+    5.0,
+    8.6
+   ],
+   "render": 1,
+   "there": "cairn with a carved disc, plants, jars by the wall",
+   "says": "cairn made well enough but smooth with a smeared texture; no broken jar, no loose stones, no litter; ground flat",
+   "score": 50
+  },
+  {
+   "square": "C4",
+   "shows": "carved disc leaning on the cairn, fallen jar, fern, paving and litter",
+   "ours": [
+    4.0,
+    6.8,
+    6.0,
+    9.0
+   ],
+   "render": 1,
+   "there": "cairn and disc, ferns, path edge",
+   "says": "disc present; no fallen jar, no leaf litter, ground bare sand; ferns are flat identical fans",
+   "score": 40
+  }
+ ],
+ "whole_sha": "d42de23db5fa55564bd1cc2be1ce9e141570dd569b9fa9a3848a8373853f309a"
+}

@@ -22,7 +22,7 @@ from sheets import fibre, metal, wood  # noqa: E402
 
 FIELD, STONE, PAVE, ROCK, MOON = "KoField", "KoStone", "KoPave", "KoRock", "KoMoon"      # fieldstone wall; one stone's own face; slabs underfoot; living rock; moonstone
 METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED, LEAF, DAY, LAMP = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed", "KoLeaf", "KoDay", "KoLamp"
-TILES = {FIELD: 4., STONE: 4., PAVE: 4., ROCK: 6., MOON: 4., METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1.}
+TILES = {FIELD: 4., STONE: 2.6, PAVE: 4., ROCK: 4., MOON: 2.6, METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1.}
 mesh.TILE.update(TILES)
 LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(gloss=90, spec=.8, tint=(.95, 1., 1.05)),
          METAL: dict(metal.LOOK, solid="metal"), FIBRE: dict(gloss=16, spec=.18, solid="wood", cutout=True), REED: dict(gloss=20, spec=.22, solid="wood", cutout=True), WOOD: dict(gloss=28, spec=.25, solid="wood"),

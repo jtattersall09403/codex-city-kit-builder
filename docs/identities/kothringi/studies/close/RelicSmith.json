@@ -1,0 +1,185 @@
+{
+ "leave": "nothing",
+ "study_sha": "56bc94a2585e39cdd52c9b58c33357f21821c5d7823852a0438a861c0cae09f4",
+ "renders": [
+  "pool-5.jpg"
+ ],
+ "renders_sha": [
+  "ccd90f3ab95db3b46b864266673899a39f57bcd18b70db58133cf17106f4a308"
+ ],
+ "whole": {
+  "says": "shell, screen, bench and floor match well; the workshop is half empty: no armour, shields, chest, scales, baskets of scrap or blankets, and the roof lattice is flat",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thatch: bent ribs with red lashings, crossed laths, wall plate, chain lamp",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.7
+   ],
+   "render": 1,
+   "there": "thatch, ribs, a few battens and lashings, chain lamp, green tube chime",
+   "says": "study has crossed laths in two layers and lashings at every rib; ours flat striped reed texture with thin straight battens and few ties; chime tubes plain fat cylinders",
+   "score": 74
+  },
+  {
+   "square": "A2",
+   "shows": "thatch, ribs, laths, hung bead string",
+   "ours": [
+    2.5,
+    0,
+    5.0,
+    3.3
+   ],
+   "render": 1,
+   "there": "thatch, ribs, battens, hanging herb rail",
+   "says": "roof lattice much sparser and flatter; no crossed red-tied withies; bead string has no counterpart",
+   "score": 68
+  },
+  {
+   "square": "A3",
+   "shows": "thatch, ribs, two chain lamps, copper chime",
+   "ours": [
+    4.8,
+    0,
+    7.5,
+    3.4
+   ],
+   "render": 1,
+   "there": "thatch, ribs, bowl lamp, green chime",
+   "says": "lamp as good; chime plain tubes; laths and lashings far fewer, ceiling reads as printed stripes",
+   "score": 74
+  },
+  {
+   "square": "A4",
+   "shows": "thatch, ribs, lashings, wall plate, stone top",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.5
+   ],
+   "render": 1,
+   "there": "thatch, ribs, wall plate, stone top",
+   "says": "ribs and plate good; no crossed laths, few lashings, shallow relief",
+   "score": 70
+  },
+  {
+   "square": "B1",
+   "shows": "round-headed shuttered niche window, plaster with damage, stone course, lamp, basket of tools, loom post",
+   "ours": [
+    0,
+    3.2,
+    2.4,
+    6.6
+   ],
+   "render": 1,
+   "there": "arched niche window, cracked plaster, stone course, lamp, loom post",
+   "says": "window stones and plaster as rich; basket of tools at the wall foot missing",
+   "score": 88
+  },
+  {
+   "square": "B2",
+   "shows": "woven screen, stone course, plaster, jars, bowl of beads, helmet on bench",
+   "ours": [
+    2.1,
+    3.6,
+    5.2,
+    6.3
+   ],
+   "render": 1,
+   "there": "woven screen, green rings, jug, plain dome, bench",
+   "says": "screen and wall equal; bench goods few: no bead bowl or cups, helmet is a smooth dome with no rim or cheek pieces",
+   "score": 80
+  },
+  {
+   "square": "B3",
+   "shows": "shelf frame, window, stone shelves of helmets and boxes, hamper, scales, sword on cloth, tools on bench",
+   "ours": [
+    4.9,
+    3.8,
+    8.2,
+    6.4
+   ],
+   "render": 1,
+   "there": "shelf frame, window, stone shelves with a few plain jars, hamper, plank and tools",
+   "says": "study crowded with helmets, boxes, scales, a sword on cloth, stacked cloths; ours sparse, plain lathe shapes, bare lower shelf, tools are flat blocks",
+   "score": 52
+  },
+  {
+   "square": "B4",
+   "shows": "arms rack: spears, tagged armour, shields, chest, shelf end",
+   "ours": [
+    8.0,
+    3.4,
+    10,
+    7.2
+   ],
+   "render": 1,
+   "there": "a rack of thin rods with flat brown blades against bare wall",
+   "says": "armour with tags, studded shields and iron-bound chest all missing; spear heads are flat paddles with no metal",
+   "score": 30
+  },
+  {
+   "square": "C1",
+   "shows": "bed with folded blankets on frame, mat, two baskets of broken metal",
+   "ours": [
+    0,
+    6.9,
+    3.0,
+    9.8
+   ],
+   "render": 1,
+   "there": "bed frame with a smooth orange pad and pillow, bare flags, big basket",
+   "says": "study has folded creased blankets, a reed mat and two baskets full of scrap; ours one glossy smooth lozenge, no folds, floor bare",
+   "score": 42
+  },
+  {
+   "square": "C2",
+   "shows": "flagstones with moss, reed mat, bench leg stone with carving, bed end",
+   "ours": [
+    2.6,
+    6.6,
+    4.8,
+    10
+   ],
+   "render": 1,
+   "there": "flags, carved leg, mat, bed end",
+   "says": "flags, carving and mat as good; moss in the joints weaker",
+   "score": 93
+  },
+  {
+   "square": "C3",
+   "shows": "woven bench front, carved stone leg, grindstone on frame, flags",
+   "ours": [
+    4.4,
+    6.3,
+    7.7,
+    9.0
+   ],
+   "render": 1,
+   "there": "woven bench front, carved hand stone, flags",
+   "says": "weave and carving as good; no grindstone on its frame beside, the floor moss thinner",
+   "score": 85
+  },
+  {
+   "square": "C4",
+   "shows": "woven red frame screen, grindstone, mat, shields",
+   "ours": [
+    7.7,
+    6.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "woven red frame screen",
+   "says": "weave, rim and posts as fine as the study",
+   "score": 97
+  }
+ ],
+ "whole_sha": "7d1a79474d64e0e65a967cbcee43ed725056d75e90b3dca1c257cfd819f0b935"
+}

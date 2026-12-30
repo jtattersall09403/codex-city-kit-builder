@@ -67,7 +67,7 @@ def models():
     piece("ShaftFloor", lambda: Q.cavefloor(RS*1.02, 3, (0, 0, 2.7, .9)))
     piece("ChimeRail", rail)
     for k in range(3):
-        piece(f"ChimeFall{k}", lambda k=k: fall(k))
+        piece(f"ChimeFall{k}", lambda k=k: fall(k), big=True)
     piece("EndWall", lambda: K.wall(3.2, 3.2, .5, [dict(x=0, w=1.7, h=2.6)], seed=3, moss=.05, cap=False))
     piece("ChimeDoor", lambda: T.gate(1.7, 2.55)); piece("Behind", behind)
     for i, (h, s, o) in enumerate(((3.1, "hive", False), (2.5, "cone", False), (2.7, "tower", False), (1.9, "boat", True), (1.7, "hive", True))):
@@ -366,6 +366,13 @@ def gallery(S):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
         R.flames((*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16, few=2)
+    for i, s in enumerate(np.arange(1.2, PATH.L-1, 1.1)):     # what has blown and washed down, and ferns under the windows where day comes in
+        p, y = PATH.frame(s)
+        X.litter(w, (*p[:2], float(p[2])+.02), 1.5, 1.2, 12, i)
+    for i, a in enumerate(WINDOWS):
+        p, y = PATH.frame(at(a)+.35)
+        n = np.array([-math.sin(y), math.cos(y)])
+        X.sprout(w, (*(p[:2]+n*(W/2-.06)), float(p[2])), .36, i, tuple(-n))
     piece("GalleryDress", w, big=True); R.put("GalleryDress")
     R.left += [dict(id="way", at="zone:A", why="a way down for people carrying the dead"), *[dict(id=f"w{q}", at="zone:A", wall=q, why="graves and windows") for q in "nesw"]]
     R.gives = [dict(kind="treasure", what="the robber's hidden crate"), dict(kind="treasure", what="the opened graves' masks")]
