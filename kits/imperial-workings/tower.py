@@ -4,12 +4,18 @@ goes by bays of 4.2 m like all the rest."""
 import math
 import numpy as np
 from looks import BAY, B, F, I, W                                                  # noqa: F401
-from lite import cover, craft, hollow, parts
+from lite import craft, hollow, weather
 from lite.mesh import Mesh, TILE
 from vault import block, rnd, STONE_BAR
 from drift import stone, heap, TONE, pole
 H = BAY; R0, R1, RO = 2.55, 6.3, 7.5                             # the shaft's inner face, the room's outer wall, the tower's outside at its foot
 TAU = math.tau
+CLIMATE = weather.Climate(damp=1.5, foot=1.5, green=.55, runs=.65, moss=.35, dust=0., bleach=.10, depth=1.5); KINDS = dict(iwstone='stone', iwbrick='stone', iwwood='wood', iwmetal='metal')
+
+
+def weathered(m, foot=-9., sills=()):
+    """Rain down the wall, green in the wet of it, and the dark line of the damp above `foot`."""
+    return weather.apply(m, CLIMATE, KINDS, foot=foot, sills=sills)
 
 
 def drum_uv(r, a, z, mat='iwstone', whole=None): n = whole or max(1, round(TAU*r/BAY)); return np.stack(np.broadcast_arrays(a/TAU*n, z/BAY), -1)
@@ -130,8 +136,8 @@ def wellhead(seed=0):
     craft.member(m, (-1.3, 0, 2.36), (1.3, 0, 2.36), .17, .17, W, 'beam1', col=.7); craft.rope(m, [(.1, 0, 2.3), (.1, .02, .9)], .016, F); return m
 
 
-def drum(seed=0, slits=3, crown=None, band=True, taper=.985, door=None, r=RO, rough=.4, corbel=False):
-    """One storey of a tower from outside, 4.2 m high, laid in grey stone with a band of brick. crown: 'battled' ends it with a walk and merlons, 'broken' with a torn edge; None takes another drum."""
+def drum(seed=0, slits=3, crown=None, band=True, taper=.985, door=None, r=RO, foot=-9.):
+    """One storey of a tower from outside, 4.2 m high, laid in grey stone with a band of brick. crown: 'battled' ends it with a walk and merlons, 'broken' with a torn edge; None takes another drum. foot: the height of the ground or the water on it."""
     m = Mesh(); g = rnd(seed, 23); r1 = r*taper; z1 = H; ph = g.uniform(0, 6.3, 3)
     tear = (lambda a: 2.6+1.1*math.sin(a+ph[0])+.55*math.sin(3*a+ph[1])+.28*math.sin(7*a+ph[2])) if crown == 'broken' else None; k = 60 if tear else 44
     ho = [(TAU*i/max(1, slits)+ph[0], .13, 1.5, 2.75) for i in range(slits)]+([(door, .62, 0., 2.2)] if door is not None else [])
@@ -161,12 +167,16 @@ def drum(seed=0, slits=3, crown=None, band=True, taper=.985, door=None, r=RO, ro
     for i in range(16):
         a = TAU*(i+.5)/16; hh = 2.2 if tear else z1
         if door is None or abs((a-door+math.pi) % TAU-math.pi) > .2: m.solid(polar(a, r-.5, hh/2), (1.1, TAU*r/16+.1, hh), a)
-    return m
+    return weathered(m, foot)
+
+
+def lean(back, side):
+    a, b = math.radians(back), math.radians(side); return np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]) @ np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
 
 
 def tilt(m, back, side=0., sink=0.):
     """The whole of a mesh leaned: degrees toward the south and toward the east. The piece is made leaning, for a game's towers cannot be made of straight ones with a crack between."""
-    a, b = math.radians(back), math.radians(side); Rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]]); Ry = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]]); R = Ry @ Rx.T if False else Ry @ np.array([[1, 0, 0], [0, math.cos(a), math.sin(a)], [0, -math.sin(a), math.cos(a)]]).T; q = Mesh()
+    R = lean(back, side); q = Mesh()
     for mat, rows in m.parts.items():
         for P, U, C, N in rows: q._put(mat, P @ R.T-[0, 0, sink], U, C, N @ R.T)
     for x, y, z, w, d, h, t in m.boxes: c, s = math.cos(t), math.sin(t); q.hull([R @ np.array([x+i*w/2*c-j*d/2*s, y+i*w/2*s+j*d/2*c, z+k*h/2])-[0, 0, sink] for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)])
@@ -178,15 +188,15 @@ def stack(tilts=((5, 2), (9, -3), (4, 6)), seed=0, crown='broken', sink=1.4, doo
     """Drums one on another, each leaning its own way, a course of wedges between them. tilts: degrees south and east for each, the lowest first."""
     m = Mesh(); z = -sink; x = y = 0.; r = RO
     for i, (a, b) in enumerate(tilts):
-        last = i == len(tilts)-1; d = tilt(drum(seed+i, 3, crown if last else None, r=r, door=SOUTH-.3 if door == i else None), a, b); m.add(d, (x, y, z)); n = tilts[min(i+1, len(tilts)-1)]; up = H-.12-r*math.sin(math.radians(math.hypot(a-n[0], b-n[1])))*.92; y -= math.sin(math.radians(a))*up; x += math.sin(math.radians(b))*up; z += math.cos(math.radians(max(abs(a), abs(b))))*up; r *= .93
+        last = i == len(tilts)-1; d = tilt(drum(seed+i, 3, crown if last else None, r=r, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9.), a, b); m.add(d, (x, y, z)); m.door = (lean(a, b) @ polar(SOUTH-.3, r-.1, 0)+[x, y, z], lean(a, b) @ polar(SOUTH-.3, 1, 0)) if door == i else getattr(m, 'door', None); n = tilts[min(i+1, len(tilts)-1)]; up = H-.12-r*math.sin(math.radians(math.hypot(a-n[0], b-n[1])))*.92; y -= math.sin(math.radians(a))*up; x += math.sin(math.radians(b))*up; z += math.cos(math.radians(max(abs(a), abs(b))))*up; r *= .93
         if not last:
             g = np.random.default_rng(seed+i)
             for k in range(26): t = TAU*k/26+g.uniform(-.06, .06); block(m, np.array([x, y, z-.22])+polar(t, r*1.045, 0), (g.uniform(.7, 1.3), .62, g.uniform(.34, .55)), yaw=t-math.pi/2, seed=k, skip='', jag=.04, arris=.05)
     return m
 
 
-def fortwall(seed=0, kind='slits', broken=False, high=5.4, end=False):
-    """A bay of fort wall, its face at y = 0 toward the south, 1.5 m thick: grey stone, a band of brick, and at the right-hand edge a buttress. kinds: slits, arch (a brick arch down to the water), gate (a stone arch with a portcullis), blank."""
+def fortwall(seed=0, kind='slits', broken=False, high=5.4, lift=.5):
+    """A bay of fort wall, its face at y = 0 toward the south, 1.5 m thick: grey stone, a band of brick, and at the right-hand edge a buttress. kinds: slits, arch (a brick arch down to the water), gate (a stone arch with a portcullis, `lift` metres off the ground), blank."""
     m = Mesh(); g = rnd(seed, 24); L = BAY; h = L/2; k = BAY; ph = g.uniform(0, 6.3, 2); t = lambda x: high if not broken else high-1.2-.8*math.sin(x*1.1+ph[0])-.4*math.sin(x*3.1+ph[1]); xs = np.linspace(h, -h, 13); crown = [(x, round(t(x)/.36)*.36) for x in xs]
     if broken: q = []; [q.extend([(a[0], a[1]), (b[0], a[1])]) if a[1] != b[1] else q.append(a) for a, b in zip(crown, crown[1:])]; crown = q+[crown[-1]]
     w, s, r = dict(arch=(1.25, .35, 1.25), gate=(1.30, 1.5, 1.30)).get(kind, (0, 0, 0)); foot = -1.6
@@ -206,13 +216,13 @@ def fortwall(seed=0, kind='slits', broken=False, high=5.4, end=False):
             m.quad(mat, *[(x, y, z) for x, z in q], [(u, 0), (u+o/k, 0), (u+o/k, .10), (u, .10)] if kind == 'arch' else None, c); m.quad(mat, (q[1][0], y, q[1][1]), (q[1][0], .02, q[1][1]), (q[2][0], .02, q[2][1]), (q[2][0], y, q[2][1]), None, .8*c)
             m.quad(mat, (q[3][0], y, q[3][1]), (q[3][0], 1.5, q[3][1]), (q[0][0], 1.5, q[0][1]), (q[0][0], y, q[0][1]), [(0, u), (.37, u), (.37, u+.1), (0, u+.1)], .6)
         for x, f in ((-w, 1), (w, -1)): Q = [(x, -.03, foot), (x, 1.5, foot), (x, 1.5, s), (x, -.03, s)]; m.quad('iwstone', *(Q if f > 0 else Q[::-1]), None, .62)
-        if kind == 'gate': m.add(portcullis(2*w, s+r+.1), (0, .55, .5))
+        if kind == 'gate': m.add(portcullis(2*w-.06, max(1., s+r+.25-lift)), (0, .55, lift))
         m.solid((-(w+h)/2, .75, high/2-.8), (h-w, 1.5, high+1.6)); m.solid(((w+h)/2, .75, high/2-.8), (h-w, 1.5, high+1.6)); m.solid((0, .75, (s+r+high)/2+.1), (2*w, 1.5, high-s-r))
     else:
         m.solid((0, .75, (top+foot)/2), (L, 1.5, top-foot))
         if kind == 'slits':
             for x in (-1.0, 1.0): m.quad('iwearth', (x-.09, -.012, 1.35), (x+.09, -.012, 1.35), (x+.09, -.012, 2.45), (x-.09, -.012, 2.45), None, .04); [block(m, (x+q*.20, -.01, 1.25), (.22, .12, 1.3), arris=.02, seed=int(3+q), skip='b') for q in (-1, 1)]; block(m, (x, -.01, 2.5), (.70, .14, .22), arris=.02, skip='', seed=5); block(m, (x, -.03, 1.12), (.64, .18, .13), arris=.02, skip='', seed=6)
-    return m
+    return weathered(m, 0.)
 
 
 def buttress(seed=0, high=4.6, wide=1.0):
@@ -222,8 +232,7 @@ def buttress(seed=0, high=4.6, wide=1.0):
         y = -d/2+.05; block(m, (0, y, z), (wide-.06*i, d+.1, h), 'iwstone', arris=.05, seed=seed+i, jag=.01); z += h
         if i < 2: e = (1.25, .92, .60)[i+1]; m.hull([(x, yy, zz) for x in (-wide/2, wide/2) for yy, zz in ((-d, z), (-e, z), (-e, z+.42))]); w = wide/2-.02; m.quad('iwstone', (-w, -d+.0, z-.02), (w, -d+.0, z-.02), (w, -e-.0, z+.42), (-w, -e, z+.42), None, 1.05); [m.tris('iwstone', [[(s*w, -d, z-.02), (s*w, -e, z-.02), (s*w, -e, z+.42)][::s]], [[(0, 0), (.08, 0), (.08, .1)][::s]], .85) for s in (1, -1)]
         m.solid((0, y, z-h/2), (wide, d+.1, h))
-    if True: block(m, (0, -.72, 1.55), (wide+.02, 1.0, .0+.30), 'iwbrick', arris=.01, skip='', seed=9) if False else None
-    return m
+    return weathered(m, 0.)
 
 
 def portcullis(w=2.4, h=2.7, seed=0, bent=.0):

@@ -220,3 +220,69 @@ def fungus(seed=0, n=7, high=1.8):
         r = g.uniform(.07, .20); x, z = g.normal(0, .10), g.uniform(.15, high); A = np.linspace(math.pi, math.tau, 8); R = [(0., .035), (.6, .042), (.95, .015), (1., -.005), (.7, -.03), (0, -.05)]
         G = np.array([[(x+r*q*math.cos(a)*(1+.1*math.sin(5*a+i)), r*q*math.sin(a)*.9, z+h*r*4-.25*r*q) for a in A] for q, h in R]); C = np.array([1.05, 1.05, 1.15, 1.2, 1.35, 1.2])[:, None, None]*np.array([.86, 1.0, .84])*np.ones((6, 8, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*3, C, True, flip=False)
     return m
+
+
+def hut(w=6.6, d=5.2, high=2.7, seed=0, outside=True, door=.6, window=(-1.6,), shaft=None, state='whole', stove=True):
+    """A miners' building of upright boards on a frame, w by d, its long side and its door to the south; its floor is z = 0. outside gives the shell with its shingled roof; else the room in it, built to the
+    same openings. shaft: (x, y, half) a hole in the floor with a kerb, for a winch house. The two are one building: call it twice."""
+    m = Mesh(); g = rnd(seed, 13); c = np.array(TONE[state]); hx, hy = w/2, d/2; T = lambda: c*g.uniform(.80, 1.10); DW, DH = .62, 2.05
+    walls = [((-hx, -hy), (hx, -hy), 's'), ((hx, -hy), (hx, hy), 'e'), ((hx, hy), (-hx, hy), 'n'), ((-hx, hy), (-hx, -hy), 'w')]; rise = d*.36; k = 0
+    def openings(n): return ([(door, DW, 0., DH)]+[(x, .38, 1.05, 1.80) for x in window]) if n == 's' else [(0., .38, 1.05, 1.80)] if n in 'ew' else []
+    for a, b, n in walls:
+        a, b = np.array(a), np.array(b); L = np.linalg.norm(b-a); u = (b-a)/L; o = np.array([u[1], -u[0]]); q = round(L/.24); mid = L/2; op = [(mid+(x if n in 'se' else -x), hw, lo, hi) for x, hw, lo, hi in openings(n)]
+        for i in range(q):
+            s = (i+.5)*L/q; top = high+(rise*(1-abs(s-mid)/mid) if n in 'ew' else 0)-(.02 if n in 'ew' else 0); t = g.uniform(-.008, .012); foot = -.35+g.uniform(-.06, .06); h = next((e for e in op if abs(s-e[0]) < e[1]), None); S = [(foot, top)] if h is None else [(foot, h[2]), (h[3], top)]
+            for lo, hi in S:
+                if hi-lo < .08: continue
+                if outside: p = a+u*s+o*(.03+t); craft.member(m, (*p, lo), (*(p+u*g.uniform(-.01, .01)), hi), L/q-.006, .035, W, f'board{i % 4}', seed=k, col=T(), up=(*o, 0), arris=.004)
+                else: p = a+u*s-o*.0; m.quad('iwwood', *[(*(p+u*e*L/q/2), z) for e, z in ((1, lo if lo > 0 else 0), (-1, lo if lo > 0 else 0), (-1, hi), (1, hi))], [(z/2+i*.37, W.v(f'board{i % 4}', v)) for z, v in ((lo, .05), (lo, .95), (hi, .95), (hi, .05))], T()*.85)
+                k += 1
+        for x, hw, lo, hi in op:                                           # each opening's frame, on both faces of the wall
+            for e in (-1, 1): p = a+u*(x+e*(hw+.03)); craft.member(m, (*p, max(lo-.02, 0)), (*p, hi+.06), .10, .17, W, 'beam0', seed=k, col=T()*.9, up=(*o, 0))
+            p, r = a+u*(x-hw-.14), a+u*(x+hw+.14); craft.member(m, (*p, hi+.06), (*r, hi+.06), .17, .12, W, 'beam1', seed=k, col=T()*.9)
+            if lo > 0: craft.member(m, (*p, lo-.05), (*r, lo-.05), .22, .06, W, 'board1', seed=k, col=T()*.9); craft.member(m, (*(a+u*x), lo), (*(a+u*x), hi), .05, .04, W, 'beam1', col=T()*.8); m.quad('iwglass', *[(*(a+u*(x+e*hw)+o*(-.03 if outside else .03)), z) for e, z in ((-1, lo), (1, lo), (1, hi), (-1, hi))][::1 if outside else -1], [(0, 0), (1, 0), (1, 1), (0, 1)][::1 if outside else -1], 1.)
+        S = [(0, L)] if not any(e[2] == 0 for e in op) else [(0, op[0][0]-op[0][1]), (op[0][0]+op[0][1], L)]
+        for x0, x1 in S: p = a+u*(x0+x1)/2; m.solid((*p, high/2), (x1-x0 if n in 'ns' else .16, .16 if n in 'ns' else x1-x0, high))
+        if len(S) == 2: p = a+u*op[0][0]; m.solid((*p, (DH+high)/2), (2*DW, .16, high-DH))
+    for x in (-hx, hx):
+        for y in (-hy, hy): craft.member(m, (x, y, -.5), (x, y, high), .20, .20, W, 'beam0', seed=int(x+y*3), col=T()*.85)
+    for y in (-hy, hy): craft.member(m, (-hx-.15, y, high+.02), (hx+.15, y, high+.02), .20, .22, W, 'beam0', seed=int(y*5), col=T()*.85)
+    e = .45
+    if outside:
+        for s in (-1, 1):
+            f = lambda U_, V_, s=s: np.stack(np.broadcast_arrays((-hx-e+(2*hx+2*e)*U_)*s*-1, s*(hy+e)*(1-V_), high+.10-rise*e/hy+(rise+rise*e/hy)*V_-.05*np.sin(np.pi*U_)), -1)
+            cover.shingles(m, lambda u, t, f=f: f(u, t), W, course=.42, wide=.34, seed=seed+s, col=.82*c, out=(0, s*.4, 1))
+        for i in range(7): x = -hx-.3+i*(w+.6)/6; [craft.member(m, (x, s*(hy+e-.03), high+.02-rise*e/hy), (x, 0, high+rise-.02), .09, .13, W, 'beam1', seed=i, col=T()*.8) for s in (-1, 1)]
+        craft.member(m, (-hx-.5, 0, high+rise+.12), (hx+.5, 0, high+rise+.12), .22, .10, W, 'board2', col=T()*.9); [m.hull([(x, s*y, z) for x in (-hx-e, hx+e) for y, z in ((hy+e, high-.1), (0, high+rise), (0, high+rise+.2), (hy+e, high+.1))]) for s in (-1, 1)]
+        craft.member(m, (door-.75, -hy-.35, -.08), (door+.75, -hy-.35, -.08), .55, .14, W, 'board1', col=T())
+        if stove: block_pipe(m, (hx-.9, .9, high+.4), 2.2)
+    else:
+        for s in (-1, 1): m.quad('iwwood', (-hx, s*hy, high), (-hx, 0, high+rise), (hx, 0, high+rise), (hx, s*hy, high), [(0, W.v('board0', .0)), (0, W.v('board0', 1.)), (w/2, W.v('board0', 1.)), (w/2, W.v('board0', 0.))], .34) if s > 0 else m.quad('iwwood', (hx, -hy, high), (hx, 0, high+rise), (-hx, 0, high+rise), (-hx, -hy, high), [(0, W.v('board1', .0)), (0, W.v('board1', 1.)), (w/2, W.v('board1', 1.)), (w/2, W.v('board1', 0.))], .34)
+        for i in range(6): x = -hx+.3+i*(w-.6)/5; [craft.member(m, (x, s*(hy-.02), high-.02), (x, 0, high+rise-.10), .10, .15, W, 'beam1', seed=i, col=T()*.72) for s in (-1, 1)]; craft.member(m, (x, -hy, high+.02), (x, hy, high+.02), .14, .18, W, 'beam0', seed=i, col=T()*.72) if i % 2 == 0 else None
+        for r in (.30, .62): [craft.member(m, (-hx, s*hy*(1-r), high+rise*r+.02), (hx, s*hy*(1-r), high+rise*r+.02), .28, .03, W, f'board{int(r*9) % 4}', seed=int(r*50)+s, col=T()*.55, up=(0, s*.5, 1)) for s in (-1, 1)]
+        n = round(d/.25)
+        for i in range(n):
+            y = -hy+(i+.5)*d/n; S = [(-hx, hx)] if not shaft or abs(y-shaft[1]) > shaft[2] else [(-hx, shaft[0]-shaft[2]), (shaft[0]+shaft[2], hx)]
+            for x0, x1 in S: craft.member(m, (x0, y, -.025), (x1, y, -.025), d/n-.008, .05, W, f'board{i % 4}', seed=i+31, col=T()*.9, arris=.004)
+        if not shaft: m.solid((0, 0, -.12), (w, d, .24))
+        else:
+            sx, sy, h = shaft; [m.solid(((x0+x1)/2, (y0+y1)/2, -.12), (x1-x0, y1-y0, .24)) for x0, x1, y0, y1 in ((-hx, hx, -hy, sy-h), (-hx, hx, sy+h, hy), (-hx, sx-h, sy-h, sy+h), (sx+h, hx, sy-h, sy+h)) if x1-x0 > .05 and y1-y0 > .05]
+            for i in range(4): t = i*math.pi/2; p = np.array([math.cos(t), math.sin(t)]); r = np.array([-p[1], p[0]]); A, Z = np.array([sx, sy])+p*(h+.08)-r*(h+.2), np.array([sx, sy])+p*(h+.08)+r*(h+.2); craft.member(m, (*A, .11), (*Z, .11), .18, .22, W, 'beam0', seed=i, col=T()*.8); m.solid((*(np.array([sx, sy])+p*(h+.08)), .11), ((.18, 2*h) if i % 2 == 0 else (2*h, .18))+(.22,)); B_ = [np.array([sx, sy])+p*h+r*v*h for v in (-1, 1)]; m.quad('iwrock', (*B_[0], 0), (*B_[0], -4.), (*B_[1], -4.), (*B_[1], 0), None, [1., .12, .12, 1.])
+        m.solid((0, 0, high+.6), (w, d, .3))
+    return m
+
+
+def block_pipe(m, at, h): x, y, z = at; craft.turned(m, at, (0, 0, 1), [(0, .11), (h-.3, .11), (h-.28, .19), (h, .19), (h+.04, .02)], I, 'plate', 9, .8)
+
+
+def stove(seed=0):
+    """A stove made of an ore cart's plate, its pipe up through the roof."""
+    m = Mesh(); craft.turned(m, (0, -.45, .22), (0, 0, 1), [(0, .02), (.0, .34), (.55, .36), (.60, .34), (.62, .12), (.63, .02)], I, 'plate', 12, .9); [craft.member(m, (x, y-.45, 0), (x*.9, y*.9-.45, .26), .05, .05, I, 'bar', arris=.004) for x in (-.24, .24) for y in (-.24, .24)]; craft.turned(m, (0, -.36, .80), (0, 0, 1), [(0, .09), (2.6, .09)], I, 'plate', 9, .8, cap=False)
+    m.box('iwearth', (0, -.80, .36), (.30, .03, .24), 0, .05); craft.member(m, (-.2, -.82, .62), (.2, -.82, .62), .03, .05, I, 'strap', arris=.003); [m.box('iwstone', (x, -.45, 0), (.62, 1.2, .06), 0, .9) for x in (-.3, .3)]; m.solid((0, -.45, .45), (.72, .72, .9)); return m
+
+
+def terraces(f, half=(26, 20), top=16., low=-2., cell=.8, seed=0, tris=9000, mat='iwrock', tint=None, at=(0, 0), rough=.45, floors='iwearth'):
+    """A hill cut in benches: f(X, Y) is its height, with its steps sharp. Faces are broken rock, floors are mud. One great piece."""
+    m = Mesh(); a, b = half; lo, hi = (at[0]-a, at[1]-b, low), (at[0]+a, at[1]+b, top)
+    def space(P): h = f(P[..., 0], P[..., 1]); return h-P[..., 2]
+    V, Q = hollow.skin(m, mat, space, lo, hi, cell, rough, 2.6, seed, .12, 1.5, tris=tris, tint=tint, floors=floors, sharp=.45, open_=''); m.ground = (V, Q); return m

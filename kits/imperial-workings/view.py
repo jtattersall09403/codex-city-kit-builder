@@ -40,8 +40,6 @@ def draw(d, views, out, outside=False, hour='noon', size=(760, 480), spp=10, exp
     for i, w in enumerate(d.water):
         m = Mesh(); m.poly('water', [(x, y, w['z']) for x, y in w['outline']]); s.piece(f'_water{i}', m.merged()); s.place(f'_water{i}')
     for i, m in enumerate(extra): s.piece(f'_extra{i}', m.merged()); s.place(f'_extra{i}')
-    import standin
-    for i, m in enumerate(standin.goods(d)): s.piece(f'_held{i}', m.merged()); s.place(f'_held{i}')
     fire.draw(s.b, d.fires, scene=s.s)
     for at, reach, colour, watts in d.lit():
         L = s.b.data.lights.new('l', 'POINT'); L.energy = watts*(5. if outside else 3.2); L.color = colour; L.shadow_soft_size = .10; L.use_custom_distance = True; L.cutoff_distance = reach*2.2; o = s.b.data.objects.new('l', L); o.location = at; s.s.collection.objects.link(o)

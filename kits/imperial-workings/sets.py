@@ -47,7 +47,7 @@ def settle(space, check, rounds=7, drop=False, reason='the lamp, the irons and w
             t = T[i]; p = t['put']; tries[i] = n = tries.get(i, 0)+1; key = 'against' if 'against' in p else 'hung' if 'hung' in p else None; moved = True
             if key and n < 5 and not drop and p[key] in TALLY: p['along'] = round((p.get('along', .5) if isinstance(p.get('along', .5), float) else .5)*1.0+.37, 2) % 1.; p['along'] = round(p['along'], 2); p[key] = TALLY[p[key]][n % 4 if n % 2 == 0 else 0]
             elif t['put'].get('middle') and n < 3: p['faces'] = 'e' if p.get('faces') == 'n' else 'n'
-            elif t['put'].get('middle') and not drop: t['put'] = {'against': 'w', 'in': p['middle'], 'along': .5}; tries[i] = 0
+            elif t['put'].get('middle') and not drop: z = next(z for z in space.zones if 'zone:'+z['zone'] == p['middle']); t['put'] = {'against': 's' if z['hi'][0]-z['lo'][0] > z['hi'][1]-z['lo'][1] else 'w', 'in': p['middle'], 'along': .3}; tries[i] = 0; [q['put'].update(side='front') for q in space.things if q['put'].get('at') == i]
             else: gone = {i}|{q['id'] for q in space.things if q['put'].get('on') == i or q['put'].get('at') == i}; space.things[:] = [q for q in space.things if q['id'] not in gone]
         if not moved: break
     for i, w in F:

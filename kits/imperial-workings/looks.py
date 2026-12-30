@@ -30,7 +30,7 @@ WOOD = wood.Wood(base=(96, 74, 52), grey=.38, smoke=.10, wear=.5, checks=1.0, kn
 FIBRE = fibre.Fibre(straw=(150, 128, 82), cane=(138, 116, 72), rope=(134, 112, 80), dark=(44, 34, 22), age=.5, weave='plain', strand=.014, seed=78)
 IRON = metal.of(metal.IRON, rust=.75)
 SLATE = roof.Roof(shape='slate', base=(74, 80, 84), others=(((92, 94, 92), .3), ((58, 60, 66), .3)), across=16, down=14, askew=.7, broken=.3, vary=.7, moss=.4, mosscolour=(66, 78, 34), seed=5)
-LEAF = leaf.Leaf(plants=(*leaf.CLIMBER, 'bush', 'fern', 'ivy', 'grass') if 'grass' in getattr(leaf, 'PLANTS', ()) else (*leaf.CLIMBER, 'bush', 'fern', 'ivy', 'bloom'), form='heart', size=1.1, low=(34, 48, 18), high=(98, 116, 44), bloom=(150, 150, 120), seed=79)
+LEAF = leaf.Leaf(plants=(*leaf.CLIMBER, 'bush', 'fern', 'grass', 'ivy'), form='heart', size=1.1, low=(34, 48, 18), high=(98, 116, 44), bloom=(150, 150, 120), seed=79)
 
 PAINT = dict(iwstone=lambda: masonry.stone(STONE), iwbrick=lambda: masonry.stone(BRICK), iwflag=lambda: masonry.stone(FLAG), iwrock=lambda: cliff.face(ROCK), iwchalk=lambda: cliff.face(CHALK), iwearth=lambda: cliff.face(EARTH),
              iwwood=lambda: wood.timber(WOOD), iwfibre=lambda: fibre.sheet(FIBRE), iwmetal=lambda: metal.pair(IRON, metal.BRONZE), iwslate=lambda: roof.roof(SLATE), iwleaf=lambda: leaf.leaf(LEAF), iwmoss=lambda: moss.moss(), iwglass=lambda: glass.window(glass.Window()))
@@ -45,6 +45,7 @@ GLASS = craft.Stock('iwglass', {'pane': (.0, 1.)}, 1., 'glass')
 LOOKS = dict(iwstone=dict(gloss=30, spec=.35), iwbrick=dict(gloss=26, spec=.3), iwflag=dict(gloss=60, spec=.6), iwrock=dict(gloss=34, spec=.4, solid='stone'), iwchalk=dict(gloss=16, spec=.15), iwearth=dict(gloss=60, spec=.5, solid='dirt'),
              iwwood=dict(gloss=24, spec=.25, solid='wood'), iwfibre=dict(gloss=14, spec=.12, solid='wood', cutout=True, two=True), iwmetal=dict(**metal.LOOK, solid='metal'), iwslate=dict(gloss=34, spec=.4), iwleaf=dict(gloss=20, spec=.2, cutout=True, two=True),
              iwmoss=dict(gloss=12, spec=.1, cutout=True, two=True), iwglass=dict(gloss=60, spec=.4, glow=1.))
+[v.setdefault('sheet', f'Imperial\\{k}') for k, v in LOOKS.items()]
 CUT = ('iwfibre', 'iwleaf', 'iwmoss')
 
 

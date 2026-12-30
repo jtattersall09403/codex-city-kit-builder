@@ -2,8 +2,9 @@
 hangs from z = 0. The racks are cut to the held arms and tools: a sword is 1.0 m, a bow 1.4, a war hammer 1.5, a pickaxe 0.85, a shield 0.75 (kits/core/furnish/measures.jsonl)."""
 import math
 import numpy as np
-from looks import BAY, B, F, I, W                                                  # noqa: F401
-from lite import craft, ironwork
+from looks import BAY, B, F, I, LEAF, W                                                  # noqa: F401
+from lite import climber, craft, ironwork
+from sheets import leaf
 from lite.mesh import Mesh
 from drift import pole, TONE
 from vault import block, rnd
@@ -127,3 +128,39 @@ def powder(seed=0, wide=2.6):
     for y in (-.62, -.16): craft.member(m, (-wide/2, y, .16), (wide/2, y, .16), .14, .14, W, 'beam0', seed=int(y*9)+9, col=c)
     for i in range(5): x = -wide/2+.1+i*(wide-.2)/4; craft.member(m, (x, -.75, .05), (x, -.04, .05), .14, .10, W, 'beam1', seed=i, col=c*.9); craft.member(m, (x, -.70, .27), (x, -.52, .27), .10, .08, W, 'edge' if 0 else 'beam1', seed=i+3, col=c)
     m.solid((0, -.4, .12), (wide, .75, .24)); return m
+
+
+CREEP = climber.Look(cells=leaf.cells(LEAF), leaf='iwleaf', stem='iwwood', flower=0.)
+
+
+def creeper(T, foot, out, wide=3., high=4., seed=0):
+    """Green on a wall as it was built. T: the wall's triangles where it stands; foot: where it roots, or the top it spills from where `high` is below 0; out: the way the wall looks. The mesh is in the wall's own place."""
+    m = Mesh(); near = np.abs(T.mean(1)[:, :2]-np.asarray(foot)[:2]).max(1) < wide+3; face, holes, over = climber.wall(T[near], foot, out, wide, high)
+    if high > 0: climber.climb(m, face, wide/2, CREEP, high=high, wide=wide*.9, holes=holes, seed=seed)
+    else: climber.spill(m, face, .1, wide-.1, CREEP, drop=-high*.8, holes=holes, over=over, seed=seed)
+    return m
+
+
+def reeds(seed=0, wide=2.4, n=26, high=1.2):
+    """A tuft of grass and fern that has rooted along a ledge or a wall's broken top; it stands on z = 0 along x."""
+    m = Mesh(); g = rnd(seed, 47); C = leaf.cells(LEAF); K = [k for k in ('grass', 'fern', 'bush') if k in C] or list(C)[:2]
+    for i in range(n):
+        u0, v0, u1, v1 = C[K[int(g.integers(len(K)))]]; x, y = g.uniform(-wide/2, wide/2), g.uniform(-.3, .3); h = high*g.uniform(.45, 1.); w = h*g.uniform(.6, .9); a = g.uniform(0, math.pi); d = np.array([math.cos(a), math.sin(a), 0])*w/2; t = np.array([g.uniform(-.2, .2), g.uniform(-.35, .1), h])
+        p = np.array([x, y, -.05]); m.quad('iwleaf', p-d, p+d, p+d+t, p-d+t, [(u0, 1-v1), (u1, 1-v1), (u1, 1-v0), (u0, 1-v0)], g.uniform(.55, 1.)*np.array([.9, 1., .8]))
+    return m
+
+
+def gangway(a, b, w=1.5, seed=0, rail=True, foot=-1.5):
+    """A boarded way up or down from a to b on round posts, cleats across it for the feet, a rope on one side."""
+    m = Mesh(); a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; v = np.array([-u[1], u[0], 0]); v /= np.linalg.norm(v); g = rnd(seed, 48); n = np.cross(u, v)
+    for s in (-1, 0, 1): craft.member(m, a+v*s*(w/2-.12)-n*.14, b+v*s*(w/2-.12)-n*.14, .13, .17, W, 'beam0', seed=s+2, col=.75, up=n)
+    k = max(2, round(w/.27))
+    for i in range(k): q = v*(-w/2+(i+.5)*w/k); craft.member(m, a+q-u*g.uniform(0, .15), b+q+u*g.uniform(0, .15), w/k-.012, .05, W, f'board{i % 4}', seed=i+seed, col=g.uniform(.75, 1.08), up=n)
+    steep = abs(u[2]) > .12
+    if steep: [craft.member(m, a+u*t-v*(w/2-.08)+n*.04, a+u*t+v*(w/2-.08)+n*.04, .07, .035, W, 'beam1', seed=int(t*9), col=.8, up=n) for t in np.arange(.3, L-.1, .42)]
+    P = [a+u*t for t in np.linspace(.15, L-.15, max(2, round(L/2.6)+1))]
+    for i, p in enumerate(P):
+        for s in (-1, 1): top = p+v*s*(w/2+.05); pole(m, (top[0], top[1], foot), (top[0], top[1], top[2]+(.98 if rail and s > 0 else .02)), .075, W, col=.7, seed=i+s)
+        craft.member(m, p-v*(w/2+.16)-n*.28, p+v*(w/2+.16)-n*.28, .12, .13, W, 'beam1', seed=i, col=.7)
+    if rail: [craft.rope(m, craft.sag(p+v*(w/2+.05)+[0, 0, .88], q+v*(w/2+.05)+[0, 0, .88], .12, 5), .013, F) for p, q in zip(P, P[1:])]
+    m.hull([p+v*s*w/2+n*h for p in (a, b) for s in (-1, 1) for h in (-.2, .03)]); return m

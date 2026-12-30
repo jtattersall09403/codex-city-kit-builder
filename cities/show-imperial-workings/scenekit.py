@@ -5,7 +5,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 for p in (ROOT/'kits/imperial-workings', ROOT/'kits/core', ROOT/'tools'):
     if str(p) not in sys.path: sys.path.insert(0, str(p))
-import looks, standin, view                                                             # noqa: E402,F401
+import looks, view                                                             # noqa: E402,F401
 from dig import Dig                                                                     # noqa: E402
 from furnish import check as fc                                                         # noqa: E402
 from lite import craft, fire                                                            # noqa: E402,F401
@@ -30,6 +30,7 @@ class Space(Dig):
     def solids(self):
         """Every solid as (middle, size, turn): a convex block is cut in slices, each in its own box."""
         rows = []; g = np.random.default_rng(1)
+        if self.outside: rows += [(np.array([(z['lo'][0]+z['hi'][0])/2, (z['lo'][1]+z['hi'][1])/2, z['lo'][2]-.2]), np.array([z['hi'][0]-z['lo'][0]+1.6, z['hi'][1]-z['lo'][1]+3.4, .4]), np.eye(3)) for z in self.zones]     # the ground, which is the land's own
         for r in self.refs:
             m = self.pieces_(r['key']); c, s = math.cos(r['yaw']), math.sin(r['yaw']); R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]); k = r['scale']
             for x, y, z, w, d, h, t in m.boxes: a = t+r['yaw']; q, e = math.cos(a), math.sin(a); rows.append((R @ (np.array([x, y, z])*k)+r['at'], np.array([w, d, h])*k, np.array([[q, -e, 0], [e, q, 0], [0, 0, 1.]])))
@@ -53,7 +54,8 @@ class Space(Dig):
     def record(self):
         lo, hi = np.min([z['lo'] for z in self.zones], 0), np.max([z['hi'] for z in self.zones], 0)
         q = dict(shell=None, title=self.title, slot=self.name, whose=self.whose, about='Imperial Workings show. Metres; x east, y north; a turn is counter-clockwise from above.', arrival=self.doors[0]['arrival'] if self.doors else [*lo[:2], lo[2], 0.], bounds=dict(lo=lo.tolist(), hi=hi.tolist()), headroom=round(float(min(z['hi'][2]-z['lo'][2] for z in self.zones)), 2), outside=self.outside,
-                 refs=[dict(id=r['id'], key=r['key'], pos=[round(v, 4) for v in r['at']], turn=round(r['yaw'], 5), section=r['section'], **({'scale': r['scale']} if r['scale'] != 1. else {})) for r in self.refs], doors=self.doors, zones=self.zones, reserves=self.reserves, fires=self.fires, lights=self.lights, plants=self.plants, water=self.water, people=self.people, gives=self.gives)
+                 refs=[dict(id=r['id'], key=r['key'], pos=[round(v, 4) for v in r['at']], turn=round(r['yaw'], 5), section=r['section'], **({'scale': r['scale']} if r['scale'] != 1. else {})) for r in self.refs], doors=self.doors, zones=self.zones, reserves=self.reserves, fires=self.fires, lights=self.lights, plants=self.plants, pools=self.water, **({'water': self.water[0]['z']} if self.water and not self.outside else {}), people=self.people, gives=self.gives)
+        q['refs'] = [] if self.outside else [dict(r, mesh=r['key'], position=r['pos'], yaw=r['turn']) for r in q['refs']]          # a yard's pieces are in refs.jsonl
         if self.world is not None: q['world'] = self.world; q['turn'] = 0
         return q
 
@@ -73,25 +75,7 @@ class Space(Dig):
             mine = {t['id'] for t, _ in [(t, 0) for q in parts for t in q[0]]}; every = {t['id'] for q in parts for t in q[2]}; self.things[:] = [t for q in parts for t in q[0]]+[t for t in self.things if t['id'] not in every]; self.free[:] = [*self.free, *[r for q in parts for r in q[1] if r not in self.free]]
             faults = sets.settle(self, check, rounds=2, drop=True, **({'reason': reason} if reason else {})); done.write_bytes(pickle.dumps((self.things, self.free)))
         f, room = keep['f'], keep['room']; f['table'] = fc.table()['digest']; (d/'furnish.json').write_text(json.dumps(f, separators=(',', ':'))); n, least, most = fc.fullness(room, self.kind if self.kind in fc.FULL else 'home')
-        print(f'{self.name}: {len(self.refs)} pieces, {sum(self.pieces_(r["key"]).count for r in self.refs)} triangles, {len(self.things)} rows, {n:.0f} things stand (wanted {least:.0f} to {most:.0f}), {len(faults)} faults'); [print('   ', i, w[:170]) for i, w in faults[:40]]; self.look(room, f); return faults
-
-    def look(self, room, f):
-        """The held things as likenesses, for our pictures."""
-        m = Mesh(); q = Mesh(); g = np.random.default_rng(5); T = fc.table()['pieces']; ROW = {r['id']: r for r in f['things']}
-        for i, t in room.things.items():
-            if i not in ROW or 'piece' not in ROW[i]: continue
-            w, d, h = t.piece['size']; x, y, z, a = [float(v) for v in t.pose[:4]]; mx, my = t.piece.get('middle', (0, 0)); ca, sa = math.cos(a), math.sin(a); standin.thing(m, ROW[i]['piece'], t.piece['kind'], t.layers(), w, d, h, (x+mx*ca-my*sa, y+mx*sa+my*ca, z), a)
-        for r in f['things']:
-            if r.get('role') != 'goods': continue
-            n = dict(few=3, some=6, full=11).get(r['amount'], 5); ids = r['items']; p = r['put']; host = p.get('on') or None
-            for k in range(n):
-                t = HELD[ids[k % len(ids)]]; u, v = ((k+.5)/n-.5)*.86, g.uniform(-.22, .22)
-                if host in room.things: h = room.things[host]; tp = h.piece.get('tops') or []; w, d, hh = h.piece['size']; x, y, z, a = [float(e) for e in h.pose[:4]]; mx, my = h.piece.get('middle', (0, 0)); zz = max([e['z'] for e in tp] or [hh]); X = (w-.12)*u+mx; Y = (d-.1)*v+my; small_at = (x+X*math.cos(a)-Y*math.sin(a), y+X*math.sin(a)+Y*math.cos(a), z+zz+.004)
-                elif host and host in room.parts: e = room.parts[host]; w, d = e['extent'][:2]; a = e['turn']; X, Y = (w-.12)*u, (d-.1)*v; small_at = (e['at'][0]+X*math.cos(a)-Y*math.sin(a), e['at'][1]+X*math.sin(a)+Y*math.cos(a), e['at'][2]+e['extent'][2]+.004)
-                elif r.get('pose'): po = r['pose']; po = po if not isinstance(po, dict) else po.get('at', [0, 0, 0, 0]); a = po[3] if len(po) > 3 else 0; X = (r.get('wide', 1.)-.1)*u; Y = -.05+.3*v; small_at = (po[0]+X*math.cos(a)-Y*math.sin(a), po[1]+X*math.sin(a)+Y*math.cos(a), po[2]+.004)
-                else: continue
-                standin.small(q, t, small_at, g.uniform(0, 6.3), g)
-        self.held = [m, q]
+        print(f'{self.name}: {len(self.refs)} pieces, {sum(self.pieces_(r["key"]).count for r in self.refs)} triangles, {len(self.things)} rows, {n:.0f} things stand (wanted {least:.0f} to {most:.0f}), {len(faults)} faults'); [print('   ', i, w[:170]) for i, w in faults[:40]]; return faults
 
 
 def part(a):
@@ -107,7 +91,7 @@ def part(a):
         w_ = z.get('way', 's'); c = [(z['lo'][k]+z['hi'][k])/2 for k in (0, 1)]; dx, dy, a = dict(n=(0, 1, math.pi), s=(0, -1, 0.), e=(1, 0, math.pi/2), w=(-1, 0, -math.pi/2))[w_]; e = [c[k]+(dx, dy)[k]*((z['hi'][k]-z['lo'][k])/2+.1) for k in (0, 1)]; R['doors'] = [dict(slot='way', position=[*e, z['lo'][2], a], arrival=[e[0]-dx, e[1]-dy, z['lo'][2], a])]; R['arrival'] = R['doors'][0]['arrival']
     W = [q for q in fc.read_solids(solids) if ((np.asarray(q[0])+np.abs(q[2]) @ np.asarray(q[1])/2 > lo) & (np.asarray(q[0])-np.abs(q[2]) @ np.asarray(q[1])/2 < hi)).all()]
     class S: pass
-    s = S(); s.things = T; s.free = [copy.deepcopy(q) for q in free if p == q['at']]; n = len(s.free)
+    s = S(); s.zones = [z]; s.things = T; s.free = [copy.deepcopy(q) for q in free if p == q['at']]; n = len(s.free)
     def check(): return fc.check(R, dict(room=name, kind=kind, whose=whose, things=json.loads(json.dumps(s.things)), left_free=s.free), W)[0]
     try: sets.settle(s, check, **({'reason': reason} if reason else {}))
     except Exception as e: print(name, p, type(e).__name__, e, flush=True)
