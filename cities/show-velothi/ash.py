@@ -37,16 +37,16 @@ def east():
                                     (7.05,-1.09,6.68,1.09),(6.87,1.68,6.69,1.47))):
         s.put(f"UpperRoot{i}",lambda i=i,drop=drop:growth.cascade(1.17,drop,72+i),
               x,y,P/2,h)
-    for j,a in enumerate((-.96,-.39,.39,.96)):
+    for j,a in enumerate((-1.09,-.39,.39,1.09)):
         def radial(r):
             return r*math.cos(a),r*math.sin(a)
         s.put("KeeperHood",D.light_house,*radial(7.40),a+P/2,7.12)
-        s.lamp("crown-"+str(j),"cage",*radial(7.21),8.94,a,drop=1.1,light=False,
-               colour=(1.,.21,.12),why="sealed votive glass in the upper drum")
+        s.lamp("crown-"+str(j),"cage",*radial(7.21),8.94,a,drop=1.1,light=j in (0,3),
+               colour=(1.,.54,.31),why="sealed votive glass in the upper drum")
     for j,(r0,h) in enumerate(((7.54,6.50),(7.24,6.91),(7.14,7.75),(6.88,8.9),(6.26,9.73))):
         for i,a in enumerate(np.linspace(-1.46,1.46,13)):
             a+=.038*math.sin(j*8+i)
-            if abs(a)<.12 or j in (2,3) and min(abs(abs(a)-q) for q in (.39,.96))<.13:
+            if abs(a)<.12 or j in (2,3) and min(abs(abs(a)-q) for q in (.39,1.09))<.13:
                 continue
             v=(i+3*j)%6
             s.put("MoundMoss"+str(v),lambda v=v:growth.locks(1.13+.105*v,.42+.112*v,87+v),
@@ -58,7 +58,7 @@ def east():
     s.put("ShipGate",lambda:B.front(3.56,4.05,mark="ship"),7.55,-2.15,P/2,z)
     s.put("ShipScree",vs_scarp.threshold,7.55,-2.15,P/2,z)
     s.put("ShipShoulder",W.shoulder,7.58,-2.15,P/2,z+3.08)
-    s.put("Crossing",D.crossing,7.724,-2.15,P/2,z+3.03)
+    s.put("Crossing",D.crossing,7.754,-2.15,P/2,z+3.03)
     def recess():
         niche=B.niche(3.5,4.12)
         niche.add(vs_pilgrim.sill())
@@ -84,9 +84,10 @@ def east():
         return np.minimum(lip*.61-.076,drift+ripple*np.minimum(1.,.48+drift*2.)-.059)
     s.put("FallenChips",lambda:D.talus(ash),0,0,0,z)
     s.put("FallenApron",lambda:D.apron(ash),0,0,0,z)
+    s.put("SpentAsh",lambda:D.dust(ash),0,0,0,z)
     def wash(x,y):
         speck=.074*np.sin(18*x+15*y)+.043*np.sin(9*x-13*y)
-        grey=np.clip(.34+.20*np.clip(ash(x,y)*6,0,1)+speck,.19,.65)
+        grey=np.clip(.213+.146*np.clip(ash(x,y)*6,0,1)+speck,.117,.49)
         return grey[...,None]*[.95,.94,1.]
     s.put("Powder",lambda:H.drift([(7.07,-1.51),(12.26,-1.51),(12.26,1.79),(7.07,1.79)],
           ash,cell=.087,solid=False,grit=480,col=wash),0,0,0,z+.012)
@@ -137,13 +138,19 @@ def east():
         s.plants.append(dict(id=f"bank-{j}",kind=kind,at=[70*x,70*(y+260),70*(s.g(x,y)-.45)],turn=j,tall=h))
     s.lamp("mound","bracket",7.63,-.85,z+2.88,P/2,light=True,colour=(1.,.83,.65))
     # Bring the light beyond the projecting split so both faces receive it.
-    s.fires[-1]["light_at"]=[9.48,-.41,z+2.47]
+    s.fires[-1]["light_at"]=[9.66,-.18,z+2.54]
 
 
 def gifts():
     y=Yard(s,"Mound","The family offering","the family from Archon","fresh fruit and the old lamp above the ash",
            (7.64,-4.,13.6,3.25),(13.4,-2.15,0,z),"the way up to the ancestor door",kind="temple",z=z,ground=False)
     y.top("fruit",7.856,1.67,z+.82,-P/2,(2.16,.56,.65),"glazed bowl|apple|baked ash yam|nightshade|bowl|beaker|apple|shell|baked ash yam|nightshade|apple|apple|apple|ash salts|apple|baked ash yam","offerings","fruit on the brow of the ledge","the family","full")
+    # Two family groups leave their shares on either side of the
+    # brazier. Keep its full .43 m radius free at the height of the pan.
+    for name,side,items in (("cakes",-1,"baked ash yam|apple|apple|baked ash yam|apple"),
+                            ("harvest",1,"apple|apple|apple|baked ash yam|apple")):
+        y.top(name,7.14,1.67+.813*side,z+.82,-P/2,(.61,.685,.37),items,
+              "offerings","a share set apart beside the lamp","the family","full")
     for i,k,x,v,why in [("oil","tall jar",8.52,2.72,"oil for the lamps"),("vase","dunmer urn",9.25,2.72,"the old flowers"),("alms","ashlander basket",10.18,2.72,"a basket of petals"),("seat","stool",11.36,2.56,"the old woman rests before going home"),("case","dunmer box",10.5,-3.51,"a dry box for the tapers"),("bag","tied sack",11.45,-3.54,"ash yams")]:
         y.stand(i,k,x,v,P if v>0 else 0,why=why,z=z)
 

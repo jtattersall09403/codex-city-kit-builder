@@ -122,7 +122,7 @@ SPACES = {
     }),
     "Mound": ("outdoors", {"stone": "wet basalt", "flowers": "nightshade violet", "fruit": "apple red"}, {
         "visitors": group("Leave fresh fruit and a beaker on the lip of the niche. Stand the old flowers below it.",
-                          ["fruit-goods vase"], ["alms", "seat"], (0, 2)),
+                          ["fruit-goods cakes-goods harvest-goods vase"], ["alms", "seat"], (0, 2)),
         "lamps": group("Stand the oil by the lamp. Keep the tapers dry across the path with the next offering.",
                        ["oil case"], ["bag"], (0, 1)),
     }),

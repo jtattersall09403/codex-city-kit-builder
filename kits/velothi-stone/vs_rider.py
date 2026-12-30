@@ -219,6 +219,14 @@ def crown(w, count, over, hook, corners):
     m = Mesh()
     for z,h,out,band in [(-.67,.12,.21,"plain"),(-.52,.29,.25,"rib"),(-.205,.14,.33,"plain")]:
         parts.ringstrip(m,T.square(v),z,z+h,out,TRIM,strip(band),col=.96,back=.09)
+        # The broken roof can be reached from the slope. Support each
+        # ledge from its return to its nose, leaving the middle open.
+        edge=v/2+out
+        inside=v/2-.09
+        for hand in (-1,1):
+            offset=hand*(edge+inside)*.5
+            m.solid((0,offset,z+h*.5),(2*edge,edge-inside,h))
+            m.solid((offset,0,z+h*.5),(edge-inside,2*inside,h))
     for i in corners:
         radial = unit([*T.square(2)[(i+2)%4],0])
         for q,offset,slope in [(.07,.082,.28/over),(.32,.16,0),(.62,-.10*hook,-1.35*hook/over),(.86,-.62*hook,-3*hook/over)]:

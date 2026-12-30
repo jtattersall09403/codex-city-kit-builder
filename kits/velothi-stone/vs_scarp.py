@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from vs_stock import ASH, FLOOR, Mesh, ROPE, Z
+from vs_stock import ASH, BRINE, FLOOR, Mesh, ROPE, Z, curve
 from lite import strand
 from vs_overgrowth import _leaf
 
@@ -46,6 +46,13 @@ def _moss(m, rng, centre, out, length, drop):
     m.grid(ASH,p,uv,colour,back=True)
 
 
+def _round_bends(nodes):
+    """Ease changes in direction before sweeping. Keep both buried ends fixed."""
+    p = nodes.copy()
+    p[1:-1] = (nodes[:-2]+4*nodes[1:-1]+nodes[2:])/6
+    return p
+
+
 def _tangle(m,rng,base,out,fall,scale):
     """One tap root, forked at the lip, with thinner feelers threading back."""
     along = np.cross(Z,out)
@@ -56,15 +63,17 @@ def _tangle(m,rng,base,out,fall,scale):
                   [swing,.057,-.81*fall],[swing*.78,-.126,-fall]])
     p[:,0] += rng.uniform(-.035,.035,len(p))
     stem = base + p[:,0,None]*along + p[:,1,None]*out + p[:,2,None]*Z
-    strand.wand(m,stem,scale*np.array([.046,.058,.035,.018,.005]),ROPE,
-                'bark',6,(1.39,.97,.59))
-    for k in range(4):
-        s = 1 if k%2 else -1
+    stem = _round_bends(stem)
+    strand.wand(m,curve(stem,2),scale*np.array([.046,.058,.035,.018,.005]),ROPE,
+                'bark',5,(1.19,.94,.67))
+    for k in (0,1,3):
+        s = 1 if k==1 else -1
         branch = stem[2+k:7+k].copy()
         branch += s*np.array([0.,.065,.079,.168,.26])[:,None]*along
         branch += np.array([0.,.036,.052,-.018,-.171])[:,None]*out
         branch[1:,2] += rng.uniform(-.06,.06,4)
-        strand.wand(m,branch,scale*np.array([.022,.014,.003]),ROPE,'bark',
+        branch = _round_bends(branch)
+        strand.wand(m,curve(branch,2),scale*np.array([.022,.014,.003]),ROPE,'bark',
                     4,(1.04,.87,.55))
         for j in (1,2,3):
             a = math.atan2(out[0],-out[1])+s*rng.uniform(.22,1.48)
@@ -100,7 +109,7 @@ def bank(seed, reverse=False):
         else:
             _tangle(m,rng,point(hi+overhang,y,h+.188),end,
                     .596 if j==0 else rng.uniform(.78,.94),1.12)
-        for i in range(11):
+        for i in range(7):
             x = rng.uniform(lo+.14 if j else .54,hi-.13)
             r = rng.uniform(.024,.104)
             _shale(m,rng,point(x,rng.uniform(.05,.98),h+.183),r)
@@ -112,6 +121,39 @@ def bank(seed, reverse=False):
         y = rng.uniform(-.78,-.19-.172*(x-4.72)) if reverse else rng.uniform(-1.37,-.98)
         _shale(m,rng,point(x,y,.379),rng.uniform(.024,.136))
     return m
+
+
+def _foot_moss(m, rng, pile, end, front):
+    """Find the outside of the fallen masonry where it cuts the paving."""
+    triangles = pile.merged()[FLOOR][0]
+    a = triangles.reshape(-1,3)
+    b = np.roll(triangles,-1,axis=1).reshape(-1,3)
+    hit = (a[:,2] < .379) & (b[:,2] >= .379)
+    a,b = a[hit],b[hit]
+    seam = a+(b-a)*((.379-a[:,2:3])/(b[:,2:3]-a[:,2:3]))
+    # The raised path ends short of the back of the rubble. Keep the
+    # windfall on the street side, clear of the sloping verge.
+    seam = seam[seam[:,1] < -.98]
+    pockets = []
+    for angle in (-1.22,-.84,-.35,.08,.52,1.08):
+        out = math.cos(angle)*front+math.sin(angle)*end
+        along = np.cross(Z,out)
+        # Take a short stretch either side of the projecting corner.
+        corner = seam[np.argmax(seam@out)]
+        nearby = np.linalg.norm(seam-corner,axis=1) < .14
+        if not nearby.all():
+            seam = seam[~nearby]
+        span = rng.uniform(.136,.266)
+        u,v = np.meshgrid(np.linspace(-1.,1.,6),np.linspace(0.,1.,5))
+        tuft = rng.uniform(.62,1.34,u.shape)
+        lip = (1-.94*u*u)**.56
+        height = (1-v)**1.7*.123*tuft*lip-.017
+        reach = -.096*(1-v)**4+.143*v*lip*tuft
+        p = corner+span*u[...,None]*along+reach[...,None]*out+height[...,None]*Z
+        tint = (tuft*(.56+.72*np.sin(math.pi*v)))[...,None]*[.47,.91,.165]
+        m.grid(BRINE,p,np.stack([u*span,.47+v*.26],2),tint,back=True)
+        pockets.append((corner,out,along))
+    return pockets
 
 
 def tangle(seed, reverse=False, roots=False):
@@ -158,6 +200,15 @@ def tangle(seed, reverse=False, roots=False):
                   rng.uniform(.085,.22),rng.uniform(.18,1.22),False)
 
     bark=Mesh()
+    # Twigs curl along the top surface of each fractured slab. Follow
+    # the triangle fans so that a tilted stone carries its own litter.
+    for lid in lids[:4]:
+        for tri in lid[::3]:
+            a,b,c=tri
+            origin=.44*a+.29*b+.27*c
+            _shale(m,rng,origin,rng.uniform(.017,.052))
+            _leaf(m,rng,origin,rng.uniform(-2.,2.),rng.uniform(.093,.18),
+                  rng.uniform(.16,.53),False)
     # A long root runs down from each level and crosses another on the
     # rubble. The thin forks burrow into the paving beyond the fallen blocks.
     for j,(x,h) in enumerate(((4.87,2.092),(6.49,1.042))):
@@ -169,19 +220,30 @@ def tangle(seed, reverse=False, roots=False):
                        point(x+.17,-.39,.72*h+.21),point(x+.26,-.55,.58*h+.24),
                        point(.46*x+.54*foot,y*.71,.82),point(foot+.14*j,y,.61),
                        point(foot+.15,y-.35,.426),point(foot-.09,y-.44,.343)])
+        path=_round_bends(path)
         from vs_root import _limb
         _limb(bark,rng,np.c_[path,[.081,.086,.071,.068,.083,.071,.052,.04,.023,.017]],10,5)
         for k in range(4):
             a=path[2:10].copy()
             t=np.linspace(0,1,len(a))[:,None]
-            phi=8*t+math.pi*k/2
-            a+=np.sin(t*math.pi)*(.18*np.cos(phi)*end+.096*np.sin(phi)*front)
-            a+=t*(k-1.5)*.163*end
+            phi=(7.8+.83*k)*t+math.pi*k/2
+            a+=np.sin(t*math.pi)*(.21*np.cos(phi)*end+.117*np.sin(phi)*front)
+            a+=t*t*(k-1.5)*.224*end
+            # The forks cross on the broken step. The ends curve round
+            # the surviving arris and vanish below the walking surface.
+            a[-3]+=(.06+.09*j)*front+(k-1.5)*.05*end
+            a[-2]+=.09*math.sin(k*4.)*end+(.054+.029*k)*front
             a[-1,2]=.31
-            a[2:6,0]+=rng.uniform(-.113,.109,4)
+            a[2:6,0]+=rng.uniform(-.068,.061,4)
+            a=_round_bends(a)
             _limb(bark,rng,np.c_[a,[.031,.037,.045,.031,.021,.018,.011,.003]],6,4)
-            for node in a[5:6]:
-                _moss(bark,np.random.default_rng(seed+k+int(337*node[0])),node,front,.102,.09)
+            # The low toes carry trapped flecks of bark and rotting
+            # leaves just above the exposed seam.
+            deposits=np.random.default_rng(seed+61*j+k)
+            for q in range(2):
+                node=a[4+q]+deposits.uniform(-.021,.021,3)
+                _leaf(bark,deposits,node,(-1)**q*deposits.uniform(.8,1.57),
+                      deposits.uniform(.059,.137),deposits.uniform(-.12,.73),False)
             for node in a[1:5]:
                 _leaf(m,rng,node,rng.uniform(-1.64,1.77),rng.uniform(.13,.37),
                       rng.uniform(.37,1.14),False)
@@ -219,13 +281,13 @@ def tangle(seed, reverse=False, roots=False):
         _spike(m,rng,shoot[5],.74)
 
     # Faded leaf skeletons crease and curl among chips of the old steps.
+    pockets = _foot_moss(m,rng,pile,end,front)
     for i in range(24):
-        x=rng.uniform(4.38,6.7)
-        y=rng.uniform(-1.7,-.95) if reverse else rng.uniform(-2.02,-1.59)
-        base=point(x,y,.379)
+        corner,out,along=pockets[i%len(pockets)]
+        base=corner+out*rng.uniform(.035,.18)+along*rng.uniform(-.14,.14)
         _shale(m,rng,base,rng.uniform(.024,.087))
-        a=rng.uniform(0,math.tau)
-        u=math.cos(a)*end+math.sin(a)*front
+        a=rng.uniform(-1.46,1.46)
+        u=math.cos(a)*out+math.sin(a)*along
         v=np.cross(Z,u)
         d=rng.uniform(.09,.23)
         t=np.linspace(0,1,5)[:,None]
@@ -233,7 +295,7 @@ def tangle(seed, reverse=False, roots=False):
         edge=d*(.024+.22*np.sin(t*math.pi)**.69)
         p=np.stack([axis+edge*(v-.18*Z),axis,axis-edge*(v+.23*Z)],1)
         uv=np.stack(np.broadcast_arrays(.011+.228*t,[.96,.875,.79]),2)
-        m.grid(LEAF,p,uv,[1.66,.58,.24])
+        m.grid(LEAF,p,uv,rng.uniform(.58,1.26)*np.array([1.66,.58,.24]))
     return m
 
 

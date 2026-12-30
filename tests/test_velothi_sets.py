@@ -198,3 +198,20 @@ def test_built_shelves_keep_clearance_separate_from_the_board():
         for row in furnish(f.parent.name, complete=True)["things"]:
             if row.get("on") in tops:
                 assert row["head"] == tops[row["on"]]["head"]
+
+
+def test_dralas_side_offerings_clear_the_brazier():
+    room = json.loads((DRAFT/"outdoors/Mound/room.json").read_text())
+    lamp = next(f for f in room["fires"] if f["id"] == "blessing")
+    x, y, z = lamp["at"]
+    tops = {t["id"]: t for t in room["reserves"]}
+    goods = SPACES["Mound"]["things"]
+    for name, side in (("cakes", -1), ("harvest", 1)):
+        top = tops[name]
+        a, b, h, yaw = top["position"]
+        width, depth, thickness = top["extent"]
+        assert yaw == pytest.approx(-1.5708)
+        assert abs(a-x) < depth/2
+        assert side*(b-y)-width/2 > .50
+        assert h+thickness+top["head"] < z
+        assert goods[name+"-goods"]["on"] == name

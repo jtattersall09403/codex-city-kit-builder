@@ -2,22 +2,28 @@
  "leave": "Keep a single barred egg opening in the last wall. The pit and flooded hall share one water level.",
  "study_sha": "6ccad0bf9a27ba733aa2e136c1d8c6d2b9cfb16a2e1fb4765d951331f83cc76f",
  "renders": [
-  "basalt81sea-tombs-1.jpg",
-  "basalt81sea-tombs-2.jpg",
-  "basalt81sea-tombs-3.jpg",
-  "basalt81sea-tombs-4.jpg",
-  "basalt81sea-tombs-5.jpg"
+  "nick89sea-tombs-1.jpg",
+  "nick89sea-tombs-2.jpg",
+  "nick89sea-tombs-3.jpg",
+  "nick89sea-tombs-4.jpg",
+  "nick89sea-tombs-5.jpg",
+  "nick89sea-tombs-6.jpg",
+  "nick89sea-tombs-7.jpg",
+  "nick89sea-tombs-8.jpg"
  ],
  "renders_sha": [
-  "31090720311ecc9e8232d8d7d27dc1c8b3ab60b7745f0fce0640fa15baee9606",
-  "74325d1070115dc57717657d897edf85584f1c0d9b764e8df79a6981dd8c3fae",
-  "ad6e7bdd58827891b98e1ca4c2a05699f0a01667ae9c7e56c4b8d2b293661e1f",
-  "68ffd90dc0c88ac9b30f5fe6e50ae1db98e38a32249eaed914fce1a153807fba",
-  "de4aad7216dde9d26969cd3821e2183f6039148c031b8230ec395ea6556b5d2a"
+  "19f53b84b884c5017c5e7e47361f629a7cde52b6eba6ebcac3dc21ecd47d836c",
+  "d72120014d200ed08d528fd362a4c6cdbd585fcc494e769266425cbdef1d2934",
+  "89c2fdb502c7da2460c6fdd5e099ee901037477502dafeaad1a990dbfab59554",
+  "b27bb8412bfc6fa2686784132947f8e3f48cb7eee8f64543330b7010054dad5c",
+  "f2d9afd48eacd5061489f83d987add6b8fc5814dc4ac61f56a6ff417259fb341",
+  "46766d26d6322bc903856084a93457e42176ff4e91017b663bb67f8a91dbe85f",
+  "3f74584c90eb2350552b3114d1f3629f675fbab63d1f1058cd712a744bd499c1",
+  "57601abd3f2352903344d156ce3c23ac727e54fd0daa5832848b5cf183d909c1"
  ],
  "whole": {
-  "score": 93,
-  "says": "The front coping still reads as a high continuous ring. The shallow central notch disappears at room distance. The vault break ends sharply above the pier and the shelf stains repeat at regular intervals."
+  "score": 94,
+  "says": "The upper breach closes against intact brick. Evenly spaced pale patches on the shelves give way to clean trim with little trace of flooding below."
  },
  "squares": [
   {
@@ -30,8 +36,8 @@
     4
    ],
    "render": 4,
-   "there": "A deep arch of nested masonry rings over a knob and three patterned bronze bands.",
-   "says": "Recessed joints and worn edges carry through the arch soffit. The lid has more band detail and less fine tarnish.",
+   "there": "Coursed arch with a deep brick return over a knobbed lid with twisted rims",
+   "says": "The stepped reveal and tightly worked bands match the depth and finish of the worn niche.",
    "score": 97
   },
   {
@@ -44,9 +50,9 @@
     4
    ],
    "render": 1,
-   "there": "Linked chains carry lamps in petal frames below fan-carved ribs.",
-   "says": "The carved rib borders and individual glass segments give depth comparable to the study’s layered caps and lobes.",
-   "score": 98
+   "there": "Chains, petal glass cages and pointed drops beneath incised ribs",
+   "says": "The alternating panes and engraved rib borders give at least as much detail as the lobes and rings.",
+   "score": 99
   },
   {
    "square": "A3",
@@ -58,23 +64,23 @@
     6.8
    ],
    "render": 3,
-   "there": "Two openings with displaced brickwork between incised ribs above caged lamps.",
-   "says": "The stepped broken courses and metalwork around each pane are as finely articulated as the study’s rib edges and suspension loops.",
-   "score": 97
+   "there": "Two ragged openings between decorated ribs and staggered lanterns",
+   "says": "Deeply exposed masonry and interlocking glass petals carry comparable relief.",
+   "score": 96
   },
   {
    "square": "A4",
    "shows": "Jagged split through the wall beside a pointed niche and bronze urn lid",
    "ours": [
-    3.9,
     2,
-    7,
-    7.7
+    0,
+    8,
+    10
    ],
-   "render": 3,
-   "there": "A rectangular breach with projected fragments above a fluted pier and arch.",
-   "says": "Several dislodged blocks end in thin dangling strips above the urn. The break loses depth abruptly at the capital.",
-   "score": 93
+   "render": 6,
+   "there": "Coarse blocks projecting from both sides of a slot above the niche",
+   "says": "Intact brick courses show through the split. Flat shelves and a continuous straight edge down the pier make the rubble look stacked.",
+   "score": 85
   },
   {
    "square": "B1",
@@ -86,9 +92,9 @@
     7.8
    ],
    "render": 4,
-   "there": "Raised branches on a hammered urn beside fruit and trailing flowers above an incised ledge.",
-   "says": "The flowers and carved lettering add small details comparable to the fine scrolls on the study urn.",
-   "score": 96
+   "there": "Raised leaves, twisted foot and fruit dish with trailing flowers",
+   "says": "Overlapping stems and individual blooms match the richness of the finer chasing.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -100,9 +106,9 @@
     6.1
    ],
    "render": 1,
-   "there": "Two receding sets of fruit and urns, bracketed shelves and strapped bars framing a second arch.",
-   "says": "Deeply cut brackets and fluted piers give the bays as much relief as the carved panel behind the study grille.",
-   "score": 97
+   "there": "Receding vessels, fluted dividers and a riveted grille backed by steps",
+   "says": "Depth between the ironwork and stairs and the layered shelf edges match the carved backdrop.",
+   "score": 98
   },
   {
    "square": "B3",
@@ -114,80 +120,80 @@
     6.1
    ],
    "render": 1,
-   "there": "Riveted wicket, relief on the bars, nested arches and offering bowls under the lamps.",
-   "says": "The textured bars and layered wicket frame carry the detail of the study through to the far wall.",
+   "there": "Studded wicket and straps with steps behind and vessels to the side",
+   "says": "The decorated wicket frame and offerings balance the simpler steps.",
    "score": 96
   },
   {
    "square": "B4",
    "shows": "Split down to flood line, carved urn, full dish and dripping mineral buildup on sill",
    "ours": [
-    3,
-    2.7,
-    7.9,
-    9.9
+    2,
+    1,
+    9,
+    10
    ],
-   "render": 5,
-   "there": "A bronze urn and footed dish on a thin stone cap over lettering and stepped brackets.",
-   "says": "Pale splashes repeat on the face and brackets without crossing the lip. The shelf edge stays straight and sharp even above the heaviest stains.",
-   "score": 92
+   "render": 7,
+   "there": "Pale patches on an inscribed sill above stepped brackets and pleated trim",
+   "says": "The deposits repeat at even intervals and end in flat patches. The study has finer hanging crust and buildup around the lower edges.",
+   "score": 88
   },
   {
    "square": "C1",
    "shows": "Salt fringe at wall foot and rounded streaked left edge of coping across water",
    "ours": [
-    0,
-    1,
-    3,
-    8.5
+    2.7,
+    2,
+    7,
+    9
    ],
-   "render": 2,
-   "there": "Bulging outer stones turn around a narrower row of pale ledge blocks.",
-   "says": "Grain stretches diagonally into the joints on the left turn. The tops merge into a single rounded mass where the study retains worn individual edges.",
-   "score": 89
+   "render": 8,
+   "there": "Pitted left rim with deeply shaded joints and pale rough streaks",
+   "says": "The coarse stone and irregular runoff match the weathering of the study.",
+   "score": 98
   },
   {
    "square": "C2",
    "shows": "Scalloped backs and projecting inner course descending into black, worn low front lip",
    "ours": [
+    0.9,
     2,
-    1.7,
-    5.1,
-    9.8
+    3.5,
+    9.6
    ],
    "render": 2,
-   "there": "A pale inner ledge under uneven crowns and a shallow dip at the front joint.",
-   "says": "The dip reads as a narrow joint between high blocks. Coarse mottling hides the ledge bevel and the fine mineral trails down its face.",
-   "score": 90
+   "there": "Rounded stones and inset blocks meeting the low worn sill",
+   "says": "The joints nearly disappear where the inner course meets the low sill. The study retains narrow dark seams and streaks across the lip.",
+   "score": 94
   },
   {
    "square": "C3",
    "shows": "Rounded blocks over two courses of shaft lining, slumped near edge with white deposits",
    "ours": [
-    5,
+    2.2,
     1.7,
-    8,
-    9.8
+    6,
+    9.9
    ],
    "render": 2,
-   "there": "Two large front blocks with pale vertical stains below the crest and a stepped course opposite.",
-   "says": "The near stones pinch together at a deep seam. Their tops barely descend toward the middle, losing the long worn slope and chipped low lip.",
-   "score": 88
+   "there": "Uneven block crowns, recessed ledge and heavily stained outer faces",
+   "says": "The two visible courses have equally distinct profiles and deep wear at the joints. The shared water level is intentional.",
+   "score": 97
   },
   {
    "square": "C4",
    "shows": "White buildup along the plinth and right outer rim across ripples",
    "ours": [
-    7,
-    1,
-    10,
-    8.5
+    6.6,
+    2,
+    9.6,
+    9
    ],
    "render": 2,
-   "there": "Wedge blocks with streaked outer faces around the right turn.",
-   "says": "The grain fans sideways across the wedges. Broad pale streaks end below the crown with little of the fine crust following the top edge.",
-   "score": 90
+   "there": "Rough right curve with dark grooves and pale crust down its face",
+   "says": "The mottled buildup and rounded corners are as varied as the study rim.",
+   "score": 98
   }
  ],
- "whole_sha": "0d947bdfd9a74a9186e0792e6e70abc5fe89514b69caae018f8efcb0fca52b8a"
+ "whole_sha": "b179ff4234740ab2f80dc64e1cb602fddad10b099bb1cdc016dd92ce7a00fe7d"
 }

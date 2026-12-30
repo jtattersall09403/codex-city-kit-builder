@@ -226,7 +226,7 @@ def barred():
     r.door("velothi/sea-2/in",0,-.43,0,P,"up to the last bridge","velothi/sea-2")
     for j in range(4):
         def course(j=j):
-            m=D.bay(seed=14+j,floor=j!=1,split=j in (1,2))
+            m=D.bay(seed=14+j,floor=j!=1,split=j in (1,2),broken_pier=j in (2,3))
             return m
         r.put(f"TideArcade{j}",course,0,3*j,big=True)
     r.put("TideShaft",lambda:H.well_bay(lip=.78,seed=45,shell=H.Mesh()),0,3,big=True)

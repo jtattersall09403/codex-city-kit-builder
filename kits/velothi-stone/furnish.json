@@ -5253,6 +5253,8 @@
           "always": [
             [
               "fruit-goods",
+              "cakes-goods",
+              "harvest-goods",
               "vase"
             ]
           ],
@@ -5321,6 +5323,50 @@
             0.12
           ],
           "head": 0.65
+        },
+        "cakes-goods": {
+          "id": "cakes-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:064B2E"
+          ],
+          "why": "a share set apart beside the lamp",
+          "on": "cakes",
+          "extent": [
+            0.61,
+            0.685,
+            0.12
+          ],
+          "head": 0.37
+        },
+        "harvest-goods": {
+          "id": "harvest-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:064B2E"
+          ],
+          "why": "a share set apart beside the lamp",
+          "on": "harvest",
+          "extent": [
+            0.61,
+            0.685,
+            0.12
+          ],
+          "head": 0.37
         },
         "oil": {
           "id": "oil",

@@ -1,7 +1,7 @@
 """Bed courses, votive lights and the relief of the crossing."""
 import math
 import numpy as np
-from vs_stock import Mesh, Face, ASH, METAL, TRIM, block, curve, tube, egg, rand
+from vs_stock import Mesh, Face, ASH, BRINE, METAL, TRIM, block, curve, tube, egg, rand
 import vs_tower as T
 
 
@@ -54,12 +54,14 @@ def spill(h, *, grains=False):
     m=Mesh()
     R=rand("broken courses")
     rng=np.random.default_rng(59)
+    tops=[]
     def ledge(mat,at,size,**opts):
         # The broken ends overhang the stones below. Close the soffits
         # with the actual four displaced corners of each dressed block.
         start=len(m.parts.get(mat,()))
         block(m,at,size,R,mat=mat,solid=False,**opts)
         corners=[face[0][0,0] for face in m.parts[mat][start:start+4]]
+        tops.append(m.parts[mat][-1][0])
         m.quad(mat,*corners[::-1],None,.64)
     # The ends of the stones step back into the drum. The long tails
     # overlap in the wall, beneath the root, even where a face is gone.
@@ -87,46 +89,70 @@ def spill(h, *, grains=False):
     axis=-.135-.152*np.sin(13*u)+.07*np.sin(27*u)+.46*u**4
     wide=.479+.423*(1-u)**4+.095*np.cos(17*u)
     y=axis+v*wide
-    # Two parallel rills cut the face. Low humps of ash bank up near
-    # every change of slope. Turn both ragged edges back into the wall.
-    furrow=v+.16*np.sin(u*29)+.046*np.cos(u*53)
-    cut=.091*np.exp(-((furrow-.27)/.14)**2)+.058*np.exp(-((furrow+.37)/.17)**2)
+    # Water splits around the masonry, cutting sharp banks on one side
+    # of each channel. The strata fan out where the slope slackens.
+    furrow=v+.17*np.sin(u*29)+.061*np.cos(u*53)+.026*np.sin(114*u+8*v)
+    cut=np.zeros_like(u)
+    for seam,width,depth in ((.29,.17,.135),(-.33,.15,.101),(-.04,.09,.056)):
+        d=furrow-seam-.09*np.sin(19*u+seam*15)
+        cut+=depth*np.exp(-(d/np.where(d<0,width,.54*width))**2)
     x=outer[:,None]-1.46*abs(v)**3.3-cut+.051*np.sin(47*u+5*v)
-    x+=.036*np.cos(52*u-11*v)+rng.uniform(-.041,.041,x.shape)
+    x+=.036*np.cos(52*u-11*v)+rng.uniform(-.047,.047,x.shape)
+    shelf=np.zeros_like(u)
     for height in beds[2:-1]:
-        x+=.073*np.exp(-((u*h-height-.04+.072*v)/.113)**2)
+        lip=u*h-height-.04+.11*np.sin(4*v+height*6)+.07*v
+        shelf+=np.exp(-(lip/np.where(lip>0,.166,.059))**2)
+    x+=.109*shelf
     z=u*h-.085+.068*np.sin(10*y+16*u)+rng.uniform(-.017,.017,x.shape)
     bed=np.stack([x,y,z],2)
     if grains:
-        # Fractured cinders follow the very same surface as the main
-        # spill. The edge of each flake sinks back into the powder.
-        grit=Mesh()
-        du,dv=np.gradient(bed,axis=(0,1))
+        # The tips of each chip straddle a point inside a real triangle.
+        # Even on the tilted courses there is no air under the grit.
         from vs_stock import unit
-        norm=unit(np.cross(dv,du))
-        for i in range(246):
-            a=rng.integers(4,96)
-            b=rng.integers(5,18)
-            n=norm[a,b]
-            axis=unit(du[a,b])
-            side=np.cross(n,axis)
-            radius=rng.uniform(.012,.043)*(.76+.54*abs(v[a,b]))
-            angle=np.arange(5)*math.tau/5+rng.uniform(0,6)
-            d=radius*rng.uniform(.52,1.18,(5,1))
-            p=bed[a,b]
-            ring=p+d*(np.cos(angle)[:,None]*axis+.79*np.sin(angle)[:,None]*side)
-            q=np.stack([ring-.014*n,p+.76*(ring-p)+n*.28*radius,
-                        p+.39*(ring-p)+n*.63*radius])
-            q=np.concatenate([q,q[:,:1]],axis=1)
-            c=rng.uniform(.105,.73)
-            grit.grid(ASH,q,q[:,:,[1,2]],c,False,flip=False)
-            grit.poly(ASH,q[-1,:-1],None,c*1.33)
+        grit=Mesh()
+        def flake(face,weights,r,colour,flat=False):
+            a,b,c=face
+            p=weights@face
+            n=unit(np.cross(b-a,c-a))
+            angle=rng.uniform(0,math.tau)
+            along=unit(b-a)
+            along=math.cos(angle)*along+math.sin(angle)*np.cross(n,along)
+            across=np.cross(n,along)*rng.uniform(.41,.84)
+            count=5 if flat else 3
+            theta=np.arange(count)*math.tau/count
+            rim=p+r*(np.outer(np.cos(theta),along)+np.outer(np.sin(theta),across)
+                     )*rng.uniform(.71,1.21,(count,1))+.14*r*n
+            tip=p+r*n*rng.uniform(.32,.59)
+            for apex,edge,shade in ((tip,rim,colour),(p-.48*r*n,rim[::-1],colour*.51)):
+                tri=np.stack([edge,np.roll(edge,-1,axis=0),np.broadcast_to(apex,edge.shape)],1)
+                grit.tris(ASH,tri,tri@np.stack([along,np.cross(n,along)],1),shade)
+        for top in tops[:-2]:
+            # Powder catches on the projecting ends of both courses.
+            for i in range(7):
+                face=top[i%2]
+                weights=rng.dirichlet(1+6*(face[:,0]>face[:,0].mean()))
+                r=rng.uniform(.072,.174) if i<2 else rng.uniform(.018,.066)
+                flake(face,weights,r,rng.uniform(.17,.37),i<2)
+        # Short branching trains, each with a larger shale chip at its foot.
+        for i in range(92):
+            start=rng.integers(4,89)
+            seam=rng.choice([-.49,-.32,-.11,.07,.29,.42]) + rng.uniform(-.09,.09)
+            for j in range(7):
+                a=start+j
+                b=np.argmin(abs(furrow[a]-seam-rng.normal(0,.072)))
+                b=np.clip(b,4,17)
+                q=bed[a:a+2,b:b+2].reshape(4,3)
+                face=q[[0,1,3] if rng.random()<.5 else [0,3,2]]
+                r=rng.uniform(.051,.106) if j==0 else rng.uniform(.012,.048)
+                flake(face,rng.dirichlet([2,2,2]),r,rng.uniform(.057,.33),j==0)
         return grit
-    tone=.376+.103*np.sin(7*v+3*u)-.24*v**2+.068*np.sin(45*u+7*v)-1.49*cut
-    c=(tone+rng.uniform(-.129,.141,tone.shape)).clip(.15,.83)[...,None]*[.95,.94,1.]
-    m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c)
+    tone=.261+.042*np.sin(7*v+3*u)-.16*v**2+.049*np.sin(45*u+7*v)-1.08*cut+.063*shelf
+    c=(tone+rng.uniform(-.105,.113,tone.shape)).clip(.078,.48)[...,None]*[.87,.91,1.]
+    # Powder fills the sharp corners of the runnels. Keep its shading
+    # continuous across them and let the individual flakes catch light.
+    m.grid(ASH,bed,bed[:,:,[1,2]]*.58,c*.74,smooth=True)
     # Cinders cut through the slope at the margins of the rills.
-    for i in range(50):
+    for i in range(49):
         a=R.randrange(7,90)
         b=R.choice((6,8,11,15,17))
         r=R.uniform(.028,.121)
@@ -249,6 +275,28 @@ def apron(level):
         z[[0,-1]]=-.003
         tint=np.array([.89,.86,.94])*rng.uniform(.21,.52)
         m.grid(ASH,np.concatenate([pts,z],2),pts/2.5,tint,flip=True)
+    # A fallen stone seldom retains a whole dressed face. Keep some
+    # original paving on the largest caps. On the exposed core, use
+    # crushed grit at the local scale of the break. Let the dust collect
+    # against upward-facing corners and die out under each overhang.
+    faces=m.parts.pop(FLOOR)
+    for p,uv,c,n in faces:
+        if len(p)==6 and np.ptp(p[...,0])>.62:
+            m.tris(FLOOR,p,uv,c*.72,n)
+            continue
+        normal=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+        normal/=np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1.e-10)
+        plane=np.argmax(np.abs(normal),axis=1)
+        u=np.choose(plane[:,None],p.transpose(2,0,1)[[1,0,0]])
+        v=np.choose(plane[:,None],p.transpose(2,0,1)[[2,2,1]])
+        x,y,z=p.transpose(2,0,1)
+        fleck=np.sin(29*x+13*y)*np.sin(49*z-22*x)
+        grey=.126+.041*fleck+.091*np.maximum(normal[:,2:3],0)
+        film=np.exp(-np.abs(z-level(x,y)-.013)*18)
+        grey+=.145*film
+        # Keep to the rough stone above the white line of the sheet.
+        uv=np.stack([.61*u,.68+.55*(v-v.mean())],2)
+        m.tris(BRINE,p,uv,grey[...,None]*c*[3.35,3.19,2.88],n)
     return m
 
 
@@ -261,7 +309,7 @@ def crossing(w=2.1):
         tube(m,METAL,np.asarray(path)*w,r*w,sides,c,True)
         # Follow a polished band of the bronze all the way round each stay.
         for xyz,uv,colour,n in m.parts[METAL][start:]:
-            uv[...,1]=BRZ.v("strap",.47+.29*np.sin(32*xyz[...,0]+41*xyz[...,2]))
+            uv[...,1]=BRZ.v("worn",.49+.33*np.sin(32*xyz[...,0]+41*xyz[...,2]))
             colour*=1.33+.34*n[...,2,None]
     # Hammered belly, turning back into the plaque under both raised rims.
     t=np.linspace(-1,1,25)
@@ -288,7 +336,7 @@ def crossing(w=2.1):
                                              (.362,.267),(.35,.245)]],.011,1.98)
     t=np.linspace(-1,1,44)
     for i in range(2):
-        wave=np.stack([.465*t,-.059+0*t,.032+.023*i+.012*np.sin(17*t+2*i)],1)
+        wave=np.stack([.465*t,-.059+0*t,.032+.023*i+.014*np.sin(16*t+2*i+1.16*np.sin(6*t))+.004*np.cos(27*t+i)],1)
         wire(wave,.007,1.53)
         for sign in (-1,1):
             strip=np.stack([wave+[0,.059,sign*.005],wave+[0,0,sign*.005]])
@@ -304,10 +352,10 @@ def crossing(w=2.1):
             end=centre+hand*(.176 if hand*j==1 else .139)
             length=np.linspace(0.,1.,7)
             shroud=np.stack([centre+(end-centre)*length,
-                             -.065+.006*np.sin(9*length),
+                             -.065-.043*np.sin(math.pi*length)+.006*np.sin(9*length),
                              head-.008+(.174+.077*(end/.351)**4-head)*length
                              -.021*np.sin(np.pi*length)],1)
-            wire(shroud,.0031,(.63,1.61,1.29),5)
+            wire(shroud,.0042,(.21,1.18,1.34),5)
             wire(shroud+np.stack([.004*np.cos(14*length),-.003+0*length,
                                   .004*np.sin(14*length)],1),.0023,2.33,4)
         # Stays come right down to the gunwale, leaving the edges of
@@ -324,7 +372,13 @@ def crossing(w=2.1):
         z=.164+b*(head-.212)+.011*a*a+.008*a*b
         sail=np.stack([x,y,z],2)
         uv=np.stack([x*w/BRZ.metres,BRZ.v("plate",.04+.92*b)],2)
-        col=(2.39+.27*a-.16*b+.31*np.sin(3*math.pi*a))[...,None]*np.array([1.,.96,.81])
+        # Keep the tarnish below the vertex colour ceiling. Let it
+        # creep up the seams from the foot of each overlapping panel.
+        salt=.52+.21*np.sin(5*a+7*b+j)*np.cos(9*b-3*a)
+        salt+=.24*np.cos(3*math.pi*a)-.37*b
+        salt=np.clip((salt-.12)*1.54,0,1)[...,None]
+        col=(1.07+.12*a-.16*b+.13*np.sin(3*math.pi*a))[...,None]
+        col=col*((1-salt)*[1.,.97,.83]+salt*[.19,1.27,1.63])
         m.grid(METAL,sail*w,uv,col,True)
         for edge in (sail[0],sail[-1],sail[:,0],sail[:,-1]):
             wire(edge,.0046,2.25,5)
@@ -460,4 +514,58 @@ def cornice(r=4.,n=8,seed=3):
     for i in range(19):
         x=(i-9)*a*.097
         block(m,(x,-.134,-.288),(.093,.092,.169),R,solid=False)
+    return m
+
+
+def dust(level):
+    """Little fans of ash caught in the fracture planes of the broken blocks."""
+    from vs_stock import FLOOR, unit
+    rng=np.random.default_rng(441)
+    m=Mesh()
+    rock=apron(level)
+    for tri,*_ in rock.parts[FLOOR]+rock.parts[BRINE]:
+        if len(tri)!=6:
+            continue
+        centre=tri.reshape(-1,3).mean(0)
+        if centre[2]<.083 or centre[0]>10.67:
+            continue
+        for face in tri:
+            a,b,c=face
+            n=unit(np.cross(b-a,c-a))
+            if n[2]<.6 or np.linalg.norm(np.cross(b-a,c-a))<.013:
+                continue
+            # Skew each tongue toward the break and return every
+            # edge through its support. Preserve the darker corners.
+            # Loose, low lobes of powder run across the facets.
+            # The inradius keeps the rim on the stone even where an
+            # upper corner has been lost.
+            lengths=np.linalg.norm(np.roll(face,1,axis=0)-np.roll(face,-1,axis=0),axis=1)
+            point=lengths@face/lengths.sum()
+            radius=np.linalg.norm(np.cross(b-a,c-a))/lengths.sum()
+            axis=unit(b-a)
+            t=(np.arange(8)+rng.uniform(-.19,.19,8))*math.pi/4
+            lobes=np.outer(np.cos(t),axis)+np.outer(np.sin(t),np.cross(n,axis))
+            r=point+lobes*radius*rng.uniform(.54,1.,(8,1))
+            top=point+(r-point)*.63+n*rng.uniform(.002,.009,(8,1))
+            p=np.stack([r-.006*n,top],1)
+            p=np.concatenate([p,p[:1]])
+            col=rng.uniform(.14,.31)
+            m.grid(ASH,p,p[...,:2]*1.5,col,back=True)
+            m.poly(ASH,top,top[:,:2]*1.5,col*1.34)
+    # Millet-sized grains and small clods lodge in the crushed edges.
+    # Sample the actual top faces, weighted by area, and bury the toes
+    # of the four-sided heaps a little below each tilted plane.
+    slabs=np.concatenate([p for p,*_ in rock.parts[FLOOR]+rock.parts[BRINE] if len(p)==6])
+    ab,ac=(slabs[:,1:]-slabs[:,:1]).transpose(1,0,2)
+    area=np.maximum(0,np.cross(ab,ac)[:,2])
+    for i in rng.choice(len(slabs),290,p=area/area.sum()):
+        p=rng.dirichlet([.8,1.,1.])@slabs[i]
+        n=unit(np.cross(ab[i],ac[i]))
+        axis=unit(ab[i])
+        t=np.arange(4)*math.pi/2+rng.random()*math.pi
+        r=rng.uniform(.008,.042)
+        rim=p+r*(np.outer(np.sin(t),axis)+np.outer(np.cos(t),np.cross(n,axis)))-.004*n
+        tip=np.broadcast_to(p+n*r*rng.uniform(.15,.46),rim.shape)
+        tri=np.stack([np.roll(rim,-1,axis=0),rim,tip],1)
+        m.tris(ASH,tri,tri[...,:2]*1.7,rng.uniform(.09,.35))
     return m

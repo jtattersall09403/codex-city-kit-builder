@@ -194,12 +194,18 @@ def shell(r=6., h=5.4, crack=None, steps=6, n=30, base=1.2, seed=0, thick=.5):
         A = np.linspace(c0+g+rough[0], c0+math.tau-g+rough[1], n+1)
         P = np.array([[(q*math.cos(t_), q*math.sin(t_), z) for t_ in A] for q, z in ((a, z0), (b, z1))])
         flat = abs(z1-z0) < .2 and i > 0
-        band = i == 1 and False
-        if flat:
+        bare = flat and crack is not None and abs(a-b) > .53
+        if bare:
+            # On the wide treads the carved edge has fallen away.
+            # Keep the paving at metre scale even at the narrowing crown.
+            pool=.5+.5*np.sin(A*7+i)*np.cos(A*3-i)
+            tint=np.array([.72,.88,.61])*(1.-pool[None,:,None]*.34)
+            m.grid(FLOOR,P,P[...,:2]/4,tint*np.array([1.,.64])[:,None,None],True)
+        elif flat:
             m.grid(TRIM, P, np.stack(np.broadcast_arrays((A*a/2)[None], np.array([row("scallop", .98), row("scallop", .02)] if i > 2 else [row("plain", .2), row("plain", .8)])[:, None]), -1), 1.05, True)
         else:
             m.grid(WALL, P, np.stack(np.broadcast_arrays((A*a/4)[None]+z0*.3, np.array([z0, z1])[:, None]/4+z0*.2), -1), np.array([.58 if i == 0 else .8, 1.05])[:, None, None]*np.ones((2, n+1, 3)), True)
-        T.assert_out(m, TRIM if flat else WALL, P[:, n//2].mean(0)*[1, 1, .6])
+        T.assert_out(m, FLOOR if bare else TRIM if flat else WALL, P[:, n//2].mean(0)*[1, 1, .6])
         if crack is not None:                               # the wall's thickness in the split
             for s, k in ((0, 0), (1, n)):
                 p, q = P[0, k], P[1, k]

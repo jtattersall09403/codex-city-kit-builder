@@ -560,3 +560,33 @@ def test_bank_root_fits_ordinary_piece(seed, reverse):
     assert m.count <= 6000
     for p, uv, c, n in m.merged().values():
         assert all(np.isfinite(a).all() for a in (p, uv, c, n))
+
+
+def test_fallen_tower_belt_supports_every_step_without_filling_the_centre():
+    import vs_rider
+    import vs_tower
+
+    m = vs_rider.crown(8., 2, 2.2, .3, (0, 1, 3))
+    half = (8.-2*vs_tower.STEP)/2
+    for z, out in [(-.55, .21), (-.23, .25), (-.065, .33)]:
+        def supported(x, y):
+            return any(abs(x-a) <= w/2 and abs(y-b) <= d/2 and abs(c+h/2-z) < 1e-5
+                       for a, b, c, w, d, h, _ in m.boxes)
+        assert not supported(0., 0.)
+        for angle in np.arange(4)*np.pi/2:
+            for u in np.linspace(-half, half, 17):
+                v = half+out-.001
+                assert supported(u*np.cos(angle)-v*np.sin(angle), u*np.sin(angle)+v*np.cos(angle))
+
+
+def test_chipped_well_keeps_grain_on_every_face():
+    import vs_tide
+
+    m = stock.Mesh()
+    vs_tide.coping(m, np.array([0., 1.5, 0.]), 1., .78, vs_tide.rand("well45"))
+    # The 24 top stones each use half a tile per metre. The largest
+    # orthogonal projection retains at least 1/sqrt(3) of a face.
+    for p, uv, _, _ in m.parts[stock.BRINE][-24:]:
+        area = np.linalg.norm(np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]), axis=1)
+        mapped = np.abs(np.linalg.det(uv[:, 1:]-uv[:, :1]))
+        assert np.all(mapped >= .144*area)

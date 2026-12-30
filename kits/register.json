@@ -749,9 +749,9 @@
    "held": [
     "Dunmer furniture and every loose thing a player can take"
    ],
-   "pieces": "537 models from adjustable towers, vaulted halls, domes, arches, stairs, burial fronts, working farms, broken courts and their fittings. 17 furnishing sets with 83 measured loose and held items.",
+   "pieces": "538 models from adjustable towers, vaulted halls, domes, arches, stairs, burial fronts, working farms, broken courts and their fittings. 17 furnishing sets with 83 measured loose and held items.",
    "take": "Use kits/velothi-stone/USE.md for snap rules and examples. Start from a storey or a bay. Choose furnishings by space and seed with vs_furnish.furnish. The five assemblies in cities/show-velothi join each outer door to an interior. The earlier walkthrough is at export/show-velothi. Rebuild from source for the latest art.",
-   "cost": "Dralas reaches 249,274 triangles, 12 joined draws, 11 sheets and 1 light across 25 squares. The standard view check counts 228,190 triangles. Four lights touch a single model at most. No outdoor lamp casts a shadow."
+   "cost": "Last full build 249,145 triangles across 25 squares, 14 joined draws, 13 sheets and 3 lights at Dralas. The source removes the thirteenth sheet. Renew the count before export."
   },
   {
    "id": "ayleid-white",

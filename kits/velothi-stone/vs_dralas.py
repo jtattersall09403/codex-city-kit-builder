@@ -220,83 +220,169 @@ def cloth(runner=False, w=1.54, h=1.67):
         m=M.banner(w,h,torn=True)
         del m.parts[CLOTH]
     rng=np.random.default_rng(225 if runner else 8)
+    niche=not runner and w==1.03 and h==2.19
     count=69
-    u=np.linspace(0,1,count)
-    # Pull the worn hem up from the bottom between surviving tassels.
-    ends=(.89+.045*np.sin(u*21)+rng.uniform(-.04,.044,count))
-    for x,deep,b in ((.115,.13,.012),(.28,.22,.019),(.62,.14,.025),(.85,.16,.02)):
-        ends-=deep*np.exp(-((u-x)/b)**2)
-    if not runner:
-        ends-=.212*np.exp(-((u-.53)/.064)**2)
-    v=np.linspace(0,1,31)[:,None]
-    t=v*.58+v**2*(ends[None]-.58)
-    u=u[None]
-    fold=np.sin(36*u+.91*np.sin(6*t))+ .47*np.sin(61*u-3.8*t)
-    if w<1.2 and not runner:
-        # Wind lifts the detached half. The two remaining nails hold
-        # tight pleats while the rest of the cloth bellies out.
-        fold+=.42*np.sin(84*u+2*t)*np.cos(12*t)+.51*np.sin(16*u-4*t)
-    gather=np.minimum(1.,t*5)
-    x=w*(u-.5)*(1+.048*gather)+w*.022*t*np.sin(18*u+2*t)
-    d=(.123 if runner else .18)+.053*t+fold*(.031 if runner else .069)*gather
-    if runner:
-        d+=.037*np.sin(4*t)
-    z=(.105 if runner else 0)-h*t-.023*np.sin(4*math.pi*u)**2*(1-t)
-    p=np.stack([x,-d,z],2)
-    uv=np.stack(np.broadcast_arrays(.008+u*.234,DYES.v("red",.044+.46*t)),-1)
-    # The sill has wicked damp up both lengths of silk. Broken
-    # warp threads open into narrow holes just above the tassels.
-    wear=np.clip(t+.11*np.sin(36*u+7*t)+rng.normal(0,.076,t.shape),0,1)
-    tint=(.85+.21*fold-.25*wear)[...,None]*[1.04,.57,.51]
-    tint+=wear[...,None]**3*[.055,.12,.09]
-    # Fold crests lose their red first, especially at the sharp return
-    # over the offering table. Knotted areas retain a darker dye.
-    abrasion=np.clip(.48*fold+.18*np.cos(75*u-36*t)+.4*wear,0,1)
-    if runner:
-        abrasion=np.maximum(abrasion,.94*np.exp(-((t-.087)/.066)**2))
-    tint+=abrasion[...,None]**2*[-.38,.43,.36]
-    if w<1.2 and not runner:
-        # A pin has pulled out above the fire. The loose panel hangs
-        # from the two surviving corners in a diagonal catenary.
-        sag=np.sin(np.pi*u)**1.3*(1.62-.99*u)
-        for anchor in (.029,.971):
-            spread=.049+.19*t
-            wave=(u-anchor)/spread
-            p[:,:,1]+=.037*np.cos(17*wave)*np.exp(-wave**2-3*t)*np.minimum(1.,t*18)
-        p[:,:,2]-=.28*sag*(1-.43*t)+.21*u*(1-.65*t)
-        p[:,:,1]-=.084*t*np.cos(12*u+3*t)+.059*np.sin(14*t+4*u)*t
-        p[:,:,0]+=.048*t*t*np.sin(24*u+8*t)
-        tint+=np.clip((v-.74)*3.8,0,1)[...,None]*[.13,.27,.19]
-        wear=np.clip(.42+.39*np.cos(27*u-21*t)+rng.normal(0,.38,t.shape),0,1)
-        tint*=.61+.65*wear[...,None]
-        tint+=np.maximum(.0,wear-.69)[...,None]*[.16,.39,.32]
-        # Pale broken wefts still hanging on to the two sides of a tear.
-        for j in (8,19,36,42,58):
-            for i in range(6):
-                a=p[-1,j-3+i]
-                b=a+np.array([.032*math.cos(j+i),-.039,-.133-.026*(i*j%7)])
-                path=[a,a*.66+b*.34+[.011,-.016,0],a*.24+b*.76+[-.017,0,0],b]
-                tube(m,ROPE.mat,path,[.005,.004,.003,.0009],4,col=(1.23,.65,.38))
-    m.grid(CLOTH,p,uv,tint,True,flip=True)
-    P,U,C,N=m.parts[CLOTH].pop()
-    centre=P.mean(axis=1)
-    x,z=centre[:,0]/w+.5,((.105 if runner else 0)-centre[:,2])/h
-    holes=np.full(len(x),np.inf)
-    for i in range(22):
-        a,b=rng.uniform(.04,.96),rng.uniform(.32,.85)
-        d=((x-a)/rng.uniform(.004,.017))**2+((z-b)/rng.uniform(.017,.056))**2
-        holes=np.minimum(holes,d)
-    keep=holes>(2.6 if w<1.2 and not runner else 1.)
-    C[holes<2.2]*=[1.22,1.54,1.48]
-    m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
-    for j in range(count-1):
-        a,b=p[-1,j],p[-1,j+1]
-        cover.fringe(m,b,a,(.08*math.sin(j),-.19,-1),rng.uniform(.061,.154)*(1 if runner else 1.54),
-                     I.FRONT,ROPE,(1.03,.31,.31),rng,lift=.005)
-        if j%3==0:
-            end=a+[.015,-.022,-rng.uniform(.045,.169)]
-            craft.rope(m,[a,(end+a)*.5+[.01,0,0],end],.005,ROPE,sides=4,col=(1.12,.32,.29),tail=False)
-    for j in (2,18,34,50,66):
+    if niche:
+        # Measure the cuts on the flat silk. The broad centre stays whole,
+        # even where the heat has eaten up both sides of its lower border.
+        rows,cols=np.indices((37,count))
+        u=cols/68
+        v=rows/36
+        hem=np.interp(cols[0],[0,4,8,13,17,19,23,26,32,36,42,46,51,54,59,63,66,68],
+                      [23,22,17,14,19,16,24,22,26,29,26,25,18,15,24,32,36,29])
+        hem+=rng.uniform(-1.3,1.3,count)
+        # A deep swag and two smaller rolls sag between the fastenings.
+        # Pinch the outer pleats into the bronze heads, letting the weight
+        # open them below. The right selvage hangs low on its long tie.
+        span=np.clip((cols-2)/64,0,1)
+        bow=4*span*(1-span)
+        sag=bow*(.37-.18*span)
+        drop=.32*span+sag*(1-.56*v)+(h-.18)*v
+        roll=bow*np.exp(-5*v)*np.sin(39*v/(.62+.6*bow)+2*span)
+        crease=np.zeros_like(u)
+        pinch=np.zeros_like(u)
+        for anchor,side in ((2,1),(66,-1)):
+            arm=(cols-anchor)*side/68
+            spread=.044+.48*v
+            ray=arm/spread
+            pinch+=side*.46*arm*np.exp(-.6*ray**2-6*v)
+            crease+=np.sin(6*np.arctan(ray)+side*.6)*np.exp(-.17*ray**2-2*v)
+            crease+=.52*np.sin(13*np.arctan(ray))*np.exp(-.32*ray**2-4*v)
+        crease*=1-np.exp(-38*v)
+        fold=np.sin(21*u+2*np.sin(4*v))+.42*np.sin(45*u-5*v+.8*np.sin(8*v))
+        fold*=1-np.exp(-4*v)
+        x=w*(u-.5-pinch)+.046*v+.026*np.sin(10*u+7*v)*v
+        d=.18+.061*bow+.07*roll+.061*crease+.067*fold+.044*v
+        p=np.stack((x,-d,-drop+.019*roll+.013*crease),2)
+        repeat=np.interp(v,[0,1/3,2/3,1],[.028,.553,.028,.553])
+        uv=np.stack((.002+.496*u,DYES.v("red",repeat)),2)
+        nap=np.clip(.5+.3*np.cos(23*u-20*v)+rng.normal(0,.17,u.shape),0,1)
+        tint=(.73+.21*fold+.26*roll+.23*crease+.27*nap)[...,None]*[1.02,.57,.51]
+        # The lining turns out along the bias of a rent. Wider burns
+        # split the edge while only small punctures reach the middle.
+        cuts=rows-hem
+        for j,k,a,b,lean in ((10,12,3.4,2.3,-1.4),(20,9,1.3,1.8,.7),
+                             (29,21,1.7,2.3,1.1),(42,17,2.5,1.5,-1.8),
+                             (54,12,2.6,3.1,1.1),(62,21,1.3,2.8,.4),
+                             (1,16,2.6,2.7,.8),(67,26,2.,2.6,-.5)):
+            along=(rows-k)/b
+            across=(cols-j-lean*along-.44*np.sin(rows*2+j))/a
+            cuts=np.maximum(cuts,(1-np.hypot(across,along))*a)
+        lip=np.exp(-((cuts+.45)/1.2)**2)
+        p[:,:,1]-=lip*(.024+.013*np.sin(cols+rows))
+        tint+=lip[...,None]*[.37,.35,.26]+(v*nap)[...,None]*[.16,.27,.23]
+        tube(m,ROPE.mat,p[0]+[0,-.005,0],.009,3,col=(1.4,.96,.54))
+        m.grid(CLOTH,p,uv,tint,True,flip=True)
+        P,U,C,N=m.parts[CLOTH].pop()
+        # Use the same diagonal as the flipped grid so every filament
+        # starts on surviving silk, including at a torn corner.
+        ids=np.arange(rows.size).reshape(rows.shape)
+        quad=np.stack((ids[1:,:-1],ids[1:,1:],ids[:-1,1:],ids[:-1,:-1]),2)
+        faces=quad[:,:,[0,1,2,0,2,3]].reshape(-1,3)
+        keep=cuts.ravel()[faces].mean(1)<0
+        # A cut can maroon a single triangle between two missing rows.
+        # Keep triangles sharing a full edge with the rest of the weave.
+        edge=faces[:,[[0,1],[1,2],[2,0]]]
+        _,indices=np.unique(edge.min(2)*ids.size+edge.max(2),return_inverse=True)
+        key=indices.reshape(-1,3)
+        keep&=(np.bincount(key[keep].ravel(),minlength=key.max()+1)[key]>1).any(1)
+        m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
+        loose=np.intersect1d(faces[keep],faces[~keep])
+        for idx in rng.choice(loose,min(82,len(loose)),replace=False):
+            k,j=divmod(idx,count)
+            a=p[k,j]
+            reach=rng.uniform(.039,.192) if k>=hem[j]-1 else rng.uniform(.022,.089)
+            curl=rng.uniform(-.032,.032)
+            b=a+[curl,-.014,-reach]
+            path=[a,a+[curl*.3,-.024,-.38*reach],b]
+            tube(m,ROPE.mat,path,[.0045,.003,.0008],3,
+                 col=(1.32,.81,.48) if j%4==0 else (1.03,.29,.22))
+        # Fasten the fringe along exposed, downward-facing edges only.
+        exposed=np.bincount(key[keep].ravel(),minlength=key.max()+1)[key]==1
+        for start,end in edge[keep[:,None]&exposed]:
+            k,j=divmod(start,count)
+            if end%count<=j or k<hem[j]-2:
+                continue
+            a,b=p.reshape(-1,3)[[start,end]]
+            cover.fringe(m,b,a,(.08*math.sin(j),-.19,-1),rng.uniform(.049,.156),
+                         I.FRONT,ROPE,(1.03,.31,.31),rng,lift=.005)
+    else:
+        u=np.linspace(0,1,count)
+        # Pull the worn hem up from the bottom between surviving tassels.
+        ends=(.89+.045*np.sin(u*21)+rng.uniform(-.04,.044,count))
+        for x,deep,b in ((.115,.13,.012),(.28,.22,.019),(.62,.14,.025),(.85,.16,.02)):
+            ends-=deep*np.exp(-((u-x)/b)**2)
+        if not runner:
+            ends-=.212*np.exp(-((u-.53)/.064)**2)
+        v=np.linspace(0,1,31)[:,None]
+        t=v*.58+v**2*(ends[None]-.58)
+        u=u[None]
+        fold=np.sin(36*u+.91*np.sin(6*t))+ .47*np.sin(61*u-3.8*t)
+        if w<1.2 and not runner:
+            # Wind lifts the detached half. The two remaining nails hold
+            # tight pleats while the rest of the cloth bellies out.
+            fold+=.42*np.sin(84*u+2*t)*np.cos(12*t)+.51*np.sin(16*u-4*t)
+        gather=np.minimum(1.,t*5)
+        x=w*(u-.5)*(1+.048*gather)+w*.022*t*np.sin(18*u+2*t)
+        d=(.123 if runner else .18)+.053*t+fold*(.031 if runner else .069)*gather
+        if runner:
+            d+=.037*np.sin(4*t)
+        z=(.105 if runner else 0)-h*t-.023*np.sin(4*math.pi*u)**2*(1-t)
+        p=np.stack([x,-d,z],2)
+        uv=np.stack(np.broadcast_arrays(.008+u*.234,DYES.v("red",.044+.46*t)),-1)
+        # The sill has wicked damp up both lengths of silk. Broken
+        # warp threads open into narrow holes just above the tassels.
+        wear=np.clip(t+.11*np.sin(36*u+7*t)+rng.normal(0,.076,t.shape),0,1)
+        tint=(.85+.21*fold-.25*wear)[...,None]*[1.04,.57,.51]
+        tint+=wear[...,None]**3*[.055,.12,.09]
+        # Fold crests lose their red first, especially at the sharp return
+        # over the offering table. Knotted areas retain a darker dye.
+        abrasion=np.clip(.48*fold+.18*np.cos(75*u-36*t)+.4*wear,0,1)
+        if runner:
+            abrasion=np.maximum(abrasion,.94*np.exp(-((t-.087)/.066)**2))
+        tint+=abrasion[...,None]**2*[-.38,.43,.36]
+        if w<1.2 and not runner:
+            # A pin has pulled out above the fire. The loose panel hangs
+            # from the two surviving corners in a diagonal catenary.
+            sag=np.sin(np.pi*u)**1.3*(1.62-.99*u)
+            for anchor in (.029,.971):
+                spread=.049+.19*t
+                wave=(u-anchor)/spread
+                p[:,:,1]+=.037*np.cos(17*wave)*np.exp(-wave**2-3*t)*np.minimum(1.,t*18)
+            p[:,:,2]-=.28*sag*(1-.43*t)+.21*u*(1-.65*t)
+            p[:,:,1]-=.084*t*np.cos(12*u+3*t)+.059*np.sin(14*t+4*u)*t
+            p[:,:,0]+=.048*t*t*np.sin(24*u+8*t)
+            tint+=np.clip((v-.74)*3.8,0,1)[...,None]*[.13,.27,.19]
+            wear=np.clip(.42+.39*np.cos(27*u-21*t)+rng.normal(0,.38,t.shape),0,1)
+            tint*=.61+.65*wear[...,None]
+            tint+=np.maximum(.0,wear-.69)[...,None]*[.16,.39,.32]
+            # Pale broken wefts still hanging on to the two sides of a tear.
+            for j in (8,19,36,42,58):
+                for i in range(0,6,1):
+                    a=p[-1,j-3+i]
+                    b=a+np.array([.032*math.cos(j+i),-.039,-.133-.026*(i*j%7)])
+                    path=[a,a*.66+b*.34+[.011,-.016,0],a*.24+b*.76+[-.017,0,0],b]
+                    tube(m,ROPE.mat,path,[.005,.004,.003,.0009],4,col=(1.23,.65,.38))
+        m.grid(CLOTH,p,uv,tint,True,flip=True)
+        P,U,C,N=m.parts[CLOTH].pop()
+        centre=P.mean(axis=1)
+        x,z=centre[:,0]/w+.5,((.105 if runner else 0)-centre[:,2])/h
+        holes=np.full(len(x),np.inf)
+        for i in range(22):
+            a,b=rng.uniform(.04,.96),rng.uniform(.32,.85)
+            d=((x-a)/rng.uniform(.004,.017))**2+((z-b)/rng.uniform(.017,.056))**2
+            holes=np.minimum(holes,d)
+        keep=holes>(2.6 if w<1.2 and not runner else 1.)
+        C[holes<2.2]*=[1.22,1.54,1.48]
+        m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
+        for j in range(count-1):
+            a,b=p[-1,j],p[-1,j+1]
+            cover.fringe(m,b,a,(.08*math.sin(j),-.19,-1),rng.uniform(.061,.154)*(1 if runner else 1.54),
+                         I.FRONT,ROPE,(1.03,.31,.31),rng,lift=.005)
+            if j%3==0:
+                end=a+[.015,-.022,-rng.uniform(.045,.169)]
+                craft.rope(m,[a,(end+a)*.5+[.01,0,0],end],.005,ROPE,sides=4,col=(1.12,.32,.29),tail=False)
+    for j in ((2,66) if niche else (2,18,34,50,66)):
         a=p[0,j]
         if w<1.2 and not runner and j in (2,66):
             tube(m,METAL,[(a[0],-.18,.025),a],.015,7,col=1.74)

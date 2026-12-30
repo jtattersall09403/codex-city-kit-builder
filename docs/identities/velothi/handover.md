@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 30 December 2026, after 21:00 UTC
+## Current sitting, 30 December 2026, after 22:04 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The old walkthrough on export/show-velothi at ba5ac712 predates the higher bar and the new work. Main is merged through ddf13471. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The old walkthrough on export/show-velothi at ba5ac712 predates the higher bar and the new work. Main is merged through 9f7c1273. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -12,8 +12,8 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | sea-tombs | 68 | 73.27 | 11 | short | B4 · The strip obscures the stone joints. The study layers flecked salt, green staining and orange colonies over visible wet masonry. |
 | FirstTomb | 81 | 80.00 | 11 | short | B2 · The wall lacks the broken trails of salt and moss that trace water down several courses in the study. |
 | SecondTomb | 87 | 85.17 | 12 | short | C4 · A smooth ridge with one pointed mound replaces the raised footing. Fine deposits crossing the masonry joints are missing. |
-| BarredHall | 93 | 93.58 | 12 | short | C3 · The near stones pinch together at a deep seam. Their tops barely descend toward the middle, losing the long worn slope and chipped low lip. |
-| ash-street | 85 | 86.92 | 12 | short | B3 · Fine grit barely gathers on the projecting blocks. The powder stays smooth over steep drops. A single cone of fire obscures the flame detail. |
+| BarredHall | 94 | 95.25 | 12 | short | A4 · Intact brick courses show through the split. Flat shelves and a continuous straight edge down the pier make the rubble look stacked. |
+| ash-street | 87 | 87.08 | 12 | short | C3 · Repeated wedge shapes have sheer streaked sides. Smooth ash stops sharply at the stones with little dust on top or grit banked around their bases. |
 | AshWalk | 82 | 82.82 | 11 | short | C2 · Only part of the case is visible and it sits isolated from any sacks or loose finds. |
 | Founders | 90 | 91.33 | 12 | short | C1 · The textile lies flat under the rear case. Bare paving around the nearer case lacks the study’s pooled folds and scattered small objects. Closed lids and preview geometry are exempt. |
 | netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
@@ -28,11 +28,12 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 Keep the passed High Doors rooms. Finish the Dralas exterior and the barred hall first, then revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
 
-Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the four shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the six bank cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
+Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the seven shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the bank and votive cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
 
 ```sh
 python cities/show-velothi/inspect_views.py ash-street mound
 python cities/show-velothi/inspect_views.py ash-street bank
+python cities/show-velothi/inspect_views.py ash-street votive
 python cities/show-velothi/inspect_views.py sea-tombs shoal
 QUICK=1 SIZE=2560x1440 python cities/show-velothi/look.py work/drawings sea BarredHall --review shoal
 python -m pytest -q tests/test_velothi*.py tests/test_explorer.py
@@ -41,9 +42,9 @@ python kits/core/lite/cost.py show-velothi
 python tools/handover.py check show-velothi
 ```
 
-The lamp on the outer jamb left the gifts in darkness. The fire alone hid the ship. One bracket now lights both from the split. The earlier bank plants floated forward of the wall. The corrected roots meet the paving and the ivy follows each step. The dense repeated flowers cost too much across 25 squares. The last build thins the repeated locks. The gate remains on the east as required.
+The lamp on the outer jamb left the gifts in darkness. The fire alone hid the ship. One bracket now lights both from the split. The earlier bank plants floated forward of the wall. The corrected roots meet the paving and the ivy follows each step. The dense repeated flowers cost too much across 25 squares. The last build thins the repeated locks. The lower roots now have folded side branches with trapped litter, the silk hangs on a cord and cinders run down in small trains. The gate remains on the east as required.
 
-In the flooded hall, salt ribbons stood off the bracket and beads made a dotted waterline. The shared river stone now carries the wet band and the shelf has an eroded edge. The latest exposed grain still fans at the curved joints and the central dip is indistinct at a distance. Inspect the coping from the door as well as at arm’s length. Quick renders can obscure the flood line. Reread the current scores before deciding the next change.
+In the flooded hall, salt ribbons stood off the bracket and beads made a dotted waterline. The shared river stone now carries the wet band and the shelf has an eroded edge. Earlier trials stretched the grain near the turn and left a bright seam beside the dip. Inspect the coping from the door as well as at arm’s length. Quick renders can obscure the flood line. Reread the current scores before deciding the next change.
 
 ## 30 December 2026, after the change of builder
 
@@ -54,7 +55,6 @@ The first complete assembly is High doors. The three comparisons in cities/show-
 From the repository root, activate the environment printed by tools/codex_setup.sh. The following rebuild the first scene on its own in a fresh copy.
 
 ```sh
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street
@@ -79,7 +79,6 @@ The fifth assembly is Virtluush. Start on the reed path. Take the south gate, th
 Run these from the root after setup. For a single assembly pass its module name to rooms.py and thresholds.py. Keep the cumulative list for build.py to preserve the other models.
 
 ```sh
-python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine
 python cities/show-velothi/paint.py VsLeaf VsIvy VsBrine
 python cities/show-velothi/paint.py
 python cities/show-velothi/rooms.py street sea ash farm silk
@@ -109,6 +108,10 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint after the west bank test, 21:12 UTC
+## Checkpoint after the repaired bearing and split spring, 22:06 UTC
 
-The rebuilt east entrance and the revised salt grave are in the scores above. The last full build packed 537 models, 112 distant models and 34 texture files. The largest 25 squares on the mound cost 249,274 triangles. All 116 tests passed. The indoor walk is clear. The exterior walk reports 10 unsupported samples on ARGVsHornBeltC, one at (-246.5, -119.5, 9.3) in the walk frame. Check the bearing under the crown at the broken tower C before the next release. The handover check also reports 15 short studies. Keep the earlier export until these are resolved.
+The five-scene build measured 538 models, 112 far models, 34 texture files and 133,935,744 bytes. The busiest 25 squares contain 249,145 triangles, 14 joined draws, 13 sheets and three lights. The lamp gap passes again. All 119 tests passed. The walk across 5,995 exterior samples and all twelve rooms found zero faults. The shared walk still prints a runtime warning subtracting non-finite distances. Only the fifteen short studies prevent handover.
+
+The checker accepted 13 sheets but docs/cost.md allows 12 here. The source now shares the existing dark timber on all the roots, dropping the single use of VsPlank at Dralas. The last BarredHall reading is from the separate hall build with the new inner ledge and salt crust. Run the full build again to renew the draft costs and model bounds for these latest changes before export. Reread the changed root group at the next exterior reading.
+
+BarredHall reached 95.25 in the squares but only 94 whole. Look closely at the dark rectangular masonry seen beyond the breach and the pale deposits on the trim. Ash Street still lacks fine powder and irregular breaks. The broad straps and basket of the fire get lost in shade. Keep the two approved High Doors rooms. Remain on these two active studies before taking the changes to the rest.

@@ -34,7 +34,17 @@ def brazier():
     for z,r in ((.592,.403),(.734,.441)):
         craft.turned(m,(0,0,z),Z,[(-.024,r-.024),(-.016,r),(.009,r+.006),
                      (.018,r),(.021,r-.034),(-.014,r-.041),(-.024,r-.024)],
-                     BRZ,"strap",32,(2.12,1.82,1.21),cap=False)
+                     BRZ,"strap",24,(2.12,1.82,1.21),cap=False)
+    # A polished fillet traces the upper roll. The patina darkens in
+    # its hollows, exposing the scallops against the glow of the coals.
+    angle=np.linspace(0.,math.tau,85)
+    a=angle[:,None]
+    d=np.array([.438,.451,.453,.437])
+    h=.737+.011*np.cos(a*12)+np.array([-.009,-.006,.005,.009])
+    rim=np.stack([d*np.cos(a),d*np.sin(a),h],2)
+    uv=np.stack(np.broadcast_arrays(a*.74,BRZ.v("worn",np.array([.11,.30,.68,.88]))),2)
+    tone=np.array([[.46,.77,.51],[2.33,1.88,1.19],[2.67,2.32,1.43],[.61,1.44,1.03]])
+    m.grid(METAL,rim,uv,np.broadcast_to(tone,rim.shape),back=True)
     rng=np.random.default_rng(377)
     for j in range(12):
         a=j*math.tau/12
@@ -44,8 +54,11 @@ def brazier():
         # through to the other side of the basket.
         for sign in (-1,1):
             strand=[n*r+sign*tangent*x+Z*z for z,r,x in
-                    ((.593,.394,.001),(.637,.406,.062),(.681,.411,.058),(.735,.423,.002))]
-            tube(m,METAL,strand,[.017,.023,.017,.013],6,(1.83,1.68,.93))
+                    ((.593,.394,.001),(.630,.416,.067),(.682,.429,.054),(.735,.423,.002))]
+            start=len(m.parts[METAL])
+            tube(m,METAL,strand,[.017,.023,.017,.013],5,(2.19,2.09,1.14))
+            for _,tex,_,_ in m.parts[METAL][start:]:
+                tex[...,1]=BRZ.v("worn",.14+tex[...,1]*.61)
         spot=n*.403+Z*.592
         craft.turned(m,spot,n,[(-.021,.034),(.009,.042),(.029,.033),(.04,.011)],
                      BRZ,"plate",7,(2.11,1.73,.94))
@@ -91,31 +104,48 @@ def sill():
         u=np.linspace(0,math.tau,25)[:,None]
         r=np.array([.024,.071,.101,.127,.146,.153])[None,:]
         d=np.array([.055,.038,.024,.041,.022,-.013])[None,:]
-        p=c+np.stack([np.cos(u)*r,-d-.009*np.cos(9*u+15*r),
-                      np.sin(u)*r],2)
+        # The broader blocks take a longer whorl. Leave the crest
+        # polished and recess the grooves, wearing back one petal.
+        whorl=np.cos((7+i%3)*u+17*r)
+        loss=np.maximum(0.,np.cos(u-1.7*i))**20
+        profile=r*(1+.053*whorl-.128*loss)
+        p=c+np.stack([np.cos(u)*profile*(b-a)*1.82,
+                      -d-.021*whorl+.017*loss,np.sin(u)*profile],2)
         uv=np.stack(np.broadcast_arrays(u*.25,row("plain",.06+5.8*r)),2)
         tone=np.array([.77,1.,.64,1.2,.76,.56])[None,:,None]*[.87,.92,.78]
-        m.grid(TRIM,p,uv,np.broadcast_to(tone,p.shape),False)
+        m.grid(TRIM,p,uv,tone*(1.16+.33*whorl)[...,None],False)
         craft.turned(m,c,(0,-1,0),[(-.013,.04),(.056,.034),(.063,.021)],
                      BRZ,"plate",8,(1.69,1.45,.83))
     # The ragged edge is pecked away at joints. Keep the carved band
     # below the turn of the apron visible between strands of growth.
     for i,(a,b) in enumerate(zip(edges,edges[1:])):
-        t=np.linspace(0,1,31)
-        x=a+.004+(b-a-.008)*t
-        loss=rng.uniform(.003,.014,len(t))+.046*np.exp(-((t-rng.random())/.103)**2)
-        y=np.array([-.602,-.643,-.649,-.647,-.641,-.608])[:,None]+loss
-        z=np.array([.604,.632,.643,.675,.69,.716])[:,None]+loss*.55
+        t=np.linspace(0,1,34)
+        x=a+.005+(b-a-.01)*t
+        wear=.012*np.sin(11*t+i)+rng.uniform(.001,.022,len(t))
+        for _ in range(4):
+            q=(t-rng.random())/rng.uniform(.028,.155)
+            wear+=rng.uniform(.019,.053)*np.exp(-q*q)
+        wear+=.035*np.exp(-(np.minimum(t,1.-t)/.064)**2)
+        wear=np.clip(wear,0,.103)
+        # The top edge winds around the stones without raising the
+        # level where the loose fruit stands. The roughest hollows expose
+        # the original band, particularly at the ends of the wet sill.
+        y=np.array([-.591,-.659,-.693,-.701,-.678,-.664,-.614])[:,None]
+        y=y+wear*np.array([.17,.36,.51,.83,.73,.45,.31])[:,None]
+        z=np.array([.593,.618,.656,.748,.792,.808,.817])[:,None]
+        z=z-wear*np.array([.04,.05,.18,.32,.49,.37,.14])[:,None]
         p=np.stack(np.broadcast_arrays(x,y,z),2)
-        uv=np.stack([p[...,0]*.5,row("plain",.92-(p[...,2]-.6)*5.41)],2)
-        tint=np.array([.54,.86,1.38,.91,.72,.54])[:,None,None]*[.82,.91,.59]
-        m.grid(TRIM,p,uv,np.broadcast_to(tint,p.shape))
-    for i,x in enumerate(edges[1:-1]):
-        m.add(green.fringe(.67,.36+.112*i,68+i),(x,-.617,.759))
-        for j in range(4):
-            green._runner(m,np.array([x+rng.uniform(-.125,.125),-.595,.738]),
-                          rng.uniform(-.16,.16),rng.uniform(.089,.187),
-                          rng.uniform(.18,.68),rng)
+        uv=np.stack([p[...,0]*.52,row("plain",.93-(p[...,2]-.58)*3.65)],2)
+        tint=np.array([.44,.73,1.16,.91,1.54,1.26,.81])[:,None,None]*[.89,.94,.74]
+        stain=np.clip(.82+6.*wear+.21*np.sin(t*24+i),.65,1.43)
+        m.grid(TRIM,p,uv,tint*stain[None,:,None])
+    # Growth is heavy where the wet end meets the broken cheek. Leave
+    # the face near the fire bare between the worn stones.
+    for x,w,drop in ((-1.18,.82,.62),(-.88,.43,.24),(.46,.31,.21),(1.21,.56,.4)):
+        m.add(green.fringe(w,drop,int(100+25*x)),(x,-.664,.729))
+    for x in (-1.37,-1.18,-1.06,-.87,-.44,.46,1.12):
+        green._runner(m,np.array([x,-.65,.707]),rng.uniform(-.18,.19),
+                      rng.uniform(.098,.19),rng.uniform(.23,.69),rng)
     return m
 
 
@@ -132,13 +162,34 @@ def garland():
         for j in range(5):
             _leaf(m,rng,p,rng.uniform(-1.1,1.1),
                   rng.uniform(.19,.38),rng.uniform(.91,1.85))
-        for j in range(3):
+        for j in range(3 if sign<0 else 2):
             t=np.linspace(0,1,13)
             x=sign*(1.36-.17*j-.28*np.sin(t*2.3+j)+.077*np.sin(9*t+j))
-            y=-.51-.19*(1.-np.exp(-22*t))-.033*np.sin(8*t+j)
+            y=-.54-.212*(1.-np.exp(-22*t))-.033*np.sin(8*t+j)
             z=.803+.072*np.sin(7*t)-t**1.5*rng.uniform(.27,.61)
             stem=np.stack([x,y,z],1)
             tube(m,ROPE.mat,stem,.012-.008*t,4,col=(.57,.81,.21))
+            if j==1 and sign<0:
+                _spike(m,rng,stem[6],.52)
+            # Tiny flower heads turn out towards the road at different
+            # heights. Each cupped petal has a fold down its centre.
+            for k in ((6,10) if j==0 else (9,)):
+                origin=stem[k]
+                out=np.array([.0,-1.,.0])
+                for i in range(5):
+                    a=i*math.tau/5+rng.uniform(-.23,.23)
+                    d=np.array([math.cos(a),0.,math.sin(a)])
+                    across=np.cross(out,d)
+                    length=rng.uniform(.049,.081)
+                    axis=origin+length*np.array([0,.56,1.])[:,None]*d
+                    axis+=np.array([0,.034,.041])[:,None]*out
+                    wing=length*np.array([.038,.32,.18])[:,None]
+                    petal=np.stack([axis-wing*across,axis+.41*wing*out,axis+wing*across],1)
+                    uv=np.stack(np.broadcast_arrays(np.array([.3,.33,.38])[:,None],[.21,.24,.28]),2)
+                    colour=np.array([[1.14,.074,.035],[2.23,.39,.09],[1.54,.124,.073]])
+                    m.grid(ASH,petal,uv,np.broadcast_to(colour,petal.shape),back=True)
+                craft.turned(m,origin,out,[(.0,.014),(.032,.019),(.041,.008)],
+                             BRZ,"plate",6,col=(2.3,1.47,.51))
             for k in range(2,12):
                 _leaf(m,rng,stem[k],(-1)**k*rng.uniform(.76,1.47),
                       rng.uniform(.065,.156),rng.uniform(-.61,.24),False)

@@ -212,6 +212,11 @@ def curtain(r=7., h=6., seed=14):
                        (7.44+a,-.38+i*.045,z,.063),(7.72,-a,z-.53,.044),
                        (7.63,-a-.03,-.43,.027),(7.31,-a,-1.13,.018)])
         _limb(m,rng,path*[r/7,r/7,h/6,1],5,2)
+    # Sunburn along the exposed ropes. Keep the same beam sheet as
+    # the shaded roots and let the grain follow the original turn.
+    for i in (0,2,4,6):
+        p,uv,c,n=m.parts[DARK.mat][i]
+        m.parts[DARK.mat][i]=(p,uv,c*[1.37,1.63,1.74],n)
     return m
 
 

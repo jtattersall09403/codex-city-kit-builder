@@ -15,7 +15,7 @@ import vs_root
 def _leaf(m, rng, base, a, length, lift, broad=True):
     front = np.array([math.sin(a), -math.cos(a), 0.])
     cross = np.array([math.cos(a), math.sin(a), 0.])
-    t = np.linspace(0., 1., 8 if broad else 5)[:, None]
+    t = np.linspace(0., 1., 7 if broad else 5)[:, None]
     spread = rng.uniform(.245,.341)
     twist = rng.uniform(-.49,.49)
     t0 = rng.uniform(.46,.86)
@@ -35,7 +35,7 @@ def _leaf(m, rng, base, a, length, lift, broad=True):
     c = colour*(.59+.62*np.sin(.35+2.53*t[:,None]))*(1.17-.36*abs(v))
     m.grid(LEAF,p,uv,c,back=True)
     if broad:
-        strand.wand(m,axis+.001*up,[.006,.004,.0011],ROPE,'bark',4,(.79,.98,.32))
+        strand.wand(m,axis+.001*up,[.004,.003,.0009],ROPE,'bark',4,(.69,.78,.24))
 
 
 def _spike(m,rng,base,scale):

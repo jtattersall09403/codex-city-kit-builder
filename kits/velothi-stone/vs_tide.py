@@ -116,29 +116,53 @@ def coping(m, mid, r, lip, R, count=24):
     step=math.tau/count
     for level,(dz,inner) in enumerate(((.546,-.087),(.673,-.138))):
         for j in range(count):
-            t=np.linspace(0.,1.,12)
+            # Concentrate cuts at the joints and at the outlet of the
+            # staggered seam above. Keep the same twelve wear samples.
+            t=np.r_[0.,.032,.071,np.linspace(.14,.86,6),.929,.968,1.]
+            if level:
+                t=np.sort(np.r_[t,.105,.50,.54,.895])
             angles=(j+t+.47*level)*step
             d=np.c_[np.cos(angles),np.sin(angles),0*t]
-            hollow=np.exp(-((angles-1.5*math.pi)/.26)**2)
-            z=lip*dz-.049*hollow*level
+            hollow=np.exp(-((angles-1.5*math.pi)/.362)**4)
+            z=lip*dz-.091*hollow*level
+            wear=np.interp(t,np.linspace(0.,1.,12),[R.uniform(-.004,.004) for _ in range(12)])
             edge=.004*np.sin(41*angles)+.003*np.sin(18*angles)
-            edge+=np.sin(math.pi*t)*np.array([R.uniform(-.004,.004) for _ in t])
-            edge[[0,-1]]-=.021
-            rad=inner-edge*.55
+            seam=np.exp(-(np.minimum(t,1-t)/.048)**2)
+            edge+=np.sin(math.pi*t)*wear-.028*seam
+            rad=inner-edge*.62
             section=[(inner+.016,z-.189),(rad,z-.155),(rad-.003,z-.075+edge),
                      (rad,z-.005+edge),(rad+.007,z+.011+edge),
-                     (rad+.027,z+.022+edge),(.113,z+.022+edge),(.113,z-.189)]
+                     (rad+.027,z+.022+edge)]
+            if level:
+                section.append((rad+.078,z+.026+edge))
+            section.extend([(.113,z+.022+edge),(.113,z-.189)])
             P=np.stack([mid+d*(r+np.asarray(x)[...,None])+Z*np.asarray(y)[...,None]
                         for x,y in section],1)
-            uv=np.stack(np.broadcast_arrays((angles*3/math.tau)[:,None],
-                         .25+(P[...,2]-.43)*.5+np.array([0,0,0,0,0,.004,.129,.23])),2)
             tone=np.full((len(t),len(section)),R.uniform(.92,1.21))
-            tone[[0,-1]]*=.21
-            # Return along the inner shelf at the same texel scale.
+            col=_efflorescence(P,mid,tone,lip)
+            # Water carries lime along one broken shoulder of a joint,
+            # then over the arris. Shorter runs dry above the tide.
+            run=np.zeros_like(tone)
+            for k in ([2,-3,8] if level else [2,-3]):
+                phase=angles[k]*17+level
+                band=np.exp(-((t-t[k])/.029)**2)
+                reach=.079+.066*math.sin(phase)
+                stain=np.clip((P[:, :, 2]-mid[2]-z[:,None]+reach)/.055,0,1)
+                run+=band[:,None]*stain*(.54+.44*math.cos(phase*3))
+            run[:,[0,-2,-1]]=0
+            run[[0,-1]]=0
+            # Deposit on the same skin so the trails follow the turn.
+            across,along=np.gradient(P,axis=(0,1))
+            P+=unit(np.cross(along,across))*(.006*run[...,None])
+            col=(col*.76+run[...,None]*[1.63,1.78,1.59])*(1-.91*seam[:,None,None])
+            # Unroll the return and both steep sides of the joint.
             lengths=np.linalg.norm(np.diff(P,axis=1),axis=-1)
-            uv[:,4:,1]=uv[:,3:4,1]+np.cumsum(lengths[:,3:],axis=1)*.56
-            uv[:,:,0]+=level*.17
-            m.grid(BRINE,P,uv,_efflorescence(P,mid,tone,lip))
+            along=np.linalg.norm(np.diff(P,axis=0),axis=-1)
+            uv=np.empty((*P.shape[:2],2))
+            uv[...,0]=angles[0]*3/math.tau+level*.17+.53*np.r_[0,np.median(along,axis=1).cumsum()][:,None]
+            uv[:,0,1]=.25+(P[:,0,2]-.43)*.5
+            uv[:,1:,1]=uv[:,:1,1]+np.cumsum(lengths,axis=1)*.53
+            m.grid(BRINE,P,uv,col)
 
     # The joints share their low point. Vary the amount of surviving
     # shoulder behind each one without displacing its neighbour.
@@ -147,25 +171,33 @@ def coping(m, mid, r, lip, R, count=24):
         angles=(i+t)*step
         d=np.c_[np.cos(angles),np.sin(angles),0*t]
         slump=np.clip(.54+.65*d[:,1],0,1)
-        saddle=np.exp(-((angles-1.5*math.pi)/.339)**2)
-        bed=(.858+.084*slump-.152*saddle)*lip
+        # Two front slabs have slipped into the quag. Keep their
+        # shoulders while the broad centre settles almost to the tide.
+        offset=angles-1.5*math.pi
+        saddle=np.exp(-abs(offset/.358)**3)
+        wing=np.exp(-((abs(offset)-.476)/.148)**2)
+        bed=(.861+.077*slump-.202*saddle+.039*wing)*lip
         bed+=.009*np.sin(11*angles)+.006*np.sin(29*angles)
         arch=(1-np.abs(2*t-1)**R.uniform(2.,4.))*(1-.93*saddle)
         top=bed+arch*(R.uniform(.012,.042)+slump*R.uniform(.005,.024))
         seam=np.exp(-(np.minimum(t,1-t)/.046)**2)
         top-=.016*seam*(1-.76*saddle)
-        top=np.clip(top,lip*.652+.036,lip+.021)
+        top=np.clip(top,lip*.572+.034,lip+.021)
         dr=.004*np.sin(15*angles)+.007*np.cos(6*angles)-.014*seam
-        low=lip*.608+0*t
+        low=lip*(.608-.074*saddle)
         section=[(-.012,0*t-.04),(-.012,top-.107),(-.013,top-.076),
                  (-.011,top-.054),(-.006,top-.041),(.013,top-.017),
                  (.046,top),(.097,top-.001),(.137,top-.002),(.205,top-.008),
-                 (.23,top-.021),(.248,top-.043),(.258,np.maximum(low+.036,top-.072))]
+                 (.23,top-.021),(.248,top-.043),(.258,np.maximum(low+.014,top-.072))]
         for q in np.linspace(.14,1.,6):
             section.append((.258+.012*q,(1-q)*section[12][1]+q*low))
-        section.extend([(.271,0*t+lip*dz) for dz in (.59,.575,.561,.54,.51)])
+        section.extend([(.271,low-lip*dz) for dz in (.018,.033,.047,.068,.098)])
         section.append((.264,0*t-.04))
         P=np.stack([mid+d*(r+x+dr)[:,None]+Z*y[:,None] for x,y in section],1)
+        # The outer shoulder is abraded at the point where people
+        # lower a bucket. Each edge rolls down separately to the joint.
+        hollow=.047*saddle*(.75+.24*np.cos(21*offset))
+        P[:,5:12,2]-=hollow[:,None]*[.19,.32,.41,.55,.68,.55,.21]
         for k in range(2,14):
             for l in range(1,len(P)-1):
                 chip=R.uniform(.001,.003) if R.random()>.09 else R.uniform(.004,.009)
@@ -182,23 +214,37 @@ def coping(m, mid, r, lip, R, count=24):
             for k in range(max(band-2,2),min(band+3,13)):
                 q=depth*np.exp(-((k-band)/1.58)**2)
                 P[:,k]+=q[:,None]*((.83 if band<7 else -.81)*d-Z*.63)
-        u=angles*4/math.tau
-        v=np.cumsum(np.linalg.norm(np.diff(P,axis=1,prepend=P[:,:1]),axis=2),axis=1)*.61
-        # Lay the tide on the actual water elevation in every course.
-        # Return over the crown, keeping horizontal ledges in the grain.
-        height=.25+(P[...,2]-.43)*.5
-        # One unrolled profile per course. Integrating each chisel mark
-        # separately would drag the grain sideways at a deep pit.
-        run=np.median(v[:,12:13]-v[:,:12],axis=0)
-        height[:,:12]=np.median(height[:,12])+run
-        offset=height[:,12]-np.median(height[:,12])
-        height[:,:12]+=offset[:,None]*np.linspace(.28,.95,12)
-        uv=np.stack(np.broadcast_arrays(u[:,None],height),2)
+        uv=np.zeros((*P.shape[:2],2))
         tone=np.interp(np.arange(len(section)),[0,2,6,9,13,17,22,24],
                        [.49,.97,1.18,1.14,.96,1.,.86,.41])
         tint=tone[None,:]*(1-.81*seam[:,None])
         col=_efflorescence(P,mid,tint*R.uniform(1.28,1.51),lip)
-        m.grid(BRINE,P,uv,col*.79)
+        col[:,4:11]*=np.array([.68,.85,1.11,.98,.85,1.01,.79])[None,:,None]
+        col*=np.array([.87,.96,1.08])
+        # Unroll the whole shoulder from the wet side, preserving
+        # the water level along the outside. A common length for each
+        # course avoids dragged grain where the stones have slumped.
+        run=np.linalg.norm(np.diff(P,axis=1),axis=2)
+        length=np.r_[0,np.median(run,axis=0).cumsum()]
+        uv[...,0]=(.317*i)%1+.56*step*(t[:,None]-.5)
+        uv[...,1]=.25+.5*(low[:,None]-.43+length[18]-length)
+        uv[:,12:,1]=.25+.5*(P[:,12:,2]-.43)
+        uv[:,:12,1]+=.5*(P[:,12,2]-low-length[18]+length[12])[:,None]
+        piece=Mesh()
+        piece.grid(BRINE,P,uv,col*.75)
+        p,uv,c,n=piece.parts[BRINE][0]
+        # If an exceptionally steep chip runs edge-on to the sheet,
+        # hinge its patch about its centre on the broadest local plane.
+        cross=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
+        small=np.abs(np.linalg.det(uv[:,1:]-uv[:,:1]))<.1442*np.linalg.norm(cross,axis=1)
+        plane=np.argmax(np.abs(cross),axis=1)
+        for k in range(3):
+            mask=small & (plane==k)
+            if not mask.any():
+                continue
+            q=p[mask][:,:,[1 if k==0 else 0,1 if k==2 else 2]]
+            uv[mask]=uv[mask].mean(axis=1,keepdims=True)+.5*(q-q.mean(axis=1,keepdims=True))
+        m.tris(BRINE,p,uv,c,n)
         m.hull(np.vstack([P[0],P[len(t)//2],P[-1]]))
 
 
@@ -366,37 +412,94 @@ def _garland(m, seat, side, seed):
 
 
 def _salt_shelf(m,f,seed):
-    """Lichen-like lime crystals bedded in the lip and each corbel end."""
+    """Broken fans of salt curl under the corbels and over the shelf lip."""
     rng=np.random.default_rng(seed)
     banks=[]
     grains=[]
-    for j,at in enumerate((.53,2.47,rng.uniform(.94,2.06))):
-        if j==2 and seed%3==0:
-            continue
-        mid=at+rng.uniform(-.044,.044)
-        # A spreading colony at the lettering and smaller wet spots below.
-        # The lettering has a chamfer. The supports expose their end grain.
-        for k in range(4 if j<2 else 1):
-            level=1.12-.195*(k-1)
-            centre=1.33 if not k else level
-            depth=.6635 if not k else .54-.161*(k-1)
-            width=.14 if not k else .113-.03*(k-1)
-            half=.088 if not k else .095
-            origin=mid if not k else at
-            drift=rng.uniform(-.5,.5)
-            for i in range(8 if not k else 4):
-                t=rng.random()
-                x=origin+width*(drift+t*rng.uniform(-.73,.73))*.72
-                z=centre+half*(.62-1.24*t)
-                r=rng.uniform(.016,.036) if not k else rng.uniform(.011,.025)
-                banks.append((x,z,depth,r))
-                for _ in range(5):
-                    a=rng.uniform(0,math.tau)
-                    reach=r*rng.uniform(.58,1.69)
-                    u=x+math.cos(a)*reach
-                    v=z+math.sin(a)*reach
-                    if abs(u-origin)<width and abs(v-centre)<half-.011:
-                        grains.append((u,v,depth,rng.uniform(.004,.012)))
+
+    def patch(section,axis,width,cols,fold,flakes,limit=None):
+        # Unroll the corner. Each wet pocket feeds several lobes of
+        # unequal length. Low spots sink back through the host surface.
+        path=np.asarray(section)
+        step=np.diff(path,axis=0)
+        span=np.linalg.norm(step,axis=1)
+        normal=step[:,::-1]*[-1,1]/span[:,None]
+        outer=np.vstack([normal[0],normal])+np.vstack([normal,normal[-1]])
+        outer*=2/(outer*outer).sum(1)[:,None]
+        n=len(path)
+        y=np.arange(n)[:,None]-fold
+        v=np.arange(cols)+rng.uniform(-.25,.25,(n,cols))
+        v[:,0]=0
+        v[:,-1]=cols-1
+        t=2*v/(cols-1)-1
+        u=axis+width*t
+        if limit is not None:
+            # The last 31 mm of the underside is chamfered at both sides.
+            centre,half=limit
+            safe=half-.004-np.clip(.031-(path[:,1]-path[fold,1]),0,.031)
+            u=centre+(u-centre)*safe[:,None]/half
+        drift=rng.uniform(-.08,.08)
+        mass=.88*np.exp(-(.96*t)**2-(y/rng.uniform(1.3,2.6))**2)
+        direction=np.sign(y.mean())
+        for x in rng.uniform(-.76,.76,3):
+            length=rng.uniform(1.6,6.7)
+            arm=x+drift*y+.09*np.sin(y+rng.random()*6)
+            mass+=rng.uniform(.61,1.23)*np.exp(-((t-arm)/rng.uniform(.16,.38))**2
+                                             -((y-direction*length*.35)/length)**2)
+        salt=np.clip((mass+rng.uniform(-.39,.38,t.shape)-.38)*.84,0,1)
+        salt[[0,-1]]=0
+        salt[:,[0,-1]]=0
+        rise=-.002+salt*rng.uniform(.006,.015,t.shape)
+        pos=path[:,None,:]+outer[:,None,:]*rise[:,:,None]
+        # Break up straight rows on the face without moving the folds.
+        straight=np.flatnonzero(np.all(normal[:-1]==normal[1:],axis=1))+1
+        travel=np.minimum(span[straight-1],span[straight])
+        jog=rng.uniform(-.17,.17,(len(straight),cols))*travel[:,None]
+        pos[straight]+=jog[...,None]*(step[straight]/span[straight,None])[:,None,:]
+        distance=np.broadcast_to(np.r_[0,np.cumsum(span)][:,None],u.shape).copy()
+        distance[straight]+=jog
+        uv=np.stack([u,-distance],2)*2.4
+        colour=[.21,.24,.17]+(salt*rng.uniform(.39,1.08,t.shape))[...,None]*[.86,.89,.72]
+        m.grid(ASH,f.at(u,pos[:,:,1],pos[:,:,0]),uv,colour,back=True)
+
+        # Scatter small nodules on the exposed face beside the thicker
+        # banks. Keep the skirts away from the cut corners.
+        front=np.flatnonzero(path[:,0]==path[:,0].max())
+        faces=front[(path[front,1]<path[front[0],1]-.028) &
+                    (path[front,1]>path[front[-1],1]+.028)]
+        for i in rng.choice(faces,flakes,replace=False):
+            d,z=path[i]
+            x=rng.choice(u[i,1:-1])
+            if limit is not None:
+                clearance=half-.059
+                x=np.clip(x,centre-clearance,centre+clearance)
+            r=rng.uniform(.008,.019)
+            banks.append((x,z,d,r))
+            for _ in range(2):
+                grains.append((x+rng.uniform(-.018,.018),z+rng.uniform(-.009,.009),
+                               d,rng.uniform(.003,.009)))
+
+    for at in (.53,2.47):
+        for i in range(3):
+            d=.54-.161*i
+            z=1.013-.195*i
+            half=.149-.03*i
+            section=[(d,z+h) for h in (.19,.155,.116,.083,.055,.031,.014,0)]
+            section.extend([(d-.018,z),(d-.049,z),(d-.086,z)])
+            # Shift the wettest part from one side to the other independently
+            # on each block. Leave a dry shoulder on the opposite side.
+            width=half*rng.uniform(.46,.83)
+            axis=at+rng.choice([-1,1])*(half-width)*.88
+            patch(section,axis,width,10,7,3,(at,half))
+
+    lip=[(.595,1.44),(.62,1.44),(.6415,1.44),(.6635,1.418),
+         (.6635,1.398),(.6635,1.373),(.6635,1.343),(.6635,1.302),
+         (.6635,1.242),(.6415,1.22)]
+    for at in np.linspace(.5,2.5,7)+rng.uniform(-.054,.054,7):
+        patch(lip,at,rng.uniform(.052,.139),6,3,2)
+    foot=[(.109,z) for z in (.499,.478,.451,.42,.39,.36,.34,.333)]
+    for at in rng.uniform(.48,2.52,4):
+        patch(foot,at,rng.uniform(.061,.147),6,5,1)
 
     # Sink the perimeter of every flake below its own plane. Irregular
     # shoulders retain the ochre of the stone under the chalky centre.
@@ -435,7 +538,10 @@ def _side(m,w,side,seed,split):
         # The spring has split away along the north edge of this opening.
         z = np.linspace(.22,3.375,19)
         y = np.array([R.uniform(.076,.158) for v in z])
-        q = np.vstack([np.c_[y,z][::-1],np.c_[y+R.uniform(.092,.13),z]])
+        rise=np.clip((z-2.76)/.615,0.,1.)**1.87
+        y+=rise*.52
+        width=R.uniform(.092,.13)+rise*.274
+        q = np.vstack([np.c_[y,z][::-1],np.c_[y+width,z]])
         holes.append(q)
         parts.opening(m,f,q,.64,WALL,backmat=LAMP,inner=.73)
     faced(m,f,WALL,holes=holes,cuts=(.45,1.28,2.74),tint=H.low)
@@ -536,7 +642,7 @@ def _side(m,w,side,seed,split):
     m.solid(seat+.156*Z,(.41,.41,.312))
 
 
-def bay(w=7.4,seed=1,floor=True,split=False):
+def bay(w=7.4,seed=1,floor=True,split=False,broken_pier=False):
     """A matched pair of lord's vaults. Break the east spring on the sea side."""
     m = Mesh()
     for side in (-1,1):
@@ -548,14 +654,14 @@ def bay(w=7.4,seed=1,floor=True,split=False):
     for i,(a,b) in enumerate(zip(p,p[1:])):
         A,B = [np.array([x,0,z]) for x,z in (a,b)]
         Y = np.array([0.,1.,0.])
-        hole = i in (len(p)-4,len(p)-5) and split
+        hole = i>=len(p)-5 and split
         for lo,hi in ([(0,1.84),(2.46,3.)] if hole else [(0,3.)]):
             m.quad(WALL,A+lo*Y,A+hi*Y,B+hi*Y,B+lo*Y,col=.78)
         if hole:
             edge = [A+1.84*Y,A+2.46*Y,B+2.46*Y,B+1.84*Y]
             back = edge+np.array([.51,0,.4])
             for j in range(4):
-                if (j==2 and i==len(p)-5) or (j==0 and i==len(p)-4):
+                if (j==3 and i<len(p)-2) or (j==1 and i>len(p)-5):
                     continue
                 m.quad(WALL,edge[j-1],edge[j],back[j],back[j-1])
             m.quad(WALL,*back,col=(.72,1.73,2.4))
@@ -569,9 +675,24 @@ def bay(w=7.4,seed=1,floor=True,split=False):
         if not y:
             for side in (-1,1):
                 x = side*(w/2-.065)
-                craft.member(m,(x,y,0),(x,y,H.SPRING+.04),.22,.206,M.STONE,"rib",up=(side,0,0))
+                # The fracture crosses the joint between vault bays.
+                # The following rib has lost its upper flutes. The
+                # exposed backing stones carry it down to the stump.
+                snapped=broken_pier and side>0
+                tip=2.415 if snapped else H.SPRING+.04
+                craft.member(m,(x,y,0),(x,y,tip),.22,.206,M.STONE,"rib",up=(side,0,0))
+                if snapped:
+                    from vs_stock import block
+                    rng=rand(("broken pier",seed))
+                    for k,(z,height) in enumerate(((2.375,.285),(2.625,.19),
+                                                   (2.779,.361),(3.109,.316))):
+                        width=rng.uniform(.276,.396)
+                        block(m,(x+.071,rng.uniform(-.082,.011),z),
+                              (width,.31+.058*k,height),rng,mat=BRINE,
+                              tilt=rng.uniform(-.139,.139),yaw=rng.uniform(-.19,.19),
+                              col=rng.uniform(.42,.67),solid=False)
                 m.solid((x,y,1.7),(.21,.22,3.4))
-                for z in (.37,3.255):
+                for z in ((.37,) if snapped else (.37,3.255)):
                     m.box(WALL,(x,y,z-.14),(.31,.41,.29))
                 crust(m,np.c_[x-side*.152+np.zeros(12),np.linspace(-.19,.19,12),.46+np.zeros(12)],
                       np.array([-side,0,0]),rand((seed,side)))
@@ -673,9 +794,9 @@ def broken_spring(w=7.4,seed=701):
             rings.append(p+(q-p)*t+.5*scale*(v[:,:1]*w*x+v[:,1:]*h*y))
         u=np.array([0.,.16,.75,1.])*math.dist(p,q)
         uv=np.stack(np.broadcast_arrays(u[:,None],a[None]*(w+h)*.25),2)
-        m.grid(WALL,rings,uv,R.uniform(.75,1.18))
+        m.grid(BRINE,rings,uv*.52,R.uniform(.75,1.18))
         for ring in (rings[0][-2::-1],rings[-1][:-1]):
-            m.poly(WALL,ring,None,R.uniform(.61,.99))
+            m.poly(BRINE,ring,None,R.uniform(.61,.99))
 
     # The staggered returns continue along the courses above and below
     # the breach. Each torn stone is closed on its underside as well.
@@ -702,19 +823,19 @@ def broken_spring(w=7.4,seed=701):
                         c=at(R.uniform(lo,hi))+n*d*.36+Y*(y-side*.112)
                         spall(c-.051*Y,c+.052*Y+R.uniform(-.043,.063)*n,
                               R.uniform(.074,.142),R.uniform(.062,.139))
-    # A slanting shear continues through the spring down to the haunch.
-    # Lay both lips along the shell profile, rather than across its chord.
-    for y,drift in ((2.04,-.27),(2.31,.303)):
-        path=[]
-        for j in range(7):
-            u=j/6
-            z=3.74-.921*u
-            x=np.interp(z,points[::-1,1],points[::-1,0])
-            path.append([x-.029,y+u*drift+R.uniform(-.092,.094),z])
-        for j,p in enumerate(np.array(path)[1:-1]):
-            start=p+[.105,.034,.041]
-            end=p+[-R.uniform(.05,.16),R.uniform(-.09,.093),-.066]
-            spall(start,end,R.uniform(.068,.18),R.uniform(.071,.184))
-        tube(m,WALL,path,np.linspace(.036,.011,len(path)),6,.19)
-        tube(m,WALL,np.array(path)+Y*.042,np.linspace(.055,.009,len(path)),6,1.13)
+    # Stagger the through stones over the torn backing. Expose one
+    # end grain on the skew, then dress the next along the reveal.
+    for k,(z,y,reach) in enumerate(((2.534,2.958,.19),(2.746,2.89,.241),
+                                    (2.895,2.83,.152),(3.191,2.684,.288),
+                                    (3.347,2.799,.215))):
+        spall(np.array([w/2+.286,y+.123,z+.065]),
+              np.array([w/2-reach,y-.069,z-.031]),R.uniform(.237,.377),R.uniform(.246,.446))
+        for j in range(3):
+            lip=np.array([w/2-reach+.047,y-.14,z+.086-.068*j])
+            spall(lip+[.246,.118,.031],lip+[R.uniform(-.081,.012),-.04,.007],
+                  R.uniform(.054,.134),R.uniform(.091,.193))
+    for a,b in zip(points[-3:],points[-2:]):
+        for y in (1.82,2.52):
+            spall(np.array([a[0]+.057,y,a[1]+.064]),
+                  np.array([b[0]-.063,y+.04,b[1]-.074]),.31,.326)
     return m
