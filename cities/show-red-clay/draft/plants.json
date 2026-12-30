@@ -36675,9 +36675,9 @@
  {
   "kind": "fern",
   "at": [
-   -436.8,
-   14243.6,
-   4.9
+   -253.4,
+   13815.2,
+   9.8
   ],
   "tall": 0.65,
   "turn": 6.028,
@@ -36688,9 +36688,9 @@
  {
   "kind": "fern",
   "at": [
-   -253.4,
-   13815.2,
-   9.8
+   81.9,
+   13810.3,
+   5.6
   ],
   "tall": 0.83,
   "turn": 5.209,
@@ -36701,9 +36701,9 @@
  {
   "kind": "fern",
   "at": [
-   -205.1,
-   14212.1,
-   4.2
+   410.2,
+   13828.5,
+   5.6
   ],
   "tall": 0.65,
   "turn": 6.249,
@@ -36714,9 +36714,9 @@
  {
   "kind": "fern",
   "at": [
-   81.9,
-   13810.3,
-   5.6
+   344.4,
+   14241.5,
+   9.8
   ],
   "tall": 0.73,
   "turn": 0.496,
@@ -36727,9 +36727,9 @@
  {
   "kind": "fern",
   "at": [
-   74.9,
-   14194.6,
-   8.4
+   713.3,
+   13940.5,
+   7.7
   ],
   "tall": 0.72,
   "turn": 3.742,
@@ -36740,52 +36740,13 @@
  {
   "kind": "fern",
   "at": [
-   410.2,
-   13828.5,
+   610.4,
+   14275.1,
    5.6
   ],
   "tall": 0.95,
   "turn": 4.673,
   "id": "lakewall-795",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "fern",
-  "at": [
-   344.4,
-   14241.5,
-   9.8
-  ],
-  "tall": 0.71,
-  "turn": 5.062,
-  "id": "lakewall-796",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "fern",
-  "at": [
-   713.3,
-   13940.5,
-   7.7
-  ],
-  "tall": 0.96,
-  "turn": 4.56,
-  "id": "lakewall-797",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "fern",
-  "at": [
-   610.4,
-   14275.1,
-   5.6
-  ],
-  "tall": 0.84,
-  "turn": 5.073,
-  "id": "lakewall-798",
   "scene": "lakewall",
   "setting": false
  },
@@ -36796,35 +36757,9 @@
    14395.5,
    10.5
   ],
-  "tall": 1.19,
-  "turn": 0.022,
-  "id": "lakewall-799",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -387.8,
-   14258.3,
-   4.2
-  ],
-  "tall": 0.81,
-  "turn": 3.862,
-  "id": "lakewall-800",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -71.4,
-   14219.1,
-   5.6
-  ],
-  "tall": 1.11,
-  "turn": 5.453,
-  "id": "lakewall-801",
+  "tall": 0.88,
+  "turn": 5.062,
+  "id": "lakewall-796",
   "scene": "lakewall",
   "setting": false
  },
@@ -36835,9 +36770,9 @@
    14338.8,
    4.9
   ],
-  "tall": 0.93,
-  "turn": 4.604,
-  "id": "lakewall-802",
+  "tall": 1.19,
+  "turn": 4.56,
+  "id": "lakewall-797",
   "scene": "lakewall",
   "setting": false
  },
@@ -36849,8 +36784,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 1.433,
-  "id": "lakewall-803",
+  "turn": 5.073,
+  "id": "lakewall-798",
   "scene": "lakewall",
   "setting": false
  },
@@ -36862,8 +36797,8 @@
    10.5
   ],
   "tall": 0.65,
-  "turn": 4.394,
-  "id": "lakewall-804",
+  "turn": 0.022,
+  "id": "lakewall-799",
   "scene": "lakewall",
   "setting": false
  },
@@ -36875,8 +36810,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 0.018,
-  "id": "lakewall-805",
+  "turn": 3.862,
+  "id": "lakewall-800",
   "scene": "lakewall",
   "setting": false
  },
@@ -36888,8 +36823,8 @@
    10.5
   ],
   "tall": 0.65,
-  "turn": 4.82,
-  "id": "lakewall-806",
+  "turn": 5.453,
+  "id": "lakewall-801",
   "scene": "lakewall",
   "setting": false
  },
@@ -36901,8 +36836,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 2.865,
-  "id": "lakewall-807",
+  "turn": 4.604,
+  "id": "lakewall-802",
   "scene": "lakewall",
   "setting": false
  },
@@ -36914,8 +36849,8 @@
    10.5
   ],
   "tall": 0.65,
-  "turn": 3.274,
-  "id": "lakewall-808",
+  "turn": 1.433,
+  "id": "lakewall-803",
   "scene": "lakewall",
   "setting": false
  },
@@ -36927,8 +36862,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 0.444,
-  "id": "lakewall-809",
+  "turn": 4.394,
+  "id": "lakewall-804",
   "scene": "lakewall",
   "setting": false
  },
@@ -36940,8 +36875,8 @@
    10.5
   ],
   "tall": 0.65,
-  "turn": 6.207,
-  "id": "lakewall-810",
+  "turn": 0.018,
+  "id": "lakewall-805",
   "scene": "lakewall",
   "setting": false
  },
@@ -36953,8 +36888,8 @@
    6.3
   ],
   "tall": 0.65,
-  "turn": 2.432,
-  "id": "lakewall-811",
+  "turn": 4.82,
+  "id": "lakewall-806",
   "scene": "lakewall",
   "setting": false
  },
@@ -36966,8 +36901,8 @@
    9.8
   ],
   "tall": 0.65,
-  "turn": 3.916,
-  "id": "lakewall-812",
+  "turn": 2.865,
+  "id": "lakewall-807",
   "scene": "lakewall",
   "setting": false
  },
@@ -36979,8 +36914,8 @@
    6.3
   ],
   "tall": 0.65,
-  "turn": 5.472,
-  "id": "lakewall-813",
+  "turn": 3.274,
+  "id": "lakewall-808",
   "scene": "lakewall",
   "setting": false
  },
@@ -36992,8 +36927,8 @@
    9.1
   ],
   "tall": 0.65,
-  "turn": 0.762,
-  "id": "lakewall-814",
+  "turn": 0.444,
+  "id": "lakewall-809",
   "scene": "lakewall",
   "setting": false
  },
@@ -37005,8 +36940,8 @@
    5.6
   ],
   "tall": 0.65,
-  "turn": 2.832,
-  "id": "lakewall-815",
+  "turn": 6.207,
+  "id": "lakewall-810",
   "scene": "lakewall",
   "setting": false
  },
@@ -37018,8 +36953,8 @@
    8.4
   ],
   "tall": 0.65,
-  "turn": 2.622,
-  "id": "lakewall-816",
+  "turn": 2.432,
+  "id": "lakewall-811",
   "scene": "lakewall",
   "setting": false
  },
@@ -37031,8 +36966,8 @@
    5.6
   ],
   "tall": 0.65,
-  "turn": 2.003,
-  "id": "lakewall-817",
+  "turn": 3.916,
+  "id": "lakewall-812",
   "scene": "lakewall",
   "setting": false
  },
@@ -37044,8 +36979,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 1.615,
-  "id": "lakewall-818",
+  "turn": 5.472,
+  "id": "lakewall-813",
   "scene": "lakewall",
   "setting": false
  },
@@ -37057,21 +36992,8 @@
    6.3
   ],
   "tall": 0.65,
-  "turn": 0.185,
-  "id": "lakewall-819",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -558.6,
-   14268.8,
-   7.0
-  ],
-  "tall": 0.65,
-  "turn": 1.604,
-  "id": "lakewall-820",
+  "turn": 0.762,
+  "id": "lakewall-814",
   "scene": "lakewall",
   "setting": false
  },
@@ -37083,21 +37005,8 @@
    6.3
   ],
   "tall": 0.65,
-  "turn": 4.693,
-  "id": "lakewall-821",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -508.2,
-   14291.9,
-   6.3
-  ],
-  "tall": 0.65,
-  "turn": 3.945,
-  "id": "lakewall-822",
+  "turn": 2.832,
+  "id": "lakewall-815",
   "scene": "lakewall",
   "setting": false
  },
@@ -37109,21 +37018,8 @@
    6.3
   ],
   "tall": 0.65,
-  "turn": 5.243,
-  "id": "lakewall-823",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -452.2,
-   14312.9,
-   4.9
-  ],
-  "tall": 0.65,
-  "turn": 4.245,
-  "id": "lakewall-824",
+  "turn": 2.622,
+  "id": "lakewall-816",
   "scene": "lakewall",
   "setting": false
  },
@@ -37135,21 +37031,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 4.236,
-  "id": "lakewall-825",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -429.8,
-   14234.5,
-   4.9
-  ],
-  "tall": 0.65,
-  "turn": 4.625,
-  "id": "lakewall-826",
+  "turn": 2.003,
+  "id": "lakewall-817",
   "scene": "lakewall",
   "setting": false
  },
@@ -37161,21 +37044,8 @@
    8.4
   ],
   "tall": 0.65,
-  "turn": 6.2,
-  "id": "lakewall-827",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -380.8,
-   14260.4,
-   4.2
-  ],
-  "tall": 0.65,
-  "turn": 2.144,
-  "id": "lakewall-828",
+  "turn": 1.615,
+  "id": "lakewall-818",
   "scene": "lakewall",
   "setting": false
  },
@@ -37187,21 +37057,8 @@
    9.1
   ],
   "tall": 0.65,
-  "turn": 4.149,
-  "id": "lakewall-829",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -325.5,
-   14285.6,
-   3.5
-  ],
-  "tall": 0.65,
-  "turn": 3.022,
-  "id": "lakewall-830",
+  "turn": 0.185,
+  "id": "lakewall-819",
   "scene": "lakewall",
   "setting": false
  },
@@ -37213,21 +37070,8 @@
    9.1
   ],
   "tall": 0.65,
-  "turn": 3.47,
-  "id": "lakewall-831",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -298.2,
-   14208.6,
-   4.2
-  ],
-  "tall": 0.65,
-  "turn": 4.011,
-  "id": "lakewall-832",
+  "turn": 1.604,
+  "id": "lakewall-820",
   "scene": "lakewall",
   "setting": false
  },
@@ -37239,21 +37083,8 @@
    9.8
   ],
   "tall": 0.65,
-  "turn": 0.41,
-  "id": "lakewall-833",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -250.6,
-   14238.7,
-   4.2
-  ],
-  "tall": 0.65,
-  "turn": 1.183,
-  "id": "lakewall-834",
+  "turn": 4.693,
+  "id": "lakewall-821",
   "scene": "lakewall",
   "setting": false
  },
@@ -37265,73 +37096,8 @@
    9.8
   ],
   "tall": 0.65,
-  "turn": 0.435,
-  "id": "lakewall-835",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -198.1,
-   14267.4,
-   4.2
-  ],
-  "tall": 0.65,
-  "turn": 6.179,
-  "id": "lakewall-836",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -165.2,
-   14192.5,
-   4.9
-  ],
-  "tall": 0.65,
-  "turn": 3.255,
-  "id": "lakewall-837",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -119.7,
-   14225.4,
-   4.9
-  ],
-  "tall": 0.65,
-  "turn": 3.399,
-  "id": "lakewall-838",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -69.3,
-   14257.6,
-   5.6
-  ],
-  "tall": 0.65,
-  "turn": 5.921,
-  "id": "lakewall-839",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   -31.5,
-   14186.2,
-   6.3
-  ],
-  "tall": 0.65,
-  "turn": 0.004,
-  "id": "lakewall-840",
+  "turn": 3.945,
+  "id": "lakewall-822",
   "scene": "lakewall",
   "setting": false
  },
@@ -37343,21 +37109,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 4.487,
-  "id": "lakewall-841",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   11.2,
-   14221.9,
-   7.0
-  ],
-  "tall": 0.65,
-  "turn": 2.311,
-  "id": "lakewall-842",
+  "turn": 5.243,
+  "id": "lakewall-823",
   "scene": "lakewall",
   "setting": false
  },
@@ -37369,21 +37122,8 @@
    5.6
   ],
   "tall": 0.65,
-  "turn": 4.215,
-  "id": "lakewall-843",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   59.5,
-   14257.6,
-   7.7
-  ],
-  "tall": 0.65,
-  "turn": 3.473,
-  "id": "lakewall-844",
+  "turn": 4.245,
+  "id": "lakewall-824",
   "scene": "lakewall",
   "setting": false
  },
@@ -37395,21 +37135,8 @@
    5.6
   ],
   "tall": 0.65,
-  "turn": 3.316,
-  "id": "lakewall-845",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   102.2,
-   14188.3,
-   8.4
-  ],
-  "tall": 0.65,
-  "turn": 2.319,
-  "id": "lakewall-846",
+  "turn": 4.236,
+  "id": "lakewall-825",
   "scene": "lakewall",
   "setting": false
  },
@@ -37421,21 +37148,8 @@
    4.9
   ],
   "tall": 0.65,
-  "turn": 6.182,
-  "id": "lakewall-847",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   142.8,
-   14226.8,
-   9.1
-  ],
-  "tall": 0.65,
-  "turn": 4.363,
-  "id": "lakewall-848",
+  "turn": 4.625,
+  "id": "lakewall-826",
   "scene": "lakewall",
   "setting": false
  },
@@ -37447,21 +37161,8 @@
    4.2
   ],
   "tall": 0.65,
-  "turn": 5.821,
-  "id": "lakewall-849",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   188.3,
-   14266.0,
-   9.8
-  ],
-  "tall": 0.65,
-  "turn": 1.176,
-  "id": "lakewall-850",
+  "turn": 6.2,
+  "id": "lakewall-827",
   "scene": "lakewall",
   "setting": false
  },
@@ -37473,21 +37174,8 @@
    4.9
   ],
   "tall": 0.65,
-  "turn": 4.698,
-  "id": "lakewall-851",
-  "scene": "lakewall",
-  "setting": false
- },
- {
-  "kind": "leafy",
-  "at": [
-   235.9,
-   14200.2,
-   9.8
-  ],
-  "tall": 0.65,
-  "turn": 5.522,
-  "id": "lakewall-852",
+  "turn": 2.144,
+  "id": "lakewall-828",
   "scene": "lakewall",
   "setting": false
  },
@@ -37499,8 +37187,8 @@
    4.9
   ],
   "tall": 0.65,
-  "turn": 2.839,
-  "id": "lakewall-853",
+  "turn": 4.149,
+  "id": "lakewall-829",
   "scene": "lakewall",
   "setting": false
  },
@@ -37512,8 +37200,8 @@
    9.8
   ],
   "tall": 0.65,
-  "turn": 2.798,
-  "id": "lakewall-854",
+  "turn": 3.022,
+  "id": "lakewall-830",
   "scene": "lakewall",
   "setting": false
  },
@@ -37525,8 +37213,8 @@
    4.9
   ],
   "tall": 0.65,
-  "turn": 5.947,
-  "id": "lakewall-855",
+  "turn": 3.47,
+  "id": "lakewall-831",
   "scene": "lakewall",
   "setting": false
  },
@@ -37538,8 +37226,8 @@
    10.5
   ],
   "tall": 0.65,
-  "turn": 0.343,
-  "id": "lakewall-856",
+  "turn": 4.011,
+  "id": "lakewall-832",
   "scene": "lakewall",
   "setting": false
  },
@@ -37551,8 +37239,8 @@
    5.6
   ],
   "tall": 0.65,
-  "turn": 0.11,
-  "id": "lakewall-857",
+  "turn": 0.41,
+  "id": "lakewall-833",
   "scene": "lakewall",
   "setting": false
  },
@@ -37564,8 +37252,8 @@
    9.8
   ],
   "tall": 0.65,
-  "turn": 1.355,
-  "id": "lakewall-858",
+  "turn": 1.183,
+  "id": "lakewall-834",
   "scene": "lakewall",
   "setting": false
  },
@@ -37577,8 +37265,8 @@
    6.3
   ],
   "tall": 0.65,
-  "turn": 5.055,
-  "id": "lakewall-859",
+  "turn": 0.435,
+  "id": "lakewall-835",
   "scene": "lakewall",
   "setting": false
  },
@@ -37590,8 +37278,8 @@
    9.1
   ],
   "tall": 0.65,
-  "turn": 5.483,
-  "id": "lakewall-860",
+  "turn": 6.179,
+  "id": "lakewall-836",
   "scene": "lakewall",
   "setting": false
  },
@@ -37603,8 +37291,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 0.397,
-  "id": "lakewall-861",
+  "turn": 3.255,
+  "id": "lakewall-837",
   "scene": "lakewall",
   "setting": false
  },
@@ -37616,8 +37304,8 @@
    9.1
   ],
   "tall": 0.65,
-  "turn": 3.602,
-  "id": "lakewall-862",
+  "turn": 3.399,
+  "id": "lakewall-838",
   "scene": "lakewall",
   "setting": false
  },
@@ -37629,8 +37317,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 0.338,
-  "id": "lakewall-863",
+  "turn": 5.921,
+  "id": "lakewall-839",
   "scene": "lakewall",
   "setting": false
  },
@@ -37642,8 +37330,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 3.999,
-  "id": "lakewall-864",
+  "turn": 0.004,
+  "id": "lakewall-840",
   "scene": "lakewall",
   "setting": false
  },
@@ -37655,8 +37343,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 0.696,
-  "id": "lakewall-865",
+  "turn": 4.487,
+  "id": "lakewall-841",
   "scene": "lakewall",
   "setting": false
  },
@@ -37668,8 +37356,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 0.262,
-  "id": "lakewall-866",
+  "turn": 2.311,
+  "id": "lakewall-842",
   "scene": "lakewall",
   "setting": false
  },
@@ -37681,8 +37369,8 @@
    8.4
   ],
   "tall": 0.65,
-  "turn": 0.557,
-  "id": "lakewall-867",
+  "turn": 4.215,
+  "id": "lakewall-843",
   "scene": "lakewall",
   "setting": false
  },
@@ -37694,8 +37382,8 @@
    7.0
   ],
   "tall": 0.65,
-  "turn": 2.697,
-  "id": "lakewall-868",
+  "turn": 3.473,
+  "id": "lakewall-844",
   "scene": "lakewall",
   "setting": false
  },
@@ -37707,8 +37395,8 @@
    7.7
   ],
   "tall": 0.65,
-  "turn": 5.615,
-  "id": "lakewall-869",
+  "turn": 3.316,
+  "id": "lakewall-845",
   "scene": "lakewall",
   "setting": false
  },
@@ -37720,8 +37408,8 @@
    5.6
   ],
   "tall": 0.65,
-  "turn": 0.169,
-  "id": "lakewall-870",
+  "turn": 2.319,
+  "id": "lakewall-846",
   "scene": "lakewall",
   "setting": false
  },
@@ -37733,8 +37421,8 @@
    8.4
   ],
   "tall": 0.65,
-  "turn": 3.306,
-  "id": "lakewall-871",
+  "turn": 6.182,
+  "id": "lakewall-847",
   "scene": "lakewall",
   "setting": false
  },
@@ -37746,8 +37434,8 @@
    4.9
   ],
   "tall": 0.65,
-  "turn": 5.481,
-  "id": "lakewall-872",
+  "turn": 4.363,
+  "id": "lakewall-848",
   "scene": "lakewall",
   "setting": false
  },
@@ -37759,8 +37447,8 @@
    8.4
   ],
   "tall": 0.65,
-  "turn": 1.42,
-  "id": "lakewall-873",
+  "turn": 5.821,
+  "id": "lakewall-849",
   "scene": "lakewall",
   "setting": false
  },
@@ -37772,8 +37460,8 @@
    4.2
   ],
   "tall": 0.65,
-  "turn": 2.922,
-  "id": "lakewall-874",
+  "turn": 1.176,
+  "id": "lakewall-850",
   "scene": "lakewall",
   "setting": false
  },

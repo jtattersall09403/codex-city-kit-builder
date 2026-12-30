@@ -26,6 +26,16 @@ def ivy(sc):
     sc.put('ShelfClimber', m)
 
 
+def beds(q, seed=0, thick=1.25, joint=2.6, out=.75):
+    """A mass of rock out of a plain solid: beds that stand proud or lie back, parted by joints into blocks, each with its own face."""
+    g = np.random.default_rng(seed+40); T = g.random((64, 64)).astype('f4'); A = g.uniform(.6, 1.4, 64)
+    def f(P):
+        x, y, z = P[:, 0], P[:, 1], P[:, 2]; w = z+.35*np.sin(x*.31+seed)+.22*np.sin(y*.5+x*.17); e = np.cumsum(A)*thick; i = np.searchsorted(e, w+6.)
+        u = x+.7*y+.5*np.sin(z*.4)+i*1.13; k = np.floor(u/joint/A[(i*7) % 64]); n = T[i % 64, k.astype(int) % 64]; r = np.minimum(np.abs(e[np.clip(i, 0, 63)]-w-6.), np.abs(w+6.-e[np.clip(i-1, 0, 63)])); t = np.abs(u/joint/A[(i*7) % 64]-k-.5); crack = .30*np.exp(-(r/.10)**2)+.30*np.clip((t-.45)/.05, 0, 1)
+        up = np.clip((q.hi[2]-z-.9)/2., 0, 1); return (q(P)-out*up*(n-.75)*np.clip(r/.16, .35, 1)+crack*np.maximum(up, .3))*.7
+    return clay.Shape(f, np.asarray(q.lo)-.3, np.asarray(q.hi)+.3)
+
+
 def make():
     sc = Scene('border_foot', (200, 200)); sc.hour = 'forenoon'; sc.ground = ground; Z = 5.4
     w = border.stone('ShelfWest', 70); border.stone_block(w, (-10.5, 9.), 17., 9., Z, course=(3.2,), crown=.4, ribs=False); border.stone_stair(w, (-19.6+1., -2.8, 0), (-19.6+1., 6.0, Z+.15), 2.2); w.b.put(border._lean((-19.4, 9., -.8), (4., 9., Z+.95), .02), k=0.)
@@ -34,9 +44,9 @@ def make():
     t = border.stone('Tower', 72); border.stone_block(t, (-3.9, 10.9), 4.8, 4.8, 10.2, Z, .055, course=(3.6, 7.2), steps=2, horns=True); [border.slit(t, (-3.9, 8.68+.055*q, Z+q), -90*DEG) for q in (2.0, 5.4, 8.4)]; border.slit(t, (-1.88, 10.9, Z+5.4), 0.); sc.site(t, 6200, h=.12)
     e = border.stone('ShelfEast', 73); border.stone_block(e, (12.6, 9.6), 13., 8., Z, course=(3.2,), crown=.4, ribs=False); e.b.dig(clay.block((6.9, 8.2, Z+.7), (2.4, 1.7, 1.2), 0, .02), k=0.); e.b.flat(clay.block((12.6, 9.6, Z-.1), (11.6, 6.6, .3), 0, .01)); border.stone_block(e, (14.8, 10.4), 5.6, 5.6, 5.6, Z, .07, course=(3.6,), steps=2, horns=True); [border.slit(e, (14.8, 7.72+.07*q, Z+q), -90*DEG) for q in (2., 4.9)]; sc.site(e, 7500, h=.15)
     sc.small('Span', border.span((-2.5, 8.2, Z+.06), (7.2, 8.2, Z+.06), 1.7, .35), (0, 0, 0, 0))
-    c = earth.Site('Cliff', 74, DUNMER, BORDER, uneven=(.55, 5.), hand=(.06, 1.1), rain=(.30, 1.9)); c.b.flat_ = None; c.b.put(clay.block((-9., 18.5, 5.), (24., 8., 13.), 0, 1.2), clay.block((14.5, 18.5, 5.), (20., 8., 12.), 0, 1.2), clay.block((2.6, 21.5, 5.), (9., 5., 11.8), 0, .8), k=1.2); c.b.rule(lambda C, n: n[:, 2] > .6, TROD, (.62, .72, .46)); c.b.rule(lambda C, n: n[:, 2] > -2, 'RcMud', (.86, .84, .86)); c.m.solid((-9., 18.5, 5.), (23., 7.4, 12.6)); c.m.solid((14.5, 18.5, 5.), (19., 7.4, 11.6)); sc.site(c, 15000, h=.24)
+    c = earth.Site('Cliff', 74, DUNMER, BORDER, uneven=(.45, 5.), hand=(.05, .9), rain=(.10, 1.6)); c.b.flat_ = None; c.b.put(*[beds(q, i) for i, q in enumerate((clay.block((-9., 18.5, 5.), (24., 8., 13.), 0, 1.0), clay.block((14.5, 18.5, 5.), (20., 8., 12.), 0, 1.0), clay.block((2.6, 21.5, 5.), (9., 5., 11.8), 0, .6)))], k=.25); c.b.rule(lambda C, n: n[:, 2] > .6, TROD, (.62, .72, .46)); c.b.rule(lambda C, n: n[:, 2] > -2, 'RcMud', (.86, .84, .86)); c.m.solid((-9., 18.5, 5.), (23., 7.4, 12.6)); c.m.solid((14.5, 18.5, 5.), (19., 7.4, 11.6)); sc.site(c, 26000, h=.17)
     a = border.stone('Arch', 75, WHITE); border.white_arch(a, (2.6, 17.4, -.6), -90*DEG, 4.6, 8.2, 1.1); border.white_arch(a, (2.6, 14.6, -.6), -90*DEG, 3.4, 5.4, .9, broken=True); sc.site(a, 8000, h=.12); b_ = border.stone('ArchHigh', 79, WHITE); border.white_arch(b_, (.6, 20.6, 10.8), -90*DEG, 3.0, 6.4, .8); border.white_arch(b_, (4.6, 21.6, 10.6), -90*DEG, 3.0, 5.2, .8, broken=True); sc.site(b_, 6000, h=.12)
-    m = earth.Site('Foot', 76, 'RcMud', BORDER, uneven=(.06, 1.7), rain=(.07, 1.2)); earth.terrace(m, (-8.6, -5.4), 6.4, 0, 1.1); earth.stair(m, [(-5.2, -13.6, 0), (-6.4, -12.0, 1.1), (-6.9, -11.2, 1.1)], 1.7); sc.site(m, 5000, h=.15)
+    m = earth.Site('Foot', 76, 'RcMud', BORDER, uneven=(.06, 1.7), rain=(.07, 1.2)); earth.terrace(m, (-8.6, -5.4), 6.4, 0, 1.1); earth.stair(m, [(-5.2, -13.6, 0), (-6.4, -12.0, 1.1), (-6.9, -11.2, 1.1)], 1.7); sc.site(m, 9000, h=.10)
     sc.part('HerbHut', 77, 9000, lambda s: houses.round_house(s, (-8.8, -5.2), 3.8, 1.1, -72*DEG, windows=(-128*DEG, -18*DEG, 120*DEG), band='teeth', seed=5, rise=2.9, mat=OCHRE, over=1.0, shag=.8), wall=OCHRE, climate=BORDER)
     p = earth.Site('Quay', 78, 'RcMud', BORDER, uneven=(.05, 1.7)); yard.bench(p, [(-1.2, -9.), (-.9, -7.), (-1.1, -5.)], 0.); sc.site(p, 700, h=.12); sc.small('LowSpan', border.span((-1.0, -11.8, .12), (6.4, -11.4, .12), 1.8, -.25, 4), (0, 0, 0, 0))
     sc.small('Granary', yard.granary(seed=4), (-15.6, -8.6, 0, 40*DEG), (9.6, -7.4, 0, -60*DEG)); L, F = wares.lantern('box', 'post', METAL, glass(), FIBRE, WOOD, high=2.9); sc.small('LampPost', L, (-3.4, -13.2, 0, 0), (7.8, -9.4, 0, 1.), (-15.6, 2.6, 0, .5), (-6.9, 5.4, Z+.05, 0)); [wares.burn(sc.fires, f'lamp-{i}', p, y, fixture='LampPost') if False else sc.fires.extend(lamp(F, i, p, y)) for i, (p, y) in enumerate((((-3.4, -13.2, 0), 0), ((7.8, -9.4, 0), 1.), ((-15.6, 2.6, 0), .5), ((-6.9, 5.4, Z+.05), 0)))]

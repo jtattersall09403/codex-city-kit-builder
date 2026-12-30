@@ -13,14 +13,14 @@ pieces = s.finish(24000)                                         # models no wid
 
 | For | Call | What you set |
 | --- | --- | --- |
-| The ground | `earth.terrace`, `ramp`, `causeway`, `stair` with `climb`, `bridge` | radius and heights, its own clay, a painted band, a line of points for a way |
+| The ground | `earth.terrace`, `ramp`, `causeway`, `stair` with `climb`, `bridge` | radius and heights, its own clay, a painted band, a line of points for a way; `logs` under a causeway |
 | A great wall | `earth.long_wall`, `fin` | any line, any number of floors, where it steps down, fins, ledges at each floor, `yard.log_ends` |
 | A house | `houses.round_house`, `dome`, `front`, `tower`, `mud_mouth(eye=)` | radius, height, door, windows, band, how deep and ragged the reed hangs (`shag`, `over`) |
-| Openings | `houses.opening`, `window(tall=)`, `leaf` | plank or reed door; a round window, or a tall one with a blind |
+| Openings | `houses.opening`, `window(tall=)`, `leaf` | plank or reed door; a round window, or a tall one with a blind; `houses.rim` is the fat coil round any opening you cut yourself |
 | Fire | `kilns.kiln`, `climbing_kiln`, `oven`, `hearth`, `chimney`, `mouth` | size, lit or cold |
-| Work | `yard.pool`, `drying_rack`, `pot_rack`, `kiln_shelf`, `granary`, `shards`, `balcony`, `totem`, `root` | colour, length, how full, seed |
+| Work | `yard.pool`, `drying_rack`, `pot_rack`, `kiln_shelf`, `granary`, `shards`, `balcony`, `rail`, `sunk_jar`, `totem`, `root` | colour, length, how full, seed |
 | A room | `rooms.chamber`, `gallery`, `home`, `way_out` | any radius, height, line and slope |
-| In its wall | `rooms.bed`, `niche`, `bench`, `window`, `tall_window`, `smoke_hole`, `egg_pit`, `wheel`, `dry_pole` with `bunch` and `yard.skein` | an angle, a height |
+| In its wall | `rooms.bed`, `niche`, `bench`, `window`, `tall_window`, `smoke_hole`, `egg_pit`, `wheel`, `apart` for a thing with a finer skin of its own, `dry_pole` with `bunch` and `yard.skein` | an angle, a height |
 | Its roof | `rooms.thatch_inside`, `props`, `ribs` | reed on poles, a mine's props, bent reed under mud |
 | A street underground | `rooms.street_front`, `silt`, `stopping` | two earths, doors, windows, beam ends, drifts |
 | Old Dunmer stone | `border.stone_block`, `stone_stair`, `stone_door`, `span`; inside `hall`, `pier`, `hood_hearth`, `shrine`, `silk_lantern` | sizes, horns, colours of silk |
@@ -32,6 +32,8 @@ pieces = s.finish(24000)                                         # models no wid
 Floors 2.8 apart, a door 1.5 by 2.3 in a wall .55 to 1.1 thick, a stair .2 up and .32 along, a wall that leans in 1 in 12. Give two shapes a fillet (`k`) of .25 to .5 where people heaped one on the other, and none where stone meets stone. **Stone and mud never share a wall:** end the stone on its own plinth, and heap the clay before it.
 
 A window outside and the window inside are two calls: give both the same place and height.
+
+A front inside a wider way needs its own chart, `clay.Along([...], reach, first=True)`, its line half a metre behind the face. On the face, the sheet turns over at every bump and the paint swirls.
 
 ## Six outlines
 

@@ -522,9 +522,9 @@
    "light": true,
    "fixture": "built in",
    "light_at": [
-    6.995,
-    -1.953,
-    0.85
+    6.603,
+    -2.036,
+    0.95
    ],
    "id": "wallroom-0",
    "width": 0.62
@@ -675,8 +675,8 @@
   }
  ],
  "cost": {
-  "triangles": 32158,
+  "triangles": 36136,
   "draws": 10,
-  "solids": 606
+  "solids": 593
  }
 }

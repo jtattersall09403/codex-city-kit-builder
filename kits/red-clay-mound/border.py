@@ -115,7 +115,7 @@ def hall(s, w=9., d=7., high=3.6, piers=(4, 3)):
     for x in np.linspace(-w/2, w/2, 5)[1:-1]: craft.member(s.m, (x, -d/2-.05, high-.13), (x, d/2+.05, high-.13), .30, .36, WOOD, 'beam0', col=.58, seed=int(x*9)+20, arris=.018); s.m.solid((x, 0, high-.13), (.30, d, .36))
     for y in np.linspace(-d/2, d/2, 6)[1:-1]:
         for a, b in zip(np.linspace(-w/2, w/2, 5), np.linspace(-w/2, w/2, 5)[1:]): craft.member(s.m, (a+.13, y, high-.06), (b-.13, y, high-.06), .17, .20, WOOD, 'beam1', col=.66, seed=int(a*7+y*5)+50, arris=.012)
-    for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high+.02), (w/2+.05, q, high+.02), d/24-.01, .04, WOOD, f'board{i % 4}', col=.30+.06*(i % 3), seed=i, arris=0.)
+    for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high-.035), (w/2+.05, q, high-.035), d/24-.004, .05, WOOD, f'board{i % 4}', col=.34+.06*(i % 3), seed=i, arris=0.)
     return s
 
 

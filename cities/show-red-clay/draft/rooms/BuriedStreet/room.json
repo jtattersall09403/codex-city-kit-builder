@@ -90,8 +90,8 @@
  "bounds": {
   "lo": [
    -6.179,
-   -7.48,
-   -0.386
+   -7.476,
+   -0.411
   ],
   "hi": [
    12.696,
@@ -426,10 +426,10 @@
    "role": "store",
    "id": "chest-spot",
    "position": [
-    8.102,
-    11.011,
+    8.516,
+    11.415,
     -0.15,
-    0.5236
+    0.8901
    ],
    "extent": [
     1.155,
@@ -487,7 +487,7 @@
    "light": true,
    "fixture": "built in",
    "id": "lamp-1",
-   "shadow": true
+   "shadow": false
   },
   {
    "kind": "candle",
@@ -643,8 +643,8 @@
   }
  ],
  "cost": {
-  "triangles": 61857,
+  "triangles": 71446,
   "draws": 12,
-  "solids": 1881
+  "solids": 1780
  }
 }

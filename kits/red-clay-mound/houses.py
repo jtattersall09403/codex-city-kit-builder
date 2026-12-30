@@ -22,16 +22,30 @@ def opening(s, at, a, w=1.5, h=2.3, deep=.62, frame=.24, trim=SLIP, tint=1., lea
     if frame:
         ring = clay.door(at+o*.02, yaw, w+2*frame, h+frame, .34, low=.3); s.b.put(ring, k=.10); edge = clay.door(at-o*.2, yaw, w+2*frame+.10, h+frame+.05, .95, low=.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < .0) & (n[:, 2] < .6) & (C[:, 2] > at[2]-.12), trim, tint, edge)
     s.b.dig(clay.door(at+o*(1.-deep/2), yaw, w, h, 2.+deep, low=.0), k=k)
+    if frame: rim(s.m, at+o*.16, a, w+.10, h+.05, .10, trim if isinstance(trim, str) else SLIP, seed=int(abs(at[0]*7)) % 90)
     if leaf is None: return None
     p = at-o*(deep-.10); r = dict(id=id or f'{s.name.lower()}-door-{len(s.doors)}', key=leaf, at=p.round(3).tolist(), yaw=yaw, out=(at+o*1.1).round(3).tolist()); s.doors.append(r)
     v = np.array([-o[1], o[0], 0]); s.m.quad(DARK, *[at-o*(deep+.03)+v*x+[0, 0, z] for x, z in ((-w*.62, -.1), (w*.62, -.1), (w*.62, h+.1), (-w*.62, h+.1))], None, .12); return r
+
+
+def rim(m, at, a, w, h, r=.07, mat=SLIP, tint=1., foot=False, seed=0):
+    """A fat coil of clay pressed round an opening and smoothed by hand: round-topped, w wide and h high from its foot at `at`, on a face that looks along a. foot: it goes under the sill too.
+    A round opening is one with w equal to h. It hides the cut edge of the wall, and gives it a thickness."""
+    from lite import craft
+    o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); at = np.asarray(at, float); W = w/2; g = np.random.default_rng(seed); up = np.array([0, 0, 1.])
+    if abs(w-h) < 1e-6: P = [at+up*W+v*W*math.cos(t)+up*W*math.sin(t) for t in np.linspace(0, math.tau, 19)]
+    else: P = [at-v*W-up*.06*(not foot)]+[at-v*W+up*z for z in np.linspace(.0, h-W, max(2, round((h-W)/.35)+1))]+[at+up*(h-W)-v*W*math.cos(t)+up*W*math.sin(t) for t in np.linspace(.3, math.pi-.3, 8)]+[at+v*W+up*z for z in np.linspace(h-W, 0, max(2, round((h-W)/.35)+1))]+[at+v*W-up*.06*(not foot)]; P = P+[P[0]] if foot else P
+    P = np.array(P); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
+    if np.allclose(P[0], P[-1]): T[0] = T[-1] = (lambda q: q/np.linalg.norm(q))(T[0]+T[-1])
+    B = np.cross(T, o); B /= np.maximum(np.linalg.norm(B, axis=1), 1e-9)[:, None]; A = np.linspace(-.3, math.pi+.3, 7); k = r*(1+.10*np.sin(np.arange(len(P))*1.7+g.uniform(0, 6))); k[-1] = k[0] if np.allclose(P[0], P[-1]) else k[-1]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    G = P[:, None]+(k[:, None]*np.cos(A))[..., None]*B[:, None]*1.15+(k[:, None]*np.sin(A))[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); flip = np.cross(G[1, 3]-G[0, 3], G[0, 4]-G[0, 3]) @ o < 0; m.grid(mat, G, UV, np.repeat((np.array([.62, .85, 1., 1.05, 1., .85, .62])*tint)[None], len(P), 0), True, flip=flip); del craft
 
 
 def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
     """A round hole with a clay rim and slats of split cane in it, lamplight behind. tall: a round-topped one instead, so high, 2r wide, a reed blind let half down in it."""
     if tall: return _tall(s, np.asarray(at, float), a, 2*r, tall, deep, lit, trim)
     at = np.asarray(at, float); o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; s.b.put(clay.blob(at, np.abs(o)*.16+np.abs(v)*(r+.17)+[0, 0, r+.17]+.02), k=.12)
-    q = _hole(at, o, v, r, deep); s.b.dig(q, k=.06); A = np.linspace(0, math.tau, 13)[:-1]; c = at-o*(deep-.06)
+    rim(s.m, at-[0, 0, r]+o*.10, a, 2*r+.05, 2*r+.05, .065, tint=.92, seed=int(abs(at[0]*7)) % 90); q = _hole(at, o, v, r, deep); s.b.dig(q, k=.06); A = np.linspace(0, math.tau, 13)[:-1]; c = at-o*(deep-.06)
     s.m.poly(GLASS_, [c+(v*math.cos(t)+np.array([0, 0, math.sin(t)]))*(r+.05) for t in A], [(.5+.42*math.cos(t), .5+.42*math.sin(t)) for t in A], 1. if lit else .3)
     for x in (-.34, 0, .34): works.pole(s.m, c+o*.05+v*x*r*1.5+[0, 0, -math.sqrt(1-x*x*2)*r], c+o*.05+v*x*r*1.5+[0, 0, math.sqrt(1-x*x*2)*r], .022, WOOD, sides=5, caps=(False, False), seed=int(s.g.integers(99)))
 
@@ -39,7 +53,7 @@ def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
 def _tall(s, at, a, w, h, deep, lit, trim):
     o = np.array([math.cos(a), math.sin(a), 0.]); v = np.array([-o[1], o[0], 0]); yaw = a+math.pi/2; f = at-[0, 0, h/2]; s.b.put(clay.door(f+o*.02, yaw, w+.34, h+.17, .30, low=.17), k=.10)
     if trim: e = clay.door(f, yaw, w+.40, h+.20, .8, low=.20); s.b.rule(lambda C, n: e(C.astype('f4')) < 0, trim)
-    s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))][::-1], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
+    rim(s.m, f+o*.13, a, w+.05, h+.02, .07, foot=True, tint=.92, seed=int(abs(at[0]*7)) % 90); s.b.dig(clay.door(f+o*(.6-deep/2), yaw, w, h, 1.2+deep), k=.09); b = at-o*(deep-.05); Z = np.linspace(-h/2-.05, h/2+.05, 2); s.m.quad(GLASS_, *[b-v*x*(w/2+.05)+[0, 0, z] for x, z in ((1, Z[0]), (-1, Z[0]), (-1, Z[1]), (1, Z[1]))][::-1], [(.1, .05), (.9, .05), (.9, .95), (.1, .95)], 1. if lit else .35)
     cover.reed_wall(s.m, tuple((b+o*.07-v*w*.5)[:2]), tuple((b+o*.07+v*w*.5)[:2]), b[2]+h*.02, h*.5, FIBRE, ragged=.02, seed=int(abs(at[0]*9)) % 50); works.pole(s.m, b+o*.09-v*w*.55+[0, 0, h*.02], b+o*.09+v*w*.55+[0, 0, h*.02], .028, WOOD, sides=6, seed=3)
 
 
@@ -105,6 +119,10 @@ def front(s, at, a, w=4.6, high=2.9, z=0., bay=.55, windows=(-1.55, 1.55), band=
         g = np.random.default_rng(int(abs(at[0]*31+at[1]*17))); f = lambda u, t: p+v*(u-.5)*(w+1.0+over)*(1-.10*t)+o*(.95+over*.5-(1.75+over)*t)*(1-.45*(2*u-1)**2)+[0, 0, high-.16-.10*over+(.62+.25*over)*math.sin(t*1.5)-.42*(2*u-1)**2-(.05+.05*over)*math.sin(9*u+at[0])]
         cover.thatch(s.m, f, FIBRE, course=.62, sheaf=.55, seed=int(g.integers(99)), out=(*(o[:2]*.6), 1.))
         for x in np.linspace(-.44, .44, max(7, round(w*1.5))): q = f(.5+x, .03); works.pole(s.m, q-[0, 0, .13], q-o*1.5+[0, 0, .30], .05, WOOD, sides=5, seed=int(x*90)+50, caps=(True, False))
+    if eave and over > .3:          # an eave that comes out so far stands on posts
+        E = [f(.5+x, .05)-[0, 0, .10] for x in (-.40, -.17, .17, .40)]
+        for i, q in enumerate(E): works.pole(s.m, [q[0], q[1], z-.4], q, .085, WOOD, sides=7, seed=i+70); s.m.solid((q[0], q[1], z+q[2]/2-z/2), (.18, .18, q[2]-z), 0)
+        for q, r_ in zip(E, E[1:]): works.pole(s.m, q-[0, 0, .04], r_-[0, 0, .04], .06, WOOD, sides=6, seed=77, taper=1.)
     return p, d
 
 
@@ -121,7 +139,7 @@ def tower(s, c, r, z, high, door=None, lean=(0, 0), rim=.22, mouth=.55, windows=
     if door is not None: s.m.hull([at(a, h) for a in np.linspace(0, math.tau, 13)[:-1] for h in (2.4, high)])
     for a, h in windows: window(s, at(a, h), a, .26)
     for i in range(poles):
-        a = math.tau*i/max(poles, 1)+.4; p = at(a, high-.75); o = np.array([math.cos(a), math.sin(a), 0]); works.pole(s.m, p-o*.4, p+o*1.7+[0, 0, .12], .06, WOOD, sides=6, seed=i)
+        a = math.tau*i/max(poles, 1)+.4; p = at(a, high-.75); o = np.array([math.cos(a), math.sin(a), 0]); works.pole(s.m, p-o*.4, p+o*2.05+[0, 0, .12], .07, WOOD, sides=6, seed=i)
     if soot: s.soot.append((*t, z+high-1.8, 1.2))
     if stair: a0, way = stair; earth.stair(s, *earth.climb(tuple(c), r, z+min(high-2.4, 4.4), a0, way, z, fall=.05, w=1.0, out=.0), z0=z-.6, fall=.0)
     return at, d

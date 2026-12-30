@@ -759,12 +759,17 @@
    "at": [
     0.2,
     -0.2,
-    0.13
+    0.16
    ],
    "light": true,
    "fixture": "built in",
    "id": "burrow-0",
-   "width": 0.58
+   "light_at": [
+    0.2,
+    -0.2,
+    0.85
+   ],
+   "width": 0.46
   },
   {
    "kind": "candle",
@@ -950,8 +955,8 @@
   }
  ],
  "cost": {
-  "triangles": 49472,
+  "triangles": 55016,
   "draws": 11,
-  "solids": 1043
+  "solids": 1060
  }
 }

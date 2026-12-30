@@ -99,10 +99,10 @@
   "lo": [
    -2.651,
    -6.995,
-   -6.605
+   -6.632
   ],
   "hi": [
-   20.548,
+   21.045,
    18.213,
    7.261
   ]
@@ -774,26 +774,10 @@
    "role": "store",
    "id": "x6-0",
    "position": [
-    11.937,
-    9.191,
-    -5.0,
-    4.2586
-   ],
-   "extent": [
-    0.568,
-    0.564,
-    1.04
-   ],
-   "built": false
-  },
-  {
-   "role": "store",
-   "id": "x6-1",
-   "position": [
     11.799,
-    8.261,
+    8.448,
     -5.0,
-    4.5204
+    4.468
    ],
    "extent": [
     0.91,
@@ -858,7 +842,7 @@
    "light": true,
    "fixture": "built in",
    "id": "lamp-3",
-   "shadow": true
+   "shadow": false
   },
   {
    "kind": "lantern",
@@ -1011,8 +995,8 @@
   }
  ],
  "cost": {
-  "triangles": 50954,
+  "triangles": 58430,
   "draws": 12,
-  "solids": 1391
+  "solids": 1530
  }
 }

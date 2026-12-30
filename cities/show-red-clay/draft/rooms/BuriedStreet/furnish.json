@@ -1,6 +1,6 @@
 {"room": "BuriedStreet", "kind": "works", "whose": "nobody", "about": "The first street of the village, roofed by the floors that were built on it. Its ovens are cold and its doorways half full of silt.", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
-  {"id": "chest", "piece": "household chest", "role": "container", "put": {"fills": "chest-spot"}, "owner": "nobody", "contents": "treasure", "lock": 4, "why": "old arms and carved jade; nobody has the key", "pose": [8.102, 11.011, -0.15, 3.6652], "form": "ware:OakChestStore"},
+  {"id": "chest", "piece": "household chest", "role": "container", "put": {"fills": "chest-spot"}, "owner": "nobody", "contents": "treasure", "lock": 4, "why": "old arms and carved jade; nobody has the key", "pose": [8.516, 11.415, -0.15, 4.0317], "form": "ware:OakChestStore"},
   {"id": "seed-1", "piece": "great urn", "role": "store", "put": {"fills": "seed-1"}, "user": "nobody", "why": "seed rice", "pose": [11.68, 19.598, -0.3, 4.5379], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"},
   {"id": "seed-2", "piece": "great urn", "role": "store", "put": {"fills": "seed-2"}, "user": "nobody", "why": "seed rice, sprouted once and dead", "pose": [11.375, 21.282, -0.3, 5.2884], "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AF"},
   {"id": "seed-3", "piece": "painted urn", "role": "store", "put": {"fills": "seed-3"}, "user": "nobody", "why": "the tallest: it rattles", "pose": [10.246, 22.323, -0.3, 5.9341], "form": "ArgonianLakeHouse.esl:000004"},

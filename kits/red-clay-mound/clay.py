@@ -156,19 +156,25 @@ class Round:
         q = np.hypot(*(P[:, :2]-self.c).T); d = np.abs(q-self.r); return np.where((P[:, 2] > self.z0) & (P[:, 2] < self.z1), np.where((q > self.r*.42) & (q < self.r), 0, d) if self.dome else d, 1e3)-self.reach
     def away(self, P): v = P[:, :2]-self.c; return np.column_stack((v/np.maximum(np.linalg.norm(v, axis=1), 1e-6)[:, None], np.zeros(len(P))))
     def uv(self, T, k):
-        n = max(1, round(math.tau*self.r/k)); a = np.arctan2(T[..., 1]-self.c[1], T[..., 0]-self.c[0]); a = a[:, :1]+(a-a[:, :1]+math.pi) % math.tau-math.pi; q = np.hypot(T[..., 0]-self.c[0], T[..., 1]-self.c[1]); return np.stack((a/math.tau*n, (T[..., 2]+self.dome*.75*(self.r-q))/k), -1)
+        n = max(1, round(math.tau*self.r/k)); a = np.arctan2(T[..., 1]-self.c[1], T[..., 0]-self.c[0]); a = a[:, :1]+(a-a[:, :1]+math.pi) % math.tau-math.pi; q = np.hypot(T[..., 0]-self.c[0], T[..., 1]-self.c[1]); return np.stack((a/math.tau*n, (T[..., 2]+self.dome*.75*np.maximum(self.r-.10-q, 0))/k), -1)
 
 
 class Along:
     """Along a path of points. vault: half the width of a way, whose roof the sheet runs over to the crown."""
-    def __init__(self, path, reach=1.5, z0=-1e3, z1=1e3, vault=0.): self.path, self.reach, self.z0, self.z1, self.dome = path, reach, z0, z1, vault
+    def __init__(self, path, reach=1.5, z0=-1e3, z1=1e3, vault=0., spring=1., first=False):
+        """spring: how high over the way its walls begin to bend in: below that the sheet hangs straight, however uneven the wall.
+        first: it lays what it reaches, whatever wider chart lies about it (a house front in a street)."""
+        self.first = first
+        L = np.asarray(path, float)
+        if len(L) > 2: from lite import craft; L = craft.smooth_path(np.column_stack((L, np.zeros(len(L)))) if L.shape[1] == 2 else L, .45)
+        self.path, self.reach, self.z0, self.z1, self.dome, self.spring = L, reach, z0, z1, vault, spring
     def off(self, P):
         L = np.asarray(self.path, float)[:, :2]; past = lambda a, b: (P[:, :2]-a) @ ((a-b)/max(np.hypot(*(a-b)), 1e-9)); end = np.maximum(past(L[0], L[1]), past(L[-1], L[-2])); return np.where((P[:, 2] > self.z0) & (P[:, 2] < self.z1) & (end < .05), _line(self.path, P.astype('f4'))[0], 1e3)-self.reach
     def away(self, P):
         L = np.asarray(self.path, float)[:, :2]; best = np.full(len(P), 1e9); out = np.zeros((len(P), 3))
         for a, b in zip(L, L[1:]): d = b-a; n = max(d @ d, 1e-9); t = np.clip(((P[:, :2]-a) @ d)/n, 0, 1); v = P[:, :2]-a-t[:, None]*d; e = np.hypot(*v.T); k = e < best; best = np.where(k, e, best); out[k, :2] = np.array([-d[1], d[0]])/math.sqrt(n)
         return out
-    def uv(self, T, k): Q = T.reshape(-1, 3).astype('f4'); d, side, s, _ = _line(self.path, Q); return np.stack(((1. if self.dome else np.where(side > 0, 1, -1))*s/k, (Q[:, 2]+(.75*(self.dome-d) if self.dome else 0))/k), -1).reshape(*T.shape[:2], 2)
+    def uv(self, T, k): Q = T.reshape(-1, 3).astype('f4'); d, side, s, z = _line(self.path, Q); return np.stack(((1. if self.dome else np.where(side > 0, 1, -1))*s/k, (Q[:, 2]+(.75*np.maximum(self.dome-.12-d, 0)*np.clip((Q[:, 2]-z-self.spring)/.6, 0, 1) if self.dome else 0))/k), -1).reshape(*T.shape[:2], 2)
 
 
 def cut(T, G, N, f):
@@ -309,7 +315,7 @@ class Clay:
         """How the sheet is laid on each triangle, chosen by the way its whole neighbourhood looks and never by its own: 0 from above, 1 to 8 from a side, 9 on by a chart."""
         w = self.way; C = P.mean(1); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); side = lambda q: 1+np.round(np.arctan2(q[:, 1], q[:, 0])/(math.pi/4)).astype(int) % 8; steep = np.abs(n[:, 2]) < .985; out = np.where((np.abs(w[:, 2]) > .74) | (np.abs(n[:, 2]) > .93), 0, side(w)); a = (out-1)*math.pi/4; bad = (out > 0) & (np.abs(n[:, 0]*np.cos(a)+n[:, 1]*np.sin(a)) < .25) & steep; out[bad] = np.where(np.abs(n[bad, 2]) > .7, 0, side(n[bad]))
         if self.charts:
-            d = np.stack([c.off(C) for c in self.charts]); near = d.argmin(0); hit = d.min(0) < 0
+            d = np.stack([c.off(C) for c in self.charts]); d = np.where((d < 0) & np.array([getattr(c, 'first', False) for c in self.charts])[:, None], d-9., d); near = d.argmin(0); hit = d.min(0) < 0
             for i, c in enumerate(self.charts):
                 roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .74) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); out[q[(v > .25) | (bool(c.dome) & (np.abs(n[q, 2]) > .4))]] = 9+i
         return out

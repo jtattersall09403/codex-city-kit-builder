@@ -685,9 +685,9 @@
    "light": true,
    "fixture": "built in",
    "light_at": [
-    1.574,
-    1.144,
-    0.85
+    1.251,
+    0.909,
+    0.95
    ],
    "id": "potterhouse-0",
    "width": 0.62
@@ -802,7 +802,7 @@
   }
  ],
  "cost": {
-  "triangles": 29781,
+  "triangles": 38704,
   "draws": 14,
   "solids": 900
  }

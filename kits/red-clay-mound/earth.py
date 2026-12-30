@@ -142,7 +142,15 @@ def ramp(s, line, w=2.4, z0=None, fall=.45, top=TROD):
         d = b-a; n = math.hypot(d[0], d[1]); u = np.array([d[0]/n, d[1]/n]); v = np.array([-u[1], u[0]])*w/2; e = u*.2; s.m.hull([np.r_[p[:2]+o*v*(1 if t else 1+2*fall*(p[2]-low)/w)+k, p[2] if t else low] for p, k in ((a, -e), (b, e)) for o in (-1, 1) for t in (0, 1)])
 
 
-def causeway(s, line, w=2.2, z0=-1.5, top=TROD): return ramp(s, line, w, z0, .6, top)
+def causeway(s, line, w=2.2, z0=-1.5, top=TROD, logs=.62):
+    """A way of heaped mud through water. logs: metres between the split logs laid across it, trodden half under, that give it a hold and an edge; 0 leaves them out."""
+    from stock import WOOD
+    from lite import works
+    r = ramp(s, line, w, z0, .6, top)
+    if logs:
+        L = np.asarray(line, float); run = np.r_[0, np.cumsum(np.hypot(*np.diff(L[:, :2], axis=0).T))]; at = lambda q: np.array([np.interp(q, run, L[:, j]) for j in range(3)])
+        for i, q in enumerate(np.arange(.3, run[-1]-.9, logs)): d = at(min(q+.4, run[-1]))-at(max(q-.4, 0)); v = np.array([-d[1], d[0], 0])/np.hypot(*d[:2]); v = v+d/np.linalg.norm(d)*s.g.uniform(-.12, .12); p = at(q)-[0, 0, .045]; a, b = (w/2+s.g.uniform(-.12, .22) for _ in range(2)); works.pole(s.m, p-v*a, p+v*b, s.g.uniform(.07, .10), WOOD, sides=7, seed=i*3, taper=.92, col=s.g.uniform(.45, .7))
+    return r
 
 
 def long_wall(s, line, thick, z0, z1, top=None, lean=1/30, fins=(), mat=None, bands=(), chart=True, solid=True, gaps=(), ledges=(), stout=1., left=1.5):
