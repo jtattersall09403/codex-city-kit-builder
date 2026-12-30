@@ -101,10 +101,10 @@ def models():
     piece("BladeBroken", lambda: K.blade(H, HALF-.12, 1.75, .8, 3, upto=.46))
     piece("Ridge", ridge)
     piece("BladeTip", fallen)
-    piece("BarrackFront", front, big=True)
-    piece("BarrackRoof", lambda: shell(False), big=True)
-    piece("BarrackIn", lambda: shell(True), big=True)
-    piece("BarrackEnds", ends)
+    piece("KnightsFront", front, big=True)
+    piece("KnightsRoof", lambda: shell(False), big=True)
+    piece("KnightsIn", lambda: shell(True), big=True)
+    piece("KnightsEnds", ends)
     piece("DoorOld", lambda: K.leaf(1.5, 2.48, seed=4))
     piece("Bar", bar)
     piece("Bunk0", lambda: G.bunk(seed=0)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("Bunk2", lambda: G.bunk(seed=2, head=-1))
@@ -172,10 +172,10 @@ def build():
         S.put("Ridge", 0, y, .8+H+.05, 0, "the ridge along the points")
     S.put("BladeTip", 3.6, y0+STEP*1.15, None, 1.0, "the broken half of a sword"); S.put("BladeTip", -8.6, y0+STEP*2.7, None, .5, "the broken half of a sword")
     S.put("Rubble", 5.2, y0+STEP*.9, None, 1, "broken stone"); S.put("Rubble", -5.6, y0+STEP*3.1, None, 2, "broken stone")
-    S.put("BarrackFront", 0, BY, .85, 0, "the barracks' front"); S.put("BarrackRoof", 0, BY+.4, .85, 0, "the barracks")
+    S.put("KnightsFront", 0, BY, .85, 0, "the barracks' front"); S.put("KnightsRoof", 0, BY+.4, .85, 0, "the barracks")
     S.put("DoorOld", -.75, BY+.1, .88, 0, "the barracks' door", door="knights/barracks/out")
     S.put("Bar", 2.6, BY-1.0, 1.02, .35, "the bar that shut them in")
-    S.doors.append(dict(id="barracks", slot="knights/barracks/out", building="BarrackFront", key="DoorOld", to="Barracks", at=[0, BY+.1, .88], turn=0., arrival=[0, BY-1.7, .92], w=1.5, h=2.5))
+    S.doors.append(dict(id="barracks", slot="knights/barracks/out", building="KnightsFront", key="DoorOld", to="Barracks", at=[0, BY+.1, .88], turn=0., arrival=[0, BY-1.7, .92], w=1.5, h=2.5))
     S.put("Rubble", -4.3, BY-.2, None, .3, "stones that Gideon's builders left")
     S.views = {"from the road": ((-10.5, -27, 2.5), (.5, 0, 5.4), 26), "under the swords": ((.9, -14.6, 2.6), (-.2, 12, 4.6), 22), "from the side": ((23, -8, 3.2), (0, 2, 5), 26), "the barracks' front": ((-3.3, 4.2, 2.6), (.5, 13.5, 3.7), 22), "from the air": ((-26, -24, 22), (0, 2, 4), 28), "from behind": ((13, 36, 4), (0, 12, 5), 26)}
     for i, (k, x, y, h) in enumerate((("fern", 4.4, -11, .8), ("fern", -4.3, -4.8, .7), ("shrub", 8, 6, 1.4), ("leafy", -7.8, 8.6, 1.5), ("fern", 5.6, 11.6, .9), ("tree", -20, 4, 11), ("tree", 19, 16, 12), ("tallpalm", 16, -22, 13), ("shrub", -9.5, -16, 1.2))):
@@ -199,7 +199,7 @@ def camp(S, y0):
 
 def barracks(S):
     R = Space(S, "Barracks", "The knights' barracks", "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu", "guard", "the dead knights", ambient=.09, tone=(.80, .90, 1.), tall=3.4, exposure=.8, zone=(-2.75, .3, 2.75, L-.3))
-    R.put("BarrackIn"); R.put("BarrackEnds")
+    R.put("KnightsIn"); R.put("KnightsEnds")
     R.door("barracks/in", 0, -.12, 0, 90, 1.5, 2.5, "knights", "out to the hall of swords", leaf="DoorOld", partner="knights/barracks/out")
     R.door("tomb/door", 0, L+.12, 0, -90, 1.2, 2.05, "CaptainsTomb", "the captain's tomb", leaf="TombDoor", partner="knights/tomb/in")
     i = 0

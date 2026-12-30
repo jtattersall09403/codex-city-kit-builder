@@ -29,11 +29,11 @@
  ],
  "doors": [
   {
-   "slot": "deep/gallery/top",
+   "slot": "show-kothringi/deep/gallery/top",
    "base": "ARGKoChimeDoor",
    "kind": "entry",
    "leaves": 1,
-   "partner": "hill/deep/out",
+   "partner": "show-kothringi/hill/deep/out",
    "to": "RoyalHall",
    "position": [
     0.02,
@@ -54,11 +54,11 @@
    "says": "up into the royal hall"
   },
   {
-   "slot": "deep/gallery/low",
+   "slot": "show-kothringi/deep/gallery/low",
    "base": "ARGKoChimeDoor",
    "kind": "entry",
    "leaves": 1,
-   "partner": "deep/cairns/in",
+   "partner": "show-kothringi/deep/cairns/in",
    "to": "CairnHall",
    "position": [
     -4.835,
@@ -323,7 +323,8 @@
     0.42,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -339,7 +340,8 @@
     0.42,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -355,7 +357,8 @@
     0.42,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   }
  ],
  "fires": [
@@ -482,11 +485,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.12,
-  "colour": [
-   0.72,
-   0.86,
-   1.0
+  "up": [
+   0.119,
+   0.139,
+   0.158
+  ],
+  "down": [
+   0.089,
+   0.103,
+   0.116
+  ],
+  "sides": [
+   0.106,
+   0.123,
+   0.14
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -604,8 +616,134 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/8-GalleryChimes",
-   "mesh": "ARGKoGalleryChimes",
+   "id": "show-kothringi/ChimeGallery/8-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.326,
+    5.058,
+    2.05
+   ],
+   "yaw": -1.1397,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/9-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.116,
+    2.194,
+    1.248
+   ],
+   "yaw": 2.7365,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/10-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.267,
+    -1.801,
+    0.446
+   ],
+   "yaw": 0.3296,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/11-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.7,
+    -4.867,
+    -0.356
+   ],
+   "yaw": 4.2058,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/12-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.259,
+    -5.421,
+    -1.158
+   ],
+   "yaw": 1.7989,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/13-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.568,
+    -3.179,
+    -1.959
+   ],
+   "yaw": 5.6751,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/14-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.52,
+    0.703,
+    -2.761
+   ],
+   "yaw": 3.2682,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/15-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.625,
+    4.222,
+    -3.563
+   ],
+   "yaw": 7.1445,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/16-ChimeRail",
+   "mesh": "ARGKoChimeRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.14,
+    5.563,
+    -4.365
+   ],
+   "yaw": -1.5457,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/17-ChimeFall0",
+   "mesh": "ARGKoChimeFall0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -618,7 +756,35 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/9-EndWall",
+   "id": "show-kothringi/ChimeGallery/18-ChimeFall1",
+   "mesh": "ARGKoChimeFall1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/19-ChimeFall2",
+   "mesh": "ARGKoChimeFall2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/20-EndWall",
    "mesh": "ARGKoEndWall",
    "type": "STAT",
    "slot": null,
@@ -632,10 +798,10 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/10-ChimeDoor",
+   "id": "show-kothringi/ChimeGallery/21-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
-   "slot": "deep/gallery/top",
+   "slot": "show-kothringi/deep/gallery/top",
    "position": [
     0.02,
     5.571,
@@ -646,7 +812,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/11-EndWall",
+   "id": "show-kothringi/ChimeGallery/22-EndWall",
    "mesh": "ARGKoEndWall",
    "type": "STAT",
    "slot": null,
@@ -660,10 +826,10 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/12-ChimeDoor",
+   "id": "show-kothringi/ChimeGallery/23-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
-   "slot": "deep/gallery/low",
+   "slot": "show-kothringi/deep/gallery/low",
    "position": [
     -4.835,
     2.768,
@@ -674,7 +840,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/13-Behind",
+   "id": "show-kothringi/ChimeGallery/24-Behind",
    "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,
@@ -688,7 +854,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/14-Behind",
+   "id": "show-kothringi/ChimeGallery/25-Behind",
    "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,
@@ -702,7 +868,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/15-Slab7",
+   "id": "show-kothringi/ChimeGallery/26-Slab7",
    "mesh": "ARGKoSlab7",
    "type": "STAT",
    "slot": null,
@@ -716,7 +882,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/16-Slab5",
+   "id": "show-kothringi/ChimeGallery/27-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
@@ -730,7 +896,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/17-Slab4",
+   "id": "show-kothringi/ChimeGallery/28-Slab4",
    "mesh": "ARGKoSlab4",
    "type": "STAT",
    "slot": null,
@@ -744,7 +910,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/18-Slab5",
+   "id": "show-kothringi/ChimeGallery/29-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
@@ -758,7 +924,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/19-Slab5",
+   "id": "show-kothringi/ChimeGallery/30-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
@@ -772,7 +938,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/20-Slab7",
+   "id": "show-kothringi/ChimeGallery/31-Slab7",
    "mesh": "ARGKoSlab7",
    "type": "STAT",
    "slot": null,
@@ -786,7 +952,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/21-Slab5",
+   "id": "show-kothringi/ChimeGallery/32-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
@@ -800,7 +966,7 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/22-Slab5",
+   "id": "show-kothringi/ChimeGallery/33-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
@@ -814,11 +980,5 @@
    "section": "show-kothringi/ChimeGallery"
   }
  ],
- "water": [
-  -3.9,
-  -3.9,
-  3.9,
-  3.9,
-  -10.05
- ]
+ "water": -10.05
 }

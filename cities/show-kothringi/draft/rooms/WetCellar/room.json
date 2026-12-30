@@ -29,11 +29,11 @@
  ],
  "doors": [
   {
-   "slot": "pool/cellar/up",
+   "slot": "show-kothringi/pool/cellar/up",
    "base": "ARGKoDark",
    "kind": "trap",
    "leaves": 1,
-   "partner": "pool/shop/hatch",
+   "partner": "show-kothringi/pool/shop/hatch",
    "to": "RelicSmith",
    "position": [
     1.5,
@@ -259,7 +259,8 @@
     0.4,
     0.8
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -275,7 +276,8 @@
     0.4,
     0.8
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -291,7 +293,8 @@
     0.4,
     0.8
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -307,7 +310,8 @@
     0.28,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -323,7 +327,8 @@
     0.28,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   }
  ],
  "fires": [
@@ -382,11 +387,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.05,
-  "colour": [
-   0.75,
-   0.92,
-   1.0
+  "up": [
+   0.063,
+   0.073,
+   0.077
+  ],
+  "down": [
+   0.05,
+   0.057,
+   0.06
+  ],
+  "sides": [
+   0.058,
+   0.066,
+   0.07
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -490,11 +504,5 @@
    "section": "show-kothringi/WetCellar"
   }
  ],
- "water": [
-  -3.6,
-  -3.6,
-  3.6,
-  3.6,
-  0.62
- ]
+ "water": 0.62
 }

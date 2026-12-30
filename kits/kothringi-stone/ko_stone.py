@@ -206,12 +206,10 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             craft.rope(m, [S(a, t)-way(a, t)*.05 for a in np.linspace(0, math.tau, max(12, n)+1)], .032, craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.), sides=4, col=.55, tail=False)
     if knot and not any(q[3] > .95 for q in gone):
         c = S(0, 1.)*[0, 0, 1]
-        k = stock
-        v0, v1 = k.v("reed", .1), k.v("reed", .9)
-        for (r0, z0), (r1, z1) in zip([(.95, -.22), (.62, .10), (.24, .42), (.30, .54)], [(.62, .10), (.24, .42), (.30, .54), (.05, 1.02)]):
-            A = np.linspace(0, math.tau, 9)
-            P = np.stack([np.stack([q*np.cos(A), q*np.sin(A), np.full(9, w)], -1) for q, w in ((r0, z0), (r1, z1))])+c
-            m.grid(k.mat, P, np.stack([np.stack([np.full(9, .1+w*.5), np.linspace(v0, v1, 9)], -1) for w in (z0, z1)]), .9)
+        def cap(u, t):                                     # one last sheaf bound over the crown, drawn in at a neck and let out in a tuft
+            a, q = math.tau*u, float(np.interp(t, (0, .35, .62, .75, 1), (1.0, .56, .24, .29, .03)))
+            return c+np.array([q*math.cos(a), q*math.sin(a), float(np.interp(t, (0, .35, .62, .75, 1), (-.22, .12, .42, .56, 1.0)))])
+        cover.thatch(m, cap, stock, course=.45, sheaf=.5, thick=.09, seed=seed+7, under=False, out=lambda u, t: (math.cos(math.tau*u), math.sin(math.tau*u), .6))
         craft.bind(m, c+[0, 0, .40], (0, 0, 1), .24, 3, stock, .018)
     return m
 

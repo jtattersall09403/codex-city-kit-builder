@@ -29,11 +29,11 @@
  ],
  "doors": [
   {
-   "slot": "deep/mouth/in",
+   "slot": "show-kothringi/deep/mouth/in",
    "base": "ARGKoChimeDoor",
    "kind": "entry",
    "leaves": 1,
-   "partner": "deep/mouth/out",
+   "partner": "show-kothringi/deep/mouth/out",
    "to": "deep",
    "position": [
     1.745,
@@ -54,11 +54,11 @@
    "says": "out to the hillside"
   },
   {
-   "slot": "deep/cairns/in",
+   "slot": "show-kothringi/deep/cairns/in",
    "base": "ARGKoChimeDoor",
    "kind": "entry",
    "leaves": 1,
-   "partner": "deep/gallery/low",
+   "partner": "show-kothringi/deep/gallery/low",
    "to": "ChimeGallery",
    "position": [
     0.0,
@@ -368,7 +368,8 @@
     0.3,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -384,7 +385,8 @@
     0.6,
     0.5
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -400,7 +402,8 @@
     0.36,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -416,7 +419,8 @@
     0.36,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -432,7 +436,8 @@
     0.36,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   }
  ],
  "fires": [
@@ -453,14 +458,14 @@
    "kind": "torch",
    "fixture": "built in",
    "at": [
-    1.9,
+    -1.9,
     8.8,
     2.0
    ],
    "light": true,
    "why": "beside the way up",
    "out": [
-    -0.211,
+    0.211,
     -0.977
    ]
   },
@@ -599,11 +604,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.14,
-  "colour": [
-   0.75,
-   0.88,
-   1.0
+  "up": [
+   0.141,
+   0.162,
+   0.181
+  ],
+  "down": [
+   0.104,
+   0.119,
+   0.132
+  ],
+  "sides": [
+   0.125,
+   0.143,
+   0.16
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -906,7 +920,7 @@
    "id": "show-kothringi/CairnHall/21-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
-   "slot": "deep/mouth/in",
+   "slot": "show-kothringi/deep/mouth/in",
    "position": [
     1.745,
     -9.897,
@@ -934,7 +948,7 @@
    "id": "show-kothringi/CairnHall/23-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
-   "slot": "deep/cairns/in",
+   "slot": "show-kothringi/deep/cairns/in",
    "position": [
     0.0,
     10.05,
@@ -959,11 +973,5 @@
    "section": "show-kothringi/CairnHall"
   }
  ],
- "water": [
-  -6.2,
-  -4.8,
-  2.2,
-  3.6,
-  -0.12
- ]
+ "water": -0.12
 }

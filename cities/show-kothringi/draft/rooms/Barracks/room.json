@@ -25,11 +25,11 @@
  ],
  "doors": [
   {
-   "slot": "knights/barracks/in",
+   "slot": "show-kothringi/knights/barracks/in",
    "base": "ARGKoDoorOld",
    "kind": "entry",
    "leaves": 1,
-   "partner": "knights/barracks/out",
+   "partner": "show-kothringi/knights/barracks/out",
    "to": "knights",
    "position": [
     0.0,
@@ -50,11 +50,11 @@
    "says": "out to the hall of swords"
   },
   {
-   "slot": "knights/tomb/door",
+   "slot": "show-kothringi/knights/tomb/door",
    "base": "ARGKoTombDoor",
    "kind": "entry",
    "leaves": 1,
-   "partner": "knights/tomb/in",
+   "partner": "show-kothringi/knights/tomb/in",
    "to": "CaptainsTomb",
    "position": [
     0.0,
@@ -165,7 +165,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -181,7 +182,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -197,7 +199,8 @@
     0.26,
     1.2
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -213,7 +216,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -229,7 +233,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -245,7 +250,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -261,7 +267,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -277,7 +284,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -293,7 +301,8 @@
     0.26,
     1.2
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -309,7 +318,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "berth",
@@ -648,18 +658,27 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.09,
-  "colour": [
-   0.8,
-   0.9,
-   1.0
+  "up": [
+   0.103,
+   0.113,
+   0.123
+  ],
+  "down": [
+   0.078,
+   0.085,
+   0.092
+  ],
+  "sides": [
+   0.092,
+   0.101,
+   0.11
   ]
  },
  "mostLightsAtOneSpot": 6,
  "refs": [
   {
-   "id": "show-kothringi/Barracks/0-BarrackIn",
-   "mesh": "ARGKoBarrackIn",
+   "id": "show-kothringi/Barracks/0-KnightsIn",
+   "mesh": "ARGKoKnightsIn",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -672,8 +691,8 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/1-BarrackEnds",
-   "mesh": "ARGKoBarrackEnds",
+   "id": "show-kothringi/Barracks/1-KnightsEnds",
+   "mesh": "ARGKoKnightsEnds",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -689,7 +708,7 @@
    "id": "show-kothringi/Barracks/2-DoorOld",
    "mesh": "ARGKoDoorOld",
    "type": "DOOR",
-   "slot": "knights/barracks/in",
+   "slot": "show-kothringi/knights/barracks/in",
    "position": [
     -0.75,
     -0.12,
@@ -703,7 +722,7 @@
    "id": "show-kothringi/Barracks/3-TombDoor",
    "mesh": "ARGKoTombDoor",
    "type": "DOOR",
-   "slot": "knights/tomb/door",
+   "slot": "show-kothringi/knights/tomb/door",
    "position": [
     0.6,
     15.72,

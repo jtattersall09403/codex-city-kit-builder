@@ -29,11 +29,11 @@
  ],
  "doors": [
   {
-   "slot": "seam/house/in",
+   "slot": "show-kothringi/seam/house/in",
    "base": "ARGKoDoorReedS",
    "kind": "entry",
    "leaves": 1,
-   "partner": "seam/house/out",
+   "partner": "show-kothringi/seam/house/out",
    "to": "seam",
    "position": [
     -0.9,
@@ -56,12 +56,12 @@
  ],
  "bounds": {
   "lo": [
-   -3.48,
+   -3.479,
    -0.457,
    -0.3
   ],
   "hi": [
-   3.798,
+   3.799,
    5.671,
    3.3
   ]
@@ -131,7 +131,8 @@
     0.3,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -147,7 +148,8 @@
     0.3,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -163,7 +165,8 @@
     0.6,
     0.8
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -179,7 +182,8 @@
     0.8,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "berth",
@@ -377,11 +381,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.13,
-  "colour": [
-   1.0,
-   0.92,
-   0.82
+  "up": [
+   0.169,
+   0.158,
+   0.143
+  ],
+  "down": [
+   0.124,
+   0.116,
+   0.105
+  ],
+  "sides": [
+   0.15,
+   0.14,
+   0.127
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -418,7 +431,7 @@
    "id": "show-kothringi/FounderHouse/2-DoorReedS",
    "mesh": "ARGKoDoorReedS",
    "type": "DOOR",
-   "slot": "seam/house/in",
+   "slot": "show-kothringi/seam/house/in",
    "position": [
     -1.425,
     -0.12,

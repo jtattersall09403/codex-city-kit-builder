@@ -25,11 +25,11 @@
  ],
  "doors": [
   {
-   "slot": "knights/tomb/in",
+   "slot": "show-kothringi/knights/tomb/in",
    "base": "ARGKoTombDoor",
    "kind": "entry",
    "leaves": 1,
-   "partner": "knights/tomb/door",
+   "partner": "show-kothringi/knights/tomb/door",
    "to": "Barracks",
    "position": [
     0.0,
@@ -127,7 +127,8 @@
     0.7,
     0.6
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -143,7 +144,8 @@
     0.28,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -159,7 +161,8 @@
     0.28,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "container",
@@ -238,6 +241,30 @@
    ],
    "light": true,
    "why": "lit again by those who opened the door"
+  },
+  {
+   "id": "c0",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    1.35,
+    -0.5,
+    0.06
+   ],
+   "light": true,
+   "why": "set down by the coffin's corner"
+  },
+  {
+   "id": "c1",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    -1.35,
+    -0.4,
+    0.06
+   ],
+   "light": true,
+   "why": "set down by the coffin's corner"
   }
  ],
  "lights": [],
@@ -245,11 +272,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.04,
-  "colour": [
-   0.8,
-   0.9,
-   1.0
+  "up": [
+   0.14,
+   0.155,
+   0.169
+  ],
+  "down": [
+   0.103,
+   0.114,
+   0.124
+  ],
+  "sides": [
+   0.124,
+   0.137,
+   0.15
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -314,7 +350,7 @@
    "id": "show-kothringi/CaptainsTomb/4-TombDoor",
    "mesh": "ARGKoTombDoor",
    "type": "DOOR",
-   "slot": "knights/tomb/in",
+   "slot": "show-kothringi/knights/tomb/in",
    "position": [
     -0.6,
     -3.15,

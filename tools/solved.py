@@ -68,12 +68,28 @@ def by_hand(text):
     return sorted(out.items())
 
 
+def lent(city):
+    """The kits whose show this is: a show only places what kits/<kit id>/ makes, so their code answers for its surfaces."""
+    f = ROOT / 'kits/register.json'
+    rows = json.loads(f.read_text(encoding='utf-8')).get('kits', []) if f.is_file() else []
+    return sorted({d for r in rows for d in r.get('folders', ()) if f'cities/{city}' in r.get('folders', ()) and d.startswith('kits/')})
+
+
 def files(city, ref=None):
-    """{path: text} of a city's Python."""
+    """{path: text} of a city's Python, and of the kits it shows."""
     d = f'cities/{city}'
+    if city.startswith('show-') and (k := lent(city)):
+        more = {}
+        for q in k:
+            if ref:
+                more |= {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, q).splitlines() if f.endswith('.py')}
+            else:
+                more |= {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / q).rglob('*.py'))}
+    else:
+        more = {}
     if ref:
-        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')} | more
+    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))} | more
 
 
 def painters(texts):

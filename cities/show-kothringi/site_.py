@@ -120,7 +120,7 @@ class Space:
         self.put(key, r*math.cos(a*D), r*math.sin(a*D), z, a*D-math.pi/2, what)
 
     def spot(self, i, role, x, y, z, turn_, size, built=False):
-        self.res.append(dict(role=role, id=i, position=[round(float(v), 3) for v in (x, y, z)]+[round(float((turn_+math.pi) % math.tau-math.pi), 4)], extent=[float(v) for v in size], built=built))
+        self.res.append(dict(role=role, id=i, position=[round(float(v), 3) for v in (x, y, z)]+[round(float((turn_+math.pi) % math.tau-math.pi), 4)], extent=[float(v) for v in size], built=built, **({"top": 0.} if role == "top" else {})))
 
     def arc(self, i, role, r, a, size, z=0., built=False, gap=.03):
         """A spot with its back to a round wall. A straight back stands off a curve by its own sagitta."""
@@ -244,16 +244,16 @@ class Space:
         zone = self.zone or (lo[0]+.7, lo[1]+.7, hi[0]-.7, hi[1]-.7)
         r3 = lambda v: [round(float(x), 3) for x in v]
         arr = r3(self.arrival or (0, 0, 0, 0))
-        rows = [dict(id=f"{CITY}/{self.name}/{i}-{r['key']}", mesh=PRE+r["key"], type="DOOR" if r["door"] else "STAT", slot=r["door"], position=r3(r["at"]), yaw=round(r["yaw"], 4), scale=1., section=f"{CITY}/{self.name}") for i, r in enumerate(self.refs)]
+        rows = [dict(id=f"{CITY}/{self.name}/{i}-{r['key']}", mesh=PRE+r["key"], type="DOOR" if r["door"] else "STAT", slot=r["door"] and f"{CITY}/{r['door']}", position=r3(r["at"]), yaw=round(r["yaw"], 4), scale=1., section=f"{CITY}/{self.name}") for i, r in enumerate(self.refs)]
         room = dict(shell=self.name, slot=f"{CITY}/{self.name}", scene=self.s.name, title=self.title, about=self.about, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", operator=self.whose, built=dict(by=self.by, holder=self.whose),
-                    gives=self.gives, arrival=arr, doors=[{**d, "position": r3(d["position"]), "arrival": r3(d["arrival"])} for d in self.doors], bounds=dict(lo=r3(lo), hi=r3(hi)),
+                    gives=self.gives, arrival=arr, doors=[{**d, "slot": f"{CITY}/{d['slot']}", "partner": f"{CITY}/{d['partner']}", "position": r3(d["position"]), "arrival": r3(d["arrival"])} for d in self.doors], bounds=dict(lo=r3(lo), hi=r3(hi)),
                     zones=[dict(zone="A", lo=[*r3(zone[:2]), 0.], hi=[*r3(zone[2:]), self.tall], floor=round((zone[2]-zone[0])*(zone[3]-zone[1])*(.78 if self.out is None else 1), 1), headroom=min(self.tall, 3.))],
                     uses=[], serves=[], checks={}, routes={}, walls=[], views={k: v for k, v in self.views.items()}, reserves=self.res, fires=self.burning(), lights=self.lights, plants=self.plants, people=self.people, held=[],
-                    ambient=dict(level=self.ambient, colour=list(self.tone)), mostLightsAtOneSpot=6, refs=rows)
+                    ambient={k: [round(min(.5, self.ambient*q*c+.02), 3) for c in self.tone] for k, q in (("up", 1.15), ("down", .8), ("sides", 1.))}, mostLightsAtOneSpot=6, refs=rows)
         if self.out is not None:
             room.update(outdoors=True, world=self.world((0, 0, 0)), doors=[dict(slot="the way in", kind="way in", position=arr, arrival=arr)])
         if self.water is not None:
-            room["water"] = self.water
+            room["water"] = self.water[4]
         self.settle(room, solids)
         furnish = dict(room=self.name, kind=self.kind, whose=self.whose, about=self.about, things=self.things, left_free=self.left)
         (f/"room.json").write_text(json.dumps(room, indent=1)+"\n")

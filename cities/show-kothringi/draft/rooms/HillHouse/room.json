@@ -25,11 +25,11 @@
  ],
  "doors": [
   {
-   "slot": "hill/house/in",
+   "slot": "show-kothringi/hill/house/in",
    "base": "ARGKoDoorPlank",
    "kind": "entry",
    "leaves": 1,
-   "partner": "hill/house/out",
+   "partner": "show-kothringi/hill/house/out",
    "to": "hill",
    "position": [
     0.0,
@@ -127,7 +127,8 @@
     0.82,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -143,7 +144,8 @@
     0.82,
     1.0
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -159,7 +161,8 @@
     0.3,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -175,7 +178,8 @@
     0.3,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -191,7 +195,8 @@
     0.36,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "table",
@@ -413,11 +418,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.05,
-  "colour": [
-   1.0,
-   0.92,
-   0.82
+  "up": [
+   0.158,
+   0.147,
+   0.133
+  ],
+  "down": [
+   0.116,
+   0.108,
+   0.099
+  ],
+  "sides": [
+   0.14,
+   0.13,
+   0.118
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -496,7 +510,7 @@
    "id": "show-kothringi/HillHouse/5-DoorPlank",
    "mesh": "ARGKoDoorPlank",
    "type": "DOOR",
-   "slot": "hill/house/in",
+   "slot": "show-kothringi/hill/house/in",
    "position": [
     -0.525,
     -3.55,

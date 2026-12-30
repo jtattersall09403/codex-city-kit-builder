@@ -282,13 +282,13 @@ def rockroom():
     def f(s, v, d=0.):
         s, v = np.broadcast_arrays(np.asarray(s, float), np.asarray(v, float))
         q = np.array([np.r_[L.interpolate(float(min(max(k, 0), L.length))).coords[0]] for k in s.ravel()]).reshape(*s.shape, 2)
-        c = np.array([0, dp*.5])
+        c = np.array([0, .12])                              # the roof closes against the old front, so no gap is left over it
         t = np.clip((v-2.2)/(V-2.2), 0, 1)
         xy = q+(c-q)*(t**1.35)[..., None]
         z = np.where(v < 2.2, v, 2.2+(h-2.2)*np.sin(t*math.pi/2))
         p = np.concatenate([xy, z[..., None]], -1)
         e = (.16*wave(p, 1.7, 4)+.07*wave(p, .6, 5))*np.clip(np.minimum(s, L.length-s)/.6, 0, 1)*(1-.7*t)
-        n = np.concatenate([(q-c)/np.linalg.norm(q-c, axis=-1, keepdims=True), 0*z[..., None]], -1)
+        n = np.concatenate([(q-[0, dp*.45])/np.linalg.norm(q-[0, dp*.45], axis=-1, keepdims=True), 0*z[..., None]], -1)
         return p+n*e[..., None]
     def shade(P_, s, v):
         lime = np.clip((1.75+.12*wave(P_, .9, 3)-P_[:, 2])/.12, 0, 1)[:, None]

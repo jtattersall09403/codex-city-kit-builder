@@ -29,11 +29,11 @@
  ],
  "doors": [
   {
-   "slot": "seam/mine/in",
+   "slot": "show-kothringi/seam/mine/in",
    "base": "ARGKoDark",
    "kind": "entry",
    "leaves": 1,
-   "partner": "seam/mine/out",
+   "partner": "show-kothringi/seam/mine/out",
    "to": "seam",
    "position": [
     0.0,
@@ -537,11 +537,20 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.12,
-  "colour": [
-   0.86,
-   0.95,
-   1.0
+  "up": [
+   0.139,
+   0.151,
+   0.158
+  ],
+  "down": [
+   0.103,
+   0.111,
+   0.116
+  ],
+  "sides": [
+   0.123,
+   0.134,
+   0.14
   ]
  },
  "mostLightsAtOneSpot": 6,

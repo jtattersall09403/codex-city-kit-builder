@@ -29,11 +29,11 @@
  ],
  "doors": [
   {
-   "slot": "pool/guest/in",
+   "slot": "show-kothringi/pool/guest/in",
    "base": "ARGKoDoorReed",
    "kind": "entry",
    "leaves": 1,
-   "partner": "pool/guest/out",
+   "partner": "show-kothringi/pool/guest/out",
    "to": "pool",
    "position": [
     0.0,
@@ -144,7 +144,8 @@
     0.3,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -160,7 +161,8 @@
     0.3,
     0.44
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "top",
@@ -176,7 +178,8 @@
     0.4,
     0.9
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "role": "berth",
@@ -525,11 +528,20 @@
  ],
  "held": [],
  "ambient": {
-  "level": 0.16,
-  "colour": [
-   1.0,
-   0.92,
-   0.82
+  "up": [
+   0.204,
+   0.189,
+   0.171
+  ],
+  "down": [
+   0.148,
+   0.138,
+   0.125
+  ],
+  "sides": [
+   0.18,
+   0.167,
+   0.151
   ]
  },
  "mostLightsAtOneSpot": 6,
@@ -566,7 +578,7 @@
    "id": "show-kothringi/GuestHouse/2-DoorReed",
    "mesh": "ARGKoDoorReed",
    "type": "DOOR",
-   "slot": "pool/guest/in",
+   "slot": "show-kothringi/pool/guest/in",
    "position": [
     -0.575,
     -4.8,
