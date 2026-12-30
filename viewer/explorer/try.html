@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<!-- One scene by itself: python -m http.server, then viewer/explorer/try.html?at=/work/explore/<city>/<scene>/ -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scene</title><style>html,body{margin:0;height:100%;background:#0d1210}#x{height:100dvh}</style></head>
+<body><div id="x"></div><script type="module">
+import { open } from './explorer.js';
+const q = new URLSearchParams(location.search), bare = q.has('bare');
+window.failed = null;
+open(document.getElementById('x'), q.get('at'), q.get('scene') || '', { bare, still: bare, onSpot: s => { console.log('note', JSON.stringify({ ...s, picture: s.picture.length })); window.note = s; } }).then(x => window.explorer = x, e => { window.failed = String(e && e.stack || e); });
+</script></body></html>

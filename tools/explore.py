@@ -1,0 +1,43 @@
+"""Packs the review scenes of a city for the owner's page, and draws their pictures.
+
+    python tools/explore.py <city> [--scenes a,b] [--pictures] [--walk] [--all] [--folder DIR]
+
+It reads cities/<city>/scenes.json, draft/ and draft/Data, and writes work/explore/<city>/<scene>/ and pictures/. docs/explorer.md
+says what scenes.json holds and what each complaint means. --walk opens every door both ways in a browser and says where one falls
+or sticks. --all takes the scenes not marked for review too. It ends with 1 when something is wrong.
+"""
+import argparse, json, subprocess, sys, time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT/'viewer/explorer'))
+
+
+def one(a):
+    import pack
+    name, folder, S, out = a; t = time.time(); C = pack.City(name, folder); pack.scene(C, S, out); return S['id'], list(dict.fromkeys(C.wrong)), time.time()-t
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('city'); ap.add_argument('--scenes', default=''); ap.add_argument('--folder', type=Path)
+    for k in ('--pictures', '--walk', '--all', '--drawn'): ap.add_argument(k, action='store_true', help='with --pictures: the packs are there already' if k == '--drawn' else None)
+    a = ap.parse_args(); at = a.folder or ROOT/'cities'/a.city; f = at/'scenes.json'; want = [s for s in a.scenes.split(',') if s]
+    if not f.is_file(): raise SystemExit(f'{f} is not there: docs/explorer.md says what it holds')
+    try: rows = json.loads(f.read_text())['scenes']
+    except (ValueError, KeyError) as e: raise SystemExit(f'{f}: {e!r}')
+    S = [s for s in rows if (s['id'] in want if want else a.all or s.get('review'))]; bad = []
+    if not S: raise SystemExit('no scene to pack: none has "review": true' if not want else f'no scene called {a.scenes}: there are {[s["id"] for s in rows]}')
+    for s in S: bad += [f"{s['id']}: scenes.json gives no `{k}`" for k in ('title', 'centre', 'radius', 'start', 'views') if k not in s]
+    if bad: raise SystemExit('\n'.join(bad))
+    mid = lambda s: [c+a for c, a in zip(s['centre'], s.get('at') or (0, 0))]
+    bad += [f"{a_['id']} and {b['id']} lie on one another: each scene's `centre` is in the city's metres, or give each its `at`" for i, a_ in enumerate(S) for b in S[:i] if sum((p-q)**2 for p, q in zip(mid(a_), mid(b))) < 100]
+    out = ROOT/'work/explore'/a.city; out.mkdir(parents=True, exist_ok=True)
+    if not a.drawn:
+        with ProcessPoolExecutor(min(2, len(S))) as ex:
+            for i, w, t in ex.map(one, [(a.city, a.folder, s, out) for s in S]): print(f'{i}: packed in {t:.0f} s'); bad += [f'{i}: {q}' for q in w]
+    if a.pictures or a.walk:
+        r = subprocess.run(['node', str(ROOT/'viewer/explorer/shoot.js'), str(out), ','.join(s['id'] for s in S), *(['pictures'] if a.pictures else []), *(['walk'] if a.walk else [])]); bad += ['the browser found faults: see above'] if r.returncode else []
+    for q in bad: print('WRONG', q)
+    print(f"{len(bad)} faults" if bad else 'nothing wrong'); return bool(bad)
+
+
+if __name__ == '__main__': sys.exit(main())

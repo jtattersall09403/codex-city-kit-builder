@@ -99,11 +99,12 @@ def basalt(seed=71):
     m = 4.0
     ident, count, edge, bed, det, h, tone, g = _masonry(seed, (200, 330), (260, 640), 'dark_rock', joint=9, lift=.014, proud=.010,
                                                        tilt=.006, rough=.0050, warp=5, corner=22)
-    base = np.array([.060, .057, .052], 'f4') * (1 + .28 * tone[..., None])
+    base = np.array([.105, .099, .089], 'f4') * (1 + .28 * tone[..., None])
     c = base * np.clip(det, .4, 2.2)[..., None]
     c = mix(c, np.array([.12, .112, .098], 'f4'), .5 * ease(cavity(h, 5), .3, 1))
-    moss = ease(noise(seed + 41, 4, 60, 1.2) + .9 * (1 - ease(edge, 0, 40)), .75, 1.7)
-    c = mix(c, MOSS * (1 + .5 * noise(seed + 42, 120, 700, .3)[..., None].clip(-1, 1)), .85 * moss)
+    fine = noise(seed + 42, 90, 700, .5)                 # it creeps out of the joints and thins to a stain, never a blot
+    moss = ease(.55 * noise(seed + 41, 3, 24, 1.2) + .55 * fine + 1.25 * (1 - ease(edge, 0, 34)) - .35 * ease(cavity(h, 5), .2, 1), .75, 2.3)
+    c = mix(c, .62 * MOSS * (1 + .4 * fine[..., None].clip(-1, 1)), .70 * moss)
     h += .003 * moss
     return c, h, (.42 - .36 * moss) * bed, m
 
@@ -133,12 +134,18 @@ def plaster(seed=91):
 
 def rock(seed=111):
     """The fresh and the old break of the hill, for the cut."""
-    det, hd = grain('quarry_wall')
-    d2, h2 = grain('dark_rock')
-    k = ease(noise(seed, 2, 12), -.2, .6)
-    c = _stone(seed + 20, det * (1 - k) + d2 * k, .4 * noise(seed + 1, 3, 20) - .1, .35)
-    h = .011 * hd * (1 - k) + .012 * h2 * k + .02 * noise(seed + 4, 2, 12, 1.8)
-    return c, h.astype('f4'), .10, 4.0
+    det, hd = grain('rock_05')
+    d2, h2 = grain('quarry_wall')
+    k = ease(noise(seed, 2, 12), -.4, .8)
+    y, x = np.mgrid[0:N, 0:N].astype('f4') * (2 * np.pi / N)
+    bend = noise(seed + 6, 2, 10) * 1.1
+    pick = np.maximum(0, np.sin(46 * x + 30 * y + bend)) ** .6 * ease(noise(seed + 7, 5, 30), -.5, .6)      # slanting pick marks, where the break is fresh
+    big = noise(seed + 4, 2, 14, 1.8)
+    h = .010 * hd * (1 - k) + .012 * h2 * k + .024 * big + .0055 * pick * (1 - k)
+    c = _stone(seed + 20, det * (1 - k) + d2 * k, .5 * (1 - k) + .5 * noise(seed + 1, 3, 20) - .2, .15)
+    c = mix(c, UMBER, .55 * ease(-cavity(h.astype('f4'), 9), .3, 1.3))
+    c = mix(c, PALE * 1.15, .35 * ease(cavity(h.astype('f4'), 5), .3, 1.2) * (1 - .6 * k))
+    return c * 1.35, h.astype('f4'), .10, 4.0
 
 
 def ivory(seed=131):
@@ -147,7 +154,7 @@ def ivory(seed=131):
     ident, count, edge, bed, det, h, tone, g = _masonry(seed, (330, 350), (560, 640), 'rock_01', joint=3, lift=.003, proud=.001,
                                                        tilt=.0006, rough=.0009, warp=.8, corner=5)
     c = np.array([.47, .475, .44], 'f4') * np.clip(det, .5, 1.5)[..., None] ** 1.4 * (1 + .05 * tone[..., None])
-    run = noise(seed + 5, 2, 60, 1.2, .12)
+    run = noise(seed + 5, 2, 60, 1.2, 7)                                # rain marks run down
     c = mix(c, np.array([.16, .18, .155], 'f4'), .5 * ease(run, .4, 2.2))
     c = mix(c, UMBER, .7 * (1 - ease(edge, 0, 5)))
     return c, h, .3, m
@@ -163,35 +170,10 @@ def velothi(seed=151):
     return c, (.0055 * rib + .0018 * hd).astype('f4'), .22, 4.0
 
 
-def timber(seed=171):
-    """Hewn jungle hardwood. Boards run along U: eight strips of 0.25 m, twice, so beams and planks share it."""
-    det, hd = grain('wood_planks_dirt')
-    m = 4.0
-    # The scan's boards run upright. Turn it so the grain follows U, then recut into our own boards.
-    det, hd = det.T, hd.T
-    fine = noise(seed, 6, 700, .8, .016)
-    slow = noise(seed + 1, 2, 60, 1.2, .05)
-    y, x = np.mgrid[0:N, 0:N]
-    board = y // 128
-    v = (y % 128).astype('f4')
-    g = np.random.default_rng(seed)
-    d = np.minimum(v, 127 - v) + 1.4 * noise(seed + 2, 6, 60, 1.0, .1)
-    off = g.integers(0, N, 16)
-    xx = (x + off[board]) % N
-    fine, slow = fine[y, xx], slow[y, xx]
-    knots = noise(seed + 4, 6, 26, 1.0, .5)[y, xx]
-    knot = ease(knots, 2.1, 2.9)
-    tone = g.normal(0, .16, 16)[board]
-    c = np.array([.150, .092, .052], 'f4') * (1 + tone + .30 * slow + .26 * fine)[..., None].clip(.25, 2.2)
-    grey = ease(noise(seed + 5, 2, 30, 1.2, .3), -.2, 1.6)
-    c = mix(c, np.array([.175, .150, .120], 'f4') * (1 + .24 * fine)[..., None].clip(.3, 2), .5 * grey)
-    c = mix(c, UMBER * .7, .7 * knot)
-    split = ease(fine, 1.9, 2.7)
-    c = mix(c, UMBER * .5, .8 * split)
-    edge = ease(d, 0, 7)
-    c = mix(UMBER * .45, c, edge)
-    h = .006 * edge + .0009 * fine - .0022 * split + .0016 * slow + .002 * knot
-    return c, h.astype('f4'), .16 * edge, m
+def timber():
+    """The town's indoor timber by the shared recipe: a brown jungle hardwood, adzed, a little smoked, never oiled."""
+    from . import wood
+    return wood.timber(wood.Wood(base=(122, 94, 66), grey=.30, smoke=.12, wear=.45, checks=.55, knots=4., tool='adze', seed=17))
 
 
 SHEETS = dict(ashlar=ashlar, rubble=rubble, flags=flags, slab=slab, basalt=basalt, plaster=plaster, rock=rock, ivory=ivory,

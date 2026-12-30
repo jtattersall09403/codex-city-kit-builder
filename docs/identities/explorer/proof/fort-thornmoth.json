@@ -1,0 +1,142 @@
+{
+ "kit": "fort-thornmoth",
+ "scenes": [
+  {
+   "id": "fort",
+   "title": "Fort Thornmoth",
+   "peoples": [
+    "imperial"
+   ],
+   "review": true,
+   "line": "A small frontier fort of the Legion on its rise over the river, kept now by the Archwardens.",
+   "centre": [
+    -243,
+    -35
+   ],
+   "radius": 62,
+   "rooms": [
+    "MothArms",
+    "MothBarracks",
+    "MothBond",
+    "MothCaptain"
+   ],
+   "names": {
+    "MothArms": "The arms store",
+    "MothBarracks": "The barracks",
+    "MothBond": "The bond house",
+    "MothCaptain": "The captain's rooms"
+   },
+   "start": [
+    -229,
+    -35,
+    10.5,
+    270
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "from the river path",
+     "eye": [
+      -196,
+      -60,
+      9
+     ],
+     "look": [
+      -236,
+      -38,
+      14
+     ],
+     "lens": 30
+    },
+    {
+     "name": "from the west road",
+     "eye": [
+      -292,
+      -20,
+      14
+     ],
+     "look": [
+      -250,
+      -36,
+      14
+     ],
+     "lens": 30
+    },
+    {
+     "name": "in the yard",
+     "eye": [
+      -231,
+      -37.5,
+      12.1
+     ],
+     "look": [
+      -252,
+      -28,
+      12.5
+     ],
+     "lens": 24
+    },
+    {
+     "name": "in the yard at night",
+     "eye": [
+      -262,
+      -41,
+      12.1
+     ],
+     "look": [
+      -240,
+      -28,
+      12.5
+     ],
+     "lens": 24,
+     "hour": "night"
+    },
+    {
+     "name": "over the counter",
+     "room": "MothArms",
+     "eye": [
+      -1.55,
+      1.25,
+      1.62
+     ],
+     "look": [
+      -4.1,
+      -1.35,
+      1.1
+     ],
+     "lens": 20
+    },
+    {
+     "name": "in the barracks",
+     "room": "MothBarracks",
+     "eye": [
+      -1.0,
+      -1.8,
+      1.62
+     ],
+     "look": [
+      -5,
+      1.6,
+      1.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the captain's table",
+     "room": "MothCaptain",
+     "eye": [
+      -1.4,
+      -1.6,
+      1.62
+     ],
+     "look": [
+      -4.6,
+      1.4,
+      1.1
+     ],
+     "lens": 20
+    }
+   ]
+  }
+ ]
+}
