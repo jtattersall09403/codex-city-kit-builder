@@ -30,8 +30,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('city'); ap.add_argument('scene'); ap.add_argument('views', nargs='*'); ap.add_argument('--loop', type=float); ap.add_argument('--wide', type=int, default=480); ap.add_argument('--out', type=Path); a = ap.parse_args()
     at = ROOT/'work/explore'/a.city; S = json.loads((at/a.scene/'scene.json').read_text()); out = a.out or at/'strips'; out.mkdir(parents=True, exist_ok=True); extra = ROOT/'cities'/a.city/'strips.json'; V = [*S['views'], *(json.loads(extra.read_text()) if extra.is_file() else [])]; V = [v for v in V if not a.views or v['name'] in a.views]; jobs = []
     for v in V: T, what = (a.loop, 'given') if a.loop else (v['loop'], v.get('what', '')) if v.get('loop') else loop_of(S, v); jobs.append(dict(v, times=moments(T), T=T, what=what, wide=a.wide, file=str(out/('_'+v['name'].replace(' ', '-')))))
-    def run(i): f = out/f'_jobs{i}.json'; f.write_text(json.dumps(jobs[i::3])); return subprocess.run(['node', str(ROOT/'tools/water/strip.js'), str(at), a.scene, str(f)]).returncode if jobs[i::3] else 0
-    with ThreadPoolExecutor(3) as ex: bad = any(ex.map(run, range(3)))
+    def run(i): f = out/f'_jobs{i}.json'; f.write_text(json.dumps(jobs[i::4])); return subprocess.run(['node', str(ROOT/'tools/water/strip.js'), str(at), a.scene, str(f)]).returncode if jobs[i::4] else 0
+    with ThreadPoolExecutor(4) as ex: bad = any(ex.map(run, range(4)))
     for j in jobs:
         I = [Image.open(f"{j['file']}-{i}.jpg").convert('RGB') for i in range(9)]; w, h = I[0].size; W = Image.new('RGB', (w*3, (h+18)*3), (20, 20, 20)); d = ImageDraw.Draw(W); G = [np.asarray(x.convert('L'), float) for x in I]
         for i, x in enumerate(I): W.paste(x, (i % 3*w, i//3*(h+18)+18)); d.text((i % 3*w+4, i//3*(h+18)+3), NAMES[i]+(f'   {j["times"][i]:.2f} s' if i < 6 else ''), fill=(230, 230, 230))
