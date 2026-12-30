@@ -70,7 +70,7 @@
    0.511
   ],
   "hi": [
-   11.48,
+   11.64,
    4.581,
    6.579
   ]
@@ -276,6 +276,23 @@
     1.95
    ],
    "built": true
+  },
+  {
+   "id": "hallrack",
+   "role": "top",
+   "position": [
+    10.35,
+    1.05,
+    2.01,
+    1.5708
+   ],
+   "extent": [
+    1.7,
+    0.2,
+    0.03
+   ],
+   "built": true,
+   "head": 0.9
   },
   {
    "id": "charts",
@@ -1336,15 +1353,15 @@
    "id": "at-af00",
    "role": "store",
    "position": [
-    8.65,
-    0.55,
+    2.05,
+    3.15,
     1.3,
-    2.7489
+    -3.1416
    ],
    "extent": [
-    0.5,
-    0.434,
-    0.666
+    1.113,
+    0.36,
+    0.71
    ],
    "built": false
   },
@@ -1352,10 +1369,74 @@
    "id": "at-af01",
    "role": "store",
    "position": [
-    3.15,
-    3.15,
+    8.05,
+    2.55,
     1.3,
-    2.7489
+    -3.1416
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af02",
+   "role": "store",
+   "position": [
+    3.55,
+    -0.55,
+    1.3,
+    -2.7489
+   ],
+   "extent": [
+    0.62,
+    0.682,
+    0.943
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af03",
+   "role": "store",
+   "position": [
+    3.45,
+    2.55,
+    1.3,
+    0.3927
+   ],
+   "extent": [
+    0.302,
+    0.285,
+    0.161
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af04",
+   "role": "store",
+   "position": [
+    6.55,
+    2.65,
+    1.3,
+    0.0
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af05",
+   "role": "store",
+   "position": [
+    8.55,
+    0.75,
+    1.3,
+    1.9635
    ],
    "extent": [
     0.292,
@@ -1365,11 +1446,75 @@
    "built": false
   },
   {
-   "id": "at-af02",
+   "id": "at-af06",
    "role": "store",
    "position": [
-    6.45,
-    2.65,
+    -3.05,
+    -3.05,
+    1.3,
+    -0.3927
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af07",
+   "role": "store",
+   "position": [
+    3.15,
+    3.15,
+    1.3,
+    2.7489
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af08",
+   "role": "store",
+   "position": [
+    7.95,
+    0.45,
+    1.3,
+    0.3927
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af09",
+   "role": "store",
+   "position": [
+    9.75,
+    2.45,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af010",
+   "role": "store",
+   "position": [
+    -1.35,
+    -3.15,
     1.3,
     0.0
    ],
@@ -1381,13 +1526,13 @@
    "built": false
   },
   {
-   "id": "at-af03",
+   "id": "at-af011",
    "role": "store",
    "position": [
-    7.85,
-    0.45,
+    -2.05,
+    -3.15,
     1.3,
-    0.3927
+    0.0
    ],
    "extent": [
     0.49,
@@ -1397,27 +1542,11 @@
    "built": false
   },
   {
-   "id": "at-af04",
+   "id": "at-af013",
    "role": "store",
    "position": [
-    8.65,
-    2.45,
-    1.3,
-    0.7854
-   ],
-   "extent": [
-    0.41,
-    0.466,
-    0.535
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af05",
-   "role": "store",
-   "position": [
-    -5.05,
-    -3.05,
+    -5.15,
+    -2.95,
     1.3,
     0.0
    ],
@@ -1429,13 +1558,13 @@
    "built": false
   },
   {
-   "id": "at-af06",
+   "id": "at-af014",
    "role": "store",
    "position": [
-    3.45,
-    -0.35,
+    -5.35,
+    0.15,
     1.3,
-    -2.7489
+    1.5708
    ],
    "extent": [
     0.39,
@@ -1445,13 +1574,13 @@
    "built": false
   },
   {
-   "id": "at-af07",
+   "id": "at-af015",
    "role": "store",
    "position": [
-    -3.05,
-    -3.05,
+    8.85,
+    0.15,
     1.3,
-    -0.3927
+    -1.5708
    ],
    "extent": [
     0.518,
@@ -1461,7 +1590,7 @@
    "built": false
   },
   {
-   "id": "at-bf08",
+   "id": "at-bf016",
    "role": "store",
    "position": [
     -9.05,
@@ -1477,7 +1606,7 @@
    "built": false
   },
   {
-   "id": "at-bf09",
+   "id": "at-bf017",
    "role": "store",
    "position": [
     -10.85,
@@ -1493,7 +1622,7 @@
    "built": false
   },
   {
-   "id": "at-bf011",
+   "id": "at-bf019",
    "role": "store",
    "position": [
     -11.45,
@@ -1509,7 +1638,7 @@
    "built": false
   },
   {
-   "id": "at-bf012",
+   "id": "at-bf020",
    "role": "store",
    "position": [
     -11.25,
@@ -1525,7 +1654,7 @@
    "built": false
   },
   {
-   "id": "at-bf013",
+   "id": "at-bf021",
    "role": "store",
    "position": [
     -14.75,
@@ -1541,7 +1670,7 @@
    "built": false
   },
   {
-   "id": "at-ff014",
+   "id": "at-ff022",
    "role": "store",
    "position": [
     -14.85,
@@ -1557,7 +1686,7 @@
    "built": false
   },
   {
-   "id": "at-ff015",
+   "id": "at-ff023",
    "role": "store",
    "position": [
     -11.25,
@@ -1573,7 +1702,7 @@
    "built": false
   },
   {
-   "id": "at-ff016",
+   "id": "at-ff024",
    "role": "store",
    "position": [
     -11.55,
@@ -1589,7 +1718,7 @@
    "built": false
   },
   {
-   "id": "at-ff017",
+   "id": "at-ff025",
    "role": "store",
    "position": [
     -14.75,
@@ -1605,7 +1734,7 @@
    "built": false
   },
   {
-   "id": "at-ff019",
+   "id": "at-ff027",
    "role": "store",
    "position": [
     -10.65,
@@ -1621,7 +1750,7 @@
    "built": false
   },
   {
-   "id": "at-ff020",
+   "id": "at-ff028",
    "role": "store",
    "position": [
     -14.75,
@@ -1637,7 +1766,7 @@
    "built": false
   },
   {
-   "id": "at-ff021",
+   "id": "at-ff029",
    "role": "store",
    "position": [
     -11.15,
@@ -1653,7 +1782,7 @@
    "built": false
   },
   {
-   "id": "at-ff022",
+   "id": "at-ff030",
    "role": "store",
    "position": [
     -14.75,
@@ -2051,14 +2180,14 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/12-HungFish",
-   "mesh": "ARGWtHungFish",
+   "id": "freebooters-berth/ShipHall/12-HallLarder0",
+   "mesh": "ARGWtHallLarder0",
    "type": "STAT",
    "slot": null,
    "position": [
-    4.8,
-    2.62,
-    5.63
+    0.0,
+    0.0,
+    0.0
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -2070,16 +2199,226 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.2,
-    2.62,
-    5.63
+    4.971,
+    2.3,
+    5.454
    ],
-   "yaw": 0.5,
+   "yaw": 4.0001,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/14-CableIn",
+   "id": "freebooters-berth/ShipHall/14-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.314,
+    2.3,
+    5.413
+   ],
+   "yaw": 1.6943,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/15-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.657,
+    2.3,
+    5.389
+   ],
+   "yaw": 0.2573,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/16-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.0,
+    2.3,
+    5.381
+   ],
+   "yaw": 0.1038,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/17-HungFlower",
+   "mesh": "ARGWtHungFlower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.343,
+    2.3,
+    5.389
+   ],
+   "yaw": 5.1073,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/18-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.686,
+    2.3,
+    5.413
+   ],
+   "yaw": 5.7321,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/19-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.029,
+    2.3,
+    5.454
+   ],
+   "yaw": 3.8097,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/20-HallLarder1",
+   "mesh": "ARGWtHallLarder1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/21-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2,
+    2.5,
+    5.45
+   ],
+   "yaw": 3.2142,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/22-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6,
+    2.5,
+    5.406
+   ],
+   "yaw": 5.9689,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/23-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.0,
+    2.5,
+    5.384
+   ],
+   "yaw": 0.9053,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/24-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.4,
+    2.5,
+    5.384
+   ],
+   "yaw": 5.9575,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/25-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.8,
+    2.5,
+    5.406
+   ],
+   "yaw": 1.9583,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/26-HungFlower",
+   "mesh": "ARGWtHungFlower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    2.5,
+    5.45
+   ],
+   "yaw": 2.6585,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/27-HallRack",
+   "mesh": "ARGWtHallRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.5,
+    1.05,
+    1.3
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/28-HallPegs",
+   "mesh": "ARGWtHallPegs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.51,
+    -1.75,
+    1.3
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/29-CableIn",
    "mesh": "ARGWtCableIn",
    "type": "STAT",
    "slot": null,
@@ -2093,7 +2432,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/15-CableUp",
+   "id": "freebooters-berth/ShipHall/30-CableUp",
    "mesh": "ARGWtCableUp",
    "type": "STAT",
    "slot": null,
@@ -2107,7 +2446,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/16-HallCords",
+   "id": "freebooters-berth/ShipHall/31-HallCords",
    "mesh": "ARGWtHallCords",
    "type": "STAT",
    "slot": null,
@@ -2121,7 +2460,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/17-HallLamp",
+   "id": "freebooters-berth/ShipHall/32-HallLamp",
    "mesh": "ARGWtHallLamp",
    "type": "STAT",
    "slot": null,
@@ -2135,7 +2474,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/18-HallLamp",
+   "id": "freebooters-berth/ShipHall/33-HallLamp",
    "mesh": "ARGWtHallLamp",
    "type": "STAT",
    "slot": null,
@@ -2149,7 +2488,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/19-HallLamp",
+   "id": "freebooters-berth/ShipHall/34-HallLamp",
    "mesh": "ARGWtHallLamp",
    "type": "STAT",
    "slot": null,
@@ -2163,7 +2502,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/20-HallLamp",
+   "id": "freebooters-berth/ShipHall/35-HallLamp",
    "mesh": "ARGWtHallLamp",
    "type": "STAT",
    "slot": null,
@@ -2177,7 +2516,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/21-CabinLamp",
+   "id": "freebooters-berth/ShipHall/36-CabinLamp",
    "mesh": "ARGWtCabinLamp",
    "type": "STAT",
    "slot": null,
@@ -2191,7 +2530,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/22-CabinLamp",
+   "id": "freebooters-berth/ShipHall/37-CabinLamp",
    "mesh": "ARGWtCabinLamp",
    "type": "STAT",
    "slot": null,
@@ -2205,7 +2544,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/23-CabinLamp",
+   "id": "freebooters-berth/ShipHall/38-CabinLamp",
    "mesh": "ARGWtCabinLamp",
    "type": "STAT",
    "slot": null,
@@ -2219,7 +2558,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/24-CaptainTable",
+   "id": "freebooters-berth/ShipHall/39-CaptainTable",
    "mesh": "ARGWtCaptainTable",
    "type": "STAT",
    "slot": null,
@@ -2233,7 +2572,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/25-SternSeat",
+   "id": "freebooters-berth/ShipHall/40-SternSeat",
    "mesh": "ARGWtSternSeat",
    "type": "STAT",
    "slot": null,
@@ -2247,7 +2586,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/26-CaptainBunk",
+   "id": "freebooters-berth/ShipHall/41-CaptainBunk",
    "mesh": "ARGWtCaptainBunk",
    "type": "STAT",
    "slot": null,
@@ -2261,7 +2600,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/27-CabinShelf",
+   "id": "freebooters-berth/ShipHall/42-CabinShelf",
    "mesh": "ARGWtCabinShelf",
    "type": "STAT",
    "slot": null,
@@ -2275,7 +2614,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/28-CabinRack",
+   "id": "freebooters-berth/ShipHall/43-CabinRack",
    "mesh": "ARGWtCabinRack",
    "type": "STAT",
    "slot": null,
@@ -2289,7 +2628,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/29-FenceCounter",
+   "id": "freebooters-berth/ShipHall/44-FenceCounter",
    "mesh": "ARGWtFenceCounter",
    "type": "STAT",
    "slot": null,
@@ -2303,7 +2642,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/30-FenceShelf0",
+   "id": "freebooters-berth/ShipHall/45-FenceShelf0",
    "mesh": "ARGWtFenceShelf0",
    "type": "STAT",
    "slot": null,
@@ -2317,7 +2656,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/31-FenceShelf1",
+   "id": "freebooters-berth/ShipHall/46-FenceShelf1",
    "mesh": "ARGWtFenceShelf1",
    "type": "STAT",
    "slot": null,
@@ -2331,7 +2670,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/32-FenceShelf2",
+   "id": "freebooters-berth/ShipHall/47-FenceShelf2",
    "mesh": "ARGWtFenceShelf2",
    "type": "STAT",
    "slot": null,
@@ -2345,7 +2684,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/33-PrizeNames",
+   "id": "freebooters-berth/ShipHall/48-PrizeNames",
    "mesh": "ARGWtPrizeNames",
    "type": "STAT",
    "slot": null,
@@ -2359,7 +2698,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/34-CabinCloths0",
+   "id": "freebooters-berth/ShipHall/49-CabinCloths0",
    "mesh": "ARGWtCabinCloths0",
    "type": "STAT",
    "slot": null,
@@ -2373,7 +2712,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/35-CabinCloths1",
+   "id": "freebooters-berth/ShipHall/50-CabinCloths1",
    "mesh": "ARGWtCabinCloths1",
    "type": "STAT",
    "slot": null,
@@ -2387,7 +2726,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/36-HallCloths0",
+   "id": "freebooters-berth/ShipHall/51-HallCloths0",
    "mesh": "ARGWtHallCloths0",
    "type": "STAT",
    "slot": null,
@@ -2401,7 +2740,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/37-HallCloths1",
+   "id": "freebooters-berth/ShipHall/52-HallCloths1",
    "mesh": "ARGWtHallCloths1",
    "type": "STAT",
    "slot": null,
@@ -2415,7 +2754,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/38-HallCloths2",
+   "id": "freebooters-berth/ShipHall/53-HallCloths2",
    "mesh": "ARGWtHallCloths2",
    "type": "STAT",
    "slot": null,
@@ -2429,7 +2768,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/39-HallCloths3",
+   "id": "freebooters-berth/ShipHall/54-HallCloths3",
    "mesh": "ARGWtHallCloths3",
    "type": "STAT",
    "slot": null,
@@ -2443,7 +2782,7 @@
    "section": "freebooters-berth/ShipHall"
   },
   {
-   "id": "freebooters-berth/ShipHall/40-FencePegs",
+   "id": "freebooters-berth/ShipHall/55-FencePegs",
    "mesh": "ARGWtFencePegs",
    "type": "STAT",
    "slot": null,

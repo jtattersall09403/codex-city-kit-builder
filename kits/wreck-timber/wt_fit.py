@@ -167,6 +167,14 @@ def cords(P, w=1.2, n=9, seed=0):
     return m
 
 
+def ship_wheel(P, r=.62):
+    """A ship's wheel off its stand, hung on a wall: its back at y = 0, its middle at 0."""
+    m = Mesh(); A = np.linspace(0, math.tau, 17)
+    for q, w in ((r, .040), (r*.86, .022)): craft.rope(m, [(q*math.cos(a), -.10, q*math.sin(a)) for a in A], w, P.trim, 'beam1', 6, tail=False)
+    for a in np.arange(8)*math.pi/4: d = arr(math.cos(a), 0, math.sin(a)); craft.member(m, d*.05-arr(0, .10, 0), d*r-arr(0, .10, 0), .040, .040, P.trim, 'beam1', arris=.006, up=(0, 1, 0)); craft.turned(m, d*r-arr(0, .10, 0), d, [(0, .022), (.05, .018), (.10, .028), (.17, .030), (.20, .012)], P.trim, 'beam1', 7)
+    craft.turned(m, (0, 0, 0), (0, -1, 0), [(0, .10), (.05, .12), (.13, .12), (.15, .06), (.17, .02)], BR, 'worn', 12); return m
+
+
 def ceiling_table(P, l=1.5, w=.8, h=.62):
     """A cabin table with its bench, still bolted where the shipwright put it: it hangs from what is now the ceiling. Its top is at -h."""
     m = Mesh(); m.add(chart_table(P, l, w, h)); r = pose(m, math.pi); return r

@@ -141,6 +141,21 @@ def hung_fish(P, n=4, seed=0):
     return m
 
 
+def hung_herbs(P, kind='leaf', seed=0):
+    """A bunch tied by its stems, its zero at the hook, harvested where it hangs (items.json): 'leaf' a broad leaf, 'flower' a grey stem with violet heads, 'garlic' a plait of bulbs."""
+    m = Mesh(); g = np.random.default_rng(seed+len(kind)); craft.rope(m, [(0, 0, 0), (0, 0, -.10)], .008, P.fibre, sides=4, tail=False)
+    if kind == 'garlic':
+        craft.rope(m, [(0, 0, -.08), (.01, 0, -.35), (0, .01, -.62)], .020, P.fibre, sides=5, tail=False)
+        for i in range(13): a = i*2.4; r = g.uniform(.030, .042); c = arr(.042*math.cos(a), .042*math.sin(a), -.16-.036*i); u = craft.unit(arr(math.cos(a), math.sin(a), -.7)); q = Mesh(); craft.turned(q, c, u, [(-.02, .008), (.0, r*.7), (r*.6, r), (r*1.3, r*.7), (r*1.8, .006)], D, 'canvas', 7); q.shade(lambda P_, N_: np.ones((len(P_), 3))*np.array((1.1, 1.02, .95))*g.uniform(.85, 1.)); m.add(q)
+        return m
+    craft.turns(m, (0, 0, -.13), Z, .05, .05, 4, .007, P.fibre); green, tip = ((.24, .27, .12), (.30, .30, .15)) if kind == 'leaf' else ((.27, .28, .18), (.36, .24, .40))
+    for i in range(22):
+        a, sp = g.uniform(0, 6.28), g.uniform(.02, .11); l = g.uniform(.30, .46); d = arr(math.cos(a), math.sin(a), 0); L_ = [arr(0, 0, -.10)+d*.012, arr(0, 0, -.10-l*.4)+d*sp*.5, arr(0, 0, -.10-l)+d*sp]; ribbon(m, L_, .012, d, np.array(green)*g.uniform(.7, 1.2), g.random())
+        for t in (.55, .72, .88, 1.) if kind == 'leaf' else (.80, .90, 1.):
+            c = arr(0, 0, -.10-l*t)+d*sp*t; b = g.uniform(0, 6.28); e = arr(math.cos(b), math.sin(b), -g.uniform(.4, 1.1))*(.085 if kind == 'leaf' else .030); ribbon(m, [c, c+e*.5, c+e], .040 if kind == 'leaf' else .026, arr(-e[1], e[0], .3), np.array(tip)*g.uniform(.6, 1.25), g.random())
+    return m
+
+
 def panels(m, L, P, x0, x1, z0, z1, off=.115, tint=(.86, .40, .32), sides=(-1, 1), skip=()):
     """Framed panels between her ribs from z0 to z1 over the keel: a painted field in a moulded frame, bent to her side."""
     for i in range(math.ceil(x0/hull.STEP), math.floor(x1/hull.STEP)):

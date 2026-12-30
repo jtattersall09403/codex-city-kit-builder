@@ -19,8 +19,8 @@
   {"id": "g10", "piece": "short street bench", "role": "store", "put": {"fills": "at-g10"}, "user": "the crews in port", "why": "whoever watches the ship", "pose": [1.845, -1.837, 0.55, 3.0216], "form": "ArgoniaOwn.esp:0F70E9"},
   {"id": "g11", "piece": "small wide basket", "role": "store", "put": {"fills": "at-g11"}, "user": "the crews in port", "why": "shellfish", "pose": [3.72, -2.164, 0.55, 6.1632], "form": "ArgoniaOwn.esp:0F70F7"},
   {"id": "g12", "piece": "net basket", "role": "store", "put": {"fills": "at-g12"}, "user": "the crews in port", "why": "floats", "pose": [-3.814, -1.155, 0.55, 6.1632], "form": "ccBGSSSE001-Fish.esm:000D6F"},
-  {"id": "t1", "role": "goods", "put": {"on": "table-1"}, "goods": "kitchen", "owner": "the crews in port", "amount": "some", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:034C5E", "King of the Murkmire.esp:19DFC8"], "why": "dice money and what it buys"},
-  {"id": "t2", "role": "goods", "put": {"on": "table-2"}, "goods": "papers", "owner": "the crews in port", "amount": "some", "items": ["King of the Murkmire.esp:0F26BF", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BE0"], "why": "a chart, held down with a bottle"},
+  {"id": "t1", "role": "goods", "put": {"on": "table-1"}, "goods": "kitchen", "owner": "the crews in port", "amount": "full", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:034C5E", "King of the Murkmire.esp:19DFC8"], "why": "dice money and what it buys"},
+  {"id": "t2", "role": "goods", "put": {"on": "table-2"}, "goods": "papers", "owner": "the crews in port", "amount": "full", "items": ["King of the Murkmire.esp:0F26BF", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BE0"], "why": "a chart, held down with a bottle"},
   {"id": "af10", "piece": "tied sack", "role": "store", "put": {"fills": "at-af10"}, "user": "the crews in port", "why": "rice", "pose": [-1.65, 4.15, -0.0, 2.7489], "form": "ware:TiedSack"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

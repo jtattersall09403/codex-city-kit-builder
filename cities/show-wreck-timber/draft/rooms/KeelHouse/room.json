@@ -800,6 +800,102 @@
    "id": "at-af00",
    "role": "store",
    "position": [
+    2.25,
+    0.55,
+    0.12,
+    0.0
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af01",
+   "role": "store",
+   "position": [
+    2.35,
+    2.35,
+    0.12,
+    2.7489
+   ],
+   "extent": [
+    0.465,
+    0.467,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af02",
+   "role": "store",
+   "position": [
+    -5.65,
+    -1.85,
+    0.12,
+    -0.7854
+   ],
+   "extent": [
+    0.62,
+    0.382,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af03",
+   "role": "store",
+   "position": [
+    2.95,
+    2.15,
+    0.12,
+    -3.1416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af04",
+   "role": "store",
+   "position": [
+    2.85,
+    1.15,
+    0.12,
+    0.0
+   ],
+   "extent": [
+    0.49,
+    0.493,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af05",
+   "role": "store",
+   "position": [
+    2.15,
+    1.15,
+    0.12,
+    0.0
+   ],
+   "extent": [
+    0.41,
+    0.466,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af06",
+   "role": "store",
+   "position": [
     3.05,
     -0.45,
     0.12,
@@ -813,11 +909,43 @@
    "built": false
   },
   {
-   "id": "at-af01",
+   "id": "at-af07",
    "role": "store",
    "position": [
-    2.65,
-    0.65,
+    2.25,
+    -0.45,
+    0.12,
+    -3.1416
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af08",
+   "role": "store",
+   "position": [
+    1.45,
+    0.35,
+    0.12,
+    1.5708
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af09",
+   "role": "store",
+   "position": [
+    -8.15,
+    -1.05,
     0.12,
     0.0
    ],
@@ -829,13 +957,13 @@
    "built": false
   },
   {
-   "id": "at-af02",
+   "id": "at-af010",
    "role": "store",
    "position": [
-    -5.75,
-    -2.05,
+    -8.05,
+    -1.95,
     0.12,
-    -1.1781
+    0.0
    ],
    "extent": [
     0.292,
@@ -1197,49 +1325,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/15-HungFish",
-   "mesh": "ARGWtHungFish",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    3.24,
-    1.2,
-    2.78
-   ],
-   "yaw": 0.3,
-   "scale": 1.0,
-   "section": "keel-beach/KeelHouse"
-  },
-  {
-   "id": "keel-beach/KeelHouse/16-HungFish",
-   "mesh": "ARGWtHungFish",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    3.24,
-    0.95,
-    2.78
-   ],
-   "yaw": 1.1,
-   "scale": 1.0,
-   "section": "keel-beach/KeelHouse"
-  },
-  {
-   "id": "keel-beach/KeelHouse/17-HungFish",
-   "mesh": "ARGWtHungFish",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    3.24,
-    -1.35,
-    2.78
-   ],
-   "yaw": -0.4,
-   "scale": 1.0,
-   "section": "keel-beach/KeelHouse"
-  },
-  {
-   "id": "keel-beach/KeelHouse/18-LoftLadder",
+   "id": "keel-beach/KeelHouse/15-LoftLadder",
    "mesh": "ARGWtLoftLadder",
    "type": "STAT",
    "slot": null,
@@ -1253,7 +1339,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/19-Hammock",
+   "id": "keel-beach/KeelHouse/16-Hammock",
    "mesh": "ARGWtHammock",
    "type": "STAT",
    "slot": null,
@@ -1267,7 +1353,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/20-Cords",
+   "id": "keel-beach/KeelHouse/17-Cords",
    "mesh": "ARGWtCords",
    "type": "STAT",
    "slot": null,
@@ -1281,7 +1367,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/21-RoofNet",
+   "id": "keel-beach/KeelHouse/18-RoofNet",
    "mesh": "ARGWtRoofNet",
    "type": "STAT",
    "slot": null,
@@ -1291,6 +1377,230 @@
     4.15
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/19-Larder0",
+   "mesh": "ARGWtLarder0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/20-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    2.367,
+    2.634
+   ],
+   "yaw": 4.0001,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/21-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    1.578,
+    2.593
+   ],
+   "yaw": 1.6943,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/22-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    0.789,
+    2.569
+   ],
+   "yaw": 0.2573,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/23-HungFlower",
+   "mesh": "ARGWtHungFlower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    0.0,
+    2.561
+   ],
+   "yaw": 0.1038,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/24-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    -0.789,
+    2.569
+   ],
+   "yaw": 5.1073,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/25-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    -1.578,
+    2.593
+   ],
+   "yaw": 5.7321,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/26-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.767,
+    -2.367,
+    2.634
+   ],
+   "yaw": 3.8097,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/27-Larder1",
+   "mesh": "ARGWtLarder1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/28-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    2.584,
+    2.636
+   ],
+   "yaw": 3.2142,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/29-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    1.723,
+    2.595
+   ],
+   "yaw": 5.9689,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/30-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    0.861,
+    2.571
+   ],
+   "yaw": 0.9053,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/31-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    0.0,
+    2.563
+   ],
+   "yaw": 5.9575,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/32-HungFlower",
+   "mesh": "ARGWtHungFlower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    -0.861,
+    2.571
+   ],
+   "yaw": 1.9583,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/33-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    -1.723,
+    2.595
+   ],
+   "yaw": 2.6585,
+   "scale": 1.0,
+   "section": "keel-beach/KeelHouse"
+  },
+  {
+   "id": "keel-beach/KeelHouse/34-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.194,
+    -2.584,
+    2.636
+   ],
+   "yaw": 5.198,
    "scale": 1.0,
    "section": "keel-beach/KeelHouse"
   }

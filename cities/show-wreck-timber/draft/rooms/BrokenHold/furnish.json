@@ -7,6 +7,7 @@
   {"id": "g4", "piece": "net basket", "role": "store", "put": {"fills": "at-g4"}, "user": "nobody", "why": "a scavenger's line", "pose": [3.433, 1.811, 1.799, 6.2832], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "g5", "piece": "tied sack", "role": "store", "put": {"fills": "at-g5"}, "user": "nobody", "why": "nails and copper, bagged to carry off", "pose": [1.771, 2.01, 1.434, 0.5], "form": "ware:TiedSack"},
   {"id": "g6", "piece": "stack of small casks", "role": "store", "put": {"fills": "at-g6"}, "user": "nobody", "why": "jammed against the bulkhead", "pose": [-6.366, 1.811, -0.138, 6.2832], "form": "ArgoniaOwn.esp:0F70B5"},
-  {"id": "d", "role": "goods", "put": {"on": "desk"}, "goods": "papers", "owner": "nobody", "amount": "some", "items": ["King of the Murkmire.esp:0F26BF", "King of the Murkmire.esp:19DFC8", "Skyrim.esm:0F2012", "Skyrim.esm:0319E4"], "why": "the last chart he drew, held down with what was near"}
+  {"id": "d", "role": "goods", "put": {"on": "desk"}, "goods": "papers", "owner": "nobody", "amount": "full", "items": ["King of the Murkmire.esp:0F26BF", "King of the Murkmire.esp:19DFC8", "Skyrim.esm:0F2012", "Skyrim.esm:0319E4"], "why": "the last chart he drew, held down with what was near"},
+  {"id": "bhb", "role": "goods", "put": {"on": "desk"}, "goods": "papers", "owner": "nobody", "amount": "full", "items": ["King of the Murkmire.esp:9849A7", "Skyrim.esm:0F692B"], "why": "his last two purchases, swollen with wet"}
  ],
  "left_free": [{"id": "all", "at": "zone:A", "why": "a wreck: what is left lies where it slid"}, {"id": "cab", "at": "zone:C", "why": "the sea and the scavengers have had the rest"}]}

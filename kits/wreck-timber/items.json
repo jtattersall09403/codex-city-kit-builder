@@ -11,5 +11,44 @@
   ],
   "gives": "Skyrim.esm:064B3C",
   "why": "hanging fish (Valenwood.esp:091DC9) is a fixed model that nobody can harvest, and none of Skyrim's seven hanging plants is a fish"
+ },
+ {
+  "id": "hung-leaf",
+  "name": "drying broad leaves",
+  "kind": "harvest",
+  "model": "ARGWtHungLeaf",
+  "size": [
+   0.22,
+   0.22,
+   0.6
+  ],
+  "gives": "Skyrim.esm:034D31",
+  "why": "elves ear drying (Skyrim.esm:034D2D) is a northern plant by name and look"
+ },
+ {
+  "id": "hung-flower",
+  "name": "drying violet heads",
+  "kind": "harvest",
+  "model": "ARGWtHungFlower",
+  "size": [
+   0.22,
+   0.22,
+   0.6
+  ],
+  "gives": "Skyrim.esm:045C28",
+  "why": "no held plant that hangs is a flower"
+ },
+ {
+  "id": "hung-garlic",
+  "name": "a plait of garlic",
+  "kind": "harvest",
+  "model": "ARGWtHungGarlic",
+  "size": [
+   0.22,
+   0.22,
+   0.6
+  ],
+  "gives": "Skyrim.esm:034D22",
+  "why": "garlic braid (Skyrim.esm:034D30) is right but twice as long as a low cabin allows"
  }
 ]

@@ -130,7 +130,7 @@ class Room:
     def lay(s, id, piece, x, y, yaw=0., why='', role='store', z=None, size=None, slack=.03, **k):
         """A held piece on a spot of its own: its real size is reserved for it, and the row fills it."""
         d = size or PIECES[piece]['size']; s.spot(f'at-{id}', 'berth' if role == 'bed' else 'chest' if role == 'container' else 'store', (x, y, s.floor if z is None else z), yaw, (d[0]+slack, d[1]+slack, d[2]+slack)); s.it(id, piece, role, why, fills=f'at-{id}', **k)
-    def goods(s, id, kind, items, why, amount='some', owner=None, wide=None, **put): s.things.append(dict(id=id, role='goods', put={k.rstrip('_'): v for k, v in put.items()}, **({'wide': wide} if wide else {}), goods=kind, owner=owner or s.whose, amount=amount, items=[held(n) for n in items.split('|')], why=why))
+    def goods(s, id, kind, items, why, amount='full', owner=None, wide=None, **put): s.things.append(dict(id=id, role='goods', put={k.rstrip('_'): v for k, v in put.items()}, **({'wide': wide} if wide else {}), goods=kind, owner=owner or s.whose, amount=amount, items=[held(n) for n in items.split('|')], why=why))
     def free(s, id, at, why, wall=None): s.left.append(dict(id=id, at=at, **({'wall': wall} if wall else {}), why=why))
     def level(s, x, y, r=.45):
         """The floor there: the highest top of anything low that is built, or the ground."""
@@ -138,6 +138,15 @@ class Room:
     def set(s, id, piece, x, y, yaw=0., why='', role='store', z=None, **k):
         """A thing out of doors on the sand, or at z on what is built."""
         d = PIECES[piece]['size']; s.lay(id, piece, x, y, yaw, why, role, z=s.level(x, y, min(.5, max(d[:2])/2)) if z is None else z, slack=0., **k)
+    def larder(s, key, P, a, b, what='fish|leaf|garlic|flower|fish|leaf', seed=0):
+        """A line from a to b, each end on an iron, with what is drying hung along it: every bunch a thing of its own that is harvested."""
+        from wt_dress import eye, hung_fish, hung_herbs
+        import lite.craft as craft
+        a, b = np.array(a, float), np.array(b, float); m = Mesh(); d = (b-a)/np.linalg.norm(b-a); p, q = eye(m, a, (0, 0, -1), s=1.1), eye(m, b, (0, 0, -1), s=1.1); l = np.array(craft.sag(p, q, .10, 14)); craft.rope(m, list(l), .012, P.fibre, sides=5, tail=False); s.put(key, m); W = what.split('|'); g = np.random.default_rng(seed)
+        for i, w in enumerate(W): t = (i+.5)/len(W)*(len(l)-1); j = int(t); c = l[j]+(l[min(j+1, len(l)-1)]-l[j])*(t-j); k = 'Hung'+w.title(); s.put(k, None if k in MODELS else hung_fish(P) if w == 'fish' else hung_herbs(P, w), c, float(g.uniform(0, 6.28)))
+    def books(s, id, titles, on, why, kind='household'):
+        """Real books, by title: ids of kits/core/furnish/books.jsonl."""
+        s.things.append(dict(id=id, role='goods', put=dict(on=on), goods=kind, owner=s.whose, amount='full', items=[f'{q}' for q in titles], why=why))
     def shelves(s, key, P, back, x0, x1, hs, side, z, stock, kind='household', deep=.36, seed=0, turn=None, amount='full', **k):
         """Shelves let in between two ribs, and what lies on each board: stock is a row a board, (items, why)."""
         from wt_dress import sideshelf
@@ -215,7 +224,7 @@ class Room:
         refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=r3(at), yaw=round(yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
         L = fire.lights(s.fires); rec = dict(shell=s.name, slot=f'{s.scene}/{s.name}', title=s.title, turn=0, about=s.about, built=dict(by=s.by, holder=s.whose), gives=s.gives, operator=s.whose, arrival=s.arrival, doors=s.doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=s.zones, checks={}, routes={}, views=s.views, uses=[], serves=s.serves, reserves=s.res, spots=[], held=[], walls=[], windows=[], plants=s.plants, fires=s.fires, lights=s.lights, people=s.people, faults=[], refs=refs, **s.k)
         if o: rec.update(outdoors=True, world=o[0].world((o[1], o[2], o[3]))); [rec.pop(k, None) for k in ('refs', 'slot')]
-        (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left, **({'fixed': {PRE+'HungFish': 'harvested where it hangs: kind harvest in kits/wreck-timber/items.json'}} if any(q[0] == 'HungFish' for q in s.models) else {})), indent=1)+'\n')
+        (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left, **({'fixed': {PRE+k_: 'harvested where it hangs: kind harvest in kits/wreck-timber/items.json' for k_ in ('HungFish', 'HungLeaf', 'HungFlower', 'HungGarlic')}} if any(q[0].startswith('Hung') and q[0] != 'HungLamp' for q in s.models) else {})), indent=1)+'\n')
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             try: check.main([str(f), '--plan', str(DRAFT/'maps'/f'plan-{s.name}.png')])

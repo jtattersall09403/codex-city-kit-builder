@@ -354,14 +354,14 @@
    "id": "SternShelf2-0",
    "role": "top",
    "position": [
-    -5.4,
-    -2.612,
+    -6.6,
+    -2.378,
     1.74,
     0.0
    ],
    "extent": [
     1.08,
-    0.20999999999999977,
+    0.21000000000000021,
     0.03
    ],
    "built": true,
@@ -371,89 +371,25 @@
    "id": "SternShelf2-1",
    "role": "top",
    "position": [
-    -5.4,
-    -2.62,
+    -6.6,
+    -2.387,
     2.12,
     0.0
    ],
    "extent": [
     1.08,
-    0.22605317933638272,
+    0.2277376263058344,
     0.03
    ],
    "built": true,
    "head": 0.25
   },
   {
-   "id": "at-af00",
+   "id": "at-af07",
    "role": "store",
    "position": [
-    -4.65,
-    -1.55,
-    0.75,
-    0.0
-   ],
-   "extent": [
-    0.302,
-    0.285,
-    0.161
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af02",
-   "role": "store",
-   "position": [
-    -4.25,
-    -1.15,
-    0.75,
-    0.0
-   ],
-   "extent": [
-    0.465,
-    0.467,
-    0.535
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af03",
-   "role": "store",
-   "position": [
-    -2.85,
-    1.35,
-    0.75,
-    -0.3927
-   ],
-   "extent": [
-    0.55,
-    0.552,
-    0.46
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af04",
-   "role": "store",
-   "position": [
-    -4.85,
-    -1.15,
-    0.75,
-    0.0
-   ],
-   "extent": [
-    0.304,
-    0.292,
-    0.307
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af05",
-   "role": "store",
-   "position": [
-    -6.35,
-    0.25,
+    -3.55,
+    -0.75,
     0.75,
     1.5708
    ],
@@ -461,22 +397,6 @@
     0.5,
     0.434,
     0.666
-   ],
-   "built": false
-  },
-  {
-   "id": "at-af06",
-   "role": "store",
-   "position": [
-    -5.65,
-    0.25,
-    0.75,
-    -1.1781
-   ],
-   "extent": [
-    0.39,
-    0.293,
-    0.3
    ],
    "built": false
   }
@@ -691,7 +611,105 @@
    "section": "sawn-street/SternHouse"
   },
   {
-   "id": "sawn-street/SternHouse/9-SternShelf2",
+   "id": "sawn-street/SternHouse/9-SternLarder",
+   "mesh": "ARGWtSternLarder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/10-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.617,
+    1.3,
+    3.27
+   ],
+   "yaw": 5.9224,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/11-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.25,
+    1.3,
+    3.226
+   ],
+   "yaw": 3.2111,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/12-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.883,
+    1.3,
+    3.204
+   ],
+   "yaw": 6.1308,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/13-HungFlower",
+   "mesh": "ARGWtHungFlower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.517,
+    1.3,
+    3.204
+   ],
+   "yaw": 0.5077,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/14-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.15,
+    1.3,
+    3.226
+   ],
+   "yaw": 3.8142,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/15-HungLeaf",
+   "mesh": "ARGWtHungLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.783,
+    1.3,
+    3.27
+   ],
+   "yaw": 2.3643,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/16-SternShelf2",
    "mesh": "ARGWtSternShelf2",
    "type": "STAT",
    "slot": null,
@@ -705,7 +723,7 @@
    "section": "sawn-street/SternHouse"
   },
   {
-   "id": "sawn-street/SternHouse/10-SternNet",
+   "id": "sawn-street/SternHouse/17-SternNet",
    "mesh": "ARGWtSternNet",
    "type": "STAT",
    "slot": null,

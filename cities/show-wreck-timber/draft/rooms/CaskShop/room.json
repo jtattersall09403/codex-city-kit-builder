@@ -650,7 +650,77 @@
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/9-CaskLamp",
+   "id": "keel-beach/CaskShop/9-CaskLarder",
+   "mesh": "ARGWtCaskLarder",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/10-HungGarlic",
+   "mesh": "ARGWtHungGarlic",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.873,
+    -0.72,
+    3.954
+   ],
+   "yaw": 0.5379,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/11-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.617,
+    -0.72,
+    3.913
+   ],
+   "yaw": 1.4872,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/12-HungFlower",
+   "mesh": "ARGWtHungFlower",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.363,
+    -0.72,
+    3.923
+   ],
+   "yaw": 5.032,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/13-HungFish",
+   "mesh": "ARGWtHungFish",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.108,
+    -0.72,
+    3.982
+   ],
+   "yaw": 3.656,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/14-CaskLamp",
    "mesh": "ARGWtCaskLamp",
    "type": "STAT",
    "slot": null,
@@ -664,7 +734,7 @@
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/10-CaskLamp",
+   "id": "keel-beach/CaskShop/15-CaskLamp",
    "mesh": "ARGWtCaskLamp",
    "type": "STAT",
    "slot": null,
@@ -678,7 +748,7 @@
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/11-CaskBed",
+   "id": "keel-beach/CaskShop/16-CaskBed",
    "mesh": "ARGWtCaskBed",
    "type": "STAT",
    "slot": null,
