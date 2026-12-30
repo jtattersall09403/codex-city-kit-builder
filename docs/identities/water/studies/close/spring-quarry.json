@@ -7,13 +7,13 @@
   "quarry-right-0.jpg"
  ],
  "renders_sha": [
-  "edbb38d56b206a916bbb029bc93824ca12bd944ee6d526a7600263e18204a1a3",
-  "0475775a932219359bd2dcc542769acca6802c30c82ef3680b577e8a72dea499",
-  "99d41e81744321402c0d1e244a7b3c49a1da62776cf74bca17e8ba84db45774b"
+  "4076a310b3e4cbd8c944753bd4e019a7c030d798486465166bb829d65c8f5229",
+  "2e02cd3b4a27b7d012b4b38f599ab5ba3e6a076c3e54dd60c3060cb7fcc07542",
+  "6e338ffbca18b4a3c90a78ecc08feed342d2e184478ab5326499595082ff3112"
  ],
  "whole": {
-  "says": "Study far richer: broken rock cliff, two-tier carved house, coiling roots, mossy wet paving. Ours is a symmetrical block dam with two low fronts, a smooth bare earth slope, a slab root, little growth and clean stone.",
-  "score": 45
+  "says": "Study far richer: broken cliff, two-tier carved house, coiling roots, mossy wet paving. Ours a symmetrical block dam with two low fronts, a smooth bare earth slope at left, a slab root, clean stone and little growth on what is built.",
+  "score": 48
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     5.0
    ],
    "render": 2,
-   "there": "rock cliff ledge of smooth rounded lumps, painted serpent panels, shrub tufts, stick roots",
-   "says": "study richer: cracked strata rock, carved key-fret course, hanging ivy and ferns; ours has soft blobby rock with no crevices, thin straight root sticks, flat serpent panels, shrubs as separate pads",
-   "score": 50
+   "there": "rock shelf, serpent-panel course over the spout",
+   "says": "study richer: cracked strata rock, deep key-fret course, carved spout head, trailing ivy; ours soft lumpy rock, flat serpent panels, a heap of white blocks for the head, thin straight root sticks, shrubs as separate pads",
+   "score": 55
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4.6
    ],
    "render": 1,
-   "there": "left cheek pier of big slabs, moss fringe, stick roots, shrub pads on rock",
-   "says": "study richer: fractured outcrop, ivy curtain, ferns, coursed pier with chipped edges; ours slabs smooth and plain, moss fringe a flat cut card, rock soft, roots straight parallel sticks",
-   "score": 45
+   "there": "left cheek pier, fall lip, rock with roots",
+   "says": "study richer: fractured outcrop, ivy curtain, ferns, chipped mossy pier; ours smooth pier slabs, straight parallel root sticks, soft rock, no ivy",
+   "score": 50
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.6
    ],
    "render": 1,
-   "there": "right cheek pier, rock courses, shrub pads; loose stone block in the air above",
-   "says": "study richer: thick coiling roots, ivy mass, mossy ledge, fern bed; ours rounded banded rock, one shrub card on it, thin pier of smooth slabs, a floating-looking carved block at top",
-   "score": 40
+   "there": "right cheek pier and rock ledge",
+   "says": "study richer: ledge with fern bed, ivy and coiling root; ours smooth pillow-shaped rocks, one shrub card stuck on the face, smooth pier, no moss",
+   "score": 45
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     4.4
    ],
    "render": 3,
-   "there": "great root as tall flat-ish trunk slab with orange stripe, rock courses, shrub pads",
-   "says": "study richer: separate twisting roots gripping a rock ledge, moss, ivy, bark relief; ours one broad slab with a flat cut top and stretched streak texture, no ivy or ferns on it",
-   "score": 35
+   "there": "root over the rock beside the right house",
+   "says": "study richer: separate twisting roots gripping a ledge, bark relief, moss, ivy, ferns; ours one broad straight slab with stretched streak texture and thin flat legs, no moss or ivy on it",
+   "score": 45
   },
   {
    "square": "B1",
@@ -82,8 +82,8 @@
     7.3
    ],
    "render": 2,
-   "there": "one storey front with plank door, serpent panels, two pilasters, sluice spout",
-   "says": "study richer: two tiers, deep open doorway, deep key-fret frieze, carved serpent head spouting, ivy; ours flush door, painted panels, no visible serpent head at the spout, growth only shrub pads on parapet; stone coursing is good",
+   "there": "left house: door, panels, spout",
+   "says": "study richer: deep open doorway, deep key-fret frieze, serpent head spouting, hanging ivy; ours flush plank door, flat panels, no readable head at the spout, growth only shrub pads",
    "score": 55
   },
   {
@@ -96,8 +96,8 @@
     8.4
    ],
    "render": 2,
-   "there": "flat coursed wall, serpent panel, small spout into a little box trough, pool kerb",
-   "says": "study richer: wet broken rock and moss between building and fall, coursed stone basin; ours flat wall and a small box trough, a bare strip of wall behind the fall, one fern, low plain kerb",
+   "there": "small spout, trough, great fall foot",
+   "says": "study richer: wet broken rock and moss between house and fall, walled coursed basin; ours flat wall, small box trough, bare strip behind the fall, one fern, low plain kerb",
    "score": 40
   },
   {
@@ -110,8 +110,8 @@
     8.0
    ],
    "render": 3,
-   "there": "side fall from a lintel between pilasters into a channel, big fall at left",
-   "says": "study richer: rock lip, rock face, ferns, walled basin; ours brown sheet off a lintel into a plain channel, no rock or basin, one fern tuft",
+   "there": "great fall foot and brown side fall",
+   "says": "study richer: rock lip and face, ferns, ivy, walled basin under the side fall; ours side fall pours off a lintel between two posts straight into a plain channel, no rock or basin",
    "score": 40
   },
   {
@@ -124,9 +124,9 @@
     8.8
    ],
    "render": 3,
-   "there": "flat root slab with a painted orange ribbon, smooth bare bank behind",
-   "says": "study richer: rounded gnarled roots with bark, wet sap streaks, rock face, ferns; ours one striated slab, orange tube that reads as plastic, no rock, no growth at the foot",
-   "score": 30
+   "there": "sap root and foot",
+   "says": "study richer: rounded gnarled roots with bark, wet sap streaks, rock face, ferns at foot; ours a straight flat streaked slab with a uniform orange ribbon laid on it, no rock behind, nothing growing at the foot",
+   "score": 35
   },
   {
    "square": "C1",
@@ -138,8 +138,8 @@
     9.6
    ],
    "render": 1,
-   "there": "quay wall with coping, paving, two stuck-on fern tufts",
-   "says": "study richer: moss in wall and joints, weeds at wall foot, cracked near paving; ours coursed wall is good but clean, coping blocks smooth, no moss, fern tufts stuck on open paving, no near paving",
+   "there": "left quay wall and paving",
+   "says": "study richer: moss in wall and joints, weeds at wall foot, rounded worn kerbs, near cracked paving; ours clean repeated blocks, flat paving, no moss or weeds, no near paving",
    "score": 50
   },
   {
@@ -152,8 +152,8 @@
     9.2
    ],
    "render": 1,
-   "there": "quay wall, coping, flat paving, fern tufts, far trough",
-   "says": "study richer: joint moss, edge wear, raised stone basin, cracked near paving; ours clean repeated blocks, flat paving, no moss or wear, no near paving",
+   "there": "quay wall and paving by the sluice",
+   "says": "study richer: joint moss, edge wear, raised stone basin, near cracked paving; ours clean smooth copings, flat paving, no wear or growth, coping ends overhang as separate blocks",
    "score": 50
   },
   {
@@ -166,9 +166,9 @@
     9.2
    ],
    "render": 1,
-   "there": "straight ramp sluice between low green kerbs",
-   "says": "study richer: sloped stone cheek walls, stepped lip with foam, mossy near paving; ours a flat tilted sheet, no step or foam, thin plain green kerbs",
-   "score": 35
+   "there": "sluice",
+   "says": "study richer: sloped thick cheek walls, stepped lip with foam, mossy stone; ours one flat tilted sheet, no step, thin plain green kerbs",
+   "score": 40
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     9.4
    ],
    "render": 3,
-   "there": "flat orange patch with root tip running into a channel kerb, clean paving",
-   "says": "study richer: sap pool in a rock hollow with ferns, mossy paving; ours flat cut-out orange polygon with hard edges, root end a blunt tube clipped by the kerb, no rocks round it",
-   "score": 20
+   "there": "sap pool at the root foot",
+   "says": "study richer: pool in a rock hollow with stones and ferns, mossy paving; ours flat hard-edged orange cut-out lying on the paving beside a brown wedge, no rocks round it",
+   "score": 25
   }
  ],
- "whole_sha": "03d85c449993112081443822a28c72af07e4aae7557cd7bd0c596335e3220cb9"
+ "whole_sha": "b1d3a2f690efe0b7fb661f4e6df1349b6de7d895e3c1d19124a9707415f7146c"
 }

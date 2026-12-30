@@ -6,8 +6,8 @@
 <name> is the city, or city-rooms for a batch of rooms made elsewhere; folder is cities/<name>/draft/Data unless given.
 `push` puts the folder on the branch export/<name>, on top of what stood there, with manifest.json: the commit it was
 made at, and each file's size and sha256. Only our own things go: models and sheets under a folder Argonia, and records;
-the build's working files are left behind. It refuses a tree with uncommitted work, since the commit must say what made the files, and an
-export over the cost of docs/cost.md: a model over its kind, or the place over what a view may hold. The branch is never merged.
+the build's working files are left behind. It refuses a tree with uncommitted work, since the commit must say what made the files, a
+build that stopped or is still writing (`lite/whole.py`), and an export over the cost of docs/cost.md: a model over its kind, or the place over what a view may hold. The branch is never merged.
 """
 from __future__ import annotations
 import argparse, hashlib, json, shutil, subprocess, sys, tempfile
@@ -53,6 +53,8 @@ def dear(name: str, folder: Path) -> list:
 
 def push(name: str, folder: Path, root: Path = ROOT) -> str:
     if git(root, 'status', '--porcelain', '--untracked-files=no'): raise SystemExit('uncommitted work: commit it, build, then push the export')
+    sys.path.append(str(ROOT/'kits/core')); from lite import whole
+    if why := whole.unfinished(folder.parent): raise SystemExit(f'nothing is sent: {why}')
     made, got = git(root, 'rev-parse', 'HEAD'), files(folder)
     if bad := dear(name, folder): raise SystemExit('Over the cost, nothing is sent (docs/cost.md):\n' + '\n'.join(bad))
     with tempfile.TemporaryDirectory() as t:
