@@ -7,7 +7,7 @@ import math
 import numpy as np
 from shapely.geometry import Point, Polygon, box
 from wt_stock import *  # noqa: F401,F403
-from wt_stock import BR, D, F, G, FE, N, O, WEED, NET, S as SALTW, T as TARW
+from wt_stock import BR, D, F, G, GD, FE, N, O, WEED, NET, S as SALTW, T as TARW
 from lite import cover, craft, hull, wares, works
 from lite.hull import Hole, Lines, pose
 from lite.mesh import Mesh
@@ -22,7 +22,7 @@ def plank(m, a, b, w, t, st, seed=0, col=.92, **k): craft.member(m, a, b, w, t, 
 # ------------------------------------------------------------------------------------------------ hulls
 def shell(L, P, holes=(), lost=None, x0=None, x1=None, inner=False, strake=.30, step=hull.STEP, lap=.014, bands=True, rails=True, wales=(.52, .74), keel=True, rudder=False, helm=.86, seed=0, stem=True, q1=1., patches=0, iron=True):
     """A hull's outside in a people's set: skin, wales, cap rail, keel, stem, and canvas or plank patches nailed over old damage."""
-    m = Mesh(); a, b = -L.H if x0 is None else x0, L.H if x1 is None else x1; hull.planking(m, L, P.hull, a, b, holes=holes, lost=lost, strake=strake, step=step, inner=inner, lap=lap, q1=q1, col=P.tone, seed=seed)
+    m = Mesh(); a, b = -L.H if x0 is None else x0, L.H if x1 is None else x1; hull.planking(m, L, P.hull, a, b, holes=holes, lost=lost, strake=strake, step=step, inner=inner, lap=lap, q1=q1, col=P.tone, seed=seed, tints=P.skin)
     hull.spine(m, L, P.trim, w=.10+L.B*.02, keel=keel, stem=stem and b > L.H-.1, stern=a < -L.H+.1, rudder=rudder, helm=helm, col=.85*P.tone, iron=P.metal if iron else None, x0=max(a, -L.H*.94), x1=min(b, L.H*.88)); big = L.B > 5; g = np.random.default_rng(seed+8)
     def run(q, s, w, t, col):
         X = L.stations(a, b, 1.2); keep = []
@@ -39,9 +39,8 @@ def shell(L, P, holes=(), lost=None, x0=None, x1=None, inner=False, strake=.30, 
         for _ in range(patches):
             x, q = g.uniform(a+1.2, b-2.4), g.uniform(.25, .7); w = g.uniform(.8, 1.5); z = float(L.z(x, q))
             if any(h.side == s and h.x0-1.6 < x < h.x1+.4 for h in holes) or lost is not None and lost(x, z, .3): continue
-            if g.random() < .5:
-                for k in range(3): plank(m, L.skin(x+g.uniform(-.1, .1), L.z(x, q+k*.055), s, .035), L.skin(x+w+g.uniform(-.1, .1), L.z(x+w, q+k*.055), s, .035), .27, .045, O if P.hull is TARW else TARW, seed=int(g.integers(99)), up=np.cross(L.normal(x, z, s), (1, 0, 0)) if False else L.normal(x, z, s))
-            else: quilt(m, L, P.patch, x, x+w, q, q+.16, s, .03, sag=0, seed=int(g.integers(99)))
+            if g.random() < .62: from wt_dress import patch; patch(m, L, P, x+w/2, q, s, w+.2, 2+int(g.random() < .5), int(g.integers(99)))
+            else: quilt(m, L, P.patch, x, x+w, q, q+.16, s, .035, sag=0, seed=int(g.integers(99))); [craft.pin(m, L.skin(u, L.z(u, v), s, .02), L.skin(u, L.z(u, v), s, .052), .016, P.metal, 'worn', 5, (False, True)) for u in np.linspace(x+.05, x+w-.05, 5) for v in (q+.006, q+.154)]; [craft.bent(m, [L.skin(u, L.z(u, v), s, .042) for u in np.linspace(x, x+w, 5)], .012, .045, P.deck, 'edge', up=Z, arris=0, col=.7) for v in (q+.004, q+.156)]
     return painted(m, L, P, wales) if bands else m
 
 
@@ -55,7 +54,7 @@ def painted(m, L, P, wales=(.52, .74)):
 
 def castle(L, P, x0, x1, high, holes=(), stern_too=True, seed=0, strake=.36, step=2.4, inner=True):
     """A raised end over the rail: (the Lines with the raised rail, Mesh). The deck on it goes at L.D plus what you raise it by."""
-    U = Lines(L.L, L.B, L.D, L.rail+high, L.kind, tuple(L.sheer)); m = Mesh(); c = (x0+x1)/2; q = U.q(c, float(L.top(c))-.10); hull.planking(m, U, P.hull, x0, x1, holes=holes, strake=strake, step=step, q0=q, off=.05, col=.95*P.tone, seed=seed+4, inner=inner, lap=.014)
+    U = Lines(L.L, L.B, L.D, L.rail+high, L.kind, tuple(L.sheer)); m = Mesh(); c = (x0+x1)/2; q = U.q(c, float(L.top(c))-.10); hull.planking(m, U, P.hull, x0, x1, holes=holes, strake=strake, step=step, q0=q, off=.05, col=.95*P.tone, seed=seed+4, inner=inner, lap=.014, tints=P.skin)
     for s in (-1, 1):
         for v, w, t in ((q+.01, .20, .13), (.995, .26, .12)): craft.bent(m, [U.skin(x, float(U.z(x, v)), s, .07) for x in U.stations(x0, x1, 1.2)], t, w, P.trim, 'beam0', up=Z, arris=.012, col=.85*P.tone)
         m.hull([U.skin(x, z, s, d) for x in (x0, x1) for z in (float(L.deck(x)), float(U.top(x))) for d in (0, -.15)]) if x1-x0 < 4 else [m.hull([U.skin(x, z, s, d) for x in (a, b) for z in (float(L.deck(a)), float(U.top(a))) for d in (0, -.15)]) for a, b in zip(np.linspace(x0, x1, 5), np.linspace(x0, x1, 5)[1:])]
@@ -145,7 +144,7 @@ def skylight(L, P, x, q, side, w=.8, high=.55, z=None):
 def pane(m, P, c, u, v, n, w, h, bar=.09, sill=True):
     """A glazed light: c its middle, u along, v up, n out."""
     c, u, v, n = (np.asarray(q, float) for q in (c, u, v, n)); k = lambda a, b, o=0.: c+u*a*w/2+v*b*h/2+n*o; q = [k(-1, -1), k(1, -1), k(1, 1), k(-1, 1)]; t = np.random.default_rng(int(abs(c @ [3, 5, 7])*50)).integers(4, size=2)/4; U = arr(0, w, w, 0)+t[0]; V = arr(0, 0, h, h)+t[1]; right = np.cross(q[1]-q[0], q[2]-q[1]) @ n > 0
-    m.quad(G.mat, *(q if right else q[::-1]), np.column_stack((U, V))[::1 if right else -1]); o = n*.03
+    m.quad(P.glass.mat, *(q if right else q[::-1]), np.column_stack((U, V))[::1 if right else -1]); o = n*.03
     for a, b, up in ((k(-1, -1), k(-1, 1), u), (k(1, -1), k(1, 1), u), (k(-1.12, 1), k(1.12, 1), v), (k(-1.12, -1), k(1.12, -1), v)): craft.member(m, a+o, b+o, bar if up is u else .10, .10 if up is u else bar, P.trim, 'beam1', arris=.008, up=n if up is u else v, col=.8)
     if sill: craft.member(m, k(-1.2, -1.14, .09), k(1.2, -1.14, .09), .20, .055, P.trim, 'beam0', arris=.008, up=v, col=.9)
 
@@ -184,7 +183,7 @@ def stern(L, P, lights=((-1, .42), (0, .42), (1, .42)), rows=((.62, .95),), lamp
 
 def sternlamp(P, s=1.):
     """A great lantern on a forged stalk: (Mesh, fires), its foot at 0."""
-    m = Mesh(); craft.turned(m, (0, 0, -.15), Z, [(0, .05), (.15, .05), (.20, .08), (.24, .035), (.55*s, .028), (.62*s, .09*s)], P.metal, 'bar', 8); l, f = wares.lantern('cage', 'rope', P.metal, G, None, s=1.5*s, drop=0.); lo, hi = l.bounds(); m.add(l, (0, 0, .62*s-lo[2])); return m, [dict(q, at=[q['at'][0], q['at'][1], q['at'][2]+.62*s-lo[2]]) for q in f]
+    m = Mesh(); craft.turned(m, (0, 0, -.15), Z, [(0, .05), (.15, .05), (.20, .08), (.24, .035), (.15+.52*s, .028), (.15+.56*s, .05*s), (.15+.62*s+.01, .10*s)], P.metal, 'bar', 8); l, f = wares.lantern('cage', 'rope', P.metal, G, None, s=1.5*s, drop=0.); lo, hi = l.bounds(); m.add(l, (0, 0, .62*s-lo[2])); return m, [dict(q, at=[q['at'][0], q['at'][1], q['at'][2]+.62*s-lo[2]]) for q in f]
 
 
 def fan(m, P, c, n, r):
@@ -460,7 +459,7 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, only_in=False):
         for s in (-1, 1):
             q = R(l/2)-.10; x = s*(l/2-.16); H = (box(-DOOR[0]/2, .30, DOOR[0]/2, .30+DOOR[1]) if s > 0 and door else None); disc = Point(0, c).buffer(q, 12); disc = disc.difference(H) if H is not None else disc; ys = np.linspace(-q, q, 13); L_ = []
             hull.boarded(m, disc, lambda s_, h_, o_, x=x, s=s: np.column_stack((np.full(len(s_), x+s*o_), s_, h_)), W, 2*q/12, seed=5+s, col=P.tone, lift=0.)
-            A = np.linspace(0, math.tau, staves+1); ring = lambda x_, q_: [(x_, q_*math.cos(a), c+q_*math.sin(a)) for a in A]; e0, e1 = (float(W.v('edge', v)) for v in (.2, .8)); U = lambda v: [(a*r/k, v) for a in A]; rim = [ring(x, q+.02), ring(s*l/2, q+.02), ring(s*l/2, R(l/2))]; m.grid(W.mat, rim, [U(e0), U(e1), U(e0)], .7*P.tone, False, back=s < 0)
+            A = np.linspace(0, math.tau, staves+1); ring = lambda x_, q_: [(x_, q_*math.cos(a), c+q_*math.sin(a)) for a in A]; e0, e1 = (float(W.v('edge', v)) for v in (.2, .8)); U = lambda v: [(a*r/k, v) for a in A]; rim = [ring(x, q+.02), ring(s*l/2, q+.02), ring(s*l/2, R(l/2))]; m.grid(W.mat, rim, [U(e0), U(e1), U(e0)], .7*P.tone, False, back=s > 0)
             if H is not None: frame(m, P, (x+.05, 0, .30), math.pi/2)
             for z in (c-r*.55, c+r*.62): w = math.sqrt(max(q*q-(z-c)**2, .1)); timber(m, (x+s*.05, -w, z), (x+s*.05, w, z), .22, .09, P.trim, seed=2, up=(1, 0, 0)) if s < 0 or z > c+.8 else None
         for a, b in zip(X[::2], X[2::2]): m.hull([(x, R(x)*math.cos(t), c+R(x)*math.sin(t)) for x in (a, b) for t in np.arange(12)*math.pi/6])

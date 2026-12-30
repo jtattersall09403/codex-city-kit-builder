@@ -86,8 +86,9 @@ class Lines:
         z = np.linspace(z0, z1, n); y = np.maximum(s.half(np.full(n, x), z)+off, .01); return [*zip(y, z), *zip(-y[::-1], z[::-1])]
 
 
-def planking(m, L, stock, x0=None, x1=None, sides=(-1, 1), holes=(), lost=None, strake=.30, step=STEP, thick=THICK, inner=False, only_in=False, lap=0., q0=0., q1=1., off=0., col=1., rows=4, seed=0, edges=True):
-    """Her skin, strake by strake, each plank its own. lost(x, z, chance) -> True where a plank has gone: its neighbours end ragged. inner: seen
+def planking(m, L, stock, x0=None, x1=None, sides=(-1, 1), holes=(), lost=None, strake=.30, step=STEP, thick=THICK, inner=False, only_in=False, lap=0., q0=0., q1=1., off=0., col=1., rows=4, seed=0, edges=True, tints=None):
+    """Her skin, strake by strake, each plank its own. tints: colours (red, green, blue about 1) dealt out to the planks, so that a wall is of many trees and
+    of some old paint, never of one brown. A plank whose neighbour has gone ends in splinters along the grain. lost(x, z, chance) -> True where a plank has gone: its neighbours end ragged. inner: seen
     from within as well; only_in: a room's lining, nothing outside. lap: clinker, how far each strake stands over the one below."""
     X = L.stations(x0, x1, step); mid = L.z(0., np.linspace(0, 1, 30)); girth = np.hypot(np.diff(L.half(np.zeros(30), mid)), np.diff(mid)).sum(); n = max(3, round(girth*(q1-q0)/strake)); Q = np.linspace(q0, q1, n+1); nx = len(X)-1; k = stock.metres
     for side in sides:
@@ -97,23 +98,24 @@ def planking(m, L, stock, x0=None, x1=None, sides=(-1, 1), holes=(), lost=None, 
             for j in range(n):
                 for i in range(nx): x = (X[i]+X[i+1])/2; gone[j+1, i+1] = lost(x, float(L.z(x, (Q[j]+Q[j+1])/2)), g.random())
         for j in range(n):
-            i = -int(g.integers(4)); u0 = tone = row = None; jag = lambda: g.uniform(.05, .45)
+            i = -int(g.integers(4)); u0 = tone = row = None; tint = (1., 1., 1.); jag = lambda: g.uniform(.05, .45)
             for c in range(nx):
-                if c == 0 or c >= i: i = c+int(g.integers(3, 6)); u0, tone, row = g.random(), g.uniform(.74, 1.08), f'board{int(g.integers(rows))}'
+                if c == 0 or c >= i: i = c+int(g.integers(3, 6)); u0, tone, row = g.random(), g.uniform(.74, 1.08), f'board{int(g.integers(rows))}'; tint = tints[int(g.integers(len(tints)))] if tints else tint
                 if gone[j+1, c+1]: continue
                 a, b = X[c], X[c+1]; w = b-a; la = lb = 0.
-                if gone[j+1, c] and c: a -= w*jag()
-                if gone[j+1, c+2] and c < nx-1: b += w*jag()
-                cell = box(a, Q[j], b, Q[j+1]); cut = [h for h in H if h.intersects(cell)]
+                ends = [[(a, Q[j+1]), (a, Q[j])], [(b, Q[j]), (b, Q[j+1])]]
+                for e, on, x, s in ((0, gone[j+1, c] and c, a, -1), (1, gone[j+1, c+2] and c < nx-1, b, 1)):          # splinters: long and short by turns, the break never square
+                    if on: F = np.sort(np.r_[0, 1, g.uniform(.12, .88, 3)]); D = w*jag()*np.where(np.arange(5) % 2 == int(g.integers(2)), 1, g.uniform(.15, .5, 5)); q_ = [(x+s*d, Q[j]+(Q[j+1]-Q[j])*f) for f, d in zip(F, D)]; ends[e] = q_ if e else q_[::-1]
+                cell = Polygon([*ends[0], *ends[1]]); cut = [h for h in H if h.intersects(cell)]
                 bits = [cell] if not cut else [p for p in shapely.get_parts(cell.difference(shapely.unary_union(cut))) if p.geom_type == 'Polygon' and p.area > 1e-6]
                 for p in bits:
                     R = np.array(shapely.orient_polygons(p).exterior.coords)[:-1]; x, q = R[:, 0], R[:, 1]; t = (q-Q[j])/(Q[j+1]-Q[j]); zz = L.z(x, q); N = L.normal(x, zz, side); base = L.skin(x, zz, side); uv = np.column_stack((u0+x/k, stock.v(row, .03+.94*t))); shade = tone*col*(.80+.20*np.clip(t*5, 0, 1)); T = _fan(R)
                     out = base+N*(off+lap*(1-t))[:, None]; inn = base+N*(off-thick)
-                    if not only_in: _put(m, stock.mat, out, uv, shade, N, T, side < 0)
-                    if inner or only_in: _put(m, stock.mat, inn, uv, shade*(.92 if only_in else .80), -N, T, side > 0)
+                    if not only_in: _put(m, stock.mat, out, uv, shade, N, T, side < 0, tint)
+                    if inner or only_in: _put(m, stock.mat, inn, uv, shade*(.92 if only_in else .80), -N, T, side > 0, tint)
                     if not edges or only_in and not cut: continue
                     for v in range(len(R)):
-                        o = (v+1) % len(R); xm, qm = (R[v]+R[o])/2; rim = abs(R[v, 0]-R[o, 0]) < 1e-9 and (gone[j+1, c] and abs(xm-a) < 1e-6 or gone[j+1, c+2] and abs(xm-b) < 1e-6 or (c == 0 and abs(xm-a) < 1e-6 or c == nx-1 and abs(xm-b) < 1e-6) and abs(xm) < L.H-.01)
+                        o = (v+1) % len(R); xm, qm = (R[v]+R[o])/2; rim = abs(R[v, 0]-R[o, 0]) < 1e-9 and (gone[j+1, c] and abs(xm-a) < 1e-6 or gone[j+1, c+2] and abs(xm-b) < 1e-6 or (c == 0 and abs(xm-a) < 1e-6 or c == nx-1 and abs(xm-b) < 1e-6) and abs(xm) < L.H-.01) or not cut and (xm < X[c]-1e-6 or xm > X[c+1]+1e-6) and abs(R[v, 1]-R[o, 1]) < (Q[j+1]-Q[j])*.999
                         rim = rim or abs(R[v, 1]-R[o, 1]) < 1e-9 and (gone[j, c+1] and abs(qm-Q[j]) < 1e-9 or gone[j+2, c+1] and abs(qm-Q[j+1]) < 1e-9 or j == n-1 and abs(qm-Q[-1]) < 1e-9) or bool(cut) and any(h.boundary.distance(shapely.Point(xm, qm)) < 2e-3 for h in cut)
                         if rim or lap and abs(R[v, 1]-R[o, 1]) < 1e-9 and abs(qm-Q[j]) < 1e-9 and j:
                             deep = inn if rim else base+N*off; P = [out[v], out[o], deep[o], deep[v]]; P = P if side < 0 else P[::-1]; e = [float(stock.v('end', y)) for y in (.3, .5)]; l = np.linalg.norm(out[v]-out[o])/k; m.quad(stock.mat, *P[::-1], [(u0, e[0]), (u0+l, e[0]), (u0+l, e[1]), (u0, e[1])], .7*tone*col)
@@ -126,8 +128,8 @@ def _fan(R):
     s = np.array(R, 'f8'); s[:, 1] *= 6; return e.triangulate_float64(np.ascontiguousarray(s), np.array([len(R)], 'uint32')).reshape(-1, 3)
 
 
-def _put(m, mat, P, uv, col, N, T, flip):
-    T = T[:, ::-1] if not flip else T; m.tris(mat, P[T], uv[T], np.repeat(np.asarray(col)[T][..., None], 3, -1), N[T])
+def _put(m, mat, P, uv, col, N, T, flip, tint=(1., 1., 1.)):
+    T = T[:, ::-1] if not flip else T; m.tris(mat, P[T], uv[T], np.asarray(col)[T][..., None]*np.asarray(tint, float), N[T])
     P2, U, C, N2 = m.parts[mat][-1]; bad = np.einsum('ij,ij->i', np.cross(P2[:, 1]-P2[:, 0], P2[:, 2]-P2[:, 0]), N2.mean(1)) < 0          # wound to the way it looks
     if bad.any(): m.parts[mat][-1] = tuple(np.where(bad[:, None, None], A[:, ::-1], A) for A in (P2, U, C, N2))
 

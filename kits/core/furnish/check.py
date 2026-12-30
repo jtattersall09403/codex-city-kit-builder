@@ -120,6 +120,7 @@ class Floors:
     def __init__(self, room, spots, meant=()):
         """`meant`: what stands on the spots the builder reserved for it. The width such a thing leaves is the width the room was built with."""
         W, self.lo = room.world, None
+        self.storeys = storeys(room)
         self.world, self.rises = W, {}
         z = sorted({round(p['at'][2], 1) for p in room.parts.values() if p.get('role') != 'light'})
         self.z = []
@@ -149,7 +150,7 @@ class Floors:
         by nobody. Read from the building's own heights, each cell to the next by no more than RISE. A storey is left to its stair."""
         i, W = self.floor(p), self.world
         near = [j for j in range(len(self.z)) if RISE < self.z[i] - self.z[j] < 1.3 and self.bare[j].sum() * CELL ** 2 > 1]
-        if not near or i == self.floor(self.spots['the room'][0]):
+        if not near or i == self.floor(self.spots['the room'][0]) or any(abs(self.z[i] - q) < .15 for q in self.storeys[1:]):          # a shelf or an upper berth under it does not make a storey a dais
             return True
         if i not in self.rises:
             n = self.bare[i].shape

@@ -50,6 +50,31 @@ class Scene:
         for i, f in enumerate(fires): p = np.array(f['at'])*scale; s.fires.append(dict(f, id=f'{s.name}/{id}-{i+1}', at=np.array([p[0]*c-p[1]*q, p[0]*q+p[1]*c, p[2]])+np.array(at, float), fixture=fixture))
     def fire(s, id, kind, at, **k): s.fires.append(dict(id=f'{s.name}/{id}', kind=kind, at=np.array(at, float), light=k.pop('light', kind != 'smoke'), fixture=k.pop('fixture', 'built in'), **k))
     def plant(s, id, kind, x, y, tall, **k): s.plants.append(dict(id=f'{s.name}/{id}', kind=kind, at=np.array([x, y, s.z(x, y)]), tall=tall, **k))
+    def wood(s, seed, box, n=26, tall=(7., 12.), keep=(), kinds=('tree', 'tree', 'tree', 'tallpalm', 'slim')):
+        """The swamp behind: n trees over box (x0, y0, x1, y1), no two within 3.6 m, and under them fern, broad leaves and bush. keep: (x, y, radius) left open."""
+        g = np.random.default_rng(seed); P_, k = [], 0; free = lambda x, y, r: all(math.hypot(x-a, y-b) > r+c for a, b, c in keep) and s.z(x, y) > .5 and all(math.hypot(x-a, y-b) > r for a, b in P_)
+        for _ in range(n*30):
+            if k == n: break
+            x, y = g.uniform(box[0], box[2]), g.uniform(box[1], box[3])
+            if free(x, y, 3.6): P_.append((x, y)); q = kinds[int(g.integers(len(kinds)))]; s.plant(f'wood-{seed}-{k}', q, x, y, round(float(g.uniform(*tall)*(1.15 if q == 'tallpalm' else .85 if q == 'slim' else 1)), 1), turn=round(float(g.uniform(0, 6.2)), 2)); k += 1
+        k = 0
+        for _ in range(n*40):
+            if k == n*2: break
+            x, y = g.uniform(box[0], box[2]), box[1]-2.5+(box[3]-box[1])*g.random()**1.8
+            if free(x, y, 1.1): P_.append((x, y)); q = ('fern', 'leafy', 'shrub', 'fern', 'palm')[int(g.integers(5))]; lo, hi = dict(fern=(.7, 1.3), leafy=(.9, 2.), shrub=(.9, 2.1), palm=(1.4, 2.6))[q]; s.plant(f'under-{seed}-{k}', q, x, y, round(float(g.uniform(lo, hi)), 2), turn=round(float(g.uniform(0, 6.2)), 2)); k += 1
+    def tideline(s, xs, h=.22, lo=-14., hi=8.):
+        """Points (x, y) along the shore where the sand stands h over the sea."""
+        out = []
+        for x in xs:
+            Y = np.arange(lo, hi, .1); z = s.ground(np.full(len(Y), float(x)), Y); k = np.flatnonzero((z[:-1] < h) & (z[1:] >= h)); out.append((float(x), float(Y[k[0]]))) if len(k) else None
+        return out
+    def wracked(s, xs, h=.30, seed=3, w=.9, stuff=1.):
+        """The tide's line along the shore in lengths of eight metres, each a model of its own."""
+        from wt_dress import wrack
+        T_ = s.tideline(xs, h); runs = [[T_[0]]]
+        for p, q in zip(T_, T_[1:]): (runs.append([q]) if abs(q[1]-p[1]) > 3.4 or q[0]-p[0] > 4 else runs[-1].append(q)) if len(runs[-1]) < 5 and abs(q[1]-p[1]) <= 3.4 else runs.append([p, q] if abs(q[1]-p[1]) <= 3.4 else [q])
+        for i, q in enumerate(q for q in runs if len(q) > 1):
+            o = np.mean(q, 0); z = s.z(*o); s.put(f'Wrack{s.n}{i}', wrack(lambda x, y: s.z(x+o[0], y+o[1])-z, [np.array(p)-o for p in q], seed+i, w, stuff), (*o, z), what="the tide's own line of weed, sticks and shells")
     def world(s, p): return [round((p[0]+s.o[0])*U, 1), round((p[1]+s.o[1])*U, 1), round(p[2]*U, 1)]
 
 
@@ -112,6 +137,11 @@ class Room:
     def set(s, id, piece, x, y, yaw=0., why='', role='store', z=None, **k):
         """A thing out of doors on the sand, or at z on what is built."""
         d = PIECES[piece]['size']; s.lay(id, piece, x, y, yaw, why, role, z=s.level(x, y, min(.5, max(d[:2])/2)) if z is None else z, slack=0., **k)
+    def shelves(s, key, P, back, x0, x1, hs, side, z, stock, kind='household', deep=.28, seed=0, turn=None, amount='full', **k):
+        """Shelves let in between two ribs, and what lies on each board: stock is a row a board, (items, why)."""
+        from wt_dress import sideshelf
+        m, tops = sideshelf(P, back, x0, x1, hs, side, deep, z, seed=seed, **k); s.put(key, m)
+        for i, ((x, y, h, a, size), (items, why)) in enumerate(zip(tops, stock)): s.spot(f'{key}-{i}', 'top', (x, y, h), a, size, True); s.goods(f'{key}-g{i}', kind, items, why, amount, on=f'{key}-{i}')
     def fill(s, zone, items, keep=(), clear=.55, wall=True):
         """Stores for the free floor along what is built: each (piece, why) goes to the first free place its own outline fits, clear of ways, doors, beds, seats and chests. keep: (x, y, radius) left open."""
         s.wants = getattr(s, 'wants', None) or []; s.wants += [(zone, k, why, wall, clear, keep) for k, why in items]
@@ -170,6 +200,14 @@ class Room:
             for t in gone:
                 p = at.get(t['put'].get('fills'), [0, 0, 0]); zone = min(s.zones, key=lambda q: abs(q['lo'][2]-p[2])*9+max(0, q['lo'][0]-p[0], p[0]-q['hi'][0]))['zone']; s.fill(zone, [(t['piece'], t['why'])]) if s.tries < 3 else None
             s.filled(s.solids()); text = s.once()
+        import re          # a store that shuts a way goes: the nearest to whoever cannot get by, one at a time
+        full = s.things, s.res, text; count = lambda q: sum('nobody' in v or "door's leaf" in v for v in q.split('\n'))
+        for _ in range(7):
+            bad = [q.split(':')[0] for q in text.split('\n') if 'nobody' in q or "door's leaf" in q]; stores = [t for t in s.things if re.fullmatch(r'[a-z]f\d+', t['id'])]; at = {r['id']: np.array(r['position'][:3]) for r in s.res}; where = {t['id']: at.get(t['put'].get('fills')) for t in s.things}; bad = [where[b] for b in bad if where.get(b) is not None]
+            if not bad or not stores: break
+            t = min(stores, key=lambda t: min(np.linalg.norm((where[t['id']]-b)*[1, 1, 3]) for b in bad)); s.things = [q for q in s.things if q is not t]; s.res = [r for r in s.res if r['id'] != t['put'].get('fills')]; new = s.once()
+            text = new
+        if count(text) >= count(full[2]): s.things, s.res, text = full; s.once()
         if say: print('==', s.name); print('\n'.join(q[:260] for q in text.split('\n')[:26]))
     def once(s):
         o = getattr(s, 'out', None); f = DRAFT/('outdoors' if o else 'rooms')/s.name; f.mkdir(parents=True, exist_ok=True); B = [np.array([s.zones[0]['lo'], s.zones[0]['hi']])] if o else [np.array(MODELS[k][0].bounds())+at for k, at, _, _ in s.models]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0)

@@ -16,17 +16,17 @@ from lite import craft, wares, mesh  # noqa: E402
 from sheets import cloth, fibre, field, glass, metal, moss, net, wood  # noqa: E402
 from sheets.masonry import lin  # noqa: E402
 
-TAR, SALT, OAK, FIB, SAIL, IRO, GLA, NAME, NET, WEED = 'WtTar', 'WtSalt', 'WtOak', 'WtFibre', 'WtSail', 'WtIron', 'WtGlass', 'WtName', 'WtNet', 'WtWeed'
+TAR, SALT, OAK, FIB, SAIL, IRO, GLA, NAME, NET, WEED, DAY = 'WtTar', 'WtSalt', 'WtOak', 'WtFibre', 'WtSail', 'WtIron', 'WtGlass', 'WtName', 'WtNet', 'WtWeed', 'WtDay'
 CLOTH = cloth.Cloth(cells=dict(canvas=((176, 160, 128), (150, 134, 104), 'straight:plain'), red=((128, 54, 36), (44, 34, 30), 'straight:stripe'), blue=((172, 160, 134), (58, 84, 100), 'straight:band'), tarred=((74, 62, 48), (52, 44, 36), 'straight:plain')), fade=.45, dirt=.45, folds=.45)
-mesh.TILE.update({TAR: 2., SALT: 2., OAK: 2., FIB: 2., SAIL: 4., IRO: .5, GLA: 1., NAME: 2., NET: 1., WEED: 1.})
+mesh.TILE.update({TAR: 2., SALT: 2., OAK: 2., FIB: 2., SAIL: 4., IRO: .5, GLA: 1., NAME: 2., NET: 1., WEED: 1., DAY: 1.})
 _f = 'WreckTimber\\'
 LOOKS = {TAR: dict(gloss=55, spec=.5, solid='wood'), SALT: dict(gloss=22, spec=.22, solid='wood'), OAK: dict(gloss=45, spec=.4, solid='wood'), FIB: dict(gloss=16, spec=.2, cutout=True, solid='wood'), SAIL: dict(gloss=12, spec=.12, cutout=True, two=True, solid='cloth'),
-         IRO: dict(**metal.LOOK, solid='metal'), GLA: dict(gloss=150, spec=.9, glow=1., solid='wood'), NAME: dict(gloss=30, spec=.3, solid='wood'), NET: dict(gloss=12, spec=.12, cutout=True, two=True, solid='cloth'), WEED: dict(gloss=20, spec=.2, cutout=True, two=True, solid='cloth')}
+         IRO: dict(**metal.LOOK, solid='metal'), GLA: dict(gloss=150, spec=.9, glow=1., solid='wood'), DAY: dict(gloss=150, spec=.9, glow=1., solid='wood'), NAME: dict(gloss=30, spec=.3, solid='wood'), NET: dict(gloss=12, spec=.12, cutout=True, two=True, solid='cloth'), WEED: dict(gloss=20, spec=.2, cutout=True, two=True, solid='cloth')}
 LOOKS = {k: dict(v, sheet=_f+k) for k, v in LOOKS.items()}
-SIZES = {TAR: 1024, SALT: 1024, OAK: 1024, FIB: 1024, SAIL: 1024, IRO: 1024, GLA: 512, NAME: 1024, NET: 512, WEED: 512}
+SIZES = {TAR: 1024, SALT: 1024, OAK: 1024, FIB: 1024, SAIL: 1024, IRO: 1024, GLA: 512, DAY: 512, NAME: 1024, NET: 512, WEED: 512}
 
 T, S, O = (craft.Stock(k, wood.rows(), 2.) for k in (TAR, SALT, OAK)); F = fibre.stock(FIB); D = wares.dyes(CLOTH, SAIL)
-FE, BR = (craft.Stock(IRO, metal.rows(i), .5, k, metal.EDGED) for i, k in ((0, 'iron'), (1, 'bronze'))); G = craft.Stock(GLA, dict(pane=(0, 1)), 1., 'glass')
+FE, BR = (craft.Stock(IRO, metal.rows(i), .5, k, metal.EDGED) for i, k in ((0, 'iron'), (1, 'bronze'))); G, GD = (craft.Stock(k, dict(pane=(0, 1)), 1., 'glass') for k in (GLA, DAY))          # a pane with a lamp behind it, and one with the day behind it
 NAMES = ("WIDOW'S LUCK", 'SECOND TIDE', 'NINE BELLS', 'SALT SISTER', 'THE OPEN HAND', 'GREY EGRET', 'SENCHAL ROSE', 'LONG PATIENCE')
 N = craft.Stock(NAME, {f'name{i}': (i/8+.003, (i+1)/8-.003) for i in range(8)}, 2.)
 
@@ -44,10 +44,14 @@ class Set:
     tone: float = 1.
     pitch: float = .62           # how dark she is below the wale
     paint: tuple = (1.25, .52, .40)     # what is left of the paint between her wales
+    glass: object = made(default_factory=lambda: G)          # G is lit from behind by a lamp, GD by the day: a room's own panes take GD
+    skin: tuple = ((1., 1., 1.), (1., 1., 1.), (1.1, 1.02, .90), (.80, .78, .78), (.96, .82, .72))          # the many trees of her planking
+    lining: tuple = ((.96, .92, .88), (.96, .92, .88), (1.06, .98, .86), (.70, .64, .60), (.62, .56, .53), (.80, .82, .84), (.98, .58, .48))          # and of her lining, one in seven with old paint on it
 
 
 FREE = Set()
-KIN = Set(hull=S, trim=S, deck=S, sail='blue', patch='canvas', figure='heron', tone=.95, pitch=.86, paint=(.60, 1.0, 1.30))
+KIN = Set(hull=S, trim=S, deck=S, sail='blue', patch='canvas', figure='heron', tone=.95, pitch=.86, paint=(.60, 1.0, 1.30), skin=((1., 1., 1.), (1., 1., 1.), (1.06, 1., .90), (.84, .85, .86), (.92, .82, .70)),
+          lining=((1.04, .98, .88), (1.04, .98, .88), (.98, .94, .90), (.80, .82, .84), (.70, .72, .74), (.66, .60, .56), (.62, .78, .86)))
 of = replace
 
 
@@ -66,13 +70,25 @@ def names(n=1024):
     return c.clip(0, 1).astype('f4'), h.astype('f4'), s, metres
 
 
+def caulked(r, seam=.012, nails=True, rust=.55):
+    """Ship's plank from the library's timber: tar pressed into the joint along each board, and pairs of iron nails that have bled."""
+    c, h, s, metres = r; n = c.shape[0]; px = n/metres; y, x = np.mgrid[:n, :n].astype('f4')/px; e = np.minimum(y % .25, .25-y % .25); on = y < 1.; f = field.noise; edge = (1-field.ease(e+.004*f(61, 8, 200, .8, shape=(n, n)), .002, seam))*on; c = field.mix(c, np.array(lin((30, 23, 18)), 'f4'), .86*edge); h = h-.0035*edge
+    if nails:
+        for i in range(4):
+            for u in (.31+.13*i, 1.31+.13*i):
+                for v in (.055, .195):
+                    d = np.hypot((x-u+1) % 2-1, y-(i*.25+v)); a = np.arctan2(y-(i*.25+v), x-u); halo = np.exp(-(np.abs((x-u+1) % 2-1)/.055)**1.2-((y-(i*.25+v))/.013)**2)*(1+.4*f(62, 10, 120, 1., shape=(n, n))); c = field.mix(c, np.array(lin((104, 52, 28)), 'f4'), np.clip(rust*halo, 0, .8)); k = 1-field.ease(d, .007, .010); c = field.mix(c, np.array(lin((44, 36, 33)), 'f4'), .92*k); c = field.mix(c, np.array(lin((16, 12, 10)), 'f4'), .7*np.exp(-((d-.0105)/.003)**2)); h = h+.002*k
+    return c.clip(0, 1).astype('f4'), h.astype('f4'), s, metres
+
+
 SHEETS = {
-    TAR: lambda: wood.timber(wood.Wood(base=(92, 66, 46), grey=.12, smoke=.50, wear=.55, checks=.6, tool='adze', moss=.08, seed=3)),
-    SALT: lambda: wood.timber(wood.Wood(base=(150, 128, 102), grey=.72, smoke=.02, wear=.30, checks=.95, knots=6., tool='adze', seed=5)),
-    OAK: lambda: wood.timber(wood.Wood(base=(124, 88, 56), grey=.10, smoke=.22, wear=.55, checks=.5, tool='sawn', seed=7)),
+    TAR: lambda: caulked(wood.timber(wood.Wood(base=(92, 66, 46), grey=.12, smoke=.50, wear=.55, checks=.6, tool='adze', moss=.08, seed=3))),
+    SALT: lambda: caulked(wood.timber(wood.Wood(base=(150, 128, 102), grey=.72, smoke=.02, wear=.30, checks=.95, knots=6., tool='sawn', seed=5))),
+    OAK: lambda: caulked(wood.timber(wood.Wood(base=(116, 90, 64), grey=.24, smoke=.20, wear=.34, checks=.6, tool='sawn', depth=.85, seed=7))),
     FIB: lambda: fibre.sheet(fibre.Fibre(straw=(158, 134, 92), cane=(140, 116, 80), rope=(132, 108, 74), age=.45)),
     SAIL: lambda: cloth.cloth(CLOTH), IRO: lambda: metal.pair(metal.of(metal.IRON, pits=.45) if hasattr(metal.IRON, 'pits') else metal.IRON, metal.BRONZE),
     GLA: lambda: glass.window(glass.Window(pattern='square', panes=(4, 4), tints=(((104, 128, 104), .5), ((128, 132, 98), .3), ((84, 112, 108), .2)), lead=(52, 40, 30), bar=.016, raised=.010, lamp=(240, 158, 74), dirt=.5), 512),
+    DAY: lambda: glass.window(glass.Window(pattern='square', panes=(4, 4), tints=(((132, 158, 148), .5), ((150, 160, 138), .3), ((112, 142, 146), .2)), lead=(52, 40, 30), bar=.016, raised=.010, lamp=(150, 196, 184), dirt=.55), 512),
     NAME: names, NET: net.net, WEED: lambda: _small(moss.moss(seed=5, low=(40, 48, 28), high=(96, 104, 54), dry=(92, 70, 40)))}
 
 
@@ -83,7 +99,7 @@ def paint(out, want=()):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     for k in want or SHEETS:
         if (out/f'{k}_d.png').exists() and k not in want: continue
-        r = SHEETS[k](); glow = r[4] if k == GLA else None; alpha = r[4] if len(r) > 4 and k != GLA else None; field.save(out, k, *r[:4], alpha=alpha, glow=glow); (out/f'{k}.png').write_bytes((out/f'{k}_d.png').read_bytes()); print('painted', k, flush=True)
+        r = SHEETS[k](); glow = r[4] if k in (GLA, DAY) else None; alpha = r[4] if len(r) > 4 and k not in (GLA, DAY) else None; field.save(out, k, *r[:4], alpha=alpha, glow=glow); (out/f'{k}.png').write_bytes((out/f'{k}_d.png').read_bytes()); print('painted', k, flush=True)
 
 
 if __name__ == '__main__':

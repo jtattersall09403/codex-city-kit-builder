@@ -36,7 +36,7 @@ def rows():
     J = lambda f, v: (DRAFT/f).write_text(json.dumps(v, indent=1)+'\n'); J('interactions.json', doors); J('fires.json', fires); J('plants.json', plants); J('spaces.json', dict(spaces=spaces)); J('lights.json', []); J('occlusion.json', []); J('reservations.json', []); J('counts.json', dict(anchor=[0, 0])); (DRAFT/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in refs))
     x = np.arange(-70, 4*SPACING+70.1, 1.5); y = np.arange(-70, 60.1, 1.5); X, Y = np.meshgrid(x, y); Zz = np.zeros(X.shape)
     for S in SCENES.values(): k = np.abs(X-S.o[0]) <= SPACING/2; Zz[k] = S.ground(X[k]-S.o[0], Y[k])
-    np.savez_compressed(DRAFT/'land.npz', z=(Zz*U).astype('f4'), x=(x*U).astype('f4'), y=(y*U).astype('f4')); J('water.json', [dict(id=f'sea-{S.name}', what='the sea, clear green over sand', at=[round(float(S.o[0])*U, 1), -20*U, 0], level=0, depth=5, outline=[[(float(S.o[0])+a)*U, float(b)*U] for a, b in ((-90, -70), (90, -70), (90, 40), (-90, 40))]) for S in SCENES.values() if S.shore > -50])
+    np.savez_compressed(DRAFT/'land.npz', z=(Zz*U).astype('f4'), x=(x*U).astype('f4'), y=(y*U).astype('f4')); J('water.json', [dict(id=f'sea-{S.name}', what='the salt sea, clear green over sand', at=[round(float(S.o[0])*U, 1), -20*U, 0], level=0, depth=5, outline=[[(float(S.o[0])+a)*U, float(b)*U] for a, b in ((-90, -70), (90, -70), (90, 40), (-90, 40))]) for S in SCENES.values() if S.shore > -50])
     B = {}
     for k, (m, o) in MODELS.items(): lo, hi = m.bounds(); B[PRE+k] = dict(model=f'Argonia\\{N}\\{PRE}{k}.nif', sig=o['sig'], obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
     J('bases.json', B)
@@ -57,7 +57,7 @@ def far(m, keep):
     q = Mesh()
     for k, (P, UV, C, N_) in m.merged().items():
         a = np.linalg.norm(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]), axis=1); i = np.argsort(-a)[:max(4, int(len(a)*keep))]
-        if k in ('WtNet', 'WtWeed', 'WtGlass'): continue
+        if k in ('WtNet', 'WtWeed', 'WtGlass', 'WtDay'): continue
         q._put(k, P[i], UV[i], C[i], N_[i])
     return q
 

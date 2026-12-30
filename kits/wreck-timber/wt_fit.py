@@ -5,42 +5,30 @@ wall or a hull's side; `lean` tips a back to the round of her side. What a playe
 Tried first and left: the held bunks and tables of Skyrim and the mods are farm furniture with four legs, which stands off a round side and slides on a slope.
 """
 from wt_parts import *  # noqa: F401,F403
-from wt_parts import BR, D, F, FE, G, N, O, NET, SALTW, TARW, arr, Z, timber, plank
+from wt_dress import *  # noqa: F401,F403
+from wt_parts import BR, D, F, FE, G, GD, N, O, NET, SALTW, TARW, arr, Z, timber, plank
 import math
 import numpy as np
 
 
 def inside(L, P, x0, x1, z0=0., z1=None, holes=(), ribs=True, st=None, strake=.30, step=hull.STEP, seed=0, thick=.10, rib=(.17, .19), lost=None, solid=True, floor=None, broken=0.):
     """The lining of a hull between two frames and two heights, with her ribs standing in the room. z0, z1: numbers. st: the lining's stock."""
-    m = Mesh(); st = st or O; z1 = float(L.top(0)) if z1 is None else z1; q0, q1 = max(0, min(L.q(x, z0) for x in (x0, 0, x1))-.01), max(L.q(x, z1) for x in (x0, 0, x1)); hull.planking(m, L, st, x0, x1, holes=holes, only_in=True, strake=strake, step=step, q0=q0, q1=min(1, q1), thick=thick, seed=seed+20, lost=lost)
-    if ribs: hull.ribs(m, L, P.trim, np.arange(math.ceil((x0+.2)/hull.STEP), math.floor((x1-.2)/hull.STEP)+1)*hull.STEP, max(z0, .02), z1, *rib, off=thick+rib[1]/2-.03, seed=seed, holes=holes, broken=broken)
+    m = Mesh(); st = st or O; z1 = float(L.top(0)) if z1 is None else z1; q0, q1 = max(0, min(L.q(x, z0) for x in (x0, 0, x1))-.01), max(L.q(x, z1) for x in (x0, 0, x1)); hull.planking(m, L, st, x0, x1, holes=holes, only_in=True, strake=strake, step=step, q0=q0, q1=min(1, q1), thick=thick, seed=seed+20, lost=lost, tints=P.lining)
+    if ribs: hull.ribs(m, L, P.trim, np.arange(math.ceil((x0+.2)/hull.STEP), math.floor((x1-.2)/hull.STEP)+1)*hull.STEP, max(z0, .02), z1, *rib, off=thick+rib[1]/2-.03, seed=seed, n=11, holes=holes, broken=broken)
     if solid: hull.solids(m, L, x0, x1, whole=False, holes=holes, rail=False, inn=.24, upto=z1)
     return m
 
 
 def bunk(P, l=2.05, w=.90, z=.52, over=None, board=True, drawers=True, seed=0):
-    """A berth built in: a straw mattress in a box with a lee board, lockers under it. over: the height of a second one above."""
-    m = Mesh(); g = np.random.default_rng(seed)
-    for lev in (z, *([over] if over else [])):
-        for i in range(4): plank(m, (-l/2, -(i+.5)*w/4, lev-.14), (l/2, -(i+.5)*w/4, lev-.14), w/4-.006, .035, O, seed=i+seed)
-        for y, h in ((-w, .24), (-.02, .16)): plank(m, (-l/2, y, lev-.03+h/4-.03), (l/2, y, lev-.03+h/4-.03), .035, h, P.trim, seed=int(g.integers(9)))
-        for s in (-1, 1): plank(m, (s*l/2, 0, lev-.01), (s*l/2, -w, lev-.01), .04, .30, P.trim, seed=5)
-        S, Y = np.linspace(-1, 1, 11), np.linspace(0, 1, 7); W = np.array([[(s*(l/2-.05), -.05-y*(w-.10), lev-.10+.10*(1-abs(2*y-1)**4)*(1-abs(s)**8)+.012*math.sin(s*9+y*4+seed)) for s in S] for y in Y]); m.grid(D.mat, W, np.stack(np.broadcast_arrays((S*l/8+g.random())[None], D.v(P.sail if g.random() < .5 else 'canvas', arr(.1, .25, .4, .55, .7, .8, .9))[:, None]), -1), g.uniform(.72, .9), True, flip=True)
-        loft(m, D, [(-l/2+.20, -.14, lev+.02), (-l/2+.21, -.22, lev+.05), (-l/2+.21, -w/2, lev+.055), (-l/2+.21, -w+.22, lev+.05), (-l/2+.20, -w+.14, lev+.02)], [.05, .15, .17, .15, .05], [.02, .06, .075, .06, .02], (0, 0, 1), 10, 'canvas', 1.); m.solid((0, -w/2, lev-.08), (l, w, .16))
-    for s in (-1, 1):
-        for y in (-w+.02, -.05): timber(m, (s*(l/2-.02), y, 0), (s*(l/2-.02), y, (over or z)+(.42 if y > -w/2 or over else .16)), .075, .075, P.trim, seed=2, arris=.008)
-    if drawers:
-        for i in range(2):
-            x = (i-.5)*l/2; plank(m, (x-l/4+.05, -w+.03, (z-.18)/2+.01), (x+l/4-.05, -w+.03, (z-.18)/2+.01), .03, z-.24, O, seed=i+3); A = np.linspace(math.pi, math.tau, 6); craft.rope(m, [(x+.07*math.cos(a), -w-.01-.02*abs(math.sin(a)), (z-.18)/2+.05+.05*math.sin(a)) for a in A], .009, P.fibre, sides=4, tail=False)
-        m.solid((0, -w/2, z/2-.08), (l, w-.04, z-.16))
-    return m
+    """A berth, made up (`berth` in wt_dress.py)."""
+    return berth(P, l, w, z-.06, over and over-.06, None, drawers, seed)
 
 
 def hammock(P, a, b, sag=.62, w=.95, seed=0, row=None):
-    """A sailcloth hammock between two points, ropes fanned at each end."""
+    """A sailcloth hammock between two points, each an iron eye let into the rib, post or beam that stands there, ropes fanned at each end. `rib_at` gives the points."""
     m = Mesh(); a, b = np.asarray(a, float), np.asarray(b, float); u = b-a; L = np.linalg.norm(u); u /= L; v = craft.unit(np.cross(Z, u)); S = np.linspace(.20, .80, 13); Tt = np.linspace(-1, 1, 9); c = lambda s: a+(b-a)*s-Z*4*sag*s*(1-s); row = row or P.sail; e = lambda s: (1-abs(2*(s-.5)/.6)**4*.45)
     W = np.array([[c(s)+v*t*w/2*e(s)*.72+Z*(.24*t*t*e(s)+.02*math.sin(s*31+t*3)) for t in Tt] for s in S]); uv = np.stack(np.broadcast_arrays((S*L/D.metres)[:, None], D.v(row, np.linspace(.05, .92, 9))[None]), -1); m.grid(D.mat, W, uv, (.80+.2*np.abs(Tt))[None]*np.ones((13, 1)), True)
-    for s, p in ((0, a), (-1, b)):
+    for s, p in ((0, eye(m, a, u*[1, 1, .3], s=1.1)), (-1, eye(m, b, -u*[1, 1, .3], s=1.1))):
         k = c(.07 if s == 0 else .93)
         for t in range(0, 9, 2): craft.rope(m, [W[s, t], (W[s, t]+k)/2+Z*.01, k], .007, P.fibre, sides=3, tail=False)
         craft.rope(m, [k, (k+p)/2-Z*.02, p], .018, P.fibre, sides=5)
@@ -63,6 +51,7 @@ def stove(P, pipe=2.6, s=1.):
     R = [(-X, c[1]-Y, t+.10), (X, c[1]-Y, t+.10), (X, c[1]+Y, t+.10), (-X, c[1]+Y, t+.10)]
     for p, q in zip(R, R[1:]+R[:1]): craft.member(b, p, q, .016, .02, I, 'worn', arris=.003)
     craft.turned(b, (X*.45, c[1]+Y*.25, t), Z, [(0, .11), (.05, .10), (pipe*.45, .085), (pipe*.45+.01, .10), (pipe*.45+.05, .10), (pipe*.45+.06, .085), (pipe-t, .085)], I, 'plate', 9, cap=False)
+    b.shade(lambda P_, N_: np.ones((len(P_), 3))*np.array([.62, .50, .44]) if len(P_) else 1.) if False else [rows.__setitem__(i, (V, U, C*np.array([.60, .47, .40]), N_)) for k_, rows in b.parts.items() if k_ == I.mat for i, (V, U, C, N_) in enumerate(rows)]          # fired and rusted
     m.add(b); m.solid(c, (w, d, h+.1)); m.solid((0, -.35*s, .03), (1.24*s, .9*s, .06)); return m
 
 

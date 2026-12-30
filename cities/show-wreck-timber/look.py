@@ -37,7 +37,7 @@ def held_blocks(T, S):
             o = np.asarray(o, float)+[cx, cy]; o = o[:-1] if np.allclose(o[0], o[-1]) else o; o = o if np.sum(o[:, 0]*np.roll(o[:, 1], -1)-np.roll(o[:, 0], -1)*o[:, 1]) > 0 else o[::-1]; lo, hi = np.column_stack((o, np.full(len(o), a+z))), np.column_stack((o, np.full(len(o), b+z))); m.poly('_block', hi, np.zeros((len(o), 2))); [m.quad('_block', lo[k], lo[(k+1) % len(o)], hi[(k+1) % len(o)], hi[k], [(0, 0)]*4) for k in range(len(o))]
     if m.count: T.skins['_block'] = (1., (.30, .21, .13), 20, .1); T.piece('_held', m.merged()); T.place('_held')
 def glow(T, lamp):
-    for k in ('WtGlass',):
+    for k in ('WtGlass', 'WtDay'):
         if k in T.mats:
             m = T.mats[k]; n, l = m.node_tree.nodes, m.node_tree.links; p = n['Principled BSDF']; t = n.new('ShaderNodeTexImage'); t.image = T.b.data.images.load(str(DRAFT/'maps'/f'{k}_g.png')); l.new(t.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = .25+1.9*lamp
 def point(T, at, colour, watts, r=.1, shadow=True):
