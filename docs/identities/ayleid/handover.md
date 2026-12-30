@@ -4,6 +4,8 @@ Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall 
 
 **Checkpoint, 22:23 UTC.** The Aransel measurements below cover the last successful isolated export. A further pass on crown fractures, cap joints and approach cameras is in source. The crown seam tests pass. Recheck export costs, walks and the full comparisons before sign-off. The current court still needs its next independent reading. The published model export is older.
 
+[See the latest Aransel preview](../../../cities/show-ayleid/progress/aransel.md). A fresh export of all six pairs is in progress.
+
 ## Independent readings
 
 Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre pair has passed. The second pair is in revision.
