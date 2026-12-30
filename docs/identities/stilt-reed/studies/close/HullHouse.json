@@ -7,13 +7,13 @@
   "HullHouse-right.jpg"
  ],
  "renders_sha": [
-  "b005b3067ec0ca6f2c3971a528c2e0491f3277c85e3dc6f79b048ce0090b86c9",
-  "78bd7d8e61f1396de1a38d7013b53543358ec9320853aa8bba36f7aa3ab2d948",
-  "5bae42098a187af2f60b2a9cce2678d8f1e1386098b2e9035e27283025e1bbde"
+  "8496dca36c76ae97092736faff7d400e63629f3b118e3a459835638ef44ddbe4",
+  "ed14b1ae9e225c73b44f196bda6a50ade747373c4e744a9b41af473d0f77d846",
+  "a128dcbec9333a972c927005bb2af98d456754e2afbb809ea3e772603db1f09b"
  ],
  "whole": {
-  "says": "Close in layout and hull. Short: soft goods (bedding, curtains, washing) are smooth slabs and stiff strips, no rope coils or iron pots, chest and pipe smooth and plain, lantern blank, stove front shallow",
-  "score": 76
+  "says": "Hull ribs and strakes hold up. The things do not: bedding, curtains, washing and hammock end are smooth or flat shapes, the hearth has no iron pots or embers, hanging food is missing or crude, old paint reads as ragged grey-green stickers",
+  "score": 68
  },
  "squares": [
   {
@@ -26,37 +26,37 @@
     3.5
    ],
    "render": 1,
-   "there": "Curved rib, strakes, bent stove pipe",
-   "says": "Ribs as good. Pipe is a smooth faceted tube with a stretched hammered skin, no rust, rivets or bands, and it meets the roof with no collar; strakes lack flaking paint, gaps are ruled black lines",
-   "score": 82
+   "there": "rib, strakes, bent stove pipe",
+   "says": "study richer: rusty riveted pipe with a collar and worn blue paint; ours glossy copper with a lumpy sheen and no collar, smeared strips between strakes",
+   "score": 78
   },
   {
    "square": "A2",
    "shows": "Two knotted net bags with goods hung from hooks, a string of red onions, ribs, lantern",
    "ours": [
-    2.8,
-    0.4,
+    3.2,
+    0.6,
     5.2,
-    3.5
+    3.6
    ],
    "render": 1,
-   "there": "Two rope net bags, slung net with floats, lantern, ribs",
-   "says": "Theirs richer: fine knotted mesh full of goods and red onions; ours is a coarse open cage with a few lumps inside",
-   "score": 75
+   "there": "two roped net bags with goods, ribs, float",
+   "says": "study richer: fine knotted mesh full of goods, red onions; ours coarse rope cages with blocky bundles",
+   "score": 70
   },
   {
    "square": "A3",
    "shows": "Lantern with flame and hook, a turned bar with hung onion string, dried fish and bundles, ribs",
    "ours": [
-    4.7,
+    5.0,
     0,
-    7,
-    3.3
+    7.2,
+    3.4
    ],
    "render": 1,
-   "there": "Lantern, rail of hung food, net bag",
-   "says": "Theirs richer: ours lantern pane is a blank cream slab with no flame, glass or hook; food is smooth orange beads and flat fish cut-outs, no onion skins, stalks or cords",
-   "score": 68
+   "there": "lantern, hanging string of goods, ribs",
+   "says": "study richer: flame behind clear glass, onions, dried fish, turned bar; ours blank cream panes, lumpy orange beads, no fish",
+   "score": 60
   },
   {
    "square": "A4",
@@ -68,51 +68,51 @@
     3
    ],
    "render": 1,
-   "there": "Ribs over strakes",
-   "says": "Nearly as good; paint is flat green-brown wash with no flaking, fewer knots and nail holes; ruled black seam lines",
-   "score": 90
+   "there": "two ribs over strakes",
+   "says": "study richer in worn paint; ours strakes show black slots and blurred stretched strips",
+   "score": 85
   },
   {
    "square": "B1",
    "shows": "Rib, strake wall, riveted pipe entering brick stove, iron kettle, line with a hung cloth",
    "ours": [
-    0.6,
-    2,
-    3.8,
-    6.6
+    0.4,
+    2.4,
+    3.6,
+    7.0
    ],
    "render": 1,
-   "there": "Rib, strakes, pipe, jugs, bed end, washing",
-   "says": "Theirs richer: pipe lacks rust and rivets; washing is stiff flat strips, not cloth with shape; no line sag or pegs; no kettle",
-   "score": 72
+   "there": "rib, strake wall, stove pipe into hearth, hung cloths",
+   "says": "study richer: kettle, sagging cloth with folds, rust; ours flat card cloths, no kettle, copper pipe",
+   "score": 65
   },
   {
    "square": "B2",
    "shows": "Clothes on a line, patched curtain, bed with blankets, rope coil, shelves with jars, round window",
    "ours": [
-    2.8,
-    2,
-    7.2,
-    8.2
+    3.0,
+    1.4,
+    8.2,
+    8.4
    ],
    "render": 2,
-   "there": "Bed, slat curtain, washing, small table, hull end",
-   "says": "Theirs much richer: ours bed is a smooth padded slab and faceted checker skirt with no rumpled blanket; curtain is a ribbed flat panel against patched cloth; no garments, shelves with jars or rope coil; round window is a blank glowing disc",
-   "score": 55
+   "there": "washing, slat curtain, bed, hammock, round window, table of bottles",
+   "says": "study richer: folded clothes, patched curtain, woven blanket, shelves of jars, barred window; ours flat cards, a corrugated slat screen, smooth slab bedding, a blank disc window, no shelves",
+   "score": 52
   },
   {
    "square": "B3",
    "shows": "Hammock on a lashed post, patched curtain, barrel, cushions, bread and rope on the table",
    "ours": [
-    2,
+    2.0,
     2,
     6.2,
     8.6
    ],
    "render": 3,
-   "there": "Hammock, slat curtain, floor bed, table ware",
-   "says": "Theirs richer: ours pad is a flat smooth red slab; curtain stiff slats with no folds; no barrel; bread and ware flat; woven hammock is good",
-   "score": 62
+   "there": "hammock, slat curtain, pallet, rope coil on table",
+   "says": "study richer: sagging cloth hammock, patched curtain, barrel, run of cushions, bread; ours one smooth orange pad, slat screen, no barrel or bread",
+   "score": 52
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Rib and strake wall with rope rings",
-   "says": "Wall nearly as good, a little flatter and smoother",
-   "score": 92
+   "there": "ribs and plank wall under rope coils",
+   "says": "ribs and planks as rich; ours paint patches are flat ragged stickers and lower planks show hard dark seams",
+   "score": 85
   },
   {
    "square": "C1",
@@ -138,23 +138,23 @@
     10
    ],
    "render": 1,
-   "there": "Brick stove top with two clay jugs and grate",
-   "says": "Theirs richer: bricks smeared with shallow mortar; broad smooth stone slab and flat metal plate; fire is a few flat cards behind bars; no iron pots or pans",
-   "score": 60
+   "there": "brick stove top with a pan and lid",
+   "says": "study far richer: iron pots, kettles, embers, mortared worn brick; ours one pan, flat orange bricks, smeared top, no fire",
+   "score": 35
   },
   {
    "square": "C2",
    "shows": "Stove end with stone kerb and firewood, cut-log stool, rush mat, litter on boards",
    "ours": [
-    2.2,
+    2.4,
     5.8,
     5,
     9.8
    ],
    "render": 1,
-   "there": "Stove end, stool, woven rug, bed post",
-   "says": "Stool and rug as good. No firewood under the stove, stone kerb or litter on the floor; bed skirt faceted",
-   "score": 75
+   "there": "stove end, stool, woven mat, floor",
+   "says": "study richer: stone kerb, firewood, litter; ours clean flat bricks, no firewood, stool thin and pale",
+   "score": 68
   },
   {
    "square": "C3",
@@ -163,12 +163,12 @@
     4.4,
     5.8,
     7,
-    9.6
+    10
    ],
    "render": 1,
-   "there": "Plank table, bottles, bread, mat, woven runner",
-   "says": "Theirs richer: no rope coils, no tools of any shape; round mat reads as a smeared disc; runner good",
-   "score": 65
+   "there": "plank table with rope coil, bottles, rush disc, rope under it",
+   "says": "study richer: bowl, knife, fids, two full coils; ours no tools or bowl, coil under table half hidden",
+   "score": 62
   },
   {
    "square": "C4",
@@ -176,14 +176,14 @@
    "ours": [
     6.8,
     6.3,
-    9.6,
+    10,
     10
    ],
    "render": 1,
-   "there": "Sea chest with two bent straps",
-   "says": "Theirs richer: ours is a smooth low box with stretched grain, no plank joints, rope bands, rope handle or hasp; no loose rope beside it",
-   "score": 58
+   "there": "long round-topped chest with iron handles",
+   "says": "study richer: separate planks with depth, rope bands and rope handle, loose coils; ours a low-facet box with stretched grain, coil barely there",
+   "score": 60
   }
  ],
- "whole_sha": "87549050f84e35e1387e5592e3a30b0605ca67ec456d431854ee7144aff0c157"
+ "whole_sha": "7447b2538120d750a56ba1b16570b4f8168284ab9a1bc6483bf1967c5341f246"
 }

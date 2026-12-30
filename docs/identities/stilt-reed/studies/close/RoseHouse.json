@@ -7,183 +7,177 @@
   "RoseHouse-right.jpg"
  ],
  "renders_sha": [
-  "bcc59511da88e58b60072cbc63f9095d2ce4142b738768cab4e7b64fcf072ffe",
-  "e184d49e9d4bffa50f531f918371a792393f9b7651a4352394161180574de129",
-  "a42326132536a6d7e29463992996cbf5a920b7a9ffe193359696f20867d5a2c1"
+  "d6e76156276f56b17d71a294cfb2e1764b75a9a1fb49872ab3e0221cc37bfed9",
+  "bc571d7ca8e3de704f8e6626f869e98f377d92a91e8dd88113fc5d1c994da529",
+  "2c41359f172d7d2393f4d7173794f50426359a87fccb6c465237d5cc05f1122b"
  ],
  "whole": {
-  "says": "shell and materials close; furnishing much poorer: flat mat, bare counter and shelf, crude bust and armour dummy, broken arch, no floor clutter at the right, frieze faint",
-  "score": 62
+  "says": "Study richer: modelled bust and goods, braces and posts, sound painted frieze, patterned rug, packed corner of crate and chest. Ours has blotchy niche, faceted hanging goods, floating frieze strip, bare right side",
+  "score": 60
  },
  "squares": [
   {
    "square": "A1",
    "shows": "stone niche arch, plaster wall with painted frieze, curved brace, cobweb, carved cabinet",
    "ours": [
-    3.4,
+    0.6,
     0,
-    6.0,
+    4.0,
     3.2
    ],
    "render": 2,
-   "there": "niche arch of loose blocks on plaster, hung goods",
-   "says": "arch stones stand apart with wedge gaps, broken-looking flat boxes; no curved brace, cobweb or carved cabinet (cabinet not counted)",
-   "score": 45
+   "there": "stone niche arch top on plaster, brick back",
+   "says": "study: finer dressed stone, frieze, brace and cobweb; ours blotchy mottled blocks with hard facets, bare plaster",
+   "score": 65
   },
   {
    "square": "A2",
    "shows": "beams and curved brace, hooks with strung shells, cobweb, lamp, metal jars",
    "ours": [
-    3.2,
+    2.0,
     0,
-    6.3,
+    5.0,
     3.4
    ],
    "render": 1,
-   "there": "plank ceiling, beams, hung bones, gourds, leaves",
-   "says": "ceiling equal; hung goods are flat low-poly shapes, no iron hooks, no cobweb, no brace; strings start in air or on a thin rod",
-   "score": 70
+   "there": "beams, hanging rail of goods, lantern",
+   "says": "study richer: curved brace, cobweb, iron hooks, shells; ours white polygon discs, flat blades, lantern a plain cream box",
+   "score": 60
   },
   {
    "square": "A3",
    "shows": "beams, hooks, plumed helmet, lamp",
    "ours": [
-    4.6,
+    4.4,
     0,
-    8.2,
+    7.4,
     3.2
    ],
    "render": 1,
-   "there": "beams, hung goods, stair head",
-   "says": "no iron hooks or helmet; hung pieces simple",
-   "score": 80
+   "there": "beams, hanging goods, stair head",
+   "says": "study richer: modelled helmet, iron hooks and chains, lamp; ours faceted primitives",
+   "score": 65
   },
   {
    "square": "A4",
    "shows": "beams, carved brace with iron plate, post, plaster",
    "ours": [
-    7.4,
+    7.0,
     0,
     10,
     3.4
    ],
    "render": 1,
-   "there": "beams, planks, plaster, stair head",
-   "says": "no curved carved brace, iron plate or post; plaster and beams equal",
-   "score": 82
+   "there": "beam, thin wall post, cracked plaster",
+   "says": "study richer: curved brace, iron plate and bolt, heavy post, cobweb",
+   "score": 60
   },
   {
    "square": "B1",
    "shows": "carved marble bust in voussoired stone niche",
    "ours": [
-    3.6,
-    0.8,
-    5.8,
-    5.8
+    1.4,
+    0.2,
+    4.0,
+    5.6
    ],
    "render": 2,
-   "there": "niche with small bust on flat stone frame",
-   "says": "bust is a faceted lump with no face or drapery; arch blocks separated and jagged; frieze behind faint",
-   "score": 35
+   "there": "bust in stone niche on brick",
+   "says": "study far richer: ours bust a lumpy faceless mass, stone a camouflage-like mottle, blocky stepped courses",
+   "score": 45
   },
   {
    "square": "B2",
    "shows": "scales, coin tray, ledger, lens, stocked shelf of books, mask, plates",
    "ours": [
-    3.7,
-    3.3,
-    6.3,
-    6.4
+    4.0,
+    2.0,
+    8.2,
+    6.8
    ],
-   "render": 1,
-   "there": "counter with huge cloth roll on a frame, small scales, gems, sparse shelf",
-   "says": "plain giant roll hides the counter; shelf nearly empty against books, plates, jars, mask; no ledger or coin tray; gems are flat blobs",
-   "score": 45
+   "render": 2,
+   "there": "counter with scales, candles, books, patterned shelf",
+   "says": "study richer: ledger, coin tray, lens, mask, stocked books and plates; ours shelf near empty, flat slab books, thin scales",
+   "score": 50
   },
   {
    "square": "B3",
    "shows": "open stair, louvred blind window, candles, jar, gilt frames, hung cloth",
    "ours": [
-    4.8,
-    1.5,
-    9.6,
-    9.0
+    2.8,
+    0.5,
+    8.4,
+    9.6
    ],
    "render": 3,
-   "there": "open stair, jar, blind, armour dummy",
-   "says": "stair has thin flat ladder treads; dummy is a faceted dark block filling the view; no gilt frames, hung cloth, candles here",
-   "score": 65
+   "there": "open stair, louvred blind, jar, frames",
+   "says": "ours stair and blind as good; study has gilt frames, hung cloth, lamp",
+   "score": 82
   },
   {
    "square": "B4",
    "shows": "iron-strapped post, cracked plaster, frieze, rolled rugs, statuette",
    "ours": [
     7.8,
-    2.5,
+    2.2,
     10,
-    7.5
+    9.6
    ],
    "render": 1,
-   "there": "armour dummy, window, stair",
-   "says": "no iron-strapped post, rolled rugs or statuette; dummy is crude; frieze nearly invisible",
+   "there": "frames, thin post, frieze strip, rough statue",
+   "says": "study richer: heavy strapped post, crisp painted frieze, rolled rugs, carved torso; ours frieze a translucent floating strip, statue lumpy",
    "score": 50
   },
   {
    "square": "C1",
    "shows": "niche sill on cracked plaster",
    "ours": [
-    3.4,
-    4.8,
-    6.0,
-    9.0
+    1.0,
+    4.5,
+    4.0,
+    8.2
    ],
    "render": 2,
-   "there": "sill, two benches with red pads, broken plaster",
-   "says": "plaster equal or richer",
-   "score": 95
+   "there": "niche sill with corbels on cracked plaster",
+   "says": "ours as rich in form and wear; stone texture blotchier",
+   "score": 85
   },
   {
    "square": "C2",
    "shows": "woven counter, patterned rug with fringe, plank floor",
    "ours": [
-    3.0,
-    5.5,
-    6.2,
-    9.0
+    2.6,
+    5.6,
+    6.0,
+    10
    ],
    "render": 1,
-   "there": "woven counter, flat green mat, planks",
-   "says": "counter equal; mat is a flat two-colour rectangle with five diamonds, no weave, pattern or fringe",
+   "there": "woven counter, flat block-pattern rug, plank floor",
+   "says": "counter and floor equal; study rug far finer in pattern and pile, ours coarse pixel blocks",
    "score": 65
   },
   {
    "square": "C3",
    "shows": "upholstered bench, rug",
    "ours": [
-    1.7,
-    6.0,
-    4.6,
+    0,
+    6.8,
+    3.4,
     10
    ],
    "render": 1,
-   "there": "box benches with flat red pads, flat mat",
-   "says": "pads are flat sheets with no upholstery or wear; mat is a placeholder",
-   "score": 45
+   "there": "cushioned bench chest, rug edge",
+   "says": "ours bench as built; cushions smooth and unworn, rug coarse",
+   "score": 75
   },
   {
    "square": "C4",
    "shows": "crate with straw and amphora, strapped chest, glazed jars",
-   "ours": [
-    8.4,
-    7.0,
-    10,
-    10
-   ],
-   "render": 1,
-   "there": "bare tilted frames at the wall",
-   "says": "no crate, amphora, straw, strapped chest or glazed jars; frames read as a jumble",
-   "score": 15
+   "ours": null,
+   "there": "not in any of the three renders",
+   "says": "no crate with amphora, strapped chest or glazed jars",
+   "score": 0
   }
  ],
- "whole_sha": "f3f7c70a2a03f050c9e94e2558f58d363053efcbc9d741f8bc6480238fcda087"
+ "whole_sha": "15de1e0c600f5ac5c405f9e42829bbd8d372674cc9ea0e6efd4cd1fa5315a814"
 }
