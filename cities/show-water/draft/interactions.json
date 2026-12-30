@@ -1,0 +1,22 @@
+[
+{
+"slot": "SpringQuarry/hall",
+"building": "SpringQuarry",
+"role": "entry",
+"kind": "entry",
+"partner": "SpringHall/hall-in",
+"says": "into the hall of the spring",
+"position": [
+-1081.44,
+-15.4,
+87.5
+],
+"yaw": -3.14159,
+"arrival": [
+-1081.43,
+-102.9,
+87.5
+],
+"leaf": "ARGWatLeafC9EB"
+}
+]
