@@ -367,3 +367,9 @@ The separated passes recovered Sea Tombs and Netch Farm. All 28 door checks clea
 ### 30 December, 23:23 UTC
 
 AshWalk's first reading after moving the goods onto pegged frames gave 89 / 92.9. Improved the view of the breach, added gravel, stepped salt deposits, riveted corner clasps and silt at the landing. Both marks now clear 95. The unusual bright baskets are explorer placeholders. Kept the measured goods. All 119 tests passed, all walks clear, twelve visual readings still short. In a fresh copy of the previous export the second browser also timed out while walking two scenes. Ran the browsers one at a time and checked all 40 pictures and 28 door crossings. Included studies.json alongside close so that the main viewer's new score display can follow its own lookup.
+
+### 30 December 2026 at 23:45 UTC
+
+SecondTomb passed at 95 / 95.75. Raising the three oarsmen on steps brings the side altar into the light. The seat has a frayed, stitched hanging and the ship casts shadows across the crests. Remaining weak spots include the angular folds, even grain on the urns and hard corners of the seat. Turning the loft rug across the two chart chests cleared the pilot lamp check. Next, work on FirstTomb. The automatic staging command succeeded from a fresh import of e1bf5cd3, including all 40 pictures, 28 door checks and 17 readings.
+
+6 of 17 pass. All 119 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.

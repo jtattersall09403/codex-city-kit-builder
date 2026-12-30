@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 30 December 2026, after 23:23 UTC
+## Current sitting, 30 December 2026 at 23:45 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 690 files of the earlier 731c25aa snapshot at export 6ed1960c. Main is merged through 7821b899. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 704 files of the earlier e1bf5cd3 snapshot at export d9b4b749. Main is merged through 7821b899. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -11,7 +11,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | HarnessHall | 95 | 95.42 | 12 | equal | Keep the approved build. |
 | sea-tombs | 68 | 73.27 | 11 | short | B4 · The strip obscures the stone joints. The study layers flecked salt, green staining and orange colonies over visible wet masonry. |
 | FirstTomb | 81 | 80.00 | 11 | short | B2 · The wall lacks the broken trails of salt and moss that trace water down several courses in the study. |
-| SecondTomb | 87 | 85.17 | 12 | short | C4 · A smooth ridge with one pointed mound replaces the raised footing. Fine deposits crossing the masonry joints are missing. |
+| SecondTomb | 95 | 95.75 | 12 | equal | Keep the approved build. |
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
 | ash-street | 86 | 87.08 | 12 | short | C3 · Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges. |
 | AshWalk | 95 | 95.82 | 11 | equal | Keep the approved build. |
@@ -26,7 +26,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Continue here
 
-Keep the passed High Doors rooms, BarredHall, Founders and AshWalk. Revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
+Keep the passed builds. Revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
 
 Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the seven shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the bank and votive cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
 
@@ -108,11 +108,13 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint at 23:23 UTC
+## Checkpoint on 30 December 2026 at 23:45 UTC
 
-Five passes, twelve short. AshWalk passed after two readings. Keep the pegged packing tables, the close views from the work boards, the salt at the seam under the bronze and the new view past the first grave to the root. The weakest remaining details in this room are the deposit of gravel in the ash, the spacing of the tools and the streaks on the bronze. Revisit the sea tombs next. The farm and silk courts are still farthest from their studies.
+SecondTomb passed at 95 / 95.75. Raising the three oarsmen on steps brings the side altar into the light. The seat has a frayed, stitched hanging and the ship casts shadows across the crests. Remaining weak spots include the angular folds, even grain on the urns and hard corners of the seat. Turning the loft rug across the two chart chests cleared the pilot lamp check. Next, work on FirstTomb. The automatic staging command succeeded from a fresh import of e1bf5cd3, including all 40 pictures, 28 door checks and 17 readings.
 
-There are 560 models, 110 far models and 34 textures. The busiest 25 squares have 247,097 triangles, 13 joined draws, 12 sheets and three lights. The heaviest standard view has 228,180 triangles. All 119 tests pass. All walks returned zero faults, with the usual nonfinite subtraction warning in walked.py. Only the twelve short readings block handover.
+6 of 17 pass. All 119 tests pass. All walks returned zero faults with the nonfinite subtraction warning in walked.py. Only the 11 short readings block handover.
+
+There are 561 models, 110 far models and 34 textures. Dralas reaches 246,541 triangles, 38 joined draws, 11 sheets and 7 lights across 25 squares. The heaviest standard view has 246,541 triangles. Four lights touch a model at most. No outdoor lamp casts a shadow.
 
 ### Refresh the owner's page
 

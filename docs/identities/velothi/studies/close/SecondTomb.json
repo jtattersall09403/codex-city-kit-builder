@@ -2,20 +2,26 @@
  "leave": "The three oarsmen sleep beside the altar so the passage behind the bench stays clear. The navigator’s horn between the two bowls is a measured loose item. Judge its placement. The preview uses a bone for it, so leave the placeholder shape and material out.",
  "study_sha": "cf27b51a96c0ed0ab70eb8c576882b7a6a64132122c9b26002dae84280fa1d5a",
  "renders": [
-  "saddlesea-tombs-5.jpg",
-  "saddlesea-tombs-6.jpg",
-  "saddlesea-tombs-7.jpg",
-  "saddlesea-tombs-8.jpg"
+  "SecondTomb-pass101-1.jpg",
+  "SecondTomb-pass101-2.jpg",
+  "SecondTomb-pass101-3.jpg",
+  "SecondTomb-pass101-4.jpg",
+  "SecondTomb-pass101-5.jpg",
+  "SecondTomb-pass101-6.jpg",
+  "SecondTomb-pass101-7.jpg"
  ],
  "renders_sha": [
-  "cc4af8ed846a726d4052de367a8d40bbf442b15cbe3b714f771bdc2dbf7fcbbd",
-  "3a2538a7dd38617cb368e32454eb6eaa5e24e6219115a93b4452b208744b6c7e",
-  "830d52ad27d474b83ffd4d4bb2028ef49070ccc4261df06ee1ac44d0a7d9327e",
-  "2f659585b4a680e37fc1bcbc9828254040ab7ff5e660e4bb3261ac42742bf57c"
+  "ad966ccb87e44bea9d965924a3d647673d0a41ed5ca86d0bd8501fd6d2db67b3",
+  "daff7d2bd3a8afb14ee9bc955d795f5773535ddaf8cc29409159f3ebcb949c41",
+  "e498863ba0adc396e9672da80f0820d11cbafbf2db9aa05d1b863db2f3127774",
+  "e30f3dbb5b77c6f34628a8a2572b28b46bef1350d704f54e5ead19627d115e41",
+  "3e77786b9f9fc8829e4a1e27fbdfe04877c7a11f5a0a2c77dd52372eb1728385",
+  "4784d5822ad2bfbc879023b0f88dad72b5e888efafe5c3ffe51ae3608f46427b",
+  "09d284e24ba747d621ff790c6921a5b7d84d7606e6ae3c17e5dcdf3ee3284924"
  ],
  "whole": {
-  "score": 87,
-  "says": "The right urns hide the lower offerings and the left gifts recede into shadow. Repeated pointed deposits on the shelves and altar lack the smaller weathering marks that connect the surfaces in the study."
+  "says": "The ship’s raised sails, altar panels, instruments and framed masonry carry comparable depth and richness. The floor runner and throw repeat a stiff clean pattern, and identical urn bodies lack the gradual mineral wear of the study.",
+  "score": 95
  },
  "squares": [
   {
@@ -28,9 +34,9 @@
     3.6
    ],
    "render": 3,
-   "there": "Caged globe under a ribbed arch with a shell at the crown.",
-   "says": "The recessed courses, carved ribs and individual lamp panes give comparable depth and detail.",
-   "score": 97
+   "there": "Caged red globe below concentric mouldings and a shell keystone.",
+   "says": "The pierced lamp and jointed stone surrounds give ours more relief.",
+   "score": 100
   },
   {
    "square": "A2",
@@ -42,23 +48,23 @@
     4
    ],
    "render": 1,
-   "there": "Many-pointed openwork pendant on a chain under exposed rafters above the compass.",
-   "says": "The layered metal points and timber joints match the detail of the study.",
-   "score": 97
+   "there": "Open star cage hangs under joists above compass and curled metalwork.",
+   "says": "The double layer of star points and worked timbers rival the chain and worn panelling.",
+   "score": 99
   },
   {
    "square": "A3",
    "shows": "Chipped stair rising to an open well, green metal posts and suspended rings between rails.",
    "ours": [
     2.8,
-    2.6,
-    4.2,
-    6.2
+    2.3,
+    4.4,
+    6.1
    ],
    "render": 1,
-   "there": "Stair with turned posts, finials and paired wave rails.",
-   "says": "The rails kink sharply at bends and the tread noses show little wear.",
-   "score": 89
+   "there": "Faceted newels and curved secondary rails rise above edge strips on the steps.",
+   "says": "The rail joints and contours equal the rings in detail, though step edges are cleaner.",
+   "score": 97
   },
   {
    "square": "A4",
@@ -70,9 +76,9 @@
     3.4
    ],
    "render": 4,
-   "there": "Scalloped panes between mullions inside an engraved arch.",
-   "says": "The panes vary in texture and the deep moulded frame has fine incised curls.",
-   "score": 96
+   "there": "Scalloped glazing with mullions, punched scroll border and deep sill.",
+   "says": "The engraved surround balances the more uniformly surfaced reveal.",
+   "score": 95
   },
   {
    "square": "B1",
@@ -84,9 +90,9 @@
     8.2
    ],
    "render": 3,
-   "there": "Armillary and several small vessels above netted urn, fruit and crockery.",
-   "says": "Highlights wash out the upper gifts. The small lower vessels are hard to distinguish in shadow and have little fine ornament.",
-   "score": 78
+   "there": "Two tiers of instruments, small offerings, a chest and a net above a jar.",
+   "says": "The packed shelves and carved supports compare well, with less supple cord in the mesh.",
+   "score": 96
   },
   {
    "square": "B2",
@@ -98,37 +104,37 @@
     8.5
    ],
    "render": 2,
-   "there": "Three sails in relief above the horn position centered between bowls.",
-   "says": "Two angular wires under the hull lack the depth of the layered waves. The broad stand has a bare square lip.",
-   "score": 90
+   "there": "Raised vessel with ribbed green sails and crossing waves, horn centered between dishes.",
+   "says": "The dimensional hull, rigging and corroded rails exceed the carved ship in depth.",
+   "score": 100
   },
   {
    "square": "B3",
    "shows": "Tapered horn tip and bowl above a weathered altar pier, three wave-banded lidded urns with loop handles.",
    "ours": [
-    4.3,
-    1.7,
-    6.6,
-    4.7
+    3.4,
+    0,
+    9.4,
+    9
    ],
-   "render": 4,
-   "there": "Three clay urns with metal cages, interlaced bands and stepped lids.",
-   "says": "The adjacent handles merge visually and the regular horizontal grain lacks patches of wear around the bands.",
-   "score": 88
+   "render": 6,
+   "there": "Three orange urns with crossed metal bands around shoulders and foot rings.",
+   "says": "Metalwork has depth but the bellies show even horizontal grain with little individual staining or wear at the bands.",
+   "score": 91
   },
   {
    "square": "B4",
    "shows": "Globe and chest with tiny marine gifts on two tiers beside a round window and door pull.",
    "ours": [
-    7.7,
-    1.5,
-    10,
-    6.5
+    3,
+    0,
+    7.4,
+    6
    ],
-   "render": 2,
-   "there": "Armillary and compass with graduated rim under a shell arch above an urn lid.",
-   "says": "The urns obscure the entire lower shelf of gifts. The dial has a wide blank field between star and ticks.",
-   "score": 76
+   "render": 5,
+   "there": "Armillary, toothed compass dial and hanging lamp within a fluted niche.",
+   "says": "The graduated rim, layered star and pierced rings carry finer modelling than the study.",
+   "score": 100
   },
   {
    "square": "C1",
@@ -140,9 +146,9 @@
     10
    ],
    "render": 3,
-   "there": "Knotted diamond net over the urn above crusted moulding and inset floor strips.",
-   "says": "Straight mesh ends stick out like wire. The crust forms repeated points with few small streaks across the sill.",
-   "score": 73
+   "there": "Net above cracked ledge with hanging growth and a bordered run of stone flags.",
+   "says": "Moss and eroded footing match the salt runs in richness, though the net falls stiffly.",
+   "score": 96
   },
   {
    "square": "C2",
@@ -154,23 +160,23 @@
     10
    ],
    "render": 4,
-   "there": "Bound runner with fringe, round compass and zigzag bands beside a stone seat.",
-   "says": "The compass looks like a rigid disc on smooth fabric. The seat corners and rug edges lack abrasion.",
-   "score": 82
+   "there": "Compass medallion and repeated diamonds within a tasselled runner under a slab bench.",
+   "says": "The runner lacks the broken colour and uneven frayed border of the study. The bench end is sharply square.",
+   "score": 92
   },
   {
    "square": "C3",
    "shows": "Striped cloth folded over bench with knotted ends above bound carpet edge.",
    "ours": [
-    5.7,
-    6,
-    7,
+    4,
+    1,
+    8,
     8
    ],
-   "render": 1,
-   "there": "Pinned throw with folded striped border and tassels.",
-   "says": "The cloth bends in regular pleats with little visible weave or fraying at the fold.",
-   "score": 85
+   "render": 7,
+   "there": "Red and gold throw draped in pointed folds with individual tassels.",
+   "says": "The chevrons stretch over angular folds, with little weave or rubbing visible beside the study’s worn cloth.",
+   "score": 89
   },
   {
    "square": "C4",
@@ -182,10 +188,10 @@
     7.6
    ],
    "render": 4,
-   "there": "Pale strip below window masonry beside inlaid floor corner.",
-   "says": "A smooth ridge with one pointed mound replaces the raised footing. Fine deposits crossing the masonry joints are missing.",
-   "score": 71
+   "there": "Double border across pitted flags under a pale crust along the block wall.",
+   "says": "The paving has ample relief but the crust runs in a smooth ridge with little staining at the joints above.",
+   "score": 94
   }
  ],
- "whole_sha": "bd51cff9accb384c0a9f0349a49c681f2cd13b44902cb1d61a07ba5c664ad108"
+ "whole_sha": "91e82fc67069e7168226997c3efd37ce29f7a65a5e7478f2c3ea9413fa78f5e1"
 }

@@ -2680,7 +2680,7 @@
   "sig": "STAT",
   "obnd": [
    -48,
-   -22,
+   -26,
    -1,
    48,
    20,
@@ -2793,6 +2793,18 @@
    7,
    6,
    1
+  ]
+ },
+ "ARGVsRowersSteps": {
+  "model": "Argonia\\Velothi\\ARGVsRowersSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -91,
+   -4,
+   36,
+   91,
+   17
   ]
  },
  "ARGVsOarsmanCage": {

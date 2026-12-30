@@ -9,7 +9,7 @@ import vs_made as made
 import vs_mound as mound
 import vs_relief as relief
 import vs_tomb as tomb
-from vs_stock import (Mesh, Face, WALL, FLOOR, ASH, TRIM, METAL, CLOTH, BRZ, DYES,
+from vs_stock import (Mesh, Face, ROPE, WALL, FLOOR, ASH, TRIM, METAL, CLOTH, BRZ, DYES,
                       Z, craft, egg, rand, row, tube, unit)
 
 FRONT = np.array([0.,-1.,0.])
@@ -263,6 +263,13 @@ def chart(w=2.28):
     # A cast backplate joins the sail and ropes to the stele.
     craft.member(m,(-.846,-.042,1.51),(.846,-.042,1.51),.084,.688,made.STONE,"a",arris=.023)
     m.add(mound.crossing(1.66),(0,-.011,1.194))
+    # Cast ripples crowd the keel, then turn up under the two ends.
+    for i in range(3):
+        t=np.linspace(-1.,1.,45)
+        crest=.036*np.cos(17*t-1.38*i)*(.52+.48*t*t)
+        path=np.c_[.82*t,-.088-.018*i+.002*np.cos(5*t),1.207+.043*i+.067*t*t+crest]
+        path[[0,-1],1]=-.081
+        tube(m,METAL,path,.0115,6,1.14+.13*i)
     _star(m,np.array([0,-.013,2.164]),.298)
     for s in (-1,1):
         for j in range(3):
@@ -290,27 +297,25 @@ def seat(length=1.36):
     """A fringed cushion lashed over one end of the worn seat."""
     m=made.bench(length)
     x=np.linspace(.08,.585,25)
-    y=np.array([.268,.249,.17,-.206,-.265,-.278,-.286,-.267])
-    z=np.array([.215,.461,.461,.465,.451,.337,.197,.101])
+    y=np.array([.268,.249,.17,-.206,-.265])
+    z=np.array([.215,.461,.461,.465,.464])
     t=np.linspace(0,1,len(y))[:,None]
     folds=np.sin(41*x+2*t+1.2*np.sin(18*x-2*t))*(.48+.46*t)
     folds+=.56*np.sin(15*x+3*t)+.18*np.cos(92*x-4*t)
     p=np.stack(np.broadcast_arrays(x[None],y[:,None]+.011*folds,z[:,None]+.008*folds),2)
-    uv=np.stack(np.broadcast_arrays(.02+(x[None]-.08)*.44,DYES.v("red",.04+.508*t)),2)
+    uv=np.stack(np.broadcast_arrays(.02+(x[None]-.08)*.44,DYES.v("red",.04+.29*t)),2)
     # The tongue cutout begins at .585. Keep the whole hem on the
     # uncut part of the strip so every tassel has a stitched root.
     worn=.94+.11*folds-.18*t**3+.09*np.cos(32*x+3*t)
     m.grid(CLOTH,p,uv,worn[...,None]*[1.,1.,.94],back=True)
     for edge in (p[:,1],p[:,-2]):
         tube(m,CLOTH,edge+[0,-.002,.002],.005,4,.76)
-    tube(m,METAL,p[-1],.009,6,.94)
-    tube(m,METAL,p[-2],.005,5,1.25)
-    for i,c in enumerate(p[-1]):
-        for j in (-1.,1.):
-            d=c+[.004*j,0,0]
-            tube(m,METAL,[d,d-[.002,.007,.024],d+[j*.006,-.011,-.066+.009*(i%3)]],
-                 [.004,.0038,.002],4,(.96,.83,.53))
-        craft.turned(m,c,-Z,[(0,.008),(.009,.009),(.015,.006)],BRZ,"plate",6)
+    rng=rand("seat at the sea")
+    _efflorescence(m,[(-length*.48,-.231,.383),(.074,-.231,.383)],FRONT,rng,.133,True)
+    for x in (-length*.34,length*.34):
+        _efflorescence(m,[(x-.11,-.169,.064),(x+.11,-.169,.064)],FRONT,rng,.156)
+    m.add(sailcloth())
+    tube(m,ROPE.mat,p[-1],.008,5,.9)
     for y in (.195,-.197):
         for x in (.103,.563):
             craft.turned(m,(x,y,.419),Z,[(0,.015),(.053,.022),(.065,.014)],BRZ,"plate",7)
@@ -332,10 +337,11 @@ def mariner_floor():
             tube(m,METAL,[[x,y,.009],[x*1.044,y+.008,.014],[x*(1.086+.014*(j%3)),y,.009]],.006,4,1.11)
         for dy in (-.173,.173):
             _wave(m,np.array([i*.368,dy,.017]),np.array([i*.926,dy,.017]),.006,.007)
-    p=np.array([[x,y,.005] for x,y in [(-1,-.39),(1,-.39),(1,.39),(-1,.39)]])
     x,y=np.meshgrid(np.linspace(-1,1,51),np.linspace(-.39,.39,19))
     worn=np.exp(-((x+.18)/.68)**2-((y+.25)/.33)**2)
-    weave=.72+.07*np.cos(102*x+19*y)+.05*np.sin(40*x-44*y)
+    weave=.66+.11*np.cos(102*x+19*y)+.07*np.sin(40*x-44*y)
+    wear=.23*np.sin(15*x+np.sin(19*y))+.31*np.cos(23*y+8*x)
+    weave*=.86+.27*wear
     cloth=np.stack([x,y,.005+.0015*np.sin(24*x+3*y)],2)
     uv=np.stack([.49*(x+1),DYES.v("red",.05+.49*(y+.39)/.78)],2)
     m.grid(CLOTH,cloth,uv,weave[...,None]+worn[...,None]*[-.17,.02,.14])
@@ -352,7 +358,16 @@ def mariner_floor():
         tube(m,METAL,c+r*np.c_[np.cos(a),np.sin(a),0*a],.009,4,1.2)
     g=Mesh()
     _star(g,np.zeros(3),.253,Z)
-    m.add(g,c,scale=(1,1,.18))
+    m.add(g,c,scale=(1,1,.31))
+    # A blackened narrow channel and eight triangular inserts break up
+    # the solid bronze face, with four cardinal needles reaching the hem.
+    for i in range(16):
+        a=(i+.5)*math.pi/8
+        n=np.array([math.cos(a),math.sin(a),0])
+        b=np.cross(Z,n)
+        r=.31 if i%2 else .259
+        tri=np.array([c+n*.097-b*.011,c+n*r,c+n*.097+b*.011])
+        m.poly(METAL,tri+.004*Z,None,(.46,.67,.63) if i%2 else (1.34,1.08,.71))
     return m
 
 
@@ -439,5 +454,63 @@ def octant():
         n=np.array([math.sin(a),0,math.cos(a)])
         craft.member(m,p+n*(.193 if i%4==0 else .222),p+n*.25,
                      .009,.016,BRZ,"bar",arris=0.,col=.48)
+    for r in (.094,.181):
+        a=np.linspace(0,math.tau,37)
+        tube(m,METAL,p+np.stack([r*np.sin(a),0*a,r*np.cos(a)],1),.006,4,.67)
+    for i in range(12):
+        a=i*math.pi/6
+        n=np.array([math.sin(a),0,math.cos(a)])
+        craft.turned(m,p+.149*n,FRONT,[(-.009,.01),(.013,.008)],BRZ,"plate",6,.65)
     _star(m,p,.184)
+    return m
+
+
+def oarsmen():
+    """Three stepped sockets at the east wall. Local -x faces the seat."""
+    m=Mesh()
+    rng=rand("three drowned rowers")
+    for i,h in enumerate((.139,.218,.166)):
+        y=(i-1)*.86
+        for z,depth,width,rise,band in ((.034,1.01,.856,.068,"rib"),
+                                       (.062+(h-.105)/2,.91,.8,h-.105,"names"),
+                                       (h-.027,.951,.848,.054,"rib")):
+            craft.member(m,(0,y-width/2,z),(0,y+width/2,z),depth,rise,
+                         made.STONE,band,arris=min(.009,rise*.21),seed=i)
+        m.solid((0,y,h*.5),(.967,.85,h))
+        for x,z in ((-.506,.043),(-.476,h-.011)):
+            _efflorescence(m,[(x,y-.402,z),(x,y+.402,z)],np.array([-1.,0,0]),rng,.104,True)
+        for j in (-1,1):
+            p=np.array([-.462,y+j*.27,h-.049])
+            craft.turned(m,p,[-1,0,0],[(0,.034),(.026,.031),(.034,.014)],BRZ,"strap",9)
+    return m
+
+
+def sailcloth():
+    """A fraying hem doubled back on the old seat, drawn up by the two pins."""
+    m=Mesh()
+    rng=np.random.default_rng(47)
+    u,t=np.meshgrid(np.linspace(0.,1.,49),np.linspace(0.,1.,23))
+    curl=np.sin(31*u-1.3*t+1.16*np.sin(8*t+9*u))+.38*np.sin(63*u-4*t)
+    bow=.031*np.sin(2*math.pi*u)**2
+    wear=np.clip(.31+.33*curl+.31*t+rng.normal(0,.12,t.shape),0.,1.)
+    hem=.328+.039*np.sin(12*u)+rng.uniform(-.019,.021,(1,49))
+    x=.08+.505*u+.019*t*np.sin(13*u+t)
+    y=-.264-.018*np.sin(t*math.pi)-(.044+.026*curl)*np.minimum(1.,t*7)
+    z=.464-t*hem-.011*curl*t-bow*(1-t)*t*3.1
+    # Continue directly from the folded top, with no pinholes at the turn.
+    joint=np.sin(41*x[0]+2+1.2*np.sin(18*x[0]-2))*.94
+    joint+=.56*np.sin(15*x[0]+3)+.18*np.cos(92*x[0]-4)
+    z[0]=.464+.008*joint
+    y[0]=-.265+.011*joint
+    p=np.stack((x,y,z),2)
+    uv=np.stack([.021+.22*u,DYES.v("red",.33+.202*t)],2)
+    tone=(.77+.16*curl)[...,None]*[1.,.76,.73]+wear[...,None]*[-.33,.19,.26]
+    m.grid(CLOTH,p,uv,tone,flip=True)
+    for j in range(0,47,2):
+        a,b=p[3,j],p[3,j+1]
+        tube(m,ROPE.mat,[a,(a+b)*.5+[0,-.006,0],b],.003,3,(1.28,1.03,.69))
+    for j,a in enumerate(p[-1]):
+        b=a+[.012*math.sin(11*j),-.009,-rng.uniform(.022,.082)]
+        tube(m,ROPE.mat,[a,(a+b)*.5+[.005,-.011,0],b],[.004,.003,.0015],4,
+             col=(1.24,.69,.49) if j%4 else (1.51,1.37,.81))
     return m

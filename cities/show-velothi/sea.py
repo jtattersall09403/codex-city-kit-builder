@@ -121,7 +121,7 @@ def offerings(r, key, x, y, z, angle, sign=1):
         r.put(lamp,lambda:V.part(D.pendant,.87,scale=.47),xx,yy,angle,z+2.56)
         live=key=="son"
         r.fire("pilot-"+key,"lantern",(xx,yy,z+2.151),None,lamp,light=live,
-               colour=(1.,.38,.21),**({"light_at":[edge-.32*side,y+.24*side,z+1.68]} if live else {"why":"the high window lights the loft" if z else "the paired lamp lights the ledge"}))
+               colour=(1.,.38,.21),**({"light_at":[edge-.72*side,y+.19*side,z+1.29]} if live else {"why":"the high window lights the loft" if z else "the paired lamp lights the ledge"}))
     r.put("FamilyCage",lambda:I.urn_mount(True),x,y+sign*.47,angle,z+.28)
     r.stand(key+"-urn","woven urn",x,y+sign*.47,angle,why="the ashes of a member of the household",z=z+.28)
     r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade|apple|gem ruby","household",
@@ -186,14 +186,14 @@ def second():
     r.door("velothi/sea-1/in",-1.6,-3.68,0,P,"back to the first roof","velothi/sea-1")
     r.door("velothi/roof-1/in",3.68,-1.6,4,-P/2,"the last arch","velothi/roof-1")
     r.put("PilotAltar",I.chart,.32,.87)
-    r.ambient=(.25,.283,.315)
+    r.ambient=(.303,.338,.365)
     for k,x,item in [("port",-.53,"bowl"),("horn",.32,"horn"),("starboard",1.17,"bowl")]:
         r.top(k,x,.42,1.201 if k=="horn" else 1.21,P,(.9,.65,.61) if k=="horn" else (.47,.47,.5),item,"household","the navigator’s horn and tribute","the family","full")
     r.put("PrayerBench",I.seat,.52,-1.064)
     r.put("PrayerCompass",I.mariner_floor,.52,-1.73)
-    r.stand("rug","woven rug",.6,-1.73,0,"dressing","the line of the old coast",z=4)
-    r.lamp("pilot","star",.32,.02,3.93,drop=1.13,upright=True)
-    r.fires[-1]["light_at"]=[.32,.02,2.58]
+    r.stand("rug","woven rug",.6,-1.55,P/2,"dressing","the line of the old coast",z=4)
+    r.lamp("pilot","star",.32,-.21,3.93,drop=1.13,upright=True,colour=(1.,.76,.49))
+    r.fires[-1]["light_at"]=[.32,-.26,2.39]
     r.lamp("pilot-loft","cage",-.32,.14,7.91,drop=1.77,light=False,why="lit by daylight through the gallery glass")
     r.day("blue",3.02,-1.6,1.85,reach=1.88,colour=(.42,.84,1.))
     r.day("roof",-1.6,-3.04,6.42,reach=2.27)
@@ -201,9 +201,10 @@ def second():
         offerings(r,key,-3.68,y,h,-P/2,v)
     r.put("MeridianLamp",lambda:V.part(M.lamp,"cage",.99,scale=.48),2.82,2.11,0,2.244)
     r.fire("meridian","lantern",(2.82,2.11,1.855),None,"MeridianLamp",light_at=[2.22,1.88,1.48],colour=(1.,.58,.26))
-    for i in range(3):
-        r.put("OarsmanCage",I.urn_mount,2.65,-.62+i*.86,P/2)
-        r.stand(f"oar-{i}","dunmer urn",2.65,-.62+i*.86,P/2,why="one of the three oarsmen")
+    r.put("RowersSteps",I.oarsmen,2.65,.24)
+    for i,h in enumerate((.139,.218,.166)):
+        r.put("OarsmanCage",I.urn_mount,2.65,-.62+i*.86,P/2,h)
+        r.stand(f"oar-{i}","dunmer urn",2.65,-.62+i*.86,P/2,why="one of the three oarsmen",z=h)
     r.stand("heirloom","fine chest",1.15,-2.66,0,"container","the seal of a captain",z=4,contents="household",lock=2)
     r.stand("box","dunmer box",-.32,-2.6,0,"container","mouldering charts",z=4,contents="household")
     r.stand("water","tall jar",2.59,.42,P/2,why="wash the salt away",z=4)

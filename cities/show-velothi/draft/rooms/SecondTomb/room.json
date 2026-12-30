@@ -8,19 +8,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.275,
-   0.3113,
-   0.34650000000000003
+   0.33330000000000004,
+   0.3718000000000001,
+   0.4015
   ],
   "down": [
-   0.2,
-   0.2264,
-   0.252
+   0.2424,
+   0.27040000000000003,
+   0.292
   ],
   "sides": [
-   0.25,
-   0.283,
-   0.315
+   0.303,
+   0.338,
+   0.365
   ]
  },
  "haze": 0.012,
@@ -210,9 +210,9 @@
    "role": "dressing",
    "position": [
     0.6,
-    -1.73,
+    -1.55,
     4.0,
-    0.0
+    1.5708
    ],
    "extent": [
     1.439,
@@ -427,7 +427,7 @@
    "position": [
     2.65,
     -0.62,
-    0.0,
+    0.139,
     1.5708
    ],
    "extent": [
@@ -443,7 +443,7 @@
    "position": [
     2.65,
     0.24,
-    0.0,
+    0.218,
     1.5708
    ],
    "extent": [
@@ -459,7 +459,7 @@
    "position": [
     2.65,
     1.1,
-    0.0,
+    0.166,
     1.5708
    ],
    "extent": [
@@ -544,22 +544,22 @@
    "kind": "lantern",
    "at": [
     0.32,
-    0.02,
+    -0.21,
     2.98
    ],
    "light": true,
    "fixture": "ARGVsLampStar11Upright",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.76,
+    0.49
    ],
    "reach": 3.7,
    "strength": 1.0,
    "light_at": [
     0.32,
-    0.02,
-    2.58
+    -0.26,
+    2.39
    ]
   },
   {
@@ -597,9 +597,9 @@
     0.21
    ],
    "light_at": [
-    -2.8800000000000003,
-    -1.84,
-    1.68
+    -2.4800000000000004,
+    -1.79,
+    1.29
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -823,13 +823,13 @@
    "section": "velothi/SecondTomb"
   },
   {
-   "id": "velothi/a4cc029717855b69",
+   "id": "velothi/f4695ad433bf21f4",
    "mesh": "ARGVsLampStar11Upright",
    "type": "STAT",
    "slot": null,
    "position": [
     0.32,
-    0.02,
+    -0.21,
     3.93
    ],
    "yaw": 0.0,
@@ -1033,22 +1033,8 @@
    "section": "velothi/SecondTomb"
   },
   {
-   "id": "velothi/a0865cb859d38439",
-   "mesh": "ARGVsOarsmanCage",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.65,
-    -0.62,
-    0.0
-   ],
-   "yaw": 1.5708,
-   "scale": 1.0,
-   "section": "velothi/SecondTomb"
-  },
-  {
-   "id": "velothi/edff0b7a4db6c5e6",
-   "mesh": "ARGVsOarsmanCage",
+   "id": "velothi/ebde9fc2c1366381",
+   "mesh": "ARGVsRowersSteps",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1056,19 +1042,47 @@
     0.24,
     0.0
    ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/92ec40ecb1e9960c",
+   "mesh": "ARGVsOarsmanCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.65,
+    -0.62,
+    0.139
+   ],
    "yaw": 1.5708,
    "scale": 1.0,
    "section": "velothi/SecondTomb"
   },
   {
-   "id": "velothi/ac912abfb6453bd4",
+   "id": "velothi/1ebc27928a5f4c55",
+   "mesh": "ARGVsOarsmanCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.65,
+    0.24,
+    0.218
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/215f023161bf41cf",
    "mesh": "ARGVsOarsmanCage",
    "type": "STAT",
    "slot": null,
    "position": [
     2.65,
     1.1,
-    0.0
+    0.166
    ],
    "yaw": 1.5708,
    "scale": 1.0,
