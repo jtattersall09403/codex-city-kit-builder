@@ -547,7 +547,7 @@
    "id": "woven-reed",
    "name": "Woven reed",
    "kind": "family",
-   "state": "in work",
+   "state": "exported",
    "look": "Thatch over bent poles in domes, humps, cones and tunnels; open screens",
    "own": [
     "buildings as large as a hall and as light as a basket"
@@ -595,7 +595,7 @@
     "cities/show-woven-floating"
    ],
    "repo": "kits",
-   "cost": "reed-island 183,917 triangles, 134 draws; book-bells 123,541 triangles, 106 draws; leviathan-camp 88,979 triangles, 74 draws; lantern-inn 80,488 triangles, 77 draws; tower-and-shell 135,883 triangles, 78 draws outside, before joining",
+   "cost": "heaviest view 185,422 triangles, 22 draws once joined, 8 sheets; inside the limits",
    "pieces": "kits/woven-reed/USE.md",
    "held": [
     "every Hist tree",
@@ -607,7 +607,11 @@
    ],
    "parts": [
     "kits/woven-reed/"
-   ]
+   ],
+   "models": [
+    "show-woven-floating:ARGWf"
+   ],
+   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; studies are still owed, docs/identities/woven-floating/handover.md"
   },
   {
    "id": "canopy",
@@ -645,7 +649,7 @@
    "id": "floating",
    "name": "Floating villages",
    "kind": "family",
-   "state": "in work",
+   "state": "exported",
    "look": "Rafts of reed and timber houses, rice beds and painted screens, lying still on the water",
    "own": [
     "a village that floats"
@@ -676,7 +680,7 @@
     "kits/floating"
    ],
    "repo": "kits",
-   "cost": "reed-island 183,917 triangles, 134 draws; book-bells 123,541 triangles, 106 draws; leviathan-camp 88,979 triangles, 74 draws; lantern-inn 80,488 triangles, 77 draws; tower-and-shell 135,883 triangles, 78 draws outside, before joining",
+   "cost": "heaviest view 185,422 triangles, 22 draws once joined, 8 sheets; inside the limits",
    "pieces": "kits/floating/USE.md",
    "held": [
     "every Hist tree",
@@ -688,7 +692,11 @@
    ],
    "parts": [
     "kits/floating/"
-   ]
+   ],
+   "models": [
+    "show-woven-floating:ARGWf"
+   ],
+   "session": "python tools/export.py take show-woven-floating <the last commit of export/show-woven-floating>; studies are still owed, docs/identities/woven-floating/handover.md"
   },
   {
    "id": "wreck-timber",

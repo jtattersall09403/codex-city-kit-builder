@@ -1188,6 +1188,600 @@
   "turn": 3.29
  },
  {
+  "id": "reed-island/rice4-0-0",
+  "kind": "rice",
+  "at": [
+   -255.8,
+   -1345.2,
+   11.2
+  ],
+  "tall": 0.82,
+  "turn": 0.51
+ },
+ {
+  "id": "reed-island/rice4-0-1",
+  "kind": "rice",
+  "at": [
+   -229.8,
+   -1343.0,
+   11.2
+  ],
+  "tall": 0.78,
+  "turn": 1.1
+ },
+ {
+  "id": "reed-island/rice4-0-2",
+  "kind": "rice",
+  "at": [
+   -198.2,
+   -1338.0,
+   11.2
+  ],
+  "tall": 0.8,
+  "turn": 3.0
+ },
+ {
+  "id": "reed-island/rice4-0-3",
+  "kind": "rice",
+  "at": [
+   -173.5,
+   -1333.3,
+   11.2
+  ],
+  "tall": 0.82,
+  "turn": 2.32
+ },
+ {
+  "id": "reed-island/rice4-0-4",
+  "kind": "rice",
+  "at": [
+   -139.2,
+   -1328.2,
+   11.2
+  ],
+  "tall": 0.62,
+  "turn": 3.83
+ },
+ {
+  "id": "reed-island/rice4-0-5",
+  "kind": "rice",
+  "at": [
+   -112.6,
+   -1324.9,
+   11.2
+  ],
+  "tall": 0.74,
+  "turn": 0.84
+ },
+ {
+  "id": "reed-island/rice4-0-6",
+  "kind": "rice",
+  "at": [
+   -85.0,
+   -1324.7,
+   11.2
+  ],
+  "tall": 0.7,
+  "turn": 6.02
+ },
+ {
+  "id": "reed-island/rice4-0-7",
+  "kind": "rice",
+  "at": [
+   -57.1,
+   -1323.3,
+   11.2
+  ],
+  "tall": 0.71,
+  "turn": 4.03
+ },
+ {
+  "id": "reed-island/rice4-0-8",
+  "kind": "rice",
+  "at": [
+   -22.4,
+   -1316.6,
+   11.2
+  ],
+  "tall": 0.64,
+  "turn": 5.84
+ },
+ {
+  "id": "reed-island/rice4-0-9",
+  "kind": "rice",
+  "at": [
+   2.3,
+   -1312.9,
+   11.2
+  ],
+  "tall": 0.7,
+  "turn": 1.36
+ },
+ {
+  "id": "reed-island/rice4-1-0",
+  "kind": "rice",
+  "at": [
+   -248.7,
+   -1302.6,
+   11.2
+  ],
+  "tall": 0.62,
+  "turn": 2.89
+ },
+ {
+  "id": "reed-island/rice4-1-1",
+  "kind": "rice",
+  "at": [
+   -222.2,
+   -1303.6,
+   11.2
+  ],
+  "tall": 0.63,
+  "turn": 6.05
+ },
+ {
+  "id": "reed-island/rice4-1-2",
+  "kind": "rice",
+  "at": [
+   -188.1,
+   -1298.0,
+   11.2
+  ],
+  "tall": 0.76,
+  "turn": 0.26
+ },
+ {
+  "id": "reed-island/rice4-1-3",
+  "kind": "rice",
+  "at": [
+   -158.7,
+   -1293.4,
+   11.2
+  ],
+  "tall": 0.78,
+  "turn": 1.73
+ },
+ {
+  "id": "reed-island/rice4-1-4",
+  "kind": "rice",
+  "at": [
+   -134.6,
+   -1291.8,
+   11.2
+  ],
+  "tall": 0.82,
+  "turn": 2.7
+ },
+ {
+  "id": "reed-island/rice4-1-5",
+  "kind": "rice",
+  "at": [
+   -104.7,
+   -1283.9,
+   11.2
+  ],
+  "tall": 0.8,
+  "turn": 2.48
+ },
+ {
+  "id": "reed-island/rice4-1-6",
+  "kind": "rice",
+  "at": [
+   -77.3,
+   -1281.7,
+   11.2
+  ],
+  "tall": 0.6,
+  "turn": 2.46
+ },
+ {
+  "id": "reed-island/rice4-1-7",
+  "kind": "rice",
+  "at": [
+   -42.7,
+   -1276.7,
+   11.2
+  ],
+  "tall": 0.63,
+  "turn": 0.49
+ },
+ {
+  "id": "reed-island/rice4-1-8",
+  "kind": "rice",
+  "at": [
+   -14.1,
+   -1275.3,
+   11.2
+  ],
+  "tall": 0.64,
+  "turn": 3.18
+ },
+ {
+  "id": "reed-island/rice4-1-9",
+  "kind": "rice",
+  "at": [
+   8.1,
+   -1272.1,
+   11.2
+  ],
+  "tall": 0.71,
+  "turn": 4.43
+ },
+ {
+  "id": "reed-island/rice4-2-0",
+  "kind": "rice",
+  "at": [
+   -273.8,
+   -1266.5,
+   11.2
+  ],
+  "tall": 0.67,
+  "turn": 3.14
+ },
+ {
+  "id": "reed-island/rice4-2-1",
+  "kind": "rice",
+  "at": [
+   -242.2,
+   -1262.8,
+   11.2
+  ],
+  "tall": 0.72,
+  "turn": 3.88
+ },
+ {
+  "id": "reed-island/rice4-2-2",
+  "kind": "rice",
+  "at": [
+   -215.3,
+   -1262.4,
+   11.2
+  ],
+  "tall": 0.59,
+  "turn": 2.41
+ },
+ {
+  "id": "reed-island/rice4-2-3",
+  "kind": "rice",
+  "at": [
+   -181.9,
+   -1259.2,
+   11.2
+  ],
+  "tall": 0.74,
+  "turn": 3.06
+ },
+ {
+  "id": "reed-island/rice4-2-4",
+  "kind": "rice",
+  "at": [
+   -153.0,
+   -1252.3,
+   11.2
+  ],
+  "tall": 0.81,
+  "turn": 3.7
+ },
+ {
+  "id": "reed-island/rice4-2-5",
+  "kind": "rice",
+  "at": [
+   -127.4,
+   -1252.4,
+   11.2
+  ],
+  "tall": 0.75,
+  "turn": 2.03
+ },
+ {
+  "id": "reed-island/rice4-2-6",
+  "kind": "rice",
+  "at": [
+   -92.0,
+   -1245.6,
+   11.2
+  ],
+  "tall": 0.67,
+  "turn": 4.65
+ },
+ {
+  "id": "reed-island/rice4-2-7",
+  "kind": "rice",
+  "at": [
+   -68.2,
+   -1244.3,
+   11.2
+  ],
+  "tall": 0.65,
+  "turn": 2.61
+ },
+ {
+  "id": "reed-island/rice4-2-8",
+  "kind": "rice",
+  "at": [
+   -32.4,
+   -1236.2,
+   11.2
+  ],
+  "tall": 0.78,
+  "turn": 3.97
+ },
+ {
+  "id": "reed-island/rice4-2-9",
+  "kind": "rice",
+  "at": [
+   -11.5,
+   -1237.4,
+   11.2
+  ],
+  "tall": 0.7,
+  "turn": 5.65
+ },
+ {
+  "id": "reed-island/rice5-0-0",
+  "kind": "fern",
+  "at": [
+   -882.2,
+   -1240.7,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 1.8
+ },
+ {
+  "id": "reed-island/rice5-0-1",
+  "kind": "fern",
+  "at": [
+   -860.9,
+   -1234.4,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 0.28
+ },
+ {
+  "id": "reed-island/rice5-0-2",
+  "kind": "fern",
+  "at": [
+   -835.9,
+   -1218.5,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 1.47
+ },
+ {
+  "id": "reed-island/rice5-0-3",
+  "kind": "fern",
+  "at": [
+   -805.5,
+   -1205.2,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.3
+ },
+ {
+  "id": "reed-island/rice5-0-4",
+  "kind": "fern",
+  "at": [
+   -777.7,
+   -1196.4,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 0.38
+ },
+ {
+  "id": "reed-island/rice5-0-5",
+  "kind": "fern",
+  "at": [
+   -748.7,
+   -1185.2,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 0.4
+ },
+ {
+  "id": "reed-island/rice5-0-6",
+  "kind": "fern",
+  "at": [
+   -722.5,
+   -1168.9,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.63
+ },
+ {
+  "id": "reed-island/rice5-0-7",
+  "kind": "fern",
+  "at": [
+   -691.5,
+   -1161.6,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 0.01
+ },
+ {
+  "id": "reed-island/rice5-1-0",
+  "kind": "fern",
+  "at": [
+   -886.6,
+   -1202.1,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 2.04
+ },
+ {
+  "id": "reed-island/rice5-1-1",
+  "kind": "fern",
+  "at": [
+   -856.7,
+   -1189.6,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 4.39
+ },
+ {
+  "id": "reed-island/rice5-1-2",
+  "kind": "fern",
+  "at": [
+   -834.5,
+   -1176.0,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 2.01
+ },
+ {
+  "id": "reed-island/rice5-1-3",
+  "kind": "fern",
+  "at": [
+   -803.6,
+   -1164.5,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 1.48
+ },
+ {
+  "id": "reed-island/rice5-1-4",
+  "kind": "fern",
+  "at": [
+   -785.0,
+   -1152.9,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.31
+ },
+ {
+  "id": "reed-island/rice5-1-5",
+  "kind": "fern",
+  "at": [
+   -755.1,
+   -1139.4,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.88
+ },
+ {
+  "id": "reed-island/rice5-1-6",
+  "kind": "fern",
+  "at": [
+   -724.5,
+   -1131.2,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 4.24
+ },
+ {
+  "id": "reed-island/rice5-1-7",
+  "kind": "fern",
+  "at": [
+   -697.2,
+   -1117.3,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 4.03
+ },
+ {
+  "id": "reed-island/rice5-2-0",
+  "kind": "fern",
+  "at": [
+   -920.5,
+   -1171.8,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 2.37
+ },
+ {
+  "id": "reed-island/rice5-2-1",
+  "kind": "fern",
+  "at": [
+   -886.1,
+   -1160.2,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.01
+ },
+ {
+  "id": "reed-island/rice5-2-2",
+  "kind": "fern",
+  "at": [
+   -864.4,
+   -1146.6,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.91
+ },
+ {
+  "id": "reed-island/rice5-2-3",
+  "kind": "fern",
+  "at": [
+   -832.1,
+   -1132.1,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 0.96
+ },
+ {
+  "id": "reed-island/rice5-2-4",
+  "kind": "fern",
+  "at": [
+   -808.1,
+   -1120.4,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 3.48
+ },
+ {
+  "id": "reed-island/rice5-2-5",
+  "kind": "fern",
+  "at": [
+   -783.7,
+   -1108.7,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 2.53
+ },
+ {
+  "id": "reed-island/rice5-2-6",
+  "kind": "fern",
+  "at": [
+   -759.6,
+   -1102.0,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 5.87
+ },
+ {
+  "id": "reed-island/rice5-2-7",
+  "kind": "fern",
+  "at": [
+   -724.2,
+   -1086.9,
+   11.2
+  ],
+  "tall": 0.5,
+  "turn": 1.18
+ },
+ {
   "id": "reed-island/reed0",
   "kind": "reed",
   "at": [
@@ -3498,114 +4092,730 @@
   "turn": 3.38
  },
  {
-  "id": "reed-island/lily0",
-  "kind": "lily",
+  "id": "reed-island/near0-0",
+  "kind": "reed",
   "at": [
-   -1450.8,
-   503.0,
-   0.7
+   -995.9,
+   -1453.3,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.36,
+  "turn": 6.07
  },
  {
-  "id": "reed-island/lily1",
-  "kind": "lily",
+  "id": "reed-island/near0-1",
+  "kind": "reed",
   "at": [
-   53.1,
-   1477.4,
-   0.7
+   -964.3,
+   -1462.3,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.71,
+  "turn": 3.45
  },
  {
-  "id": "reed-island/lily3",
-  "kind": "lily",
+  "id": "reed-island/near0-2",
+  "kind": "reed",
   "at": [
-   1367.3,
-   173.0,
-   0.7
+   -1019.9,
+   -1427.7,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.61,
+  "turn": 5.79
  },
  {
-  "id": "reed-island/lily4",
-  "kind": "lily",
+  "id": "reed-island/near0-3",
+  "kind": "reed",
   "at": [
-   -1156.0,
-   846.8,
-   0.7
+   -1239.1,
+   -1388.0,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.54,
+  "turn": 5.57
  },
  {
-  "id": "reed-island/lily6",
-  "kind": "lily",
+  "id": "reed-island/near0-4",
+  "kind": "reed",
   "at": [
-   157.1,
-   -1442.4,
-   0.7
+   -1072.1,
+   -1481.6,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.74,
+  "turn": 6.04
  },
  {
-  "id": "reed-island/lily9",
-  "kind": "lily",
+  "id": "reed-island/near0-5",
+  "kind": "reed",
   "at": [
-   1508.6,
-   1458.1,
-   0.7
+   -938.7,
+   -1518.1,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.6,
+  "turn": 4.62
  },
  {
-  "id": "reed-island/lily10",
-  "kind": "lily",
+  "id": "reed-island/near0-6",
+  "kind": "reed",
   "at": [
-   -79.4,
-   1527.6,
-   0.7
+   -945.7,
+   -1520.8,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.5,
+  "turn": 0.75
  },
  {
-  "id": "reed-island/lily12",
-  "kind": "lily",
+  "id": "reed-island/near0-7",
+  "kind": "reed",
   "at": [
-   -819.2,
-   1084.1,
-   0.7
+   -996.6,
+   -1355.5,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.29,
+  "turn": 5.84
  },
  {
-  "id": "reed-island/lily13",
-  "kind": "lily",
+  "id": "reed-island/near0-8",
+  "kind": "reed",
   "at": [
-   588.6,
-   -1166.2,
-   0.7
+   -1101.9,
+   -1367.4,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.61,
+  "turn": 3.0
  },
  {
-  "id": "reed-island/lily15",
-  "kind": "lily",
+  "id": "reed-island/near0-9",
+  "kind": "reed",
   "at": [
-   -196.5,
-   1359.3,
-   0.7
+   -974.1,
+   -1328.9,
+   -63.0
   ],
-  "tall": 0.25,
-  "turn": 0.0
+  "tall": 2.54,
+  "turn": 3.39
+ },
+ {
+  "id": "reed-island/near0-10",
+  "kind": "reed",
+  "at": [
+   -973.9,
+   -1466.0,
+   -63.0
+  ],
+  "tall": 2.53,
+  "turn": 5.53
+ },
+ {
+  "id": "reed-island/near0-11",
+  "kind": "reed",
+  "at": [
+   -1099.8,
+   -1385.6,
+   -63.0
+  ],
+  "tall": 2.13,
+  "turn": 5.33
+ },
+ {
+  "id": "reed-island/near0-12",
+  "kind": "reed",
+  "at": [
+   -1048.7,
+   -1427.8,
+   -63.0
+  ],
+  "tall": 2.8,
+  "turn": 3.93
+ },
+ {
+  "id": "reed-island/near0-13",
+  "kind": "reed",
+  "at": [
+   -1013.2,
+   -1403.8,
+   -63.0
+  ],
+  "tall": 2.03,
+  "turn": 5.52
+ },
+ {
+  "id": "reed-island/near0-14",
+  "kind": "reed",
+  "at": [
+   -1162.1,
+   -1391.2,
+   -63.0
+  ],
+  "tall": 2.09,
+  "turn": 4.92
+ },
+ {
+  "id": "reed-island/near0-15",
+  "kind": "reed",
+  "at": [
+   -1092.7,
+   -1363.0,
+   -63.0
+  ],
+  "tall": 2.09,
+  "turn": 0.06
+ },
+ {
+  "id": "reed-island/near0-16",
+  "kind": "reed",
+  "at": [
+   -975.7,
+   -1345.7,
+   -63.0
+  ],
+  "tall": 2.65,
+  "turn": 2.39
+ },
+ {
+  "id": "reed-island/near0-17",
+  "kind": "reed",
+  "at": [
+   -1295.1,
+   -1404.7,
+   -63.0
+  ],
+  "tall": 2.14,
+  "turn": 1.82
+ },
+ {
+  "id": "reed-island/near0-18",
+  "kind": "reed",
+  "at": [
+   -979.8,
+   -1354.0,
+   -63.0
+  ],
+  "tall": 2.03,
+  "turn": 2.16
+ },
+ {
+  "id": "reed-island/near0-19",
+  "kind": "reed",
+  "at": [
+   -1054.5,
+   -1364.4,
+   -63.0
+  ],
+  "tall": 1.97,
+  "turn": 4.38
+ },
+ {
+  "id": "reed-island/near0-20",
+  "kind": "reed",
+  "at": [
+   -1023.3,
+   -1373.1,
+   -63.0
+  ],
+  "tall": 2.5,
+  "turn": 0.78
+ },
+ {
+  "id": "reed-island/near0-21",
+  "kind": "reed",
+  "at": [
+   -960.4,
+   -1370.4,
+   -63.0
+  ],
+  "tall": 1.97,
+  "turn": 0.68
+ },
+ {
+  "id": "reed-island/near0-22",
+  "kind": "reed",
+  "at": [
+   -1047.9,
+   -1388.6,
+   -63.0
+  ],
+  "tall": 2.1,
+  "turn": 5.65
+ },
+ {
+  "id": "reed-island/near0-23",
+  "kind": "reed",
+  "at": [
+   -1181.1,
+   -1338.0,
+   -63.0
+  ],
+  "tall": 2.85,
+  "turn": 2.38
+ },
+ {
+  "id": "reed-island/near0-24",
+  "kind": "reed",
+  "at": [
+   -1090.6,
+   -1293.4,
+   -63.0
+  ],
+  "tall": 1.92,
+  "turn": 0.77
+ },
+ {
+  "id": "reed-island/near0-25",
+  "kind": "reed",
+  "at": [
+   -968.1,
+   -1447.3,
+   -63.0
+  ],
+  "tall": 2.1,
+  "turn": 2.79
+ },
+ {
+  "id": "reed-island/near1-0",
+  "kind": "reed",
+  "at": [
+   212.5,
+   -1447.6,
+   -63.0
+  ],
+  "tall": 2.69,
+  "turn": 1.14
+ },
+ {
+  "id": "reed-island/near1-1",
+  "kind": "reed",
+  "at": [
+   240.9,
+   -1492.0,
+   -63.0
+  ],
+  "tall": 2.87,
+  "turn": 1.94
+ },
+ {
+  "id": "reed-island/near1-2",
+  "kind": "reed",
+  "at": [
+   162.7,
+   -1488.7,
+   -63.0
+  ],
+  "tall": 2.16,
+  "turn": 3.9
+ },
+ {
+  "id": "reed-island/near1-3",
+  "kind": "reed",
+  "at": [
+   28.9,
+   -1478.3,
+   -63.0
+  ],
+  "tall": 2.72,
+  "turn": 5.85
+ },
+ {
+  "id": "reed-island/near1-4",
+  "kind": "reed",
+  "at": [
+   145.7,
+   -1446.0,
+   -63.0
+  ],
+  "tall": 2.32,
+  "turn": 5.74
+ },
+ {
+  "id": "reed-island/near1-5",
+  "kind": "reed",
+  "at": [
+   266.4,
+   -1458.3,
+   -63.0
+  ],
+  "tall": 2.11,
+  "turn": 2.23
+ },
+ {
+  "id": "reed-island/near1-6",
+  "kind": "reed",
+  "at": [
+   225.8,
+   -1458.6,
+   -63.0
+  ],
+  "tall": 2.19,
+  "turn": 0.07
+ },
+ {
+  "id": "reed-island/near1-7",
+  "kind": "reed",
+  "at": [
+   209.9,
+   -1503.2,
+   -63.0
+  ],
+  "tall": 1.96,
+  "turn": 4.86
+ },
+ {
+  "id": "reed-island/near1-8",
+  "kind": "reed",
+  "at": [
+   371.9,
+   -1457.3,
+   -47.5
+  ],
+  "tall": 2.54,
+  "turn": 3.29
+ },
+ {
+  "id": "reed-island/near1-9",
+  "kind": "reed",
+  "at": [
+   254.0,
+   -1422.2,
+   -63.0
+  ],
+  "tall": 2.82,
+  "turn": 4.81
+ },
+ {
+  "id": "reed-island/near1-10",
+  "kind": "reed",
+  "at": [
+   275.4,
+   -1462.1,
+   -63.0
+  ],
+  "tall": 2.25,
+  "turn": 5.5
+ },
+ {
+  "id": "reed-island/near1-11",
+  "kind": "reed",
+  "at": [
+   411.7,
+   -1478.0,
+   -44.2
+  ],
+  "tall": 2.3,
+  "turn": 0.19
+ },
+ {
+  "id": "reed-island/near1-12",
+  "kind": "reed",
+  "at": [
+   356.7,
+   -1443.9,
+   -50.5
+  ],
+  "tall": 2.04,
+  "turn": 2.6
+ },
+ {
+  "id": "reed-island/near1-13",
+  "kind": "reed",
+  "at": [
+   165.6,
+   -1469.2,
+   -63.0
+  ],
+  "tall": 2.7,
+  "turn": 0.05
+ },
+ {
+  "id": "reed-island/near1-14",
+  "kind": "reed",
+  "at": [
+   274.1,
+   -1508.3,
+   -63.0
+  ],
+  "tall": 2.05,
+  "turn": 1.43
+ },
+ {
+  "id": "reed-island/near1-15",
+  "kind": "reed",
+  "at": [
+   289.6,
+   -1477.5,
+   -63.0
+  ],
+  "tall": 2.41,
+  "turn": 4.25
+ },
+ {
+  "id": "reed-island/near1-16",
+  "kind": "reed",
+  "at": [
+   212.7,
+   -1497.8,
+   -63.0
+  ],
+  "tall": 2.14,
+  "turn": 4.57
+ },
+ {
+  "id": "reed-island/near1-17",
+  "kind": "reed",
+  "at": [
+   347.9,
+   -1453.9,
+   -52.1
+  ],
+  "tall": 2.34,
+  "turn": 2.26
+ },
+ {
+  "id": "reed-island/near1-18",
+  "kind": "reed",
+  "at": [
+   204.6,
+   -1465.2,
+   -63.0
+  ],
+  "tall": 2.69,
+  "turn": 4.3
+ },
+ {
+  "id": "reed-island/near1-19",
+  "kind": "reed",
+  "at": [
+   291.7,
+   -1454.4,
+   -63.0
+  ],
+  "tall": 2.81,
+  "turn": 4.64
+ },
+ {
+  "id": "reed-island/near2-0",
+  "kind": "reed",
+  "at": [
+   -1397.6,
+   -1075.9,
+   -48.7
+  ],
+  "tall": 2.44,
+  "turn": 1.23
+ },
+ {
+  "id": "reed-island/near2-1",
+  "kind": "reed",
+  "at": [
+   -1222.3,
+   -1040.7,
+   -48.4
+  ],
+  "tall": 2.7,
+  "turn": 4.28
+ },
+ {
+  "id": "reed-island/near2-2",
+  "kind": "reed",
+  "at": [
+   -1255.9,
+   -940.1,
+   -43.7
+  ],
+  "tall": 2.79,
+  "turn": 1.13
+ },
+ {
+  "id": "reed-island/near2-3",
+  "kind": "reed",
+  "at": [
+   -1044.5,
+   -915.6,
+   -63.0
+  ],
+  "tall": 2.39,
+  "turn": 1.28
+ },
+ {
+  "id": "reed-island/near2-4",
+  "kind": "reed",
+  "at": [
+   -1132.9,
+   -1006.1,
+   -58.1
+  ],
+  "tall": 2.82,
+  "turn": 1.36
+ },
+ {
+  "id": "reed-island/near2-5",
+  "kind": "reed",
+  "at": [
+   -1248.9,
+   -1037.0,
+   -46.5
+  ],
+  "tall": 2.73,
+  "turn": 2.34
+ },
+ {
+  "id": "reed-island/near2-6",
+  "kind": "reed",
+  "at": [
+   -1331.4,
+   -947.9,
+   -43.4
+  ],
+  "tall": 2.09,
+  "turn": 0.1
+ },
+ {
+  "id": "reed-island/near2-7",
+  "kind": "reed",
+  "at": [
+   -1246.0,
+   -921.1,
+   -43.7
+  ],
+  "tall": 2.61,
+  "turn": 0.43
+ },
+ {
+  "id": "reed-island/near2-8",
+  "kind": "reed",
+  "at": [
+   -1200.8,
+   -1021.1,
+   -48.6
+  ],
+  "tall": 2.35,
+  "turn": 2.24
+ },
+ {
+  "id": "reed-island/near2-9",
+  "kind": "reed",
+  "at": [
+   -1262.4,
+   -1035.7,
+   -45.9
+  ],
+  "tall": 2.25,
+  "turn": 4.74
+ },
+ {
+  "id": "reed-island/near2-10",
+  "kind": "reed",
+  "at": [
+   -1216.5,
+   -994.7,
+   -45.9
+  ],
+  "tall": 2.18,
+  "turn": 4.15
+ },
+ {
+  "id": "reed-island/near2-11",
+  "kind": "reed",
+  "at": [
+   -1225.9,
+   -1150.4,
+   -63.0
+  ],
+  "tall": 2.5,
+  "turn": 2.02
+ },
+ {
+  "id": "reed-island/near2-12",
+  "kind": "reed",
+  "at": [
+   -1186.0,
+   -1182.6,
+   -63.0
+  ],
+  "tall": 2.34,
+  "turn": 0.05
+ },
+ {
+  "id": "reed-island/near2-13",
+  "kind": "reed",
+  "at": [
+   -1254.7,
+   -995.6,
+   -44.4
+  ],
+  "tall": 2.36,
+  "turn": 0.95
+ },
+ {
+  "id": "reed-island/near2-14",
+  "kind": "reed",
+  "at": [
+   -1134.8,
+   -1087.6,
+   -63.0
+  ],
+  "tall": 2.08,
+  "turn": 0.65
+ },
+ {
+  "id": "reed-island/near2-15",
+  "kind": "reed",
+  "at": [
+   -1183.1,
+   -1064.9,
+   -55.8
+  ],
+  "tall": 2.03,
+  "turn": 0.47
+ },
+ {
+  "id": "reed-island/near2-16",
+  "kind": "reed",
+  "at": [
+   -1187.0,
+   -1048.6,
+   -52.9
+  ],
+  "tall": 2.16,
+  "turn": 3.36
+ },
+ {
+  "id": "reed-island/near2-17",
+  "kind": "reed",
+  "at": [
+   -1197.9,
+   -1083.8,
+   -56.6
+  ],
+  "tall": 2.87,
+  "turn": 3.73
+ },
+ {
+  "id": "reed-island/near2-18",
+  "kind": "reed",
+  "at": [
+   -1267.2,
+   -1142.7,
+   -61.1
+  ],
+  "tall": 2.86,
+  "turn": 0.77
+ },
+ {
+  "id": "reed-island/near2-19",
+  "kind": "reed",
+  "at": [
+   -1180.5,
+   -929.9,
+   -46.8
+  ],
+  "tall": 2.14,
+  "turn": 0.37
  },
  {
   "id": "book-bells/reed0",
@@ -4265,160 +5475,6 @@
    -93.3
   ],
   "tall": 2.32,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily0",
-  "kind": "lily",
-  "at": [
-   12657.3,
-   644.5,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily1",
-  "kind": "lily",
-  "at": [
-   13854.3,
-   1635.1,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily2",
-  "kind": "lily",
-  "at": [
-   12582.8,
-   -793.2,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily3",
-  "kind": "lily",
-  "at": [
-   13255.3,
-   -927.3,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily4",
-  "kind": "lily",
-  "at": [
-   13012.5,
-   1147.5,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily5",
-  "kind": "lily",
-  "at": [
-   14344.2,
-   1716.0,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily6",
-  "kind": "lily",
-  "at": [
-   14040.5,
-   1331.5,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily7",
-  "kind": "lily",
-  "at": [
-   12470.7,
-   546.9,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily8",
-  "kind": "lily",
-  "at": [
-   15774.1,
-   67.8,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily9",
-  "kind": "lily",
-  "at": [
-   12371.1,
-   202.9,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily10",
-  "kind": "lily",
-  "at": [
-   15331.5,
-   -373.6,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily11",
-  "kind": "lily",
-  "at": [
-   14908.0,
-   -707.4,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily12",
-  "kind": "lily",
-  "at": [
-   14370.0,
-   -1668.5,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "book-bells/lily13",
-  "kind": "lily",
-  "at": [
-   13306.2,
-   1226.0,
-   0.7
-  ],
-  "tall": 0.25,
   "turn": 0.0
  },
  {
@@ -5866,9 +6922,9 @@
   "id": "leviathan-camp/foot1",
   "kind": "reed",
   "at": [
-   -928.3,
-   13241.2,
-   -20.6
+   -964.6,
+   13261.0,
+   -19.4
   ],
   "tall": 1.41,
   "turn": 0.0
@@ -5877,9 +6933,9 @@
   "id": "leviathan-camp/foot2",
   "kind": "reed",
   "at": [
-   -833.1,
-   13178.8,
-   -23.2
+   -905.7,
+   13218.4,
+   -23.4
   ],
   "tall": 1.28,
   "turn": 0.0
@@ -5888,9 +6944,9 @@
   "id": "leviathan-camp/foot3",
   "kind": "reed",
   "at": [
-   -765.3,
-   13168.6,
-   -15.5
+   -874.2,
+   13228.0,
+   -18.4
   ],
   "tall": 2.35,
   "turn": 0.0
@@ -5899,9 +6955,9 @@
   "id": "leviathan-camp/foot4",
   "kind": "reed",
   "at": [
-   -719.6,
-   13134.6,
-   -16.5
+   -864.9,
+   13206.8,
+   -21.6
   ],
   "tall": 2.25,
   "turn": 0.0
@@ -5910,9 +6966,9 @@
   "id": "leviathan-camp/foot5",
   "kind": "reed",
   "at": [
-   -644.8,
-   13107.5,
-   -15.4
+   -826.3,
+   13175.9,
+   -22.8
   ],
   "tall": 1.95,
   "turn": 0.0
@@ -5921,9 +6977,9 @@
   "id": "leviathan-camp/foot6",
   "kind": "reed",
   "at": [
-   -582.6,
-   13089.7,
-   -15.4
+   -800.5,
+   13158.4,
+   -22.6
   ],
   "tall": 2.39,
   "turn": 0.0
@@ -5932,9 +6988,9 @@
   "id": "leviathan-camp/foot7",
   "kind": "reed",
   "at": [
-   -532.9,
-   13120.9,
-   -3.5
+   -787.0,
+   13193.7,
+   -13.7
   ],
   "tall": 1.84,
   "turn": 0.0
@@ -5943,9 +6999,9 @@
   "id": "leviathan-camp/foot8",
   "kind": "reed",
   "at": [
-   -468.5,
-   13081.4,
-   -9.7
+   -758.9,
+   13153.8,
+   -17.7
   ],
   "tall": 1.58,
   "turn": 0.0
@@ -5954,9 +7010,9 @@
   "id": "leviathan-camp/foot9",
   "kind": "reed",
   "at": [
-   -433.9,
-   13093.0,
-   -5.1
+   -760.6,
+   13174.2,
+   -13.6
   ],
   "tall": 1.73,
   "turn": 0.0
@@ -5965,9 +7021,9 @@
   "id": "leviathan-camp/foot10",
   "kind": "reed",
   "at": [
-   -343.8,
-   13055.8,
-   -8.1
+   -706.8,
+   13131.0,
+   -15.8
   ],
   "tall": 1.53,
   "turn": 0.0
@@ -5976,9 +7032,9 @@
   "id": "leviathan-camp/foot11",
   "kind": "reed",
   "at": [
-   -268.2,
-   13082.7,
-   -0.4
+   -667.5,
+   13147.5,
+   -6.8
   ],
   "tall": 1.62,
   "turn": 0.0
@@ -5987,9 +7043,9 @@
   "id": "leviathan-camp/foot12",
   "kind": "reed",
   "at": [
-   -230.5,
-   13090.1,
-   2.4
+   -666.2,
+   13153.9,
+   -5.0
   ],
   "tall": 1.53,
   "turn": 0.0
@@ -5998,9 +7054,9 @@
   "id": "leviathan-camp/foot13",
   "kind": "reed",
   "at": [
-   -161.4,
-   13050.6,
-   -7.8
+   -633.3,
+   13105.5,
+   -14.9
   ],
   "tall": 1.59,
   "turn": 0.0
@@ -6009,9 +7065,9 @@
   "id": "leviathan-camp/foot14",
   "kind": "reed",
   "at": [
-   -98.1,
-   13092.5,
-   5.1
+   -606.4,
+   13140.0,
+   -2.9
   ],
   "tall": 1.46,
   "turn": 0.0
@@ -6020,9 +7076,9 @@
   "id": "leviathan-camp/foot15",
   "kind": "reed",
   "at": [
-   -46.4,
-   13082.1,
-   2.1
+   -591.0,
+   13125.1,
+   -5.9
   ],
   "tall": 1.21,
   "turn": 0.0
@@ -6031,9 +7087,9 @@
   "id": "leviathan-camp/foot16",
   "kind": "reed",
   "at": [
-   50.9,
-   13108.9,
-   7.0
+   -530.0,
+   13124.7,
+   -2.4
   ],
   "tall": 1.42,
   "turn": 0.0
@@ -6042,9 +7098,9 @@
   "id": "leviathan-camp/foot17",
   "kind": "reed",
   "at": [
-   76.9,
-   13084.0,
-   1.4
+   -540.3,
+   13095.9,
+   -10.6
   ],
   "tall": 2.18,
   "turn": 0.0
@@ -6053,9 +7109,9 @@
   "id": "leviathan-camp/foot18",
   "kind": "reed",
   "at": [
-   146.9,
-   13114.3,
-   5.2
+   -506.6,
+   13101.6,
+   -7.1
   ],
   "tall": 1.22,
   "turn": 0.0
@@ -6064,9 +7120,9 @@
   "id": "leviathan-camp/foot19",
   "kind": "reed",
   "at": [
-   238.2,
-   13144.2,
-   9.6
+   -451.6,
+   13096.8,
+   -5.3
   ],
   "tall": 1.28,
   "turn": 0.0
@@ -6075,9 +7131,9 @@
   "id": "leviathan-camp/foot20",
   "kind": "reed",
   "at": [
-   294.9,
-   13133.5,
-   6.0
+   -431.3,
+   13067.8,
+   -10.2
   ],
   "tall": 2.13,
   "turn": 0.0
@@ -6086,9 +7142,9 @@
   "id": "leviathan-camp/foot21",
   "kind": "reed",
   "at": [
-   360.5,
-   13141.5,
-   5.2
+   -401.9,
+   13053.3,
+   -11.4
   ],
   "tall": 1.34,
   "turn": 0.0
@@ -6097,33 +7153,330 @@
   "id": "leviathan-camp/foot22",
   "kind": "reed",
   "at": [
-   413.8,
-   13188.4,
-   12.8
+   -384.9,
+   13072.5,
+   -6.6
   ],
   "tall": 2.23,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot23",
+  "kind": "reed",
+  "at": [
+   -347.3,
+   13092.5,
+   -1.1
+  ],
+  "tall": 1.81,
   "turn": 0.0
  },
  {
   "id": "leviathan-camp/foot24",
   "kind": "reed",
   "at": [
-   532.6,
-   13226.3,
-   4.7
+   -364.3,
+   13049.7,
+   -10.1
   ],
-  "tall": 1.38,
+  "tall": 2.32,
   "turn": 0.0
  },
  {
   "id": "leviathan-camp/foot25",
   "kind": "reed",
   "at": [
-   619.3,
-   13279.4,
-   5.4
+   -331.9,
+   13060.6,
+   -6.7
   ],
-  "tall": 1.6,
+  "tall": 1.8,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot26",
+  "kind": "reed",
+  "at": [
+   -308.8,
+   13085.0,
+   -1.1
+  ],
+  "tall": 1.72,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot27",
+  "kind": "reed",
+  "at": [
+   -283.3,
+   13045.1,
+   -9.2
+  ],
+  "tall": 2.02,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot28",
+  "kind": "reed",
+  "at": [
+   -222.5,
+   13088.0,
+   2.1
+  ],
+  "tall": 1.77,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot29",
+  "kind": "reed",
+  "at": [
+   -194.0,
+   13072.6,
+   -1.6
+  ],
+  "tall": 2.07,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot30",
+  "kind": "reed",
+  "at": [
+   -199.2,
+   13063.1,
+   -4.3
+  ],
+  "tall": 2.21,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot31",
+  "kind": "reed",
+  "at": [
+   -149.3,
+   13099.5,
+   6.7
+  ],
+  "tall": 2.26,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot32",
+  "kind": "reed",
+  "at": [
+   -150.0,
+   13048.2,
+   -8.5
+  ],
+  "tall": 2.12,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot33",
+  "kind": "reed",
+  "at": [
+   -90.3,
+   13056.8,
+   -5.5
+  ],
+  "tall": 1.66,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot34",
+  "kind": "reed",
+  "at": [
+   -81.0,
+   13058.8,
+   -4.8
+  ],
+  "tall": 1.21,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot35",
+  "kind": "reed",
+  "at": [
+   -52.3,
+   13070.9,
+   -1.0
+  ],
+  "tall": 1.26,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot36",
+  "kind": "reed",
+  "at": [
+   -34.8,
+   13058.9,
+   -4.2
+  ],
+  "tall": 1.27,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot37",
+  "kind": "reed",
+  "at": [
+   27.7,
+   13064.3,
+   -2.3
+  ],
+  "tall": 1.73,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot38",
+  "kind": "reed",
+  "at": [
+   18.8,
+   13089.4,
+   3.5
+  ],
+  "tall": 1.71,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot39",
+  "kind": "reed",
+  "at": [
+   88.5,
+   13087.4,
+   1.8
+  ],
+  "tall": 1.45,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot40",
+  "kind": "reed",
+  "at": [
+   60.3,
+   13074.1,
+   -0.3
+  ],
+  "tall": 1.72,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot41",
+  "kind": "reed",
+  "at": [
+   121.7,
+   13125.0,
+   7.8
+  ],
+  "tall": 1.89,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot42",
+  "kind": "reed",
+  "at": [
+   155.9,
+   13107.4,
+   3.6
+  ],
+  "tall": 1.91,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot43",
+  "kind": "reed",
+  "at": [
+   188.7,
+   13119.9,
+   5.2
+  ],
+  "tall": 1.49,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot44",
+  "kind": "reed",
+  "at": [
+   170.7,
+   13115.5,
+   4.8
+  ],
+  "tall": 1.71,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot45",
+  "kind": "reed",
+  "at": [
+   215.1,
+   13131.8,
+   7.2
+  ],
+  "tall": 1.46,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot46",
+  "kind": "reed",
+  "at": [
+   257.9,
+   13116.5,
+   2.8
+  ],
+  "tall": 1.45,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot47",
+  "kind": "reed",
+  "at": [
+   281.6,
+   13120.8,
+   3.1
+  ],
+  "tall": 1.34,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot51",
+  "kind": "reed",
+  "at": [
+   367.3,
+   13142.2,
+   5.0
+  ],
+  "tall": 1.81,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot54",
+  "kind": "reed",
+  "at": [
+   443.5,
+   13194.7,
+   10.8
+  ],
+  "tall": 1.42,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot56",
+  "kind": "reed",
+  "at": [
+   538.4,
+   13232.9,
+   5.2
+  ],
+  "tall": 1.26,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot57",
+  "kind": "reed",
+  "at": [
+   550.2,
+   13271.1,
+   11.5
+  ],
+  "tall": 2.28,
   "turn": 0.0
  },
  {
@@ -6131,8 +7484,8 @@
   "kind": "shrub",
   "at": [
    -882.0,
-   13398.0,
-   163.8
+   13307.0,
+   113.9
   ],
   "tall": 1.7,
   "turn": 0.0
@@ -6142,8 +7495,8 @@
   "kind": "fern",
   "at": [
    -560.0,
-   13237.0,
-   163.8
+   13258.0,
+   141.3
   ],
   "tall": 0.9,
   "turn": 0.0
@@ -6153,8 +7506,8 @@
   "kind": "leafy",
   "at": [
    -168.0,
-   13181.0,
-   163.8
+   13167.0,
+   117.5
   ],
   "tall": 1.3,
   "turn": 0.0
@@ -6164,8 +7517,8 @@
   "kind": "shrub",
   "at": [
    210.0,
-   13223.0,
-   163.8
+   13286.0,
+   147.1
   ],
   "tall": 1.7,
   "turn": 0.0
@@ -6174,9 +7527,9 @@
   "id": "leviathan-camp/willow4",
   "kind": "fern",
   "at": [
-   560.0,
-   13363.0,
-   163.8
+   378.0,
+   13258.0,
+   118.3
   ],
   "tall": 0.9,
   "turn": 0.0
@@ -7313,94 +8666,6 @@
   ],
   "tall": 1.0,
   "turn": 7.0
- },
- {
-  "id": "lantern-inn/lily0",
-  "kind": "lily",
-  "at": [
-   27059.1,
-   -264.3,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily1",
-  "kind": "lily",
-  "at": [
-   27112.3,
-   325.5,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily2",
-  "kind": "lily",
-  "at": [
-   29045.7,
-   530.9,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily3",
-  "kind": "lily",
-  "at": [
-   29178.8,
-   455.5,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily6",
-  "kind": "lily",
-  "at": [
-   28478.2,
-   -499.4,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily7",
-  "kind": "lily",
-  "at": [
-   28985.2,
-   362.9,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily9",
-  "kind": "lily",
-  "at": [
-   28583.6,
-   -364.6,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "lantern-inn/lily10",
-  "kind": "lily",
-  "at": [
-   27229.0,
-   1032.2,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
  },
  {
   "id": "tower-and-shell/rice-0-0",

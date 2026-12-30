@@ -207,11 +207,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfBoatNew.nif",
   "sig": "STAT",
   "obnd": [
-   -152,
-   -44,
-   -19,
-   152,
-   44,
+   -192,
+   -50,
+   -22,
+   192,
+   50,
    105
   ]
  },
@@ -287,8 +287,8 @@
    269
   ]
  },
- "ARGWfReedHome": {
-  "model": "Argonia\\WovenFloating\\ARGWfReedHome.nif",
+ "ARGWfFamilyHome": {
+  "model": "Argonia\\WovenFloating\\ARGWfFamilyHome.nif",
   "sig": "STAT",
   "obnd": [
    -228,
@@ -441,18 +441,6 @@
    187,
    106,
    35
-  ]
- },
- "ARGWfBoatReed": {
-  "model": "Argonia\\WovenFloating\\ARGWfBoatReed.nif",
-  "sig": "STAT",
-  "obnd": [
-   -192,
-   -50,
-   -22,
-   192,
-   50,
-   105
   ]
  },
  "ARGWfBoatOld": {
@@ -812,7 +800,7 @@
    0,
    119,
    31,
-   22
+   26
   ]
  },
  "ARGWfBlade1": {
@@ -824,7 +812,7 @@
    0,
    119,
    31,
-   22
+   26
   ]
  },
  "ARGWfBlade2": {
@@ -836,7 +824,7 @@
    0,
    119,
    31,
-   22
+   26
   ]
  },
  "ARGWfBladeLeant": {
@@ -903,10 +891,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfScreen.nif",
   "sig": "STAT",
   "obnd": [
-   -85,
+   -82,
    -21,
    -1,
-   85,
+   82,
    21,
    135
   ]
@@ -915,10 +903,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfScreenLong.nif",
   "sig": "STAT",
   "obnd": [
-   -112,
+   -110,
    -21,
    -1,
-   112,
+   110,
    21,
    142
   ]
@@ -1143,10 +1131,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfFalseBank.nif",
   "sig": "STAT",
   "obnd": [
-   -1139,
-   -944,
-   -28,
-   775,
+   -1141,
+   -948,
+   -90,
+   779,
    -185,
    189
   ]
@@ -1911,48 +1899,48 @@
   "model": "Argonia\\WovenFloating\\ARGWfSedge0.nif",
   "sig": "STAT",
   "obnd": [
-   -1561,
-   -331,
-   -19,
-   -923,
-   -154,
-   333
+   -1572,
+   -324,
+   -31,
+   -924,
+   -169,
+   289
   ]
  },
  "ARGWfSedge1": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge1.nif",
   "sig": "STAT",
   "obnd": [
-   -808,
-   -270,
-   32,
-   -443,
-   -40,
-   317
+   -809,
+   -261,
+   20,
+   -432,
+   -38,
+   286
   ]
  },
  "ARGWfSedge2": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge2.nif",
   "sig": "STAT",
   "obnd": [
-   -1117,
-   -218,
-   30,
+   -1116,
+   -239,
+   16,
    -889,
    239,
-   338
+   318
   ]
  },
  "ARGWfSedge3": {
   "model": "Argonia\\WovenFloating\\ARGWfSedge3.nif",
   "sig": "STAT",
   "obnd": [
-   -1488,
+   -1469,
+   13,
    16,
-   31,
-   -1029,
-   968,
-   333
+   -1033,
+   980,
+   302
   ]
  },
  "ARGWfSedgeLeant": {

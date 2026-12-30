@@ -9,6 +9,7 @@ import fittings as F
 import woven as W
 from place import Room, Scene, Yard, r3, spin
 from items import ITEMS
+from lite import cover
 from stock import THREE as P
 
 TAU, DECK = math.tau, A.DECK
@@ -72,7 +73,7 @@ def build():
     sc.put("IslandHome", A.ground(P, home, wells=[(-3.4, -2.9)], horns=[3, 10], age=.35, seed=6, size=1.8), ho, 0., "an island of cut reed", big=True)
     look = 3.55
     hp = ho+[1.0, .5, DECK]
-    sc.put("ReedHome", W.round_(P, HOME["r"], HOME["h"], HOME["kind"], doors=(0.,), windows=((2.2, 1.5), (-2.0, 1.5)), age=.12, seed=7, hoops=3), hp, look, "a family's house: a dome of thatch", big=True)
+    sc.put("FamilyHome", W.round_(P, HOME["r"], HOME["h"], HOME["kind"], doors=(0.,), windows=((2.2, 1.5), (-2.0, 1.5)), age=.12, seed=7, hoops=3), hp, look, "a family's house: a dome of thatch", big=True)
     at, _ = W.door_at(HOME["r"], HOME["h"], HOME["kind"], 0.)
     hd = spin(look) @ at+hp
     sc.put("RackHome", F.rack(P, 2.2, 1.6, 3, seed=9), ho+[-1.4, 4.2, DECK], 2.9, "a rack of split fish")
@@ -94,14 +95,14 @@ def build():
     link(sc, "BridgeWest", main, (0, 0), home, ho[:2], 21)
     link(sc, "BridgeNorth", main, (0, 0), cook, co[:2], 22)
     link(sc, "BridgeEast", cook, co[:2], home, ho[:2], 23)
-    for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1))):
+    for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1), (-1.6, -18.4, .12, 0), (-11.4, -16.6, .42, 1))):
         l = (5.0, 3.8)[k]
         sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed")
         for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.42, kind="rice", high=.72, z=.16):
             sc.plants.append(dict(id=r["id"], kind="rice" if k == 0 or i == 1 else "fern", at=r["at"], tall=max(.5, r["high"]) if k == 0 or i == 1 else .5, turn=r["turn"]))
     # ---- boats and their stakes
     for i, (x, y, a) in enumerate(((-3.4, -13.0, .18), (1.9, -12.9, -.22), (10.6, -11.2, .95))):
-        sc.put("BoatReed" if i != 1 else "BoatOld", A.boat(P, 5.4, 1.2, 2) if i == 0 else A.boat(P, 4.6, 1.1, 6, age=.6) if i == 1 else None, (x, y, 0), a, "a boat of bundled reed")
+        sc.put("BoatNew" if i != 1 else "BoatOld", A.boat(P, 5.4, 1.2, 2) if i == 0 else A.boat(P, 4.6, 1.1, 6, age=.6) if i == 1 else None, (x, y, 0), a, "a boat of bundled reed")
     sc.put("PoleRest", A.pole_rest(P), (-3.4, -13.0, 0), .18, "a pole and a paddle laid in a boat")
     for i, (x, y, tx, ty) in enumerate(((-5.9, -12.0, 2.0, .3), (4.4, -11.8, -1.6, -.6), (12.2, -8.6, -.8, -1.6), (-14.4, 11.2, 1.4, -3), (27.6, -9.6, -2.6, .6), (17.2, 17.6, -.8, -2.4))):
         sc.put(f"Moor{i}", A.moor(P, 4.6, 1.3, i, to=(tx, ty, .5)), (x, y, 0), 0., "a mooring stake and its line")
@@ -112,7 +113,7 @@ def build():
         sc.lamp("LampPost", lamps[1] if i == 0 else (None, lamps[1][1]), (x, y, DECK), a, f"lamp-post{i}", what="a gourd lamp on a post")
     # ---- the way in to the houses
     sc.door("moot-hall", type("q", (), dict(id="MootRoom")), d, ha-TAU/4, "LeafMat", "MootHall", "the moot hall's door")
-    sc.door("reed-home", type("q", (), dict(id="HomeRoom")), hd, look, "LeafMat", "ReedHome", "the family's door")
+    sc.door("reed-home", type("q", (), dict(id="HomeRoom")), hd, look, "LeafMat", "FamilyHome", "the family's door")
     # ---- what grows
     g = np.random.default_rng(4)
     n = 0
@@ -123,10 +124,10 @@ def build():
         if away > 1.2 and -1.4 < z < .1 and not (-22 < x < -11 and -9 < y < 11 and x > -20) and not (-8 < x < 5 and -16 < y < -9):
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.2, 3.1)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
             n += 1
-    for i in range(16):
-        x, y = g.uniform(-24, 30), g.uniform(-22, 22)
-        if min(math.hypot(x, y)-13.8, math.hypot(x-ho[0], y-ho[1])-8.6, math.hypot(x-co[0], y-co[1])-8) > 1 and not (-20 < x < -11 and -9 < y < 11):
-            sc.plants.append(dict(id=f"lily{i}", kind="lily", at=[x, y, .01], tall=.25, turn=0.))
+    for j, (cx, cy, rx, ry, k) in enumerate(((-14.5, -20.2, 2.2, 1.6, 26), (3.6, -21.2, 1.8, 1.0, 20), (-17.5, -15.0, 2., 2., 20))):       # the bed they cut from, close about the gardens
+        for i in range(k):
+            q = np.array([cx, cy])+g.normal(size=2)*(rx, ry)*.55
+            sc.plants.append(dict(id=f"near{j}-{i}", kind="reed", at=[*map(float, q), max(float(shore(*q)), -.9)], tall=round(float(g.uniform(1.9, 2.9)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
     sc.rooms = [moot_room(), home_room()]
     sc.outlines = dict(main=main, home=home+ho[:2], cook=cook+co[:2])
     sc.yards = [yard(sc)]
@@ -179,6 +180,15 @@ def moot_room():
     r.spots.pop()
     for i, (x, y) in enumerate(((-1.95, -3.6), (1.95, -1.2), (-1.95, 1.2), (1.95, 3.6))):
         m.add(F.catch(P, .55, 3+i), (x, y+.1, 3.05), i*1.9)
+    g = np.random.default_rng(12)
+    for i in range(46):                                     # loose reed on the floor, thick along the walls and round the hearth
+        x = float(g.choice((-1, 1))*g.uniform(1.0, 2.35)) if i % 3 else float(g.uniform(-1.3, 1.3))
+        y = float(g.uniform(-5.2, 4.6))
+        if math.hypot(x, y-hy) < 1.05 or math.hypot(x-w[0], y-w[1]) < 1.25:
+            continue
+        d, l = W.spin(float(g.normal(TAU/4, .5)))*.5, float(g.uniform(.35, 1.0))
+        p, k = np.array([x, y, .022]), float(g.uniform(.45, .95))
+        cover.bundle(m, [p-d*l, p-d*l*.4+[.02, 0, .01], p+d*l*.4, p+d*l], float(g.uniform(.018, .030)), P.fibre, tie=9, sides=4, col=P.age(.5)*k, rope=0, brush=(True, True), seed=i)
     r.day("lattice", (0, 5.3, 1.9), 7., 1.1, what="the day through the lattice of the end wall")
     for i, (x, y, a) in enumerate(((-1.9, 3.3, TAU/4), (1.9, 3.3, TAU/4))):
         r.add(F.hung_shelf(P, 1.5, .34, 1.15, 2, .46, i), (x*.94, y, 2.35), a, id=f"shelf{i+1}")

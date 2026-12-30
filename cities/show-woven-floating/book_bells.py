@@ -9,6 +9,7 @@ import fittings as F
 import paint as PT
 import woven as W
 from items import ITEMS
+from lite import cover, craft, works
 from place import Room, Scene, Yard, r3, spin
 from stock import AGA as P
 
@@ -62,12 +63,16 @@ def build():
     sc.put("RiderHall", riders(P), c+[0, 0, RAFT], ca, "a hall whose skin is the rafts of dead riders, stood on end", big=True)
     sc.door("rider-hall", type("q", (), dict(id="RiderRoom")), c+[0, 0, RAFT]+spin(ca) @ np.array([CONE["r"]+.35-W.SET+.02, 0, 0]), ca, "LeafPaint", "RiderHall", "the riders' door")
     for i, (x, y, a) in enumerate(((-6.6, 6.2, .5), (4.2, 5.2, 2.5), (6.6, 12.0, 1.3))):
-        sc.put(f"Blade{i}", PT.blade(P, 3.4, .86, 21+i), (x, y, .02), a, "a living rider's raft")
+        b = PT.blade(P, 3.4, .86, 21+i)                     # moored, with what its rider needs aboard
+        craft.member(b, (-.9, .12, .15), (.75, .20, .17), .045, .04, P.wood, "board1", up=(0, 0, 1))
+        craft.member(b, (.70, .20, .16), (1.12, .22, .17), .17, .024, P.wood, "board2", up=(0, 0, 1), taper=.8)
+        cover.bundle(b, [(-1.15, -.22, .22), (-1.15, .0, .24), (-1.15, .24, .22)], .13, P.fibre, tie=.2, sides=7, seed=i)
+        cover.bundle(b, [(-.80, -.20, .19), (-.80, .16, .19)], .085, P.skin, tie=.15, sides=6, row="hide", col=(.42, .30, .20), rope=0, seed=i)
+        sc.put(f"Blade{i}", b, (x, y, .02), a, "a living rider's raft, his roll and paddle aboard")
     lean = PT.blade(P, 3.4, .86, 31)
     from stock import mesh
     m = W.tilt(mesh.Mesh(), lean, (0, 0, 1.72), (0, .30, 1), (1, 0, 0))
     m.solid((0, .1, 1.6), (.8, .5, 3.2))
-    from lite import craft, works
     for x in (-.62, .62):                                   # the rail it is tied to
         works.pole(m, (x, .62, -.1), (x, .60, 1.72), .05, P.wood, seed=int(x*9))
     works.pole(m, (-.78, .55, 1.58), (.78, .55, 1.58), .042, P.wood, seed=4)
@@ -109,9 +114,6 @@ def build():
         if -1.6 < z < .1:
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.2, 3.1)), 2), turn=0.))
             n += 1
-    for i in range(14):
-        a, r = g.uniform(0, TAU), g.uniform(16, 26)
-        sc.plants.append(dict(id=f"lily{i}", kind="lily", at=[r*math.cos(a), r*math.sin(a), .01], tall=.25, turn=0.))
     q = t+[3.0, -1.3, RAFT]
     y = Yard("BookRaft", "The scholar's counter", (float(t[0])+1.9, float(t[1])-1.6, RAFT), (1.9, 1.5), "market", "store", "a scholar sells books that he has finished with", "the scholar of the first tower", (float(t[0])+1.2, float(t[1])-3.6))
     y.top("counter", q, 1.15, [1.9, .5, .7], .90)
@@ -304,12 +306,6 @@ def rider_room():
     st, a1 = F.round_stair(P, 3.6, .85, zl, .10, 2.15, 2, radius=lambda z: T.radius(z)-.10)
     m.add(st)
     r.add((F.ring_shelf(P, rl, zl, 1.15, a1+.02, a1+3.5, 5, posts=False, rail=.9), []), id="loft")
-    for i in range(9):                                      # daylight in stripes, where two rafts do not meet
-        a = (i+.5)*TAU/9+.33
-        p, q = T.at(a, T.height(H*.36), -.03), T.at(a, T.height(H*.60), -.03)
-        s = np.cross(q-p, W.spin(a))
-        s = s/np.linalg.norm(s)*.035
-        m.quad(P.pane, p-s, q-s*.4, q+s*.4, p+s, [(.05, .486), (.25, .486), (.25, .504), (.05, .504)], (.86, .94, 1.))
     r.add(F.hearth(P, .62, 5, pot=False), (0, 0, 0))
     r.fires.append(dict(id="hearth", kind="cook", at=[0, 0, .22], width=.76, light=True, fixture="built in"))
     for i, q in enumerate((2.75, 3.65)):

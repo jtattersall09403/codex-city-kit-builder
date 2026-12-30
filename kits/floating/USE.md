@@ -27,3 +27,5 @@ m = A.ground(P, isle, wells=[(5.6, -5.6)], horns=[1, 8, 14], age=.22)        # w
 **Furnishing.** `furnish.json` has the Three Waters and the Agaceph: halls, homes, shops, inns, libraries, workshops, yards, landings and what hangs under a town.
 
 **Left for a place**: the carved oars of Lujei Ferry, the half houses of Hixinoag, Uluo's channel banks, the Hist (always the held tree) and its pool of sap.
+
+Water lilies round a raft are rows of the kind `lily` in `plants.json`, at the water's level. The preview cannot draw them, so the show has none.

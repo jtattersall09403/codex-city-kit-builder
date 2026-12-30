@@ -175,9 +175,13 @@ def hung_shelf(P, l=1.3, w=.34, drop=1.3, tiers=2, gap=.44, seed=0):
         spots.append(dict(id=f"tier{i}", role="top", size=[l-.08, w-.04, gap-.10 if i < tiers-1 else .5], z=z))
     for x in (-l/2+.10, l/2-.10):
         for y in (-w/2-.02, w/2+.02):
-            craft.rope(m, [V(x*.86, y*.4, .02), *[V(x, y, -drop+gap*i-.06) for i in range(tiers)][::-1]], .010, P.fibre, sides=4, tail=True)
+            craft.rope(m, [V(x*.86, y*.25, .03), *[V(x, y, -drop+gap*i-.06) for i in range(tiers)][::-1]], .010, P.fibre, sides=4, tail=True)
             for i in range(tiers):
                 craft.bind(m, V(x, y, -drop+gap*i-.03), Z, .012, 2, P.fibre, .009, sides=5)
+    _pole(m, P, (-l/2-.45, 0, .03), (l/2+.45, 0, .03), .038, seed+7)          # the pole they hang from, tied up to the roof at both ends
+    for x in (-l/2-.32, l/2+.32):
+        craft.rope(m, [V(x, 0, .03), V(x*1.03, -.03, .62)], .016, P.fibre, sides=4, tail=False)
+        craft.bind(m, V(x, 0, .03), V(1, 0, 0), .040, 3, P.fibre, .012)
     return m, spots
 
 
@@ -333,7 +337,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
             y = y_at(z, s)+s*r*1.3
             _pole(m, P, (-l/2-.18, y, z), (l/2+.18, y, z+g.uniform(-.03, .03)), r*.62, seed+k)
             for x in ends:
-                _tie(m, P, V(x, y-s*r*.6, z), (1, 0, 0), r*4, r*3, 3, .012)
+                craft.bind(m, V(x, y, z), V(1, 0, 0), r*.72, 2, P.fibre, .016, sides=5)
             if fish:
                 x = -l/2+.12
                 while x < l/2-.08:

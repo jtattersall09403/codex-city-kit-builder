@@ -97,7 +97,7 @@
 "big": true
 },
 "ARGWfBasketRoom": {
-"triangles": 24252,
+"triangles": 24456,
 "sheets": [
 "WrFibre",
 "WrPane",
@@ -324,7 +324,7 @@
 "radius": 73.5
 },
 "ARGWfBlade0": {
-"triangles": 276,
+"triangles": 558,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -333,12 +333,12 @@
 "middle": [
 0.0,
 0.0,
-10.5
+12.8
 ],
-"radius": 123.2
+"radius": 123.4
 },
 "ARGWfBlade1": {
-"triangles": 303,
+"triangles": 585,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -347,12 +347,12 @@
 "middle": [
 0.0,
 0.0,
-10.5
+13.0
 ],
-"radius": 123.2
+"radius": 123.4
 },
 "ARGWfBlade2": {
-"triangles": 277,
+"triangles": 559,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -361,9 +361,9 @@
 "middle": [
 0.0,
 0.0,
-10.5
+13.0
 ],
-"radius": 123.2
+"radius": 123.4
 },
 "ARGWfBladeLeant": {
 "triangles": 521,
@@ -380,16 +380,16 @@
 "radius": 136.5
 },
 "ARGWfBoatNew": {
-"triangles": 2716,
+"triangles": 3360,
 "sheets": [
 "WrFibre"
 ],
 "middle": [
 0.0,
 0.0,
-43.1
+41.6
 ],
-"radius": 168.9
+"radius": 207.9
 },
 "ARGWfBoatOld": {
 "triangles": 3044,
@@ -703,7 +703,7 @@
 "big": true
 },
 "ARGWfFalseBank": {
-"triangles": 11119,
+"triangles": 12327,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -712,11 +712,25 @@
 "WrWood"
 ],
 "middle": [
--181.7,
--564.7,
-80.2
+-180.9,
+-566.8,
+49.4
 ],
-"radius": 1034.4,
+"radius": 1041.9,
+"big": true
+},
+"ARGWfFamilyHome": {
+"triangles": 8084,
+"sheets": [
+"WrFibre",
+"WrPane"
+],
+"middle": [
+4.1,
+-0.2,
+161.0
+],
+"radius": 377.6,
 "big": true
 },
 "ARGWfFerryRaft": {
@@ -747,7 +761,7 @@
 "radius": 346.0
 },
 "ARGWfFishRack": {
-"triangles": 3280,
+"triangles": 3184,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -761,7 +775,7 @@
 "radius": 137.2
 },
 "ARGWfFishRackLI": {
-"triangles": 3600,
+"triangles": 3504,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -817,7 +831,7 @@
 "radius": 118.4
 },
 "ARGWfHomeRoom": {
-"triangles": 14773,
+"triangles": 14977,
 "sheets": [
 "WrFibre",
 "WrPane",
@@ -1119,6 +1133,42 @@
 ],
 "radius": 258.2,
 "big": true
+},
+"ARGWfLilyPads0": {
+"triangles": 76,
+"sheets": [
+"WrSkin"
+],
+"middle": [
+4.2,
+2.2,
+5.7
+],
+"radius": 93.6
+},
+"ARGWfLilyPads1": {
+"triangles": 92,
+"sheets": [
+"WrSkin"
+],
+"middle": [
+-1.1,
+-11.9,
+5.7
+],
+"radius": 95.5
+},
+"ARGWfLilyPads2": {
+"triangles": 108,
+"sheets": [
+"WrSkin"
+],
+"middle": [
+11.3,
+-4.3,
+5.7
+],
+"radius": 103.5
 },
 "ARGWfLogs": {
 "triangles": 1172,
@@ -1478,7 +1528,7 @@
 "big": true
 },
 "ARGWfMootRoom": {
-"triangles": 50491,
+"triangles": 52523,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -1594,7 +1644,7 @@
 "radius": 134.3
 },
 "ARGWfRackHome": {
-"triangles": 3184,
+"triangles": 3088,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -1608,7 +1658,7 @@
 "radius": 127.8
 },
 "ARGWfRackLong": {
-"triangles": 5896,
+"triangles": 5752,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -1622,7 +1672,7 @@
 "radius": 205.7
 },
 "ARGWfRackLow": {
-"triangles": 3184,
+"triangles": 3088,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -1636,7 +1686,7 @@
 "radius": 127.8
 },
 "ARGWfRackShort": {
-"triangles": 3312,
+"triangles": 3216,
 "sheets": [
 "WrFibre",
 "WrSkin",
@@ -1719,7 +1769,7 @@
 "big": true
 },
 "ARGWfRibHall": {
-"triangles": 27728,
+"triangles": 29766,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -1751,7 +1801,7 @@
 "big": true
 },
 "ARGWfRiderRoom": {
-"triangles": 29040,
+"triangles": 29022,
 "sheets": [
 "WrEarth",
 "WrFibre",
@@ -1806,7 +1856,7 @@
 0.0,
 67.1
 ],
-"radius": 109.6
+"radius": 107.6
 },
 "ARGWfScreenHeron": {
 "triangles": 436,
@@ -1833,58 +1883,62 @@
 0.0,
 70.4
 ],
-"radius": 134.2
+"radius": 132.0
 },
 "ARGWfSedge0": {
-"triangles": 1474,
+"triangles": 3042,
 "sheets": [
-"WrFibre"
+"WrFibre",
+"WrWood"
 ],
 "middle": [
--1242.1,
--242.3,
-157.1
+-1247.8,
+-246.6,
+128.6
 ],
-"radius": 374.2,
+"radius": 368.7,
 "big": true
 },
 "ARGWfSedge1": {
-"triangles": 894,
+"triangles": 1906,
 "sheets": [
-"WrFibre"
+"WrFibre",
+"WrWood"
 ],
 "middle": [
--625.3,
--155.3,
-174.7
+-620.7,
+-149.6,
+153.0
 ],
-"radius": 257.7,
+"radius": 255.5,
 "big": true
 },
 "ARGWfSedge2": {
-"triangles": 1126,
+"triangles": 2326,
 "sheets": [
-"WrFibre"
+"WrFibre",
+"WrWood"
 ],
 "middle": [
--1003.0,
-10.8,
-184.2
+-1002.3,
+-0.3,
+167.1
 ],
-"radius": 297.2,
+"radius": 303.9,
 "big": true
 },
 "ARGWfSedge3": {
-"triangles": 2518,
+"triangles": 5334,
 "sheets": [
-"WrFibre"
+"WrFibre",
+"WrWood"
 ],
 "middle": [
--1258.5,
-492.3,
-182.0
+-1250.8,
+496.3,
+159.0
 ],
-"radius": 549.3,
+"radius": 548.7,
 "big": true
 },
 "ARGWfSedgeCreel": {
@@ -2299,7 +2353,7 @@
 "radius": 93.5
 },
 "ARGWfTrunkRack": {
-"triangles": 9656,
+"triangles": 9512,
 "sheets": [
 "WrFibre",
 "WrSkin",

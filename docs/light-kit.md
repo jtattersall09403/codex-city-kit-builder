@@ -89,4 +89,12 @@ Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Dis
 | Jetty along any line ([picture](images/shared/jetty.jpg)) | `works.jetty(line, w, wood, fibre, z, water, foot)` | the points it runs through; `start=True` where its near end has no bank to lie on | about 340 a metre |
 | Ladder ([picture](images/shared/ladder.jpg)) | `works.ladder(h, wood, fibre)` | the height of the floor it serves; `pole` or `bamboo` | 290 to 1,340 |
 | Stair between two rooms ([picture](images/shared/stairs.jpg)) | `st = rooms.stairs(lower, upper)`, then `works.stairs(st, wood)` | the two rooms. `lite/rooms.py` finds a place with headroom over every tread, or returns None and there is no stair | 560 to 1,000 |
+| Bundled reed, a hide or mat over any surface, shells or scales in courses | `cover.bundle`, `cover.skin`, `cover.scales` | a path and its thickness; a surface S(u, t) and the way it faces. For benches, arches, thatched rims, tents, roofs ([woven reed](../kits/woven-reed/USE.md)) | 40 to 400 a metre |
 | One post, a boarded floor, a lashing on round wood | `works.pole`, `cover.boards_over`, `craft.bind` | what the rest is made of | 60 to 130 a post |
+
+**Joints on round and leaning work.** Four things keep these whole on every curve:
+
+- Count a round house's ribs, skin panels and windows from its first door, and move each window to the middle of its bay. No rib then crosses a pane.
+- Give a window the slope of its wall, inside and out. Cut the pane to the frame's own curve, and lay it in front of the wall's bulge.
+- Bind a lashing round the one rail it holds (`craft.bind`, a little over the rail's radius). A square sleeve large enough for two poles stands clear of both.
+- Root each plant on a made bank by a ray down to the turf, and only where it is borne on every side. The edge rolls of a raft or an island take a solid of their own.

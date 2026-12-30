@@ -195,6 +195,9 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
         for q in collide.convex_parts(shape.buffer(.1) if not wells else shape.buffer(.1)-shapely.union_all([Point(x, y).buffer(WELL, quad_segs=2) for x, y in wells])):
             r = np.array(q.exterior.coords)[:-1] if hasattr(q, "exterior") else np.asarray(q)
             m.hull(np.array([*[V(*p[:2], DECK) for p in r], *[V(*p[:2], -.6) for p in r]]))
+        for i in range(len(e)-1):                           # the rolls of its edge bear a foot too, in two steps
+            for d0, d1, z in ((-.05, .24, DECK+.12), (.20, .44, .36)):
+                m.hull(np.array([V(*(e[j]+n_[j]*(d+(.35*lift[j] if d > 0 else 0)))[:2], h) for j in (i, i+1) for d in (d0, d1) for h in (z+(.9*min(lift[j], .5)), -.3)]))
     return m
 
 
@@ -257,6 +260,8 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
             cover.bundle(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
         m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
+        for b0, b1 in zip(A, A[1:]):                        # the roll round its edge bears a foot
+            m.hull(np.array([spin(b)*(l/2+d)+Z*h for b in (b0, b1) for d in (-.10, .28) for h in (RAFT+.05, -.15)]))
         for i in range(6):
             a = i*TAU/6+.2
             works.pole(m, spin(a)*(l/2+.30)+Z*(RAFT-.30), -spin(a)*(l/2+.30)+Z*(RAFT-.30), .06, P.wood, seed=seed+i, sides=6) if i < 3 else None

@@ -11,7 +11,7 @@
   {"id": "store7", "piece": "wide basket", "role": "store", "put": {"fills": "store7-spot"}, "why": "split fish, ready for the rack", "pose": [3.24, 2.06, -0.0, 4.6584], "form": "King of the Murkmire.esp:08EADD"},
   {"id": "store8", "piece": "tall jar", "role": "store", "put": {"fills": "store8-spot"}, "why": "oil pressed from the fish", "pose": [2.8, -0.4, -0.0, 5.9584], "form": "ware:OilJar"},
   {"id": "store9", "piece": "deep basket", "role": "store", "put": {"fills": "store9-spot"}, "why": "cane tubes, not yet bored", "pose": [-2.9, -4.1, -0.0, 0.9752], "form": "ware:DeepBasket"},
-  {"id": "store10", "piece": "murk jar", "role": "store", "put": {"fills": "store10-spot"}, "why": "lake water for the poison", "pose": [1.1, -3.7, -0.0, 2.2752], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "store10", "piece": "murk jar", "role": "store", "put": {"fills": "store10-spot"}, "why": "lake water for the poison", "pose": [0.74, -3.58, -0.0, 2.2752], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "store11", "piece": "net basket", "role": "store", "put": {"fills": "store11-spot"}, "why": "this morning's shellfish", "pose": [0.28, -0.32, -0.0, 3.5752], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "store12", "piece": "wicker basket", "role": "store", "put": {"fills": "store12-spot"}, "why": "rice, gathered off the mat", "pose": [0.0, 3.6, -0.0, 4.8752], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
   {"id": "store13", "piece": "wide basket", "role": "store", "put": {"fills": "store13-spot"}, "why": "rice, gathered off the mat", "pose": [-0.7, 2.9, -0.0, 6.1752], "form": "King of the Murkmire.esp:08EADD"},

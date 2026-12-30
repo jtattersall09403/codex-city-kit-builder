@@ -21,6 +21,10 @@ WIDE, HIGH = (3.4, 4.6, 5.4, 5.6, 5.2, 4.4), (2.9, 3.6, 4.1, 4.2, 3.9, 3.3)
 AGE = .45
 
 
+def unit(v):
+    return v/np.linalg.norm(v)
+
+
 def shore(x, y):
     """A low mud spit in the lake reed, wet all round."""
     r = np.hypot((np.asarray(x)+1)/21, (np.asarray(y)+.5)/15.5)
@@ -100,14 +104,25 @@ def build():
         if -1.3 < z < .22 and not (-19 < x < -14 and -6 < y < 4) and not (12 < x < 21 and -5 < y < 7) and not (-13 < x < 8 and -16 < y < -8):
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.3, 3.1)), 2), turn=0.))
             n += 1
-    for i in range(26):                                     # the river's own growth along the false bank's foot
-        x = -14+22.5*i/25+float(g.uniform(-.4, .4))
+    for i in range(60):                                     # the river's own growth along the false bank's foot
+        x = -14+22.5*i/59+float(g.uniform(-.4, .4))
         y = float(np.interp(x, [-15., -10.6, -5.4, 0., 5.4, 9.8], [-9.6, -12.0, -13.2, -13.1, -11.8, -9.4]))+float(g.uniform(-.5, .3))
         z = float(shore(x, y))
         if z < .2:
             sc.plants.append(dict(id=f"foot{i}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(1.2, 2.4)), 2), turn=0.))
-    for i, (x, y) in enumerate(((-12.6, -8.3), (-8.0, -10.6), (-2.4, -11.4), (3.0, -10.8), (8.0, -8.8))):
-        sc.plants.append(dict(id=f"willow{i}", kind=("shrub", "fern", "leafy")[i % 3], at=[x, y-.3, 2.0+.34], tall=(1.7, .9, 1.3)[i % 3], turn=0.))
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    E = EmbreeScene()
+    TriangleMesh(E, np.concatenate([q[0] for rows in bank.parts.values() for q in rows]).astype("f4"))
+    top = lambda x, y: 9-float(E.run(np.array([[x, y+.4, 9]], "f4"), np.array([[0, 0, -1]], "f4"), query="DISTANCE")[0])+.34
+    for i, (x, y) in enumerate(((-12.6, -8.3), (-8.0, -10.6), (-2.4, -11.4), (3.0, -10.8), (5.4, -9.9))):
+        for y_ in np.arange(y-1.6, y+1.2, .1):              # each rooted where the turf bears it on every side, the lowest such place
+            z = [top(x+a, y_+b) for a, b in ((0, 0), (.5, 0), (-.5, 0), (0, .5), (0, -.5))]
+            if min(z) > 1.6 and max(z)-min(z) < .5:
+                sc.plants.append(dict(id=f"willow{i}", kind=("shrub", "fern", "leafy")[i % 3], at=[x, float(y_), min(z)-.03], tall=(1.7, .9, 1.3)[i % 3], turn=0.))
+                break
+        else:
+            print("no ground for a plant at", x, y)
     sc.rooms = [rib_hall(), hut_room()]
     return sc
 
@@ -139,13 +154,19 @@ def false_bank(P, line):
     L = np.array(line, float)
     path = W.Path([(*p, 0) for p in L], 4.6, 2.35, bays=8)
     S, out = path.skin("slope")
+    # the turf runs on down under the water
+    from fields import turf
+    away = lambda u: np.asarray(out(u, .1))*[1, 1, 0]
+    turf(m, lambda u, t: S(u, .07)+away(u)*(.55*(1-t)**.7+.13)-Z*1.15*(1-t), lambda u, t: unit(away(u)+Z*.5), P, seed=9)
     # the wattle that holds it up, seen from the gallery
     for i in range(16):
         u0, u1 = i/16, (i+1)/16
-        cover.skin(m, lambda u, t: S(u0+(u1-u0)*u, .30+.70*t)-np.asarray(out(u0, .3+.7*t))*.16, P.fibre, "mat", lambda u, t: -np.asarray(out(u0+(u1-u0)*u, .30+.70*t)), wide=1., col=P.age(.5)*(.80 if i % 2 else .68), seed=i)
+        cover.skin(m, lambda u, t: S(u0+(u1-u0)*u, .02+.98*t)-np.asarray(out(u0, .02+.98*t))*.16*(1-t**6), P.fibre, "mat", lambda u, t: -np.asarray(out(u0+(u1-u0)*u, .02+.98*t)), wide=1., col=P.age(.5)*(.80 if i % 2 else .68), seed=i)
+        foot = lambda u, t: S(u0+(u1-u0)*u, .02)-np.asarray(out(u0, .02))*.16-Z*1.3*(1-t)          # and on down into the bank it stands on
+        cover.skin(m, foot, P.fibre, "mat", lambda u, t: -np.asarray(out(u0, .02))*[1, 1, 0], wide=1., col=P.age(.5)*.6, seed=i, both=True)
     for i in range(9):
         u = min(max(i/8, .01), .99)
-        W.rib(m, P, [S(u, t)-np.asarray(out(u, t))*.24 for t in np.linspace(.18, 1, 9)], .075, "pole", i, .5)
+        W.rib(m, P, [S(u, t)-np.asarray(out(u, t))*.24 for t in np.linspace(.02, 1, 9)], .075, "pole", i, .5)
         p, f, l, w, h = path.at(u)
         e = p-l*(w+2.0)                                       # the landward posts and the roof they carry
         works.pole(m, e-Z*.4, e+Z*2.30, .075, P.wood, seed=i, sides=7)
@@ -156,7 +177,7 @@ def false_bank(P, line):
         a, b = path.at(i/8), path.at((i+1)/8)
         k0, k1 = max(0, i/8-.012), min(1, (i+1)/8+.012)
         a, b = path.at(k0), path.at(k1)
-        q = [S(k0, 1.)+Z*(.02+.03*(i % 2)), S(k1, 1.)+Z*(.02+.03*(i % 2)), b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
+        q = [S(k0, 1.)+a[2]*.30+Z*(.05+.03*(i % 2)), S(k1, 1.)+b[2]*.30+Z*(.05+.03*(i % 2)), b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
         cover.mat_over(m, q, P.fibre, sag=.06, fringe=.20, seed=i, col=P.age(.5)*.9)
     for u, z in ((.20, .62), (.44, .60), (.68, .62), (.86, .6)):       # a slit, dark, under a lifted flap of turf
         t = z
@@ -277,6 +298,17 @@ def rib_hall():
     m.add(O.skull(P, 1.0, 7, .3), path.at(.985)[0]-path.at(.985)[1]*.72+Z*1.30, math.atan2(path.at(.985)[1][1], path.at(.985)[1][0])+TAU/4)
     for i, u in enumerate((.15, .36, .82)):
         r.lamp(F.lamp(P, "rope", .55, i), path.at(u)[0]+Z*(path.at(u)[4]-.25), i*1., f"lamp{i+1}")
+    g = np.random.default_rng(8)
+    for i, u in enumerate((.19, .31, .47, .63, .69, .77, .90)):         # herbs and joints hung to dry from the purlins
+        p, f, l, w, h = path.at(u)
+        q = p+l*(1 if i % 2 else -1)*w*.50+Z*(h*.86)
+        for j in range(3):
+            a, k = q+f*(j-1)*.26, float(g.uniform(.45, .8))
+            craft.rope(m, [a, a-Z*.22], .009, P.fibre, sides=3, tail=False)
+            if (i+j) % 3:
+                cover.bundle(m, [a-Z*.2, a-Z*.3, a-Z*(.3+k*.5), a-Z*(.3+k)], [.03, .045, .09, .12], P.fibre, tie=9, sides=6, col=((.34, .36, .18), (.44, .34, .20), (.30, .26, .16))[(i+j) % 3], rope=0, brush=(False, True), seed=i*3+j)
+            else:
+                F.haunch(m, P, a-Z*.2, .5, .7*j, g)
     r.day("smoke-hole", path.at(.55)[0]+Z*3.3, 5., .8, what="the day in the smoke hole")
     r.goods("wares", dict(on="counter"), "for sale", ITEMS["salve"], "black grease that hides a hunter's smell, poisons, and the herbs for both", "full", owner="the herb-wife")
     r.goods("wares2", dict(on="counter.under"), "stores", ITEMS["hides"][:2]+ITEMS["hunt"][:2], "pelts she has taken in trade", "some", owner="the herb-wife")

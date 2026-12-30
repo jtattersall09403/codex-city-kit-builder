@@ -308,7 +308,7 @@ def window(P, w=.95, h=.80, seed=0, glow=True):
     ring = [V(k(math.cos(q))*w/2, 0, k(math.sin(q))*h/2) for q in a]
     cover.bundle(m, ring, .055, P.fibre, tie=.36, sides=6, seed=seed, col=P.age(.2), rope=.010)
     if glow:
-        m.poly(P.pane, [V(p[0]*.97, .05, p[2]*.97) for p in ring[:-1]], [(.21+p[0]/w*.38, .495+p[2]/h*.022) for p in ring[:-1]], 1.)
+        m.poly(P.pane, [V(p[0]*.99, .018, p[2]*.99) for p in ring[:-1]], [(.21+p[0]/w*.38, .495+p[2]/h*.022) for p in ring[:-1]], 1.)
     else:
         cover.skin(m, lambda u, t: V((u-.5)*w, .05, (t-.5)*h), P.fibre, "reed", (0, -1, 0), wide=w, col=.10)
     g = np.random.default_rng(seed)
@@ -316,11 +316,11 @@ def window(P, w=.95, h=.80, seed=0, glow=True):
     for i in range(1, n):
         x = -w/2+w*i/n+g.uniform(-.012, .012)
         z = h/2*(1-abs(2*x/w)**3.2)**.31
-        works._cane(m, P.fibre, V(x, .015, -z), V(x+g.uniform(-.02, .02), .015, z), .014, P.age(.1)*.8, (g.random(), g.uniform(.05, .9)))
+        works._cane(m, P.fibre, V(x, -.006, -z), V(x+g.uniform(-.02, .02), -.006, z), .014, P.age(.1)*.8, (g.random(), g.uniform(.05, .9)))
     for i in range(1, 4):
         z = -h/2+h*i/4
         x = w/2*(1-abs(2*z/h)**3.2)**.31
-        works._cane(m, P.fibre, V(-x, -.008, z), V(x, -.008, z+g.uniform(-.02, .02)), .013, P.age(.1)*.8, (g.random(), g.uniform(.05, .9)))
+        works._cane(m, P.fibre, V(-x, -.026, z), V(x, -.026, z+g.uniform(-.02, .02)), .013, P.age(.1)*.8, (g.random(), g.uniform(.05, .9)))
     return m
 
 
@@ -816,7 +816,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     for i, (a, z) in enumerate(windows):
         t = T.height(z)
         a = snap(a, d0, bays)
-        set_in(m, window(P, .80 if r < 2 else .95, .72, seed=seed+i), T.at(a, t, -.10), -T.out(a, t))
+        set_in(m, window(P, .80 if r < 2 else .95, .72, seed=seed+i), T.at(a, t, -.13), -T.out(a, t))
     if hole:
         c = T.at(0, cut)*V(0, 0, 1)-Z*.10
         cover.bundle(m, [c+spin(a)*.40 for a in np.linspace(0, TAU, 13)], .07, P.fibre, tie=.4, sides=6, col=P.age(.6))

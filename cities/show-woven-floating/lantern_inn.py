@@ -54,7 +54,7 @@ def build():
     sc.put("CabinBed", F.berth(P, 1.9, .80, .26, 4)[0], c+spin(ca) @ np.array([.15, .72, RAFT]), ca, "the pilot's bed")
     sc.put("CabinMast", cabin_mast(P), c+spin(ca) @ np.array([2.9, 0, RAFT]), ca, "a mast with a sail of matting, furled")
     sc.put("BoatPlank", works.boat(4.6, 1.3, .55, P.wood, "lapped", P.fibre, seed=4), (3.4, -10.0, 0), .5, "a plank boat with its oars")
-    sc.put("BoatReed", A.boat(THREE, 5.4, 1.2, 2), (-3.4, -13.2, 0), 1.45, "a reed boat, come down with rice")
+    sc.put("BoatNew", A.boat(THREE, 5.4, 1.2, 2), (-3.4, -13.2, 0), 1.45, "a reed boat, come down with rice")
     # ---- on the raft and the landing
     sc.put("ScreenHeron", figure_screen(P), (4.7, -4.6, RAFT), .8, "a spare panel of the lantern in its frame")
     sc.put("BenchRaft", F.bench(P, 1.8, .46, .40, 3)[0], (-3.0, -5.7, RAFT), -.45, "a bench of bundled cane")
@@ -89,10 +89,6 @@ def build():
             n += 1
     for i, (x, y, kind, tall) in enumerate(((-13, -24, "leafy", 1.6), (14, -25, "leafy", 1.8), (-9.4, -26.4, "tree", 8.5), (16.5, -29, "tree", 9.5), (-19, -29, "tree", 7.5), (8.8, -26.5, "shrub", 1.7), (2.6, -28, "fern", .9), (-3.6, -27, "fern", 1.0))):
         sc.plants.append(dict(id=f"bank{i}", kind=kind, at=[x, y, g_(sc, x, y)], tall=tall, turn=float(i)))
-    for i in range(12):
-        a, r = g.uniform(0, TAU), g.uniform(9, 20)
-        if r*math.sin(a) > -8:
-            sc.plants.append(dict(id=f"lily{i}", kind="lily", at=[r*math.cos(a), r*math.sin(a), .01], tall=.25, turn=0.))
     sc.rooms = [lantern_room(), hull_store()]
     y = Yard("TradeBank", "The trader's bank", (6.6, -20.4, float(q[2])+.0), (3.6, 2.0), "market", "store", "a trader sells picks, rope and lamp oil, and buys what should not be seen", "the bank's trader", (1.6, -21.0))
     y.top("counter", q, TAU/2+.15, [2.1, .52, .7], .90)

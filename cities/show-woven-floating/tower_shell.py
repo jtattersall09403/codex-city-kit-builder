@@ -82,8 +82,8 @@ def build():
     sc.put("BedLong", A.bed(P, 5.0, 2.0, 2), (-9.0, -9.6, 0), .25, "a garden afloat: lake mud in a frame of reed")
     for r in A.rows(5.0, 2.0, (-9.0, -9.6, 0), .25, "rice", 1, gap=.42, z=.16):
         sc.plants.append(dict(id=r["id"], kind="rice", at=r["at"], tall=max(.5, r["high"]), turn=r["turn"]))
-    sc.put("BoatReed", A.boat(P, 5.4, 1.2, 2), (-1.2, -6.6, 0), .5, "a boat of bundled reed")
-    sc.put("BoatReed", None, (8.4, 1.6, 0), 1.2)
+    sc.put("BoatNew", A.boat(P, 5.4, 1.2, 2), (-1.2, -6.6, 0), .5, "a boat of bundled reed")
+    sc.put("BoatNew", None, (8.4, 1.6, 0), 1.2)
     sc.put("ClamNet", A.hung_net(P, .9, 3, "shell"), d+[2.2, -3.4, .2], 0., "clams kept wet in a net")
     for i, (x, y, tx, ty) in enumerate(((1.6, -4.6, -1.0, -.8), (9.6, -.8, -.5, 1.0), (15.2, 1.0, -.4, .9))):
         sc.put(f"Moor{i}", A.moor(P, 2.9, 1.3, 40+i, to=(tx, ty, .42)), (x, y, 0), 0., "a mooring stake and its line")
