@@ -428,7 +428,48 @@ def _seat_green(m, r, z, span, aisle, g):
 def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", seed=0, aisle=False):
     """A wedge of curved seats, 15 degrees about the +x axis, rising outward from the stage at z = 0. state: whole, worn, broken. aisle: a stair of half steps up its middle."""
     m, g = Mesh(), rng(f"seats{state}{seed}{aisle}")
+    # Cut each row to its own stagger. The two rims share a bearing line,
+    # but the projecting bead is scalloped and chipped at every bed joint.
     damp = rng(f"seat-green{state}{seed}{aisle}")
+
+    def stones(lo, hi, row, r, z, out):
+        length = (hi-lo)*r
+        count = max(1, round(length/damp.uniform(1.04,1.64)))
+        cuts = list(np.linspace(lo,hi,count+1))
+        for j in range(1,count):
+            cuts[j] += damp.uniform(-.19,.19)*(hi-lo)/count
+        for j,(left,right) in enumerate(zip(cuts,cuts[1:])):
+            size = (right-left)*r
+            t = np.array([0.,.018,.059,.49,.946,.983,1.])
+            t[1:-1] += damp.uniform(-1,1,5)*[.007,.017,.20,.018,.007]
+            theta = left+(right-left)*t
+            inset = np.array([1.,.35,.08,0.,.08,.35,1.])
+            breakage = inset*damp.uniform(.027,.087)
+            breakage[damp.integers(1,6)] += damp.uniform(.025,.103)
+            spall = breakage + damp.uniform(0.,.016,len(t))
+            thread = np.sin(2.5*t+row*.9+seed)
+            wet = np.clip(.48*inset+.21*thread+.23+damp.uniform(-.23,.28,len(t)),0.,1.)
+            # Head of the lip, chamfer, worn seat and sloping drainage channel.
+            radii = np.array([.067,.05,-.020+out,-.029+out,.008+out,.079,.53*deep,deep+.077])
+            heights = np.array([-.16,.62,.747,.915,.991,1.,.979,.911])*rise
+            dist = r+radii[:,None]+spall[None]*np.array([0.,.24,.72,.83,1.,.56,0.,0.])[:,None]
+            level = z+heights[:,None]-spall[None]*np.array([0.,0.,.39,.78,.73,.51,.24,0.])[:,None]
+            # Shared ends converge at the mortar rather than exposing a cut through the row.
+            dist[:,[0,-1]] = r+np.array([.067,.10,.103,.098,.105,.135,.53*deep,deep+.077])[:,None]
+            level[:,[0,-1]] = z+heights[:,None]-np.array([0.,0.,.045,.075,.079,.073,.054,.018])[:,None]
+            P = np.stack((dist*np.cos(theta),dist*np.sin(theta),level),axis=-1)
+            wetness = wet[None,:,None]*np.array([1.1,.95,.71,.92,.73,.64,.83,1.])[:,None,None]
+            c = np.maximum(.074,1.-wetness*np.array([.88,.81,.98]))
+            c *= np.array([.37,.82,.63,.86,.96,1.,.72,.28])[:,None,None]
+            c[:,[0,-1]] *= .34
+            for mat,start,stop in ((TRIM,0,2),(WHITE,1,7),(PAVE,6,8)):
+                u = t*size/4+damp.random()
+                if start==0:
+                    v = band("knots") if row%3==0 else (.01,.09)
+                else:
+                    v = np.cumsum(np.hypot(np.diff(radii),np.diff(heights)))[start-1:stop-1]/4+damp.uniform(.1,.75)
+                uv = np.stack(np.meshgrid(u,v),axis=2)
+                m.grid(mat,P[start:stop],uv,c[start:stop],True,back=True)
     a0, a1 = -span/2, span/2
     n = 3
     for i in range(rows):
@@ -446,13 +487,7 @@ def seats(rows=10, r0=7.5, deep=.80, rise=.42, span=math.pi/12, state="whole", s
                 q = (b0+b1)/2
                 block(m, (math.cos(q)*(r+.3), math.sin(q)*(r+.3), z+.05), g, .42)
                 continue
-            ringband(m, TRIM, r+.07, z, r+.05, z+rise*.62, b0, b1, k, band("knots") if i % 3 == 0 else (.01, .09), [.5, .74])
-            ringband(m, TRIM, r+.05, z+rise*.62, r-.02+o, z+rise*.80, b0, b1, k, (.02, .05), .62)
-            ringband(m, WHITE, r-.02+o, z+rise*.80, r+o, z+rise, b0, b1, k, None, .95)
-            ringband(m, WHITE, r+o, z+rise, r+deep*.52, z+rise-.012*(state != "whole"), b0, b1, k, None, 1.)
-            ringband(m, PAVE, r+deep*.52, z+rise-.012*(state != "whole"), r+deep+.08, z+rise-.02, b0, b1, k, None, [.9, .62])
-        if not lost and state != "whole" and damp.random() < .76:
-            _seat_green(m, r+o, z, span, aisle, damp)
+            stones(b0,b1,i,r,z,o)
         q = 0.
         m.solid(((r+deep/2)*math.cos(q), 0, z+rise/2-.3), (deep+.10, 2*(r+deep)*math.tan(span/2), rise+.6))
         if aisle:
@@ -554,41 +589,113 @@ def _rib(m, points, normal, width, proud, stone=False):
         m.grid(mat, P[:, pair], UV[:, pair], tone[:, pair])
 
 
-def _petals(m, radius):
-    """Three courses of ten scallops. Each tip touches the notch between two larger petals."""
-    for tier, (lo, hi) in enumerate(((.265, .416), (.416, .622), (.622, .90))):
-        for j in range(10):
-            a = math.tau*(j+.5*(tier % 2))/10.
-            t = np.linspace(-1., 1., 9)
-            # A half ellipse, eased away from the adjoining scallops at the spring.
-            angle = a+math.pi/10*np.sin(t*1.30)/math.sin(1.30)
-            r = radius*(lo+(hi-lo)*np.cos(math.pi/2*t))
-            _rib(m, np.column_stack([r*np.cos(angle), r*np.sin(angle), t*0.]),
-                 (0., 0., 1.), .078, .010)
+def _petals(m, radius, count=9, metal=BRONZE):
+    """Three courses of shallow rounded lobes. Each bears two on the next course."""
+    half = math.pi/count
+    g = rng("wire")
+    for tier, (lo, hi) in enumerate(((.271, .421), (.421, .64), (.64, .916))):
+        # Cut only the crown of the ellipse. The feet meet the prior scallop on the tangent.
+        foot = radius*lo*math.cos(half)
+        centre = foot-.38*(radius*hi-foot)
+        arc_end = math.acos((foot-centre)/(radius*hi-centre))
+        t = np.linspace(-arc_end, arc_end, 17)
+        x = centre+(radius*hi-centre)*np.cos(t)
+        y = radius*lo*math.sin(half)*np.sin(t)/math.sin(arc_end)
+        for j in range(count):
+            a = (2*j+tier % 2)*half
+            c, s = math.cos(a), math.sin(a)
+            spine = np.column_stack((x*c-y*s, y*c+x*s, t*0.))
+            across = unit(np.cross(np.gradient(spine, axis=0), (0., 0., 1.)))
+            # A gilt crest over a bronze bed, chased dark to either side.
+            width = radius*.0062*g.uniform(.9, 1.08, len(t))
+            width[[0, -1]] *= .4
+            profile = across[:, None]*width[:, None, None]*np.array([-1., -.64, .64, 1.])[None, :, None]
+            P = spine[:, None]+profile
+            P[..., 2] = np.array([.002, .010, .008, .002])-.00065*tier
+            length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(spine, axis=0), axis=1))]
+            patina = g.uniform(.42, 1.04, (len(t), 1, 1))
+            for k in range(3):
+                stock, row = (SILVER, "worn") if k == 1 else (metal, "bar")
+                uv = np.stack(np.broadcast_arrays(length[:, None]*2, stock.v(row, [0., 1.])), -1)
+                tone = patina*np.array([[(1.55, .91, .34), (1.16, .63, .18)]]) if k == 1 else (.65, .67, .47)
+                m.grid(stock.mat, P[:, k:k+2], uv, tone)
 
 
-def disc(r=7.5, n=48, mark=True):
-    """A round paved stage with a ring of script and the well at its middle."""
+def _wash(m, stone, r, n, g):
+    """Lichen on the shaded edge, pale worn laps where dancers paced the ring."""
+    radii = r*np.array([.93, .915, .884, .84, .78, .71, .6, .5, .435, .33, .27, .21, .17])
+    p = np.stack([arc(d, 0, math.tau, n) for d in radii])
+    a = np.linspace(0, math.tau, n+1)[None, :]
+    edge = np.array([1., .92, .82, .66, .49, .26, .12, .04, .02, .08, .24, .46, .72])[:, None]
+    stain = edge*(.61+.32*np.sin(a*3)+.24*np.cos(a*5.0))+g.uniform(-.2, .2, p.shape[:2])
+    stain[:, -1] = stain[:, 0]
+    colour = (.93, .86, .76)-np.clip(stain, 0., 1.)[..., None]*(.72, .53, .64)
+    P = np.concatenate([p, 0*p[..., :1]], -1)
+    m.grid(stone, P, p/TILE[stone], colour)
+
+
+def _fissures(m, stone, r, g):
+    """Branching fractures with a flaked lip, most often where seat water pools."""
+    for i in range(11):
+        angle = g.uniform(0, math.tau)
+        X = np.array([math.cos(angle), math.sin(angle), 0.])
+        Y = np.array([-X[1], X[0], 0.])
+        start = X*r*.986
+        for j in range(2):
+            t = np.linspace(0, 1, 9 if j == 0 else 5)
+            run = X*r*g.uniform(.14, .37) if j == 0 else (Y*(-1)**i+.41*X)*r*.102
+            side = unit(np.cross((0, 0, 1.), run))
+            P = start-run*t[:, None]+side*(g.uniform(-.11, .11, len(t))*np.sin(t*math.pi))[:, None]
+            w = g.uniform(.008, .051, len(t))*(1.-.94*t)
+            pts = P[:, None]+side*w[:, None, None]*np.array([-1., .18, 1.])[None, :, None]
+            pts[..., 2] = [.001, .0028, .001]
+            tone = np.broadcast_to([.38, .055, .85], pts.shape[:2])
+            m.grid(stone, pts, pts[..., :2]/TILE[stone], tone, False)
+            if j == 0:
+                start = P[g.integers(2, 7)]
+
+
+def disc(r=7.5, n=48, mark=True, moss=True, stone=WHITE, metal=BRONZE):
+    """The singers' stage. Engraved borders enclose a single veined bed of marble."""
     m = Mesh()
-    k = TILE[PAVE]
+    g = rng("quill")
     rings = [(r, 0., None, PAVE)]
     if mark:
-        rings = [(r, r-.55, band("script"), TRIM), (r-.55, 1.3, None, PAVE),
-                 (1.3, 0., band("wells"), TRIM)]
+        _wash(m, stone, r, n, g)
+        rings = [(r, r*.93, band("script"), TRIM), (r*.17, 0., band("wells"), TRIM)]
     for r0, r1, row, mat in rings:
         a, b = arc(r0, 0, math.tau, n), arc(r1, 0, math.tau, n)
         P = np.stack([np.column_stack((a, 0*a[:, 0])), np.column_stack((b, 0*b[:, 0]))])
         s = np.linspace(0, max(1, round(math.tau*r0/4)), n+1)
-        uv = np.stack([np.stack([s, 0*s+row[0]], -1), np.stack([s, 0*s+row[1]], -1)]) if row else P[..., :2]/k
-        m.grid(mat, P, uv, .95, False)
-        if m.parts[mat][-1][3][..., 2].mean() < 0:
-            m.parts[mat].pop()
-            m.grid(mat, P, uv, .95, False, back=True)
+        uv = np.stack([np.stack([s, 0*s+row[0]], -1), np.stack([s, 0*s+row[1]], -1)]) if row else P[..., :2]/TILE[mat]
+        tone = (.65, .61, .48) if mark else .95
+        m.grid(mat, P, uv, tone, False)
     if mark:
-        _petals(m, r)
-        for radius in (1.32, r-.55):
-            ringband(m, BRONZE.mat, radius-.036, .003, radius+.036, .003, 0., math.tau,
-                     n, BRONZE.v("strap", [0., 1.]))
+        _petals(m, r, metal=metal)
+        for fraction, width in ((.115, .016), (.17, .026), (.214, .023), (.255, .028),
+                                (.27, .011), (.93, .029), (.968, .013)):
+            radius = r*fraction
+            ringband(m, metal.mat, radius-width, .004, radius+width, .004, 0., math.tau,
+                     n, metal.v("worn", [0., 1.]), 1.3)
+    if mark and moss:
+        from lite import cliff
+        _fissures(m, stone, r, g)
+        cover = bays.m_cover(m)
+        # Root each tuft against a seam. Scatter smaller offsets near larger gatherings.
+        for i in range(34):
+            a = g.uniform(0, math.tau)
+            d = g.uniform(1., 1.23) if i < 10 else r*g.uniform(.85, .97)
+            for j in range(4):
+                angle = a+g.uniform(-.16, .16)/d
+                X = np.array([math.cos(angle), math.sin(angle), 0.])
+                Y = np.array([-X[1], X[0], 0.])
+                edge = max(.93, d+g.uniform(-.12, .10))*X+(0, 0, g.uniform(.009, .016))
+                w = g.uniform(.042, .19)*Y
+                long = g.uniform(.065, .31)
+                top = edge+long*X+g.uniform(-.84, .84)*w
+                top[2] += g.uniform(.04, .154) if j == 0 else .007
+                cliff.card(cover, top-w, top+w, edge-top, ("fern2", "end", "weed", "fern")[j],
+                           col=g.uniform(.68, 1.16), N=(0, 0, 1))
     for i in range(6):
         m.solid((0, 0, -.25), (2*r*math.cos(math.pi/12), 2*r*math.sin(math.pi/12), .5), i*math.pi/6)
     return m
@@ -641,7 +748,7 @@ SIDES_OF = {8: 3.6213, 12: 5.5981}                          # a ring of 3 m bays
 
 
 def round_floor(n=12, mat=PAVE, mark=True, z=0.):
-    m = disc(SIDES_OF[n]/math.cos(math.pi/n)+.02, 24, mark)
+    m = disc(SIDES_OF[n]/math.cos(math.pi/n)+.02, 24, mark, moss=False)
     return m
 
 
@@ -787,16 +894,16 @@ def keystone(live=True, oval=False, chip=0):
         # Two half rings with their scarf joints on the vertical centre line.
         for q in (-1, 1):
             path = [(q*.57*math.sin(a), 0, 1.99-.88*math.cos(a)) for a in np.linspace(0, math.pi, 18)]
-            craft.bent(m, path, .072, .105, BRONZE, "strap", up=(0, 1, 0), arris=.012)
+            craft.bent(m, path, .053, .077, BRONZE, "strap", up=(0, 1, 0), arris=.012)
             lip = [(.963*x, .054*q, 1.99+.974*(z-1.99)) for x, _, z in path]
             craft.bent(m, lip, .015, .012, SILVER, "worn", up=(0, 1, 0), arris=.002)
-        craft.member(m, (0, 0, 2.39), (0, 0, 2.88), .032, .032, BRONZE, "bar", up=(0,1,0), arris=.004)
+        craft.member(m, (0, 0, 2.39), (0, 0, 2.88), .017, .017, BRONZE, "bar", up=(0,1,0), arris=.004)
         for z in (2.46, 2.68, 2.81):
             craft.member(m, (0, 0, z), (0, 0, z+.043), .069, .069, SILVER, "bar", up=(0,1,0), arris=.006)
         # Each broken shard ends on its own oblique fracture plane.
         n = 7
         angles = np.arange(n)*math.tau/n+.39*chip
-        radius = .205 if live else .134
+        radius = .235 if live else .089
         waist = np.stack([radius*np.cos(angles), radius*np.sin(angles), 1.98+.045*np.sin(angles)], 1)
         end = (0, 0, 1.40) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
         for i, point in enumerate(waist):

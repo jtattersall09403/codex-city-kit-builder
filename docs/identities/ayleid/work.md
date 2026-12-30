@@ -92,3 +92,17 @@ Merged main. The central checker now accepts measured items, hanging harvests an
 * The new shelf end brings the total to 530 models and 534 exterior placements. The six rooms still place 2,501 references. There are 2,862 solids, 59 distant versions and 40 maps. The most expensive sampled exterior view uses 65,504 triangles and 24 joined draws. Checked the new counts against all model paths, placements, map sizes and paired doors.
 * The reading room and tunnels passed with 4 and 41 pieces. The twelve spaces have 65 groups and 176 loose items. Checked all 30 pickup pictures against those spaces. The 50 focused tests and two subtests passed, including the open shelf, the three finds, the steep cut, the built berth and the explorer.
 * The four page scenes packed without faults. The browser walked ten door directions and drew 32 pictures. Inspected all eight pictures per scene. The stage flower runs between its patches of crystal. The bath ledge and hook stand clear of the pool. Gemin has a deliberately dark entrance with paired guides and a lit visitor inside. The house has a meal on the table and storage around the kitchen window. These are local previews. The public pictures remain our own work.
+
+## Reopened under the new orders
+
+The previous pass counted my own comparisons. The lead rejected all twelve. Keep the original cameras for comparison, render at 2560 and give the verdicts to independent readers using closeup.py. Start with the stage and the keystone hall. Use the explorer from main in full where the branches diverged. The revised Gandranen requires a stone slope and stone vaults, new studies and chosen titles. Until all checks and independent readings pass the earlier handover is superseded.
+
+### First close readings, 30 December
+
+Both readers found every square short. On the stage I kept the ten bays and the fallen gate. Rolled reveals, a bronze sapling per bay, a glazed fork over each pier and an apron under the gates give the wall a deep edge. The paving is a single bed cut into three rings of scallops. The cut ends of the seating now catch broken crowns with runners, litter and ferns. Keep the two aisles clear.
+
+In the hall the spent stones hid the live pendant in projection. I shifted the live one across the aisle at the far end and moved its light with it. The tall figures have their own deep recesses. Glass, bronze and a screw press tie them to the work of hanging the captive stones. I lowered the vault springing to the heads of the niches, added a carved fan between bays and closed the entrance bay with flower coffers.
+
+The review renderer uses the kit meshes, UVs, maps, lamps and cameras. I chose Embree because a single 2560-wide Blender baseline took nearly eight minutes. It approximates bounce light and water. Hard point shadows avoid the salt-and-pepper noise on the faces. This changes no exported model. No idle polling for lead messages. This session has no GitHub event subscription capable of waking it.
+
+Second reading still short across both grids. This checkpoint is a work in progress. The first export closed enough backs to take both statues over budget. Thinned the hidden hood returns. Walk probes found tall turf at the quill socket and a collision at the bright pendant. Move the last stone beyond the walking line, retest the approach and keep the quill turf low.

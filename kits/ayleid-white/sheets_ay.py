@@ -13,6 +13,36 @@ WALL = masonry.Stone(base=(206, 210, 206), pale=(236, 238, 234), joint=(128, 134
                      proud=.003, corner=.018, crooked=.003, chips=.55, pits=.35, tool="none", vary=.45, moss=.16, mosscolour=(86, 104, 70), runs=.55, stain=.55, wet=.15, shine=.24, seed=41)
 
 
+def marble(n=2048, seed=41):
+    """Continuous shell limestone with branching mineral seams and ochre washed into pores."""
+    def grain(i,lo,hi,b=1.45,stretch=1.):
+        return field.noise(seed+i,lo,hi,b,stretch,(n,n))
+    bed=grain(0,2,96,1.65,1.8)
+    wash=grain(1,1,60,1.42,.45)
+    dust=grain(2,64,n//2,.82)
+    fossil=grain(3,8,430,1.22)
+    cut=bed+.125*fossil+.018*dust
+    vein=np.exp(-abs(cut)*19)+.4*np.exp(-abs(cut+.18)*36)
+    pore=field.ease(dust+.45*fossil,2.0,3.35)
+    ochre=field.ease(wash+.3*bed,.82,2.7)
+    tint=np.array([.83,.775,.665],"f4")
+    c=(1.+.035*bed+.027*fossil+.023*dust-.185*vein-.23*pore)[...,None]*tint
+    c-=ochre[...,None]*np.array([.09,.135,.16],"f4")
+    h=.0013*bed+.00035*fossil-.00065*vein-.0022*pore+.00009*dust
+    shine=(.39-.18*ochre-.12*pore).astype("f4")
+    # Flood-line minerals settle in the porous bands. Interrupted hairline
+    # cracks catch dark sediment where they cut through a hard white vein.
+    stain=grain(4,3,240,1.16,2.35)
+    lime=grain(5,15,820,1.02)
+    rust=field.ease(.69*stain+.38*wash+.37*fossil+.24*lime,.47,1.85)
+    craze=np.exp(-abs(.36*bed+.51*wash+.03*lime)*56)*field.ease(stain,-.68,.41)
+    c*=np.clip(1+.071*lime+.073*fossil-.31*vein-.67*craze,.19,1.34)[...,None]
+    c-=rust[...,None]*np.array([.282,.254,.236],"f4")
+    h+=.00023*lime-.00185*rust-.0024*craze
+    shine+=.16*rust-.21*craze
+    return c.clip(.03,.99),h,shine.clip(.05,.87),4.
+
+
 def carved(n=2048, seed=44):
     """The carved bands, 4 m along: wells within wells, flutes, a script for the fingers, knots of water, a moulding, a plain dressed strip."""
     S = 2
@@ -92,11 +122,11 @@ def carved(n=2048, seed=44):
     y0, y1 = [int(v) for v in row(3.5, .5)]
     A[y0:y1] = 140
     H = field.blur(A, 1.6)/255*.075
-    C, h, s, _ = masonry.stone(masonry.of(WALL, high=(.98, 1.02), long=(1.6, 2.6), moss=.10, runs=.35, gap=.005, seed=46), n)
+    C, h, s, _ = marble(n,46)
     dip = np.clip(-field.cavity(H, 9), 0, 1.6)
     C = C*(1-.42*np.clip(dip, 0, 1))[..., None]*(.86+.9*(H-.03).clip(-.02, .03)/.075)[..., None]
     c, h, s = field.develop(C.clip(0, 1).astype("f4"), (H*.55+h*.35).astype("f4"), s, 4., "stone", .8)
-    return whitened((c, h, s, 4.), .62, .72)
+    return whitened((c, h, s, 4.), .72, .63,(1.05,1.,.91))
 
 
 def crystal(n=512, seed=9):
@@ -205,8 +235,8 @@ def whitened(t, level=.62, hold=.56, tint=(1.0, 1.0, .985)):
 
 
 ALL = dict(
-    AyWhite=lambda: whitened(masonry.stone(WALL)),
-    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.010, chips=.6, seed=43)), .46, .66),
+    AyWhite=lambda: plain(marble()),
+    AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.5, moss=.24, wet=.35, runs=0., gap=.004, chips=.36, seed=43)), .55, .56,(1.08,1.,.90)),
     AyTrim=carved, AyWelk=crystal, AyFox=fungus, AyBook=books, land=land,
     AyMetal=lambda: plain(metal.pair(metal.of(metal.BRONZE, green=.55, greencolour=(96, 140, 126)), metal.Metal(base=(150, 154, 160), bright=(214, 218, 224), skin=(84, 88, 96), blows=0., dents=.2, chased=.4, pits=.2, rub=.4, gloss=1.))),
     AyDark=lambda: plain(cliff.face(cliff.Face(ramp=((.028, .032, .036), (.105, .112, .118), (.235, .240, .236)), beds=3, bed=.25, runs=.25, run=(.03, .035, .04), shine=.30, contrast=.42, deep=.018, seed=12))),

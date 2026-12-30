@@ -39,7 +39,7 @@ def write():
                 views.append(v)
         # The owner’s gallery shows the first eight. Keep the longer walks
         # available in the explorer and show their destinations on the page.
-        extra = {"gemin":{"the way out","the low hum"}, "theatre":{"from behind"},
+        extra = {"gemin":{"the way out","the low hum"}, "theatre":{"from behind","before the witnesses"},
                  "bath":{"under the hood","at the altar"}, "arches":{"the stair","the beds to let"}}
         if name == "arches":
             views = [v for v in views if v["name"] != "from the stair"]

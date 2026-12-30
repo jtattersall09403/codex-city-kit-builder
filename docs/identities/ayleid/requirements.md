@@ -26,7 +26,7 @@
 | 18 | Plinth with a pair of silver rods | Ara (1), statue stands: Lor Day (2) | the dead are the game's skeletons, posed there | | yes |
 | 19 | Ward-stake, carved and blank | Ara Van (2) | held grave-stakes are for graves of the household | `wood.timber` | yes |
 | 20 | Half dome, split | Gan (1), domes: Jox Lor (2) | | | yes |
-| 21 | Slope and tunnels of pressed books, bent and forked | Gan (1) | held books lie loose on it | no library sheet has books | yes |
+| 21 | Fallen rib slope, vaulted shelf aisles, turn, fork, collapsed bay | Gan (1) | at least 24 volumes chosen by title from books.jsonl | stone vaults and book fittings kept separate | yes |
 | 22 | Silt in slopes, to the pillar tops | Whi Van Anu (3) | | `plaster.plaster`, mud | yes |
 | 23 | Half-cut hall: rough rock with the stone begun | Gan Whi (2) | | `cliff.face` | yes |
 | 24 | Orma vaults: rounded cut rock, groove, bench, listening holes | Gem (1), its people's whole kit | | `cliff.face` | yes |
@@ -51,7 +51,7 @@ Twenty-eight parts are this kit's; the last four belong to a place or to another
 | Workroom | Ara Lor Whi | a lord once; relic-hunters sleep there |
 | Bath hall with a dry ledge | Van Anu | slaughterfish; a swimmer |
 | Theatre | Lor Day | lamias; a dreaming cutter |
-| Library and book tunnel | Gan | scholars, centipedes |
+| Two galleries and three descending stack levels | Gan | scholars, centipedes |
 | Store hall | Sha Sto | relic-hunters |
 | Round room | Jox Sto | robbers |
 | Orma way, sleeping vault, listening room, cistern | Gem | centipedes that hunt by sound |
@@ -59,7 +59,7 @@ Twenty-eight parts are this kit's; the last four belong to a place or to another
 
 ## Fit and furnishing by demand
 
-The numbered lines above govern coverage. The following schedule expands the same needs into fittings and joint details. The codes F01–F30 are for lookup only. The departing builder already supplied a pressed-book skin, so the tunnels count in line 21. The exact spread of the slope belongs to Gandranen.
+The numbered lines above govern coverage. The following schedule expands the same needs into fittings and joint details. The codes F01–F30 are for lookup only. Line 21 covers the stone aisles and fittings. Bindings and scrolls occur only in shelves and heaps. The exact spread of the slope belongs to Gandranen.
 The eleven records in places.md govern the white work. The identity headings also assign us Gemin (wild-deep/places.md), Umpholo and Gul-Tej (stilt-reed/places.md) and Hixinoag (woven-floating/places.md). Count each once. Gideon already stands. Nenria and Twyllbek have no separate specification here, so get the common stock without inflating demand. Names below abbreviate White-Tooth Mound, Vanua Nen, Shard Hills, Daystone Cut and Gul-Tej to Tooth, Vanua, Shard, Daystone and Gul.
 Counts include implied uses such as a return at a drowned landing. Held references are by measurement only. A single customer still gets a kit part if the form can serve another location.
 
@@ -109,7 +109,7 @@ Reserve 1.80 × 0.50 m for a laid Valenwood.esp 0C4FF4 bow (1.66 × 0.31 m), 0.4
 
 ## Left for the place
 
-Gandranen's pressed-book hillside contours require that library's own accumulation. Leave its precise split, throne (00C36C) and excavation face there. Leave individual posed captives, the singular rewards and enchantments, the seven specific tower layouts, the waterfall, living trees, the quarry crane, the singers' cave, individual grave or ward carvings and inscription text for their places. Other lanes build the clay pit, kiln and rope bridge, fieldstone town, reed houses, raft, bamboo canopy, pens and caves. Supply their contacts. No puzzle machinery, actors or quest logic.
+Gandranen's slope collects the broken ribs and masonry of the missing half of its dome. Leave its precise split, throne (00C36C) and excavation face there. Leave individual posed captives, the singular rewards and enchantments, the seven specific tower layouts, the waterfall, living trees, the quarry crane, the singers' cave, individual grave or ward carvings and inscription text for their places. Other lanes build the clay pit, kiln and rope bridge, fieldstone town, reed houses, raft, bamboo canopy, pens and caves. Supply their contacts. No puzzle machinery, actors or quest logic.
 
 ## Assembly plan
 
@@ -123,7 +123,7 @@ Metres, +Z up. Face +Y into the room, turn anticlockwise in radians. Centre bays
 |Joxhi|Stack dry drums vertically and alternate the stair landing.|
 |Anutasil|Repeat three arch saddles in a line and break the roof of a submerged hall at the end.|
 |Vanua Nen|Close a ring with a west altar and string four drowned chambers from one side.|
-|Gandranen|Break the dome into a fan, heap the open side and branch a hollow through the heap.|
+|Gandranen|Split the ribbed dome above two galleries. Step down three levels of vaulted shelves for books, scrolls and clay tablets before the tomb.|
 |Gemin|Pinch the mouth between slabs, turn a rounded gallery around a listening hollow and step down to water.|
 
 The six inherited layouts are the plan. Theatre tests 12–14, sculptor tests 10 and 18, bath tests 16, library tests 20–21, Gemin tests 24–26 and arches tests 27. Removing any one loses a distinctive use or an entire people. The union of covers in scenes.json targets 28/28, with 24 required to reach 85%. The four review walks are theatre, bath, Gemin and arches. The other two prove the narrow shaft and a room cut through books. See the proof table below for the built examples.

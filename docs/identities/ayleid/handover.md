@@ -1,5 +1,7 @@
 # Ayleid kit · PR 26
 
+> Reopened for the owner’s close readings. The counts and release below describe the previous submission. See work.md and the independent verdicts under studies/close.
+
 The working branch is `kits/id-ayleid`. The lead merges it. See [requirements](requirements.md) for the demand schedule, [USE](../../../kits/ayleid-white/USE.md) for joints and borrowers, and [work](work.md) for the decisions and the study comparisons.
 
 ## Rebuild
