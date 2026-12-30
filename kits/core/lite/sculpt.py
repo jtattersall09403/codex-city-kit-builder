@@ -193,6 +193,7 @@ def place(M, folder, sheet, name, mat, at=(0, 0, 0), yaw=0., tall=None, wide=1.,
              sheet is a blur on a tree of ten metres"""
     P, N, U = _figure(folder, sheet, name)
     P, N = P.copy(), N.copy()
+    whole = P[..., 2].max()
     if below:
         q = P[..., 2].max(1) < below*P[..., 2].max()
         P, N, U = P[q], N[q], U[q]
@@ -207,7 +208,7 @@ def place(M, folder, sheet, name, mat, at=(0, 0, 0), yaw=0., tall=None, wide=1.,
         q = (1, 1, -1) if lay > 0 else (1, -1, 1)
         P, N = P[..., [0, 2, 1]]*q, N[..., [0, 2, 1]]*q
         P = P-np.array([0, (P[..., 1].min()+P[..., 1].max())/2, P[..., 2].min()])
-    top = P[..., 2].max()
+    top = whole if below else P[..., 2].max()                          # what is cut off keeps the scale of the whole
     z = tall/top if tall else 1.
     S = np.array([z*wide, z*(deep or wide), z])
     a, b = math.cos(yaw), math.sin(yaw)
