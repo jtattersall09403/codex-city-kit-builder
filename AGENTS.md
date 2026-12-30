@@ -26,7 +26,7 @@ A building, a room or an outdoor space is built, furnished, dressed and given it
 
 ## Studies first
 
-Before modelling a place, look in `cities/<place>/concept/` for the owner's own art, then make its few key [studies](docs/studies.md) with Fal and judge each by [what the owner likes](docs/owner-taste.md). The budget is fixed: three tries for each key study, 8 pictures and 0.50 dollars for a place. A study that stays weak is dropped and that part designed from scratch.
+Before modelling a place, look in `cities/<place>/concept/` for the owner's own art, then make its [studies](docs/studies.md) yourself and judge each by [what the owner likes](docs/owner-taste.md): the fewest key views that cover every relevant area, then up to one for each room and each outdoor scene. At most three tries for one study. One that stays weak is dropped and that part designed from scratch.
 
 ## You hand over by yourself
 
