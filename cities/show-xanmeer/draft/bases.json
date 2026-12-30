@@ -2027,19 +2027,6 @@
   ],
   "piece": "leaf"
  },
- "ARGXanLianas174D": {
-  "model": "Argonia\\Xanmeer\\ARGXanLianas174D.nif",
-  "sig": "STAT",
-  "obnd": [
-   3,
-   -18,
-   -93,
-   125,
-   22,
-   22
-  ],
-  "piece": "lianas"
- },
  "ARGXanLianas4099": {
   "model": "Argonia\\Xanmeer\\ARGXanLianas4099.nif",
   "sig": "STAT",
@@ -3606,7 +3593,7 @@
   "obnd": [
    0,
    0,
-   -151,
+   -152,
    513,
    513,
    8

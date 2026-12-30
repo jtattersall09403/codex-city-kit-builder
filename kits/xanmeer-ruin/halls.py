@@ -84,6 +84,9 @@ def shaft_floor(w=4*U, d=4*U, hole=1.7, thick=.55, state='fallen', stair=None, s
         for s in (-1, 1): block(m, (w/2+hole/2-.02, d/2+s*hole*.30, -thick-.42), (.30, .11, thick+.52), None, .012, '', 'XanMetal', .42, R); craft.chain(m, craft.sag((w/2-hole/2-.255, d/2+s*hole*.42, -thick-.20), (w/2+hole/2-.26, d/2+s*hole*.40, -thick-hole+.25), .10), look.BRONZE, 'bar', .10, .014)
     if state == 'hung':
         for s in (-1, 1): block(m, (w/2-hole/2-.245, d/2+s*hole*.42, -thick-.27), (.03, .16, .15), None, .008, '', 'XanMetal', .42, R)      # the plate on the beam that the chain is made fast to
+        for s in (-1, 1):
+            block(m, (w/2+hole/2-.265, d/2+s*hole*.40, -thick-hole+.17), (.07, .17, .17), None, .010, '', 'XanMetal', .42, R)      # and its fellow on the slab
+            for z in (-.38, -.24): block(m, (w/2+hole/2-.18, d/2+s*hole*.30, -thick+z), (.05, .045, .045), None, .012, '', 'XanMetal', .75, R)      # the pins through each strap
         A = rot(0, .10); o = np.array((w/2+hole/2-.12, d/2, -thick-hole+.1)); e = hole-.1; block(m, o, (.24, e, e), A, .05, '', R=R, rough=.14); x0, y0, x1, y1 = look.PANEL['keeper']
         for g, back in ((-1, 0), (1, 1)): q = [o+A @ np.array((g*.128, s*e*.36, e*(.10 if t == 0 else .90))) for s, t in ((1, 0), (-1, 0), (-1, 1), (1, 1))]; uv = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]; m.quad('XanRelief', *(q if not back else [q[1], q[0], q[3], q[2]]), uv, .95)      # a guardian cut on both faces
     if state != 'none':

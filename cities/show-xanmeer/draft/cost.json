@@ -2033,18 +2033,6 @@
 ],
 "radius": 91.4
 },
-"ARGXanLianas174D": {
-"triangles": 340,
-"sheets": [
-"XanRock"
-],
-"middle": [
-64.1,
-1.8,
--35.8
-],
-"radius": 85.4
-},
 "ARGXanLianas4099": {
 "triangles": 210,
 "sheets": [
@@ -3555,7 +3543,7 @@
 "radius": 187.9
 },
 "ARGXanShaftFloor6672": {
-"triangles": 3208,
+"triangles": 3472,
 "sheets": [
 "XanFlag",
 "XanMetal",
