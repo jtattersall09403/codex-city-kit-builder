@@ -47,6 +47,10 @@ cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)
 | ![jetty](images/shared/jetty.jpg) | **jetty**<br>A boarded jetty on piles along any line | `works.jetty([(0, 0), (9, 0)], 2.2, W, S, z=1.1)` | `wood.timber` | about 340 triangles a metre | Fort Thornmoth, river.py |
 | ![ladder](images/shared/ladder.jpg) | **ladder**<br>A ladder of poles or bamboo, its rungs bound | `works.ladder(3., W, S)` | `wood.timber` | 290 to 1,340 triangles | the fort and Tsonac's rooms |
 | ![stairs](images/shared/stairs.jpg) | **stairs**<br>A timber stair with rail and landing, planned with headroom over every tread | `works.stairs(rooms.stairs(lower, upper), W)` | `wood.timber` | 560 to 1,000 triangles | Thorn's rooms |
+| ![shell bank](images/solved/shell.jpg) | **shell bank**<br>A bank or a wall of shell in level beds, white, grey and black: a midden, a pit, a house dug in one | `den_form.Chamber(at, size='den', skin='shell').build(m)` | `wild.shell` | no triangles of its own beyond the wall's | the Lilmothiit den kit |
+| ![glowing mould](images/solved/mould.jpg) | **glowing mould**<br>Clay furred with mould that gives its own light, bald where something rubbed: a flooded hall, a cave | `den_form.Chamber(at, size='hall', skin='mould').build(m)` | `wild.mould` | 1 sheet with its light, no lamp | the Lilmothiit den kit |
+| ![leaf roof](images/solved/leafroof.jpg) | **leaf roof**<br>Big dry leaves laid in one winding course over any dome, tied under a net | `den_turf.leaves(m, hump, seed, low=.33)` | `wild.leaf` | 8 triangles a leaf, about 60 a square metre | the Lilmothiit den kit |
+| ![old bone](images/solved/bone.jpg) | **old bone**<br>Bone out of the ground, yellow and cracked, or tinted black for a beast's plates | `den_wild.backbone(m, run)` | `wild.bone` | 260 triangles a joint with its ribs | the Lilmothiit den kit |
 
 ## Your list
 

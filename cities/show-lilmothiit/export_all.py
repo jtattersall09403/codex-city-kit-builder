@@ -104,9 +104,9 @@ def main(argv=()):
     names = {k: D.LOOKS[k]["sheet"].split("\\")[-1] for k in D.SHEETS}
     for k, q in names.items():                              # the turf's material is called `cover` by the shared code
         if q != k:
-            for e in ("_d", "_n"):
+            for e in ("", "_d", "_n"):
                 if (stage.MAPS/f"{k}{e}.png").exists():
                     shutil.copy(stage.MAPS/f"{k}{e}.png", stage.MAPS/f"{q}{e}.png")
-    want = [q for q in names.values() if not (t/f"{q}.dds").exists() or (t/f"{q}.dds").stat().st_mtime < (stage.MAPS/f"{q}_d.png").stat().st_mtime]
+    want = [q for q in names.values() if not (t/f"{q}.dds").exists() or not (t/f"{q}_n.dds").exists() or (t/f"{q}.dds").stat().st_mtime < (stage.MAPS/f"{q}_d.png").stat().st_mtime]
     if want:
         print(dds.pack(stage.MAPS, t, want, {k: Image.open(stage.MAPS/f"{k}_d.png").width for k in want}, 3))
