@@ -14,3 +14,31 @@ Merge main, then read again in `docs/identities/README.md` the sections named he
 1. **"What a player can take".** What lies loose and looks as if one could take it is an item laid by a `goods` row, never part of a model. Hung herbs, garlic, fish and game are harvested where they hang. Tools, rope and nets that hang may stay part of the room. New items are allowed now and then, with weight and value inside their kin's (`python tools/loose.py like WORD`); a new weapon only on purpose, working as a held one; no armour. Go once through what you have already modelled, put right what lies loose in it, and pass `python tools/loose.py check show-<lane>`.
 2. **"What the study is held against".** The explorer's light, haze, sky and water are not part of the bar and never a reason for `short`. Judge form, detail, depth, material, wear, growth and fullness. Take the verdicts again by that.
 3. **"Water, and anything that moves".** Build only what holds the water, and write each fall, pool or run as a row in `docs/identities/<lane>/water.json`. A lane of its own makes the water and its recipe.
+
+## 30 December, 17:05Z: the verdicts are too kind; what each picture is short of
+
+All 12 rows of `studies.json` say `equal`. Set side by side, none is. The plan of each scene is good. What is short is form, depth and richness; the explorer's light, haze, sky, water, trees and stand-ins are not counted here.
+
+**The builder never gives the verdict.** A fresh reader does, who is shown the pair and asked only: "Which of the two is richer in form, depth, detail, material, wear, growth and things made for the place, and where?" `equal` is written when it cannot say which, or says yours. What the reader said goes in `says`.
+
+**What is wrong in many pictures**
+1. **Ayleid stone is carved, not laid.** Yours is square masonry with one grey print. The studies have pale smooth marble that flows: columns that open into petals, ribs that spring from them and meet in fans, pointed arches with several mouldings, vines and leaves in relief on wall panels, coffers with flowers. Model these; they are the kit. Joints are fine and few.
+2. **Capitals, arches and vaults are blunt.** Every capital is a flower with separate curled petals; every arch has a deep moulded edge that dies into its column.
+3. **Growth and age**: roots over the walls, moss in the carving and on ledges, stains below, broken pieces lying where they fell, in every outdoor scene and wherever a roof is open.
+4. **Colour**: marble is warm white to cream, not blue-grey.
+
+**One by one**
+- `theatre`: the back wall is a run of tall arches with flowing piers and bronze trees in them; seats curve right round; the white feather stands in the middle.
+- `KeystoneHall`: the two hooded women are tall and slender with folds in their robes; yours are squat blocks. The fan vault runs the whole length.
+- `sculptor`: the two horns are one smooth fluted sweep each, with leaves at the foot, not stacked drums.
+- `SculptorsCourt`: flower columns round an open ring with green hanging in; rods on their blocks; the niches with their skeletons.
+- `bath`: leaning columns of different heights, the scaled rim, the carved shell stair, the arcade behind.
+- `BathHalls`: the pierced leaf grille in the roof, carved panels between the columns, the bench and the ledge with its band.
+- `library`: the broken shell open to the front with its ribs, shelves and gallery inside; the skin of the dome carved and split.
+- `BookTunnels`: single thick books with bands and page edges at all angles, and scrolls that are round; yours read as planks.
+- `gemin`: rock in long leaning folds with moss down it, not smooth lumps.
+- `VaultsOfGemin`: a cave worn smooth, round hollows of many sizes, the long bench and rail in one curve; the ridged path. It also has no `fires`, `lights` or `windows` row and is black.
+- `ArchHouse`: fuller: shelves, kitchen beyond, carved band on both arches, stair with posts, cushions, plants.
+- `arches`: carved arch bands and clustered piers, small panes, porch and yard with their things, a stair, the green over it all.
+
+**How to go on.** Merge main (it has the water's page `docs/water.md` for your basins). Take one outside (`theatre`) and one room (`KeystoneHall`) right up to their studies first, find what made the difference, then carry it to the rest. You are finished when a fresh reader calls every pair `equal` and all the checks pass; only then write `Finished: nothing owed`.
