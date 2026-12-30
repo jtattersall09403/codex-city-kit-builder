@@ -448,7 +448,133 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/2-FrontIn",
+   "id": "show-kothringi/FounderHouse/2-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.663,
+    1.302,
+    2.42
+   ],
+   "yaw": 2.034,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/3-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.515,
+    1.382,
+    2.42
+   ],
+   "yaw": 2.3221,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/4-HerbBunch1",
+   "mesh": "ARGKoHerbBunch1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.307,
+    1.496,
+    2.42
+   ],
+   "yaw": 2.9057,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/5-HerbBunch0",
+   "mesh": "ARGKoHerbBunch0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.087,
+    1.616,
+    2.42
+   ],
+   "yaw": 2.1318,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/6-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.893,
+    1.723,
+    2.42
+   ],
+   "yaw": 1.9315,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/7-HerbBunch0",
+   "mesh": "ARGKoHerbBunch0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.91,
+    1.323,
+    2.42
+   ],
+   "yaw": 0.4605,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/8-HerbBunch1",
+   "mesh": "ARGKoHerbBunch1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.112,
+    1.237,
+    2.42
+   ],
+   "yaw": 1.7482,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/9-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.327,
+    1.146,
+    2.42
+   ],
+   "yaw": 2.1812,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/10-HerbBunch2",
+   "mesh": "ARGKoHerbBunch2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.485,
+    1.08,
+    2.42
+   ],
+   "yaw": 0.9117,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/11-FrontIn",
    "mesh": "ARGKoFrontIn",
    "type": "STAT",
    "slot": null,
@@ -462,7 +588,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/3-DoorReedS",
+   "id": "show-kothringi/FounderHouse/12-DoorReedS",
    "mesh": "ARGKoDoorReedS",
    "type": "DOOR",
    "slot": "show-kothringi/seam/house/in",
@@ -476,7 +602,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/4-HearthG",
+   "id": "show-kothringi/FounderHouse/13-HearthG",
    "mesh": "ARGKoHearthG",
    "type": "STAT",
    "slot": null,
@@ -490,7 +616,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/5-PropIn",
+   "id": "show-kothringi/FounderHouse/14-PropIn",
    "mesh": "ARGKoPropIn",
    "type": "STAT",
    "slot": null,
@@ -504,7 +630,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/6-ShelfS2",
+   "id": "show-kothringi/FounderHouse/15-ShelfS2",
    "mesh": "ARGKoShelfS2",
    "type": "STAT",
    "slot": null,
@@ -518,7 +644,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/7-Bunk1",
+   "id": "show-kothringi/FounderHouse/16-Bunk1",
    "mesh": "ARGKoBunk1",
    "type": "STAT",
    "slot": null,
@@ -532,7 +658,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/8-WorkBench",
+   "id": "show-kothringi/FounderHouse/17-WorkBench",
    "mesh": "ARGKoWorkBench",
    "type": "STAT",
    "slot": null,
@@ -546,7 +672,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/9-ChimeFrame",
+   "id": "show-kothringi/FounderHouse/18-ChimeFrame",
    "mesh": "ARGKoChimeFrame",
    "type": "STAT",
    "slot": null,
@@ -560,7 +686,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/10-LampR",
+   "id": "show-kothringi/FounderHouse/19-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,

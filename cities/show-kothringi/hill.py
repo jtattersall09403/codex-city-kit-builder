@@ -21,14 +21,14 @@ R1, R2, RG = 14.6, 26., 34.                        # the upper terrace's edge, t
 DOOR = dict(w=1.05, h=2.1)
 HOUSE = [dict(a=-90, **DOOR), dict(a=-20, w=.42, h=.60, z=1.30), dict(a=200, w=.42, h=.60, z=1.30)]
 HALL = [dict(a=-90, w=2.0, h=3.0), *[dict(a=a, w=.55, h=.9, z=1.9) for a in (-40, 0, 40, 140, 180, 220)], dict(a=90, w=1.7, h=2.6)]
-HGONE = [(1, 359, .70, 1.), (-10, 118, .0, 1.), (118, 175, .34, 1.), (-52, -10, .52, 1.)]
+HGONE = [(0, 360, .70, 1.), (-10, 118, .0, 1.), (118, 175, .34, 1.), (-52, -10, .52, 1.)]
 
 
 def ground(x, y):
     r = np.hypot(x, y)
     a = np.degrees(np.arctan2(y, x))
     n = .10*wave(np.stack([x, y, 0*x], -1), 5., 3)
-    z = np.where(r < R1-.3, TOP, np.where(r < R2-.3, MID, np.interp(r, [R2, RG+1, 52, 70], [LOW, LOW, .55, .5])))
+    z = np.where(r < R1-1.3, TOP, np.where(r < R2-1.3, MID, np.interp(r, [R2, RG+1, 52, 70], [LOW, LOW, .55, .5])))
     z = z+(n+.04*wave(np.stack([x, y, 0*x], -1), 2., 5))*np.clip((r-RG-.5)/2, 0, 1)
     # the banks have slipped where a wall has fallen
     slip = np.clip(1-np.abs((a-150+180) % 360-180)/12, 0, 1)
@@ -73,20 +73,18 @@ def drum_floor(r=7.45):
 def models():
     for i, (gone, top) in enumerate((((( 0, 160, .0, 1.), (160, 250, .45, 1.)), (2.7, .5, 10, 120)), (((-60, 200, .0, 1.), (200, 300, .30, 1.)), (2.7, .3, 60, 190)), (((0, 360, .0, 1.),), (2.7, .8, 100, 260)))):
         def ruin(gone=gone, top=top, i=i):
-            m = K.drum(3.3, 2.7, holes=HOUSE, top=K.broken(i+3, *top), seed=i+20, moss=.42)
+            m = K.drum(3.3, 2.7, holes=HOUSE, top=K.broken(i+3, *top), seed=i+20, moss=.42, glass=[(-131, -106, 1.2, 2.0, 18, i)])
             if i < 2:
                 m.add(K.dome(4.3, 2.62, 3.0, gone=gone, seed=i))
-            K.beads(m, lambda s, z, d: np.stack([(3.9+.07+d)*np.cos(s/3.6), (3.9+.07+d)*np.sin(s/3.6), z], -1), -90*D*3.6-2.6, -90*D*3.6-1.0, 1.2, 2.0, 18, i)
             for j, (a, h, w) in enumerate(((-140+20*i, 2.4, 2.2), (-38-8*i, 1.9, 1.8), (60+30*i, 2.3, 2.6))):
                 L.climb(m, 3.97, 2.7, a, h, w, 11*i+j, holes=[(-104, 0, -76, 2.5), (-28, 1.1, -12, 2.1), (192, 1.1, 208, 2.1)])
             return m
         piece(f"Ruin{i}", ruin, big=True)
         piece(f"RuinIn{i}", lambda i=i: K.bench(K.disc(Mesh(), 3.4, .0, seed=i), 3.25, 20, 150, seed=i).add(G.hearth(cold=True, seed=i)))
     def whole():
-        m = K.drum(3.3, 2.7, holes=HOUSE, side="out", seed=31, moss=.35)
+        m = K.drum(3.3, 2.7, holes=HOUSE, side="out", seed=31, moss=.35, glass=[(-74, -42, 1.1, 2.1, 26, 8)])
         m.add(K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, poles=True, under=True))
         m.add(K.chimney(3.4, .40, 3), (-1.2, 3.40, 2.2))
-        K.beads(m, lambda s, z, d: np.stack([(3.9+.07+d)*np.cos(s/3.6), (3.9+.07+d)*np.sin(s/3.6), z], -1), -90*D*3.6+1.0, -90*D*3.6+3.0, 1.1, 2.1, 26, 8)
         for j, (a, h, w) in enumerate(((-128, 2.3, 2.0), (30, 2.2, 2.4), (150, 2.4, 2.6))):
             L.climb(m, 3.97, 2.7, a, h, w, 40+j, holes=[(-104, 0, -76, 2.5), (-28, 1.1, -12, 2.1), (192, 1.1, 208, 2.1)])
         return m
@@ -165,8 +163,8 @@ def gate():
     m = K.wall(6.4, 4.4, 1.1, [dict(x=0, w=2.4, h=3.3)], top=lambda x: 4.5-np.floor(np.abs(np.asarray(x))/.8)*.34, seed=8, moss=.5)
     for s in (-1, 1):
         for i, c in enumerate(("tri0", "wave1", "tri2")):
-            K.disc_cut(m, (s*2.35, -.66, .85+1.05*i), (0, -1, 0), .92, c)
-    K.disc_cut(m, (0, -.70, 3.92), (0, -1, 0), .8, "tri1")
+            K.disc_cut(m, (s*2.35, -.74, .85+1.05*i), (0, -1, 0), .92, c)
+    K.disc_cut(m, (0, -.76, 3.92), (0, -1, 0), .8, "tri1")
     L.flat(m, (-3.2, -.68), (3.2, -.68), 0, 3.4, root=.55, high=3.3, wide=1.1, seed=5)
     f = L.Face((-3.2, -.68, 0), (3.2, -.68, 0), (-3.2, -.68, 3.0), (3.2, -.68, 3.0))
     L.climber.climb(m, f, 5.7, L.LOOK, high=2.8, wide=1.5, seed=9)
@@ -261,17 +259,12 @@ def hall(S):
 
 
 def house(S):
-    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=HOUSE, side="in", seed=31, moss=.05).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
-    piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.62), big=True)
+    piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=HOUSE, side="in", seed=31, moss=.05, glass=[(-74, -42, 1.1, 2.1, 26, 8)]).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
+    piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.34), big=True)
     piece("HouseDress", lambda: housedress())
-    def beads_in():
-        m = Mesh()
-        K.beads(m, lambda s, z, d: np.stack([(3.3-.05-d)*np.cos(s/3.6), (3.3-.05-d)*np.sin(s/3.6), z], -1), -90*D*3.6+1.0, -90*D*3.6+3.0, 1.1, 2.1, 26, 8)
-        return m
-    piece("HouseBeads", beads_in)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
     R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.045)
-    for k in ("HouseIn", "HouseRoof", "HouseBeads", "HouseDress"):
+    for k in ("HouseIn", "HouseRoof", "HouseDress"):
         R.put(k)
     R.put("BenchA")
     R.put("Hearth", 0, .55, 0, .3)
@@ -313,9 +306,8 @@ def housedress():
     L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .032, 5, 4)
     f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
     X.day(m, f, 3.4, 3.0, 0., 0.)
-    m.add(X.herbs(1.2, 5, 3, .4, K.under(4.35, 2.62, 3.1, -1.5, 1.9)-2.95), (-1.5, 1.9, 2.95), .7)
+    X.hang(m, X.herbs(1.2, 5, 3, .4, K.under(4.35, 2.62, 3.1, -1.5, 1.9)-2.95), (-1.5, 1.9, 2.95), .7)
     X.hung(m, T.cluster(5, .42, .11, 8), (1.75, 1.15, 3.5), K.under(4.35, 2.62, 3.1, 1.75, 1.15))
-    X.cushions(m, [(-2.45, .15, .50, 1.5)], 1, ("hide",))
     return m
 
 

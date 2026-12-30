@@ -56,7 +56,7 @@ def keepers(r, h, holes, seed, chimney=None, rise=None):
     cover.mat_over(m, [(-1.15, -q+.02, 2.50), (1.15, -q+.02, 2.50), (1.15, -q-1.42, 2.18), (-1.15, -q-1.42, 2.18)], NEW, out=(0, -.2, 1), sag=.05, fringe=.14)
     for j, (a, hi, w) in enumerate(((-52+seed % 5*4, 1.9, 1.3), (60, 2.1, 2.2), (150-seed % 3*9, 2.0, 2.0), (-160, 1.7, 1.5))):
         L_.climb(m, q-.02, h, a, min(hi, h-.3), w, seed+j, holes=[(q0["a"]-18, q0.get("z", 0)-.1, q0["a"]+18, q0.get("z", 0)+q0["h"]+.3) for q0 in holes])
-    m.add(X.herbs(.8, 3, seed, .34), (1.62, -q-.38+.18, 1.72), .28)
+    X.hang(m, X.herbs(.8, 3, seed, .34), (1.62, -q-.38+.18, 1.72), .28)
     if chimney:
         c = K.chimney(chimney[1], .36, seed)
         m.add(c, ((r-.1)*math.cos(chimney[0]*D), (r-.1)*math.sin(chimney[0]*D), h-.2))
@@ -77,6 +77,7 @@ def models():
     def openhouse():                                    # a mended house with no leaf in its doorway: a net store, open to whoever passes
         h = [dict(a=-90, w=1.5, h=2.05), dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)]
         m = K.drum(3.3, 2.4, holes=h, side="both", seed=57, moss=.12, cap=False).add(K.mend(4.35, 2.32, 2.9, 57)).add(K.disc(Mesh(), 3.42, .03, seed=5))
+        m.shade(lambda P, N: np.where(np.hypot(P[:, 0], P[:, 1]) < 3.36, .40, 1.))          # under its roof it is dim
         return K.bench(m, 3.27, 30, 150, seed=4)
     piece("OpenHouse", openhouse, big=True)
     piece("DoorReed", lambda: K.leaf(1.15, 2.13, "hide", 2))
@@ -218,7 +219,7 @@ def build():
             if mine:
                 S.put(leaf, *p, LEVEL, yaw, "the rope-weaver's door", door="pool/neighbour/out")
             else:
-                S.refs[-1]["key"] = "OpenHouse"
+                next(q for q in reversed(S.refs) if q["key"] == "SmallHouse")["key"] = "OpenHouse"
                 store(S, x, y, yaw, a)
             if mine:
                 S.doors.append(dict(id="neighbour", slot="pool/neighbour/out", building=key, key=leaf, to="NeighbourHouse", at=[*(p+c*w/2), LEVEL], turn=yaw, arrival=[*(p+c*w/2+d*1.3), LEVEL], w=w, h=2.03))
@@ -253,7 +254,7 @@ def build():
         S.fire(f"top{i}", "candle", (t[0], t[1], t[2]+1.9), None, "PillarTop", what="a lamp under the sunshade")
     S.put("Boat", 5.6, 12.0, 0, .55, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
     S.put("Shrine", 4.6, 27.6, None, 0, "the smiths' shrine"); S.put("Menhir0", -13.8, 26, None, .5, "a standing stone")
-    S.views = {"from the water": ((3.5, -19, 1.9), (0, 10, 4.2), 24), "on the quay": ((13.6, 12.6, 2.95), (-6, 17, 3.2), 22), "on the hung street": ((ta[0]+1.2, ta[1]-.2, ta[2]+1.7), (tb[0], tb[1]+1.4, tb[2]+.6), 20), "at the smith's": ((-12.6, 9.4, 2.95), (-19.5, 13.6, 2.2), 20), "under the pillars": ((-1.5, -3.5, 1.7), (-8, 9, 5.0), 20), "from the air": ((26, -18, 21), (0, 12, 2), 28), "from the land": ((-9.5, 31, 4.6), (3, 12, 4.2), 22)}
+    S.views = {"from the water": ((3.5, -19, 1.9), (0, 10, 4.2), 24), "on the quay": ((13.6, 12.6, 2.95), (-6, 17, 3.2), 22), "on the hung street": ((ta[0]+2.5, ta[1]-.1, ta[2]+1.45), (tb[0], tb[1]+1.4, tb[2]+.6), 20), "at the smith's": ((-12.6, 9.4, 2.95), (-19.5, 13.6, 2.2), 20), "under the pillars": ((-1.5, -3.5, 1.7), (-8, 9, 5.0), 20), "from the air": ((26, -18, 21), (0, 12, 2), 28), "from the land": ((-9.5, 31, 4.6), (3, 12, 4.2), 22)}
     clear = [(22.*math.cos(a*D), 22.*math.sin(a*D), 5.4) for a in (128, 66)]+[(26*math.cos(98*D), 26*math.sin(98*D), 4.4), (22*math.cos(164*D), 22*math.sin(164*D), 4.4), (22.6*math.cos(26*D), 22.6*math.sin(26*D), 4.4), (26, -18, 8), (-9.5, 31, 3)]+[(16.6*math.cos(a*D), 16.6*math.sin(a*D), 2.0) for a in range(0, 190, 6)]
     S.grow(FOOT, [(q*math.cos(a*D), q*math.sin(a*D)) for a in range(8, 184, 4) for q in (19.4, 25.2, 28.4)], 3, [(x, y, r-.9) for x, y, r in clear])
     S.grow(LOW, [((29+3*(i % 3))*math.cos(a*D), (29+3*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(4, 190, 4))], 5, clear)
@@ -305,8 +306,8 @@ def yards(S):
     B.left += [dict(id="way", at="zone:A", why="the quay's way runs past")]
 
 
-def inner(name, r, holes, seed, rise, extra=()):
-    piece(name+"In", lambda: K.drum(r, 2.6, holes=holes, side="in", seed=seed, moss=0, lime=1.95).add(K.disc(Mesh(), r+.12, 0, seed=seed)), big=True)
+def inner(name, r, holes, seed, rise, glass=()):
+    piece(name+"In", lambda: K.drum(r, 2.6, holes=holes, side="in", seed=seed, moss=0, lime=1.95, glass=glass).add(K.disc(Mesh(), r+.12, 0, seed=seed)), big=True)
     piece(name+"Roof", lambda: K.dome(r+1.05, 2.52, rise, seed=seed, stock=NEW, knot=False, beam=r+.02), big=True)
 
 
@@ -375,7 +376,7 @@ def hatch():
 
 
 def cellar(S):
-    piece("CellarIn", lambda: K.drum(3.3, 1.6, holes=[dict(a=160, w=.9, h=1.0, z=.3), dict(a=100, w=.9, h=1.0, z=.45), dict(a=40, w=.9, h=1.0, z=.45)], side="in", seed=61, wet=.75, moss=.3).add(K.corbel(3.3, 1.6, 1.9, 6, side="in", seed=6)).add(K.disc(Mesh(), 3.42, 0, seed=9)), big=True)
+    piece("CellarIn", lambda: K.drum(3.3, 1.6, holes=[dict(a=160, w=.9, h=1.0, z=.3), dict(a=100, w=.9, h=1.0, z=.45), dict(a=40, w=.9, h=1.0, z=.45)], side="in", seed=61, wet=.75, moss=.3).add(K.corbel(3.3, 1.6, 1.9, 9, side="in", seed=6)).add(K.string(3.3, 1.62, 7)).add(K.disc(Mesh(), 3.42, 0, seed=9)), big=True)
     piece("NicheBack", lambda: K.drum(3.85, 1.7, .1, side="in", seed=62, a0=0, a1=190, moss=.2, foot=False, cap=False))
     piece("CellarStage", stage); piece("LadderC", lambda: works.ladder(3.0, TIMBER, NEW)); piece("ShelfW", lambda: G.curved_shelf(3.3, -26, 26, (.85, 1.3)))
     R = Space(S, "WetCellar", "The wet cellar", "a drowned house under the shop: a dry stage of planks, jars in rows, and eels in the black water", "store", "the relic-smith", by="Chime-Keepers", ambient=.05, tone=(.75, .92, 1.), tall=2.6, exposure=.9, zone=(-3.0, -3.0, 3.0, 3.0))
@@ -417,7 +418,7 @@ def stage():
 
 
 def guest(S):
-    inner("Guest", 4.5, GUEST, 52, 3.9)
+    inner("Guest", 4.5, GUEST, 52, 3.9, [(-78, -40, 2.06, 2.42, 26, 6)])
     R = Space(S, "GuestHouse", "The guest-house", "a round room of mats and red cloth round one fire, where a traveller gets eel stew, sap-wine and a bed", "inn", "the guest-house keeper", by="Chime-Keepers", ambient=.075, tall=3.2)
     R.put("GuestIn"); R.put("GuestRoof"); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("BenchG", lambda: K.bench(Mesh(), 4.46, 96, 150, seed=9)); piece("ShelfG", lambda: G.curved_shelf(4.5, -13, 13, (.9, 1.4)))
     R.door("guest/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorReed", partner="pool/guest/out")
@@ -501,8 +502,8 @@ def shopdress():
     shutters(m, 4.5, SHOP)
     around(m, X.pegs(1.3, 4, 3, .9), 4.42, 117, 1.95)
     around(m, X.drape(1.5, 1.75, "blue", 2, 7, .6), 4.44, 215, 2.05)
-    m.add(X.herbs(1.1, 5, 6, .36, K.under(5.55, 2.52, 3.7, -2.4, 2.2)-2.95), (-2.4, 2.2, 2.95), .8)
-    for a, c, w in ((-12, "red", 1.1), (190, "yellow", 1.2)):
+    X.hang(m, X.herbs(1.1, 5, 6, .36, K.under(5.55, 2.52, 3.7, -2.4, 2.2)-2.95), (-2.4, 2.2, 2.95), .8)
+    for a, c, w in ((-12, "red", 1.1), (236, "yellow", 1.0)):
         q = Mesh().add(awning([(-w/2, -.06, .95), (w/2, -.06, .95), (w/2, -.06, 2.15), (-w/2, -.06, 2.15)], c, abs(int(a))+9))
         craft.member(q, (-w/2-.1, -.05, 2.17), (w/2+.1, -.05, 2.17), .045, .045, TIMBER, "beam0", arris=.006)
         around(m, q, 4.44, a)
@@ -518,9 +519,8 @@ def cellardress():
     lampwires(m, ((.4, -.6, 3.0),), lambda x, y: K.under_corbel(3.3, 1.6, 1.9, x, y))
     around(m, X.pegs(1.3, 4, 8, .2), 3.22, 215, 2.05)
     L_.hanging(m, [(x, y, K.under_corbel(3.3, 1.6, 1.9, x, y)) for x, y in ((-1.6, 1.8), (.6, 2.2), (-2.0, -.6))], (.4, 1.1), .025, 4, 4)
-    X.coil(m, (.95, -1.25, .80), .24, 5, False, 3, True)
-    X.coil(m, (-1.55, -2.0, .80), .20, 4, True, 6, True)
     f = lambda s, z: np.stack([3.78*np.cos(100*D-s/3.78), 3.78*np.sin(100*D-s/3.78), z], -1)
+    X.lattice(m, lambda s, z: f(s, z)*[.93, .93, 1], .92, 1.0, 0., .42, 3)
     X.day(m, f, .92, 1.05, 0., .42)                         # the old house's own door, drowned to its lintel: the day comes in under water
     for i, (x, y, z) in enumerate(((2.95, -.7, .98), (-2.75, 1.15, .33))):
         X.wax(m, (x, y, z), 4, i+40, .10)
@@ -544,12 +544,11 @@ def weaverdress():
     T.wire(q, [(-.45, -.16, 1.1), (0, -.18, 1.14), (.45, -.16, 1.1)], .016, strands=True)
     around(m, q, 3.24, 146)
     for i, (x, y, z, a) in enumerate(((-1.2, 1.1, 2.9, .4), (1.3, -.6, 2.9, 1.9))):
-        m.add(X.herbs(1.1, 5, i+11, .44, K.under(4.35, 2.52, 2.9, x, y)-z), (x, y, z), a)
+        X.hang(m, X.herbs(1.1, 5, i+11, .44, K.under(4.35, 2.52, 2.9, x, y)-z), (x, y, z), a)
     q = Mesh().add(awning([(-.55, -.06, 1.05), (.55, -.06, 1.05), (.55, -.06, 2.05), (-.55, -.06, 2.05)], "red", 5))
     craft.member(q, (-.65, -.05, 2.07), (.65, -.05, 2.07), .045, .045, TIMBER, "beam0", arris=.006)
     around(m, q, 3.24, 222)
     X.hung(m, T.cluster(4, .42, .11, 21), (.9, 1.5, 3.3), K.under(4.35, 2.52, 2.9, .9, 1.5))
-    X.coil(m, (-.9, -1.2, .03), .22, 5, True, 4, True)
     return m
 
 
@@ -567,7 +566,5 @@ def hangings():
     lampwires(m, ((-1.6, 1.9, 3.1), (2.4, -1.4, 3.1)), lambda x, y: K.under(5.55, 2.52, 3.9, x, y))
     shutters(m, 4.5, GUEST)
     for x, y, z, a, n, s in ((2.2, 1.9, 3.0, -.7, 6, 2), (-1.9, -1.9, 3.05, .8, 5, 4), (-.2, 3.0, 3.0, .0, 6, 7)):
-        m.add(X.herbs(1.3, n, s, .42, K.under(5.55, 2.52, 3.9, x, y)-z), (x, y, z), a)
-    X.cushions(m, [(4.18*math.cos(a*D), 4.18*math.sin(a*D), .45, a*D+math.pi/2) for a in (101, 110, 119)], 2)
-    K.beads(m, lambda s, z, d: np.stack([(4.5-.03-d)*np.cos(s/4.5), (4.5-.03-d)*np.sin(s/4.5), z], -1), -78*D*4.5, -40*D*4.5, 2.02, 2.45, 26, 6)
+        X.hang(m, X.herbs(1.3, n, s, .42, K.under(5.55, 2.52, 3.9, x, y)-z), (x, y, z), a)
     return m

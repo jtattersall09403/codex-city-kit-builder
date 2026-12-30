@@ -11,7 +11,7 @@ from lite.mesh import Face
 from sheets import leaf
 
 D = math.pi/180
-LOOK = climber.Look(cells=leaf.cells(GREEN), leaf=LEAF, stem=WOOD, stem_col=(.62, .54, .42), flower=.04, size=1.15, full=1.05)
+LOOK = climber.Look(cells=leaf.cells(GREEN), leaf=LEAF, stem=WOOD, stem_col=(.62, .54, .42), flower=.04, size=1.05, full=.85, deep=.75)
 
 
 class Round(Face):

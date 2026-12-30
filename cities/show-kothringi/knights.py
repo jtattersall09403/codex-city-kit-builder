@@ -48,6 +48,10 @@ def ridge():
         y = -STEP/2+STEP*(i+.5)/6
         craft.member(m, (0, y, -.24), (g.uniform(-.05, .05), y, -1.2-g.uniform(0, .9)), .13, .012, COPPER, "strap", up=(1, 0, 0), arris=0)
     m.add(T.cluster(6, 1.7, .2, 4), (0, 0, -.24))
+    for x in (-.17, .17):                                    # the two great wires it lies on, from point to point, and a strap of copper at every joint
+        T.wire(m, [(x, -STEP/2-.25, -.27), (x, 0, -.30), (x, STEP/2+.25, -.27)], .035)
+    for i in range(5):
+        craft.hoop(m, (0, -STEP/2+STEP*i/4*.98+.05, 0), (0, 1, 0), .60, .60, .09, COPPER, "strap")
     m.solid((0, 0, 0), (.6, STEP, .5))
     return m
 
@@ -90,7 +94,7 @@ def shell(inside):
 def front():
     m = K.wall(W+3.4, 6.2, 1., [dict(x=0, w=1.5, h=2.5)], top=lambda x: np.maximum(2.6, 6.2-np.floor((np.abs(np.asarray(x))/.6)**1.25)*.42), seed=15, moss=.4)
     for x, z, c, s in ((-1.55, 3.6, "wind", 1.1), (0, 4.5, "wave1", 1.3), (1.55, 3.6, "wind", 1.1), (-2.6, 1.6, "tri0", .9), (2.6, 1.6, "tri2", .9)):
-        K.disc_cut(m, (x, -.60, z), (0, -1, 0), s, c)
+        K.disc_cut(m, (x, -.71, z), (0, -1, 0), s, c)
     L_.flat(m, (-4.4, -.62), (4.4, -.62), 0, 2.9, root=1.2, high=2.8, wide=1.8, seed=3)
     L_.flat(m, (-4.4, -.62), (4.4, -.62), 0, 2.9, root=7.8, high=2.3, wide=1.6, seed=5)
     for s in (-1, 1):                                     # the brackets for a bar, on the outside
@@ -115,7 +119,7 @@ def models():
     piece("Bunk0", lambda: G.bunk(seed=0)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("Bunk2", lambda: G.bunk(seed=2, head=-1))
     piece("Rack", lambda: G.rack(1.7))
     piece("HearthPot", lambda: G.hearth(.7, 3, True))
-    piece("TombDome", lambda: K.drum(2.9, 1.7, .5, holes=[dict(a=-90, w=1.2, h=2.05), dict(a=90, w=2.6, h=1.6, square=True, frame=False)][:1], top=lambda a: np.where(np.abs((np.asarray(a)+90+180) % 360-180) < 16, 2.1, 1.7), side="in", seed=9, moss=.03).add(K.corbel(2.9, 1.7, 2.5, 7, side="in", seed=3)).add(K.disc(Mesh(), 3.1, 0, seed=4)), big=True)
+    piece("TombDome", lambda: K.drum(2.9, 2.35, .5, holes=[dict(a=-90, w=1.2, h=2.05)], side="in", seed=9, moss=.03).add(K.corbel(2.9, 2.35, 1.85, 9, side="in", seed=3)).add(K.string(2.9, 2.36, 4)).add(K.disc(Mesh(), 3.1, 0, seed=4)), big=True)
     piece("TombDoor", lambda: tombdoor())
     piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0), (0, 0, .87)), big=True)
     piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
@@ -158,9 +162,9 @@ def tombdress():
     m, g = Mesh(), np.random.default_rng(8)
     n = 90
     a, t = g.uniform(0, math.tau, n), g.uniform(.05, .92, n)
-    r = 2.9*np.sqrt(np.maximum(0, 1-(t*.985)**2.1))-.05
+    r = 2.9*np.sqrt(np.maximum(0, 1-((.15+.85*t)*.985)**2.1))-.05
     q = g.uniform(.014, .030, n)
-    P = np.stack([(r+.03)*np.cos(a), (r+.03)*np.sin(a), 1.7+2.5*t], 1)
+    P = np.stack([(r+.03)*np.cos(a), (r+.03)*np.sin(a), 2.5+1.6*t], 1)
     N = np.stack([-np.cos(a), -np.sin(a), -.9*t], 1)
     K.setting(m, P, N, q)
     K.bead(m, P+N/np.linalg.norm(N, axis=1)[:, None]*q[:, None]*.35, q, g.integers(0, 4, n))
@@ -169,7 +173,9 @@ def tombdress():
         for i in range(5-row):
             b = (-22+17*i+8*row)*D
             C.append(cuboid((2.92*math.cos(b), 2.92*math.sin(b), z), (.42, .84, h), b, top=.985))
-    stones(m, C, STONE, np.array([.16, .17, .18]), .02, .004, g)
+    stones(m, C, STONE, np.array([.30, .31, .32])*g.uniform(.8, 1.1, len(C))[:, None], .035, .008, g)
+    for i, b in enumerate((-13, 4, 21)):
+        K.disc_cut(m, (2.695*math.cos(b*D), 2.695*math.sin(b*D), .33), (-math.cos(b*D), -math.sin(b*D), 0), .46, ("ring0", "wave0", "ring0")[i], col=.32)
     k = 26
     R_ = [cuboid((1.62*math.cos(q), .55+1.62*math.sin(q), -.17), (.26, math.tau*1.62/k*.97, .20), q) for q in np.linspace(0, math.tau, k+1)[:-1]]
     stones(m, R_, STONE, tone(g, k, .8, 1.), .02, .006, g)
@@ -246,8 +252,8 @@ def build():
             S.put(k, s*HALF, y+s*.34, .8, 0 if s < 0 else math.pi, "a knight's sword in stone")
         if i in (0, 2) or i == 3:
             pass
-    for y in (y0-0*STEP, y0+2*STEP, y0+4*STEP):
-        S.put("Ridge", 0, y, .8+H+.05, 0, "the ridge along the points")
+    for y in (y0+.5*STEP, y0+1.5*STEP, y0+3.5*STEP):          # each length lies from one pair's points to the next's
+        S.put("Ridge", 0, y, .8+H-.02, 0, "the ridge along the points")
     S.put("BladeTip", 3.6, y0+STEP*1.15, None, 1.0, "the broken half of a sword"); S.put("BladeTip", -8.6, y0+STEP*2.7, None, .5, "the broken half of a sword")
     S.put("Rubble", 5.2, y0+STEP*.9, None, 1, "broken stone"); S.put("Rubble", -5.6, y0+STEP*3.1, None, 2, "broken stone")
     S.put("KnightsFront", 0, BY, .85, 0, "the barracks' front"); S.put("KnightsRoof", 0, BY+.4, .85, 0, "the barracks")

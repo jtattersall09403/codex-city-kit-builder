@@ -80,7 +80,9 @@ def cliff():
             o = o[::-1]
         x0, x1, z0 = o[:, 0].min(), o[:, 0].max(), o[:, 1].min()
         deep = lambda s, z: face(s, z)*[1, 0, 1]+[0, 5.2, 0]
-        reveal(m, ROCK, o, face, deep, np.array(.62), foot=True, inner=.35)
+        for k_ in range(4):                                  # the sides follow the face's own unevenness: cut as the face is, so no slit is left at its edge
+            o = np.array([p for a_, b_ in zip(o, np.roll(o, -1, 0)) for p in (a_, (a_+b_)/2)]) if len(o) < 48 else o
+        reveal(m, ROCK, o, lambda s, z: face(s, z, .16), deep, np.array(.62), foot=True, inner=.35)
         skin(m, ROCK, h, deep, 1.2, col=.4)
         m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])
         for a in (x0-.5, x1+.5):
@@ -130,7 +132,7 @@ def housefront(x, z0, w, seed, doorx, winx):
     cover.mat_over(m, [(doorx-.75, -.30, 2.42), (doorx+.75, -.30, 2.42), (doorx+.78, -1.15, 2.16), (doorx-.78, -1.15, 2.16)][::1], NEW, out=(0, -.3, 1), sag=.04, fringe=.12)
     DR.day(m, lambda s, z: np.stack([s, 0*s-.02, z], -1), .64, .74, winx, 1.14, DR.LAMP)
     DR.shutter(m, (winx+.36, -.34, 1.16), -.45, .58, .70, seed)
-    m.add(DR.herbs(.9, 4, seed, .36), (winx, -.46, 2.12))
+    DR.hang(m, DR.herbs(.9, 4, seed, .36), (winx, -.46, 2.12))
     for s in (-1, 1):
         craft.member(m, (doorx+s*.72, -.30, 1.75), (doorx+s*.74, -1.10, 2.13), .055, .055, TIMBER, "beam1", arris=.008)
     return m
@@ -186,7 +188,7 @@ def awnings():
         for q in (a, b):
             craft.member(m, (q, -1.92, z-.05), (q, -1.95, z+2.34), .06, .06, TIMBER, "beam0", arris=.01)
             craft.member(m, (q, -.1, z+2.80), (q, -2.0, z+2.32), .05, .05, TIMBER, "beam1", arris=.008)
-    m.add(DR.herbs(1.3, 6, 3, .4), (LEDGES[1][0]+1.9, -.4, LEDGES[1][1]+2.5))
+    DR.hang(m, DR.herbs(1.3, 6, 3, .4), (LEDGES[1][0]+1.9, -.4, LEDGES[1][1]+2.5))
     return m
 
 
@@ -400,15 +402,13 @@ def founderdress():
     for i in range(6):
         T.wire(m, [(.55+.13*i, 3.50, 2.35), (.55+.13*i, 3.50, 2.16-.0*i)], .005, sides=3)
         T.tube(m, (.55+.13*i, 3.50, 2.18), .34+.09*i, .022, i+3)
-    for i in range(4):
-        m.add(T.bell(.075+.018*i, clapper=False), (-1.0+.24*i, 4.50, 1.38+.0+(.075+.018*i)*1.75+.02))
-    m.lathe(CLAY, (-2.22, 3.95, .88), [(.17, 0), (.18, .06), (.15, .22), (.10, .30), (.04, .33), (.0, .33)], 14, np.array(.62))
-    m.add(T.bell(.13, clapper=False), (-2.25, 2.95, .88+.24))
-    m.add(DR.herbs(1.1, 5, 4, .4), (-1.3, 1.5, 2.45), .5)
-    m.add(DR.herbs(.9, 4, 9, .36), (1.2, 1.2, 2.45), -.4)
+    for i in range(5):                                       # bells he has cast this month, hung by their crowns from the prop's lintel to be heard
+        x, z = -1.35+.24*i, 1.86-.05*(i % 2)
+        T.wire(m, [(x, 3.42, 2.36), (x, 3.42, z)], .007, sides=3)
+        m.add(T.bell(.070+.016*i, clapper=False), (x, 3.42, z))
+    DR.hang(m, DR.herbs(1.1, 5, 4, .4), (-1.3, 1.5, 2.45), .5)
+    DR.hang(m, DR.herbs(.9, 4, 9, .36), (1.2, 1.2, 2.45), -.4)
     m.add(T.curtain(.9, .55, 6, 4, .1), (-1.9, 1.05, 2.3), 1.2)
-    DR.cushions(m, [(2.18, 1.0, .55, 1.57)], 1)
-    DR.coil(m, (-2.35, 2.45, .03), .2, 4, True, 2, True)
     return m
 
 
@@ -477,12 +477,11 @@ def mine(S):
         q, y = A.frame(s)
         L_.hanging(w, [q+[0, 0, 2.55]], (.3, .8), .022, i, 4)
     q, y = A.frame(6.0)
-    DR.coil(w, (*(q[:2]+np.array([-math.sin(y), math.cos(y)])*-.95), .03), .22, 5, True, 3, True)
     piece("MineDress", w, big=True); R.put("MineDress")
     R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]
     R.gives = [dict(kind="goods", what="copper and tin to dig"), dict(kind="treasure", what="the miners' chest behind the clay wall")]
     R.left += [dict(id="way", at="zone:A", why="room to swing a pick")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="rock") for q in "nesw"]
-    R.view("coming in", (.1, .8, 1.7), (.3, 9, 1.2), 18); R.view("where it forks", (.9, 8.6, 1.7), (2.2, 13.5, 1.2), 15); q, _ = A.frame(A.L-3.6)
+    R.view("coming in", (.1, 1.95, 1.7), (.3, 9, 1.2), 18); R.view("where it forks", (.9, 8.6, 1.7), (2.2, 13.5, 1.2), 15); q, _ = A.frame(A.L-3.6)
     R.view("the clay wall", q+[0, .2, 1.65], p+[0, 0, 1.25], 22); R.view("behind the wall", (float(p[0])+.7, float(p[1])+.1, 1.6), (float(p[0])+4.4, float(p[1])-.1, .7), 16); q, _ = B2.frame(1.2)
     R.view("the working face", q+[0, 0, 1.7], p2+[0, 0, 1.1], 18)
 
@@ -490,8 +489,8 @@ def mine(S):
 def mineroof():
     """The rock over the place where two galleries meet: it closes what their two vaults leave open."""
     m = Mesh()
-    X, Y = np.meshgrid(np.linspace(-1.6, 6.4, 9), np.linspace(8., 15.8, 9))
-    Z = 2.98+.16*wave(np.stack([X, Y, 0*X], -1), 1.6, 3)
+    X, Y = np.meshgrid(np.linspace(-3.2, 10., 12), np.linspace(6., 19., 12))
+    Z = 3.0-.020*((X-2.4)**2+(Y-11.9)**2)*0+.16*wave(np.stack([X, Y, 0*X], -1), 1.6, 3)
     m.grid(ROCK, np.stack([X, Y, Z], -1), np.stack([X/6, Y/6], -1), .40, back=True)
     return m
 

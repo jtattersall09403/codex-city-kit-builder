@@ -2,7 +2,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoBlade.nif",
   "lod": "Argonia\\Kothringi\\ARGKoBlade_lod_0.nif",
-  "triangles": 312
+  "triangles": 300
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoTower9.nif",
@@ -17,7 +17,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoKnightsFront.nif",
   "lod": "Argonia\\Kothringi\\ARGKoKnightsFront_lod_0.nif",
-  "triangles": 788
+  "triangles": 789
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoHallWall.nif",
@@ -32,17 +32,17 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoGuestHouse.nif",
   "lod": "Argonia\\Kothringi\\ARGKoGuestHouse_lod_0.nif",
-  "triangles": 3395
+  "triangles": 3367
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoRuin2.nif",
   "lod": "Argonia\\Kothringi\\ARGKoRuin2_lod_0.nif",
-  "triangles": 1331
+  "triangles": 1355
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoRuin1.nif",
   "lod": "Argonia\\Kothringi\\ARGKoRuin1_lod_0.nif",
-  "triangles": 1917
+  "triangles": 1941
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoLine2.nif",
@@ -52,7 +52,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoFront.nif",
   "lod": "Argonia\\Kothringi\\ARGKoFront_lod_0.nif",
-  "triangles": 930
+  "triangles": 905
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoLine3.nif",
@@ -67,7 +67,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoTower15.nif",
   "lod": "Argonia\\Kothringi\\ARGKoTower15_lod_0.nif",
-  "triangles": 1809
+  "triangles": 1833
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoHallDome.nif",
@@ -77,7 +77,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoRuin0.nif",
   "lod": "Argonia\\Kothringi\\ARGKoRuin0_lod_0.nif",
-  "triangles": 1929
+  "triangles": 1987
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoOpenHouse.nif",
@@ -87,12 +87,12 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoTower12.nif",
   "lod": "Argonia\\Kothringi\\ARGKoTower12_lod_0.nif",
-  "triangles": 1372
+  "triangles": 1374
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoSmallHouse.nif",
   "lod": "Argonia\\Kothringi\\ARGKoSmallHouse_lod_0.nif",
-  "triangles": 1712
+  "triangles": 1684
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoGateRingLow.nif",
@@ -107,7 +107,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoHouse.nif",
   "lod": "Argonia\\Kothringi\\ARGKoHouse_lod_0.nif",
-  "triangles": 1522
+  "triangles": 1512
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoGateRing.nif",
@@ -157,7 +157,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoShopHouse.nif",
   "lod": "Argonia\\Kothringi\\ARGKoShopHouse_lod_0.nif",
-  "triangles": 3296
+  "triangles": 3268
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoWire3.nif",
@@ -182,7 +182,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoCliff.nif",
   "lod": "Argonia\\Kothringi\\ARGKoCliff_lod_0.nif",
-  "triangles": 368
+  "triangles": 405
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoWire0.nif",
@@ -192,7 +192,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoBlade2.nif",
   "lod": "Argonia\\Kothringi\\ARGKoBlade2_lod_0.nif",
-  "triangles": 323
+  "triangles": 305
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoTowerSnapped.nif",
@@ -207,7 +207,7 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoCliffGreen.nif",
   "lod": "Argonia\\Kothringi\\ARGKoCliffGreen_lod_0.nif",
-  "triangles": 905
+  "triangles": 918
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoWayYard.nif",
@@ -217,12 +217,12 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoAwnings.nif",
   "lod": "Argonia\\Kothringi\\ARGKoAwnings_lod_0.nif",
-  "triangles": 438
+  "triangles": 380
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoBank.nif",
   "lod": "Argonia\\Kothringi\\ARGKoBank_lod_0.nif",
-  "triangles": 1411
+  "triangles": 1441
  },
  {
   "model": "Argonia\\Kothringi\\ARGKoWayStreet.nif",
@@ -242,6 +242,6 @@
  {
   "model": "Argonia\\Kothringi\\ARGKoWayTop.nif",
   "lod": "Argonia\\Kothringi\\ARGKoWayTop_lod_0.nif",
-  "triangles": 114
+  "triangles": 115
  }
 ]

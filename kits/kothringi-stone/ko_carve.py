@@ -110,7 +110,7 @@ def _body(P, pose, seated=False, drum=False, book=False, head=True):
         e = mid+out/np.linalg.norm(out)*math.sqrt(max(.30**2-(L/2)**2, .0004))
         d = _join(d, _cap(P, sh, e, .072, .056), .05)
         d = _join(d, _cap(P, e, h, .060, .040)+.008*np.sin(z*60), .03)
-        d = _join(d, _hand(P, h, h-e, -s), .02)
+        d = _join(d, _hand(P, h, pose.get("to", h-e), -s), .02)
     d = _join(d, _cap(P, (0, .02, 1.33+dz), (0, .0, 1.50+dz), .060, .052), .05)
     d = _join(d, _cap(P, (-.15, .02, 1.34+dz), (.15, .02, 1.34+dz), .075), .05)
     if head:
@@ -126,7 +126,7 @@ POSES = dict(
     reaching=dict(l=(-.42, -.40, 1.42), r=(.30, -.52, 1.20), turn=.3, hair="long"), praying=dict(l=(-.03, -.34, 1.22), r=(.03, -.34, 1.22), nod=.25, hair="bun"),
     drummer=dict(l=(-.15, -.36, 1.17), r=(.14, -.36, 1.17), nod=.2, hair="long", beard=True), mason=dict(l=(-.16, -.42, 1.12), r=(.34, -.20, 1.50), turn=-.25, hair=None, beard=True),
     singer=dict(l=(-.12, -.26, 1.05), r=(.12, -.20, 1.30), nod=-.28, hair="bun"), listening=dict(l=(-.15, -.10, 1.60), r=(.10, -.28, 1.02), turn=.45, hair="long"),
-    reader=dict(l=(-.13, -.30, .73), r=(.13, -.30, .73), nod=.38, hair="bun"), sleeper=dict(l=(-.10, -.20, 1.10), r=(.10, -.20, 1.16), nod=.1, hair="long"))
+    reader=dict(l=(-.13, -.30, .73), r=(.13, -.30, .73), nod=.38, hair="bun"), sleeper=dict(l=(-.05, -.185, 1.13), r=(.05, -.20, 1.05), nod=-.12, hair="long", to=(0, -.05, -1.)))
 
 
 @functools.lru_cache(None)
@@ -134,15 +134,15 @@ def _cut(kind, pose, step, tris, rock, wear, seed):
     """Triangles, normals and unworked-ness of a carving, once for each."""
     from skimage.measure import marching_cubes
     import fast_simplification as fs
-    lo, hi = {"figure": ((-.75, -.75, -.05), (.75, .55, 1.95)), "face": ((-.13, -.15, -.17), (.13, .12, .17)), "head": ((-.24, -.26, -.26), (.24, .26, .22))}[kind]
+    lo, hi = {"figure": ((-.84, -.80, -.05), (.84, .58, 2.0)), "face": ((-.13, -.15, -.17), (.13, .12, .17)), "head": ((-.24, -.26, -.26), (.24, .26, .22))}[kind]
     ax = [np.arange(a, b+step, step) for a, b in zip(lo, hi)]
     P = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
     if kind == "figure":
         q = POSES[pose]
         d = _body(P, q, pose == "reader", pose == "drummer", pose == "reader", False)
         if rock:                                      # what the chisel has not freed: rough stone to the waist, and behind the back
-            r = np.minimum(_hewn(P, (0, .50, .85), (.80, .36, 1.35), seed), _hewn(P, (0, .16, rock*.2), (.66, .56, rock*.95), seed+1))+.012*wave(P, .3, seed)
-            d = _join(d, np.maximum(r, np.maximum(np.abs(P[..., 0])-.70, np.maximum(P[..., 2]-1.90, P[..., 1]-.5))), .018)
+            r = np.minimum(_hewn(P, (0, .50, .80), (.84, .36, 1.22), seed), _hewn(P, (0, .16, rock*.2), (.66, .56, rock*.95), seed+1))+.012*wave(P, .3, seed)
+            d = _join(d, np.maximum(r, np.maximum(np.abs(P[..., 0])-.82, P[..., 1]-.5)), .018)
     elif kind == "head":                              # a figure's own head, cut at a third of the robe's step: a face is what the eye goes to
         q = POSES[pose]
         d = _head(P, (0, 0, 0), 1.22, q.get("turn", 0.), q.get("nod", 0.), q.get("hair", "bun"), beard=q.get("beard", False))
@@ -204,7 +204,7 @@ def face(kind="long", wear=.2, size=1.1, tris=1500, seed=0, mat=STONE):
     return m
 
 
-def effigy(L=1.95, tris=5200, wear=.3, seed=0, mat=STONE):
+def effigy(L=1.95, tris=6400, wear=.08, seed=0, mat=STONE):
     """A knight asleep on a coffin's lid, along x with the head at -x, hands on the hilt of a sword that lies down the body: cut from the lid's own stone, .30 high. Its bed is z = 0."""
     from ko_base import cuboid, stones
     m, k = Mesh(), L/1.86
@@ -216,5 +216,5 @@ def effigy(L=1.95, tris=5200, wear=.3, seed=0, mat=STONE):
         R = np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]])              # she stood looking to -y: now looks up, head to -x
         Q = P @ R.T*k
         _lay(m, Q+[L/2-.03, 0, .10], N @ R.T, mat, 1., .97, O)
-    stones(m, [cuboid((.26, 0, .24), (1.15, .075, .035), 0), cuboid((-.33, 0, .245), (.05, .30, .045), 0), cuboid((-.46, 0, .25), (.22, .045, .045), 0), cuboid((-L/2+.20, 0, -.01), (.42, .46, .10), 0)], mat, .95, .012, .003)
+    stones(m, [cuboid((.26, 0, .24), (1.15, .075, .035), 0), cuboid((-.33, 0, .245), (.05, .30, .045), 0), cuboid((-.46, 0, .25), (.22, .045, .045), 0), cuboid((-L/2+.20, 0, -.01), (.46, .52, .13), 0)], mat, .95, .012, .003)
     return m

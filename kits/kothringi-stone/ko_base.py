@@ -220,7 +220,7 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
         stick(m, region, f, proud, flip, tint, seed)
 
 
-def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(.24, .58), out=(.025, .075)):
+def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(.20, .46), out=(.02, .06)):
     """Stones that stand proud of a fieldstone face, `per` a square metre: the painted wall then has an edge against the light, and a shadow of its own."""
     g, k = np.random.default_rng(seed+311), 1/math.sqrt(per)
     q = region.buffer(-.24)
@@ -243,7 +243,7 @@ def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(
         N = np.cross(P(a+.02, b)-P(a-.02, b), P(a, b+.02)-P(a, b-.02))
         N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)*(-1 if flip else 1)
         C[:, i], C[:, i+4] = P(a, b)-N*.07, P(a-u*w*.05, b-v*h*.06)+N*(o*g.uniform(.75, 1.2, len(s)))[:, None]
-    c = tone(g, len(s), .80, 1.04)
+    c = tone(g, len(s), .62, .90)
     if tint is not None:
         t = np.asarray(tint(P(s, z), s, z))
         c = c*(t if t.ndim == 2 else t[:, None])

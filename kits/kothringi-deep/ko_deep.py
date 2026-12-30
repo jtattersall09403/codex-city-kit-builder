@@ -251,7 +251,8 @@ def cavern(r, h, holes=(), seed=0, wild=.9, beads=0, low=2.6, mat=ROCK, floor=RO
         reveal(m, mat, o, f, lambda s, v: f(s, v, q_.get("depth", .7)), .8, inner=.5)
         surround(m, lambda s, v, d=0.: f(s, v, -d), o, .34, .10, .16, .42, g=g)
     if beads:
-        K.beads(m, lambda s, v, d: f(s, v, -d), .5, math.tau*r-.5, 1.0, 3.4, beads, seed, r=(.03, .07), depth=.02)
+        F_ = K.flatten(lambda s, v, d=0.: f(s, v, -np.asarray(d)), np.linspace(0, math.tau*r, max(seg, round(math.tau*r/1.5))+1), np.r_[-.15, np.linspace(.6, top, max(6, round(top/1.5)))])
+        K.beads(m, F_, .5, math.tau*r-.5, 1.0, 3.4, beads, seed, r=(.03, .07), depth=.02)
     for a in np.linspace(0, math.tau, 25)[:-1]:
         b = a+math.tau/24
         am = math.degrees((a+b)/2)

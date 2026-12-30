@@ -118,7 +118,7 @@
 {"id": "show-kothringi/deep/Hoist-0", "key": "ARGKoHoist", "section": "show-kothringi/deep", "pos": [14322.0, 812.0, 410.2], "turn": -0.5, "scale": 1.0, "what": "the hoist that let the dead down"}
 {"id": "show-kothringi/deep/Menhir0-0", "key": "ARGKoMenhir0", "section": "show-kothringi/deep", "pos": [13664.0, -98.0, 49.2], "turn": -0.4, "scale": 1.0, "what": "a standing stone"}
 {"id": "show-kothringi/deep/Menhir3-0", "key": "ARGKoMenhir3", "section": "show-kothringi/deep", "pos": [14364.0, -154.0, 48.7], "turn": 0.5, "scale": 1.0, "what": "a standing stone"}
-{"id": "show-kothringi/deep/Menhir3-1", "key": "ARGKoMenhir3", "section": "show-kothringi/deep", "pos": [13552.0, 224.0, 264.3], "turn": -1.2, "scale": 1.0, "what": "a standing stone"}
+{"id": "show-kothringi/deep/Menhir3-1", "key": "ARGKoMenhir3", "section": "show-kothringi/deep", "pos": [13412.0, -84.0, 56.6], "turn": -1.2, "scale": 1.0, "what": "a standing stone"}
 {"id": "show-kothringi/deep/Cairn3-0", "key": "ARGKoCairn3", "section": "show-kothringi/deep", "pos": [13412.0, -308.0, 53.0], "turn": -0.8, "scale": 1.0, "what": "an opened cairn"}
 {"id": "show-kothringi/deep/Cairn4-0", "key": "ARGKoCairn4", "section": "show-kothringi/deep", "pos": [14602.0, 42.0, 57.6], "turn": 0.6, "scale": 1.0, "what": "an opened cairn"}
 {"id": "show-kothringi/deep/Cairn1-0", "key": "ARGKoCairn1", "section": "show-kothringi/deep", "pos": [14672.0, 532.0, 400.3], "turn": -0.0, "scale": 1.0, "what": "a cairn on the slope"}
@@ -138,13 +138,28 @@
 {"id": "show-kothringi/pool/Quay-10", "key": "ARGKoQuay", "section": "show-kothringi/pool", "pos": [0.0, 14000.0, -130.9], "turn": -1.5708, "scale": 1.0, "what": "the round quay"}
 {"id": "show-kothringi/pool/QuaySteps-0", "key": "ARGKoQuaySteps", "section": "show-kothringi/pool", "pos": [144.6, 14820.3, -57.4], "turn": 0.1745, "scale": 1.0, "what": "steps into the pool"}
 {"id": "show-kothringi/pool/ShopHouse-0", "key": "ARGKoShopHouse", "section": "show-kothringi/pool", "pos": [-930.9, 15191.5, 80.5], "turn": -0.6632, "scale": 1.0, "what": "a mended house"}
+{"id": "show-kothringi/pool/HerbBunch1-0", "key": "ARGKoHerbBunch1", "section": "show-kothringi/pool", "pos": [-619.1, 14950.4, 198.8], "turn": -1.8646, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-0", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [-609.9, 14963.0, 198.8], "turn": -3.3018, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch1-1", "key": "ARGKoHerbBunch1", "section": "show-kothringi/pool", "pos": [-599.0, 14978.1, 198.8], "turn": -3.3604, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/pool/DoorReed-0", "key": "ARGKoDoorReed", "section": "show-kothringi/pool", "pos": [-754.0, 14899.7, 80.5], "turn": -0.6632, "scale": 1.0, "what": "a door"}
 {"id": "show-kothringi/pool/GuestHouse-0", "key": "ARGKoGuestHouse", "section": "show-kothringi/pool", "pos": [620.7, 15394.1, 80.5], "turn": 0.4189, "scale": 1.0, "what": "a mended house"}
+{"id": "show-kothringi/pool/HerbBunch1-2", "key": "ARGKoHerbBunch1", "section": "show-kothringi/pool", "pos": [552.8, 15005.8, 198.8], "turn": -1.5838, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch1-3", "key": "ARGKoHerbBunch1", "section": "show-kothringi/pool", "pos": [568.8, 15003.6, 198.8], "turn": -1.512, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-1", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [591.2, 15000.4, 198.8], "turn": -1.0553, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/pool/DoorReed-1", "key": "ARGKoDoorReed", "section": "show-kothringi/pool", "pos": [446.1, 15100.9, 80.5], "turn": 0.4189, "scale": 1.0, "what": "a door"}
 {"id": "show-kothringi/pool/SmallHouse-0", "key": "ARGKoSmallHouse", "section": "show-kothringi/pool", "pos": [-253.3, 15802.3, 80.5], "turn": -0.2896, "scale": 1.0, "what": "a mended house"}
+{"id": "show-kothringi/pool/HerbBunch2-0", "key": "ARGKoHerbBunch2", "section": "show-kothringi/pool", "pos": [-78.3, 15542.4, 198.8], "turn": -2.7264, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-2", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [-59.3, 15554.6, 198.8], "turn": -0.8841, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-3", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [-44.5, 15564.0, 198.8], "turn": -3.0274, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/pool/DoorReedS-0", "key": "ARGKoDoorReedS", "section": "show-kothringi/pool", "pos": [-215.7, 15547.6, 80.5], "turn": -0.2896, "scale": 1.0, "what": "the rope-weaver's door"}
 {"id": "show-kothringi/pool/OpenHouse-0", "key": "ARGKoOpenHouse", "section": "show-kothringi/pool", "pos": [-1480.3, 14424.5, 80.5], "turn": -1.4415, "scale": 1.0, "what": "a mended house"}
+{"id": "show-kothringi/pool/HerbBunch2-1", "key": "ARGKoHerbBunch2", "section": "show-kothringi/pool", "pos": [-1171.8, 14478.6, 198.8], "turn": -3.8783, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-4", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [-1175.1, 14500.9, 198.8], "turn": -2.036, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-5", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [-1177.8, 14518.3, 198.8], "turn": -4.1793, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/pool/OpenHouse-1", "key": "ARGKoOpenHouse", "section": "show-kothringi/pool", "pos": [1421.9, 14693.5, 80.5], "turn": 0.967, "scale": 1.0, "what": "a mended house"}
+{"id": "show-kothringi/pool/HerbBunch2-2", "key": "ARGKoHerbBunch2", "section": "show-kothringi/pool", "pos": [1228.8, 14446.8, 198.8], "turn": -1.4697, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-6", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [1246.2, 14432.5, 198.8], "turn": 0.3725, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/pool/HerbBunch0-7", "key": "ARGKoHerbBunch0", "section": "show-kothringi/pool", "pos": [1259.8, 14421.3, 198.8], "turn": -1.7708, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/pool/Drowned-0", "key": "ARGKoDrowned", "section": "show-kothringi/pool", "pos": [-266.0, 14672.0, -140.0], "turn": -2.4, "scale": 1.0, "what": "a drowned house, now a cellar"}
 {"id": "show-kothringi/pool/EelPen-0", "key": "ARGKoEelPen", "section": "show-kothringi/pool", "pos": [238.0, 14644.0, -0.0], "turn": -0.3, "scale": 1.0, "what": "a pen of eels"}
 {"id": "show-kothringi/pool/PillarStair-0", "key": "ARGKoPillarStair", "section": "show-kothringi/pool", "pos": [-504.0, 14322.0, -154.0], "turn": -3.3916, "scale": 1.0, "what": "an old leaning pillar"}
@@ -191,9 +206,9 @@
 {"id": "show-kothringi/knights/Paving-4", "key": "ARGKoPaving", "section": "show-kothringi/knights", "pos": [28000.0, 623.0, 63.0], "turn": -0.0, "scale": 1.0, "what": "the hall's floor"}
 {"id": "show-kothringi/knights/Blade2-4", "key": "ARGKoBlade2", "section": "show-kothringi/knights", "pos": [27622.0, 599.2, 56.0], "turn": -0.0, "scale": 1.0, "what": "a knight's sword in stone"}
 {"id": "show-kothringi/knights/Blade2-5", "key": "ARGKoBlade2", "section": "show-kothringi/knights", "pos": [28378.0, 646.8, 56.0], "turn": -3.1416, "scale": 1.0, "what": "a knight's sword in stone"}
-{"id": "show-kothringi/knights/Ridge-0", "key": "ARGKoRidge", "section": "show-kothringi/knights", "pos": [28000.0, -833.0, 794.5], "turn": -0.0, "scale": 1.0, "what": "the ridge along the points"}
-{"id": "show-kothringi/knights/Ridge-1", "key": "ARGKoRidge", "section": "show-kothringi/knights", "pos": [28000.0, -105.0, 794.5], "turn": -0.0, "scale": 1.0, "what": "the ridge along the points"}
-{"id": "show-kothringi/knights/Ridge-2", "key": "ARGKoRidge", "section": "show-kothringi/knights", "pos": [28000.0, 623.0, 794.5], "turn": -0.0, "scale": 1.0, "what": "the ridge along the points"}
+{"id": "show-kothringi/knights/Ridge-0", "key": "ARGKoRidge", "section": "show-kothringi/knights", "pos": [28000.0, -651.0, 789.6], "turn": -0.0, "scale": 1.0, "what": "the ridge along the points"}
+{"id": "show-kothringi/knights/Ridge-1", "key": "ARGKoRidge", "section": "show-kothringi/knights", "pos": [28000.0, -287.0, 789.6], "turn": -0.0, "scale": 1.0, "what": "the ridge along the points"}
+{"id": "show-kothringi/knights/Ridge-2", "key": "ARGKoRidge", "section": "show-kothringi/knights", "pos": [28000.0, 441.0, 789.6], "turn": -0.0, "scale": 1.0, "what": "the ridge along the points"}
 {"id": "show-kothringi/knights/BladeTip-0", "key": "ARGKoBladeTip", "section": "show-kothringi/knights", "pos": [28252.0, -414.4, 63.0], "turn": -1.0, "scale": 1.0, "what": "the broken half of a sword"}
 {"id": "show-kothringi/knights/BladeTip-1", "key": "ARGKoBladeTip", "section": "show-kothringi/knights", "pos": [27398.0, 149.8, 58.0], "turn": -0.5, "scale": 1.0, "what": "the broken half of a sword"}
 {"id": "show-kothringi/knights/Rubble-0", "key": "ARGKoRubble", "section": "show-kothringi/knights", "pos": [28364.0, -505.4, 63.0], "turn": -1.0, "scale": 1.0, "what": "broken stone"}
@@ -208,9 +223,23 @@
 {"id": "show-kothringi/seam/Ledge-0", "key": "ARGKoLedge", "section": "show-kothringi/seam", "pos": [14000.0, 14000.0, 63.0], "turn": -0.0, "scale": 1.0, "what": "the street up the seam"}
 {"id": "show-kothringi/seam/CliffGreen-0", "key": "ARGKoCliffGreen", "section": "show-kothringi/seam", "pos": [14000.0, 14000.0, 63.0], "turn": -0.0, "scale": 1.0, "what": "what grows on the cliff"}
 {"id": "show-kothringi/seam/Awnings-0", "key": "ARGKoAwnings", "section": "show-kothringi/seam", "pos": [14000.0, 14000.0, 63.0], "turn": -0.0, "scale": 1.0, "what": "dyed cloths over the ledges"}
+{"id": "show-kothringi/seam/HerbBunch0-0", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [14051.3, 13972.0, 473.9], "turn": -0.7104, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch2-0", "key": "ARGKoHerbBunch2", "section": "show-kothringi/seam", "pos": [14068.6, 13972.0, 473.9], "turn": -0.2824, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch0-1", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [14083.1, 13972.0, 473.9], "turn": -1.4372, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch0-2", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [14099.6, 13972.0, 473.9], "turn": -0.341, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch1-0", "key": "ARGKoHerbBunch1", "section": "show-kothringi/seam", "pos": [14113.3, 13972.0, 473.9], "turn": -1.5502, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch1-1", "key": "ARGKoHerbBunch1", "section": "show-kothringi/seam", "pos": [14129.3, 13972.0, 473.9], "turn": -2.2135, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/seam/FrontLow-0", "key": "ARGKoFrontLow", "section": "show-kothringi/seam", "pos": [13475.0, 14017.5, 98.0], "turn": -0.0, "scale": 1.0, "what": "a house front"}
+{"id": "show-kothringi/seam/HerbBunch0-3", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [13554.6, 13985.3, 244.3], "turn": -0.7104, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch2-1", "key": "ARGKoHerbBunch2", "section": "show-kothringi/seam", "pos": [13572.5, 13985.3, 244.3], "turn": -0.2824, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch0-4", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [13587.6, 13985.3, 244.3], "turn": -1.4372, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch0-5", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [13604.6, 13985.3, 244.3], "turn": -0.341, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/seam/DoorReedS-0", "key": "ARGKoDoorReedS", "section": "show-kothringi/seam", "pos": [13375.2, 14010.5, 99.4], "turn": -0.0, "scale": 1.0, "what": "a door"}
 {"id": "show-kothringi/seam/FrontHigh-0", "key": "ARGKoFrontHigh", "section": "show-kothringi/seam", "pos": [14462.0, 14017.5, 504.0], "turn": -0.0, "scale": 1.0, "what": "a house front"}
+{"id": "show-kothringi/seam/HerbBunch2-2", "key": "ARGKoHerbBunch2", "section": "show-kothringi/seam", "pos": [14340.5, 13985.3, 650.3], "turn": -1.0298, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch1-2", "key": "ARGKoHerbBunch1", "section": "show-kothringi/seam", "pos": [14355.6, 13985.3, 650.3], "turn": -2.9623, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch2-3", "key": "ARGKoHerbBunch2", "section": "show-kothringi/seam", "pos": [14372.4, 13985.3, 650.3], "turn": -2.023, "scale": 1.0, "what": "a bunch of herbs"}
+{"id": "show-kothringi/seam/HerbBunch0-6", "key": "ARGKoHerbBunch0", "section": "show-kothringi/seam", "pos": [14388.4, 13985.3, 650.3], "turn": -0.3689, "scale": 1.0, "what": "a bunch of herbs"}
 {"id": "show-kothringi/seam/Forge-0", "key": "ARGKoForge", "section": "show-kothringi/seam", "pos": [13979.0, 14119.0, 302.4], "turn": -0.0, "scale": 1.0, "what": "the open forge halfway up"}
 {"id": "show-kothringi/seam/Moulds-0", "key": "ARGKoMoulds", "section": "show-kothringi/seam", "pos": [13853.0, 14070.0, 303.8], "turn": -0.1, "scale": 1.0, "what": "clay moulds"}
 {"id": "show-kothringi/seam/PropDoor-0", "key": "ARGKoPropDoor", "section": "show-kothringi/seam", "pos": [13090.0, 13961.5, 63.0], "turn": -0.0, "scale": 1.0, "what": "the mine's mouth"}

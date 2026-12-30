@@ -33,14 +33,28 @@ def bunch(m, at, L=.45, w=.26, seed=0, dry=.5):
 
 
 def herbs(w=1.4, n=5, seed=0, L=.42, up=.35):
-    """A bar of bunches: the bar lies along x at z = 0 and hangs by two cords from `up` over it: give the height of the roof there."""
+    """A bar for bunches of herbs: the bar lies along x at z = 0 and hangs by two cords from `up` over it: give the height of the roof there."""
     m, g = Mesh(), np.random.default_rng(seed)
     craft.member(m, (-w/2, 0, 0), (w/2, 0, 0), .035, .035, TIMBER, "beam0", arris=.006)
     for s in (-1, 1):
         craft.rope(m, [(s*w*.42, 0, up), (s*w*.42, 0, -.02)], .008, NEW, sides=4, tail=False)
     for i in range(n):
-        bunch(m, (-w/2+w*(i+.5)/n+g.uniform(-.03, .03), 0, -.05), L*g.uniform(.75, 1.1), .24, seed*7+i, g.uniform(.55, 1.))
+        m.hooks = [*getattr(m, "hooks", []), ((-w/2+w*(i+.5)/n+g.uniform(-.03, .03), 0, -.03), float(g.uniform(0, 3)), int(g.integers(3)))]
     return m
+
+
+def herb(k):
+    """One bunch by itself, its hook at the origin: a harvest item (items.json), so it is its own model and hangs where `herbs` says in `hooks`."""
+    m = Mesh()
+    bunch(m, (0, 0, -.02), (.36, .42, .46)[k], .24, k+3, (.95, .75, .6)[k])
+    return m
+
+
+def hang(m, q, at, a=0.):
+    """m.add for a bar of herbs: its hooks go with it. site_.py puts a bunch at each when the piece is placed."""
+    m.add(q, at, a)
+    c, s = math.cos(a), math.sin(a)
+    m.hooks = [*getattr(m, "hooks", []), *(((at[0]+c*x-s*y, at[1]+s*x+c*y, at[2]+z), a+b, k) for (x, y, z), b, k in q.hooks)]
 
 
 def coil(m, at, r=.2, turns=4, wire=True, seed=0, lie=False):
@@ -88,20 +102,6 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     z = -h*.62
     craft.rope(m, [(-w/2+w*drawn*(q*.62+.05), -.10*math.sin(q*math.pi)-.02, z+.02*math.sin(q*5)) for q in np.linspace(0, 1, 7)], .014, NEW, sides=5, col=(.8, .62, .3), tail=False)
     return m
-
-
-def cushions(m, line, seed=0, colours=("red", "blue", "yellow")):
-    """Cushions laid along points (x, y, z, yaw), each .5 wide, sat flat."""
-    st = wares.dyes(CLOTH_LOOK, CLOTH)
-    for i, (x, y, z, a) in enumerate(line):
-        c, s = math.cos(a), math.sin(a)
-        A, B = np.linspace(-1, 1, 7), np.linspace(-1, 1, 5)
-        U, V = np.meshgrid(A, B)
-        up = .10*(1-np.abs(U)**3)*(1-np.abs(V)**3)
-        for k, back in ((1, False), (-.25, True)):
-            X, Y = U*.27*(1-.06*V*V), V*.17*(1-.08*U*U)
-            P = np.stack([x+c*X-s*Y, y+s*X+c*Y, z+.045+up*k], -1)
-            m.grid(st.mat, P, np.stack([(U*.27+i*.37)/st.metres, np.asarray(st.v(colours[(i+seed) % len(colours)], .10+.38*(V+1)/2))], -1), .92-.3*back, back=back)
 
 
 def washing(a, b, sag=.25, n=5, seed=0, colours=("red", "blue", "yellow", "hide")):

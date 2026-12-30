@@ -1,0 +1,97 @@
+[
+ {
+  "scene": "pool",
+  "room": null,
+  "kind": "pool",
+  "top": [
+   0,
+   200,
+   0
+  ],
+  "foot": [
+   0,
+   200,
+   -2.3
+  ],
+  "wide": 30,
+  "deep": 2.3,
+  "colour": "green-brown, clear enough to see the drowned house",
+  "why": "the town's pool, open to the marsh on its south side"
+ },
+ {
+  "scene": "pool",
+  "room": "WetCellar",
+  "kind": "flooded",
+  "top": [
+   -1.75,
+   1.45,
+   0.62
+  ],
+  "foot": [
+   -1.75,
+   1.45,
+   0
+  ],
+  "wide": 4,
+  "deep": 0.62,
+  "colour": "green, lit from the drowned door",
+  "why": "the old house's own floor under water; eels are penned in it"
+ },
+ {
+  "scene": "deep",
+  "room": "CairnHall",
+  "kind": "pool",
+  "top": [
+   -2,
+   -0.6,
+   -0.12
+  ],
+  "foot": [
+   -2,
+   -0.6,
+   -0.9
+  ],
+  "wide": 6.6,
+  "deep": 0.8,
+  "colour": "black, still",
+  "why": "a cairn stands in it and slabs cross it"
+ },
+ {
+  "scene": "deep",
+  "room": "CairnHall",
+  "kind": "drip",
+  "top": [
+   0.3,
+   0.2,
+   8.4
+  ],
+  "foot": [
+   -1.2,
+   -0.4,
+   -0.12
+  ],
+  "wide": 0.1,
+  "deep": 0,
+  "colour": "clear",
+  "why": "rain finds the crack in the crown and falls into the pool"
+ },
+ {
+  "scene": "deep",
+  "room": "ChimeGallery",
+  "kind": "pool",
+  "top": [
+   0,
+   0,
+   -10.05
+  ],
+  "foot": [
+   0,
+   0,
+   -10.8
+  ],
+  "wide": 7.4,
+  "deep": 0.8,
+  "colour": "black, still",
+  "why": "the foot of the shaft holds the rain"
+ }
+]

@@ -102,7 +102,15 @@ class Scene:
     def put(self, key, x, y, z=None, yaw=0., what="", scale=1., door=None):
         """A piece at a place of the scene; z None stands it on the ground."""
         self.refs.append(dict(key=key, at=(float(x), float(y), self.g(x, y) if z is None else float(z)), yaw=float(yaw), scale=scale, what=what, door=door))
-        return self.refs[-1]
+        r = self.refs[-1]
+        self.herbs(key, r)
+        return r
+
+    def herbs(self, key, r):
+        """The bunches of herbs that hang on a piece: each is a thing of its own, harvested where it hangs."""
+        for (hx, hy, hz), a, k in getattr(PIECES.get(key), "hooks", ()):
+            c, s = math.cos(r["yaw"]), math.sin(r["yaw"])
+            self.refs.append(dict(key=piece(f"HerbBunch{k}", lambda k=k: __import__("ko_dress").herb(k)), at=(r["at"][0]+c*hx-s*hy, r["at"][1]+s*hx+c*hy, r["at"][2]+hz), yaw=r["yaw"]+a, scale=1., what="a bunch of herbs", door=None))
 
     def fire(self, i, kind, at, width=None, fixture="", outside=True, **k):
         self.fires.append(dict(id=f"{self.name}/{i}", kind=kind, at=list(map(float, at)), fixture=PRE+fixture if fixture else "built in", **({"width": width} if width else {}), **k))
@@ -154,6 +162,7 @@ class Space:
 
     def put(self, key, x=0., y=0., z=0., yaw=0., what="", door=None):
         self.refs.append(dict(key=key, at=(float(x), float(y), float(z)), yaw=float(yaw), scale=1., what=what, door=door))
+        Scene.herbs(self, key, self.refs[-1])
 
     def round(self, key, r, a, z=0., what=""):
         """A piece made to stand against a straight wall, set against a round one of radius r at a degrees, facing the middle."""

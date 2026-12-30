@@ -130,7 +130,9 @@ def oldwall():
     """A stand-in for the older people's white wall behind the joint: the held Ayleid pieces go here."""
     m, g = Mesh(), np.random.default_rng(4)
     C = [cuboid((-2.7+1.8*i+(.9 if j % 2 else 0), .3, -.1+.9*j), (1.78, .5, .88), 0) for j in range(5) for i in range(4)]
-    stones(m, C, MOON, np.array([1., 1., 1.]), .025, .004, g)
+    for c in C:
+        c[[0, 1, 4, 5], 1] -= g.uniform(0, .05)
+    stones(m, C, MOON, np.array([.74, .80, .82])*g.uniform(.82, 1.04, len(C))[:, None], .03, .006, g)
     return m
 
 
@@ -141,12 +143,10 @@ def ringwall():
 
 
 def front():
-    m = K.wall(8.4, 4.6, 1., [dict(x=0, w=1.7, h=2.6)], top=lambda x: 4.7-np.floor(np.abs(np.asarray(x))/.7)*.42, seed=12, bow=.5, moss=.55)
+    m = K.wall(8.4, 4.6, 1., [dict(x=0, w=1.7, h=2.6)], top=lambda x: 4.7-np.floor(np.abs(np.asarray(x))/.7)*.42, seed=12, bow=.5, moss=.55, glass=[(-3.7, 3.7, 1.5, 4.0, 110, 5)], off=[(-1.95, 1.75, .62), (1.95, 1.75, .62), (0, 3.45, .58)])
     for s, c in ((-1, "tri0"), (1, "tri2")):
-        K.disc_cut(m, (s*1.95, -1.02, 1.75), (0, -1, 0), 1.0, c)
-    K.disc_cut(m, (0, -1.10, 3.45), (0, -1, 0), .9, "hand")
-    K.beads(m, lambda s, z, d: np.stack([s, 0*s-1.02-d, z], -1), -1.1, 1.1, 2.75, 3.05, 16, 3)
-    K.beads(m, lambda s, z, d: np.stack([s, -1.0+.13*np.abs(s)*0-d+.5*(2*s/8.4)**2, z], -1), -3.4, 3.4, 1.9, 3.6, 30, 5)
+        K.disc_cut(m, (s*1.95, -1.06, 1.75), (0, -1, 0), 1.0, c)
+    K.disc_cut(m, (0, -1.12, 3.45), (0, -1, 0), .9, "hand")
     f = L.Face((-4.2, -.62, 0), (4.2, -.62, 0), (-4.2, -.62, 4.0), (4.2, -.62, 4.0))
     f.at = (lambda at: lambda s, h, d=0.: at(s, np.asarray(h)-np.floor(np.abs(np.asarray(s, float)-4.2)/.7)*.42*(np.asarray(h) > 2.6), d+.48*(1-((np.asarray(s, float)-4.2)/4.2)**2)))(f.at)
     for i, s in enumerate((.9, 2.5, 3.9, 5.6, 7.3)):
@@ -182,6 +182,17 @@ def bank():
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
             x, y = self.x0+s, 3.3+2.2*up/self.H
             return np.stack([x, y-d*.6, np.maximum(ground(x.ravel(), y.ravel()).reshape(x.shape), 2.2)+d*.7], -1)
+    class Behind(Slope):                                     # the bare bank between the wall's head and the brow
+        def at(self, s, up, d=0.):
+            s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
+            x, y = self.x0+s, 2.72+2.1*up/self.H
+            return np.stack([x, y-d*.75, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.6], -1)
+    for i in range(6):
+        L.climber.climb(m, Behind(-5.2+1.75*i, 2.0), 1.0, L.LOOK, high=4.0-.4*(i % 2), wide=1.9, seed=i+110)
+    for i in range(16):                                      # stones that hold it
+        x = -4.6+.62*i
+        y = 3.0+.5*(i % 3)
+        stones(m, [cuboid((x, y, h(x, y)-.18), (g.uniform(.4, .8), .5, g.uniform(.3, .5)), g.uniform(-.4, .4))], ROCK, .8*np.array([.9, 1., .75]), .08, .04, g)
     for i, (x0, w) in enumerate(((-4.8, 3.4), (-1.7, 3.4), (1.5, 3.5))):
         L.climber.spill(m, Brow(x0, w), .1, w-.1, L.LOOK, drop=2.4, seed=i+90, back=.6)
     for x0, y0, x1 in ((-6.5, 8.4, -4.4), (-6.5, 8.4, -7.8), (-6.5, 8.4, -10.4), (-1.6, 12.0, -2.2), (9.4, 13.0, 6.2), (9.4, 13.0, 9.9), (-6.5, 8.4, -3.0), (4.0, 9.0, 4.6)):
@@ -228,7 +239,7 @@ def build():
     S.put("ChimeDoor", 0, 2.1, .66, 0, "the gate of the cairn hall", door="deep/mouth/out")
     S.doors.append(dict(id="mouth", slot="deep/mouth/out", building="Front", key="ChimeDoor", to="CairnHall", at=[0, 2.1, .66], turn=0., arrival=[0, .4, .7], w=1.7, h=2.6))
     S.put("Hoist", 4.6, 11.6, None, .5, "the hoist that let the dead down")
-    S.put("Menhir0", -4.8, -1.4, None, .4, "a standing stone"); S.put("Menhir3", 5.2, -2.2, None, -.5, "a standing stone"); S.put("Menhir3", -6.4, 3.2, None, 1.2, "a standing stone")
+    S.put("Menhir0", -4.8, -1.4, None, .4, "a standing stone"); S.put("Menhir3", 5.2, -2.2, None, -.5, "a standing stone"); S.put("Menhir3", -8.4, -1.2, None, 1.2, "a standing stone")
     S.put("Cairn3", -8.4, -4.4, None, .8, "an opened cairn"); S.put("Cairn4", 8.6, .6, None, -.6, "an opened cairn"); S.put("Cairn1", 9.6, 7.6, None, 0, "a cairn on the slope")
     S.put("Rubble", 3.9, 1.0, None, .3, "fallen stones")
     S.views = {"from the path": ((-3.5, -15.5, 2.5), (.6, 3, 3.4), 26), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
@@ -336,8 +347,8 @@ def gallery(S):
     p, y = PATH.frame(1.6)
     q, _ = PATH.frame(8.6)
     R.view("coming in", p+[0, 0, 1.7], q+[0, 0, 1.4], 18)
-    p, y = PATH.frame(13.6)
-    q, y2 = PATH.frame(17.8)
+    p, y = PATH.frame(16.9)
+    q, y2 = PATH.frame(21.2)
     q = q+[-.25*math.sin(y2), .25*math.cos(y2), 0]
     R.view("half way down", p+[.80*math.sin(y), -.80*math.cos(y), 1.7], q+[0, 0, 1.25], 17)
     a = WINDOWS[2]*D
@@ -371,7 +382,7 @@ def cairns(S):
         R.door(f"{slot}/in", x, y, 0, a+180, 1.7, 2.6, to, says, leaf="ChimeDoor", partner=partner)
         R.refs[-1]["at"] = (x, y, 0.)
         R.put("Behind", x+.45*math.cos(a*D), y+.45*math.sin(a*D), 0, a*D-math.pi/2, "what lies past the bars")
-    R.lights += [dict(id="eye", kind="daylight", at=[.3, .2, 7.4], radius=13., strength=1.5, colour=[.86, .94, 1.], shadow=True, fixture="the crack in the crown"), dict(id="old", kind="glow", at=[-9.75, 0, 1.6], radius=6., strength=1.3, colour=[.35, .80, 1.], shadow=True, fixture="light of the older people's stones, through the split"), dict(id="pool", kind="glow", at=[-3.6, 1.6, .7], radius=4., strength=.35, colour=[.35, .70, .85], shadow=False, fixture="the pool")]
+    R.lights += [dict(id="eye", kind="daylight", at=[.3, .2, 7.4], radius=13., strength=1.5, colour=[.86, .94, 1.], shadow=True, fixture="the crack in the crown"), dict(id="old", kind="glow", at=[-9.75, 0, 1.6], radius=6., strength=.8, colour=[.35, .80, 1.], shadow=True, fixture="light of the older people's stones, through the split"), dict(id="pool", kind="glow", at=[-3.6, 1.6, .7], radius=4., strength=.35, colour=[.35, .70, .85], shadow=False, fixture="the pool")]
     R.fires += [dict(id="lamp", kind="candle", fixture="ARGKoLamp", at=[2.4, -2.2, 2.45], light=True, why="a copper lamp the robbers have filled"), dict(id="t1", kind="torch", fixture="built in", at=[-1.9, 8.8, 2.0], light=True, why="beside the way up"), dict(id="t2", kind="torch", fixture="built in", at=[3.2, -8.4, 2.0], light=True, why="beside the way out"),
                 dict(id="c1", kind="candle", fixture="held", at=[6.35, -.7, .35], light=True, why="somebody still brings her one"), dict(id="t3", kind="torch", fixture="built in", at=[-6.9, 5.6, 2.1], light=True, why="stuck in the rock by the robbers")]
     for i, (p, x, y, a, why, role, k) in enumerate((("household chest", 6.4, -2.2, 160, "what the robbers have from the opened cairn", "container", dict(owner="the robbers", contents="loot", lock=3, must=True)), ("tied sack", 5.9, -6.0, 120, "silver and glass", "store", {}), ("crate", 4.4, -6.4, 100, "picks and bars", "store", {}), ("rope coil", 3.4, -5.2, 0, "to bring it up", "store", {}), ("wide jar", 2.4, 7.4, -90, "ashes", "store", {}), ("painted urn", -1.4, 7.6, -90, "ashes", "store", {}),
