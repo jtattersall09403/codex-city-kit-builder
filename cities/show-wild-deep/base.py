@@ -60,7 +60,11 @@ class Space:
         self.lights.append(dict(kind=kind, id=id, at=[round(float(v), 2) for v in at], radius=radius, strength=strength, colour=list(colour), shadow=shadow, fixture=fixture))
 
     def plant(self, kind, at, tall, wide=None, **k):
-        self.plants.append({"id": f"{self.name}-{kind}-{len(self.plants)}", "kind": kind, "at": [round(float(v), 3) for v in at], "tall": round(tall, 2), "wide": round(wide or tall*.9, 2), "turn": round(len(self.plants)*2.4 % 6.28, 2), **k})
+        from lite.plants import KINDS
+        q = KINDS[kind]
+        tall = min(max(tall, q["least"]), q["most"])
+        wide = max(wide or 0., q["spread"]*tall)
+        self.plants.append({"id": f"{self.name}-{kind}-{len(self.plants)}", "kind": kind, "at": [round(float(v), 3) for v in at], "tall": round(tall, 2), "wide": round(wide, 2), "turn": round(len(self.plants)*2.4 % 6.28, 2), **k})
 
     def held(self, id, base, at, turn=0., why="", scale=1.):
         self.heldrows.append(dict(id=id, base=base, at=[round(float(v), 3) for v in at], turn=round(turn, 4), scale=scale, why=why))

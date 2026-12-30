@@ -1,15 +1,14 @@
-"""python kits/wild-deep/sculpt.py bake DIR NAME=HEIGHT[:TRIANGLES[:TURN]] ...     Sculpts to one sheet and light meshes, once, when a figure is made.
+"""python kits/core/lite/sculpt.py bake DIR OUT/SHEET NAME=HEIGHT[:TRIANGLES[:TURN]] ...     Sculpts to one sheet and light meshes, once, when a piece is made.
 
-A figure a player looks in the face is not drawn by hand: a picture of it alone on a plain ground is made from its study, an image-to-model maker turns the picture into a sculpt (DIR/NAME.glb), and this
-brings the sculpt to the game's cost: a few thousand triangles, laid out in its own square of one sheet, with the sculpt's folds baked into the sheet's colour and normals. What it writes in kits/wild-deep/made
-is all the kit needs: the sculpts are not kept. Up to four figures share a sheet."""
+What a player looks in the face, or what a scene is known by, is not drawn by hand: a picture of it alone on a plain ground is made from its study, an image-to-model maker turns the picture into a sculpt
+(DIR/NAME.glb), and this brings the sculpt to the game's cost: a few thousand triangles, laid out in its own square of one sheet, with the sculpt's folds baked into the sheet's colour and normals. What it
+writes, SHEET.npz, SHEET_d.jpg and SHEET_n.jpg, is all the kit needs: the sculpts are not kept. Up to four pieces share a sheet. Height is in metres, turn in degrees; a piece looks to -y, its foot at 0."""
 import math
 import sys
 from pathlib import Path
 
 import numpy as np
 
-MADE = Path(__file__).resolve().parent/"made"
 SIZE = 2048
 
 
@@ -135,7 +134,6 @@ def bake(src, wants):
         print(name, len(T), "triangles from", len(hi.data.polygons), flush=True)
         for o in (hi, lo):
             bpy.data.objects.remove(o)
-    MADE.mkdir(exist_ok=True)
     A = {}
     for k, im in sheets.items():
         a = np.empty(SIZE*SIZE*4, "f4")
@@ -147,21 +145,21 @@ def bake(src, wants):
 
 def main(a):
     from PIL import Image
-    src, wants = Path(a[0]), []
-    sheet, a = (a[1][2:], a[2:]) if a[1].startswith("--") else ("dead", a[1:])
+    src, out_, wants, a = Path(a[0]), Path(a[1]), [], a[2:]
+    out_.parent.mkdir(parents=True, exist_ok=True)
     for w in a:
         n, r = w.split("=")
         r = [float(q) for q in r.split(":")]
         wants.append((n, r[0], int(r[1]) if len(r) > 1 else 3000, math.radians(r[2]) if len(r) > 2 else 0.))
     out, d, n = bake(src, wants)
-    np.savez_compressed(MADE/f"{sheet}.npz", **{k: v.astype("f2") if not k.endswith("U") else v for k, v in out.items()})
-    Image.fromarray(d).save(MADE/f"{sheet}_d.jpg", quality=90)
-    Image.fromarray(n).save(MADE/f"{sheet}_n.jpg", quality=88, subsampling=0)
+    np.savez_compressed(out_.with_name(out_.name+".npz"), **{k: v.astype("f2") if not k.endswith("U") else v for k, v in out.items()})
+    Image.fromarray(d).save(out_.with_name(out_.name+"_d.jpg"), quality=90)
+    Image.fromarray(n).save(out_.with_name(out_.name+"_n.jpg"), quality=88, subsampling=0)
 
 
-def figure(sheet, name):
-    """A baked figure: (triangles' corners, their normals, their places on the sheet), its foot at 0, in metres, looking to -y."""
-    z = np.load(MADE/f"{sheet}.npz")
+def figure(folder, sheet, name):
+    """A baked piece: (triangles' corners, their normals, their places on the sheet), its foot at 0, in metres, looking to -y."""
+    z = np.load(Path(folder)/f"{sheet}.npz")
     return tuple(z[f"{name}_{k}"].astype(float) for k in "PNU")
 
 

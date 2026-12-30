@@ -368,7 +368,7 @@ def egg():
 
 
 def made(name):
-    """A sheet baked from sculpts once (sculpt.py): their colour and normals, with the wet and the wear of the place added here."""
+    """A sheet baked from sculpts once (kits/core/lite/sculpt.py): their colour and normals, with the wet and the wear of the place added here."""
     from PIL import Image
     d, n = (np.asarray(Image.open(HERE/"made"/f"{MADE[name]}_{k}.jpg").convert("RGB"), "f4") for k in "dn")
     g = d.mean(-1)/255

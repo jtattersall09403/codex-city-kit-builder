@@ -93,7 +93,7 @@ def feather_rock():
         q = H.snap((STACK[0]+5.2*math.cos(a), STACK[1]+5.2*math.sin(a), R.choice((R.uniform(.6, 3.5), R.uniform(12, 13.8)))), .03)
         o = H.out_(q)*(1, 1, 0)
         g.creeper(m, q, R, R.choice(("ivy", "trails", "curtain")), R.uniform(.6, 1.2), R.uniform(.8, 2.2), o/max(np.linalg.norm(o), .3))
-    s.piece("CliffCreeper", m, kind="building")
+    s.piece("WhiteCliffGreen", m, kind="building")
     # nests in the holes and on the sills
     s.store("NestWide", nest(1.75, "nest wide", 170, .42), kind="furniture")
     s.store("NestSmall", nest(1.1, "nest small", 120, .45, 6), kind="furniture")
@@ -207,13 +207,6 @@ def feather_rock():
     T = [(x, y) for x, y in ((R.uniform(-28, 28), R.uniform(-24, 4)) for _ in range(900)) if abs(x-3.4-.10*(y+4)) > 1.5 and np.hypot(x-STACK[0], y-STACK[1]) > 6.2 and y < front(x)-1.5 and np.sin(x*.8)*np.sin(y*.7+1) > -.35]
     g.grass(m, [(x, y, H.drop((x, y, 5.)) or 0.) for x, y in T[:300]], R, (.35, .95), (.62, .72, .34), 12)
     s.piece("CliffSedge", m, kind="building")
-    m = mesh.Mesh()                                                    # long moss in the trees that frame the rock
-    for x, y, h in ((15.5, -33, 12.5), (-9., -34, 11), (20, -17, 12), (-24, -14, 11), (12, -23, 9), (-20, -22, 11), (24, -8, 10)):
-        z0 = float(around(x, y)) if abs(y) > 24 else (H.drop((x, y, 21.)) or 0)
-        for _ in range(26):
-            a, q = R.uniform(0, 6.28), h*.30*R.uniform(.3, 1.)
-            g.creeper(m, (x+q*math.cos(a), y+q*math.sin(a), z0+h*R.uniform(.52, .74)), R, "beard", R.uniform(.16, .36), R.uniform(.9, 2.2))
-    s.piece("TreeMoss", m, kind="building")
     s.ground = (-100, -100, 100, 100, around, LOAM)
     s.extra.update(sun=(17, 218), exposure=-.05)
     s.view("from the path", (4.8, -31., 2.2), (-2.4, 0, 9.2), 16)

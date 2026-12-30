@@ -576,11 +576,11 @@ MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead
 
 
 def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, low=1.):
-    """A sculpt of made/ (sculpt.py), facing -y before yaw, its foot at `at`. tall: its height in metres, or as it was made; wide: how much broader than it was made for its height. low: how dark its foot is."""
-    from sculpt import figure
+    """A sculpt of made/ (kits/core/lite/sculpt.py), facing -y before yaw, its foot at `at`. tall: its height in metres, or as it was made; wide: how much broader than it was made for its height. low: how dark its foot is."""
+    from lite.sculpt import figure
     import stock
     sheet, k = MADE[name]
-    P, N, U = figure(sheet, k)
+    P, N, U = figure(stock.HERE/"made", sheet, k)
     z = tall/P[..., 2].max() if tall else 1.
     S = np.array([z*wide, z*wide, z])
     a, b = math.cos(yaw), math.sin(yaw)
@@ -596,8 +596,9 @@ def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, 
 
 def dead(M, at, yaw, R, pose="stands", scale=1., col=(1., .97, .9)):
     """A traveller the lime has covered. pose: shields (an arm before the eyes), kneels, slumps (sits), robed (long since covered)."""
-    from sculpt import figure
-    made(M, pose, at, yaw, figure(*MADE[pose])[0][..., 2].max()*scale, col=col, low=.62)
+    from lite.sculpt import figure
+    from stock import HERE
+    made(M, pose, at, yaw, figure(HERE/"made", *MADE[pose])[0][..., 2].max()*scale, col=col, low=.62)
 
 
 def nest(M, at, r, R, sticks=110, deep=.34, feathers=9):

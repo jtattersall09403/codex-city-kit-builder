@@ -134,7 +134,7 @@ def burner_yard():
     kx, ky = 3.2, -9.6
     s.piece("EverKiln", K, kind="building", at=(kx, ky, float(land(kx, ky))-.05), yaw=-.5)
     b = np.array([[math.cos(-.5), -math.sin(-.5)], [math.sin(-.5), math.cos(-.5)]])@np.array(bed[:2])
-    s.fire("ever-fire", "forge", (kx+b[0], ky+b[1], float(land(kx, ky))+bed[2]), .8, light_at=[round(kx-.9, 2), round(ky-2.6, 2), 1.4], shadow=False, fixture="built in")
+    s.fire("ever-fire", "forge", (kx+b[0], ky+b[1], float(land(kx, ky))+bed[2]), .8, light_at=[round(float(kx+b[0]*1.7), 2), round(float(ky+b[1]*1.7), 2), 1.3], shadow=False, fixture="built in")
     s.fire("ever-smoke", "smoke", (kx, ky, float(land(kx, ky))+3.2), light=False, why="the head of the kiln")
     s.piece("Rail", p.rail(9.), kind="furniture", at=(4.4, -4.9, float(land(8, -4.6))-.02), yaw=.06)
     s.store("OreCart", p.ore_cart(), kind="furniture")

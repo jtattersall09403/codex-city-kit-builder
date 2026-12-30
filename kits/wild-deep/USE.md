@@ -23,9 +23,11 @@ Caves, caverns, sinkholes, cliffs and burrows of every country, and the building
 
 ## What grows and lies in it: `growth.py`
 
-`rootfall` (roots that braid and flare at their foot), `figtree` (an old fig over a hole), `crawl`, `log`, `creeper`, `mosslocks`, `tufts` and `grass`, `caps` (glowing, .3 to 1.9 m), `shelves`, `sprouts`, `icicles`, `straws`, `drapery`, `crystals` and `crust` (any colour), `egg` (lit or dark), `arc`, `scales`, `nest`, `plumes`, `castskin`, `talus`, `stones`. Each asks the rock where it is, so nothing hangs in the air. Fire in rock is `fissure`, a ribbon that runs over the drawn wall and forks; a thin place in black glass is `thinplace`. Rock furred with light is a sheet, laid by `pick=` when the rock is cut (`cities/show-wild-deep/jungle.py`, the burrow).
+`rootfall` (roots that braid and flare at their foot), `figtree` (an old fig over a hole), `crawl`, `log`, `creeper`, `mosslocks`, `tufts` and `grass`, `caps` (glowing, .3 to 1.9 m), `shelves`, `icicles`, `straws`, `drapery`, `crystals` and `crust` (any colour), `egg` (lit or dark), `arc`, `nest`, `plumes`, `castskin`, `talus`, `stones`. Each asks the rock where it is, so nothing hangs in the air. Fire in rock is `fissure`, a ribbon that runs over the drawn wall and forks; a thin place in black glass is `thinplace`. Rock furred with light is a sheet, laid by `pick=` when the rock is cut (`cities/show-wild-deep/jungle.py`, the burrow).
 
-`dead(pose)` is a traveller under lime: `shields`, `kneels`, `slumps`, `robed`. They are sculpts brought to about 3,000 triangles by `sculpt.py`; a figure of your own is made the same way: its picture alone on a plain ground from your study, an image-to-model maker, `python kits/wild-deep/sculpt.py bake DIR name=height`.
+`made(M, name, at, yaw, tall)` lays a sculpt: `bole` (a trunk of black glass), `roots`, `twigs` (a nest), `mossy` (river stones), `forge`, `pans`, `chimney`, `rubble`, `column`, `drips`, `eggs` (a storm beast's nest), `clam`. `dead(pose)` is a traveller under lime: `shields`, `kneels`, `slumps`, `robed`. A defining piece of your own is made the same way, by [materials and methods](../../docs/materials-and-methods.md), "A piece from a sculpt".
+
+What a player may take has its own small models: `glowbud`, `fallen` (feathers) and the kelp bunch, with their rows in `items.json`.
 
 ## Water
 
