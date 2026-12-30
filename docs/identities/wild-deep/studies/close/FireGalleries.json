@@ -1,0 +1,187 @@
+{
+ "leave": "the rolled mats and the chest on the gangway",
+ "study_sha": "2c0deda2f7e01f235ed178e7a4100a924aece2dac681262aeb29d8178f490ab8",
+ "renders": [
+  "great-wheel-6.jpg",
+  "great-wheel-7.jpg"
+ ],
+ "renders_sha": [
+  "9c6aaf1dd38c34ce2aa405ee2ed827f8b50129ea874f91821bc1ba1792b400a3",
+  "e04fd86f67c188b923ed5917168685b6d09cdb9dd43087515bef241eee01ace9"
+ ],
+ "whole": {
+  "score": 55,
+  "says": "study: black blocky peat, hot orange cracks sunk in rock, fire, grey ash, full camp; ours orange-tan faceted lumps and leather floor, pink-white cracks on panels, no flames, ash or crystals in view"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "black ledged peat roof and wall, thin strata, a forked crack with fire deep in it",
+   "ours": [
+    0.5,
+    0,
+    3.8,
+    3
+   ],
+   "render": 1,
+   "there": "pale faceted boulders",
+   "says": "study richer: fine black strata, crack with deep hot core; ours tan low-poly facets, smeared stretched texture, no forked crack on the roof",
+   "score": 50
+  },
+  {
+   "square": "A2",
+   "shows": "layered peat roof flowing into the head of a rough tapered pillar, smoke",
+   "ours": [
+    3.6,
+    1,
+    6,
+    4
+   ],
+   "render": 1,
+   "there": "faceted roof slabs and block pillar head",
+   "says": "study: layered roof flows into a tapered bark-rough pillar; ours stacked blocks and folded paper-like slabs, stretched texture",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "low roof of broken thin strata, pillar heads, smoke, far glow",
+   "ours": [
+    5.5,
+    0,
+    8.5,
+    3
+   ],
+   "render": 1,
+   "there": "roof slabs with gaps to a flat striped shell",
+   "says": "study: continuous broken strata; ours separate flat-faced slabs float under a smooth banded shell, ragged cut edges",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "roof turning down into wall, blocky fractures, a crack with fire in it",
+   "ours": [
+    7.4,
+    1,
+    9.8,
+    5
+   ],
+   "render": 1,
+   "there": "cracked slab panel on a dark flat wall",
+   "says": "study: roof turns into blocky wall with a crack in it; ours flat smooth roof, detached slab panel, little depth",
+   "score": 45
+  },
+  {
+   "square": "B1",
+   "shows": "blocky cracked wall with a wide forked fire crack lighting its sides, rubble at foot",
+   "ours": [
+    7.6,
+    3,
+    9.6,
+    5
+   ],
+   "render": 1,
+   "there": "one cracked slab standing off the wall",
+   "says": "study: deep blocks, crack sunk in them lighting its sides; ours a flat cut-out panel with edges showing, pink-white stripes with colour fringes, no hot orange core",
+   "score": 45
+  },
+  {
+   "square": "B2",
+   "shows": "table with bottles, pot, scales, scoops; sacks and salt basket; bark-rough pillar; crystal ledge",
+   "ours": [
+    6.7,
+    5.5,
+    9,
+    8
+   ],
+   "render": 1,
+   "there": "table with one jug, two loaves, a tool, a basket",
+   "says": "study: full table of bottles, pot, scales, sacks, salt basket; ours sparse, plain jug, no salts or scales",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "fire pit with blue-footed flames and embers, sulphur needle clumps, pillars, ash",
+   "ours": [
+    1.4,
+    4.6,
+    4.3,
+    6.8
+   ],
+   "render": 1,
+   "there": "rubble pit with pale glowing faces and sulphur",
+   "says": "study: flames with blue feet, embers, smoke; ours no flame or ember, glow reads as white-pink foil on smooth boulder lumps, sulphur small",
+   "score": 45
+  },
+  {
+   "square": "B4",
+   "shows": "wall with a bright fire crack over a ledge heaped with green and violet salt crystals, chest and basket",
+   "ours": [
+    6.3,
+    3.4,
+    8,
+    6
+   ],
+   "render": 1,
+   "there": "cracked slab panel over bare dark ledge",
+   "says": "study: crack over a ledge heaped with crystals, basket; ours no crystals or salts on the ledge, crack flat and floating",
+   "score": 30
+  },
+  {
+   "square": "C1",
+   "shows": "drift of grey ash with black fallen blocks, kerb stones, grooved peat floor",
+   "ours": [
+    1.8,
+    6.6,
+    4,
+    8.8
+   ],
+   "render": 1,
+   "there": "bare rippled floor, sack, bed edge",
+   "says": "study: grey ash drift, black fallen blocks, grooved peat; ours no ash, no blocks, floor like wet folded leather",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "two wide iron pans with handles on a stone kerbed trench of glowing coals, steam",
+   "ours": [
+    4.7,
+    6,
+    7.2,
+    7.8
+   ],
+   "render": 1,
+   "there": "two pans on a stone kerb over a white glow",
+   "says": "pans and kerb present; study richer: coals, steam, brine surface, stone wear; ours burnt-out white light, no coals, smooth pale stones",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "broken floor plates with a branching fire crack, low table, lantern",
+   "ours": [
+    3,
+    7,
+    6.8,
+    10
+   ],
+   "render": 1,
+   "there": "rippled floor and two sacks",
+   "says": "study: broken plates with branching fire crack; ours no floor crack at all, soft swirled ripples read as cloth",
+   "score": 35
+  },
+  {
+   "square": "C4",
+   "shows": "drift of gritty grey ash with black angular blocks against a broken wall foot, salt basket",
+   "ours": [
+    7.6,
+    6.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "bare floor, table leg, bed mat",
+   "says": "study: ash drift, angular blocks, broken wall foot; ours empty flat smeared floor",
+   "score": 20
+  }
+ ],
+ "whole_sha": "c6762848f7e684ef4bfb5cc044b84de24c57873d28200149f212d7b979aa379f"
+}

@@ -1,0 +1,185 @@
+{
+ "leave": "the flagged floor: hers is a deck",
+ "study_sha": "58075317560a80ceef11324d2e58284d6ce7cf2cd139adc7413a833ef5ef51bb",
+ "renders": [
+  "stacks-by-the-fall-5.jpg"
+ ],
+ "renders_sha": [
+  "0e216ff2ae9d82a4abf79f17fb2386ded0df9418eb6b6469503165e49bd1b468"
+ ],
+ "whole": {
+  "score": 50,
+  "says": "study: sculpted pearl shell roof over a crowded rock-and-board room; ours flat smeared fan roof with black gaps, a bare beam across the view, empty floor, blurred chimney, few goods"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "chimney of dark shore stones to the roof, thick rolled pearl shell lip, netted floats, rock",
+   "ours": [
+    0.8,
+    0.8,
+    3,
+    3.6
+   ],
+   "render": 1,
+   "there": "blurred chimney, flat beam, net wires, black gap",
+   "says": "study richer: round stones, thick shell lip on a timber; ours soft smeared chimney, thin aliased net, black void above the wall, no shell edge",
+   "score": 35
+  },
+  {
+   "square": "A2",
+   "shows": "deep rolling ribs of banded mother of pearl, netted float, ear shells, kelp hung from them",
+   "ours": [
+    2.4,
+    0,
+    5,
+    3.2
+   ],
+   "render": 1,
+   "there": "flat striped plane and a pole",
+   "says": "study: deep glossy ribs with banding and hung goods; ours a flat smeared fan texture with no relief, black gaps",
+   "score": 25
+  },
+  {
+   "square": "A3",
+   "shows": "ribbed pearl shell with a sagging net of floats, dried kelp and fish",
+   "ours": [
+    4,
+    0,
+    6.8,
+    3.2
+   ],
+   "render": 1,
+   "there": "flat striped plane and a pole",
+   "says": "study: ribs, sagging net of floats, kelp, fish; ours bare smeared plane and a plain beam",
+   "score": 20
+  },
+  {
+   "square": "A4",
+   "shows": "scalloped shell lip, black wet rock behind, thick plank wall head with coiled rope",
+   "ours": [
+    6.8,
+    0,
+    9.4,
+    3.2
+   ],
+   "render": 1,
+   "there": "straight plank wall to a black gap",
+   "says": "study: scalloped lip over wet rock, coiled rope; ours flat walls, shell absent, black void, no rope",
+   "score": 40
+  },
+  {
+   "square": "B1",
+   "shows": "stone chimney with plank mantel and shells, shelf with bottles and coils, leaded pane window",
+   "ours": [
+    0,
+    2.8,
+    3,
+    6.4
+   ],
+   "render": 1,
+   "there": "chimney, mantel, bare shelves",
+   "says": "study: shells and bottles on mantel, full shelf, window; ours soft blurred stone, mantel empty, shelf near empty",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "leaded bubbled windows, shelf of floats and coils, lantern, quill and scroll, bed on rock ledge",
+   "ours": [
+    0,
+    2.6,
+    2.6,
+    5.6
+   ],
+   "render": 1,
+   "there": "chimney and a plank wall with one bowl",
+   "says": "study: leaded windows, stocked shelf, lantern, desk things; ours no window, one bowl, empty boards",
+   "score": 25
+  },
+  {
+   "square": "B3",
+   "shows": "bed with pillows and lamp in rock cave, post with coiled rope, fish hung, painted boards",
+   "ours": [
+    4.4,
+    4.8,
+    6.6,
+    6.8
+   ],
+   "render": 1,
+   "there": "flat pallet bed, pots, dark rock backdrop",
+   "says": "study: rock alcove with lit lamp, pillows, woven blanket, post with rope; ours dim flat rock wall, no lamp, bare pallet",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "tall ridged half shell with thick hinge, finely inked coast, painted wreck boards, rope",
+   "ours": [
+    7.1,
+    4.4,
+    9.6,
+    8
+   ],
+   "render": 1,
+   "there": "inked half shell before boards and a hole to sky",
+   "says": "study: ridged thick shell, fine coastlines, rope on wall; ours smoother disc, coarse broken pixel lines, raw sky hole behind",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "stone hearth with flames, logs, iron crane and pot, ring of stones, wood bucket",
+   "ours": [
+    0.5,
+    5.8,
+    3.2,
+    9
+   ],
+   "render": 1,
+   "there": "big jar in front of hearth, flame glow",
+   "says": "study: logs, flames, crane, pot, wood bucket; ours no pot, crane or logs, blown glow, soft stones, a plain jar blocks the hearth",
+   "score": 35
+  },
+  {
+   "square": "C2",
+   "shows": "desk with chair, rush mat, flagstones, rock steps, shells",
+   "ours": [
+    5.8,
+    5.3,
+    7.3,
+    7.6
+   ],
+   "render": 1,
+   "there": "table, stool, bottle, plates",
+   "says": "study: desk with quill, scrolls, chair, rush mat; ours thin table, no chair, mat or writing things",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "iron-bound domed chest, bucket, coiled rope, two rush mats on worn planks, rock ledge",
+   "ours": [
+    3.1,
+    5.9,
+    5.9,
+    7.6
+   ],
+   "render": 1,
+   "there": "plain box chest, crates, stool, basket",
+   "says": "study: iron-bound chest, bucket, coiled rope, mats, worn gapped planks; ours smooth chest, no rope, even clean boards",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "shell's heavy timber cradle, two wicker baskets with handles, mat, boards",
+   "ours": [
+    7,
+    6.8,
+    9.6,
+    9.8
+   ],
+   "render": 1,
+   "there": "shell cradle on boards",
+   "says": "study: braced timber cradle and two large baskets; ours two blocky feet and a bar, no baskets",
+   "score": 45
+  }
+ ],
+ "whole_sha": "a179cdc6af846959ffe138897e6b5e76498da55ef50caf910b0928dff5421eb2"
+}

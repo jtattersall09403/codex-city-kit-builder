@@ -1,0 +1,187 @@
+{
+ "leave": "the largest shells near the eye",
+ "study_sha": "0d24897ec2fb9fb2414e50c78519d2766d01691cffc2c7568022d7e82108a0b7",
+ "renders": [
+  "stacks-by-the-fall-7.jpg",
+  "stacks-by-the-fall-8.jpg"
+ ],
+ "renders_sha": [
+  "0b110c7860d76f6f6294b10864d93fa666bae97c0c207f1be2841f24ce0d1f12",
+  "e35e1216c79dc1e3fd27bb45bef31d50e40e21643ed916f1c67221d5c255b7f8"
+ ],
+ "whole": {
+  "score": 70,
+  "says": "cave, floor and pool near the study; study richer in shell form and pearl, twisted cords, and the offering foreground (ledge, lamp, cairns, coins, shells); ours has brown eggs, flat swirl discs, a blown-out lamp"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "strings of ribbed and pearl shells before layered wet rock",
+   "ours": [
+    0,
+    0.3,
+    3,
+    4.5
+   ],
+   "render": 1,
+   "there": "shell strings before layered rock",
+   "says": "study richer: shells have ribs, lips and pearl; ours mostly smooth tan eggs and flat discs, little edge or wear",
+   "score": 75
+  },
+  {
+   "square": "A2",
+   "shows": "big pearl-lined ear shells with lips on twisted cord, many shell strings, rock",
+   "ours": [
+    2.4,
+    0,
+    5,
+    4
+   ],
+   "render": 1,
+   "there": "big flat holed shell, many strings, rock",
+   "says": "study richer: near shells are deep cups with thick lips; ours a flat disc with rainbow-swirl paint that reads as plastic",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "thick twisted rope, big holed ear shell, strings of small shells",
+   "ours": [
+    2.6,
+    0,
+    4.6,
+    5
+   ],
+   "render": 1,
+   "there": "flat swirl disc on thin striped strip, many strings",
+   "says": "study richer: thick twisted rope and ribbed shells with depth; our cord is a flat striped strip, shells are flat cards seen edge-on",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "shell edge, strings of shells on twine, teal rock",
+   "ours": [
+    7.6,
+    0,
+    10,
+    5
+   ],
+   "render": 1,
+   "there": "string with shell dish and discs before rock",
+   "says": "study richer: ribbed shells and small pearl strings; ours sparse, discs thin, one dark dish",
+   "score": 70
+  },
+  {
+   "square": "B1",
+   "shows": "layered rock wall, pebble floor, candle, stone stack, shell strings",
+   "ours": [
+    0,
+    2.6,
+    3,
+    6.6
+   ],
+   "render": 1,
+   "there": "rock wall, pebbles, strings, candle, glowing horn",
+   "says": "study richer: our candle corner is a blown-out white horn-shaped thing lying on its side with red blobs, candle a ribbed cylinder",
+   "score": 70
+  },
+  {
+   "square": "B2",
+   "shows": "big abalone with pearl lining and holes, shell lamp with flame, glowing pool with sculpted rim",
+   "ours": [
+    1.9,
+    4,
+    6,
+    6.8
+   ],
+   "render": 1,
+   "there": "pool with sculpted rim, shells, pale flat lamp",
+   "says": "study richer: shell lamp is a blurred flat pale sheet with no scallop or flame, no lit warmth; pool water flat and duller",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "pool, twisted rope, abalone and ribbed shell on string",
+   "ours": [
+    3.8,
+    3.2,
+    7.2,
+    6
+   ],
+   "render": 1,
+   "there": "pool, rim, hanging shells",
+   "says": "study richer: water has no ripple or glow depth, hanging shells include smooth brown balls",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "ribbed shells and abalone threaded on twine above pebbles",
+   "ours": [
+    7.8,
+    3,
+    10,
+    6.5
+   ],
+   "render": 1,
+   "there": "shell dish and disc on a string, stone stack",
+   "says": "study richer: ribbed shells threaded in sequence; ours two plain pieces, dark",
+   "score": 75
+  },
+  {
+   "square": "C1",
+   "shows": "rock ledge offering with melted candles, coins, shells, stone stack",
+   "ours": [
+    0,
+    5,
+    2.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "plain plank table, one candle, red blobs",
+   "says": "study richer: rough rock ledge with melted candles, coins, scallops and cairn; ours a flat bench with almost nothing on it",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "clam bowl lamp on a bark post, ribbed shell, stone cairns, coins, pearls, shells",
+   "ours": [
+    1.8,
+    5,
+    4.2,
+    9
+   ],
+   "render": 1,
+   "there": "big shell hiding a thin post with flat pale dish",
+   "says": "study richer: carved clam bowl on bark post, cairns, coins, pearls, shells at its foot; ours has none at the foot",
+   "score": 30
+  },
+  {
+   "square": "C3",
+   "shows": "close abalone with holes and pearl sheen on twisted rope",
+   "ours": [
+    2.3,
+    5.8,
+    4.1,
+    9.8
+   ],
+   "render": 1,
+   "there": "large near shell",
+   "says": "not counted: the largest shell near the eye is left out by the row",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "rounded wet pebble floor",
+   "ours": [
+    6,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "rounded pebble floor",
+   "says": "equal: both a floor of rounded pebbles with the same depth, material and wetness",
+   "score": 100
+  }
+ ],
+ "whole_sha": "0237373340cd88ce6ce5f36b0a4acba304b981d4dbbb3d7ce002f56d0d42cdc1"
+}

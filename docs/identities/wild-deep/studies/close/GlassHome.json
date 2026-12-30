@@ -1,0 +1,185 @@
+{
+ "leave": "the round hatch: the ladder goes up through a square one",
+ "study_sha": "ad0a1d9d8a656e33de52673d71f7e1f57a961d60af402c6854cd727b9bcd7626",
+ "renders": [
+  "great-wheel-5.jpg"
+ ],
+ "renders_sha": [
+  "2c16ff6cd45d02f0e963d084eb96108b2e1fd9b9650697e1575d8703eac3b592"
+ ],
+ "whole": {
+  "says": "study dense with shards, tools, stocked shelves, herbs, nets and deep red glass; ours bare, wall a repeating rubbery texture, pink knobs, flat flag hides, plastic mat, too evenly warm",
+  "score": 45
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "glossy bark-glass wall, bunch of herbs, net",
+   "ours": [
+    0.3,
+    2,
+    2.6,
+    4.6
+   ],
+   "render": 1,
+   "there": "same bark wall with hung herb bunches",
+   "says": "study bark ridged and dark, lush herbs, net; ours repeating rubbery wall with dash marks, two thin straw tufts, a stiff tan flag, no net",
+   "score": 40
+  },
+  {
+   "square": "A2",
+   "shows": "plank ceiling on beams, net, hide and herbs on a line, steam",
+   "ours": [
+    1.9,
+    0,
+    4.4,
+    3.6
+   ],
+   "render": 1,
+   "there": "ceiling beam and boards, line with hides and herbs",
+   "says": "ceiling near; ours hides are flat stiff pennants with metal staples, herbs sparse, no net or steam",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "beams and boards, hides and herbs on a line",
+   "ours": [
+    5.8,
+    0,
+    8.6,
+    3.8
+   ],
+   "render": 1,
+   "there": "beams and boards, line with hides",
+   "says": "ours hides flat cut card with staple clips, hot glare on beam, few herbs",
+   "score": 48
+  },
+  {
+   "square": "A4",
+   "shows": "lashed pole ladder up through a round hatch, plank door frame",
+   "ours": [
+    8.8,
+    0,
+    10,
+    5
+   ],
+   "render": 1,
+   "there": "wall and tip of ladder under the ceiling",
+   "says": "study has lashed ladder through a framed hatch and plank door; ours ladder barely reaches the square, no hatch or door",
+   "score": 35
+  },
+  {
+   "square": "B1",
+   "shows": "thin wine red window in ridged glass wall, tool rack",
+   "ours": [
+    3.1,
+    2.8,
+    4.4,
+    5
+   ],
+   "render": 1,
+   "there": "round red boss in the wall with shelves",
+   "says": "study a deep thin glass window with cracks and depth, tool rack; ours a blurred pink low-poly knob like flesh, stuck on the wall",
+   "score": 30
+  },
+  {
+   "square": "B2",
+   "shows": "pegged shelves with jars, reeds, bottles; rough hearth, lantern on crate",
+   "ours": [
+    2,
+    2.6,
+    3.6,
+    4.6
+   ],
+   "render": 1,
+   "there": "three bare shelves and a herb bunch",
+   "says": "study shelves full of jars, reeds, bottles, hearth and lantern; ours bare planks",
+   "score": 25
+  },
+  {
+   "square": "B3",
+   "shows": "shelves of wares, table with bread and jug, stools, glowing thin places",
+   "ours": [
+    6,
+    3,
+    8.6,
+    7.5
+   ],
+   "render": 1,
+   "there": "work table and stool, red boss, bare shelves",
+   "says": "study has stocked shelves, laid table, two glowing windows; ours empty shelves, one pot, blurred boss",
+   "score": 35
+  },
+  {
+   "square": "B4",
+   "shows": "lashed ladder, door planks, glow, jar",
+   "ours": [
+    8.6,
+    4,
+    10,
+    9
+   ],
+   "render": 1,
+   "there": "lashed ladder on the wall",
+   "says": "ours ladder has ties but smooth thin poles; no door frame, jar or glow",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "workbench with glass daggers, arrowheads, bones, basket of glass",
+   "ours": [
+    0.7,
+    5.5,
+    3.1,
+    9
+   ],
+   "render": 1,
+   "there": "table with bowl, cup, loaf, and stool",
+   "says": "study crowded knapper's bench with daggers, glass, bones, basket; ours clean table with three items, striped legs",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "stone hearth with coals and tongs, glass chips strewn on planks, baskets",
+   "ours": [
+    3.8,
+    4.8,
+    6.8,
+    8.4
+   ],
+   "render": 1,
+   "there": "stone hearth with flame, jar, chip flecks on floor",
+   "says": "study dark hearth with coals, tongs, many glossy glass shards, baskets; ours pale smooth dome, white flame, flat dark flecks",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "stools, woven rush mat on charred planks",
+   "ours": [
+    4.6,
+    6.5,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "mat on plank floor",
+   "says": "study woven rush mat and three stools; ours flat salmon sheet with green diamonds, black triangles poking through",
+   "score": 25
+  },
+  {
+   "square": "C4",
+   "shows": "mat edge, jar, ladder foot, door with iron handle, basket",
+   "ours": [
+    7.4,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "ladder foot and bare planks",
+   "says": "study has mat edge, jar, door with iron handle, basket; ours bare floor",
+   "score": 35
+  }
+ ],
+ "whole_sha": "48e0f745a89f6aaa424fc5907b72b22324c6c6fb3f8a41809eb80cb951790f95"
+}

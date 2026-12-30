@@ -1,0 +1,185 @@
+{
+ "leave": "the arched windows: hers are square, as her outside has them",
+ "study_sha": "a0bfe123d4dd49ab5dc4e4fcdcda5a67a39df85a4091ed09282bb14636c4cb0e",
+ "renders": [
+  "stacks-by-the-fall-6.jpg"
+ ],
+ "renders_sha": [
+  "515b7268c798752736b8c201dc41cefadec95b2f02407f0625cd271e2de26efd"
+ ],
+ "whole": {
+  "score": 58,
+  "says": "ship frames and room shape are close; study richer in wear, nets and hanging goods, stove, chests, mat, bedding and window frames; ours is flat-lit, orange, with smooth blank furnishings"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "rusty riveted stovepipe elbow, grained posts, curved knee, peeling green planking, hanging frame",
+   "ours": [
+    0,
+    0,
+    2.6,
+    5
+   ],
+   "render": 1,
+   "there": "rusty jointed stovepipe elbow, frames and planks",
+   "says": "study richer: stovepipe is a smooth blurred bar with no elbow, mouth or rivets; no curved knee; timber itself is near, wall paint flat orange",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "three iron hooks on a beam, rope swag, iron lantern on chain, dried herbs, garlic string",
+   "ours": [
+    2.8,
+    1.2,
+    5.8,
+    4
+   ],
+   "render": 1,
+   "there": "ribbon weed fringes, one small hook, shell string",
+   "says": "study richer: study far richer: three iron hooks, rope swag, lit lantern, herbs; our weed is flat paper strips",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "coiled rope on hook, string of shells, curved knee, grained deck planks",
+   "ours": [
+    5,
+    1.7,
+    6.8,
+    4.2
+   ],
+   "render": 1,
+   "there": "one bead string of flat discs, weed fringe, frames",
+   "says": "study richer: no rope coil, no shells with form, no curved knee; discs are flat cut-outs",
+   "score": 40
+  },
+  {
+   "square": "A4",
+   "shows": "heavy raked ship frames, peeling painted planking, bunk pillow",
+   "ours": [
+    7.8,
+    0.5,
+    10,
+    4.8
+   ],
+   "render": 1,
+   "there": "bunk top rails, frames, planking, hanging discs",
+   "says": "study richer: our rails are smooth blurred bars with no grain; bedding out of frame; frames good",
+   "score": 60
+  },
+  {
+   "square": "B1",
+   "shows": "green glass net floats and cork string on painted planking, frames, net",
+   "ours": [
+    1.8,
+    2.2,
+    3.5,
+    6.5
+   ],
+   "render": 1,
+   "there": "frames and planks, rope, weed",
+   "says": "study richer: no glass floats, cork or net; wall bare",
+   "score": 45
+  },
+  {
+   "square": "B2",
+   "shows": "hung net, tools, table set with bowls cups jugs, stool, basket, arched windows",
+   "ours": [
+    2.6,
+    4,
+    5,
+    7.5
+   ],
+   "render": 1,
+   "there": "table with plate, pot, two bottles, stools, window wall",
+   "says": "study richer: no nets, tools, hanging goods or cushions; crockery few and plain; windows unframed holes with things stuck over them; textures striped and flat",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "leaded windows, window seat with cushions, bedroll, barrel with cups, frames",
+   "ours": [
+    5,
+    4,
+    7,
+    7.2
+   ],
+   "render": 1,
+   "there": "bedroll, chest handle, window wall, frames",
+   "says": "study richer: window seat bare plank, no cushions, no barrel or cups; bedding smooth plastic salmon; windows without frames",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "hung net, oar, carved bunk board, woven sacking curtain, bedding",
+   "ours": [
+    6.6,
+    2.3,
+    9,
+    6.8
+   ],
+   "render": 1,
+   "there": "bunk with tied curtain and bedding",
+   "says": "study richer: no net or oar, no carving on the board, curtain and bedding smooth untextured with no weave",
+   "score": 50
+  },
+  {
+   "square": "C1",
+   "shows": "rusty iron stove with rail and door, copper kettle steaming, iron-banded chest with rope handle",
+   "ours": [
+    0,
+    4.6,
+    2.4,
+    10
+   ],
+   "render": 1,
+   "there": "stove with kettle",
+   "says": "study richer: stove and kettle are melted lumpy blurred shapes, glowing pink-orange; no door hardware, rail detail, rust, steam",
+   "score": 40
+  },
+  {
+   "square": "C2",
+   "shows": "long iron-strapped chest, turned stool, coarse basket-woven rope mat, worn boards",
+   "ours": [
+    2.2,
+    6.6,
+    5.8,
+    10
+   ],
+   "render": 1,
+   "there": "two chests, stool, mat, boards",
+   "says": "study richer: chests are low-poly blocks with smeared texture and no iron or planks; mat is a flat pale green card with printed diamonds",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "bedroll with pillow and blanket, domed iron-banded chest, barrel, pallet",
+   "ours": [
+    5.1,
+    5.9,
+    7.8,
+    9
+   ],
+   "render": 1,
+   "there": "bedroll, chest, bunk end",
+   "says": "study richer: no barrel; chest plain; bedding smooth without cloth",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "lower bunk with carved board, tied sacking curtain, pillow, woven blanket, oar",
+   "ours": [
+    6.6,
+    6.8,
+    9.6,
+    10
+   ],
+   "render": 1,
+   "there": "lower bunk with pillow, bedding, rope-edged pole frame",
+   "says": "study richer: no carved board, no blanket weave, no oar; bedding reads as smooth wood",
+   "score": 50
+  }
+ ],
+ "whole_sha": "4501d061d949cd42aa25ce9d50ba1b18a3c097066df3377705a661449cada758"
+}

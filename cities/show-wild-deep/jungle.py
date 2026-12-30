@@ -129,7 +129,7 @@ def under_jungle():
         if z is not None and z < 2.:
             s.use("MossBank", (x, y, z-.22*k), (0. if q > 0 else math.pi)+.35*math.sin(i*2.1), k)
     m2 = mesh.Mesh()                                              # the bridge's own rock, drawn over the ledge that carries: its back follows the way
-    g.made(m2, "bridge", (0, 0, 0), 0., 4., solid=False)
+    g.made(m2, "bridge", (0, 0, 0), 0., 4., solid=False, tile=(JUNGLE, 3.2), col=1.15)
     way = np.array([(-5.4, 13.8, 4.2), (-4, 8, 4.5), (-2.4, 0, 4.7), (-1, -7, 4.3), (.2, -12.8, 3.7)])
     run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way[:, :2], axis=0), axis=1))])
     for key, (P, UV, C, N) in list(m2.merged().items()):
@@ -145,14 +145,16 @@ def under_jungle():
         d = unit(way[i+1, :2]-way[i, :2])
         crown = np.interp(P[..., 0], bins, top)
         deck = (np.interp(t, np.linspace(-1.2, run[-1]+1.2, 13), [(lambda q, z: z if z is not None and abs(z-q[2]) < 1. else q[2])((*[np.interp(e, run, way[:, j]) for j in range(3)],), H.drop((*[np.interp(e, run, way[:, j]) for j in range(2)], np.interp(e, run, way[:, 2])+1.2), 3.)) for e in np.linspace(-1.2, run[-1]+1.2, 13)]))
-        low = np.interp(t, (0, 4.5, run[-1]-4.5, run[-1]), (1.15, 1., 1., 1.15))
-        R3 = np.stack([c[..., 0]-d[..., 1]*P[..., 1]*-.58, c[..., 1]+d[..., 0]*P[..., 1]*-.58, deck+.05+(P[..., 2]-crown)*low], -1)
+        low = np.interp(t, (0, 4.5, run[-1]-4.5, run[-1]), (1.35, 1.15, 1.15, 1.35))
+        R3 = np.stack([c[..., 0]-d[..., 1]*P[..., 1]*-.62, c[..., 1]+d[..., 0]*P[..., 1]*-.62, deck+.05+(P[..., 2]-crown)*low], -1)
         fn = np.repeat(np.cross(R3[:, 1]-R3[:, 0], R3[:, 2]-R3[:, 0]), 3, 0)
         _, own = np.unique(np.round(R3.reshape(-1, 3), 3), axis=0, return_inverse=True)
         own = own.ravel()
         N = unit(np.stack([np.bincount(own, fn[:, i]) for i in range(3)], -1))[own].reshape(-1, 3, 3)
         m3 = mesh.Mesh()
-        m3.tris(key, R3, UV, C, N)
+        moss = N[..., 2].mean(1) > .55
+        m3.tris(key, R3[~moss], UV[~moss], C[~moss], N[~moss])
+        m3.tris(LOAM, R3[moss], R3[moss][..., :2]/3., np.clip(C[moss]*1.1, 0, 1), N[moss])
         s.piece("RockBridge", m3, kind="room")
     s.piece("JungleStones", m, kind="rock" if m.count < 3900 else "room")
     # roots
@@ -185,11 +187,12 @@ def under_jungle():
             p = H.snap((x+R.uniform(-1.5, 1.5), y+R.uniform(-1, 1), z+R.uniform(-1, 1)), .05)
             o = H.out_(p)*(1, 1, 0)
             g.creeper(m, p, R, "curtain", R.uniform(1., 1.8), R.uniform(1.6, 3.4), o/max(np.linalg.norm(o), .1) if np.linalg.norm(o) > .2 else None)
-    for i in range(24):                                          # under the bridge's edges and the ledges' lips
+    for i in range(60):                                          # under the bridge's edges and the ledges' lips
         t = R.random()
         q = np.array([-5.4+5.6*t, 13.8-26.6*t, 4.1])
-        p = H.snap(q+(R.choice((-1, 1))*1.3, 0, 0), .04)
-        g.creeper(m, p, R, R.choice(("curtain", "ivy", "beard")), R.uniform(.6, 1.1), R.uniform(.7, 2.0), H.out_(p)*(1, 1, 0))
+        k = R.choice((-1, 1))
+        p = q+(k*1.42, k*.3, R.uniform(-.2, .3))
+        g.creeper(m, p, R, R.choice(("curtain", "ivy", "curtain", "beard")), R.uniform(.8, 1.5), R.uniform(1.0, 2.9), (k, k*.2, 0))
     for i in range(760):                                         # tufts in every ledge the day reaches
         a, q = R.uniform(0, 6.28), R.uniform(5, 15)
         p = H.snap((4.5+q*math.cos(a), 5+q*.8*math.sin(a), R.uniform(2.5, 12)), .02)
@@ -206,7 +209,7 @@ def under_jungle():
     s.piece("JungleMoss", m, kind="room")
     # stone that drops, and what glows
     m = mesh.Mesh()
-    for x, y, n in ((-17, -6, 10), (-14, 9, 9), (14, -10, 9), (18, 8, 8), (-4, -10, 7), (-23, -2, 6)):
+    for x, y, n in ((-17, -6, 10), (-14, 9, 9), (14, -10, 9), (18, 8, 8), (-23, -2, 6)):
         g.icicles(m, H, (x, y, 5.5), R, n, 1.9, (.4, 2.6))
     s.piece("JungleDrops", m, kind="room")
     caps_store(s)
@@ -409,8 +412,8 @@ def storm_pool():
     H, V = carved("storm", storm)
     s.shell("StormRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=.1, green=.55), 0, 1)*np.array([.62, .68, .80]), cell=26.)
     m = mesh.Mesh()
-    g.talus(m, V, R, 90, (.12, .8), JUNGLE, (.8, .84, .92))
-    s.piece("StormStones", m, kind="rock")
+    g.talus(m, V, R, 230, (.05, .8), JUNGLE, (.95, 1., 1.05))
+    s.piece("StormStones", m, kind="room")
     n, A = 0, []
     n_ = mesh.Mesh()
     g.made(n_, "eggs", tall=1.3, col=(.9, .92, .96))
@@ -463,7 +466,7 @@ def storm_pool():
     for i, (x, y, a, k) in enumerate(((-10.6, -7.2, .5, .8), (-13.4, -.6, 1.5, .85), (13.4, -5.6, -.3, .8))):
         m = mesh.Mesh()
         z = H.drop((x, y, 2.5))
-        g.made(m, "shore", (x, y, (z or 0)-.06), a, k*.8, 1., (.78, .84, .92), solid=False, ground=H)
+        g.made(m, "shore", (x, y, (z or 0)-.06), a, k*.8, 1., (1., 1., 1.), solid=False, ground=H)
         s.piece(f"StormShore{i+1}", m, kind="furniture")
     s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -1.4), yaw=0., door=True, what="back with the river")
     s.piece("DarkEast", dark("walk"), at=(23.3, -7.5, 1.6), yaw=-math.pi/2, door=True, what="out to the river bank")
@@ -555,13 +558,23 @@ def jungle_mouth():
         g.crawl(m, H, (x, -14.6, .4), (R.uniform(-.3, .3), -1, -.3), 8., R.uniform(.1, .24), R, .7, .4, 1)
     s.piece("DellRoots", m, kind="building")
     m = mesh.Mesh()
-    crown(m, g.made(m, "fig", (-22.3, 3.95, -4.55), math.pi/2-.08, 10.6, 1.12, deep=.8, solid=False, tile=(BARK, 1.6), col=.85), (-22.3, 3.95, -4.55), math.pi/2-.08, rand("old fig"))
+    crown(m, g.made(m, "fig", (-22.3, 3.95, -4.55), math.pi/2-.08, 10.6, 1.12, deep=.8, solid=False, tile=(BARK, 1.0), col=1.1), (-22.3, 3.95, -4.55), math.pi/2-.08, rand("old fig"))
     s.piece("OldFig", m, kind="building", big=True)
     m = mesh.Mesh()
     for a, b, r_ in (((-15.6, -1.2, 0), (-12.0, .8, 0), .34), ((-11.4, 7.6, 0), (-14.8, 9.0, 0), .28), ((-7.6, 1.6, 0), (-6.6, 5.0, 0), .24), ((9.6, -11.2, 0), (6.2, -12.4, 0), .3)):
         q = [(x, y, (H.drop((x, y, 6.)) or 0)+r_*.55) for x, y, _ in (a, b)]
         g.log(m, *q, r_, R, H)
     s.piece("DellLogs", m, kind="building")
+    m = mesh.Mesh()                                                    # leaf that has come down, and the twigs in it
+    F = [(x, y, H.drop((x, y, -1.5))) for x, y in ((R.uniform(-21.5, -8.5), R.uniform(-1.8, 8.2)) for _ in range(230))]
+    F = [q for q in F if q[2] is not None and q[2] < -3.4]
+    g.litter(m, F[:150], R)
+    for x, y, z in F[150:200]:
+        b, L = R.uniform(0, 6.28), R.uniform(.25, .9)
+        g.tube(m, BARK, [(x-L*math.cos(b), y-L*math.sin(b), z+.01), (x, y, z+R.uniform(.02, .07)), (x+L*math.cos(b+.3), y+L*math.sin(b+.3), z+.015)], [.022, .018, .006], 4, col=R.uniform(.6, 1.))
+    for y0, k in ((1.2, 1), (6.4, -1), (.4, 1), (7.4, -1)):            # the thick roots, that come over the lip and down both sides of the way
+        g.root(m, [(-24.0, y0+k*1.2, .9), (-21.6, y0+k*.6, -.1), (-20.3, y0+k*.15, -1.7), (-19.5, y0-k*.1, -3.3), (-18.3, y0-k*.7, -4.35), (-16.9, y0-k*1.3, -4.5)], .34, .10, R, 8, n=14)
+    s.piece("DellLitter", m, kind="building")
     m = mesh.Mesh()
     for i in range(34):
         a = R.uniform(0, 6.28)

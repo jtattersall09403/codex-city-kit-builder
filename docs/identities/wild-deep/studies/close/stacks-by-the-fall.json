@@ -1,0 +1,189 @@
+{
+ "leave": "the storm sky and the water",
+ "study_sha": "aa3991e31e915fe8ca3f7c177f9d05ee21c49b552d86b5626c8f1d5d93ec96b9",
+ "renders": [
+  "stacks-by-the-fall-3.jpg",
+  "stacks-by-the-fall-2.jpg",
+  "stacks-by-the-fall-4.jpg"
+ ],
+ "renders_sha": [
+  "dee29099c31a516c245c07e71919aed88aead92655f2b4809bd6cbd92f7c98c1",
+  "e98c8c7bbc267a283affd3fbf0117e63dfcfabcb8ff1598fe59a2584d2f5082b",
+  "32265494c45f7eae72a554f9c59eeb556dcd3b9a289860903bf7e20d0ce9c033"
+ ],
+ "whole": {
+  "score": 78,
+  "says": "built forms match; ours washed by a pale brown haze with little contrast, and lacks nets, hanging ropes, weed, lanterns and landing goods (water and storm sky not counted)"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dark wet cliff skyline with cave holes, moss, a mast with rigging and hung lights",
+   "ours": [
+    0,
+    1,
+    2.6,
+    4
+   ],
+   "render": 1,
+   "there": "cliff with caves, mast, moss",
+   "says": "near equal; hung lights on the mast's yard are missing",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "bow of a wrecked ship with planked hull, masts, ropes, trailing weed; fall beside it",
+   "ours": [
+    3.1,
+    0,
+    5,
+    3.9
+   ],
+   "render": 1,
+   "there": "ship's bow with masts",
+   "says": "study richer: looped ropes and trailing weed on the hull; ours bare hull",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "giant clam's scalloped lip over a boarded front with nets and rails against cliff",
+   "ours": [
+    4.3,
+    1.8,
+    7.1,
+    4.3
+   ],
+   "render": 1,
+   "there": "clam lip over boarded front",
+   "says": "study richer: nets and draped weed, lit panes, thick shell rim; ours flat blank boards, facets on the lip, no nets, panes all but hidden",
+   "score": 80
+  },
+  {
+   "square": "A4",
+   "shows": "craggy wet cliff skyline with ledges and cracks",
+   "ours": [
+    7.6,
+    0.4,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "cliff skyline",
+   "says": "as rich; same craggy outline and ledges",
+   "score": 100
+  },
+  {
+   "square": "B1",
+   "shows": "hulk on props with nets and weed, rope bridge, lit clam house below",
+   "ours": [
+    0,
+    3.2,
+    3,
+    7
+   ],
+   "render": 1,
+   "there": "hull, rope bridge, clam house",
+   "says": "study richer: nets on hull and under bridge, long hanging weed; ours bare planks, washed by brown haze",
+   "score": 72
+  },
+  {
+   "square": "B2",
+   "shows": "ship's stern with lit leaded windows, looped ropes, lantern, strings of shells",
+   "ours": [
+    2.9,
+    4,
+    5.1,
+    7.2
+   ],
+   "render": 1,
+   "there": "ship's stern with lit windows",
+   "says": "study richer: looped ropes, lantern, shell strings, hanging weed; ours bare stern boards",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "plank walks with rope rails, lit panes, ribbed clam on props, hanging weed",
+   "ours": [
+    4.4,
+    3.8,
+    7.2,
+    7
+   ],
+   "render": 1,
+   "there": "walks and ribbed clam on props",
+   "says": "study richer: thick hanging weed under walks, lit windows; ours a little weed, few lit panes",
+   "score": 83
+  },
+  {
+   "square": "B4",
+   "shows": "steep stairs on posts up a ledged wet cliff",
+   "ours": [
+    7,
+    4,
+    10,
+    7.8
+   ],
+   "render": 1,
+   "there": "stairs up the cliff",
+   "says": "nearly equal; ours paler and flatter under haze",
+   "score": 94
+  },
+  {
+   "square": "C1",
+   "shows": "stairs, props, landing with gear in spray, shingle edge, mossy post, rope coil",
+   "ours": [
+    0,
+    6.3,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "left stairs, shingle, mossy rock",
+   "says": "study: gear and barrels at the landing, rope coil, grain in the post; ours landing near empty, post pale, haze",
+   "score": 78
+  },
+  {
+   "square": "C2",
+   "shows": "jetty of worn boards with posts, rope coils, lantern, a planked boat",
+   "ours": [
+    2.4,
+    7,
+    4.8,
+    10
+   ],
+   "render": 1,
+   "there": "jetty, boat, posts",
+   "says": "study: rope coils, lantern, broken worn boards; ours pale flat deck, coils are stacked discs, no lantern",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "barrels, crates, red jars under a railed walk on shingle",
+   "ours": [
+    5,
+    6.7,
+    7.4,
+    9.4
+   ],
+   "render": 1,
+   "there": "walk, barrel, crates, jars",
+   "says": "study fuller: two barrels, more crates, a run of baskets; ours thin and hazed",
+   "score": 80
+  },
+  {
+   "square": "C4",
+   "shows": "stair foot, tufts of grass, driftwood and gear, shingle bank and mossy rock",
+   "ours": [
+    7.4,
+    6.8,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "stair foot, shingle, mossy rock",
+   "says": "study: grass tufts, driftwood and gear under the cliff; ours bare and hazed",
+   "score": 72
+  }
+ ],
+ "whole_sha": "db5a6544d13ce6935c46ec7542322ea229d5aebbfb5581f349101126b072838f"
+}

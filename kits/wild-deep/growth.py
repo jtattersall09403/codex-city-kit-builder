@@ -348,10 +348,11 @@ def icicles(M, H, at, R, n=9, spread=1.4, long=(.4, 2.2), foot=False):
         if z is None:
             continue
         L = long[0]+(long[1]-long[0])*R.random()**2*(1-q/spread*.6)
-        r = .06+.11*L*R.uniform(.7, 1.2)
-        k = np.array([0, .18, .5, .82, 1.])
-        P = np.column_stack((p[0]+.04*L*np.sin(k*3+i), np.full(5, p[1]), z+.5-k*(L+.5)))
-        tube(M, FLOW, P, r*np.array([1.5, .95, .55, .26, .02]), 7, tile=3., col=np.stack([np.linspace(.8, 1.1, 5)]*3, -1))
+        r = .05+.10*L*R.uniform(.7, 1.25)
+        k = np.array([0, .10, .24, .36, .52, .66, .82, .93, 1.])
+        lump = 1+np.array([0, .18, -.10, .16, -.12, .14, -.08, .1, 0])*R.uniform(.5, 1.3)          # it grew by rings: a bead of water swells it, and it thins again
+        P = np.column_stack((p[0]+.05*L*np.sin(k*3+i), p[1]+.03*L*np.sin(k*4+i*2), z+.5-k*(L+.5)))
+        tube(M, FLOW, P, r*np.array([1.9, 1.45, 1.1, .92, .70, .52, .34, .17, .02])*lump, 8, tile=1.6, col=np.stack([np.linspace(.62, 1.05, 9)]*3, -1))
         if foot and L > long[1]*.45:
             f = H.drop(p)
             if f is not None and f > z-12:
@@ -576,7 +577,7 @@ def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=9, wide=.34):
 
 
 # ---------------------------------------------------------------- bodies, nests, skins
-MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead", "sits"), robed=("dead", "robed"), **{k: ("kiln", k) for k in ("forge", "pans", "chimney", "rubble")}, **{k: ("roots", k) for k in ("roots", "twigs", "mossy", "bole")}, **{k: ("drips", k) for k in ("column", "drips", "eggs", "clam")}, **{k: ("seam", k) for k in ("wall", "pillar", "portal", "pane")}, **{k: ("step", k) for k in ("rims", "mound", "bank", "bridge")}, **{k: ("cove", k) for k in ("shore", "altar", "abalone", "stove")}, **{k: ("fig", k) for k in ("fig", "hut", "bunk", "hide")})
+MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead", "sits"), robed=("dead", "robed"), **{k: ("kiln", k) for k in ("forge", "pans", "chimney", "rubble")}, **{k: ("roots", k) for k in ("roots", "twigs", "mossy", "bole")}, **{k: ("drips", k) for k in ("column", "drips", "eggs", "clam")}, **{k: ("seam", k) for k in ("wall", "pillar", "portal", "pane")}, **{k: ("step", k) for k in ("rims", "mound", "bank", "bridge")}, **{k: ("cove", k) for k in ("shore", "altar", "abalone")}, **{k: ("fig", k) for k in ("fig", "hut", "hide")}, valve=("vault", "valve"), stove=("stove", "stove"), bunk=("bunk", "bunk"))
 
 
 def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, low=1., mat=None, **k):
@@ -591,6 +592,31 @@ def panel(M, name, at, n, tall, wide=1., deep=1.8, let=.1, **k):
     """A slab of made/ let into a wall: at, its foot on the wall; n, the way out of the wall; let: how far its middle lies inside."""
     n = unit(np.asarray(n, float)*(1, 1, 0))
     made(M, name, np.asarray(at, float)-n*let, math.atan2(n[0], -n[1]), tall, wide, deep=deep, solid=False, **k)
+
+
+def coil(M, at, n, R, r=.24, turns=6):
+    """Rope coiled and hung on a peg: at, the peg on a wall; n, the way out of the wall."""
+    n = unit(np.asarray(n, float)*(1, 1, 0))
+    e, at = np.array([-n[1], n[0], 0]), np.asarray(at, float)
+    tube(M, DRIFT, [at-n*.05, at+n*.13+(0, 0, .02)], [.022, .018], 6)
+    for i in range(turns):
+        w, h, o = r*R.uniform(.62, .86), r*R.uniform(1.25, 1.6), .035+.013*i
+        A = np.linspace(0, math.tau, 17)
+        tube(M, REED.mat, [at+n*(o+.02*math.sin(a*2+i))+e*(w*math.sin(a)*(1-.35*math.cos(a)))+(0, 0, -h+h*math.cos(a)) for a in A], .013, 5, tile=.6, col=R.uniform(.7, 1.))
+    q = at-(0, 0, r*1.0)
+    for j in range(4):                                                 # its end, wound round its waist
+        A = np.linspace(0, math.tau, 11)
+        tube(M, REED.mat, [q+n*(.06+.075*math.cos(a))+e*r*.86*math.sin(a)*.95+(0, 0, j*.026) for a in A], .013, 4, tile=.6, col=.8)
+
+
+def litter(M, points, R, col=(.62, .42, .24), size=(.25, .55), kinds=("mat", "ivy", "mat2")):
+    """Dead leaf on the ground: points of the floor."""
+    c = cells()
+    for x, y, z in points:
+        b, w = R.uniform(0, 6.28), R.uniform(*size)
+        u, v = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])
+        p = np.array([x, y, z+R.uniform(.012, .03)])
+        card(M, LEAF, p-u*w-v*w, p+u*w-v*w, 2*w*v+(0, 0, R.uniform(-.02, .04)), c[R.choice(kinds)], np.asarray(col)*R.uniform(.6, 1.15), .02)
 
 
 def dead(M, at, yaw, R, pose="stands", scale=1., col=(1., .97, .9)):

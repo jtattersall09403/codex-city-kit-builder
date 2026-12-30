@@ -1,0 +1,179 @@
+{
+ "leave": "the moss in the trees, which are held ones",
+ "study_sha": "ab5150957612d63172dd766eac8285faf72ab657e746de90ce20be8391ba1dd0",
+ "renders": [
+  "rock-of-wings-1.jpg",
+  "rock-of-wings-2.jpg",
+  "rock-of-wings-3.jpg"
+ ],
+ "renders_sha": [
+  "193362a997cb2b3f15af07a260ef6e8771d536f996ba95f07a289f42899f60eb",
+  "857bf71c259dcb20fe7c1bc0cbd2cb34fdd95176b5a548747a932f5846952fa5",
+  "e18a1b8727f657d7c51db181d8af8b127bf7037bc98571c9e380528a45446963"
+ ],
+ "whole": {
+  "score": 50,
+  "says": "study richer: feathered wings, pocked rounded white rock, big nests, totems, ladder, path, growth on rock; ours slat wings, banded grey rock, small flat nests, thin poles"
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "great tree with hanging moss, and the tip of a sewn feather wing (the wing is the built thing)",
+   "ours": [
+    0,
+    0,
+    3,
+    3
+   ],
+   "render": 1,
+   "there": "sewn wing on the pillar top (tree left out)",
+   "says": "study richer: feathers have vanes, taper, soft overlap and colour banding; ours are flat stair-edged slats in rows that read as shingles or plastic",
+   "score": 40
+  },
+  {
+   "square": "A2",
+   "shows": "round woven-branch house with stretched hide roof and pole crown, rope bridge, cliff top",
+   "ours": [
+    3.8,
+    3,
+    6.3,
+    6.6
+   ],
+   "render": 2,
+   "there": "round woven house with hide roof, pole frame, rope rails, fire",
+   "says": "study richer: open woven twigs and ragged hide with a pole crown; ours a flatter smooth roof and dense dark drum",
+   "score": 75
+  },
+  {
+   "square": "A3",
+   "shows": "white pierced cliff top, round holes, stick nests with cloth, rope bridge",
+   "ours": [
+    1.8,
+    1,
+    5.5,
+    5
+   ],
+   "render": 3,
+   "there": "cliff top with holes, nests with cloth, rope bridge",
+   "says": "study richer: rounded water-worn rock, many holes of several sizes, big ragged nests; ours banded grey rock, small flat nests",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "cliff holes with big ragged stick nests and red cloth, behind a tree",
+   "ours": [
+    6.3,
+    2,
+    10,
+    6
+   ],
+   "render": 3,
+   "there": "cliff holes with nests and red cloth",
+   "says": "study richer: deep smooth scoops and big twiggy nests; ours flat stick rafts with stiff identical red strips, smeared stretched rock texture inside holes",
+   "score": 60
+  },
+  {
+   "square": "B1",
+   "shows": "left wing of layered real feathers over jungle",
+   "ours": [
+    0,
+    0.4,
+    3.8,
+    4.2
+   ],
+   "render": 1,
+   "there": "left wing against sky",
+   "says": "study richer: layered real feathers; ours repeated flat cut slats with hard sawtooth edges",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "waisted rock pillar with rope ladder, house base, right wing, nests, horned totems",
+   "ours": [
+    1.5,
+    0,
+    4.5,
+    7.2
+   ],
+   "render": 1,
+   "there": "banded pillar, wings, cliff beyond",
+   "says": "study richer: waisted carved pillar with scoops, rope ladder down its front, horned totems; ours a smooth ringed drum with tiled texture, no ladder on this face, slat wings",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "pierced cliff with nests, cloth, ivy, deep cave mouth, horned skull totem",
+   "ours": [
+    3.5,
+    3,
+    7,
+    7.8
+   ],
+   "render": 3,
+   "there": "holes, nests, cloth, totem pole, ferns",
+   "says": "study richer: tall cave cleft, pocked rock, horned skull totem; ours shallow dark hollow, flat cloth rectangles, thin cross pole",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "nest with sticks, bones and cloth in a hole, white droppings streaks, ivy, boulder",
+   "ours": [
+    7.4,
+    4,
+    10,
+    8
+   ],
+   "render": 3,
+   "there": "hole with nest, cloth, creepers, boulder",
+   "says": "study richer: droppings streaks, bones, deep twiggy nest; ours none of the streaks or bones, nest small and flat, cloth a plain card",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "dense broad-leaf plants, ferns, grass only",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: free-standing plants only, the game's own",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "lashed totem tripod, rocks and pebbles, dirt path, ladder foot",
+   "ours": [
+    2.5,
+    5.8,
+    4.2,
+    9.2
+   ],
+   "render": 3,
+   "there": "totem pole with red feathers, rock block, ground",
+   "says": "study richer: lashed tripod totem with bones, scattered rocks, worn path; ours a plain thin cross pole, drum-shaped boulder, bare flat ground",
+   "score": 35
+  },
+  {
+   "square": "C3",
+   "shows": "dirt path with rocks, lashed totem with bones and feathers, grass",
+   "ours": [
+    3.8,
+    5.5,
+    6,
+    9.2
+   ],
+   "render": 3,
+   "there": "totem pole, ground, boulder",
+   "says": "study richer: worn dirt path, pebbles, lashed totem; ours no path, no pebbles, plain pole",
+   "score": 35
+  },
+  {
+   "square": "C4",
+   "shows": "grass, ferns, broad leaves only",
+   "ours": null,
+   "render": 1,
+   "there": "",
+   "says": "not counted: free-standing plants only, the game's own",
+   "score": null
+  }
+ ],
+ "whole_sha": "8b60d663b955eb8e99ea665d0ac3840d3fd2c8cf6aa90485c5c5f4f306f347d0"
+}

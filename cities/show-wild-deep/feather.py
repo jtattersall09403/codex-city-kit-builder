@@ -73,8 +73,9 @@ def feather_rock():
     v = V.V
     c = C.colour(V, low=.38)*np.array([1.36, 1.22, 1.0])
     drip = ease(noise(v[None]*(1, 1, .12), 9, 1.3, 2)[0], .15, .8)*(V.N[:, 2] < .4)*ease(v[:, 2], 4, 12)
-    c = c*(1+drip[:, None]*np.array([.28, .28, .30]))                 # what the birds leave
-    s.shell("WhiteCliff", V, C.face, LOAM, C.drip, colour=c, cell=20., reach=.5)
+    c = c*(1+drip[:, None]*np.array([.55, .55, .58]))                 # what the birds leave
+    path = lambda q: np.abs(q[:, 0]-3.4-.10*(q[:, 1]+4)-.4*np.sin(q[:, 1]*.6)) < 1.15+.25*np.sin(q[:, 1]*2.1)
+    s.shell("WhiteCliff", V, C.face, LOAM, C.drip, colour=c, cell=20., reach=.5, pick=lambda q, n, up: np.where(path(q) & (n[:, 2] > .6) & (q[:, 1] < 4) & (q[:, 2] < 3), SHINGLE, ""))
     m = mesh.Mesh()
     g.talus(m, V, R, 130, (.15, .9), LIME, (1.15, 1.08, .95), lambda q: q[:, 2] < 4)
     s.piece("CliffStones", m, kind="building")
@@ -267,11 +268,11 @@ def nest_shaft():
     c = c*(1+ease(V.V[:, 2], 6, 19)[:, None]*np.array([.12, .12, .10]))
     streak = ease(noise(V.V[None]*(1, 1, .10), 9, .9, 2)[0], .35, .95)*(V.N[:, 2] < .5)*ease(V.V[:, 2], 2, 6)
     c = np.clip(c*(1-.35*ease(noise(V.V[None]*(1, 1, .08), 14, 1.3, 2)[0], .5, 1.1)[:, None]*(V.N[:, 2:] < .4)), 0, 1)
-    c = np.clip(c+streak[:, None]*.22, 0, 1)                          # what the birds leave, and black where water has run
+    c = np.clip(c+streak[:, None]*.40, 0, 1)                          # what the birds leave, and black where water has run
     s.shell("ShaftRock", V, C.face, C.floor, C.drip, colour=c, cell=None, pick=lambda q, n, up: np.where((n[:, 2] > .55) & (q[:, 2] > 9.5+3*np.sin(q[:, 0]*.8)) & (up < 4), LOAM, ""))
     m = mesh.Mesh()
-    g.talus(m, V, R, 130, (.1, .95), LIME, (1.1, 1.04, .92))
-    s.piece("ShaftStones", m, kind="rock")
+    g.talus(m, V, R, 170, (.1, 1.5), LIME, (1.1, 1.04, .92))
+    s.piece("ShaftStones", m, kind="room")
     s.store("NestWide", nest(1.75, "nest wide", 170, .42), kind="furniture")
     s.store("NestSmall", nest(1.1, "nest small", 120, .45, 6), kind="furniture")
     spots = [(2.0, 4.0, 7.7, "NestWide"), (5.0, 7.4, 7.7, "NestSmall"), (.6, 9.4, 7.7, "NestWide"), (3.6, 11.6, 7.6, "NestSmall")]
@@ -285,7 +286,7 @@ def nest_shaft():
         if f:
             s.use("NestSmall", (x, y, f-.05), a)
     m = mesh.Mesh()
-    for i in range(95):
+    for i in range(210):
         a = R.uniform(0, 6.28)
         q = H.snap((6.1*math.cos(a), 6.1*math.sin(a), 20.4-13.*R.random()**2.2), .05)
         g.creeper(m, q, R, R.choice(("curtain", "trails", "trails", "beard")), R.uniform(.6, 1.3), R.uniform(1.4, 4.2), H.out_(q)*(1, 1, 0))

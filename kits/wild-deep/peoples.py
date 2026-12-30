@@ -9,7 +9,7 @@ import numpy as np
 
 import growth as g
 from growth import card, feather, plumes, smooth, tube
-from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, CHART, CRYSTAL, DRIFT, EAR, FEATHER, GLASS, HIDE, LEAF, NET, PAINTED, REED, RUST, SHELL, STRAW, VEIN, cells, ease, mesh, rand, shine, spin, unit
+from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, CHART, CRYSTAL, DRIFT, EAR, FEATHER, GLASS, HIDE, LEAF, NET, PAINTED, REED, RUST, SHELL, STRAW, VAULT, VEIN, cells, ease, mesh, rand, shine, spin, unit
 from lite import cover, craft, hoist, ironwork, works
 
 Z = np.array([0., 0., 1.])
@@ -166,15 +166,19 @@ RUST_WOOD = craft.Stock(RUST.mat, {**RUST.rows, **{k: RUST.rows["bar"] for k in 
 def hidedrop(M, a, b, drop, k, R, col=1., folds=4):
     """A hide laced along a pole from a to b, hanging `drop`, its foot uneven."""
     a, b = np.asarray(a, float), np.asarray(b, float)
-    n = max(5, int(np.linalg.norm(b-a)/.28)+1)
-    s = unit(np.cross(b-a, Z))
-    t = np.linspace(0, 1, n)
-    G = np.array([[a+(b-a)*(.5+(u-.5)*(1-.08*q))-Z*drop*q*(1+.16*math.sin(u*7+R.random())+.05*R.random())+s*(.05+.10*q)*math.sin(u*folds*math.tau)*q**.5 for u in t] for q in (0., .35, .7, 1.)])
     L = np.linalg.norm(b-a)
+    n, k_ = max(9, int(L/.13)+1), 8
+    s = unit(np.cross(b-a, Z))
+    t, Q = np.linspace(0, 1, n), np.linspace(0, 1, k_)
+    f, g_, e_ = R.uniform(0, 6), R.uniform(0, 6), R.uniform(.05, .13)
+    long = 1+.10*np.sin(t*7+f)+.07*np.sin(t*17+g_)+np.array([R.uniform(-.05, .05) for _ in t])-.16*np.exp(-((t-R.uniform(.3, .7))/.09)**2)          # a hide has legs and a neck, and no two edges alike
+    fold = lambda u, q: math.sin(u*folds*math.tau+f+.9*q)+.45*math.sin(u*folds*2.3*math.tau+g_-1.4*q)
+    G = np.array([[a+(b-a)*(.5+(u-.5)*(1-e_*2.2*math.sin(math.pi*min(1, q*1.05))+.10*q**4))-Z*(drop*q*long[i]+.05*(1-q)*(1-abs(math.sin(u*(n-1)/2*math.pi))))+s*(.02+.085*q**.7*min(1., drop))*fold(u, q) for i, u in enumerate(t)] for q in Q])
     u0, v0 = R.random(), R.random()
-    UV = np.array([[(u0+u*L/2., v0-drop*q/2.) for u in t] for q in (0., .35, .7, 1.)])
-    c = np.asarray(col)*R.uniform(.7, 1.05)*np.linspace(.86, 1.08, 4)[:, None, None]*np.ones((4, n, 3))
-    for d in (.012, -.012):
+    UV = np.array([[(u0+u*L/2., v0-drop*q/2.) for u in t] for q in Q])
+    shade_ = np.array([[(.80+.17*fold(u, q)*q**.4)*(1-.42*max(0, q-.86)/.14)*(1-.30*max(0, abs(u-.5)-.42)/.08) for u in t] for q in Q])
+    c = np.asarray(col)*R.uniform(.78, 1.08)*np.clip(shade_, .3, 1.2)[..., None]*np.ones(3)
+    for d in (.007, -.007):
         M.grid(HIDE, G+s*d, UV, c, True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@(s*d) < 0)
     for i in range(1, n-1, 2):
         craft.turns(M, a+(b-a)*t[i], b-a, .09, .09, 1, .012, REED)
@@ -327,15 +331,11 @@ def shards(M, spots, R, mat=GLASS, size=(.02, .09)):
 def stump(M, at, r, h, R):
     """A tree the fire left: a charred stump, split and hollow at its head."""
     x, y, z = at
-    n = 13
-    A = np.linspace(0, math.tau, n)
-    s = R.random()*6
-    w = np.array([1+.16*math.sin(3*a+s)+R.uniform(-.06, .06) for a in A[:-1]]+[0.])
-    w[-1] = w[0]
-    tip = np.array([h*(1-.45*abs(math.sin(a*1.5+s))) for a in A[:-1]]+[0.])
-    tip[-1] = tip[0]
-    G = np.array([[(x+r*f*q*math.cos(a), y+r*f*q*math.sin(a), z+(k*t_ if k < 1 else t_)) for a, q, t_ in zip(A, w, tip)] for f, k in ((1.7, -.06), (1.2, .12), (1., .45), (.90, 1.), (.62, .96), (.5, .55), (.02, .5))])
-    M.grid(CHAR, G, np.array([[(v, a*r/2.) for a in A] for v in (0, .15, .4, .7, .75, .9, 1.1)]), np.array([1., 1., 1., 1.2, .8, .4, .3])[:, None, None]*np.ones((7, n, 3)), True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])@(G[1, 0]-(x, y, z)) < 0)
+    A = np.linspace(0, math.tau, 15)
+    k = h/.26                                                          # the foot of a burnt trunk, broken off
+    g.made(M, "bole", (x, y, z-.05), R.uniform(0, 6.28), k, r*.92/h, R.uniform(.55, .8), solid=False, below=.24)
+    w = r*.8
+    M.poly(CHAR, [(x+w*math.cos(a), y+w*math.sin(a), z+h*.62) for a in A[:-1]], None, .22)
     M.hull([(x+r*math.cos(a), y+r*math.sin(a), z+q) for a in A[:-1:2] for q in (0, h*.7)])
 
 
@@ -461,16 +461,13 @@ def ore_cart(seed="cart", full="slag"):
 def slagheap(r=2.6, h=1.3, seed="slag", n=90):
     """Slag tipped in a heap: black lumps and broken glass, larger at its foot."""
     R, M = rand(seed), mesh.Mesh()
-    S = []
-    for i in range(n):
-        q = r*math.sqrt(R.random())
-        a = R.uniform(0, 6.28)
-        S.append((q*math.cos(a), q*math.sin(a)*.8, h*(1-q/r)**.8-.12, R.uniform(.2, .5)*(.7+.6*q/r)))
-    A = np.linspace(0, math.tau, 15)
-    M.grid(BURN, np.array([[(r*f*math.cos(a), r*f*.8*math.sin(a), z) for a in A] for f, z in ((1.05, -.15), (.75, h*.28), (.4, h*.62), (.02, h*.98))]), np.array([[(a*.5, f) for a in A] for f in (0, .4, .8, 1.2)]), .8, True, flip=False)
-    g.stones(M, S[::3], R, GLASS, 1.15)
-    g.stones(M, [s for i, s in enumerate(S) if i % 3], R, BURN, 1.15)
-    M.hull([(r*.9*math.cos(a), r*.7*math.sin(a), 0) for a in A[:-1]]+[(0, 0, h*.9)])
+    Q = g.made(M, "rubble", (0, 0, -.1), 0., h, 1., (.46, .46, .52), solid=False)
+    w = np.percentile(np.hypot(Q[..., 0], Q[..., 1]), 96)
+    S = [(q*math.cos(a), q*math.sin(a)*.9, max(-.08, h*.5*(1-q/r)-.1), R.uniform(.16, .5)) for q, a in ((R.uniform(.45, 1.15)*max(w, r*.8), R.uniform(0, 6.28)) for _ in range(n//2))]
+    g.stones(M, S[::2], R, GLASS, 1.15)
+    g.stones(M, S[1::2], R, BURN, .7)
+    shards(M, [(1.2*x, 1.2*y, 0.) for x, y, *_ in S], R)
+    M.hull([(w*.8*math.cos(a), w*.8*math.sin(a), z) for a in np.linspace(0, math.tau, 13)[:-1] for z in (0, h*.5)])
     return M
 
 
@@ -519,10 +516,27 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
             f = np.cross(q[1]-q[0], q[3]-q[0])@(a[-1, j]-a[-3, j]) < 0
             M.quad(SHELL, *(q[::-1] if f else q), [(j*.1, .46), (j*.1+.1, .46), (j*.1+.1, .42), (j*.1, .42)], 1.1)
         return G2
-    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else lay(P*(2.25, 1.26, 1.16), 1, -gape*.9, (0, 2.1, head-.05), .15, (False, True))          # from inside its ribs spread from the hinge over the rock back over the rock
+    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else None
+    if inside:                                                         # what she sees over her head: the real thing, its flutes as deep as an arm
+        N_ = mesh.Mesh()
+        V_ = g.made(N_, "valve", (0, 0, 0), 0., 1., solid=False)
+        (_, (p_, uv_, c_, n_)), = N_.merged().items()
+        f_ = np.array([w*.745, w*.745, w*.34])
+        p_, n_ = (p_*(1, -1, -1)-(0, 0, -np.percentile(p_[..., 2], 99)))*f_+(0, -L*.36, head-.22), unit(n_*(1, -1, -1)/f_)
+        q_ = p_-np.array([0, L*.36, 0])                                # and each flute a hand's depth at the hinge, an arm's at the lip
+        far, turn_ = np.hypot(q_[..., 0], q_[..., 1]), np.arctan2(q_[..., 0], -q_[..., 1])
+        rib = np.abs(np.cos(turn_*6.5+.3*np.sin(far*1.3)))**.8*np.clip(far/L, 0, 1)**.7
+        p_[..., 2] += (.42*rib-.21)*np.clip((p_[..., 2]-head+.5)/.6, .25, 1)
+        flat_ = np.cross(p_[:, 1]-p_[:, 0], p_[:, 2]-p_[:, 0])
+        _, own_ = np.unique(np.round(p_.reshape(-1, 3)[:, :2]*200).astype(int)*[100003, 1] @ np.array([1, 1])*2+(n_.reshape(-1, 3)[:, 2] > 0), return_inverse=True)
+        n_ = unit(np.stack([np.bincount(own_.ravel(), np.repeat(flat_[:, i], 3)) for i in range(3)], -1))[own_.ravel()].reshape(-1, 3, 3)
+        c_ = np.stack([.50+.46*rib, .40+.50*rib, .38+.50*rib], -1)*(.80+.20*np.cos(far*5.5))[..., None]
+        M.tris(VAULT, p_, uv_, np.clip(c_, 0, 1), n_)
+        down_ = p_.reshape(-1, 3)[n_.reshape(-1, 3)[:, 2] < -.25]
+        top = (None, down_)
     if not inside:
         lay(P*(1.02, 1.02, .55), -1, .0, (0, 0, -.12), .10*w/6, (True, True))
-    roof_ = LinearNDInterpolator(top[1].reshape(-1, 3)[:, :2], top[1].reshape(-1, 3)[:, 2])
+    roof_ = LinearNDInterpolator(top[1].reshape(-1, 3)[:, :2]+np.random.default_rng(3).uniform(-1e-4, 1e-4, (top[1].size//3, 2)), top[1].reshape(-1, 3)[:, 2])
     under = lambda x, y: float(np.nan_to_num(roof_(x, y), nan=head))
     rim = lambda q: np.column_stack((P[-1, :, 0]*q, (P[-1, :, 1]+L*.42)*q-L*.42))
     y = -L*.95
@@ -595,7 +609,7 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
             p = f+t*q
             bar(M, p+Z*2.25, p+Z*(under(*p[:2])+.03), .235, .045, R, BLEACHED, up=tuple(np.cross(t, Z)))
         M.door = (*f[:2], 0., yaw)
-    for i in range(0, k-3, 3):
+    for i in range(0, k-3, 3) if not inside else ():
         for j in range(0, n-6, 6):
             M.hull([p for a in (i, min(i+3, k-1)) for e in (j, j+6) for p in (top[0][a, e], top[1][a, e])])
     M.top, M.L, M.under = top, L, None

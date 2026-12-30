@@ -241,7 +241,7 @@ def StormPool(s):
 def JungleMouth(s):
     s.made("totem", "a rune totem of charred timber split from top to foot, 5 m; the held totems are whole and carved for other peoples", "dressing", dict(fills="totem-top"), "it turned beasts away until the storm split it", fixed="its foot is in the bank")
     s.goods("post", dict(on="totem-top"), "offerings", ids("skull", "garland", "claw", "candle"), "what the hunters laid at its foot", "few", "nobody")
-    s.goods("dell", dict(on="dell-top"), "offerings", F.things("sarpa", "cave", 5, "dell"), "fungus in the shade of the roots", owner="nobody")
+    s.goods("dell", dict(on="dell-top"), "offerings", ids("mushroom", "pholiota", "stinkhorn", "bloatspore", "fungal pod"), "fungus in the shade of the roots", owner="nobody")
     s.gives = [dict(kind="take", what="mushrooms and moss", at=["dell-top"])]
 
 

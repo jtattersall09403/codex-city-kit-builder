@@ -1,0 +1,187 @@
+{
+ "leave": "the shingle at the foot",
+ "study_sha": "f85edded8678c8667c7f7367d795c81a9e4e5e246205efc739c386f68cf5914b",
+ "renders": [
+  "rock-of-wings-7.jpg",
+  "rock-of-wings-8.jpg"
+ ],
+ "renders_sha": [
+  "c6e14c9ef28ed2e803afa8b2f4771c036b84ac2e79b56fa811e41b910ac65d47",
+  "e9faf68056617eb80d9d8deaf93997a502d64b0131da34f3dd5ccd2e9474009a"
+ ],
+ "whole": {
+  "says": "rock surface near; study far richer in hanging growth, roots, stick nests, droppings streaks, fallen blocks and broken rim; ours a smooth rim and clean ledges",
+  "score": 68
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "cracked overhanging rock with a water-worn lip, creeper in the crease",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "cracked overhang and lip, little creeper",
+   "says": "rock as rich; the creeper in the crease nearly absent",
+   "score": 92
+  },
+  {
+   "square": "A2",
+   "shows": "rim wall with creeper curtains, hanging roots, ferns, a stick nest with red cloth",
+   "ours": [
+    2.4,
+    0,
+    4.8,
+    3.3
+   ],
+   "render": 1,
+   "there": "rim wall, leaf cards, small nest with red strips",
+   "says": "study richer: creeper curtains, hanging root masses, ferns, bushy stick nest; ours small flat leaf patches, smooth rim line",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "rim with long creeper curtains, roots, ferns, trickle",
+   "ours": [
+    5.2,
+    0,
+    7.6,
+    3.3
+   ],
+   "render": 1,
+   "there": "rim wall with sparse leaf tufts and straight brown sticks",
+   "says": "no hanging curtains or roots or ferns; rim a smooth edge; sticks read as poles",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "dark cracked overhang with a sharp pale lip",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "dark cracked overhang with pale lip",
+   "says": "equal rock detail",
+   "score": 96
+  },
+  {
+   "square": "B1",
+   "shows": "arch lip, deep side hole, sunlit ledge blocks",
+   "ours": [
+    1,
+    1.8,
+    3.3,
+    5.2
+   ],
+   "render": 1,
+   "there": "arch lip and deep side hole",
+   "says": "rock as rich; faceted polygon folds on the lip and no sunlit blocks",
+   "score": 85
+  },
+  {
+   "square": "B2",
+   "shows": "ledge with white droppings, stick nest with red cloth, water-worn scoops, fall",
+   "ours": [
+    3.2,
+    5,
+    5.6,
+    7.8
+   ],
+   "render": 1,
+   "there": "ledge, smooth bedded wall, nest clump with red bars",
+   "says": "study richer in ledge relief, scoops, white streaks, open twiggy nest; ours flat wall and a solid lump nest",
+   "score": 55
+  },
+  {
+   "square": "B3",
+   "shows": "ledge lip with droppings and hanging sticks, nest in a lit hole, hanging creeper",
+   "ours": [
+    5.6,
+    2.6,
+    8,
+    5.4
+   ],
+   "render": 1,
+   "there": "ledge, nest hole with red cloth, one creeper tuft",
+   "says": "no droppings, no stick spill over the lip, little creeper; nest hole is a torn-polygon gap",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "dark bedded overhang",
+   "ours": [
+    7.5,
+    3.8,
+    10,
+    6.4
+   ],
+   "render": 1,
+   "there": "dark bedded overhang",
+   "says": "as rich, slightly more even and flat",
+   "score": 92
+  },
+  {
+   "square": "C1",
+   "shows": "fallen blocks under an overhanging ledge foot",
+   "ours": [
+    0,
+    6,
+    2.5,
+    9.5
+   ],
+   "render": 1,
+   "there": "flat stacked ledge bands",
+   "says": "no fallen blocks or broken forms; straight smooth shelves",
+   "score": 45
+  },
+  {
+   "square": "C2",
+   "shows": "sunlit ramp foot, a low nest hole with sticks, boulder",
+   "ours": [
+    2.5,
+    6,
+    5,
+    9.5
+   ],
+   "render": 1,
+   "there": "ledge ramp, lump nest, small dark hole",
+   "says": "no low nest hole with sticks, no boulder; flatter, plainer",
+   "score": 50
+  },
+  {
+   "square": "C3",
+   "shows": "bedded wall with a tall crack, fallen ledge block with sticks",
+   "ours": [
+    5,
+    5.5,
+    7,
+    8
+   ],
+   "render": 1,
+   "there": "bedded wall with the same crack, a slot with sharp polygon corners",
+   "says": "wall close; fallen block with sticks replaced by a faceted slot",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "dark bedded wall, fallen boulders",
+   "ours": [
+    7.3,
+    6.5,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "straight ledge, fern, dark wall",
+   "says": "wall good but no fallen boulders; ledge a straight extruded bar",
+   "score": 55
+  }
+ ],
+ "whole_sha": "8cf68f37dff5377fbd42efbe92cb698b2f50f047fd66f46996b55d1edf59011b"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the light between the trees",
+ "study_sha": "1a11cf8db9871c1c56ed1489773364311df44018dd72b37f038c09a0ccf01486",
+ "renders": [
+  "wood-under-the-ground-1.jpg",
+  "wood-under-the-ground-2.jpg"
+ ],
+ "renders_sha": [
+  "db464fa61328c57f6b9d489502237e2ea25eac965a4e48530d88736a4f6f03a3",
+  "7b50f72967871d623b84d76566df6eff3a558647687d993e2a10010db9d05b6c"
+ ],
+ "whole": {
+  "says": "study deeper: braided roots down both sides, broken ledged walls, littered floor with logs; ours a flat bark slab for a trunk, sheer flat walls with straight rim, bare floor",
+  "score": 58
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thick roots wrapping the rock rim, ferns behind (tree behind not counted)",
+   "ours": [
+    0,
+    2.8,
+    2.6,
+    4.8
+   ],
+   "render": 1,
+   "there": "rim rock with several roots over it, ferns",
+   "says": "study roots rounder, thicker, more of them; rock more broken at the lip",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "the fig's trunk of braided roots, aerial roots, rim roots",
+   "ours": [
+    2.8,
+    1,
+    5,
+    4.8
+   ],
+   "render": 1,
+   "there": "trunk as one bark mass, aerial sticks, a flat torn shard of branch, slit windows",
+   "says": "study braided buttress roots in depth; ours one flat bark slab, straight stick vines, jagged black shard branch",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "the fig's limbs and hanging roots, roots over the rim rock",
+   "ours": [
+    5,
+    1,
+    7.4,
+    4.6
+   ],
+   "render": 1,
+   "there": "limbs, straight vines, small rim roots and rock",
+   "says": "study heavy rim roots and vine bundles; ours thin straight strands, barely any roots on the rock",
+   "score": 50
+  },
+  {
+   "square": "A4",
+   "shows": "rock rim with plants (free tree not counted)",
+   "ours": [
+    7.4,
+    2.2,
+    10,
+    4.8
+   ],
+   "render": 1,
+   "there": "straight-edged rock rim with leaf decals",
+   "says": "study rim broken in ledges; ours one straight smooth edge with flat leaf patches",
+   "score": 60
+  },
+  {
+   "square": "B1",
+   "shows": "mossy ledged rock wall with roots pouring down, fern, grass",
+   "ours": [
+    0,
+    3.8,
+    2.6,
+    7
+   ],
+   "render": 1,
+   "there": "mossy wall with roots, fern in front",
+   "says": "close; roots thinner, rock relief softer",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "thick roots down the left of the cleft, rock, root floor in the mouth",
+   "ours": [
+    2.8,
+    4.5,
+    5,
+    7.6
+   ],
+   "render": 1,
+   "there": "smooth bark mass around the cleft mouth, jagged mouth edge, faint root floor",
+   "says": "study separate thick roots and mossy rock; ours a blob of bark texture, no roots standing off, serrated polygon mouth",
+   "score": 40
+  },
+  {
+   "square": "B3",
+   "shows": "roots down the right of the cleft, mossy broken rock, hanging moss, mushrooms",
+   "ours": [
+    4.8,
+    4.5,
+    7.2,
+    7.6
+   ],
+   "render": 1,
+   "there": "bark mass, a bright water seam, flat rock with leaf patch",
+   "says": "no roots pouring down, no hanging moss; blue-white sliver seam between bark and rock",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "broken rock face with fern and a hanging moss beard",
+   "ours": [
+    7.2,
+    3.8,
+    9.8,
+    7
+   ],
+   "render": 1,
+   "there": "flat rock face with cracks and leaf patches",
+   "says": "rock shallower than study, no ledges; no fern or hanging moss beard",
+   "score": 60
+  },
+  {
+   "square": "C1",
+   "shows": "wall foot, ferns, stone",
+   "ours": [
+    0,
+    6.2,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "a large fern fills the place; wall foot hidden",
+   "says": "mostly plants, the wall foot not seen in ours: not counted",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "leaf litter, mud, root tangle, pale mushrooms, ferns",
+   "ours": [
+    2,
+    6.8,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "mud floor, roots, fern and shrub",
+   "says": "no leaf litter, root tangle thinner and hard to read",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "fallen branches, rotten log, roots, mud, small plants",
+   "ours": [
+    4.6,
+    7,
+    7.4,
+    10
+   ],
+   "render": 1,
+   "there": "floor with a few bare sticks, glossy blue water-like patches",
+   "says": "no rotten log, twigs or debris; study much richer",
+   "score": 35
+  },
+  {
+   "square": "C4",
+   "shows": "red mushrooms, mossy rock, wall foot, broad leaves",
+   "ours": [
+    7.4,
+    7,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "mushrooms, flat slat fans, wall",
+   "says": "broken slat-fan objects, no mossy rock or debris; wall flat (mushrooms and leaves not counted)",
+   "score": 40
+  }
+ ],
+ "whole_sha": "e7b85ec53740454c092551537fff49fed156ddc19677e1a67e9f47fbb0bb351d"
+}

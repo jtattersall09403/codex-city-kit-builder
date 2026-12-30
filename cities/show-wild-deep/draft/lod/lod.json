@@ -107,7 +107,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilDryingLines.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDryingLines_lod_0.nif",
-  "triangles": 96
+  "triangles": 434
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilStackNets.nif",
@@ -132,12 +132,12 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB0.nif",
   "lod": "Argonia\\WildDeep\\ARGWilWhiteCliffB0_lod_0.nif",
-  "triangles": 397
+  "triangles": 394
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilWhiteCliffB1_lod_0.nif",
-  "triangles": 1257
+  "triangles": 1258
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB2.nif",
@@ -167,12 +167,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilStolenCloth.nif",
   "lod": "Argonia\\WildDeep\\ARGWilStolenCloth_lod_0.nif",
-  "triangles": 54
- },
- {
-  "model": "Argonia\\WildDeep\\ARGWilRoostGreat.nif",
-  "lod": "Argonia\\WildDeep\\ARGWilRoostGreat_lod_0.nif",
-  "triangles": 585
+  "triangles": 251
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWingRight.nif",
@@ -242,7 +237,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilHungGallery.nif",
   "lod": "Argonia\\WildDeep\\ARGWilHungGallery_lod_0.nif",
-  "triangles": 5902
+  "triangles": 6004
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassTrunk1.nif",
@@ -267,12 +262,12 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilTrunkHide.nif",
   "lod": "Argonia\\WildDeep\\ARGWilTrunkHide_lod_0.nif",
-  "triangles": 384
+  "triangles": 559
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassRoots.nif",
   "lod": "Argonia\\WildDeep\\ARGWilGlassRoots_lod_0.nif",
-  "triangles": 317
+  "triangles": 318
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilRail.nif",
@@ -282,17 +277,12 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilYardStones.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardStones_lod_0.nif",
-  "triangles": 554
+  "triangles": 556
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardFire.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardFire_lod_0.nif",
   "triangles": 330
- },
- {
-  "model": "Argonia\\WildDeep\\ARGWilBurntSedge.nif",
-  "lod": "Argonia\\WildDeep\\ARGWilBurntSedge_lod_0.nif",
-  "triangles": 143
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardLampPosts.nif",
@@ -383,6 +373,11 @@
   "model": "Argonia\\WildDeep\\ARGWilDellLogs.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDellLogs_lod_0.nif",
   "triangles": 297
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilDellLitter.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilDellLitter_lod_0.nif",
+  "triangles": 218
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilSplitTotem.nif",

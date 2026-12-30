@@ -227,9 +227,9 @@
    "id": "candle-1",
    "kind": "candle",
    "at": [
-    -5.3,
-    3.7,
-    1.071
+    -6.0,
+    4.6,
+    1.303
    ],
    "light": true,
    "fixture": "held: candles in a shell"
@@ -583,11 +583,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -6.0,
-    4.9,
-    1.1448
+    -4.75,
+    3.35,
+    0.8949
    ],
-   "yaw": 1.0708,
+   "yaw": 0.6854,
    "scale": 1.0,
    "section": "show-wild-deep/EarCave"
   },
@@ -649,10 +649,10 @@
   }
  ],
  "cost": {
-  "triangles": 96013,
+  "triangles": 96077,
   "draws": 33,
   "placed": 17,
   "models": 17,
-  "solids": 973
+  "solids": 972
  }
 }

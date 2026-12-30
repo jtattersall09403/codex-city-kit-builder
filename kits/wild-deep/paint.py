@@ -376,6 +376,11 @@ def made(name):
     if name == "WilDead":
         grey = d.mean(-1, keepdims=True)                               # the lime of the gallery, whatever the sculpt was painted
         d = (.45*d+.55*grey*np.array([1.10, .98, .80]))*1.05
+    if name == "WilCove":                                              # the shore came out as black as wet coal: its pebbles and bones must be seen by an egg's light
+        n_ = len(d)//2
+        d[n_:, :n_] = np.clip(d[n_:, :n_]*1.7+8, 0, 235)
+    if name == "WilVault":
+        d = np.clip((.55*d+.45*d.mean(-1, keepdims=True)*np.array([1.06, .98, .96]))*1.45+10, 0, 245)
     if name in ("WilKiln", "WilRoots", "WilSeam", "WilFig"):
         wet = wet*.6
     OUT.mkdir(parents=True, exist_ok=True)
@@ -581,7 +586,7 @@ def feather():
             for i in range(6, 89):
                 if g.random() < .03:
                     continue
-                q = np.array(c)*g.uniform(.72, 1.08)*(1-.35*(t[i] > .72)*(np.sum(c) > 360))
+                q = np.array(c)*g.uniform(.90, 1.03)*(1-.35*(t[i] > .72)*(np.sum(c) > 360))
                 p = [(cx[i], ys[i]), (cx[i]+s*half[i], ys[i]+w*.55), (cx[i]+s*half[i]*.97, ys[i]+w*.55+(y1-y0)/70), (cx[i], ys[i]+(y1-y0)/60)]
                 a.polygon(p, fill=tuple(int(v) for v in q.clip(0, 255)))
                 b.polygon(p, fill=255)
@@ -606,7 +611,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink, *(None,)*4)))
+                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink, *(None,)*7)))
 
 
 def mark(name):

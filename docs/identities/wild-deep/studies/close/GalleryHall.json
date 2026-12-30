@@ -1,0 +1,185 @@
+{
+ "leave": "the pale light in the bay",
+ "study_sha": "221b2b67c242fd3d38e9161f42694205dc12b5da2e65cd34a6ea05f95948f2a4",
+ "renders": [
+  "great-wheel-4.jpg"
+ ],
+ "renders_sha": [
+  "481ffd95cab7f2773ce18fca8bcb0463543c6edbfb0a1a6599dcdac7fe53ac1d"
+ ],
+ "whole": {
+  "says": "structure matches well; ours short of dressing (herbs, ropes, hides, baskets), the bays are blank cream, mat broken, shelf unit crude, light flatter",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "stick wall with rails, post with iron strap, brace, roof beam",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "same stick wall, post, brace",
+   "says": "study sticks are uneven real reeds; ours ruled even stripes, iron strap plain without rivets",
+   "score": 82
+  },
+  {
+   "square": "A2",
+   "shows": "mat ceiling on poles, dark adzed beams with iron straps, braces",
+   "ours": [
+    2.5,
+    0,
+    5,
+    3.3
+   ],
+   "render": 1,
+   "there": "same ceiling and beams",
+   "says": "ours nearly as good; no iron straps on the beams, brighter and flatter",
+   "score": 88
+  },
+  {
+   "square": "A3",
+   "shows": "mat ceiling on poles, heavy beams, hanging cords",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "same ceiling and beams",
+   "says": "ours near equal; no hanging cords or cobweb wisps",
+   "score": 90
+  },
+  {
+   "square": "A4",
+   "shows": "beam, post, brace with iron straps, coiled ropes, torn hide awning",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "beam, post, brace; open bay",
+   "says": "study has torn hide awning with cracks, rope coils; ours bare flat sky wedge, blank cream panel, black gap under roof",
+   "score": 58
+  },
+  {
+   "square": "B1",
+   "shows": "stick wall, post, hanging wheels and bells on chains, two jars",
+   "ours": [
+    0,
+    3.3,
+    2.5,
+    6.7
+   ],
+   "render": 1,
+   "there": "stick wall, wheels, bells, jars",
+   "says": "ours close; wall a regular striped texture, a blank pale disc at the left edge",
+   "score": 82
+  },
+  {
+   "square": "B2",
+   "shows": "table with wares, lantern, clay hearth with glowing embers, window",
+   "ours": [
+    2.5,
+    3.3,
+    5,
+    6.7
+   ],
+   "render": 1,
+   "there": "table, hearth, window",
+   "says": "study has lantern, stone arch, embers, view out; ours blank cream window panels, pure black opening, flat box hearth, no lantern",
+   "score": 72
+  },
+  {
+   "square": "B3",
+   "shows": "bench, work table, stool, hanging herbs, tools on wall, shelf of gourds",
+   "ours": [
+    5,
+    3.3,
+    7.5,
+    6.7
+   ],
+   "render": 1,
+   "there": "bench, stool, shelf",
+   "says": "study hung with herbs, hide, tools, gourds, bottles; ours a crude solid-sided shelf unit hides the bench table, black window hole, wall nearly bare",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "rope coils, herb bundles, gourds on shelf, post, open bay with torn hide awning",
+   "ours": [
+    7.5,
+    3.3,
+    10,
+    6.7
+   ],
+   "render": 1,
+   "there": "shelf side, post, bay",
+   "says": "study has rope coils, herbs, gourds, awning; ours a blank shelf slab fills the square and a flat cream bay with no awning",
+   "score": 35
+  },
+  {
+   "square": "C1",
+   "shows": "plank shelf unit with jars, bowl and kindling, handled chest",
+   "ours": [
+    0,
+    6.7,
+    2.5,
+    10
+   ],
+   "render": 1,
+   "there": "plank shelf with jars and chest",
+   "says": "study shelves hold bowl and kindling; ours shelves empty, stretched blurred wood",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "handled chest and worn plank floor",
+   "ours": [
+    2.5,
+    6.7,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "floor and chest",
+   "says": "ours as good: plank gaps, grain and wear",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "woven runner mat on planks, sacks and baskets under shelf",
+   "ours": [
+    5,
+    6.7,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "there": "floor with mat",
+   "says": "study woven fibre mat, sacks and baskets; ours flat pale green sheet split in two with floating tan tiles",
+   "score": 30
+  },
+  {
+   "square": "C4",
+   "shows": "woven basket, sacks, mat, stick half wall with rails",
+   "ours": [
+    7.5,
+    6.7,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "half wall and floor corner",
+   "says": "study has basket, sacks, mat; ours bare floor, shelf slab, carrots lying as flat cones",
+   "score": 45
+  }
+ ],
+ "whole_sha": "28e8ab5671b1be2d5a871fea0c840ae2361b44ba14664cfcc0d3abcd49e240ec"
+}

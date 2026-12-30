@@ -1,0 +1,189 @@
+{
+ "leave": "the smoke, the many people's goods, the steep plank roof",
+ "study_sha": "d2325016e1393bc4bff534d20530da6d8afc19a8991529ab489df12e50819a8a",
+ "renders": [
+  "great-wheel-1.jpg",
+  "great-wheel-8.jpg",
+  "great-wheel-2.jpg"
+ ],
+ "renders_sha": [
+  "6c1e96e75d47f96438fc3fedcbf08223f601be00a09632335756e69b4aab006f",
+  "956e1af385a01ccfdebda094a89edb90ca74e88120830dfe147da05cfdc8c71f",
+  "467df30451bc7e95c3b5c4467b693f04b1bd8dbca330c04fb8c4a0732ace246e"
+ ],
+ "whole": {
+  "says": "study far fuller and finer: detailed gallery and roof, glass trunks with hides and fire, cluttered wet cracked ground, swamp trees; ours flat faceted shapes, bare orange cobble yard, black silhouettes",
+  "score": 50
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "torn hollow tops of two glass trunks, red inside, ridged glossy bark",
+   "ours": [
+    2.4,
+    0,
+    7.1,
+    3.6
+   ],
+   "render": 3,
+   "there": "two torn hollow tops with branches",
+   "says": "study richer: thick torn lip, glossy chipped ridges, red depth; ours faceted, matte black, flat star-shaped twigs",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "left leg and wheel edge of the headframe; dead branch and tree",
+   "ours": [
+    4.7,
+    1.6,
+    5.9,
+    5
+   ],
+   "render": 1,
+   "there": "headframe with wheel",
+   "says": "study timber has grain, rust, pegged joints; ours thin black flat silhouette",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "great rusty spoked wheel with hub on braced weathered timber frame",
+   "ours": [
+    4.6,
+    1.5,
+    6.1,
+    4.6
+   ],
+   "render": 1,
+   "there": "headframe top with wheel",
+   "says": "study wheel has rim depth, hub, many spokes, rust; ours a thin polygon ring, eight stick spokes, no hub",
+   "score": 55
+  },
+  {
+   "square": "A4",
+   "shows": "two crooked rough clay chimneys smoking over the hill crest with brush",
+   "ours": [
+    6.7,
+    2.4,
+    8.2,
+    4.7
+   ],
+   "render": 1,
+   "there": "two banded clay chimneys on hill crest",
+   "says": "ours near as good; texture repeats as bands, mouths closed/flat, no brush at base",
+   "score": 82
+  },
+  {
+   "square": "B1",
+   "shows": "glossy ridged glass trunks with stretched hides over doors, fire in holes, jars",
+   "ours": [
+    4.6,
+    3,
+    7,
+    8.9
+   ],
+   "render": 3,
+   "there": "one glass trunk with cloths over door",
+   "says": "study has glossy bark, real hides, fire holes, jars; ours smooth grey base, flat orange plank-like sheets, no fire",
+   "score": 35
+  },
+  {
+   "square": "B2",
+   "shows": "glass trunk, railed timber stair to plank and iron-sheet gallery on posts, lantern",
+   "ours": [
+    2.9,
+    4.6,
+    4.8,
+    7.4
+   ],
+   "render": 1,
+   "there": "trunk, rope-railed stair, gallery end",
+   "says": "study has full stair, patched cabin, roof, lantern, clutter; ours thin stair behind a brace, blank boards, a hill mass behind",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "gallery with corrugated iron, mats, hide awning, shingled roof, braced posts, ore carts",
+   "ours": [
+    4.1,
+    4.3,
+    7.2,
+    7.3
+   ],
+   "render": 1,
+   "there": "gallery on posts with kiln before it",
+   "says": "study has pitched shingle roof, rusty corrugated patches, mats, awning, braces; ours one repeated slat wall, no roof form, flat dark",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "banded cracked clay hill, timber mine mouth hung with wreaths, rags, hand prints",
+   "ours": [
+    4.4,
+    3,
+    7.4,
+    7.8
+   ],
+   "render": 2,
+   "there": "banded hill with mine mouth, wreaths and hand prints",
+   "says": "ours door dressing matches; hill smooth with stretched smeared texture, no cracks, door a black hole without timbering",
+   "score": 68
+  },
+  {
+   "square": "C1",
+   "shows": "heap of sharp black glass blocks, burnt stump, sacks, reeds, trough",
+   "ours": [
+    2.2,
+    7.7,
+    4.5,
+    9.4
+   ],
+   "render": 1,
+   "there": "heap of glass lumps on a ringed mound",
+   "says": "study sharp black glass with stump, sacks, reeds; ours a stepped cone with brown rocks, no stump or sacks",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "domed clay kiln with iron belts and stone mouth, anvil on stump, bench, stools, cracked earth",
+   "ours": [
+    5.6,
+    5.7,
+    7.4,
+    7.9
+   ],
+   "render": 1,
+   "there": "kiln with fire, block with tools",
+   "says": "study has iron belts, stone arch, anvil, bench, stools; ours noisy stone texture, flat box fire frame, floating pot, no anvil or bench",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "ore carts, slag heap, sacks, hide frame, jars over wet cracked earth with puddles and glow cracks",
+   "ours": [
+    4,
+    6.8,
+    5.7,
+    8.6
+   ],
+   "render": 1,
+   "there": "basket, cart, puddle, rocks on ground",
+   "says": "study wet cracked earth, slag, sacks, hide; ours flat grey disc for puddle, one empty cart, sparse, no glow cracks",
+   "score": 30
+  },
+  {
+   "square": "C4",
+   "shows": "burnt stump, jars, glass and ash heap, dry grass, by the mine door",
+   "ours": [
+    5.8,
+    6.5,
+    8.2,
+    8.8
+   ],
+   "render": 2,
+   "there": "jar, bowl, two grass tufts",
+   "says": "study has stump, glass, ash, dry grass, door timbers; ours one plain jar and two tufts, very bare",
+   "score": 25
+  }
+ ],
+ "whole_sha": "7592f59b46faf675c34723357336f53c5fb9b88262782730c3bacc683f154ed4"
+}

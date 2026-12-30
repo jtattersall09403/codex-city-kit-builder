@@ -270,6 +270,8 @@ def clam_house():
     for i, (at, yaw, L) in enumerate((((-2.62, -3.05, 1.52), -math.pi/2-.12, 1.3), ((-2.72, -3.0, 1.98), -math.pi/2-.12, 1.0), ((2.72, -1.55, 1.50), math.pi/2, 1.2))):
         p.wallshelf(m, at, yaw, L, R, stock=BLEACHED)
         s.reserve(f"plank-{i+1}", "top", (at[0], at[1], at[2]+.005), yaw, (L-.08, .24, .36), True)
+    g.coil(m, (2.72, -3.55, 2.0), (-1, .2, 0), R, .26)
+    p.netswag(m, (1.0, -2.45, 2.60), (2.6, -2.5, 2.58), .7, R, .30, 4)
     s.piece("ClamHouseFrame", p.shade(m, (.66, .58, .50), (DRIFT,)), kind="furniture")
     m = mesh.Mesh()
     p.chartshell(m, (2.42, -2.55, .0), -1.15, R, 1.65)
@@ -337,6 +339,9 @@ def stern_cabin():
         a, b = np.array([2.18-.02*k, -6.3+.25*k, .7]), np.array([2.45-.05*k, -3.4+.2*k, 1.9])
         works.pole(m, a, b, .032, BLEACHED, sides=6, seed=k)
         craft.member(m, a, a-(b-a)*.20, .17, .025, BLEACHED, "board1", seed=k, up=(1, 0, 0))
+    for at, n in (((1.98, -3.55, 2.2), (-1, 0, 0)), ((-2.0, -4.55, 2.15), (1, 0, 0)), ((1.95, -6.4, 2.1), (-1, 0, 0))):
+        g.coil(m, at, n, R, .24)
+    p.netswag(m, (2.12, -4.7, 2.3), (1.98, -6.2, 2.3), .9, R, .2, 3)
     s.piece("CabinHangings", m, kind="room")
     s.piece("ShipStove", stove(), kind="furniture", at=(1.95, -2.4, 0.), yaw=-math.pi/2)
     s.fire("stove", "shut", (1.95, -2.4, .5), light=False, why="only a red slit is seen", fixture="built in")
@@ -412,7 +417,7 @@ def ear_cave():
     m = mesh.Mesh()
     works.pole(m, (-6.1, 2.2, 3.0), (-3.2, 7.4, 3.1), .07, BLEACHED, sides=6, seed=3)
     m = mesh.Mesh()                                                    # cairns, one stone laid each time somebody comes
-    for x, y, n in ((-5.4, 3.0, 6), (-2.3, 5.6, 5), (-4.0, 5.2, 7), (.6, -1.6, 5), (-1.9, 1.4, 4), (5.9, 6.2, 6)):
+    for x, y, n in ((-5.4, 3.0, 6), (-2.3, 5.6, 5), (-4.0, 5.2, 7), (.6, -1.6, 5), (-1.9, 1.4, 4), (5.9, 6.2, 6), (-3.0, 2.3, 6), (-2.7, 2.75, 4), (-3.7, 2.2, 3)):
         z = H.drop((x, y, 3.))
         r_ = .17
         for j in range(n):
@@ -420,16 +425,16 @@ def ear_cave():
             z, r_ = z+r_*.62, r_*.80
     s.piece("EarCairns", m, kind="room")
     m = mesh.Mesh()
-    g.made(m, "altar", tall=1.35, wide=1.15)
-    z = H.drop((-6.0, 4.9, 3.))
-    s.piece("WaxAltar", m, kind="furniture", at=(-6.0, 4.9, z-.08), yaw=math.pi/2-.5)
+    g.made(m, "altar", tall=1.12, wide=1.25)
+    z = H.drop((-4.75, 3.35, 3.))
+    s.piece("WaxAltar", m, kind="furniture", at=(-4.75, 3.35, z-.06), yaw=math.pi/4-.1)
     s.piece("DarkEarIn", dark("walk"), at=(0, -6.1, 1.2), yaw=math.pi, door=True, what="out behind the fall")
     m = mesh.Mesh()
     g.skylight(m, (19.6, 4.2, 9.3), 1.2)
     s.piece("SkyChart", m)
     s.piece("ShellBowl", bowl(), kind="furniture", at=(-3.4, 3.0, H.drop((-3.4, 3., 3.))-.02))
     s.fire("bowl", "candle", (-3.4, 3.0, H.drop((-3.4, 3., 3.))+.86), light=False, why="the lamps on the floor light it", fixture="built in")
-    for i, (x, y) in enumerate(((-5.3, 3.7), (1.4, 7.6), (6.4, 1.4))):
+    for i, (x, y) in enumerate(((-6.0, 4.6), (1.4, 7.6), (6.4, 1.4))):
         z = H.drop((x, y, 3.))
         s.fire(f"candle-{i+1}", "candle", (x, y, z+.10), light=i < 2, **({} if i < 2 else {"why": "the pool's own light reaches it"}), fixture="held: candles in a shell")
     s.light("pool", (3.8, 4.5, -.6), 7.5, (.16, .86, .78), 2.8, True, fixture="light that comes through the water from the chart cave")
@@ -443,7 +448,7 @@ def ear_cave():
     s.ambient = (.052, .070, .074), (.030, .040, .042), (.040, .054, .058)
     s.extra.update(exposure=1.05, haze=.006)
     m = mesh.Mesh()                                                    # planks for what is laid down here
-    for x, y, z, yaw, L_, d in ((-4.6, 3.8, 3., .6, 1.2, .8), (21.6, 3.8, 2.8, -1.2, 1.2, .8), (20.2, 6.4, 2.8, .2, .9, .6)):
+    for x, y, z, yaw, L_, d in ((21.6, 3.8, 2.8, -1.2, 1.2, .8), (20.2, 6.4, 2.8, .2, .9, .6)):
         z = H.drop((x, y, z))
         p.slab(m, (x, y, z+.52), yaw, L_, d, R)
     s.piece("CavePlanks", m, kind="furniture")

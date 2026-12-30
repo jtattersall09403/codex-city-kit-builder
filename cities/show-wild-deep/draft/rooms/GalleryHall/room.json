@@ -97,7 +97,7 @@
   "lo": [
    -0.5,
    -3.76,
-   -0.36
+   -0.3
   ],
   "hi": [
    15.9,
@@ -527,13 +527,27 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-wild-deep/GalleryHall"
+  },
+  {
+   "id": "show-wild-deep/GalleryHall/5",
+   "mesh": "ARGWilHallCoils",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GalleryHall"
   }
  ],
  "cost": {
-  "triangles": 15418,
-  "draws": 15,
-  "placed": 5,
-  "models": 5,
+  "triangles": 20458,
+  "draws": 17,
+  "placed": 6,
+  "models": 6,
   "solids": 36
  }
 }
