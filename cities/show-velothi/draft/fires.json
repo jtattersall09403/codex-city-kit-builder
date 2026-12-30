@@ -3,78 +3,96 @@
   "id": "velothi/high-doors/street-1",
   "kind": "lantern",
   "at": [
-   -464.8,
+   -473.2,
    171.5,
    805.0
   ],
   "light": true,
-  "fixture": "ARGVsLampBracket"
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  },
  {
   "id": "velothi/high-doors/street-2",
   "kind": "lantern",
   "at": [
-   478.8,
+   487.2,
    878.5,
    805.0
   ],
   "light": true,
-  "fixture": "ARGVsLampBracket"
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  },
  {
   "id": "velothi/high-doors/street-3",
   "kind": "lantern",
   "at": [
-   -438.2,
-   462.0,
-   322.0
+   -446.6,
+   500.5,
+   276.5
   ],
   "light": true,
-  "fixture": "ARGVsLampBracket"
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  },
  {
   "id": "velothi/high-doors/street-4",
   "kind": "lantern",
   "at": [
-   454.3,
-   588.0,
-   322.0
+   460.6,
+   518.0,
+   276.5
   ],
   "light": true,
-  "fixture": "ARGVsLampBracket"
- },
- {
-  "id": "velothi/high-doors/street-5",
-  "kind": "lantern",
-  "at": [
-   -468.3,
-   -602.0,
-   315.0
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
   ],
-  "light": true,
-  "fixture": "ARGVsLampBracket"
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  },
  {
   "id": "velothi/high-doors/street-post-1",
   "kind": "lantern",
   "at": [
    191.8,
-   -644.0,
+   -336.0,
    280.0
   ],
   "light": true,
-  "fixture": "ARGVsLampPost"
- },
- {
-  "id": "velothi/high-doors/street-post-2",
-  "kind": "lantern",
-  "at": [
-   -191.8,
-   -1036.0,
-   280.0
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
   ],
-  "light": true,
-  "fixture": "ARGVsLampPost"
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  },
  {
   "id": "velothi/high-doors/street-post-3",
@@ -85,7 +103,15 @@
    280.0
   ],
   "light": true,
-  "fixture": "ARGVsLampPost"
+  "fixture": "ARGVsLampPost",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  },
  {
   "id": "velothi/high-doors/camp-bowl",
@@ -95,8 +121,16 @@
    -784.0,
    159.6
   ],
-  "width": 0.85,
   "light": true,
-  "fixture": "ARGVsFireBowl"
+  "fixture": "ARGVsFireBowl",
+  "width": 0.85,
+  "reach": 3.7,
+  "colour": [
+   0.77,
+   0.61,
+   0.44
+  ],
+  "strength": 1.0,
+  "shadow": false
  }
 ]

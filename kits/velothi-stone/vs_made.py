@@ -298,7 +298,7 @@ def planks(L=6., w=1.0, sag=.10, seed=0, rope=True, rise=0.):
         y = w/2-.04
         for x in (.1, L-.1):
             craft.member(m, (x, y, z(x)), (x, y, z(x)+1.05), .07, .07, WOOD, "beam1", arris=.006)
-        craft.rope(m, craft.sag((.1, y, .98), (L-.1, y, .98), .22, 10), .018, ROPE)
+        craft.rope(m, craft.sag((.1, y, z(.1)+.98), (L-.1, y, z(L-.1)+.98), .22, 10), .018, ROPE)
     k = max(1, round(L/2.5))
     for a, b in zip(np.linspace(0, L, k+1), np.linspace(0, L, k+1)[1:]):
         m.hull([(x, y, z(x)+d) for x in (a, b) for y in (-w/2, w/2) for d in (.06, -.10)])

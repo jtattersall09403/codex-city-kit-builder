@@ -100,7 +100,7 @@ def world(x, y, z):
 
 def records():
     """refs, doors, fires, spaces, water, land: as docs/light-kit.md, section 4, asks for them."""
-    refs, doors, fires, spaces, water = [], [], [], [], []
+    refs, doors, fires, lights, spaces, water = [], [], [], [], [], []
     for s in place.SITES:
         cx, cy = s.c
         for k, x, y, a, z in s.refs:
@@ -109,10 +109,14 @@ def records():
             x, y, z = q["at"]
             ax, ay, az = q["arrival"]
             doors.append(dict(id=q["slot"], slot=q["slot"], building=q["room"], kind=q["kind"], key=PRE+q["key"], pos=world(x+cx, y+cy, z), turn=round(-math.remainder(q["a"], math.tau), 4), middle=world(x+cx, y+cy, z+1.35), arrival=world(ax+cx, ay+cy, az), facing=round(-math.remainder(q["facing"], math.tau), 4), what=q["says"], partner=q["slot"]+"/in"))
-        for f in s.fires:
-            x, y, z = f["at"]
-            q = {**f, "id": f"velothi/{s.id}/{f['id']}", "at": world(x+cx, y+cy, z)}
-            fires.append(q)
+        for sources, rows in ((s.fires, fires), (s.lights, lights)):
+            for f in sources:
+                q = {**f, "id": f"velothi/{s.id}/{f['id']}"}
+                for key in ("at", "light_at"):
+                    if key in f:
+                        x, y, z = f[key]
+                        q[key] = world(x+cx, y+cy, z)
+                rows.append(q)
         for sp in s.spaces:
             spaces.append(place.space_row(s, sp))
         for w in s.waters:
@@ -121,7 +125,7 @@ def records():
     (DRAFT/"refs.jsonl").write_text("".join(json.dumps(q)+"\n" for q in refs))
     put("interactions.json", doors)
     put("fires.json", fires)
-    put("lights.json", [])
+    put("lights.json", lights)
     put("spaces.json", dict(spaces=spaces))
     put("water.json", water)
     put("plants.json", [p for s in place.SITES for p in getattr(s, "plants", [])])

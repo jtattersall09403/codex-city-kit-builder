@@ -37,7 +37,7 @@
   "gives": [
    {
     "kind": "armour",
-    "what": "Velothi bronze on the racks",
+    "what": "bonemold armour on the racks",
     "new": true,
     "at": [
      "rack-0-0"
@@ -175,7 +175,7 @@
    "position": [
     2.36,
     -9.2,
-    0.3,
+    0.28,
     1.5708
    ],
    "extent": [
@@ -191,107 +191,11 @@
    "position": [
     2.36,
     -9.2,
-    1.47,
+    1.46,
     1.5708
    ],
    "extent": [
-    2.05,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "hall-1e-low",
-   "role": "top",
-   "position": [
-    -5.96,
-    -9.2,
-    0.24,
-    -1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "hall-1e-high",
-   "role": "top",
-   "position": [
-    -5.96,
-    -9.2,
-    1.24,
-    -1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "hall-4e-low",
-   "role": "top",
-   "position": [
-    -5.96,
-    -18.2,
-    0.3,
-    -1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "hall-4e-high",
-   "role": "top",
-   "position": [
-    -5.96,
-    -18.2,
-    1.47,
-    -1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    0.85
-   ],
-   "built": true
-  },
-  {
-   "id": "hall-5w-low",
-   "role": "top",
-   "position": [
-    2.36,
-    -21.2,
-    0.24,
-    1.5708
-   ],
-   "extent": [
-    2.05,
-    0.8,
-    1.0
-   ],
-   "built": true
-  },
-  {
-   "id": "hall-5w-high",
-   "role": "top",
-   "position": [
-    2.36,
-    -21.2,
-    1.24,
-    1.5708
-   ],
-   "extent": [
-    2.05,
+    1.5,
     0.8,
     0.85
    ],
@@ -394,16 +298,32 @@
    "built": false
   },
   {
+   "id": "cap-grain.spot",
+   "role": "store",
+   "position": [
+    4.08,
+    1.26,
+    4.28,
+    1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
    "id": "cap-a-low",
    "role": "top",
    "position": [
-    4.06,
-    1.8,
-    4.3,
-    -1.5708
+    4.08,
+    2.31,
+    4.28,
+    1.5708
    ],
    "extent": [
-    2.0,
+    0.96,
     0.8,
     1.0
    ],
@@ -413,15 +333,15 @@
    "id": "cap-a-high",
    "role": "top",
    "position": [
-    4.06,
+    4.08,
     1.8,
-    5.47,
-    -1.5708
+    5.46,
+    1.5708
    ],
    "extent": [
-    2.0,
+    1.85,
     0.8,
-    0.8
+    0.72
    ],
    "built": true
   },
@@ -429,10 +349,10 @@
    "id": "cap-b-low",
    "role": "top",
    "position": [
-    4.06,
+    4.08,
     -1.8,
-    4.3,
-    -1.5708
+    4.28,
+    1.5708
    ],
    "extent": [
     2.0,
@@ -445,15 +365,15 @@
    "id": "cap-b-high",
    "role": "top",
    "position": [
-    4.06,
+    4.08,
     -1.8,
-    5.47,
-    -1.5708
+    5.46,
+    1.5708
    ],
    "extent": [
-    2.0,
+    1.85,
     0.8,
-    0.8
+    0.72
    ],
    "built": true
   },
@@ -518,6 +438,38 @@
     1.008,
     0.376,
     0.757
+   ],
+   "built": false
+  },
+  {
+   "id": "f-nails.spot",
+   "role": "store",
+   "position": [
+    3.364,
+    0.457,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "f-straps.spot",
+   "role": "store",
+   "position": [
+    3.364,
+    0.904,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.364,
+    0.352,
+    0.307
    ],
    "built": false
   },
@@ -614,6 +566,22 @@
     0.56,
     0.494,
     0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-wax.spot",
+   "role": "store",
+   "position": [
+    -5.264,
+    -15.99,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.352,
+    0.352,
+    0.369
    ],
    "built": false
   },
@@ -949,10 +917,17 @@
    "at": [
     -3.3,
     -6.4,
-    3.54
+    3.55
    ],
    "light": true,
-   "fixture": "ARGVsLampCage15"
+   "fixture": "ARGVsLampCage19",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "hall-2",
@@ -960,10 +935,17 @@
    "at": [
     -0.3,
     -12.2,
-    3.54
+    3.55
    ],
    "light": true,
-   "fixture": "ARGVsLampCage15"
+   "fixture": "ARGVsLampCage19",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "hall-3",
@@ -971,10 +953,17 @@
    "at": [
     -3.3,
     -18.1,
-    3.54
+    3.55
    ],
    "light": true,
-   "fixture": "ARGVsLampCage15"
+   "fixture": "ARGVsLampCage19",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "hall-4",
@@ -982,10 +971,17 @@
    "at": [
     -0.3,
     -24.0,
-    3.54
+    3.55
    ],
    "light": true,
-   "fixture": "ARGVsLampCage15"
+   "fixture": "ARGVsLampCage19",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "captain",
@@ -993,10 +989,17 @@
    "at": [
     0.6,
     -0.9,
-    6.58
+    6.61
    ],
    "light": true,
-   "fixture": "ARGVsLampCage12"
+   "fixture": "ARGVsLampCage15",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "foot",
@@ -1004,10 +1007,17 @@
    "at": [
     1.4,
     -1.0,
-    2.68
+    2.71
    ],
    "light": true,
-   "fixture": "ARGVsLampCage11"
+   "fixture": "ARGVsLampCage14",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "crypt-star",
@@ -1015,62 +1025,87 @@
    "at": [
     -1.8,
     -30.2,
-    3.6
+    3.58
    ],
    "light": true,
-   "fixture": "ARGVsLampStar20"
+   "fixture": "ARGVsLampStar21",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   }
  ],
- "lights": [],
+ "lights": [
+  {
+   "id": "captain-south",
+   "kind": "daylight",
+   "at": [
+    -1.8,
+    -3.45,
+    5.9
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  }
+ ],
  "people": [],
  "held": [
   {
    "id": "rack-0-0",
-   "want": "chitin shield",
-   "item": "Dragonborn.esm:026235",
+   "want": "bonemold half-helm",
+   "item": "Journey to Baan Malur.esp:28DDA4",
    "at": [
-    -5.1,
-    -10.05,
-    0.2
+    -5.06,
+    -9.615,
+    0.177
    ],
    "turn": 0.0,
-   "why": "on the rack's foot, for whoever carries it up"
+   "why": "set on the board ready to wrap"
   },
   {
    "id": "rack-0-1",
-   "want": "an armor bonemold shield",
-   "item": "BSMBonemoldSet.esp:000D77",
+   "want": "bonemold bracers",
+   "item": "Journey to Baan Malur.esp:28DDA3",
    "at": [
-    -5.1,
-    -9.15,
-    0.2
+    -5.06,
+    -8.75,
+    0.188
    ],
    "turn": 0.0,
-   "why": "on the rack's foot, for whoever carries it up"
+   "why": "set on the board ready to wrap"
   },
   {
-   "id": "rack-2-0",
-   "want": "chuzei bonemold shield",
-   "item": "Journey to Baan Malur.esp:28DDAB",
+   "id": "rack-1-0",
+   "want": "chuzei bonemold helm",
+   "item": "Journey to Baan Malur.esp:29D416",
    "at": [
-    -5.1,
-    -18.75,
-    0.2
+    -5.06,
+    -18.65,
+    0.177
    ],
    "turn": 0.0,
-   "why": "on the rack's foot, for whoever carries it up"
+   "why": "set on the board ready to wrap"
   },
   {
-   "id": "rack-2-1",
-   "want": "chitin sword",
-   "item": "BonemoldWeapons.esp:01AD50",
+   "id": "rack-1-1",
+   "want": "chitin dagger",
+   "item": "BonemoldWeapons.esp:0120E8",
    "at": [
-    -5.1,
-    -17.85,
-    0.2
+    -5.06,
+    -17.895,
+    0.197
    ],
    "turn": 0.0,
-   "why": "on the rack's foot, for whoever carries it up"
+   "why": "set on the board ready to wrap"
   }
  ],
  "refs": [
@@ -1131,8 +1166,8 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/617e17bb28e1ba63",
-   "mesh": "ARGVsBay74ut0",
+   "id": "velothi/651d564981f7880e",
+   "mesh": "ARGVsBay74uw0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1173,8 +1208,8 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/39d341a1aebe7743",
-   "mesh": "ARGVsBay74wu0",
+   "id": "velothi/181168256b9ea229",
+   "mesh": "ARGVsBay74ww0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1187,8 +1222,8 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/bc7a378da8b01471",
-   "mesh": "ARGVsBay74tp1",
+   "id": "velothi/797e0b689ff72ff4",
+   "mesh": "ARGVsBay74pp1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1215,8 +1250,8 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/751b587858bf6ece",
-   "mesh": "ARGVsEnd74Open",
+   "id": "velothi/39a5a7e67eb952cc",
+   "mesh": "ARGVsEnd74OpenStart",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1271,153 +1306,153 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/7baaae750ab77559",
+   "id": "velothi/e0978a78ebb3df8e",
    "mesh": "ARGVsStrider0",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.55,
     -9.3,
-    5.55
+    5.93
    ],
    "yaw": 1.6908,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/3d52c3973a6b8bbf",
+   "id": "velothi/e824e79b4256bd0d",
    "mesh": "ARGVsStrider1",
    "type": "STAT",
    "slot": null,
    "position": [
     -2.05,
     -15.1,
-    5.55
+    5.93
    ],
    "yaw": 1.3708,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/ba73644205621546",
+   "id": "velothi/9946c787feab49a2",
    "mesh": "ARGVsStrider0",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.7,
     -21.1,
-    5.55
+    5.93
    ],
    "yaw": 1.6308,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/f6d3e32b4bc34ce1",
-   "mesh": "ARGVsLampCage15",
+   "id": "velothi/196c3c349887a481",
+   "mesh": "ARGVsLampCage19",
    "type": "STAT",
    "slot": null,
    "position": [
     -3.3,
     -6.4,
-    4.86
+    5.27
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/8df4614a9876e83c",
-   "mesh": "ARGVsLampCage15",
+   "id": "velothi/2fbaafd38381562a",
+   "mesh": "ARGVsLampCage19",
    "type": "STAT",
    "slot": null,
    "position": [
     -0.3,
     -12.2,
-    4.86
+    5.27
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/ebb254a4ce2a246f",
-   "mesh": "ARGVsLampCage15",
+   "id": "velothi/2328b90008d3b26e",
+   "mesh": "ARGVsLampCage19",
    "type": "STAT",
    "slot": null,
    "position": [
     -3.3,
     -18.1,
-    4.86
+    5.27
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/55f29e22a8652a4d",
-   "mesh": "ARGVsLampCage15",
+   "id": "velothi/bc9adbe4754ec1b5",
+   "mesh": "ARGVsLampCage19",
    "type": "STAT",
    "slot": null,
    "position": [
     -0.3,
     -24.0,
-    4.86
+    5.27
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/d767e7fada9e5aec",
-   "mesh": "ARGVsLampCage12",
+   "id": "velothi/2547735041d0b0d2",
+   "mesh": "ARGVsLampCage15",
    "type": "STAT",
    "slot": null,
    "position": [
     0.6,
     -0.9,
-    7.6
+    7.93
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/3f263c5252902252",
-   "mesh": "ARGVsLampCage11",
+   "id": "velothi/7b7e960c6d364205",
+   "mesh": "ARGVsLampCage14",
    "type": "STAT",
    "slot": null,
    "position": [
     1.4,
     -1.0,
-    3.6
+    3.93
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/6407d57a1e3cdf88",
-   "mesh": "ARGVsLampStar20",
+   "id": "velothi/77d0e50a99ba6b55",
+   "mesh": "ARGVsLampStar21",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.8,
     -30.2,
-    5.42
+    5.5
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/f9d64f2465141080",
+   "id": "velothi/7b7f04fae20885ec",
    "mesh": "ARGVsRack",
    "type": "STAT",
    "slot": null,
    "position": [
     -5.1,
-    -9.6,
+    -9.2,
     0.0
    ],
    "yaw": 1.5708,
@@ -1425,13 +1460,13 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/928401b8af2eae75",
+   "id": "velothi/c5bde36fddffc2ec",
    "mesh": "ARGVsRack",
    "type": "STAT",
    "slot": null,
    "position": [
     -5.1,
-    -18.3,
+    -18.2,
     0.0
    ],
    "yaw": 1.5708,

@@ -74,15 +74,30 @@ class Bench:
             PIECES.setdefault(k, v)
         self.refs += [(k, float(px), float(py), float(t), float(pz)) for k, px, py, t, pz in turned(R, x, y, a, z)]
 
-    def lamp(self, i, kind, x, y, z, a=0., drop=1.2, light=True, why="its neighbour lights the spot"):
+    def day(self, id, x, y, z, reach=4., strength=1., colour=(.80, .90, 1.)):
+        """Day through glass or a shaft, just inside its opening. Reach is in metres."""
+        self.lights.append(dict(id=id, kind="daylight", at=r3((x, y, z)), reach=reach,
+                                strength=strength, colour=r3(colour), shadow=False))
+
+    def lamp(self, i, kind, x, y, z, a=0., drop=1.2, light=True, why="its neighbour lights the spot", colour=(1., .53, .38)):
         """A lamp of the kit where it stands or hangs, and the row for its flame."""
         k = f"Lamp{kind.title()}{round(drop*10) if kind in ('cage', 'star') else ''}"
         self.put(k, lambda: M.lamp(kind, drop), x, y, a, z)
         p = spin(a) @ np.array(M.LIGHT[kind](drop), float)+[x, y, z]
-        self.fires.append(dict(id=i, kind="lantern", at=r3(p), light=light, **({} if light else {"why": why}), fixture=PRE+k))
+        self.fire(i, "lantern", p, None, k, light, colour=r3(colour), **({} if light else {"why": why}))
 
     def fire(self, i, kind, at, width, fixture, light=True, **k):
-        self.fires.append(dict(id=i, kind=kind, at=r3(at), width=width, light=light, fixture=PRE+fixture if fixture != "built in" else fixture, **k))
+        spec = fire.KINDS[kind]
+        if width is not None:
+            k["width"] = width
+        if "reach" in spec:
+            outside = isinstance(self, Site)
+            k.setdefault("reach", fire.OUTDOORS.get(kind, spec["reach"]) if outside else spec["reach"])
+            k.setdefault("colour", r3(spec["colour"]))
+            k.setdefault("strength", 1. if light else 0.)
+            if outside:
+                k["shadow"] = False
+        self.fires.append(dict(id=i, kind=kind, at=r3(at), light=light, fixture=PRE+fixture if fixture != "built in" else fixture, **k))
 
 
 class Site(Bench):
@@ -174,11 +189,10 @@ class Room(Bench):
         Q = spin(a)
         for i, s in enumerate(bays.split()):
             for side, k in zip((-1, 1), s):
-                if k in "ut":
-                    for n, h, tall in (("low", .30 if k == "u" else .24, 1.0), ("high", 1.47 if k == "u" else 1.24, .85)):
-                        p = Q @ np.array([side*(w/2+.46), i*3+1.5, 0.])+[x, y, z+h]
-                        self.res.append(dict(id=f"{name}-{i}{'w' if side < 0 else 'e'}-{n}", role="top", position=[*r3(p), wrap(a+(-math.pi/2 if side < 0 else math.pi/2))], extent=[2.05, .80, tall], built=True))
-        n = len(bays.split())*3
+                for n, h, width, depth, tall in H.shelf_tops(k, H.bay_variant(i, seed), side):
+                    p = Q @ np.array([side*(w/2+.46), (i+.5)*H.BAY, 0.])+[x, y, z+h]
+                    self.res.append(dict(id=f"{name}-{i}{'w' if side < 0 else 'e'}-{n}", role="top", position=[*r3(p), wrap(a+(-math.pi/2 if side < 0 else math.pi/2))], extent=[width, depth, tall], built=True))
+        n = len(bays.split())*H.BAY
         C = np.array([Q @ np.array([sx*w/2, v, 0.]) for sx in (-1, 1) for v in (0, n)])+[x, y, z]
         self.zone(zone or name, C.min(0), [*C.max(0)[:2], z+3.])
 

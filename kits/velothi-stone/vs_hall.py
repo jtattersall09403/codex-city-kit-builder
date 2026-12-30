@@ -2,7 +2,7 @@
 
 A hall runs along +y in bays of 3 m. Three sections: 5.0 wide and 4.2 high, 7.4 and 5.4, 9.0 and 6.6. A bay takes a letter for its west side and one for its east:
 
-    p plain, a blind arch      u two shelves for urns      t two tomb shelves, one closed      a ash alcove      w dark panelling
+    p blind arch      u two shelves for urns      t two tomb shelves, one closed      a ash alcove      w dark panelling
     d doorway of the kit's one size, with its leaf          o the same, open through            b broken through, for roots, rock or water      g glass with the day or a lamp behind it
 
     hall("Tomb", "pu tt ab", 7.4, "door", "altar")         {key: maker}, placements
@@ -16,7 +16,7 @@ import vs_tower as T
 
 BAY = 3.
 SECTION = {5.0: 4.2, 7.4: 5.4, 9.0: 6.6}
-SPRING = 2.5
+SPRING = 3.4  # clear the 3.05 m glazed surround and the 0.24 m band
 STONE = craft.Stock(TRIM, dict(a=CUT["plain"], rib=CUT["rib"], names=CUT["names"], end=CUT["plain"]), 2., "stone")
 low = lambda P: (.62+.38*np.clip(P[:, 2]/1.3, 0, 1))[:, None]*np.ones(3)
 
@@ -32,7 +32,30 @@ def profile(w, h, n=8):
     return np.array(half+[(-x, z) for x, z in half[::-1]])
 
 
-def wall_side(m, f, kind, R, z=0., high=None):
+def bay_variant(index, seed):
+    """Keep shelf positions and the three reusable bay meshes on the same seed."""
+    return (index + seed) % 3
+
+
+def sealed_low(seed, side):
+    """Independent of how many random choices went into the other wall."""
+    return rand(f"tomb:{seed}:{side}").random() < .6
+
+
+def shelf_tops(kind, seed, side):
+    """Usable rectangles inside the opening, measured from wall to back."""
+    if kind == "u":
+        yield "low", .28, 2.05, .80, 1.
+        # The head curves in above the second shelf.
+        yield "high", 1.46, 1.50, .80, .85
+    elif kind == "t":
+        if sealed_low(seed, side):
+            yield "high", 1.22, 2.05, .80, .85
+        else:
+            yield "low", .22, 2.05, .80, .85
+
+
+def wall_side(m, f, kind, R, z=0., high=None, shut_low=None):
     """One side of a room, three metres or so of it, seen from within."""
     c, holes = f.L/2, []
     tint = low
@@ -61,17 +84,19 @@ def wall_side(m, f, kind, R, z=0., high=None):
         if kind == "u":                                     # a name under each shelf's lip
             craft.member(m, f.at(c-w*.46, b-.09, .03), f.at(c+w*.46, b-.09, .03), .14, .18, STONE, "a", arris=.02, col=1.)
         if kind == "t":
-            shut = R.random() < .6
+            shut = R.random() < .6 if shut_low is None else shut_low
             for i, y0 in enumerate((b, b+1.0)):
                 if (i == 0) == shut:                        # the slab that shuts it, with the name of who lies there
-                    P = [f.at(c+x, y, -.10) for x, y in ((-w/2+.01, y0), (w/2-.01, y0), (w/2-.01, y0+.88), (-w/2+.01, y0+.88))]
-                    m.quad(TRIM, *P, [(0, row("plain", .95)), (w/2, row("plain", .95)), (w/2, row("plain", .05)), (0, row("plain", .05))], .95)
+                    top = y1-.12 if i == 0 else b+t
+                    slab = [(c-w/2, y0), (c+w/2, y0)]
+                    slab += [(c+w/2, top), (c-w/2, top)] if i == 0 else list(o[2:])
+                    X, Z = np.array(slab).T
+                    uv = np.stack(((X-c)/2, row("plain", .95-.90*(Z-y0)/(top-y0))), 1)
+                    m.poly(TRIM, f.at(X, Z, -.10), uv, .95)
                     P = [f.at(c+x, y, -.085) for x, y in ((-w*.38, y0+.28), (w*.38, y0+.28), (w*.38, y0+.60), (-w*.38, y0+.60))]
                     u = R.random()
                     m.quad(TRIM, *P, [(u, row("names", 1)), (u+w*.38, row("names", 1)), (u+w*.38, row("names")), (u, row("names"))], 1.15)
-                    m.solid(f.at(c, y0+.44, -.5), (w, .8, .88), f.yaw())
-                elif i == 0:
-                    pass
+                    m.solid(f.at(c, (y0+top)/2, -.5), (w, .8, top-y0), f.yaw())
         if kind == "a":
             a = w*.94/2
             craft.member(m, f.at(c-a, .23, -.08), f.at(c+a, .23, -.08), .22, .46, STONE, "a", arris=.03, col=1.)
@@ -108,12 +133,11 @@ def wall_side(m, f, kind, R, z=0., high=None):
         o[:, 1] = np.maximum(o[:, 1], .06)
         holes.append(o)
         parts.opening(m, f, o, .5, WALL, back=False, col=.8, inner=.4)
-        for k in range(3):                                  # the dark earth behind, going back and up
-            pass
         Q = [o, (o-[c, 1.12])*1.45+[c, 1.05], (o-[c, 1.12])*1.1+[c, 1.35], (o-[c, 1.12])*.15+[c, 1.6]]
         G = np.array([[f.at(p[0], p[1], -d) for p in [*q, q[0]]] for q, d in zip(Q, (.5, .75, 1.5, 1.9))])
         uv = np.stack(np.broadcast_arrays(np.linspace(0, 2.4, 13)[None], np.array([0, .3, .7, 1.])[:, None]), -1)
         m.grid(ASH, G, uv, np.array([.30, .26, .16, .08])[:, None, None]*np.array((1., .78, .58))*np.ones((4, 13, 1)), True)
+        m.poly(ASH, G[-1, :-1], None, .06)
         m.solid(f.at(c, 1.3, -1.3), (2.4, 1., 2.6), f.yaw())
         for k in range(6):
             x = R.uniform(-1.1, 1.1)
@@ -146,16 +170,13 @@ def wall_side(m, f, kind, R, z=0., high=None):
 def rib(m, w, h, y=0., deep=.34, wide=.46):
     """The stone rib between two bays: it stands on the floor and goes over, thick at the hip."""
     p = profile(w, h)
-    k = np.nonzero(np.abs(p[:, 0]) > w*.12)[0]
-    a = [i for i in k if p[i, 0] < 0][:-1]
-    L = [(-w/2, .0), (-w/2, 1.2), *[tuple(p[i]) for i in a], (-w*.13, SPRING+(h-SPRING)*math.sqrt(1-.0676)+.02)]
+    L = [(-w/2, .0), (-w/2, 1.2), *p[:len(p)//2-3]]
     for s in (1, -1):
         Q = np.array([(s*x, y, z) for x, z in L])
         d = np.gradient(Q, axis=0)
-        O = np.stack([-s*-d[:, 2]*-1., 0*d[:, 0], s*-d[:, 0]*-1.], 1)
         O = np.stack([s*np.abs(d[:, 2])*1., 0*d[:, 0], -np.abs(d[:, 0])], 1)
         D = deep*np.interp(Q[:, 2], [0, .5, 2.4, h], [1.5, 1.15, 1., .72])
-        sweep(m, TRIM, Q-O*0, wide*np.interp(Q[:, 2], [0, .5, h], [1.25, 1., .85]), D, O, np.interp(Q[:, 2], [0, 1.2, h], [.72, 1., .95]), cap=True)
+        sweep(m, TRIM, Q, wide*np.interp(Q[:, 2], [0, .5, h], [1.25, 1., .85]), D, O, np.interp(Q[:, 2], [0, 1.2, h], [.72, 1., .95]), cap=True)
         m.solid((s*(w/2-deep*.5), y, 1.25), (deep*1.1, wide, 2.5))
 
 
@@ -164,9 +185,10 @@ def bay(w, sides="pp", seed=0, floor=True, water=False):
     h = SECTION[w]
     for x, k, (y0, y1) in ((-w/2, sides[0], (0, BAY)), (w/2, sides[1], (BAY, 0))):
         f = Face((x, y0, 0), (x, y1, 0), (x, y0, SPRING), (x, y1, SPRING))
-        wall_side(m, f, k, R)
-        a, b = (x, y0), (x, y1)
-        parts.ringstrip(m, [a, b, (x*1.2, (y0+y1)/2)], SPRING-.24, SPRING, .07, TRIM, strip("names" if k in "ta" else "rib"), flags=(1, 0, 0), col=1.05, back=.05)
+        wall_side(m, f, k, R, shut_low=sealed_low(seed, -1 if x < 0 else 1))
+        # Square returns let the moulding end under the rib at each join.
+        ring = [(x, y0), (x, y1), (x*1.2, y1), (x*1.2, y0)]
+        parts.ringstrip(m, ring, SPRING-.24, SPRING, .07, TRIM, strip("names" if k in "ta" else "rib"), flags=(1, 0, 0, 0), col=1.05, back=.05)
     p = profile(w, h)
     Y = (0, BAY)
     G = np.array([[(x, y, z) for x, z in p] for y in Y])
@@ -175,11 +197,10 @@ def bay(w, sides="pp", seed=0, floor=True, water=False):
     q = n//2
     uv = np.stack(np.broadcast_arrays((np.array(Y)/4+R.random())[:, None], (L/4)[None]), -1)
     c = np.interp(np.arange(n), [0, q-4, q-1, q, n-1-(q-4), n-1], [.95, .74, .34, .34, .74, .95])
-    sm = [i for i in range(n) if i <= q-4]
     m.grid(WALL, G[:, :q-3], uv[:, :q-3], c[None, :q-3, None]*np.ones((2, 1, 3)), True)
     T.assert_out(m, WALL, (0, 0, -1))
-    m.grid(TRIM, G[:, q-4:q+4], np.stack(np.broadcast_arrays((np.array(Y)/2)[:, None], np.array([row("plain", t) for t in np.linspace(.05, .95, 8)])[None]), -1), c[None, q-4:q+4, None]*np.ones((2, 1, 3)), False)
-    T.assert_out(m, TRIM, (0, 0, -1))
+    m.grid(WALL, G[:, q-4:q+4], uv[:, q-4:q+4], c[None, q-4:q+4, None]*np.ones((2, 1, 3)), False)
+    T.assert_out(m, WALL, (0, 0, -1))
     m.grid(WALL, G[:, q+3:], uv[:, q+3:], c[None, q+3:, None]*np.ones((2, 1, 3)), True)
     T.assert_out(m, WALL, (0, 0, -1))
     rib(m, w, h)
@@ -193,7 +214,7 @@ def bay(w, sides="pp", seed=0, floor=True, water=False):
     return m
 
 
-def end(w, kind="blank", seed=0):
+def end(w, kind="blank", seed=0, with_rib=True):
     """The wall that closes a hall. Stands along x at y = 0 and faces +y. door, open (through to a side `o`), blank, altar (a deep niche), gate (open through, .8 thick, both faces), glass."""
     m, R = Mesh(), rand(f"end{w}{kind}{seed}")
     h = SECTION[w]
@@ -254,7 +275,8 @@ def end(w, kind="blank", seed=0):
             m.solid(f.at(w/2, y1/2, -1.2), (x1-x0, .4, y1))
     else:
         m.solid(f.at(w/2, h/2, -d/2), (w, d, h))
-    rib(m, w, h, .10)
+    if with_rib:
+        rib(m, w, h, .10)
     return m
 
 
@@ -264,13 +286,14 @@ def hall(name, bays, w=7.4, first="door", last="blank", seed=0, y=0., x=0.):
     B = bays.split()
     c = round(w*10)
     for i, s in enumerate(B):
-        k = f"Bay{c}{s}{(i*7+seed) % 3}"
-        P[k] = lambda s=s, v=(i*7+seed) % 3: bay(w, s, v)
+        k = f"Bay{c}{s}{bay_variant(i, seed)}"
+        P[k] = lambda s=s, v=bay_variant(i, seed): bay(w, s, v)
         R.append((k, x, y+i*BAY, 0., 0.))
     for kind, yy, a in ((first, y, 0.), (last, y+len(B)*BAY, math.pi)):
         if kind:
-            k = f"End{c}{kind.title()}"
-            P[k] = lambda kind=kind: end(w, kind)
+            # The first bay already has a rib at its entrance.
+            k = f"End{c}{kind.title()}" + ("Start" if yy == y else "")
+            P[k] = lambda kind=kind, last_end=yy != y: end(w, kind, with_rib=last_end)
             R.append((k, x, yy, a, 0.))
     return P, R
 
@@ -369,6 +392,11 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
 def round_room(r=3.6, sides="dpuapaup", wall=2.5, high=3.2, seed=0, floor=True, oculus=False):
     """A room under a dome: one letter a side, eight or more sides, the first at the south, then round to the east."""
     m, R = Mesh(), rand(f"round{r}{sides}{seed}")
+    # Lift the spring above the openings without moving the crown or its lamp.
+    lift = max(0., SPRING-wall)
+    wall, high = wall+lift, high-lift
+    if high <= 0:
+        raise ValueError("dome too low for the openings")
     n = len(sides)
     q = r/math.cos(math.pi/n)
     A = -math.pi/2+(np.arange(n)+.5)*math.tau/n             # corner i lies between side i and side i+1

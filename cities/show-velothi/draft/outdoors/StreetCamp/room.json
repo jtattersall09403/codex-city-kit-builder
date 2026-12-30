@@ -39,39 +39,6 @@
  "lights": [],
  "fires": [
   {
-   "id": "street-5",
-   "kind": "lantern",
-   "at": [
-    -4.99,
-    2.9,
-    3.04
-   ],
-   "light": true,
-   "fixture": "ARGVsLampBracket"
-  },
-  {
-   "id": "street-post-1",
-   "kind": "lantern",
-   "at": [
-    4.44,
-    2.3,
-    2.54
-   ],
-   "light": true,
-   "fixture": "ARGVsLampPost"
-  },
-  {
-   "id": "street-post-2",
-   "kind": "lantern",
-   "at": [
-    -1.04,
-    -3.3,
-    2.54
-   ],
-   "light": true,
-   "fixture": "ARGVsLampPost"
-  },
-  {
    "id": "camp-bowl",
    "kind": "brazier",
    "at": [
@@ -79,9 +46,17 @@
     0.3,
     0.82
    ],
-   "width": 0.85,
    "light": true,
-   "fixture": "ARGVsFireBowl"
+   "fixture": "ARGVsFireBowl",
+   "width": 0.85,
+   "reach": 3.7,
+   "colour": [
+    0.77,
+    0.61,
+    0.44
+   ],
+   "strength": 1.0,
+   "shadow": false
   }
  ],
  "reserves": [

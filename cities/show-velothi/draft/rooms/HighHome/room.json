@@ -40,6 +40,7 @@
     "what": "the driver's boots and his chest",
     "new": false,
     "at": [
+     "b-west",
      "chest"
     ]
    }
@@ -132,16 +133,32 @@
  "serves": [],
  "reserves": [
   {
+   "id": "driver-urn.spot",
+   "role": "store",
+   "position": [
+    -3.38,
+    1.99,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
    "id": "urns-low",
    "role": "top",
    "position": [
-    -3.36,
-    1.45,
-    0.3,
-    1.5708
+    -3.38,
+    0.94,
+    0.28,
+    -1.5708
    ],
    "extent": [
-    2.0,
+    0.96,
     0.8,
     1.0
    ],
@@ -151,15 +168,15 @@
    "id": "urns-high",
    "role": "top",
    "position": [
-    -3.36,
+    -3.38,
     1.45,
-    1.47,
-    1.5708
+    1.46,
+    -1.5708
    ],
    "extent": [
-    2.0,
+    1.85,
     0.8,
-    0.8
+    0.72
    ],
    "built": true
   },
@@ -167,10 +184,10 @@
    "id": "low-low",
    "role": "top",
    "position": [
-    -3.36,
+    -3.38,
     -1.45,
-    0.3,
-    1.5708
+    0.28,
+    -1.5708
    ],
    "extent": [
     2.0,
@@ -183,15 +200,15 @@
    "id": "low-high",
    "role": "top",
    "position": [
-    -3.36,
+    -3.38,
     -1.45,
-    1.47,
-    1.5708
+    1.46,
+    -1.5708
    ],
    "extent": [
-    2.0,
+    1.85,
     0.8,
-    0.8
+    0.72
    ],
    "built": true
   },
@@ -463,10 +480,17 @@
    "at": [
     0.35,
     -1.0,
-    2.58
+    2.61
    ],
    "light": true,
-   "fixture": "ARGVsLampCage12"
+   "fixture": "ARGVsLampCage15",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   },
   {
    "id": "bed-lamp",
@@ -474,13 +498,72 @@
    "at": [
     -0.3,
     -0.7,
-    6.68
+    6.71
    ],
    "light": true,
-   "fixture": "ARGVsLampCage11"
+   "fixture": "ARGVsLampCage14",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
   }
  ],
- "lights": [],
+ "lights": [
+  {
+   "id": "driver-south",
+   "kind": "daylight",
+   "at": [
+    -1.45,
+    -2.75,
+    1.9
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  },
+  {
+   "id": "bed--1",
+   "kind": "daylight",
+   "at": [
+    -2.75,
+    -1.45,
+    5.9
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  },
+  {
+   "id": "bed-1",
+   "kind": "daylight",
+   "at": [
+    2.75,
+    -1.45,
+    5.9
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  }
+ ],
  "people": [],
  "held": [],
  "refs": [
@@ -527,28 +610,28 @@
    "section": "velothi/HighHome"
   },
   {
-   "id": "velothi/8378bc308f06bebc",
-   "mesh": "ARGVsLampCage12",
+   "id": "velothi/79ab4001c504f5ba",
+   "mesh": "ARGVsLampCage15",
    "type": "STAT",
    "slot": null,
    "position": [
     0.35,
     -1.0,
-    3.6
+    3.93
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HighHome"
   },
   {
-   "id": "velothi/79bf21d25dba5298",
-   "mesh": "ARGVsLampCage11",
+   "id": "velothi/ab7b1b06d8604d6f",
+   "mesh": "ARGVsLampCage14",
    "type": "STAT",
    "slot": null,
    "position": [
     -0.3,
     -0.7,
-    7.6
+    7.93
    ],
    "yaw": 0.0,
    "scale": 1.0,

@@ -11,24 +11,24 @@
    280
   ]
  },
- "ARGVsStorey92PSASs": {
-  "model": "Argonia\\Velothi\\ARGVsStorey92PSASs.nif",
+ "ARGVsStorey92AAAAs": {
+  "model": "Argonia\\Velothi\\ARGVsStorey92AAAAs.nif",
   "sig": "STAT",
   "obnd": [
    -335,
-   -322,
+   -335,
    0,
    335,
    335,
    280
   ]
  },
- "ARGVsStorey88AAADr": {
-  "model": "Argonia\\Velothi\\ARGVsStorey88AAADr.nif",
+ "ARGVsStorey88WAADr": {
+  "model": "Argonia\\Velothi\\ARGVsStorey88WAADr.nif",
   "sig": "STAT",
   "obnd": [
    -318,
-   -321,
+   -319,
    0,
    321,
    321,
@@ -119,27 +119,27 @@
    280
   ]
  },
- "ARGVsStorey72ADASr1": {
-  "model": "Argonia\\Velothi\\ARGVsStorey72ADASr1.nif",
+ "ARGVsStorey72WDAAr1": {
+  "model": "Argonia\\Velothi\\ARGVsStorey72WDAAr1.nif",
   "sig": "STAT",
   "obnd": [
    -265,
-   -265,
+   -263,
    0,
    262,
    265,
    280
   ]
  },
- "ARGVsStorey68WSWSs1": {
-  "model": "Argonia\\Velothi\\ARGVsStorey68WSWSs1.nif",
+ "ARGVsStorey68AWAWs1": {
+  "model": "Argonia\\Velothi\\ARGVsStorey68AWAWs1.nif",
   "sig": "STAT",
   "obnd": [
-   -251,
    -249,
+   -251,
    0,
-   251,
    249,
+   251,
    280
   ]
  },
@@ -460,10 +460,10 @@
   "sig": "STAT",
   "obnd": [
    -22,
-   -35,
+   -49,
    -13,
    650,
-   35,
+   49,
    160
   ]
  },
@@ -472,10 +472,10 @@
   "sig": "STAT",
   "obnd": [
    -23,
-   -35,
+   -49,
    -15,
    396,
-   35,
+   49,
    160
   ]
  },
@@ -484,10 +484,10 @@
   "sig": "STAT",
   "obnd": [
    -24,
-   -35,
+   -49,
    -13,
    598,
-   35,
+   49,
    161
   ]
  },
@@ -496,7 +496,7 @@
   "sig": "STAT",
   "obnd": [
    -91,
-   -81,
+   -112,
    -109,
    91,
    16,
@@ -543,10 +543,10 @@
   "model": "Argonia\\Velothi\\ARGVsBannerRed.nif",
   "sig": "STAT",
   "obnd": [
-   -45,
+   -54,
    -10,
-   -182,
-   45,
+   -336,
+   54,
    2,
    4
   ]
@@ -702,7 +702,7 @@
    -272,
    -242,
    -8,
-   215,
+   242,
    215,
    280
   ]
@@ -719,25 +719,25 @@
    279
   ]
  },
- "ARGVsLampCage12": {
-  "model": "Argonia\\Velothi\\ARGVsLampCage12.nif",
+ "ARGVsLampCage15": {
+  "model": "Argonia\\Velothi\\ARGVsLampCage15.nif",
   "sig": "STAT",
   "obnd": [
    -13,
    -12,
-   -93,
+   -114,
    13,
    12,
    2
   ]
  },
- "ARGVsLampCage11": {
-  "model": "Argonia\\Velothi\\ARGVsLampCage11.nif",
+ "ARGVsLampCage14": {
+  "model": "Argonia\\Velothi\\ARGVsLampCage14.nif",
   "sig": "STAT",
   "obnd": [
    -13,
    -12,
-   -86,
+   -107,
    13,
    12,
    2
@@ -776,19 +776,19 @@
    0,
    271,
    222,
-   412
+   414
   ]
  },
- "ARGVsBay74ut0": {
-  "model": "Argonia\\Velothi\\ARGVsBay74ut0.nif",
+ "ARGVsBay74uw0": {
+  "model": "Argonia\\Velothi\\ARGVsBay74uw0.nif",
   "sig": "STAT",
   "obnd": [
    -328,
    -21,
    0,
-   324,
+   261,
    222,
-   412
+   414
   ]
  },
  "ARGVsBay74wp1": {
@@ -797,34 +797,34 @@
   "obnd": [
    -261,
    -21,
-   -1,
+   0,
    271,
    222,
-   412
+   414
   ]
  },
- "ARGVsBay74wu0": {
-  "model": "Argonia\\Velothi\\ARGVsBay74wu0.nif",
+ "ARGVsBay74ww0": {
+  "model": "Argonia\\Velothi\\ARGVsBay74ww0.nif",
   "sig": "STAT",
   "obnd": [
    -261,
    -21,
-   -1,
-   328,
+   0,
+   261,
    222,
-   412
+   414
   ]
  },
- "ARGVsBay74tp1": {
-  "model": "Argonia\\Velothi\\ARGVsBay74tp1.nif",
+ "ARGVsBay74pp1": {
+  "model": "Argonia\\Velothi\\ARGVsBay74pp1.nif",
   "sig": "STAT",
   "obnd": [
-   -324,
+   -271,
    -21,
    0,
    271,
    222,
-   412
+   414
   ]
  },
  "ARGVsBay74pb2": {
@@ -836,7 +836,19 @@
    -20,
    392,
    222,
-   412
+   414
+  ]
+ },
+ "ARGVsEnd74OpenStart": {
+  "model": "Argonia\\Velothi\\ARGVsEnd74OpenStart.nif",
+  "sig": "STAT",
+  "obnd": [
+   -259,
+   -81,
+   0,
+   259,
+   11,
+   414
   ]
  },
  "ARGVsEnd74Open": {
@@ -848,7 +860,7 @@
    0,
    259,
    28,
-   412
+   414
   ]
  },
  "ARGVsCrypt34": {
@@ -857,7 +869,7 @@
   "obnd": [
    -275,
    -277,
-   -1,
+   0,
    275,
    319,
    384
@@ -881,7 +893,7 @@
   "obnd": [
    -119,
    -62,
-   -360,
+   -386,
    119,
    62,
    0
@@ -893,31 +905,31 @@
   "obnd": [
    -102,
    -62,
-   -342,
+   -369,
    102,
    62,
    0
   ]
  },
- "ARGVsLampCage15": {
-  "model": "Argonia\\Velothi\\ARGVsLampCage15.nif",
+ "ARGVsLampCage19": {
+  "model": "Argonia\\Velothi\\ARGVsLampCage19.nif",
   "sig": "STAT",
   "obnd": [
    -13,
    -12,
-   -114,
+   -142,
    13,
    12,
-   2
+   0
   ]
  },
- "ARGVsLampStar20": {
-  "model": "Argonia\\Velothi\\ARGVsLampStar20.nif",
+ "ARGVsLampStar21": {
+  "model": "Argonia\\Velothi\\ARGVsLampStar21.nif",
   "sig": "STAT",
   "obnd": [
    -44,
    -44,
-   -149,
+   -156,
    44,
    44,
    0

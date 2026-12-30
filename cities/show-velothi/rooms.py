@@ -20,12 +20,13 @@ def main(argv):
         print("==", r.name, len(L), "lines")
         for q in L[:26]:
             print("  ", re.sub(r"\s+", " ", q)[:230])
-        bad += len(L)
+        bad += " 0 faults" not in t
     for s in place.SITES:
         for sp in s.spaces:
             if only and sp["id"] not in only:
                 continue
             t = place.outdoor(s, sp, P)
+            bad += " 0 faults" not in t
             L = [q for q in t.splitlines() if q.strip()]
             print("==", sp["id"], len(L), "lines")
             for q in L[:20]:
@@ -34,4 +35,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(bool(main(sys.argv[1:])))
