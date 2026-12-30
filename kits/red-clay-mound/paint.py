@@ -140,7 +140,7 @@ MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CL
         'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.080, .042, .030), (.30, .155, .098), (.50, .30, .20)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
         'RcDunmer': lambda: (*masonry.stone(BLOCKS), None, None),
         'RcWhite': lambda: (*masonry.stone(S(base=(224, 220, 206), pale=(240, 238, 228), joint=(140, 134, 118), others=(((210, 208, 196), .2),), grain='rock_01', high=(.40, .66), long=(.7, 1.5), chips=.6, tool='none', vary=.4, deep=.012, proud=.004, corner=.014, gap=.007, pits=.6, moss=.12, runs=.25, stain=.3, depth=.7, seed=78)), None, None),
-        'RcWood': lambda: (*wood.timber(wood.Wood(base=(140, 102, 70), grey=.30, smoke=.04, wear=.5, checks=.8, knots=7., tool='adze', moss=.04, seed=63)), None, None),
+        'RcWood': lambda: (*wood.timber(wood.Wood(base=(140, 102, 70), grey=.30, smoke=.04, wear=.5, checks=1., knots=8., tool='planed', moss=.05, seed=63)), None, None),
         'RcReed': lambda: (*fibre.sheet(fibre.Fibre(straw=(190, 156, 102), cane=(164, 128, 82), rope=(156, 128, 88), dye=(136, 48, 32), age=.30, wet=.10, weave='lozenge', seed=64)), None),
         'RcGoods': lambda: (*goods.goods(stock.WARES), None, None), 'RcCloth': lambda: (*cloth.cloth(stock.CLOTHS), None),
         'RcMetal': lambda: (*metal.pair(metal.of(metal.IRON, rust=.35) if hasattr(metal, 'of') else metal.IRON, metal.BRONZE), None, None),

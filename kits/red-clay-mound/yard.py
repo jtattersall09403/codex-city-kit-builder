@@ -6,6 +6,7 @@ import numpy as np
 import clay
 from clay import Round
 from stock import BAND, CLOTH_, DARK, DYES, FIBRE, GOODS_, MUD, RED, SHELF, SLIP, TROD, WOOD, moved, spin, WOOD_, OCHRE
+import living
 import takes
 from lite import cover, craft, wares, works
 from lite.mesh import Mesh
@@ -189,6 +190,18 @@ def herb_rack(l=2.2, h=1.75, seed=0):
     for z, n in ((h, 7), (h*.60, 6)):
         works.pole(m, (-l/2-.12, 0, z), (l/2+.12, 0, z+.02), .032, WOOD, sides=6, seed=int(z*9), taper=1.)
         for i in range(n): takes.lay(m, ('BunchBush', 'BunchReed', 'BunchBeard', 'BunchMadder', 'BunchFern', 'BunchMat')[int(g.integers(6))], (-l/2+l*(i+.5+g.uniform(-.2, .2))/n, 0, z-.02), g.uniform(0, 6), g.uniform(.7, 1.05))
+    m.solid((-l/2, 0, h/2), (.15, .8, h)); m.solid((l/2, 0, h/2), (.15, .8, h)); return m
+
+
+def net_rack(l=2.6, h=1.75, seed=0):
+    """A net thrown over a rail to dry and be mended: it hangs in bights between the points it was caught on, its corks along the foot, its slack heaped below."""
+    m, g = Mesh(), np.random.default_rng(seed); [works.pole(m, (x*1.04, y*1.3, -.35), (x, y*.1, h+.12), .042, WOOD, sides=7, seed=int(x*9+y*5)+9) for x in (-l/2, l/2) for y in (-.40, .40)]; works.pole(m, (-l/2-.2, 0, h), (l/2+.2, 0, h+.03), .036, WOOD, sides=7, seed=seed+4, taper=1.); [craft.bind(m, (x, 0, h), (0, 0, 1), .065, 4, FIBRE, .012) for x in (-l/2, l/2)]
+    N, D = 25, 11; X = np.linspace(-l/2+.06, l/2-.06, N); bight = np.abs(np.sin(np.arange(N)/(N-1)*math.pi*4)); low = .55+.12*np.sin(np.arange(N)*.8+seed)
+    P = np.array([[(X[i]+.035*(j % 2)*(1 if i < N-1 else 0)+.03*math.sin(j*.7+i*.5), -.05-.16*(j/D)*(1+.6*math.sin(i*1.1+j*.35)), h+.03-.10*bight[i]*(1-j/D)-(j/(D-1))*(h-low[i]+.25)*(1-.10*bight[i])) for i in range(N)] for j in range(D)])
+    for j in range(D): craft.rope(m, P[j], .0045 if 0 < j < D-1 else .009, FIBRE, sides=3, tail=False, col=.72)
+    for i in range(N): craft.rope(m, P[:, i], .0045, FIBRE, sides=3, tail=False, col=.72)
+    for i in range(1, N, 3): living.turned(m, WOOD.mat, [(.001, -.035), (.030, -.026), (.036, 0), (.030, .026), (.001, .035)], .85, 8, tuple(P[-1, i]-[0, .01, .03]))
+    for q in range(5): a = g.uniform(0, 6); c = (g.uniform(-.9, .9), -.42+g.uniform(-.1, .1)); craft.rope(m, [(c[0]+.30*math.cos(a+t)*(1+.2*math.sin(3*t+q)), c[1]+.17*math.sin(a+t), .02+.03*(1+math.sin(2*t+q))) for t in np.linspace(0, 5.6, 15)], .010, FIBRE, sides=4, tail=False, col=.7)
     m.solid((-l/2, 0, h/2), (.15, .8, h)); m.solid((l/2, 0, h/2), (.15, .8, h)); return m
 
 
