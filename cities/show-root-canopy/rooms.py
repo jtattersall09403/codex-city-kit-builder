@@ -626,7 +626,7 @@ def sedge_lodge():
     A = r.zone(0, -4.1, -2.8, 4.1, 2.8, 2.7, 46)
     r.sol = list(l.sol)
     who = "the weaver"
-    r.dress(d.group("weaver", wall="n", zone=A, along=.38, side="right", dyes=.80, who=who, without=("loom", "half")),
+    r.dress(d.group("weaver", wall="n", zone=A, along=.38, side="right", dyes=.745, who=who, without=("loom", "half")),
             [dict(id=f"bed-{i+1}", piece="sleeping pallet", role="bed", put={"against": "e", "in": A, "along": q}, user=("the captain of the Wardens", "the archer")[i], must=True, why=("nearest the door: she sleeps light", "his bow hangs over it")[i]) for i, q in enumerate((.0, 1.0))],
             [dict(id="bed-3", piece="sleeping pallet", role="bed", put={"against": "w", "in": A, "along": .97}, user=who, must=True, why="the weaver's, out of the draught")],
             d.group("chest", wall="e", zone=A, along=.5, who=who), d.group("wall weave", wall="w", zone=A, along=.66), d.group("nets", wall="w", zone=A, along=.25),
@@ -966,8 +966,8 @@ def trunk_hall():
     r.sol += [axis_box((*q["position"][:2], .21), (q["extent"][0], q["extent"][1], .42), q["position"][3]) for q in r.res if q["role"] == "berth"]+[axis_box((-3.2, -.55, .39), (.92, .92, .78))]
     r.dress(d.group("sleep", berth="berth-1", who=who), d.group("sleep", berth="berth-2", who="her son"), d.group("eat", table="stump", foot="stump-foot", who=who),
             [dict(id="chest", piece="household chest", role="container", put={"against": "w", "in": A, "along": .3}, owner=who, contents="household", lock=1, must=True, why="the family's, at the foot of her bed")],
-            d.group("cook", wall="s", zone=A, along=.80, over=[.20, .30], fuel=.55, who=who),
-            d.group("clothes", wall="s", zone=A, along=.28, worn=.36, who=who), d.group("stores", beside="left", wall="n", zone=A, along=.98, who=who),
+            d.group("cook", wall="s", zone=A, along=.80, over=[.20, .30], fuel=.47, who=who),
+            d.group("clothes", wall="s", zone=A, along=.28, worn=.36, who=who), d.group("stores", beside="left", wall="n", zone=A, along=.80, who=who),
             d.group("carver bench", bench="bench-1", who=who), d.group("carver bench", bench="bench-2", who="her son", tag="-son"), d.group("carver case", case="case", who=who),
             [dict(id="half-carved", piece="half-carved block", role="dressing", put={"against": "e", "in": B, "along": .45}, user="her son", why="it will be a door-post when he has learnt to do faces"),
              dict(id="ledge-goods", role="goods", put={"on": "ledge"}, goods="tools", items=d.items(["@fletch:5", "@carve:3"]), owner=who, amount="full", why="chisel, blade, charcoal and resin"), dict(id="shavings", role="goods", put={"against": "e", "in": B, "along": .85}, goods="fuel", items=held("firewood"), owner=who, amount="some", wide=1.0, why="what will not make a stave")])

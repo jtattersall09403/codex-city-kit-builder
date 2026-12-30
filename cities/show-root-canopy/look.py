@@ -1,5 +1,6 @@
 """python cities/show-root-canopy/look.py trunk_hall[:0,1] [more ...]     A room made, checked and drawn by itself in under a minute: the loop a room is brought to its study in.
 
+    A scene's id (egg-bank:0,1) draws its outside as build.py last wrote it.
     :0,1      only those of the room's views, by number      --at=x,y,z:x,y,z   an eye and what it looks at, for a close look, in place of the views
 
 Each room runs in a process of its own. build.py makes the same room again for the hand-over.
@@ -52,11 +53,25 @@ def one(name, views):
     subprocess.run(["node", str(ROOT/"viewer/explorer/shoot.js"), str(out), S["id"], "pictures"])
 
 
+def scene(name, views):
+    """An outdoor scene as build.py last wrote it, only the views asked for."""
+    sys.path.insert(0, str(ROOT/"viewer/explorer"))
+    import pack
+    S = next(s for s in json.loads((HERE/"scenes.json").read_text())["scenes"] if s["id"] == name)
+    V = [v for v in S["views"] if not v.get("room")]
+    V = [V[i] for i in views] if views else V
+    V = [dict(V[0], name=f"at {q}", eye=[float(v) for v in q.split(":")[0].split(",")], look=[float(v) for v in q.split(":")[1].split(",")]) for q in AT] or V
+    S = dict(S, id=f"look-{name}", rooms=[], views=V)
+    out = ROOT/"work/explore"/CITY
+    pack.scene(pack.City(CITY, None), S, out)
+    subprocess.run(["node", str(ROOT/"viewer/explorer/shoot.js"), str(out), S["id"], "pictures"])
+
+
 if __name__ == "__main__":
     a = [q for q in sys.argv[1:] if not q.startswith("--")]
     if len(a) == 1:
         n, _, v = a[0].partition(":")
-        one(n, [int(i) for i in v.split(",") if i])
+        (scene if "-" in n else one)(n, [int(i) for i in v.split(",") if i])
     else:
         with ThreadPoolExecutor(3) as ex:
             for q in ex.map(lambda q: subprocess.run([sys.executable, __file__, q], capture_output=True, text=True), a):

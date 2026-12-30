@@ -106,9 +106,10 @@ NEW = []
 
 def remembered(want):
     out, todo = {}, []
+    code = max(q.stat().st_mtime for d in (HERE, *(ROOT/"kits"/k for k in ("root-and-sap", "canopy", "spore-tree", "core/lite"))) for q in (*d.glob("*.py"), *d.glob("furnish.json")))
     for n in SCENES:
         f = WORK/f"{n}.pkl"
-        if n in want or not f.exists():
+        if n in want or not f.exists() or (not want and f.stat().st_mtime < code):          # with no scene named, whatever is older than the code is made again
             todo.append(n), NEW.append(n)
         else:
             out[n] = pickle.loads(f.read_bytes())

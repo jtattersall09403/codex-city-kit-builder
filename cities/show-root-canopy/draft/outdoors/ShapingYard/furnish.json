@@ -7,27 +7,10 @@
  "table": "7f5db1dcb1d9",
  "things": [
   {
-   "id": "bench",
-   "piece": "work table",
-   "role": "table",
-   "put": {
-    "fills": "s1"
-   },
-   "why": "under the hides, out of the drip",
-   "user": "the bow-shaper",
-   "pose": [
-    -1.0,
-    0.2,
-    -0.061,
-    6.2832
-   ],
-   "form": "King of the Murkmire.esp:08EAC7"
-  },
-  {
    "id": "bench-work",
    "role": "goods",
    "put": {
-    "on": "bench"
+    "on": "yard-bench"
    },
    "goods": "tools",
    "items": [
@@ -180,10 +163,10 @@
    },
    "why": "water, for the steam",
    "pose": [
-    -2.3,
-    2.0,
-    0.264,
-    6.2832
+    -4.3,
+    -1.5,
+    -0.233,
+    2.1708
    ],
    "form": "ware:OakBarrelStore"
   },

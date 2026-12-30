@@ -4,12 +4,14 @@ import math
 import numpy as np
 
 from place import Place, rk
+import crown
 import decks
 import hang
 import lodge
 import road
 import roots
 import sap
+import trade
 from lite import mesh, wares, works
 from village import far, mid, recentre
 
@@ -51,7 +53,8 @@ def outside():
         return c+o*r*.99, o
     sap.taps(M, face, 210, 5, .30)
     hang.hair(M, C[4:-6], R[4:-6], 60, 1.7, 5, rk.DEAD)
-    hang.green(M, C, R, 60, 6, 1.1, side=.9, k0=1, k1=len(C)*2//3)
+    hang.green(M, C, R, 190, 6, 1.2, ("mat", "mat", "mat", "mat", "fern", "trails", "ivy"), 1.0, (.68, .76, .40), k0=1, k1=len(C)*4//5)
+    crown.vines(M, [C[k]+rk.unit(np.cross(f[k], (0, 0, 1.)))*sd*R[k]*.9-(0, 0, R[k]*.3) for k in range(5, len(C)-8) for sd in (-1, 1)], 1, 1.7, 9)
     g_ = rk.rng(8)
     sap.drips(M, [face(g_.uniform(.3, 1), g_.uniform(.42, .58))[0]-(0, 0, .15) for i in range(12)], 3, 1.5, .06)
     P.put("Rearing", 0, 0, 0, 0, "the root that rears out of the bank, furred with taps", M, True)
@@ -85,6 +88,22 @@ def outside():
     U_ = mesh.Mesh()
     hang.undergrowth(U_, g, ((-9, .5, 4.2, 56), (-4.6, 4.4, 2.6, 36), (4.6, 4.2, 2.4, 32), (11.5, 5.4, 3.6, 40), (-13.5, 5, 3.4, 34), (-6, -5.2, 3., 34), (16.5, -6.2, 2.4, 22), (0, 9.5, 5, 36), (-9.5, 10, 4, 24)), 42, keep=lambda x, y: abs(x) > 1.7 or y > 5.5)
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the bank", U_)
+    G = lambda x, y: float(g(x, y))
+    F = mesh.Mesh()          # the gatherers' yard: their bench under the hides, what they carry in, what they burn
+    P.bench = trade.bench(F, "tap-bench", (7.0, .3, G(7.0, -.1)), (-.1, -1.), 1.7, .60, .80, 11, 0)
+    for x, y, r_, h_, f_ in ((8.4, -2.4, .26, .5, "none"), (7.7, -2.7, .22, .44, "moss"), (12.0, .5, .24, .6, "withies"), (5.4, -2.2, .24, .46, "none"), (13.8, -3.0, .26, .62, "staves"), (3.6, .9, .24, .5, "fern")):
+        trade.creel(F, (x, y, G(x, y)-.02), r_, h_, f_, int(x*9))
+    hang.billets(F, (3.6, -4.9, G(3.6, -4.9)), (1, .4, 0), (5, 4, 3), .8, .08, 8)
+    hang.billets(F, (10.4, -7.4, G(10.4, -7.4)), (.4, 1, 0), (3, 2), .7, .07, 9)
+    for x, y, a_ in ((13.4, -1.6, 2.6), (14.4, -1.2, 2.3)):
+        trade.stretched(F, (x, y, G(x, y)+.1), (math.cos(a_+S*1.4), math.sin(a_+S*1.4), 0), .9, 1.35, int(x), lean=-.18)
+    trade.staves(F, (2.8, -2.7, G(2.8, -2.7)-.03), .5, 1.3, 1.7, 6, 14)
+    P.put("GatherYard", 0, 0, 0, 0, "the gatherers' bench, creels, split wood and skins to dry", F, True)
+    for i, (x, y, a_, l_) in enumerate(((-6.4, -2.6, .3, 3.4), (-3.4, -5.0, 2.7, 2.6))):          # logs that came down with the bank
+        M_ = mesh.Mesh()
+        A_, r_ = roots.great(M_, [(-l_/2, 0, .22), (0, .1, .26), (l_/2, 0, .18)], [.34, .38, .30], rk.DEAD, sides=12, plies=2, n=8, strands=1, ends=(True, True), seed=50+i)
+        hang.green(M_, A_, r_, 22, 51+i, .6, ("mat", "mat", "fern"), .9, (.66, .76, .40))
+        P.put(f"DownLog{i}", x, y, None, a_, "a log that came down with the bank", M_)
     P.put("SapSkins", 0, 0, 0, 0, "skins of sap hung to thicken", M)
     m = road.mouth(3, rk.DEAD)
     P.put("RoadMouth", 0, 4.0, .55, 0, "the mouth of the road inside the root", m.M)

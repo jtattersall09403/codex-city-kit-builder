@@ -13,10 +13,12 @@
 "radius": 196.2
 },
 "ARGRcnCapEastCap": {
-"triangles": 5394,
+"triangles": 6554,
 "sheets": [
+"RooLeaf",
 "SpoCap",
 "SpoFlesh",
+"SpoGill",
 "SpoGlow"
 ],
 "middle": [
@@ -70,7 +72,7 @@
 "big": true
 },
 "ARGRcnCapFarTrunk0": {
-"triangles": 4334,
+"triangles": 4786,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -85,7 +87,7 @@
 "big": true
 },
 "ARGRcnCapFarTrunk1": {
-"triangles": 4378,
+"triangles": 4870,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -100,7 +102,7 @@
 "big": true
 },
 "ARGRcnCapGlowbeds": {
-"triangles": 3873,
+"triangles": 4171,
 "sheets": [
 "RooFibre",
 "RooStrand",
@@ -108,30 +110,31 @@
 "SpoGlow"
 ],
 "middle": [
-524.4,
--34.6,
-208.2
+528.0,
+-32.9,
+208.4
 ],
-"radius": 538.9
+"radius": 553.2
 },
 "ARGRcnCapGlowbedsTwo": {
-"triangles": 2744,
+"triangles": 2736,
 "sheets": [
 "SpoFlesh",
 "SpoGlow"
 ],
 "middle": [
--108.3,
--3.7,
-76.3
+-86.1,
+7.4,
+65.8
 ],
-"radius": 851.3
+"radius": 876.9
 },
 "ARGRcnCapGreatCap": {
-"triangles": 8345,
+"triangles": 8633,
 "sheets": [
 "RooFibre",
 "RooHide",
+"RooLeaf",
 "RooStrand",
 "SpoCap",
 "SpoFlesh"
@@ -183,26 +186,29 @@
 "radius": 25.0
 },
 "ARGRcnCapShelfStair": {
-"triangles": 5961,
+"triangles": 8873,
 "sheets": [
 "RooFibre",
 "RooStrand",
-"SpoFlesh"
+"SpoFlesh",
+"SpoGill"
 ],
 "middle": [
 50.1,
 -275.8,
 170.9
 ],
-"radius": 260.7
+"radius": 260.7,
+"big": true
 },
 "ARGRcnCapShelves": {
-"triangles": 3280,
+"triangles": 4672,
 "sheets": [
 "RooFibre",
 "RooStrand",
 "SpoCap",
 "SpoFlesh",
+"SpoGill",
 "SpoGlow"
 ],
 "middle": [
@@ -212,17 +218,35 @@
 ],
 "radius": 563.1
 },
+"ARGRcnCapShoreWood": {
+"triangles": 9330,
+"sheets": [
+"RooFibre",
+"RooHeart",
+"RooLeaf",
+"RooMud",
+"RooStrand",
+"RooWick"
+],
+"middle": [
+84.1,
+-154.2,
+54.1
+],
+"radius": 861.9,
+"big": true
+},
 "ARGRcnCapThreads": {
-"triangles": 4416,
+"triangles": 2520,
 "sheets": [
 "SpoFlesh"
 ],
 "middle": [
-205.7,
-1.5,
-41.7
+191.1,
+6.4,
+42.0
 ],
-"radius": 1058.9
+"radius": 1070.2
 },
 "ARGRcnCapUndergrowth": {
 "triangles": 1900,
@@ -237,10 +261,12 @@
 "radius": 1184.4
 },
 "ARGRcnCapWestCap": {
-"triangles": 5338,
+"triangles": 6498,
 "sheets": [
+"RooLeaf",
 "SpoCap",
 "SpoFlesh",
+"SpoGill",
 "SpoGlow"
 ],
 "middle": [
@@ -312,7 +338,7 @@
 "big": true
 },
 "ARGRcnEggArch": {
-"triangles": 14928,
+"triangles": 18520,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -384,7 +410,7 @@
 "big": true
 },
 "ARGRcnEggFarTrunk0": {
-"triangles": 4334,
+"triangles": 4786,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -399,7 +425,7 @@
 "big": true
 },
 "ARGRcnEggFarTrunk1": {
-"triangles": 4378,
+"triangles": 4870,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -520,7 +546,7 @@
 "radius": 164.2
 },
 "ARGRcnEggMinderBall": {
-"triangles": 8583,
+"triangles": 13335,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -578,7 +604,7 @@
 "radius": 181.1
 },
 "ARGRcnEggRuns": {
-"triangles": 6108,
+"triangles": 6776,
 "sheets": [
 "RooLeaf",
 "RooStrand"
@@ -586,9 +612,9 @@
 "middle": [
 -47.2,
 313.8,
-64.6
+66.3
 ],
-"radius": 1384.8,
+"radius": 1385.1,
 "big": true
 },
 "ARGRcnEggStake0": {
@@ -671,18 +697,18 @@
 "radius": 1628.5
 },
 "ARGRcnEggWardenLodge": {
-"triangles": 10351,
+"triangles": 20803,
 "sheets": [
 "RooFibre",
 "RooStrand",
 "RooWood"
 ],
 "middle": [
--5.0,
--0.4,
-192.0
+-1.2,
+-0.2,
+194.0
 ],
-"radius": 490.4,
+"radius": 491.4,
 "big": true
 },
 "ARGRcnEggWardenMats": {
@@ -711,6 +737,25 @@
 ],
 "radius": 80.9
 },
+"ARGRcnEggWardenYard": {
+"triangles": 13846,
+"sheets": [
+"RooCloth",
+"RooFibre",
+"RooHeart",
+"RooLeaf",
+"RooMud",
+"RooStrand",
+"RooWick"
+],
+"middle": [
+721.6,
+345.9,
+79.2
+],
+"radius": 601.2,
+"big": true
+},
 "ARGRcnEggWeaveScreen": {
 "triangles": 1628,
 "sheets": [
@@ -723,6 +768,19 @@
 58.1
 ],
 "radius": 112.5
+},
+"ARGRcnFalCanoe": {
+"triangles": 1894,
+"sheets": [
+"RooFibre",
+"RooWood"
+],
+"middle": [
+0.0,
+0.0,
+13.3
+],
+"radius": 166.0
 },
 "ARGRcnFalCutBridge": {
 "triangles": 1210,
@@ -797,7 +855,7 @@
 "big": true
 },
 "ARGRcnFalFarTrunk0": {
-"triangles": 4334,
+"triangles": 4786,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -812,7 +870,7 @@
 "big": true
 },
 "ARGRcnFalFarTrunk1": {
-"triangles": 4378,
+"triangles": 4870,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -913,7 +971,7 @@
 "big": true
 },
 "ARGRcnFalLongTrunk": {
-"triangles": 9868,
+"triangles": 10844,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -924,10 +982,10 @@
 ],
 "middle": [
 -49.5,
-13.4,
-164.4
+29.0,
+165.1
 ],
-"radius": 871.5,
+"radius": 877.8,
 "big": true
 },
 "ARGRcnFalLowDeck": {
@@ -986,6 +1044,25 @@
 ],
 "radius": 213.3
 },
+"ARGRcnFalShapingWork": {
+"triangles": 8937,
+"sheets": [
+"RooCloth",
+"RooFibre",
+"RooHeart",
+"RooMud",
+"RooStrand",
+"RooWick",
+"RooWood"
+],
+"middle": [
+-127.4,
+-425.3,
+76.2
+],
+"radius": 477.5,
+"big": true
+},
 "ARGRcnFalUndergrowth": {
 "triangles": 1316,
 "sheets": [
@@ -999,18 +1076,17 @@
 "radius": 1066.2
 },
 "ARGRcnFalYardLitter": {
-"triangles": 5346,
+"triangles": 5464,
 "sheets": [
 "RooFibre",
-"RooHeart",
-"RooLeaf"
+"RooHeart"
 ],
 "middle": [
--288.0,
+-287.8,
 -374.6,
-138.5
+138.2
 ],
-"radius": 347.0
+"radius": 350.0
 },
 "ARGRcnFallenEnd": {
 "triangles": 770,
@@ -1484,6 +1560,34 @@
 "radius": 1365.6,
 "big": true
 },
+"ARGRcnRooDownLog0": {
+"triangles": 506,
+"sheets": [
+"RooHeart",
+"RooLeaf",
+"RooStrand"
+],
+"middle": [
+-8.5,
+-0.7,
+26.6
+],
+"radius": 143.2
+},
+"ARGRcnRooDownLog1": {
+"triangles": 466,
+"sheets": [
+"RooHeart",
+"RooLeaf",
+"RooStrand"
+],
+"middle": [
+0.1,
+3.8,
+28.0
+],
+"radius": 111.8
+},
 "ARGRcnRooFar0": {
 "triangles": 3800,
 "sheets": [
@@ -1515,7 +1619,7 @@
 "big": true
 },
 "ARGRcnRooFarTrunk0": {
-"triangles": 4334,
+"triangles": 4786,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -1530,7 +1634,7 @@
 "big": true
 },
 "ARGRcnRooFarTrunk1": {
-"triangles": 4378,
+"triangles": 4870,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -1542,6 +1646,26 @@
 849.9
 ],
 "radius": 1333.0,
+"big": true
+},
+"ARGRcnRooGatherYard": {
+"triangles": 11922,
+"sheets": [
+"RooCloth",
+"RooFibre",
+"RooHeart",
+"RooLeaf",
+"RooMud",
+"RooStrand",
+"RooWick",
+"RooWood"
+],
+"middle": [
+605.5,
+-144.5,
+94.1
+],
+"radius": 500.0,
 "big": true
 },
 "ARGRcnRooHearth": {
@@ -1612,7 +1736,7 @@
 "radius": 164.2
 },
 "ARGRcnRooRearing": {
-"triangles": 26141,
+"triangles": 27621,
 "sheets": [
 "RooFibre",
 "RooGoods",
@@ -1622,11 +1746,11 @@
 "RooStrand"
 ],
 "middle": [
--355.7,
+-375.3,
 192.7,
-312.1
+319.3
 ],
-"radius": 1263.4,
+"radius": 1278.5,
 "big": true
 },
 "ARGRcnRooRoadMouth": {
@@ -1938,31 +2062,34 @@
 "big": true
 },
 "ARGRcnVilBasketLamp": {
-"triangles": 412,
+"triangles": 2924,
 "sheets": [
 "RooFibre",
 "RooHide",
-"RooStrand"
+"RooStrand",
+"RooWick"
 ],
 "middle": [
-0.0,
-0.0,
-91.8
+-0.1,
+0.2,
+127.5
 ],
-"radius": 139.5
+"radius": 128.2
 },
 "ARGRcnVilBeards": {
-"triangles": 172,
+"triangles": 1756,
 "sheets": [
+"RooFibre",
+"RooLeaf",
 "RooMoss",
 "RooStrand"
 ],
 "middle": [
-81.2,
-261.2,
-318.8
+78.4,
+258.0,
+563.0
 ],
-"radius": 1425.2
+"radius": 1476.3
 },
 "ARGRcnVilBoat": {
 "triangles": 1946,
@@ -2006,21 +2133,20 @@
 "radius": 270.1
 },
 "ARGRcnVilDeckStrings": {
-"triangles": 3180,
+"triangles": 3734,
 "sheets": [
 "RooFibre",
-"RooLeaf",
 "RooStrand"
 ],
 "middle": [
--6.7,
+-16.6,
 -310.9,
-367.0
+367.1
 ],
-"radius": 411.6
+"radius": 402.2
 },
 "ARGRcnVilEastCrown": {
-"triangles": 3172,
+"triangles": 3460,
 "sheets": [
 "RooLeaf",
 "RooMoss"
@@ -2063,7 +2189,7 @@
 "big": true
 },
 "ARGRcnVilEastTrunk": {
-"triangles": 5972,
+"triangles": 6476,
 "sheets": [
 "RooLeaf",
 "RooStrand"
@@ -2107,7 +2233,7 @@
 "big": true
 },
 "ARGRcnVilFarTrunk0": {
-"triangles": 4334,
+"triangles": 4786,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -2122,7 +2248,7 @@
 "big": true
 },
 "ARGRcnVilFarTrunk1": {
-"triangles": 4378,
+"triangles": 4870,
 "sheets": [
 "RooLeaf",
 "RooMoss",
@@ -2150,13 +2276,16 @@
 "radius": 136.1
 },
 "ARGRcnVilHouse": {
-"triangles": 8124,
+"triangles": 16060,
 "sheets": [
 "RooFibre",
 "RooHeart",
 "RooHide",
 "RooLeaf",
-"RooStrand"
+"RooStrand",
+"SpoCap",
+"SpoFlesh",
+"SpoGill"
 ],
 "middle": [
 -17.5,
@@ -2182,7 +2311,7 @@
 "big": true
 },
 "ARGRcnVilHungEast": {
-"triangles": 8081,
+"triangles": 12257,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -2199,7 +2328,7 @@
 "big": true
 },
 "ARGRcnVilHungWest": {
-"triangles": 7877,
+"triangles": 12053,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -2285,6 +2414,24 @@
 ],
 "radius": 154.7
 },
+"ARGRcnVilSmokeYard": {
+"triangles": 6404,
+"sheets": [
+"RooCloth",
+"RooFibre",
+"RooHeart",
+"RooMud",
+"RooStrand",
+"RooWick"
+],
+"middle": [
+329.4,
+-957.5,
+95.0
+],
+"radius": 334.1,
+"big": true
+},
 "ARGRcnVilUndergrowth": {
 "triangles": 1144,
 "sheets": [
@@ -2298,7 +2445,7 @@
 "radius": 1512.6
 },
 "ARGRcnVilWestCrown": {
-"triangles": 3172,
+"triangles": 3460,
 "sheets": [
 "RooLeaf",
 "RooMoss"
@@ -2341,7 +2488,7 @@
 "big": true
 },
 "ARGRcnVilWestTrunk": {
-"triangles": 6068,
+"triangles": 6632,
 "sheets": [
 "RooLeaf",
 "RooStrand"

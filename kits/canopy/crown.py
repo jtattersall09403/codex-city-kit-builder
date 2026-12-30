@@ -2,6 +2,8 @@
 
     ends = boughs(t, [(angle, height, length, rise), ...])       big limbs out of the trunk, forked; gives where each ends
     leaves(M, ends, "flat" | "hang", spread=2.2, seed=1)
+    mossed(M, t, n, z0, z1)                                      moss laid flat on a trunk's bark, thick at its foot and on its shaded side
+    vines(M, points, n)                                          trailers and moss let down from a deck's edge, a bridge or a bough
     moss(M, points)                                              grey locks under what they are given (the library's)
 """
 import math
@@ -75,10 +77,12 @@ def leaves(M, ends, kind="flat", spread=2.2, n=16, seed=5, tint=(1., 1., 1.), lo
 
 
 def moss(M, ends, every=2, seed=8):
+    """Grey locks and green trailers under where each bough ends."""
     from lite import cover
     g = rk.rng(seed)
     P = [np.asarray(p)+g.uniform(-.25, .25, 3)*(1, 1, 0)-(0, 0, .05) for p, _ in ends[::every]]
-    cover.moss(M, P, rk.MOSS)
+    cover.moss(M, P, rk.MOSS, seed, (.6, 2.0), (.4, .8))
+    vines(M, P[::2], 1, 2.2, seed)
 
 
 def beards(M, t, rows, n=5, seed=9, long=1.7):
@@ -112,3 +116,34 @@ def climb(M, t, n=30, z0=.2, z1=7., seed=4, tint=(.8, .95, .65), kinds=("ivy", "
         else:
             e = unit((0, 0, 1.)+s*g.uniform(-.5, .5))
             rk.card(M, p-e*S*.5, np.cross(e, o)*S*.8, e*S, k, c, out=o)
+
+
+def mossed(M, t, n=60, z0=-.1, z1=6., seed=6, tint=(.66, .74, .36), side=None, size=1.):
+    """Moss that lies on the bark itself, in drifts that thin out as they climb; the ridges of the foot are thickest with it."""
+    g = rk.rng(seed)
+    a0 = g.uniform(-3, 3) if side is None else side
+    for i in range(n):
+        z = z0+(z1-z0)*g.random()**1.9
+        a = a0+g.normal(0, .95+1.6*math.exp(-max(z, 0)/1.2))
+        if any(abs((a-c+math.pi) % (2*math.pi)-math.pi) < da+.25/t.r and zz-.3 < z < zt+.3 for c, da, zz, zt in t.cuts):
+            continue
+        S, e_ = size*g.uniform(.45, 1.05), .06
+        p = t.point(a, z, .03)
+        u, v = unit(t.point(a+e_, z)-t.point(a-e_, z)), unit(t.point(a, z+.2)-t.point(a, max(z-.2, -1.)))
+        o = np.cross(u, v)
+        o = o if o @ (math.cos(a), math.sin(a), 0) > 0 else -o
+        h = g.uniform(0, 6.28)
+        f, s = u*math.cos(h)+v*math.sin(h), v*math.cos(h)-u*math.sin(h)
+        rk.card(M, p-f*S*.45, s*S*.85, f*S*.9, "mat", np.array(tint)*g.uniform(.55, 1.1), bend=.06, out=o)
+
+
+def vines(M, P, n=1, long=1.4, seed=7, tint=(.62, .74, .42), kinds=("trails", "curtain", "beard", "trails")):
+    g = rk.rng(seed)
+    P = [np.asarray(p, float) for p in P]
+    for i, p in enumerate(P):
+        for j in range(n):
+            a = g.uniform(0, 6.28)
+            d = np.array([math.cos(a), math.sin(a), 0])
+            l, k = long*g.uniform(.35, 1.15), kinds[int(g.integers(len(kinds)))]
+            q = p+d*g.uniform(0, .18)
+            rk.card(M, q-(0, 0, l), np.array([-d[1], d[0], 0])*l*g.uniform(.28, .42), (0, 0, l), k, np.array(tint)*g.uniform(.6, 1.1), out=unit(d+(0, 0, .4)), bend=.16, both=True)

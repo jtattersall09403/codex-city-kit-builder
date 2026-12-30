@@ -43,6 +43,25 @@
    "form": "ware:OakChestSmallStore"
   },
   {
+   "id": "bench-work",
+   "role": "goods",
+   "put": {
+    "on": "tap-bench"
+   },
+   "goods": "tools",
+   "items": [
+    "Skyrim.esm:05CAE1",
+    "HearthFires.esm:00300F",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D",
+    "King of the Murkmire.esp:080CB0",
+    "ccBGSSSE025-AdvDSGS.esm:000BC7",
+    "ArgonianLakeHouse.esl:00000B"
+   ],
+   "owner": "the gatherers",
+   "amount": "some",
+   "why": "taps to be cut, and cups of sap"
+  },
+  {
    "id": "crate",
    "piece": "crate",
    "role": "store",
@@ -164,9 +183,10 @@
    },
    "goods": "offerings",
    "items": [
-    "Skyrim.esm:063B5F",
-    "ccBGSSSE025-AdvDSGS.esm:000BC7",
-    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA1"
+    "King of the Murkmire.esp:0FD88F",
+    "King of the Murkmire.esp:0F7AE7",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDBA1",
+    "ccBGSSSE025-AdvDSGS.esm:000BC7"
    ],
    "owner": "the zealots",
    "amount": "some",

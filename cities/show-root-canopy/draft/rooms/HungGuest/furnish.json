@@ -6,6 +6,6 @@
   {"id": "basket", "piece": "lidded basket", "role": "store", "put": {"fills": "basket-spot"}, "user": "the trapper", "why": "a spare hide for a cold night", "pose": [1.08, -1.575, -0.004, 3.927], "form": "King of the Murkmire.esp:08EADC"},
   {"id": "gift", "role": "goods", "put": {"on": "ledge"}, "goods": "household", "items": ["King of the Murkmire.esp:0F7AE7", "Skyrim.esm:06BC02", "King of the Murkmire.esp:00AF47", "Skyrim.esm:0B9BE0"], "owner": "free", "amount": "some", "why": "a candle, a flute and a bottle for the guest"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool-spot"}, "user": "the guest", "why": "to sit and look out", "pose": [1.468, 0.0, -0.004, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "stool-goods", "role": "goods", "put": {"on": "stool"}, "goods": "kitchen", "items": ["Here There Be Monsters - Curse of Cipactli.esp:805D0A", "ArgonianLakeHouse.esl:00000B", "Skyrim.esm:064B42"], "owner": "free", "amount": "full", "why": "a supper left for whoever has the room"}
+  {"id": "supper", "role": "goods", "put": {"on": "ledge"}, "goods": "kitchen", "items": ["Here There Be Monsters - Curse of Cipactli.esp:805D0A", "ArgonianLakeHouse.esl:00000B", "Skyrim.esm:064B42"], "owner": "free", "amount": "full", "why": "a supper left for whoever has the room"}
  ],
  "left_free": [{"id": "step", "at": "zone:A", "why": "the room is as wide as a bed and a step"}]}

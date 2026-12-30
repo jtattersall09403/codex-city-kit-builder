@@ -4,11 +4,13 @@ import math
 import numpy as np
 
 from place import Place, rk
+import crown
 import decks
 import fungus
 import hang
 import roots
 import sap
+import trade
 from lite import mesh, works
 from village import far, lamp_arm, mid, recentre
 
@@ -36,12 +38,13 @@ def outside():
             t.window(k*rk.EIGHTH-.35+S if k*rk.EIGHTH-.35+S < math.pi-.2 else k*rk.EIGHTH-.35+S-2*math.pi, UP+l*3.2+1.12, .74, .90)
     t.build()
     M = t.M
+    crown.mossed(M, t, 80, -.1, 6., 9, (.70, .80, .42))
     fungus.cap(M, t.axis(13.6), 9.6, 3.4, 3, 56, 2.6, sag=1.5, folds=56)
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
     w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=True, shelf=lambda *a, **k: fungus.shelf(*a, top_=rk.FLESH, **k))
-    P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w)
+    P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w, True)
     M = mesh.Mesh()
     fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.42)
     c_ = t.point(-.35, UP, -.15)          # a rope along the landing's edge, on pegs driven through its lip
@@ -57,6 +60,7 @@ def outside():
     for key, x, y, r, h, R, hh, seed, gap in (("EastCap", 10.5, 5.5, 1.7, 9.2, 6.2, 2.4, 11, None), ("WestCap", -9.5, 6.5, 1.5, 7.0, 5.0, 2.1, 17, None)):
         q = fungus.stem(r, h, seed, curve=1.2, flare=.8)
         q.build()
+        crown.mossed(q.M, q, 40, -.1, 3.5, seed, (.70, .80, .42))
         fungus.cap(q.M, q.axis(h*.95), R, hh, seed, 44, r*.8, sag=1., folds=44)
         for i in range(5):
             b, z = i*1.9+seed, 1.6+i*.95
@@ -64,9 +68,9 @@ def outside():
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
     spots = [(4.6, -4.0, .6), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6)]
-    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[::2]], 4, 1.5, 7)
+    fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[::2]], 4, 1.4, 4)
     N = mesh.Mesh()
-    fungus.bed(N, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[1::2]], 7, 1.5, 7)
+    fungus.bed(N, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots[1::2]], 7, 1.4, 4)
     U_ = mesh.Mesh()
     hang.undergrowth(U_, g, ((-4.4, -4.4, 2.8, 36), (4.4, -4.6, 2.6, 34), (-7.6, 3.4, 3., 34), (9.5, 1.6, 3., 34), (1.8, -10.4, 2.6, 30), (-10.6, 5.2, 3., 26), (5.8, 2.4, 2.2, 22)), 44, (.72, .85, .62))
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the islets", U_)
@@ -85,6 +89,17 @@ def outside():
     b, _ = trunk.lay(q.M, (0, 0, .30), 2.5, .02)
     M.add(b)
     P.put("Fallen", 3.2, -10.6, None, 0, "a stem that was knocked down, half sunk", M)
+    F, G = mesh.Mesh(), lambda x, y: float(g(x, y))
+    A_, r_ = roots.great(F, [(5.6, -7.0, .62), (7.6, -5.4, .80), (9.8, -3.8, .55), (11.8, -2.4, -.3)], [.62, .58, .48, .34], rk.DEAD, sides=14, plies=2, strands=3, ends=(True, False), seed=61)          # a mossy trunk that fell across the shore
+    hang.green(F, A_, r_, 70, 62, .9, ("mat", "mat", "mat", "fern", "trails"), 1.0, (.66, .76, .40))
+    for k_, (a_, l_) in enumerate(((.6, 1.6), (-.4, 1.2), (1.5, 1.0))):
+        p_ = A_[len(A_)*(k_+1)//4]
+        rk.tube(F, [p_, p_+(l_*.4*math.cos(a_), l_*.4*math.sin(a_), l_*.5), p_+(l_*math.cos(a_), l_*math.sin(a_), l_*.8)], [.16, .10, .03], 6, rk.STRAND, rk.DEAD*.85)
+    for x, y, r_h, h_, f_ in ((-3.4, -4.6, .24, .5, "none"), (-2.6, -4.3, .22, .55, "withies"), (-4.6, -5.6, .26, .6, "mats")):
+        trade.creel(F, (x, y, G(x, y)-.02), r_h, h_, f_, int(-x*9)+50)
+    hang.billets(F, (.9, -4.9, G(.9, -4.9)), (1, .3, 0), (4, 3, 2), .75, .075, 58)
+    fungus.twigs(F, [(x, y, G(x, y)+.02) for x, y in ((4.8, -5.2), (-5.4, -3.2), (2.2, -9.0), (-7.0, 4.2), (7.4, .2))], 63, 9, 1.1, (.62, .54, .44))
+    P.put("ShoreWood", 0, 0, 0, 0, "a mossy trunk across the shore, creels and split wood by the landing", F, True)
     P.put("Jetty", -5.2, -8.4, 0, -2.2, "the boatmen's landing", works.jetty([(0, 0), (6.6, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.7, start=True, seed=9))
     P.put("Boat", -10.6, -11.0, -.20, -1.2, "a river boat", works.boat(5.2, 1.35, .52, rk.WOOD, "smooth", rk.FIBRE, seed=3))
     for i, (x, y, z, q) in enumerate(((-3.6, -6.6, 2.9, 1.2), (4.9, -3.2, UP+2.2, 2.6))):

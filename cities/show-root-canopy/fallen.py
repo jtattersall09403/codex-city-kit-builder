@@ -9,6 +9,7 @@ import decks
 import hang
 import hung
 import roots
+import trade
 import trunk
 from lite import craft, mesh, wares, works
 from village import far, lamp_arm, mid, recentre
@@ -48,7 +49,7 @@ def outside():
         off = np.linalg.norm((V-c_)-d_[:, None]*o_, axis=1)
         trunk.porthole(M, c_+o_*float(np.median(d_[d_ > 1.][np.argsort(off[d_ > 1.])[:4]])), o_, .34, seed=int(abs(x_)*10))
     ax = np.stack([np.linspace(-9.2, 8.6, 20), np.full(20, 1.0), np.full(20, z0)], 1)
-    hang.green(M, ax, 2.95, 190, 5, 1.15, side=.85, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"), keep=lambda p: not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.5))
+    hang.green(M, ax, 2.97, 330, 5, 1.35, tint=(.66, .74, .38), side=.95, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"), keep=lambda p: not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.5))
     trunk.plates(M, ax, 2.98, 60, 9, rk.DEAD, keep=lambda p: not (abs(p[0]) < 1.6 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.3 and p[2] > 4))
     hang.green(M, ax-(0, 0, 0), 2.95, 60, 12, 1.0, side=.5, bare=1.55, kinds=("mat", "fern", "ivy"), keep=lambda p: not abs(p[0]) < 1.6)
     hang.hair(M, ax[12:], 2.9, 24, 1.2, 6, rk.DEAD, floor=.9)
@@ -117,6 +118,17 @@ def outside():
     U_ = mesh.Mesh()
     hang.undergrowth(U_, g, ((6.4, -4.2, 2.6, 34), (-9.6, -2.4, 2.8, 34), (4.6, -8.6, 2.8, 30), (-10.6, -9.6, 3., 30), (-1.2, -9.4, 2.6, 24), (12.4, -4.6, 2.4, 28), (-6., -2.6, 1.8, 16), (15.6, -7.8, 2.4, 20)), 45, keep=lambda x, y: abs(x) > 1.3 or y < -7.8)
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper round the trunk", U_)
+    F = mesh.Mesh()          # the shaping yard: a bench, staves on their frame, blanks and split wood
+    P.bench = trade.bench(F, "yard-bench", (-5.3, -5.35, G(-5.3, -5.6)-.02), (0, -1.), 1.9, .66, .82, 21, 1)
+    trade.staves(F, (-2.4, -4.9, G(-2.4, -4.9)-.03), .25, 1.35, 1.72, 7, 24)
+    for x, y, r_, h_, f_ in ((-4.4, -8.1, .24, .6, "staves"), (2.4, -4.4, .22, .6, "withies")):
+        trade.creel(F, (x, y, G(x, y)-.02), r_, h_, f_, int(-x*9)+30)
+    hang.billets(F, (-7.0, -9.2, G(-7.0, -9.2)), (1, .3, 0), (4, 3, 2), .85, .08, 8)
+    hang.billets(F, (-1.9, -3.05, G(-1.9, -3.05)), (1, 0, 0), (6, 5, 4, 3), .8, .085, 9)
+    trade.blanks(F, (-4.2, -9.1, G(-4.2, -9.1)), (1, .5, 0), (4, 3, 2), .9, .12, 10)
+    trade.stretched(F, (3.4, -5.6, G(3.4, -5.6)+.1), (-.5, -.85, 0), .9, 1.3, 7, lean=-.15)
+    P.put("ShapingWork", 0, 0, 0, 0, "the shapers' bench, their staves, creels and wood", F, True)
+    P.put("Canoe", -1.6, -10.4, G(-1.6, -10.4)-.08, .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
     P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M)
     P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
     for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):

@@ -4,12 +4,14 @@ import math
 import numpy as np
 
 from place import Place, rk
+import crown
 import decks
 import hang
 import lodge
 import road
 import roots
 import sap
+import trade
 from lite import mesh, wares, works
 from village import far, hearth, lamp_arm, mid, recentre
 
@@ -35,12 +37,17 @@ def outside():
     P = Place("egg-bank", (0, 220), ground)
     g = P.g
     a, top = roots.arch(15.5, 5.0, .95, seed=3, wide=1.3)
+    x_ = np.linspace(-6.6, 6.6, 23)
+    top = np.stack([x_, .35*np.sin(x_*.4+3), top(x_)], 1)
+    hang.green(a, top[:, :3]-(0, 0, .95), .97, 150, 21, .8, ("mat", "mat", "mat", "mat", "fern", "trails"), 1.5, (.66, .76, .38), bare=.75)
+    hang.hair(a, top[:, :3]-(0, 0, .95), .95, 46, 1.5, 22, rk.LIVE)
+    crown.vines(a, [p_-(0, sd*.8, 1.0) for p_ in top[2:-2] for sd in (-1, 1)], 1, 1.5, 23)
     P.put("Arch", -1.2, -2.0, .55, .08, "the root's great hump, steps pared along its back", a, True)
     M = mesh.Mesh()          # it goes under and comes up again, and so into the bank
     A_, r_ = roots.great(M, [(6.0, -1.0, -1.6), (8.6, .2, .4), (11.2, 1.0, 1.0), (13.8, .8, .2), (16.4, 0, -1.2)], [.95, .95, .85, .7, .5], seed=6, strands=5)
     hang.green(M, A_, r_, 40, 3, .8, side=1.3)
     A_, r_ = roots.great(M, [(-8.6, -2.6, -1.2), (-10.4, -1.6, 1.2), (-12.2, 1.6, 2.4), (-13.2, 5.4, 2.6), (-13.6, 9.0, 1.8), (-13.8, 13., .5)], [1.1, 1.15, 1.2, 1.15, 1.1, 1.0], seed=7, strands=6)
-    hang.green(M, A_, r_, 90, 4, 1., side=1.4)
+    hang.green(M, A_, r_, 170, 4, 1., ("mat", "mat", "mat", "fern", "ivy", "trails"), 1.4)
     hang.hair(M, A_, r_, 30, .9, 5, rk.LIVE, floor=1.)
     roots.great(M, [(-17.5, 1.5, -.6), (-17.0, 4.5, 1.4), (-16.0, 8.0, 3.6), (-15.6, 11.5, 3.0)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
     P.put("Runs", 0, 0, 0, 0, "the same root, going under and coming up", M, True)
@@ -115,6 +122,24 @@ def outside():
     X = np.stack([b_+np.stack([k*np.cos(t), k*np.sin(t), 0*t+z], 1) for k, z in ((.33, .02), (.50, .20), (.61, .38), (.65, .58))])
     for s_ in (1, -1):
         rk.sheet(M, rk.WICK, X, np.stack([np.broadcast_to(t[None]*.6/1.2, (4, 25)), np.broadcast_to(np.array([0, .25, .45, .65])[:, None]/1.2, (4, 25))], -1), np.broadcast_to(np.stack([np.cos(t), np.sin(t), 0*t], 1)*s_, X.shape), 1.15 if s_ > 0 else .55)
+    F = mesh.Mesh()          # the camp as it stands at the end of a morning's cutting
+    for x, y, r_, h_, f_ in ((5.2, 3.0, .26, .44, "none"), (5.9, 2.6, .20, .5, "withies"), (10.9, 7.2, .24, .6, "mats"), (9.9, 2.6, .30, .36, "moss"), (16.9, 5.9, .24, .5, "none"), (12.0, 5.9, .22, .5, "withies")):
+        trade.creel(F, (x, y, G(x, y)-.02), r_, h_, f_, int(x*9))
+    for i, (x, y, a_) in enumerate(((6.4, 4.9, .4), (6.7, 5.2, .6), (5.5, 7.6, 2.0), (11.6, 4.0, 1.1), (11.9, 4.3, 1.3))):          # cut sedge laid down in bundles
+        d_ = np.array([math.cos(a_), math.sin(a_), 0])
+        c0 = np.array([x, y, G(x, y)+.13])
+        rk.wand(F, [c0-d_*.75, c0-d_*.2, c0+d_*.3, c0+d_*.7], [.10, .085, .11, .13], row="thatch", sides=8, col=np.array(hang.DYE[("green", "straw")[i % 2]])*.8)
+        hang.bound(F, c0-d_*.15, d_, .088, 4, .010)
+        for j in range(16):
+            o_ = np.array([-d_[1], d_[0], 0])*.10*math.cos(j*2.4)+np.array([0, 0, .10])*math.sin(j*2.4)
+            rk.wand(F, [c0+d_*.5+o_*.8, c0+d_*(.85+.02*(j % 5))+o_*1.5], [.010, .003], row="reed", sides=3, col=np.array(hang.DYE[("green", "straw")[i % 2]])*(.7+.05*(j % 7)))
+    for x, y, a_, w_, l_, dye in ((8.9, 5.6, .5, 1.1, 1.9, "straw"), (6.2, .9, 1.2, 1.0, 1.7, "brown")):
+        trade.mat(F, (x, y, G(x, y)+.03), a_, w_, l_, dye, int(x))
+    hang.billets(F, (9.4, 2.0, G(9.4, 2.0)), (1, .5, 0), (4, 3, 2), .7, .07, 8)
+    trade.stretched(F, (3.9, 4.4, G(3.9, 4.4)+.1), (.5, -.85, 0), .9, 1.3, 5, lean=-.15)
+    for x, y in ((8.2, 6.6), (12.6, 8.2)):
+        hang.litter(F, (x, y, G(x, y)+.02), 1.8, 90, int(x), long=(.15, .5))
+    P.put("WardenYard", 0, 0, 0, 0, "creels, cut sedge in bundles and a skin to dry", F, True)
     P.put("WardenWork", 0, 0, 0, 0, "a basket half made, as big as its maker", M)
     M = mesh.Mesh()
     c_ = lambda x, y, z: (x, y, G(x, y)+z)

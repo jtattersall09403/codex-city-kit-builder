@@ -91,6 +91,14 @@ def goods(i, put, kind, items, who, why, amount="some", **k):
     return dict(id=i, role="goods", put=put, goods=kind, items=items, owner=who, amount=amount, why=why, **k)
 
 
+def built_bench(y, *rows):
+    """The bench that was built in the scene, as a top of this yard."""
+    q = dict(y.P_.bench)
+    q["position"] = [round(q["position"][0]-y.c[0], 3), round(q["position"][1]-y.c[1], 3), round(q["position"][2]-y.c[2], 3), q["position"][3]]
+    y.res.append(q)
+    return q["id"]
+
+
 def house_deck(P):
     y = Yard(P, "HouseDeck", "The deck before the hollow tree's door", "yard", "the trapper", "Whoever comes up the root is met here, and the skins that are dry are looked over before they go in.", (0, -5.4), (4.9, 1.5), 4.4, True)
     who = "the trapper"
@@ -120,7 +128,7 @@ def tapping_yard(P):
     d = dress.Dress("root-folk", 75)
     who = "the gatherers"
     y.dress([piece("bed-1", "sleeping pallet", y.at("s1", 9.4, -1.2, -S+.35, .95, 2.1), "slept in last night", "bed", user="a zealot"), piece("chest", "small chest", y.at("s2", 10.8, -.5, -S+.35, .75, .5), "rings and knives, each with a name scratched off", "container", owner="the zealots", contents="household", lock=2),
-             piece("crate", "crate", y.at("s9", 11.6, -4.6, 2.2, .7, .5), "prised open"), piece("hides", "wicker basket", y.at("s10", 3.9, -.4, .3, .9, .8), "hides for the shelters"), piece("tallj", "tall jar", y.at("s11", 9.6, 1.1, -S, .55, .55), "sealed with pitch, and still full"), piece("sack", "tied sack", y.at("s12", 13.3, -.6, 3.2, .5, .45), "rice"), piece("stool", "stool", y.at("s13", 8.3, -5.4, 2.6, .45, .5), "kicked back from the fire", "seat", user="a zealot"), piece("jars", "stack of jars", y.at("s3", 12.4, -3.6, 2.8, 1.0, .4), "empty, and stacked with care"), piece("stone", "saxhleel small table", y.at("s14", 10.6, -5.9, 2.2, .56, .56), "set like an altar, between the fire and the river", "table", user="a zealot"), goods("amber", {"on": "stone"}, "offerings", d.items(["@sap:3", "ingot amber"]), "the zealots", "amber, laid out in a row, and nobody touches it"), piece("rope", "rope coil", y.at("s4", 4.9, -3.2, 0, .5, .5), "for letting a gatherer down over the head"), piece("log", "short street bench", y.at("s5", 7.0, -6.0, S, 1.0, .4), "drawn up to the fire", "seat", user="a zealot"),
+             goods("bench-work", {"on": built_bench(y)}, "tools", d.items(["@carve:3", "@sap:3"]), who, "taps to be cut, and cups of sap"), piece("crate", "crate", y.at("s9", 11.6, -4.6, 2.2, .7, .5), "prised open"), piece("hides", "wicker basket", y.at("s10", 3.9, -.4, .3, .9, .8), "hides for the shelters"), piece("tallj", "tall jar", y.at("s11", 9.6, 1.1, -S, .55, .55), "sealed with pitch, and still full"), piece("sack", "tied sack", y.at("s12", 13.3, -.6, 3.2, .5, .45), "rice"), piece("stool", "stool", y.at("s13", 8.3, -5.4, 2.6, .45, .5), "kicked back from the fire", "seat", user="a zealot"), piece("jars", "stack of jars", y.at("s3", 12.4, -3.6, 2.8, 1.0, .4), "empty, and stacked with care"), piece("stone", "saxhleel small table", y.at("s14", 10.6, -5.9, 2.2, .56, .56), "set like an altar, between the fire and the river", "table", user="a zealot"), goods("amber", {"on": "stone"}, "offerings", d.items(["@sap:3", "ingot amber"]), "the zealots", "amber, laid out in a row, and nobody touches it"), piece("rope", "rope coil", y.at("s4", 4.9, -3.2, 0, .5, .5), "for letting a gatherer down over the head"), piece("log", "short street bench", y.at("s5", 7.0, -6.0, S, 1.0, .4), "drawn up to the fire", "seat", user="a zealot"),
              piece("wood", "short firewood", y.at("s6", 5.1, -4.9, .3, .65, .4), "root is never burnt here, only driftwood"), piece("basket", "wide basket", y.at("s7", 12.9, -1.9, 3.1, .45, .45), "bone taps, pulled out one by one"),
              goods("flakes", {"on": "rope"} if False else {"fills": "s8"} if False else {"at": "jars", "side": "front"} if False else {"on": "chest"}, "offerings", d.items(["@sap:3"]), "the zealots", "amber, laid out in a row") if False else piece("pot", "murk jar", y.at("s8", 8.2, .9, -S, .4, .4), "flakes of old sap")])
     return y.finish((5.4, -7.0), (8., -2.6))
@@ -157,9 +165,9 @@ def shaping_yard(P):
     y = Yard(P, "ShapingYard", "The shaping yard by the long trunk", "yard", "the bow-shaper", "Timber is split, bent over steam and left to season against the trunk.", (-3.6, -6.4), (4.8, 3.0), z)
     d = dress.Dress("root-folk", 81)
     who = "the bow-shaper"
-    y.dress([piece("bench", "work table", y.at("s1", -4.6, -6.2, -S, 1.4, .9), "under the hides, out of the drip", "table", user=who), goods("bench-work", {"on": "bench"}, "tools", d.items(["@bow:4", "saw"]), who, "a saw, a chisel and a stave's worth of feathers"), piece("rib", "boat's rib on trestles", y.at("s2", -1.2, -7.6, S, 1.5, .6), "being bent for the boatmen", "dressing"),
+    y.dress([goods("bench-work", {"on": built_bench(y)}, "tools", d.items(["@bow:4", "saw"]), who, "a saw, a chisel and a stave's worth of feathers"), piece("rib", "boat's rib on trestles", y.at("s2", -1.2, -7.6, S, 1.5, .6), "being bent for the boatmen", "dressing"),
              piece("block", "chopping block", y.at("s3", -7.2, -6.8, .4, .75, .75), "for splitting", "station", user="her son"), piece("offcuts", "heap of offcuts", y.at("s4", -5.6, -8.4, 1.2, .55, .35), "nothing is wasted", "dressing"), piece("grind", "grindstone", y.at("s5", .4, -5.6, 3.1, .6, 1.7), "its trough filled at dawn", "station", user=who), piece("wood", "firewood", y.at("s6", -7.4, -4.8, 0, 1.0, .45), "for the steam"),
-             piece("jar", "wide jar", y.at("s7", -.9, -4.4, -S, .55, .55), "pitch"), piece("shav", "heap of shavings", y.at("s9", -3.3, -7.2, 0, .55, .42), "raked up at dusk", "dressing"), piece("rope", "rope coil", y.at("s10", -7.9, -5.7, 0, .5, .5), "for binding a split"), piece("barrel", "store barrel", y.at("s11", -5.9, -4.4, -S, .7, .7), "water, for the steam"), piece("carve", "half-carved block", y.at("s8", -2.7, -8.6, 1.4, .55, .5), "a heron, or it will be", "dressing")])
+             piece("jar", "wide jar", y.at("s7", -.9, -4.4, -S, .55, .55), "pitch"), piece("shav", "heap of shavings", y.at("s9", -3.3, -7.2, 0, .55, .42), "raked up at dusk", "dressing"), piece("rope", "rope coil", y.at("s10", -7.9, -5.7, 0, .5, .5), "for binding a split"), piece("barrel", "store barrel", y.at("s11", -7.9, -7.9, .6, .7, .7), "water, for the steam"), piece("carve", "half-carved block", y.at("s8", -2.7, -8.6, 1.4, .55, .5), "a heron, or it will be", "dressing")])
     y.gives = [dict(kind="station", what="a grindstone", at=["grind"])]
     return y.finish((1.0, -8.8), (-4., -6.4))
 

@@ -9,12 +9,13 @@ import math
 
 import numpy as np
 
+import hang
 import rootkit as rk
 from lite import cover, craft, mesh, strand, works
 from rootkit import FIBRE, LIVE, STRAND, WOOD, loft, sheet, spline, tube, unit
 import decks
 
-SEDGE = np.array([1.0, .95, .70])
+SEDGE = np.array([.80, .72, .56])          # sedge greys and browns in its first wet season
 
 
 class Lodge:
@@ -68,6 +69,23 @@ class Lodge:
         for side in (-1, 1):          # the cut ends of the sedge, a hand and a half thick, over each gable
             for u in (0., 1.):
                 cover.verge(M, lambda u_, t, k=side: s.roof(u_, t, k), u, FIBRE, .20, SEDGE*.8, 9)
+        for side in (-1, 1):          # poles laid over the sedge and tied down through it, and the stems that wind and birds have pulled out
+            for t_ in (.30, .62):
+                pole = np.array([s.roof(u, t_, side, .20) for u in np.linspace(.01, .99, 9)])
+                tube(M, pole+s.g.uniform(-.02, .02, pole.shape), [.036, .032, .026], 6, STRAND, LIVE*s.g.uniform(.62, .8), tip=True)
+                for j in range(1, 8):
+                    hang.bound(M, pole[j], pole[j]-pole[j-1], .040, 3, .012, .6, 7)
+            for u in np.linspace(.07, .93, 6):
+                q = np.array([s.roof(u+.012*math.sin(i*3+u*9), t_, side, .235) for i, t_ in enumerate(np.linspace(.05, .94, 7))])
+                tube(M, q, [.034, .030, .024], 5, STRAND, LIVE*s.g.uniform(.6, .85), tip=True)
+            for i in range(260):
+                u, t_ = s.g.uniform(.01, .99), s.g.random()**1.3*.93
+                p, d = s.roof(u, t_, side, .15), s.roof(u, max(t_-.05, 0), side, .15)
+                e = unit(p-d)
+                o = unit(np.cross(e, (1., 0, 0))*side*-1)
+                o = o if o[2] > 0 else -o
+                l = s.g.uniform(.16, .42)
+                rk.wand(M, [p, p-e*l*.55+o*l*.14, p-e*l+o*l*s.g.uniform(.05, .45)+(s.g.uniform(-.10, .10), 0, 0)], [.011, .010, .003], row="reed", sides=3, col=SEDGE*s.g.uniform(.65, 1.15))
         cover.ridge(M, [s.roof(u, 1., 1, .05) for u in np.linspace(0, 1, 9)], FIBRE, r=.17)
         for e in (-1, 1):
             x = e*s.l/2

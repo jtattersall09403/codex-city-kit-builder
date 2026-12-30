@@ -6,9 +6,11 @@ import numpy as np
 from place import Place, rk
 import crown
 import decks
+import fungus
 import hang
 import hung
 import roots
+import trade
 import trunk
 from lite import craft, mesh, wares, works, strand
 
@@ -39,7 +41,10 @@ def outside():
     t.build()
     t.roots(1.0, .52, ground=lambda x, y: float(g(x, y)), sides=8)
     t.wrap(5, .4, DECK-.5, .13)
-    crown.climb(t.M, t, 46, .3, 13., 4)
+    crown.climb(t.M, t, 60, .3, 15., 4)
+    crown.mossed(t.M, t, 190, -.2, 15., 8, side=-2.2)
+    for i, (a_, z_, w_) in enumerate(((-2.35, 1.1, .8), (-2.2, 1.75, .7), (-2.42, 2.4, .62), (-2.25, 3.0, .5), (-.75, 9.6, .7), (-.62, 10.3, .55), (-.82, 11.0, .45), (2.75, 5.6, .7), (2.9, 6.3, .55), (.75, 2.0, .7), (.9, 2.7, .55), (-1.0, 12.8, .5))):          # brackets that live on the dead wood
+        fungus.shelf(t.M, t.point(a_, z_, -.05), a_, w_, w_*1.5, 300+i, thick=.10)
     P.put("House", 0, 0, 0, 0, "the hollow cypress", t.M, True)
     P.door("TrunkHouse", d, what="the hunters' door, a round-headed leaf of split board")
     r = decks.ring(t, DECK, 2.3, 0, 8, gaps=[(-S-.62, 1.7), (2.42, 1.5), (.36, 1.5)], seed=3)
@@ -53,7 +58,8 @@ def outside():
         q.build()
         q.roots(1.7, .36, ground=lambda u, v, x=x, y=y: float(g(x+u, y+v)))
         q.wrap(4, .5, 9., .09)
-        crown.climb(q.M, q, 40, .3, 11., seed)
+        crown.climb(q.M, q, 46, .3, 12., seed)
+        crown.mossed(q.M, q, 120, -.2, 11., seed+3)
         e = crown.boughs(q, rows, seed=seed)
         P.put(key+"Trunk", x, y, 0, 0, "a living cypress", q.M, True)
         LIMBS.append([np.asarray(p)+(x, y, 0) for p, _ in e])
@@ -76,7 +82,7 @@ def outside():
     P.put("RootWay", *mid(a, b), 0, 0, "a root led up to the deck, its back pared to steps", recentre(roots.ramp(a, b, .72, 1.35, seed=3), mid(a, b)), True)
     # hung rooms
     for key, room, (x, y), z, top, yaw, seed in (("HungWest", "HungGuest", (-15.6, 2.7), 6.4, (-15.1, 2.4, 14.2), math.pi-.30, 1), ("HungEast", "HungFamily", (15.9, -2.25), 4.9, (15.8, -2.4, 13.6), math.pi-.1, 2)):
-        b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.78, 1.0, .66), (1.08, .92, .74))[seed-1])
+        b = hung.Basket(seed=seed, hides=(1, 3, 6, 9, 12, 14) if seed == 1 else (2, 5, 7, 10, 13), wick=((.74, .88, .64), (.96, .84, .72))[seed-1])
         c, q = math.cos(-yaw), math.sin(-yaw)
         v = np.array(top)-(x, y, z)
         P.put(key, x, y, z, yaw, "a room that hangs in the tree", b.outside(to=(c*v[0]-q*v[1], q*v[0]+c*v[1], v[2])), True)
@@ -88,6 +94,15 @@ def outside():
     P_ += [np.array([cx+r_*math.cos(a), cy+r_*math.sin(a), z]) for (cx, cy), z, r_ in ((WEST, 6.3, 3.9), (EAST, 4.8, 3.7)) for a in np.linspace(.2, 6.4, 13)[:-1]]
     from lite import cover
     cover.moss(M, [p for i, p in enumerate(P_) if i % 3], rk.MOSS, 5, (.4, 1.5), (.35, .7))
+    crown.vines(M, P_, 2, 1.5, 12)
+    for A_, B_ in ((rim(HOUSE, 6.35, 2.42, DECK), rim(WEST, 4.15, -.72, 6.4)), (rim(HOUSE, 6.35, .36, DECK), rim(EAST, 3.95, math.pi-.15, 4.9))):          # and from the bridges
+        q_ = np.linspace(.06, .94, 11)
+        s_ = np.array([-(B_-A_)[1], (B_-A_)[0], 0])/np.linalg.norm((B_-A_)[:2])*.6
+        for sd in (-1, 1):
+            crown.vines(M, [A_+(B_-A_)*t_+s_*sd-(0, 0, .12+.55*math.sin(t_*math.pi)) for t_ in q_], 1, .9, 13+sd)
+    for a_, x0 in ((2.6, 0), (-.5, 4)):          # creepers slung from tree to tree
+        rk.wand(M, rk.spline([(-11.2, 9.0, 11.5-a_), (-6., 4.5, 8.6-a_), (-1.5, 2.8, 12.2-a_)], 15), [.035, .02, .035], row="bark", sides=4, col=.6)
+        rk.wand(M, rk.spline([(3.2, 1.2, 13.-a_), (8.2, 2.6, 8.9-a_), (13.4, 4.0, 11.8-a_)], 15), [.035, .02, .035], row="bark", sides=4, col=.6)
     hang.hair(M, np.array([[-5, -4, 4.3], [0, -5.9, 4.3], [5, -4, 4.3]]), .1, 1, .4)
     P.put("Beards", 0, 0, 0, 0, "grey moss under the decks", M)
     M = mesh.Mesh()
@@ -120,6 +135,14 @@ def outside():
     M = mesh.Mesh()
     hang.undergrowth(M, g, ((-4.5, -4.5, 3.5, 34), (4.8, -4.6, 3., 30), (-12.5, 5.2, 4.2, 40), (15, .5, 4., 40), (-4.4, -13.6, 2.6, 26), (8.6, -9.0, 2.6, 24), (0, 6, 5, 30)), 41, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.2) > .8)
     P.put("Undergrowth", 0, 0, 0, 0, "moss, fern and creeper on the islets", M)
+    M = mesh.Mesh()
+    G_ = lambda x, y: float(g(x, y))
+    for x, y, a_, w_, h_ in ((6.2, -14.8, 2.0, .9, 1.35), (2.5, -14.9, .9, .8, 1.2)):
+        trade.stretched(M, (x, y, G_(x, y)+.1), (math.cos(a_), math.sin(a_), 0), w_, h_, int(x*3), lean=-.2)
+    for x, y, r_, h_, f_ in ((2.1, -13.2, .24, .5, "withies"), (6.6, -13.9, .22, .4, "none"), (8.6, -15.6, .24, .6, "staves")):
+        trade.creel(M, (x, y, G_(x, y)-.02), r_, h_, f_, int(x*7))
+    hang.billets(M, (1.0, -11.9, G_(1.0, -11.9)), (1, .3, 0), (4, 3, 2), .75, .075, 6)
+    P.put("SmokeYard", 0, 0, 0, 0, "skins laced wet, creels and split wood round the smoking fire", M, True)
     P.put("Skins", 9.8, -14.6, None, 2.2, "skins of the hunters' catch drying on a line", skins(3.4))
     P.start = (1.2, -15.6, .55, 340)
     return P
@@ -153,6 +176,8 @@ def far(P, rows, key="FarTrunk", ring=11):
             t = trunk.Trunk(1.5-.2*(i % 2), 18+i*2, 40+i, flare=1.1, foot=1.8, top="bough", taper=.5, lobes=6, around=22)
             t.build()
             t.roots(1.9, .30, sides=6)
+            crown.mossed(t.M, t, 46, -.2, 8., 70+i)
+            crown.climb(t.M, t, 16, .3, 9., 71+i)
             R_ = [(-2.4, 12, 7, 2.6), (-.6, 13, 7, 2.4), (.9, 11.5, 7, 2.), (2.3, 14, 6, 3), (-1.5, 16.5, 5, 3)]
             e = crown.boughs(t, R_, fork=1, seed=50+i, sides=6)
             crown.beards(t.M, t, R_, 4, 60+i, 2.4)
@@ -205,8 +230,21 @@ def skins(L=3.2, seed=3, high=1.95, poles=True):
     return M
 
 
-def basket_lamp():
-    import lamp
-    M = mesh.Mesh().add(lamp.lamp(.42, 1.05), (0, 0, 1.2), 0, 1.)
-    rk.wand(M, [(0, 0, 1.15), (.02, 0, 2.2), (0, 0, 3.2)], .020, row="rope", sides=5, col=.8)
-    return M
+def basket_lamp(r=.62, seed=5):
+    """A ball of withies as big as a child, patched with scraped hide, a light in it: the hanging room's own form, small. Its hook is 3.2 over its middle's foot."""
+    b = hung.Basket(r, r*2.05, ribs=7, hides=(0, 2, 4, 5), floor=r, seed=seed, wick=(.92, .80, .62))
+    M = mesh.Mesh()
+    old, hung.BAND = hung.BAND, r*.42
+    try:
+        b.skin(M, door=False)
+    finally:
+        hung.BAND = old
+    m = mesh.Mesh().add(M, (0, 0, 1.0))
+    top = np.array([0, 0, 1.0+r*1.05])
+    for k in range(5):
+        a = k*1.257
+        p = b.at(a, b.h*.86)+(0, 0, 1.0)
+        rk.wand(m, [p, (p+top)/2+(.03*math.cos(a), .03*math.sin(a), .12), top+(0, 0, .42)], .012, row="rope", sides=3, col=.7)
+    rk.wand(m, [top+(0, 0, .38), (.02, 0, 2.5), (0, 0, 3.3)], .022, row="rope", sides=5, col=.75)
+    hang.bound(m, top+(0, 0, .42), (0, 0, 1.), .035, 4, .012, .6, 8)
+    return m
