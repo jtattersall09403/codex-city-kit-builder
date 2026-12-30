@@ -110,12 +110,12 @@
       },
       "goods": "kitchen",
       "items": [
-       "@kitchen:2",
-       "@food:3",
-       "@drink"
+       "@kitchen:3",
+       "@food:6",
+       "@drink:2"
       ],
       "why": "a bowl, a ladle and what the river gave today",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who"
      }
     ],

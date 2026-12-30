@@ -48,12 +48,6 @@ def pool(M, ring, z=0., seed=1, lip=True):
     N[0, :, :2] = -.6*unit(P-c)
     c_ = np.repeat(np.repeat(np.array([.24, .46, .70, .78, .80])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
-    for i in range(max(2, round(r*2.5))):          # a root or two that lies across its edge
-        b = g.uniform(0, 6.28)
-        e, s = np.array([math.cos(b), math.sin(b), 0]), np.array([-math.sin(b), math.cos(b), 0])
-        k = float(np.interp(b, a, np.linalg.norm(P-c, axis=1)))
-        m, l, t = np.array([*c, z]), g.uniform(.3, .8), g.uniform(.018, .045)
-        tube(M, spline([m+e*(k+.25)+s*l-(0, 0, .03), m+e*(k+.06)+s*l*.5+(0, 0, .05), m+e*(k*.92)+(0, 0, .035), m+e*(k*.8)-s*l*.4-(0, 0, .03)], 8), [t, t*1.1, t*.5], 5, STRAND, rk.LIVE*g.uniform(.6, .9), tip=False)
 
 
 def above(M, p, most=6.):
@@ -111,7 +105,7 @@ def run(M, line, r=.10, seed=1):
     tube(M, P, [r*.5, r*.8, r, r*1.4], 6, AMBER, 1., flat=.45, up=(0, 0, 1.) if abs(P[-1][2]-P[0][2]) < .5*np.linalg.norm(P[-1]-P[0]) else None)
 
 
-def glaze(M, skin, s0, s1, f0, f1, inward, thick=.16, seed=1, n=(12, 10)):
+def glaze(M, skin, s0, s1, f0, f1, inward, thick=.16, seed=1, n=(30, 24)):
     """Set sap over the wall skin(s, f): thickest in the middle, its edge sinking into the wood. Returns place(u, v, deep) for what is stuck in it."""
     g = rk.rng(seed)
     ph = g.uniform(0, 6.28, 4)

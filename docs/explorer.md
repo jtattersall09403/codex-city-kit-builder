@@ -24,6 +24,8 @@ It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`
 | `furnish.json` of rooms and `outdoors/*` | Furniture with its `pose` (run the furnish check first) and goods rows |
 | `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist` |
 
+The ground is packed on the grid you give: one metre, or a bank fills the mouth of a tunnel in it. Each row of a room's `refs` has `mesh`, `position` and `yaw`, or the room is drawn empty.
+
 More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view; `"at": [180, 0]`, where this scene's own metres begin, when its `centre`, `start` and outdoor `views` are written from its own nought.
 
 World turns are clockwise, as the game keeps them; turns in a room are counter-clockwise.

@@ -250,7 +250,7 @@ def flesh(N=1024, metres=2., seed=101):
     h = .0042*long+.0009*thread+.0060*ease(flake, .5, .62)-.002*pore
     C = mix(lin(196, 184, 156), lin(150, 134, 104), ease(-long, -.4, 1.6)*.7)*(1+.10*thread)[..., None]
     C = mix(C, lin(214, 204, 178), ease(flake, .55, .8)*.5)
-    C = mix(C, lin(112, 86, 58), np.clip(edge*.55+bruise*.5+pore*.5, 0, .85))
+    C = mix(C, lin(112, 86, 58), np.clip(edge*.40+bruise*.24+pore*.35, 0, .7))
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.full(s, .20, "f4"), metres, "plaster", .9)
     return C, h, shine, metres
 

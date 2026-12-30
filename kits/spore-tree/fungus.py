@@ -69,7 +69,7 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     M.hull(np.array([[c[0]+R*.93*math.cos(t), c[1]+R*.93*math.sin(t), c[2]+v] for t in k for v in (-.4*h, .0)]+[[c[0]+R*.5*math.cos(t), c[1]+R*.5*math.sin(t), c[2]+.75*h] for t in k]))
 
 
-def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1., back=None):
+def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1., back=None, top_=CAP):
     """A bracket whose flat top is at `at`, growing the way `angle` looks: `wide` out from the bark, `deep` along it, as a step is walked. Its foot is as
     broad as itself, runs back into the bark by `back` at its two ends (where a round stem falls away) and swells down the stem under it."""
     g = rk.rng(seed)
@@ -92,7 +92,7 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
     o = g.random(2)
     out = lambda X: np.linalg.norm((X-at)*(1, 1, 0), axis=-1)
     tone = np.array([.62, .80, .66, 1.06, .84, 1.5])[:, None]*(1+.10*np.sin(v*7+ph[3]))[None]          # it grew in bands, a dark and a pale one each wet season
-    sheet(M, CAP, top, np.stack([np.broadcast_to(s1[None]/3., top.shape[:2])+o[0], out(top)/3.+o[1]], -1), unit(np.stack([np.broadcast_to((0, 0, 1.), top[0].shape)]*4+[np.broadcast_to(f*.15+(0, 0, 1.), top[0].shape), unit(ring(1., 0)-at+f*.01)+(0, 0, .7)])), tone[..., None]*np.array([1.05, .96, .84])*col)
+    sheet(M, top_, top, np.stack([np.broadcast_to(s1[None]/3., top.shape[:2])+o[0], out(top)/3.+o[1]], -1), unit(np.stack([np.broadcast_to((0, 0, 1.), top[0].shape)]*4+[np.broadcast_to(f*.15+(0, 0, 1.), top[0].shape), unit(ring(1., 0)-at+f*.01)+(0, 0, .7)])), tone[..., None]*np.array([1.05, .96, .84])*col)
     d = unit(ring(1., 0)-at+f*.01)
     N = unit(np.stack([d+(0, 0, .1), d-(0, 0, .6), d*.4-(0, 0, 1.), d*.4-(0, 0, 1.), d*.7-(0, 0, .8), d-(0, 0, .5), d-(0, 0, .3)]))
     c = np.array([1.15, 1.05, .92, .80, .66, .60, .62])[:, None, None]*np.ones((1, n, 3))
@@ -103,7 +103,7 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
     M.hull(np.concatenate([ring(.95, -.005), ring(.85, -.16), [at-f*.2, at-f*.2-(0, 0, .3)]]))
 
 
-def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, sweep=.5, vault=.5, z=0.):
+def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, sweep=.5, vault=.5, z=0., r1=.965):
     """The gills of a hall's roof as they are from below: thin curtains that run out from the middle to the wall in one slow curve, side by side, a shorter one
     between each two; each hangs in soft folds, paler and more lit towards its hem. r, high, vault, z: the hall's own, as `road.chamber` was given them.
     under: no hem comes lower than this over the floor."""
@@ -113,7 +113,7 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
     for i in range(n*2):
         short = i % 2
         a0 = i*math.pi/n+g.uniform(-.015, .015)
-        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), .965, 9 if short else 15)
+        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), r1, 9 if short else 15)
         a = a0+sweep*(q-.5)+.025*np.sin(q*9+i)
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
@@ -138,15 +138,15 @@ def threads(M, spots, seed=1, n=7, long=1.2):
         for i in range(n):
             a = i*2*math.pi/n+g.uniform(-.3, .3)
             l, w = long*g.uniform(.5, 1.2), g.uniform(-.7, .7)
-            q = np.linspace(0, 1, 7)
-            b = a+w*q+.25*np.sin(q*9+i)
-            P = np.stack([x+q*l*np.cos(b), y+q*l*np.sin(b), z+.012+.018*(1-q)], 1)
+            q = np.linspace(0, 1, 13)
+            b = a+w*q+.12*np.sin(q*7+i)
+            P = np.stack([x+q*l*np.cos(b), y+q*l*np.sin(b), z+.004+.010*(1-q)], 1)
             t = g.uniform(.006, .013)
-            tube(M, P, [t*1.4, t, t*.3], 4, GLOW, .5, flat=.6, up=(0, 0, 1.))
-            for k in (2, 4):
+            tube(M, P, [t*1.4, t, t*.3], 4, FLESH, 1., flat=.6, up=(0, 0, 1.))
+            for k in (4, 7, 9):
                 h = b[k]+g.choice([-1, 1])*g.uniform(.5, .9)
                 m = l*g.uniform(.2, .45)
-                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.5+(0, 0, .004), P[k]+np.array([math.cos(h+.2), math.sin(h+.2), 0])*m-(0, 0, .008)], [t*.8, t*.55, t*.2], 4, GLOW, .4, flat=.6, up=(0, 0, 1.))
+                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.35, P[k]+np.array([math.cos(h+.15), math.sin(h+.15), 0])*m*.7, P[k]+np.array([math.cos(h+.35), math.sin(h+.35), 0])*m-(0, 0, .004)], [t*.8, t*.55, t*.2], 4, FLESH, 1., flat=.6, up=(0, 0, 1.))
 
 
 def gills(M, line, long=1.4, gap=.34, seed=1, wide=.9, lit=.0):

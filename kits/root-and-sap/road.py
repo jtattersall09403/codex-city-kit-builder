@@ -118,6 +118,18 @@ class Way:
             tube(s.M, P, [r*.8, r*1.1, r, r*.4], sides, STRAND, s.state*s.g.uniform(.66, 1.12), tip=False)
         return s
 
+    def crawl(s, n):
+        """Roots half sunk in the floor along the foot of the wall, that wander in a step and out again."""
+        for i in range(n):
+            k, a, l, e = s.g.uniform(.025, .07), s.g.uniform(0, .7)*s.L, s.g.uniform(.9, 2.6), s.g.choice([-1, 1])
+            t = np.linspace(0, 1, 11)
+            q = np.clip(a+l*t, .05, s.L-.05)
+            d, w = s.way(q), s.half(q)[0]
+            x = e*(w*.97-s.g.uniform(.15, .75)*np.sin(t*math.pi)**.8-.04*np.sin(t*15+i))
+            P = s.at(q)+np.stack([d[..., 1]*x, -d[..., 0]*x, k*(.5+.35*np.sin(t*13+i))], -1)
+            tube(s.M, P, [k*1.2, k, k*.8, k*.5], 6, STRAND, s.state*s.g.uniform(.55, .95), tip=True)
+        return s
+
     def hair(s, n=8, long=.9):
         for i in range(n):
             q, f = s.g.uniform(.1, .9)*s.L, math.pi/2+s.g.uniform(-.7, .7)
@@ -139,7 +151,7 @@ class Way:
 
 def road(line, seed=1, state=LIVE, half=None, n=None, hair=6, floor=MUD, **k):
     w = Way(line, half, seed, state, **k).shell(floor)
-    return w.roots(n).hair(hair).solids()
+    return w.roots(n).crawl(round(w.L*1.1)).hair(hair).solids()
 
 
 def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, floor=MUD, roots=26, z=0., hair=10, around=None, vault=.62, fold=.15):
@@ -213,6 +225,10 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         for y in (-1, 1):
             M.hull(np.array([c*x+s_*y*(END[0]+t)+(0, 0, z+dz+h) for x in (r*.96, out) for t in (.05, .5) for h in (0, 2.6)]))
         ends.append((np.array([out*math.cos(w), out*math.sin(w), z+dz]), w))
+        for i in range(2):          # a root round the joint with the next length, so that a road that comes in at a slant shows no gap
+            q_ = ring((out*math.cos(w), out*math.sin(w), z+dz), w, END[0]*1.0, END[1]*1.0)+c*(.10-.22*i)
+            q_[[0, -1], 2] -= .2
+            tube(M, q_, [.26, .20, .17, .21, .25], 7, STRAND, state*(.55+.2*i), tip=False)
         for i in range(4):          # roots that were led round the way: they hide where the wall was cut, and the opening is round
             t_ = np.linspace(0, 1, 15)
             q_ = ring((0, 0, 0), w, END[0]*(1.10+.05*i), END[1]*(1.03+.035*i), -.02+t_*(math.pi+.04))
@@ -221,6 +237,8 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
             xx = np.sqrt(np.clip((r*.985)**2-y_**2, .2, None))*np.interp(q_[:, 2]/high, [0, .4, .9], [1., .95, .74])-rr*(.1+.35*i)
             q_ = c*xx[:, None]+s_*(y_+.06*np.sin(t_*11+i*2+ph[0]))[:, None]+np.array([0, 0, 1.])*(q_[:, 2]+z+dz)[:, None]
             q_[[0, -1], 2] -= .25
+            if dz > .3:          # a way with a ledge: its jambs go on down to the floor
+                q_ = np.vstack([q_[0]*(1, 1, 0)+(0, 0, z-.25), q_, q_[-1]*(1, 1, 0)+(0, 0, z-.25)])
             tube(M, q_, [rr*1.35, rr, rr*.85, rr, rr*1.3], 8, STRAND, state*g.uniform(.62, 1.), tip=False)
     ii = np.arange(len(V)*len(A)).reshape(len(V), len(A))
     q = np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1)[~dead]
@@ -247,6 +265,17 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         p[0] = p[0]-(0, 0, .15) if vv[0] < .1 else skin(aa[0], vv[0], -rr*1.6)
         p[-1] = skin(aa[-1], vv[-1], -rr*1.5)
         tube(M, p, [rr*1.3, rr, rr*.8, rr*.4], 8, STRAND, state*g.uniform(.66, 1.1), tip=False)
+    for i in range(int(r*3.2)):          # roots that leave the wall's foot and crawl out over the floor, half sunk in it
+        b = g.uniform(-math.pi, math.pi)
+        if near(b) < (END[0]+.1)/r:
+            continue
+        t_ = np.linspace(0, 1, 10)
+        l, w_, k_ = r*g.uniform(.22, .55), g.uniform(-.5, .5), g.uniform(.025, .075)
+        q_, aa = r*.99-l*t_, b+w_*t_+.05*np.sin(t_*11+i)
+        P_ = np.stack([q_*np.cos(aa), q_*np.sin(aa), z+k_*(.45+.35*np.sin(t_*13+i))*(1-t_)+.018*np.sin(q_*np.cos(aa)*2.7)*np.sin(q_*np.sin(aa)*2.2)], 1)
+        P_[0, 2] += k_*1.5
+        P_[-1, 2] -= k_
+        tube(M, P_, [k_*1.5, k_, k_*.7, k_*.3], 6, STRAND, state*g.uniform(.55, .95), tip=True)
     for i in range(hair):
         b, vv = g.uniform(-3, 3), g.uniform(.6, .95)
         p = skin(b, vv)

@@ -98,55 +98,51 @@
   "id": "crown-village-far0",
   "kind": "lantern",
   "at": [
-   -504.0,
-   924.0,
-   644.0
+   -857.2,
+   1064.5,
+   808.9
   ],
   "width": 0.12,
   "light": true,
   "shadow": false,
   "fixture": "ARGRcnLamp",
   "light_at": [
-   -504.0,
-   924.0,
-   614.6
+   -857.2,
+   1064.5,
+   779.5
   ]
  },
  {
   "id": "crown-village-far1",
   "kind": "lantern",
   "at": [
-   1351.0,
-   602.0,
-   602.0
+   1419.9,
+   582.9,
+   720.8
   ],
   "width": 0.12,
   "light": true,
   "shadow": false,
   "fixture": "ARGRcnLamp",
   "light_at": [
-   1351.0,
-   602.0,
-   572.6
+   1419.9,
+   582.9,
+   691.4
   ]
  },
  {
   "id": "crown-village-far2",
   "kind": "lantern",
   "at": [
-   672.0,
-   651.0,
-   672.0
+   694.4,
+   484.7,
+   681.6
   ],
   "width": 0.12,
-  "light": true,
+  "light": false,
   "shadow": false,
   "fixture": "ARGRcnLamp",
-  "light_at": [
-   672.0,
-   651.0,
-   642.6
-  ]
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
   "id": "tapped-root-yard",

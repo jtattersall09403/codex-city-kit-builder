@@ -15,7 +15,7 @@ from lite import craft, mesh, wares, works
 S = math.pi/2
 DECK = 4.4
 HOUSE, WEST, EAST = (0., 0.), (-12.5, 9.5), (15., 4.5)
-WIN = {0: (0, 3, 5), 1: (1, 4, 6), 2: (2, 5, 7)}          # which of the eight sides have a light, floor by floor: the same outside and in
+WIN = {0: (0, 5), 1: (1, 4, 6), 2: (2, 5, 7)}          # which of the eight sides have a light, floor by floor: the same outside and in
 
 
 def ground(x, y):
@@ -44,9 +44,10 @@ def outside():
     P.door("TrunkHouse", d, what="the hunters' door, a round-headed leaf of split board")
     r = decks.ring(t, DECK, 2.3, 0, 8, gaps=[(-S-.62, 1.7), (2.42, 1.5), (.36, 1.5)], seed=3)
     P.put("HouseDeck", 0, 0, 0, 0, "the deck round the house", r, True)
+    LIMBS = []
     # two living trees
     for key, (x, y), a, z, seed, rr, h, rows, gaps, deck in (
-            ("West", WEST, 0, 6.4, 11, 2.1, 19., [(-2.7, 12.5, 9, 3.), (-.9, 11.2, 8, 2.), (.5, 13.5, 8.5, 3), (1.7, 12.6, 9, 2.5), (2.7, 15, 7, 3), (-1.7, 16, 7, 3.5), (.1, 18, 4, 5)], [(-.72, 1.5), (-2.2, 1.5), (-S+.1, 1.2)], (0, 8)),
+            ("West", WEST, 0, 6.4, 11, 2.1, 19., [(-2.7, 12.5, 9, 3.), (-.9, 11.2, 8, 2.), (.5, 13.5, 8.5, 3), (1.7, 12.6, 9, 2.5), (2.7, 15, 7, 3), (-1.7, 16, 7, 3.5), (.1, 18, 4, 5)], [(-.72, 1.5), (-2.0, 2.1)], (0, 8)),
             ("East", EAST, 0, 4.9, 23, 1.9, 17.5, [(-2.2, 11.6, 8.5, 2.6), (-.7, 12.4, 8, 3.), (.6, 11.4, 8.5, 2.2), (2., 13.2, 8, 2.8), (3., 11, 7.5, 2.4), (-1.4, 15, 6, 3.5), (1.2, 16.4, 5, 4)], [(math.pi-.15, 1.5), (-1.35, 1.5)], (0, 8))):
         q = trunk.Trunk(rr, h, seed, flare=1.25, foot=2.0, top="bough", taper=.42, lobes=7)
         q.build()
@@ -55,6 +56,7 @@ def outside():
         crown.climb(q.M, q, 40, .3, 11., seed)
         e = crown.boughs(q, rows, seed=seed)
         P.put(key+"Trunk", x, y, 0, 0, "a living cypress", q.M, True)
+        LIMBS.append([np.asarray(p)+(x, y, 0) for p, _ in e])
         L = mesh.Mesh()
         crown.leaves(L, e, "flat", 2.5, 14, seed, (.92, 1., .80))
         crown.moss(L, e, 1)
@@ -89,10 +91,9 @@ def outside():
     hang.hair(M, np.array([[-5, -4, 4.3], [0, -5.9, 4.3], [5, -4, 4.3]]), .1, 1, .4)
     P.put("Beards", 0, 0, 0, 0, "grey moss under the decks", M)
     M = mesh.Mesh()
-    hang.charms(M, (-2.6, -6.15, DECK+1.0), (.2, -6.3, DECK+1.0), 11, .5, 3)
-    hang.netbag(M, (1.45, -6.05, DECK+.95), .16, 3, 4, .12)
+    hang.charms(M, (-2.5, -5.82, DECK+.98), (.2, -6.33, DECK+.98), 11, .5, 3)
     hang.hammock(M, (-5.6, -2.6, DECK+1.25), (-4.4, -4.6, DECK+1.25), .85, .5, 5, "straw", "red")
-    hang.hanks(M, (3.6, -4.6, DECK+1.02), (5.0, -2.9, DECK+1.02), 7, .45, 6)
+    hang.hanks(M, (3.9, -4.98, DECK+.98), (5.42, -3.27, DECK+.98), 7, .45, 6)
     P.put("DeckStrings", 0, 0, 0, 0, "shells, dyed weft and a hammock along the rail", M)
     # the landing and the smoking floor
     j = works.jetty([(0, 0), (6.4, 0)], 2.0, rk.WOOD, rk.FIBRE, z=.75, start=True, seed=3)
@@ -106,9 +107,13 @@ def outside():
         P.put("LampArm", x, y, z, [2.6, .5, -2.4, -1.9, .7][i], "a bent withy for a lamp", lamp_arm() if i == 0 else None)
         q = [2.6, .5, -2.4, -1.9, .7][i]
         P.lantern(f"lamp{i}", (x+.72*math.cos(q), y+.72*math.sin(q), z), q)
-    for i, (x, y, z) in enumerate(((-7.2, 13.2, 9.2), (19.3, 8.6, 8.6), (9.6, 9.3, 9.6))):          # small baskets of light in the boughs
-        P.put("BasketLamp", x, y, z, i*1.3, "a basket hung out with a light in it", hung.Basket(.55, 1.05, ribs=8, hides=(0, 2, 4, 6), floor=.5, seed=5).outside(rope=2.6, dw=.01, dh=.01) if False else (basket_lamp() if i == 0 else None))
-        P.fire(f"far{i}", "lantern", (x, y, z), .12)
+    lit = 0
+    for E, at in ((LIMBS[0], (-7.5, 14.)), (LIMBS[1], (20., 9.)), (LIMBS[1], (9.5, 9.5))):          # lights hung out on the limbs, each on a cord from the end of a bough
+        p = min((q for q in E if 10 < q[2] < 15), key=lambda q: math.hypot(q[0]-at[0], q[1]-at[1]))
+        z = p[2]-3.1
+        P.put("BasketLamp", p[0], p[1], z, lit*1.3, "a basket hung out with a light in it", basket_lamp() if lit == 0 else None)
+        P.fire(f"far{lit}", "lantern", (float(p[0]), float(p[1]), float(z)), .12)
+        lit += 1
     # the forest that closes it in
     far(P, ((-25, -7, .3), (27, 18, 1.9), (4, 25, 4.), (-9, 27, 5.2), (32, -9, 2.6), (-27, 16, 1.1), (19, 27, .6)))
     P.put("Skins", 9.8, -14.6, None, 2.2, "skins of the hunters' catch drying on a line", skins(3.4))
@@ -172,7 +177,7 @@ def lamp_arm():
     """A withy bent out from what it is bound to: its lamp hangs .72 out along x."""
     M = mesh.Mesh()
     rk.tube(M, rk.spline([(-.12, 0, -.95), (-.05, 0, -.45), (.10, 0, .02), (.42, 0, .17), (.72, 0, .06), (.76, 0, -.01)], 12), [.045, .036, .020], 5, rk.STRAND, rk.LIVE*.8)
-    decks.pole(M, (-.12, 0, -2.3), (-.12, 0, -.25), .055, .75, 6)
+    decks.pole(M, (-.12, 0, -3.3), (-.12, 0, -.25), .055, .75, 6)
     decks.lash(M, (-.10, 0, -.72), (0, 0, 1.), .062, 5)
     return M
 
@@ -198,4 +203,6 @@ def skins(L=3.2, seed=3, high=1.95, poles=True):
 
 def basket_lamp():
     import lamp
-    return mesh.Mesh().add(lamp.lamp(.42, 1.05), (0, 0, 1.2), 0, 1.)
+    M = mesh.Mesh().add(lamp.lamp(.42, 1.05), (0, 0, 1.2), 0, 1.)
+    rk.wand(M, [(0, 0, 1.15), (.02, 0, 2.2), (0, 0, 3.2)], .020, row="rope", sides=5, col=.8)
+    return M

@@ -126,6 +126,14 @@ def treads(M, path, wide=1.25, seed=2, rise=.24, r=0., stock=None):
             sheet(M, HEART, Y, np.stack([np.stack([[0, d], [0, d]]), np.stack([[0, 0], [.2, .2]])], -1)/2.4+a*.17, np.broadcast_to(side*sgn, Y.shape), .8)
         M.hull(np.array([[*(c+side*i*w/2+f*j*d/2)[:2], v] for i in (-1, 1) for j in (-1, 1) for v in (top, top-.22)]))
         out.append((c+(0, 0, top), f))
+    if len(out) > 2:          # a root led up each side, that the treads are let into
+        T = np.array([c for c, _ in out])
+        F = np.array([f for _, f in out])
+        S = np.stack([-F[:, 1], F[:, 0], 0*F[:, 0]], 1)
+        for q in (-1, 1):
+            E = T+S*q*(wide/2-.03)-(0, 0, .13)
+            E = np.vstack([E[0]-F[0]*.45-(0, 0, .30), E, E[-1]+F[-1]*.35-(0, 0, .22)])
+            tube(M, spline(E, len(E)*2), [.10, .115, .10, .11, .09], 7, STRAND, LIVE*g.uniform(.68, .85), tip=False)
     return out
 
 
@@ -287,18 +295,18 @@ def disc(r=3.6, seed=1, state=rk.DEAD, n=40, hole=None):
     for i in range(round(24*k_)):
         b = i*2*math.pi/round(24*k_)+g.uniform(-.12, .12)
         e, s = np.array([0, math.cos(b), math.sin(b)]), np.array([0, -math.sin(b), math.cos(b)])
-        R0, L, w = r*g.uniform(.045, .085), ring(b)*g.uniform(1.08, 1.55), g.uniform(-.6, .6)
+        R0, L, w = r*g.uniform(.055, .105), ring(b)*g.uniform(1.05, 1.42), g.uniform(-.6, .6)
         if L*e[2] < -r*1.0:
             L = r*1.0/abs(e[2])
         x = g.uniform(-.30, .22)*r
-        P = gnarl([e*r*.30+(.85*r, 0, 0), e*r*.52+(.42*r, 0, 0), e*ring(b)*.88+(.10*r, 0, 0), e*(ring(b)*.5+L*.5)+s*w*.25*r+(x*.4, 0, 0), e*L+s*w*.6*r+(x, 0, -.10*r*g.random())], R0*.9, 15)
+        P = gnarl([e*r*.30+(.85*r, 0, 0), e*r*.52+(.42*r, 0, 0), e*ring(b)*.88+(.10*r, 0, 0), e*(ring(b)*.5+L*.5)+s*w*.25*r+(x*.4, 0, 0), e*L+s*w*.6*r+(x, 0, -.10*r*g.random())], R0*.55, 15)
         c = state*g.uniform(.68, 1.05)
         tube(M, P, [R0*1.5, R0*1.35, R0*1.1, R0*.75, R0*.42, R0*.12], 8, STRAND, c)
         for f in range(2):
             j = int(g.integers(7, 12))
             h = e*g.uniform(.3, .9)+s*g.choice([-1, 1])*g.uniform(.5, 1.)+(g.uniform(-.6, .3), 0, -.25)
             l, R1 = r*g.uniform(.22, .55), R0*np.interp(j, [0, 14], [1.3, .3])*.75
-            tube(M, gnarl([P[j], P[j]+h*l*.4, P[j]+h*l+(0, 0, -.12*l)], R1*1.2, 8), [R1, R1*.7, R1*.4, R1*.1], 6, STRAND, c*.95)
+            tube(M, gnarl([P[j], P[j]+h*l*.4, P[j]+h*l+(0, 0, -.12*l)], R1*.7, 8), [R1, R1*.7, R1*.4, R1*.1], 6, STRAND, c*.95)
     for i in range(round(34*k_)):          # the tangle over its face
         b, u0, u1 = g.uniform(0, 6.28), g.uniform(.0, .35), g.uniform(.6, 1.12)
         t = np.linspace(0, 1, 12)

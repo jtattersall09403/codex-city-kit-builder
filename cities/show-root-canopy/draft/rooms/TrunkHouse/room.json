@@ -720,29 +720,11 @@
    "why": "the evening through scraped hide"
   },
   {
-   "id": "day-3-0",
-   "kind": "glow",
-   "at": [
-    -2.573,
-    2.447,
-    1.61
-   ],
-   "radius": 3.2,
-   "colour": [
-    1.0,
-    0.7,
-    0.38
-   ],
-   "strength": 0.8,
-   "shadow": false,
-   "why": "the evening through scraped hide"
-  },
-  {
    "id": "day-5-0",
    "kind": "glow",
    "at": [
-    -2.485,
-    -2.535,
+    -2.447,
+    -2.573,
     1.61
    ],
    "radius": 3.2,
@@ -759,8 +741,8 @@
    "id": "day-1-1",
    "kind": "glow",
    "at": [
-    2.65,
-    2.37,
+    2.485,
+    2.535,
     4.81
    ],
    "radius": 3.2,
@@ -778,7 +760,25 @@
    "kind": "glow",
    "at": [
     -3.55,
-    0.038,
+    0.198,
+    4.81
+   ],
+   "radius": 3.2,
+   "colour": [
+    1.0,
+    0.7,
+    0.38
+   ],
+   "strength": 0.8,
+   "shadow": false,
+   "why": "the evening through scraped hide"
+  },
+  {
+   "id": "day-6-1",
+   "kind": "glow",
+   "at": [
+    -0.038,
+    -3.55,
     4.81
    ],
    "radius": 3.2,

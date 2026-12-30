@@ -14,10 +14,12 @@ from lite import craft, mesh, wares, works
 from village import far, lamp_arm, mid, recentre
 
 S = math.pi/2
+LUMP = 1.5
 
 
 def ground(x, y):
     z = -1.4+2.3*np.exp(-((x/19)**4+((y-1)/11)**4))+.5*np.exp(-(((x-17)/7)**2+((y-12)/6)**2))
+    z = z+LUMP*np.exp(-(np.hypot(x+12.4, y+6.2)/4.2)**4)          # the earth it tore up with it, heaped at the leaning tree's foot
     return z+.10*np.sin(x*.5+np.sin(y*.4))*np.sin(y*.6)
 
 
@@ -47,12 +49,14 @@ def outside():
         trunk.porthole(M, c_+o_*float(np.median(d_[d_ > 1.][np.argsort(off[d_ > 1.])[:4]])), o_, .34, seed=int(abs(x_)*10))
     ax = np.stack([np.linspace(-9.2, 8.6, 20), np.full(20, 1.0), np.full(20, z0)], 1)
     hang.green(M, ax, 2.95, 190, 5, 1.15, side=.85, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"), keep=lambda p: not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.5))
+    trunk.plates(M, ax, 2.98, 60, 9, rk.DEAD, keep=lambda p: not (abs(p[0]) < 1.6 and p[1] < 0) and not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.3 and p[2] > 4))
+    hang.green(M, ax-(0, 0, 0), 2.95, 60, 12, 1.0, side=.5, bare=1.55, kinds=("mat", "fern", "ivy"), keep=lambda p: not abs(p[0]) < 1.6)
     hang.hair(M, ax[12:], 2.9, 24, 1.2, 6, rk.DEAD, floor=.9)
     for x_, b_, l_ in ((-7.6, .55, 1.3), (-5.2, -.35, .9), (2.4, .7, 1.5), (4.9, -.6, 1.0), (-2.9, 1.15, .7)):          # stubs of the boughs it broke when it fell
         o_ = np.array([-.35, math.sin(b_), math.cos(b_)])
         p_ = np.array([x_, 1.0, z0])+o_*(1, 2.7, 2.7)
         rk.tube(M, [p_-o_*.3, p_+o_*l_*.5+(0, 0, .05), p_+o_*l_], [.34, .24, .17], 8, rk.STRAND, rk.DEAD*.85, tip=False)
-        rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .05], 6, rk.HEART, .8, tip=True)
+        rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .10], 7, rk.HEART, .45, tip=True)
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
     P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", roots.disc(4.3, 3), True)
@@ -84,7 +88,7 @@ def outside():
     M.add(q, tuple(f*1.2))
     L_ = np.array([f*k for k in np.linspace(1.5, 15, 14)])
     hang.green(M, L_, np.linspace(1.75, 1.0, 14), 60, 8, 1., side=.9)
-    P.put("LeaningTrunk", lx, ly, G(lx, ly)-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
+    P.put("LeaningTrunk", lx, ly, G(lx, ly)-LUMP-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
     # the nest
     nx, ny = 18.5, 13.5
     M = mesh.Mesh()

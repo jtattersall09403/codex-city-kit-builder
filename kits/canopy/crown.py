@@ -33,6 +33,16 @@ def boughs(t, rows, fork=2, thick=.26, seed=3, sides=8, droop=.0):
             ends.append((Q[-1], unit(Q[-1]-Q[-2])))
             ends.append((Q[3], unit(Q[4]-Q[3])))
         ends.append((P[8], unit(P[9]-P[8])))
+    if t.top == "bough":          # its leader goes on up into the leaves and forks: no trunk ends in a point over its own crown
+        c = t.axis(t.h)+(0, 0, .55*t.r)
+        w = float(t.rad(0., t.h))
+        for i in range(3):
+            a = i*2.1+g.uniform(-.4, .4)
+            e = np.array([math.cos(a), math.sin(a), 0])
+            l = g.uniform(2.6, 3.8)
+            P = spline([c-(0, 0, 1.2), c+e*w*.25+(0, 0, .4), c+e*l*.35+(0, 0, l*.50), c+e*l*.75+(0, 0, l*.85)], 8)
+            tube(M, P, [w*.62, w*.46, w*.26, w*.12], sides, t.mat, t.tint*.88, tip=True)
+            ends += [(P[-1], unit(P[-1]-P[-2])), (P[4], unit(P[5]-P[4]))]
     return ends
 
 

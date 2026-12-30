@@ -195,6 +195,17 @@ def nest(r=5.2, deep=1.6, n=230, seed=1, hole=True):
         e = unit(d+o*g.uniform(-.35, .5)+(0, 0, g.uniform(-.25, .35)))
         rr = g.uniform(.028, .085)
         tube(M, [p-e*l/2-o*l*l*.02, p+o*.06, p+e*l/2-o*l*l*.02+(0, 0, g.uniform(-.1, .2))], [rr, rr*.9, rr*.3], 4, STRAND, rk.DEAD*g.uniform(.55, 1.1))
+    for i in range(7):          # the logs it was begun on, laid across what carries it
+        q_ = (i-3)*r*.27
+        h = math.sqrt(max(.1, (r*1.06)**2-q_**2))
+        e, o = (np.array([.8, .6, 0]), np.array([-.6, .8, 0])) if i % 2 else (np.array([-.5, .87, 0]), np.array([.87, .5, 0]))
+        tube(M, spline([o*q_-e*h+(0, 0, -deep*1.18), o*q_+(0, 0, -deep*1.34), o*q_+e*h+(0, 0, -deep*1.12)], 7), [.10, .15, .08], 7, STRAND, rk.DEAD*g.uniform(.6, .9))
+    for i in range(90):          # and what hangs out of its under side
+        b, q_ = g.uniform(0, 6.28), r*math.sqrt(g.random())*.98
+        p, a_ = np.array([q_*math.cos(b), q_*math.sin(b), -deep*np.interp(q_/r, [0, .9, 1], [1.24, 1.1, .8])]), g.uniform(0, 6.28)
+        e = unit(np.array([math.cos(a_), math.sin(a_), g.uniform(-.45, .1)]))*g.uniform(.5, 1.5)
+        rr = g.uniform(.018, .05)
+        tube(M, [p-e*.5, p+(0, 0, -.05), p+e*.5], [rr, rr, rr*.3], 4, STRAND, rk.DEAD*g.uniform(.45, .95))
     for i in range(16):
         b = np.array([i, i+1])*2*math.pi/16
         M.hull(np.array([(r*c*math.cos(t), r*c*math.sin(t), v) for t in b for c, v in ((.80, -deep*.3), (1.0, 0), (1.0, -deep*.7), (.6, -deep*1.1))]))

@@ -42,7 +42,7 @@ CELL = leaf.cells(LEAVES)
 
 LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, spec=.36, solid="wood"), HEART: dict(gloss=30, spec=.28, solid="wood"),
          MUD: dict(gloss=46, spec=.38, solid="dirt"), MOSS: dict(gloss=12, spec=.12, cutout=True, solid="dirt"), LEAF: dict(gloss=16, spec=.15, cutout=True, two=True, solid="dirt"),
-         AMBER: dict(gloss=90, spec=.7, glow=.42, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
+         AMBER: dict(gloss=90, spec=.7, glow=.24, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
          WICK: dict(gloss=20, spec=.22, solid="wood"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
          "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=22, spec=.16, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood")}

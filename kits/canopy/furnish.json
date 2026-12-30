@@ -184,12 +184,12 @@
       },
       "goods": "kitchen",
       "items": [
-       "@kitchen:2",
-       "@food:3",
-       "@drink"
+       "@kitchen:3",
+       "@food:6",
+       "@drink:2"
       ],
       "why": "a bowl, a ladle and what the river gave today",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who"
      }
     ],
@@ -287,11 +287,11 @@
       },
       "goods": "tools",
       "items": [
-       "@weave:4",
+       "@weave:5",
        "dye"
       ],
       "why": "dye pots, cut cane and a blade",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who",
       "wide": 1.2
      }
@@ -378,11 +378,11 @@
       },
       "goods": "for sale",
       "items": [
-       "@hunter:2",
+       "@hunter:4",
        "coin"
       ],
       "why": "two pelts and the coins for them",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who"
      }
     ]

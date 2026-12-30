@@ -38,7 +38,7 @@ An inn has 3 fires, 30 candle fixtures, 6 plain lights and 1 or 2 that cast shad
 | `at` | The middle of the bed, on its surface: not the middle of the flame. For a candle, the wick |
 | `width` | Metres across the bed, inside the rim. It sets the size of the flame. The check gives the widths Skyrim uses for each kind |
 | `light` | `true`. Or `false` with `why`: six lights already reach the spot, or a neighbour lights it |
-| `light_at` | Only where the light must stand somewhere else, such as before the mouth of a recess |
+| `light_at` | Only where the light must stand somewhere else, such as before the mouth of a recess, or a hand's breadth under a hanging lamp whose own bottom would throw a disc of shade on the floor |
 | `shadow` | `true` for the hearth of a room. Four at most to a spot |
 | `own_logs` | `true` where your model has logs |
 | `out` | A torch only: `[x, y]`, the way it stands out from its wall |

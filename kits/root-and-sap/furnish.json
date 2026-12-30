@@ -117,12 +117,12 @@
       },
       "goods": "kitchen",
       "items": [
-       "@kitchen:2",
-       "@food:3",
-       "@drink"
+       "@kitchen:3",
+       "@food:6",
+       "@drink:2"
       ],
       "why": "a bowl, a ladle and what the river gave today",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who"
      }
     ],
@@ -239,10 +239,10 @@
       },
       "goods": "tools",
       "items": [
-       "@hunter:3"
+       "@hunter:4"
       ],
       "why": "a knife, feathers and strips of leather, each on its own peg",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who",
       "wide": 1.0
      }
@@ -283,10 +283,10 @@
       },
       "goods": "tools",
       "items": [
-       "@bow:4"
+       "@bow:7"
       ],
       "why": "feathers, a blade and resin among the shavings",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who"
      },
      {
@@ -326,8 +326,9 @@
       },
       "goods": "for sale",
       "items": [
-       "@hunter:4",
-       "@sap:2"
+       "@hunter:7",
+       "@sap:4",
+       "@small:2"
       ],
       "why": "hides, feathers and amber, priced by a knot in a cord",
       "amount": "full",
@@ -358,10 +359,10 @@
       },
       "goods": "clothes",
       "items": [
-       "@wear:2"
+       "@wear:3"
       ],
       "why": "a cloak that still smells of smoke",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who",
       "wide": 0.8
      }
@@ -391,10 +392,10 @@
       },
       "goods": "offerings",
       "items": [
-       "@egg:4"
+       "@egg:6"
       ],
       "why": "a bowl of warm water, a flute and a turtle doll for the unhatched",
-      "amount": "some",
+      "amount": "full",
       "owner": "$who"
      }
     ],
@@ -419,7 +420,7 @@
       },
       "goods": "stores",
       "items": [
-       "@sap:4",
+       "@sap:6",
        "beaker"
       ],
       "why": "amber, resin and beakers, the oldest at the back",

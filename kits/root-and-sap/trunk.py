@@ -159,7 +159,7 @@ class Trunk:
         elif s.top == "bough":          # drawn in to a blunt leader that the last boughs hide
             P1 = s.point(A, top)
             c = s.axis(s.h)
-            Q1, Q2 = c+(P1-c)*.55+(0, 0, .5*s.r), c+(P1-c)*.12+(0, 0, 1.1*s.r)
+            Q1, Q2 = c+(P1-c)*.66+(0, 0, .35*s.r), c+(P1-c)*.16+(0, 0, .55*s.r)
             for X, Y in ((P1, Q1), (Q1, Q2)):
                 loft(M, s.mat, X, Y, .85*s.tint, n=len(A), look=("to", c-(0, 0, 4.*s.r)))
                 P9, U9, C9, N9 = M.parts[s.mat][-1]
@@ -214,6 +214,7 @@ class Trunk:
             half = F[:10] if ((F[0]-cen) @ t)*k > 0 else F[::-1][:10]
             over = half[-1]-t*k*(.32*w)+(0, 0, fr*.9)
             path = [half[0]+t*k*fr*1.1+c*fr*.5-(0, 0, .35 if kind != "window" else .10)]+[p+t*k*fr*.62*(1-i/10)+np.array([0, 0, fr*.62*i/10])+c*(.02+.03*math.sin(i*1.7+k)) for i, p in enumerate(half[1::2])]+[over+c*(.05+.05*(k > 0)), over-t*k*w*.42-(0, 0, fr*.2 if kind != "window" else .02)-c*.02, over-t*k*w*.62-(0, 0, .02 if kind == "window" else fr*3.)-c*fr*.9]
+            path[-1] = path[-1]-c*.30          # its end goes into the bark
             tube(M, spline(path, 15 if kind != "window" else 10), [fr*1.35, fr*1.02, fr*.95, fr*.8, fr*.45], 7 if kind != "window" else 5, STRAND, s.tint*(.78+.12*g.random()), tip=False)
 
     def torn(s, A, top):
@@ -301,6 +302,36 @@ def porthole(M, at, out, r=.32, light=True, seed=1, tint=rk.LIVE, mat=STRAND):
     M.poly(HIDE if light else HEART, Q, np.stack([(Q-at) @ s*.8+.5+g.random(), (Q-at) @ u*.8+g.random()], -1), 1. if light else .1)
     for q in (-.3, .35):
         rk.wand(M, [at+s*r*q+u*r*.93+o*.06, at+s*r*q-u*r*.93+o*.06], .014, row="cane", sides=4, col=.6)
+
+
+def plates(M, P, r, n=26, seed=1, tint=rk.LIVE, keep=None, size=1.):
+    """Plates of bark that still cling to a dead trunk lying along P, r thick: each curved to it, thick at its edge, its lower end lifting."""
+    g = rk.rng(seed)
+    P, r = np.asarray(P, float), np.broadcast_to(r, len(P))
+    for i in range(n):
+        k = int(g.integers(1, len(P)-1))
+        f = unit(P[k]-P[k-1])
+        s = unit(np.cross(f, (0, 0, 1.)))
+        u = np.cross(s, f)
+        b, w, l = g.uniform(-1.9, 1.9), g.uniform(.16, .40)*size, g.uniform(.6, 1.7)*size
+        c = P[k-1]+(P[k]-P[k-1])*g.random()
+        if keep and not keep(c+(s*math.sin(b)+u*math.cos(b))*r[k]):
+            continue
+        q, t = np.linspace(-1, 1, 6), np.linspace(-1, 1, 7)
+        e = 1-.18*np.abs(np.sin(t*4+i))-.35*np.abs(t)**3
+        B = b+(w/r[k])*q[None]*e[:, None]*1.6
+        h = r[k]*1.0+.035+.05*(t[:, None]*g.choice([-1, 1])).clip(0, 1)**2*2.2+.012*np.sin(q*7+i)[None]
+        d = s*np.sin(B)[..., None]+u*np.cos(B)[..., None]
+        X = c+f*(t*l/2)[:, None, None]*(1-.12*np.abs(q))[None, :, None]+d*h[..., None]
+        o = g.random(2)
+        U = np.stack([np.broadcast_to((t*l/2)[:, None], (7, 6)), B*r[k]], -1)/2.4+o
+        col = tint*g.uniform(.50, .74)
+        sheet(M, STRAND, X, U, d, col)
+        R = np.concatenate([X[0], X[1:, -1], X[-1, ::-1][1:], X[::-1, 0][1:]])
+        D = np.concatenate([d[0], d[1:, -1], d[-1, ::-1][1:], d[::-1, 0][1:]])
+        v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]
+        E = np.stack([R, R-D*.075])
+        sheet(M, STRAND, E, np.stack([np.stack([v, v]), np.stack([0*v, 0*v+.07])], -1)/2.4, unit(np.broadcast_to(R-X[3, 2:4].mean(0), E.shape)), col*.55)
 
 
 def lay(M, at, turn, tilt=0., roll=0.):

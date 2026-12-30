@@ -162,6 +162,10 @@ A great room is full where people are and bare between. Put the pieces at its wa
 
 ## A piece you make
 
+A built shelf, bench or bunk gives a reserve: its `position` is on the floor under it and its height is `extent[2]`. With the height in `position` the goods float.
+
+What you hang on a wall (strings, bunches, creepers) goes into a mesh of its own while the room is checked and is joined to the shell after, as `Room.deco` does in `cities/show-root-canopy/rooms.py`: joined before, the check finds no flat wall behind a peg rail.
+
 A piece of furniture is seen from an arm's length, longer than any wall. It gets the same care as the building.
 
 1. **Look for a held piece first.** Search the table by word, culture and width. Ask on your pull request for a held piece you know of. Write in `made` which ones were tried and what was plainly wrong with them.

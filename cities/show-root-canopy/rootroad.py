@@ -99,7 +99,7 @@ def outside():
     for i, (x, y, k) in enumerate(((11.0, -2.4, 0), (11.55, -2.0, 1), (10.4, -2.7, 1), (2.9, -3.2, 0), (3.5, -3.5, 1), (13.2, 3.9, 0))):
         P.put(f"SapJar{k}", x, y, None, i*1.1, "a jar for sap", J[k] if f"SapJar{k}" not in P.P else None)
     P.put("Trough", .6, -5.0, None, .5, "a trough under the head of the root, half full", trough())
-    P.put("Jetty", 5.2, -9.4, 0, -S, "the gatherers' landing", works.jetty([(0, 0), (6., 0)], 2., rk.WOOD, rk.FIBRE, z=.7, start=True, seed=7))
+    P.put("Jetty", 5.2, -6.7, 0, -S, "the gatherers' landing", works.jetty([(0, 0), (6., 0)], 2., rk.WOOD, rk.FIBRE, z=.7, start=True, seed=7))
     P.put("Boat", 8.0, -14.6, -.1, 1.3, "a gatherers' boat", works.boat(4.6, 1.25, .48, rk.WOOD, "lapped", rk.FIBRE, seed=6))
     for i in range(5):
         x, y = 15.5+i*1.15, -3.4+.6*math.sin(i*2)
