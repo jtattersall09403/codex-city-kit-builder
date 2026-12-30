@@ -129,13 +129,14 @@ def hut(id, h, slot, key, title, about, high):
     r.zone("A", (-2.05, -2.05, 0), (2.05, 2.05, 2.9))
     r.windows(h, light=(.80, .90, 1.), strength=.8)
     r.built("fire", "hearth", "CoalsHut", lambda: gear.hearth(.9, .8, SPIKE, seed=3, spit=False, kind="coals"), (0, .25, 0), 0, (.95, .85, .5), use="warm")
-    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
+    r.built("bed-1", "berth", "Sling"+n, lambda: gear.slingbed(2.05, .85, who, "sack" if high else "scale", col=(.80, .74, .66) if high else (.95, .90, .84)), (1.75, .35, 0), -math.pi/2, (2.1, .9, .5))
     if high:
         r.built("bed-2", "berth", "Sling"+n, None, (-1.75, .35, 0), math.pi/2, (2.1, .9, .5))
         r.built("watch-seat", "seat", "SeatBlack", lambda: gear.seat(kind="vertebra", who=SPIKE), (-1.0, -1.1, 0), 0, (.5, .5, .44))
     else:
         r.built("table", "top", "TableHut", lambda: gear.table(1.2, .65, .70, SPIKE, "bone"), (-1.45, .55, 0), math.pi/2, (1.2, .65, .70))
-        r.built("seat-1", "seat", "SeatBlack", lambda: gear.seat(kind="vertebra", who=SPIKE), (-1.2, -.75, 0), 0, (.5, .5, .44))
+        r.built("seat-1", "seat", "SeatJoint", lambda: gear.seat(d=.36, high=.40, who=NAGA, seed=2), (-.92, -.42, 0), 0, (.5, .5, .44))
+        r.built("seat-2", "seat", "SeatJoint", None, (.86, 1.28, 0), 1.1, (.5, .5, .44))
     r.built("rail", "wall", "RailBlack", lambda: gear.spearrail(1.3, SPIKE, 5), (.0, 2.42, 0), 0, (1.3, .3, 1.7))
     r.reserve("nook-1", "store", (1.15, 1.75, 0), 2.4, (.5, .5, 1.))
     r.reserve("nook-2", "store", (-1.15, 1.70, 0), -2.4, (.8, .62, 1.))
@@ -145,7 +146,7 @@ def hut(id, h, slot, key, title, about, high):
     r.held("offcuts", "small wide basket", "store", dict(fills="nook-4"), "feathers, one for each storm they have lived through")
     if not high:
         r.held("sorter", "deep basket", "store", dict(fills="nook-3"), "gloves, sorted by the hand")
-        r.goods("work", dict(on="table"), "for sale", ["resin", "wamasu scales", "gwar hide", "saxhleel bone flute"], "rubber sap, scales to be sewn and a hide", amount="some")
+        r.goods("work", dict(on="table"), "for sale", ["resin", "gwar hide", "saxhleel bone flute", "leather strips", "swamp rat hide", "ripper eel scales", "leather"], "rubber sap, scales to be sewn, hides and strips", amount="full")
     else:
         r.held("box", "small chest", "container", dict(fills="nook-2"), "what the guards share", contents="stores", owner="the Hutan-Tzel")
     r.goods("food", A("rail", "left", .5) if False else W("s", .10), "household", ["bowl", "snail meat cooked", "claw"], "a bowl of snails and a claw with a hole in it", wide=.5)
@@ -477,12 +478,11 @@ def RoofHouse():
     r.built("burner", "hearth", "StoveRoof", lambda: hang.stove(.85, .58, .70, 3.1, (0, -.15), 3), (1.86, -1.86, 0), -math.pi/2, (.85, .58, .75), use="cook")
     r.held("jar", "tall jar", "store", W("w", .06), "sweet water, carried up")
     r.held("lamp", "hanging lantern", "light", O(.42, .45), "it is seen from the bar")
-    r.held("rug", "round rug", "dressing", dict(middle="zone:A", faces="s"), "the floor is cold over brick")
     r.goods("breakfast", dict(on="table"), "kitchen", ["dish", "red snapper meat cooked", "beaker", "food gourd"], "snapper, a gourd and one beaker")
-    r.goods("votive", W("w", .84), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.5)
+    r.goods("votive", W("w", .27), "household", ["bowl", "shell", "doll turtle"], "a votive bowl with a shell in it, and a doll", wide=.5)
     r.free("roof-s", "zone:A", "the door and her other window", wall="s")
     r.free("roof-w", "zone:A", "two windows' worth of harbour", wall="w")
-    r.view("door", (-1.7, .2, 1.7), (1.7, -.4, .9), 13)
+    r.view("door", (-1.75, -2.0, 1.7), (.7, 1.2, .8), 13)
     r.view("back", (1.9, 1.9, 1.7), (-1.6, -1.5, .9), 14)
     return r
 
