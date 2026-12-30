@@ -176,7 +176,7 @@ class Cell:
             b = -(.5-.30*n)*s.L if False else None
             a0 = (k-.5)*E8
             d, t = np.array([math.cos(a0+.13*n*E8), math.sin(a0+.13*n*E8), 0]), None
-            s.box(d*(s.ri+s.a)/2*1.02+(0, 0, z-.20), (s.a-s.ri, .24*n*E8*s.a*.8, .40), a0+.13*n*E8)
+            s.box(d*(s.ri+s.a)/2*1.02+(0, 0, z-.20), (s.a-s.ri, .24*n*E8*s.a*.62, .40), a0+.13*n*E8)
             q = np.linspace(a0+.30*n*E8, a0+n*E8, 9)
             R = np.stack([(s.ri-.06)*np.cos(q), (s.ri-.06)*np.sin(q), 0*q+z], 1)
             decks.rail(M, R[:-1], .95, 1.3, seed=l)

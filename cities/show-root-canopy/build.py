@@ -139,7 +139,7 @@ def main(a):
             i = f"show-root-canopy/{q['room']}"
             f = -(q["angle"]-math.pi/2)          # the way one looks who comes out, clockwise from north
             doors.append(dict(id=i, slot=q["room"], building=d["scene"], kind=q["kind"], key=PRE+"Leaf" if q["leaf"] else None, pos=w(q["at"]), turn=round(f, 4), middle=w(q["at"]), arrival=w(q["arrival"]), facing=round(f, 4), leaf=q["leaf"], clear=[q["w"], q["h"]], what=q["what"], partner=f"{i}/door"))
-        fires += [dict(q, at=w(q["at"])) for q in d["fires"]]
+        fires += [dict(q, at=w(q["at"]), **({"light_at": w(q["light_at"])} if "light_at" in q else {})) for q in d["fires"]]
         lights += [dict(q, at=w(q["at"]), radius=q["radius"]*U, id=f"{d['scene']}-{q['id']}") for q in d["lights"]]
         held += [dict(q, at=w(q["at"]), turn=-q["turn"]) for q in d["held"]]
         hist += [dict(id=f"{d['scene']}/hist", role="hist", pos=w(q["at"]), at=w(q["at"]), turn=0, radius=round(q["r"]*U), height=round(q["high"]*U), what=q["what"]) for q in d["hist"]]
@@ -150,11 +150,18 @@ def main(a):
                 if k not in ("Leaf", "Lamp"):
                     big.add(k)
         plants += green(n, d, w)
+    lit = []          # outdoors no lit lamp stands nearer another than 8.4 m: where two would, the fire keeps its light and the lamp only glows
+    for q in sorted(fires, key=lambda q: q["kind"] != "cook"):
+        if q["light"] and any(math.dist(q["at"], r["at"]) < 8.5*U for r in lit):
+            q["light"], q["why"] = False, "a fire or a lamp nearer than 8.4 metres lights this spot"
+            q.pop("light_at", None)
+        elif q["light"]:
+            lit.append(q)
     D.mkdir(exist_ok=True)
     J = lambda f, v: (D/f).write_text(json.dumps(v, indent=1)+"\n")
     (D/"refs.jsonl").write_text("".join(json.dumps(r)+"\n" for r in refs))
     J("interactions.json", doors), J("fires.json", fires), J("lights.json", lights), J("held.json", held), J("reservations.json", hist), J("plants.json", plants), J("spaces.json", dict(spaces=spaces)), J("counts.json", dict(anchor=[0, 0], placements=len(refs), doors=len(doors), rooms=sum(len(d["rooms"]) for d in W.values())))
-    xs, ys = np.arange(-60, 300.1, 2.), np.arange(-270, 270.1, 2.)          # one ground for all of it: the scenes' own, and open water between
+    xs, ys = np.arange(-60, 280.1, 1.), np.arange(-262, 272.1, 1.)          # one ground for all of it: the scenes' own, and open water between
     G = np.full((len(ys), len(xs)), -1.5)
     X, Y = np.meshgrid(xs, ys)
     import importlib

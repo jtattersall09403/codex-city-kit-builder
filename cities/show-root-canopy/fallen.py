@@ -58,9 +58,12 @@ def outside():
         for side in (-1, 1):
             c = f*k-np.array([0, 0, 1.45-.04*k])+np.array([-f[1], f[0], 0])*side*.55
             b = np.array([c[0]+side*(-f[1])*(1.2+.1*k)+.3*i, c[1]+side*f[0]*(1.2+.1*k), 0])
-            b[2] = G(lx+b[0], ly+b[1])-G(lx, ly)-.3
+            b[2] = G(lx+b[0], ly+b[1])-G(lx, ly)+1.5
             decks.prop(M, b, c, .12, old=(i+side) % 3 == 0, seed=i*2+side)
-    P.put("LeaningTree", lx, ly, G(lx, ly)+.3, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
+    h = roots.disc(2.6, 12, rk.LIVE, 26)
+    q, _ = trunk.lay(mesh.Mesh().add(tilt_up(h)), (0, 0, 0), math.pi*.76, .62)
+    M.add(q, tuple(f*1.2))
+    P.put("LeaningTree", lx, ly, G(lx, ly)-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
     # the nest
     nx, ny = 18.5, 13.5
     M = mesh.Mesh()
@@ -86,6 +89,16 @@ def outside():
     far(P, ((-26, 12, .2), (29, 0, 1.3), (3, 22, 2.8), (-9, 21, 4), (-28, -14, .8), (27, -17, 2.0)))
     P.start = (1.4, -7.4, .5, 355)
     return P
+
+
+def tilt_up(m):
+    """A root plate, made with its trunk along +x, turned so that the trunk goes along +z."""
+    out = mesh.Mesh()
+    R = np.array([[0, 0, -1.], [0, 1., 0], [1., 0, 0]])
+    for k, rows in m.parts.items():
+        for P, V, C, N in rows:
+            out._put(k, P @ R.T, V, C, N @ R.T)
+    return out
 
 
 def ramp_solid(M, turn, tilt, L):

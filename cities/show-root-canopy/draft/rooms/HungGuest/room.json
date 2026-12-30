@@ -162,13 +162,13 @@
    "position": [
     2.118,
     0.0,
-    1.05,
+    0.0,
     -4.7124
    ],
    "extent": [
     1.1,
     0.3,
-    0.45
+    1.05
    ],
    "built": true
   },
@@ -230,6 +230,11 @@
     0.0,
     2.3
    ],
+   "light_at": [
+    0.0,
+    0.0,
+    1.88
+   ],
    "width": 0.1,
    "light": true,
    "shadow": false,
@@ -239,7 +244,7 @@
  "lights": [
   {
    "id": "hide",
-   "kind": "daylight",
+   "kind": "glow",
    "at": [
     0.0,
     0.6,
@@ -251,7 +256,7 @@
     0.72,
     0.4
    ],
-   "strength": 0.4,
+   "strength": 0.9,
    "shadow": false,
    "why": "the evening through scraped hide"
   }

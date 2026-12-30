@@ -200,10 +200,11 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         R = ring((out*math.cos(w), out*math.sin(w), z+dz), w)
         if np.linalg.norm(L[0]-R[0]) > np.linalg.norm(L[0]-R[-1]):
             L = L[::-1]
-        loft(M, STRAND, L, R, .52*state, n=27, look=("to", np.array([(out*.9)*math.cos(w), (out*.9)*math.sin(w), z+dz+1.4])))
+        loft(M, STRAND, L, R, .52*state, n=53, look=("to", np.array([(out*.9)*math.cos(w), (out*.9)*math.sin(w), z+dz+1.4])))
         F = np.array([L[0]*(1, 1, 0)+(0, 0, z+dz), L[-1]*(1, 1, 0)+(0, 0, z+dz)])
-        F = F*np.array([.94, .94, 1.])
-        loft(M, floor, F, R[[0, -1]], .7, n=3, look=np.array([0, 0, 1.]))
+        F = F*np.array([.985, .985, 1.])-(0, 0, .002)
+        s0 = np.array([-math.sin(w), math.cos(w), 0])*.22*(1 if (R[0]-R[-1]) @ np.array([-math.sin(w), math.cos(w), 0]) > 0 else -1)
+        loft(M, floor, F+np.array([s0, -s0]), R[[0, -1]]+np.array([s0, -s0]), .7, n=3, look=np.array([0, 0, 1.]))
         c, s_ = np.array([math.cos(w), math.sin(w), 0]), np.array([-math.sin(w), math.cos(w), 0])
         M.hull(np.array([c*x+s_*y*END[0]+(0, 0, z+dz+h) for x in (r*.85, out) for y in (-1, 1) for h in (0, -.4)]))
         for y in (-1, 1):
@@ -216,8 +217,9 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
     flip = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*NN.sum(1)).sum(1) < 0
     t[flip] = t[flip][:, ::-1]
     M.tris(STRAND, P.reshape(-1, 3)[t], UV.reshape(-1, 2)[t], col.reshape(-1, 3)[t].clip(0, 1), N.reshape(-1, 3)[t])
-    Q = np.linspace(0, 1, 6)          # the floor, up at its edge
-    G = np.stack([Q[:, None]*P[0, :, 0], Q[:, None]*P[0, :, 1], np.broadcast_to(z+.05*np.clip((Q-.8)/.2, 0, 1)[:, None], (6, len(A)))], -1)
+    lip = np.array([0. if any(abs((x-w+math.pi) % (2*math.pi)-math.pi) < (END[0]+.5)/r for w, _ in W) else 1. for x in A])
+    Q = np.linspace(0, 1, 6)          # the floor, up at its edge but where a way goes out
+    G = np.stack([Q[:, None]*P[0, :, 0], Q[:, None]*P[0, :, 1], z+.05*np.clip((Q-.8)/.2, 0, 1)[:, None]*lip[None]], -1)
     G[..., 2] += .018*np.sin(G[..., 0]*2.7)*np.sin(G[..., 1]*2.2)
     sheet(M, floor, G, G[..., :2]/2.4, np.broadcast_to((0, 0, 1.), G.shape), np.repeat(np.interp(Q, [.6, 1], [1, .55])[:, None, None]*np.ones((1, len(A), 1)), 3, -1))
     near = lambda x: min((abs((x-w+math.pi) % (2*math.pi)-math.pi) for w, _ in W), default=9.)
@@ -230,7 +232,7 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         if min(near(x) for x in aa[:7]) < (END[0]+.25)/r:
             vv = .52+t_*.40
         p = skin(aa, vv)+inward(aa, vv)*rr*.3
-        p[0] -= (0, 0, .15)
+        p[0] = p[0]-(0, 0, .15) if vv[0] < .1 else skin(aa[0], vv[0], -rr*1.6)
         p[-1] = skin(aa[-1], vv[-1], -rr*1.5)
         tube(M, p, [rr*1.3, rr, rr*.8, rr*.4], 6, STRAND, state*g.uniform(.66, 1.1), tip=False)
     for i in range(hair):

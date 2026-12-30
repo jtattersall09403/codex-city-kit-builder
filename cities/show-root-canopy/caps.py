@@ -26,8 +26,8 @@ def ground(x, y):
 def outside():
     P = Place("three-caps", (220, 220), ground)
     g = P.g
-    t = fungus.stem(3.9, 14.5, 6, taper=.36, curve=0., clear=(-S,), flare=1.2, foot=2.0)
-    d0 = t.gap(-S, .72, w=1.4, h=2.25)
+    t = fungus.stem(3.9, 14.5, 6, taper=.36, curve=0., clear=(-2.75,), flare=1.2, foot=2.0)
+    d0 = t.gap(-2.75, .72, w=1.4, h=2.25)
     d1 = t.door(-.35, UP, w=1.32, h=2.26)
     for l, W in WIN.items():
         for k in W:
@@ -38,7 +38,7 @@ def outside():
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")
-    w, a = decks.winder(t, .75, UP, -2.35, 1, 1.35, "shelf", seed=3, rails=False, shelf=fungus.shelf)
+    w, a = decks.winder(t, .75, UP, -1.92, 1, 1.35, "shelf", seed=3, rails=False, shelf=fungus.shelf)
     P.put("ShelfStair", 0, 0, 0, 0, "shelf fungus grown into a stair", w)
     M = mesh.Mesh()
     fungus.shelf(M, t.point(-.35, UP, -.15), -.35, 2.3, 3.6, 5, thick=.30)
@@ -54,11 +54,11 @@ def outside():
             fungus.shelf(q.M, q.point(b, z, -.12), b, 1.0, 1.5, seed+i, lit=i % 2 == 0, thick=.2)
         P.put(key, x, y, None, 0, "a lesser cap", q.M, True)
     M = mesh.Mesh()
-    spots = [(3.6, -4.2, .8), (-4.2, -2.6, .7), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6), (-1.8, -5.0, .5)]
+    spots = [(3.6, -4.2, .8), (-5.9, .2, .5), (6.6, 1.0, .9), (-6.0, 2.4, .8), (8.6, 2.6, .7), (-7.4, 9.6, .8), (12.8, 3.4, .6), (4.5, -9.4, .6), (-1.8, -5.0, .5)]
     fungus.bed(M, [(x, y, float(g(x, y))-.01, w_) for x, y, w_ in spots], 4, 1.6, 7)
     P.put("Glowbeds", 0, 0, 0, 0, "caps planted for lamps, that have spread", M)
     for i, (x, y, w_) in enumerate(spots[:7]):
-        P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=4., colour=[.45, .85, .72], strength=.55, why="the caps give a light of their own"))
+        P.lights.append(dict(id=f"bed{i}", at=(x, y, float(g(x, y))+.5), radius=4., colour=[.62, .90, .82], strength=.40, why="the caps give a light of their own"))
     M = mesh.Mesh()          # a fallen cap in rounds on the shore, where the giants have been
     q = fungus.stem(.75, 5.0, 31, curve=.3, top="flat")
     q.build(solid=False)

@@ -21,7 +21,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   -246.2,
+   -366.0,
+   392.7
+  ]
  },
  {
   "id": "crown-village-lamp1",
@@ -32,8 +37,9 @@
    422.1
   ],
   "width": 0.1,
-  "light": true,
-  "shadow": false
+  "light": false,
+  "shadow": false,
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
   "id": "crown-village-lamp2",
@@ -45,7 +51,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   844.8,
+   92.0,
+   417.2
+  ]
  },
  {
   "id": "crown-village-lamp3",
@@ -57,7 +68,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   -1038.3,
+   365.3,
+   515.2
+  ]
  },
  {
   "id": "crown-village-lamp4",
@@ -68,8 +84,9 @@
    159.6
   ],
   "width": 0.1,
-  "light": true,
-  "shadow": false
+  "light": false,
+  "shadow": false,
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
   "id": "crown-village-far0",
@@ -81,7 +98,12 @@
   ],
   "width": 0.12,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   -504.0,
+   924.0,
+   614.6
+  ]
  },
  {
   "id": "crown-village-far1",
@@ -93,7 +115,12 @@
   ],
   "width": 0.12,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   1351.0,
+   602.0,
+   572.6
+  ]
  },
  {
   "id": "crown-village-far2",
@@ -105,7 +132,12 @@
   ],
   "width": 0.12,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   672.0,
+   651.0,
+   642.6
+  ]
  },
  {
   "id": "tapped-root-yard",
@@ -129,7 +161,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   15523.8,
+   216.0,
+   119.7
+  ]
  },
  {
   "id": "tapped-root-lamp1",
@@ -141,7 +178,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   14814.2,
+   -157.8,
+   130.2
+  ]
  },
  {
   "id": "tapped-root-lamp2",
@@ -153,7 +195,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   16350.8,
+   68.0,
+   137.2
+  ]
  },
  {
   "id": "egg-bank-camp",
@@ -177,7 +224,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   -510.9,
+   14740.1,
+   158.2
+  ]
  },
  {
   "id": "egg-bank-lamp1",
@@ -188,8 +240,9 @@
    145.6
   ],
   "width": 0.1,
-  "light": true,
-  "shadow": false
+  "light": false,
+  "shadow": false,
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
   "id": "egg-bank-lamp2",
@@ -201,7 +254,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   -916.9,
+   15916.1,
+   172.2
+  ]
  },
  {
   "id": "egg-bank-lamp3",
@@ -213,7 +271,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   703.3,
+   14711.5,
+   116.2
+  ]
  },
  {
   "id": "three-caps-lamp0",
@@ -225,7 +288,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   15166.3,
+   14985.0,
+   130.2
+  ]
  },
  {
   "id": "three-caps-lamp1",
@@ -236,8 +304,9 @@
    380.1
   ],
   "width": 0.1,
-  "light": true,
-  "shadow": false
+  "light": false,
+  "shadow": false,
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
   "id": "fallen-tree-lamp0",
@@ -249,7 +318,12 @@
   ],
   "width": 0.1,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "light_at": [
+   7830.3,
+   -14936.0,
+   151.2
+  ]
  },
  {
   "id": "fallen-tree-lamp1",
@@ -260,8 +334,9 @@
    299.6
   ],
   "width": 0.1,
-  "light": true,
-  "shadow": false
+  "light": false,
+  "shadow": false,
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
   "id": "fallen-tree-lamp2",
@@ -272,7 +347,8 @@
    201.6
   ],
   "width": 0.1,
-  "light": true,
-  "shadow": false
+  "light": false,
+  "shadow": false,
+  "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  }
 ]

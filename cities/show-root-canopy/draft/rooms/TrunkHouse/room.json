@@ -313,13 +313,13 @@
    "position": [
     -2.56,
     2.56,
-    1.22,
+    0.0,
     -2.3562
    ],
    "extent": [
     1.5,
     0.36,
-    0.45
+    1.22
    ],
    "built": true
   },
@@ -345,13 +345,13 @@
    "position": [
     -0.55,
     0.25,
-    0.78,
+    0.0,
     0.0
    ],
    "extent": [
     0.8435999999999999,
     0.8435999999999999,
-    0.5
+    0.78
    ],
    "built": true
   },
@@ -393,13 +393,13 @@
    "position": [
     -2.567,
     -2.567,
-    4.42,
+    3.2,
     -0.7854
    ],
    "extent": [
     1.5,
     0.34,
-    0.45
+    1.22
    ],
    "built": true
   },
@@ -514,6 +514,118 @@
     1.2
    ],
    "built": false
+  },
+  {
+   "id": "high-ledge",
+   "role": "top",
+   "position": [
+    -2.581,
+    2.581,
+    0.0,
+    -2.3562
+   ],
+   "extent": [
+    1.6,
+    0.3,
+    1.95
+   ],
+   "built": true
+  },
+  {
+   "id": "top-ledge",
+   "role": "top",
+   "position": [
+    0.0,
+    3.65,
+    6.4,
+    -3.1416
+   ],
+   "extent": [
+    1.7,
+    0.3,
+    1.55
+   ],
+   "built": true
+  },
+  {
+   "id": "tails-spot",
+   "role": "store",
+   "position": [
+    -3.157,
+    -1.531,
+    3.2,
+    5.4978
+   ],
+   "extent": [
+    0.9,
+    0.85,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "wood-spot",
+   "role": "store",
+   "position": [
+    -1.549,
+    3.458,
+    3.2,
+    3.927
+   ],
+   "extent": [
+    0.5,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "brew-spot",
+   "role": "store",
+   "position": [
+    -3.263,
+    1.637,
+    0.0,
+    3.927
+   ],
+   "extent": [
+    0.55,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "jug-spot",
+   "role": "store",
+   "position": [
+    -2.963,
+    2.044,
+    0.0,
+    3.927
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-spot",
+   "role": "store",
+   "position": [
+    -3.422,
+    1.513,
+    6.4,
+    3.927
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.2
+   ],
+   "built": false
   }
  ],
  "fires": [
@@ -524,6 +636,11 @@
     -0.5,
     0.3,
     2.1
+   ],
+   "light_at": [
+    -0.5,
+    0.3,
+    1.68
    ],
    "width": 0.1,
    "light": true,
@@ -538,6 +655,11 @@
     -0.2,
     5.3
    ],
+   "light_at": [
+    -1.2,
+    -0.2,
+    4.88
+   ],
    "width": 0.1,
    "light": true,
    "shadow": false,
@@ -551,6 +673,11 @@
     0.0,
     8.93
    ],
+   "light_at": [
+    -0.4,
+    0.0,
+    8.51
+   ],
    "width": 0.1,
    "light": true,
    "shadow": false,
@@ -560,7 +687,7 @@
  "lights": [
   {
    "id": "day-0-0",
-   "kind": "daylight",
+   "kind": "glow",
    "at": [
     3.55,
     -0.128,
@@ -572,13 +699,13 @@
     0.7,
     0.38
    ],
-   "strength": 0.35,
+   "strength": 0.8,
    "shadow": false,
    "why": "the evening through scraped hide"
   },
   {
    "id": "day-3-0",
-   "kind": "daylight",
+   "kind": "glow",
    "at": [
     -2.573,
     2.447,
@@ -590,13 +717,13 @@
     0.7,
     0.38
    ],
-   "strength": 0.35,
+   "strength": 0.8,
    "shadow": false,
    "why": "the evening through scraped hide"
   },
   {
    "id": "day-5-0",
-   "kind": "daylight",
+   "kind": "glow",
    "at": [
     -2.485,
     -2.535,
@@ -608,13 +735,13 @@
     0.7,
     0.38
    ],
-   "strength": 0.35,
+   "strength": 0.8,
    "shadow": false,
    "why": "the evening through scraped hide"
   },
   {
    "id": "day-1-1",
-   "kind": "daylight",
+   "kind": "glow",
    "at": [
     2.65,
     2.37,
@@ -626,13 +753,13 @@
     0.7,
     0.38
    ],
-   "strength": 0.35,
+   "strength": 0.8,
    "shadow": false,
    "why": "the evening through scraped hide"
   },
   {
    "id": "day-4-1",
-   "kind": "daylight",
+   "kind": "glow",
    "at": [
     -3.55,
     0.038,
@@ -644,7 +771,7 @@
     0.7,
     0.38
    ],
-   "strength": 0.35,
+   "strength": 0.8,
    "shadow": false,
    "why": "the evening through scraped hide"
   }

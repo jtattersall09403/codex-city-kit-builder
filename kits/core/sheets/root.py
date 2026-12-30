@@ -158,14 +158,14 @@ def heart(N=2048, metres=2.4, seed=71):
     H = np.clip(H, -1.6, .4)
     fib = noise(seed+2, 5, 520, .8, stretch=16., shape=(N, N))
     ring = np.sin((xx/N*2*math.pi*21)+3.2*noise(seed+3, 1, 9, 1.6, stretch=5., shape=(N, N)))
-    crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-1.55, 0, 1)
+    crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-2.0, 0, 1)*.6
     h = H*.010+fib*.0004-crack*.010
     t = g.random(2*nv*nu)[who]
-    C = mix(lin(146, 118, 86), lin(106, 82, 58), ease(ring, -.9, .9)*.75)
-    C = mix(C, lin(170, 144, 108), ease(t, .55, 1.)*.35)*(1+.14*fib)[..., None]*(.78+.30*ease(H, -1.6, .2))[..., None]
+    C = mix(lin(158, 130, 96), lin(124, 98, 70), ease(ring, -.9, .9)*.7)
+    C = mix(C, lin(170, 144, 108), ease(t, .55, 1.)*.35)*(1+.08*fib)[..., None]*(.86+.22*ease(H, -1.6, .2))[..., None]
     C = mix(C, lin(46, 32, 22), np.clip(crack*2.2, 0, .9))
     C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
-    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.22+.10*ease(H, -1, .3), 0, 1).astype("f4"), metres, "wood", .8)
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.22+.10*ease(H, -1, .3), 0, 1).astype("f4"), metres, "wood", .6)
     return C, h, shine, metres
 
 
@@ -177,7 +177,7 @@ def hide(N=1024, seed=81):
     seam = np.exp(-((((xx*2+.02*np.sin(yy*19)) % 1)-.5)/.030)**2)
     stitch = seam*(np.sin(yy*2*math.pi*22) > .1)
     fine = noise(seed+2, 40, 400, .6, shape=(N, N))
-    k = np.clip(.62+.22*cloud-.34*v-.45*seam, .04, 1)
+    k = np.clip(.68+.11*cloud-.20*v-.42*seam, .04, 1)
     C = mix(lin(74, 48, 26), lin(186, 128, 66), k)*(1+.07*fine)[..., None]
     C = mix(C, lin(52, 38, 26), stitch*.85)
     G = mix(lin(64, 22, 5), lin(246, 158, 58), k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]

@@ -66,17 +66,17 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.)
     g = rk.rng(seed)
     at = np.asarray(at, float)
     f, s = np.array([math.cos(angle), math.sin(angle), 0]), np.array([-math.sin(angle), math.cos(angle), 0])
-    a = np.linspace(-math.pi/2, math.pi/2, 11)
+    a = np.linspace(-math.pi/2, math.pi/2, 15)
     e = 1+.05*np.sin(4*a+g.uniform(0, 6))+.04*np.sin(7*a+g.uniform(0, 6))
     rim = f*(np.clip(np.cos(a), 0, 1)**.72*wide*e)[:, None]+s*(np.sign(np.sin(a))*np.abs(np.sin(a))**.72*deep/2*e)[:, None]
     ring = lambda q, z: at+rim*q+(0, 0, z)
     top = np.stack([ring(.0, 0)-f*.1, ring(.55, 0), ring(.88, -.004), ring(1., -.045)])
     bot = np.stack([ring(1., -.045), ring(.97, -.10), ring(.72, -.10-thick*.55), ring(.30, -.10-thick*1.3), ring(.06, -.12-thick*2.1)-f*.05])
     band = np.array([.72, .88, 1.05, 1.35])
-    c0 = np.repeat(np.repeat(band[:, None], 11, 1)[..., None], 3, -1)*np.array([1.02, .95, .86])*col*g.uniform(.9, 1.08)
+    c0 = np.repeat(np.repeat(band[:, None], 15, 1)[..., None], 3, -1)*np.array([1.02, .95, .86])*col*g.uniform(.9, 1.08)
     sheet(M, CAP if not lit else GLOW, top, np.stack([(top-at) @ s, (top-at) @ f], -1)/(3. if not lit else 1.)+g.random(2), np.broadcast_to((0, 0, 1.), top.shape), c0)
     N = unit(np.stack([rim*1., rim*1.-(0, 0, .1), rim*.6-(0, 0, .7), rim*.4-(0, 0, 1.), rim*.6-(0, 0, .8)]))
-    sheet(M, GLOW if lit else FLESH, bot, np.stack([(bot-at) @ s, (bot-at) @ f], -1)/(2. if not lit else 1.)+g.random(2), N, np.repeat(np.repeat(np.array([1.1, 1., .85, .66, .5])[:, None], 11, 1)[..., None], 3, -1)*(PALE if not lit else 1.))
+    sheet(M, GLOW if lit else FLESH, bot, np.stack([(bot-at) @ s, (bot-at) @ f], -1)/(2. if not lit else 1.)+g.random(2), N, np.repeat(np.repeat(np.array([1.1, 1., .85, .66, .5])[:, None], 15, 1)[..., None], 3, -1)*(PALE if not lit else 1.))
     M.hull(np.concatenate([ring(.95, -.005), ring(.85, -.16), [at-f*.2, at-f*.2-(0, 0, .3)]]))
 
 
@@ -115,14 +115,14 @@ def shut(w=1.4, h=2.3, open=False, seed=3):
     slit = np.exp(-((U-crack)/.05)**2)
     out = out-.30*slit
     if open:
-        side = np.sign(U-crack+1e-6)
-        x = side*(half*.80+.20*abs(x)*.6)
-        out = .30-.55*abs(U)+.04*np.sin(Z*17)
+        side = np.where(np.arange(15)[None] < 8, -1, 1)*np.ones_like(U)
+        x = side*half*(.62+.42*abs(U))
+        out = .50*np.sin(np.clip(abs(U)*1.1, 0, 1)*math.pi)**.6+.12+.05*np.sin(Z*17)*(1-abs(U))
     X = np.stack([x, -out, Z*(h+.10)], -1)
     N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
     N = np.where(N[..., 1:2] > 0, -N, N)
     c = np.repeat((1.05-.75*slit-.10*(Z < .1))[..., None], 3, -1)*PALE
-    for a, b in ((0, 8), (7, 15)):
+    for a, b in ((0, 8), (8 if open else 7, 15)):
         sheet(M, FLESH, X[:, a:b], np.stack([Z*h/2, U*w/4], -1)[:, a:b], N[:, a:b], c[:, a:b])
     if not open:
         M.hull(np.array([[i*w/2, j, k] for i in (-1, 1) for j in (-.3, .1) for k in (0, h)]))

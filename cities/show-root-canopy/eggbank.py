@@ -23,7 +23,9 @@ def ground(x, y):
     k = k*k*(3-2*k)
     side = np.where(x < -1.2, w, .62+.10*np.sin(x*.5)*np.sin(y*.4))
     front = np.clip((y+17+1.5*np.sin(x*.2))/5, 0, 1)
-    return -1.6+(side+1.6)*k*front*front*(3-2*front)
+    z = -1.6+(side+1.6)*k*front*front*(3-2*front)
+    m = np.exp(-(((x+14.6)/3.0)**6+((y-9.2)/3.8)**6))          # the way to the eggs is trodden level
+    return z*(1-m)+1.15*m
 
 
 def outside():
@@ -37,10 +39,13 @@ def outside():
     roots.great(M, [(-17.5, 1.5, -.6), (-17.0, 4.5, 1.4), (-16.0, 8.0, 3.6), (-15.6, 11.5, 3.0)], [.5, .5, .5, .45], seed=8, strands=2, sides=10)
     P.put("Runs", 0, 0, 0, 0, "the same root, going under and coming up", M, True)
     # the egg-minders' woven room, leaning into the root where it lands
-    l = lodge.Lodge(4.4, 5.4, 3.2, seed=4)
-    P.put("MinderLodge", -9.6, -7.6, None, .35, "the egg-minders' woven room by the foot of the root", l.outside(), True)
+    from rooms import minder_ball
+    b = minder_ball()
+    z = float(g(-9.6, -7.4))
+    P.put("MinderBall", -9.6, -7.4, z+.10, .35, "the egg-minders' woven room, let into the bank", b.outside(rope=None), True)
+    P.put("MinderRoots", -9.6, -7.4, z, .35, "living roots that hold it down", roots.cage(3.25, 3.75, (-S,), 11, seed=8, thick=.17, weave=1, way=1.9), True)
     c, q = math.cos(.35), math.sin(.35)
-    P.door("MinderLodge", dict(at=(0, -2.25, .05+float(g(-9.6, -7.6))), angle=-S, w=1.3, h=2.1), -9.6, -7.6, .35, "a hide hung in a hoop of bent poles", leaf=None)
+    P.door("MinderLodge", dict(at=(0, -b.prof(b.fz)-.05, z+.10), angle=-S, w=1.15, h=1.95), -9.6, -7.4, .35, "the round mouth of the woven room, a hide drawn aside", leaf=None)
     m = road.mouth(5)
     x, y = -14.6, 8.4
     P.put("GalleryMouth", x, y, 1.15, 0, "where the rootlets part: the way to the eggs", m.M)

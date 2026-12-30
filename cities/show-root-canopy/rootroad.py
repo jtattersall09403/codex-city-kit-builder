@@ -25,7 +25,7 @@ def ground(x, y):
     d = np.clip((y+9+2.2*np.sin(x*.09+.6))/4.5, 0, 1)
     z = -1.6+(shelf+1.6)*d*d*(3-2*d)
     z = z+(top-shelf)*k*(y > -8)
-    m = np.exp(-((x/2.3)**4+((y-4.4)/4.)**4))          # the way in is trodden level
+    m = np.exp(-((x/3.0)**6+((y-4.6)/4.2)**6))          # the way in is trodden level
     return z*(1-m)+.55*m
 
 
@@ -35,7 +35,7 @@ def outside():
     # the root that rears up over the river: its head blunt and dead, its foot in the bank
     M = mesh.Mesh()
     L = [(-9.5, 13, -1.5), (-8.0, 9.4, 3.2), (-6.6, 4.8, 7.4), (-4.6, .2, 9.0), (-1.4, -4.4, 8.2), (2.2, -7.2, 7.6)]
-    C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=24, plies=3, twist=.16, strands=9, seed=4, ends=(False, True), moss=.25)
+    C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=24, plies=3, twist=.16, strands=9, seed=4, moss=.25, blunt=True)
     f = rk.unit(np.gradient(C, axis=0))
     n = len(C)
 
@@ -48,7 +48,7 @@ def outside():
         a = math.radians(-175+350*v)-S
         o = s*math.cos(a)+b*math.sin(a)
         return c+o*r*.99, o
-    sap.taps(M, face, 150, 5, .30)
+    sap.taps(M, face, 190, 5, .26)
     g_ = rk.rng(8)
     sap.drips(M, [face(g_.uniform(.3, 1), g_.uniform(.4, .6))[0] for i in range(9)], 3, 1.1, .05)
     P.put("Rearing", 0, 0, 0, 0, "the root that rears out of the bank, furred with taps", M, True)

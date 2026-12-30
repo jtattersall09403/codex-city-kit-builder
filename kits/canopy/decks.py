@@ -186,7 +186,7 @@ def bridge(a, b, wide=1.15, sag=None, seed=1, cut=None, high=1.0):
     t = np.linspace(0, 1, n+1)
     P = line(t)
     for i in range(n):
-        if i and i < n-1 and g.random() < .05:
+        if cut and i and i < n-1 and g.random() < .10:
             continue
         p, q = P[i], P[i+1]
         c, d = (p+q)/2, unit(q-p)

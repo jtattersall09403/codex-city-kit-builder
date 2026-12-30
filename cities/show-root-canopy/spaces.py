@@ -140,8 +140,8 @@ def warden_camp(P):
 def root_bank(P):
     z = float(P.g(-14.6, -3.6))
     y = Yard(P, "RootBank", "Under the root's hump", "yard", "the egg-minder", "The hunter who feeds the egg-minders dries his skins between their room and the root.", (-14.6, -3.6), (3.0, 2.2), z)
-    y.dress([piece("frame", "hide frame", y.at("s1", -15.4, -2.4, -S, 1.6, 1.56), "a swamp-cat's skin", "dressing"), piece("jar", "tall jar", y.at("s2", -13.6, -2.0, -S, .55, .55), "for the pool"), piece("basket", "wicker basket", y.at("s3", -16.9, -4.3, 0, .9, .82), "new moss"), piece("tray", "saxhleel small table", y.at("s6", -16.9, -2.2, -.3, .56, .56), "where a skin is scraped", "table", user="the hunter"), goods("knife", {"on": "tray"}, "tools", held("iron dagger", "bone meal"), "the hunter", "a knife and bone meal for the hide"), piece("rack", "fish basket", y.at("s5", -12.5, -5.0, 2.6, .9, 1.05), "eels for the pool"), piece("log", "short street bench", y.at("s4", -14.6, -5.2, S, 1.0, .4), "worn by waiting fathers", "seat", user="whoever waits")])
-    return y.finish((-12.6, -4.6), (-15., -3.2))
+    y.dress([piece("frame", "hide frame", y.at("s1", -15.4, -2.4, -S, 1.6, 1.56), "a swamp-cat's skin", "dressing"), piece("jar", "tall jar", y.at("s2", -13.6, -2.0, -S, .55, .55), "for the pool"), piece("basket", "wicker basket", y.at("s3", -16.9, -4.3, 0, .9, .82), "new moss"), piece("tray", "saxhleel small table", y.at("s6", -12.3, -2.4, -2.4, .56, .56), "where a skin is scraped", "table", user="the hunter"), goods("knife", {"on": "tray"}, "tools", held("iron dagger", "bone meal"), "the hunter", "a knife and bone meal for the hide"), piece("rack", "fish basket", y.at("s5", -16.9, -5.3, .3, .9, 1.05), "eels for the pool"), piece("log", "short street bench", y.at("s4", -14.6, -5.2, S, 1.0, .4), "worn by waiting fathers", "seat", user="whoever waits")])
+    return y.finish((-11.9, -5.6), (-15., -3.2))
 
 
 def landing(P):

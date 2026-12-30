@@ -4,6 +4,9 @@
   {"id": "strongbox", "piece": "small chest", "role": "container", "put": {"fills": "box-spot"}, "owner": "the dead trader", "contents": "household", "lock": 3, "must": true, "why": "his takings; the key is round his neck", "pose": [5.257, 18.817, -0.5, 4.3416], "form": "ware:OakChestSmallStore"},
   {"id": "his-table", "piece": "saxhleel small table", "role": "table", "put": {"fills": "table-spot"}, "user": "the dead trader", "why": "his hood lies on it", "pose": [1.63, 19.422, -0.5, 1.2], "form": "King of the Murkmire.esp:0259F7"},
   {"id": "his-things", "role": "goods", "put": {"on": "his-table"}, "goods": "papers", "items": ["Skyrim.esm:01BCA7", "Skyrim.esm:01ACB9", "Skyrim.esm:0F2012"], "owner": "the dead trader", "amount": "few", "why": "a hood of fungus skin, a book of debts and a bottle"},
+  {"id": "pack", "piece": "lidded basket", "role": "store", "put": {"fills": "pack-spot"}, "user": "the dead trader", "why": "his pack, never unpacked", "pose": [4.406, 17.592, -0.5, 1.9708], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "wares", "piece": "crate", "role": "store", "put": {"fills": "ware-spot"}, "user": "the dead trader", "why": "wine he meant to sell", "pose": [2.101, 20.634, -0.5, 1.2], "form": "ware:OpenCrate"},
+  {"id": "wine", "piece": "murk jar", "role": "store", "put": {"fills": "wine-spot"}, "user": "the dead trader", "why": "the one he opened", "pose": [1.762, 20.176, -0.5, 1.2], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "hall-jar", "piece": "wide jar", "role": "store", "put": {"middle": "zone:A", "faces": "s"}, "user": "nobody", "why": "left by the last who lodged here, and grown round", "pose": [0.0, 10.4, -0.5, 0.0], "form": "ware:StoreJar"},
   {"id": "hall-crate", "piece": "crate", "role": "store", "put": {"at": "hall-jar", "side": "left", "gap": 0.25}, "user": "nobody", "why": "empty lamp jars", "pose": [-0.841, 10.4, -0.5, 0.0], "form": "ware:OpenCrate"}
  ],

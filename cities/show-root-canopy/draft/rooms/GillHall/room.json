@@ -224,6 +224,54 @@
     1.2
    ],
    "built": false
+  },
+  {
+   "id": "pack-spot",
+   "role": "store",
+   "position": [
+    4.406,
+    17.592,
+    -0.5,
+    -1.1708
+   ],
+   "extent": [
+    0.5,
+    0.55,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "ware-spot",
+   "role": "store",
+   "position": [
+    2.101,
+    20.634,
+    -0.5,
+    -1.9416
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    1.2
+   ],
+   "built": false
+  },
+  {
+   "id": "wine-spot",
+   "role": "store",
+   "position": [
+    1.762,
+    20.176,
+    -0.5,
+    -1.9416
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.2
+   ],
+   "built": false
   }
  ],
  "fires": [],
@@ -238,9 +286,9 @@
    ],
    "radius": 5.6,
    "colour": [
-    0.44,
-    0.9,
-    0.74
+    0.66,
+    0.92,
+    0.84
    ],
    "strength": 0.9,
    "shadow": false,
@@ -256,9 +304,9 @@
    ],
    "radius": 5.0,
    "colour": [
-    0.44,
-    0.9,
-    0.74
+    0.66,
+    0.92,
+    0.84
    ],
    "strength": 0.7,
    "shadow": false,
@@ -274,9 +322,9 @@
    ],
    "radius": 5.2,
    "colour": [
-    0.44,
-    0.9,
-    0.74
+    0.66,
+    0.92,
+    0.84
    ],
    "strength": 0.8,
    "shadow": false,
@@ -292,9 +340,9 @@
    ],
    "radius": 5.6,
    "colour": [
-    0.44,
-    0.9,
-    0.74
+    0.66,
+    0.92,
+    0.84
    ],
    "strength": 0.8,
    "shadow": false,
@@ -310,9 +358,9 @@
    ],
    "radius": 4.2,
    "colour": [
-    0.44,
-    0.9,
-    0.74
+    0.66,
+    0.92,
+    0.84
    ],
    "strength": 0.6,
    "shadow": false,

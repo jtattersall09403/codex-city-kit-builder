@@ -40,13 +40,13 @@ def reserve(i, role, c, n, w, deep, z, high, turn=None):
     return dict(id=i, role=role, position=[round(float(p[0]), 3), round(float(p[1]), 3), round(float(z), 3), round(math.atan2(n[1], n[0])-math.pi/2 if turn is None else turn, 4)], extent=[round(w, 3), round(deep, 3), round(high, 3)], built=True)
 
 
-def shelf(M, i, c, n, w=1.3, z=1.25, deep=.34, seed=1):
+def shelf(M, i, c, n, w=1.3, z=1.25, deep=.34, seed=1, floor=0.):
     t = slab(M, c, n, w, deep, z, .06, seed)
     n3 = np.append(np.asarray(n, float)[:2], 0)
     for k in (-1, 1):
         p = np.asarray(c, float)*(1, 1, 0)+t*k*w*.36
         tube(M, spline([p+(0, 0, z-.55)-n3*.05, p+n3*.10+(0, 0, z-.34), p+n3*(deep*.72)+(0, 0, z-.05)], 6), [.07, .05, .04], 5, STRAND, LIVE*.8, tip=False)
-    return reserve(i, "top", c, n, w, deep, z, .45)
+    return reserve(i, "top", c, n, w, deep, floor, z-floor)
 
 
 def bench(M, i, c, n, w=1.6, z=.44, deep=.46, seed=1):
@@ -78,7 +78,7 @@ def stump(M, i, at, r=.62, z=.80, seed=1, role="top"):
     n = 10
     M.hull(np.array([(at[0]+r*.95*math.cos(t), at[1]+r*.95*math.sin(t), at[2]+v) for t in np.arange(n)*2*math.pi/n for v in (0, z)]))
     s = r*1.9
-    return dict(id=i, role=role, position=[round(float(at[0]), 3), round(float(at[1]), 3), round(float(at[2]+z), 3), 0.], extent=[s*.74, s*.74, .5], built=True)
+    return dict(id=i, role=role, position=[round(float(at[0]), 3), round(float(at[1]), 3), round(float(at[2]), 3), 0.], extent=[s*.74, s*.74, z], built=True)
 
 
 def bunk(M, i, c, n, l=2.12, deep=.98, z=.42, seed=1, floor=0.):

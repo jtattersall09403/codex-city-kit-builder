@@ -15,7 +15,7 @@ import rootkit as rk
 from rootkit import HEART, LIVE, MUD, STRAND, frames, mesh, sheet, spline, tube, unit
 
 
-def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, seed=1, strands=4, ends=(False, False), solid=True, moss=.5):
+def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, seed=1, strands=4, ends=(False, False), solid=True, moss=.5, blunt=False):
     """The mass is one skin whose cross-section has `plies` lobes that wind along it; thinner roots lie in its valleys."""
     g = rk.rng(seed)
     P = np.asarray(P, float)
@@ -56,6 +56,17 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
             k = P[e]+T[e]*(-1 if e == 0 else 1)*r[e]*.05
             Q = X[e, :-1] if e else X[e, :-1][::-1]
             M.poly(HEART, Q+(k-P[e]), None, .5)
+    if blunt:          # its last end is a worn stump: the bark drawn in over a dark, rotted heart
+        E, c0 = X[-1], P[-1]
+        e1 = c0+(E-c0)*.90+T[-1]*r[-1]*.34+T[-1]*(.16*r[-1]*np.sin(th*3+ph[1])+.10*r[-1]*np.sin(th*7+ph[2]))[:, None]
+        e2 = c0+(E-c0)*.52+T[-1]*r[-1]*.42+T[-1]*(.12*r[-1]*np.sin(th*5+ph[3]))[:, None]
+        e3 = c0+(E-c0)*.12+T[-1]*r[-1]*.05
+        for a_, b_, m_, k_ in ((E, e1, STRAND, (.8, .75)), (e1, e2, HEART, (.7, .4)), (e2, e3, HEART, (.4, .10))):
+            Y = np.stack([a_, b_])
+            NN = unit(np.cross(np.gradient(Y, axis=1), np.broadcast_to(b_-a_, Y.shape)))
+            NN = np.where((NN*(T[-1]+.6*unit(Y-c0)*(1 if m_ == STRAND else .2))).sum(-1, keepdims=True) < 0, -NN, NN)
+            sheet(M, m_, Y, np.stack([np.stack([0*th, 0*th+.4]), np.stack([th/(2*math.pi)*rep]*2)], -1), NN, np.array(k_)[:, None]*state)
+        M.poly(HEART, e3[:-1] if np.cross(e3[1]-e3[0], e3[2]-e3[1]) @ T[-1] > 0 else e3[:-1][::-1], None, .08)
     for j in range(strands):          # roots laid in the valleys
         t = ph[0]*-2/plies+(2*j+1)*math.pi/plies*(1 if j < plies else .5)+g.uniform(-.2, .2)
         a, b = sorted(g.choice(n, 2, replace=False)) if j >= plies else (0, n-1)

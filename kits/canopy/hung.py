@@ -87,7 +87,7 @@ class Basket:
         B[:, 1] = P[:, 1].max()+.32 if not inside else P[:, 1].min()-.1
         if not inside:
             cen = (P.mean(0)+B.mean(0))/2
-            loft(M, FIBRE.mat, P, B, .4, uv=np.stack([np.column_stack([np.linspace(0, 2, 25), np.full(25, .50)]), np.column_stack([np.linspace(0, 2, 25), np.full(25, .70)])]), n=25, look=("to", cen))
+            loft(M, FIBRE.mat, P, B, .26, uv=np.stack([np.column_stack([np.linspace(0, 2, 25), np.full(25, .50)]), np.column_stack([np.linspace(0, 2, 25), np.full(25, .70)])]), n=25, look=("to", cen))
             M.poly(STRAND, B if np.cross(B[4]-B[0], B[-1]-B[0])[1] < 0 else B[::-1], None, .04)
         return P
 
@@ -97,12 +97,12 @@ class Basket:
         s.skin(M, dw=dw, dh=dh)
         s.frame(M, dw, dh)
         top = np.array([0, 0, s.h-s.fz])
-        to = np.asarray(to, float) if to is not None else top+(0, 0, rope)
+        to = np.asarray(to, float) if to is not None else top+(0, 0, rope or 0)
         knot = top+(0, 0, 1.05)
         for a in np.arange(8)*E8_+.2:
             p = s.at(a, s.h*.80)
             rk.wand(M, spline([p, (p+knot)/2+unit((p-knot)*(1, 1, 0))*.12, knot], 5), .022, row="rope", sides=4, col=.8)
-        for q in range(3):
+        for q in range(3 if rope else 0):          # rope=None: it stands on the ground
             o = np.array([math.cos(q*2.1), math.sin(q*2.1), 0])*.035
             rk.wand(M, [knot+o, to+o], .034, row="rope", sides=5, col=.75)
         decks.lash(M, knot, (0, 0, 1.), .07, 5)
@@ -116,8 +116,8 @@ class Basket:
             craft.member(M, (-.62, y, -.03), (.62, y, -.03), .15, .05, rk.WOOD, f"board{i}")
         for z0, z1, k in ((0, .5, .8), (.5, s.h-s.fz, 1.)):
             q = np.arange(8)*E8_
-            M.hull(np.concatenate([s.at(q, s.fz+z0, -.02), s.at(q, s.fz+min(z1, 2.2), -.02)]))
-        M.hull(np.concatenate([s.at(np.arange(8)*E8_, .05), s.at(np.arange(8)*E8_, s.fz)]))
+            M.hull(np.concatenate([s.at(q, s.fz+z0, -.12), s.at(q, s.fz+min(z1, 2.2), -.12)]))
+        M.hull(np.concatenate([s.at(np.arange(8)*E8_, .05, -.05), s.at(np.arange(8)*E8_, s.fz, -.12)]))
         M.hull(np.concatenate([s.at(np.arange(8)*E8_, s.fz+2.2), s.at(np.arange(8)*E8_, s.h*.97)]))
         return M
 
@@ -164,7 +164,7 @@ def nest(r=5.2, deep=1.6, n=230, seed=1, hole=True):
     """Its rim at z = 0. Boughs laid round and through each other, a floor of finer ones."""
     M, g = mesh.Mesh(), rk.rng(seed)
     a = np.linspace(0, 2*math.pi, 29)
-    q = np.array([.02, .35, .62, .80, .93, 1.0, .96, .70, .30])
+    q = np.array([.02, .35, .62, .80, .93, 1.0, .96, .70, .02])
     z = np.array([-deep*.62, -deep*.60, -deep*.42, -deep*.12, .05, -.15, -deep*.55, -deep*1.05, -deep*1.25])
     X = np.stack([np.stack([q_*r*(1+.05*np.sin(3*a+1)+.03*np.sin(7*a))*np.cos(a), q_*r*(1+.05*np.sin(3*a+1)+.03*np.sin(7*a))*np.sin(a), z_+.10*np.sin(5*a+q_*3)], -1) for q_, z_ in zip(q, z)])
     X[:, -1] = X[:, 0]
