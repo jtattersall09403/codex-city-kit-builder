@@ -25,7 +25,7 @@ Decisions with their reasons. What a builder needs is in [docs/water.md](../../w
 ## Short, and why
 
 - One lane, xanmeer, calls the water code. The brief asks for two. Stilt-reed's list has a drip, a puddle and flooded rooms that the page now covers.
-- A stranger who was shown the two quarry pictures called them broken: the great fall without a river to be seen from below, its foot without spray, the sap like plastic. Mist and spray are not drawn in the explorer, by the owner's word; the rest is taste or this scene's own stone.
+- A stranger who was shown the two quarry pictures called them broken: the great fall without a river to be seen from below, its foot without spray, the sap like plastic. Mist and the look of the water are outside the bar, by the owner's word. The hidden river, the plain cheeks and the clean, dry stone beside the water are true of this scene and are not cured. Two later pictures of the brow have had no reader.
 
 - The two pictures are held against studies that Fal drew, and both are short of them. This scene proves how water moves; its stone is two other lanes' stone. More carving, moss and a stair into the cistern would bring it nearer.
 - Nothing is drawn under water in the explorer.
