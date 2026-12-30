@@ -3,6 +3,9 @@ import math
 
 import ground
 import bays
+import bloom_ay as bloom
+import well_ay as well
+import processional_ay as carve
 import reach_ay
 import sets
 import works_ay as W
@@ -19,12 +22,22 @@ def outside():
     P.zones.clear()
     for i in range(6):
         a = (i+10)*math.pi/6
-        P.put("AySpiralStepWide", lambda: W.spiral_step(wide=1.65), W.SIDES_OF[12]*math.cos(a), W.SIDES_OF[12]*math.sin(a), DEEP+i*.75, a+math.pi/2)
+        P.put("AySpiralStepWide", well.spiral, W.SIDES_OF[12]*math.cos(a), W.SIDES_OF[12]*math.sin(a), DEEP+i*.75, a+math.pi/2)
     for i in range(12):
         P.put("AyRimLanding" if i == 4 else "AyWalkRim",
               lambda i=i: ward.lip(i == 4), 0, 0, DEEP+4.52, i*math.pi/6)
     P.put("AyTuskTall", ward.split_arch, -1.2, 11.35, 4.57)
-    P.put("AyLeaf", W.leaf, 0, -W.SIDES_OF[12]-.25, DEEP+.02, 0)
+    P.put("AyTuskLeaves", ward.arch_leaves, -1.2, 11.35, 4.57)
+    P.put("AyTuskVeins",lambda:ward.arch_leaves(veins=True),-1.2,11.35,4.57)
+    P.put("AyTuskHeel",ward.heel,-1.2,11.35,4.57)
+    P.put("AyTuskGrowth", ward.arch_growth, -1.2, 11.35, 4.57)
+    well.well(P, DEEP, 1)
+    for i in range(12):
+        P.put(f"AyHeath{i%4}",lambda:well.heath(i%4),0,0,DEEP+4.52,i*math.pi/6)
+    for i in range(3):
+        P.put(f"AyTrodden{i}",lambda:well.trail(i),-1.2,10.51+4.33*i,4.62)
+    P.put("AyReedDoor", well.jamb, 0, -W.SIDES_OF[12], DEEP)
+    P.put("AyWellDoor", bloom.song_door, 0, -W.SIDES_OF[12]-.25, DEEP+.02, 0)
 
     # Use the actual triangles of the local patch, including the steep
     # break above the silt bank. A centre sample of the height function
@@ -33,9 +46,9 @@ def outside():
     soil = ground.sampler("sculptor")
 
     g = bays.rng("stake-ring")
-    stakes = [(-4.96, 16.14), (2.4, 16.64), (5.62, 13.8), (-7.45, 13.4)]
-    for i in range(28):
-        a = (i+1)*math.tau/29+math.pi/2+g.uniform(-.09,.09)
+    stakes = [(-5.64, 18.81), (3.24, 18.74), (-5., 15.73), (2.7, 15.39), (5.62, 13.8), (-7.45, 13.4)]
+    for i in range(36):
+        a = (i+1)*math.tau/37+math.pi/2+g.uniform(-.09,.09)
         r = g.uniform(13.2, 15.6)
         x, y = r*math.cos(a), r*math.sin(a)
         if y < 10.5 or abs(x+1.2) > 7.5:
@@ -49,6 +62,8 @@ def outside():
     heads = ((20, -14, 1.3, .2), (24, -13.4, 2.3, -.3), (28.2, -14.2, .9, .5), (19.6, -19.4, 5.4, .15), (23.6, -20.6, 1.7, .6), (27.6, -19.6, 3.1, -.5), (31.4, -17.2, 1.1, .1))
     for i, (x, y, h, lean) in enumerate(heads):               # the forecourt: the heads of its pillars, the rest under silt
         P.put(f"AyPillarHead{i}", lambda i=i, lean=lean: W.column(6.4, .42, 0 if i in (0, 1, 3, 5) else 5.6, i, lean), x, y, float(ground.ground(220+x, y))-6.4+h, i*1.1)
+        if i in (0,1,3,5):
+            P.put(f"AyCapitalMoss{i}",lambda:well.salt(i),x+lean*math.cos(i*1.1),y+lean*math.sin(i*1.1),float(ground.ground(220+x,y))+h,i*1.1)
     def bank(x, y):
         d = (x-24)**2+(y+17)**2
         breaks = .082*math.cos(2*x+y)+.064*math.sin(1.3*y-x)
@@ -63,10 +78,12 @@ def outside():
         P.light((x, y, z+.48), watts=60, radius=6, why="shining stones the diggers uncovered")
     P.put("AyWelkStand", W.lamp_stand, 2.0, -2.6, DEEP), P.light((2.0, -2.6, DEEP+1.8), watts=90, radius=6, why="a crystal in its cup")
     P.put("AyStrippedStand", lambda: W.lamp_stand(False), -2.2, -4.2, DEEP)
-    P.put("AyRubble7", lambda: W.rubble(1.4, 12, 7), -2.2, 2.8, DEEP)
-    for i in range(3):
-        a = (i+5)*math.pi/6
-        P.put(f"AyDrape{i}", lambda i=i: W.drape(5, i, (1., 3.), 1.1),
+    P.put("AyBrokenShaft",carve.stump,-2.2,2.8,DEEP)
+    P.put("AyCrushed",carve.scree,-2.2,2.8,DEEP)
+    P.put("AyCrush0",lambda: carve.scatter(44),-2.2,2.8,DEEP+.009)
+    for i in (5,7):
+        a = i*math.pi/6
+        P.put(f"AyWellDrape{i}", lambda i=i: W.drape(5, i, (1., 3.), 1.1),
               5.47*math.cos(a), 5.47*math.sin(a), DEEP+4.51, a-math.pi/2)
 
     # Only the ward and ankle-high ground leaves stand in front of the
@@ -88,7 +105,7 @@ def outside():
     for i, (a,b) in enumerate(stakes):
         for j in range(3):
             x, y = a+g.uniform(-1.,1.), b+g.uniform(-1.,1.)
-            if math.hypot(x-a,y-b) < .36:
+            if math.hypot(x-a,y-b) < .36 or (abs(x+1.2)<4.2 and y>10.):
                 continue
             kind, h, w = (("fern",.48,.85), ("leafy",.84,.9), ("shrub",.69,.66))[j]
             plant(f"clump-{i}-{j}", kind, x, y, h, w)
@@ -110,7 +127,7 @@ def outside():
             if h > .04 and bank(u,v) < h-.05:
                 P.plants.append(dict(id=f"silt-{i}-{j}", kind="leafy" if j else "fern",
                                      at=[u,v,round(h,3)], tall=.87 if j else .54, wide=1.04))
-    P.doors.append(dict(slot="ayleid/sculptor", base="AyLeaf", at=[0, -W.SIDES_OF[12]-.25, DEEP], turn=0., to="SculptorsCourt", says="into the court of the dead"))
+    P.doors.append(dict(slot="ayleid/sculptor", base="AyWellDoor", at=[0, -W.SIDES_OF[12]-.25, DEEP], turn=0., to="SculptorsCourt", says="into the court of the dead"))
     dress_foot(P)
     return P
 
@@ -137,12 +154,16 @@ def inside():
     S = ring_room("shaft", 12, 2, {(0, 3): "door", (1, 9): "door"}, ("arch", "plain", "niche", "plain"), domed=None, z=0., seed=1)
     for i in range(5):
         a = (i+4)*math.pi/6
-        S.put("AySpiralCourt", lambda: W.spiral_step(rise=.9, n=6, wide=1.65), W.SIDES_OF[12]*math.cos(a), W.SIDES_OF[12]*math.sin(a), i*.90, a+math.pi/2)
+        S.put("AySpiralCourt", lambda: well.spiral(6), W.SIDES_OF[12]*math.cos(a), W.SIDES_OF[12]*math.sin(a), i*.90, a+math.pi/2)
+    well.well(S, 0., 2)
     S.put("AyShaftHead", shaft_head, 0, 0, 9.)
     S.put("AyLanding", landing, 0, -W.SIDES_OF[12], 4.5)
-    S.put("AyRubble7", lambda: W.rubble(1.4, 12, 7), -1.8, 1.4), S.put("AyClusterB", lambda: W.cluster(2, 1.2), 2.4, 1.6), S.light((2.4, 1.6, .9), watts=120, why="crystal grown at the shaft's foot")
+    S.put("AyBrokenShaft",carve.stump,-1.8,1.4)
+    S.put("AyCrushed",carve.scree,-1.8,1.4)
+    S.put("AyCrush0",lambda: carve.scatter(44),-1.8,1.4,.009), S.put("AyClusterB", lambda: W.cluster(2, 1.2), 2.4, 1.6), S.light((2.4, 1.6, .9), watts=120, why="crystal grown at the shaft's foot")
     S.light((0, 0, 10.2), (.80, .92, 1.), 740, 13, "the day in the shaft", True, 1.04, id="shaft-day"), S.light((0, 0, 3.), (.8, .9, 1.), 110, 9, "the day thrown back by white stone")
-    S.put("AyLeaf", W.leaf, 0, -W.SIDES_OF[12]-.25, 4.52)
+    S.put("AyReedDoor", well.jamb, 0, -W.SIDES_OF[12], 4.5)
+    S.put("AyWellDoor", bloom.song_door, 0, -W.SIDES_OF[12]-.25, 4.52)
     AX = (6., 1.5-W.SIDES_OF[12], 0.)
     h.room(0, 3, 5, 5, high=6., name="court")
     h.room(-2, 3, 2, 5, name="west gallery").room(5, 3, 2, 5, name="east gallery")
@@ -165,19 +186,49 @@ def inside():
         h.lamp(c, s)
     h.finish()
     h.add(S, AX)
-    h.doors.append(dict(slot="ayleid/sculptor/in", base="AyLeaf", at=[6, 1.5-2*W.SIDES_OF[12]-.25, 4.5], turn=0., to="outside", says="up the shaft"))
+    for i in range(10):
+        a = i*math.tau/10
+        k = i%4
+        h.put(f"AyRainLeaf{k}",lambda: bloom.hanging(k,2.54,(2.71,1.83,1.29,2.43)[k]),
+              6+3.78*math.cos(a),15+3.78*math.sin(a),6.19,a+math.pi/2)
+        if i not in (2,6,9):
+            h.put(f"AyCrownLeaf{k}",lambda:well.crown(k),
+                  6+3.86*math.cos(a),15+3.86*math.sin(a),7.68,a+math.pi/2)
+        h.put(f"AyHighLeaf{k}",lambda: bloom.hanging(k,2.72,1.6),
+              6+3.89*math.cos(a),15+3.89*math.sin(a),7.63,a+math.pi/2)
+    for i,(x,y) in enumerate([(x,y) for x in (.65,11.35) for y in (10.5,19.5)]):
+        h.put(f"AyCourtTendril{i}",lambda: bloom.tendril(6.,i),x,y,0,math.copysign(math.pi/2,x-6))
+    for i,(key,x,y,z,t) in enumerate(h.refs):
+        if key.startswith("AyFloor") and 0<=x<=12 and 9<=y<=21:
+            k=i%4
+            name=f"AyWetCourt{k}"
+            if name not in h.PIECES:
+                h.PIECES[name]=W.choir_paving(k+40)
+            h.refs[i]=(name,x,y,z,0.)
+
+    h.doors.append(dict(slot="ayleid/sculptor/in", base="AyWellDoor", at=[6, 1.5-2*W.SIDES_OF[12]-.25, 4.5], turn=0., to="outside", says="up the shaft"))
     h.bearing((2,1), (2,2), *[(i,j) for i,j,_ in h.cells if 3 <= j <= 11])
     h.light((6, 15, 7.4), (.81,.92,1.), 1650, 9, "day through the open ring", True, 1.35, id="day")
     h.light((6,15,6.95), (.76,.86,1.), 430, 4.6, "diffuse daylight on the throat of the oculus")
     h.light((6, 15, 3.2), (.73,.89,1.), 285, 8., "the day thrown up by the wet floor")
+    h.put("AyReedDoor", well.jamb, 6.,22.5,0.,math.pi)
+    h.put("AyReedDoor", well.jamb, 6.,25.5,0.,math.pi)
+    h.put("AyDarkLintel", bloom.jamb_growth,6.,22.44,0.,math.pi)
     for q in (-1,1):
         for y in (10.5,13.5,16.5,19.5):
-            h.put("AyCourtColumn", lambda: W.column(6., .37), 6+q*5.35, y, 0.)
+            x = 6+q*5.35
+            for t in (-math.pi/2,math.pi/2):
+                h.put("AyPetalReturn",lambda: carve.lotus(1.32),x,y,-.47,t)
+            h.put("AyCourtColumn", lambda: bloom.shaft(6., .422), 6+q*5.35, y, 0.)
         x = 6+q*1.88
-        h.thing(f"lamp-{q}", "AyWelkStand", W.lamp_stand, x, 21.78, 0, role="light",
-                size=(.52,.52,1.85), why="Two cups of crystal mark the way to the workshop.",
+        h.thing(f"lamp-{q}", "AySpireLight", well.torch, x, 21.49, 0, role="light",
+                size=(.58,.58,2.83), why="Two cups of crystal mark the way to the workshop.",
                 tried="The held welkynd chain hangs too low for this arch.")
-        h.light((x,21.6,1.75), (.36,.68,1.), 86, 4., "crystal beside the arch")
+        h.light((x,21.18,2.29), (.23,.61,1.), 151, 4., "crystal beside the arch")
+    for q in (-1,1):
+        for i,y in enumerate((9,12,18,21)):
+            k=(i+q)%3
+            h.put(f"AyAnatomy{k}",lambda: well.memory(k),6+q*13.5,y,.59,q*math.pi/2)
     # The ranks on either side stop where a visitor crosses to the tomb.
     for side,q in (("west",-1),("east",1)):
         for rank,offset in (("court",4.27),("gallery",11.4)):
@@ -195,7 +246,19 @@ def inside():
                              "empty":"The hunters have prised both rods from the sockets.",
                              "fallen":"The unbolted block fell forward with its irons still in it."}[state],
                         tried="The held pedestal has no pin holes or ankle bands.")
-    h.put("AyRubble8", lambda: W.rubble(1.5, 12, 8), .05, 21.0, 0)
+    for q in (-1,1):
+        x=6+q*2.92
+        h.put(f"AySpall{int(q>0)}",lambda:well.scale_fragment(int(q>0)),x,9.58,0.,q*.46+math.pi)
+        h.put(f"AyShiver{int(q>0)}",lambda:well.shiver(int(q>0)),x-.48*q,9.42,0.,q*.96)
+    h.put("AyBrokenShaft",carve.stump,.05,21.)
+    h.put("AyCrushed",carve.scree,.05,21.)
+    for i,(x,y,a) in enumerate(((2.93,8.09,-.17),(9.26,8.07,.22),
+                                 (2.19,17.98,1.72),(9.91,17.95,-1.56),(.05,21.,0))):
+        k=i%3
+        if i in (0,1,4):
+            h.put(f"AyCrush{k}",lambda: carve.scatter(44+k),x,y,.008,a)
+        h.put(f"AyShiver{k}",lambda:well.shiver(k),x,y,0.,a)
+
     h.thing("bench", "AyTable26", lambda: W.table(2.6, 1., .9), 6, 32.2, 0, math.pi, top=(2.4, .85, .9), size=(2.6, 1., .9), why="the workbench: the Sculptor's Knife lies on it", tried="held work tables are Saxhleel timber")
     h.goods("bench", ["Skyrim.esm:0139A6", "Skyrim.esm:05ACE3", "Journey to Baan Malur.esp:04EF1F", "Skyrim.esm:063B45", "Skyrim.esm:034CDD"], "a glass knife beside silver, his chisel, a garnet eye and bone meal", "tools", "some")
     for i, (x, t) in enumerate(((3.08, 0), (8.91, 0))):
@@ -225,7 +288,7 @@ def inside():
                 h.light((x,y,1.8), (.5,.82,1.), 64, 4., "crystal in a carved cup")
             else:
                 place("urn" if j%3 else "shard", x, y, "Cuttings and plaster swept from the mounts fill the jars at the wall.")
-    for x,y in ((3.,8.17),(9.,8.17),(3.85,8.21),(8.15,8.21),(3.,21.83),(9.,21.83)):
+    for x,y in ((3.98,8.13),(8.02,8.13),(3.,21.83),(9.,21.83)):
         if y > 21:
             place("bowl",x,y,"A bowl for the water used to polish the silver.")
         else:
@@ -257,10 +320,47 @@ def inside():
         place("urn", x, y, "Jars at the shaft foot catch the trickle from the stairs.")
     place("bowl", 9.1, -5.7, "A basin catches water from the shaft.")
     h.free += [dict(id="court-floor", at="zone:court", why="The drain and its stone petals catch the rain between the two ranks.")]
+    from lite import water
+    import json
+    h.moving_water=[]
+    for row in json.loads((ground.HERE.parents[1]/"docs/identities/ayleid/water.json").read_text()):
+        if row["room"] != h.name:
+            continue
+        top,foot = row["top"],row["foot"]
+        drops=water.drip(top[2]-foot[2],wet=True,wide=row["wide"],slow=True)
+        assert not drops.say, drops.say
+        h.moving_water.extend(drops.put(top))
+    import atelier_ay
+    atelier_ay.dress(h)
     return reach_ay.fit(h)
 
 
-VIEWS = dict(outside={"over the stakes": ((-1.2, 21.5, 6.27), (-1.2, 11.35, 8.94), 20), "the pillar heads": ((33, -26, 3.4), (20, -10, 3.2), 24), "into the well": ((-5.4, 6.6, 6.5), (1.6, -3.4, 1.2), 18), "at the foot": ((.6, 4.2, DEEP+1.65), (0, -5.4, DEEP+2.0), 16), "from the marsh": ((-15, 20, 5.9), (0, 6, 8.7), 23)},
-             inside={"down the shaft": ((5.4, -8.6, 6.15), (6, 0.5, 1.2), 14), "into the court": ((6., 7.65, 1.65), (6., 16., 1.79), 12), "along the gallery": ((-3.8, 9.0, 1.65), (-4.6, 22, 1.3), 17), "the workroom": ((8.6, 27., 1.7), (4, 34, 1.1), 15), "the tomb": ((23.2, 13.4, .3), (30, 16.6, -.8), 15)})
+VIEWS = dict(outside={"over the stakes": ((-1.2, 24.4, 8.58), (-1.2, 11.35, 8.85), 25), "the pillar heads": ((33, -26, 3.4), (20, -10, 3.2), 24), "into the well": ((-5.4, 6.6, 7.47), (1.6, -3.4, 1.2), 20), "at the foot": ((-.65, 3.65, DEEP+1.65), (0, -5.4, DEEP+2.0), 16), "from the marsh": ((-12, 21, 6.6), (0, 6, 8.7), 23)},
+             inside={"down the shaft": ((5.4, -8.6, 6.15), (6, 0.5, 1.2), 14), "into the court": ((6., 7.63, 1.63), (6., 16., 2.33), 15), "along the gallery": ((-3.8, 9.0, 1.65), (-4.6, 22, 1.3), 17), "the workroom": ((8.6, 27., 1.7), (4, 34, 1.1), 15), "the tomb": ((23.2, 13.4, .3), (30, 16.6, -.8), 15)})
 HOUR = "day"
 EXPOSURE = dict(outside=.1, inside=.35)
+
+CLOSE = dict(outside={
+    "beneath-the-arch": ((-1.34,11.78,6.54),(-.34,4.72,4.5),20),
+    "from-the-stairs": ((4.49,-.49,4.22),(-.7,10.,9.2),20),
+    "across-the-break": ((-3.,3.4,13.68),(-1.27,11.35,12.99),54),
+    "at-the-shoulder": ((2.5,15.4,10.18),(1.03,11.33,10.39),35),
+    "heel-in-the-reeds": ((2.85,14.15,5.26),(1.56,11.35,5.18),33),
+    "ward-face": ((1.69,21.47,6.61),(3.03,19.45,6.31),45),
+    "cut-in-stone": ((-2.15,13.93,5.58),(-3.96,11.32,5.31),30),
+    "the-turn": ((-2.6,3.8,6.35),(3.8,1.55,2.47),22),
+    "the-bonds": ((-3.11,17.91,6.01),(-5.,15.52,6.19),40),
+    "at-the-seat": ((-.84,1.34,1.56),(-2.7,-.66,.82),28),
+},inside={
+    "loose-collar": ((7.27,10.99,.7),(8.54,10.69,.126),41),
+    "crushed-marble": ((4.56,8.16,1.),(3.23,9.54,.35),32),
+    "the-workshop-arch": ((5.28,17.91,1.54),(5.52,22.5,2.03),19),
+    "petal-capital": ((4.05,11.57,3.94),(.69,10.57,5.22),28),
+    "in-the-niche": ((-5.48,13.73,1.7),(-7.48,12.,1.64),29),
+    "stone-lock": ((28.62,17.6,-.24),(30.45,18.6,-1.04),34),
+    "at-the-vice": ((4.51,30.27,1.56),(6.,32.2,.95),25),
+    "under-the-ring": ((5.9,12.,1.6),(6,15,6.58),16),
+    "the-fallen": ((7.6,13.28,1.39),(9.66,11.,.42),31),
+    "silver-work": ((3.36,14.14,1.51),(1.73,12.84,1.32),23),
+    "across-the-water": ((6.,18.62,1.31),(6.,11.,.22),17),
+})

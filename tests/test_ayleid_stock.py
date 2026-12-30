@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "court_ay", "ward_ay", "atelier_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -463,3 +463,49 @@ def test_song_door_fits_the_existing_bay(kit):
     assert m.count < 6000
     assert len(m.boxes) == 1
     assert not bloom.jamb_growth().boxes
+
+
+@pytest.mark.parametrize("steps", [5, 6])
+def test_spiral_walking_faces(kit, steps):
+    import well_ay
+    stock, works = kit
+    # For both flights the nose, returns and underside must preserve every
+    # corner of the original bearing plane and its collision.
+    old = works.spiral_step(steps*.15, steps, 1.65)
+    new = well_ay.spiral(steps)
+    assert len(new.boxes) == len(old.boxes) == steps
+    assert new.count < 6000
+    assert np.allclose(old.merged()[stock.PAVE][0], new.merged()[stock.PAVE][0][:steps*2])
+
+
+@pytest.mark.parametrize("span,height", [(5.52,9.25),(6.03,10.45)])
+def test_sculptor_arch_contact(kit, span, height):
+    import ward_ay
+    horn = ward_ay.split_arch(span,height)
+    leaves = ward_ay.arch_leaves(span)
+    green = ward_ay.arch_growth(span,height)
+    for part in (horn,leaves,green):
+        assert part.count < 6000
+        assert len(part.parts)<=9
+        assert all(np.isfinite(array).all() for rows in part.merged().values() for array in rows)
+    assert leaves.bounds()[0][2] < 0
+    assert abs(horn.bounds()[1][2]-height)<.6
+    assert abs(green.bounds()[1][2]-height)<.8
+    assert len(horn.boxes)>=2 and not leaves.boxes and not green.boxes
+
+
+def test_mount_positions_and_clear_drain(kit):
+    import court_ay
+    from lite import water
+    up,open_,down=[court_ay.mount(state=s) for s in ("standing","empty","fallen")]
+    for part in (up,open_,down):
+        assert part.count <= 4932 and len(part.parts)<=7
+    assert np.isclose(up.bounds()[1][2],2.44)
+    assert open_.bounds()[1][2]<.82
+    assert down.bounds()[1][1]>1.94 and down.bounds()[1][2]<.94
+    ring = court_ay.inlay()
+    drain = court_ay.throat()
+    assert min(np.linalg.norm(p[0][...,:2],axis=-1).min() for p in ring.merged().values())>.52
+    assert drain.bounds()[0][2]<-.1
+    drops=water.drip(5.74,wide=.026,slow=True)
+    assert drops.hole["clear"]<.92 and not drops.say

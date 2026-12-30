@@ -158,7 +158,7 @@ def record(scene, P, name, kind, outdoor=None, pieces=None):
     lights = [dict(kind="daylight" if any(w in q["fixture"] for w in ("day", "sun")) else "glow", id=q["id"], at=r4(q["at"]), radius=q["radius"], strength=round(min(1.6, q["watts"]/110), 2), colour=q["colour"], shadow=q["shadow"], fixture=q["fixture"]) for q in P.lights]
     return dict(shell=name, ref_units_per_metre=70, ref_turns="clockwise radians", slot=f"ayleid/{scene}", title=name, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", built=dict(by="the kit ayleid-white", holder=""), gives=GIVES[scene],
                 arrival=arrival, doors=doors, bounds=dict(lo=r4(lo), hi=r4(hi)), zones=Z, reserves=res, uses=[], serves=[], spots=[], held=[], walls=[], windows=[], plants=P.plants if not outdoor else [],
-                fires=P.fires, lights=lights, waters=[dict(outline=[r4(p) for p in w["outline"]], level=round(w["at"][2], 3), what=w.get("what", "")) for w in P.water], views={}, people=[], refs=[dict(id=f"ayleid/{name}/{i}", mesh="ARG"+k, type="DOOR" if k in ("AyLeaf", "AyOakLeaf", "AyBookDoor", "AyGeminDark") else "STAT", position=r4((70*x, 70*y, 70*z)), yaw=round(-a, 5)) for i, (k, x, y, z, a) in enumerate(P.refs)] if not outdoor else [])
+                fires=P.fires, lights=lights, waters=[dict(outline=[r4(p) for p in w["outline"]], level=round(w["at"][2], 3), what=w.get("what", "")) for w in P.water], views={}, people=[], refs=[dict(id=f"ayleid/{name}/{i}", mesh="ARG"+k, type="DOOR" if k in ("AyLeaf", "AyWellDoor", "AyOakLeaf", "AyBookDoor", "AyGeminDark") else "STAT", position=r4((70*x, 70*y, 70*z)), yaw=round(-a, 5)) for i, (k, x, y, z, a) in enumerate(P.refs)] if not outdoor else [])
 
 
 def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
@@ -166,6 +166,8 @@ def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
     d.mkdir(parents=True, exist_ok=True)
     shell, pieces = register(P, name)
     rec = record(scene, P, name, kind, outdoor, pieces)
+    if getattr(P,"moving_water",None):
+        rec["moving_water"]=P.moving_water
     if scene == "gemin" and not outdoor:
         if P.lights or P.fires or rec.get("windows"):
             raise ValueError("There is no fixed light in the Orma vaults")

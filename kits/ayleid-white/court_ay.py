@@ -4,10 +4,101 @@ import math
 import numpy as np
 
 import bays
+import bloom_ay as B
 import works_ay as W
 from lite import craft
 from lite.mesh import Mesh
-from stock import WELK, DARK, PAVE, SILVER, TRIM, WHITE, slab, sweep
+from sheets import stains
+from stock import DARK, FLOOD, QUARTZ, SILVER, TRIM, WASH, WELK, WHITE, WORN, sweep, unit
+
+
+def _base(h, state):
+    """A worn square dado with an outward-opening split calyx on each face."""
+    m = Mesh()
+    g = bays.rng("mount"+state)
+    profile = [(.45, 0), (.45,.087), (.43,.116), (.369,.12), (.352,.15),
+               (.33,.16), (.33,h-.143), (.365,h-.101), (.4,h-.097),
+               (.4,h-.058), (.374,h-.042), (.369,h-.01), (.355,h)]
+    r, z = np.array(profile).T
+    # Carry a fracture across both sides of the bevel. Keep the bearing flat.
+    t = np.array([-1,-.89,-.37,.25,.86,1])
+    for i in range(4):
+        face = Mesh()
+        wear = g.random((len(z),len(t)))**5
+        wear[:,[0,-1]] = 0
+        y = r[:,None]-.019*wear
+        y[5:7] = .33
+        x = -r[:,None]*t
+        Z = z[:,None]-.009*wear
+        Z[[0,5,6,-1]] = z[[0,5,6,-1],None]
+        P = np.stack([x,y,Z],2)
+        shade = np.array([.31,.82,1,.66,1,.68,.69,.94,.57,.99,.66,.94,1.])
+        tone = (shade[:,None]*(1-.48*wear))[...,None]*[1,.92,.75]
+        uv = np.stack([x,Z],2)/4+g.random(2)
+        for j in range(len(z)-1):
+            if j==5:
+                continue
+            face.grid(FLOOD,P[j:j+2],uv[j:j+2],tone[j:j+2])
+        face.quad(WHITE,P[5,0],P[5,-1],P[6,-1],P[6,0], None, (.87,.79,.66))
+        for sign in (-1,1):
+            u = np.linspace(0,1,7)
+            path = np.stack((sign*(.025+.3*u**2.8), .33+.005*u,
+                             .15+(h-.266)*u),1)
+            B.bead(face,path,.032,FLOOD,n=5,taper=.79+.47*u)
+            B.folio(face,(sign*.064,.325,.167),(sign*.306,.33,h-.158),
+                    (0,1,0),.062,.023,mat=FLOOD,n=5,shallow=True)
+        u,v,U,V = stains.cells()[g.choice(["dry","moss-2","run-white"])]
+        face.quad(WASH,(.32,.333,.161),(-.32,.333,.161),(-.32,.333,h-.144),(.32,.333,h-.144),
+                  [(u,v),(U,v),(U,V),(u,V)],.79)
+        m.add(face,yaw=math.pi*i/2)
+    for k,level in ((0,0),(-1,h)):
+        a = r[k]
+        p = [(-a,-a,level),(a,-a,level),(a,a,level),(-a,a,level)]
+        m.poly(FLOOD,p if k else p[::-1],col=.78 if k else .42)
+    m.solid((0,0,h/2),(.74,.74,h))
+    return m
+
+
+def _silver(m, center, profile, n=12, band=None):
+    """Turn the shaft and rolled edges. Each stop gives radius, level and tarnish."""
+    r,z,c = np.array(profile).T
+    t = np.linspace(0, math.tau, n+1)
+    p = np.stack([r[:,None]*np.cos(t), r[:,None]*np.sin(t),
+                  np.broadcast_to(z[:,None],(len(r),len(t)))],2)
+    # The dull pins and links keep the forge sheet. For the bright turned
+    # surfaces use the polished, steel-reflecting part of the unlit atlas.
+    uv = np.stack(np.broadcast_arrays(.724+.02*z[:,None]+.06*r[:,None],
+                                      -.044+.088*t/math.tau),2)
+    tone = c[:,None,None]*np.broadcast_to([1.,.64,.53],p.shape)
+    if band is None:
+        m.grid(QUARTZ,p+center,uv,tone)
+        return
+    # Abrasion brightens the two rolls but leaves the inset strap dark.
+    for part in (slice(None,band+1),slice(band+1,None)):
+        m.grid(QUARTZ,p[part]+center,uv[part],tone[part])
+    strap = np.stack(np.meshgrid(t*r[band],SILVER.v("bar",[.02,.98])),2)
+    m.grid(SILVER.mat,p[band:band+2]+center,strap,(.75,.85,1.))
+
+
+def _cuff(m, center, radius, n):
+    r = radius
+    _silver(m,center,[(r,-.039,.52),(r+.018,-.039,1.),(r+.022,-.032,1.),
+                      (r+.017,-.025,.62),(r+.017,.025,.79),(r+.022,.032,1.),
+                      (r+.018,.039,1.),(r,.039,.84),(r,-.039,.52)],n,band=3)
+
+
+def _chain(m, start, end):
+    """Welded eye and alternating links, ending at the collar on the flags."""
+    start, end = np.asarray(start), np.asarray(end)
+    axis = unit(end-start)
+    side = unit(np.cross(axis,[0,0,1]))
+    a = np.linspace(0,math.tau,9)
+    step = np.linalg.norm(end-start)/12
+    for i,c in enumerate(np.linspace(start,end,13)):
+        q = side if i%2 else np.cross(axis,side)
+        path = c+step*(.74*np.cos(a[:,None])*axis+.43*np.sin(a[:,None])*q)
+        sweep(m,SILVER.mat,path,[(-.005,0),(0,-.005),(.005,0),(0,.005)],
+              up=np.cross(axis,q),row=SILVER.v("bar",[.02,.98]),smooth=True)
 
 
 def mount(height=.72, reach=1.72, state="standing"):
@@ -16,94 +107,143 @@ def mount(height=.72, reach=1.72, state="standing"):
     +y faces the viewer. One removed set leaves its silver shoes behind. The
     fallen variant lies on its front with both pins pulled over towards the floor.
     """
-    m = W.plinth(.74, height, row="wells")
-    fallen = state == "fallen"
-    if fallen:
-        m = Mesh().add(W.tilt(m, "x", -math.pi/2), (0, -.32, .45))
-    def at(x, y, z):
-        if fallen:
-            return x, z-.32, .45-y-max(0., z-height)*.178
-        return x, y, z
-
-    for q in (-1, 1):
-        for base, end, w in [(height-.01, height+.065, .106), (height+.065, height+.092, .072)]:
-            craft.member(m, at(q*.135, -.06, base), at(q*.135, -.06, end), w, w,
-                         SILVER, "bar", arris=.008, up=(1, 0, 0))
-        if state != "empty":
-            craft.member(m, at(q*.135, -.06, height+.07), at(q*.135, -.06, height+reach),
-                         .038, .038, SILVER, "worn", up=(1, 0, 0), arris=.005)
-    if state != "empty":
-        # The collar passes between the pins. A riveted tongue holds each cuff.
-        for x, radius, z in ((0, .137, height+reach-.24), (-.135, .07, height+.14), (.135, .07, height+.14)):
-            y = -.06 if not x else .025
-            path = [at(x+radius*math.sin(a), y+radius*math.cos(a), z) for a in np.linspace(0, math.tau, 13)]
-            sweep(m, SILVER.mat, path, [(-.012,-.031),(.012,-.031),(.012,.031),(-.012,.031)],
-                  up=(0, 1, 0) if fallen else (0, 0, 1), row=(SILVER.v("bar",.1), SILVER.v("bar",.9)))
-        if fallen:
-            m.solid((0, height-.32+reach/2, .32), (.34, reach, .20))
-        else:
-            m.solid((0, -.06, height+reach/2), (.31, .08, reach))
+    m = _base(height,state)
+    fallen = state=="fallen"
+    pins = Mesh()
+    for x in (-.135,.135):
+        _silver(pins,(x,-.06,0),[(.092,-.045 if fallen else -.008,.35),(.092,.013,.98),(.08,.019,.93),
+                (.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)])
+        if state=="empty":
+            pins.poly(DARK,[(x+.03*math.cos(a),-.06+.03*math.sin(a),.01)
+                            for a in np.arange(12)*math.tau/12],col=.21)
+            continue
+        _silver(pins,(x,-.06,0),[(.027,.06,.58),(.027,.093,1),(.022,.106,.98),
+                (.022,reach*.52,.91),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)])
+        for z in (reach*.52,reach-.24):
+            _silver(pins,(x,-.06,z),[(.022,-.046,.38),(.048,-.027,.74),(.052,-.02,1),
+                    (.048,.021,.72),(.05,.026,.98),(.022,.036,.97)],band=2)
+        _cuff(pins,(x,.029,.14),.071,14)
+        craft.pin(pins,(x-.026,.11,.14),(x+.026,.11,.14),.019,SILVER,"bar",sides=8)
+    if not fallen:
+        if state!="empty":
+            _cuff(pins,(0,-.06,reach-.24),.117,22)
+            craft.pin(pins,(0,.04,reach-.24),(0,.097,reach-.24),.02,SILVER,"bar",sides=8)
+            m.solid((0,-.06,height+reach/2),(.31,.08,reach))
+        return m.add(pins,(0,0,height))
+    m = Mesh().add(W.tilt(m,"x",-math.pi/2),(0,-.32,.45))
+    # Both rods bent at their shoes. The collar has torn away on its tether.
+    pitch = math.asin(.425/reach)
+    m.add(W.tilt(pins,"x",-math.pi/2-pitch),(0,height-.32,.45))
+    y = height-.32+(reach-.24)*math.cos(pitch)
+    _cuff(m,(-.525,y+.11,.047),.117,22)
+    _chain(m,(-.153,y,.145),(-.408,y+.079,.052))
+    m.solid((0,height-.32+reach/2,.32),(.34,reach,.20))
     return m
 
 
 def oculus(radius=4., side=9., throat=1.7):
-    """Round opening in a square of nine ceiling bays. Tongues overhang the lip."""
+    """A pierced square ceiling with a rolled drip, a carved frieze and a splayed well."""
     m = Mesh()
-    angles = np.linspace(0, math.tau, 49)
-    xy = np.column_stack((np.cos(angles), np.sin(angles)))
-    for i in range(len(angles)-1):
-        d = xy[i:i+2]
-        edge = d*(side/2/np.max(abs(d), axis=1))[:, None]
-        p = np.r_[d*radius, edge[::-1]]
-        m.quad(WHITE, *[(*q, 0.) for q in p], p/4, .80)
-    for r0, z0, r1, z1, band in [(radius,0.,radius-.13,-.12,"mould"),(radius-.13,-.12,radius-.13,.24,"script"),
-                                (radius-.13,.24,radius,.33,"mould"),(radius,.33,radius,throat,"flutes")]:
-        for i in range(12):
-            a = math.tau*i/12
-            W.ringband(m, TRIM, r0, z0, r1, z1, a, a+math.tau/12, 4, bays.band(band))
-    # In a separate interior the hole otherwise opens on a black void.
-    # The translucent day stone sits above the daylight source.
-    m.poly(WELK, [(*q,throat) for q in xy[-2::-1]*radius], None, .88)
-    # The carved tongues terminate below the light so the lip reads in shadow.
-    for i in range(24):
-        a = i*math.tau/24
-        r = radius-.165
-        W.ringband(m, TRIM, r, -.17, r, .07, a-.072, a+.072, 3, bays.band("wells"),.82)
-        W.ringband(m, TRIM, r, .07, radius-.13, .11, a-.072, a+.072, 3, bays.band("mould"))
-    for i in (0, 3, 6, 7, 10, 13, 14):
-        a = i*math.tau/16
-        m.add(W.drape(3, i, (1.1,2.5), .55), ((radius-.10)*math.cos(a), (radius-.10)*math.sin(a), .28),
-              a-math.pi/2)
+    g = bays.rng("court rain")
+    a = np.linspace(0,math.tau,97)
+    xy = np.column_stack([np.cos(a),np.sin(a)])
+    square = xy*(side/2/np.max(abs(xy),axis=1))[:,None]
+    # From the soffit to the open lip. Wear at each arris follows the same
+    # rain tracks up the bore, leaving the more sheltered runs nearly whole.
+    section = [(0,0,.7),(-.11,-.055,.47),(-.14,-.19,.74),(-.061,-.255,.4),
+               (-.088,-.35,.77),(-.197,-.39,.82),(-.259,-.329,1),(-.264,-.268,.69),
+               (-.197,-.241,.42),(-.194,.114,.81),(-.295,.155,.61),(-.305,.222,1),
+               (-.259,.267,.82),(-.152,.298,.56),(-.038,throat-.166,.91),
+               (-.119,throat-.089,.67),(-.13,throat-.028,.94),(-.104,throat,1)]
+    r,z,lum = np.array(section).T
+    wet = np.clip(.4+.27*np.cos(a*7)+.31*np.sin(a*3)+g.normal(0,.27,len(a)),0,1)
+    nick = wet*g.random((len(r),len(a)))**4
+    nick[:,0] = nick[:,-1]
+    wet[0] = wet[-1]
+    R = radius+r[:,None]+.061*nick
+    Z = z[:,None]-.032*nick
+    P = np.concatenate([R[...,None]*xy,Z[...,None]],2)
+    C = lum[:,None,None]*(1-wet[None,:,None]*[.56,.49,.66])*(1-.49*nick[...,None])*[1,.91,.72]
+    soffit = np.stack([P[0],np.column_stack([square,np.zeros(len(a))])])
+    m.grid(FLOOD,soffit,soffit[...,:2]/4,.66)
+    run = np.r_[0,np.cumsum(np.hypot(np.diff(r),np.diff(z)))]
+    for i in range(len(r)-1):
+        row = {2:"knots",8:"script",11:"mould"}.get(i)
+        v = bays.band(row) if row else run[i:i+2]/4
+        uv = np.stack(np.meshgrid(a*radius/4,v),2)
+        m.grid(TRIM if row else FLOOD,P[i:i+2],uv,C[i:i+2],back=True)
+    for i in range(0,96,4):
+        direction = np.r_[xy[i],0]
+        B.folio(m,direction*(radius+.34),direction*(radius-.15)-(0,0,.362),
+                (0,0,-1),g.uniform(.21,.31),.17,mat=WHITE,tone=.78-.28*wet[i],n=5,shallow=True)
+        # Trace the actual triangles of the wettest stones, including the
+        # splay above the frieze. Separate the stain just enough to clear them.
+        for j,k,kind in [(13,14,"run-dark"),(8,12,"moss") if i%8 else (4,8,"moss-2")]:
+            if wet[i:i+4].mean()<g.uniform(.11,.72):
+                continue
+            u,v,U,V = stains.cells()[kind]
+            panel = P[j:k+1,i:i+5]-.005*direction
+            uv = np.stack(np.meshgrid(np.linspace(u,U,5),np.linspace(v,V,k-j+1)),2)
+            m.grid(WASH,panel,uv,.9,back=True)
+    # A separate interior has no sky. Let the wall end at the coping and
+    # light the space beyond with a single cloudy patch of the daylight stone.
+    edge = P[-1]
+    sky = np.column_stack([xy*radius*1.16,np.full(len(a),throat+radius*1.5)])
+    vault = np.stack([edge,sky])
+    m.grid(WELK,vault,vault[...,:2]*.0015+[.342,.322],.95,back=True)
+    m.poly(WELK,sky[-2::-1],sky[-2::-1,:2]*.0015+[.342,.322],.95)
     return m
 
 
 def throat(radius=.46, span=3.):
-    """A sunken grille with a continuous walkable lip. Height zero is the flags."""
+    """Wet stone pitched towards a fluted drain and a recessed grille."""
     m = Mesh()
-    edge = span/2
-    hole = [(radius*math.cos(a), radius*math.sin(a), 0) for a in np.linspace(0, -math.tau, 33)[:-1]]
-    corners = [(-edge,-edge,0), (edge,-edge,0), (edge,edge,0), (-edge,edge,0)]
-    m.poly(PAVE, corners, [(x/4,y/4) for x,y,_ in corners+hole], .86, [hole])
-    W.ringband(m, TRIM, radius, -.15, radius, .01, 0, math.tau, 32, bays.band("flutes"))
-    W.ringband(m, TRIM, radius, .015, radius+.14, .005, 0, math.tau, 32, bays.band("mould"))
-    m.poly(DARK, [(x,y,-.15) for x,y,_ in reversed(hole)], None, .15)
+    a = np.linspace(0,math.tau,65)
+    xy = np.column_stack([np.cos(a),np.sin(a)])
+    edge = xy*(span/2/np.max(abs(xy),axis=1))[:,None]
+    rim = xy*(radius+.14)
+    t = np.array([0,.23,.65,1])[:,None,None]
+    p = rim+t*(edge-rim)
+    P = np.concatenate([p,np.zeros((*p.shape[:2],1))],2)
+    shade = np.clip(.36+.47*t+.081*np.sin(9*a[:,None])+ .09*np.cos(27*a[:,None]),.17,.86)
+    m.grid(FLOOD,P,P[...,:2]/4,shade*[1,.94,.86],back=True)
+    section = [(radius+.14,0),(radius+.108,.008),(radius+.103,.015),(radius+.066,.013),
+               (radius+.058,.005),(radius+.019,.014),(radius,.001),(radius,-.052),(radius,-.21)]
+    m.lathe(WORN,(0,0,0),section,n=64,col=[.5,.76,.93,.85,.34,.88,.72,.44,.16])
+    m.poly(DARK,[(*q,-.21) for q in radius*xy[:-1]],col=.12)
+    for i in range(32):
+        x,y = xy[i*2]
+        craft.pin(m,(x*radius,y*radius,-.21),(x*radius,y*radius,-.01),
+                  .016,W.BRONZE,"worn",sides=6)
     for x in np.linspace(-.87*radius,.87*radius,9):
         d = math.sqrt(radius**2-x**2)
-        craft.member(m, (x,-d,-.05), (x,d,-.05), .044, .065, W.BRONZE, "bar", arris=.004)
+        craft.member(m,(x,-d,-.112),(x,d,-.112),.032,.065,W.BRONZE,"bar",arris=.004)
     m.solid((0,0,-.26),(span,span,.5))
     return m
 
 
 def inlay(outer=3.55, inner=.59, petals=8):
-    """Dark flush petal outlines taper to the gutter, on the flag joints."""
+    """Dark stone leaf outlines with narrow, burnished edging set into the flags."""
     m = Mesh()
+    t = np.linspace(0.,1.,24)
+    r = inner+(outer-inner)*t
     for a in np.arange(petals)*math.tau/petals:
-        for sign in (-1, 1):
-            t = np.linspace(0., 1., 13)
-            r = inner+(outer-inner)*t
-            u = a+sign*.92*math.pi/petals*np.sin(t*math.pi)
-            p = np.stack([r*np.cos(u), r*np.sin(u), .008+0*t], 1)
-            sweep(m, DARK, p, [(-.052,-.008),(.052,-.008),(.052,.002),(-.052,.002)],
-                  scale=.35+.65*np.sin(t*math.pi), col=.65)
-    W.ringband(m, DARK, outer-.02, .005, outer+.055, .005, 0, math.tau, 64, col=.7)
+        for sign in (-1,1):
+            u = a+sign*.88*math.pi/petals*np.sin(t*math.pi)
+            xy = np.stack([r*np.cos(u),r*np.sin(u)],1)
+            normal = unit(np.gradient(xy,axis=0)[:,::-1]*[1,-1])
+            w = .011+.071*np.sin(t*math.pi)**.68
+            # Six faces from one worn shoulder to the other, flush at each side.
+            s = np.array([-1,-.91,-.73,0,.73,.91,1])[:,None]
+            z = np.array([0,.009,.008,.011,.008,.009,0])[:,None]+(.001 if sign>0 else 0)
+            P = np.concatenate([xy+normal*(s*w)[...,None],np.broadcast_to(z,(len(s),len(t)))[...,None]],2)
+            for j,k in ((0,1),(1,2),(2,4),(4,5),(5,6)):
+                Q = P[j:k+1]
+                if j in (1,4):
+                    uv = np.stack(np.meshgrid(r,SILVER.v("bar",[.01,.99])),2)
+                    m.grid(SILVER.mat,Q,uv,.62,back=True)
+                else:
+                    m.grid(WORN,Q,Q[...,:2]/3.2,.53,back=True)
+    m.lathe(WORN,(0,0,0),[(outer+.062,0),(outer+.05,.005),(outer-.03,.005),
+                           (outer-.04,0)],n=128,col=[.43,.68,.64,.43])
     return m

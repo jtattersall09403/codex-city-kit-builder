@@ -79,3 +79,11 @@ Where a passage interrupts the scale apron, place a `bloom_ay.threshold_foot` at
 For a public entrance set `bloom_ay.song_door()` at the hinge bay's centre 25 cm behind the wall face. The pivot is on the centre line. The upper ring of the handle projects 27.5 cm toward +Y. This is a load door, so nothing in its facing belongs to the stationary wall. Use `jamb_growth` on the wall face at ground level for a wet entrance. Use `bank_stones(seed)` in place of the dry fall near an open roof. The spread and collision are the same.
 
 On a wet tier use the lower-right cell of `AyShed` for piled leaves. The two smaller sprays occupy u=.50–.75 and .75–1 in the lower half. The other three cells retain the wisp, scatter and thick beds from the shared straw sheet. At the song door the wall growth is only a climber. Provide the two ferns in the joint by plant rows.
+
+### Open shaft and silver court
+
+Set `ward_ay.split_arch`, `arch_leaves` and `arch_growth` together on the path centre. Match the span of the first two, and the span, height and seed of the first and third. At the usual 5.52 m spacing and 9.25 m height, bury the common origin 5 cm into the mound. Only the main stone has collision. A ward leans towards local +Y. Sample the actual triangle directly under its foot.
+
+A twelve-sided well takes six `well_ay.spiral(5)` flights per 4.5 m storey or five `spiral(6)` flights. The wall lies along X and the room is on +Y. Set the next flight at +30 degrees round the well and 15 cm up per tread. Keep the last bay clear for the landing. Place `coping` against the inner face at the top, skipping the landing. Centre `heath` on the entire shaft for each apron wedge. It returns to ground 10 cm below the paving. Keep `well_ay.jamb` on the wall when the load door moves.
+
+In a square court omit nine ceiling bays and the centre floor bay. At their common centre set `court_ay.oculus` at the ceiling and `throat` and `inlay` on the floor. Leave the centre 92 cm clear for the drops. Seat `well_ay.crown` on the upper lip facing inwards. A `court_ay.mount` faces +Y, with feet 27 cm apart and shafts rising 1.72 m above the stone. The empty version retains two sockets. Allow 2.2 m in front for the fallen pins and chain. A `well_ay.memory` panel fits a 20 cm deep blind arch with its base 59 cm above the floor. Its three poses are part of the stonework.

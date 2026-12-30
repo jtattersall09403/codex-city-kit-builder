@@ -1,0 +1,193 @@
+{
+ "leave": "The dead were people. Leave the small animal displays out.",
+ "study_sha": "eb693b84ae28fca6a8f135d89ee79383875789e288303e85eea907a83782040b",
+ "renders": [
+  "into-the-court.jpg",
+  "along-the-gallery.jpg",
+  "down-the-shaft.jpg",
+  "the-workroom.jpg",
+  "the-tomb.jpg"
+ ],
+ "renders_sha": [
+  "6b18c05d6966503c1678a1cc078bfe0c073c7ae5ef8f733675ded9c187795aa6",
+  "245c95460f10ad70552d1158c50b14c85f2b5dbcd476e98af0ccea9e9242eb77",
+  "0a63a02691fac9d32df441d21b97b6524660bcbcaf583b9278e5bfb0b3611b9c",
+  "bb44c09467387b6c600d9a8c63d0d9579f8ee49fc38b33352ca359f6b903b584",
+  "aba5598cb75b6915a4a7ba70c0c3c4b2fb8eadc2a5ddca0d4170a0cebc78a68d"
+ ],
+ "whole": {
+  "score": 58,
+  "says": "The fluted colonnade, restraint rows and inset flower frame the drain clearly. A bright ribbed lid and sparse black roots flatten the light well. Clean repeated edges, empty paving and dull fittings lose the study’s sense of broken, damp masonry and abandoned work."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Tall flutes meet twin rolls and overlapping, pointed leaves sweeping out to the vault.",
+   "ours": [
+    1,
+    0,
+    3.4,
+    4.5
+   ],
+   "render": 1,
+   "there": "Polished deep flutes, narrow bands and a squat flaring cup of separated wedges.",
+   "says": "Strong relief on the shafts. The study carries finer folded edges up and out through several layers of leaves.",
+   "score": 73
+  },
+  {
+   "square": "A2",
+   "shows": "Stepped stone lip of the open well, vines rooted along its top and trailing under the edge.",
+   "ours": [
+    2.8,
+    0,
+    5.2,
+    3.6
+   ],
+   "render": 1,
+   "there": "Regular vertical grooves above one thin patterned band and a few bare strands.",
+   "says": "The rim lacks the projecting stone courses, irregular stains and many sizes of growth that give the study depth.",
+   "score": 38
+  },
+  {
+   "square": "A3",
+   "shows": "Projecting curved cornice with stained joints, deep soffit and wet hanging vegetation.",
+   "ours": [
+    4.9,
+    0,
+    7.3,
+    3.5
+   ],
+   "render": 1,
+   "there": "Smooth pale reveal and flat underside crossed by angular black roots.",
+   "says": "The study has a broken, overgrown silhouette and wet seams through the mouldings. The repeating bright surface above reads as a lid.",
+   "score": 40
+  },
+  {
+   "square": "A4",
+   "shows": "Two flower capitals with incised triangular roots and curled blade tips beneath ribbed vaults.",
+   "ours": [
+    6.5,
+    0,
+    9,
+    4
+   ],
+   "render": 1,
+   "there": "Matching heavy polygonal caps with small raised motifs under solid plates.",
+   "says": "The study separates the tips in silhouette and models the transitions into vault ribs more deeply.",
+   "score": 71
+  },
+  {
+   "square": "B1",
+   "shows": "Paired bright uprights with sliding rings and linked cuffs on stepped sockets carved with raised pointed ribs.",
+   "ours": [
+    0,
+    1.4,
+    4.2,
+    10
+   ],
+   "render": 2,
+   "there": "Repeated arch reliefs and flat caps holding brown poles with thick horizontal fittings and rings.",
+   "says": "The study separates collars, shiny rod surfaces, cuffs and chain links more clearly. Our poles read as rough timber.",
+   "score": 60
+  },
+  {
+   "square": "B2",
+   "shows": "Faceted blue flame cradled in branching bronze with a twisting stem and flared foot against stained stone.",
+   "ours": [
+    1.1,
+    4.2,
+    2.7,
+    7.8
+   ],
+   "render": 2,
+   "there": "A bright cluster of crystals in an engraved shallow bowl on a straight dark post.",
+   "says": "Crystal facets hold up. The study adds an openwork cradle, branching supports and a sculpted foot.",
+   "score": 65
+  },
+  {
+   "square": "B3",
+   "shows": "Pointed passage edged in layered ribs, flanked by crystal lamps and opening onto a cluttered workbench.",
+   "ours": [
+    4,
+    3.7,
+    6,
+    6
+   ],
+   "render": 1,
+   "there": "A narrow dark opening with a pale flat border, pedestal lamps and adjacent recessed panels.",
+   "says": "The study has deeper nested mouldings, streaked jambs and a furnished view through. The workbench in the separate room is bare.",
+   "score": 56
+  },
+  {
+   "square": "B4",
+   "shows": "A toppled carved socket with twin inset collars and long metal rods lies across a raised curb.",
+   "ours": [
+    7,
+    5.3,
+    10,
+    8.4
+   ],
+   "render": 1,
+   "there": "Rectangular fallen plinth on a level floor with two brown rods and heavy polygonal loops.",
+   "says": "The study shows chipped carved faces, angled weight against a step, fine ferrules and bright wear along the rods.",
+   "score": 57
+  },
+  {
+   "square": "C1",
+   "shows": "Carved masonry broken across the relief with irregular chips and grit gathered at the foot.",
+   "ours": [
+    3.4,
+    6.4,
+    5,
+    7.9
+   ],
+   "render": 3,
+   "there": "Pale rectangular blocks of several sizes scattered over the lower shaft pattern.",
+   "says": "No carved remnants, splintered edges or small fragments tie these to damaged architecture in the court.",
+   "score": 34
+  },
+  {
+   "square": "C2",
+   "shows": "Interlaced broad dark inlays with fine borders in wet, jointed flagstones around the drain.",
+   "ours": [
+    2.6,
+    5.9,
+    5.2,
+    7.9
+   ],
+   "render": 1,
+   "there": "Dark narrow loops with angular turns on regularly jointed textured slabs.",
+   "says": "The petals read clearly. The study has finer edging, smoother crossings and more varied wear across the stone.",
+   "score": 69
+  },
+  {
+   "square": "C3",
+   "shows": "Recessed circular drain with a cut lip where several leaf bands merge across the slick floor.",
+   "ours": [
+    4.6,
+    5.9,
+    7.1,
+    7.9
+   ],
+   "render": 1,
+   "there": "A pale ring around a metal grate with thin intersecting bands.",
+   "says": "The bars add detail but the lip is flat and bright. The study models a much deeper throat and weathered transitions into the inlay.",
+   "score": 71
+  },
+  {
+   "square": "C4",
+   "shows": "Large fallen stone split diagonally with crushed corners, moss streaks and little spalls beside it.",
+   "ours": [
+    3.9,
+    6.45,
+    5.1,
+    7.8
+   ],
+   "render": 3,
+   "there": "A cluster of squared offcuts with similar neat bevels in the lower shaft.",
+   "says": "The study has a deep fracture, rough chipped planes and moss following the edge. No such rubble breaks up the court foreground.",
+   "score": 32
+  }
+ ],
+ "whole_sha": "fecc2551aff3c57da97aa39c716fbdb5c8be5b500fbfdc8eb37f3682d7175fdb"
+}
