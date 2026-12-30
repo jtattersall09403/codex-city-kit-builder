@@ -5,7 +5,7 @@ import numpy as np
 import bays
 import works_ay as W
 from bloom_ay import bead, folio, outline
-from stock import WHITE, TRIM, BRONZE, SILT, DARK, slab, jag
+from stock import FLOOD, WHITE, TRIM, BRONZE, SILT, DARK, slab, jag
 from lite import cliff
 from lite.mesh import Mesh
 
@@ -23,10 +23,11 @@ def steps(run=3.,rise=1.5,width=3.,n=10,seed=8):
         slab(m,WHITE,-width/2,y+.045,width/2,y+d,z-.02,z+h-.029,.006,.57)
         for x,u in zip(seams,seams[1:]):
             slab(m,WHITE,x+.001,y+.023,u-.001,y+d,z-.016,z+h,.012,.95)
-            k=g.integers(13,24)
+            k=g.integers(18,27)
             a=np.linspace(x+.003,u-.003,k)[None]
             chip=g.uniform(.0,.009,k)*g.choice([.14,1.,1.4],k)
-            chip+=np.exp(-((a[0]-g.uniform(x,u))/.064)**2)*g.uniform(.014,.061)
+            chip=.58*chip+.21*np.roll(chip,-1)+.21*np.roll(chip,1)
+            chip+=np.exp(-((a[0]-g.uniform(x,u))/.064)**2)*g.uniform(.011,.044)
             Y=np.array([.028,-.006,-.017,-.008,.038])[:,None]+chip
             Y+=.022*np.exp(-(a/.68)**2)
             Z=np.array([-.079,-.065,-.039,-.014,0])[:,None]-chip*1.16
@@ -117,24 +118,22 @@ def _chips(m,g,at,extent,tone=.85,n=7):
 
 
 def _lichen(m,g,profile,angles,n):
-    """Irregular olive cushions rooted in the fillets, with recessed skirts."""
-    for _ in range(n):
-        a=g.choice(angles)+g.normal(0,.11)
-        radius,z=profile[g.integers(len(profile))]
-        size=g.uniform(.013,.046)
-        u=np.array([np.cos(a),np.sin(a),0])
-        v=np.array([-u[1],u[0],0])
-        t=np.arange(6)*math.tau/6
-        w=g.uniform(.66,1.22,6)*size
-        rim=(w*np.cos(t))[:,None]*v+(w*np.sin(t))[:,None]*[0,0,.78]
-        root=radius*u+[0,0,z]
-        crown=root+size*.65*u+.17*rim[0]
-        pts=np.stack([root+rim-.011*u,crown+rim*.61])
-        pts=np.concatenate([pts,pts[:,:1]],1)
-        colour=np.array([.29,.39,.135])*g.uniform(.64,1.43)
-        uv=np.stack([pts@v,pts[...,2]],2)/.43
-        m.grid(WHITE,pts,uv,colour,True)
-        m.poly(WHITE,pts[1,:-1],uv[1,:-1],colour*1.24)
+    """Lichen follows the turns of the moulding in low lobed colonies."""
+    r,z=np.array(profile).T
+    for i in range(n//3):
+        a=g.choice(angles)+g.normal(0,.139)
+        k=int(g.integers(0,len(r)-2))
+        t=np.linspace(-1.,1.,8)[None,:]
+        h=np.array([0.,1.,2.])[:,None]
+        span=g.uniform(.09,.45)
+        theta=a+span*t*(1-.18*(h-1)**2)+g.uniform(-.035,.035,(3,8))
+        buds=g.uniform(.001,.017,(3,8))*(1-t**4)
+        offset=buds-.011*t**6-.006*(h-1)**2
+        R=r[k:k+3,None]+offset
+        Z=z[k:k+3,None]+.004*np.sin(36*theta)
+        pts=np.stack((R*np.cos(theta),R*np.sin(theta),Z),2)
+        tint=g.uniform(.42,1.23,(3,8,1))*[.221,.32,.093]
+        m.grid(FLOOD,pts,np.stack((theta*.56,Z*1.5),2),tint,True)
 
 
 def stump(radius=.306,high=1.94,veins=13,seed=21):
@@ -172,7 +171,7 @@ def stump(radius=.306,high=1.94,veins=13,seed=21):
     tint=tone[...,None]-stain[...,None]*(1-f[...,None])**3*[.31,.23,.35]
     m.grid(WHITE,p,np.stack(np.broadcast_arrays(a/math.tau,z/4),2),tint,True)
     _fault(m,p[-1],g)
-    _lichen(m,g,[base[i] for i in (1,3,5,8,10,12,14,16)],patches,62)
+    _lichen(m,g,base[1:],patches,62)
     # Cracks traverse the ridges. Interpolate on the very same polygon chords.
     def seam(a0,z0,da,dz,w,steps):
         t=np.linspace(0,1,steps)
@@ -290,18 +289,20 @@ def braid(r=.32,z=1.71,scale=1.):
         t=np.linspace(0,1,10)[:,None]
         h=(1.106 if j%2 else .901)
         f=np.linspace(-1.,1.,7)[None,:]
-        width=.143*np.sin(math.pi*(.932*t+.031))**.71
+        width=.159*np.sin(math.pi*(.932*t+.031))**.71
         x=width*f
-        z=3.752+h*(t-.123*t**9)+.036*f**2*np.sin(math.pi*t)
-        r=.312+.239*np.sin(t*1.396)+.223*t**8
+        z=3.683+h*(t-.123*t**9)+.036*f**2*np.sin(math.pi*t)
+        r=.266+.286*np.sin(t*1.396)+.223*t**8
         r=r+.044*np.sin(math.pi*t)*(.61*f**2+1.31*np.cos(f*math.pi/2)**10)
         P=r[...,None]*u+x[...,None]*v+z[...,None]*[0.,0.,1.]
         uv=np.stack((.31+x/4,z/4),2)
         c=.863+.093*np.cos(f*math.pi*2)-.156*(1-t)**5
-        m.grid(WHITE,P,uv,c,True)
+        m.grid(WHITE,P,uv,c*.91,True)
         m.grid(WHITE,P-.026*u,uv,c*.84,True,back=True)
         for k in (0,-1):
             bead(m,P[:,k]-.012*u,.016,WHITE,normal=u,n=4)
+    m.lathe(WHITE,(0,0,0),[(.31,3.675),(.368,3.711),(.382,3.744),(.371,3.779),(.34,3.791)],
+            32,[.72,.84,.91,.85,.62],a1=math.pi)
     # Four open lancets spring from the cup. Alternate the rake of their
     # rims so the pierced shape is legible in profile down the aisle.
     bead(m,[(0,.238,2.327),(0,.363,2.49),(0,.461,2.72),(0,.526,2.99)],
@@ -330,7 +331,7 @@ def scatter(seed=39):
     """Broad flaked limestone under a fan of small chips and loose chert."""
     m=Mesh()
     g=bays.rng(str(seed))
-    for i in range(109):
+    for i in range(182):
         a=g.uniform(0,math.tau)
         r=g.uniform(.49,1.38)
         # Keep the largest slabs to the sides of the shaft, off the stair.
@@ -341,7 +342,7 @@ def scatter(seed=39):
         elif i<26:
             size=g.uniform(.074,.127)
         else:
-            size=g.uniform(.014,.064)
+            size=g.uniform(.006,.062) if i<104 else g.uniform(.004,.029)
         offset=np.array([r*math.cos(a)-.10,r*math.sin(a)-.39,-.003])
         axes=size*np.array([1.,g.uniform(.41,.96),g.uniform(.24,.99)])
         _chips(m,g,offset,axes,g.uniform(.67,1.),8 if i<26 else 5)
@@ -384,6 +385,17 @@ def bridge(width=4.94,rise=1.37):
         for q in (-1,1):
             bead(m,[(q*r,.048*j,-.613),(q*r,.048*j,.0)],.06,WHITE,n=7)
     for q in (-1,1):
+        # Gather all four hanging ribs onto a single stepped impost, then
+        # return its lower point into the reveal of the witness niche.
+        x=q*(width*.5+.11)
+        slab(m,WHITE,x-.226,-.083,x+.226,.335,-.682,-.58,.022,.86,under=True)
+        m.lathe(WHITE,(x,.112,0),[(.021,-1.18),(.091,-1.096),(.119,-.879),
+                (.17,-.756),(.164,-.726),(.217,-.708),(.218,-.662)],24,.78)
+        for j in range(7):
+            f=math.pi*(1.04+.92*j/6)
+            d=np.array([math.cos(f),math.sin(f),0.])
+            folio(m,np.array([x,.112,-1.114])+d*.065,
+                  np.array([x,.112,-.69])+d*.182,d,.075,.037,.016,WHITE,.92,n=5)
         for j in range(5):
             a=.108*j+.188
             folio(m,(q*2.47,-.065,.03),(q*(2.47+.133*j)*math.cos(a),-.024,1.409),

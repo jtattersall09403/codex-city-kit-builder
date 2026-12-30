@@ -48,7 +48,9 @@ def shaft(h=6.,radius=.34,count=12,stone=WHITE,seed=0):
     P=np.stack([r*np.cos(t),r*np.sin(t),np.broadcast_to(z[:,None],r.shape)],2)
     uv=np.stack(np.broadcast_arrays(t[None]/(2*pi),z[:,None]/4),2)
     tone=(.93+.07*np.cos(t*count))*np.interp(z,[0,.6,h*.85,h],[.44,1.,.96,.65])[:,None]
-    m.grid(stone,P,uv,tone,True)
+    stain=np.clip((.24+.081*np.cos(6*t)+.112*np.sin(17*t)-z[:,None]/h)*3.1,0.,1.)
+    c=tone[...,None]*(1-stain[...,None]*[.82,.56,.89])
+    m.grid(stone,P,uv,c,True)
     for i in range(count):
         a=2*pi*i/count
         f=np.array([math.cos(a),math.sin(a),0.])
@@ -707,17 +709,19 @@ def apron(w=3.,d=1.53,h=.55,seed=0):
     wet=np.clip((.26+np.exp(-Z*11)+.43*(Z/.45)**3)*damp+.14*g.random(X.shape),0,1)
     m.grid(FLOOD,np.stack([X,0*Z+d+.002,Z],2),np.stack([X,Z],2)/4,
            .76-wet[...,None]*[.68,.575,.72],back=True)
-    from roots_ay import _wash
+    from roots_ay import _wash, _ivy
     for i in range(6):
         a=g.uniform(-w/2+.24,w/2-.24)
         size=g.uniform(.13,.42)
         _wash(cover,g,np.array([a,d+.044,.006]),np.array([1.,0,0]),
               np.array([0.,-1.,0]),size*1.52,size)
-        for j in range(9):
-            x=a+g.uniform(-.14,.14)
+        _ivy(m,g,np.array((a,d+.094,h-.012)),np.array([0.,1.,0.]),size*.83,size*1.17)
+        for j in range(6):
+            x=a+g.uniform(-.17,.17)
             q=g.uniform(.012,.061)
             length=size*g.uniform(.11,1.)*(1-abs(x-a)*4)
-            cliff.card(cover,(x-q,d+.064,h),(x+q,d+.064,h),
+            crest=h+g.uniform(-.031,.021)
+            cliff.card(cover,(x-q,d+.064,crest),(x+q,d+.064,crest+.019),
                        (g.uniform(-.04,.04),.012,-length),'beard',
                        N=(0,1,0),bow=.016,col=1.35)
             cliff.card(cover,(x-q,d+.063,h+.006),(x+q,d+.063,h+.006),

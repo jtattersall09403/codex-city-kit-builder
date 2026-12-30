@@ -7,19 +7,21 @@
   "across-the-break.jpg",
   "at-the-fallen-pier.jpg",
   "hands-of-the-witness.jpg",
-  "at-the-vise.jpg"
+  "at-the-vise.jpg",
+  "at-the-last-stone.jpg"
  ],
  "renders_sha": [
-  "58c1682e5871993c1de5b538f1fbae2af10c3fe19ffdfac5863583633f402686",
-  "f8a9ab9d1da71403f822d5fa27dca70d468736d09e929a662358944ad8f678c3",
-  "69ad41caf8915f9dcb5e6bcd0fa574905c1a4c6d2a58e2cbe1a51bf66472b3b1",
-  "e4daad7290d29d4ab60ce64acae8e15ab10e7493834162c7c4d2b3caca9c1bfb",
-  "7fae1ec13c1311ab6c8338a68b20874c1be974e3d93dba998119c32db52bda9c",
-  "db2e771c26bf7b53492eda5153a08c57455bde04445041a2a51c87e447e07a96"
+  "c77c83841cd3af4b6fd67f0e9e7eeca83c14acb530dc686bfa68188db86a36c0",
+  "17c4168b63bba14097d034fd878a4391d4b0e813406fb4817306f4f40d108975",
+  "a19acc385a12b41a66bd1f9537c7e8fed813e502fe5595d8460bec1f64838fa8",
+  "6aa1977c7c13968f16c3e4288c6ac70eb1303206e9522952336208091dda642f",
+  "c8fce260d3bfffa533db91436370955dcf97d4e78887f19078c366ae4fd8472f",
+  "a4dd0b4427e208aa2ddff69b6780bd10d8a79317af3359e4ffb6b8664b084269",
+  "4508db262fa6dd9f1f642fa0dbc8f5157d89d1060050f5c007480dfa403c169b"
  ],
  "whole": {
-  "score": 90,
-  "says": "The study carries the crystal procession through the full depth. Here the frames bunch halfway down and a dark staircase cuts off the view behind the small white gem."
+  "score": 86,
+  "says": "The study carries detail deeper down the aisle. Here the dark pendants merge with the back wall and the sharp pale patches at the column necks draw the eye away."
  },
  "squares": [
   {
@@ -32,9 +34,9 @@
     8.4
    ],
    "render": 5,
-   "there": "Broad curling leaves over flutes, open metal cage and white stone of light.",
-   "says": "The study has finer turned rings and raised leaf rims. The crystal loses its interior facets in white glare.",
-   "score": 89
+   "there": "Folded petal crown, ribbed stem and split brass lamp with icy crystal.",
+   "says": "Our petal tips bend in abrupt flats and the collar breaks into white spikes over the flutes. The study carries a fine continuous bead around each leaf.",
+   "score": 82
   },
   {
    "square": "A2",
@@ -46,9 +48,9 @@
     3.75
    ],
    "render": 1,
-   "there": "Nested ribs spring from dark pointed corbels beside deep lotus coffers.",
-   "says": "The study has a continuous junction from petal to spreading rib. Here a blunt dark wedge obscures the springing.",
-   "score": 91
+   "there": "Curved vault ribs above a lotus crown, recessed leaf panels and hood.",
+   "says": "The study joins its ribs cleanly into one springing. Ours terminate in broad flat cuts and dark rectangular ledges above the leaves.",
+   "score": 84
   },
   {
    "square": "A3",
@@ -60,9 +62,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Stepped coffers flank a white opening with branching roots and foliage over a ribbed fan.",
-   "says": "The study exposes broken courses and rubble around the roots. Here the coffer frames run cleanly to the opening.",
-   "score": 92
+   "there": "Stepped coffer frames, pointed relief petals, trailing roots and a ribbed fan.",
+   "says": "Our fan has substantial depth. The study gives the breach a richer broken rim with exposed stone courses and branching fine roots.",
+   "score": 91
   },
   {
    "square": "A4",
@@ -74,9 +76,9 @@
     5.8
    ],
    "render": 5,
-   "there": "Sculpted eyelids and mouth beneath a gold-lined stone hood and recessed arch.",
-   "says": "The face and finely lined hood carry as much modelling as the layered recess in the study.",
-   "score": 96
+   "there": "Closed eyelids, modelled mouth, gilded hood rim and split arched surround.",
+   "says": "Our face adds detail but the hood sits nearly flush against the forehead and the seams over the brow lose the depth of the study’s folded cowl.",
+   "score": 90
   },
   {
    "square": "B1",
@@ -88,9 +90,9 @@
     8
    ],
    "render": 2,
-   "there": "Grained timbers, angled braces, large bolts, threaded screw and double arched shelves with marked blocks.",
-   "says": "The fittings and screw provide depth comparable to the worn timbers and recessed stock in the study.",
-   "score": 95
+   "there": "Pinned beams, diagonal braces, threaded spindle and arched shelves with clasped boxes.",
+   "says": "Our fastenings and thread are full. The study has more timber wear, with split ends and dents that catch the light across the grain.",
+   "score": 92
   },
   {
    "square": "B2",
@@ -102,9 +104,9 @@
     10
    ],
    "render": 5,
-   "there": "Individual fingers grip a faceted stone between banded cuffs and overlapping folds.",
-   "says": "The hands and stepped cuffs have finer articulation than the study and the drapery retains deep cuts.",
-   "score": 97
+   "there": "Carved fingers around a pale prism between gold cuffs and overlapping folds.",
+   "says": "The individually curled fingers, layered cuffs and deep crossing folds give comparable carving detail.",
+   "score": 96
   },
   {
    "square": "B3",
@@ -116,9 +118,9 @@
     7.25
    ],
    "render": 4,
-   "there": "Bronze circles with bosses and hanging blue prisms above carved bases, ending in a white diamond.",
-   "says": "The study gives each pendant clear facets and a fine chain. Here the dark prisms merge with the pillars and the end gem reads as a flat white shape.",
-   "score": 87
+   "there": "Linked pendants in bolted bronze forks on petal plinths, with a bright stone beyond.",
+   "says": "The mounts are richly built. The study retains distinct bevels down the row where our dark blue pendants lose their facets.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -130,9 +132,9 @@
     9.9
    ],
    "render": 4,
-   "there": "Broad grooves below a slanted jagged stone break and branching dark fissure.",
-   "says": "The study carries smaller chips and split flute edges down from the break. Here the fissure keeps a hard black outline across smooth stone.",
-   "score": 91
+   "there": "Rough pitched fracture and a forked dark fissure across broad flutes.",
+   "says": "The study carries finer fluting through the break with small chips and erosion along the crack. Our crack has a uniform dark edge.",
+   "score": 90
   },
   {
    "square": "C1",
@@ -144,9 +146,9 @@
     10
    ],
    "render": 6,
-   "there": "Strapped timber feet with thin splinters beside stacked jointed stone drums.",
-   "says": "The study has more crushed wood at the feet and fine cracks radiating across the bed. Here the courses have regular blunt seams.",
-   "score": 90
+   "there": "Strapped wooden feet, projecting slivers and three courses of jointed stone under a ram.",
+   "says": "Our fittings are detailed but the bed has uniformly rounded joints and the slivers repeat at both feet. The study has richer spalling and loose wood.",
+   "score": 87
   },
   {
    "square": "C2",
@@ -158,9 +160,9 @@
     10
    ],
    "render": 1,
-   "there": "Chipped jointed treads between straight coping stones with partial arches below.",
-   "says": "The study breaks the stair lips into many worn facets and carries joints and staining across the coping. Here the coping is a smooth strip.",
-   "score": 88
+   "there": "Mottled stairs with offset joints, bites in the noses and smooth side caps.",
+   "says": "The study shows rough exposed aggregate along broken lips and deep joints. Our bites are broad flat triangles and the side caps look untouched.",
+   "score": 85
   },
   {
    "square": "C3",
@@ -172,9 +174,9 @@
     10
    ],
    "render": 4,
-   "there": "Forked metal stems cross jointed reflective slabs beside raised stone leaves.",
-   "says": "The uneven slab sheen and depth of the relief match the study, with extra detail along the metal stems.",
-   "score": 96
+   "there": "Branching brass lines across irregularly stained tiles between carved stands.",
+   "says": "Our slab joints and relief are strong. The metal branches end abruptly above the tiles where the study has fine tapered joins.",
+   "score": 93
   },
   {
    "square": "C4",
@@ -186,10 +188,10 @@
     10
    ],
    "render": 3,
-   "there": "Rounded mouldings dotted with green clumps, loose fluted drum and angular chips.",
-   "says": "The study has moss sunk into seams and broken stone of many sizes. Here growth forms spaced green lumps and the drum ends and rubble have plain polygon faces.",
-   "score": 85
+   "there": "Rounded base rings with green clumps, a ribbed drum and angular stones.",
+   "says": "Our moss forms separated polygonal beads and the rubble has smooth planar faces. The study has creeping growth in the grooves and chips down to grit.",
+   "score": 81
   }
  ],
- "whole_sha": "dd5594db7dbc89b82f06e7547d682494f013325e348cf2b004b7fcc9c0d7531e"
+ "whole_sha": "addb4d16a5255045157f2369c6d1fab3dee375c60b25734b418113a8202c1fad"
 }

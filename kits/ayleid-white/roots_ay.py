@@ -8,7 +8,7 @@ import math
 import numpy as np
 
 import bays
-from stock import FOLIAGE, LEAF, leaf, FLOOD, PAVE, TRIM, BARK, unit
+from stock import FOLIAGE, LEAF, leaf, FLOOD, PAVE, TRIM, SILT, BARK, unit
 from lite import cliff, climber
 from lite.mesh import Mesh
 
@@ -238,6 +238,39 @@ def _runner(seed, i, deep, rise, rows, width, hand, height):
     return p
 
 
+def drift(seed=0,hand=1,height=5.85):
+    """Catch the mud and leaf mould banked under the roots between the two open cheeks."""
+    m=Mesh()
+    g=bays.rng(f"seat-silt-{seed}")
+    paths=[_runner(seed,i,.8,.42,8,1.42,hand,height) for i in range(6)]
+    x=np.linspace(-6.24,.81,45)
+    # A longitudinal rib follows each runner. Earth sits below the bark
+    # across the daylight side and returns into the tread on either edge.
+    centres=np.stack([np.interp(x,p[::-1,0],p[::-1,1]) for p in paths])
+    levels=np.stack([np.interp(x,p[::-1,0],p[::-1,2]) for p in paths])
+    extent=np.interp(x,[-6.24,-5.83,-3.,-.6,.81],[.17,1.14,1.46,1.25,.53])
+    t=np.linspace(-1.,1.,15)[:,None]
+    y=t*extent+.072*np.sin(4*x+6*t)+.08*np.cos(t*2.1-2.63*x)
+    zref=np.minimum(.42,(x+.41)*.525)
+    zref+=np.interp(x,[-6.24,-5.62,-1.,.81],[-.37,0.,0.,-.46])
+    d=np.abs(y[:,None,:]-centres[None,:,:])
+    z=np.max(levels[None,:,:]-.27*d-.26*d**2,axis=1)
+    z=np.minimum(zref+.168,z)-.114-.53*t**6+g.normal(0,.039,y.shape)
+    z[:,0]-=.5
+    z[:,-1]-=.72
+    shade=np.clip(.87+.21*np.sin(3*x+4*y)-.24*np.cos(6*y-x)+g.normal(0,.11,z.shape),.27,1.)
+    v=y/4
+    X=np.broadcast_to(x,y.shape)
+    m.grid(SILT,np.stack((X,y,z),2),np.stack((X/4,v),2),shade[...,None]*[.54,.63,.28],True)
+    cover=bays.m_cover(m)
+    for _ in range(16):
+        j=g.integers(1,14)
+        i=g.integers(4,39)
+        at=np.array([x[i],y[j,i],z[j,i]])
+        _rosette(cover,g,at,g.uniform(.48,.95))
+    return m
+
+
 def runners(seed=0, deep=.8, rise=.42, rows=8, width=1.42, thickness=.28, hand=1, height=5.85):
     g = bays.rng(f"fall-{seed}")
     m = Mesh()
@@ -247,7 +280,7 @@ def runners(seed=0, deep=.8, rise=.42, rows=8, width=1.42, thickness=.28, hand=1
         phase = i*2.4+.3*seed
         t = np.linspace(0,1,len(path))
         r = thickness*g.uniform(.84,1.26)*(1-.97*t)**.84
-        _bark(cover,path,r,8,phase,g.uniform(.81,1.14))
+        _bark(cover,path,r,7,phase,g.uniform(.81,1.14))
     return m
 
 
@@ -358,7 +391,7 @@ def ties(seed=0, deep=.8, rise=.42, rows=8, hand=1, height=5.85):
                         (base+tip)*.5+(.08,cross,.045),
                         tip+(.31,cross*.74,.09),
                         tip+(.17,cross*.24,-.76)],19)
-            _bark(cover,p,g.uniform(.052,.107)*np.linspace(1.,.059,len(p)),6,i+j,.88)
+            _bark(cover,p,g.uniform(.052,.107)*np.linspace(1.,.059,len(p)),5,i+j,.88)
     return m
 
 
@@ -418,6 +451,7 @@ def dress(P, Z):
         x,y = 13.51*hand,1.61
         height = (5.85,4.69)[i]
         P.put(f"AyStormCrown{i}",lambda: crown(i,height=height),x,y,Z+3.36,a)
+        P.put(f"AySiltPocket{i}",lambda: drift(i,hand,height),x,y,Z+3.36,a)
         P.put(f"AyRootFibres{i}",lambda: fibres(i,hand,height),x,y,Z+3.36,a)
         P.put(f"AyRootArms{i}",lambda: sprigs(i,height=height),x,y,Z+3.36,a)
         P.put(f"AyRootTies{i}",lambda: ties(i,hand=hand,height=height),x,y,Z+3.36,a)

@@ -524,8 +524,8 @@ def seat_end(rows=10, deep=.80, rise=.42, thickness=.52):
         z = i*rise
         y = thickness/2
         bed = z if i else -.25
-        slab(m, TRIM, x, -y, end, y, bed, z+rise+.015, .018,
-             row=band("knots" if i % 3 == 0 else "plain"))
+        slab(m, TRIM if i%3==0 else FLOOD, x, -y, end, y, bed, z+rise+.015, .018,
+             row=band("knots") if i%3==0 else None)
         m.solid(((x+end)/2, 0, (bed+z+rise)/2), (end-x, thickness, z+rise-bed))
     return m
 
@@ -956,7 +956,7 @@ def keystone(live=True, oval=False, chip=0):
         # Each broken shard ends on its own oblique fracture plane.
         n = 7
         angles = np.arange(n)*math.tau/n+.39*chip
-        radius = .235 if live else .119
+        radius = .235 if live else .158
         waist = np.stack([radius*np.cos(angles), radius*np.sin(angles), 1.98+.045*np.sin(angles)], 1)
         end = (0, 0, 1.40) if live else (.045*math.cos(chip), .015, 1.55+.10*chip)
         for i, point in enumerate(waist):
@@ -969,7 +969,7 @@ def keystone(live=True, oval=False, chip=0):
                     # A quartz splinter retains silver on the broken side.
                     if i in (0,2,3,5,6):
                         m.tris(WHITE,[a,b,tip],[(.01,.35),(.11,.32),(.07,.94)],
-                               np.array([.38,.69,1.])*[.43,.94,.74,.61,.91,1.,.62][i])
+                               np.array([.64,.91,1.14])*[.57,1.,.87,.72,.91,1.23,.89][i])
                         continue
                     v = SILVER.v("worn", .15)
                     m.tris(SILVER.mat, [a,b,tip], [(0,v), (.16,v), (.08,SILVER.v("worn", .86))],
@@ -986,7 +986,7 @@ def keystone(live=True, oval=False, chip=0):
                 ring=centre+.047*np.stack([np.cos(angles),np.sin(angles),.37*np.sin(2*angles)],1)
                 for k,v in enumerate(ring):
                     u=ring[(k+1)%n]
-                    c=np.array([.39,.68,.92])*(.76+.24*math.sin(angle+k))
+                    c=np.array([.68,.91,1.06])*(.89+.13*math.sin(angle+k))
                     m.tris(WHITE,[v,u,top],[(0,.4),(.021,.4),(.01,.47)],c)
                     m.tris(WHITE,[u,v,toe],[(0,.4),(.021,.4),(.01,.36)],c*.69)
         m.solid((0, 0, .395), (.93, .93, .79))

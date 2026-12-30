@@ -169,10 +169,10 @@ def inside():
             h.refs=[r for r in h.refs if not (r[0] in ("AyPierHalf","AyPierUpHalf") and r[1:3]==(x,y) and r[3]<-2.)]
             h.put("AyLotusPier",nave.fluted_pier,x,y,-7.5,q*math.pi/2)
             h.put("AyWelkPlait",nave.braid,x,y,-7.5,q*math.pi/2)
-            h.light((x-q*.82,y,-4.003),(.51,.73,1.),32,4.8,"the forked wall crystal")
+            h.light((x-q*.82,y,-4.003),(.51,.73,1.),18,4.8,"the forked wall crystal")
     for q in (-1,1):
         h.put("AyWelkWall",W.lamp_wall,9+q*1.42,34.17,-5.78,q*math.pi/2)
-        h.light((9+q*1.002,34.17,-5.44),(.93,.91,.79),108,6.5,"crystal over the lower stair")
+        h.light((9+q*1.002,34.17,-5.44),(.93,.91,.79),69,6.5,"crystal over the lower stair")
     # The arcade behind the press holds the metal dies.
     h.refs=[r for r in h.refs if not (r[0]=="AyWallGrate0" and r[1:3]==(4.5,39.))]
     h.put("AyWallArch0",lambda:bays.wall("arch"),4.5,39.,-7.5,-math.pi/2)
@@ -310,3 +310,6 @@ CLOSE["inside"].update({
     "hands of the witness": ((11.48,37.63,-4.13),(11.97,39.72,-4.12),22),
 })
 CLOSE["inside"]["at the last stone"] = ((9.02,51.01,-6.05),(10.27,53.,-5.78),24)
+
+CLOSE["outside"]["in the fork"] = ((6.84,3.65,Z+1.76),(10.4,1.86,Z+2.06),26)
+CLOSE["inside"]["under the vault"] = ((9.2,37.77,-5.03),(7.04,40.46,-3.61),19)
