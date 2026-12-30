@@ -54,8 +54,8 @@ A people is made by its **set**: a handful of its own pieces, a colour, a patter
 1. **Make the study** of its outside, and as you come to each room, of that room, as [studies.md](../studies.md) says. One picture may stand for two rooms only when it shows both. Judge it by `docs/owner-taste.md`; at most three tries.
 2. **Read it as a benchmark.** Write down what it has that you would not have thought of: how deep the relief is, where the edges are worn, how many layers of things lie on a shelf, how the light falls, what hangs, what is mended. It sets the level of detail, the finish and the composition. It is no list of what must be there, and where it differs from the place's words, the words win.
 3. **Build, furnish and dress** to that level at the first go.
-4. **Set your own render beside it**, from the same height and angle, in one picture (`cities/show-<lane>/progress/pairs/`). Say what is poorer in yours: form, depth, material, wear, amount.
-5. **Cut your render in tiles**, three by three or closer, open each at full size, and look for what is badly placed or made: a thing that floats, sinks or goes through another, a bare plane, a stretched or repeated surface, nonsense.
+4. **Have it held against the study, whole and square by square**, by a fresh reader with `tools/closeup.py`, as [studies.md](../studies.md#hold-your-render-against-it) says. The reader takes each of the study's twelve squares, says what it shows, finds that thing in your picture and compares the two enlarged. The tool writes the verdict; you never do.
+5. **Cut your render in tiles too**, three by three or closer, open each at full size, and look for what is badly placed or made: a thing that floats, sinks or goes through another, a bare plane, a stretched or repeated surface, nonsense.
 6. **Cure at the lowest level that owns it and go back to 4**, until yours is the study's equal. If two rounds bring it no nearer, change the method and not the numbers.
 
 Each study is a row of `docs/identities/<lane>/studies/studies.json`; `python tools/studied.py check show-<lane>` names every scene and room without a study or still short of it, and `tools/handover.py check` fails on them. Something already built without a study gets one now, and goes through steps 4 to 6.
@@ -74,10 +74,12 @@ Each study is a row of `docs/identities/<lane>/studies/studies.json`; `python to
 
 The owner, 30 December 2026: "all loose items must be able to be picked up by a player. Anything any agent places that looks like it should be possible for a player to pick up and get in inventory must be."
 
-So what lies about loose (on a table, a shelf, a bed, a floor, in a basket or an open chest) is an item laid by a `goods` row, never cast into the model under it. Two things that hang are otherwise:
+So what lies about loose (on a table, a shelf, a bed, a floor, in a basket or an open chest) is an item laid by a `goods` row, never cast into the model under it. Three things are otherwise:
 
 - **Hung herbs, garlic, fish and game are harvested where they hang**, like Skyrim's own: the player takes the food or the herb and the stalk stays. Skyrim holds `Skyrim.esm:034D30` garlic braid, `034D2D` dried elves ear, `034D2C` dried frost mirriam, `038B0F` and `038B0E` rabbit, `038B0D` and `038B0C` pheasant. For another herb or fish make the hanging bunch as a small model of its own, its zero at the hook, with a row of kind `harvest` in `kits/<kit>/items.json` that says in `gives` which held ingredient or food it yields.
 - **Tools, rope, nets and the like that hang on a wall, a peg or a beam may be part of the room**, as the owner said the same day ("that's probably fine").
+
+- **Books.** The owner, the same day: "it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout." So most of a full shelf or a heap is one model, and among them, in every room and scene that has books, real ones stand and lie where a hand would reach. Choose each by its title, for who lived there and what the place is about, from [books.jsonl](../../kits/core/furnish/books.jsonl): 885 titles with their sort, value and what they teach. `grep -i marsh kits/core/furnish/books.jsonl` finds the ones on a subject. No title over and over, a spell tome or a skill book only where the place's words give one.
 
 What is truly part of the building (a skull built into a gable, a jar walled in), or too big to carry, is made so that it looks it.
 
