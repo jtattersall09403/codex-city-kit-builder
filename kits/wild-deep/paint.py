@@ -362,7 +362,7 @@ def egg():
     child = ease(np.abs(curl-.75), .12, .40)*ease(np.hypot((u-.42)/.07, (v-.64)/.045), .8, 1.3)
     gl = _srgb(60, 110, 210)*(.07*low*child*(.35+.65*plate))[..., None]+_srgb(130, 185, 255)*(.34*vein_*(.55+.45*plate))[..., None]
     crack_ = np.exp(-(_cells(474, 18, .06)[0]/.022)**1.4)
-    dead = mix(_srgb(12, 12, 13), _srgb(52, 50, 46), (plate*(.45+.3*own)+.12*n1).clip(0, 1)[..., None])*(1-.85*crack_)[..., None]
+    dead = mix(_srgb(38, 40, 44), _srgb(118, 114, 104), (plate*(.45+.3*own)+.12*n1).clip(0, 1)[..., None])*(1-.85*crack_)[..., None]
     left = (X < .5)[..., None]
     return np.where(left, c, dead).astype("f4"), (.010*plate+.004*keel-.004*vein_-.010*np.where(X < .5, 0, crack_)).astype("f4"), np.where(X < .5, .55, .25).astype("f4"), 1., None, np.where(left, gl, 0).clip(0, 1).astype("f4")
 
@@ -379,8 +379,6 @@ def made(name):
     if name == "WilCove":                                              # the shore came out as black as wet coal: its pebbles and bones must be seen by an egg's light
         n_ = len(d)//2
         d[n_:, :n_] = np.clip(d[n_:, :n_]*1.7+8, 0, 235)
-    if name == "WilVault":
-        d = np.clip((.55*d+.45*d.mean(-1, keepdims=True)*np.array([1.06, .98, .96]))*1.45+10, 0, 245)
     if name in ("WilKiln", "WilRoots", "WilSeam", "WilFig"):
         wet = wet*.6
     OUT.mkdir(parents=True, exist_ok=True)
@@ -390,8 +388,10 @@ def made(name):
         hot = ease(q[..., 0]-1.25*q[..., 1:].max(-1), .05, .24)*ease(q[..., 0], .16, .42)
         red = ease(q[..., 0]/np.maximum(q[..., 1], .02), 1.7, 2.3)*ease(q[..., 0], .14, .34)      # wine red glass with the day behind it
         red[SIZE_//2:] = red[:, :SIZE_//2] = 0
+        q = q*(1-red[..., None]*np.array([.12, .62, .52]))
+        d = q*255
         hot = np.maximum(hot, .55*red)
-        q = q/np.maximum(q.max(-1, keepdims=True), .35)*.95
+        q = q/np.maximum(q.max(-1, keepdims=True), .35)*np.where(red[..., None] > .05, np.array([.80, .16, .20]), np.array([.95, .55, .30]))
         Image.fromarray((q*hot[..., None]*255).clip(0, 255).astype("u1")).save(OUT/f"{name}_g.png", compress_level=1)
     Image.fromarray(d.clip(0, 255).astype("u1")).save(OUT/f"{name}.png", compress_level=1)
     Image.fromarray(np.dstack([n, np.resize(wet, n.shape[:2])*255]).clip(0, 255).astype("u1")).save(OUT/f"{name}_n.png", compress_level=1)
@@ -611,7 +611,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink, *(None,)*7)))
+                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink, *(None,)*6)))
 
 
 def mark(name):

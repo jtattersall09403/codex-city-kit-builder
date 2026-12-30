@@ -148,8 +148,11 @@ def fall_stacks():
     s.piece("Anchor", p.anchor(), kind="furniture", at=(-9.6, -8.6, float(foot(-9.6, -8.6))-.1), yaw=1.1)
     s.piece("HalfHull", works.boat(5.4, 1.6, .62, BLEACHED, "lapped", REED, seed=5), kind="furniture", at=(8.4, -9.4, float(foot(8.4, -9.4))+.35), yaw=1.9)
     m = mesh.Mesh()
-    for x, y in ((11.2, -14.6), (12.2, -12.2)):                        # rope coiled down on the jetty
-        g.tube(m, REED.mat, [(x+(.30-.0035*i)*math.cos(i*.55), y+(.30-.0035*i)*math.sin(i*.55), 1.29+.0016*i) for i in range(70)], .022, 5, tile=1.)
+    for x, y in ((11.2, -14.6), (12.2, -12.2), (11.3, -9.4)):            # rope thrown down in coils on the jetty
+        for q in range(9):
+            a_, r_, u, v = np.linspace(0, math.tau, 15), R.uniform(.17, .34), R.uniform(-.05, .05), R.uniform(-.05, .05)
+            craft.rope(m, [(x+u+r_*math.cos(b), y+v+r_*R.uniform(.88, 1.)*math.sin(b), 1.275+.021*q+.012*math.sin(3*b+q)) for b in a_], .020, REED, sides=5)
+        craft.rope(m, g.smooth([(x+.25, y, 1.29), (x+.5, y-.3, 1.275), (x+.35, y-.8, 1.275), (x+.6, y-1.2, 1.275)], 9), .020, REED, sides=5)
     s.piece("JettyRope", m, kind="furniture")
     s.piece("LandingJetty", works.jetty([(11.6, -6.6), (11.8, -16.5)], 2., BLEACHED, REED, z=1.25, water=0., foot=-3.6, start=True), kind="building")
     m = mesh.Mesh()                                                    # nets and washed sailcloth on lines from house to house
@@ -192,6 +195,29 @@ def fall_stacks():
             u, v = a+(b-a)*t0+(0, -.72, -.12), a+(b-a)*t1+(0, -.72, -.12)
             p.netswag(m, u, v, R.uniform(.8, 1.4), R, .2, 1 if not kk else 0, **{q: w for q, w in kk.items() if q != "floats"})
     s.piece("StackNets", m, kind="building")
+    m = mesh.Mesh()                                                    # her sterns: slack ropes from rail to rail, strings of shell, weed that has dried on them
+    for k, L_, half in (("SternB", 7., 2.5), ("SternA", 6.2, 2.1), ("BowC", 5., 1.5)):
+        x, y, zf, _ = at[k]
+        for z0 in (2.75, 1.9):
+            for a, b in zip(np.linspace(-half, half, 4)[:-1], np.linspace(-half, half, 4)[1:]):
+                craft.rope(m, craft.sag(np.array((x+a, y-L_-.42, zf+z0+.3)), np.array((x+b, y-L_-.42, zf+z0+.3)), .34, 8), .02, REED, sides=4)
+        for u in np.linspace(-half*.9, half*.9, 7):
+            p.shellstring(m, (x+u, y-L_-.45, zf+3.0), R, R.randrange(3, 7), .16)
+        for sg in (-1, 1):
+            craft.rope(m, craft.sag(np.array((x+sg*(half+.12), y-.6, zf+2.7)), np.array((x+sg*(half-.05), y-L_*.92, zf+3.1)), .7, 10), .022, REED, sides=4)
+            p.netswag(m, (x+sg*(half+.10), y-L_*.30, zf+2.5), (x+sg*(half+.02), y-L_*.72, zf+2.7), 1.5, R, .2, 1)
+        p.netswag(m, (x-half*.8, y-L_-.3, zf-.35), (x+half*.8, y-L_-.3, zf-.35), 1.4, R, mat=NET, half=(.52, .985), floats=0)
+    s.piece("SternRigging", m, kind="building")
+    m = mesh.Mesh()                                                    # what the tide and the wind leave under a cliff
+    W_ = [(x, y, H.drop((x, y, 4.))) for x, y in ((R.uniform(-24, 24), R.uniform(-9, -3.2)) for _ in range(420)) if abs(x) > 5 and math.sin(x*.9)*math.sin(y*1.1+2) > .05]
+    from furnishing import SPOTS
+    g.grass(m, [q for q in W_ if q[2] is not None and .7 < q[2] < 2.6 and all(np.hypot(q[0]-k[2], q[1]-k[3]) > 1.5 for k in SPOTS["FallStacks"])][:110], R, (.35, .95), (.66, .72, .40), 10)
+    for x, y, a, L_, r_ in ((14.6, -9.6, .3, 2.6, .16), (17.8, -7.0, 1.2, 1.9, .12), (-12.2, -10.6, 2.6, 2.4, .15), (6.4, -7.0, .8, 1.7, .11), (-18.8, -9.4, .2, 2.2, .13), (20.4, -10.8, 2.2, 1.6, .10)):
+        u = np.array([math.cos(a), math.sin(a)])*L_/2
+        P = [(x+u[0]*k, y+u[1]*k+.10*math.sin(k*4), (H.drop((x+u[0]*k, y+u[1]*k, 4.)) or 0.)+r_*.6) for k in (-1, -.4, .3, 1)]
+        g.tube(m, DRIFT, g.smooth(P, 8), r_*np.array([.5, 1., .9, 1.1, .85, .7, .5, .12]), 7, col=R.uniform(.8, 1.1))
+        g.tube(m, DRIFT, [P[1], np.array(P[1])+(.3, .2, .35), np.array(P[1])+(.5, .25, .75)], [r_*.5, r_*.35, .01], 5, col=.95)
+    s.piece("Wrack", m, kind="building")
     # doors
     x, y, zf, m = at["ClamC"]
     dx, dy, _, a = m.door
@@ -272,6 +298,9 @@ def clam_house():
         s.reserve(f"plank-{i+1}", "top", (at[0], at[1], at[2]+.005), yaw, (L-.08, .24, .36), True)
     g.coil(m, (2.72, -3.55, 2.0), (-1, .2, 0), R, .26)
     p.netswag(m, (1.0, -2.45, 2.60), (2.6, -2.5, 2.58), .7, R, .30, 4)
+    X_, Z_ = np.linspace(-5.2, 5.2, 14), np.linspace(2.05, 5.4, 6)     # the cliff over the shell's hinge, where the two meet
+    G = np.array([[(x, .42+.22*math.sin(x*1.9+z)+.14*math.sin(x*4.1-z*2.3)+.25*(z-2.05), z) for x in X_] for z in Z_])
+    m.grid(SEA, G, G[..., [0, 2]]/4.5, np.array([.62, .60, .56]), True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[1] > 0)
     s.piece("ClamHouseFrame", p.shade(m, (.66, .58, .50), (DRIFT,)), kind="furniture")
     m = mesh.Mesh()
     p.chartshell(m, (2.42, -2.55, .0), -1.15, R, 1.65)
@@ -289,6 +318,7 @@ def clam_house():
     s.zone("A", (-2.9, -4.6, 0), (2.9, -.1, 2.4), 2.3)
     s.zone("B", (-2.3, .3, 0), (2.3, 4.2, 2.3), 2.2)
     s.reserve("ledge", "top", (-.9, 5.2, .55), math.pi, (2.2, .8, .8), True)
+    s.fire("bed-lamp", "lantern", (1.7, 2.2, 1.95), light_at=[.9, 2.6, 1.7], fixture="held: a lantern on a peg by the bed")
     s.light("lights", (.9, -5.0, 1.6), 5.5, (.62, .76, .92), 1.5, True, "daylight", "the sea's light through the panes in the front")
     s.ambient = (.044, .048, .054), (.024, .025, .026), (.034, .037, .041)
     s.extra.update(exposure=1.0, haze=.003)
@@ -328,9 +358,9 @@ def stern_cabin():
     n_ = mesh.Mesh()
     p.netswag(n_, (-.28, 0, 0), (.28, 0, 0), .8, rand("kelp"), .03, 0, mat=NET, half=(.52, .985))
     s.store("KelpBunch", n_, kind="furniture")
-    for x, y in ((.75, -4.36), (1.45, -4.36), (-1.25, -6.94), (-.7, -6.94)):
+    for x, y in ((.75, -4.36), (1.2, -4.36), (-1.2, -4.36), (-1.9, -5.6)):
         s.use("KelpBunch", (x, y, 2.84), .05*x)
-    for x, y, n in ((-.75, -1.76, 5), (.85, -1.76, 4), (-.5, -4.36, 6), (.45, -6.94, 5), (1.35, -6.94, 4)):
+    for x, y, n in ((-.75, -1.76, 5), (.85, -1.76, 4), (-.5, -4.36, 6), (1.75, -4.36, 5), (-1.75, -4.36, 4)):
         p.shellstring(m, (x, y, 2.86), R, n)
     for x, y in ((-.3, -1.76), (.4, -1.76), (.25, -4.36), (0., -6.94)):  # hooks in the beams
         craft.chain(m, [(x, y, 2.86), (x, y, 2.70)], RUST, "bar", link=.05, bar=.006)

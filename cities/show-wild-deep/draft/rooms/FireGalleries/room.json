@@ -1399,20 +1399,6 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    14.445,
-    6.8272,
-    -1.1138
-   ],
-   "yaw": 1.0994,
-   "scale": 0.95,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/49",
-   "mesh": "ARGWilSeamWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
     19.6079,
     6.6975,
     -1.8542
@@ -1422,8 +1408,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/50",
-   "mesh": "ARGWilSeamWallB",
+   "id": "show-wild-deep/FireGalleries/49",
+   "mesh": "ARGWilSeamWallA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1436,8 +1422,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/51",
-   "mesh": "ARGWilBurntWallB",
+   "id": "show-wild-deep/FireGalleries/50",
+   "mesh": "ARGWilSeamWallB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1450,8 +1436,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/52",
-   "mesh": "ARGWilBurntWallA",
+   "id": "show-wild-deep/FireGalleries/51",
+   "mesh": "ARGWilBurntWallB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1464,8 +1450,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/53",
-   "mesh": "ARGWilBurntWallB",
+   "id": "show-wild-deep/FireGalleries/52",
+   "mesh": "ARGWilBurntWallA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1478,8 +1464,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/54",
-   "mesh": "ARGWilBurntWallA",
+   "id": "show-wild-deep/FireGalleries/53",
+   "mesh": "ARGWilBurntWallB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1492,22 +1478,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/55",
-   "mesh": "ARGWilSeamWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    12.1181,
-    1.2503,
-    -0.7002
-   ],
-   "yaw": -1.89027,
-   "scale": 0.95,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/56",
-   "mesh": "ARGWilSeamWallB",
+   "id": "show-wild-deep/FireGalleries/54",
+   "mesh": "ARGWilBurntWallA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1520,8 +1492,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/57",
-   "mesh": "ARGWilBurntWallB",
+   "id": "show-wild-deep/FireGalleries/55",
+   "mesh": "ARGWilSeamWallA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1534,8 +1506,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/58",
-   "mesh": "ARGWilBurntWallA",
+   "id": "show-wild-deep/FireGalleries/56",
+   "mesh": "ARGWilSeamWallB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1548,7 +1520,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/59",
+   "id": "show-wild-deep/FireGalleries/57",
    "mesh": "ARGWilBurntWallB",
    "type": "STAT",
    "slot": null,
@@ -1562,36 +1534,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/60",
+   "id": "show-wild-deep/FireGalleries/58",
    "mesh": "ARGWilBurntWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.1014,
-    2.3544,
-    0.7481
-   ],
-   "yaw": 0.66085,
-   "scale": 1.2401585513031161,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/61",
-   "mesh": "ARGWilSeamWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.356,
-    -0.445,
-    0.6922
-   ],
-   "yaw": 1.6667,
-   "scale": 1.2906914532614604,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/62",
-   "mesh": "ARGWilSeamWallB",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1604,7 +1548,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/63",
+   "id": "show-wild-deep/FireGalleries/59",
    "mesh": "ARGWilBurntWallB",
    "type": "STAT",
    "slot": null,
@@ -1618,7 +1562,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/64",
+   "id": "show-wild-deep/FireGalleries/60",
    "mesh": "ARGWilBurntWallA",
    "type": "STAT",
    "slot": null,
@@ -1632,8 +1576,8 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/65",
-   "mesh": "ARGWilBurntWallB",
+   "id": "show-wild-deep/FireGalleries/61",
+   "mesh": "ARGWilSeamWallA",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1646,77 +1590,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/66",
-   "mesh": "ARGWilBurntWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    11.3263,
-    -0.6938,
-    -0.8562
-   ],
-   "yaw": -2.09709,
-   "scale": 0.95,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/67",
-   "mesh": "ARGWilSeamWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    27.9779,
-    4.0576,
-    -2.7813
-   ],
-   "yaw": 1.74813,
-   "scale": 1.2476259974841073,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/68",
-   "mesh": "ARGWilSeamWallB",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    27.8338,
-    3.031,
-    -2.9324
-   ],
-   "yaw": 1.44242,
-   "scale": 1.2500488208938287,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/69",
-   "mesh": "ARGWilBurntWallB",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    16.9031,
-    5.3144,
-    -1.1213
-   ],
-   "yaw": -2.36706,
-   "scale": 0.95,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/70",
-   "mesh": "ARGWilBurntWallA",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    13.1452,
-    5.3595,
-    -0.7147
-   ],
-   "yaw": 0.62333,
-   "scale": 0.95,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/71",
+   "id": "show-wild-deep/FireGalleries/62",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1730,7 +1604,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/72",
+   "id": "show-wild-deep/FireGalleries/63",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1744,7 +1618,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/73",
+   "id": "show-wild-deep/FireGalleries/64",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1758,7 +1632,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/74",
+   "id": "show-wild-deep/FireGalleries/65",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1772,7 +1646,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/75",
+   "id": "show-wild-deep/FireGalleries/66",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1786,7 +1660,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/76",
+   "id": "show-wild-deep/FireGalleries/67",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1800,7 +1674,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/77",
+   "id": "show-wild-deep/FireGalleries/68",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1814,7 +1688,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/78",
+   "id": "show-wild-deep/FireGalleries/69",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1828,7 +1702,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/79",
+   "id": "show-wild-deep/FireGalleries/70",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1842,7 +1716,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/80",
+   "id": "show-wild-deep/FireGalleries/71",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1856,7 +1730,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/81",
+   "id": "show-wild-deep/FireGalleries/72",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1870,7 +1744,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/82",
+   "id": "show-wild-deep/FireGalleries/73",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1884,7 +1758,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/83",
+   "id": "show-wild-deep/FireGalleries/74",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1898,7 +1772,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/84",
+   "id": "show-wild-deep/FireGalleries/75",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1912,7 +1786,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/85",
+   "id": "show-wild-deep/FireGalleries/76",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1926,7 +1800,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/86",
+   "id": "show-wild-deep/FireGalleries/77",
    "mesh": "ARGWilBurntRoof",
    "type": "STAT",
    "slot": null,
@@ -1940,7 +1814,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/87",
+   "id": "show-wild-deep/FireGalleries/78",
    "mesh": "ARGWilShrineSet",
    "type": "STAT",
    "slot": null,
@@ -1954,7 +1828,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/88",
+   "id": "show-wild-deep/FireGalleries/79",
    "mesh": "ARGWilShrineTable",
    "type": "STAT",
    "slot": null,
@@ -1968,7 +1842,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/89",
+   "id": "show-wild-deep/FireGalleries/80",
    "mesh": "ARGWilDarkFire",
    "type": "DOOR",
    "slot": null,
@@ -1982,7 +1856,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/90",
+   "id": "show-wild-deep/FireGalleries/81",
    "mesh": "ARGWilSaltCrystal",
    "type": "STAT",
    "slot": null,
@@ -1996,7 +1870,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/91",
+   "id": "show-wild-deep/FireGalleries/82",
    "mesh": "ARGWilHollowSalt",
    "type": "STAT",
    "slot": null,
@@ -2010,7 +1884,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/92",
+   "id": "show-wild-deep/FireGalleries/83",
    "mesh": "ARGWilSulphur",
    "type": "STAT",
    "slot": null,
@@ -2024,7 +1898,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/93",
+   "id": "show-wild-deep/FireGalleries/84",
    "mesh": "ARGWilBoilingPans",
    "type": "STAT",
    "slot": null,
@@ -2039,9 +1913,9 @@
   }
  ],
  "cost": {
-  "triangles": 273049,
-  "draws": 105,
-  "placed": 94,
+  "triangles": 249649,
+  "draws": 96,
+  "placed": 85,
   "models": 28,
   "solids": 1221
  }

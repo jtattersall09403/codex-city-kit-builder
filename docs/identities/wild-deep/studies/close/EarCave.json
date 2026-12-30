@@ -1,17 +1,17 @@
 {
- "leave": "the largest shells near the eye",
+ "leave": "the largest shells near the eye; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "0d24897ec2fb9fb2414e50c78519d2766d01691cffc2c7568022d7e82108a0b7",
  "renders": [
   "stacks-by-the-fall-7.jpg",
   "stacks-by-the-fall-8.jpg"
  ],
  "renders_sha": [
-  "0b110c7860d76f6f6294b10864d93fa666bae97c0c207f1be2841f24ce0d1f12",
-  "e35e1216c79dc1e3fd27bb45bef31d50e40e21643ed916f1c67221d5c255b7f8"
+  "3604bf4315a5a337f1f812ff64347e377e2519aeb9f405551420b9c95cb777a2",
+  "7c336df0cc3e1da8cedba753272dfeae57755c14e4dc742e6e0a9d32789e7c53"
  ],
  "whole": {
-  "score": 70,
-  "says": "cave, floor and pool near the study; study richer in shell form and pearl, twisted cords, and the offering foreground (ledge, lamp, cairns, coins, shells); ours has brown eggs, flat swirl discs, a blown-out lamp"
+  "score": 76,
+  "says": "study richer: ribbed and pearl-lined shells with thick lips on twisted rope and a dressed offering; ours many smooth brown domes, flat discs and rainbow-swirl faces, candle glare, a shell hiding the lamp post"
  },
  "squares": [
   {
@@ -25,8 +25,8 @@
    ],
    "render": 1,
    "there": "shell strings before layered rock",
-   "says": "study richer: shells have ribs, lips and pearl; ours mostly smooth tan eggs and flat discs, little edge or wear",
-   "score": 75
+   "says": "study richer: ribbed ridged shells; ours smooth brown domes and flat small discs, rock as good",
+   "score": 70
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4
    ],
    "render": 1,
-   "there": "big flat holed shell, many strings, rock",
-   "says": "study richer: near shells are deep cups with thick lips; ours a flat disc with rainbow-swirl paint that reads as plastic",
-   "score": 65
+   "there": "shell strings, large ear shell face, teal rock",
+   "says": "study richer: deep pearl shells with thick lips; ours face a flat rainbow swirl paint, cord a flat striped strip",
+   "score": 68
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     5
    ],
    "render": 1,
-   "there": "flat swirl disc on thin striped strip, many strings",
-   "says": "study richer: thick twisted rope and ribbed shells with depth; our cord is a flat striped strip, shells are flat cards seen edge-on",
-   "score": 55
+   "there": "large shell face, thin cords, many small shells",
+   "says": "study richer: thick round twisted rope and ridged shells; ours flat ribbon cords, edge-on shells as flat cards, swirl paint",
+   "score": 60
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     5
    ],
    "render": 1,
-   "there": "string with shell dish and discs before rock",
-   "says": "study richer: ribbed shells and small pearl strings; ours sparse, discs thin, one dark dish",
-   "score": 70
+   "there": "one string with a dark ear shell before rock",
+   "says": "study richer: ribbed shells and more strings at the edge; ours sparse, shell near black",
+   "score": 82
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "rock wall, pebbles, strings, candle, glowing horn",
-   "says": "study richer: our candle corner is a blown-out white horn-shaped thing lying on its side with red blobs, candle a ribbed cylinder",
-   "score": 70
+   "there": "rock wall, pebbles, candle, hanging shells",
+   "says": "near equal rock; ours candle glare burns out the corner",
+   "score": 85
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "pool with sculpted rim, shells, pale flat lamp",
-   "says": "study richer: shell lamp is a blurred flat pale sheet with no scallop or flame, no lit warmth; pool water flat and duller",
-   "score": 65
+   "there": "ear shells, shell lamp, pool",
+   "says": "study richer: crisp pearl abalone and a ridged shell bowl with flame; ours lamp a washed translucent smear, abalone dull and flat",
+   "score": 68
   },
   {
    "square": "B3",
@@ -108,8 +108,8 @@
     6
    ],
    "render": 1,
-   "there": "pool, rim, hanging shells",
-   "says": "study richer: water has no ripple or glow depth, hanging shells include smooth brown balls",
+   "there": "pool rim, hanging shells",
+   "says": "pool rim equal; study richer in shell relief and rope; ours smooth brown balls",
    "score": 80
   },
   {
@@ -122,9 +122,9 @@
     6.5
    ],
    "render": 1,
-   "there": "shell dish and disc on a string, stone stack",
-   "says": "study richer: ribbed shells threaded in sequence; ours two plain pieces, dark",
-   "score": 75
+   "there": "string of two dark shells, cairn, rock",
+   "says": "study richer: ribbed ridged shells on the string; ours dim flat discs",
+   "score": 80
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "plain plank table, one candle, red blobs",
-   "says": "study richer: rough rock ledge with melted candles, coins, scallops and cairn; ours a flat bench with almost nothing on it",
-   "score": 30
+   "there": "rock ledge with candles and cairns",
+   "says": "study richer: faceted rock, shaped dripped candles, shells and coins; ours stubby white blocks, grey smeared wax, blurred dark ledge",
+   "score": 55
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9
    ],
    "render": 1,
-   "there": "big shell hiding a thin post with flat pale dish",
-   "says": "study richer: carved clam bowl on bark post, cairns, coins, pearls, shells at its foot; ours has none at the foot",
-   "score": 30
+   "there": "large shell back covering the lamp post",
+   "says": "study richer: lamp on a bark post ringed by cairns, shells and pearls; ours post hidden, no cairns or shells at its foot",
+   "score": 45
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     9.8
    ],
    "render": 1,
-   "there": "large near shell",
-   "says": "not counted: the largest shell near the eye is left out by the row",
+   "there": "back of a large hanging shell",
+   "says": "not counted: the row leaves out the largest shells near the eye (ours shows a dull brown back, study a pearl face)",
    "score": null
   },
   {
@@ -179,9 +179,9 @@
    ],
    "render": 1,
    "there": "rounded pebble floor",
-   "says": "equal: both a floor of rounded pebbles with the same depth, material and wetness",
+   "says": "equal in stones, wear and relief",
    "score": 100
   }
  ],
- "whole_sha": "0237373340cd88ce6ce5f36b0a4acba304b981d4dbbb3d7ce002f56d0d42cdc1"
+ "whole_sha": "f511a2a9fd4a8bde54aeb9b4fbbb8801a92f2d7cbe2878f5d1d1a1e8b5814154"
 }

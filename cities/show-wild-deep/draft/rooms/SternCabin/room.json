@@ -591,11 +591,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.45,
+    1.2,
     -4.36,
     2.84
    ],
-   "yaw": 0.0725,
+   "yaw": 0.06,
    "scale": 1.0,
    "section": "show-wild-deep/SternCabin"
   },
@@ -605,11 +605,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.25,
-    -6.94,
+    -1.2,
+    -4.36,
     2.84
    ],
-   "yaw": -0.0625,
+   "yaw": -0.06,
    "scale": 1.0,
    "section": "show-wild-deep/SternCabin"
   },
@@ -619,11 +619,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.7,
-    -6.94,
+    -1.9,
+    -5.6,
     2.84
    ],
-   "yaw": -0.035,
+   "yaw": -0.095,
    "scale": 1.0,
    "section": "show-wild-deep/SternCabin"
   },
@@ -657,7 +657,7 @@
   }
  ],
  "cost": {
-  "triangles": 24852,
+  "triangles": 25008,
   "draws": 23,
   "placed": 10,
   "models": 7,

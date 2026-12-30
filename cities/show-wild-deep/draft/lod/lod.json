@@ -107,12 +107,22 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilDryingLines.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDryingLines_lod_0.nif",
-  "triangles": 434
+  "triangles": 490
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilStackNets.nif",
   "lod": "Argonia\\WildDeep\\ARGWilStackNets_lod_0.nif",
-  "triangles": 260
+  "triangles": 258
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilSternRigging.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilSternRigging_lod_0.nif",
+  "triangles": 60
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilWrack.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilWrack_lod_0.nif",
+  "triangles": 88
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffA0.nif",
@@ -240,6 +250,11 @@
   "triangles": 6004
  },
  {
+  "model": "Argonia\\WildDeep\\ARGWilGalleryPatches.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilGalleryPatches_lod_0.nif",
+  "triangles": 449
+ },
+ {
   "model": "Argonia\\WildDeep\\ARGWilGlassTrunk1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilGlassTrunk1_lod_0.nif",
   "triangles": 649
@@ -262,12 +277,12 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilTrunkHide.nif",
   "lod": "Argonia\\WildDeep\\ARGWilTrunkHide_lod_0.nif",
-  "triangles": 559
+  "triangles": 560
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassRoots.nif",
   "lod": "Argonia\\WildDeep\\ARGWilGlassRoots_lod_0.nif",
-  "triangles": 318
+  "triangles": 317
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilRail.nif",
@@ -277,7 +292,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilYardStones.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardStones_lod_0.nif",
-  "triangles": 556
+  "triangles": 554
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardFire.nif",

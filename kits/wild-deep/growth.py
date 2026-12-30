@@ -577,7 +577,7 @@ def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=9, wide=.34):
 
 
 # ---------------------------------------------------------------- bodies, nests, skins
-MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead", "sits"), robed=("dead", "robed"), **{k: ("kiln", k) for k in ("forge", "pans", "chimney", "rubble")}, **{k: ("roots", k) for k in ("roots", "twigs", "mossy", "bole")}, **{k: ("drips", k) for k in ("column", "drips", "eggs", "clam")}, **{k: ("seam", k) for k in ("wall", "pillar", "portal", "pane")}, **{k: ("step", k) for k in ("rims", "mound", "bank", "bridge")}, **{k: ("cove", k) for k in ("shore", "altar", "abalone")}, **{k: ("fig", k) for k in ("fig", "hut", "hide")}, valve=("vault", "valve"), stove=("stove", "stove"), bunk=("bunk", "bunk"))
+MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead", "sits"), robed=("dead", "robed"), **{k: ("kiln", k) for k in ("forge", "pans", "chimney", "rubble")}, **{k: ("roots", k) for k in ("roots", "twigs", "mossy", "bole")}, **{k: ("drips", k) for k in ("column", "drips", "eggs", "clam")}, **{k: ("seam", k) for k in ("wall", "pillar", "portal", "pane")}, **{k: ("step", k) for k in ("rims", "mound", "bank", "bridge")}, **{k: ("cove", k) for k in ("shore", "altar", "abalone")}, **{k: ("fig", k) for k in ("fig", "hut", "hide")}, stove=("stove", "stove"), bunk=("bunk", "bunk"))
 
 
 def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, low=1., mat=None, **k):
@@ -602,11 +602,11 @@ def coil(M, at, n, R, r=.24, turns=6):
     for i in range(turns):
         w, h, o = r*R.uniform(.62, .86), r*R.uniform(1.25, 1.6), .035+.013*i
         A = np.linspace(0, math.tau, 17)
-        tube(M, REED.mat, [at+n*(o+.02*math.sin(a*2+i))+e*(w*math.sin(a)*(1-.35*math.cos(a)))+(0, 0, -h+h*math.cos(a)) for a in A], .013, 5, tile=.6, col=R.uniform(.7, 1.))
+        craft.rope(M, [at+n*(o+.02*math.sin(a*2+i))+e*(w*math.sin(a)*(1-.35*math.cos(a)))+(0, 0, -h+h*math.cos(a)) for a in A], .014, REED, sides=5)
     q = at-(0, 0, r*1.0)
     for j in range(4):                                                 # its end, wound round its waist
         A = np.linspace(0, math.tau, 11)
-        tube(M, REED.mat, [q+n*(.06+.075*math.cos(a))+e*r*.86*math.sin(a)*.95+(0, 0, j*.026) for a in A], .013, 4, tile=.6, col=.8)
+        craft.rope(M, [q+n*(.06+.075*math.cos(a))+e*r*.86*math.sin(a)*.95+(0, 0, j*.026) for a in A], .014, REED, sides=4)
 
 
 def litter(M, points, R, col=(.62, .42, .24), size=(.25, .55), kinds=("mat", "ivy", "mat2")):

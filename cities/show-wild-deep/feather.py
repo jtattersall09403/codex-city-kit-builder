@@ -222,7 +222,7 @@ def roost_out(h, wide):
     m = mesh.Mesh()
     g.made(m, "hut", (0, 0, -.12), 0., h, wide, solid=False, below=.86)
     r = 1.95/3.56*h*wide
-    m.hull([(r*k*math.cos(a), r*k*math.sin(a), z*h) for a in np.linspace(0, math.tau, 13)[:-1] for k, z in ((.92, 0), (1., .36), (.95, .5), (.22, .84))])
+    m.hull([(r*k*math.cos(a), r*k*math.sin(a), z*h) for a in np.linspace(0, math.tau, 13)[:-1] for k, z in ((.86, 0), (.92, .34), (.80, .5), (.12, .80))])
     return m
 
 
@@ -323,7 +323,7 @@ def nest_shaft():
     s.door("shaft/head", "DarkTop", (9.6, 12.3, 14.4), 0., (9.4, 10., 14.4, math.pi), "feather/head", "out on the cliff's head", clear=(2.6, 2.9))
     s.ambient = (.040, .050, .060), (.024, .028, .028), (.030, .038, .044)
     s.extra.update(exposure=.8, haze=.005, sky=(.55, .70, .85), skylight=1.0)
-    s.view("from the foot", (.6, -5.2, 1.9), (-.6, 3.4, 7.6), 12)
+    s.view("from the foot", (.6, -6.0, 2.3), (-.6, 3.4, 6.2), 12)
     s.view("from the second turn", (-5.2, -2.6, 9.6), (4.6, 3.4, 6.2), 15)
     s.view("at a nest", (-1.2, 5.2, 5.8), (-3.3, 7.2, 4.5), 16)
     s.view("looking down", (4.9, 2.0, 16.1), (-1.4, .2, 0.), 14)

@@ -1,17 +1,17 @@
 {
- "leave": "the rolled mats and the chest on the gangway",
+ "leave": "the rolled mats and the chest on the gangway; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "2c0deda2f7e01f235ed178e7a4100a924aece2dac681262aeb29d8178f490ab8",
  "renders": [
   "great-wheel-6.jpg",
   "great-wheel-7.jpg"
  ],
  "renders_sha": [
-  "9c6aaf1dd38c34ce2aa405ee2ed827f8b50129ea874f91821bc1ba1792b400a3",
-  "e04fd86f67c188b923ed5917168685b6d09cdb9dd43087515bef241eee01ace9"
+  "69f22151291cc3b8341482c8b46212895b8164fc4e1fde8122c393fd68c45d31",
+  "a9a9bc30ced25dcf5c910c054ccd0dbd10b2abab33241336ab7394c518791307"
  ],
  "whole": {
-  "score": 55,
-  "says": "study: black blocky peat, hot orange cracks sunk in rock, fire, grey ash, full camp; ours orange-tan faceted lumps and leather floor, pink-white cracks on panels, no flames, ash or crystals in view"
+  "says": "study richer: black bedded peat, hot orange cracks sunk in rock, flames, grey ash and fallen blocks; ours tan faceted lumps, a folded-leather floor, pink-white cracks on flat panels, no ash; the second render is a different, flat teal and purple crystal cave",
+  "score": 48
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3
    ],
    "render": 1,
-   "there": "pale faceted boulders",
-   "says": "study richer: fine black strata, crack with deep hot core; ours tan low-poly facets, smeared stretched texture, no forked crack on the roof",
-   "score": 50
+   "there": "faceted tan roof lumps",
+   "says": "study richer: thin bedded strata and a forked crack with fire deep in it; ours smeared low-poly facets, no crack, wrong material read",
+   "score": 42
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4
    ],
    "render": 1,
-   "there": "faceted roof slabs and block pillar head",
-   "says": "study: layered roof flows into a tapered bark-rough pillar; ours stacked blocks and folded paper-like slabs, stretched texture",
-   "score": 55
+   "there": "faceted roof and a stacked-block pillar head",
+   "says": "study richer: cracked layered roof flowing into a tapered pillar; ours separate lumps and a pillar of stacked bricks, stretched texture",
+   "score": 45
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3
    ],
    "render": 1,
-   "there": "roof slabs with gaps to a flat striped shell",
-   "says": "study: continuous broken strata; ours separate flat-faced slabs float under a smooth banded shell, ragged cut edges",
-   "score": 45
+   "there": "roof lumps floating under a smooth banded shell",
+   "says": "study richer: continuous broken strata; ours detached flat-edged slabs with gaps to a smooth shell behind",
+   "score": 40
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     5
    ],
    "render": 1,
-   "there": "cracked slab panel on a dark flat wall",
-   "says": "study: roof turns into blocky wall with a crack in it; ours flat smooth roof, detached slab panel, little depth",
-   "score": 45
+   "there": "smooth roof shell over a panel of cracks",
+   "says": "study richer: roof turns into blocky wall with a crack through both; ours a flat featureless roof and a cut-off crack panel",
+   "score": 38
   },
   {
    "square": "B1",
@@ -80,22 +80,22 @@
     5
    ],
    "render": 1,
-   "there": "one cracked slab standing off the wall",
-   "says": "study: deep blocks, crack sunk in them lighting its sides; ours a flat cut-out panel with edges showing, pink-white stripes with colour fringes, no hot orange core",
-   "score": 45
+   "there": "cracked wall panel",
+   "says": "study richer: deep blocks with a white-hot core lighting their sides; ours flat cut-out panels with ragged holes, pink-white stripes with colour fringes",
+   "score": 35
   },
   {
    "square": "B2",
    "shows": "table with bottles, pot, scales, scoops; sacks and salt basket; bark-rough pillar; crystal ledge",
    "ours": [
-    6.7,
-    5.5,
-    9,
-    8
+    4.2,
+    2.6,
+    5.6,
+    5.9
    ],
    "render": 1,
-   "there": "table with one jug, two loaves, a tool, a basket",
-   "says": "study: full table of bottles, pot, scales, sacks, salt basket; ours sparse, plain jug, no salts or scales",
+   "there": "pillar of stacked blocks",
+   "says": "study richer: tapered bark-rough pillar, ledge of crystals behind; ours reads as laid masonry, even joints (table goods not counted)",
    "score": 45
   },
   {
@@ -108,9 +108,9 @@
     6.8
    ],
    "render": 1,
-   "there": "rubble pit with pale glowing faces and sulphur",
-   "says": "study: flames with blue feet, embers, smoke; ours no flame or ember, glow reads as white-pink foil on smooth boulder lumps, sulphur small",
-   "score": 45
+   "there": "fire pit of boulders with pink-white shards, small sulphur clumps",
+   "says": "study richer: flames with blue feet, embers, smoke, needle sulphur; ours no flame or ember, white-pink foil on smooth boulders",
+   "score": 28
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6
    ],
    "render": 1,
-   "there": "cracked slab panel over bare dark ledge",
-   "says": "study: crack over a ledge heaped with crystals, basket; ours no crystals or salts on the ledge, crack flat and floating",
-   "score": 30
+   "there": "cracked pillar slab, wall, small violet crystals",
+   "says": "study richer: crack sunk in the wall over a ledge heaped with green and violet crystals; ours one small violet clump, no ledge, crack floating on a slab",
+   "score": 32
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     8.8
    ],
    "render": 1,
-   "there": "bare rippled floor, sack, bed edge",
-   "says": "study: grey ash drift, black fallen blocks, grooved peat; ours no ash, no blocks, floor like wet folded leather",
-   "score": 30
+   "there": "smeared wavy floor, sack and pallet",
+   "says": "study richer: grey ash drift, black fallen blocks, grooved peat; ours no ash or blocks, floor like wet folded leather (rolled mat, sacks not counted)",
+   "score": 25
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     7.8
    ],
    "render": 1,
-   "there": "two pans on a stone kerb over a white glow",
-   "says": "pans and kerb present; study richer: coals, steam, brine surface, stone wear; ours burnt-out white light, no coals, smooth pale stones",
-   "score": 65
+   "there": "two pans on a stone kerb over white light",
+   "says": "pans and kerb present; study richer: glowing coals, steam, brine, stone wear; ours a burnt-out white glare, no coals, smooth pale stones",
+   "score": 62
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "rippled floor and two sacks",
-   "says": "study: broken plates with branching fire crack; ours no floor crack at all, soft swirled ripples read as cloth",
-   "score": 35
+   "there": "floor in soft folds, two sacks",
+   "says": "study richer: broken plates with a branching fire crack; ours no floor crack at all, soft swirled ripples that read as cloth",
+   "score": 22
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "bare floor, table leg, bed mat",
-   "says": "study: ash drift, angular blocks, broken wall foot; ours empty flat smeared floor",
-   "score": 20
+   "there": "dark smeared floor, table leg, pallet",
+   "says": "study richer: gritty ash drift, angular blocks, broken wall foot; ours nothing but a smeared flat floor",
+   "score": 15
   }
  ],
- "whole_sha": "c6762848f7e684ef4bfb5cc044b84de24c57873d28200149f212d7b979aa379f"
+ "whole_sha": "eddbce8bb464565b8f8a7b503541ebd731d0a75f3c2ab024766c07fdc79f2b4e"
 }

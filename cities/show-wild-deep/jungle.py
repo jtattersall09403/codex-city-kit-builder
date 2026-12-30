@@ -105,6 +105,8 @@ def under_jungle():
             if R.random() < (.6 if -9 < x < -2 or 9 < x < 15 else .12):
                 a, b, w = x+R.uniform(-.4, .4), float(bend(x))+q+R.uniform(-.6, .6), R.uniform(.45, 1.25)
                 g.stones(m, [(a, b, RIVER-w*.22, w*1.15)], R, JUNGLE, (.50, .52, .46), .1)
+    Q = [(x, float(bend(x))+k) for x, k in ((R.uniform(-15, 20), R.choice((-1, 1))*R.uniform(2.6, 5.2)) for _ in range(420))]          # the shingle at the water's edge
+    g.stones(m, [(x, y, z, R.uniform(.05, .26)) for x, y, z in ((x, y, H.drop((x, y, 2.6))) for x, y in Q) if z is not None and RIVER-.5 < z < RIVER+.7], R, JUNGLE, (.78, .76, .68), .1)
     n_ = mesh.Mesh()
     g.made(n_, "mossy", tall=1.)
     s.store("RiverStones", n_, kind="furniture")
@@ -171,7 +173,7 @@ def under_jungle():
     for i in range(20):
         a = math.tau*i/20
         g.crawl(m, H, (4.5+5.*math.cos(a), 5+5.*math.sin(a), 14.5+R.uniform(-1, 2)), (math.cos(a)*.6, math.sin(a)*.6, -.6), R.uniform(5, 12), R.uniform(.07, .2), R, .35, .55)
-    for x, y, z, h in ((-24, 6, 8, (.3, .3, -1)), (-14, 15, 9, (.4, 0, -1)), (3, 16, 8, (.5, 0, -1)), (22, 5, 8, (0, .3, -1)), (16, -13, 8, (-.5, .2, -1)), (-6, -16, 8, (.4, .1, -1)), (-20, -11, 7, (.3, 0, -1))):
+    for x, y, z, h in ((-24, 6, 8, (.3, .3, -1)), (-14, 15, 9, (.4, 0, -1)), (3, 16, 8, (.5, 0, -1)), (22, 5, 8, (0, .3, -1)), (16, -13, 8, (-.5, .2, -1)), (12, 11, 9, (.4, .1, -1)), (18, 2, 9, (.3, 0, -1)), (20, -6, 8, (0, .3, -1)), (8, -13, 8, (.3, 0, -1)), (-10, 13, 9, (.2, 0, -1)), (24, 1, 7, (0, -.2, -1)), (13, 12, 6, (-.4, 0, -1)), (-2, -15, 8, (.1, 0, -1)), (-6, -16, 8, (.4, .1, -1)), (-20, -11, 7, (.3, 0, -1))):
         g.crawl(m, H, (x, y, z), h, 9., .2, R, .5, .5, 2)
     s.piece("RootsOnRock", m, kind="room")
     # green
@@ -191,7 +193,7 @@ def under_jungle():
         t = R.random()
         q = np.array([-5.4+5.6*t, 13.8-26.6*t, 4.1])
         k = R.choice((-1, 1))
-        p = q+(k*1.42, k*.3, R.uniform(-.2, .3))
+        p = q+(k*1.42, k*.3, R.uniform(-.45, -.05))
         g.creeper(m, p, R, R.choice(("curtain", "ivy", "curtain", "beard")), R.uniform(.8, 1.5), R.uniform(1.0, 2.9), (k, k*.2, 0))
     for i in range(760):                                         # tufts in every ledge the day reaches
         a, q = R.uniform(0, 6.28), R.uniform(5, 15)
@@ -413,6 +415,8 @@ def storm_pool():
     s.shell("StormRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=.1, green=.55), 0, 1)*np.array([.62, .68, .80]), cell=26.)
     m = mesh.Mesh()
     g.talus(m, V, R, 230, (.05, .8), JUNGLE, (.95, 1., 1.05))
+    Q = [(x, y, H.drop((x, y, 1.6), 5.)) for x, y in ((-10.4+R.gauss(0, 2.2), -6.8+R.gauss(0, 1.5)) for _ in range(300))]
+    g.stones(m, [(*q, R.uniform(.05, .30)*R.random()**.5+.03) for q in Q if q[2] is not None and q[2] > -.7], R, SHINGLE, 1., .1)
     s.piece("StormStones", m, kind="room")
     n, A = 0, []
     n_ = mesh.Mesh()
@@ -463,7 +467,7 @@ def storm_pool():
     m = mesh.Mesh()
     g.castskin(m, [(8.6, 8.2, 3.1), (6., 9.3, 3.2), (3., 9.8, 3.25), (.6, 9.2, 3.3)], .5, R, .3, (.62, .70, .80))
     s.piece("ShedHide", m, kind="furniture")
-    for i, (x, y, a, k) in enumerate(((-10.6, -7.2, .5, .8), (-13.4, -.6, 1.5, .85), (13.4, -5.6, -.3, .8))):
+    for i, (x, y, a, k) in enumerate(((-13.4, -.6, 1.5, .85), (13.4, -5.6, -.3, .8))):
         m = mesh.Mesh()
         z = H.drop((x, y, 2.5))
         g.made(m, "shore", (x, y, (z or 0)-.06), a, k*.8, 1., (1., 1., 1.), solid=False, ground=H)
@@ -542,7 +546,7 @@ def jungle_mouth():
     s = Space("JungleMouth", "The dell of roots", "A dell in the wet forest. A cleft between roots goes down under it, a hole falls through a stony hump, and light flickers in the river bank after dark.", "jungle", inside=False, kind="yard", people="nobody", hour="late afternoon")
     C, R = deep.JUNGLE, rand("jungle mouth")
     H, V = carved("mouth", mouth)
-    s.shell("DellRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=LOW+.1, low=.32), 0, 1.1)*np.array([.80, .84, .72]), cell=20., pick=mossed)
+    s.shell("DellRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=LOW+.1, low=.32), 0, 1.1)*np.array([.80, .84, .72])*(1-.72*(1-ease(V.V[:, :1], -24.5, -21.5))*(V.V[:, 2:] < .2)), cell=20., pick=mossed)
     m = mesh.Mesh()
     g.talus(m, V, R, 150, (.15, 1.), JUNGLE, (1., .98, .86))
     s.piece("DellStones", m, kind="rock" if m.count < 3900 else "building")

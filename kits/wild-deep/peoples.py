@@ -9,7 +9,7 @@ import numpy as np
 
 import growth as g
 from growth import card, feather, plumes, smooth, tube
-from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, CHART, CRYSTAL, DRIFT, EAR, FEATHER, GLASS, HIDE, LEAF, NET, PAINTED, REED, RUST, SHELL, STRAW, VAULT, VEIN, cells, ease, mesh, rand, shine, spin, unit
+from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, CHART, CRYSTAL, DRIFT, EAR, FEATHER, GLASS, HIDE, LEAF, NET, LIME, PAINTED, REED, RUST, SHELL, STRAW, VEIN, cells, ease, mesh, rand, shine, spin, unit
 from lite import cover, craft, hoist, ironwork, works
 
 Z = np.array([0., 0., 1.])
@@ -181,7 +181,8 @@ def hidedrop(M, a, b, drop, k, R, col=1., folds=4):
     for d in (.007, -.007):
         M.grid(HIDE, G+s*d, UV, c, True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@(s*d) < 0)
     for i in range(1, n-1, 2):
-        craft.turns(M, a+(b-a)*t[i], b-a, .09, .09, 1, .012, REED)
+        q, w_ = a+(b-a)*t[i], (b-a)/L                                  # a lace over the pole or the line, down through the hide
+        tube(M, REED.mat, [q+(s*math.cos(v)+Z*math.sin(v))*.05-Z*(.03 if math.sin(v) < -.5 else 0.)+w_*.02*v for v in np.linspace(-1.9, 4.6, 8)], .006, 4, tile=.5, col=.8)
 
 
 def day(M, a, b, h, way, kind="evening"):
@@ -467,7 +468,7 @@ def slagheap(r=2.6, h=1.3, seed="slag", n=90):
     g.stones(M, S[::2], R, GLASS, 1.15)
     g.stones(M, S[1::2], R, BURN, .7)
     shards(M, [(1.2*x, 1.2*y, 0.) for x, y, *_ in S], R)
-    M.hull([(w*.8*math.cos(a), w*.8*math.sin(a), z) for a in np.linspace(0, math.tau, 13)[:-1] for z in (0, h*.5)])
+    M.hull([(w*.5*math.cos(a), w*.5*math.sin(a), z) for a in np.linspace(0, math.tau, 13)[:-1] for z in (0, h*.5)])
     return M
 
 
@@ -518,21 +519,16 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
         return G2
     top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else None
     if inside:                                                         # what she sees over her head: the real thing, its flutes as deep as an arm
-        N_ = mesh.Mesh()
-        V_ = g.made(N_, "valve", (0, 0, 0), 0., 1., solid=False)
-        (_, (p_, uv_, c_, n_)), = N_.merged().items()
-        f_ = np.array([w*.745, w*.745, w*.34])
-        p_, n_ = (p_*(1, -1, -1)-(0, 0, -np.percentile(p_[..., 2], 99)))*f_+(0, -L*.36, head-.22), unit(n_*(1, -1, -1)/f_)
-        q_ = p_-np.array([0, L*.36, 0])                                # and each flute a hand's depth at the hinge, an arm's at the lip
-        far, turn_ = np.hypot(q_[..., 0], q_[..., 1]), np.arctan2(q_[..., 0], -q_[..., 1])
-        rib = np.abs(np.cos(turn_*6.5+.3*np.sin(far*1.3)))**.8*np.clip(far/L, 0, 1)**.7
-        p_[..., 2] += (.42*rib-.21)*np.clip((p_[..., 2]-head+.5)/.6, .25, 1)
-        flat_ = np.cross(p_[:, 1]-p_[:, 0], p_[:, 2]-p_[:, 0])
-        _, own_ = np.unique(np.round(p_.reshape(-1, 3)[:, :2]*200).astype(int)*[100003, 1] @ np.array([1, 1])*2+(n_.reshape(-1, 3)[:, 2] > 0), return_inverse=True)
-        n_ = unit(np.stack([np.bincount(own_.ravel(), np.repeat(flat_[:, i], 3)) for i in range(3)], -1))[own_.ravel()].reshape(-1, 3, 3)
-        c_ = np.stack([.50+.46*rib, .40+.50*rib, .38+.50*rib], -1)*(.80+.20*np.cos(far*5.5))[..., None]
-        M.tris(VAULT, p_, uv_, np.clip(c_, 0, 1), n_)
-        down_ = p_.reshape(-1, 3)[n_.reshape(-1, 3)[:, 2] < -.25]
+        A_, F_ = np.linspace(-1.75, 1.75, 12*7+1), np.array([.03, .12, .22, .33, .45, .57, .69, .80, .90, 1.])
+        flute = np.abs(np.cos((A_+1.75)/3.5*12*math.pi))**.75                                       # 1 on a crest, 0 in the groove between two: crests hang down
+        f_, w_ = F_[:, None], w/8
+        lip = 1+.05*flute*(f_ > .85)
+        G = np.stack([np.sin(A_)*f_**.92*5.5*w_*lip, 1.9*w_-f_*9.*w_*(.40+.60*np.cos(A_))*lip, head-.05+2.25*w_*np.sin(math.pi*(.13+.75*f_))*(.72+.28*np.cos(A_))-(.50*flute-.14)*f_**.8*w_], -1)
+        band = .86+.14*np.sin(f_*23+.8*np.sin(A_*7))
+        c_ = np.stack([.30+.70*flute**.7, .22+.76*flute**.7, .22+.76*flute**.7], -1)*band[..., None]*(1-.35*(1-f_))[..., None]
+        UV = np.stack([np.broadcast_to(A_*1.3, G.shape[:2]), np.broadcast_to(1-(.52+.46*f_), G.shape[:2])], -1)
+        M.grid(SHELL, G, UV, np.clip(c_, 0, 1), True, flip=np.cross(G[5, 43]-G[5, 42], G[6, 42]-G[5, 42])[2] > 0)
+        down_ = G.reshape(-1, 3)
         top = (None, down_)
     if not inside:
         lay(P*(1.02, 1.02, .55), -1, .0, (0, 0, -.12), .10*w/6, (True, True))
@@ -1054,6 +1050,17 @@ def featherpole(h=3.6, seed="pole", skull=True):
     """A standard: a bone-white pole, a crosspiece hung with feathers and small bones, red cord."""
     R, M = rand(seed), mesh.Mesh()
     works.pole(M, (0, 0, -.5), (.05, 0, h), .07, BLEACHED, sides=7, seed=3)
+    for i in range(3):                                                 # three legs lashed to it, stones on their feet
+        a = i*2.09+.5
+        e = np.array([math.cos(a), math.sin(a), 0])
+        works.pole(M, e*.78-Z*.15, -e*.13+Z*(h*.46), .05, BLEACHED, sides=6, seed=i+11)
+        g.stones(M, [(*(e*.80+(R.uniform(-.12, .12), R.uniform(-.12, .12), 0))[:2], .06, R.uniform(.16, .3)) for _ in range(4)], R, LIME, 1., .1)
+    craft.bind(M, (.02, 0, h*.40), (0, 0, 1), .13, 7, REED, sides=8)
+    for i in range(5):                                                 # long bones and a jaw on cords
+        x, L_ = (-.62, -.3, .28, .5, .7)[i], R.uniform(.35, .8)
+        q = np.array([x, .05, h*.70-.02])
+        tube(M, REED.mat, [q, q-Z*L_], .006, 3, tile=.5)
+        tube(M, DRIFT, [q-Z*(L_-.02), q-Z*(L_+.05), q-Z*(L_+.26), q-Z*(L_+.32)], [.034, .018, .017, .036], 6, col=1.25)
     for z, w in ((h*.92, .85), (h*.70, .55)):
         works.pole(M, (-w, 0, z+.05), (w, 0, z-.04), .035, BLEACHED, sides=5, seed=int(z*9))
         craft.bind(M, (.03, 0, z), (0, 0, 1), .068, 4, REED, sides=7)

@@ -9,7 +9,7 @@ import peoples as p
 from base import Space, carved, pads
 from jungle import dark
 from stock import shine
-from stock import ASH, BURN, CHAR, CHARRED, COLD, FIRED, GLASS, REED, RUST, VEIN, ease, mesh, rand, unit
+from stock import ASH, BURN, CHAR, CHARRED, COLD, HIDE, FIRED, GLASS, REED, RUST, VEIN, ease, mesh, rand, unit
 from lite import craft, hoist, works
 from lite.hollow import Hollow, Rock, noise
 
@@ -100,6 +100,23 @@ def burner_yard():
     p.treads(m, (-8., -5.4, .0), (-8., -1.5, F), 1.5, R, CHARRED)
     p.rails(m, [(-9.15, -1.4, F), (-9.15, 1.4, F), (-6.6, 1.4, F)], R, CHARRED)
     s.piece("GalleryStair", m, kind="building")
+    m = mesh.Mesh()                                                    # patched with what the mines had: boiler plate over the reed, hides on poles before the bays
+    for x, z, w_, h_, a in ((-3.6, 1.0, 1.25, 1.5, .03), (-2.5, 1.9, 1.1, .8, -.05), (1.7, .9, 1.4, 1.3, -.04), (4.4, 1.6, 1.2, 1.6, .05), (6.9, .8, 1.3, 1.2, .02), (7.6, 1.9, .9, .9, -.07)):
+        craft.member(m, (x-w_/2, -2.17, F+z-a), (x+w_/2, -2.19, F+z+a), .03, h_, RUST, "plate", seed=int(x*7))
+        for u in (-.42, 0, .42):
+            for v in (-.42, .42):
+                m.lathe(RUST.mat, (x+u*w_, -2.21, F+z+v*h_), [(.03, 0), (.022, .02), (0, .03)], n=5)
+    for x0, x1 in ((-1.2, .7), (2.9, 4.6)):
+        for x in (x0, x1):
+            p.bar(m, (x, -2.1, F+1.55), (x, -3.5, F+1.95), .07, .07, R)
+        p.bar(m, (x0-.15, -3.45, F+1.98), (x1+.15, -3.45, F+1.98), .07, .07, R)
+        p.bar(m, (x0-.15, -2.2, F+2.55), (x1+.15, -2.2, F+2.55), .08, .08, R)
+        U, Q_ = np.linspace(0, 1, 13), np.linspace(0, 1, 6)
+        G = np.array([[(x0+(x1-x0)*u, -2.22-1.27*q, F+2.55-.55*q-.20*math.sin(math.pi*q)*math.sin(math.pi*u)-.05*abs(math.sin(u*9))*(1-q)) for u in U] for q in Q_])
+        for sg in (1, -1):
+            m.grid(HIDE, G+(0, 0, .008*sg), np.array([[(u*(x1-x0)/2., q*.7) for u in U] for q in Q_]), np.array([.95, .8, .68])*(1. if sg > 0 else .6), True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2]*sg < 0)
+        p.hidedrop(m, (x0+.05, -3.47, F+1.95), (x1-.05, -3.47, F+1.95), .45, 1, R, np.array([.95, .8, .68]))
+    s.piece("GalleryPatches", m, kind="building")
     # the glass trunks
     big = [(-17.5, -4., 12.6, 2.35, 3, -.55, ()), (-13.4, 5.0, 10.4, 1.7, 5, -.95, ()), (-22.6, -16.4, 9.2, 1.7, 7, -.2, ()), (-23.6, -10.2, 15.4, 2.05, 9, -.35, ((-.75, 7.4, .30), (-.9, 4.8, .26)))]
     for i, (x, y, h, r, seed, door, win) in enumerate(big):
@@ -234,8 +251,8 @@ def glass_home():
     for w, q, a, b in THINS:
         w -= .1
         o= np.array([math.cos(w), math.sin(w), 0])            # a web of glass as thin as a hand, behind the hole its own chips have left
-        h = 2.35 if q < 3 else 1.95
-        g.panel(m, "pane", o*3.74+np.array([0, 0, q-h*.5]), -o, h, .92, .52, 0., face=.5, edge=.10)
+        h = 2.95 if q < 3 else 2.3
+        g.panel(m, "pane", o*3.74+np.array([0, 0, q-h*.5]), -o, h, .86, .44, 0., face=.5, edge=.10)
         s.light(f"thin-{w:.1f}", (2.35*math.cos(w), 2.35*math.sin(w), q), 3.4, (1., .62, .58), .22, False, "daylight", "the low sun through a thin place in the glass")
     s.piece("ThinGlass", m, kind="room")
     m = mesh.Mesh()
@@ -388,6 +405,10 @@ def galleries():
     return H, H.cut(30000)
 
 
+WAYS = np.concatenate([np.stack([np.interp(np.linspace(0, len(w)-1, 12*len(w)), range(len(w)), [q[i] for q in w]) for i in (0, 1)], -1) for w in (
+    ((-8.2, 0), (-5.6, 0), (-3, 0), (-.4, .4), (2.4, .9)), ((10, 2), (14, 4.4), (17.4, 8.6), (19.6, 11)), ((27, 9.6), (29, 5.4), (28.4, .8), (25., -2.6)), ((16.2, -2.2), (13.4, -.8), (11.2, .4), (9.6, .9)))])          # where one walks from room to room
+
+
 def burning(m, n, up):
     x, y, z = m.T
     a = np.sin(x*.62+1.3*np.sin(y*.45)+.5*z)+.5*np.sin(y*.9+z*.7+x*.2)
@@ -455,6 +476,8 @@ def fire_galleries():
             w = np.array([-o[1], o[0], 0])
             if any((lambda e: e is None or np.linalg.norm(e-q) > 2.6)(H.hit(q+o*1.1+w*k, -o, 4.)) for k in (-1.2, 1.2)):
                 continue                                               # it would stand across the edge of one
+            if np.linalg.norm(np.array([q+o*.55+w*k for k in (-1.4, -.7, 0, .7, 1.4)])[:, None, :2]-WAYS[None], axis=-1).min() < 1.25:
+                continue                                               # it would stand in a passage
             f = H.drop(tuple(q+o*.9))
             r_ = H.roof(tuple(q+o*.9))
             if f is None or r_ is None:

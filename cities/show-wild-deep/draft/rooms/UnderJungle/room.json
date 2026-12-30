@@ -151,7 +151,7 @@
   "hi": [
    34.36,
    37.4,
-   19.75
+   19.61
   ]
  },
  "zones": [
@@ -165,7 +165,7 @@
    "hi": [
     34.36,
     37.4,
-    19.75
+    19.61
    ],
    "floor": 4224.4,
    "headroom": 3.0
@@ -425,1687 +425,1699 @@
    "turn": 2.2
   },
   {
-   "id": "UnderJungle-palm-15",
-   "kind": "palm",
+   "id": "UnderJungle-fern-15",
+   "kind": "fern",
    "at": [
-    0.385,
-    12.417,
-    1.342
+    3.05,
+    9.499,
+    0.319
    ],
-   "tall": 2.0,
-   "wide": 1.8,
+   "tall": 1.27,
+   "wide": 2.67,
    "turn": 4.6
   },
   {
-   "id": "UnderJungle-palm-16",
-   "kind": "palm",
+   "id": "UnderJungle-fern-16",
+   "kind": "fern",
    "at": [
-    -1.039,
-    4.421,
-    -0.166
+    4.926,
+    9.243,
+    0.362
    ],
-   "tall": 1.26,
-   "wide": 1.13,
+   "tall": 1.06,
+   "wide": 2.23,
    "turn": 0.72
   },
   {
    "id": "UnderJungle-leafy-17",
    "kind": "leafy",
    "at": [
-    7.777,
-    9.293,
-    0.155
+    7.954,
+    8.594,
+    0.131
    ],
    "tall": 1.2,
    "wide": 1.56,
    "turn": 3.12
   },
   {
-   "id": "UnderJungle-leafy-18",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-18",
+   "kind": "fern",
    "at": [
-    11.259,
-    12.041,
-    0.601
+    7.355,
+    13.07,
+    0.719
    ],
-   "tall": 1.35,
-   "wide": 1.75,
+   "tall": 0.85,
+   "wide": 1.79,
    "turn": 5.52
   },
   {
-   "id": "UnderJungle-leafy-19",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-19",
+   "kind": "palm",
    "at": [
-    3.534,
-    11.525,
-    0.584
+    4.588,
+    10.983,
+    0.444
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 1.12,
+   "wide": 1.01,
    "turn": 1.64
   },
   {
-   "id": "UnderJungle-leafy-20",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-20",
+   "kind": "fern",
    "at": [
-    0.841,
-    6.544,
-    0.072
+    -3.297,
+    7.221,
+    0.612
    ],
-   "tall": 0.86,
-   "wide": 1.11,
+   "tall": 0.77,
+   "wide": 1.61,
    "turn": 4.04
   },
   {
-   "id": "UnderJungle-fern-21",
-   "kind": "fern",
+   "id": "UnderJungle-palm-21",
+   "kind": "palm",
    "at": [
-    11.871,
-    9.839,
-    1.68
+    8.909,
+    12.681,
+    0.779
    ],
-   "tall": 0.74,
-   "wide": 1.55,
+   "tall": 2.15,
+   "wide": 1.94,
    "turn": 0.16
   },
   {
    "id": "UnderJungle-fern-22",
    "kind": "fern",
    "at": [
-    9.908,
-    10.882,
-    0.411
+    -2.267,
+    9.995,
+    0.902
    ],
-   "tall": 0.87,
-   "wide": 1.82,
+   "tall": 0.69,
+   "wide": 1.46,
    "turn": 2.56
   },
   {
-   "id": "UnderJungle-leafy-23",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-23",
+   "kind": "fern",
    "at": [
-    -3.597,
-    7.003,
-    0.594
+    2.553,
+    11.552,
+    0.811
    ],
-   "tall": 1.48,
-   "wide": 1.93,
+   "tall": 0.7,
+   "wide": 1.46,
    "turn": 4.96
   },
   {
-   "id": "UnderJungle-palm-24",
-   "kind": "palm",
+   "id": "UnderJungle-fern-24",
+   "kind": "fern",
    "at": [
-    10.717,
-    9.369,
-    1.879
+    6.994,
+    12.072,
+    0.512
    ],
-   "tall": 1.27,
-   "wide": 1.14,
+   "tall": 0.63,
+   "wide": 1.33,
    "turn": 1.08
   },
   {
-   "id": "UnderJungle-palm-25",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-25",
+   "kind": "leafy",
    "at": [
-    8.58,
-    13.369,
-    0.869
+    -1.966,
+    7.243,
+    0.401
    ],
-   "tall": 1.48,
-   "wide": 1.33,
+   "tall": 0.83,
+   "wide": 1.08,
    "turn": 3.48
   },
   {
    "id": "UnderJungle-fern-26",
    "kind": "fern",
    "at": [
-    -3.042,
-    5.108,
-    0.223
+    -5.915,
+    8.124,
+    0.836
    ],
-   "tall": 0.71,
-   "wide": 1.49,
+   "tall": 0.86,
+   "wide": 1.81,
    "turn": 5.88
   },
   {
-   "id": "UnderJungle-fern-27",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-27",
+   "kind": "leafy",
    "at": [
-    11.222,
-    7.24,
-    1.228
+    -1.589,
+    11.343,
+    1.015
    ],
-   "tall": 0.85,
-   "wide": 1.79,
+   "tall": 1.16,
+   "wide": 1.51,
    "turn": 2.0
   },
   {
-   "id": "UnderJungle-palm-28",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-28",
+   "kind": "leafy",
    "at": [
-    10.767,
-    9.917,
-    1.676
+    1.739,
+    12.155,
+    1.188
    ],
-   "tall": 2.04,
-   "wide": 1.84,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 4.4
   },
   {
-   "id": "UnderJungle-fern-29",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-29",
+   "kind": "leafy",
    "at": [
-    4.882,
-    9.412,
-    0.353
+    3.91,
+    13.806,
+    0.945
    ],
-   "tall": 0.74,
-   "wide": 1.54,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 0.52
   },
   {
-   "id": "UnderJungle-leafy-30",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-30",
+   "kind": "fern",
    "at": [
-    2.936,
-    13.272,
-    0.998
+    7.108,
+    11.667,
+    0.441
    ],
-   "tall": 1.63,
-   "wide": 2.11,
+   "tall": 1.05,
+   "wide": 2.2,
    "turn": 2.92
   },
   {
    "id": "UnderJungle-leafy-31",
    "kind": "leafy",
    "at": [
-    4.94,
-    14.911,
-    1.139
+    0.052,
+    13.26,
+    1.467
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 1.8,
+   "wide": 2.35,
    "turn": 5.32
   },
   {
-   "id": "UnderJungle-leafy-32",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-32",
+   "kind": "palm",
    "at": [
-    -0.591,
-    5.904,
-    0.132
+    12.778,
+    8.474,
+    1.671
    ],
-   "tall": 1.16,
-   "wide": 1.5,
+   "tall": 2.32,
+   "wide": 2.09,
    "turn": 1.44
   },
   {
-   "id": "UnderJungle-leafy-33",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-33",
+   "kind": "fern",
    "at": [
-    4.134,
-    9.488,
-    0.356
+    2.963,
+    13.636,
+    1.073
    ],
-   "tall": 1.71,
-   "wide": 2.22,
+   "tall": 1.01,
+   "wide": 2.12,
    "turn": 3.84
   },
   {
    "id": "UnderJungle-palm-34",
    "kind": "palm",
    "at": [
-    -1.254,
-    7.24,
-    0.293
+    11.117,
+    10.479,
+    1.329
    ],
-   "tall": 1.28,
-   "wide": 1.15,
+   "tall": 1.43,
+   "wide": 1.29,
    "turn": 6.24
   },
   {
    "id": "UnderJungle-palm-35",
    "kind": "palm",
    "at": [
-    -0.71,
-    10.568,
-    0.801
+    4.826,
+    11.273,
+    0.437
    ],
-   "tall": 1.81,
-   "wide": 1.63,
+   "tall": 1.32,
+   "wide": 1.19,
    "turn": 2.36
   },
   {
    "id": "UnderJungle-palm-36",
    "kind": "palm",
    "at": [
-    -0.504,
-    6.09,
-    0.125
+    8.915,
+    9.802,
+    0.144
    ],
-   "tall": 2.23,
-   "wide": 2.01,
+   "tall": 1.25,
+   "wide": 1.13,
    "turn": 4.76
   },
   {
-   "id": "UnderJungle-leafy-37",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-37",
+   "kind": "palm",
    "at": [
-    7.091,
-    8.762,
-    0.262
+    0.69,
+    14.42,
+    1.523
    ],
-   "tall": 1.66,
-   "wide": 2.16,
+   "tall": 2.0,
+   "wide": 1.8,
    "turn": 0.88
   },
   {
-   "id": "UnderJungle-fern-38",
-   "kind": "fern",
+   "id": "UnderJungle-palm-38",
+   "kind": "palm",
    "at": [
-    -2.633,
-    12.016,
-    1.118
+    -0.69,
+    4.73,
+    -0.125
    ],
-   "tall": 0.91,
-   "wide": 1.91,
+   "tall": 1.81,
+   "wide": 1.63,
    "turn": 3.28
   },
   {
    "id": "UnderJungle-leafy-39",
    "kind": "leafy",
    "at": [
-    -1.091,
-    12.603,
-    1.241
+    4.877,
+    7.55,
+    -0.04
    ],
-   "tall": 1.69,
-   "wide": 2.2,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 5.68
   },
   {
-   "id": "UnderJungle-fern-40",
-   "kind": "fern",
+   "id": "UnderJungle-palm-40",
+   "kind": "palm",
    "at": [
-    12.461,
-    10.425,
-    0.301
+    -4.691,
+    5.97,
+    0.39
    ],
-   "tall": 0.66,
-   "wide": 1.38,
+   "tall": 2.38,
+   "wide": 2.14,
    "turn": 1.8
   },
   {
-   "id": "UnderJungle-fern-41",
-   "kind": "fern",
+   "id": "UnderJungle-palm-41",
+   "kind": "palm",
    "at": [
-    9.254,
-    12.462,
-    0.756
+    5.31,
+    8.227,
+    0.395
    ],
-   "tall": 1.12,
-   "wide": 2.34,
+   "tall": 1.89,
+   "wide": 1.7,
    "turn": 4.2
   },
   {
    "id": "UnderJungle-palm-42",
    "kind": "palm",
    "at": [
-    4.604,
-    9.416,
-    0.358
+    -6.063,
+    6.773,
+    0.537
    ],
-   "tall": 1.52,
-   "wide": 1.37,
+   "tall": 1.11,
+   "wide": 1.0,
    "turn": 0.32
   },
   {
-   "id": "UnderJungle-fern-43",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-43",
+   "kind": "leafy",
    "at": [
-    -1.023,
-    5.429,
-    0.188
+    6.38,
+    13.358,
+    0.678
    ],
-   "tall": 0.8,
-   "wide": 1.68,
+   "tall": 1.02,
+   "wide": 1.33,
    "turn": 2.72
   },
   {
-   "id": "UnderJungle-fern-44",
-   "kind": "fern",
-   "at": [
-    -2.766,
-    6.294,
-    0.411
-   ],
-   "tall": 1.08,
-   "wide": 2.27,
-   "turn": 5.12
-  },
-  {
-   "id": "UnderJungle-leafy-45",
+   "id": "UnderJungle-leafy-44",
    "kind": "leafy",
    "at": [
-    6.098,
-    10.351,
-    0.301
+    5.145,
+    8.463,
+    0.421
    ],
    "tall": 1.2,
    "wide": 1.56,
+   "turn": 5.12
+  },
+  {
+   "id": "UnderJungle-fern-45",
+   "kind": "fern",
+   "at": [
+    -2.714,
+    7.715,
+    0.621
+   ],
+   "tall": 0.79,
+   "wide": 1.66,
    "turn": 1.24
   },
   {
    "id": "UnderJungle-fern-46",
    "kind": "fern",
    "at": [
-    0.26,
-    7.018,
-    0.092
+    2.962,
+    7.026,
+    -0.233
    ],
-   "tall": 1.02,
-   "wide": 2.14,
+   "tall": 0.74,
+   "wide": 1.56,
    "turn": 3.64
   },
   {
    "id": "UnderJungle-leafy-47",
    "kind": "leafy",
    "at": [
-    15.011,
-    9.108,
-    0.353
+    6.779,
+    9.026,
+    0.293
    ],
-   "tall": 1.47,
-   "wide": 1.91,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 6.04
   },
   {
    "id": "UnderJungle-fern-48",
    "kind": "fern",
    "at": [
-    -0.714,
-    11.596,
-    1.026
+    1.05,
+    14.068,
+    1.465
    ],
-   "tall": 0.73,
-   "wide": 1.54,
+   "tall": 0.72,
+   "wide": 1.51,
    "turn": 2.16
   },
   {
-   "id": "UnderJungle-leafy-49",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-49",
+   "kind": "palm",
    "at": [
-    5.283,
-    9.072,
-    0.385
+    -1.799,
+    9.03,
+    0.67
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 1.96,
+   "wide": 1.77,
    "turn": 4.56
   },
   {
-   "id": "UnderJungle-leafy-50",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-50",
+   "kind": "fern",
    "at": [
-    2.851,
-    14.303,
-    1.209
+    3.593,
+    8.043,
+    0.271
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 0.87,
+   "wide": 1.82,
    "turn": 0.68
   },
   {
-   "id": "UnderJungle-fern-51",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-51",
+   "kind": "leafy",
    "at": [
-    12.865,
-    10.934,
-    1.392
+    -2.249,
+    9.187,
+    0.779
    ],
-   "tall": 0.96,
-   "wide": 2.02,
+   "tall": 0.99,
+   "wide": 1.29,
    "turn": 3.08
   },
   {
-   "id": "UnderJungle-palm-52",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-52",
+   "kind": "leafy",
    "at": [
-    1.459,
-    14.054,
-    1.419
+    6.752,
+    10.721,
+    0.284
    ],
-   "tall": 1.31,
-   "wide": 1.18,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 5.48
   },
   {
-   "id": "UnderJungle-fern-53",
-   "kind": "fern",
+   "id": "UnderJungle-palm-53",
+   "kind": "palm",
    "at": [
-    5.291,
-    8.819,
-    0.407
+    4.351,
+    10.48,
+    0.418
    ],
-   "tall": 0.68,
-   "wide": 1.43,
+   "tall": 2.35,
+   "wide": 2.12,
    "turn": 1.6
   },
   {
    "id": "UnderJungle-leafy-54",
    "kind": "leafy",
    "at": [
-    7.18,
-    7.54,
-    -0.158
+    0.368,
+    11.771,
+    1.517
    ],
-   "tall": 0.96,
-   "wide": 1.25,
+   "tall": 1.64,
+   "wide": 2.13,
    "turn": 4.0
   },
   {
-   "id": "UnderJungle-leafy-55",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-55",
+   "kind": "fern",
    "at": [
-    14.172,
-    10.508,
-    1.795
+    4.3,
+    9.085,
+    0.351
    ],
-   "tall": 0.85,
-   "wide": 1.1,
+   "tall": 0.91,
+   "wide": 1.91,
    "turn": 0.12
   },
   {
-   "id": "UnderJungle-palm-56",
-   "kind": "palm",
+   "id": "UnderJungle-fern-56",
+   "kind": "fern",
    "at": [
-    -3.467,
-    7.517,
-    0.698
+    0.265,
+    12.839,
+    1.406
    ],
-   "tall": 1.39,
-   "wide": 1.25,
+   "tall": 1.03,
+   "wide": 2.16,
    "turn": 2.52
   },
   {
-   "id": "UnderJungle-fern-57",
-   "kind": "fern",
-   "at": [
-    13.72,
-    9.748,
-    0.306
-   ],
-   "tall": 0.76,
-   "wide": 1.59,
-   "turn": 4.92
-  },
-  {
-   "id": "UnderJungle-leafy-58",
+   "id": "UnderJungle-leafy-57",
    "kind": "leafy",
    "at": [
-    6.257,
-    11.269,
-    0.342
+    1.667,
+    14.485,
+    1.425
    ],
    "tall": 1.2,
    "wide": 1.56,
+   "turn": 4.92
+  },
+  {
+   "id": "UnderJungle-fern-58",
+   "kind": "fern",
+   "at": [
+    -2.577,
+    5.144,
+    0.21
+   ],
+   "tall": 1.01,
+   "wide": 2.13,
    "turn": 1.04
   },
   {
    "id": "UnderJungle-fern-59",
    "kind": "fern",
    "at": [
-    4.206,
-    13.395,
-    0.802
+    11.912,
+    8.867,
+    1.81
    ],
-   "tall": 0.91,
-   "wide": 1.91,
+   "tall": 0.86,
+   "wide": 1.8,
    "turn": 3.44
   },
   {
-   "id": "UnderJungle-palm-60",
-   "kind": "palm",
+   "id": "UnderJungle-fern-60",
+   "kind": "fern",
    "at": [
-    2.347,
-    12.316,
-    1.005
+    5.559,
+    7.346,
+    -0.327
    ],
-   "tall": 2.03,
-   "wide": 1.82,
+   "tall": 0.66,
+   "wide": 1.4,
    "turn": 5.84
   },
   {
    "id": "UnderJungle-leafy-61",
    "kind": "leafy",
    "at": [
-    1.031,
-    5.841,
-    -0.332
+    3.454,
+    9.485,
+    0.325
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 1.15,
+   "wide": 1.5,
    "turn": 1.96
   },
   {
-   "id": "UnderJungle-fern-62",
-   "kind": "fern",
+   "id": "UnderJungle-palm-62",
+   "kind": "palm",
    "at": [
-    4.671,
-    9.48,
-    0.356
+    2.703,
+    9.67,
+    0.348
    ],
-   "tall": 0.96,
-   "wide": 2.01,
+   "tall": 1.53,
+   "wide": 1.38,
    "turn": 4.36
   },
   {
-   "id": "UnderJungle-leafy-63",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-63",
+   "kind": "fern",
    "at": [
-    1.911,
-    10.892,
-    1.241
+    8.313,
+    8.561,
+    0.078
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 0.85,
+   "wide": 1.79,
    "turn": 0.48
   },
   {
-   "id": "UnderJungle-leafy-64",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-64",
+   "kind": "fern",
    "at": [
-    12.317,
-    8.725,
-    1.75
+    -2.859,
+    12.733,
+    1.169
    ],
-   "tall": 1.32,
-   "wide": 1.72,
+   "tall": 0.87,
+   "wide": 1.83,
    "turn": 2.88
   },
   {
-   "id": "UnderJungle-palm-65",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-65",
+   "kind": "leafy",
    "at": [
-    3.962,
-    12.546,
-    0.656
+    -2.394,
+    9.593,
+    0.864
    ],
-   "tall": 1.42,
-   "wide": 1.28,
+   "tall": 1.31,
+   "wide": 1.7,
    "turn": 5.28
   },
   {
-   "id": "UnderJungle-palm-66",
-   "kind": "palm",
+   "id": "UnderJungle-fern-66",
+   "kind": "fern",
    "at": [
-    -2.177,
-    9.618,
-    0.837
+    -0.95,
+    6.159,
+    0.153
    ],
-   "tall": 1.92,
-   "wide": 1.73,
+   "tall": 1.12,
+   "wide": 2.34,
    "turn": 1.4
   },
   {
-   "id": "UnderJungle-fern-67",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-67",
+   "kind": "leafy",
    "at": [
-    13.611,
-    9.05,
-    1.21
+    10.043,
+    14.052,
+    1.016
    ],
    "tall": 0.93,
-   "wide": 1.94,
+   "wide": 1.2,
    "turn": 3.8
   },
   {
-   "id": "UnderJungle-palm-68",
-   "kind": "palm",
+   "id": "UnderJungle-fern-68",
+   "kind": "fern",
    "at": [
-    -1.078,
-    12.036,
-    1.102
+    6.975,
+    8.006,
+    0.255
    ],
-   "tall": 2.2,
-   "wide": 1.98,
+   "tall": 0.67,
+   "wide": 1.41,
    "turn": 6.2
   },
   {
    "id": "UnderJungle-fern-69",
    "kind": "fern",
    "at": [
-    14.678,
-    8.9,
-    0.33
+    4.174,
+    8.333,
+    0.343
    ],
-   "tall": 0.67,
-   "wide": 1.4,
+   "tall": 0.95,
+   "wide": 1.99,
    "turn": 2.32
   },
   {
-   "id": "UnderJungle-fern-70",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-70",
+   "kind": "leafy",
    "at": [
-    11.962,
-    9.118,
-    1.853
+    -4.642,
+    6.818,
+    0.55
    ],
-   "tall": 0.94,
-   "wide": 1.98,
+   "tall": 0.84,
+   "wide": 1.09,
    "turn": 4.72
   },
   {
-   "id": "UnderJungle-palm-71",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-71",
+   "kind": "leafy",
    "at": [
-    9.278,
-    8.543,
-    2.067
+    2.88,
+    8.305,
+    0.208
    ],
-   "tall": 1.84,
-   "wide": 1.65,
+   "tall": 0.81,
+   "wide": 1.06,
    "turn": 0.84
   },
   {
    "id": "UnderJungle-leafy-72",
    "kind": "leafy",
    "at": [
-    9.98,
-    10.452,
-    1.499
+    0.706,
+    6.015,
+    -0.047
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 1.24,
+   "wide": 1.61,
    "turn": 3.24
   },
   {
-   "id": "UnderJungle-leafy-73",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-73",
+   "kind": "fern",
    "at": [
-    1.347,
-    12.966,
-    1.275
+    9.804,
+    10.128,
+    1.649
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 0.85,
+   "wide": 1.78,
    "turn": 5.64
   },
   {
-   "id": "UnderJungle-leafy-74",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-74",
+   "kind": "fern",
    "at": [
-    -1.104,
-    7.542,
-    0.313
+    12.517,
+    9.542,
+    1.734
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 0.76,
+   "wide": 1.6,
    "turn": 1.76
   },
   {
-   "id": "UnderJungle-fern-75",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-75",
+   "kind": "leafy",
    "at": [
-    -1.867,
-    12.549,
-    1.2
+    2.85,
+    13.043,
+    0.977
    ],
-   "tall": 0.75,
-   "wide": 1.57,
+   "tall": 1.72,
+   "wide": 2.24,
    "turn": 4.16
   },
   {
-   "id": "UnderJungle-leafy-76",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-76",
+   "kind": "fern",
    "at": [
-    7.316,
-    13.376,
-    0.782
+    -3.031,
+    11.192,
+    1.044
    ],
-   "tall": 1.47,
-   "wide": 1.91,
+   "tall": 1.08,
+   "wide": 2.27,
    "turn": 0.28
   },
   {
    "id": "UnderJungle-fern-77",
    "kind": "fern",
    "at": [
-    3.364,
-    12.005,
-    0.708
+    4.521,
+    9.661,
+    0.36
    ],
-   "tall": 1.07,
-   "wide": 2.25,
+   "tall": 1.09,
+   "wide": 2.28,
    "turn": 2.68
   },
   {
-   "id": "UnderJungle-fern-78",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-78",
+   "kind": "leafy",
    "at": [
-    9.944,
-    9.636,
-    1.844
+    -2.758,
+    13.142,
+    1.235
    ],
-   "tall": 1.05,
-   "wide": 2.2,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 5.08
   },
   {
-   "id": "UnderJungle-palm-79",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-79",
+   "kind": "leafy",
    "at": [
-    3.931,
-    9.222,
-    0.336
+    10.338,
+    11.56,
+    0.538
    ],
-   "tall": 1.59,
-   "wide": 1.43,
+   "tall": 0.91,
+   "wide": 1.18,
    "turn": 1.2
   },
   {
-   "id": "UnderJungle-fern-80",
-   "kind": "fern",
+   "id": "UnderJungle-palm-80",
+   "kind": "palm",
    "at": [
-    0.091,
-    12.342,
-    1.318
+    3.462,
+    13.119,
+    0.871
    ],
-   "tall": 0.9,
-   "wide": 1.89,
+   "tall": 2.38,
+   "wide": 2.14,
    "turn": 3.6
   },
   {
-   "id": "UnderJungle-leafy-81",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-81",
+   "kind": "palm",
    "at": [
-    -3.431,
-    9.794,
-    0.951
+    3.67,
+    9.605,
+    0.34
    ],
-   "tall": 1.3,
-   "wide": 1.69,
+   "tall": 1.77,
+   "wide": 1.59,
    "turn": 6.0
   },
   {
-   "id": "UnderJungle-fern-82",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-82",
+   "kind": "leafy",
    "at": [
-    1.024,
-    11.307,
-    1.449
+    2.43,
+    8.562,
+    0.165
    ],
-   "tall": 0.99,
-   "wide": 2.07,
+   "tall": 0.95,
+   "wide": 1.23,
    "turn": 2.12
   },
   {
-   "id": "UnderJungle-palm-83",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-83",
+   "kind": "leafy",
    "at": [
-    4.641,
-    9.567,
-    0.356
+    1.057,
+    12.841,
+    1.308
    ],
-   "tall": 1.55,
-   "wide": 1.39,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 4.52
   },
   {
-   "id": "UnderJungle-leafy-84",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-84",
+   "kind": "palm",
    "at": [
-    8.224,
-    7.671,
-    -0.166
+    9.484,
+    12.782,
+    0.83
    ],
-   "tall": 1.22,
-   "wide": 1.59,
+   "tall": 1.15,
+   "wide": 1.04,
    "turn": 0.64
   },
   {
    "id": "UnderJungle-fern-85",
    "kind": "fern",
    "at": [
-    3.481,
-    8.935,
-    0.301
+    4.385,
+    9.474,
+    0.361
    ],
-   "tall": 1.23,
-   "wide": 2.57,
+   "tall": 0.9,
+   "wide": 1.9,
    "turn": 3.04
   },
   {
-   "id": "UnderJungle-palm-86",
-   "kind": "palm",
+   "id": "UnderJungle-fern-86",
+   "kind": "fern",
    "at": [
-    -3.364,
-    11.672,
-    1.076
+    -0.841,
+    6.194,
+    0.146
    ],
-   "tall": 1.33,
-   "wide": 1.2,
+   "tall": 1.19,
+   "wide": 2.49,
    "turn": 5.44
   },
   {
    "id": "UnderJungle-leafy-87",
    "kind": "leafy",
    "at": [
-    -2.393,
-    13.071,
-    1.228
+    10.038,
+    12.948,
+    0.865
    ],
-   "tall": 1.74,
-   "wide": 2.26,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 1.56
   },
   {
    "id": "UnderJungle-palm-88",
    "kind": "palm",
    "at": [
-    -6.016,
-    8.528,
-    0.919
+    2.876,
+    8.643,
+    0.237
    ],
-   "tall": 1.63,
-   "wide": 1.47,
+   "tall": 2.39,
+   "wide": 2.15,
    "turn": 3.96
   },
   {
-   "id": "UnderJungle-leafy-89",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-89",
+   "kind": "fern",
    "at": [
-    10.226,
-    8.034,
-    2.003
+    -2.91,
+    10.436,
+    0.979
    ],
-   "tall": 1.8,
-   "wide": 2.34,
+   "tall": 0.99,
+   "wide": 2.08,
    "turn": 0.08
   },
   {
-   "id": "UnderJungle-leafy-90",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-90",
+   "kind": "fern",
    "at": [
-    6.255,
-    13.609,
-    0.733
+    -0.175,
+    13.762,
+    1.498
    ],
-   "tall": 1.2,
-   "wide": 1.56,
+   "tall": 0.93,
+   "wide": 1.95,
    "turn": 2.48
   },
   {
-   "id": "UnderJungle-fern-91",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-91",
+   "kind": "leafy",
    "at": [
-    -3.149,
-    10.386,
-    0.977
+    11.187,
+    10.743,
+    1.009
    ],
-   "tall": 0.99,
-   "wide": 2.07,
+   "tall": 1.45,
+   "wide": 1.89,
    "turn": 4.88
   },
   {
-   "id": "UnderJungle-palm-92",
-   "kind": "palm",
+   "id": "UnderJungle-leafy-92",
+   "kind": "leafy",
    "at": [
-    8.763,
-    8.429,
-    0.046
+    14.741,
+    9.98,
+    0.324
    ],
-   "tall": 1.19,
-   "wide": 1.07,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 1.0
   },
   {
    "id": "UnderJungle-fern-93",
    "kind": "fern",
    "at": [
-    1.531,
-    13.876,
-    1.392
+    14.649,
+    8.456,
+    0.091
    ],
-   "tall": 0.63,
-   "wide": 1.32,
+   "tall": 0.95,
+   "wide": 2.0,
    "turn": 3.4
   },
   {
-   "id": "UnderJungle-leafy-94",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-94",
+   "kind": "fern",
    "at": [
-    4.728,
-    12.396,
-    0.515
+    1.544,
+    7.092,
+    0.01
    ],
-   "tall": 0.89,
-   "wide": 1.15,
+   "tall": 0.93,
+   "wide": 1.96,
    "turn": 5.8
   },
   {
-   "id": "UnderJungle-fern-95",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-95",
+   "kind": "leafy",
    "at": [
-    2.23,
-    7.874,
-    0.079
+    8.042,
+    12.471,
+    0.642
    ],
-   "tall": 0.94,
-   "wide": 1.97,
+   "tall": 1.35,
+   "wide": 1.75,
    "turn": 1.92
   },
   {
-   "id": "UnderJungle-leafy-96",
-   "kind": "leafy",
+   "id": "UnderJungle-palm-96",
+   "kind": "palm",
    "at": [
-    6.317,
-    8.062,
-    0.311
+    6.042,
+    11.013,
+    0.329
    ],
-   "tall": 1.11,
-   "wide": 1.45,
+   "tall": 1.21,
+   "wide": 1.09,
    "turn": 4.32
   },
   {
-   "id": "UnderJungle-fern-97",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-97",
+   "kind": "leafy",
    "at": [
-    4.916,
-    8.232,
-    0.388
+    -0.105,
+    13.576,
+    1.494
    ],
-   "tall": 0.75,
-   "wide": 1.57,
+   "tall": 1.12,
+   "wide": 1.45,
    "turn": 0.44
   },
   {
    "id": "UnderJungle-fern-98",
    "kind": "fern",
    "at": [
-    2.178,
-    11.134,
-    1.01
+    2.127,
+    12.031,
+    1.174
    ],
-   "tall": 0.71,
-   "wide": 1.49,
+   "tall": 0.63,
+   "wide": 1.33,
    "turn": 2.84
   },
   {
-   "id": "UnderJungle-leafy-99",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-99",
+   "kind": "fern",
    "at": [
-    -0.529,
-    5.296,
-    0.113
+    2.992,
+    7.781,
+    0.158
    ],
-   "tall": 0.84,
-   "wide": 1.1,
+   "tall": 0.92,
+   "wide": 1.94,
    "turn": 5.24
   },
   {
-   "id": "UnderJungle-fern-100",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-100",
+   "kind": "leafy",
    "at": [
-    -1.378,
-    4.555,
-    0.133
+    4.588,
+    8.725,
+    0.373
    ],
-   "tall": 0.95,
-   "wide": 1.98,
+   "tall": 1.2,
+   "wide": 1.56,
    "turn": 1.36
   },
   {
-   "id": "UnderJungle-fern-101",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-101",
+   "kind": "leafy",
    "at": [
-    5.493,
-    13.293,
-    0.633
+    -3.225,
+    9.587,
+    0.932
    ],
-   "tall": 1.14,
-   "wide": 2.4,
+   "tall": 1.26,
+   "wide": 1.64,
    "turn": 3.76
   },
   {
    "id": "UnderJungle-palm-102",
    "kind": "palm",
    "at": [
-    13.586,
-    9.729,
-    0.303
+    10.162,
+    12.148,
+    0.702
    ],
-   "tall": 2.38,
-   "wide": 2.14,
+   "tall": 1.3,
+   "wide": 1.17,
    "turn": 6.16
   },
   {
    "id": "UnderJungle-fern-103",
    "kind": "fern",
    "at": [
-    14.605,
-    -10.513,
-    2.171
+    1.091,
+    11.456,
+    1.436
    ],
-   "tall": 1.04,
-   "wide": 2.19,
+   "tall": 1.03,
+   "wide": 2.17,
    "turn": 2.28
   },
   {
-   "id": "UnderJungle-fern-104",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-104",
+   "kind": "leafy",
    "at": [
-    -0.454,
-    6.916,
-    0.16
+    6.931,
+    12.364,
+    0.563
    ],
-   "tall": 0.67,
-   "wide": 1.41,
+   "tall": 1.39,
+   "wide": 1.8,
    "turn": 4.68
   },
   {
    "id": "UnderJungle-fern-105",
    "kind": "fern",
    "at": [
-    -13.699,
-    5.786,
-    0.915
+    14.536,
+    9.677,
+    0.355
    ],
-   "tall": 1.12,
-   "wide": 2.36,
+   "tall": 0.83,
+   "wide": 1.74,
    "turn": 0.8
   },
   {
    "id": "UnderJungle-fern-106",
    "kind": "fern",
    "at": [
-    0.322,
-    -2.209,
-    -0.096
+    -8.611,
+    1.54,
+    -0.326
    ],
-   "tall": 1.01,
-   "wide": 2.11,
+   "tall": 1.13,
+   "wide": 2.37,
    "turn": 3.2
   },
   {
    "id": "UnderJungle-fern-107",
    "kind": "fern",
    "at": [
-    -3.923,
-    4.327,
-    0.108
+    -17.984,
+    2.549,
+    0.485
    ],
-   "tall": 1.11,
-   "wide": 2.34,
+   "tall": 0.89,
+   "wide": 1.87,
    "turn": 5.6
   },
   {
    "id": "UnderJungle-fern-108",
    "kind": "fern",
    "at": [
-    -9.835,
-    9.564,
-    1.282
+    2.396,
+    -7.076,
+    1.005
    ],
-   "tall": 0.99,
-   "wide": 2.07,
+   "tall": 0.63,
+   "wide": 1.33,
    "turn": 1.72
   },
   {
    "id": "UnderJungle-fern-109",
    "kind": "fern",
    "at": [
-    14.381,
-    8.1,
-    -0.21
+    -18.747,
+    7.499,
+    1.068
    ],
-   "tall": 0.77,
-   "wide": 1.61,
+   "tall": 1.09,
+   "wide": 2.29,
    "turn": 4.12
   },
   {
    "id": "UnderJungle-fern-110",
    "kind": "fern",
    "at": [
-    0.406,
-    10.844,
-    1.544
+    -0.652,
+    12.354,
+    1.203
    ],
-   "tall": 1.17,
-   "wide": 2.45,
+   "tall": 0.73,
+   "wide": 1.53,
    "turn": 0.24
   },
   {
    "id": "UnderJungle-fern-111",
    "kind": "fern",
    "at": [
-    16.476,
-    -11.325,
-    1.829
+    -16.434,
+    9.388,
+    1.283
    ],
-   "tall": 0.9,
-   "wide": 1.89,
+   "tall": 0.85,
+   "wide": 1.79,
    "turn": 2.64
   },
   {
    "id": "UnderJungle-fern-112",
    "kind": "fern",
    "at": [
-    -11.206,
-    11.255,
-    1.412
+    -2.343,
+    13.144,
+    1.24
    ],
-   "tall": 1.02,
-   "wide": 2.14,
+   "tall": 0.99,
+   "wide": 2.09,
    "turn": 5.04
   },
   {
-   "id": "UnderJungle-leafy-113",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-113",
+   "kind": "fern",
    "at": [
-    19.313,
-    4.903,
-    0.347
+    17.416,
+    -6.318,
+    1.003
    ],
-   "tall": 0.81,
-   "wide": 1.05,
+   "tall": 1.06,
+   "wide": 2.23,
    "turn": 1.16
   },
   {
    "id": "UnderJungle-fern-114",
    "kind": "fern",
    "at": [
-    -4.439,
-    -10.216,
-    0.86
+    -10.122,
+    8.383,
+    1.161
    ],
-   "tall": 1.11,
-   "wide": 2.34,
+   "tall": 0.8,
+   "wide": 1.69,
    "turn": 3.56
   },
   {
    "id": "UnderJungle-fern-115",
    "kind": "fern",
    "at": [
-    -2.023,
-    4.39,
-    0.114
+    1.302,
+    -6.298,
+    0.848
    ],
-   "tall": 1.15,
-   "wide": 2.42,
+   "tall": 0.95,
+   "wide": 1.99,
    "turn": 5.96
   },
   {
    "id": "UnderJungle-fern-116",
    "kind": "fern",
    "at": [
-    -9.354,
-    10.688,
-    1.446
+    18.88,
+    3.149,
+    0.772
    ],
-   "tall": 0.75,
-   "wide": 1.58,
+   "tall": 1.12,
+   "wide": 2.35,
    "turn": 2.08
   },
   {
    "id": "UnderJungle-fern-117",
    "kind": "fern",
    "at": [
-    -11.22,
-    6.931,
-    0.997
+    -13.661,
+    3.517,
+    0.237
    ],
-   "tall": 1.01,
-   "wide": 2.12,
+   "tall": 1.18,
+   "wide": 2.47,
    "turn": 4.48
   },
   {
-   "id": "UnderJungle-leafy-118",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-118",
+   "kind": "fern",
    "at": [
-    14.654,
-    0.334,
-    -0.264
+    10.874,
+    0.041,
+    0.18
    ],
-   "tall": 0.76,
-   "wide": 0.99,
+   "tall": 0.61,
+   "wide": 1.29,
    "turn": 0.6
   },
   {
    "id": "UnderJungle-fern-119",
    "kind": "fern",
    "at": [
-    -21.888,
-    -10.182,
-    0.436
+    0.199,
+    -5.551,
+    0.521
    ],
-   "tall": 1.0,
-   "wide": 2.09,
+   "tall": 0.72,
+   "wide": 1.52,
    "turn": 3.0
   },
   {
    "id": "UnderJungle-fern-120",
    "kind": "fern",
    "at": [
-    -2.233,
-    4.625,
-    0.13
+    -6.766,
+    -9.124,
+    0.597
    ],
-   "tall": 1.0,
-   "wide": 2.09,
+   "tall": 1.14,
+   "wide": 2.39,
    "turn": 5.4
   },
   {
    "id": "UnderJungle-fern-121",
    "kind": "fern",
    "at": [
-    -2.195,
-    -11.567,
-    1.475
+    5.774,
+    -9.213,
+    1.358
    ],
-   "tall": 0.61,
-   "wide": 1.28,
+   "tall": 0.86,
+   "wide": 1.81,
    "turn": 1.52
   },
   {
    "id": "UnderJungle-fern-122",
    "kind": "fern",
    "at": [
-    -8.375,
-    1.761,
-    -0.154
+    16.002,
+    -3.156,
+    0.5
    ],
-   "tall": 1.06,
-   "wide": 2.22,
+   "tall": 0.92,
+   "wide": 1.94,
    "turn": 3.92
   },
   {
-   "id": "UnderJungle-fern-123",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-123",
+   "kind": "leafy",
    "at": [
-    -16.891,
-    9.286,
-    1.227
+    18.705,
+    7.173,
+    -0.086
    ],
-   "tall": 1.1,
-   "wide": 2.31,
+   "tall": 0.86,
+   "wide": 1.12,
    "turn": 0.04
   },
   {
-   "id": "UnderJungle-fern-124",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-124",
+   "kind": "leafy",
    "at": [
-    -8.357,
-    -10.574,
-    0.655
+    13.753,
+    11.729,
+    1.349
    ],
-   "tall": 0.65,
-   "wide": 1.37,
+   "tall": 0.7,
+   "wide": 0.91,
    "turn": 2.44
   },
   {
    "id": "UnderJungle-fern-125",
    "kind": "fern",
    "at": [
-    10.62,
-    -1.415,
-    0.118
+    -2.93,
+    -4.316,
+    0.274
    ],
-   "tall": 0.75,
-   "wide": 1.58,
+   "tall": 0.71,
+   "wide": 1.5,
    "turn": 4.84
   },
   {
    "id": "UnderJungle-fern-126",
    "kind": "fern",
    "at": [
-    -15.495,
-    7.68,
-    1.157
+    5.963,
+    -5.163,
+    0.824
    ],
-   "tall": 0.65,
-   "wide": 1.36,
+   "tall": 1.17,
+   "wide": 2.47,
    "turn": 0.96
   },
   {
-   "id": "UnderJungle-fern-127",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-127",
+   "kind": "leafy",
    "at": [
-    -3.829,
-    5.289,
-    0.276
+    16.091,
+    -2.695,
+    0.41
    ],
-   "tall": 0.94,
-   "wide": 1.97,
+   "tall": 1.04,
+   "wide": 1.36,
    "turn": 3.36
   },
   {
-   "id": "UnderJungle-fern-128",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-128",
+   "kind": "leafy",
    "at": [
-    18.189,
-    -3.747,
-    0.562
+    -2.273,
+    12.486,
+    1.161
    ],
-   "tall": 0.94,
-   "wide": 1.97,
+   "tall": 1.2,
+   "wide": 1.55,
    "turn": 5.76
   },
   {
-   "id": "UnderJungle-leafy-129",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-129",
+   "kind": "fern",
    "at": [
-    -3.53,
-    6.465,
-    0.491
+    -0.408,
+    9.406,
+    0.459
    ],
-   "tall": 0.9,
-   "wide": 1.16,
+   "tall": 1.13,
+   "wide": 2.38,
    "turn": 1.88
   },
   {
    "id": "UnderJungle-fern-130",
    "kind": "fern",
    "at": [
-    3.602,
-    10.634,
-    0.458
+    4.341,
+    -5.655,
+    0.785
    ],
-   "tall": 1.2,
-   "wide": 2.52,
+   "tall": 0.9,
+   "wide": 1.88,
    "turn": 4.28
   },
   {
-   "id": "UnderJungle-fern-131",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-131",
+   "kind": "leafy",
    "at": [
-    18.793,
-    -6.1,
-    0.847
+    -14.187,
+    4.725,
+    0.621
    ],
-   "tall": 0.9,
-   "wide": 1.89,
+   "tall": 0.69,
+   "wide": 0.89,
    "turn": 0.4
   },
   {
    "id": "UnderJungle-fern-132",
    "kind": "fern",
    "at": [
-    -21.391,
-    1.718,
-    -0.071
+    -1.911,
+    13.286,
+    1.286
    ],
-   "tall": 0.95,
-   "wide": 2.0,
+   "tall": 0.86,
+   "wide": 1.81,
    "turn": 2.8
   },
   {
    "id": "UnderJungle-fern-133",
    "kind": "fern",
    "at": [
-    2.834,
-    -7.143,
-    0.997
+    14.907,
+    -0.219,
+    0.026
    ],
-   "tall": 0.65,
-   "wide": 1.37,
+   "tall": 0.9,
+   "wide": 1.9,
    "turn": 5.2
   },
   {
    "id": "UnderJungle-fern-134",
    "kind": "fern",
    "at": [
-    1.54,
-    -1.585,
-    -0.206
+    -9.647,
+    3.698,
+    0.418
    ],
-   "tall": 1.06,
-   "wide": 2.22,
+   "tall": 0.73,
+   "wide": 1.53,
    "turn": 1.32
   },
   {
    "id": "UnderJungle-fern-135",
    "kind": "fern",
    "at": [
-    2.779,
-    -10.019,
-    1.47
+    -21.394,
+    -9.961,
+    0.334
    ],
-   "tall": 0.87,
-   "wide": 1.83,
+   "tall": 0.71,
+   "wide": 1.49,
    "turn": 3.72
   },
   {
-   "id": "UnderJungle-leafy-136",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-136",
+   "kind": "fern",
    "at": [
-    1.902,
-    11.569,
-    1.258
+    -15.96,
+    6.972,
+    1.402
    ],
-   "tall": 1.06,
-   "wide": 1.38,
+   "tall": 0.85,
+   "wide": 1.79,
    "turn": 6.12
   },
   {
    "id": "UnderJungle-fern-137",
    "kind": "fern",
    "at": [
-    3.923,
-    -6.537,
-    0.869
+    -4.904,
+    -9.333,
+    0.625
    ],
-   "tall": 0.83,
-   "wide": 1.75,
+   "tall": 0.67,
+   "wide": 1.41,
    "turn": 2.24
   },
   {
-   "id": "UnderJungle-fern-138",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-138",
+   "kind": "leafy",
    "at": [
-    10.378,
-    -2.839,
-    0.221
+    5.658,
+    11.201,
+    0.379
    ],
-   "tall": 1.02,
-   "wide": 2.15,
+   "tall": 0.74,
+   "wide": 0.96,
    "turn": 4.64
   },
   {
-   "id": "UnderJungle-leafy-139",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-139",
+   "kind": "fern",
    "at": [
-    12.541,
-    0.012,
-    0.169
+    -7.561,
+    -8.135,
+    0.508
    ],
-   "tall": 1.04,
-   "wide": 1.35,
+   "tall": 0.76,
+   "wide": 1.6,
    "turn": 0.76
   },
   {
    "id": "UnderJungle-fern-140",
    "kind": "fern",
    "at": [
-    1.867,
-    7.731,
-    0.031
+    -2.126,
+    -11.697,
+    1.497
    ],
-   "tall": 0.91,
-   "wide": 1.91,
+   "tall": 0.94,
+   "wide": 1.97,
    "turn": 3.16
   },
   {
-   "id": "UnderJungle-fern-141",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-141",
+   "kind": "leafy",
    "at": [
-    17.196,
-    -10.895,
-    1.453
+    12.006,
+    1.354,
+    -0.246
    ],
-   "tall": 0.75,
-   "wide": 1.58,
+   "tall": 0.65,
+   "wide": 0.85,
    "turn": 5.56
   },
   {
    "id": "UnderJungle-leafy-142",
    "kind": "leafy",
    "at": [
-    14.12,
-    8.862,
-    0.527
+    6.643,
+    12.414,
+    0.543
    ],
-   "tall": 1.04,
-   "wide": 1.35,
+   "tall": 1.1,
+   "wide": 1.42,
    "turn": 1.68
   },
   {
-   "id": "UnderJungle-fern-143",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-143",
+   "kind": "leafy",
    "at": [
-    -5.369,
-    -9.147,
-    0.575
+    16.432,
+    -1.281,
+    0.194
    ],
-   "tall": 0.93,
-   "wide": 1.96,
+   "tall": 0.68,
+   "wide": 0.88,
    "turn": 4.08
   },
   {
    "id": "UnderJungle-fern-144",
    "kind": "fern",
    "at": [
-    18.673,
-    -5.615,
-    0.77
+    19.895,
+    -4.434,
+    0.356
    ],
-   "tall": 1.17,
-   "wide": 2.45,
+   "tall": 1.1,
+   "wide": 2.3,
    "turn": 0.2
   },
   {
    "id": "UnderJungle-fern-145",
    "kind": "fern",
    "at": [
-    4.992,
-    11.174,
-    0.427
+    3.061,
+    8.423,
+    0.246
    ],
-   "tall": 1.14,
-   "wide": 2.4,
+   "tall": 0.62,
+   "wide": 1.31,
    "turn": 2.6
   },
   {
    "id": "UnderJungle-leafy-146",
    "kind": "leafy",
    "at": [
-    13.975,
-    -0.487,
-    0.245
+    -6.91,
+    7.471,
+    0.641
    ],
-   "tall": 1.0,
-   "wide": 1.3,
+   "tall": 0.79,
+   "wide": 1.03,
    "turn": 5.0
   },
   {
-   "id": "UnderJungle-leafy-147",
-   "kind": "leafy",
+   "id": "UnderJungle-fern-147",
+   "kind": "fern",
    "at": [
-    2.406,
-    10.3,
-    0.483
+    -5.621,
+    -5.648,
+    0.194
    ],
-   "tall": 0.95,
-   "wide": 1.24,
+   "tall": 1.09,
+   "wide": 2.29,
    "turn": 1.12
   },
   {
-   "id": "UnderJungle-fern-148",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-148",
+   "kind": "leafy",
    "at": [
-    -21.772,
-    -12.437,
-    0.315
+    19.981,
+    7.801,
+    0.118
    ],
-   "tall": 1.11,
-   "wide": 2.34,
+   "tall": 1.14,
+   "wide": 1.48,
    "turn": 3.52
   },
   {
-   "id": "UnderJungle-fern-149",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-149",
+   "kind": "leafy",
    "at": [
-    16.528,
-    -1.909,
-    0.22
+    5.182,
+    13.332,
+    0.656
    ],
-   "tall": 1.0,
-   "wide": 2.1,
+   "tall": 0.91,
+   "wide": 1.19,
    "turn": 5.92
   },
   {
    "id": "UnderJungle-fern-150",
    "kind": "fern",
    "at": [
-    19.499,
-    -5.919,
-    0.714
+    19.824,
+    6.509,
+    0.065
    ],
-   "tall": 0.88,
-   "wide": 1.84,
+   "tall": 1.08,
+   "wide": 2.28,
    "turn": 2.04
   },
   {
    "id": "UnderJungle-fern-151",
    "kind": "fern",
    "at": [
-    8.839,
-    -4.162,
-    0.616
+    -11.706,
+    -10.562,
+    0.465
    ],
-   "tall": 0.92,
-   "wide": 1.94,
+   "tall": 0.81,
+   "wide": 1.71,
    "turn": 4.44
   },
   {
-   "id": "UnderJungle-fern-152",
-   "kind": "fern",
+   "id": "UnderJungle-leafy-152",
+   "kind": "leafy",
    "at": [
-    15.317,
-    -4.959,
-    0.875
+    10.383,
+    -0.467,
+    0.169
    ],
-   "tall": 0.8,
-   "wide": 1.68,
+   "tall": 0.94,
+   "wide": 1.22,
    "turn": 0.56
   },
   {
    "id": "UnderJungle-fern-153",
    "kind": "fern",
    "at": [
-    -9.966,
-    -10.844,
-    0.561
+    17.541,
+    4.412,
+    0.821
    ],
-   "tall": 0.79,
-   "wide": 1.66,
+   "tall": 1.0,
+   "wide": 2.11,
    "turn": 2.96
   },
   {
    "id": "UnderJungle-fern-154",
    "kind": "fern",
    "at": [
-    0.352,
-    7.351,
-    0.07
+    -1.384,
+    -11.81,
+    1.473
    ],
-   "tall": 1.09,
-   "wide": 2.29,
+   "tall": 0.76,
+   "wide": 1.61,
    "turn": 5.36
   },
   {
-   "id": "UnderJungle-banana-155",
+   "id": "UnderJungle-fern-155",
+   "kind": "fern",
+   "at": [
+    -13.795,
+    6.319,
+    1.106
+   ],
+   "tall": 0.83,
+   "wide": 1.74,
+   "turn": 1.48
+  },
+  {
+   "id": "UnderJungle-banana-156",
    "kind": "banana",
    "at": [
     3.0,
@@ -2114,10 +2126,10 @@
    ],
    "tall": 6.4,
    "wide": 3.2,
-   "turn": 1.48
+   "turn": 3.88
   },
   {
-   "id": "UnderJungle-banana-156",
+   "id": "UnderJungle-banana-157",
    "kind": "banana",
    "at": [
     6.6,
@@ -2126,10 +2138,10 @@
    ],
    "tall": 5.6,
    "wide": 2.8,
-   "turn": 3.88
+   "turn": 6.28
   },
   {
-   "id": "UnderJungle-banana-157",
+   "id": "UnderJungle-banana-158",
    "kind": "banana",
    "at": [
     9.6,
@@ -2138,10 +2150,10 @@
    ],
    "tall": 4.6,
    "wide": 2.3,
-   "turn": 6.28
+   "turn": 2.4
   },
   {
-   "id": "UnderJungle-banana-158",
+   "id": "UnderJungle-banana-159",
    "kind": "banana",
    "at": [
     5.4,
@@ -2150,10 +2162,10 @@
    ],
    "tall": 5.2,
    "wide": 2.6,
-   "turn": 2.4
+   "turn": 4.8
   },
   {
-   "id": "UnderJungle-banana-159",
+   "id": "UnderJungle-banana-160",
    "kind": "banana",
    "at": [
     8.4,
@@ -2162,10 +2174,10 @@
    ],
    "tall": 4.4,
    "wide": 2.2,
-   "turn": 4.8
+   "turn": 0.92
   },
   {
-   "id": "UnderJungle-slim-160",
+   "id": "UnderJungle-slim-161",
    "kind": "slim",
    "at": [
     2.2,
@@ -2174,10 +2186,10 @@
    ],
    "tall": 4.2,
    "wide": 1.97,
-   "turn": 0.92
+   "turn": 3.32
   },
   {
-   "id": "UnderJungle-slim-161",
+   "id": "UnderJungle-slim-162",
    "kind": "slim",
    "at": [
     6.8,
@@ -2186,10 +2198,10 @@
    ],
    "tall": 3.8,
    "wide": 1.79,
-   "turn": 3.32
+   "turn": 5.72
   },
   {
-   "id": "UnderJungle-leafy-162",
+   "id": "UnderJungle-leafy-163",
    "kind": "leafy",
    "at": [
     4.0,
@@ -2198,10 +2210,10 @@
    ],
    "tall": 2.0,
    "wide": 2.6,
-   "turn": 5.72
+   "turn": 1.84
   },
   {
-   "id": "UnderJungle-palm-163",
+   "id": "UnderJungle-palm-164",
    "kind": "palm",
    "at": [
     7.2,
@@ -2210,10 +2222,10 @@
    ],
    "tall": 1.8,
    "wide": 1.62,
-   "turn": 1.84
+   "turn": 4.24
   },
   {
-   "id": "UnderJungle-palm-164",
+   "id": "UnderJungle-palm-165",
    "kind": "palm",
    "at": [
     1.0,
@@ -2222,10 +2234,10 @@
    ],
    "tall": 1.7,
    "wide": 1.53,
-   "turn": 4.24
+   "turn": 0.36
   },
   {
-   "id": "UnderJungle-leafy-165",
+   "id": "UnderJungle-leafy-166",
    "kind": "leafy",
    "at": [
     5.0,
@@ -2234,10 +2246,10 @@
    ],
    "tall": 1.6,
    "wide": 2.08,
-   "turn": 0.36
+   "turn": 2.76
   },
   {
-   "id": "UnderJungle-leafy-166",
+   "id": "UnderJungle-leafy-167",
    "kind": "leafy",
    "at": [
     -9.4,
@@ -2246,10 +2258,10 @@
    ],
    "tall": 1.4,
    "wide": 1.82,
-   "turn": 2.76
+   "turn": 5.16
   },
   {
-   "id": "UnderJungle-palm-167",
+   "id": "UnderJungle-palm-168",
    "kind": "palm",
    "at": [
     9.8,
@@ -2258,7 +2270,7 @@
    ],
    "tall": 1.6,
    "wide": 1.44,
-   "turn": 5.16
+   "turn": 1.28
   }
  ],
  "fires": [],
@@ -3326,12 +3338,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -13.1941,
-    -7.049,
-    -1.997
+    -11.9324,
+    -6.516,
+    -1.9312
    ],
-   "yaw": 0.78972,
-   "scale": 0.7002954971966247,
+   "yaw": 0.18091,
+   "scale": 0.9166390702012432,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3340,12 +3352,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -12.7326,
-    -6.8524,
-    -2.0025
+    -13.6287,
+    -7.3157,
+    -1.9785
    ],
-   "yaw": 3.64724,
-   "scale": 0.9759539863324671,
+   "yaw": 2.34275,
+   "scale": 0.7611567567139291,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3354,12 +3366,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -12.4017,
-    -8.239,
-    -1.9463
+    -12.9647,
+    -7.3319,
+    -1.9826
    ],
-   "yaw": 0.35693,
-   "scale": 1.1070571762105195,
+   "yaw": 1.10281,
+   "scale": 1.0756858756365733,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3368,12 +3380,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -14.5199,
-    -7.0721,
-    -2.0039
+    -12.0433,
+    -7.0299,
+    -1.9079
    ],
-   "yaw": 6.07914,
-   "scale": 1.197175562588383,
+   "yaw": 5.47258,
+   "scale": 0.8706550229326615,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3382,12 +3394,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -13.7336,
-    -6.7965,
-    -1.9936
+    -13.2353,
+    -7.6117,
+    -1.9816
    ],
-   "yaw": 2.79386,
-   "scale": 0.7596007991111737,
+   "yaw": 2.33999,
+   "scale": 0.7059057651798111,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3396,12 +3408,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -14.2626,
-    -6.843,
-    -2.0028
+    -12.4977,
+    -6.0672,
+    -1.9685
    ],
-   "yaw": 0.79786,
-   "scale": 1.0431825839215896,
+   "yaw": 2.87144,
+   "scale": 1.129192759217264,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3410,12 +3422,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -12.8909,
-    -8.266,
-    -2.019
+    -13.8017,
+    -8.0907,
+    -1.9994
    ],
-   "yaw": 3.50202,
-   "scale": 1.0542520316247233,
+   "yaw": 4.37354,
+   "scale": 1.1773363155250935,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3424,12 +3436,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -14.2268,
-    -7.55,
-    -1.9852
+    -12.4001,
+    -6.5541,
+    -1.9572
    ],
-   "yaw": 2.8347,
-   "scale": 0.9189318244731579,
+   "yaw": 1.94491,
+   "scale": 0.9455879321016168,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3438,12 +3450,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -13.8949,
-    -7.3466,
-    -1.9796
+    -13.8676,
+    -7.2082,
+    -1.9813
    ],
-   "yaw": 1.52395,
-   "scale": 0.8043181589007927,
+   "yaw": 4.29582,
+   "scale": 1.0237288624013428,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3452,12 +3464,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -19.3492,
-    7.278,
-    1.1589
+    -18.3222,
+    8.0045,
+    1.1934
    ],
-   "yaw": 1.16911,
-   "scale": 0.9087704435990993,
+   "yaw": 3.56479,
+   "scale": 1.0669183003188474,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3466,12 +3478,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -18.9836,
-    7.6681,
-    1.22
+    -18.0242,
+    7.0043,
+    0.9351
    ],
-   "yaw": 5.70479,
-   "scale": 1.2399654370323026,
+   "yaw": 0.75469,
+   "scale": 1.1903354705368505,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3480,12 +3492,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -18.1277,
-    6.5973,
-    0.9084
+    -17.1847,
+    7.4,
+    0.9622
    ],
-   "yaw": 1.62647,
-   "scale": 1.0299480567919752,
+   "yaw": 1.5427,
+   "scale": 0.9287513231902537,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3494,12 +3506,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -17.0568,
-    7.3278,
-    0.9569
+    -18.6344,
+    7.627,
+    1.1475
    ],
-   "yaw": 0.3297,
-   "scale": 1.087801642470172,
+   "yaw": 1.07175,
+   "scale": 1.0032676423853975,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3508,12 +3520,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -18.3515,
-    7.792,
-    1.0794
+    -17.4216,
+    6.784,
+    0.8989
    ],
-   "yaw": 1.18134,
-   "scale": 0.7761075211259079,
+   "yaw": 2.6797,
+   "scale": 1.239822996165738,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3522,12 +3534,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -18.626,
-    7.6605,
-    1.1602
+    -19.6224,
+    7.3922,
+    1.2305
    ],
-   "yaw": 4.17894,
-   "scale": 0.8565183849789971,
+   "yaw": 4.40474,
+   "scale": 0.9065740513913964,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3536,12 +3548,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -17.431,
-    7.7692,
-    1.0117
+    -19.3628,
+    7.1357,
+    1.1295
    ],
-   "yaw": 0.4165,
-   "scale": 1.198577879944879,
+   "yaw": 5.32115,
+   "scale": 0.8787977829006619,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3550,12 +3562,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -17.8843,
-    7.7617,
-    1.0248
+    -17.9474,
+    8.8739,
+    1.4555
    ],
-   "yaw": 1.22802,
-   "scale": 0.9936806279730728,
+   "yaw": 1.41542,
+   "scale": 1.024867942544628,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3564,12 +3576,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.0877,
-    9.5164,
-    0.2733
+    -19.4917,
+    8.0364,
+    4.5834
    ],
-   "yaw": 2.92993,
-   "scale": 1.1458414862868618,
+   "yaw": 0.54784,
+   "scale": 1.1389934449177097,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3578,12 +3590,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.8277,
-    9.749,
-    0.2189
+    8.2658,
+    8.9955,
+    0.1274
    ],
-   "yaw": 1.19254,
-   "scale": 0.9464005421280857,
+   "yaw": 4.71536,
+   "scale": 0.8281570082538208,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3592,12 +3604,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    8.3821,
-    9.7016,
-    0.1767
+    9.8915,
+    10.0708,
+    1.7143
    ],
-   "yaw": 4.81142,
-   "scale": 1.1558404573197962,
+   "yaw": 5.04819,
+   "scale": 1.206564257226465,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3606,12 +3618,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    8.8098,
-    8.6713,
-    0.0947
+    9.35,
+    8.7165,
+    2.1686
    ],
-   "yaw": 2.36586,
-   "scale": 0.7689603875733394,
+   "yaw": 2.87474,
+   "scale": 0.7814223527936841,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3620,12 +3632,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    9.8024,
-    9.2382,
-    2.0295
+    8.4658,
+    9.6665,
+    0.1664
    ],
-   "yaw": 4.3376,
-   "scale": 1.0982902468263607,
+   "yaw": 2.67289,
+   "scale": 0.9945330012612194,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3634,12 +3646,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    8.0674,
-    10.2254,
-    0.2786
+    7.5141,
+    9.8832,
+    0.2548
    ],
-   "yaw": 3.89946,
-   "scale": 0.897013505350426,
+   "yaw": 5.00098,
+   "scale": 0.9879971381711851,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3648,12 +3660,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    8.1801,
-    10.336,
-    0.294
+    8.8286,
+    10.7028,
+    0.3512
    ],
-   "yaw": 4.01476,
-   "scale": 0.8717068516984559,
+   "yaw": 0.67761,
+   "scale": 0.8023516892525046,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3662,12 +3674,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    8.5955,
-    9.396,
-    0.1231
+    8.2513,
+    10.361,
+    0.2972
    ],
-   "yaw": 1.75513,
-   "scale": 1.136951716242145,
+   "yaw": 4.19071,
+   "scale": 1.113921395303329,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3676,12 +3688,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.9404,
-    8.3866,
-    0.1553
+    8.0013,
+    9.1451,
+    0.155
    ],
-   "yaw": 1.48485,
-   "scale": 0.810856884057166,
+   "yaw": 0.2729,
+   "scale": 1.171234970605674,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3690,12 +3702,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.08,
-    -5.1701,
-    0.9349
+    8.9595,
+    9.5492,
+    0.1392
    ],
-   "yaw": 4.8714,
-   "scale": 1.1233826601122392,
+   "yaw": 4.27274,
+   "scale": 1.0122500156302103,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3704,12 +3716,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.4177,
-    -4.1787,
-    0.9081
+    13.2556,
+    -4.1205,
+    0.8824
    ],
-   "yaw": 0.29759,
-   "scale": 0.9201238377782281,
+   "yaw": 4.05805,
+   "scale": 1.2427298847115305,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3718,12 +3730,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    11.7306,
-    -4.4975,
-    0.7647
+    13.6144,
+    -4.9066,
+    1.0023
    ],
-   "yaw": 1.60247,
-   "scale": 0.9430868945071189,
+   "yaw": 1.45985,
+   "scale": 1.1802553430131255,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3732,12 +3744,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.0217,
-    -5.0193,
-    0.9283
+    12.6124,
+    -5.0153,
+    0.8996
    ],
-   "yaw": 5.13467,
-   "scale": 0.8011260165635908,
+   "yaw": 3.97429,
+   "scale": 1.0276170719039655,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3746,12 +3758,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.2718,
-    -5.0164,
-    0.976
+    13.1909,
+    -5.2023,
+    0.9543
    ],
-   "yaw": 0.19088,
-   "scale": 1.1832593562963527,
+   "yaw": 0.90111,
+   "scale": 1.1576645279722961,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3760,12 +3772,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.3921,
-    -5.4384,
-    1.0042
+    13.8392,
+    -3.9147,
+    0.852
    ],
-   "yaw": 6.19565,
-   "scale": 0.7148400877310295,
+   "yaw": 2.68088,
+   "scale": 1.03359008015023,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3774,12 +3786,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    14.0126,
-    -4.9838,
-    1.0128
+    13.7029,
+    -3.7802,
+    0.8161
    ],
-   "yaw": 3.61032,
-   "scale": 0.8630492869419317,
+   "yaw": 2.34835,
+   "scale": 0.8103628739365049,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3788,12 +3800,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.4842,
-    -4.6199,
-    0.8328
+    12.5867,
+    -5.1834,
+    0.9173
    ],
-   "yaw": 4.71603,
-   "scale": 0.786535171929445,
+   "yaw": 0.37357,
+   "scale": 1.0422251815885746,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3802,12 +3814,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    14.1836,
-    -5.1086,
-    1.0194
+    11.842,
+    -5.9439,
+    1.0307
    ],
-   "yaw": 2.96034,
-   "scale": 0.7722707716352846,
+   "yaw": 3.53214,
+   "scale": 0.721259899959542,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3816,12 +3828,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.7034,
-    9.4259,
-    0.3861
+    12.6199,
+    -5.661,
+    0.9703
    ],
-   "yaw": 3.83928,
-   "scale": 0.9839134424001796,
+   "yaw": 4.91536,
+   "scale": 0.9594082234608675,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3830,12 +3842,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.585,
-    10.9216,
-    0.5266
+    5.1908,
+    9.0307,
+    0.4163
    ],
-   "yaw": 1.0511,
-   "scale": 1.037017450200739,
+   "yaw": 3.23534,
+   "scale": 0.7535823705679177,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3844,12 +3856,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.1451,
-    10.6208,
-    0.5087
+    2.7218,
+    10.7715,
+    0.5884
    ],
-   "yaw": 5.09259,
-   "scale": 0.8663442815493336,
+   "yaw": 0.00112,
+   "scale": 1.2368949525441195,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3858,12 +3870,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.0414,
-    10.3925,
-    0.4454
+    3.7325,
+    10.73,
+    0.4961
    ],
-   "yaw": 5.09067,
-   "scale": 0.9685375294065497,
+   "yaw": 3.8816,
+   "scale": 1.1410758259168676,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3872,12 +3884,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.3255,
-    11.5046,
-    0.5066
+    4.2971,
+    10.2701,
+    0.4275
    ],
-   "yaw": 1.60173,
-   "scale": 0.9487577401032632,
+   "yaw": 0.7772,
+   "scale": 0.8095586304954712,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3886,12 +3898,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.16,
-    9.8012,
-    0.3842
+    3.3867,
+    10.377,
+    0.457
    ],
-   "yaw": 0.6961,
-   "scale": 1.243409577623451,
+   "yaw": 4.92445,
+   "scale": 1.0486348226071667,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3900,12 +3912,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.0837,
-    9.7167,
-    0.3911
+    2.8202,
+    10.7095,
+    0.5602
    ],
-   "yaw": 0.35533,
-   "scale": 1.0169347681324605,
+   "yaw": 3.52059,
+   "scale": 0.7006481670757801,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3914,12 +3926,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.5335,
-    11.1271,
-    0.5562
+    4.3175,
+    8.9476,
+    0.3786
    ],
-   "yaw": 0.87315,
-   "scale": 1.1000862807345073,
+   "yaw": 5.68589,
+   "scale": 1.002278125799025,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3928,12 +3940,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    3.4154,
-    8.8826,
-    0.3263
+    4.5482,
+    9.7427,
+    0.3901
    ],
-   "yaw": 3.4277,
-   "scale": 0.8565120001259507,
+   "yaw": 2.86587,
+   "scale": 1.2008157380084628,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3942,12 +3954,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.7304,
-    7.5615,
-    0.6902
+    2.8764,
+    10.2123,
+    0.458
    ],
-   "yaw": 3.58599,
-   "scale": 0.8188529934406761,
+   "yaw": 3.97346,
+   "scale": 0.866200449427847,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3956,12 +3968,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -6.5298,
-    6.1018,
-    0.4745
+    -6.7338,
+    7.0007,
+    0.5824
    ],
-   "yaw": 1.89869,
-   "scale": 0.8845210011926526,
+   "yaw": 6.13322,
+   "scale": 1.1233642322125983,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3970,12 +3982,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.8253,
-    7.2609,
-    0.6537
+    -6.5553,
+    6.6714,
+    0.5374
    ],
-   "yaw": 0.84022,
-   "scale": 0.9984589394830887,
+   "yaw": 3.86117,
+   "scale": 1.2480097187040684,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3984,12 +3996,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.1277,
-    6.7124,
-    0.5475
+    -5.7682,
+    7.4895,
+    0.7074
    ],
-   "yaw": 0.30727,
-   "scale": 1.243947943232261,
+   "yaw": 0.76664,
+   "scale": 0.8650815100246649,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -3998,12 +4010,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.2967,
-    7.7343,
-    0.7212
+    -7.497,
+    7.1141,
+    0.6124
    ],
-   "yaw": 3.57905,
-   "scale": 0.872502792817129,
+   "yaw": 5.68472,
+   "scale": 1.1959349121212495,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4012,12 +4024,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -8.0531,
-    8.0051,
-    0.7749
+    -6.938,
+    9.128,
+    1.0211
    ],
-   "yaw": 5.90529,
-   "scale": 1.2221521923833476,
+   "yaw": 1.78516,
+   "scale": 0.7352159905112681,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4026,12 +4038,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.4689,
-    7.636,
-    0.6979
+    -7.0519,
+    7.7813,
+    0.7424
    ],
-   "yaw": 1.17896,
-   "scale": 0.8826576439485387,
+   "yaw": 1.95863,
+   "scale": 0.8832303455602409,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4040,12 +4052,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -7.4317,
-    6.8567,
-    0.5766
+    -6.4541,
+    7.4405,
+    0.6757
    ],
-   "yaw": 2.51072,
-   "scale": 0.7698330806564566,
+   "yaw": 2.40077,
+   "scale": 0.9131240159953642,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4054,12 +4066,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -6.2045,
-    7.2234,
-    0.6334
+    -6.266,
+    6.5085,
+    0.5293
    ],
-   "yaw": 0.73165,
-   "scale": 1.1724959491083622,
+   "yaw": 4.62906,
+   "scale": 0.864659414701413,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4068,12 +4080,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -21.7319,
-    0.1953,
-    -0.9985
+    -6.9406,
+    7.7796,
+    0.7477
    ],
-   "yaw": 4.69917,
-   "scale": 0.8374057844570872,
+   "yaw": 5.74186,
+   "scale": 0.9036177234429157,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4082,12 +4094,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -20.6146,
-    0.4895,
-    -0.5399
+    -21.56,
+    0.1358,
+    -1.0119
    ],
-   "yaw": 5.42387,
-   "scale": 0.9979324016834565,
+   "yaw": 3.29733,
+   "scale": 0.9346037899505387,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4096,12 +4108,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -21.4873,
-    -1.7773,
-    -1.725
+    -21.3876,
+    -0.2839,
+    -1.3091
    ],
-   "yaw": 0.41372,
-   "scale": 0.9452214321211325,
+   "yaw": 2.13583,
+   "scale": 1.1355991055139576,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4110,12 +4122,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -20.778,
-    -1.7175,
-    -1.7197
+    -20.8059,
+    -1.7269,
+    -1.7205
    ],
-   "yaw": 4.70198,
-   "scale": 1.1121474945173468,
+   "yaw": 3.17499,
+   "scale": 0.8452123093318926,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4124,12 +4136,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -20.4011,
-    0.1047,
-    -0.7723
+    -21.5927,
+    0.4664,
+    -0.7491
    ],
-   "yaw": 0.46666,
-   "scale": 1.1498544234584178,
+   "yaw": 0.2545,
+   "scale": 1.0339712786261708,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4138,12 +4150,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -20.6703,
-    -0.9151,
-    -1.5676
+    -20.9253,
+    0.5311,
+    -0.6083
    ],
-   "yaw": 6.2051,
-   "scale": 1.242869298815384,
+   "yaw": 3.06151,
+   "scale": 1.0067070897296801,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4152,12 +4164,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -21.6512,
-    -0.5841,
-    -1.5349
+    -21.0357,
+    -0.6508,
+    -1.4912
    ],
-   "yaw": 2.51438,
-   "scale": 0.7631058162311407,
+   "yaw": 0.11702,
+   "scale": 0.7379357782096321,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4166,12 +4178,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -21.8973,
-    -1.8886,
-    -1.7307
+    -22.0248,
+    -1.4545,
+    -1.7393
    ],
-   "yaw": 2.1007,
-   "scale": 1.1736549778436374,
+   "yaw": 2.48438,
+   "scale": 0.7278160645120322,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4180,12 +4192,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -20.9491,
-    0.4654,
-    -0.6685
+    -21.8351,
+    -1.2766,
+    -1.7411
    ],
-   "yaw": 4.26093,
-   "scale": 1.1049481912770045,
+   "yaw": 0.85997,
+   "scale": 1.019734608777767,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4194,12 +4206,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    15.8147,
-    10.7531,
-    3.3961
+    -20.9625,
+    -1.336,
+    -1.7158
    ],
-   "yaw": 6.22596,
-   "scale": 1.2097636259918998,
+   "yaw": 3.36234,
+   "scale": 0.9999841194610728,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4208,12 +4220,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    15.7603,
-    10.8543,
-    3.4067
+    16.0665,
+    12.1118,
+    3.5437
    ],
-   "yaw": 3.05838,
-   "scale": 0.9153311088182874,
+   "yaw": 5.31058,
+   "scale": 1.0386084468035433,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4222,12 +4234,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    16.5825,
-    12.159,
-    3.6177
+    16.406,
+    10.8676,
+    3.4426
    ],
-   "yaw": 3.55249,
-   "scale": 0.7351830073291861,
+   "yaw": 1.63268,
+   "scale": 1.2289115777395665,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4236,12 +4248,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    14.8568,
-    10.5827,
-    3.2285
+    15.5402,
+    11.8092,
+    3.4717
    ],
-   "yaw": 3.52295,
-   "scale": 1.0825269649573808,
+   "yaw": 4.51863,
+   "scale": 1.0381400940270793,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4250,12 +4262,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    15.5194,
-    11.9064,
-    3.433
+    17.1527,
+    10.5123,
+    3.3635
    ],
-   "yaw": 1.72322,
-   "scale": 1.0736541081729876,
+   "yaw": 5.04675,
+   "scale": 1.0652012523681413,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4264,12 +4276,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    14.8561,
-    11.2126,
-    3.3114
+    15.4249,
+    11.3514,
+    3.407
    ],
-   "yaw": 2.76598,
-   "scale": 1.027991101854319,
+   "yaw": 3.52965,
+   "scale": 1.0261264782133677,
    "section": "show-wild-deep/UnderJungle"
   },
   {
@@ -4278,16 +4290,30 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    16.0361,
-    10.4835,
-    3.3435
+    15.8851,
+    12.2335,
+    3.4533
    ],
-   "yaw": 2.52531,
-   "scale": 0.9086165185396647,
+   "yaw": 1.64171,
+   "scale": 0.8099298526271214,
    "section": "show-wild-deep/UnderJungle"
   },
   {
    "id": "show-wild-deep/UnderJungle/116",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    16.9134,
+    11.119,
+    3.4849
+   ],
+   "yaw": 1.8738,
+   "scale": 0.7912165148059627,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/117",
    "mesh": "ARGWilDarkWest",
    "type": "DOOR",
    "slot": null,
@@ -4301,7 +4327,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/117",
+   "id": "show-wild-deep/UnderJungle/118",
    "mesh": "ARGWilDarkRiver",
    "type": "DOOR",
    "slot": null,
@@ -4315,7 +4341,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/118",
+   "id": "show-wild-deep/UnderJungle/119",
    "mesh": "ARGWilBurrowClayA0",
    "type": "STAT",
    "slot": null,
@@ -4329,7 +4355,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/119",
+   "id": "show-wild-deep/UnderJungle/120",
    "mesh": "ARGWilCastSkin",
    "type": "STAT",
    "slot": null,
@@ -4343,7 +4369,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/120",
+   "id": "show-wild-deep/UnderJungle/121",
    "mesh": "ARGWilBurrowNest",
    "type": "STAT",
    "slot": null,
@@ -4357,7 +4383,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/121",
+   "id": "show-wild-deep/UnderJungle/122",
    "mesh": "ARGWilBurrowRoots",
    "type": "STAT",
    "slot": null,
@@ -4371,7 +4397,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/122",
+   "id": "show-wild-deep/UnderJungle/123",
    "mesh": "ARGWilDarkLime",
    "type": "DOOR",
    "slot": null,
@@ -4385,7 +4411,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/123",
+   "id": "show-wild-deep/UnderJungle/124",
    "mesh": "ARGWilSkyJungle",
    "type": "STAT",
    "slot": null,
@@ -4400,9 +4426,9 @@
   }
  ],
  "cost": {
-  "triangles": 221762,
-  "draws": 140,
-  "placed": 124,
+  "triangles": 228950,
+  "draws": 141,
+  "placed": 125,
   "models": 33,
   "solids": 3174
  }
