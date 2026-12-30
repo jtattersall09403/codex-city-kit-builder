@@ -1282,7 +1282,7 @@
 "kind": "room"
 },
 "ARGWilGalleryHallShell": {
-"triangles": 15628,
+"triangles": 24020,
 "sheets": [
 "Wild\\WilChar",
 "Wild\\WilFibre",
@@ -1293,9 +1293,9 @@
 "middle": [
 539.0,
 0.0,
-121.5
+142.5
 ],
-"radius": 644.1,
+"radius": 873.5,
 "kind": "room"
 },
 "ARGWilGalleryPatches": {
@@ -1533,18 +1533,19 @@
 "kind": "furniture"
 },
 "ARGWilHallCoils": {
-"triangles": 2688,
+"triangles": 6156,
 "sheets": [
 "Wild\\WilDrift",
-"Wild\\WilFibre"
+"Wild\\WilFibre",
+"Wild\\WilIron"
 ],
 "middle": [
-411.5,
+539.1,
 0.0,
-120.0
+164.3
 ],
-"radius": 317.4,
-"kind": "furniture"
+"radius": 442.2,
+"kind": "room"
 },
 "ARGWilHallKiln": {
 "triangles": 1070,
@@ -2886,6 +2887,21 @@
 "radius": 420.8,
 "kind": "building"
 },
+"ARGWilSprayWeed": {
+"triangles": 9772,
+"sheets": [
+"Wild\\WilFibre",
+"Wild\\WilNet",
+"Wild\\WilSea"
+],
+"middle": [
+-16.5,
+-188.2,
+529.4
+],
+"radius": 1603.0,
+"kind": "building"
+},
 "ARGWilStackLadders": {
 "triangles": 3774,
 "sheets": [
@@ -3021,7 +3037,7 @@
 "kind": "furniture"
 },
 "ARGWilSternRigging": {
-"triangles": 6010,
+"triangles": 5358,
 "sheets": [
 "Wild\\WilCrystal",
 "Wild\\WilEar",
@@ -3029,11 +3045,11 @@
 "Wild\\WilNet"
 ],
 "middle": [
-6.4,
+3.9,
 -354.2,
-620.1
+722.1
 ],
-"radius": 995.7,
+"radius": 945.2,
 "kind": "building"
 },
 "ARGWilStolenCloth": {
@@ -3563,17 +3579,17 @@
 "kind": "building"
 },
 "ARGWilWrack": {
-"triangles": 6108,
+"triangles": 14172,
 "sheets": [
 "Wild\\WilDrift",
 "Wild\\WilFibre"
 ],
 "middle": [
--1.2,
--501.0,
-36.5
+2.3,
+-496.4,
+37.2
 ],
-"radius": 1731.8,
+"radius": 1738.2,
 "kind": "building"
 },
 "ARGWilYardFire": {

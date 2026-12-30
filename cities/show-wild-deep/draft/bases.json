@@ -375,9 +375,9 @@
   "model": "Argonia\\WildDeep\\ARGWilSternRigging.nif",
   "sig": "STAT",
   "obnd": [
-   -778,
+   -783,
    -627,
-   69,
+   273,
    791,
    -81,
    1171
@@ -387,12 +387,24 @@
   "model": "Argonia\\WildDeep\\ARGWilWrack.nif",
   "sig": "STAT",
   "obnd": [
-   -1702,
+   -1705,
    -799,
    -98,
-   1700,
-   -203,
-   171
+   1709,
+   -194,
+   172
+  ]
+ },
+ "ARGWilSprayWeed": {
+  "model": "Argonia\\WildDeep\\ARGWilSprayWeed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1502,
+   -401,
+   -36,
+   1469,
+   24,
+   1095
   ]
  },
  "ARGWilClamDoor": {
@@ -1851,12 +1863,12 @@
   "model": "Argonia\\WildDeep\\ARGWilGalleryHallShell.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -264,
+   -266,
+   -306,
    -6,
-   1113,
-   264,
-   249
+   1345,
+   306,
+   291
   ]
  },
  "ARGWilHallKiln": {
@@ -1911,12 +1923,12 @@
   "model": "Argonia\\WildDeep\\ARGWilHallCoils.nif",
   "sig": "STAT",
   "obnd": [
-   150,
+   140,
    -179,
    94,
-   673,
+   938,
    179,
-   146
+   235
   ]
  },
  "ARGWilFireRockA0": {

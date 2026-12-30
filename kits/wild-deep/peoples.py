@@ -109,6 +109,13 @@ def gallery(L=14., w=4.2, h=2.9, every=2.3, seed="gallery", ends=("door", "hide"
             y = k*(w/2+.26)
             p, q = ((a+.1, y), (b-.1, y)) if k < 0 else ((b-.1, y), (a+.1, y))
             cover.reed_wall(M, p, q, .02, z1, REED, col=.72, seed=R.randrange(999), ragged=.02 if not open_ else .08)
+            if inside:                                                  # sticks and split props pushed in where the reed has gone thin
+                for _ in range(9 if not open_ else 5):
+                    u = R.uniform(a+.2, b-.2)
+                    v = u+R.uniform(-.14, .14)
+                    works.pole(M, (u, y-k*.045, .02), (v, y-k*.05, (z1 if open_ else h+.1)-R.uniform(.0, .5)), R.uniform(.012, .030), CHARRED, sides=5, seed=R.randrange(9))
+                if not open_:
+                    craft.rope(M, craft.sag(np.array((a+.1, y-k*.13, 2.36)), np.array((b-.1, y-k*.13, 2.40)), .10, 7), .012, REED, sides=3)
             for z in ((.55, 1.05) if open_ else (.7, 1.5, 2.3)):
                 bar(M, (a-.1, y-k*.10, z), (b+.1, y-k*.10, z), .05, .15, R, up=(0, 0, 1))
             if open_:
@@ -117,9 +124,16 @@ def gallery(L=14., w=4.2, h=2.9, every=2.3, seed="gallery", ends=("door", "hide"
                 if not inside:
                     hidedrop(M, (a+.25, y+k*.12, h-.42), (b-.25, y+k*.12, h-.42), .55, k, R)
             if inside and open_:                                      # the evening outside, where a room looks at it
-                day(M, (a-1.5, y+k*.9, .55), (b+1.5, y+k*.9, .55), h, -k)
-                hidedrop(M, (a+.2, y-k*.05, h-.40), (b-.2, y-k*.05, h-.40), .42, -k, R, np.array([.8, .7, .6]))
-                hidedrop(M, (a+.15, y-k*.07, h-.40), (a+.75, y-k*.07, h-.40), 1.2, -k, R, np.array([.9, .74, .6]), 2)
+                day(M, (a-6., y+k*1.5, .35), (b+6., y+k*1.5, .35), h+.8, -k)
+                cover.reed_wall(M, (p[0], y), (q[0], y), h-.38, .84, REED, col=.60, seed=R.randrange(999), ragged=.05)          # closed over the lintel
+                tint = np.array([.62, .46, .34])
+                u = a+.12
+                while u < b-.3:                                         # old hides laced along the pole, torn to different lengths: the evening comes in between them
+                    w_ = min(R.uniform(.42, .72), b-.1-u)
+                    hidedrop(M, (u, y-k*(.05+R.uniform(0, .04)), h-.40), (u+w_, y-k*(.05+R.uniform(0, .04)), h-.40), R.choice((.55, .95, 1.25, .75, 1.4)), -k, R, tint*R.uniform(.75, 1.25), 2)
+                    u += w_*R.uniform(.86, 1.05)
+                for u in (a+.5, b-.6):                                  # and the pole they were propped out with
+                    works.pole(M, (u, y-k*.02, 1.12), (u+R.uniform(-.15, .15), y+k*.7, h-.75), .035, CHARRED, sides=5, seed=i)
             M.solid(((a+b)/2, y, z1/2), (b-a, .16, z1))
     # over the caps: lagging poles along, then reed under a low ridge of earth-black boards
     for j in range(7):

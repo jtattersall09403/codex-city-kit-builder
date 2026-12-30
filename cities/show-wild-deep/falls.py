@@ -154,7 +154,7 @@ def fall_stacks():
             craft.rope(m, [(x+u+r_*math.cos(b), y+v+r_*R.uniform(.88, 1.)*math.sin(b), 1.275+.021*q+.012*math.sin(3*b+q)) for b in a_], .020, REED, sides=5)
         craft.rope(m, g.smooth([(x+.25, y, 1.29), (x+.5, y-.3, 1.275), (x+.35, y-.8, 1.275), (x+.6, y-1.2, 1.275)], 9), .020, REED, sides=5)
     s.piece("JettyRope", m, kind="furniture")
-    s.piece("LandingJetty", works.jetty([(11.6, -6.6), (11.8, -16.5)], 2., BLEACHED, REED, z=1.25, water=0., foot=-3.6, start=True), kind="building")
+    s.piece("LandingJetty", p.shade(works.jetty([(11.6, -6.6), (11.8, -16.5)], 2., BLEACHED, REED, z=1.25, water=0., foot=-3.6, start=True), (.46, .40, .34), (DRIFT,)), kind="building")
     m = mesh.Mesh()                                                    # nets and washed sailcloth on lines from house to house
     from stock import MOSS
     for a, b, k in (((-16.6, ya+.4, P1+2.6), (-9.8, ya+.2, P1+2.7), 0), ((9.4, yc+.3, Q2+2.5), (18.6, yc+.3, Q2+2.4), 1), ((-20., -4.6, 4.4), (-16.6, -9.2, 4.2), 2)):
@@ -168,8 +168,8 @@ def fall_stacks():
             t = (i+.5)/6
             q = a+(b-a)*t-(0, 0, .25*math.sin(math.pi*t))
             w = (b-a)/np.linalg.norm(b-a)*R.uniform(.3, .5)
-            if R.random() < .75:
-                p.hidedrop(m, q-w, q+w, R.uniform(.7, 1.5), 1, R, (np.array([1.5, 1.6, 1.6]), np.array([.62, .85, .95]), np.array([1.5, 1.1, .8]))[R.randrange(3)], 2)
+            if R.random() < (.75 if k != 1 else .5):
+                p.hidedrop(m, q-w, q+w, R.uniform(.7, 1.5), 1, R, (np.array([.95, 1., 1.]), np.array([.40, .52, .56]), np.array([.70, .60, .48]))[R.randrange(3)], 2)
     s.piece("DryingLines", m, kind="building")
     m = mesh.Mesh()                                                    # nets, kelp and strings of shell on whatever will hold a rope
     kelp = dict(mat=NET, half=(.52, .985), floats=0)
@@ -206,18 +206,32 @@ def fall_stacks():
         for sg in (-1, 1):
             craft.rope(m, craft.sag(np.array((x+sg*(half+.12), y-.6, zf+2.7)), np.array((x+sg*(half-.05), y-L_*.92, zf+3.1)), .7, 10), .022, REED, sides=4)
             p.netswag(m, (x+sg*(half+.10), y-L_*.30, zf+2.5), (x+sg*(half+.02), y-L_*.72, zf+2.7), 1.5, R, .2, 1)
-        p.netswag(m, (x-half*.8, y-L_-.3, zf-.35), (x+half*.8, y-L_-.3, zf-.35), 1.4, R, mat=NET, half=(.52, .985), floats=0)
     s.piece("SternRigging", m, kind="building")
     m = mesh.Mesh()                                                    # what the tide and the wind leave under a cliff
     W_ = [(x, y, H.drop((x, y, 4.))) for x, y in ((R.uniform(-24, 24), R.uniform(-9, -3.2)) for _ in range(420)) if abs(x) > 5 and math.sin(x*.9)*math.sin(y*1.1+2) > .05]
     from furnishing import SPOTS
-    g.grass(m, [q for q in W_ if q[2] is not None and .7 < q[2] < 2.6 and all(np.hypot(q[0]-k[2], q[1]-k[3]) > 1.5 for k in SPOTS["FallStacks"])][:110], R, (.35, .95), (.66, .72, .40), 10)
+    g.grass(m, [q for q in W_ if q[2] is not None and .7 < q[2] < 2.6 and all(np.hypot(q[0]-k[2], q[1]-k[3]) > 1.5 for k in SPOTS["FallStacks"])][:110], R, (.35, .95), (.62, .66, .38), 22)
     for x, y, a, L_, r_ in ((14.6, -9.6, .3, 2.6, .16), (17.8, -7.0, 1.2, 1.9, .12), (-12.2, -10.6, 2.6, 2.4, .15), (6.4, -7.0, .8, 1.7, .11), (-18.8, -9.4, .2, 2.2, .13), (20.4, -10.8, 2.2, 1.6, .10)):
         u = np.array([math.cos(a), math.sin(a)])*L_/2
         P = [(x+u[0]*k, y+u[1]*k+.10*math.sin(k*4), (H.drop((x+u[0]*k, y+u[1]*k, 4.)) or 0.)+r_*.6) for k in (-1, -.4, .3, 1)]
         g.tube(m, DRIFT, g.smooth(P, 8), r_*np.array([.5, 1., .9, 1.1, .85, .7, .5, .12]), 7, col=R.uniform(.8, 1.1))
         g.tube(m, DRIFT, [P[1], np.array(P[1])+(.3, .2, .35), np.array(P[1])+(.5, .25, .75)], [r_*.5, r_*.35, .01], 5, col=.95)
     s.piece("Wrack", m, kind="building")
+    m = mesh.Mesh()                                                    # long weed from every walk, and what grows on a shell that has stood in the spray for a lifetime
+    for k in ("WalkLow", "WalkRight", "WalkFront", "WalkMid", "WalkTop"):
+        W2 = [np.array(q) for q in s.walks[k]]
+        for a, b in zip(W2[:-1], W2[1:]):
+            n = int(np.linalg.norm(b-a)/1.7)
+            for q in range(n):
+                u = a+(b-a)*(q+R.random())/max(n, 1)+(0, -.70, -.10)
+                e = (b-a)/np.linalg.norm(b-a)*R.uniform(.25, .5)
+                p.netswag(m, u-e, u+e, R.uniform(.9, 2.3), R, .04, 0, mat=NET, half=(.52, .985))
+    for k in ("ClamA", "ClamC", "ClamB"):
+        x, y, zf, q = at[k]
+        T = np.array(q.top[0][-1])+(x, y, zf)
+        S = [(*(T[j]+(R.uniform(-.12, .12), R.uniform(-.10, .16), R.uniform(-.06, .05))), R.uniform(.05, .17)) for j in range(2, len(T)-2) for _ in range(3)]
+        g.stones(m, S, R, SEA, (1.25, 1.2, 1.05), .05)
+    s.piece("SprayWeed", m, kind="building")
     # doors
     x, y, zf, m = at["ClamC"]
     dx, dy, _, a = m.door

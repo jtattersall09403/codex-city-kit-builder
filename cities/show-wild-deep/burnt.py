@@ -375,7 +375,18 @@ def gallery_hall():
     m = mesh.Mesh()
     for x, k, z in COILS:
         g.coil(m, (x, k*(w/2-.10), z), (0, -k, 0), R, .22)
-    s.piece("HallCoils", m, kind="furniture")
+    for x in np.arange(2.2, L-1.5, 2.2):                              # straps of old iron round each cap, a hook and a cord under it
+        for y in (-1.5, -.1, 1.35):
+            for z, h_ in ((2.98, .02), (3.33, .02)):
+                m.box(RUST.mat, (x, y, z), (.33, .07, h_), 0., .8)
+            for k in (-1, 1):
+                m.box(RUST.mat, (x+k*.165, y, 2.99), (.016, .07, .35), 0., .8)
+                for z in (3.05, 3.26):
+                    m.lathe(RUST.mat, (x+k*.176, y, z), [(.016, -.008), (.016, .008), (.0, .012)], n=5)
+        y = -.6 if int(x*3) % 2 else .75
+        craft.chain(m, [(x, y, 2.97), (x, y, 2.78)], RUST, "bar", link=.05, bar=.006)
+        craft.rope(m, [(x, y, 2.80), (x+.02, y+.015, 2.6), (x-.01, y, 2.42)], .010, REED, sides=3)
+    s.piece("HallCoils", m, kind="room")
     s.zone("A", (.15, -w/2+.12, 0), (L-3.1, w/2-.12, 2.9), 2.8)
     s.door("hall/in", "HideHall", (.06, 0, 0), math.pi/2, (1.3, 0, 0., -math.pi/2), "burnt/hall", "out to the stair", clear=(1.25, 2.1))
     for i, (x, k) in enumerate(((3.3, -1), (7.7, 1), (12.1, -1), (12.1, 1))):
