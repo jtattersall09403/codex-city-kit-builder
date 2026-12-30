@@ -628,7 +628,7 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
     m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
     if rope and over is None:
         for i in range(1, N, 2):
-            craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=min(sides, 6), col=.9)
+            craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
     for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
         ring = X[k][:sides]
         tip = C[k]+way[k]*sg*R[k]*.4
