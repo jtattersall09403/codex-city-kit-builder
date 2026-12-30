@@ -82,7 +82,7 @@
   "lo": [
    -4.572,
    -4.335,
-   -0.12
+   -0.35
   ],
   "hi": [
    4.538,
@@ -514,10 +514,10 @@
   }
  ],
  "cost": {
-  "triangles": 4809,
-  "draws": 13,
+  "triangles": 4935,
+  "draws": 14,
   "placed": 4,
   "models": 4,
-  "solids": 15
+  "solids": 20
  }
 }

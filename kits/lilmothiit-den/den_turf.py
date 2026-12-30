@@ -309,13 +309,13 @@ class Bank:
         x = np.linspace(-1, 1, n)
         prof = np.cos(x*math.pi/2)**.75
         if self.split:
-            prof = prof*(1-.85*np.exp(-(x*self.wide/2/self.split)**2))
+            prof = prof*(1-.85*np.exp(-(x*float(np.mean(self.wide))/2/self.split)**2))
         G = []
         for i in range(r.n+1):
             k = self.section(i)
             w = np.interp(i/r.n, np.linspace(0, 1, self.wide.size), np.atleast_1d(self.wide))/2
             P = r.P[i]+r.S[i]*(x*w*(.55+.45*k))[:, None]+np.array([0, 0, 1.])*(prof*self.high*k-.25*(np.abs(x) > .99))[:, None]
-            G.append(P+F.noise3(P, self.seed, 2.4, 3)[:, None]*[.10, .10, .09])
+            G.append(P+F.noise3(P, self.seed, 2.4, 3)[:, None]*([.10, .10, .09] if not sheet else [.22, .22, .20]))
         G = np.array(G)
         q = np.arange(G.shape[0]*n).reshape(-1, n)
         t = np.concatenate([np.stack([q[:-1, :-1], q[1:, :-1], q[1:, 1:]], -1).reshape(-1, 3), np.stack([q[:-1, :-1], q[1:, 1:], q[:-1, 1:]], -1).reshape(-1, 3)])
@@ -326,7 +326,9 @@ class Bank:
         P[flip], NN[flip] = P[flip][:, ::-1], NN[flip][:, ::-1]
         k = np.clip(.5+.5*F.noise3(P, self.seed+4, 2.1, 3), 0, 1)[..., None]*self.dry*1.6
         if sheet:
-            m.tris(sheet, P, np.stack([P[..., 0]/3+P[..., 1]/3, P[..., 2]/3+P[..., 1]/6], -1), np.clip(np.full(P.shape, .95)*(1+.1*F.noise3(P, self.seed+8, .8, 2))[..., None], 0, 1), NN)
+            u = np.repeat(np.asarray(r.s)[:, None], n, 1).reshape(-1)[t]     # level beds along the bank, its height for the picture's upright
+            u[flip] = u[flip][:, ::-1]
+            m.tris(sheet, P, np.stack([u/3, P[..., 2]/3+.004*P[..., 1]], -1), np.clip(np.full(P.shape, .95)*(1+.1*F.noise3(P, self.seed+8, .8, 2))[..., None], 0, 1), NN)
         else:
             cliff.lay(m, "turf", P, P[..., 0]*.94+P[..., 2]*.5, P[..., 1]*.94+P[..., 2]*.34, np.clip((GREEN*(1-k)+DRY*k)*1.4*(1+.12*F.noise3(P, self.seed+8, .8, 2))[..., None], 0, 1), NN)
         if plants:

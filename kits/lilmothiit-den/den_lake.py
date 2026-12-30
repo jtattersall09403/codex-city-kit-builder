@@ -12,7 +12,7 @@ from shapely.geometry import Polygon, box
 
 import den_fit as K
 import den_form as F
-from den_stock import CLOTH, FIBRE, G, PANE, S, STONE, W, craft
+from den_stock import CLOTH, G, PANE, R as S, STONE, craft
 from lite import cover, wares, works
 
 DOOR = (1.12, 2.14)
@@ -151,7 +151,7 @@ class House:
                             y = yy(min(dd, half-.01), k)
                             G_.append([P(np.clip(x+w*s_, -X-.12, X+.12), y, 0)+N(y)*(.035+.03*(t == .5)+.045*t+.012*course % .03) for s_ in (0., .5, 1.)])
                         G_ = np.array(G_)
-                        UV = np.array([[(u0+.005+.24*s_, cell[1]+(cell[3]-cell[1])*(.985-.97*t)) for s_ in (0., .5, 1.)] for t in (0., .5, 1.)])
+                        UV = np.array([[(u0+.005+.24*s_, 1-cell[1]-(cell[3]-cell[1])*(.015+.97*t)) for s_ in (0., .5, 1.)] for t in (0., .5, 1.)])
                         tone = g.uniform(.75, 1.2)
                         m.grid(CLOTH, G_, UV, (tone, tone*g.uniform(.92, 1.), tone*g.uniform(.84, .98)), True, back=k > 0)
                     x += w*.80
@@ -179,7 +179,9 @@ class House:
             r = r.difference(box(*hole))
         cover.boards_over(m, r, (0, 1.), self.z, G, w=.24, thick=.05, col=col, over=(0, 0), seed=self.seed, under=True)
         for y in np.linspace(-self.Y+.15, self.Y-.15, 4):
-            craft.member(m, (-self.X, y, self.z-.14), (self.X, y, self.z-.14), .12, .17, G, "beam0", col=.7, seed=int(y*10))
+            for x0, x1 in ([(-self.X, self.X)] if hole is None or not hole[1]-.1 < y < hole[3]+.1 else [(-self.X, hole[0]), (hole[2], self.X)]):
+                if x1-x0 > .1:
+                    craft.member(m, (x0, y, self.z-.14), (x1, y, self.z-.14), .12, .17, G, "beam0", col=.7, seed=int(y*10))
         if solid:
             for p in (shapely.box(-self.X-over, -self.Y-over, self.X+over, self.Y+over),) if hole is None else [box(-self.X, -self.Y, hole[0], self.Y), box(hole[2], -self.Y, self.X, self.Y), box(hole[0], -self.Y, hole[2], hole[1]), box(hole[0], hole[3], hole[2], self.Y)]:
                 x0, y0, x1, y1 = p.bounds
@@ -243,7 +245,7 @@ def door(w=DOOR[0], h=DOOR[1], seed=0):
     from sheets import cloth
     from den_paint import CLOTHS
     c = cloth.cells(CLOTHS)["eel"]
-    m.grid(CLOTH, [[(.032, y, z) for y in (-.40, 0, .40)] for z in (1.55, 1.1, .66)], [[(.255+.24*q, c[1]+(c[3]-c[1])*t) for q in (0, .5, 1)] for t in (.98, .5, .02)], .9, True)
+    m.grid(CLOTH, [[(.032, y, z) for y in (-.40, 0, .40)] for z in (1.55, 1.1, .66)], [[(.255+.24*q, 1-c[1]-(c[3]-c[1])*(1-t)) for q in (0, .5, 1)] for t in (.98, .5, .02)], .9, True)
     F.limb(m, [(.05+.05*math.sin(t*math.pi), -w/2+.15, 1.02+.26*t) for t in np.linspace(0, 1, 6)], .013, S, "rope", 6)
     m.solid((0, 0, h/2), (.12, w-.04, h-.02))
     return m
@@ -370,10 +372,16 @@ def half_front(m, at, a, line, make="plank", door=None, windows=(), inner=False,
     s = K.side(a)
     L = np.asarray(line, float)
     X = L[:, 0]
-    top = lambda x: float(np.interp(x, L[:len(L)//2+1, 0], L[:len(L)//2+1, 1])) if x < 0 else float(np.interp(-x, -L[len(L)//2:, 0], L[len(L)//2:, 1]))
+    top = lambda x: float(np.interp(x, L[:, 0], L[:, 1]))
     g = np.random.default_rng(seed)
     c = -.05 if inner else .05
     holes = ([(door[0]-door[1]/2, door[0]+door[1]/2, 0., door[2])] if door else [])+[(x-WIN[0]/2, x+WIN[0]/2, WIN[2], WIN[2]+WIN[1]) for x in windows]
+    back = Polygon([(x, z-.35 if z < .02 else z) for x, z in L])      # tar and moss behind the boards: no day between them
+    for l, r, p, q in holes:
+        back = back.difference(box(l-.03, p-.4 if p == 0 else p-.03, r+.03, q+.03))
+    for T in F.tiles(back.buffer(0), np.linspace(X.min(), X.max(), 7), np.linspace(-.4, L[:, 1].max(), 5)):
+        q = [at+s*x+[0, 0, z]+o*(c*.3) for x, z in T]
+        m.tris(G.mat, [q if np.cross(q[1]-q[0], q[2]-q[0]) @ o*c > 0 else q[::-1]], [[(p @ s/2, .8+.04*p[2]) for p in (q if np.cross(q[1]-q[0], q[2]-q[0]) @ o*c > 0 else q[::-1])]], .10)
     x = X.min()+.04
     if make in ("plank", "skin", "mat") or inner:
         while x < X.max()-.05:
@@ -381,7 +389,7 @@ def half_front(m, at, a, line, make="plank", door=None, windows=(), inner=False,
             mid = x+w/2
             t = min(top(x+.02), top(x+w-.02))+.05
             cut = [(p, q) for l, r, p, q in holes if l-.02 < mid < r+.02]
-            for p, q in ([(-.1, t)] if not cut else [(-.1, cut[0][0]-.02), (cut[0][1]+.02, t)]):
+            for p, q in ([(-.35, t)] if not cut else [(-.35, cut[0][0]-.02), (cut[0][1]+.02, t)]):
                 if q-p > .06:
                     e = at+s*mid+o*(c+g.uniform(-.008, .008))
                     k = (.62 if inner else .9)*g.uniform(.72, 1.12)

@@ -73,7 +73,10 @@ def files(city, ref=None):
     d = f'cities/{city}'
     if ref:
         return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+    own = {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+    said = '\n'.join(own.values())             # a kit of its own (kits/<id>, its id with a hyphen) that the city's code puts on its path is the city's code too
+    kits = [k for k in sorted((ROOT / 'kits').glob('*-*')) if k.is_dir() and re.search(rf'["\'/]{re.escape(k.name)}["\'/]', said)]
+    return own | {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for k in kits for p in sorted(k.rglob('*.py'))}
 
 
 def painters(texts):

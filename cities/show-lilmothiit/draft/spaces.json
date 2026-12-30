@@ -1,0 +1,384 @@
+{
+ "spaces": [
+  {
+   "id": "DenField",
+   "name": "Before the great dome",
+   "use": "yard",
+   "for": "a digger's finds laid out to dry between the pool and the door, and a cold camp fire",
+   "holder": "the digger who has made camp",
+   "ground": 85.4,
+   "outline": [
+    [
+     -308.0,
+     168.0
+    ],
+    [
+     280.0,
+     168.0
+    ],
+    [
+     280.0,
+     406.0
+    ],
+    [
+     -308.0,
+     406.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      -98.0,
+      371.0,
+      85.3
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       -98.0,
+       371.0,
+       85.3
+      ],
+      [
+       -14.0,
+       287.0,
+       85.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      -98.0,
+      371.0,
+      200.8
+     ],
+     "target": [
+      -14.0,
+      287.0,
+      155.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "KiteLee",
+   "name": "The scholar's camp",
+   "use": "yard",
+   "for": "a hide over two hoops, a fire and a table of drawings, on the side of the hill where no wind comes",
+   "holder": "a scholar from Blackrose",
+   "ground": 86.3,
+   "outline": [
+    [
+     15302.0,
+     1344.0
+    ],
+    [
+     15722.0,
+     1344.0
+    ],
+    [
+     15722.0,
+     1652.0
+    ],
+    [
+     15302.0,
+     1652.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      15512.0,
+      1379.0,
+      85.7
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       15512.0,
+       1379.0,
+       85.7
+      ],
+      [
+       15512.0,
+       1498.0,
+       86.3
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      15512.0,
+      1379.0,
+      201.2
+     ],
+     "target": [
+      15512.0,
+      1498.0,
+      156.3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SmugglersYard",
+   "name": "Behind the shell bank",
+   "use": "yard",
+   "for": "sailcloth over a square door, crates that came in by night",
+   "holder": "the smugglers",
+   "ground": 85.0,
+   "outline": [
+    [
+     29316.0,
+     469.0
+    ],
+    [
+     29876.0,
+     469.0
+    ],
+    [
+     29876.0,
+     735.0
+    ],
+    [
+     29316.0,
+     735.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      29596.0,
+      707.0,
+      88.3
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       29596.0,
+       707.0,
+       88.3
+      ],
+      [
+       29596.0,
+       602.0,
+       85.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      29596.0,
+      707.0,
+      203.8
+     ],
+     "target": [
+      29596.0,
+      602.0,
+      155.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "LakeLandingSpace",
+   "name": "The landing",
+   "use": "quay",
+   "for": "where boats tie up below the tavern: hides on a rack, casks that wait for the stair, a bench",
+   "holder": "the tavern-keeper",
+   "ground": 73.5,
+   "outline": [
+    [
+     -98.0,
+     13832.0
+    ],
+    [
+     686.0,
+     13832.0
+    ],
+    [
+     686.0,
+     14070.0
+    ],
+    [
+     -98.0,
+     14070.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      567.0,
+      14035.0,
+      73.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       567.0,
+       14035.0,
+       73.5
+      ],
+      [
+       294.0,
+       13951.0,
+       73.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      567.0,
+      14035.0,
+      189.0
+     ],
+     "target": [
+      294.0,
+      13951.0,
+      143.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HollowLip",
+   "name": "The lip of the hollow",
+   "use": "yard",
+   "for": "a mould-gatherer's baskets on the turf above the bamboo",
+   "holder": "a mould-gatherer who did not come home",
+   "ground": 150.2,
+   "outline": [
+    [
+     13860.0,
+     14455.0
+    ],
+    [
+     14224.0,
+     14455.0
+    ],
+    [
+     14224.0,
+     14735.0
+    ],
+    [
+     13860.0,
+     14735.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      14154.0,
+      14511.0,
+      149.3
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       14154.0,
+       14511.0,
+       149.3
+      ],
+      [
+       14042.0,
+       14595.0,
+       150.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      14154.0,
+      14511.0,
+      264.8
+     ],
+     "target": [
+      14042.0,
+      14595.0,
+      220.2
+     ]
+    }
+   ]
+  }
+ ]
+}

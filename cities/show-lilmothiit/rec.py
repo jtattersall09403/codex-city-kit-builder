@@ -287,7 +287,7 @@ class Space:
         w = [*r3((way[0], way[1], self.under(way[0], way[1]))), round(way[2], 4)]
         room = dict(shell=self.name, title=self.title, outdoors=True, about=self.about, world=world(*self.o, self.z), turn=0, operator=self.whose, arrival=w, doors=[dict(slot="the way in", kind="way in", position=w, arrival=w)], checks={}, views={}, lights=[], fires=self.fires,
                     reserves=self.res, zones=[dict(zone="A", lo=[-hx, -hy, 0.], hi=[hx, hy, self.tall], floor=round(4*hx*hy, 1), headroom=3.)], uses=[], serves=[], walls=[], people=[], held=[], built=dict(by="Lilmothiit"))
-        write(DRAFT/"outdoors"/self.name, room, dict(room=self.name, kind=self.kind, whose="household", about=self.about, things=self.things, left_free=[dict(id="open", at="zone:A", why=free), *[dict(id=f"wall-{s}", at="zone:A", wall=s, why="open ground") for s in "nesw"], *left]), self.solids, self.name)
+        write(DRAFT/"outdoors"/self.name, room, dict(room=self.name, kind=self.kind, whose="household", about=self.about, **({"no_loose": self.no_loose} if getattr(self, "no_loose", None) else {}), things=self.things, left_free=[dict(id="open", at="zone:A", why=free), *[dict(id=f"wall-{s}", at="zone:A", wall=s, why="open ground") for s in "nesw"], *left]), self.solids, self.name)
         c = [world(self.o[0]+u, self.o[1]+v)[:2] for u, v in ((-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy))]
         a, b = world(self.o[0]+way[0], self.o[1]+way[1], self.z+w[2]), world(*self.o, self.z)
         self.site.spaces.append(dict(id=self.name, name=self.title, use=self.use, **{"for": self.about}, holder=self.whose, ground=round(self.z*U, 1), outline=c, ways_in=[dict(at=a, **{"from": "the way", "main": True})], ways=[dict(line=[a, b], wide=1.2, **{"for": "people"})],

@@ -512,10 +512,10 @@
    "id": "barrel-12",
    "role": "store",
    "position": [
-    -2.427,
-    -2.542,
+    -2.884,
+    -2.009,
     0.0,
-    -0.7624
+    -0.9624
    ],
    "extent": [
     0.72,
@@ -528,10 +528,10 @@
    "id": "crate-13",
    "role": "store",
    "position": [
-    -3.303,
-    -1.713,
+    -2.375,
+    -2.864,
     0.0,
-    -1.0924
+    -0.6924
    ],
    "extent": [
     0.42,
@@ -544,10 +544,10 @@
    "id": "basket-14",
    "role": "store",
    "position": [
-    0.925,
-    3.611,
+    -2.799,
+    2.462,
     0.0,
-    2.8908
+    -2.2924
    ],
    "extent": [
     0.33,
@@ -704,10 +704,10 @@
    "id": "basket-24",
    "role": "store",
    "position": [
-    3.404,
-    1.52,
+    1.557,
+    3.387,
     0.0,
-    1.9908
+    2.7108
    ],
    "extent": [
     0.33,
@@ -752,10 +752,10 @@
    "id": "casks-28",
    "role": "store",
    "position": [
-    3.918,
-    11.443,
+    3.876,
+    11.05,
     -0.75,
-    -1.7624
+    -1.5924
    ],
    "extent": [
     1.14,
@@ -768,10 +768,10 @@
    "id": "crate-29",
    "role": "store",
    "position": [
-    3.815,
-    10.619,
+    4.056,
+    9.888,
     -0.75,
-    -1.4124
+    -1.0924
    ],
    "extent": [
     0.42,
@@ -816,26 +816,10 @@
    "id": "basket-32",
    "role": "store",
    "position": [
-    4.049,
-    9.884,
+    4.625,
+    12.835,
     -0.75,
-    -1.0924
-   ],
-   "extent": [
-    0.33,
-    0.31,
-    0.18
-   ],
-   "built": false
-  },
-  {
-   "id": "basket-33",
-   "role": "store",
-   "position": [
-    3.993,
-    11.99,
-    -0.75,
-    -1.9924
+    -2.4324
    ],
    "extent": [
     0.33,
@@ -845,7 +829,7 @@
    "built": false
   },
   {
-   "id": "basket-36",
+   "id": "basket-35",
    "role": "store",
    "position": [
     10.827,
@@ -861,7 +845,7 @@
    "built": false
   },
   {
-   "id": "jar-37",
+   "id": "jar-36",
    "role": "store",
    "position": [
     7.731,
@@ -877,7 +861,7 @@
    "built": false
   },
   {
-   "id": "basket-38",
+   "id": "basket-37",
    "role": "store",
    "position": [
     8.434,
@@ -893,7 +877,7 @@
    "built": false
   },
   {
-   "id": "basket-39",
+   "id": "basket-38",
    "role": "store",
    "position": [
     8.097,
@@ -909,7 +893,7 @@
    "built": false
   },
   {
-   "id": "basket-40",
+   "id": "basket-39",
    "role": "store",
    "position": [
     6.827,
@@ -925,7 +909,7 @@
    "built": false
   },
   {
-   "id": "basket-41",
+   "id": "basket-40",
    "role": "store",
    "position": [
     9.139,
@@ -941,7 +925,7 @@
    "built": false
   },
   {
-   "id": "basket-42",
+   "id": "basket-41",
    "role": "store",
    "position": [
     8.677,
@@ -973,7 +957,7 @@
    "built": false
   },
   {
-   "id": "basket-48",
+   "id": "basket-47",
    "role": "store",
    "position": [
     -10.911,
@@ -989,7 +973,7 @@
    "built": false
   },
   {
-   "id": "basket-49",
+   "id": "basket-48",
    "role": "store",
    "position": [
     -11.077,
@@ -1005,7 +989,7 @@
    "built": false
   },
   {
-   "id": "basket-50",
+   "id": "basket-49",
    "role": "store",
    "position": [
     -10.668,
@@ -1341,6 +1325,6 @@
   "draws": 66,
   "placed": 15,
   "models": 14,
-  "solids": 454
+  "solids": 461
  }
 }

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import den_stock as D
-from sheets import cliff, cloth, fibre, field, glass, goods, masonry, metal, plaster, wood
+from sheets import cliff, cloth, fibre, field, glass, goods, masonry, metal, plaster, wild, wood
 
 ORANGE, ORANGE2, BROWN, SKY, CREAM, INK = (204, 98, 30), (170, 66, 22), (92, 58, 34), (104, 124, 128), (222, 202, 160), (44, 30, 22)
 
@@ -82,119 +82,20 @@ def flag():
     return (*masonry.stone(masonry.Stone(base=(104, 104, 98), pale=(144, 142, 130), joint=(44, 42, 36), grain="rock_05", lay="slabs", slabs=34, gap=.018, deep=.014, proud=.006, corner=.05, chips=.6, worn=.5, wet=.4, vary=.5, moss=.15, runs=0., seed=47)), None)
 
 
-def blot(n, seed, count, draw, size=2):
-    """A picture drawn at twice its size and wrapped at its edges: draw(pen, x, y, i, random)."""
-    N = n*size
-    im = Image.new("F", (N, N), 0.)
-    return im, ImageDraw.Draw(im), np.random.default_rng(seed)
+def shell():
+    return wild.shell()
 
 
-def shell(n=2048):
-    """A bank of shell in its layers: cockle, clam and mussel lying flat, seen on edge, white and grey, with a thin line of black hearth earth now and then. Level beds, so it may be laid in bands."""
-    g = np.random.default_rng(5)
-    N = n
-    H, C = np.zeros((N, N), "f4"), np.zeros((N, N, 3), "f4")
-    C[:] = lin((132, 122, 104))
-    beds = []
-    y = 0
-    while y < N:                                            # beds of 7 to 22 cm, each of one meal's shell
-        t = int(g.uniform(45, 150))
-        beds.append((y, min(N, y+t), g.choice(3, p=(.55, .3, .15))))
-        y += t
-    pal = [((226, 218, 200), (196, 186, 168)), ((168, 164, 156), (126, 124, 122)), ((104, 100, 104), (66, 64, 70))]
-    big, mid, fine = field.noise(3, 2, 9, 1.4, shape=(N, N)), field.noise(4, 10, 80, 1., shape=(N, N)), field.noise(6, 120, 900, .4, shape=(N, N))
-    ppm = N/3.
-    for a, b, kind in beds:
-        size = (.062, .085, .05)[kind]*ppm
-        for _ in range(int((b-a)*N/(size*size*.55))):
-            x, yy, w = g.uniform(0, N), g.uniform(a-3, b+3), size*g.uniform(.6, 1.35)
-            h = w*g.uniform(.20, .42)
-            tilt = g.normal(0, .16)
-            up = 1 if g.random() < .6 else -1               # hollow down, mostly, as shells settle
-            r = int(w)+2
-            xx = np.arange(int(x)-r, int(x)+r+1)
-            yv = np.arange(int(yy)-r, int(yy)+r+1)
-            X, Y = np.meshgrid(xx-x, yv-yy)
-            u, v = X*math.cos(tilt)+Y*math.sin(tilt), -X*math.sin(tilt)+Y*math.cos(tilt)
-            arc = h*(1-(u/w)**2)*up
-            d = np.abs(v+arc)/np.maximum(.13*w*(1-(u/w)**2*.6), 1.4)
-            k = np.clip(1.35-d, 0, 1)*(np.abs(u) < w)
-            if not k.any():
-                continue
-            iy, ix = np.ix_(yv % N, xx % N)
-            tall = .35+.65*g.random()
-            new = k*tall
-            up_ = new > H[iy, ix]
-            col = lin(np.array(pal[kind][0], float)*(1-(t := g.random()))+np.array(pal[kind][1], float)*t)
-            line = 1-.35*(np.cos(u/w*22) > .55)*(kind < 2)
-            C[iy, ix] = np.where(up_[..., None], col*(.70+.32*k*line)[..., None], C[iy, ix])
-            H[iy, ix] = np.maximum(H[iy, ix], new)
-    row = np.zeros(N, "f4")
-    for a, b, kind in beds[::4]:                            # a black line where a hearth was raked out over the heap
-        row[max(0, a-9):a+9] = 1
-    dark = field.ease(np.roll(row[:, None]*np.ones((1, N), "f4"), 0, 0)+.35*mid, .55, 1.1)
-    C = field.mix(C, lin((38, 32, 28)), .85*dark)
-    C = C*(1+.10*big+.06*fine)[..., None]
-    h = .012*H+.004*big+.002*mid
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.10+.35*H*(1-dark)).astype("f4"), 3., "stone", .9), 3., None)
+def mould():
+    return wild.mould()
 
 
-def mould(n=2048):
-    """Clay furred with mould that shines blue-green: round colonies with a bright growing rim and a duller heart, dark clay between, bald where something rubbed."""
-    g = np.random.default_rng(9)
-    N = n
-    F, Rm = np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
-    ppm = N/3.
-    wob = field.noise(12, 6, 60, 1.1, shape=(N, N))
-    for _ in range(420):
-        x, y, r = g.uniform(0, N), g.uniform(0, N), ppm*float(np.clip(g.lognormal(-2.45, .55), .03, .34))
-        q = int(r*1.4)+2
-        xx, yy = np.arange(int(x)-q, int(x)+q+1), np.arange(int(y)-q, int(y)+q+1)
-        iy, ix = np.ix_(yy % N, xx % N)
-        d = np.hypot(*np.meshgrid(xx-x, yy-y))/r*(1+.22*wob[iy, ix])
-        body, rim = np.clip(1.06-d, 0, 1)**.35*(d < 1.06), np.exp(-((d-.88)/.10)**2)
-        F[iy, ix] = np.maximum(F[iy, ix], body*g.uniform(.6, 1.))
-        Rm[iy, ix] = np.maximum(Rm[iy, ix]*(d > 1.0), rim*g.uniform(.5, 1.))
-    big, mid, fine = field.noise(13, 2, 7, 1.3, shape=(N, N)), field.noise(14, 20, 200, .8, shape=(N, N)), field.noise(15, 200, 1000, .2, shape=(N, N))
-    bald = field.ease(big+.3*mid, .35, .95)                 # hands and flanks have been here
-    F, Rm = F*(1-bald), Rm*(1-bald)
-    hair = np.clip(.72+.32*fine+.12*mid, .2, 1.4)
-    C = field.mix(lin((74, 62, 50))*(1+.16*mid[..., None]+.12*big[..., None]), lin((128, 164, 146)), (.78*F*hair).clip(0, 1))
-    glow = lin((70, 214, 176))*(F**1.6*hair*.32+Rm*hair*.95)[..., None]
-    glow += lin((150, 240, 190))*(Rm**3*.35)[..., None]
-    h = .010*F*hair+.008*mid+.012*big
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.08+.12*F).astype("f4"), 3., "plaster", 1.1), 3., None, glow.clip(0, 1).astype("f4"))
+def leaf():
+    return wild.leaf()
 
 
-def leaf(n=1024):
-    """Four big dry leaves for a roof, stalk up and tip down, each in a quarter of the width: brown, ochre, dull green, one torn. A rib, side veins, a curled dark edge."""
-    N = n
-    C, H, A = np.zeros((N, N, 3), "f4"), np.zeros((N, N), "f4"), np.zeros((N, N), "f4")
-    yy, xx = np.mgrid[0:N, 0:N].astype("f4")
-    mid, fine = field.noise(22, 8, 90, 1., shape=(N, N)), field.noise(23, 90, 500, .5, shape=(N, N))
-    pal = [((150, 110, 60), (96, 66, 36)), ((178, 138, 72), (120, 82, 40)), ((126, 116, 62), (82, 74, 40)), ((134, 92, 52), (78, 50, 30))]
-    C[:] = lin((110, 80, 46))
-    w = N/4
-    for i, (a, b) in enumerate(pal):
-        t = yy/N
-        x = (xx-(i+.5)*w)/(w/2)-.05*np.sin(t*5+i*2)
-        half = .97*np.clip(np.sin(np.pi*np.clip(t*.93+.05, 0, 1)**.72), 0, 1)**.62*(1+.035*np.sin(t*37+i)+.03*np.sin(t*61+2*i)*(np.abs(x) > .6))
-        if i == 3:
-            half = half*(1-.45*np.exp(-((t-.72)/.05)**2)*(x > 0))*(1-.3*np.exp(-((t-.45)/.03)**2)*(x < 0))
-        inside = (np.abs(x) < half) & (np.floor(xx/w) == i) & (t < .985)
-        e = np.abs(x)/np.maximum(half, .02)
-        vein = np.abs(((t-.42*np.abs(x))*15) % 1-.5)*2
-        ridge = np.exp(-((1-vein)/.13)**2)
-        rib = np.exp(-(x/.045)**2)
-        c = field.mix(np.broadcast_to(lin(a), C.shape), lin(b), field.ease(.5*mid+.55*e**2+.2*fine, .2, 1.3))
-        c = c*(1+.35*ridge[..., None]*.5+.5*rib[..., None])*(1-.42*field.ease(e, .82, 1.)[..., None])
-        spot = field.ease(field.noise(30+i, 20, 160, .8, shape=(N, N)), 1.5, 2.1)
-        c = field.mix(c, lin((52, 34, 22)), .7*spot)
-        C = np.where(inside[..., None], c, C)
-        H = np.where(inside, .010*rib+.0045*ridge+.012*(1-e**2)+.002*mid, H)
-        A = np.where(inside, 1., A)
-    A = np.asarray(Image.fromarray((A*255).astype("u1")).filter(ImageFilter.GaussianBlur(.8)), "f4")/255
-    return (*field.develop(C.clip(0, 1).astype("f4"), H.astype("f4"), np.full((N, N), .2, "f4"), 1., "wood", .8), 1., A)
+def bone():
+    return wild.bone()
 
 
 # ---- drawn by hand: the fox-folk's line. Closed curves only, no knots, no beasts that bite each other
@@ -418,19 +319,6 @@ def paper(n=1024):
 PAPERS = dict(kite=(0., .30, .5, 1.), ribbon=(.02, .02, .48, .28), mask0=(.51, .66, .74, .97), mask1=(.76, .66, .99, .97), strip=(.51, .23, .99, .395), plain=(.515, .02, .985, .205), **{f"charm{i}": ((560+i*124-52)/1024, 1-604/1024, (560+i*124+52)/1024, 1-402/1024) for i in range(4)})
 
 
-def bone():
-    """Bone that has lain in earth: yellow, long pores, cracks along its length."""
-    N = 1024
-    n = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
-    big, mid, pore, crack = n(71, 2, 8, 1.3), n(72, 12, 120, .9), n(73, 60, 480, .5, stretch=.05), n(74, 8, 90, .8, stretch=.05)
-    k = field.ease(-pore, 1.2, 1.9)
-    c = np.exp(-(crack/.05)**2)*field.ease(big, .1, .9)
-    C = field.mix(np.broadcast_to(lin((196, 172, 122)), (N, N, 3)), lin((140, 104, 62)), field.ease(.7*big+.5*mid, -.3, 1.5))
-    C = field.mix(C, lin((54, 38, 26)), np.maximum(.75*k, .85*c))
-    h = .004*big+.002*mid-.0025*k-.003*c
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.2+.1*mid).clip(.05, .5).astype("f4"), 2., "stone", .8), 2., None)
-
-
 def turf():
     return cliff.cover(7, grass=((.020, .022, .007), (.094, .096, .030), (.215, .190, .078)))
 
@@ -445,6 +333,10 @@ def grey():
 
 def fibres():
     return fibre.sheet(fibre.Fibre(straw=(150, 122, 74), cane=(132, 100, 62), rope=(146, 118, 78), dark=(56, 42, 28), dye=ORANGE2, age=.3, wet=.12, weave="lozenge", seed=13))
+
+
+def reeds():
+    return fibre.sheet(fibre.Fibre(straw=(136, 124, 96), cane=(120, 106, 80), rope=(134, 120, 92), dark=(48, 44, 34), dye=(), age=.65, wet=.2, weave="twill", seed=17))
 
 
 def cloths():
@@ -468,7 +360,7 @@ def pane():
     return c, h, s, m, None, light
 
 
-PAINT = {D.EARTH: earth, D.FLOOR: floor, D.LIME: lime, D.STONE: stone, D.FLAG: flag, D.SHELL: shell, D.MOULD: mould, D.LEAF: leaf, D.MURAL: mural, D.PAPER: paper, D.BONE: bone, D.COVER: turf, D.WOOD: timber, D.GREY: grey, D.FIBRE: fibres, D.CLOTH: cloths, D.GOODS: pots, D.IRON: iron, D.PANE: pane}
+PAINT = {D.EARTH: earth, D.FLOOR: floor, D.LIME: lime, D.STONE: stone, D.FLAG: flag, D.SHELL: shell, D.MOULD: mould, D.LEAF: leaf, D.MURAL: mural, D.PAPER: paper, D.BONE: bone, D.COVER: turf, D.WOOD: timber, D.GREY: grey, D.FIBRE: fibres, D.REED: reeds, D.CLOTH: cloths, D.GOODS: pots, D.IRON: iron, D.PANE: pane}
 
 
 def one(a):

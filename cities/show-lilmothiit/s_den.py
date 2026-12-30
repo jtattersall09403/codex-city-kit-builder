@@ -74,14 +74,16 @@ def outside(s):
         path(m, L, 1.5 if i else 1.8, i)
     s.put("DenPaths", m, (CX, CY, 0.), 0., "building")
     # posts with charms from dome to dome, a drying line, kites on the great dome
-    m = Mesh()
     P = {}
     for i, (x, y, h_) in enumerate(((-4.6, 4.4, 2.5), (3.4, 4.2, 2.6), (7.6, 1.4, 2.3), (-9.2, .4, 2.4), (-7.6, -9.6, 2.4), (.6, -14., 2.5), (7.4, -11.6, 2.3))):
         z = gz(x, y)
+        m = Mesh()
         P[i] = K.post(m, (CX+x, CY+y, z-.25), h_+.25, .07, (.05*math.sin(i*2), .05*math.cos(i*3)), i+40, rings=(.86,))
+        s.here(f"CharmPost{i}", m, (CX+x, CY+y, z))
     for i, (a_, b_) in enumerate(((0, 1), (1, 2), (0, 3), (3, 4), (4, 5), (5, 6))):
+        m = Mesh()
         K.charms(m, P[a_]-[0, 0, .1], P[b_]-[0, 0, .1], .42, 9 if i else 11, i+3, .2)
-    s.here("CharmPosts", m, (CX, CY, 1.2))
+        s.here(f"CharmCord{i}", m, (P[a_]+P[b_])/2)
     m = Mesh()
     for i, (x, y, b, pi) in enumerate(((3.7, 14.9, (1.5, .5), (5.0, 15.4)), (-2.3, 16.3, (1.6, .4), (-.8, 16.7)))):
         K.line_pole(m, (CX+x, CY+y, gz(x, y)-.2+(.6 if i else .6)), b, 3.4, (CX+pi[0], CY+pi[1], gz(*pi)+.15), i)
@@ -264,10 +266,10 @@ def warren():
     X += [it("table", "small table", "table", "he eats and draws his plans on it", WHO, fills="table"), it("stool", "stool", "seat", "he sits with his back to the wall", WHO, at="table", side="left", gap=.06),
           goods("on-table", "table", "kitchen", "his supper: a bowl of soup, bread and a beaker, and a candle", WHO, "bowl|bread|beaker|candle", "some"), goods("shelf-a", "shelf-0", "household", "bowls of the fox-folk's, too small for a grown hand", "free", "bowl|beaker|dish", "some"),
           goods("shelf-b", "shelf-1", "tools", "an iron dagger, pots that he has mended and a ladle", WHO, "iron dagger|bowl|pot|ladle", "full")]
-    st(hearth, (3.75, "store barrel", "water from the rain butt"), (4.02, "small crate", "nails and cord"), (2.42, "small wide basket", "ash"), (1.32, "small wide basket", "sherds of another"), (6.24, "small firewood stack", "for the night"), (2.95, "firewood", "bog oak, dug out and dried", "wood"), (2.60, "iron cooking pot", "soup, off the fire"), (.62, "crate", "finds for Blackrose, packed in straw", "crate"), (.80, "deep basket", "earth to be sieved"),
-       (1.62, "wide jar", "saltrice"), (1.80, "tied sack", "saltrice"), (4.12, "small lidded basket", "string and labels"), (5.92, "wide basket", "roots"), (.42, "small wide basket", "sherds of one bowl"))
+    st(hearth, (3.75, "store barrel", "water from the rain butt"), (4.02, "small crate", "nails and cord"), (2.42, "small wide basket", "ash"), (6.24, "small firewood stack", "for the night"), (2.95, "firewood", "bog oak, dug out and dried", "wood"), (2.60, "iron cooking pot", "soup, off the fire"), (.62, "crate", "finds for Blackrose, packed in straw", "crate"), (.80, "deep basket", "earth to be sieved"),
+       (1.62, "wide jar", "saltrice"), (1.80, "tied sack", "saltrice"), (4.12, "small lidded basket", "string and labels"), (5.92, "wide basket", "roots"), (1.14, "small wide basket", "sherds of one bowl"))
     X += [it("rug", "woven rug", "dressing", "his bed until he found the elder's room", WHO, at="wood", side="front", gap=.25)]
-    st(store, (1.98, "wide basket", "sherds"), (5.60, "crate", "empty"), (3.05, "stack of small casks", "the digger's own: lamp oil and ale"), (3.30, "small crate", "straw"), (.22+5.9, "tied sack", "sifted earth"), (5.30, "tied sack", "sifted earth"), (3.62, "small wide basket", "sherds"), (2.98-.7, "small lidded basket", "beads, counted"))
+    st(store, (1.98, "wide basket", "sherds"), (5.60, "crate", "empty"), (3.12, "stack of small casks", "the digger's own: lamp oil and ale"), (3.62, "small crate", "straw"), (.22+5.9, "tied sack", "sifted earth"), (5.30, "tied sack", "sifted earth"), (2.98-.7, "small lidded basket", "beads, counted"))
     X += [goods("shelf-c", "shelf-2", "stores", "jars that he has numbered", WHO, "pot|bowl|pot", "some"), goods("shelf-d", "shelf-3", "stores", "roots and garlic", WHO, "garlic|food leek|root", "some")]
     st(sleep, (1.02, "lidded basket", "small clothes, folded"), (4.05, "wide jar", "dry"), (4.35, "deep basket", "nutshells, and a doll's arm"), (2.05, "small wide basket", "acorns that have gone to dust"), (2.72, "small lidded basket", "beads"), (4.62, "small wide basket", "dust"), (1.83, "small lidded basket", "a kit's shoes"), who="free")
     X += [it("sleep-rug", "rush rug", "dressing", "rushes, plaited by somebody who was waiting", "free", middle="zone:S", faces="n"), goods("shelf-e", "shelf-4", "papers", "a candle, ink and a letter", WHO, "candle|ink|certificate", "some"),

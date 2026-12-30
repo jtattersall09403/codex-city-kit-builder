@@ -40,5 +40,29 @@
   "made_by": "s_lake.py:landing",
   "for": "boats tie up and casks wait for the stair",
   "triangles": 0
+ },
+ {
+  "space": "ShellPits",
+  "made_by": "s_shell.py:pits",
+  "for": "a chain of store pits with smugglers in the third and a sealed jar in the last",
+  "triangles": 90000
+ },
+ {
+  "space": "SmugglersYard",
+  "made_by": "s_shell.py:beach",
+  "for": "crates that came in by night",
+  "triangles": 0
+ },
+ {
+  "space": "MouldHalls",
+  "made_by": "s_mould.py:halls",
+  "for": "halls lit by mould, a map of the dens, a way under a giant's backbone",
+  "triangles": 90000
+ },
+ {
+  "space": "HollowLip",
+  "made_by": "s_mould.py:lip",
+  "for": "a gatherer's baskets",
+  "triangles": 0
  }
 ]

@@ -2,7 +2,7 @@
 
 Sheets (den_paint.py paints them): LmEarth dug earth with the marks of claws, LmFloor trodden earth, LmLime painted plaster, LmMural paintings to lay on it, LmShell a bank of shell in
 layers, LmMould glowing mould on clay, LmStone grey dome stone, LmFlag its floors, LmCover turf, roots and weeds, LmLeaf big dry leaves for a roof, LmPaper charms, kites and masks,
-LmWood dark bog timber, LmGrey silvered timber of the lake, LmFibre reed, mat and rope with the orange dye, LmCloth orange cloth and skins, LmGoods the fox-folk's pots, LmBone old bone,
+LmWood dark bog timber, LmGrey silvered timber of the lake, LmFibre reed, mat and rope with the orange dye, LmReed the same undyed, for the lake people, LmCloth orange cloth and skins, LmGoods the fox-folk's pots, LmBone old bone,
 LmIron, LmPane lamp glass.
 """
 import sys
@@ -20,28 +20,29 @@ import den_form as form  # noqa: E402
 
 EARTH, FLOOR, LIME, MURAL, SHELL, MOULD, STONE, FLAG, COVER, LEAF, PAPER, WOOD, GREY, FIBRE, CLOTH, GOODS, BONE, IRON, PANE = (
     "LmEarth", "LmFloor", "LmLime", "LmMural", "LmShell", "LmMould", "LmStone", "LmFlag", "cover", "LmLeaf", "LmPaper", "LmWood", "LmGrey", "LmFibre", "LmCloth", "LmGoods", "LmBone", "LmIron", "LmPane")
-SHEETS = (EARTH, FLOOR, LIME, MURAL, SHELL, MOULD, STONE, FLAG, COVER, LEAF, PAPER, WOOD, GREY, FIBRE, CLOTH, GOODS, BONE, IRON, PANE)
-TILE = {EARTH: 4., FLOOR: 4., LIME: 4., SHELL: 3., MOULD: 3., STONE: 4., FLAG: 4., WOOD: 2., GREY: 2., FIBRE: 2., CLOTH: 1., GOODS: 1., BONE: 2., IRON: 1., PANE: 1., LEAF: 1., PAPER: 1., MURAL: 1., COVER: 3.2}
+REED = "LmReed"
+SHEETS = (REED, EARTH, FLOOR, LIME, MURAL, SHELL, MOULD, STONE, FLAG, COVER, LEAF, PAPER, WOOD, GREY, FIBRE, CLOTH, GOODS, BONE, IRON, PANE)
+TILE = {EARTH: 4., FLOOR: 4., LIME: 4., SHELL: 3., MOULD: 3., STONE: 4., FLAG: 4., WOOD: 2., GREY: 2., FIBRE: 2., REED: 2., CLOTH: 1., GOODS: 1., BONE: 2., IRON: 1., PANE: 1., LEAF: 1., PAPER: 1., MURAL: 1., COVER: 3.2}
 mesh.TILE.update(TILE)
 _f = "LilmothiitDen\\"
 LOOKS = {EARTH: dict(gloss=20, spec=.18, solid="dirt"), FLOOR: dict(gloss=20, spec=.15, solid="dirt"), LIME: dict(gloss=25, spec=.2), MURAL: dict(gloss=20, spec=.12, cutout=True), SHELL: dict(gloss=60, spec=.5),
          MOULD: dict(gloss=60, spec=.4, glow=1., solid="dirt"), STONE: dict(gloss=35, spec=.35), FLAG: dict(gloss=45, spec=.4), COVER: dict(gloss=12, spec=.08, cutout=True, two=True, solid="dirt"),
          LEAF: dict(gloss=30, spec=.25, cutout=True, two=True, solid="wood"), PAPER: dict(gloss=15, spec=.1, cutout=True, two=True, solid="cloth"), WOOD: dict(gloss=30, spec=.3, solid="wood"), GREY: dict(gloss=25, spec=.25, solid="wood"),
-         FIBRE: dict(gloss=20, spec=.15, cutout=True, solid="wood"), CLOTH: dict(gloss=20, spec=.15, cutout=True, two=True, solid="cloth"), GOODS: dict(gloss=60, spec=.4), BONE: dict(gloss=50, spec=.4), IRON: dict(metal.LOOK, solid="metal"),
+         FIBRE: dict(gloss=20, spec=.15, cutout=True, solid="wood"), REED: dict(gloss=20, spec=.15, cutout=True, solid="wood"), CLOTH: dict(gloss=20, spec=.15, cutout=True, two=True, solid="cloth"), GOODS: dict(gloss=60, spec=.4), BONE: dict(gloss=50, spec=.4), IRON: dict(metal.LOOK, solid="metal"),
          PANE: dict(gloss=120, spec=.8, glow=1., solid="wood")}
 for k_, v_ in LOOKS.items():
     v_["sheet"] = _f+("LmCover" if k_ == COVER else k_)
-CUT = (COVER, LEAF, PAPER, FIBRE, CLOTH, MURAL)
+CUT = (COVER, LEAF, PAPER, FIBRE, REED, CLOTH, MURAL)
 
 W, G = craft.Stock(WOOD, wood.rows(), 2.), craft.Stock(GREY, wood.rows(), 2.)
-S = fibre.stock(FIBRE)
+S, R = fibre.stock(FIBRE), fibre.stock(REED)
 FE = craft.Stock(IRON, metal.rows(0), 1., "iron", metal.EDGED)
 
 L = form.Look
 form.SKINS.update(
     earth=L(EARTH, FLOOR, tint=(1., 1., 1.)),
     lime=L(LIME, FLOOR, rough=.03, soot=.30, foot=.72, back=EARTH),
-    shell=L(SHELL, SHELL, 3., 3., rough=.045, bands=True, soot=.15, foot=.62, ftint=(.74, .72, .68)),
-    mould=L(MOULD, FLOOR, 3., rough=.07, soot=.1, foot=.7, ftint=(.5, .55, .5), back=EARTH),
+    shell=L(SHELL, LIME, 3., 4., rough=.045, bands=True, soot=.15, foot=.62, ftint=(.86, .85, .82)),
+    mould=L(MOULD, FLOOR, 4.6, rough=.07, soot=.1, foot=.7, ftint=(.5, .55, .5), back=EARTH),
     stone=L(STONE, FLAG, rough=.012, bands=True, soot=.35, foot=.6),
     bone=L(EARTH, FLOOR, rough=.05, tint=(.78, .80, .74), ftint=(.7, .72, .66)))

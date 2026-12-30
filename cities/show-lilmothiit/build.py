@@ -28,17 +28,40 @@ def site(keys):
     return s
 
 
-def records(want=()):
-    out = {}
-    for k in have(want):
-        for R in rooms(k):
-            R.write()
-            out[R.name] = R
-    s = site(have())
-    for k in have():
+def _one(k):
+    """One scene whole: its rooms written, its outside, its outdoor spaces. What is said comes back in order."""
+    import contextlib
+    import io
+    say = io.StringIO()
+    with contextlib.redirect_stdout(say):
+        R = rooms(k)
+        for r in R:
+            r.write()
+        s = site([k])
         for f in SCENES[k][2]:
             getattr(importlib.import_module(SCENES[k][0]), f)(s)
-    return s, out
+    return s, R, say.getvalue()
+
+
+def records(want=()):
+    """Every scene at once, a process each."""
+    from concurrent.futures import ProcessPoolExecutor
+    out, S = {}, rec.Site()
+    with ProcessPoolExecutor(4) as ex:
+        for s, R, say in ex.map(_one, have(want)):
+            print(say, end="", flush=True)
+            out.update({r.name: r for r in R})
+            for i, row in enumerate(s.placed):
+                S.sections[len(S.placed)] = s.sections[i]
+                S.placed.append(row)
+            for k, m in s.pieces.items():
+                S.pieces.setdefault(k, m)
+            S.big.update(s.big)
+            for n in ("fires", "plants", "water", "slots", "spaces"):
+                getattr(S, n).extend(getattr(s, n))
+    for i, p in enumerate(S.plants):
+        p["id"] = f"{rec.CITY}/plant-{i+1}"
+    return S, out
 
 
 if __name__ == "__main__":

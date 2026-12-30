@@ -459,6 +459,201 @@
    ]
   },
   {
+   "id": "shell-pits",
+   "title": "The store pits in the shell bank",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": false,
+   "line": "The fox-folk kept their stores in pits dug in a bank of old shells. The sea has broken one open, smugglers use another, and a great crab sits in front of the last.",
+   "radius": 34,
+   "rooms": [
+    "ShellPits"
+   ],
+   "start": [
+    400.0,
+    -9.0,
+    1.32,
+    60.0
+   ],
+   "hour": "day",
+   "views": [
+    {
+     "name": "from the beach",
+     "eye": [
+      405.0,
+      -12.5,
+      2.68
+     ],
+     "look": [
+      420.0,
+      1.0,
+      2.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the broken pit",
+     "eye": [
+      432.5,
+      -10.5,
+      2.87
+     ],
+     "look": [
+      435.5,
+      -0.5,
+      1.9
+     ],
+     "lens": 22
+    },
+    {
+     "name": "the sunken domes",
+     "eye": [
+      398.0,
+      -5.0,
+      2.98
+     ],
+     "look": [
+      405.5,
+      1.5,
+      1.9
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the smugglers' door",
+     "eye": [
+      424.6,
+      13.0,
+      3.01
+     ],
+     "look": [
+      422.6,
+      5.0,
+      2.2
+     ],
+     "lens": 26
+    },
+    {
+     "name": "along the crest",
+     "eye": [
+      411.0,
+      0.3,
+      5.4
+     ],
+     "look": [
+      428.0,
+      0.8,
+      3.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the first pit",
+     "room": "ShellPits",
+     "eye": [
+      -1.9,
+      -1.3,
+      1.62
+     ],
+     "look": [
+      1.9,
+      0.9,
+      1.1
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the smugglers' pit",
+     "room": "ShellPits",
+     "eye": [
+      18.5,
+      -2.0,
+      1.22
+     ],
+     "look": [
+      15.5,
+      0.4,
+      0.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the great pit",
+     "room": "ShellPits",
+     "eye": [
+      23.0,
+      0.4,
+      0.82
+     ],
+     "look": [
+      28.2,
+      2.8,
+      0.4
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the last pit",
+     "room": "ShellPits",
+     "eye": [
+      33.9,
+      2.2,
+      1.02
+     ],
+     "look": [
+      35.7,
+      -1.0,
+      0.0
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the fox's house",
+     "room": "ShellPits",
+     "eye": [
+      10.0,
+      7.9,
+      0.12
+     ],
+     "look": [
+      9.1,
+      12.1,
+      -0.4
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-12-m110",
+    "lilmothiit-ruin-14-m113",
+    "shalaia",
+    "lilmothiit-ruin-23-m103"
+   ],
+   "covers": [
+    "dome",
+    "mouth",
+    "den-door",
+    "pit",
+    "shell-bank",
+    "shell-wall",
+    "neck-jars",
+    "smugglers",
+    "chamber",
+    "run",
+    "hearth",
+    "murals",
+    "fox-bed",
+    "clay-shelf",
+    "store-jars",
+    "kit-cache"
+   ],
+   "centre": [
+    420.0,
+    0.0
+   ]
+  },
+  {
    "id": "lake-tavern",
    "title": "A landing at Blackrose",
    "peoples": [
@@ -483,14 +678,14 @@
     {
      "name": "from the landing",
      "eye": [
-      9.5,
-      200.4,
+      9.3,
+      198.4,
       2.75
      ],
      "look": [
-      -1.0,
-      211.5,
-      3.9
+      -0.5,
+      210.5,
+      4.6
      ],
      "lens": 22
     },
@@ -504,37 +699,37 @@
      "look": [
       -1.5,
       212.0,
-      4.2
+      4.6
      ],
      "lens": 24
     },
     {
      "name": "from a boat",
      "eye": [
-      -15.5,
-      199.5,
+      -17.0,
+      196.5,
       1.0
      ],
      "look": [
-      -1.0,
+      -2.0,
       211.0,
-      3.2
+      3.6
      ],
-     "lens": 24
+     "lens": 26
     },
     {
      "name": "the half dome",
      "eye": [
-      9.6,
-      223.4,
+      11.4,
+      223.6,
       1.65
      ],
      "look": [
       13.6,
       229.6,
-      2.9
+      3.0
      ],
-     "lens": 22
+     "lens": 20
     },
     {
      "name": "under the tavern",
@@ -560,7 +755,7 @@
      "look": [
       0.0,
       214.0,
-      3.8
+      4.4
      ],
      "lens": 28
     },
@@ -570,12 +765,12 @@
      "eye": [
       3.25,
       -2.45,
-      4.92
+      5.62
      ],
      "look": [
       -2.4,
       1.1,
-      4.5
+      5.2
      ],
      "lens": 18
     },
@@ -585,12 +780,12 @@
      "eye": [
       1.6,
       2.35,
-      4.92
+      5.62
      ],
      "look": [
       -1.2,
       -2.6,
-      4.4
+      5.1
      ],
      "lens": 18
     },
@@ -598,31 +793,31 @@
      "name": "down the stair",
      "room": "LakeTavern",
      "eye": [
-      -4.1,
-      1.15,
-      4.9
+      -4.75,
+      1.2,
+      5.6
      ],
      "look": [
-      0.4,
-      0.9,
-      0.5
+      -0.4,
+      1.2,
+      0.9
      ],
-     "lens": 18
+     "lens": 17
     },
     {
      "name": "in the drowned room",
      "room": "LakeTavern",
      "eye": [
-      2.75,
-      1.05,
+      1.9,
+      0.75,
       1.94
      ],
      "look": [
-      -2.6,
-      -1.0,
-      0.35
+      -2.9,
+      -0.9,
+      0.5
      ],
-     "lens": 17
+     "lens": 16
     },
     {
      "name": "from the water",
@@ -696,6 +891,198 @@
    ],
    "centre": [
     0.0,
+    210.0
+   ]
+  },
+  {
+   "id": "mould-halls",
+   "title": "The halls that light themselves",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": false,
+   "line": "Glowing mould lights the flooded halls where the fox-folk's clans met. A passage from them runs under the backbone of a giant crocodile.",
+   "radius": 34,
+   "rooms": [
+    "MouldHalls"
+   ],
+   "start": [
+    201.0,
+    191.0,
+    1.91,
+    25.0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the paddies",
+     "eye": [
+      198.5,
+      191.0,
+      3.66
+     ],
+     "look": [
+      213.0,
+      210.0,
+      5.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the bone hill",
+     "eye": [
+      212.8,
+      196.5,
+      3.8
+     ],
+     "look": [
+      223.0,
+      211.5,
+      3.8
+     ],
+     "lens": 24
+    },
+    {
+     "name": "among the plates",
+     "eye": [
+      229.5,
+      223.5,
+      3.76
+     ],
+     "look": [
+      223.8,
+      213.0,
+      4.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "down in the hollow",
+     "eye": [
+      207.6,
+      207.1,
+      2.24
+     ],
+     "look": [
+      210.6,
+      213.3,
+      1.8
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the lip",
+     "eye": [
+      203.2,
+      212.8,
+      4.03
+     ],
+     "look": [
+      212.0,
+      209.5,
+      2.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the first hall",
+     "room": "MouldHalls",
+     "eye": [
+      0.9,
+      -3.5,
+      1.7
+     ],
+     "look": [
+      -1.0,
+      2.2,
+      1.35
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the second hall",
+     "room": "MouldHalls",
+     "eye": [
+      -8.6,
+      2.1,
+      1.7
+     ],
+     "look": [
+      -13.2,
+      4.2,
+      1.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the coast on the wall",
+     "room": "MouldHalls",
+     "eye": [
+      -4.8,
+      10.3,
+      1.7
+     ],
+     "look": [
+      -6.1,
+      18.4,
+      1.75
+     ],
+     "lens": 17
+    },
+    {
+     "name": "under the backbone",
+     "room": "MouldHalls",
+     "eye": [
+      13.63,
+      10.02,
+      1.65
+     ],
+     "look": [
+      16.24,
+      17.74,
+      2.51
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the dry room",
+     "room": "MouldHalls",
+     "eye": [
+      9.6,
+      4.2,
+      1.62
+     ],
+     "look": [
+      13.0,
+      5.7,
+      1.0
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-19-m110",
+    "lilmothiit-ruin-20-m105",
+    "lilmothiit-ruin-1-m107",
+    "lilmothiit-ruin-m6-m97"
+   ],
+   "covers": [
+    "mould",
+    "flood",
+    "map-wall",
+    "bamboo",
+    "bone-roof",
+    "plates",
+    "ridge",
+    "mouth",
+    "den-door",
+    "chamber",
+    "run",
+    "clay-shelf",
+    "store-jars"
+   ],
+   "centre": [
+    210.0,
     210.0
    ]
   }

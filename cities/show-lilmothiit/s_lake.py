@@ -8,7 +8,7 @@ import den_form as F
 import den_lake as Q
 import den_turf as T
 import land
-from den_stock import FE, G, S, STONE, W, craft
+from den_stock import G, R as S, STONE, craft
 from lite import works
 from lite.mesh import Mesh
 from rec import H, Room, Space, box, goods, it, moved
@@ -16,9 +16,9 @@ from rec import H, Room, Space, box, goods, it, moved
 CX, CY = land.AT["lake"]
 KEEP, HIDE = "the tavern-keeper", "the hide buyer"
 BED = lambda x, y: float(land.ground(CX+x, CY+y))
-FL = 3.3                                                    # the tavern's floor
-DR, DH, D0 = 4.9, 4.7, -2.75                                # the old dome: radius, height, foot
-HOUSE = dict(long=10.4, wide=6.6, z=FL, wall=2.3, roof=2.75, door=("s", 3.1), windows=[("s", -.4), ("s", -3.4), ("n", 1.6), ("n", -2.2)], seed=4)
+FL = 4.0                                                    # the tavern's floor
+DR, DH, D0 = 4.9, 5.9, -2.75                                # the old dome: radius, height, foot
+HOUSE = dict(long=10.4, wide=6.6, z=FL, wall=2.3, roof=2.75, door=("s", 3.1), windows=[("s", -.4), ("s", -3.4), ("n", 1.6), ("n", -2.2), ("e", 1.2), ("w", -1.4)], seed=4)
 WELL = (-4.55, .55, -.75, 1.85)                             # the hole in its floor, over the stair
 HALF = (13.5, 20.2)                                         # the half dome's middle, on the shore
 HR, HH, CUT = 4.2, 4.0, 1.1
@@ -27,7 +27,7 @@ HR, HH, CUT = 4.2, 4.0, 1.1
 def SCENE(v):
     k = "lake"
     return dict(id="lake-tavern", key=k, title="A landing at Blackrose", peoples=["lake-people", "lilmothiit"], review=True, line="The lake people of Blackrose built their tavern on stilts over a drowned house of the fox-folk. Its cellar is the old stone room, with the lake standing in it, and a swimmer can leave by the old door.", radius=36, rooms=["LakeTavern", "HalfShop"], start=(8.5, 18.5, 200.), hour="dusk",
-                views=[v(k, "from the landing", (9.5, -9.6, 2.75), (-1., 1.5, 3.9), 22), v(k, "from the shore", (4.6, 18.6), (-1.5, 2., 4.2), 24), v(k, "from a boat", (-15.5, -10.5, 1.0), (-1., 1., 3.2), 24), v(k, "the half dome", (9.6, 13.4), (13.6, 19.6, 2.9), 22), v(k, "under the tavern", (6.9, 4.5, .75), (-.5, .2, 1.4), 20), v(k, "from the lake", (17., -15., 1.4), (0., 4., 3.8), 28)],
+                views=[v(k, "from the landing", (9.3, -11.6, 2.75), (-.5, .5, 4.6), 22), v(k, "from the shore", (4.6, 18.6), (-1.5, 2., 4.6), 24), v(k, "from a boat", (-17., -13.5, 1.0), (-2., 1., 3.6), 26), v(k, "the half dome", (11.4, 13.6), (13.6, 19.6, 3.0), 20), v(k, "under the tavern", (6.9, 4.5, .75), (-.5, .2, 1.4), 20), v(k, "from the lake", (17., -15., 1.4), (0., 4., 4.4), 28)],
                 inside=[("LakeTavern", "s_lake", "tavern"), ("HalfShop", "s_lake", "half")], stands_for=["blackrose", "blackrose-prison", "shalaia", "lujei", "ka-asei", "amalaja"],
                 covers=["stone-dome", "half-front", "stone-door", "stilts", "lake-house", "deck", "floor-hatch", "far-lamps", "drying", "bar", "flood", "clay-shelf", "store-jars", "murals"])
 
@@ -83,7 +83,7 @@ def outside(s):
     A = np.linspace(0, math.tau, 13)
     for i in range(12):
         a, b = 2.86*np.array([math.cos(A[i]), math.sin(A[i])]), 2.86*np.array([math.cos(A[i+1]), math.sin(A[i+1])])
-        cover.mat_over(m, [(*a, FL-.08), (*b, FL-.08), (*b*1.03, 1.52), (*a*1.03, 1.52)], S, fringe=.18, col=.85, seed=i, out=(a[0], a[1], 0))
+        cover.mat_over(m, [(*a, FL-.08), (*b, FL-.08), (*b*1.03, 2.70), (*a*1.03, 2.70)], S, fringe=.18, col=.85, seed=i, out=(a[0], a[1], 0))
     s.put("CellarSkirt", m, o)
     p = np.array([HOUSE["door"][1], -h.Y-.05, FL])
     s.put("LakeDoor", Q.door(seed=1), o+p, -H)
@@ -217,7 +217,7 @@ def tavern():
     R.put("TavernRoom", m, big="room")
     d = F.Chamber((0, 0, D0+.15), DR-.55, DH-.45, "stone", 41, open_=2.45, up=.1)
     d.gate(math.pi, "two", h=2.0, reach=DR-.3)
-    A = [K.shelf(d, .95, 3.35, 1.5), K.shelf(d, 2.1, 3.35, 1.5), K.shelf(d, 5.35, 3.35, 1.5)]
+    A = [K.shelf(d, .95, 3.85, 1.5), K.shelf(d, 2.1, 3.85, 1.5), K.shelf(d, 5.35, 3.65, 1.5)]
     m = Mesh()
     d.build(m)
     from lite import cover
@@ -227,7 +227,7 @@ def tavern():
         a, b = 2.62*np.array([math.cos(T_[i]), math.sin(T_[i])]), 2.62*np.array([math.cos(T_[i+1]), math.sin(T_[i+1])])
         cover.mat_over(m, [(*a, FL-.1), (*b, FL-.1), (*b, z1-.05), (*a, z1-.05)], S, fringe=0., hem=False, thick=.02, col=.62, seed=i, out=(-a[0], -a[1], 0))
         F.limb(m, [(*a*.97, z1), (*a*.97, FL-.05)], .045, G, "beam0", 6, .75)
-    K.painting(m, d, 4.05, 2.95, 2.2, 1.35, "hearth")
+    K.painting(m, d, 4.05, 3.1, 1.9, 1.6, "hearth")
     R.put("DrownedRoom", m, big="room")
     m = Mesh()
     Q.stone_door(m, (-DR+.62, 0, D0+.15), 0., 1.5, 2.0)
@@ -285,24 +285,25 @@ def tavern():
         R.top(f"shelf-{i}", p, a, size)
     X, X0, Y0 = R.things, h.X-.14, h.Y-.14
     rs = lambda i, piece, x, y, a, role, why, who=KEEP, z=FL: (R.reserve(i, role, x, y, a, tuple(round(v+.03, 2) for v in __import__("rec").PIECES[piece]["size"]), z), X.append(it(i, piece, role, why, who, fills=i)))
-    rs("counter", "counter", 2.55, 1.36, math.pi, "table", "between the keeper and the room")
-    rs("counter-2", "counter", .58, 1.36, math.pi, "table", "the same, where food is handed over")
-    rs("shelf-back", "wide shop shelves", 2.75, Y0-.22, math.pi, "store", "bottles and cups, behind the keeper")
+    rs("counter", "counter", 2.55, 1.16, math.pi, "table", "between the keeper and the room")
+    rs("counter-2", "counter", .58, 1.16, math.pi, "table", "the same, where food is handed over")
+    rs("shelf-back", "wide shop shelves", 2.75, Y0-.18, math.pi, "store", "bottles and cups, behind the keeper")
     rs("shelf-back-2", "narrow barrel stand", 3.75, Y0-.36, math.pi, "store", "the cask that is open")
-    rs("burner", "wood burner", X0-.42, 1.75, H, "station", "fish stew, all day")
+    rs("burner", "wood burner", X0-.42, -1.75, H, "station", "fish stew, all day")
     rs("table-1", "round table", -.55, -1.35, 0., "table", "for four who know each other", "free")
     rs("table-2", "square table", -3.35, -1.75, 0., "table", "for cards", "free")
-    rs("table-3", "small table", 4.35, -.35, H, "table", "for one who watches the door", "free")
+    rs("table-3", "small table", 4.35, -.1, H, "table", "for one who watches the door", "free")
     for i, (t, side_) in enumerate((("table-1", "left"), ("table-1", "right"), ("table-1", "back"), ("table-2", "right"), ("table-2", "back"), ("table-3", "right"))):
         X.append(it(f"stool-{i+1}", "stool", "seat", "a seat", "free", at=t, side=side_, gap=.10))
     rs("bench", "back bench", -X0+.35, -.35+.05, -H, "seat", "under the hoops, for a long evening", "free")
-    rs("cask-1", "store barrel", -1.25+.95, Y0-.4, math.pi, "store", "spirits")
+    rs("cask-1", "store barrel", 4.6, Y0-.4, math.pi, "store", "spirits")
+    rs("basket-w", "small lidded basket", 1.6, -2.95, 0., "store", "candle ends")
     rs("sack-1", "tied sack", -4.75, 2.85, math.pi, "store", "saltrice, by the stair's head")
     rs("rug-1", "woven rug", -.55+1.9, -1.35-.3, H, "dressing", "won at cards")
     rs("urn", "tall jar", -4.75, -2.85, 0., "store", "drinking water, off the roof")
     rs("basket-f", "flat basket" if False else "small wide basket", -1.55, -2.95, 0., "store", "shells of what was eaten")
-    rs("c-sack", "tied sack", -.75, 3.35, math.pi, "store", "roots", z=CZ)
-    rs("net", "rope and net on a post", X0-.25, -2.45+.35, H, "store", "a customer's")
+    rs("c-sack", "tied sack", -.75, 2.9, math.pi, "store", "roots", z=CZ)
+    rs("net", "rope and net on a post", -X0+.25, -1.6, -H, "store", "a customer's")
     rs("c-cask", "wide barrel stand", 1.75, 2.35, math.pi-.55, "store", "it stays cold here all summer", z=CZ)
     rs("c-crate", "stack of crates", 3.05, .45, H, "store", "saltrice, over the water", z=CZ)
     rs("c-chest", "small chest", .25, 3.35-.1, math.pi, "chest", "", z=CZ)
@@ -316,8 +317,8 @@ def tavern():
     R.gives = dict(who=KEEP, before="a door over the lake", use="inn", open="by day", lock="none", gives=[dict(kind="service", what="a meal, a drink and talk", new=False, at=["counter"]), dict(kind="treasure", what="the keeper's finds", new=False, at=["c-chest"]), dict(kind="way", what="a way out under the lake", new=False, at=["door-1"])], why="a stair in a tavern's floor goes down into somebody else's house")
     R.view("from the door", (3.25, -2.45, FL+1.62), (-2.4, 1.1, FL+1.2), 18)
     R.view("from the counter", (1.6, 2.35, FL+1.62), (-1.2, -2.6, FL+1.1), 18)
-    R.view("down the stair", (-4.1, 1.15, FL+1.6), (.4, .9, .5), 18, .3)
-    R.view("in the drowned room", (2.75, 1.05, CZ+1.62), (-2.6, -1.0, .35), 17, .4)
+    R.view("down the stair", (-4.75, 1.2, FL+1.6), (-.4, 1.2, .9), 17, .3)
+    R.view("in the drowned room", (1.9, .75, CZ+1.62), (-2.9, -.9, .5), 16, .4)
     R.view("from the water", (2.2, -2.6, .55), (-1.0, 1.9, 1.3), 17, .4)
     return R
 

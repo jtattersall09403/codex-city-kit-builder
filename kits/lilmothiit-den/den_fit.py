@@ -89,7 +89,7 @@ def post(m, at, h, r=.13, lean=(0, 0), seed=0, rings=(.62,), worn=None, foot=Tru
     return top
 
 
-def cliff_stone(m, at, size, seed):
+def cliff_stone(m, at, size, seed, mat=None, col=(.62, .60, .54)):
     """A flat stone set under a post: a low turned lump of the floor's own stone."""
     from den_stock import FLAG as STONE
     g = np.random.default_rng(seed+5)
@@ -97,7 +97,7 @@ def cliff_stone(m, at, size, seed):
     rr = np.append(g.uniform(.82, 1.1, 8), 0)
     rr[-1] = rr[0]
     G = np.array([[(at[0]+size*k*q*math.cos(a), at[1]+size*k*q*math.sin(a), at[2]+z) for a, q in zip(A, rr)] for k, z in ((1., 0.), (1.02, .11), (.80, .17), (0., .18))])
-    m.grid(STONE, G, np.stack([G[..., 0]*.4+G[..., 2], G[..., 1]*.4+G[..., 2]*.5], -1)/4+seed*.137, (.62, .60, .54), True)
+    m.grid(mat or STONE, G, np.stack([G[..., 0]*.4+G[..., 2], G[..., 1]*.4+G[..., 2]*.5], -1)/4+seed*.137, col, True)
 
 
 def mouth(m, at, a, w, h, seed=0, charms_=True, cloth=True):
@@ -318,15 +318,11 @@ def painting_run(m, r, t0, t1, z, h, which="frieze", sides=(-1, 1), off=.02):
 def shelf(c, a, z=.95, w=1.5, h=.50, deep=.42):
     """A clay shelf cut in a chamber's wall, in the three lengths SHELVES. Returns its top's middle and turn: goods lie there."""
     s = F.hole(w, h, 14, .32)
-    p, a = c.niche(a, z, shape=s, deep=deep, back=.93, tint=1.25, solid=False)
+    p, a = c.niche(a, z, shape=s, deep=deep, back=.93, tint=1.25)
     return c.at+c.dir(a)*(c.rz(z+h/2)+deep*.45)+[0, 0, z+.012], a, (w-.12, deep*.8, h*.8)
 
 
 SHELVES = (.9, 1.5, 2.3)
-
-
-def shelf_solid(m, p, a, size):
-    m.solid(np.asarray(p, float)-[0, 0, .10], (size[1]+.08, size[0]+.1, .18), a)
 
 
 def cloth_panel(m, c, a, z, w, h, row="orange", seed=0):
@@ -427,13 +423,13 @@ def low_table(m, at, r=.52, h=.36, seed=0):
 
 def seat(m, at, r=.24, h=.20, seed=0):
     """A round of coiled reed to sit on."""
-    prof = [(r*.9, 0), (r*1.03, h*.2), (r*.98, h*.36), (r*1.03, h*.55), (r*.97, h*.72), (r*.9, h*.95), (r*.55, h), (.01, h*.96)]
-    t = S.rows["braid"] if "braid" in S.rows else S.rows["reed"]
-    at = np.asarray(at, float)
-    A = np.linspace(0, TAU, 13)
-    G = np.array([[at+out(a)*q+[0, 0, z] for a in A] for q, z in prof])
-    UV = np.stack(np.broadcast_arrays(np.linspace(0, 1, 13)[None], np.array([float(1-(t[0]+(t[1]-t[0])*(k % 2*.9+.05))) for k in range(len(prof))])[:, None]), -1)
-    m.grid(FIBRE, G, UV, np.array([.6, .9, .65, 1., .65, 1., .95, .8])[:, None, None]*np.ones((8, 13, 3))*((1.2, 1., .8) if seed % 2 else (1.4, .75, .42)), True)
+    at, n = np.asarray(at, float), 4
+    c = (1.2, 1., .8) if seed % 2 else (1.4, .75, .42)
+    t = h/n
+    for i in range(n):                                      # coil on coil, then the last one wound in to its middle
+        cover_ring(m, at+[0, 0, t*(i+.5)], r*(.97 if i % 2 else 1.)-t*.4, t*.56, S, np.array(c)*(.72+.09*i), "rope")
+    for q in (.70, .38, .10):
+        cover_ring(m, at+[0, 0, h-t*.42], r*q, r*.17, S, c, "rope")
     m.solid(at+[0, 0, h/2], (1.7*r, 1.7*r, h))
 
 

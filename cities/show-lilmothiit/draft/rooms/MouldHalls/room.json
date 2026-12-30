@@ -1,0 +1,1332 @@
+{
+ "shell": "MouldHalls",
+ "slot": "show-lilmothiit/MouldHalls",
+ "title": "The halls that light themselves",
+ "turn": 0,
+ "about": "four round halls, flooded to the shin and lit by mould, and a passage under a giant's backbone that leads up out of them",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.03,
+   0.05,
+   0.045
+  ],
+  "down": [
+   0.018,
+   0.03,
+   0.028
+  ],
+  "sides": [
+   0.024,
+   0.04,
+   0.036
+  ]
+ },
+ "built": {
+  "for": "free",
+  "by": "Lilmothiit",
+  "holder": "free"
+ },
+ "gives": {
+  "who": "free",
+  "before": "a hole full of bamboo",
+  "use": "dungeon",
+  "open": "by day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "goods",
+    "what": "a basket of mould that still shines",
+    "new": false,
+    "at": [
+     "mould"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the hunter's chest",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   },
+   {
+    "kind": "knowledge",
+    "what": "where three other dens lie",
+    "new": false,
+    "at": [
+     "shelf-2"
+    ]
+   }
+  ],
+  "why": "no lamp burns, and he can see"
+ },
+ "operator": "free",
+ "arrival": [
+  1.143,
+  -9.651,
+  1.0,
+  0.05
+ ],
+ "doors": [
+  {
+   "slot": "show-lilmothiit/mould/halls/in",
+   "base": "ARGLmDenDoor",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/mould/halls",
+   "position": [
+    1.2,
+    -10.8,
+    1.0,
+    0.05
+   ],
+   "arrival": [
+    1.143,
+    -9.651,
+    1.0,
+    0.05
+   ],
+   "clear": [
+    1.5,
+    2.2
+   ],
+   "says": "out among the bamboo"
+  },
+  {
+   "slot": "show-lilmothiit/mould/bone/in",
+   "base": "ARGLmDenDoorOne",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/mould/bone",
+   "position": [
+    15.8,
+    25.4,
+    1.7,
+    3.0916
+   ],
+   "arrival": [
+    15.743,
+    24.251,
+    1.7,
+    3.0916
+   ],
+   "clear": [
+    1.12,
+    2.08
+   ],
+   "says": "out behind the last plate"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -15.271,
+   -11.741,
+   -0.12
+  ],
+  "hi": [
+   17.093,
+   26.332,
+   5.132
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.08,
+    -3.08,
+    0.0
+   ],
+   "hi": [
+    3.08,
+    3.08,
+    3.0
+   ],
+   "floor": 60.8,
+   "headroom": 2.92
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -13.72,
+    0.48,
+    0.0
+   ],
+   "hi": [
+    -8.68,
+    5.52,
+    2.64
+   ],
+   "floor": 40.7,
+   "headroom": 2.47
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -9.92,
+    10.48,
+    0.0
+   ],
+   "hi": [
+    -2.08,
+    18.32,
+    3.0
+   ],
+   "floor": 98.5,
+   "headroom": 3.0
+  },
+  {
+   "zone": "D",
+   "lo": [
+    9.43,
+    3.23,
+    0.0
+   ],
+   "hi": [
+    13.77,
+    7.57,
+    2.4
+   ],
+   "floor": 30.2,
+   "headroom": 2.25
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "the first hall": [
+   [
+    0.9,
+    -3.5,
+    1.7
+   ],
+   [
+    -1.0,
+    2.2,
+    1.35
+   ],
+   17
+  ],
+  "the second hall": [
+   [
+    -8.6,
+    2.1,
+    1.7
+   ],
+   [
+    -13.2,
+    4.2,
+    1.2
+   ],
+   17
+  ],
+  "the coast on the wall": [
+   [
+    -4.8,
+    10.3,
+    1.7
+   ],
+   [
+    -6.1,
+    18.4,
+    1.75
+   ],
+   17
+  ],
+  "under the backbone": [
+   [
+    13.626163694350847,
+    10.015767443424235,
+    1.6486504463739937
+   ],
+   [
+    16.241611870470514,
+    17.73744433393217,
+    2.5066294429925886
+   ],
+   19
+  ],
+  "the dry room": [
+   [
+    9.6,
+    4.2,
+    1.62
+   ],
+   [
+    13.0,
+    5.7,
+    1.0
+   ],
+   17
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "shelf-0",
+   "role": "top",
+   "position": [
+    -3.249,
+    3.29,
+    0.962,
+    -2.3624
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-1",
+   "role": "top",
+   "position": [
+    -14.932,
+    2.404,
+    0.962,
+    -1.4124
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-2",
+   "role": "top",
+   "position": [
+    -10.124,
+    18.575,
+    1.012,
+    -2.3624
+   ],
+   "extent": [
+    2.1799999999999997,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-3",
+   "role": "top",
+   "position": [
+    -0.488,
+    16.412,
+    1.012,
+    1.9208
+   ],
+   "extent": [
+    2.1799999999999997,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-4",
+   "role": "top",
+   "position": [
+    13.621,
+    2.853,
+    0.962,
+    0.6708
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "chest",
+   "role": "store",
+   "position": [
+    11.119,
+    2.742,
+    0.0,
+    -0.1792
+   ],
+   "extent": [
+    0.75,
+    0.52,
+    0.54
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-1",
+   "role": "store",
+   "position": [
+    14.053,
+    4.215,
+    0.0,
+    1.1208
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-2",
+   "role": "store",
+   "position": [
+    9.666,
+    3.442,
+    0.0,
+    -0.7792
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-3",
+   "role": "store",
+   "position": [
+    10.424,
+    7.969,
+    0.0,
+    -2.7124
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-4",
+   "role": "store",
+   "position": [
+    14.16,
+    6.335,
+    0.0,
+    1.9208
+   ],
+   "extent": [
+    0.68,
+    0.48,
+    0.34
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-5",
+   "role": "store",
+   "position": [
+    -3.576,
+    -1.765,
+    0.0,
+    -1.1124
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "id": "mould",
+   "role": "store",
+   "position": [
+    -1.494,
+    3.749,
+    0.0,
+    -2.7624
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-7",
+   "role": "store",
+   "position": [
+    -13.322,
+    5.375,
+    0.0,
+    -2.4124
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-8",
+   "role": "store",
+   "position": [
+    -11.293,
+    -0.195,
+    0.0,
+    -0.0292
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-9",
+   "role": "store",
+   "position": [
+    -6.669,
+    9.254,
+    0.0,
+    -0.1292
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-10",
+   "role": "store",
+   "position": [
+    -11.028,
+    13.071,
+    0.0,
+    -1.3124
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-11",
+   "role": "store",
+   "position": [
+    -2.981,
+    18.621,
+    0.0,
+    2.5208
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "id": "bench-12",
+   "role": "store",
+   "position": [
+    -10.085,
+    11.555,
+    0.0,
+    -0.9624
+   ],
+   "extent": [
+    2.31,
+    0.73,
+    0.47
+   ],
+   "built": false
+  }
+ ],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "lamp-1",
+   "kind": "lantern",
+   "at": [
+    15.056,
+    13.565,
+    2.239
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-2",
+   "kind": "lantern",
+   "at": [
+    16.012,
+    22.084,
+    2.88
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp-3",
+   "kind": "lantern",
+   "at": [
+    11.8,
+    5.7,
+    2.47
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "water": [
+  {
+   "id": "mould-water-a",
+   "level": 0.34,
+   "depth": 0.34,
+   "what": "still water to the shin, warm, with the light of the walls in it",
+   "outline": [
+    [
+     4.52,
+     0.0
+    ],
+    [
+     4.41,
+     1.01
+    ],
+    [
+     4.07,
+     1.96
+    ],
+    [
+     3.53,
+     2.82
+    ],
+    [
+     2.82,
+     3.53
+    ],
+    [
+     1.96,
+     4.07
+    ],
+    [
+     1.01,
+     4.41
+    ],
+    [
+     0.0,
+     4.52
+    ],
+    [
+     -1.01,
+     4.41
+    ],
+    [
+     -1.96,
+     4.07
+    ],
+    [
+     -2.82,
+     3.53
+    ],
+    [
+     -3.53,
+     2.82
+    ],
+    [
+     -4.07,
+     1.96
+    ],
+    [
+     -4.41,
+     1.01
+    ],
+    [
+     -4.52,
+     0.0
+    ],
+    [
+     -4.41,
+     -1.01
+    ],
+    [
+     -4.07,
+     -1.96
+    ],
+    [
+     -3.53,
+     -2.82
+    ],
+    [
+     -2.82,
+     -3.53
+    ],
+    [
+     -1.96,
+     -4.07
+    ],
+    [
+     -1.01,
+     -4.41
+    ],
+    [
+     -0.0,
+     -4.52
+    ],
+    [
+     1.01,
+     -4.41
+    ],
+    [
+     1.96,
+     -4.07
+    ],
+    [
+     2.82,
+     -3.53
+    ],
+    [
+     3.53,
+     -2.82
+    ],
+    [
+     4.07,
+     -1.96
+    ],
+    [
+     4.41,
+     -1.01
+    ]
+   ]
+  },
+  {
+   "id": "mould-water-b",
+   "level": 0.34,
+   "depth": 0.34,
+   "what": "still water to the shin, warm, with the light of the walls in it",
+   "outline": [
+    [
+     -7.48,
+     3.0
+    ],
+    [
+     -7.57,
+     3.83
+    ],
+    [
+     -7.85,
+     4.61
+    ],
+    [
+     -8.29,
+     5.32
+    ],
+    [
+     -8.88,
+     5.91
+    ],
+    [
+     -9.59,
+     6.35
+    ],
+    [
+     -10.37,
+     6.63
+    ],
+    [
+     -11.2,
+     6.72
+    ],
+    [
+     -12.03,
+     6.63
+    ],
+    [
+     -12.81,
+     6.35
+    ],
+    [
+     -13.52,
+     5.91
+    ],
+    [
+     -14.11,
+     5.32
+    ],
+    [
+     -14.55,
+     4.61
+    ],
+    [
+     -14.83,
+     3.83
+    ],
+    [
+     -14.92,
+     3.0
+    ],
+    [
+     -14.83,
+     2.17
+    ],
+    [
+     -14.55,
+     1.39
+    ],
+    [
+     -14.11,
+     0.68
+    ],
+    [
+     -13.52,
+     0.09
+    ],
+    [
+     -12.81,
+     -0.35
+    ],
+    [
+     -12.03,
+     -0.63
+    ],
+    [
+     -11.2,
+     -0.72
+    ],
+    [
+     -10.37,
+     -0.63
+    ],
+    [
+     -9.59,
+     -0.35
+    ],
+    [
+     -8.88,
+     0.09
+    ],
+    [
+     -8.29,
+     0.68
+    ],
+    [
+     -7.85,
+     1.39
+    ],
+    [
+     -7.57,
+     2.17
+    ]
+   ]
+  },
+  {
+   "id": "mould-water-c",
+   "level": 0.34,
+   "depth": 0.34,
+   "what": "still water to the shin, warm, with the light of the walls in it",
+   "outline": [
+    [
+     -0.28,
+     14.4
+    ],
+    [
+     -0.42,
+     15.67
+    ],
+    [
+     -0.85,
+     16.88
+    ],
+    [
+     -1.53,
+     17.97
+    ],
+    [
+     -2.43,
+     18.87
+    ],
+    [
+     -3.52,
+     19.55
+    ],
+    [
+     -4.73,
+     19.98
+    ],
+    [
+     -6.0,
+     20.12
+    ],
+    [
+     -7.27,
+     19.98
+    ],
+    [
+     -8.48,
+     19.55
+    ],
+    [
+     -9.57,
+     18.87
+    ],
+    [
+     -10.47,
+     17.97
+    ],
+    [
+     -11.15,
+     16.88
+    ],
+    [
+     -11.58,
+     15.67
+    ],
+    [
+     -11.72,
+     14.4
+    ],
+    [
+     -11.58,
+     13.13
+    ],
+    [
+     -11.15,
+     11.92
+    ],
+    [
+     -10.47,
+     10.83
+    ],
+    [
+     -9.57,
+     9.93
+    ],
+    [
+     -8.48,
+     9.25
+    ],
+    [
+     -7.27,
+     8.82
+    ],
+    [
+     -6.0,
+     8.68
+    ],
+    [
+     -4.73,
+     8.82
+    ],
+    [
+     -3.52,
+     9.25
+    ],
+    [
+     -2.43,
+     9.93
+    ],
+    [
+     -1.53,
+     10.83
+    ],
+    [
+     -0.85,
+     11.92
+    ],
+    [
+     -0.42,
+     13.13
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "mould-a",
+   "at": [
+    0.0,
+    0.0,
+    2.418
+   ],
+   "radius": 8.0,
+   "strength": 0.5,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light, off every wall"
+  },
+  {
+   "kind": "glow",
+   "id": "water-a",
+   "at": [
+    0.4,
+    -0.3,
+    0.7
+   ],
+   "radius": 5.0,
+   "strength": 0.17,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the same, thrown back by the water"
+  },
+  {
+   "kind": "glow",
+   "id": "mould-b",
+   "at": [
+    -11.2,
+    3.0,
+    2.046
+   ],
+   "radius": 8.0,
+   "strength": 0.35,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light, off every wall"
+  },
+  {
+   "kind": "glow",
+   "id": "water-b",
+   "at": [
+    -10.8,
+    2.7,
+    0.7
+   ],
+   "radius": 5.0,
+   "strength": 0.12,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the same, thrown back by the water"
+  },
+  {
+   "kind": "glow",
+   "id": "mould-c",
+   "at": [
+    -6.0,
+    14.4,
+    3.1
+   ],
+   "radius": 8.0,
+   "strength": 0.77,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light, off every wall"
+  },
+  {
+   "kind": "glow",
+   "id": "water-c",
+   "at": [
+    -5.6,
+    14.1,
+    0.7
+   ],
+   "radius": 5.0,
+   "strength": 0.27,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the same, thrown back by the water"
+  },
+  {
+   "kind": "glow",
+   "id": "run-In",
+   "at": [
+    0.928,
+    -7.828,
+    1.999
+   ],
+   "radius": 3.6,
+   "strength": 0.08,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light"
+  },
+  {
+   "kind": "glow",
+   "id": "run-AB",
+   "at": [
+    -5.986,
+    1.603,
+    1.4
+   ],
+   "radius": 3.6,
+   "strength": 0.08,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light"
+  },
+  {
+   "kind": "glow",
+   "id": "run-BC",
+   "at": [
+    -10.556,
+    8.873,
+    1.4
+   ],
+   "radius": 3.6,
+   "strength": 0.08,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light"
+  },
+  {
+   "kind": "glow",
+   "id": "run-CA",
+   "at": [
+    0.282,
+    8.085,
+    1.4
+   ],
+   "radius": 3.6,
+   "strength": 0.08,
+   "colour": [
+    0.42,
+    0.95,
+    0.76
+   ],
+   "shadow": false,
+   "fixture": "the mould's own light"
+  }
+ ],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-lilmothiit/a19324439fbcfac9",
+   "mesh": "ARGLmMouldA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/2169aee1e454684a",
+   "mesh": "ARGLmMouldB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -784.0,
+    210.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/f6cfdcddd6ef604c",
+   "mesh": "ARGLmMouldC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -420.0,
+    1008.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/6b9b039b5aa6e4db",
+   "mesh": "ARGLmMouldD",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    812.0,
+    378.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/4c5d0448482033a3",
+   "mesh": "ARGLmMouldRunIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    62.618,
+    -529.306,
+    37.844
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/9818195704304b78",
+   "mesh": "ARGLmMouldRunAB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -402.177,
+    107.726,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/462109d44905194b",
+   "mesh": "ARGLmMouldRunBC",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -732.34,
+    603.178,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/c0a2ae15a0fbd08b",
+   "mesh": "ARGLmMouldRunCA",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    19.761,
+    565.919,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/8ca1eb934aae8155",
+   "mesh": "ARGLmMouldRunAD",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    450.2,
+    201.517,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/d71046dfc850d244",
+   "mesh": "ARGLmMouldRunBone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1130.68,
+    1180.947,
+    60.632
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/63db13fee9b10be6",
+   "mesh": "ARGLmDenDoor",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/mould/halls/in",
+   "position": [
+    84.0,
+    -756.0,
+    70.0
+   ],
+   "yaw": -1.6208,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/4b42eadfbb19f29e",
+   "mesh": "ARGLmDenDoorOne",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/mould/bone/in",
+   "position": [
+    1106.0,
+    1778.0,
+    119.0
+   ],
+   "yaw": 1.6208,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  },
+  {
+   "id": "show-lilmothiit/d97f09a72b720cd9",
+   "mesh": "ARGLmBoneLamps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    812.0,
+    378.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls"
+  }
+ ],
+ "cost": {
+  "triangles": 24086,
+  "draws": 38,
+  "placed": 13,
+  "models": 13,
+  "solids": 532
+ }
+}

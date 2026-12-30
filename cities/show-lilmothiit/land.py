@@ -48,8 +48,8 @@ def ground(x, y):
     q = -2.7+.35*wander(x, y, 9, 11.)+3.9*ease(v+2.2*np.sin(u*.13), 15.5, 23)
     z = z*(1-k)+q*k
     k, u, v = near("mould", 30, 50)                         # paddies round a sunk hollow, and the long bone hill beside it
-    q = .55+.10*wander(x, y, 10, 9.)
-    q = q-2.9*(1-ease(np.hypot(u, v), 3.0, 5.4))+.75*np.exp(-((np.hypot(u, v)-6.3)/1.2)**2)
+    q = 2.1+.12*wander(x, y, 10, 9.)
+    q = q-1.85*(1-ease(np.hypot(u, v), 3.0, 5.4))+.75*np.exp(-((np.hypot(u, v)-6.3)/1.2)**2)
     z = z*(1-k)+q*k
     return z
 

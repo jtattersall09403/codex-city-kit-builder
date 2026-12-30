@@ -96,7 +96,7 @@
   "hi": [
    16.75,
    17.736,
-   12.6
+   12.73
   ]
  },
  "zones": [
@@ -455,10 +455,10 @@
    "id": "crate",
    "role": "store",
    "position": [
-    12.354,
-    0.574,
+    11.925,
+    0.789,
     0.36,
-    -0.3792
+    -0.5492
    ],
    "extent": [
     0.68,
@@ -487,10 +487,10 @@
    "id": "crate-8",
    "role": "store",
    "position": [
-    12.393,
-    0.461,
+    13.131,
+    0.294,
     0.36,
-    -0.3524
+    -0.0924
    ],
    "extent": [
     0.42,
@@ -663,10 +663,10 @@
    "id": "washstand-23",
    "role": "store",
    "position": [
-    -10.779,
-    3.238,
+    -10.879,
+    3.086,
     0.36,
-    1.0208
+    0.9508
    ],
    "extent": [
     0.68,
@@ -679,10 +679,10 @@
    "id": "basket-24",
    "role": "store",
    "position": [
-    -10.71,
-    2.919,
+    -10.289,
+    3.752,
     0.36,
-    0.9376
+    1.2676
    ],
    "extent": [
     0.33,
@@ -727,10 +727,10 @@
    "id": "chest",
    "role": "chest",
    "position": [
-    4.125,
-    -5.779,
+    3.817,
+    -4.097,
     0.0,
-    0.62
+    0.75
    ],
    "extent": [
     0.75,
@@ -1139,6 +1139,20 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
+   "id": "show-lilmothiit/85f5901cdbed7621",
+   "mesh": "ARGLmHallRibs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    700.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
    "id": "show-lilmothiit/4761ad9c6190c708",
    "mesh": "ARGLmKitesGreat",
    "type": "STAT",
@@ -1294,10 +1308,10 @@
   }
  ],
  "cost": {
-  "triangles": 43087,
-  "draws": 55,
-  "placed": 14,
-  "models": 14,
-  "solids": 1010
+  "triangles": 56019,
+  "draws": 56,
+  "placed": 15,
+  "models": 15,
+  "solids": 1016
  }
 }

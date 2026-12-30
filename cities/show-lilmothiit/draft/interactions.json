@@ -1,0 +1,532 @@
+[
+ {
+  "id": "show-lilmothiit/den/warren",
+  "slot": "show-lilmothiit/den/warren",
+  "building": "DomeClan",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "pos": [
+   -64.3,
+   450.0,
+   87.2
+  ],
+  "turn": -2.9624,
+  "middle": [
+   -64.3,
+   450.0,
+   164.2
+  ],
+  "arrival": [
+   -81.8,
+   353.6,
+   85.8
+  ],
+  "facing": -2.9624,
+  "what": "the great dome's door: boards in a bent hoop",
+  "partner": "show-lilmothiit/den/warren/in"
+ },
+ {
+  "id": "show-lilmothiit/den/back",
+  "slot": "show-lilmothiit/den/back",
+  "building": "DomeBack",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "pos": [
+   -753.5,
+   346.6,
+   81.4
+  ],
+  "turn": 2.3208,
+  "middle": [
+   -753.5,
+   346.6,
+   158.4
+  ],
+  "arrival": [
+   -681.8,
+   279.8,
+   84.9
+  ],
+  "facing": 2.3208,
+  "what": "the small dome's door: the warren's other way out",
+  "partner": "show-lilmothiit/den/back/in"
+ },
+ {
+  "id": "show-lilmothiit/kites/hall",
+  "slot": "show-lilmothiit/kites/hall",
+  "building": "DomeGate",
+  "kind": "entry",
+  "key": "ARGLmDenDoorWide",
+  "pos": [
+   14700.0,
+   -1159.4,
+   84.0
+  ],
+  "turn": 3.1416,
+  "middle": [
+   14700.0,
+   -1159.4,
+   169.8
+  ],
+  "arrival": [
+   14700.0,
+   -1257.4,
+   87.5
+  ],
+  "facing": 3.1416,
+  "what": "the door of the kite hall",
+  "partner": "show-lilmothiit/kites/hall/in"
+ },
+ {
+  "id": "show-lilmothiit/shell/pits",
+  "slot": "show-lilmothiit/shell/pits",
+  "building": "DomeShell0",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "pos": [
+   28245.9,
+   -85.9,
+   89.0
+  ],
+  "turn": -2.6124,
+  "middle": [
+   28245.9,
+   -85.9,
+   166.0
+  ],
+  "arrival": [
+   28196.4,
+   -170.5,
+   87.0
+  ],
+  "facing": -2.6124,
+  "what": "the way down to the pits",
+  "partner": "show-lilmothiit/shell/pits/in"
+ },
+ {
+  "id": "show-lilmothiit/shell/cut",
+  "slot": "show-lilmothiit/shell/cut",
+  "building": "ShoredDoor",
+  "kind": "entry",
+  "key": "ARGLmLakeDoor",
+  "pos": [
+   29582.0,
+   350.0,
+   92.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   29582.0,
+   350.0,
+   166.9
+  ],
+  "arrival": [
+   29582.0,
+   448.0,
+   91.6
+  ],
+  "facing": -0.0,
+  "what": "a square door that somebody cut and shored in a hurry",
+  "partner": "show-lilmothiit/shell/cut/in"
+ },
+ {
+  "id": "show-lilmothiit/lake/drowned",
+  "slot": "show-lilmothiit/lake/drowned",
+  "building": "StoneDome",
+  "kind": "entry",
+  "key": "ARGLmDrownedDoor",
+  "pos": [
+   -325.5,
+   14700.0,
+   -192.5
+  ],
+  "turn": -1.5708,
+  "middle": [
+   -325.5,
+   14700.0,
+   -122.5
+  ],
+  "arrival": [
+   -423.5,
+   14700.0,
+   -191.5
+  ],
+  "facing": -1.5708,
+  "what": "the fox-folk's own door, two metres under the lake",
+  "partner": "show-lilmothiit/lake/drowned/in"
+ },
+ {
+  "id": "show-lilmothiit/lake/tavern",
+  "slot": "show-lilmothiit/lake/tavern",
+  "building": "LakeHouse",
+  "kind": "entry",
+  "key": "ARGLmLakeDoor",
+  "pos": [
+   217.0,
+   14465.5,
+   280.0
+  ],
+  "turn": 3.1416,
+  "middle": [
+   217.0,
+   14465.5,
+   353.5
+  ],
+  "arrival": [
+   217.0,
+   14367.5,
+   259.0
+  ],
+  "facing": 3.1416,
+  "what": "the tavern's door",
+  "partner": "show-lilmothiit/lake/tavern/in"
+ },
+ {
+  "id": "show-lilmothiit/lake/half",
+  "slot": "show-lilmothiit/lake/half",
+  "building": "HalfDome",
+  "kind": "entry",
+  "key": "ARGLmLakeDoor",
+  "pos": [
+   1050.0,
+   16033.5,
+   42.4
+  ],
+  "turn": 3.1416,
+  "middle": [
+   1050.0,
+   16033.5,
+   115.9
+  ],
+  "arrival": [
+   1050.0,
+   15935.5,
+   21.4
+  ],
+  "facing": 3.1416,
+  "what": "the hide buyer's door",
+  "partner": "show-lilmothiit/lake/half/in"
+ },
+ {
+  "id": "show-lilmothiit/mould/halls",
+  "slot": "show-lilmothiit/mould/halls",
+  "building": "DomeHollow",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "pos": [
+   14690.4,
+   14913.0,
+   11.7
+  ],
+  "turn": -3.0416,
+  "middle": [
+   14690.4,
+   14913.0,
+   88.7
+  ],
+  "arrival": [
+   14680.6,
+   14815.4,
+   15.6
+  ],
+  "facing": -3.0416,
+  "what": "the door in the hollow",
+  "partner": "show-lilmothiit/mould/halls/in"
+ },
+ {
+  "id": "show-lilmothiit/mould/bone",
+  "slot": "show-lilmothiit/mould/bone",
+  "building": "DomeBone",
+  "kind": "entry",
+  "key": "ARGLmDenDoorOne",
+  "pos": [
+   15508.8,
+   15918.2,
+   144.2
+  ],
+  "turn": -0.3834,
+  "middle": [
+   15508.8,
+   15918.2,
+   217.0
+  ],
+  "arrival": [
+   15472.1,
+   16009.0,
+   143.4
+  ],
+  "facing": -0.3834,
+  "what": "the hole behind the last plate",
+  "partner": "show-lilmothiit/mould/bone/in"
+ },
+ {
+  "id": "show-lilmothiit/den/warren/in",
+  "slot": "show-lilmothiit/den/warren/in",
+  "building": "Warren",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "room": "rooms/Warren",
+  "pos": [
+   -63.0,
+   -672.0,
+   38.5
+  ],
+  "turn": 0.0508,
+  "middle": [
+   -63.0,
+   -672.0,
+   115.5
+  ],
+  "arrival": [
+   -58.9,
+   -591.6,
+   38.5
+  ],
+  "facing": 0.0508,
+  "what": "out to the pool",
+  "partner": "show-lilmothiit/den/warren"
+ },
+ {
+  "id": "show-lilmothiit/den/back/in",
+  "slot": "show-lilmothiit/den/back/in",
+  "building": "Warren",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "room": "rooms/Warren",
+  "pos": [
+   -238.0,
+   1134.0,
+   24.5
+  ],
+  "turn": 1.5708,
+  "middle": [
+   -238.0,
+   1134.0,
+   101.5
+  ],
+  "arrival": [
+   -157.5,
+   1134.0,
+   24.5
+  ],
+  "facing": 1.5708,
+  "what": "out behind the store",
+  "partner": "show-lilmothiit/den/back"
+ },
+ {
+  "id": "show-lilmothiit/kites/hall/in",
+  "slot": "show-lilmothiit/kites/hall/in",
+  "building": "KiteHall",
+  "kind": "entry",
+  "key": "ARGLmDenDoorWide",
+  "room": "rooms/KiteHall",
+  "pos": [
+   0.0,
+   -1428.0,
+   525.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -1428.0,
+   610.8
+  ],
+  "arrival": [
+   0.0,
+   -1347.5,
+   525.0
+  ],
+  "facing": -0.0,
+  "what": "out to the hollow way",
+  "partner": "show-lilmothiit/kites/hall"
+ },
+ {
+  "id": "show-lilmothiit/shell/pits/in",
+  "slot": "show-lilmothiit/shell/pits/in",
+  "building": "ShellPits",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "room": "rooms/ShellPits",
+  "pos": [
+   -504.0,
+   -154.0,
+   35.0
+  ],
+  "turn": 1.3208,
+  "middle": [
+   -504.0,
+   -154.0,
+   112.0
+  ],
+  "arrival": [
+   -426.0,
+   -134.1,
+   35.0
+  ],
+  "facing": 1.3208,
+  "what": "out to the low end of the bank",
+  "partner": "show-lilmothiit/shell/pits"
+ },
+ {
+  "id": "show-lilmothiit/shell/cut/in",
+  "slot": "show-lilmothiit/shell/cut/in",
+  "building": "ShellPits",
+  "kind": "entry",
+  "key": "ARGLmLakeDoor",
+  "room": "rooms/ShellPits",
+  "pos": [
+   1064.0,
+   462.0,
+   7.0
+  ],
+  "turn": 3.1416,
+  "middle": [
+   1064.0,
+   462.0,
+   81.9
+  ],
+  "arrival": [
+   1064.0,
+   381.5,
+   7.0
+  ],
+  "facing": 3.1416,
+  "what": "out behind the bank",
+  "partner": "show-lilmothiit/shell/cut"
+ },
+ {
+  "id": "show-lilmothiit/lake/drowned/in",
+  "slot": "show-lilmothiit/lake/drowned/in",
+  "building": "LakeTavern",
+  "kind": "entry",
+  "key": "ARGLmDrownedDoor",
+  "room": "rooms/LakeTavern",
+  "pos": [
+   -327.6,
+   0.0,
+   -182.0
+  ],
+  "turn": 1.5708,
+  "middle": [
+   -327.6,
+   0.0,
+   -112.0
+  ],
+  "arrival": [
+   -247.1,
+   0.0,
+   -182.0
+  ],
+  "facing": 1.5708,
+  "what": "out under the lake",
+  "partner": "show-lilmothiit/lake/drowned"
+ },
+ {
+  "id": "show-lilmothiit/lake/tavern/in",
+  "slot": "show-lilmothiit/lake/tavern/in",
+  "building": "LakeTavern",
+  "kind": "entry",
+  "key": "ARGLmLakeDoor",
+  "room": "rooms/LakeTavern",
+  "pos": [
+   217.0,
+   -228.9,
+   280.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   217.0,
+   -228.9,
+   354.9
+  ],
+  "arrival": [
+   217.0,
+   -148.4,
+   280.0
+  ],
+  "facing": -0.0,
+  "what": "out to the gallery",
+  "partner": "show-lilmothiit/lake/tavern"
+ },
+ {
+  "id": "show-lilmothiit/lake/half/in",
+  "slot": "show-lilmothiit/lake/half/in",
+  "building": "HalfShop",
+  "kind": "entry",
+  "key": "ARGLmLakeDoor",
+  "room": "rooms/HalfShop",
+  "pos": [
+   105.0,
+   -74.9,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   105.0,
+   -74.9,
+   74.9
+  ],
+  "arrival": [
+   105.0,
+   5.6,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the shore",
+  "partner": "show-lilmothiit/lake/half"
+ },
+ {
+  "id": "show-lilmothiit/mould/halls/in",
+  "slot": "show-lilmothiit/mould/halls/in",
+  "building": "MouldHalls",
+  "kind": "entry",
+  "key": "ARGLmDenDoor",
+  "room": "rooms/MouldHalls",
+  "pos": [
+   84.0,
+   -756.0,
+   70.0
+  ],
+  "turn": -0.05,
+  "middle": [
+   84.0,
+   -756.0,
+   147.0
+  ],
+  "arrival": [
+   80.0,
+   -675.6,
+   70.0
+  ],
+  "facing": -0.05,
+  "what": "out among the bamboo",
+  "partner": "show-lilmothiit/mould/halls"
+ },
+ {
+  "id": "show-lilmothiit/mould/bone/in",
+  "slot": "show-lilmothiit/mould/bone/in",
+  "building": "MouldHalls",
+  "kind": "entry",
+  "key": "ARGLmDenDoorOne",
+  "room": "rooms/MouldHalls",
+  "pos": [
+   1106.0,
+   1778.0,
+   119.0
+  ],
+  "turn": -3.0916,
+  "middle": [
+   1106.0,
+   1778.0,
+   191.8
+  ],
+  "arrival": [
+   1102.0,
+   1697.6,
+   119.0
+  ],
+  "facing": -3.0916,
+  "what": "out behind the last plate",
+  "partner": "show-lilmothiit/mould/bone"
+ }
+]

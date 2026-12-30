@@ -116,7 +116,7 @@ def inside(out, k, name, want):
         S.piece(q, m.merged())
     for q, x, y, a, z in R.placed:
         S.place(q, (x, y, z), a)
-    S.skins["_block"] = (1., (.20, .13, .08), 20, .1)
+    S.skins["_block"] = (1., (.16, .105, .065), 20, .1)
     if os.environ.get("MADE") == "0":
         S.furnished = True
     else:
