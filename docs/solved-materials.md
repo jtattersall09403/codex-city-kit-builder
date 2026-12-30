@@ -47,6 +47,10 @@ cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, wood=W)
 | ![jetty](images/shared/jetty.jpg) | **jetty**<br>A boarded jetty on piles along any line | `works.jetty([(0, 0), (9, 0)], 2.2, W, S, z=1.1)` | `wood.timber` | about 340 triangles a metre | Fort Thornmoth, river.py |
 | ![ladder](images/shared/ladder.jpg) | **ladder**<br>A ladder of poles or bamboo, its rungs bound | `works.ladder(3., W, S)` | `wood.timber` | 290 to 1,340 triangles | the fort and Tsonac's rooms |
 | ![stairs](images/shared/stairs.jpg) | **stairs**<br>A timber stair with rail and landing, planned with headroom over every tread | `works.stairs(rooms.stairs(lower, upper), W)` | `wood.timber` | 560 to 1,000 triangles | Thorn's rooms |
+| ![hull planking](images/solved/hull-planking.jpg) | **hull planking**<br>A ship's or boat's skin over her own lines, whole, holed, stripped or sawn, with her ribs, decks and cut faces | `L = hull.Lines(17., 6.6, 3.7); hull.planking(m, L, W, holes=[hull.Hole(1, -1, 1, .9, 2.6)])` | `wood.timber` | 2 triangles a plank a frame: 1,600 to 4,100 a hull | the wreck-timber kit, lite/hull.py |
+| ![boarded wall](images/solved/hull-planking.jpg) | **boarded wall**<br>Boards over any flat shape that stands: a partition, the head of a cask, a gable | `hull.boarded(m, shape, lambda s, h, o: np.column_stack((s, 0*s-o, h)), W)` | `wood.timber` | 2 to 4 triangles a board | the wreck-timber kit, lite/hull.py |
+| ![fishing net](images/solved/net.jpg) | **fishing net**<br>Knotted net, open between its twine: slung, spread or in a heap | `m.grid('Net', points, uv, 1., True)   # a sheet every 2 to 3 m` | `net.net` | 2 triangles a cell, 120 for a net of 4 m | the wreck-timber kit, wt_parts.netting |
+| ![beach sand](images/solved/net.jpg) | **beach sand**<br>Rippled sand with broken shell: a drift in a room, a beach in a picture | `m.grid('Sand', points, points[..., :2]/3, 1., True)` | `sand.sand` | 2 triangles a cell | the wreck-timber kit, wt_fit.sand |
 
 ## Your list
 

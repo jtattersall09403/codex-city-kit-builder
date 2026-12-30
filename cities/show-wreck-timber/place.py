@@ -112,6 +112,44 @@ class Room:
     def set(s, id, piece, x, y, yaw=0., why='', role='store', z=None, **k):
         """A thing out of doors on the sand, or at z on what is built."""
         d = PIECES[piece]['size']; s.lay(id, piece, x, y, yaw, why, role, z=s.level(x, y, min(.5, max(d[:2])/2)) if z is None else z, slack=0., **k)
+    def fill(s, zone, items, keep=(), clear=.55, wall=True):
+        """Stores for the free floor along what is built: each (piece, why) goes to the first free place its own outline fits, clear of ways, doors, beds, seats and chests. keep: (x, y, radius) left open."""
+        s.wants = getattr(s, 'wants', None) or []; s.wants += [(zone, k, why, wall, clear, keep) for k, why in items]
+    def filled(s, solids):
+        W = getattr(s, 'wants', None)
+        if not W: return
+        s.wants = None; C = .1; lay0 = len(s.things); by = {}
+        for zone, k, why, wall, clear, keep in W: by.setdefault(zone, []).append((k, why, wall, clear, keep))
+        B = np.array([[*c, *d, math.atan2(R[1][0], R[0][0])] for c, d, R in solids]); n = 0
+        for zone, items in by.items():
+            z_ = next(q for q in s.zones if q['zone'] == zone); lo, hi = np.array(z_['lo']), np.array(z_['hi']); X, Y = np.meshgrid(np.arange(lo[0], hi[0], C)+C/2, np.arange(lo[1], hi[1], C)+C/2, indexing='ij'); P = np.stack([X, Y], -1); out = hasattr(s, 'out'); floor = np.full(X.shape, -9.); body = np.zeros(X.shape, bool)
+            if out: S, cx, cy, z0, _ = s.out; floor = S.ground(cx+X, cy+Y)-z0
+            for x, y, z, w, d, h, a in B:
+                if abs(x-(lo[0]+hi[0])/2) > (hi[0]-lo[0])/2+max(w, d) or abs(y-(lo[1]+hi[1])/2) > (hi[1]-lo[1])/2+max(w, d): continue
+                u, v = X-x, Y-y; c, q = math.cos(a), math.sin(a); hit = (np.abs(u*c+v*q) < w/2+.02) & (np.abs(-u*q+v*c) < d/2+.02); t = z+h/2
+                if out and h == .3 and w == .4: continue
+                if lo[2]-.6 < t < lo[2]+.12: floor[hit] = np.maximum(floor[hit], t)
+                elif t > lo[2]+.12 and z-h/2 < lo[2]+1.25: body |= hit
+            from scipy import ndimage as nd
+            base = lo[2] if not out else None; bad = body | ((np.abs(floor-base) > .06) if not out else (floor < -8)); near = nd.distance_transform_edt(~body)*C; busy = bad.copy()
+            for d in s.doors: p = np.array(d['arrival'][:2]); q = np.array(d['position'][:2]); busy |= np.hypot(X-p[0], Y-p[1]) < 1.0; busy |= np.hypot(X-q[0], Y-q[1]) < 1.35
+            for r in s.res:
+                if abs(r['position'][2]-lo[2]) > 1.3: continue
+                x, y, _, a = r['position']; w, d = r['extent'][:2]; u, v = X-x, Y-y; c, q = math.cos(a), math.sin(a); al, ac = u*c+v*q, -u*q+v*c; busy |= (np.abs(al) < w/2+.05) & (np.abs(ac) < d/2+.05)
+                front = 1.0 if r['role'] in ('chest', 'berth', 'hearth', 'top', 'table') or 'seat' in r['id'] else .5; busy |= (np.abs(al) < max(w/2, .46)+.03) & (ac > 0) & (ac < d/2+front)
+                if r['role'] == 'berth': busy |= (np.abs(al) < w/2+.95) & (np.abs(ac) < d/2+.1)
+                if any(t.get('role') in ('seat', 'table') and (t['put'].get('fills') == r['id']) for t in s.things): busy |= (np.abs(al) < w/2+.62) & (np.abs(ac) < d/2+.62)
+            for i, (k, why, wall, clear, keep) in enumerate(items):
+                p = PIECES[k]; w, d, h = p['size']; r = p.get('middle', [0, 0]); best = None; blocked = busy.copy()
+                for x, y, rr in keep: blocked |= np.hypot(X-x, Y-y) < rr
+                gy, gx = np.gradient(near)[1], np.gradient(near)[0]; D_ = nd.distance_transform_edt(~blocked)*C; cand = np.argwhere(D_ > min(w, d)/2+.02); g = np.random.default_rng([len(s.name), i, len(items)]); score = np.array([abs(near[a, b]-d/2-.10)*(3 if wall else .3)+.25*g.random() for a, b in cand]) if len(cand) else []
+                for j in np.argsort(score)[:400]:
+                    a, b = cand[j]; x, y = X[a, b], Y[a, b]; t = math.atan2(gy[a, b], gx[a, b])-math.pi/2+math.pi if near[a, b] < 1.2 else g.uniform(0, 6.28); t = round(t/(math.pi/8))*math.pi/8 if out or True else t; u, v = X-x, Y-y; c, q = math.cos(t), math.sin(t); foot = (np.abs(u*c+v*q) < w/2+.04) & (np.abs(-u*q+v*c) < d/2+.04)
+                    if foot.sum()*C*C < .8*w*d or (blocked & foot).any(): continue
+                    if out and np.ptp(floor[foot]) > .16: continue
+                    best = x, y, t, foot; break
+                if best is None: continue
+                x, y, t, foot = best; zz = lo[2] if not out else float(floor[foot].max())+.01; s.lay(f"{zone.lower()}f{getattr(s, 'tries', 0)}{n}", k, float(x), float(y), float(t), why, z=zz, slack=0.); n += 1; busy |= nd.binary_dilation(foot, iterations=1)
     def solids_out(s):
         S, cx, cy, z, _ = s.out; lo, hi = np.array(s.zones[0]['lo']), np.array(s.zones[0]['hi']); B = []
         for r in S.rows:
@@ -124,6 +162,16 @@ class Room:
         return B
     def solids(s): return s.solids_out() if hasattr(s, 'out') else [b for k, at, yaw, slot in s.models if not slot for b in boxed(MODELS[k][0], at, yaw)]
     def write(s, say=True):
+        s.filled(s.solids()); text = s.once()
+        for _ in range(3):          # a store that does not fit where it was asked for goes to the nearest free place instead, or is left out
+            bad = {q.split(':')[0] for q in text.split('\n') if any(w in q for w in ('the building is in it', 'no level floor', ' into ', 'stands in the way')) and '(no fault)' not in q} & {t['id'] for t in s.things if t['role'] == 'store'}
+            if not bad: break
+            gone = [t for t in s.things if t['id'] in bad]; s.things = [t for t in s.things if t['id'] not in bad]; ids = {t['put'].get('fills') for t in gone}; at = {r['id']: r['position'] for r in s.res}; s.res = [r for r in s.res if r['id'] not in ids]; s.tries = getattr(s, 'tries', 0)+1
+            for t in gone:
+                p = at.get(t['put'].get('fills'), [0, 0, 0]); zone = min(s.zones, key=lambda q: abs(q['lo'][2]-p[2])*9+max(0, q['lo'][0]-p[0], p[0]-q['hi'][0]))['zone']; s.fill(zone, [(t['piece'], t['why'])]) if s.tries < 3 else None
+            s.filled(s.solids()); text = s.once()
+        if say: print('==', s.name); print('\n'.join(q[:260] for q in text.split('\n')[:26]))
+    def once(s):
         o = getattr(s, 'out', None); f = DRAFT/('outdoors' if o else 'rooms')/s.name; f.mkdir(parents=True, exist_ok=True); B = [np.array([s.zones[0]['lo'], s.zones[0]['hi']])] if o else [np.array(MODELS[k][0].bounds())+at for k, at, _, _ in s.models]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0)
         refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=[round(float(v)*U, 1) for v in at], yaw=round(-yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
         L = fire.lights(s.fires); rec = dict(shell=s.name, slot=f'{s.scene}/{s.name}', title=s.title, turn=0, about=s.about, built=dict(by=s.by, holder=s.whose), gives=s.gives, operator=s.whose, arrival=s.arrival, doors=s.doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=s.zones, checks={}, routes={}, views=s.views, uses=[], serves=s.serves, reserves=s.res, spots=[], held=[], walls=[], windows=[], plants=s.plants, fires=s.fires, lights=s.lights, people=s.people, faults=[], refs=refs, **s.k)
@@ -133,14 +181,12 @@ class Room:
         with contextlib.redirect_stdout(out):
             try: check.main([str(f), '--plan', str(DRAFT/'maps'/f'plan-{s.name}.png')])
             except SystemExit as e: print(e)
-        if say: print('==', s.name); print('\n'.join(q[:260] for q in out.getvalue().rstrip().split('\n')[:26]))
+        return out.getvalue().rstrip()
 
 
-def sand_sheet(n=1024):
-    """Beach sand, 3 m: wind ripples that fork and die, broken shell, damp in the hollows. The library's painters give rock, mud plates or plaster, none of which lies loose."""
-    from sheets import field
-    f = lambda s, a, b, k=1., **q: field.noise(s, a, b, k, shape=(n, n), **q); y = (np.arange(n)/n)[:, None]; big, mid, fine = f(61, 2, 8, 1.4), f(62, 10, 60, 1.), f(63, 150, 500, .3); r = np.sin(math.tau*(y*22+.55*big+.12*mid)); fade = field.ease(f(64, 2, 9, 1.2), -.5, .9); shell = field.ease(f(65, 90, 320, .3), 2.5, 2.9)
-    h = .006*r*fade+.007*big+.002*mid+.0006*fine+.003*shell; C = np.array((.42, .36, .265), 'f4')*(1+.10*r*fade+.08*big+.07*mid+.09*fine)[..., None]; C = field.mix(C, np.array((.70, .66, .58), 'f4'), .8*shell); return (*field.develop(C.clip(0, 1).astype('f4'), h.astype('f4'), (.10+0*h).astype('f4'), 3., 'plaster', .8), 3.)
+def sand_sheet():
+    from sheets import sand
+    return sand.sand()
 
 
 def rock_sheet():
@@ -153,12 +199,18 @@ TILE['WtRock'] = 3.2; LOOKS['WtRock'] = dict(gloss=30, spec=.25, solid='stone', 
 def coast():
     from lite.cliff import Country
     return Country('WtRock', seed=21, beds=(1.2, 3.5), proud=.12, joints=(.8, 2.6), setback=.5, block=.18, stagger=.4, tilt=.14, crack=(.08, .35), seam=(.04, .06), wear=.06, lean=.07, foot=(.8, .7))
+def kept(f, *a, **k):
+    """A stone once cut is kept beside the sheets, since cutting one takes seconds."""
+    import copy, hashlib, pickle
+    n = DRAFT/'maps'/f"stone-{hashlib.sha1(repr((f.__name__, a, sorted(k.items()))).encode()).hexdigest()[:12]}.pkl"
+    if not n.exists(): n.parent.mkdir(parents=True, exist_ok=True); m = f(*a, **k); q = Mesh(); q.parts, q.boxes, q.hulls = m.parts, m.boxes, m.hulls; n.write_bytes(pickle.dumps(q))
+    return pickle.loads(n.read_bytes())
 def rock(seed, size, **k):
     from lite import cliff
-    return cliff.boulder(coast(), seed, size, **k)
+    return kept(cliff.boulder, coast(), seed, size, **k)
 def stack(seed, half, high, **k):
     from lite import cliff
-    return cliff.stand(coast(), seed, half, high, tris=k.pop('tris', 900), limit=k.pop('limit', 1400), **k)
+    return kept(cliff.stand, coast(), seed, half, high, tris=k.pop('tris', 900), limit=k.pop('limit', 1400), **k)
 
 
 def firepit(r=.55, seed=0):

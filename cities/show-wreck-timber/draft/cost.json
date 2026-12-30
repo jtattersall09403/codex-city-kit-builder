@@ -1,0 +1,2824 @@
+{
+"ARGWtAnchor": {
+"triangles": 360,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+69.7,
+0.0,
+18.6
+],
+"radius": 102.9
+},
+"ARGWtBackShelf": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-11.2,
+104.6
+],
+"radius": 99.3
+},
+"ARGWtBar": {
+"triangles": 962,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-24.9,
+36.1
+],
+"radius": 133.1
+},
+"ARGWtBeachWalk": {
+"triangles": 632,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+185.5,
+166.2,
+23.9
+],
+"radius": 177.7
+},
+"ARGWtBerth": {
+"triangles": 1096,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-32.1,
+67.2
+],
+"radius": 104.4
+},
+"ARGWtBerthAnchor": {
+"triangles": 360,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+108.5,
+0.0,
+24.6
+],
+"radius": 160.7
+},
+"ARGWtBerthBollard": {
+"triangles": 320,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.2,
+0.4,
+-7.0
+],
+"radius": 79.7
+},
+"ARGWtBerthBracket": {
+"triangles": 1064,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+-23.7,
+-20.7
+],
+"radius": 45.1
+},
+"ARGWtBerthCoil": {
+"triangles": 2148,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+1.9,
+-0.0,
+10.8
+],
+"radius": 72.2
+},
+"ARGWtBerthed": {
+"triangles": 2017,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.0,
+21.3
+],
+"radius": 235.3
+},
+"ARGWtBigBoat": {
+"triangles": 6320,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-2.1,
+1.0,
+268.2
+],
+"radius": 512.1,
+"big": true
+},
+"ARGWtBoatOnStocks": {
+"triangles": 1820,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+0.0,
+20.3
+],
+"radius": 176.1
+},
+"ARGWtBoatShed": {
+"triangles": 8036,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-2.1,
+0.5,
+159.1
+],
+"radius": 565.6,
+"big": true
+},
+"ARGWtBoatSlings": {
+"triangles": 1568,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+10.5,
+492.7,
+283.8
+],
+"radius": 574.0
+},
+"ARGWtBollard": {
+"triangles": 302,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+0.4,
+-8.8
+],
+"radius": 77.5
+},
+"ARGWtBoulder1": {
+"triangles": 316,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+0.4,
+-0.8,
+17.8
+],
+"radius": 56.0
+},
+"ARGWtBoulder2": {
+"triangles": 226,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-1.9,
+1.0,
+11.5
+],
+"radius": 40.9
+},
+"ARGWtBoulder3": {
+"triangles": 436,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-0.8,
+1.3,
+20.3
+],
+"radius": 72.1
+},
+"ARGWtBoulder4": {
+"triangles": 498,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+2.3,
+-1.9,
+23.8
+],
+"radius": 82.2
+},
+"ARGWtBoulder5": {
+"triangles": 346,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+0.9,
+3.0,
+17.7
+],
+"radius": 58.7
+},
+"ARGWtBoulder6": {
+"triangles": 376,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+3.0,
+-0.5,
+19.7
+],
+"radius": 63.9
+},
+"ARGWtBoulder7": {
+"triangles": 286,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+2.7,
+-0.7,
+12.6
+],
+"radius": 53.8
+},
+"ARGWtBoulder8": {
+"triangles": 650,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+5.3,
+-0.9,
+31.0
+],
+"radius": 114.3
+},
+"ARGWtBowForge": {
+"triangles": 10412,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtRock",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+954.7,
+0.0,
+340.0
+],
+"radius": 595.4,
+"big": true
+},
+"ARGWtBowRock": {
+"triangles": 3379,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+7.4,
+-1.5,
+145.0
+],
+"radius": 443.1
+},
+"ARGWtBracketLamp": {
+"triangles": 1064,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+-22.1,
+-15.8
+],
+"radius": 39.4
+},
+"ARGWtBunk": {
+"triangles": 1096,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-32.8,
+65.4
+],
+"radius": 103.5
+},
+"ARGWtBunk1": {
+"triangles": 672,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-32.8,
+32.9
+],
+"radius": 86.6
+},
+"ARGWtCabinLamp": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-34.0
+],
+"radius": 46.6
+},
+"ARGWtCabinRack": {
+"triangles": 280,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-9.1,
+83.6
+],
+"radius": 63.3
+},
+"ARGWtCabinShelf": {
+"triangles": 280,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-10.5,
+88.1
+],
+"radius": 74.2
+},
+"ARGWtCableIn": {
+"triangles": 3580,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+2.6,
+-0.0,
+20.7
+],
+"radius": 98.1
+},
+"ARGWtCableUp": {
+"triangles": 164,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+697.2,
+35.0,
+234.4
+],
+"radius": 122.7
+},
+"ARGWtCampAnchor": {
+"triangles": 360,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+65.4,
+0.0,
+18.0
+],
+"radius": 96.5
+},
+"ARGWtCampCoil": {
+"triangles": 1072,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+1.8,
+-0.0,
+7.4
+],
+"radius": 52.3
+},
+"ARGWtCampFire": {
+"triangles": 1549,
+"sheets": [
+"WreckTimber\\WtRock",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+2.8,
+0.0,
+5.2
+],
+"radius": 75.2
+},
+"ARGWtCampLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-54.2
+],
+"radius": 70.5
+},
+"ARGWtCampNet": {
+"triangles": 560,
+"sheets": [
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+-2.7,
+5.6,
+15.8
+],
+"radius": 106.5
+},
+"ARGWtCampShrine": {
+"triangles": 3580,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-0.0,
+0.3,
+45.5
+],
+"radius": 109.1
+},
+"ARGWtCampWalk": {
+"triangles": 5582,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+173.2,
+-998.7,
+-86.3
+],
+"radius": 916.9,
+"big": true
+},
+"ARGWtCapstan": {
+"triangles": 1208,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-193.8,
+45.8
+],
+"radius": 336.5
+},
+"ARGWtCapstanRope": {
+"triangles": 220,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+-483.8,
+603.3,
+151.4
+],
+"radius": 416.9
+},
+"ARGWtCaptainBunk": {
+"triangles": 672,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-38.0,
+34.3
+],
+"radius": 89.3
+},
+"ARGWtCaptainTable": {
+"triangles": 912,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.0,
+29.8
+],
+"radius": 86.3
+},
+"ARGWtCaskCounter": {
+"triangles": 766,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-17.9,
+36.1
+],
+"radius": 62.7
+},
+"ARGWtCaskIn": {
+"triangles": 750,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+0.0,
+147.0
+],
+"radius": 321.6,
+"big": true,
+"kind": "room"
+},
+"ARGWtCaskLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-51.0
+],
+"radius": 65.8
+},
+"ARGWtCaskShelf": {
+"triangles": 336,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-11.5,
+107.1
+],
+"radius": 69.7
+},
+"ARGWtCaskShop": {
+"triangles": 1784,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+3.3,
+0.0,
+147.0
+],
+"radius": 330.2
+},
+"ARGWtCaskStep": {
+"triangles": 112,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+16.8,
+0.4,
+-1.0
+],
+"radius": 60.5
+},
+"ARGWtCeilingTable": {
+"triangles": 1360,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+15.3,
+-23.2
+],
+"radius": 101.2
+},
+"ARGWtChains": {
+"triangles": 5864,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron"
+],
+"middle": [
+381.8,
+-310.4,
+202.6
+],
+"radius": 1367.2
+},
+"ARGWtCoil": {
+"triangles": 1072,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+2.0,
+-0.0,
+7.4
+],
+"radius": 57.0
+},
+"ARGWtCords": {
+"triangles": 1640,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+-0.0,
+-6.3,
+-27.0
+],
+"radius": 61.2
+},
+"ARGWtDoorAwning": {
+"triangles": 1590,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+-84.0,
+-0.1,
+79.2
+],
+"radius": 173.7
+},
+"ARGWtDunnage1": {
+"triangles": 92,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.0,
+356.7
+],
+"radius": 27.7
+},
+"ARGWtDunnage2": {
+"triangles": 116,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.1,
+368.7
+],
+"radius": 42.5
+},
+"ARGWtDunnage3": {
+"triangles": 116,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.1,
+95.6
+],
+"radius": 39.0
+},
+"ARGWtDunnage4": {
+"triangles": 116,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-0.1,
+59.8
+],
+"radius": 40.3
+},
+"ARGWtDunnage5": {
+"triangles": 92,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.5,
+114.8
+],
+"radius": 30.4
+},
+"ARGWtDunnage6": {
+"triangles": 104,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.5,
+89.7
+],
+"radius": 31.5
+},
+"ARGWtDunnage7": {
+"triangles": 140,
+"sheets": [
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-0.0,
+-22.3
+],
+"radius": 61.7
+},
+"ARGWtFallenMast": {
+"triangles": 1334,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+15.5,
+-444.5,
+0.0
+],
+"radius": 546.2
+},
+"ARGWtFenceCounter": {
+"triangles": 822,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-21.4,
+36.1
+],
+"radius": 84.8
+},
+"ARGWtFenceShelf": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-11.2,
+67.8
+],
+"radius": 95.7
+},
+"ARGWtFlotsam": {
+"triangles": 200,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+30.0,
+-23.3,
+24.6
+],
+"radius": 127.0
+},
+"ARGWtForecastle": {
+"triangles": 2729,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+1101.0,
+0.0,
+573.0
+],
+"radius": 570.6,
+"big": true
+},
+"ARGWtForgeLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-55.2
+],
+"radius": 70.5
+},
+"ARGWtGarlands": {
+"triangles": 1350,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+725.4,
+208.7,
+391.2
+],
+"radius": 455.8
+},
+"ARGWtGrooves": {
+"triangles": 528,
+"sheets": [
+"WreckTimber\\WtTar"
+],
+"middle": [
+265.9,
+-0.9,
+1.2
+],
+"radius": 276.3
+},
+"ARGWtHall1": {
+"triangles": 10587,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-345.6,
+0.0,
+251.1
+],
+"radius": 851.5,
+"big": true,
+"kind": "hall"
+},
+"ARGWtHall2": {
+"triangles": 6016,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-216.1,
+-2.8,
+230.1
+],
+"radius": 961.5,
+"big": true,
+"kind": "hall"
+},
+"ARGWtHall3": {
+"triangles": 4432,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-82.1,
+0.0,
+240.9
+],
+"radius": 917.5,
+"big": true,
+"kind": "hall"
+},
+"ARGWtHallCloths": {
+"triangles": 4988,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+184.4,
+-33.7,
+261.4
+],
+"radius": 627.0
+},
+"ARGWtHallCords": {
+"triangles": 2556,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-0.0,
+-6.5,
+-24.9
+],
+"radius": 75.9
+},
+"ARGWtHallLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-67.8
+],
+"radius": 84.7
+},
+"ARGWtHallLeaf": {
+"triangles": 478,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+37.6,
+-0.4,
+70.4
+],
+"radius": 80.6
+},
+"ARGWtHallPorch": {
+"triangles": 1760,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-59.5,
+-420.5,
+221.8
+],
+"radius": 276.6
+},
+"ARGWtHallStove": {
+"triangles": 456,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-24.5,
+150.2
+],
+"radius": 159.4
+},
+"ARGWtHammock": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail"
+],
+"middle": [
+101.5,
+0.0,
+-21.7
+],
+"radius": 107.4
+},
+"ARGWtHeron": {
+"triangles": 2592,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+37.5,
+-1.1,
+98.9
+],
+"radius": 187.8
+},
+"ARGWtHold1": {
+"triangles": 11119,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSand",
+"WreckTimber\\WtTar",
+"WreckTimber\\WtWeed"
+],
+"middle": [
+-285.3,
+26.5,
+182.2
+],
+"radius": 917.0,
+"big": true,
+"kind": "hall"
+},
+"ARGWtHold2": {
+"triangles": 7569,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtSand",
+"WreckTimber\\WtTar",
+"WreckTimber\\WtWeed"
+],
+"middle": [
+-254.2,
+26.5,
+221.8
+],
+"radius": 911.2,
+"big": true,
+"kind": "hall"
+},
+"ARGWtHold3": {
+"triangles": 4315,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+476.1,
+26.6,
+353.3
+],
+"radius": 535.7,
+"big": true,
+"kind": "hall"
+},
+"ARGWtHoldHatch": {
+"triangles": 268,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+43.4,
+40.6,
+3.7
+],
+"radius": 59.4
+},
+"ARGWtHulk": {
+"triangles": 10531,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.9,
+0.6,
+244.3
+],
+"radius": 754.2,
+"big": true
+},
+"ARGWtHulkBridge": {
+"triangles": 372,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+373.8,
+-1631.3,
+171.3
+],
+"radius": 121.1
+},
+"ARGWtHulkBunk": {
+"triangles": 1096,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-29.3,
+62.3
+],
+"radius": 97.9
+},
+"ARGWtHulkChain": {
+"triangles": 4420,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+402.5,
+-1232.4,
+-91.6
+],
+"radius": 1210.4
+},
+"ARGWtHulkCloth": {
+"triangles": 132,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtName",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+98.5,
+39.3,
+148.3
+],
+"radius": 351.8
+},
+"ARGWtHulkDeck": {
+"triangles": 3924,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-21.4,
+-12.5,
+421.8
+],
+"radius": 574.1,
+"big": true
+},
+"ARGWtHulkHammock": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail"
+],
+"middle": [
+87.5,
+0.0,
+-17.6
+],
+"radius": 93.2
+},
+"ARGWtHulkIn": {
+"triangles": 13859,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-87.4,
+0.0,
+168.5
+],
+"radius": 585.0,
+"big": true,
+"kind": "room"
+},
+"ARGWtHulkLamp": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-33.7
+],
+"radius": 46.3
+},
+"ARGWtHulkLanding": {
+"triangles": 964,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+316.9,
+-1678.8,
+-121.1
+],
+"radius": 286.7
+},
+"ARGWtHulkRack": {
+"triangles": 280,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-9.1,
+83.6
+],
+"radius": 60.4
+},
+"ARGWtHulkShelf": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-10.5,
+67.6
+],
+"radius": 82.9
+},
+"ARGWtHulkSteps": {
+"triangles": 308,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+65.1,
+-0.2,
+45.3
+],
+"radius": 111.9
+},
+"ARGWtHungLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-46.5
+],
+"radius": 62.6
+},
+"ARGWtJetty": {
+"triangles": 5630,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+230.8,
+-826.9,
+-91.6
+],
+"radius": 889.8,
+"big": true
+},
+"ARGWtKeelHouse": {
+"triangles": 13708,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-2.9,
+-44.1,
+176.0
+],
+"radius": 756.8,
+"big": true
+},
+"ARGWtKeelHouseIn": {
+"triangles": 11766,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+-14.4,
+-15.3,
+165.6
+],
+"radius": 665.0,
+"big": true,
+"kind": "room"
+},
+"ARGWtLandingLamp": {
+"triangles": 1176,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+18.4,
+0.0,
+81.3
+],
+"radius": 111.4
+},
+"ARGWtLeaf": {
+"triangles": 478,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+37.6,
+-0.4,
+70.4
+],
+"radius": 80.6
+},
+"ARGWtLocker": {
+"triangles": 224,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-17.4,
+16.0
+],
+"radius": 56.5
+},
+"ARGWtLoftLadder": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.1,
+28.4,
+116.5
+],
+"radius": 126.0
+},
+"ARGWtLoftLamp": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+-0.0,
+-31.4
+],
+"radius": 43.1
+},
+"ARGWtMendingNet": {
+"triangles": 772,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.1,
+-0.3,
+43.8
+],
+"radius": 171.9
+},
+"ARGWtNetHeap": {
+"triangles": 560,
+"sheets": [
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+2.9,
+-4.2,
+14.3
+],
+"radius": 96.5
+},
+"ARGWtNetMast1": {
+"triangles": 660,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+23.2,
+-13.5,
+242.8
+],
+"radius": 346.5
+},
+"ARGWtNetMast2": {
+"triangles": 728,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+-13.2,
+-27.3,
+284.7
+],
+"radius": 388.3
+},
+"ARGWtNetMast3": {
+"triangles": 480,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+9.7,
+10.1,
+216.1
+],
+"radius": 317.4
+},
+"ARGWtNetMast4": {
+"triangles": 728,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+16.5,
+22.6,
+292.0
+],
+"radius": 395.0
+},
+"ARGWtNetMast5": {
+"triangles": 660,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+-20.1,
+12.5,
+264.4
+],
+"radius": 366.9
+},
+"ARGWtNetTent": {
+"triangles": 2540,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+612.6,
+358.9
+],
+"radius": 1603.7,
+"big": true
+},
+"ARGWtPlankPile": {
+"triangles": 196,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.0,
+20.5
+],
+"radius": 176.1
+},
+"ARGWtPoop": {
+"triangles": 8247,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-795.4,
+0.0,
+630.6
+],
+"radius": 526.9,
+"big": true
+},
+"ARGWtPostLamp": {
+"triangles": 1176,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+18.4,
+0.0,
+81.3
+],
+"radius": 111.4
+},
+"ARGWtPrizeNames": {
+"triangles": 96,
+"sheets": [
+"WreckTimber\\WtName"
+],
+"middle": [
+119.7,
+-17.8,
+321.3
+],
+"radius": 664.8
+},
+"ARGWtQuayWoman": {
+"triangles": 2640,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+13.8,
+0.0,
+96.6
+],
+"radius": 164.9
+},
+"ARGWtRampHead": {
+"triangles": 464,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+581.7,
+336.8,
+546.6
+],
+"radius": 189.4
+},
+"ARGWtRibHouse": {
+"triangles": 8986,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-29.8,
+59.4
+],
+"radius": 505.0,
+"big": true
+},
+"ARGWtRig": {
+"triangles": 7212,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+236.6,
+0.0,
+1005.4
+],
+"radius": 1511.5,
+"big": true
+},
+"ARGWtRoofNet": {
+"triangles": 772,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-2.0,
+-11.3
+],
+"radius": 110.1
+},
+"ARGWtRunBoat": {
+"triangles": 1970,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.0,
+18.4
+],
+"radius": 212.6
+},
+"ARGWtScavengers": {
+"triangles": 3222,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+1121.9,
+200.3,
+389.8
+],
+"radius": 672.3,
+"big": true
+},
+"ARGWtSeaHammock": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail"
+],
+"middle": [
+94.5,
+0.0,
+-21.7
+],
+"radius": 100.8
+},
+"ARGWtShelf": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+-10.5,
+104.6
+],
+"radius": 78.7
+},
+"ARGWtShipAft": {
+"triangles": 9998,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-517.1,
+-3.9,
+257.1
+],
+"radius": 779.5,
+"big": true
+},
+"ARGWtShipDeck": {
+"triangles": 2545,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-0.8,
+-0.1,
+425.9
+],
+"radius": 1154.1,
+"big": true
+},
+"ARGWtShipFore": {
+"triangles": 4099,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+606.1,
+-1.1,
+280.4
+],
+"radius": 751.1,
+"big": true
+},
+"ARGWtShipStair": {
+"triangles": 728,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+239.4,
+-0.1,
+153.3
+],
+"radius": 311.3
+},
+"ARGWtShores": {
+"triangles": 2128,
+"sheets": [
+"WreckTimber\\WtTar"
+],
+"middle": [
+-70.0,
+0.0,
+127.9
+],
+"radius": 972.7
+},
+"ARGWtSkiff": {
+"triangles": 1948,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+0.0,
+22.9
+],
+"radius": 204.4
+},
+"ARGWtSkiffTurned": {
+"triangles": 1758,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+0.0,
+42.5
+],
+"radius": 148.5
+},
+"ARGWtSledgeBeams": {
+"triangles": 252,
+"sheets": [
+"WreckTimber\\WtTar"
+],
+"middle": [
+441.0,
+0.0,
+9.8
+],
+"radius": 705.9
+},
+"ARGWtSleepBoat": {
+"triangles": 5488,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.7,
+0.5,
+98.5
+],
+"radius": 376.5,
+"big": true
+},
+"ARGWtSlip": {
+"triangles": 1122,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+443.5,
+-0.7,
+37.8
+],
+"radius": 453.7
+},
+"ARGWtSmallBoat": {
+"triangles": 5560,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.7,
+0.5,
+103.8
+],
+"radius": 378.8,
+"big": true
+},
+"ARGWtSmokeFire": {
+"triangles": 1560,
+"sheets": [
+"WreckTimber\\WtRock",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+1.2,
+1.3,
+4.6
+],
+"radius": 65.6
+},
+"ARGWtSparLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-35.3
+],
+"radius": 51.7
+},
+"ARGWtStack1": {
+"triangles": 2339,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-14.0,
+-4.0,
+140.6
+],
+"radius": 334.6
+},
+"ARGWtStack2": {
+"triangles": 2340,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+5.2,
+10.8,
+118.0
+],
+"radius": 332.4
+},
+"ARGWtStack3": {
+"triangles": 2339,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-5.5,
+-21.5,
+142.0
+],
+"radius": 401.2
+},
+"ARGWtStack4": {
+"triangles": 2339,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+5.1,
+25.1,
+186.7
+],
+"radius": 430.3
+},
+"ARGWtStack5": {
+"triangles": 2339,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+3.5,
+1.2,
+116.1
+],
+"radius": 365.0
+},
+"ARGWtStack6": {
+"triangles": 2340,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+6.0,
+1.1,
+84.5
+],
+"radius": 249.7
+},
+"ARGWtStairHead": {
+"triangles": 1624,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+440.5,
+-337.4,
+215.8
+],
+"radius": 423.1
+},
+"ARGWtSternBunk": {
+"triangles": 1096,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-31.0,
+63.0
+],
+"radius": 98.9
+},
+"ARGWtSternDress": {
+"triangles": 1996,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-307.5,
+-4.1,
+157.2
+],
+"radius": 242.2
+},
+"ARGWtSternHammock": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail"
+],
+"middle": [
+84.0,
+0.0,
+-17.6
+],
+"radius": 89.0
+},
+"ARGWtSternHouse": {
+"triangles": 8658,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-273.0,
+0.0,
+240.3
+],
+"radius": 565.5,
+"big": true
+},
+"ARGWtSternIn": {
+"triangles": 5649,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-343.5,
+0.0,
+150.5
+],
+"radius": 375.3,
+"big": true,
+"kind": "room"
+},
+"ARGWtSternLamp": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-32.3
+],
+"radius": 45.0
+},
+"ARGWtSternLocker": {
+"triangles": 224,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-17.1,
+16.0
+],
+"radius": 109.7
+},
+"ARGWtSternSeat": {
+"triangles": 224,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-18.8,
+16.0
+],
+"radius": 123.7
+},
+"ARGWtSternShelf": {
+"triangles": 280,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-9.8,
+88.1
+],
+"radius": 62.0
+},
+"ARGWtSternSteps": {
+"triangles": 224,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+58.8,
+-0.2,
+25.0
+],
+"radius": 100.7
+},
+"ARGWtSternStove": {
+"triangles": 456,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-20.8,
+101.5
+],
+"radius": 111.3
+},
+"ARGWtStocks": {
+"triangles": 84,
+"sheets": [
+"WreckTimber\\WtSalt"
+],
+"middle": [
+0.0,
+0.0,
+21.0
+],
+"radius": 131.9
+},
+"ARGWtStoreBunk": {
+"triangles": 672,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-34.5,
+32.9
+],
+"radius": 87.3
+},
+"ARGWtStoreCounter": {
+"triangles": 878,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtName",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-22.8,
+36.1
+],
+"radius": 100.5
+},
+"ARGWtStoreDress": {
+"triangles": 950,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtName",
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+75.0,
+37.8,
+318.2
+],
+"radius": 334.0
+},
+"ARGWtStoreFront": {
+"triangles": 856,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtName",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+390.5,
+0.0,
+256.0
+],
+"radius": 150.0
+},
+"ARGWtStoreIn": {
+"triangles": 9409,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+84.0,
+0.0,
+256.2
+],
+"radius": 452.3,
+"big": true,
+"kind": "room"
+},
+"ARGWtStoreLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-91.6
+],
+"radius": 106.1
+},
+"ARGWtStoreLamp2": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-32.3
+],
+"radius": 45.0
+},
+"ARGWtStoreLeaf": {
+"triangles": 478,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+37.6,
+-0.4,
+70.4
+],
+"radius": 80.6
+},
+"ARGWtStoreLength": {
+"triangles": 10065,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+84.0,
+-0.3,
+543.3
+],
+"radius": 705.1,
+"big": true
+},
+"ARGWtStoreLocker": {
+"triangles": 224,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-17.4,
+16.0
+],
+"radius": 59.7
+},
+"ARGWtStorePoles": {
+"triangles": 496,
+"sheets": [
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-7.4,
+92.8
+],
+"radius": 64.9
+},
+"ARGWtStoreRack": {
+"triangles": 308,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-9.1,
+83.6
+],
+"radius": 69.2
+},
+"ARGWtStoreShelf": {
+"triangles": 420,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-11.9,
+66.4
+],
+"radius": 94.6
+},
+"ARGWtStoreSteps": {
+"triangles": 168,
+"sheets": [
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+37.8,
+-0.3,
+14.9
+],
+"radius": 89.1
+},
+"ARGWtStove": {
+"triangles": 456,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+-24.5,
+133.0
+],
+"radius": 143.4
+},
+"ARGWtStreetAnchor": {
+"triangles": 360,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+99.9,
+0.0,
+23.3
+],
+"radius": 147.9
+},
+"ARGWtStreetCapstan": {
+"triangles": 1080,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.0,
+0.0,
+45.8
+],
+"radius": 174.4
+},
+"ARGWtStreetCoil": {
+"triangles": 1608,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+2.2,
+-0.0,
+10.8
+],
+"radius": 62.1
+},
+"ARGWtStreetLamp": {
+"triangles": 1064,
+"sheets": [
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+-23.7,
+-20.7
+],
+"radius": 45.1
+},
+"ARGWtStreetNet": {
+"triangles": 868,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtNet",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+0.3,
+0.1,
+57.8
+],
+"radius": 204.1
+},
+"ARGWtWalk1": {
+"triangles": 14054,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-409.4,
+207.1,
+46.5
+],
+"radius": 1568.9,
+"big": true
+},
+"ARGWtWalk2": {
+"triangles": 5532,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+1230.7,
+124.7,
+57.0
+],
+"radius": 748.2,
+"big": true
+},
+"ARGWtWreckAft": {
+"triangles": 10916,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-142.2,
+29.8,
+134.4
+],
+"radius": 1192.7,
+"big": true
+},
+"ARGWtWreckAnchor": {
+"triangles": 360,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtTar"
+],
+"middle": [
+112.9,
+0.0,
+25.3
+],
+"radius": 167.1
+},
+"ARGWtWreckBunk": {
+"triangles": 672,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSail",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-6.6,
+-26.2,
+32.4
+],
+"radius": 91.9
+},
+"ARGWtWreckCoil": {
+"triangles": 1072,
+"sheets": [
+"WreckTimber\\WtFibre"
+],
+"middle": [
+2.2,
+-0.0,
+7.4
+],
+"radius": 61.6
+},
+"ARGWtWreckCords": {
+"triangles": 1292,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-0.0,
+-6.5,
+-30.5
+],
+"radius": 54.6
+},
+"ARGWtWreckDecks": {
+"triangles": 8076,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtSalt",
+"WreckTimber\\WtTar"
+],
+"middle": [
+36.5,
+42.6,
+506.4
+],
+"radius": 1417.6,
+"big": true
+},
+"ARGWtWreckFire": {
+"triangles": 1560,
+"sheets": [
+"WreckTimber\\WtRock",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+1.4,
+-1.2,
+4.8
+],
+"radius": 69.6
+},
+"ARGWtWreckFore": {
+"triangles": 5988,
+"sheets": [
+"WreckTimber\\WtTar"
+],
+"middle": [
+36.8,
+26.7,
+290.8
+],
+"radius": 1202.5,
+"big": true
+},
+"ARGWtWreckHammock": {
+"triangles": 364,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtSail"
+],
+"middle": [
+80.5,
+10.5,
+-13.7
+],
+"radius": 90.1
+},
+"ARGWtWreckLamp": {
+"triangles": 960,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron"
+],
+"middle": [
+0.0,
+0.0,
+-42.3
+],
+"radius": 57.9
+},
+"ARGWtWreckLid": {
+"triangles": 268,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+43.0,
+40.6,
+6.9
+],
+"radius": 61.3
+},
+"ARGWtWreckPost": {
+"triangles": 1176,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtGlass",
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+18.4,
+0.0,
+67.3
+],
+"radius": 98.2
+},
+"ARGWtWreckRigging": {
+"triangles": 196,
+"sheets": [
+"WreckTimber\\WtFibre",
+"WreckTimber\\WtWeed"
+],
+"middle": [
+-211.6,
+411.1,
+663.9
+],
+"radius": 1062.6
+},
+"ARGWtWreckRock0": {
+"triangles": 653,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+3.5,
+-3.5,
+30.6
+],
+"radius": 109.4
+},
+"ARGWtWreckRock1": {
+"triangles": 842,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-2.6,
+-8.1,
+38.3
+],
+"radius": 134.1
+},
+"ARGWtWreckRock2": {
+"triangles": 592,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-4.2,
+-1.4,
+24.2
+],
+"radius": 102.2
+},
+"ARGWtWreckRock3": {
+"triangles": 406,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-0.5,
+1.9,
+17.7
+],
+"radius": 73.1
+},
+"ARGWtWreckRock4": {
+"triangles": 498,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+2.1,
+3.4,
+20.3
+],
+"radius": 85.2
+},
+"ARGWtWreckRock5": {
+"triangles": 716,
+"sheets": [
+"WreckTimber\\WtRock"
+],
+"middle": [
+-4.8,
+-2.0,
+33.9
+],
+"radius": 124.1
+},
+"ARGWtWreckTable": {
+"triangles": 912,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtOak",
+"WreckTimber\\WtTar"
+],
+"middle": [
+-8.6,
+5.3,
+30.2
+],
+"radius": 70.7
+}
+}

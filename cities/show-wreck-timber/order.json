@@ -1,0 +1,62 @@
+[
+ {
+  "space": "KeelHouse",
+  "made_by": "keel_beach.py:rooms",
+  "for": "a boat family sleeps, eats and mends under a turned hull"
+ },
+ {
+  "space": "CaskShop",
+  "made_by": "keel_beach.py:rooms",
+  "for": "the trader sells lamps, salt and what divers bring"
+ },
+ {
+  "space": "KeelYard",
+  "made_by": "keel_beach.py:scene",
+  "for": "the family cleans and dries its catch"
+ },
+ {
+  "space": "ShipHall",
+  "made_by": "berth.py:rooms",
+  "for": "the bar, the berths, the fence and the captain of the port"
+ },
+ {
+  "space": "RibYard",
+  "made_by": "berth.py:scene",
+  "for": "crews drink in the open under old sails"
+ },
+ {
+  "space": "HulkHold",
+  "made_by": "hung_boats.py:rooms",
+  "for": "the smugglers sleep here and hold a captive"
+ },
+ {
+  "space": "BoatCamp",
+  "made_by": "hung_boats.py:scene",
+  "for": "the smugglers eat and count under a hung boat"
+ },
+ {
+  "space": "SawnStore",
+  "made_by": "sawn_street.py:rooms",
+  "for": "the salvager sells arms and gear off wrecks"
+ },
+ {
+  "space": "SternHouse",
+  "made_by": "sawn_street.py:rooms",
+  "for": "an old net-maker and her niece"
+ },
+ {
+  "space": "SawnYard",
+  "made_by": "sawn_street.py:scene",
+  "for": "carters load here and the smith sharpens"
+ },
+ {
+  "space": "BrokenHold",
+  "made_by": "broken_ship.py:rooms",
+  "for": "a climb from the drowned stern to the captain's strongbox"
+ },
+ {
+  "space": "WreckCamp",
+  "made_by": "broken_ship.py:scene",
+  "for": "two crews of scavengers"
+ }
+]

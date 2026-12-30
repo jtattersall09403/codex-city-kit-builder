@@ -1,0 +1,602 @@
+[
+ {
+  "id": "keel-beach/plant-0",
+  "kind": "tallpalm",
+  "at": [
+   -1960.0,
+   1680.0,
+   93.4
+  ],
+  "tall": 11
+ },
+ {
+  "id": "keel-beach/plant-1",
+  "kind": "tallpalm",
+  "at": [
+   -350.0,
+   1890.0,
+   88.5
+  ],
+  "tall": 13
+ },
+ {
+  "id": "keel-beach/plant-2",
+  "kind": "tallpalm",
+  "at": [
+   1470.0,
+   1750.0,
+   122.4
+  ],
+  "tall": 10
+ },
+ {
+  "id": "keel-beach/plant-3",
+  "kind": "palm",
+  "at": [
+   -910.0,
+   1470.0,
+   97.8
+  ],
+  "tall": 2.2
+ },
+ {
+  "id": "keel-beach/plant-4",
+  "kind": "palm",
+  "at": [
+   980.0,
+   1470.0,
+   101.4
+  ],
+  "tall": 2.4
+ },
+ {
+  "id": "keel-beach/plant-5",
+  "kind": "leafy",
+  "at": [
+   420.0,
+   1680.0,
+   104.5
+  ],
+  "tall": 1.6
+ },
+ {
+  "id": "keel-beach/plant-6",
+  "kind": "leafy",
+  "at": [
+   -1540.0,
+   1330.0,
+   90.7
+  ],
+  "tall": 1.4
+ },
+ {
+  "id": "keel-beach/plant-7",
+  "kind": "fern",
+  "at": [
+   1680.0,
+   980.0,
+   86.4
+  ],
+  "tall": 1.0
+ },
+ {
+  "id": "keel-beach/plant-8",
+  "kind": "tallpalm",
+  "at": [
+   2240.0,
+   1260.0,
+   105.0
+  ],
+  "tall": 12
+ },
+ {
+  "id": "keel-beach/plant-9",
+  "kind": "shrub",
+  "at": [
+   1890.0,
+   1470.0,
+   117.8
+  ],
+  "tall": 1.7
+ },
+ {
+  "id": "keel-beach/plant-10",
+  "kind": "shrub",
+  "at": [
+   -2170.0,
+   1050.0,
+   76.9
+  ],
+  "tall": 1.9
+ },
+ {
+  "id": "keel-beach/plant-11",
+  "kind": "fern",
+  "at": [
+   -630.0,
+   1610.0,
+   89.0
+  ],
+  "tall": 1.1
+ },
+ {
+  "id": "keel-beach/plant-12",
+  "kind": "banana",
+  "at": [
+   945.0,
+   1890.0,
+   129.3
+  ],
+  "tall": 5.5
+ },
+ {
+  "id": "freebooters-berth/plant-0",
+  "kind": "tallpalm",
+  "at": [
+   11620.0,
+   1680.0,
+   86.4
+  ],
+  "tall": 12
+ },
+ {
+  "id": "freebooters-berth/plant-1",
+  "kind": "tree",
+  "at": [
+   14000.0,
+   1890.0,
+   90.5
+  ],
+  "tall": 9
+ },
+ {
+  "id": "freebooters-berth/plant-2",
+  "kind": "tallpalm",
+  "at": [
+   14490.0,
+   1330.0,
+   59.6
+  ],
+  "tall": 14
+ },
+ {
+  "id": "freebooters-berth/plant-3",
+  "kind": "banana",
+  "at": [
+   12320.0,
+   1890.0,
+   96.1
+  ],
+  "tall": 6
+ },
+ {
+  "id": "freebooters-berth/plant-4",
+  "kind": "palm",
+  "at": [
+   10990.0,
+   1330.0,
+   56.0
+  ],
+  "tall": 2.4
+ },
+ {
+  "id": "freebooters-berth/plant-5",
+  "kind": "leafy",
+  "at": [
+   13615.0,
+   1120.0,
+   94.5
+  ],
+  "tall": 1.8
+ },
+ {
+  "id": "freebooters-berth/plant-6",
+  "kind": "shrub",
+  "at": [
+   11970.0,
+   1190.0,
+   81.2
+  ],
+  "tall": 1.6
+ },
+ {
+  "id": "freebooters-berth/plant-7",
+  "kind": "fern",
+  "at": [
+   12530.0,
+   868.0,
+   93.3
+  ],
+  "tall": 1.0
+ },
+ {
+  "id": "freebooters-berth/plant-8",
+  "kind": "tree",
+  "at": [
+   10570.0,
+   1680.0,
+   81.5
+  ],
+  "tall": 10
+ },
+ {
+  "id": "freebooters-berth/plant-9",
+  "kind": "fern",
+  "at": [
+   13580.0,
+   840.0,
+   87.1
+  ],
+  "tall": 1.1
+ },
+ {
+  "id": "freebooters-berth/plant-10",
+  "kind": "leafy",
+  "at": [
+   11410.0,
+   1330.0,
+   75.6
+  ],
+  "tall": 1.5
+ },
+ {
+  "id": "freebooters-berth/plant-11",
+  "kind": "tallpalm",
+  "at": [
+   13230.0,
+   2170.0,
+   109.3
+  ],
+  "tall": 13
+ },
+ {
+  "id": "hung-boats/plant-0",
+  "kind": "fern",
+  "at": [
+   24850.0,
+   882.0,
+   66.5
+  ],
+  "tall": 1.0
+ },
+ {
+  "id": "hung-boats/plant-1",
+  "kind": "leafy",
+  "at": [
+   25648.0,
+   896.0,
+   67.5
+  ],
+  "tall": 1.7
+ },
+ {
+  "id": "hung-boats/plant-2",
+  "kind": "tree",
+  "at": [
+   24220.0,
+   1610.0,
+   126.5
+  ],
+  "tall": 10
+ },
+ {
+  "id": "hung-boats/plant-3",
+  "kind": "tallpalm",
+  "at": [
+   25760.0,
+   1680.0,
+   116.4
+  ],
+  "tall": 13
+ },
+ {
+  "id": "hung-boats/plant-4",
+  "kind": "tallpalm",
+  "at": [
+   26530.0,
+   1400.0,
+   102.0
+  ],
+  "tall": 11
+ },
+ {
+  "id": "hung-boats/plant-5",
+  "kind": "shrub",
+  "at": [
+   26348.0,
+   1162.0,
+   81.0
+  ],
+  "tall": 1.8
+ },
+ {
+  "id": "hung-boats/plant-6",
+  "kind": "fern",
+  "at": [
+   24458.0,
+   1330.0,
+   116.8
+  ],
+  "tall": 1.1
+ },
+ {
+  "id": "hung-boats/plant-7",
+  "kind": "banana",
+  "at": [
+   24990.0,
+   1750.0,
+   137.5
+  ],
+  "tall": 6
+ },
+ {
+  "id": "hung-boats/plant-8",
+  "kind": "tree",
+  "at": [
+   27090.0,
+   1680.0,
+   118.7
+  ],
+  "tall": 9
+ },
+ {
+  "id": "hung-boats/plant-9",
+  "kind": "palm",
+  "at": [
+   23660.0,
+   1260.0,
+   111.2
+  ],
+  "tall": 2.4
+ },
+ {
+  "id": "sawn-street/plant-0",
+  "kind": "tree",
+  "at": [
+   37240.0,
+   -560.0,
+   112.0
+  ],
+  "tall": 11
+ },
+ {
+  "id": "sawn-street/plant-1",
+  "kind": "tree",
+  "at": [
+   39200.0,
+   560.0,
+   112.0
+  ],
+  "tall": 12
+ },
+ {
+  "id": "sawn-street/plant-2",
+  "kind": "tree",
+  "at": [
+   38430.0,
+   910.0,
+   112.0
+  ],
+  "tall": 10
+ },
+ {
+  "id": "sawn-street/plant-3",
+  "kind": "tree",
+  "at": [
+   36400.0,
+   0.0,
+   112.0
+  ],
+  "tall": 12.5
+ },
+ {
+  "id": "sawn-street/plant-4",
+  "kind": "tree",
+  "at": [
+   36540.0,
+   1190.0,
+   116.8
+  ],
+  "tall": 11
+ },
+ {
+  "id": "sawn-street/plant-5",
+  "kind": "tree",
+  "at": [
+   39480.0,
+   -490.0,
+   112.0
+  ],
+  "tall": 10
+ },
+ {
+  "id": "sawn-street/plant-6",
+  "kind": "banana",
+  "at": [
+   38010.0,
+   770.0,
+   112.0
+  ],
+  "tall": 6
+ },
+ {
+  "id": "sawn-street/plant-7",
+  "kind": "fern",
+  "at": [
+   38290.0,
+   455.0,
+   112.0
+  ],
+  "tall": 1.1
+ },
+ {
+  "id": "sawn-street/plant-8",
+  "kind": "fern",
+  "at": [
+   37520.0,
+   -343.0,
+   112.0
+  ],
+  "tall": 1.0
+ },
+ {
+  "id": "sawn-street/plant-9",
+  "kind": "leafy",
+  "at": [
+   39060.0,
+   252.0,
+   112.0
+  ],
+  "tall": 1.9
+ },
+ {
+  "id": "sawn-street/plant-10",
+  "kind": "leafy",
+  "at": [
+   37310.0,
+   168.0,
+   112.0
+  ],
+  "tall": 1.6
+ },
+ {
+  "id": "sawn-street/plant-11",
+  "kind": "shrub",
+  "at": [
+   38710.0,
+   -455.0,
+   112.0
+  ],
+  "tall": 1.8
+ },
+ {
+  "id": "sawn-street/plant-12",
+  "kind": "tree",
+  "at": [
+   37940.0,
+   1470.0,
+   112.0
+  ],
+  "tall": 12
+ },
+ {
+  "id": "sawn-street/plant-13",
+  "kind": "tree",
+  "at": [
+   38570.0,
+   -980.0,
+   112.0
+  ],
+  "tall": 11
+ },
+ {
+  "id": "sawn-street/plant-14",
+  "kind": "fern",
+  "at": [
+   36785.0,
+   910.0,
+   112.0
+  ],
+  "tall": 1.2
+ },
+ {
+  "id": "sawn-street/plant-15",
+  "kind": "palm",
+  "at": [
+   37660.0,
+   602.0,
+   112.0
+  ],
+  "tall": 2.2
+ },
+ {
+  "id": "sawn-street/plant-16",
+  "kind": "tree",
+  "at": [
+   37100.0,
+   1750.0,
+   127.9
+  ],
+  "tall": 12
+ },
+ {
+  "id": "broken-ship/plant-0",
+  "kind": "tallpalm",
+  "at": [
+   50820.0,
+   1890.0,
+   125.9
+  ],
+  "tall": 13
+ },
+ {
+  "id": "broken-ship/plant-1",
+  "kind": "tallpalm",
+  "at": [
+   49560.0,
+   1750.0,
+   102.5
+  ],
+  "tall": 11
+ },
+ {
+  "id": "broken-ship/plant-2",
+  "kind": "tree",
+  "at": [
+   51940.0,
+   1750.0,
+   115.0
+  ],
+  "tall": 10
+ },
+ {
+  "id": "broken-ship/plant-3",
+  "kind": "fern",
+  "at": [
+   51380.0,
+   1400.0,
+   92.1
+  ],
+  "tall": 1.1
+ },
+ {
+  "id": "broken-ship/plant-4",
+  "kind": "leafy",
+  "at": [
+   50680.0,
+   1470.0,
+   107.2
+  ],
+  "tall": 1.8
+ },
+ {
+  "id": "broken-ship/plant-5",
+  "kind": "shrub",
+  "at": [
+   49980.0,
+   1470.0,
+   98.0
+  ],
+  "tall": 1.7
+ },
+ {
+  "id": "broken-ship/plant-6",
+  "kind": "tallpalm",
+  "at": [
+   52430.0,
+   1190.0,
+   83.3
+  ],
+  "tall": 12
+ },
+ {
+  "id": "broken-ship/plant-7",
+  "kind": "palm",
+  "at": [
+   49000.0,
+   1400.0,
+   79.9
+  ],
+  "tall": 2.3
+ }
+]

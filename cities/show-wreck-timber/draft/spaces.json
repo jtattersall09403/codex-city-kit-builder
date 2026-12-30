@@ -1,0 +1,384 @@
+{
+ "spaces": [
+  {
+   "id": "KeelYard",
+   "name": "The beach before the house",
+   "use": "yard",
+   "for": "where the catch is cleaned, dried and argued over",
+   "holder": "the boat family",
+   "outline": [
+    [
+     -805.0,
+     -35.0
+    ],
+    [
+     805.0,
+     -35.0
+    ],
+    [
+     805.0,
+     392.0
+    ],
+    [
+     -805.0,
+     392.0
+    ]
+   ],
+   "ground": 73.5,
+   "ways_in": [
+    {
+     "at": [
+      210.0,
+      14.0,
+      73.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       210.0,
+       14.0,
+       73.5
+      ],
+      [
+       0.0,
+       178.5,
+       73.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      210.0,
+      14.0,
+      192.5
+     ],
+     "target": [
+      0.0,
+      178.5,
+      73.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RibYard",
+   "name": "The rib house",
+   "use": "yard",
+   "for": "a roof of old sails over two tables, open on the side that looks at the ship",
+   "holder": "the crews in port",
+   "outline": [
+    [
+     12614.0,
+     994.0
+    ],
+    [
+     13426.0,
+     994.0
+    ],
+    [
+     13426.0,
+     1610.0
+    ],
+    [
+     12614.0,
+     1610.0
+    ]
+   ],
+   "ground": 94.5,
+   "ways_in": [
+    {
+     "at": [
+      13034.0,
+      1022.0,
+      94.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       13034.0,
+       1022.0,
+       94.5
+      ],
+      [
+       13020.0,
+       1302.0,
+       94.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      13034.0,
+      1022.0,
+      213.5
+     ],
+     "target": [
+      13020.0,
+      1302.0,
+      94.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BoatCamp",
+   "name": "Under the largest boat",
+   "use": "camp",
+   "for": "seven people eat, sleep and count under one hull",
+   "holder": "the smugglers",
+   "outline": [
+    [
+     24878.0,
+     154.0
+    ],
+    [
+     25564.0,
+     154.0
+    ],
+    [
+     25564.0,
+     672.0
+    ],
+    [
+     24878.0,
+     672.0
+    ]
+   ],
+   "ground": 66.5,
+   "ways_in": [
+    {
+     "at": [
+      25508.0,
+      189.0,
+      66.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       25508.0,
+       189.0,
+       66.5
+      ],
+      [
+       25221.0,
+       413.0,
+       66.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      25508.0,
+      189.0,
+      185.5
+     ],
+     "target": [
+      25221.0,
+      413.0,
+      66.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SawnYard",
+   "name": "The street between the cuts",
+   "use": "street",
+   "for": "carters drive through the gap; what came off wrecks is stacked for whoever wants it",
+   "holder": "the wreck-cutters",
+   "outline": [
+    [
+     38094.0,
+     -665.0
+    ],
+    [
+     38514.0,
+     -665.0
+    ],
+    [
+     38514.0,
+     455.0
+    ],
+    [
+     38094.0,
+     455.0
+    ]
+   ],
+   "ground": 112.0,
+   "ways_in": [
+    {
+     "at": [
+      38318.0,
+      -630.0,
+      112.0
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       38318.0,
+       -630.0,
+       112.0
+      ],
+      [
+       38304.0,
+       -105.0,
+       112.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      38318.0,
+      -630.0,
+      231.0
+     ],
+     "target": [
+      38304.0,
+      -105.0,
+      112.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WreckCamp",
+   "name": "The scavengers' camp",
+   "use": "camp",
+   "for": "a fire, two bedrolls and what they have cut out of her so far",
+   "holder": "scavengers from two camps",
+   "outline": [
+    [
+     51555.0,
+     -392.0
+    ],
+    [
+     52150.0,
+     -392.0
+    ],
+    [
+     52150.0,
+     70.0
+    ],
+    [
+     51555.0,
+     70.0
+    ]
+   ],
+   "ground": 70.0,
+   "ways_in": [
+    {
+     "at": [
+      52080.0,
+      -14.0,
+      70.0
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       52080.0,
+       -14.0,
+       70.0
+      ],
+      [
+       51852.5,
+       -161.0,
+       70.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      52080.0,
+      -14.0,
+      189.0
+     ],
+     "target": [
+      51852.5,
+      -161.0,
+      70.0
+     ]
+    }
+   ]
+  }
+ ]
+}

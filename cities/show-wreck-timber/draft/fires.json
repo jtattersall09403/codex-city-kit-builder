@@ -1,0 +1,349 @@
+[
+ {
+  "id": "keel-beach/house-flue",
+  "kind": "smoke",
+  "at": [
+   -42.0,
+   721.0,
+   453.6
+  ],
+  "light": false,
+  "fixture": "ARGWtKeelHouse"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   1183.5,
+   397.6,
+   217.1
+  ],
+  "light": true,
+  "id": "keel-beach/cask-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   102.9,
+   355.2,
+   187.7
+  ],
+  "light": true,
+  "id": "keel-beach/house-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   11454.6,
+   -155.1,
+   754.1
+  ],
+  "light": true,
+  "id": "freebooters-berth/ship-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   11448.0,
+   0.0,
+   805.8
+  ],
+  "light": true,
+  "id": "freebooters-berth/ship-lamp-2",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   11454.6,
+   155.1,
+   754.1
+  ],
+  "light": true,
+  "id": "freebooters-berth/ship-lamp-3",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   12810.0,
+   0.0,
+   1581.0
+  ],
+  "light": true,
+  "id": "freebooters-berth/ship-lamp-4",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   12565.0,
+   -291.9,
+   211.3
+  ],
+  "light": true,
+  "id": "freebooters-berth/door-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   11392.3,
+   -536.4,
+   224.1
+  ],
+  "light": true,
+  "id": "freebooters-berth/post-0-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   13034.0,
+   -530.6,
+   224.1
+  ],
+  "light": true,
+  "id": "freebooters-berth/post-1-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   13632.7,
+   -445.2,
+   224.1
+  ],
+  "light": true,
+  "id": "freebooters-berth/post-2-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   11173.4,
+   350.0,
+   139.4
+  ],
+  "light": true,
+  "id": "freebooters-berth/post-3-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   14012.6,
+   316.2,
+   148.1
+  ],
+  "light": true,
+  "id": "freebooters-berth/post-4-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   12853.2,
+   1350.1,
+   288.8
+  ],
+  "light": true,
+  "id": "freebooters-berth/rib-0-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   13103.4,
+   1319.9,
+   288.8
+  ],
+  "light": true,
+  "id": "freebooters-berth/rib-1-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   25241.5,
+   483.3,
+   356.4
+  ],
+  "light": true,
+  "id": "hung-boats/boat-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   25022.6,
+   532.8,
+   356.4
+  ],
+  "light": true,
+  "id": "hung-boats/boat-lamp-2-1",
+  "fixture": "built in"
+ },
+ {
+  "id": "hung-boats/cook-fire",
+  "kind": "hearth",
+  "at": [
+   25291.0,
+   280.0,
+   77.7
+  ],
+  "light": true,
+  "fixture": "built in",
+  "width": 0.95,
+  "own_logs": true
+ },
+ {
+  "id": "hung-boats/smoke-fire",
+  "kind": "cook",
+  "at": [
+   26068.0,
+   651.0,
+   86.8
+  ],
+  "light": true,
+  "fixture": "built in",
+  "width": 0.8
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   26294.6,
+   -1690.4,
+   349.8
+  ],
+  "light": true,
+  "id": "hung-boats/hulk-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   26068.1,
+   -1696.3,
+   367.5
+  ],
+  "light": true,
+  "id": "hung-boats/spar-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   25727.1,
+   -1827.2,
+   190.5
+  ],
+  "light": true,
+  "id": "hung-boats/landing-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   25227.3,
+   -232.1,
+   183.6
+  ],
+  "light": true,
+  "id": "hung-boats/beach-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   38171.0,
+   70.0,
+   274.3
+  ],
+  "light": true,
+  "id": "sawn-street/store-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "id": "sawn-street/forge",
+  "kind": "forge",
+  "at": [
+   38699.5,
+   0.0,
+   187.6
+  ],
+  "light": true,
+  "fixture": "built in",
+  "width": 0.8
+ },
+ {
+  "id": "sawn-street/forge-smoke",
+  "kind": "smoke",
+  "at": [
+   38794.0,
+   0.0,
+   647.5
+  ],
+  "light": false,
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   38584.0,
+   -112.0,
+   395.5
+  ],
+  "light": true,
+  "id": "sawn-street/forge-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   36425.0,
+   270.5,
+   590.6
+  ],
+  "light": true,
+  "id": "sawn-street/stern-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   36983.1,
+   431.5,
+   291.1
+  ],
+  "light": true,
+  "id": "sawn-street/stern-door-1",
+  "fixture": "built in"
+ },
+ {
+  "kind": "lantern",
+  "at": [
+   52149.1,
+   39.4,
+   166.0
+  ],
+  "light": true,
+  "id": "broken-ship/ramp-lamp-1",
+  "fixture": "built in"
+ },
+ {
+  "id": "broken-ship/camp",
+  "kind": "hearth",
+  "at": [
+   51800.0,
+   -154.0,
+   81.2
+  ],
+  "light": true,
+  "fixture": "built in",
+  "width": 0.85,
+  "own_logs": true
+ }
+]

@@ -72,8 +72,15 @@ def files(city, ref=None):
     """{path: text} of a city's Python."""
     d = f'cities/{city}'
     if ref:
-        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
-    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
+        kits = [f'kits/{k}' for k in made_from(json.loads(git('show', f'{ref}:{d}/scenes.json') or '{}'))]
+        return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d, *kits).splitlines() if f.endswith('.py')}
+    kits = [ROOT / 'kits' / k for k in made_from(json.loads((ROOT / d / 'scenes.json').read_text()) if (ROOT / d / 'scenes.json').is_file() else {})]
+    return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for r in (ROOT / d, *kits) for p in sorted(r.rglob('*.py'))}
+
+
+def made_from(scenes):
+    """The kits a show is made from, as its scenes.json says in `kits`: their code answers for its sheets as its own does."""
+    return scenes.get('kits', []) if isinstance(scenes, dict) else []
 
 
 def painters(texts):

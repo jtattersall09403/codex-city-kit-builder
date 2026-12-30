@@ -1,0 +1,191 @@
+[
+ {
+  "id": "keel-beach/house",
+  "slot": "keel-beach/house",
+  "building": "keel-beach",
+  "room": "KeelHouse",
+  "kind": "entry",
+  "key": "ARGWtLeaf",
+  "pos": [
+   129.5,
+   383.2,
+   73.5
+  ],
+  "turn": -0.0,
+  "middle": [
+   168.0,
+   383.2,
+   73.5
+  ],
+  "arrival": [
+   168.0,
+   292.2,
+   73.5
+  ],
+  "facing": -3.1416,
+  "what": "the house's door, cut in her side",
+  "partner": "keel-beach/house/in"
+ },
+ {
+  "id": "keel-beach/cask",
+  "slot": "keel-beach/cask",
+  "building": "keel-beach",
+  "room": "CaskShop",
+  "kind": "entry",
+  "key": "ARGWtLeaf",
+  "pos": [
+   1096.8,
+   477.3,
+   98.7
+  ],
+  "turn": 0.429204,
+  "middle": [
+   1131.8,
+   461.3,
+   98.7
+  ],
+  "arrival": [
+   1093.9,
+   378.6,
+   98.7
+  ],
+  "facing": -2.7124,
+  "what": "the shop's door in the head of the cask",
+  "partner": "keel-beach/cask/in"
+ },
+ {
+  "id": "berth/hall",
+  "slot": "berth/hall",
+  "building": "freebooters-berth",
+  "room": "ShipHall",
+  "kind": "entry",
+  "key": "ARGWtHallLeaf",
+  "pos": [
+   12586.0,
+   -261.8,
+   102.9
+  ],
+  "turn": -0.0,
+  "middle": [
+   12624.5,
+   -261.8,
+   102.9
+  ],
+  "arrival": [
+   12624.5,
+   -352.8,
+   102.9
+  ],
+  "facing": -3.1416,
+  "what": "the hall's door in the ship's side",
+  "partner": "berth/hall/in"
+ },
+ {
+  "id": "camp/hulk",
+  "slot": "camp/hulk",
+  "building": "hung-boats",
+  "room": "HulkHold",
+  "kind": "trap",
+  "key": "ARGWtHoldHatch",
+  "pos": [
+   25851.5,
+   -1447.2,
+   157.5
+  ],
+  "turn": -2.72,
+  "middle": [
+   25811.9,
+   -1429.5,
+   157.5
+  ],
+  "arrival": [
+   25849.1,
+   -1346.4,
+   157.5
+  ],
+  "facing": -5.8616,
+  "what": "the hatch to the hulk's hold",
+  "partner": "camp/hulk/in"
+ },
+ {
+  "id": "street/store",
+  "slot": "street/store",
+  "building": "sawn-street",
+  "room": "SawnStore",
+  "kind": "entry",
+  "key": "ARGWtStoreLeaf",
+  "pos": [
+   38138.1,
+   -38.5,
+   165.9
+  ],
+  "turn": -1.570796,
+  "middle": [
+   38138.1,
+   0.0,
+   165.9
+  ],
+  "arrival": [
+   38229.1,
+   -0.0,
+   165.9
+  ],
+  "facing": -4.7124,
+  "what": "the store's door in the sawn face",
+  "partner": "street/store/in"
+ },
+ {
+  "id": "street/stern",
+  "slot": "street/stern",
+  "building": "sawn-street",
+  "room": "SternHouse",
+  "kind": "entry",
+  "key": "ARGWtStoreLeaf",
+  "pos": [
+   36935.9,
+   456.5,
+   186.2
+  ],
+  "turn": -1.990796,
+  "middle": [
+   36920.2,
+   491.6,
+   186.2
+  ],
+  "arrival": [
+   37003.3,
+   528.7,
+   186.2
+  ],
+  "facing": -5.1324,
+  "what": "the door in her sawn face",
+  "partner": "street/stern/in"
+ },
+ {
+  "id": "wreck/hatch",
+  "slot": "wreck/hatch",
+  "building": "broken-ship",
+  "room": "BrokenHold",
+  "kind": "trap",
+  "key": "ARGWtWreckLid",
+  "pos": [
+   50773.8,
+   509.1,
+   600.7
+  ],
+  "turn": -0.22,
+  "middle": [
+   50816.1,
+   518.6,
+   600.7
+  ],
+  "arrival": [
+   50837.5,
+   423.0,
+   600.7
+  ],
+  "facing": -3.3616,
+  "what": "the fore hatch, down into the hold",
+  "partner": "wreck/hatch/in"
+ }
+]

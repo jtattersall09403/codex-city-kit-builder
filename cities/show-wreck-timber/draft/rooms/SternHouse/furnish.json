@@ -5,7 +5,7 @@
   {"id": "g2", "piece": "stool", "role": "seat", "put": {"fills": "at-g2"}, "user": "the net-maker", "why": "the niece's", "pose": [-5.35, 1.3, 0.75, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "g3", "piece": "net basket", "role": "store", "put": {"fills": "at-g3"}, "user": "the net-maker", "why": "twine", "pose": [-2.0, 1.2, 0.75, 6.2832], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "g4", "piece": "net basket", "role": "store", "put": {"fills": "at-g4"}, "user": "the net-maker", "why": "corks", "pose": [-2.5, -1.6, 0.75, 0.4], "form": "ccBGSSSE001-Fish.esm:000D6F"},
-  {"id": "g5", "piece": "small chest", "role": "container", "put": {"fills": "at-g5"}, "owner": "the net-maker", "contents": "stock", "lock": 1, "why": "gloves with fine fingertips, picks to go with them", "pose": [-6.6, -1.65, 0.75, 3.1416], "form": "ware:OakChestSmallStore"},
+  {"id": "g5", "piece": "small chest", "role": "container", "put": {"fills": "at-g5"}, "owner": "the net-maker", "contents": "stock", "lock": 1, "why": "gloves with fine fingertips, picks to go with them", "pose": [-6.3, -1.35, 0.75, 3.1416], "form": "ware:OakChestSmallStore"},
   {"id": "g6", "piece": "murk jar", "role": "store", "put": {"fills": "at-g6"}, "user": "the net-maker", "why": "tar", "pose": [-4.3, -1.75, 0.75, 6.2832], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "g7", "piece": "short firewood", "role": "store", "put": {"fills": "at-g7"}, "user": "the net-maker", "why": "driftwood", "pose": [-1.75, -1.55, 0.75, 4.7124], "form": "ware:SplitLogsShort"},
   {"id": "g8", "piece": "unfinished basket", "role": "store", "put": {"fills": "at-g8"}, "user": "the net-maker", "why": "an eel trap", "pose": [-5.1, -1.7, 0.75, 6.2832], "form": "ArgoniaOwn.esp:0F70A8"},

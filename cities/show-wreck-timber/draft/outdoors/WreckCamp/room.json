@@ -211,6 +211,166 @@
     0.3
    ],
    "built": false
+  },
+  {
+   "id": "at-bench",
+   "role": "store",
+   "position": [
+    1.2,
+    0.4,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    2.297,
+    0.571,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af00",
+   "role": "store",
+   "position": [
+    -0.1,
+    -0.85,
+    0.01,
+    -2.7489
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af01",
+   "role": "store",
+   "position": [
+    -0.8,
+    0.95,
+    0.01,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af02",
+   "role": "store",
+   "position": [
+    2.0,
+    3.15,
+    0.01,
+    1.5708
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af04",
+   "role": "store",
+   "position": [
+    -1.1,
+    -0.65,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af05",
+   "role": "store",
+   "position": [
+    -1.1,
+    1.55,
+    0.01,
+    0.0
+   ],
+   "extent": [
+    0.41,
+    0.466,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af06",
+   "role": "store",
+   "position": [
+    0.6,
+    -0.75,
+    0.01,
+    -1.9635
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af07",
+   "role": "store",
+   "position": [
+    0.1,
+    -1.45,
+    0.01,
+    -2.7489
+   ],
+   "extent": [
+    0.465,
+    0.467,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af08",
+   "role": "store",
+   "position": [
+    0.9,
+    2.75,
+    0.01,
+    1.9635
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af09",
+   "role": "store",
+   "position": [
+    -1.2,
+    2.25,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
   }
  ],
  "spots": [],

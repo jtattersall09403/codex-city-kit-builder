@@ -1,0 +1,2426 @@
+{
+ "ARGWtKeelHouse": {
+  "model": "Argonia\\WreckTimber\\ARGWtKeelHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -673,
+   -326,
+   -35,
+   668,
+   238,
+   388
+  ]
+ },
+ "ARGWtLeaf": {
+  "model": "Argonia\\WreckTimber\\ARGWtLeaf.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -2,
+   -6,
+   0,
+   77,
+   5,
+   141
+  ]
+ },
+ "ARGWtCaskShop": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskShop.nif",
+  "sig": "STAT",
+  "obnd": [
+   -231,
+   -165,
+   -18,
+   238,
+   165,
+   312
+  ]
+ },
+ "ARGWtCaskStep": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskStep.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -49,
+   -24,
+   46,
+   49,
+   21
+  ]
+ },
+ "ARGWtBracketLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtBracketLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -16,
+   -45,
+   -44,
+   16,
+   1,
+   13
+  ]
+ },
+ "ARGWtBoatShed": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoatShed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -461,
+   -244,
+   -65,
+   457,
+   245,
+   383
+  ]
+ },
+ "ARGWtBoatOnStocks": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoatOnStocks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -166,
+   -49,
+   -14,
+   166,
+   49,
+   55
+  ]
+ },
+ "ARGWtStocks": {
+  "model": "Argonia\\WreckTimber\\ARGWtStocks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   -77,
+   3,
+   106,
+   77,
+   39
+  ]
+ },
+ "ARGWtNetMast1": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetMast1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -47,
+   -99,
+   70,
+   20,
+   585
+  ]
+ },
+ "ARGWtNetMast2": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetMast2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -79,
+   -99,
+   19,
+   24,
+   669
+  ]
+ },
+ "ARGWtNetMast3": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetMast3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -19,
+   -99,
+   39,
+   39,
+   531
+  ]
+ },
+ "ARGWtNetMast4": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetMast4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -21,
+   -99,
+   53,
+   67,
+   683
+  ]
+ },
+ "ARGWtNetMast5": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetMast5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -19,
+   -99,
+   22,
+   44,
+   628
+  ]
+ },
+ "ARGWtNetTent": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetTent.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1195,
+   -390,
+   -18,
+   1195,
+   1615,
+   736
+  ]
+ },
+ "ARGWtJetty": {
+  "model": "Argonia\\WreckTimber\\ARGWtJetty.nif",
+  "sig": "STAT",
+  "obnd": [
+   126,
+   -1682,
+   -316,
+   335,
+   29,
+   132
+  ]
+ },
+ "ARGWtSkiff": {
+  "model": "Argonia\\WreckTimber\\ARGWtSkiff.nif",
+  "sig": "STAT",
+  "obnd": [
+   -194,
+   -54,
+   -14,
+   194,
+   54,
+   60
+  ]
+ },
+ "ARGWtSkiffTurned": {
+  "model": "Argonia\\WreckTimber\\ARGWtSkiffTurned.nif",
+  "sig": "STAT",
+  "obnd": [
+   -131,
+   -56,
+   0,
+   131,
+   56,
+   86
+  ]
+ },
+ "ARGWtBollard": {
+  "model": "Argonia\\WreckTimber\\ARGWtBollard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -13,
+   -84,
+   14,
+   14,
+   67
+  ]
+ },
+ "ARGWtCapstan": {
+  "model": "Argonia\\WreckTimber\\ARGWtCapstan.nif",
+  "sig": "STAT",
+  "obnd": [
+   -121,
+   -505,
+   -2,
+   121,
+   117,
+   94
+  ]
+ },
+ "ARGWtSlip": {
+  "model": "Argonia\\WreckTimber\\ARGWtSlip.nif",
+  "sig": "STAT",
+  "obnd": [
+   11,
+   -134,
+   -8,
+   876,
+   132,
+   83
+  ]
+ },
+ "ARGWtHeron": {
+  "model": "Argonia\\WreckTimber\\ARGWtHeron.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -23,
+   -70,
+   117,
+   21,
+   268
+  ]
+ },
+ "ARGWtNetHeap": {
+  "model": "Argonia\\WreckTimber\\ARGWtNetHeap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -71,
+   1,
+   72,
+   63,
+   28
+  ]
+ },
+ "ARGWtCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -40,
+   0,
+   43,
+   40,
+   15
+  ]
+ },
+ "ARGWtAnchor": {
+  "model": "Argonia\\WreckTimber\\ARGWtAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -54,
+   -29,
+   145,
+   54,
+   66
+  ]
+ },
+ "ARGWtDoorAwning": {
+  "model": "Argonia\\WreckTimber\\ARGWtDoorAwning.nif",
+  "sig": "STAT",
+  "obnd": [
+   -187,
+   -82,
+   -35,
+   19,
+   82,
+   194
+  ]
+ },
+ "ARGWtGarlands": {
+  "model": "Argonia\\WreckTimber\\ARGWtGarlands.nif",
+  "sig": "STAT",
+  "obnd": [
+   358,
+   -46,
+   299,
+   1093,
+   463,
+   484
+  ]
+ },
+ "ARGWtMendingNet": {
+  "model": "Argonia\\WreckTimber\\ARGWtMendingNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -138,
+   -75,
+   -28,
+   138,
+   75,
+   116
+  ]
+ },
+ "ARGWtBeachWalk": {
+  "model": "Argonia\\WreckTimber\\ARGWtBeachWalk.nif",
+  "sig": "STAT",
+  "obnd": [
+   100,
+   21,
+   -36,
+   271,
+   311,
+   83
+  ]
+ },
+ "ARGWtKeelHouseIn": {
+  "model": "Argonia\\WreckTimber\\ARGWtKeelHouseIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -612,
+   -256,
+   0,
+   584,
+   226,
+   332
+  ]
+ },
+ "ARGWtStove": {
+  "model": "Argonia\\WreckTimber\\ARGWtStove.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -56,
+   0,
+   44,
+   8,
+   266
+  ]
+ },
+ "ARGWtBunk": {
+  "model": "Argonia\\WreckTimber\\ARGWtBunk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -66,
+   0,
+   74,
+   0,
+   131
+  ]
+ },
+ "ARGWtBunk1": {
+  "model": "Argonia\\WreckTimber\\ARGWtBunk1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -66,
+   0,
+   74,
+   0,
+   66
+  ]
+ },
+ "ARGWtCeilingTable": {
+  "model": "Argonia\\WreckTimber\\ARGWtCeilingTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -67,
+   -48,
+   55,
+   98,
+   1
+  ]
+ },
+ "ARGWtHungLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtHungLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -21,
+   -103,
+   21,
+   21,
+   10
+  ]
+ },
+ "ARGWtLoftLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtLoftLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -11,
+   -72,
+   11,
+   11,
+   10
+  ]
+ },
+ "ARGWtShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -23,
+   58,
+   63,
+   2,
+   152
+  ]
+ },
+ "ARGWtLocker": {
+  "model": "Argonia\\WreckTimber\\ARGWtLocker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -35,
+   -1,
+   52,
+   0,
+   33
+  ]
+ },
+ "ARGWtLoftLadder": {
+  "model": "Argonia\\WreckTimber\\ARGWtLoftLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -10,
+   -2,
+   21,
+   67,
+   235
+  ]
+ },
+ "ARGWtHammock": {
+  "model": "Argonia\\WreckTimber\\ARGWtHammock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -24,
+   -45,
+   204,
+   24,
+   1
+  ]
+ },
+ "ARGWtCords": {
+  "model": "Argonia\\WreckTimber\\ARGWtCords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -11,
+   -59,
+   53,
+   -2,
+   5
+  ]
+ },
+ "ARGWtRoofNet": {
+  "model": "Argonia\\WreckTimber\\ARGWtRoofNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -92,
+   -61,
+   -26,
+   92,
+   57,
+   3
+  ]
+ },
+ "ARGWtCaskIn": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -231,
+   -159,
+   -12,
+   231,
+   159,
+   306
+  ]
+ },
+ "ARGWtCaskCounter": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskCounter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -41,
+   0,
+   46,
+   5,
+   73
+  ]
+ },
+ "ARGWtCaskShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -25,
+   63,
+   53,
+   2,
+   152
+  ]
+ },
+ "ARGWtCaskLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaskLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -19,
+   -112,
+   19,
+   19,
+   10
+  ]
+ },
+ "ARGWtShipAft": {
+  "model": "Argonia\\WreckTimber\\ARGWtShipAft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1168,
+   -334,
+   -20,
+   134,
+   326,
+   534
+  ]
+ },
+ "ARGWtShipFore": {
+  "model": "Argonia\\WreckTimber\\ARGWtShipFore.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -328,
+   -20,
+   1213,
+   326,
+   581
+  ]
+ },
+ "ARGWtShipDeck": {
+  "model": "Argonia\\WreckTimber\\ARGWtShipDeck.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1116,
+   -300,
+   415,
+   1114,
+   300,
+   437
+  ]
+ },
+ "ARGWtPoop": {
+  "model": "Argonia\\WreckTimber\\ARGWtPoop.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1177,
+   -295,
+   417,
+   -414,
+   295,
+   844
+  ]
+ },
+ "ARGWtForecastle": {
+  "model": "Argonia\\WreckTimber\\ARGWtForecastle.nif",
+  "sig": "STAT",
+  "obnd": [
+   613,
+   -239,
+   397,
+   1589,
+   239,
+   749
+  ]
+ },
+ "ARGWtRig": {
+  "model": "Argonia\\WreckTimber\\ARGWtRig.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1094,
+   -385,
+   399,
+   1567,
+   385,
+   1612
+  ]
+ },
+ "ARGWtShores": {
+  "model": "Argonia\\WreckTimber\\ARGWtShores.nif",
+  "sig": "STAT",
+  "obnd": [
+   -861,
+   -524,
+   -89,
+   721,
+   524,
+   345
+  ]
+ },
+ "ARGWtHallLeaf": {
+  "model": "Argonia\\WreckTimber\\ARGWtHallLeaf.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -2,
+   -6,
+   0,
+   77,
+   5,
+   141
+  ]
+ },
+ "ARGWtWalk1": {
+  "model": "Argonia\\WreckTimber\\ARGWtWalk1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1771,
+   -563,
+   -78,
+   952,
+   978,
+   171
+  ]
+ },
+ "ARGWtWalk2": {
+  "model": "Argonia\\WreckTimber\\ARGWtWalk2.nif",
+  "sig": "STAT",
+  "obnd": [
+   893,
+   -534,
+   -57,
+   1569,
+   783,
+   171
+  ]
+ },
+ "ARGWtHallPorch": {
+  "model": "Argonia\\WreckTimber\\ARGWtHallPorch.nif",
+  "sig": "STAT",
+  "obnd": [
+   -260,
+   -548,
+   79,
+   141,
+   -294,
+   365
+  ]
+ },
+ "ARGWtBerthBracket": {
+  "model": "Argonia\\WreckTimber\\ARGWtBerthBracket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -49,
+   -54,
+   19,
+   1,
+   13
+  ]
+ },
+ "ARGWtPostLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtPostLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -19,
+   -25,
+   49,
+   19,
+   188
+  ]
+ },
+ "ARGWtShipStair": {
+  "model": "Argonia\\WreckTimber\\ARGWtShipStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -48,
+   -23,
+   492,
+   48,
+   329
+  ]
+ },
+ "ARGWtStairHead": {
+  "model": "Argonia\\WreckTimber\\ARGWtStairHead.nif",
+  "sig": "STAT",
+  "obnd": [
+   149,
+   -451,
+   -71,
+   732,
+   -224,
+   502
+  ]
+ },
+ "ARGWtRibHouse": {
+  "model": "Argonia\\WreckTimber\\ARGWtRibHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -392,
+   -289,
+   -126,
+   392,
+   229,
+   245
+  ]
+ },
+ "ARGWtBerthed": {
+  "model": "Argonia\\WreckTimber\\ARGWtBerthed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -222,
+   -65,
+   -24,
+   222,
+   65,
+   67
+  ]
+ },
+ "ARGWtBerthBollard": {
+  "model": "Argonia\\WreckTimber\\ARGWtBerthBollard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -15,
+   -14,
+   -84,
+   16,
+   15,
+   71
+  ]
+ },
+ "ARGWtChains": {
+  "model": "Argonia\\WreckTimber\\ARGWtChains.nif",
+  "sig": "STAT",
+  "obnd": [
+   -947,
+   -576,
+   20,
+   1711,
+   -45,
+   386
+  ]
+ },
+ "ARGWtBerthAnchor": {
+  "model": "Argonia\\WreckTimber\\ARGWtBerthAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -8,
+   -84,
+   -49,
+   225,
+   84,
+   98
+  ]
+ },
+ "ARGWtBerthCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtBerthCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -51,
+   0,
+   53,
+   51,
+   21
+  ]
+ },
+ "ARGWtQuayWoman": {
+  "model": "Argonia\\WreckTimber\\ARGWtQuayWoman.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -28,
+   -56,
+   70,
+   28,
+   250
+  ]
+ },
+ "ARGWtHall1": {
+  "model": "Argonia\\WreckTimber\\ARGWtHall1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1112,
+   -308,
+   41,
+   421,
+   308,
+   461
+  ]
+ },
+ "ARGWtHall2": {
+  "model": "Argonia\\WreckTimber\\ARGWtHall2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1103,
+   -322,
+   35,
+   670,
+   317,
+   425
+  ]
+ },
+ "ARGWtHall3": {
+  "model": "Argonia\\WreckTimber\\ARGWtHall3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -920,
+   -315,
+   35,
+   756,
+   315,
+   446
+  ]
+ },
+ "ARGWtBar": {
+  "model": "Argonia\\WreckTimber\\ARGWtBar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -125,
+   -55,
+   0,
+   125,
+   5,
+   73
+  ]
+ },
+ "ARGWtBackShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtBackShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -87,
+   -25,
+   58,
+   87,
+   2,
+   152
+  ]
+ },
+ "ARGWtHallStove": {
+  "model": "Argonia\\WreckTimber\\ARGWtHallStove.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -56,
+   0,
+   44,
+   8,
+   301
+  ]
+ },
+ "ARGWtBerth": {
+  "model": "Argonia\\WreckTimber\\ARGWtBerth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -65,
+   0,
+   74,
+   0,
+   135
+  ]
+ },
+ "ARGWtSeaHammock": {
+  "model": "Argonia\\WreckTimber\\ARGWtSeaHammock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -24,
+   -45,
+   190,
+   24,
+   1
+  ]
+ },
+ "ARGWtCableIn": {
+  "model": "Argonia\\WreckTimber\\ARGWtCableIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -68,
+   0,
+   71,
+   68,
+   41
+  ]
+ },
+ "ARGWtCableUp": {
+  "model": "Argonia\\WreckTimber\\ARGWtCableUp.nif",
+  "sig": "STAT",
+  "obnd": [
+   653,
+   2,
+   124,
+   741,
+   67,
+   345
+  ]
+ },
+ "ARGWtHallCords": {
+  "model": "Argonia\\WreckTimber\\ARGWtHallCords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   -11,
+   -54,
+   71,
+   -2,
+   5
+  ]
+ },
+ "ARGWtHallLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtHallLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -25,
+   -145,
+   25,
+   25,
+   10
+  ]
+ },
+ "ARGWtCabinLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtCabinLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   -78,
+   13,
+   13,
+   10
+  ]
+ },
+ "ARGWtCaptainTable": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaptainTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -37,
+   0,
+   73,
+   37,
+   60
+  ]
+ },
+ "ARGWtSternSeat": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternSeat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -122,
+   -38,
+   -1,
+   122,
+   0,
+   33
+  ]
+ },
+ "ARGWtCaptainBunk": {
+  "model": "Argonia\\WreckTimber\\ARGWtCaptainBunk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -77,
+   0,
+   74,
+   0,
+   69
+  ]
+ },
+ "ARGWtCabinShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtCabinShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -66,
+   -23,
+   56,
+   66,
+   2,
+   121
+  ]
+ },
+ "ARGWtCabinRack": {
+  "model": "Argonia\\WreckTimber\\ARGWtCabinRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -18,
+   49,
+   53,
+   0,
+   118
+  ]
+ },
+ "ARGWtFenceCounter": {
+  "model": "Argonia\\WreckTimber\\ARGWtFenceCounter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -48,
+   0,
+   73,
+   5,
+   73
+  ]
+ },
+ "ARGWtFenceShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtFenceShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -25,
+   7,
+   73,
+   2,
+   129
+  ]
+ },
+ "ARGWtPrizeNames": {
+  "model": "Argonia\\WreckTimber\\ARGWtPrizeNames.nif",
+  "sig": "STAT",
+  "obnd": [
+   -496,
+   -257,
+   240,
+   735,
+   221,
+   403
+  ]
+ },
+ "ARGWtHallCloths": {
+  "model": "Argonia\\WreckTimber\\ARGWtHallCloths.nif",
+  "sig": "STAT",
+  "obnd": [
+   -372,
+   -293,
+   129,
+   741,
+   226,
+   394
+  ]
+ },
+ "ARGWtStack1": {
+  "model": "Argonia\\WreckTimber\\ARGWtStack1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -197,
+   -168,
+   -88,
+   169,
+   160,
+   369
+  ]
+ },
+ "ARGWtStack2": {
+  "model": "Argonia\\WreckTimber\\ARGWtStack2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -177,
+   -171,
+   -93,
+   188,
+   193,
+   329
+  ]
+ },
+ "ARGWtStack3": {
+  "model": "Argonia\\WreckTimber\\ARGWtStack3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -252,
+   -225,
+   -102,
+   241,
+   182,
+   386
+  ]
+ },
+ "ARGWtStack4": {
+  "model": "Argonia\\WreckTimber\\ARGWtStack4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -238,
+   -168,
+   -113,
+   248,
+   218,
+   486
+  ]
+ },
+ "ARGWtStack5": {
+  "model": "Argonia\\WreckTimber\\ARGWtStack5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -237,
+   -189,
+   -83,
+   244,
+   192,
+   315
+  ]
+ },
+ "ARGWtStack6": {
+  "model": "Argonia\\WreckTimber\\ARGWtStack6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -134,
+   -151,
+   -57,
+   146,
+   154,
+   226
+  ]
+ },
+ "ARGWtBoulder1": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -33,
+   -13,
+   36,
+   31,
+   48
+  ]
+ },
+ "ARGWtBoulder2": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -29,
+   -21,
+   -12,
+   25,
+   23,
+   35
+  ]
+ },
+ "ARGWtBoulder3": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -35,
+   -14,
+   52,
+   38,
+   54
+  ]
+ },
+ "ARGWtBoulder4": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -46,
+   -13,
+   62,
+   43,
+   61
+  ]
+ },
+ "ARGWtBoulder5": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -32,
+   -10,
+   40,
+   38,
+   46
+  ]
+ },
+ "ARGWtBoulder6": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -36,
+   -13,
+   46,
+   35,
+   52
+  ]
+ },
+ "ARGWtBoulder7": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -25,
+   -18,
+   42,
+   23,
+   43
+  ]
+ },
+ "ARGWtBoulder8": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoulder8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -65,
+   -24,
+   83,
+   63,
+   86
+  ]
+ },
+ "ARGWtBigBoat": {
+  "model": "Argonia\\WreckTimber\\ARGWtBigBoat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -461,
+   -165,
+   111,
+   457,
+   167,
+   425
+  ]
+ },
+ "ARGWtBoatSlings": {
+  "model": "Argonia\\WreckTimber\\ARGWtBoatSlings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -498,
+   321,
+   78,
+   519,
+   664,
+   490
+  ]
+ },
+ "ARGWtCampLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -22,
+   -118,
+   22,
+   22,
+   10
+  ]
+ },
+ "ARGWtCampFire": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampFire.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -54,
+   -7,
+   55,
+   54,
+   18
+  ]
+ },
+ "ARGWtSmokeFire": {
+  "model": "Argonia\\WreckTimber\\ARGWtSmokeFire.nif",
+  "sig": "STAT",
+  "obnd": [
+   -45,
+   -45,
+   -9,
+   47,
+   47,
+   18
+  ]
+ },
+ "ARGWtSmallBoat": {
+  "model": "Argonia\\WreckTimber\\ARGWtSmallBoat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -287,
+   -181,
+   -65,
+   288,
+   182,
+   273
+  ]
+ },
+ "ARGWtSleepBoat": {
+  "model": "Argonia\\WreckTimber\\ARGWtSleepBoat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -287,
+   -181,
+   -65,
+   288,
+   182,
+   262
+  ]
+ },
+ "ARGWtHulk": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -666,
+   -238,
+   -18,
+   668,
+   239,
+   506
+  ]
+ },
+ "ARGWtHulkDeck": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkDeck.nif",
+  "sig": "STAT",
+  "obnd": [
+   -523,
+   -218,
+   231,
+   480,
+   193,
+   613
+  ]
+ },
+ "ARGWtSparLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtSparLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -19,
+   -80,
+   19,
+   19,
+   10
+  ]
+ },
+ "ARGWtHoldHatch": {
+  "model": "Argonia\\WreckTimber\\ARGWtHoldHatch.nif",
+  "sig": "DOOR",
+  "obnd": [
+   0,
+   0,
+   0,
+   87,
+   81,
+   7
+  ]
+ },
+ "ARGWtCampWalk": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampWalk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -155,
+   -1824,
+   -316,
+   502,
+   -173,
+   143
+  ]
+ },
+ "ARGWtHulkSteps": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -43,
+   -23,
+   144,
+   43,
+   113
+  ]
+ },
+ "ARGWtHulkLanding": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkLanding.nif",
+  "sig": "STAT",
+  "obnd": [
+   147,
+   -1805,
+   -316,
+   487,
+   -1553,
+   73
+  ]
+ },
+ "ARGWtHulkBridge": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkBridge.nif",
+  "sig": "STAT",
+  "obnd": [
+   293,
+   -1722,
+   156,
+   454,
+   -1541,
+   187
+  ]
+ },
+ "ARGWtLandingLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtLandingLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -19,
+   -25,
+   49,
+   19,
+   188
+  ]
+ },
+ "ARGWtHulkChain": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkChain.nif",
+  "sig": "STAT",
+  "obnd": [
+   -679,
+   -1712,
+   -350,
+   1484,
+   -753,
+   167
+  ]
+ },
+ "ARGWtRunBoat": {
+  "model": "Argonia\\WreckTimber\\ARGWtRunBoat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -201,
+   -58,
+   -22,
+   201,
+   58,
+   59
+  ]
+ },
+ "ARGWtCampNet": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -79,
+   -68,
+   1,
+   74,
+   79,
+   31
+  ]
+ },
+ "ARGWtCampCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -37,
+   0,
+   39,
+   37,
+   15
+  ]
+ },
+ "ARGWtCampAnchor": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -50,
+   -27,
+   136,
+   50,
+   63
+  ]
+ },
+ "ARGWtCampShrine": {
+  "model": "Argonia\\WreckTimber\\ARGWtCampShrine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -23,
+   -42,
+   62,
+   24,
+   133
+  ]
+ },
+ "ARGWtHulkIn": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -605,
+   -226,
+   14,
+   431,
+   226,
+   323
+  ]
+ },
+ "ARGWtHulkBunk": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkBunk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -59,
+   0,
+   70,
+   0,
+   125
+  ]
+ },
+ "ARGWtHulkShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -23,
+   7,
+   56,
+   2,
+   129
+  ]
+ },
+ "ARGWtHulkRack": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -18,
+   49,
+   49,
+   0,
+   118
+  ]
+ },
+ "ARGWtHulkHammock": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkHammock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -24,
+   -37,
+   176,
+   24,
+   1
+  ]
+ },
+ "ARGWtHulkCloth": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -217,
+   -98,
+   73,
+   414,
+   177,
+   224
+  ]
+ },
+ "ARGWtHulkLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtHulkLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   -77,
+   13,
+   13,
+   10
+  ]
+ },
+ "ARGWtStoreLength": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreLength.nif",
+  "sig": "STAT",
+  "obnd": [
+   -185,
+   -330,
+   -20,
+   353,
+   329,
+   1106
+  ]
+ },
+ "ARGWtStoreLeaf": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreLeaf.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -2,
+   -6,
+   0,
+   77,
+   5,
+   141
+  ]
+ },
+ "ARGWtStoreSteps": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -64,
+   -23,
+   89,
+   63,
+   53
+  ]
+ },
+ "ARGWtStoreFront": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreFront.nif",
+  "sig": "STAT",
+  "obnd": [
+   335,
+   -134,
+   217,
+   446,
+   134,
+   295
+  ]
+ },
+ "ARGWtStreetLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtStreetLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -49,
+   -54,
+   19,
+   1,
+   13
+  ]
+ },
+ "ARGWtBowForge": {
+  "model": "Argonia\\WreckTimber\\ARGWtBowForge.nif",
+  "sig": "STAT",
+  "obnd": [
+   577,
+   -288,
+   -20,
+   1333,
+   288,
+   700
+  ]
+ },
+ "ARGWtForgeLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtForgeLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -21,
+   -120,
+   21,
+   21,
+   10
+  ]
+ },
+ "ARGWtSledgeBeams": {
+  "model": "Argonia\\WreckTimber\\ARGWtSledgeBeams.nif",
+  "sig": "STAT",
+  "obnd": [
+   -252,
+   -133,
+   -11,
+   1134,
+   133,
+   31
+  ]
+ },
+ "ARGWtSternHouse": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -651,
+   -327,
+   -26,
+   105,
+   327,
+   506
+  ]
+ },
+ "ARGWtSternSteps": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -53,
+   -23,
+   131,
+   53,
+   73
+  ]
+ },
+ "ARGWtStreetCapstan": {
+  "model": "Argonia\\WreckTimber\\ARGWtStreetCapstan.nif",
+  "sig": "STAT",
+  "obnd": [
+   -121,
+   -117,
+   -2,
+   121,
+   117,
+   94
+  ]
+ },
+ "ARGWtCapstanRope": {
+  "model": "Argonia\\WreckTimber\\ARGWtCapstanRope.nif",
+  "sig": "STAT",
+  "obnd": [
+   -897,
+   545,
+   139,
+   -71,
+   662,
+   164
+  ]
+ },
+ "ARGWtStreetAnchor": {
+  "model": "Argonia\\WreckTimber\\ARGWtStreetAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -8,
+   -77,
+   -45,
+   207,
+   77,
+   91
+  ]
+ },
+ "ARGWtGrooves": {
+  "model": "Argonia\\WreckTimber\\ARGWtGrooves.nif",
+  "sig": "STAT",
+  "obnd": [
+   19,
+   -127,
+   -9,
+   512,
+   125,
+   12
+  ]
+ },
+ "ARGWtStreetNet": {
+  "model": "Argonia\\WreckTimber\\ARGWtStreetNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -172,
+   -68,
+   -28,
+   173,
+   69,
+   144
+  ]
+ },
+ "ARGWtStreetCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtStreetCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -44,
+   0,
+   46,
+   44,
+   21
+  ]
+ },
+ "ARGWtPlankPile": {
+  "model": "Argonia\\WreckTimber\\ARGWtPlankPile.nif",
+  "sig": "STAT",
+  "obnd": [
+   -168,
+   -49,
+   0,
+   168,
+   49,
+   41
+  ]
+ },
+ "ARGWtStoreIn": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -176,
+   -324,
+   74,
+   344,
+   324,
+   438
+  ]
+ },
+ "ARGWtStoreCounter": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreCounter.nif",
+  "sig": "STAT",
+  "obnd": [
+   -90,
+   -51,
+   0,
+   90,
+   5,
+   73
+  ]
+ },
+ "ARGWtStoreShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -26,
+   3,
+   70,
+   2,
+   130
+  ]
+ },
+ "ARGWtStoreRack": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -18,
+   49,
+   60,
+   0,
+   118
+  ]
+ },
+ "ARGWtStorePoles": {
+  "model": "Argonia\\WreckTimber\\ARGWtStorePoles.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -15,
+   49,
+   48,
+   0,
+   137
+  ]
+ },
+ "ARGWtStoreBunk": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreBunk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -70,
+   0,
+   74,
+   0,
+   66
+  ]
+ },
+ "ARGWtStoreLocker": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreLocker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -35,
+   -1,
+   55,
+   0,
+   33
+  ]
+ },
+ "ARGWtStoreDress": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -159,
+   -187,
+   238,
+   309,
+   263,
+   399
+  ]
+ },
+ "ARGWtStoreLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -24,
+   -193,
+   24,
+   24,
+   10
+  ]
+ },
+ "ARGWtStoreLamp2": {
+  "model": "Argonia\\WreckTimber\\ARGWtStoreLamp2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   -74,
+   13,
+   13,
+   10
+  ]
+ },
+ "ARGWtSternIn": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternIn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -609,
+   -233,
+   22,
+   -78,
+   233,
+   279
+  ]
+ },
+ "ARGWtSternStove": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternStove.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -48,
+   0,
+   37,
+   6,
+   204
+  ]
+ },
+ "ARGWtSternBunk": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternBunk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -70,
+   -63,
+   0,
+   70,
+   0,
+   126
+  ]
+ },
+ "ARGWtSternLocker": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternLocker.nif",
+  "sig": "STAT",
+  "obnd": [
+   -108,
+   -35,
+   -1,
+   108,
+   0,
+   33
+  ]
+ },
+ "ARGWtSternShelf": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -22,
+   56,
+   52,
+   2,
+   121
+  ]
+ },
+ "ARGWtSternDress": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternDress.nif",
+  "sig": "STAT",
+  "obnd": [
+   -463,
+   -171,
+   73,
+   -153,
+   163,
+   241
+  ]
+ },
+ "ARGWtSternHammock": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternHammock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -21,
+   -37,
+   169,
+   21,
+   1
+  ]
+ },
+ "ARGWtSternLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtSternLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   -74,
+   13,
+   13,
+   10
+  ]
+ },
+ "ARGWtWreckAft": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckAft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1225,
+   -302,
+   -244,
+   940,
+   361,
+   512
+  ]
+ },
+ "ARGWtWreckFore": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckFore.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1001,
+   -299,
+   -224,
+   1075,
+   352,
+   805
+  ]
+ },
+ "ARGWtWreckDecks": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckDecks.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1248,
+   -261,
+   -13,
+   1321,
+   346,
+   1026
+  ]
+ },
+ "ARGWtFallenMast": {
+  "model": "Argonia\\WreckTimber\\ARGWtFallenMast.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -889,
+   -315,
+   55,
+   1,
+   316
+  ]
+ },
+ "ARGWtBowRock": {
+  "model": "Argonia\\WreckTimber\\ARGWtBowRock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -257,
+   -261,
+   -99,
+   272,
+   258,
+   389
+  ]
+ },
+ "ARGWtWreckRock0": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRock0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -72,
+   -60,
+   -26,
+   79,
+   53,
+   88
+  ]
+ },
+ "ARGWtWreckRock1": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRock1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -94,
+   -79,
+   -31,
+   89,
+   63,
+   107
+  ]
+ },
+ "ARGWtWreckRock2": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRock2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -73,
+   -57,
+   -29,
+   64,
+   54,
+   77
+  ]
+ },
+ "ARGWtWreckRock3": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRock3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -45,
+   -19,
+   43,
+   49,
+   54
+  ]
+ },
+ "ARGWtWreckRock4": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRock4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -43,
+   -23,
+   61,
+   50,
+   63
+  ]
+ },
+ "ARGWtWreckRock5": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRock5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   -70,
+   -30,
+   78,
+   66,
+   98
+  ]
+ },
+ "ARGWtFlotsam": {
+  "model": "Argonia\\WreckTimber\\ARGWtFlotsam.nif",
+  "sig": "STAT",
+  "obnd": [
+   -78,
+   -69,
+   -25,
+   138,
+   22,
+   75
+  ]
+ },
+ "ARGWtWreckRigging": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckRigging.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1132,
+   7,
+   317,
+   709,
+   816,
+   1011
+  ]
+ },
+ "ARGWtWreckLid": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckLid.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -1,
+   0,
+   -8,
+   87,
+   81,
+   22
+  ]
+ },
+ "ARGWtScavengers": {
+  "model": "Argonia\\WreckTimber\\ARGWtScavengers.nif",
+  "sig": "STAT",
+  "obnd": [
+   590,
+   55,
+   4,
+   1654,
+   346,
+   775
+  ]
+ },
+ "ARGWtRampHead": {
+  "model": "Argonia\\WreckTimber\\ARGWtRampHead.nif",
+  "sig": "STAT",
+  "obnd": [
+   512,
+   274,
+   382,
+   652,
+   400,
+   712
+  ]
+ },
+ "ARGWtWreckPost": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -19,
+   -25,
+   49,
+   19,
+   160
+  ]
+ },
+ "ARGWtWreckCoil": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -44,
+   0,
+   46,
+   44,
+   15
+  ]
+ },
+ "ARGWtWreckAnchor": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   -87,
+   -51,
+   234,
+   87,
+   102
+  ]
+ },
+ "ARGWtWreckFire": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckFire.nif",
+  "sig": "STAT",
+  "obnd": [
+   -47,
+   -50,
+   -8,
+   50,
+   48,
+   18
+  ]
+ },
+ "ARGWtHold1": {
+  "model": "Argonia\\WreckTimber\\ARGWtHold1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1060,
+   -296,
+   -189,
+   490,
+   349,
+   554
+  ]
+ },
+ "ARGWtHold2": {
+  "model": "Argonia\\WreckTimber\\ARGWtHold2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1040,
+   -297,
+   -110,
+   531,
+   350,
+   554
+  ]
+ },
+ "ARGWtHold3": {
+  "model": "Argonia\\WreckTimber\\ARGWtHold3.nif",
+  "sig": "STAT",
+  "obnd": [
+   151,
+   -289,
+   66,
+   802,
+   342,
+   640
+  ]
+ },
+ "ARGWtWreckBunk": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckBunk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -80,
+   -59,
+   -14,
+   67,
+   7,
+   79
+  ]
+ },
+ "ARGWtWreckTable": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -24,
+   -11,
+   42,
+   35,
+   71
+  ]
+ },
+ "ARGWtWreckCords": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckCords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -11,
+   -66,
+   43,
+   -2,
+   5
+  ]
+ },
+ "ARGWtWreckHammock": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckHammock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1,
+   -16,
+   -43,
+   162,
+   37,
+   15
+  ]
+ },
+ "ARGWtDunnage1": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -17,
+   -20,
+   345,
+   17,
+   20,
+   368
+  ]
+ },
+ "ARGWtDunnage2": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -30,
+   356,
+   28,
+   31,
+   381
+  ]
+ },
+ "ARGWtDunnage3": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -28,
+   83,
+   26,
+   28,
+   108
+  ]
+ },
+ "ARGWtDunnage4": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -27,
+   -29,
+   48,
+   27,
+   29,
+   72
+  ]
+ },
+ "ARGWtDunnage5": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -21,
+   103,
+   19,
+   22,
+   126
+  ]
+ },
+ "ARGWtDunnage6": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -22,
+   78,
+   20,
+   23,
+   101
+  ]
+ },
+ "ARGWtDunnage7": {
+  "model": "Argonia\\WreckTimber\\ARGWtDunnage7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -44,
+   -36,
+   42,
+   44,
+   -8
+  ]
+ },
+ "ARGWtWreckLamp": {
+  "model": "Argonia\\WreckTimber\\ARGWtWreckLamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -19,
+   -19,
+   -94,
+   19,
+   19,
+   10
+  ]
+ }
+}

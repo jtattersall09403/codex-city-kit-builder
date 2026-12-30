@@ -2,8 +2,8 @@
  "things": [
   {"id": "g0", "piece": "strongbox", "role": "container", "put": {"fills": "at-g0"}, "owner": "nobody", "contents": "treasure", "lock": 4, "why": "the captain's weapons and gold, carried up here when the stern began to fill", "pose": [10.281, 1.219, 5.242, 1.5708], "form": "Skyrim.esm:09424C"},
   {"id": "g1", "piece": "small chest", "role": "container", "put": {"fills": "at-g1"}, "owner": "nobody", "contents": "own things", "lock": 1, "why": "a letter case, empty", "pose": [9.739, -1.267, 5.43, 6.2832], "form": "ware:OakChestSmallStore"},
-  {"id": "g2", "piece": "crate", "role": "store", "put": {"fills": "at-g2"}, "user": "nobody", "why": "broken open, picked over", "pose": [0.575, 1.015, 1.312, 0.4], "form": "ware:OpenCrate"},
-  {"id": "g3", "piece": "store barrel", "role": "container", "put": {"fills": "at-g3"}, "owner": "nobody", "contents": "food", "lock": 0, "why": "salt pork, not to be opened", "pose": [-0.58, 2.01, 0.975, 6.2832], "form": "ware:OakBarrelStore"},
+  {"id": "g2", "piece": "crate", "role": "store", "put": {"fills": "at-g2"}, "user": "nobody", "why": "broken open, picked over", "pose": [1.246, 0.319, 1.523, 0.4], "form": "ware:OpenCrate"},
+  {"id": "g3", "piece": "narrow barrel stand", "role": "store", "put": {"fills": "at-g3"}, "user": "nobody", "why": "salt pork, not to be opened", "pose": [-0.589, 1.612, 1.015, 6.2832], "form": "ArgoniaOwn.esp:0F70A6"},
   {"id": "g4", "piece": "rope coil", "role": "store", "put": {"fills": "at-g4"}, "user": "nobody", "why": "a scavenger's line", "pose": [3.433, 1.811, 1.791, 6.2832], "form": "ware:RopeCoil"},
   {"id": "g5", "piece": "tied sack", "role": "store", "put": {"fills": "at-g5"}, "user": "nobody", "why": "nails and copper, bagged to carry off", "pose": [1.771, 2.01, 1.434, 0.5], "form": "ware:TiedSack"},
   {"id": "g6", "piece": "stack of small casks", "role": "store", "put": {"fills": "at-g6"}, "user": "nobody", "why": "jammed against the bulkhead", "pose": [-6.366, 1.811, -0.138, 6.2832], "form": "ArgoniaOwn.esp:0F70B5"},

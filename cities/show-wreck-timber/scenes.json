@@ -1,5 +1,8 @@
 {
  "kit": "wreck-timber",
+ "kits": [
+  "wreck-timber"
+ ],
  "scenes": [
   {
    "id": "keel-beach",

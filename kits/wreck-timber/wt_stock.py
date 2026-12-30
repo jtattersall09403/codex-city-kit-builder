@@ -13,7 +13,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 if str(HERE.parents[0]/'core') not in sys.path: sys.path.insert(0, str(HERE.parents[0]/'core'))
 from lite import craft, wares, mesh  # noqa: E402
-from sheets import cloth, fibre, field, glass, metal, moss, wood  # noqa: E402
+from sheets import cloth, fibre, field, glass, metal, moss, net, wood  # noqa: E402
 from sheets.masonry import lin  # noqa: E402
 
 TAR, SALT, OAK, FIB, SAIL, IRO, GLA, NAME, NET, WEED = 'WtTar', 'WtSalt', 'WtOak', 'WtFibre', 'WtSail', 'WtIron', 'WtGlass', 'WtName', 'WtNet', 'WtWeed'
@@ -66,13 +66,6 @@ def names(n=1024):
     return c.clip(0, 1).astype('f4'), h.astype('f4'), s, metres
 
 
-def net(n=512, seed=3):
-    """Knotted fishing net, a metre of it: tarred twine in lozenges of 6 cm, cut out between. The library's mats and canes have no open mesh."""
-    y, x = (np.mgrid[0:n, 0:n]+.5)/n; w = field.noise(seed, 2, 6, 1.4, shape=(n, n))*.05; p, q = (x+y)*11+w, (x-y)*11-w; a, b = np.abs((p+.5) % 1-.5), np.abs((q+.5) % 1-.5); line = np.minimum(a, b); knot = np.hypot(a, b); t = .075
-    cut = np.clip((t-line)/.02+.5, 0, 1); cut = np.maximum(cut, np.clip((.17-knot)/.03+.5, 0, 1)); h = .003*np.sqrt(np.clip(1-(np.minimum(line, knot*.45)/t)**2, 0, 1)); fine = field.noise(seed+1, 60, 250, .4, shape=(n, n)); c = np.array(lin((116, 98, 70)), 'f4')*(1+.22*fine+.18*field.noise(seed+2, 2, 9, 1.2, shape=(n, n)))[..., None]*(.6+.4*h/.003)[..., None]
-    return c.clip(0, 1).astype('f4'), h.astype('f4'), np.full((n, n), .12, 'f4'), 1., cut.astype('f4')
-
-
 SHEETS = {
     TAR: lambda: wood.timber(wood.Wood(base=(92, 66, 46), grey=.12, smoke=.50, wear=.55, checks=.6, tool='adze', moss=.08, seed=3)),
     SALT: lambda: wood.timber(wood.Wood(base=(150, 128, 102), grey=.72, smoke=.02, wear=.30, checks=.95, knots=6., tool='adze', seed=5)),
@@ -80,7 +73,7 @@ SHEETS = {
     FIB: lambda: fibre.sheet(fibre.Fibre(straw=(158, 134, 92), cane=(140, 116, 80), rope=(132, 108, 74), age=.45)),
     SAIL: lambda: cloth.cloth(CLOTH), IRO: lambda: metal.pair(metal.of(metal.IRON, pits=.45) if hasattr(metal.IRON, 'pits') else metal.IRON, metal.BRONZE),
     GLA: lambda: glass.window(glass.Window(pattern='square', panes=(4, 4), tints=(((104, 128, 104), .5), ((128, 132, 98), .3), ((84, 112, 108), .2)), lead=(52, 40, 30), bar=.016, raised=.010, lamp=(240, 158, 74), dirt=.5), 512),
-    NAME: names, NET: net, WEED: lambda: _small(moss.moss(seed=5, low=(40, 48, 28), high=(96, 104, 54), dry=(92, 70, 40)))}
+    NAME: names, NET: net.net, WEED: lambda: _small(moss.moss(seed=5, low=(40, 48, 28), high=(96, 104, 54), dry=(92, 70, 40)))}
 
 
 def _small(r): return r

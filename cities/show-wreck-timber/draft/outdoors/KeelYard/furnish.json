@@ -1,15 +1,22 @@
 {"room": "KeelYard", "kind": "works", "about": "where the catch is cleaned, dried and argued over", "whose": "the boat family", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
-  {"id": "y0", "piece": "fish frame", "role": "store", "put": {"fills": "at-y0"}, "user": "the boat family", "why": "bream and eel, two days dry", "pose": [7.6, -0.4, -0.003, 6.2832], "form": "ArgonianLakeHouse.esl:000036"},
+  {"id": "bench-goods", "role": "goods", "put": {"on": "bench"}, "goods": "tools", "owner": "the boat family", "amount": "some", "items": ["Here There Be Monsters - Curse of Cipactli.esp:0FA8E5", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:01397E", "Skyrim.esm:03199A"], "why": "oysters half opened"},
   {"id": "y1", "piece": "net basket", "role": "store", "put": {"fills": "at-y1"}, "user": "the boat family", "why": "corks", "pose": [-2.0, 1.5, -0.0, 6.2832], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "y2", "piece": "fish basket", "role": "store", "put": {"fills": "at-y2"}, "user": "the boat family", "why": "this morning's", "pose": [5.4, -0.3, -0.0, 0.3], "form": "King of the Murkmire.esp:08EADB"},
   {"id": "y3", "piece": "fish basket", "role": "store", "put": {"fills": "at-y3"}, "user": "the boat family", "why": "yesterday's", "pose": [5.6, 0.8, -0.0, 1.3], "form": "King of the Murkmire.esp:08EADB"},
   {"id": "y4", "piece": "stool", "role": "seat", "put": {"fills": "at-y4"}, "user": "the boat family", "why": "whoever mends the net", "pose": [-8.2, 1.0, -0.002, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "y5", "piece": "short street bench", "role": "seat", "put": {"fills": "at-y5"}, "user": "the boat family", "why": "the trader sits outside his cask", "pose": [9.8, 1.6, -0.046, 4.7124], "form": "ArgoniaOwn.esp:0F70E9"},
-  {"id": "y6", "piece": "stack of crates", "role": "store", "put": {"fills": "at-y6"}, "user": "the boat family", "why": "what came ashore this week", "pose": [10.6, 0.3, -0.109, 0.2], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "y5", "piece": "short street bench", "role": "seat", "put": {"fills": "at-y5"}, "user": "the boat family", "why": "the trader sits outside his cask", "pose": [9.8, 1.6, -0.028, 4.7124], "form": "ArgoniaOwn.esp:0F70E9"},
   {"id": "y7", "piece": "rope and net on a post", "role": "store", "put": {"fills": "at-y7"}, "user": "the boat family", "why": "a line for whoever needs one", "pose": [-0.2, -1.9, -0.0, 6.2832], "form": "ArgoniaOwn.esp:0F70D9"},
   {"id": "y8", "piece": "tall jar", "role": "store", "put": {"fills": "at-y8"}, "user": "the boat family", "why": "water at the door", "pose": [1.1, 1.8, -0.0, 6.2832], "form": "ware:OilJar"},
   {"id": "y9", "piece": "rope coil", "role": "store", "put": {"fills": "at-y9"}, "user": "the boat family", "why": "the anchor line", "pose": [-3.3, -1.6, -0.0, 6.2832], "form": "ware:RopeCoil"},
-  {"id": "y10", "piece": "murk jar", "role": "store", "put": {"fills": "at-y10"}, "user": "the boat family", "why": "lamp oil", "pose": [9.0, 2.2, -0.0, 6.2832], "form": "King of the Murkmire.esp:0A3261"}
+  {"id": "y10", "piece": "murk jar", "role": "store", "put": {"fills": "at-y10"}, "user": "the boat family", "why": "lamp oil", "pose": [9.0, 2.2, 0.0, 6.2832], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "af01", "piece": "small crate", "role": "store", "put": {"fills": "at-af01"}, "user": "the boat family", "why": "odds from a wreck", "pose": [-0.65, 0.9, -0.0, 1.9635], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "af02", "piece": "rope coil", "role": "store", "put": {"fills": "at-af02"}, "user": "the boat family", "why": "a spare line", "pose": [-6.05, 2.0, -0.0, 1.9635], "form": "ware:RopeCoil"},
+  {"id": "af04", "piece": "wide basket", "role": "store", "put": {"fills": "at-af04"}, "user": "the boat family", "why": "washing", "pose": [-7.15, -0.7, -0.0, 2.7489], "form": "King of the Murkmire.esp:08EADD"},
+  {"id": "af13", "piece": "murk jar", "role": "store", "put": {"fills": "at-af13"}, "user": "the boat family", "why": "lamp oil", "pose": [9.75, -0.4, -0.112, 3.927], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "af14", "piece": "deep basket", "role": "store", "put": {"fills": "at-af14"}, "user": "the boat family", "why": "reed", "pose": [6.05, -2.6, -0.039, 1.1781], "form": "ware:DeepBasket"},
+  {"id": "af15", "piece": "tall jar", "role": "store", "put": {"fills": "at-af15"}, "user": "the boat family", "why": "water", "pose": [-4.85, 1.2, -0.0, 1.9635], "form": "ware:OilJar"},
+  {"id": "af21", "piece": "stack of crates", "role": "store", "put": {"fills": "at-af21"}, "user": "the boat family", "why": "what came ashore this week", "pose": [-3.65, 0.8, -0.0, 4.7124], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "af22", "piece": "net basket", "role": "store", "put": {"fills": "at-af22"}, "user": "the boat family", "why": "floats and twine", "pose": [5.95, -1.9, -0.004, 2.7489], "form": "ccBGSSSE001-Fish.esm:000D6F"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

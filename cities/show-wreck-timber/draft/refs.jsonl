@@ -1,0 +1,144 @@
+{"id": "keel-beach/0-KeelHouse", "key": "ARGWtKeelHouse", "section": "keel-beach", "pos": [0.0, 630.0, 72.1], "turn": -0.0, "scale": 1.0, "what": "the largest hull, keel up: a boat family's house"}
+{"id": "keel-beach/1-Leaf", "key": "ARGWtLeaf", "section": "keel-beach", "pos": [129.5, 383.2, 73.5], "turn": -0.0, "scale": 1.0, "what": "the house's door, cut in her side"}
+{"id": "keel-beach/2-CaskShop", "key": "ARGWtCaskShop", "section": "keel-beach", "pos": [1225.0, 665.0, 77.0], "turn": 2.0, "scale": 1.0, "what": "a cask as large as a house, a shop in it"}
+{"id": "keel-beach/3-Leaf", "key": "ARGWtLeaf", "section": "keel-beach", "pos": [1096.8, 477.3, 98.7], "turn": 0.429204, "scale": 1.0, "what": "the shop's door in the head of the cask"}
+{"id": "keel-beach/4-CaskStep", "key": "ARGWtCaskStep", "section": "keel-beach", "pos": [1108.5, 410.4, 77.0], "turn": -1.141593, "scale": 1.0, "what": "a step up to the shop"}
+{"id": "keel-beach/5-BracketLamp", "key": "ARGWtBracketLamp", "section": "keel-beach", "pos": [1195.7, 424.4, 241.5], "turn": 0.429204, "scale": 1.0, "what": "BracketLamp"}
+{"id": "keel-beach/6-BracketLamp", "key": "ARGWtBracketLamp", "section": "keel-beach", "pos": [102.9, 384.6, 212.1], "turn": -0.0, "scale": 1.0, "what": "BracketLamp"}
+{"id": "keel-beach/7-BoatShed", "key": "ARGWtBoatShed", "section": "keel-beach", "pos": [-1400.0, 560.0, 66.5], "turn": -0.12, "scale": 1.0, "what": "a worn-out smack slung keel up for a boat shed"}
+{"id": "keel-beach/8-BoatOnStocks", "key": "ARGWtBoatOnStocks", "section": "keel-beach", "pos": [-1400.0, 560.0, 109.9], "turn": -0.12, "scale": 1.0, "what": "a boat being mended"}
+{"id": "keel-beach/9-Stocks", "key": "ARGWtStocks", "section": "keel-beach", "pos": [-1400.0, 560.0, 66.5], "turn": -0.12, "scale": 1.0, "what": "the stocks under it"}
+{"id": "keel-beach/10-NetMast1", "key": "ARGWtNetMast1", "section": "keel-beach", "pos": [-700.0, 84.0, 54.4], "turn": -0.0, "scale": 1.0, "what": "a mast from a wreck, leaning, that holds the nets"}
+{"id": "keel-beach/11-NetMast2", "key": "ARGWtNetMast2", "section": "keel-beach", "pos": [392.0, 21.0, 73.1], "turn": -0.0, "scale": 1.0, "what": "a mast from a wreck, leaning, that holds the nets"}
+{"id": "keel-beach/12-NetMast3", "key": "ARGWtNetMast3", "section": "keel-beach", "pos": [868.0, 252.0, 65.1], "turn": -0.0, "scale": 1.0, "what": "a mast from a wreck, leaning, that holds the nets"}
+{"id": "keel-beach/13-NetMast4", "key": "ARGWtNetMast4", "section": "keel-beach", "pos": [-805.0, 1155.0, 86.5], "turn": -0.0, "scale": 1.0, "what": "a mast from a wreck, leaning, that holds the nets"}
+{"id": "keel-beach/14-NetMast5", "key": "ARGWtNetMast5", "section": "keel-beach", "pos": [665.0, 1295.0, 81.7], "turn": -0.0, "scale": 1.0, "what": "a mast from a wreck, leaning, that holds the nets"}
+{"id": "keel-beach/15-NetTent", "key": "ARGWtNetTent", "section": "keel-beach", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "nets hung to dry over the houses like one great tent"}
+{"id": "keel-beach/16-Jetty", "key": "ARGWtJetty", "section": "keel-beach", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a jetty of old masts"}
+{"id": "keel-beach/17-Skiff", "key": "ARGWtSkiff", "section": "keel-beach", "pos": [399.0, -1015.0, 0.0], "turn": -1.45, "scale": 1.0, "what": "a family's boat, afloat"}
+{"id": "keel-beach/18-SkiffTurned", "key": "ARGWtSkiffTurned", "section": "keel-beach", "pos": [644.0, 70.0, 61.8], "turn": -0.5, "scale": 1.0, "what": "a punt turned over on trestles"}
+{"id": "keel-beach/19-Bollard", "key": "ARGWtBollard", "section": "keel-beach", "pos": [332.5, -805.0, 38.5], "turn": -0.0, "scale": 1.0, "what": "Bollard"}
+{"id": "keel-beach/20-Capstan", "key": "ARGWtCapstan", "section": "keel-beach", "pos": [-441.0, 238.0, 73.5], "turn": -0.2, "scale": 1.0, "what": "the capstan that brought every hull up"}
+{"id": "keel-beach/21-Slip", "key": "ARGWtSlip", "section": "keel-beach", "pos": [-1015.0, -595.0, -14.0], "turn": -1.5, "scale": 1.0, "what": "worn logs down to the water"}
+{"id": "keel-beach/22-Heron", "key": "ARGWtHeron", "section": "keel-beach", "pos": [63.0, -91.0, 73.1], "turn": 1.4, "scale": 1.0, "what": "a heron from the bow of the first boat"}
+{"id": "keel-beach/23-NetHeap", "key": "ARGWtNetHeap", "section": "keel-beach", "pos": [-231.0, 294.0, 73.5], "turn": -0.4, "scale": 1.0, "what": "NetHeap"}
+{"id": "keel-beach/24-NetHeap", "key": "ARGWtNetHeap", "section": "keel-beach", "pos": [791.0, 434.0, 76.3], "turn": -2.4, "scale": 1.0, "what": "NetHeap"}
+{"id": "keel-beach/25-Coil", "key": "ARGWtCoil", "section": "keel-beach", "pos": [-532.0, 84.0, 70.9], "turn": -0.0, "scale": 1.0, "what": "Coil"}
+{"id": "keel-beach/26-Anchor", "key": "ARGWtAnchor", "section": "keel-beach", "pos": [-182.0, -112.0, 70.3], "turn": -2.2, "scale": 1.0, "what": "Anchor"}
+{"id": "keel-beach/27-DoorAwning", "key": "ARGWtDoorAwning", "section": "keel-beach", "pos": [-63.0, 304.5, 73.5], "turn": -0.0, "scale": 1.0, "what": "a sail for shade beside the door, a bench under it"}
+{"id": "keel-beach/28-Garlands", "key": "ARGWtGarlands", "section": "keel-beach", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "corks and shells strung from the masts to the houses"}
+{"id": "keel-beach/29-MendingNet", "key": "ARGWtMendingNet", "section": "keel-beach", "pos": [-532.0, 350.0, 73.5], "turn": -0.5, "scale": 1.0, "what": "a net stretched for mending"}
+{"id": "keel-beach/30-BeachWalk", "key": "ARGWtBeachWalk", "section": "keel-beach", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "planks from the jetty to the door"}
+{"id": "freebooters-berth/0-ShipAft", "key": "ARGWtShipAft", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "the after half of the great ship, her side opened for the hall"}
+{"id": "freebooters-berth/1-ShipFore", "key": "ARGWtShipFore", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "the fore half of her"}
+{"id": "freebooters-berth/2-ShipDeck", "key": "ARGWtShipDeck", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "her main deck"}
+{"id": "freebooters-berth/3-Poop", "key": "ARGWtPoop", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "the poop over the captain's cabin"}
+{"id": "freebooters-berth/4-Forecastle", "key": "ARGWtForecastle", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "her forecastle and the veiled woman"}
+{"id": "freebooters-berth/5-Rig", "key": "ARGWtRig", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "her masts, yards, washing and masthead lamp"}
+{"id": "freebooters-berth/6-Shores", "key": "ARGWtShores", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "the shores that hold her upright"}
+{"id": "freebooters-berth/7-HallLeaf", "key": "ARGWtHallLeaf", "section": "freebooters-berth", "pos": [12586.0, -261.8, 102.9], "turn": -0.0, "scale": 1.0, "what": "the hall's door in the ship's side"}
+{"id": "freebooters-berth/8-Walk1", "key": "ARGWtWalk1", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the plank street along her side"}
+{"id": "freebooters-berth/9-Walk2", "key": "ARGWtWalk2", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the plank street round her bow"}
+{"id": "freebooters-berth/10-HallPorch", "key": "ARGWtHallPorch", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the sail and the threshold before the hall's door"}
+{"id": "freebooters-berth/11-BerthBracket", "key": "ARGWtBerthBracket", "section": "freebooters-berth", "pos": [12565.0, -262.5, 241.5], "turn": -0.0, "scale": 1.0, "what": "BerthBracket"}
+{"id": "freebooters-berth/12-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [11368.0, -553.0, 100.1], "turn": -0.6, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/13-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [13034.0, -560.0, 100.1], "turn": -1.57, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/14-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [13650.0, -469.0, 100.1], "turn": -2.2, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/15-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [11144.0, 350.0, 15.4], "turn": -0.0, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/16-PostLamp", "key": "ARGWtPostLamp", "section": "freebooters-berth", "pos": [14042.0, 315.0, 24.1], "turn": -3.1, "scale": 1.0, "what": "PostLamp"}
+{"id": "freebooters-berth/17-ShipStair", "key": "ARGWtShipStair", "section": "freebooters-berth", "pos": [12743.5, -388.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "the stair up to her deck"}
+{"id": "freebooters-berth/18-StairHead", "key": "ARGWtStairHead", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the landing at the head of the stair"}
+{"id": "freebooters-berth/19-RibHouse", "key": "ARGWtRibHouse", "section": "freebooters-berth", "pos": [13020.0, 1330.0, 133.0], "turn": 0.12, "scale": 1.0, "what": "a stripped hull roofed with sails, where crews drink in the open"}
+{"id": "freebooters-berth/20-Berthed", "key": "ARGWtBerthed", "section": "freebooters-berth", "pos": [11970.0, -714.0, 0.0], "turn": -0.1, "scale": 1.0, "what": "a crew boat alongside"}
+{"id": "freebooters-berth/21-Berthed", "key": "ARGWtBerthed", "section": "freebooters-berth", "pos": [13055.0, -700.0, 0.0], "turn": -3.0, "scale": 1.0, "what": "Berthed"}
+{"id": "freebooters-berth/22-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [11655.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
+{"id": "freebooters-berth/23-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [12278.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
+{"id": "freebooters-berth/24-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [12852.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
+{"id": "freebooters-berth/25-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [13426.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
+{"id": "freebooters-berth/26-Chains", "key": "ARGWtChains", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "mooring chain, and her cable still down to her anchor"}
+{"id": "freebooters-berth/27-BerthAnchor", "key": "ARGWtBerthAnchor", "section": "freebooters-berth", "pos": [14448.0, -588.0, -39.9], "turn": -2.5, "scale": 1.0, "what": "BerthAnchor"}
+{"id": "freebooters-berth/28-BerthCoil", "key": "ARGWtBerthCoil", "section": "freebooters-berth", "pos": [13482.0, -399.0, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthCoil"}
+{"id": "freebooters-berth/29-BerthCoil", "key": "ARGWtBerthCoil", "section": "freebooters-berth", "pos": [12502.0, 1036.0, 94.5], "turn": -0.0, "scale": 1.0, "what": "BerthCoil"}
+{"id": "freebooters-berth/30-QuayWoman", "key": "ARGWtQuayWoman", "section": "freebooters-berth", "pos": [11536.0, 672.0, 26.7], "turn": -2.4, "scale": 1.0, "what": "a figurehead on the quay for the ships that sailed to Thras"}
+{"id": "hung-boats/0-Stack1", "key": "ARGWtStack1", "section": "hung-boats", "pos": [24738.0, 581.0, 31.5], "turn": -0.0, "scale": 1.0, "what": "a rock that a boat hangs from"}
+{"id": "hung-boats/1-Stack2", "key": "ARGWtStack2", "section": "hung-boats", "pos": [25683.0, 406.0, 32.4], "turn": -0.7, "scale": 1.0, "what": "a rock that a boat hangs from"}
+{"id": "hung-boats/2-Stack3", "key": "ARGWtStack3", "section": "hung-boats", "pos": [24598.0, 1050.0, 48.0], "turn": -1.4, "scale": 1.0, "what": "a rock that a boat hangs from"}
+{"id": "hung-boats/3-Stack4", "key": "ARGWtStack4", "section": "hung-boats", "pos": [25410.0, 1155.0, 34.7], "turn": -2.1, "scale": 1.0, "what": "a rock that a boat hangs from"}
+{"id": "hung-boats/4-Stack5", "key": "ARGWtStack5", "section": "hung-boats", "pos": [26082.0, 1085.0, 42.9], "turn": -2.8, "scale": 1.0, "what": "a rock that a boat hangs from"}
+{"id": "hung-boats/5-Stack6", "key": "ARGWtStack6", "section": "hung-boats", "pos": [24115.0, 665.0, 57.2], "turn": -3.5, "scale": 1.0, "what": "a rock that a boat hangs from"}
+{"id": "hung-boats/6-Boulder1", "key": "ARGWtBoulder1", "section": "hung-boats", "pos": [24976.0, -84.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "Boulder1"}
+{"id": "hung-boats/7-Boulder2", "key": "ARGWtBoulder2", "section": "hung-boats", "pos": [25522.0, 28.0, 66.5], "turn": -1.1, "scale": 1.0, "what": "Boulder2"}
+{"id": "hung-boats/8-Boulder3", "key": "ARGWtBoulder3", "section": "hung-boats", "pos": [25914.0, 280.0, 68.5], "turn": -2.2, "scale": 1.0, "what": "Boulder3"}
+{"id": "hung-boats/9-Boulder4", "key": "ARGWtBoulder4", "section": "hung-boats", "pos": [24395.0, 315.0, 67.6], "turn": -3.3, "scale": 1.0, "what": "Boulder4"}
+{"id": "hung-boats/10-Boulder5", "key": "ARGWtBoulder5", "section": "hung-boats", "pos": [26425.0, 350.0, 76.1], "turn": -4.4, "scale": 1.0, "what": "Boulder5"}
+{"id": "hung-boats/11-Boulder6", "key": "ARGWtBoulder6", "section": "hung-boats", "pos": [25095.0, 966.0, 66.5], "turn": -5.5, "scale": 1.0, "what": "Boulder6"}
+{"id": "hung-boats/12-Boulder7", "key": "ARGWtBoulder7", "section": "hung-boats", "pos": [25830.0, 784.0, 75.7], "turn": -6.6, "scale": 1.0, "what": "Boulder7"}
+{"id": "hung-boats/13-Boulder8", "key": "ARGWtBoulder8", "section": "hung-boats", "pos": [23870.0, 980.0, 116.0], "turn": -7.7, "scale": 1.0, "what": "Boulder8"}
+{"id": "hung-boats/14-BigBoat", "key": "ARGWtBigBoat", "section": "hung-boats", "pos": [25200.0, 490.0, 66.5], "turn": 0.16, "scale": 1.0, "what": "the largest boat, keel up between two rocks at the height of a house"}
+{"id": "hung-boats/15-BoatSlings", "key": "ARGWtBoatSlings", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the ropes that lower it in a minute, and the sails that are its walls"}
+{"id": "hung-boats/16-CampLamp", "key": "ARGWtCampLamp", "section": "hung-boats", "pos": [25241.5, 483.3, 446.6], "turn": -0.0, "scale": 1.0, "what": "CampLamp"}
+{"id": "hung-boats/17-CampLamp", "key": "ARGWtCampLamp", "section": "hung-boats", "pos": [25022.6, 532.8, 446.6], "turn": -0.0, "scale": 1.0, "what": "CampLamp"}
+{"id": "hung-boats/18-CampFire", "key": "ARGWtCampFire", "section": "hung-boats", "pos": [25291.0, 280.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampFire"}
+{"id": "hung-boats/19-SmokeFire", "key": "ARGWtSmokeFire", "section": "hung-boats", "pos": [26068.0, 651.0, 77.0], "turn": -0.0, "scale": 1.0, "what": "SmokeFire"}
+{"id": "hung-boats/20-SmallBoat", "key": "ARGWtSmallBoat", "section": "hung-boats", "pos": [26124.0, 672.0, 77.0], "turn": -0.5, "scale": 1.0, "what": "a smaller boat over the smoking fire"}
+{"id": "hung-boats/21-SleepBoat", "key": "ARGWtSleepBoat", "section": "hung-boats", "pos": [24374.0, 658.0, 81.4], "turn": 0.7, "scale": 1.0, "what": "another, over four bedrolls"}
+{"id": "hung-boats/22-Hulk", "key": "ARGWtHulk", "section": "hung-boats", "pos": [25725.0, -1435.0, -108.5], "turn": -2.72, "scale": 1.0, "what": "a dead hulk, moored for good"}
+{"id": "hung-boats/23-HulkDeck", "key": "ARGWtHulkDeck", "section": "hung-boats", "pos": [25725.0, -1435.0, -108.5], "turn": -2.72, "scale": 1.0, "what": "the tent on her deck"}
+{"id": "hung-boats/24-SparLamp", "key": "ARGWtSparLamp", "section": "hung-boats", "pos": [26068.1, -1696.3, 399.0], "turn": -0.0, "scale": 1.0, "what": "SparLamp"}
+{"id": "hung-boats/25-HoldHatch", "key": "ARGWtHoldHatch", "section": "hung-boats", "pos": [25851.5, -1447.2, 157.5], "turn": -2.72, "scale": 1.0, "what": "the hatch to the hulk's hold"}
+{"id": "hung-boats/26-CampWalk", "key": "ARGWtCampWalk", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "planks out to the hulk"}
+{"id": "hung-boats/27-HulkSteps", "key": "ARGWtHulkSteps", "section": "hung-boats", "pos": [25398.2, -1599.1, 70.0], "turn": -5.861593, "scale": 1.0, "what": "steps up her side"}
+{"id": "hung-boats/28-HulkLanding", "key": "ARGWtHulkLanding", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "HulkLanding"}
+{"id": "hung-boats/29-HulkBridge", "key": "ARGWtHulkBridge", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "HulkBridge"}
+{"id": "hung-boats/30-LandingLamp", "key": "ARGWtLandingLamp", "section": "hung-boats", "pos": [25700.3, -1815.2, 66.5], "turn": -5.861593, "scale": 1.0, "what": "LandingLamp"}
+{"id": "hung-boats/31-LandingLamp", "key": "ARGWtLandingLamp", "section": "hung-boats", "pos": [25249.0, -252.0, 59.6], "turn": -2.4, "scale": 1.0, "what": "LandingLamp"}
+{"id": "hung-boats/32-HulkChain", "key": "ARGWtHulkChain", "section": "hung-boats", "pos": [25200.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "one chain that holds her"}
+{"id": "hung-boats/33-RunBoat", "key": "ARGWtRunBoat", "section": "hung-boats", "pos": [24780.0, -322.0, 53.9], "turn": -1.2, "scale": 1.0, "what": "a run boat drawn up"}
+{"id": "hung-boats/34-RunBoat", "key": "ARGWtRunBoat", "section": "hung-boats", "pos": [24878.0, -1085.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "RunBoat"}
+{"id": "hung-boats/35-CampNet", "key": "ARGWtCampNet", "section": "hung-boats", "pos": [25550.0, 602.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampNet"}
+{"id": "hung-boats/36-CampCoil", "key": "ARGWtCampCoil", "section": "hung-boats", "pos": [25046.0, 182.0, 66.5], "turn": -0.0, "scale": 1.0, "what": "CampCoil"}
+{"id": "hung-boats/37-CampAnchor", "key": "ARGWtCampAnchor", "section": "hung-boats", "pos": [24598.0, -154.0, 49.2], "turn": -0.8, "scale": 1.0, "what": "CampAnchor"}
+{"id": "hung-boats/38-CampShrine", "key": "ARGWtCampShrine", "section": "hung-boats", "pos": [24878.0, 392.0, 66.5], "turn": 1.0, "scale": 1.0, "what": "a board of knotted cords for boats that did not come back"}
+{"id": "sawn-street/0-StoreLength", "key": "ARGWtStoreLength", "section": "sawn-street", "pos": [37800.0, 0.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "the waist of the ship, a house the full width of her"}
+{"id": "sawn-street/1-StoreLeaf", "key": "ARGWtStoreLeaf", "section": "sawn-street", "pos": [38138.1, -38.5, 165.9], "turn": -1.570796, "scale": 1.0, "what": "the store's door in the sawn face"}
+{"id": "sawn-street/2-StoreSteps", "key": "ARGWtStoreSteps", "section": "sawn-street", "pos": [38227.0, 0.0, 112.0], "turn": -3.141593, "scale": 1.0, "what": "steps up from the street"}
+{"id": "sawn-street/3-StoreFront", "key": "ARGWtStoreFront", "section": "sawn-street", "pos": [37800.0, 0.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "StoreFront"}
+{"id": "sawn-street/4-StreetLamp", "key": "ARGWtStreetLamp", "section": "sawn-street", "pos": [38141.6, 70.0, 304.5], "turn": -1.570796, "scale": 1.0, "what": "StreetLamp"}
+{"id": "sawn-street/5-BowForge", "key": "ARGWtBowForge", "section": "sawn-street", "pos": [37912.0, 0.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "her bow, open at the cut: the forge"}
+{"id": "sawn-street/6-ForgeLamp", "key": "ARGWtForgeLamp", "section": "sawn-street", "pos": [38584.0, -112.0, 472.5], "turn": -0.0, "scale": 1.0, "what": "ForgeLamp"}
+{"id": "sawn-street/7-SledgeBeams", "key": "ARGWtSledgeBeams", "section": "sawn-street", "pos": [37800.0, 0.0, 108.5], "turn": -0.0, "scale": 1.0, "what": "the beams she was dragged on"}
+{"id": "sawn-street/8-SternHouse", "key": "ARGWtSternHouse", "section": "sawn-street", "pos": [36995.0, 525.0, 132.3], "turn": -0.42, "scale": 1.0, "what": "a lugger's stern on runners, a net-maker's house"}
+{"id": "sawn-street/9-StoreLeaf", "key": "ARGWtStoreLeaf", "section": "sawn-street", "pos": [36935.9, 456.5, 186.2], "turn": -1.990796, "scale": 1.0, "what": "the door in her sawn face"}
+{"id": "sawn-street/10-SternSteps", "key": "ARGWtSternSteps", "section": "sawn-street", "pos": [37039.7, 545.0, 112.0], "turn": -3.561593, "scale": 1.0, "what": "SternSteps"}
+{"id": "sawn-street/11-StreetLamp", "key": "ARGWtStreetLamp", "section": "sawn-street", "pos": [36956.2, 419.5, 321.3], "turn": -1.990796, "scale": 1.0, "what": "StreetLamp"}
+{"id": "sawn-street/12-StreetCapstan", "key": "ARGWtStreetCapstan", "section": "sawn-street", "pos": [37364.3, 659.3, 112.0], "turn": -0.3, "scale": 1.0, "what": "the capstan that wound her here"}
+{"id": "sawn-street/13-CapstanRope", "key": "ARGWtCapstanRope", "section": "sawn-street", "pos": [37800.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "CapstanRope"}
+{"id": "sawn-street/14-StreetAnchor", "key": "ARGWtStreetAnchor", "section": "sawn-street", "pos": [37896.3, 491.3, 103.6], "turn": -2.941593, "scale": 1.0, "what": "StreetAnchor"}
+{"id": "sawn-street/15-Grooves", "key": "ARGWtGrooves", "section": "sawn-street", "pos": [35908.4, 39.8, 108.5], "turn": -0.42, "scale": 1.0, "what": "the logs she came over"}
+{"id": "sawn-street/16-StreetNet", "key": "ARGWtStreetNet", "section": "sawn-street", "pos": [37485.0, 980.0, 112.0], "turn": -0.6, "scale": 1.0, "what": "a net stretched to mend"}
+{"id": "sawn-street/17-StreetCoil", "key": "ARGWtStreetCoil", "section": "sawn-street", "pos": [38346.0, -378.0, 112.0], "turn": -0.0, "scale": 1.0, "what": "StreetCoil"}
+{"id": "sawn-street/18-PlankPile", "key": "ARGWtPlankPile", "section": "sawn-street", "pos": [37730.0, -441.0, 112.0], "turn": -0.12, "scale": 1.0, "what": "her own planks, stacked for sale"}
+{"id": "broken-ship/0-WreckAft", "key": "ARGWtWreckAft", "section": "broken-ship", "pos": [50400.0, 420.0, 73.5], "turn": -0.22, "scale": 1.0, "what": "the after half of the wreck, drowned to her stern lights"}
+{"id": "broken-ship/1-WreckFore", "key": "ARGWtWreckFore", "section": "broken-ship", "pos": [50400.0, 420.0, 73.5], "turn": -0.22, "scale": 1.0, "what": "the fore half, up on the rock"}
+{"id": "broken-ship/2-WreckDecks", "key": "ARGWtWreckDecks", "section": "broken-ship", "pos": [50400.0, 420.0, 73.5], "turn": -0.22, "scale": 1.0, "what": "her decks, the stump of her mast and the veiled woman over the beach"}
+{"id": "broken-ship/3-FallenMast", "key": "ARGWtFallenMast", "section": "broken-ship", "pos": [50778.0, 168.0, 39.0], "turn": -2.891593, "scale": 1.0, "what": "her mainmast across the sand, a sail still on it"}
+{"id": "broken-ship/4-BowRock", "key": "ARGWtBowRock", "section": "broken-ship", "pos": [51304.6, 617.6, -49.0], "turn": -0.4, "scale": 1.0, "what": "the rock she climbed"}
+{"id": "broken-ship/5-WreckRock0", "key": "ARGWtWreckRock0", "section": "broken-ship", "pos": [51205.0, 245.0, 71.1], "turn": -0.0, "scale": 1.0, "what": "WreckRock0"}
+{"id": "broken-ship/6-WreckRock1", "key": "ARGWtWreckRock1", "section": "broken-ship", "pos": [51765.0, 455.0, 101.0], "turn": -1.0, "scale": 1.0, "what": "WreckRock1"}
+{"id": "broken-ship/7-WreckRock2", "key": "ARGWtWreckRock2", "section": "broken-ship", "pos": [51590.0, 952.0, 131.5], "turn": -2.0, "scale": 1.0, "what": "WreckRock2"}
+{"id": "broken-ship/8-WreckRock3", "key": "ARGWtWreckRock3", "section": "broken-ship", "pos": [50995.0, 882.0, 135.3], "turn": -3.0, "scale": 1.0, "what": "WreckRock3"}
+{"id": "broken-ship/9-WreckRock4", "key": "ARGWtWreckRock4", "section": "broken-ship", "pos": [50085.0, -420.0, -68.3], "turn": -4.0, "scale": 1.0, "what": "WreckRock4"}
+{"id": "broken-ship/10-WreckRock5", "key": "ARGWtWreckRock5", "section": "broken-ship", "pos": [49070.0, 280.0, -80.1], "turn": -5.0, "scale": 1.0, "what": "WreckRock5"}
+{"id": "broken-ship/11-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50652.0, -182.0, 27.6], "turn": -0.3, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/12-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50190.0, -308.0, -41.3], "turn": -1.7, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/13-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [51058.0, -28.0, 6.1], "turn": -2.5, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/14-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [49882.0, 854.0, -21.0], "turn": -0.8, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/15-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50470.0, 980.0, 63.7], "turn": -2.1, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/16-WreckRigging", "key": "ARGWtWreckRigging", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "what is left of her rigging, and weed"}
+{"id": "broken-ship/17-WreckLid", "key": "ARGWtWreckLid", "section": "broken-ship", "pos": [50773.8, 509.1, 600.7], "turn": -0.22, "scale": 1.0, "what": "the fore hatch, down into the hold"}
+{"id": "broken-ship/18-Scavengers", "key": "ARGWtScavengers", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the scavengers' ramp to her deck"}
+{"id": "broken-ship/19-RampHead", "key": "ARGWtRampHead", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "RampHead"}
+{"id": "broken-ship/20-WreckPost", "key": "ARGWtWreckPost", "section": "broken-ship", "pos": [52122.0, 28.0, 70.0], "turn": -0.4, "scale": 1.0, "what": "WreckPost"}
+{"id": "broken-ship/21-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 26.9], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
+{"id": "broken-ship/22-WreckAnchor", "key": "ARGWtWreckAnchor", "section": "broken-ship", "pos": [49945.0, -378.0, -74.6], "turn": -1.0, "scale": 1.0, "what": "WreckAnchor"}
+{"id": "broken-ship/23-WreckFire", "key": "ARGWtWreckFire", "section": "broken-ship", "pos": [51800.0, -154.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "WreckFire"}

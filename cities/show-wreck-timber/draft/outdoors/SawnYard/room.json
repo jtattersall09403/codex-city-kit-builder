@@ -200,10 +200,10 @@
    "id": "at-y8",
    "role": "store",
    "position": [
-    2.4,
-    -2.3,
+    2.3,
+    -2.6,
     0.01,
-    -1.5708
+    1.5708
    ],
    "extent": [
     0.98,
@@ -229,18 +229,130 @@
    "built": false
   },
   {
+   "id": "at-board",
+   "role": "store",
+   "position": [
+    -1.7,
+    1.2,
+    0.01,
+    1.5708
+   ],
+   "extent": [
+    1.405,
+    0.867,
+    0.853
+   ],
+   "built": false
+  },
+  {
    "id": "at-stone",
    "role": "store",
    "position": [
-    2.3,
+    1.6,
     0.9,
     0.01,
-    -1.5708
+    1.5708
    ],
    "extent": [
     0.574,
     1.674,
     0.986
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af00",
+   "role": "store",
+   "position": [
+    -2.75,
+    6.15,
+    0.01,
+    1.1781
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af01",
+   "role": "store",
+   "position": [
+    2.45,
+    -0.95,
+    0.01,
+    1.9635
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af02",
+   "role": "store",
+   "position": [
+    1.25,
+    -4.45,
+    0.01,
+    -1.9635
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af03",
+   "role": "store",
+   "position": [
+    -2.05,
+    6.05,
+    0.01,
+    -1.5708
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af04",
+   "role": "store",
+   "position": [
+    -2.05,
+    -2.65,
+    0.01,
+    -1.5708
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-af05",
+   "role": "store",
+   "position": [
+    -2.65,
+    -3.25,
+    0.01,
+    2.3562
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
    ],
    "built": false
   }

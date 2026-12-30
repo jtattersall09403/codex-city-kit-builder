@@ -173,8 +173,8 @@ def stern(L, P, lights=((-1, .42), (0, .42), (1, .42)), rows=((.62, .95),), lamp
         m.solid((a-.82, 0, zc+.45), (.1, 2*half, .9))
     t = float(L.top(x))
     if crown:          # the carved head of her stern: a bent bow of board, shells down each side
-        W = float(L.half(x, t)); y = np.linspace(-1, 1, 15); up = lambda q: t+(.20+.11*L.B)*(1-np.abs(q)**2.2)+.10*np.cos(q*3*math.pi)*(1-np.abs(q)); pts = [face(-W, t-.05, .05), face(W, t-.05, .05), *[face(q*W, float(up(q)), .05) for q in y[::-1]]]; k = P.trim.metres; uv = [(p[1]/k, float(P.trim.v('board2', .1+.8*min(1, (p[2]-t+.05)/1.3)))) for p in pts]
-        m.poly(P.trim.mat, pts[::-1], uv[::-1], .8*P.tone); m.poly(P.trim.mat, [p+arr(.10, 0, 0) for p in pts], uv, .7*P.tone); craft.bent(m, [face(q*W, float(up(q))+.02, 0.) for q in y], .20, .13, P.trim, 'beam0', up=(1, 0, 0), arris=.02, col=1.02*P.tone)
+        W = float(L.half(x, t)); y = np.linspace(-1, 1, 15); up = lambda q: t+(.20+.11*L.B)*(1-np.abs(q)**2.2)+.10*np.cos(q*3*math.pi)*(1-np.abs(q)); head = Polygon([(-W, t-.05), (W, t-.05), *[(q*W, float(up(q))) for q in y[::-1]]]); [hull.boarded(m, head, lambda s_, h_, o_, w=w: np.array([face(a, h, .05+o_ if w > 0 else -.05-o_) for a, h in zip(s_, h_)]), P.trim, .3, False, .8*P.tone, 5, lift=0.) for w in (1, -1)]
+        craft.bent(m, [face(q*W, float(up(q))+.02, 0.) for q in y], .20, .13, P.trim, 'beam0', up=(1, 0, 0), arris=.02, col=1.02*P.tone)
         for s in (-1, 0, 1): c = face(s*W*.52, t+(.42 if s == 0 else .26)*L.B/9+.10, .07); fan(m, P, c, n, .10+.030*L.B*(1.25 if s == 0 else .8))
     if name is not None: w = min(2.2, W*1.1); zc = L.D*rows[-1][0]+rows[-1][1]/2+.42 if L.D*rows[-1][0]+rows[-1][1]/2+.7 < t else t-.12; nameboard(m, name, face(0, zc, .14), (0, -1, 0), Z, n, w)
     for i in range(lamp):
@@ -459,11 +459,7 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, upright=False, only_in=False, va
         for x in (-l/2+.10, -l/2+.75, -l*.17, l*.17, l/2-.75, l/2-.10): q = R(x); craft.turned(m, (x-.07, 0, c), (1, 0, 0), [(0, q+.004), (.01, q+.022), (.13, q+.022), (.14, q+.004)], P.metal, 'strap', staves, cap=False)
         for s in (-1, 1):
             q = R(l/2)-.10; x = s*(l/2-.16); H = (box(-DOOR[0]/2, .30, DOOR[0]/2, .30+DOOR[1]) if s > 0 and door else None); disc = Point(0, c).buffer(q, 12); disc = disc.difference(H) if H is not None else disc; ys = np.linspace(-q, q, 13); L_ = []
-            for i, (y0, y1) in enumerate(zip(ys, ys[1:])):
-                import shapely
-                for p in shapely.get_parts(disc & box(y0, -9, y1, 9)):
-                    if p.geom_type != 'Polygon' or p.area < .01: continue
-                    V = np.array(shapely.orient_polygons(p).exterior.coords)[:-1]; uv = np.column_stack((.13*i+V[:, 1]/k, W.v(f'board{i % 4}', .04+.92*(V[:, 0]-y0)/(y1-y0)))); pts = np.column_stack((np.full(len(V), x), V)); m.poly(W.mat, pts if s > 0 else pts[::-1], uv if s > 0 else uv[::-1], g.uniform(.70, 1.05)*P.tone)
+            hull.boarded(m, disc, lambda s_, h_, o_, x=x, s=s: np.column_stack((np.full(len(s_), x+s*o_), s_, h_)), W, 2*q/12, seed=5+s, col=P.tone, lift=0.)
             A = np.linspace(0, math.tau, staves+1); ring = lambda x_, q_: [(x_, q_*math.cos(a), c+q_*math.sin(a)) for a in A]; e0, e1 = (float(W.v('edge', v)) for v in (.2, .8)); U = lambda v: [(a*r/k, v) for a in A]; rim = [ring(x, q+.02), ring(s*l/2, q+.02), ring(s*l/2, R(l/2))]; m.grid(W.mat, rim, [U(e0), U(e1), U(e0)], .7*P.tone, False, back=s < 0)
             if H is not None: frame(m, P, (x+.05, 0, .30), math.pi/2)
             for z in (c-r*.55, c+r*.62): w = math.sqrt(max(q*q-(z-c)**2, .1)); timber(m, (x+s*.05, -w, z), (x+s*.05, w, z), .22, .09, P.trim, seed=2, up=(1, 0, 0)) if s < 0 or z > c+.8 else None

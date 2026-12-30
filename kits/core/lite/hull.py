@@ -247,6 +247,19 @@ def face(m, L, stock, x, z0=.05, z1=None, out=1, holes=(), both=True, wide=.27, 
     return B
 
 
+def boarded(m, shape, place, stock, wide=.27, upright=True, col=.95, seed=0, back=True, lift=.03):
+    """Boards laid over any flat shape that stands, a wall, a door, the head of a cask: each its own, with the dark behind their joints.
+    shape: shapely, in metres along and up. place(s, h, out) -> points, so out > 0 is the side that is seen."""
+    g = np.random.default_rng(seed); shape = shape.buffer(0); a, c, b, d = shape.bounds; lo, hi = (a, b) if upright else (c, d); n = max(1, round((hi-lo)/wide)); e = np.linspace(lo, hi, n+1); k = stock.metres
+    def put(P, uv, t, o):
+        V = np.asarray(place(P[:, 0], P[:, 1], o)); N = np.cross(V[1]-V[0], V[2]-V[1]); far = np.asarray(place(P[:1, 0], P[:1, 1], o+1.))[0]-V[0]; good = np.sum(np.cross(V, np.roll(V, -1, 0)), 0) @ far > 0; m.poly(stock.mat, V if good else V[::-1], uv if good else uv[::-1], t)
+    for i in range(n):
+        for p in shapely.get_parts(shape & (box(e[i], -999, e[i+1], 999) if upright else box(-999, e[i], 999, e[i+1]))):
+            if p.geom_type != 'Polygon' or p.area < .003: continue
+            P = np.array(shapely.orient_polygons(p).exterior.coords)[:-1]; al, ac = (P[:, 1], P[:, 0]) if upright else (P[:, 0], P[:, 1]); put(P, np.column_stack((g.random()+al/k, stock.v(f'board{int(g.integers(4))}', .03+.94*(ac-e[i])/(e[i+1]-e[i])))), col*g.uniform(.72, 1.05), lift+g.uniform(0, .008))
+    return m
+
+
 def wall(m, L, x, z0, z1, holes=(), deep=.16):
     """Solid blocks for a face, open at its holes that a person passes."""
     y = float(L.half(x, (z0+z1)/2))+.1; c = float(L.rake(x, (z0+z1)/2)); E = sorted({-y, y, *(v for h in holes for v in h[:2])})

@@ -8,6 +8,17 @@
   {"id": "w5", "piece": "rope coil", "role": "store", "put": {"fills": "at-w5"}, "user": "scavengers from two camps", "why": "her own rigging", "pose": [1.9, -2.2, -0.0, 6.2832], "form": "ware:RopeCoil"},
   {"id": "w6", "piece": "short firewood", "role": "store", "put": {"fills": "at-w6"}, "user": "scavengers from two camps", "why": "her planks", "pose": [0.9, -1.5, -0.0, 0.5], "form": "ware:SplitLogsShort"},
   {"id": "w7", "piece": "stool", "role": "seat", "put": {"fills": "at-w7"}, "user": "scavengers from two camps", "why": "by the fire", "pose": [-1.9, 0.3, -0.0, 2.1416], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "w8", "piece": "small crate", "role": "store", "put": {"fills": "at-w8"}, "user": "scavengers from two camps", "why": "tools", "pose": [3.2, 0.5, -0.0, 6.2832], "form": "ArgoniaOwn.esp:0F70BF"}
+  {"id": "w8", "piece": "small crate", "role": "store", "put": {"fills": "at-w8"}, "user": "scavengers from two camps", "why": "tools", "pose": [3.2, 0.5, -0.0, 6.2832], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "bench", "piece": "narrow table", "role": "table", "put": {"fills": "at-bench"}, "user": "scavengers from two camps", "why": "a hatch cover on two casks would do; they carried a table out of her", "pose": [1.2, 0.4, -0.0, 6.2832], "form": "Skyrim.esm:0CE783"},
+  {"id": "loot2", "role": "goods", "put": {"on": "bench"}, "goods": "tools", "owner": "scavengers from two camps", "amount": "some", "items": ["Skyrim.esm:0F5D0A", "Skyrim.esm:05CAE1", "King of the Murkmire.esp:19DFC8", "Skyrim.esm:0F2012"], "why": "their tools, and what they have found"},
+  {"id": "af00", "piece": "crate", "role": "store", "put": {"fills": "at-af00"}, "user": "scavengers from two camps", "why": "not yet opened", "pose": [-0.1, -0.85, -0.0, 0.3927], "form": "ware:OpenCrate"},
+  {"id": "af01", "piece": "tied sack", "role": "store", "put": {"fills": "at-af01"}, "user": "scavengers from two camps", "why": "meal", "pose": [-0.8, 0.95, -0.0, 3.1416], "form": "ware:TiedSack"},
+  {"id": "af02", "piece": "rope coil", "role": "store", "put": {"fills": "at-af02"}, "user": "scavengers from two camps", "why": "a spare line", "pose": [2.0, 3.15, -0.0, 4.7124], "form": "ware:RopeCoil"},
+  {"id": "af04", "piece": "small crate", "role": "store", "put": {"fills": "at-af04"}, "user": "scavengers from two camps", "why": "odds from a wreck", "pose": [-1.1, -0.65, -0.0, 6.2832], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "af05", "piece": "lidded basket", "role": "store", "put": {"fills": "at-af05"}, "user": "scavengers from two camps", "why": "clothes", "pose": [-1.1, 1.55, -0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "af06", "piece": "murk jar", "role": "store", "put": {"fills": "at-af06"}, "user": "scavengers from two camps", "why": "lamp oil", "pose": [0.6, -0.75, -0.0, 1.1781], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "af07", "piece": "deep basket", "role": "store", "put": {"fills": "at-af07"}, "user": "scavengers from two camps", "why": "reed", "pose": [0.1, -1.45, -0.0, 0.3927], "form": "ware:DeepBasket"},
+  {"id": "af08", "piece": "tied sack", "role": "store", "put": {"fills": "at-af08"}, "user": "scavengers from two camps", "why": "meal", "pose": [0.9, 2.75, -0.0, 5.1051], "form": "ware:TiedSack"},
+  {"id": "af09", "piece": "crate", "role": "store", "put": {"fills": "at-af09"}, "user": "scavengers from two camps", "why": "not yet opened", "pose": [-1.2, 2.25, -0.0, 6.2832], "form": "ware:OpenCrate"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}
