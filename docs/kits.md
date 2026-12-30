@@ -93,7 +93,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Kit | a. Code it uses | a. Copies still its own | b. Recipes it uses | c. Methods it uses | Still makes for itself |
 | --- | --- | --- | --- | --- | --- |
 | Imperial frontier (the Gideon kit) | collide | none | none | none | cloth (3); fibre (4); leaves (6); relief (1); stone (8); tiles (2); timber (2); gear (5); joinery (6); openings (3); roofs (6); weather (1) |
-| Imperial Workings | dds, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, leaf, masonry, metal, moss, roof, wood | cliff, climber, cover, craft, fire, hoist, hollow, ironwork, plants, rock, wares, weather, works | cloth (1); glass (1); timber (1); openings (2) |
+| Imperial Workings | dds, mesh, nif, shade, show | none | cliff, cloth, fibre, field, glass, leaf, masonry, metal, moss, roof, wood | cliff, climber, cover, craft, faces, fire, hoist, hollow, ironwork, plants, rock, wares, weather, works | cloth (1); glass (1); timber (1); openings (2) |
 | Gideon | none | shade | none | none | nothing |
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |

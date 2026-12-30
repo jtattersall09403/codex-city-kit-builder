@@ -90,7 +90,7 @@ Squares and scores are of the last reading, so what the later round touched is m
 
 ## What `tools/handover.py check` still finds
 
-Run at 20:41 UTC, after the last build. None of it is cured.
+Run at 20:41 UTC. After it only the tower was built once more, to stand its strongbox. None of what follows is cured.
 
 - **Studies:** all fourteen are short.
 - **Readings:** no stranger has read the 32 pictures as they stand. The last cold sitting, three hours older, called 29 broken and 3 basic. Its shared faults were cured; nobody has confirmed it.
@@ -105,7 +105,7 @@ Run at 20:41 UTC, after the last build. None of it is cured.
 - **The intake:** nothing is exported. Rows of `refs.jsonl` whose `section` begins with `show:` are likenesses of trees: leave them out. The arms racks are empty for held arms.
 - **The water lane:** `water.json` holds eleven rows. No falling water is built.
 - **`takeable.json`** answers the list of a reader who saw the rooms several rounds ago. Every row passes the check, but have the list read again once the rooms stand still.
-- **A step that was undone by mistake cannot be told from the pictures alone:** the furnishing leaves out what does not fit and prints it ("left out: ..."). Read those lines after every build. A chest with treasure went missing that way twice.
+- **A step that was undone by mistake cannot be told from the pictures alone:** the furnishing leaves out what does not fit and prints it ("left out: ..."). Read those lines after every build. Three promised chests went missing that way, and all three stand again. The ale cask by the tower's hearth is still left out: nobody has room to stand at it.
 - Everything shared is on main or listed by `tools/shared.py owed`.
 
 ## Decisions, and why
