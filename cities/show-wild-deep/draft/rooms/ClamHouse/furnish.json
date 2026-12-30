@@ -474,10 +474,10 @@
    },
    "why": "wax and stoppers",
    "pose": [
-    1.05,
-    -0.62,
-    -0.005,
-    4.5416
+    0.3,
+    0.75,
+    0.0,
+    4.3416
    ],
    "form": "ArgoniaOwn.esp:0F70BF"
   },
@@ -512,6 +512,27 @@
     3.5416
    ],
    "form": "ware:DeepBasket"
+  },
+  {
+   "id": "onions",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "jars",
+    "where": [
+     0.5,
+     0.4
+    ],
+    "foot": 1.05
+   },
+   "why": "bulbs and dried fish, out of the crabs' reach",
+   "pose": [
+    2.112,
+    0.476,
+    1.05,
+    0.0
+   ],
+   "form": "ware:HungBasket"
   }
  ],
  "fixed": {

@@ -580,23 +580,569 @@
   },
   {
    "id": "show-wild-deep/LimeGallery/19",
-   "mesh": "ARGWilLimeSprouts",
+   "mesh": "ARGWilGlowBuds",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.0,
-    0.0,
-    0.0
+    6.409,
+    -35.2608,
+    2.6964
    ],
-   "yaw": 0.0,
-   "scale": 1.0,
+   "yaw": 2.36399,
+   "scale": 0.7682745165962979,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/20",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.7139,
+    -34.4137,
+    2.572
+   ],
+   "yaw": 5.5377,
+   "scale": 0.7255463376920037,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/21",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.7226,
+    -34.6092,
+    2.5937
+   ],
+   "yaw": 3.12557,
+   "scale": 0.9777705980277316,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/22",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.1881,
+    -34.7083,
+    2.5816
+   ],
+   "yaw": 1.67256,
+   "scale": 0.9211531757337681,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/23",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.038,
+    -34.0678,
+    2.2741
+   ],
+   "yaw": 2.53672,
+   "scale": 1.1165536258006903,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/24",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.8313,
+    -33.7054,
+    2.2219
+   ],
+   "yaw": 0.76785,
+   "scale": 0.7955878505830207,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/25",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.1019,
+    -34.0766,
+    2.2618
+   ],
+   "yaw": 0.05865,
+   "scale": 0.8353402306597775,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/26",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.2557,
+    -34.5698,
+    2.4615
+   ],
+   "yaw": 3.678,
+   "scale": 1.1289609975213124,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/27",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.0277,
+    -32.2254,
+    1.7472
+   ],
+   "yaw": 6.00937,
+   "scale": 0.9788450556869648,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/28",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.2686,
+    -31.2657,
+    2.4941
+   ],
+   "yaw": 2.51452,
+   "scale": 0.8872433388685153,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/29",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.0901,
+    -32.3343,
+    2.3848
+   ],
+   "yaw": 2.3331,
+   "scale": 0.9141992879031295,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/30",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.4547,
+    -31.5963,
+    2.1361
+   ],
+   "yaw": 3.74077,
+   "scale": 1.0068895523940702,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/31",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.0713,
+    -31.7875,
+    2.3904
+   ],
+   "yaw": 2.75149,
+   "scale": 1.2494434851502252,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/32",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.1101,
+    -32.6161,
+    1.8227
+   ],
+   "yaw": 0.85784,
+   "scale": 0.7980151192351207,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/33",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.2429,
+    -32.273,
+    2.4383
+   ],
+   "yaw": 1.72236,
+   "scale": 1.0789078760017168,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/34",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.0799,
+    -32.7315,
+    2.3894
+   ],
+   "yaw": 2.67793,
+   "scale": 0.9627080479408386,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/35",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.8875,
+    -36.7186,
+    2.718
+   ],
+   "yaw": 1.00137,
+   "scale": 1.0208928314665269,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/36",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.2453,
+    -37.3617,
+    2.9066
+   ],
+   "yaw": 4.77575,
+   "scale": 0.7735850239325373,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/37",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.4933,
+    -36.5935,
+    2.6093
+   ],
+   "yaw": 3.96059,
+   "scale": 1.211147243551602,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/38",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.3811,
+    -36.9764,
+    2.5961
+   ],
+   "yaw": 2.3719,
+   "scale": 1.0730542553717173,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/39",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.8925,
+    -37.0252,
+    2.8479
+   ],
+   "yaw": 5.27563,
+   "scale": 0.8722243311745284,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/40",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.8001,
+    -36.2102,
+    2.592
+   ],
+   "yaw": 6.10153,
+   "scale": 1.1799984340033307,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/41",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.5456,
+    -36.6401,
+    2.6159
+   ],
+   "yaw": 2.58967,
+   "scale": 0.9806596604434057,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/42",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.1038,
+    -36.2847,
+    2.5803
+   ],
+   "yaw": 2.11491,
+   "scale": 0.8924068630420072,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/43",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.9885,
+    -29.4115,
+    2.8352
+   ],
+   "yaw": 4.46943,
+   "scale": 1.1737867616296285,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/44",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.5328,
+    -29.3726,
+    2.7949
+   ],
+   "yaw": 3.30528,
+   "scale": 1.1044043239131578,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/45",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.639,
+    -30.0096,
+    2.6434
+   ],
+   "yaw": 0.07326,
+   "scale": 1.08723110006139,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/46",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.4235,
+    -30.0998,
+    2.6516
+   ],
+   "yaw": 4.9859,
+   "scale": 0.7814430863858511,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/47",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.036,
+    -29.35,
+    2.7609
+   ],
+   "yaw": 3.13194,
+   "scale": 1.0803256547731306,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/48",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.935,
+    -29.9019,
+    2.7398
+   ],
+   "yaw": 2.83088,
+   "scale": 1.1857577965901855,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/49",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.5401,
+    -29.614,
+    2.6785
+   ],
+   "yaw": 3.68256,
+   "scale": 1.1470320458066021,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/50",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.8721,
+    -29.0757,
+    2.8174
+   ],
+   "yaw": 2.92016,
+   "scale": 1.032533316517981,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/51",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.331,
+    -31.4912,
+    2.7703
+   ],
+   "yaw": 5.85771,
+   "scale": 1.1089558183883876,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/52",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.2847,
+    -31.7272,
+    2.8279
+   ],
+   "yaw": 4.2614,
+   "scale": 0.828188551401604,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/53",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.4571,
+    -31.0249,
+    2.6579
+   ],
+   "yaw": 3.26784,
+   "scale": 1.1047377018904128,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/54",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.2598,
+    -31.8915,
+    2.8365
+   ],
+   "yaw": 3.48176,
+   "scale": 1.1305241602594114,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/55",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.8739,
+    -32.6052,
+    2.5521
+   ],
+   "yaw": 3.9975,
+   "scale": 0.8353373115310397,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/56",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.8067,
+    -31.5584,
+    2.6342
+   ],
+   "yaw": 2.30996,
+   "scale": 1.089874856541016,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/57",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.8724,
+    -31.5304,
+    2.5658
+   ],
+   "yaw": 3.03472,
+   "scale": 0.7470738172884916,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/58",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.9928,
+    -31.0781,
+    2.6623
+   ],
+   "yaw": 1.26272,
+   "scale": 1.1640549128263609,
    "section": "show-wild-deep/LimeGallery"
   }
  ],
  "cost": {
-  "triangles": 125676,
-  "draws": 22,
-  "placed": 20,
+  "triangles": 157058,
+  "draws": 61,
+  "placed": 59,
   "models": 8,
   "solids": 620
  }

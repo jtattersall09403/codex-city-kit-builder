@@ -386,8 +386,8 @@ def made(name):
 def ink():
     """The lines of `chart` alone, cut out, to lie on a pearl that is already there."""
     c, h, sh, m = chart()[:4]
-    a = 1-ease(c.mean(-1), .18, .42)
-    return np.broadcast_to(_srgb(34, 28, 30), c.shape).astype("f4"), h*0, np.full((N, N), .2, "f4"), 1., np.clip(a*1.5, 0, 1).astype("f4")
+    a = np.clip(blur((c.mean(-1) < .34).astype("f4"), 2.2)*3.2, 0, 1)                 # drawn with a thumb: broad enough to be seen from across a cave
+    return np.broadcast_to(_srgb(34, 28, 30), c.shape).astype("f4"), h*0, np.full((N, N), .2, "f4"), 1., a.astype("f4")
 
 
 def leaves():

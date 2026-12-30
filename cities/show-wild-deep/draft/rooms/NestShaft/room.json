@@ -601,6 +601,230 @@
   },
   {
    "id": "show-wild-deep/NestShaft/9",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.5097,
+    -0.9294,
+    5.1481
+   ],
+   "yaw": 9.92611,
+   "scale": 1.134468667911868,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/10",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.624,
+    5.6356,
+    3.9635
+   ],
+   "yaw": 5.55408,
+   "scale": 0.965679969222791,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/11",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.1721,
+    -3.5733,
+    10.5989
+   ],
+   "yaw": 11.23853,
+   "scale": 0.9719879701982398,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/12",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.9346,
+    -1.8701,
+    2.1585
+   ],
+   "yaw": 17.76279,
+   "scale": 0.8330494149193715,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/13",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.9501,
+    3.6314,
+    3.0597
+   ],
+   "yaw": 2.23017,
+   "scale": 0.8902158801827444,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/14",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.1675,
+    3.4186,
+    8.0322
+   ],
+   "yaw": 1.75338,
+   "scale": 1.1113205886691204,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/15",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.448,
+    5.0895,
+    3.9491
+   ],
+   "yaw": 5.54391,
+   "scale": 0.9073822417595938,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/16",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.0767,
+    -4.183,
+    10.7532
+   ],
+   "yaw": 11.81959,
+   "scale": 0.9276650392620331,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/17",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.6236,
+    5.5691,
+    4.0932
+   ],
+   "yaw": 6.03318,
+   "scale": 0.9597931417118521,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/18",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.1747,
+    1.7603,
+    7.8057
+   ],
+   "yaw": 0.98368,
+   "scale": 1.0662772375910072,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/19",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.9432,
+    -5.0516,
+    0.7376
+   ],
+   "yaw": 12.55455,
+   "scale": 0.976214170987785,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/20",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -5.1113,
+    1.8757,
+    9.8128
+   ],
+   "yaw": 8.36966,
+   "scale": 0.8030297779325569,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/21",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.4035,
+    4.4632,
+    8.3042
+   ],
+   "yaw": 2.75788,
+   "scale": 1.057591973787578,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/22",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6322,
+    -5.8993,
+    6.2505
+   ],
+   "yaw": 13.8169,
+   "scale": 0.845327982619098,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/23",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.9092,
+    -5.5524,
+    1.3901
+   ],
+   "yaw": 14.62408,
+   "scale": 1.1493670816595143,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/24",
+   "mesh": "ARGWilFallenFeathers",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.0941,
+    0.4576,
+    6.8816
+   ],
+   "yaw": 9.19991,
+   "scale": 1.0423781645387604,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/25",
    "mesh": "ARGWilShaftRoots",
    "type": "STAT",
    "slot": null,
@@ -614,7 +838,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/10",
+   "id": "show-wild-deep/NestShaft/26",
    "mesh": "ARGWilSkyShaft",
    "type": "STAT",
    "slot": null,
@@ -628,7 +852,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/11",
+   "id": "show-wild-deep/NestShaft/27",
    "mesh": "ARGWilDarkFoot",
    "type": "DOOR",
    "slot": null,
@@ -642,7 +866,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/12",
+   "id": "show-wild-deep/NestShaft/28",
    "mesh": "ARGWilDarkTop",
    "type": "DOOR",
    "slot": null,
@@ -657,10 +881,10 @@
   }
  ],
  "cost": {
-  "triangles": 59745,
-  "draws": 16,
-  "placed": 13,
-  "models": 9,
+  "triangles": 59777,
+  "draws": 31,
+  "placed": 29,
+  "models": 10,
   "solids": 1613
  }
 }

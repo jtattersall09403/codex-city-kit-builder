@@ -573,6 +573,62 @@
   },
   {
    "id": "show-wild-deep/SternCabin/4",
+   "mesh": "ARGWilKelpBunch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.75,
+    -4.36,
+    2.84
+   ],
+   "yaw": 0.0375,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/5",
+   "mesh": "ARGWilKelpBunch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.45,
+    -4.36,
+    2.84
+   ],
+   "yaw": 0.0725,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/6",
+   "mesh": "ARGWilKelpBunch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.25,
+    -6.94,
+    2.84
+   ],
+   "yaw": -0.0625,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/7",
+   "mesh": "ARGWilKelpBunch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.7,
+    -6.94,
+    2.84
+   ],
+   "yaw": -0.035,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/8",
    "mesh": "ARGWilCabinHangings",
    "type": "STAT",
    "slot": null,
@@ -586,7 +642,7 @@
    "section": "show-wild-deep/SternCabin"
   },
   {
-   "id": "show-wild-deep/SternCabin/5",
+   "id": "show-wild-deep/SternCabin/9",
    "mesh": "ARGWilShipStove",
    "type": "STAT",
    "slot": null,
@@ -601,10 +657,10 @@
   }
  ],
  "cost": {
-  "triangles": 12472,
-  "draws": 20,
-  "placed": 6,
-  "models": 6,
+  "triangles": 12592,
+  "draws": 28,
+  "placed": 10,
+  "models": 7,
   "solids": 16
  }
 }

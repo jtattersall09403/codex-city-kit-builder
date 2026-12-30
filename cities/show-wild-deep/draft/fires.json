@@ -155,59 +155,14 @@
   "id": "BurnerYard/pit-1",
   "kind": "hearth",
   "at": [
-   -1190.0,
-   1092.0,
-   177.7
-  ],
-  "width": 1.7,
-  "light": true,
-  "own_logs": true,
-  "fixture": "built in",
-  "shadow": false
- },
- {
-  "id": "BurnerYard/pit-2",
-  "kind": "hearth",
-  "at": [
-   -1428.0,
-   1106.0,
-   193.4
-  ],
-  "width": 1.4,
-  "light": false,
-  "why": "the first of them lights the pit",
-  "own_logs": true,
-  "fixture": "built in",
-  "shadow": false
- },
- {
-  "id": "BurnerYard/pit-3",
-  "kind": "hearth",
-  "at": [
-   -952.0,
-   1113.0,
-   198.0
+   -1218.0,
+   812.0,
+   5.6
   ],
   "width": 1.5,
-  "light": false,
-  "why": "the first of them lights the pit",
+  "light": true,
   "own_logs": true,
-  "fixture": "built in",
-  "shadow": false
- },
- {
-  "id": "BurnerYard/pit-4",
-  "kind": "hearth",
-  "at": [
-   -1120.0,
-   882.0,
-   0.6
-  ],
-  "width": 1.0,
-  "light": false,
-  "why": "the first of them lights the pit",
-  "own_logs": true,
-  "fixture": "built in",
+  "fixture": "built in: the fire that lifted the crust",
   "shadow": false
  },
  {

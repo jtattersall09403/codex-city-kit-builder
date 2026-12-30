@@ -116,8 +116,15 @@ def feather_rock():
         w = R.uniform(.4, .8)
         q = H.snap((x+.3, y+.5, z-r), .05)
         p.hidedrop(m, q+(-w/2, -.15, 0), q+(w/2, -.15, .02), R.uniform(.7, 1.6), -1, R, (np.array([1.2, .45, .32]), np.array([.5, .62, .75]), np.array([1.2, 1.1, .85]))[i % 3], 2)
-        g.plumes(m, [H.snap((x+R.uniform(-.6, .6), y+.5, z-r+.2), -.0) for _ in range(3)], R)
     s.piece("StolenCloth", m, kind="furniture")
+    n_ = mesh.Mesh()
+    g.fallen(n_, rand("fallen"))
+    s.store("FallenFeathers", n_, kind="plant")
+    for _ in range(40):
+        x, y = R.uniform(-14, 16), R.uniform(-9, 3)
+        z = H.drop((x, y, 5.))
+        if z is not None and z < 3 and y < front(x)-.6 and np.hypot(x-STACK[0], y-STACK[1]) > 5.4:
+            s.use("FallenFeathers", (x, y, z+.01), x*3, R.uniform(.8, 1.2))
     # the pillar's top
     X, Y = STACK[0]+.7, STACK[1]
     s.piece("RoostGreat", p.roost(2.7, "roost great"), kind="building", at=(X-.2, Y+.3, TOP+.12))
@@ -285,7 +292,14 @@ def nest_shaft():
     for i in range(16):
         a = R.uniform(0, 6.28)
         g.crawl(m, H, (6.1*math.cos(a), 6.1*math.sin(a), 19.), (0, 0, -1), R.uniform(4, 9), R.uniform(.05, .13), R, .7, .5, 1)
-    g.plumes(m, [tuple(np.array(H.snap((q*math.cos(a), q*math.sin(a), z), .03))) for a, q, z in [(R.uniform(0, 6.28), 5.8, R.uniform(1, 14)) for _ in range(40)]], R)
+    n_ = mesh.Mesh()
+    g.fallen(n_, rand("fallen"))
+    s.store("FallenFeathers", n_, kind="plant")
+    for _ in range(26):
+        a, q, z = R.uniform(0, 6.28), R.uniform(5.2, 6.4), R.uniform(1, 14)
+        f_ = H.drop((q*math.cos(a), q*math.sin(a), z), 3.)
+        if f_ is not None and f_ > .2:
+            s.use("FallenFeathers", (q*math.cos(a), q*math.sin(a), f_+.01), a*3, R.uniform(.8, 1.2))
     s.piece("ShaftRoots", m, kind="room")
     m = mesh.Mesh()
     g.skylight(m, (0, 0, 21.3), 7.6)
@@ -371,13 +385,17 @@ def roost_in():
     s.piece("RoostHangings", m, kind="room")
     m = mesh.Mesh()                                                    # hammocks of hide; they sleep hung
     for i, (y0, y1, x) in enumerate(((-.85, 1.05, 1.15),)):
-        a, b = np.array([x-.15, -.88, 2.28]), np.array([x+.1, 1.02, 2.28])
-        n = 11
-        t = np.linspace(0, 1, n)
-        G = np.array([[a+(b-a)*u+np.array([(k-.5)*1.05*math.sin(math.pi*u)**.5, 0, -1.15*math.sin(math.pi*u)**.9+.34*(2*k-1)**2*math.sin(math.pi*u)]) for k in np.linspace(0, 1, 6)] for u in t])
+        a, b = np.array([x-.12, -.80, 1.86]), np.array([x+.10, .98, 1.86])
+        n, w_ = 21, 11                                                 # gathered at both ends, slack between them
+        t, k_ = np.linspace(0, 1, n), np.linspace(0, 1, w_)
+        G = np.array([[a+(b-a)*u+np.array([(k-.5)*(.10+.86*math.sin(math.pi*u)**.6), 0, -.66*math.sin(math.pi*u)**.8+(.05+.30*math.sin(math.pi*u))*(2*k-1)**2+.012*math.sin(k*23+u*5)*(1-math.sin(math.pi*u))]) for k in k_] for u in t])
         for sg in (1, -1):
-            m.grid(HIDE, G+(0, 0, .012*sg), np.array([[(u*1.2, k*.6) for k in np.linspace(0, 1, 6)] for u in t]), 1.0 if sg > 0 else .75, True, flip=np.cross(G[5, 3]-G[5, 2], G[6, 2]-G[5, 2])[2]*sg < 0)
-        m.solid((x, .08, .72), (.9, 1.3, .1))
+            m.grid(HIDE, G+(0, 0, .008*sg), np.array([[(u*1.2, k*.6) for k in k_] for u in t]), 1.0 if sg > 0 else .75, True, flip=np.cross(G[9, 5]-G[9, 4], G[10, 4]-G[9, 4])[2]*sg < 0)
+        for e, r_, y_ in ((a, G[0], -.92), (b, G[-1], 1.10)):          # cords from its gathered end to the beam
+            for q in r_[::2]:
+                craft.rope(m, [q, (e+q)/2+(0, 0, .16), (e[0], y_, 2.34)], .007, REED, sides=3)
+            craft.bind(m, (e[0], y_, 2.34), (0, 1, 0), .05, 4, REED, sides=6)
+        m.solid((x, .08, 1.18), (.8, 1.2, .1))
     s.piece("Hammock", m, kind="furniture")
     m = mesh.Mesh()
     for i in range(34):                                                # the wings of those who are waiting for their place in the great pair

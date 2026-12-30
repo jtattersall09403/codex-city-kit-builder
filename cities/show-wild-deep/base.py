@@ -127,10 +127,23 @@ def carved(name, make):
     return pickle.loads(f.read_bytes())
 
 
+def _rest(make):
+    """The text of a space's file without the other spaces in it: a helper that it calls may stand anywhere there."""
+    import inspect
+    import scenes
+    mod = sys.modules[make.__module__]
+    t = inspect.getsource(mod)
+    for v in scenes.SPACES.values():
+        m, f = v.split(":")
+        if m == mod.__name__ and f != make.__name__:
+            t = t.replace(inspect.getsource(getattr(mod, f)), "")
+    return t
+
+
 def built(name, make, file):
     """The space, made once for each state of its own file and of the kit's; seconds when nothing changed."""
     import inspect
-    h = hashlib.sha1(b"".join(f.read_bytes() for f in sources() if f.name != "paint.py")+inspect.getsource(make).encode()+inspect.getsource(sys.modules[make.__module__]).split("# ---- spaces")[0].encode()).hexdigest()[:12]
+    h = hashlib.sha1(b"".join(f.read_bytes() for f in sources() if f.name != "paint.py")+inspect.getsource(make).encode()+_rest(make).encode()).hexdigest()[:12]
     f = CACHE/f"{name}-{h}-{int(SOLID)}.pkl"
     if f.exists():
         return pickle.loads(f.read_bytes())

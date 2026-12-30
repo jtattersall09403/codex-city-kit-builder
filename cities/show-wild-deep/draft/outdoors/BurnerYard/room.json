@@ -486,56 +486,14 @@
    "id": "pit-1",
    "kind": "hearth",
    "at": [
-    -17.0,
-    15.6,
-    2.538
-   ],
-   "width": 1.7,
-   "light": true,
-   "own_logs": true,
-   "fixture": "built in"
-  },
-  {
-   "id": "pit-2",
-   "kind": "hearth",
-   "at": [
-    -20.4,
-    15.8,
-    2.763
-   ],
-   "width": 1.4,
-   "light": false,
-   "why": "the first of them lights the pit",
-   "own_logs": true,
-   "fixture": "built in"
-  },
-  {
-   "id": "pit-3",
-   "kind": "hearth",
-   "at": [
-    -13.6,
-    15.9,
-    2.829
+    -17.4,
+    11.6,
+    0.08
    ],
    "width": 1.5,
-   "light": false,
-   "why": "the first of them lights the pit",
+   "light": true,
    "own_logs": true,
-   "fixture": "built in"
-  },
-  {
-   "id": "pit-4",
-   "kind": "hearth",
-   "at": [
-    -16.0,
-    12.6,
-    0.009
-   ],
-   "width": 1.0,
-   "light": false,
-   "why": "the first of them lights the pit",
-   "own_logs": true,
-   "fixture": "built in"
+   "fixture": "built in: the fire that lifted the crust"
   },
   {
    "id": "post-1",

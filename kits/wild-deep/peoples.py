@@ -292,6 +292,19 @@ def glass_colour(V, warm=0., low=.35):
     return np.clip(c*1.25+k[:, None]*np.array([.16, .02, .0]), 0, 1.5)
 
 
+def slab(M, at, yaw, L, deep, R, legs=.62):
+    """A wreck's plank laid level on two short posts: what stands on it stands on wood. Its top is at `at`."""
+    c, s_ = math.cos(yaw), math.sin(yaw)
+    w = lambda x, y, z: (at[0]+x*c-y*s_, at[1]+x*s_+y*c, at[2]+z)
+    for y in (-deep/4, deep/4):
+        bar(M, w(-L/2, y, -.035), w(L/2+R.uniform(-.06, .06), y, -.035), deep/2-.015, .065, R, BLEACHED)
+    for x in (-L*.36, L*.36):
+        bar(M, w(x, -deep*.42, -.11), w(x, deep*.42, -.11), .09, .09, R, BLEACHED)
+        for y in (-deep*.30, deep*.30):
+            bar(M, w(x, y, -.08), w(x*1.06, y*1.1, -legs), .09, .10, R, BLEACHED, up=(c, s_, 0))
+    M.solid((at[0], at[1], at[2]-.06), (L, deep, .12), yaw)
+
+
 def wallshelf(M, at, yaw, L, R, deep=.26, stock=CHARRED, pegs=2):
     """A plank on pegs driven into a wall that no carpenter squared: glass, rock, clay. Its top is at `at`; it looks along +y before yaw."""
     c, s = math.cos(yaw), math.sin(yaw)
@@ -1045,7 +1058,6 @@ def perch(L=3., h=1.5, seed="perch"):
         craft.bind(M, (k*L*.40, 0, h-.06), (0, 0, 1), .07, 5, REED, sides=7)
     works.pole(M, (-L/2, .06, h+.06), (L/2, .06, h+.02), .065, BLEACHED, sides=8, seed=2)
     M.solid((0, .06, h), (L, .16, .14))
-    plumes(M, [(R.uniform(-L/2, L/2), .06, R.uniform(.1, .3)-.1) for _ in range(4)], R)
     return M
 
 

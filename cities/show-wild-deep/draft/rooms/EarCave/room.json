@@ -184,8 +184,8 @@
     -1.2
    ],
    "extent": [
-    1.2,
-    0.8,
+    1.1,
+    0.7,
     0.8
    ],
    "built": true
@@ -618,13 +618,27 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/15",
+   "mesh": "ARGWilCavePlanks",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
   }
  ],
  "cost": {
-  "triangles": 49383,
-  "draws": 26,
-  "placed": 15,
-  "models": 15,
-  "solids": 974
+  "triangles": 50055,
+  "draws": 27,
+  "placed": 16,
+  "models": 16,
+  "solids": 972
  }
 }

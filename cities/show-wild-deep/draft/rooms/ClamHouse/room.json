@@ -466,10 +466,10 @@
    "id": "spool-at",
    "role": "store",
    "position": [
-    1.05,
-    -0.62,
+    0.3,
+    0.75,
     0.0,
-    1.4
+    1.2
    ],
    "extent": [
     0.6,
@@ -641,6 +641,34 @@
   },
   {
    "id": "show-wild-deep/ClamHouse/2",
+   "mesh": "ARGWilKelpBunch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.7,
+    -2.47,
+    2.56
+   ],
+   "yaw": 0.04,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/3",
+   "mesh": "ARGWilKelpBunch",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.35,
+    -2.47,
+    2.56
+   ],
+   "yaw": 0.04,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/4",
    "mesh": "ARGWilClamHouseFrame",
    "type": "STAT",
    "slot": null,
@@ -654,7 +682,7 @@
    "section": "show-wild-deep/ClamHouse"
   },
   {
-   "id": "show-wild-deep/ClamHouse/3",
+   "id": "show-wild-deep/ClamHouse/5",
    "mesh": "ARGWilChartShell",
    "type": "STAT",
    "slot": null,
@@ -668,7 +696,7 @@
    "section": "show-wild-deep/ClamHouse"
   },
   {
-   "id": "show-wild-deep/ClamHouse/4",
+   "id": "show-wild-deep/ClamHouse/6",
    "mesh": "ARGWilKinShells",
    "type": "STAT",
    "slot": null,
@@ -682,7 +710,7 @@
    "section": "show-wild-deep/ClamHouse"
   },
   {
-   "id": "show-wild-deep/ClamHouse/5",
+   "id": "show-wild-deep/ClamHouse/7",
    "mesh": "ARGWilStoneHearth",
    "type": "STAT",
    "slot": null,
@@ -696,7 +724,7 @@
    "section": "show-wild-deep/ClamHouse"
   },
   {
-   "id": "show-wild-deep/ClamHouse/6",
+   "id": "show-wild-deep/ClamHouse/8",
    "mesh": "ARGWilClamDoorIn",
    "type": "DOOR",
    "slot": null,
@@ -711,10 +739,10 @@
   }
  ],
  "cost": {
-  "triangles": 28937,
-  "draws": 19,
-  "placed": 7,
-  "models": 7,
+  "triangles": 28997,
+  "draws": 23,
+  "placed": 9,
+  "models": 8,
   "solids": 190
  }
 }

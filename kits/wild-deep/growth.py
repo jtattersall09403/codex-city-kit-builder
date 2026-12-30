@@ -298,26 +298,30 @@ def shelves(M, H, at, R, n=6, wide=.55, step=.34):
             M.grid(GROW, G, UV, (np.array([1., .45, .2])*.5 if up < 0 else 1.), True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2]*up < 0)
 
 
-def sprouts(M, H, at, R, n=22, spread=1.2, tall=(.05, .2)):
-    """Tiny caps in a drift, on whatever slope is there."""
-    v0, v1 = _row("cap")
-    w0, w1 = _row("stem")
+def glowbud(M, R, n=6):
+    """A handful of small glowing caps on one foot, to be picked. Their foot is at 0."""
+    for i in range(n):
+        a, q = i*2.4, .035*math.sqrt(i)
+        h = R.uniform(.07, .16)*(1-.05*i)
+        cap(M, (q*math.cos(a), q*math.sin(a), -.01), h, h*R.uniform(.34, .46), R, R.uniform(.1, .3), 7)
+
+
+def buds(s, H, at, R, n=10, spread=1.4):
+    """Places `n` of the space's GlowBuds round a point, on whatever ground is there."""
     for _ in range(n):
         a, q = R.uniform(0, 6.28), spread*R.random()**.7
-        p = H.snap((at[0]+q*math.cos(a), at[1]+q*math.sin(a), at[2]+R.uniform(-.3, .3)*spread), 0.)
-        o = unit(H.out_(p)+UP*1.2)
-        h = R.uniform(*tall)
-        r = h*R.uniform(.3, .5)
-        x = unit(np.cross(o, (.3, .9, .1)))
-        y = np.cross(o, x)
-        for k in range(5):
-            b, c = math.tau*k/5, math.tau*(k+1)/5
-            e, f = x*math.cos(b)+y*math.sin(b), x*math.cos(c)+y*math.sin(c)
-            M.tris(GROW, [[p+o*h*1.25, p+o*h*.8+e*r, p+o*h*.8+f*r]], [[(.1, 1-v0), (k*.05, 1-v1), (k*.05+.05, 1-v1)]], 1.)
-        for k in range(3):
-            b, c = math.tau*k/3, math.tau*(k+1)/3
-            e, f = (x*math.cos(b)+y*math.sin(b))*r*.18, (x*math.cos(c)+y*math.sin(c))*r*.18
-            M.quad(GROW, p+e-o*.02, p+f-o*.02, p+f+o*h, p+e+o*h, [(0, 1-w1), (.05, 1-w1), (.05, 1-w0), (0, 1-w0)], .8)
+        x, y = at[0]+q*math.cos(a), at[1]+q*math.sin(a)
+        z = H.drop((x, y, at[2]+.8), 2.4)
+        if z is not None:
+            s.use("GlowBuds", (x, y, z), R.uniform(0, 6.28), R.uniform(.7, 1.25))
+
+
+def fallen(M, R, n=3):
+    """Feathers lying as they fell, to be picked up. On the ground at 0."""
+    for i in range(n):
+        a, L = i*2.1+R.uniform(-.4, .4), R.uniform(.28, .45)
+        c = np.array([.10*math.cos(a*1.7), .10*math.sin(a*1.7), .012+.006*i])
+        feather(M, c, c+np.array([L*math.cos(a), L*math.sin(a), .03]), L*.26, R.choice((0, 1, 3, 5, 6)))
 
 
 def egg(M, at, h, R, lit=True, sides=12, tip=.25):
@@ -400,17 +404,6 @@ def arc(M, a, b, R, r=.007, lift=.3):
     for i in range(1, n-2, 4):
         e = P[i]+np.array([R.gauss(0, .16) for _ in range(3)])
         tube(M, GROW, [P[i], (P[i]+e)/2+np.array([R.gauss(0, .03) for _ in range(3)]), e], [r*.7, r*.5, r*.2], 3, row=_row("gill"), col=1.)
-
-
-def scales(M, spots, R, size=(.18, .42), col=(.62, .70, .80)):
-    """Shed scale of a great beast: ridged plates as large as a hand or a shield, lying as they fell. spots: points of the ground."""
-    for p in spots:
-        w, a, tip = R.uniform(*size), R.uniform(0, 6.28), R.uniform(-.25, .35)
-        c, s = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
-        k = np.linspace(-1, 1, 5)
-        G = np.array([[np.asarray(p, float)+c*w*(v*.75)+s*w*.55*u*(1-.55*abs(v)**2.2)+UP*(w*.22*(1-u*u)*(1-.6*v*v)+.02+w*tip*(v+1)*.3) for u in k] for v in np.linspace(-1, 1, 5)])
-        for sg, v0 in ((1, .06), (-1, .60)):
-            M.grid(SHELL, G+(0, 0, .006*sg), np.array([[(j*.05+a, 1-(v0+.07*i)) for j in range(5)] for i in range(5)]), np.clip(np.asarray(col)*R.uniform(.8, 1.15), 0, 1), True, flip=np.cross(G[2, 3]-G[2, 2], G[3, 2]-G[2, 2])[2]*sg < 0)
 
 
 def log(M, a, b, r, R, H=None, mossy=True):

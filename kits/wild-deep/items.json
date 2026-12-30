@@ -1,0 +1,41 @@
+[
+ {
+  "id": "glow-buds",
+  "name": "Glowing Mushrooms",
+  "kind": "harvest",
+  "model": "ARGWilGlowBuds",
+  "size": [
+   0.18,
+   0.18,
+   0.16
+  ],
+  "gives": "Skyrim.esm:07EE01",
+  "why": "the game's own glowing mushroom hangs from a wall as a shelf: none stands on a floor in a handful, and the great caps round these are the kit's"
+ },
+ {
+  "id": "fallen-feathers",
+  "name": "Fallen Feathers",
+  "kind": "harvest",
+  "model": "ARGWilFallenFeathers",
+  "size": [
+   0.6,
+   0.5,
+   0.05
+  ],
+  "gives": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+  "why": "the held hackwing feathers are a tied bunch: these lie one by one under the nests they fell from"
+ },
+ {
+  "id": "kelp-bunch",
+  "name": "Drying Kelp",
+  "kind": "harvest",
+  "model": "ARGWilKelpBunch",
+  "size": [
+   0.56,
+   0.1,
+   0.8
+  ],
+  "gives": "ccBGSSSE037-Curios.esl:000817",
+  "why": "garlic, elves ear and frost mirriam hang in our kitchens; nothing from the sea does"
+ }
+]

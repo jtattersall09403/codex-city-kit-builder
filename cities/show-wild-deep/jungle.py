@@ -187,10 +187,11 @@ def under_jungle():
     s.piece("ShelfCaps", m, kind="room")
     s.light("shelf-1", (21., -5.4, 3.4), 5., (1., .50, .16), .9, fixture="orange shelf fungus")
     s.light("shelf-2", (-23.6, -6, 5.4), 4., (1., .50, .16), .8, fixture="orange shelf fungus")
-    m = mesh.Mesh()
+    n_ = mesh.Mesh()
+    g.glowbud(n_, rand("buds"))
+    s.store("GlowBuds", n_, kind="plant")
     for x, y in ((-13, -7), (-18.6, 7.6), (8.5, 9.6), (13, -5), (4, 10), (-7, 7.6), (-21, -1), (16.4, 10.8)):
-        g.sprouts(m, H, (x, y, (H.drop((x, y, 3.)) or 0)), R, 20, 1.6)
-    s.piece("Sprouts", m, kind="room")
+        g.buds(s, H, (x, y, H.drop((x, y, 3.)) or 0), R, 9, 1.6)
     # the way in and the ways on
     s.piece("DarkWest", dark("walk"), at=(-35.3, -5, 3.2), yaw=math.pi/2, door=True, what="up to the wood")
     s.piece("DarkRiver", dark((5.4, 5.2)), at=(-20, -21.5, -1.4), yaw=math.pi, door=True, what="with the river, to the storm pool")
@@ -290,10 +291,11 @@ def lime_gallery():
     s.falls.append(dict(id="drip", kind="drip", deep=0., wide=.1, top=(10., -31., 8.), foot=(10., -31., 2.46), what="drops from the roof into the milk-white pool"))
     s.light("lime-pool", (10., -33.2, 3.9), 8., (.62, .92, .72), 1.1, True, fixture="the milk-white pool, lit from under by what lives in it")
     s.light("lime-door", (9.4, -26.4, 5.6), 8., (1., .86, .66), 1.2, fixture="what is left of the day")
-    m = mesh.Mesh()
-    for x, y in ((6.8, -34.8), (13., -32.2), (9.8, -36.6)):
-        g.sprouts(m, H, (x, y, (H.drop((x, y, 5)) or 3)), R, 26, 1.3, (.05, .16))
-    s.piece("LimeSprouts", m, kind="plant" if m.count < 1790 else "room")
+    n_ = mesh.Mesh()
+    g.glowbud(n_, rand("buds"))
+    s.store("GlowBuds", n_, kind="plant")
+    for x, y in ((6.8, -34.8), (13., -32.2), (9.8, -36.6), (12.2, -29.6), (6.2, -31.8)):
+        g.buds(s, H, (x, y, H.drop((x, y, 5.)) or 3.), R, 8, 1.1)
     return s
 
 
@@ -307,11 +309,11 @@ def burrow(s):
     g.castskin(m, [(14.8, 22.6, 1.45), (15.2, 24.6, 1.0), (16.0, 27, .3), (14.6, 29.6, .06), (13.2, 32.4, .1), (14.4, 35, .15)], .42, R)
     s.piece("CastSkin", m, kind="furniture")
     m = mesh.Mesh()
-    g.nest(m, (18.4, 33.4, -.14), 1.7, R, 90, .22, 0)
+    g.made(m, "twigs", (18.4, 33.4, -.45), .7, 1.0, 1.35, col=(.62, .58, .46))
     for i in range(6):
         a = i*2.4
         g.egg(m, (18.4+.62*math.sqrt(i/3)*math.cos(a), 33.4+.62*math.sqrt(i/3)*math.sin(a), .06), R.uniform(.42, .54), R, False)
-    s.piece("BurrowNest", m, kind="furniture")
+    s.piece("BurrowNest", m, kind="building")
     m = mesh.Mesh()
     for i in range(9):
         g.rootfall(m, H, (R.uniform(13, 21), R.uniform(28.5, 35.5), 1.5), R, 3, .05, .35, reach=0.)
@@ -410,10 +412,6 @@ def storm_pool():
     m = mesh.Mesh()
     g.castskin(m, [(8.6, 8.2, 3.1), (6., 9.3, 3.2), (3., 9.8, 3.25), (.6, 9.2, 3.3)], .5, R, .3, (.62, .70, .80))
     s.piece("ShedHide", m, kind="furniture")
-    m = mesh.Mesh()
-    P = [(x, y, H.drop((x, y, 5.))) for x, y in [(R.uniform(-3, 12), R.uniform(7.6, 10.6)) for _ in range(40)]+[(R.uniform(-14.6, -11), R.uniform(-6, 4)) for _ in range(26)]]
-    g.scales(m, [p for p in P if p[2] is not None and p[2] > .15], R)
-    s.piece("ShedScales", m, kind="room")
     s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -1.4), yaw=0., door=True, what="back with the river")
     s.piece("DarkEast", dark("walk"), at=(23.3, -7.5, 1.6), yaw=-math.pi/2, door=True, what="out to the river bank")
     s.water.append(dict(id="pool", level=-.36, outline=[(-21, -17), (22, -17), (22, 27), (-21, 27)], what="still water over the eggs, clear, with a deep at the east side", tint=(.10, .17, .26, 1)))
@@ -516,11 +514,17 @@ def jungle_mouth():
     s.piece("DarkBank", dark("walk"), at=(13.4, -9.7, -3.6), yaw=0., door=True, what="in to the storm pool")
     s.water.append(dict(id="river", level=LOW, outline=[(-30, -30), (30, -30), (30, -14), (-30, -14)], what="the brown river, slow, over a man's head in the middle", tint=(.16, .20, .10, 1), colour=[.050, .046, .026]))
     m = mesh.Mesh()                                                    # the first of what glows below, just inside the cleft
+    spots_ = []
     for x, y in ((-26.2, 3.9), (-27.2, 6.7), (-25.2, 6.6)):
         g.caps(m, H, (x, y, H.drop((x, y, -3.)) or -4.), R, 5, (.12, .42), .5)
-        g.sprouts(m, H, (x, y, H.drop((x, y, -3.)) or -4.), R, 16, .8)
+        spots_.append((x, y, H.drop((x, y, -3.)) or -4.))
     s.piece("CleftCaps", m, kind="rock")
-    s.light("cleft", (-26.4, 5.4, -3.4), 2.6, (.22, .62, .66), .35, fixture="glowing caps inside the cleft")
+    n_ = mesh.Mesh()
+    g.glowbud(n_, rand("buds"))
+    s.store("GlowBuds", n_, kind="plant")
+    for q in spots_:
+        g.buds(s, H, q, R, 7, .8)
+    s.light("cleft", (-26.4, 5.4, -3.4), 2.6, (.22, .62, .66), .10, fixture="glowing caps inside the cleft")
     s.light("flicker", (12.8, -14.2, -2.6), 6., (.45, .66, 1.), 1.6, fixture="light that flickers out of the hole in the bank, after dark")
     totem(s, H)
     for x, y, h in ((-9, 12, 11), (-20, 13.5, 12), (18, 14, 12.5), (22, 2, 11), (-4, -9, 10), (-22, -10, 12), (0, 20, 12), (24, 20, 11), (-27, 22, 12), (12, 22, 10), (-27, 13, 12), (-28, -3, 12), (-14, 15, 11), (-12, -8, 11), (-18, 20, 12), (-33, 6, 12), (-32, 14, 12), (-34, -6, 12), (-30, 28, 12), (-6, 22, 12), (-38, 2, 12), (-16, -13, 11), (6, 17, 11)):

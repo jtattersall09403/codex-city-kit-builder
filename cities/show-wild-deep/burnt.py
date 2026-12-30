@@ -69,9 +69,8 @@ def glows(m, n, up):
     a = np.full(len(m), "", object)
     a[(m[:, 2] > 1.0) & (np.hypot((m[:, 0]-HILL[0])/13.5, (m[:, 1]-HILL[1])/11.5) < 1) & (m[:, 1] > -1.6)] = FIRED
     pit = (np.hypot((m[:, 0]+17)/6.6, (m[:, 1]-16.6)/3.8) < 1) & (m[:, 2] < .2)
-    a[pit] = VEIN
+    a[pit & (n[:, 2] > .5)] = VEIN
     under = (m[:, 1] > 13) & (m[:, 0] < -9.5) & (m[:, 0] > -25) & (n[:, 1] < -.2) & (n[:, 2] < .2) & (m[:, 2] < 5.4) & (np.sin(m[:, 0]*1.1+m[:, 2]*.8) > .45)
-    a[under] = VEIN
     return a
 
 
@@ -169,9 +168,8 @@ def burner_yard():
     s.piece("BurntSedge", m, kind="building")
     for i, (a, b, q) in enumerate(POOLS):
         s.water.append(dict(id=f"rain-{i+1}", level=float(land(a, b))+.21, outline=[(a+q*1.5*math.cos(u), b+q*.95*math.sin(u)) for u in np.linspace(0, math.tau, 17)[:-1]], what="rain standing on baked clay, black"))
-    for i, (x, y, w) in enumerate(((-17., 15.6, 1.7), (-20.4, 15.8, 1.4), (-13.6, 15.9, 1.5), (-16., 12.6, 1.))):
-        z = H.drop((x, y, 3.))
-        s.fire(f"pit-{i+1}", "hearth", (x, y, z), w, light=i == 0, **({"why": "the first of them lights the pit"} if i else {}), own_logs=True, fixture="built in")
+    z = H.drop((-17.4, 11.6, 1.5))
+    s.fire("pit-1", "hearth", (-17.4, 11.6, z), 1.5, own_logs=True, fixture="built in: the fire that lifted the crust")
     for i, (x, y) in enumerate(((-8.5, -9.6), (-10.6, 6.))):
         s.light(f"seam-{i+1}", (x, y, .7), 6., (1., .34, .10), 1.0, fixture="fire in the cracks of the ground")
     m, P = mesh.Mesh(), []

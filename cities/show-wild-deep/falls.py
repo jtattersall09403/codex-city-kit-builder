@@ -70,7 +70,7 @@ def fall_stacks():
     c = c*(1-spray*np.array([.42, .30, .38]))
     s.shell("SeaCliff", V, *C.sheets, colour=c, cell=21.)
     m = mesh.Mesh()
-    g.talus(m, V, R, 130, (.15, .9), SEA, (.95, .98, .95), lambda q: q[:, 2] < 4)
+    g.talus(m, V, R, 130, (.15, .9), SEA, (.95, .98, .95), lambda q: (q[:, 2] < 4) & (q[:, 2] > -.15))
     s.piece("ShoreStones", m, kind="building")
     m = mesh.Mesh()                                                    # what the spray waters
     for i in range(150):
@@ -260,7 +260,11 @@ def clam_house():
     p.bar(m, (-2.9, .02, .0), (2.9, .02, .0), .24, .12, R, BLEACHED)
     works.pole(m, (-2.7, -2.4, 2.62), (2.7, -2.5, 2.58), .06, BLEACHED, sides=6, seed=3)
     p.netswag(m, (-2.4, -2.4, 2.60), (-.7, -2.45, 2.60), .55, R, .30, 5)
-    p.netswag(m, (1.5, -2.45, 2.58), (2.6, -2.5, 2.58), .75, R, .1, 0, mat=NET, half=(.52, .985))
+    n_ = mesh.Mesh()
+    p.netswag(n_, (-.28, 0, 0), (.28, 0, 0), .8, rand("kelp"), .03, 0, mat=NET, half=(.52, .985))
+    s.store("KelpBunch", n_, kind="furniture")
+    for x in (1.7, 2.35):
+        s.use("KelpBunch", (x, -2.47, 2.56), .04)
     for x, n in ((-.3, 4), (.15, 6), (1.15, 5), (-2.6, 5)):
         p.shellstring(m, (x, -2.44, 2.56), R, n)
     for i, (at, yaw, L) in enumerate((((-2.62, -3.05, 1.52), -math.pi/2-.12, 1.3), ((-2.72, -3.0, 1.98), -math.pi/2-.12, 1.0), ((2.72, -1.55, 1.50), math.pi/2, 1.2))):
@@ -319,8 +323,11 @@ def stern_cabin():
     kelp = dict(mat=NET, half=(.52, .985))
     p.netswag(m, (2.28, -4.15, 2.45), (2.05, -6.1, 2.45), 1.15, R, .15, 4)
     p.netswag(m, (-2.10, -4.1, 2.35), (-2.02, -5.2, 2.35), .9, R, .15, 2)
-    p.netswag(m, (.55, -4.36, 2.84), (1.75, -4.36, 2.84), .62, R, .05, 0, **kelp)
-    p.netswag(m, (-1.5, -6.94, 2.84), (-.55, -6.94, 2.84), .55, R, .05, 0, **kelp)
+    n_ = mesh.Mesh()
+    p.netswag(n_, (-.28, 0, 0), (.28, 0, 0), .8, rand("kelp"), .03, 0, mat=NET, half=(.52, .985))
+    s.store("KelpBunch", n_, kind="furniture")
+    for x, y in ((.75, -4.36), (1.45, -4.36), (-1.25, -6.94), (-.7, -6.94)):
+        s.use("KelpBunch", (x, y, 2.84), .05*x)
     for x, y, n in ((-.75, -1.76, 5), (.85, -1.76, 4), (-.5, -4.36, 6), (.45, -6.94, 5), (1.35, -6.94, 4)):
         p.shellstring(m, (x, y, 2.86), R, n)
     for x, y in ((-.3, -1.76), (.4, -1.76), (.25, -4.36), (0., -6.94)):  # hooks in the beams
@@ -432,6 +439,11 @@ def ear_cave():
     s.zone("C", (18.6, -.6, .8), (22.8, 6.2, 4.), 3.)
     s.ambient = (.052, .070, .074), (.030, .040, .042), (.040, .054, .058)
     s.extra.update(exposure=1.05, haze=.006)
+    m = mesh.Mesh()                                                    # planks for what is laid down here
+    for x, y, z, yaw, L_, d in ((-4.6, 3.8, 3., .6, 1.2, .8), (21.6, 3.8, 2.8, -1.2, 1.2, .8), (20.2, 6.4, 2.8, .2, .9, .6)):
+        z = H.drop((x, y, z))
+        p.slab(m, (x, y, z+.52), yaw, L_, d, R)
+    s.piece("CavePlanks", m, kind="furniture")
     s.view("under the shells", (-.4, -3., 2.7), (-2., 5.4, 2.6), 16)
     s.view("at the pool", (-6.0, .7, 2.5), (4., 4.6, 1.0), 17)
     s.view("the chart cave", (17.4, .6, 1.7), (21.4, 4.2, 1.3), 16)
