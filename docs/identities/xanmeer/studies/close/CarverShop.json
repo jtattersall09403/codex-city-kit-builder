@@ -6,11 +6,11 @@
   "stair-street-12.jpg"
  ],
  "renders_sha": [
-  "e9b9ffb082e4e4dbfe92c289e72f7eb29ca03ee2f069ae52264601f58d71cc48",
-  "ca21b34a69e17df472d3fe10b09ccb2995685ebcbe24fbbd390b775cf7e1067c"
+  "caceb2f935bb4dc3547535328dd97fb171a7df3bfb8a8c7568cc832694cacb1f",
+  "285e2f37621df8ca13ffd1b86562dc60065d00d1fa7a6810fdd689b884c07026"
  ],
  "whole": {
-  "says": "room shell, frieze, shelves and counter are as rich; short in the carver's bench with its serpent head (blocky, no work round it) and in the hearth, washed flat by glare",
+  "says": "Walls, frieze, ceiling and counter are equal. Short in the carver's work: the serpent head is simple solids, no stone chips on the floor, and the hearth floor is blank",
   "score": 93
  },
  "squares": [
@@ -24,8 +24,8 @@
     3.0
    ],
    "render": 1,
-   "there": "frieze, string course, coursed wall, beam end",
-   "says": "ours is as rich in form, material and wear; the hung slats are stand-ins, not counted",
+   "there": "Serpent frieze with tile grid, string course, coursed wall, beam end",
+   "says": "Equal in form, depth, material and wear",
    "score": 100
   },
   {
@@ -38,9 +38,9 @@
     3.0
    ],
    "render": 1,
-   "there": "frieze, ceiling slab with rods, beam",
-   "says": "ours is as rich in painted wear, slab grain, rods and beam, with more moss",
-   "score": 99
+   "there": "Frieze, ceiling slab with rods, beam",
+   "says": "Equal in form, depth, material and wear; hung stand-ins not counted",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "hanging lantern, beam, frieze",
-   "says": "ours is as rich in lantern frame, beam grain and painted frieze",
+   "there": "Hanging lantern, beam, ceiling rods, frieze",
+   "says": "Equal in form, depth, material and wear",
    "score": 100
   },
   {
@@ -66,8 +66,8 @@
     3.0
    ],
    "render": 1,
-   "there": "ceiling, frieze, wall",
-   "says": "ours is as rich in form, material and wear; fish not counted",
+   "there": "Frieze, ceiling rods, coursed wall",
+   "says": "Equal in form, depth, material and wear; hung fish not counted",
    "score": 100
   },
   {
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "window surround, coursed wall, tool board, carved fish",
-   "says": "ours is as rich in form, material and wear; tool board not counted",
-   "score": 100
+   "there": "Window stone surround, coursed wall, tool board, carved fish",
+   "says": "Surround and wall equal; no daylight opening shows in our window surround",
+   "score": 96
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     4.6
    ],
    "render": 2,
-   "there": "coursed wall with rope coils on a peg rail",
-   "says": "wall near equal; rope not counted",
-   "score": 96
+   "there": "Coursed wall with rope on a pegged rail",
+   "says": "Wall equal in courses and joints; rope and tools not counted; small and soft crop",
+   "score": 97
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stone shelves on corbels, counter top, lanterns",
-   "says": "ours is as rich in form, material and wear; wares and weaving not counted",
-   "score": 100
+   "there": "Stone shelves on brackets, counter top with tools, two lanterns",
+   "says": "Equal in form, depth, material and wear; wares and weaving not counted",
+   "score": 98
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.6
    ],
    "render": 1,
-   "there": "two stone shelves on corbels, wall",
-   "says": "ours is as rich in form, material and wear; wares not counted",
-   "score": 100
+   "there": "Two stone shelves on brackets, coursed wall",
+   "says": "Shelves and wall equal; no leaning pickaxes under them",
+   "score": 96
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "two hearth stones, stump with carved fish, pan, a bar across",
-   "says": "study richer: thick dressed hearth blocks and a broken stone lump at the back; ours blocks are lumpy, the back lump is absent and the glare burns out their surface",
-   "score": 88
+   "there": "Hearth between two stone blocks, stump with carved fish, pan",
+   "says": "Blocks near equal; our hearth floor is a blank smooth sheet with no stones or ash, under a washed-out glow",
+   "score": 90
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     8.6
    ],
    "render": 1,
-   "there": "serpent head on a stepped plinth with moss",
-   "says": "study far richer: a modelled head with lids, nostrils, scales and jaw on a legged bench, with chisels, mallet and a heap of chips; ours head is assembled blocks, ball eyes and cone teeth, with no tools or chips",
-   "score": 65
+   "there": "Carved serpent head on a stone plinth, a few rubble lumps",
+   "says": "Study richer: sculpted head with fine surface on a worked bench, chisels and a heap of chips; ours is cones, balls and flat slabs",
+   "score": 72
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     9.8
    ],
    "render": 1,
-   "there": "counter with painted serpent panel, mouldings, moss",
-   "says": "ours is as rich in form, material and wear or richer",
+   "there": "Stone counter with painted serpent panel, moulded top and base",
+   "says": "Equal in form, depth, material and wear, with added moss",
    "score": 100
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "mossed flags with cracked joints, chest, jar",
-   "says": "floor near equal; mats, jars and baskets not counted",
+   "there": "Mossy-jointed flagstones, chest and jar",
+   "says": "Equal in form, depth, material and wear in the floor; mats, jars and baskets not counted",
    "score": 98
   }
  ],
- "whole_sha": "b733aaf5c5f0126881336851d1e7e3c03a357dee72680712d7e0efc0bb8e31dd"
+ "whole_sha": "7bf9128caa54146de35e6d9394f704687089ea38e3d65c05616033edafd4bd8f"
 }

@@ -6,12 +6,12 @@
   "stair-street-14.jpg"
  ],
  "renders_sha": [
-  "4a8a14c9e1b22975cda04de961d763afc0e6d2cd30299c8e8a6793771468aa0d",
-  "25bb8a6db86c5b6464cd756de6b90929c5b5213fdb5c62cbcf9d316b203ad0d3"
+  "ffa6f903e9fafcf76305f3a3521c716777fc972689d2ebc70760173e6508ff11",
+  "98d04ef246b5c12ef6130c7576c9a837075d97928681d77c08ea8f272a825601"
  ],
  "whole": {
-  "says": "Walls, frieze, ceiling, windows and tub are as rich as the study's; the study's is richer in its two centres of interest: a deep niche (ours is filled with flat pale panels) and a hearth with logs and embers (ours is a white glare over small blocks)",
-  "score": 93
+  "says": "Walls, frieze, ceiling, window, hangings and floor match. Short: niche is three identical flat serpent panels, ferns are two identical flat bright clumps, no bench by the hearth, thin bar floating at the hearth; in render 2 a large faceted grey-white lump fills the lower right corner. Stand-ins not counted.",
+  "score": 92
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     3
    ],
    "render": 1,
-   "there": "Frieze, cornice, ceiling slats and hung stand-ins",
-   "says": "As rich in relief and wear; herbs not counted",
+   "there": "Frieze, ashlar, hung stand-ins",
+   "says": "Wall and frieze equal; hung bunches not counted",
    "score": 100
   },
   {
@@ -38,8 +38,8 @@
     2.8
    ],
    "render": 1,
-   "there": "Serpent frieze, cornice and ceiling",
-   "says": "As rich in relief and wear, with more moss",
+   "there": "Frieze, cornice, ceiling slats and beam",
+   "says": "Equal relief and wear",
    "score": 100
   },
   {
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Beam, ceiling slats, frieze and hung baskets",
-   "says": "Beam and ceiling as rich, with more moss; hung things not counted",
-   "score": 100
+   "there": "Ceiling, beam, frieze, hung baskets",
+   "says": "Boards and beam as rich; moss is flat green patches",
+   "score": 94
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     3.5
    ],
    "render": 1,
-   "there": "Cornice, ashlar side wall and ceiling",
-   "says": "Equal in depth and material",
+   "there": "Ceiling, cornice, big side wall",
+   "says": "Equal in cornice edges, stone depth and wear",
    "score": 100
   },
   {
@@ -80,8 +80,8 @@
     6
    ],
    "render": 1,
-   "there": "Ashlar and the stone jamb of the niche",
-   "says": "Equal in joints, edges and wear",
+   "there": "Ashlar and niche jamb",
+   "says": "Equal in block relief, joints and wear",
    "score": 100
   },
   {
@@ -94,8 +94,8 @@
     6.9
    ],
    "render": 1,
-   "there": "Niche with three pale serpent panels and candles, hanging, jar, stone steps",
-   "says": "Study richer in depth: its niche reads deep with things in relief, ours is a flat pale sheet washed out by the candles; chair, spear, wares not counted",
+   "there": "Niche with three serpent panels and candles, hanging, jars, stone steps",
+   "says": "Stone and hanging equal; niche back is one panel repeated three times, shallow and washed by candle glow, against varied relief with real depth",
    "score": 88
   },
   {
@@ -108,9 +108,9 @@
     6.6
    ],
    "render": 1,
-   "there": "Hanging, window, tiled tub, planter, stone steps",
-   "says": "Tub, window and wall equal; study's stepped shelves carry more, but wares are not counted",
-   "score": 97
+   "there": "Stone tub, planter with two ferns, window, hanging, floor",
+   "says": "Tub, window, hanging equal; two identical flat bright ferns against varied potted ferns",
+   "score": 89
   },
   {
    "square": "B4",
@@ -122,8 +122,8 @@
     7.6
    ],
    "render": 1,
-   "there": "Side wall ashlar, window reveal, cloth and kerb",
-   "says": "As rich in depth, joints and material as the study's",
+   "there": "Side wall, window reveal, cloth",
+   "says": "Equal in stone depth, reveal and cloth",
    "score": 100
   },
   {
@@ -136,8 +136,8 @@
     9.6
    ],
    "render": 1,
-   "there": "Plain stand-in chest on flags",
-   "says": "The square is the banded chest and a mat, both left out in the row",
+   "there": "Plain chest stand-in on floor",
+   "says": "Chest and mat both not counted",
    "score": null
   },
   {
@@ -150,9 +150,9 @@
     9.4
    ],
    "render": 1,
-   "there": "Small hearth blocks, two standing stones, white flames, pan",
-   "says": "Study richer: squared blocks with clear edges and a bed of logs and red embers; ours blocks are small lumps, no ember bed, the fire a blown-out glare",
-   "score": 90
+   "there": "Hearth blocks and posts, fire, pot on legs",
+   "says": "Kerb and floor equal; no ember or ash bed in the hearth, glare washes it out",
+   "score": 93
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.4
    ],
    "render": 1,
-   "there": "Hearth blocks, flat orange mat, flags, bed foot",
-   "says": "Study richer: it has a low timber bench and embers by the kerb; ours has neither, flags equal",
-   "score": 90
+   "there": "Hearth blocks, pot, mats, bed foot, floor",
+   "says": "Blocks and floor equal; the wooden bench is absent, only a thin bar there",
+   "score": 88
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Stone kerb at the wall foot, ashlar, flags, bed foot",
-   "says": "Equal in edges and wear; mat not counted",
+   "there": "Kerb, ashlar, floor",
+   "says": "Equal in kerb edges, ashlar relief and floor wear",
    "score": 100
   }
  ],
- "whole_sha": "c4ab25a92964e1942c9b845f60155b5e699775b093caaa477d146580ad008937"
+ "whole_sha": "4cbeff1a8677feb6a64c4a5610426c1629a1b2841461932c613bcc4a9aca9c73"
 }

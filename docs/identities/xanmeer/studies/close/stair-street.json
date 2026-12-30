@@ -7,13 +7,13 @@
   "stair-street-4.jpg"
  ],
  "renders_sha": [
-  "15cd94bb01c977f4ba7e939c10569686a9c1e255bb35d3b7768f9ef971e7df43",
-  "ece3962351db02f624e6656dca85ad91a66c67e24057cb2d89f7aaa82298472e",
-  "5e1317c8447dbda44fdb12d284d5fd3e652cc2a44faf52960e353cdc3552c041"
+  "2039b93260bc1fdbddebe33f72fed79a43428d302f8960f555841a3c65d37491",
+  "2b8619e33d0338bc2e51ee9a3a5c98004676ad221120baebe498a1ce4066e101",
+  "ce091d8de55dc785adb69d532ab18c75fdcf830af788d0fb84fdfac3f75954fc"
  ],
  "whole": {
-  "says": "built hamlet is near in coursing, frieze, stair and crane; study richer in trailing creepers down the walls, cloth awning on the upper terrace, deeper shade and wear; ours reads flatter and paler on the front",
-  "score": 90
+  "says": "Built work is close to equal. Short in long hanging creepers, the red awning canopies and the pallets and cut stone about the crane yard",
+  "score": 94
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     4.5
    ],
    "render": 1,
-   "there": "crane jib head with lashings, pulley and hook, parapet with frieze and planting",
-   "says": "as rich; trees not counted",
-   "score": 98
+   "there": "Jib head with pulley, ropes, lashings and hook; parapet with frieze and planting",
+   "says": "As rich as the study; trees are the game's own",
+   "score": 97
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4.0
    ],
    "render": 1,
-   "there": "upper parapet, painted band, cloths, planting, a slatted rail shade",
-   "says": "as rich in parapet; no smoking chimney, the shade is a thin frame",
-   "score": 95
+   "there": "Upper parapet with coping, painted frieze, hanging planting, red cloths, light awning",
+   "says": "No small chimney; awning is a thin strip beside the study's red cloth",
+   "score": 96
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     3.9
    ],
    "render": 1,
-   "there": "pavilion roof with moulded coping, painted band and capitals",
-   "says": "ours as rich or richer",
+   "there": "Pavilion roof with coping, serpent frieze and capitals",
+   "says": "Ours is as rich or richer",
    "score": 100
   },
   {
@@ -63,8 +63,8 @@
    "shows": "Only free-standing jungle trees and a palm; nothing built",
    "ours": null,
    "render": 1,
-   "there": "nothing built",
-   "says": "free-standing trees only",
+   "there": "",
+   "says": "Not counted: only free-standing trees and a palm",
    "score": null
   },
   {
@@ -77,8 +77,8 @@
     6.8
    ],
    "render": 1,
-   "there": "treadwheel crane with rope drum, slung block, wall and frieze behind",
-   "says": "crane as rich; study has a braced crate and pallets with stacked cut blocks, ours a flat plain slung block and fewer worked pieces on the ground",
+   "there": "Treadwheel crane, rope drum, slung load, blocks, wall with frieze",
+   "says": "Slung load is a flat smooth panel against a braced timber crate; no pallets, fewer cut blocks",
    "score": 92
   },
   {
@@ -91,9 +91,9 @@
     6.8
    ],
    "render": 1,
-   "there": "broad stair with cheeks, columned opening, frieze, door in stone frame",
-   "says": "near equal; study's red cloth awning on posts is richer than anything above ours; jars and washing not counted",
-   "score": 95
+   "there": "Broad stair, cheek walls, columned opening, door in stone frame, frieze, planted parapet",
+   "says": "Built work matches; jars, cloths and washing are not counted",
+   "score": 97
   },
   {
    "square": "B3",
@@ -105,9 +105,9 @@
     6.7
    ],
    "render": 1,
-   "there": "falls, upper stair, windows, frieze, lamp",
-   "says": "stone near equal; study has long trailing creeper curtains over the frieze and coping beside the lower fall, ours short tufts and bare frieze",
-   "score": 92
+   "there": "Channels and falls, upper stair, lit windows, frieze, planted ledges",
+   "says": "No long creeper cascade beside the lower fall, so that wall end is barer",
+   "score": 93
   },
   {
    "square": "B4",
@@ -119,9 +119,9 @@
     6.7
    ],
    "render": 1,
-   "there": "four-bay colonnade, frieze, rail with slung cloth, planting",
-   "says": "study richer: long creeper hanging across a column, stretched red awning, stacked depth inside the stores; ours bays are blank dark and the awning is a bare rail",
-   "score": 90
+   "there": "Colonnade with capitals, dark bays, planted parapet, red awning rail",
+   "says": "No spread red awning canopy and no long creeper down over the column",
+   "score": 92
   },
   {
    "square": "C1",
@@ -133,8 +133,8 @@
     8.4
    ],
    "render": 1,
-   "there": "coursed quay wall under heavy mossed coping",
-   "says": "as rich; less wet stain at the waterline",
+   "there": "Quay wall of squared blocks, mossy coping, shadow",
+   "says": "No damp stain band at the waterline; no pallets above",
    "score": 96
   },
   {
@@ -147,9 +147,9 @@
     8.4
    ],
    "render": 1,
-   "there": "quay wall, coping, planked boat",
-   "says": "as rich; no coiled rope above",
-   "score": 97
+   "there": "Quay wall, coping, plank boat",
+   "says": "No coiled rope on the quay",
+   "score": 96
   },
   {
    "square": "C3",
@@ -161,8 +161,8 @@
     8.2
    ],
    "render": 1,
-   "there": "mossed water stair with cheek stones, wall, boat bow",
-   "says": "ours as rich or richer",
+   "there": "Water stair, cheek stones, moss, wall, boat bow",
+   "says": "Equal in form, depth, material and moss",
    "score": 100
   },
   {
@@ -175,10 +175,10 @@
     8.2
    ],
    "render": 1,
-   "there": "water stair cheek, wall, fall from a spout",
-   "says": "as rich; fall not counted",
+   "there": "Stair cheek, quay wall, spout, boat end",
+   "says": "Equal; fall not counted",
    "score": 98
   }
  ],
- "whole_sha": "55a49337c6959965ea7ed8e66bc7e2c56f202d178d2ae7aaf96365a7aa444f72"
+ "whole_sha": "b4b56af139e43a22525a6e2b93385bf5c170c1a5f1f1a26c8820a56520d4352e"
 }

@@ -6,12 +6,12 @@
   "stair-street-13.jpg"
  ],
  "renders_sha": [
-  "ed92ff75f0dd93161f48eea7be2c57b9160f0a16e54482256f51a9dd1ff70d4c",
-  "be0176fd0026ce1944f5f36756f95635d6d91cc24282479f9a8150968050d419"
+  "cd521c288bfb6f5c36123ed06c95014f6e0dc6093e5ab24c814b69141b8e3ad5",
+  "47f8acf196c2021bf24e1a3c75f0cc9fe9aae6bb42a6ccb773aad202b490ea75"
  ],
  "whole": {
-  "says": "Room, frieze, ashlar, ceiling, niches, plinths, shelves and lantern are as rich as the study's; ours a touch poorer by the right wall's flat pale hanging and missing chest",
-  "score": 95
+  "says": "Shell, frieze, ashlar, beds' plinths, floor, niches and shutter match the study. Short: the wall hanging is a flat pale print, no chest by the window wall, round stain marks on the ceiling where the hung baskets meet it. Stand-ins not counted.",
+  "score": 93
  },
  "squares": [
   {
@@ -24,8 +24,8 @@
     2.5
    ],
    "render": 1,
-   "there": "Serpent frieze, cornice and red-jointed ashlar",
-   "says": "Equal in relief, tile and wear",
+   "there": "Same serpent frieze, cornice and ashlar",
+   "says": "Equal in relief, tile, joints and wear",
    "score": 100
   },
   {
@@ -38,8 +38,8 @@
     3.1
    ],
    "render": 1,
-   "there": "Hanging lantern, frieze, ceiling and ashlar",
-   "says": "Equal; ours adds moss",
+   "there": "Same lantern, frieze and ceiling",
+   "says": "Lantern and wall equal; hung bunches are stand-ins",
    "score": 100
   },
   {
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Plank ceiling, beam and frieze with hung stand-ins and a basket",
-   "says": "Ceiling and beam equal; hung things not counted",
-   "score": 97
+   "there": "Plank ceiling, beam, frieze, hung stand-ins",
+   "says": "Ceiling and beam as rich; moss lies on them as flat green patches",
+   "score": 94
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3
    ],
    "render": 1,
-   "there": "Ceiling boards, frieze corner, shutter head, hung baskets",
-   "says": "As rich in depth, edges and material as the study's",
-   "score": 98
+   "there": "Ceiling, beam, turning frieze, shutter head, hung baskets",
+   "says": "Frieze and boards equal; a flat round brown-black disc on the ceiling above the basket reads as a decal fault",
+   "score": 90
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     5.3
    ],
    "render": 1,
-   "there": "Tool board and wooden bar on big ashlar",
-   "says": "Ashlar equal; cloak and tool board are stand-ins",
-   "score": 97
+   "there": "Big ashlar, peg beam, tool board",
+   "says": "Wall equal; board and cloak not counted",
+   "score": 100
   },
   {
    "square": "B2",
@@ -94,23 +94,23 @@
     7
    ],
    "render": 1,
-   "there": "Lamp niche with candle, rope rack, bed frame on plinth",
-   "says": "Equal in depth and wear; bedding not counted",
+   "there": "Lintelled niche with candle, rope rail, bed on plinth",
+   "says": "Niche, wall, rail and bed frame equal; bedding not counted",
    "score": 98
   },
   {
    "square": "B3",
    "shows": "Shelves full of pots, patterned basket, barrel, niches, red-blanket bed, cauldron on iron hanger over fire",
    "ours": [
-    5.7,
-    3.3,
+    4.8,
+    3.4,
     7.8,
     6.9
    ],
    "render": 1,
-   "there": "Shelves, barrel, hung basket, wall and hearth",
-   "says": "Shelves, barrel and wall equal; wares, pot, flames not counted",
-   "score": 96
+   "there": "Niches, bed, barrel, basket, three stone shelves, hearth",
+   "says": "Architecture and shelves equal; wares, pot and flames not counted; glow washes out the hearth stones",
+   "score": 95
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.2
    ],
    "render": 1,
-   "there": "Pale diamond hanging, log stack, basket, shutter and window",
-   "says": "Study richer: its hanging has weave, bands and fringe, ours is a flat washed-out sheet; its banded chest and leaning hammers have no counterpart",
-   "score": 85
+   "there": "Woven hanging, shutter, window, basket, stacked sticks",
+   "says": "Shutter and wall equal; hanging is a flat pale print with no weave depth or fringe; banded chest absent; study is fuller",
+   "score": 80
   },
   {
    "square": "C1",
@@ -137,8 +137,8 @@
    ],
    "render": 1,
    "there": "Bed frame on plinth with inlaid stepped band",
-   "says": "Equal; bedding and mat not counted",
-   "score": 98
+   "says": "Plinth, band and timber equal; bedding and mat not counted",
+   "score": 100
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.3
    ],
    "render": 1,
-   "there": "Plinth inlay, patterned mat, mossy broken flags",
-   "says": "As rich in detail; ours has a sharper mat pattern and more moss",
+   "there": "Plinth, inlay band, flagstones, a mat",
+   "says": "Equal, floor joints and moss as good",
    "score": 100
   },
   {
@@ -164,8 +164,8 @@
     9.4
    ],
    "render": 1,
-   "there": "Cracked mossy flags and hearth kerb",
-   "says": "Equal; stool and table not counted",
+   "there": "Flagstones, hearth kerb, stool, table legs",
+   "says": "Equal; table and stool not counted",
    "score": 100
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Flags and wall kerb behind the table",
-   "says": "Equal; table and wares not counted",
-   "score": 98
+   "there": "Table, floor and wall foot",
+   "says": "Floor and wall equal; table and vessels not counted",
+   "score": 100
   }
  ],
- "whole_sha": "6694573c71128134d302f426f7d94d47fd2be57c2039d153704d6a0af4d38ca8"
+ "whole_sha": "e8b6070b0176e411fd36ccd9cdfdbc642d96f13060fcd2a1cf472c9a622bc64a"
 }

@@ -8,14 +8,14 @@
   "idol-pit-9.jpg"
  ],
  "renders_sha": [
-  "68208e2d7ec03a0ece7926522ed42b69ae3f540012fee6660d07d500648453f1",
-  "79a2b35366c88c87de908984d11c8061a94b45c53b2086380eaa15be987e1682",
-  "1e2a4cf3c17846279d5849f0ba06a464daebe33e67f62e487f2ff4d7f5381445",
-  "84168fc5c65d6f526ad835c3468b81036e48a7c2c2f6bc37f14cd05c5efcb840"
+  "80d7a1905ddf14e8e0054188a646775ce63167cbec6983f760aae0445389ce49",
+  "993d6f3caa5208ef6c98bbfb71098f8e7b31eec704507b09f2773484b8061c7c",
+  "4b690e0eb515aa340165706717bb2ad18e8d842e7194cddda2622490ec0639c9",
+  "fa8ac7b60d85ad4b72befda818dbdd5f1a15c8ea03a5a0c22642645fb709a5ab"
  ],
  "whole": {
-  "says": "The study is richer: deeper rugged wall relief, long hanging vines on every tier and crisp contrast; ours is paler, its walls carry thin stacked slab courses and stiff bare root poles. Idols, crane and floors are as good.",
-  "score": 93
+  "says": "study richer: ours is paler and flatter in the pit; walls read as an even grid of flat slabs with painted streaks where study has eroded, chiselled rock; fewer ladders and long ivy curtains; idols and crane are as rich or richer",
+  "score": 92
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.7
    ],
    "render": 1,
-   "there": "seated crocodile idol with disc and headdress",
-   "says": "Scales and moss are rich; the study has more carved ornament on collar, shoulders and arms.",
-   "score": 95
+   "there": "seated crocodile idol with disc and headdress band",
+   "says": "equal or richer: scales, teeth, moss",
+   "score": 100
   },
   {
    "square": "A2",
@@ -43,8 +43,8 @@
    ],
    "render": 1,
    "there": "two idols, one holding a bowl",
-   "says": "As strong in form; the study has more carved ornament on collar, shoulders and arms.",
-   "score": 95
+   "says": "equal or richer in modelling and wear",
+   "score": 100
   },
   {
    "square": "A3",
@@ -57,8 +57,8 @@
    ],
    "render": 1,
    "there": "broken idol and bowl idol",
-   "says": "As strong in form and wear; slightly less carved ornament than the study.",
-   "score": 96
+   "says": "equal or richer in modelling and wear",
+   "score": 100
   },
   {
    "square": "A4",
@@ -70,8 +70,8 @@
     4.2
    ],
    "render": 1,
-   "there": "timber treadwheel crane with lashings, hook and block",
-   "says": "Ours is as detailed or more: lashings, wheel, pulley and hung block.",
+   "there": "timber crane with treadwheel, lashings, hook and hung block",
+   "says": "equal or richer: lashings, hook, block",
    "score": 100
   },
   {
@@ -84,9 +84,9 @@
     6.6
    ],
    "render": 1,
-   "there": "wall corner, idol legs, fallen block, roots, ferns",
-   "says": "The study is richer: ivy and ferns grow from the joints and the legs are carved; ours has stiff bare poles leaning on the wall and reading as sticks.",
-   "score": 90
+   "there": "wall corner, idol legs, hanging roots and ivy, fallen block on the walk",
+   "says": "study a little richer: carved bands on the legs; ours roots are smooth bare tubes that read as poles or pipes",
+   "score": 92
   },
   {
    "square": "B2",
@@ -98,9 +98,9 @@
     7.2
    ],
    "render": 1,
-   "there": "ledge and wall, plank door, bench, plants, awning, blocks",
-   "says": "The study is richer: rugged face and long ivy curtains; ours is a wall of thin stacked slabs that read as boards, with bare middle face.",
-   "score": 89
+   "there": "walled ledges, idol legs, plank door, striped awning, a few blocks and a bench",
+   "says": "study richer: eroded wall faces and ivy curtains over the lower wall; ours wall is flat even blocks with slanted paint streaks and bare",
+   "score": 88
   },
   {
    "square": "B3",
@@ -112,9 +112,9 @@
     7.0
    ],
    "render": 1,
-   "there": "fire and awning on the ledge, ladder, door, ashlar walls",
-   "says": "The study is richer: two or three sturdy ladders with depth, rugged walls and hanging ivy; ours has one spindly ladder and flat pale faces.",
-   "score": 89
+   "there": "awning camp with fire on the ledge, a ladder, door, walls, hanging roots",
+   "says": "study richer: two sturdy ladders, rough chiselled rock, trailing ivy; ours one thin faint ladder and flat slab walls",
+   "score": 88
   },
   {
    "square": "B4",
@@ -126,9 +126,9 @@
     7.3
    ],
    "render": 1,
-   "there": "terraced ashlar walls, ivy, stair with balustrades",
-   "says": "Stair and courses are as good; the study has longer ivy and rougher relief, ours thin slab bands.",
-   "score": 93
+   "there": "terraced walls, stair with balustrades, ivy on the lower ledge",
+   "says": "stair equal; study richer: ivy hangs from the upper wall and the rock is eroded and uneven; ours upper wall is a bare grid of thin flat slabs",
+   "score": 88
   },
   {
    "square": "C1",
@@ -140,8 +140,8 @@
     10
    ],
    "render": 1,
-   "there": "flagged walkways, broken wall edge, plants, fallen block",
-   "says": "Equal flags, wall edge and block.",
+   "there": "flagged walks, broken wall edge, fallen block, plants",
+   "says": "equal in relief, material and growth",
    "score": 100
   },
   {
@@ -154,9 +154,9 @@
     9.4
    ],
    "render": 1,
-   "there": "pit wall with hanging vines, ladder, curb",
-   "says": "Ours has vines, ferns and ladder as full as the study's; its wall relief is a little flatter.",
-   "score": 97
+   "there": "pit wall with vines, curb, ladder, walk above",
+   "says": "study a little richer: long stemmed vines and crisp wall relief; ours wall is hazy and flat, ladder faint; water not counted",
+   "score": 90
   },
   {
    "square": "C3",
@@ -168,8 +168,8 @@
     9.6
    ],
    "render": 1,
-   "there": "fallen blocks and broken idol in the pit, near flagstones",
-   "says": "Flags and fallen pieces as rich; the edges in the pit are washed out by haze.",
+   "there": "fallen blocks and idol pieces in the pit, near flagstones",
+   "says": "flags as rich; blocks in the pit washed out, ours has no ladder",
    "score": 96
   },
   {
@@ -182,10 +182,10 @@
     10
    ],
    "render": 1,
-   "there": "near flagstones and stair foot",
-   "says": "Flagstones as deep and worn as the study's.",
-   "score": 100
+   "there": "near flagstones and the stair foot",
+   "says": "equal; study's small block stack by the stair is not in ours",
+   "score": 96
   }
  ],
- "whole_sha": "7d78508eb5e9c1c11fc7fca57567f5ea5dae6c12c761a6c5f20cf6446d246f7c"
+ "whole_sha": "560be961d41098e299df96b24a509ec81bee9d76132ad389c6800acbacb57889"
 }

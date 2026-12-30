@@ -6,11 +6,11 @@
   "crocodile-light-7.jpg"
  ],
  "renders_sha": [
-  "0feb4debc7044083710587da03a62f0af90f729447b885646bab73fff5e565c1",
-  "88c97f32ec90b7ab4c2e0be0331368aa77b77cab367c749df9049bb1c8ab5b89"
+  "3288f2aeb86ac35ebc4906a3d4780bb283870f4d5b7935af51230e403253fce1",
+  "57abe0c81705ca402ba0305605150beed93b8866bf2ed396f7e53a85a27d1d0b"
  ],
  "whole": {
-  "says": "The study is richer: knotted full cargo net, deep shadowed niche, hoist tackle at the shaft. Ours matches walls, floor, frieze and curb, but its net is an open rope cage, the niche is a shallow glare and bare green slats stand at the left.",
+  "says": "study richer: ours left wall is darker and barer, a mossed slat rack reads as flat strips, the hoist has no pulley and the benches are bare upright slabs; ceiling, frieze, curb and floor are as rich",
   "score": 92
  },
  "squares": [
@@ -24,8 +24,8 @@
     3.5
    ],
    "render": 1,
-   "there": "painted glyph frieze, ashlar, lantern",
-   "says": "Frieze relief and ashlar are as rich; ours has lost most of the paint in these bays.",
+   "there": "painted glyph frieze, mouldings and ashlar behind a lantern",
+   "says": "as rich; faint tile grid across our glyph panels",
    "score": 96
   },
   {
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "frieze, ceiling slab, beam, rope",
-   "says": "Ours is as rich or richer, with stone beams and growth.",
-   "score": 100
+   "there": "timber beam, joists, lintel, glyph frieze",
+   "says": "ours richer in structure; beam grain repeats in bands",
+   "score": 96
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.2
    ],
    "render": 1,
-   "there": "rope, shaft opening, frieze, wall",
-   "says": "The study is richer: a pulley, lashing and timber carry the rope; ours runs the bare rope straight up with no tackle.",
-   "score": 90
+   "there": "beam with a pale ribbed block where the rope passes, rope, shaft, frieze",
+   "says": "study richer: it has a wooden pulley wheel with lashing; ours has a plain fluted cream block that reads as a placeholder, no wheel or lashing",
+   "score": 88
   },
   {
    "square": "A4",
@@ -66,8 +66,8 @@
     3.5
    ],
    "render": 1,
-   "there": "large painted frieze, ceiling, wall blocks",
-   "says": "Equal relief, colour and jointing.",
+   "there": "painted glyph frieze with mouldings, ceiling, large ashlar",
+   "says": "equal or richer: relief, colour, moss",
    "score": 100
   },
   {
@@ -80,9 +80,9 @@
     7.0
    ],
    "render": 1,
-   "there": "ashlar wall behind the table, rack slats, stool",
-   "says": "The wall is comparable but ours is blotchy and lumpy in the dark, and the thin flat green slats across it read as unfinished.",
-   "score": 90
+   "there": "ashlar wall, long mossed slats of a rack, table and stool",
+   "says": "study richer: ours rack is flat green strips with smeared texture and no visible fixing; wall behind is lumpy and near black",
+   "score": 82
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.7
    ],
    "render": 1,
-   "there": "stone niche frame and recess, wall, table end, pot, peg board",
-   "says": "The study is richer in depth: a deep dark recess with things in it; ours is a shallow back wall washed out by a glowing block.",
-   "score": 88
+   "there": "niche with stone frame, a glowing block inside, peg board, empty hook rail, sack",
+   "says": "study richer: ours niche holds no statuettes or cups, only a bare glowing light; hook rail hangs empty where study has blades and cloak",
+   "score": 85
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.6
    ],
    "render": 1,
-   "there": "rope cargo net with two casks, stone ledge, wall, fire bowl",
-   "says": "The study is much richer: a fine knotted net packed full; ours is an open cage of thick even rope with wide gaps, and two tan leaf-shaped slivers float on the wall.",
-   "score": 80
+   "there": "cargo net with block-shaped goods, low stone slabs along the wall, bowl",
+   "says": "study richer: ours bench is bare thin upright slabs with gaps and no seat; goods in the net are identical dark blocks; two small pale lozenges sit odd on the wall",
+   "score": 82
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.8
    ],
    "render": 1,
-   "there": "fire bowl on pedestal, ashlar wall",
-   "says": "Equal stonework, more growth.",
-   "score": 100
+   "there": "fire bowl on stone pedestal, ashlar wall",
+   "says": "as rich; bowl rim burns out to flat white",
+   "score": 96
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, rack foot, rug",
-   "says": "Flagstones as deep and worn as the study's.",
-   "score": 100
+   "there": "flagstone floor with moss, slat rack foot, rug",
+   "says": "floor as rich",
+   "score": 96
   },
   {
    "square": "C2",
@@ -150,8 +150,8 @@
     9.6
    ],
    "render": 1,
-   "there": "shaft curb and flagstones",
-   "says": "Equal curb and floor, with moss and a chain in the shaft.",
+   "there": "shaft curb with moss, worn flagstones",
+   "says": "equal in form, material and wear",
    "score": 100
   },
   {
@@ -164,8 +164,8 @@
     9.6
    ],
    "render": 1,
-   "there": "shaft curb, mossy flagstones",
-   "says": "Equal curb, joints and moss.",
+   "there": "shaft curb, mossed flagstone joints, wet shine",
+   "says": "equal in form, material and wear",
    "score": 100
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "bed, chair back, flagstones, wall foot",
-   "says": "Floor is equal, but ours has flat pale square patches at the wall foot by the bed head that read as untextured.",
-   "score": 94
+   "there": "flagstones, bed, chair back",
+   "says": "floor as rich; a few flat plain greenish slabs by the wall behind the bed",
+   "score": 95
   }
  ],
- "whole_sha": "2b1ae40fb22dbf8b69ad2cdc9fca2be93f74e4aeb404ce3c5ccd301c66dea02d"
+ "whole_sha": "385a36a6b130a816f06ca5f4e6bcc10762503411bd3028ac539d9d05ba93b96e"
 }
