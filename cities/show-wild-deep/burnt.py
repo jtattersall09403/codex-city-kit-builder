@@ -9,7 +9,7 @@ import peoples as p
 from base import Space, carved, pads
 from jungle import dark
 from stock import shine
-from stock import ASH, BURN, CHAR, CHARRED, FIRED, GLASS, REED, RUST, VEIN, ease, mesh, rand
+from stock import ASH, BURN, CHAR, CHARRED, COLD, FIRED, GLASS, REED, RUST, VEIN, ease, mesh, rand, unit
 from lite import craft, hoist, works
 from lite.hollow import Hollow, Rock, noise
 
@@ -148,10 +148,20 @@ def burner_yard():
     m = mesh.Mesh()
     hoist.wheel(m, (0, 0, 1.18), (0, 1, 0), 1.25, p.RUST_WOOD, "bar", deep=.12, wide=.12, spokes=7, spoke=.06, hub=(.13, .3), n=18)
     s.piece("OldWheel", m, kind="furniture", at=(6.6, -14.9, float(land(6.6, -14.9))-.1), yaw=.5)
-    s.piece("MouthShrine", p.portal(2.5, 2.7), kind="furniture", at=(11.7, -3.2, float(land(11.7, -3.2))-.15), yaw=-.30)
+    m = mesh.Mesh()                                                    # the old mouth kept as a shrine: its burnt frame stands before the hole in the hill
+    g.made(m, "portal", tall=3.15, wide=1.06, deep=.62, solid=False)
+    for k in (-1, 1):
+        m.solid((k*1.62, 0, 1.4), (.46, 1.9, 2.8))
+    m.solid((0, 0, 2.98), (3.6, 1.9, .3))
+    s.piece("MouthShrine", m, kind="building", at=(13.25, .75, float(land(13.25, .75))*.0+.12), yaw=-.32)
+    m = mesh.Mesh()                                                    # hides laced in frames to dry
+    g.made(m, "hide", tall=2.35)
+    s.store("HideFrame", m, kind="furniture")
+    for x, y, a, k in ((-9.6, -12.6, -.5, 1.), (-13.2, -10.2, -.9, .92), (-20.4, -6.6, .5, .95), (3.4, -17.0, .35, .9), (16.6, -4.6, .2, 1.)):
+        s.use("HideFrame", (x, y, float(land(x, y))-.05), a, k)
     s.piece("DarkMine", dark("walk"), at=(14.15, 3.3, .3), yaw=-.34, door=True, what="the old mine")
     m = mesh.Mesh()
-    g.talus(m, V, R, 90, (.12, .55), BURN, (1.2, 1.1, 1.05))
+    g.talus(m, V, R, 210, (.06, .55), BURN, (1.2, 1.1, 1.05))
     s.piece("YardStones", m, kind="building")
     m = mesh.Mesh()                                                    # the fire that still runs under the crust: a few cracks at the yard's edges, sulphur beside them
     runs = [g.fissure(m, V, (x, y, float(land(x, y))+.1), (math.cos(a), math.sin(a), 0), L, R, w, k) for x, y, a, L, w, k in ((-10., -13.6, 2.6, 6., .50, 4), (5.4, -5.2, -.3, 4.2, .34, 3), (-10.8, 5.0, 1.7, 7.5, .60, 5), (12.6, -11.4, -.5, 6.5, .55, 4), (-5., 13., .5, 6., .45, 3), (2., -22.8, 3.0, 5.5, .42, 3))]
@@ -219,9 +229,9 @@ def glass_home():
     m = mesh.Mesh()
     for w, q, a, b in THINS:
         w -= .1
-        o, e = np.array([math.cos(w), math.sin(w), 0]), np.array([-math.sin(w), math.cos(w), 0])            # a web of glass as thin as a hand, behind the hole its own chips have left
-        G = np.array([[o*(3.62+.10*math.cos(2.2*u)*math.cos(2.2*v))+e*u*a*1.5+np.array([0, 0, q+v*a*1.9]) for u in np.linspace(-.5, .5, 7)] for v in np.linspace(-.5, .5, 7)])
-        m.grid(g.THIN, G, np.array([[(u, v) for u in np.linspace(.04, .96, 7)] for v in np.linspace(.04, .96, 7)]), 1., True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@o > 0)
+        o= np.array([math.cos(w), math.sin(w), 0])            # a web of glass as thin as a hand, behind the hole its own chips have left
+        h = 2.35 if q < 3 else 1.95
+        g.panel(m, "pane", o*3.74+np.array([0, 0, q-h*.5]), -o, h, .92, .52, 0., face=.5, edge=.10)
         s.light(f"thin-{w:.1f}", (2.35*math.cos(w), 2.35*math.sin(w), q), 3.4, (1., .62, .58), .22, False, "daylight", "the low sun through a thin place in the glass")
     s.piece("ThinGlass", m, kind="room")
     m = mesh.Mesh()
@@ -360,8 +370,6 @@ def galleries():
     H.way([(27, 9.6, -2.), (29, 5.4, -2.4), (28.4, .8, -2.9), (25., -2.6, -3.1)], [(3.6, 3), (2.4, 2.6), (2.6, 2.7), (4.6, 3.4)])
     H.room((21.4, -3.6, -3.2), (6.2, 3.8), 4.2, seed=7, bays=.11)                                         # the crystal gallery
     H.way([(16.2, -2.2, -3.1), (13.4, -.8, -2.2), (11.2, .4, -.7), (9.6, .9, .0)], [(2.6, 2.6), (2.2, 2.4), (2.2, 2.5), (3, 3)])                 # and round again to the shrine
-    for i, (x, y, h) in enumerate(((16.4, 14.2, (1.0, .9, 2.6)), (23.8, 18., (1.2, .9, 2.6)), (25., 12.2, (.9, .9, 2.8)), (18.8, 19., (1.2, 1.0, 2.4)))):
-        H.block((x, y, -.5), h, i, .08, i)                            # pillars that did not burn
     pads(H, "FireGalleries")
     return H, H.cut(30000)
 
@@ -395,11 +403,9 @@ def fire_galleries():
         if z is not None:
             s.use("BurntFall", (x, y, z-.10*k), i*2.1, k)
     m = mesh.Mesh()                                                    # the fire that is still in the rock: cracks that fork up the walls and across the floor
-    s.runs = []
-    for x, y, z, d, a, L, w, k in ((17., 14., -.6, (-1, .15, .05), (.1, 1., 1.), 4.2, .55, 5), (20., 14.4, -.5, (.2, -1, .1), (1., 0, .9), 4.6, .55, 5), (22., 15., -.6, (.1, 1, 0), (-1., 0, .8), 4.4, .5, 5), (27., 14., -.4, (.6, -1, .1), (1., .3, .7), 4., .5, 4), (29., 16., -.4, (.8, .8, .1), (-.6, .8, .9), 4., .5, 4), (30., 12., -.2, (.3, -1, .2), (1., .2, .8), 4.4, .6, 5), (32., 17., -.2, (1, .2, .1), (-.2, 1., .7), 4.6, .6, 5), (26., 20., -.2, (0, 1, .1), (1., 0., .6), 4.6, .6, 5), (14.4, 5., .4, (1, -.5, .1), (.4, .7, .5), 3.4, .42, 3), (28.6, 3., -1.6, (1, .1, .1), (0, -1., .5), 3.6, .45, 4), (12.6, -.6, -.4, (.2, -1, .1), (1., 0, .5), 3., .36, 3), (17.6, 15., .3, (0, 0, 1), (1., .6, 0), 4.5, .5, 4), (24.5, 12.4, -.8, (0, 0, -1), (-1., .35, 0), 5.5, .55, 5), (19.6, 11., -.8, (0, 0, -1), (.9, .9, 0), 4.2, .45, 4)):
-        q = H.hit((x, y, z), d)
-        if q is not None:
-            s.runs.append(g.fissure(m, V, q, a, L, R, w*1.25, k))
+    for i, (x, y, k) in enumerate(((25.3, 15.6, 1.), (14.2, 18.4, 1.), (24.2, 9.1, .9), (27.4, 18.9, 1.))):       # and where the floor has split
+        f = H.drop((x, y, -.6))
+        g.made(m, "wall", (x, y, f-.22), i*1.9+.4, .34*k, 1.02, lay=1, solid=False, ground=H, edge=.30, low=1.)
     g.crust(m, V, R, (.92, .80, .20), 200, (.04, .20), lambda v: (np.hypot(v[:, 0]-28.6, v[:, 1]-15.5) > 2.9) & (np.hypot(v[:, 0]-28.6, v[:, 1]-15.5) < 5.2) & (v[:, 2] < -.6), beds=12)
     s.piece("FireCracks", m, kind="room")
     for i, (x, y, z, r, h) in enumerate(((15.2, 18.8, -.8, 1.5, .34), (25.8, 19.4, -.8, 1.9, .42), (12.6, 15.2, -.8, 1.3, .30), (31.4, 18.4, -1., 1.4, .3), (23.2, 9.6, -.8, 1.2, .26))):       # ash that has drifted against the walls
@@ -409,6 +415,45 @@ def fire_galleries():
             A = np.linspace(0, math.tau, 15)
             m.grid(ASH, np.array([[(x+r*q*(1+.2*math.sin(2*a+i))*math.cos(a), y+r*q*(1+.2*math.sin(3*a+i))*math.sin(a), f+k*h-.05) for a in A] for q, k in ((1.2, -.2), (.85, .28), (.45, .82), (.03, 1.))]), np.array([[(x+r*q*math.cos(a), y+r*q*math.sin(a)) for a in A] for q in (1.2, .85, .45, .03)])/1.5, np.array([1., .97, .92]), True)
             s.piece(f"AshDrift{i+1}", m, kind="rock")
+    # what did not burn: pillars from floor to roof, and the walls, blocky, split by cracks with fire still in them
+    m = mesh.Mesh()
+    g.made(m, "pillar", tall=3.4)
+    s.store("BurntPillar", m, kind="rock")
+    for i, (x, y) in enumerate(((16.6, 14.4), (23.8, 18.2), (25.2, 12.0), (18.6, 19.2), (28.4, 11.0), (12.0, 16.4))):
+        lo, hi = H.drop((x, y, -.8)), H.roof((x, y, -.8))
+        if lo is not None and hi is not None:
+            s.use("BurntPillar", (x, y, lo-.15), i*1.3+.4, (hi-lo+.45)/3.4)
+    for n_, roll, mat in (("SeamWallA", 0, None), ("SeamWallB", 2, None), ("BurntWallA", 1, COLD), ("BurntWallB", 3, COLD)):
+        m = mesh.Mesh()
+        g.made(m, "wall", (0, 0, 0), 0., 3., 1., deep=2.4, roll=roll, mat=mat, solid=False, edge=.35)
+        s.store(n_, m, kind="rock")
+    WALLS = ("BurntWallA", "SeamWallA", "SeamWallB", "BurntWallB", "BurntWallA", "BurntWallB")
+    j = 0
+    for cx, cy, cz, rx, ry, reach, step in ((21.5, 14.4, -.7, 12.4, 7.6, 14.2, 3.15), (6.6, 1.2, 1.3, 5.4, 4.4, 6.6, 3.0), (28.2, 3.4, -1.2, 1.4, 3.2, 3.0, 2.8), (14.6, 5.2, .9, 2.2, 1.6, 2.4, 2.8)):
+        t = np.linspace(0, math.tau, 721)
+        L = np.concatenate([[0], np.cumsum(np.hypot(np.diff(rx*np.cos(t)), np.diff(ry*np.sin(t))))])
+        for u in np.interp(np.arange(0, L[-1]-step*.6, step), L, t):
+            d = np.array([rx*math.cos(u), ry*math.sin(u), 0.])
+            q = H.hit((cx, cy, cz), d)
+            if q is None or np.hypot(*(q-(cx, cy, cz))[:2]) > np.hypot(*d[:2])*1.12+.9:
+                continue                                               # a way on
+            o = unit(H.out_(q)*(1, 1, 0))
+            w = np.array([-o[1], o[0], 0])
+            if any((lambda e: e is None or np.linalg.norm(e-q) > 2.6)(H.hit(q+o*1.1+w*k, -o, 4.)) for k in (-1.2, 1.2)):
+                continue                                               # it would stand across the edge of one
+            f = H.drop(tuple(q+o*.9))
+            r_ = H.roof(tuple(q+o*.9))
+            if f is None or r_ is None:
+                continue
+            s.use(WALLS[j % 6], tuple(q-o*.12+(0, 0, f-q[2]-.25)), math.atan2(o[0], -o[1]), float(np.clip((r_-f+.3)/3., .95, 1.4)))
+            j += 1
+    m = mesh.Mesh()
+    g.made(m, "wall", (0, 0, 0), 0., .80, .56, lay=-1, mat=COLD, solid=False, edge=.35)
+    s.store("BurntRoof", m, kind="rock")
+    for i, (x, y) in enumerate(((13.4, 14.6), (16.2, 17.2), (17.0, 11.6), (19.6, 14.8), (22.0, 11.2), (21.8, 17.8), (25.4, 15.2), (28.6, 13.6), (28.4, 17.6), (31.2, 15.4), (25.0, 9.4), (19.2, 17.8), (14.6, 12.0), (22.4, 14.2), (27.0, 11.0), (12.0, 17.0))):
+        z = H.roof((x, y, -.8))
+        if z is not None:
+            s.use("BurntRoof", (x, y, z-.38), i*1.571+.2, 1.05)
     # the shrine chamber: a burnt set over the stair's foot, the first cart, hands on the wall
     s.piece("ShrineSet", p.portal(2.7, 2.7, "shrine set", 1.7), kind="furniture", at=(3.0, 1.0, .25), yaw=-math.pi/2)
     s.piece("ShrineTable", shrine_table(), kind="furniture", at=(9.1, 3.7, .02), yaw=-.65)
@@ -419,7 +464,7 @@ def fire_galleries():
     for i, (x, y, z, col, n, k) in enumerate(((17.4, -6.2, -2.6, (.18, .85, .42), 13, 1.5), (21.6, -7.0, -2.4, (.95, .72, .12), 11, 1.3), (25.6, -5.4, -2.4, (.58, .28, .95), 13, 1.6), (17.0, -1.6, -2.4, (.95, .22, .12), 9, 1.0), (22.6, -.2, -2.6, (.20, .62, .95), 11, 1.2), (20., -3.6, 1.2, (.18, .85, .42), 9, 1.0), (24., -3.8, 1.0, (.95, .72, .12), 8, .9))):
         g.crystals(m, H, (x, y, z), R, col, n, (.2, k), .75)
     for col, f in (((.18, .85, .42), lambda q: (q[:, 0] < 19.5) & (q[:, 1] < -2.)), ((.95, .72, .12), lambda q: (q[:, 0] > 19.5) & (q[:, 0] < 23) & (q[:, 1] < -2.)), ((.58, .28, .95), lambda q: (q[:, 0] > 23) & (q[:, 0] < 28) & (q[:, 1] < -2.)), ((.95, .22, .12), lambda q: (q[:, 0] < 20) & (q[:, 0] > 15) & (q[:, 1] > -3) & (q[:, 1] < 2) & (q[:, 2] < 1.5))):
-        g.crust(m, V, R, col, 170, (.05, .40), lambda q, f=f: f(q) & (q[:, 1] < 2.) & (q[:, 2] < 1.6))
+        g.crust(m, V, R, col, 230, (.04, .34), lambda q, f=f: f(q) & (q[:, 1] < 2.) & (q[:, 2] < 1.6))
     s.piece("SaltCrystal", m, kind="room")
     m = mesh.Mesh()
     for i in range(9):

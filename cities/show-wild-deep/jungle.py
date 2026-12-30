@@ -6,7 +6,7 @@ import numpy as np
 import deep
 import growth as g
 from base import Space, carved
-from stock import ASH, CHAR, CRUST, FLOW, JUNGLE, LEAF, LIME, LOAM, MOULD, cells, SHINGLE, ease, mesh, rand
+from stock import ASH, BARK, CHAR, CRUST, FLOW, JUNGLE, LEAF, LIME, LOAM, MOULD, cells, SHINGLE, ease, mesh, rand, unit
 from lite.hollow import Hollow, noise
 
 RIVER = -.45                                 # the water in the cavern
@@ -120,6 +120,40 @@ def under_jungle():
         lo, hi = H.drop((x, y, 5.)), H.roof((x, y, 5.))
         if lo is not None and hi is not None:
             s.use("DripColumn", (x, y, lo-.25), i*2., (hi-lo+.9)/10.)
+    n_ = mesh.Mesh()
+    g.made(n_, "bank", tall=1.)
+    s.store("MossBank", n_, kind="furniture")
+    for i, (x, q, k) in enumerate(((-11.4, 4.6, 1.3), (-7.0, -4.8, 1.5), (4.8, 4.9, 1.4), (10.6, -4.9, 1.5), (9.4, 4.8, 1.2), (14.2, 4.9, 1.4), (0.8, -5.0, 1.3), (-15.0, 4.4, 1.2), (17.2, -4.8, 1.3))):
+        y = float(bend(x))+q
+        z = H.drop((x, y, 2.6))
+        if z is not None and z < 2.:
+            s.use("MossBank", (x, y, z-.22*k), (0. if q > 0 else math.pi)+.35*math.sin(i*2.1), k)
+    m2 = mesh.Mesh()                                              # the bridge's own rock, drawn over the ledge that carries: its back follows the way
+    g.made(m2, "bridge", (0, 0, 0), 0., 4., solid=False)
+    way = np.array([(-5.4, 13.8, 4.2), (-4, 8, 4.5), (-2.4, 0, 4.7), (-1, -7, 4.3), (.2, -12.8, 3.7)])
+    run = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(way[:, :2], axis=0), axis=1))])
+    for key, (P, UV, C, N) in list(m2.merged().items()):
+        x0, x1 = P[..., 0].min(), P[..., 0].max()
+        bins = np.linspace(x0, x1, 15)
+        v = P.reshape(-1, 3)
+        mid = np.abs(v[:, 1]) < 1.2
+        top = np.array([v[mid & (np.abs(v[:, 0]-b) < .9), 2].max() for b in bins])
+        t = np.interp(P[..., 0], (x0, x1), (run[-1]+1.2, -1.2))
+        c = np.stack([np.interp(t, run, way[:, i]) for i in range(3)], -1)
+        c[..., :2] += np.where(t[..., None] < 0, t[..., None], np.where(t[..., None] > run[-1], t[..., None]-run[-1], 0))*unit(way[-1, :2]-way[0, :2])
+        i = np.clip(np.searchsorted(run, t)-1, 0, 3)
+        d = unit(way[i+1, :2]-way[i, :2])
+        crown = np.interp(P[..., 0], bins, top)
+        deck = (np.interp(t, np.linspace(-1.2, run[-1]+1.2, 13), [(lambda q, z: z if z is not None and abs(z-q[2]) < 1. else q[2])((*[np.interp(e, run, way[:, j]) for j in range(3)],), H.drop((*[np.interp(e, run, way[:, j]) for j in range(2)], np.interp(e, run, way[:, 2])+1.2), 3.)) for e in np.linspace(-1.2, run[-1]+1.2, 13)]))
+        low = np.interp(t, (0, 4.5, run[-1]-4.5, run[-1]), (1.15, 1., 1., 1.15))
+        R3 = np.stack([c[..., 0]-d[..., 1]*P[..., 1]*-.58, c[..., 1]+d[..., 0]*P[..., 1]*-.58, deck+.05+(P[..., 2]-crown)*low], -1)
+        fn = np.repeat(np.cross(R3[:, 1]-R3[:, 0], R3[:, 2]-R3[:, 0]), 3, 0)
+        _, own = np.unique(np.round(R3.reshape(-1, 3), 3), axis=0, return_inverse=True)
+        own = own.ravel()
+        N = unit(np.stack([np.bincount(own, fn[:, i]) for i in range(3)], -1))[own].reshape(-1, 3, 3)
+        m3 = mesh.Mesh()
+        m3.tris(key, R3, UV, C, N)
+        s.piece("RockBridge", m3, kind="room")
     s.piece("JungleStones", m, kind="rock" if m.count < 3900 else "room")
     # roots
     for i, (x, y, n, thick, k) in enumerate(((.6, 9.0, 24, .32, 1.7), (8.7, 7.6, 11, .20, 1.1), (-9.5, 5.2, 9, .17, 1.0), (12.4, -7.4, 9, .16, .9))):
@@ -258,8 +292,8 @@ def lime_gallery():
     s.view("among the limed dead", (9., -24.8, 4.6), (10.6, -34, 3.9), 17)
     s.view("across the pool", (15.4, -29.2, 4.6), (6.2, -36.4, 4.0), 17)
     H, V = carved("lime", limes)
-    s.shell("LimeRock", V, C.face, CRUST, C.drip, colour=np.clip(C.colour(V, wet=2.36)*np.array([.80, .70, .55])*(1-.52*ease(V.N[:, 2:], .4, .8)*(.75+.35*noise(V.V[None], 19, 1.1, 2)[0][:, None])), 0, 1), cell=None, reach=.9,
-            pick=lambda q, n, up: np.where((q[:, 2] < 5.2) & (np.hypot((q[:, 0]-10)/8.2, (q[:, 1]+33)/6.6) < 1.) & (n[:, 2] > .45), CRUST, ""))
+    s.shell("LimeRock", V, C.face, C.face, C.drip, colour=np.clip(C.colour(V, wet=2.36)*np.array([.80, .70, .55])*(1-.52*ease(V.N[:, 2:], .4, .8)*(.75+.35*noise(V.V[None], 19, 1.1, 2)[0][:, None])), 0, 1), cell=None, reach=.9,
+            pick=lambda q, n, up: np.where((q[:, 2] < 5.2) & (np.hypot((q[:, 0]-10)/8.2, (q[:, 1]+33)/6.6) < 1.) & (n[:, 2] > .45) & (np.hypot((q[:, 0]-10)/8.2, (q[:, 1]+33)/6.6) < .7), CRUST, ""))
     m = mesh.Mesh()
     n_ = mesh.Mesh()
     g.made(n_, "column", tall=7., wide=.72, col=(.96, .92, .84), low=.6)
@@ -267,6 +301,20 @@ def lime_gallery():
     for i, (x, y, w) in enumerate(((4.9, -30.4, 1.), (15.4, -31.2, .95), (14.6, -36.4, .8), (6.0, -38.0, .85), (3.4, -34.2, .8))):
         lo, hi = H.drop((x, y, 5.)), H.roof((x, y, 5.))
         s.use("LimeColumn", (x, y, lo-.2), i*1.9, (hi-lo+.7)/7.)
+    n_ = mesh.Mesh()
+    g.made(n_, "rims", tall=1., col=(.96, .92, .84))
+    s.store("RimSteps", n_, kind="furniture")
+    for i, (x, y, k) in enumerate(((11.8, -29.5, .62), (8.3, -29.7, .55), (15.7, -34.1, .72), (10.4, -37.5, .74), (3.9, -31.9, .62), (6.6, -36.9, .6))):
+        z = H.drop((x, y, 4.6))
+        f = np.array([10.-x, -33.-y])
+        s.use("RimSteps", (x, y, (z or 2.9)-.2*k), math.atan2(f[0], -f[1]), k)
+    n_ = mesh.Mesh()
+    g.made(n_, "mound", tall=2., col=(.96, .92, .84))
+    s.store("LimeMound", n_, kind="furniture")
+    for i, (x, y, k) in enumerate(((16.9, -29.0, .95), (4.6, -28.2, .8), (17.4, -33.0, .9), (6.9, -40.2, 1.05), (11.6, -40.0, 1.1), (3.2, -38.0, .9), (15.6, -38.8, .85))):
+        z = H.drop((x, y, 4.6))
+        if z is not None:
+            s.use("LimeMound", (x, y, z-.12), i*1.9, k)
     n_ = mesh.Mesh()
     g.made(n_, "drips", tall=2., col=(.96, .92, .84), solid=False)
     s.store("LimeCluster", n_, kind="furniture")
@@ -280,8 +328,8 @@ def lime_gallery():
         g.straws(m, H, (x, y, 5.4), R, 34, 1.3, (.15, 1.1))
     s.piece("LimeDrops", m, kind="hall")
     m = mesh.Mesh()
-    g.talus(m, V, R, 210, (.05, .29), LIME, (1., .97, .9))
-    s.piece("LimePebbles", m, kind="rock")
+    g.talus(m, V, R, 420, (.03, .29), LIME, (1., .97, .9))
+    s.piece("LimePebbles", m, kind="room")
     m = mesh.Mesh()
     for i, (x, y, a, pose, k) in enumerate(((7.2, -28.8, -.1, "shields", 1.), (10.3, -28.0, .5, "kneels", 1.), (13.0, -29.0, .45, "slumps", 1.), (5.2, -33.0, -1.5, "kneels", .96), (14.7, -32.2, 1.5, "robed", 1.), (13.2, -37.7, .4, "robed", 1.05), (8.2, -38.3, -.1, "robed", .97), (4.7, -36.0, -.9, "shields", .98), (15.8, -36.0, 1.3, "slumps", 1.05))):
         z = H.drop((x, y, 4.6))
@@ -412,6 +460,11 @@ def storm_pool():
     m = mesh.Mesh()
     g.castskin(m, [(8.6, 8.2, 3.1), (6., 9.3, 3.2), (3., 9.8, 3.25), (.6, 9.2, 3.3)], .5, R, .3, (.62, .70, .80))
     s.piece("ShedHide", m, kind="furniture")
+    for i, (x, y, a, k) in enumerate(((-10.6, -7.2, .5, .8), (-13.4, -.6, 1.5, .85), (13.4, -5.6, -.3, .8))):
+        m = mesh.Mesh()
+        z = H.drop((x, y, 2.5))
+        g.made(m, "shore", (x, y, (z or 0)-.06), a, k*.8, 1., (.78, .84, .92), solid=False, ground=H)
+        s.piece(f"StormShore{i+1}", m, kind="furniture")
     s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -1.4), yaw=0., door=True, what="back with the river")
     s.piece("DarkEast", dark("walk"), at=(23.3, -7.5, 1.6), yaw=-math.pi/2, door=True, what="out to the river bank")
     s.water.append(dict(id="pool", level=-.36, outline=[(-21, -17), (22, -17), (22, 27), (-21, 27)], what="still water over the eggs, clear, with a deep at the east side", tint=(.10, .17, .26, 1)))
@@ -465,6 +518,23 @@ def mouth():
     return H, V
 
 
+def crown(m, Q, at, yaw, R):
+    """Leaf in clusters on a sculpted tree's boughs, and roots let down from them. Q: the tree as `growth.made` gives it back."""
+    c = cells()
+    T = np.array([[math.cos(yaw), math.sin(yaw), 0], [-math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]])
+    P = Q.mean(1)
+    top = Q[..., 2].max()
+    P = P[(P[:, 2] > top*.68) & (np.hypot(P[:, 0], P[:, 1]) > top*.12)]
+    P = P[[R.randrange(len(P)) for _ in range(330)]]@T+np.asarray(at, float)
+    for i, e in enumerate(P):
+        q = e+np.array([R.gauss(0, .5), R.gauss(0, .5), R.uniform(-.1, .8)])
+        b, w = R.uniform(0, 6.28), R.uniform(1.1, 1.9)
+        u, v = np.array([math.cos(b), math.sin(b), R.uniform(-.2, .2)]), np.array([-math.sin(b), math.cos(b), R.uniform(-.9, -.3)])
+        g.card(m, LEAF, q-u*w/2-v*w/2, q+u*w/2-v*w/2, v*w, c[R.choice(("mat", "mat2", "ivy"))], R.uniform(.5, 1.), .12)
+        if i % 9 == 0:
+            g.root(m, [e, e+(R.uniform(-.2, .2), R.uniform(-.2, .2), -1.4), e+(R.uniform(-.3, .3), R.uniform(-.3, .3), -R.uniform(2., 4.))], .05, .03, R, 4, n=5)
+
+
 def jungle_mouth():
     s = Space("JungleMouth", "The dell of roots", "A dell in the wet forest. A cleft between roots goes down under it, a hole falls through a stony hump, and light flickers in the river bank after dark.", "jungle", inside=False, kind="yard", people="nobody", hour="late afternoon")
     C, R = deep.JUNGLE, rand("jungle mouth")
@@ -485,7 +555,7 @@ def jungle_mouth():
         g.crawl(m, H, (x, -14.6, .4), (R.uniform(-.3, .3), -1, -.3), 8., R.uniform(.1, .24), R, .7, .4, 1)
     s.piece("DellRoots", m, kind="building")
     m = mesh.Mesh()
-    g.figtree(m, H, (-25.2, 4.6, float(wood(-26.5, 4.6))-.3), rand("old fig"), 5.0, 1.7, 7.5, 7, 15)
+    crown(m, g.made(m, "fig", (-22.3, 3.95, -4.55), math.pi/2-.08, 10.6, 1.12, deep=.8, solid=False, tile=(BARK, 1.6), col=.85), (-22.3, 3.95, -4.55), math.pi/2-.08, rand("old fig"))
     s.piece("OldFig", m, kind="building", big=True)
     m = mesh.Mesh()
     for a, b, r_ in (((-15.6, -1.2, 0), (-12.0, .8, 0), .34), ((-11.4, 7.6, 0), (-14.8, 9.0, 0), .28), ((-7.6, 1.6, 0), (-6.6, 5.0, 0), .24), ((9.6, -11.2, 0), (6.2, -12.4, 0), .3)):

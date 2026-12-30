@@ -89,13 +89,13 @@
  "bounds": {
   "lo": [
    -0.05,
-   -40.29,
+   -40.47,
    1.38
   ],
   "hi": [
    19.36,
    -21.8,
-   10.73
+   10.93
   ]
  },
  "zones": [
@@ -103,15 +103,15 @@
    "zone": "A",
    "lo": [
     -0.05,
-    -40.29,
+    -40.47,
     1.38
    ],
    "hi": [
     19.36,
     -21.8,
-    10.73
+    10.93
    ],
-   "floor": 358.9,
+   "floor": 362.4,
    "headroom": 3.0
   }
  ],
@@ -412,6 +412,132 @@
   },
   {
    "id": "show-wild-deep/LimeGallery/7",
+   "mesh": "ARGWilRimSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.8,
+    -29.5,
+    2.6408
+   ],
+   "yaw": -0.47501,
+   "scale": 0.62,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/8",
+   "mesh": "ARGWilRimSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.3,
+    -29.7,
+    2.6293
+   ],
+   "yaw": 0.4757,
+   "scale": 0.55,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/9",
+   "mesh": "ARGWilRimSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    15.7,
+    -34.1,
+    2.7456
+   ],
+   "yaw": -1.76144,
+   "scale": 0.72,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/10",
+   "mesh": "ARGWilRimSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.4,
+    -37.5,
+    2.7129
+   ],
+   "yaw": -3.05294,
+   "scale": 0.74,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/11",
+   "mesh": "ARGWilRimSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.9,
+    -31.9,
+    2.9588
+   ],
+   "yaw": 1.39239,
+   "scale": 0.62,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/12",
+   "mesh": "ARGWilRimSteps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.6,
+    -36.9,
+    2.98
+   ],
+   "yaw": 2.42458,
+   "scale": 0.6,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/13",
+   "mesh": "ARGWilLimeMound",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.6,
+    -28.2,
+    3.2834
+   ],
+   "yaw": 1.9,
+   "scale": 0.8,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/14",
+   "mesh": "ARGWilLimeMound",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    17.4,
+    -33.0,
+    3.1766
+   ],
+   "yaw": 3.8,
+   "scale": 0.9,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/15",
+   "mesh": "ARGWilLimeMound",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    15.6,
+    -38.8,
+    3.317
+   ],
+   "yaw": 11.4,
+   "scale": 0.85,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/16",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -425,7 +551,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/8",
+   "id": "show-wild-deep/LimeGallery/17",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -439,7 +565,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/9",
+   "id": "show-wild-deep/LimeGallery/18",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -453,7 +579,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/10",
+   "id": "show-wild-deep/LimeGallery/19",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -467,7 +593,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/11",
+   "id": "show-wild-deep/LimeGallery/20",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -481,7 +607,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/12",
+   "id": "show-wild-deep/LimeGallery/21",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -495,7 +621,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/13",
+   "id": "show-wild-deep/LimeGallery/22",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -509,7 +635,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/14",
+   "id": "show-wild-deep/LimeGallery/23",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -523,7 +649,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/15",
+   "id": "show-wild-deep/LimeGallery/24",
    "mesh": "ARGWilLimeCluster",
    "type": "STAT",
    "slot": null,
@@ -537,7 +663,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/16",
+   "id": "show-wild-deep/LimeGallery/25",
    "mesh": "ARGWilLimeDrops",
    "type": "STAT",
    "slot": null,
@@ -551,7 +677,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/17",
+   "id": "show-wild-deep/LimeGallery/26",
    "mesh": "ARGWilLimePebbles",
    "type": "STAT",
    "slot": null,
@@ -565,7 +691,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/18",
+   "id": "show-wild-deep/LimeGallery/27",
    "mesh": "ARGWilLimedDead",
    "type": "STAT",
    "slot": null,
@@ -579,143 +705,17 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/19",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    6.409,
-    -35.2608,
-    2.6964
-   ],
-   "yaw": 2.36399,
-   "scale": 0.7682745165962979,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/20",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    6.7139,
-    -34.4137,
-    2.572
-   ],
-   "yaw": 5.5377,
-   "scale": 0.7255463376920037,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/21",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    6.7226,
-    -34.6092,
-    2.5937
-   ],
-   "yaw": 3.12557,
-   "scale": 0.9777705980277316,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/22",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    7.1881,
-    -34.7083,
-    2.5816
-   ],
-   "yaw": 1.67256,
-   "scale": 0.9211531757337681,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/23",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    7.038,
-    -34.0678,
-    2.2741
-   ],
-   "yaw": 2.53672,
-   "scale": 1.1165536258006903,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/24",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    6.8313,
-    -33.7054,
-    2.2219
-   ],
-   "yaw": 0.76785,
-   "scale": 0.7955878505830207,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/25",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    7.1019,
-    -34.0766,
-    2.2618
-   ],
-   "yaw": 0.05865,
-   "scale": 0.8353402306597775,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/26",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    7.2557,
-    -34.5698,
-    2.4615
-   ],
-   "yaw": 3.678,
-   "scale": 1.1289609975213124,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/27",
-   "mesh": "ARGWilGlowBuds",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    12.0277,
-    -32.2254,
-    1.7472
-   ],
-   "yaw": 6.00937,
-   "scale": 0.9788450556869648,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
    "id": "show-wild-deep/LimeGallery/28",
    "mesh": "ARGWilGlowBuds",
    "type": "STAT",
    "slot": null,
    "position": [
-    13.2686,
-    -31.2657,
-    2.4941
+    7.0202,
+    -34.1782,
+    2.3315
    ],
-   "yaw": 2.51452,
-   "scale": 0.8872433388685153,
+   "yaw": 4.77704,
+   "scale": 0.9255038777521014,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -724,12 +724,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.0901,
-    -32.3343,
-    2.3848
+    6.5898,
+    -34.7499,
+    2.5631
    ],
-   "yaw": 2.3331,
-   "scale": 0.9141992879031295,
+   "yaw": 0.14777,
+   "scale": 1.210755838612029,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -738,12 +738,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.4547,
-    -31.5963,
-    2.1361
+    6.7062,
+    -33.9763,
+    2.3226
    ],
-   "yaw": 3.74077,
-   "scale": 1.0068895523940702,
+   "yaw": 1.27024,
+   "scale": 1.238842080366057,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -752,12 +752,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.0713,
-    -31.7875,
-    2.3904
+    7.2348,
+    -34.5366,
+    2.4758
    ],
-   "yaw": 2.75149,
-   "scale": 1.2494434851502252,
+   "yaw": 1.95068,
+   "scale": 1.0256594142072237,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -766,12 +766,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.1101,
-    -32.6161,
-    1.8227
+    6.1998,
+    -35.3708,
+    2.8487
    ],
-   "yaw": 0.85784,
-   "scale": 0.7980151192351207,
+   "yaw": 1.44767,
+   "scale": 1.193737534119287,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -780,12 +780,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.2429,
-    -32.273,
-    2.4383
+    7.6485,
+    -35.2839,
+    2.7246
    ],
-   "yaw": 1.72236,
-   "scale": 1.0789078760017168,
+   "yaw": 4.61317,
+   "scale": 0.9066483632925755,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -794,12 +794,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    13.0799,
-    -32.7315,
-    2.3894
+    6.945,
+    -35.7127,
+    2.7354
    ],
-   "yaw": 2.67793,
-   "scale": 0.9627080479408386,
+   "yaw": 1.62523,
+   "scale": 1.1627860177430764,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -808,12 +808,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    9.8875,
-    -36.7186,
-    2.718
+    7.0882,
+    -35.1582,
+    2.7029
    ],
-   "yaw": 1.00137,
-   "scale": 1.0208928314665269,
+   "yaw": 2.74322,
+   "scale": 1.0587725010614955,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -822,12 +822,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    9.2453,
-    -37.3617,
-    2.9066
+    13.9681,
+    -31.7584,
+    2.655
    ],
-   "yaw": 4.77575,
-   "scale": 0.7735850239325373,
+   "yaw": 3.31812,
+   "scale": 0.9620870093207333,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -836,12 +836,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    10.4933,
-    -36.5935,
-    2.6093
+    13.6051,
+    -31.3937,
+    2.7323
    ],
-   "yaw": 3.96059,
-   "scale": 1.211147243551602,
+   "yaw": 4.97876,
+   "scale": 0.8445945349021109,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -850,12 +850,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    9.3811,
-    -36.9764,
-    2.5961
+    12.1712,
+    -32.541,
+    1.8709
    ],
-   "yaw": 2.3719,
-   "scale": 1.0730542553717173,
+   "yaw": 4.06352,
+   "scale": 1.1723087938713463,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -864,12 +864,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    9.8925,
-    -37.0252,
-    2.8479
+    12.5075,
+    -32.104,
+    2.1469
    ],
-   "yaw": 5.27563,
-   "scale": 0.8722243311745284,
+   "yaw": 3.81371,
+   "scale": 1.0142096103510143,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -878,12 +878,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    9.8001,
-    -36.2102,
-    2.592
+    13.4082,
+    -32.1441,
+    2.6614
    ],
-   "yaw": 6.10153,
-   "scale": 1.1799984340033307,
+   "yaw": 0.06095,
+   "scale": 1.0374931770544233,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -892,12 +892,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    10.5456,
-    -36.6401,
-    2.6159
+    13.7011,
+    -32.0308,
+    2.6854
    ],
-   "yaw": 2.58967,
-   "scale": 0.9806596604434057,
+   "yaw": 4.63646,
+   "scale": 1.0121715775941902,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -906,12 +906,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    10.1038,
-    -36.2847,
-    2.5803
+    13.4966,
+    -31.2786,
+    2.664
    ],
-   "yaw": 2.11491,
-   "scale": 0.8924068630420072,
+   "yaw": 3.90329,
+   "scale": 0.8238598988769712,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -920,12 +920,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.9885,
-    -29.4115,
-    2.8352
+    13.0962,
+    -32.905,
+    2.3627
    ],
-   "yaw": 4.46943,
-   "scale": 1.1737867616296285,
+   "yaw": 2.89975,
+   "scale": 1.2054195624278967,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -934,12 +934,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.5328,
-    -29.3726,
-    2.7949
+    10.3083,
+    -37.2326,
+    2.8143
    ],
-   "yaw": 3.30528,
-   "scale": 1.1044043239131578,
+   "yaw": 1.75619,
+   "scale": 0.9605964864893564,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -948,12 +948,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.639,
-    -30.0096,
-    2.6434
+    10.2469,
+    -36.0789,
+    2.6296
    ],
-   "yaw": 0.07326,
-   "scale": 1.08723110006139,
+   "yaw": 2.62862,
+   "scale": 0.7599524990775982,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -962,12 +962,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.4235,
-    -30.0998,
-    2.6516
+    10.0175,
+    -37.081,
+    2.8296
    ],
-   "yaw": 4.9859,
-   "scale": 0.7814430863858511,
+   "yaw": 4.61629,
+   "scale": 0.9855666443261811,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -976,12 +976,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.036,
-    -29.35,
-    2.7609
+    10.151,
+    -36.5501,
+    2.6251
    ],
-   "yaw": 3.13194,
-   "scale": 1.0803256547731306,
+   "yaw": 1.83728,
+   "scale": 0.7265529528970377,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -990,12 +990,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    11.935,
-    -29.9019,
-    2.7398
+    10.2149,
+    -36.7893,
+    2.8265
    ],
-   "yaw": 2.83088,
-   "scale": 1.1857577965901855,
+   "yaw": 5.46047,
+   "scale": 0.8823148133139197,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1004,12 +1004,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.5401,
-    -29.614,
-    2.6785
+    9.7036,
+    -36.425,
+    2.581
    ],
-   "yaw": 3.68256,
-   "scale": 1.1470320458066021,
+   "yaw": 0.21594,
+   "scale": 1.1461948498480898,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1018,12 +1018,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    12.8721,
-    -29.0757,
-    2.8174
+    9.1302,
+    -37.4279,
+    2.9236
    ],
-   "yaw": 2.92016,
-   "scale": 1.032533316517981,
+   "yaw": 1.15355,
+   "scale": 1.131556297099562,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1032,12 +1032,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.331,
-    -31.4912,
-    2.7703
+    9.5051,
+    -36.6477,
+    2.5721
    ],
-   "yaw": 5.85771,
-   "scale": 1.1089558183883876,
+   "yaw": 2.11359,
+   "scale": 1.0780073863045814,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1046,12 +1046,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.2847,
-    -31.7272,
-    2.8279
+    12.0024,
+    -28.6681,
+    2.9884
    ],
-   "yaw": 4.2614,
-   "scale": 0.828188551401604,
+   "yaw": 0.2739,
+   "scale": 0.7146118382695337,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1060,12 +1060,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    6.4571,
-    -31.0249,
-    2.6579
+    11.6982,
+    -29.231,
+    2.8494
    ],
-   "yaw": 3.26784,
-   "scale": 1.1047377018904128,
+   "yaw": 1.82354,
+   "scale": 0.9091972397837002,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1074,12 +1074,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.2598,
-    -31.8915,
-    2.8365
+    12.4082,
+    -29.0216,
+    2.8933
    ],
-   "yaw": 3.48176,
-   "scale": 1.1305241602594114,
+   "yaw": 3.7463,
+   "scale": 0.8877428690886722,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1088,12 +1088,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.8739,
-    -32.6052,
-    2.5521
+    12.0918,
+    -29.3481,
+    2.7471
    ],
-   "yaw": 3.9975,
-   "scale": 0.8353373115310397,
+   "yaw": 3.57082,
+   "scale": 0.9438368663777187,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1102,12 +1102,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.8067,
-    -31.5584,
-    2.6342
+    12.2379,
+    -30.1932,
+    2.7069
    ],
-   "yaw": 2.30996,
-   "scale": 1.089874856541016,
+   "yaw": 2.60484,
+   "scale": 0.7058690474351345,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1116,12 +1116,12 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    6.8724,
-    -31.5304,
-    2.5658
+    12.3981,
+    -29.9085,
+    2.6506
    ],
-   "yaw": 3.03472,
-   "scale": 0.7470738172884916,
+   "yaw": 3.45505,
+   "scale": 1.2148807621570312,
    "section": "show-wild-deep/LimeGallery"
   },
   {
@@ -1130,20 +1130,146 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    5.9928,
-    -31.0781,
-    2.6623
+    11.4606,
+    -29.5493,
+    2.8953
    ],
-   "yaw": 1.26272,
-   "scale": 1.1640549128263609,
+   "yaw": 5.99753,
+   "scale": 1.0788752499986578,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/59",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.4508,
+    -28.8666,
+    2.9137
+   ],
+   "yaw": 0.53737,
+   "scale": 1.1710403407514083,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/60",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.9511,
+    -32.0091,
+    2.5505
+   ],
+   "yaw": 5.50228,
+   "scale": 1.0082504865712678,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/61",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.1671,
+    -31.9394,
+    2.3818
+   ],
+   "yaw": 5.12993,
+   "scale": 0.8841429620273011,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/62",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.0481,
+    -32.3993,
+    2.5982
+   ],
+   "yaw": 4.18643,
+   "scale": 1.0143755998386084,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/63",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.1541,
+    -31.5084,
+    2.7458
+   ],
+   "yaw": 5.34209,
+   "scale": 1.1928197981608895,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/64",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.7176,
+    -32.624,
+    2.5334
+   ],
+   "yaw": 0.18433,
+   "scale": 0.7321192168954234,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/65",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.5816,
+    -32.4738,
+    2.5392
+   ],
+   "yaw": 1.30864,
+   "scale": 0.8196444018037603,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/66",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.5948,
+    -32.6132,
+    2.5313
+   ],
+   "yaw": 3.00916,
+   "scale": 1.02419265808507,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/67",
+   "mesh": "ARGWilGlowBuds",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    5.4585,
+    -32.4208,
+    2.5729
+   ],
+   "yaw": 3.93569,
+   "scale": 1.0045399103869448,
    "section": "show-wild-deep/LimeGallery"
   }
  ],
  "cost": {
-  "triangles": 157058,
-  "draws": 61,
-  "placed": 59,
-  "models": 8,
-  "solids": 620
+  "triangles": 191912,
+  "draws": 70,
+  "placed": 68,
+  "models": 10,
+  "solids": 629
  }
 }

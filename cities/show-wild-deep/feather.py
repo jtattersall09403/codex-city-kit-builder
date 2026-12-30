@@ -79,8 +79,8 @@ def feather_rock():
     g.talus(m, V, R, 130, (.15, .9), LIME, (1.15, 1.08, .95), lambda q: q[:, 2] < 4)
     s.piece("CliffStones", m, kind="building")
     m = mesh.Mesh()                                                    # what climbs: creepers from the brow and up from the foot, never over a hole
-    for i in range(170):
-        x, z = R.uniform(-24, 24), R.choice((R.uniform(1., 5.), R.uniform(12., 17.5), R.uniform(1., 3.4)))
+    for i in range(290):
+        x, z = R.uniform(-24, 24), R.choice((R.uniform(1., 5.), R.uniform(12., 17.5), R.uniform(1., 7.)))
         if any(np.hypot(x-a, z-b) < c*1.5 for a, b, c in HOLES) or abs(x-3) < 2.6 and z < 7:
             continue
         q = H.hit((x, -4., z), (0, 1, 0), 20.)
@@ -127,8 +127,8 @@ def feather_rock():
             s.use("FallenFeathers", (x, y, z+.01), x*3, R.uniform(.8, 1.2))
     # the pillar's top
     X, Y = STACK[0]+.7, STACK[1]
-    s.piece("RoostGreat", p.roost(2.7, "roost great"), kind="building", at=(X-.2, Y+.3, TOP+.12))
-    s.piece("RoostBrow", p.roost(2.1, "roost brow", h=2.1), kind="building", at=(-15.6, 11.8, H.drop((-15.6, 11.8, 21.))+.1), yaw=1.)
+    s.piece("RoostGreat", roost_out(4.2, 1.42), kind="building", at=(X-.2, Y+.3, TOP+.12))
+    s.piece("RoostBrow", roost_out(3.3, 1.12), kind="building", at=(-15.6, 11.8, H.drop((-15.6, 11.8, 21.))+.1), yaw=1.)
     s.store("WingRight", p.wing(12.5, "wing right", 1), kind="building")
     s.store("WingLeft", p.wing(12.5, "wing left", -1), kind="building")
     s.use("WingRight", (X+1.5, Y-2.6, TOP-.2), -.30)
@@ -214,6 +214,15 @@ def feather_rock():
     s.view("the pierced cliff", (13., -14., 2.), (1.5, 5, 7.5), 20)
     s.view("the camp on the head", (8.6, 10.8, HEAD+2.2), (-4, 14.6, HEAD+1.2), 20)
     return s
+
+
+def roost_out(h, wide):
+    """A Sarpa's house from outside: a nest as big as a hut, hides drawn over its upper half to the hole at the top. h: to where its poles would meet."""
+    m = mesh.Mesh()
+    g.made(m, "hut", (0, 0, -.12), 0., h, wide, solid=False, below=.86)
+    r = 1.95/3.56*h*wide
+    m.hull([(r*k*math.cos(a), r*k*math.sin(a), z*h) for a in np.linspace(0, math.tau, 13)[:-1] for k, z in ((.92, 0), (1., .36), (.95, .5), (.22, .84))])
+    return m
 
 
 def nest(r, seed="", n=0, deep_=.34, f=9):

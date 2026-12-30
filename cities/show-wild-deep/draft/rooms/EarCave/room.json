@@ -227,9 +227,9 @@
    "id": "candle-1",
    "kind": "candle",
    "at": [
-    -6.3,
-    4.6,
-    1.353
+    -5.3,
+    3.7,
+    1.071
    ],
    "light": true,
    "fixture": "held: candles in a shell"
@@ -579,6 +579,20 @@
   },
   {
    "id": "show-wild-deep/EarCave/12",
+   "mesh": "ARGWilWaxAltar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.0,
+    4.9,
+    1.1448
+   ],
+   "yaw": 1.0708,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/13",
    "mesh": "ARGWilDarkEarIn",
    "type": "DOOR",
    "slot": null,
@@ -592,7 +606,7 @@
    "section": "show-wild-deep/EarCave"
   },
   {
-   "id": "show-wild-deep/EarCave/13",
+   "id": "show-wild-deep/EarCave/14",
    "mesh": "ARGWilSkyChart",
    "type": "STAT",
    "slot": null,
@@ -606,7 +620,7 @@
    "section": "show-wild-deep/EarCave"
   },
   {
-   "id": "show-wild-deep/EarCave/14",
+   "id": "show-wild-deep/EarCave/15",
    "mesh": "ARGWilShellBowl",
    "type": "STAT",
    "slot": null,
@@ -620,7 +634,7 @@
    "section": "show-wild-deep/EarCave"
   },
   {
-   "id": "show-wild-deep/EarCave/15",
+   "id": "show-wild-deep/EarCave/16",
    "mesh": "ARGWilCavePlanks",
    "type": "STAT",
    "slot": null,
@@ -635,10 +649,10 @@
   }
  ],
  "cost": {
-  "triangles": 50055,
-  "draws": 27,
-  "placed": 16,
-  "models": 16,
-  "solids": 972
+  "triangles": 96013,
+  "draws": 33,
+  "placed": 17,
+  "models": 17,
+  "solids": 973
  }
 }

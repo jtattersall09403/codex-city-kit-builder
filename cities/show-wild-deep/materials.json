@@ -41,6 +41,36 @@
  "WilMoss": {
   "by": "moss.moss"
  },
+ "WilSeam": {
+  "new": "burnt rock split by cracks with fire in them, a pillar, a mine's mouth, a thin place in black glass, baked from sculpts",
+  "tried": "cracks laid as ribbons on carved rock: they stood off it and read as lightning",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilCold": {
+  "new": "WilSeam where the fire has gone out",
+  "tried": "WilBurn carved: smooth between its beds, and this breaks in blocks",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilStep": {
+  "new": "lime pools in steps, a mound of stalagmites, a mossy bank, a bridge of rock, baked from sculpts",
+  "tried": "carved ledges with WilFlow and WilJungle on them: too smooth",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilCove": {
+  "new": "a shore of bones and pebbles, an altar under wax, an abalone, a ship's stove, baked from sculpts",
+  "tried": "boxes and scattered stones: they read as boxes",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilFig": {
+  "new": "a great fig, a woven hut, a ship's bunk, a hide in its frame, baked from sculpts",
+  "tried": "tubes and drawn cloth: they read as pipes and cards",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
  "WilKiln": {
   "new": "a forge of slag and clay, salt pans over coals, a chimney of shore stones, a fall of burnt rock, baked from sculpts",
   "tried": "boxes and lathes with rock laid on them: they read as boxes",

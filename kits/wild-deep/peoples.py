@@ -820,7 +820,11 @@ def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=6):
         L = R.uniform(*long)+(z-p[2])
         tube(M, REED.mat, [(p[0], p[1], z+.05), (p[0], p[1], z-L)], .007, 3, tile=1.)
         for j in range(per):
-            earshell(M, (p[0]+R.uniform(-.03, .03), p[1]+R.uniform(-.03, .03), z-L+j*R.uniform(.24, .34)+.05), R.uniform(.075, .12), R)
+            q, r = np.array([p[0]+R.uniform(-.03, .03), p[1]+R.uniform(-.03, .03), z-L+j*R.uniform(.24, .34)+.05]), R.uniform(.075, .12)
+            if j % 3 == i % 3:                                         # one in three is whole, with its cup and its rolled rim
+                g.made(M, "abalone", q-(0, 0, r), R.uniform(0, 6.28), r*2.1, R.uniform(.95, 1.25), R.uniform(.85, 1.), solid=False)
+            else:
+                earshell(M, q, r, R)
 
 
 def chartshell(M, at, yaw, R, w=1.7, cradle=True):
@@ -1009,10 +1013,12 @@ def wing(L=11., seed="wing", side=1):
             f = L*long*(.50+.50*math.sin(math.pi*min(1, t*.82+.16))**.6)*(1.10 if t > .82 and not row else 1.)*R.uniform(.93, 1.05)
             d = down(t)
             e = p+d*f+np.array([0, z-.10*f, 0])
-            s = unit(np.cross(d, (0, 1., 0)))*w*L/11*.62*(1.1-.35*t)
+            s = unit(np.cross(d, (0, 1., 0)))*w*L/11*.92*(1.1-.35*t)
             q = _quill(kinds[(i*3+i//4) % len(kinds)])
             a = p+np.array([0, z-.012*(i % 2), .02])
-            card(M, FEATHER, a-s, a+s, e-a, q, R.uniform(.74, 1.), .07)
+            c, rib, m = R.uniform(.66, 1.05), np.array([0, -.10*np.linalg.norm(s)*2, 0]), (q[0]+q[2])/2
+            card(M, FEATHER, a-s, a+rib, e-a, (q[0], q[1], m, q[3]), c, .07)                        # two vanes that slope from the quill
+            card(M, FEATHER, a+rib, a+s, e-a, (m, q[1], q[2], q[3]), c*.92, .07)
     for t in (.22, .42, .62, .80, .93):
         p = np.array([np.interp(t, np.linspace(0, 1, 14), arm[:, k]) for k in range(3)])
         tube(M, DRIFT, np.array([p+(0, .10, .2), p+down(t)*L*.30+(0, .10, 0)]), [.05, .025], 5)

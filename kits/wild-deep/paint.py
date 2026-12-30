@@ -376,9 +376,14 @@ def made(name):
     if name == "WilDead":
         grey = d.mean(-1, keepdims=True)                               # the lime of the gallery, whatever the sculpt was painted
         d = (.45*d+.55*grey*np.array([1.10, .98, .80]))*1.05
-    if name in ("WilKiln", "WilRoots"):
+    if name in ("WilKiln", "WilRoots", "WilSeam", "WilFig"):
         wet = wet*.6
     OUT.mkdir(parents=True, exist_ok=True)
+    if name == "WilSeam":                                              # what is orange or red in the sculpts' own colour gives light, and nothing else
+        q = d/255
+        hot = ease(q[..., 0]-1.25*q[..., 1:].max(-1), .05, .24)*ease(q[..., 0], .16, .42)
+        q = q/np.maximum(q.max(-1, keepdims=True), .35)*.95
+        Image.fromarray((q*hot[..., None]*255).clip(0, 255).astype("u1")).save(OUT/f"{name}_g.png", compress_level=1)
     Image.fromarray(d.clip(0, 255).astype("u1")).save(OUT/f"{name}.png", compress_level=1)
     Image.fromarray(np.dstack([n, np.resize(wet, n.shape[:2])*255]).clip(0, 255).astype("u1")).save(OUT/f"{name}_n.png", compress_level=1)
 
@@ -471,8 +476,8 @@ def crystal():
     """Growth lines along the blade, clouds inside, near white: its colour is laid at its corners."""
     lines = noise(261, 20, 220, .8, 14.)
     cloud = noise(262, 2, 12, 1.5)
-    c = _srgb(224, 228, 234)*(.62+.16*cloud+.08*lines).clip(.2, 1)[..., None]
-    return c.astype("f4"), (.0025*lines).astype("f4"), np.full((N, N), .9, "f4"), 1.5
+    c = _srgb(224, 228, 234)*(.62+.30*cloud+.015*lines).clip(.2, 1)[..., None]
+    return c.astype("f4"), (.0004*lines).astype("f4"), np.full((N, N), .9, "f4"), 1.5
 
 
 def pane():
@@ -597,7 +602,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink)))
+                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink, *(None,)*4)))
 
 
 def mark(name):

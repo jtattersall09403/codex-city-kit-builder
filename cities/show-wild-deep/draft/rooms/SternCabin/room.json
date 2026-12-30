@@ -563,7 +563,7 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.5,
+    -1.64,
     -2.5,
     0.0
    ],
@@ -657,10 +657,10 @@
   }
  ],
  "cost": {
-  "triangles": 12592,
-  "draws": 28,
+  "triangles": 17561,
+  "draws": 23,
   "placed": 10,
   "models": 7,
-  "solids": 16
+  "solids": 17
  }
 }

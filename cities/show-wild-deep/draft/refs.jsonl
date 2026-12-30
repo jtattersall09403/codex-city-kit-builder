@@ -42,7 +42,7 @@
 {"id": "show-wild-deep/FeatherRock/7", "key": "ARGWilWhiteCliffC1", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/8", "key": "ARGWilWhiteCliffC2", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/9", "key": "ARGWilCliffStones", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/10", "key": "ARGWilCliffCreeper", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/10", "key": "ARGWilWhiteCliffGreen", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/11", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-840.0, 22718.4, 346.8], "turn": -0.0, "scale": 1.0, "what": "a hackwing's nest"}
 {"id": "show-wild-deep/FeatherRock/12", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-574.0, 22758.7, 622.7], "turn": -1.9, "scale": 1.0, "what": "a hackwing's nest"}
 {"id": "show-wild-deep/FeatherRock/13", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-224.0, 22800.3, 788.4], "turn": -5.7, "scale": 1.0, "what": "a hackwing's nest"}
@@ -55,68 +55,66 @@
 {"id": "show-wild-deep/FeatherRock/20", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-686.0, 22765.2, 911.0], "turn": -24.7, "scale": 1.0, "what": "a hackwing's nest"}
 {"id": "show-wild-deep/FeatherRock/21", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [658.0, 22873.2, 872.4], "turn": -26.6, "scale": 1.0, "what": "a hackwing's nest"}
 {"id": "show-wild-deep/FeatherRock/22", "key": "ARGWilStolenCloth", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/23", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-955.1, 22269.2, 20.8], "turn": 40.93304, "scale": 1.044155935490502, "what": ""}
-{"id": "show-wild-deep/FeatherRock/24", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [645.7, 22115.2, -13.1], "turn": -27.67417, "scale": 1.0115517274376833, "what": ""}
-{"id": "show-wild-deep/FeatherRock/25", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-848.7, 22538.5, 85.7], "turn": 36.3731, "scale": 1.1313818841314793, "what": ""}
-{"id": "show-wild-deep/FeatherRock/26", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [567.0, 21780.4, -20.1], "turn": -24.29965, "scale": 0.9992212936382251, "what": ""}
-{"id": "show-wild-deep/FeatherRock/27", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-115.0, 22184.5, -10.5], "turn": 4.92753, "scale": 1.1857578038352614, "what": ""}
-{"id": "show-wild-deep/FeatherRock/28", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-374.4, 22007.3, 9.5], "turn": 16.04518, "scale": 0.9606495609040464, "what": ""}
-{"id": "show-wild-deep/FeatherRock/29", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-786.4, 22139.7, 32.9], "turn": 33.70322, "scale": 1.0209144567284574, "what": ""}
-{"id": "show-wild-deep/FeatherRock/30", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [98.9, 22047.6, -25.8], "turn": -4.23876, "scale": 1.0816348366731001, "what": ""}
-{"id": "show-wild-deep/FeatherRock/31", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [318.5, 21985.8, -27.1], "turn": -13.64964, "scale": 1.0045446588236304, "what": ""}
-{"id": "show-wild-deep/FeatherRock/32", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-423.2, 21789.5, 47.9], "turn": 18.13662, "scale": 0.9404717671951178, "what": ""}
-{"id": "show-wild-deep/FeatherRock/33", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-486.0, 22585.9, 96.4], "turn": 20.82802, "scale": 0.8089271415489363, "what": ""}
-{"id": "show-wild-deep/FeatherRock/34", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [857.1, 22583.2, 62.7], "turn": -36.7319, "scale": 0.8216474580116417, "what": ""}
-{"id": "show-wild-deep/FeatherRock/35", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-369.6, 22209.4, 0.0], "turn": 15.842, "scale": 0.9614755458362417, "what": ""}
-{"id": "show-wild-deep/FeatherRock/36", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-429.0, 22349.2, 8.7], "turn": 18.38464, "scale": 1.0032148151711129, "what": ""}
-{"id": "show-wild-deep/FeatherRock/37", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [703.0, 22211.4, 94.1], "turn": -30.12974, "scale": 0.9007908912559749, "what": ""}
-{"id": "show-wild-deep/FeatherRock/38", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-157.1, 22416.5, 16.5], "turn": 6.73314, "scale": 0.83405318553074, "what": ""}
-{"id": "show-wild-deep/FeatherRock/39", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-135.8, 22593.7, 92.1], "turn": 5.82176, "scale": 1.1660102999154338, "what": ""}
-{"id": "show-wild-deep/FeatherRock/40", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-956.7, 22196.1, 26.2], "turn": 41.00089, "scale": 0.8792359881811527, "what": ""}
-{"id": "show-wild-deep/FeatherRock/41", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [115.8, 22425.5, -0.1], "turn": -4.96419, "scale": 1.0624338695007634, "what": ""}
-{"id": "show-wild-deep/FeatherRock/42", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [684.4, 22395.6, 160.1], "turn": -29.33266, "scale": 1.0201531313459826, "what": ""}
-{"id": "show-wild-deep/FeatherRock/43", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-224.9, 22328.9, 125.4], "turn": 9.64002, "scale": 0.8353840999393513, "what": ""}
-{"id": "show-wild-deep/FeatherRock/44", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [889.8, 22012.6, -1.3], "turn": -38.13644, "scale": 1.038874896455132, "what": ""}
-{"id": "show-wild-deep/FeatherRock/45", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-831.8, 22138.6, 35.0], "turn": 35.64825, "scale": 0.8890759296970792, "what": ""}
-{"id": "show-wild-deep/FeatherRock/46", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [964.9, 21871.6, 5.8], "turn": -41.35188, "scale": 0.9349996525153317, "what": ""}
-{"id": "show-wild-deep/FeatherRock/47", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-43.9, 22260.7, -8.4], "turn": 1.88037, "scale": 0.8191784812294075, "what": ""}
-{"id": "show-wild-deep/FeatherRock/48", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-66.3, 22119.4, -19.5], "turn": 2.84312, "scale": 0.9948292706903517, "what": ""}
-{"id": "show-wild-deep/FeatherRock/49", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [225.4, 22412.7, 0.6], "turn": -9.65911, "scale": 1.0283569565002115, "what": ""}
-{"id": "show-wild-deep/FeatherRock/50", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [283.4, 21773.5, -25.3], "turn": -12.14689, "scale": 0.8290665393794363, "what": ""}
-{"id": "show-wild-deep/FeatherRock/51", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [262.9, 22190.6, -17.3], "turn": -11.26731, "scale": 1.0247947292342212, "what": ""}
-{"id": "show-wild-deep/FeatherRock/52", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [789.2, 22220.5, -2.6], "turn": -33.8221, "scale": 1.0696211021816577, "what": ""}
-{"id": "show-wild-deep/FeatherRock/53", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [496.6, 22595.2, 51.3], "turn": -21.28311, "scale": 0.873222143973359, "what": ""}
-{"id": "show-wild-deep/FeatherRock/54", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-397.7, 22243.8, -0.4], "turn": 17.04608, "scale": 0.9303724013118229, "what": ""}
-{"id": "show-wild-deep/FeatherRock/55", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-737.8, 22204.6, 19.7], "turn": 31.62025, "scale": 0.9022158593660786, "what": ""}
-{"id": "show-wild-deep/FeatherRock/56", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-471.5, 22344.4, 11.9], "turn": 20.20676, "scale": 1.0420026996301937, "what": ""}
-{"id": "show-wild-deep/FeatherRock/57", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [823.3, 21873.4, -6.1], "turn": -35.28264, "scale": 1.042971469048824, "what": ""}
-{"id": "show-wild-deep/FeatherRock/58", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [677.2, 22294.4, 161.3], "turn": -29.02113, "scale": 1.0873707515012612, "what": ""}
-{"id": "show-wild-deep/FeatherRock/59", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [186.0, 22102.8, -25.0], "turn": -7.97084, "scale": 0.9677165625778168, "what": ""}
-{"id": "show-wild-deep/FeatherRock/60", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [129.2, 21996.6, -25.8], "turn": -5.53703, "scale": 0.9952408632203922, "what": ""}
-{"id": "show-wild-deep/FeatherRock/61", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-918.4, 22508.1, 81.2], "turn": 39.36068, "scale": 0.9791999336186953, "what": ""}
-{"id": "show-wild-deep/FeatherRock/62", "key": "ARGWilRoostGreat", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1002.4], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/63", "key": "ARGWilRoostBrow", "section": "FeatherRock", "pos": [-1092.0, 23226.0, 1218.3], "turn": -1.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/64", "key": "ARGWilWingRight", "section": "FeatherRock", "pos": [-651.0, 21448.0, 980.0], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/65", "key": "ARGWilWingLeft", "section": "FeatherRock", "pos": [-917.0, 21462.0, 980.0], "turn": -0.34, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/66", "key": "ARGWilWingFrame", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/67", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-518.0, 23072.0, 1168.6], "turn": -0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/68", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-392.0, 23114.0, 1163.9], "turn": 0.5, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/69", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [784.0, 23198.0, 1190.0], "turn": -0.8, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/70", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [84.0, 22134.0, -24.2], "turn": -0.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/71", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [336.0, 22162.0, -15.3], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/72", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-1442.0, 23184.0, 1232.5], "turn": -1.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/73", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-154.0, 23226.0, 1158.7], "turn": -0.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/74", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [322.0, 23142.0, 1204.4], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/75", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-784.0, 23352.0, 1157.4], "turn": -1.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/76", "key": "ARGWilFeatherBridge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/77", "key": "ARGWilRopeLadder", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/78", "key": "ARGWilHideFly", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/79", "key": "ARGWilRoostLanding", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/80", "key": "ARGWilRoostHatchOut", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1250.9], "turn": -0.0, "scale": 1.0, "what": "down into the roost"}
-{"id": "show-wild-deep/FeatherRock/81", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
-{"id": "show-wild-deep/FeatherRock/82", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
-{"id": "show-wild-deep/FeatherRock/83", "key": "ARGWilCliffSedge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/84", "key": "ARGWilTreeMoss", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/23", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [95.8, 22273.0, -11.0], "turn": -4.10557, "scale": 1.0664809893750264, "what": ""}
+{"id": "show-wild-deep/FeatherRock/24", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-213.7, 22381.3, 24.5], "turn": 9.15704, "scale": 0.8765523128526453, "what": ""}
+{"id": "show-wild-deep/FeatherRock/25", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-25.8, 22418.6, 7.2], "turn": 1.10454, "scale": 1.1899881268992782, "what": ""}
+{"id": "show-wild-deep/FeatherRock/26", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-575.0, 22029.9, 41.0], "turn": 24.64114, "scale": 1.0451009963434794, "what": ""}
+{"id": "show-wild-deep/FeatherRock/27", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [1019.6, 21839.2, 9.4], "turn": -43.69863, "scale": 0.8854732721246652, "what": ""}
+{"id": "show-wild-deep/FeatherRock/28", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-539.4, 22027.4, 35.4], "turn": 23.11917, "scale": 1.133190637074795, "what": ""}
+{"id": "show-wild-deep/FeatherRock/29", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [13.7, 21876.3, -25.3], "turn": -0.58541, "scale": 0.9867930805371576, "what": ""}
+{"id": "show-wild-deep/FeatherRock/30", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-965.5, 22196.2, 26.3], "turn": 41.37989, "scale": 1.046957884470432, "what": ""}
+{"id": "show-wild-deep/FeatherRock/31", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [987.5, 22071.7, 3.0], "turn": -42.3211, "scale": 1.1814797723134793, "what": ""}
+{"id": "show-wild-deep/FeatherRock/32", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-91.6, 21802.6, -15.2], "turn": 3.92437, "scale": 1.1610310449635417, "what": ""}
+{"id": "show-wild-deep/FeatherRock/33", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-184.1, 21891.5, -10.6], "turn": 7.8901, "scale": 0.8992801655719111, "what": ""}
+{"id": "show-wild-deep/FeatherRock/34", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [945.0, 22336.9, 4.2], "turn": -40.5013, "scale": 1.1603354801019137, "what": ""}
+{"id": "show-wild-deep/FeatherRock/35", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-326.0, 22407.8, 27.4], "turn": 13.97298, "scale": 0.9064740600713561, "what": ""}
+{"id": "show-wild-deep/FeatherRock/36", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [526.0, 22364.0, 160.8], "turn": -22.54344, "scale": 1.0488284367139507, "what": ""}
+{"id": "show-wild-deep/FeatherRock/37", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [593.5, 22371.9, 155.8], "turn": -25.43379, "scale": 0.9577453810811706, "what": ""}
+{"id": "show-wild-deep/FeatherRock/38", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-895.9, 22003.0, 73.1], "turn": 38.39362, "scale": 0.884198631907022, "what": ""}
+{"id": "show-wild-deep/FeatherRock/39", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-168.4, 22391.1, 11.8], "turn": 7.21572, "scale": 0.8196035266874636, "what": ""}
+{"id": "show-wild-deep/FeatherRock/40", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-577.3, 22604.9, 95.4], "turn": 24.73998, "scale": 0.964367632666002, "what": ""}
+{"id": "show-wild-deep/FeatherRock/41", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-674.4, 22240.2, 14.9], "turn": 28.90491, "scale": 0.9420335752798001, "what": ""}
+{"id": "show-wild-deep/FeatherRock/42", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-877.7, 22535.2, 86.9], "turn": 37.61394, "scale": 0.9606586668092422, "what": ""}
+{"id": "show-wild-deep/FeatherRock/43", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [724.1, 22350.0, 8.2], "turn": -31.03154, "scale": 1.1673581337035603, "what": ""}
+{"id": "show-wild-deep/FeatherRock/44", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-366.7, 22519.4, 75.3], "turn": 15.71531, "scale": 0.8548707982216439, "what": ""}
+{"id": "show-wild-deep/FeatherRock/45", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [615.6, 22565.8, 54.5], "turn": -26.38232, "scale": 0.9409100024094721, "what": ""}
+{"id": "show-wild-deep/FeatherRock/46", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [412.6, 22110.1, -20.8], "turn": -17.68205, "scale": 1.1291679128753536, "what": ""}
+{"id": "show-wild-deep/FeatherRock/47", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-266.9, 21903.2, -0.4], "turn": 11.4375, "scale": 1.0014403803239131, "what": ""}
+{"id": "show-wild-deep/FeatherRock/48", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [912.2, 21982.4, 0.9], "turn": -39.09632, "scale": 1.0423213833190323, "what": ""}
+{"id": "show-wild-deep/FeatherRock/49", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-694.1, 22185.1, 21.6], "turn": 29.7491, "scale": 1.0035082814169785, "what": ""}
+{"id": "show-wild-deep/FeatherRock/50", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [468.4, 22017.6, -26.5], "turn": -20.07298, "scale": 1.124263630834041, "what": ""}
+{"id": "show-wild-deep/FeatherRock/51", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [267.3, 22071.3, -22.9], "turn": -11.45588, "scale": 0.9174788054290078, "what": ""}
+{"id": "show-wild-deep/FeatherRock/52", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [618.3, 22257.3, 174.4], "turn": -26.49706, "scale": 1.0624474347111685, "what": ""}
+{"id": "show-wild-deep/FeatherRock/53", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [823.4, 22365.9, -2.1], "turn": -35.28934, "scale": 1.0671923407359734, "what": ""}
+{"id": "show-wild-deep/FeatherRock/54", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [519.6, 22180.0, 123.0], "turn": -22.26845, "scale": 0.9011409583963809, "what": ""}
+{"id": "show-wild-deep/FeatherRock/55", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-545.0, 22078.3, 26.2], "turn": 23.35865, "scale": 0.9263899605916315, "what": ""}
+{"id": "show-wild-deep/FeatherRock/56", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [195.6, 22487.6, 8.3], "turn": -8.38327, "scale": 0.9823534393799487, "what": ""}
+{"id": "show-wild-deep/FeatherRock/57", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [106.2, 21924.2, -25.1], "turn": -4.55012, "scale": 1.0547394529923921, "what": ""}
+{"id": "show-wild-deep/FeatherRock/58", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [-629.6, 22024.7, 49.7], "turn": 26.98306, "scale": 0.9421969053072068, "what": ""}
+{"id": "show-wild-deep/FeatherRock/59", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [924.3, 22031.5, -0.6], "turn": -39.61417, "scale": 0.8205879376004046, "what": ""}
+{"id": "show-wild-deep/FeatherRock/60", "key": "ARGWilFallenFeathers", "section": "FeatherRock", "pos": [510.1, 22075.7, -18.6], "turn": -21.86254, "scale": 1.1319906068913914, "what": ""}
+{"id": "show-wild-deep/FeatherRock/61", "key": "ARGWilRoostGreat", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1002.4], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/62", "key": "ARGWilRoostBrow", "section": "FeatherRock", "pos": [-1092.0, 23226.0, 1218.3], "turn": -1.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/63", "key": "ARGWilWingRight", "section": "FeatherRock", "pos": [-651.0, 21448.0, 980.0], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/64", "key": "ARGWilWingLeft", "section": "FeatherRock", "pos": [-917.0, 21462.0, 980.0], "turn": -0.34, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/65", "key": "ARGWilWingFrame", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/66", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-518.0, 23072.0, 1168.6], "turn": -0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/67", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-392.0, 23114.0, 1163.9], "turn": 0.5, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/68", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [784.0, 23198.0, 1190.0], "turn": -0.8, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/69", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [84.0, 22134.0, -24.2], "turn": -0.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/70", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [336.0, 22162.0, -15.3], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/71", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-1442.0, 23184.0, 1232.5], "turn": -1.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/72", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-154.0, 23226.0, 1158.7], "turn": -0.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/73", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [322.0, 23142.0, 1204.4], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/74", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-784.0, 23352.0, 1157.4], "turn": -1.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/75", "key": "ARGWilFeatherBridge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/76", "key": "ARGWilRopeLadder", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/77", "key": "ARGWilHideFly", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/78", "key": "ARGWilRoostLanding", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/79", "key": "ARGWilRoostHatchOut", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1250.9], "turn": -0.0, "scale": 1.0, "what": "down into the roost"}
+{"id": "show-wild-deep/FeatherRock/80", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
+{"id": "show-wild-deep/FeatherRock/81", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
+{"id": "show-wild-deep/FeatherRock/82", "key": "ARGWilCliffSedge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/0", "key": "ARGWilYardGroundA0", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/1", "key": "ARGWilYardGroundA1", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/2", "key": "ARGWilYardGroundA2", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -142,12 +140,17 @@
 {"id": "show-wild-deep/BurnerYard/22", "key": "ARGWilSlagHeap", "section": "BurnerYard", "pos": [658.0, -868.0, 4.8], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/23", "key": "ARGWilSlagHeapSmall", "section": "BurnerYard", "pos": [-322.0, -1232.0, -6.5], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/24", "key": "ARGWilOldWheel", "section": "BurnerYard", "pos": [462.0, -1043.0, 3.8], "turn": -0.5, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/25", "key": "ARGWilMouthShrine", "section": "BurnerYard", "pos": [819.0, -224.0, -18.9], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/26", "key": "ARGWilDarkMine", "section": "BurnerYard", "pos": [990.5, 231.0, 21.0], "turn": 0.34, "scale": 1.0, "what": "the old mine"}
-{"id": "show-wild-deep/BurnerYard/27", "key": "ARGWilYardStones", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/28", "key": "ARGWilYardFire", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/29", "key": "ARGWilBurntSedge", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/30", "key": "ARGWilYardLampPosts", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/25", "key": "ARGWilMouthShrine", "section": "BurnerYard", "pos": [927.5, 52.5, 8.4], "turn": 0.32, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/26", "key": "ARGWilHideFrame", "section": "BurnerYard", "pos": [-672.0, -882.0, -1.2], "turn": 0.5, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/27", "key": "ARGWilHideFrame", "section": "BurnerYard", "pos": [-924.0, -714.0, 0.5], "turn": 0.9, "scale": 0.92, "what": ""}
+{"id": "show-wild-deep/BurnerYard/28", "key": "ARGWilHideFrame", "section": "BurnerYard", "pos": [-1428.0, -462.0, -7.9], "turn": -0.5, "scale": 0.95, "what": ""}
+{"id": "show-wild-deep/BurnerYard/29", "key": "ARGWilHideFrame", "section": "BurnerYard", "pos": [238.0, -1190.0, 8.0], "turn": -0.35, "scale": 0.9, "what": ""}
+{"id": "show-wild-deep/BurnerYard/30", "key": "ARGWilHideFrame", "section": "BurnerYard", "pos": [1162.0, -322.0, 11.0], "turn": -0.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/31", "key": "ARGWilDarkMine", "section": "BurnerYard", "pos": [990.5, 231.0, 21.0], "turn": 0.34, "scale": 1.0, "what": "the old mine"}
+{"id": "show-wild-deep/BurnerYard/32", "key": "ARGWilYardStones", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/33", "key": "ARGWilYardFire", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/34", "key": "ARGWilBurntSedge", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/35", "key": "ARGWilYardLampPosts", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/0", "key": "ARGWilDellRockA0", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/1", "key": "ARGWilDellRockA1", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/2", "key": "ARGWilDellRockA2", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}

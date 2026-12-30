@@ -732,6 +732,48 @@
   },
   {
    "id": "show-wild-deep/StormPool/24",
+   "mesh": "ARGWilStormShore1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/25",
+   "mesh": "ARGWilStormShore2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/26",
+   "mesh": "ARGWilStormShore3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/27",
    "mesh": "ARGWilDarkNorth",
    "type": "DOOR",
    "slot": null,
@@ -745,7 +787,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/25",
+   "id": "show-wild-deep/StormPool/28",
    "mesh": "ARGWilDarkEast",
    "type": "DOOR",
    "slot": null,
@@ -759,7 +801,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/26",
+   "id": "show-wild-deep/StormPool/29",
    "mesh": "ARGWilSkyCrack",
    "type": "STAT",
    "slot": null,
@@ -774,10 +816,10 @@
   }
  ],
  "cost": {
-  "triangles": 125967,
-  "draws": 33,
-  "placed": 27,
-  "models": 14,
+  "triangles": 134964,
+  "draws": 36,
+  "placed": 30,
+  "models": 17,
   "solids": 1642
  }
 }

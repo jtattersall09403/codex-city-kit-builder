@@ -318,7 +318,7 @@ def stern_cabin():
         p.bar(m, (x, -L+.72, 0.), (x, -L+.72, .42), .40, .04, R, BLEACHED, up=(0, 1, 0))
     p.bar(m, (-W, -L+.70, .44), (W, -L+.70, .44), .09, .07, R, BLEACHED)
     s.piece("WindowSeat", m, kind="furniture")
-    s.piece("ShipBunk", p.shade(p.bunk(2.2, 1.02, 1.40, R), (.72, .62, .52), (DRIFT, p.PAINTED.mat, REED.mat)), kind="furniture", at=(-1.50, -2.5, 0), yaw=math.pi/2)
+    s.piece("ShipBunk", built_bunk(), kind="furniture", at=(-1.64, -2.5, 0), yaw=math.pi/2)
     m = mesh.Mesh()                                                    # what hangs from her beams and her ribs
     kelp = dict(mat=NET, half=(.52, .985))
     p.netswag(m, (2.28, -4.15, 2.45), (2.05, -6.1, 2.45), 1.15, R, .15, 4)
@@ -357,23 +357,22 @@ def stern_cabin():
     return s
 
 
-def stove():
-    """A ship's stove: an iron box on a slab of slate, its pipe bent out through the side, a rail round its top so that nothing slides."""
-    from stock import RUST
+def built_bunk():
+    """A bunk over a bed: posts, a board cut with waves, a mattress and a blanket, a sacking curtain tied back. Along x, its open side to -y."""
     m = mesh.Mesh()
-    m.box(SEA, (0, 0, 0), (1.05, .9, .09), 0., 1.1)
-    for x in (-.32, .32):
-        for y in (-.22, .22):
-            craft.member(m, (x, y, .08), (x, y, .24), .07, .07, RUST, "bar", seed=1)
-    for z, h, w in ((.24, .46, 0), (.70, .05, .05)):
-        craft.member(m, (-.40-w, 0, z+h/2), (.40+w, 0, z+h/2), .62+w*2, h, RUST, "plate", seed=2)
-    craft.member(m, (-.2, -.33, .50), (.2, -.33, .50), .03, .26, RUST, "plate", seed=3)
-    from stock import VEIN
-    m.quad(VEIN, (-.16, -.349, .40), (.16, -.349, .40), (.16, -.349, .44), (-.16, -.349, .44), None, 1.3)
-    for a, b in (((-.45, -.36), (.45, -.36)), ((.45, -.36), (.45, .36)), ((.45, .36), (-.45, .36)), ((-.45, .36), (-.45, -.36))):
-        craft.member(m, (*a, .82), (*b, .82), .025, .025, RUST, "bar", seed=4)
-    g.tube(m, RUST.mat, g.smooth([(0, .18, .74), (0, .18, 1.7), (0, .30, 2.1), (0, .95, 2.35)], 8), .085, 8, tile=1.)
-    m.solid((0, 0, .42), (.95, .8, .84))
+    g.made(m, "bunk", tall=2.55, wide=.96, deep=.80, col=(.82, .76, .70), solid=False)
+    for x in (-1.1, 1.1):
+        for y in (-.48, .48):
+            m.solid((x, y, 1.27), (.14, .14, 2.5))
+    m.solid((0, 0, 1.53), (2.3, 1.02, .22))
+    return m
+
+
+def stove():
+    """A ship's stove: an iron box on a slab of slate with a door and a grate, a rail round its top so that nothing slides, its pipe up through the deck."""
+    m = mesh.Mesh()
+    g.made(m, "stove", tall=3.0, wide=.98, solid=False)
+    m.solid((0, 0, .55), (.95, .72, 1.1))
     return m
 
 
@@ -420,13 +419,17 @@ def ear_cave():
             g.stones(m, [(x+R.uniform(-.02, .02), y+R.uniform(-.02, .02), z+r_*.18, r_*2)], R, SEA, 1.25, .1)
             z, r_ = z+r_*.62, r_*.80
     s.piece("EarCairns", m, kind="room")
+    m = mesh.Mesh()
+    g.made(m, "altar", tall=1.35, wide=1.15)
+    z = H.drop((-6.0, 4.9, 3.))
+    s.piece("WaxAltar", m, kind="furniture", at=(-6.0, 4.9, z-.08), yaw=math.pi/2-.5)
     s.piece("DarkEarIn", dark("walk"), at=(0, -6.1, 1.2), yaw=math.pi, door=True, what="out behind the fall")
     m = mesh.Mesh()
     g.skylight(m, (19.6, 4.2, 9.3), 1.2)
     s.piece("SkyChart", m)
     s.piece("ShellBowl", bowl(), kind="furniture", at=(-3.4, 3.0, H.drop((-3.4, 3., 3.))-.02))
     s.fire("bowl", "candle", (-3.4, 3.0, H.drop((-3.4, 3., 3.))+.86), light=False, why="the lamps on the floor light it", fixture="built in")
-    for i, (x, y) in enumerate(((-6.3, 4.6), (1.4, 7.6), (6.4, 1.4))):
+    for i, (x, y) in enumerate(((-5.3, 3.7), (1.4, 7.6), (6.4, 1.4))):
         z = H.drop((x, y, 3.))
         s.fire(f"candle-{i+1}", "candle", (x, y, z+.10), light=i < 2, **({} if i < 2 else {"why": "the pool's own light reaches it"}), fixture="held: candles in a shell")
     s.light("pool", (3.8, 4.5, -.6), 7.5, (.16, .86, .78), 2.8, True, fixture="light that comes through the water from the chart cave")
