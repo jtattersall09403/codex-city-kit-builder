@@ -10,7 +10,17 @@
   {"id": "g0", "piece": "stack of small casks", "role": "store", "put": {"fills": "at-g0"}, "user": "the crews in port", "why": "rice-wine", "pose": [-4.423, 2.142, 0.55, 1.4508], "form": "ArgoniaOwn.esp:0F70B5"},
   {"id": "g1", "piece": "narrow barrel stand", "role": "store", "put": {"fills": "at-g1"}, "user": "the crews in port", "why": "rum", "pose": [-4.603, 0.653, 0.55, 1.4508], "form": "ArgoniaOwn.esp:0F70A6"},
   {"id": "g2", "piece": "stack of crates", "role": "store", "put": {"fills": "at-g2"}, "user": "the crews in port", "why": "bottles", "pose": [5.132, 1.191, 0.55, 4.5924], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "g4", "piece": "small crate", "role": "store", "put": {"fills": "at-g4"}, "user": "the crews in port", "why": "dishes", "pose": [4.264, -1.826, 0.55, 0.08], "form": "ArgoniaOwn.esp:0F70BF"},
+  {"id": "g6", "piece": "lidded basket", "role": "store", "put": {"fills": "at-g6"}, "user": "the crews in port", "why": "bread", "pose": [2.138, 2.257, 0.55, 6.2632], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "g7", "piece": "murk jar", "role": "store", "put": {"fills": "at-g7"}, "user": "the crews in port", "why": "lamp oil", "pose": [-0.432, 2.668, 0.55, 6.1632], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "g8", "piece": "tall jar", "role": "store", "put": {"fills": "at-g8"}, "user": "the crews in port", "why": "water", "pose": [0.152, 2.497, 0.55, 6.1632], "form": "ware:OilJar"},
+  {"id": "g9", "piece": "deep basket", "role": "store", "put": {"fills": "at-g9"}, "user": "the crews in port", "why": "washing", "pose": [2.932, 2.162, 0.55, 6.1632], "form": "ware:DeepBasket"},
+  {"id": "g10", "piece": "short street bench", "role": "store", "put": {"fills": "at-g10"}, "user": "the crews in port", "why": "whoever watches the ship", "pose": [1.845, -1.837, 0.55, 3.0216], "form": "ArgoniaOwn.esp:0F70E9"},
+  {"id": "g11", "piece": "small wide basket", "role": "store", "put": {"fills": "at-g11"}, "user": "the crews in port", "why": "shellfish", "pose": [3.72, -2.164, 0.55, 6.1632], "form": "ArgoniaOwn.esp:0F70F7"},
+  {"id": "g12", "piece": "net basket", "role": "store", "put": {"fills": "at-g12"}, "user": "the crews in port", "why": "floats", "pose": [-3.814, -1.155, 0.55, 6.1632], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "t1", "role": "goods", "put": {"on": "table-1"}, "goods": "kitchen", "owner": "the crews in port", "amount": "some", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:034C5E", "King of the Murkmire.esp:19DFC8"], "why": "dice money and what it buys"},
-  {"id": "t2", "role": "goods", "put": {"on": "table-2"}, "goods": "papers", "owner": "the crews in port", "amount": "some", "items": ["King of the Murkmire.esp:0F26BF", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BE0"], "why": "a chart, held down with a bottle"}
+  {"id": "t2", "role": "goods", "put": {"on": "table-2"}, "goods": "papers", "owner": "the crews in port", "amount": "some", "items": ["King of the Murkmire.esp:0F26BF", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BE0"], "why": "a chart, held down with a bottle"},
+  {"id": "af10", "piece": "tied sack", "role": "store", "put": {"fills": "at-af10"}, "user": "the crews in port", "why": "rice", "pose": [5.75, -1.35, -0.0, 1.1781], "form": "ware:TiedSack"},
+  {"id": "af11", "piece": "rope coil", "role": "store", "put": {"fills": "at-af11"}, "user": "the crews in port", "why": "a line", "pose": [-4.15, -2.65, -0.0, 5.8905], "form": "ware:RopeCoil"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

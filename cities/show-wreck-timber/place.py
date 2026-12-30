@@ -120,6 +120,7 @@ class Room:
         turn = yaw; s.put(key, None, at, yaw, slot=slot); face = yaw; s.doors.append(dict(slot=slot, base=PRE+key, kind='entry', leaves=1, partner=partner, position=[*r3(mid), round(turn, 4)], arrival=[*r3(a), round(face, 4)], clear=[1.05, 2.0], says=says)); s.arrival = s.arrival or [*r3(a), round(face, 4)]
     def spot(s, id, role, at, yaw, size, built=False):          # yaw: as a model turned with its front to its own -y; the record says the way it looks along +y
         s.res.append(dict(id=id, role=role, position=[*r3(at), round((float(yaw)+2*math.pi) % math.tau-math.pi, 4)], extent=list(size), built=built))
+        if role == 'top': q = s.res[-1]; q.update(position=[*q['position'][:2], round(q['position'][2]-.03, 3), q['position'][3]], extent=[size[0], size[1], .03], head=round(float(size[2]), 3))          # what is built, up to its top: `at` is that top, size[2] the free height over it
     def fire(s, id, kind, at, **k): s.fires.append(dict(id=id, kind=kind, at=r3(at), light=k.pop('light', kind not in ('smoke', 'shut')), fixture=k.pop('fixture', 'built in'), **k))
     def lit(s, fires, at, yaw=0., id='lamp', scale=1.):
         for i, f in enumerate(fires): s.fires.append(dict(f, id=f'{id}-{i+1}', at=r3(spin(yaw) @ (np.array(f['at'])*scale)+np.array(at, float)), fixture='built in'))
@@ -137,7 +138,7 @@ class Room:
     def set(s, id, piece, x, y, yaw=0., why='', role='store', z=None, **k):
         """A thing out of doors on the sand, or at z on what is built."""
         d = PIECES[piece]['size']; s.lay(id, piece, x, y, yaw, why, role, z=s.level(x, y, min(.5, max(d[:2])/2)) if z is None else z, slack=0., **k)
-    def shelves(s, key, P, back, x0, x1, hs, side, z, stock, kind='household', deep=.28, seed=0, turn=None, amount='full', **k):
+    def shelves(s, key, P, back, x0, x1, hs, side, z, stock, kind='household', deep=.36, seed=0, turn=None, amount='full', **k):
         """Shelves let in between two ribs, and what lies on each board: stock is a row a board, (items, why)."""
         from wt_dress import sideshelf
         m, tops = sideshelf(P, back, x0, x1, hs, side, deep, z, seed=seed, **k); s.put(key, m)

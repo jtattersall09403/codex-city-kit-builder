@@ -4,12 +4,12 @@ Houses that were ships. Every hull is cut from one set of lines (`kits/core/lite
 
 ```python
 import sys; sys.path[:0] = ['kits/wreck-timber', 'kits/core']
-from wt_fit import *                    # wt_parts and wt_stock come with it
+from wt_fit import *                    # wt_parts, wt_dress and wt_stock come with it
 L = LUGGER(); z = .55                   # a hull, and how high her turned rail stands
 m = shell(L, KIN, [porch_hole(L, 2.4, z)]); pose(m, math.pi, at=(0, 0, z+float(L.top(0))))
 ```
 
-Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft/maps`. Ten sheets, of which a hull wears two to five.
+Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft/maps`. Eleven sheets, of which a hull wears two to five. The plank sheets carry their own tarred joints and nails.
 
 ## The rule
 
@@ -28,8 +28,18 @@ Paint the sheets once: `python kits/wreck-timber/wt_stock.py cities/<city>/draft
 | Footing | `plinth`, `cradle`, `slip`, `hung` with `drop` for its walls, `ribhouse`, `cask` |
 | Rig | `mast`, `yard`, `shrouds`, `nest`, `sternlamp`, `figurehead`, `nameboard` |
 | Shore | `walk`, `steps`, `bollard`, `capstan`, `anchor`, `cable_coil`, `netting`, `heap_net`, `garland`; jetties and boats are `works.jetty` and `works.boat` |
+| On her sides | `port` with its lid open, propped or shut, `channel` with deadeyes, `fender`, `patch`, `barnacles`, `weedy`, `crust` |
 | Rooms | `inside`, `hull.ceiling`, `hull.beams`, `curb`, `post`, `ladder`, `bars`, `sand` |
-| Fittings | `bunk`, `hammock`, `stove`, `chart_table`, `shelf`, `locker`, `counter`, `armrack`, `irons`, `cords`, `ceiling_table` |
+| Fittings | `berth` (made up, one or two high), `hammock`, `sideshelf`, `curtain`, `pegs`, `panels`, `cushion`, `keg`, `keg_counter`, `grating`, `stove`, `chart_table`, `locker`, `counter`, `armrack`, `irons`, `cords`, `ceiling_table` |
+| Beach and yard | `wrack` (the tide's line), `branch`, `crabpot`, `oars`, `stack_planks`, `sawhorse`, `tub` |
+
+## In a room
+
+- Say `back = lambda x, h: float(L.half(x, floor+h))-.12` once: how far her lining stands from the middle at each height. `sideshelf(P, back, x0, x1, heights, side)` cuts every board to it. Set `x0` and `x1` on ribs (multiples of 1.2). It gives back each board as a place to lay goods: reserve them all.
+- A sling hangs from two irons, and each iron must be in something: `rib_at(L, x, z, side)` gives a rib's face; between beams, give the faces of two beams.
+- A curtain has its own pole. `up` is how far over it the beam or rib is that carries it.
+- A room's own panes take the day behind them: `of(P, glass=GD)`. A port cut outside is cut in the lining by the same `Hole`.
+- Lamps, goods and slings hang from what is built. If nothing is there, put a beam there first.
 
 Furnish a room from [furnish.json](furnish.json): a group for each use, by people.
 

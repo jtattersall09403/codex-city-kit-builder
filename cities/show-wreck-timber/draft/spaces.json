@@ -229,6 +229,82 @@
    ]
   },
   {
+   "id": "SmokeYard",
+   "name": "The smoking fire",
+   "use": "camp",
+   "for": "fish is split, hung and smoked under a small boat, and the smoke hides the camp",
+   "holder": "the smugglers",
+   "outline": [
+    [
+     25844.0,
+     350.0
+    ],
+    [
+     26404.0,
+     350.0
+    ],
+    [
+     26404.0,
+     854.0
+    ],
+    [
+     25844.0,
+     854.0
+    ]
+   ],
+   "ground": 73.5,
+   "ways_in": [
+    {
+     "at": [
+      26208.0,
+      399.0,
+      73.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       26208.0,
+       399.0,
+       73.5
+      ],
+      [
+       26124.0,
+       602.0,
+       73.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      26208.0,
+      399.0,
+      192.5
+     ],
+     "target": [
+      26124.0,
+      602.0,
+      73.5
+     ]
+    }
+   ]
+  },
+  {
    "id": "SawnYard",
    "name": "The street between the cuts",
    "use": "street",
@@ -332,8 +408,8 @@
    "ways_in": [
     {
      "at": [
-      52080.0,
-      -14.0,
+      51961.0,
+      -315.0,
       70.0
      ],
      "from": "the way",
@@ -344,8 +420,8 @@
     {
      "line": [
       [
-       52080.0,
-       -14.0,
+       51961.0,
+       -315.0,
        70.0
       ],
       [
@@ -368,8 +444,8 @@
    "views": [
     {
      "eye": [
-      52080.0,
-      -14.0,
+      51961.0,
+      -315.0,
       189.0
      ],
      "target": [

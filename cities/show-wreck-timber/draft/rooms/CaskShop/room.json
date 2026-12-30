@@ -54,12 +54,12 @@
  "bounds": {
   "lo": [
    -3.3,
-   -2.395,
+   -2.292,
    -0.16
   ],
   "hi": [
    4.277,
-   2.26,
+   2.292,
    4.442
   ]
  },
@@ -117,65 +117,171 @@
    "id": "counter",
    "role": "top",
    "position": [
-    -0.52,
+    -0.5,
     0.88,
-    1.32,
+    1.28,
     -1.5708
    ],
    "extent": [
-    1.05,
-    0.45,
-    0.6
+    1.15,
+    0.44,
+    0.03
    ],
-   "built": true
+   "built": true,
+   "head": 0.6
   },
   {
    "id": "shelf-0",
    "role": "top",
    "position": [
-    -2.1,
-    1.88,
-    1.48,
+    -1.75,
+    1.699,
+    1.01,
     -3.1416
    ],
    "extent": [
-    1.4,
-    0.3,
-    0.4
+    1.08,
+    0.21,
+    0.03
    ],
-   "built": true
+   "built": true,
+   "head": 0.41
   },
   {
    "id": "shelf-1",
    "role": "top",
    "position": [
-    1.6,
-    1.88,
-    1.48,
+    -1.75,
+    1.799,
+    1.47,
     -3.1416
    ],
    "extent": [
-    1.4,
-    0.3,
-    0.4
+    1.08,
+    0.41018566279233815,
+    0.03
    ],
-   "built": true
+   "built": true,
+   "head": 0.39
   },
   {
    "id": "shelf-2",
    "role": "top",
    "position": [
+    -1.75,
+    1.839,
+    1.91,
+    -3.1416
+   ],
+   "extent": [
+    1.08,
+    0.49,
+    0.03
+   ],
+   "built": true,
+   "head": 0.33
+  },
+  {
+   "id": "shelf-3",
+   "role": "top",
+   "position": [
+    1.8,
+    1.667,
+    1.01,
+    -3.1416
+   ],
+   "extent": [
+    1.38,
+    0.21,
+    0.03
+   ],
+   "built": true,
+   "head": 0.41
+  },
+  {
+   "id": "shelf-4",
+   "role": "top",
+   "position": [
+    1.8,
+    1.769,
+    1.47,
+    -3.1416
+   ],
+   "extent": [
+    1.38,
+    0.4134204274164497,
+    0.03
+   ],
+   "built": true,
+   "head": 0.39
+  },
+  {
+   "id": "shelf-5",
+   "role": "top",
+   "position": [
+    1.8,
+    1.807,
+    1.91,
+    -3.1416
+   ],
+   "extent": [
+    1.38,
+    0.49,
+    0.03
+   ],
+   "built": true,
+   "head": 0.33
+  },
+  {
+   "id": "shelf-6",
+   "role": "top",
+   "position": [
     0.9,
-    -1.88,
-    1.48,
+    -1.79,
+    1.01,
     0.0
    ],
    "extent": [
-    1.4,
-    0.3,
-    0.4
+    1.38,
+    0.21,
+    0.03
    ],
-   "built": true
+   "built": true,
+   "head": 0.41
+  },
+  {
+   "id": "shelf-7",
+   "role": "top",
+   "position": [
+    0.9,
+    -1.885,
+    1.47,
+    0.0
+   ],
+   "extent": [
+    1.38,
+    0.40153130819405436,
+    0.03
+   ],
+   "built": true,
+   "head": 0.39
+  },
+  {
+   "id": "shelf-8",
+   "role": "top",
+   "position": [
+    0.9,
+    -1.925,
+    1.91,
+    0.0
+   ],
+   "extent": [
+    1.38,
+    0.48008609452231066,
+    0.03
+   ],
+   "built": true,
+   "head": 0.33
   },
   {
    "id": "bed",
@@ -213,8 +319,8 @@
    "id": "jars",
    "role": "store",
    "position": [
-    1.95,
-    1.05,
+    0.3,
+    1.12,
     0.3,
     -3.1416
    ],
@@ -229,7 +335,7 @@
    "id": "sack",
    "role": "store",
    "position": [
-    1.35,
+    2.3,
     1.0,
     0.3,
     -3.1416
@@ -261,15 +367,31 @@
    "id": "box",
    "role": "chest",
    "position": [
-    -1.5,
-    -1.05,
+    1.2,
+    0.95,
     0.3,
-    0.0
+    -3.1416
    ],
    "extent": [
     0.8,
     0.55,
     0.55
+   ],
+   "built": false
+  },
+  {
+   "id": "at-mat",
+   "role": "store",
+   "position": [
+    1.35,
+    0.0,
+    0.3,
+    -1.5708
+   ],
+   "extent": [
+    2.0,
+    1.041,
+    0.044
    ],
    "built": false
   }
@@ -303,7 +425,26 @@
    "fixture": "built in"
   }
  ],
- "lights": [],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "bung",
+   "at": [
+    -2.7,
+    -0.55,
+    1.62
+   ],
+   "radius": 3.0,
+   "strength": 0.5,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
  "people": [
   {
    "who": "the trader",
@@ -357,49 +498,91 @@
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/3-CaskShelf",
-   "mesh": "ARGWtCaskShelf",
+   "id": "keel-beach/CaskShop/3-CaskShelf0",
+   "mesh": "ARGWtCaskShelf0",
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.1,
-    2.05,
-    0.3
+    0.0,
+    0.0,
+    0.0
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/4-CaskShelf",
-   "mesh": "ARGWtCaskShelf",
+   "id": "keel-beach/CaskShop/4-CaskShelf1",
+   "mesh": "ARGWtCaskShelf1",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.6,
-    2.05,
-    0.3
+    0.0,
+    0.0,
+    0.0
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/5-CaskShelf",
-   "mesh": "ARGWtCaskShelf",
+   "id": "keel-beach/CaskShop/5-CaskShelf2",
+   "mesh": "ARGWtCaskShelf2",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.9,
-    -2.05,
-    0.3
+    0.0,
+    0.0,
+    0.0
    ],
-   "yaw": 3.1416,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/6-CaskLamp",
+   "id": "keel-beach/CaskShop/6-CaskHoops",
+   "mesh": "ARGWtCaskHoops",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/7-CaskCurtain",
+   "mesh": "ARGWtCaskCurtain",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/8-CaskPegs",
+   "mesh": "ARGWtCaskPegs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/9-CaskLamp",
    "mesh": "ARGWtCaskLamp",
    "type": "STAT",
    "slot": null,
@@ -413,7 +596,7 @@
    "section": "keel-beach/CaskShop"
   },
   {
-   "id": "keel-beach/CaskShop/7-CaskLamp",
+   "id": "keel-beach/CaskShop/10-CaskLamp",
    "mesh": "ARGWtCaskLamp",
    "type": "STAT",
    "slot": null,

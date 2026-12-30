@@ -197,6 +197,20 @@
    "hour": "dusk",
    "views": [
     {
+     "name": "from the plank street",
+     "eye": [
+      -25,
+      -14,
+      3.0
+     ],
+     "look": [
+      -2,
+      -1,
+      5.0
+     ],
+     "lens": 22
+    },
+    {
      "name": "at the opened side",
      "eye": [
       7.5,
@@ -209,20 +223,6 @@
       4.4
      ],
      "lens": 24
-    },
-    {
-     "name": "under her stern",
-     "eye": [
-      -26,
-      7,
-      2.6
-     ],
-     "look": [
-      -13,
-      -0.5,
-      6.2
-     ],
-     "lens": 22
     },
     {
      "name": "the rib house",
@@ -311,20 +311,6 @@
       2.0
      ],
      "lens": 15
-    },
-    {
-     "name": "from the plank street",
-     "eye": [
-      -25,
-      -14,
-      3.0
-     ],
-     "look": [
-      -2,
-      -1,
-      5.0
-     ],
-     "lens": 22
     }
    ],
    "stands_for": [
@@ -424,14 +410,14 @@
     {
      "name": "the smoking fire",
      "eye": [
-      6.5,
-      5.0,
-      2.7
+      14.6,
+      3.4,
+      2.75
      ],
      "look": [
-      14,
-      11,
-      2.2
+      12.7,
+      10.0,
+      2.0
      ],
      "lens": 24
     },

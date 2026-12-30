@@ -40,7 +40,7 @@ def sideshelf(P, back, x0, x1, hs=(.95, 1.36, 1.77), side=1, deep=.30, z=0., lip
         cut_board(m, O, [(x0, side*yf, z+h-.016), (x1, side*yf, z+h-.016), *[(x, side*(back(x, h)+.03), z+h-.016) for x in X[::-1]]], n, .032, f'board{(i+seed) % 4}', .9+.05*(i % 2)); d = min(back(x, h) for x in (x0, x1))-yf
         if lip: plank(m, (x0, side*(yf-.008), z+h+.018), (x1, side*(yf-.008), z+h+.018), .022, .085, P.trim, seed=i+seed, col=.95)
         for x in np.linspace(x0, x1, max(2, round((x1-x0)/1.2)+1)): craft.bent(m, [(x, side*(yf+.05), z+h-.045), (x, side*(yf+d*.55), z+h-.10), (x, side*(back(x, h-.26)+.02), z+h-.27)], .05, .045, P.trim, 'edge', up=(1, 0, 0), arris=.004)
-        m.solid(((x0+x1)/2, side*(yf+d/2), z+h-.016), (x1-x0, d, .03)); w = x1-x0-.12; free = (hs[i+1]-h if i+1 < len(hs) else gap)-.05; tops.append(((x0+x1)/2, side*(yf+min(d, .42)/2+.02), z+h, 0. if side > 0 else math.pi, (w, min(d, .42)-.06, free)))
+        m.solid(((x0+x1)/2, side*(yf+d/2), z+h-.016), (x1-x0, d, .03)); w = x1-x0-.12; free = (hs[i+1]-h if i+1 < len(hs) else gap)-.05; tops.append(((x0+x1)/2, side*(yf+min(d, .52)/2+.012), z+h, 0. if side > 0 else math.pi, (w, min(d, .52)-.03, free)))
     if cheeks:
         for x in (x0, x1):
             H = np.linspace(hs[0]-.14, hi, 6); B_ = [back(x, h) for h in H]; dp = min(max(B_), min(B_)+.16)+.02-yf; plank(m, (x, side*(yf+dp/2), z+H[0]), (x, side*(yf+dp/2), z+H[-1]), dp, .036, P.trim, seed=seed+2, up=(1, 0, 0), col=.9); m.solid((x, side*(yf+.10), z+(H[0]+H[-1])/2), (.04, .20, H[-1]-H[0]))
@@ -124,7 +124,7 @@ def panels(m, L, P, x0, x1, z0, z1, off=.115, tint=(.86, .40, .32), sides=(-1, 1
         a, b = i*hull.STEP+.13, (i+1)*hull.STEP-.13
         for s in sides:
             if (s, i) in skip: continue
-            Zs = np.linspace(z0, z1, 5); f = lambda x, z, o=0.: L.skin(x, z, s, -(off+o)); W = np.array([[f(x, z) for x in (a, b)] for z in Zs]); st = P.trim; uv = np.stack(np.broadcast_arrays(np.linspace(0, (b-a)/st.metres, 2)[None], st.v('beam1', np.linspace(.05, .95, 5))[:, None]), -1); m.grid(st.mat, W, uv, np.ones((5, 2, 1))*np.array(tint)*1.1, False, back=s < 0) if False else m.grid(st.mat, W, uv, np.ones((5, 2, 1))*np.array(tint)*1.1, True)
+            Zs = np.linspace(z0, z1, 5); f = lambda x, z, o=0.: L.skin(x, z, s, -(off+o)); W = np.array([[f(x, z) for x in (a, b)] for z in Zs]); st = P.trim; uv = np.stack(np.broadcast_arrays(np.linspace(0, (b-a)/st.metres, 2)[None], st.v('beam1', np.linspace(.05, .95, 5))[:, None]), -1); m.grid(st.mat, W, uv, np.ones((5, 2, 1))*np.array(tint)*1.1, True, back=s < 0)
             for z in (z0, z1): craft.member(m, f(a-.05, z, .02), f(b+.05, z, .02), .05, .075, st, 'edge', arris=.010, up=L.normal((a+b)/2, z, s), col=1.05)
             for x in (a, b): craft.bent(m, [f(x, z, .02) for z in Zs], .07, .05, st, 'edge', up=(1, 0, 0), arris=.010, col=1.0)
     return m

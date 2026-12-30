@@ -35,6 +35,11 @@
   "for": "the smugglers eat and count under a hung boat"
  },
  {
+  "space": "SmokeYard",
+  "made_by": "hung_boats.py:scene",
+  "for": "the smugglers split, hang and smoke their catch"
+ },
+ {
   "space": "SawnStore",
   "made_by": "sawn_street.py:rooms",
   "for": "the salvager sells arms and gear off wrecks"

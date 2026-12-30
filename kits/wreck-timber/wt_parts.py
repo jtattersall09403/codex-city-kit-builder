@@ -315,7 +315,7 @@ def drop(P, a, b, high, row, seed=0, tied=True, lean=.35):
     a, b = np.asarray(a, float), np.asarray(b, float); m = Mesh(); L = np.linalg.norm(b-a); u = (b-a)/L; n = np.cross(u, Z); n = craft.unit(n); g = np.random.default_rng(seed); k = max(6, round(L/.3)); S, Tt = np.linspace(0, 1, k+1), np.linspace(0, 1, 6); fold = .06*np.sin(S*L*4.2+seed)+.03*np.sin(S*L*9+1)
     W = np.array([[a+u*s*L-Z*(t*high+.05*math.sin(math.pi*((s*L/1.2) % 1))*(1-t))+n*(lean*t**1.4+f*(.25+t)) for s, f in zip(S, fold)] for t in Tt]); uv = np.stack(np.broadcast_arrays((g.random()+S*L/D.metres)[None], D.v(row, .04+.9*np.abs((Tt*high/.98) % 2-1))[:, None]), -1); m.grid(D.mat, W, uv, (.95+1.8*fold)[None]*np.where(np.abs(Tt*high-.98) < .2, .85, 1.)[:, None], True, flip=True)
     if tied: craft.rope(m, craft.sag(a+Z*.02, b+Z*.02, .03, max(4, k//2)), .016, P.fibre, sides=4)
-    for s in np.arange(.02, 1, 1.5/L): p = W[-1][min(k, int(s*k))]; craft.member(m, p+Z*.16, p-Z*.2, .045, .045, P.trim, 'edge', arris=0)
+    for s in np.arange(.02, 1, 1.5/L) if tied else (): p = W[-1][min(k, int(s*k))]; craft.member(m, p+Z*.16, p-Z*.2, .045, .045, P.trim, 'edge', arris=0)
     m.hull([a, b, a-Z*high, b-Z*high, a+n*.1, b+n*.1, a-Z*high+n*lean, b-Z*high+n*lean]); return m
 
 
@@ -466,7 +466,11 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, only_in=False):
     return m
 
 
-def weedy(m, pts, seed=0, long=(.3, .9)): cover.moss(m, pts, WEED, seed, long, (.25, .5), .9); return m
+def weedy(m, pts, seed=0, long=(.3, .9)): 
+    """Weed hung from each point: narrow dark locks in twos and threes, never one broad card."""
+    g = np.random.default_rng(seed+77); P_ = [np.asarray(p, float)+arr(g.normal(0, .10), g.normal(0, .02), g.normal(0, .05)) for p in pts for _ in range(int(g.integers(2, 4)))]
+    for k, c in enumerate((.42, .62, .80)): cover.moss(m, P_[k::3], WEED, seed+k, (long[0]*.7, long[1]*.9), (.08, .20), c)
+    return m
 
 
 def crust(m, line, soft=.5, pale=(1.25, 1.2, 1.08), green=(.55, .66, .45), n=None):

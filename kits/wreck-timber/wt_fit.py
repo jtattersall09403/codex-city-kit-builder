@@ -107,6 +107,7 @@ def armrack(P, l=1.5, n=5, kind='blade'):
         for s in (-1, 1):
             plank(m, (s*l*.36, -.025, .7), (s*l*.36, -.025, 1.95), .13, .05, P.trim, seed=s+3, up=(0, 1, 0))
             for i in range(n): z = .85+i*1.0/max(1, n-1); craft.bent(m, [(s*l*.36, -.04, z), (s*l*.36, -.15, z-.01), (s*l*.36, -.19, z+.05)], .05, .045, P.trim, 'edge', up=(1, 0, 0), arris=.006)
+        for i in range(0, n, 2): z = .85+i*1.0/max(1, n-1)+.045; works.pole(m, (-l*.62, -.115, z), (l*.66, -.115, z), .022, P.trim, seed=i, taper=.95, sides=6); craft.member(m, (l*.64, -.115, z), (l*.64+.22, -.115, z), .045, .016, P.metal, 'bar', arris=.004, taper=.2)          # boat hooks and gaffs on every other pair
     return m
 
 

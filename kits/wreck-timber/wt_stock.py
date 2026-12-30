@@ -46,12 +46,12 @@ class Set:
     paint: tuple = (1.25, .52, .40)     # what is left of the paint between her wales
     glass: object = made(default_factory=lambda: G)          # G is lit from behind by a lamp, GD by the day: a room's own panes take GD
     skin: tuple = ((1., 1., 1.), (1., 1., 1.), (1.1, 1.02, .90), (.80, .78, .78), (.96, .82, .72))          # the many trees of her planking
-    lining: tuple = ((.96, .92, .88), (.96, .92, .88), (1.06, .98, .86), (.70, .64, .60), (.62, .56, .53), (.80, .82, .84), (.98, .58, .48))          # and of her lining, one in seven with old paint on it
+    lining: tuple = ((.74, .66, .58), (.74, .66, .58), (.86, .74, .60), (.54, .47, .42), (.46, .39, .35), (.62, .60, .58), (.80, .42, .33))          # and of her lining, one in seven with old paint on it
 
 
 FREE = Set()
 KIN = Set(hull=S, trim=S, deck=S, sail='blue', patch='canvas', figure='heron', tone=.95, pitch=.86, paint=(.60, 1.0, 1.30), skin=((1., 1., 1.), (1., 1., 1.), (1.06, 1., .90), (.84, .85, .86), (.92, .82, .70)),
-          lining=((1.04, .98, .88), (1.04, .98, .88), (.98, .94, .90), (.80, .82, .84), (.70, .72, .74), (.66, .60, .56), (.62, .78, .86)))
+          lining=((.84, .75, .63), (.84, .75, .63), (.78, .71, .63), (.62, .61, .60), (.54, .53, .52), (.52, .45, .40), (.46, .60, .66)))
 of = replace
 
 

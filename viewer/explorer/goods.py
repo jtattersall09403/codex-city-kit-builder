@@ -80,7 +80,7 @@ def lay(shop, space, things, stood, reserves, M0, wrong, where):
             if isinstance(b, int) and tops: tops = [sorted(tops, key=lambda t: t[1])[min(b, len(tops)-1)]]
             if not tops: s = row.get('size', [.5, .5, .5]); m = row.get('middle', [0, 0]); tops = [(rect(m[0]-s[0]*.42, m[1]-s[1]*.42, m[0]+s[0]*.42, m[1]+s[1]*.42), s[2], None)]
         elif on in reserves:
-            q = reserves[on]; p = q['position']; e = q.get('extent') or [.6, .4, .8]; c, s = math.cos(p[3] if len(p) > 3 else 0.), math.sin(p[3] if len(p) > 3 else 0.); M = M0@np.array([[c, -s, 0, p[0]], [s, c, 0, p[1]], [0, 0, 1, p[2]], [0, 0, 0, 1.]]); tops = [(rect(-e[0]*.45, -e[1]*.45, e[0]*.45, e[1]*.45), float(q.get('top', e[2])), None)]
+            q = reserves[on]; p = q['position']; e = q.get('extent') or [.6, .4, .8]; c, s = math.cos(p[3] if len(p) > 3 else 0.), math.sin(p[3] if len(p) > 3 else 0.); M = M0@np.array([[c, -s, 0, p[0]], [s, c, 0, p[1]], [0, 0, 1, p[2]], [0, 0, 0, 1.]]); tops = [(rect(-e[0]*.45, -e[1]*.45, e[0]*.45, e[1]*.45), float(q.get('top', e[2])), q.get('head'))]
         elif r.get('pose'):
             *p, a = r['pose']; c, s = math.cos(a), math.sin(a); M = M0@np.array([[c, -s, 0, p[0]], [s, c, 0, p[1]], [0, 0, 1, p[2]], [0, 0, 0, 1.]]); w = float(r.get('wide') or 1.)
             if 'hung' in put:                                                       # on pegs: each hangs by its middle, a hand's breadth off its neighbour
