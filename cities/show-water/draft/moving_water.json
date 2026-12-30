@@ -12091,13 +12091,13 @@
 "base": "FXWaterJetLight",
 "id": "Skyrim.esm:0466A9",
 "at": [
--844.9,
-467.6,
+-849.1,
+425.6,
 405.3
 ],
 "turn": 0.0,
 "lean": 0.0,
-"scale": 0.3,
+"scale": 0.6,
 "why": "the spout",
 "spot": "spring",
 "level": 354.9
@@ -12108,7 +12108,7 @@
 "id": "Skyrim.esm:0FD0DF",
 "at": [
 -840.0,
-446.6,
+387.45,
 354.9
 ],
 "turn": 0.0,
