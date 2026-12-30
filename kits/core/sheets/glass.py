@@ -119,6 +119,29 @@ def window(look=Window(), n=1024, metres=1.):
     return c.clip(0, 1), h.astype('f4'), shine.clip(0, 1).astype('f4'), metres, light.clip(0, 1)
 
 
+HOURS = dict(day=((150, 164, 158), (196, 206, 204), (88, 106, 84)), dusk=((92, 104, 118), (72, 92, 124), (22, 30, 36)))          # what stands low, the sky over it, and leaves before it
+
+
+def sky(hours=HOURS, n=1024, metres=2., seed=19):
+    """What is out of doors as a room sees it through a hole in its wall: one strip of the sheet for each hour, far trees in the mist at its foot and leaves near by. It is all light: a
+    room's lamps do not reach it. Strips from the sheet's top in the order of `hours`: strip k of n takes v from 1-(k+1)/n to 1-k/n."""
+    S = (n, n)
+    f = lambda i, lo, hi, q=1.: noise(seed*100+i, lo, hi, 1.1, stretch=q, shape=S)
+    y = (np.arange(n)/n*len(hours)) % 1          # 0 at a strip's head
+    y = y[:, None]
+    ridge = .60+.10*f(1, 2, 9)[:1]+.05*f(2, 8, 40)[:1]
+    far = ease(y+.03*f(3, 8, 60), ridge-.03, ridge+.05)*(.55+.12*f(4, 6, 50))
+    near = ease(f(5, 5, 30)+.75*f(6, 14, 70)+1.5*np.abs(y-.42)-2.0, 0, .5)*.35
+    c = np.zeros((*S, 3), 'f4')
+    for k, (low, high, leaf) in enumerate(hours.values()):
+        a, b = round(k*n/len(hours)), round((k+1)*n/len(hours))
+        q = mix(np.broadcast_to(lin(high), (b-a, n, 3)), lin(low), ease(y[a:b], .1, .9)*np.ones((b-a, n)))
+        q = mix(q, lin(leaf)*1.5, far[a:b])
+        c[a:b] = mix(q, lin(leaf)*(1+.3*f(7, 20, 90)[a:b, :, None]), near[a:b])
+    c = c.clip(0, 1)
+    return c*.12, np.zeros(S, 'f4'), np.full(S, .04, 'f4'), metres, c
+
+
 def four(looks, n=1024, metres=1.):
     """Four windows on one sheet, so a room or a street of mixed windows is one draw: (window(...)'s five, cells by name).
 
