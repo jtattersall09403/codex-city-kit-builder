@@ -116,7 +116,7 @@ def build():
     sc.put("CreelRaft", F.creel(P, 1.0, .32, 2, lie=True), t+[-1.1, -3.3, RAFT], .2, "an eel trap")
     sc.put("CreelRaft", None, c+[2.6, -4.7, RAFT], 1.)
     for i, (p, a) in enumerate(((t+[-1.9, -2.9, RAFT], 2.6), (c+[3.9, -2.4, RAFT], .9), (c+[-3.4, 4.0, RAFT], 3.6))):
-        sc.put("StoresRaft", L_.cluster(P, 21, 4) if i == 0 else None, p, a, "stores on a raft")
+        sc.dress(("Crate", "Baskets", "Jars", "Sacks")[i % 4], np.asarray(p, float)+spin(a) @ np.array([0, .4, 0]), a)
     sc.put("RollsRaft", L_.rolls(P, 4, 1.4, .10, 3), c+[3.4, 3.9, RAFT], .8, "hides rolled for painting")
     sc.put("BoatReed", A.boat(P, 4.6, 1.1, 4, age=.3), (-12.4, -5.6, 0), 1.9, "a boat of bundled reed")
     sc.stand([(177.2-200, -15.2, 1.4, 34), (174.2-200, -5.2, 1.3, 26), (182.8-200, -16.4, 1.3, 20), (170.-200, -13., 2., 20), (221.5-200, -26.5, 1.3, 26), (229.-200, -18.5, 1.4, 26), (217.-200, -25.5, .9, 12), (-10., -14.5, 1.2, 16)], 5, clear=((-24, -10, 1.7), (24, -22, 1.7)))

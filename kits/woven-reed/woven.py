@@ -645,6 +645,21 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
             tall = .155 if not any(math.floor(q*path.bays) == i and (sd < 0) == (s == 0) for q, sd in windows) else .155*.52          # under a window it stops at the sill
             f = (lambda u, t, u0=u0, u1=u1, s=s, tall=tall: Sf(u0+(u1-u0)*u, abs(s-.001-t*tall))-out(.5, abs(s-.05))*.01)
             cover.skin(m, f, P.fibre, "mat", lambda u, t, s=s: inn((u0+u1)/2, abs(s-.08)), wide=.6, high=.35, col=lambda u, t: P.age(age+.2)*(.36+.30*t+.08*((i+s) % 2)), seed=seed+i+9*s) if kind != "bone" and skin != "plank" else None
+    if kind == "reed" and skin not in ("plank", "hide") and np.mean(path.w) > 4.4:          # a great hall is ceiled with mats, bay by bay, tied up to rods
+        for i in range(path.bays):
+            u0, u1 = (i+.10)/path.bays, (i+.90)/path.bays
+            for j, (s0, s1) in enumerate(((.20, .345), (.355, .50), (.50, .645), (.655, .80))):
+                if any(math.floor(q*path.bays) == i and (sd < 0) == (j < 2) for q, sd in windows) and j in (0, 3):
+                    continue
+                if hole is not None and abs(hole-(i+.5)/path.bays) < .5/path.bays and j in (1, 2):
+                    continue
+                f = lambda u, t, u0=u0, u1=u1, s0=s0, s1=s1: Sf(u0+(u1-u0)*u, s0+(s1-s0)*t)-out(.5, s0+(s1-s0)*t)*(.012+.022*math.sin(math.pi*u)*math.sin(math.pi*t))
+                k_ = np.random.default_rng(seed+i*5+j).uniform(.60, .95)
+                cover.skin(m, f, P.fibre, "mat", lambda u, t, s0=s0, s1=s1: inn((u0+u1)/2, s0+(s1-s0)*t), wide=.6, high=.30, col=lambda u, t, k_=k_, i=i, s0=s0: P.age(age+.25)*k_*(.62+.38*math.sin(math.pi*min(1, max(0, u)))**.5)*(1-.30*(s0 > .3 and s0 < .6))*(.92+.10*math.sin(u*7+t*5+i)), seed=seed+i+11*j)
+            for s in (.195, .35, .50, .65, .805):
+                works.pole(m, Sf(u0-.03/path.bays, s)-out(.5, s)*.045, Sf(u1+.03/path.bays, s)-out(.5, s)*.045, .022, P.wood, seed=seed+int(s*40)+i, sides=6, caps=(False, False), col=.55)
+                for u in (u0+.2*(u1-u0), u0+.8*(u1-u0)):
+                    craft.bind(m, Sf(u, s)-out(.5, s)*.045, path.at(u)[1], .024, 3, P.fibre, .009)
     ground(m, P, path, floor, seed, age, wells)
     for e, (u, look) in enumerate(((0., 1), (1., -1))):
         if ends[e] in ("door", "wall", "lattice"):

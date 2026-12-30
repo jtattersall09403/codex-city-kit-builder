@@ -160,7 +160,7 @@
    "id": "sack-spot",
    "position": [
     0.0,
-    1.034,
+    0.939,
     0.0,
     0.0
    ],
@@ -426,13 +426,73 @@
    "scale": 1.0,
    "section": "leviathan-camp/HuntersHutRoom",
    "taken": true
+  },
+  {
+   "id": "show-woven-floating/f2d88766df18dc6a",
+   "mesh": "ARGWfDressBaskets02",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.82,
+    1.89,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/5d367d8e5aa80b4e",
+   "mesh": "ARGWfDressMats07",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.703,
+    0.605,
+    0.989
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/2d8c27cd95f61d8e",
+   "mesh": "ARGWfDressCoils10",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.608,
+    -0.34,
+    1.562
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/3d14ff4fc5b36b6d",
+   "mesh": "ARGWfDressRugs01",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.05,
+    -0.55,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "leviathan-camp/HuntersHutRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 24348,
-  "draws": 9,
-  "placed": 10,
+  "triangles": 22841,
+  "draws": 8,
+  "placed": 14,
   "models": 2,
-  "solids": 46
+  "solids": 40
  }
 }

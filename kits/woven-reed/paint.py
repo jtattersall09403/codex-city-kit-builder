@@ -172,7 +172,7 @@ def blade(P, l=3.4, w=.86, seed=0, worn=.2):
         s = slant*l*.3 if style < 2 else .3*w*(1 if i % 2 else -1)
         bands = [[(a-s, -w), (b-s, -w), (b+s, w), (a+s, w)]] if style != 1 else [[(a-s, -w), (b-s, -w), (b, 0), (a, 0)], [(a, .015), (b, .015), (b-s, w), (a-s, w)]]
         for j, q in enumerate(bands):
-            flat((shape & Polygon(q).buffer(0))-chips, P.skin.mat, .098, lambda p, i=i: (p[0]*.7+i*.13, P.skin.v("hide", .1+.8*(p[1]/w+.5))), np.asarray(C[(k0+i*2+j*3) % len(C)])*g.uniform(.80, 1.05))
+            flat((shape & Polygon(q).buffer(0))-chips, P.skin.mat, .098, lambda p, i=i: (p[0]*.7+i*.13, P.skin.v("bone", .04+.92*abs((p[1]/.30) % 2-1))), np.asarray(C[(k0+i*2+j*3) % len(C)])*g.uniform(.80, 1.05))
     for t in (.16, .52):                                    # what his feet and his line hold to
         craft.rope(m, [V(x(t), -half(t)*.99, .06), V(x(t), -half(t)*.5, .115+lift(x(t))), V(x(t), half(t)*.5, .115+lift(x(t))), V(x(t), half(t)*.99, .06)], .013, P.fibre, sides=5, col=.9)
     m.solid((0, 0, .05), (l*.9, w*.9, .10))

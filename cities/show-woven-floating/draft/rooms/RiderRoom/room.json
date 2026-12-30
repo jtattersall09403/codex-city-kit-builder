@@ -388,7 +388,82 @@
    "section": "book-bells/RiderRoom"
   },
   {
-   "id": "show-woven-floating/85288b7241537a48",
+   "id": "show-woven-floating/c900b477370519bb",
+   "mesh": "ARGWfDressJars33",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.162,
+    3.548,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/849c9e5b210640ce",
+   "mesh": "ARGWfDressSacks33",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.08,
+    3.104,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/da0d50ed612af543",
+   "mesh": "ARGWfDressBaskets09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.014,
+    -0.736,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/ad2f3c965a76402a",
+   "mesh": "ARGWfDressCrate09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.073,
+    0.283,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/6a3296d5a7ebe09e",
+   "mesh": "ARGWfDressCrate25",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.884,
+    -1.374,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "book-bells/RiderRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/a6def3d5138021f9",
    "mesh": "ARGWfFace0",
    "type": "STAT",
    "slot": null,
@@ -403,7 +478,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/c7cd133921ae01d5",
+   "id": "show-woven-floating/52dfe3b60b6f24d5",
    "mesh": "ARGWfFace1",
    "type": "STAT",
    "slot": null,
@@ -418,7 +493,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ba1c7cc5077edfbe",
+   "id": "show-woven-floating/d513ad232d7572ee",
    "mesh": "ARGWfFace2",
    "type": "STAT",
    "slot": null,
@@ -433,7 +508,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/cac38df7cb024e99",
+   "id": "show-woven-floating/6a3883794e1df925",
    "mesh": "ARGWfFace3",
    "type": "STAT",
    "slot": null,
@@ -448,7 +523,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/ce5a646911902823",
+   "id": "show-woven-floating/add578d06c97496a",
    "mesh": "ARGWfFace4",
    "type": "STAT",
    "slot": null,
@@ -463,7 +538,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/969038d57111420c",
+   "id": "show-woven-floating/d9d5ab26d454db16",
    "mesh": "ARGWfFace5",
    "type": "STAT",
    "slot": null,
@@ -479,10 +554,10 @@
   }
  ],
  "cost": {
-  "triangles": 70431,
-  "draws": 9,
-  "placed": 8,
+  "triangles": 65343,
+  "draws": 8,
+  "placed": 13,
   "models": 2,
-  "solids": 97
+  "solids": 77
  }
 }

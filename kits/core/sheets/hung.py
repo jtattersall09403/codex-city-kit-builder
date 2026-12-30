@@ -4,6 +4,7 @@
     hung.fish(m, 'MyHung', at, .42, yaw, which=0)                          # hung by its tail; a body with its fins, 80 triangles
     hung.split(m, 'MyHung', at, .42, yaw)                                  # opened flat, 24 triangles
     hung.bunch(m, 'MyHung', at, .5, seed, which=0)                         # herbs head down: bent cards through one another, 48 triangles
+    hung.sprig(m, 'MyHung', at, .5, seed, which=2)                         # the same leaves growing from the ground, for a garden
     hung.joint(m, 'MyHung', at, .5, seed)                                  # a smoked joint in its net, 112 triangles
 
 Cells are .25 m by .5 m, head down, the cord at the top. Modelled leaf by leaf a bunch reads as strips, and a fish toned by the vertex as a lozenge: the scales, the fins and
@@ -27,7 +28,7 @@ class Hung:
     silver: tuple = (146, 150, 146)
     back: tuple = (70, 78, 78)
     brown: tuple = (150, 112, 66)
-    flesh: tuple = (178, 98, 58)
+    flesh: tuple = (150, 94, 64)
     meat: tuple = (118, 58, 40)
     leaf: tuple = (92, 104, 58)
     dry: tuple = (142, 124, 76)
@@ -130,7 +131,7 @@ def _split(p, L):
     for t in np.linspace(.03, .95, 44):                       # the flesh parts in curved flakes along every bone
         for s in (-1, 1):
             w = W(t)*.90
-            c = f*g.uniform(.72, 1.25)
+            c = f*g.uniform(.66, 1.22)
             q = [(s*w*k, y0+(y1-y0)*(t+.055*k-.02*k*k)) for k in np.linspace(.05, 1, 8)]
             p.line(q, .011, c, 170, cut=False), p.line([(x, y+.013) for x, y in q], .004, f*.42, 60, cut=False)
     for t in np.linspace(.10, .72, 17):                       # ribs
@@ -288,6 +289,20 @@ def bunch(m, mat, at, l=.5, seed=0, which=0, col=1., cards=3):
         E, T = np.linspace(-1, 1, 3), np.linspace(0, 1, 4)
         G = np.array([[at+x*(e*.5*k*s*(1.15 if t > .3 else 1.))-Z*(t*2*k*s)+y*k*(b*t*t*2+.10*t*(1-e*e)) for e in E] for t in T])
         _card(m, mat, G, np.array([[(u0+(u1-u0)*((e if i % 2 else -e)+1)/2, v0+(v1-v0)*t) for e in E] for t in T]), np.array([[np.ones(3)*(.70+.34*t) for _ in E] for t in T])*g.uniform(.85, 1.1)*col)
+    return m
+
+
+def sprig(m, mat, at, l=.5, seed=0, which=2, col=1., cards=4):
+    """The same leaves growing: rooted at `at`, spread up and out, for a garden bed or a pot. 16 triangles a card."""
+    g, at = np.random.default_rng(abs(int(seed))+21), np.asarray(at, float)
+    u0, v0, u1, v1 = box(("leaf", "flower", "broad", "seed")[which % 4])
+    v0 = v0-(v0-v1)*.16                                       # without the cord it hangs by
+    for i in range(cards):
+        a = i*math.tau/cards+g.uniform(-.4, .4)
+        x, o, s = _spin(a+math.pi/2), _spin(a), l*g.uniform(.8, 1.15)
+        T = np.linspace(0, 1, 5)
+        G = np.array([[at+x*(e*s*.30*(.45+.75*t))+o*s*(.42*t+.30*t*t)+Z*s*(1.02*t-.42*t*t) for e in (-1, 1)] for t in T])
+        _card(m, mat, G, np.array([[(u, v0-(v0-v1)*t) for u in (u0, u1)] for t in T]), np.array([[np.ones(3)*(.45+.60*t)]*2 for t in T])*g.uniform(.8, 1.1)*col)
     return m
 
 

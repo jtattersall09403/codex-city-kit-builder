@@ -206,10 +206,10 @@
    "role": "store",
    "id": "store1-spot",
    "position": [
-    -2.57,
-    -0.904,
+    -2.521,
+    -1.032,
     0.0,
-    5.051
+    5.101
    ],
    "extent": [
     0.312,
@@ -286,10 +286,10 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    1.084,
-    1.806,
+    0.88,
+    1.646,
     0.0,
-    2.601
+    2.651
    ],
    "extent": [
     0.493,
@@ -685,13 +685,43 @@
    "scale": 1.0,
    "section": "tower-and-shell/BasketRoom",
    "taken": true
+  },
+  {
+   "id": "show-woven-floating/f228b42bd7c24faf",
+   "mesh": "ARGWfDressBaskets09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.015,
+    -0.176,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/57aaf6576d360e2a",
+   "mesh": "ARGWfDressBaskets33",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.467,
+    2.617,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/BasketRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 38295,
-  "draws": 9,
-  "placed": 16,
+  "triangles": 36019,
+  "draws": 8,
+  "placed": 18,
   "models": 2,
-  "solids": 64
+  "solids": 55
  }
 }

@@ -462,10 +462,10 @@
    "role": "store",
    "id": "store8-spot",
    "position": [
-    3.708,
-    -1.201,
+    1.722,
+    -3.496,
     0.0,
-    7.541
+    6.741
    ],
    "extent": [
     0.322,
@@ -822,13 +822,88 @@
    "scale": 1.0,
    "section": "lantern-inn/LanternRoom",
    "taken": true
+  },
+  {
+   "id": "show-woven-floating/6d1d97de01465a84",
+   "mesh": "ARGWfDressSacks27",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.359,
+    0.587,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/31078f1554efd7ec",
+   "mesh": "ARGWfDressSacks19",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.142,
+    -4.329,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/b38aacdd9896161f",
+   "mesh": "ARGWfDressJars27",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.38,
+    -0.433,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/d4679b50adde4583",
+   "mesh": "ARGWfDressJars33",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.939,
+    4.005,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/40d5749cdcf032ab",
+   "mesh": "ARGWfDressBaskets19",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.874,
+    -4.24,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/LanternRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 75079,
-  "draws": 10,
-  "placed": 14,
+  "triangles": 69584,
+  "draws": 9,
+  "placed": 19,
   "models": 2,
-  "solids": 162
+  "solids": 141
  }
 }

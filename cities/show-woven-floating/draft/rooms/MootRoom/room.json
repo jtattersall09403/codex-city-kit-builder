@@ -468,7 +468,37 @@
    "section": "reed-island/MootRoom"
   },
   {
-   "id": "show-woven-floating/5f7f484f62d9f6ab",
+   "id": "show-woven-floating/ddd8e099c82b5192",
+   "mesh": "ARGWfDressCrate09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.52,
+    4.3,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/e58954c30f0d9dea",
+   "mesh": "ARGWfDressBaskets27",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.52,
+    3.75,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/baf6e3363bd4ae3c",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -483,7 +513,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/998f0a9c6124f515",
+   "id": "show-woven-floating/88aa28d4a7ab43fd",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -498,7 +528,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/baf6e3363bd4ae3c",
+   "id": "show-woven-floating/f07d970cb7a4c79e",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -513,7 +543,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/88aa28d4a7ab43fd",
+   "id": "show-woven-floating/27d5fb91b8cc9fdd",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -528,7 +558,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f07d970cb7a4c79e",
+   "id": "show-woven-floating/f0fcce8d3e623ad2",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -543,7 +573,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/27d5fb91b8cc9fdd",
+   "id": "show-woven-floating/5d804a8df0627c78",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -558,7 +588,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f0fcce8d3e623ad2",
+   "id": "show-woven-floating/d84bbc09b05266bd",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -573,7 +603,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/5d804a8df0627c78",
+   "id": "show-woven-floating/b0dc415a308a842c",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -588,7 +618,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/d84bbc09b05266bd",
+   "id": "show-woven-floating/28c7e08eef0bf26c",
    "mesh": "ARGWfHungFish0",
    "type": "STAT",
    "slot": null,
@@ -603,7 +633,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/2e5880e3f6a260a8",
+   "id": "show-woven-floating/3ac2691b6ff214c1",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -618,7 +648,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/eb1324afe898ea1d",
+   "id": "show-woven-floating/6a08e0fb961e1a1d",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -633,7 +663,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/3ac2691b6ff214c1",
+   "id": "show-woven-floating/304de3c642f1e05d",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -648,7 +678,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/6a08e0fb961e1a1d",
+   "id": "show-woven-floating/c22d293b360edeab",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -663,7 +693,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/304de3c642f1e05d",
+   "id": "show-woven-floating/f6f44a219a409ba8",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -678,7 +708,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/c22d293b360edeab",
+   "id": "show-woven-floating/168ea1450208eb00",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -693,7 +723,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/f6f44a219a409ba8",
+   "id": "show-woven-floating/5740337dae797955",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -708,7 +738,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/168ea1450208eb00",
+   "id": "show-woven-floating/3d15108205303792",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -723,7 +753,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/5740337dae797955",
+   "id": "show-woven-floating/e5daf08094e3e529",
    "mesh": "ARGWfHungFish3",
    "type": "STAT",
    "slot": null,
@@ -738,7 +768,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/aecb1a7f97496324",
+   "id": "show-woven-floating/e550f6a284459b8c",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -753,7 +783,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/190556faaa67d299",
+   "id": "show-woven-floating/cd1680686107d8c7",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -768,7 +798,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/e550f6a284459b8c",
+   "id": "show-woven-floating/68dcdca260338b6b",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -783,7 +813,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/cd1680686107d8c7",
+   "id": "show-woven-floating/cb63ca9716c4eb16",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -798,7 +828,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/68dcdca260338b6b",
+   "id": "show-woven-floating/72e3b12a1cbd9750",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -813,7 +843,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/cb63ca9716c4eb16",
+   "id": "show-woven-floating/feaf10dbb9209f6e",
    "mesh": "ARGWfHungFish1",
    "type": "STAT",
    "slot": null,
@@ -828,7 +858,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/428137b9ab9d7013",
+   "id": "show-woven-floating/03ed07b9c509a599",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -843,7 +873,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/b5b2eca8b50b70d3",
+   "id": "show-woven-floating/0ca57443ce2afdc9",
    "mesh": "ARGWfHungHerb2",
    "type": "STAT",
    "slot": null,
@@ -858,7 +888,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/0aec0a102142be02",
+   "id": "show-woven-floating/b20ba44d091fd136",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -873,7 +903,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/59c7183b25f40684",
+   "id": "show-woven-floating/0e013eec88865047",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -888,7 +918,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/b20ba44d091fd136",
+   "id": "show-woven-floating/b237a424fc2fa161",
    "mesh": "ARGWfHungHerb3",
    "type": "STAT",
    "slot": null,
@@ -903,7 +933,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/016ff56b0f7c0ad5",
+   "id": "show-woven-floating/dc45c43a8d982453",
    "mesh": "ARGWfHungHerb1",
    "type": "STAT",
    "slot": null,
@@ -918,7 +948,7 @@
    "taken": true
   },
   {
-   "id": "show-woven-floating/07a9ae747a164b06",
+   "id": "show-woven-floating/4cf9b90d4914be84",
    "mesh": "ARGWfHungHerb0",
    "type": "STAT",
    "slot": null,
@@ -931,13 +961,118 @@
    "scale": 1.0,
    "section": "reed-island/MootRoom",
    "taken": true
+  },
+  {
+   "id": "show-woven-floating/776fb7e312327589",
+   "mesh": "ARGWfDressRugs01",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.55,
+    -3.3,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/e14a7ec4996fabf6",
+   "mesh": "ARGWfDressRugs35",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.45,
+    0.95,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/820de9225d92f0c8",
+   "mesh": "ARGWfDressRugs00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.1,
+    4.3,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/0226be5a626b9be1",
+   "mesh": "ARGWfDressRugs10",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.95,
+    -1.9,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/0f00c0086ff33bb0",
+   "mesh": "ARGWfDressMats09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.44,
+    -1.0,
+    1.35
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/36f2694b9aa29894",
+   "mesh": "ARGWfDressCoils27",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.44,
+    -2.6,
+    1.75
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/68f9301e049f4d39",
+   "mesh": "ARGWfDressNetting09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.44,
+    2.2,
+    1.9
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "reed-island/MootRoom",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 79002,
+  "triangles": 78993,
   "draws": 10,
-  "placed": 33,
+  "placed": 42,
   "models": 2,
-  "solids": 89
+  "solids": 64
  }
 }

@@ -206,7 +206,7 @@
    "id": "store5-spot",
    "position": [
     -2.05,
-    -0.759,
+    -0.834,
     0.0,
     -3.142
    ],
@@ -305,13 +305,118 @@
    "yaw": 1.5708,
    "scale": 1.0,
    "section": "lantern-inn/HullStore"
+  },
+  {
+   "id": "show-woven-floating/08bfc7b18095e778",
+   "mesh": "ARGWfDressCrate18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.95,
+    -1.92,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/88f9444cad5335d0",
+   "mesh": "ARGWfDressCrate18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.22,
+    -1.97,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/55a07058a4eb8a94",
+   "mesh": "ARGWfDressCrate00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.05,
+    2.02,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/88f1a84739b8e27f",
+   "mesh": "ARGWfDressSacks18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.2,
+    -1.97,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/e4993ce7c30e2713",
+   "mesh": "ARGWfDressCoils00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.75,
+    2.1,
+    1.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/91f8aa56ca3eab78",
+   "mesh": "ARGWfDressCoils18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.6,
+    -2.12,
+    1.62
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/f1842780cd988976",
+   "mesh": "ARGWfDressNetting00",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.75,
+    2.1,
+    1.85
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore",
+   "taken": false
   }
  ],
  "cost": {
-  "triangles": 38506,
+  "triangles": 34610,
   "draws": 9,
-  "placed": 2,
+  "placed": 9,
   "models": 2,
-  "solids": 102
+  "solids": 86
  }
 }

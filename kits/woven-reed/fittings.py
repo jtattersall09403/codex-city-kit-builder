@@ -412,6 +412,11 @@ def strings(P, n=7, l=1.4, wide=1.6, seed=0, what="shell"):
                 m.lathe(P.earth, p-Z*h, [(h*.52, 0), (h*.46, h*.22), (h*.36, h*.62), (h*.20, h*.95), (.004, h)], n=8, col=(1., .82, .70))
                 m.lathe(P.earth, p-Z*h, [(.004, h*.8), (h*.40, h*.1), (h*.52, 0)], n=8, col=.25)
                 z += .30
+            elif what == "bone" and (i+round(z*5)) % 3 == 0:      # a tooth, its root bound
+                k_ = g.uniform(.06, .11)
+                cover.bundle(m, [p, p-Z*k_*.35+spin(a)*.006, p-Z*k_*.75+spin(a)*.018, p-Z*k_*1.1+spin(a)*.036], [.012, .017, .011, .002], P.skin, tie=9, sides=6, row="bone", col=(1., .95, .84), rope=0, pinch=1.)
+                craft.bind(m, p-Z*.012, Z, .013, 2, P.fibre, .004)
+                z += .15
             elif what == "bone":
                 d = spin(a)*.10*g.uniform(.6, 1.2)
                 cover.bundle(m, [p-d, p, p+d+Z*.02], .014, P.skin, tie=1, sides=5, row="bone", col=(.95, .9, .8), rope=0, pinch=.9)
@@ -433,7 +438,12 @@ def mast(P, h=8.5, seed=0, cloth_row="ochre", stay=None):
     for i, x in enumerate((-1.35, 1.35)):
         craft.rope(m, craft.sag(V(0, 0, h-.3), V(x, .12, y+.05+.08*np.sign(x)), .1, 5), .014, P.fibre, sides=4)
         m.add(strings(P, 4, 1.8, .55, seed+i), (x*.80, .13, y-.10+.09*np.sign(x)))
-    for i, (x, w, l) in enumerate(((-.38, .46, 2.3), (.36, .50, 1.9))):
+    import lived as L_
+    for i, (x0, x1, dz) in enumerate(((-1.35, -.12, 1.15), (.12, 1.35, .95), (-.80, .85, .55))):          # old nets in swags, with their floats
+        L_.swag(m, P, V(x0, .15, y-.06+.09*np.sign(x0)), V(x1, .15, y-.06+.09*np.sign(x1)), dz, .55, seed+i)
+    for i, x in enumerate((-.95, -.45, .5, 1.0)):
+        k = m.add(strings(P, 1, 1.5+.35*(i % 2), .02, seed+11+i), (x, .10, y-.12))
+    for i, (x, w, l) in enumerate(((-.30, .34, 1.7), (.34, .30, 1.3))):
         q = [V(x-w/2, .16, y-.02), V(x+w/2, .16, y-.02), V(x+w/2+.05, .22, y-l), V(x-w/2+.02, .20, y-l)]
         m.add(wares.cloth([q[3], q[2], q[1], q[0]], P.cloth, cloth_row if i else "red", sag=.05, hem="raw", torn=.3, seed=seed+i))
     cover.bundle(m, [V(0, 0, h-.4), V(0, 0, h+.35)], .16, P.fibre, tie=.4, sides=7, seed=seed, col=P.age(.05), brush=(True, True), rope=.016)

@@ -1,5 +1,5 @@
 {
- "leave": "the weeping willows, and the haze, which is the hour's and not the kit's; plank slats on the right tower; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "leave": "the weeping willows, and the haze, which is the hour's and not the kit's; plank slats on the right tower; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
  "study_sha": "f3df14787266d69cef2c51821465d51d7267ed34bb12d156d7f279794d0405eb",
  "renders": [
   "book-bells-2.jpg",
@@ -7,13 +7,13 @@
   "book-bells-4.jpg"
  ],
  "renders_sha": [
-  "0fed36763146f4b92af02d46b86916ef4aa25d2c080d5aa0786ef1a595bfe5aa",
-  "6695f276fd790fffb78a8a3b6fc8efaee5a31b8549e84d42d75952150777e570",
-  "0e1ee747decc6a7a6eab21db3e76a545c085027c0493845ccc8d7f84c0d51faf"
+  "de9655f3c76bb0e5cfa6860d59035aad234abead329a67f605fae67e4b92e4b3",
+  "caa4554bb33ffd0cbe69eccf3379b25350a5c77f512848bb8b7d84a3c64c6a77",
+  "83d6a35afd2ac0f4f23a5f110afa896085e1aff8ebe3b4b0551b99e8cfd91a2e"
  ],
  "whole": {
-  "says": "Very near in composition, colour and number of parts. Short in the rafts (no ragged reed fringe, smooth rolls), the middle tower's torn flecked top, and plainer hide panels",
-  "score": 91
+  "says": "Very close in form and colour. Ours lacks stitched and pegged hide detail, reed fringe on the rafts, grime at the feet and the front reed boat; the middle tower's rim reads as loose strips",
+  "score": 90
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     5
    ],
    "render": 1,
-   "there": "A free-standing broadleaf tree at the left",
-   "says": "Not counted: a free-standing tree is the game's own",
+   "there": "A broad-leaved tree left of the cone house",
+   "says": "A free-standing tree, the game's own; not counted",
    "score": null
   },
   {
@@ -40,9 +40,9 @@
     3.4
    ],
    "render": 1,
-   "there": "The cone house's top: pointed painted shields, stick finial with a wound binding; the middle tower's edge",
-   "says": "As rich: shields, sticks and binding match; the tower edge at right is dark with loose ragged bits",
-   "score": 96
+   "there": "Cone house top: pointed painted shields, bound stick finial, edge of middle tower",
+   "says": "Equal in form and wear; the middle tower's edge is dark and ragged, the study's has a frame and stitched hide",
+   "score": 95
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Middle tower's flared top: stitched hide strips, frame ribs, finial rod",
-   "says": "Ours is poorer: the top lip is a torn, uneven row of flaps with small black flecks floating free of it; no clean capped rim, no outer bent brackets; panels are plain strips, few cut triangles or tooled motifs",
-   "score": 72
+   "there": "Flared top of the middle tower: separate hide strips, ribs, finial",
+   "says": "Study richer: stitched seams, a closed banded rim, bold geometry and outer bracket frames. Ours ends in loose flat strips standing above the rim, reading torn",
+   "score": 80
   },
   {
    "square": "A4",
@@ -68,8 +68,8 @@
     3.5
    ],
    "render": 1,
-   "there": "Far tower's cap, bound ring, struts, finial, stitched patched panels",
-   "says": "Nearly as rich: stitches and patches good; small dark flecks along the cap's left edge",
+   "there": "Top of the far tower: cap, pole ring, struts, finial, panels",
+   "says": "Near equal; ours has jagged cap edges and plainer panels with less stitching",
    "score": 93
   },
   {
@@ -82,8 +82,8 @@
     6.9
    ],
    "render": 1,
-   "there": "Cone's left foot on the reed raft with jars, a bench with a hide, pole hoops and diamond screen",
-   "says": "Shields and screen as rich; raft rolls are smooth and even with no ragged dry fringe, and the goods are thinner (no covered crates or basket trap)",
+   "there": "Left foot of cone house on reed raft with jars, a small stool with hide, rim rolls",
+   "says": "Study richer: stacked covered crates, basket trap, fringed raft rim; ours foot is sparser and the rim clean",
    "score": 87
   },
   {
@@ -96,9 +96,9 @@
     6.9
    ],
    "render": 1,
-   "there": "Cone body, shields, hoops, diamond screen, arched door, standing screen, lamp post, line of cloth strips",
-   "says": "Very close: same richness in shields, door and screens; the line carries flat cloth strips without bells, and no small boat lies under the screen",
-   "score": 93
+   "there": "Cone house with shields, hoops, diamond screen, reed-arch door, standing screen, lamp post, hanging strips",
+   "says": "Near equal; ours lacks the small reed boat and the bells on the left line, and its hanging strips are flat straps crossing the house",
+   "score": 92
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Tower waist, stitched hides, oval lattice window, thatched lean-to and post",
-   "says": "Close: window and lean-to as good; panels are broader and plainer, with no pegged pale patch and less worn mud at the foot; one flat grey panel under the window",
-   "score": 89
+   "there": "Middle tower waist with oval lattice window, panels, thatched lean-to",
+   "says": "Study richer: stitched seams, pegged pale hide patch, grime and wear at the foot; ours panels are smooth lumpy fills, the grey one a swirl blob",
+   "score": 82
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Far tower shaft, ladder, struts, bells, raft foot",
-   "says": "As rich: stitched patchwork, ladder and struts all there",
-   "score": 96
+   "there": "Far tower shaft, ladder, struts, bell line, raft foot",
+   "says": "Study a little richer in stitched, overlapped hide; ours flat panels with small dark polygons pasted on",
+   "score": 89
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     7.4
    ],
    "render": 1,
-   "there": "Lantern float with rope post, raft rim, jars",
-   "says": "Lantern float as rich; raft rim smoother with no dry fringe",
-   "score": 92
+   "there": "Lantern float on its raft, posts, raft rim with jars",
+   "says": "Lantern is a smooth orange gourd with little cage or binding, raft rims lack the ragged dry fringe; the rushes are plants",
+   "score": 90
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     7.4
    ],
    "render": 1,
-   "there": "Cone raft rim and the middle raft's rim with the reed boat's prow",
-   "says": "Raft rolls are clean, faceted and uniform: no ragged fringe at the waterline, little wear; small underside blocks show as teeth",
-   "score": 80
+   "there": "Raft rims, screen, reed bundle prow",
+   "says": "Study richer: a whole small reed boat and a dry fringe hanging over the water; ours rim is uniform clean rolls",
+   "score": 86
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     7.8
    ],
    "render": 1,
-   "there": "Middle raft rim, reed boat alongside, crates and jars, post with rope",
-   "says": "Boat and goods add form, but the rolls are smooth, evenly coloured and polygonal, with no dry fringe or weathering",
-   "score": 85
+   "there": "Middle raft rim of bound rolls, reed boat, mooring post with rope, goods on deck",
+   "says": "Ours has more goods; lacks the dry fringe and weathering, rolls are faceted and uniform",
+   "score": 90
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     7.4
    ],
    "render": 1,
-   "there": "Far raft rim, ladder foot, post and lantern float",
-   "says": "Present and sound; rim lacks the fringe and wear, with tooth-like blocks under it",
-   "score": 85
+   "there": "Back raft rim, ladder foot, lantern float",
+   "says": "Study's rims have ragged reed fringe and wet weathering; ours are clean; cattails are plants",
+   "score": 91
   }
  ],
- "whole_sha": "e4b6634564dd5fe9ae1fc8866c05aed4d7f77245cfe05153c553667809f8ae80"
+ "whole_sha": "d145fba431ceab9cc64235dbe51cacd60b3ccf6255834ddf3c6b4ff859909e94"
 }

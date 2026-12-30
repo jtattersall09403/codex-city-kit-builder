@@ -97,7 +97,9 @@ def build():
     for i, (x, y, a) in enumerate(((-5.6, -2.0, .3), (-6.0, -1.2, 1.2), (3.0, -6.2, 2.0), (6.3, -1.0, .6))):
         sc.put("JarsTied", jars(P) if i == 0 else None, (x, y, RAFT), a, "three jars roped together")
     for i, (p, a) in enumerate((((5.2, -3.4, RAFT), .6), ((-5.6, 2.6, RAFT), 1.2))):
-        sc.put("StoresRaft", L_.cluster(P, 14, 5) if i == 0 else None, p, a, "stores by the inn's door")
+        for j, k_ in enumerate((("Crate", "Baskets"), ("Sacks", "Jars"))[i]):
+            sc.dress(k_, np.array(p)+spin(a) @ np.array([1.0*j-.5, .3, 0]), a)
+    sc.dress("Crate", (2.2, -6.4, RAFT), 2.7), sc.dress("Baskets", (-1.9, -6.5, RAFT), 3.4), sc.dress("Sacks", (-.62, -12.2, .60), TAU/4), sc.dress("Crate", (.55, -16.9, .60), -TAU/4)
     sc.put("HideRack", L_.scraped(P, .95, 1.35, 3, (.80, .50, .26)), (-3.45, -4.95, RAFT), -.5, "a new hide for the lantern, stretched to dry")
     for i, (x, y) in enumerate(((3.9, -6.0), (-6.3, -2.6), (-1.55, -6.9))):
         sc.put("RopeCoil", coil(P) if i == 0 else None, (x, y, RAFT), i*1.1, "mooring line, coiled down")
@@ -380,8 +382,8 @@ def hull_store():
         works.pole(m, (-3.2+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), .028, P.wood, seed=i, sides=6, col=.5)
         if i % 2:
             craft.member(m, (-3.3+.2*i, y, z), (-2.75+.2*i, y, z), .17, .028, P.wood, "board1", col=.9)
-    m.add(L_.cluster(P, 4, 6), (-2.05, -1.52, 0), math.pi)
-    m.add(L_.cluster(P, 9, 5), (2.72, -1.62, 0), math.pi)
+    r.fill(5, 4, (-1.95, -1.52, 0), math.pi), r.fill(1, 5, (2.72, -1.62, 0), math.pi)
+    r.dress("Crate", (3.05, 2.02, 0), 0.), r.dress("Coils", (1.75, 2.10, 1.50), 0.), r.dress("Netting", (-1.75, 2.10, 1.85), 0.), r.dress("Coils", (-1.6, -2.12, 1.62), math.pi)
     path_ = W.Path([(-4.2, 0, 0), (4.2, 0, 0)], 5.2-.48, 2.75-.24, bays=5)
     S_, out_ = path_.skin("loaf")
     for i, (u, s_, w_, h_) in enumerate(((.20, .80, .085, .10), (.44, .86, .075, .08), (.30, .17, .09, .11), (.62, .24, .07, .09), (.72, .78, .08, .10))):          # sacking tarred over the leaks

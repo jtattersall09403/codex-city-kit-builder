@@ -5,11 +5,11 @@
   "tower-and-shell-7.jpg"
  ],
  "renders_sha": [
-  "620dbbe3d14a04921926932dbbbbdbdbcbed5babbe1eed9986c940bbe953d6d1"
+  "77ffb313084279a762e1202842fc663de3f8eb3882ce731254e9c5904c314024"
  ],
  "whole": {
-  "says": "layout full; floor plain, shell inlay band nearly empty, rim ties flat plates, pool wall bare, pale faceted goods",
-  "score": 74
+  "says": "Same room and close in wall, windows, pool and rim; study is much richer in inlay, shell and pearl work, wet worn floor and mossy pool wall; ours floor and pool are bare and the inlay reads as stuck-on chips.",
+  "score": 81
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.2
    ],
    "render": 1,
-   "there": "mat wall, lashed post, rail, window, lamp",
-   "says": "equal in weave, window and lamp; post a little smoother, wash brighter",
-   "score": 96
+   "there": "Lashed post, rail, oval window, hanging lamp, mat wall",
+   "says": "As well made; post slightly more uniform.",
+   "score": 95
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "mat wall, post, rails, hung scallops, rope coil, jar",
-   "says": "equal in fullness and form",
-   "score": 97
+   "there": "Mat wall, post, rails, window, lamp, hung shells, coil",
+   "says": "Equal wall and joinery; hung shells a little thinner.",
+   "score": 94
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "hung scallops, a rope cage of shells, mat wall",
-   "says": "full, but the cage reads as a jumble of flat cards and there are no knotted rope swag or fine net bags",
-   "score": 85
+   "there": "Net basket of shells on cords, strung shells, rails",
+   "says": "Study hangs large clear scallops and net bags from a knotted rope; ours a muddled frame of cones and balls with flat shell fans in a row.",
+   "score": 78
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     3.6
    ],
    "render": 1,
-   "there": "window with rim and lashings, rail, hung scallops",
-   "says": "window equal; no net bag over it, lashings are flat black-edged tabs",
+   "there": "Oval window, rail, post, a shell hanger at the edge",
+   "says": "Window equal; net bag of goods over it is missing; rim a little more faceted.",
    "score": 92
   },
   {
@@ -78,37 +78,37 @@
     7.4
    ],
    "render": 1,
-   "there": "table, basket of shells, mound with shell cards, inlaid band",
-   "says": "shelf left out; inlay is a few small chips against large iridescent shells; floor heap is a smooth brown blob with flat fans",
-   "score": 60
+   "there": "Trestle table, basket of shells, brown mound with shell fans on the floor",
+   "says": "Study has a dense heap of open shells under a worn plank table and iridescent inlay; ours floor heap reads as a brown clay lump with a few fans, inlay as blank chips, flat new table.",
+   "score": 62
   },
   {
    "square": "B2",
    "shows": "inlaid band, table end, cot with bedroll, reed floor, rim bundle, rope ladder head",
    "ours": [
     2.6,
-    3.4,
+    2.6,
     5.4,
-    7.0
+    6.6
    ],
    "render": 1,
-   "there": "table, cot, floor, rim bundle, ladder head",
-   "says": "floor one plain striped sheet with no mats, planks or wet; inlay nearly absent; rim ties are flat angular collars, no rope",
-   "score": 70
+   "there": "Table end, cot with roll and cloth, plank floor, rim, ladder head, chip band",
+   "says": "Study has woven reed mats, wet stains, inlaid shell band and rope-lashed rim; ours one even striped floor, pale chips for inlay, flat angular lashings.",
+   "score": 72
   },
   {
    "square": "B3",
    "shows": "cot with hide, basket, inlaid band, net bags, plank floor, lashed rim",
    "ours": [
     4.6,
-    3.4,
+    2.6,
     7.3,
-    7.0
+    6.6
    ],
    "render": 1,
-   "there": "cot with woven cloth, floor, rim, ladder",
-   "says": "same plain floor and collar plates; band without inlay, no basket or hung net bags",
-   "score": 68
+   "there": "Cot with patterned cloth, plank floor, rim, chip band",
+   "says": "Study has worn varied boards and mats, net bags, baskets and hanging growth below; ours smooth uniform floor, no baskets or bags here.",
+   "score": 70
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "table with pale lumps, basket of shells, band",
-   "says": "study's inlaid band and hung strings far richer; our goods are white faceted blobs, one basket only",
-   "score": 55
+   "there": "Table with pale stand-in goods, basket of balls, chip band",
+   "says": "Table stand-ins not counted, but study's inlay is iridescent with pearl strings on pegs and several baskets and bowls below; ours plain chips on a rail, no strings, one basket.",
+   "score": 66
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "floor, rim bundle, shell mound, sticks",
-   "says": "study has layered mats over planks with wet stain and twisted rope ties; ours uniform stripes, flat collar plates, stray sticks",
-   "score": 58
+   "there": "Plank floor, lashed rim, straw, mound",
+   "says": "Study floor has layered reed mats, planks and wet stain; ours a flat striped sheet. Rim lashings are flat angular plates, not rope.",
+   "score": 70
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "rim, posts, rope ladder, dark pool wall",
-   "says": "posts and ladder good; wall black and bare, no hanging growth; pale flat chips float; water not counted",
+   "there": "Rim, posts, rope ladder with wood rungs",
+   "says": "Ladder and posts well made; wall is near black with no moss or growth, lashings flat plates. Water not counted.",
    "score": 76
   },
   {
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "rim, posts, hung baskets of shells",
-   "says": "baskets well filled; no moss or growth on the wall, collars flat, floating chips are flat polygons",
-   "score": 78
+   "there": "Rim, posts, four hung tubs of shells",
+   "says": "Study has trailing growth and mossy wall with net bags on a line; ours bare dark wall, hard faceted tubs.",
+   "score": 72
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "mooring posts, rim, floor, shell mound",
-   "says": "floor is one uniform ridged sheet against mats, warped planks and wet; rope lashing is a flat plate",
-   "score": 60
+   "there": "Mooring posts, rim, striped floor, mat",
+   "says": "Study floor is wet, mixed boards and reed with a basket; ours one even striped sheet, no wet or wear; flat rim lashing.",
+   "score": 70
   }
  ],
- "whole_sha": "76268bd20a6560211c568404e3ea7b3015c4ec5b8ad8cab12c7e2f9cd5a7f149"
+ "whole_sha": "83b0bf5d1b8300282d6b9d809cb1cd46a5c367788768e9c7f9cf4eed353b8b7f"
 }

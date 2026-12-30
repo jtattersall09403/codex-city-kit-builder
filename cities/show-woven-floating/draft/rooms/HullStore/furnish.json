@@ -1,4 +1,4 @@
-{"room": "HullStore", "kind": "store", "whose": "the pilot's widow", "about": "spare hides hang here, and something is hidden behind a painted panel", "narrow": [], "table": "7f5db1dcb1d9",
+{"room": "HullStore", "kind": "store", "whose": "the pilot's widow", "about": "spare hides hang here, and something is hidden behind a painted panel", "fixed": {"ARGWfDressCrate18": "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)", "ARGWfDressCrate00": "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)", "ARGWfDressSacks18": "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)", "ARGWfDressCoils00": "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)", "ARGWfDressCoils18": "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)", "ARGWfDressNetting00": "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)"}, "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "stock1", "role": "goods", "put": {"on": "shelf1"}, "goods": "stores", "owner": "the pilot's widow", "amount": "full", "items": ["_ResourcePack.esl:000118", "Skyrim.esm:0B9BD4", "_ResourcePack.esl:00011A", "King of the Murkmire.esp:005C43", "Skyrim.esm:106E1A", "King of the Murkmire.esp:0A3261", "King of the Murkmire.esp:005C40"], "why": "crocks of oil, dried fish and bread"},
   {"id": "stock2", "role": "goods", "put": {"on": "shelf2"}, "goods": "stores", "owner": "the pilot's widow", "amount": "full", "items": ["Skyrim.esm:0F2013", "Skyrim.esm:0B9BD2", "Skyrim.esm:04C3C6", "Skyrim.esm:063B45"], "why": "bottles with no mark, a good bowl and a small red stone"},
@@ -6,7 +6,7 @@
   {"id": "store2", "piece": "wide barrel stand", "role": "store", "put": {"fills": "store2-spot"}, "why": "lamp oil", "pose": [2.55, 0.927, -0.008, 3.1416], "form": "ArgoniaOwn.esp:0F70A7"},
   {"id": "store3", "piece": "tied sack", "role": "store", "put": {"fills": "store3-spot"}, "why": "rice", "pose": [-2.9, -0.836, -0.008, 6.2828], "form": "ware:TiedSack"},
   {"id": "store4", "piece": "stack of jars", "role": "store", "put": {"fills": "store4-spot"}, "why": "empty jars", "pose": [3.0, 0.028, -0.008, 6.2828], "form": "ArgoniaOwn.esp:0F70CF"},
-  {"id": "store5", "piece": "deep basket", "role": "store", "put": {"fills": "store5-spot"}, "why": "dried fish", "pose": [-2.05, -0.759, -0.006, 6.2828], "form": "ware:DeepBasket"},
+  {"id": "store5", "piece": "deep basket", "role": "store", "put": {"fills": "store5-spot"}, "why": "dried fish", "pose": [-2.05, -0.834, -0.006, 6.2828], "form": "ware:DeepBasket"},
   {"id": "store6", "piece": "crate", "role": "store", "put": {"fills": "store6-spot"}, "why": "not hers, and she does not ask", "pose": [1.95, -0.447, 0.0, 6.2828], "form": "ware:OpenCrate"}
  ],
  "left_free": [{"id": "way", "at": "zone:A", "why": "casks are rolled down the middle"}]}

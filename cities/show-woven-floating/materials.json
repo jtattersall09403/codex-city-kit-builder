@@ -77,6 +77,10 @@
   "kits/woven-reed/woven.py": {
    "reed wall": "the two corners between a round-headed door and its square frame, and the depth of the doorway: pieces cut to an arch, which a straight panel cannot fill",
    "woven mat": "a mat cut round to a floor's edge, one worn through by feet, and the dusk seen in a window; mat_over lays four straight sides"
+  },
+  "kits/woven-reed/dress.py": {
+   "woven mat": "the cloth tied down over a jar's mouth and the sides of three sacks: coarse stuff drawn round a body, which no flat mat can follow",
+   "thatch": "the heap of cut reed inside one basket, a disc two hands wide"
   }
  }
 }

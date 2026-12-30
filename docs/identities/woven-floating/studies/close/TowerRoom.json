@@ -5,11 +5,11 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "d4872b7b1c07766662474c160241f7de6f91b11a156e99bd061f5e0c44c97733"
+  "f13b45d8f18ffc231eeefc16eea794d70e4d983eabc74fc8a9943b234260f5e1"
  ],
  "whole": {
-  "says": "Close in light, material and craft: window, mat, bench and shelf hold up. Short in the left side of the frame (second window and painted screen not shown), flat drawings on the hung sheets, smooth plain rolls and a smeared near post",
-  "score": 90
+  "says": "Very near in light, wall, mat and window. The painted screen and the left window are all but gone from view, rolls are plain tubes, sheets and post lashings plainer",
+  "score": 91
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Lashed post, wall, shelf rope and shelf end with the candle; no window and no screen rail in this part of our picture",
-   "says": "Much poorer as drawn: ours shows no second window and no screen rail here (not in the frame), only post, ropes and reed wall, and the near post is streaked. Needs a render that shows the left wall",
-   "score": 55
+   "there": "Lashed post edge, shelf ropes and candle end; no window and no screen rail in view",
+   "says": "Study far richer: a reed-bound barred window with lashings and the screen's top rail with ties; ours shows neither in this view (the eye may cut them off)",
+   "score": 35
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Rope-hung slat shelf with a candle and a white lumpy roll, cane rail",
-   "says": "Books and pots are the game's own. Wall, ropes and rail as good; the white roll is a smooth, untextured lump that reads as unfinished, and the shelf is thin slats",
-   "score": 88
+   "there": "Rope-hung shelf with candle and a white scroll shape, cane rail, reed wall",
+   "says": "Shelf and wall as well made; books and pots are the game's own; ours has no bundle of herbs and no lashed post at the shelf's right",
+   "score": 92
   },
   {
    "square": "A3",
@@ -50,8 +50,8 @@
     3.1
    ],
    "render": 1,
-   "there": "Oval lattice window in a bound reed frame",
-   "says": "As rich: frame, ties, bars and depth all there",
+   "there": "Oval lattice window in bound reed frame",
+   "says": "Neither richer: frame, lashings, lattice and depth are as well made",
    "score": 100
   },
   {
@@ -64,9 +64,9 @@
     3.5
    ],
    "render": 1,
-   "there": "Line with pegs and four sheets showing small triangles, a fish and a boat",
-   "says": "Poorer sheets: flat clip-art shapes and rows of identical triangles, clean cut edges; the study has torn, stained, aged sheets with a painted one",
-   "score": 82
+   "there": "Line with pegs and four drawn sheets, post",
+   "says": "Line and pegs equal; sheets are flat smooth card with clean polygon motifs, the study's are stained, torn-edged and hand painted; the post lashing is out of sight",
+   "score": 88
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Only a sliver of the painted screen, then the lashed post with a pegged block",
-   "says": "Screen nearly out of frame; the post close to the camera has a smeared, stretched texture and no rope lashing at the block",
-   "score": 75
+   "there": "A sliver of the painted screen, a post with a brown hooked loop, reed wall",
+   "says": "Study far richer: the whole painted screen and a rope-lashed post with pegged block; ours is out of frame, the loop on the post reads as a stuck-on hook and the post texture is smeared",
+   "score": 45
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Woven-topped bench with bolsters and a fringed woven blanket, reed wall",
-   "says": "As rich or richer in the bed and blanket; the wall lacks the sewn patch and has coarser poles",
-   "score": 96
+   "there": "Bench with woven top, rolled mat and striped blanket, reed wall",
+   "says": "Bench richer in ours; the wall lacks the sewn sacking patch and the dirt at its foot",
+   "score": 94
   },
   {
    "square": "B3",
@@ -106,22 +106,22 @@
     7.6
    ],
    "render": 1,
-   "there": "Cross-legged plank table with cups, a jar and a flat book; a lidded basket",
-   "says": "Table is sound but lighter than the scribe's desk; the book is a plain flat slab and there is no lit lamp or other working detail at it",
-   "score": 90
+   "there": "Trestle table with plank top, cups, pot, book",
+   "says": "Table as well joined as the study's desk; the loose things are stand-ins",
+   "score": 96
   },
   {
    "square": "B4",
    "shows": "Reed wall with a lashed post and cane rails",
    "ours": [
-    6.8,
-    3.3,
-    9.6,
-    6.6
+    6.2,
+    2.4,
+    9.2,
+    6.2
    ],
    "render": 1,
-   "there": "Reed wall with a cane rail and the table's end",
-   "says": "Wall a little poorer: thick even poles, no lashed post with rope in this part",
+   "there": "Reed wall, cane rails, post with a rope ring",
+   "says": "Wall equal; the post has a loose ring where the study has a wrapped rope lashing and pegged block",
    "score": 90
   },
   {
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "Screen edge, lashed post, bench end with bolsters and legs",
-   "says": "Bench as good; the screen is mostly out of frame and the post texture near the camera is smeared",
-   "score": 85
+   "there": "Edge of the screen, bench end with legs, rolled mat, straw",
+   "says": "Bench end as rich; screen mostly out of frame",
+   "score": 92
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Bench with blanket, patterned mat, closed bound hatch lid",
-   "says": "As rich: mat weave, blanket and bound lid",
-   "score": 98
+   "there": "Bench front with blanket, mat, closed bound hatch",
+   "says": "Richer in form and textile; hatch rim well made",
+   "score": 100
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Patterned mat, hatch lid rim, lidded basket, small coloured chips",
-   "says": "Mat as rich; the chips read as flat polygons dropped on the floor rather than paint",
-   "score": 94
+   "there": "Diamond mat, hatch rim, lidded basket, bits on the floor",
+   "says": "Mat equal; the paint spots are flat hard-edged polygons like confetti",
+   "score": 93
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "Lidded basket, two tied rolls, loose flat sticks, mat and wall foot",
-   "says": "Basket as good; the rolls are smooth faceted cylinders with a plain shiny brown and the loose sticks are flat strips",
-   "score": 86
+   "there": "Lidded woven basket, two bound rolls, straw on the cane floor",
+   "says": "Basket equal; the rolls are smooth featureless brown tubes, read as plastic pipe; pots, brushes and rag are the game's own",
+   "score": 82
   }
  ],
- "whole_sha": "6b13b4fc809fdd4ee3b9db41451e33a2ca2c9669ee6185bc4299578eb33f96f1"
+ "whole_sha": "043c911407bf080e6817b23e2495a34e89374cb73b9fa9b2ca277eb7c6a0e077"
 }

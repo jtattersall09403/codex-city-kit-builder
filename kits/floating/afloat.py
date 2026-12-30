@@ -343,18 +343,33 @@ def plank(P, l=3.4, w=.62, z0=RAFT, z1=RAFT, seed=0):
     return m
 
 
-def bed(P, l=4.8, w=2.0, seed=0, age=.3):
-    """A floating garden: a frame of bound reed full of lake mud. The plants are rows (rows())."""
+def bed(P, l=4.8, w=2.0, seed=0, age=.3, greens=False):
+    """A floating garden: a frame of bound reed full of lake mud, in ridges. The plants are rows (rows()); greens: broad-leaved ones of its own, in three rows."""
     m, r = Mesh(), .22
     c = [V(-l/2, -w/2, .08), V(l/2, -w/2, .08), V(l/2, w/2, .08), V(-l/2, w/2, .08)]
     for i in range(4):
         a, b = c[i], c[(i+1) % 4]
         d = unit(b-a)*(.42 if i % 2 == 0 else .16)
-        cover.bundle(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.8, sides=7, seed=seed+i, col=P.age(age), rope=.018, brush=(True, True))
-    n, k = max(4, round(l/.45)), max(3, round(w/.40))
+        cover.bundle(m, [a-d+Z*(.0 if i % 2 else .10), (a+b)/2+Z*(.0 if i % 2 else .10), b+d+Z*(.0 if i % 2 else .10)], r, P.fibre, tie=.60, sides=9, seed=seed+i, col=P.age(age), rope=.018, brush=(True, True), pinch=.90)
+        for e, s_ in ((a-d, -1), (b+d, 1)):                     # its cut end: the ends of the reed, in rings
+            e = e+Z*(.0 if i % 2 else .10)+unit(b-a)*s_*r*.38
+            y_ = np.cross(Z, unit(b-a))
+            craft.rope(m, [e+(y_*math.cos(t)+Z*math.sin(t))*r*.86*t/(3*TAU) for t in np.linspace(.8, 3*TAU, 15)], .012, P.fibre, "bark", sides=3, col=.5, tail=False)
+    n, k = max(6, round(l/.40)), max(10, round(w/.14))
     g = np.random.default_rng(seed)
     G = np.array([[V(-l/2+.05+(l-.1)*i/n, -w/2+.05+(w-.1)*j/k, .17+.05*math.cos(j/k*TAU*2.5)+g.uniform(-.015, .015)) for i in range(n+1)] for j in range(k+1)])
-    m.grid(P.earth, G, G[..., :2]/1.6, np.broadcast_to(np.array((.30, .27, .24))[None, None]*np.array([.75+.35*math.cos(j/k*TAU*2.5) for j in range(k+1)])[:, None, None], (k+1, n+1, 3)), True)
+    m.grid(P.mud or P.earth, G, G[..., :2]/1.6, np.broadcast_to(np.array((.46, .42, .38) if P.mud else (.30, .27, .24))[None, None]*np.array([.75+.35*math.cos(j/k*TAU*2.5) for j in range(k+1)])[:, None, None], (k+1, n+1, 3)), True)
+    if P.straw:                                             # cut reed let rot between the ridges
+        from sheets import strewn
+        strewn.lay(m, P.straw, [(g.uniform(-l*.42, l*.42), g.uniform(-w*.36, w*.36), .19) for _ in range(round(l*3))], .55, .022, seed, kinds=("wisp", "scatter"), col=(.50, .46, .38))
+    if greens and P.hung:
+        from sheets import hung
+        for y_ in (-.4, 0., .4):
+            for x_ in np.arange(-l/2+.45, l/2-.35, .40):
+                if g.random() < .08:
+                    continue
+                q = V(x_+g.uniform(-.06, .06), y_*w*.80+g.uniform(-.04, .04), .20)
+                hung.sprig(m, P.hung, q, g.uniform(.34, .56), int(g.integers(999)), 2 if g.random() < .75 else 0, cards=3, col=np.array((.62, 1.0, .46) if g.random() < .8 else (.95, .95, .6))*g.uniform(.8, 1.1))
     low = [p-Z*.22 for p in c]
     m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]*2))) for p in low[::-1]], .2)
     m.solid((0, 0, .05), (l+.4, w+.4, .40))

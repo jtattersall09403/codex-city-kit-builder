@@ -88,7 +88,7 @@ def build():
     sc.put("RoofMat", F.shade(P, 3.2, 2.6, 2.5, 5), (-16.8, -.4, .56), .15, "mats on poles: a room in the sedge with no walls of its own")
     sc.put("BedRush", F.berth(P, 1.9, .9, .24, 4)[0], (-17.3, .1, .56), .2, "a low bed of cut rushes")
     sc.put("SedgeTable", F.low_table(P, 1.4, .66, .36, 6)[0], (-15.6, -1.0, .56), .5, "a low table for cutting and tying")
-    sc.put("StoresSedge", L_.cluster(P, 12, 5), (-15.2, .75, .56), 2.6, "what the mat-makers eat and drink from")
+    sc.dress("Baskets", (-15.6, .5, .56), 2.6), sc.dress("Jars", (-14.6, 1.0, .56), 2.6)
     loom = mesh.Mesh()                                      # a mat half made, pegged out on the ground where its makers sit
     W.torn_mat(loom, P, (0, 0), 0., 1.7, 1.0, .02, 4, 1.05)
     for i in range(26):
@@ -331,6 +331,11 @@ def tower_hall():
     for i, (q, n_) in enumerate(((.12, 6), (.50, 5))):       # sacks and baskets against the mud under the stair
         r.stores(P, q, 3.45, 21+i*4, n_)
     m.add(L_.rolls(P, 5, 1.5, .11, 6, "mat"), W.spin(.30)*2.75, .30-TAU/4)
+    for q, d, a_ in ((1.0, 1.9, .3), (4.1, 1.7, 1.4)):
+        r.dress("Rugs", W.spin(q)*d, a_)
+    for i, k in enumerate(("Coils", "Netting", "Mats")):
+        a_ = a1+(.95, 2.0, 2.75)[i]
+        r.dress(k, under(a_, z1-.45, 1.0), a_-TAU/4)
     r.litter(P, 260, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.6*math.sqrt(g.uniform(.08, 1))), 6, .5)
     for i, q in enumerate((1.62, 2.38, 3.14)):
         r.add(F.bench(P, 1.7, .46, .40, 4+i, .9), W.spin(q)*1.72, q-TAU/4, id=f"bench{i+1}")
@@ -338,7 +343,7 @@ def tower_hall():
         r.add(F.low_table(P, 1.4, .62, .42, 5+i), W.spin(q)*(3.18, 3.35)[i], q-TAU/4, id=f"board{i+1}")
     r.goods("bread", dict(on="board1"), "for sale", ITEMS["dry"]+ITEMS["bowls"][:2], "rice cakes, dried fish and crocks of marsh beer", "full")
     r.goods("tools", dict(on="board2"), "tools", ITEMS["cord"], "resin, a tusk to split reed with and a cup", "full")
-    for i, (n, q, why) in enumerate((("tied sack", 2.72, "seed rice of the first family"), ("wicker basket", 2.95, "seed rice of the second"), ("deep basket", 3.19, "seed rice of the third"), ("tied sack", 3.43, "seed rice of the fourth"), ("murk jar", 1.45, "water from before the flood"), ("tall jar", -2.60, "marsh beer"), ("lidded basket", 2.42, "blankets"), ("rope coil", -1.08, "the boats' lines, for the rings outside"))):
+    for i, (n, q, why) in enumerate((("tied sack", 2.72, "seed rice of the first family"), ("wicker basket", 2.95, "seed rice of the second"), ("deep basket", 3.19, "seed rice of the third"), ("tied sack", 3.43, "seed rice of the fourth"), ("murk jar", 1.45, "water from before the flood"), ("tall jar", -2.75, "marsh beer"), ("lidded basket", 2.42, "blankets"), ("rope coil", -1.08, "the boats' lines, for the rings outside"))):
         r.stand(f"store{i+1}", n, q, why, 3.95, keep=[(0, 0, 1.2)], inner=2.1)
     for i, (a, z) in enumerate(((2.6, 2.35), (4.6, 4.9), (.4, 6.6))):
         r.lamp(F.lamp(P, "rope", .5, i), W.spin(a)*(T.radius(z+.4)-1.25)+Z*(z+.3), i*1., f"lamp{i+1}")
@@ -429,6 +434,7 @@ def shell_room():
     for i, (a, z) in enumerate(((1.18, 2.7),)):
         m.add(F.catch(P, .30+.1*(i % 2), 3+i), T.at(a, T.height(z), -.42), a)
     r.stores(P, 3.62, 2.62, 2, 3)
+    r.dress("Netting", *L_.wall(T, 1.72, 2.25, .16)), r.dress("Coils", *L_.wall(T, 3.05, 1.72, .16)), r.dress("Baskets", *L_.wall(T, 1.02, .02, .10))
     m.add(L_.rope_ladder(P, 2.0), W.spin(2.02)*(w-.10)+Z*.06, 2.02-TAU/4)
     for i, (a_, k_) in enumerate(((2.86, 'shell'), (.55, 'shell'))):          # waste and wet shell in baskets under the benches
         m.add(wares.basket(k_, P.fibre, P.goods, r=.24, h=.24, ears=False, seed=i), W.spin(a_)*(R-.46), i*2., tint=.45)

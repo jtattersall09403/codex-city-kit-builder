@@ -62,10 +62,14 @@
 {"id": "show-woven-floating/2a1398d97cc62528", "key": "ARGWfLampPost", "section": "reed-island", "pos": [1204.0, -273.0, 43.4], "turn": -2.2, "scale": 1.0, "what": "a gourd lamp on a post"}
 {"id": "show-woven-floating/b6ea0d7254ab5cfd", "key": "ARGWfLeafMat", "section": "reed-island", "pos": [-28.6, -275.5, 43.4], "turn": -0.28, "scale": 1.0, "what": "a door of mat in a pole frame"}
 {"id": "show-woven-floating/ae8c272496a7077b", "key": "ARGWfLeafMat", "section": "reed-island", "pos": [1252.5, -565.0, 43.4], "turn": 1.162389, "scale": 1.0, "what": "a door of mat in a pole frame"}
-{"id": "show-woven-floating/c08b4df757634858", "key": "ARGWfStores0", "section": "reed-island", "pos": [-128.6, -358.2, 43.4], "turn": -0.28, "scale": 1.0, "what": "jars, baskets and sacks by a wall"}
-{"id": "show-woven-floating/5f5e942aeaae636d", "key": "ARGWfStores1", "section": "reed-island", "pos": [1287.8, -664.2, 43.4], "turn": 1.162389, "scale": 1.0, "what": "jars, baskets and sacks by a wall"}
-{"id": "show-woven-floating/4e04af2688d633a7", "key": "ARGWfStores0", "section": "reed-island", "pos": [483.0, 413.0, 43.4], "turn": -0.6, "scale": 1.0, "what": "jars, baskets and sacks by a wall"}
-{"id": "show-woven-floating/4a40f3be502c9d57", "key": "ARGWfStores1", "section": "reed-island", "pos": [1148.0, 574.0, 43.4], "turn": -2.0, "scale": 1.0, "what": "jars, baskets and sacks by a wall"}
+{"id": "show-woven-floating/e9d89c5c1ae27111", "key": "ARGWfDressBaskets", "section": "reed-island", "pos": [-164.7, -346.7, 43.4], "turn": -0.28, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/6e80eb2338f41933", "key": "ARGWfDressJars", "section": "reed-island", "pos": [-97.4, -327.3, 43.4], "turn": -0.28, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/8ccd70e1fe45250d", "key": "ARGWfDressJars", "section": "reed-island", "pos": [1294.5, -626.9, 43.4], "turn": 1.162389, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/2cb94b537d394d41", "key": "ARGWfDressSacks", "section": "reed-island", "pos": [1322.3, -691.1, 43.4], "turn": 1.162389, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/8d2f3c7d7b13b500", "key": "ARGWfDressSacks", "section": "reed-island", "pos": [445.1, 412.5, 43.4], "turn": -0.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/ad926cb3c0e8b253", "key": "ARGWfDressCrate", "section": "reed-island", "pos": [502.9, 452.1, 43.4], "turn": -0.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/ae0c38798cda09f4", "key": "ARGWfDressCrate", "section": "reed-island", "pos": [1142.0, 536.6, 43.4], "turn": -2.0, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/57e23ffa69c3cd8d", "key": "ARGWfDressBaskets", "section": "reed-island", "pos": [1112.9, 600.3, 43.4], "turn": -2.0, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/20b7c9c3d50f05d1", "key": "ARGWfLilies0", "section": "reed-island", "pos": [-504.0, -1344.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/17e93580b25e0397", "key": "ARGWfLilies1", "section": "reed-island", "pos": [-252.0, -1288.0, 0.0], "turn": -1.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/426c8f1b70508026", "key": "ARGWfLilies0", "section": "reed-island", "pos": [-728.0, -1302.0, 0.0], "turn": -2.6, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
@@ -325,9 +329,9 @@
 {"id": "show-woven-floating/c9c446ad225b9d7f", "key": "ARGWfBookCrate", "section": "book-bells", "pos": [13573.0, 770.0, 32.2], "turn": -2.2, "scale": 1.0, "what": "salvaged books in a crate, a hide tied over them"}
 {"id": "show-woven-floating/74e94eba82a1db69", "key": "ARGWfCreelRaft", "section": "book-bells", "pos": [13398.0, -476.0, 32.2], "turn": -0.2, "scale": 1.0, "what": "an eel trap"}
 {"id": "show-woven-floating/91188648351a1299", "key": "ARGWfCreelRaft", "section": "book-bells", "pos": [14077.0, 357.0, 32.2], "turn": -1.0, "scale": 1.0, "what": "an eel trap"}
-{"id": "show-woven-floating/1f57f9d888ebfd3c", "key": "ARGWfStoresRaft", "section": "book-bells", "pos": [13342.0, -448.0, 32.2], "turn": -2.6, "scale": 1.0, "what": "stores on a raft"}
-{"id": "show-woven-floating/0ee9c628aff6a78d", "key": "ARGWfStoresRaft", "section": "book-bells", "pos": [14168.0, 518.0, 32.2], "turn": -0.9, "scale": 1.0, "what": "stores on a raft"}
-{"id": "show-woven-floating/7318a19b8ac1c5c5", "key": "ARGWfStoresRaft", "section": "book-bells", "pos": [13657.0, 966.0, 32.2], "turn": 2.683185, "scale": 1.0, "what": "stores on a raft"}
+{"id": "show-woven-floating/41a646326cc8ae73", "key": "ARGWfDressCrate", "section": "book-bells", "pos": [13327.6, -472.0, 32.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/528758421a6ccc7b", "key": "ARGWfDressBaskets", "section": "book-bells", "pos": [14146.1, 535.4, 32.2], "turn": -0.9, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/6c514848c47de028", "key": "ARGWfDressJars", "section": "book-bells", "pos": [13669.4, 940.9, 32.2], "turn": 2.683185, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/ffd52058f98725dc", "key": "ARGWfRollsRaft", "section": "book-bells", "pos": [14133.0, 959.0, 32.2], "turn": -0.8, "scale": 1.0, "what": "hides rolled for painting"}
 {"id": "show-woven-floating/21dad7e6a2b8b802", "key": "ARGWfBoatReed", "section": "book-bells", "pos": [13132.0, -392.0, 0.0], "turn": -1.9, "scale": 1.0, "what": "a boat of bundled reed"}
 {"id": "show-woven-floating/1f06398ee2dd1b46", "key": "ARGWfLilies0", "section": "book-bells", "pos": [12642.0, -812.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
@@ -343,7 +347,8 @@
 {"id": "show-woven-floating/d7460cbe761a2502", "key": "ARGWfRibCage", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the beast's ribs, standing outside its house"}
 {"id": "show-woven-floating/1091be2b96d0756b", "key": "ARGWfCampMud", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "trodden mud"}
 {"id": "show-woven-floating/c09595fe3c061ede", "key": "ARGWfCampWaste", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "straw on the wet, bones, stones and stakes"}
-{"id": "show-woven-floating/7cc2debb331be6b3", "key": "ARGWfStoresCamp", "section": "leviathan-camp", "pos": [-405.0, 13689.9, 41.3], "turn": 1.037088, "scale": 1.0, "what": "pots and baskets by the door"}
+{"id": "show-woven-floating/51ba15420788ceab", "key": "ARGWfDressBaskets", "section": "leviathan-camp", "pos": [-407.2, 13721.1, 48.3], "turn": 1.037088, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/b6f62ea628f3d5b2", "key": "ARGWfDressJars", "section": "leviathan-camp", "pos": [-370.5, 13645.2, 48.3], "turn": 0.837088, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/18ddebcc1b997ee3", "key": "ARGWfSmallHide", "section": "leviathan-camp", "pos": [-453.5, 13799.4, 39.2], "turn": 0.737088, "scale": 1.0, "what": "a hide laced in a frame to dry"}
 {"id": "show-woven-floating/034732190a8d191a", "key": "ARGWfCreelCamp", "section": "leviathan-camp", "pos": [-549.6, 13783.3, 45.4], "turn": -0.0, "scale": 1.0, "what": "an eel trap"}
 {"id": "show-woven-floating/c819af7228364cce", "key": "ARGWfBeastTail", "section": "leviathan-camp", "pos": [0.0, 14154.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "the ribs and the back that nobody has roofed"}
@@ -574,8 +579,14 @@
 {"id": "show-woven-floating/e5ec1eb5870a1f49", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [27580.0, -84.0, 32.2], "turn": -1.2, "scale": 1.0, "what": "three jars roped together"}
 {"id": "show-woven-floating/ea758679f5b490bc", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [28210.0, -434.0, 32.2], "turn": -2.0, "scale": 1.0, "what": "three jars roped together"}
 {"id": "show-woven-floating/4b76f0d03384e69f", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [28441.0, -70.0, 32.2], "turn": -0.6, "scale": 1.0, "what": "three jars roped together"}
-{"id": "show-woven-floating/dc67744ad0944e60", "key": "ARGWfStoresRaftLI", "section": "lantern-inn", "pos": [28364.0, -238.0, 32.2], "turn": -0.6, "scale": 1.0, "what": "stores by the inn's door"}
-{"id": "show-woven-floating/e7ce010314672696", "key": "ARGWfStoresRaftLI", "section": "lantern-inn", "pos": [27608.0, 182.0, 32.2], "turn": -1.2, "scale": 1.0, "what": "stores by the inn's door"}
+{"id": "show-woven-floating/785ba9de830e9ab3", "key": "ARGWfDressCrate", "section": "lantern-inn", "pos": [28323.3, -240.4, 32.2], "turn": -0.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/3c2081f85638f618", "key": "ARGWfDressBaskets", "section": "lantern-inn", "pos": [28381.0, -200.9, 32.2], "turn": -0.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/950c6b5b80264add", "key": "ARGWfDressSacks", "section": "lantern-inn", "pos": [27575.7, 157.0, 32.2], "turn": -1.2, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/f173d5917f4f5789", "key": "ARGWfDressJars", "section": "lantern-inn", "pos": [27601.1, 222.2, 32.2], "turn": -1.2, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/08752e527034c935", "key": "ARGWfDressCrate", "section": "lantern-inn", "pos": [28154.0, -448.0, 32.2], "turn": -2.7, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/080e4a4dd2c053fc", "key": "ARGWfDressBaskets", "section": "lantern-inn", "pos": [27867.0, -455.0, 32.2], "turn": 2.883185, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/047e3d7bf2f3e21e", "key": "ARGWfDressSacks", "section": "lantern-inn", "pos": [27956.6, -854.0, 42.0], "turn": -1.570796, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/9db2aafda8bdc96a", "key": "ARGWfDressCrate", "section": "lantern-inn", "pos": [28038.5, -1183.0, 42.0], "turn": 1.570796, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/5c37768c38353fbf", "key": "ARGWfHideRack", "section": "lantern-inn", "pos": [27758.5, -346.5, 32.2], "turn": 0.5, "scale": 1.0, "what": "a new hide for the lantern, stretched to dry"}
 {"id": "show-woven-floating/b5f14d711b5101f0", "key": "ARGWfRopeCoil", "section": "lantern-inn", "pos": [28273.0, -420.0, 32.2], "turn": -0.0, "scale": 1.0, "what": "mooring line, coiled down"}
 {"id": "show-woven-floating/51ff276b286da997", "key": "ARGWfRopeCoil", "section": "lantern-inn", "pos": [27559.0, -182.0, 32.2], "turn": -1.1, "scale": 1.0, "what": "mooring line, coiled down"}
@@ -654,7 +665,8 @@
 {"id": "show-woven-floating/409f01e17e3eb232", "key": "ARGWfRoofMat", "section": "tower-and-shell", "pos": [12824.0, 13972.0, 39.2], "turn": -0.15, "scale": 1.0, "what": "mats on poles: a room in the sedge with no walls of its own"}
 {"id": "show-woven-floating/d34e7c50bf377eac", "key": "ARGWfBedRush", "section": "tower-and-shell", "pos": [12789.0, 14007.0, 39.2], "turn": -0.2, "scale": 1.0, "what": "a low bed of cut rushes"}
 {"id": "show-woven-floating/04045b08c6e3d2ba", "key": "ARGWfSedgeTable", "section": "tower-and-shell", "pos": [12908.0, 13930.0, 39.2], "turn": -0.5, "scale": 1.0, "what": "a low table for cutting and tying"}
-{"id": "show-woven-floating/cbe25a0fdd725b40", "key": "ARGWfStoresSedge", "section": "tower-and-shell", "pos": [12936.0, 14052.5, 39.2], "turn": -2.6, "scale": 1.0, "what": "what the mat-makers eat and drink from"}
+{"id": "show-woven-floating/42656da9dd673079", "key": "ARGWfDressBaskets", "section": "tower-and-shell", "pos": [12908.0, 14035.0, 39.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
+{"id": "show-woven-floating/1aee37870a6d9e6a", "key": "ARGWfDressJars", "section": "tower-and-shell", "pos": [12978.0, 14070.0, 39.2], "turn": -2.6, "scale": 1.0, "what": "a thing of the house, too heavy or too fast to take"}
 {"id": "show-woven-floating/5d1ca4c33052c08d", "key": "ARGWfMatOnGround", "section": "tower-and-shell", "pos": [12859.0, 13947.5, 39.2], "turn": -0.15, "scale": 1.0, "what": "a mat half woven, its warp still loose"}
 {"id": "show-woven-floating/9372b408fcdb581a", "key": "ARGWfSedgeRail", "section": "tower-and-shell", "pos": [12771.5, 14073.5, 39.2], "turn": -0.15, "scale": 1.0, "what": "their tools on a rail"}
 {"id": "show-woven-floating/e3795c4b7d268522", "key": "ARGWfSedgeCreel", "section": "tower-and-shell", "pos": [12740.0, 13895.0, 39.2], "turn": -0.0, "scale": 1.0, "what": "a creel of marsh birds"}

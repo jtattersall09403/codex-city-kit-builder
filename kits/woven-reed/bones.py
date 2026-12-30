@@ -28,7 +28,11 @@ def rib(m, P, foot, top, bow=.5, r=.15, seed=0, broken=1., n=13):
             a_ = k_*TAU/5+g_.uniform(-.3, .3)
             e_ = V(math.cos(a_), math.sin(a_), 0)*R[-1]*.55
             cover.bundle(m, [L[-1]-d_*.12+e_, L[-1]+d_*g_.uniform(.08, .20)+e_*.8, L[-1]+d_*g_.uniform(.24, .55)+e_*.4], [R[-1]*.60, R[-1]*.38, .004], P.skin, tie=9, sides=5, row="bone", col=BONE*g_.uniform(.6, .95), rope=0, pinch=1.)
-    cover.bundle(m, L, R, P.skin, tie=.9, sides=7, seed=seed, row="bone", col=BONE*np.random.default_rng(seed).uniform(.82, 1.), rope=0, pinch=.98)
+    for q in (.42, .60, .78):                                # lashed to what stands behind it, wherever there is that much of it
+        i = int(q/broken*(n-1)) if q < broken*.95 else 0
+        if i:
+            craft.bind(m, L[i], L[i+1]-L[i-1] if i+1 < n else L[i]-L[i-1], R[i]*1.02, 5, P.fibre, .019, sides=10, col=.8)
+    cover.bundle(m, L, R, P.skin, tie=.45, sides=12, seed=seed, row="bone", col=BONE*np.random.default_rng(seed).uniform(.82, 1.), rope=0, pinch=.98)
     return L
 
 

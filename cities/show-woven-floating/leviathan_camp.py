@@ -139,7 +139,7 @@ def build():
     # trodden in about the door: small bones, a stretched hide, spears of cane, pots
     near = b+[LINE[0][0], LINE[0][1], 0]
     p = near+spin(look) @ np.array([-.4, 3.1, 0])
-    sc.put("StoresCamp", L_.cluster(P, 8, 5), p*[1, 1, 0]+[*(spin(look) @ np.array([.2, 1.7, 0]))[:2], g_(sc, *p[:2])], look+TAU/4, "pots and baskets by the door")
+    sc.dress("Baskets", p*[1, 1, 0]+[*(spin(look) @ np.array([.0, 1.3, 0]))[:2], g_(sc, *p[:2])+.10], look+TAU/4), sc.dress("Jars", p*[1, 1, 0]+[*(spin(look) @ np.array([.1, 2.5, 0]))[:2], g_(sc, *p[:2])+.10], look+TAU/4+.2)
     sc.put("SmallHide", L_.scraped(P, 1.15, 1.6, 2, (.62, .44, .30)), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.03], look+TAU/4+.3, "a hide laced in a frame to dry")
     p = near+spin(look) @ np.array([.9, 2.6, 0])
     sc.put("CreelCamp", F.creel(P, 1.0, .34, 4), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.02], 0., "an eel trap")
@@ -437,8 +437,15 @@ def rib_hall():
     m.add(L_.scraped(P, .85, 1.2, 5), *(lambda q: (q[0], q[1]))(at(.555, 1, .30)))
     m.add(L_.rolls(P, 4, 1.2, .10, 8), *at(.955, -1, .52))
     r.smoke("hearth-smoke", path.at(.55)[0]+Z*.9)
-    m.add(L_.cluster(P, 3, 4), *at(.115, 1, .42))
-    m.add(L_.cluster(P, 7, 4), *at(.90, 1, .40))
+    r.fill(4, 4, *at(.115, 1, .42)), r.fill(3, 4, *at(.955, 1, .46))
+    for k, u, s in (("Baskets", .36, 1), ("Sacks", .62, 1), ("Baskets", .80, -1)):          # what the band owns stands wherever a rib leaves a corner
+        q_, a_ = at(u, s, .06)
+        r.dress(k, q_, a_)
+    for k, u, s, z in (("Mats", .36, 1, 1.75), ("Netting", .12, -1, 2.0), ("Coils", .355, -1, 1.80), ("Mats", .80, -1, 1.70)):
+        r.dress(k, on(u, s, z), math.atan2(*(path.at(u)[2]*s)[1::-1])-TAU/4)
+    for u, a_ in ((.47, .2), (.64, -.15), (.20, .1)):          # mats one over another down the middle, their ends worn loose
+        p, f, l, w, h = path.at(u)
+        r.dress("Rugs", p*[1, 1, 0]+l*(.2 if u > .5 else -.2), math.atan2(f[1], f[0])+a_)
     r.litter(P, 330, lambda g: (lambda u, k: tuple((path.at(u)[0]+path.at(u)[2]*path.at(u)[3]*k)[:2]))(g.uniform(.03, .97), g.uniform(-.9, .9)), 6, .38)
     for u, o in ((.355, .55), (.795, .62)):
         p, f, l, w, h = path.at(u)
@@ -501,6 +508,8 @@ def hut_room():
     r.smoke("pot-smoke", (0, .25, .42))
     r.stores(P, 1.98, 1.66, 2, 4)
     m.add(L_.rolls(P, 3, .8, .065, 7), spin(2.72) @ np.array([1.50, 0, 0])*[1, 1, 0]+[0, 0, .02], 2.72-TAU/4)          # rolled hides kept under a bed
+    r.dress("Mats", *L_.wall(T, 2.80, 1.02, .16)), r.dress("Coils", *L_.wall(T, 3.35, 1.62, .16))
+    r.dress("Rugs", (.05, -.55, 0), .25)
     r.litter(P, 170, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 1.95*math.sqrt(g.uniform(.05, 1))), 6, .42)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["meat"], "a joint, a knife and a claw they are carving", "few")
     r.by_wall("sack", "tied sack", TAU/4, "salt for the hides", skip=.7)

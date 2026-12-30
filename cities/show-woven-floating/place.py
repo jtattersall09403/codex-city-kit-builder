@@ -125,6 +125,13 @@ class Scene:
             n = f"Lilies{i % 2}"
             self.put(n, afloat.pads(P, 2.3, 24, seed+i) if n not in self.models else None, (x, y, 0), a, "lily leaves and duckweed on still water")
 
+    def dress(self, what, at, yaw=0.):
+        """One of the heavy things of a house (kits/woven-reed/dress.py), out of doors."""
+        from dress import DRESS
+        from stock import THREE
+        k = "Dress"+what
+        self.put(k, DRESS[what](THREE) if k not in self.models else None, at, yaw, "a thing of the house, too heavy or too fast to take")
+
     def put(self, name, m=None, at=(0, 0, 0), yaw=0., what=None, big=False, sig="STAT"):
         if m is not None:
             self.models[name] = m
@@ -183,9 +190,30 @@ class Room:
             self.fires.append(dict(f, id=f"{id}-{i+1}" if len(F) > 1 else id, at=r3(p), light=light, fixture="built in", **({} if light else dict(why=why or "five lights reach the spot already"))))
 
     def stores(self, P, a, r, seed=0, n=4, z=0., **k):
-        """A cluster of stores at the wall that is met along the angle a, its middle r out from the room's."""
-        import lived
-        self.mesh.add(lived.cluster(P, seed, n, **k), (r*math.cos(a), r*math.sin(a), z), a-math.pi/2)
+        """Stores at the wall that is met along the angle a, their middle r out from the room's."""
+        if z:
+            import lived
+            self.mesh.add(lived.cluster(P, seed, n, **k), (r*math.cos(a), r*math.sin(a), z), a-math.pi/2)
+        else:
+            self.fill(seed, n, (r*math.cos(a), r*math.sin(a), 0), a-math.pi/2)
+
+    def fill(self, seed, n, at, turn):
+        """Jars in rope, a netted crate, baskets, sacks along a wall: one, or two side by side when n is 5 or more. at: their middle; +y turned by `turn` is the wall."""
+        import dress
+        kinds, wide = list(dress.FLOOR), n >= 5
+        for i in range(1+wide):
+            x = 0. if not wide else (-.50, .52)[i]
+            self.dress(kinds[(seed+i*(1+seed % 3)) % 4], np.asarray(at, float)+spin(turn) @ np.array([x, .40-.05*wide, 0]), turn)
+
+    def dress(self, what, at, turn=0.):
+        """One of the heavy or fixed things of a house (kits/woven-reed/dress.py), as a model of its own: its back looks along +y turned by `turn`."""
+        import dress
+        import things
+        at = np.asarray(at, float)
+        things.hang(self.mesh, "Dress"+what, at, turn)
+        if what in dress.FLOOR:
+            w, d, h = dress.FLOOR[what]
+            self.mesh.solid(at+spin(turn) @ np.array([0, -d/2, h/2]), (w, d*.92, h), turn)
 
     def litter(self, *a):
         """Loose reed underfoot (lived.litter), strewn when the room is whole, so that none lies under what stands there."""
@@ -292,8 +320,12 @@ def take_down(sc):
     """What hangs to be taken (things.TAKEN) stands as models of its own where the meshes remember its hook."""
     import things
     from stock import AGA, THREE
+    from dress import DRESS
     def model(k):
-        if k not in sc.models:
+        if k.startswith("Dress"):
+            if k not in sc.models:
+                sc.models[k], sc.what[k], sc.sig[k] = DRESS[k[5:]](THREE), "a thing of the house, too heavy or too fast to take", "STAT"
+        elif k not in sc.models:
             sc.models[k], sc.what[k], sc.sig[k] = things.TAKEN[k](AGA if k.startswith("Face") else THREE), "taken from where it hangs", "STAT"
     H = {k: things.hooks(m) for k, m in list(sc.models.items())}
     for k, p, a in list(sc.refs):
@@ -303,6 +335,13 @@ def take_down(sc):
     for r in sc.rooms:
         r.hung = things.hooks(r.mesh)
         for i, (key, at, a) in enumerate(r.hung):
+            if key.startswith("Dress"):                        # a turned thing has its turn in the model too, by steps of ten degrees
+                n = round(math.degrees(a)/10) % 36
+                k = f"{key}{n:02d}"
+                if k not in sc.models:
+                    sc.models[k], sc.what[k], sc.sig[k] = mesh.Mesh().add(DRESS[key[5:]](THREE), (0, 0, 0), math.radians(n*10)), "a thing of the house, too heavy or too fast to take", "STAT"
+                r.hung[i] = (k, at, 0.)
+                continue
             model(key)
             if key.startswith("Face"):                         # it hangs in one place alone, so its turn is in the model: the explorer turns a room's refs the other way
                 sc.models[key], r.hung[i] = mesh.Mesh().add(sc.models[key], (0, 0, 0), a), (key, at, 0.)
@@ -345,7 +384,9 @@ def made(id):
     for r in sc.rooms:
         shade.place({r.id: r.mesh}, [(r.id, np.zeros(3), 0., 1., "")], low=.42, skip=skip, reach=1.6, store=MAPS/f"{r.id}.shade.pkl")
     for k, m in sc.models.items():
-        if not k.startswith(("Hung", "Face")):
+        if k.startswith("Dress") and k[-1].isdigit():
+            wear(m, LIVED_IN, indoors=True)
+        elif not k.startswith(("Hung", "Face")):
             wear(m, OUT_OF_DOORS)
     for r in sc.rooms:
         wear(r.mesh, LIVED_IN, indoors=True, fires=[(*q["at"], 1.5) for q in r.fires if q["kind"] in ("cook", "hearth")])
@@ -366,7 +407,7 @@ def record(sc, r):
     sid = lambda *q: "show-woven-floating/"+hashlib.sha1(" ".join(map(str, q)).encode()).hexdigest()[:16]
     refs = [dict(id=sid(r.id, "shell"), mesh=key, type="STAT", slot=None, position=[0., 0., 0.], yaw=0., scale=1., section=f"{sc.id}/{r.id}")]
     refs += [dict(id=sid(r.id, q["slot"]), mesh=PRE+q["leaf"], type="DOOR", slot=q["slot"], position=r3(q["at"]), yaw=round(-math.remainder(q["looks"]+math.pi/2, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}") for q in r.doors]
-    refs += [dict(id=sid(r.id, k, i), mesh=PRE+k, type="STAT", slot=None, position=r3(p), yaw=round(-math.remainder(a, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}", taken=True) for i, (k, p, a) in enumerate(getattr(r, "hung", ()))]
+    refs += [dict(id=sid(r.id, k, i), mesh=PRE+k, type="STAT", slot=None, position=r3(p), yaw=round(-math.remainder(a, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}", taken=not k.startswith("Dress")) for i, (k, p, a) in enumerate(getattr(r, "hung", ()))]
     lo, hi = r.mesh.bounds()
     zones = r.zones or [dict(zone="A", lo=[-r.half[0], -r.half[1], 0.], hi=[r.half[0], r.half[1], r.high], floor=round(3.4*r.half[0]*r.half[1], 1), headroom=min(r.high, 3.))]
     room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="places in metres; turns in radians, counter-clockwise seen from above, a turned thing looks along its own +y; the yaw of `refs` alone is the game's, clockwise", ambient=dict(up=[.085, .076, .064], down=[.065, .058, .050], sides=[.078, .069, .058]),
@@ -377,7 +418,7 @@ def record(sc, r):
     check.write_solids(f/"solids.json", boxed(r.mesh))
     np.save(f/"shell.npy", np.concatenate([q[0] for rows in r.mesh.parts.values() for q in rows]).astype("f4"))
     old = f/"furnish.json"
-    old.write_text(json.dumps(dict(room=r.id, kind=r.kind, whose=r.whose, about=r.about, things=r.things, left_free=r.left, **({"fixed": {PRE+k: f"taken where it hangs: the item woven-reed:{ITEM[k]} of kits/woven-reed/items.json" for k, *_ in r.hung} } if getattr(r, "hung", None) else {})), indent=1)+"\n")
+    old.write_text(json.dumps(dict(room=r.id, kind=r.kind, whose=r.whose, about=r.about, things=r.things, left_free=r.left, **({"fixed": {PRE+k: (f"taken where it hangs: the item woven-reed:{ITEM[k]} of kits/woven-reed/items.json" if k in ITEM else "part of the house: too heavy, or made fast (kits/woven-reed/dress.py)") for k, *_ in r.hung} } if getattr(r, "hung", None) else {})), indent=1)+"\n")
     return f
 
 

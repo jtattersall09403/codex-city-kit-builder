@@ -98,8 +98,10 @@ def build():
     link(sc, "BridgeEast", cook, co[:2], home, ho[:2], 23)
     for i, (x, y, a, k) in enumerate(((-15.6, -4.2, 1.42, 0), (-13.0, 7.4, .95, 1), (-18.4, 1.6, 1.36, 0), (24.6, 2.4, .5, 1), (-1.6, -18.4, .12, 0), (-11.4, -16.6, .42, 1))):
         l = (5.0, 3.8)[k]
-        sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed")
+        sc.put(("BedLong", "BedShort")[k], A.bed(P, l, 2.0, 2+k, greens=k == 1) if i in (0, 1) else None, (x, y, 0), a, "a garden afloat: lake mud in a frame of reed")
         for r in A.rows(l, 2.0, (x, y, 0), a, f"rice{i}", i, gap=.42, kind="rice", high=.72, z=.16):
+            if k == 1:
+                break
             sc.plants.append(dict(id=r["id"], kind="rice" if k == 0 or i == 1 else "fern", at=r["at"], tall=max(.5, r["high"]) if k == 0 or i == 1 else .5, turn=r["turn"]))
     # ---- boats and their stakes
     for i, (x, y, a) in enumerate(((-3.4, -13.0, .18), (1.9, -12.9, -.22), (10.6, -11.2, .95))):
@@ -130,7 +132,7 @@ def build():
             q = np.array([cx, cy])+g.normal(size=2)*(rx, ry)*.55
             sc.plants.append(dict(id=f"near{j}-{i}", kind="reed", at=[*map(float, q), max(float(shore(*q)), -.9)], tall=round(float(g.uniform(1.9, 2.9)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
     for i, (p, a) in enumerate(((spin(ha) @ np.array([-1.7, -6.5, 0])+hall, ha), (hd+spin(look) @ np.array([.1, 1.5, 0]), look+TAU/4), (np.array([6.9, 5.9, DECK]), .6), (co+[3.4, -2.2, DECK], 2.0))):
-        sc.put(f"Stores{i % 2}", L_.cluster(P, 11+i, 5) if i < 2 else None, p*[1, 1, 0]+[0, 0, DECK], a, "jars, baskets and sacks by a wall")
+        sc.dress(("Baskets", "Jars", "Sacks", "Crate")[i], p*[1, 1, 0]+[0, 0, DECK]+spin(a) @ np.array([-.45, .3, 0]), a), sc.dress(("Jars", "Sacks", "Crate", "Baskets")[i], p*[1, 1, 0]+[0, 0, DECK]+spin(a) @ np.array([.55, .3, 0]), a)
     # the near water: reed up to the eye, lilies, and the marsh's own trees far out
     sc.stand([(-15.5, -25.5, 1.5, 34), (-3.0, -26.5, 1.3, 26), (1.8, -23.0, .9, 12), (-22., -21., 2.4, 26), (-14., 27.5, 1.5, 26), (-2., 27.8, 1.2, 18), (33., 14., 1.6, 26), (32., 2.2, 1.2, 16), (13.5, -17.5, 1.6, 20), (-11.5, 13.5, 1.4, 18)], 5, clear=((-9, -24, 1.5), (-8, 26, 1.5), (36, 8, 1.8)))
     sc.drift([(-7.2, -19.2, .3), (-3.6, -18.4, 1.9), (-10.4, -18.6, 2.6), (-5.0, -21.6, 1.7), (-13.5, 18.6, .9), (-3.2, 21.0, 2.4), (28.6, 5.4, .4), (30.4, 11.4, 2.), (10.6, -16.2, 1.2), (-16.6, 1.0, 1.4)], P, 3)
@@ -200,8 +202,8 @@ def moot_room():
     r.spots.pop()
     for i, (x, y) in enumerate(((-1.95, -3.6), (1.95, -1.2), (-1.95, 1.2), (1.95, 3.6))):
         m.add(F.catch(P, .55, 3+i), (x, y+.1, 3.05), i*1.9)
-    for i, (x, y) in enumerate(((-2.12, 4.55), (2.12, 4.45), (2.14, -3.75))):
-        m.add(L_.cluster(P, 5+i, 5 if i < 2 else 4), (x, y, 0), -TAU/4 if x > 0 else TAU/4)
+    for i, (x, y) in enumerate(((-2.12, 4.55), (2.12, 4.0))):
+        r.fill(5+i, 4, (x, y-(.25 if i < 2 else 0), 0), -TAU/4 if x > 0 else TAU/4)
     r.litter(P, 420, lambda g: (lambda x, y: None if math.hypot(x, y-hy) < .95 or math.hypot(x-w[0], y-w[1]) < .9 else (x, y))(float(g.uniform(-2.6, 2.6)), float(g.uniform(-5.6, 5.4))), 3, .42)
     for i, (y0, y1, x) in enumerate(((-4.7, -2.7, -1), (-2.3, -.3, 1), (.1, 2.1, -1), (2.5, 4.5, 1))):
         L_.line(m, P, (x*2.15, y0, 2.45), (x*2.15, y1, 2.45), ("fish", "herb", "both", "fish")[i], 3+i)
@@ -216,6 +218,10 @@ def moot_room():
         d, l = W.spin(float(g.normal(TAU/4, .5)))*.5, float(g.uniform(.35, 1.0))
         p, k = np.array([x, y, .022]), float(g.uniform(.45, .95))
         cover.bundle(m, [p-d*l, p-d*l*.4+[.02, 0, .01], p+d*l*.4, p+d*l], float(g.uniform(.018, .030)), P.fibre, tie=9, sides=4, col=P.age(.5)*k, rope=0, brush=(True, True), seed=i)
+    for x, y, a in ((-.55, -3.3, .12), (.45, .95, -.2), (-.1, 4.3, .05), (.95, -1.9, 1.7)):
+        r.dress("Rugs", (x, y, 0), a)
+    for k, x, y, z in (("Mats", -1, -1.0, 1.35), ("Coils", 1, -2.6, 1.75), ("Netting", -1, 2.2, 1.9)):
+        r.dress(k, (x*2.44, y, z), TAU/4 if x < 0 else -TAU/4)
     r.day("lattice", (0, 5.3, 1.9), 7., 1.1, what="the day through the lattice of the end wall")
     for i, (x, y, a) in enumerate(((-1.9, 3.3, TAU/4), (1.9, 3.3, TAU/4))):
         r.add(F.hung_shelf(P, 1.5, .34, 1.15, 2, .46, i), (x*.94, y, 2.35), a, id=f"shelf{i+1}")
@@ -278,8 +284,9 @@ def home_room():
     r.day("window-a", (1.7, .9, 1.6), 4., .6)
     r.day("window-b", (-1.7, 1.0, 1.6), 4., .6)
     r.fur("bed3", P, (.46, .33, .22), 5, .85, 1.1)
-    for i, (x, y, t, w_, d_) in enumerate(((-.7, -.95, .5, 1.2, .8), (.85, -.60, -.35, 1.0, .75), (-.55, .95, .3, .9, .55))):
-        W.torn_mat(r.mesh, P, (x, y), t, w_, d_, .020+.004*i, 13+i, (.75, .60, .85, .66)[i])
+    r.dress("Rugs", (-.55, -.85, 0), .4), r.dress("Rugs", (.75, .75, 0), 2.2)
+    for q in (.62, 2.35):                                     # under each window, the night's mat rolled up on its pole
+        r.dress("Mats", *L_.wall(T, q-.02, .98, .16))
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["supper"], "saltrice in a bowl, a cooked fish and two cups", "full")
     r.goods("shelf-top", dict(on="shelf.tier0"), "household", ITEMS["home"], "a turtle doll, a bone flute and a pot of salve", "full")
     r.goods("left", {"against": "w", "in": "zone:A", "along": .1}, "household", ITEMS["stores"], "their clothes and rice, in baskets they wove", "some", wide=1.0)

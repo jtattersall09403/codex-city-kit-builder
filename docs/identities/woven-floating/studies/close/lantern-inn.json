@@ -1,17 +1,17 @@
 {
- "leave": "the verdigris: the cap stays dark brass; broken planks: the landing is in daily use; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "leave": "the verdigris: the cap stays dark brass; broken planks: the landing is in daily use; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them; the bare ground and the water themselves, which are the game's own land and the water kit's (what is built or strewn on them counts)",
  "study_sha": "5a3221a343df3775dc361c4156558d5c9864ea5472a714d4fd14bd21e2a80bb4",
  "renders": [
   "lantern-inn-3.jpg",
   "lantern-inn-4.jpg"
  ],
  "renders_sha": [
-  "3da097db060e0129b0a69be26916059e722b0ea224290f14faa8447504208e28",
-  "29931af9da4ac50351a8251ba2a46d66fca0a5b217b8e4c285abc739b984f778"
+  "3e9f98631237ea63c03f87a0d20b4fefe96f131944d115eb6b52c1fb99c400a2",
+  "463b094a378963adc14e8523a4c6fec4ac263fdcd06076023d104a6d95aaa861"
  ],
  "whole": {
-  "says": "same composition and well-read silhouette; ours falls short in surface: hide panels are one repeating crack pattern, cap flat and dark, door muddy, boards and posts clean with no moss, rope or weed",
-  "score": 74
+  "says": "The study is richer. Ours has the same build and layout, but the hide wall is one repeated blotch pattern with no true stitched panels or depth of glow, the doorway reads as a dark mottled panel instead of a plank door, the mooring posts are bare, and the raft rim, walkway and water edge lack moss, weed, wet wear and rope.",
+  "score": 76
  },
  "squares": [
   {
@@ -19,8 +19,8 @@
    "shows": "sky with a far tree crown",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "not counted: sky and a far free-standing tree",
+   "there": "",
+   "says": "Not counted: sky and a far free-standing tree.",
    "score": null
   },
   {
@@ -33,9 +33,9 @@
     3.33
    ],
    "render": 1,
-   "there": "left half of our cap, ring and panel tops",
-   "says": "study richer: ribbed metal rim, stacked dome mouldings, verdigris wear; ours a flat dark polygon rim, faceted thin ring, little relief or material",
-   "score": 72
+   "there": "left half of the cap: rim, dome, part of the ring, orange hide below",
+   "says": "Study richer: its rim has stepped mouldings, bolts and lit edges, the dome has seams and a finial; ours is a plain dark silhouette with a thin rim and little relief.",
+   "score": 82
   },
   {
    "square": "A3",
@@ -47,17 +47,17 @@
     3.33
    ],
    "render": 1,
-   "there": "cap ring, dome and rim",
-   "says": "study richer: moulded knob, layered dome, bolted rim; ours a silhouette-dark faceted ring and rim with no surface detail",
-   "score": 70
+   "there": "ring, dome, rim and top of the hide panels",
+   "says": "Study richer: our ring is visibly faceted with a split seam, the cap is one flat dark shape with few mouldings or bolts, and the battens below are thin flat strips without joints.",
+   "score": 78
   },
   {
    "square": "A4",
    "shows": "sky only",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "not counted: sky",
+   "there": "",
+   "says": "Not counted: sky only.",
    "score": null
   },
   {
@@ -65,8 +65,8 @@
    "shows": "free-standing trees, mist and shore",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "not counted: free-standing trees, mist, water",
+   "there": "",
+   "says": "Not counted: free-standing trees, mist and shore.",
    "score": null
   },
   {
@@ -79,8 +79,8 @@
     6.67
    ],
    "render": 1,
-   "there": "hide wall, fish panels, ribs, door, a straw hanging lamp and a small hide rack",
-   "says": "study richer: varied translucent hide with stitching and glow, hung skins, clear plank door; ours one repeating crack pattern like a flat print, no stitches, a dark muddy door without planks or ironwork",
+   "there": "left half of the hide wall with fish, a hung straw lamp, hoop, arched doorframe, hide on a frame",
+   "says": "Study much richer: its hides are separate stitched skins with stains and uneven glow, ours tile one cobble-like blotch; our door is a dark mottled sheet, not boards with iron; ribs are flat strips without lashings.",
    "score": 68
   },
   {
@@ -93,17 +93,17 @@
     6.67
    ],
    "render": 1,
-   "there": "hide wall, centipede, lantern post, heron banner",
-   "says": "study richer: stitched seams, painted ship, aged cloth banner; ours repeated crack texture on wall and banner alike, no ship, banner lacks cloth weave and stains; post and lantern are good",
-   "score": 72
+   "there": "right half of the wall with fish shadows, braced lantern post, lantern and heron banner",
+   "says": "Study richer in the hide: stitches, veins, stains and a painted ship; ours repeats one blotch pattern and the banner is the same orange skin with no cloth wear or frayed edge. Post and lantern are close to equal.",
+   "score": 74
   },
   {
    "square": "B4",
    "shows": "far trees, mist and water; a small fish trap and a floating lamp",
    "ours": null,
    "render": 1,
-   "there": "not counted",
-   "says": "not counted: far trees, mist, water",
+   "there": "",
+   "says": "Not counted: far trees, mist and water; the floating lamp is judged with C4.",
    "score": null
   },
   {
@@ -116,9 +116,9 @@
     10
    ],
    "render": 1,
-   "there": "the reed boat, raft rim, jetty end, reeds",
-   "says": "nearly as rich: boat reeds, lashings and chevron deck well made; ours lacks the small jetty, the water weed and full lily pads, raft rim thinner in ties",
-   "score": 90
+   "there": "bundled reed boat with chevron deck and lashings, reeds, raft rim",
+   "says": "Boat nearly equal in form and weave; study richer in frayed straw and rope twist (ours has flat dark bands), its small plank jetty is hidden or missing in ours, and our lilies are flat dark polygons with no duckweed.",
+   "score": 87
   },
   {
    "square": "C2",
@@ -130,9 +130,9 @@
     10
    ],
    "render": 1,
-   "there": "walkway, post, raft rim",
-   "says": "study richer: wet uneven boards with moss and gaps, roped post, hanging weed, bench and rope coil; ours even clean boards, bare post, no weed or moss",
-   "score": 72
+   "there": "walkway, post, raft rim of reed rolls, hide frame, bench and baskets",
+   "says": "Study much richer: wet worn boards with moss and nail wear, hanging weed on the rim, rope round a mossy post, rope coil; ours is a clean uniform plank run, bare post and bare rolls.",
+   "score": 66
   },
   {
    "square": "C3",
@@ -144,9 +144,9 @@
     10
    ],
    "render": 1,
-   "there": "post, rowboat, raft rim with pots",
-   "says": "boat is close; study richer in rope on the post, moss and weed on post and raft, moss on boards, rope coils; ours post bare and raft clean",
-   "score": 75
+   "there": "mooring post, rowboat, raft rim, jars and pails",
+   "says": "Study richer: rope wraps and moss on the post, weed trailing from the rim, rope coils and a basket, clinker shadows; ours has a smooth bare cylinder post, no weed and flat leaf shapes. The boat is near equal.",
+   "score": 72
   },
   {
    "square": "C4",
@@ -158,10 +158,10 @@
     10
    ],
    "render": 1,
-   "there": "rowboat stern, two posts, floating lamp",
-   "says": "boat and tie post are good; study richer: rope wrap, moss and shells on the near post, cattails, full lily pads; ours near post a bare cylinder, pads flat dark scraps",
-   "score": 72
+   "there": "boat stern, two posts, floating lamp, raft rim",
+   "says": "Study richer: rope lashing and lichen on the near post, cattails beside it, round lilies; ours near post is a bare cylinder with nothing at its foot, the lilies are dark polygons and the lamp float is a plain block.",
+   "score": 70
   }
  ],
- "whole_sha": "5fced7a00fc9fbf13cec20a2a157c267ab25c3edef33fe85e9ad83802745876f"
+ "whole_sha": "fabc4a853ce7935f56722fb08be4b4750d85dfc8e5b9a0345f89486ea84c7fcb"
 }
