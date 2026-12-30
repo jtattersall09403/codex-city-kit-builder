@@ -208,7 +208,7 @@ def inside():
             k=i%4
             name=f"AyWetCourt{k}"
             if name not in h.PIECES:
-                h.PIECES[name]=W.choir_paving(k+40)
+                h.PIECES[name]=C.polished(k+40)
             h.refs[i]=(name,x,y,z,0.)
 
     h.doors.append(dict(slot="ayleid/sculptor/in", base="AyWellDoor", at=[6, 1.5-2*W.SIDES_OF[12]-.25, 4.5], turn=0., to="outside", says="up the shaft"))
@@ -231,7 +231,7 @@ def inside():
         h.thing(f"lamp-{q}", "AySpireLight", well.torch, x, 21.49, 0, role="light",
                 size=(.58,.58,2.83), why="Two cups of crystal mark the way to the workshop.",
                 tried="The held welkynd chain hangs too low for this arch.")
-        h.light((x,21.18,2.29), (.23,.61,1.), 151, 4., "crystal beside the arch")
+        h.light((x,21.03,2.23), (.23,.61,1.), 96, 4., "crystal beside the arch")
     for q in (-1,1):
         for i,y in enumerate((9,12,18,21)):
             k=(i+q)%3
@@ -394,4 +394,7 @@ CLOSE = dict(outside={
     "the-fallen": ((7.14,13.28,1.39),(9.2,11.,.42),31),
     "silver-work": ((3.36,14.14,1.51),(2.19,12.84,1.32),23),
     "across-the-water": ((6.,18.62,1.31),(6.,11.,.22),17),
+    "at-the-drain": ((6.73,13.55,.87),(6.,14.86,-.01),31),
+    "wet-flags": ((4.17,11.39,.51),(5.61,15.25,.012),33),
+    "at-the-ankle": ((2.96,12.49,1.033),(2.22,12.85,.847),47),
 })

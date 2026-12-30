@@ -4,9 +4,11 @@ Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall 
 
 **Review build, 22:41 UTC.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where the independent scores are short. This export is for review. The register stays in work.
 
-The review source is `28acb2849f42f34ab0b3b98d80d07afeeceb7fd5` on `kits/id-ayleid`. The corresponding `export/show-ayleid` commit is `5b9d40aef2a535005636b5b2807558247f92727f`. Downloaded all 850 files separately and verified their hashes. At the source commit run `python tools/export.py take show-ayleid 28acb2849` in a fresh checkout and `python tools/explore.py show-ayleid --walk --pictures`.
+The first verified review source is `28acb2849f42f34ab0b3b98d80d07afeeceb7fd5` on `kits/id-ayleid`. The corresponding `export/show-ayleid` commit is `5b9d40aef2a535005636b5b2807558247f92727f`. Downloaded all 850 files separately and verified their hashes. At the source commit run `python tools/export.py take show-ayleid 28acb2849` in a fresh checkout and `python tools/explore.py show-ayleid --walk --pictures`.
 
 The joint build produced 736 models, 62 distant versions and 52 texture maps from 25 sheets. The worst view used 412,253 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 403,005 built triangles and 13,285 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,982 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+
+The branch now has a newer court paving, silver edge and rubble pass, plus a clearer first view of the theatre. Placement and routes pass. The third court score below predates those changes. Use the published source and export pair for the page until the next full verification. The shared packer writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp.
 
 ## Independent readings
 
@@ -36,7 +38,7 @@ From the repository root run `bash tools/codex_setup.sh` and use its final line 
 ```bash
 export OPENBLAS_NUM_THREADS=1
 python kits/ayleid-white/sheets_ay.py
-python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz AyShed AyLocks AyWash
+python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz AyRain AyShed AyLocks AyWash
 python -m pytest -q tests/test_ayleid_stock.py
 cd cities/show-ayleid
 python plan.py

@@ -158,12 +158,12 @@ def _seam_moss(m, g, patch, out):
     m.grid(WASH,patch+.0015*np.asarray(out),uv,1.86)
 
 
-def _split_cap(m,g,h):
+def _split_cap(m,g,h,seed):
     """Two halves of one fluted cap, sheared through a common ragged section."""
     z,y,u=np.meshgrid(np.linspace(0,1,14),np.linspace(-1,1,13),
                       np.array([0,.058,.16,.27,.38,.48,.55,.61,.68,.75,.82,.92,1.]),
                       indexing='ij')
-    seam=-.135+.226*z-.047*y+g.uniform(-.028,.028,(*z.shape[:2],1))
+    seam=(-.135+.226*z-.047*y)*(-1 if seed%2 else 1)+g.uniform(-.028,.028,(*z.shape[:2],1))
     # Cut sections are indexed from the fissure out to each shoulder.
     for s in (-1,1):
         wear=g.random(z.shape)**4
@@ -178,6 +178,10 @@ def _split_cap(m,g,h):
         Y=y*(.254-.045*z-loss)+y**5*flute
         X=x+s*u**5*np.interp(abs(y),[0,.33,.5,.666,.833,1],[.041,-.012,.003,.044,.032,0])
         Z=-.031+z*(h+.015-.23*x+.058*Y-.041*s)-loss*z
+        if seed%2:
+            # Only one fluted shoulder survives on the low half of the block.
+            Z-=z*(.123*(s>0)+.056*np.cos(8*x+3*Y)+.072*(1-u)**4)
+            X+=.059*z*np.sin(7*Y)
         p=np.stack([X,Y,Z],3)+g.uniform(-.006,.006,(*z.shape,3))
         moss=np.clip(.96-3.9*u+.24*np.sin(12*z+6*y)+.35*wear+.58*(1-z)**5,0,1)
         shade=(.63+.38*z+.24*flute/.055-.24*wear-.19*(1-u)**12)
@@ -192,9 +196,7 @@ def _split_cap(m,g,h):
         _seam_moss(m,g,p[1:11,-1,:4],(0,1,0))
         _seam_moss(m,g,p[-1,5:,:4],(0,0,1))
         _seam_moss(m,g,p[:8,8:,-1],(s,0,0))
-        # A hairline forks out of the main break, following the arrises.
-        branch=p[[6,7,7,8,8,9,10,10],-1,np.arange(8)]
-        bloom.bead(m,branch,.005,DARK,(0,1,0),.32,np.linspace(1.3,.21,8),4)
+
 
 
 def shiver(seed=0):
@@ -204,7 +206,7 @@ def shiver(seed=0):
     g=bays.rng(f"spall-{seed}")
     h=.44*g.uniform(.59,1.58)
     m.solid((0,0,h*.36),(.53,.38,h*.72))
-    _split_cap(m,g,h)
+    _split_cap(m,g,h,seed)
     for i in range(4):
         a=i*math.pi/2
         f=roots.direction(a)
@@ -390,6 +392,8 @@ def scale_fragment(seed=0):
     split=np.array([6,7,7,8,10,10,11,13,14,14,15,17,17,18,19,19])
     gap=abs(np.arange(len(u))-split[:,None])
     cut=np.exp(-gap**2*.91)*t**1.6
+    if seed%2:
+        h-=t**2*(.15+.29*u+.071*np.cos(7*u))
     h-=t**14*(g.uniform(.004,.063,x.shape)+.116*cut)
     face=np.stack([x,y-.105*cut,h],2)
     back=face.copy()

@@ -35,10 +35,14 @@ echo "Inputs in $city"
 if [[ ${VERIFY_ONLY:-0} == 1 ]]; then exit 0; fi
 # Build all six packs first. On CPU-only browsers, opening two 1600-pixel
 # scenes alongside two walks can exceed the viewer's three-minute timeout.
-python tools/explore.py show-ayleid --all --folder "$city"
-if [[ ${PACK_ONLY:-0} == 1 ]]; then exit 0; fi
+status=0
+python tools/explore.py show-ayleid --all --folder "$city" || status=$?
+# The packer can report a room issue after writing every pack. Keep that
+# exit status while still testing every door and picture it did write.
+if [[ ${PACK_ONLY:-0} == 1 ]]; then exit "$status"; fi
 for task in --walk --pictures; do
     for scene in theatre sculptor bath library gemin arches; do
-        python tools/explore.py show-ayleid --folder "$city" --drawn --scenes "$scene" "$task"
+        python tools/explore.py show-ayleid --folder "$city" --drawn --scenes "$scene" "$task" || status=$?
     done
 done
+exit "$status"

@@ -95,3 +95,5 @@ At a drop above the well put `well_ay.rain_root(reach,seed)` at the recorded top
 Set `court_ay.order()` in a 6 m court. Use `inlay(quarter=q)` for q from 0 through 3 at the same centre on the wet floor. The first quarter supplies the outer band. Leave the drain clear. The unsplit inlay is for a dry room.
 
 The [Sculptor's Knife](items.json) lies on its zero with the grip over the origin, the point toward +Y. Allow 117 mm behind the grip and 473 mm ahead of it. Its bench goods entry and the room reference with the same item id place a single pickup. Bind the preview reference to the weapon when importing it. The game supplies its combat data from the base and the soul trap effect on kill.
+
+For rain coming through an opening paint `AyRain` and use `court_ay.polished(seed)` on the same 3 m centres as the choir flags. Use `court_ay.throat` at the drain in place of the central tile. It carries the grating and fallen leaves at the lip. The surface of the flags is zero throughout.

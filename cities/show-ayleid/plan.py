@@ -44,6 +44,8 @@ def write():
         if name == "arches":
             views = [v for v in views if v["name"] != "from the stair"]
         views.sort(key=lambda v: v["name"] in extra.get(name, ()))
+        if name == "theatre":
+            views.sort(key=lambda v: v["name"] != "from the top row")
         a, b, z, yaw = start
         if z is None:
             z = max(.05, float(ground.ground(x+a, y+b)))

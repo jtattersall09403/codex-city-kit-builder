@@ -9,7 +9,7 @@ import works_ay as W
 from lite import craft
 from lite.mesh import Mesh
 from sheets import stains
-from stock import DARK, FLOOD, QUARTZ, SILVER, TRIM, WASH, WELK, WHITE, WORN, sweep, unit
+from stock import RAIN, DARK, FLOOD, QUARTZ, SILVER, TRIM, WASH, WELK, WHITE, WORN, sweep, unit
 
 
 def _base(h, state):
@@ -73,6 +73,11 @@ def _silver(m, center, profile, n=12, band=None):
     # The flat of the burnisher catches a narrow line on both sides.
     # Leave a dark edge immediately beside it in the turned metal.
     face=.5+.5*np.cos(4*t+.46)
+    # A wide polished face, a narrow facet and a strip left dark in the channel.
+    cut=np.interp(t/math.tau,np.arange(13)/12,
+                  [.26,.46,1.,.19,.92,.61,.24,.52,.99,.17,.96,.56,.26])
+    tone*=cut[None,:,None]**2*1.56
+    tone*=np.clip(.78+5.1*(c-.75),.22,1.48)[:,None,None]
     tone*= (.68+.73*face+.69*face**8)[None,:,None]
     if band is None:
         m.grid(QUARTZ,p+center,uv,tone)
@@ -213,7 +218,13 @@ def throat(radius=.46, span=3.):
     p = rim+t*(edge-rim)
     P = np.concatenate([p,np.zeros((*p.shape[:2],1))],2)
     shade = np.clip(.36+.47*t+.081*np.sin(9*a[:,None])+ .09*np.cos(27*a[:,None]),.17,.86)
-    m.grid(FLOOD,P,P[...,:2]/4,shade*[1,.94,.86],back=True)
+    m.grid(RAIN,P,P[...,:2]/4,shade*[.82,.79,.74],back=True)
+    import roots_ay as roots
+    g=bays.rng("channel-under-the-rain")
+    for cluster in (.43,1.8,3.2,4.29,5.13,5.41):
+        for _ in range(g.integers(5,14)):
+            at=roots.direction(cluster+g.normal(0,.21))*g.uniform(.55,.89)
+            roots._fallen(m,g,at+(0,0,.014),np.array([0,0,1]),g.uniform(.021,.069))
     section = [(radius+.14,0),(radius+.108,.008),(radius+.103,.015),(radius+.066,.013),
                (radius+.058,.005),(radius+.019,.014),(radius,.001),(radius,-.052),(radius,-.21)]
     m.lathe(WORN,(0,0,0),section,n=64,col=[.5,.76,.93,.85,.34,.88,.72,.44,.16])
@@ -252,7 +263,10 @@ def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
                 # Dark joints between lengths of leaded stone. The two arrises
                 # wear back at each joint and sink just below the surface.
                 wear=g.random(P.shape[:2])**7
-                joints=np.arange(g.integers(3,8),len(t)-1,8)
+                # Wherever the line crosses the bed between flags, nick the
+                # leading edge of the silver as well as the stone.
+                flags=np.floor((xy+.001)/.75)
+                joints=np.flatnonzero(np.any(np.diff(flags,axis=0),axis=1))+1
                 wear[:,joints]=.86+.14*wear[:,joints]
                 P[:,:,2]-=.009*wear
                 P[:,:,:2]-=normal*.008*(wear*s)[...,None]
@@ -263,7 +277,7 @@ def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
                     uv = np.stack(np.meshgrid(r,SILVER.v("bar",[.01,.99])),2)
                     m.grid(SILVER.mat,Q,uv,1.-.8*wear[j:k+1] if wet else .62,back=True)
                 else:
-                    m.grid(FLOOD if wet and j!=2 else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
+                    m.grid(RAIN if wet and j!=2 else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
     if wet and quarter:
         return m
     m.lathe(WORN,(0,0,0),[(outer+.062,0),(outer+.05,.005),(outer-.03,.005),
@@ -281,4 +295,10 @@ def order():
          (.436,-.046),(.415,-.034),(.406,-.028),(.406,.027),(.44,.037),
          (.446,.052),(.438,.078),(.397,.09),(.354,.09)],n=48,
          col=[.33,.69,1.,.95,.46,.69,.84,.73,1.,.99,.68,.44])
+    return m
+
+def polished(seed):
+    """The same bearings as the choir flags, with a rain-slick middle course."""
+    m=W.choir_paving(seed)
+    m.parts[RAIN]=m.parts.pop(FLOOD)+m.parts.pop(W.PAVE)
     return m

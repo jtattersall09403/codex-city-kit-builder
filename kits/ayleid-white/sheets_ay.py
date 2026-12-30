@@ -82,6 +82,15 @@ def floodstone(seed=449):
     return c.clip(.018,.98),h,(.23+.69*water-.13*green).clip(.08,.96),4.
 
 
+def rainstone():
+    """Polished underfoot and still wet. Leave the high grain above the film."""
+    c,h,shine,metres=floodstone(526)
+    wet=field.ease(shine+field.noise(644,2,53,1.19)*.17,.047,.36)
+    c=c*(1.-.57*wet[...,None])
+    h=h*(1.-.971*wet)+.00012*field.noise(646,3,58,1.28)
+    return c,h,.47+.53*wet,metres
+
+
 def carved(n=2048, seed=44):
     """The carved bands, 4 m along: wells within wells, flutes, a script for the fingers, knots of water, a moulding, a plain dressed strip."""
     S = 2
@@ -308,6 +317,7 @@ ALL = dict(
                                                   'slick':(85,89,54),'dry':(125,114,87)})),
     AyQuartz=lambda: plain(quartz()),
     AyBark=lambda: plain(storm_bark()),
+    AyRain=lambda: plain(rainstone()),
     AyFlood=lambda: plain(floodstone()),
     AyWhite=lambda: plain(marble()),
     AyPave=lambda: whitened(masonry.stone(masonry.of(WALL, base=(188, 194, 192), high=(.72, 1.05), long=(.7, 1.5), worn=.69, moss=.21, wet=.89, shine=.32, runs=0., gap=.003, deep=.006, corner=.013, chips=.54, seed=43)), .55, .56,(1.08,1.,.90)),
