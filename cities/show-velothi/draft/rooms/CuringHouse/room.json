@@ -341,6 +341,10 @@
   {
    "id": "pail",
    "want": "bucket",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0747FB"
+   ],
    "item": "Skyrim.esm:0747FB",
    "at": [
     -0.17,
@@ -353,6 +357,10 @@
   {
    "id": "rinse",
    "want": "bucket",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0747FE"
+   ],
    "item": "Skyrim.esm:0747FE",
    "at": [
     1.04,

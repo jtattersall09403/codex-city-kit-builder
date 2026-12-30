@@ -41,7 +41,8 @@ def stood():
         for z in r.zones:
             lo, hi = np.array(z["lo"]), np.array(z["hi"])
             n = np.maximum(2, np.round((hi-lo)[:2]/2.6)).astype(int)
-            E += [np.array([x, y, lo[2]+1.6])+c for x in np.linspace(lo[0]+.7, hi[0]-.7, n[0]) for y in np.linspace(lo[1]+.7, hi[1]-.7, n[1])]
+            E += [np.array([x, y, lo[2]+1.6])+c for x in np.linspace(lo[0]+.7, hi[0]-.7, n[0]) for y in np.linspace(lo[1]+.7, hi[1]-.7, n[1])
+                  if not hasattr(r, "inside") or r.inside(x,y)]
     return R, np.array(E, float)
 
 

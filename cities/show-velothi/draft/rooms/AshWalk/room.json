@@ -902,6 +902,10 @@
   {
    "id": "pick",
    "want": "pickaxe",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0E3C16"
+   ],
    "item": "Skyrim.esm:0E3C16",
    "at": [
     -1.56,

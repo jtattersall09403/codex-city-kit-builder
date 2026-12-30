@@ -337,3 +337,25 @@ def test_growth_clings_to_the_face_and_never_blocks_the_path():
         assert lo[2] == pytest.approx(-drop)
         assert not m.boxes and not m.hulls
         assert set(m.parts) == {stock.FIBRE}
+
+
+@pytest.mark.parametrize("radius", [5.7, 6.15, 7.6])
+def test_pit_courses_continue_through_the_last_joint(radius):
+    import vs_pit as pit
+    corners = [pit.ray(i+.5)*radius/np.cos(pit.STEP/2) for i in range(16)]
+    walls = [pit._Course(a, corners[i-1], 10., i) for i, a in enumerate(corners)]
+    for i, wall in enumerate(walls):
+        uv = wall.uv(np.array([wall.L]), np.array([2.]), stock.WALL)
+        other = walls[i-1].uv(np.array([0.]), np.array([2.]), stock.WALL)
+        np.testing.assert_allclose(uv-other, np.round(uv-other), atol=1e-6)
+
+
+def test_web_hem_has_a_continuous_thread_at_each_crossing():
+    corners = [(-3, 0, 5), (3, 0, 4), (3, 0, 2), (-3, 0, 2)]
+    m = made.silk(corners, bound=True, n=10).merged()
+    line = m[stock.TRIM][0].reshape(-1, 3)
+    cloth = m[stock.SILK][0].reshape(-1, 3)
+    for x in np.linspace(-3., 3., 11):
+        pts = cloth[np.isclose(cloth[:, 0], x)]
+        hem = pts[pts[:, 2].argmin()]
+        assert np.linalg.norm(line-hem, axis=-1).min() < .016

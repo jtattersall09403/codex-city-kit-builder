@@ -22,7 +22,7 @@ def courts():
             gate = (r, 3.32, 4.08) if side == ring else None
             state = "whole" if gate or ring==2 else "worn"
             def run(r=r, h=h, gate=gate, state=state, ring=ring, side=side):
-                return W.run(2*r, h, state, gate=gate, niches=int(r/2), seed=side+ring*4,
+                return W.run(2*r, h, state, gate=gate, niches=2*int(r//5), seed=side+ring*4,
                              coping=state=="worn")
             s.put(f"SilkWall{ring}{side}", run, x, y, a, .96)
             for j in range(-int(r//5),int(r//5)+1):
@@ -81,7 +81,7 @@ def silk():
     def sheet(corners, sag=.62, thick=False, burnt=False):
         idx=len(s.refs)
         s.put(f"Veil{idx}",lambda:M.silk(corners,sag,"thick" if thick else "thin",
-              idx,24 if burnt else 10,burnt=burnt))
+              idx,24 if burnt else 10,burnt=burnt, bound=True))
     # Gather each sheet on the wall or on a rib. The top line takes
     # the strain, with a second set of finer lines lower in the fold.
     # The old house and the second bare rib still carry a long,
@@ -150,7 +150,17 @@ def green():
     rng=np.random.default_rng(314)
     s.plants=[]
     def plant(x,y,kind,h):
-        s.plants.append(dict(id=f"thicket-{len(s.plants)}",kind=kind,turn=rng.uniform(0,6),
+        turn = rng.uniform(0,6)
+        # Limit the spread of the understory at the ribs and put the
+        # large palm crowns outside the high wall and clear of the corner.
+        if kind in ("palm", "tree", "banana"):
+            if max(abs(x),abs(y)) < 21+.63*h or math.hypot(x-27.4,y-29.4) < 8:
+                return
+        elif 1.8 < x < 10.2 and -31 < y < -20:
+            if not 5.37 < x < 7.48:
+                return
+            h = min(h, .93)
+        s.plants.append(dict(id=f"thicket-{len(s.plants)}",kind=kind,turn=turn,
                              at=[70*(x+520),70*(y+130),70*(s.g(x,y)-.09)],tall=h))
     for i in range(124):
         a=rng.uniform(0,2*P)

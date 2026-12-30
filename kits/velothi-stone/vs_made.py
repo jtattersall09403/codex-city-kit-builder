@@ -412,7 +412,7 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
     return m
 
 
-def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords=True):
+def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords=True, bound=False):
     """Old silk between four corners (top left, top right, bottom right, bottom left): it bellies and hangs. row_: thick hides what is behind it, thin is torn."""
     m, R = Mesh(), rand(f"silk{seed}")
     tl, tr, br, bl = (np.asarray(p, float) for p in outline)
@@ -432,6 +432,10 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords
     pull = np.sin(math.pi*u)
     P[..., 2] -= pull*(sag*(.45+.32*np.cos(5*u+k))+.21*v**3*np.array([R.random() for _ in S]))
     P += (.048*np.sin(36*u+k+v)*pull*v)[..., None]*n_
+    if bound:
+        # Strain at broken crossing threads draws the hem into scallops.
+        # Keep the four anchor points and the load line where they were.
+        P[..., 2] -= (.19+.24*np.cos(18*u+k)**2)*pull*v**3
     rim = np.hypot((u-.61)*.94, (v-.54)*.72)+.019*np.sin(u*42+v*27)
     tone = (.94+.15*np.cos(u*13+k+v)+.14*pull+.21*(1-v)**3)
     if burnt:
@@ -447,6 +451,20 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords
             line = P[0].copy()
             line[:,2] += amount*np.sin(math.pi*S)*sag
             tube(m, TRIM, line, radius, sides=4, col=1.45)
+    if bound:
+        # Carry the cutout on a real thread around all three free sides.
+        # Diagonal stays between top and hem hold the isolated tatters.
+        for edge in (P[:,0], P[:,-1], P[-1]):
+            tube(m, TRIM, edge, .014, sides=4, col=1.6)
+        for j in range(1,n,max(2,n//4)):
+            line = P[:,j]
+            if not burnt or j < .35*n or j > .88*n:
+                tube(m, TRIM, line, .008, sides=3, col=1.38)
+            end = line[-1]
+            d = .11+.24*R.random()
+            if end[2] > 2.:
+                tube(m, TRIM, np.array([end, end+[.035,0,-d*.61], end+[.025,.028,-d]]),
+                     .009, sides=3, col=1.5)
     return m
 
 

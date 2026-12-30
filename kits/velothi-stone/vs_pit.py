@@ -27,6 +27,60 @@ def _ring(m, c, normal, r=.133):
                     for a in np.linspace(0, math.tau, 13)], .029, 5)
 
 
+class _Course(Face):
+    """Carry one length of ashlar round the shaft, including the last joint."""
+    def __init__(self, a, b, crown, index):
+        super().__init__(a, b, a+crown*Z, b+crown*Z)
+        # Inside faces run clockwise, opposite the station numbers.
+        self.repeats = round(16*self.L/4)/16
+        self.start = -index*self.repeats
+
+    def uv(self, s, h, mat):
+        uv = super().uv(s, h, mat)
+        uv[..., 0] = self.start + self.repeats*s/self.L
+        return uv
+
+
+def _votive(m, f, h):
+    """Mephala in bronze against a single carved web, between the lamp bays."""
+    centre = f.L/2
+    at = lambda x, z, d: f.at(centre+x, h+z, d)
+    craft.turned(m, at(0, 0, -.02), f.out, [(0,.71),(.09,.71),(.13,.65)],
+                 BRZ, "plate", 12)
+    a = np.linspace(0, math.tau, 12, endpoint=False)
+    u, v = np.cos(a), np.sin(a)
+    points = at(.62*u, .62*v, .114)
+    m.poly(TRIM, points, np.stack([.1+.098*u, row("web", .5-.48*v)], 1), 1.23)
+    for side in (-1, 1):
+        for j, dz in enumerate((-.44, -.16, .16, .44)):
+            tube(m, METAL, [at(.058*side, dz*.29, .162),
+                            at((.32 if j in (0,3) else .43)*side, dz*.83+.085, .156),
+                            at((.35 if j in (0,3) else .55)*side, dz, .118)], .026, 4)
+    for z, r in ((.12,.155), (-.103,.087)):
+        craft.turned(m, at(0,z,.103), f.out, [(0,r),(.082,r),(.145,r*.43)],
+                     BRZ, "plate", 8, col=1.3)
+
+
+def _landing(m, a, b):
+    """Return the coping across the landing and carry its load into the wall."""
+    v = unit(b-a)
+    m.quad(WALL, a-.52*Z, b-.52*Z, b, a)
+    for z, w, h, band in ((.11,.29,.26,"rib"), (.34,.28,.24,"names"), (.54,.36,.17,"web")):
+        craft.member(m, a+.22*v+z*Z, b+z*Z, w, h, made.STONE, band, arris=.018)
+    m.solid((a+b)/2+.29*Z, (.29, math.dist(a,b), .62), -.5*STEP)
+    # Two stepped corbels beneath the level portion only. The landing
+    # extends half a facet each side of the entry.
+    for station in (-.32,.25):
+        axis = ray(station)
+        end = np.linalg.norm(a[:2])
+        wall = np.linalg.norm(b[:2])
+        for j, (reach, w) in enumerate(((.83,.51),(.62,.46),(.41,.42),(.22,.38))):
+            z = (a[2]-.645-j*.28)*Z
+            craft.member(m, wall*axis+z, (wall-reach*(wall-end))*axis+z, w, .30,
+                         made.STONE, "rib" if not j else "a", arris=.027, seed=j)
+    craft.member(m, a-.45*Z, b-.45*Z, .13, .17, made.STONE, "rib", arris=.015)
+
+
 def _ramp(m, r, depth, width, R):
     """The paving, soffit and parapet share radial joints and collision stations."""
     inner = r-width
@@ -50,7 +104,7 @@ def _ramp(m, r, depth, width, R):
         m.hull(np.vstack([ends, ends-.52*Z]))
         # A broad parapet of battered masonry with a narrower, worn cap.
         for k, (lo, hi, front, back, material) in enumerate((
-                (-.055, .48, .008, .31, WALL), (.455, .63, -.025, .345, TRIM))):
+                (-.055, .48, .008, .31, WALL), (.455, .63, -.058, .371, TRIM))):
             u = axis[j:j+2]
             foot = inner_edge[j:j+2]
             arris = .026
@@ -61,30 +115,38 @@ def _ramp(m, r, depth, width, R):
                 nxt = (q+1)%6
                 v = math.dist(sec[q], sec[nxt])
                 if k:
-                    v0, v1 = row("plain", .94), row("plain", max(.03, .94-v/.32))
+                    # Each cap bears one complete carved web. The two
+                    # narrow arrises pick out the edge over the drop.
+                    u0, u1 = j/5, (j+1)/5
+                    if q == 3:
+                        v0, v1 = strip("web")
+                    elif q in (1, 5):
+                        v0, v1 = strip("rib")
+                    else:
+                        v0, v1 = row("plain", .1), row("plain", min(.94, .1+v/.32))
                 else:
+                    u0, u1 = steps[j:j+2]*STEP*inner/4
                     v0, v1 = sec[q][1]/4, sec[nxt][1]/4
                     if v0 == v1:
                         v1 += v/4
-                u0, u1 = run[j:j+2]/(2 if k else 4)
                 m.quad(material, G[0, q], G[1, q], G[1, nxt], G[0, nxt],
                        [(u0,v0),(u1,v0),(u1,v1),(u0,v1)], R.uniform(.79, 1.01))
             if j == 0:
                 m.poly(material, G[0], None, .72)
             if j == len(floor)-2:
                 m.poly(material, G[1, ::-1], None, .72)
+        if j % 5 == 2:
+            # Fold a bronze cramp over the cap at each pair of tether rings.
+            c, v = foot.mean(0), unit(u.sum(0))
+            craft.member(m, c-.07*v+.627*Z, c+.38*v+.627*Z, .082, .045,
+                         BRZ, "plate", arris=.006)
         rail = np.vstack([foot, foot+.32*u])
         m.hull(np.vstack([rail, rail+.63*Z]))
         if j % 5 == 2:
             v = unit(u.sum(0))
             _ring(m, foot.mean(0)+.34*v+.29*Z, v)
             _ring(m, foot.mean(0)+.28*Z, -v)
-    # Close the high end of the ramp, and guard the side of the landing.
-    a, b = floor[0]
-    m.quad(WALL, a-.52*Z, b-.52*Z, b, a)
-    craft.member(m, a+.15*ray(-.5)+.29*Z, b+.29*Z, .24, .60, made.STONE, "a", arris=.035)
-    m.solid((a+b)/2+.29*Z, (.25, width+.2, .58), -.5*STEP)
-
+    _landing(m, *floor[0])
 
 def well(r=6.15, depth=6.6, width=2.25, seed=0):
     from vs_wall import paving
@@ -96,7 +158,7 @@ def well(r=6.15, depth=6.6, width=2.25, seed=0):
     crown = depth+3.85
     for i, a in enumerate(corners):
         b = corners[i-1]
-        f = Face(a, b, a+crown*Z, b+crown*Z)
+        f = _Course(a, b, crown, i)
         holes = []
         if i in NICHES or not i:
             low = sill(i, depth) if i else depth
@@ -105,8 +167,10 @@ def well(r=6.15, depth=6.6, width=2.25, seed=0):
             holes.append(o)
             parts.opening(m, f, o, .86 if i else .43, WALL, backmat=WALL,
                           rect=lambda uv: uv*[w/4,h/4]+i*.1, col=.78, inner=.44 if i else .12)
-            tower.surround(m, f, o, .20, .094, "web" if not i else "plain", notch=not i)
-        faced(m, f, WALL, holes=holes, cuts=(.65, 2.9, 5.4, 8.2), tint=damp(0., 1.5), turn=.13*i)
+            tower.surround(m, f, o, .20, .094, "web" if not i or i in (7, 9) else "names", notch=not i)
+        faced(m, f, WALL, holes=holes, cuts=(.65, 2.9, 5.4, 8.2), tint=damp(0., 1.5))
+        if i in (6, 8, 10):
+            _votive(m, f, depth+.13)
         # Set the collision behind the full depth of each reveal.
         if holes:
             for side in (-1, 1):

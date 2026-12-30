@@ -53,7 +53,31 @@ def verify(rows, arrival):
               f"all {len(goals)} targets within {max(distances):.3f} m")
 
 
+def check_faces():
+    """The floor can be sound even when the exported sill shows the void."""
+    import vs_pit
+    path, = (DRAFT/"Data/meshes").rglob("*WebWell.nif")
+    t = walked._model(path)[0].reshape(-1, 3, 3)
+    normals = np.cross(t[:,1]-t[:,0], t[:,2]-t[:,0])
+    count = 0
+    for i in vs_pit.NICHES:
+        v = vs_pit.ray(i)
+        # Cull outward faces just as the player sees them. Test the sliver
+        # between the damp line and the sill without hitting a mortar seam.
+        scene = walked._scene(t[normals@v < 0])
+        sill = vs_pit.sill(i, 6.6)
+        x, z = np.meshgrid(np.arange(-1.157, 1.16, .02), np.arange(sill-.473, sill-.003, .01))
+        origins = v*5.87 + x.ravel()[:,None]*np.cross(v,vs_pit.Z) + z.ravel()[:,None]*vs_pit.Z
+        hit = scene.run(origins.astype('f4'), np.tile(v,(len(origins),1)).astype('f4'), output=1)
+        bad = np.flatnonzero((hit['geomID'] < 0) | (hit['tfar'] > .30))
+        if len(bad):
+            raise ValueError(("Missing wall under niche", i, len(bad), origins[bad[0]]))
+        count += len(origins)
+    print("FeedingPit", count, "inward wall samples below the keeper niches")
+
+
 def check():
+    check_faces()
     for name, rows, seeds, missing in walked.rooms(DRAFT):
         if name == "FeedingPit":
             if missing:

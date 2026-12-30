@@ -1267,6 +1267,10 @@
   {
    "id": "rack-0-0",
    "want": "bonemold half-helm",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:28DDA4"
+   ],
    "item": "Journey to Baan Malur.esp:28DDA4",
    "at": [
     -5.06,
@@ -1279,6 +1283,10 @@
   {
    "id": "rack-0-1",
    "want": "bonemold bracers",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:28DDA3"
+   ],
    "item": "Journey to Baan Malur.esp:28DDA3",
    "at": [
     -5.06,
@@ -1291,6 +1299,10 @@
   {
    "id": "rack-1-0",
    "want": "chuzei bonemold helm",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:29D416"
+   ],
    "item": "Journey to Baan Malur.esp:29D416",
    "at": [
     -5.06,
@@ -1303,6 +1315,10 @@
   {
    "id": "rack-1-1",
    "want": "chitin dagger",
+   "role": "goods",
+   "items": [
+    "BonemoldWeapons.esp:0120E8"
+   ],
    "item": "BonemoldWeapons.esp:0120E8",
    "at": [
     -5.06,

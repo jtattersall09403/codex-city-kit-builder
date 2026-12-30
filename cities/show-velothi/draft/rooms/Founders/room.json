@@ -503,6 +503,10 @@
   {
    "id": "shipwright-urn",
    "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000049"
+   ],
    "item": "XanmeerResources.esp:000049",
    "at": [
     3.352,
@@ -515,6 +519,10 @@
   {
    "id": "scribe-urn",
    "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000048"
+   ],
    "item": "XanmeerResources.esp:000048",
    "at": [
     2.821,
@@ -527,6 +535,10 @@
   {
    "id": "healer-urn",
    "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000049"
+   ],
    "item": "XanmeerResources.esp:000049",
    "at": [
     -4.58,
@@ -539,6 +551,10 @@
   {
    "id": "child-urn",
    "want": "stone urn",
+   "role": "container",
+   "items": [
+    "XanmeerResources.esp:000048"
+   ],
    "item": "XanmeerResources.esp:000048",
    "at": [
     -3.373,
@@ -551,6 +567,10 @@
   {
    "id": "helm",
    "want": "armun-an bonemold helm",
+   "role": "goods",
+   "items": [
+    "Journey to Baan Malur.esp:29D415"
+   ],
    "item": "Journey to Baan Malur.esp:29D415",
    "at": [
     -2.31,

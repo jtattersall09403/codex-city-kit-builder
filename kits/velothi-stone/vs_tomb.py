@@ -230,30 +230,50 @@ def ribs(L=9., w=6., h=5.2, n=5, roof=None, seed=0, down=()):
         f = Face((s*(w/2+.1), 0 if s > 0 else L, 0), (s*(w/2+.1), L if s > 0 else 0, 0), (s*(w/2+.05), 0 if s > 0 else L, 3), (s*(w/2+.05), L if s > 0 else 0, 3))
         T.broken(m, f, T.ragged(L, 1.9, .3, seed*3+s+5), .5, tint=damp(0, 1.4))
     if roof:
-        y0 = L*(1-roof)
+        y0, y1 = L*(1-roof)-.2, L+.25
+        count = max(1, round((y1-y0)/1.15))
         for s in (-1, 1):
-            C = curve([(x, 0, z) for x, z in prof(s)[2:]], 3)
-            k = 6                                           # courses of slabs, lapped like a shell's rings
-            I = np.linspace(0, len(C)-1, k+1).round().astype(int)
-            for j in range(k):
-                a, b = C[I[j]], C[I[j+1]]
-                n_ = unit([s*(b-a)[2], 0, -s*(b-a)[0]])
-                m_ = max(1, round((L-y0)/1.15))
-                E = np.linspace(y0-.2, L+.25, m_+1)
-                for q, (u, v) in enumerate(zip(E, E[1:])):
-                    if (q == 0 and R.random() < .5) or R.random() < .05:
-                        continue
-                    o, t = .36+R.uniform(0, .05), .10
-                    P = [np.array([a[0], u+.01, a[2]])+n_*(o+.10), np.array([a[0], v-.01, a[2]])+n_*(o+.10), np.array([b[0], v-.01, b[2]])*1.+n_*o, np.array([b[0], u+.01, b[2]])+n_*o]
-                    c = R.uniform(.72, 1.05)
-                    B = [p-n_*t for p in P]
-                    uv = [(q*.29+x, y) for x, y in ((0, row("scallop", .97)), (.25, row("scallop", .97)), (.25, row("scallop", .02)), (0, row("scallop", .02)))]
-                    fl = lambda X, U, c: (m.quad(TRIM, *X, U, c) if np.cross(X[1]-X[0], X[2]-X[0]) @ X_n(X, B, P) > 0 else m.quad(TRIM, *X[::-1], U[::-1], c))
-                    X_n = lambda X, B, P: n_ if X is P else -n_
-                    fl(P, uv, c)
-                    fl(B, uv, c*.4)
-                    m.quad(TRIM, P[0], P[1], B[1], B[0], [(0, .1), (.5, .1), (.5, .12), (0, .12)], c*1.1)
-                    T.assert_out(m, TRIM, (0, 0, -1))
+            # The ribs cross at the crown. The beds instead meet on the
+            # centreline, with a common joint for both neighbouring courses.
+            C = curve([(x, 0, z) for x, z in prof(s)[2:-1]]+[(0, 0, h*1.06)], 3)
+            C = C[np.linspace(0, len(C)-1, 7).round().astype(int)]
+            d = np.gradient(C, axis=0)
+            N = unit(np.stack([s*d[:, 2], 0*d[:, 0], -s*d[:, 0]], 1))
+            N[-1] = (0, 0, 1)
+            bed = C+.08*N
+            for j, (a, b) in enumerate(zip(bed, bed[1:])):
+                # A continuous soffit under the lapped stones leaves no
+                # daylight in the narrow joints, even at the springing.
+                Q = [a+[0,y0,0], a+[0,y1,0], b+[0,y1,0], b+[0,y0,0]]
+                m.quad(FLOOR, *Q, None, .65)
+                T.assert_out(m, FLOOR, -N[j])
+                m.quad(FLOOR, *Q, None, .46)
+                T.assert_out(m, FLOOR, N[j])
+                E = np.linspace(y0, y1, count+1)
+                if j % 2:
+                    E = np.r_[y0, (E[:-1]+E[1:])/2, y1]
+                for u, v in zip(E, E[1:]):
+                    u, v = u+.006, v-.006  # hairline joint above the continuous bed
+                    # Set the toe down over the course below and vary the
+                    # amount of worn stone left on its exposed edge.
+                    toe = a+N[j]*R.uniform(.18,.24)-unit(b-a)*R.uniform(.07,.13)
+                    head = b+N[j+1]*.09
+                    P = [toe+[0,u,0], toe+[0,v,0], head+[0,v,0], head+[0,u,0]]
+                    A, B = a+[0,u,0], a+[0,v,0]
+                    c = R.uniform(.70,1.08)
+                    x = R.randrange(8)/8
+                    dx = (.125 if v-u < .76 else .25)
+                    if R.random() < .5:
+                        x, dx = x+dx, -dx
+                    low, high = row("scallop", R.uniform(.87,.99)), row("scallop", .025)
+                    m.quad(TRIM, *P, [(x,low),(x+dx,low),(x+dx,high),(x,high)],
+                           [c, c*R.uniform(.8,1.1), c*.84, c*.84])
+                    T.assert_out(m, TRIM, N[j])
+                    m.quad(FLOOR, P[0], P[1], B, A, None, c*.81)
+                    T.assert_out(m, FLOOR, a-b)
+                    for i, sign in ((0,-1),(1,1)):
+                        m.quad(FLOOR, P[i], P[3-i], b+[0,(u,v)[i],0], (A,B)[i], None, c*.63)
+                        T.assert_out(m, FLOOR, (0,sign,0))
     return m
 
 

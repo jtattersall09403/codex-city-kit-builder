@@ -13,6 +13,19 @@ import vs_tower as T
 STATES = dict(whole=(1., 1.), worn=(.98, .72), broken=(.95, .22), stub=(.34, .08))
 
 
+def _cap(m, base, size, rng):
+    """Close the underside of a projecting cap where it overhangs the wall."""
+    block(m, base, size, rng, mat=FLOOR)
+    x, y, z = base
+    w, d, h = size
+    # Seat the underside just inside the chipped rim. Its corners reach
+    # past the maximum jitter of the lower four vertices of block().
+    e = .021*min(h, 1.)
+    a, b = w/2+e, d/2+e
+    m.quad(FLOOR, (x-a,y-b,z+e), (x-a,y+b,z+e),
+           (x+a,y+b,z+e), (x+a,y-b,z+e), None, .63)
+
+
 def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True, niches=0, top=None, coping=False):
     """gate: (where, wide, high). whole: the share at the left that still stands. niches: blind arches on its outer face."""
     m, R = Mesh(), rand(f"run{L}{h}{state}{seed}")
@@ -35,16 +48,23 @@ def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True
             n=math.ceil((end-a)/1.32)
             w=(end-a)/n
             for i in range(n):
-                block(m,(a+(i+.5)*w,thick/2+b*z/h,z-.018),
-                      (w+.13/n,thick+.22,.206),R,mat=FLOOR)
+                _cap(m,(a+(i+.5)*w,thick/2+b*z/h,z-.018),
+                      (w+.13/n,thick+.22,.206),R)
 
     for i in range(niches):
         s = L*(i+.5)/niches
         z = min(z for a, z in top if abs(a-s) < 1.3) if any(abs(a-s) < 1.3 for a, z in top) else h
-        if z < 3.4 or gate and abs(s-gate[0]) < 2.4:
+        if z < 3.4 or gate and abs(s-gate[0]) < gate[1]/2+1.47:
             continue
-        o = egg(s, .5, 1.7, 2.7)
-        T.surround(m, f, o, .20, .10, "rib", notch=False)
+        # A darker fitted slab behind the raised frame interrupts the wall
+        # courses. The name band sits on it, just clear of the moulding.
+        o = egg(s, .5, 1.7, 2.7, n=3)
+        T.surround(m, f, o, .20, .16, "rib", notch=False)
+        m.poly(FLOOR, f.at(o[:,0], o[:,1], .018), (o+[i*.83,0])/3, .63)
+        u = (i*.29 + seed*.19) % 1
+        band = [f.at(s+x,y,.027) for x,y in ((-.81,1.59),(.81,1.59),(.81,2.09),(-.81,2.09))]
+        m.quad(TRIM, *band, [(u,row("names",1)), (u+.81,row("names",1)),
+                            (u+.81,row("names")), (u,row("names"))], .97)
     if gate:
         w = Face((0, 0, 0), (L, 0, 0), (0, b, h), (L, b, h))
         parts.opening(m, w, hs[0], thick, TRIM, back=False, col=.85, inner=.85)
@@ -219,6 +239,6 @@ def pier(width, depth, height, cap=.28, ledge=.12, seed=0):
         f = Face((*p,0), (*q,0), (*p,h), (*q,h))
         faced(m, f, WALL, cuts=(h*.5,), turn=r.random())
     m.solid((0,0,h/2), (2*a,2*b,h))
-    block(m, (0,0,h-.03), (width,depth,cap+.03), r, mat=FLOOR)
+    _cap(m, (0,0,h-.03), (width,depth,cap+.03), r)
     parts.ringstrip(m, foot, h-.19, h, ledge*.65, TRIM, strip("rib"), back=.06)
     return m

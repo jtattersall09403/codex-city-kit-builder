@@ -180,6 +180,10 @@
   {
    "id": "skins",
    "want": "netch leather",
+   "role": "goods",
+   "items": [
+    "Dragonborn.esm:01CD7C"
+   ],
    "item": "Dragonborn.esm:01CD7C",
    "at": [
     1.625,

@@ -119,3 +119,43 @@ def test_hundred_arrangements(name):
 def test_small_group_reports_repetition():
     with pytest.raises(ValueError, match="distinct selections"):
         furnish_many("StoneBarn", 2, groups="haul")
+
+
+def test_reader_items_are_actually_placed_in_their_spaces():
+    outdoors = dict(zip(("high-doors", "sea-tombs", "ash-street", "netch-farm", "silk-courts"),
+                        ("StreetCamp", "Catchers", "Mound", "RiceBank", "ReedGate")))
+    visited = set()
+    for row in json.loads((CITY / "takeable.json").read_text()):
+        name = outdoors.get(row["where"], row["where"])
+        visited.add(name)
+        if "fixed" in row:
+            assert len(row["fixed"]) > 7
+            continue
+        goods = SPACES[name]["things"][row["goods"]]
+        assert goods["role"] == "goods"
+        assert row["item"] in goods["items"]
+    assert visited == set(SPACES)
+
+
+def test_positioned_goods_keep_their_exact_item():
+    for path in DRAFT.glob("*/*/room.json"):
+        for row in json.loads(path.read_text()).get("held", []):
+            placed = SPACES[path.parent.name]["things"][row["id"]]
+            assert placed["individual"] and placed["items"] == row["items"] == [row["item"]]
+            assert placed["role"] == ("container" if row["want"] == "stone urn" else "goods")
+
+
+def test_water_handover_matches_built_room_levels():
+    instructions = KIT.parents[1] / "docs/identities/velothi/water.json"
+    flooded = {}
+    for f in (DRAFT / "rooms").glob("*/room.json"):
+        room = json.loads(f.read_text())
+        if "water" in room:
+            flooded[f.parent.name] = room["water"]
+    levels = json.loads(instructions.read_text())
+    assert {q["room"] for q in levels if q["room"]} == flooded.keys()
+    for q in levels:
+        assert q["top"][:2] == q["foot"][:2]
+        assert q["top"][2] == flooded.get(q["room"], 0)
+        assert q["top"][2] - q["foot"][2] == pytest.approx(q["deep"])
+        assert min(q["wide"], q["deep"]) > 0

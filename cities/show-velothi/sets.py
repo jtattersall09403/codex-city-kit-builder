@@ -227,7 +227,7 @@ def collect(name, folder, palette, groups, pieces, items):
                     row[field] = put[field]
         things[key] = row
     for q in room.get("held", []):
-        things[q["id"]] = dict(id=q["id"], role="held", items=[q["item"]], why=q["why"])
+        things[q["id"]] = dict(id=q["id"], role=q["role"], individual=True, items=q["items"], why=q["why"])
     seen = set()
     for title, spec in groups.items():
         lo, hi = spec["take"]

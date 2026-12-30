@@ -2818,7 +2818,8 @@
         },
         "rack-0-0": {
           "id": "rack-0-0",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Journey to Baan Malur.esp:28DDA4"
           ],
@@ -2826,7 +2827,8 @@
         },
         "rack-0-1": {
           "id": "rack-0-1",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Journey to Baan Malur.esp:28DDA3"
           ],
@@ -2834,7 +2836,8 @@
         },
         "rack-1-0": {
           "id": "rack-1-0",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Journey to Baan Malur.esp:29D416"
           ],
@@ -2842,7 +2845,8 @@
         },
         "rack-1-1": {
           "id": "rack-1-1",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "BonemoldWeapons.esp:0120E8"
           ],
@@ -5617,7 +5621,8 @@
         },
         "pick": {
           "id": "pick",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Skyrim.esm:0E3C16"
           ],
@@ -6090,7 +6095,8 @@
         },
         "shipwright-urn": {
           "id": "shipwright-urn",
-          "role": "held",
+          "role": "container",
+          "individual": true,
           "items": [
             "XanmeerResources.esp:000049"
           ],
@@ -6098,7 +6104,8 @@
         },
         "scribe-urn": {
           "id": "scribe-urn",
-          "role": "held",
+          "role": "container",
+          "individual": true,
           "items": [
             "XanmeerResources.esp:000048"
           ],
@@ -6106,7 +6113,8 @@
         },
         "healer-urn": {
           "id": "healer-urn",
-          "role": "held",
+          "role": "container",
+          "individual": true,
           "items": [
             "XanmeerResources.esp:000049"
           ],
@@ -6114,7 +6122,8 @@
         },
         "child-urn": {
           "id": "child-urn",
-          "role": "held",
+          "role": "container",
+          "individual": true,
           "items": [
             "XanmeerResources.esp:000048"
           ],
@@ -6122,7 +6131,8 @@
         },
         "helm": {
           "id": "helm",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Journey to Baan Malur.esp:29D415"
           ],
@@ -6322,7 +6332,8 @@
         },
         "skins": {
           "id": "skins",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Dragonborn.esm:01CD7C"
           ],
@@ -7336,7 +7347,8 @@
         },
         "pail": {
           "id": "pail",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Skyrim.esm:0747FB"
           ],
@@ -7344,7 +7356,8 @@
         },
         "rinse": {
           "id": "rinse",
-          "role": "held",
+          "role": "goods",
+          "individual": true,
           "items": [
             "Skyrim.esm:0747FE"
           ],

@@ -15,12 +15,15 @@ def pit(s):
                                             what="the apprentice’s locked case of salvaged offerings")]),
              haze=.012, ambient=(.24, .235, .247))
     radius, depth = 6.15, 6.6
+    # A square bounding box has corners outside this shaft. An eye
+    # there sees only the backs of the walls and can turn their faces.
+    r.inside = lambda x,y: math.hypot(x,y)<radius-.3
     r.put("WebWell", lambda: well.well(radius, depth, 2.25, 58), big=True)
     r.zone("A", (-7., -7., 0.), (7., 7., depth))
     r.zone("lip", (-7., -7., depth), (7., 7., depth+4.48))
     r.door("velothi/pit/in", 0., -radius-.16, depth, math.pi, "back to the inner court", "velothi/pit")
     y, z = .08, 8.94
-    xs = (-1.84, 1.43)
+    xs = (-1.84, 2.14)
     r.put("FeedingBeam", lambda: well.hoist(radius, y, xs), z=z)
     for j, (drop, height) in enumerate(((2.38, 1.92), (3.56, 1.68))):
         r.put("FeedingCage"+str(j), lambda d=drop, h=height, j=j: well.captive(d, h, j == 1),

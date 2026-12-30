@@ -11,8 +11,8 @@ of optional bundles suggests the order along a wall, not fixed positions.
 
 Give furniture its own spot using extent in metres, or place a seat 'at'
 the indicated table and side. For goods, 'on' names another row or a built
-ledge with the indicated extent. Supply a wall for hung/against. Lay 'held'
-rows individually by the origin and bounds in measures.jsonl. Adapt owners
+ledge with the indicated extent. Supply a wall for hung/against. Lay individual
+goods or containers by the origin and bounds in measures.jsonl. Adapt owners
 and reasons, allow the stated paths, then solve and check the new room.
 """
 import json

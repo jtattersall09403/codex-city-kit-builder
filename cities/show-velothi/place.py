@@ -28,7 +28,7 @@ DRAFT, U, PRE, NAME = HERE/"draft", 70., "ARGVs", "Velothi"
 FOLDER = f"Argonia\\{NAME}"
 PIECES, BIG, SITES, ROOMS = {}, set(), [], []
 HELD = json.loads((ROOT/"kits/core/furnish/held.json").read_text())["things"]
-MEASURED = {q["id"]: q["name"] for q in map(json.loads, (ROOT/"kits/core/furnish/measures.jsonl").read_text().splitlines())}
+MEASURED = {q["id"]: q for q in map(json.loads, (ROOT/"kits/core/furnish/measures.jsonl").read_text().splitlines())}
 TABLE = json.loads((ROOT/"kits/core/furnish/table.json").read_text())["pieces"]
 r3 = lambda q: [round(float(v), 3) for v in q]
 wrap = lambda a: round(float((a+math.pi) % math.tau-math.pi), 4)
@@ -174,8 +174,10 @@ class Room(Bench):
         self.things.append(q)
 
     def hold(self, i, item, x, y, z, a=0., why=""):
-        """One held thing that no goods row can carry (arms, armour), by its id in measures.jsonl, laid where it is said."""
-        self.held.append(dict(id=i, want=MEASURED[item], item=item, at=r3((x, y, z)), turn=wrap(a), why=why))
+        """Single goods with an exact pose, or a standing urn. The explorer reads item directly in room.held."""
+        measure = MEASURED[item]
+        role = "container" if measure["kind"] == "container" else "goods"
+        self.held.append(dict(id=i, want=measure["name"], role=role, items=[item], item=item, at=r3((x, y, z)), turn=wrap(a), why=why))
 
     def thing(self, i, piece, role, why, user=None, **put):
         self.things.append(dict(id=i, piece=piece, role=role, put=put, user=user or self.whose, why=why))
