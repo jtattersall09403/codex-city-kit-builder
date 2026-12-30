@@ -1,0 +1,189 @@
+{
+ "leave": "the tree over the root, the mist, the head in the wall above the first terrace",
+ "study_sha": "482556e6b78cab05202dcf2a22509e561de071e452fa9f24ea324749e6d2cb33",
+ "renders": [
+  "spring-quarry-0.jpg",
+  "quarry-left-0.jpg",
+  "quarry-right-0.jpg"
+ ],
+ "renders_sha": [
+  "87bac6c258e42e771ff7b337d5f26556736935494a77865632eefecd9e178566",
+  "4c6fa5fc44fc59b985d9c35b76e50d52de81440bec3d778b3fa73e550ed55ffa",
+  "b2531a15b8003e5a5e578eb8795e58109f35fe5b589b760d8fd5fe8e691980b2"
+ ],
+ "whole": {
+  "score": 40,
+  "says": "Study far richer: broken rock cliff, carved two-tier house, stone basins, coiling roots, mossy wet paving. Ours is a flat symmetrical block dam with two small fronts, bare earth slopes, a smooth trunk slab, little growth and no rock."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "mossy rock ledges with ferns under jungle, carved key-fret frieze, ivy, top of the spout head",
+   "ours": [
+    2.4,
+    2.6,
+    5.6,
+    5.2
+   ],
+   "render": 2,
+   "there": "wall-top ledge: regular block wall, flat leaf mats, bare smooth earth slope",
+   "says": "No broken rock ledge: a smooth bare earth slope and flat regular blocks. No key-fret band of depth (a shallow painted tooth strip), no ivy hanging over the coping.",
+   "score": 30
+  },
+  {
+   "square": "A2",
+   "shows": "rock outcrop with hanging roots and ivy, ferns, block cheek pier, fall lip, canopy with vines",
+   "ours": [
+    3.2,
+    2.2,
+    4.7,
+    4.6
+   ],
+   "render": 1,
+   "there": "block wall, straight stick roots, flat moss cards, small cheek stack",
+   "says": "No rock outcrop or ivy curtain; roots are straight parallel sticks, moss is flat cards with cut edges; cheek pier is small and swallowed by the fall.",
+   "score": 30
+  },
+  {
+   "square": "A3",
+   "shows": "fall lip, right cheek pier, ivy on rock, great root, deep canopy",
+   "ours": [
+    5.4,
+    2.2,
+    7.2,
+    4.6
+   ],
+   "render": 1,
+   "there": "right cheek, block wall, planter strips",
+   "says": "No rock ledge, ivy mass, great root or ferns beside the right cheek; flat wall, stick roots, two leaf mats; cheek pier thin and half lost behind the fall.",
+   "score": 30
+  },
+  {
+   "square": "A4",
+   "shows": "great twisting tree, thick roots over a rock ledge, ivy, ferns",
+   "ours": [
+    3.6,
+    0.8,
+    6.6,
+    4.4
+   ],
+   "render": 3,
+   "there": "trunk slab with orange stripe, wall",
+   "says": "Root is one smooth slab cut off flat at the top, no rock ledge under it, no ivy or ferns growing on ledge or root.",
+   "score": 30
+  },
+  {
+   "square": "B1",
+   "shows": "carved serpent head spouting, deep frieze, battered doorway, ivy, pilasters",
+   "ours": [
+    2.4,
+    3.6,
+    5.6,
+    7.3
+   ],
+   "render": 2,
+   "there": "door front with spout between pillars",
+   "says": "Plank door flush in a small one-storey front, no deep open doorway or two tiers; no ivy down the face, only shrub tufts on the parapet; serpent head is a tiny grey lump behind a fern, spouting nothing, water drops off the lintel.",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "spout into stone basin, wet broken rock, great fall foot with spray",
+   "ours": [
+    5.6,
+    4.4,
+    9.6,
+    8.4
+   ],
+   "render": 2,
+   "there": "thin spout into small trough beside great fall",
+   "says": "No wet broken rock, moss or ferns between building and great fall: flat block wall; trough is a small box, the basin kerb low and plain.",
+   "score": 40
+  },
+  {
+   "square": "B3",
+   "shows": "great fall foot with mist, rock and ferns, brown side fall off a rock lip into a basin",
+   "ours": [
+    0.5,
+    4.2,
+    4.9,
+    8.0
+   ],
+   "render": 3,
+   "there": "brown fall between pillars, block wall",
+   "says": "No rock lip, rock face, ferns or walled basin at the side fall: brown sheet drops off a lintel into the channel.",
+   "score": 30
+  },
+  {
+   "square": "B4",
+   "shows": "gnarled root with orange sap running to a glowing pool, rock face, ferns",
+   "ours": [
+    4.4,
+    2.8,
+    8.4,
+    8.8
+   ],
+   "render": 3,
+   "there": "trunk slab with orange stripe",
+   "says": "One flat trunk slab with a painted-looking orange tube, no separate roots, bark relief or moss, no rock face, no ferns.",
+   "score": 30
+  },
+  {
+   "square": "C1",
+   "shows": "paved quay with coursed mossy edge, weeds at wall foot, muddy channel, near cracked paving",
+   "ours": [
+    0.5,
+    6.5,
+    4.0,
+    9.6
+   ],
+   "render": 1,
+   "there": "far quay and water",
+   "says": "No near cracked mossy paving at all (water fills the foreground); far quay has no moss or wall-foot weeds, oversized clean blocks, single fern tufts stuck on open paving.",
+   "score": 40
+  },
+  {
+   "square": "C2",
+   "shows": "basin kerb, mossy paved quay and near cracked paving with moss in joints",
+   "ours": [
+    2.0,
+    6.3,
+    4.8,
+    9.2
+   ],
+   "render": 1,
+   "there": "quay paving and water",
+   "says": "No near paving; far paving flat with no joint moss, cracks or edge wear; no raised basin behind the quay.",
+   "score": 40
+  },
+  {
+   "square": "C3",
+   "shows": "sluice with sloped stone walls, stepped foaming water, near paving",
+   "ours": [
+    4.3,
+    6.6,
+    6.2,
+    9.2
+   ],
+   "render": 1,
+   "there": "sluice ramp",
+   "says": "A flat tilted sheet with no steps or lip; cheek walls are thin plain green kerbs, not sloped stone walls; no near paving.",
+   "score": 30
+  },
+  {
+   "square": "C4",
+   "shows": "orange sap pool with rocks, quay edge, near paving",
+   "ours": [
+    5.8,
+    6.2,
+    9.4,
+    9.4
+   ],
+   "render": 3,
+   "there": "root tail, flat orange shape, channel kerb",
+   "says": "No sap pool with rocks and ferns, no near paving: flat orange patch and root tip run into the channel kerb, reading as a clipped fault.",
+   "score": 15
+  }
+ ],
+ "whole_sha": "c078d3f1f4bd8656d0de32638ebfdf960de6bf41b099ff7dbc68e455084d343e"
+}

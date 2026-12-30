@@ -13,7 +13,7 @@ import ruins
 import roots
 import sap as sapkit
 import rootkit as rk
-from lite import water, water_own
+from lite import cliff, water, water_own
 from lite.mesh import Mesh
 from place import U, Place, jungle, look, seam
 from stones import SLAB, block, course, noise, rot, weather
@@ -52,6 +52,42 @@ def great_basin():
     for a, e in (((-b[0]/2-.55, f.hole['wall']), (-b[0]/2-.55, y0-.55)), ((b[0]/2+.55, y0-.55), (b[0]/2+.55, f.hole['wall']))): course(m, a, e, z, .22, .03, .56, R, 1.5, .05, 'd', .015, rough=.1)
     for a, e in (((-b[0]/2-.55, y0-.55), (-1.25, y0-.55)), ((1.25, y0-.55), (b[0]/2+.55, y0-.55))): course(m, a, e, z, .22, .03, .56, R, 1.5, .05, 'd', .015, rough=.1)
     return dressed(m)
+
+
+# how this quarry's own rock breaks: thick beds, deep joints, buttresses and bays
+ROCK = cliff.Country('XanRock', seed=31, beds=(.5, 2.4), proud=.50, joints=(1.6, 4.6), setback=.85, block=.28, stagger=.7, tilt=.12, crack=(.12, .34), seam=(.10, .26), wear=.14, rough=(.10, 1.6), chip=.34, sway=1.3, slant=.9, lean=.07, foot=(.7, .7), top=.45, flow=.8, area=14.)
+
+
+def rock_tint(P, N, i):
+    """Grey rock, dark in its joints and where it is wet, green on what lies flat and low."""
+    b = (.62+.30*i['curve']-.42*i['open']+.13*i['tone'])*(1-.22*np.exp(-np.maximum(P[..., 2], 0)/1.6)); g = np.clip(.75*N[..., 2]+.35*noise(P, .55, 3.).reshape(b.shape)+.25*np.exp(-np.maximum(P[..., 2], 0)/2.), 0, .85)
+    return np.stack([b*(1-.42*g), b*(1-.16*g), b*(.95-.55*g)], -1)
+
+
+def rock(L=14., h=12., seed=1, fall=(0, 0), out=0.):
+    """A length of the quarry's living rock."""
+    return cliff.run(ROCK, seed, L, h, fall=fall, back=3.2, tint=rock_tint, tile=(4., 4.), out=out, limit=2600)
+
+
+def boulder(size=1.8, seed=1): return cliff.boulder(ROCK, seed, size, tris=260, tint=rock_tint, parts=1+seed % 2, tile=(4., 4.))
+
+
+def cheek(side=1):
+    """The great blocks that hold the fall's lip: a stack of five, each set a little otherwise. The fall is on its -x side for side 1."""
+    m = Mesh(); R = random.Random(f'cheek{side}'); z = -5.2
+    for i, (w, h, o) in enumerate(((2.9, 1.5, .1), (2.7, 1.35, .35), (2.5, 1.5, .1), (2.75, 1.6, .55), (2.45, 1.35, .40))): a = .0 if i < 3 else -.0; block(m, (side*(a+w/2), 1.2-o/2, z+h/2), (w, 3.0+o, h-.04), rot(R.uniform(-.035, .035), R.uniform(-.02, .02)), .12, 'dkduk'[i], R=R, rough=.13); m.solid((side*(a+w/2), 1.2-o/2, z+h/2), (w, 3.0+o, h)); z += h
+    return weather(m, green=.45)
+
+
+def hanging(L=1.4, drop=1.8, n=9, seed=1):
+    """Roots that have come through a ceiling: thick at the break, each bent its own way, with threads off them. They hang from z 0."""
+    m = Mesh(); g = np.random.default_rng(seed)
+    for i in range(n):
+        x, y = g.uniform(-L/2, L/2), g.uniform(-.30, .30); d = drop*g.uniform(.45, 1.); k = np.linspace(0, 1, 9); f = g.uniform(0, 6.3, 4); w = .10+.10*d; r0 = g.uniform(.014, .040)
+        P = np.stack([x*(1-.25*k)+w*k*np.sin(4*k+f[0])+.03*np.sin(11*k+f[1]), y+w*k*np.sin(3.4*k+f[2])+.03*np.sin(9*k+f[3]), .05-d*k], -1); ruins.tube(m, P, r0, .004, (.42, .33, .23), 5, seed=seed*40+i)
+        for j in range(2):
+            a = int(g.integers(2, 7)); e = d*g.uniform(.2, .45); t = np.linspace(0, 1, 5); q = P[a]+np.stack([g.uniform(-.28, .28)*t**.7, g.uniform(-.2, .2)*t**.7, -e*t], -1); ruins.tube(m, q, r0*.42, .003, (.46, .36, .25), 4, seed=seed*70+i*3+j)
+    return m
 
 
 def bath(w=1.9, d=1.75, h=.56, notch=.86, sill=.36, seed=1):
@@ -98,6 +134,13 @@ def weather_root():
     m = Mesh(); C, R = roots.great(m, ROOT_LINE, ROOT_R, rk.LIVE, sides=26, n=40, plies=4, twist=.14, strands=8, seed=6, moss=.35); return m
 
 
+def side_roots():
+    """The great root's lesser ones: over the brow, down the rock and out across the terrace."""
+    m = Mesh()
+    for i, (L, R) in enumerate((([(16.6, 12.2, 12.7), (15.2, 9.6, 13.0), (13.9, 7.6, 11.9), (13.3, 6.9, 9.6), (12.9, 6.5, 7.2), (12.7, 5.4, 5.2), (13.1, 3.6, 4.95), (13.0, 1.4, 4.7)], [.55, .52, .46, .40, .34, .28, .20, .10]), ([(18.0, 11.4, 12.4), (18.9, 8.6, 12.0), (18.7, 6.5, 9.6), (18.3, 5.0, 6.9), (17.9, 3.0, 5.5), (17.5, .2, 4.9), (17.3, -1.3, 3.4), (17.6, -3.1, 1.6), (18.3, -5.6, 1.1)], [.62, .60, .54, .48, .44, .38, .33, .26, .12]), ([(15.6, 3.4, 5.6), (16.2, .6, 4.9), (16.2, -1.2, 3.9), (15.9, -3.0, 2.0), (16.6, -5.0, 1.35), (17.4, -7.2, 1.15)], [.40, .38, .34, .30, .24, .10]))): roots.great(m, L, R, rk.LIVE, sides=12, n=20, plies=3, twist=.2, strands=3, seed=20+i, moss=.5)
+    return m
+
+
 ROOT_LINE = [(17.6, 15.5, 11.6), (17.2, 11.5, 13.3), (16.6, 8.2, 13.2), (16.0, 6.0, 10.2), (15.4, 4.6, 6.9), (14.9, 1.8, 5.2), (14.6, -1.2, 3.9), (14.4, -3.6, 1.9), (14.6, -6.2, .7), (15.6, -10.5, -.2)]
 ROOT_R = [1.5, 1.45, 1.35, 1.25, 1.15, 1.1, 1.0, .9, .75, .5]
 SAP_RING = sapkit.blob(0, 0, .95, 4, 1.35, .4)
@@ -126,12 +169,21 @@ peat = lambda: water.fall(3.25, .5, 1.2, room=1.8).tinted('peat')          # bro
 peat_last = lambda: water.fall(Q-.02, 2.2, 1.2, piece='fxwaterfallthin128x128', scale=.72).tinted('peat')
 
 
+class Skin:
+    """Where the front of what stands at the cliff is, for what grows on it."""
+    def __init__(self, P): T = P.triangles(('XanLeaf', 'XanMoss', rk.LEAF, rk.MOSS)).reshape(-1, 3, 3); self.c = T[(T[..., 1].min(1) > CLIFF-2.4) & (T[..., 1].min(1) < CLIFF+4)].mean(1)
+    def __call__(self, a, b, z): c = self.c; k = c[(c[:, 0] > a) & (c[:, 0] < b) & (abs(c[:, 2]-z) < .9)]; return float(np.percentile(k[:, 1], 12)) if len(k) else CLIFF
+
+
 def outdoors():
     P = Place('SpringQuarry', water=0.); u = lambda n: round(n*U, 4); P.rows, P.still = [], []; add = lambda s, at=(0, 0, 0), t=0., id=None: (P.rows.extend(s.put(at, t, id)), P.still.extend(s.pools(at, t)))
     # the face of the quarry: four benches, and a deep slot behind the fall
+    P.put(rock, (-24.2, CLIFF+1.15, Q), 0., L=19.4, h=11.9, seed=4, fall=(6.5, 0)); P.put(rock, (4.8, CLIFF+1.15, Q), 0., L=19.4, h=11.4, seed=9, fall=(0, 7.5)); [P.put(cheek, (s*3.98, CLIFF, LIP-.75), 0., side=s) for s in (-1, 1)]
+    for x, y, z, a, k, sd in ((-6.3, 6.6, Q-.1, .4, 1.7, 1), (-20.8, 5.2, 1.2, 1.1, 2.6, 2), (-22.6, 1.2, 1.6, .2, 2.1, 3), (6.9, 6.9, Q-.1, 2.0, 1.5, 4), (20.9, 5.0, 1.2, .7, 2.7, 5), (22.0, .4, 1.6, 2.4, 2.0, 6), (-21.4, -4.6, 1.2, .9, 1.5, 7), (20.6, -5.2, 1.0, 1.9, 1.7, 8), (-16.8, 7.0, T2-.1, .5, 1.3, 9), (16.9, 6.9, T2-.1, .5, 1.6, 10), (-7.9, 7.1, T2-.1, 1.5, 1.1, 11)): P.put(boulder, (x, y, z), a, size=k, seed=sd)
+    for x0 in (W1-3.5, E1-3.5): P.put(outside.quarry, (x0, CLIFF, Q), 0., L=u(4), h=3.05, seed=2)          # cut stone behind the terraces
+    P.put(outside.tier, (W1-3.5, CLIFF-.02, T2-.1), 0., L=u(4), h=3.66, who='sleeper', band='wave', seed=1); P.put(outside.quarry, (E1-3.5, CLIFF, T2-.61), 0., L=u(4), h=3.05, seed=3)
     for i in range(4):
-        z = Q+i*3.05; low = i == 0
-        for x0, n in ((-19.2, 4), (-19.2+4*U, 4), (4.6, 4), (4.6+4*U, 4)): P.put(outside.quarry, (x0, CLIFF+.02*i, z), 0., L=u(n), h=3.05, seed=1+(i+int(abs(x0))) % 3)
+        z = Q+i*3.05
         P.put(outside.quarry, (-4.9, CLIFF+1.75, z), 0., L=u(5.4), h=3.05, seed=2+i % 2, wedges=False)
         for s in (-1, 1): P.put(outside.quarry, (-4.58 if s < 0 else 4.6, CLIFF+(-.0 if s < 0 else 1.9), z), s*-math.pi/2 if s < 0 else -math.pi/2, L=1.9, h=3.05, seed=3, wedges=False) if s > 0 else P.put(outside.quarry, (-4.58, CLIFF, z), math.pi/2, L=1.9, h=3.05, seed=3, wedges=False)
     # the great fall, its river, its pool, its race and its sluice
@@ -157,21 +209,25 @@ def outdoors():
     P.put(outside.tier, (E1-1.13, .62, Q), 0., L=2.25, h=H, who='sleeper', band='eye', seed=1); P.put(outside.tier, (7.5, 2.37, Q), -math.pi/2, L=2.37, h=H, corner='out', who='sleeper', band='eye'); P.put(outside.tier, (7.5, CLIFF, Q), -math.pi/2, L=CLIFF-2.37, h=H, who='sleeper', band='eye'); [P.put(outside.pier, (x, -.34, Q), 0., h=H, w=.62, who='sleeper', panel='serpent') for x in (E1-1.26, E1+1.26)]; P.put(outside.paving, (7.6, .1, T2-.02), 0., w=11.6, d=CLIFF, seed=3)
     P.put(ruins.portal, (E1, CLIFF+.28, T2-.35), 0., w=2.0, h=1.7, who='sleeper'); P.put(trough, kind='ditch'); add(RUNS['ditch'](), id='ditch'); P.put(spout_stones, (E1, -.02, T2-.07), 0., w=1.15); q = peat(); o2 = -.13-q.hole['wall']; add(q, (E1, o2, T2-.03), 0., 'peat')
     P.put(bath, (E1, o2-.70, Q), 0., w=2.5, d=2.1, h=.56, notch=1.16, seed=2); P.put(trough, kind='ditch_low'); add(RUNS['ditch_low'](), id='ditch_low'); P.put(spout_stones, (E1, RIVER-.24, Q-.06), 0., w=1.15); pl = peat_last(); add(pl, (E1, RIVER-.35-pl.hole['wall'], Q-.02), 0., 'peat last')
-    P.put(weather_root); line, out = on_root(np.linspace(.36, .87, 30), .55); e = line[-1]; P.sap = (float(e[0]-.75), float(e[1]-.45)); line = np.vstack([line, [[e[0]-.12, e[1]-.08, (e[2]+Q)/2+.05], [e[0]-.30, e[1]-.18, Q+.075], [P.sap[0]+.1, P.sap[1]+.05, Q+.0]]]); g = water_own.sap(line, np.interp(np.linspace(0, 1, 8), [0, .2, .7, 1], [.14, .30, .42, .50]), 'WatSapRun', out); P.rows += g.put((0, 0, 0), 0., 'sap')
+    P.put(side_roots); P.put(weather_root); line, out = on_root(np.linspace(.36, .87, 30), .55); e = line[-1]; P.sap = (float(e[0]-.75), float(e[1]-.45)); line = np.vstack([line, [[e[0]-.12, e[1]-.08, (e[2]+Q)/2+.05], [e[0]-.30, e[1]-.18, Q+.075], [P.sap[0]+.1, P.sap[1]+.05, Q+.0]]]); g = water_own.sap(line, np.interp(np.linspace(0, 1, 8), [0, .2, .7, 1], [.14, .30, .42, .50]), 'WatSapRun', out); P.rows += g.put((0, 0, 0), 0., 'sap')
     line2, out2 = on_root(np.linspace(.50, .74, 14), -.75); P.rows += water_own.sap(line2, (.08, .16, .12), 'WatSapThread', out2, thick=.04).put((0, 0, 0), 0., 'sap thread'); P.put(rim_of_sap, (*P.sap, Q+.01), 0.)
     P.still.append(water.pool([(P.sap[0]+x, P.sap[1]+y) for x, y in SAP_RING*1.05], Q+.055, .3, 'pool', 'sap')); P.still[-1]['enters'] = [P.sap[0]+.35, P.sap[1]+.2]; tip = line2[-1]; P.rows += water.drip(float(tip[2]-Q-.05), False, .2, slow=True).tinted('sap').put(tuple(tip-[0, 0, .02]), 0., 'sap drip')
     # what grows
-    for x, z, L, h, sd in ((-18.6, 13.3, 3.6, 3.4, 1), (-13.8, 13.35, 3.0, 2.4, 2), (-9.2, 13.3, 3.8, 4.2, 3), (4.9, 13.3, 3.2, 3.6, 4), (9.6, 13.35, 3.8, 2.6, 5), (12.6, 13.3, 1.8, 3.8, 6), (-16.8, 8.6, 3.0, 2.6, 7), (6.2, 9.4, 2.8, 2.8, 8)): P.put(outside.wall_creeper, (x, CLIFF-.10, z-h), 0., L=L, h=h, seed=sd, full=1.)
+    skin = Skin(P)
+    for x, z, L, h, sd in ((-20.5, 9.6, 3.2, 3.0, 1), (-17.0, 12.7, 3.4, 4.2, 2), (-13.2, 12.8, 3.0, 2.6, 3), (-9.4, 12.9, 3.0, 4.8, 4), (7.0, 12.4, 3.0, 4.4, 5), (10.4, 12.3, 2.8, 2.8, 6), (13.2, 12.0, 2.2, 4.0, 7), (18.6, 9.4, 3.2, 3.2, 8), (-8.6, 8.2, 2.2, 2.6, 9), (7.4, 8.2, 2.2, 2.6, 10), (-15.6, 8.5, 2.6, 2.8, 11), (14.2, 7.7, 2.4, 2.4, 12)): P.put(outside.wall_creeper, (x, skin(x, x+L, z-.5)+.16, z-h), 0., L=L, h=h, seed=sd, full=1.)
     for x, L, sd in ((-19., 2.6, 1), (-15.6, 1.2, 2), (-9.0, 2.0, 3), (7.8, 1.9, 4), (12.4, 1.5, 5), (17.0, 1.9, 6)): P.put(outside.wall_creeper, (x, -.02, Q), 0., L=L, h=T2-Q, seed=sd+10, full=.7)
-    for x, y, z, L, d, sd in ((-4.3, CLIFF+.2, LIP-.5, 1.0, 1.6, 1), (3.3, CLIFF+.2, LIP-.5, 1.0, 1.4, 2), (-18.4, CLIFF-.1, 10.2, 2.6, 1.1, 3), (-8.2, CLIFF-.1, 10.3, 2.4, 1.3, 4), (5.4, CLIFF-.1, 10.2, 2.6, 1.0, 5), (10.4, CLIFF-.1, 7.2, 2.4, 1.0, 6), (-12.8, CLIFF-.1, 7.3, 2.4, 1.0, 7)): P.put(ruins.curtain, (x, y, z), 0., L=L, drop=d, seed=sd)
+    for x, y, z, L, d, sd in ((-5.9, CLIFF-.72, LIP-.4, 1.4, 1.6, 1), (4.6, CLIFF-.72, LIP-.4, 1.4, 1.3, 2)): P.put(ruins.curtain, (x, y, z), 0., L=L, drop=d, seed=sd)
     for x, y, z, a, k in ((-20.3, 6.6, 1.0, .4, dict(w=3.4, d=3.0, n=12, seed=2, big=1.3)), (20.2, 6.4, 1.0, 2.2, dict(w=3.4, d=3.0, n=12, seed=3, big=1.3)), (-19.6, CLIFF+.8, 12.9, .2, dict(w=2.4, d=1.6, n=7, seed=4, big=1.2)), (19.0, CLIFF+.8, 12.9, 1.2, dict(w=2.4, d=1.6, n=7, seed=5, big=1.2)), (-6.6, CLIFF+.7, 13.35, .5, dict(w=2.6, d=1.2, n=6, seed=6, big=1.1)), (8.2, CLIFF+.7, 13.35, .9, dict(w=2.6, d=1.2, n=6, seed=7, big=1.1))): P.put(ruins.tumble, (x, y, z), a, **k)
-    for x, L, d, n, sd in ((-17.4, 3.2, 3.6, 12, 1), (-7.6, 2.6, 4.6, 10, 2), (5.2, 2.6, 4.2, 10, 3), (11.0, 3.0, 3.0, 11, 4)): P.put(ruins.lianas, (x, CLIFF-.24, 13.3), 0., L=L, drop=d, n=n, seed=sd)
+    for x, L, d, n, sd in ((-17.4, 3.2, 3.6, 12, 1), (-7.6, 2.6, 4.6, 10, 2), (5.2, 2.6, 4.2, 10, 3), (11.0, 3.0, 3.0, 11, 4)): P.put(hanging, (x, skin(x-L/2, x+L/2, 12.)-.06, 12.5), 0., L=L, drop=d, n=n, seed=sd)
     for x, y, a, k in ((-7.6, 1.6, .3, dict(w=1.5, d=1.6, n=6, seed=11, big=.7)), (6.4, 6.6, 1.3, dict(w=1.2, d=1.4, n=5, seed=12, big=.7)), (17.6, -2.4, .7, dict(w=2.4, d=1.8, n=8, seed=13, big=.8)), (-17.8, -10.5, 2.1, dict(w=2.0, d=1.6, n=7, seed=14, big=.8))): P.put(ruins.tumble, (x, y, Q), a, **k)
     for a, b, z, k in (((-18.8, CLIFF+.8), (-5.4, CLIFF+.8), 13.4, 20), ((5.4, CLIFF+.8), (15.0, CLIFF+.8), 13.4, 14), ((-15.4, .5), (-13.2, .5), T2, 4), ((-10.6, .5), (-7.6, .5), T2, 5), ((7.9, .5), (9.7, .5), T2, 4), ((12.4, .5), (18.6, .5), T2, 8), ((-18.8, RIVER+.9), (-13.4, RIVER+.9), Q, 5), ((-10., RIVER+.9), (-2.2, RIVER+.9), Q, 5), ((2.4, RIVER+.9), (9.4, RIVER+.9), Q, 5), ((-7.0, -5.8), (-1.9, -5.8), Q, 5), ((1.9, -5.8), (7.0, -5.8), Q, 5)): seam(P, a, b, z, k, seed=int(abs(a[0]*13)+k), tall=(.5, 1.1) if z > 12 else (.4, .75))
     for a, b, z, k in (((-19, -.3), (-15.6, -.3), Q, 6), ((-8.6, -.55), (-7.4, -.55), Q, 3), ((7.5, -.55), (9.6, -.55), Q, 5), ((-18.8, CLIFF-.2), (-13.4, CLIFF-.2), T2, 8), ((-10.4, CLIFF-.2), (-7.4, CLIFF-.2), T2, 6), ((7.6, CLIFF-.2), (9.4, CLIFF-.2), T2, 5), ((-6.9, CLIFF-.2), (-6.1, CLIFF-.2), Q, 3), ((6.1, CLIFF-.2), (6.9, CLIFF-.2), Q, 3)): seam(P, a, b, z, k, seed=int(abs(a[0]*7)))
     def keep(x, y): a = abs(x); return min(max(a-20.5, (y-11.5) if a > 5 else -1, -36.5-y), 99) if y > RIVER-1 or y < -30 else (a-60)
     jungle(P, land, (-52, -46), (52, 46), keep, tries=1500, seed=9, belt=2.5)
     P.views = {'the whole quarry': ((-1.5, -33., 3.2), (0, 4, 6.2), 24), 'the great fall': ((-5.2, -9.5, Q+1.7), (.6, 6, 5.6), 24), 'where it lands': ((-7.4, .2, Q+2.6), (0, 4.2, 1.6), 28), 'the sluice': ((3.6, -12.8, Q+1.7), (-.3, -11.2, .2), 24), 'the spring steps down': ((-15.6, -6.6, Q+1.7), (-11.6, 1.5, 3.3), 26), 'the brown stream and the root': ((8.4, -8.6, Q+1.7), (13.6, 1.8, 3.9), 24), 'the sap': ((10.9, -6.2, Q+1.6), (14.2, -2.9, 2.0), 32), 'from the terrace': ((-8.2, 1.4, T2+1.7), (1.5, 6.5, 5.5), 24)}
+    g = np.random.default_rng(8)
+    for i in range(170):          # ferns and broad leaves on the slopes at both ends, and along the brow
+        x, y = (g.choice((-1, 1))*g.uniform(19.8, 27), g.uniform(-13, 9)) if i < 130 else (g.choice((-1, 1))*g.uniform(4.9, 19), g.uniform(CLIFF+2.6, CLIFF+5)); z = float(land(np.array(x), np.array(y))); P.plants.append(dict(id=f'slope-{i}', kind=str(g.choice(['fern', 'fern', 'leafy', 'shrub'])), at=[round(x, 2), round(y, 2), round(z-.05, 2)], tall=round(g.uniform(.6, 1.5), 2)))
     P.info = dict(title='The spring quarry', arrival=[-4., -13., Q, 0.]); return P
 
 
@@ -249,7 +305,7 @@ def hall():
         for x, a in ((.02, math.pi/2), (HW-.02, -math.pi/2)): P.put(corbel, (x, y, HH-1.32), a, dry=True)
     for x in (2.2, 9.9, 13.4): P.put(corbel, (x, HD-.02, HH-1.32), 0., dry=True)
     P.put(coping, (CIS[0], CIS[1]-.0, 0.), dry=True, w=CIS[2], l=CIS[3], seed=3, sides=(0, 1, 3)); P.put(broken, (8.7, 3.3, HH), 0., dry=True); P.put(broken, (3.4, 7.4, HH), 1.1, dry=True, w=1.5, seed=2)
-    for x, y, L, d, n, sd in ((2.7, 7.4, 1.4, 1.9, 9, 5), (9.4, 6.6, 1.2, 1.5, 7, 6), (12.6, 8.6, 1.4, 1.2, 7, 7)): P.put(ruins.lianas, (x, y, HH-.02), 0., dry=True, L=L, drop=d, n=n, seed=sd)
+    for x, y, L, d, n, sd in ((3.6, 7.4, 1.8, 2.3, 16, 5), (8.7, 3.3, 1.4, 2.0, 15, 6), (12.6, 7.6, 1.6, 1.6, 12, 7)): P.put(hanging, (x, y, HH-.02), 0., dry=True, L=L, drop=d, n=n, seed=sd)
     for x, y, z, a, L, h, sd in ((HW-.03, 6.9, 1.2, -math.pi/2, 1.4, 3.6, 21), (HW-.03, 4.6, 2.4, -math.pi/2, .9, 2.6, 22), (3.4, HD-.03, 1.9, 0., 1.6, 2.9, 23), (9.1, HD-.03, 2.6, 0., 1.5, 2.4, 24), (.03, 6.4, 2.0, math.pi/2, 1.2, 2.8, 25)): P.put(outside.wall_creeper, (x, y, z), a, dry=True, L=L, h=h, seed=sd, full=.8)
     for x, y, a, L, d, sd in ((CIS[0]-.95, HD-.45, 0., .5, .9, 31), (CIS[0]+.45, HD-.45, 0., .5, 1.1, 32), (HW-.10, 5.7, -math.pi/2, 1.3, .6, 33)): P.put(ruins.curtain, (x, y, SILL-.1 if x < HW-1 else 4.55), a, dry=True, L=L, drop=d, seed=sd)
     for a, b, k in (((HW-.22, 4.4), (HW-.22, 7.4), 7), ((3.3, HD-.22), (3.55, HD-.22), 2), ((8.7, HD-.22), (11.0, HD-.22), 5), ((.25, 6.7), (.25, 7.6), 3), ((2.62, 4.3), (2.62, 4.7), 1)): seam(P, a, b, 0., k, seed=int(b[0]*7+k), tall=(.35, .7))
