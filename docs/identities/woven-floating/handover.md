@@ -18,7 +18,8 @@
 2. **The three studies held so far.** All stand at `short` in [studies.json](studies/studies.json), with what is missing. The reed island wants growth up to the eye. The moot hall wants a darker, wetter floor and smoke. The hall in the ribs wants wear and patches of day.
 3. **One picture still reads as broken: `reed-island-7`,** for its black doorway. The door is in the export. `viewer/explorer/pack.py` reads the `position` of a room's `refs` as metres, and every kit writes them in game units, so no inner leaf is drawn. Whoever owns the explorer can cure it for all kits; [its page](../../explorer.md) says a lane changes nothing there.
 4. **What readers called basic** and is not cured: the hide wall of the hall has few seams, the reed lining is one sheet all round, a few held things (a green jar, a white jar) are the explorer's stand-ins and not ours.
-5. **`tools/handover.py check` fails on 1 to 3.** Merge into main when it passes.
+5. **The walk's one line that may meet a player:** a solid of `ARGWfFamilyHome` hangs lower than its hood is drawn, beside its door. The two floors nobody can see lie under houses.
+6. **`tools/handover.py check` fails on 1 to 3.** Merge into main when it passes.
 
 ## Where things are
 
