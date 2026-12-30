@@ -26,8 +26,15 @@ def ground(x, y):
     z = BASE+.12*n*np.clip((np.hypot(x, y+4)-13)/5, 0, 1)
     side = np.maximum(np.abs(x)-14.5, 0)                      # the hill the cliff is cut in: sheer behind the face, falling away past its two ends
     up = np.clip((y-6.6+.55*side)/(.4+1.05*side), 0, 1)
-    top = (CH*.98+.10*np.clip(y, 0, 40))*np.exp(-(side/24)**2)
+    top = (topz(np.clip(x, -CL/2, CL/2))*.97+.10*np.clip(y, 0, 40))*np.exp(-(side/24)**2)
     return z+np.where((np.abs(x) < 17) & (y < 6.4), 0, 1)*top*up*up*(3-2*up)*(1+.05*n)
+
+
+def topz(x):
+    """The cliff's head: it stands highest over the forge and falls away in steps to both ends."""
+    x = np.asarray(x, float)
+    k = np.clip((np.abs(x-1.5)-6)/10, 0, 1)
+    return CH+.9-4.6*k**1.3+1.1*wave(np.stack([x, 0*x, 0*x], -1), 6.5, 4)+.45*np.sign(wave(np.stack([x, 0*x+3, 0*x], -1), 3.1, 8))
 
 
 def seamline(x):
@@ -57,10 +64,9 @@ def cliff():
     m = Mesh()
     holes = [gapshape(*q) for q in LEDGES]
     mouth = Polygon(arch(-13., -.05, 2.2, 2.5, 8))
-    slot = Polygon([(-15.4, 4.4), (-11., 4.05), (-10.6, 4.4), (-15.2, 4.75)])
-    slot2 = Polygon([(9.9, 7.9), (15.4, 10.2), (15.2, 10.7), (9.8, 8.6)])
-    region = box(-CL/2, -.6, CL/2, CH)
-    for h in (*holes, mouth, slot, slot2):
+    X_ = np.linspace(-CL/2, CL/2, 60)
+    region = Polygon([(-CL/2, -.6), (CL/2, -.6), *np.column_stack((X_, topz(X_)))[::-1]])
+    for h in (*holes, mouth):
         region = region-h
     def shade(P, s, z):
         c = .70+.25*np.clip(z/2.5, 0, 1)+.14*wave(P, 2., 4)
@@ -79,7 +85,7 @@ def cliff():
         m.hull([(x, y, z) for x in (x0-.2, x1+.2) for y in (-.3, 5.4) for z in (z0-.6, z0+.02)])
         for a in (x0-.5, x1+.5):
             m.hull([(a+d, y, z) for d in (-.4, .4) for y in (-.6, 5.4) for z in (z0, z0+GAP)])
-    for h, dp in ((mouth, 2.4), (slot, .9), (slot2, .9)):
+    for h, dp in ((mouth, 2.4),):
         o = np.array(h.exterior.coords)[:-1]
         if not h.exterior.is_ccw:
             o = o[::-1]
@@ -87,10 +93,10 @@ def cliff():
         reveal(m, ROCK, o, face, deep, np.array(.6), foot=True, inner=.12)
         skin(m, ROCK, h, deep, 1.2, col=.05)
     # the turf over the top
-    f = lambda x, y: np.stack([x, y+face(x, np.full(np.shape(x), CH))[..., 1], CH+.35*wave(np.stack([x, y, 0*x], -1), 3., 2)*np.clip(y/1.5, 0, 1)+.10*y], -1)
+    f = lambda x, y: np.stack([x, y+face(x, topz(x))[..., 1]-.12*(y < .2), topz(x)-.03+.35*wave(np.stack([x, y, 0*x], -1), 3., 2)*np.clip(y/1.5, 0, 1)+.10*y], -1)
     skin(m, ROCK, box(-CL/2, 0, CL/2, 9), f, 1.6, tint=lambda P, s, z: np.outer(.55+.12*wave(P, 2., 1), (.62, .85, .36)))
     for a in np.arange(-CL/2, CL/2, 2.):
-        m.hull([(a+d, y, z) for d in (0, 2.) for y in (.8, 3.) for z in (CH-1.5, CH)])
+        m.hull([(a+d, y, z) for d in (0, 2.) for y in (.8, 3.) for z in (8., 9.)])
         if not any(abs(a+1-q[0]) < q[2]/2+1.2 for q in LEDGES) and abs(a+1+13) > 1.6:
             m.hull([(a+d, y, z) for d in (0, 2.) for y in (-.6, 1.6) for z in (-.5, CH-1.5)])
         elif abs(a+1+13) > 1.6:
@@ -160,12 +166,13 @@ def cliffgreen():
             s, h, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(h, float), np.asarray(d, float))
             return face(self.x0+s, self.z0+h, d)
     for i, (x0, w, top, drop) in enumerate(((-15.5, 5.0, CH, 6.5), (-10.4, 4.6, CH, 4.4), (-5.8, 5.6, CH, 5.2), (-.4, 4.4, CH, 3.4), (4.2, 3.6, CH, 4.4), (7.4, 4.6, CH, 3.0), (11.6, 4.2, CH, 6.0), (-15.0, 3.0, 9.0, 2.6), (-7.6, 3.4, 10.0, 2.2), (-11.8, 2.6, 6.9, 1.6), (-3.6, 2.8, 9.2, 1.5), (10.4, 2.6, 7.4, 1.8), (2.8, 2.4, 8.6, 1.2))):
+        top = float(topz(x0+w/2))-.1 if top == CH else top
         r = Rock(x0, w, max(top-7, .2), top-max(top-7, .2))
         L_.climber.spill(m, r, .1, w-.1, L_.LOOK, drop=drop, seed=i+3)
     for i, (x0, high) in enumerate(((-16.2, 5.0), (11.2, 4.6), (-10.8, 3.0), (14.0, 6.0))):
         L_.climber.climb(m, Rock(x0, 3.4, 0, 8), 1.7, L_.LOOK, high=high, wide=2.6, seed=i+21)
     for i, (x0, drop) in enumerate(((-13.0, 5.5), (-7.2, 4.0), (-1.4, 4.6), (4.6, 3.8), (10.4, 5.0), (14.2, 6.5))):
-        L_.over(m, Rock(x0-2, 4, CH-8, 8), 2., drop, .15, i+31, back=1.4, fork=4)
+        L_.over(m, Rock(x0-2, 4, float(topz(x0))-8, 8), 2., drop, .15, i+31, back=1.4, fork=4)
     return m
 
 
@@ -192,8 +199,8 @@ def ledge():
             z0 = z
         n = round((w+1.4)/.95)
         for i in range(n):
-            for j in range(2):
-                C.append(cuboid((x-(w+1.4)/2+(w+1.4)*(i+.5)/n, -.55-1.0*j, z-.24), ((w+1.4)/n-.012, .99, .26+g.uniform(0, .015)), 0))
+            for j in (-1, 0, 1):
+                C.append(cuboid((x-(w+1.4)/2+(w+1.4)*(i+.5)/n, -.55-1.0*j, z-.24-.02*(j < 0)), ((w+1.4)/n-.012, .99, .26+g.uniform(0, .015)), 0))
         m.solid((x, -1.05, z-.13), (w+1.4, 2.0, .28))
         k = K.wall(w+1.4, z-.2, .6, seed=int(z*3)+2, moss=.2, cap=False, side="out") if z > 1 else None
         if k:
@@ -270,7 +277,7 @@ def build():
             S.put("DoorReedS", x+dx-.525, .15, BASE+z+.02, 0, "a door", door=slot)
             S.doors.append(dict(id="house", slot=slot, building=k, key="DoorReedS", to=to, at=[x+dx, .15, BASE+z+.02], turn=0., arrival=[x+dx, -1.3, BASE+z+.02], w=1.05, h=2.03))
     x, z, w = LEDGES[1]
-    S.put("Forge", x+.3, 1.7, BASE+z+.02, 0, "the open forge halfway up"); S.put("Moulds", x-1.6, .2, BASE+z+.04, .1, "clay moulds")
+    S.put("Forge", x+.3, 1.7, BASE+z+.02, 0, "the open forge halfway up"); S.put("Moulds", x-1.5, 1.0, BASE+z+.04, .1, "clay moulds")
     S.fire("forge", "forge", (x+.3, 1.7, BASE+z+.82), .85, "Forge", what="the casting fire")
     S.put("PropDoor", -13., -.55, BASE, 0, "the mine's mouth")
     S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
@@ -280,7 +287,7 @@ def build():
     for i, q in enumerate(((-1.4, -12.6, 5.3), (-7.9, -10.2, 3.5))):
         S.fire(f"smoke{i}", "smoke", (q[0], q[1], BASE+q[2]), None, ("Chimney5", "Chimney3")[i], what="the kilns' smoke")
     S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")
-    for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.62, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.62, LEDGES[2][1]+2.35), (LEDGES[1][0]-2.2, -.62, LEDGES[1][1]+2.5))):
+    for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.62, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.62, LEDGES[2][1]+2.35), (LEDGES[1][0]+2.4, -.62, LEDGES[1][1]+2.5))):
         piece("LampR", lambda: T.lamp(4, .9)[0])
         S.put("LampR", px, py, BASE+pz+.1, 0, "a lamp"); S.fire(f"lamp{i}", "candle", (px, py, BASE+pz-.75), None, "LampR", what="a lamp by a door")
     S.views = {"from the turf": ((-7, -25, 2.6), (1, 0, 5.6), 24), "the casting yard": ((10.4, -16.2, 2.6), (0, -7.6, 2.5), 24), "up the street": ((-10.6, -4.6, 3.0), (1.5, -.6, 5.2), 22), "at the forge": ((-3.6, -2.0, BASE+3.4+1.7), (.9, 2.2, BASE+3.4+1.0), 20), "the chimes": ((7.2, -12.4, 2.5), (13, -7, 2.5), 26), "from the air": ((-24, -24, 19), (0, -3, 4.5), 30), "the mine's mouth": ((-9.6, -6.4, 2.5), (-13.2, 0, 2.0), 26)}
@@ -386,6 +393,8 @@ def house(S):
 def founderdress():
     """A founder's room: a red curtain before the nephew's bed, bells he has cast in a row, a clay mould on the bench, tubes in graded lengths on the props, herbs and a string of beads."""
     m = Mesh()
+    DR.day(m, lambda s, z: np.stack([s, 0*s-.22, z], -1), .70, .80, 1.5, 1.11)
+    DR.lattice(m, lambda s, z: np.stack([s, 0*s, z], -1), .62, .72, 1.5, 1.15)
     m.add(DR.drape(1.5, 2.0, "red", 3, 8, .52), (-.55, 3.28, 2.16))
     m.add(DR.drape(1.2, 1.9, "blue", 5, 7, .5), (2.1, 3.05, 2.1), -1.1)
     for i in range(6):
@@ -419,7 +428,7 @@ def mine(S):
     piece("PropM", lambda: G.prop(2.12, 1.9, 2, False)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
     piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
     R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.055, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
-    R.put("MineA"); R.put("MineB"); R.put("MineMouth", 0, .05, 0, math.pi)
+    piece("MineRoof", mineroof); R.put("MineRoof"); R.put("MineA"); R.put("MineB"); R.put("MineMouth", 0, .05, 0, math.pi)
     p, a = A.frame(A.L)
     R.put("MineEnd", float(p[0])+2.35, float(p[1]), 0, 0); R.put("ClayWall", float(p[0])-.25, float(p[1]), 0, a-math.pi/2, "the clay wall with its prints")
     p2, a2 = B2.frame(B2.L)
@@ -476,6 +485,15 @@ def mine(S):
     R.view("coming in", (.1, .8, 1.7), (.3, 9, 1.2), 18); R.view("where it forks", (.9, 8.6, 1.7), (2.2, 13.5, 1.2), 15); q, _ = A.frame(A.L-3.6)
     R.view("the clay wall", q+[0, .2, 1.65], p+[0, 0, 1.25], 22); R.view("behind the wall", (float(p[0])+.7, float(p[1])+.1, 1.6), (float(p[0])+4.4, float(p[1])-.1, .7), 16); q, _ = B2.frame(1.2)
     R.view("the working face", q+[0, 0, 1.7], p2+[0, 0, 1.1], 18)
+
+
+def mineroof():
+    """The rock over the place where two galleries meet: it closes what their two vaults leave open."""
+    m = Mesh()
+    X, Y = np.meshgrid(np.linspace(-1.6, 6.4, 9), np.linspace(8., 15.8, 9))
+    Z = 2.98+.16*wave(np.stack([X, Y, 0*X], -1), 1.6, 3)
+    m.grid(ROCK, np.stack([X, Y, Z], -1), np.stack([X/6, Y/6], -1), .40, back=True)
+    return m
 
 
 def site_dark(k):

@@ -11,7 +11,7 @@ import ko_gear as G
 import ko_green as L
 import ko_metal as T
 import ko_stone as K
-from ko_base import MOON, ROCK, STONE, Mesh, cuboid, heap, stones, wave
+from ko_base import CLAY, MOON, ROCK, STONE, Mesh, cuboid, heap, stones, wave
 import site_
 from site_ import D, FOOT, LOW, Scene, Space, piece
 
@@ -73,8 +73,8 @@ def models():
     piece("Joint", lambda: Q.joint(4.6, 3.6, 4)[0])
     piece("OldWall", oldwall)
     for i, (p, r) in enumerate((("reaching", 1.0), ("singer", .85), ("drummer", .8), ("listening", 1.05))):
-        piece(f"Figure{i}", lambda p=p, r=r: V.figure(p, r, .12, 4600))
-    piece("Reader", lambda: V.figure("reader", 0, .05, 5200))
+        piece(f"Figure{i}", lambda p=p, r=r: V.figure(p, r*.82, .04, 5600))
+    piece("Reader", lambda: V.figure("reader", 0, .03, 5800))
     piece("RingWall", lambda: ringwall())
     piece("Bier", lambda: G.bier(seed=1, lid="slid"))
     piece("BierShut", lambda: G.bier(seed=2, lid="shut"))
@@ -164,7 +164,7 @@ def bank():
     h = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
     for i, (x, y, r) in enumerate(((-6.6, 2.5, 1.2), (-9.6, 2.7, 1.6), (6.7, 2.6, 1.1), (9.6, 2.7, 1.7), (12.9, 3.3, 1.3), (-12.9, 3.1, 1.2))):
         b = K.boulder(r, i+3, .9)
-        b.shade(lambda P, N: np.where(N[:, 2:] > .30, np.array([.58, .80, .36]), 1.))
+        b.shade(lambda P, N: np.where(N[:, 2:] > .30, np.array([.74, .88, .52]), 1.))
         m.add(b, (x, y, h(x, y)-r*.62), g.uniform(0, 6))
     class Slope(L.Face):                                     # the bank as a creeper reads it: along, down from its brow, and out of the ground
         def __init__(self, x0, wide):
@@ -173,10 +173,17 @@ def bank():
             s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
             x, y = self.x0+s, 1.5+3.5*up/self.H
             return np.stack([x, y-d*.7, ground(x.ravel(), y.ravel()).reshape(x.shape)+d*.7], -1)
-    for i, (x0, w) in enumerate(((-16., 3.6), (-12.8, 3.8), (-9.4, 3.2), (-6.9, 2.4), (4.5, 2.6), (6.8, 3.4), (9.9, 3.6), (13.2, 3.2))):
+    for i, (x0, w) in enumerate(((-16., 3.6), (-12.8, 3.8), (-9.4, 3.2), (-6.9, 2.9), (4.0, 3.1), (6.8, 3.4), (9.9, 3.6), (13.2, 3.2))):
         L.climber.spill(m, Slope(x0, w), .1, w-.1, L.LOOK, drop=(3.2, 2.4, 3.6, 3.0)[i % 4], seed=i+50, back=.6)
         for j in range(2):
             L.climber.climb(m, Slope(x0, w), w*(.3+.4*j), L.LOOK, high=3.6-.5*j, wide=2.3, seed=i*2+j+70)
+    class Brow(Slope):                                       # over the wall's head, from the brow down to its coping
+        def at(self, s, up, d=0.):
+            s, up, d = np.broadcast_arrays(np.asarray(s, float), np.asarray(up, float), np.asarray(d, float))
+            x, y = self.x0+s, 3.3+2.2*up/self.H
+            return np.stack([x, y-d*.6, np.maximum(ground(x.ravel(), y.ravel()).reshape(x.shape), 2.2)+d*.7], -1)
+    for i, (x0, w) in enumerate(((-4.8, 3.4), (-1.7, 3.4), (1.5, 3.5))):
+        L.climber.spill(m, Brow(x0, w), .1, w-.1, L.LOOK, drop=2.4, seed=i+90, back=.6)
     for x0, y0, x1 in ((-6.5, 8.4, -4.4), (-6.5, 8.4, -7.8), (-6.5, 8.4, -10.4), (-1.6, 12.0, -2.2), (9.4, 13.0, 6.2), (9.4, 13.0, 9.9), (-6.5, 8.4, -3.0), (4.0, 9.0, 4.6)):
         n = 9
         P = []
@@ -224,7 +231,7 @@ def build():
     S.put("Menhir0", -4.8, -1.4, None, .4, "a standing stone"); S.put("Menhir3", 5.2, -2.2, None, -.5, "a standing stone"); S.put("Menhir3", -6.4, 3.2, None, 1.2, "a standing stone")
     S.put("Cairn3", -8.4, -4.4, None, .8, "an opened cairn"); S.put("Cairn4", 8.6, .6, None, -.6, "an opened cairn"); S.put("Cairn1", 9.6, 7.6, None, 0, "a cairn on the slope")
     S.put("Rubble", 3.9, 1.0, None, .3, "fallen stones")
-    S.views = {"from the path": ((-3.5, -15.5, 2.5), (.6, 3, 3.4), 26), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-15.5, 1.5, 3.1), (0, 5, 3.6), 26)}
+    S.views = {"from the path": ((-3.5, -15.5, 2.5), (.6, 3, 3.4), 26), "at the gate": ((2.6, -5.2, 2.4), (-.4, 2.4, 2.4), 22), "from the slope": ((15, -6, 6.4), (0, 4, 3), 28), "from the west": ((-13.5, -5.5, 2.6), (0, 3.4, 2.9), 26)}
     clear = [(-.5, y, 1.9) for y in range(-30, 3, 2)]+[(-15.5, 1.5, 3), (15, -6, 3), (2.6, -5.2, 2.5), (-3.5, -15.5, 3)]
     S.put("PathMouth", 0, 0, 0, 0, "the old path")
     S.grow(FOOT, [(x+.4*(i % 3), y) for i, (x, y) in enumerate([(s*(2.2+.55*j), 1.35-.10*j) for s in (-1, 1) for j in range(6)]+[(-4.8, -2.1), (5.2, -2.9), (-6.4, 2.6), (8.4, -.4), (-8.4, -5.2), (-7.3, -3.7), (4.3, .1)])], 5, clear)
@@ -232,7 +239,7 @@ def build():
     S.grow((("fern", .5, 1.2), ("leafy", .7, 1.4), ("fern", .6, 1.1), ("shrub", .8, 1.5)), [(x+.35*math.sin(x*7+y*3), y) for x in np.arange(-15, 15.5, 1.05) for y in np.arange(1.7, 6.6, 1.0) if abs(x) > 4.7 or y > 4.6], 16, clear[:-4])
     S.put("Bank", 0, 0, 0, 0, "rock and roots in the bank")
     S.forest(12, 52, 80, 31, gaps=[(248, 284)], clear=clear+[(4.6, 9.5, 5.5), (0, 0, 9)])
-    S.grow((("tree", 10., 13.),), [(-6.5, 8.6), (9.4, 13.5), (-1.6, 12.4), (-12, 6.5)], 8)
+    S.grow((("tree", 10., 13.),), [(-6.5, 8.6), (9.4, 13.5), (-1.6, 12.4), (-12.6, 7.5)], 8)
     for i, (k, x, y, h) in enumerate((("fern", -3.2, .9, .8), ("fern", 5.9, -.6, .7), ("shrub", 7.4, 4.4, 1.3), ("shrub", -8.6, 5.2, 1.4), ("leafy", -5.4, 1.6, 1.1), ("tree", -14, 12, 10), ("tree", 15, 16, 12), ("fern", 2.6, -2.9, .5))):
         S.plants.append(dict(id=f"deep/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
     mouth(S)
@@ -309,6 +316,13 @@ def gallery(S):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
         X.wax(w, (*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16)
+    for a in (A0+14, A0+72, A0+128, A0+190, A0+252, A0+318, A0+372, A0+404):              # each lamp: a bowl of clay on a stone let into the wall
+        p, y = PATH.frame(at(a))
+        n = np.array([math.sin(y), -math.cos(y)])
+        q = p[:2]+n*(W/2-.12)
+        stones(w, [cuboid((*(p[:2]+n*(W/2-.02)), float(p[2])+.80), (.34, .36, .12), y, top=1.08)], STONE, .8, .025, .006)
+        w.lathe(CLAY, (*q, float(p[2])+.92), [(.0, 0), (.06, .005), (.10, .035), (.105, .055)], 10, .55)
+        w.lathe(CLAY, (*q, float(p[2])+.925), [(.0, .032), (.092, .036)], 10, .22)
     for i, s in enumerate((9.0, 19.5, 30.0, 38.0)):
         p, y = PATH.frame(s)
         L.hanging(w, [p+[0, 0, WALL+W/2-.05], p+[.4*math.cos(y), .4*math.sin(y), WALL+W/2-.12]], (.25, .7), .018, i, 3)
@@ -316,7 +330,7 @@ def gallery(S):
         p, y = PATH.frame(s)
         n = np.array([math.sin(y), -math.cos(y)])
         R.flames((*(p[:2]+n*(W/2-.14)), float(p[2])+.03), 6, i, .16, few=2)
-    piece("GalleryDress", w); R.put("GalleryDress")
+    piece("GalleryDress", w, big=True); R.put("GalleryDress")
     R.left += [dict(id="way", at="zone:A", why="a way down for people carrying the dead"), *[dict(id=f"w{q}", at="zone:A", wall=q, why="graves and windows") for q in "nesw"]]
     R.gives = [dict(kind="treasure", what="the robber's hidden crate"), dict(kind="treasure", what="the opened graves' masks")]
     p, y = PATH.frame(1.6)
@@ -351,7 +365,7 @@ def cairns(S):
         R.put(f"Figure{i}", 8.55*math.cos(a*D), 8.55*math.sin(a*D), .05, a*D-math.pi/2, "a figure half out of the rock")
     R.put("Reader", 7.0, .4, .05, -math.pi/2, "the finished statue, a book in her lap")
     R.put("Bier", 3.0, .2, .02, .35, "a headman's coffin, its lid slid"); R.put("BierShut", -3.4, 7.3, .1, 1.3, "a coffin")
-    R.put("Lamp", 2.4, -2.2, 3.4); R.put("Strings2", .1, 8.6, 2.9, 0, "a torn curtain of beads")
+    piece("LampWire", lambda: (lambda m: (T.wire(m, [(0, 0, 0), (0, 0, 4.6)], .009, sides=4), m)[1])(Mesh())); R.put("LampWire", 2.4, -2.2, 3.4, 0, "the lamp's wire, up to the rock"); R.put("Lamp", 2.4, -2.2, 3.4); R.put("Strings2", .1, 8.6, 2.9, 0, "a torn curtain of beads")
     for slot, a, to, says, partner in (("mouth", -80, "deep", "out to the hillside", "deep/mouth/out"), ("cairns", 90, "ChimeGallery", "up the chime gallery", "deep/gallery/low")):
         x, y = 10.05*math.cos(a*D), 10.05*math.sin(a*D)
         R.door(f"{slot}/in", x, y, 0, a+180, 1.7, 2.6, to, says, leaf="ChimeDoor", partner=partner)

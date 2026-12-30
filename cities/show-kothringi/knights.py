@@ -117,8 +117,8 @@ def models():
     piece("HearthPot", lambda: G.hearth(.7, 3, True))
     piece("TombDome", lambda: K.drum(2.9, 1.7, .5, holes=[dict(a=-90, w=1.2, h=2.05), dict(a=90, w=2.6, h=1.6, square=True, frame=False)][:1], top=lambda a: np.where(np.abs((np.asarray(a)+90+180) % 360-180) < 16, 2.1, 1.7), side="in", seed=9, moss=.03).add(K.corbel(2.9, 1.7, 2.5, 7, side="in", seed=3)).add(K.disc(Mesh(), 3.1, 0, seed=4)), big=True)
     piece("TombDoor", lambda: tombdoor())
-    piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0), (0, 0, .87)))
-    piece("TombDress", tombdress); piece("BarracksDress", barracksdress, big=True)
+    piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0), (0, 0, .87)), big=True)
+    piece("TombDress", tombdress, big=True); piece("BarracksDress", barracksdress, big=True)
     piece("Cairn4", lambda: K.cairn(1.7, "hive", 4, 26, True, .46))
     piece("ShelfC2", lambda: G.curved_shelf(2.9, -32, 32, (.8, 1.3)))
     piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
@@ -159,7 +159,11 @@ def tombdress():
     n = 90
     a, t = g.uniform(0, math.tau, n), g.uniform(.05, .92, n)
     r = 2.9*np.sqrt(np.maximum(0, 1-(t*.985)**2.1))-.05
-    K.bead(m, np.stack([r*np.cos(a), r*np.sin(a), 1.7+2.5*t], 1), g.uniform(.018, .042, n), g.integers(0, 4, n))
+    q = g.uniform(.014, .030, n)
+    P = np.stack([(r+.03)*np.cos(a), (r+.03)*np.sin(a), 1.7+2.5*t], 1)
+    N = np.stack([-np.cos(a), -np.sin(a), -.9*t], 1)
+    K.setting(m, P, N, q)
+    K.bead(m, P+N/np.linalg.norm(N, axis=1)[:, None]*q[:, None]*.35, q, g.integers(0, 4, n))
     C = []
     for row, (z, h) in enumerate(((0, .62), (.63, .52))):
         for i in range(5-row):
@@ -178,7 +182,8 @@ def tombdress():
 def barracksdress():
     """What time has let in and what the sick were given: roots through the vault, blankets on the bunks, cold lamps, leaves of wax, tallies cut in the wall."""
     m, g = Mesh(), np.random.default_rng(4)
-    L_.hanging(m, [(-1.2, 6.2, 4.2), (.9, 6.6, 4.3), (.2, 12.4, 4.55), (-1.6, 11.8, 4.0)], (.6, 1.9), .035, 7, 4)
+    top = lambda x: WALL+math.sqrt((W/2)**2-x*x)+.10
+    L_.hanging(m, [(x, y, top(x)) for x, y in ((-1.2, 6.2), (.9, 6.6), (.2, 12.4), (-1.6, 11.8))], (.6, 1.9), .035, 7, 4)
     for s in (-1, 1):
         for j, y in enumerate((1.75, 4.95, 6.95 if s < 0 else 7.15, 10.0, 13.5)):
             if (s, j) in ((-1, 2), (1, 3)):
@@ -187,7 +192,7 @@ def barracksdress():
     for y in (2.6, 7.8, 13.0):
         l, _ = T.lamp(int(y), .8)
         m.add(l, (0, y, 3.9))
-        T.wire(m, [(0, y, 3.9), (0, y, 4.7)], .008, sides=3)
+        T.wire(m, [(0, y, 3.9), (0, y, 4.78)], .010, sides=3)
     for i, (x, y, z) in enumerate(((-2.7, 3.2, .98), (2.7, 8.0, .98), (-2.3, 9.0, .03), (2.2, 5.9, .03))):
         X.wax(m, (x, y, z), 5, i+3, .12)
     for i in range(23):                                     # days, cut in fives beside the door
@@ -311,7 +316,7 @@ def barracks(S):
 def tomb(S):
     R = Space(S, "CaptainsTomb", "The captain's tomb", "a dry-stone dome built across an older road, with the captain in the middle of it", "temple", "the dead knights", ambient=.06, tone=(.8, .9, 1.), tall=3.4, exposure=1., zone=(-2.6, -2.6, 2.6, 2.6))
     R.put("TombDome"); R.put("TombDress"); R.put("CaptainBier", 0, .55, 0, 0, "the captain's coffin"); R.put("ShelfC2", 0, 0, 0, math.pi/2, "shelves for what he owned")
-    R.put("Lamp2", 0, .1, 3.55)
+    piece("LampWire2", lambda: (lambda m: (T.wire(m, [(0, 0, 0), (0, 0, .62)], .010, sides=4), m)[1])(Mesh())); R.put("LampWire2", 0, .1, 3.55, 0, "the lamp's wire"); R.put("Lamp2", 0, .1, 3.55)
     R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLamp2", at=[0, .1, 2.80], light=True, why="lit again by those who opened the door"))
     for i, q in enumerate(((-1.0, -.02, .17), (.95, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))):
         R.flames(q, 6, i+20, .18, few=2)

@@ -181,6 +181,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         if q.get("day"):
             import ko_dress
             ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])
+            ko_dress.lattice(m, lambda s, v, side=side: f(s, v if side == "l" else V-v, dp*.5), q["w"], q["h"], q["s"], q["z"])
         if kind in ("niche", "grave", "opened"):
             skin(m, mat, Polygon(o), fb, 1., col=.72)
         p, yaw = path.frame(q["s"])

@@ -13,7 +13,7 @@ from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 S = masonry.Stone
 GREY = dict(base=(188, 185, 173), pale=(226, 222, 210), joint=(124, 115, 95), others=(((164, 162, 152), .24), ((200, 190, 168), .22), ((148, 148, 140), .12), ((178, 168, 154), .12)))
 FIELD = S(**GREY, grain="rock_08", lay="slabs", slabs=290, flat=2., even=2, gap=.007, deep=.019, proud=.020, tilt=.016, rough=.0036, corner=.034, crooked=.010, chips=.5, vary=.5, belly=.010, moss=.10, stain=.45, seed=61, depth=.60)
-PLAIN = S(base=(188, 185, 174), pale=(224, 220, 208), joint=(188, 185, 174), grain="rock_08", lay="slabs", slabs=1, gap=.0, deep=.0, proud=.0, rough=.0030, chips=.0, vary=.1, belly=.0, moss=.08, stain=.30, seed=62, depth=.34)
+PLAIN = S(base=(188, 185, 174), pale=(224, 220, 208), joint=(188, 185, 174), grain="rock_08", lay="slabs", slabs=1, gap=.0, deep=.0, proud=.0, tilt=.0, rough=.0030, chips=.0, vary=.1, belly=.0, moss=.08, stain=.30, seed=62, depth=.34)
 PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.25, seed=63, depth=.7)
 
 
@@ -21,6 +21,11 @@ def beads():
     """Glass for beads: red, blue, gold and green in the four quarters."""
     t = [((176, 34, 26), 1.), ((34, 74, 168), 1.), ((222, 158, 44), 1.), ((40, 132, 84), 1.)]
     return glass.four({'rbgn'[i]: glass.Window(pattern="square", panes=(1, 1), tints=(c,), lead=tuple(int(v*.8) for v in c[0]), bar=.002, raised=.001, clear=.9, tilt=.1, lamp=(255, 236, 205), inside=1., even=1., dirt=.05, seed=i+3) for i, c in enumerate(t)})
+
+
+def dim(r, k=.30):
+    """Beads give a third of their light: more, and they lose their round and read as paint."""
+    return tuple(v*k if i > 3 and isinstance(v, np.ndarray) else v for i, v in enumerate(r))
 
 
 # ---- carving: one metre cells, four across and four down the sheet, cut into the plain stone. 'cell' in ko_carve picks one.
@@ -127,7 +132,7 @@ def rock():
 
 
 def moonclay():
-    return plaster.plaster(plaster.Plaster(base=(226, 218, 200), under=(196, 180, 152), beneath='mud', flaked=.05, fallen=.012, runs=0., damp=0., seed=66))
+    return plaster.plaster(plaster.Plaster(base=(226, 218, 200), under=(196, 180, 152), beneath='mud', flaked=.03, fallen=.0, runs=0., damp=0., seed=66))
 
 
 CU = metal.Metal(base=(82, 98, 76), bright=(146, 128, 88), skin=(70, 96, 78), blows=0., dents=.3, drawn=.2, chased=.4, pits=.5, skinned=.5, rub=.40, green=.95, greencolour=(92, 142, 118), gloss=.7, seed=7)
@@ -135,7 +140,7 @@ FE = metal.Metal(base=(58, 48, 42), bright=(120, 104, 90), skin=(40, 30, 24), ru
 CLOTH_LOOK = cloth.Cloth(cells=dict(red=((158, 44, 34), (214, 168, 84), "dagged:band"), blue=((44, 74, 122), (206, 178, 120), "fringe:step"), yellow=((206, 156, 58), (138, 48, 36), "scallop:stripe"), hide=((122, 96, 68), (84, 62, 44), "hide")), fade=.35, dirt=.4, folds=.6, seed=74)
 MAKE = {
     "KoField": lambda: masonry.stone(FIELD), "KoStone": lambda: masonry.stone(PLAIN), "KoPave": lambda: masonry.stone(PAVE), "KoRock": rock, "KoCarve": carving,
-    "KoMetal": lambda: metal.pair(CU, FE), "KoBead": beads,
+    "KoMetal": lambda: metal.pair(CU, FE), "KoBead": lambda: dim(beads()),
     "KoFibre": lambda: fibre.sheet(fibre.Fibre(straw=(172, 154, 116), cane=(140, 122, 90), rope=(128, 114, 88), dark=(66, 56, 42), age=.6, wet=.25, seed=71)),
     "KoReed": lambda: fibre.sheet(fibre.Fibre(straw=(178, 146, 88), cane=(156, 122, 72), rope=(150, 126, 88), dye=(150, 52, 38), weave="lozenge", age=.22, wet=.08, seed=72)),
     "KoWood": lambda: wood.timber(wood.Wood(base=(98, 76, 56), grey=.42, wear=.5, checks=.75, seed=73)),
@@ -149,7 +154,7 @@ def daylight(n=512):
     """What stands behind a window or the eye of a roof, seen from a dim room: pale haze over blurred leaves. It gives light and has no edge in it."""
     y = 1-(np.mgrid[0:n, 0:n][0].astype("f4")+.5)/n
     a, b = (noise(k, 2, hi, 1.4, shape=(n, n)) for k, hi in ((5, 9), (6, 24)))
-    c = mix(np.array([.62, .74, .62], "f4"), np.array([.20, .34, .12], "f4"), ease(.62-y+.24*a, .0, .5))
+    c = mix(np.array([.62, .74, .62], "f4"), np.array([.20, .34, .12], "f4"), ease(.42-y+.24*a, .0, .6))
     c = c*(1+.16*b)[..., None]
     c = np.stack([blur(c[..., i], 5) for i in range(3)], -1).clip(0, 1)
     z = np.zeros((n, n), "f4")

@@ -1131,7 +1131,21 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/20-Lamp",
+   "id": "show-kothringi/CairnHall/20-LampWire",
+   "mesh": "ARGKoLampWire",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.4,
+    -2.2,
+    3.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/CairnHall"
+  },
+  {
+   "id": "show-kothringi/CairnHall/21-Lamp",
    "mesh": "ARGKoLamp",
    "type": "STAT",
    "slot": null,
@@ -1145,7 +1159,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/21-Strings2",
+   "id": "show-kothringi/CairnHall/22-Strings2",
    "mesh": "ARGKoStrings2",
    "type": "STAT",
    "slot": null,
@@ -1159,7 +1173,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/22-ChimeDoor",
+   "id": "show-kothringi/CairnHall/23-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
    "slot": "show-kothringi/deep/mouth/in",
@@ -1173,7 +1187,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/23-Behind",
+   "id": "show-kothringi/CairnHall/24-Behind",
    "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,
@@ -1187,7 +1201,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/24-ChimeDoor",
+   "id": "show-kothringi/CairnHall/25-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
    "slot": "show-kothringi/deep/cairns/in",
@@ -1201,7 +1215,7 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/25-Behind",
+   "id": "show-kothringi/CairnHall/26-Behind",
    "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,

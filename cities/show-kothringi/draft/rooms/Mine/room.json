@@ -564,7 +564,21 @@
  "mostLightsAtOneSpot": 6,
  "refs": [
   {
-   "id": "show-kothringi/Mine/0-MineA",
+   "id": "show-kothringi/Mine/0-MineRoof",
+   "mesh": "ARGKoMineRoof",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Mine"
+  },
+  {
+   "id": "show-kothringi/Mine/1-MineA",
    "mesh": "ARGKoMineA",
    "type": "STAT",
    "slot": null,
@@ -578,7 +592,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/1-MineB",
+   "id": "show-kothringi/Mine/2-MineB",
    "mesh": "ARGKoMineB",
    "type": "STAT",
    "slot": null,
@@ -592,7 +606,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/2-MineMouth",
+   "id": "show-kothringi/Mine/3-MineMouth",
    "mesh": "ARGKoMineMouth",
    "type": "STAT",
    "slot": null,
@@ -606,7 +620,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/3-MineEnd",
+   "id": "show-kothringi/Mine/4-MineEnd",
    "mesh": "ARGKoMineEnd",
    "type": "STAT",
    "slot": null,
@@ -620,7 +634,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/4-ClayWall",
+   "id": "show-kothringi/Mine/5-ClayWall",
    "mesh": "ARGKoClayWall",
    "type": "STAT",
    "slot": null,
@@ -634,7 +648,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/5-MineFace",
+   "id": "show-kothringi/Mine/6-MineFace",
    "mesh": "ARGKoMineFace",
    "type": "STAT",
    "slot": null,
@@ -648,7 +662,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/6-PropM2",
+   "id": "show-kothringi/Mine/7-PropM2",
    "mesh": "ARGKoPropM2",
    "type": "STAT",
    "slot": null,
@@ -662,7 +676,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/7-PropM",
+   "id": "show-kothringi/Mine/8-PropM",
    "mesh": "ARGKoPropM",
    "type": "STAT",
    "slot": null,
@@ -676,7 +690,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/8-PropM2",
+   "id": "show-kothringi/Mine/9-PropM2",
    "mesh": "ARGKoPropM2",
    "type": "STAT",
    "slot": null,
@@ -690,7 +704,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/9-PropM",
+   "id": "show-kothringi/Mine/10-PropM",
    "mesh": "ARGKoPropM",
    "type": "STAT",
    "slot": null,
@@ -704,7 +718,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/10-PropM2",
+   "id": "show-kothringi/Mine/11-PropM2",
    "mesh": "ARGKoPropM2",
    "type": "STAT",
    "slot": null,
@@ -718,7 +732,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/11-PropM",
+   "id": "show-kothringi/Mine/12-PropM",
    "mesh": "ARGKoPropM",
    "type": "STAT",
    "slot": null,
@@ -732,7 +746,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/12-PropM",
+   "id": "show-kothringi/Mine/13-PropM",
    "mesh": "ARGKoPropM",
    "type": "STAT",
    "slot": null,
@@ -746,7 +760,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/13-OreVein",
+   "id": "show-kothringi/Mine/14-OreVein",
    "mesh": "ARGKoOreVein",
    "type": "STAT",
    "slot": null,
@@ -760,7 +774,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/14-OreVein",
+   "id": "show-kothringi/Mine/15-OreVein",
    "mesh": "ARGKoOreVein",
    "type": "STAT",
    "slot": null,
@@ -774,7 +788,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/15-OreVein",
+   "id": "show-kothringi/Mine/16-OreVein",
    "mesh": "ARGKoOreVein",
    "type": "STAT",
    "slot": null,
@@ -788,7 +802,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/16-Grave",
+   "id": "show-kothringi/Mine/17-Grave",
    "mesh": "ARGKoGrave",
    "type": "STAT",
    "slot": null,
@@ -802,7 +816,7 @@
    "section": "show-kothringi/Mine"
   },
   {
-   "id": "show-kothringi/Mine/17-MineDress",
+   "id": "show-kothringi/Mine/18-MineDress",
    "mesh": "ARGKoMineDress",
    "type": "STAT",
    "slot": null,

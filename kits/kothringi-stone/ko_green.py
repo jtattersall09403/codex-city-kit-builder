@@ -76,12 +76,12 @@ def over(m, face, s, drop=2., r=.10, seed=0, back=.8, fork=3):
     top = [face.at(s+g.uniform(-.2, .2), H+.10, -back), face.at(s, H+.17, -.25), face.at(s+g.uniform(-.1, .1), H+.05, .10)]
     for i in range(fork):
         L, x, P = drop*g.uniform(.55, 1.), s, list(top)
-        w = g.uniform(-1, 1)+(i-(fork-1)/2)*.9
+        w = g.uniform(-.5, .5)+(i-(fork-1)/2)*.55
         n = max(3, round(L/.45))
         for j in range(1, n+1):
             t = j/n
             x = s+w*t*.7*min(1., L/1.5)+.10*math.sin(j*2.1+seed+i)
-            P.append(face.at(x, H-L*t, .07*(1-.4*t)+.03*math.sin(j*1.7+i)))
+            P.append(face.at(x, H-L*t, .035*(1-.5*t)+.015*math.sin(j*1.7+i)))
         limb(m, P, r*g.uniform(.6, 1.), .014, seed+i)
 
 

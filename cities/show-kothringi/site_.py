@@ -114,7 +114,7 @@ class Scene:
         clear = [*clear, *((e[0]+(l[0]-e[0])*t/max(math.hypot(l[0]-e[0], l[1]-e[1]), 1), e[1]+(l[1]-e[1])*t/max(math.hypot(l[0]-e[0], l[1]-e[1]), 1), 1.9+.12*t) for e, l, _ in getattr(self, "views", {}).values() for t in (0, 2.5, 5, 7.5))]      # nor before an eye that looks at the scene
         for x, y in spots:
             k, lo, hi = kinds[int(g.integers(len(kinds)))]
-            if any(math.hypot(x-a, y-b) < r for a, b, r in clear) or (self.water is not None and self.g(x, y) < self.water+.12):
+            if any(math.hypot(x-a, y-b) < r for a, b, r in clear) or (hi > 8 and self.seen(x, y, 2.6)) or (self.water is not None and self.g(x, y) < self.water+.12):
                 continue
             self.plants.append(dict(id=f"{self.name}/g{len(self.plants)}", kind=k, at=[float(x), float(y), self.g(x, y)-.03], tall=round(float(g.uniform(lo, hi)), 2), turn=round(float(g.uniform(0, 6.28)), 2)))
 

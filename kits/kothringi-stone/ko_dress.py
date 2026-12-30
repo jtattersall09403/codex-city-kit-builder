@@ -32,12 +32,12 @@ def bunch(m, at, L=.45, w=.26, seed=0, dry=.5):
     craft.rope(m, [at+[0, 0, .07], at-[0, 0, .05]], .006, OLD, sides=3, tail=False)
 
 
-def herbs(w=1.4, n=5, seed=0, L=.42):
-    """A bar of bunches: the bar lies along x at z = 0 and hangs by two cords from .35 over it."""
+def herbs(w=1.4, n=5, seed=0, L=.42, up=.35):
+    """A bar of bunches: the bar lies along x at z = 0 and hangs by two cords from `up` over it: give the height of the roof there."""
     m, g = Mesh(), np.random.default_rng(seed)
     craft.member(m, (-w/2, 0, 0), (w/2, 0, 0), .035, .035, TIMBER, "beam0", arris=.006)
     for s in (-1, 1):
-        craft.rope(m, [(s*w*.42, 0, .35), (s*w*.42, 0, -.02)], .008, NEW, sides=4, tail=False)
+        craft.rope(m, [(s*w*.42, 0, up), (s*w*.42, 0, -.02)], .008, NEW, sides=4, tail=False)
     for i in range(n):
         bunch(m, (-w/2+w*(i+.5)/n+g.uniform(-.03, .03), 0, -.05), L*g.uniform(.75, 1.1), .24, seed*7+i, g.uniform(.55, 1.))
     return m
@@ -79,7 +79,7 @@ def drape(w=1.3, h=1.9, colour="red", seed=0, folds=7, drawn=.72):
     S, Q = np.linspace(0, 1, folds*4+1), np.linspace(0, 1, 7)
     waist = 1-.38*np.exp(-((Q-.62)/.20)**2)
     P = np.array([[(-w/2+w*drawn*(s*k+(1-k)*.15), (.075*math.sin(s*folds*math.tau+seed)*(.55+.45*t)+.02*math.sin(s*9+t*5))*(1-.4*(1-k)), -h*t+.015*math.sin(s*folds*math.tau)) for s in S] for t, k in zip(Q, waist)])
-    U = np.stack(np.broadcast_arrays(S*w*1.5/st.metres, np.asarray(st.v(colour, .04+.90*Q))[:, None]), -1)
+    U = np.stack(np.broadcast_arrays(S*w*1.5/st.metres, np.asarray(st.v(colour, .04+.50*Q))[:, None]), -1)
     C = np.clip((.70+.30*np.cos(S*folds*math.tau+seed-.4))[None]*np.linspace(1., .85, 7)[:, None], 0, 1)[..., None]*np.ones(3)
     m.grid(st.mat, P, U, C)
     for i in range(folds+1):
@@ -132,6 +132,23 @@ def day(m, f, w, h, s=0., z=0., mat=DAY):
     m.quad(mat, *P[::-1], uv[::-1], 1.)
 
 
+def hung(m, q, at, top, a=0.):
+    """q hung at a place by a wire that goes up to `top`, with the turns that hold it to the pole there."""
+    m.add(q, at, a)
+    T.wire(m, [(at[0], at[1], at[2]), (at[0], at[1], top)], .009, sides=4)
+    T.tie(m, (at[0], at[1], top-.02), (1, .3, 0), .05, 2, .010)
+
+
+def lattice(m, f, w, h, s, z, n=2):
+    """Two or three thin bars before a window, let into its stone. f as for `day`, at the plane where they stand."""
+    for i in range(n):
+        u = (i+1)/(n+1)-.5
+        a, b = (np.asarray(f(np.array(s+u*w), np.array(z+v*h)), float).reshape(3) for v in (0, 1.))
+        craft.member(m, a, b, .024, .024, IRON, "bar", arris=0)
+    a, b = (np.asarray(f(np.array(s+u*w), np.array(z+.52*h)), float).reshape(3) for u in (-.5, .5))
+    craft.member(m, a, b, .022, .022, IRON, "bar", arris=0)
+
+
 def shutter(m, at, yaw, w=.5, h=.7, seed=0):
     """A small plank shutter stood open beside a window: its hinge at `at` (the opening's foot on one side), swung out by `yaw`."""
     c, s = math.cos(yaw), math.sin(yaw)
@@ -169,7 +186,9 @@ def basket_house(r=1.5, h=2.1, seed=0):
     m.add(K.mend(r+.45, -.06, r*.72, seed))
     for i in range(3):
         a = i*math.tau/3+.5
-        T.wire(m, [(r*math.cos(a), r*math.sin(a), .0), (r*.9*math.cos(a), r*.9*math.sin(a), r*.55), (0, 0, r*1.9)], .022)
+        T.wire(m, [(r*math.cos(a), r*math.sin(a), .0), (r*.9*math.cos(a), r*.9*math.sin(a), r*.55), (.10*math.cos(a), .10*math.sin(a), r*1.9)], .022)
+    T.tie(m, (0, 0, r*1.9-.04), (0, 0, 1), .10, 5, .022)
+    T.wire(m, [(0, 0, r*1.9-.1), (0, 0, r*1.9+.45)], .035)
     for i in range(5):
         a = i*math.tau/5+.2
         T.tube(m, (r*.7*math.cos(a), r*.7*math.sin(a), -h-.04), .3+.1*(i % 3), .022, i+seed)

@@ -232,12 +232,13 @@ def build():
     mid, d = (ta+tb)/2, tb-ta
     yaw = math.atan2(d[1], d[0])
     n = max(1, round((np.hypot(*d[:2])-2.4)/8.6))
-    piece("StreetDeck", lambda: T.deck(float(np.hypot(*d[:2])-2.5), 2.0, .55, 3), big=True)
+    piece("StreetDeck", lambda: T.deck(float(np.hypot(*d[:2])-2.5), 2.0, .55, 3, hung=1.9), big=True)
     S.put("StreetDeck", *(mid+[0, 0, .03]), yaw, "the hung street")
-    for i, (t, drop) in enumerate(((.24, 3.1), (.52, 3.5), (.80, 3.0))):                # houses hung under the street, each on its own three wires
-        q = ta+(tb-ta)*t
-        S.put(f"Hung{i}", q[0]+(.3 if i % 2 else -.4), q[1], q[2]-.55-drop, (.25, -.2, .1)[i], "a hung house of reed")
-        S.fire(f"hung{i}", "candle", (q[0]+(.3 if i % 2 else -.4), q[1], q[2]-.75-drop), None, f"Hung{i}", what="a lamp in a hung house's window")
+    for i, t in enumerate((.24, .52, .80)):                                     # houses hung under the street, each by its own cable from the deck's
+        q, r = ta+(tb-ta)*t, (1.35, 1.55, 1.25)[i]
+        z = q[2]-4*.55*t*(1-t)-.42-1.9*r
+        S.put(f"Hung{i}", q[0], q[1], z, (.25, -.2, .1)[i], "a hung house of reed")
+        S.fire(f"hung{i}", "candle", (q[0], q[1], z-.3), None, f"Hung{i}", what="a lamp in a hung house's window")
     for i, w in enumerate(WASH):
         S.put(f"Wash{i}", *w[0], 0, "dyed cloth drying on a line")
     for i in range(5):
@@ -486,19 +487,27 @@ def shutters(m, r, holes):
             X.shutter(m, ((r-.05)*math.cos(a), (r-.05)*math.sin(a), q["z"]), a+math.pi/2+.55, q["w"]*.95, q["h"]*.98, i)
 
 
+def lampwires(m, spots, roof):
+    """The wire each lamp hangs by, from its ring to the roof over it."""
+    for x, y, z in spots:
+        T.wire(m, [(x, y, z-.02), (x, y, roof(x, y))], .009, sides=4)
+        T.tie(m, (x, y, roof(x, y)-.03), (1, .3, 0), .05, 2, .010)
+
+
 def shopdress():
     """The relic-smith's walls: coils of wire on pegs, a red cloth over his bed, a drawn curtain, straps and strings of beads for sale, chimes under the roof."""
     m = Mesh()
+    lampwires(m, ((.3, -.6, 3.3), (-.2, 3.0, 3.35), (-3.1, -.5, 3.0)), lambda x, y: K.under(5.55, 2.52, 3.7, x, y))
     shutters(m, 4.5, SHOP)
     around(m, X.pegs(1.3, 4, 3, .9), 4.42, 117, 1.95)
     around(m, X.drape(1.5, 1.75, "blue", 2, 7, .6), 4.44, 215, 2.05)
-    m.add(X.herbs(1.1, 5, 6, .36), (-2.4, 2.2, 2.95), .8)
+    m.add(X.herbs(1.1, 5, 6, .36, K.under(5.55, 2.52, 3.7, -2.4, 2.2)-2.95), (-2.4, 2.2, 2.95), .8)
     for a, c, w in ((-12, "red", 1.1), (190, "yellow", 1.2)):
         q = Mesh().add(awning([(-w/2, -.06, .95), (w/2, -.06, .95), (w/2, -.06, 2.15), (-w/2, -.06, 2.15)], c, abs(int(a))+9))
         craft.member(q, (-w/2-.1, -.05, 2.17), (w/2+.1, -.05, 2.17), .045, .045, TIMBER, "beam0", arris=.006)
         around(m, q, 4.44, a)
     for i, (x, y) in enumerate(((2.0, 1.4), (-1.6, -1.9))):
-        m.add(T.cluster(5, .5, .13, i+13), (x, y, 3.6))
+        X.hung(m, T.cluster(5, .5, .13, i+13), (x, y, 3.6), K.under(5.55, 2.52, 3.7, x, y))
     around(m, T.curtain(1.0, .62, 7, 5, .1), 4.40, -62, 2.10)
     return m
 
@@ -506,8 +515,9 @@ def shopdress():
 def cellardress():
     """Nets on pegs, traps hung from the vault, floats, wax and roots; what the flood has left on the wall."""
     m, g = Mesh(), np.random.default_rng(5)
+    lampwires(m, ((.4, -.6, 3.0),), lambda x, y: K.under_corbel(3.3, 1.6, 1.9, x, y))
     around(m, X.pegs(1.3, 4, 8, .2), 3.22, 215, 2.05)
-    L_.hanging(m, [(-1.6, 1.8, 3.0), (.6, 2.2, 2.85), (-2.0, -.6, 2.8)], (.4, 1.1), .025, 4, 4)
+    L_.hanging(m, [(x, y, K.under_corbel(3.3, 1.6, 1.9, x, y)) for x, y in ((-1.6, 1.8), (.6, 2.2), (-2.0, -.6))], (.4, 1.1), .025, 4, 4)
     X.coil(m, (.95, -1.25, .80), .24, 5, False, 3, True)
     X.coil(m, (-1.55, -2.0, .80), .20, 4, True, 6, True)
     f = lambda s, z: np.stack([3.78*np.cos(100*D-s/3.78), 3.78*np.sin(100*D-s/3.78), z], -1)
@@ -534,11 +544,11 @@ def weaverdress():
     T.wire(q, [(-.45, -.16, 1.1), (0, -.18, 1.14), (.45, -.16, 1.1)], .016, strands=True)
     around(m, q, 3.24, 146)
     for i, (x, y, z, a) in enumerate(((-1.2, 1.1, 2.9, .4), (1.3, -.6, 2.9, 1.9))):
-        m.add(X.herbs(1.1, 5, i+11, .44), (x, y, z), a)
+        m.add(X.herbs(1.1, 5, i+11, .44, K.under(4.35, 2.52, 2.9, x, y)-z), (x, y, z), a)
     q = Mesh().add(awning([(-.55, -.06, 1.05), (.55, -.06, 1.05), (.55, -.06, 2.05), (-.55, -.06, 2.05)], "red", 5))
     craft.member(q, (-.65, -.05, 2.07), (.65, -.05, 2.07), .045, .045, TIMBER, "beam0", arris=.006)
     around(m, q, 3.24, 222)
-    m.add(T.cluster(4, .42, .11, 21), (.9, 1.5, 3.3))
+    X.hung(m, T.cluster(4, .42, .11, 21), (.9, 1.5, 3.3), K.under(4.35, 2.52, 2.9, .9, 1.5))
     X.coil(m, (-.9, -1.2, .03), .22, 5, True, 4, True)
     return m
 
@@ -553,10 +563,11 @@ def hangings():
         craft.member(m, (*(L+t*.12), 2.22), (*(R-t*.12), 2.22), .045, .045, TIMBER, "beam0", arris=.006)
         m.add(awning([(*L, 1.05), (*R, 1.05), (*R, 2.20), (*L, 2.20)], c, int(abs(a))))
     for i, (x, y) in enumerate(((1.9, .9), (-.6, -1.6), (-2.4, .2))):
-        m.add(T.cluster(5, .55, .13, i+3), (x, y, 3.7))
+        X.hung(m, T.cluster(5, .55, .13, i+3), (x, y, 3.7), K.under(5.55, 2.52, 3.9, x, y))
+    lampwires(m, ((-1.6, 1.9, 3.1), (2.4, -1.4, 3.1)), lambda x, y: K.under(5.55, 2.52, 3.9, x, y))
     shutters(m, 4.5, GUEST)
     for x, y, z, a, n, s in ((2.2, 1.9, 3.0, -.7, 6, 2), (-1.9, -1.9, 3.05, .8, 5, 4), (-.2, 3.0, 3.0, .0, 6, 7)):
-        m.add(X.herbs(1.3, n, s, .42), (x, y, z), a)
+        m.add(X.herbs(1.3, n, s, .42, K.under(5.55, 2.52, 3.9, x, y)-z), (x, y, z), a)
     X.cushions(m, [(4.18*math.cos(a*D), 4.18*math.sin(a*D), .45, a*D+math.pi/2) for a in (101, 110, 119)], 2)
     K.beads(m, lambda s, z, d: np.stack([(4.5-.03-d)*np.cos(s/4.5), (4.5-.03-d)*np.sin(s/4.5), z], -1), -78*D*4.5, -40*D*4.5, 2.02, 2.45, 26, 6)
     return m

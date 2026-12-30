@@ -117,7 +117,7 @@ def stone(look=Stone(), n=2048):
         ident, d, local, count = courses(s, [v * ppm for v in look.high], [v * ppm for v in look.long], warp=look.crooked * ppm, round_=look.corner * ppm, shape=S)
     if look.split:
         ident, d, count = _halve(ident, d, local, count, s + 4, look.split)
-    det, hd = scatter(ident, count, s + 3, *_grain(look.grain, n))
+    det, hd = _grain(look.grain, n) if look.lay == 'slabs' and look.slabs == 1 else scatter(ident, count, s + 3, *_grain(look.grain, n))
     if look.lay == 'slabs' and look.slabs == 1: d = np.full_like(d, 9e5)     # one stone's own face has no edge in it: its sheet runs on without a joint
     d = d / ppm                                             # metres from here on
     chips, fine, big = f(7, 8, 90), f(8, 60, 420, .7), f(9, 2, 12)

@@ -134,8 +134,8 @@ def curtain(w, h, n=None, seed=0, torn=0.):
     return m
 
 
-def deck(L, w, sag=.25, seed=0, rails=True, gone=()):
-    """A deck of planks along x hung on two metal ropes, with rope rails and chimes at nothing: the Kothringi's street in the air. gone: planks that are missing."""
+def deck(L, w, sag=.25, seed=0, rails=True, gone=(), hung=0.):
+    """A deck of planks along x hung on two metal ropes, with rope rails and chimes at nothing: the Kothringi's street in the air. gone: planks that are missing. hung: metres the two great cables rise at its ends, which carry it by droppers."""
     m, g = Mesh(), np.random.default_rng(seed)
     z = lambda x: -4*sag*(x/L+.5)*(.5-x/L)
     n = round(L/.27)
@@ -155,6 +155,12 @@ def deck(L, w, sag=.25, seed=0, rails=True, gone=()):
             wire(m, [(x, y, z(x)+.50) for x in X], .012, sides=4)
             for x in np.linspace(-L/2, L/2, max(3, round(L/1.5)+1)):
                 wire(m, [(x, y*.97, z(x)-.09), (x, y, z(x)+.95)], .013, sides=4)
+    if hung:
+        c = lambda x: z(x)+1.05+hung*(2*x/L)**2
+        for y in (-w/2-.10, w/2+.10):
+            wire(m, [(x, y, c(x)) for x in np.linspace(-L/2, L/2, 17)], .045, strands=True)
+            for x in np.linspace(-L/2, L/2, max(3, round(L/1.1)+1))[1:-1]:
+                wire(m, [(x, y, c(x)), (x, y*.97, z(x)-.10)], .014, sides=4)
     k = max(2, round(L/1.6))
     for a, b in zip(np.linspace(-L/2, L/2, k+1), np.linspace(-L/2, L/2, k+1)[1:]):
         m.hull([(x, y, z(x)+o) for x in (a, b) for y in (-w/2, w/2) for o in (-.12, 0.)])

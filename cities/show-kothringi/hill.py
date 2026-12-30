@@ -43,17 +43,15 @@ def tower(h, r, arms, reach, seed):
 
 
 def overgrown(m, r, z, k, seed):
-    """A length of terrace with what has grown on it: k 0 a spill, 1 a climber and a spill, 2 roots over its head."""
+    """A length of terrace with what has grown on it: k 0 a spill, 1 a climber and a spill, 2 the same the other way about."""
     w = 15*D*r
     if k < 2:
         L.spill(m, r+.05, z+.12, 7.5, w*.62, 1.3, seed)
     if k == 1:
         L.climb(m, r+.03, z, 5, z*.95, 1.8, seed+1)
     if k == 2:
-        f = L.Round(r+.03, z, 0, w)
-        for j in range(3):
-            L.over(m, f, w*(.2+.3*j), z*.95, .10, seed+j)
-        L.spill(m, r+.05, z+.12, 11, w*.3, .9, seed)
+        L.climb(m, r+.03, z, 10, z*.9, 2.2, seed)
+        L.spill(m, r+.05, z+.12, 4, w*.35, 1.0, seed+2)
     return m
 
 
@@ -110,7 +108,7 @@ def models():
     piece("Terrace26", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=3))
     piece("Terrace26b", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=4, moss=.7))
     for r, z, n in ((R1, TOP-MID, "15"), (R2, MID-LOW, "26")):
-        piece("TerraceEnd"+n, lambda r=r, z=z: K.terrace(r, z+.1, 0, 4.5 if r > 20 else 2.6, seed=7, moss=.6))
+        piece("TerraceEnd"+n, lambda r=r, z=z: K.terrace(r, z+.1, 0, 10.9 if r > 20 else 8.7, seed=7, moss=.6))
     for i in range(6):
         piece(f"Wire{i}", lambda i=i: wires(i))
     G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
@@ -170,10 +168,9 @@ def gate():
             K.disc_cut(m, (s*2.35, -.66, .85+1.05*i), (0, -1, 0), .92, c)
     K.disc_cut(m, (0, -.70, 3.92), (0, -1, 0), .8, "tri1")
     L.flat(m, (-3.2, -.68), (3.2, -.68), 0, 3.4, root=.55, high=3.3, wide=1.1, seed=5)
-    L.flat(m, (1.3, -.68), (3.2, -.68), 0, 2.9, drop=1.1, seed=8)
-    f = L.Face((-3.2, -.68, 0), (3.2, -.68, 0), (-3.2, -.68, 4.1), (3.2, -.68, 4.1))
-    L.over(m, f, 1.9, 1.9, .10, 3)
-    L.over(m, f, 4.6, 2.6, .12, 6)
+    f = L.Face((-3.2, -.68, 0), (3.2, -.68, 0), (-3.2, -.68, 3.0), (3.2, -.68, 3.0))
+    L.climber.climb(m, f, 5.7, L.LOOK, high=2.8, wide=1.5, seed=9)
+    L.climber.spill(m, f, 5.0, 6.3, L.LOOK, drop=.8, seed=8)
     return m
 
 
@@ -194,12 +191,12 @@ def build():
         q = r+13*.36-.75
         S.put(k, q*math.cos(a*D), q*math.sin(a*D), z, a*D+math.pi/2, "steps")
         n = "15" if r < 20 else "26"
-        w = 4.5 if r > 20 else 2.6
-        for b0 in (a+7.5, a-7.5-w) if r > 20 else (a+7.5, a-7.5-w):
-            S.put("TerraceEnd"+n, 0, 0, z-.05, ((b0-w+0) if b0 > a else b0+w)*D, "the wall's end beside the steps")
+        w = 10.9 if r > 20 else 8.7                          # from the last whole length, 15 degrees off, to the flight's own cheek
+        for b0 in (a+15-w, a-15):
+            S.put("TerraceEnd"+n, 0, 0, z-.05, b0*D, "the wall's end beside the steps")
         for s in (-1, 1):                                   # the bank beside the flight
-            b = a+s*7.5
-            S.put("Rubble", (r+.3)*math.cos(b*D), (r+.3)*math.sin(b*D), z+.1, b, "fallen stones")
+            b = a+s*(9.5 if r > 20 else 11.)
+            S.put("Rubble", (r+1.1)*math.cos(b*D), (r+1.1)*math.sin(b*D), z-.05, b, "fallen stones")
     for k in ("WayGate", "WayStreet", "WayHouses", "WayTop"):
         S.put(k, 0, 0, 0, 0, "the paved street")
     S.put("Gate", 0, -RG, LOW-.4, 0, "the gate")
@@ -316,8 +313,8 @@ def housedress():
     L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .032, 5, 4)
     f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
     X.day(m, f, 3.4, 3.0, 0., 0.)
-    m.add(X.herbs(1.2, 5, 3, .4), (-1.5, 1.9, 2.95), .7)
-    m.add(T.cluster(5, .42, .11, 8), (1.75, 1.15, 3.6))
+    m.add(X.herbs(1.2, 5, 3, .4, K.under(4.35, 2.62, 3.1, -1.5, 1.9)-2.95), (-1.5, 1.9, 2.95), .7)
+    X.hung(m, T.cluster(5, .42, .11, 8), (1.75, 1.15, 3.5), K.under(4.35, 2.62, 3.1, 1.75, 1.15))
     X.cushions(m, [(-2.45, .15, .50, 1.5)], 1, ("hide",))
     return m
 

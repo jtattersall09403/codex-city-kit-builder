@@ -60,7 +60,7 @@ def _head(P, c=(0, 0, 0), s=1., turn=0., nod=0., hair="bun", eyes=True, beard=Fa
 def _body(P, pose, seated=False, drum=False, book=False, head=True):
     """A robed figure 1.75 high standing at the origin, looking toward -y. pose: hands left and right as points."""
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
-    fold = .013*np.sin(np.arctan2(x, -y)*13+2.2*np.sin(z*3.))*np.clip((1.12-z)/.5, 0, 1)
+    fold = .024*np.sin(np.arctan2(x, -y)*13+2.2*np.sin(z*3.))*np.clip((1.12-z)/.5, 0, 1)
     if seated:
         d = _join(_cap(P, (0, .05, .52), (0, .03, 1.20), .185, .160), _cap(P, (-.11, .02, .55), (-.13, -.42, .56), .125, .10), .07)
         d = _join(d, _cap(P, (.11, .02, .55), (.13, -.42, .56), .125, .10), .06)
@@ -138,23 +138,28 @@ def _cut(kind, pose, step, tris, rock, wear, seed):
     for k in range(3):
         np.add.at(N, t[:, k], n)
     N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
-    return v[t], N[t]
+    from scipy.ndimage import map_coordinates                    # how open each place lies, read from the solid itself: hollows are dark, brows and folds catch the light
+    o = 0.
+    for r in ((.006, .016) if kind != "figure" else (.03, .07)):
+        q = (v+N*r-[a[0] for a in ax])/step
+        o = o+np.clip(map_coordinates(d, q.T, order=1, mode="nearest")/r, 0, 1)/2
+    return v[t], N[t], o[t]
 
 
-def _lay(m, P, N, mat, scale, dark):
+def _lay(m, P, N, mat, scale, dark, o=1.):
     n = np.abs(np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])).argmax(1)
     uv = np.stack([np.take_along_axis(P, np.array([1, 0, 0])[n][:, None, None].repeat(3, 1), 2)[..., 0], np.take_along_axis(P, np.array([2, 2, 1])[n][:, None, None].repeat(3, 1), 2)[..., 0]], -1)/4*1.6
-    c = np.clip(.80+.24*N[..., 2]-.16*np.clip(N[..., 1], 0, 1), .35, 1.)*dark
+    c = np.clip(.80+.24*N[..., 2]-.16*np.clip(N[..., 1], 0, 1), .35, 1.)*dark*(.34+.66*np.asarray(o)**1.2)
     m.tris(mat, P*scale, uv*scale, np.repeat(c[..., None], 3, -1), N)
 
 
 def figure(pose="praying", rock=.95, wear=.15, tris=4200, seed=0, scale=1.25, mat=MOON):
     """A moonstone figure, 1.95 high at this scale. rock: how high the unworked stone still holds it, 0 for one that stands free (`reader` sits, a book in her lap)."""
     m = Mesh()
-    P, N = _cut("figure", pose, .017, round(tris*.68), rock, wear, seed)
-    _lay(m, P, N, mat, scale, 1.)
-    P, N = _cut("head", pose, .0075, round(tris*.32), 0., min(wear, .25), seed)
-    _lay(m, P+[0, -.02, 1.63-(.02 if pose == "reader" else 0)], N, mat, scale, 1.)
+    P, N, O = _cut("figure", pose, .017, round(tris*.68), rock, wear, seed)
+    _lay(m, P, N, mat, scale, 1., O)
+    P, N, O = _cut("head", pose, .0075, round(tris*.32), 0., min(wear, .25), seed)
+    _lay(m, P+[0, -.02, 1.63-(.02 if pose == "reader" else 0)], N, mat, scale, 1., O)
     m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])
     return m
 
@@ -162,9 +167,9 @@ def figure(pose="praying", rock=.95, wear=.15, tris=4200, seed=0, scale=1.25, ma
 def face(kind="long", wear=.2, size=1.1, tris=1500, seed=0, mat=STONE):
     """A face cut in a wall, `size` high, standing out toward -y from a wall at y = 0. kind: bun, long, beard or bald. wear: .1 sharp, .5 rained on, .9 nearly gone."""
     m = Mesh()
-    P, N = _cut("face", kind, .0055, tris, 0., wear, seed)
+    P, N, O = _cut("face", kind, .0055, tris, 0., wear, seed)
     k = size/.26
-    _lay(m, P-[0, .03, 0], N, mat, k, .96)
+    _lay(m, P-[0, .03, 0], N, mat, k, .96, O)
     m.hull(((P-[0, .03, 0])*k).reshape(-1, 3)[::97])
     return m
 
@@ -174,12 +179,12 @@ def effigy(L=1.95, tris=5200, wear=.3, seed=0, mat=STONE):
     from ko_base import cuboid, stones
     m, k = Mesh(), L/1.86
     B, HD = _cut("figure", "sleeper", .017, round(tris*.62), 0., wear, seed), _cut("head", "sleeper", .0075, round(tris*.38), 0., wear, seed)
-    for (P, N), up in ((B, 0.), (HD, 1.63)):
+    for (P, N, O), up in ((B, 0.), (HD, 1.63)):
         P = P+[0, -.02 if up else 0., up]
         keep = P[..., 1].min(1) < .10
-        P, N = P[keep], N[keep]
+        P, N, O = P[keep], N[keep], O[keep]
         R = np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]])              # she stood looking to -y: now looks up, head to -x
         Q = P @ R.T*k
-        _lay(m, Q+[L/2-.03, 0, .10], N @ R.T, mat, 1., .97)
+        _lay(m, Q+[L/2-.03, 0, .10], N @ R.T, mat, 1., .97, O)
     stones(m, [cuboid((.26, 0, .24), (1.15, .075, .035), 0), cuboid((-.33, 0, .245), (.05, .30, .045), 0), cuboid((-.46, 0, .25), (.22, .045, .045), 0), cuboid((-L/2+.20, 0, -.01), (.42, .46, .10), 0)], mat, .95, .012, .003)
     return m

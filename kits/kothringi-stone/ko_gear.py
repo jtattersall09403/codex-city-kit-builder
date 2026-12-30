@@ -26,6 +26,12 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
             a = i*math.tau/5+.4*g.random()
             d = np.array([math.cos(a), math.sin(a), 0])
             craft.member(m, d*.05+[0, 0, .19+.03*(i % 2)], d*r*.78+[0, 0, .11], .095, .085, TIMBER, "beam0", arris=.02, seed=i, col=.34)
+    else:                                                    # what went out five hundred years ago: ends of billets in a heap of ash
+        for i in range(4):
+            a = i*1.7+g.random()
+            d = np.array([math.cos(a), math.sin(a), 0])
+            craft.member(m, d*g.uniform(.05, .16)+[0, 0, .13], d*r*g.uniform(.45, .7)+[0, 0, .10], .075, .06, TIMBER, "beam0", arris=.02, seed=i, col=.22)
+        heap(m, (0, 0, .06), r*.62, .10, 22, g, (.05, .12), mat=CLAY, bevel=.02, col=(.30, .29, .28))
     if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
         q = [(.0, 0), (.10, .010), (.155, .055), (.178, .12), (.163, .185), (.140, .208), (.155, .226)]
         m.lathe("KoMetal", (0, 0, .60), q, 14, .82 if not cold else .7)
@@ -81,6 +87,9 @@ def bunk(L=2.12, w=.96, seed=0, head=1):
     stones(m, C, STONE, tone(g, 2, .86, 1.), .022, .006, g)
     stones(m, F, STONE, tone(g, 3, .55, .75), .035, .015, g, skip=(0, 1))
     stones(m, H, STONE, tone(g, 1, .8, .95), .035, .01, g, skip=(0,))
+    stones(m, [cuboid((head*(L/2+.07), -w/2, .87), (.24, w+.12, .09), 0)], STONE, .92, .025, .006, g)      # a coping on the head, a rounded nosing along the slab
+    stones(m, [cuboid((x, -w-.015, .40), (L/3-.01, .10, .11), 0) for x in (-L/3, 0, L/3)], STONE, tone(g, 3, .86, 1.), .035, .006, g)
+    cover.mat_over(m, [(-L/2+.04, -w+.05, .515), (L/2-.04, -w+.05, .515), (L/2-.04, -.05, .515), (-L/2+.04, -.05, .515)], OLD, fringe=.10, seed=seed)
     K.disc_cut(m, (head*(L/2-.015), -w/2, .68), (-head, 0, 0), .34, ("wind", "tri1", "harp")[seed % 3])
     m.solid((0, -w/2, .25), (L, w, .5))
     m.solid((head*(L/2+.07), -w/2, .45), (.16, w, .9))
