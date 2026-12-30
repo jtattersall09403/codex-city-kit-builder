@@ -8,9 +8,9 @@ Check out the branch kits/id-<lane>, which has a pull request, and merge origin/
 
 Read docs/identities/README.md whole, docs/identities/rulings.md whole (the project owner's rulings, which bind you), docs/studies.md, docs/identities/<lane>/places.md whole, and docs/identities/<lane>/handover.md, orders.md and requirements.md. Where an old order and the README differ, the README holds.
 
-The critical part of your work is "The loop of a scene" in the README: you make a study with Fal for every scene and every room before you model it, set your own render beside it, cut it in tiles, cure, and go round until yours is the study's equal in detail, depth, material, wear and light.
+The critical part of your work is "The loop of a scene" in the README: you make a study with Fal for every scene and every room before you model it, set your own render beside it, cut it in tiles, cure, and go round until yours is the study's equal in detail, depth, material and wear.
 
-What was built without a study gets one now, first of all, and goes through the same rounds. A study that is there already is used, not made again. Read the README's "Whose fault a picture shows" and "Water, and anything that moves" before the first round.
+What was built without a study gets one now, first of all, and goes through the same rounds. A study that is there already is used, not made again. Read the README's "What the study is held against" and "Water, and anything that moves" before the first round.
 
 Never put a game file, or a picture or shape of one, into the repository: their measurements are in kits/core/furnish and you use those.
 

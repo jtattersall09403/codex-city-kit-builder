@@ -54,7 +54,7 @@ A people is made by its **set**: a handful of its own pieces, a colour, a patter
 1. **Make the study** of its outside, and as you come to each room, of that room, as [studies.md](../studies.md) says. One picture may stand for two rooms only when it shows both. Judge it by `docs/owner-taste.md`; at most three tries.
 2. **Read it as a benchmark.** Write down what it has that you would not have thought of: how deep the relief is, where the edges are worn, how many layers of things lie on a shelf, how the light falls, what hangs, what is mended. It sets the level of detail, the finish and the composition. It is no list of what must be there, and where it differs from the place's words, the words win.
 3. **Build, furnish and dress** to that level at the first go.
-4. **Set your own render beside it**, from the same height and angle, in one picture (`cities/show-<lane>/progress/pairs/`). Say what is poorer in yours: form, depth, material, wear, amount, light, composition.
+4. **Set your own render beside it**, from the same height and angle, in one picture (`cities/show-<lane>/progress/pairs/`). Say what is poorer in yours: form, depth, material, wear, amount.
 5. **Cut your render in tiles**, three by three or closer, open each at full size, and look for what is badly placed or made: a thing that floats, sinks or goes through another, a bare plane, a stretched or repeated surface, nonsense.
 6. **Cure at the lowest level that owns it and go back to 4**, until yours is the study's equal. If two rounds bring it no nearer, change the method and not the numbers.
 
@@ -70,15 +70,35 @@ Each study is a row of `docs/identities/<lane>/studies/studies.json`; `python to
 
 **7. Hand over.** The checks pass: `tools/register.py check`, `tools/solved.py check`, `tools/furnished.py check`, `tools/handover.py check`, for `show-<lane>`. `python tools/export.py push show-<lane>`. `python tools/explore.py show-<lane>` packs the review scenes for the owner's page and draws their pictures (another session is making this tool now; merge main for it when you reach this step. If it is not there yet, go on and hand over without it: we run it). The kit's row in `kits/register.json` is filled: state `exported`, pieces, measured cost, places, how to take it, picture. Write `kits/<kit id>/USE.md`, one page: the pieces, how they join, six outlines they make, what is left for a place to make itself. Lessons another kit will meet go into the shared page that owns the subject, as a clean recipe, never as history. Then merge into `main` yourself (`git push origin HEAD:main` with its check) and comment `Finished: nothing owed` with the export's sha on the pull request.
 
+## What a player can take
+
+The owner, 30 December 2026: "all loose items must be able to be picked up by a player. Anything any agent places that looks like it should be possible for a player to pick up and get in inventory must be."
+
+So what lies about loose (on a table, a shelf, a bed, a floor, in a basket or an open chest) is an item laid by a `goods` row, never cast into the model under it. Two things that hang are otherwise:
+
+- **Hung herbs, garlic, fish and game are harvested where they hang**, like Skyrim's own: the player takes the food or the herb and the stalk stays. Skyrim holds `Skyrim.esm:034D30` garlic braid, `034D2D` dried elves ear, `034D2C` dried frost mirriam, `038B0F` and `038B0E` rabbit, `038B0D` and `038B0C` pheasant. For another herb or fish make the hanging bunch as a small model of its own, its zero at the hook, with a row of kind `harvest` in `kits/<kit>/items.json` that says in `gives` which held ingredient or food it yields.
+- **Tools, rope, nets and the like that hang on a wall, a peg or a beam may be part of the room**, as the owner said the same day ("that's probably fine").
+
+What is truly part of the building (a skull built into a gable, a jar walled in), or too big to carry, is made so that it looks it.
+
+1. **A held thing first**: `python tools/furnished.py held WORD`, `python kits/core/furnish/measures.py WORD --kind loose`. There are 1,494.
+2. **A new item, sometimes,** where a people needs a thing nobody holds. It is a small model of its own, lying on its own zero, with a simple closed solid, and a row in `kits/<kit>/items.json`: name, kind, size, weight, value, the held things it is like, and what was tried. Its weight and value lie within those of its kin (`python tools/loose.py like WORD`). skyrim-argonia makes the item and its database row from yours when the kit is taken in.
+3. **A new weapon only on purpose**, because this people needs one of its own. It works as one held weapon, its `base`: the same class, grip, length, reach, speed, damage and keywords, so that the game's movements and hits fit it. Only its look is new.
+4. **No armour and no clothes** are made. Use the held ones.
+
+Then a reader who is shown each room and scene, and told nothing, names every thing it would expect to put in its bag. Each goes in `cities/show-<lane>/takeable.json` with the item that lies or hangs there, or why it is fixed. `python tools/loose.py check show-<lane>` holds the list, the new items and the hand-over to this.
+
 ## Water, and anything that moves
 
 The owner, 30 December 2026: "waterfalls and anything else to do with water is going to need particular care in terms of how to implement and deliver in the Skyrim engine, and examination of like animation or movement beyond just stills". So one lane, `water` ([its brief](water/brief.md)), makes and proves all moving water for every kit, from measurements of how the game does it.
 
 You build what holds the water: the lip it leaves, the chute, the wall behind it, the basin, the cistern, the bank. You never model a fall, a stream, a drip, spray, foam or a rising level yourself, and never leave a still sheet standing where water would fall. Write a row for each spot in `docs/identities/<lane>/water.json`: `{"scene", "room", "kind": "fall|chute|trickle|drip|spout|pool|channel|flooded|rising|sap", "top": [x,y,z], "foot": [x,y,z], "wide", "deep", "colour", "why"}` in the metres of the scene or room. When the page `docs/water.md` is on main, shape your lips and basins by it and take its pieces.
 
-## Whose fault a picture shows
+## What the study is held against
 
-A picture of the explorer has three makers. The kit makes the form, the sheets, the wear, the growth on its own pieces, what is placed and where, and every light row. The explorer makes the water, the haze, the sky, the far edge, the bare ground and the stand-ins for held things; its own lane is making those better now, so merge main before each round. When a reader sets your render beside its study, have it say of each lack whose it is. Yours are cured. The explorer's go in one line each in `docs/identities/<lane>/viewer.md`, and do not hold your verdict back. `equal` is that nothing of yours is short of the study in detail, depth, material, wear or light. It is not that every object of the study is there.
+The owner, 30 December 2026, of the explorer's milky water, missing mist, flat light and empty horizon: "this is fine, don't make that part of the bar, the lighting and mist and water will look different in-game anyway". So your render is held to its study for what is the kit's: form, detail, depth of the modelling, material, wear, growth on the pieces, how full and how lived in a place is, and that each lamp, fire and window stands where the design needs it. Water, haze, mist, sky, far edge, bare ground, how bright or flat the picture is, and the plain stand-ins for held things are not counted, whoever finds them. Tell your readers so, and strike out of an older verdict what it says of them. Never darken, brighten, haze or crop a scene to come nearer to a study, and change nothing in `viewer/explorer/`.
+
+`equal` is that nothing of yours is short of the study. It is not that every object of the study is there.
 
 When two rounds of cures over all scenes have not moved the verdicts, stop doing all of them: take the one worst room to its study by itself, find what made the difference, and carry that to the rest.
 
