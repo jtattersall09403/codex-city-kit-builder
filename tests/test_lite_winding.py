@@ -60,3 +60,10 @@ def test_a_moulding_round_a_ring_faces_out_up_and_down():
     flat = abs(n[:, 2]) < .5
     assert (((c-[3, 2, 2.15])*n)[flat].sum(1) > 0).all()
     assert (n[~flat, 2]*(c[~flat, 2]-2.15) > 0).all()
+
+
+def test_a_round_thing_drawn_inside_out_is_named():
+    from lite import winding
+    a = np.linspace(0, 2*np.pi, 13); G = np.array([[(np.cos(t), np.sin(t), z) for t in a] for z in np.linspace(0, 4, 5)]); U = G[..., :2]
+    good, bad = Mesh(), Mesh(); good.grid('bark', G, U); bad.grid('bark', G[:, ::-1], U)
+    assert winding.inward(good) == [] and [q[0] for q in winding.inward(bad)] == ['bark'] and winding.inward(bad, but=('bark',)) == []
