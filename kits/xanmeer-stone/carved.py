@@ -93,13 +93,16 @@ def head(kind='reptile', L=1.3, tris=None, way=None, seed=1):
 def serpent(h=3.66, w=.80, coils=2.6, tris=3400, seed=1):
     """A pier with a serpent round it. It bears weight as a pier of the same height does."""
     from scipy.spatial import cKDTree
-    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t)+.0; r = w*.62; z = .72+(h-1.55)*t; C = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
+    t = np.linspace(0, 1, 420); a = -math.pi/2-math.tau*coils*(1-t)+.0; r = w*.62; z = .72+(h-1.55)*t; C = C_ = np.column_stack((r*np.cos(a), r*np.sin(a), z)); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; T = cKDTree(C); top = C[-1]
     H = top+(0, .06, .02)
     def f(P):
-        d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = .070+.115*np.clip(q*3.2, 0, 1); body = (d-R*(1+.07*np.cos(s[i]*46))).reshape(P.shape[:3]); Q = P-H; X = np.stack([np.abs(Q[..., 0]), Q[..., 1], Q[..., 2]], -1)
-        hd = join(taper(X, -.10, .30, .34, .40, (-.02, .24), (.0, .26), r=.05), taper(X, .24, .66, .38, .22, (.02, .24), (.05, .17), r=.04), k=.06); jaw = taper(X, -.05, .58, .32, .18, (-.16, -.05), (-.21, -.13), r=.03); hd = join(hd, jaw, bar(X, (.13, -.10, .24), (.12, -.38, .23), .045, .03), k=.03); hd = np.minimum(hd, egg(X, (.165, -.27, .17), (.045, .06, .05))); hd = np.minimum(hd, bar(X, (.085, -.55, .05), (.085, -.55, -.10), .025, .006))
+        d, i = T.query(P.reshape(-1, 3), workers=4); q = t[i]; R = .055+.095*np.clip(q*3.2, 0, 1); body = (d-R*(1+.05*np.cos(s[i]*52))).reshape(P.shape[:3]); Q = P-H; X = np.stack([np.abs(Q[..., 0]), Q[..., 1], Q[..., 2]], -1)
+        hd = join(taper(X, -.12, .32, .36, .46, (-.03, .26), (.0, .29), r=.05), taper(X, .24, .74, .44, .24, (.02, .24), (.05, .17), r=.04), k=.06); jaw = taper(X, -.05, .58, .32, .18, (-.16, -.05), (-.21, -.13), r=.03); hd = join(hd, jaw, bar(X, (.13, -.10, .24), (.12, -.38, .23), .045, .03), k=.03); hd = np.minimum(hd, egg(X, (.165, -.27, .17), (.045, .06, .05))); hd = np.minimum(hd, bar(X, (.085, -.55, .05), (.085, -.55, -.10), .025, .006))
         n = np.max(np.abs(P[..., :2]), -1); core = np.maximum(n-w*.42+.006*np.cos(P[..., 2]*9), np.abs(P[..., 2]-h/2)-h/2+.55); return np.minimum(np.minimum(body, join(hd, body, k=.05)), core)
     m = sculpt(f, (-w*.95, -w*.62-.75, .5), (w*.95, w*.95, h-.42), .036, tris, rough=.002, seed=seed); import random; from stones import block
+    # its skin is the carved scales of the sheet, laid along it
+    P, UV, C, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < .055+.105*np.clip(t[i]*3.2, 0, 1); g &= np.linalg.norm(mid-H-(0, -.25, .1), axis=1) > .42; k = i[g]; tan = C_[np.minimum(k+1, 419)]-C_[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C_[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); v0, v1, _ = look.BAND['scales']; Q = P[g]-C_[k][:, None]
+    a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C[~g], N[~g]); m._put('XanTrim', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))/2.2, v0+(v1-v0)*np.clip(np.abs(a)/math.pi, .03, .97)], -1), C[g], N[g])
     R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd', R=R)
     m.solid((0, 0, h/2), (w*1.3, w*1.3, h)); return weather(m)

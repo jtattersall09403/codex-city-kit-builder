@@ -1,0 +1,110 @@
+"""A place made of kit pieces: what stands where, its doors, fires, lights and plants. The scenes and rooms are filled in these; build.py writes them, look.py draws them."""
+import hashlib
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path[:0] = [str(p) for p in (ROOT/'kits/core', ROOT/'kits/xanmeer-stone', ROOT/'kits/drowned-xanmeer', HERE)]
+import look                                                 # noqa: E402,F401
+import carved                                               # noqa: E402
+import fittings                                             # noqa: E402
+import inside                                               # noqa: E402
+import outside                                              # noqa: E402
+from lite.mesh import Mesh                                  # noqa: E402
+from stones import U, drown                                 # noqa: E402,F401
+
+MADE = {}                      # every piece asked for so far, by its key
+SMALL = {'hung', 'store'}
+
+
+def piece(f, kw, wet=None, tide=.35):
+    """The piece and its key: one for each set of arguments, and one for each height the water stands at on it."""
+    s = f'{f.__name__}{sorted(kw.items())!r}{None if wet is None else round(wet, 2)}'; k = ''.join(w.capitalize() for w in f.__name__.split('_'))+hashlib.sha1(s.encode()).hexdigest()[:4].upper()
+    if k not in MADE:
+        m = f(**kw)
+        if wet is not None: drown(m, wet, tide)
+        m.said = s; MADE[k] = m
+    assert MADE[k].said == s, k
+    return k, MADE[k]
+
+
+class Place:
+    def __init__(self, name, water=None, sky=False):
+        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.falls = [], [], [], [], [], []
+
+    def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, **kw):
+        """Stands a piece. Where the water of the place reaches it, it is the drowned one."""
+        at = np.asarray(at, float); wet = None if self.water is None or dry or at[2] > self.water+.6 else self.water-at[2]; k, m = piece(f, kw, wet); self.refs.append((k, tuple(np.round(at, 4)), float(yaw), 1., tag or self.name))
+        if getattr(m, 'fire', None) and fire:
+            kind, p, w = m.fire; c, s = math.cos(yaw), math.sin(yaw); self.fires.append(dict(id=f'{self.name}-fire-{len(self.fires)+1}', kind=kind, at=[round(float(v), 3) for v in (at[0]+c*p[0]-s*p[1], at[1]+s*p[0]+c*p[1], at[2]+p[2])], width=round(w, 2), light=True, fixture=k))
+        return m
+
+    def wall(self, a, b, z=0., h=3.66, **kw):
+        """An inner wall from a to b, looking to the right of the way it runs."""
+        d = np.subtract(b, a); L = float(np.hypot(*d)); return self.put(inside.wall, (*a, z), math.atan2(d[1], d[0]), L=round(L, 4), h=h, **kw)
+
+    def chamber(self, *a, at=(0, 0), **kw):
+        for key, f, args, p, yaw in inside.chamber(*a, **kw): self.put(f, (p[0]+at[0], p[1]+at[1], p[2]), yaw, **args)
+
+    def door(self, slot, at, yaw, says, base='Leaf', kind='entry', clear=(1.24, 2.36), arrival=1.25, opens=0.):
+        """A door in a wall that looks along yaw (its front, -y, is the side it is seen from). Its leaf hangs in the wall."""
+        c, s = math.cos(yaw), math.sin(yaw); out = np.array([s, -c]); w = outside.LEAF[0]; h = np.array(at[:2])-np.array([c, s])*w/2-out*.30
+        self.doors.append(dict(slot=slot, base=base, kind=kind, leaves=1, at=[float(v) for v in at], yaw=yaw, says=says, clear=list(clear), hinge=[*np.round(h, 4).tolist(), at[2]+.02], arrival=[*np.round(np.array(at[:2])+out*arrival, 3).tolist(), at[2]], opens=opens))
+        k, _ = piece(outside.leaf, {}); self.refs.append((k, (*np.round(h, 4).tolist(), at[2]+.02), yaw+opens, 1., 'door:'+slot))
+
+    @property
+    def pieces(self): return {k: MADE[k] for k in {r[0] for r in self.refs}}
+
+    def solids(self):
+        """(middle, size, turn) of everything that stops a foot, for the furnishing check: boxes, treads, and a box about each small convex solid."""
+        out = []
+        for k, at, yaw, _, tag in self.refs:
+            if tag.startswith('door:'): continue
+            m = MADE[k]; c, s = math.cos(yaw), math.sin(yaw); R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]); steps = getattr(m, 'steps', None)
+            for b in [*m.boxes, *(steps or [])]: a = b[6]; Q = R @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1.]]); out.append((R @ np.array(b[:3])+at, b[3:6], Q))
+            if steps is None:
+                for h in m.hulls: lo, hi = np.min(h, 0), np.max(h, 0); out.append((R @ ((lo+hi)/2)+at, hi-lo, R))
+        return out
+
+    def triangles(self, skip=()):
+        T = []
+        for k, at, yaw, _, tag in self.refs:
+            c, s = math.cos(yaw), math.sin(yaw); R = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]]); T += [r[0].reshape(-1, 3) @ R.T+at for mat, rows in MADE[k].parts.items() if mat not in skip for r in rows]
+        return np.concatenate(T).reshape(-1, 3, 3)
+
+
+def runs(n):
+    """n modules as runs of 4, 3, 2 and 1."""
+    out = []
+    while n > 0: k = 4 if n >= 4 and n != 5 and n != 6 else min(3, n); out.append(k); n -= k
+    return out
+
+
+def pyramid(P, sizes, z0, h=2.44, who='old', state='worn', broken=(), at=(0, 0), seed=1, band='fret', top=True, skip=()):
+    """Square steps one on another, each (wide, deep) in modules, the lowest standing on z0. broken: (step, side, run) that have fallen in; sides 0 front, 1 right, 2 back, 3 left. Returns the height of the top."""
+    for t, (w, d) in enumerate(sizes):
+        z = z0+t*h; mark = band[t % len(band)] if isinstance(band, tuple) else band; nxt = sizes[t+1] if t+1 < len(sizes) else None
+        for s in range(4):
+            a, n = s*math.pi/2, (w if s % 2 == 0 else d); half = (d if s % 2 == 0 else w)/2; c, q = math.cos(a), math.sin(a); X = lambda x, y: (at[0]+(c*x-q*y)*U, at[1]+(q*x+c*y)*U)
+            P.put(outside.tier, (*X(n/2-1, -half), z), a, L=round(U, 4), h=h, corner='out', who=who, state=state, band=mark, seed=1+(s+t) % 2); x = -n/2+1
+            deep = half-(nxt[1] if s % 2 == 0 else nxt[0])/2 if nxt else 0
+            for i, r in enumerate(runs(n-2)):
+                fell = (t, s, i) in broken; p = (*X(x, -half), z)
+                if (t, s, i) in skip: pass
+                elif fell: P.put(outside.breach, p, a, L=round(r*U, 4), h=h, who=who, seed=1+(i+s) % 3)
+                else: P.put(outside.tier, p, a, L=round(r*U, 4), h=h, who=who, state=state, band=mark, seed=1+(i+s+t) % 2)
+                if deep: o = 1.75/U if fell else .18; P.put(outside.paving, (*X(x, -half+o), z+h-.02), a, w=round(r*U, 4), d=round((deep+.12-o)*U, 4), seed=1+i % 2)
+                x += r
+            if deep: P.put(outside.paving, (*X(n/2-1, -half+.18), z+h-.02), a, w=round(.86*U, 4), d=round((deep+.12-.18)*U, 4), seed=3); P.put(outside.paving, (*X(-n/2+.14, -half+.18), z+h-.022), a, w=round(.86*U, 4), d=round((deep-.06)*U, 4), seed=4)
+    if top: w, d = sizes[-1]; P.put(outside.paving, (at[0]-(w/2-.18)*U, at[1]-(d/2-.18)*U, z0+len(sizes)*h-.02), 0., w=round((w-.36)*U, 4), d=round((d-.36)*U, 4))
+    return z0+len(sizes)*h
+
+
+def ground(f, lo, hi, step=1.5):
+    """The land as a skin for the pictures, and as heights for the intake: f(x, y) gives metres."""
+    X, Y = np.meshgrid(np.arange(lo[0], hi[0]+.1, step), np.arange(lo[1], hi[1]+.1, step)); Z = f(X, Y); m = Mesh(); from stones import noise
+    P = np.stack([X, Y, Z], -1); wet = np.clip((Z+.1)/.8, 0, 1)[..., None]; C = (np.array([.42, .40, .27])*(1-wet)+np.array([.50, .60, .26])*wet)*(1+.22*noise(P, .8).reshape(X.shape)[..., None]+.12*noise(P, 3.1).reshape(X.shape)[..., None]); m.grid('ground', P, np.stack([X/4, Y/4], -1), np.clip(C, 0, 1)); m.heights = (X, Y, Z); return m

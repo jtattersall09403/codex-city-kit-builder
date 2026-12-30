@@ -10,7 +10,7 @@ import random
 import numpy as np
 
 import look
-from lite import climber, craft
+from lite import climber, craft, parts
 from lite.mesh import Face, Mesh
 from stones import SLAB, U, block, course, cuts, hull, noise, off, prism, rot, sweep, weather
 
@@ -74,9 +74,10 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
                 last = j == (len(q)-2 if tip else 0); D = .5+R.uniform(0, .5); block(m, (a+(s+e)/2, D/2-face(z+H/2)+R.uniform(-.02, .02), z), (e-s-.008, D, H-.006), rot(R.uniform(-.05, .05)*last), .032, 'd' if last else 'kd', SLAB if last or i == n-1 else WALL[who], R=R, rough=.30 if last else .08)
     lump = np.random.default_rng(seed+9).uniform(-1, 1, (9, 13))
     def core(s, t):
-        x = .15+s*(L-.3); w = np.clip(1-abs(x-mid)/(half*.95), 0, 1); back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
-    rubble(m, core, 12, 7)
-    m.quad('XanRock', (.1, .1, h-.3), (L-.1, .1, h-.3), (L-.1, deep+.9, h-.02), (.1, deep+.9, h-.02), None, .62) if False else None
+        x = .15+s*(L-.3); w = np.clip(1-abs(x-mid)/(half*.95), 0, 1)
+        if t > .999: return x, deep+.45, h-.03
+        t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
+    rubble(m, core, 12, 8)
     for i in range(int(9*spill*L/7)):                          # what came out of it
         far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
         A = rot(R.uniform(0, 6.3), R.uniform(-.5, .5), R.uniform(-.4, .4)); q = block(m, (x, y, z), (s*R.uniform(.9, 1.7), s*R.uniform(.6, 1.), s*.62), A, .04, '', R=R, rough=.25); hull(m, q)
@@ -116,7 +117,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
         for s, e in zip(q, q[1:]):
             t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.7; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random() if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
-            for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.60, .60, .9, .9])))
+            for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
     run, H = k*going, k*r; hull(m, [(x, y, z) for x in (-w/2, w/2) for y, z in ((.3, h), (-going*.5, h), (-run-going*.5, h-H), (.3, h-H))])
     if cheeks:
         for s in (-1, 1): cheek(m, s*(w/2+cheeks/2), cheeks, .1, h+.02, -run-.05, h-H+.10, R, who=who, loose=loose, down=h-H)
@@ -161,10 +162,10 @@ DOOR = 1.24, 2.36                      # the clear opening at the foot, as at Ts
 LEAF = 1.20, 2.32, .09
 
 
-def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', state='whole', crown='wave', parapet=.55, walls=(0, 1, 2, 3), blind=(), seed=1, open_doors=False):
+def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', state='whole', crown='wave', parapet=.55, walls=(0, 1, 2, 3), blind=(), seed=1, open_doors=False, roof=True):
     """A house of one mass: battered walls, a painted crown, a flat roof with a parapet. Its middle is the origin. Sides 0 front (-y), 1 right, 2 back, 3 left.
 
-    doors, windows, blind (a niche cut in the wall): (side, share along it[, sill, wide, high]). walls: the sides that are built, for a house let into a step.
+    doors, windows, blind (a niche cut in the wall): (side, share along it[, sill, wide, high]). walls: the sides that are built, for a house let into a step. roof=False: a ruin open to the sky, with its inner faces and its floor.
     """
     m = Mesh(); R = random.Random(f'house{w:.2f}{d:.2f}{h}{doors}{windows}{who}{seed}'); loose, gone, rough = WORN[state]; b = .05*h
     c = [(-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2)]; low = off(c, b, True); top = h
@@ -176,7 +177,6 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
             if q[0] == i: z, ww, hh = (*q[2:], 1.15, .62, .82)[:3] if len(q) > 2 else (1.15, .62, .82); H.append(_hole(m, f, f.L*q[1], z, ww, hh, .05, .30, R, who, 'XanGlow', False))
         for q in blind:
             if q[0] == i: H.append(_hole(m, f, f.L*q[1], 1.05, .60, .70, .05, .34, R, who, SLAB, False))
-        from lite import parts
         parts.panel(m, f, WALL[who], H, tint=lambda P: np.ones((len(P), 3)))
     P = [np.array(q) for q in c]
     for i in walls:
@@ -187,20 +187,29 @@ def house(w=4*U, d=3*U, h=3.05, doors=((0, .5),), windows=(), who='sleeper', sta
     ring = [c[i] for i in range(4)]
     v = look.BAND[crown][2]*.92; z = h-.10; t = TRIM[who]
     path = ring if len(walls) == 4 else [c[i] for i in walls]+[c[(walls[-1]+1) % 4]]; shut = len(walls) == 4
-    sweep(m, path, [(.0, z-.12, .10, z-.12, SLAB, .5), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, t, crown), (.06, z+v, .12, z+v, SLAB, .5)], shut)
+    sweep(m, path, [(.0, z-.12, .10, z-.12, SLAB, .5), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, t, crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.10, z+v+.18, -.10, z+v+.18+parapet*.86, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], shut)
     z += v; k = len(path) if shut else len(path)-1
     for i in range(k):
         a, e = np.array(path[i], float), np.array(path[(i+1) % len(path)], float); u = (e-a)/np.hypot(*(e-a)); L = np.hypot(*(e-a)); course(m, a-u*.26*(shut or i > 0), a+u*(L-(.40 if shut or i < k-1 else 0)), z, .26, .26, .66, R, 1.5, .045, 'd', loose, 0, rough=rough)
         course(m, a-u*.02*(shut or i > 0), a+u*(L-(.44 if shut or i < k-1 else 0)), z+.24, parapet-.02, .02, .42, R, 1.4, .045, 'd', loose*1.5, gone, rough=rough+.05)
         n = max(1, round(L/(2.4*U)))
         for j in range(n+(0 if shut else 1)): q = a+u*(.20+(L-.4)*j/n)+np.array([-u[1], u[0]])*.20; block(m, (*q, z+.24), (.52, .52, parapet+.12), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough); block(m, (*q, z+.24+parapet+.12), (.34, .34, .16), rot(math.atan2(u[1], u[0])), .04, 'd', R=R, rough=rough)       # stepped posts
-    roof = z+.22; m.poly('XanFlag', [(x*(1-.3/w), y*(1-.3/d), roof) for x, y in c], None, .95)
+    flat, roof = roof, z+.22
+    if flat: m.poly('XanFlag', [(x*(1-.3/w), y*(1-.3/d), roof) for x, y in c], None, .95)
+    else:
+        n = [(-w/2+.56, -d/2+.56), (w/2-.56, -d/2+.56), (w/2-.56, d/2-.56), (-w/2+.56, d/2-.56)]; m.poly('XanFlag', [(*q, .03) for q in n], None, .85); m.solid((0, 0, -.17), (w, d, .4))
+        for i in walls:
+            j = (i+1) % 4; f = Face((*n[j], 0), (*n[i], 0), (*n[j], roof+.05), (*n[i], roof+.05)); H = []
+            for q in doors:
+                if q[0] == i: x = f.L-(np.hypot(*(np.array(low[j])-low[i]))*q[1]-(.56+b)); t = DOOR[0]/2-.035*DOOR[1]; H.append([(x-DOOR[0]/2, 0), (x+DOOR[0]/2, 0), (x+t, DOOR[1]), (x-t, DOOR[1])]); o = [f.at(*v) for v in H[-1]]; I = [f.at(*v, -.16) for v in H[-1]]; [m.quad(SLAB, o[a], o[(a+1) % 4], I[(a+1) % 4], I[a], None, .7) for a in (1, 2, 3)]
+            parts.panel(m, f, 'XanInner', H, tint=lambda P: np.full((len(P), 3), .92))
     m.roof = roof; deep = .55
     for i in walls:                                 # the walls are solid, and a doorway that is open is open
         j = (i+1) % 4; a, e = np.array(c[i]), np.array(c[j]); L = np.hypot(*(e-a)); u = (e-a)/L; n = np.array([u[1], -u[0]]); y = math.atan2(u[1], u[0]); s = 0.
         for q in sorted((q[1]*L for q in doors if q[0] == i)) if open_doors else []: m.solid((*(a+u*(s+q-.62)/2-n*(deep/2-b*.5)), h/2), (q-.62-s, deep+b, h), y); m.solid((*(a+u*q-n*(deep/2-b*.5)), (h+DOOR[1])/2), (1.24, deep+b, h-DOOR[1]), y); s = q+.62
         m.solid((*(a+u*(s+L)/2-n*(deep/2-b*.5)), h/2), (L-s, deep+b, h), y); m.solid((*(a+u*L/2-n*.1), roof+(parapet+.1)/2), (L+.3, .5, parapet+.1), y)
-    m.solid((0, 0, roof-.3), (w, d, .6)); return weather(m, green=.42 if who == 'old' else .28)
+    if flat: m.solid((0, 0, roof-.3), (w, d, .6))
+    return weather(m, green=.42 if who == 'old' else .28)
 
 
 def leaf():

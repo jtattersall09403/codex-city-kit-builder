@@ -32,7 +32,7 @@ def quarry(kind='pale'):
 STONE = quarry()
 TIMBER = wood.Wood(base=(112, 88, 62), grey=.42, wear=.5, checks=.55, knots=4., tool='adze', seed=33)
 FIBRE = fibre.Fibre(straw=(166, 142, 96), cane=(138, 116, 76), rope=(150, 128, 92), age=.5, wet=.2, seed=34)
-METALS = metal.of(metal.BRONZE, green=.62, dents=.4, rub=.30, seed=35), metal.of(metal.IRON, rust=.6, seed=36)
+METALS = metal.of(metal.BRONZE, green=.62, dents=.4, rub=.45, seed=35), metal.of(metal.GILT, seed=36)      # old bronze, and the little gold there is
 LEAF = leaf.Leaf(plants=leaf.CLIMBER, seed=37) if hasattr(leaf, 'CLIMBER') else leaf.Leaf()
 PANE = glass.Window(pattern='square', tints=(((214, 164, 74), .4), ((232, 190, 104), .3), ((176, 122, 48), .3)), lamp=(255, 196, 96), seed=38)
 CLAY = goods.Goods()
@@ -50,6 +50,6 @@ CUT = tuple(k for k, v in LOOKS.items() if v.get('cutout'))
 WOOD = craft.Stock('XanWood', wood.rows(), wood.METRES)
 REED = fibre.stock('XanFibre')
 BRONZE = craft.Stock('XanMetal', metal.rows(0), 1., 'bronze', whole=metal.EDGED)
-IRON = craft.Stock('XanMetal', metal.rows(1), 1., 'iron', whole=metal.EDGED)
+GILT = craft.Stock('XanMetal', metal.rows(1), 1., 'bronze', whole=metal.EDGED)
 BAND = {k: (1-(y+h-3)/2048, 1-(y+3)/2048, h/512) for k, (y, h) in trim.BANDS.items()}      # v from the foot, v at the head, metres high
 PANEL = {k: ((x+4)/2048, 1-(y+h-4)/1024, (x+w-4)/2048, 1-(y+4)/1024) for k, (x, y, w, h) in trim.PANELS.items()}

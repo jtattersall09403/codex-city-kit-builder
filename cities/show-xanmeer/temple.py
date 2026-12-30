@@ -1,0 +1,97 @@
+"""The drowned temple: a stepped pyramid of the Argonians before the Duskfall, standing in a lake that rose round it, its hall half under water, and the camp of the divers who empty it."""
+import math
+
+import numpy as np
+
+import carved
+import fittings
+import inside
+import outside
+from place import U, Place, ground, pyramid
+from stones import noise
+
+H = 2.44
+TOP = .9+3*H                    # the top step
+STEPS = [(19, 17), (16, 14), (13, 11), (10, 8), (7, 5)]
+CAMP = (21.5, -9.5)             # the middle of the priests' house, east of the great stair
+
+
+def land(x, y):
+    """The lake's bed, and its bank to the north and the east."""
+    b = np.maximum((y-20)/9, (x-24-.25*(y+12))/7); b = np.maximum(b, 1-np.hypot((x-CAMP[0]-3)/13, (y-CAMP[1])/10)*1.0+.12); P = np.stack([x, y, 0*x], -1); return np.interp(b, [-1.2, -.1, .18, 1., 3.], [-4.0, -3.2, .45, 1.5, 3.4])+.16*noise(P, .55).reshape(np.shape(x))+.05*noise(P, 1.7, 5.).reshape(np.shape(x))-1.3*np.clip(1.4-np.maximum(abs(x-CAMP[0]), abs(y-CAMP[1]))/5., 0, 1)*(b > -.1)
+
+
+def outdoors():
+    P = Place('DrownedTemple', water=0.)
+    z = pyramid(P, STEPS, .9-2*H, H, broken={(1, 0, 0), (2, 0, 0), (2, 3, 2), (1, 1, 1)}, band=('fret', 'glyph', 'eye', 'fret', 'glyph'))
+    w = round(2*U, 4); front = -2.5*U; P.put(outside.flight, (0, front, 0), 0., w=w, h=round(z, 4), cheeks=.62, state='worn', down=3.0)
+    n = 41; s = .2/.30
+    for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y-.30, 1.62), 0., L=1.55, seed=1); P.put(fittings.firebowl, (g*(U+1.1), front+.85, z), 0., fire=False)
+    P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
+    P.door('temple-top', (0, .55*U-1.5*U-.10, z), 0., 'into the hall under the temple')
+    for x, y, zz, n_, q in ((-9.6, -15.4, -1.1, 11, 1), (-12.4, -13.2, -1.3, 8, 2), (14.8, 2.2, -1.2, 8, 3), (-8.2, -11.2, .9, 6, 4), (-13.8, -9.4, -1.0, 9, 1), (-11.0, -17.2, -2.0, 9, 3)): P.put(outside.tumble, (x, y, zz), q*1.3, n=n_, seed=q, w=3.6, d=2.8, big=1.1)
+    for t, x, L, q, side in ((2, 2.3, 4.2, 1, 0), (3, -8.6, 4.8, 2, 0), (3, 3.4, 4.6, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3)):
+        w_, d_ = STEPS[t]; half = (d_ if side % 2 == 0 else w_)/2*U; a = side*math.pi/2; c, s_ = math.cos(a), math.sin(a); P.put(outside.creeper, (c*x+s_*half, s_*x-c*half, .9-2*H+t*H), a, L=L, h=H, seed=q)
+    # the priests' house on its own low step, roofless, and the way to it
+    X, Y = CAMP; base = 1.02; h = 1.22; q = 5
+    for s in range(4):
+        a = s*math.pi/2; c, s_ = math.cos(a), math.sin(a); G = lambda x, y: (X+(c*x-s_*y)*U, Y+(s_*x+c*y)*U, base-h); P.put(outside.tier, G(q/2-1, -q/2), a, L=round(U, 4), h=h, corner='out', state='worn'); P.put(outside.tier, G(-q/2+1, -q/2), a, L=round(3*U, 4), h=h, state='worn', seed=1+s % 2)
+    P.put(outside.paving, (X-(q/2-.18)*U, Y-(q/2-.18)*U, base-.02), 0., w=round((q-.36)*U, 4), d=round((q-.36)*U, 4)); P.put(outside.flight, (X-q/2*U, Y, base-.6), -math.pi/2, w=round(1.2*U, 4), h=.6, cheeks=.40, state='worn', down=1.5)
+    P.put(outside.house, (X+.3, Y+.35, base), -math.pi/2, w=round(3.6*U, 4), d=round(3.4*U, 4), h=2.5, doors=((0, .5),), windows=(), who='old', state='broken', crown='fret', parapet=.40, roof=False, open_doors=True, seed=3)
+    P.put(outside.tumble, (X+1.5, Y-5.6, .25), .6, n=9, seed=6, w=2.8, d=2.2, big=.8); P.put(outside.mooring, (X-4.4, Y-3.7, base-.35), .2)
+    for i in range(6): P.put(outside.paving, (X+4.7+i*1.86, Y-1.0+.42*i, float(land(np.array(X+5.6+i*1.86), np.array(Y+.42*i)))-.03+.06), .22, w=1.8, d=1.8, seed=1+i % 3)
+    P.ground = ground(land, (-46, -44), (56, 50)); r = np.random.default_rng(5)
+    for i in range(420):
+        x, y = r.uniform(-44, 54), r.uniform(-42, 48); g = float(land(np.array(x), np.array(y)))
+        if g < .25 or abs(x-X) < 6.2 and abs(y-Y) < 6.2 or abs(x) < 19 and abs(y) < 17 or X+4 < x < X+17 and abs(y-Y-1) < 2.6: continue
+        far = max(abs(x), abs(y)) > 27; k = 'tree' if far and r.random() < .26 else ('fern' if r.random() < .6 else 'leafy'); P.plants.append(dict(id=f'temple-plant-{len(P.plants)+1}', kind=k, at=[round(x, 2), round(y, 2), round(g-.05, 2)], tall=round({'tree': r.uniform(8, 13), 'fern': r.uniform(.6, 1.3), 'leafy': r.uniform(.8, 1.8)}[k], 2)))
+    P.views = {'from the lake': ((-13, -36, 1.5), (0, -3, 4.2), 28), 'foot of the stair': ((-3.6, -25.5, 1.0), (.6, -6, 5.2), 22), 'fallen corner': ((-23, -25, 2.0), (-7, -9, 3.0), 30), 'from the camp': ((14.6, -14.8, 2.4), (-1, -4, 5.0), 24), 'from the bank': ((27, 21, 4.6), (0, -1, 4.0), 26), 'at the temple door': ((3.4, -9.0, TOP+1.6), (-.4, .5, TOP+1.5), 18), 'the divers\' camp': ((15.4, -9.9, 2.7), (22.5, -9.1, 2.0), 22)}
+    return P
+
+
+FL, DEEP = 1.4, -2.2             # the dry floors, and the floor under the water
+W2, L_ = 4*U, 12*U
+CH = (-W2-1.0-5*U, 7.6*U)        # the south-west corner of the star chamber
+POOL = 4.1                       # how long its pool is, from its east wall
+
+
+def hall():
+    P = Place('WaterHall', water=0.); h = 4.6; low = FL-DEEP; e = 2.5*U
+    P.put(outside.paving, (-W2, 0, FL), 0., w=round(8*U, 4), d=round(2*U, 4)); P.put(outside.paving, (-W2, 9*U, FL), 0., w=round(8*U, 4), d=round(3*U, 4), seed=2)
+    for g in (-1, 1): P.put(outside.paving, (-W2 if g < 0 else e, 2*U, FL), 0., w=round(1.5*U, 4), d=round(7*U, 4), seed=3+g)
+    P.put(outside.paving, (-e, 2*U, DEEP), 0., w=round(5*U, 4), d=round(7*U, 4), seed=5)
+    # the faces that hold the ledges up, with the drowned doorway to the west
+    y0 = CH[1]+.5*U; P.wall((-e, 2*U), (-e, 9*U), DEEP, low, band='meander', head=low-.10, doors=((round(y0-2*U, 3), 1.3, 1.95),), plinth=False); P.wall((e, 9*U), (e, 2*U), DEEP, low, band='meander', head=low-.10, plinth=False, niches=((round(2*U, 3), .5, 1.0, 1.5, .5), (round(5*U, 3), .5, 1.0, 1.5, .5)))
+    P.wall((e, 2*U), (-e, 2*U), DEEP, low, band=None, plinth=False, seed=2); P.wall((-e, 9*U), (e, 9*U), DEEP, low, band=None, plinth=False, seed=3)
+    w = round(2*U, 4); P.put(outside.flight, (0, 2*U, DEEP), math.pi, w=w, h=round(low, 4), cheeks=.50, state='worn'); P.put(outside.flight, (0, 9*U, DEEP), 0., w=w, h=round(low, 4), cheeks=.50, state='worn', seed=2)
+    for g in (-1, 1):
+        P.put(outside.kerb, (g*e+(0 if g < 0 else 0), 2*U if g > 0 else 9*U, FL), g*math.pi/2, L=round(7*U, 4), h=.22, w=.42, seed=2+g)
+        for y, a in ((2*U, math.pi), (9*U, 0.)): x = U+.50; P.put(outside.kerb, (-x if (g < 0) == (a > 0) and a > 0 else (-e if g < 0 else x) if a == 0 else e, y, FL), a, L=round(e-x, 4), h=.22, w=.42, seed=3)
+        for i in range(4): P.put(carved.serpent, (g*(e+.72), (2.7+1.86*i)*U, FL), g*-math.pi/2 if g > 0 else math.pi/2, h=5.34, w=.80, coils=3.4, seed=1+i % 2)
+    niche = lambda *x: tuple((round(v*U, 3), 1.05, .95, 1.25, .5) for v in x)
+    P.wall((-W2, 0), (-W2, 4*U), FL, h, niches=niche(3.6)); P.wall((-W2, 4*U), (-W2, 8*U), FL, h, niches=niche(1.45, 3.35), seed=2); P.wall((-W2, 8*U), (-W2, 12*U), FL, h, doors=((round(2.5*U, 3), 1.5, 2.5),), seed=3)
+    P.wall((W2, 12*U), (W2, 8*U), FL, h, niches=niche(1.5, 3.4), seed=4); P.wall((W2, 8*U), (W2, 4*U), FL, h, niches=niche(1.45, 2.5), seed=5); P.wall((W2, 4*U), (W2, 0), FL, h, niches=niche(.4, 2.6), seed=6)
+    P.wall((-W2, 12*U), (W2, 12*U), FL, h, band=None, seed=7, niches=niche(1.1, 6.9), bays=(round(2.2*U, 3), round(5.8*U, 3))); P.wall((W2, 0), (-W2, 0), FL, h, seed=8, doors=((round(4*U, 3),),), niches=niche(1.6, 6.4))
+    v = dict(span=round(8*U, 4), spring=0, rise=4.5, steps=6, gap=1.8)
+    for y, n, o in ((0, 4, False), (4, 3, False), (7, 2, True), (9, 3, False)): P.put(inside.vault, (W2, y*U, FL+h), math.pi/2, L=round(n*U, 4), open_=o, seed=1+y, **v)
+    P.put(inside.gable, (-W2, 12*U, FL+h), 0., **v); P.put(inside.gable, (W2, 0, FL+h), math.pi, **v)
+    P.put(fittings.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(fittings.altar, (0, 11.1*U, FL), 0., w=2.2)
+    P.door('hall-in', (0, .0, FL), math.pi, 'out to the top of the temple')
+    # the way under the water, and the chamber it comes up in
+    X, Y = CH; S = round(5*U, 4); x1 = X+5*U; P.put(inside.passage, (-e, y0, DEEP), math.pi/2, L=round(-e-x1, 4), w=1.5, h=2.0)
+    pw = round(U, 4); P.put(outside.flight, (x1-POOL, Y+.5*U, DEEP), math.pi/2, w=pw, h=round(low, 4), cheeks=0, rise=.24, going=.27, seed=4)
+    P.wall((x1, Y+U), (x1, Y), DEEP, low, band=None, plinth=False, doors=((round(.5*U, 3), 1.3, 1.95),), seed=9); 
+    P.wall((x1, Y), (x1-POOL, Y), DEEP, low, band=None, plinth=False, seed=11); P.wall((x1-POOL, Y+U), (x1, Y+U), DEEP, low, band=None, plinth=False, seed=12)
+    P.put(outside.paving, (X, Y, FL), 0., w=round(5*U-POOL, 4), d=pw, seed=2); P.put(outside.paving, (X, Y+U, FL), 0., w=S, d=round(4*U, 4), seed=6); P.put(outside.kerb, (x1-POOL, Y+U, FL), 0., L=round(POOL, 4), h=.22, w=.30, seed=5)
+    P.chamber('Star', S, S, 3.2, at=(X, Y), z=FL, floor=False, roof='vault', seed=21, vaulted=dict(rise=2.4, steps=4, gap=1.3), e=dict(doors=((round(S-2.9*U, 3), 1.5, 2.5),)), n=dict(niches=((round(1.2*U, 3), .62, 1.9, 1.0, .8), (round(3.8*U, 3), .62, 1.9, 1.0, .8))), wst=dict(niches=((round(1.2*U, 3), 1.0, .9, 1.2, .45), (round(3.8*U, 3), 1.0, .9, 1.2, .45))), s=dict(niches=((round(3.9*U, 3), 1.0, .8, 1.1, .45),)))
+    c = (X+2.15*U, Y+2.75*U); P.put(fittings.star_table, (*c, FL), 0., w=2.8); P.put(fittings.vakka, (*c, FL+.25), 0., s=.42); P.put(fittings.offering_shelf, (X+.0, Y+2.5*U, FL), math.pi/2, w=2.4)
+    P.put(fittings.slab_door, (-W2-.32, 10.5*U-.75, FL), math.pi/2, w=1.5, h=2.5, tag='door:star-slab')
+    for x, y, a in ((X+1.3*U, Y+5*U-.62, 0.), (X+3.5*U, Y+5*U-.62, 0.)): P.put(fittings.bier, (x, y, FL), a); P.slab = dict(slot='star-slab', at=[-W2-.32, 10.5*U-.75, FL], yaw=math.pi/2)
+    for x, y, s in ((-1.6, 2.6, 1), (1.2, 7.6, 2)): P.put(outside.tumble, (x*U, y*U, DEEP), s*2., w=2.0, d=1.5, n=6, seed=s, big=.7)
+    for x, y, z, s in ((-W2-.25, 5.45*U, FL+1.05, .22), (W2+.25, 6.55*U, FL+1.05, .22), (e+.25, 7*U, DEEP+.5, .26), (e+.25, 4*U, DEEP+.5, .26), (-1.25*U, 5.6*U, DEEP, .30)): P.put(fittings.vakka, (x, y, z), 0., s=s, dry=True)
+    day, glow = [.72, .86, .80], [.42, .95, .72]
+    P.lights = [dict(kind='well', at=[0, 8*U, FL+h+4.4], radius=14., strength=2.6, colour=day, shadow=True, fixture='the slot in the roof', watts=3000, size=.7), dict(kind='water', at=[0, 7.4*U, -1.0], radius=8., strength=1.6, colour=glow, shadow=False, fixture='daylight in the water', watts=200, size=.8), dict(kind='water', at=[e-.4, 4*U, -1.2], radius=6., strength=1.3, colour=glow, shadow=False, fixture='a glowing stone in a drowned niche', watts=60, size=.2),
+                dict(kind='vakka', at=[-W2+.3, 5.45*U, FL+1.5], radius=5., strength=1.2, colour=[1., .74, .36], shadow=False, fixture='a vakka stone in its niche', watts=45, size=.12), dict(kind='vakka', at=[W2-.3, 6.55*U, FL+1.5], radius=5., strength=1.2, colour=[1., .74, .36], shadow=False, fixture='a vakka stone in its niche', watts=45, size=.12),
+                dict(kind='vakka', at=[c[0], c[1], FL+1.15], radius=8., strength=1.9, colour=[1., .74, .36], shadow=True, fixture='the vakka stone on the star table', watts=150, size=.16), dict(kind='water', at=[x1-1.4, Y+.5*U, -.7], radius=5., strength=1.2, colour=glow, shadow=False, fixture='the pool', watts=40, size=.4)]
+    P.views = {'from the door': ((-.8, .9, FL+1.7), (.3, 9*U, 2.6), 17), 'from the west ledge': ((-W2+.8, 3.1*U, FL+1.7), (2.6, 10.5*U, 2.0), 17), 'down in the water': ((1.4*U, 5.3*U, .35), (-1.2, 11*U, 3.6), 17), 'back to the door': ((1.5, 11.5*U, FL+1.7), (-.6, 1*U, 2.6), 17), 'the sealed door': ((-1.3*U, 11.3*U, FL+1.6), (-W2, 10.3*U, FL+1.3), 20), 'the star chamber': ((X+4.5*U, Y+4.5*U, FL+1.7), (X+1.6*U, Y+2.*U, FL+.7), 16), 'out of the pool': ((x1-3.0, Y+.5*U, FL+.5), (X+1.5*U, Y+3.4*U, FL+.9), 16), 'under the water': ((-1.6*U, 7*U, -.9), (-2.6*U, CH[1]+.5*U, -1.3), 18)}
+    return P

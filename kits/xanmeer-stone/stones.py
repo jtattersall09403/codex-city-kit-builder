@@ -45,7 +45,7 @@ def block(m, at, size, A=None, ch=.03, hide='', mat=SLAB, tone=1., R=None, rough
     """One dressed stone standing on `at` (the middle of its foot). ch: how worn its edges are; rough: how far a corner may be gone; hide: faces nobody sees, of l r f k d u."""
     R = R or random.Random(repr(np.round(at, 2).tolist())); s = np.array(size, float); A = np.eye(3) if A is None else A
     C = _C*s; C[4:, :2] *= 1-taper
-    if rough: C = C*(1-np.array([[R.random()**3*rough for _ in range(3)] for _ in range(8)])*(1, 1, np.array([[0.]]*4+[[1.]]*4)[:, 0][:, None][0, 0] if False else 1))
+    if rough: C = C*(1-np.array([[R.random()**3*rough for _ in range(3)] for _ in range(8)]))
     ch = min(ch, .3*s.min()); I = {}
     for n, (a, side) in _AX.items():
         for i in range(8):
