@@ -25,7 +25,7 @@ import vs_sheets  # noqa: E402
 WALL, FLOOR, TRIM, METAL, PLANK, PANEL, CLOTH, FIBRE, ASH, SILK, SHELL, HIDE, LAMP = ("VsWall", "VsFloor", "VsTrim", "VsMetal", "VsPlank", "VsPanel", "VsCloth", "VsFibre", "VsAsh", "VsSilk", "VsShell", "VsHide", "VsLamp")
 OWN = (WALL, FLOOR, TRIM, METAL, PLANK, PANEL, CLOTH, FIBRE, ASH, SILK, SHELL, HIDE, LAMP)
 mesh.TILE.update({WALL: 4., FLOOR: 4., TRIM: 2., METAL: .5, PLANK: 2., PANEL: 2., CLOTH: 4., FIBRE: 2., ASH: 2.5, SILK: 3., SHELL: 2., HIDE: 3., LAMP: 1.})
-_v = "Velothi\\"
+_v = ""
 LOOKS = {WALL: dict(sheet=_v+WALL, gloss=45, spec=.45), FLOOR: dict(sheet=_v+FLOOR, gloss=60, spec=.5), TRIM: dict(sheet=_v+TRIM, gloss=55, spec=.5), METAL: dict(sheet=_v+METAL, **metal.LOOK, solid="metal"),
          PLANK: dict(sheet=_v+PLANK, gloss=25, spec=.25, solid="wood"), PANEL: dict(sheet=_v+PANEL, gloss=50, spec=.4, solid="wood"), CLOTH: dict(sheet=_v+CLOTH, gloss=14, spec=.12, cutout=True, two=True, solid="wood"),
          FIBRE: dict(sheet=_v+FIBRE, gloss=16, spec=.2, cutout=True, solid="wood"), ASH: dict(sheet=_v+ASH, gloss=12, spec=.08), SILK: dict(sheet=_v+SILK, gloss=30, spec=.3, cutout=True, two=True, solid="wood"),

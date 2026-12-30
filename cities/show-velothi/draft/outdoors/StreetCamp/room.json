@@ -121,9 +121,9 @@
    "id": "chest.spot",
    "role": "chest",
    "position": [
-    -3.2,
+    -2.6,
     -1.1,
-    0.04,
+    0.06,
     -1.5708
    ],
    "extent": [
@@ -317,5 +317,6 @@
  "people": [],
  "built": {
   "by": "Dunmer"
- }
+ },
+ "held": []
 }

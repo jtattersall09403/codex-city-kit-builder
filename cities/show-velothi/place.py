@@ -28,6 +28,7 @@ DRAFT, U, PRE, NAME = HERE/"draft", 70., "ARGVs", "Velothi"
 FOLDER = f"Argonia\\{NAME}"
 PIECES, BIG, SITES, ROOMS = {}, set(), [], []
 HELD = json.loads((ROOT/"kits/core/furnish/held.json").read_text())["things"]
+MEASURED = {q["id"]: q["name"] for q in map(json.loads, (ROOT/"kits/core/furnish/measures.jsonl").read_text().splitlines())}
 TABLE = json.loads((ROOT/"kits/core/furnish/table.json").read_text())["pieces"]
 r3 = lambda q: [round(float(v), 3) for v in q]
 wrap = lambda a: round(float((a+math.pi) % math.tau-math.pi), 4)
@@ -110,7 +111,7 @@ class Room(Bench):
         super().__init__()
         self.name, self.title, self.site, self.kind, self.whose, self.about, self.gives = name, title, site, kind, whose, about, gives
         self.lives, self.haze, self.ambient = list(lives), haze, ambient
-        self.doors, self.zones, self.res, self.things, self.left, self.waters, self.narrow, self.views = [], [], [], [], [], [], [], {}
+        self.doors, self.zones, self.res, self.things, self.left, self.water, self.narrow, self.views, self.held = [], [], [], [], [], None, [], {}, []
         ROOMS.append(self)
 
     def door(self, slot, x, y, z, a, says, partner=None, kind="entry", inn=1.25, key="Leaf"):
@@ -154,6 +155,10 @@ class Room(Bench):
         if wide:
             q["wide"] = wide
         self.things.append(q)
+
+    def hold(self, i, item, x, y, z, a=0., why=""):
+        """One held thing that no goods row can carry (arms, armour), by its id in measures.jsonl, laid where it is said."""
+        self.held.append(dict(id=i, want=MEASURED[item], item=item, at=r3((x, y, z)), turn=wrap(a), why=why))
 
     def thing(self, i, piece, role, why, user=None, **put):
         self.things.append(dict(id=i, piece=piece, role=role, put=put, user=user or self.whose, why=why))
@@ -265,11 +270,11 @@ def write_room(r, P):
     room = dict(shell=r.name, slot="velothi/"+r.name, title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y",
                 ambient=dict(up=[v*1.1 for v in r.ambient], down=[v*.8 for v in r.ambient], sides=list(r.ambient)), haze=r.haze, built=dict(by="Dunmer", holder=r.whose, **{"for": r.whose}), gives=r.gives,
                 lives=r.lives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=r.zones, checks={}, routes={}, views={}, uses=[], serves=[], reserves=r.res, spots=[], walls=[], windows=[], plants=[],
-                fires=r.fires, lights=day, water=r.waters, people=[],
-                refs=[dict(id=ident(r.name, k, r3((x, y, z)), round(a, 3)), mesh=PRE+k, type="DOOR" if k in ("Leaf", "Hatch") else "STAT", slot=None, position=[round(v*U, 2) for v in (x, y, z)], yaw=round(-math.remainder(a, math.tau), 5), scale=1., section="velothi/"+r.name) for k, x, y, a, z in r.refs])
+                fires=r.fires, lights=day, **({} if r.water is None else {"water": r.water}), people=[], held=r.held,
+                refs=[dict(id=ident(r.name, k, r3((x, y, z)), round(a, 3)), mesh=PRE+k, type="DOOR" if k in ("Leaf", "Hatch") else "STAT", slot=None, position=r3((x, y, z)), yaw=round(math.remainder(a, math.tau), 5), scale=1., section="velothi/"+r.name) for k, x, y, a, z in r.refs])
     for q in room["refs"]:                                  # a leaf carries its door's slot
         if q["type"] == "DOOR":
-            q["slot"] = min(doors, key=lambda e: math.dist(e["position"][:3], [v/U for v in q["position"]]))["slot"]
+            q["slot"] = min(doors, key=lambda e: math.dist(e["position"][:3], q["position"]))["slot"]
     furnish = dict(room=r.name, kind=r.kind, whose=r.whose, about=r.about, narrow=r.narrow, things=r.things, left_free=r.left)
     return prove(d, room, furnish, solids, np.concatenate(tri).reshape(-1, 3, 3))
 
@@ -316,7 +321,7 @@ def outdoor(site, sp, P):
     res = [{**e, "position": [round(e["position"][0]-cx, 3), round(e["position"][1]-cy, 3), round(e["position"][2]-z0, 3), e["position"][3]]} for e in q.res]
     fires = [{**f, "at": r3(np.array(f["at"])-o)} for f in site.fires if x0-2 < f["at"][0] < x1+2 and y0-2 < f["at"][1] < y1+2 and f["at"][2] < z0+4]
     room = dict(shell=sp["id"], title=sp["title"], outdoors=True, about=sp["about"], world=[round(v*U, 1) for v in (*(site.c+[cx, cy]), z0)], turn=0, operator=sp["whose"], arrival=arr, doors=[dict(slot="the way in", kind="way in", position=arr, arrival=arr)], checks={}, views={}, lights=[], fires=fires,
-                reserves=res, zones=[dict(zone="A", lo=r3((x0-cx, y0-cy, 0)), hi=r3((x1-cx, y1-cy, 3.6)), floor=round((x1-x0)*(y1-y0), 1), headroom=3.)], uses=[], serves=[], walls=[], people=[], built=dict(by="Dunmer"))
+                reserves=res, zones=[dict(zone="A", lo=r3((x0-cx, y0-cy, 0)), hi=r3((x1-cx, y1-cy, 3.6)), floor=round((x1-x0)*(y1-y0), 1), headroom=3.)], uses=[], serves=[], walls=[], people=[], built=dict(by="Dunmer"), held=[{**h, "at": r3(np.array(h["at"])-o)} for h in q.held])
     furnish = dict(room=sp["id"], kind=sp["kind"], whose=sp["whose"], about=sp["about"], things=q.things, left_free=[dict(id="open", at="zone:A", why=sp["free"]), *q.left])
     return prove(DRAFT/"outdoors"/sp["id"], room, furnish, solids)
 

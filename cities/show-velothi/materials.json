@@ -1,0 +1,56 @@
+{
+ "VsWall": {
+  "by": "masonry.stone"
+ },
+ "VsFloor": {
+  "by": "masonry.stone"
+ },
+ "VsMetal": {
+  "by": "metal.pair"
+ },
+ "VsPlank": {
+  "by": "wood.timber"
+ },
+ "VsPanel": {
+  "by": "wood.timber"
+ },
+ "VsCloth": {
+  "by": "cloth.cloth"
+ },
+ "VsFibre": {
+  "by": "fibre.sheet"
+ },
+ "VsLamp": {
+  "by": "glass.window"
+ },
+ "VsTrim": {
+  "new": "a carved band sheet in this people's own marks: scallops, the web, a laden ship, names, hollows",
+  "tried": "trim.trim: its bands are Tsonac's own drawings (scale and eye, meander) and say Tsonac wherever they are laid",
+  "since": "2026-12-30",
+  "only_here": "the marks are the Velothi's"
+ },
+ "VsAsh": {
+  "new": "funeral ash, blown in ripples with flakes of bone; the model's colour makes it sand or silt",
+  "tried": "plaster.plaster tinted grey: it reads as a trowelled coat with cracks and has no ripples",
+  "since": "2026-12-30",
+  "then": "a library ground painter"
+ },
+ "VsSilk": {
+  "new": "old spider silk: crossed threads, felted dust, torn holes",
+  "tried": "cloth.cloth in grey: an even weave with a cut hem, which is made cloth and not a web",
+  "since": "2026-12-30",
+  "then": "a library silk painter"
+ },
+ "VsShell": {
+  "new": "strider shell: horn in growth lines",
+  "tried": "wood.timber in brown: straight grain with knots, plainly wood",
+  "since": "2026-12-30",
+  "then": "a library shell painter"
+ },
+ "VsHide": {
+  "new": "netch hide, thin enough to light through: veins, sewn seams, its own light sheet",
+  "tried": "cloth.cloth's hide row: one beast's outline with a dark spine, no seams and no light sheet",
+  "since": "2026-12-30",
+  "then": "a library hide painter"
+ }
+}

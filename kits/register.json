@@ -702,10 +702,12 @@
    "id": "velothi-stone",
    "name": "Velothi stone",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Black stone keeps, stepped domes, scalloped tops and buttresses, whole and fallen",
    "own": [
-    "twelve black ruins of twelve plans"
+    "the claws that close over a roof",
+    "the egg-headed way",
+    "the carved web, ship and names"
    ],
    "picture": "images/kits/velothi-stone.jpg",
    "styles": [
@@ -727,9 +729,21 @@
     "velothi-ruin-28-m92",
     "virtluush"
    ],
-   "by": "minor places lane",
-   "updated": "2026-12-23",
-   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\""
+   "by": "the velothi lane, pull request 28",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/province-silhouettes.md, \"The kits this needs\"",
+   "branch": "kits/id-velothi",
+   "folders": [
+    "kits/velothi-stone",
+    "cities/show-velothi"
+   ],
+   "models": [
+    "velothi:"
+   ],
+   "repo": "kits",
+   "held": [
+    "Dunmer furniture and every loose thing a player can take"
+   ]
   },
   {
    "id": "ayleid-white",

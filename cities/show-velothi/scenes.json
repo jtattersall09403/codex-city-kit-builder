@@ -1,0 +1,191 @@
+{
+ "kit": "velothi",
+ "scenes": [
+  {
+   "id": "high-doors",
+   "title": "The street of high doors",
+   "peoples": [
+    "velothi"
+   ],
+   "review": true,
+   "line": "A Velothi family street with its doors three floors up, where riders stepped down from silt striders. Hired men have laid planks to the doors and are packing the bronze from the hall below.",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "radius": 44,
+   "rooms": [
+    "HighHome",
+    "HarnessHall"
+   ],
+   "start": [
+    2.6,
+    -20.0,
+    1.5,
+    350
+   ],
+   "hour": "dusk",
+   "props": "dun",
+   "names": {
+    "HighHome": "The driver's house",
+    "HarnessHall": "The harness hall"
+   },
+   "views": [
+    {
+     "name": "up the street",
+     "eye": [
+      3.4,
+      -21.5,
+      3.1
+     ],
+     "look": [
+      -0.6,
+      6.0,
+      8.6
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the marsh",
+     "eye": [
+      -34.0,
+      -20.0,
+      4.2
+     ],
+     "look": [
+      0.0,
+      5.0,
+      11.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the planks",
+     "eye": [
+      -3.6,
+      15.4,
+      3.1
+     ],
+     "look": [
+      2.2,
+      2.6,
+      8.4
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the driver's door",
+     "eye": [
+      -6.7,
+      5.0,
+      11.0
+     ],
+     "look": [
+      8.0,
+      -0.6,
+      8.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the door",
+     "room": "HighHome",
+     "eye": [
+      2.4,
+      -1.9,
+      1.7
+     ],
+     "look": [
+      -2.2,
+      1.2,
+      1.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the sleeping floor",
+     "room": "HighHome",
+     "eye": [
+      -2.3,
+      1.0,
+      5.7
+     ],
+     "look": [
+      1.6,
+      -1.8,
+      4.7
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the captain's room",
+     "room": "HarnessHall",
+     "eye": [
+      -3.0,
+      -3.0,
+      5.7
+     ],
+     "look": [
+      2.4,
+      1.4,
+      5.0
+     ],
+     "lens": 17
+    },
+    {
+     "name": "down the hall",
+     "room": "HarnessHall",
+     "eye": [
+      -1.6,
+      -5.5,
+      1.75
+     ],
+     "look": [
+      -2.0,
+      -18.7,
+      1.7
+     ],
+     "lens": 20
+    },
+    {
+     "name": "under the shells",
+     "room": "HarnessHall",
+     "eye": [
+      1.2,
+      -18.3,
+      1.7
+     ],
+     "look": [
+      -4.4,
+      -10.7,
+      1.7
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the captain's crypt",
+     "room": "HarnessHall",
+     "eye": [
+      -1.6,
+      -27.5,
+      1.75
+     ],
+     "look": [
+      -1.8,
+      -31.7,
+      0.9
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "balormaak",
+    "kaochalit",
+    "bala-karag",
+    "yina",
+    "velothi-ruin-28-m82"
+   ],
+   "covers": []
+  }
+ ]
+}

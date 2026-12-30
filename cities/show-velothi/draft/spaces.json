@@ -1,0 +1,80 @@
+{
+ "spaces": [
+  {
+   "id": "StreetCamp",
+   "name": "The packers' fire",
+   "use": "street",
+   "holder": "House Cardruhn's hired men",
+   "ground": 102.2,
+   "outline": [
+    [
+     -448.0,
+     -1134.0
+    ],
+    [
+     210.0,
+     -1134.0
+    ],
+    [
+     210.0,
+     -476.0
+    ],
+    [
+     -448.0,
+     -476.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      98.0,
+      -1092.0,
+      102.2
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       98.0,
+       -1092.0,
+       102.2
+      ],
+      [
+       -119.0,
+       -805.0,
+       102.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      98.0,
+      -1092.0,
+      217.2
+     ],
+     "target": [
+      -119.0,
+      -805.0,
+      102.2
+     ]
+    }
+   ],
+   "for": "a fire bowl dragged out of the hall, and what is packed and waiting for the carts"
+  }
+ ]
+}

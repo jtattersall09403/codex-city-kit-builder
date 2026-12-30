@@ -73,7 +73,7 @@ def camp():
     s.fire("camp-bowl", "brazier", (-3.6, -11.2, Z0+.08+.80), .85, "FireBowl")
     y.stand("crates", "stack of crates", -5.3, -8.0, -P2, why="bronze, wrapped in sacking and nailed down", z=Z0+.1)
     y.stand("crate-b", "crate", -5.2, -9.8, -1.3, why="half packed: the lid is under the bench", z=Z0+.1)
-    y.stand("chest", "dunmer box", -4.6, -12.4, -P2, "container", "the wages, and a list of who is owed", z=Z0+.12, contents="stock", lock=2)
+    y.stand("chest", "dunmer box", -4.3, -12.6, -P2, "container", "the wages, and a list of who is owed", z=Z0+.12, contents="stock", lock=2)
     y.stand("seat", "dunmer bench", -3.4, -13.4, 0., "seat", "carried out of a house. It faces the fire", z=Z0+.08)
     y.stand("stool", "stool", -2.0, -10.4, 2.2, "seat", "whoever has the watch", z=Z0+.08)
     y.stand("urn", "ashlander urn", -5.0, -14.8, 0., why="water. Nobody asked what was in it before", z=Z0+.1)
@@ -118,6 +118,7 @@ def high_home():
     r.goods("night-top", "household", "a candle, greef and half a bun", "candle|greef|bun", on="night", amount="some")
     r.stand("rug2", "woven rug", -.6, -.4, P2, "dressing", "the best of the house, folded once under the bed's foot", z=4.)
     r.goods("b-west", "clothes", "the driver's boots, a hat and clothes, where they were hung after the last ride", "boot|hat|clothes", "the first household", "some", 1.4, hung="s", along=.86, height=1.6, **{"in": "zone:B"})
+    r.stand("b-basket", "ashlander basket", -1.0, -2.35, 0., why="wool", z=4.)
     r.stand("b-jar", "tall jar", 2.55, .55, P2, why="lamp oil", z=4.)
     r.lamp("bed-lamp", "cage", -.3, -.7, 7.60, 0., 1.1)
     r.free("floor", "the way from the plank to the stair")
@@ -127,7 +128,7 @@ def high_home():
 
 def harness_hall():
     r = Room("HarnessHall", "The harness hall", s, "hall", "House Cardruhn's hired men", "the long hall under all the houses, where the riding shells hang and the bronze is being packed; the captain lies at its far end",
-             dict(who="the hired men's leader", before="the hired men and what nests in the shells", use="hall", open="always", lock="none", gives=[dict(kind="armour", what="Velothi bronze on the racks", new=True, at=["rack-0"]), dict(kind="treasure", what="the leader's chest in the crypt", new=True, at=["coin"])]), ["the hired men's leader"], haze=.02)
+             dict(who="the hired men's leader", before="the hired men and what nests in the shells", use="hall", open="always", lock="none", gives=[dict(kind="armour", what="Velothi bronze on the racks", new=True, at=["rack-0-0"]), dict(kind="treasure", what="the leader's chest in the crypt", new=True, at=["coin"])]), ["the hired men's leader"], haze=.02)
     w, a = 7.2, 3.6
     r.put("Captain1", lambda: H.tower_room(w, "gupd", down=True, seed=3), 0, 0, 0, 4., big=True)
     r.put("Captain0", lambda: H.tower_room(w, "opwp", up=True, seed=4), big=True)
@@ -186,22 +187,20 @@ def harness_hall():
         r.stand(f"h-out{i}", ("crate", "dunmer bench", "small crate", "stool", "stack of small casks")[i], *at(u, v), t, ("store", "seat", "store", "seat", "store")[i], ("half packed", "dragged out to sit on", "lids", "for whoever wipes", "empty, most of them")[i])
     r.goods("h-shelfB-top", "tools", "a hammer, tongs and a chisel, and netch leather cut in strips", "hammer|tong|chisel|netch leather", on="h-shelfB", amount="some")
     r.goods("h-tableA-top", "tools", "a hammer, nails and a cup", "hammer|nail|beaker", on="h-tableA", amount="some")
-    r.goods("h-tableB-top", "for sale", "a bonemold helmet and a shield, half wiped, and a cloth", "Dragonborn.esm:01CD8C|BSMBonemoldSet.esp:000D77|napkin", on="h-tableB", amount="some")
+    r.goods("h-tableB-top", "for sale", "a cloth, wax and a beaker", "napkin|honey|beaker", on="h-tableB", amount="few")
     from vs_made import rack, stand as arm
     for i, (u, v) in enumerate(((3.3, 4.9), (-3.3, 4.6), (3.3, 13.6))):
         if i == 1:
             continue
         X, Y = at(u, v)
         r.put("Rack", rack, X, Y, (P2 if u > 0 else -P2), 0.)
-        r.res.append(dict(id=f"rack-{i}", role="top", position=[round(X+(.04 if u > 0 else -.04), 3), round(Y, 3), .18, round((-P2 if u > 0 else P2), 4)], extent=[1.8, .30, 1.2], built=True))
-        r.goods(f"rack-{i}-arms", "for sale", "shields of chitin and bonemold, stood on the rack's foot" if i == 0 else "bronze shields, tied in pairs", "Dragonborn.esm:026235|BSMBonemoldSet.esp:000D77" if i == 0 else "BSMBonemoldSet.esp:003C42|Dragonborn.esm:026235", "House Cardruhn", "few", on=f"rack-{i}")
-    for u, v in ((-1.9, 1.2), (-1.9, 17.4)):
+        for j, it in enumerate(("Dragonborn.esm:026235", "BSMBonemoldSet.esp:000D77") if i == 0 else ("Journey to Baan Malur.esp:28DDAB", "BonemoldWeapons.esp:01AD50")):
+            r.hold(f"rack-{i}-{j}", it, X, Y+(-.45, .45)[j], .20, 0., "on the rack's foot, for whoever carries it up")
+    for u, v in ((-3.1, 19.4), (-3.1, 20.3)):
         X, Y = at(u, v)
         r.put("ArmStand", arm, X, Y, (-P2 if u < 0 else P2), 0.)
     r.goods("h-row1", "stores", "baskets, a pot and a lantern of the packers, set down where there was room", "bucket|basket|lantern", "House Cardruhn", "some", 1.6, against="w", along=.62, **{"in": "zone:hall"}) if False else None
     r.goods("h-hung1", "tools", "coils of rein, a bucket and a basket, on the drivers' own pegs", "basket|bucket|hat", "the drivers, long dead", "some", 1.2, hung="e", along=.36, height=1.75, **{"in": "zone:hall"})
-    r.stand("h-net", "ashlander basket", *at(-3.2, 20.2), P2, why="nets")
-    r.stand("h-last", "crate", *at(-3.15, 18.9), P2, why="the last one down here")
     r.goods("h-hung2", "tools", "nets of plaited hide, hung to dry two hundred years ago", "basket|hat|clothes", "the drivers, long dead", "some", 1.6, hung="e", along=.64, height=1.75, **{"in": "zone:hall"})
     for q in [q for q in r.res if q["id"].startswith("hall-")]:
         low = q["id"].endswith("low")
@@ -220,6 +219,11 @@ def harness_hall():
     r.views = {"the captain's room": ((-3.0, -3.0, 5.7), (2.4, 1.4, 5.0), 17), "down the hall": ((x+.2, y0-.8, 1.75), (x-.2, y0-14, 1.7), 20), "under the shells": ((x+3.0, y0-13.6, 1.7), (x-2.6, y0-6.0, 1.7), 18), "the captain's crypt": ((x+.2, yc+2.7, 1.75), (x, yc-1.5, .9), 17)}
 
 
+s.hour = "dusk"
+s.info = dict(title="The street of high doors", peoples=["velothi"], review=True, radius=44, start=(2.6, -20., 1.5, 350), line="A Velothi family street with its doors three floors up, where riders stepped down from silt striders. Hired men have laid planks to the doors and are packing the bronze from the hall below.",
+              stands_for=["balormaak", "kaochalit", "bala-karag", "yina", "velothi-ruin-28-m82"], covers=[])
+s.views = {"up the street": ((3.4, -21.5, 3.1), (-.6, 6., 8.6), 22), "from the marsh": ((-34., -20., 4.2), (0., 5., 11.), 24), "the planks": ((-3.6, 15.4, 3.1), (2.2, 2.6, 8.4), 20), "from the driver's door": ((-6.7, 5.0, 11.0), (8., -.6, 8.0), 20)}
+s.stands = [(0, 3, Z0+6.75), (-6.3, 4, Z0+8), (6.5, 11, Z0+8), (11, -3.2, Z0+8)]
 towers()
 street()
 camp()

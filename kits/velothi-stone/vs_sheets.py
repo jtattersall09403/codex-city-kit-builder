@@ -1,11 +1,10 @@
-"""The sheets of Velothi stone. python kits/velothi-stone/vs_sheets.py OUT [name ...]     Four at once.
+"""The sheets of Velothi stone: the settings for the shared painters, and the five surfaces that only this people has.
 
 Black basalt laid in long low courses; a smooth carved trim whose bands carry the household's marks (scallop, web, ship, names); cast bronze gone green;
 grey plank; red silk; funeral ash; old spider silk; strider shell; netch hide with its own light; red lamp glass.
 """
 import math
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -245,33 +244,5 @@ def hide(n=1024):
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), np.full((n, n), .22, "f4"), 3., "plaster", .8), 3., None, g.astype("f4"))
 
 
-def whole(q):
-    q = tuple(q)
-    return (*q, None, None) if len(q) == 4 else (*q, None)
-
-
-ALL = dict(
-    VsWall=lambda: whole(masonry.stone(WALL)), VsFloor=lambda: whole(masonry.stone(FLOOR)), VsTrim=carved,
-    VsMetal=lambda: whole(metal.pair(BRONZE, IRON)), VsPlank=lambda: whole(wood.timber(PLANK)), VsPanel=lambda: whole(wood.timber(PANEL)),
-    VsCloth=lambda: whole(cloth.cloth(CLOTHS)), VsFibre=lambda: whole(fibre.sheet(FIBRE)), VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide,
-    VsLamp=lambda: (lambda c, h, s, m, g: (c, h, s, m, None, g))(*glass.window(LAMP)))
-
-
-def one(a):
-    k, out = a
-    c, h, s, m, al, g = ALL[k]()
-    field.save(out, k, c, h, s, m, alpha=al, glow=g)
-    (Path(out)/f"{k}.png").write_bytes((Path(out)/f"{k}_d.png").read_bytes())
-    return k, m, c.shape[0], float(np.mean(c)**(1/2.2)*255)
-
-
-def main(out, want=()):
-    Path(out).mkdir(parents=True, exist_ok=True)
-    todo = [k for k in ALL if k in want or not want and not (Path(out)/f"{k}_d.png").exists()]
-    with ProcessPoolExecutor(3) as ex:
-        for q in ex.map(one, [(k, str(out)) for k in todo]):
-            print("painted", *q, flush=True)
-
-
-if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2:])
+# this people's own painters; the shared ones are called with the settings above by cities/show-velothi/paint.py, as a place that takes this kit does
+OWN = dict(VsTrim=carved, VsAsh=ash, VsSilk=silk, VsShell=shell, VsHide=hide)

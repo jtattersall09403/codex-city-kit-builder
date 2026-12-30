@@ -1,0 +1,54 @@
+[
+ {
+  "id": "velothi/high-home",
+  "slot": "velothi/high-home",
+  "building": "HighHome",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   -541.8,
+   280.0,
+   658.0
+  ],
+  "turn": -1.5708,
+  "middle": [
+   -541.8,
+   280.0,
+   752.5
+  ],
+  "arrival": [
+   -471.8,
+   280.0,
+   658.0
+  ],
+  "facing": 1.5708,
+  "what": "the driver's house",
+  "partner": "velothi/high-home/in"
+ },
+ {
+  "id": "velothi/harness-hall",
+  "slot": "velothi/harness-hall",
+  "building": "HarnessHall",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   555.8,
+   770.0,
+   658.0
+  ],
+  "turn": 1.5708,
+  "middle": [
+   555.8,
+   770.0,
+   752.5
+  ],
+  "arrival": [
+   485.8,
+   770.0,
+   658.0
+  ],
+  "facing": -1.5708,
+  "what": "the captain's house",
+  "partner": "velothi/harness-hall/in"
+ }
+]

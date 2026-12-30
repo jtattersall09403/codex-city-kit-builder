@@ -40,7 +40,7 @@
     "what": "Velothi bronze on the racks",
     "new": true,
     "at": [
-     "rack-0"
+     "rack-0-0"
     ]
    },
    {
@@ -330,22 +330,6 @@
    "built": false
   },
   {
-   "id": "desk-chair.spot",
-   "role": "seat",
-   "position": [
-    -0.35,
-    -2.15,
-    4.0,
-    -3.1416
-   ],
-   "extent": [
-    0.688,
-    0.661,
-    1.301
-   ],
-   "built": false
-  },
-  {
    "id": "cap-urn.spot",
    "role": "store",
    "position": [
@@ -406,22 +390,6 @@
     1.244,
     1.244,
     0.889
-   ],
-   "built": false
-  },
-  {
-   "id": "cap-chair.spot",
-   "role": "seat",
-   "position": [
-    1.6,
-    1.25,
-    4.0,
-    -3.1416
-   ],
-   "extent": [
-    0.688,
-    0.661,
-    1.301
    ],
    "built": false
   },
@@ -890,38 +858,6 @@
    "built": false
   },
   {
-   "id": "rack-0",
-   "role": "top",
-   "position": [
-    -5.06,
-    -9.6,
-    0.18,
-    -1.5708
-   ],
-   "extent": [
-    1.8,
-    0.3,
-    1.2
-   ],
-   "built": true
-  },
-  {
-   "id": "rack-2",
-   "role": "top",
-   "position": [
-    -5.06,
-    -18.3,
-    0.18,
-    -1.5708
-   ],
-   "extent": [
-    1.8,
-    0.3,
-    1.2
-   ],
-   "built": true
-  },
-  {
    "id": "bed.spot",
    "role": "berth",
    "position": [
@@ -1086,8 +1022,57 @@
   }
  ],
  "lights": [],
- "water": [],
  "people": [],
+ "held": [
+  {
+   "id": "rack-0-0",
+   "want": "chitin shield",
+   "item": "Dragonborn.esm:026235",
+   "at": [
+    -5.1,
+    -10.05,
+    0.2
+   ],
+   "turn": 0.0,
+   "why": "on the rack's foot, for whoever carries it up"
+  },
+  {
+   "id": "rack-0-1",
+   "want": "an armor bonemold shield",
+   "item": "BSMBonemoldSet.esp:000D77",
+   "at": [
+    -5.1,
+    -9.15,
+    0.2
+   ],
+   "turn": 0.0,
+   "why": "on the rack's foot, for whoever carries it up"
+  },
+  {
+   "id": "rack-2-0",
+   "want": "chuzei bonemold shield",
+   "item": "Journey to Baan Malur.esp:28DDAB",
+   "at": [
+    -5.1,
+    -18.75,
+    0.2
+   ],
+   "turn": 0.0,
+   "why": "on the rack's foot, for whoever carries it up"
+  },
+  {
+   "id": "rack-2-1",
+   "want": "chitin sword",
+   "item": "BonemoldWeapons.esp:01AD50",
+   "at": [
+    -5.1,
+    -17.85,
+    0.2
+   ],
+   "turn": 0.0,
+   "why": "on the rack's foot, for whoever carries it up"
+  }
+ ],
  "refs": [
   {
    "id": "velothi/86b2ab07fab40a84",
@@ -1097,9 +1082,9 @@
    "position": [
     0.0,
     0.0,
-    280.0
+    4.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1113,7 +1098,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1123,11 +1108,11 @@
    "type": "DOOR",
    "slot": "velothi/harness-hall/in",
    "position": [
-    -285.6,
-    -126.0,
-    280.0
+    -4.08,
+    -1.8,
+    4.0
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1137,11 +1122,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -329.0,
+    -1.8,
+    -4.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1151,11 +1136,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -539.0,
+    -1.8,
+    -7.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1165,11 +1150,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -749.0,
+    -1.8,
+    -10.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1179,11 +1164,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -959.0,
+    -1.8,
+    -13.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1193,11 +1178,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -1169.0,
+    -1.8,
+    -16.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1207,11 +1192,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -1379.0,
+    -1.8,
+    -19.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1221,11 +1206,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -1589.0,
+    -1.8,
+    -22.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1235,11 +1220,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -329.0,
+    -1.8,
+    -4.7,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1249,11 +1234,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -1799.0,
+    -1.8,
+    -25.7,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1263,11 +1248,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -2114.0,
+    -1.8,
+    -30.2,
     0.0
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1277,11 +1262,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -329.0,
-    0.84
+    -1.8,
+    -4.7,
+    0.012
    ],
-   "yaw": -3.14159,
+   "yaw": 3.14159,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1291,11 +1276,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -108.5,
-    -651.0,
-    388.5
+    -1.55,
+    -9.3,
+    5.55
    ],
-   "yaw": -1.6908,
+   "yaw": 1.6908,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1305,11 +1290,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -143.5,
-    -1057.0,
-    388.5
+    -2.05,
+    -15.1,
+    5.55
    ],
-   "yaw": -1.3708,
+   "yaw": 1.3708,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1319,11 +1304,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -119.0,
-    -1477.0,
-    388.5
+    -1.7,
+    -21.1,
+    5.55
    ],
-   "yaw": -1.6308,
+   "yaw": 1.6308,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1333,11 +1318,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -231.0,
-    -448.0,
-    340.2
+    -3.3,
+    -6.4,
+    4.86
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1347,11 +1332,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -21.0,
-    -854.0,
-    340.2
+    -0.3,
+    -12.2,
+    4.86
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1361,11 +1346,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -231.0,
-    -1267.0,
-    340.2
+    -3.3,
+    -18.1,
+    4.86
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1375,11 +1360,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -21.0,
-    -1680.0,
-    340.2
+    -0.3,
+    -24.0,
+    4.86
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1389,11 +1374,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    42.0,
-    -63.0,
-    532.0
+    0.6,
+    -0.9,
+    7.6
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1403,11 +1388,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    98.0,
-    -70.0,
-    252.0
+    1.4,
+    -1.0,
+    3.6
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1417,11 +1402,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -2114.0,
-    379.4
+    -1.8,
+    -30.2,
+    5.42
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1431,11 +1416,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -357.0,
-    -672.0,
+    -5.1,
+    -9.6,
     0.0
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1445,8 +1430,22 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -357.0,
-    -1281.0,
+    -5.1,
+    -18.3,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/109c8f7abd50b0cb",
+   "mesh": "ARGVsArmStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.3,
+    -24.1,
     0.0
    ],
    "yaw": -1.5708,
@@ -1454,30 +1453,16 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/bd4ff9892370f786",
+   "id": "velothi/8033460948ac57de",
    "mesh": "ARGVsArmStand",
    "type": "STAT",
    "slot": null,
    "position": [
-    84.0,
-    -1652.0,
+    1.3,
+    -25.0,
     0.0
    ],
-   "yaw": 1.5708,
-   "scale": 1.0,
-   "section": "velothi/HarnessHall"
-  },
-  {
-   "id": "velothi/78d6d6051e3f1e06",
-   "mesh": "ARGVsArmStand",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    84.0,
-    -1729.0,
-    0.0
-   ],
-   "yaw": 1.5708,
+   "yaw": -1.5708,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   },
@@ -1487,11 +1472,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -126.0,
-    -2135.0,
+    -1.8,
+    -30.5,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/HarnessHall"
   }
