@@ -37,7 +37,7 @@ def breach(L=4*U, h=2.44, who='old', bite=.72, deep=1.5, seed=1, spill=1.):
         if t > .999: return x, deep+.45, h-.03
         t = t/.875; back = .18+deep*w**.6*(.30+.70*t); j = lump[int(t*8), int(s*12)]; return x, back+.13*j, max(0, t*h*(1-.10*w)+.10*j*(0 < t < 1)) if t < 1 else h-.30*w
     rubble(m, core, 12, 8, tone=np.array([.52, .46, .38])*1.)
-    for i in range(int(17*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
+    for i in range(int(14*L)):                                 # its fill: small stones packed as they were thrown in, in rough courses
         t = R.random()**.9*.86; s = .10+.80*R.random(); x, y, z = core(s, t); w = R.uniform(.20, .60); block(m, (x, y+.04+R.uniform(0, .10), z-.12), (w, R.uniform(.26, .42), w*R.uniform(.42, .72)), rot(R.uniform(-.5, .5), R.uniform(-.28, .28), R.uniform(-.3, .3)), .03, '', R=R, rough=.38, tone=R.uniform(.62, .98))
     for i in range(int(9*spill*L/7)):                          # what came out of it
         far = R.random()**1.3; s = R.uniform(.35, 1.)*(1-.4*far); x = mid+R.uniform(-1, 1)*half*(.5+.8*far); y = .9-far*(3.0*spill+.4*h)-(b if far > .3 else 0); z = max(-.12*s, (.8-far*1.8)*h*.42) if y > -b else -.14*s
