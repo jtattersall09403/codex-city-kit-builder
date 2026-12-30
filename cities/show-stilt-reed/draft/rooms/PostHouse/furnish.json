@@ -5,28 +5,29 @@
  "whose": "the gar-hunters",
  "narrow": [],
  "fixed": {
-  "ARGSrdDPostHouseGaffs": "dressing, part of the building: gaffs and eel rakes, tied in the rail 1, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseBag": "dressing, part of the building: a bag of floats 2, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseBagCords": "dressing, part of the building: its cords 3, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseTrapsB": "dressing, part of the building: an eel trap 4, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 5, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseMatFloor": "dressing, part of the building: a mat for cold feet 1, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGaffs": "dressing, part of the building: gaffs and eel rakes, tied in the rail 2, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBag": "dressing, part of the building: a bag of floats 3, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseBagCords": "dressing, part of the building: its cords 4, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTrapsB": "dressing, part of the building: an eel trap 5, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseFish": "dressing, part of the building: a string of fish 6, tied, sewn or pegged where it is",
   "ARGSrdHungFish0": "dressing, part of the building: fish 6, tied, sewn or pegged where it is",
   "ARGSrdHungFish1": "dressing, part of the building: fish 4, tied, sewn or pegged where it is",
   "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseFishCords": "dressing, part of the building: its cords 6, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseGourds": "dressing, part of the building: gourds 7, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseFishCords": "dressing, part of the building: its cords 7, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGourds": "dressing, part of the building: gourds 8, tied, sewn or pegged where it is",
   "ARGSrdHungGourd0": "dressing, part of the building: gourd 4, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseCoil": "dressing, part of the building: a line 8, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseCoil2": "dressing, part of the building: metal rope 9, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseGate": "dressing, part of the building: the rope that drops the gate 10, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseChime": "dressing, part of the building: chimes in the window 11, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseTeeth": "dressing, part of the building: a tooth of every fish worth the telling 12, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseHerb": "dressing, part of the building: herbs against the flies 13, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseCoil": "dressing, part of the building: a line 9, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseCoil2": "dressing, part of the building: metal rope 10, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseGate": "dressing, part of the building: the rope that drops the gate 11, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseChime": "dressing, part of the building: chimes in the window 12, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseTeeth": "dressing, part of the building: a tooth of every fish worth the telling 13, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseHerb": "dressing, part of the building: herbs against the flies 14, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 1, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 2, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseHerbCords": "dressing, part of the building: its cords 14, tied, sewn or pegged where it is",
-  "ARGSrdDPostHouseSlot": "dressing, part of the building: the slot they watch the lane through 15, tied, sewn or pegged where it is"
+  "ARGSrdDPostHouseHerbCords": "dressing, part of the building: its cords 15, tied, sewn or pegged where it is",
+  "ARGSrdDPostHouseSlot": "dressing, part of the building: the slot they watch the lane through 16, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -145,23 +146,6 @@
     0.0
    ],
    "form": "ArgoniaOwn.esp:0F70F7"
-  },
-  {
-   "id": "rug",
-   "piece": "rush rug",
-   "role": "dressing",
-   "put": {
-    "middle": "zone:A",
-    "faces": "s"
-   },
-   "why": "it covers the slot they watch through",
-   "pose": [
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "form": "ware:RushRug"
   },
   {
    "id": "spears",

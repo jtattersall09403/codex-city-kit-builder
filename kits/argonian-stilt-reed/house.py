@@ -155,12 +155,12 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
         R_ = chance(("char", seed, round(L, 2)))
         for k in range(n):
             p, q = a+u*L*k/n, a+u*L*(k+1)/n
-            if (k+seed) % 2 or n == 1:
+            if (k+seed) % 3 or n == 1:
                 nb = max(1, round(np.hypot(*(q-p))/.24))
                 for b_ in range(nb):          # props split and set side by side: charcoal, cracked in squares, ash on the ridges
                     c_ = p+(q-p)*(b_+.5)/nb
                     top_ = high-R_.uniform(0, .10)
-                    craft.member(m, V(*c_, z0), V(*(c_+(q-p)/nb*R_.uniform(-.06, .06)), z0+top_), .225, .10, BEAST, "scale" if b_ % 2 else "croc", up=(*o[:2], 0), arris=.02, col=(np.array([.62, .60, .62]) if b_ % 2 else np.array([.26, .24, .30]))*R_.uniform(.6, 1.05), seed=seed+k+b_)
+                    craft.member(m, V(*c_, z0), V(*(c_+(q-p)/nb*R_.uniform(-.06, .06)), z0+top_), .225, .10, BEAST, "scale" if b_ % 2 else "croc", up=(*o[:2], 0), arris=.02, col=(np.array([.40, .39, .41]) if b_ % 2 else np.array([.15, .14, .19]))*R_.uniform(.6, 1.05), seed=seed+k+b_)
             else:
                 cover.reed_wall(m, p, q, z0, high, REED, col=np.asarray(who.tint)*wash*(.80, .72, .62), seed=seed+k, ragged=0., ties=(.12, .5, .88))
     elif wall == "plank":
@@ -593,11 +593,11 @@ def inside(h, floor=True):
     roof(m, h, top, inside=True)
     if h.wall == "charred":          # everything of wood here has been through a fire, and the smoke still hangs under the roof
         top_ = top+.2
-        for k, f in (("SrDark", .50), ("SrWood", .55)):
+        for k, f in (("SrDark", .30), ("SrWood", np.array([.24, .22, .22]))):
             if k in m.parts:
                 m.parts[k] = [(P, U, C*f, N) for P, U, C, N in m.parts[k]]
         if "SrReed" in m.parts:
-            m.parts["SrReed"] = [(P, U, C*np.clip(1.05-.62*P[..., 2:3]/top_, .30, 1.), N) for P, U, C, N in m.parts["SrReed"]]
+            m.parts["SrReed"] = [(P, U, C*np.clip(.95-.72*P[..., 2:3]/top_, .16, 1.), N) for P, U, C, N in m.parts["SrReed"]]
     return m
 
 

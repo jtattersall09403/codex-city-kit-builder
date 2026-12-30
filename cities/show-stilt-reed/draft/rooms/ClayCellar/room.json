@@ -515,22 +515,7 @@
    "what": "ClayCellar: hands and feet of wood, dipped and hung to dry 12"
   },
   {
-   "id": "stilt-reed/636ba3caf145ee11",
-   "mesh": "ARGSrdDClayCellarWet",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.35,
-    -0.15,
-    0.0
-   ],
-   "yaw": 0.4,
-   "scale": 1.0,
-   "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a puddle, and what lives in it 13"
-  },
-  {
-   "id": "stilt-reed/ecca10685d687747",
+   "id": "stilt-reed/20fda3408cb94775",
    "mesh": "ARGSrdDClayCellarBroken",
    "type": "STAT",
    "slot": null,
@@ -542,7 +527,7 @@
    "yaw": 0.7,
    "scale": 1.0,
    "section": "show-stilt-reed/ClayCellar",
-   "what": "ClayCellar: a jar that nobody swept up 14"
+   "what": "ClayCellar: a jar that nobody swept up 13"
   }
  ]
 }

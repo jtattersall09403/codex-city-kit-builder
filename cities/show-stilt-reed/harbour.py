@@ -71,7 +71,7 @@ def build():
     s.put("QuayLamp", lambda: gear.lamp(ARCHON, "post"), (X0+7.0, -3.4, QZ), math.pi/2, "lamp on the quay")
     for i, x in enumerate((X0+.8, X0+5.2, X0+9.2)):
         s.put("Bollard", bollard, (x, -3.75, QZ), i, f"a bollard {i}")
-    s.put("Lighter", lambda: works.boat(6.4, 1.9, .7, WOOD, "lapped", REED, seats=2), (X0+7.6, -6.0, -.13), .05, "a lighter at the quay")
+    s.put("Lighter", lambda: water.boat(6.4, 1.9, .7, WOOD, "lapped", seats=2), (X0+7.6, -6.0, -.06), .05, "a lighter at the quay")
     east(s, g)
     import extra
     extra.harbour(s, g)
@@ -176,7 +176,7 @@ def east(s, g):
     x, y = turned((7.4, 0), 0., (12.0, -9.0))
     s.put("Capstan", ship.capstan, (x, y, g(x, y)), 0, "the haul-wheel")
     s.put("HaulRope", lambda: base.many([lambda m: craft.rope(m, craft.sag(V(x-.6, y, g(x, y)+.6), V(*turned((1.4, 0), 0., (12.0, -9.0)), 1.05), .25, 8), .032, REED, sides=5)]), (0, 0, 0), 0, "the hauling rope")
-    s.put("SlipBoat", lambda: works.boat(5.6, 1.7, .62, DARK, "lapped", REED, oars=False, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
+    s.put("SlipBoat", lambda: water.boat(5.6, 1.7, .62, DARK, "lapped", oars=False, seed=6), (*turned((-1.2, 0), 0., (12.0, -9.0)), -.06), 0., "a boat on the slip")
     for key, make, px, py, dz, a, what in (          # the shore itself: what a haulers' beach is covered with
             ("RackEast", lambda: water.rack(3.2, 2.1, SOUL, seed=9), 17.6, -1.6, 0, .5, "a fish rack on the shore"),
             ("RackEast", None, 14.0, -4.0, 0, 1.4, "a fish rack by the slip"),
@@ -210,7 +210,7 @@ def east(s, g):
 
 def overturned(l, b, d, seed=2):
     """A small boat keel up on two trestles."""
-    m, q = Mesh(), works.boat(l, b, d, DARK, "lapped", REED, oars=False, seed=seed)
+    m, q = Mesh(), water.boat(l, b, d, DARK, "lapped", oars=False, seed=seed)
     flip = np.array([1., -1., -1.])
     lo, hi = q.bounds()
     for k, v in q.merged().items():

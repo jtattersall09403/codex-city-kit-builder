@@ -32,14 +32,22 @@ def _one(m, kind, p, R, s=1.):
     a = R.uniform(0, 6.28)
     d = V(math.cos(a), math.sin(a), 0)
     if kind == "fish":          # split and smoked, hung by the tail
-        L, w = R.uniform(.26, .42)*s, R.uniform(.055, .085)*s
-        c = np.array([.62, .44, .30])*R.uniform(.7, 1.25)
+        L, w = R.uniform(.30, .44)*s, R.uniform(.060, .085)*s
+        c = np.array([.66, .47, .33])*R.uniform(.62, 1.1)
         o = np.cross(d, Z)
-        S, T = np.linspace(0, 1, 7), np.linspace(-1, 1, 3)
-        prof = np.interp(S, [0, .10, .22, .55, .85, 1], [.75, .28, .35, 1., .75, .12])
-        G = np.array([[q-Z*L*u+d*w*k*t+o*(.018*(1-t*t)+.012*math.sin(5*u)) for t in T] for u, k in zip(S, prof)])
+        S = np.array([0, .05, .12, .19, .30, .45, .60, .74, .82, .90, .96, 1.])
+        prof = np.array([.92, .62, .20, .17, .48, .82, 1., .96, .84, .78, .52, .16])
+        T = np.linspace(-1, 1, 5)
+        G = np.array([[q-Z*L*(u-(.05*(1-abs(t)) if u < .02 else 0))+d*w*k*t+o*(.020*(1-t*t)*(k > .3)+.010*math.sin(5*u)) for t in T] for u, k in zip(S, prof)])
+        tone = np.array([[c*(.55 if abs(t) > .9 else 1.)*(.42 if .78 < u < .84 else .60 if u > .84 or u < .1 else .62+.38*abs(math.sin(9*u))) for t in T] for u in S])
         for f in (1, -1):
-            beasts.skin(m, G, BEAST, "eel" if f > 0 else "scraped", out=o*f, tone=np.array([[c*(.45+.75*math.sin(math.pi*min(1, .12+u*.86)))*(1-.35*abs(t)) for t in T] for u in S]))
+            beasts.skin(m, G, BEAST, "eel" if f > 0 else "scraped", out=o*f, tone=tone*(1. if f > 0 else np.array([.85, .55, .45])))
+        for sd in (-1, 1):          # fins, dried stiff
+            for u, r in ((.70, .55), (.42, .34)):
+                p0 = q-Z*L*u+d*w*sd*.80
+                beasts.cutout(m, [p0, p0+d*sd*w*r+Z*L*.085, p0+d*sd*w*r*.8+Z*L*.02, p0-Z*L*.055], [.2, .8, .6, .3], BEAST, "eel", c*.6, .003)
+        for f in (1, -1):          # the eye
+            craft.turned(m, q-Z*L*.91+d*w*.30+o*f*.018, o*f, [(0, .008*s), (.004, .006*s)], DARK, "beam0", sides=6, col=.1)
     elif kind == "herb":
         L = R.uniform(.28, .44)*s
         c = np.array(R.choice([(.62, .80, .46), (.80, .86, .52), (.92, .72, .48), (.70, .62, .70)]))*R.uniform(.7, 1.)
@@ -119,8 +127,11 @@ def glove(m, p, L, col, d=V(1, 0, 0)):
     craft.bind(m, p-Z*L*.12, Z, L*.165, 2, REED, .006, sides=8, col=.5)
     for k in (-1, 1):
         craft.rope(m, [p-Z*L*.14+d*k*L*.10, p-Z*L*.36+d*k*L*.09, p-Z*L*.58+d*k*L*.12], .004, REED, sides=3, tail=False, col=.4)
+    g_ = chance(("glove", round(float(p[0]), 2), round(float(L), 3)))
+    n_, bend = np.cross(d, Z), g_.uniform(-.10, .16)
     for k in (-1.2, -.4, .4, 1.2):
-        beasts.bone(m, [p-Z*L*.58+d*k*L*.12, p-Z*L*(1.0-.05*abs(k))+d*k*L*.15], [L*.050, L*.036], BEAST, "scraped", 6, knob=(None, .9), col=col)
+        tip = p-Z*L*(1.02-.10*abs(k)-.05*(k > 1))+d*k*L*(.15+g_.uniform(0, .05))
+        beasts.bone(m, [p-Z*L*.58+d*k*L*.12, (p-Z*L*.80+d*k*L*.145)-n_*L*bend*.5, tip-n_*L*bend*(1+g_.uniform(-.3, .5))], [L*.050, L*.046, L*.032], BEAST, "scraped", 6, knob=(None, .9), col=col)
     beasts.bone(m, [p-Z*L*.40+d*L*.15, p-Z*L*.66+d*L*.32], [L*.056, L*.040], BEAST, "scraped", 6, knob=(None, .9), col=col)
 
 
@@ -143,12 +154,16 @@ def coat(row="scraped", col=(1, 1, 1), L=1.05, w=.46, seed=0):
 def sheet(col=AMBER, L=1.2, w=.5, seed=0):
     """A sheet of raw rubber pinned by its head to a lath, its foot curled, z = 0 the lath."""
     m = Mesh()
-    S, A = np.linspace(0, 1, 11), np.linspace(-1, 1, 11)
-    P = np.array([[V(a*w/2*(1-.06*math.sin(3*u+seed)), -.045-.022*math.sin(4*a+2*u+seed)-.10*max(0, u-.8)**1.5*5, -L*u*(1+.03*math.sin(3*a+seed))) for a in A] for u in S])
-    tone = np.array([[(.72+.28*math.sin(5*a+3*u+seed)**2)*(1-.25*u) for a in A] for u in S])
+    S, A = np.linspace(0, 1, 12), np.linspace(-1, 1, 19)
+    P = np.array([[V(a*w/2*(1-.16*u**.7+.05*math.sin(5*u+seed)), -.075-(.012+.050*u)*math.sin(5.2*a+1.5*u+seed)-.10*max(0, u-.8)**1.5*5, -L*u*(1+.03*math.sin(3*a+seed))) for a in A] for u in S])
+    tone = np.array([[(.56+.44*(.5-.5*math.sin(5.2*a+1.5*u+seed)))*(1-.25*u) for a in A] for u in S])
     for f, k in ((1, 1.), (-1, .5)):
         beasts.skin(m, P, BEAST, "scraped", out=(0, -f, 0), tone=np.asarray(col, float)*k*tone[..., None])
-    craft.member(m, (-w/2-.06, -.03, .01), (w/2+.06, -.03, .01), .05, .04, WOOD, "beam0", col=.8)
+    for line_ in (P[:, 0], P[:, -1], P[-1]):          # its rolled edge
+        craft.rope(m, list(line_), .009, BEAST, "scraped", sides=4, tail=False, col=np.asarray(col, float)*.7)
+    craft.member(m, (-w/2-.06, -.05, .01), (w/2+.06, -.05, .01), .05, .05, WOOD, "beam0", col=.8)
+    for x in (-w*.4, 0, w*.4):
+        craft.bind(m, (x, -.05, .01), (1, 0, 0), .030, 3, REED, .007, sides=6)
     return m
 
 
@@ -197,23 +212,24 @@ def mask(w=.34, h=.52, kind="beast", row="black", seed=0, up=0.):
 def shield(r=.36, row="scraped", face=True, seed=0, split=False, col=(.72, .52, .40), up=0.):
     """A round shield on a wall, its middle at z = `up`: hide on a hoop with a face painted on it, or a beaten one, split."""
     m = Mesh()
-    N, K = 34, 13
+    N, K = 52, 19
     A, Q = np.linspace(0, 2*math.pi, N+1), np.linspace(0, 1, K+1)
     G, C = np.zeros((K+1, N+1, 3)), np.zeros((K+1, N+1, 3))
     for i, q in enumerate(Q):
         for j, a in enumerate(A):
             u, v = q*math.cos(a), q*math.sin(a)
-            _, p, e = _face(u*1.15, v*1.15, "plain")
+            _, p, e = _face(u*(1.15+.25*((seed*5) % 3-1)), v*1.15+.08*(seed % 3-1), "plain" if seed % 2 else "beast")
             G[i, j] = V(u*r, -.03-.07*(1-q*q), up+v*r)
             C[i, j] = np.array([.98, .95, .86]) if face and p else np.array([.05, .04, .04]) if face and e > .45 else np.asarray(col)*(np.array([.40, .26, .18]) if face else 1.)*(1-.35*(q > .92))
     if split:
         G[..., 0] += np.where(np.cos(A)[None] > 0, .045, -.02)
         G[..., 2] += np.where(np.cos(A)[None] > 0, -.05, 0)
-    for f, k in ((1, 1.), (-1, .3)):
+    for f, k in ((1, 1.),) if face else ((1, 1.), (-1, .3)):
         beasts.skin(m, G, BEAST, "bone" if face else row, out=(0, -f, 0), tone=C*k)
     if split:
         return m
-    craft.rope(m, [V(r*math.cos(a), -.03, up+r*math.sin(a)) for a in np.linspace(0, 2*math.pi, 19)], .018, REED, "bark", sides=5, tail=False, col=.7)
+    craft.rope(m, [V(r*math.cos(a), -.03, up+r*math.sin(a)) for a in np.linspace(0, 2*math.pi, 25)], .024, WOOD, "beam0", sides=6, tail=False, col=.7)
+    craft.rope(m, [V(r*(1.03 if k % 2 else .88)*math.cos(k*math.pi/18), -.045, up+r*(1.03 if k % 2 else .88)*math.sin(k*math.pi/18)) for k in range(37)], .005, REED, sides=3, tail=False, col=.6)
     return m
 
 
@@ -456,7 +472,7 @@ def roots(w=1.4, n=9, long=.7, seed=0):
         for k in range(4):
             P.append(P[-1]+V(R.uniform(-.06, .06), R.uniform(-.06, .06), -long/4*R.uniform(.5, 1.2)))
         r = R.uniform(.005, .013)
-        beasts.bone(m, P, [r, r*.8, r*.6, r*.4, .002], WOOD, "beam0", 4, step=.12, col=.55)
+        beasts.bone(m, P, [r*1.3, r, r*.7, r*.45, .002], WOOD, "beam0", 5, step=.12, col=np.array([.95, .70, .50])*R.uniform(.5, 1.))
     return m
 
 
@@ -492,7 +508,7 @@ def moulds(w=1.1, n=4, high=1.25, seed=0):
         works.pole(m, (-w/2-.05, -.12, z), (w/2+.05, -.12, z), .022, DARK, sides=5)
     for i in range(n):
         x = ((i+.5)/n-.5)*w*.9
-        glove(m, V(x, -.12, high-.03), .30, AMBER*R.uniform(.7, 1.15), V(1, 0, 0))
+        glove(m, V(x+R.uniform(-.02, .02), -.12, high-.03), R.uniform(.25, .35), (AMBER if R.random() < .65 else TAR*1.8)*R.uniform(.55, 1.1), unit(V(1, R.uniform(-.5, .5), 0)))
         glove(m, V(x+.05*(-1)**i, -.12, high-.55), .29, (AMBER if i % 2 else TAR*1.6)*R.uniform(.6, 1.), V(-1 if i % 2 else 1, 0, 0))
     m.solid((0, -.12, high/2), (w, .12, high))
     return m
@@ -638,6 +654,10 @@ def mosaic(w=1.4, l=2.2, seed=0):
     R = chance(("mosaic", seed))
     nx, ny = round(w/.135), round(l/.135)
     m.poly(WHITE, [(-w/2, -l/2, .008), (w/2, -l/2, .008), (w/2, l/2, .008), (-w/2, l/2, .008)], None, .35)
+    for a, b in (((-w/2, -l/2), (w/2, -l/2)), ((w/2, -l/2), (w/2, l/2)), ((w/2, l/2), (-w/2, l/2)), ((-w/2, l/2), (-w/2, -l/2))):          # its own bed of stone shows at the edge, broken where it was sawn out
+        for k in range(5):
+            p, q = (V(a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, .008) for t in ((k+.03)/5, (k+.94+.05*R.random())/5))
+            craft.member(m, p, q, .10*R.uniform(.7, 1.2), .045, STONE, "all", arris=.012, col=R.uniform(.45, .62))
     pal = dict(a=(.42, .70, .64), b=(1., .92, .74), c=(.86, .36, .24), d=(.26, .28, .30))
     FLAT = ((2.72, 1.55), (3.74, 2.41), (1.67, .89), (.69, 1.39), (1.12, 1.36), (.18, 1.55), (3.27, .69), (1.36, 2.72))          # spots of the white stone with no joint in them, metres
     for i in range(nx):
@@ -715,12 +735,12 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
     craft.member(m, (-.22, -d/2-.02, .45), (.22, -d/2-.02, .45), .05, .04, IRON, "strap", arris=0)
     P = [V(w*.30, d*.10, h+.04), V(w*.30, d*.10, h+.9), V(w*.30+bend[0], d*.10+bend[1], pipe-.3), V(w*.30+bend[0], d*.10+bend[1], pipe)]
     for a, b in zip(P, P[1:]):
-        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], DARK, "beam0", sides=10, col=np.array([.20, .18, .18]), cap=False)
+        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], BEAST, "black", sides=12, col=np.array([.34, .25, .21]), cap=False)
         L_ = np.linalg.norm(b-a)
         for s in np.arange(.35, L_-.2, .42):          # riveted collars
             craft.turned(m, a+(b-a)/L_*s, b-a, [(0, .086), (.004, .095), (.045, .095), (.05, .086)], IRON, 'plate', sides=10, col=.30, cap=False)
     for q in P[1:-1]:          # an elbow at each bend
-        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], DARK, "beam0", sides=10, col=np.array([.18, .16, .16]))
+        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], BEAST, "black", sides=12, col=np.array([.28, .20, .17]))
     m.solid((0, 0, h/2), (w, d, h))
     m.fires = [dict(kind="coals", at=[0, -d/2-.03, .14], width=.20, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]
     return m
@@ -786,21 +806,22 @@ def bust():
     craft.turned(m, (0, 0, 0), Z, [(0, .11), (.03, .115), (.05, .07), (.09, .06)], st, "all", sides=12, col=c)
     beasts.bone(m, [V(-.15, 0, .13), V(-.07, -.01, .185), V(.07, -.01, .185), V(.15, 0, .13)], [.05, .085, .085, .05], st, "all", 10, col=c)
     beasts.bone(m, [V(0, 0, .16), V(0, -.005, .30)], [.055, .046], st, "all", 10, col=c*.95)
-    X, Y = np.linspace(0, 2*math.pi, 29), np.linspace(0, 1, 19)
-    G = np.zeros((19, 29, 3))
+    X, Y = np.linspace(0, 2*math.pi, 49), np.linspace(0, 1, 31)
+    G, C = np.zeros((31, 49, 3)), np.ones((31, 49, 3))
     for j, v in enumerate(Y):
         r = .086*math.sin(math.pi*min(1, .10+.86*v))**.55*(1 if v > .35 else .80+.57*v)
         for i, a in enumerate(X):
             f = max(0., -math.sin(a))**6
             u = math.cos(a)*1.2
-            nose = .030*math.exp(-(u/.16)**2-((v-.42)/.10)**2)*(math.sin(a) < 0)
-            eye = -.016*math.exp(-((abs(u)-.38)/.17)**2-((v-.55)/.05)**2)*(math.sin(a) < 0)
-            brow = .010*math.exp(-((v-.63)/.04)**2)*f
-            mouth = -.008*math.exp(-(u/.30)**2-((v-.25)/.025)**2)*(math.sin(a) < 0)
-            curl = .010*abs(math.sin(7*a)*math.sin(19*v))*(v > .70 or math.sin(a) > .1)
+            nose = .044*math.exp(-(u/.16)**2-((v-.42)/.10)**2)*(math.sin(a) < 0)
+            eye = -.030*math.exp(-((abs(u)-.38)/.17)**2-((v-.55)/.05)**2)*(math.sin(a) < 0)
+            brow = .020*math.exp(-((v-.63)/.04)**2)*f
+            mouth = -.018*math.exp(-(u/.30)**2-((v-.25)/.025)**2)*(math.sin(a) < 0)
+            curl = .020*abs(math.sin(7*a)*math.sin(19*v))*(v > .70 or math.sin(a) > .1)
             q = r+nose+eye+brow+mouth+curl
             G[j, i] = V(q*math.cos(a)*.92, q*math.sin(a)*1.08, .30+.24*v)
-    beasts.skin(m, G, st, "all", out=lambda p: p-V(0, 0, .42), tone=c)
+            C[j, i] = c*np.clip(1+22*min(0, eye+mouth)+3*brow-(.35*(1-abs(math.sin(7*a)*math.sin(19*v))) if v > .70 or math.sin(a) > .1 else 0), .18, 1.1)
+    beasts.skin(m, G, st, "all", out=lambda p: p-V(0, 0, .42), tone=C)
     return m
 
 

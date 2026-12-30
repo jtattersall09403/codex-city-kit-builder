@@ -84,6 +84,7 @@ def WeirHouse(r):
 
 def PostHouse(r):
     d = D(r, weir.POST)
+    d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.25, -.80, 0), .08, "a mat for cold feet")
     d("Gaffs", lambda: hang.gaffs(3, .5, 1.95, 2), (1.76, -1.10, 0), E, "gaffs and eel rakes, tied in the rail")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
     d("TrapsB", lambda: base.many([lambda m: m.add(water.trap(.9, .19, 5, 0), (0, 0, .20), 0)]), (1.20, 1.55, -.03), .3, "an eel trap")
@@ -115,7 +116,7 @@ def PostHouse(r):
         for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):          # the shaft, lined with boards, and its kerb
             for k in range(6):
                 craft.member(m, E[a]-Z*(.12+.26*k), E[b]-Z*(.12+.26*k), .05, .25, WOOD, works.BOARDS[k % 4], arris=0, up=(0, 0, 1), col=np.array([.7, .85, .72])*(.8-.09*k))
-            craft.member(m, E[a]+Z*.01, E[b]+Z*.01, .08, .07, WOOD, "beam1", col=.8)
+            craft.member(m, E[a]-Z*.02, E[b]-Z*.02, .08, .05, WOOD, "beam1", col=.8)
         for x in (-.26, 0, .26):
             works.pole(m, (x, -l/2, .015), (x, l/2, .015), .022, WOOD, sides=6, col=.7)
         m.solid((0, 0, -.03), (w, l, .06))
@@ -145,7 +146,7 @@ def HutLow(r):
     d.lay("sap", (.72, -.42, 0), 0., .55, .55, "stores", ["resin"], "warm sap in a bowl")
     for i, (a, c) in enumerate(((104, AMBER*.80), (115, hang.TAR*1.4), (126, AMBER*.45), (137, AMBER*.65))):
         (x, y), t = d.ring(a, R-.05)
-        d(f"Sheet{i}", lambda c=c, i=i: hang.sheet(c, 1.0+.12*(i % 3), .36, i), (x, y, 1.78), t, "a sheet of rubber as long as a person, pinned up to cure")
+        d(f"Sheet{i}", lambda c=c, i=i: hang.sheet(c, 1.05+.14*(i % 3), .44, i), (x, y, 1.78), t, "a sheet of rubber as long as a person, pinned up to cure")
     d.lay("boots", (-1.42, 1.62, 0), 0., .8, .5, "for sale", ["boot", "boot#2", "boot#3"], "boots that she has dipped")
     d("Gloves", lambda: hang.line(1.05, "glove", 7, 4), (0, R-.13, 1.42), N, "the wooden hands she dips, on their pegs")
     (x, y), t = d.ring(58, R-.10)
@@ -210,14 +211,6 @@ def ClayCellar(r):
 
     r.rec["fires"].append(dict(id="clay-lamp", kind="candle", at=[-1.57, .30, .86], light=True, fixture="held: the candle on the bench", light_at=[-1.35, .20, 1.25]))
 
-    def wet():
-        m = Mesh()
-        A = np.linspace(0, 2*math.pi, 21)[:-1]
-        P = [V((.62+.12*math.sin(3*a)+.08*math.sin(5*a+1))*math.cos(a), (.42+.08*math.sin(2*a+2)+.05*math.sin(6*a))*math.sin(a), .012) for a in A]
-        beasts.cutout(m, P, [.5+.3*math.sin(a) for a in A], BEAST, "horn", (.30, .20, .13), .004)
-        return m
-    d("Wet", wet, (.35, -.15, 0), .4, "a puddle, and what lives in it")
-
     def broken():
         m = Mesh()
         craft.turned(m, (0, 0, .16), (1, .2, .1), [(0, .12), (.12, .20), (.24, .19)], hang.GOODS, "ware0", sides=11, col=.9, cap=False)
@@ -244,7 +237,7 @@ def SkullRoom(r):
         m = Mesh()
         for k in range(9):          # the cords and joints of the crown, seen from within
             x = -2.9+k*.42
-            bone.vertebra(m, V(x, 0, 2.80+.04*math.sin(k)), V(x+.40, 0, 2.80+.04*math.sin(k+1)), .34, k, wings=False, col=.72)
+            bone.vertebra(m, V(x, 0, 2.80+.04*math.sin(k)), V(x+.40, 0, 2.80+.04*math.sin(k+1)), .34, k, wings=False, col=(3.2, 2.5, 1.7))
             if k % 2:
                 craft.bind(m, V(x, 0, 3.02), (1, 0, 0), .22, 3, REED, .018, sides=8, col=.6)
         return m
@@ -267,6 +260,7 @@ def _shells(m, a, b, z, seed=0):
 def StiltHall(r):
     h = steps.HALL
     d = D(r, h)
+    d("StatueS", lambda: hang.statue(1.72, 2), (3.02, -4.20, 0), -.7, "somebody's ancestor")
     d("RopeRail", lambda: base.many([lambda m: [works.pole(m, (x, 0, 0), (x, 0, .98), .045, WOOD, sides=7) for x in (-1.1, 0, 1.1)], lambda m: [craft.rope(m, [V(a, 0, z), V(a+.55, 0, z-.10), V(a+1.1, 0, z)], .022, REED, sides=5, tail=False) for a in (-1.1, 0) for z in (.92, .55)]]), (-1.62, 2.7, 0), P2, "a rope rail at the stair")
     d.over("Herb3", lambda: hang.line(1.6, ["herb", "fish", "onion", "herb", "fish"], 14, 27), .9, -.5, 2.85, .4, 1.4, "herbs and fish")
     d.over("BagA", lambda: hang.netbag(.20, .55, 1., 4), -.9, -.9, 2.9, 0, .1, "floats in a bag")
@@ -290,7 +284,8 @@ def StiltHall(r):
         d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "indigo" if i else "rose", .42, .78, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
         d(f"CurtainU{i}", lambda i=i: hang.curtain(2.05, .55, "rose" if i else "indigo", .30, .78, i+3), (-2.50, y, 2.02), P2, "a curtain for whoever sleeps above")
         d(f"BlankL{i}", lambda i=i: hang.blanket(1.95, .82, "rose" if i else "sail", .6, .10, 1.05, i+9), (-3.0, y, .44), W, "a blanket")
-    d("Statue", lambda: hang.statue(1.72, 2), (3.02, -4.20, 0), -.7, "somebody's ancestor")
+    d("HangN2", lambda: hang.hanging(1.1, 1.5, "indigo", 1.3, 44), (-2.35, 4.66, 2.10), N, "blue cloth behind the ancestor")
+    d("Statue", lambda: hang.statue(1.72, 2), (-2.6, 4.35, 0), 2.6, "somebody's ancestor")
     d("Mosaic", lambda: hang.mosaic(1.5, 2.3, 2), (.30, -1.35, 0), 0, "a piece of a villa's floor")
     d("HangN", lambda: hang.hanging(.85, 1.35, "rose", 1.1, 2), (3.10, 4.66, 2.02), N, "rose cloth of the coast")
     d("HangE", lambda: hang.hanging(.90, .98, "indigo", 1.6, 3), (3.46, -1.15, 2.02), E, "blue cloth of the coast")
@@ -381,7 +376,13 @@ def Vault(r):
 
     def catch():
         m = gear.table(1.5, .55, .60, ARCHON, "hatch")
-        m.add(water.net([(-.62, -.26, .78), (.62, -.26, .76), (.55, .26, .74), (-.55, .26, .79)], sag=-.02, cell=.10, r=.004, seed=3, floats=False))
+        h_ = lambda x, y: .625+.10*max(0, 1-(x/.52)**2-(y/.27)**2)**.7+.010*math.sin(x*21+y*17)
+        for k in range(10):          # a wet net flung over the catch, in slack folds, one end off the table
+            y = -.25+.055*k
+            craft.rope(m, [V(x, y+.03*math.sin(x*14+k), h_(x, y) if x < .70 else .62-(x-.70)*1.6) for x in np.linspace(-.62, .92, 18)], .005, REED, sides=3, tail=False, col=.6)
+        for k in range(20):
+            x = -.60+.075*k
+            craft.rope(m, [V(x+.03*math.sin(y*19+k), y, h_(x, y) if x < .70 else .62-(x-.70)*1.6) for y in np.linspace(-.26, .26, 9)], .005, REED, sides=3, tail=False, col=.6)
         return m
     d("Catch", catch, (1.70, -2.25, 0), E, "a wet net on a table")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.0, -3.3, 0), 0, "a cable")
@@ -392,7 +393,10 @@ def Vault(r):
 
 def RoofHouse(r):
     d = D(r, harbour.ROOF)
-    d("MatD", lambda: gear.matfloor(1.7, 1.1, 31, ARCHON), (-.75, -.95, 0), .1, "a mat to mend on")
+    d.lay("stove-top", (1.86, -1.86, .78), E, .5, .42, "household", ["pot#2", "ewer"], "her pot, always warm")
+    d.shelf("ShelfE", 1.1, 33, ARCHON, (2.32, -.95, 1.70), E, "what she trades for", ["bottle#2", "ewer", "beaker#2", "shell"])
+    d("ToolsS", lambda: hang.tools(.8, 7, ("awl", "saw", "mallet", "awl")), (.35, -2.32, 1.72), S, "for mending a boat")
+    d("CoilS", lambda: hang.hung_coil(.18, 6, .014, .8, 17), (.30, -2.30, 1.18), S, "a sounding line")
     d("BagR", lambda: hang.netbag(.17, .5, .9, 12), (1.45, -.75, 2.35), 0, "a bag of floats")
     d("LineR", lambda: hang.line(1.2, ["herb", "fish", "onion", "herb"], 9, 26), (.5, -1.1, 2.45), .3, "fish and herbs from the harbour")
     d("Chart", lambda: hang.chart(.95, .72, 1.62, 1), (2.32, 1.38, 0), E, "soundings of the harbour, corrected every year")
@@ -421,7 +425,7 @@ def RoofHouse(r):
 def HullHouse(r):
     d = D(r)
     d("LineC", lambda: hang.line(1.5, ["onion", "fish", "gourd", "herb", "fish"], 11, 21), (.35, -.75, 2.70), .1, "supper for a month")
-    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 6, .015, .45, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, WOOD, sides=6)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
+    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 6, .015, .26, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
     d("CoilK", lambda: hang.coil(.26, 5, .024, 4), (-1.95, -.35, 0), 0, "hauling cable")
     d("BagA", lambda: hang.netbag(.21, .62, 1., 6), (.15, .95, 2.75), 0, "a bag of floats")
     d("BagB", lambda: hang.netbag(.17, .50, .7, 7), (.55, -.95, 2.65), 0, "a bag of floats")

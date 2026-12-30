@@ -5,22 +5,24 @@
  "whose": "the pilot",
  "narrow": [],
  "fixed": {
-  "ARGSrdDRoofHouseMatD": "dressing, part of the building: a mat to mend on 1, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseBagR": "dressing, part of the building: a bag of floats 2, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseLineR": "dressing, part of the building: fish and herbs from the harbour 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShelfE": "dressing, part of the building: what she trades for 1, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseToolsS": "dressing, part of the building: for mending a boat 2, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoilS": "dressing, part of the building: a sounding line 3, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseBagR": "dressing, part of the building: a bag of floats 4, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseLineR": "dressing, part of the building: fish and herbs from the harbour 5, tied, sewn or pegged where it is",
   "ARGSrdHungHerb0": "dressing, part of the building: herb 3, tied, sewn or pegged where it is",
   "ARGSrdHungFish1": "dressing, part of the building: fish 1, tied, sewn or pegged where it is",
   "ARGSrdHungOnion0": "dressing, part of the building: onion 6, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 7, tied, sewn or pegged where it is",
   "ARGSrdHungFish2": "dressing, part of the building: fish 5, tied, sewn or pegged where it is",
   "ARGSrdHungHerb2": "dressing, part of the building: herb 8, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 4, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 5, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 6, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 9, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 10, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 12, tied, sewn or pegged where it is"
+  "ARGSrdDRoofHouseChart": "dressing, part of the building: soundings of the harbour, corrected every year 6, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 7, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 8, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 11, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 14, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -198,6 +200,38 @@
     0.0,
     1.5708
    ]
+  },
+  {
+   "id": "stove-top-goods",
+   "role": "goods",
+   "put": {
+    "on": "stove-top"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0B9BD4",
+    "Skyrim.esm:0C5348"
+   ],
+   "why": "her pot, always warm"
+  },
+  {
+   "id": "on-shelfe-goods",
+   "role": "goods",
+   "put": {
+    "on": "on-shelfe"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0F2013",
+    "Skyrim.esm:0C5348",
+    "Skyrim.esm:0319E3",
+    "King of the Murkmire.esp:0B7A9B"
+   ],
+   "why": "what she trades for"
   },
   {
    "id": "on-shelfn-goods",

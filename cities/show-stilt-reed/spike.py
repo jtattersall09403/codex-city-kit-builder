@@ -82,7 +82,7 @@ def build():
     s.put("CellarLid", cellarhead, (cx, cy, g(cx, cy)), .2, "the clay head of the cellar")
     s.door("spike/cellar", "ClayCellar", "LeafCellar", lambda: leaf(SPIKE, 1.0, 1.7, "plank", 3), turned3((0, -1.02), .2, (cx, cy), g(cx, cy)-.02), .2, "the cellar's door", out=1.2)
     s.put("LandWest", lambda: works.jetty([(0, 0), (4.6, 0)], 1.8, DARK, REED, z=.9, foot=-2.6), (-7.6, 5.2, 0), 0, "the Hutan-Tzel's landing")
-    s.put("Canoe3", lambda: works.boat(5.0, 1.1, .44, DARK, "smooth", REED, seats=2, seed=5), (-4.4, 3.4, -.13), .1, "a bark canoe")
+    s.put("Canoe3", lambda: water.boat(5.0, 1.1, .44, DARK, "smooth", seats=2, seed=5), (-4.4, 3.4, -.06), .1, "a bark canoe")
     naga(s, g)
     import extra
     extra.spike(s, g)

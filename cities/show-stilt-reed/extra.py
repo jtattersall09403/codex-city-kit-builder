@@ -82,7 +82,6 @@ def steps(s, g):
                 s.put("Y_WashPole", lambda: base.many([lambda m: works.pole(m, (0, 0, -1.9), (0, 0, .15), .035, WOOD, sides=6)]), (x+e*w/2*math.cos(a), y+e*w/2*math.sin(a), z), 0, f"washing pole {i} {e}")
     s.put("Y_EaveA", lambda: hang.line(4.2, ["gourd", "shell", "float", "herb", "shell"], 15, 31), (1.0, -5.55, ZH+2.35), 0, "shells and gourds under the tavern's eave")
     s.put("Y_EaveB", lambda: hang.line(3.4, ["fish", "fish", "onion"], 14, 32), (4.35, -2.2, ZH+2.35), math.pi/2, "fish under the tavern's eave")
-    s.put("Y_HangRose", lambda: hang.hanging(1.0, 1.7, "indigo", 1.3, 12), (-8.06, 1.42, ZR+2.45), 0, "the merchant's cloth by the door")
     s.put("Y_Jars", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .62+.1*(k % 3), .22+.03*(k % 2), seed=k), (.55*(k % 3), .5*(k//3), 0)) for k in range(5)]), (-12.0, 7.2, ZR), .1, "oil jars on the merchant's deck")
     s.put("Y_Bales", lambda: base.many([lambda m, k=k: m.add(hang.bale(.8, .5, .42, k), ((0, .85, .4)[k], 0, (0, 0, .43)[k]), .06*k) for k in range(3)]), (3.4, -8.6, ZH), .1, "bales waiting for a buyer")
     s.put("Y_Barrel", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=2), (-4.4, -6.6, ZH), 0, "a barrel of salt by the door")
@@ -92,17 +91,45 @@ def steps(s, g):
     for q, z in zip(s.plants[-7:], (ZH, ZH, ZR, ZR, ZR, ZR, ZL)):
         q["at"][2] += z
 
-    def scars():          # the villa's plaster has come off in sheets: brick, with a broken lip of plaster round it
+    def scars():          # salt has taken the villa's plaster off along the tide line, up its corners and in sheets: brick, with a thick broken lip of plaster over it
         m = Mesh()
         R = chance("scars")
-        for x, z, w, h in ((-2.4, .5, 1.1, .8), (-.9, 1.7, .9, .6), (.8, .3, 1.5, .7), (2.5, 1.5, 1.0, .9), (-3.0, 2.4, .8, .5), (1.6, 2.6, 1.1, .45)):
-            n = 13
-            Q = [V(x+w*.62*math.cos(a)*R.uniform(.66, 1.15), -.018, z+h*.70*math.sin(a)*R.uniform(.62, 1.15)) for a in np.linspace(0, 2*math.pi, n+1)[:-1]]
-            m.poly("SrBrick", Q, None, (.80, .74, .70))
-            for a, b in zip(Q, Q[1:]+Q[:1]):
-                craft.member(m, a-V(0, .012, 0), b-V(0, .012, 0), .05, .035, craft.Stock("SrRose", dict(all=(.01, .06)), 4., "stone"), "all", arris=0, col=(.86, .80, .74))
+        W2, lip = 3.75, craft.Stock("SrRose", dict(all=(.01, .06)), 4., "stone")
+
+        def patch(top, foot):
+            m.poly("SrBrick", [V(x, -.03, z) for x, z in foot]+[V(x, -.03, z) for x, z in top[::-1]], None, (.82, .76, .72))
+            for (x0, z0), (x1, z1) in zip(top, top[1:]):
+                craft.member(m, V(x0, -.045, z0+.02), V(x1, -.045, z1+.02), R.uniform(.05, .10), .07, lip, "all", arris=.01, col=(.88, .82, .76))
+        X = np.linspace(-W2, W2, 31)
+        edge = [(x, .55+.32*math.sin(x*1.7)+.22*math.sin(x*4.1+1)+R.uniform(-.10, .10)+1.5*max(0, abs(x)-2.9)) for x in X]
+        patch(edge, [(-W2, -.9), (W2, -.9)])
+        for x0, x1, z, h in ((-2.7, -1.2, 2.0, .7), (1.0, 2.9, 2.25, .8)):
+            X2 = np.linspace(x0, x1, 11)
+            up = [(x, z+h/2*(1-((x-(x0+x1)/2)/((x1-x0)/2))**4+1e-9)**.5*R.uniform(.6, 1.1)) for x in X2]
+            dn = [(x, z-h/2*(1-((x-(x0+x1)/2)/((x1-x0)/2))**4+1e-9)**.5*R.uniform(.5, 1.1)-.01) for x in X2]
+            patch(up, dn)
+        for sd in (-1, 1):          # the corner's stones laid bare
+            for k in range(8):
+                w = .52 if k % 2 else .34
+                m.box("SrWhite", (sd*(W2-w/2+.03), -.05, -.4+.44*k), (w, .10, .40), col=np.array([.86, .88, .78])*R.uniform(.75, 1.05))
         return m
     s.put("Y_Scars", scars, (0, -9.6/2-.22, 0), 0, "where the villa's plaster fell")
+    def sunkroof():          # what makes a drowned roof a roof: its ridge, a hole with the rafters bare, tiles that slid, weed
+        m = Mesh()
+        R = chance("sunk")
+        ware = craft.Stock("SrClay", dict(all=(.05, .3)), 4., "stone")
+        for k in range(19):
+            if k in (6, 7, 13):
+                continue
+            y = -4.0+.42*k
+            craft.turned(m, V(R.uniform(-.03, .03), y, .02), V(R.uniform(-.05, .05), 1, R.uniform(-.04, .06)), [(0, .135), (.05, .145), (.40, .115), (.46, .12)], ware, "all", sides=9, col=np.array([1., .62, .46])*R.uniform(.55, .95))
+        for k in range(34):
+            x, y = R.uniform(-1.6, 1.6), R.uniform(-3.8, 3.8)
+            z = -.10-abs(x)*.50
+            craft.member(m, V(x-.12, y, z+.05), V(x+.12, y+.04, z+R.uniform(.02, .12)), .22, .03, ware, "all", arris=.006, col=np.array([1., .60, .44])*R.uniform(.5, 1.))
+        m.add(hang.roots(3.0, 26, .7, 71), V(.6, 0, -.05))
+        return m
+    s.put("Y_SunkRoof", sunkroof, (-9.2, 3.4, .92), 0, "the ridge of the drowned roof")
     s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 3.0, COAST, "", seed=14), (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     # statues to the waist in the water
     for i, (x, y, z, a) in enumerate(((6.4, -14.6, -1.25, .4), (-8.4, -13.8, -1.35, -.5))):
@@ -259,6 +286,14 @@ def gallery(s, g):
     for i, (x, lv) in enumerate(((B*.5, 0), (B*3.5, 0), (B*.5, 1), (B*2.5, 1), (B*4.5, 1), (B*1.5, 2), (B*3.5, 2))):
         s.put("Y_Lit", lit, (x, 1.18, F+lv*U), 0, f"a lit blind at the back of the gallery {i}")
     # the watch over the street: a roof on posts above the third gallery, its ladder, and ladders from floor to floor
+    for i, (x, lv) in enumerate(((B*.75, 0), (B*1.9, 0), (B*2.9, 0), (B*1.2, 1), (B*2.3, 1), (B*3.0, 1))):          # what hangs in the street: food, tools, line
+        s.put(f"Y_Street{i % 3}", lambda i=i: hang.line(1.5, (["herb", "gourd", "onion"], ["fish", "herb", "fish"], ["onion", "gourd", "herb", "joint"])[i % 3], 9, i+50), (x, -.55 if i % 2 else .55, F+lv*U+2.02), .1*i, f"food hung up in the street {i}")
+        s.put(f"Y_StreetCord{i % 3}", lambda: hang.cords(.34, 1.3), (x, -.55 if i % 2 else .55, F+lv*U+2.02), .1*i, f"its cords {i}")
+    for i, x in enumerate((B*1.75, B*3.35)):
+        s.put("Y_StreetTools", lambda: hang.tools(1.0, 9, ("tongs", "saw", "mallet", "adze", "tongs")), (x, 1.12, F+1.72), 0, f"tools on the street's wall {i}")
+        s.put("Y_StreetCoil", lambda: hang.hung_coil(.20, 6, .016, .8, 19), (x+.95, 1.12, F+1.62), 0, f"a line on its peg {i}")
+    for i, (x, y) in enumerate(((-2.5, -2.5), (2.5, -2.5), (2.5, 2.5), (-2.5, 2.5))):
+        s.put("Y_Footing", lambda: base.many([lambda m: [m.box("SrBrick", (0, 0, -2.2), (.85, .85, 2.25), col=(.42, .38, .36)), m.box("SrWhite", (0, 0, .03), (.70, .70, .14), col=.55), m.solid((0, 0, -1.0), (.85, .85, 2.3))]]), (9.6+x, -9.0+y, g(9.6, -5.5)), i*math.pi/2, f"footing of the headframe {i}")
     s.put("Y_WatchDeck", lambda: frame.deck(4.8, 3.0, who=BURNER, edges="nesw", gaps=[("s", 3.4, 4.6)], seed=31), (B*2.5, .1, F+3*U+.80), 0, "the floor of the street's watch")
     s.put("Y_WatchLegs", lambda: frame.piles([(B*2.5+x, .1+y) for x in (-2.2, 2.2) for y in (-1.3, 1.3)], F+3*U-.1, BURNER, -9., top=F+3*U+.55, brace=False, r=.10), (0, 0, 0), 0, "its legs")
     s.put("Y_Watch", lambda: house.shelter(4.0, 2.5, 2.1, BURNER, "flare", 33, 1.1), (B*2.5, .15, F+3*U+.80), 0, "the watch, under a roof of tarred reed", kind="building")

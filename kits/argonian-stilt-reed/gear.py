@@ -182,10 +182,10 @@ def seat(l=.55, d=.40, high=.44, who=NAGA, kind="vertebra", seed=0):
     """Something to sit on: `vertebra`, one great joint of backbone; `log`, a cut round; `plank`, a board on two posts let into the floor (l long)."""
     m = Mesh()
     if kind == "vertebra":
-        beasts.bone(m, [V(0, 0, 0), V(0, 0, high*.5), V(0, 0, high-.03)], [d*.62, d*.40, d*.66], BEAST, "black" if who.trim == "spike" and who.id != "naga" else "bone", 10, knob=(1.08, 1.05), seed=seed, step=.1)
+        beasts.bone(m, [V(0, 0, 0), V(0, 0, high*.5), V(0, 0, high-.03)], [d*.62, d*.40, d*.66], BEAST, "black" if who.trim == "spike" and who.id != "naga" else "bone", 16, knob=(1.08, 1.05), seed=seed, step=.1)
         for k in range(3):
             a = 1.2+k*1.3
-            beasts.bone(m, [V(0, 0, high*.55), V(math.cos(a)*d*.8, math.sin(a)*d*.8, high*.62), V(math.cos(a)*d*1.15, math.sin(a)*d*1.15, high*.40)], [.07, .05, .02], BEAST, "bone" if who.id == "naga" else "black", 6, seed=k)
+            beasts.bone(m, [V(0, 0, high*.55), V(math.cos(a)*d*.8, math.sin(a)*d*.8, high*.62), V(math.cos(a)*d*1.15, math.sin(a)*d*1.15, high*.40)], [.08, .055, .03], BEAST, "bone" if who.id == "naga" else "black", 8, step=.05, seed=k)
     elif kind == "log":
         craft.turned(m, (0, 0, 0), Z, [(0, d*.52), (.05, d*.50), (high-.03, d*.47), (high, d*.44)], who.wood, "beam0", sides=11, col=.95)
     else:

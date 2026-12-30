@@ -109,7 +109,6 @@ def PostHouse():
     r.held("jar", "murk jar", "store", W("w", .86), "water")
     r.held("shelf", "narrow wall shelf", "dressing", H("e", .93, 1.5), "all they want within reach")
     r.held("basket", "small wide basket", "store", A("net-bed", "front", .12, slide=.6), "bait")
-    r.held("rug", "rush rug", "dressing", dict(middle="zone:A", faces="s"), "it covers the slot they watch through")
     r.goods("spears", dict(on="shelf"), "tools", ["lizard tooth", "leather strips", "resin"], "teeth for a club, a strip of leather and resin")
     r.goods("floor", W("e", .72), "household", ["bucket", "kettle"], "a bucket and a kettle", wide=.6)
     r.free("post-s", "zone:A", "the door", wall="s")
@@ -313,7 +312,7 @@ def wet():
     m.add(frame.stair(.9, .9, 1.1, COAST, "", seed=7), (.0, -l/2+2.4, lo), -math.pi/2)
     for y in np.linspace(-l/2+.4, l/2-.4, 6):
         craft.member(m, (-w/2-.1, y, -.36), (w/2+.1, y, -.36), .20, .26, WOOD, "beam0", col=.75, seed=int(y*3))
-    m.add(old.column(2.6, .24, False, foot=0, tide=.7, seed=4), (1.7, 1.4, lo))
+    m.add(old.column(2.6, .24, False, foot=0, tide=.7, seed=4), (1.7, 1.4, lo), 2.4)
     m.add(old.column(1.5, .24, True, foot=0, tide=.7, seed=5), (-.6, 3.0, lo))
     return m
 

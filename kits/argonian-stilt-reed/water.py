@@ -3,6 +3,19 @@ from stock import *  # noqa: F403
 from stock import BEAST, COPPER, REED, RIVER, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, wares, works
 
 
+def boat(l, b, d, wood, skin="smooth", seats=2, **k):
+    """The shared boat with bottom boards in it, so that no water shows inside her: z = 0 is the water."""
+    m = works.boat(l, b, d, wood, skin, REED, seats=seats, **k)
+    n = 4
+    for i in range(n):
+        y = (i+.5)/n*2-1
+        L = l*(.40-.10*y*y)
+        craft.member(m, V(-L*1.02, y*b*.30, .075), V(L*.92, y*b*.30, .075), b*.60/n-.012, .025, wood, works.BOARDS[i % 4], up=(0, 0, 1), arris=0, col=.72, seed=i)
+    for x in (-l*.24, l*.02, l*.26):
+        craft.member(m, V(x, -b*.36, .10), V(x, b*.36, .10), .05, .03, wood, "beam1", arris=0, col=.62)
+    return m
+
+
 def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, both=True, every=.8):
     """A wattle fence in the water along points: stakes from the bed, weave between them, a thick woven crest `over` the water (rising to over1)."""
     m = Mesh()
