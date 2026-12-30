@@ -54,7 +54,7 @@ def hearth(w=1.35, seed=1):
     g = np.random.default_rng(seed); n = 9; r = w/2-s+.03; X, Y = np.meshgrid(np.linspace(-r, r, n), np.linspace(-r, r, n)); Z = .03+.05*np.clip(1-np.hypot(X, Y)/r, 0, 1)+.012*g.uniform(-1, 1, X.shape); C = np.clip(.30+.34*np.clip(np.hypot(X, Y)/r, 0, 1)+.10*g.uniform(-1, 1, X.shape), .1, 1)[..., None]*np.array([1., .97, .93]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*.9, C)
     m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
 
-def shelf(L=1.8, boards=3, d=.34, gap=.46, foot=.52, seed=1):
+def shelf(L=1.8, boards=3, d=.44, gap=.46, foot=.52, seed=1):
     """Stone shelves on corbels, on a wall at y 0. The lowest is `foot` over the floor and `gap` clear under the next."""
     m = Mesh(); R = random.Random(f'shelves{L}{boards}{seed}')
     for i in range(boards):
