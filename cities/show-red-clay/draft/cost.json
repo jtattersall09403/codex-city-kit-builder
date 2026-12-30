@@ -38,17 +38,17 @@
 "radius": 306.1
 },
 "ARGRcBench": {
-"triangles": 1812,
+"triangles": 2932,
 "sheets": [
 "RedClay\\RcRed",
 "RedClay\\RcReed"
 ],
 "middle": [
--796.4,
-345.2,
-170.2
+-801.4,
+344.8,
+148.6
 ],
-"radius": 561.9
+"radius": 571.9
 },
 "ARGRcBoat": {
 "triangles": 1957,
@@ -64,7 +64,7 @@
 "radius": 197.1
 },
 "ARGRcBridgeA": {
-"triangles": 7587,
+"triangles": 7563,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcGlaze",
@@ -72,30 +72,30 @@
 "RedClay\\RcTrodden"
 ],
 "middle": [
-869.4,
+874.4,
 583.2,
-82.8
+82.9
 ],
-"radius": 669.7,
+"radius": 673.9,
 "big": true
 },
 "ARGRcBridgeB": {
-"triangles": 8139,
+"triangles": 7621,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcGlaze",
 "RedClay\\RcRed"
 ],
 "middle": [
-1914.1,
-818.4,
+1919.6,
+817.7,
 144.9
 ],
-"radius": 695.8,
+"radius": 691.7,
 "big": true
 },
 "ARGRcBuriedStreet": {
-"triangles": 57805,
+"triangles": 58803,
 "sheets": [
 "RedClay\\RcBrick",
 "RedClay\\RcDay",
@@ -103,6 +103,7 @@
 "RedClay\\RcOchre",
 "RedClay\\RcRed",
 "RedClay\\RcReed",
+"RedClay\\RcSilk",
 "RedClay\\RcSlip",
 "RedClay\\RcTrodden",
 "RedClay\\RcWood"
@@ -116,13 +117,14 @@
 "kind": "hall"
 },
 "ARGRcBurrow": {
-"triangles": 47373,
+"triangles": 47517,
 "sheets": [
 "RedClay\\RcDay",
 "RedClay\\RcGoods",
 "RedClay\\RcLeaf",
 "RedClay\\RcMarks",
 "RedClay\\RcMud",
+"RedClay\\RcRed",
 "RedClay\\RcReed",
 "RedClay\\RcSlip",
 "RedClay\\RcTrodden",
@@ -241,7 +243,7 @@
 "big": true
 },
 "ARGRcClimber": {
-"triangles": 11248,
+"triangles": 11240,
 "sheets": [
 "RedClay\\RcRed",
 "RedClay\\RcSlip",
@@ -297,7 +299,7 @@
 "radius": 98.4
 },
 "ARGRcDyeShop": {
-"triangles": 29573,
+"triangles": 30315,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcCloth",
@@ -309,6 +311,7 @@
 "RedClay\\RcOchre",
 "RedClay\\RcRed",
 "RedClay\\RcReed",
+"RedClay\\RcSilk",
 "RedClay\\RcSlip",
 "RedClay\\RcTrodden",
 "RedClay\\RcWood"
@@ -413,7 +416,7 @@
 "kind": "room"
 },
 "ARGRcHerbHut": {
-"triangles": 16743,
+"triangles": 16827,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcGlass",
@@ -446,7 +449,7 @@
 "radius": 131.9
 },
 "ARGRcHillA": {
-"triangles": 10215,
+"triangles": 10209,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcMarks",
@@ -482,7 +485,7 @@
 "big": true
 },
 "ARGRcHillC": {
-"triangles": 7616,
+"triangles": 7594,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcMarks",
@@ -530,7 +533,7 @@
 "big": true
 },
 "ARGRcHumpsA": {
-"triangles": 15042,
+"triangles": 14915,
 "sheets": [
 "RedClay\\RcMarks",
 "RedClay\\RcMud",
@@ -539,48 +542,48 @@
 "RedClay\\RcWood"
 ],
 "middle": [
--51.7,
--51.3,
--120.8
+-64.7,
+-49.9,
+-136.7
 ],
-"radius": 720.6,
+"radius": 716.6,
 "big": true
 },
 "ARGRcHumpsB": {
-"triangles": 5506,
+"triangles": 5384,
 "sheets": [
 "RedClay\\RcMud"
 ],
 "middle": [
--6.0,
-820.1,
--253.7
+-7.4,
+819.9,
+-254.6
 ],
-"radius": 595.7
+"radius": 591.4
 },
 "ARGRcHumpsC": {
-"triangles": 353,
+"triangles": 448,
 "sheets": [
 "RedClay\\RcMud"
 ],
 "middle": [
-365.0,
--302.5,
-1.5
+368.9,
+-227.5,
+-23.4
 ],
-"radius": 185.5
+"radius": 268.4
 },
 "ARGRcHumpsD": {
-"triangles": 6650,
+"triangles": 6776,
 "sheets": [
 "RedClay\\RcMud"
 ],
 "middle": [
-716.9,
-998.7,
--358.1
+713.0,
+1000.5,
+-358.0
 ],
-"radius": 592.8,
+"radius": 594.2,
 "big": true
 },
 "ARGRcJar": {
@@ -610,16 +613,16 @@
 "kind": "ware"
 },
 "ARGRcKiln": {
-"triangles": 48808,
+"triangles": 50954,
 "sheets": [
 "RedClay\\RcBrick",
 "RedClay\\RcCoil",
 "RedClay\\RcDay",
 "RedClay\\RcDye",
-"RedClay\\RcGlaze",
 "RedClay\\RcGoods",
 "RedClay\\RcRed",
 "RedClay\\RcReed",
+"RedClay\\RcSilk",
 "RedClay\\RcSlip",
 "RedClay\\RcTrodden",
 "RedClay\\RcWood"
@@ -627,9 +630,9 @@
 "middle": [
 626.4,
 392.6,
-40.6
+23.0
 ],
-"radius": 1287.0,
+"radius": 1293.6,
 "kind": "hall"
 },
 "ARGRcKiln0": {
@@ -747,7 +750,7 @@
 "radius": 96.2
 },
 "ARGRcLoggia": {
-"triangles": 9108,
+"triangles": 8928,
 "sheets": [
 "RedClay\\RcGoods",
 "RedClay\\RcRed",
@@ -756,11 +759,11 @@
 "RedClay\\RcWood"
 ],
 "middle": [
--664.0,
--561.0,
-95.7
+-668.7,
+-565.7,
+69.3
 ],
-"radius": 450.2,
+"radius": 441.4,
 "big": true
 },
 "ARGRcLowSpan": {
@@ -777,17 +780,17 @@
 "radius": 282.2
 },
 "ARGRcOldDome": {
-"triangles": 6522,
+"triangles": 6560,
 "sheets": [
 "RedClay\\RcCoats",
 "RedClay\\RcMud"
 ],
 "middle": [
--806.7,
--106.4,
--130.0
+-803.3,
+-106.7,
+-83.8
 ],
-"radius": 485.9,
+"radius": 487.5,
 "big": true
 },
 "ARGRcOven": {
@@ -872,7 +875,7 @@
 "radius": 91.6
 },
 "ARGRcPotter": {
-"triangles": 15218,
+"triangles": 15414,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcGlass",
@@ -891,7 +894,7 @@
 "big": true
 },
 "ARGRcPotterHouse": {
-"triangles": 29192,
+"triangles": 29098,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcDay",
@@ -1019,7 +1022,7 @@
 "radius": 414.9
 },
 "ARGRcShop": {
-"triangles": 9515,
+"triangles": 9627,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcGlass",
@@ -1115,7 +1118,7 @@
 "radius": 188.8
 },
 "ARGRcStoneHall": {
-"triangles": 21561,
+"triangles": 21609,
 "sheets": [
 "RedClay\\RcBrick",
 "RedClay\\RcCarved",
@@ -1130,11 +1133,11 @@
 "RedClay\\RcWood"
 ],
 "middle": [
--2.6,
+-2.7,
 -14.8,
-130.2
+130.3
 ],
-"radius": 474.7,
+"radius": 474.8,
 "kind": "room"
 },
 "ARGRcTotem": {
@@ -1200,7 +1203,7 @@
 "big": true
 },
 "ARGRcWallA": {
-"triangles": 37984,
+"triangles": 38714,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcCoats",
@@ -1223,7 +1226,7 @@
 "big": true
 },
 "ARGRcWallB": {
-"triangles": 35913,
+"triangles": 35895,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcCoats",
@@ -1245,13 +1248,14 @@
 "big": true
 },
 "ARGRcWallRoom": {
-"triangles": 31840,
+"triangles": 32124,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcDay",
 "RedClay\\RcMarks",
 "RedClay\\RcRed",
 "RedClay\\RcReed",
+"RedClay\\RcSilk",
 "RedClay\\RcSlip",
 "RedClay\\RcTrodden",
 "RedClay\\RcWood"

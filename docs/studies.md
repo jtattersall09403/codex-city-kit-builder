@@ -36,6 +36,8 @@ At most three tries for one study. `google/nano-banana-3` at 1K, 16 to 9, costs 
 
 For a room, a space or a hard corner, give the place's own built pictures as reference images, so that shape and layout stay as they are built and the study shows only what is missing: finish, depth, wear, what stands there. A study is a guide to character and level of detail, never a list of objects to copy.
 
+This repository is public, so the raw address of a pushed picture serves as `image_urls`: nothing has to be sent up. A study made from your own first render of a view keeps its plan and its angle, and the two can be laid side by side. What was wrong in your render comes back in the study: name it in `leave`.
+
 ## What is kept
 
 The kept pictures, and only those, go in `cities/<place>/studies/`, at most 1600 pixels wide, named for the view (`afar.jpg`, `approach.jpg`, `gate.jpg`, `inside.jpg`). The README beside them has for each: the prompt, the price, the judgement, what is taken from it and what is left out. Put the kept study beside your own render at each hand-over and say what still falls short of it.

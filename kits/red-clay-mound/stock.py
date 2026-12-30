@@ -11,7 +11,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/'core'))
 from lite import climber, craft, mesh, wares, weather  # noqa: E402
-from sheets import cloth, fibre, goods, leaf, metal, wood  # noqa: E402
+from sheets import cloth, fibre, goods, leaf, metal, stains, wood  # noqa: E402
 
 RED, OCHRE, SLIP, MUD, TROD, BAND, COAT = 'RcRed', 'RcOchre', 'RcSlip', 'RcMud', 'RcTrodden', 'RcBand', 'RcCoats'
 COIL, MARK, LEAF, CARVED, SILK = 'RcCoil', 'RcMarks', 'RcLeaf', 'RcCarved', 'RcSilk'
@@ -32,8 +32,7 @@ ROWS = 'steps', 'water', 'teeth', 'hands', 'eels', 'eggs', 'roots', 'stripes'
 BANDS = {k: (1-(i+1)/8+.002, 1-i/8-.002) for i, k in enumerate(ROWS)}
 
 # stains, prints and patches: sixteen cells of one sheet, laid by Clay.mark: (u0, v0, u1, v1), v up
-CELLS = 'hands-red', 'hands-white', 'hands-blue', 'splash-red', 'splash-blue', 'splash-yellow', 'run-red', 'run-blue', 'moss', 'moss-2', 'soot', 'patch', 'dry', 'slick', 'run-dark', 'run-white'
-MARKS = {k: ((i % 4)/4+.004, 1-(i//4+1)/4+.004, (i % 4+1)/4-.004, 1-(i//4)/4-.004) for i, k in enumerate(CELLS)}
+MARKS = stains.cells()
 GREEN = leaf.Leaf(low=(44, 58, 28), high=(98, 112, 52), broad=1.4, dry=.18, flowers=.0, size=1.5, form='lobed', plants=('mat', 'trails', 'posy', 'mat2', 'fern', 'bush', 'beard', 'broad'), seed=66); VINE = climber.Look(cells=leaf.cells(GREEN), leaf=LEAF, stem=WOOD_, flower=0., full=.9)
 
 CLOTHS = cloth.Cloth(cells=dict(red=((146, 40, 28), (196, 132, 62), 'fringe:band'), yellow=((196, 146, 52), (132, 48, 30), 'fringe:stripe'), brown=((112, 78, 52), (178, 140, 92), 'fringe:step'), hide=((132, 96, 66), (84, 58, 40), 'hide')), fade=.25, dirt=.4, seed=61)

@@ -363,6 +363,38 @@
    "built": true
   },
   {
+   "role": "top",
+   "id": "niche-f",
+   "position": [
+    2.641,
+    2.296,
+    1.12,
+    2.2864
+   ],
+   "extent": [
+    0.48,
+    0.24,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-g",
+   "position": [
+    -2.827,
+    2.13,
+    1.12,
+    4.0666
+   ],
+   "extent": [
+    0.48,
+    0.24,
+    0.02
+   ],
+   "built": true
+  },
+  {
    "role": "floor",
    "id": "rug-spot",
    "position": [
@@ -615,11 +647,11 @@
    "at": [
     1.0,
     1.6,
-    2.05
+    2.043
    ],
    "light": true,
-   "fixture": "held: the hanging lantern",
-   "id": "dyeshop-1",
+   "fixture": "built in",
+   "id": "lamp",
    "shadow": true
   }
  ],
@@ -720,8 +752,8 @@
   }
  ],
  "cost": {
-  "triangles": 29588,
-  "draws": 14,
-  "solids": 487
+  "triangles": 30328,
+  "draws": 15,
+  "solids": 584
  }
 }

@@ -33,7 +33,7 @@ class Site:
 
     def flooded(self, lines, tint=(.80, .68, .58), wide=.055):
         """The lines where one flood after another stood, pale and never quite level."""
-        for i, z in enumerate(lines): self.b.rule(lambda C, n, z=z, i=i: (np.abs(C[:, 2]-z-.05*np.sin(C[:, 0]*.9+i)-.03*np.sin(C[:, 0]*2.3+C[:, 1]*1.7+i*2)) < wide*(1+.5*np.sin(C[:, 0]*1.3+i*4))) & (np.abs(n[:, 2]) < .7), SLIP, tint)
+        for i, z in enumerate(lines): self.b.rule(lambda C, n, z=z, i=i: (np.abs(C[:, 2]-z-.05*np.sin(C[:, 0]*.9+i)-.03*np.sin(C[:, 0]*2.3+C[:, 1]*1.7+i*2)) < wide*(1+.25*np.sin(C[:, 0]*1.3+i*4))) & (np.abs(n[:, 2]) < .7), SLIP, tint)
         return self
 
     def finish(self, tris, h=.13, run=18., tint=1., part=True, sills=(), keep=None, reach=5., flood=None, **k):
@@ -176,12 +176,19 @@ def bridge(s, a, b, w, z, hump=1.2, arches=3, thick=.5, pier=1.3, water=0., foot
     a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; T = np.linspace(0, 1, 13); line = [(*(a+(b-a)*t), z+hump*math.sin(math.pi*t)) for t in T]
     def body(P): d, _, _, h = clay._line(line, P); return clay.smax(d-w/2, np.maximum(P[:, 2]-h, foot-P[:, 2]), .3)
     lo, hi = np.minimum(a, b)-w/2, np.maximum(a, b)+w/2; s.b.put(clay.Shape(body, (*lo, foot), (*hi, z+hump)), k=.4); span = (L-pier*(arches+1))/arches; yaw = math.atan2(u[1], u[0])
-    for i in range(arches): t = (pier*(i+1)+span*(i+.5))/L; p = a+(b-a)*t; top = z+hump*math.sin(math.pi*t)-thick; s.b.dig(clay.door((*p, foot-.5), yaw, span, top-foot+.5, w+2), k=.25)
+    for i in range(arches): t = (pier*(i+1)+span*(i+.5))/L; p = a+(b-a)*t; top = z+hump*math.sin(math.pi*t)-thick; s.b.dig(_arch(p, foot-.5, yaw, span, top, w+2, water), k=.25)
     s.b.chart(Along([a, b], w/2+1.5)); v = np.array([-u[1], u[0]])
     for i in range(12):
         p, q = np.array(line[i]), np.array(line[i+1]); s.m.hull([np.r_[r[:2]+o*v*w/2, r[2]-d] for r in (p, q) for o in (-1, 1) for d in (0, thick*.9)])
     for i in range(arches+1): p = a+u*(pier*(i+.5)+span*i); s.m.solid((*p, (z+foot)/2), (pier, w, z-foot), yaw)
     return line
+
+
+def _arch(p, z0, yaw, span, top, deep, spring):
+    """A long low arch: upright to where it springs, then half an egg."""
+    c, q = math.cos(yaw), math.sin(yaw); h = top-spring
+    def f(P): x, y = P[:, 0]-p[0], P[:, 1]-p[1]; u, v, t = x*c+y*q, -x*q+y*c, P[:, 2]-spring; e = np.where(t > 0, (np.sqrt((u/(span/2))**2+(t/h)**2)-1)*min(h, span/2), np.abs(u)-span/2); return np.maximum(np.maximum(e, z0-P[:, 2]), np.abs(v)-deep/2)
+    r = math.hypot(span, deep)/2; return clay.Shape(f, (p[0]-r, p[1]-r, z0), (p[0]+r, p[1]+r, top), True)
 
 
 def broken(s, shape, seed=1, size=.8, deep=.4, k=.02, tint=1.):

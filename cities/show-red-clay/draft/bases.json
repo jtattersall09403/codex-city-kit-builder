@@ -65,7 +65,7 @@
   "obnd": [
    -186,
    -490,
-   -428,
+   -463,
    1439,
    1275,
    509
@@ -268,11 +268,11 @@
   "sig": "STAT",
   "obnd": [
    -963,
-   -874,
-   -29,
-   -365,
-   -248,
-   221
+   -875,
+   -45,
+   -374,
+   -256,
+   184
   ]
  },
  "ARGRcUpperHouse": {
@@ -351,12 +351,12 @@
   "model": "Argonia\\RedClay\\ARGRcBench.nif",
   "sig": "STAT",
   "obnd": [
-   -1005,
+   -1016,
    -131,
-   -45,
-   -588,
-   821,
-   386
+   -88,
+   -587,
+   820,
+   385
   ]
  },
  "ARGRcHillCloth": {
@@ -495,47 +495,47 @@
   "model": "Argonia\\RedClay\\ARGRcHumpsA.nif",
   "sig": "STAT",
   "obnd": [
-   -452,
-   -543,
    -466,
-   348,
-   440,
-   224
+   -545,
+   -467,
+   337,
+   445,
+   193
   ]
  },
  "ARGRcHumpsB": {
   "model": "Argonia\\RedClay\\ARGRcHumpsB.nif",
   "sig": "STAT",
   "obnd": [
-   -358,
-   403,
-   -495,
-   346,
-   1237,
-   -12
+   -357,
+   407,
+   -496,
+   342,
+   1233,
+   -14
   ]
  },
  "ARGRcHumpsC": {
   "model": "Argonia\\RedClay\\ARGRcHumpsC.nif",
   "sig": "STAT",
   "obnd": [
-   320,
-   -437,
-   -120,
-   410,
-   -168,
-   123
+   315,
+   -449,
+   -167,
+   423,
+   -6,
+   120
   ]
  },
  "ARGRcHumpsD": {
   "model": "Argonia\\RedClay\\ARGRcHumpsD.nif",
   "sig": "STAT",
   "obnd": [
-   318,
-   606,
+   310,
+   609,
    -555,
    1116,
-   1391,
+   1392,
    -161
   ]
  },
@@ -543,12 +543,12 @@
   "model": "Argonia\\RedClay\\ARGRcOldDome.nif",
   "sig": "STAT",
   "obnd": [
-   -1089,
-   -386,
-   -410,
-   -524,
+   -1087,
+   -387,
+   -366,
+   -520,
    174,
-   150
+   198
   ]
  },
  "ARGRcTotem": {
@@ -687,8 +687,8 @@
   "model": "Argonia\\RedClay\\ARGRcBridgeB.nif",
   "sig": "STAT",
   "obnd": [
-   1360,
-   541,
+   1371,
+   539,
    -173,
    2468,
    1096,
@@ -702,9 +702,9 @@
    322,
    293,
    -173,
-   1417,
+   1427,
    874,
-   338
+   339
   ]
  },
  "ARGRcAwning": {

@@ -53,22 +53,6 @@
  ],
  "reserves": [
   {
-   "role": "store",
-   "id": "frame-spot",
-   "position": [
-    -4.6,
-    -12.8,
-    0.0,
-    0.3491
-   ],
-   "extent": [
-    1.534,
-    1.551,
-    2.212
-   ],
-   "built": false
-  },
-  {
    "role": "seat",
    "id": "stool-spot",
    "position": [
@@ -88,10 +72,10 @@
    "role": "store",
    "id": "meat-spot",
    "position": [
-    3.5,
-    -11.92,
+    6.9,
+    -11.6,
     0.0,
-    3.1416
+    2.618
    ],
    "extent": [
     2.544,
@@ -168,7 +152,7 @@
    "role": "store",
    "id": "log-spot",
    "position": [
-    1.8,
+    2.4,
     -12.4,
     0.0,
     0.0
@@ -232,8 +216,8 @@
    "role": "store",
    "id": "b3-spot",
    "position": [
-    5.4,
-    -11.9,
+    5.1,
+    -11.38,
     0.0,
     0.0
    ],
@@ -271,7 +255,7 @@
  "people": [
   {
    "who": "his son",
-   "at": "frame",
+   "at": "stool",
    "side": "front",
    "does": "scrapes a hide"
   }

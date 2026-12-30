@@ -23,6 +23,7 @@ def chimney(s, c, z, high, r=.3, lean=(0, 0), smoke=True):
     c = np.asarray(c, 'f4'); L = np.asarray(lean, 'f4')
     def f(P): q = np.clip((P[:, 2]-z)/high, 0, 1); return clay.smax(np.hypot(P[:, 0]-c[0]-L[0]*q, P[:, 1]-c[1]-L[1]*q)-r*(1.35-.45*q+.18*np.exp(-((q-.93)/.06)**2)), np.maximum(P[:, 2]-z-high, z-.5-P[:, 2]), .10)
     e = r*1.6+np.abs(L); s.b.put(clay.Shape(f, (*(c-e), z-.5), (*(c+e), z+high)), k=.25); t = c+L; s.b.dig(clay.Shape(lambda P: np.maximum(np.hypot(P[:, 0]-t[0], P[:, 1]-t[1])-r*.58, z+high-.8-P[:, 2]), (*(t-r), z+high-.8), (*(t+r), z+high+.3)), k=.05)
+    s.b.chart(Round(c+L/2, r*1.1, z-.3, z+high, .4+float(np.abs(L).max())))
     if smoke: s.fire('smoke', (*t, z+high)); s.fires[-1].update(light=False, why='smoke')
     s.soot.append((*t, z+high-.7, .45))
 

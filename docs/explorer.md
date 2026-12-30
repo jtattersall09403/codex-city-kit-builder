@@ -22,7 +22,7 @@ It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`
 | `draft/interactions.json`, `rooms/*/room.json` | The doors. The two sides are joined by the same `slot`, or by `partner`. An `arrival` on each side is used when it is there |
 | `draft/fires.json`, `lights.json`, and `fires`, `lights`, `windows` of a room | All the light. A light row with `strength` gives it as a number about 1; one of the kind `daylight` goes down with the sun |
 | `furnish.json` of rooms and `outdoors/*` | Furniture with its `pose` (run the furnish check first) and goods rows |
-| `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist` |
+| `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist`. The land's `height` is rows of y, then x. Trees and ferns round a scene are rows of `plants.json` too: mark them `"setting": true`, for they belong to the show and not to the kit |
 
 More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view; `"at": [180, 0]`, where this scene's own metres begin, when its `centre`, `start` and outdoor `views` are written from its own nought.
 

@@ -20,7 +20,7 @@ def opening(s, at, a, w=1.5, h=2.3, deep=.62, frame=.24, trim=SLIP, tint=1., lea
     door that hangs in it, `deep` metres back, or None for a way through."""
     at = np.asarray(at, float); o = np.array([math.cos(a), math.sin(a), 0.]); yaw = a+math.pi/2
     if frame:
-        ring = clay.door(at+o*.02, yaw, w+2*frame, h+frame, .34, low=.3); s.b.put(ring, k=.10); edge = clay.door(at-o*.2, yaw, w+2*frame+.10, h+frame+.05, .95, low=.3); s.b.rule(lambda C, n: edge(C.astype('f4')) < .0, trim, tint, edge)
+        ring = clay.door(at+o*.02, yaw, w+2*frame, h+frame, .34, low=.3); s.b.put(ring, k=.10); edge = clay.door(at-o*.2, yaw, w+2*frame+.10, h+frame+.05, .95, low=.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < .0) & (n[:, 2] < .6) & (C[:, 2] > at[2]-.12), trim, tint, edge)
     s.b.dig(clay.door(at+o*(1.-deep/2), yaw, w, h, 2.+deep, low=.0), k=k)
     if leaf is None: return None
     p = at-o*(deep-.10); r = dict(id=id or f'{s.name.lower()}-door-{len(s.doors)}', key=leaf, at=p.round(3).tolist(), yaw=yaw, out=(at+o*1.1).round(3).tolist()); s.doors.append(r)

@@ -88,9 +88,11 @@ def shards(r=2.6, high=.7, n=150, seed=0, mat=GOODS_):
 
 def root(s, line, r0=.35, r1=.12, mat=FIBRE, skin='bark'):
     """A root that breaks out of the clay and goes in again. It holds the place of the root lane's own."""
-    P = craft.smooth_path(np.asarray(line, float), .35); n = len(P); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows[skin]; rows = []
+    P = craft.smooth_path(np.asarray(line, float), .30); n = len(P); w = np.linspace(0, 1, n); q = np.asarray(line, float).sum()*1.7; P = P+np.stack([np.sin(w*9*k+q*k)+.5*np.sin(w*21+q*3*k) for k in (1., 1.37, .8)], -1)*np.sin(np.pi*w)[:, None]*r0*[.75, .75, .45]; q_ = float(P[0].sum()); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows[skin]; rows = []
     for i in range(n): x = np.cross(T[i], up); x /= np.linalg.norm(x); y = np.cross(x, T[i]); q = (r0+(r1-r0)*i/(n-1))*(1+.13*np.sin(3*A+i*.5)+.05*np.sin(i*2.1)); q[-1] = q[0]; rows.append(P[i]+(q*np.cos(A))[:, None]*x+(q*np.sin(A))[:, None]*y)
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(run[:, None]/2, (1-(v0+(v1-v0)*(.06+.88*np.abs((np.linspace(0, 4, 9) % 2)-1))))[None]), -1); s.m.grid(mat.mat, np.array(rows), UV, np.array([.62, .54, .42])*1.2, True, flip=np.cross(rows[0][1]-rows[0][0], rows[1][0]-rows[0][0]) @ (rows[0][0]-P[0]) < 0)
+    if r0 > .25:          # what splits off it and finds its own way
+        for j, i in enumerate((n//3, n//2, 2*n//3)): d = T[i]*[1, 1, .6]+np.array([math.sin(j*2.3+q_), math.cos(j*2.3+q_), -.5])*.8; root(s, [P[i], P[i]+d*.6, P[i]+d*1.1+[.1, -.1, -.35], P[i]+d*1.5-[0, 0, 1.0]], r0*.30, r0*.08, mat, skin)
     for p, q in zip(P[::2], P[2::2]): s.m.hull([a+d for a in (p, q) for d in np.array([(i, j, k) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)])*r0*.6])
 
 
@@ -136,6 +138,14 @@ def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
 def skein(m, at, row, long=.62, seed=0, w=.15):
     """A hank of dyed yarn or a folded length of cloth over a pole, part of the pole."""
     at = np.asarray(at, float); a = seed*.0; u = np.array([math.cos(a), math.sin(a), 0]); hang(m, at-u*w/2, at+u*w/2, long, row, seed, .03, .8)
+
+
+def pot_lamp(s, at, top, r=.13, id=None, shadow=False):
+    """A pierced pot with a wick in it, hung by a cord: the clay peoples' lamp. Its middle is oiled hide that glows. Tried: the hanging lantern, held: it is iron and glass."""
+    at = np.asarray(at, float); h = r*2.1; t = Mesh(); s.m.lathe(RED, at, [(.0, 0), (r*.7, .01), (r*.98, h*.26), (r*.90, h*.28)], 10, .7); s.m.lathe(RED, at, [(r*.90, h*.66), (r*1.0, h*.68), (r*.80, h*.90), (r*.42, h), (r*.46, h+.03), (r*.3, h+.03)], 10, .62)
+    t.lathe('RcSilk', at, [(r*.90, h*.26), (r*.95, h*.47), (r*.90, h*.68)], 10, 1.); [s.m._put('RcSilk', P, np.stack(((.06+.88*np.abs(U[..., 0] % 2-1))/3, .2+.6*np.clip((P[..., 2]-at[2])/h, 0, 1)), -1), C, N) for P, U, C, N in t.parts['RcSilk']]
+    for a in (0, 2.1, 4.2): o = np.array([math.cos(a), math.sin(a), 0])*r; works.pole(s.m, at+o*.98+[0, 0, h*.25], at+o*.98+[0, 0, h*.69], .012, WOOD, sides=5, seed=int(a), col=.5, caps=(False, False)); craft.rope(s.m, [at+o*.5+[0, 0, h], at+[0, 0, h+.16]], .006, FIBRE, sides=4, tail=False)
+    craft.rope(s.m, [at+[0, 0, h+.16], (*at[:2], top)], .009, FIBRE, sides=5, tail=False); s.fires.append(dict(kind='lantern', at=[round(float(q), 3) for q in at+[0, 0, h*.45]], light=True, fixture='built in', id=id or f'pot-lamp-{len(s.fires)}', shadow=shadow))
 
 
 def log_ends(s, at, way, face, z, spans, out=.42, r=.085, every=1.1):

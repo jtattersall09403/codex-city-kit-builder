@@ -648,6 +648,41 @@
       "Journey to Baan Malur.esp:1E4816",
       "ArgonianLakeHouse.esl:00000B"
      ]
+    },
+    {
+     "id": "f",
+     "role": "goods",
+     "put": {
+      "on": "niche-f"
+     },
+     "goods": "for sale",
+     "owner": "the dyer",
+     "amount": "full",
+     "why": "more of the same, nearer the counter",
+     "items": [
+      "Journey to Baan Malur.esp:0A9185",
+      "Skyrim.esm:074A19",
+      "Skyrim.esm:034CDD",
+      "Skyrim.esm:0B9BD2"
+     ]
+    },
+    {
+     "id": "g",
+     "role": "goods",
+     "put": {
+      "on": "niche-g"
+     },
+     "goods": "for sale",
+     "owner": "the dyer",
+     "amount": "full",
+     "why": "more of the same, nearer the counter",
+     "items": [
+      "Skyrim.esm:077E1D",
+      "Skyrim.esm:077E1C",
+      "Skyrim.esm:077E1E",
+      "Skyrim.esm:02F44C",
+      "Skyrim.esm:0516C8"
+     ]
     }
    ],
    "left_free": [
@@ -3204,25 +3239,12 @@
    "people": [
     [
      "his son",
-     "frame",
+     "stool",
      "front",
      "scrapes a hide"
     ]
    ],
    "put": [
-    [
-     "frame",
-     "hide frame",
-     "store",
-     "his son",
-     "a crocodile, by the look of it",
-     [
-      -4.6,
-      -12.8,
-      20
-     ],
-     {}
-    ],
     [
      "stool",
      "stool",
@@ -3243,9 +3265,9 @@
      "the old hunter",
      "smoking",
      [
-      3.8,
-      -11.4,
-      180
+      6.9,
+      -11.6,
+      150
      ],
      {}
     ],

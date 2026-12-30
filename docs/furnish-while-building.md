@@ -87,6 +87,12 @@ The parts of a room are the `use` words in `uses`, the `id` of each reserve (a b
 - Every need of the room is served, and every sleeper has a bed.
 - The room is not bare, no wall is blank and nowhere people are is dark at night (below).
 
+How it reads what you give it:
+
+- A door stands at the edge of the nearest zone. Give each door a small zone of its own, or a bed across the room is said to lie in its swing.
+- Floors less than 2 m apart are one storey, and the first floor is looked for at height 0.
+- A reserve that goods lie on has its foot in `position` and its height in `extent[2]`. A niche's height is next to nothing: otherwise its goods float.
+
 ## Rules
 
 **Owners.** Every container and every lot of goods has an `owner`: the person or household whose it is, in the word `room.json` uses for them. What a customer may take without theft has the owner `free`, and that is rare.
