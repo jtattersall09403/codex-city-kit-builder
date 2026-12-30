@@ -117,7 +117,15 @@ def part(a):
 
 NAMES = {}
 for _i, _t in HELD.items(): NAMES.setdefault(_t['name'], []).append(_i)
+TITLES = {}
+for _l in (ROOT/'kits/core/furnish/books.jsonl').read_text(encoding='utf-8').splitlines(): _b = json.loads(_l); TITLES.setdefault(_b['title'], _b['id'])
+# what soldiers, clerks, miners and outlaws in the south of Black Marsh would have by them; a room that wants a book of its own names it
+SHELF = ('Brief History of the Empire, v1', 'Argonian Account, Book 1', 'Improved Emperor\'s Guide to Black Marsh I', 'The Pig Children', 'Beggar Prince', 'A History of Lilmoth', 'Brief History of the Empire, v2', 'The Seasons of Argonia', 'Rhymes and Chimes', 'Thief of Virtue', 'The Blackwater War Volume I', 'Improved Emperor\'s Guide to Black Marsh II', 'Argonian Account, Book 3', 'Varieties of Faith in the Empire')
+_n = [0]
 def held(w):
+    if w == 'book': _n[0] += 1; return TITLES[SHELF[(_n[0]-1) % len(SHELF)]]
+    return TITLES[w[5:]] if w.startswith('book:') else named(w)
+def named(w):
     """A held thing's id by its name; `name#2` is the second of that name."""
     if ':' in w: return w
     n, _, k = w.partition('#'); return NAMES[n][int(k or 1)-1]

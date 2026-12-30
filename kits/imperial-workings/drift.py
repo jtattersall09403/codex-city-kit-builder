@@ -116,11 +116,11 @@ def cart(seed=0, wreck=False, fill=None):
 
 
 def stone(m, c, size, seed, mat='iwstone', col=1., jag=.12, flat=False):
-    """A lump with eight broken corners, lying any way."""
-    g = np.random.default_rng(seed); s = np.asarray(size, float)/2; V = np.array([(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)], float)*s*(1+g.uniform(-jag, jag, (8, 3))*2); a, b, e = g.uniform(0, 6.3), g.uniform(-.5, .5)*(not flat), g.uniform(-.5, .5)*(not flat)
-    Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]]); Ry = np.array([[math.cos(e), 0, math.sin(e)], [0, 1, 0], [-math.sin(e), 0, math.cos(e)]]); V = V @ (Rz @ Rx @ Ry).T+c; u = g.uniform(0, 1, 2)
-    for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (1, 5, 7, 3), (0, 2, 6, 4)):
-        P = V[list(f)]; L, H = math.dist(P[0], P[1])/BAY, math.dist(P[1], P[2])/BAY; m.quad(mat, *P, [(u[0], u[1]), (u[0]+L, u[1]), (u[0]+L, u[1]+H), (u[0], u[1]+H)], np.asarray(col)*g.uniform(.8, 1.12))
+    """A broken lump, no two alike: the hull of points thrown over a rounded block, so that it has large faces and small ones. A brick is only chipped."""
+    from scipy.spatial import ConvexHull
+    g = np.random.default_rng(seed); s = np.asarray(size, float)/2; n = 9 if max(size) < .2 else 13; D = g.normal(size=(n, 3)); D = D/np.linalg.norm(D, axis=1)[:, None]; k = g.uniform(3., 7.); D = D/(np.abs(D)**k).sum(1)[:, None]**(1/k); V = D*s*g.uniform(1-2.2*jag, 1.05, (n, 1)); a, b, e = g.uniform(0, 6.3), g.uniform(-.5, .5)*(not flat), g.uniform(-.5, .5)*(not flat)
+    Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]]); Ry = np.array([[math.cos(e), 0, math.sin(e)], [0, 1, 0], [-math.sin(e), 0, math.cos(e)]]); V = V @ (Rz @ Rx @ Ry).T+c; H_ = ConvexHull(V); T = V[H_.simplices]; N = H_.equations[:, :3]; back = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*N).sum(1) < 0; T[back] = T[back][:, ::-1]
+    ax = np.argmax(np.abs(N), 1); o = np.array([(1, 2), (0, 2), (0, 1)])[ax]; U = np.take_along_axis(T, np.repeat(o[:, None], 3, 1), 2)/BAY+g.uniform(0, 1, 2); q = np.round(N @ g.normal(size=3)*3)/3; m.tris(mat, T, U, (np.asarray(col, float)*np.ones(3))[None, None]*(.96+.13*q)[:, None, None]*np.ones((len(T), 3, 1)))
     return V
 
 
@@ -154,7 +154,7 @@ def revolve(m, P, R, sides=14, mat='iwrock', col=1., seed=0, lump=.10, flat=1.):
 def dripstone(high=5., r=.55, kind='column', seed=0):
     """What water has built in a cavern. column: floor to roof, waisted; spike: up from the floor; tooth: a cluster hung from z = high."""
     m = Mesh(); g = rnd(seed, 62); c = np.array([.78, .80, .72]); Z = np.linspace(0, 1, 13)
-    if kind == 'column': w = np.array([1.9, 1.35, 1.05, .82, .66, .55, .52, .56, .66, .84, 1.1, 1.5, 2.1])*r; revolve(m, [(.12*math.sin(3*t), .10*math.sin(2*t+1), -.3+t*(high+.6)) for t in Z], w*(1+.10*np.sin(Z*37+seed)), 16, col=c, seed=seed, lump=.12); m.solid((0, 0, high/2), (r*1.3, r*1.3, high))
+    if kind == 'column': w = np.array([1.9, 1.35, 1.02, .78, .62, .54, .56, .68, .90, 1.3, 1.9, 2.7, 3.6])*r; revolve(m, [(.12*math.sin(3*t), .10*math.sin(2*t+1), -.3+t*(high+1.9)) for t in Z], w*(1+.10*np.sin(Z*37+seed)), 16, col=c, seed=seed, lump=.12); m.solid((0, 0, high/2), (r*1.3, r*1.3, high))
     for i in range(9 if kind == 'tooth' else 5 if kind == 'spike' else 6):
         a, q = g.uniform(0, 6.3), g.uniform(.0, 1.)*r*(2.4 if kind != 'column' else 2.6); h = high*g.uniform(.12, .34)*(1-.25*q/max(r, .1)/2.4); k = g.uniform(.10, .24)*(1.5 if kind == 'spike' else 1.); x, y = q*math.cos(a), q*math.sin(a); up = kind == 'spike' or kind == 'column' and i % 2; z0, z1 = (-.1, h*.8) if up else (high+.2, high-h); revolve(m, [(x, y, z0+(z1-z0)*t) for t in np.linspace(0, 1, 7)] if up else [(x, y, z1+(z0-z1)*t) for t in np.linspace(0, 1, 7)], (np.array([1.4, 1., .78, .6, .42, .24, .05]) if up else np.array([.04, .2, .36, .55, .75, 1., 1.6]))*k, 11, col=c*g.uniform(.8, 1.05), seed=seed*9+i, lump=.20)
     return m

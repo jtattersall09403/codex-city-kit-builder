@@ -22,11 +22,12 @@ def ground(f, half=46, step=1.6, seed=1, green=(.62, .86, .42), mud=(1.15, 1.05,
 
 def green(d, f, n, half, seed, kinds=('fern', 'leafy', 'shrub'), clear=(), wet=(-.35, .8), tall=(.5, 1.5), min_r=0., views=()):
     """Rows for what grows by itself: the game's own plants, at the water's edge and in the lee of things."""
-    g = np.random.default_rng(seed); k = 0
+    g = np.random.default_rng(seed); k = 0; T = d.shell(); lo, hi = T[:, :, :2].min(1), T[:, :, :2].max(1); wide_ = np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1) > .004
+    def under(x, y, z): j = wide_ & (lo[:, 0] < x+.35) & (hi[:, 0] > x-.35) & (lo[:, 1] < y+.35) & (hi[:, 1] > y-.35); return bool((T[j][:, :, 2].max(1) > z+.12).any())          # a deck, a hull or a wall over the root
     for _ in range(n*30):
         if k >= n: break
         x, y = g.uniform(-half, half, 2); z = float(f(np.array([[x]]), np.array([[y]]))[0, 0])
-        if not wet[0] < z < wet[1] or math.hypot(x, y) < min_r or any(a-r < x < c+r and b-r < y < e+r for a, b, c, e, r in clear) or seen(views, x, y, .3, .25, 3.6): continue
+        if not wet[0] < z < wet[1] or math.hypot(x, y) < min_r or any(a-r < x < c+r and b-r < y < e+r for a, b, c, e, r in clear) or seen(views, x, y, .3, .25, 3.6) or under(x, y, z): continue
         k += 1; d.plants.append(dict(id=f'{d.name}-plant-{k}', kind=kinds[int(g.integers(len(kinds)))], at=[round(x, 2), round(y, 2), round(z-.03, 2)], tall=round(float(g.uniform(*tall)), 2)))
 def trees(d, spots, f, tall=(8, 13), seed=3):
     g = np.random.default_rng(seed)

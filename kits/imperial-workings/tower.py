@@ -196,10 +196,9 @@ def drum(seed=0, slits=3, crown=None, low=None, band=True, taper=.985, door=None
         a, z, w, h = g.uniform(0, TAU), g.uniform(.45, z1-.75), g.uniform(.40, .85), g.uniform(.22, .38)
         if clear(a, z, w/2+.3): block(m, polar(a, f(z)-.10+g.uniform(0, .05), z), (w, .30, h), yaw=a-math.pi/2, seed=int(g.integers(999)), skip='', jag=.02, arris=.045, col=g.uniform(.72, 1.08)*np.array([1., .985, .95]))
     for i in range(cracks):                                             # a settling wall opens along its joints: down a stone, along a stone, down again
-        a, z = g.uniform(0, TAU), z1*g.uniform(.72, .98); w = g.uniform(.05, .10); e = lambda q, h: polar(q, f(h)+.012, h)
+        a, z = g.uniform(0, TAU), z1*g.uniform(.72, .98); w = g.uniform(.022, .045); e = lambda q, h: polar(q, f(h)+.010, h)
         while z > z1*.12 and clear(a, z, .3):
-            h = g.uniform(.25, .42); b = a+g.uniform(-.42, .42)/r; q = w*g.uniform(.6, 1.3)/r; m.quad('iwearth', e(a-q/2, z-h), e(a+q/2, z-h), e(a+q*.6, z), e(a-q*.6, z), None, .06); lo_, hi_ = sorted((a, b)); m.quad('iwearth', e(lo_-q/2, z-h-w*.6), e(hi_+q/2, z-h-w*.6), e(hi_+q/2, z-h+w*.3), e(lo_-q/2, z-h+w*.3), None, .06); a, z, w = b, z-h, w*.90
-        for _ in range(3): aa = a+g.uniform(-.6, .6)/r; zz = z+g.uniform(.3, 1.6); ww = g.uniform(.3, .55); clear(aa, zz, .5) and m.quad('iwearth', *[polar(aa+s_*ww/2/r, f(zz)+.010, zz+t_) for s_, t_ in ((-1, 0), (1, 0), (1, .28), (-1, .28))], None, .10)
+            h = g.uniform(.25, .42); b = a+g.uniform(-.42, .42)/r; q = w*g.uniform(.6, 1.3)/r; m.quad('iwearth', e(a-q/2, z-h), e(a+q/2, z-h), e(a+q*.6, z), e(a-q*.6, z), None, .30); lo_, hi_ = sorted((a, b)); m.quad('iwearth', e(lo_-q/2, z-h-w*.6), e(hi_+q/2, z-h-w*.6), e(hi_+q/2, z-h+w*.3), e(lo_-q/2, z-h+w*.3), None, .30); a, z, w = b, z-h, w*.90
     if (cornice or cornice is None and crown is None and not split) and not tear:
         for z, out, hh, n in ((z1-.62, .10, .26, 34), (z1-.36, .24, .34, 30)):
             for i in range(n):
