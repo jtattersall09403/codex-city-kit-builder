@@ -406,7 +406,7 @@ def RoseHouse():
     r.held("chair", "saxhleel chair", "seat", A("desk", "front", .06), "for the cleaning", user="the antiquary")
     r.held("lamp-b", "hanging lantern", "light", O(.45, .35, "B"), "over the desk and the bed")
     r.held("cloth", "small hanging", "dressing", H("n", .20, 1.75, "B"), "indigo, from the coast")
-    r.goods("shown", dict(on="shelves"), "for sale", ["glazed bowl", "ewer", "old velothi scrap", "skull", "shell", "candle", "napkin"], "a glazed bowl, an ewer, a skull with a gold tooth", amount="full")
+    r.goods("shown", dict(on="shelves"), "for sale", ["glazed bowl", "ewer", "old velothi scrap", "skull", "shell", "candle", "napkin", "bottle#3", "book", "beaker", "dish", "bottle", "crock"], "a glazed bowl, an ewer, dishes and bottles off the sea floor, a skull with a gold tooth", amount="full")
     r.goods("ledger", dict(on="case"), "papers", ["King of the Murkmire.esp:332E47", "King of the Murkmire.esp:332E48", "King of the Murkmire.esp:9849C1", "King of the Murkmire.esp:A75073", "chart", "ink", "pen"], "ledgers, a chart and ink")
     r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "book", "candle", "gem sapphire"], "sapphires, a coin, picks and the book where she writes down what each of them was", amount="full")
     r.goods("find", dict(on="desk"), "tools", ["blade", "ingot silver", "soap", "old velothi ingot"], "a blade half cleaned, and soap")

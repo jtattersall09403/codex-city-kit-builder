@@ -203,7 +203,7 @@ def harbour(s, g):
                 p, q = (F_[a]+(t-F_[a])*s_-Z*.48*s_*(1-s_), F_[b]+(t-F_[b])*s_-Z*.48*s_*(1-s_))
                 craft.rope(m, [p, (p+q)/2-Z*.04, q], .018, REED, sides=3, tail=False, col=.7)
         return m
-    s.put("Y_RigNet", lambda: water.net([(-3.2, -1.3, 0), (3.2, -1.3, 0), (3.2, 1.3, 0), (-3.2, 1.3, 0)], sag=1.15, cell=.42, r=.026, seed=10), (16.4, 1.1, g(16.4, 1.1)+7.2), -.13, "a hauling net hung up between the masts")
+    s.put("Y_RigNet", lambda: water.net([(-3.5, 0, 0), (3.5, 0, -.5), (3.0, -.5, -2.3), (-2.9, -.6, -2.0)], sag=.55, cell=.44, r=.026, seed=10), (16.4, 1.1, g(16.4, 1.1)+7.0), -.13, "a hauling net hung up between the masts")
     for i, x in enumerate((1.5, 3.5)):
         s.put("Y_AwnQuayB", lambda: works.canopy(2.7, 1.7, DYES, "rose", WOOD, REED, high=2.5, bury=.02), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
     s.put("Y_CasesW", lambda: fit.cases([(0, 0, 0, 0, (1.0, .62, .55)), (1.06, .04, 0, .1, (.85, .6, .5)), (.45, 0, .57, -.08, (.9, .55, .45))], 9), (-12.6, -.55, QZ), 0, "cases for the store")
@@ -233,8 +233,8 @@ def harbour(s, g):
                 craft.rope(m, [V(.10+.11*math.cos(a), .11*math.sin(a), high-.04), V(.10+.17*math.cos(a), .17*math.sin(a), high+.10)], .010, hang.IRON, "bar", sides=4, tail=False)
             return m
         return make
-    s.put("Y_Pipe", stack(1.9, 0), (hx+.9, hy+1.5, 4.12), 0, "the galley's pipe, up through her side")
-    s.put("Y_Pipe2", stack(1.5, 1), (hx-2.3, hy-1.1, 4.34), .4, "a second pipe, from the bow end")
+    s.put("Y_Pipe", stack(1.9, 0), (hx+2.4, hy+1.1, 4.30), 0, "the galley's pipe, up through her side")
+    s.put("Y_Pipe2", stack(1.9, 1), (hx-2.3, hy-1.1, 4.34), .4, "a second pipe, from the bow end")
     s.put("Y_Furled", lambda: fit.furled(5.4, .20, 3), (12.4+.10*8.2*math.cos(.5)+.2*math.sin(.5), 1.6+.10*8.2*math.sin(.5)-.2*math.cos(.5), g(12.4, 1.6)+8.13), .5, "a seine rolled up on the yard")
     for i, (x, y, a) in enumerate(((9.9, -1.6, .4), (16.0, -2.4, 1.9), (13.4, -6.9, 3.0))):
         s.put("Y_NetHeap", lambda: fit.netheap(2.1, 1.5, .62, 4, .21, 9, r=.014), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
