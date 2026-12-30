@@ -45,6 +45,18 @@ class Fires(unittest.TestCase):
         q = fire.lights([f, dict(id='s', kind='smoke', at=[0, 0, 0]), f | dict(light=False)], 70.)
         self.assertEqual(len(q), 1); self.assertEqual(q[0]['at'][:2], [1., 2.]); self.assertGreater(q[0]['at'][2], 1.6)
 
+    def test_glass_tints_the_one_lantern_light(self):
+        lamp = dict(id='red', kind='lantern', fixture='Lamp', at=[70, 140, 210], light=True)
+        glass = lamp | dict(colour=[1., .5, .25])
+        self.assertEqual(self.bad([glass]), [])
+        red, = fire.lights([glass], 70., outside=True)
+        bare, = fire.lights([lamp], 70., outside=True)
+        self.assertEqual(red, bare | dict(colour=[1., .218, .047]))
+        self.assertGreater(bare['colour'][1], .8)
+        self.assertEqual(fire.lights([glass | dict(light=False)]), [])
+        for channels in ([0, 0, 0], [1, 0], [2, 0, 0], None):
+            self.assertIn("glass colour", self.bad([lamp | dict(colour=channels)])[0])
+
     def test_an_export_is_read_whole(self):
         with TemporaryDirectory() as d:
             d = Path(d)/'draft'; (d/'rooms/Inn').mkdir(parents=True)

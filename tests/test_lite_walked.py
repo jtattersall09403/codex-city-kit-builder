@@ -117,3 +117,24 @@ class TestWalked(unittest.TestCase):
         self.assertGreater(len(P),400);self.assertEqual(soft,[])
         self.assertLess(solid[:,:,0].max(),12.3)
 if __name__=='__main__':unittest.main()
+
+
+def test_room_reference_frames(tmp_path, monkeypatch):
+    """The same rotated landing in both export conventions."""
+    import json
+    mesh = tmp_path / 'Data' / 'Landing.nif'
+    mesh.parent.mkdir()
+    mesh.touch()
+    slab = level(0, 0, 2, 1, 0)
+    monkeypatch.setattr(walked, '_model', lambda _: (slab, slab, 0))
+    for name, units, direction, extra in [
+            ('legacy', walked.U, -1, {}),
+            ('local', 1, 1, {'ref_frame': 'metres-ccw'})]:
+        folder = tmp_path / 'rooms' / name
+        folder.mkdir(parents=True)
+        ref = dict(mesh='Landing', position=[3*units, 4*units, 2*units], yaw=direction*np.pi/2)
+        (folder/'room.json').write_text(json.dumps(dict(refs=[ref], **extra)))
+    for _, placed, *_ in walked.rooms(tmp_path):
+        points = placed[0]['drawn'].reshape(-1, 3)
+        np.testing.assert_allclose(points.min(0), [2, 4, 2])
+        np.testing.assert_allclose(points.max(0), [3, 6, 2])

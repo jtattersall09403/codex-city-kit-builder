@@ -473,7 +473,12 @@
    ],
    "by": "kits-131 lane",
    "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
+   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
+   "folders": [
+    "cities/show-imperial-workings",
+    "kits/imperial-workings"
+   ],
+   "branch": "kits/id-imperial-workings"
   },
   {
    "id": "wild-deep",
