@@ -480,21 +480,6 @@
    "why": "a dagger, a knife and raw glass set out in the order they were struck"
   },
   {
-   "id": "hot-glass",
-   "role": "goods",
-   "put": {
-    "on": "hearth"
-   },
-   "goods": "tools",
-   "owner": "the knapper",
-   "amount": "few",
-   "items": [
-    "Skyrim.esm:05CAE0",
-    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
-   ],
-   "why": "tongs and a lump of glass left to heat"
-  },
-  {
    "id": "meal",
    "role": "goods",
    "put": {

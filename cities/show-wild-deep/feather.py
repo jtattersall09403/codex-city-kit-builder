@@ -100,10 +100,14 @@ def feather_rock():
     for i, (x, z, r) in enumerate(HOLES):
         if r < .85:
             continue
-        y = float(front(x))+.045*z+.15
-        q = H.drop((x, y, z+.2), 3.)
-        if q is not None:
-            s.use("NestWide" if r > 1.15 else "NestSmall", (x, y-.95, q-.05), i*1.9, 1.12, what="a hackwing's nest")
+        y0, sill = float(front(x))+.045*z+.15, None
+        for o in np.arange(0., 1.8, .15):                              # out along the hole's floor to its lip, and no further
+            q = H.drop((x, y0-o, z+.2), 3.)
+            if q is None or sill is not None and q < sill[1]-.35:
+                break
+            sill = (y0-o, q)
+        if sill is not None:
+            s.use("NestWide" if r > 1.15 else "NestSmall", (x, sill[0]+.45, sill[1]-.12), i*1.9, 1., what="a hackwing's nest")
     m = mesh.Mesh()
     for i, (x, z, r) in enumerate(HOLES):                              # what was stolen hangs out of them
         if i % 2:
@@ -212,9 +216,10 @@ def feather_rock():
     return s
 
 
-def nest(r, seed, n, deep_=.34, f=9):
+def nest(r, seed="", n=0, deep_=.34, f=9):
+    """A hackwing's nest, r metres from its middle to its rim."""
     m = mesh.Mesh()
-    g.nest(m, (0, 0, 0), r, rand(seed), n, deep_, f)
+    g.made(m, "twigs", tall=r*.95, wide=1.05)
     return m
 
 

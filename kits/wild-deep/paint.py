@@ -10,7 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from stock import OWN, ROOT, TWO_K, ease
+from stock import MADE, OWN, ROOT, TWO_K, ease
 from sheets import cliff, fibre, field, leaf, metal, moss, wood
 from sheets.cliff import Face, scan
 from sheets.field import N, blur, develop, noise
@@ -367,17 +367,47 @@ def egg():
     return np.where(left, c, dead).astype("f4"), (.010*plate+.004*keel-.004*vein_-.010*np.where(X < .5, 0, crack_)).astype("f4"), np.where(X < .5, .55, .25).astype("f4"), 1., None, np.where(left, gl, 0).clip(0, 1).astype("f4")
 
 
-def dead():
-    """The limed dead: colour and normals baked from sculpts once (sculpt.py), the wet of the lime added to them here."""
+def made(name):
+    """A sheet baked from sculpts once (sculpt.py): their colour and normals, with the wet and the wear of the place added here."""
     from PIL import Image
-    d, n = (np.asarray(Image.open(HERE/"made"/f"dead_{k}.jpg").convert("RGB"), "f4") for k in "dn")
+    d, n = (np.asarray(Image.open(HERE/"made"/f"{MADE[name]}_{k}.jpg").convert("RGB"), "f4") for k in "dn")
     g = d.mean(-1)/255
     wet = np.clip(.18+.55*ease(g, .45, .85)+.12*noise(471, 4, 60, 1.2), .05, .9)
-    grey = d.mean(-1, keepdims=True)                                   # the lime of the gallery, whatever the sculpt was painted
-    d = (.45*d+.55*grey*np.array([1.10, .98, .80]))*1.05
+    if name == "WilDead":
+        grey = d.mean(-1, keepdims=True)                               # the lime of the gallery, whatever the sculpt was painted
+        d = (.45*d+.55*grey*np.array([1.10, .98, .80]))*1.05
+    if name in ("WilKiln", "WilRoots"):
+        wet = wet*.6
     OUT.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(d.clip(0, 255).astype("u1")).save(OUT/"WilDead.png", compress_level=1)
-    Image.fromarray(np.dstack([n, np.resize(wet, n.shape[:2])*255]).clip(0, 255).astype("u1")).save(OUT/"WilDead_n.png", compress_level=1)
+    Image.fromarray(d.clip(0, 255).astype("u1")).save(OUT/f"{name}.png", compress_level=1)
+    Image.fromarray(np.dstack([n, np.resize(wet, n.shape[:2])*255]).clip(0, 255).astype("u1")).save(OUT/f"{name}_n.png", compress_level=1)
+
+
+def ink():
+    """The lines of `chart` alone, cut out, to lie on a pearl that is already there."""
+    c, h, sh, m = chart()[:4]
+    a = 1-ease(c.mean(-1), .18, .42)
+    return np.broadcast_to(_srgb(34, 28, 30), c.shape).astype("f4"), h*0, np.full((N, N), .2, "f4"), 1., np.clip(a*1.5, 0, 1).astype("f4")
+
+
+def leaves():
+    """leaf.leaf with every hanging picture torn at its top and sides: a creeper has no straight edge."""
+    r = list(leaf.leaf(LEAVES))
+    a = r[4].copy()
+    n, z = a.shape[0], N//a.shape[0]
+    n1, n2 = noise(511, 6, 40, 1.2)[::z, ::z], noise(512, 40, 260, .8)[::z, ::z]
+    for k, (u0, v0, u1, v1) in leaf.cells(LEAVES).items():
+        if k in ("fern", "broad"):
+            continue
+        b = np.s_[int(v0*n):int(v1*n), int(u0*n):int(u1*n)]
+        v, u = np.mgrid[0:1:a[b].shape[0]*1j, 0:1:a[b].shape[1]*1j]
+        side = np.minimum(u, 1-u)
+        keep = np.minimum(ease(v, .0, .26), ease(side, .0, .17))+.42*n1[b]+.22*n2[b]
+        if k in ("mat", "mat2"):
+            keep = np.minimum(keep, ease(1-v, .0, .26)+.42*n1[b]+.22*n2[b])
+        a[b] = a[b]*(keep > .42)
+    r[4] = a
+    return tuple(r)
 
 
 def fired():
@@ -567,18 +597,18 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, dead)))
+                       lambda: cliff.cover(321), leaves, lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, *(None,)*4, ink)))
 
 
 def mark(name):
-    made = b"".join(f.read_bytes() for f in sorted((HERE/"made").glob("dead_*.jpg"))) if name == "WilDead" else b""
-    return hashlib.sha256(inspect.getsource(PAINT[name]).encode()+made).hexdigest()
+    pics = b"".join(f.read_bytes() for f in sorted((HERE/"made").glob(f"{MADE[name]}_*.jpg"))) if name in MADE else b""
+    return hashlib.sha256(inspect.getsource(PAINT[name] or made).encode()+pics).hexdigest()
 
 
 def one(name):
     from PIL import Image
-    if name == "WilDead":
-        PAINT[name]()
+    if name in MADE:
+        made(name)
         (OUT/f"{name}.key").write_text(mark(name))
         return name
     r = [*PAINT[name](), None, None][:6]

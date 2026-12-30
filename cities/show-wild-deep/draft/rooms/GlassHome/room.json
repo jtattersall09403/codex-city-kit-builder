@@ -95,13 +95,13 @@
  ],
  "bounds": {
   "lo": [
-   -3.47,
-   -3.68,
+   -4.52,
+   -3.69,
    -1.0
   ],
   "hi": [
    3.4,
-   3.43,
+   5.1,
    6.8
   ]
  },
@@ -203,22 +203,6 @@
     0.8200000000000001,
     0.24,
     0.36
-   ],
-   "built": true
-  },
-  {
-   "id": "hearth",
-   "role": "top",
-   "position": [
-    -2.25,
-    -0.75,
-    0.46,
-    -1.8708
-   ],
-   "extent": [
-    1.5,
-    0.3,
-    0.3
    ],
    "built": true
   },
@@ -455,11 +439,11 @@
    "id": "knap-fire",
    "kind": "coals",
    "at": [
-    -2.22,
-    -0.75,
-    0.42
+    -2.05,
+    -0.8,
+    0.46
    ],
-   "width": 0.6,
+   "width": 0.5,
    "light": true,
    "light_at": [
     -1.55,
@@ -731,11 +715,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.25,
+    -2.2,
     -0.75,
     0.0
    ],
-   "yaw": -1.8708,
+   "yaw": 1.2708,
    "scale": 1.0,
    "section": "show-wild-deep/GlassHome"
   },
@@ -755,8 +739,8 @@
   }
  ],
  "cost": {
-  "triangles": 13048,
-  "draws": 18,
+  "triangles": 15989,
+  "draws": 14,
   "placed": 7,
   "models": 7,
   "solids": 22

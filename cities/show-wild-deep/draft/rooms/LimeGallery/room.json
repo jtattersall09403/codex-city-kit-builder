@@ -89,13 +89,13 @@
  "bounds": {
   "lo": [
    -0.05,
-   -40.53,
+   -40.29,
    1.38
   ],
   "hi": [
    19.36,
    -21.8,
-   10.68
+   10.73
   ]
  },
  "zones": [
@@ -103,15 +103,15 @@
    "zone": "A",
    "lo": [
     -0.05,
-    -40.53,
+    -40.29,
     1.38
    ],
    "hi": [
     19.36,
     -21.8,
-    10.68
+    10.73
    ],
-   "floor": 363.6,
+   "floor": 358.9,
    "headroom": 3.0
   }
  ],
@@ -342,6 +342,202 @@
   },
   {
    "id": "show-wild-deep/LimeGallery/2",
+   "mesh": "ARGWilLimeColumn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.9,
+    -30.4,
+    2.8878
+   ],
+   "yaw": 0.0,
+   "scale": 0.8091050194322781,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/3",
+   "mesh": "ARGWilLimeColumn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    15.4,
+    -31.2,
+    2.9463
+   ],
+   "yaw": 1.9,
+   "scale": 0.757311309442846,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/4",
+   "mesh": "ARGWilLimeColumn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    14.6,
+    -36.4,
+    2.6355
+   ],
+   "yaw": 3.8,
+   "scale": 0.8812489621010388,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/5",
+   "mesh": "ARGWilLimeColumn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.0,
+    -38.0,
+    2.9718
+   ],
+   "yaw": 5.7,
+   "scale": 0.5971987363008584,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/6",
+   "mesh": "ARGWilLimeColumn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.4,
+    -34.2,
+    2.9559
+   ],
+   "yaw": 7.6,
+   "scale": 0.804252658261101,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/7",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.0,
+    -36.6,
+    6.4014
+   ],
+   "yaw": 0.0,
+   "scale": 1.3,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/8",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.8,
+    -37.2,
+    6.9813
+   ],
+   "yaw": 2.3,
+   "scale": 1.1,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/9",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.4,
+    -31.6,
+    8.6111
+   ],
+   "yaw": 4.6,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/10",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.6,
+    -31.4,
+    7.418
+   ],
+   "yaw": 6.9,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/11",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.2,
+    -28.6,
+    7.6756
+   ],
+   "yaw": 9.2,
+   "scale": 0.8,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/12",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.6,
+    -34.2,
+    8.175
+   ],
+   "yaw": 11.5,
+   "scale": 0.9,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/13",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    8.6,
+    -33.0,
+    9.1253
+   ],
+   "yaw": 13.8,
+   "scale": 0.8,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/14",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    7.4,
+    -27.6,
+    6.132
+   ],
+   "yaw": 18.4,
+   "scale": 0.7,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/15",
+   "mesh": "ARGWilLimeCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.8,
+    -27.8,
+    6.8856
+   ],
+   "yaw": 20.7,
+   "scale": 0.75,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/16",
    "mesh": "ARGWilLimeDrops",
    "type": "STAT",
    "slot": null,
@@ -355,7 +551,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/3",
+   "id": "show-wild-deep/LimeGallery/17",
    "mesh": "ARGWilLimePebbles",
    "type": "STAT",
    "slot": null,
@@ -369,7 +565,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/4",
+   "id": "show-wild-deep/LimeGallery/18",
    "mesh": "ARGWilLimedDead",
    "type": "STAT",
    "slot": null,
@@ -383,7 +579,7 @@
    "section": "show-wild-deep/LimeGallery"
   },
   {
-   "id": "show-wild-deep/LimeGallery/5",
+   "id": "show-wild-deep/LimeGallery/19",
    "mesh": "ARGWilLimeSprouts",
    "type": "STAT",
    "slot": null,
@@ -398,10 +594,10 @@
   }
  ],
  "cost": {
-  "triangles": 72791,
-  "draws": 8,
-  "placed": 6,
-  "models": 6,
-  "solids": 707
+  "triangles": 125676,
+  "draws": 22,
+  "placed": 20,
+  "models": 8,
+  "solids": 620
  }
 }

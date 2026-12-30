@@ -270,6 +270,13 @@ class Hollow:
         m = V[T].mean(1)
         for c, d, w, z in self.ports: q = m+self.o-c; ok &= ~((q[:, 0]*d[0]+q[:, 1]*d[1] > 0) & (q[:, 0]*d[0]+q[:, 1]*d[1] < 2.2) & (np.abs(q[:, 0]*d[1]-q[:, 1]*d[0]) < w/2+.45) & (q[:, 2] > -.6) & (q[:, 2] < z+.35))
         if keep is not None: ok &= keep(m+self.o)
+        if self.ports:                                                   # what is left hanging past an open end, cut off from the rest, goes too
+            from scipy.sparse import coo_matrix
+            from scipy.sparse.csgraph import connected_components
+            k = np.flatnonzero(ok); t = T[k]; own = np.unique(connected_components(coo_matrix((np.ones(2*len(t)), (np.r_[t[:, 0], t[:, 0]], np.r_[t[:, 1], t[:, 2]])), (len(V),)*2), directed=False)[1][t[:, 0]], return_inverse=True)[1].ravel(); far = np.zeros(own.max()+1, bool)
+            for c, d, w, z in self.ports:
+                q = m[k]+self.o-c; past = q[:, 0]*d[0]+q[:, 1]*d[1]; low = np.full(len(far), np.inf); np.minimum.at(low, own, past); wide = np.zeros(len(far)); np.maximum.at(wide, own, np.maximum(np.abs(q[:, 0]*d[1]-q[:, 1]*d[0])-w/2, past-2.)); far |= (low > 1.) & (wide < 6.)
+            ok[k[far[own]]] = False
         V, T = fs.simplify(V.astype('f4'), T[ok].astype('i4'), target_count=int(tris), agg=agg); V = V.astype(float); n_ = np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]); g = np.linalg.norm(n_, axis=1) > 1e-6; T, n_ = T[g], n_[g]
         N = np.zeros_like(V); np.add.at(N, T.ravel(), np.repeat(n_, 3, 0)); N = unit(N); deep = np.zeros(len(V))
         for d in (.25, .6, 1.2): deep += np.clip(1+at(F, V+N*d)/d, 0, 1)/3

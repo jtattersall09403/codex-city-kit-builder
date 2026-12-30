@@ -44,7 +44,6 @@ def GlassHome(s):
     s.thing("seat", "stool", "seat", dict(at="bench", side="front"), "she sits to it all day", user=k)
     s.thing("board-a", "stool", "seat", dict(at="board", side="front"), "a place at the table", user="the knapper's mate")
     s.goods("blades", dict(on="bench"), "for sale", ids("dagger", "knife", "obsidian", "glass ingot", "chisel", "leather strips"), "a dagger, a knife and raw glass set out in the order they were struck", owner=k)
-    s.goods("hot-glass", dict(on="hearth"), "tools", ids("tongs", "obsidian"), "tongs and a lump of glass left to heat", "few", k)
     s.goods("meal", dict(on="board"), "kitchen", ids("bowl", "bread", "cup", "snail meat", "bog brew"), "bread, snails and a cup", owner=k)
     s.goods("small", dict(on="up-crate"), "household", ids("lantern", "turtle doll", "book"), "a lantern and a child's turtle", "few", k)
     s.free("a-n", "zone:A", "the ladder and the way to it", "n")
@@ -135,7 +134,7 @@ def ClamHouse(s):
     s.goods("plank-cups", dict(on="plank-3"), "kitchen", ids("shell bowl", "shell cup", "bottle", "gourd"), "bowls and cups of shell", owner=k)
     s.goods("ledge-top", dict(on="ledge"), "household", ids("turtle doll", "small turtle shell", "bone flute", "candle", "shell dish"), "what her mother left: a flute, a turtle and a candle to them", owner=k)
     s.goods("meal", dict(on="board"), "kitchen", ids("shell bowl", "clam meat", "shell cup", "snapper cooked", "brandy"), "clams, a fish and a mouthful of brandy", owner=k)
-    put(s, 0., ("spool", "small crate", "store", 1.9, -2.15, 1.4, .6, .5, "wax and stoppers"), ("mat-2", "hanging basket", "store", 99, 99, 0., .6, .6, "") if False else ("tub", "small firewood stack", "store", -1.3, 1.85, 1.6, .9, .6, "driftwood, dry"), ("lid", "deep basket", "store", -.1, -1.9, .4, .6, .6, "shells still to be scratched"))
+    put(s, 0., ("spool", "small crate", "store", 1.05, -.62, 1.4, .6, .5, "wax and stoppers"), ("mat-2", "hanging basket", "store", 99, 99, 0., .6, .6, "") if False else ("tub", "small firewood stack", "store", -1.3, 1.85, 1.6, .9, .6, "driftwood, dry"), ("lid", "deep basket", "store", -.1, -1.9, .4, .6, .6, "shells still to be scratched"))
     for z, w, y in (("A", "n", "it is open to the rock behind"), ("A", "s", "the door and the panes"), ("A", "e", "the great chart shell"), ("A", "w", "the hearth"), ("B", "n", "the ledge cut in the rock"), ("B", "e", "bare rock over the bed"), ("B", "s", "open to the front"), ("B", "w", "her kin's shells hang before it")):
         s.free(f"{z}-{w}", "zone:"+z, y, w)
     s.gives = [dict(kind="trader", what="a tome of Waterbreathing, potions and scrolls for swimmers", at=["desk"]), dict(kind="treasure", what="the chest in the rock", at=["chest"])]

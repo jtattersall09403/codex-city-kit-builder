@@ -30,6 +30,10 @@ ROWS = [
          pick=[("JungleMouth", "the cleft"), ("JungleMouth", "the river bank"), ("UnderJungle", "from the landing"), ("UnderJungle", "from the bridge"), ("UnderJungle", "from the bank"), ("LimeGallery", "among the limed dead"), ("StormPool", "at the water"), ("UnderJungle", "the beast's den")]),
 ]
 NEW = dict(
+    WilKiln=("a forge of slag and clay, salt pans over coals, a chimney of shore stones, a fall of burnt rock, baked from sculpts", "boxes and lathes with rock laid on them: they read as boxes"),
+    WilRoots=("roots braided and spread, a nest of sticks, river stones under moss, a trunk of black glass, baked from sculpts", "tubes and hulls with bark and rock laid on them: they read as pipes and wedges"),
+    WilDrips=("a dripstone column, a cluster of dripstone, a storm beast's nest, half a clam in its cradle, baked from sculpts", "carved pillars and drawn cones: smooth, with no skirts of drips"),
+    WilInk=("a pilot's chart cut out of its ground", "WilChart: its own pearl lay flat over a pearl with ribs"),
     WilDead=("four travellers under lime, their folds baked from sculpts", "WilCrust over a drawn figure: it read as a doll, with no folds or face"),
     WilEgg=("a storm beast's egg from pole to pole, alive and dead", "a row of WilGrow stretched seven times over an egg's height and read as pleats"),
     WilCrust=("lime laid smooth over whatever stood in its way: floors, rims, the dead", "WilFlow's folds run in stripes over a figure and hide its shape"),

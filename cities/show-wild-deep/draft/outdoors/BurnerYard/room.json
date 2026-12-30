@@ -78,14 +78,14 @@
    "leaves": 0,
    "partner": "glass/in",
    "position": [
-    -15.058,
-    -4.892,
+    -14.635,
+    -5.046,
     0.091,
     1.0208
    ],
    "arrival": [
-    -13.743,
-    -5.372,
+    -13.273,
+    -5.543,
     0.0,
     -2.1208
    ],
@@ -535,32 +535,6 @@
    "light": false,
    "why": "the first of them lights the pit",
    "own_logs": true,
-   "fixture": "built in"
-  },
-  {
-   "id": "ledge-1",
-   "kind": "brazier",
-   "at": [
-    -19.4,
-    17.58,
-    4.9
-   ],
-   "width": 0.7,
-   "light": false,
-   "why": "the pit's fires light it",
-   "fixture": "built in"
-  },
-  {
-   "id": "ledge-2",
-   "kind": "brazier",
-   "at": [
-    -13.6,
-    15.875,
-    2.8
-   ],
-   "width": 0.7,
-   "light": false,
-   "why": "the pit's fires light it",
    "fixture": "built in"
   },
   {

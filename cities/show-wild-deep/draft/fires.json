@@ -211,34 +211,6 @@
   "shadow": false
  },
  {
-  "id": "BurnerYard/ledge-1",
-  "kind": "brazier",
-  "at": [
-   -1358.0,
-   1230.6,
-   343.0
-  ],
-  "width": 0.7,
-  "light": false,
-  "why": "the pit's fires light it",
-  "fixture": "built in",
-  "shadow": false
- },
- {
-  "id": "BurnerYard/ledge-2",
-  "kind": "brazier",
-  "at": [
-   -952.0,
-   1111.2,
-   196.0
-  ],
-  "width": 0.7,
-  "light": false,
-  "why": "the pit's fires light it",
-  "fixture": "built in",
-  "shadow": false
- },
- {
   "id": "BurnerYard/post-1",
   "kind": "lantern",
   "at": [

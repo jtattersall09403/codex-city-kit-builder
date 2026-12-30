@@ -51,3 +51,10 @@ def test_a_tunnel_under_open_ground_has_a_floor_of_its_own():
     tops = [h[:, 2].max() for h in solids if 0. < h[:, 0].mean() < 3. and abs(h[:, 1].mean()) < 1.]
     assert any(-4.4 < z < -3.5 for z in tops), 'the tunnel is a hole'
     assert any(-1. < z < -.1 for z in tops), 'the ground over it is a hole'
+
+
+def test_nothing_hangs_past_an_open_end():
+    H = hollow.Hollow((-6, -5, -3), (10, 5, 6), hollow.Rock(seed=5), h=.25)
+    H.port((0, 0, 0), (-1, 0), 'walk').port((4, 0, 0), (1, 0), 'walk').way([(0, 0, 0), (2, 0, 0), (4, 0, 0)], 'walk')
+    V = H.cut(900)
+    assert V.V[V.T].mean(1)[:, 0].min() > -.8 and V.V[V.T].mean(1)[:, 0].max() < 4.8

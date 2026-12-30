@@ -13,11 +13,11 @@ MADE = Path(__file__).resolve().parent/"made"
 SIZE = 2048
 
 
-def skin(V, F, height, n=190):
+def skin(V, F, n=230):
     """The outside of a sculpt as one closed surface: a sculpt is full of shells that nobody sees, and they would take half the triangles and half the sheet."""
     from scipy import ndimage as nd
     from skimage.measure import marching_cubes
-    h, pad = height/n, 6
+    h, pad = float(np.ptp(V, axis=0).max())/n, 6
     lo = V.min(0)-pad*h
     G = np.zeros(np.ceil((V.max(0)-lo)/h).astype(int)+pad, bool)
     for a in np.linspace(0, 1, 5):
@@ -78,7 +78,7 @@ def bake(src, wants):
                 b.inputs["Metallic"].default_value = 0.
         F = np.empty(len(hi.data.polygons)*3, "i4")
         hi.data.polygons.foreach_get("vertices", F)
-        A_, F_ = skin(V, F.reshape(-1, 3), height)
+        A_, F_ = skin(V, F.reshape(-1, 3))
         me = bpy.data.meshes.new(f"lo{i}")
         me.from_pydata(A_.tolist(), [], F_.tolist())
         lo = bpy.data.objects.new(f"lo{i}", me)

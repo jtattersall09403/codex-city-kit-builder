@@ -466,8 +466,8 @@
    "id": "spool-at",
    "role": "store",
    "position": [
-    1.9,
-    -2.15,
+    1.05,
+    -0.62,
     0.0,
     1.4
    ],
@@ -519,14 +519,14 @@
    "id": "hearth",
    "kind": "cook",
    "at": [
-    -2.35,
+    -2.42,
     -0.95,
-    0.32
+    0.3
    ],
-   "width": 0.6,
+   "width": 0.5,
    "light": true,
    "light_at": [
-    -1.7,
+    -1.6,
     -0.95,
     1.0
    ],
@@ -687,11 +687,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -2.35,
+    -2.62,
     -0.95,
     0.0
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "show-wild-deep/ClamHouse"
   },
@@ -711,8 +711,8 @@
   }
  ],
  "cost": {
-  "triangles": 23834,
-  "draws": 22,
+  "triangles": 28937,
+  "draws": 19,
   "placed": 7,
   "models": 7,
   "solids": 190

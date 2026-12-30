@@ -466,6 +466,118 @@
   },
   {
    "id": "show-wild-deep/StormPool/5",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    -4.4,
+    -0.74
+   ],
+   "yaw": 0.4,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/6",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -7.2,
+    -1.0,
+    -0.709
+   ],
+   "yaw": 2.6,
+   "scale": 0.95,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/7",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -10.8,
+    -4.4,
+    0.2539
+   ],
+   "yaw": 4.8,
+   "scale": 0.9,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/8",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.4,
+    1.4,
+    -0.74
+   ],
+   "yaw": 7.0,
+   "scale": 0.8,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/9",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -8.2,
+    5.0,
+    -0.6451
+   ],
+   "yaw": 9.2,
+   "scale": 0.85,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/10",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.4,
+    -7.4,
+    -0.74
+   ],
+   "yaw": 11.4,
+   "scale": 0.9,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/11",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -12.0,
+    4.4,
+    -0.6008
+   ],
+   "yaw": 13.6,
+   "scale": 0.95,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/12",
+   "mesh": "ARGWilStormNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.8,
+    -8.2,
+    -0.74
+   ],
+   "yaw": 15.8,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/13",
    "mesh": "ARGWilStormEggs",
    "type": "STAT",
    "slot": null,
@@ -479,21 +591,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/6",
-   "mesh": "ARGWilDarkEggs",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/StormPool"
-  },
-  {
-   "id": "show-wild-deep/StormPool/7",
+   "id": "show-wild-deep/StormPool/14",
    "mesh": "ARGWilStormDrops",
    "type": "STAT",
    "slot": null,
@@ -507,7 +605,105 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/8",
+   "id": "show-wild-deep/StormPool/15",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -9.0,
+    6.0,
+    7.1738
+   ],
+   "yaw": 0.0,
+   "scale": 1.5,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/16",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.0,
+    -6.0,
+    7.903
+   ],
+   "yaw": 2.3,
+   "scale": 1.4,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/17",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.0,
+    4.0,
+    7.6211
+   ],
+   "yaw": 4.6,
+   "scale": 1.3,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/18",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.4,
+    5.4,
+    8.2218
+   ],
+   "yaw": 6.9,
+   "scale": 1.2,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/19",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -12.4,
+    -4.0,
+    3.8398
+   ],
+   "yaw": 9.2,
+   "scale": 1.3,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/20",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6,
+    -1.0,
+    9.3939
+   ],
+   "yaw": 11.5,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/21",
+   "mesh": "ARGWilStormCluster",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.0,
+    -4.6,
+    7.9872
+   ],
+   "yaw": 13.8,
+   "scale": 1.1,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/22",
    "mesh": "ARGWilStormRoots",
    "type": "STAT",
    "slot": null,
@@ -521,7 +717,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/9",
+   "id": "show-wild-deep/StormPool/23",
    "mesh": "ARGWilShedHide",
    "type": "STAT",
    "slot": null,
@@ -535,7 +731,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/10",
+   "id": "show-wild-deep/StormPool/24",
    "mesh": "ARGWilShedScales",
    "type": "STAT",
    "slot": null,
@@ -549,7 +745,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/11",
+   "id": "show-wild-deep/StormPool/25",
    "mesh": "ARGWilDarkNorth",
    "type": "DOOR",
    "slot": null,
@@ -563,7 +759,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/12",
+   "id": "show-wild-deep/StormPool/26",
    "mesh": "ARGWilDarkEast",
    "type": "DOOR",
    "slot": null,
@@ -577,7 +773,7 @@
    "section": "show-wild-deep/StormPool"
   },
   {
-   "id": "show-wild-deep/StormPool/13",
+   "id": "show-wild-deep/StormPool/27",
    "mesh": "ARGWilSkyCrack",
    "type": "STAT",
    "slot": null,
@@ -592,10 +788,10 @@
   }
  ],
  "cost": {
-  "triangles": 62218,
-  "draws": 26,
-  "placed": 14,
-  "models": 14,
-  "solids": 1634
+  "triangles": 129359,
+  "draws": 34,
+  "placed": 28,
+  "models": 15,
+  "solids": 1642
  }
 }

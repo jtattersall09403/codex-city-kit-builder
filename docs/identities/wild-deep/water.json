@@ -318,36 +318,18 @@
   "kind": "channel",
   "top": [
    0.0,
-   7.3,
+   13.4,
    17.15
   ],
   "foot": [
    0.0,
-   7.3,
+   1.2,
    17.15
   ],
   "wide": 3.0,
-  "deep": 1.0,
-  "colour": "the stream over the cliff",
-  "outline": [
-   [
-    -1.5,
-    1.2
-   ],
-   [
-    1.5,
-    1.2
-   ],
-   [
-    1.5,
-    13.4
-   ],
-   [
-    -1.5,
-    13.4
-   ]
-  ],
-  "why": "the stream over the cliff"
+  "deep": 0.4,
+  "colour": "clear, white where it breaks",
+  "why": "the stream over the cliff, in the notch it has cut"
  },
  {
   "scene": "stacks-by-the-fall",

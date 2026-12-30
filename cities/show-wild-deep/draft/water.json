@@ -46,27 +46,20 @@
  },
  {
   "id": "FallStacks/stream",
-  "what": "the stream over the cliff",
-  "level": 1200.5,
-  "outline": [
-   [
-    22295.0,
-    84.0
-   ],
-   [
-    22505.0,
-    84.0
-   ],
-   [
-    22505.0,
-    938.0
-   ],
-   [
-    22295.0,
-    938.0
-   ]
+  "what": "the stream over the cliff, in the notch it has cut",
+  "fall": true,
+  "top": [
+   22400.0,
+   938.0,
+   1200.5
   ],
-  "kind": "pool"
+  "foot": [
+   22400.0,
+   84.0,
+   1200.5
+  ],
+  "wide": 3.0,
+  "turn": -0.0
  },
  {
   "id": "FallStacks/fall",

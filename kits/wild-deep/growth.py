@@ -110,9 +110,21 @@ def fissure(M, V, at, heading, length, R, wide=.5, forks=4, wander=.75, fall=.0)
     S = unit(np.cross(N, T))
     k = np.linspace(0, 1, n)
     w = wide*(np.minimum(1, 5*k+.25)*np.minimum(1, 2.2*(1-k)+.04))*np.array([R.uniform(.75, 1.2) for _ in range(n)])
-    G = np.stack([onto(V, P+S*w[:, None]*q, N, .022+.012*abs(q)*0) for q in (-.5, 0., .5)], 1)
+    Q = (-.5, -.25, 0., .25, .5)
+    G = np.stack([onto(V, P+S*w[:, None]*q, N, .010) for q in Q], 1)
+    off = np.linalg.norm(G-np.stack([P+S*w[:, None]*q for q in Q], 1), axis=-1).max(1)
+    turn = np.r_[1., (N[1:]*N[:-1]).sum(1)]
+    good = (off < .22) & (turn > .70) & (np.r_[0, np.abs(np.diff(((G-P[:, None])*N[:, None]).sum(-1), axis=0)).max(1)] < .16)       # where the rock turns or steps, the crack breaks off and begins again
     s, u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))], R.random()
-    M.grid(CRACK, G, np.array([[(u+s[i]/2., .5+q) for q in (-.48, 0., .48)] for i in range(n)]), 1., True, flip=np.cross(G[1, 0]-G[0, 0], G[0, 2]-G[0, 0])@N[0] < 0)
+    i = 0
+    while i < n:
+        j = i+1
+        while j < n and good[j]:
+            j += 1
+        if j-i >= 3:
+            g_ = G[i:j]
+            M.grid(CRACK, g_, np.array([[(u+s[q]/2., .5+e*.96) for e in Q] for q in range(i, j)]), 1., True, flip=np.cross(g_[1, 0]-g_[0, 0], g_[0, 4]-g_[0, 0])@N[i] < 0)
+        i = j
     return P
 
 
@@ -489,7 +501,8 @@ def stones(M, spots, R, mat=JUNGLE, col=.85, sink=.16):
     from scipy.spatial import ConvexHull
     g = np.random.default_rng(R.randrange(99999))
     for x, y, z, s in spots:
-        P = unit(g.normal(0, 1, (10, 3)))*g.uniform(.75, 1.05, (10, 1))*s*.5*np.array([1.15, .9, .66])
+        k_ = 22 if s > .3 else 11                                       # a big one is worn, a small one sharp
+        P = unit(g.normal(0, 1, (k_, 3)))*g.uniform(.84 if s > .3 else .75, 1.02, (k_, 1))*s*.5*np.array([1.15, .9, .66])
         C = ConvexHull(P)
         a = g.uniform(0, 6.28)
         c_, s_ = math.cos(a), math.sin(a)
@@ -566,20 +579,32 @@ def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=9, wide=.55):
 
 
 # ---------------------------------------------------------------- bodies, nests, skins
-POSED = dict(stands="stands", shields="stands", kneels="kneels", slumps="sits", robed="robed")
+MADE = dict(shields=("dead", "stands"), kneels=("dead", "kneels"), slumps=("dead", "sits"), robed=("dead", "robed"), **{k: ("kiln", k) for k in ("forge", "pans", "chimney", "rubble")}, **{k: ("roots", k) for k in ("roots", "twigs", "mossy", "bole")}, **{k: ("drips", k) for k in ("column", "drips", "eggs", "clam")})
+
+
+def made(M, name, at=(0, 0, 0), yaw=0., tall=None, wide=1., col=1., solid=True, low=1.):
+    """A sculpt of made/ (sculpt.py), facing -y before yaw, its foot at `at`. tall: its height in metres, or as it was made; wide: how much broader than it was made for its height. low: how dark its foot is."""
+    from sculpt import figure
+    import stock
+    sheet, k = MADE[name]
+    P, N, U = figure(sheet, k)
+    z = tall/P[..., 2].max() if tall else 1.
+    S = np.array([z*wide, z*wide, z])
+    a, b = math.cos(yaw), math.sin(yaw)
+    T = np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])
+    c = (low+(1-low)*np.clip(P[..., 2:]/P[..., 2].max()*2.4, 0, 1))*np.asarray(col, float)*np.ones(3)
+    Q = P*S
+    M.tris({v: q for q, v in stock.MADE.items()}[sheet], Q@T+np.asarray(at, float), U, np.clip(c, 0, 1), unit(N/S)@T)
+    if solid:
+        r = np.percentile(np.abs(Q[..., :2]), 82, axis=(0, 1))
+        M.hull([np.array([x*r[0], y*r[1], q])@T+np.asarray(at, float) for x in (-1, 1) for y in (-1, 1) for q in (0, Q[..., 2].max()*.96)])
+    return Q
 
 
 def dead(M, at, yaw, R, pose="stands", scale=1., col=(1., .97, .9)):
-    """A traveller the lime has covered, from the sculpts of made/dead (sculpt.py). pose: shields (an arm before the eyes), kneels, slumps (sits), robed (long since covered)."""
+    """A traveller the lime has covered. pose: shields (an arm before the eyes), kneels, slumps (sits), robed (long since covered)."""
     from sculpt import figure
-    from stock import DEAD
-    P, N, U = figure("dead", POSED[pose])
-    a, b = math.cos(yaw), math.sin(yaw)
-    T = np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])
-    low = np.clip(.62+.38*P[..., 2:]/.8, 0, 1)                         # darker where the wet stands
-    M.tris(DEAD, P@T*scale+np.asarray(at, float), U, np.clip(low*np.asarray(col), 0, 1), N@T)
-    r, h = np.percentile(np.abs(P[..., :2]), 80), P[..., 2].max()
-    M.hull([(at[0]+x*r*scale, at[1]+y*r*scale, at[2]+z) for x in (-1, 1) for y in (-1, 1) for z in (0, h*scale)])
+    made(M, pose, at, yaw, figure(*MADE[pose])[0][..., 2].max()*scale, col=col, low=.62)
 
 
 def nest(M, at, r, R, sticks=110, deep=.34, feathers=9):

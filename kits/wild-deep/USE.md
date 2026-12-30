@@ -17,16 +17,24 @@ Caves, caverns, sinkholes, cliffs and burrows of every country, and the building
 
 `deep.py` has five countries: `JUNGLE`, `LIME`, `SEA`, `BURNT`, `CLAY`. Each says how its rock breaks, its sheets and its colours. `replace(C, tint=...)` makes a sixth without a new sheet.
 
-**The snap rule.** An end said with `H.port(at, out, size)` is cut to a ring of points that every end of that size shares. So `deep.run(C, 4 or 8, size, turn=0, 45 or 90, rise=0 or 2)`, `deep.fork`, `deep.end` and `deep.chamber(C, long, wide, high, ways=[...])` join one another, and join a cave that was carved whole. `dark` in `cities/show-wild-deep/jungle.py` closes an end with a door.
+**The snap rule.** An end said with `H.port(at, out, size)` is cut to a ring of points that every end of that size shares. So `deep.run(C, 4 or 8, size, turn=0, 45 or 90, rise=0 or 2)`, `deep.fork`, `deep.end` and `deep.chamber(C, long, wide, high, ways=[...])` join one another, and join a cave that was carved whole. `dark` in `cities/show-wild-deep/jungle.py` closes an end with a door. All of them joined, in three countries of rock: `cities/show-wild-deep/progress/pieces.jpg`, drawn by `pieces.py` beside it.
+
+**What a body meets.** The carver writes the solids too, and a floor that runs under another floor has its own. A room (`cell=None`) has them no higher than its drawn floor, so furniture stands on it.
 
 ## What grows and lies in it: `growth.py`
 
-`rootfall`, `crawl`, `creeper`, `caps` (glowing, .3 to 1.9 m), `shelves`, `sprouts`, `icicles`, `drapery`, `dead` (a person under lime: four poses, any thickness), `crystals` and `crust` (any colour), `egg` (lit or dark), `nest`, `castskin`, `talus`, `stones`. Each asks the rock where it is, so nothing hangs in the air. Rock furred with light and fire in the cracks are sheets, laid by `pick=` when the cut is made into models.
+`rootfall` (roots that braid and flare at their foot), `figtree` (an old fig over a hole), `crawl`, `log`, `creeper`, `mosslocks`, `tufts` and `grass`, `caps` (glowing, .3 to 1.9 m), `shelves`, `sprouts`, `icicles`, `straws`, `drapery`, `crystals` and `crust` (any colour), `egg` (lit or dark), `arc`, `scales`, `nest`, `plumes`, `castskin`, `talus`, `stones`. Each asks the rock where it is, so nothing hangs in the air. Fire in rock is `fissure`, a ribbon that runs over the drawn wall and forks; a thin place in black glass is `thinplace`. Rock furred with light is a sheet, laid by `pick=` when the rock is cut (`cities/show-wild-deep/jungle.py`, the burrow).
+
+`dead(pose)` is a traveller under lime: `shields`, `kneels`, `slumps`, `robed`. They are sculpts brought to about 3,000 triangles by `sculpt.py`; a figure of your own is made the same way: its picture alone on a plain ground from your study, an image-to-model maker, `python kits/wild-deep/sculpt.py bake DIR name=height`.
+
+## Water
+
+The kit makes what holds the water and none of the water. Each pool, run and fall is said once in its space (`s.water`, `s.falls`), and `mkscenes.py` writes them to `docs/identities/wild-deep/water.json`.
 
 ## The peoples: `peoples.py`
 
-- **Mine-Burners**: `headframe`, `gallery` (any length; posts under it; open bays), `trunk` (black glass, 5 to 12 m), `kiln`, `portal`, `rail`, `ore_cart`, `slagheap`, `hidedrop`.
-- **Spray-Folk**: `clam` (4, 6 or 8 m), `hull` (stern or bow), `plankwalk`, `prop`, `earshells`, `chartshell`, `capstan`, `anchor`.
+- **Mine-Burners**: `headframe`, `gallery` (any length; posts under it; open bays), `trunk` (black glass, 5 to 12 m), `kiln`, `portal`, `rail`, `ore_cart`, `slagheap`, `lamppost`, `stump`, `wallshelf`, `shards`, `hidedrop`.
+- **Spray-Folk**: `clam` (4, 6 or 8 m), `hull` (stern or bow), `plankwalk`, `prop`, `earshells`, `chartshell`, `netswag`, `shellstring`, `bunk`, `capstan`, `anchor`.
 - **Sarpa**: `roost`, `wing`, `featherpole`, `perch`, `ropebridge`, `hangladder`.
 
 `gallery`, `hull`, `clam` and `roost` take `inside=True` for the room behind the same front.
@@ -35,7 +43,7 @@ Caves, caverns, sinkholes, cliffs and burrows of every country, and the building
 
 Each people has its look, colours, habits, what it never has, its pools of loose things by id and its groups of furniture. `households.lay(space, people, group, id, seed, ...)` writes the rows. Another seed takes other things from the same pools.
 
-## Six outlines
+## Eight outlines
 
 1. **Jarecai**: five `gallery` pieces at five heights stepping up a slope, one `headframe` at their head.
 2. **Kharaxos**: two `headframe`s with wheels of 3 m side by side, no gallery, kilns at their feet.

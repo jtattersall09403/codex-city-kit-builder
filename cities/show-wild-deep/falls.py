@@ -202,7 +202,8 @@ def fall_stacks():
     s.door("falls/stern", "SternDoor", (x, y, zf), math.pi, (x, y+.8, zf, 0.), "stern/in", "into the stern", clear=(1.2, 2.1), leaves=1)
     s.piece("DarkEar", dark("walk"), at=(.3, 10.1, 1.5), yaw=0., door=True, what="the cave behind the water")
     s.door("falls/ear", "DarkEar", (.3, 10.1, 1.5), 0., (.3, 7.6, 1.5, math.pi), "ear/in", "behind the fall", clear=(2.6, 2.9))
-    s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1), colour=[.035, .062, .062]), dict(id="stream", level=TOP-2.35, outline=[(-1.5, 1.2), (1.5, 1.2), (1.5, 13.4), (-1.5, 13.4)], what="the stream over the cliff")]
+    s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1), colour=[.035, .062, .062])]
+    s.falls.append(dict(id="stream", kind="channel", deep=.4, wide=3., top=(0., 13.4, TOP-2.35), foot=(0., 1.2, TOP-2.35), what="the stream over the cliff, in the notch it has cut"))
     s.falls.append(dict(id="fall", deep=.35, top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
     for i, (k, dz) in enumerate((("SternA", 1.45), ("SternB", 1.45))):
         x, y, zf, _ = at[k]
@@ -267,13 +268,13 @@ def clam_house():
         s.reserve(f"plank-{i+1}", "top", (at[0], at[1], at[2]+.005), yaw, (L-.08, .24, .36), True)
     s.piece("ClamHouseFrame", p.shade(m, (.66, .58, .50), (DRIFT,)), kind="furniture")
     m = mesh.Mesh()
-    p.chartshell(m, (2.3, -3.05, .0), -1.15, R, 1.55)
+    p.chartshell(m, (2.42, -2.55, .0), -1.15, R, 1.65)
     s.piece("ChartShell", m, kind="furniture")
     m = mesh.Mesh()
     p.earshells(m, (-2.2, 1.5, 2.4), (-.4, 3.6, 2.4), R, H, 7, (.5, 1.0), 3)
     s.piece("KinShells", m, kind="furniture")
-    s.piece("StoneHearth", hearth(), kind="furniture", at=(-2.35, -.95, .0), yaw=-math.pi/2)
-    s.fire("hearth", "cook", (-2.35, -.95, .32), .60, light_at=[-1.7, -.95, 1.0], shadow=True, fixture="built in")
+    s.piece("StoneHearth", hearth(), kind="furniture", at=(-2.62, -.95, .0), yaw=math.pi/2)
+    s.fire("hearth", "cook", (-2.42, -.95, .30), .50, light_at=[-1.6, -.95, 1.0], shadow=True, fixture="built in")
     s.fire("lamp", "lantern", (.6, -2.45, 2.05), fixture="held: a lantern on the pole")
     dx, dy, _, a = c.door
     s.piece("ClamDoorIn", plank_door("clam door"), kind="furniture", at=(dx, dy, 0), yaw=a+math.pi, door=True, what="out to the planks")
@@ -293,15 +294,9 @@ def clam_house():
 
 
 def hearth():
-    """A hearth of shore stones built up to the knee, a whale's vertebra on either side, open at the front (-y)."""
-    from stock import SHELL, ASH
-    m, R = mesh.Mesh(), rand("hearth")
-    m.box(SEA, (0, .05, 0), (1.35, .95, .26), 0., 1.1, .95)
-    g.stones(m, [(x, y, .24, R.uniform(.26, .38)) for x, y in ((-.55, -.3), (-.6, 0), (-.55, .32), (-.25, .42), (.05, .45), (.35, .42), (.58, .3), (.6, 0), (.55, -.3))], R, SEA, 1.3, .1)
-    m.quad(ASH, (-.42, -.42, .275), (.42, -.42, .275), (.42, .38, .275), (-.42, .38, .275), None, 1.2)
-    for k in (-1, 1):
-        m.lathe(SHELL, (k*.84, -.1, 0), [(.22, 0), (.17, .14), (.18, .30), (.24, .40), (.20, .43), (.0, .40)], n=10, col=.95)
-    m.solid((0, .05, .2), (1.5, 1.0, .5))
+    """A chimney of shore stones with an arched fireplace, a wreck's timber for its mantel."""
+    m = mesh.Mesh()
+    g.made(m, "chimney", (0, 0, 0), 0., 3.0, .95)
     return m
 
 
@@ -336,7 +331,7 @@ def stern_cabin():
         works.pole(m, a, b, .032, BLEACHED, sides=6, seed=k)
         craft.member(m, a, a-(b-a)*.20, .17, .025, BLEACHED, "board1", seed=k, up=(1, 0, 0))
     s.piece("CabinHangings", m, kind="room")
-    s.piece("ShipStove", stove(), kind="furniture", at=(1.95, -2.4, 0.), yaw=math.pi/2)
+    s.piece("ShipStove", stove(), kind="furniture", at=(1.95, -2.4, 0.), yaw=-math.pi/2)
     s.fire("stove", "shut", (1.95, -2.4, .5), light=False, why="only a red slit is seen", fixture="built in")
     s.fire("cabin-lamp", "lantern", (0., -4.4, 2.15), fixture="held: a ship's lantern on the middle beam")
     s.fire("bunk-lamp", "lantern", (-1.9, -2.0, 1.9), light=False, why="the middle lamp reaches it", fixture="held: a lantern on a peg")

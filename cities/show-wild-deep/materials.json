@@ -41,6 +41,30 @@
  "WilMoss": {
   "by": "moss.moss"
  },
+ "WilKiln": {
+  "new": "a forge of slag and clay, salt pans over coals, a chimney of shore stones, a fall of burnt rock, baked from sculpts",
+  "tried": "boxes and lathes with rock laid on them: they read as boxes",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilRoots": {
+  "new": "roots braided and spread, a nest of sticks, river stones under moss, a trunk of black glass, baked from sculpts",
+  "tried": "tubes and hulls with bark and rock laid on them: they read as pipes and wedges",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilDrips": {
+  "new": "a dripstone column, a cluster of dripstone, a storm beast's nest, half a clam in its cradle, baked from sculpts",
+  "tried": "carved pillars and drawn cones: smooth, with no skirts of drips",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilInk": {
+  "new": "a pilot's chart cut out of its ground",
+  "tried": "WilChart: its own pearl lay flat over a pearl with ribs",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
  "WilDead": {
   "new": "four travellers under lime, their folds baked from sculpts",
   "tried": "WilCrust over a drawn figure: it read as a doll, with no folds or face",

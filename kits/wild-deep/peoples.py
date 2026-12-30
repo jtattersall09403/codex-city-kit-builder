@@ -811,43 +811,27 @@ def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=6):
 
 
 def chartshell(M, at, yaw, R, w=1.7, cradle=True):
-    """Half a great clam stood up in a cradle of driftwood, a coast and its shoals inked on the pearl inside it. It looks to -y before yaw, leaning back."""
-    N = mesh.Mesh()
-    k, n = 9, 49
-    A, T_ = np.linspace(-1.95, 1.95, n), np.linspace(.03, 1, k)
-    ribs = (.5+.5*np.cos(np.linspace(-1, 1, n)*math.pi*9))**.6
-    rho = (.5+.5*np.cos(A*.74))**.8                                    # a round shell: its sides fold down past its hinge
-    P = np.zeros((k, n, 3))
-    for i, t in enumerate(T_):
-        r = t*(1+.075*(ribs-.5)*2*t)*rho
-        P[i] = np.stack([r*np.sin(A)*w*.66, -r*np.cos(A)*w*.98-w*.24, w*.26*(math.sin(math.pi*min(1, t*.72+.04))**.8*np.cos(A*.55)+.10*ribs*t)], -1)
-    G = np.stack([P[..., 0], P[..., 2]-w*.20, -P[..., 1]], -1)
-    k, n = G.shape[:2]
-    u0, v0, z = R.random(), R.random(), G[..., 2]
-    for off, sg in ((0, 1), (-.045, -1)):
-        Q = G+np.array([0, off, 0])
-        f = np.cross(Q[3, 25]-Q[3, 24], Q[4, 24]-Q[3, 24])[1]*sg < 0
-        UV = np.array([[(j/48*.8, 1-(.02+.45*i/(k-1))) for j in range(n)] for i in range(k)]) if sg > 0 else np.stack([u0+Q[..., 0]/w*.95, v0+z/w*.95], -1)
-        N.grid(SHELL if sg > 0 else CHART, Q, UV, (.80+.25*ribs[None, :, None])*np.ones((k, n, 3)) if sg > 0 else (.88+.14*ribs[None, :, None])*np.ones((k, n, 3)), True, flip=f)
-    for j in range(n-1):                                              # the lip's thickness
-        a, b, c, d = G[-1, j], G[-1, j+1], G[-1, j+1]-(0, .045, 0), G[-1, j]-(0, .045, 0)
-        f = np.cross(b-a, d-a)@(G[-1, j]-G[-3, j]) < 0
-        N.quad(SHELL, *((d, c, b, a) if f else (a, b, c, d)), [(j*.1, .46), (j*.1+.1, .46), (j*.1+.1, .42), (j*.1, .42)], 1.)
-    T = mesh.Mesh()
-    lean = -.20
-    c, s = math.cos(lean), math.sin(lean)
-    X = np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
-    for m_, (p, uv, col, nr) in N.merged().items():
-        T.tris(m_, p@X.T+(0, .10, .10 if cradle else 0), uv, col, nr@X.T)
-    if cradle:
-        for q in (-1, 1):
-            bar(T, (q*w*.30, -.42, .06), (q*w*.30, .52, .06), .12, .12, R, BLEACHED)
-            bar(T, (q*w*.30, .44, .02), (q*w*.27, .30, w*.52), .10, .10, R, BLEACHED, up=(1, 0, 0))
-            bar(T, (q*w*.30, -.34, .06), (q*w*.24, -.10, .30), .09, .10, R, BLEACHED, up=(1, 0, 0))
-        bar(T, (-w*.40, -.16, .16), (w*.40, -.16, .16), .13, .12, R, BLEACHED)
-        bar(T, (-w*.38, .34, w*.40), (w*.38, .34, w*.40), .08, .08, R, BLEACHED)
-    M.add(T, at=at, yaw=yaw)
-    M.solid((at[0], at[1], at[2]+w*.4), (w*.8, .5, w*.8), yaw)
+    """Half a great clam stood up in a cradle of driftwood, a coast and its shoals inked on the pearl inside it. w: its height. It looks to -y before yaw, leaning back."""
+    import types
+    import growth as g
+    from stock import INK
+    Q = g.made(M, "clam", at, yaw, w, solid=False)
+    V = types.SimpleNamespace(V=Q.reshape(-1, 3), T=np.arange(Q.shape[0]*3).reshape(-1, 3))
+    n = 25
+    X, Z_ = np.meshgrid(np.linspace(Q[..., 0].min(), Q[..., 0].max(), n), np.linspace(w*.20, w*.98, n))
+    P = np.stack([X, np.full_like(X, 0.), Z_], -1).reshape(-1, 3)
+    G = g.onto(V, P, (0, -1., 0), .006, w)
+    hit = (np.abs(G[:, 1]+.006) > 1e-6).reshape(n, n)
+    G = G.reshape(n, n, 3)
+    a, b = math.cos(yaw), math.sin(yaw)
+    T = np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])
+    u, v = R.random(), R.random()
+    for i in range(n-1):
+        for j in range(n-1):
+            q = G[i:i+2, j:j+2]
+            if hit[i:i+2, j:j+2].all() and np.ptp(q[..., 1]) < w*.07:
+                M.quad(INK, *(q[r]@T+np.asarray(at, float) for r in ((0, 0), (0, 1), (1, 1), (1, 0))), [(u+e/n*.9, v+f/n*.9) for e, f in ((j, i), (j+1, i), (j+1, i+1), (j, i+1))], 1.)
+    M.solid((at[0], at[1], at[2]+w*.4), (w*.7, .6, w*.8), yaw)
 
 
 def netswag(M, a, b, drop, R, sag=.35, floats=3, mat=NET, half=(.02, .48), out=(0, 0, 0)):

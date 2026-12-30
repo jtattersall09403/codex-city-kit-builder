@@ -52,7 +52,6 @@ def cavern():
         H.block((x, y, z), h, i*1.3, .15, i)
     for i, (x, y, top, r) in enumerate(((23.6, -3.5, 9.5, 1.9), (-12.5, -14., 8.5, 1.6), (-19.5, 9.4, 11., 1.7), (19.6, 11.8, 8., 1.5))):
         H.drape((x, y), top, -.4, r, i)
-    H.pillar((-9.2, 10.8), .75, .4, 12.6, 1).pillar((20.2, -9.6), .85, 1., 11., 2).pillar((21.4, -8.), .5, 1., 10., 5)
     V = H.cut(38500)
     return H, V
 
@@ -77,7 +76,6 @@ def limes():
     H.way([(9, -21.8, 3.0), (9.2, -25, 3.05), (9.6, -28, 3.05)], ["walk", (3.4, 3.4), (5, 5)]).room((10, -33, 3.05), (8.6, 7.6), 7., bed=floor, seed=4)
     for i, (x, y, top, r) in enumerate(((3.4, -29.5, 8.2, 1.4), (17., -30, 8.6, 1.5), (16.2, -37.4, 7.6, 1.3), (4., -37.6, 8.4, 1.5), (10.4, -40.4, 8.8, 1.7), (7.2, -40.0, 7.2, 1.0))):
         H.drape((x, y), top, 2.8, r, i)
-    H.pillar((4.9, -30.4), .62, 2.9, 9.4, 1, tiers=.24).pillar((15.6, -34.4), .66, 2.9, 9.6, 3, tiers=.26).pillar((14.4, -36.0), .36, 2.9, 9., 4, tiers=.22).pillar((6.2, -38.0), .46, 2.9, 9.2, 5, tiers=.26).pillar((3.6, -33.2), .40, 2.9, 9., 7, tiers=.2)
     V = H.cut(33000, thin=.16)
     return H, V
 
@@ -104,13 +102,33 @@ def under_jungle():
     g.stones(m, [(x, float(bend(x))+q, H.drop((x, float(bend(x))+q, 3.)) or -1.5, R.uniform(.35, 1.1)) for x, q in [(R.uniform(-13, 20), R.choice((-1, 1))*R.uniform(1.6, 4.)) for _ in range(34)]], R, JUNGLE, (.62, .62, .56))
     for x in np.arange(-15, 21, .8):
         for q in (-1.5, 0., 1.5):
-            if R.random() < (.85 if -9 < x < -2 or 9 < x < 15 else .25):
+            if R.random() < (.6 if -9 < x < -2 or 9 < x < 15 else .12):
                 a, b, w = x+R.uniform(-.4, .4), float(bend(x))+q+R.uniform(-.6, .6), R.uniform(.45, 1.25)
                 g.stones(m, [(a, b, RIVER-w*.22, w*1.15)], R, JUNGLE, (.50, .52, .46), .1)
+    n_ = mesh.Mesh()
+    g.made(n_, "mossy", tall=1.)
+    s.store("RiverStones", n_, kind="furniture")
+    for i, (x, q, k) in enumerate(((-9.5, 3.6, 1.0), (-5.5, -3.5, 1.2), (-1.0, 3.7, .8), (3.2, -3.6, 1.1), (6.5, 3.4, .9), (8.0, -4.4, .8), (12.8, 3.6, 1.2), (15.6, -3.4, 1.), (-13., -3.6, 1.1), (1.2, 4.6, 1.), (18., 3.8, .9))):
+        y = float(bend(x))+q
+        z = H.drop((x, y, 2.6))
+        if z is not None and z < 1.6:
+            s.use("RiverStones", (x, y, z-.16*k), i*1.7, k)
+    n_ = mesh.Mesh()
+    g.made(n_, "column", tall=10., wide=.7)
+    s.store("DripColumn", n_, kind="room")
+    for i, (x, y) in enumerate(((-9.2, 10.8), (20.2, -9.6), (-14.6, 9.4))):
+        lo, hi = H.drop((x, y, 5.)), H.roof((x, y, 5.))
+        if lo is not None and hi is not None:
+            s.use("DripColumn", (x, y, lo-.25), i*2., (hi-lo+.9)/10.)
     s.piece("JungleStones", m, kind="rock" if m.count < 3900 else "room")
     # roots
     for i, (x, y, n, thick, k) in enumerate(((.6, 9.0, 24, .32, 1.7), (8.7, 7.6, 11, .20, 1.1), (-9.5, 5.2, 9, .17, 1.0), (12.4, -7.4, 9, .16, .9))):
         m = mesh.Mesh()
+        if i == 0:                                                     # the great one, that the day comes down: it stands on the bank and goes out through the hole
+            z = H.drop((x, y, 5.))
+            g.made(m, "roots", (x, y, z-.45), .5, 14.6-z, .62)
+            s.piece("RootFall1", m, kind="room", big=True)
+            continue
         g.rootfall(m, H, (x, y, 7.5), rand(f"fall {i}"), n, thick, k, reach=(.85, .5, .6, .4)[i], splay=(4.6, 2.6, 2.4, 2.0)[i], top=14.5 if i == 0 else None)
         s.piece(f"RootFall{i+1}", m, kind="room")
     m = mesh.Mesh()
@@ -242,15 +260,26 @@ def lime_gallery():
     s.shell("LimeRock", V, C.face, CRUST, C.drip, colour=np.clip(C.colour(V, wet=2.36)*np.array([.80, .70, .55])*(1-.52*ease(V.N[:, 2:], .4, .8)*(.75+.35*noise(V.V[None], 19, 1.1, 2)[0][:, None])), 0, 1), cell=None, reach=.9,
             pick=lambda q, n, up: np.where((q[:, 2] < 5.2) & (np.hypot((q[:, 0]-10)/8.2, (q[:, 1]+33)/6.6) < 1.) & (n[:, 2] > .45), CRUST, ""))
     m = mesh.Mesh()
-    for a, b, d in (((6.5, -36.5, 6), (12.5, -37.4, 6), 2.4), ((12.4, -30.2, 6), (15.6, -33.2, 6), 2.1)):
-        g.drapery(m, H, a, b, R, d, 6)
+    n_ = mesh.Mesh()
+    g.made(n_, "column", tall=7., wide=.72, col=(.96, .92, .84), low=.6)
+    s.store("LimeColumn", n_, kind="room")
+    for i, (x, y, w) in enumerate(((4.9, -30.4, 1.), (15.4, -31.2, .95), (14.6, -36.4, .8), (6.0, -38.0, .85), (3.4, -34.2, .8))):
+        lo, hi = H.drop((x, y, 5.)), H.roof((x, y, 5.))
+        s.use("LimeColumn", (x, y, lo-.2), i*1.9, (hi-lo+.7)/7.)
+    n_ = mesh.Mesh()
+    g.made(n_, "drips", tall=2., col=(.96, .92, .84), solid=False)
+    s.store("LimeCluster", n_, kind="furniture")
+    for i, (x, y, k) in enumerate(((8.0, -36.6, 1.3), (11.8, -37.2, 1.1), (6.4, -31.6, 1.0), (13.6, -31.4, 1.0), (10.2, -28.6, .8), (12.6, -34.2, .9), (8.6, -33.0, .8), (10.4, -39.4, 1.2), (7.4, -27.6, .7), (12.8, -27.8, .75))):
+        z = H.roof((x, y, 5.))
+        if z is not None:
+            s.use("LimeCluster", (x, y, z-2.*k+.35*k), i*2.3, k)
     for x, y, n in ((10, -31, 12), (7.6, -35, 9), (13, -36.6, 9), (9.4, -26.4, 7), (12.6, -29.4, 7)):
         g.icicles(m, H, (x, y, 5.4), R, n, 1.8, (.3, 1.9), foot=False)
     for x, y in ((8, -29.6), (12, -31.6), (7, -33.4), (13.4, -34.2), (10, -36.2), (9.4, -31.4), (5.6, -35.8), (15.2, -31.0)):
         g.straws(m, H, (x, y, 5.4), R, 34, 1.3, (.15, 1.1))
     s.piece("LimeDrops", m, kind="hall")
     m = mesh.Mesh()
-    g.talus(m, V, R, 260, (.05, .30), LIME, (1., .97, .9))
+    g.talus(m, V, R, 210, (.05, .29), LIME, (1., .97, .9))
     s.piece("LimePebbles", m, kind="rock")
     m = mesh.Mesh()
     for i, (x, y, a, pose, k) in enumerate(((7.2, -28.8, -.1, "shields", 1.), (10.3, -28.0, .5, "kneels", 1.), (13.0, -29.0, .45, "slumps", 1.), (5.2, -33.0, -1.5, "kneels", .96), (14.7, -32.2, 1.5, "robed", 1.), (13.2, -37.7, .4, "robed", 1.05), (8.2, -38.3, -.1, "robed", .97), (4.7, -36.0, -.9, "shields", .98), (15.8, -36.0, 1.3, "slumps", 1.05))):
@@ -273,8 +302,7 @@ def burrow(s):
     H, V = carved("burrow", den)
     c = C.colour(V)
     claw = np.sin(V.V[:, 2]*9+V.V[:, 0]*3.1+V.V[:, 1]*2.7) > .35
-    s.shell("BurrowClay", V, *C.sheets, colour=np.where(claw[:, None] & (V.N[:, 2:] < .6), c*.80, c), cell=None, rim={MOULD: .1},
-            pick=lambda q, n, up: np.where((n[:, 2] < .7) & (np.sin(q[:, 0]*4.1+q[:, 2]*3.)*np.sin(q[:, 1]*3.7-q[:, 2]*2.2) > -.25) & ((np.linalg.norm(q-(12.4, 29.6, 1.2), axis=1) < 1.9) | (np.linalg.norm(q-(20.6, 35.6, 1.4), axis=1) < 1.7) | (np.linalg.norm(q-(18.6, 27.6, 2.4), axis=1) < 1.2)), MOULD, ""))
+    s.shell("BurrowClay", V, *C.sheets, colour=np.where(claw[:, None] & (V.N[:, 2:] < .6), c*.80, c), cell=None)
     m = mesh.Mesh()
     g.castskin(m, [(14.8, 22.6, 1.45), (15.2, 24.6, 1.0), (16.0, 27, .3), (14.6, 29.6, .06), (13.2, 32.4, .1), (14.4, 35, .15)], .42, R)
     s.piece("CastSkin", m, kind="furniture")
@@ -334,27 +362,30 @@ def storm_pool():
     g.talus(m, V, R, 90, (.12, .8), JUNGLE, (.8, .84, .92))
     s.piece("StormStones", m, kind="rock")
     n, A = 0, []
-    for part, (k, spots) in enumerate((("live", [(-3.4, -4.4, 6), (-6.4, -.8, 5), (-10.6, -4.2, 5), (-1.6, .6, 3), (-8, 4.6, 4), (3.6, -7.6, 3)]), ("dark", [(-11.6, 4.8, 5), (-6.6, -8., 4)]))):
-        m = mesh.Mesh()
-        for x, y, c in spots:
-            z = H.drop((x, y, 1.2), 4.)
-            if z is not None:                                          # what the beast heaped round them: silt, reed, bones
-                g.nest(m, (x, y, z-.05), 1.15+.12*c, R, 46, .22, 0)
-                g.tufts(m, [(x+(1.1+.12*c)*math.cos(q), y+(1.1+.12*c)*math.sin(q), z) for q in np.linspace(0, 6, 9)], R, (.4, .9), 8, (.40, .38, .30))
-            for i in range(c):
-                a, q = i*2.4+x, .95*math.sqrt(i)*.72
-                px, py = x+q*math.cos(a), y+q*math.sin(a)
-                z = H.drop((px, py, 1.2), 4.)
-                if z is None or z > .3:
-                    continue
-                g.egg(m, (px, py, z), R.uniform(1.05, 1.5), R, k == "live", 14, .3)
-                n += 1
-                if k == "live" and i in (0, 2):
-                    A.append((px, py, z+.95))
-        if k == "live":
-            for u, v in zip(A[:-1:2], A[1::2]):
-                g.arc(m, u, v, R)
-        s.piece("StormEggs" if k == "live" else "DarkEggs", m, kind="room")
+    n_ = mesh.Mesh()
+    g.made(n_, "eggs", tall=1.3, col=(.9, .92, .96))
+    s.store("StormNest", n_, kind="building")
+    m = mesh.Mesh()
+    for i, (x, y, k, live) in enumerate(((-3.4, -4.4, 1., 3), (-7.2, -1.0, .95, 3), (-10.8, -4.4, .9, 2), (-1.4, 1.4, .8, 2), (-8.2, 5.0, .85, 2), (3.4, -7.4, .9, 1), (-12.0, 4.4, .95, 0), (-6.8, -8.2, 1., 0))):
+        z = H.drop((x, y, 1.2), 4.)
+        if z is None:
+            continue
+        s.use("StormNest", (x, y, max(z, -.62)-.12), i*2.2+.4, k)
+        n += 2
+        for e in range(live or 2):                                    # the rest of the clutch, lying against the heap
+            a = i*1.3+e*1.25+2.6
+            px, py = x+1.55*k*math.cos(a), y+1.55*k*math.sin(a)
+            q = H.drop((px, py, 1.2), 4.)
+            if q is None or q > .3:
+                continue
+            g.egg(m, (px, py, q-.05), R.uniform(1.0, 1.35), R, bool(live), 14, .35)
+            n += 1
+            if live:
+                A.append((px, py, q+.85))
+    for u, v in zip(A[:-1:2], A[1::2]):
+        if np.linalg.norm(np.subtract(u, v)) < 3.2:
+            g.arc(m, u, v, R)
+    s.piece("StormEggs", m, kind="room")
     s.eggs = n
     for i, (x, y, r) in enumerate(((-3.4, -4.2, 9.5), (-7., -.6, 8.5), (-10.4, -4., 6.5), (-7.6, 4.6, 6.))):
         s.light(f"eggs-{i+1}", (x, y, 1.1), r, (.46, .64, 1.), .62 if i < 2 else .5, i < 3, fixture="eggs that spark under the water: the game's light flickers here")
@@ -362,6 +393,13 @@ def storm_pool():
     for x, y, c in ((-9, 6, 9), (4, -6, 10), (10, 4, 9), (-1, 4, 8), (-13, -5, 7)):
         g.icicles(m, H, (x, y, 5.), R, c, 2., (.4, 2.4))
     s.piece("StormDrops", m, kind="room")
+    n_ = mesh.Mesh()
+    g.made(n_, "drips", tall=2., col=(.46, .52, .56), solid=False)
+    s.store("StormCluster", n_, kind="furniture")
+    for i, (x, y, k) in enumerate(((-9, 6, 1.5), (4, -6, 1.4), (9, 4, 1.3), (-1.4, 5.4, 1.2), (-12.4, -4, 1.3), (0.6, -1.0, 1.), (-6., -4.6, 1.1))):
+        z = H.roof((x, y, 4.))
+        if z is not None:
+            s.use("StormCluster", (x, y, z-2.*k+.4*k), i*2.3, k)
     m = mesh.Mesh()
     for i, (x, y, c) in enumerate(((-3.4, -2.6, 8), (13.6, -4., 7), (3., 8.6, 6))):
         g.rootfall(m, H, (x, y, 6.), rand(f"storm root {i}"), c, .13, .8, reach=.12, top=12.5 if i == 0 else None)
