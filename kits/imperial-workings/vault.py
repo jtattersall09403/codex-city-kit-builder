@@ -62,7 +62,7 @@ def rib(seed=0, wear=.3, lost=0):
     A = lambda q, a, b: (a*math.cos(q), SPRING+b*math.sin(q))
     for i in range(n):
         if i in gone: continue
-        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.022, .016)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.70, 1.12)*np.array([1., .985, .94]); e = .009
+        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.022, .016)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.70, 1.12)*np.array([1., .985, .94]); e = .006
         q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .035
         m.quad('iwdress', (I0[0], w-a, I0[1]), (I0[0], -w+a, I0[1]), (I1[0], -w+a, I1[1]), (I1[0], w-a, I1[1]), [(u, v), (u+2*w/k, v), (u+2*w/k, v+L/k), (u, v+L/k)], c)
         s = lambda P, q: (P[0]+a*math.cos(q), P[1]+a*math.sin(q))
@@ -81,6 +81,27 @@ def rib(seed=0, wear=.3, lost=0):
         if gone and q0 == .9: continue
         m.hull([(*(lambda p: (p[0], y, p[1]))(A(q, a, b)),) for q in (q0, q1) for a, b in ((IN_A, IN_B), (HALF, RISE+.3)) for y in (-RIB, RIB)])
     return m
+
+
+def toothed(cx, cz, rx, rz, seed=0, n=40, bond=.115, course=.082):
+    """The outline of a hole in brickwork, along its beds and joints: brick comes away a brick at a time."""
+    q = np.array([(cx+rx*math.cos(t)*(1+.10*math.sin(3*t+seed)+.06*math.sin(7*t+2*seed)), cz+rz*math.sin(t)*(1+.08*math.sin(5*t+seed)+.05*math.sin(9*t+seed))) for t in np.linspace(0, math.tau, n, endpoint=False)]); q = np.column_stack((np.round(q[:, 0]/bond)*bond, np.round(q[:, 1]/course)*course)); h = [tuple(q[0])]
+    for i, b in enumerate([*q[1:], q[0]]):
+        a = h[-1]; b = tuple(b)
+        if a == b: continue
+        if a[0] != b[0] and a[1] != b[1]: h.append((b[0], a[1]) if i % 2 else (a[0], b[1]))
+        h.append(b)
+    return np.array(h[:-1] if h[0] == h[-1] else h)
+
+
+def lip(m, h, y, deep, mat='iwbrick', col=.62, seed=0):
+    """The broken thickness round a hole h (x, z) in a wall whose face is y: every face looks into the hole. Loose bricks stand out of it."""
+    c = h.mean(0); g = np.random.default_rng(abs(int(seed))+70)
+    for a, b in zip(h, np.roll(h, -1, axis=0)):
+        L = math.dist(a, b)
+        if L < 1e-4: continue
+        Q = np.array([(a[0], y, a[1]), (b[0], y, b[1]), (b[0], y+deep, b[1]), (a[0], y+deep, a[1])]); U_ = [(0, 0), (L/BAY, 0), (L/BAY, deep/BAY), (0, deep/BAY)]; n = np.cross(Q[1]-Q[0], Q[2]-Q[0]); mid = (np.asarray(a)+b)/2; f = n @ [c[0]-mid[0], 0, c[1]-mid[1]] < 0; m.quad(mat, *(Q[::-1] if f else Q), U_[::-1] if f else U_, col*g.uniform(.8, 1.15))
+        if g.random() < .34: d = (c-mid)/max(np.linalg.norm(c-mid), 1e-6)*g.uniform(.0, .07); m.box(mat, (mid[0]+d[0], y+g.uniform(.05, max(.06, deep-.06)), mid[1]+d[1]-.035), (.22, .105, .07), g.uniform(-.3, .3), g.uniform(.75, 1.1), skip='')
 
 
 def hole(seed, r, at=(0, 0), n=15, rag=.35):
@@ -104,7 +125,10 @@ def cap(seed=0, wear=.3, broken=0.):
         else: m.grid('iwbrick', P, U, damp, True)
     if broken:
         cx, cy = at; top = SPRING+RISE
-        f = lambda Q: hollow.ball(Q, (cx, cy, top-.15), (broken*1.62, broken*1.62, 1.15)); hollow.skin(m, 'iwearth', f, (cx-2.2, cy-2.2, top-.78), (cx+2.2, cy+2.2, top+1.2), .24, .16, .9, seed, tris=420, col=(.8, .74, .66))
+        f = lambda Q: hollow.ball(Q, (cx, cy, top-.15), (broken*1.62, broken*1.62, 1.15)); hollow.skin(m, 'iwearth', f, (cx-2.2, cy-2.2, top-.40), (cx+2.2, cy+2.2, top+1.4), .17, .34, .7, seed, tris=1300, col=(.42, .38, .32))
+        for i in range(46):                                             # the vault's own thickness, brick by brick round the rent
+            a = math.tau*i/46+g.uniform(-.03, .03); r_ = broken*(1+.28*math.sin(5*a+seed))*g.uniform(1.02, 1.16); x_, y_ = cx+r_*math.cos(a), cy+r_*math.sin(a); k_ = max(abs(x_), abs(y_)); t_ = min(abs(x_), abs(y_))
+            if k_ < HALF: m.box('iwbrick', (x_, y_, float(Z(min(t_, HALF)))+g.uniform(-.05, .05)), (.105, .22, .20), a+g.uniform(-.25, .25), g.uniform(.6, 1.05), skip='')
     for i in range(4):
         q = i*math.pi/2; R = lambda x, y, z: (x*math.cos(q)-y*math.sin(q), x*math.sin(q)+y*math.cos(q), z)
         m.hull([R(x, y, z) for x in (-HALF, HALF) for y, z in ((-HALF, SPRING), (-HALF, H), (-HALF+.25, SPRING+.75), (-HALF+.25, H))]) if i % 2 == 0 else None
@@ -126,7 +150,7 @@ def face(kind='wall', seed=0, wear=.3):
     lost = []; cut = None
     if kind == 'niche': cut = [(-.55, .75), (.55, .75), *[(.55*math.cos(t), 1.45+.42*math.sin(t)) for t in np.linspace(0, math.pi, 8)]]
     if kind == 'window': cut = [(-.24, 2.30), (.24, 2.30), *[(.24*math.cos(t), 2.92+.20*math.sin(t)) for t in np.linspace(0, math.pi, 6)]]
-    if kind == 'break': cut = hole(seed, .82, (g.uniform(-.3, .3), 1.35), 17, .30).tolist()
+    if kind == 'break': cut = toothed(round(g.uniform(-.3, .3), 2), 1.36, .86, .66, seed).tolist()
     way = dict(door=(.62, 1.55, .62), drain=(.55, .42, .40), portal=(1.42, 2.32, .0), bricked=(1.2, 1.5, .9)).get(kind)             # half width, straight height, rise of the head
     foot, mid = .52, SPRING-.10
     if way:
@@ -148,7 +172,9 @@ def face(kind='wall', seed=0, wear=.3):
         else:
             flat('iwglass', cut, (), y+.30, 1.); [m.beam('iwmetal', (x, y+.13, 2.28), (x, y+.13, 3.10), .025, .025, uvrow=(I.v('bar', 0), I.v('bar', 1))) for x in (-.12, 0, .12)]; m.box('iwdress', (0, y-.02, 2.19), (.70, .16, .11), 0, 1.)
     if kind == 'break':
-        rim(cut, .16, 'iwbrick', .5); c = np.mean(cut, 0); V = lambda Q: hollow.ball(Q, (c[0], y+.1, c[1]), (1.12, .95, 1.12)); hollow.skin(m, 'iwearth', V, (c[0]-1.5, y+.15, c[1]-1.4), (c[0]+1.5, y+1.3, c[1]+1.4), .22, .18, .8, seed, tris=360, col=(.72, .66, .58), open_='')
+        lip(m, np.array(cut), y, .36, seed=seed); c = np.mean(cut, 0); V = lambda Q: hollow.ball(Q, (c[0], y+.30, c[1]), (1.30, 1.25, 1.05)); hollow.skin(m, 'iwearth', V, (c[0]-1.7, y+.34, c[1]-1.3), (c[0]+1.7, y+1.9, c[1]+1.4), .16, .30, .7, seed, tris=900, col=(.60, .54, .46), open_='')
+        for i in range(20): r_ = abs(g.normal(0, .42)); m.box('iwbrick', (c[0]+g.normal(0, .5), y-.16-r_, max(0., .22-.32*r_)*g.random()), (.22, .105, .07), g.uniform(0, 3), g.uniform(.7, 1.1), skip='b')
+        for i in range(9): s_ = g.uniform(.12, .30); m.box('iwdress', (c[0]+g.uniform(-.6, .6), y+.45+g.uniform(0, .5), c[1]-.72+g.uniform(0, .25)), (s_*1.4, s_, s_*.8), g.uniform(0, 3), g.uniform(.5, .8), skip='')
     for x0, x1 in ([(-hw, hw)] if not way else [(-hw, -way[0]-(.2 if kind != 'portal' else 0)), (way[0]+(.2 if kind != 'portal' else 0), hw)]):              # the foot stands out, the string above it too
         if x1-x0 > .06: L = x1-x0; block(m, ((x0+x1)/2, y+.02, 0), (L, .20, foot), arris=.03, seed=seed, col=soil)
     if kind != 'portal':
@@ -165,7 +191,8 @@ def bricked(seed=0, broken=True):
         P = np.array([(x, yy, z) for x, z in O]); q = np.array([(x, yy, z) for x, z in h]); m.poly('iwbrick', P if f > 0 else P[::-1], [(x/k+.3, z/k) for x, z in [*(O if f > 0 else O[::-1]), *(h if broken else [])]], fresh, [q] if broken else ())
     if broken:
         n = len(h)
-        for i in range(n): a, b = h[i], h[(i+1) % n]; m.quad('iwbrick', (b[0], y, b[1]), (a[0], y, a[1]), (a[0], y+.38, a[1]), (b[0], y+.38, b[1]), [(0, 0), (math.dist(a, b)/BAY, 0), (math.dist(a, b)/BAY, .09), (0, .09)], .62)
+        lip(m, h, y, .38, 'iwbrick', .72, seed)
+        for i in range(0): a, b = h[i], h[(i+1) % n]; m.quad('iwbrick', (b[0], y, b[1]), (a[0], y, a[1]), (a[0], y+.38, a[1]), (b[0], y+.38, b[1]), [(0, 0), (math.dist(a, b)/BAY, 0), (math.dist(a, b)/BAY, .09), (0, .09)], .62)
         for i in range(58):
             r = abs(g.normal(0, .55)); p = np.array([g.normal(.1, .50), -.22-r, max(0, .16-.20*r)*g.random()*2 if i < 34 else 0]); m.box('iwbrick', p, (.22, .105, .072), g.uniform(0, 3), g.uniform(.7, 1.2)*np.array(fresh), skip='b')
         for i in range(9): p = np.array([g.normal(.1, .4), .55+abs(g.normal(0, .3)), 0]); m.box('iwbrick', p, (.22, .105, .072), g.uniform(0, 3), g.uniform(.7, 1.1), skip='b')

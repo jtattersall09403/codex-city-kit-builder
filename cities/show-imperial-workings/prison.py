@@ -106,9 +106,14 @@ def gate():
     for i, (z, w, k) in enumerate(((Z+2.5, 6.6, 1), (Z+5.6, 6.2, 2), (Z+8.6, 5.4, 3))): d.put(cut.wedged, (E[0]+.2*i, E[1]+.3*i, z), .5+.35*i, w=w, d=round(w-.6*i, 2), seed=k, section='mending')
     P = lambda a, q, z: np.array([E[0]+q*math.cos(a), E[1]+q*math.sin(a), z]); m = Mesh()
     for i, (z, w) in enumerate(((2.3, .20), (2.75, .24), (3.3, .22), (4.6, .30), (5.0, .34), (5.5, .33), (7.6, .52), (8.05, .55))): craft.member(m, P(SA-w-.05, 5.64, Z+z+g.uniform(-.12, .12)), P(SA+w+.05, 5.64, Z+z+g.uniform(-.12, .12)), .05, .26, W, f'board{i % 4}', seed=i, col=g.uniform(.65, 1.05), up=(0, 0, 1))
-    for w, z0, z1 in ((.33, 4.2, 6.6), (.50, 6.9, 9.6)): [works.pole(m, P(SA+q*w, 5.72, Z+z0), P(SA+q*w*1.05, 5.74, Z+z1), .07, W, col=.7) for q in (-1, 1)]; cover.mat(m, P(SA-w, 5.76, 0)[:2], P(SA+w, 5.76, 0)[:2], Z+z0+.5, z1-z0-.7, F, sag=.10, seed=int(z0))
-    for i, a in enumerate(np.linspace(SA-.95, SA+.55, 5)): p, q = P(a, 5.2, 0)[:2], P(a+.36, 5.2, 0)[:2]; cover.reed_wall(m, tuple(p), tuple(q), Z+8.9+.3*(i % 2), 1.6+.4*(i % 3), F, seed=i, lean=.03*(i % 2)); [works.pole(m, (*v, Z+7.6), (*v, Z+10.9), .06, W, col=.7) for v in (p, q)]
-    d.own('PrisonReed', m, section='mending'); d.put(dress.boughroot, P(SA, 5.55, -.2), SA+math.pi/2, seed=3, high=4.6, out=3.0, n=7, thick=.32, section='marsh'); d.put(dress.boughroot, P(SA+.9, 5.5, -.2), SA+.9+math.pi/2, seed=5, high=3.0, out=2.0, n=4, thick=.2, section='marsh')
+    for k, (z0, z1, w) in enumerate(((3.9, 6.9, .62), (6.7, 9.9, .98), (9.5, 11.2, 1.05))):          # reed in bundles between poles that are let into the stone, each storey lapped over the one below
+        q_ = 5.72-.05*k; A = np.linspace(SA-w, SA+w, 4+k); [works.pole(m, P(a, q_+.10, Z+z0-.35), P(a+.01, q_+.06, Z+z1+g.uniform(.1, .6)), .065, W, col=.7, seed=i+k*7) for i, a in enumerate(A)]
+        for i, (a, b) in enumerate(zip(A, A[1:])):
+            if (k, i) == (1, 2): continue                               # one has gone, and shows the floor behind
+            cover.reed_wall(m, tuple(P(a-.012, q_, 0)[:2]), tuple(P(b+.012, q_, 0)[:2]), Z+z0+g.uniform(-.15, .1), z1-z0+g.uniform(-.35, .25), F, seed=i+k*5, lean=g.uniform(-.03, .05), col=g.uniform(.72, 1.0), ragged=.22)
+        for z in (z0+.35, (z0+z1)/2, z1-.3): [works.pole(m, P(a-.03, q_+.16, Z+z+g.uniform(-.05, .05)), P(b+.03, q_+.16, Z+z+g.uniform(-.05, .05)), .045, W, col=.78, seed=int(z*9)) for a, b in zip(A, A[1:])]; [craft.bind(m, P(a, q_+.12, Z+z), (0, 0, 1), .075, 3, F) for a in A]
+    for i, a in enumerate(np.linspace(SA-.95, SA+.55, 5)): p, q = P(a, 5.2, 0)[:2], P(a+.36, 5.2, 0)[:2]; cover.reed_wall(m, tuple(p), tuple(q), Z+8.9+.3*(i % 2), 1.6+.4*(i % 3), F, seed=i, lean=.03*(i % 2)) if abs(a-SA) > .8 else None
+    d.own('PrisonReed', m, section='mending'); d.put(dress.boughroot, P(SA, 5.55, -.2), SA+math.pi/2, seed=3, high=4.6, out=3.0, n=7, thick=.32, section='marsh'); None
     # causeway: one bay has gone into the water and is bridged
     for j in range(1, 6):
         if j == 3: continue
@@ -144,5 +149,5 @@ def gate():
 
 SCENE = dict(id='drowned-prison', title='The drowned prison', outside=gate, rooms=[ward], hour='dusk', review=True, start=(0, -19, 0), radius=36,
              line='An Imperial prison stands in the swamp with its lower cells under water, and the descendants of its prisoners live on the floors that are still dry.',
-             views=[('along the causeway', None, (1.2, -21, 2.0), (-1., 4, 5.5), 26), ('from the landing', None, (-15, -15, 1.7), (3, 2, 5.5), 26), ('the split tower from the water', None, (20.5, -16, 1.3), (9, 4, 5.6), 24), ('from the ward\'s door', 'PrisonWard', (-1.35, 15.35, 5.95), (9, 17.2, 5.2), 18), ('over the cistern', 'PrisonWard', (16.5, 6.35, 6.05), (7.6, 15.6, 3.3), 17), ('the lower walk', 'PrisonWard', (21.0, 3.6, 1.75), (2, 8.5, 2.2), 20), ('the heirs\' mess', 'PrisonWard', (11.3, -.75, 5.9), (19.5, .35, 4.85), 19), ('the warden\'s office', 'PrisonWard', (5.6, 1.2, 5.9), (-1.2, -1.2, 5.0), 20), ('the way behind the cells', 'PrisonWard', (-2.6, 16.3, 1.65), (-9.4, 17.0, .9), 20)],
+             views=[('along the causeway', None, (1.2, -21, 2.0), (-1., 4, 5.5), 26), ('from the landing', None, (-15, -15, 1.7), (3, 2, 5.5), 26), ('the split tower from the water', None, (20.5, -16, 1.3), (9, 4, 5.6), 24), ('from the ward\'s door', 'PrisonWard', (-1.35, 15.35, 5.95), (9, 17.2, 5.2), 18), ('over the cistern', 'PrisonWard', (16.5, 6.35, 6.05), (7.6, 15.6, 3.3), 17), ('the lower walk', 'PrisonWard', (21.0, 3.6, 1.75), (2, 8.5, 2.2), 20), ('the heirs\' mess', 'PrisonWard', (11.3, -.75, 5.9), (19.5, .35, 4.85), 19), ('the warden\'s office', 'PrisonWard', (4.9, .9, 5.95), (-1.2, -1.0, 5.0), 19), ('the way behind the cells', 'PrisonWard', (-2.6, 16.3, 1.65), (-9.4, 17.0, .9), 20)],
              stands_for=['blackrose-prison', 'rainbreaker-keep', 'imperial-ruin-14-m109', 'imperial-ruin-22-m105', 'imperial-ruin-m23-m103', 'outpost-23-m64'])

@@ -109,15 +109,16 @@ def facing(m, mat, Q, way, uv=None, col=1.):
 
 def arch(m, a, w, h, ra, rb, col=.95):
     """A round-headed opening through a round wall with a frame of worked stones on both faces. The wall leaves it square; its head is filled here."""
-    reveal(m, a, w, 0, h, ra, rb, 'iwdress', 0, .75); d = polar(a, 1, 0); t = np.array([-d[1], d[0], 0]); g = np.random.default_rng(int(abs(a)*50)); s = h-w; T = np.linspace(0, math.pi, 10); P = lambda x, r, z: d*r+t*x+[0, 0, z]
+    reveal(m, a, w, 0, h, ra, rb, 'iwdress', 0, .75); d = polar(a, 1, 0); t = np.array([-d[1], d[0], 0]); g = np.random.default_rng(int(abs(a)*50)); s = h-w; T = np.linspace(0, math.pi, 10); P = lambda x, r, z: d*math.sqrt(max(r*r-x*x, .01))+t*x+[0, 0, z]                # it follows the round of the wall
     for x0, x1, z0, z1 in ((-w, -w-.24, .0, s*.34), (-w, -w-.17, s*.34, s*.70), (-w, -w-.24, s*.70, s)): pass
     for r, f in ((ra, 1), (rb, -1)):
         for q in (-1, 1): C = [(q*w, h+.01)]+[(q*w*math.cos(v), s+w*math.sin(v)) for v in np.linspace(0, math.pi/2, 6)]; facing(m, 'iwdress', [P(x, r+.012*f, z) for x, z in C], d*f, None, .72)
         for q in (-1, 1):
             z = 0.
-            for j in range(4): hh = s/4; b = .25 if j % 2 == 0 else .17; block(m, P(q*(w+b/2), r-.02*f, z), (b, .20+.02*(j % 2), hh-.010), yaw=a-math.pi/2, seed=int(9*q+j+r), arris=.022, skip='b', col=col*g.uniform(.86, 1.08)); z += hh
+            for j in range(4): hh = s/4; b = .25 if j % 2 == 0 else .17; block(m, P(q*(w+b/2), r-.02*f, z), (b, .22+.02*(j % 2), hh-.006), yaw=a-math.pi/2+math.asin(q*(w+b/2)/r), seed=int(9*q+j+r), arris=.022, skip='b', col=col*g.uniform(.86, 1.08)); z += hh
         for v0, v1 in zip(T, T[1:]):
-            k = g.uniform(.72, 1.12)*col; o = .24+g.uniform(-.02, .03); y = r+f*(.09+g.uniform(0, .015)); e = .014; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
+            k = g.uniform(.72, 1.12)*col; o = .24+g.uniform(-.02, .03); y = r+f*(.09+g.uniform(0, .015)); e = .005; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
+            facing(m, 'iwdress', [R(v0, w, r+.05*f), R(v0, w+o-.02, r+.05*f), R(v1, w+o-.02, r+.05*f), R(v1, w, r+.05*f)], d*f, None, .26)          # mortar
             facing(m, 'iwdress', [B_, C, R(v1-e, w+o, r-.05*f), R(v0+e, w+o, r-.05*f)], up, None, k*.9); facing(m, 'iwdress', [A, D, R(v1-e, w, r-.12*f), R(v0+e, w, r-.12*f)], -up, None, k*.75)
     for v0, v1 in zip(T, T[1:]): mid = (v0+v1)/2; facing(m, 'iwdress', [P(w*math.cos(v0), ra, s+w*math.sin(v0)), P(w*math.cos(v1), ra, s+w*math.sin(v1)), P(w*math.cos(v1), rb, s+w*math.sin(v1)), P(w*math.cos(v0), rb, s+w*math.sin(v0))], -(t*math.cos(mid)+np.array([0, 0, math.sin(mid)])), None, .62)
 
@@ -147,10 +148,12 @@ def shaft(seed=0, stair=True, slip=None):
         if slip and i in slip: continue
         slab(ts[i]-.02, ts[i+1]+.05, H*(i+1)/(n+1), .24, i, g.uniform(.82, 1.05))
     q = lambda a, z: polar(a, R0-wide+.07, z); bar = lambda a, b, w=.03: m.beam('iwmetal', a, b, w, w, uvrow=(I.v('bar', 0), I.v('bar', 1)), ends=True)
-    top = [(ts[i]+.08, H*(i+1)/(n+1)) for i in range(0, n, 2) if not (slip and (i in slip or i+1 in slip))]
-    for (a, z), (b, y) in zip(top, top[1:]):
-        bar(q(a, z), q(a, z+.98), .032)
-        if b-a < .8: bar(q(a, z+.97), q(b, y+.97), .036)
+    whole = [i for i in range(n) if not (slip and i in slip)]; runs = []
+    for i in whole: runs[-1].append(i) if runs and runs[-1][-1] == i-1 else runs.append([i])
+    for run_ in runs:                                                  # a rail from post to post, bent to the round, with a post at each end of it
+        T_ = [(ts[i]+.10, H*(i+1)/(n+1)) for i in run_]; [bar(q(a, z-.02), q(a, z+.98), .034) for k_, (a, z) in enumerate(T_) if k_ % 2 == 0 or k_ == len(T_)-1]
+        for (a, z), (b, y) in zip(T_, T_[1:]): c_ = (a+b)/2; [bar(q(a, z+h_), q(c_, (z+y)/2+h_), w_) or bar(q(c_, (z+y)/2+h_), q(b, y+h_), w_) for h_, w_ in ((.97, .038), (.50, .022))]
+    for i in whole: a_ = (ts[i]+ts[i+1])/2; craft.member(m, polar(a_, R0+.05, H*(i+1)/(n+1)-.62), polar(a_, R0-wide+.16, H*(i+1)/(n+1)-.27), .15, .16, STONE_BAR, 'one', 'one', arris=.03)          # a corbel under each
     return m
 
 
@@ -245,6 +248,7 @@ def stack(tilts=((3, -8), (6, 11), (-4, -10)), seed=0, crown='broken', sink=1.4,
     m = Mesh(); z = -sink; x = y = 0.; m.ledges = []
     for i, (a, b) in enumerate(tilts):
         last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 3, crown if last else None, r=r, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high, sill=1.65 if door == i else 0., **({'low': SOUTH-.25} if last and crown == 'broken' else {})), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
+        if i: k_ = Mesh(); ringwall(k_, r*.965, -1.9, .06, 'iwdress', False, n=36, col=.62); m.add(tilt(k_, a, b), (x, y, z))          # what fills the crack behind the wedges
         if door == i: m.door = (R @ polar(SOUTH-.3, r-.12, 1.65)+[x, y, z], R @ polar(SOUTH-.3, 1, 0))
         if last: m.top = (R, np.array([x, y, z]), r); break
         g = np.random.default_rng(seed+i); q = r*.985; N = 28; A = np.linspace(0, TAU, N+1); rings = [(1.004, -.02), (.93, .10), (.80, .22), (.55, .30), (0., .34)]; G = np.array([[R @ polar(t, q*k, high-.05+h+(.09*math.sin(5*t+k*7+seed) if .5 < k < 1 else 0))+[x, y, z] for t in A] for k, h in rings]); m.grid('iwearth', G, G[..., :2]/BAY, np.array([.62, .74, .42]), True)

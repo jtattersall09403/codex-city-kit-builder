@@ -10,11 +10,11 @@ from drift import pole, TONE
 from vault import block, rnd
 
 
-def limb(m, path, radii, sides=6, col=1., flat=1.):
+def limb(m, path, radii, sides=6, col=1., flat=1., bark=False):
     """A root: a tube along a path that thins, its bark running with it."""
     P = np.asarray(path, float); R = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, len(radii)), radii); d = np.gradient(P, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; x = np.cross(d[0], (.3, .9, .2)); x /= np.linalg.norm(x); A = np.linspace(0, math.tau, sides+1); G = []; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     for p, t, r in zip(P, d, R): x = x-t*(x @ t); x /= np.linalg.norm(x); y = np.cross(t, x); G.append([p+(x*math.cos(a)+y*math.sin(a)*flat)*r*(1+.12*math.sin(3*a+7*p[2])) for a in A])
-    big = float(R.max()) > .15                                            # a trunk or a great root shows the long grain of wood, a lesser one the bark of the fibre sheet
+    big = float(R.max()) > .15 and not bark                                            # a trunk or a great root shows the long grain of wood, a lesser one the bark of the fibre sheet
     if big: k = max(1, min(sides//2, round(math.tau*float(np.median(R))/.5))); U = np.stack(np.broadcast_arrays(run[:, None]/W.metres*.7, W.v('beam0', .04+.92*np.abs((np.linspace(0, 1, sides+1)*k*2+1) % 2-1)[None])), -1); m.grid('iwwood', np.array(G)[:, ::-1], U[:, ::-1], np.broadcast_to(np.asarray(col, float), 3)*np.ones((len(P), sides+1, 3)), True); return
     k = max(1, min(sides//2, round(math.tau*float(np.median(R))/.42))); U = np.stack(np.broadcast_arrays(run[:, None]/F.metres, F.v('bark', .06+.88*np.abs((np.linspace(0, 1, sides+1)*k*2+1) % 2-1)[None])), -1); m.grid('iwfibre', np.array(G)[:, ::-1], U[:, ::-1], np.broadcast_to(np.asarray(col, float), 3)*np.ones((len(P), sides+1, 3)), True)
 
@@ -37,8 +37,8 @@ def wallroots(seed=0, wide=2.6, high=3.2, n=9, thick=.09):
     m = Mesh(); g = rnd(seed, 42)
     def run(x, z, r, L, side, depth):
         P = []; k = max(5, int(L/.2))
-        for i in range(k+1): t = i/k; P.append((x, -r*.45-.02-.10*max(0, .25-z)*(z < .25), max(z, .03))); x += side*.10*g.uniform(.0, 1.1)+g.normal(0, .045); z -= L/k*g.uniform(.65, 1.05); side = side*.93+g.normal(0, .35)
-        limb(m, P, [r, r*.8, r*.45, r*.12], 6 if r > .03 else 4, g.uniform(.6, .95)*np.array([1., .96, .88]), .7)
+        for i in range(k+1): t = i/k; P.append((x, -r*.62-.02-.10*max(0, .25-z)*(z < .25)-.10*math.exp(-((z-2.06)/.16)**2)-.10*(z < .60), max(z, .03))); x += side*.10*g.uniform(.0, 1.1)+g.normal(0, .045); z -= L/k*g.uniform(.65, 1.05); side = side*.93+g.normal(0, .35)
+        limb(m, P, [r, r*.8, r*.45, r*.12], 6 if r > .03 else 4, g.uniform(.6, .95)*np.array([1., .96, .88]), .92)
         if depth:
             for j in range(int(g.integers(1, 4))): q = P[int(g.integers(k//4, k))]; run(q[0], q[2], r*.5, L*.5, g.choice([-1.6, 1.6]), depth-1)
     for i in range(n): run((i+.5)/n*wide-wide/2+g.uniform(-.15, .15), high-g.uniform(0, .3), thick*g.uniform(.35, 1.1), high*g.uniform(.5, 1.12), g.uniform(-1, 1), 2)
@@ -51,29 +51,31 @@ def boughroot(seed=0, high=5., out=2.2, n=5, thick=.26):
     for i in range(n):
         x = (i-(n-1)/2)*.42+g.uniform(-.15, .15); r = thick*g.uniform(.5, 1.05); s = np.sign(x) or 1; h = high*g.uniform(.72, 1.02); e = out*g.uniform(.6, 1.25); X = x*3.4+g.uniform(-.7, .7)
         P = [(x*.5, .7, h+.15), (x*.8, .0, h), (x*1.2, -r*.9-.05, h-.7), (x*1.7+g.normal(0, .15), -r-.05, h*.55), (x*2.3+g.normal(0, .2), -r-.16, h*.22), (x*2.9, -e*.5, .16), (X, -e, .02), (X*1.15, -e*1.4, -.45)]
-        T = np.linspace(0, 1, 18); k = np.linspace(0, 1, len(P)); from scipy.interpolate import PchipInterpolator; C = PchipInterpolator(k, np.array(P))(T); C[1:-1] += g.normal(0, .035, (16, 3)); limb(m, C, [r*.9, r*1.05, r*.95, r*.8, r*.62, r*.25], 9, g.uniform(.66, .95)*np.array([1., .96, .88])); m.hull([C[j]+[a, b, 0] for j in (12, 15) for a in (-r*.6, r*.6) for b in (-r*.6, r*.6)]+[C[12]+[0, 0, r], C[15]+[0, 0, r]])
-        for j in range(5): q = int(g.integers(3, 15)); v = np.array([g.choice([-1, 1])*g.uniform(.4, 1.), -.12, -g.uniform(.4, .9)]); limb(m, [C[q], C[q]+v*.4+[0, -.04, 0], C[q]+v*g.uniform(.7, 1.3)], [r*.34, r*.2, .012], 5, g.uniform(.6, .9))
+        T = np.linspace(0, 1, 18); k = np.linspace(0, 1, len(P)); from scipy.interpolate import PchipInterpolator; C = PchipInterpolator(k, np.array(P))(T); C[1:-1] += g.normal(0, .035, (16, 3)); limb(m, C, [r*.9, r*1.05, r*.95, r*.8, r*.62, r*.25], 12, g.uniform(.66, .95)*np.array([1., .96, .88]), 1., True); m.hull([C[j]+[a, b, 0] for j in (12, 15) for a in (-r*.6, r*.6) for b in (-r*.6, r*.6)]+[C[12]+[0, 0, r], C[15]+[0, 0, r]])
+        for j in range(6):                                              # lesser ones leave it, feel down the stone and end in it
+            q = int(g.integers(3, 12)); s_ = g.choice([-1, 1]); L = g.uniform(.7, 1.5); W_ = [C[q]+[s_*L*.42*math.sin(t*1.5)+.05*math.sin(9*t+j), -.03-.05*math.sin(t*3.1), -L*t] for t in np.linspace(0, 1, 8)]; W_ = [w for w in W_ if w[2] > .02]
+            if len(W_) > 3: limb(m, W_, [r*.36, r*.26, r*.16, .015], 7, g.uniform(.6, .9), 1., True)
     return m
 
 
 def greatroot(seed=0, drop=3.8, thick=.42, spread=2.1, n=9):
     """One root as thick as a man that has come down through a vault and spread its feet over the floor, with lesser ones wound about it. It hangs from z = drop and stands on z = 0."""
     m = Mesh(); g = rnd(seed, 50); b = g.uniform(-.25, .25, 2)
-    limb(m, [(b[0], b[1], drop+.5), (b[0]*.9, b[1]*.9, drop-.4), (b[0]*.3, b[1]*.2, drop*.62), (-b[0]*.3, 0, drop*.36), (0, 0, .45), (0, 0, .05)], [thick*.72, thick*.80, thick*.88, thick, thick*1.25, thick*1.5], 14, (.86, .82, .72))
+    limb(m, [(b[0], b[1], drop+.5), (b[0]*.9, b[1]*.9, drop-.4), (b[0]*.3, b[1]*.2, drop*.62), (-b[0]*.3, 0, drop*.36), (0, 0, .45), (0, 0, .05)], [thick*.72, thick*.80, thick*.88, thick, thick*1.25, thick*1.5], 20, (.86, .82, .72), 1., True)
     for i in range(n):
-        a = math.tau*i/n+g.uniform(-.25, .25); d = np.array([math.cos(a), math.sin(a), 0]); t = np.array([-d[1], d[0], 0])*g.uniform(-.5, .5); L = spread*g.uniform(.65, 1.2); r = thick*g.uniform(.30, .52); limb(m, [d*thick*.45+[0, 0, 1.25], d*thick*.95+[0, 0, .62], d*L*.45+t*.3+[0, 0, .26], d*L*.72+t+[0, 0, .10], d*L+t*1.5+[0, 0, -.06]], [r*.8, r*1.1, r*.8, r*.5, r*.12], 8, g.uniform(.72, .95)*np.array([1., .96, .86]))
+        a = math.tau*i/n+g.uniform(-.25, .25); d = np.array([math.cos(a), math.sin(a), 0]); t = np.array([-d[1], d[0], 0])*g.uniform(-.5, .5); L = spread*g.uniform(.65, 1.2); r = thick*g.uniform(.30, .52); limb(m, [d*thick*.45+[0, 0, 1.25], d*thick*.95+[0, 0, .62], d*L*.45+t*.3+[0, 0, .26], d*L*.72+t+[0, 0, .10], d*L+t*1.5+[0, 0, -.06]], [r*.8, r*1.1, r*.8, r*.5, r*.12], 10, g.uniform(.72, .95)*np.array([1., .96, .86]), 1., True)
         limb(m, [d*L*.5+t*.35+[0, 0, .2], d*L*.8-t*.6+[0, 0, .08], d*L*1.15-t*1.3+[0, 0, -.03]], [r*.4, r*.25, .012], 5, g.uniform(.7, .9))
     for i in range(6):
-        a = i*1.1+g.uniform(0, .6); A = np.linspace(0, 1, 12); w = g.choice([-1, 1])*g.uniform(1.2, 3.4); limb(m, [np.array([math.cos(a+w*t), math.sin(a+w*t), 0])*(thick*(.92+.35*max(0, .3-t)))+[0, 0, drop+.3-(drop+.2)*t] for t in A], [.09, .07, .05, .03], 6, g.uniform(.6, .85))
+        a = i*1.1+g.uniform(0, .6); A = np.linspace(0, 1, 12); w = g.choice([-1, 1])*g.uniform(1.2, 3.4); limb(m, [np.array([math.cos(a+w*t), math.sin(a+w*t), 0])*(thick*(.92+.35*max(0, .3-t)))+[.03*math.sin(11*t+i), .03*math.cos(9*t+i), drop+.3-(drop+.2)*t] for t in np.linspace(0, 1, 22)], [.12, .10, .08, .05], 8, g.uniform(.6, .85), 1., True)
     for i in range(20): a, q = g.uniform(0, 6.3), g.uniform(.4, 1.3); p = np.array([q*math.cos(a), q*math.sin(a), drop+.2]); L = g.uniform(.4, 1.6); limb(m, [p, p+[g.normal(0, .1), g.normal(0, .1), -L*.5], p+[g.normal(0, .18), g.normal(0, .18), -L]], [.03, .018, .005], 4, g.uniform(.6, .9))
     m.solid((0, 0, drop/2), (thick*1.7, thick*1.7, drop)); m.solid((0, 0, .15), (thick*3.4, thick*3.4, .3)); return m
 
 
-def pads(seed=0, r=2.6, n=30):
+def pads(seed=0, r=2.4, n=74):
     """Lily leaves and floating weed on still water at z = 0."""
     m = Mesh(); g = rnd(seed, 51); C = leaf.cells(LEAF); u0, v0, u1, v1 = C['mat']
-    for i in range(7): x, y = g.normal(0, r*.5, 2); a = g.uniform(0, 6.3); w, h = g.uniform(.7, 1.5, 2); d, e = np.array([math.cos(a), math.sin(a), 0])*w, np.array([-math.sin(a), math.cos(a), 0])*h; p = np.array([x, y, .012+.002*i]); m.quad('iwleaf', p-d-e, p+d-e, p+d+e, p-d+e, [(u0, 1-v1), (u1, 1-v1), (u1, 1-v0), (u0, 1-v0)], g.uniform(.7, 1.05)*np.array([.95, 1.1, .6]), [(0, 0, 1)]*4)
-    for i in range(n): x, y = g.normal(0, r*.6, 2); q = g.uniform(.10, .24); t0 = g.uniform(0, 6.3); A = np.linspace(.25, math.tau-.25, 9)+t0; z = .024+.004*(i % 4); P = [(x, y, z-.004)]+[(x+q*math.cos(a), y+q*math.sin(a), z+.012*math.sin(3*a)) for a in A]; m.poly('iwchalk', np.array(P), None, g.uniform(.75, 1.1)*np.array([.30, .46, .16]))
+    for i in range(0): x, y = g.normal(0, r*.5, 2); a = g.uniform(0, 6.3); w, h = g.uniform(.7, 1.5, 2); d, e = np.array([math.cos(a), math.sin(a), 0])*w, np.array([-math.sin(a), math.cos(a), 0])*h; p = np.array([x, y, .012+.002*i]); m.quad('iwleaf', p-d-e, p+d-e, p+d+e, p-d+e, [(u0, 1-v1), (u1, 1-v1), (u1, 1-v0), (u0, 1-v0)], g.uniform(.7, 1.05)*np.array([.95, 1.1, .6]), [(0, 0, 1)]*4)
+    for i in range(n): x, y = g.normal(0, r*.6, 2); q = g.uniform(.07, .23); t0 = g.uniform(0, 6.3); A = np.linspace(.25, math.tau-.25, 9)+t0; z = .024+.004*(i % 4); P = [(x, y, z-.004)]+[(x+q*math.cos(a), y+q*math.sin(a), z+.012*math.sin(3*a)) for a in A]; m.poly('iwchalk', np.array(P), None, g.uniform(.75, 1.1)*np.array([.30, .46, .16]))
     return m
 
 
@@ -132,7 +134,7 @@ def seals(seed=0, at=((-.95, 2.32, .62), (-.30, 2.62, .30), (.92, 2.34, .44)), r
     m = Mesh()
     for i, (x, z, L) in enumerate(at):
         ironwork.ring(m, (x, -.04, z), (0, -1, 0), .035, .010, I); craft.chain(m, craft.sag((x, -.06, z-.03), (x+.02, -.07, z-L), 0, max(3, int(L/.12))), I, 'bar', .055, .008); c = (x+.02, -.07, z-L-r)
-        craft.pin(m, (c[0], -.055, c[2]), (c[0], -.085, c[2]), r, B, 'plate', sides=14, heads=(True, True), head=1.); ironwork.ring(m, (c[0], -.088, c[2]), (0, -1, 0), r*.72, .007, B); [m.beam('iwmetal', (c[0]-r*.4*q, -.09, c[2]-r*.35), (c[0], -.09, c[2]+r*.4), .010, .006, uvrow=(B.v('bar', 0), B.v('bar', 1))) for q in (-1, 1)]
+        craft.pin(m, (c[0], -.055, c[2]), (c[0], -.085, c[2]), r, B, 'plate', sides=14, heads=(True, True), head=.12); ironwork.ring(m, (c[0], -.088, c[2]), (0, -1, 0), r*.72, .007, B); [m.beam('iwmetal', (c[0]-r*.4*q, -.09, c[2]-r*.35), (c[0], -.09, c[2]+r*.4), .010, .006, uvrow=(B.v('bar', 0), B.v('bar', 1))) for q in (-1, 1)]
     return m
 
 
@@ -171,10 +173,10 @@ def shackles(seed=0):
 
 def bedding(m, at, size=(1.92, .80), seed=0, row='linen', yaw=0.):
     """A straw mattress with a flat pillow and a blanket thrown back over it, one edge hanging: laid on boards at `at`, its length along x."""
-    g = np.random.default_rng([abs(int(seed)), 64]); L, D = size; c, s = math.cos(yaw), math.sin(yaw); T = lambda P: np.stack((P[..., 0]*c-P[..., 1]*s, P[..., 0]*s+P[..., 1]*c, P[..., 2]), -1)+np.asarray(at, float); u = np.linspace(-1, 1, 11); w = np.linspace(-1, 1, 9); X, Y = np.meshgrid(u, w); e = 1-np.maximum(np.abs(X)**8, np.abs(Y)**6); ph = g.uniform(0, 6, 4); Z = .13*np.sqrt(np.clip(e, 0, 1))+.014*np.sin(5*X+ph[0])*np.sin(4*Y+ph[1]); P = T(np.stack((X*L/2, Y*D/2, Z), -1)); m.grid('iwcloth', P, np.stack((X*L/2/DYES.metres, DYES.v('linen', .3+.2*Y)), -1), (.86, .78, .62), True)
-    q = np.stack((X*.20-L/2+.24, Y*D*.36, .10+.10*np.sqrt(np.clip(e, 0, 1))), -1); m.grid('iwcloth', T(q), np.stack((X*.05, DYES.v('linen', .2+.12*Y)), -1), (1., .95, .84), True)
-    a = g.uniform(-.25, .1); U, V = np.meshgrid(np.linspace(0, 1, 15), np.linspace(0, 1, 12)); bx = -L/2+.55+a+U*(L-.62-a)+.05*np.sin(5*V+ph[2]); ay = D/2-.02-V*(D+.34); over = np.clip(-(ay+D/2), 0, 1); by = np.maximum(ay, -D/2-.03-.02*np.sin(9*U)); hz = .155+.030*np.sin(6.5*U+3*V+ph[3])*np.sin(5*V+ph[0])+.02*np.sin(13*U+ph[1])-over*(.9+.12*np.sin(4*U+ph[2]))-.09*np.clip((ay-D/2+.10)/.1, 0, 1)
-    m.grid('iwcloth', T(np.stack((bx, by, hz), -1))[:, ::-1], np.stack((U[:, ::-1]*L/DYES.metres, DYES.v(row, .06+.86*V[:, ::-1])), -1), np.clip(.95+3*(hz-.155), .55, 1.15)[:, ::-1, None]*np.ones(3), True); return m
+    g = np.random.default_rng([abs(int(seed)), 64]); L, D = size; c, s = math.cos(yaw), math.sin(yaw); T = lambda P: np.stack((P[..., 0]*c-P[..., 1]*s, P[..., 0]*s+P[..., 1]*c, P[..., 2]), -1)+np.asarray(at, float); u = np.linspace(-1, 1, 11); w = np.linspace(-1, 1, 9); X, Y = np.meshgrid(u, w); e = 1-np.maximum(np.abs(X)**8, np.abs(Y)**6); ph = g.uniform(0, 6, 4); Z = .19*np.sqrt(np.clip(e, 0, 1))+.014*np.sin(5*X+ph[0])*np.sin(4*Y+ph[1]); P = T(np.stack((X*L/2, Y*D/2, Z), -1)); m.grid('iwcloth', P, np.stack((X*L/2/DYES.metres, DYES.v('linen', .3+.2*Y)), -1), (1.15, 1.04, .82), True)
+    q = np.stack((X*.20-L/2+.24, Y*D*.36, .16+.10*np.sqrt(np.clip(e, 0, 1))), -1); m.grid('iwcloth', T(q), np.stack((X*.05, DYES.v('linen', .2+.12*Y)), -1), (1., .95, .84), True)
+    a = g.uniform(-.25, .1); U, V = np.meshgrid(np.linspace(0, 1, 15), np.linspace(0, 1, 12)); bx = -L/2+.55+a+U*(L-.62-a)+.05*np.sin(5*V+ph[2]); ay = D/2-.02-V*(D+.34); over = np.clip(-(ay+D/2), 0, 1); by = np.maximum(ay, -D/2-.03-.02*np.sin(9*U)); hz = .215+.030*np.sin(6.5*U+3*V+ph[3])*np.sin(5*V+ph[0])+.02*np.sin(13*U+ph[1])-over*(.9+.12*np.sin(4*U+ph[2]))-.09*np.clip((ay-D/2+.10)/.1, 0, 1)
+    m.grid('iwcloth', T(np.stack((bx, by, hz), -1))[:, ::-1], np.stack((U[:, ::-1]*L/DYES.metres, DYES.v(row, .06+.86*V[:, ::-1])), -1), np.clip(.95+3*(hz-.215), .55, 1.15)[:, ::-1, None]*np.ones(3), True); return m
 
 
 def bunk(seed=0, state='whole', levels=2, made=True):

@@ -18,6 +18,7 @@ def tone(foot=.5, pale=1.0, soot=(), smoke=None):
         if smoke is not None: q = np.clip((P[:, 2]-smoke-.22*n)/.35, 0, 1); C = C*(1-q[:, None]*np.array([.80, .83, .87]))
         band = np.clip(1-np.abs(P[:, 2]-1.62-.10*np.sin(P[:, 0]*.6)-.05*n)/.05, 0, 1)*(n > -.25)*(N[:, 2] < .6)*(smoke is not None); C = C*(1-.62*band[:, None])
         for x, y, z, r in soot: q = np.clip(1.25-np.linalg.norm((P-[x, y, z])*[1, 1, .6], axis=1)/r, 0, 1); C = C*(1-.72*q[:, None])
+        up = np.clip((N[:, 2]-.75)/.2, 0, 1)*(P[:, 2] < .25); C = C*(1-up[:, None]*(np.array([.30, .38, .52])*(.75+.45*n)[:, None]))          # what is walked on is grey with boots
         return np.clip(C, 0, 1.15)
     return f
 
@@ -110,7 +111,7 @@ def leaf(seed=0, w=.98, h=2.02):
         for i in range(4): craft.member(m, ((i+.5)*w/4, 0, .02), ((i+.5)*w/4+g.uniform(-.006, .006), 0, h-g.uniform(0, .03)), w/4-.006, .045, W, f'board{i}', seed=seed+i, col=T(), up=(0, 1, 0))
         for z in (.32, 1.05, h-.28): [craft.member(m, (.03, y, z), (w-.03, y, z), .13, .03, W, 'board2', seed=int(z*9), col=T()*.9, up=(0, 1, 0)) for y in (-.034, .034)]
     else:
-        craft.member(m, (.02, 0, h/2), (w-.02, 0, h/2), h-.06, .022, W, 'board1', seed=seed, col=T()*.8, up=(0, 1, 0))
+        [craft.member(m, ((i+.5)*w/5, 0, .04), ((i+.5)*w/5, 0, h-.04), w/5-.003, .022, W, f'board{i % 4}', seed=seed+i, col=T()*.8, up=(0, 1, 0)) for i in range(5)]
         for x in (.065, w/2, w-.065): craft.member(m, (x, 0, .0), (x, 0, h), .12, .055, W, 'beam1', seed=int(x*9), col=T(), up=(0, 1, 0))
         for z in (.10, .74, 1.36, h-.07): craft.member(m, (.0, 0, z), (w, 0, z), .13, .060, W, 'board3', seed=int(z*7), col=T(), up=(0, 1, 0))
     for y in (-.04, .04): from lite import ironwork; ironwork.ring(m, (w-.10, y, 1.0), (0, 1 if y > 0 else -1, 0), .05, .010, I)
@@ -129,17 +130,30 @@ def fort(size=(16., 13.), high=7.2, seed=0, keep=(-3.4, 2.6, 7.4, 6.4, 12.6), to
             v = a if n == 0 else b; k = 1.75 if n == 0 else 1.9; u = np.where(np.abs(np.abs(X-x0)-hw+lean_*top) < np.abs(np.abs(Y-y0)-hd+lean_*top), Y-y0, X-x0); gap = np.abs(((u/k+.5+.10*np.sin(u*1.3+seed)) % 1)-.5)*k; notch = np.maximum(.42+.10*np.sin(u*2.1+seed)-gap, 0)*0+gap-(.40+.10*np.sin(u*1.7+seed+n)); v = np.maximum(v, -np.maximum(notch, (top-.80-.18*np.sin(u*.9+n))-Z)); a, b = (v, b) if n == 0 else (a, v)
         inner = boxd(P, (kx-kw/2+1.0, ky-kd/2+1.0, kt-1.3), (kx+kw/2-1.0, ky+kd/2-1.0, kt+4), .4); b = np.maximum(b, -inner); cin = np.maximum(r-(tr-.85), (tt-1.1)-Z); an = np.arctan2(Y-ty, X-tx)*tr; gap = np.abs(((an/1.7+.5) % 1)-.5)*1.7-.36; c = np.maximum(np.maximum(c, -cin), -np.maximum(gap, tt-.75-Z))
         for bx, by, br_, bt in ((-w+.2, -d+.2, 2.1, high-.6), (w-.2, -d+.2, 2.3, high-.3), (w*.42, -d-.1, 1.5, high-2.0), (-w+.1, d*.1, 1.6, high-1.6), (-w+.2, d-.2, 2.2, high-.8), (w*.1, d+.1, 1.6, high-1.4)):          # the corners were left fat, and a few ribs between them
-            q = np.maximum((np.hypot(X-bx, Y-by)-(br_-.17*np.clip(Z, 0, bt)))*.95, Z-bt); a = hollow.any_of(a, q, soft=.7)
-        v = hollow.any_of(a, b, c, soft=.55)
+            q = np.maximum((np.hypot(X-bx, Y-by)-(br_-.17*np.clip(Z, 0, bt)))*.95, Z-bt); a = hollow.any_of(a, q, soft=.32)
+        v = hollow.any_of(a, b, c, soft=.28)
         # the bridge: a wall of rock with a hole worn and cut through it
         br = np.maximum(np.abs(X-gx)-(1.75+.22*np.clip(gz-Z, 0, 9)*.8), np.maximum(Z-gz, np.maximum(-d-L-Y, Y+d-2.2))); hole = hollow.ball(P, (gx, -d-L*.52, .6), (4., L*.36, gz-1.45)); v = hollow.any_of(v, np.maximum(br, -hole), soft=.35)
         v = np.maximum(v, -hollow.way(P, [(gx, -d-1.6, gz), (gx, -d+3.6, gz)], .92, 2.45, .5))
-        for x, y, z, side in windows: h = np.array([.17, 1.6, .52]) if side in 'ns' else np.array([1.6, .17, .52]); q = np.abs(P-[x, y, z])-h; v = np.maximum(v, -(np.linalg.norm(np.maximum(q, 0), axis=-1)+np.minimum(q.max(-1), 0)))
+        for x, y, z, side in (): h = np.array([.17, 1.6, .52]) if side in 'ns' else np.array([1.6, .17, .52]); q = np.abs(P-[x, y, z])-h; v = np.maximum(v, -(np.linalg.norm(np.maximum(q, 0), axis=-1)+np.minimum(q.max(-1), 0)))
         rib = .034*np.sin((X*.75+Y*.75)*6.+Z*7.+1.2*np.sin(Z*.9))*np.clip(Z, 0, 1)+.15*(np.abs(((Z/1.35+.06*np.sin(X*.8)+.06*np.sin(Y*.7)) % 1)-.5) > .455); return v+rib
     lo, hi = (-w-3.2, -d-L-.1, -.9), (w+3.4, d+2.4, max(kt, tt)+.8)
     def tint(P, N):
         n = _noise(P, 5, 2.6, 4); q = _noise(P*[1, 1, .16], 9, .9, 3); up = np.clip(N[:, 2], 0, 1); down = np.clip(-N[:, 2]*2, 0, 1); C = np.ones((len(P), 3))*(.93+.10*n)[:, None]; run = np.clip(q*1.5-.25, 0, 1)*(1-up)*.42; C = C*(1-1.25*run[:, None]*np.array([.60, .62, .78])); C = C*(1-(np.clip((1.1+.6*n-P[:, 2])/1.5, 0, 1)*.42)[:, None]*np.array([.75, .6, 1.])); C = C*(1-(up*np.clip(.5+n, 0, 1)*.40)[:, None]*np.array([.7, .45, 1.])); return np.clip(C*(1-.35*down[:, None]), 0, 1.12)
-    hollow.skin(m, 'iwchalk', lambda P: -solid(P), lo, hi, cell, .10, 2.1, seed+51, .5, .4, tris=tris, tint=tint, sharp=.62, open_='')
+    hollow.skin(m, 'iwchalk', lambda P: -solid(P), lo, hi, cell, .055, 2.1, seed+51, .5, .4, tris=tris, tint=tint, sharp=.62, open_='')
+    F3 = np.concatenate([p[0] for p in m.parts['iwchalk']]); from embreex.rtcore_scene import EmbreeScene; from embreex.mesh_construction import TriangleMesh; E = EmbreeScene(); TriangleMesh(E, F3.astype('f4'))
+    for x, y, z, side in windows:                                        # each slot was cut square into a panel dressed flat for it, with a hood and a sill left standing
+        o = dict(n=(0, 1), s=(0, -1), e=(1, 0), w=(-1, 0))[side]; n = np.array([*o, 0.]); t = np.array([-o[1], o[0], 0.]); yaw = math.atan2(o[1], o[0])+math.pi/2; c = np.array([x, y, z], float); hit = []
+        for u in (-.45, 0, .45):
+            for w_ in (-.6, 0, .7): q = c+t*u+[0, 0, w_]+n*6; r = E.run(q[None].astype('f4'), -n[None].astype('f4'), query='DISTANCE'); hit.append(6-float(r[0]))
+        f = min(max(np.median(hit), max(hit)-.45), max(hit)); B = c+n*f; q = lambda u, d_, w_: B+t*u+n*d_+[0, 0, w_]
+        for s in (-1, 1): block(m, q(s*.40, -.28, -.72), (.40, .80, 1.62), 'iwchalk', .035, yaw, .96, 'b', .012, int(9+s+x))
+        block(m, q(0, -.22, .88), (1.34, .96, .26), 'iwchalk', .05, yaw, 1.0, '', .015, int(3+abs(y))); block(m, q(0, -.20, -.92), (1.24, .98, .20), 'iwchalk', .05, yaw, 1.0, '', .015, int(5+abs(x))); Q = np.array([q(-.21, -.38, -.75), q(.21, -.38, -.75), q(.21, -.38, .9), q(-.21, -.38, .9)]); k = np.cross(Q[1]-Q[0], Q[2]-Q[0]) @ n < 0; m.quad('iwearth', *(Q[::-1] if k else Q), None, .05)
+    for s in (-1, 1):                                                   # the gate's own frame, and a low wall each side of the bridge, worn through in places
+        for j in range(4): block(m, (gx+s*(.80+.03*(j % 2)), -d+2.45, gz+j*.55), (.34+.06*(j % 2), .46, .545), 'iwchalk', .035, 0, .94+.04*(j % 2), 'b', .012, j+9)
+        g_ = np.random.default_rng(seed+int(s)+3); yy = -d-.9
+        while yy > -d-L+.5: l_ = g_.uniform(.7, 1.3); (g_.random() > .20) and block(m, (gx+s*1.52, yy-l_/2, gz-.12), (.40, l_-.03, g_.uniform(.42, .66)), 'iwchalk', .07, 0, g_.uniform(.9, 1.02), 'b', .035, int(g_.integers(99))); yy -= l_
+    for i in range(5): block(m, (gx+(i-2)*.42, -d+2.42, gz+2.2+.10*(2-abs(i-2))), (.41, .50, .40), 'iwchalk', .035, 0, .98-.03*(i % 2), '', .012, i+20)
     top = high-1.25; m.solid((0, 0, gz/2-.3), (2*w-1., 2*d-1., gz+.6)); m.solid((0, 1.7, (gz+top)/2), (2*w-1., 2*d-4.4, top-gz)); [m.solid(((a+b)/2, -d+1.9, (gz+top)/2), (b-a, 3.4, top-gz)) for a, b in ((-w+.5, gx-.95), (gx+.95, w-.5))]          # solid to the gate's sill; over it, the way in is left open
     [m.solid((s*(w-.35), 0, high/2), (1.6, 2*d, high)) for s in (-1, 1)]; m.solid((0, d-.35, high/2), (2*w, 1.6, high)); [m.solid(((a+b)/2, -d+.35, high/2), (b-a, 1.6, high)) for a, b in ((-w, gx-.95), (gx+.95, w))]; m.solid((gx, -d+.35, gz/2), (1.9, 1.6, gz)); m.solid((gx, -d-L/2, gz-.5), (3.4, L, 1.)); m.solid((kx, ky, kt/2), (kw-.6, kd-.6, kt-1.3)); m.solid((tx, ty, tt/2), (tr*1.7, tr*1.7, tt-1.))
     if stair:                                                           # up the east face, each step cut square and then trodden hollow

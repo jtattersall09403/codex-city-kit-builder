@@ -109,8 +109,8 @@ def cart(seed=0, wreck=False, fill=None):
         craft.pin(m, (s*.34, -.40, .17), (s*.34, .40, .17), .026, I, 'bar')
         for q in (-1, 1):
             if wreck and s*q > 0 and s > 0: continue
-            for r, y0, y1 in ((.175, .27, .295), (.145, .295, .345), (.055, .345, .385)): craft.pin(m, (s*.34, q*y0, .17), (s*.34, q*y1, .17), r, I, 'plate', sides=12, heads=(False, True), head=1.)
-    craft.hoop if 0 else None; ironwork.ring(m, (L*.53, 0, z-.04), (1, 0, 0), .05, .014, I); ironwork.ring(m, (-L*.53, 0, z-.04), (-1, 0, 0), .05, .014, I)
+            for r, y0, y1 in ((.175, .27, .295), (.145, .295, .345), (.055, .345, .385)): craft.pin(m, (s*.34, q*y0, .17), (s*.34, q*y1, .17), r, I, 'plate', sides=16, heads=(False, True), head=.10)
+    0 if wreck else ironwork.ring(m, (L*.53, 0, z-.04), (1, 0, 0), .05, .014, I); 0 if wreck else ironwork.ring(m, (-L*.53, 0, z-.04), (-1, 0, 0), .05, .014, I)
     if fill: heap(m, (0, 0, z+h*.62), (L*.44, w*.42, .22), 16, seed, 'iwrock', dict(rock=(1., .95, .9), gold=(1.7, 1.30, .60)).get(fill, 1.), .20)
     m.solid((0, 0, .60), (L, w, .92)); return m
 
@@ -135,13 +135,14 @@ def heap(m, at, half, n, seed, mat='iwstone', col=1., big=.34, mats=None, core=T
     return m
 
 
-def vein(seed=0, long=3.6, wide=.30, rich=1.):
+def vein(seed=0, long=3.6, wide=.30, rich=1., rock=None):
     """White quartz in a drift's side, with gold in it: it runs along x at the height of a breast, out from the rock at y = 0 toward the south."""
-    m = Mesh(); g = rnd(seed, 60); n = int(long/.16)
+    m = Mesh(); g = rnd(seed, 60); n = int(long/.16); lie = (lambda x, z: 0.) if rock is None else (lambda x, z: rock(x, z))          # rock(x, z): how far north of y = 0 the face lies there
+    def put(p, *a): p = np.asarray(p, float); p[1] = lie(p[0], p[2])+p[1]; stone(m, p, *a)
     for i in range(n):
         x = -long/2+long*(i+.5)/n; z = 1.25+.22*math.sin(x*1.6+seed)+.10*math.sin(x*4.1); w = wide*(.55+.45*math.sin(x*2.3+1)**2)
-        for j in range(4): stone(m, (x+g.normal(0, .06), .045-g.uniform(0, .05), z+g.normal(0, w*.42)), (g.uniform(.05, .13), g.uniform(.05, .10), g.uniform(.04, .10)), seed*70+i*4+j, 'iwdress', g.uniform(.9, 1.35)*np.array([1., .93, .80]), .25)
-        for j in range(int(2*rich)): stone(m, (x+g.normal(0, .08), -.06-g.uniform(0, .05), z+g.normal(0, w*.5)), g.uniform(.018, .05, 3), seed*90+i*5+j, 'iwchalk', np.array([1.15, .76, .20])*g.uniform(.8, 1.15), .25)
+        for j in range(4): put((x+g.normal(0, .06), .0, z+g.normal(0, w*.42)), (g.uniform(.05, .13), g.uniform(.05, .10), g.uniform(.04, .10)), seed*70+i*4+j, 'iwdress', g.uniform(.9, 1.35)*np.array([1., .93, .80]), .25)
+        for j in range(int(2*rich)): put((x+g.normal(0, .08), -.035, z+g.normal(0, w*.5)), g.uniform(.018, .05, 3), seed*90+i*5+j, 'iwchalk', np.array([1.15, .76, .20])*g.uniform(.8, 1.15), .25)
     return m
 
 
@@ -155,7 +156,7 @@ def dripstone(high=5., r=.55, kind='column', seed=0):
     m = Mesh(); g = rnd(seed, 62); c = np.array([.78, .80, .72]); Z = np.linspace(0, 1, 13)
     if kind == 'column': w = np.array([1.9, 1.35, 1.05, .82, .66, .55, .52, .56, .66, .84, 1.1, 1.5, 2.1])*r; revolve(m, [(.12*math.sin(3*t), .10*math.sin(2*t+1), -.3+t*(high+.6)) for t in Z], w*(1+.10*np.sin(Z*37+seed)), 16, col=c, seed=seed, lump=.12); m.solid((0, 0, high/2), (r*1.3, r*1.3, high))
     for i in range(9 if kind == 'tooth' else 5 if kind == 'spike' else 6):
-        a, q = g.uniform(0, 6.3), g.uniform(.0, 1.)*r*(2.4 if kind != 'column' else 2.6); h = high*g.uniform(.12, .34)*(1-.25*q/max(r, .1)/2.4); k = g.uniform(.10, .24)*(1.5 if kind == 'spike' else 1.); x, y = q*math.cos(a), q*math.sin(a); up = kind == 'spike' or kind == 'column' and i % 2; z0, z1 = (-.1, h*.8) if up else (high+.2, high-h); revolve(m, [(x, y, z0+(z1-z0)*t) for t in np.linspace(0, 1, 7)] if up else [(x, y, z1+(z0-z1)*t) for t in np.linspace(0, 1, 7)], (np.array([1.4, 1., .78, .6, .42, .24, .05]) if up else np.array([.04, .2, .36, .55, .75, 1., 1.6]))*k, 8, col=c*g.uniform(.8, 1.05), seed=seed*9+i, lump=.08)
+        a, q = g.uniform(0, 6.3), g.uniform(.0, 1.)*r*(2.4 if kind != 'column' else 2.6); h = high*g.uniform(.12, .34)*(1-.25*q/max(r, .1)/2.4); k = g.uniform(.10, .24)*(1.5 if kind == 'spike' else 1.); x, y = q*math.cos(a), q*math.sin(a); up = kind == 'spike' or kind == 'column' and i % 2; z0, z1 = (-.1, h*.8) if up else (high+.2, high-h); revolve(m, [(x, y, z0+(z1-z0)*t) for t in np.linspace(0, 1, 7)] if up else [(x, y, z1+(z0-z1)*t) for t in np.linspace(0, 1, 7)], (np.array([1.4, 1., .78, .6, .42, .24, .05]) if up else np.array([.04, .2, .36, .55, .75, 1., 1.6]))*k, 11, col=c*g.uniform(.8, 1.05), seed=seed*9+i, lump=.20)
     return m
 
 
@@ -214,7 +215,7 @@ def winch(state='whole', seed=0, w=1.7):
         x = s*w/2
         for y in (-.55, .55): craft.member(m, (x, y, 0), (x, y*.12, z+.05), .15, .15, W, 'beam0', seed=seed+int(y*9), col=c*.95)
         craft.member(m, (x, -.75, .06), (x, .75, .06), .17, .15, W, 'beam1', seed=seed, col=c*.85); craft.member(m, (x, -.30, .46), (x, .30, .46), .10, .12, W, 'beam1', seed=seed+1, col=c); craft.hoop(m, (x, 0, z+.02), (0, 0, 1), .17, .26, .10, I, 'strap')
-        craft.pin(m, (x, 0, z), (s*(w/2+.34), 0, z), .026, I, 'bar'); craft.member(m, (s*(w/2+.30), 0, z), (s*(w/2+.30), .30*s, z-.26*s), .03, .05, I, 'bar', arris=.004); craft.pin(m, (s*(w/2+.28), .30*s, z-.26*s), (s*(w/2+.62), .30*s, z-.26*s), .022, W, 'edge')
+        craft.pin(m, (x, 0, z), (s*(w/2+.26), 0, z), .040, I, 'bar'); craft.member(m, (s*(w/2+.22), -.03*s, z+.026*s), (s*(w/2+.22), .33*s, z-.286*s), .045, .085, I, 'strap', arris=.004); craft.pin(m, (s*(w/2+.20), .30*s, z-.26*s), (s*(w/2+.56), .30*s, z-.26*s), .032, W, 'edge')
     hoist.drum(m, (-w/2+.09, 0, z), (w/2-.09, 0, z), .17, W, 'beam0', (F, 'rope'), 15, .021, cheek=.30, sides=12); [craft.member(m, (-w/2, y, .30), (w/2, y, .30), .12, .10, W, 'beam0', col=c) for y in (-.42, .42)]
     m.solid((0, 0, .65), (w+.2, 1.1, 1.3)); return m
 
@@ -257,7 +258,7 @@ def fungus(seed=0, n=7, high=1.8):
     """Pale shelves that grow out of a post or a wall at y = 0 toward the south, one over another."""
     m = Mesh(); g = rnd(seed, 12)
     for i in range(n):
-        r = g.uniform(.07, .20); x, z = g.normal(0, .10), g.uniform(.15, high); A = np.linspace(math.pi, math.tau, 8); R = [(0., .035), (.6, .042), (.95, .015), (1., -.005), (.7, -.03), (0, -.05)]
+        r = g.uniform(.07, .20); x, z = g.normal(0, .10), g.uniform(.15, high); A = np.linspace(math.pi, math.tau, 8); R = [(0., .070), (.55, .066), (.90, .035), (1., .0), (.72, -.045), (.2, -.10)]
         G = np.array([[(x+r*q*math.cos(a)*(1+.1*math.sin(5*a+i)), r*q*math.sin(a)*.9, z+h*r*4-.25*r*q) for a in A] for q, h in R]); C = np.array([1.05, 1.05, 1.15, 1.2, 1.35, 1.2])[:, None, None]*np.array([.86, 1.0, .84])*np.ones((6, 8, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*3, C, True, flip=False)
     return m
 

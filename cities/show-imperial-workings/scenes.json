@@ -131,16 +131,16 @@
      "name": "the warden's office",
      "room": "PrisonWard",
      "eye": [
-      5.6,
-      1.2,
-      5.9
+      4.9,
+      0.9,
+      5.95
      ],
      "look": [
       -1.2,
-      -1.2,
+      -1.0,
       5.0
      ],
-     "lens": 20
+     "lens": 19
     },
     {
      "name": "the way behind the cells",
@@ -255,16 +255,16 @@
      "name": "down the well stair",
      "room": "SunkenTower",
      "eye": [
-      0.6,
-      -2.0,
+      -0.25,
+      -3.0,
       1.7
      ],
      "look": [
-      -0.6,
-      1.2,
-      -4.5
+      0.5,
+      2.0,
+      -1.6
      ],
-     "lens": 18
+     "lens": 17
     },
     {
      "name": "the drowned guardroom",
@@ -285,16 +285,16 @@
      "name": "the bunks",
      "room": "SunkenTower",
      "eye": [
-      3.4,
-      -4.2,
-      -2.55
+      3.35,
+      -4.6,
+      -2.5
      ],
      "look": [
-      5.0,
-      3.0,
-      -3.3
+      4.9,
+      2.6,
+      -3.2
      ],
-     "lens": 20
+     "lens": 18
     },
     {
      "name": "under the roots",
