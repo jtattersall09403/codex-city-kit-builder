@@ -16,8 +16,6 @@ Each decision with its reason.
 - **Stores find their own place.** `Room.fill` in `cities/show-wreck-timber/place.py` lays small stores on the free floor along what is built, clear of doors, beds, seats and chests, and moves one that does not fit.
 - **The show's kit answers for its sheets.** `tools/solved.py` reads `kits` in scenes.json, so a show whose painters are in its kit passes the check that a city passes.
 
-## Left at 90
+## The reader's sitting, 30 December
 
-- The great ship's skin away from the opened side is long and plain.
-- A seat or two in the ship's hall and under the hung boat stand closer to their neighbours than the check likes. A person reaches each table from another side.
-- The camps are thinner than the count for a `hold`, which was taken in ships' holds and not on a beach.
+One fresh reader saw all 38 pictures: 4 good, 8 basic, 26 broken (and called both finished cities good). **The scenes are not at the bar.** None of it is cured: the lead's order to hand over came while the reader was at work. The findings are in `draft/seen.json`, grouped by cause in [handover.md](handover.md).
