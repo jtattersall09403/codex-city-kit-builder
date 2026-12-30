@@ -30,7 +30,7 @@ R = [
  ("Low-pitched slab roof, whole and holed", "yin lun kao tse net", "make", "farm", "`hide.barn` roof"),
  ("Square stone barn or farmhouse", "net lun yin", "make", "farm", "`hide.barn`"),
  ("Dome of netch hide sewn over hoops, three sizes, lit through", "net", "make", "farm", "Thorn's Dunmer have no light house in their kit; a farm and a camp both use it"),
- ("Round pit with a ramp down its side", "vir kao kha vor", "make", "silk", "`wall.pit`"),
+ ("Round pit with a ramp down its side", "vir kao kha vor", "make", "silk", "`pit.well` with a landing and keeper niches, `wall.pit` for an open shaft"),
  ("Still plank bridge and gangplank", "bal mar kor set_ ove", "make", "street", "`made.planks`"),
  ("*Below ground and inside*",),
  ("Hall in bays of three metres, three widths, ribbed egg vault", "kar bal kao kor ove ten vor dra set_ vir kha mar and_ tse", "make", "street sea ash silk", "`hall.build`"),

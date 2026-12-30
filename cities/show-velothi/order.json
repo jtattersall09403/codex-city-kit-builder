@@ -73,5 +73,15 @@
   "space": "StoneBarn",
   "made_by": "farm_work.py:barn",
   "for": "a swept floor kept under lock until the harvest"
+ },
+ {
+  "space": "ReedGate",
+  "made_by": "silk.py:archer",
+  "for": "the hired archer keeps dry under the stripped silk"
+ },
+ {
+  "space": "FeedingPit",
+  "made_by": "feeding.py:pit",
+  "for": "the apprentice at the foot of the cage ramp"
  }
 ]

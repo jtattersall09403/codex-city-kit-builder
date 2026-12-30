@@ -1,6 +1,703 @@
 {
   "units": "metres",
   "spaces": {
+    "ReedGate": {
+      "kind": "works",
+      "palette": {
+        "stone": "charcoal",
+        "canopy": "dust grey",
+        "basket": "reed yellow"
+      },
+      "leave_free": [
+        "room for the bow on the reed path"
+      ],
+      "groups": {
+        "watch": {
+          "habit": "Leave the approach clear for a bow. Keep payment behind the seat under the silk.",
+          "always": [
+            [
+              "case",
+              "seat"
+            ],
+            [
+              "drink"
+            ]
+          ],
+          "optional": [
+            [
+              "food"
+            ],
+            [
+              "box"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "salvage": {
+          "habit": "Work on a web slab against the wall. Stand the clean lengths clear of the pitch.",
+          "always": [
+            [
+              "cutting-goods"
+            ],
+            [
+              "basket",
+              "pitch"
+            ]
+          ],
+          "optional": [
+            [
+              "cord"
+            ],
+            [
+              "sack"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        }
+      },
+      "things": {
+        "cutting-goods": {
+          "id": "cutting-goods",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the archer",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:01397E",
+            "Skyrim.esm:0800E4",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "binding and cutting clean lengths",
+          "on": "cutting",
+          "extent": [
+            2.5,
+            0.92,
+            0.65
+          ]
+        },
+        "cord": {
+          "id": "cord",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "coils for his traps",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "box": {
+          "id": "box",
+          "piece": "small crate",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "linen for wrapping",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "pitch": {
+          "id": "pitch",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "pitch for a torch",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "basket": {
+          "id": "basket",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "lengths ready to sell",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        },
+        "sack": {
+          "id": "sack",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "spare bindings",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "seat": {
+          "id": "seat",
+          "piece": "stool",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "the archer trims the edges here",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "case": {
+          "id": "case",
+          "piece": "dunmer box",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "the apprentice’s payment",
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "drink": {
+          "id": "drink",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "water from the reeds",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "food": {
+          "id": "food",
+          "piece": "small crate",
+          "role": "store",
+          "user": "a bowman from Thorn",
+          "why": "food for the way back",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        }
+      }
+    },
+    "FeedingPit": {
+      "kind": "temple",
+      "palette": {
+        "metal": "rusty iron",
+        "glass": "ruby",
+        "wool": "oxblood"
+      },
+      "leave_free": [
+        "leave the spiral and the turn below its foot open for the cages",
+        "clear the heads of the wall recesses for the chain and the swing of the cages"
+      ],
+      "groups": {
+        "keepers": {
+          "habit": "Give each keeper a gift by the lamp. Empty a niche where someone has passed first.",
+          "always": [
+            [
+              "keeper-2-goods"
+            ],
+            [
+              "keeper-15-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "keeper-5-goods"
+            ],
+            [
+              "keeper-7-goods"
+            ],
+            [
+              "keeper-9-goods"
+            ],
+            [
+              "keeper-11-goods"
+            ],
+            [
+              "keeper-13-goods"
+            ]
+          ],
+          "take": [
+            2,
+            5
+          ]
+        },
+        "vow": {
+          "habit": "Bring the two keeper urns together below the ramp. Set a cup on the altar above them.",
+          "always": [
+            [
+              "first",
+              "last"
+            ],
+            [
+              "vow-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "salt"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "apprentice": {
+          "habit": "Put the ledger near the bed and the locked case behind it. Keep firewood off the rug.",
+          "always": [
+            [
+              "writing",
+              "list"
+            ],
+            [
+              "bed",
+              "case"
+            ],
+            [
+              "water",
+              "food"
+            ]
+          ],
+          "optional": [
+            [
+              "clothes"
+            ],
+            [
+              "fuel"
+            ],
+            [
+              "rug"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        }
+      },
+      "things": {
+        "keeper-2-goods": {
+          "id": "keeper-2-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-2",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "keeper-5-goods": {
+          "id": "keeper-5-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0B9BD2",
+            "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-5",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "keeper-7-goods": {
+          "id": "keeper-7-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:068521",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-7",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "keeper-9-goods": {
+          "id": "keeper-9-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0B9BCC",
+            "Journey to Baan Malur.esp:0DB1A8"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-9",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "keeper-11-goods": {
+          "id": "keeper-11-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-11",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "keeper-13-goods": {
+          "id": "keeper-13-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0B9BCC",
+            "King of the Murkmire.esp:19DFC8",
+            "Journey to Baan Malur.esp:0A9185"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-13",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "keeper-15-goods": {
+          "id": "keeper-15-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:0B9BD2",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the keeper’s payment left beneath the red lamp",
+          "on": "keeper-15",
+          "extent": [
+            1.04,
+            0.7,
+            0.58
+          ]
+        },
+        "vow-goods": {
+          "id": "vow-goods",
+          "role": "goods",
+          "goods": "offerings",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0B9BCC",
+            "Skyrim.esm:02F44C",
+            "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:063B42",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:0B9BD2"
+          ],
+          "why": "a cup for the last of the household and a ruby for Mephala",
+          "on": "vow",
+          "extent": [
+            1.93,
+            0.74,
+            0.78
+          ]
+        },
+        "bed": {
+          "id": "bed",
+          "piece": "sleeping pallet",
+          "role": "bed",
+          "user": "the apprentice of House Cardruhn",
+          "must": true,
+          "why": "a portable pallet carried down the ramp",
+          "size": [
+            0.849,
+            2.004,
+            0.935
+          ],
+          "extent": [
+            0.909,
+            2.064,
+            0.935
+          ]
+        },
+        "rug": {
+          "id": "rug",
+          "piece": "woven rug",
+          "role": "dressing",
+          "user": "the apprentice of House Cardruhn",
+          "why": "red wool to keep bare feet off the stone",
+          "size": [
+            1.379,
+            2.062,
+            0.014
+          ],
+          "extent": [
+            1.439,
+            2.122,
+            0.014
+          ]
+        },
+        "case": {
+          "id": "case",
+          "piece": "small chest",
+          "role": "container",
+          "owner": "the apprentice of House Cardruhn",
+          "why": "the apprentice packs the last salvage beneath his pillow",
+          "contents": "household",
+          "lock": 1,
+          "size": [
+            0.724,
+            0.487,
+            0.524
+          ],
+          "extent": [
+            0.784,
+            0.547,
+            0.524
+          ]
+        },
+        "writing": {
+          "id": "writing",
+          "piece": "saxhleel small table",
+          "role": "table",
+          "user": "the apprentice of House Cardruhn",
+          "why": "a folding board to record his finds",
+          "size": [
+            0.534,
+            0.534,
+            0.505
+          ],
+          "extent": [
+            0.594,
+            0.594,
+            0.505
+          ]
+        },
+        "list": {
+          "id": "list",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the apprentice of House Cardruhn",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:033761",
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:04C3C8",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "his inventory of the keeper lamps",
+          "on": "writing"
+        },
+        "first": {
+          "id": "first",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "ashes of the first keeper",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "last": {
+          "id": "last",
+          "piece": "painted urn",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "the last keeper died in the Flu",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "salt": {
+          "id": "salt",
+          "piece": "wide jar",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "a jar of salt to clean the bronze",
+          "size": [
+            0.49,
+            0.493,
+            0.626
+          ],
+          "extent": [
+            0.55,
+            0.553,
+            0.626
+          ]
+        },
+        "clothes": {
+          "id": "clothes",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "a dry change of robes",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "food": {
+          "id": "food",
+          "piece": "lidded basket",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "rice kept sealed from spiders",
+          "size": [
+            0.41,
+            0.466,
+            0.535
+          ],
+          "extent": [
+            0.47,
+            0.526,
+            0.535
+          ]
+        },
+        "water": {
+          "id": "water",
+          "piece": "wide jar",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "drinking water from the court",
+          "size": [
+            0.49,
+            0.493,
+            0.626
+          ],
+          "extent": [
+            0.55,
+            0.553,
+            0.626
+          ]
+        },
+        "fuel": {
+          "id": "fuel",
+          "piece": "short firewood",
+          "role": "store",
+          "user": "the apprentice of House Cardruhn",
+          "why": "fuel brought down with the bedding",
+          "size": [
+            0.62,
+            0.382,
+            0.269
+          ],
+          "extent": [
+            0.68,
+            0.442,
+            0.269
+          ]
+        }
+      }
+    },
     "HighHome": {
       "kind": "home",
       "palette": {

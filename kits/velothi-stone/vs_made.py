@@ -219,7 +219,7 @@ def grille(w=2.2, h=3.4, gate=True):
 def cage(w=1.15, h=1.7, drop=2.5, open_=True):
     """An iron cage on a chain from z = 0: its floor at -drop-h."""
     m = Mesh()
-    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.1)], FE, "bar", link=.13, bar=.013)
+    craft.chain(m, [(0, 0, 0), (0, 0, -drop+.1)], FE, "bar", link=.20, bar=.033, col=1.24)
     z1, z0 = -drop, -drop-h
     n = 10
     for i in range(n):
@@ -228,11 +228,13 @@ def cage(w=1.15, h=1.7, drop=2.5, open_=True):
             continue
         P = [(0, 0, z1), (w*.30*math.cos(a), w*.30*math.sin(a), z1-.10), (w/2*math.cos(a), w/2*math.sin(a), z1-.45), (w/2*math.cos(a), w/2*math.sin(a), z0)]
         for p, q in zip(P, P[1:]):
-            craft.member(m, p, q, .026, .026, FE, "bar", arris=0., up=(math.cos(a), math.sin(a), .1))
+            craft.member(m, p, q, .044, .044, FE, "bar", arris=0., up=(math.cos(a), math.sin(a), .1))
     for z in (z1-.46, z0+h*.42, z0+.03):
         R_ = [np.array([w/2*math.cos(a), w/2*math.sin(a), z]) for a in np.arange(n+1)*math.tau/n]
         for p, q in zip(R_, R_[1:]):
-            craft.member(m, p, q, .02, .05, FE, "strap", arris=0.)
+            craft.member(m, p, q, .046, .083, FE, "strap", arris=.006)
+            normal = unit(p-[0, 0, z])
+            craft.pin(m, p-.028*normal, p+.035*normal, .019, BRZ, "plate", heads=(False, True))
     m.poly(METAL, [(w/2*math.cos(a), w/2*math.sin(a), z0+.04) for a in np.arange(n)*math.tau/n], None, .5)
     m.poly(METAL, [(w/2*math.cos(a), w/2*math.sin(a), z0+.01) for a in np.arange(n)[::-1]*math.tau/n], None, .4)
     m.solid((0, 0, (z0+z1)/2-.2), (w*.8, w*.8, h-.4))
@@ -410,7 +412,7 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
     return m
 
 
-def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0.):
+def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords=True):
     """Old silk between four corners (top left, top right, bottom right, bottom left): it bellies and hangs. row_: thick hides what is behind it, thin is torn."""
     m, R = Mesh(), rand(f"silk{seed}")
     tl, tr, br, bl = (np.asarray(p, float) for p in outline)
@@ -424,7 +426,27 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0.):
     v0, v1 = (1., .5) if row_ == "thick" else (.5, .0)
     u = R.random()
     uv = np.stack(np.broadcast_arrays(u+S[None]*max(.3, L), (v0+(v1-v0)*T_)[:, None]), -1)
-    m.grid(SILK, P, uv, R.uniform(.8, 1.05), True)
+    # A hard line carries the dust on the top edge. Threads pull out
+    # below it, most of all where the belly gathers water.
+    u, v = np.meshgrid(S, T_)
+    pull = np.sin(math.pi*u)
+    P[..., 2] -= pull*(sag*(.45+.32*np.cos(5*u+k))+.21*v**3*np.array([R.random() for _ in S]))
+    P += (.048*np.sin(36*u+k+v)*pull*v)[..., None]*n_
+    rim = np.hypot((u-.61)*.94, (v-.54)*.72)+.019*np.sin(u*42+v*27)
+    tone = (.94+.15*np.cos(u*13+k+v)+.14*pull+.21*(1-v)**3)
+    if burnt:
+        tone *= np.clip((rim-.16)*12, .12, 1.)
+    m.grid(SILK, P, uv, tone, True)
+    if burnt:
+        # Same diagonal as grid. Cut the hole through the sheet itself.
+        keep = np.stack([rim[:-1,:-1]+rim[:-1,1:]+rim[1:,1:],
+                         rim[:-1,:-1]+rim[1:,1:]+rim[1:,:-1]], -1).ravel() > .51
+        m.parts[SILK][-1] = tuple(q[keep] for q in m.parts[SILK][-1])
+    if cords:
+        for amount, radius in ((0., .016), (.16, .009), (-.29, .007)):
+            line = P[0].copy()
+            line[:,2] += amount*np.sin(math.pi*S)*sag
+            tube(m, TRIM, line, radius, sides=4, col=1.45)
     return m
 
 

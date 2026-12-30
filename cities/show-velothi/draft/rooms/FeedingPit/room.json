@@ -1,0 +1,931 @@
+{
+ "shell": "FeedingPit",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/FeedingPit",
+ "title": "The feeding pit of Virtluush",
+ "turn": 0,
+ "about": "An empty cage hangs over the last household offerings. The apprentice has made his bed beside them.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.264,
+   0.2585,
+   0.2717
+  ],
+  "down": [
+   0.192,
+   0.188,
+   0.1976
+  ],
+  "sides": [
+   0.24,
+   0.235,
+   0.247
+  ]
+ },
+ "haze": 0.012,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the apprentice of House Cardruhn",
+  "for": "the apprentice of House Cardruhn"
+ },
+ "gives": {
+  "who": "the apprentice of House Cardruhn",
+  "before": "the inner court of Virtluush",
+  "use": "temple",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "new": false,
+    "at": [
+     "case"
+    ],
+    "what": "the apprentice\u2019s locked case of salvaged offerings"
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "the apprentice of House Cardruhn",
+ "arrival": [
+  0.0,
+  -5.06,
+  6.6,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/pit/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/pit",
+   "position": [
+    0.0,
+    -6.31,
+    6.6,
+    -3.1416
+   ],
+   "arrival": [
+    0.0,
+    -5.06,
+    6.6,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the inner court"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -7.0,
+   -7.0,
+   0.0
+  ],
+  "hi": [
+   7.0,
+   7.0,
+   11.08
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.0,
+    -7.0,
+    0.0
+   ],
+   "hi": [
+    7.0,
+    7.0,
+    6.6
+   ],
+   "floor": 196.0,
+   "headroom": 3.0
+  },
+  {
+   "zone": "lip",
+   "lo": [
+    -7.0,
+    -7.0,
+    6.6
+   ],
+   "hi": [
+    7.0,
+    7.0,
+    11.08
+   ],
+   "floor": 196.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "keeper-2",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    4.639,
+    -4.639,
+    6.898,
+    0.7854
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "keeper-5",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    6.061,
+    2.51,
+    5.67,
+    1.9635
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "keeper-7",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    2.51,
+    6.061,
+    5.67,
+    2.7489
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "keeper-9",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -2.51,
+    6.061,
+    5.67,
+    -2.7489
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "keeper-11",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -6.061,
+    2.51,
+    5.67,
+    -1.9635
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "keeper-13",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -6.061,
+    -2.51,
+    5.67,
+    -1.1781
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "keeper-15",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -2.51,
+    -6.061,
+    7.48,
+    -0.3927
+   ],
+   "extent": [
+    1.04,
+    0.7,
+    0.58
+   ],
+   "built": true
+  },
+  {
+   "id": "vow",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -0.23,
+    4.42,
+    0.98,
+    -3.1416
+   ],
+   "extent": [
+    1.93,
+    0.74,
+    0.78
+   ],
+   "built": true
+  },
+  {
+   "id": "bed.spot",
+   "role": "berth",
+   "position": [
+    3.29,
+    2.71,
+    0.0,
+    -0.45
+   ],
+   "extent": [
+    0.909,
+    2.064,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "id": "rug.spot",
+   "role": "dressing",
+   "position": [
+    1.83,
+    1.97,
+    0.0,
+    -0.45
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "case.spot",
+   "role": "chest",
+   "position": [
+    2.41,
+    4.05,
+    0.0,
+    -3.1416
+   ],
+   "extent": [
+    0.784,
+    0.547,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "id": "writing.spot",
+   "role": "table",
+   "position": [
+    4.48,
+    -1.94,
+    0.0,
+    1.57
+   ],
+   "extent": [
+    0.594,
+    0.594,
+    0.505
+   ],
+   "built": false
+  },
+  {
+   "id": "first.spot",
+   "role": "store",
+   "position": [
+    -2.97,
+    3.41,
+    0.0,
+    -2.4251
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "last.spot",
+   "role": "store",
+   "position": [
+    -2.48,
+    1.78,
+    0.0,
+    -2.1933
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "salt.spot",
+   "role": "store",
+   "position": [
+    -2.66,
+    2.69,
+    0.0,
+    -2.3618
+   ],
+   "extent": [
+    0.55,
+    0.553,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "clothes.spot",
+   "role": "store",
+   "position": [
+    3.73,
+    1.32,
+    0.0,
+    1.9109
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "food.spot",
+   "role": "store",
+   "position": [
+    4.44,
+    0.31,
+    0.0,
+    1.6405
+   ],
+   "extent": [
+    0.47,
+    0.526,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "water.spot",
+   "role": "store",
+   "position": [
+    4.95,
+    -0.23,
+    0.0,
+    1.5244
+   ],
+   "extent": [
+    0.55,
+    0.553,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "id": "fuel.spot",
+   "role": "store",
+   "position": [
+    4.26,
+    -3.18,
+    0.0,
+    0.9296
+   ],
+   "extent": [
+    0.68,
+    0.442,
+    0.269
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "ruby-2",
+   "kind": "lantern",
+   "at": [
+    4.639,
+    -4.639,
+    8.038
+   ],
+   "light": true,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "ruby-5",
+   "kind": "lantern",
+   "at": [
+    6.061,
+    2.51,
+    6.81
+   ],
+   "light": false,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "why": "the well mouth lights the other niches through silk",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-7",
+   "kind": "lantern",
+   "at": [
+    2.51,
+    6.061,
+    6.81
+   ],
+   "light": false,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "why": "the well mouth lights the other niches through silk",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-9",
+   "kind": "lantern",
+   "at": [
+    -2.51,
+    6.061,
+    6.81
+   ],
+   "light": false,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "why": "the well mouth lights the other niches through silk",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-11",
+   "kind": "lantern",
+   "at": [
+    -6.061,
+    2.51,
+    6.81
+   ],
+   "light": false,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "why": "the well mouth lights the other niches through silk",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-13",
+   "kind": "lantern",
+   "at": [
+    -6.061,
+    -2.51,
+    6.81
+   ],
+   "light": false,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "why": "the well mouth lights the other niches through silk",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "ruby-15",
+   "kind": "lantern",
+   "at": [
+    -2.51,
+    -6.061,
+    8.62
+   ],
+   "light": false,
+   "fixture": "ARGVsKeeperRuby",
+   "colour": [
+    1.0,
+    0.22,
+    0.11
+   ],
+   "why": "the well mouth lights the other niches through silk",
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "offering-0",
+   "kind": "brazier",
+   "at": [
+    -1.94,
+    3.69,
+    0.73
+   ],
+   "light": true,
+   "fixture": "ARGVsFeedingBrazier",
+   "colour": [
+    1.0,
+    0.54,
+    0.19
+   ],
+   "width": 0.59,
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "offering-1",
+   "kind": "brazier",
+   "at": [
+    1.34,
+    4.23,
+    0.73
+   ],
+   "light": false,
+   "fixture": "ARGVsFeedingBrazier",
+   "colour": [
+    1.0,
+    0.54,
+    0.19
+   ],
+   "why": "the western bowl lights both ends of the altar",
+   "width": 0.59,
+   "reach": 3.7,
+   "strength": 0.0
+  },
+  {
+   "id": "offering-2",
+   "kind": "brazier",
+   "at": [
+    4.85,
+    1.12,
+    0.73
+   ],
+   "light": true,
+   "fixture": "ARGVsFeedingBrazier",
+   "colour": [
+    1.0,
+    0.54,
+    0.19
+   ],
+   "width": 0.59,
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "mouth",
+   "kind": "daylight",
+   "at": [
+    -0.47,
+    1.67,
+    9.05
+   ],
+   "reach": 9.45,
+   "strength": 3.25,
+   "colour": [
+    0.66,
+    0.84,
+    1.0
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/87a356d5f6d95912",
+   "mesh": "ARGVsWebWell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/a14d19b8384d8988",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/pit/in",
+   "position": [
+    0.0,
+    -6.31,
+    6.6
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/4ef4c99458aabe64",
+   "mesh": "ARGVsFeedingBeam",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    8.94
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/a68067b1ccd27d36",
+   "mesh": "ARGVsFeedingCage0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.84,
+    0.08,
+    8.94
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/f81d9eb6136866d2",
+   "mesh": "ARGVsFeedingCage1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.43,
+    0.08,
+    8.94
+   ],
+   "yaw": -1.58,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/92a0b75dc1d17ee9",
+   "mesh": "ARGVsWellWeb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/8e0659e91b19ebf8",
+   "mesh": "ARGVsWellWeb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/cccf29d7dcaebb76",
+   "mesh": "ARGVsWellWeb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/2654b094aad2ea0c",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.639,
+    -4.639,
+    9.058
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/d61ab388667ffe57",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    6.061,
+    2.51,
+    7.83
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/e74271a61a0aa756",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.51,
+    6.061,
+    7.83
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/ff8a47008b4dab24",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.51,
+    6.061,
+    7.83
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/b82fe0d781036133",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.061,
+    2.51,
+    7.83
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/15784efd1fe99c58",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.061,
+    -2.51,
+    7.83
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/c5bb934e35527b7d",
+   "mesh": "ARGVsKeeperRuby",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.51,
+    -6.061,
+    9.64
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/e109889970c9d5da",
+   "mesh": "ARGVsFeedingAltar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.23,
+    4.89,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/0b20be7d294db3ff",
+   "mesh": "ARGVsFeedingBrazier",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.94,
+    3.69,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/b89de936aea93770",
+   "mesh": "ARGVsFeedingBrazier",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.34,
+    4.23,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  },
+  {
+   "id": "velothi/d748a2fddbc93836",
+   "mesh": "ARGVsFeedingBrazier",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.85,
+    1.12,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FeedingPit"
+  }
+ ]
+}

@@ -310,5 +310,31 @@
   "facing": -0.0,
   "what": "the locked barn",
   "partner": "velothi/barn/in"
+ },
+ {
+  "id": "velothi/pit",
+  "slot": "velothi/pit",
+  "building": "FeedingPit",
+  "kind": "entry",
+  "key": "ARGVsLeaf",
+  "pos": [
+   36400.0,
+   9110.5,
+   101.5
+  ],
+  "turn": -3.1416,
+  "middle": [
+   36400.0,
+   9110.5,
+   196.0
+  ],
+  "arrival": [
+   36400.0,
+   9201.5,
+   101.5
+  ],
+  "facing": -0.0,
+  "what": "down to the cages",
+  "partner": "velothi/pit/in"
  }
 ]

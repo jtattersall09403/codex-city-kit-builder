@@ -1,0 +1,161 @@
+"""The enclosed feeding well. Floor datum zero, level arrival on the south."""
+import math
+import numpy as np
+
+import vs_made as made
+import vs_tower as tower
+from vs_stock import (Mesh, WALL, FLOOR, TRIM, METAL, LAMP, BRZ, FE, WOOD, Z,
+                      Face, damp, egg, craft, faced, parts, rand, row, strip, tube, unit)
+
+STEP = math.tau/16
+NICHES = (2, 5, 7, 9, 11, 13, 15)
+
+
+def ray(i):
+    return np.array([math.sin(i*STEP), -math.cos(i*STEP), 0.])
+
+
+def sill(i, depth):
+    return max(depth+.88 if i == 15 else depth*(13.5-i)/13+1.06, depth-.93)
+
+
+def _ring(m, c, normal, r=.133):
+    t = np.cross(normal, Z)
+    craft.turned(m, c+Z*r-normal*.065, normal,
+                 [(0, .115), (.045, .118), (.075, .065), (.12, .048)], BRZ, "plate", 8)
+    tube(m, METAL, [c+.035*normal+r*(t*math.cos(a)+Z*math.sin(a))
+                    for a in np.linspace(0, math.tau, 13)], .029, 5)
+
+
+def _ramp(m, r, depth, width, R):
+    """The paving, soffit and parapet share radial joints and collision stations."""
+    inner = r-width
+    # Subdivide each facet in four, extending the outside into the wall.
+    steps = np.linspace(-.5, 13.5, 57)
+    height = depth*np.minimum(1., (13.5-steps)/13)
+    axis = np.array([ray(i) for i in steps])
+    top = Z*height[:, None]
+    inner_edge = top+inner*axis
+    outer_edge = top+(r/math.cos(STEP/2)+.02)*axis
+    floor = np.stack([inner_edge, outer_edge], axis=1)
+    run = steps*STEP*(r-width/2)
+    uv = np.stack(np.broadcast_arrays(run[:, None], [0, width]), -1)/4
+    m.grid(FLOOR, floor, uv, .95)
+    m.grid(WALL, floor-.52*Z, uv, .57, back=True)
+    m.grid(WALL, np.stack([inner_edge-.52*Z, inner_edge], 1),
+           np.stack(np.broadcast_arrays(run[:, None], [0, .52]), -1)/4, .82)
+    for j, (a, b) in enumerate(zip(floor, floor[1:])):
+        # Each convex hull has the same four bearing points as its paving.
+        ends = np.vstack([a, b])
+        m.hull(np.vstack([ends, ends-.52*Z]))
+        # A broad parapet of battered masonry with a narrower, worn cap.
+        for k, (lo, hi, front, back, material) in enumerate((
+                (-.055, .48, .008, .31, WALL), (.455, .63, -.025, .345, TRIM))):
+            u = axis[j:j+2]
+            foot = inner_edge[j:j+2]
+            arris = .026
+            sec = [(front, lo), (back, lo), (back, hi-arris), (back-arris, hi),
+                   (front+arris, hi), (front, hi-arris)]
+            G = np.stack([foot+u*x+Z*z for x, z in sec], 1)
+            for q in range(6):
+                nxt = (q+1)%6
+                v = math.dist(sec[q], sec[nxt])
+                if k:
+                    v0, v1 = row("plain", .94), row("plain", max(.03, .94-v/.32))
+                else:
+                    v0, v1 = sec[q][1]/4, sec[nxt][1]/4
+                    if v0 == v1:
+                        v1 += v/4
+                u0, u1 = run[j:j+2]/(2 if k else 4)
+                m.quad(material, G[0, q], G[1, q], G[1, nxt], G[0, nxt],
+                       [(u0,v0),(u1,v0),(u1,v1),(u0,v1)], R.uniform(.79, 1.01))
+            if j == 0:
+                m.poly(material, G[0], None, .72)
+            if j == len(floor)-2:
+                m.poly(material, G[1, ::-1], None, .72)
+        rail = np.vstack([foot, foot+.32*u])
+        m.hull(np.vstack([rail, rail+.63*Z]))
+        if j % 5 == 2:
+            v = unit(u.sum(0))
+            _ring(m, foot.mean(0)+.34*v+.29*Z, v)
+            _ring(m, foot.mean(0)+.28*Z, -v)
+    # Close the high end of the ramp, and guard the side of the landing.
+    a, b = floor[0]
+    m.quad(WALL, a-.52*Z, b-.52*Z, b, a)
+    craft.member(m, a+.15*ray(-.5)+.29*Z, b+.29*Z, .24, .60, made.STONE, "a", arris=.035)
+    m.solid((a+b)/2+.29*Z, (.25, width+.2, .58), -.5*STEP)
+
+
+def well(r=6.15, depth=6.6, width=2.25, seed=0):
+    from vs_wall import paving
+    if r < 5.7 or not 1.95 <= width <= r-3.5 or not 5.5 <= depth <= 7.5:
+        raise ValueError("allow a full door, ramp and breathing room beneath the hoist")
+    R = rand(("well", seed))
+    corners = np.array([ray(i+.5)*r/math.cos(STEP/2) for i in range(16)])
+    m = paving(corners[:, :2], seed=seed, kerb=False, gone=0, cell=1.6)
+    crown = depth+3.85
+    for i, a in enumerate(corners):
+        b = corners[i-1]
+        f = Face(a, b, a+crown*Z, b+crown*Z)
+        holes = []
+        if i in NICHES or not i:
+            low = sill(i, depth) if i else depth
+            w, h = (1.64, 2.16) if i else tower.DOOR
+            o = egg(f.L/2, low, w, h, foot=.72 if i else .78, n=5 if i else 4)
+            holes.append(o)
+            parts.opening(m, f, o, .86 if i else .43, WALL, backmat=WALL,
+                          rect=lambda uv: uv*[w/4,h/4]+i*.1, col=.78, inner=.44 if i else .12)
+            tower.surround(m, f, o, .20, .094, "web" if not i else "plain", notch=not i)
+        faced(m, f, WALL, holes=holes, cuts=(.65, 2.9, 5.4, 8.2), tint=damp(0., 1.5), turn=.13*i)
+        # Set the collision behind the full depth of each reveal.
+        if holes:
+            for side in (-1, 1):
+                m.solid(f.at(f.L/2+side*(w+f.L)/4, crown/2, -.2),
+                        ((f.L-w)/2+.02, .4, crown), f.yaw())
+            m.solid(f.at(f.L/2, low/2, -.18), (w, .36, low), f.yaw())
+            m.solid(f.at(f.L/2, (crown+low+h)/2, -.18), (w, .36, crown-low-h), f.yaw())
+            m.solid(f.at(f.L/2, low+h/2, -.94 if i else -.53), (w, .2, h), f.yaw())
+        else:
+            m.solid(f.at(f.L/2, crown/2, -.17), (f.L+.12, .34, crown), f.yaw())
+        # The 23 cm stone plinth projects into the walk all around the foot.
+        m.solid(f.at(f.L/2, .235, .028), (f.L, .136, .23), f.yaw())
+        # Corbelled masonry closes the top around a light well.
+        for j, (q, t) in enumerate(((1., .84), (.84, .68), (.68, .58))):
+            z = crown+j*.21
+            m.quad(FLOOR, a*q+z*Z, b*q+z*Z, b*t+z*Z, a*t+z*Z, None, .72)
+            m.quad(WALL, a*t+z*Z, b*t+z*Z, b*t+(z+.21)*Z, a*t+(z+.21)*Z)
+    for low, k in ((.12, "rib"), (crown-.32, "web")):
+        parts.ringstrip(m, corners[::-1,:2], low, low+.23, .096, TRIM, strip(k), back=.04)
+    m.poly(FLOOR, corners[::-1]*.58+(crown+.63)*Z, None, (.75, .90, 1.))
+    _ramp(m, r, depth, width, R)
+    return m
+
+
+def hoist(r, y, stations):
+    """Timber head beam crosses the mouth. Chain plumb lines meet the near rims."""
+    m = Mesh()
+    span = math.sqrt(r*r-y*y)+.29
+    for dz, w, h in ((.61,.42,.34), (.84,.53,.18)):
+        craft.member(m, (-span,y,dz), (span,y,dz), w, h, WOOD, "beam0", arris=.032)
+    for x in stations:
+        centre = np.array([x+.37,y,0.])
+        axis = np.array([0.,1.,0.])
+        for side in (-1,1):
+            p = centre+side*.23*axis
+            craft.member(m, p-.085*Z, p+.87*Z, .19, .083, BRZ, "plate", up=axis, arris=.013)
+        craft.turned(m, centre-.15*axis, axis, [(0,.38), (.04,.42), (.09,.415), (.12,.35),
+                     (.18,.35), (.21,.415), (.26,.42), (.30,.38)], made.STONE, "a", 18)
+        craft.turned(m, centre-.32*axis, axis, [(0,.081), (.055,.12), (.09,.082), (.54,.082),
+                     (.57,.12), (.64,.081)], BRZ, "plate", 10)
+        craft.turned(m, (x,y,-.075), Z, [(0,.049),(.17,.043)], FE, "bar", 7)
+    return m
+
+
+def captive(drop, h, open_):
+    m = made.cage(1.09, h, drop, open_)
+    # The shared chain finishes above the ribs. Link its last eye through
+    # the crown ferrule with a forged shackle.
+    craft.turned(m, (0,0,-drop-.052), Z, [(0,.125),(.07,.118),(.12,.054),(.23,.036)], FE, "bar", 8)
+    tube(m, METAL, [(.10*math.cos(a), 0., -drop+.092+.10*math.sin(a))
+                    for a in np.linspace(0, math.tau, 13)], .022, 6)
+    return m

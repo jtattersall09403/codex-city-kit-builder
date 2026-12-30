@@ -23,6 +23,21 @@ def burial(person):
 
 
 SPACES = {
+    "ReedGate": ("outdoors", {"stone": "charcoal", "canopy": "dust grey", "basket": "reed yellow"}, {
+        "watch": group("Leave the approach clear for a bow. Keep payment behind the seat under the silk.",
+                       ["case seat", "drink"], ["food", "box"], (1, 2)),
+        "salvage": group("Work on a web slab against the wall. Stand the clean lengths clear of the pitch.",
+                         ["cutting-goods", "basket pitch"], ["cord", "sack"], (1, 2)),
+    }),
+    "FeedingPit": ("rooms", {"metal": "rusty iron", "glass": "ruby", "wool": "oxblood"}, {
+        "keepers": group("Give each keeper a gift by the lamp. Empty a niche where someone has passed first.",
+                         ["keeper-2-goods", "keeper-15-goods"],
+                         [f"keeper-{i}-goods" for i in (5, 7, 9, 11, 13)], (2, 5)),
+        "vow": group("Bring the two keeper urns together below the ramp. Set a cup on the altar above them.",
+                     ["first last", "vow-goods"], ["salt"], (0, 1)),
+        "apprentice": group("Put the ledger near the bed and the locked case behind it. Keep firewood off the rug.",
+                            ["writing list", "bed case", "water food"], ["clothes", "fuel", "rug"], (1, 3)),
+    }),
     "HighHome": ("rooms", {"wood": "red saltrice stain", "weave": "madder red", "pottery": "warm ash"}, {
         "window": group("Put the archer between red glass and table, facing the door. Leave the feathers beside the food.",
                         ["table chair table-top"], ["chair2", "rug", "south-wall"], (1, 3)),

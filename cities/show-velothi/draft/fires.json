@@ -325,5 +325,201 @@
   "reach": 7.3,
   "strength": 1.0,
   "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-0--1",
+  "kind": "lantern",
+  "at": [
+   36237.6,
+   7648.9,
+   262.5
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-0-1",
+  "kind": "lantern",
+  "at": [
+   36562.4,
+   7648.9,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-1--1",
+  "kind": "lantern",
+  "at": [
+   37361.1,
+   8937.6,
+   262.5
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-1-1",
+  "kind": "lantern",
+  "at": [
+   37361.1,
+   9262.4,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-2--1",
+  "kind": "lantern",
+  "at": [
+   36562.4,
+   9606.1,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/guard-2-1",
+  "kind": "lantern",
+  "at": [
+   36237.6,
+   9606.1,
+   262.5
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.24,
+   0.08
+  ],
+  "why": "the nearest active bracket lights this turn",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/veil",
+  "kind": "lantern",
+  "at": [
+   36400.0,
+   8122.8,
+   299.6
+  ],
+  "light": false,
+  "fixture": "ARGVsLampCage18",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the outer bracket lights the path to the recess",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/keeper",
+  "kind": "lantern",
+  "at": [
+   36498.0,
+   9193.8,
+   239.4
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.39,
+   0.14
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/line-0",
+  "kind": "lantern",
+  "at": [
+   35948.5,
+   9839.9,
+   300.3
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/silk-courts/line-1",
+  "kind": "lantern",
+  "at": [
+   36851.5,
+   9839.9,
+   300.3
+  ],
+  "light": false,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "why": "the keeper\u2019s row shares a light",
+  "reach": 7.3,
+  "strength": 0.0,
+  "shadow": false
  }
 ]

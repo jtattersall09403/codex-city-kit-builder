@@ -25,6 +25,27 @@ The third assembly is Dralas Tomb. Build with `python cities/show-velothi/build.
 
 The fourth assembly is Crooked Causeway. Run rooms.py farm, then build.py street sea ash farm --clean. Explore netch-farm and add the crop views. Use the doorway on the left at dusk for the Vandrels’ house, the next on the right for the brine room. Take the stairs in the last dome to Saveri’s bed. The bare barn is under lock round the bend. The branch includes both a single selection by group and furnish_many for distinct inventories. It tests a hundred choices apiece for the two houses, ash street and the harness hall. Run thresholds.py farm to check that the slabs stop at each foundation and carry the arrivals. Run loft_walk.py on a built draft to sample the farm floors and check the stair reaches the bed. Run budget.py for each light contact and inventory.py for the export list. The field rows carry rice locations and the explorer uses grass there. Add the herd and its behaviour at the place.
 
-## Still owed
+The fifth assembly is Virtluush. Start on the reed path. Take the south gate, the east gate and then the north gate. Beyond the bronze door the landing is 6.6 m above the feeding floor. Follow the rings to the two empty cages, keeper offerings and the apprentice’s bed. The kit demonstrates one stretch. Build the four halls, cistern and vault for the actual place.
 
-Silk courts needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.
+## Rebuild all five
+
+Run these from the root after setup. For a single assembly pass its module name to rooms.py and thresholds.py. Keep the cumulative list for build.py to preserve the other models.
+
+```sh
+python cities/show-velothi/paint.py
+python cities/show-velothi/rooms.py street sea ash farm silk
+python cities/show-velothi/thresholds.py street sea ash farm silk
+python cities/show-velothi/build.py street sea ash farm silk --clean
+python cities/show-velothi/requirements.py
+python cities/show-velothi/sets.py
+python cities/show-velothi/loose.py
+python cities/show-velothi/loft_walk.py
+python cities/show-velothi/court_walk.py
+python cities/show-velothi/pit_walk.py
+python cities/show-velothi/budget.py
+python cities/show-velothi/inventory.py
+python tools/explore.py show-velothi --all --pictures --walk
+python cities/show-velothi/inspect_views.py silk-courts web
+```
+
+The first four are on the review page. The command with --all includes the extra ruin. The additional camera groups in order are north, tide, mound, crop and web. For each of the 17 studies the paired right image is an explorer render of this kit. The water crew can take the six basin and shore records in water.json. The held furnishings, plants and goods remain measurement references. See viewer.md for the differences in preview. The lead handles merging into main.

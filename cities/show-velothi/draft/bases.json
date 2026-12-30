@@ -1613,7 +1613,7 @@
   "obnd": [
    -13,
    -12,
-   -138,
+   -135,
    13,
    12,
    0
@@ -2829,6 +2829,1410 @@
    276,
    276,
    408
+  ]
+ },
+ "ARGVsSilkWall00": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall00.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -12,
+   0,
+   2800,
+   68,
+   423
+  ]
+ },
+ "ARGVsSilkPier0": {
+  "model": "Argonia\\Velothi\\ARGVsSilkPier0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -55,
+   0,
+   46,
+   54,
+   419
+  ]
+ },
+ "ARGVsSilkWall01": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall01.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -7,
+   0,
+   2805,
+   71,
+   374
+  ]
+ },
+ "ARGVsSilkWall02": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall02.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -7,
+   0,
+   2805,
+   71,
+   374
+  ]
+ },
+ "ARGVsSilkWall03": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall03.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -7,
+   0,
+   2805,
+   71,
+   374
+  ]
+ },
+ "ARGVsSilkWall10": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall10.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -7,
+   0,
+   1825,
+   76,
+   648
+  ]
+ },
+ "ARGVsSilkPier1": {
+  "model": "Argonia\\Velothi\\ARGVsSilkPier1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -55,
+   0,
+   46,
+   54,
+   699
+  ]
+ },
+ "ARGVsSilkWall11": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall11.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -12,
+   0,
+   1820,
+   68,
+   703
+  ]
+ },
+ "ARGVsSilkWall12": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall12.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -7,
+   0,
+   1825,
+   76,
+   648
+  ]
+ },
+ "ARGVsSilkWall13": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall13.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -7,
+   0,
+   1825,
+   76,
+   648
+  ]
+ },
+ "ARGVsSilkWall20": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall20.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -7,
+   0,
+   910,
+   71,
+   885
+  ]
+ },
+ "ARGVsSilkPier2": {
+  "model": "Argonia\\Velothi\\ARGVsSilkPier2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -55,
+   0,
+   46,
+   54,
+   881
+  ]
+ },
+ "ARGVsSilkWall21": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall21.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -7,
+   0,
+   910,
+   71,
+   885
+  ]
+ },
+ "ARGVsSilkWall22": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall22.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -12,
+   0,
+   910,
+   71,
+   885
+  ]
+ },
+ "ARGVsSilkWall23": {
+  "model": "Argonia\\Velothi\\ARGVsSilkWall23.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   -7,
+   0,
+   910,
+   71,
+   885
+  ]
+ },
+ "ARGVsWatchNiche": {
+  "model": "Argonia\\Velothi\\ARGVsWatchNiche.nif",
+  "sig": "STAT",
+  "obnd": [
+   -148,
+   -45,
+   0,
+   148,
+   100,
+   369
+  ]
+ },
+ "ARGVsWatchName": {
+  "model": "Argonia\\Velothi\\ARGVsWatchName.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   0,
+   -14,
+   46,
+   18,
+   122
+  ]
+ },
+ "ARGVsSpiderDoor": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderDoor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -145,
+   -60,
+   -24,
+   145,
+   63,
+   336
+  ]
+ },
+ "ARGVsTrapRoof": {
+  "model": "Argonia\\Velothi\\ARGVsTrapRoof.nif",
+  "sig": "STAT",
+  "obnd": [
+   -144,
+   -139,
+   0,
+   144,
+   138,
+   282
+  ]
+ },
+ "ARGVsFeeder": {
+  "model": "Argonia\\Velothi\\ARGVsFeeder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   -236,
+   -30,
+   89,
+   192,
+   431
+  ]
+ },
+ "ARGVsTabletBench": {
+  "model": "Argonia\\Velothi\\ARGVsTabletBench.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   -17,
+   -1,
+   88,
+   17,
+   31
+  ]
+ },
+ "ARGVsSpiderName0": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderName0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   0,
+   -14,
+   33,
+   18,
+   112
+  ]
+ },
+ "ARGVsSpiderName1": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderName1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   0,
+   -14,
+   33,
+   18,
+   126
+  ]
+ },
+ "ARGVsSpiderName3": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderName3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   0,
+   -14,
+   33,
+   18,
+   126
+  ]
+ },
+ "ARGVsSpiderName4": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderName4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   0,
+   -14,
+   33,
+   18,
+   112
+  ]
+ },
+ "ARGVsSpiderName5": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderName5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   0,
+   -14,
+   33,
+   18,
+   126
+  ]
+ },
+ "ARGVsSpiderName6": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderName6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -33,
+   0,
+   -14,
+   33,
+   18,
+   112
+  ]
+ },
+ "ARGVsKeeperPlinth": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperPlinth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -34,
+   0,
+   43,
+   33,
+   62
+  ]
+ },
+ "ARGVsKeeperName0": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   105
+  ]
+ },
+ "ARGVsKeeperName1": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   119
+  ]
+ },
+ "ARGVsKeeperName2": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   132
+  ]
+ },
+ "ARGVsKeeperName3": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   145
+  ]
+ },
+ "ARGVsKeeperName4": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   105
+  ]
+ },
+ "ARGVsKeeperName6": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   132
+  ]
+ },
+ "ARGVsKeeperName7": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   145
+  ]
+ },
+ "ARGVsKeeperName8": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperName8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   0,
+   -14,
+   38,
+   18,
+   105
+  ]
+ },
+ "ARGVsKeeperPier": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperPier.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -43,
+   0,
+   40,
+   43,
+   430
+  ]
+ },
+ "ARGVsKeeperGrowth0": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperGrowth0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -41,
+   -25,
+   -192,
+   43,
+   13,
+   2
+  ]
+ },
+ "ARGVsKeeperGrowth1": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperGrowth1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -26,
+   -192,
+   42,
+   9,
+   2
+  ]
+ },
+ "ARGVsCourtRibs": {
+  "model": "Argonia\\Velothi\\ARGVsCourtRibs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -245,
+   -26,
+   -39,
+   245,
+   586,
+   422
+  ]
+ },
+ "ARGVsCourtHouse": {
+  "model": "Argonia\\Velothi\\ARGVsCourtHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -256,
+   -26,
+   -39,
+   256,
+   656,
+   389
+  ]
+ },
+ "ARGVsWebFall0": {
+  "model": "Argonia\\Velothi\\ARGVsWebFall0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -89,
+   -14,
+   89,
+   95,
+   51
+  ]
+ },
+ "ARGVsWebFall1": {
+  "model": "Argonia\\Velothi\\ARGVsWebFall1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -82,
+   -100,
+   -19,
+   51,
+   113,
+   55
+  ]
+ },
+ "ARGVsWebFall2": {
+  "model": "Argonia\\Velothi\\ARGVsWebFall2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -68,
+   -11,
+   58,
+   69,
+   49
+  ]
+ },
+ "ARGVsSpiderPath0": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath0.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   740,
+   539,
+   0
+  ]
+ },
+ "ARGVsSpiderPath1": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath1.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   308,
+   273,
+   0
+  ]
+ },
+ "ARGVsSpiderPath2": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath2.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   1540,
+   273,
+   0
+  ]
+ },
+ "ARGVsSpiderPath3": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath3.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   276,
+   1132,
+   0
+  ]
+ },
+ "ARGVsSpiderPath4": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath4.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   443,
+   290,
+   0
+  ]
+ },
+ "ARGVsSpiderPath5": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath5.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   277,
+   699,
+   0
+  ]
+ },
+ "ARGVsSpiderPath6": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath6.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   679,
+   322,
+   0
+  ]
+ },
+ "ARGVsSpiderPath7": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath7.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   299,
+   145,
+   0
+  ]
+ },
+ "ARGVsSpiderPath8": {
+  "model": "Argonia\\Velothi\\ARGVsSpiderPath8.nif",
+  "sig": "STAT",
+  "obnd": [
+   0,
+   0,
+   0,
+   775,
+   770,
+   0
+  ]
+ },
+ "ARGVsWebWell": {
+  "model": "Argonia\\Velothi\\ARGVsWebWell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -476,
+   -476,
+   -37,
+   476,
+   476,
+   776
+  ]
+ },
+ "ARGVsFeedingBeam": {
+  "model": "Argonia\\Velothi\\ARGVsFeedingBeam.nif",
+  "sig": "STAT",
+  "obnd": [
+   -451,
+   -17,
+   -29,
+   451,
+   28,
+   66
+  ]
+ },
+ "ARGVsFeedingCage0": {
+  "model": "Argonia\\Velothi\\ARGVsFeedingCage0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -40,
+   -302,
+   42,
+   40,
+   3
+  ]
+ },
+ "ARGVsFeedingCage1": {
+  "model": "Argonia\\Velothi\\ARGVsFeedingCage1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -40,
+   -368,
+   42,
+   40,
+   3
+  ]
+ },
+ "ARGVsWellWeb0": {
+  "model": "Argonia\\Velothi\\ARGVsWellWeb0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -337,
+   5,
+   540,
+   260,
+   348,
+   735
+  ]
+ },
+ "ARGVsWellWeb1": {
+  "model": "Argonia\\Velothi\\ARGVsWellWeb1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -301,
+   -385,
+   615,
+   161,
+   7,
+   734
+  ]
+ },
+ "ARGVsWellWeb2": {
+  "model": "Argonia\\Velothi\\ARGVsWellWeb2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -231,
+   -210,
+   706,
+   190,
+   177,
+   762
+  ]
+ },
+ "ARGVsKeeperRuby": {
+  "model": "Argonia\\Velothi\\ARGVsKeeperRuby.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -12,
+   -93,
+   13,
+   12,
+   2
+  ]
+ },
+ "ARGVsFeedingAltar": {
+  "model": "Argonia\\Velothi\\ARGVsFeedingAltar.nif",
+  "sig": "STAT",
+  "obnd": [
+   -92,
+   -87,
+   -1,
+   92,
+   6,
+   150
+  ]
+ },
+ "ARGVsFeedingBrazier": {
+  "model": "Argonia\\Velothi\\ARGVsFeedingBrazier.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -30,
+   0,
+   29,
+   26,
+   76
+  ]
+ },
+ "ARGVsVeil139": {
+  "model": "Argonia\\Velothi\\ARGVsVeil139.nif",
+  "sig": "STAT",
+  "obnd": [
+   -687,
+   -1829,
+   352,
+   413,
+   -1730,
+   500
+  ]
+ },
+ "ARGVsVeil140": {
+  "model": "Argonia\\Velothi\\ARGVsVeil140.nif",
+  "sig": "STAT",
+  "obnd": [
+   -698,
+   -1986,
+   374,
+   432,
+   -1775,
+   506
+  ]
+ },
+ "ARGVsVeil141": {
+  "model": "Argonia\\Velothi\\ARGVsVeil141.nif",
+  "sig": "STAT",
+  "obnd": [
+   -351,
+   -1417,
+   311,
+   281,
+   -1370,
+   436
+  ]
+ },
+ "ARGVsVeil142": {
+  "model": "Argonia\\Velothi\\ARGVsVeil142.nif",
+  "sig": "STAT",
+  "obnd": [
+   252,
+   -1788,
+   90,
+   369,
+   -1407,
+   444
+  ]
+ },
+ "ARGVsVeil143": {
+  "model": "Argonia\\Velothi\\ARGVsVeil143.nif",
+  "sig": "STAT",
+  "obnd": [
+   -701,
+   -1516,
+   142,
+   -349,
+   -1393,
+   461
+  ]
+ },
+ "ARGVsVeil144": {
+  "model": "Argonia\\Velothi\\ARGVsVeil144.nif",
+  "sig": "STAT",
+  "obnd": [
+   -448,
+   -1743,
+   237,
+   -167,
+   -1404,
+   319
+  ]
+ },
+ "ARGVsVeil145": {
+  "model": "Argonia\\Velothi\\ARGVsVeil145.nif",
+  "sig": "STAT",
+  "obnd": [
+   -777,
+   -1358,
+   257,
+   -635,
+   -909,
+   513
+  ]
+ },
+ "ARGVsVeil146": {
+  "model": "Argonia\\Velothi\\ARGVsVeil146.nif",
+  "sig": "STAT",
+  "obnd": [
+   625,
+   -1358,
+   277,
+   777,
+   -909,
+   513
+  ]
+ },
+ "ARGVsVeil147": {
+  "model": "Argonia\\Velothi\\ARGVsVeil147.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1332,
+   -1355,
+   273,
+   -952,
+   -979,
+   488
+  ]
+ },
+ "ARGVsVeil148": {
+  "model": "Argonia\\Velothi\\ARGVsVeil148.nif",
+  "sig": "STAT",
+  "obnd": [
+   909,
+   -777,
+   275,
+   1358,
+   -635,
+   513
+  ]
+ },
+ "ARGVsVeil149": {
+  "model": "Argonia\\Velothi\\ARGVsVeil149.nif",
+  "sig": "STAT",
+  "obnd": [
+   909,
+   624,
+   256,
+   1358,
+   777,
+   513
+  ]
+ },
+ "ARGVsVeil150": {
+  "model": "Argonia\\Velothi\\ARGVsVeil150.nif",
+  "sig": "STAT",
+  "obnd": [
+   979,
+   -1332,
+   293,
+   1355,
+   -952,
+   488
+  ]
+ },
+ "ARGVsVeil151": {
+  "model": "Argonia\\Velothi\\ARGVsVeil151.nif",
+  "sig": "STAT",
+  "obnd": [
+   635,
+   909,
+   264,
+   778,
+   1358,
+   513
+  ]
+ },
+ "ARGVsVeil152": {
+  "model": "Argonia\\Velothi\\ARGVsVeil152.nif",
+  "sig": "STAT",
+  "obnd": [
+   -777,
+   909,
+   278,
+   -621,
+   1358,
+   513
+  ]
+ },
+ "ARGVsVeil153": {
+  "model": "Argonia\\Velothi\\ARGVsVeil153.nif",
+  "sig": "STAT",
+  "obnd": [
+   952,
+   979,
+   284,
+   1332,
+   1355,
+   488
+  ]
+ },
+ "ARGVsVeil154": {
+  "model": "Argonia\\Velothi\\ARGVsVeil154.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1358,
+   635,
+   269,
+   -909,
+   778,
+   513
+  ]
+ },
+ "ARGVsVeil155": {
+  "model": "Argonia\\Velothi\\ARGVsVeil155.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1358,
+   -777,
+   280,
+   -909,
+   -624,
+   513
+  ]
+ },
+ "ARGVsVeil156": {
+  "model": "Argonia\\Velothi\\ARGVsVeil156.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1355,
+   952,
+   290,
+   -979,
+   1332,
+   488
+  ]
+ },
+ "ARGVsVeil157": {
+  "model": "Argonia\\Velothi\\ARGVsVeil157.nif",
+  "sig": "STAT",
+  "obnd": [
+   -434,
+   -868,
+   401,
+   -292,
+   -419,
+   646
+  ]
+ },
+ "ARGVsVeil158": {
+  "model": "Argonia\\Velothi\\ARGVsVeil158.nif",
+  "sig": "STAT",
+  "obnd": [
+   273,
+   -868,
+   419,
+   434,
+   -419,
+   646
+  ]
+ },
+ "ARGVsVeil159": {
+  "model": "Argonia\\Velothi\\ARGVsVeil159.nif",
+  "sig": "STAT",
+  "obnd": [
+   -842,
+   -865,
+   436,
+   -462,
+   -489,
+   621
+  ]
+ },
+ "ARGVsVeil160": {
+  "model": "Argonia\\Velothi\\ARGVsVeil160.nif",
+  "sig": "STAT",
+  "obnd": [
+   419,
+   -434,
+   419,
+   868,
+   -292,
+   646
+  ]
+ },
+ "ARGVsVeil161": {
+  "model": "Argonia\\Velothi\\ARGVsVeil161.nif",
+  "sig": "STAT",
+  "obnd": [
+   419,
+   280,
+   418,
+   868,
+   434,
+   646
+  ]
+ },
+ "ARGVsVeil162": {
+  "model": "Argonia\\Velothi\\ARGVsVeil162.nif",
+  "sig": "STAT",
+  "obnd": [
+   489,
+   -842,
+   447,
+   865,
+   -462,
+   621
+  ]
+ },
+ "ARGVsVeil163": {
+  "model": "Argonia\\Velothi\\ARGVsVeil163.nif",
+  "sig": "STAT",
+  "obnd": [
+   292,
+   419,
+   404,
+   434,
+   868,
+   646
+  ]
+ },
+ "ARGVsVeil164": {
+  "model": "Argonia\\Velothi\\ARGVsVeil164.nif",
+  "sig": "STAT",
+  "obnd": [
+   -434,
+   419,
+   413,
+   -272,
+   868,
+   646
+  ]
+ },
+ "ARGVsVeil165": {
+  "model": "Argonia\\Velothi\\ARGVsVeil165.nif",
+  "sig": "STAT",
+  "obnd": [
+   462,
+   489,
+   443,
+   842,
+   865,
+   621
+  ]
+ },
+ "ARGVsVeil166": {
+  "model": "Argonia\\Velothi\\ARGVsVeil166.nif",
+  "sig": "STAT",
+  "obnd": [
+   -868,
+   292,
+   420,
+   -419,
+   434,
+   646
+  ]
+ },
+ "ARGVsVeil167": {
+  "model": "Argonia\\Velothi\\ARGVsVeil167.nif",
+  "sig": "STAT",
+  "obnd": [
+   -868,
+   -434,
+   419,
+   -419,
+   -281,
+   646
+  ]
+ },
+ "ARGVsVeil168": {
+  "model": "Argonia\\Velothi\\ARGVsVeil168.nif",
+  "sig": "STAT",
+  "obnd": [
+   -865,
+   462,
+   415,
+   -489,
+   842,
+   621
+  ]
+ },
+ "ARGVsVeil169": {
+  "model": "Argonia\\Velothi\\ARGVsVeil169.nif",
+  "sig": "STAT",
+  "obnd": [
+   -398,
+   -386,
+   590,
+   398,
+   -114,
+   851
+  ]
+ },
+ "ARGVsVeil170": {
+  "model": "Argonia\\Velothi\\ARGVsVeil170.nif",
+  "sig": "STAT",
+  "obnd": [
+   -397,
+   -281,
+   91,
+   -345,
+   176,
+   650
+  ]
+ },
+ "ARGVsFlyPost": {
+  "model": "Argonia\\Velothi\\ARGVsFlyPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -14,
+   -15,
+   0,
+   14,
+   15,
+   184
+  ]
+ },
+ "ARGVsWebBoard": {
+  "model": "Argonia\\Velothi\\ARGVsWebBoard.nif",
+  "sig": "STAT",
+  "obnd": [
+   -92,
+   -37,
+   0,
+   92,
+   37,
+   61
+  ]
+ },
+ "ARGVsSilkMoss0": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -67,
+   -27,
+   -224,
+   65,
+   12,
+   2
+  ]
+ },
+ "ARGVsSilkMoss1": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -21,
+   -151,
+   55,
+   11,
+   2
+  ]
+ },
+ "ARGVsSilkMoss2": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -61,
+   -24,
+   -130,
+   59,
+   10,
+   2
+  ]
+ },
+ "ARGVsSilkMoss3": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -64,
+   -26,
+   -194,
+   71,
+   10,
+   0
+  ]
+ },
+ "ARGVsSilkMoss4": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -93,
+   -25,
+   -252,
+   100,
+   10,
+   2
+  ]
+ },
+ "ARGVsSilkMoss5": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -26,
+   -269,
+   60,
+   10,
+   3
+  ]
+ },
+ "ARGVsSilkMoss6": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss6.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -26,
+   -210,
+   51,
+   10,
+   1
+  ]
+ },
+ "ARGVsSilkMoss7": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss7.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -23,
+   -249,
+   55,
+   10,
+   1
+  ]
+ },
+ "ARGVsSilkMoss8": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -64,
+   -22,
+   -287,
+   55,
+   11,
+   2
+  ]
+ },
+ "ARGVsSilkMoss9": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss9.nif",
+  "sig": "STAT",
+  "obnd": [
+   -59,
+   -26,
+   -350,
+   67,
+   10,
+   3
+  ]
+ },
+ "ARGVsSilkMoss10": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss10.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -25,
+   -187,
+   68,
+   10,
+   2
+  ]
+ },
+ "ARGVsSilkMoss11": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss11.nif",
+  "sig": "STAT",
+  "obnd": [
+   -87,
+   -24,
+   -266,
+   92,
+   10,
+   2
+  ]
+ },
+ "ARGVsSilkMoss12": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss12.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -18,
+   -130,
+   24,
+   8,
+   2
+  ]
+ },
+ "ARGVsSilkMoss13": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss13.nif",
+  "sig": "STAT",
+  "obnd": [
+   -18,
+   -16,
+   -149,
+   23,
+   6,
+   1
+  ]
+ },
+ "ARGVsSilkMoss14": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss14.nif",
+  "sig": "STAT",
+  "obnd": [
+   -43,
+   -24,
+   -147,
+   44,
+   10,
+   1
+  ]
+ },
+ "ARGVsSilkMoss15": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss15.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -26,
+   -147,
+   37,
+   10,
+   1
+  ]
+ },
+ "ARGVsSilkMoss16": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss16.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -15,
+   -168,
+   24,
+   7,
+   0
+  ]
+ },
+ "ARGVsSilkMoss17": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss17.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -24,
+   -140,
+   34,
+   9,
+   0
+  ]
+ },
+ "ARGVsSilkMoss18": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss18.nif",
+  "sig": "STAT",
+  "obnd": [
+   -111,
+   -27,
+   -252,
+   109,
+   14,
+   2
+  ]
+ },
+ "ARGVsSilkMoss19": {
+  "model": "Argonia\\Velothi\\ARGVsSilkMoss19.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -26,
+   -122,
+   39,
+   10,
+   2
   ]
  }
 }

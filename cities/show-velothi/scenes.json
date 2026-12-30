@@ -725,6 +725,176 @@
     "Hides on racks, vats of jelly, netch leather",
     "Farm things: saltrice, baskets, tools"
    ]
+  },
+  {
+   "id": "silk-courts",
+   "title": "The silk courts",
+   "peoples": [
+    "velothi"
+   ],
+   "review": false,
+   "line": "The family fed spiders here. The hired bowman is cutting the last clean silk from the gate.",
+   "centre": [
+    520.0,
+    130.0
+   ],
+   "radius": 44,
+   "rooms": [
+    "FeedingPit"
+   ],
+   "start": [
+    520.1,
+    99.0,
+    1.6,
+    0
+   ],
+   "hour": "day",
+   "props": "dun",
+   "names": {
+    "FeedingPit": "The feeding pit of Virtluush"
+   },
+   "views": [
+    {
+     "name": "the burned veil",
+     "eye": [
+      519.72,
+      99.44,
+      3.13
+     ],
+     "look": [
+      520.42,
+      110.3,
+      4.4
+     ],
+     "lens": 17,
+     "hour": "dusk"
+    },
+    {
+     "name": "the second wall",
+     "eye": [
+      535.85,
+      114.0,
+      3.08
+     ],
+     "look": [
+      536.32,
+      126.0,
+      5.11
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the high court",
+     "eye": [
+      529.45,
+      139.7,
+      3.06
+     ],
+     "look": [
+      519.0,
+      139.0,
+      5.1
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the spider door",
+     "eye": [
+      519.03,
+      137.96,
+      3.07
+     ],
+     "look": [
+      520.14,
+      129.0,
+      5.2
+     ],
+     "lens": 15
+    },
+    {
+     "name": "past the cages",
+     "room": "FeedingPit",
+     "eye": [
+      1.43,
+      -4.42,
+      7.99
+     ],
+     "look": [
+      -0.49,
+      2.48,
+      4.66
+     ],
+     "lens": 15
+    },
+    {
+     "name": "from the pallet",
+     "room": "FeedingPit",
+     "eye": [
+      3.32,
+      -0.92,
+      1.61
+     ],
+     "look": [
+      -1.64,
+      0.06,
+      5.19
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the apprentice",
+     "room": "FeedingPit",
+     "eye": [
+      -1.28,
+      -1.81,
+      1.62
+     ],
+     "look": [
+      1.33,
+      3.71,
+      1.15
+     ],
+     "lens": 18
+    },
+    {
+     "name": "back to the door",
+     "room": "FeedingPit",
+     "eye": [
+      -4.84,
+      1.14,
+      2.86
+     ],
+     "look": [
+      0.31,
+      -4.67,
+      6.05
+     ],
+     "lens": 16
+    }
+   ],
+   "stands_for": [
+    "virtluush",
+    "kharraluhl"
+   ],
+   "covers": [
+    "Egg-headed doorway with carved surround and bronze door",
+    "Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub",
+    "Gate in a free wall",
+    "House of stone ribs with a shell roof: whole, ribs alone",
+    "Tomb front cut in a face, lintel for a name",
+    "Black paving in slabs: court, street, causeway, kerb",
+    "Rubble and fallen blocks",
+    "Round pit with a ramp down its side",
+    "Bronze door, inside and out",
+    "Ancestor altar with its web or ship, offering ledge",
+    "Hanging lamp of bronze and red glass; star lamp; bracket lamp; post lamp",
+    "Stone bench and stone table of the hall",
+    "Old spider silk: sheet between walls, ceiling, hanging",
+    "Hung cage",
+    "Frame with a pulley, and chain rings",
+    "Tablets with names",
+    "Crates, sacks, chests and bedrolls of robbers and hired men"
+   ]
   }
  ]
 }

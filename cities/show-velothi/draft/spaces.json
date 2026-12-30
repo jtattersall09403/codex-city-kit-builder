@@ -303,6 +303,82 @@
     }
    ],
    "for": "a place to scrape the hide and salt it by the ditch"
+  },
+  {
+   "id": "ReedGate",
+   "name": "The archer\u2019s watch",
+   "use": "yard",
+   "holder": "a bowman from Thorn",
+   "ground": 101.5,
+   "outline": [
+    [
+     35926.1,
+     7175.0
+    ],
+    [
+     36521.1,
+     7175.0
+    ],
+    [
+     36521.1,
+     7632.8
+    ],
+    [
+     35926.1,
+     7632.8
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      36412.6,
+      7252.0,
+      101.5
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       36412.6,
+       7252.0,
+       101.5
+      ],
+      [
+       36223.6,
+       7403.9,
+       101.5
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      36412.6,
+      7252.0,
+      216.5
+     ],
+     "target": [
+      36223.6,
+      7403.9,
+      101.5
+     ]
+    }
+   ],
+   "for": "the archer cuts clean lengths while the apprentice searches below"
   }
  ]
 }

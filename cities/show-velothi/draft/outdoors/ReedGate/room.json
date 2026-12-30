@@ -1,0 +1,269 @@
+{
+ "shell": "ReedGate",
+ "title": "The archer\u2019s watch",
+ "outdoors": true,
+ "about": "the archer cuts clean lengths while the apprentice searches below",
+ "world": [
+  36223.6,
+  7403.9,
+  101.5
+ ],
+ "turn": 0,
+ "operator": "a bowman from Thorn",
+ "arrival": [
+  2.7,
+  -2.17,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    2.7,
+    -2.17,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    2.7,
+    -2.17,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "guard-0--1",
+   "kind": "lantern",
+   "at": [
+    0.2,
+    3.5,
+    2.3
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.24,
+    0.08
+   ],
+   "reach": 7.3,
+   "strength": 1.0,
+   "shadow": false
+  },
+  {
+   "id": "guard-0-1",
+   "kind": "lantern",
+   "at": [
+    4.84,
+    3.5,
+    2.3
+   ],
+   "light": false,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.24,
+    0.08
+   ],
+   "why": "the nearest active bracket lights this turn",
+   "reach": 7.3,
+   "strength": 0.0,
+   "shadow": false
+  }
+ ],
+ "reserves": [
+  {
+   "id": "cutting",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -1.84,
+    2.62,
+    0.87,
+    0.0
+   ],
+   "extent": [
+    2.5,
+    0.92,
+    0.65
+   ],
+   "built": true
+  },
+  {
+   "id": "cord.spot",
+   "role": "store",
+   "position": [
+    0.3,
+    0.76,
+    0.0,
+    -0.2664
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "box.spot",
+   "role": "store",
+   "position": [
+    -3.63,
+    1.76,
+    0.0,
+    -0.738
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "pitch.spot",
+   "role": "store",
+   "position": [
+    -3.58,
+    2.39,
+    0.0,
+    -0.732
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "basket.spot",
+   "role": "store",
+   "position": [
+    0.09,
+    2.69,
+    0.0,
+    -0.2916
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "sack.spot",
+   "role": "store",
+   "position": [
+    0.18,
+    1.65,
+    0.0,
+    -0.2808
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "seat.spot",
+   "role": "store",
+   "position": [
+    -2.22,
+    1.34,
+    0.0,
+    -0.5688
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "case.spot",
+   "role": "store",
+   "position": [
+    -3.42,
+    0.72,
+    0.0,
+    -0.7128
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "drink.spot",
+   "role": "store",
+   "position": [
+    -2.71,
+    -0.33,
+    0.0,
+    -0.6276
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "food.spot",
+   "role": "store",
+   "position": [
+    -0.8,
+    -0.02,
+    0.0,
+    -0.3984
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.25,
+    -3.27,
+    0.0
+   ],
+   "hi": [
+    4.25,
+    3.27,
+    3.6
+   ],
+   "floor": 55.6,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "built": {
+  "by": "Dunmer"
+ },
+ "held": []
+}

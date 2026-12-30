@@ -207,7 +207,7 @@ def signature():
             h.update(f.read_bytes())
     # A kit maker may close over a width, trim or lip set by a scene.
     # Such a change can leave both its triangle count and its key intact.
-    for name in ("place", "land", "founders", "farm_work", "farm_home", *land.SCENES):
+    for name in ("place", "land", "founders", "farm_work", "farm_home", "feeding", *land.SCENES):
         src = HERE/(name+".py")
         if src.is_file():
             h.update(src.read_bytes())

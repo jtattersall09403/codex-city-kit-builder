@@ -314,3 +314,26 @@ def test_half_empty_vat_carries_feet_only_at_fill_height():
     assert len(centre) == 1
     assert np.isclose(centre[0][:,2].max(), .78*.55)
     assert np.isclose(max(p[:,2].max() for p in m.hulls), .78)
+
+
+def test_burn_opens_the_sheet_without_moving_its_supports():
+    corners = [(-3, 0, 5), (3, 0, 4), (3, 0, 1), (-3, 0, 1)]
+    intact, charred = [made.silk(corners, burnt=b, n=24).merged() for b in (False, True)]
+    np.testing.assert_array_equal(intact[stock.TRIM][0], charred[stock.TRIM][0])
+    cloth = charred[stock.SILK]
+    assert .75 < len(cloth[0])/len(intact[stock.SILK][0]) < .95
+    assert cloth[2].min() < .2
+    for p in corners:
+        assert np.linalg.norm(cloth[0]-p, axis=-1).min() < 1e-5
+    assert all(np.isfinite(x).all() for x in cloth)
+
+
+def test_growth_clings_to_the_face_and_never_blocks_the_path():
+    import vs_green
+    for span, drop in ((.6, 1.), (1.4, 2.5), (2.5, 4.)):
+        m = vs_green.fringe(span, drop, 24)
+        lo, hi = m.bounds()
+        assert lo[1] >= -.55 and hi[1] >= -.06
+        assert lo[2] == pytest.approx(-drop)
+        assert not m.boxes and not m.hulls
+        assert set(m.parts) == {stock.FIBRE}

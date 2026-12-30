@@ -30,6 +30,8 @@ supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 * **Maren Tomb** stacks four lines of B.front on cliff ledges. Break the ledges between storeys. Borrow the offerings and plank crossings. The cliff and the route up it belong to the place.
 * **Crooked Causeway** sets three hide domes on the straight part of a hooked path of W.paving. Use vs_hide.hide_dome outside and hide_room with .25 m less radius and .2 m less rise inside. Set the leaves .16 m behind porch faces at −r−1.10 outside and −r−1.00 inside. Use FarmHouse, CuringHouse and CalfShed. The last takes vs_farm.loft at the centre, with the bed at 2.4 m. Fit M.hide_rack and M.vat in the workshop or at RiceBank. Vary the cut by seed. Use empty=True between batches.
 * **Luntoc** can borrow the square barn above the fields. Match vs_hide.barn and vs_farm.barn_room at 8 m square and 4.2 m to the eaves. Keep the StoneBarn rails or bring in the farm stores. Yina can lose two courses on a roof pitch with holes=1.
+* **Kharraluhl** fans B.ribs north from each slanting street. Give roof a fraction from 0 to 1 for the part still tiled from the far end. Pass down a list of pairs of rib number and side (−1 or 1). Seat vs_green.fringe along a broken edge with its leafy side facing −y.
+* **Virtluush** turns each gate through a right angle. Give M.silk four corners clockwise from top left, sag in metres and burnt=True at the breach. The archer takes ReedGate. Put M.gallows over B.front. Use vs_pit.well below with the door on the south at the depth above the floor and vs_pit.captive on each hoist station. Take FeedingPit at the foot. Kaochalit can borrow the ramp and the urns under its well.
 
 ## What stays local
 
