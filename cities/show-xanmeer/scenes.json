@@ -237,14 +237,14 @@
      "name": "down in the water",
      "room": "WaterHall",
      "eye": [
-      2.56,
-      9.69,
-      0.35
+      -2.19,
+      6.22,
+      2.2
      ],
      "look": [
-      -1.2,
+      0.73,
       20.12,
-      3.6
+      2.5
      ],
      "lens": 17
     },
@@ -279,17 +279,17 @@
      "lens": 16
     },
     {
-     "name": "under the water",
+     "name": "the way under the ledge",
      "room": "WaterHall",
      "eye": [
-      -2.93,
-      12.8,
-      -0.9
+      -5.57,
+      15.16,
+      -0.7
      ],
      "look": [
-      -4.75,
-      14.81,
-      -1.3
+      -9.82,
+      14.71,
+      -1.2
      ],
      "lens": 18
     }
@@ -354,6 +354,20 @@
    "hour": "day",
    "views": [
     {
+     "name": "from across the river",
+     "eye": [
+      191.0,
+      -32.0,
+      15.0
+     ],
+     "look": [
+      221.0,
+      0.0,
+      4.5
+     ],
+     "lens": 28
+    },
+    {
      "name": "from the river",
      "eye": [
       211.0,
@@ -410,20 +424,6 @@
      "lens": 18
     },
     {
-     "name": "the shrine",
-     "eye": [
-      214.5,
-      10.2,
-      10.27
-     ],
-     "look": [
-      227.92,
-      15.8,
-      11.41
-     ],
-     "lens": 20
-    },
-    {
      "name": "in the carver's shop",
      "room": "CarverShop",
      "eye": [
@@ -469,18 +469,18 @@
      "lens": 16
     },
     {
-     "name": "from across the river",
+     "name": "the shrine",
      "eye": [
-      191.0,
-      -32.0,
-      15.0
+      214.5,
+      10.2,
+      10.27
      ],
      "look": [
-      221.0,
-      0.0,
-      4.5
+      227.92,
+      15.8,
+      11.41
      ],
-     "lens": 28
+     "lens": 20
     },
     {
      "name": "across the court",
@@ -563,7 +563,7 @@
    "peoples": [
     "xanmeer-age"
    ],
-   "review": false,
+   "review": true,
    "line": "A stone head stands above the open sea with a lamp on its tongue. Smugglers live in the square rooms down its throat, one under another, and a shaft falls through all of them.",
    "radius": 40,
    "rooms": [
@@ -856,13 +856,13 @@
     {
      "name": "the thrown god",
      "eye": [
-      668.0,
-      -0.6,
-      -7.35
+      655.7,
+      -3.0,
+      -7.25
      ],
      "look": [
-      664.0,
-      2.7,
+      660.9,
+      0.5,
       -8.35
      ],
      "lens": 20

@@ -119,7 +119,7 @@ def hall():
     for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):
         n = 5
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(i % 3))
-    P.put(relics.tripod, (3.0, 5.2, .05), .4, h=3.5, spread=1.2, drop=.8, load='face', seed=3); P.put(relics.sledge, (8.6, 2.55, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
+    P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.9, 2.3, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for x, y in ((4.75, 3.35), (7.75, 3.25), (10.9, 3.5), (5.1, 10.9)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
     P.put(ruins.tumble, (5.2, 3.75, 0), .8, w=1.6, d=.9, n=7, big=.36, seed=8); P.put(ruins.tumble, (8.3, 3.9, 0), 2.1, w=1.8, d=.9, n=7, big=.4, seed=9)
     for y, s in ((3.5*U, 1), (4.6*U, 2)): P.put(ruins.lianas, (HW/2-.75, y, h+3.0), 0., L=1.5, drop=2.8, n=6, seed=s)

@@ -638,6 +638,137 @@
     "ArgonianLakeHouse.esl:00000C",
     "Skyrim.esm:01BCBC"
    ]
+  },
+  {
+   "id": "niche-16-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-16"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "a jade fish and a dish at the priest's head",
+   "items": [
+    "Skyrim.esm:05ADA1",
+    "ArgonianLakeHouse.esl:000009",
+    "King of the Murkmire.esp:0B7A9B"
+   ]
+  },
+  {
+   "id": "niche-17-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-17"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "his flute, a cup and feathers",
+   "items": [
+    "King of the Murkmire.esp:098ECC",
+    "ArgonianLakeHouse.esl:00000B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F"
+   ]
+  },
+  {
+   "id": "niche-18-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-18"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "old silver in a bowl",
+   "items": [
+    "Skyrim.esm:05ACE3",
+    "ArgonianLakeHouse.esl:00000C"
+   ]
+  },
+  {
+   "id": "niche-19-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-19"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "a skull and two teeth",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0AE83D"
+   ]
+  },
+  {
+   "id": "niche-20-goods",
+   "role": "goods",
+   "put": {
+    "on": "niche-20"
+   },
+   "goods": "offerings",
+   "owner": "free",
+   "amount": "some",
+   "why": "gold, and resin to burn",
+   "items": [
+    "Skyrim.esm:05AD9E",
+    "King of the Murkmire.esp:080CB0"
+   ]
+  },
+  {
+   "id": "t-row-1",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:T",
+    "along": 0.16
+   },
+   "why": "set down with its painted side out",
+   "pose": [
+    -10.654,
+    16.433,
+    1.4,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
+  },
+  {
+   "id": "t-row-2",
+   "piece": "woven urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:T",
+    "along": 0.4
+   },
+   "why": "its lid tied and sealed",
+   "pose": [
+    -12.889,
+    14.391,
+    1.4,
+    3.1416
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:4E84AD"
+  },
+  {
+   "id": "t-row-3",
+   "piece": "painted urn",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:T",
+    "along": 0.64
+   },
+   "why": "cracked by its own oil",
+   "pose": [
+    -14.058,
+    14.384,
+    1.4,
+    3.1416
+   ],
+   "form": "ArgonianLakeHouse.esl:000004"
   }
  ],
  "left_free": [
