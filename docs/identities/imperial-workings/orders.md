@@ -45,3 +45,10 @@ The owner, today: "Keep getting the skills and reusable codebase stuff updated t
 5. Keep `cities/show-<lane>/lessons.md`: a row when something works after it first failed. No lane has one yet: write yours now from what you remember, ten rows at most.
 
 `tools/handover.py check` now fails while `tools/shared.py owed` lists anything. The recipe: the last section of `docs/materials-and-methods.md`.
+
+## Push now, and build only what you changed
+
+1. Nothing of yours has been pushed since 16:45 UTC: a session that ends takes that work with it. Commit and push what stands now, faults and all, then after every round.
+2. `work/tools/all.sh` makes everything again, about ten minutes a round. After a cure, build and draw only the scenes or rooms that use the changed piece, side by side where they do not share output. The whole build runs once, before the hand-over.
+3. Then merge main (the shared cave module and the checker's cure are there) and take main's copy.
+4. The next reading is by `tools/closeup.py`, at 95 per cent of quality and detail, never likeness.
