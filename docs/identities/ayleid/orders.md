@@ -53,3 +53,12 @@ The owner, today: the judging "should be done in part based on the whole image a
 4. Cure by what comes up most often across the squares, in the shared parts first, so one cure lifts many. Then read those pairs again.
 
 **Books**, where any of your rooms or scenes has them. The owner: "it will be impractical for them *all* to be loose items, but we should definitely have some proper loose books (appropriate specific books intentionally chosen, a variety) scattered throughout." Choose real ones by title from `kits/core/furnish/books.jsonl` for that room and its people, and lay them by `goods` rows. The README's "What a player can take" has the rule. Books are never a building material: no wall, hill or ceiling of them.
+
+## The library at Gandranen, changed
+
+The owner has seen the studies: "That reference image for the hallway made of books and scrolls going all round the ceiling looks a bit odd. And the whole hill made of books is a bit insane." The place's record is rewritten; read it again in `docs/identities/ayleid/places.md` after merging main. In short:
+
+- **Outside**: half a white dome on a reed island. The slope before it is the dome's own fallen half: white blocks, ribs and earth, grown over with ferns, with a trodden path up to the gap. Under the dome the shelves still stand, two galleries high, with books in drifts at their feet. Only a few wet books lie among the fallen stones. Take the hillside of books away.
+- **`BookTunnels` becomes book stacks**: white vaulted Ayleid aisles, three levels down, lined with shelves and niches: books, then scrolls, then clay tablets. The vault, ribs and floor are stone. Some bays stand full, some are half empty, some have given way into a heap with a narrow path trodden through it. A reading stand holds the one Alteration tome. Behind the tablets is the tomb's door.
+- **Studies**: make `library` and `tunnels` anew from these words, and drop the old two. Judge them for sense before you build from them.
+- **Books**: single thick books with bands and page edges at all angles, scrolls that are round. Most are part of the shelf or heap. Lay at least two dozen real ones through the dome and the stacks, chosen by title: books from every land and age, since the library calls them, and the spell tomes and skill books of Alteration, Enchanting and Illusion that the record gives.
