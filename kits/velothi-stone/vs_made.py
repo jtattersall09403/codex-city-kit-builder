@@ -77,7 +77,9 @@ def altar(w=2.2, mark="web"):
     f = Face((-w/2, -.06, .98), (w/2, -.06, .98), (-w/2, -.06, 2.2), (w/2, -.06, 2.2))
     o = egg(w/2, 0, w*.96, 1.15, foot=.98)
     F, B = f.at(o[:, 0], o[:, 1], 0), f.at(o[:, 0], o[:, 1], -.14)
-    m.poly(TRIM, F, np.stack([o[:, 0]/2*.55, row(mark, 1)+(row(mark)-row(mark, 1))*np.clip(o[:, 1]/1.17, 0, 1)], 1), 1.05)
+    # Three vessels across the sheet. Centre one above the offering.
+    u = .5+(o[:, 0]/w-.5)/3 if mark == "ship" else o[:, 0]/2*.55
+    m.poly(TRIM, F, np.stack([u, row(mark, 1)+(row(mark)-row(mark, 1))*np.clip(o[:, 1]/1.17, 0, 1)], 1), 1.05)
     for i in range(1, len(o)):
         j = (i+1) % len(o)
         m.quad(TRIM, F[i], B[i], B[j], F[j], [(0, .1), (.07, .1), (.07, .15), (0, .15)], 1.1)

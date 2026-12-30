@@ -163,6 +163,7 @@
     "Egg-headed doorway with carved surround and bronze door",
     "Door high in a wall, with its lip, brackets and planks to it",
     "Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub",
+    "Gate in a free wall",
     "Black paving in slabs: court, street, causeway, kerb",
     "Outdoor stair and stepped block",
     "Rubble and fallen blocks",
@@ -171,17 +172,209 @@
     "Hall in bays of three metres, three widths, ribbed egg vault",
     "Bay sides: plain, urn shelves, tomb shelf, ash alcove, panelled, doorway, broken through",
     "Tower room, square, with its stair to the next floor",
+    "Round room under a dome",
     "Ash drift: dry, deep, turned to mud; the same shape in sand or silt",
     "Bronze door, inside and out",
     "Stone stair between levels",
+    "Shelves and niches sized for urns",
+    "Burial urns, bowls, beakers",
     "Hanging lamp of bronze and red glass; star lamp; bracket lamp; post lamp",
+    "Fire bowl of stone or bronze",
     "Dunmer beds, tables, chairs, shelves",
-    "Stone bench and stone table of the hall",
     "Arms rack and armour stand of bronze",
     "Hanging shell of a strider with benches",
     "Banner and hanging of red silk",
     "Crates, sacks, chests and bedrolls of robbers and hired men",
     "Bronze armour, bonemold, ebony and elven blades"
+   ]
+  },
+  {
+   "id": "sea-tombs",
+   "title": "The sea tombs",
+   "peoples": [
+    "velothi"
+   ],
+   "review": true,
+   "line": "Each lord built beyond his father\u2019s grave. His door meets the last roof. The last lord never closed the crown.",
+   "centre": [
+    260.0,
+    0.0
+   ],
+   "radius": 59,
+   "rooms": [
+    "FirstTomb",
+    "SecondTomb",
+    "BarredHall"
+   ],
+   "start": [
+    260.0,
+    -43.0,
+    1.63,
+    0
+   ],
+   "hour": "dusk",
+   "props": "dun",
+   "names": {
+    "FirstTomb": "The tomb at the rock",
+    "SecondTomb": "The navigator\u2019s tomb",
+    "BarredHall": "The barred hall"
+   },
+   "views": [
+    {
+     "name": "from the water",
+     "eye": [
+      294.0,
+      1.0,
+      2.2
+     ],
+     "look": [
+      260.0,
+      12.0,
+      10.0
+     ],
+     "lens": 21,
+     "hour": "day"
+    },
+    {
+     "name": "the catchers",
+     "eye": [
+      259.35,
+      -19.7,
+      3.29
+     ],
+     "look": [
+      255.9,
+      -14.7,
+      2.65
+     ],
+     "lens": 16,
+     "hour": "day"
+    },
+    {
+     "name": "the unguarded arch",
+     "eye": [
+      261.1,
+      -1.3,
+      11.25
+     ],
+     "look": [
+      260.0,
+      11.0,
+      11.8
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the unfinished crown",
+     "eye": [
+      234.0,
+      42.0,
+      3.2
+     ],
+     "look": [
+      260.0,
+      20.0,
+      12.0
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the first ashes",
+     "room": "FirstTomb",
+     "eye": [
+      -0.45,
+      -2.87,
+      1.48
+     ],
+     "look": [
+      0.2,
+      0.7,
+      1.44
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the heirloom",
+     "room": "FirstTomb",
+     "eye": [
+      2.35,
+      1.3,
+      5.55
+     ],
+     "look": [
+      -1.8,
+      -1.9,
+      5.1
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the navigator",
+     "room": "SecondTomb",
+     "eye": [
+      -1.04,
+      -3.04,
+      1.62
+     ],
+     "look": [
+      0.52,
+      0.85,
+      1.34
+     ],
+     "lens": 14
+    },
+    {
+     "name": "the lower water",
+     "room": "BarredHall",
+     "eye": [
+      0.04,
+      0.75,
+      1.53
+     ],
+     "look": [
+      0.0,
+      9.75,
+      1.55
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "bala-karag",
+    "ald-sethan",
+    "virtluush"
+   ],
+   "covers": [
+    "Black tower in storeys that taper by one step, three to nine storeys high",
+    "Storey faces: plain, blind arch, slit, window, door, niche",
+    "Claw buttress at a corner or on a wall",
+    "Tower heads: stepped dome under claws, scalloped terrace, unfinished with stacked stone, fallen in",
+    "Egg-headed doorway with carved surround and bronze door",
+    "Door high in a wall, with its lip, brackets and planks to it",
+    "Arch from a roof to a door, and the arch of a quay",
+    "Free wall in runs, thick, coursed, with a cap: whole, worn, broken, stub",
+    "Gate in a free wall",
+    "Low black tomb: upright, leaning, open",
+    "Black paving in slabs: court, street, causeway, kerb",
+    "Outdoor stair and stepped block",
+    "Rubble and fallen blocks",
+    "Hall in bays of three metres, three widths, ribbed egg vault",
+    "Bay sides: plain, urn shelves, tomb shelf, ash alcove, panelled, doorway, broken through",
+    "Tower room, square, with its stair to the next floor",
+    "Ash pit with a name over it",
+    "Water standing in a hall: ankle, knee, waist",
+    "Bars and barred gate",
+    "Bronze door, inside and out",
+    "Stone stair between levels",
+    "Shelves and niches sized for urns",
+    "Burial urns, bowls, beakers",
+    "Ancestor altar with its web or ship, offering ledge",
+    "Hanging lamp of bronze and red glass; star lamp; bracket lamp; post lamp",
+    "Fire bowl of stone or bronze",
+    "Stone bench and stone table of the hall",
+    "Frame with a pulley, and chain rings",
+    "Tablets with names",
+    "Crates, sacks, chests and bedrolls of robbers and hired men"
    ]
   }
  ]

@@ -1,0 +1,731 @@
+{
+ "shell": "SecondTomb",
+ "ref_frame": "metres-ccw",
+ "slot": "velothi/SecondTomb",
+ "title": "The navigator\u2019s tomb",
+ "turn": 0,
+ "about": "the navigator\u2019s horn lies between the bowls",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.0968,
+   0.198,
+   0.319
+  ],
+  "down": [
+   0.0704,
+   0.144,
+   0.23199999999999998
+  ],
+  "sides": [
+   0.088,
+   0.18,
+   0.29
+  ]
+ },
+ "haze": 0.012,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the family of the drowned lord",
+  "for": "the family of the drowned lord"
+ },
+ "gives": {
+  "who": "the keepers of the tomb",
+  "before": "the hackwing catchers",
+  "use": "temple",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the pilot\u2019s signet",
+    "new": false,
+    "at": [
+     "heirloom"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "the family of the drowned lord",
+ "arrival": [
+  -1.6,
+  -2.43,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "velothi/sea-1/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/sea-1",
+   "position": [
+    -1.6,
+    -3.68,
+    0.0,
+    -3.1416
+   ],
+   "arrival": [
+    -1.6,
+    -2.43,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "back to the first roof"
+  },
+  {
+   "slot": "velothi/roof-1/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/roof-1",
+   "position": [
+    3.68,
+    -1.6,
+    4.0,
+    -1.5708
+   ],
+   "arrival": [
+    2.43,
+    -1.6,
+    4.0,
+    1.5708
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "the last arch"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.2,
+   -3.2,
+   0.0
+  ],
+  "hi": [
+   3.2,
+   3.2,
+   7.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "altar",
+   "lo": [
+    -3.2,
+    -3.2,
+    0.0
+   ],
+   "hi": [
+    3.2,
+    3.2,
+    3.4
+   ],
+   "floor": 41.0,
+   "headroom": 3.0
+  },
+  {
+   "zone": "loft",
+   "lo": [
+    -3.2,
+    -3.2,
+    4.0
+   ],
+   "hi": [
+    3.2,
+    3.2,
+    7.4
+   ],
+   "floor": 41.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "port",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -0.48,
+    0.42,
+    0.98,
+    -3.1416
+   ],
+   "extent": [
+    0.68,
+    0.64,
+    0.68
+   ],
+   "built": true
+  },
+  {
+   "id": "horn",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    0.32,
+    0.42,
+    0.98,
+    -3.1416
+   ],
+   "extent": [
+    0.84,
+    0.64,
+    0.68
+   ],
+   "built": true
+  },
+  {
+   "id": "starboard",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    1.12,
+    0.42,
+    0.98,
+    -3.1416
+   ],
+   "extent": [
+    0.68,
+    0.64,
+    0.68
+   ],
+   "built": true
+  },
+  {
+   "id": "rug.spot",
+   "role": "dressing",
+   "position": [
+    0.6,
+    -1.73,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "son-urn.spot",
+   "role": "store",
+   "position": [
+    -3.68,
+    -2.12,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "son-foot",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    -1.11,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    0.91,
+    0.8,
+    0.94
+   ],
+   "built": true
+  },
+  {
+   "id": "son-crown",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    -1.6,
+    1.46,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.72
+   ],
+   "built": true
+  },
+  {
+   "id": "father-urn.spot",
+   "role": "store",
+   "position": [
+    -3.68,
+    2.12,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "father-foot",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    1.11,
+    0.28,
+    -1.5708
+   ],
+   "extent": [
+    0.91,
+    0.8,
+    0.94
+   ],
+   "built": true
+  },
+  {
+   "id": "father-crown",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    1.6,
+    1.46,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.72
+   ],
+   "built": true
+  },
+  {
+   "id": "sister-urn.spot",
+   "role": "store",
+   "position": [
+    -3.68,
+    -1.08,
+    4.28,
+    -1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "sister-foot",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    -2.09,
+    4.28,
+    -1.5708
+   ],
+   "extent": [
+    0.91,
+    0.8,
+    0.94
+   ],
+   "built": true
+  },
+  {
+   "id": "sister-crown",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    -1.6,
+    5.46,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.72
+   ],
+   "built": true
+  },
+  {
+   "id": "son2-urn.spot",
+   "role": "store",
+   "position": [
+    -3.68,
+    1.08,
+    4.28,
+    -1.5708
+   ],
+   "extent": [
+    0.92,
+    0.769,
+    0.952
+   ],
+   "built": false
+  },
+  {
+   "id": "son2-foot",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    2.09,
+    4.28,
+    -1.5708
+   ],
+   "extent": [
+    0.91,
+    0.8,
+    0.94
+   ],
+   "built": true
+  },
+  {
+   "id": "son2-crown",
+   "role": "top",
+   "top": 0.0,
+   "position": [
+    -3.68,
+    1.6,
+    5.46,
+    -1.5708
+   ],
+   "extent": [
+    1.85,
+    0.8,
+    0.72
+   ],
+   "built": true
+  },
+  {
+   "id": "oar-0.spot",
+   "role": "store",
+   "position": [
+    2.65,
+    -0.62,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "oar-1.spot",
+   "role": "store",
+   "position": [
+    2.65,
+    0.24,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "oar-2.spot",
+   "role": "store",
+   "position": [
+    2.65,
+    1.1,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "heirloom.spot",
+   "role": "chest",
+   "position": [
+    1.15,
+    -2.66,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.456,
+    0.78,
+    0.698
+   ],
+   "built": false
+  },
+  {
+   "id": "box.spot",
+   "role": "chest",
+   "position": [
+    -0.32,
+    -2.6,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "water.spot",
+   "role": "store",
+   "position": [
+    2.59,
+    0.42,
+    4.0,
+    1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "grain.spot",
+   "role": "store",
+   "position": [
+    2.59,
+    1.31,
+    4.0,
+    1.5708
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "pilot",
+   "kind": "lantern",
+   "at": [
+    0.32,
+    0.02,
+    3.11
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar10",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "pilot-loft",
+   "kind": "lantern",
+   "at": [
+    -0.32,
+    0.14,
+    6.32
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage18",
+   "colour": [
+    1.0,
+    0.53,
+    0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  }
+ ],
+ "lights": [
+  {
+   "id": "blue",
+   "kind": "daylight",
+   "at": [
+    3.02,
+    -1.6,
+    1.85
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.42,
+    0.84,
+    1.0
+   ],
+   "shadow": false
+  },
+  {
+   "id": "roof",
+   "kind": "daylight",
+   "at": [
+    -1.6,
+    -3.04,
+    6.0
+   ],
+   "reach": 4.0,
+   "strength": 1.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": false
+  }
+ ],
+ "people": [],
+ "held": [],
+ "refs": [
+  {
+   "id": "velothi/907ecfdd57effd0e",
+   "mesh": "ARGVsPilotVault",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/9b64077658e2077f",
+   "mesh": "ARGVsPilotLoft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    4.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/7fcd26a19aad7b0f",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/sea-1/in",
+   "position": [
+    -1.6,
+    -3.68,
+    0.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/181795c6a945074d",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/roof-1/in",
+   "position": [
+    3.68,
+    -1.6,
+    4.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/0278241996665f39",
+   "mesh": "ARGVsPilotAltar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.32,
+    0.87,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/4f8951991b8a3398",
+   "mesh": "ARGVsPrayerBench",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.52,
+    -1.62,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/ae57c669c471e166",
+   "mesh": "ARGVsLampStar10",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.32,
+    0.02,
+    3.93
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  },
+  {
+   "id": "velothi/dc150ed6df930879",
+   "mesh": "ARGVsLampCage18",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.32,
+    0.14,
+    7.91
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/SecondTomb"
+  }
+ ]
+}

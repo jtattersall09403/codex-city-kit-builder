@@ -407,7 +407,7 @@ def tower_room(w=7.2, sides="dpgp", h=T.H, up=False, down=False, seed=0, joists=
     else:
         m.solid((0, 0, -.2), (w+.8, w+.8, .4))
     if up:
-        flight(m, -a+.75, a-.62, 0., h, w-1.75, 1.10, (1, 0), R, rail=-1)
+        flight(m, -a+.75, a-.62, 0., h, (a-.9) - (-a+.75), 1.10, (1, 0), R, rail=-1)
     return m
 
 
@@ -506,4 +506,35 @@ def drift(outline, high, mat=ASH, col=(.62, .61, .60), cell=.8, z=0., solid=True
                 c = P[[i, i1, i1, i], [j, j, j1, j1]]
                 if c[:, 2].max() > z+.12:
                     m.hull([*(c), *(c*[1, 1, 0]+[0, 0, z-.2])])
+    return m
+
+
+def well_bay(w=7.4, sides="pp", r=1., depth=4., lip=.5, seed=1):
+    """One flooded bay. Leave a real shaft in both paving and collision."""
+    m=bay(w,sides,seed,floor=False)
+    mid=np.array([0.,BAY/2,0.])
+    angles=np.linspace(0,math.tau,25)
+    corners=np.arctan2([BAY,BAY,-BAY,-BAY],[w,-w,-w,w]) % math.tau
+    angles=np.sort(np.r_[angles,corners])
+    D=np.c_[np.cos(angles),np.sin(angles),np.zeros(len(angles))]
+    W=np.minimum(w/2/np.maximum(abs(D[:,0]),1e-6),BAY/2/np.maximum(abs(D[:,1]),1e-6))
+    outer=mid+D*W[:,None]
+    inner=mid+D*r
+    below=inner-[0,0,depth]
+    for i in range(len(angles)-1):
+        j=i+1
+        q=np.array([inner[i],outer[i],outer[j],inner[j]])
+        m.quad(FLOOR,*q,q[:,:2]/4,.74)
+        m.hull([*q,*(q-[0,0,.24])])
+        m.quad(WALL,inner[i],inner[j],below[j],below[i],
+               [(angles[i]*r/4,0),(angles[j]*r/4,0),(angles[j]*r/4,depth/4),(angles[i]*r/4,depth/4)],.62)
+        m.hull([inner[i],inner[j],below[i],below[j],inner[i]+D[i]*.2,inner[j]+D[j]*.2,
+                below[i]+D[i]*.2,below[j]+D[j]*.2])
+    m.poly(FLOOR,below[:-1],None,.42)
+    m.solid((0,BAY/2,-depth-.15),(2*r,2*r,.3))
+    R=rand(f"well{seed}")
+    for i in range(20):
+        a=i*math.tau/20
+        c=mid+np.array([math.cos(a),math.sin(a),0])*(r+.15)
+        block(m,c,(.3,(r+.12)*math.tau/20,lip+R.uniform(-.04,.05)),R,yaw=a)
     return m

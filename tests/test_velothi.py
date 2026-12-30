@@ -60,3 +60,60 @@ def test_drift_grit_stays_at_the_floor():
     assert grains[..., 2].min() >= -.015
     assert grains[..., 2].max() <= 0
     assert not wind.hulls
+
+
+def test_well_reaches_the_bottom():
+    m = hall.well_bay(depth=4.)
+    p = m.merged()[stock.FLOOR][0]
+    assert np.isclose(p[...,2].min(), -4.)
+    flags = p[p[:,:,2].min(1) == 0.]
+    assert len(flags) > 12
+    assert np.linalg.norm(flags[:,:,:2] - [0,1.5],axis=2).min() > .999
+    assert len(m.hulls) >= 48
+
+
+def test_salt_keeps_tower_collision():
+    make = lambda: tower.storey(8, "SPAS")
+    a, b = make(), finish.tide(make, -.5, seed=7)()
+    assert b.count > a.count
+    for box, wet in zip(a.boxes, b.boxes, strict=True):
+        for before, after in zip(box, wet):
+            np.testing.assert_allclose(before, after)
+
+
+def test_salt_cuts_large_faces_without_an_overlapping_skin():
+    wall = stock.Mesh()
+    wall.quad(stock.WALL, (0, 0, 0), (6, 0, 0), (6, 0, 4), (0, 0, 4))
+    wet = stock.Mesh()
+    finish._salt(wet, stock.WALL, *wall.merged()[stock.WALL], -2.4, 1.)
+    area = 0.
+    for mat, (p, uv, c, n) in wet.merged().items():
+        assert np.all(p[..., 1] == 0)
+        a = np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0])
+        assert (a[:, 1] < 0).all()
+        area += -.5*a[:, 1].sum()
+        assert np.all(abs(np.linalg.det(uv[:, 1:]-uv[:, :1])) > 1e-10)
+    assert area == pytest.approx(24.)
+    salt, _, rgb, _ = wet.merged()[stock.ASH]
+    assert np.all(abs(salt[..., 2]-2.4-.465) < .44)
+    assert np.ptp(rgb[..., 0]) > .3
+
+
+@pytest.mark.parametrize("width", [6., 6.4, 7.2])
+def test_tower_stair_lands_on_floor(width):
+    lower = hall.tower_room(width, up=True)
+    upper = hall.tower_room(width, down=True)
+    a = width/2
+    stair = next(np.asarray(h) for h in lower.hulls if np.ptp(np.asarray(h)[:, 2]) > 4)
+    top = stair[np.isclose(stair[:, 2], 4)]
+    landing = next(b for b in upper.boxes if np.allclose(b[1:3], [a-.64, -.12]) and b[0] > 0)
+    np.testing.assert_allclose(top[:, 0], landing[0]-landing[3]/2, atol=.001)
+
+
+@pytest.mark.parametrize("width,count", [(6.4, 3), (8., 5)])
+def test_glow_at_each_pane(width, count):
+    lights = list(tower.glass(width, "SSWA"))
+    assert len(lights) == count
+    for point, reach in lights:
+        assert width/2 < np.max(abs(point[:2])) < width/2+.15
+        assert 0. < reach < 1.5

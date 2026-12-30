@@ -22,3 +22,7 @@ passage = H.hall("Urns", "pu tt ap", 7.4, "open", "altar")
 Call `vs_furnish.furnish("HighHome", seed=17, groups=["window", "pantry"])` for part of a house. Omit groups for the whole space. A seed chooses optional bundles within each habit and preserves the shelf or table that each bundle needs. Use `complete=True` to inspect every choice. The plan contains measures, item references and colours. Place it around the actual door swings, windows and routes, then rerun the furnishing solver.
 
 The driver's house offers a supper below, chests and a bed above. Balormaak can take the high threshold and stair together. At Kaochalit the upper floor alone can survive above a break in the lower courses. Use HarnessHall for the drivers' rigging, tally desk and disturbed burial, and StreetCamp for the hired men's stores and fire at Bala Karag. Supply each household's names, keys, locks, goods worth stealing and destinations locally.
+
+## On the coast
+
+At Bala Karag join a terrace with `head(w, "shells", gap="n")` to the next sill by `span(L)`. The deck runs along local +x and has no parapet. Carry the last approach into an open head with loose masonry. `V.tide(make, z, seed)` takes the maker and its origin above water. Use a different key for each salt line. The arches and catchers' pitch also suit the causeway to Ald Sethan. In a flooded vault substitute `H.well_bay()` for one plain bay. Its collision follows the lip and descends the full depth. Place the water independently. Keep the upper ledges dry for the offerings.

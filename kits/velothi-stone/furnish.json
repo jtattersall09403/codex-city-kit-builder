@@ -2471,6 +2471,1705 @@
           "on": "table"
         }
       }
+    },
+    "FirstTomb": {
+      "kind": "temple",
+      "palette": {
+        "glass": "ruby red",
+        "flowers": "nightshade violet",
+        "metal": "salt-dulled bronze"
+      },
+      "leave_free": [
+        "approach each burial with a bowl",
+        "turn from the stair into the roof passage"
+      ],
+      "groups": {
+        "ashes": {
+          "habit": "Face the family recesses towards the lord’s ash pit. Leave a bowl of nightshade beside each urn.",
+          "always": [
+            [
+              "wife-urn",
+              "wife-foot-goods",
+              "wife-crown-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "kin-urn",
+              "kin-foot-goods",
+              "kin-crown-goods"
+            ],
+            [
+              "guard-urn",
+              "guard-foot-goods",
+              "guard-crown-goods"
+            ],
+            [
+              "sailor-urn",
+              "sailor-foot-goods",
+              "sailor-crown-goods"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "crossing": {
+          "habit": "Set salt and pouring water together by the door, within reach before stepping up to the ashes.",
+          "always": [
+            [
+              "salt",
+              "pour"
+            ]
+          ],
+          "optional": [],
+          "take": [
+            0,
+            0
+          ]
+        },
+        "loft": {
+          "habit": "Keep the tutor’s horn or the pilot’s book on the high ledge. Stand the boatman’s plain urn opposite.",
+          "always": [
+            [
+              "boatman"
+            ]
+          ],
+          "optional": [
+            [
+              "tutor-urn",
+              "tutor-foot-goods",
+              "tutor-crown-goods"
+            ],
+            [
+              "pilot-urn",
+              "pilot-foot-goods",
+              "pilot-crown-goods"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "levy": {
+          "habit": "Lock the levy upstairs. Store the keeper’s linen beside the chest and keep scented oil across the room.",
+          "always": [
+            [
+              "heirloom"
+            ]
+          ],
+          "optional": [
+            [
+              "robes"
+            ],
+            [
+              "oil"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        }
+      },
+      "things": {
+        "guard-urn": {
+          "id": "guard-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "guard-foot-goods": {
+          "id": "guard-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "guard-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "guard-crown-goods": {
+          "id": "guard-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "burial gifts of the household",
+          "on": "guard-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "sailor-urn": {
+          "id": "sailor-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "sailor-foot-goods": {
+          "id": "sailor-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "sailor-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "sailor-crown-goods": {
+          "id": "sailor-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "HearthFires.esm:00303F",
+            "Dragonborn.esm:02B04E",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "burial gifts of the household",
+          "on": "sailor-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "wife-urn": {
+          "id": "wife-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "wife-foot-goods": {
+          "id": "wife-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "wife-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "wife-crown-goods": {
+          "id": "wife-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "HearthFires.esm:00303F",
+            "Dragonborn.esm:02B04E",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "burial gifts of the household",
+          "on": "wife-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "kin-urn": {
+          "id": "kin-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "kin-foot-goods": {
+          "id": "kin-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "kin-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "kin-crown-goods": {
+          "id": "kin-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "burial gifts of the household",
+          "on": "kin-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "tutor-urn": {
+          "id": "tutor-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "tutor-foot-goods": {
+          "id": "tutor-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "tutor-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "tutor-crown-goods": {
+          "id": "tutor-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "HearthFires.esm:00303F",
+            "Dragonborn.esm:02B04E",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "burial gifts of the household",
+          "on": "tutor-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "pilot-urn": {
+          "id": "pilot-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "pilot-foot-goods": {
+          "id": "pilot-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "pilot-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "pilot-crown-goods": {
+          "id": "pilot-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "burial gifts of the household",
+          "on": "pilot-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "heirloom": {
+          "id": "heirloom",
+          "piece": "fine chest",
+          "role": "container",
+          "owner": "the family of the drowned lord",
+          "why": "the lord’s share of the salt levy",
+          "contents": "household",
+          "lock": 2,
+          "size": [
+            1.396,
+            0.72,
+            0.698
+          ],
+          "extent": [
+            1.456,
+            0.78,
+            0.698
+          ]
+        },
+        "pour": {
+          "id": "pour",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "water to pour at the shrine",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "salt": {
+          "id": "salt",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "salt from the crossing",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "oil": {
+          "id": "oil",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "scented lamp oil",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "boatman": {
+          "id": "boatman",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the first boatman",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "robes": {
+          "id": "robes",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "the family of the drowned lord",
+          "why": "the keeper’s linen",
+          "contents": "household",
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        }
+      }
+    },
+    "SecondTomb": {
+      "kind": "temple",
+      "palette": {
+        "shell": "pearl grey",
+        "weave": "faded madder",
+        "glass": "sea blue",
+        "metal": "old gold"
+      },
+      "leave_free": [
+        "keep a line round the table for offerings",
+        "clear route to the roof"
+      ],
+      "groups": {
+        "navigator": {
+          "habit": "Lay the horn between two bowls on the altar. Line the opposite wall with the three oarsmen.",
+          "always": [
+            [
+              "port-goods",
+              "horn-goods",
+              "starboard-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "oar-0",
+              "oar-1",
+              "oar-2"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "family": {
+          "habit": "Put the father’s horn above his cup. Give the sons books and shells, one son on each floor.",
+          "always": [
+            [
+              "father-urn",
+              "father-foot-goods",
+              "father-crown-goods"
+            ]
+          ],
+          "optional": [
+            [
+              "son-urn",
+              "son-foot-goods",
+              "son-crown-goods"
+            ],
+            [
+              "sister-urn",
+              "sister-foot-goods",
+              "sister-crown-goods"
+            ],
+            [
+              "son2-urn",
+              "son2-foot-goods",
+              "son2-crown-goods"
+            ]
+          ],
+          "take": [
+            1,
+            3
+          ]
+        },
+        "charts": {
+          "habit": "Keep the captain’s seal above the tide line. Spread the woven coast before the boxes.",
+          "always": [
+            [
+              "heirloom"
+            ]
+          ],
+          "optional": [
+            [
+              "box"
+            ],
+            [
+              "rug"
+            ]
+          ],
+          "take": [
+            1,
+            2
+          ]
+        },
+        "tribute": {
+          "habit": "Set the wash jar on the way to the roof, beside whatever grain the family left.",
+          "always": [
+            [
+              "water"
+            ]
+          ],
+          "optional": [
+            [
+              "grain"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "port-goods": {
+          "id": "port-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A"
+          ],
+          "why": "the navigator’s horn and tribute",
+          "on": "port",
+          "extent": [
+            0.68,
+            0.64,
+            0.68
+          ]
+        },
+        "horn-goods": {
+          "id": "horn-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "HearthFires.esm:00303F"
+          ],
+          "why": "the navigator’s horn and tribute",
+          "on": "horn",
+          "extent": [
+            0.84,
+            0.64,
+            0.68
+          ]
+        },
+        "starboard-goods": {
+          "id": "starboard-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A"
+          ],
+          "why": "the navigator’s horn and tribute",
+          "on": "starboard",
+          "extent": [
+            0.68,
+            0.64,
+            0.68
+          ]
+        },
+        "rug": {
+          "id": "rug",
+          "piece": "woven rug",
+          "role": "dressing",
+          "user": "the family of the drowned lord",
+          "why": "the line of the old coast",
+          "size": [
+            1.379,
+            2.062,
+            0.014
+          ],
+          "extent": [
+            1.439,
+            2.122,
+            0.014
+          ]
+        },
+        "son-urn": {
+          "id": "son-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "son-foot-goods": {
+          "id": "son-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "son-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "son-crown-goods": {
+          "id": "son-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "burial gifts of the household",
+          "on": "son-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "father-urn": {
+          "id": "father-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "father-foot-goods": {
+          "id": "father-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "father-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "father-crown-goods": {
+          "id": "father-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "HearthFires.esm:00303F",
+            "Dragonborn.esm:02B04E",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "burial gifts of the household",
+          "on": "father-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "sister-urn": {
+          "id": "sister-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "sister-foot-goods": {
+          "id": "sister-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "sister-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "sister-crown-goods": {
+          "id": "sister-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:03199A",
+            "HearthFires.esm:00303F",
+            "Dragonborn.esm:02B04E",
+            "Journey to Baan Malur.esp:0DB1A8",
+            "Skyrim.esm:0C5348"
+          ],
+          "why": "burial gifts of the household",
+          "on": "sister-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "son2-urn": {
+          "id": "son2-urn",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a member of the household",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        },
+        "son2-foot-goods": {
+          "id": "son2-foot-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering left beside the sealed urn",
+          "on": "son2-foot",
+          "extent": [
+            0.91,
+            0.8,
+            0.94
+          ]
+        },
+        "son2-crown-goods": {
+          "id": "son2-crown-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B"
+          ],
+          "why": "burial gifts of the household",
+          "on": "son2-crown",
+          "extent": [
+            1.85,
+            0.8,
+            0.72
+          ]
+        },
+        "oar-0": {
+          "id": "oar-0",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "one of the three oarsmen",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "oar-1": {
+          "id": "oar-1",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "one of the three oarsmen",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "oar-2": {
+          "id": "oar-2",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "one of the three oarsmen",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "heirloom": {
+          "id": "heirloom",
+          "piece": "fine chest",
+          "role": "container",
+          "owner": "the family of the drowned lord",
+          "why": "the seal of a captain",
+          "contents": "household",
+          "lock": 2,
+          "size": [
+            1.396,
+            0.72,
+            0.698
+          ],
+          "extent": [
+            1.456,
+            0.78,
+            0.698
+          ]
+        },
+        "box": {
+          "id": "box",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "the family of the drowned lord",
+          "why": "mouldering charts",
+          "contents": "household",
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        },
+        "water": {
+          "id": "water",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "wash the salt away",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "grain": {
+          "id": "grain",
+          "piece": "ashlander basket",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "spoiled tribute",
+          "size": [
+            0.847,
+            0.762,
+            1.006
+          ],
+          "extent": [
+            0.907,
+            0.822,
+            1.006
+          ]
+        }
+      }
+    },
+    "Catchers": {
+      "kind": "works",
+      "palette": {
+        "rope": "straw yellow",
+        "leather": "oiled brown",
+        "metal": "blue grey iron"
+      },
+      "leave_free": [
+        "the gap for carrying a full net"
+      ],
+      "groups": {
+        "mending": {
+          "habit": "Put knife and wax on a dry board under the fallen house. Stow the nets out of the spray.",
+          "always": [
+            [
+              "board",
+              "hooks"
+            ],
+            [
+              "nets"
+            ]
+          ],
+          "optional": [
+            [
+              "twine"
+            ],
+            [
+              "strap"
+            ]
+          ],
+          "take": [
+            0,
+            2
+          ]
+        },
+        "bait": {
+          "habit": "Keep fish heads at the beach end, across the carrying gap from the wash barrel.",
+          "always": [
+            [
+              "bait"
+            ]
+          ],
+          "optional": [
+            [
+              "wash"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        },
+        "watch": {
+          "habit": "Face the stool towards the fire. Tuck the stolen box behind the watcher, clear of the net path.",
+          "always": [
+            [
+              "watch"
+            ]
+          ],
+          "optional": [
+            [
+              "box"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "nets": {
+          "id": "nets",
+          "piece": "stack of crates",
+          "role": "store",
+          "user": "the hackwing catchers",
+          "why": "nets stored out of the spray",
+          "size": [
+            0.945,
+            0.4,
+            0.715
+          ],
+          "extent": [
+            1.005,
+            0.46,
+            0.715
+          ]
+        },
+        "twine": {
+          "id": "twine",
+          "piece": "small crate",
+          "role": "store",
+          "user": "the hackwing catchers",
+          "why": "twine and needles",
+          "size": [
+            0.39,
+            0.293,
+            0.3
+          ],
+          "extent": [
+            0.45,
+            0.353,
+            0.3
+          ]
+        },
+        "wash": {
+          "id": "wash",
+          "piece": "store barrel",
+          "role": "store",
+          "user": "the hackwing catchers",
+          "why": "water from the beach",
+          "size": [
+            0.693,
+            0.682,
+            0.985
+          ],
+          "extent": [
+            0.753,
+            0.742,
+            0.985
+          ]
+        },
+        "bait": {
+          "id": "bait",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the hackwing catchers",
+          "why": "fish heads for bait",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "strap": {
+          "id": "strap",
+          "piece": "tied sack",
+          "role": "store",
+          "user": "the hackwing catchers",
+          "why": "spare straps",
+          "size": [
+            0.5,
+            0.434,
+            0.666
+          ],
+          "extent": [
+            0.56,
+            0.494,
+            0.666
+          ]
+        },
+        "board": {
+          "id": "board",
+          "piece": "small table",
+          "role": "table",
+          "user": "the hackwing catchers",
+          "why": "a dry place for the hooks",
+          "size": [
+            0.927,
+            0.867,
+            0.853
+          ],
+          "extent": [
+            0.987,
+            0.927,
+            0.853
+          ]
+        },
+        "hooks": {
+          "id": "hooks",
+          "role": "goods",
+          "goods": "tools",
+          "owner": "the hackwing catchers",
+          "amount": "full",
+          "items": [
+            "Skyrim.esm:01397E",
+            "ccBGSSSE037-Curios.esl:000827",
+            "Skyrim.esm:0800E4",
+            "Skyrim.esm:0319E3"
+          ],
+          "why": "knife, wax, leather and a cup",
+          "on": "board"
+        },
+        "watch": {
+          "id": "watch",
+          "piece": "stool",
+          "role": "seat",
+          "user": "the hackwing catchers",
+          "why": "watching the fire",
+          "size": [
+            0.424,
+            0.463,
+            0.445
+          ],
+          "extent": [
+            0.484,
+            0.523,
+            0.445
+          ]
+        },
+        "box": {
+          "id": "box",
+          "piece": "dunmer box",
+          "role": "container",
+          "owner": "the hackwing catchers",
+          "why": "what they took from the first tomb",
+          "contents": "stock",
+          "lock": 1,
+          "size": [
+            1.084,
+            0.675,
+            0.456
+          ],
+          "extent": [
+            1.144,
+            0.735,
+            0.456
+          ]
+        }
+      }
+    },
+    "BarredHall": {
+      "kind": "temple",
+      "palette": {
+        "stone": "salt white",
+        "glass": "blood red",
+        "water": "deep teal"
+      },
+      "leave_free": [
+        "the coping shows the mouth of the deeper shaft, pass to either side"
+      ],
+      "groups": {
+        "offerings": {
+          "habit": "Keep urn and bowl above the wet line. Only heavy things are left on the drowned shelf.",
+          "always": [
+            [
+              "urn-0w",
+              "bowl-0w-goods",
+              "tide-0w"
+            ]
+          ],
+          "optional": [
+            [
+              "urn-0e",
+              "bowl-0e-goods",
+              "tide-0e"
+            ],
+            [
+              "urn-2w",
+              "bowl-2w-goods",
+              "tide-2w"
+            ],
+            [
+              "urn-2e",
+              "bowl-2e-goods",
+              "tide-2e"
+            ],
+            [
+              "urn-3e",
+              "bowl-3e-goods",
+              "tide-3e"
+            ]
+          ],
+          "take": [
+            2,
+            4
+          ]
+        },
+        "salvage": {
+          "habit": "The heavy box has sunk. The broken offerings lie against the opposite wall.",
+          "always": [
+            [
+              "heirloom"
+            ]
+          ],
+          "optional": [
+            [
+              "lost",
+              "lost2"
+            ]
+          ],
+          "take": [
+            0,
+            1
+          ]
+        }
+      },
+      "things": {
+        "urn-0w": {
+          "id": "urn-0w",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a lord above the tide",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-0w-goods": {
+          "id": "bowl-0w-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the offering above the water",
+          "on": "bowl-0w",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "tide-0w": {
+          "id": "tide-0w",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-0w-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "urn-0e": {
+          "id": "urn-0e",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a lord above the tide",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-0e-goods": {
+          "id": "bowl-0e-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering above the water",
+          "on": "bowl-0e",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "tide-0e": {
+          "id": "tide-0e",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-0e-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "urn-2w": {
+          "id": "urn-2w",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a lord above the tide",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-2w-goods": {
+          "id": "bowl-2w-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the offering above the water",
+          "on": "bowl-2w",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "tide-2w": {
+          "id": "tide-2w",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-2w-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "urn-2e": {
+          "id": "urn-2e",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a lord above the tide",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-2e-goods": {
+          "id": "bowl-2e-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "King of the Murkmire.esp:0B7A9B",
+            "Skyrim.esm:02F44C"
+          ],
+          "why": "the offering above the water",
+          "on": "bowl-2e",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "tide-2e": {
+          "id": "tide-2e",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-2e-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "urn-3e": {
+          "id": "urn-3e",
+          "piece": "dunmer urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "the ashes of a lord above the tide",
+          "size": [
+            0.734,
+            0.734,
+            1.072
+          ],
+          "extent": [
+            0.794,
+            0.794,
+            1.072
+          ]
+        },
+        "bowl-3e-goods": {
+          "id": "bowl-3e-goods",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family",
+          "amount": "some",
+          "items": [
+            "Skyrim.esm:03199A",
+            "Skyrim.esm:0319E3",
+            "King of the Murkmire.esp:19DFC8"
+          ],
+          "why": "the offering above the water",
+          "on": "bowl-3e",
+          "extent": [
+            0.86,
+            0.75,
+            0.64
+          ]
+        },
+        "tide-3e": {
+          "id": "tide-3e",
+          "role": "goods",
+          "goods": "household",
+          "owner": "the family of the drowned lord",
+          "amount": "some",
+          "items": [
+            "Journey to Baan Malur.esp:0DB1A6",
+            "Dragonborn.esm:02B04E",
+            "Skyrim.esm:03199A"
+          ],
+          "why": "a few heavy things that the sea has not taken",
+          "on": "tide-3e-low",
+          "extent": [
+            2.05,
+            0.8,
+            1.0
+          ]
+        },
+        "heirloom": {
+          "id": "heirloom",
+          "piece": "fine chest",
+          "role": "container",
+          "owner": "the family of the drowned lord",
+          "why": "a keeper’s strongbox below the tide",
+          "contents": "household",
+          "lock": 2,
+          "size": [
+            1.396,
+            0.72,
+            0.698
+          ],
+          "extent": [
+            1.456,
+            0.78,
+            0.698
+          ]
+        },
+        "lost": {
+          "id": "lost",
+          "piece": "tall jar",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "part of the collapsed burial",
+          "size": [
+            0.518,
+            0.514,
+            1.04
+          ],
+          "extent": [
+            0.578,
+            0.574,
+            1.04
+          ]
+        },
+        "lost2": {
+          "id": "lost2",
+          "piece": "woven urn",
+          "role": "store",
+          "user": "the family of the drowned lord",
+          "why": "a weighted urn fallen from the ledge",
+          "size": [
+            0.86,
+            0.709,
+            0.952
+          ],
+          "extent": [
+            0.92,
+            0.769,
+            0.952
+          ]
+        }
+      }
     }
   },
   "items": {

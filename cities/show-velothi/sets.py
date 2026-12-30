@@ -17,6 +17,11 @@ def group(habit, always, optional=(), take=(0, 0)):
                 optional=[s.split() for s in optional], take=list(take))
 
 
+def burial(person):
+    """The low bowl and high gifts belong to the same urn, even across floors."""
+    return f"{person}-urn {person}-foot-goods {person}-crown-goods"
+
+
 SPACES = {
     "HighHome": ("rooms", {"wood": "red saltrice stain", "weave": "madder red", "pottery": "warm ash"}, {
         "window": group("Put the archer between red glass and table, facing the door. Leave the feathers beside the food.",
@@ -64,6 +69,41 @@ SPACES = {
                        [], ["urn", "barrel"], (1, 2)),
         "stores": group("Raise meal and salt off the mud on the dry lip of the street.",
                         [], ["sacks", "casks"], (1, 2)),
+    }),
+    "FirstTomb": ("rooms", {"glass": "ruby red", "flowers": "nightshade violet", "metal": "salt-dulled bronze"}, {
+        "ashes": group("Face the family recesses towards the lord’s ash pit. Leave a bowl of nightshade beside each urn.",
+                       [burial("wife")], [burial("kin"), burial("guard"), burial("sailor")], (1, 3)),
+        "crossing": group("Set salt and pouring water together by the door, within reach before stepping up to the ashes.",
+                          ["salt pour"]),
+        "loft": group("Keep the tutor’s horn or the pilot’s book on the high ledge. Stand the boatman’s plain urn opposite.",
+                      ["boatman"], [burial("tutor"), burial("pilot")], (1, 2)),
+        "levy": group("Lock the levy upstairs. Store the keeper’s linen beside the chest and keep scented oil across the room.",
+                      ["heirloom"], ["robes", "oil"], (1, 2)),
+    }),
+    "SecondTomb": ("rooms", {"shell": "pearl grey", "weave": "faded madder", "glass": "sea blue", "metal": "old gold"}, {
+        "navigator": group("Lay the horn between two bowls on the altar. Line the opposite wall with the three oarsmen.",
+                           ["port-goods horn-goods starboard-goods"], ["oar-0 oar-1 oar-2"], (0, 1)),
+        "family": group("Put the father’s horn above his cup. Give the sons books and shells, one son on each floor.",
+                        [burial("father")], [burial("son"), burial("sister"), burial("son2")], (1, 3)),
+        "charts": group("Keep the captain’s seal above the tide line. Spread the woven coast before the boxes.",
+                        ["heirloom"], ["box", "rug"], (1, 2)),
+        "tribute": group("Set the wash jar on the way to the roof, beside whatever grain the family left.",
+                         ["water"], ["grain"], (0, 1)),
+    }),
+    "Catchers": ("outdoors", {"rope": "straw yellow", "leather": "oiled brown", "metal": "blue grey iron"}, {
+        "mending": group("Put knife and wax on a dry board under the fallen house. Stow the nets out of the spray.",
+                         ["board hooks", "nets"], ["twine", "strap"], (0, 2)),
+        "bait": group("Keep fish heads at the beach end, across the carrying gap from the wash barrel.",
+                      ["bait"], ["wash"], (0, 1)),
+        "watch": group("Face the stool towards the fire. Tuck the stolen box behind the watcher, clear of the net path.",
+                       ["watch"], ["box"], (0, 1)),
+    }),
+    "BarredHall": ("rooms", {"stone":"salt white", "glass":"blood red", "water":"deep teal"}, {
+        "offerings": group("Keep urn and bowl above the wet line. Only heavy things are left on the drowned shelf.",
+                           ["urn-0w bowl-0w-goods tide-0w"],
+                           [f"urn-{k} bowl-{k}-goods tide-{k}" for k in ("0e","2w","2e","3e")], (2,4)),
+        "salvage": group("The heavy box has sunk. The broken offerings lie against the opposite wall.",
+                         ["heirloom"], ["lost lost2"], (0,1)),
     }),
 }
 

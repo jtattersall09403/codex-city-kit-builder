@@ -467,3 +467,13 @@ def stack(name, w, sides, top="dome", gap="", claws=True, over=3.6, hook=1., see
         for i in range(4) if claws is True else claws:
             R.append((k, 0., 0., i*math.pi/2, 0.))
     return P, R
+
+
+def glass(w, sides):
+    """Glow just beyond each reveal, in local metres. One point per pane."""
+    for f, kind in zip(faces(w), sides):
+        if kind not in "SW":
+            continue
+        for frac in ((.26, .74) if f.L > 6.8 and kind == "S" else (.5,)):
+            z = 1.78 if kind == "S" else 2.10
+            yield f.at(f.L*frac, z, .14), (.85 if kind == "S" else 1.2)

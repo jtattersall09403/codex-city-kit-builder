@@ -1,0 +1,1294 @@
+[
+ {
+  "id": "velothi/f244d3681c5473e4/glass-0",
+  "kind": "glow",
+  "at": [
+   840.0,
+   459.6,
+   805.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ea4185eca6a83127/glass-0",
+  "kind": "glow",
+  "at": [
+   701.9,
+   472.4,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ea4185eca6a83127/glass-1",
+  "kind": "glow",
+  "at": [
+   978.1,
+   472.4,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ea4185eca6a83127/glass-2",
+  "kind": "glow",
+  "at": [
+   1136.5,
+   770.0,
+   1085.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ea4185eca6a83127/glass-3",
+  "kind": "glow",
+  "at": [
+   978.1,
+   1067.6,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ea4185eca6a83127/glass-4",
+  "kind": "glow",
+  "at": [
+   701.9,
+   1067.6,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/ea4185eca6a83127/glass-5",
+  "kind": "glow",
+  "at": [
+   543.6,
+   770.0,
+   1085.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/d366ce1d776fe9d4/glass-0",
+  "kind": "glow",
+  "at": [
+   840.0,
+   501.6,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/d366ce1d776fe9d4/glass-1",
+  "kind": "glow",
+  "at": [
+   1108.5,
+   770.0,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/d366ce1d776fe9d4/glass-2",
+  "kind": "glow",
+  "at": [
+   840.0,
+   1038.5,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/d366ce1d776fe9d4/glass-3",
+  "kind": "glow",
+  "at": [
+   571.5,
+   770.0,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/4afd367621c7b5fb/glass-0",
+  "kind": "glow",
+  "at": [
+   -894.7,
+   10.4,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/4afd367621c7b5fb/glass-1",
+  "kind": "glow",
+  "at": [
+   -645.3,
+   10.4,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/4afd367621c7b5fb/glass-2",
+  "kind": "glow",
+  "at": [
+   -645.3,
+   549.6,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/4afd367621c7b5fb/glass-3",
+  "kind": "glow",
+  "at": [
+   -894.7,
+   549.6,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/84ef7d5cbb975b23/glass-0",
+  "kind": "glow",
+  "at": [
+   -770.0,
+   25.5,
+   805.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/0ec9be1659b1c713/glass-0",
+  "kind": "glow",
+  "at": [
+   -529.5,
+   280.0,
+   1085.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/0ec9be1659b1c713/glass-1",
+  "kind": "glow",
+  "at": [
+   -1010.5,
+   280.0,
+   1085.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/589be607014a1466/glass-0",
+  "kind": "glow",
+  "at": [
+   -770.0,
+   52.4,
+   1342.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/589be607014a1466/glass-1",
+  "kind": "glow",
+  "at": [
+   -770.0,
+   507.6,
+   1342.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/e2774b350a3fc434/glass-0",
+  "kind": "glow",
+  "at": [
+   645.3,
+   -493.6,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/e2774b350a3fc434/glass-1",
+  "kind": "glow",
+  "at": [
+   894.7,
+   -493.6,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/e2774b350a3fc434/glass-2",
+  "kind": "glow",
+  "at": [
+   1039.6,
+   -348.7,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/e2774b350a3fc434/glass-3",
+  "kind": "glow",
+  "at": [
+   1039.6,
+   -99.3,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/990ae159a41cf22e/glass-0",
+  "kind": "glow",
+  "at": [
+   -742.0,
+   -815.6,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/990ae159a41cf22e/glass-1",
+  "kind": "glow",
+  "at": [
+   -528.4,
+   -602.0,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/990ae159a41cf22e/glass-2",
+  "kind": "glow",
+  "at": [
+   -742.0,
+   -388.4,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/990ae159a41cf22e/glass-3",
+  "kind": "glow",
+  "at": [
+   -955.6,
+   -602.0,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/a030831ffdf7aa32/glass-0",
+  "kind": "glow",
+  "at": [
+   -543.6,
+   -602.0,
+   805.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/a030831ffdf7aa32/glass-1",
+  "kind": "glow",
+  "at": [
+   -940.4,
+   -602.0,
+   805.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/abcf9c79521947af/glass-0",
+  "kind": "glow",
+  "at": [
+   -742.0,
+   -787.6,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/abcf9c79521947af/glass-1",
+  "kind": "glow",
+  "at": [
+   -556.4,
+   -602.0,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/abcf9c79521947af/glass-2",
+  "kind": "glow",
+  "at": [
+   -742.0,
+   -416.4,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/abcf9c79521947af/glass-3",
+  "kind": "glow",
+  "at": [
+   -927.6,
+   -602.0,
+   1062.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/035515b0c1f6b6c5/glass-0",
+  "kind": "glow",
+  "at": [
+   -542.4,
+   1225.0,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/035515b0c1f6b6c5/glass-1",
+  "kind": "glow",
+  "at": [
+   -969.6,
+   1225.0,
+   502.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/be142412a0b79728/glass-0",
+  "kind": "glow",
+  "at": [
+   -756.0,
+   1025.4,
+   782.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/be142412a0b79728/glass-1",
+  "kind": "glow",
+  "at": [
+   -756.0,
+   1424.6,
+   782.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/13f5b8f67e8c8b38/glass-0",
+  "kind": "glow",
+  "at": [
+   -571.6,
+   1225.0,
+   1085.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/13f5b8f67e8c8b38/glass-1",
+  "kind": "glow",
+  "at": [
+   -940.5,
+   1225.0,
+   1085.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/279b17ac4f882ab2/glass-0",
+  "kind": "glow",
+  "at": [
+   -756.0,
+   1053.4,
+   1342.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/279b17ac4f882ab2/glass-1",
+  "kind": "glow",
+  "at": [
+   -756.0,
+   1396.6,
+   1342.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/7d0d7814cce0c0f9/glass-0",
+  "kind": "glow",
+  "at": [
+   -756.0,
+   1068.5,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/7d0d7814cce0c0f9/glass-1",
+  "kind": "glow",
+  "at": [
+   -599.6,
+   1225.0,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/7d0d7814cce0c0f9/glass-2",
+  "kind": "glow",
+  "at": [
+   -756.0,
+   1381.5,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/7d0d7814cce0c0f9/glass-3",
+  "kind": "glow",
+  "at": [
+   -912.5,
+   1225.0,
+   1645.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/08c040c13b1b5645/glass-0",
+  "kind": "glow",
+  "at": [
+   18200.0,
+   -478.4,
+   539.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/96bdb91530349a48/glass-0",
+  "kind": "glow",
+  "at": [
+   18055.2,
+   703.4,
+   236.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/96bdb91530349a48/glass-1",
+  "kind": "glow",
+  "at": [
+   18344.8,
+   703.4,
+   236.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/96bdb91530349a48/glass-2",
+  "kind": "glow",
+  "at": [
+   18511.6,
+   870.2,
+   236.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/96bdb91530349a48/glass-3",
+  "kind": "glow",
+  "at": [
+   18511.6,
+   1159.8,
+   236.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/5a68d544d4950fb4/glass-0",
+  "kind": "glow",
+  "at": [
+   18338.1,
+   1312.6,
+   516.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/5a68d544d4950fb4/glass-1",
+  "kind": "glow",
+  "at": [
+   18061.9,
+   1312.6,
+   516.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/32abbf61068011a5/glass-0",
+  "kind": "glow",
+  "at": [
+   18482.5,
+   1015.0,
+   819.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/190e69c1602d0526/glass-0",
+  "kind": "glow",
+  "at": [
+   18200.0,
+   746.5,
+   1099.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/10b7cc98ab3da9e7/glass-0",
+  "kind": "glow",
+  "at": [
+   17861.5,
+   2240.0,
+   259.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/124c07c7d124ea20/glass-0",
+  "kind": "glow",
+  "at": [
+   18351.6,
+   2565.6,
+   516.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/124c07c7d124ea20/glass-1",
+  "kind": "glow",
+  "at": [
+   18048.4,
+   2565.6,
+   516.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/124c07c7d124ea20/glass-2",
+  "kind": "glow",
+  "at": [
+   17874.4,
+   2391.6,
+   516.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/124c07c7d124ea20/glass-3",
+  "kind": "glow",
+  "at": [
+   17874.4,
+   2088.4,
+   516.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/b0dfb3d27d0f836a/glass-0",
+  "kind": "glow",
+  "at": [
+   18344.8,
+   2551.6,
+   796.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/b0dfb3d27d0f836a/glass-1",
+  "kind": "glow",
+  "at": [
+   18055.2,
+   2551.6,
+   796.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/b0dfb3d27d0f836a/glass-2",
+  "kind": "glow",
+  "at": [
+   17889.5,
+   2240.0,
+   819.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/9fc58aa7f9c5549e/glass-0",
+  "kind": "glow",
+  "at": [
+   18200.0,
+   1943.5,
+   1099.0
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 1.2,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/9fc58aa7f9c5549e/glass-1",
+  "kind": "glow",
+  "at": [
+   18497.6,
+   2101.9,
+   1076.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/9fc58aa7f9c5549e/glass-2",
+  "kind": "glow",
+  "at": [
+   18497.6,
+   2378.1,
+   1076.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/9fc58aa7f9c5549e/glass-3",
+  "kind": "glow",
+  "at": [
+   17902.4,
+   2378.1,
+   1076.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ },
+ {
+  "id": "velothi/9fc58aa7f9c5549e/glass-4",
+  "kind": "glow",
+  "at": [
+   17902.4,
+   2101.9,
+   1076.6
+  ],
+  "colour": [
+   1.0,
+   0.2,
+   0.1
+  ],
+  "reach": 0.85,
+  "strength": 2.6,
+  "shadow": false,
+  "material": "VsLamp",
+  "casts_light": false
+ }
+]

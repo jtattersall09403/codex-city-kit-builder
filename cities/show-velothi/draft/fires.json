@@ -132,5 +132,82 @@
   ],
   "strength": 1.0,
   "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/catchers",
+  "kind": "brazier",
+  "at": [
+   18053.0,
+   -1281.0,
+   170.8
+  ],
+  "light": true,
+  "fixture": "ARGVsFireBowl",
+  "width": 0.85,
+  "reach": 3.7,
+  "colour": [
+   0.77,
+   0.61,
+   0.44
+  ],
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/shore-0",
+  "kind": "lantern",
+  "at": [
+   18304.3,
+   -535.5,
+   277.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/shore-1",
+  "kind": "lantern",
+  "at": [
+   18304.3,
+   689.5,
+   837.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
+ },
+ {
+  "id": "velothi/sea-tombs/shore-2",
+  "kind": "lantern",
+  "at": [
+   18304.3,
+   1914.5,
+   1397.2
+  ],
+  "light": true,
+  "fixture": "ARGVsLampBracket",
+  "colour": [
+   1.0,
+   0.53,
+   0.38
+  ],
+  "reach": 7.3,
+  "strength": 1.0,
+  "shadow": false
  }
 ]

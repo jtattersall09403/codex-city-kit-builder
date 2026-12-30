@@ -19,6 +19,8 @@ python cities/show-velothi/inspect_views.py high-doors north
 
 For a cumulative build pass every built module to build.py. Only run record.py for new views. Existing rows keep their earlier reading through handover.py cured. Regenerate the furnishing groups with cities/show-velothi/sets.py and the coverage table with requirements.py.
 
+The second assembly is Sea tombs. Build with `python cities/show-velothi/build.py street sea --clean` after running rooms.py for both. Explore sea-tombs and add `python cities/show-velothi/inspect_views.py sea-tombs tide` for the west face, reverse views, road and piers. Run loose.py to test for a group of goods that finds no room in preview.
+
 ## Still owed
 
-Sea tombs, Ash street, Netch farm and Silk courts in order. Each needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.
+Ash street, Netch farm and Silk courts in order. Each needs an original outside study and its room studies before assembly, its own checks, comparisons, reading and push. Then finish USE.md, the register, final checks, export and PR report. No merge to main from this session.

@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import pickle
+import re
 import shutil
 import sys
 import time
@@ -117,10 +118,20 @@ def world(x, y, z):
 def records():
     """refs, doors, fires, spaces, water, land: as docs/light-kit.md, section 4, asks for them."""
     refs, doors, fires, lights, spaces, water = [], [], [], [], [], []
+    glass = []
     for s in place.SITES:
         cx, cy = s.c
         for k, x, y, a, z in s.refs:
             refs.append(dict(id=place.ident(s.id, k, r3((x, y, z)), round(a, 3)), key=PRE+k, section=f"velothi/{s.id}", pos=world(x+cx, y+cy, z), turn=round(-math.remainder(a, math.tau), 6), scale=1., what=s.whats.get(k, "")))
+            # Storey keys include the tapered width and the four sides.
+            face = re.search(r"Storey(\d+)([PASWDN]{4})", k)
+            if face:
+                panes = place.T.glass(int(face[1])/10, face[2])
+                for j, (point, reach) in enumerate(panes):
+                    p = place.spin(a) @ point + [x+cx, y+cy, z]
+                    glass.append(dict(id=f"{refs[-1]['id']}/glass-{j}", kind="glow",
+                                       at=world(*p), colour=[1., .20, .10], reach=reach,
+                                       strength=S.GLOW[S.LAMP], shadow=False, material=S.LAMP, casts_light=False))
         for q in s.doors:
             x, y, z = q["at"]
             ax, ay, az = q["arrival"]
@@ -142,6 +153,8 @@ def records():
     put("interactions.json", doors)
     put("fires.json", fires)
     put("lights.json", lights)
+    # These are emissive surfaces only. Keep the inventory out of the point lights.
+    (place.HERE/"progress"/"glass.json").write_text(json.dumps(glass, indent=1)+"\n")
     put("spaces.json", dict(spaces=spaces))
     put("water.json", water)
     put("plants.json", [p for s in place.SITES for p in getattr(s, "plants", [])])
@@ -158,6 +171,9 @@ def scenes():
     for s in place.SITES:
         c = s.c
         V = [dict(name=n, eye=r3((v[0][0]+c[0], v[0][1]+c[1], v[0][2])), look=r3((v[1][0]+c[0], v[1][1]+c[1], v[1][2])), lens=v[2]) for n, v in s.views.items()]
+        for v in V:
+            if v["name"] in getattr(s, "hours", {}):
+                v["hour"] = s.hours[v["name"]]
         mine = [r for r in place.ROOMS if r.site is s]
         for r in mine:
             V += [dict(name=n, room=r.name, eye=r3(v[0]), look=r3(v[1]), lens=v[2]) for n, v in r.views.items()]

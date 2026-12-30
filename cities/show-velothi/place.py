@@ -203,6 +203,12 @@ def signature():
     for f in sorted([*KIT.glob("vs_*.py"), ROOT/"kits/core/lite/mesh.py", ROOT/"kits/core/lite/craft.py", ROOT/"kits/core/lite/parts.py"]):
         if f.name != "vs_sheets.py":
             h.update(f.read_bytes())
+    # A kit maker may close over a width, trim or lip set by a scene.
+    # Such a change can leave both its triangle count and its key intact.
+    for name in ("place", "land", *land.SCENES):
+        src = HERE/(name+".py")
+        if src.is_file():
+            h.update(src.read_bytes())
     return h.hexdigest()
 
 
@@ -211,12 +217,8 @@ def models(keys=None):
     f = DRAFT/"work"/"made.pkl"
     f.parent.mkdir(parents=True, exist_ok=True)
     old = pickle.loads(f.read_bytes()) if f.exists() else {}
-    sig, out, new = signature(), {}, False
-    src = {}
+    s, out, new = signature(), {}, False
     for k in keys or PIECES:
-        code = PIECES[k].__code__
-        p = Path(code.co_filename)
-        s = sig+(hashlib.sha1(p.read_bytes()).hexdigest() if p.parent == HERE and p.name not in ("place.py",) else "")
         q = old.get(k)
         if not q or q[0] != s:
             m = PIECES[k]()

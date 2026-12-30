@@ -17,3 +17,27 @@ Create an original atmospheric 3D fantasy game environment study from the suppli
 The silt thins into dark pockets between pavers. Two levels of tackle hang from the bronze rails. The light picks out the lip of each shell in turn. Keep the burial chamber beyond as an invitation, with the sharp tools already stripped from the rack. Only the harness leather and things too cumbersome to pack remain.
 
 Both generated once from original workshop views after the takeover. No price was returned.
+
+## Sea tombs
+
+Original fantasy architectural concept art, widescreen eye-level immersive high-detail RPG environment screenshot, HUD hidden. Looking northeast across a drowned coast in Black Marsh from eye height on a low broken stone causeway, three tall square slightly tapered black stone funerary towers rise in a line from the sea, progressively taller as they recede left to right, each has two hooked slender buttresses continuing into the sky, each terrace roof leads by one narrow unrailed soaring single-span stone arch into the high bronze door on the next taller tower. The tallest tower unfinished stub crown and piles of blocks. Orange lichen, tide stains, red slit windows. In the left foreground a low island with ruined footing walls and dark bronze fire bowl by catchers' gear, salt bleached crate, ropes. Wind, pale green water and evening sun. Weathered black basalt, recessed courses, swollen egg-shaped openings widest above midpoint with rounded crowns, verdigris bronze, red glass lamps. No Gothic or pointed arches, Nordic elements, people, text, game assets or recognizable game locations.
+
+One attempt. Take the tide line with patches of orange over wet blocks, the small stack of stone against the sky, a ruin and catchers' effects to one side of the road and a low view across all three arches of light. Keep the decks level as the route is from each roof to the height of the next sill. The full seven belong to Bala Karag.
+
+## FirstTomb
+
+Original fantasy architectural concept art, widescreen eye-level immersive high-detail RPG environment screenshot, HUD hidden. Inside the first drowned tomb tower, small square chamber of a forgotten noble on the tropical coast. Stand at the bronze entrance looking across the room to trimmed stone stair climbing along opposite north wall with aged bronze railing. To left and right paired deep niches full of ash urns and little offering bowls; in middle an octagonal shallow ash pit with engraved name tablet. Amber pools of light, a single ruby lamp on a chain above the ash and ocean-blue slit window light, salts and damp on the floor. Weathered black basalt, recessed courses, swollen egg-shaped openings widest above midpoint with rounded crowns, verdigris bronze, red glass lamps. No Gothic or pointed arches, Nordic elements, people, text, game assets or recognizable game locations.
+
+One attempt. Keep the worn rim brighter than the ash, the great urn recessed between smaller companions, offerings before it and the rising handrail in silhouette. Use one window at the stair. The study mirrors the stair and opens a view through the sea wall where the weather requires glass.
+
+## SecondTomb
+
+Original fantasy architectural concept art, widescreen eye-level immersive high-detail RPG environment screenshot, HUD hidden. Inside second sea tomb. Looking in from doorway at a sacred room of an old navigator, six metres across, square. Water-damaged blue black panelled walls. A stone offering altar backed by a carved tablet with a horn and bowls, three urns, a low stone bench, amber star lamp and sea-blue window glow. Diagonal stairs climb in the back, behind the altar, to the higher roof. Shadowed alcoves of grave goods. Weathered black basalt, recessed courses, swollen egg-shaped openings widest above midpoint with rounded crowns, verdigris bronze, red glass lamps. No Gothic or pointed arches, Nordic elements, people, text, game assets or recognizable game locations.
+
+One attempt. The horn stands between offerings on the shoulder of the stone table. A star echoes it in the roof. Three lidded urns below, two levels of bequests behind. Keep the right light blue and the handrail warm against it. The fitted coffer should still admit a visitor beside the urns.
+
+## BarredHall
+
+Original fantasy architectural concept art, widescreen eye-level immersive high-detail RPG environment screenshot, HUD hidden. From a dry threshold look down the lowest tomb hall, long ribbed barrel vault, filled knee deep with rippling dark teal sea water. Raised stone ledges on either side holding funerary urns with offering bowls in pairs of niches. A circular dark opening to a sunken pit surrounded by low scalloped curb in foreground. Bronze bars across far end with narrow barred gate, relief tablets beyond, clusters of hanging red glass lanterns reflected down centre, salt tide marks, soft blue light entering through wall fissure. Weathered black basalt, recessed courses, swollen egg-shaped openings widest above midpoint with rounded crowns, verdigris bronze, red glass lamps. No Gothic or pointed arches, Nordic elements, people, text, game assets or recognizable game locations.
+
+One attempt. A pale line follows the water just below the offering shelves. The dark centre of the pit reads from the coping, not from another colour of water. Carry the reflection of the cages toward the grate and let cold light cross it from the right. Use the old egg opening to carry the bars.

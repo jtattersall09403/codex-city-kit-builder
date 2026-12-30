@@ -75,6 +75,82 @@
     }
    ],
    "for": "a fire bowl dragged out of the hall, and what is packed and waiting for the carts"
+  },
+  {
+   "id": "Catchers",
+   "name": "The catchers\u2019 fire",
+   "use": "yard",
+   "holder": "the hackwing catchers",
+   "ground": 114.8,
+   "outline": [
+    [
+     17769.5,
+     -1407.0
+    ],
+    [
+     18165.0,
+     -1407.0
+    ],
+    [
+     18165.0,
+     -920.5
+    ],
+    [
+     17769.5,
+     -920.5
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      18018.0,
+      -1386.0,
+      114.8
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       18018.0,
+       -1386.0,
+       114.8
+      ],
+      [
+       17967.2,
+       -1163.8,
+       114.8
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      18018.0,
+      -1386.0,
+      229.8
+     ],
+     "target": [
+      17967.2,
+      -1163.8,
+      114.8
+     ]
+    }
+   ],
+   "for": "a wait for the birds to settle, beneath the fallen house"
   }
  ]
 }
