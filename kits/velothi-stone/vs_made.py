@@ -473,7 +473,7 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False):
     return m
 
 
-def hide_rack(w=2.6, h=2.3, hides=2, seed=0):
+def hide_rack(w=2.6, h=2.3, hides=2, seed=0, *, empty=False):
     """A frame of bent poles with netch hides laced in it to dry. Raw skins still have their thick backing."""
     m, R = Mesh(), rand(f"hrack{seed}")
     for x in (-w/2, w/2):
@@ -486,27 +486,62 @@ def hide_rack(w=2.6, h=2.3, hides=2, seed=0):
     # two side strings under tension so all eyelets have an anchor.
     for x in np.linspace(-w/2,w/2,hides+1):
         tube(m,FIBRE_,[(x,-.5,.35),(x,0,h)],.019,6)
-    for i in range(hides):
-        c = -w/2+(i+.5)*w/hides
-        k = w/hides*.42
-        A = np.linspace(0, math.tau, 21)[:-1]
-        # Each tied point pulls the raw edge outward. Alternate those
-        # points with a receding scallop, unevenly cut about the shoulders.
-        phase = R.uniform(0, math.tau)
-        q = .94+.09*np.sin(A*5+phase)+.08*np.sin(A*3+i)+.085*np.cos(10*A)
-        o = np.stack([c+k*np.cos(A)*q, np.clip(.5+.46*np.sin(A)*q, .04, .96)], 1)
-        P = np.array([(x, -.5*(1-t), .35+(h-.35)*t) for x, t in o])
-        for s in (1, -1):
-            m.poly(ASH, P[::s]+[0, -.006*s, 0], o[::s]*[.73, .91], (1., .53+.09*i, .17))
-        for j, (x,t) in enumerate(o):
-            if j%2:
-                continue
-            # Stretch to the first edge of the bay met by this ray.
-            half = w/(2*hides)
-            dx, dt = x-c,t-.5
-            f = 1/max(abs(dx)/half, 2*abs(dt))
-            v = .5+dt*f
-            tube(m, FIBRE_, [P[j], (c+dx*f, -.5*(1-v), .35+(h-.35)*v)], .012, 5)
+    if empty:
+        # Two unlaced cords slung from the head rail, still knotted at the ends.
+        for x0, x1, sag in ((-.48, .13, .55), (-.16, .46, .36)):
+            path = [(w*(x0+(x1-x0)*u), -.05*math.sin(math.pi*u), h-4*sag*h*u*(1-u))
+                    for u in np.linspace(0., 1., 17)]
+            tube(m, FIBRE_, path, .018, 6)
+            for x in (x0, x1):
+                craft.lashing(m, (w*x, 0, h), (1, 0, 0), .084, .084, 3, .011, ROPE)
+    for i in range(0 if empty else hides):
+        half = w/(2*hides)
+        c = -w/2+(2*i+1)*half
+        rng = rand(f"skin:{seed}:{i}")
+        count = 8+(seed+i)%3
+        n = 8*count
+        phase = rng.uniform(0., math.tau)
+        a = np.linspace(0., math.tau, n, endpoint=False)+phase
+        a += np.array([rng.uniform(-.25, .25) for _ in a])*math.tau/n
+        # Long neck and haunches about an uneven waist. At each eighth
+        # sample the thong draws out a tongue, with a crease running inward.
+        waist = rng.uniform(.14, .32)
+        size = .77-waist*np.cos(a)**6+.10*np.sin(3*a+phase)+.06*np.cos(5*a-phase)
+        r = np.minimum(.92, size + np.array([rng.uniform(-.085,.065) for _ in a]))
+        r[::8] = np.minimum(.94, size[::8]+.185)
+        r[4::8] -= np.array([rng.uniform(.04,.18) for j in range(count)])
+        dx, dt = half*np.cos(a), .5*np.sin(a)
+        def on_rail(q):
+            t = .5+dt*q
+            return np.stack([c+dx*q, -.5*(1-t), .35+(h-.35)*t], -1)
+        centre = np.array([c,-.25,.35+(h-.35)*.5])
+        normal = unit(np.array([0.,.35-h,.5]))
+        ring = np.array([on_rail(q) for q in (r, r*.78, r*.45)])
+        uv = ring[...,::2]*.75
+        fold = .033*np.cos(count*(a-phase))+.025*np.sin(3*a)
+        ring += np.stack([fold, fold*.7+.025, fold*.22+.04])[...,None]*normal
+        front, back = (ring+s*.018*normal for s in (1,-1))
+        tint = np.array([1.,rng.uniform(.43,.72),rng.uniform(.14,.34)])
+        idx = np.arange(n+1)%n
+        for face, s, colour in ((front,1,tint),(back,-1,tint*.8)):
+            m.grid(ASH,face[:,idx],uv[:,idx],colour*np.array([.54,.92,1.])[:,None,None]*np.ones_like(face[:,idx]),back=s<0)
+            p = face[-1,idx[::s]]
+            mid = np.broadcast_to(centre+(.04+s*.018)*normal,p[:-1].shape)
+            tri = np.stack([mid,p[:-1],p[1:]],1)
+            m.tris(ASH,tri,tri[...,::2]*.75,colour)
+        rim = np.stack([back[0,idx],front[0,idx]])
+        length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(rim[0],axis=0),axis=1))]
+        m.grid(ASH,rim,np.stack(np.broadcast_arrays(length[None],np.array([[0.],[.036]])),-1),tint*.29,False)
+        # Each lace doubles through a raised rawhide eye near the torn tip.
+        anchors = on_rail(1/np.maximum(abs(dx)/half,2*abs(dt)))
+        for j in range(0,n,8):
+            eye = .56*ring[0,j]+.44*ring[1,j]
+            tangent = unit(anchors[j]-centre)
+            side = np.cross(normal,tangent)
+            loop = [eye+.018*normal+.029*(math.cos(b)*side+math.sin(b)*tangent)
+                    for b in np.linspace(0.,math.tau,9)]
+            tube(m,ASH,loop,.009,5,(.36,.13,.04))
+            tube(m,FIBRE_,[anchors[j],eye+.037*normal,eye-.037*normal,anchors[j]],.011,5)
     m.solid((0.,-.50,.35),(w+.30,.075,.075))
     m.solid((0, -.2, h/2), (w, .5, h))
     return m
@@ -541,6 +576,18 @@ def vat(r=.72, h=.92, full=.8):
     tint = np.array([(.71,.89,1.),(.85,1.,1.),(.33,.61,.95),(.34,.58,.84),(.3,.48,.74)])
     m.grid(ASH,G,uv,np.broadcast_to(tint[:,None,:],G.shape))
     m.poly(ASH,G[-1,:-1],uv[-1,:-1],tint[-1])
+    # A skin of jelly dries on the wet staves above the surface.
+    # Curved pale crests surround the point where the ladle was lifted.
+    for j in range(n):
+        t = (.20+.18*math.sin(j*2.3))*(1-full)
+        q = r*(.94+.08*(.20+.18*math.sin(j*2.3))-.006)
+        pts = [(q*math.cos(a),q*math.sin(a),zf+h*t) for a in A[j:j+2]]
+        tube(m,ASH,pts,.009,5,(.54,.84,.93),cap=True)
+    for j in range(3):
+        a = np.linspace(j*.8, j*.8+3.8, 15)
+        d = r*(.19+.15*j)
+        points = np.c_[.14*r+d*np.cos(a),-.11*r+d*np.sin(a),zf+.002+.001*np.cos(a*4)]
+        tube(m,ASH,points,.009+.003*j,5,(.78,.91,1.),cap=True)
     m.solid((0, 0, h/2), (r*1.9, r*1.9, h))
     return m
 

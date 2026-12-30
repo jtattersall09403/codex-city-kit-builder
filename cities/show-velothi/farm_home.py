@@ -90,9 +90,9 @@ def cure(s):
              ambient=(.31, .27, .22), haze=.013)
     _skin(r, "cure", 3.95, 3.9)
     r.lamp("vat-light", "cage", 0., .43, 4.85, drop=2.3, colour=(1., .59, .31))
-    # Splay the feet into three bays, with a narrow skin in the middle.
-    for i, (a, w, h) in enumerate(((.91, 1.55, 2.46), (0., 1.25, 2.09), (-.87, 1.5, 2.35))):
-        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i),
+    # Splay the feet into three bays, with the shorter middle frame between batches.
+    for i, (a, w, h) in enumerate(((.91, 1.55, 2.46), (0., 1.25, 1.83), (-.87, 1.5, 2.35))):
+        r.put(f"BrineFrame{i}", lambda w=w, h=h, i=i: M.hide_rack(w, h, 1, seed=21+i, empty=(i==1)),
               -2.91*math.sin(a), 2.91*math.cos(a), a)
     r.put("BrineFull", lambda: M.vat(.78, .89, .93), -1.48, -1.92)
     r.put("BrineHalf", lambda: M.vat(.74, .98, .73), -1.53, -.04)
@@ -107,7 +107,7 @@ def cure(s):
             "netch jelly|netch jelly|bottle|mortar|salt", on="cure", amount="some")
     for key, piece, x, y, why in (
             ("brine", "dunmer urn", -.89, 1.72, "the day’s brine in a sealed jar"),
-            ("bark", "tall jar", .62, 1.83, "bark liquor to darken the leather"),
+            ("bark", "wide jar", .62, 1.83, "bark liquor to darken the leather"),
             ("offcuts", "deep basket", 1.62, -2.79, "the little scraps fit an archer’s glove"),
             ("straps", "tied sack", 3.23, -1.17, "sorted straps"),
             ("sand", "wide jar", 3.19, -.43, "grit to hone the long blade"),

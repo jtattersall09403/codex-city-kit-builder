@@ -6537,19 +6537,19 @@
         },
         "bark": {
           "id": "bark",
-          "piece": "tall jar",
+          "piece": "wide jar",
           "role": "store",
           "user": "the Vandrels",
           "why": "bark liquor to darken the leather",
           "size": [
-            0.518,
-            0.514,
-            1.04
+            0.49,
+            0.493,
+            0.626
           ],
           "extent": [
-            0.578,
-            0.574,
-            1.04
+            0.55,
+            0.553,
+            0.626
           ]
         },
         "offcuts": {
@@ -7156,14 +7156,14 @@
         },
         "rail-3": {
           "id": "rail-3",
-          "piece": "rope coils on a rail",
+          "piece": "short cloak pegs",
           "role": "dressing",
           "user": "the Vandrels",
-          "why": "ties for the hurdle",
+          "why": "hang the ties for the hurdle",
           "size": [
-            0.982,
-            0.121,
-            0.402
+            0.5,
+            0.105,
+            0.1
           ],
           "wall": "hung",
           "side": "w",

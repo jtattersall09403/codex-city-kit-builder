@@ -27,7 +27,7 @@ def barn(s):
         ("s",.21,"broom, bucket and basket on a board",1.41,"the broom goes back on its peg when the grain is out"),
         ("s",.78,"rope coils on a rail",1.71,"a line to haul the doors shut"),
         ("w",.19,"short cloak pegs",1.64,"the workers leave their wet cloaks here"),
-        ("w",.53,"rope coils on a rail",1.82,"ties for the hurdle"),
+        ("w",.53,"short cloak pegs",1.82,"hang the ties for the hurdle"),
         ("w",.82,"short cloak pegs",1.67,"to hang a flail on"),
         ("e",.49,"short cloak pegs",1.61,"to hang the winnowing fans"),
         ("e",.83,"rope coils on a rail",1.84,"lashings for the sacks"),

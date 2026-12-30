@@ -249,7 +249,8 @@ def test_drying_rail_carries_the_lower_ties(w,h,n):
 def test_surface_meets_inner_staves(r,h,full):
     vat = made.vat(r,h,full)
     pos,uv,_,normals = vat.merged()[stock.ASH]
-    assert np.all(normals[...,2] > 0)
+    # Five rings of fourteen points plus the centre, before the foam crests.
+    assert np.all(normals[:124,...,2] > 0)
     assert np.isfinite(uv).all()
     assert pos[...,2].max() < h
     rim = np.linalg.norm(pos[...,:2],axis=-1).max()
@@ -273,3 +274,20 @@ def test_lighting_sections_keep_each_triangle_and_solid_once():
     sections = [signatures(finish.section(make, .73, far=s)) for s in (False, True)]
     assert all(sections)
     assert signatures(make()) == sections[0] + sections[1]
+
+
+def test_raw_hide_has_two_sides_and_a_cut_edge():
+    rack = made.hide_rack(1.55, 2.46, 1, 21)
+    empty = made.hide_rack(1.55, 2.46, 1, 21, empty=True)
+    assert stock.ASH not in empty.merged()
+    assert stock.FIBRE in empty.merged()
+    triangles, uv, colour, normals = rack.merged()[stock.ASH]
+    side = np.array([0., .35-2.46, .5])
+    side /= np.linalg.norm(side)
+    facing = normals @ side
+    assert (facing > .85).any() and (facing < -.85).any()
+    edges = np.diff(triangles[:, [0, 1, 2, 0]], axis=1)
+    across = np.abs(edges @ side)
+    assert np.count_nonzero(np.isclose(across, .036, atol=1e-5)) > 60
+    assert np.isfinite(uv).all()
+    assert np.ptp(colour) > .5

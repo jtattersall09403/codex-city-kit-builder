@@ -174,6 +174,40 @@ def _roof_slab(m, top, uv, broken, R):
         m.hull(np.vstack([X, Y]))
 
 
+def _barn_buttress(m, f, s, head, R):
+    """Battered stone pier with headers let into the leaning wall."""
+    # One dressed stone per bed, sized to the plain band on the trim sheet.
+    # The shoulder and coping project over the narrower upper courses.
+    foot, neck = -.4, head-.42
+    count = max(2, math.ceil((neck-foot)/STONE.tall("a")))
+    beds = np.r_[np.linspace(foot, neck, count+1), head-.26, head]
+    extent = []
+    for j, (lo, hi) in enumerate(zip(beds, beds[1:])):
+        t = j/count
+        width, projection = .73-.11*t, .43-.09*t
+        bond = j % 3 == 1
+        if j == count:
+            width, projection = .72, .385
+        elif j == count+1:
+            width, projection = .82, .455
+        elif bond:
+            width += .052
+        # Seat the backs in the masonry. Keep a small overlap between beds
+        # behind the chamfers so there is no daylight through a joint.
+        embed = .18 if bond else .09
+        projection += R.uniform(-.009, .009)
+        offset = R.uniform(-.01, .01)
+        ends = [f.at(s+offset+side*width/2, (lo+hi)/2-foot, (projection-embed)/2)
+                for side in (-1, 1)]
+        craft.member(m, *ends, projection+embed, hi-lo+.006, STONE, "a",
+                     arris=R.uniform(.018, .032), col=R.uniform(.81, 1.01)*(.78 if lo < .35 else 1.))
+        if j in (0, count-1):
+            z = foot if j == 0 else head
+            extent.extend(f.at(s+side*width/2, z-foot, d)
+                          for side in (-1, 1) for d in (-.06, projection))
+    m.hull(extent)
+
+
 def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
     """Square cut, straight, no curve but the door. Door to -y. Its roof is slabs on a low pitch, its ends hipped by one stone."""
     m, R = Mesh(), rand(f"barn{w}{d}{seed}")
@@ -197,8 +231,7 @@ def barn(w=7., d=9., h=4.2, rise=1.6, holes=0, seed=0, vents=True):
                 m.parts[METAL][-1] = tuple(v*.08 if k == 2 else v for k, v in enumerate(m.parts[METAL][-1]))
         faced(m, f, WALL, None, hs, (1., 2.), tint=damp(0., 1.7), turn=i*.3)
         for s in ([.45, f.L-.45] if i in (0, 2) else np.linspace(.45, f.L-.45, 4)):      # straight buttresses, level heads
-            c = f.at(s, 0, .16)
-            block(m, (*c[:2], -.4), (.7, .5, h*.78+.4), R, yaw=f.yaw(), solid=False, col=.85)
+            _barn_buttress(m, f, s, h*.78, R)
     Q = np.array(C)*.985
     parts.ringstrip(m, Q, h-.36, h, .16, TRIM, strip("rib"), col=1.05, back=.1)
     ov = .42

@@ -257,7 +257,12 @@ def pegs(k, i, W=.9): k.board(-W/2, W/2, .09, .12, -.05, .05, 'board1'); [k.roun
 @kind('brazier')
 def brazier(k, i): [k.round([(.30*math.cos(a), .30*math.sin(a), 0), (.16*math.cos(a), .16*math.sin(a), .35), (.34*math.cos(a), .34*math.sin(a), .78)], .016, 'strap', 6, IRON) for a in (.3, .3+T/3, .3+T*2/3)]; k.turned((0, 0, .58), Z, [(0, .08), (.04, .22), (.16, .36), (.18, .37), (.17, .34, .5), (.09, .24, .4), (.09, .003, .4)], 'strap', 16, IRON, (True, False), grain=False); [ball(k, (.20*math.sqrt(chance(j))*math.cos(j*2.4), .20*math.sqrt(chance(j))*math.sin(j*2.4), .70), .05, .22, 'dust', 6) for j in range(12)]
 @kind('cookpot')
-def cookpot(k, i): k.pot((0, 0, .25), [(.10, 0), (.22, .06), (.28, .18), (.25, .32), (.23, .35), (.27, .38)], IRON, 18, row='strap'); [k.round([(.23*math.cos(a), .23*math.sin(a), .30), (.31*math.cos(a), .31*math.sin(a), 0)], .018, 'strap', 6, IRON) for a in (.5, .5+T/3, .5+T*2/3)]
+def cookpot(k, i):
+    k.pot((0, 0, .25), [(.10, 0), (.22, .06), (.28, .18), (.25, .32), (.23, .35), (.27, .38)], IRON, 18, row='strap')
+    # The belly reaches a radius of .22 at .31. Seat all three iron
+    # stays just inside that ring before the whole proxy is scaled.
+    for a in (.5, .5+T/3, .5+T*2/3):
+        k.round([(.213*math.cos(a), .213*math.sin(a), .324), (.31*math.cos(a), .31*math.sin(a), 0)], .018, 'strap', 6, IRON)
 @kind('anvil')
 def anvil(k, i): k.turned((0, 0, 0), Z, [(0, .24), (.42, .22), (.46, .21)], 'bark', 14, .9, (True, True), grain=True); k.board(-.14, .14, -.10, .10, .46, .52, 'strap', IRON, .01); k.board(-.08, .08, -.055, .055, .52, .62, 'strap', IRON, .01); k.board(-.20, .20, -.07, .07, .62, .74, 'strap', np.array(IRON)*1.3, .006); k.turned((.20, 0, .69), (1, 0, .08), [(0, .055), (.12, .040), (.24, .008)], 'strap', 9, IRON, grain=False)
 @kind('forge smelter')

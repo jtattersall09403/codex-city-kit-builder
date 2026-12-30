@@ -43,3 +43,24 @@ def test_chest_lid_faces_out_under_the_hoops():
     assert len(lid) == 14
     normals = np.cross(lid[:, 1]-lid[:, 0], lid[:, 2]-lid[:, 0])
     assert np.all(normals[:, 2] > 0)
+
+
+def test_cookpot_stays_meet_the_belly():
+    class Stand:
+        def __init__(self):
+            self.tops = []
+
+        def pot(self, centre, profile, iron, sides, **kwargs):
+            self.radii, heights = np.array(profile).T
+            self.heights = heights + centre[2]
+            self.factor = np.cos(np.pi / sides)
+
+        def round(self, path, *args):
+            self.tops.append(path[0])
+
+    stand = Stand()
+    props.cookpot(stand, 0)
+    assert len(stand.tops) == 3
+    for x, y, z in stand.tops:
+        assert stand.heights[0] < z < stand.heights[-1]
+        assert np.hypot(x, y) < stand.factor*np.interp(z, stand.heights, stand.radii)
