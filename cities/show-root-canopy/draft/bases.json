@@ -486,7 +486,7 @@
    -213,
    -230,
    -67,
-   212,
+   210,
    213,
    276
   ]
@@ -523,7 +523,7 @@
    -230,
    -67,
    213,
-   212,
+   210,
    276
   ]
  },
@@ -1011,11 +1011,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnKnotHair.nif",
   "sig": "STAT",
   "obnd": [
-   -902,
+   -918,
    1731,
    -286,
    25,
-   2702,
+   2728,
    222
   ]
  },
@@ -1147,7 +1147,7 @@
    -228,
    -18,
    236,
-   240,
+   241,
    51
   ]
  },
@@ -1587,11 +1587,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapShelfStair.nif",
   "sig": "STAT",
   "obnd": [
-   -143,
-   -409,
-   15,
-   222,
-   -167,
+   -147,
+   -422,
+   27,
+   218,
+   -165,
    326
   ]
  },
@@ -1599,10 +1599,10 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapShelves.nif",
   "sig": "STAT",
   "obnd": [
-   -365,
-   -297,
+   -374,
+   -291,
    118,
-   395,
+   391,
    324,
    674
   ]
@@ -1671,7 +1671,7 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapGlowbeds.nif",
   "sig": "STAT",
   "obnd": [
-   115,
+   114,
    -353,
    24,
    949,
@@ -1683,23 +1683,23 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapFallen.nif",
   "sig": "STAT",
   "obnd": [
-   -305,
-   -116,
-   -85,
-   137,
-   244,
-   138
+   -306,
+   -117,
+   -87,
+   139,
+   247,
+   143
   ]
  },
  "ARGRcnCapShoreWood": {
   "model": "Argonia\\RootCanopy\\ARGRcnCapShoreWood.nif",
   "sig": "STAT",
   "obnd": [
-   -591,
+   -593,
    -702,
    -60,
    856,
-   374,
+   375,
    152
   ]
  },
@@ -1743,11 +1743,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnCapLampPeg.nif",
   "sig": "STAT",
   "obnd": [
-   154,
-   -168,
+   150,
+   -165,
    420,
-   189,
-   -133,
+   185,
+   -129,
    431
   ]
  },
@@ -1899,12 +1899,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnHallThreads.nif",
   "sig": "STAT",
   "obnd": [
-   -409,
-   358,
-   -37,
-   371,
+   -410,
+   357,
+   -36,
+   372,
    1126,
-   -14
+   -13
   ]
  },
  "ARGRcnFalLongTrunk": {

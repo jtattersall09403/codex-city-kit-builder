@@ -194,7 +194,7 @@ def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.95, 1.62, 1.16)):
         w = 1+.16*np.sin(t*3+seed)+.09*np.sin(t*7+seed*2)
         X = np.stack([at[0]+q[:, None]*w*np.cos(t), at[1]+q[:, None]*w*np.sin(t), at[2]+np.broadcast_to(hill(q)[:, None]*.86, (5, 17))+.012*np.sin(t*9+q[:, None]*40)*(q[:, None] < r*.6)], -1)
         N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0))+up*1e-3)
-        sheet(M, HEART, X, X[..., [1, 0]]/.9, np.where(N[..., 2:] < 0, -N, N), np.array(col)*.30)
+        sheet(M, HEART, X, X[..., [1, 0]]/.9, np.where(N[..., 2:] < 0, -N, N), np.array(col)*.46)
     for i in range(n):
         a, q = g.uniform(0, 6.28), r*g.random()**(.62 if high <= .05 else .85)
         t, w, R = g.uniform(0, 6.28), g.uniform(.008, .019), g.uniform(.014, .036)
@@ -209,7 +209,7 @@ def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.95, 1.62, 1.16)):
         N = unit(np.broadcast_to(f[None]*np.sin(k)[:, None]-up*np.cos(k)[:, None], (2, m, 3)))
         U = np.stack([np.stack([0*k, 0*k+w*2])/2.4+g.random(), np.stack([k*R/2.4]*2)+g.random()], -1)
         for u in (1, -1):
-            sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.62, 1.05)*(1. if u < 0 else .72))
+            sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.95, 1.6)*(1. if u < 0 else .80))
 
 
 def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.), both=False):
@@ -225,7 +225,7 @@ def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.), both=False):
         X = np.stack([P-o, P+o])
         sheet(M, FIBRE.mat, X, UV, np.broadcast_to(up, X.shape), col)
         return
-    UV = np.stack([np.stack([0*s+k, 0*s+k+.05]), np.stack([s, s])], -1)          # two faces of a one-sided sheet: on a two-sided one the face that looks away shows through, black
+    UV = np.stack([np.stack([0*s+k, 0*s+k+.012]), np.stack([s*.10+k, s*.10+k])], -1)          # two faces of a one-sided sheet: on a two-sided one the face that looks away shows through, black
     h = unit(np.cross(e, o)+1e-12)
     h = h*(np.sign((h@up)[len(P)//2]) or 1.)
     for q in (1, -1):
@@ -325,7 +325,7 @@ def trap(M, a, b, r=.12):
     a, b = np.asarray(a, float), np.asarray(b, float)
     P = a+(b-a)*np.array([0, .06, .3, .62, .85, 1.])[:, None]
     T, A, B = rk.frames(P, None)
-    R = np.array([1.05, .86, 1., .9, .42, .30])*r
+    R = np.array([.80, .74, 1.25, 1.35, .85, .50])*r
     t = np.linspace(0, 2*math.pi, 11)
     d = A[:, None]*np.cos(t)[None, :, None]+B[:, None]*np.sin(t)[None, :, None]
     L = np.linalg.norm(b-a)
@@ -334,12 +334,12 @@ def trap(M, a, b, r=.12):
     tt = np.linspace(0, 1, 13)          # open work: split cane wound both ways round it, and rings that hold it
     rr = np.interp(tt, [0, .06, .3, .62, .85, 1.], R)
     C = a+(b-a)*tt[:, None]
-    for k in range(9):
+    for k in range(12):
         for w in (-1, 1):
-            th = k*2*math.pi/9+w*tt*3.4
+            th = k*2*math.pi/12+w*tt*2.6
             rk.wand(M, C+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*rr[:, None], .0095, row="bark", sides=4, col=.80+.07*(k % 4))
-    for q in np.linspace(.04, .96, 6):
-        th = np.linspace(0, 2*math.pi, 11)
+    for q in np.linspace(.04, .96, 9):
+        th = np.linspace(0, 2*math.pi, 13)
         rk.wand(M, a+(b-a)*q+(A[2]*np.cos(th)[:, None]+B[2]*np.sin(th)[:, None])*float(np.interp(q, tt, rr))*1.03, .011, row="bark", sides=4, col=.72)
     rk.wand(M, X[0], .013, row="bark", sides=4, col=.8)
 

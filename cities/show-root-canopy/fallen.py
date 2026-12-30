@@ -58,7 +58,7 @@ def outside():
         p_ = np.array([x_, 1.0, z0])+o_*(1, 2.7, 2.7)
         rk.tube(M, [p_-o_*.3, p_+o_*l_*.5+(0, 0, .05), p_+o_*l_], [.34, .24, .17], 8, rk.STRAND, rk.DEAD*.85, tip=False)
         rk.tube(M, [p_+o_*l_*.93, p_+o_*(l_+.22)], [.15, .10], 7, rk.HEART, .45, tip=True)
-    hang.mossy(M, 1., seed=5, sides=.16, tint=(.52, .74, .30))
+    hang.mossy(M, 1., seed=5, sides=-.12, tint=(.52, .74, .30))
     P.put("LongTrunk", 0, 0, 0, 0, "a cypress thrown by the wind and hollowed from end to end", M, True)
     P.door("TrunkHall", dict(at=(0., 1.0-3.05, .95), angle=-S, w=1.32, h=2.26), what="the door cut in the trunk's flank")
     P.put("RootPlate", 9.2, 1.0, 3.6, math.pi, "the plate of its roots, on edge", hang.mossy(roots.disc(4.3, 3, n=52), .7, seed=9), True)
@@ -107,7 +107,7 @@ def outside():
     M, _ = trunk.lay(q.M, (0, 0, .2), 1.05, .56)
     P.put("NestRamp", 11.0, .0+7.2, None, 0, "a trunk fallen against it, the way up", ramp_solid(M, 1.05, .56, 17.5), True)
     # the yard of whoever shapes wood here
-    P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", works.canopy(3.8, 3., rk.DYES, "amber", rk.WOOD, rk.FIBRE, posts="pole", hem="fringe", seed=8))
+    P.put("Shade", -4.6, -6.4, None, .1, "hides laced over the shaping yard", works.canopy(3.8, 3., rk.DYES, "hide", rk.WOOD, rk.FIBRE, posts="pole", hem="fringe", seed=8))
     M = mesh.Mesh()          # the shapers' litter, and staves leant to season
     for i, (x, y, r_, n_) in enumerate(((-3.6, -5.6, 1.1, 60), (-6.6, -7.4, 1.2, 90), (-1.4, -6.6, 1.1, 80), (-3.8, -8.4, 1.0, 70))):
         hang.shavings(M, (x, y, G(x, y)+.02), r_, n_, i, .12)
@@ -130,10 +130,10 @@ def outside():
     trade.blanks(F, (-4.2, -9.1, G(-4.2, -9.1)), (1, .5, 0), (4, 3, 2), .9, .12, 10)
     trade.stretched(F, (3.4, -5.6, G(3.4, -5.6)+.1), (-.5, -.85, 0), .9, 1.3, 7, lean=-.15)
     P.put("ShapingWork", 0, 0, 0, 0, "the shapers' bench, their staves, creels and wood", F, True)
-    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-15, -14, 17, -3), 1950, 91, keep=lambda x, y: not (-7. < x < -1. and -8.6 < y < -2.) and abs(x) > .9)):
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-15, -14, 17, -3), 1950, 91, keep=lambda x, y: not (-7. < x < -1. and -8.6 < y < -2.) and abs(x) > .9 and not (abs(x+.9) < 2.7 and abs(y+9.) < 1.5) and not (abs(x-8.4) < 1.2 and y < -6.8))):
         P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Jetty", 8.4, -7.4, 0, -S, "a plank landing for the shapers' boats", works.jetty([(0, 0), (4.6, 0)], 1.7, rk.WOOD, rk.FIBRE, z=.62, start=True, seed=13), True)
-    P.put("Canoe", -.9, -9.0, max(G(-.9, -9.0)-.04, -.10), .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
+    P.put("Canoe", -.9, -8.6, max(G(-.9, -8.6)-.04, -.02), .35, "a canoe drawn up on the bank", works.boat(4.4, 1.05, .42, rk.WOOD, "smooth", rk.FIBRE, seed=12))
     P.put("YardLitter", 0, 0, 0, 0, "curls of wood and staves leant to season", M, True)
     P.put("Ladder", 3.6, -2.45, None, 0, "a ladder to the deck", works.ladder(4.6, rk.WOOD, rk.FIBRE, seed=4))
     for i, (x, y, z, q) in enumerate(((1.6, -2.7, 3.2, -1.2), (9.4, -4.2, 4.9, -2.2), (-6.8, -4.6, 3.5, -.6))):
