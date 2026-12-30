@@ -11,7 +11,7 @@ The kit is **not finished**. It builds, its doors, furnishing and cost pass, and
 5. `python tools/explore.py show-wreck-timber --scenes <scene> --pictures --walk`: up to two minutes a scene. Scenes: `keel-beach`, `freebooters-berth`, `hung-boats`, `sawn-street`, `broken-ship`.
 6. Read it: `python tools/handover.py reader show-wreck-timber` writes a fresh reader's brief. `tools/closeup.py` (`cut`, `pair`, `keep`) scores a render against its study and writes the verdict itself.
 
-Models and sheets are on `export/show-wreck-timber`.
+Models and sheets are on `export/show-wreck-timber`, 5c920a10, made from 78e8249d. Only words have changed since.
 
 ## The scores
 
@@ -56,6 +56,8 @@ Read alone, 36 of 38 pictures are good and two are basic: `hung-boats-4`, answer
 | Broken hold C2, A3 | The deck is whole where the study has a hole over water | Break the deck with `hull` over a sunk floor, keeping a way round | - |
 | Broken ship B1, B3 | Plain plank end, sparse weed and shell | A window bay at the stern, dense crust along her bottom | Finer barnacles, strap weed |
 | Everywhere | Plank faces look flat or streaked | Relief in the mesh near the eye, not in the sheet | Raising the sheet's contrast: it became noise |
+
+Besides the look, `tools/handover.py check` lists nine walk notes, none of them met by a player at the doors walked (14 walks, both ways, 0 faults): solids wider than what is drawn, or hanging, at `ARGWtShipFore`, `ARGWtShipAft`, `ARGWtShipDeck`, `ARGWtHulkDeck`, `ARGWtSlip`, `ARGWtBowForge` and `ARGWtHall2`. It also names three mats of wrack that stand in no picture. Bring the solids back to what is drawn.
 
 Three rounds of adding things levelled off. Take one room, the cask shop, to its study by itself and learn from it before touching the rest.
 
