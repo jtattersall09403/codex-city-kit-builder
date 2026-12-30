@@ -442,7 +442,80 @@
  "plants": [],
  "people": [],
  "walls": [],
- "held": [],
+ "held": [
+  {
+   "id": "pick-0",
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+   "want": "a glowing cap ripe for picking",
+   "at": [
+    -2.7,
+    9.2,
+    -0.48
+   ],
+   "turn": 0.0,
+   "why": "an ingredient, free to whoever dares the hall"
+  },
+  {
+   "id": "pick-1",
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+   "want": "a glowing cap ripe for picking",
+   "at": [
+    0.6,
+    7.4,
+    -0.48
+   ],
+   "turn": 1.1,
+   "why": "an ingredient, free to whoever dares the hall"
+  },
+  {
+   "id": "pick-2",
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+   "want": "a glowing cap ripe for picking",
+   "at": [
+    3.1,
+    12.0,
+    -0.48
+   ],
+   "turn": 2.2,
+   "why": "an ingredient, free to whoever dares the hall"
+  },
+  {
+   "id": "pick-3",
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+   "want": "a glowing cap ripe for picking",
+   "at": [
+    -1.0,
+    13.5,
+    -0.48
+   ],
+   "turn": 3.3,
+   "why": "an ingredient, free to whoever dares the hall"
+  },
+  {
+   "id": "pick-4",
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+   "want": "a glowing cap ripe for picking",
+   "at": [
+    -3.2,
+    11.9,
+    -0.48
+   ],
+   "turn": 4.4,
+   "why": "an ingredient, free to whoever dares the hall"
+  },
+  {
+   "id": "pick-5",
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:70CFBE",
+   "want": "a glowing cap ripe for picking",
+   "at": [
+    2.7,
+    8.5,
+    -0.48
+   ],
+   "turn": 5.5,
+   "why": "an ingredient, free to whoever dares the hall"
+  }
+ ],
  "ambient": {
   "up": [
    0.12,

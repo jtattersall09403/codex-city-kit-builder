@@ -89,5 +89,18 @@
   ],
   "gives": "Dragonborn.esm:017008",
   "why": "Tried the game's hung garlic, elves ear and frost mirriam: mountain herbs all three, and none is what a hunter of the marsh dries."
+ },
+ {
+  "id": "HungSapSkin",
+  "name": "Skin of sap",
+  "kind": "harvest",
+  "model": "ARGRcnHungSapSkin.nif",
+  "size": [
+   0.27,
+   0.21,
+   0.78
+  ],
+  "gives": "Skyrim.esm:063B5F",
+  "why": "Tried the held resin strings and the amber crocks: neither is sap still soft in the skin it was drawn into."
  }
 ]

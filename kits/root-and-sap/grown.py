@@ -478,8 +478,19 @@ def tube(M, P, R, sides=4, mat=SKIN, col=1., tip=True, up=None, flat=1., turn=0.
     th = turn+np.linspace(0, 2*math.pi, sides+1)
     d = A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]*flat
     k = 1/math.cos(math.pi/sides)**.5       # as thick as the round it stands for
-    X = P[:, None]+d*(R*k)[:, None, None]
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    if mat == STRAND and sides >= 7 and len(P) > 4:          # sinews that wind along it and knots where it was hurt: a smooth pipe is no root
+        q_ = s[:, None]/max(float(R.max()), .03)
+        p_ = P[0]@(3.1, 1.7, 2.3)
+        w_ = .11*np.sin(2*th[None]+.22*q_+p_)+.075*np.sin(3*th[None]-.31*q_+2*p_)+.06*np.sin(.55*q_+p_)*np.cos(th[None]+p_)
+        w_[:, -1] = w_[:, 0]
+        c_ = np.asarray(col, float)
+        c_ = c_ if c_.ndim == 2 and len(c_) == len(P) else np.broadcast_to(c_, (len(P), 3) if c_.ndim else (len(P), 3))
+        col = (c_[:, None]*(1+2.0*np.minimum(w_, .06))[..., None]).reshape(-1, 3)
+        w_ = 1+w_
+    else:
+        w_ = np.ones((len(P), sides+1))
+    X = P[:, None]+d*(R*k)[:, None, None]*w_[..., None]
     o = np.asarray(off if off is not None else (P[0, 0]*3.1+P[-1, 2]*1.7, P[0, 1]*2.3+P[-1, 0]), float)
     tile = mesh.TILE[mat]
     UV = np.stack(np.broadcast_arrays((s+o[0])[:, None], th[None]*R.max()+o[1]), -1)/tile

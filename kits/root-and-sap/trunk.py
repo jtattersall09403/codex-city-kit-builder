@@ -26,7 +26,7 @@ class Trunk:
         s.amp, s.wide = g.uniform(.55, 1.25, lobes), g.uniform(.42, .66, lobes)*math.pi/lobes*1.5
         s.clear, s.ph = tuple(clear), g.uniform(0, 6.28, 6)
         s.ridge = ridge
-        s.around = around or int(np.clip(round(2*math.pi*r/.55), 28, 60))
+        s.around = around or int(np.clip(round(2*math.pi*r/.40), 32, 72))
         s.cuts, s.M, s.jobs = [], mesh.Mesh(), []
 
     def lobe(s, a):
@@ -49,7 +49,13 @@ class Trunk:
         base = s.r*(1-s.taper*np.clip(z/s.h, 0, 1.15))
         fine = .5*np.sin(13*a+2.1*np.sin(z*.35+s.ph[0])+s.ph[1])+.5*np.sin(21*a+1.6*np.sin(z*.5+s.ph[2])+s.ph[3])
         swell = .05*np.sin(z*.7+s.ph[4]+2*np.sin(a+s.ph[5]))
-        return base*(1+swell*.5)+s.r*s.flute*s.ridge*(b-.6)*k+s.flare*b*low*k+.030*s.r*fine*s.ridge*(.35+.65*k)
+        return base*(1+swell*.5)+s.r*s.flute*s.ridge*(b-.6)*k+s.flare*b*low*k+(.030*s.r*fine+.034*min(s.r, 2.4)*s.furrow(a, zz))*s.ridge*(.35+.65*k)
+
+    def furrow(s, a, z):
+        """The deep cracks of old bark: ridges that run up the trunk, part and join. -1 in a crack, up to .5 on a ridge."""
+        n = max(9, round(s.around/3.2))
+        w = np.sin(n*a+1.7*np.sin(z*.9+s.ph[1]+3*np.sin(a+s.ph[2]))+s.ph[0])
+        return .5-1.5*np.clip(.62-np.abs(w), 0, .62)/.62*(.6+.4*np.sin(z*1.7+4*a+s.ph[4]))
 
     def axis(s, z):
         t = np.asarray(z, float)/s.h
@@ -134,6 +140,7 @@ class Trunk:
         UV = np.stack([ZZ/mesh.TILE[s.mat], AA/(2*math.pi)*rep], -1)
         b = s.lobe(AA-s.twist*ZZ)
         k = np.clip(.62+.42*b, .5, 1.12)*(1-.30*np.exp(-np.clip(ZZ, 0, None)/.9))
+        k = k*(1-.42*np.clip(-s.furrow(AA, ZZ), 0, 1))
         col = np.repeat(k[..., None], 3, -1)*s.tint
         green = np.clip(np.exp(-np.clip(ZZ, 0, None)/2.6)*(.65+.35*np.sin(AA*2+s.ph[0]))-.12, 0, .8)[..., None]
         col = col*(1-green)+col*np.array([.70, .95, .48])*green

@@ -83,8 +83,8 @@ def outside():
     M = mesh.Mesh()          # what the gatherers hung up to thicken and to keep off flies
     for i in range(5):
         x, y, z = 8.6+i*.52, -1.75+i*.19, float(g(9.6, -1.6))+2.42
-        rk.wand(M, [(x, y, z), (x, y, z-.5)], .010, row="rope", sides=4)
-        hang.bead(M, (x, y, z-.72), .15, np.array([1.1, .62, .24])*(.8+.08*i), .75, 1.7, 9)
+        rk.wand(M, [(x, y, z), (x, y, z-.2)], .010, row="rope", sides=4)
+        hang.leave(M, "HungSapSkin", (x, y, z-.2), i*1.)
     hang.charms(M, (3.4, 2.5, 3.2), (1.2, 3.35, 3.75), 8, .7, 4)
     hang.litter(M, (6.4, -4.2, float(g(6.4, -4.2))+.02), 2.4, 70, 5, (.8, .7, .5))
     U_ = mesh.Mesh()

@@ -57,7 +57,7 @@
  ],
  "bounds": {
   "lo": [
-   -2.995,
+   -3.012,
    -3.283,
    -0.956
   ],
@@ -350,7 +350,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/62cc732ab216d5fb",
+   "id": "show-root-canopy/0ab764faca5e9128",
+   "key": "ARGRcnHungHackle",
+   "mesh": "ARGRcnHungHackle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.6429,
+    0.8195,
+    1.85
+   ],
+   "yaw": 5.77889,
+   "section": "show-root-canopy/HungGuest",
+   "pos": [
+    2.6429,
+    0.8195,
+    1.85
+   ],
+   "turn": 5.77889,
+   "scale": 1,
+   "what": "herbs hung to dry"
+  },
+  {
+   "id": "show-root-canopy/b70761b7320d4929",
    "key": "ARGRcnHungBloom",
    "mesh": "ARGRcnHungBloom",
    "type": "STAT",
@@ -372,7 +394,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/8fabf1bc9f1e50b2",
+   "id": "show-root-canopy/42a5f734121de908",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
    "type": "STAT",
@@ -394,7 +416,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/cc5584f313ece11c",
+   "id": "show-root-canopy/b5ca028621664d6e",
    "key": "ARGRcnHungFrond",
    "mesh": "ARGRcnHungFrond",
    "type": "STAT",
@@ -416,7 +438,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/f057cd4f90c87bb1",
+   "id": "show-root-canopy/0613c33ceb8199fe",
    "key": "ARGRcnHungMoss",
    "mesh": "ARGRcnHungMoss",
    "type": "STAT",
@@ -438,7 +460,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/b1baedfba4d5c0ee",
+   "id": "show-root-canopy/db6a52f5d0da2a99",
    "key": "ARGRcnHungBloom",
    "mesh": "ARGRcnHungBloom",
    "type": "STAT",
@@ -460,7 +482,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/70ebbf13168980ed",
+   "id": "show-root-canopy/7965d81425598ca0",
    "key": "ARGRcnHungHackle",
    "mesh": "ARGRcnHungHackle",
    "type": "STAT",
@@ -482,7 +504,7 @@
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/c3bab3f5333278d6",
+   "id": "show-root-canopy/5dbbdad889994cd4",
    "key": "ARGRcnHungFrond",
    "mesh": "ARGRcnHungFrond",
    "type": "STAT",

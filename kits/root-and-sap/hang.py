@@ -128,12 +128,12 @@ def netbag(M, at, r=.15, n=3, seed=1, drop_=.35):
 def hank(M, p, long=.55, r=.055, col=(1, 1, 1), g=None, down=True):
     """A bundle bound near its head, spreading to loose ends."""
     g = g or rk.rng(1)
-    p = np.asarray(p, float)
+    p, r = np.asarray(p, float), r*1.35
     k = -1. if down else 1.
     col = np.asarray(col, float)
     rk.wand(M, [p+(0, 0, k*-.03), p+(0, 0, k*long*.12), p+(0, 0, k*long*.22), p+(0, 0, k*long*.55), p+(0, 0, k*long*.80)], [r*.5, r*.60, r*.40, r*.62, r*.42], row="thatch", sides=7, col=col*.8)
     bound(M, p+(0, 0, k*long*.20), (0, 0, 1.), r*.52, 3, .007, .6, 8)
-    n = 19          # what makes it a hank and not a broom: the strands part, and no two are of one length
+    n = 30          # what makes it a hank and not a broom: the strands part, and no two are of one length
     for i in range(n):
         a = i*2.4
         q = math.sqrt((i+.5)/n)

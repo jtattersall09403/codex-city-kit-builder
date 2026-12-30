@@ -62,7 +62,7 @@ class Lodge:
         dw, dh = s.door
         for side in (-1, 1):
             way = lambda u, t, k=side: np.array([0., k*math.cos(t*1.4), .25+math.sin(t*1.5)])
-            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, out=way, seed=s.seed*7+side, col=SEDGE)
+            cover.thatch(M, lambda u, t, k=side: s.roof(u, t, k), FIBRE, course=.44, sheaf=.40, thick=.17, out=way, seed=s.seed*7+side, col=SEDGE)
             y = side*s.w/2
             for x0, x1 in ([(-s.l/2, -dw/2-.12), (dw/2+.12, s.l/2)] if side < 0 else [(-s.l/2, s.l/2)]):
                 s.canes(M, (x0, y), (x1, y), .02, s.o+.25)
@@ -78,7 +78,7 @@ class Lodge:
             for u in np.linspace(.07, .93, 6):
                 q = np.array([s.roof(u+.012*math.sin(i*3+u*9), t_, side, .235) for i, t_ in enumerate(np.linspace(.05, .94, 7))])
                 tube(M, q, [.034, .030, .024], 5, STRAND, LIVE*s.g.uniform(.6, .85), tip=True)
-            for i in range(260):
+            for i in range(520):
                 u, t_ = s.g.uniform(.01, .99), s.g.random()**1.3*.93
                 p, d = s.roof(u, t_, side, .15), s.roof(u, max(t_-.05, 0), side, .15)
                 e = unit(p-d)
@@ -147,10 +147,10 @@ class Lodge:
             g_ = rk.rng(s.seed*13+k)
             for z in (.14, .28, .42, .56, .70, .84, .96):          # battens the sedge is tied to, and the stalk ends that came through
                 rk.wand(M, s.roof(np.linspace(0, 1, 13), z, k, -.20), .019, row="cane", sides=5, col=g_.uniform(.6, .85))
-            for i in range(110):
-                a_, z = g_.uniform(.06, .94), g_.uniform(.05, .97)
+            for i in range(330):
+                a_, z = g_.uniform(.03, .97), g_.uniform(.05, .97)
                 q = s.roof(a_, z, k, -.17)
-                rk.wand(M, [q, q+(g_.uniform(-.05, .05), -k*g_.uniform(-.02, .08), -g_.uniform(.06, .20))], [.006, .003], row="reed", sides=3, col=g_.uniform(.6, 1.1))
+                rk.wand(M, [q, q+(g_.uniform(-.09, .09), k*g_.uniform(-.04, .16), -g_.uniform(.05, .22))], [.008, .003], row="reed", sides=3, col=g_.uniform(.6, 1.1))
         day = np.array([1., 1., 1.])
         for a, b, zt in (((-s.l/2, s.w/2), (s.l/2, s.w/2), s.o+.35), ((s.l/2, s.w/2), (s.l/2, -s.w/2), s.gable(1)), ((-s.l/2, -s.w/2), (-s.l/2, s.w/2), s.gable(1)), ((s.l/2, -s.w/2), (dw/2+.1, -s.w/2), s.o+.35), ((-dw/2-.1, -s.w/2), (-s.l/2, -s.w/2), s.o+.35)):
             s.canes(M, a, b, .0, zt, gap=.088)

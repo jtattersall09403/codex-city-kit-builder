@@ -34,7 +34,7 @@ def great(M, P, R, state=LIVE, sides=18, plies=3, twist=.22, col=1., n=None, see
     def rad(i, t):
         x = plies*(t-w[i])/2+ph[0]
         lob = abs(np.cos(x))**.7-.62
-        return r[i]*(1+.30*lob+.05*np.sin(5*t+ph[1]+s[i]*1.3)+.05*np.sin(s[i]*1.1/max(r.mean(), .3)+ph[2]))
+        return r[i]*(1+.30*lob+.05*np.sin(5*t+ph[1]+s[i]*1.3)+.045*np.sin(round(sides/2.6)*t+ph[3]-.5*s[i]/max(r.mean(), .3))+.05*np.sin(s[i]*1.1/max(r.mean(), .3)+ph[2]))
     I = np.arange(n)[:, None]
     q = rad(I, th[None])
     d = A[:, None]*np.cos(th)[None, :, None]+B[:, None]*np.sin(th)[None, :, None]

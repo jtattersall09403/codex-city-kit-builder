@@ -64,6 +64,7 @@ class Basket:
                 else:
                     w = float(s.prof(z).mean())
                     t = s.g.uniform(.80, 1.05)*(.80 if inside else 1.)
+                    t *= .52          # what is seen between the withies: the stakes and the dark
                     sheet(M, WICK, P, np.stack([np.broadcast_to((a-A[0])[None]*max(w, .4), P.shape[:2]), np.broadcast_to(z[:, None], P.shape[:2])], -1)/1.2, N, np.array([.62, 1., .74])[:, None, None]*np.ones((1, 3, 1))*t*s.wick)
                     if s.g.random() < (.55 if inside else .8):          # a withy's end left sticking out
                         q = s.at(s.g.uniform(a[0], a[-1]), s.g.uniform(z0, z1), 0)
@@ -71,6 +72,7 @@ class Basket:
                         o = np.array([math.cos(m), math.sin(m), 0])*(-1 if inside else 1)
                         l = s.g.uniform(.12, .34)
                         rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="cane", sides=3, col=.75)
+        s.withies(M, A, inside, door, dh)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
             if door and -.25 < z-s.fz < dh+.1:
@@ -88,6 +90,42 @@ class Basket:
                 if not (door and abs((a+math.pi/2+math.pi) % (2*math.pi)-math.pi) < da*1.3 and z-s.fz < dh+.3):
                     p = s.at(np.array([a, a, a]), np.array([z-.1, z, z+.1]), -.06 if inside else .03)
                     hang.bound(M, p[1], p[2]-p[0], .052, 2, .012, .62, 7)
+
+    def withies(s, M, A, inside, door, dh, step=.058):
+        """The weave itself: every withy a bent rod that goes before one stake and behind the next, none quite level, of its own thickness and age."""
+        g, m = rk.rng(s.ribs*31+int(inside)), s.ribs*4
+        a = A[0]+np.arange(m+1)*2*math.pi/m
+        mid = (a[:-1]+a[1:])/2
+        rib = (np.arange(m)//4) % s.ribs
+        d = (mid+math.pi/2+math.pi) % (2*math.pi)-math.pi
+        o = -1 if inside else 1
+        v0, v1 = strand.rise(FIBRE, "cane")
+        z, j = .10*s.h, 0
+        while z < s.h*.97:
+            hide = np.isin(rib, s.hides) & (.24*s.h-.02 < z) & (z < .80*s.h+.2) & ((np.floor(z/BAND)*BAND+BAND/2 > .24*s.h) & (np.floor(z/BAND)*BAND+BAND/2 < .80*s.h))
+            way = (np.abs(d) < math.pi/s.ribs*1.35) & (z-s.fz > -.3) & (z-s.fz < dh+.3) if door else np.zeros(m, bool)
+            on = ~(hide | way)
+            w = step*g.uniform(.30, .47)
+            zz = z+.018*np.sin(a*3+j*1.7)+.010*np.sin(a*11+j)
+            zz[-1] = zz[0]
+            bow = .017*np.where((np.arange(m+1)+j) % 2, 1, -1)+.006
+            e = np.stack([np.cos(a), np.sin(a), 0*a], 1)*o
+            X = np.stack([s.at(a, zz+q*w, o*(b_+(bow if True else 0))-(.03 if inside else 0)*1) for q, b_ in ((-1, -.006), (0, w*.75), (1, -.006))])
+            N = np.stack([unit(e+(0, 0, -.9)), e, unit(e+(0, 0, .9))])
+            tone = s.wick*s.tint*g.uniform(.62, 1.18)*(.88 if inside else 1.)*np.array([1.18, 1.06, .92])
+            U = np.stack([np.broadcast_to(a*max(float(s.prof(z)), .4)/FIBRE.metres+j*.37, (3, m+1)), np.broadcast_to(np.array([.1, .28, .46])[:, None]*(v1-v0)+v0+(j % 5)*.09*(v1-v0), (3, m+1))], -1)
+            k = np.array([.50, 1.08, .74])[:, None, None]*np.where((np.arange(m+1)+j) % 2, 1.05, .74)[None, :, None]*np.ones((3, m+1, 1))*tone
+            i = 0
+            while i < m:
+                if not on[i]:
+                    i += 1
+                    continue
+                f = i
+                while i < m and on[i]:
+                    i += 1
+                sheet(M, FIBRE.mat, X[:, f:i+1], U[:, f:i+1], N[:, f:i+1], np.clip(k[:, f:i+1], 0, 1))
+            z += step*g.uniform(.84, 1.12)
+            j += 1
 
     def frame(s, M, dw, dh, inside=False):
         """The round door's own hoop."""

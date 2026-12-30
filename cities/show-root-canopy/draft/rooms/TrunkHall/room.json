@@ -66,12 +66,12 @@
  "bounds": {
   "lo": [
    -7.558,
-   -2.512,
+   -2.515,
    -0.186
   ],
   "hi": [
    7.569,
-   2.51,
+   2.532,
    3.77
   ]
  },
@@ -810,21 +810,21 @@
     -1.35,
     2.83
    ],
-   "yaw": 3.5728,
+   "yaw": 5.15965,
    "section": "show-root-canopy/TrunkHall",
    "pos": [
     -4.2,
     -1.35,
     2.83
    ],
-   "turn": 3.5728,
+   "turn": 5.15965,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/7a26ac5634e8ce0d",
-   "key": "ARGRcnHungSwampLeaf",
-   "mesh": "ARGRcnHungSwampLeaf",
+   "id": "show-root-canopy/18b6818382ebc3aa",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -832,58 +832,36 @@
     -1.35,
     2.83
    ],
-   "yaw": 3.38369,
+   "yaw": 3.34734,
    "section": "show-root-canopy/TrunkHall",
    "pos": [
     -3.6667,
     -1.35,
     2.83
    ],
-   "turn": 3.38369,
+   "turn": 3.34734,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/a619199b0acee593",
-   "key": "ARGRcnHungFrond",
-   "mesh": "ARGRcnHungFrond",
+   "id": "show-root-canopy/f9607a6a897f58e4",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
    "type": "STAT",
    "slot": null,
    "position": [
-    6.0393,
+    6.425,
     2.1104,
     2.0
    ],
-   "yaw": 4.04192,
+   "yaw": 4.83539,
    "section": "show-root-canopy/TrunkHall",
    "pos": [
-    6.0393,
+    6.425,
     2.1104,
     2.0
    ],
-   "turn": 4.04192,
-   "scale": 1,
-   "what": "herbs hung to dry"
-  },
-  {
-   "id": "show-root-canopy/18322689eeeaa772",
-   "key": "ARGRcnHungFrond",
-   "mesh": "ARGRcnHungFrond",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.16,
-    2.1104,
-    2.0
-   ],
-   "yaw": 0.28204,
-   "section": "show-root-canopy/TrunkHall",
-   "pos": [
-    0.16,
-    2.1104,
-    2.0
-   ],
-   "turn": 0.28204,
+   "turn": 4.83539,
    "scale": 1,
    "what": "herbs hung to dry"
   }

@@ -73,12 +73,12 @@
   "lo": [
    -18.668,
    -0.018,
-   -4.634
+   -4.626
   ],
   "hi": [
-   15.388,
-   49.887,
-   5.032
+   15.435,
+   49.877,
+   5.049
   ]
  },
  "headroom": 2.6,
@@ -682,6 +682,54 @@
  "walls": [],
  "held": [
   {
+   "id": "cup-0",
+   "form": "ArgonianLakeHouse.esl:00000C",
+   "want": "a bowl set where the sap falls",
+   "at": [
+    -4.45,
+    29.85,
+    -3.56
+   ],
+   "turn": 0.0,
+   "why": "the gatherers' own, to be taken"
+  },
+  {
+   "id": "cup-1",
+   "form": "ArgonianLakeHouse.esl:00000C",
+   "want": "a bowl set where the sap falls",
+   "at": [
+    -7.75,
+    34.95,
+    -3.56
+   ],
+   "turn": 1.3,
+   "why": "the gatherers' own, to be taken"
+  },
+  {
+   "id": "cup-2",
+   "form": "ArgonianLakeHouse.esl:00000C",
+   "want": "a bowl set where the sap falls",
+   "at": [
+    -3.35,
+    33.2,
+    -3.56
+   ],
+   "turn": 2.6,
+   "why": "the gatherers' own, to be taken"
+  },
+  {
+   "id": "cup-3",
+   "form": "ArgonianLakeHouse.esl:00000C",
+   "want": "a bowl set where the sap falls",
+   "at": [
+    -1.3,
+    28.5,
+    -3.56
+   ],
+   "turn": 3.9,
+   "why": "the gatherers' own, to be taken"
+  },
+  {
    "id": "stuck-0",
    "form": "Skyrim.esm:01397E",
    "want": "a dagger set fast in the sap",
@@ -1067,6 +1115,72 @@
    "turn": 3.9,
    "scale": 1,
    "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/49621a822df9fec0",
+   "key": "ARGRcnHungSapSkin",
+   "mesh": "ARGRcnHungSapSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.427,
+    20.2062,
+    1.2
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    12.427,
+    20.2062,
+    1.2
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "a skin of sap hung to thicken"
+  },
+  {
+   "id": "show-root-canopy/7daa5a635b152e60",
+   "key": "ARGRcnHungSapSkin",
+   "mesh": "ARGRcnHungSapSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.777,
+    20.0562,
+    1.2
+   ],
+   "yaw": 1.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    12.777,
+    20.0562,
+    1.2
+   ],
+   "turn": 1.0,
+   "scale": 1,
+   "what": "a skin of sap hung to thicken"
+  },
+  {
+   "id": "show-root-canopy/cc619fe403a9560d",
+   "key": "ARGRcnHungSapSkin",
+   "mesh": "ARGRcnHungSapSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.127,
+    19.8562,
+    1.2
+   ],
+   "yaw": 2.0,
+   "section": "show-root-canopy/RootRoad",
+   "pos": [
+    13.127,
+    19.8562,
+    1.2
+   ],
+   "turn": 2.0,
+   "scale": 1,
+   "what": "a skin of sap hung to thicken"
   }
  ]
 }

@@ -584,9 +584,9 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/bae6503936e4ace9",
-   "key": "ARGRcnHungFrond",
-   "mesh": "ARGRcnHungFrond",
+   "id": "show-root-canopy/62e0be07a9083a57",
+   "key": "ARGRcnHungMoss",
+   "mesh": "ARGRcnHungMoss",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -594,41 +594,19 @@
     2.895,
     1.85
    ],
-   "yaw": 3.48921,
+   "yaw": 4.53081,
    "section": "show-root-canopy/StemLodging",
    "pos": [
     -0.3976,
     2.895,
     1.85
    ],
-   "turn": 3.48921,
+   "turn": 4.53081,
    "scale": 1,
    "what": "herbs hung to dry"
   },
   {
-   "id": "show-root-canopy/a2927d6ed6e34508",
-   "key": "ARGRcnHungHackle",
-   "mesh": "ARGRcnHungHackle",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    2.895,
-    0.1553,
-    5.0
-   ],
-   "yaw": 0.64089,
-   "section": "show-root-canopy/StemLodging",
-   "pos": [
-    2.895,
-    0.1553,
-    5.0
-   ],
-   "turn": 0.64089,
-   "scale": 1,
-   "what": "herbs hung to dry"
-  },
-  {
-   "id": "show-root-canopy/65c6b88f7b7fbc5c",
+   "id": "show-root-canopy/95b7187588c3efa0",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -650,7 +628,7 @@
    "what": "gourds in a net"
   },
   {
-   "id": "show-root-canopy/1ca9a6bb6ce2e809",
+   "id": "show-root-canopy/65c6b88f7b7fbc5c",
    "key": "ARGRcnHungGourds",
    "mesh": "ARGRcnHungGourds",
    "type": "STAT",
@@ -670,6 +648,28 @@
    "turn": 20.8,
    "scale": 1,
    "what": "gourds in a net"
+  },
+  {
+   "id": "show-root-canopy/baae501a5de522db",
+   "key": "ARGRcnHungSwampLeaf",
+   "mesh": "ARGRcnHungSwampLeaf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.65,
+    2.4583,
+    1.95
+   ],
+   "yaw": 0.85921,
+   "section": "show-root-canopy/StemLodging",
+   "pos": [
+    1.65,
+    2.4583,
+    1.95
+   ],
+   "turn": 0.85921,
+   "scale": 1,
+   "what": "herbs hung to dry"
   }
  ]
 }
