@@ -1,0 +1,144 @@
+{
+ "shell": "FortWest",
+ "title": "the road to the jungle; the older gate",
+ "outdoors": true,
+ "world": [
+  194232.2,
+  168312.2,
+  680.4
+ ],
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "Fort Thornmoth",
+ "arrival": [
+  -3.379,
+  -0.464,
+  -0.575,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the jungle road",
+   "kind": "way in",
+   "position": [
+    -4.37,
+    -0.6,
+    -0.575,
+    0.0
+   ],
+   "arrival": [
+    -3.379,
+    -0.464,
+    -0.575,
+    0.0
+   ]
+  },
+  {
+   "slot": "west gate",
+   "kind": "way in",
+   "position": [
+    3.23,
+    0.0,
+    0.398,
+    0.0
+   ],
+   "arrival": [
+    2.23,
+    0.0,
+    0.398,
+    0.0
+   ]
+  }
+ ],
+ "checks": {
+  "west-night": [
+   2.03,
+   -2.6,
+   0.31
+  ]
+ },
+ "views": {},
+ "lights": [],
+ "reserves": [
+  {
+   "role": "stand",
+   "id": "bench-1-spot",
+   "position": [
+    0.73,
+    -6.0,
+    0.54,
+    0.1416
+   ],
+   "extent": [
+    2.337,
+    0.761,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "store-barrel-1-spot",
+   "position": [
+    2.43,
+    -5.9,
+    0.54,
+    1.5708
+   ],
+   "extent": [
+    0.753,
+    0.742,
+    1.03
+   ],
+   "built": false
+  },
+  {
+   "role": "stand",
+   "id": "fort-pike-stand-1-spot",
+   "position": [
+    1.63,
+    5.8,
+    0.54,
+    3.1416
+   ],
+   "extent": [
+    1.261,
+    0.556,
+    2.28
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.87,
+    -7.0,
+    0.0
+   ],
+   "hi": [
+    3.43,
+    7.6,
+    4.0
+   ],
+   "floor": 92.8,
+   "headroom": 4.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [
+  {
+   "who": "the night guard",
+   "position": [
+    2.03,
+    -2.6,
+    0.285,
+    1.5708
+   ],
+   "does": "watches the trees"
+  }
+ ]
+}

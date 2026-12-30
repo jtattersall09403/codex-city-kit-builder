@@ -1,0 +1,204 @@
+{
+ "room": "FortYard",
+ "about": "A Legion yard under other keepers: a drill square worn in the setts, the quartermaster's crates by the arms store, mats airing, and a heap of tile and river stone for a wall that is never quite mended.",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "armour-bench-1",
+   "piece": "armour bench",
+   "role": "station",
+   "put": {
+    "fills": "armour-bench-1-spot"
+   },
+   "user": "the quartermaster",
+   "why": "the garrison's armour is mended here, and nobody is shown the rust",
+   "pose": [
+    -0.179,
+    -15.553,
+    -0.01,
+    4.7124
+   ],
+   "form": "Skyrim.esm:0D932F"
+  },
+  {
+   "id": "grindstone-1",
+   "piece": "grindstone",
+   "role": "station",
+   "put": {
+    "fills": "grindstone-1-spot"
+   },
+   "user": "the garrison",
+   "why": "edges are kept here",
+   "pose": [
+    0.4,
+    -12.6,
+    -0.01,
+    3.1416
+   ],
+   "form": "Skyrim.esm:06E9C2"
+  },
+  {
+   "id": "straw-post-1",
+   "piece": "straw post",
+   "role": "store",
+   "put": {
+    "fills": "straw-post-1-spot"
+   },
+   "user": "the captain",
+   "why": "the captain's straw man for beginners",
+   "pose": [
+    6.8,
+    -2.6,
+    -0.01,
+    4.7124
+   ],
+   "form": "Skyrim.esm:0AAA35"
+  },
+  {
+   "id": "weapon-rack-1",
+   "piece": "weapon rack",
+   "role": "store",
+   "put": {
+    "fills": "weapon-rack-1-spot"
+   },
+   "user": "the garrison",
+   "why": "drill spears, taken up on the way to the square",
+   "pose": [
+    -17.9,
+    8.4,
+    -0.01,
+    1.5708
+   ],
+   "form": "Valenwood.esp:227525"
+  },
+  {
+   "id": "shield-stand-1",
+   "piece": "shield stand",
+   "role": "store",
+   "put": {
+    "fills": "shield-stand-1-spot"
+   },
+   "user": "the captain",
+   "why": "shields for the captain's pupils",
+   "pose": [
+    6.6,
+    3.4,
+    -0.01,
+    0.0
+   ],
+   "form": "Valenwood.esp:22751F"
+  },
+  {
+   "id": "back-bench-1",
+   "piece": "back bench",
+   "role": "seat",
+   "put": {
+    "fills": "back-bench-1-spot"
+   },
+   "user": "the watch",
+   "why": "the bench in the shade, for whoever is off watch",
+   "pose": [
+    -17.2,
+    3.1,
+    -0.01,
+    1.5708
+   ],
+   "form": "King of the Murkmire.esp:08EAC9"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the garrison",
+   "why": "salt fish for the week",
+   "owner": "the garrison",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    -12.551,
+    10.487,
+    -0.01,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "tall-jar-1",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "tall-jar-1-spot"
+   },
+   "user": "the captain",
+   "why": "oil for the lamps",
+   "pose": [
+    1.4,
+    10.8,
+    -0.01,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "chopping-block-1",
+   "piece": "chopping block",
+   "role": "station",
+   "put": {
+    "fills": "chopping-block-1-spot"
+   },
+   "user": "the garrison",
+   "why": "wood for the brazier is split here",
+   "pose": [
+    7.4,
+    -8.7,
+    -0.01,
+    0.4
+   ],
+   "form": "Skyrim.esm:02F590"
+  },
+  {
+   "id": "fish-frame-1",
+   "piece": "fish frame",
+   "role": "store",
+   "put": {
+    "fills": "fish-frame-1-spot"
+   },
+   "user": "the gaoler",
+   "why": "eels dry here for the cells and for the ducks",
+   "pose": [
+    -13.689,
+    -8.01,
+    -0.01,
+    0.2
+   ],
+   "form": "ArgonianLakeHouse.esl:000036"
+  },
+  {
+   "id": "crateshut-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "crateshut-1"
+   },
+   "goods": "tools",
+   "owner": "the quartermaster",
+   "amount": "few",
+   "why": "left on the crate while the rest is carried in"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the drill square and the way from gate to gate"
+  },
+  {
+   "id": "weapon-rack-1-top",
+   "at": "weapon-rack-1",
+   "why": "its weapons are its own"
+  }
+ ],
+ "narrow": []
+}

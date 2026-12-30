@@ -1,0 +1,1203 @@
+{
+ "ARGFtmAiring": {
+  "triangles": 126,
+  "sheets": [
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.0,
+   0.3,
+   41.3
+  ],
+  "radius": 131.8
+ },
+ "ARGFtmBarrel": {
+  "triangles": 163,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.4,
+   0.0,
+   30.1
+  ],
+  "radius": 41.2
+ },
+ "ARGFtmBasket": {
+  "triangles": 179,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   -0.2,
+   0.0,
+   15.0
+  ],
+  "radius": 32.7
+ },
+ "ARGFtmBoatShed": {
+  "triangles": 4768,
+  "sheets": [
+   "ashlar",
+   "metal",
+   "reed",
+   "rubble",
+   "spar"
+  ],
+  "middle": [
+   0.2,
+   -0.3,
+   321.6
+  ],
+  "radius": 726.9
+ },
+ "ARGFtmBrazier": {
+  "triangles": 125,
+  "sheets": [
+   "ashlar",
+   "metal"
+  ],
+  "middle": [
+   0.6,
+   -0.0,
+   27.6
+  ],
+  "radius": 61.5
+ },
+ "ARGFtmCistern": {
+  "triangles": 1386,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "reed",
+   "spar",
+   "wares"
+  ],
+  "middle": [
+   -0.0,
+   0.0,
+   218.1
+  ],
+  "radius": 300.7
+ },
+ "ARGFtmCliffCragN": {
+  "triangles": 896,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -0.1,
+   0.0,
+   333.7
+  ],
+  "radius": 1023.4
+ },
+ "ARGFtmCliffCragNW": {
+  "triangles": 859,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -0.0,
+   -0.1,
+   332.9
+  ],
+  "radius": 1186.2
+ },
+ "ARGFtmCliffCragS": {
+  "triangles": 861,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   0.2,
+   -0.1,
+   323.2
+  ],
+  "radius": 1373.0
+ },
+ "ARGFtmCliffCragSW": {
+  "triangles": 857,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -0.2,
+   -0.3,
+   340.2
+  ],
+  "radius": 1023.3
+ },
+ "ARGFtmCliffRiver": {
+  "triangles": 479,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   0.1,
+   0.3,
+   244.1
+  ],
+  "radius": 383.4
+ },
+ "ARGFtmCliffShoreN": {
+  "triangles": 430,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   0.1,
+   -0.0,
+   186.5
+  ],
+  "radius": 707.3
+ },
+ "ARGFtmCliffShoreS": {
+  "triangles": 639,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   0.1,
+   0.0,
+   218.8
+  ],
+  "radius": 906.8
+ },
+ "ARGFtmCliffSouth": {
+  "triangles": 719,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -0.0,
+   -0.3,
+   327.1
+  ],
+  "radius": 695.9
+ },
+ "ARGFtmCliffToll": {
+  "triangles": 759,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   0.2,
+   0.3,
+   220.7
+  ],
+  "radius": 808.8
+ },
+ "ARGFtmCliffTollS": {
+  "triangles": 601,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -0.1,
+   0.0,
+   364.4
+  ],
+  "radius": 898.4
+ },
+ "ARGFtmCoil": {
+  "triangles": 204,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   3.2,
+   6.4,
+   7.3
+  ],
+  "radius": 33.7
+ },
+ "ARGFtmCords": {
+  "triangles": 1088,
+  "sheets": [
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   -0.0,
+   0.0,
+   155.9
+  ],
+  "radius": 1401.4
+ },
+ "ARGFtmCourt": {
+  "triangles": 578,
+  "sheets": [
+   "court"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "radius": 1806.7
+ },
+ "ARGFtmCourtWorks": {
+  "triangles": 4486,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "metal",
+   "reed",
+   "rock",
+   "rubble",
+   "spar",
+   "tile",
+   "wares"
+  ],
+  "middle": [
+   -0.0,
+   -0.2,
+   185.1
+  ],
+  "radius": 1811.7
+ },
+ "ARGFtmCoveredWay": {
+  "triangles": 4685,
+  "sheets": [
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.3,
+   -0.0,
+   267.8
+  ],
+  "radius": 478.2
+ },
+ "ARGFtmCrateRope": {
+  "triangles": 292,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   5.9,
+   24.1
+  ],
+  "radius": 43.3
+ },
+ "ARGFtmCrateShut": {
+  "triangles": 126,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   18.2
+  ],
+  "radius": 40.3
+ },
+ "ARGFtmDavit": {
+  "triangles": 3514,
+  "sheets": [
+   "ashlar",
+   "leaf",
+   "metal",
+   "reed",
+   "spar",
+   "wares"
+  ],
+  "middle": [
+   -0.2,
+   -0.2,
+   182.8
+  ],
+  "radius": 1287.9
+ },
+ "ARGFtmDoor": {
+  "triangles": 131,
+  "sheets": [
+   "metal",
+   "spar"
+  ],
+  "middle": [
+   -2.3,
+   0.2,
+   78.8
+  ],
+  "radius": 87.7
+ },
+ "ARGFtmDoor_82_91": {
+  "triangles": 134,
+  "sheets": [
+   "metal",
+   "spar"
+  ],
+  "middle": [
+   -1.9,
+   0.2,
+   71.7
+  ],
+  "radius": 78.0
+ },
+ "ARGFtmFaggot": {
+  "triangles": 236,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.3,
+   -0.3,
+   14.3
+  ],
+  "radius": 39.1
+ },
+ "ARGFtmFallenBlock": {
+  "triangles": 149,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -16.0,
+   -6.2,
+   41.4
+  ],
+  "radius": 149.8
+ },
+ "ARGFtmFallenBoulder": {
+  "triangles": 84,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -1.3,
+   -1.2,
+   26.3
+  ],
+  "radius": 101.9
+ },
+ "ARGFtmFallenHeap": {
+  "triangles": 61,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   13.0,
+   -12.7,
+   16.3
+  ],
+  "radius": 116.2
+ },
+ "ARGFtmFallenLedge": {
+  "triangles": 156,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -1.2,
+   0.9,
+   49.2
+  ],
+  "radius": 254.8
+ },
+ "ARGFtmFallenMarker": {
+  "triangles": 128,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   -2.0,
+   5.6,
+   68.4
+  ],
+  "radius": 103.3
+ },
+ "ARGFtmFallenOutcrop": {
+  "triangles": 249,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   7.2,
+   8.2,
+   68.5
+  ],
+  "radius": 306.3
+ },
+ "ARGFtmFallenSlab": {
+  "triangles": 112,
+  "sheets": [
+   "rock"
+  ],
+  "middle": [
+   6.7,
+   -3.6,
+   23.5
+  ],
+  "radius": 184.3
+ },
+ "ARGFtmFlue": {
+  "triangles": 75,
+  "sheets": [
+   "ashlar",
+   "openings",
+   "rubble"
+  ],
+  "middle": [
+   0.7,
+   0.0,
+   75.6
+  ],
+  "radius": 87.0
+ },
+ "ARGFtmGateEast": {
+  "triangles": 3555,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "court",
+   "metal",
+   "openings",
+   "reed",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.2,
+   -0.1,
+   527.7
+  ],
+  "radius": 697.9
+ },
+ "ARGFtmGateLeavesE": {
+  "triangles": 256,
+  "sheets": [
+   "metal",
+   "spar"
+  ],
+  "middle": [
+   0.2,
+   0.0,
+   138.9
+  ],
+  "radius": 193.8
+ },
+ "ARGFtmGateLeavesW": {
+  "triangles": 257,
+  "sheets": [
+   "metal",
+   "spar"
+  ],
+  "middle": [
+   -0.2,
+   0.0,
+   138.9
+  ],
+  "radius": 193.8
+ },
+ "ARGFtmGateWest": {
+  "triangles": 2877,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "court",
+   "leaf",
+   "metal",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.2,
+   -0.2,
+   415.8
+  ],
+  "radius": 564.8
+ },
+ "ARGFtmHandCart": {
+  "triangles": 1021,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   -22.2,
+   39.8
+  ],
+  "radius": 98.2
+ },
+ "ARGFtmHouse_MothArms_0": {
+  "triangles": 1618,
+  "sheets": [
+   "ashlar",
+   "openings",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.1,
+   -0.2,
+   209.9
+  ],
+  "radius": 432.0
+ },
+ "ARGFtmHouse_MothArms_1": {
+  "triangles": 2248,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "reed",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.0,
+   0.1,
+   329.6
+  ],
+  "radius": 510.4
+ },
+ "ARGFtmHouse_MothBarracks_0": {
+  "triangles": 2427,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "reed",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.1,
+   0.1,
+   333.8
+  ],
+  "radius": 542.4
+ },
+ "ARGFtmHouse_MothBarracks_1": {
+  "triangles": 1775,
+  "sheets": [
+   "ashlar",
+   "openings",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.1,
+   -0.3,
+   218.3
+  ],
+  "radius": 480.2
+ },
+ "ARGFtmHouse_MothBond_0": {
+  "triangles": 1972,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "metal",
+   "openings",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.1,
+   -0.1,
+   333.8
+  ],
+  "radius": 542.5
+ },
+ "ARGFtmHouse_MothBond_1": {
+  "triangles": 1828,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "metal",
+   "openings",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.2,
+   -0.0,
+   218.3
+  ],
+  "radius": 468.6
+ },
+ "ARGFtmHouse_MothCaptain_0": {
+  "triangles": 1692,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "reed",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.1,
+   -0.1,
+   215.1
+  ],
+  "radius": 445.0
+ },
+ "ARGFtmHouse_MothCaptain_1": {
+  "triangles": 1794,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.2,
+   -0.0,
+   329.6
+  ],
+  "radius": 510.3
+ },
+ "ARGFtmJar": {
+  "triangles": 190,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   30.4
+  ],
+  "radius": 39.9
+ },
+ "ARGFtmJetty": {
+  "triangles": 1701,
+  "sheets": [
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.4,
+   0.2,
+   197.7
+  ],
+  "radius": 629.9
+ },
+ "ARGFtmLampPost": {
+  "triangles": 285,
+  "sheets": [
+   "ashlar",
+   "openings",
+   "spar"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   111.0
+  ],
+  "radius": 122.6
+ },
+ "ARGFtmMending": {
+  "triangles": 1039,
+  "sheets": [
+   "ashlar",
+   "spar",
+   "wares"
+  ],
+  "middle": [
+   -6.0,
+   -11.7,
+   29.0
+  ],
+  "radius": 101.0
+ },
+ "ARGFtmMusterRoof": {
+  "triangles": 3216,
+  "sheets": [
+   "ashlar",
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.3,
+   0.0,
+   159.6
+  ],
+  "radius": 398.0
+ },
+ "ARGFtmNetting": {
+  "triangles": 489,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   0.4,
+   15.7
+  ],
+  "radius": 49.7
+ },
+ "ARGFtmNightCart": {
+  "triangles": 1028,
+  "sheets": [
+   "reed",
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   -21.1,
+   48.0
+  ],
+  "radius": 102.7
+ },
+ "ARGFtmOutworksEast": {
+  "triangles": 1554,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "reed",
+   "rubble",
+   "spar"
+  ],
+  "middle": [
+   -0.3,
+   -0.1,
+   236.8
+  ],
+  "radius": 1007.8
+ },
+ "ARGFtmOutworksNorth": {
+  "triangles": 265,
+  "sheets": [
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.1,
+   -0.2,
+   81.6
+  ],
+  "radius": 221.3
+ },
+ "ARGFtmOutworksWest": {
+  "triangles": 878,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "reed",
+   "rubble",
+   "spar"
+  ],
+  "middle": [
+   0.3,
+   0.2,
+   242.3
+  ],
+  "radius": 1202.5
+ },
+ "ARGFtmPail": {
+  "triangles": 101,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   -0.9,
+   9.5
+  ],
+  "radius": 19.1
+ },
+ "ARGFtmPlantPot": {
+  "triangles": 128,
+  "sheets": [
+   "court",
+   "tile"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   19.6
+  ],
+  "radius": 37.4
+ },
+ "ARGFtmPorches": {
+  "triangles": 1223,
+  "sheets": [
+   "ashlar",
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.0,
+   -0.1,
+   114.4
+  ],
+  "radius": 1152.7
+ },
+ "ARGFtmQuay": {
+  "triangles": 3627,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "court",
+   "metal",
+   "openings",
+   "reed",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.4,
+   0.0,
+   484.8
+  ],
+  "radius": 1515.2
+ },
+ "ARGFtmRiverGate": {
+  "triangles": 2318,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "metal",
+   "openings",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.2,
+   -0.0,
+   380.3
+  ],
+  "radius": 478.2
+ },
+ "ARGFtmRoadWest": {
+  "triangles": 1842,
+  "sheets": [
+   "court",
+   "rock"
+  ],
+  "middle": [
+   -0.1,
+   -0.3,
+   145.2
+  ],
+  "radius": 965.7
+ },
+ "ARGFtmRolls": {
+  "triangles": 147,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   2.0,
+   -15.8,
+   46.4
+  ],
+  "radius": 52.9
+ },
+ "ARGFtmRootsEast": {
+  "triangles": 3996,
+  "sheets": [
+   "leaf",
+   "spar"
+  ],
+  "middle": [
+   -0.2,
+   -0.1,
+   397.0
+  ],
+  "radius": 666.4
+ },
+ "ARGFtmRootsNorth": {
+  "triangles": 3358,
+  "sheets": [
+   "leaf",
+   "spar"
+  ],
+  "middle": [
+   -0.2,
+   -0.3,
+   392.4
+  ],
+  "radius": 684.4
+ },
+ "ARGFtmRootsSouth": {
+  "triangles": 4059,
+  "sheets": [
+   "leaf",
+   "spar"
+  ],
+  "middle": [
+   -0.3,
+   0.3,
+   447.2
+  ],
+  "radius": 701.3
+ },
+ "ARGFtmRootsTower": {
+  "triangles": 4104,
+  "sheets": [
+   "spar"
+  ],
+  "middle": [
+   -0.1,
+   0.0,
+   605.1
+  ],
+  "radius": 1278.3
+ },
+ "ARGFtmRootsWest": {
+  "triangles": 4669,
+  "sheets": [
+   "leaf",
+   "spar"
+  ],
+  "middle": [
+   0.3,
+   0.3,
+   485.8
+  ],
+  "radius": 978.6
+ },
+ "ARGFtmSacks": {
+  "triangles": 475,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   -0.6,
+   -0.6,
+   20.4
+  ],
+  "radius": 54.7
+ },
+ "ARGFtmSkiff": {
+  "triangles": 1139,
+  "sheets": [
+   "spar"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   19.1
+  ],
+  "radius": 196.7
+ },
+ "ARGFtmTimber": {
+  "triangles": 87,
+  "sheets": [
+   "wares"
+  ],
+  "middle": [
+   -1.9,
+   -0.2,
+   20.1
+  ],
+  "radius": 97.1
+ },
+ "ARGFtmToll": {
+  "triangles": 5656,
+  "sheets": [
+   "ashlar",
+   "court",
+   "reed",
+   "rock",
+   "rubble",
+   "spar"
+  ],
+  "middle": [
+   0.3,
+   -0.1,
+   371.2
+  ],
+  "radius": 1968.3
+ },
+ "ARGFtmTowerBroken": {
+  "triangles": 965,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "rubble",
+   "spar",
+   "wares"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   437.8
+  ],
+  "radius": 546.2
+ },
+ "ARGFtmTowerHive": {
+  "triangles": 5978,
+  "sheets": [
+   "ashlar",
+   "reed",
+   "spar"
+  ],
+  "middle": [
+   0.3,
+   -0.3,
+   523.6
+  ],
+  "radius": 703.0
+ },
+ "ARGFtmTowerLegion": {
+  "triangles": 3042,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.1,
+   0.1,
+   624.5
+  ],
+  "radius": 742.1
+ },
+ "ARGFtmTowerSignal": {
+  "triangles": 1756,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "openings",
+   "reed",
+   "rubble",
+   "spar"
+  ],
+  "middle": [
+   0.0,
+   0.0,
+   680.8
+  ],
+  "radius": 755.1
+ },
+ "ARGFtmTowerWatch": {
+  "triangles": 3655,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "metal",
+   "openings",
+   "reed",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.0,
+   0.1,
+   845.6
+  ],
+  "radius": 927.3
+ },
+ "ARGFtmWalkWorks": {
+  "triangles": 5439,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "metal",
+   "reed",
+   "spar",
+   "wares"
+  ],
+  "middle": [
+   0.2,
+   0.0,
+   354.4
+  ],
+  "radius": 2027.3
+ },
+ "ARGFtmWallE": {
+  "triangles": 2185,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "leaf",
+   "metal",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   0.4,
+   0.0,
+   377.3
+  ],
+  "radius": 1194.8
+ },
+ "ARGFtmWallLampBox": {
+  "triangles": 175,
+  "sheets": [
+   "openings"
+  ],
+  "middle": [
+   0.0,
+   -19.6,
+   -17.8
+  ],
+  "radius": 35.5
+ },
+ "ARGFtmWallN": {
+  "triangles": 2443,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "leaf",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.1,
+   0.3,
+   378.0
+  ],
+  "radius": 1189.8
+ },
+ "ARGFtmWallS": {
+  "triangles": 2090,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "leaf",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.1,
+   -0.3,
+   378.0
+  ],
+  "radius": 1189.8
+ },
+ "ARGFtmWallW": {
+  "triangles": 1791,
+  "sheets": [
+   "ashlar",
+   "bond",
+   "leaf",
+   "reed",
+   "rubble",
+   "spar",
+   "tile"
+  ],
+  "middle": [
+   -0.3,
+   0.0,
+   378.0
+  ],
+  "radius": 1186.6
+ }
+}

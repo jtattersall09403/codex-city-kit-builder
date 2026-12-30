@@ -1,0 +1,227 @@
+[
+ {
+  "slot": "MothBarracks.0.door",
+  "id": "thornmoth-room-cf2697aa6c71d0",
+  "room": "MothBarracks",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   -3.85,
+   -3.271,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "arrival": [
+   -3.85,
+   -1.941,
+   0.0,
+   -0.0
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothBarracks.1.door",
+  "id": "thornmoth-room-312fa2b40b034d",
+  "room": "MothBarracks",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   3.85,
+   -3.271,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "arrival": [
+   3.85,
+   -1.941,
+   0.0,
+   -0.0
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothCaptain.0.door",
+  "id": "thornmoth-room-fcf2b26bcb3b06",
+  "room": "MothCaptain",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   -3.1,
+   -3.271,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "arrival": [
+   -3.1,
+   -1.941,
+   0.0,
+   -0.0
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothCaptain.1.door",
+  "id": "thornmoth-room-5469bb0a020581",
+  "room": "MothCaptain",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   3.1,
+   -3.271,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "arrival": [
+   3.1,
+   -1.941,
+   0.0,
+   -0.0
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothCaptain.gate.door",
+  "id": "thornmoth-room-23ce14dec84365",
+  "room": "MothCaptain",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   7.95,
+   -3.73,
+   4.95
+  ],
+  "yaw": 3.14159,
+  "arrival": [
+   7.95,
+   -2.4,
+   4.95,
+   -0.0
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothArms.0.door",
+  "id": "thornmoth-room-5ce5bf4326417a",
+  "room": "MothArms",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   -3.1,
+   3.271,
+   0.0
+  ],
+  "yaw": -0.0,
+  "arrival": [
+   -3.1,
+   1.941,
+   0.0,
+   3.14159
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothArms.1.door",
+  "id": "thornmoth-room-e89319e28ad68c",
+  "room": "MothArms",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   3.1,
+   3.271,
+   0.0
+  ],
+  "yaw": -0.0,
+  "arrival": [
+   3.1,
+   1.941,
+   0.0,
+   3.14159
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothBond.0.door",
+  "id": "thornmoth-room-50191a3ec9cb14",
+  "room": "MothBond",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   -3.85,
+   3.271,
+   0.0
+  ],
+  "yaw": -0.0,
+  "arrival": [
+   -3.85,
+   1.941,
+   0.0,
+   3.14159
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothBond.1.door",
+  "id": "thornmoth-room-7842453fc13535",
+  "room": "MothBond",
+  "kind": "entry",
+  "key": "ARGFtmRoomLeaf",
+  "position": [
+   3.85,
+   3.271,
+   0.0
+  ],
+  "yaw": -0.0,
+  "arrival": [
+   3.85,
+   1.941,
+   0.0,
+   3.14159
+  ],
+  "out": "draft/interactions.json, the same slot"
+ },
+ {
+  "slot": "MothBond.gate-0",
+  "id": "thornmoth-room-2cecc72156a0d4",
+  "room": "MothBond",
+  "kind": "swing",
+  "key": "ARGFtmRoomCellGate",
+  "position": [
+   5.27,
+   -0.12,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "stands": "shut",
+  "why": "a cell or the cage: opened with the gaoler's key"
+ },
+ {
+  "slot": "MothBond.gate-1",
+  "id": "thornmoth-room-e100ea6f1b0497",
+  "room": "MothBond",
+  "kind": "swing",
+  "key": "ARGFtmRoomCellGate",
+  "position": [
+   1.78,
+   -0.12,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "stands": "shut",
+  "why": "a cell or the cage: opened with the gaoler's key"
+ },
+ {
+  "slot": "MothBond.gate-2",
+  "id": "thornmoth-room-fb839142e1f2a0",
+  "room": "MothBond",
+  "kind": "swing",
+  "key": "ARGFtmRoomCellGate",
+  "position": [
+   -1.32,
+   -1.02,
+   0.0
+  ],
+  "yaw": 3.14159,
+  "stands": "shut",
+  "why": "a cell or the cage: opened with the gaoler's key"
+ }
+]

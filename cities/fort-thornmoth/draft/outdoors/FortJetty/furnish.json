@@ -1,0 +1,114 @@
+{
+ "room": "FortJetty",
+ "about": "The watch keeps one boat afloat and one on its cradle. Rope, nets and oil are where hands find them in the dark.",
+ "table": "7f5db1dcb1d9",
+ "things": [
+  {
+   "id": "fish-basket-1",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "fills": "fish-basket-1-spot"
+   },
+   "user": "the watch",
+   "why": "the night's catch",
+   "pose": [
+    3.04,
+    -9.61,
+    -0.02,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "net-basket-1",
+   "piece": "net basket",
+   "role": "store",
+   "put": {
+    "fills": "net-basket-1-spot"
+   },
+   "user": "the watch",
+   "why": "lines and hooks",
+   "pose": [
+    -7.36,
+    -8.21,
+    -0.02,
+    0.0
+   ],
+   "form": "ccBGSSSE001-Fish.esm:000D6F"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "fills": "stool-1-spot"
+   },
+   "user": "the boat hand",
+   "why": "where the boat hand mends nets",
+   "pose": [
+    1.44,
+    -3.61,
+    -0.02,
+    5.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "store-barrel-1",
+   "piece": "store barrel",
+   "role": "container",
+   "put": {
+    "fills": "store-barrel-1-spot"
+   },
+   "user": "the watch",
+   "why": "water and hard bread for the boat",
+   "owner": "the watch",
+   "contents": "food",
+   "lock": 0,
+   "pose": [
+    3.04,
+    10.09,
+    -0.02,
+    0.0
+   ],
+   "form": "ware:OakBarrelStore"
+  },
+  {
+   "id": "fort-oar-rack-1",
+   "piece": "fort oar rack",
+   "role": "store",
+   "put": {
+    "fills": "fort-oar-rack-1-spot"
+   },
+   "user": "the boat hand",
+   "why": "oars and a boathook for the watch boat, off the wet boards",
+   "pose": [
+    -7.209,
+    3.69,
+    -0.02,
+    1.5708
+   ],
+   "form": "thornmoth:RoomFortOarRack"
+  },
+  {
+   "id": "craterope-1-goods",
+   "role": "goods",
+   "put": {
+    "on": "craterope-1"
+   },
+   "goods": "stores",
+   "owner": "the watch",
+   "amount": "few",
+   "why": "come off the boat with the rest"
+  }
+ ],
+ "left_free": [
+  {
+   "id": "open",
+   "at": "zone:A",
+   "why": "the watch runs to its boat"
+  }
+ ],
+ "narrow": []
+}

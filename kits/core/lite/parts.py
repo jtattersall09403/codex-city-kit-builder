@@ -23,9 +23,10 @@ def outline(shape, s, h, w, t, seg=4):
     return np.array([(l, h), (r, h)]+side+[(2*s-a, b) for a, b in side[-2::-1]])
 
 
-def opening(m, f, o, depth, reveal, back=None, rect=None, backmat='openings', col=.8, inner=.55):
-    """Reveal and back of an opening. rect is the back's atlas cell."""
-    n = len(o); O = f.at(o[:, 0], o[:, 1]); I = f.at(o[:, 0], o[:, 1], -depth); k = TILE.get(reveal, 1.); run = 0
+def opening(m, f, o, depth, reveal, back=None, rect=None, backmat='openings', col=.8, inner=.55, proud=0.):
+    """Reveal and back of an opening. rect is the back's atlas cell. proud: how far its surround (`band`, the same `out`) stands off
+    the wall, so that the reveal begins at the surround's own face and nobody sees in between the two."""
+    n = len(o); O = f.at(o[:, 0], o[:, 1], proud); I = f.at(o[:, 0], o[:, 1], -depth); k = TILE.get(reveal, 1.); run = 0
     for i in range(n):
         j = (i+1) % n; d = math.dist(o[i], o[j])
         if d < 1e-4: continue

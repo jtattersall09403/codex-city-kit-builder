@@ -1,0 +1,101 @@
+{
+ "rooms": 4,
+ "models": 126,
+ "triangles": 166189,
+ "doors": 12,
+ "sheets": [
+  "ashlar",
+  "bond",
+  "court",
+  "metal",
+  "openings",
+  "reed",
+  "rock",
+  "rubble",
+  "spar",
+  "wares"
+ ],
+ "sheets_not_outside": [],
+ "by_room": {
+  "MothBarracks": {
+   "triangles": 72811,
+   "draws": 142,
+   "placed": 60,
+   "models": 40,
+   "sheets": [
+    "ashlar",
+    "bond",
+    "court",
+    "metal",
+    "openings",
+    "reed",
+    "rock",
+    "rubble",
+    "spar",
+    "wares"
+   ],
+   "solids": 41,
+   "lamps": 5
+  },
+  "MothCaptain": {
+   "triangles": 76183,
+   "draws": 163,
+   "placed": 70,
+   "models": 50,
+   "sheets": [
+    "ashlar",
+    "bond",
+    "court",
+    "metal",
+    "openings",
+    "reed",
+    "rock",
+    "rubble",
+    "spar",
+    "wares"
+   ],
+   "solids": 63,
+   "lamps": 6
+  },
+  "MothArms": {
+   "triangles": 69211,
+   "draws": 121,
+   "placed": 51,
+   "models": 42,
+   "sheets": [
+    "ashlar",
+    "bond",
+    "court",
+    "metal",
+    "openings",
+    "reed",
+    "rock",
+    "rubble",
+    "spar",
+    "wares"
+   ],
+   "solids": 41,
+   "lamps": 5
+  },
+  "MothBond": {
+   "triangles": 75723,
+   "draws": 144,
+   "placed": 62,
+   "models": 47,
+   "sheets": [
+    "ashlar",
+    "bond",
+    "court",
+    "metal",
+    "openings",
+    "reed",
+    "rock",
+    "rubble",
+    "spar",
+    "wares"
+   ],
+   "solids": 45,
+   "lamps": 6
+  }
+ }
+}
