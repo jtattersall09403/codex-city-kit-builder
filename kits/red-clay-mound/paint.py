@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import stock
 from stock import BANDS, ROWS
-from sheets import cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, stains, wood
+from sheets import strand, cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, stains, wood
 P = plaster.Plaster
 # beneath='mud': the wall is earth all through. ribs: the strokes of the hand that smoothed it.
 CLAYS = {
@@ -197,7 +197,7 @@ def glazed(n=1024):
 COILS = P(base=(134, 82, 60), under=(104, 62, 54), washes=(((158, 102, 72), .30), ((100, 66, 64), .30)), beneath='mud', beneathcolour=(96, 50, 40), joint=(62, 38, 32), grain='clay_plaster', relief=.0024, trowel=.2, wave=.006, drift=.10, flaked=.02, fallen=0., mends=.03, cracks=.35, seed=78)          # a kiln's wall: orange over purple and grey, where nobody smoothed it
 S = masonry.Stone
 BLOCKS = S(base=(92, 84, 80), pale=(132, 122, 112), joint=(48, 44, 42), others=(((108, 92, 80), .22), ((76, 72, 74), .2)), grain='dark_rock', high=(.34, .58), long=(.55, 1.35), split=.12, chips=.7, tool='comb', tooled=.45, vary=.6, deep=.016, proud=.008, corner=.018, gap=.012, moss=.12, stain=.5, belly=.006, seed=77)
-MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcRug': lambda: rugs(), 'RcFret': lambda: fret(), 'RcBank': lambda: (*bank(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
+MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcRug': lambda: rugs(), 'RcFret': lambda: fret(), 'RcStraw': lambda: (*strand.wattle(strand.Strand(withy=(112, 84, 54))), None), 'RcChar': lambda: (*strand.char(), None, None), 'RcBank': lambda: (*bank(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
         'RcBrick': lambda: (*masonry.stone(S(base=(142, 84, 56), pale=(176, 116, 80), joint=(96, 64, 48), others=(((120, 68, 48), .3), ((164, 108, 74), .2)), grain='rock_05', high=(.10, .14), long=(.26, .40), gap=.018, deep=.014, proud=.010, corner=.026, crooked=.009, chips=.9, flush=.35, pits=.5, seed=76), 1024), None, None),
         'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.080, .042, .030), (.30, .155, .098), (.50, .30, .20)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
         'RcDunmer': lambda: (*masonry.stone(BLOCKS), None, None),

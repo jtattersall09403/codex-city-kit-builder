@@ -5,7 +5,7 @@ import numpy as np
 
 import clay
 from clay import Round
-from stock import BAND, CLOTH_, DARK, DYES, FIBRE, GOODS_, MUD, RED, SHELF, SLIP, TROD, WOOD, moved, spin, WOOD_, OCHRE
+from stock import BAND, CLOTH_, DARK, DYES, FIBRE, GOODS_, MUD, RED, SHELF, SLIP, STRAW, TROD, WOOD, moved, spin, WOOD_, OCHRE
 import living
 import takes
 from lite import cover, craft, wares, works
@@ -186,10 +186,9 @@ def hurdle(l=2.4, h=1.15, seed=0):
     """A wattle hurdle: stakes in the ground and withies woven in and out of them, some ends sprung."""
     m, g = Mesh(), np.random.default_rng(seed); n = max(3, round(l/.34)); X = np.linspace(-l/2, l/2, n+1)
     for i, x in enumerate(X): works.pole(m, (x, 0, -.4), (x+g.normal()*.03, g.normal()*.03, h+g.uniform(.05, .28)), .026, WOOD, sides=6, seed=seed+i)
-    for r in range(int(h/.075)):
-        z = .06+.075*r; P = [(X[0]-g.uniform(.02, .16), 0, z)]
-        for i, x in enumerate(X): P.append((x, .036*(1 if (i+r) % 2 else -1), z+g.normal()*.010))
-        P.append((X[-1]+g.uniform(.02, .16), g.normal()*.04, z+g.normal()*.03)); craft.rope(m, P, g.uniform(.013, .019), FIBRE, 'bark', sides=5, col=np.array([1.5, 1.15, .82])*g.uniform(.7, 1.1), tail=False)
+    cover.withy(m, (X[0]-.04, 0), (X[-1]+.04, 0), .02, h, STRAW, 1., seed, close=True)
+    for r in range(14):          # ends that sprang, and the last course left loose
+        x = g.uniform(-l/2, l/2-.5) if r > 4 else X[-1]*(1 if r % 2 else -1); z = h+g.uniform(-.02, .05) if r > 4 else g.uniform(.1, h); s_ = 1 if x > 0 and r < 5 else -1 if r < 5 else 1; craft.rope(m, [(x, .02, z), (x+s_*.12, -.03, z+g.normal()*.02), (x+s_*g.uniform(.2, .5), .04*g.normal(), z+g.uniform(-.03, .08))], g.uniform(.007, .011), FIBRE, 'bark', sides=5, col=np.array([1.5, 1.15, .82])*g.uniform(.6, 1.), tail=False)
     m.solid((0, 0, h/2), (l, .12, h)); return m
 
 

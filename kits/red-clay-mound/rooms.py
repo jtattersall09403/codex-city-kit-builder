@@ -16,7 +16,7 @@ from shapely.geometry import LineString, Polygon
 import clay
 import earth
 from clay import Along, Round
-from stock import BAND, BANDS, BRICK, CARVED, COIL, COAT, DARK, FIBRE, KIND, METAL, MUD, RED, SLIP, TROD, WOOD, weather
+from stock import BAND, BANDS, BRICK, CARVED, COIL, COAT, DARK, FIBRE, KIND, METAL, MUD, RED, SLIP, STRAW, TROD, WOOD, weather
 from lite import collide, cover, craft, shade, works
 from lite.mesh import Mesh
 
@@ -133,12 +133,12 @@ def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, bo
     return p
 
 
-def bed(s, a, c=(0, 0), z=0., w=2.35, h=1.5, deep=.92, high=.0, id='bed', small=True, trim=SLIP):
-    """A sleeping place hollowed out of the wall: a bed-place for a mat, a low kerb's height over the floor, a low arch over it, a niche by the head."""
+def bed(s, a, c=(0, 0), z=0., w=2.35, h=1.5, deep=.92, high=.0, id='bed', small=True, trim=SLIP, lamp=False):
+    """A sleeping place hollowed out of the wall: a bed-place for a mat, a low kerb's height over the floor, a low arch over it, a niche by the head. lamp: one burns in that niche."""
     a = a*DEG; p = wall_at(s, a, z+high+.3, c); p = np.r_[p[:2], z]; o = _out(a); v = np.array([-o[1], o[0], 0]); yaw = a-math.pi/2; q = lambda P: _arch(P, p, yaw, w, high, h); s.b.dig(clay.Shape(lambda P: np.maximum(q(P), np.abs((P-(p+o*(deep/2-.35)).astype('f4')) @ o.astype('f4'))-(deep+.7)/2), p-[w, w, 0], p+[w, w, high+h], True), k=.10)
     ledge = high > .02 and clay.block(p+o*(deep/2-.09)+[0, 0, high/2-.2], (w+.3, deep+.35, high+.4), yaw, .06); (s.b.flat(ledge, cut=True, k=.03) if ledge else level(s, clay.block(p+o*(deep/2)-[0, 0, .5], (w+.3, deep+.6, 1.), yaw, .01), z)); s.levels |= {z+high}; s.m.solid((*(p+o*(deep/2-.09))[:2], z+high/2-(.01 if high < .02 else 0)), (w+.1, deep+.35, max(high, .02)), yaw)
     if trim: e = clay.Shape(lambda P: np.maximum(_arch(P, p, yaw, w+.26, high-.2, h+.33), np.abs((P-p.astype('f4')) @ o.astype('f4'))-.30), p-[w, w, .1], p+[w, w, high+h+.3]); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (C[:, 2] > z+high+.03) & (n[:, 2] < .6), trim, 1., e)
-    if small: t = p+v*(w*.24)+o*(deep+.02)+[0, 0, high+.62]; s.b.dig(clay.door(t, yaw, .42, .42, .5), k=.05); s.b.flat(clay.block(t+o*.05-[0, 0, .1], (.5, .4, .2), yaw, .005), cut=True, k=0.); s.levels |= {round(z+high+.62, 3)}
+    if small: t = p+v*(w*.24)+o*(deep+.02)+[0, 0, high+.62]; s.b.dig(clay.door(t, yaw, .42, .42, .5), k=.05); s.b.flat(clay.block(t+o*.05-[0, 0, .1], (.5, .4, .2), yaw, .005), cut=True, k=0.); s.levels |= {round(z+high+.62, 3)}; lamp and s.fire('candle', t+o*.04+[0, 0, .01], id=f'{id}-lamp', light_at=[round(float(q), 3) for q in t-o*.30+[0, 0, .16]])
     s.hold(id, 'berth', p+o*(deep/2-.16), a+math.pi/2, (2.12, .98, 1.1), z+high); return p
 
 
@@ -182,9 +182,9 @@ def tall_window(s, a, z=.85, w=.86, h=1.15, c=(0, 0), day=(.86, .82, .72), stren
 def thatch_inside(s, c, r, z, high, hole=.36, seed=0, rafters=14):
     """The underside of a round reed roof in place of a dome: rafters to a ring at the top, ring poles roped to them, reed over all, black with smoke near the hole. r: the wall's head."""
     top = z+high; f = lambda a, t, d=0.: np.array([c[0]+(r*(1-t)+hole*t)*math.cos(a), c[1]+(r*(1-t)+hole*t)*math.sin(a), z+high*max(t, 0.)**.92+high*min(t, 0.)-d]); s.b.dig(clay.Shape(lambda P: np.maximum(np.hypot(P[:, 0]-c[0], P[:, 1]-c[1])-(r+.35-(r-hole)*np.clip((P[:, 2]-z)/high, 0, 1)), np.maximum(z-.25-P[:, 2], P[:, 2]-top-.6)), (c[0]-r-.4, c[1]-r-.4, z-.25), (c[0]+r+.4, c[1]+r+.4, top+.6)), k=.03); s.hidden.append(lambda C: C[:, 2] > z+.10)
-    g = np.random.default_rng(seed); t_ = Mesh(); cover.thatch(t_, lambda u, t: f(math.tau*u, 1.06*t-.03, -.02), FIBRE, course=.60, sheaf=.60, thick=.07, seed=seed, col=.95, under='thatch', out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.))
+    g = np.random.default_rng(seed); t_ = Mesh(); cuts = [0., .20, .42, .63, .82, 1.]; cover.thatch(t_, lambda u, t: f(math.tau*u, 1.06*t-.03, -.02), FIBRE, seed=seed, under=lambda m, q, n: cover.soffit(m, q, n, STRAW, cuts, seed=seed, step=.17, sheaf=.42, loose=.9), out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.))
     for k, rows in t_.parts.items():          # only what is seen from below
-        for P, U, C, N in rows: n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); C_ = P.mean(1); i = n[:, 2] < 0; i.any() and s.m._put(k, P[i], U[i], C[i]*np.clip(1.15-.55*(C_[i, 2]-z)/high, .4, 1.15)[:, None, None], N[i])
+        for P, U, C, N in rows: C_ = P.mean(1); i = np.ones(len(P), bool); i.any() and s.m._put(k, P[i], U[i], C[i]*np.clip(1.15-.55*(C_[i, 2]-z)/high, .4, 1.15)[:, None, None], N[i])
     A_ = np.linspace(0, math.tau, 19); K_ = np.linspace(-.04, 1.04, 5); G_ = np.array([[f(a, t, -.075) for a in A_] for t in K_]); s.m.grid(TROD, G_, G_[..., :2]/4, np.array([.34, .28, .20]), True, flip=np.cross(G_[0, 1]-G_[0, 0], G_[1, 0]-G_[0, 0])[2] > 0)          # old, sooted reed behind it: no gap between two sheaves shows the dark
     B = [math.tau*(i+g.uniform(-.10, .10))/rafters for i in range(rafters)]
     for i, a in enumerate(B): works.pole(s.m, f(a, -.03, .12), f(a, .99, .10), .058, WOOD, sides=6, seed=seed+i, taper=.7, col=.62)

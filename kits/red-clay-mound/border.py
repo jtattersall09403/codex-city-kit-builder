@@ -5,7 +5,7 @@ import numpy as np
 
 import clay
 import rooms
-from stock import CARVED, DARK, DUNMER, FIBRE, METAL, SLIP, TROD, WHITE, WOOD
+from stock import CHAR, CARVED, DARK, DUNMER, FIBRE, METAL, SLIP, TROD, WHITE, WOOD
 from lite import cover, craft, works
 from lite.mesh import Mesh
 
@@ -134,7 +134,7 @@ def hood_hearth(s, at, high, w=2.5, deep=.95):
     for sg in (-1, 1):
         L = [np.array([x+sg*(.46+(w/2-.42)*q-.03), y-(.36+(deep-.36)*q)-.02, 1.5+(high-1.5)*h_]) for q, h_ in zip(K, np.linspace(.01, .97, 12))]; [craft.member(s.m, p0, p1, .10, .09, stone_, 'beam0', col=.8, seed=i_, arris=.02) for i_, (p0, p1) in enumerate(zip(L, L[1:]))]; b.put(clay.block((x+sg*(w/2-.02), y-deep-.10, 1.20), (.26, .26, .26), 0, .03), clay.block((x+sg*(w/2-.02), y-deep-.14, 1.32), (.34, .36, .12), 0, .03), k=0.)
     s.m.lathe(DUNMER, (x, y-.80, 2.02), [(.001, .0)], 3, 1.) if False else None; b.band(clay.Along([(x-w/2-.2, y-deep+.1), (x+w/2+.2, y-deep+.1)], .50), 1.62, .30, (.8455, 1.0), CARVED, 1.1); b.band(clay.Along([(x-w/2, y-deep*.62), (x+w/2, y-deep*.62)], .50), 2.42, .30, (.8455, 1.0), CARVED, .9, where=lambda C, n: np.abs(C[:, 0]-x) < .47)
-    import living; s.fit.add(living.embers(.44, 11, 40), (x, y-deep/2+.02, .17)); [craft.rope(s.fit, [(x+sg*.46, y-deep/2-.16, .17), (x+sg*.46, y-deep/2-.16, .42), (x+sg*.46, y-deep/2-.13, .27), (x+sg*.46, y-deep/2+.26, .27)], .018, METAL, 'bar', sides=7, col=.6, tail=False) for sg in (-1, 1)]; [works.pole(s.fit, (x-.50+.04*i, y-deep/2+dy, z_), (x+.46-.05*i, y-deep/2+dy+.03, z_+.02), r_, WOOD, sides=9, seed=i+40, col=np.array([.15, .13, .12])*(1+i % 2)) for i, (dy, z_, r_) in enumerate(((-.10, .33, .062), (.06, .33, .055), (.17, .32, .05), (-.02, .43, .052)))]
+    import living; s.fit.add(living.embers(.44, 11, 40), (x, y-deep/2+.02, .17)); [craft.rope(s.fit, [(x+sg*.46, y-deep/2-.16, .17), (x+sg*.46, y-deep/2-.16, .42), (x+sg*.46, y-deep/2-.13, .27), (x+sg*.46, y-deep/2+.26, .27)], .018, METAL, 'bar', sides=7, col=.6, tail=False) for sg in (-1, 1)]; [works.pole(s.fit, (x-.50+.04*i, y-deep/2+dy, z_), (x+.46-.05*i, y-deep/2+dy+.03, z_+.02), r_, CHAR, sides=9, seed=i+40, col=.7+.3*(i % 2)) for i, (dy, z_, r_) in enumerate(((-.10, .33, .062), (.06, .33, .055), (.17, .32, .05), (-.02, .43, .052)))]
 
 
 def shrine(s, at, a, z=.98, w=.86, h=1.15):
