@@ -9,3 +9,4 @@ __pycache__/
 shell.npy
 cities/gideon/interior/rooms/*/shell.npz
 cities/*/draft/Data/
+cities/*/draft/.build/

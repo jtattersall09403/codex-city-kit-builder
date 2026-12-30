@@ -67,6 +67,10 @@ class Files(unittest.TestCase):
         for f in (water.leak(2.4), water.leak(3.9), water.fall(2.5, .5, 1.)):
             for q in water.lattices(f.rows[0]): self.assertGreater(q['P'][0][:, 1].min(), -.05); self.assertLess(q['P'][-1][:, 1].mean(), q['P'][0][:, 1].mean())
 
+    def test_a_trickle_is_still_seen_where_it_lands(self):
+        for d in (1.8, 2.7, 4.):
+            f = water.leak(d); q = water.lattices(f.rows[0])[0]; Z = q['P'][:, 6, 2]; self.assertGreater(float(np.interp(d, -Z, q['A'].max(1))), .1, d)
+
     def test_a_drip_and_its_ring_are_one(self):
         D = water.drawn(water.drip(2., True, .5).put((4, 5, 3), 0.))['drops']; e = [d for d in D if d.get('pulse')]; self.assertEqual(len(e), 1); self.assertEqual(e[0]['drip']['at'], [d for d in D if d['kind'] == 'drip'][0]['at'])
 
