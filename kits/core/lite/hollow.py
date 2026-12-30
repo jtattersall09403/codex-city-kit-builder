@@ -316,10 +316,10 @@ class Skin:
                 c = np.clip(C, 0, 1)[T[f]]
                 if rim and k in rim: edge = np.zeros(len(V), bool); edge[T[mat != k].ravel()] = True; c = c*np.where(edge[T[f]], rim[k], 1.)[..., None]
                 M.tris(k, Q, uv, c, N[f])
-            if solid: self.solid(M, here)
+            if solid: self.solid(M, here, skin=.16 if cell else .06)          # a room is furnished: nothing of its floor may stand in a chair
         return out
 
-    def solid(self, M, here, wall=1.8, high=4.5):
+    def solid(self, M, here, wall=1.8, high=4.5, skin=.16):
         """What a body meets: floors as they are drawn, walls as leaned blocks behind their faces, up to `high` over a floor."""
         from . import collide
         from scipy.sparse import coo_matrix
@@ -327,8 +327,15 @@ class Skin:
         P = self.V[self.T]; n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); u = unit(n); m = P.mean(1); up = self.up[self.T].mean(1); walk = here & (u[:, 2] > .55) & (up < 3.); ij = np.floor(m/6.).astype(int)
         for k in np.unique(ij[walk], axis=0):
             i = np.flatnonzero(walk & (ij == k).all(1)); t = self.T[i]                       # a floor that runs over another, a tunnel's roof over its floor, has solids of its own: `follow` sees one height a place
-            own = connected_components(coo_matrix((np.ones(2*len(t)), (np.r_[t[:, 0], t[:, 0]], np.r_[t[:, 1], t[:, 2]])), (len(self.V),)*2), directed=False)[1][t[:, 0]]; parts = [i[own == c] for c in np.unique(own)]; area = [np.linalg.norm(n[p], axis=1).sum()/2 for p in parts]; big = [p for p, a in zip(parts, area) if a > .1]
-            for p in big: M.hulls += collide.follow(P[p], pitch=.3, skin=.16, least=.9, most=26)
+            own = connected_components(coo_matrix((np.ones(2*len(t)), (np.r_[t[:, 0], t[:, 0]], np.r_[t[:, 1], t[:, 2]])), (len(self.V),)*2), directed=False)[1][t[:, 0]]; at = np.floor(m[i, :2]/.45).astype(int); layers = []
+            for c in np.argsort(-np.bincount(own)):                      # floors side by side stay one; only what lies over another goes to a layer of its own
+                p = own == c
+                if not p.any(): break
+                q = set(map(tuple, at[p])); L = next((L for L in layers if len(q & L[0]) <= .2*len(q)), None)
+                if L is None: layers.append([q, i[p]])
+                else: L[0] |= q; L[1] = np.r_[L[1], i[p]]
+            for _, p in layers:
+                if np.linalg.norm(n[p], axis=1).sum()/2 > .3: M.hulls += [q-(0, 0, 0 if skin > .1 else .03) for q in collide.follow(P[p], pitch=.3, skin=skin, least=.9 if skin > .1 else .6, most=26 if skin > .1 else 48)]
         side = here & ~(u[:, 2] > .55) & (u[:, 2] > -.75) & (up < high) & (up > -.5); ij = np.c_[np.floor(m/wall).astype(int), np.round(np.arctan2(u[:, 1], u[:, 0])/(math.pi/3)).astype(int) % 6]
         for k in np.unique(ij[side], axis=0):
             f = side & (ij == k).all(1); q = P[f].reshape(-1, 3); b = q-unit(n[f].sum(0)*(1, 1, .3))*.5

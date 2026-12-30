@@ -467,14 +467,6 @@ def pane():
     return (g*.8).astype("f4"), (.002*n1).astype("f4"), np.full((N, N), .5, "f4"), 1., None, g.astype("f4")
 
 
-def fall():
-    """Falling water: long strands that run the sheet's height, parted by clear gaps; white where they are thick, grey-green at their edges."""
-    s1, s2, s3 = noise(381, 4, 60, 1.35, 16.), noise(382, 2, 14, 1.4, 7.), noise(383, 30, 240, .8, 8.)
-    k = s1+.55*s2
-    c = mix(_srgb(120, 150, 156), _srgb(244, 249, 250), ease(k+.30*s3, -.9, .7))
-    return c.astype("f4"), (.004*k+.001*s3).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k+.22*s3, -.95, -.55).astype("f4"), (c*.03).astype("f4")
-
-
 def bark():
     """Root bark, its cracks along V: brown, grey where it is dry, green where it is not."""
     L, H = scan("bark_willow")
@@ -575,7 +567,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, dead)))
+                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, crack, thin, ear, paintwood, straw, fired, net, chart, crust, egg, dead)))
 
 
 def mark(name):

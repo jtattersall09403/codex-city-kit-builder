@@ -1,49 +1,5 @@
 [
  {
-  "id": "FallStacks/spray-1",
-  "kind": "smoke",
-  "at": [
-   22316.0,
-   -238.0,
-   7.0
-  ],
-  "light": false,
-  "why": "spray: the game's own mist stands here"
- },
- {
-  "id": "FallStacks/spray-2",
-  "kind": "smoke",
-  "at": [
-   22491.0,
-   -259.0,
-   7.0
-  ],
-  "light": false,
-  "why": "spray: the game's own mist stands here"
- },
- {
-  "id": "FallStacks/spray-3",
-  "kind": "smoke",
-  "at": [
-   22400.0,
-   -322.0,
-   7.0
-  ],
-  "light": false,
-  "why": "spray: the game's own mist stands here"
- },
- {
-  "id": "FallStacks/spray-4",
-  "kind": "smoke",
-  "at": [
-   22400.0,
-   -182.0,
-   385.0
-  ],
-  "light": false,
-  "why": "spray: the game's own mist stands here"
- },
- {
   "id": "FallStacks/lamp-1",
   "kind": "lantern",
   "at": [

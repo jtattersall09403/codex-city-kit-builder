@@ -1,0 +1,700 @@
+[
+ {
+  "scene": "great-wheel",
+  "room": null,
+  "id": "rain-1",
+  "kind": "pool",
+  "top": [
+   -3.4,
+   -12.2,
+   -0.03
+  ],
+  "foot": [
+   -3.4,
+   -12.2,
+   -0.03
+  ],
+  "wide": 3.61,
+  "deep": 0.2,
+  "colour": "rain standing on baked clay, black",
+  "outline": [
+   [
+    -0.55,
+    -12.2
+   ],
+   [
+    -0.77,
+    -11.51
+   ],
+   [
+    -1.38,
+    -10.92
+   ],
+   [
+    -2.31,
+    -10.53
+   ],
+   [
+    -3.4,
+    -10.39
+   ],
+   [
+    -4.49,
+    -10.53
+   ],
+   [
+    -5.42,
+    -10.92
+   ],
+   [
+    -6.03,
+    -11.51
+   ],
+   [
+    -6.25,
+    -12.2
+   ],
+   [
+    -6.03,
+    -12.89
+   ],
+   [
+    -5.42,
+    -13.48
+   ],
+   [
+    -4.49,
+    -13.87
+   ],
+   [
+    -3.4,
+    -14.0
+   ],
+   [
+    -2.31,
+    -13.87
+   ],
+   [
+    -1.38,
+    -13.48
+   ],
+   [
+    -0.77,
+    -12.89
+   ]
+  ],
+  "why": "rain standing on baked clay, black"
+ },
+ {
+  "scene": "great-wheel",
+  "room": null,
+  "id": "rain-2",
+  "kind": "pool",
+  "top": [
+   6.4,
+   -20.4,
+   0.16
+  ],
+  "foot": [
+   6.4,
+   -20.4,
+   0.16
+  ],
+  "wide": 3.23,
+  "deep": 0.2,
+  "colour": "rain standing on baked clay, black",
+  "outline": [
+   [
+    8.95,
+    -20.4
+   ],
+   [
+    8.76,
+    -19.78
+   ],
+   [
+    8.2,
+    -19.26
+   ],
+   [
+    7.38,
+    -18.91
+   ],
+   [
+    6.4,
+    -18.79
+   ],
+   [
+    5.42,
+    -18.91
+   ],
+   [
+    4.6,
+    -19.26
+   ],
+   [
+    4.04,
+    -19.78
+   ],
+   [
+    3.85,
+    -20.4
+   ],
+   [
+    4.04,
+    -21.02
+   ],
+   [
+    4.6,
+    -21.54
+   ],
+   [
+    5.42,
+    -21.89
+   ],
+   [
+    6.4,
+    -22.01
+   ],
+   [
+    7.38,
+    -21.89
+   ],
+   [
+    8.2,
+    -21.54
+   ],
+   [
+    8.76,
+    -21.02
+   ]
+  ],
+  "why": "rain standing on baked clay, black"
+ },
+ {
+  "scene": "great-wheel",
+  "room": null,
+  "id": "rain-3",
+  "kind": "pool",
+  "top": [
+   -9.2,
+   -17.4,
+   -0.17
+  ],
+  "foot": [
+   -9.2,
+   -17.4,
+   -0.17
+  ],
+  "wide": 2.85,
+  "deep": 0.2,
+  "colour": "rain standing on baked clay, black",
+  "outline": [
+   [
+    -6.95,
+    -17.4
+   ],
+   [
+    -7.12,
+    -16.85
+   ],
+   [
+    -7.61,
+    -16.39
+   ],
+   [
+    -8.34,
+    -16.08
+   ],
+   [
+    -9.2,
+    -15.97
+   ],
+   [
+    -10.06,
+    -16.08
+   ],
+   [
+    -10.79,
+    -16.39
+   ],
+   [
+    -11.28,
+    -16.85
+   ],
+   [
+    -11.45,
+    -17.4
+   ],
+   [
+    -11.28,
+    -17.95
+   ],
+   [
+    -10.79,
+    -18.41
+   ],
+   [
+    -10.06,
+    -18.72
+   ],
+   [
+    -9.2,
+    -18.82
+   ],
+   [
+    -8.34,
+    -18.72
+   ],
+   [
+    -7.61,
+    -18.41
+   ],
+   [
+    -7.12,
+    -17.95
+   ]
+  ],
+  "why": "rain standing on baked clay, black"
+ },
+ {
+  "scene": "stacks-by-the-fall",
+  "room": null,
+  "id": "sea",
+  "kind": "pool",
+  "top": [
+   0.0,
+   -34.25,
+   0.0
+  ],
+  "foot": [
+   0.0,
+   -34.25,
+   0.0
+  ],
+  "wide": 129.0,
+  "deep": 6.0,
+  "colour": "the sea, grey-green, a swell on it",
+  "outline": [
+   [
+    -110.0,
+    -130.0
+   ],
+   [
+    110.0,
+    -130.0
+   ],
+   [
+    110.0,
+    -3.0
+   ],
+   [
+    26.0,
+    -3.0
+   ],
+   [
+    22.0,
+    -1.0
+   ],
+   [
+    -22.0,
+    -1.0
+   ],
+   [
+    -26.0,
+    -3.0
+   ],
+   [
+    -110.0,
+    -3.0
+   ]
+  ],
+  "why": "the sea, grey-green, a swell on it"
+ },
+ {
+  "scene": "stacks-by-the-fall",
+  "room": null,
+  "id": "stream",
+  "kind": "channel",
+  "top": [
+   0.0,
+   7.3,
+   17.15
+  ],
+  "foot": [
+   0.0,
+   7.3,
+   17.15
+  ],
+  "wide": 3.0,
+  "deep": 1.0,
+  "colour": "the stream over the cliff",
+  "outline": [
+   [
+    -1.5,
+    1.2
+   ],
+   [
+    1.5,
+    1.2
+   ],
+   [
+    1.5,
+    13.4
+   ],
+   [
+    -1.5,
+    13.4
+   ]
+  ],
+  "why": "the stream over the cliff"
+ },
+ {
+  "scene": "stacks-by-the-fall",
+  "room": null,
+  "id": "fall",
+  "kind": "fall",
+  "top": [
+   0.0,
+   0.6,
+   17.1
+  ],
+  "foot": [
+   0.0,
+   -2.8,
+   0.0
+  ],
+  "wide": 3.0,
+  "deep": 0.35,
+  "colour": "clear, white where it breaks",
+  "why": "the fall: the game's own falling water, its foot in the pool, spray round it"
+ },
+ {
+  "scene": "stacks-by-the-fall",
+  "room": "EarCave",
+  "id": "pool",
+  "kind": "pool",
+  "top": [
+   9.1,
+   4.15,
+   0.45
+  ],
+  "foot": [
+   9.1,
+   4.15,
+   0.45
+  ],
+  "wide": 11.4,
+  "deep": 4.0,
+  "colour": "salt water, clear: a short dive through to the chart cave",
+  "outline": [
+   [
+    1.0,
+    1.6
+   ],
+   [
+    17.2,
+    -2.6
+   ],
+   [
+    17.2,
+    8.8
+   ],
+   [
+    1.0,
+    8.8
+   ]
+  ],
+  "why": "salt water, clear: a short dive through to the chart cave"
+ },
+ {
+  "scene": "rock-of-wings",
+  "room": "NestShaft",
+  "id": "pool",
+  "kind": "pool",
+  "top": [
+   0.6,
+   0.8,
+   -0.25
+  ],
+  "foot": [
+   0.6,
+   0.8,
+   -0.25
+  ],
+  "wide": 9.2,
+  "deep": 2.6,
+  "colour": "rain and an old spring, green, over a man's head in the middle",
+  "outline": [
+   [
+    -4.4,
+    -3.8
+   ],
+   [
+    5.6,
+    -3.8
+   ],
+   [
+    5.6,
+    5.4
+   ],
+   [
+    -4.4,
+    5.4
+   ]
+  ],
+  "why": "rain and an old spring, green, over a man's head in the middle"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": null,
+  "id": "river",
+  "kind": "channel",
+  "top": [
+   0.0,
+   -22.0,
+   -5.2
+  ],
+  "foot": [
+   0.0,
+   -22.0,
+   -5.2
+  ],
+  "wide": 16.0,
+  "deep": 2.4,
+  "colour": "the brown river, slow, over a man's head in the middle",
+  "outline": [
+   [
+    -30.0,
+    -30.0
+   ],
+   [
+    30.0,
+    -30.0
+   ],
+   [
+    30.0,
+    -14.0
+   ],
+   [
+    -30.0,
+    -14.0
+   ]
+  ],
+  "why": "the brown river, slow, over a man's head in the middle"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "UnderJungle",
+  "id": "river",
+  "kind": "channel",
+  "top": [
+   1.5,
+   -0.7,
+   -0.45
+  ],
+  "foot": [
+   1.5,
+   -0.7,
+   -0.45
+  ],
+  "wide": 45.4,
+  "deep": 1.8,
+  "colour": "a slow river, brown and clear, knee deep at its banks and over a man's head in the middle",
+  "outline": [
+   [
+    -26.0,
+    -23.4
+   ],
+   [
+    29.0,
+    -23.4
+   ],
+   [
+    29.0,
+    22.0
+   ],
+   [
+    -26.0,
+    22.0
+   ]
+  ],
+  "why": "a slow river, brown and clear, knee deep at its banks and over a man's head in the middle"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "UnderJungle",
+  "id": "fall",
+  "kind": "fall",
+  "top": [
+   20.4,
+   6.6,
+   5.0
+  ],
+  "foot": [
+   18.4,
+   6.0,
+   -0.45
+  ],
+  "wide": 2.6,
+  "deep": 0.3,
+  "colour": "clear, white where it breaks",
+  "why": "the river comes in over a lip of rock"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "LimeGallery",
+  "id": "lime-pool",
+  "kind": "pool",
+  "top": [
+   10.0,
+   -32.5,
+   2.46
+  ],
+  "foot": [
+   10.0,
+   -32.5,
+   2.46
+  ],
+  "wide": 13.0,
+  "deep": 1.0,
+  "colour": "still water, milk white with lime",
+  "outline": [
+   [
+    2.4,
+    -39.0
+   ],
+   [
+    17.6,
+    -39.0
+   ],
+   [
+    17.6,
+    -26.0
+   ],
+   [
+    2.4,
+    -26.0
+   ]
+  ],
+  "why": "still water, milk white with lime"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "LimeGallery",
+  "id": "step-1",
+  "kind": "trickle",
+  "top": [
+   13.6,
+   -29.6,
+   2.92
+  ],
+  "foot": [
+   13.1,
+   -30.1,
+   2.7
+  ],
+  "wide": 0.5,
+  "deep": 0.02,
+  "colour": "clear, white where it breaks",
+  "why": "a thread of lime water over the lip of a step"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "LimeGallery",
+  "id": "step-2",
+  "kind": "trickle",
+  "top": [
+   6.4,
+   -36.2,
+   2.92
+  ],
+  "foot": [
+   6.9,
+   -35.7,
+   2.7
+  ],
+  "wide": 0.6,
+  "deep": 0.02,
+  "colour": "clear, white where it breaks",
+  "why": "a thread of lime water over the lip of a step"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "LimeGallery",
+  "id": "step-3",
+  "kind": "trickle",
+  "top": [
+   12.4,
+   -30.9,
+   2.7
+  ],
+  "foot": [
+   12.0,
+   -31.3,
+   2.47
+  ],
+  "wide": 0.7,
+  "deep": 0.02,
+  "colour": "clear, white where it breaks",
+  "why": "a thread of lime water over the lip of a step"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "LimeGallery",
+  "id": "drip",
+  "kind": "drip",
+  "top": [
+   10.0,
+   -31.0,
+   8.0
+  ],
+  "foot": [
+   10.0,
+   -31.0,
+   2.46
+  ],
+  "wide": 0.1,
+  "deep": 0.0,
+  "colour": "clear, white where it breaks",
+  "why": "drops from the roof into the milk-white pool"
+ },
+ {
+  "scene": "wood-under-the-ground",
+  "room": "StormPool",
+  "id": "pool",
+  "kind": "pool",
+  "top": [
+   0.5,
+   5.0,
+   -0.36
+  ],
+  "foot": [
+   0.5,
+   5.0,
+   -0.36
+  ],
+  "wide": 43.0,
+  "deep": 3.6,
+  "colour": "still water over the eggs, clear, with a deep at the east side",
+  "outline": [
+   [
+    -21.0,
+    -17.0
+   ],
+   [
+    22.0,
+    -17.0
+   ],
+   [
+    22.0,
+    27.0
+   ],
+   [
+    -21.0,
+    27.0
+   ]
+  ],
+  "why": "still water over the eggs, clear, with a deep at the east side"
+ }
+]

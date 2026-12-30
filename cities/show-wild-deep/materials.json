@@ -155,12 +155,6 @@
   "since": "2026-12-30",
   "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
  },
- "WilFall": {
-  "new": "falling water, still, behind the game's own",
-  "tried": "moss.moss drawn long: it reads as threads and not as water",
-  "since": "2026-12-30",
-  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
- },
  "WilHide": {
   "new": "scraped hide sewn in panels",
   "tried": "cloth.cloth: its weave shows at a step, and scraped hide has none",

@@ -212,7 +212,76 @@
    ]
   }
  ],
- "falls": [],
+ "falls": [
+  {
+   "id": "step-1",
+   "kind": "trickle",
+   "deep": 0.02,
+   "wide": 0.5,
+   "top": [
+    13.6,
+    -29.6,
+    2.92
+   ],
+   "foot": [
+    13.1,
+    -30.1,
+    2.7
+   ],
+   "what": "a thread of lime water over the lip of a step"
+  },
+  {
+   "id": "step-2",
+   "kind": "trickle",
+   "deep": 0.02,
+   "wide": 0.6,
+   "top": [
+    6.4,
+    -36.2,
+    2.92
+   ],
+   "foot": [
+    6.9,
+    -35.7,
+    2.7
+   ],
+   "what": "a thread of lime water over the lip of a step"
+  },
+  {
+   "id": "step-3",
+   "kind": "trickle",
+   "deep": 0.02,
+   "wide": 0.7,
+   "top": [
+    12.4,
+    -30.9,
+    2.7
+   ],
+   "foot": [
+    12.0,
+    -31.3,
+    2.47
+   ],
+   "what": "a thread of lime water over the lip of a step"
+  },
+  {
+   "id": "drip",
+   "kind": "drip",
+   "deep": 0.0,
+   "wide": 0.1,
+   "top": [
+    10.0,
+    -31.0,
+    8.0
+   ],
+   "foot": [
+    10.0,
+    -31.0,
+    2.46
+   ],
+   "what": "drops from the roof into the milk-white pool"
+  }
+ ],
  "water": 2.46,
  "views": {
   "among the limed dead": [
@@ -315,20 +384,6 @@
   },
   {
    "id": "show-wild-deep/LimeGallery/5",
-   "mesh": "ARGWilLimeSkin",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/LimeGallery"
-  },
-  {
-   "id": "show-wild-deep/LimeGallery/6",
    "mesh": "ARGWilLimeSprouts",
    "type": "STAT",
    "slot": null,
@@ -343,10 +398,10 @@
   }
  ],
  "cost": {
-  "triangles": 73943,
-  "draws": 9,
-  "placed": 7,
-  "models": 7,
-  "solids": 548
+  "triangles": 72791,
+  "draws": 8,
+  "placed": 6,
+  "models": 6,
+  "solids": 707
  }
 }

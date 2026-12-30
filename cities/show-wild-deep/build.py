@@ -129,7 +129,7 @@ def lists():
         for w in s.water:
             water.append(dict(id=f"{n}/{w['id']}", what=w["what"], level=w["level"]*U, **({"colour": w["colour"]} if w.get("colour") else {}), outline=[P((*q, 0))[:2] for q in w["outline"]], kind="pool"))
         for f in s.falls:
-            water.append(dict(id=f"{n}/{f['id']}", what=f["what"], fall=True, top=P(f["top"]), foot=P(f["foot"]), wide=f["wide"], turn=-f["turn"]))
+            water.append(dict(id=f"{n}/{f['id']}", what=f["what"], fall=True, top=P(f["top"]), foot=P(f["foot"]), wide=f["wide"], turn=-f.get("turn", 0.)))
         held += [{**h, "space": n, "at": P(h["at"]), "turn": -h["turn"]} for h in s.heldrows]
         lo, hi = np.array(s.extra.get("reach", (-26, -20))), np.array(s.extra.get("reach2", (26, 14)))
         spaces.append(dict(id=n, name=s.title, use=s.kind, **{"for": s.about}, holder=s.people, outline=[P((x, y, 0))[:2] for x, y in ((lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1]))], ground=0, ways_in=[], ways=[], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=P(e), target=P(a)) for e, a, _ in s.views.values()]))

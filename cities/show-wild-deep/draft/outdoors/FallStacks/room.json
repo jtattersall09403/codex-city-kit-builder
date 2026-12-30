@@ -384,50 +384,6 @@
  "plants": [],
  "fires": [
   {
-   "id": "spray-1",
-   "kind": "smoke",
-   "at": [
-    -1.2,
-    -3.4,
-    0.1
-   ],
-   "light": false,
-   "why": "spray: the game's own mist stands here"
-  },
-  {
-   "id": "spray-2",
-   "kind": "smoke",
-   "at": [
-    1.3,
-    -3.7,
-    0.1
-   ],
-   "light": false,
-   "why": "spray: the game's own mist stands here"
-  },
-  {
-   "id": "spray-3",
-   "kind": "smoke",
-   "at": [
-    0.0,
-    -4.6,
-    0.1
-   ],
-   "light": false,
-   "why": "spray: the game's own mist stands here"
-  },
-  {
-   "id": "spray-4",
-   "kind": "smoke",
-   "at": [
-    0.0,
-    -2.6,
-    5.5
-   ],
-   "light": false,
-   "why": "spray: the game's own mist stands here"
-  },
-  {
    "id": "lamp-1",
    "kind": "lantern",
    "at": [
@@ -616,6 +572,7 @@
  "falls": [
   {
    "id": "fall",
+   "deep": 0.35,
    "top": [
     0.0,
     0.6,

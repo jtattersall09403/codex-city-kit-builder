@@ -1,9 +1,12 @@
 """python cities/show-wild-deep/mkscenes.py     Writes scenes.json, order.json and materials.json from the spaces, so that no view is written twice."""
 import json
 
+import numpy as np
+
 from base import CENTRES, HERE
 import scenes
 
+DEEP = {("UnderJungle", "river"): 1.8, ("LimeGallery", "lime-pool"): 1., ("StormPool", "pool"): 3.6, ("NestShaft", "pool"): 2.6, ("EarCave", "pool"): 4., ("FallStacks", "sea"): 6., ("JungleMouth", "river"): 2.4, ("BurnerYard", "rain-1"): .2, ("BurnerYard", "rain-2"): .2, ("BurnerYard", "rain-3"): .2}      # metres at the deepest
 ROWS = [
     dict(id="great-wheel", scene="burnt", title="The yard under the great wheel", peoples=["mine-burners"], outside="BurnerYard", rooms=["GalleryHall", "GlassHome", "FireGalleries"], radius=36, start=[1.5, -25.0, .4, 355], hour="dusk",
          line="Families whose people burned the Empire's mines live in what they took from them: a gallery hung in a headframe and hollow trunks of black glass. Under the hill the old mine still burns, and coloured salts grow on its walls.",
@@ -40,7 +43,7 @@ NEW = dict(
     WilFired=("clay fired pale, its bands laid at the corners", "WilBurn is too dark to carry red"),
     WilFlow=("stone laid down by drops", "cliff.face: it breaks in blocks, and this runs in folds"), WilAsh=("ground baked by fire, in plates", "masonry slabs: they are cut, and these have shrunk apart"), WilVein=("crust with fire in its cracks", "cliff.face with a glow: its cracks follow beds and do not branch"),
     WilGlass=("black glass cast in bark", "glass.window: flat panes behind bars"), WilGrow=("glowing caps, gills and shells of eggs", "leaf.leaf: flat green cards, with no gills and no light"), WilCrystal=("crystal, coloured at its corners", "glass.window: flat panes, no growth lines along a blade"), WilShell=("giant shell, both sides", "plaster.plaster: a flat skin with no ribs and no pearl inside"),
-    WilPane=("a pane with a lamp behind it, and the sky in a hole", "glass.window: its bars are part of the picture, and these panes are set in real frames"), WilFall=("falling water, still, behind the game's own", "moss.moss drawn long: it reads as threads and not as water"),
+    WilPane=("a pane with a lamp behind it, and the sky in a hole", "glass.window: its bars are part of the picture, and these panes are set in real frames"),
     WilHide=("scraped hide sewn in panels", "cloth.cloth: its weave shows at a step, and scraped hide has none"), WilFeather=("feathers, cut out", "leaf.leaf: leaves with a stalk and veins, no quill"), WilBark=("bark of roots", "fibre's bark row: a hand wide, for poles"), WilMould=("rock furred with light", "moss.moss: it hangs in locks and gives no light, and mould lies close on rock"))
 BY = dict(WilJungle="cliff.face", WilLime="cliff.face", WilSea="cliff.face", WilBurn="cliff.face", WilSilt="cliff.face", WilShingle="cliff.face", WilLoam="cliff.face", WilChar="wood.timber", WilDrift="wood.timber", WilFibre="fibre.sheet", WilIron="metal.pair", WilCover="cliff.cover", WilLeaf="leaf.leaf", WilMoss="moss.moss")
 
@@ -61,6 +64,19 @@ def main():
         s = r.pop("start")
         out.append(dict(id=r["id"], title=r["title"], peoples=r["peoples"], review=True, line=r["line"], centre=[cx, cy], radius=r["radius"], rooms=r["rooms"], start=[round(s[0]+cx, 2), round(s[1]+cy, 2), s[2], s[3]], hour=r["hour"], views=V, stands_for=r["stands_for"], covers=r["covers"], props="arg"))
     (HERE/"scenes.json").write_text(json.dumps(dict(kit="wild-deep", scenes=out), indent=1, ensure_ascii=False)+"\n")
+    water = []                                                         # what the water lane makes: every pool, run and fall, in the metres of its scene or room
+    for r in ROWS:
+        for n in (r["outside"], *r["rooms"]):
+            s = scenes.space(n)
+            at = dict(scene=r["id"], room=n if s.inside else None)
+            r2 = lambda p: [round(float(v), 2) for v in p]
+            for w in s.water:
+                q = np.array(w["outline"], float)
+                c = q.mean(0)
+                water.append(dict(at, id=w["id"], kind="channel" if w["id"] in ("river", "stream") else "pool", top=r2((*c, w["level"])), foot=r2((*c, w["level"])), wide=round(float(np.ptp(q, axis=0).min()), 2), deep=w.get("deep", DEEP.get((n, w["id"]), 1.)), colour=w["what"], outline=[r2(p) for p in q], why=w["what"]))
+            for f in s.falls:
+                water.append(dict(at, id=f["id"], kind=f.get("kind", "fall"), top=r2(f["top"]), foot=r2(f["foot"]), wide=f["wide"], deep=f.get("deep", .3), colour=f.get("colour", "clear, white where it breaks"), why=f["what"]))
+    (HERE.parents[1]/"docs/identities/wild-deep/water.json").write_text(json.dumps(water, indent=1, ensure_ascii=False)+"\n")
     (HERE/"order.json").write_text(json.dumps([dict(space=n, made_by=v.split(":")[0]+".py:"+v.split(":")[1], **{"for": scenes.space(n).about}) for n, v in scenes.SPACES.items()], indent=1, ensure_ascii=False)+"\n")
     (HERE/"materials.json").write_text(json.dumps({**{k: {"by": v} for k, v in BY.items()}, **{k: {"new": a, "tried": b, "since": "2026-12-30", "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"} for k, (a, b) in NEW.items()}}, indent=1)+"\n")
 

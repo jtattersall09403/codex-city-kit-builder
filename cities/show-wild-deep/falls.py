@@ -203,15 +203,7 @@ def fall_stacks():
     s.piece("DarkEar", dark("walk"), at=(.3, 10.1, 1.5), yaw=0., door=True, what="the cave behind the water")
     s.door("falls/ear", "DarkEar", (.3, 10.1, 1.5), 0., (.3, 7.6, 1.5, math.pi), "ear/in", "behind the fall", clear=(2.6, 2.9))
     s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1), colour=[.035, .062, .062]), dict(id="stream", level=TOP-2.35, outline=[(-1.5, 1.2), (1.5, 1.2), (1.5, 13.4), (-1.5, 13.4)], what="the stream over the cliff")]
-    s.falls.append(dict(id="fall", top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
-    m = mesh.Mesh()
-    g.waterfall(m, (0., .9, TOP-2.35), (0., -2.9, -.2), 3.6, 0., R, 7, back=4., spray=16)
-    for i in range(3):                                                # where it breaks: on the lip, on a ledge half way, on the pool
-        g.waterfall(m, (R.uniform(-1.2, 1.2), .2, (TOP-4., 11., 4.)[i]), (R.uniform(-1.6, 1.6), -2.9-.3*i, (7., 2., -.2)[i]), 1.5, 0., R, 2)
-    for i, (x, y, z) in enumerate(((-1.2, -3.4, .1), (1.3, -3.7, .1), (0., -4.6, .1), (0., -2.6, 5.5))):
-        s.fire(f"spray-{i+1}", "smoke", (x, y, z), light=False, why="spray: the game's own mist stands here")
-    g.riffle(m, [(R.uniform(-3.4, 3.4), -3.6+R.uniform(-1.6, 1.4), R.uniform(.4, 1.)) for _ in range(16)], R, (0., -1.), .02)
-    s.piece("CliffFall", m, kind="building")
+    s.falls.append(dict(id="fall", deep=.35, top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
     for i, (k, dz) in enumerate((("SternA", 1.45), ("SternB", 1.45))):
         x, y, zf, _ = at[k]
         s.light(f"stern-{i+1}", (x, y-(8.0 if k == "SternB" else 7.2), zf+dz), 6.5, (1., .66, .34), 1.0, fixture="lamplight through the stern's windows")

@@ -407,18 +407,6 @@
    224
   ]
  },
- "ARGWilCliffFall": {
-  "model": "Argonia\\WildDeep\\ARGWilCliffFall.nif",
-  "sig": "STAT",
-  "obnd": [
-   -237,
-   -422,
-   -15,
-   250,
-   350,
-   1208
-  ]
- },
  "ARGWilClamHouseShell": {
   "model": "Argonia\\WildDeep\\ARGWilClamHouseShell.nif",
   "sig": "STAT",
@@ -2423,18 +2411,6 @@
    1373
   ]
  },
- "ARGWilRiverFoam": {
-  "model": "Argonia\\WildDeep\\ARGWilRiverFoam.nif",
-  "sig": "STAT",
-  "obnd": [
-   -1074,
-   -323,
-   -31,
-   1367,
-   498,
-   -30
-  ]
- },
  "ARGWilJungleStones": {
   "model": "Argonia\\WildDeep\\ARGWilJungleStones.nif",
   "sig": "STAT",
@@ -2499,48 +2475,48 @@
   "model": "Argonia\\WildDeep\\ARGWilRootsOnRock.nif",
   "sig": "STAT",
   "obnd": [
-   -1598,
-   -1152,
-   99,
-   1790,
-   1417,
-   1207
+   -1579,
+   -1114,
+   110,
+   1766,
+   1285,
+   1204
   ]
  },
  "ARGWilJungleGreen": {
   "model": "Argonia\\WildDeep\\ARGWilJungleGreen.nif",
   "sig": "STAT",
   "obnd": [
-   -1694,
+   -1588,
    -1072,
-   101,
-   1615,
-   1296,
-   1230
+   3,
+   1725,
+   1289,
+   1225
   ]
  },
  "ARGWilJungleMoss": {
   "model": "Argonia\\WildDeep\\ARGWilJungleMoss.nif",
   "sig": "STAT",
   "obnd": [
-   -420,
-   -779,
-   -9,
-   10,
-   645,
-   318
+   -405,
+   -763,
+   -6,
+   72,
+   939,
+   309
   ]
  },
  "ARGWilJungleDrops": {
   "model": "Argonia\\WildDeep\\ARGWilJungleDrops.nif",
   "sig": "STAT",
   "obnd": [
-   -1726,
-   -817,
-   257,
-   1356,
-   722,
-   931
+   -1720,
+   -824,
+   233,
+   1396,
+   729,
+   921
   ]
  },
  "ARGWilGlowCaps1": {
@@ -2595,24 +2571,24 @@
   "model": "Argonia\\WildDeep\\ARGWilShelfCaps.nif",
   "sig": "STAT",
   "obnd": [
-   -1783,
-   -772,
-   114,
-   1593,
-   847,
-   523
+   -1758,
+   -767,
+   103,
+   1591,
+   839,
+   525
   ]
  },
  "ARGWilSprouts": {
   "model": "Argonia\\WildDeep\\ARGWilSprouts.nif",
   "sig": "STAT",
   "obnd": [
-   -1545,
-   -587,
-   -144,
-   1247,
-   821,
-   272
+   -1570,
+   -598,
+   -145,
+   1238,
+   871,
+   275
   ]
  },
  "ARGWilDarkWest": {
@@ -2699,18 +2675,6 @@
    224
   ]
  },
- "ARGWilRiverFall": {
-  "model": "Argonia\\WildDeep\\ARGWilRiverFall.nif",
-  "sig": "STAT",
-  "obnd": [
-   1099,
-   297,
-   -39,
-   1479,
-   545,
-   354
-  ]
- },
  "ARGWilSkyJungle": {
   "model": "Argonia\\WildDeep\\ARGWilSkyJungle.nif",
   "sig": "STAT",
@@ -2781,18 +2745,6 @@
    1172,
    -1918,
    353
-  ]
- },
- "ARGWilLimeSkin": {
-  "model": "Argonia\\WildDeep\\ARGWilLimeSkin.nif",
-  "sig": "STAT",
-  "obnd": [
-   218,
-   -2669,
-   172,
-   1130,
-   -1967,
-   204
   ]
  },
  "ARGWilLimeSprouts": {

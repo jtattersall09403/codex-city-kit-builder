@@ -357,28 +357,6 @@ def straws(M, H, at, R, n=40, spread=1.2, long=(.15, .9)):
         tube(M, FLOW, [(*p[:2], z+.06), (*p[:2], z-L*.4), (*p[:2], z-L)], [r*2.2, r, r*.5], 4, tile=3., col=np.array([[.75]*3, [.95]*3, [1.]*3]))
 
 
-def riffle(M, stones_, R, way=(1., 0.), level=0.):
-    """White water: a frayed collar where a stone parts the river and a short tongue of broken strands below it. stones_: (x, y, how wide it is at the water)."""
-    from stock import FALL
-    f = unit(np.array([*way, 0.]))
-    s = np.array([-f[1], f[0], 0])
-    def strand(P, w):
-        P = np.array(P)
-        T = unit(np.gradient(P, axis=0))
-        N = np.cross(UP, T)
-        u, k = R.random(), np.linspace(0, 1, len(P))
-        W = (w*np.sin(np.pi*np.clip(k*.9+.08, 0, 1))**.7*np.array([R.uniform(.7, 1.3) for _ in P]))[:, None]
-        G = np.stack([P-N*W/2, P+N*W/2], 1)
-        M.grid(FALL, G, np.array([[(u, i*.10+u), (u+w*.9, i*.10+u)] for i in range(len(k))]), .42, True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
-    for x, y, w in stones_:
-        c = np.array([x, y, level+.02])
-        A = np.linspace(-2.2, 2.2, 9)
-        strand([c-f*w*.50*math.cos(a)+s*w*.50*math.sin(a) for a in A[2:-2]], .05+.05*w)
-        for q in np.linspace(-.45, .45, 3 if w < .7 else 5):
-            L, o = w*R.uniform(.5, 1.1)*(1.2-abs(q)), R.uniform(-.05, .05)
-            strand([c+f*(w*.42+L*k)+s*(q*w*(1-.35*k)+o+.035*math.sin(k*11+x*3+q*9)) for k in np.linspace(0, 1, 6)], R.uniform(.10, .20)*(.5+.5*w))
-
-
 def grass(M, spots, R, tall=(.4, .95), col=(1., .92, .55), n=11):
     """Long grass and sedge in tufts, blade by blade, leaning out: bright straw or, by col, green. spots: points of the ground."""
     v0, v1 = REED.rows["thatch"]
@@ -644,30 +622,6 @@ def castskin(M, P, r, R, flat=.35, col=(1., .95, .82)):
     t = np.linspace(0, 1, n)
     q = r*(.35+.65*np.sin(np.pi*np.clip(t*.94+.04, 0, 1))**.6)*(1+.10*np.sin(t*40))
     tube(M, HIDE, Q, q, 8, tile=1.1, col=np.stack([np.clip(np.asarray(col)*(.86+.12*math.sin(i*1.9)), 0, 1) for i in range(n)]), flat=flat)
-
-
-def waterfall(M, top, foot, wide, turn, R, sheets=4, back=0., spray=0):
-    """The body of a fall, still: sheets of falling strands one behind another, narrow at the lip and torn wide at the foot. The game's own moving water is laid over it. turn: the way its breadth runs."""
-    from stock import FALL
-    top, foot = np.asarray(top, float), np.asarray(foot, float)
-    d, n = np.array([math.cos(turn), math.sin(turn), 0]), np.array([math.sin(turn), -math.cos(turn), 0])
-    H = top[2]-foot[2]
-    t = np.linspace(0, 1, 9)
-    for i in range(sheets):
-        w, y, u = wide*(1-.12*i)*R.uniform(.85, 1.), .10+.24*i, R.random()
-        G = np.array([[top+(foot-top)*np.array([q**.5, q**.5, q])+n*y*(.3+q)+d*w*(k-.5)*(.86+.42*q**2)+n*.12*math.sin(k*9+i*2+q*5) for k in np.linspace(0, 1, 5)] for q in t])
-        UV = np.array([[(u+k*w/2.4, 1-(u+q*H/5.)) for k in np.linspace(0, 1, 5)] for q in t])
-        M.grid(FALL, G, UV, np.linspace(.86, 1.05, 9)[:, None, None]*np.ones((9, 5, 3)), True)
-        if i < 2 and back:                                            # the stream that comes to the lip: it fills the notch behind it
-            B = np.array([[p-n*back*q+(0, 0, .10*q-.10*i) for p in G[0]] for q in (1., .66, .33, 0.)])
-            M.grid(FALL, B, np.array([[(u+k*w/2.4, 1-u+q*back/5.) for k in np.linspace(0, 1, 5)] for q in (1., .66, .33, 0.)]), .62, True, flip=np.cross(B[0, 1]-B[0, 0], B[1, 0]-B[0, 0])[2] < 0)
-    for _ in range(int(wide*spray)):                                   # where it strikes: torn water thrown up and out
-        a, r = R.uniform(0, math.tau), wide*R.uniform(.25, .75)
-        p = foot+np.array([r*math.cos(a), r*math.sin(a)*.6, 0])
-        e, h = np.array([-math.sin(a), math.cos(a), 0])*R.uniform(.25, .6), R.uniform(.5, 1.6)*min(1., H/8)
-        o, u = np.array([math.cos(a), math.sin(a), 0])*h*.45, R.random()
-        P = np.array([[p-e*.5, p+e*.5], [p-e*.8+o*.5+UP*h*.75, p+e*.8+o*.5+UP*h*.75], [p-e+o+UP*h, p+e+o+UP*h]])
-        M.grid(FALL, P, np.array([[(u, u+.3*q), (u+.25, u+.3*q)] for q in (0, 1, 1.4)]), .9, True)
 
 
 def skylight(M, at, r, wide=None, n=12):

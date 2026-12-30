@@ -6,7 +6,7 @@ import numpy as np
 import deep
 import growth as g
 from base import Space, carved
-from stock import ASH, CHAR, CRUST, FLOW, SHELL, JUNGLE, LEAF, LIME, LOAM, MOULD, cells, SHINGLE, ease, mesh, rand
+from stock import ASH, CHAR, CRUST, FLOW, JUNGLE, LEAF, LIME, LOAM, MOULD, cells, SHINGLE, ease, mesh, rand
 from lite.hollow import Hollow, noise
 
 RIVER = -.45                                 # the water in the cavern
@@ -102,16 +102,11 @@ def under_jungle():
     m = mesh.Mesh()
     g.talus(m, V, R, 170, (.12, .8), JUNGLE, (1.0, .96, .84))
     g.stones(m, [(x, float(bend(x))+q, H.drop((x, float(bend(x))+q, 3.)) or -1.5, R.uniform(.35, 1.1)) for x, q in [(R.uniform(-13, 20), R.choice((-1, 1))*R.uniform(1.6, 4.)) for _ in range(34)]], R, JUNGLE, (.62, .62, .56))
-    W = mesh.Mesh()                                                    # white water below the stones
-    spots = []
     for x in np.arange(-15, 21, .8):
         for q in (-1.5, 0., 1.5):
             if R.random() < (.85 if -9 < x < -2 or 9 < x < 15 else .25):
                 a, b, w = x+R.uniform(-.4, .4), float(bend(x))+q+R.uniform(-.6, .6), R.uniform(.45, 1.25)
                 g.stones(m, [(a, b, RIVER-w*.22, w*1.15)], R, JUNGLE, (.50, .52, .46), .1)
-                spots.append((a, b, w*.95))
-    g.riffle(W, spots, R, (-1., -.25), RIVER)
-    s.piece("RiverFoam", W, kind="furniture" if W.count < 4900 else "room")
     s.piece("JungleStones", m, kind="rock" if m.count < 3900 else "room")
     # roots
     for i, (x, y, n, thick, k) in enumerate(((.6, 9.0, 24, .32, 1.7), (8.7, 7.6, 11, .20, 1.1), (-9.5, 5.2, 9, .17, 1.0), (12.4, -7.4, 9, .16, .9))):
@@ -185,10 +180,7 @@ def under_jungle():
     s.water.append(dict(id="river", level=RIVER, outline=[(-26, -23.4), (29, -23.4), (29, 22), (-26, 22)], what="a slow river, brown and clear, knee deep at its banks and over a man's head in the middle", tint=(.20, .26, .16, 1)))
     s.piece("DarkLime", dark("walk"), at=(9, -21.7, 3.0), yaw=math.pi, door=True, what="to the lime gallery")
     s.door("jungle/lime", "DarkLime", (9, -21.7, 3.0), math.pi, (9, -19.6, 3.05, 0.), "lime/in", "to the lime gallery", clear=(2.6, 2.9))
-    s.falls.append(dict(id="fall", top=(20.4, 6.6, 5.0), foot=(18.4, 6., RIVER), wide=2.6, turn=math.radians(107), what="the river comes in over a lip of rock"))
-    m = mesh.Mesh()
-    g.waterfall(m, (20.6, 6.7, 5.05), (18.3, 5.9, RIVER-.1), 2.9, math.radians(107), R, spray=9)
-    s.piece("RiverFall", m, kind="furniture")
+    s.falls.append(dict(id="fall", deep=.3, top=(20.4, 6.6, 5.0), foot=(18.4, 6., RIVER), wide=2.6, turn=math.radians(107), what="the river comes in over a lip of rock"))
     m = mesh.Mesh()
     g.skylight(m, (4.5, 5, 19.2), 7.4)
     s.piece("SkyJungle", m)
@@ -265,14 +257,8 @@ def lime_gallery():
         z = H.drop((x, y, 4.6))
         g.dead(m, (x, y, (z or 3)-.05), a+math.pi, R, pose, k, (1., .95, .84) if i < 4 else (.86, .82, .72))
     s.piece("LimedDead", m, kind="room")
-    m = mesh.Mesh()                                                    # still water grows a skin of lime, thin as paper, green with what lives under it: on the pool and on each step
-    A = np.linspace(0, math.tau, 65)
-    wob = 1/(1+.07*np.sin(5*A+1)+.05*np.sin(11*A)+.03*np.sin(23*A))
-    for (q0, q1), z in (((.02, .665), 2.475), ((.70, .865), 2.70), ((.90, 1.065), 2.905)):
-        K = np.linspace(q0, q1, 4)
-        P_ = np.array([[(10+5.6*k*w*math.cos(a), -33+4.4*k*w*math.sin(a), z+.004*math.sin(a*9+k*7)) for a, w in zip(A, wob)] for k in K])
-        m.grid(SHELL, P_, np.stack([P_[..., 0]/7., .06+.36*((P_[..., 1]+38)/11.)], -1), np.array([.30, .50, .40]), True, flip=np.cross(P_[1, 1]-P_[1, 0], P_[2, 0]-P_[1, 0])[2] < 0)
-    s.piece("LimeSkin", m, kind="rock" if m.count < 3900 else "room")
+    s.falls += [dict(id=f"step-{i+1}", kind="trickle", deep=.02, wide=w, top=t, foot=f, what="a thread of lime water over the lip of a step") for i, (t, f, w) in enumerate((((13.6, -29.6, 2.92), (13.1, -30.1, 2.70), .5), ((6.4, -36.2, 2.92), (6.9, -35.7, 2.70), .6), ((12.4, -30.9, 2.70), (12.0, -31.3, 2.47), .7)))]
+    s.falls.append(dict(id="drip", kind="drip", deep=0., wide=.1, top=(10., -31., 8.), foot=(10., -31., 2.46), what="drops from the roof into the milk-white pool"))
     s.light("lime-pool", (10., -33.2, 3.9), 8., (.62, .92, .72), 1.1, True, fixture="the milk-white pool, lit from under by what lives in it")
     s.light("lime-door", (9.4, -26.4, 5.6), 8., (1., .86, .66), 1.2, fixture="what is left of the day")
     m = mesh.Mesh()
