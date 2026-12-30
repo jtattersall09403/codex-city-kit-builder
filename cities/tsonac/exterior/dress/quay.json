@@ -1,0 +1,49 @@
+{"spots": [
+  {"id": "raft-seat-spot", "at": [50.1, -7.4], "looks": "w", "size": [0.7, 0.7]},
+  {"id": "wash-stone-spot", "at": [50.1, -1.2], "looks": "w", "size": [1.0, 1.0]},
+  {"id": "wash-rack-spot", "at": [50.12, -14.6], "looks": "w", "size": [2.5, 0.95]},
+  {"id": "passengers", "at": [41.3, -5.85], "looks": "s", "size": [3.95, 3.35]},
+  {"id": "fish-ledge-spot", "at": [44.3, -21.7], "looks": "e", "size": [1.85, 0.62]},
+  {"id": "sort-1", "at": [46.1, 0.4], "looks": "s", "size": [0.8, 0.8]},
+  {"id": "net-frame-spot", "at": [47.3, -6.0], "looks": "e", "size": [2.6, 2.85]}
+ ],
+ "things": [
+  {"id": "raft-seat", "piece": "stone seat", "role": "seat", "put": {"fills": "raft-seat-spot"}, "must": true, "serves": ["raft-boarding"], "why": "the raft-master waits here day and night"},
+  {"id": "raft-crate-1", "piece": "crate", "role": "store", "put": {"against": "SapSeller 1", "along": "right"}, "owner": "the raft-master", "serves": ["raft-boarding"], "why": "bound for Thorn"},
+  {"id": "raft-barrel", "piece": "store barrel", "role": "container", "put": {"beside": "raft-crate-1", "to": "left", "gap": 0.08, "against": "SapSeller 1"}, "owner": "the raft-master", "contents": "stock", "lock": 0, "why": "bound for Thorn"},
+  {"id": "sap-ledge", "piece": "jar ledge", "role": "store", "put": {"against": "SapSeller 2"}, "owner": "the sap-seller", "why": "sap for people about to leave"},
+  {"id": "sap-jar-1", "piece": "wide jar", "role": "store", "put": {"on": "sap-ledge", "where": [0.2, 0.5]}, "owner": "the sap-seller", "why": "sap"},
+  {"id": "sap-jar-2", "piece": "wide jar", "role": "store", "put": {"on": "sap-ledge", "where": [0.7, 0.5], "turn": 30}, "owner": "the sap-seller", "why": "sap"},
+  {"id": "root-jar", "piece": "painted urn", "role": "store", "put": {"against": "w", "in": "zone:A", "along": 0.72}, "owner": "the caller", "must": true, "serves": ["root-landing"], "why": "the caller wets the mud from it"},
+  {"id": "root-basket", "piece": "wide basket", "role": "store", "put": {"beside": "root-jar", "to": "left", "gap": 0.1, "against": "w", "in": "zone:A"}, "owner": "the caller", "serves": ["root-landing"], "why": "what the worm is fed"},
+  {"id": "root-feed", "role": "goods", "put": {"on": "built bench 1"}, "goods": "household", "owner": "the caller", "amount": "few", "items": ["Here There Be Monsters - Curse of Cipactli.esp:02D173"], "why": "a bundle of leaf"},
+  {"id": "wash-stone", "piece": "wash stone", "role": "station", "put": {"fills": "wash-stone-spot"}, "must": true, "serves": ["water-wash"], "why": "cloth is beaten here and rinsed over the edge"},
+  {"id": "wash-rack", "piece": "drying rack", "role": "store", "put": {"fills": "wash-rack-spot"}, "owner": "the quay households", "serves": ["water-wash"], "why": "it dries in the wind off the water"},
+  {"id": "fish-ledge", "piece": "jar ledge", "role": "store", "put": {"fills": "fish-ledge-spot"}, "owner": "the fishers", "why": "the fishers sort their catch"},
+  {"id": "fish-sorted", "role": "goods", "put": {"on": "fish-ledge"}, "goods": "for sale", "owner": "the fishers", "amount": "some", "items": ["Here There Be Monsters - Curse of Cipactli.esp:85C5A2", "Here There Be Monsters - Curse of Cipactli.esp:445196", "Skyrim.esm:0F5ECA"], "why": "fish"},
+  {"id": "fish-reeds", "piece": "reed sheaves", "role": "store", "put": {"corner": "sw", "in": "zone:D", "gap": 0.25}, "owner": "the raft crews", "why": "for mending the raft's roof"},
+  {"id": "fish-basket", "piece": "fish basket", "role": "store", "put": {"at": "fish-ledge", "side": "left", "gap": 0.1}, "owner": "the fishers", "why": "the catch"},
+  {"id": "pass-shade", "piece": "canopy, ochre", "role": "dressing", "put": {"fills": "passengers"}, "serves": ["raft-boarding"], "why": "passengers wait out of the sun"},
+  {"id": "pass-seat-1", "piece": "stone seat", "role": "seat", "put": {"middle": "passengers", "faces": "e"}, "must": true, "why": "for passengers"},
+  {"id": "pass-seat-2", "piece": "stone seat, red", "role": "seat", "put": {"at": "pass-seat-1", "side": "left", "gap": 0.45, "faces": "same"}, "why": "for passengers"},
+  {"id": "pass-bundle", "piece": "lidded basket", "role": "store", "put": {"at": "pass-seat-1", "side": "right", "gap": 0.2}, "owner": "a passenger", "why": "somebody's things"},
+  {"id": "sort-crate-1", "piece": "crate", "role": "store", "put": {"fills": "sort-1"}, "owner": "the raft-master", "why": "off the last raft and not yet claimed"},
+  {"id": "sort-crate-2", "piece": "net basket", "role": "store", "put": {"at": "sort-crate-1", "side": "right", "gap": 0.06}, "owner": "the raft-master", "why": "off the last raft and not yet claimed"},
+  {"id": "sort-basket", "piece": "tied sack", "role": "store", "put": {"at": "sort-crate-2", "side": "front", "gap": 0.08}, "owner": "a passenger", "why": "someone's charms, tied shut"},
+  {"id": "sort-jar", "piece": "tall jar", "role": "store", "put": {"at": "sort-crate-1", "side": "left", "gap": 0.06}, "owner": "the sap-seller", "why": "sap for Thorn"},
+  {"id": "raft-coil", "piece": "rope coil", "role": "store", "put": {"at": "raft-crate-1", "side": "front", "slide": 0.5, "gap": 0.06}, "owner": "the raft-master", "why": "a spare mooring line"},
+  {"id": "raft-sack", "piece": "tied sack", "role": "store", "put": {"at": "raft-barrel", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the raft-master", "why": "meal going up to the market"},
+  {"id": "fish-net-1", "piece": "net basket", "role": "store", "put": {"at": "fish-basket", "side": "left", "slide": 0, "gap": 0.08}, "owner": "the fishers", "why": "cast nets, folded wet"},
+  {"id": "fish-coil", "piece": "rope coil", "role": "store", "put": {"at": "fish-basket", "side": "front", "slide": 0, "gap": 0.06}, "owner": "the fishers", "why": "a net line"},
+  {"id": "sap-coil", "piece": "deep basket", "role": "store", "put": {"at": "sap-ledge", "side": "left", "slide": 0, "gap": 0.1}, "owner": "the sap seller", "why": "stoppers and wax"},
+  {"id": "sort-sack", "piece": "tied sack", "role": "store", "put": {"at": "sort-crate-1", "side": "back", "slide": 0, "gap": 0.08}, "owner": "the raft-master", "why": "salt for the cook row"}
+ ],
+ "people": [
+  {"who": "the raft-master", "at": "raft-seat", "side": "front", "does": "waiting for passengers", "when": "day and night"},
+  {"who": "the caller", "at": "root-jar", "side": "front", "does": "waiting by the mud", "when": "day and night"},
+  {"who": "someone washing", "at": "wash-stone", "side": "front", "does": "beating cloth", "when": "day"},
+  {"who": "a fisher", "at": "fish-ledge", "side": "front", "does": "sorting the catch", "when": "day"}
+ ],
+ "left_free": [
+  {"id": "cart", "at": "quay-cart", "serves": ["quay-cart"], "why": "left empty: later in the story a carter sets up here"}
+ ]}
