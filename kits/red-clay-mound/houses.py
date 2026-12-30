@@ -37,11 +37,12 @@ def rim(m, at, a, w, h, r=.07, mat=SLIP, tint=1., foot=False, seed=0, down=.06, 
     else: P = [at-v*W-up*down*(not foot)]+[at-v*W+up*z for z in np.linspace(.0, h-W, max(2, round((h-W)/.35)+1))]+[at+up*(h-W)-v*W*math.cos(t)+up*W*math.sin(t) for t in np.linspace(.3, math.pi-.3, 8)]+[at+v*W+up*z for z in np.linspace(h-W, 0, max(2, round((h-W)/.35)+1))]+[at+v*W-up*down*(not foot)]; P = P+[P[0]] if foot else P
     P = np.array(P)
     if on is not None:
-        q = np.arange(-.45, .46, .015); C = P[:, None]+q[None, :, None]*o; f = on.field(C.reshape(-1, 3).astype('f4')).reshape(len(P), -1)*(1 if on.air else -1); hit = np.array([q[np.flatnonzero(r > 0)[-1]] if (r > 0).any() else np.nan for r in f]); ok = np.isfinite(hit); hit = np.interp(np.arange(len(P)), np.flatnonzero(ok), hit[ok]) if ok.any() else np.zeros(len(P)); hit = np.convolve(np.pad(hit, 2, 'edge'), [.1, .2, .4, .2, .1], 'valid'); P = P+hit[:, None]*o
+        q = np.arange(-.20, .31, .015); C = P[:, None]+q[None, :, None]*o; f = on.field(C.reshape(-1, 3).astype('f4')).reshape(len(P), -1)*(1 if on.air else -1); hit = np.array([q[int(np.argmax(r <= 0))] if r[0] > 0 and (r <= 0).any() else np.nan for r in f])          # from within the wall outward: what is heaped against it is not the wall
+        ok = np.isfinite(hit); hit = np.interp(np.arange(len(P)), np.flatnonzero(ok), hit[ok]) if ok.any() else np.zeros(len(P)); hit = np.convolve(np.pad(hit, 2, 'edge'), [.1, .2, .4, .2, .1], 'valid'); P = P+hit[:, None]*o
     T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
     if np.allclose(P[0], P[-1]): T[0] = T[-1] = (lambda q: q/np.linalg.norm(q))(T[0]+T[-1])
     B = np.cross(T, o); B /= np.maximum(np.linalg.norm(B, axis=1), 1e-9)[:, None]; A = np.linspace(-.3, math.pi+.3, 9); ca, sa = np.sign(np.cos(A))*np.abs(np.cos(A))**.62*1.12, np.sign(np.sin(A))*np.abs(np.sin(A))**.72*.74; k = r*(1+.10*np.sin(np.arange(len(P))*1.7+g.uniform(0, 6))); k[-1] = k[0] if np.allclose(P[0], P[-1]) else k[-1]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    G = P[:, None]+(k[:, None]*ca)[..., None]*B[:, None]*1.15+(k[:, None]*sa)[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); i = len(P)//2; flip = np.cross(G[i, 5]-G[i, 4], G[i+1, 4]-G[i, 4]) @ (G[i, 4]-P[i]) < 0; m.grid(mat, G, UV, np.repeat((np.array([.60, .84, .97, 1.03, 1.05, 1.03, .97, .84, .60])*tint)[None], len(P), 0), True, flip=flip); del craft
+    G = P[:, None]+(k[:, None]*ca)[..., None]*B[:, None]*1.15+(k[:, None]*sa)[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); i = len(P)//2; flip = np.cross(G[i, 5]-G[i, 4], G[i+1, 4]-G[i, 4]) @ (G[i, 4]-P[i]) < 0; m.grid(mat, G, UV, np.repeat((np.array([.60, .84, .97, 1.03, 1.05, 1.03, .97, .84, .60])[:, None]*np.asarray(tint, float)*np.ones(3))[None], len(P), 0), True, flip=flip); del craft
 
 
 def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):
@@ -160,7 +161,7 @@ def mud_mouth(s, at, a, z=0., w=3.4, h=2.3, deep=3.2, low=.4, lip=.5, eye=False)
     o, v = np.array([math.cos(a), math.sin(a), 0.]), np.array([-math.sin(a), math.cos(a), 0.]); at = np.r_[np.asarray(at, float)[:2], z]; A = np.linspace(.12, math.pi-.12, 9)
     if eye:          # wider than high, pointed at its corners like an eye half shut, its brow swollen over it
         for x in np.linspace(-1, 1, 11): q = 1-abs(x)**1.7; s.b.put(clay.blob(at+v*(w/2+.15)*x+[0, 0, max(.05, (h-.05)*q)+.10]+o*(.35*q-.1), (lip+.25*q, lip+.25*q, lip*(.75+.35*q))), k=.5)
-        for x in np.linspace(-.9, .9, 7): s.b.put(clay.blob(at+v*(w/2)*x+[0, 0, -.16]+o*.25, (lip*1.3, lip*1.3, .24)), k=.4)
+        for x in np.linspace(-.9, .9, 7): s.b.put(clay.blob(at+v*(w/2)*x+[0, 0, -.16+.36*abs(x)**1.4]+o*(.45-.20*abs(x)), (lip*1.35, lip*1.3, .26)), k=.35)          # a lower lip, swollen at its corners and low where feet go
         line = [at+o*1.8+[0, 0, .02], at-o*.4+[0, 0, -low*.4], at-o*deep+[0, 0, -low]]; s.b.dig(clay.tunnel(line, w, h, p=1.45), k=.16); return line
     for t in A: s.b.put(clay.blob(at+v*(w/2+.10)*math.cos(t)+[0, 0, (h+.05)*math.sin(t)-.15]+o*.1*math.sin(t*5), (lip+.12, lip+.12, lip*(.9+.2*math.sin(t*7)))), k=.4)
     line = [at+o*1.6+[0, 0, -low*.1], at-o*.4+[0, 0, -low*.4], at-o*deep+[0, 0, -low]]; s.b.dig(clay.tunnel(line, w, h, p=2.3), k=.14); return line

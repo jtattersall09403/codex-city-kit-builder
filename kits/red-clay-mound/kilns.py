@@ -46,7 +46,7 @@ def mouth(s, at, a, w=.85, h=.9, deep=1.3, z=0., lit=True, hood=.3, bricks=True)
     if bricks: f = np.linspace(-.1, hood+.9, 60); q = at+o*f[:, None]+[0, 0, h+.14]; d = s.b.field(q.astype('f4')); i = int(np.argmax(d > 0)); arch_of_bricks(s.m, at+o*(f[i]-.03 if d[i] > 0 else .2), a, w, h, int(abs(at[0]*13+at[1]*7)) % 97)
     v = np.array([-o[1], o[0], 0]); s.b.rule(lambda C, n: ((C-at) @ o < .22) & ((C-at) @ o > -deep-.2) & (np.abs((C-at) @ v) < w/2+.03) & (C[:, 2] < z+h+.03) & (C[:, 2] > z-.06), RED, SOOT)
     if lit == 'embers': p = at-o*(deep*.5); import living; s.m.add(living.embers(w*.42, int(abs(at[0]*7))), (*p[:2], z+.03)); s.fire('coals', (*p[:2], z+.06), max(.5, round(w*.7, 2)))['light'] = False
-    elif lit: p = at-o*(deep*.5); s.fire('coals', (*p[:2], z+.06), max(.56, round(w*.8, 2)), light_at=[round(float(q), 3) for q in at+o*.35+[0, 0, h*.62]])
+    elif lit: p = at-o*(deep*.5); import living; s.m.add(living.embers(w*.42, int(abs(at[0]*7))), (*p[:2], z+.03)); s.fire('coals', (*p[:2], z+.06), max(.56, round(w*.8, 2)), light_at=[round(float(q), 3) for q in at+o*.35+[0, 0, h*.62]])
 
 
 def kiln(s, c, z=0., r=1.25, high=2., door=-math.pi/2, lit=True, seed=0):
@@ -99,7 +99,7 @@ def hearth(s, at, a, z=0., r=.92, high=1.5, top=3.4, lit=True, id='hearth', wood
     s.b.put(clay.Shape(flue, (*(c[:2]-r), z+high*.5), (*(c[:2]+r), z+top+.6)), k=.2); p = c+o*(r*.80)
     s.b.dig(clay.door(p-o*.15+[0, 0, .52], yaw, 1.02, .78, 1.05), k=.08); s.b.flat(clay.block(p-o*.18+[0, 0, .45], (1.14, 1.0, .12), yaw, .01), cut=s.b.air, k=.0)
     if wood: s.b.dig(clay.door(p+[0, 0, .05], yaw, .66, .34, .8), k=.05); v = np.array([-o[1], o[0], 0]); [works.pole(s.m, p-o*.45+v*x+[0, 0, .10+h], p+o*(.06+.05*math.sin(i*2.7))+v*x+[0, 0, .10+h], .05*(1+.35*math.sin(i*1.9)), WOOD, sides=8, seed=i, col=.62+.22*math.sin(i*3.3)) for i, (x, h) in enumerate(((-.2, 0), (-.08, .0), (.05, .01), (.18, 0), (-.13, .09), (.0, .09), (.12, .09)))]
-    edge = clay.door(p-o*.15+[0, 0, .50], yaw, 1.10, .86, 1.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < 0) & ((C-p) @ o < .12), RED, SOOT, edge); s.soot.append((*(p+o*.12)[:2], z+1.05, .5))
+    edge = clay.door(p-o*.15+[0, 0, .50], yaw, 1.10, .86, 1.3); s.b.rule(lambda C, n: (edge(C.astype('f4')) < 0) & ((C-p) @ o < .12), getattr(s, 'wall', RED), SOOT, edge); s.soot.append((*(p+o*.12)[:2], z+1.05, .5))
     g = np.random.default_rng(int(abs(c[0]*31+c[1]*7))); b = p-o*.20+[0, 0, .53]; w_ = np.array([-o[1], o[0], 0]); s.m.lathe(SLIP, b-[0, 0, .03], [(.40, 0), (.30, .035), (.12, .05), (.001, .05)], 11, .16); [works.pole(s.m, b+w_*(.30*math.cos(q))+o*.22*math.sin(q)+[0, 0, .05], b-w_*.10*math.cos(q)+[0, 0, .11+.03*n], .030+.016*abs(math.sin(n*2.1)), WOOD, sides=8, seed=n+3, col=np.array([.13, .115, .11])*(1+.9*(n % 3 == 0))) for n, q in enumerate((.2, .9, 1.6, 2.7, 3.6, 4.4, 5.3))]
     if pot: import living; [living.turned(s.m, TROD, [(.055, -.02), (.05, .06), (.001, .07)], .5, 7, b+w_*(.17*math.cos(q))+o*.17*math.sin(q), lump=.1, seed=int(q*9)) for q in (.5, 2.6, 4.7)]; getattr(s, 'fit', s.m).add(living.kettle(.155), b+[0, 0, .06+2.35*.155])          # it stands on three stones in the embers
     import living; getattr(s, 'fit', s.m).add(living.embers(.30, int(abs(c[0]*7))), b+[0, 0, .012])

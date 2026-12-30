@@ -221,15 +221,15 @@ def glaze(s, colour, where=None):
     s.b.rule(where or (lambda C, n: n[:, 2] < .85), GLAZE, colour)
 
 
-def apron(ground, c, rx, ry, turn=0., seed=0, mat=TROD, tint=(1., 1., 1.), ways=(), wet=(), step=.20, stones=50, lift=.085, clods=.022, slick=None):
+def apron(ground, c, rx, ry, turn=0., seed=0, mat=TROD, tint=(1., 1., 1.), ways=(), wet=(), step=.20, stones=50, lift=.085, clods=.022, slick=None, deep=1.):
     """The trodden ground of a yard, laid over the game's own land where people work and walk: troughs along the ways they take, clods thrown up beside them, hollows where the wet stands, stones half sunk in it.
-    ground(x, y): the land's height. c, rx, ry, turn: the oval it covers; its ragged edge dives under the land. ways: (points, width). wet: (x, y, reach). slick: the sheet that lies where it is wettest and shines. A Mesh in the scene's metres, with no solids: the land is what one stands on."""
+    ground(x, y): the land's height. c, rx, ry, turn: the oval it covers; its ragged edge dives under the land. ways: (points, width). wet: (x, y, reach). deep: how churned it is, 1 for a swept yard, 2 for a wallow. slick: the sheet that lies where it is wettest and shines. A Mesh in the scene's metres, with no solids: the land is what one stands on."""
     from lite.rock import _noise
     from living import turned
     g = np.random.default_rng(seed); nx, ny = int(2*rx/step)+1, int(2*ry/step)+1; U, V = np.meshgrid(np.linspace(-1.04, 1.04, nx), np.linspace(-1.04, 1.04, ny)); U, V = U+g.uniform(-.25, .25, U.shape)*2/nx, V+g.uniform(-.25, .25, U.shape)*2/ny; co, si = math.cos(turn), math.sin(turn); X, Y = c[0]+U*rx*co-V*ry*si, c[1]+U*rx*si+V*ry*co; P = np.column_stack((X.ravel(), Y.ravel(), np.zeros(X.size))); n = lambda k, size, o=2: _noise(P, seed+k, size, o).reshape(X.shape); r = np.hypot(U, V)+.07*n(1, 1.6)+.04*n(2, .6)
-    H = lift+.030*n(3, 1.3)+clods*n(4, .42)+.55*clods*np.maximum(n(5, .26), 0); W = np.zeros_like(X)
-    for L, w in ways: d, _, _, _ = clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), P.astype('f4')); d = d.reshape(X.shape)/(w/2)*(1+.18*n(6, .7)); H += -.070*np.exp(-d**2)+.055*np.exp(-((d-1.35)/.30)**2)*(1+.8*n(7, .30)); W = np.maximum(W, .45*np.exp(-d**2))
-    for x, y, q in wet: d = np.hypot(X-x, Y-y)/q*(1+.2*n(8, .8)); H += -.045*np.exp(-d**4)+.025*np.exp(-((d-1.15)/.2)**2); W = np.maximum(W, .9*np.exp(-d**4))
+    lift = lift*deep; H = lift+.030*deep*n(3, 1.3)+clods*n(4, .42)+.55*clods*np.maximum(n(5, .26), 0); W = np.zeros_like(X)
+    for L, w in ways: d, _, _, _ = clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), P.astype('f4')); d = d.reshape(X.shape)/(w/2)*(1+.18*n(6, .7)); H += deep*(-.070*np.exp(-d**2)+.055*np.exp(-((d-1.35)/.30)**2)*(1+.8*n(7, .30))); W = np.maximum(W, .45*np.exp(-d**2))
+    for x, y, q in wet: d = np.hypot(X-x, Y-y)/q*(1+.2*n(8, .8)); H += deep*(-.045*np.exp(-d**4)+.025*np.exp(-((d-1.15)/.2)**2)); W = np.maximum(W, .9*np.exp(-d**4))
     H = .045+.03*np.logaddexp(0, (H-.045)/.03)          # however deep a trough, the land beneath never shows through it
     edge = np.clip((1-r)/.10, 0, 1); Z = ground(X, Y)+H*edge-.10*(1-edge)**1.5; W = np.clip(W+.35*np.clip((lift-.05-H)/.05, 0, 1), 0, 1)
     col = np.asarray(tint)*((1+.12*n(9, 2.2)+.10*n(10, .35))*(1-.66*W)*(1+.9*np.clip(H-lift, -.05, .06)*6*.4))[..., None]; G = np.stack((X, Y, Z), -1); keep = r < 1.04; m = Mesh(); Q = np.zeros((ny+2, nx+2, 3)); del Q

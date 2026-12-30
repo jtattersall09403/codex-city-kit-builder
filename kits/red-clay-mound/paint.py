@@ -23,7 +23,7 @@ CLAYS = {
 SWEPT = dict(RcRed=(.0016, 1.), RcOchre=(.0016, 1.), RcSlip=(.0013, .8), RcTrodden=(.0014, 1.3), RcCoil=(.0020, .9))          # how deep the hands went, and how wide
 
 
-UNDER = dict(RcRed=(104, 56, 40), RcOchre=(124, 86, 58), RcSlip=(150, 116, 84), RcTrodden=(78, 50, 38), RcCoil=(84, 48, 38))          # what shows where the coat is off
+UNDER = dict(RcRed=(124, 72, 52), RcOchre=(138, 98, 66), RcSlip=(164, 126, 90), RcTrodden=(86, 58, 44), RcCoil=(100, 60, 46))          # what shows where the coat is off
 SPALLS = dict(RcRed=5, RcOchre=5, RcSlip=6, RcTrodden=0, RcCoil=3)
 
 
@@ -92,9 +92,40 @@ def bank(n=2048):
     k = np.asarray(I.filter(ImageFilter.GaussianBlur(1.4)), 'f4')/255; c = c*(1-k[..., None])+plaster.lin((134, 110, 84))*(1+.3*f(12, 40, 200))[..., None]*k[..., None]; h = h+.008*k; return c.clip(0, 1).astype('f4'), h.astype('f4'), s, m
 
 
+def rugs(n=1024):
+    """Two knotted rugs side by side, each half a sheet wide and a whole one long: borders about a field, stepped medallions down its middle, hooks and stars between, every step a knot. Worn along the middle, faded in bars where one dye lot ran out."""
+    k, H, W = 4, n//4, n//8; out = []
+    for i, (field_, dark, light, warm, cool) in enumerate((((128, 34, 26), (44, 24, 22), (206, 176, 128), (186, 112, 44), (44, 62, 74)), ((66, 42, 34), (32, 22, 20), (196, 164, 118), (142, 44, 30), (86, 92, 70)))):
+        I = Image.new('RGB', (W, H), field_); d = ImageDraw.Draw(I)
+        for a, col in ((0, dark), (3, warm), (5, dark), (7, light), (8, cool if i else field_), (21, light), (22, dark), (24, warm), (25, field_)): d.rectangle([a, a, W-1-a, H-1-a], fill=col)
+        def star(x, y, r, c1, c2):
+            for j in range(r, 0, -1): d.polygon([(x-j, y), (x, y-j), (x+j, y), (x, y+j)], fill=c1 if (j//2) % 2 else c2)
+        for s in np.arange(14.5, H-10, 12.3): [star(int(x), int(s), 5, light if int(s) % 3 else warm, dark) for x in (14, W-15)]
+        for s in np.arange(27, W-24, 12.3): [star(int(s), int(y), 5, light if int(s) % 3 else warm, dark) for y in (14, H-15)]
+        m = W//2; L = np.linspace(58, H-59, 4)
+        for q, y in enumerate(L):
+            y = int(y)
+            for r, col in ((31, dark), (29, light), (28, warm if q % 2 else cool), (21, dark), (20, field_), (13, light), (12, dark), (8, warm), (4, light)): d.polygon([(m-r*.95, y), (m-r*.55, y-r*.62), (m, y-r), (m+r*.55, y-r*.62), (m+r*.95, y), (m+r*.55, y+r*.62), (m, y+r), (m-r*.55, y+r*.62)], fill=col)
+            for sg in (-1, 1):          # hooks that stand off each medallion
+                for t_ in (-14, 0, 14): x = m+sg*(33-abs(t_)//3); d.line([(x, y+t_), (x+sg*4, y+t_), (x+sg*4, y+t_-3), (x+sg*2, y+t_-3)], fill=light if t_ else warm)
+        for y in ((L[:-1]+L[1:])/2).astype(int): [star(int(x), int(y), 6, warm, dark) for x in (m-24, m+24)]; star(m, int(y), 4, light, cool)
+        a = np.asarray(I, 'f4'); a = np.where((np.arange(W) < m)[None, :, None], a, a[:, ::-1]); out.append(a)
+    a = np.repeat(np.repeat(np.concatenate(out, 1), k, 0), k, 1); c = plaster.lin(a/255*255); f = lambda q, u, v, e=1.: field.noise(660+q, u, v, e, shape=(n, n)); y, x = np.mgrid[0:n, 0:n].astype('f4'); u = (x % (n/2))/(n/2); bars = 1+.10*f(1, 2, 14)[:, :1]; worn = np.exp(-((u-.5)/.20)**2)*np.clip(.6+.7*f(2, 2, 9), 0, 1.3); knot = np.abs(np.sin(x*math.pi/k))*(.55+.45*np.abs(np.sin(y*math.pi/k))); pile = .82+.30*knot+.10*f(3, 60, 400)
+    c = c*(bars*pile)[..., None]; c = c*(1-.34*worn[..., None])+plaster.lin((150, 122, 92))*(.34*worn*pile)[..., None]; dirt = field.ease(f(4, 2, 8), .7, 1.6)*.35; c = c*(1-dirt[..., None]); return c.clip(0, 1).astype('f4'), (.0022*knot*(1-.6*worn)+.0007*f(5, 80, 400)).astype('f4'), 0*x, 2., None, None
+
+
+def fret(n=512):
+    """A panel of pierced wood: rings that pass over and under one another, a rosette in each, cut through; for a screen."""
+    c, h, s, m = wood.timber(wood.Wood(base=(112, 74, 48), grey=.10, smoke=.25, wear=.4, checks=.2, knots=1., tool='planed', seed=64))[:4]; c, h = (np.concatenate([a[n:n+n//2, :n], a[n:n+n//2, n:2*n]]) for a in (c, h)); y, x = np.mgrid[0:n, 0:n].astype('f4')/n*4; best = np.full((n, n), 9., 'f4'); up = np.zeros((n, n), 'f4')
+    for o in (0, .5):
+        X, Y = (x+o) % 1-.5, (y+o) % 1-.5; r = np.hypot(X, Y); a = np.arctan2(Y, X)
+        for d, lift in ((np.abs(r-.46), .5+.5*np.sin(a*4+o*6)), (np.abs(r-.17-.055*np.cos(a*8 if o else a*4)), .5), (np.where(r < .46, np.abs(np.sin(a*2+math.pi/4))*r+(r < .20)*.2, 9.), .3)): q = d < best; best = np.where(q, d, best); up = np.where(q, lift, up)
+    edge = np.minimum.reduce([x, 4-x, y, 4-y]); best = np.minimum(best, np.maximum(edge-.02, 0)); wide = .052; on = (best < wide).astype('f4'); round_ = np.sqrt(np.clip(1-(best/wide)**2, 0, 1)); c = c*(.55+.55*round_)[..., None]; return c.clip(0, 1).astype('f4'), (h*.4+.007*round_+.003*up*on).astype('f4'), 0*x, .5, on, None
+
+
 def mud(n=2048):
     """Wet brown mud drawn over by fingers: rows of four strokes, each row at its own slant, worn nearly smooth in places."""
-    c, h, s, m = plaster.plaster(P(base=(92, 75, 59), under=(70, 56, 44), washes=(((112, 93, 73), .22), ((74, 59, 47), .22)), beneath='mud', beneathcolour=(70, 52, 38), joint=(50, 38, 30), grain='clay_plaster', relief=.0022, trowel=.15, wave=.010, drift=.14, flaked=.03, fallen=0., cracks=.35, shine=.22, seed=75), n)
+    c, h, s, m = plaster.plaster(P(base=(114, 82, 57), under=(84, 60, 43), washes=(((136, 100, 70), .24), ((90, 64, 46), .24)), beneath='mud', beneathcolour=(70, 52, 38), joint=(50, 38, 30), grain='clay_plaster', relief=.0022, trowel=.15, wave=.010, drift=.14, flaked=.03, fallen=0., cracks=.35, shine=.22, seed=75), n)
     g = np.random.default_rng(75); I = Image.new('L', (n, n), 0); d = ImageDraw.Draw(I); px = n/4.
     for y in np.arange(.12, 4, .30):
         for x in np.arange(g.uniform(0, .3), 4.2, .36):
@@ -104,7 +135,7 @@ def mud(n=2048):
                 for ox in (-n, 0, n):
                     for oy in (-n, 0, n): d.line([(u+ox, v+oy) for u, v in q], fill=int(g.uniform(150, 255)), width=max(2, int(.017*px)), joint='curve')
     k = np.asarray(I.filter(ImageFilter.GaussianBlur(.004*px)), 'f4')/255; k *= field.ease(field.noise(76, 2, 9, shape=(n, n)), -.9, .7); rim = np.clip(field.blur(k, 9)-k, 0, 1)
-    return c*(1-.30*k+.30*rim)[..., None], h-.0060*k+.004*rim, np.clip(s+.10*k, 0, 1), m
+    c, h = cracked((c*(1-.36*k+.34*rim)[..., None]).astype('f4'), (h-.0085*k+.0055*rim).astype('f4'), 761, .46, .32, n, under=(66, 46, 34)); return c, h, np.clip(s+.10*k, 0, 1), m
 
 
 def coats(n=1024):
@@ -166,7 +197,7 @@ def glazed(n=1024):
 COILS = P(base=(134, 82, 60), under=(104, 62, 54), washes=(((158, 102, 72), .30), ((100, 66, 64), .30)), beneath='mud', beneathcolour=(96, 50, 40), joint=(62, 38, 32), grain='clay_plaster', relief=.0024, trowel=.2, wave=.006, drift=.10, flaked=.02, fallen=0., mends=.03, cracks=.35, seed=78)          # a kiln's wall: orange over purple and grey, where nobody smoothed it
 S = masonry.Stone
 BLOCKS = S(base=(92, 84, 80), pale=(132, 122, 112), joint=(48, 44, 42), others=(((108, 92, 80), .22), ((76, 72, 74), .2)), grain='dark_rock', high=(.34, .58), long=(.55, 1.35), split=.12, chips=.7, tool='comb', tooled=.45, vary=.6, deep=.016, proud=.008, corner=.018, gap=.012, moss=.12, stain=.5, belly=.006, seed=77)
-MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcBank': lambda: (*bank(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
+MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcRug': lambda: rugs(), 'RcFret': lambda: fret(), 'RcBank': lambda: (*bank(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
         'RcBrick': lambda: (*masonry.stone(S(base=(142, 84, 56), pale=(176, 116, 80), joint=(96, 64, 48), others=(((120, 68, 48), .3), ((164, 108, 74), .2)), grain='rock_05', high=(.10, .14), long=(.26, .40), gap=.018, deep=.014, proud=.010, corner=.026, crooked=.009, chips=.9, flush=.35, pits=.5, seed=76), 1024), None, None),
         'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.080, .042, .030), (.30, .155, .098), (.50, .30, .20)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
         'RcDunmer': lambda: (*masonry.stone(BLOCKS), None, None),

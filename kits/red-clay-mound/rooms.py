@@ -16,7 +16,7 @@ from shapely.geometry import LineString, Polygon
 import clay
 import earth
 from clay import Along, Round
-from stock import BAND, BANDS, BRICK, CARVED, COIL, COAT, DARK, FIBRE, KIND, MUD, RED, SLIP, TROD, WOOD, weather
+from stock import BAND, BANDS, BRICK, CARVED, COIL, COAT, DARK, FIBRE, KIND, METAL, MUD, RED, SLIP, TROD, WOOD, weather
 from lite import collide, cover, craft, shade, works
 from lite.mesh import Mesh
 
@@ -29,6 +29,13 @@ class Room(earth.Site):
     """A hollow in the earth. floors: (outline or None, height); ways: lines with their heights and widths; reserves, lights, spots: rows for its record."""
     def __init__(self, name, seed=0, wall=RED, climate=INSIDE, uneven=(.05, 1.5), hand=(.021, .4)):
         super().__init__(name, seed, wall, climate, True, uneven, hand); self.hidden, self.late = [], []; self.age = {}; self.fit = Mesh(); self.reserves, self.lights, self.spots, self.levels, self.ways, self.chambers, self.waters, self.free = [], [], [], set(), [], [], [], []
+
+    def fire(self, kind, at, width=None, **k):
+        r = super().fire(kind, at, width, **k)
+        if kind == 'candle':          # a wick needs something to stand in: a pinched dish of clay, its oil dark
+            from living import turned
+            turned(self.fit, RED, [(.001, -.004), (.040, -.004), (.062, .012), (.066, .024), (.058, .025), (.046, .012), (.001, .008)], [.7, .75, .9, 1., .85, .3, .22], 14, r['at'], lump=.04, seed=len(self.fires))
+        return r
 
     def hold(self, id, role, at, turn, size, z=0., built=True): self.reserves.append(dict(role=role, id=id, position=[*np.round(np.asarray(at, float)[:2], 3).tolist(), round(z, 3), round(turn, 4)], extent=[round(float(v), 3) for v in size], built=built)); return self
 
@@ -338,10 +345,14 @@ def tool_shelf(s, a, z=1.45, w=1.1, c=(0, 0), seed=0, pots=True):
     if pots:
         x = -w/2+.12
         while x < w/2-.1: r = g.uniform(.085, .125); takes.pot(s.m, p+v*(x+r)-o*.13+[0, 0, .004], r, r*g.choice([1., 1.7, 2.4]), g.random() < .3, int(g.integers(99))); x += 2*r+g.uniform(.02, .08)
-    for i in range(6):
-        x = -w*.40+w*.8*i/5; q = p+v*x-o*.05-[0, 0, .16]; works.pole(s.m, q+o*.12, q-o*.05, .010, WOOD, sides=5, seed=i); L = g.uniform(.16, .30); e = q-o*.035-[0, 0, L]; works.pole(s.m, q-o*.035, e, .011, WOOD, sides=5, seed=i+20, taper=1.); h = g.uniform(.05, .10)
-        craft.member(s.m, e, e-[0, 0, h*1.6], h, .014, WOOD, f'board{i % 4}', col=g.uniform(.6, 1.), seed=i, arris=.004, up=tuple(o))
-
+    for i, k in enumerate(('paddle', 'loop', 'rib', 'knife', 'paddle', 'loop', 'brush')):          # what a potter's hand reaches for, each hung by its cord
+        q = p+v*(-w*.42+w*.84*i/6)-o*.05-[0, 0, .15]; works.pole(s.m, q+o*.12, q-o*.045, .009, WOOD, sides=6, seed=i); e = q-o*.036-[0, 0, .05]; craft.rope(s.m, [e-[0, 0, .01], q-o*.03+[0, 0, .012], e-[0, 0, .01]+v*.006], .003, FIBRE, sides=4, tail=False); L = g.uniform(.15, .22); f = e-[0, 0, L]; col = g.uniform(.6, .95)
+        works.pole(s.m, e, f, .0095, WOOD, sides=8, seed=i+20, taper=1.2, col=col)
+        if k == 'loop': craft.rope(s.m, [f+v*.030*math.sin(t)-[0, 0, .034-.034*math.cos(t)] for t in np.linspace(0, math.tau, 13)], .0035, METAL, 'bar', sides=5, col=.7, tail=False)
+        elif k == 'brush': [craft.rope(s.m, [f+v*.004*j, f+v*.007*j-[0, 0, .03], f+v*.009*j-[0, 0, .05]], .003, FIBRE, 'bark', sides=4, col=.35, tail=False) for j in range(-2, 3)]; craft.bind(s.m, f, (0, 0, 1), .012, 3, FIBRE, .003)
+        else:
+            A = dict(paddle=[(.012, 0), (.034, .03), (.040, .08), (.036, .13), (.018, .15)], rib=[(.010, 0), (.036, .02), (.042, .05), (.030, .08), (.012, .09)], knife=[(.011, 0), (.015, .02), (.017, .10), (.010, .14), (.002, .16)])[k]; G = np.array([[f+v*sg*x*(1 if k != 'knife' or sg > 0 else .4)-[0, 0, y] for sg in (-1, -.5, 0, .5, 1)] for x, y in A]); G = G-o*.006*np.array([0, .8, 1, .8, 0])[None, :, None]; mt = METAL if k == 'knife' else WOOD; row = float(mt.v('bar' if k == 'knife' else 'beam0', .5)); U = np.stack((np.array([[y*.5+i*.1 for _ in range(5)] for _, y in A]), np.array([[row+.012*j for j in range(5)] for _ in A])), -1)
+            for back in (0, 1): m_ = Mesh(); H_ = G+o*.010*back; m_.grid(mt.mat, H_, U, col*(1-.4*back), True, flip=(np.cross(H_[1, 1]-H_[1, 0], H_[2, 0]-H_[1, 0]) @ o > 0) != bool(back)); s.m.add(m_)
 
 def bunch(m, at, long=.55, r=.10, col=(.62, .46, .24), seed=0, kind='reed'):
     """A bunch tied up to dry, its zero where it hangs. In a room it is laid by takes.lay, so that it can be harvested there. kind: reed, or leaf: a sprig of the kit's own leaves. Tried: the game's herb bunches; at their length a tall visitor

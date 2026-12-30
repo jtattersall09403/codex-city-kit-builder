@@ -160,26 +160,20 @@ def ware(m, at, out, n=5, wide=1., seed=0, tall=.34, kinds=None, size=1.):
         takes.lay(m, k, (*(np.asarray(at[:2], float)-out*(r*e+g.uniform(.01, .05))+v*x), at[2]+.003), g.uniform(0, 6), e); x += r*e+g.uniform(.004, .03); i += 1
 
 
-def rug(l=2.6, w=1.8, seed=0, rows=('red', 'yellow', 'brown'), col=1., ends=(-1, 1)):
-    """A woven carpet of three borders about a field, worn paler down its middle, lying as cloth lies on an uneven floor, its two ends knotted."""
-    m = Mesh(); g = np.random.default_rng(seed); q = g.uniform(0, 6, 4); up = lambda x, y: .012+.006*math.sin(x*4+q[0])*math.cos(y*5+q[1])+.004*math.sin(x*11+y*7+q[2])+.030*(2*abs(x)/w)**9*(2*abs(y)/l)**9; ins = (0, .16, .24, .44)
-    def strip(x0, y0, x1, y1, across, row, v0, v1):          # from an outer edge inward
-        d = np.array([x1-x0, y1-y0]); L = math.hypot(*d); d = d/L; n = np.array([-d[1], d[0]]); N = max(2, round(L/.22)); a, b = across; P = []; U = []
-        for t in (a, (a+b)/2, b):
-            r = [np.array([x0, y0])+d*(t+(L-2*t)*i/N)+n*t for i in range(N+1)]; P.append([(*p, up(*p)) for p in r]); U.append([(float((p-[x0, y0]) @ d)*.9+.13*seed, float(_v(row, v0+(v1-v0)*(t-a)/(b-a)))) for p in r])
-        P = np.array(P); s = .80+.22*np.exp(-(P[..., 0]/.4)**2)+.05*np.sin(P[..., 1]*9); m.grid(CLOTH_, P, np.array(U), (s*col)[..., None]*WORN, True)
-    C = [(-w/2, -l/2), (w/2, -l/2), (w/2, l/2), (-w/2, l/2)]
-    for i, row in enumerate(rows):
-        for a, b in zip(C, C[1:]+C[:1]): strip(*a, *b, (ins[i], ins[i+1]), row, (.05, .52, .30)[i], (.45, .90, .80)[i])
-    X, Y = w/2-ins[-1], l/2-ins[-1]; nx = max(1, round(2*X/.46)); S = np.linspace(-X, X, 2*nx+1); T = np.linspace(-Y, Y, max(3, round(2*Y/.25))+1); P = np.array([[(x, y, up(x, y)) for x in S] for y in T]); U = np.array([[(y*.9, float(_v(rows[0], .10+.75*(i % 2)))) for i, x in enumerate(S)] for y in T]); m.grid(CLOTH_, P, U, (.86+.20*np.exp(-(P[..., 0]/.4)**2)*col)[..., None]*WORN*.96, True)
+def rug(l=2.6, w=1.3, seed=0, col=1., ends=(-1, 1)):
+    """A knotted rug, one of two by seed: it lies as cloth lies on an uneven floor, a corner turned up, its two ends knotted off. Twice as long as wide, or it is drawn out."""
+    m = Mesh(); g = np.random.default_rng(seed); q = g.uniform(0, 6, 4); S, T = np.linspace(-.5, .5, 9), np.linspace(-.5, .5, 13); lift = .05*g.uniform(.4, 1.2, 4)
+    up = lambda x, y: .014+.007*math.sin(x*4+q[0])*math.cos(y*5+q[1])+.004*math.sin(x*11+y*7+q[2])+sum(k*max(0., 1-math.hypot((x-a*w/2)/.30, (y-b*l/2)/.34))**1.6 for k, (a, b) in zip(lift, ((-1, -1), (1, -1), (1, 1), (-1, 1))))
+    P = np.array([[(w*s+.012*math.sin(t*9+q[3]), l*t+.012*math.sin(s*7), up(w*s, l*t)) for s in S] for t in T]); U = np.array([[(.5*(seed % 2)+.004+.492*(s+.5), .004+.992*(t+.5)) for s in S] for t in T]); m.grid('RcRug', P, U, np.full(P.shape[:2], .95*col), True, flip=False)
+    ring = [*P[0], *P[1:, -1], *P[-1, -2::-1], *P[-2::-1, 0]]; down = [(*p[:2], -.002) for p in ring]; m.grid(CLOTH_, np.array([ring, down]), np.stack(np.broadcast_arrays(np.linspace(0, 2, len(ring))[None], np.array([float(_v('brown', .2)), float(_v('brown', .24))])[:, None]), -1), .35, True, flip=True)
     for sg in ends:
-        for _ in range(int(w/.03)): x = g.uniform(-w/2, w/2); a = np.array([x, sg*l/2, .012]); cover._spike(m, a-[0, sg*.02, 0], a+[g.uniform(-.02, .02), sg*g.uniform(.05, .09), -.008], .006, FIBRE, g, g.uniform(.7, 1.05))
+        for _ in range(int(w/.018)): x = g.uniform(-w/2, w/2); a = np.array([x, sg*l/2, up(x, sg*l/2)-.003]); cover._spike(m, a-[0, sg*.02, 0], a+[g.uniform(-.02, .02), sg*g.uniform(.05, .11), -.008], .006, FIBRE, g, g.uniform(.7, 1.05))
     return m
 
 
-def hanging(w=.8, h=1.6, seed=0, rows=('red', 'yellow', 'brown')):
+def hanging(w=.8, h=1.6, seed=0):
     """A cloth for a wall: a rod through its head, a cord to hang it by, three borders about a field, a deep fringe; it hangs in slow waves. Its top is at 0, its back to +y."""
-    m = Mesh(); r = rug(h, w, seed, rows, ends=(-1,))
+    m = Mesh(); r = rug(h, w, seed, ends=(-1,))
     for k, L in r.parts.items():
         for P, U, C, N in L: x, y, z = P[..., 0], P[..., 1], P[..., 2]; m._put(k, np.stack((x, -.03-z-.018*np.sin(x*9+seed)*(1-y/h)/1.5, y-h/2), -1), U, C, np.stack((N[..., 0], -N[..., 2], N[..., 1]), -1))
     works.pole(m, (-w/2-.10, -.05, .01), (w/2+.10, -.05, .01), .020, WOOD, seed=seed, taper=1., col=.6); [turned(m, WOOD.mat, [(.001, -.03), (.03, -.012), (.03, .012), (.001, .03)], .6, 10, (x, -.05, .01)) for x in (-w/2-.10, w/2+.10)]; craft.rope(m, [(-w/2, -.05, .03), (0, -.02, .24), (w/2, -.05, .03)], .007, FIBRE, sides=5, tail=False); return m
@@ -194,12 +188,7 @@ def screen(w=.62, h=1.75, leaves=3, fold=.42, seed=0):
         for z in (.08, .52, 1.0, h-.10): bar(e(.03, z), e(w-.03, z), .036, .05, .6)
         for x in (.13, .31, .49): craft.member(m, e(w*x/.62, .10), e(w*x/.62, .50), w*.275, .016, WOOD, f'board{int(x*7) % 4}', col=.55+.1*(i % 2), arris=.003, seed=int(x*50)+i, up=tuple(n))
         for z0, z1 in ((.545, .975), (1.025, h-.125)):
-            H = z1-z0; W = w-.088; k = max(2, round(W/.12))
-            for sg in (-1, 1):
-                for t in np.arange(-k, 2*k+1):
-                    x0 = W*t/k; q = [(x, z) for x, z in ((x0+sg*s*H, s*H) for s in np.linspace(0, 1, 41)) if 0 <= x <= W]
-                    if len(q) > 3: craft.member(m, e(.044+q[0][0], z0+q[0][1])+n*sg*.005, e(.044+q[-1][0], z0+q[-1][1])+n*sg*.005, .016, .012, WOOD, 'board2', col=.66, arris=0., seed=int(t)+7, up=tuple(n))
-            for x in np.arange(.5, k)/k: turned_ = e(.044+W*x, (z0+z1)/2)-n*.014; m.lathe(WOOD.mat, turned_-[0, 0, .013], [(.001, 0), (.016, .013), (.001, .026)], 6, .7)
+            W, H = w-.080, z1-z0; o_ = e(.040, z0); u_, k_ = float(i % 2)*.13, .5/(w-.08); m.quad('RcFret', o_, o_+u*W, o_+u*W+[0, 0, H], o_+[0, 0, H], [(0, .02), (W*k_*1.98, .02), (W*k_*1.98, .02+H*k_*1.98), (0, .02+H*k_*1.98)], .8)
         A = np.linspace(0, math.pi, 9); L = [e(w/2-(w/2-.02)*math.cos(t), h-.02+.13*math.sin(t)**1.5) for t in A]; [craft.member(m, a_, b_, .034, .05, WOOD, 'beam1', col=.6, arris=.004, seed=j) for j, (a_, b_) in enumerate(zip(L, L[1:]))]; bar(e(w/2, h-.05), e(w/2, h+.10), .10, .022, .66, 'board2')
         m.solid(p+u*w/2+[0, 0, h/2], (w, .06, h), a); p = p+u*w
     return m

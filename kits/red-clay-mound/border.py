@@ -5,7 +5,7 @@ import numpy as np
 
 import clay
 import rooms
-from stock import CARVED, DARK, DUNMER, FIBRE, SLIP, TROD, WHITE, WOOD
+from stock import CARVED, DARK, DUNMER, FIBRE, METAL, SLIP, TROD, WHITE, WOOD
 from lite import cover, craft, works
 from lite.mesh import Mesh
 
@@ -90,7 +90,7 @@ def white_arch(s, at, a, w=5., h=7.5, thick=1.1, broken=False):
     if broken: q = clay.ragged(clay.blob(at+v*(w/2+.6)+[0, 0, h+.4], (2.4, 2.4, 2.6)), 5, .7, .3); s.b.dig(q, k=0.)
 
 
-DARKER = (.235, .205, .20)          # Dunmer plaster: the pale sheet with soot and ash in it
+DARKER = (.17, .225, .37)          # Dunmer plaster: the pale sheet with soot and ash in it
 
 
 def hall(s, w=9., d=7., high=3.6, piers=(4, 3)):
@@ -126,14 +126,15 @@ def hood_hearth(s, at, high, w=2.5, deep=.95):
     x, y = at; b = s.b; b.put(clay.block((x, y-deep/2+.05, .62), (w, deep, 1.44), 0, .03), clay.block((x, y-deep/2-.05, 1.40), (w+.30, deep+.20, .22), 0, .03), clay.block((x, y-deep/2-.18, .07), (w+.2, deep+.56, .18), 0, .03), k=0.)
     for sg in (-1, 1): b.put(clay.drum((x+sg*(w/2-.10), y-deep+.02), .17, .1, 1.32, 0, 0, uneven=0., soft=.03), k=0.)
     def f(P): h = np.clip((P[:, 2]-1.5)/(high-1.5), 0, 1); k = (1-h)**2.2; return np.maximum(np.maximum(np.abs(P[:, 0]-x)-(.46+(w/2-.42)*k), np.abs(P[:, 1]-y)-(.36+(deep-.36)*k)), np.maximum(1.45-P[:, 2], P[:, 2]-high-.1))*.8
-    b.put(clay.Shape(f, (x-w/2, y-deep, 1.45), (x+w/2, y+.4, high+.1)), k=.03); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < w/2) & (C[:, 1] > y-deep-.02) & (C[:, 1] < y+.1) & (C[:, 2] > 1.52) & (f(C) < .03), SLIP, (.30, .26, .235)); b.band(clay.Along([(x-w/2-.15, y-deep), (x+w/2+.15, y-deep)], .30), 1.02, .27, (.862, .986), CARVED, 1.)
+    b.put(clay.Shape(f, (x-w/2, y-deep, 1.45), (x+w/2, y+.4, high+.1)), k=.03); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < w/2) & (C[:, 1] > y-deep-.02) & (C[:, 1] < y+.1) & (C[:, 2] > 1.52) & (f(C) < .03), SLIP, (.20, .26, .41)); b.band(clay.Along([(x-w/2-.15, y-deep), (x+w/2+.15, y-deep)], .30), 1.02, .27, (.862, .986), CARVED, 1.)
     b.dig(clay.door((x, y-deep/2+.1, .16), 0, 1.42, .98, deep+.5), k=0.); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < .715) & (C[:, 1] > y-deep+.02) & (C[:, 1] < y+.6) & (C[:, 2] < 1.16), 'RcBrick', (.40, .34, .31)); s.fire('hearth', (x, y-deep/2+.05, .20), .9, id='hearth', light_at=[x, y-deep-.45, .9]); s.hold('hearth', 'hearth', (x, y-deep/2), math.pi, (w+.3, deep+.35, 1.7)); s.m.solid((x, y-deep/2+.05, high/2), (w-.3, deep-.2, high)); s.soot.append((x, y-deep, 1.2, .5))
     import houses
     houses.rim(s.m, (x, y-deep-.03, .17), -math.pi/2, 1.50, 1.03, .062, DUNMER, .95, True, 3); houses.rim(s.m, (x, y-deep-.03, .17), -math.pi/2, 1.76, 1.17, .040, DUNMER, .80, True, 5)          # two rolls round the arch
     K = [(1-h_)**2.2 for h_ in np.linspace(.01, .97, 12)]; stone_ = craft.Stock(DUNMER, {'beam0': (0., .32), 'end': (.4, .5)}, 4., 'stone')
     for sg in (-1, 1):
         L = [np.array([x+sg*(.46+(w/2-.42)*q-.03), y-(.36+(deep-.36)*q)-.02, 1.5+(high-1.5)*h_]) for q, h_ in zip(K, np.linspace(.01, .97, 12))]; [craft.member(s.m, p0, p1, .10, .09, stone_, 'beam0', col=.8, seed=i_, arris=.02) for i_, (p0, p1) in enumerate(zip(L, L[1:]))]; b.put(clay.block((x+sg*(w/2-.02), y-deep-.10, 1.20), (.26, .26, .26), 0, .03), clay.block((x+sg*(w/2-.02), y-deep-.14, 1.32), (.34, .36, .12), 0, .03), k=0.)
-    s.m.lathe(DUNMER, (x, y-.80, 2.02), [(.001, .0)], 3, 1.) if False else None; b.band(clay.Along([(x-w/2-.2, y-deep+.1), (x+w/2+.2, y-deep+.1)], .50), 1.62, .30, (.8455, 1.0), CARVED, 1.1)
+    s.m.lathe(DUNMER, (x, y-.80, 2.02), [(.001, .0)], 3, 1.) if False else None; b.band(clay.Along([(x-w/2-.2, y-deep+.1), (x+w/2+.2, y-deep+.1)], .50), 1.62, .30, (.8455, 1.0), CARVED, 1.1); b.band(clay.Along([(x-w/2, y-deep*.62), (x+w/2, y-deep*.62)], .50), 2.42, .30, (.8455, 1.0), CARVED, .9, where=lambda C, n: np.abs(C[:, 0]-x) < .47)
+    import living; s.fit.add(living.embers(.44, 11, 40), (x, y-deep/2+.02, .17)); [craft.rope(s.fit, [(x+sg*.46, y-deep/2-.16, .17), (x+sg*.46, y-deep/2-.16, .42), (x+sg*.46, y-deep/2-.13, .27), (x+sg*.46, y-deep/2+.26, .27)], .018, METAL, 'bar', sides=7, col=.6, tail=False) for sg in (-1, 1)]; [works.pole(s.fit, (x-.50+.04*i, y-deep/2+dy, z_), (x+.46-.05*i, y-deep/2+dy+.03, z_+.02), r_, WOOD, sides=9, seed=i+40, col=np.array([.15, .13, .12])*(1+i % 2)) for i, (dy, z_, r_) in enumerate(((-.10, .33, .062), (.06, .33, .055), (.17, .32, .05), (-.02, .43, .052)))]
 
 
 def shrine(s, at, a, z=.98, w=.86, h=1.15):
@@ -150,4 +151,4 @@ def silk_lantern(s, at, top, colour='amber', seed=0, r=.17):
     """A Dunmer lantern of oiled silk on hoops, hung by a cord from a beam. Tried: the paper lantern, held: it comes in one colour. colour: amber, red or blue."""
     c = dict(amber=(1., .66, .30), red=(1., .22, .14), blue=(.40, .56, 1.))[colour]; at = np.asarray(at, float); h = r*(2.3 if seed % 2 else 1.5); prof = [(r*.42, 0), (r*.86, h*.16), (r, h*.42), (r*.97, h*.62), (r*.72, h*.88), (r*.40, h)]; t = Mesh(); t.lathe('RcSilk', at, prof, 12, 1.); [s.m._put('RcSilk', P, np.stack(((dict(amber=0, red=1, blue=2)[colour]+.06+.88*np.abs((U[..., 0]*1.0) % 2-1))/3, np.clip((P[..., 2]-at[2])/h, .02, .98)), -1), C, N) for P, U, C, N in t.parts['RcSilk']]
     for q, z in ((.44, 0), (.42, h)): s.m.lathe(WOOD.mat, at+[0, 0, z-.012], [(r*q*.3, 0), (r*(q+.06), 0), (r*(q+.06), .025), (r*q*.3, .025)], 10, .5)
-    [s.m.lathe(WOOD.mat, at+[0, 0, h*t-.004], [(r*k*.98, 0), (r*k*1.035, .004), (r*k*.98, .008)], 12, .4) for t, k in ((.16, .86), (.34, .97), (.52, .99), (.70, .92))]; craft.rope(s.m, [at+[0, 0, h], (*at[:2], top)], .009, FIBRE, sides=5, tail=False); s.fires.append(dict(kind='lantern', at=[round(float(q), 3) for q in at+[0, 0, h*.5]], light=colour == 'amber', fixture='built in', id=f'silk-{seed}', colour=[round(v, 2) for v in c], shadow=seed == 0, **({'strength': .28 if colour == 'red' else .5} if colour != 'amber' else {})))
+    [s.m.lathe(WOOD.mat, at+[0, 0, h*t-.004], [(r*k*.98, 0), (r*k*1.035, .004), (r*k*.98, .008)], 12, .4) for t, k in ((.16, .86), (.34, .97), (.52, .99), (.70, .92))]; craft.rope(s.m, [at+[0, 0, h], (*at[:2], top)], .009, FIBRE, sides=5, tail=False); s.fires.append(dict(kind='lantern', at=[round(float(q), 3) for q in at+[0, 0, h*.5]], light=seed == 0 or colour == 'blue', fixture='built in', id=f'silk-{seed}', colour=[round(v, 2) for v in c], shadow=seed == 0, **({'strength': .28 if colour == 'red' else .5} if colour != 'amber' else {})))
