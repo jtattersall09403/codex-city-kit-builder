@@ -6,12 +6,12 @@
   "cut-fort-5.jpg"
  ],
  "renders_sha": [
-  "8b1a1dbb7ed4846d249a06e79dcaa5e121d0f3484781494c73caa4c6cc270d55",
-  "4edb994e9c9a3d371d74222814809bfa19454f394e967601ebea10f6cf618764"
+  "518d1e3f65de57ed260b46cbe1425022800be2f157fa2f6b0f9ce84e009ff999",
+  "2dcef5a71b2473e4d3276367533a1625b2aeb385eb9f00000a55a229db0e5718"
  ],
  "whole": {
-  "says": "study: pale tooled limestone with cut bunk niches, window daylight, moulded door surround and hearth; ours has the piers and vault well made but one noisy brown rock texture, no window, timber bunks for rock niches, a flat glowing hearth and bare middle floor",
-  "score": 55
+  "says": "A full rock room with cracked relief, two good piers and a good door; study richer in carved form: rock-cut bunk niches, splayed window, hooded sooted hearth, damp and moss. Ours breaks into angular patch seams at pier heads and feet, with one crack net on everything.",
+  "score": 70
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     4
    ],
    "render": 2,
-   "there": "pocked rock ceiling and wall ledge, no window head",
-   "says": "study richer: deep rounded arris into a window head, long tool strokes and fine cracks; ours a pitted noise texture with a soft corner",
-   "score": 65
+   "there": "cracked rock ceiling meeting a broken wall",
+   "says": "study richer in form, rounding over a window head; ours is a flat junction with slab cracks",
+   "score": 70
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3
    ],
    "render": 1,
-   "there": "flared pier head into ceiling",
-   "says": "study richer in tooling and cut tally mark; ours flare well formed but smeared, faceted texture patches at the capital, no chisel fans or mark",
-   "score": 65
+   "there": "flared pier head under cracked ceiling",
+   "says": "pier head is broken into angular patches with a visible jagged ring; study flows smoothly with chisel fans and a tally mark",
+   "score": 62
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3
    ],
    "render": 1,
-   "there": "one pier head in this crop, ceiling",
-   "says": "study richer: directional tool strokes and cracks; ours uniform pitted noise, form good",
-   "score": 75
+   "there": "cracked ceiling and one flared pier head",
+   "says": "close; strong relief, but seams at the flare and crack pattern repeating",
+   "score": 76
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     4
    ],
    "render": 1,
-   "there": "flat ceiling, hard-edged alcove over the hearth end",
-   "says": "study richer: smooth rolled cornice with soot staining; ours sharp-cornered dark cut with a stepped notch and a flat shading band, no soot bloom",
-   "score": 55
+   "there": "ceiling rolling into the hearth recess",
+   "says": "good ceiling; recess edge and soot weaker than the flowing stained roll of the study",
+   "score": 70
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.2
    ],
    "render": 2,
-   "there": "flat wall with one small candle niche; a flat patterned panel at the frame edge, no window",
-   "says": "study much richer: deep splayed window with mossy sill and daylight, arched niche with wax runs; ours no window reveal, small square niche",
-   "score": 35
+   "there": "wall with one arched candle niche, clipped window panel at the edge",
+   "says": "study far richer: deep splayed mossy window and niche with wax runs; ours niche has no sill or wax and no reveal",
+   "score": 55
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.8
    ],
    "render": 1,
-   "there": "timber bunk frame set in a shallow recess, two draped blankets, block pillows",
-   "says": "study richer: two deep rock-cut niches with thick rounded lips and cut tally marks, cloaks on pegs; ours no rock bunk niches, smooth draped sheets, block pillows",
-   "score": 40
+   "there": "timber two tier bunk on a rock wall, pier",
+   "says": "study has rock-cut niches with depth and tally marks; ours is a thin frame on a flat wall (bedding not counted)",
+   "score": 55
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.5
    ],
    "render": 1,
-   "there": "plank door with straps, cloths on a line, niche, lantern",
-   "says": "study richer: door set in a deep stepped rounded surround, stone bench at the pier; ours door has no worked surround and sits against the wall with a ragged top, flat towels hang across it",
-   "score": 55
+   "there": "strapped plank door, candle niche, hung cloths, pier edges",
+   "says": "door as good; surround lacks the stepped rock reveal",
+   "score": 72
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.6
    ],
    "render": 1,
-   "there": "hearth opening, iron bar and faceted pot on chain, blown-out white back",
-   "says": "study richer: shaped smoke hood, raised hearth ledge, sooted interior, flames and coals; ours flat rectangle glowing white, no depth, ledge, soot or flame",
-   "score": 40
+   "there": "hearth with crane and pot, barrel, small niche",
+   "says": "study richer: shaped hood, depth, ledge, soot; ours mouth is a jagged faceted hole blown out white",
+   "score": 62
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9
    ],
    "render": 1,
-   "there": "dry brown floor, mossy wall foot, bunk legs",
-   "says": "study richer: moss streaks running down the wall, wet puddle with reflection; ours faint green band only, no water or damp",
-   "score": 45
+   "there": "cracked rock floor, wall foot with moss, bunk, pier foot",
+   "says": "floor relief good; no puddle or damp climbing the wall",
+   "score": 62
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     9.6
    ],
    "render": 1,
-   "there": "pier foot flaring into pocked floor with grit",
-   "says": "study floor has fine cracks and pale wear; ours pier foot is well grown into floor with grit, texture muddier and smeared",
-   "score": 70
+   "there": "pier foot flaring into cracked floor",
+   "says": "pier foot ends in sharp see-through looking shards and flat triangles; study floor and foot are clean and damp (rack not counted)",
+   "score": 58
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9
    ],
    "render": 1,
-   "there": "flat mat slab on pocked floor, stool",
-   "says": "study richer: woven mat with frayed edges and weave relief, cracked floor; ours mat a flat printed rectangle, floor blotched; no rock bench end",
-   "score": 50
+   "there": "woven mat, cracked floor, stool",
+   "says": "floor relief close to study; mat is a flat quad with no edge (furniture not counted)",
+   "score": 70
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     8
    ],
    "render": 2,
-   "there": "rock bench block beside a door leaf in dim light",
-   "says": "study richer: long smooth rounded bench with damp foot and hearth ledge; ours a short lumpy block, door leaf crowds it",
-   "score": 55
+   "there": "rock bench by a door leaf with hung cloths",
+   "says": "study bench is long and rounded with damp foot and hearth ledge; ours is one short blocky lump beside a door leaf standing off the wall",
+   "score": 58
   }
  ],
- "whole_sha": "b1f8597927608f4af378f3fb75d64dba4f6b48867b12dce71e03b350f24e5043"
+ "whole_sha": "244d8f1c7b7a2121cb7e3fecb2c7e055921d946506d1c5252b3bec9b2b4cc0c1"
 }

@@ -31,7 +31,7 @@ def inside():
     for at, yaw, s in ((P(.75, 5.0, -4.6), .3, 0), (P(2.6, 5.4, -.5), 1., 1), (P(5.2, 5.2, -4.6), 0, 1)): d.put(dress.roots, at, yaw, seed=s, drop=[2.6, 3.4][s], n=8, thick=.11, section='marsh')
     for a, z, s in ((2.35, 0, 0), (.95+.9, -2*BAY, 1), (3.6, -2*BAY, 0)): d.put(dress.wallroots, P(a, 6.24, z), a-math.pi/2, seed=s, n=6, section='marsh')
     d.put(drift.spill, P(1.5, 4.6, -2*BAY), .4, seed=0, section='fallen'); d.put(drift.fall, P(3.9, 5.0, -2*BAY), 1., seed=2, half=(1.1, .9, 1.1), n=20, section='fallen')
-    for k, (a, r_, h_) in enumerate(((-.55, 5.2, (1.2, .8)), (-1.15, 4.3, (1.3, .8)), (.35, 4.9, (1.2, .9)), (-.95, 5.5, (1.1, .5)), (1.4, 4.6, (1.2, .9)), (-1.9, 4.4, (1.3, .9)))): d.put(dress.muck, P(a, r_, 0), a, seed=k % 4, half=h_, straw=120, section='mending')
+    for k, (a, r_, h_) in enumerate(((.35, 4.9, (1.2, .9)), (-.95, 5.5, (1.1, .5)), (1.4, 4.6, (1.2, .9)), (-1.9, 4.4, (1.3, .9)))): d.put(dress.muck, P(a, r_, 0), a, seed=k % 4, half=h_, straw=120, section='mending')
     m = Mesh(); dress.line(m, P(-1.30, 6.1, 2.9), P(-.62, 6.1, 2.85), 6, 21, sag=.25, long=(.4, .75), wide=(.35, .6)); dress.line(m, P(-1.05, 3.4, 3.3), P(-.52, 6.0, 3.1), 5, 23, sag=.2, long=(.35, .6), wide=(.3, .5)); d.own('TowerWash', m, section='mending')
     for a, k, z_, h_ in ((-.80, 3, 1.55, 9), (-.60, 4, 1.72, 2)): d.put(dress.pegrail, P(a, 6.22, 0), a-math.pi/2, seed=k, wide=1.1, z=z_, hang=h_, section='fixed')
     # the crew's own, on the walls and underfoot
@@ -99,7 +99,7 @@ def outside():
     s = d.put(T.stack, (0, 2, .6), seed=11, sink=1.7); at, out = s.door; at = at+[0, 2, .6]; out = out/np.linalg.norm(out[:2]); n2 = out[:2]/np.linalg.norm(out[:2]); a = math.atan2(n2[1], n2[0]); t = np.array([-n2[1], n2[0], 0])
     q = T.SOUTH-.3; d.put(T.leaning_leaf, at-T.lean(6, 11) @ np.array([-math.sin(q), math.cos(q), 0])*.59, 0., turn=round(q+math.pi/2, 4), name='DoorOakLeaning', section='door', id='tower-landing/tower-door'); LEAF = d.refs[-1]['key']; d.door('tower-door', at+[*(n2*.15), .05], math.degrees(math.atan2(n2[0], n2[1])), 'SunkenTower', LEAF)
     R, p0, rt = s.top; at_ = lambda x, y, z: R @ np.array([x, y, z])+p0+[0, 2, .6]; m = Mesh(); g = np.random.default_rng(12)
-    [craft.member(m, at_(*(P(a, rt-.7, 2.3+.1*i))), at_(*P(a+2.7, rt*(.2 if i % 2 else .75), 2.2-.25*(i % 3))), .22, .26, W, 'beam0', seed=i, col=.5) for i, a in enumerate((.2, .9, 1.7, 2.9, 3.8, 5.1))]; C = [at_(x, y, z) for x, y, z in ((-2.6, 1.9, 6.0), (1.9, 2.1, 5.7), (2.2, -1.9, 4.9), (-2.4, -2.1, 5.2))]; [works.pole(m, c-[0, 0, 3.4], c+[0, 0, .1], .07, W, col=.75) for c in C]; m.add(wares.cloth(C, DYES, 'linen', sag=.35, hem='raw', torn=.22, tie=F, seed=3)); d.own('TowerTent', m, section='mending')
+    [craft.member(m, at_(*(P(a, rt-.7, 2.3+.1*i))), at_(*P(a+2.7, rt*(.2 if i % 2 else .75), 2.2-.25*(i % 3))), .22, .26, W, 'beam0', seed=i, col=.5) for i, a in enumerate((.2, .9, 1.7, 2.9, 3.8, 5.1))]; C = [at_(x, y, z) for x, y, z in ((-2.6, 1.9, 6.0), (1.9, 2.1, 5.7), (2.2, -1.9, 4.9), (-2.4, -2.1, 5.2))]; [craft.member(m, at_(*P(-1.9, q_, z_))-at_(0, 0, 0)*0+(at_(1, 0, 0)-at_(0, 0, 0))*x0, at_(*P(-1.9, q_, z_))+(at_(1, 0, 0)-at_(0, 0, 0))*x1, .24, .05, W, f'board{k % 4}', seed=k, col=.5+.06*(k % 5)) for z_ in (1.55, 3.35) for k, (q_, x0, x1) in enumerate((rt-.75-.26*i, -1.8-.25*(i % 3), 1.6+.3*(i % 2)) for i in range(9 if z_ < 2 else 6))]; [craft.member(m, at_(x, -rt+.5, z_-.16), at_(x, 1.5, z_-.16), .20, .24, W, 'beam0', seed=int(x*3)+9, col=.5) for z_ in (1.55, 3.35) for x in (-1.5, -.2, 1.2)]; [works.pole(m, c-[0, 0, 3.4], c+[0, 0, .1], .07, W, col=.75) for c in C]; m.add(wares.cloth(C, DYES, 'linen', sag=.35, hem='raw', torn=.22, tie=F, seed=3)); d.own('TowerTent', m, section='mending')
     top = at_(0, -.3, 3.0); d.fires.append(dict(id='tent-fire', kind='brazier', at=[float(v) for v in top], width=.7, light=True, fixture='built in', high_up=True))
     for i, (R_, p1, r1, c1, r2) in enumerate(s.ledges):                    # what grows on the ledges the lean has left
         for k in range(18):
@@ -136,6 +136,7 @@ def outside():
     land.snags(d, shape, 44, -.45, 42, 6, SCENE['views'], ((-10, -7, 34, 16, 0), (-16, -15, 20, -8, .5)))
     land.green(d, shape, 150, 46, 7, views=SCENE['views'], wet=(-.85, .6), min_r=9.5, tall=(.6, 1.7), clear=((-18, -18, 9, -10, 0),), kinds=('fern', 'leafy', 'reed', 'reed', 'shrub', 'fern'))
     land.wood(d, shape, [(-20, -21), (-23, -12), (16, 24), (-7, 21), (2, 24), (-17, 15), (36, 1), (33, 17), (-3, -33), (9, -30), *land.ring_of_trees(60, 27, 74, 8, lambda x, y: not (-20 < x < 30 and -32 < y < 0) and math.hypot(x-14, y-9) > 16, 4.4)], 7, (14, 22), .85, SCENE['views'])
+    d.dim('the next light stands too near for a second one', 'bank')
     return d
 
 

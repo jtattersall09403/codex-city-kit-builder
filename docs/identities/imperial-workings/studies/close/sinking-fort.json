@@ -1,0 +1,167 @@
+{
+ "leave": "its whole curtain wall: that is another place",
+ "study_sha": "8e8ffd820fe84ad17a4c2377d0452317d5b7b81e52fd02397c86e122cbf8f14c",
+ "renders": [
+  "sunken-watchtower-2.jpg",
+  "sunken-watchtower-1.jpg"
+ ],
+ "renders_sha": [
+  "3fd5cbd29584f4869d7273f9b0692dbed4d914943e177ea5c5ae18219b6e2104",
+  "98ca45219435dae8e86d2f8b46d5979d3d2b79979b861fec745e415c235a4748"
+ ],
+ "whole": {
+  "says": "Study is richer in the torn roof with tree and ferns through it, stepped broken walls, brick corbel arcade, ringed gate arch with full portcullis, ivy, moss and weed at the waterline. Ours gate range has deep buttresses, brick bands and arches but a tidy silhouette and dry clean stone.",
+  "score": 72
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "forest trees with hanging moss, a roof corner at the foot",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing matched.",
+   "says": "Not counted: trees and the curtain wall, which the notes leave out.",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "broken slate roof: single slates, torn hole with rafters, ridge and barge timbers, braced posts, tree and ferns breaking through",
+   "ours": [
+    5.5,
+    1.9,
+    8.1,
+    3.8
+   ],
+   "render": 1,
+   "there": "Hipped slate roof with rectangular holes, bare battens, timber end and leaf clumps at the eave.",
+   "says": "Study richer: single lifting slates, jagged torn hole, broken rafters, braced posts, tree and ferns bursting through. Ours is a flat printed slate sheet with straight-cut holes.",
+   "score": 65
+  },
+  {
+   "square": "A3",
+   "shows": "mist and tree behind broken wall tops of the curtain",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing matched.",
+   "says": "Not counted: trees and the curtain wall, which the notes leave out.",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "trees, end of the curtain wall",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing matched.",
+   "says": "Not counted: trees and the curtain wall, which the notes leave out.",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "corner of the roofed house: slit windows, brick corbel arcade, eaves with vines, buttress (trees not counted)",
+   "ours": [
+    5.0,
+    3.7,
+    6.6,
+    7.0
+   ],
+   "render": 1,
+   "there": "Buttressed corner of the gate house with brick band, narrow slit, merlon stubs, leaf clump.",
+   "says": "Study richer: corbel arcade, overhanging timber eaves, hanging vines, round-headed windows. Ours corner is good ashlar with only one brick band.",
+   "score": 72
+  },
+  {
+   "square": "B2",
+   "shows": "broken gable wall with stepped edge, brick corbel arcade, buttresses, deep ringed gate arch and portcullis, ivy",
+   "ours": [
+    6.2,
+    3.4,
+    7.8,
+    7.2
+   ],
+   "render": 1,
+   "there": "Gate bay with plain brick band, one voussoir ring, partial portcullis, door and merlons.",
+   "says": "Study richer: stepped broken gable wall, brick corbel arcade, two deep arch rings, ivy. Ours top is level and intact.",
+   "score": 64
+  },
+  {
+   "square": "B3",
+   "shows": "brick bands, slits, capped buttress, brick arches (hoarding belongs to the curtain)",
+   "ours": [
+    7.7,
+    3.2,
+    10.0,
+    7.2
+   ],
+   "render": 1,
+   "there": "Wall with one brick band, big ashlar, brick arch, pier edges and corbels.",
+   "says": "Study richer: slit windows, second brick band, proud capped buttress, moss. Ours wall face between the piers is blank. Hoarding not counted.",
+   "score": 72
+  },
+  {
+   "square": "B4",
+   "shows": "end buttresses, brick bands and brick arch at the leaning corner",
+   "ours": [
+    7.3,
+    5.5,
+    8.7,
+    7.4
+   ],
+   "render": 2,
+   "there": "Range end with stepped buttresses, two brick arches, brick band and merlons, hazy at this distance.",
+   "says": "Near in form; study has brick banding carried round the buttresses, a slit, lean and moss. Ours banding stops short of the end piers.",
+   "score": 82
+  },
+  {
+   "square": "C1",
+   "shows": "house corner pier with brick bands standing in water, roots and reeds",
+   "ours": [
+    5.0,
+    5.4,
+    6.6,
+    7.6
+   ],
+   "render": 1,
+   "there": "House corner with buttress offsets and slits behind a walkway and rope rail.",
+   "says": "Study richer: brick bands on the pier standing in water, weed, roots and reeds. Ours base is plain stone behind a walkway, no waterline growth on the masonry.",
+   "score": 68
+  },
+  {
+   "square": "C2",
+   "shows": "gate arch in water: two rings of dressed voussoirs, iron portcullis with spikes, piers with brick bands, weed",
+   "ours": [
+    6.6,
+    5.0,
+    7.9,
+    7.6
+   ],
+   "render": 1,
+   "there": "Arch with one voussoir ring, a broken top part of a portcullis, brick patch and plank door.",
+   "says": "Study richer: two dressed rings, full iron grid with spikes, banded piers, weed. Ours portcullis is a few thin bars that read as broken cards.",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "brick voussoir arch over a dark tunnel, mossed leaning pier, reeds and weed at the waterline",
+   "ours": [
+    8.2,
+    5.5,
+    9.9,
+    7.7
+   ],
+   "render": 1,
+   "there": "Brick voussoir arch with barrel soffit, a blank stone wall close behind, water.",
+   "says": "Arch itself is near equal; study has a dark tunnel, mossed leaning pier and weed. Ours opening dead-ends at a flat lit wall.",
+   "score": 78
+  },
+  {
+   "square": "C4",
+   "shows": "water, stump, fallen log, plants",
+   "ours": null,
+   "render": 1,
+   "there": "Nothing matched.",
+   "says": "Not counted: water, stump, log and free plants.",
+   "score": null
+  }
+ ],
+ "whole_sha": "f9a9209402560339aefa049f508ec1aaa25c20605734ae5a10dfce7766927d2b"
+}

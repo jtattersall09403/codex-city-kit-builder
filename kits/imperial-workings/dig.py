@@ -57,7 +57,7 @@ class Dig:
             x, y = X(i, j); w = cs.count('W'); open_ = all(c in 'OW' for c in cs); self.put(vault.pier, (x-BAY/2, y-BAY/2, z), seed=int(g.integers(3)), foot=not (open_ and 'O' in cs))
             if w: self.put(vault.shaft, (x-BAY/2, y-BAY/2, z+vault.SPRING), name='PierUpper')
             if w and deep: self.put(vault.shaft, (x-BAY/2, y-BAY/2, z-deep), name='PierFoot', high=deep)
-        done = set()
+        done, barred = set(), set()          # an arch and a grille share a side, and each is laid once
         for (i, j), c in C.items():
             x, y = X(i, j)
             if c != 'W': self.put(vault.cap, (x, y, z), int(g.integers(4))*math.pi/2, seed=int(g.integers(2)) if (i, j) not in caps else 7+(i+j) % 3, broken=caps.get((i, j), 0.))
@@ -72,7 +72,7 @@ class Dig:
                 if kind is None: kind = ('plain' if c == 'W' else 'wall') if q is None else 'open'
                 if kind in ('open', 'edge'): continue
                 if kind.startswith('grille'):
-                    if mate not in done: done.add(mate); self.put(vault.grille, (mx, my, z), yaw, seed=int(g.integers(2)), state=kind[7:] or 'shut')
+                    if mate not in barred: barred.add((i, j, s)); self.put(vault.grille, (mx, my, z), yaw, seed=int(g.integers(2)), state=kind[7:] or 'shut')
                     continue
                 if kind.startswith('bricked'): self.put(vault.face, (mx, my, z), yaw, kind='bricked', seed=0); self.put(vault.bricked, (mx-dx*.17, my-dy*.17, z), yaw, broken=kind != 'bricked-whole'); continue
                 self.put(vault.face, (mx, my, z), yaw, kind=kind, seed=int(g.integers(3)) if kind == 'wall' else int(g.integers(2)))

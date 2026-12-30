@@ -5,11 +5,11 @@
   "burnt-gold-mine-8.jpg"
  ],
  "renders_sha": [
-  "e44180ef2ec09c6dc7c7b65659800f0ada023b0cc7c072d141c34106626e2548"
+  "7b534aa8bfd4d73127b98df0d68ba703c780654738e50c3c49327a28cfbc404f"
  ],
  "whole": {
-  "says": "Near in shell and timber. Study richer: warmer weathered contrast, iron pulley wheel, window light, coiled ropes, tool wall and goods, thick rope on drum. Ours: same-size texture on walls, ropes ending in the roof with no pulley, broken crank at the winch end, sparser fitted walls.",
-  "score": 80
+  "says": "A full timber room with the same rafters, window, stove, lantern, shelves and winch, the carpentry about as good. The study is richer in the hoist (pulley wheels), the wall racks and shelves (rail, net, hung tools) and in the made detail of the stove and winch; ours walls have long plain stretches.",
+  "score": 85
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     4
    ],
    "render": 1,
-   "there": "plank wall, rail, rafters",
-   "says": "nearly equal; ours planks greyer and flatter, butt joints read as drawn lines",
-   "score": 88
+   "there": "plank wall with wall plate, tie beam and rafters",
+   "says": "equal: boards, joints and grain as rich",
+   "score": 95
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     4
    ],
    "render": 1,
-   "there": "rafters, boards, lantern rope with block, stove pipe",
-   "says": "nearly equal; pipe is a smooth chrome tube with no joints or rust, no hanging cloth",
-   "score": 85
+   "there": "rafters, roof boards, stove pipe, lantern cord and block",
+   "says": "study a little richer by the sacking hung on the wall and the knotted cord",
+   "score": 90
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     4
    ],
    "render": 1,
-   "there": "rafters, braces, post, shelves",
-   "says": "nearly equal framing; no slits or chain, post slighter",
-   "score": 85
+   "there": "wall plate, braces, roof boards, shelf",
+   "says": "about equal; study post runs through with a jointed cleat",
+   "score": 93
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3
    ],
    "render": 1,
-   "there": "rafters and two hoist ropes",
-   "says": "study has a heavy iron pulley wheel; ours ropes run into the roof boards and beam with no wheel or hanger",
-   "score": 55
+   "there": "two ropes running up into a rafter, rafters and braces",
+   "says": "study richer by the iron pulley wheels. Ours ropes end in the beam with no pulley, so the hoist does not read as worked",
+   "score": 65
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     5.2
    ],
    "render": 1,
-   "there": "leaded window with sill",
-   "says": "window as well made; flat lit pane, coil rack not beside it, washed-out wall",
-   "score": 87
+   "there": "leaded window with frame and sill",
+   "says": "window as well made; study richer by the deeper sill and peg rail of coils beside it",
+   "score": 88
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6
    ],
    "render": 1,
-   "there": "hanging lantern, stove, pipe, firewood",
-   "says": "lantern equal; ours stove is a smooth streaked drum with no door, hinges or feet, chrome pipe",
-   "score": 65
+   "there": "lantern, round iron stove with pipe, split logs",
+   "says": "study richer: stove door, hinges and banding, sacking, coat rail. Ours stove is a smooth striped drum and a loose slab stands across its front (loose things not counted)",
+   "score": 74
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6
    ],
    "render": 1,
-   "there": "tool rack with rope coils and shovel",
-   "says": "study richer: picks, hammers, rounded handles; ours flat bar tools, crude shovel, coils thin",
-   "score": 70
+   "there": "tool rail with a spade, mallet and coiled ropes under a shelf",
+   "says": "study richer: two full rails with many hung tools and a jointed post. Ours rails are mostly empty (hats left out on purpose)",
+   "score": 72
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     5.8
    ],
    "render": 1,
-   "there": "shelves on brackets with candles and jar",
-   "says": "study has a rail, net, chain coil and many goods; ours thin shelves with stub brackets on a bare wall, black drawn joint lines",
+   "there": "two thin shelves on small pegs, plank wall",
+   "says": "study richer: shelves on shaped brackets, rail, net. Ours brackets are small blocks that look detached from the shelves and there is no rail or net",
    "score": 65
   },
   {
@@ -134,9 +134,9 @@
     9
    ],
    "render": 1,
-   "there": "plank floor, rug edge, straw",
-   "says": "floor close; straw reads as black and yellow wire lines lying on the boards, rug a flat pale slab",
-   "score": 78
+   "there": "plank floor with rug and straw lines",
+   "says": "floor nearly as rich; straw shows as thin black wires (furniture not counted)",
+   "score": 90
   },
   {
    "square": "C2",
@@ -148,17 +148,17 @@
     9.4
    ],
    "render": 1,
-   "there": "plank floor, rug, straw",
-   "says": "same; straw as hard thin lines",
-   "score": 78
+   "there": "plank floor, rug edge, straw lines",
+   "says": "floor nearly as rich; straw reads as scratches or wires and the rug is a flat stiff slab (furniture not counted)",
+   "score": 86
   },
   {
    "square": "C3",
    "shows": "table of loose goods: furniture and loose things, stand-ins",
    "ours": null,
    "render": 1,
-   "there": "none",
-   "says": "table of loose goods: stand-ins, not counted",
+   "there": "nothing",
+   "says": "not counted: table of loose goods, stand-ins",
    "score": null
   },
   {
@@ -171,10 +171,10 @@
     9.4
    ],
    "render": 1,
-   "there": "winch drum with rope, plank flanges",
-   "says": "study rope is thick, deep and fills the drum; ours thinner flat-shaded coil over half the drum, flanges smooth-edged, crank pieces broken apart",
-   "score": 75
+   "there": "rope winch drum on a trestle with end flanges and a crank",
+   "says": "rope and flanges good; study richer by a full thick-laid rope and cracked end grain. Ours drum is half bare and the crank end is separate blocks that do not join",
+   "score": 78
   }
  ],
- "whole_sha": "977126a1054980a88cc4bd8c0584ecf6508194de8e838728c2e5a308a7c21555"
+ "whole_sha": "4810b9f5caeae2c5a0e2cf52f6fb5cf22ebf001d5f14f8c069da887081479a8a"
 }

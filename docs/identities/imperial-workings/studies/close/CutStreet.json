@@ -6,12 +6,12 @@
   "cut-fort-7.jpg"
  ],
  "renders_sha": [
-  "fedad3b7f416086861eca6c90e897376a4de3ed001a02ada82b19358242e0917",
-  "531b0379cdcaf4e2c18da0439da7b1afe10ab2d30dbab3711ac104ad0037d83e"
+  "c72c5552c2a8aaa55b8ce418373cc49a6bab4f490363b9f277231d65c6a3cc32",
+  "c45e3753a70c504319fed5e307c4810f84009b6ae3996b225e2646fb63c23417"
  ],
  "whole": {
-  "says": "study: rough hewn rock street with flint bands, doors sunk deep in rock, cracked floor with wet gutter; ours has doors, lanterns, washing and roots but smooth smeared walls, stuck-on frames, stick roots, faceted rubble and patchy floor (stair at end left out by note)",
-  "score": 45
+  "says": "A long rock street with doors, shutters, lanterns, washing and a gutter, nearly as full; study richer in rock form and ageing: flint bands, soot, deep reveals, fine roots, water. Ours has flat strap roots, floating black shards, faceted rubble and smeared wall texture.",
+  "score": 68
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.5
    ],
    "render": 1,
-   "there": "smooth wall over a broken arch with flat faceted slabs",
-   "says": "study much richer: flint band, deep cracks, ledges, soot; ours blurred flat plaster, hard faceted shards at the arch head",
-   "score": 30
+   "there": "smeared rock wall over a crude angular opening, floating black shards",
+   "says": "study far richer: flint nodule band, cracks, soot, timber lintel; ours is stretched texture, a paper-like lintel flap and loose shards",
+   "score": 45
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     4
    ],
    "render": 1,
-   "there": "vault with a big root bundle, washing, rope",
-   "says": "study richer: stratified broken vault with soot, chain lantern; ours smooth tunnel, roots flat jagged ribbons with needle spikes",
-   "score": 45
+   "there": "rock vault, thick hanging strap roots, washing line",
+   "says": "vault good; roots are flat straps that fill the view, no soot, shards on the wall",
+   "score": 58
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.5
    ],
    "render": 1,
-   "there": "vault, straight stick roots, washing, a bright cross-shaped light blot",
-   "says": "study much richer: layered ledges, depth of shadow, fine tapering roots; ours smooth barrel vault, angular stick roots, odd cross-shaped patch on the ceiling",
-   "score": 35
+   "there": "rock vault with a mass of strap roots",
+   "says": "study has fine branching rootlets and layered hewn rock; ours roots are broad flat blades",
+   "score": 55
   },
   {
    "square": "A4",
@@ -66,23 +66,23 @@
     3.5
    ],
    "render": 1,
-   "there": "flat wall behind a curtain of kinked stick roots",
-   "says": "study much richer: flint band, cracked faces, lintel; ours roots are bent flat strips with spikes, wall behind has no band or relief",
-   "score": 25
+   "there": "wall behind zigzag stick roots, floating shards",
+   "says": "study richer: flint band and cracks over a lintel; ours is kinked sticks and loose black triangles",
+   "score": 40
   },
   {
    "square": "B1",
    "shows": "open green panelled door in timber frame set in an irregular rock reveal, lit room behind",
    "ours": [
-    0,
-    2,
-    3,
-    7
+    8.1,
+    1.4,
+    10,
+    9.6
    ],
-   "render": 1,
-   "there": "dark broken arch with a timber barricade at the frame edge; no open door",
-   "says": "study much richer: deep irregular reveal, heavy frame, panelled door, lit room; ours flat blocky shards and black shapes inside, reads unfinished",
-   "score": 25
+   "render": 2,
+   "there": "closed plank door in a heavy timber frame, clipped at the render edge",
+   "says": "study richer: open panelled door in a deep irregular rock reveal with lit room; ours closed, flat, barely any reveal",
+   "score": 55
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7
    ],
    "render": 1,
-   "there": "plank door in square timber frame, boarded window, lantern, barrels",
-   "says": "study richer: recessed stone window niche, rubble-blocked doorway, flint band, webs; ours frames stand proud of the wall with no rock reveal, smeared wood grain",
-   "score": 50
+   "there": "plank door, shuttered window, lantern, further doors",
+   "says": "door and shutter as good; study has deeper niche, blocked doorway and rock bench (stair left out)",
+   "score": 70
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7
    ],
    "render": 1,
-   "there": "green plank door, small window, lantern, jar, cart",
-   "says": "study richer: doors sunk in moulded rock reveals, candle niche, flint band; ours frames stuck on a flat wall, no niche with candles",
-   "score": 45
+   "there": "green door, shuttered window, lantern, further doors, bench",
+   "says": "nearly as full; study has moulded rock reveals and a candle niche, ours doors sit on a flatter wall",
+   "score": 70
   },
   {
    "square": "B4",
@@ -122,23 +122,23 @@
     8
    ],
    "render": 1,
-   "there": "door with heavy frame and stick roots across it, sack in front",
-   "says": "study richer: rock reveal wrapping the frame, iron strap and handle, weathered boards; ours flat frame on the wall, striped smeared grain, roots cross the door as strips",
-   "score": 45
+   "there": "door in timber frame crossed by zigzag sticks",
+   "says": "study richer: clean worn planks, iron strap, rock closing round; ours sticks cross the leaf and the rock edge is a jagged cut",
+   "score": 55
   },
   {
    "square": "C1",
    "shows": "door threshold with worn step, rubble at wall foot, basket and jar",
    "ours": [
-    0,
-    6,
-    3.4,
-    10
+    2.6,
+    4.5,
+    4.2,
+    8
    ],
-   "render": 1,
-   "there": "smeared wall foot and flat door post on flat floor",
-   "says": "study much richer: worn threshold, stones at the foot, sculpted jamb; ours a smooth smeared block face, no threshold step or rubble",
-   "score": 30
+   "render": 2,
+   "there": "door foot buried in faceted rubble, jars",
+   "says": "study has worn threshold and rounded stones; ours rubble is sharp thin shards cutting into the door and floor (jar and basket not counted)",
+   "score": 48
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 2,
-   "there": "angular rock shards, dark flat floor patches, shallow gutter, rock edge",
-   "says": "study much richer: moulded bench, rounded fallen blocks, flags and grit, running water; ours knife-faceted shards, hard-edged brown patches like decals, dry gutter",
-   "score": 35
+   "there": "rubble heaps, cracked floor, gutter",
+   "says": "floor relief good; rubble is paper-like facets, gutter dry, no rock bench",
+   "score": 55
   },
   {
    "square": "C3",
@@ -164,24 +164,24 @@
     10
    ],
    "render": 1,
-   "there": "floor with shallow channel and hard-edged brown patches, cart",
-   "says": "study richer: cracked flags, pebbles, wet gutter; ours flat floor, brown patches with cut-out outlines, no water or flagstones",
-   "score": 40
+   "there": "cracked floor with gutter, cart, jars",
+   "says": "close; no water and little grit, gutter is a sharp even fold",
+   "score": 75
   },
   {
    "square": "C4",
    "shows": "door foot with worn stone sill, rock jamb, gritty floor",
    "ours": [
-    6.8,
-    6.8,
-    9.4,
-    10
+    2.2,
+    6,
+    3.8,
+    9.4
    ],
    "render": 1,
-   "there": "door foot behind a big sack, jagged flat rock jamb",
-   "says": "study much richer: worn stone sill and curb, rounded jamb; ours no sill, jamb a saw-toothed flat slab",
-   "score": 35
+   "there": "door foot, thin stone sill, bench, jagged rock jamb",
+   "says": "study richer: worn sill and rounded jamb; ours sill is a flat slab and the jamb a sawtooth edge",
+   "score": 60
   }
  ],
- "whole_sha": "6e3cdc36dea629b8cdaeba255f3e668eb921f77039332289a763d36c62892cbd"
+ "whole_sha": "89f8cc337a1485dba632803c2f2282bb0c295e2a1db017146794fe33ab7033a4"
 }

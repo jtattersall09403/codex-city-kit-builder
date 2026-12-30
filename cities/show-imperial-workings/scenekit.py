@@ -62,6 +62,11 @@ class Space(Dig):
             for P, *_ in self.pieces_(r['key']).merged().values(): out.append(P.reshape(-1, 3)*r['scale'] @ R.T+r['at'])
         return np.concatenate(out).reshape(-1, 3, 3).astype('f4')
 
+    def dim(self, why, *ids):
+        """Fires and lamps that burn but throw no light of their own: another stands within 8.4 m and lights the place for both."""
+        for f in self.fires:
+            if f['id'] in ids: f.update(light=False, why=why)
+
     def record(self):
         lo, hi = np.min([z['lo'] for z in self.zones], 0), np.max([z['hi'] for z in self.zones], 0)
         if self.bounds: lo, hi = np.minimum(lo, self.bounds[0]), np.maximum(hi, self.bounds[1])

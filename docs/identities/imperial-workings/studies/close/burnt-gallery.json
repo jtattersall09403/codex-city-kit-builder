@@ -1,0 +1,187 @@
+{
+ "leave": "its deep standing water",
+ "study_sha": "12a3b923b880920de7fff76ed0d8404e4103c75679efebfc2b512a1133afeddd",
+ "renders": [
+  "burnt-gold-mine-5.jpg",
+  "burnt-gold-mine-4.jpg"
+ ],
+ "renders_sha": [
+  "dd76f03544c9e3644774cf895f59f76ad5044b1fefe48c64677346aee48eb41c",
+  "f82e4d513c3154f2707a8e6b996047a7b9a8f7ae132a43076ff2ff382f3d66af"
+ ],
+ "whole": {
+  "says": "Timber sets, lagging, lantern, brace and wreck stand in the same gallery and the posts are good. The study is richer in the floor (bent rails, a full tipped cart, gold ore), the gold vein, fine roots and the far chamber; ours ends in a near blank rock wall and the wreck reads as loose sticks.",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "charred near post with bark, rock wall, lintel end",
+   "ours": [
+    0,
+    0,
+    2.4,
+    4.2
+   ],
+   "render": 1,
+   "there": "barked post under its lintel against rock",
+   "says": "posts nearly as rich; study a little richer by the char and crack depth",
+   "score": 90
+  },
+  {
+   "square": "A2",
+   "shows": "lintel, roof boards, curved corner timber, rock vault",
+   "ours": [
+    2,
+    0,
+    4.6,
+    3.8
+   ],
+   "render": 1,
+   "there": "lintels, curved corner timbers, roof boards, rock vault",
+   "says": "study richer by the char grain and darker joints; ours rock vault is smoother, with smeared streaks",
+   "score": 85
+  },
+  {
+   "square": "A3",
+   "shows": "hanging roots over charred lintels and roof boards",
+   "ours": [
+    3.5,
+    2.2,
+    6.2,
+    5
+   ],
+   "render": 2,
+   "there": "hanging tufts of flat pointed blades over the roof boards and lintel",
+   "says": "study richer: branching fine roots. Ours read as dry leaf blades or straw, broad and flat, not roots",
+   "score": 60
+  },
+  {
+   "square": "A4",
+   "shows": "rock vault and near right post",
+   "ours": [
+    7.2,
+    0,
+    10,
+    4.2
+   ],
+   "render": 1,
+   "there": "rock wall and vault beside the right post",
+   "says": "study richer by deeper broken rock relief; ours is flatter with soft texture",
+   "score": 84
+  },
+  {
+   "square": "B1",
+   "shows": "near left post, lagging planks, rock",
+   "ours": [
+    0.2,
+    3.4,
+    3.2,
+    7.2
+   ],
+   "render": 1,
+   "there": "near post with two lagging planks on rock",
+   "says": "close to equal; study slightly richer in plank edges",
+   "score": 92
+  },
+  {
+   "square": "B2",
+   "shows": "posts with shelf fungus, iron lantern on bracket, crate, far chamber",
+   "ours": [
+    3,
+    3.2,
+    5,
+    7
+   ],
+   "render": 1,
+   "there": "posts with small shelf fungus, lantern on iron bracket, rubble and brace behind",
+   "says": "lantern and posts as rich; study richer by larger clear fungus caps and a far chamber with depth. Ours fungus are thin small flakes",
+   "score": 80
+  },
+  {
+   "square": "B3",
+   "shows": "leaning brace, posts with fungus, planks, tipped cart rim",
+   "ours": [
+    4.4,
+    3.4,
+    7.2,
+    7
+   ],
+   "render": 1,
+   "there": "leaning brace, posts, a plank wall, rubble and a blank rock end",
+   "says": "study richer: a lit far chamber, the tipped cart rim in front, roots. Ours view stops at a plain wall",
+   "score": 70
+  },
+  {
+   "square": "B4",
+   "shows": "rough rock wall with gold vein between posts",
+   "ours": [
+    7.6,
+    4,
+    9.4,
+    7.6
+   ],
+   "render": 1,
+   "there": "rock wall between posts with scattered small yellow chips",
+   "says": "study richer: a continuous gold and quartz seam in the rock. Ours chips are separate flat flakes stuck on or floating off the face, not a vein",
+   "score": 55
+  },
+  {
+   "square": "C1",
+   "shows": "near left post and lagging planks",
+   "ours": [
+    0.2,
+    5.8,
+    3.4,
+    10
+   ],
+   "render": 1,
+   "there": "near post with slanting lagging planks",
+   "says": "close to equal; study slightly richer in post char",
+   "score": 92
+  },
+  {
+   "square": "C2",
+   "shows": "rails bent, ladder, picks, puddle, mud",
+   "ours": [
+    3.6,
+    6,
+    5.8,
+    10
+   ],
+   "render": 1,
+   "there": "straight thin rail rods, sleepers, scattered straight planks, coil of rope, rubble",
+   "says": "study richer: bent rail with a profile, ladder, picks, wet worked mud. Ours rails are thin straight rods and planks lie as clean sticks (standing water left out on purpose)",
+   "score": 58
+  },
+  {
+   "square": "C3",
+   "shows": "tipped ore cart spilling ore, chain, rail",
+   "ours": [
+    4.6,
+    6.4,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "a frame of loose planks and iron strips, a disc, a heap of pale angular stones",
+   "says": "study richer: a tipped plank cart, spilling gold ore and a chain. Ours does not read as a cart and the ore is grey faceted shards",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "rock wall with a crack between posts",
+   "ours": [
+    7.8,
+    6,
+    9.8,
+    10
+   ],
+   "render": 1,
+   "there": "rock wall with a long crack between posts",
+   "says": "study richer by grain and relief; ours is well made but smoother",
+   "score": 86
+  }
+ ],
+ "whole_sha": "d0b7210b5f8c3104282410c1413e003ccaa170a4959de712618feeb058db289d"
+}

@@ -24,7 +24,7 @@ def ward():
     for z, y in ((UP, 3), (UP/2, 2)): d.put(vault.steps, (X(6), X(y), z), w=3.2, side=False)
     d.pool([(-2.0, 2.2), (X(6)+2, 2.2), (X(6)+2, X(5)+2), (-2.0, X(5)+2)], .26)
     # the marsh comes in
-    for (i, j), z in (((2, 3), UP+3.75), ((4, 1), UP+3.7), ((1, 5), UP+3.6), ((3, 2), UP+3.7)): d.put(dress.roots, (X(i), X(j), z), .7*i, seed=i % 2, drop=[2.6, 3.4][i % 2], n=8, thick=.11, section='marsh')
+    for (i, j), z in (((2, 3), UP+3.75), ((4, 1), UP+3.7), ((1, 5), UP+3.6), ((3, 2), UP+3.7)): d.put(dress.roots, (X(i), X(j), z), .7*i, seed=i % 2, drop=[1.7, 2.1][i % 2], n=5, thick=.10, section='marsh')
     for at, yaw, s in (((-1.92, X(3), 0), math.pi/2, 0), ((-1.92, X(1), UP), math.pi/2, 1), ((X(4), 4.2-1.92, 0), math.pi, 1), ((X(3), X(5)+1.92, 0), 0, 0)): d.put(dress.wallroots, at, yaw, seed=s, n=6, section='marsh')
     for i, (at, m) in enumerate((((X(2)+.4, X(4)-.5, UP), 0), ((X(4)-.6, X(1)-.7, UP), 1), ((X(1)+.5, X(5)+.8, UP), 1), ((X(3)+.7, X(5)+1.0, 0), 0), ((-1.2, X(3), 0), 1), ((X(4), X(1)-1.1, 0), 0))): d.put(drift.spill, at, i*1.3, seed=m, section='marsh')
     for k, (x, y, z) in enumerate(((X(2)+.2, X(3)-1.3, UP+.15), (X(3)-.6, X(3)+.6, UP-.35), (X(1)+.9, X(2)+.4, UP-.1), (X(4)+.9, X(3)+1.0, UP+.2))): d.put(dress.cage, (x, y, z), k*1.1, seed=k % 2, shut=k != 2, high=round(UP+4.0-z, 2), section='fixed')
@@ -37,6 +37,7 @@ def ward():
     m = Mesh(); from lite import craft, hoist
     a, b = np.array([X(1)+2.1, X(2)+2.1, UP+2.55]), np.array([X(3)+2.1, X(2)+2.1, UP+2.55]); craft.member(m, a-[.2, 0, 0], b+[.2, 0, 0], .30, .32, W, 'beam0', col=.75); [craft.member(m, p+[s*.1, 0, -1.3], p+[s*1.2, 0, -.12], .18, .18, W, 'beam1', col=.75) for p, s in ((a, 1), (b, -1))]
     c = (a+b)/2+[.4, 0, 0]; hoist.sheave(m, c-[0, 0, .42], (0, 1, 0), .17, .08, I, 'bar'); [craft.member(m, c+[s*.0, q*.07, -.06], c+[0, q*.07, -.50], .05, .03, I, 'strap', arris=.002) for q in (-1, 1) for s in (1,)]; craft.rope(m, [c-[.17, 0, .42], c-[.17, 0, 5.4]], .02, F); hoist.hook(m, c-[.17, 0, 5.5], .11, .03, I, 'bar'); craft.rope(m, [c+[.17, 0, -.42], (X(5)-1.6, X(2)+2.0, UP+1.1)], .02, F); d.own('PrisonBeam', m, section='fixed')
+    m = Mesh(); [craft.lashing(m, c+[q, 0, 0], (1, 0, 0), .32, .34, 6, .018, F) for q in (-.55, -.12, .30, .62)]; [craft.lashing(m, p+[s*.45, 0, -.45], (0, 0, 1), .22, .22, 4, .016, F) for p, s in ((a, 1), (b, -1))]; hoist.sheave(m, c+[-.17, 0, -4.2], (0, 1, 0), .13, .07, I, 'bar'); [craft.member(m, c+[-.17, q*.06, -4.0], c+[-.17, q*.06, -4.42], .05, .02, I, 'strap', arris=.002) for q in (-1, 1)]; d.own('PrisonTackle', m, section='fixed')
     d.put(drift.winch, (X(5)-.75, X(2)+2.0, UP), -math.pi/2, w=1.1, section='fixed')
     # the old drift behind the cells, and the drain
     d.put(drift.portal, (-1.95, X(4), 0), math.pi/2, seed=1); d.put(drift.drift, (-BAY, X(4), 0), math.pi/2, kind='straight', seed=1); d.put(drift.drift, (-2*BAY, X(4), 0), math.pi/2, kind='end', seed=0)
@@ -121,9 +122,9 @@ def gate():
     # causeway: one bay has gone into the water and is bridged
     for j in range(1, 6):
         if j == 3: continue
-        d.put(vault.floor, (0, -BAY*j+1.0, Z+.02-.03*j), seed=j % 2, wear=.8, sunk=.10 if j in (2, 4) else 0.)
+        d.put(vault.floor, (0, -BAY*j+1.0, Z+.10-.03*j), seed=j % 2, wear=.8, sunk=.10 if j in (2, 4) else 0.)
         for s in (-1, 1):
-            if (j, s) not in ((2, 1), (5, -1), (4, 1)): d.put(vault.edge, (s*BAY/2, -BAY*j+1.0, Z+.06-.03*j), s*math.pi/2, seed=j % 3, rail=False, section='causeway')
+            if (j, s) not in ((2, 1), (5, -1), (4, 1)): d.put(vault.edge, (s*BAY/2, -BAY*j+1.0, Z+.14-.03*j), s*math.pi/2, seed=j % 3, rail=False, section='causeway')
     [vault.block(m_, (x, y, z), (w_, l_, .16), 'iwflag', .03, a_, .8+.1*(i % 3), '', .05, i) for m_ in (d.own('PrisonFallen', Mesh(), section='causeway'),) for i, (x, y, z, w_, l_, a_) in enumerate(((-1.3, -10.6, .10, 1.0, .8, .3), (.9, -10.2, .16, .9, 1.1, -.2), (1.4, -11.8, -.06, 1.1, .8, .7), (-1.0, -12.4, .02, 1.2, .9, -.5), (-.1, -13.5, .22, 1., .7, .1), (1.2, -13.4, .20, .8, .9, .5), (-1.7, -13.6, .12, .7, .9, 1.)))]; d.own('PrisonMud', land.yard(lambda x, y: shape(x, y)+.02, (2.0, -10.4), (13.2, .6), 3, col=(.40, .35, .28), wet=.8), section='ground'); [d.put(dress.muck, (x, y, Z+.02-.0), k*1.3, seed=k % 4, half=(1.1, .8), straw=30, chip='iwstone', section='fallen') for k, (x, y) in enumerate(((.4, -3.4), (-.7, -6.6), (.6, -8.4), (-.3, -16.2)))]; d.own('PrisonBridge', dress.gangway((-.75, -14.0, Z-.02), (-.45, -9.2, Z+.03), 1.05, seed=4, rail=False, foot=-2.), section='causeway'); d.put(drift.spill, (2.5, -10.4, -.25), .5, seed=1); d.put(drift.spill, (-2.3, -13.0, -.35), 1.5, seed=0); d.put(drift.fall, (E[0]-6.2, E[1]-7.0, -.4), .4, seed=2, section='fallen'); d.put(drift.spill, (E[0]-7.9, E[1]-5.0, -.2), 1.4, seed=0)
     # light, landings, boats
     d.lamp('gate-0', (-1.85, -.10, Z+2.35))
@@ -148,6 +149,7 @@ def gate():
     land.snags(d, shape, 34, -.3, 40, 4, SCENE['views'], ((-3, -30, 3, 0, 1.), (-24, -4, 24, 28, 0)))
     land.green(d, shape, 80, 40, 5, views=SCENE['views'], clear=((-3, -30, 3, 0, .5),), wet=(-.75, .42), min_r=6., kinds=('fern', 'leafy', 'reed', 'reed', 'shrub')); d.shape = shape
     land.wood(d, shape, [(-10, 31), (-15.5, 27), (10, 31.5), (16, 27.5), (-22, 12), (23, 9), (-5, 36), (4, 37), (-11, -23), (11.5, -24), (-23, -12), (22.5, -11.5), *land.ring_of_trees(46, 27, 74, 5, lambda x, y: not (abs(x) < 10 and y < 0) and math.hypot(x, y-12) > 25, 4.6)], 5, views=SCENE['views'])
+    d.dim('the next light stands too near for a second one', 'gate-fire', 'top-w2')
     return d
 
 

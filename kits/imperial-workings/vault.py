@@ -34,16 +34,24 @@ def block(m, c, size, mat='iwdress', arris=.025, yaw=0., col=1., skip='b', jag=0
     return m
 
 
+CLAY = np.array([1., .50, .36])
+
+
+def brick(m, p, size=(.22, .105, .072), yaw=0., col=1.):
+    """One loose brick: its own clay on every side, its arrises knocked off. The brick sheet is a wall and shows three courses on a thing this small."""
+    c = np.asarray(col, float); c = float(c.mean()) if c.ndim else float(c); k = int(abs(p[0]*911+p[1]*577+p[2]*131)*10) % 997; return block(m, p, size, 'iwdress', .009, yaw, CLAY*min(1.25, c*1.05), '', .004, k)
+
+
 def column(m, z0, z1, p, seed=0, wear=.3, col=1.):
     """A square post laid course by course: stones of unlike height, each a little out of line with the last."""
     g = np.random.default_rng(abs(int(seed))+300); z = z0; i = 0
     while z < z1-.02:
         h = g.uniform(.30, .50); h = z1-z if z1-z-h < .22 else h; c = col*g.uniform(.60, 1.14)*(np.array([1., .985, .95]) if g.random() < .7 else np.array([1.02, .94, .82])); c = c*(np.array([.84, .91, .70]) if z-z0 < .5 and g.random() < .6 else 1.); q = p+g.uniform(-.020, .014); o = g.uniform(-.008, .008, 2)
-        if i % 2 or g.random() < .3: block(m, (*o, z), (q, q, h-.012), arris=.034, seed=int(g.integers(999)), skip='b', col=c, jag=.007)
+        if i % 2 or g.random() < .3: block(m, (*o, z), (q, q, h-.012), arris=.044, seed=int(g.integers(999)), skip='b', col=c, jag=.007)
         else:
             e = g.uniform(.36, .64)*q; x = -q/2+e/2
-            for w, xx in ((e-.007, x), (q-e-.007, q/2-(q-e)/2)): block(m, (xx+o[0], o[1], z), (w-.006, q, h-.012), arris=.032, seed=int(g.integers(999)), skip='b', col=c*g.uniform(.84, 1.10), jag=.007)
-        m.box('iwstone', (0, 0, z-.03), (p-.055, p-.055, .036), 0, .85, skip='tb') if i else None; z += h; i += 1
+            for w, xx in ((e-.007, x), (q-e-.007, q/2-(q-e)/2)): block(m, (xx+o[0], o[1], z), (w-.006, q, h-.012), arris=.042, seed=int(g.integers(999)), skip='b', col=c*g.uniform(.84, 1.10), jag=.007)
+        m.box('iwstone', (0, 0, z-.03), (p-.055, p-.055, .036), 0, .42, skip='tb') if i else None; z += h; i += 1
     return m
 
 
@@ -63,7 +71,7 @@ def rib(seed=0, wear=.3, lost=0):
     for i in range(n):
         if i in gone: continue
         w = RIB+g.uniform(-.012, .012); d = g.uniform(-.012, .012)-(wear*g.uniform(.01, .05) if g.random() < wear*.4 else 0); c = g.uniform(.58, 1.14)*(np.array([1., .985, .94]) if g.random() < .7 else np.array([1.02, .93, .80])); e = .0055
-        q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .034
+        q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .042
         m.quad('iwdress', (I0[0], w-a, I0[1]), (I0[0], -w+a, I0[1]), (I1[0], -w+a, I1[1]), (I1[0], w-a, I1[1]), [(u, v), (u+2*w/k, v), (u+2*w/k, v+L/k), (u, v+L/k)], c)
         s = lambda P, q: (P[0]+a*math.cos(q), P[1]+a*math.sin(q))
         for y, f in ((-w, 1), (w, -1)):
@@ -73,7 +81,7 @@ def rib(seed=0, wear=.3, lost=0):
     for i in range(n):                                                   # the mortar behind the joints
         if i in gone: continue
         I0, I1, O0, O1 = A(t[i], IN_A+.022, IN_B+.022), A(t[i+1], IN_A+.022, IN_B+.022), A(t[i], HALF, RISE+.1), A(t[i+1], HALF, RISE+.1); w = RIB-.022
-        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .95); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .95); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .95)
+        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .60); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .60); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .60)
     if gone:                                                            # the raw ends beside the gap
         for i, s in ((min(gone), 1), (max(gone)+1, -1)):
             P = [(*A(t[i], a, b), ) for a, b in ((IN_A, IN_B), (HALF, RISE+.16))]; q = [(P[0][0], -RIB, P[0][1]), (P[1][0], -RIB, P[1][1]), (P[1][0], RIB, P[1][1]), (P[0][0], RIB, P[0][1])]; m.quad('iwstone', *(q if s < 0 else q[::-1]), None, .6)
@@ -101,7 +109,7 @@ def lip(m, h, y, deep, mat='iwbrick', col=.62, seed=0):
         L = math.dist(a, b)
         if L < 1e-4: continue
         Q = np.array([(a[0], y, a[1]), (b[0], y, b[1]), (b[0], y+deep, b[1]), (a[0], y+deep, a[1])]); U_ = [(0, 0), (L/BAY, 0), (L/BAY, deep/BAY), (0, deep/BAY)]; n = np.cross(Q[1]-Q[0], Q[2]-Q[0]); mid = (np.asarray(a)+b)/2; f = n @ [c[0]-mid[0], 0, c[1]-mid[1]] < 0; m.quad(mat, *(Q[::-1] if f else Q), U_[::-1] if f else U_, col*g.uniform(.8, 1.15))
-        if g.random() < .34: d = (c-mid)/max(np.linalg.norm(c-mid), 1e-6)*g.uniform(.0, .07); m.box(mat, (mid[0]+d[0], y+g.uniform(.05, max(.06, deep-.06)), mid[1]+d[1]-.035), (.22, .105, .07), g.uniform(-.3, .3), g.uniform(.75, 1.1), skip='')
+        if g.random() < .34: d = (c-mid)/max(np.linalg.norm(c-mid), 1e-6)*g.uniform(.0, .07); brick(m, (mid[0]+d[0], y+g.uniform(.05, max(.06, deep-.06)), mid[1]+d[1]-.035), (.22, .105, .07), g.uniform(-.3, .3), g.uniform(.75, 1.1))
 
 
 def hole(seed, r, at=(0, 0), n=15, rag=.35):
@@ -174,7 +182,7 @@ def face(kind='wall', seed=0, wear=.3):
             flat('iwglass', cut, (), y+.30, 1.); [m.beam('iwmetal', (x, y+.13, 2.28), (x, y+.13, 3.10), .025, .025, uvrow=(I.v('bar', 0), I.v('bar', 1))) for x in (-.12, 0, .12)]; m.box('iwdress', (0, y-.02, 2.19), (.70, .16, .11), 0, 1.)
     if kind == 'break':
         lip(m, np.array(cut), y, .36, seed=seed); c = np.mean(cut, 0); V = lambda Q: hollow.ball(Q, (c[0], y+.30, c[1]), (1.30, 1.25, 1.05)); hollow.skin(m, 'iwearth', V, (c[0]-1.7, y+.34, c[1]-1.3), (c[0]+1.7, y+1.9, c[1]+1.4), .16, .30, .7, seed, tris=900, col=(.60, .54, .46), open_='')
-        for i in range(20): r_ = abs(g.normal(0, .42)); m.box('iwbrick', (c[0]+g.normal(0, .5), y-.16-r_, max(0., .22-.32*r_)*g.random()), (.22, .105, .07), g.uniform(0, 3), g.uniform(.7, 1.1), skip='b')
+        for i in range(20): r_ = abs(g.normal(0, .42)); brick(m, (c[0]+g.normal(0, .5), y-.16-r_, max(0., .22-.32*r_)*g.random()), (.22, .105, .07), g.uniform(0, 3), g.uniform(.7, 1.1))
         for i in range(9): s_ = g.uniform(.12, .30); m.box('iwdress', (c[0]+g.uniform(-.6, .6), y+.45+g.uniform(0, .5), c[1]-.72+g.uniform(0, .25)), (s_*1.4, s_, s_*.8), g.uniform(0, 3), g.uniform(.5, .8), skip='')
     for x0, x1 in ([(-hw, hw)] if not way else [(-hw, -way[0]-(.2 if kind != 'portal' else 0)), (way[0]+(.2 if kind != 'portal' else 0), hw)]):              # the foot stands out, the string above it too
         if x1-x0 > .06: L = x1-x0; block(m, ((x0+x1)/2, y+.02, 0), (L, .20, foot), arris=.03, seed=seed, col=soil)
@@ -196,8 +204,8 @@ def bricked(seed=0, broken=True):
         for i in range(0): a, b = h[i], h[(i+1) % n]; m.quad('iwbrick', (b[0], y, b[1]), (a[0], y, a[1]), (a[0], y+.38, a[1]), (b[0], y+.38, b[1]), [(0, 0), (math.dist(a, b)/BAY, 0), (math.dist(a, b)/BAY, .09), (0, .09)], .62)
         A_ = np.linspace(0, math.tau, 19); D_ = np.array([[(1.35*q*(1+.15*math.sin(3*a+1)+.1*math.sin(7*a))*math.cos(a), -.55+.95*q*(1+.15*math.sin(3*a+1))*math.sin(a), h_) for a in A_] for q, h_ in ((1., -.004), (.7, .05), (.35, .13), (0, .17))]); m.grid('iwearth', D_, D_[..., :2]/BAY*2, (1.5, 1.15, .95), True)      # mortar and brick dust
         for i in range(84):
-            r = abs(g.normal(0, .55)); p = np.array([g.normal(.1, .62), -.22-r, max(0, .20-.22*r)*g.random()*2 if i < 44 else 0]); cut_ = g.random(); from drift import stone; m.box('iwbrick', p, (.22 if cut_ < .45 else g.uniform(.08, .16), .105, .072), g.uniform(0, 3), g.uniform(.55, 1.2)*np.array(fresh), skip='') if cut_ < .72 else stone(m, p+[0, 0, .03], g.uniform(.05, .15, 3), i+seed*90, 'iwbrick' if i % 3 else 'iwdress', g.uniform(.6, 1.2), .25)
-        for i in range(9): p = np.array([g.normal(.1, .4), .55+abs(g.normal(0, .3)), 0]); m.box('iwbrick', p, (.22, .105, .072), g.uniform(0, 3), g.uniform(.7, 1.1), skip='b')
+            r = abs(g.normal(0, .55)); p = np.array([g.normal(.1, .62), -.22-r, max(0, .20-.22*r)*g.random()*2 if i < 44 else 0]); cut_ = g.random(); from drift import stone; brick(m, p, (.22 if cut_ < .45 else g.uniform(.08, .16), .105, .072), g.uniform(0, 3), g.uniform(.55, 1.2)*np.array(fresh)) if cut_ < .72 else stone(m, p+[0, 0, .03], g.uniform(.05, .15, 3), i+seed*90, 'iwbrick' if i % 3 else 'iwdress', g.uniform(.6, 1.2), .25)
+        for i in range(9): p = np.array([g.normal(.1, .4), .55+abs(g.normal(0, .3)), 0]); brick(m, p, (.22, .105, .072), g.uniform(0, 3), g.uniform(.7, 1.1))
         m.solid((0, .1, .18), (2.4, .25, .36)); [m.solid((q*.98, .1, 1.1), (.44, .25, 2.2)) for q in (-1, 1)]
     else: m.solid((0, .1, 1.2), (2.4, .25, 2.4))
     return m

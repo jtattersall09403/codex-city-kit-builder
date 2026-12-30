@@ -7,13 +7,13 @@
   "drowned-prison-6.jpg"
  ],
  "renders_sha": [
-  "a890b17c24d8c1696efa7dc8c417544981492af09b55ea518a2fe237ec939201",
-  "8ee816fddcdc48e2f3269f34546fec0676b643c56425d786eb284cad61351dd9",
-  "d18ead73abeaa2e1625fc80b5d6097c34e7efe5ea25905248437197ce11cf969"
+  "b08bcd7013f0b273fc0a2e153095b53742906ab59177066932b751aa81545744",
+  "079fa47c58c87f492c33a30dba2f3c66420a375372f8250c276e47567ed33e50",
+  "e3e035e07c7c221b1db7dce15aea13a55e9e17d0efaab487f7bfcf763c1bbcb7"
  ],
  "whole": {
-  "says": "Scale and masonry weight are there. Short: no barred cell fronts anywhere; water is a flat pale sheet; pale stick roots crowd the view; a huge blurred pier fills the left of the first view; arch stones loose and jagged; no moss, wet or water streaks.",
-  "score": 65
+  "says": "Ours has the vaults and rails but lacks the study's main things: barred cell fronts, the hoist, the rooted breaks in the vault, steps and pumps. Stone is a noisy mottled lump texture where the study has cut blocks; the hanging roots read as dry straw strips.",
+  "score": 60
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     4
    ],
    "render": 3,
-   "there": "brick vaults on stone ribs, root ends at left",
-   "says": "brick as rich; ribs are lumpier with uneven, gapped voussoirs; no moss staining or water streaks",
-   "score": 85
+   "there": "Brick barrel vaults on stone arch ribs, hanging strips on the wall",
+   "says": "Brick vault good; ribs are noisy texture with sliver blocks, no springing course, no roots in the vault, no moss",
+   "score": 78
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4
    ],
    "render": 1,
-   "there": "pier capital, ribs, two plain timber beams, rope, pale roots",
-   "says": "hoist has no pulley wheel, lashings, hook or joints: two flat-sided planks stuck into the arch",
-   "score": 65
+   "there": "Pier and timber beams behind dense straw strips, a rope",
+   "says": "Study far richer: capital, coursed pier, hoist with pulley and lashings. Ours has plain plank beams and the pier is buried",
+   "score": 45
   },
   {
    "square": "A3",
@@ -54,23 +54,23 @@
     3
    ],
    "render": 2,
-   "there": "brick groin vault with stone ribs",
-   "says": "ribs are jagged, mismatched blocks that do not sit on one curve, with dark gaps; brick is stretched and blurred; no moss, no roots",
-   "score": 70
+   "there": "Brick groin vault with wide stone ribs",
+   "says": "Ribs coarse, faceted and roughly joined; no roots or staining",
+   "score": 75
   },
   {
    "square": "A4",
    "shows": "brick vault broken by a big rooted mass, stone ribs",
    "ours": [
-    1.8,
+    4,
     0,
-    5.4,
+    7.6,
     3.6
    ],
    "render": 1,
-   "there": "pale bare tree roots hanging through the vault",
-   "says": "roots are flat-lit bleached sticks with hairline twigs, ending in air; no broken brick, soil or moss where they come through",
-   "score": 50
+   "there": "Flat tan strips hanging in front of beams and vault",
+   "says": "Study has a trunk bursting through a broken vault with fine roots; ours are flat paper-like strips with no break in the brick",
+   "score": 40
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.6
    ],
    "render": 3,
-   "there": "brick wall with hanging roots, pier, lamp, pipe, flooded floor",
-   "says": "no barred cell gates, steps or wet flags; roots are a flat curtain; water is an opaque pale sheet with the paving painted on it; pipe is a smooth clay-coloured tube",
-   "score": 52
+   "there": "Brick wall with hanging strips, a niche, lantern, orange pipe, flooded floor",
+   "says": "No barred cell gates; pipe smooth flat orange; strips screen the wall",
+   "score": 45
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     9
    ],
    "render": 1,
-   "there": "piers, gallery rail, plank bridge, cage, water",
-   "says": "depth and piers good; water flat and unreflective, rails thin unjointed strips, no pump, steps, mist",
-   "score": 75
+   "there": "Mottled pier, arches, rails, plank bridge, cages, flooded floor",
+   "says": "Study richer: cut ashlar pier, stepped lower gallery, steps. Ours has lumpy noise for stone and no steps",
+   "score": 60
   },
   {
    "square": "B3",
@@ -110,22 +110,22 @@
     7.6
    ],
    "render": 1,
-   "there": "gallery with thin rail, rope, curtain, arch over water",
-   "says": "study has two storeys of barred cells and mossy ledge; ours has no cells, a blank curtain",
-   "score": 50
+   "there": "One gallery with thin rail and arches below, no cells",
+   "says": "No two storeys of barred cells; far less depth and fullness",
+   "score": 45
   },
   {
    "square": "B4",
    "shows": "barred cell wall with brick and stone jamb, lantern, rail, wet floor",
    "ours": [
-    7.4,
-    2.6,
-    10,
-    5.8
+    5.8,
+    2.4,
+    8.8,
+    5.6
    ],
    "render": 1,
-   "there": "pier, lamp, rail, rope, flat blue-grey curtain, candle",
-   "says": "no barred gates and no brick-and-stone jambs; the curtain is a flat untextured sheet",
+   "there": "Blank brick arch bay behind a rail, lantern, a cage",
+   "says": "No barred wall: the bay is flat and empty",
    "score": 40
   },
   {
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "large flag paving with deep joints, pier foot",
-   "says": "paving rich in form but uniform; no wet patches, puddle, moss, grit, lifted stone, drain",
-   "score": 75
+   "there": "Rounded flagstones with deep joints, pier foot",
+   "says": "Flags good in relief; no drain, pipe or wet sheen",
+   "score": 85
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 2,
-   "there": "rust rail on stone kerb over water",
-   "says": "rail posts simple square strips without foot or cap detail; kerb and flags have little moss or wear; water pale and flat",
-   "score": 75
+   "there": "Iron rail on a stone kerb over water",
+   "says": "Rail is flat plain bars in even rust orange; kerb blocks rough; no moss",
+   "score": 74
   },
   {
    "square": "C3",
@@ -162,23 +162,23 @@
    "ours": null,
    "render": 1,
    "there": "nothing",
-   "says": "left out on purpose: the water has taken the lower floor",
+   "says": "Dry lower floor left out on purpose",
    "score": null
   },
   {
    "square": "C4",
    "shows": "mossy brick retaining wall, pipe, heavy rail",
    "ours": [
-    7.4,
-    5.4,
-    10,
-    7.8
+    5.8,
+    5.2,
+    8.8,
+    8.2
    ],
    "render": 1,
-   "there": "brick wall under stone string course, rough arch over water",
-   "says": "arch voussoirs separate, tilted blocks with gaps; brick is a small flat patch; no moss, pipe or damp",
-   "score": 65
+   "there": "Thin brick band over rough stone arches above water",
+   "says": "Study richer: full brick retaining wall, capstones, moss, pipe. Ours has a flat brick strip and lumpy stone",
+   "score": 58
   }
  ],
- "whole_sha": "469feeb0b6948ec1d5782d3a4301a9586ad5c2c5938c7cbaf49e44030f8c1c7d"
+ "whole_sha": "51962e4fd12ecdf9b76ef87aaaa64eecf1760a64514904102e0801f7d37d9510"
 }

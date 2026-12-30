@@ -123,7 +123,7 @@ def cart(seed=0, wreck=False, fill=None):
 def stone(m, c, size, seed, mat='iwstone', col=1., jag=.12, flat=False):
     """A broken lump, no two alike: the hull of points thrown over a rounded block, so that it has large faces and small ones. A brick is only chipped."""
     from scipy.spatial import ConvexHull
-    g = np.random.default_rng(seed); s = np.asarray(size, float)/2; n = 9 if max(size) < .2 else 13; D = g.normal(size=(n, 3)); D = D/np.linalg.norm(D, axis=1)[:, None]; k = g.uniform(3., 7.); D = D/(np.abs(D)**k).sum(1)[:, None]**(1/k); V = D*s*g.uniform(1-2.2*jag, 1.05, (n, 1)); a, b, e = g.uniform(0, 6.3), g.uniform(-.5, .5)*(not flat), g.uniform(-.5, .5)*(not flat)
+    g = np.random.default_rng(seed); s = np.asarray(size, float)/2; n = 9 if max(size) < .2 else 13 if max(size) < .3 else 19; D = g.normal(size=(n, 3)); D = D/np.linalg.norm(D, axis=1)[:, None]; k = g.uniform(3., 7.); D = D/(np.abs(D)**k).sum(1)[:, None]**(1/k); V = D*s*g.uniform(1-2.2*jag, 1.05, (n, 1)); a, b, e = g.uniform(0, 6.3), g.uniform(-.5, .5)*(not flat), g.uniform(-.5, .5)*(not flat)
     Rz = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); Rx = np.array([[1, 0, 0], [0, math.cos(b), -math.sin(b)], [0, math.sin(b), math.cos(b)]]); Ry = np.array([[math.cos(e), 0, math.sin(e)], [0, 1, 0], [-math.sin(e), 0, math.cos(e)]]); V = V @ (Rz @ Rx @ Ry).T+c; H_ = ConvexHull(V); T = V[H_.simplices]; N = H_.equations[:, :3]; back = (np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0])*N).sum(1) < 0; T[back] = T[back][:, ::-1]
     ax = np.argmax(np.abs(N), 1); o = np.array([(1, 2), (0, 2), (0, 1)])[ax]; U = np.take_along_axis(T, np.repeat(o[:, None], 3, 1), 2)/BAY+g.uniform(0, 1, 2); q = np.round(N @ g.normal(size=3)*3)/3; m.tris(mat, T, U, (np.asarray(col, float)*np.ones(3))[None, None]*(.96+.13*q)[:, None, None]*np.ones((len(T), 3, 1)))
     return V
@@ -136,14 +136,15 @@ def heap(m, at, half, n, seed, mat='iwstone', col=1., big=.34, mats=None, core=T
         A = np.linspace(0, math.tau, 13); R = [(1., 0), (.78, .34), (.45, .72), (.0, .92)]; k = lambda i, j: 1+.22*(np.random.default_rng([seed, i % 12, j]).random()*2-1); G = np.array([[at+[a*r*math.cos(t)*k(i, j), b*r*math.sin(t)*k(i, j), h*q*k(i, j+5)-.03*(j == 0)] for i, t in enumerate(A)] for j, (r, q) in enumerate(R)]); m.grid('iwearth', G, G[..., :2]/BAY, .75, True); m.hull(G.reshape(-1, 3))
     for i in range(n):
         t, r = g.uniform(0, math.tau), g.uniform(0, 1)**.55; s = big*g.uniform(.45, 1.15)*(.65+.5*r); M = mat if mats is None else mats[int(g.integers(len(mats)))]; z = h*max(0, 1-r**1.4)*.95
-        stone(m, at+[a*r*math.cos(t), b*r*math.sin(t), z+s*.12], (s*1.3, s, s*.62) if M != 'iwbrick' else (.22, .11, .075), seed*97+i, M, col)
+        if M == 'iwbrick': from vault import brick; brick(m, at+[a*r*math.cos(t), b*r*math.sin(t), max(z-.02, 0)], (.22 if i % 3 else .12, .105, .072), g.uniform(0, 3), g.uniform(.6, 1.1)); continue
+        stone(m, at+[a*r*math.cos(t), b*r*math.sin(t), z+s*.12], (s*1.3, s, s*.62), seed*97+i, M, col)
     return m
 
 
 def vein(seed=0, long=3.6, wide=.30, rich=1., rock=None):
     """White quartz in a drift's side, with gold in it: it runs along x at the height of a breast, out from the rock at y = 0 toward the south."""
     m = Mesh(); g = rnd(seed, 60); n = int(long/.16); lie = (lambda x, z: 0.) if rock is None else (lambda x, z: rock(x, z))          # rock(x, z): how far north of y = 0 the face lies there
-    def put(p, *a): p = np.asarray(p, float); p[1] = lie(p[0], p[2])+p[1]+.030; stone(m, p, *a)
+    def put(p, *a): p = np.asarray(p, float); p[1] = lie(p[0], p[2])+p[1]+.012; stone(m, p, *a)
     for i in range(n):
         x = -long/2+long*(i+.5)/n; z = 1.25+.22*math.sin(x*1.6+seed)+.10*math.sin(x*4.1); w = wide*(.55+.45*math.sin(x*2.3+1)**2)
         for j in range(4): put((x+g.normal(0, .06), .0, z+g.normal(0, w*.42)), (g.uniform(.05, .13), g.uniform(.05, .10), g.uniform(.04, .10)), seed*70+i*4+j, 'iwdress', g.uniform(.9, 1.35)*np.array([1., .93, .80]), .25)
@@ -238,8 +239,7 @@ def bent(high=5., seed=0, state='whole', w=.72):
     for s in (-1, 1): pole(m, (s*(w+high*k), 0, -high-.3), (s*w, 0, -.22), .15, W, col=T(), seed=seed+s); pole(m, (s*.22, 0, -high-.3), (s*.20, 0, -.22), .13, W, col=T(), seed=seed+s+4) if high > 3 else None; m.hull([(s*(w+high*k)+a, b, -high) for a in (-.15, .15) for b in (-.15, .15)]+[(s*w+a, b, 0) for a in (-.15, .15) for b in (-.15, .15)])
     n = max(1, round(high/2.6)); z = [-.35-(high-.5)*i/n for i in range(n+1)]; X = lambda z: w-z*k
     for i in range(n):
-        if g.random() < .16: continue
-        a, b = z[i], z[i+1]; q = 1 if i % 2 else -1; craft.member(m, (-q*X(a), -.16, a), (q*X(b), -.16, b), .16, .06, W, 'board1', seed=i, col=T()); craft.member(m, (q*X(a), .16, a), (-q*X(b), .16, b), .16, .06, W, 'board2', seed=i+3, col=T())
+        a, b = z[i], z[i+1]; q = 1 if i % 2 else -1; craft.member(m, (-q*X(a), -.16, a), (q*X(b), -.16, b), .20, .09, W, 'beam0', seed=i, col=T()); craft.member(m, (q*X(a), .16, a), (-q*X(b), .16, b), .20, .09, W, 'beam1', seed=i+3, col=T())
         craft.member(m, (-X(b)-.2, .15, b), (X(b)+.2, .15, b), .20, .09, W, 'beam1', seed=i+5, col=T())
     return m
 

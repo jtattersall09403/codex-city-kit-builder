@@ -5,11 +5,11 @@
   "sunken-watchtower-4.jpg"
  ],
  "renders_sha": [
-  "8a877665fe8aa1b393f6ad74d6a77891f671f8c19c867402c22db422e9598529"
+  "679cdebeb2195289538be7f4af0311c7da5301e93ac3a670148aee3059d7ab79"
  ],
  "whole": {
-  "says": "Near in layout and material. Short: the floor is mud with flat pale card shards where the study has big flags and a rush mat; no windows in the brick; arch and reveal are faceted polygons; the well wall is flat, pale and evenly lit; no hanging roots or wall niche; hearth mouth a plain square.",
-  "score": 80
+  "says": "Both rooms are full and deep. Study is richer in the arch stones and pitted ashlar, the hooded hearth, roots, moss, window slits and the woven mat; ours has thin flat arch plates, a plain slab hearth, a flat cut-out rug and lumpy stair steps.",
+  "score": 78
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     4.0
    ],
    "render": 1,
-   "there": "rough ashlar over a voussoir arch",
-   "says": "Study has a smooth curve with bevelled voussoirs and deep joints. Ours arch is a straight-faceted polygon, stones flat plates with hairline joints, inner reveal a smooth grey slab.",
-   "score": 75
+   "there": "Big ashlar pier with a ring of thin overlapping flat plates for voussoirs.",
+   "says": "Study much richer: thick rounded voussoirs with deep joints, pitted faces, moss. Ours ring reads as paper shingles with ragged edges and slivers standing proud.",
+   "score": 52
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "plank ceiling, beams, corbel, washing line",
-   "says": "Beams and planks as rich; study also has the dressed pier by the arch and a deep window. Ours no window; cloths are flat stiff sheets (stand-ins).",
-   "score": 85
+   "there": "Plank ceiling on two beams, stone corbel, brick wall, rope with cloths.",
+   "says": "Beams and planks about equal; study has a window, pier and net here. Washing is stand-in and not counted.",
+   "score": 84
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     4.2
    ],
    "render": 1,
-   "there": "brick wall with corbel, beam, net, washing",
-   "says": "Brick matches; study has a deep arched slit window with brick reveals and a jamb step. Ours blank wall.",
-   "score": 68
+   "there": "Brick wall with beam end, corbel, rope of cloths and net.",
+   "says": "Study richer: deep round-headed slit window with dressed reveal and sill. Ours wall has no opening.",
+   "score": 76
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.6
    ],
    "render": 1,
-   "there": "brick wall with growth",
-   "says": "Equal in brick form, joints and moss growth; study only darker.",
-   "score": 95
+   "there": "Running brick wall with a moss patch.",
+   "says": "Near equal in brick, joint depth and small growth.",
+   "score": 94
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.6
    ],
    "render": 1,
-   "there": "arch over the well with basket on rope and spiral stair",
-   "says": "Study has a crisp dressed jamb of separate blocks and a dim cold well of rough deep-jointed stone. Ours ragged faceted reveal, flat pale wall, sawtooth white edges behind the steps.",
+   "there": "Arch over the stair well, coursed lit stone, rope and basket, curved rail.",
+   "says": "Study richer: solid dressed jamb with rounded stones and deep joints. Ours arch edge is thin plates and the soffit a smeared noisy surface.",
    "score": 65
   },
   {
@@ -92,9 +92,9 @@
     6.4
    ],
    "render": 1,
-   "there": "brick wall with hanging cloth, table, hearth side",
-   "says": "Study has a candle niche and thick roots through the room. Ours plain brick, neither.",
-   "score": 70
+   "there": "Brick wall, cloth hanging, table and bottles, fireplace side.",
+   "says": "Study richer: candle niche set into the brick and roots running down the wall. Ours wall is bare but for a flat cloth. Furniture not counted.",
+   "score": 72
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.6
    ],
    "render": 1,
-   "there": "brick hood over stone hearth with pot and fire",
-   "says": "Study has a moulded two-course lintel on corbels, block jambs, arched brick firebox and iron grate. Ours two smooth slabs round a square hole, no grate.",
-   "score": 72
+   "there": "Fireplace: plain lintel slab on two posts, brick hood, pot on crane, fire.",
+   "says": "Study richer: segmented moulded lintel, corbelled jambs, brick-lined arch, fire dogs and log stack. Ours surround is a smooth mottled slab.",
+   "score": 68
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.6
    ],
    "render": 1,
-   "there": "shelf with bottles and candle, rope, cloth",
-   "says": "Equal: shelf, brackets, rope and cloth have as much form and material as the study.",
-   "score": 95
+   "there": "Brick wall with plank shelf on brackets, candle, jars, rope coils, bucket, banner.",
+   "says": "About as rich; study has wall growth and a torn draped cloth, ours banner is a flat striped card. Stand-ins not counted.",
+   "score": 92
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.2
    ],
    "render": 1,
-   "there": "spiral stone stair with iron rail and jamb",
-   "says": "Steps well made; study has scrolled iron rail and block jamb. Ours plain rail, jamb a single chipped slab.",
-   "score": 82
+   "there": "Winding stone stair with plain iron rail and dressed jamb.",
+   "says": "Study richer: broad worn treads and scrolled rail. Ours steps are sharp blocks with a lumpy blotched texture and the jamb stones are thin and smeared.",
+   "score": 64
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.8
    ],
    "render": 1,
-   "there": "floor: mud, straw, pale flat shards, crates",
-   "says": "Study floor is large raised flags with deep joints and a rush mat. Ours a flat muddy sheet with flat pale card-like shards and thin stick litter.",
-   "score": 55
+   "there": "Flag floor, straw bits, flat red sheet as rug, crates.",
+   "says": "Study richer: raised fitted flags and a woven rush mat. Ours rug is a flat printed plane broken by ragged holes where floor shows through; flags flatter.",
+   "score": 62
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "floor with beds on poles",
-   "says": "Study floor flags and rush mat are rich. Ours mud patch, white torn shards, a second sheet of sticks under the near bed; no mat.",
-   "score": 52
+   "there": "Flag floor with straw sticks and red sheet, plain pallets.",
+   "says": "Study richer: ribbed woven mat, deep-jointed flags, straw in heaps. Ours mat has no weave or thickness and straw is loose needles. Beds are stand-ins.",
+   "score": 58
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.6
    ],
    "render": 1,
-   "there": "stone plinth and brick wall",
-   "says": "Near equal; one plinth block pale and smooth, joints thinner than the study.",
-   "score": 90
+   "there": "Dressed stone plinth course under brick wall.",
+   "says": "Equal in mass, joints and wear; ours has a few thin slivers along the top edge.",
+   "score": 92
   }
  ],
- "whole_sha": "bfa1ceb38129e2146083942759a70bb4a8d30b2c1760aa2db0580d848ae4183a"
+ "whole_sha": "8dee0aba2a7b212a06828d9094f7102146d844e6738ffaf3fd5817b75b4cc1be"
 }

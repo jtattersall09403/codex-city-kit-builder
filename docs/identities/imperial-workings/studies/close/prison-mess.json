@@ -6,26 +6,26 @@
   "drowned-prison-8.jpg"
  ],
  "renders_sha": [
-  "82f0839dda785aa11b1b446b38917f2851fa94ac25e3a56fa942e83ef3955667",
-  "b6973edcb30ad0fb69d2c587281215b08cf96313749493a2d0f5a73a364deed0"
+  "e160d72346aa590c0a6874593aa42feccdce02bb4a507c26d946ed7a2d9da669",
+  "8e39482b7f26a89ad17e8759cb7513c808db3b3ac6ad5f045eabdb5357627446"
  ],
  "whole": {
-  "says": "Close to the study. Short: arch stones at the springings stand apart with black gaps; a wooden panel with four dark diamonds at the left and a hard-edged mud decal on the floor look unfinished; no hearth end, no hung food, no wet.",
-  "score": 84
+  "says": "The room holds up well in brick, vault and floor. The dressed stone is the weak part: mottled camouflage texture with shallow or no joints, slivered rib springings, thin stacked ledge slabs and blurred plinths; no hearth at the end wall.",
+  "score": 85
  },
  "squares": [
   {
    "square": "A1",
    "shows": "near stone pier's big blocks, brick beside, string course",
    "ours": [
+    1,
     0.8,
-    0,
-    3,
-    3
+    3.2,
+    4
    ],
    "render": 1,
-   "there": "springing of two arch ribs on a string course, brick beside",
-   "says": "voussoirs are separate tilted blocks with open dark gaps and do not meet at the springing; study's big fitted blocks are solid",
+   "there": "Pier head with ledge slabs, rib springing, brick",
+   "says": "Study has big blocks with deep joints; ours has sharp crossing slivers, thin ledges and mottled stone",
    "score": 70
   },
   {
@@ -38,8 +38,8 @@
     3.8
    ],
    "render": 1,
-   "there": "two vaults, stone ribs, brick, barred window",
-   "says": "about as rich; ribs smoother and thinner jointed, no hanging roots or cord",
+   "there": "Brick vaults on stone ribs, barred window",
+   "says": "Brick as good; ribs read smoother with weak joints; no roots",
    "score": 88
   },
   {
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "brick vault and ribbed bay with shelf things",
-   "says": "no wall niche or hung strings; brick as good; folded yellow-olive shapes on brackets read as broken geometry",
+   "there": "Brick vault, ribs, wall with a yellow wall fitting, candles",
+   "says": "No wall niche; ribs mottled; yellow fitting is flat folded shapes",
    "score": 82
   },
   {
@@ -66,9 +66,9 @@
     4
    ],
    "render": 1,
-   "there": "springing on capital, string course, brick",
-   "says": "rib blocks splay apart with black gaps, string course is a tilted loose slab; brick equal",
-   "score": 72
+   "there": "Rib springing on a capital, brick, string ledge",
+   "says": "Ours slivered and overlapping at the springing, ledge a thin sharp slab, no boss",
+   "score": 68
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6.6
    ],
    "render": 1,
-   "there": "pier of two rough blocks, brick, shelf, crocks",
-   "says": "blocks are stacked with dark open joints and offset; no iron-stone ring or plinth; flat mottled face",
-   "score": 75
+   "there": "Mottled pier with cap slabs, brick, pots",
+   "says": "Study blocks are deeply jointed and carry an iron ring; ours is noise texture with barely a joint",
+   "score": 70
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6
    ],
    "render": 1,
-   "there": "end wall, fire basket, bunk, table goods",
-   "says": "wall and window as rich; no hearth, hanging pot or soot on the brick",
-   "score": 84
+   "there": "End wall with brazier, bunk, lantern",
+   "says": "No hearth, pot crane or soot; end wall plain. Food and furniture not counted",
+   "score": 75
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7
    ],
    "render": 1,
-   "there": "shelves of crocks and jars on brick, pier",
-   "says": "shelves good; fewer goods, no racked barrels or cloaks in this bay, odd olive folded shapes",
-   "score": 82
+   "there": "Brick wall with shelves of jars",
+   "says": "Wall equal; less full, no hung cloth or coats",
+   "score": 86
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "brick wall with coiled ropes on a rail",
-   "says": "brick as good, rope good; no tally marks or wear on the wall",
-   "score": 88
+   "there": "Brick wall with coiled ropes on a peg rack",
+   "says": "Brick a little flatter and washed out; no marks on the wall",
+   "score": 86
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.6
    ],
    "render": 1,
-   "there": "plinth, brick panel, pier foot, basket, mud patch",
-   "says": "mud and straw patch is a flat decal with straight hard edges; plinth joints show slivers",
-   "score": 75
+   "there": "Wall plinth, brick, basket, floor",
+   "says": "Plinth is blurred rubble texture with mismatched slabs; a dark torn patch in the floor at its foot",
+   "score": 63
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     8
    ],
    "render": 1,
-   "there": "flag floor, table, bench, brown patch",
-   "says": "study's puddle reflects; ours is a flat brown decal with straight edges, no water",
-   "score": 75
+   "there": "Flag floor under table and bench",
+   "says": "Flags good; the wet patch reads as torn flat debris, not a puddle",
+   "score": 85
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "flag floor under table and bench",
-   "says": "about equal; joints shallower",
-   "score": 93
+   "there": "Flag floor with table and bench legs",
+   "says": "Near equal; joints thinner, overlapping sheet edges show at the left",
+   "score": 92
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "plinth, brick wall, sack, post",
-   "says": "brick and kerb about equal; kerb a little loose from the wall",
-   "score": 88
+   "there": "Wall foot: stone plinth, brick, sack",
+   "says": "Plinth texture stretched and blurred with a saw-tooth edge; study crisper",
+   "score": 70
   }
  ],
- "whole_sha": "f44ae7773fd58238bb201ee98beb4f4aaecd3f192848bdbc2e768a6ffe4de55d"
+ "whole_sha": "e3a2561907dd8973b425277e9d8e4deebee56bf9448f661d298b9c8bf0afa2d5"
 }

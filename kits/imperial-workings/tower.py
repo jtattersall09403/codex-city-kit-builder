@@ -117,8 +117,8 @@ def arch(m, a, w, h, ra, rb, col=.95):
             z = 0.
             for j in range(4): hh = s/4; b = .25 if j % 2 == 0 else .17; block(m, P(q*(w+b/2), r-.02*f, z), (b, .22+.02*(j % 2), hh-.006), yaw=a-math.pi/2+math.asin(q*(w+b/2)/r), seed=int(9*q+j+r), arris=.022, skip='b', col=col*g.uniform(.86, 1.08)); z += hh
         for v0, v1 in zip(T, T[1:]):
-            k = g.uniform(.72, 1.12)*col; o = .27+g.uniform(-.03, .05); y = r+f*(.09+g.uniform(0, .045)); e = .005; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
-            facing(m, 'iwdress', [R(v0, w, r+.05*f), R(v0, w+o-.02, r+.05*f), R(v1, w+o-.02, r+.05*f), R(v1, w, r+.05*f)], d*f, None, .26)          # mortar
+            k = g.uniform(.72, 1.12)*col; o = .27+g.uniform(-.03, .05); y = r+f*(.09+g.uniform(0, .045)); e = .011; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
+            facing(m, 'iwdress', [R(v0, w, r+.03*f), R(v0, w+o-.02, r+.05*f), R(v1, w+o-.02, r+.05*f), R(v1, w, r+.05*f)], d*f, None, .26)          # mortar
             facing(m, 'iwdress', [B_, C, R(v1-e, w+o, r-.05*f), R(v0+e, w+o, r-.05*f)], up, None, k*.9); facing(m, 'iwdress', [A, D, R(v1-e, w, r-.12*f), R(v0+e, w, r-.12*f)], -up, None, k*.75)
     for v0, v1 in zip(T, T[1:]): mid = (v0+v1)/2; facing(m, 'iwdress', [P(w*math.cos(v0), ra, s+w*math.sin(v0)), P(w*math.cos(v1), ra, s+w*math.sin(v1)), P(w*math.cos(v1), rb, s+w*math.sin(v1)), P(w*math.cos(v0), rb, s+w*math.sin(v0))], -(t*math.cos(mid)+np.array([0, 0, math.sin(mid)])), None, .62)
 
@@ -262,7 +262,7 @@ def stack(tilts=((3, -8), (6, 11), (-4, -10)), seed=0, crown='broken', sink=1.4,
     """Drums one on another, each leaning its own way: degrees south and east for each, the lowest first; `off`: how far each stands from the middle of the one below. Mud and grass lie on the ledge that is left."""
     m = Mesh(); z = -sink; x = y = 0.; m.ledges = []
     for i, (a, b) in enumerate(tilts):
-        last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 6, crown if last else None, r=r, band=False, cornice=not last, proud=90, cracks=5, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high, sill=1.65 if door == i else 0., **({'low': SOUTH-.25} if last and crown == 'broken' else {})), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
+        last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 6, crown if last else None, r=r, band=last, cornice=not last, proud=90, cracks=5, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high, sill=1.65 if door == i else 0., **({'low': SOUTH-.25} if last and crown == 'broken' else {})), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
         if i: k_ = Mesh(); ringwall(k_, r*.965, -1.9, .06, 'iwdress', False, n=36, col=.62); m.add(tilt(k_, a, b), (x, y, z))          # what fills the crack behind the wedges
         if door == i: m.door = (R @ polar(SOUTH-.3, r-.12, 1.65)+[x, y, z], R @ polar(SOUTH-.3, 1, 0))
         if last: m.top = (R, np.array([x, y, z]), r); break

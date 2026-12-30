@@ -40,7 +40,7 @@ def barracks():
 
 def street():
     d = Space('CutStreet', 'The street of front doors', 'hall', 'nobody', 'silver spoons under a hearthstone; boots that do not burn, by the last bed; what is behind the walled door'); H = 3.9; y1 = 1.88
-    d.put(cut.chamber, (0, 0, 0), bays=(6, 1), high=H, wall=.22, ways=(('n', 0), ('n', 2), ('n', 4), ('s', 1), ('s', 3), ('s', 5), ('w', 0), ('e', 0)), benches=((-8.6, 1.42, -6.0, 1.95), (3.3, -1.95, 5.2, -1.44), (-1.0, 1.44, .8, 1.95)), niches=(('n', -4.5, 1.2, .5, .7), ('n', 8.6, 1.25, .5, .7), ('s', -2.6, 1.3, .55, .75), ('s', -10.2, 1.25, .5, .7), ('s', 7.9, 1.3, .7, .8), ('s', 6.0, .0, 1.32, 2.18), ('s', -.4, .0, 1.32, 2.18), ('n', -6.9, .0, 1.32, 2.18), ('n', 3.9, .0, 1.32, 2.18)), seed=5, cell=.15, tris=19000, smoke=2.55, gutter=True)
+    d.put(cut.chamber, (0, 0, 0), bays=(6, 1), high=H, wall=.22, ways=(('n', 0), ('n', 2), ('n', 4), ('s', 1), ('s', 3), ('s', 5), ('w', 0), ('e', 0)), benches=((-8.6, 1.42, -6.0, 1.95), (3.3, -1.95, 5.2, -1.44), (-1.0, 1.44, .8, 1.95)), niches=(('n', -4.5, 1.2, .5, .7), ('n', 8.6, 1.25, .5, .7), ('s', -2.6, 1.3, .55, .75), ('s', -10.2, 1.25, .5, .7), ('s', 9.4, 1.3, .55, .75), ('s', 6.0, .0, 1.32, 2.18), ('s', -.4, .0, 1.32, 2.18), ('n', -6.9, .0, 1.32, 2.18), ('n', 3.9, .0, 1.32, 2.18)), seed=5, cell=.13, tris=27000, smoke=2.55, gutter=True)
     cut.flints(d.pieces_(d.refs[0]['key']), 2.42, 3)
     # the doors that people brought with them
     way = lambda s, i: (-6*BAY/2+BAY/2+i*BAY, y1 if s == 'n' else -y1)
@@ -51,7 +51,7 @@ def street():
     [d.put(cut.chips, (x, sg*1.84, 0.), 0. if sg > 0 else math.pi, seed=k % 3, long=2.6, n=60, section='fallen') for k, (x, sg) in enumerate(((-11.0, -1), (-8.0, 1), (-3.6, 1), (-1.2, -1), (1.9, 1), (3.6, -1), (6.6, 1), (8.2, -1), (10.9, 1), (-5.6, -1)))]; [d.put(drift.fall, (x, y, -.04), x, seed=40+k, half=(.75, .5, .35), n=20, mats=('iwchalk',), section='fallen') for k, (x, y) in enumerate(((-4.9, 1.35), (9.3, 1.25)))]
     for k, (x, sg, st) in enumerate(((6.0, -1, 'hung'), (-.4, -1, 'hung'), (-6.9, 1, 'jammed'), (3.9, 1, 'hung'))): a = 0. if sg > 0 else math.pi; d.put(cut.front, (x, sg*(y1-.02), 0), a, seed=k+8, state=st, section='fronts'); st == 'hung' and d.put(cut.leaf, (x-.49*sg, sg*(y1+.10), .04), a, seed=k+3, section='fronts', name='HouseDoor')          # doors that nobody has got open: the rock behind them is whole
     for k, (x, sg) in enumerate(((4.6, -1), (7.7, 1), (-4.2, -1), (.9, 1))): d.put(dress.casement, (x, sg*1.84, 0), 0. if sg > 0 else math.pi, seed=k, wide=.62, high=.62, foot=1.25, lit=False, section='fronts')
-    d.put(dress.wallroots, (6.8, 1.86, .9), 0., seed=1, n=5, section='marsh'); d.put(dress.roots, (6.2, -.4, 3.9), 2.2, seed=1, drop=1.9, n=6, spread=.9, section='marsh')
+    d.put(dress.roots, (6.2, -.4, 3.9), 2.2, seed=1, drop=1.9, n=6, spread=.9, section='marsh')
     e = X(3)-.24; d.put(cut.front, (e, 0, 0), -N2, seed=7, state='walled', section='fronts'); d.put(cut.passage, (X(3)+BAY/2, 0, 0), -N2, kind='end', seed=0)
     # the two houses that still open
     d.put(cut.chamber, (0, BAY, 0), bays=(2, 1), high=2.55, ways=(('s', 0),), bunks=(('n', 1.6, 1),), niches=(('n', -.6, .95, .8, .9), ('w', .2, 1.1, .6, .7)), benches=((-3.5, 1.0, -1.6, 1.55),), hearth=('e', .1), seed=8, tris=6500, smoke=2.0, name='HouseA'); d.put(cut.chamber, (0, -BAY, 0), bays=(2, 1), high=2.5, ways=(('n', 1),), bunks=(('s', -1.8, 2),), niches=(('s', .6, 1.0, .8, .8), ('e', -.2, 1.1, .6, .7)), benches=((-3.5, .9, -1.2, 1.5),), hearth=('w', -.2), seed=9, tris=6500, smoke=1.95, name='HouseB')
@@ -96,7 +96,7 @@ def outside():
     f = d.put(cut.fort, (0, 0, 0), seed=2, windows=tuple(w), gate=(GX, 4.75), bridge=10.4, name='Fort', section='fort'); gx, gy, gz = f.gate
     d.put(vault.leaf_wood, (gx-.59, gy-.05, gz+.03), 0, w=1.18, h=2.12, head=.45, name='DoorOakLow', section='door', id='hill-yard/fort-gate'); d.door('fort-gate', (gx, gy-.12, gz), 180, 'CutBarracks', 'ARGWrkDoorOakLow')
     # the quarry: what is cut, what is half cut, and what carries it
-    for k, (x, y, a, n) in enumerate(((10.9, -8.6, .3, 5), (-11.6, 3.6, 1.4, 4), (3.4, -10.6, 1.9, 5), (-10.6, -10.2, .8, 5))): d.put(cut.blocks, (x, y, Z(x, y)-.02), a, seed=k % 3, n=n, section='works')
+    for k, (x, y, a, n) in enumerate(((9.6, -12.6, .9, 5), (12.6, -7.0, .2, 5), (10.6, -5.2, 1.1, 4), (5.8, -9.4, .4, 5), (-6.6, -9.6, 1.3, 4), (11.6, 7.0, .5, 5), (10.9, -8.6, .3, 5), (-11.6, 3.6, 1.4, 4), (3.4, -10.6, 1.9, 5), (-10.6, -10.2, .8, 5))): d.put(cut.blocks, (x, y, Z(x, y)-.02), a, seed=k % 3, n=n, section='works')
     d.put(cut.crane, (13.4, -3.2, Z(13.4, -3.2)-.05), -1.25, seed=1, section='works', high=6.0, reach=4.2); d.put(cut.crane, (-13.2, -4.0, Z(-13.2, -4.0)-.05), 1.2, seed=2, high=5.4, section='works'); d.put(drift.cart, (-9.8, -5.6, Z(-9.8, -5.6)), 1.1, fill='rock', seed=0, section='works')
     m = Mesh(); g = np.random.default_rng(5)                                               # blocks still fast to the bench they are being cut from, and rows of wedge holes
     for i, (x0, y0, n, ax) in enumerate(((-9., 12.4, 7, 0), (15.3, -9., 6, 1), (16.2, 6.4, 4, 1), (6.8, 12.6, 4, 0))):
@@ -104,7 +104,7 @@ def outside():
             if g.random() < .22: continue
             x, y = (x0+j*1.42, y0+g.uniform(-.1, .2)) if ax == 0 else (x0+g.uniform(-.2, .1), y0+j*1.42); z = min(Z(x-.8, y-.6), Z(x, y)); s = (1.28, 1.5, g.uniform(.72, 1.05)) if ax == 0 else (1.5, 1.28, g.uniform(.72, 1.05)); vault.block(m, (x, y, z-.1), s, 'iwchalk', .05, 0, g.uniform(.86, 1.02), '', .03, i*9+j); m.solid((x, y, z+s[2]/2-.1), s)
     for i in range(150): x, y = g.uniform(-14, 14), g.uniform(-14, 12.5); (abs(x) > 9.6 or abs(y) > 8.4) and drift.stone(m, (x, y, Z(x, y)+.03), g.uniform(.10, .42, 3)*[1.3, 1, .7], i, 'iwchalk', g.uniform(.8, 1.02), .2)
-    d.own('HillHalfCut', m, section='works'); [d.put(drift.fall, (x, y, Z(x, y)-.05), k*1., seed=30+k, half=(1.7, 1.3, .8), n=30, mats=('iwchalk',), section='heaps') for k, (x, y) in enumerate(((-12.2, 6.5), (9.6, 10.4), (-7.2, -11.8)))]
+    d.own('HillHalfCut', m, section='works'); [d.put(cut.chips, (x, y, Z(x, y)-.02), a, seed=k % 3, long=4.2, deep=1.6, n=90, big=.42, section='heaps') for k, (x, y, a) in enumerate(((-5.6, -7.6, 0.), (2.4, -7.6, 0.), (6.6, -7.4, 0.), (9.3, -3.6, N2), (9.3, 1.0, N2), (9.2, 5.0, N2), (-9.3, -2.6, -N2), (-9.3, 2.6, -N2), (-4., 7.7, math.pi), (3., 7.7, math.pi)))]; [d.put(drift.fall, (x, y, Z(x, y)-.05), k*1., seed=30+k, half=(1.7, 1.3, .8), n=30, mats=('iwchalk',), section='heaps') for k, (x, y) in enumerate(((-12.2, 6.5), (9.6, 10.4), (-7.2, -11.8)))]
     d.put(dress.toolrack, (13.2, -7.4, Z(13.2, -7.4)), -1.2, wide=1.6, section='works'); d.put(drift.winch, (12.3, -11.2, Z(12.3, -11.2)), .6, w=1.4, section='works')
     d.own('HillLadder', works.ladder(4.6, W, F), (7.0, 7.1, Z(7.0, 7.1)), math.pi, section='works'); d.put(drift.cart, (10.6, 3.4, Z(10.6, 3.4)), .7, fill='rock', seed=1, section='works')
     # mending on the wall top: a shelter, screens, pennants
@@ -114,7 +114,7 @@ def outside():
         works.pole(m, (x, y, z), (x+.05, y, z+h), .05, W, col=.8, seed=i+9)
         for j, r in enumerate(('rust', 'linen', 'olive')): L = 1.5-.25*j; t = z+h-.15-j*.42; [m.tris('iwcloth', [[(x, y, t), (x, y, t-.34), (x+L, y+.10*math.sin(3*j), t-.22)][::q]], [[(0, DYES.v(r, .1)), (0, DYES.v(r, .5)), (.35, DYES.v(r, .4))][::q]], 1.) for q in (1,)]
     d.own('HillMending', m, section='mending')
-    d.lamp('gate', (GX+1.25, -6.98, 7.0), 0); d.lamp('bridge', (GX+3.4, -17.2, 5.35), .4, hang='post', high=2.6); d.lamp('quarry', (9.2, -10.2, Z(9.2, -10.2)), 1., hang='post', high=2.6); d.lamp('north', (-14.0, 2.0, Z(-14.0, 2.0)), 2., hang='post', high=2.6)
+    d.lamp('gate', (GX+1.25, -6.98, 7.0), 0); d.lamp('bridge', (GX+3.4, -17.2, 5.35), .4, hang='post', high=2.6); d.lamp('quarry', (11.4, -1.6, Z(11.4, -1.6)), 1., hang='post', high=2.6); d.lamp('north', (-14.0, 2.0, Z(-14.0, 2.0)), 2., hang='post', high=2.6)
     d.zone('A', (6.2, -14.4, .05), (11.4, -11.0, 3.), 'the crew\'s fire', 'n'); sets.camp(d, 'A', (7.6, -12.6, .05), 2, 'the quarry crew', held, shelter=(-.4, -2.2, math.pi)); d.fire('crew', 'hearth', (7.6, -12.6, .13), 1.0)
     S = d.shell(); [d.own(f'FortGreen{i}', dress.creeper(S, p, o, w_, h, seed=i+50), section='green') for i, (p, o, w_, h) in enumerate((((-6.4, -6.2, 0), (-.7, -.7, 0), 3., 5.), ((5.4, -6.3, 0), (0, -1, 0), 2.6, 4.2), ((7.2, -3.2, .0), (1, 0, 0), 2.6, 5.), ((-7.6, 2.6, 0), (-1, 0, 0), 3., 5.4), ((2.2, -6.2, 6.4), (0, -1, 0), 3.2, -2.6), ((-5.2, -6.2, 6.4), (0, -1, 0), 2.4, -2.)))]
     for i, (p, o, w_, h) in enumerate((((-15.2, 2.0, 5.3), (1, 0, 0), 5., -3.6), ((-15.2, -9.0, 5.3), (1, 0, 0), 4., -3.0), ((4.0, -15.7, 5.3), (0, 1, 0), 5., -3.4), ((-9.0, -15.7, 5.3), (0, 1, 0), 4., -3.2))): d.own(f'HillSpill{i}', dress.creeper(S, p, o, w_, h, seed=i+30), section='green')
@@ -127,7 +127,7 @@ def outside():
         return (*p, Z(*p))
     L_ = [(edge(p, o), o, a) for p, o, a in lip if not (abs(p[0]-GX) < 2.6 and p[1] < 0)]
     for k in range(4): q = [v for v in L_ if v[1] == L_[0][1]] if k == 0 else [v for v in L_ if v[1] == [(1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0)][k]]; q and d.own(f'PitGreen{k}', dress.ledgegreen([v[0] for v in q], [v[1] for v in q], k+3, (.35, 1.05)), section='green')
-    for k, (e, o, a) in enumerate(L_[2::7]): d.put(dress.wallroots, (e[0]+o[0]*.10, e[1]+o[1]*.10, e[2]-2.1), a, seed=k % 3, wide=2.2, high=2.2, n=5, section='green')
+    for k, (e, o, a) in enumerate(L_[2::9]): d.put(dress.wallroots, (e[0]+o[0]*.10, e[1]+o[1]*.10, e[2]-2.1), a, seed=k % 3, wide=2.2, high=2.2, n=2, section='green')
     d.own('PitYard', land.yard(lambda x, y: shape(x, y)+.03, (-14.4, -14.8), (13.8, 12.6), 5, ruts=((-9.6, -5.4, 9.5, -9.6), (10.4, 3.6, 12.2, -12), (-11, -13, -11.5, 6)), col=(.78, .70, .58), wet=.7), section='ground')
     g = np.random.default_rng(8)
     for i in range(30):                                                                     # turf and fern hanging over the lip
@@ -141,5 +141,5 @@ def outside():
 
 SCENE = dict(land=ground, id='cut-fort', title='The fort cut from the hill', outside=outside, rooms=[barracks, street], hour='day', review=True, start=(GX, -24, 0), radius=40,
              line='The Legion quarried this hill away and left a fort standing in the hole; ten soldiers sleep in a room dug out of it, and under them runs a street of front doors that nobody opens any more.',
-             views=[('from the lip of the quarry', None, (-14.6, -18.6, 8.2), (.2, -.8, 3.7), 21), ('across the bridge', None, (GX-.9, -19.2, 7.0), (GX+1.4, -4, 5.7), 22), ('from the quarry floor', None, (-12.6, 10.6, 1.8), (-.5, .5, 4.4), 22), ('in the barracks', 'CutBarracks', (-.9, -3.4, 1.7), (.5, 3, 1.2), 16), ('the bunks and the day', 'CutBarracks', (4.9, 2.6, 1.65), (-4.6, -1.6, 1.2), 17), ('down the street', 'CutStreet', (9.9, -.55, 1.65), (-2, .25, 1.6), 18), ('up toward the stair', 'CutStreet', (-.6, .5, 1.65), (-12, -.1, 1.9), 18), ('the last open house', 'CutStreet', (-2.5, 3.5, 1.6), (1.8, 4.9, .95), 17)],
+             views=[('from the lip of the quarry', None, (17.6, -17.4, 8.6), (-.6, -1.4, 3.4), 21), ('across the bridge', None, (GX-.9, -19.2, 7.0), (GX+1.4, -4, 5.7), 22), ('from the quarry floor', None, (-12.6, 10.6, 1.8), (-.5, .5, 4.4), 22), ('in the barracks', 'CutBarracks', (-.9, -3.4, 1.7), (.5, 3, 1.2), 16), ('the bunks and the day', 'CutBarracks', (4.9, 2.6, 1.65), (-4.6, -1.6, 1.2), 17), ('down the street', 'CutStreet', (9.9, -.55, 1.65), (-2, .25, 1.6), 18), ('up toward the stair', 'CutStreet', (-.6, .5, 1.65), (-12, -.1, 1.9), 18), ('the last open house', 'CutStreet', (-2.5, 3.5, 1.6), (1.8, 4.9, .95), 17)],
              stands_for=['fort-chalkmoth', 'imperial-ruin-m19-m74', 'mine-16-m69', 'mine-25-m68', 'quarry-m18-m109', 'outpost-m11-m102', 'mine-20-m70'])

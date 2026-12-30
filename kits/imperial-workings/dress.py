@@ -22,8 +22,8 @@ def limb(m, path, radii, sides=6, col=1., flat=1., bark=False):
     P = np.asarray(path, float); R = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, len(radii)), radii)
     if bark and len(P) < 40:                                            # knots and lobes need rings to stand on
         from scipy.interpolate import PchipInterpolator
-        L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); k = int(np.clip(L/max(.11, float(np.median(R))*.55), len(P), 44)); t = np.linspace(0, 1, len(P)); P = PchipInterpolator(t, eased(P))(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
-    elif len(P) > 3 and R.max() > .012: from scipy.interpolate import PchipInterpolator; t = np.linspace(0, 1, len(P)); k = min(len(P)*2, 26); P = PchipInterpolator(t, eased(P))(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
+        L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); k = int(np.clip(L/max(.15, float(np.median(R))*.6), len(P), 32)); t = np.linspace(0, 1, len(P)); P = PchipInterpolator(t, eased(P))(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
+    elif len(P) > 3 and R.max() > .012: from scipy.interpolate import PchipInterpolator; t = np.linspace(0, 1, len(P)); k = min(round(len(P)*1.25), 15); P = PchipInterpolator(t, eased(P))(np.linspace(0, 1, k)); R = np.interp(np.linspace(0, 1, k), t, R)
     d = np.gradient(P, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; x = np.cross(d[0], (.3, .9, .2)); x /= max(np.linalg.norm(x), 1e-6); A = np.linspace(0, math.tau, sides+1); G = []; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; ph = 7.3*P[0][0]+3.1*P[0][1]; K = []
     for p, t, r, l in zip(P, d, R, run):
         x = x-t*(x @ t); x /= np.linalg.norm(x); y = np.cross(t, x); lob = lambda a: (.17*math.sin(2*a+1.1*l+ph)+.12*math.sin(3*a-2.3*l+ph)+.07*math.sin(5*a+4.*l)+.13*max(0, math.sin(5.1*l+2*a+ph))**4) if bark else .12*math.sin(3*a+7*p[2])
@@ -164,7 +164,7 @@ def seals(seed=0, at=((-.95, 2.32, .62), (-.30, 2.62, .30), (.92, 2.34, .44)), r
 def tied(p=.72, high=.95, to=(1.3, -1.6), seed=0):
     """A rope made fast round a square post of side p and paid out over the floor to `to`."""
     m = Mesh(); g = rnd(seed, 58); q = p/2+.03
-    for i in range(4): z = high+i*.045; craft.rope(m, [(-q, -q, z), (q, -q, z+.01), (q, q, z+.02), (-q, q, z+.03), (-q, -q, z+.045)], .02, F)
+    craft.lashing(m, (0, 0, high+.09), (0, 0, 1), p+.02, p+.02, 5, .021, F); [craft.rope(m, [(to[0]+(.34-.03*k)*math.cos(t)*1.1, to[1]+(.34-.03*k)*math.sin(t), .03+.034*k+.01*math.sin(3*t)) for t in np.linspace(k, k+math.tau, 15)], .02, F, tail=False) for k in range(4)]
     e = np.array([to[0], to[1], .03]); P = [(q*.4, -q-.02, high), (q*.5, -q-.12, high-.35), (q*.8, -q-.22, .10)]+[tuple(np.array([q, -q-.3, .025])*(1-t)+e*t+[.22*math.sin(7*t), .16*math.sin(5*t+1), 0]) for t in np.linspace(.1, 1, 9)]; craft.rope(m, P, .02, F); return m
 
 
@@ -325,9 +325,15 @@ def gangway(a, b, w=1.5, seed=0, rail=True, foot=-1.5):
     """A boarded way up or down from a to b on round posts, cleats across it for the feet, a rope on one side."""
     m = Mesh(); a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b-a); u = (b-a)/L; v = np.array([-u[1], u[0], 0]); v /= np.linalg.norm(v); g = rnd(seed, 48); n = np.cross(u, v)
     for s in (-1, 0, 1): craft.member(m, a+v*s*(w/2-.12)-n*.14, b+v*s*(w/2-.12)-n*.14, .13, .17, W, 'beam0', seed=s+2, col=.75, up=n)
-    k = max(2, round(w/.27))
-    for i in range(k): q = v*(-w/2+(i+.5)*w/k); craft.member(m, a+q-u*g.uniform(0, .15), b+q+u*g.uniform(0, .15), w/k-.012, .05, W, f'board{i % 4}', seed=i+seed, col=g.uniform(.75, 1.08), up=n)
-    steep = abs(u[2]) > .12
+    steep = abs(u[2]) > .12; k = max(2, round(w/.27))
+    if steep:
+        for i in range(k): q = v*(-w/2+(i+.5)*w/k); craft.member(m, a+q-u*g.uniform(0, .15), b+q+u*g.uniform(0, .15), w/k-.012, .05, W, f'board{i % 4}', seed=i+seed, col=g.uniform(.75, 1.08), up=n)
+    else:                                                               # a level way is boarded across, each plank of its own length, some warped, one gone here and there
+        t = .02
+        while t < L-.05:
+            bw = g.uniform(.17, .29)
+            if g.random() > .05 or not rail: x0, x1 = -w/2-g.uniform(-.03, .12), w/2+g.uniform(-.03, .12); tilt_ = g.uniform(-.018, .018); p_ = a+u*(t+bw/2); craft.member(m, p_+v*x0+n*(tilt_+g.uniform(0, .012)), p_+v*x1-n*(tilt_-g.uniform(0, .012)), bw, .052, W, f'board{int(g.integers(4))}', seed=int(g.integers(999)), col=g.uniform(.62, 1.08), up=n)
+            t += bw+g.uniform(.008, .034)
     if steep: [craft.member(m, a+u*t-v*(w/2-.08)+n*.04, a+u*t+v*(w/2-.08)+n*.04, .07, .035, W, 'beam1', seed=int(t*9), col=.8, up=n) for t in np.arange(.3, L-.1, .42)]
     P = [a+u*t for t in np.linspace(.15, L-.15, max(2, round(L/2.6)+1))]
     for i, p in enumerate(P):
@@ -415,7 +421,7 @@ def cage(high=3.4, seed=0, shut=True):
 def bunkframe(wide=2.1, high=.86, foot=.42, levels=2, step=1.12, seed=0):
     """The timber a soldier gives a hole in a wall: posts, a sill board to each bed, a rail, a ladder, and the man's number burnt in. The wall's face is y = 0, looking south."""
     m = Mesh(); g = rnd(seed, 83); top = foot+(levels-1)*step+high+.06; w = wide/2+.05
-    for s in (-1, 1): craft.member(m, (s*w, -.05, 0), (s*w+g.uniform(-.02, .02), -.05, top), .12, .13, W, 'beam0', seed=seed+s+2, col=.85)
+    for s in (-1, 1): craft.member(m, (s*w, -.05, 0), (s*w+g.uniform(-.02, .02), -.05, top), .17, .18, W, 'beam0', seed=seed+s+2, col=.85)
     craft.member(m, (-w-.12, -.05, top+.05), (w+.12, -.05, top+.05), .14, .14, W, 'beam1', seed=seed+5, col=.8)
     for k in range(levels):
         z = foot+k*step; craft.member(m, (-w, -.06, z+.02), (w, -.06, z+.02), .05, .24, W, f'board{(seed+k) % 4}', seed=seed+k, col=g.uniform(.8, 1.)); [craft.pin(m, (s*(w-.02), -.14, z+.02), (s*(w-.02), -.05, z+.02), .016, I, 'bar', sides=6) for s in (-1, 1)]

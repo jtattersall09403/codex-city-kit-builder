@@ -5,11 +5,11 @@
   "sunken-watchtower-8.jpg"
  ],
  "renders_sha": [
-  "3ffc0dbd679a2b05a05e94d5e10d13a82067a993be2942eb3d3c7a276b460f79"
+  "c38749dd3420e258ce5f3e7a89f4f522b489d37821c2bda52c297da05758dcb0"
  ],
  "whole": {
-  "says": "Close in vault, piers, roots, drain and flags. Short: arch stones and pier blocks are loose flat slabs with offsets and slivers, no plank door in this view, thinner goods corner, mud patches with hard edges cut into the flags, stonework paler with shallow joints.",
-  "score": 85
+  "says": "Both are deep, full vaults. Study is richer in the dressed stone: every block and voussoir reads with deep joints, stepped capitals and plinths, and there is an arched iron-strapped door. Ours stone is a mottled smear with faint joints; the floor, drain and roots are close to equal.",
+  "score": 78
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "brick groin vault with dressed arch rings",
-   "says": "Near equal brickwork; study arch has deeper moulded rings and the root mass below it.",
-   "score": 90
+   "there": "Brick groined vault, a smooth stone arch band, lantern.",
+   "says": "Brick near equal; study ring has separate thick voussoirs with deep joints and a root mass in the lunette. Ours arch band reads as one mottled strip.",
+   "score": 72
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.6
    ],
    "render": 1,
-   "there": "brick vault and arch ring",
-   "says": "As rich in brick; arch stones thinner in relief than the study.",
-   "score": 92
+   "there": "Brick vault over a stone arch with broken brick hole and root trunk beyond.",
+   "says": "Study richer: two creased groin ridges and stepped dressed rings. Ours has flatter vault and one smooth ring.",
+   "score": 74
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "springing of arches over the right pier",
-   "says": "Study has interlocking fitted voussoirs with deep joints. Ours a flat column of overlapping slabs with dark slivers and offset edges.",
-   "score": 65
+   "there": "Stacked flat blocks over the pier, mottled stone with yellow blotches, brick at sides.",
+   "says": "Study much richer: individually shaped voussoirs of two arches springing with deep joints. Ours is a flat stack with hairline seams and slivers at edges.",
+   "score": 60
   },
   {
    "square": "A4",
@@ -64,8 +64,8 @@
     2.6
    ],
    "render": 1,
-   "there": "arch, vault, roots and a cloth on a rope",
-   "says": "Roots as rich; arch blocks are misaligned plates with stepped gaps and a smeared soffit.",
+   "there": "Stone arch band, brick vault, root poles through the roof, rope and cloth.",
+   "says": "Close in depth; study arch stones are jointed, ours is smeared and its edge thin. Root ball replaced by roots, as full.",
    "score": 76
   },
   {
@@ -78,9 +78,9 @@
     7.1
    ],
    "render": 1,
-   "there": "left wall with lamp, roots, pier and string course",
-   "says": "No plank door with voussoir surround and iron straps, the richest thing in the square; wall and roots otherwise rich.",
-   "score": 60
+   "there": "Pier with lantern, brick wall with stone string course, thin roots, post.",
+   "says": "Study richer: arched plank door with strap iron in a dressed stone surround, thick root mass. Ours has no door and its roots are thin flat strands.",
+   "score": 58
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.6
    ],
    "render": 1,
-   "there": "left pier with capital, lamp, roots",
-   "says": "As rich; pier shaft has fewer, plainer blocks and weak flare at the springing.",
-   "score": 88
+   "there": "Square pier with moulded capital, lantern, roots, brick wall.",
+   "says": "Study richer: flaring springer stones above the capital, crisp blocks, wheel behind. Ours arches land on the capital with no springers and the joints are faint.",
+   "score": 76
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "near pier with two-step capital",
-   "says": "Study shaft is coursed ashlar with deep bonded joints. Ours a few uneven slabs with open vertical slot and jutting tabs.",
-   "score": 68
+   "there": "Thick pier, two-slab capital, mottled blocks.",
+   "says": "Study richer: chamfered two-step capital and bold coursed blocks. Ours faces are blotched with one odd vertical split and soft joints.",
+   "score": 64
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.2
    ],
    "render": 1,
-   "there": "brick wall broken open with roots, cloth",
-   "says": "Roots and break are rich; hole edges are square brick steps, no rear pier in view.",
-   "score": 85
+   "there": "Brick wall broken open, many thin roots, string course, cloth, stool.",
+   "says": "Study richer: rear pier with capital; ours shows no built pier here, the roots are thin and straw-like and the brick hole has square-cut edges.",
+   "score": 68
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10.0
    ],
    "render": 1,
-   "there": "flags, kerbed drain, straw",
-   "says": "As rich; flags paler and flatter, little straw.",
-   "score": 90
+   "there": "Flag floor, drain with stone kerb, straw, pier foot.",
+   "says": "Near equal: flags, joints and kerb as deep; study has more straw and wet wear.",
+   "score": 92
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "pier plinth, root, drain, mud patch",
-   "says": "Root rich; mud patches sit as flat cut-outs with hard edges, joints shallower.",
-   "score": 85
+   "there": "Flags, kerbed drain, pier plinth, big roots in a dirt patch.",
+   "says": "Near equal; study root has moss and the plinth crisper mouldings; ours dirt patch is a flat decal-like disc.",
+   "score": 86
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.8
    ],
    "render": 1,
-   "there": "foot of near pier",
-   "says": "Study has a two-step moulded plinth of separate blocks. Ours three stacked slabs with gaps and a chamfered foot, little moulding.",
-   "score": 66
+   "there": "Pier base with chamfered plinth, blotched stone.",
+   "says": "Study richer: two-step moulded plinth of separate big blocks. Ours is one smeared skin with faint joints and a zigzag texture stretch.",
+   "score": 62
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "flags, mud, loose bricks, barrels",
-   "says": "Study flags are whole with deep joints. Ours a hard-edged mud sheet and repeated identical bricks, some floating.",
-   "score": 72
+   "there": "Flag floor, flat dirt patch, loose bricks, barrels.",
+   "says": "Flags near equal; dirt patch has hard straight edges. Barrels and goods not counted.",
+   "score": 84
   }
  ],
- "whole_sha": "ff2629df357db36773f300d8b4601de81379a1dbd0fe8f2f2587f34b2a041649"
+ "whole_sha": "8dad6b1e83666b28f5e96a8d3f36af51730329198d5461107e2060e12faaabb7"
 }

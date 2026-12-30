@@ -86,16 +86,16 @@ def flints(m, z=2.45, seed=0, step=.17, sheet='iwrock', slope=.05):
         for f in (-1, 1):
             u = np.arange(lo[ax]+.3, hi[ax]-.3, step)
             for i, a in enumerate(u):
-                if math.sin(a*2.1+f+seed)+.7*math.sin(a*5.3+2*f) < -.35: continue
+                if math.sin(a*2.1+f+seed)+.7*math.sin(a*5.3+2*f) < -.9: continue
                 for k in range(int(g.integers(1, 4))):
                     h = z+slope*a+.05*math.sin(a*1.7)+g.normal(0, .035); o = np.zeros(3); o[ax] = a+g.uniform(-.08, .08); o[1-ax] = (lo[1-ax]+hi[1-ax])/2; o[2] = h; d = np.zeros(3); d[1-ax] = f; r = float(E.run(o[None].astype('f4'), d[None].astype('f4'), query='DISTANCE')[0])
                     if r > 30: continue
-                    p = o+d*(r+.012); s = g.uniform(.05, .15); q = [s*1.5, s*1.5, s]; q[1-ax] = s*.9; stone(m, p, q, seed*311+n, sheet, g.uniform(.25, .6), .16); n += 1
+                    p = o+d*(r+.012); s = g.uniform(.06, .17); q = [s*1.5, s*1.5, s]; q[1-ax] = s*.9; stone(m, p, q, seed*311+n, sheet, g.uniform(.45, .8), .05); n += 1
                     if n % 3 == 0: stone(m, p-d*.004+[0, 0, s*.3], (s*.9, s*.9, s*.7), seed*311+n+7, 'iwchalk', 1.05, .2)
     return m
 
 
-def chips(seed=0, long=3., deep=.7, n=46, mat='iwchalk', big=.16):
+def chips(seed=0, long=3., deep=.7, n=46, mat='iwchalk', big=.11):
     """What falls from a cut wall and is never swept: broken stone along its foot, thick at the wall (y = 0) and thin toward the south."""
     m = Mesh(); g = rnd(seed, 38)
     for i in range(n): s = big*g.uniform(.18, 1.)**1.6+.018; y = -deep*g.uniform(0, 1)**2.2-.03; stone(m, (g.uniform(-long/2, long/2), y, s*.22), (s*1.35, s, s*.72), seed*61+i, mat, g.uniform(.62, 1.02)*np.array([1., .95, .86]), .2)
