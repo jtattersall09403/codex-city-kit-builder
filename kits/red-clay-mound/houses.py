@@ -38,7 +38,7 @@ def rim(m, at, a, w, h, r=.07, mat=SLIP, tint=1., foot=False, seed=0):
     P = np.array(P); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
     if np.allclose(P[0], P[-1]): T[0] = T[-1] = (lambda q: q/np.linalg.norm(q))(T[0]+T[-1])
     B = np.cross(T, o); B /= np.maximum(np.linalg.norm(B, axis=1), 1e-9)[:, None]; A = np.linspace(-.3, math.pi+.3, 7); k = r*(1+.10*np.sin(np.arange(len(P))*1.7+g.uniform(0, 6))); k[-1] = k[0] if np.allclose(P[0], P[-1]) else k[-1]; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    G = P[:, None]+(k[:, None]*np.cos(A))[..., None]*B[:, None]*1.15+(k[:, None]*np.sin(A))[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); flip = np.cross(G[1, 3]-G[0, 3], G[0, 4]-G[0, 3]) @ o < 0; m.grid(mat, G, UV, np.repeat((np.array([.62, .85, 1., 1.05, 1., .85, .62])*tint)[None], len(P), 0), True, flip=flip); del craft
+    G = P[:, None]+(k[:, None]*np.cos(A))[..., None]*B[:, None]*1.15+(k[:, None]*np.sin(A))[..., None]*o; UV = np.stack(np.broadcast_arrays(run[:, None]/4, (A*r/4)[None]), -1); i = len(P)//2; flip = np.cross(G[i, 4]-G[i, 3], G[i+1, 3]-G[i, 3]) @ (G[i, 3]-P[i]) < 0; m.grid(mat, G, UV, np.repeat((np.array([.62, .85, 1., 1.05, 1., .85, .62])*tint)[None], len(P), 0), True, flip=flip); del craft
 
 
 def window(s, at, a, r=.34, deep=.42, tall=0., lit=True, trim=None):

@@ -177,6 +177,7 @@ End a gable in your own people's way: a carved water bird, a stepped stone, a wo
 * **Rope goes round the post as the post stands.** Take the post's two ends, not an upright box at its foot, and let each turn touch the wood between crests (`wrap` in `kits/arnesian/sleeper_kit.py`).
 * **After trimming a model, look at it from arm's length as well as from the street.** A before-and-after pair at street distance hides a rope that has become a striped box.
 * **On a body with no flat side, choose how the sheet lies by neighbourhood, never by face.** Average the faces' directions over ten steps of neighbours, then choose. Chosen face by face, single triangles stand out as shards. `Clay.lay` does it.
+* **Run a chart's line well behind the face it lays, never on it.** On the face the sheet turns over at every bump and the plaster swirls. A front inside a wider way needs its own chart, tried first (`clay.Along(..., first=True)`).
 * **Paint ends where a line says, not where a triangle ends.** Cut the triangles along the edge of the painted part first (`clay.cut` takes any true-or-false test of a point), and leave openings out of a painted band by their own shape.
 * **Light a corner by the faces that turn less than 48 degrees from it.** A bend is then round and an edge is an edge. One smooth direction for every corner blurs the edges; one for each face shows every triangle.
 * **A strip that stands out from a wall has a top when any street is higher than it is.** In a city on terraces that is most of them.

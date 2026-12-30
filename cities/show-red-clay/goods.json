@@ -1254,6 +1254,16 @@
      "why": "a wet floor in flood time"
     },
     {
+     "id": "rug-2",
+     "piece": "rush rug",
+     "role": "dressing",
+     "put": {
+      "fills": "rug-spot-2"
+     },
+     "user": "the cook",
+     "why": "before the beds on the bench"
+    },
+    {
      "id": "t",
      "role": "goods",
      "put": {

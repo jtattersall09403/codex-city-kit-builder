@@ -35,6 +35,138 @@
    161
   ]
  },
+ "ARGRcPotSmall": {
+  "model": "Argonia\\RedClay\\ARGRcPotSmall.nif",
+  "sig": "MISC",
+  "obnd": [
+   -9,
+   -9,
+   0,
+   9,
+   9,
+   14
+  ]
+ },
+ "ARGRcPotTall": {
+  "model": "Argonia\\RedClay\\ARGRcPotTall.nif",
+  "sig": "MISC",
+  "obnd": [
+   -9,
+   -9,
+   0,
+   9,
+   9,
+   21
+  ]
+ },
+ "ARGRcBowl": {
+  "model": "Argonia\\RedClay\\ARGRcBowl.nif",
+  "sig": "MISC",
+  "obnd": [
+   -10,
+   -10,
+   0,
+   10,
+   10,
+   9
+  ]
+ },
+ "ARGRcRawPot": {
+  "model": "Argonia\\RedClay\\ARGRcRawPot.nif",
+  "sig": "MISC",
+  "obnd": [
+   -9,
+   -9,
+   0,
+   9,
+   9,
+   17
+  ]
+ },
+ "ARGRcRawBowl": {
+  "model": "Argonia\\RedClay\\ARGRcRawBowl.nif",
+  "sig": "MISC",
+  "obnd": [
+   -10,
+   -10,
+   0,
+   10,
+   10,
+   9
+  ]
+ },
+ "ARGRcBunchMat": {
+  "model": "Argonia\\RedClay\\ARGRcBunchMat.nif",
+  "sig": "FLOR",
+  "obnd": [
+   -8,
+   -11,
+   -37,
+   8,
+   10,
+   -1
+  ]
+ },
+ "ARGRcBunchFern": {
+  "model": "Argonia\\RedClay\\ARGRcBunchFern.nif",
+  "sig": "FLOR",
+  "obnd": [
+   -10,
+   -12,
+   -38,
+   10,
+   12,
+   -1
+  ]
+ },
+ "ARGRcBunchBush": {
+  "model": "Argonia\\RedClay\\ARGRcBunchBush.nif",
+  "sig": "FLOR",
+  "obnd": [
+   -11,
+   -11,
+   -30,
+   11,
+   10,
+   0
+  ]
+ },
+ "ARGRcBunchBeard": {
+  "model": "Argonia\\RedClay\\ARGRcBunchBeard.nif",
+  "sig": "FLOR",
+  "obnd": [
+   -11,
+   -11,
+   -33,
+   11,
+   10,
+   1
+  ]
+ },
+ "ARGRcBunchReed": {
+  "model": "Argonia\\RedClay\\ARGRcBunchReed.nif",
+  "sig": "FLOR",
+  "obnd": [
+   -10,
+   -10,
+   -46,
+   7,
+   5,
+   3
+  ]
+ },
+ "ARGRcBunchMadder": {
+  "model": "Argonia\\RedClay\\ARGRcBunchMadder.nif",
+  "sig": "FLOR",
+  "obnd": [
+   -10,
+   -10,
+   -46,
+   7,
+   5,
+   3
+  ]
+ },
  "ARGRcPotterHouse": {
   "model": "Argonia\\RedClay\\ARGRcPotterHouse.nif",
   "sig": "STAT",
@@ -112,7 +244,7 @@
   "sig": "STAT",
   "obnd": [
    -317,
-   -322,
+   -321,
    -14,
    280,
    286,
@@ -435,12 +567,12 @@
   "model": "Argonia\\RedClay\\ARGRcKilnShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -59,
+   -58,
    -18,
    -8,
    59,
    18,
-   88
+   70
   ]
  },
  "ARGRcJar": {

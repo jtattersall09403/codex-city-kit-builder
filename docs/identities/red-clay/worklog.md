@@ -11,8 +11,17 @@
 - **No metal pot in the burrow.** The study has one; `identities.json` gives the Paatru mud, reed and wet clay, so a clay pot hangs there.
 - **The kiln's run glaze became dark scorched clay.** Three rounds of glaze read as cloth or snake skin; the study's belt of colour is made with tint on the coiled wall.
 - **The stone hall has round piers** where the first one had plain walls, from the study.
+- **The hill's leaning porch is gone.** It hid the best house and read as a slab. Three stores with limed arches are cut in the foot of the hill in its place, and four under the stair of the lake wall.
+- **The broken dome is an eel smokehouse.** Empty, it read as a black hole. It has a pit, coals and a rack.
+- **The Stormhold cliff is made of beds and joints** (`border_foot.beds`), not of one rounded mass: that read as a shell of flat triangles.
+- **Small pots, bowls and hung bunches are things a player takes** (`kits/red-clay-mound/takes.py`, eleven rows in `items.json`). They are placed one by one, where a potter would put them, as rows with `item` in `room.json` and `refs.jsonl`. A `goods` row would have left the potters' own shelves bare until the game fills them, and what stands on a kiln shelf is this kit's own ware. What the households own besides stays in `goods` rows.
+- **What stays part of the building:** the store jars (60 to 90 cm, too big to carry), the jars half buried in the silt, the heaps of broken ware, the cloth and yarn over poles, the hides laced up to dry, the pot on its cord over the Paatru fire, the shells pressed into the counters.
+- **Water is a list, `water.json`, 13 rows.** The kit builds the cleft, the basins, the vats and the ledges.
+- **No picture is judged by its light, sky, haze or water** (the owner, 30 December). Nothing in a scene was lit to look like its study.
 - **Trees, ferns and grass in `plants.json` belong to the show** (`setting` marks the trees). A place gets the game's own.
 - `goods.py`'s additions are folded into one table, `goods.json`.
 - Four sheets went into the shared library: `stains.stains`, `plaster.coiled`, `masonry.curled`, `glass.silk`.
+
+**A test that failed on main before this lane** (`test_a_bed_is_got_into_from_the_floor_it_stands_on`) was cured on main the same day; it passes here.
 
 **Rounds against the studies** are in `studies/studies.json`, one line each, with the last pair in `cities/show-red-clay/progress/pairs/`.

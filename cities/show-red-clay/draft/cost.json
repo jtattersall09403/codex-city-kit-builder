@@ -90,6 +90,19 @@
 ],
 "radius": 197.1
 },
+"ARGRcBowl": {
+"triangles": 96,
+"sheets": [
+"RedClay\\RcGoods"
+],
+"middle": [
+0.0,
+0.0,
+4.4
+],
+"radius": 14.1,
+"kind": "ware"
+},
 "ARGRcBridgeA": {
 "triangles": 8359,
 "sheets": [
@@ -123,6 +136,90 @@
 "radius": 691.7,
 "big": true
 },
+"ARGRcBunchBeard": {
+"triangles": 108,
+"sheets": [
+"RedClay\\RcLeaf",
+"RedClay\\RcReed"
+],
+"middle": [
+0.0,
+-0.1,
+-16.2
+],
+"radius": 22.1,
+"kind": "ware"
+},
+"ARGRcBunchBush": {
+"triangles": 108,
+"sheets": [
+"RedClay\\RcLeaf",
+"RedClay\\RcReed"
+],
+"middle": [
+0.0,
+-0.2,
+-14.9
+],
+"radius": 20.8,
+"kind": "ware"
+},
+"ARGRcBunchFern": {
+"triangles": 108,
+"sheets": [
+"RedClay\\RcLeaf",
+"RedClay\\RcReed"
+],
+"middle": [
+-0.1,
+-0.1,
+-19.4
+],
+"radius": 23.4,
+"kind": "ware"
+},
+"ARGRcBunchMadder": {
+"triangles": 642,
+"sheets": [
+"RedClay\\RcReed",
+"RedClay\\RcWood"
+],
+"middle": [
+-1.5,
+-2.5,
+-21.0
+],
+"radius": 26.4,
+"kind": "ware"
+},
+"ARGRcBunchMat": {
+"triangles": 108,
+"sheets": [
+"RedClay\\RcLeaf",
+"RedClay\\RcReed"
+],
+"middle": [
+0.0,
+-0.2,
+-18.8
+],
+"radius": 21.5,
+"kind": "ware"
+},
+"ARGRcBunchReed": {
+"triangles": 642,
+"sheets": [
+"RedClay\\RcReed",
+"RedClay\\RcWood"
+],
+"middle": [
+-1.5,
+-2.5,
+-21.0
+],
+"radius": 26.4,
+"kind": "ware"
+},
 "ARGRcBuriedStreet": {
 "triangles": 72931,
 "sheets": [
@@ -147,12 +244,11 @@
 "kind": "hall"
 },
 "ARGRcBurrow": {
-"triangles": 61320,
+"triangles": 57264,
 "sheets": [
 "RedClay\\RcDay",
 "RedClay\\RcGlaze",
 "RedClay\\RcGoods",
-"RedClay\\RcLeaf",
 "RedClay\\RcMarks",
 "RedClay\\RcMud",
 "RedClay\\RcReed",
@@ -331,14 +427,13 @@
 "radius": 98.4
 },
 "ARGRcDyeShop": {
-"triangles": 34179,
+"triangles": 30003,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcCloth",
 "RedClay\\RcDay",
 "RedClay\\RcDye",
 "RedClay\\RcGlass",
-"RedClay\\RcLeaf",
 "RedClay\\RcMarks",
 "RedClay\\RcOchre",
 "RedClay\\RcRed",
@@ -426,12 +521,11 @@
 "big": true
 },
 "ARGRcHerbHouse": {
-"triangles": 37966,
+"triangles": 36975,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcDay",
 "RedClay\\RcGlass",
-"RedClay\\RcLeaf",
 "RedClay\\RcMarks",
 "RedClay\\RcOchre",
 "RedClay\\RcRed",
@@ -442,10 +536,10 @@
 ],
 "middle": [
 -18.2,
--17.8,
+-17.9,
 157.5
 ],
-"radius": 458.5,
+"radius": 458.4,
 "kind": "room"
 },
 "ARGRcHerbHut": {
@@ -566,7 +660,7 @@
 "big": true
 },
 "ARGRcHumpsA": {
-"triangles": 15827,
+"triangles": 15215,
 "sheets": [
 "RedClay\\RcMarks",
 "RedClay\\RcMud",
@@ -646,7 +740,7 @@
 "kind": "ware"
 },
 "ARGRcKiln": {
-"triangles": 61750,
+"triangles": 58006,
 "sheets": [
 "RedClay\\RcBrick",
 "RedClay\\RcCoil",
@@ -714,17 +808,16 @@
 "radius": 214.6
 },
 "ARGRcKilnShelf": {
-"triangles": 2472,
+"triangles": 936,
 "sheets": [
-"RedClay\\RcGoods",
 "RedClay\\RcRed"
 ],
 "middle": [
-0.2,
+0.3,
 0.0,
-40.0
+31.3
 ],
-"radius": 77.3
+"radius": 72.0
 },
 "ARGRcLampPost": {
 "triangles": 636,
@@ -904,9 +997,8 @@
 "radius": 203.0
 },
 "ARGRcPotRackA": {
-"triangles": 2526,
+"triangles": 606,
 "sheets": [
-"RedClay\\RcGoods",
 "RedClay\\RcWood"
 ],
 "middle": [
@@ -917,9 +1009,8 @@
 "radius": 120.3
 },
 "ARGRcPotRackB": {
-"triangles": 1260,
+"triangles": 492,
 "sheets": [
-"RedClay\\RcGoods",
 "RedClay\\RcWood"
 ],
 "middle": [
@@ -928,6 +1019,32 @@
 33.2
 ],
 "radius": 91.6
+},
+"ARGRcPotSmall": {
+"triangles": 96,
+"sheets": [
+"RedClay\\RcGoods"
+],
+"middle": [
+0.0,
+0.0,
+6.6
+],
+"radius": 13.2,
+"kind": "ware"
+},
+"ARGRcPotTall": {
+"triangles": 96,
+"sheets": [
+"RedClay\\RcGoods"
+],
+"middle": [
+0.0,
+0.0,
+10.5
+],
+"radius": 15.5,
+"kind": "ware"
 },
 "ARGRcPotter": {
 "triangles": 16290,
@@ -949,12 +1066,11 @@
 "big": true
 },
 "ARGRcPotterHouse": {
-"triangles": 38647,
+"triangles": 28909,
 "sheets": [
 "RedClay\\RcBand",
 "RedClay\\RcDay",
 "RedClay\\RcGlass",
-"RedClay\\RcLeaf",
 "RedClay\\RcMarks",
 "RedClay\\RcMud",
 "RedClay\\RcOchre",
@@ -984,6 +1100,32 @@
 4.5
 ],
 "radius": 167.1
+},
+"ARGRcRawBowl": {
+"triangles": 96,
+"sheets": [
+"RedClay\\RcRed"
+],
+"middle": [
+0.0,
+0.0,
+4.2
+],
+"radius": 13.5,
+"kind": "ware"
+},
+"ARGRcRawPot": {
+"triangles": 96,
+"sheets": [
+"RedClay\\RcRed"
+],
+"middle": [
+0.0,
+0.0,
+8.4
+],
+"radius": 14.5,
+"kind": "ware"
 },
 "ARGRcReedScreen": {
 "triangles": 328,

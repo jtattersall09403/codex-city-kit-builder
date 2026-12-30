@@ -204,9 +204,9 @@ def ribs(s, line, w, h, every=1.2, r=.035, seed=0):
         while up and hi < len(K)-1 and K[hi+1] is not None: hi += 1
         K = K[lo:hi+1]
         if len(K) < 5: continue
-        for i in (0, -1): j = [lo, hi][i]; t = np.linspace(.12, math.pi-.12, 13)[j]; d = v*math.cos(t)+np.array([0, 0, math.sin(t)]); K.insert(0 if i == 0 else len(K), K[i]+d*.55-[0, 0, .35])
+        for i in (0, -1): j = [lo, hi][i]; t = np.linspace(.12, math.pi-.12, 13)[j]; d = v*math.cos(t)+np.array([0, 0, math.sin(t)]); K.insert(0 if i == 0 else len(K), K[i]+d*1.1-[0, 0, .45])
         for a, b in zip(K, K[1:]):
-            if a is not None and b is not None and math.dist(a, b) < 1.5: works.pole(s.m, a, b, r, WOOD, sides=6, seed=int(g.integers(99)), taper=1., col=.62, caps=(False, False)); craft.rope(s.m, [a+(b-a)*.02, a+(b-a)*.09], r*1.35, FIBRE, sides=6, tail=False)
+            if a is not None and b is not None and math.dist(a, b) < 1.9: works.pole(s.m, a, b, r, WOOD, sides=6, seed=int(g.integers(99)), taper=1., col=.62, caps=(False, False)); craft.rope(s.m, [a+(b-a)*.02, a+(b-a)*.09], r*1.35, FIBRE, sides=6, tail=False)
 
 
 def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doors=(), windows=(), beams=2.5, seed=0):
@@ -215,8 +215,10 @@ def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doo
     a, b, o = np.asarray(a, float), np.asarray(b, float), np.asarray(side, float); o = o/np.hypot(*o); d = b-a; L = np.hypot(*d); u = d/L; yaw = math.atan2(u[1], u[0]); mid = (a+b)/2; s.b.put(clay.block((*(mid-o*(.8-out)), z+1.9), (L, 1.6, 4.4), yaw, .16), k=.10); at = lambda q, h, e=0.: np.r_[a+u*q+o*(out+e), z+h]; near = lambda C: (np.abs((C[:, :2]-mid) @ u) < L/2+.06) & (np.abs((C[:, :2]-mid) @ o-out) < .55) & (C[:, 2] < z+3.6)
     s.b.chart(clay.Along([a-o*.6, b-o*.6], 1.4, first=True)); way = math.atan2(o[1], o[0]); g = np.random.default_rng(seed)          # its line runs behind the face: on the face the sheet would turn over at every bump
     for q, sink in doors:
-        p = at(q, -sink); w = 1.12; s.b.put(clay.door(p+np.r_[o, 0]*.02, yaw, w+.44, 2.25, .34, low=.3), k=.05); e = clay.door(p, yaw, w+.50, 2.30, .9, low=.3); s.b.rule(lambda C, n, e=e: (e(C.astype('f4')) < 0) & near(C) & (C[:, 2] > z+.25), SLIP, (.92, .88, .80)); s.b.dig(clay.door(p-np.r_[o, 0]*.5, yaw, w, 2.02, 1.8), k=.05)
-    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); from houses import rim; rim(s.m, p-[0, 0, r]+np.r_[o, 0]*.01, way, 2*r+.05, 2*r+.05, .045, tint=.85, seed=int(q*31) % 90); s.soot.append((*(p+np.r_[o, 0]*.05), .3))
+        p = at(q, -sink); w = 1.12; s.b.put(clay.door(p+np.r_[o, 0]*.02, yaw, w+.26, 2.14, .30, low=.3), k=.05); e = clay.door(p, yaw, w+.30, 2.16, .9, low=.3); s.b.rule(lambda C, n, e=e: (e(C.astype('f4')) < 0) & near(C) & (C[:, 2] > z+.25), SLIP, (.92, .88, .80)); s.b.dig(clay.door(p-np.r_[o, 0]*.5, yaw, w, 2.02, 1.8), k=.05); from houses import rim; rim(s.m, p+np.r_[o, 0]*.07, way, w+.20, 2.12, .115, SLIP, .95, True, int(q*17) % 90)
+    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); from houses import rim; rim(s.m, p-[0, 0, r]+np.r_[o, 0]*.01, way, 2*r+.05, 2*r+.05, .045, tint=.85, seed=int(q*31) % 90); s.soot.append((*(p-np.r_[o, 0]*.25), .22))
+    from lite.rock import _noise          # where the upper earth has dropped off, the lower one shows
+    s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line-.3) & (_noise(np.asarray(C, float)*[1, 1, 1.3], seed+5, 1.5, 3) > .30), low, (.92, .86, .80))
     if mat: s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line+.05*np.sin((C[:, :2] @ u)*5)), mat)
     s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+.10) & (n[:, 2] < .45), low)
     for q in np.arange(.35, L-.2, .62): p = at(q, beams+.04*math.sin(q*9)); works.pole(s.m, p-np.r_[o, 0]*.3, p+np.r_[o, 0]*(.22+.12*math.sin(q*5)), .075, WOOD, sides=7, seed=int(q*31)+seed, taper=1., col=.6)

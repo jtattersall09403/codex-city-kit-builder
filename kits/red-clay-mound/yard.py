@@ -5,7 +5,7 @@ import numpy as np
 
 import clay
 from clay import Round
-from stock import BAND, CLOTH_, DARK, DYES, FIBRE, GOODS_, MUD, RED, SHELF, SLIP, TROD, WOOD, moved, spin
+from stock import BAND, CLOTH_, DARK, DYES, FIBRE, GOODS_, MUD, RED, SHELF, SLIP, TROD, WOOD, moved, spin, WOOD_
 import takes
 from lite import cover, craft, wares, works
 from lite.mesh import Mesh
@@ -143,6 +143,43 @@ def skein(m, at, row, long=.62, seed=0, w=.15):
     at = np.asarray(at, float); a = seed*.0; u = np.array([math.cos(a), math.sin(a), 0]); hang(m, at-u*w/2, at+u*w/2, long, row, seed, .03, .8)
 
 
+def bedding(m, at, turn=0., l=1.05, w=.5, seed=0):
+    """A place made up for a guest on a bench of clay: a reed mat over its edge, a stuffed cushion, two lengths of cloth folded. Part of the bench. l: along it."""
+    b, g = Mesh(), np.random.default_rng(seed); X, Y = np.linspace(-l/2, l/2, 9), np.array([-w/2-.10, -w/2-.03, -w/2+.03, 0, w/2]); Z = np.array([-.13, -.02, .022, .026, .022]); v0, v1 = FIBRE.rows['mat'] if 'mat' in FIBRE.rows else list(FIBRE.rows.values())[0]
+    P = np.array([[(x+g.normal()*.004, y, z+.006*math.sin(x*9+y*5)) for x in X] for y, z in zip(Y, Z)]); UV = np.stack(np.broadcast_arrays((X/2)[None], (1-v0-(v1-v0)*np.linspace(.04, .96, 5))[:, None]), -1); b.grid(FIBRE.mat, P, UV, .85, True)
+    r0, r1 = DYES.rows['brown']; A, B = np.linspace(0, math.tau, 13), np.linspace(-math.pi/2, math.pi/2, 8); q = lambda t: np.sign(t)*np.abs(t)**.62; P = np.stack(np.broadcast_arrays(.21*(q(np.cos(B))[:, None]*q(np.cos(A))[None]), .15*(q(np.cos(B))[:, None]*q(np.sin(A))[None]), .062*np.sin(B)[:, None]), -1)+[-l/2+.27, .02, .085]; UV = np.stack(np.broadcast_arrays((A/math.tau*.9)[None], (1-r0-(r1-r0)*(.42+.16*np.linspace(0, 1, 8)))[:, None]), -1); b.grid(DYES.mat, P, UV, 1.1, True)
+    for i, row in enumerate(('red', 'brown', 'yellow')[:2+seed % 2]): craft.member(b, (l/2-.44+.01*i, .03, .055+.058*i), (l/2-.08-.015*i, .03+.01*i, .055+.058*i), .28-.02*i, .054, DYES, row, col=.95, seed=seed+i, arris=.012)
+    m.add(b, at, turn)
+
+
+def pegs(m, p, o, l=1.15, seed=0):
+    """A rail of pegs on a wall with what a household by the water hangs there: a net, a coil of rope, a rope with floats. Hung tools: part of the room. p: its middle on the wall; o: the way the wall looks."""
+    o = np.asarray(o, float); o = o/np.linalg.norm(o); v = np.array([-o[1], o[0], 0.]); p = np.asarray(p, float)+o*.03; g = np.random.default_rng(seed); at = lambda x, d=0., z=0.: p+v*x+o*d+[0, 0, z]
+    craft.member(m, at(-l/2), at(l/2), .09, .035, WOOD, 'beam0', col=.7, seed=seed, arris=.006); X = np.linspace(-l/2+.10, l/2-.10, 5); [works.pole(m, at(x, .0), at(x, .13, .03), .014, WOOD, sides=6, seed=i, taper=.9) for i, x in enumerate(X)]
+    N, D = 7, 8; W = X[2]-X[0]+.08; net = np.array([[at(X[0]-.04+W*i/(N-1)+.05*math.sin(j*.9+i)*j/D, .07+.02*math.sin(i*1.7+j), .02-(.09*j)-.13*math.sin(math.pi*((i/(N-1)*2) % 1))*(1-.4*j/D)) for i in range(N)] for j in range(D)])
+    [craft.rope(m, net[j], .005, FIBRE, sides=3, tail=False) for j in range(D)]; [craft.rope(m, net[:, i], .005, FIBRE, sides=3, tail=False) for i in range(N)]
+    for n in range(4): r = .13+.012*(n % 2); craft.rope(m, [at(X[3]+r*math.sin(t)+.006*n, .05+.016*n, .02-r*1.25+r*1.25*math.cos(t)) for t in np.linspace(0, math.tau, 13)], .011, FIBRE, sides=5, tail=False)
+    L = [at(X[4]+.02*math.sin(j*2), .06, .03-.07*j) for j in range(9)]; craft.rope(m, L, .008, FIBRE, sides=4, tail=False); [m.lathe(WOOD_, q-[0, 0, .03], [(.012, 0), (.034, .014), (.034, .046), (.012, .06)], 8, .55) for q in L[2::2]]; m.solid(p+o*.06-[0, 0, .3], (.12, l, .7), math.atan2(o[1], o[0]))
+
+
+def shutter(m, p, o, h=.66, w=.42, seed=0):
+    """A shutter of three boards standing open against the wall beside its window. p: the middle of its foot on the wall; o: the way the wall looks."""
+    o = np.asarray(o, float); v = np.array([-o[1], o[0], 0.]); p = np.asarray(p, float)+o*.05; n = 3
+    for i in range(n): q = p+v*w*((i+.5)/n-.5); craft.member(m, q, q+[0, 0, h-.03*(i % 2)], w/n-.012, .03, WOOD, f'board{(i+seed) % 3}', col=.62+.08*i, seed=seed+i, arris=.0, up=tuple(o))
+    for z in (.14, h-.16): craft.member(m, p-v*w*.52+o*.03+[0, 0, z], p+v*w*.52+o*.03+[0, 0, z], .05, .03, WOOD, 'beam0', col=.5, seed=seed+9, arris=.004)
+
+
+def lath(s, x, y, w=1.5, l=1.1, turn=0., high=4.2, seed=0):
+    """The woven lath of a clay roof, bare where the clay has dropped off it: rods both ways, following the vault over (x, y)."""
+    g = np.random.default_rng(seed); co, si = math.cos(turn), math.sin(turn)
+    def top(a, b): X, Y = x+a*co-b*si, y+a*si+b*co; Z = np.arange(1.9, high+1, .02); f = s.b.field(np.column_stack((np.full(len(Z), X), np.full(len(Z), Y), Z)).astype('f4')); i = int(np.argmax(f > 0)); return np.array([X, Y, Z[i]-.02]) if f[i] > 0 else None
+    for n, m_, L, along in ((round(w/.17), w, l, 0), (round(l/.17), l, w, 1)):
+        for i in range(n):
+            a = -m_/2+m_*(i+.5)/n; e = L/2*g.uniform(.55, 1.15); P = [top(*((a, t) if not along else (t, a))) for t in np.linspace(-e, e*g.uniform(.6, 1.), 6)]
+            for p, q in zip(P, P[1:]):
+                if p is not None and q is not None and abs(p[2]-q[2]) < .3: works.pole(s.m, p-[0, 0, .012*along], q-[0, 0, .012*along], .013, WOOD, sides=5, seed=i, taper=1., col=.55, caps=(False, False))
+
+
 def pot_lamp(s, at, top, r=.13, id=None, shadow=False):
     """A pierced pot with a wick in it, hung by a cord: the clay peoples' lamp. Its middle is oiled hide that glows. Tried: the hanging lantern, held: it is iron and glass."""
     at = np.asarray(at, float); h = r*2.1; t = Mesh(); s.m.lathe(RED, at, [(.0, 0), (r*.7, .01), (r*.98, h*.26), (r*.90, h*.28)], 10, .7); s.m.lathe(RED, at, [(r*.90, h*.66), (r*1.0, h*.68), (r*.80, h*.90), (r*.42, h), (r*.46, h+.03), (r*.3, h+.03)], 10, .62)
@@ -155,7 +192,7 @@ def rail(s, line, side, w, z=.95, every=1.3, coping=True, posts=True):
     """The outer edge of a clay stair or a way: a fat coil along it, posts let into the clay and two ropes. side: 1 or -1, which edge; w: the way's width."""
     L = np.asarray(line, float); T = np.gradient(L, axis=0); T[:, 2] = 0; T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; V = np.column_stack((-T[:, 1], T[:, 0], np.zeros(len(T))))*side; E = L+V*(w/2+.12); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]; at = lambda q: np.array([np.interp(q, run, E[:, i]) for i in range(3)])
     if coping:
-        P = np.array([at(q) for q in np.linspace(0, run[-1], max(3, round(run[-1]/.4)))]); D = np.gradient(P, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; B = np.cross(D, [0, 0, 1.]); B /= np.linalg.norm(B, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); k = .15*(1+.10*np.sin(np.arange(len(P))*1.9)); G = P[:, None]+[0, 0, .10]+(k[:, None]*np.cos(A))[..., None]*B[:, None]+(k[:, None]*np.sin(A))[..., None]*np.array([0, 0, .85]); q = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(q[:, None]/4, (A*.15/4)[None]), -1); flip = np.cross(G[1, 2]-G[0, 2], G[0, 3]-G[0, 2]) @ (G[0, 2]-P[0]-[0, 0, .1]) < 0; s.m.grid(SLIP, G, UV, .88, True, flip=flip)
+        P = np.array([at(q) for q in np.linspace(0, run[-1], max(3, round(run[-1]/.4)))]); D = np.gradient(P, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; B = np.cross(D, [0, 0, 1.]); B /= np.linalg.norm(B, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); k = .15*(1+.10*np.sin(np.arange(len(P))*1.9)); G = P[:, None]+[0, 0, .10]+(k[:, None]*np.cos(A))[..., None]*B[:, None]+(k[:, None]*np.sin(A))[..., None]*np.array([0, 0, .85]); q = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(q[:, None]/4, (A*.15/4)[None]), -1); flip = np.cross(G[0, 3]-G[0, 2], G[1, 2]-G[0, 2]) @ (G[0, 2]-P[0]-[0, 0, .1]) < 0; s.m.grid(SLIP, G, UV, .88, True, flip=flip)
     if not posts: return
     Q = [at(q) for q in np.linspace(.15, run[-1]-.15, max(2, round(run[-1]/every)+1))]
     for i, p in enumerate(Q): works.pole(s.m, p-[0, 0, .3], p+[0, 0, z+.06], .05, WOOD, sides=6, seed=i); s.m.solid(p+[0, 0, z/2], (.10, .10, z), 0)

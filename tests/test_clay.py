@@ -38,3 +38,14 @@ def test_faces_that_meet_are_laid_alike():
 def test_a_mark_lies_on_the_skin():
     b = body(); b.mark((5.6, -2., 1.2), (1., 0, 0), .5, .5, 'hands-red'); m = b.skin(Mesh(), 5000, 'RcRed', h=.12); P = np.concatenate([r[0] for r in m.parts['RcMarks']]).reshape(-1, 3)
     assert len(P) and np.abs(P[:, 1]+2).max() < .27 and (np.abs(b.field(P)) < .06).all()
+
+
+def test_a_coil_faces_out_of_itself():
+    import houses
+    import yard
+    for w, h, foot in ((1.2, 2.1, True), (1.2, 1.6, False), (.7, .7, False)):
+        for a in (0., 1.3, 3.1, -1.2):
+            m = Mesh(); houses.rim(m, (0, 0, 0), a, w, h, .1, foot=foot); o = np.array([math.cos(a), math.sin(a), 0.]); assert np.mean([(N @ o).mean() for rows in m.parts.values() for *_, N in rows]) > .4
+    for side in (1, -1):
+        class S: m = Mesh()
+        yard.rail(S, [(0, 0, 0), (2, .3, .4), (4, .2, 1.)], side, 1.5, posts=False); top = max((P[..., 2].max(), N[np.unravel_index(P[..., 2].argmax(), P.shape[:2])][2]) for rows in S.m.parts.values() for P, _, _, N in rows); assert top[1] > .5
