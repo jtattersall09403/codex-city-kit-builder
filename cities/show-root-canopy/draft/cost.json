@@ -1126,16 +1126,16 @@
 "big": true
 },
 "ARGRcnFalReeds": {
-"triangles": 33952,
+"triangles": 24936,
 "sheets": [
 "SpoFlesh"
 ],
 "middle": [
-63.6,
--621.3,
-37.5
+36.3,
+-615.3,
+39.1
 ],
-"radius": 1254.2,
+"radius": 1269.2,
 "big": true
 },
 "ARGRcnFalRootPlate": {
@@ -1186,17 +1186,17 @@
 "big": true
 },
 "ARGRcnFalSward": {
-"triangles": 12968,
+"triangles": 13672,
 "sheets": [
 "RooFibre",
 "SpoFlesh"
 ],
 "middle": [
-11.0,
+-7.1,
 -451.5,
-65.5
+70.1
 ],
-"radius": 1108.0,
+"radius": 1090.6,
 "big": true
 },
 "ARGRcnFalUndergrowth": {
@@ -2037,16 +2037,16 @@
 "big": true
 },
 "ARGRcnRooReeds": {
-"triangles": 15216,
+"triangles": 15072,
 "sheets": [
 "SpoFlesh"
 ],
 "middle": [
-83.9,
--538.3,
-41.4
+93.6,
+-543.3,
+38.2
 ],
-"radius": 1155.8,
+"radius": 1132.7,
 "big": true
 },
 "ARGRcnRooRoadMouth": {
@@ -2143,17 +2143,17 @@
 "radius": 143.1
 },
 "ARGRcnRooSward": {
-"triangles": 36920,
+"triangles": 35604,
 "sheets": [
 "RooFibre",
 "SpoFlesh"
 ],
 "middle": [
 101.9,
--87.5,
-164.4
+-72.8,
+174.6
 ],
-"radius": 1235.8,
+"radius": 1231.0,
 "big": true
 },
 "ARGRcnRooTrough": {
@@ -2200,7 +2200,7 @@
 "big": true
 },
 "ARGRcnSedgeCanes": {
-"triangles": 18780,
+"triangles": 28524,
 "sheets": [
 "RooFibre"
 ],
@@ -2213,7 +2213,7 @@
 "big": true
 },
 "ARGRcnSedgeLodgeFit": {
-"triangles": 10427,
+"triangles": 13103,
 "sheets": [
 "RooFibre",
 "RooHeart",
@@ -2222,15 +2222,15 @@
 "RooWick"
 ],
 "middle": [
-7.0,
-14.5,
+3.5,
+29.3,
 64.5
 ],
-"radius": 319.2,
+"radius": 312.1,
 "big": true
 },
 "ARGRcnSedgeLodgeIn": {
-"triangles": 38987,
+"triangles": 32123,
 "sheets": [
 "RooFibre",
 "RooHide",
@@ -2699,16 +2699,16 @@
 "radius": 164.2
 },
 "ARGRcnVilReeds": {
-"triangles": 31088,
+"triangles": 28872,
 "sheets": [
 "SpoFlesh"
 ],
 "middle": [
-91.5,
--544.5,
-39.3
+102.2,
+-552.7,
+38.2
 ],
-"radius": 1244.3,
+"radius": 1248.1,
 "big": true
 },
 "ARGRcnVilRootWay": {
@@ -2774,17 +2774,17 @@
 "big": true
 },
 "ARGRcnVilSward": {
-"triangles": 34612,
+"triangles": 33900,
 "sheets": [
 "RooFibre",
 "SpoFlesh"
 ],
 "middle": [
-206.5,
--510.3,
-28.5
+195.4,
+-513.0,
+33.1
 ],
-"radius": 1127.7,
+"radius": 1148.3,
 "big": true
 },
 "ARGRcnVilUndergrowth": {

@@ -747,7 +747,7 @@ def sedge_lodge():
     for i, (y, z, rad, dye) in enumerate(((-.9, 1.95, .27, "straw"), (-.25, 2.25, .22, "green"), (.45, 1.9, .30, "brown"), (.2, 1.45, .18, "straw"))):
         hang.hat(M, (4.02, y, z), (-1, 0, 0), rad, dye)
     for i, (x, z) in enumerate(((1.35, 2.15), (1.72, 2.2), (2.08, 2.12))):
-        hang.trap(M, (x, 2.46, z), (x+.02, 2.50, z-.58-.10*i), .125+.02*(i % 2))
+        hang.trap(l.weave, (x, 2.46, z), (x+.02, 2.50, z-.58-.10*i), .125+.02*(i % 2))
         rk.wand(M, [(x, 2.50, z), (x, 2.42, z+.3)], .006, row="rope", sides=3)
     hang.hammock(M, (3.98, -2.35, 1.75), (2.35, -2.62, 1.75), .8, .55, 5, "straw", "green")
     hang.zigzag(M, (2.28, .55), (2.28, 1.95), .12, 1.45, ("green", "straw", "black", "straw"), seed=6)
@@ -768,7 +768,7 @@ def sedge_lodge():
     F = r.deco["SedgeLodgeFit"] = mesh.Mesh()
     r.res.append(trade.loom(F, "loom", (-.95, 2.12, 0), -S, 1.5, 1.78, .60, seed=3))
     r.sol.append(axis_box((-.95, 2.12, .9), (1.7, .62, 1.8)))
-    for i, (x, y, rr, hh, fill) in enumerate(((.95, 2.40, .24, .34, "none"), (1.45, 2.36, .20, .26, "none"), (1.86, 2.42, .17, .30, "withies"))):          # nested under the traps
+    for i, (x, y, rr, hh, fill) in enumerate(((3.12, 2.42, .16, .26, "none"), (2.72, 2.44, .19, .32, "withies"))):          # nested under the traps
         trade.creel(F, (x, y, 0), rr, hh, fill, 90+i)
         r.sol.append(axis_box((x, y, hh/2), (2*rr, 2*rr, hh)))
     for i, (x, y, yaw, w_, l_, dye, hem) in enumerate(((-.2, -1.05, .05, 1.25, 2.1, "straw", "brown"), (2.85, -.85, -.03, 1.0, 1.7, "straw", "green"), (-2.75, .55, .04, 1.0, 1.7, "brown", "red"), (-2.75, -1.35, .0, 1.0, 1.7, "straw", "brown"), (-.95, 1.12, .02, .9, 1.7, "straw", "dark"))):

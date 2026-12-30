@@ -219,22 +219,22 @@
   "model": "Argonia\\RootCanopy\\ARGRcnVilReeds.nif",
   "sig": "STAT",
   "obnd": [
-   -817,
-   -1392,
-   -46,
-   1000,
+   -804,
+   -1408,
+   -45,
+   1008,
    303,
-   124
+   122
   ]
  },
  "ARGRcnVilSward": {
   "model": "Argonia\\RootCanopy\\ARGRcnVilSward.nif",
   "sig": "STAT",
   "obnd": [
-   -565,
-   -1332,
-   -23,
-   978,
+   -603,
+   -1338,
+   -14,
+   994,
    312,
    80
   ]
@@ -699,12 +699,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnRooReeds.nif",
   "sig": "STAT",
   "obnd": [
-   -1046,
-   -767,
+   -1012,
+   -777,
    -46,
-   1214,
+   1199,
    -310,
-   129
+   122
   ]
  },
  "ARGRcnRooSward": {
@@ -712,11 +712,11 @@
   "sig": "STAT",
   "obnd": [
    -1001,
-   -610,
-   -34,
+   -585,
+   -21,
    1205,
-   435,
-   362
+   439,
+   371
   ]
  },
  "ARGRcnRooHearth": {
@@ -1527,11 +1527,11 @@
   "model": "Argonia\\RootCanopy\\ARGRcnSedgeLodgeFit.nif",
   "sig": "STAT",
   "obnd": [
-   -253,
-   -159,
+   -257,
+   -131,
    -3,
-   267,
-   188,
+   264,
+   189,
    133
   ]
  },
@@ -2055,12 +2055,12 @@
   "model": "Argonia\\RootCanopy\\ARGRcnFalReeds.nif",
   "sig": "STAT",
   "obnd": [
-   -1115,
-   -1044,
+   -1160,
+   -1032,
    -46,
-   1242,
+   1233,
    -198,
-   121
+   124
   ]
  },
  "ARGRcnFalSward": {
@@ -2070,9 +2070,9 @@
    -1058,
    -732,
    -14,
-   1081,
+   1044,
    -171,
-   145
+   154
   ]
  },
  "ARGRcnFalJetty": {
