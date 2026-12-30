@@ -130,7 +130,12 @@
    ],
    "light": true,
    "id": "door-lamp-0",
-   "fixture": "AyHouseLamp"
+   "fixture": "AyHouseLamp",
+   "light_at": [
+    0.0,
+    -3.13,
+    2.9699999999999998
+   ]
   },
   {
    "kind": "lantern",
@@ -139,9 +144,10 @@
     -3.15,
     2.922
    ],
-   "light": true,
+   "light": false,
    "id": "door-lamp-1",
-   "fixture": "AyHouseLamp"
+   "fixture": "AyHouseLamp",
+   "why": "Shares the pool between the porch wicks."
   },
   {
    "id": "smoke",
@@ -171,14 +177,14 @@
  "lights": [
   {
    "kind": "glow",
-   "id": "arch-pane-0",
+   "id": "arch-pane-creek",
    "at": [
-    -4.0,
-    -4.5,
-    7.89
+    -7.32,
+    -3.95,
+    8.02
    ],
-   "radius": 4.37,
-   "strength": 0.75,
+   "radius": 6.2,
+   "strength": 0.98,
    "colour": [
     1.0,
     0.53,
@@ -189,68 +195,14 @@
   },
   {
    "kind": "glow",
-   "id": "arch-pane-1",
+   "id": "arch-pane-back",
    "at": [
-    4.0,
-    -4.5,
-    7.89
+    5.8,
+    3.64,
+    7.94
    ],
-   "radius": 1.96,
-   "strength": 0.75,
-   "colour": [
-    1.0,
-    0.53,
-    0.21
-   ],
-   "shadow": false,
-   "fixture": "light through leaded glass"
-  },
-  {
-   "kind": "glow",
-   "id": "arch-pane-2",
-   "at": [
-    -6.3,
-    -3.06,
-    2.91
-   ],
-   "radius": 2.39,
-   "strength": 0.3,
-   "colour": [
-    1.0,
-    0.53,
-    0.21
-   ],
-   "shadow": false,
-   "fixture": "light through leaded glass"
-  },
-  {
-   "kind": "glow",
-   "id": "arch-pane-3",
-   "at": [
-    6.3,
-    -3.06,
-    2.91
-   ],
-   "radius": 2.39,
-   "strength": 0.3,
-   "colour": [
-    1.0,
-    0.53,
-    0.21
-   ],
-   "shadow": false,
-   "fixture": "light through leaded glass"
-  },
-  {
-   "kind": "glow",
-   "id": "arch-pane-4",
-   "at": [
-    0.0,
-    3.0,
-    3.01
-   ],
-   "radius": 2.1,
-   "strength": 0.3,
+   "radius": 6.2,
+   "strength": 0.98,
    "colour": [
     1.0,
     0.53,

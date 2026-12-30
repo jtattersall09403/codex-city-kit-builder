@@ -66,12 +66,12 @@ def outside():
     P.zones.append(dict(zone="yard", lo=[2.8, -9.2, G+.045], hi=[10.4, -3., G+2.6]))
     P.doors.append(dict(slot="ayleid/arches", base="AyOakLeaf", at=[0,-2.53,base], turn=math.pi, to="ArchHouse", says="into the house in the arches"))
     P.doors.append(dict(slot="ayleid/arches/loft", base="AyOakLeaf", at=[9.62,0,TOP], turn=-math.pi/2, to="ArchHouse", says="into the loft"))
-    # Paired panes share the pool below the eaves. The two lanterns at the
-    # entrance have their own flames, which also count against local reach.
-    for i,(x,y,z,r) in enumerate(((-4.,-4.5,TOP+1.31,4.37),(4.,-4.5,TOP+1.31,4.37),
-                                 (-6.3,-3.06,base+1.88,2.39),(6.3,-3.06,base+1.88,2.39),
-                                 (0.,3.,base+1.98,2.1))):
-        P.light((x,y,z),(1.,.53,.21),83 if i<2 else 33,r,"light through leaded glass",id=f"arch-pane-{i}")
+    # One pool at the porch serves the two wicks. The lit panes on
+    # either face share their spill, and the cook fire lights the east bay.
+    P.fires[0].update(light_at=[0.,-3.13,base+1.94])
+    P.fires[1].update(light=False,why="Shares the pool between the porch wicks.")
+    for side,at in (("creek",(-7.32,-3.95,TOP+1.44)),("back",(5.8,3.64,TOP+1.36))):
+        P.light(at,(1.,.53,.21),108,6.2,"light through leaded glass",id="arch-pane-"+side)
     return reach_ay.fit(P,outdoor=True)
 
 
@@ -122,7 +122,7 @@ def inside():
 
 VIEWS = dict(outside={
     "from the yard": ((-5.47,-17.52,2.43),(-1.65,-1.,4.),21),
-    "from the creek": ((-14.08,-5.2,2.39),(-4.2,-1.4,3.97),18),
+    "from the creek": ((-9.16,-12.76,2.39),(-12.91,-6.21,1.63),19),
     "at the door": ((-3.14,-9.56,2.38),(0,-2.6,2.55),22),
     "at the yard fire": ((2.38,-10.64,2.4),(7.26,-5.55,1.83),20),
     "from the stair": ((11.68,-4.46,7.47),(3.54,-6.24,2.05),19)},

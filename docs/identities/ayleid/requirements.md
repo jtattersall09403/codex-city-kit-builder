@@ -126,4 +126,19 @@ Metres, +Z up. Face +Y into the room, turn anticlockwise in radians. Centre bays
 |Gandranen|Break the dome into a fan, heap the open side and branch a hollow through the heap.|
 |Gemin|Pinch the mouth between slabs, turn a rounded gallery around a listening hollow and step down to water.|
 
-The six inherited layouts are the plan. Theatre tests 12–14, sculptor tests 10 and 18, bath tests 16, library tests 20–21, Gemin tests 24–26 and arches tests 27. Removing any one loses a distinctive use or an entire people. The union of covers in scenes.json targets 28/28, with 24 required to reach 85%. The four review walks are theatre, bath, Gemin and arches. The other two prove the narrow shaft and a room cut through books. Coverage is planned until a scene has been verified.
+The six inherited layouts are the plan. Theatre tests 12–14, sculptor tests 10 and 18, bath tests 16, library tests 20–21, Gemin tests 24–26 and arches tests 27. Removing any one loses a distinctive use or an entire people. The union of covers in scenes.json targets 28/28, with 24 required to reach 85%. The four review walks are theatre, bath, Gemin and arches. The other two prove the narrow shaft and a room cut through books. See the proof table below for the built examples.
+
+## Proof by scene
+
+Each row names the built room and outdoor work area. Numbers in the second column refer to the parts above. The last columns count groups of loose things and their individual placements across both spaces. Repeated cups and books each need space.
+
+|Scene|Parts|Inside|Outside|Groups|Items|
+|---|---|---|---|---:|---:|
+|The singers’ stair|1, 2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 17, 28|KeystoneHall|StageFloor|13|32|
+|The court below the reeds|1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 15, 17, 18, 19, 22|SculptorsCourt|ShaftFoot|9|24|
+|The flooded baths|1, 2, 3, 4, 5, 6, 7, 9, 15, 16, 17, 19, 22|BathHalls|WestSpring|8|23|
+|The broken dome|1, 2, 3, 4, 5, 6, 7, 8, 15, 17, 20, 21, 23|BookTunnels|ReadingFloor|14|34|
+|The listening vaults|24, 25, 26|VaultsOfGemin|WardenBank|4|10|
+|A house in the causeway|1, 3, 4, 9, 27, 28|ArchHouse|ArchYard|14|50|
+
+The union covers all 28 parts assigned to this kit. The remaining four lines name work for the places and their other kits. All three peoples have callable groups in `kits/ayleid-white/furnish.json`. Use `cities/show-ayleid/route.py` for measured approaches and the handover for the assembled walks.

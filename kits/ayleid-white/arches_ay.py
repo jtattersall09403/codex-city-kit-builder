@@ -58,6 +58,8 @@ def loft():
     for x in np.arange(-LX+.3, LX, .98):                     # joists over the road's edge, with a brace under every third
         for q in (-1, 1):
             craft.member(m, (x, q*1.6, -.12), (x, q*(LY+.47), -.12), .17, .20, OAK, "beam0", col=g.uniform(.7, .95), arris=.012)
+            # The outer joist ends project past even the stone cornice.
+            m.solid((x,q*(LY+.235),-.12),(.17,.47,.20))
             if round((x+LX)/.98) % 3 == 1:
                 craft.bent(m, [np.array((x, q*2.14, -1.15)), np.array((x, q*2.32, -.55)), np.array((x, q*(LY+.02), -.22))], .13, .14, OAK, "beam1", up=(1, 0, 0), arris=.01)
     m.quad(OAK.mat, (-LX, LY, -.02), (LX, LY, -.02), (LX, -LY, -.02), (-LX, -LY, -.02), [(0, 0), (9, 0), (9, .24), (0, .24)], .4)
@@ -124,6 +126,12 @@ def bridge(seed=0):
     # The standard causeway allows for earth heaped above the road.
     m.boxes[-1][2] -= .10
     m.boxes[-1][5] -= .20
+    # Match the two projecting courses of the cornice. A visitor can
+    # sidestep onto the lip from the head of the stair.
+    over, height = bays.CORNICE[-1]
+    for side in (-1, 1):
+        m.solid((0, side*(2.8+over/2), 5.55-.42+height-.06),
+                (6.3, over, .12))
     return m
 
 

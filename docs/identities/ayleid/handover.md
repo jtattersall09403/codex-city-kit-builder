@@ -34,6 +34,10 @@ The first, third, fifth and sixth walks are on the review page. Pack the other t
 
 The public art shows the made stone, timbers, vegetation, furniture and fittings. Held furniture, loot, the books a reader can take, the ring and the posed dead are reservations by measurement or attachment. Check their actual placement, interactions, swimming and light in the game at intake. Keep those files and pictures private. Leave named rewards and puzzles, living Hist, trade ownership and the full extent of each place to its builder.
 
+## What was measured
+
+The [proof table](requirements.md#proof-by-scene) links all 28 kit parts to rooms and yards. The six layouts place 62 groups of loose things, with 173 individual item reservations. The seven pairs of doors include both approaches to the river house. The show uses 59 named cameras, of which the first eight per review scene are drawn for the owner’s page.
+
 ## Progress
 
-All six spaces and their yards have their layouts. The last house views, joint cost and walks, independent reading and cures, browser pass, checks and export are in progress.
+Six layouts are built and the twelve study comparisons have been made. The first joint export exposed a light-spacing error and five spots on the causeway edge with no solid underfoot. Both are corrected in source. The new light and fire rows pass, and the new supports pass 1,546 points on the last scene. Finish the second joint export and walks, the independent picture reading and cures, the checks and the export branch.

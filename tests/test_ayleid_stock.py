@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -202,3 +202,22 @@ def test_household_groups_recombine(kit):
     inn = furnish(Place("inn"), "landing", -3, 0)
     furnish(inn, "lodgers", 0, 0)
     assert next(t for t in inn.furn if t["id"] == "night")["put"]["in"] == "zone:landing"
+
+
+def test_causeway_has_footing_beyond_the_road(kit):
+    """A traveller can reach both the cornice and the exposed joist ends."""
+    import arches_ay as road
+
+    def supports(boxes, point):
+        return any(angle == 0 and all(abs(v-c) <= size/2 + 1.e-6
+                                     for v, c, size in zip(point, b[:3], b[3:]))
+                   for *b, angle in boxes)
+
+    span, loft = road.bridge(), road.loft()
+    for sign in (-1, 1):
+        for x in (-3., 0., 3.):
+            assert supports(span.boxes, (x, sign*3., 5.53))
+            assert not supports(span.boxes, (x, sign*3.10, 5.53))
+        for x in np.arange(-road.LX+.3, road.LX, .98):
+            assert supports(loft.boxes, (x, sign*3.17, -.04))
+            assert not supports(loft.boxes, (x+.38, sign*3.17, -.04))

@@ -266,6 +266,18 @@ def space(make):
         Place.PIECES = library
 
 
+def outdoor_lights(rows):
+    """Reject a close pair before the costly visibility and shade passes."""
+    sources = [(q["id"], q["at"]) for q in rows["lights"]]
+    sources.extend((q["fire"], world(q["at"])) for q in fire.lights(rows["fires"], U, True))
+    for i, (name, point) in enumerate(sources):
+        for other, at in sources[:i]:
+            gap = math.dist(point, at)/U
+            if round(gap, 1) < cost.LIMITS["lamp_gap"]:
+                raise ValueError(f"{name} and {other} only {gap:.2f} m apart outdoors")
+    return [at for _, at in sources]
+
+
 def build(draft, scenes):
     Place.PIECES.clear()
     rows = {k: [] for k in ('refs', 'interactions', 'spots', 'lights', 'fires', 'plants', 'water')}
@@ -293,6 +305,7 @@ def build(draft, scenes):
             tops.update(q['key'] for q in p.things if q['top'])
             groups.append((scene+'/'+side, *sightlines(scene, p, module.VIEWS[side], side == 'outside')))
     parts = {k: Place.PIECES[k] for k in sorted(keys)}
+    lit = outdoor_lights(rows)
     finish(parts, groups)
     n = models(draft, parts, outside, doors, furniture, tops)
     lines(draft/'rooms/placements.jsonl', placements)
@@ -300,7 +313,6 @@ def build(draft, scenes):
     for k, v in rows.items():
         write(draft/(k+'.json'), v)
     costs, refs, _, eyes, _ = cost.export(draft)
-    lit = [q['at'] for q in rows['lights']]+[world(q['at']) for q in fire.lights(rows['fires'], U, True)]
     view = cost.scene(costs, [(k, at, -a, s) for k, at, a, s in refs], lit, eyes)
     print(cost.report(view))
     n.update(anchor=[0, 0], units_per_metre=U, placements=len(refs), doors=len(rows['interactions']),
