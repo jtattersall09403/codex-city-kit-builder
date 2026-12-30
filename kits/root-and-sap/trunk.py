@@ -282,8 +282,8 @@ class Trunk:
             tube(s.M, s.point(aa, z, -.02), [r*s.g.uniform(.8, 1.3), r, r*.35], 5, s.mat, s.tint*col*s.g.uniform(.8, 1.1), tip=True)
 
 
-def porthole(M, at, out, r=.32, deep=.30, light=True, seed=1, tint=rk.LIVE):
-    """A knot-hole made into a round window: a collar of healed wood, the hole through it, scraped hide in its throat. at: the wall's face; out: the way it looks."""
+def porthole(M, at, out, r=.32, light=True, seed=1, tint=rk.LIVE, mat=STRAND):
+    """A knot-hole made into a round window: a collar of healed wood, the hole through it, scraped hide in its throat. It stands on the face, which need not be cut. at: the wall's face; out: the way it looks."""
     g = rk.rng(seed)
     at, o = np.asarray(at, float), unit(np.asarray(out, float))
     s = unit(np.cross(o, (0, 0, 1.)))
@@ -291,16 +291,16 @@ def porthole(M, at, out, r=.32, deep=.30, light=True, seed=1, tint=rk.LIVE):
     t = np.linspace(0, 2*math.pi, 21)
     w = 1+.07*np.sin(3*t+g.uniform(0, 6))+.05*np.sin(5*t+g.uniform(0, 6))
     e = s*np.cos(t)[:, None]+u*np.sin(t)[:, None]
-    k, h = np.array([1.75, 1.45, 1.18, 1.0, .96]), np.array([-.05, .07, .10, .02, -deep])
+    k, h = np.array([1.75, 1.45, 1.18, 1.0, .96]), np.array([-.05, .13, .19, .12, .035])
     X = np.stack([at+e*(r*w*a)[:, None]+o*b for a, b in zip(k, h)])
     N = unit(np.stack([e*a+o*b for a, b in ((.7, .7), (.5, 1.), (-.3, 1.), (-1., .3), (-1., 0.))]))
-    sheet(M, STRAND, X[:4], np.stack([np.broadcast_to(t[None]*r/2.4, (4, 21)), np.broadcast_to(k[:4, None]*r/2.4, (4, 21))], -1), N[:4], np.array([.8, 1., .95, .7])[:, None, None]*np.ones((1, 21, 1))*tint)
-    sheet(M, HEART, X[3:], np.stack([np.broadcast_to(t[None]*r/2.4, (2, 21)), np.stack([0*t, 0*t+deep/2.4])], -1), N[3:], np.array([.7, .5])[:, None, None]*np.ones((1, 21, 3)))
+    sheet(M, mat, X[:4], np.stack([np.broadcast_to(t[None]*r/2.4, (4, 21)), np.broadcast_to(k[:4, None]*r/2.4, (4, 21))], -1), N[:4], np.array([.8, 1., .95, .7])[:, None, None]*np.ones((1, 21, 1))*tint)
+    sheet(M, HEART, X[3:], np.stack([np.broadcast_to(t[None]*r/2.4, (2, 21)), np.stack([0*t, 0*t+.05])], -1), N[3:], np.array([.7, .5])[:, None, None]*np.ones((1, 21, 3)))
     Q = X[-1, :-1]
     Q = Q if np.cross(Q[1]-Q[0], Q[2]-Q[1]) @ o > 0 else Q[::-1]
     M.poly(HIDE if light else HEART, Q, np.stack([(Q-at) @ s*.8+.5+g.random(), (Q-at) @ u*.8+g.random()], -1), 1. if light else .1)
     for q in (-.3, .35):
-        rk.wand(M, [at+s*r*q+u*r*.93-o*(deep-.04), at+s*r*q-u*r*.93-o*(deep-.04)], .014, row="cane", sides=4, col=.6)
+        rk.wand(M, [at+s*r*q+u*r*.93+o*.06, at+s*r*q-u*r*.93+o*.06], .014, row="cane", sides=4, col=.6)
 
 
 def lay(M, at, turn, tilt=0., roll=0.):

@@ -380,10 +380,7 @@
     "kits/root-and-sap"
    ],
    "branch": "kits/id-root-canopy",
-   "parts": [
-    "kits/canopy",
-    "kits/spore-tree"
-   ]
+   "parts": ["kits/root-and-sap"], "family": ["canopy", "spore-tree"]
   },
   {
    "id": "drowned-xanmeer",
@@ -556,10 +553,7 @@
     "kits/spore-tree"
    ],
    "branch": "kits/id-root-canopy",
-   "parts": [
-    "kits/canopy",
-    "kits/root-and-sap"
-   ]
+   "parts": ["kits/spore-tree"], "family": ["canopy", "root-and-sap"]
   },
   {
    "id": "woven-reed",
@@ -644,10 +638,7 @@
     "kits/canopy"
    ],
    "branch": "kits/id-root-canopy",
-   "parts": [
-    "kits/root-and-sap",
-    "kits/spore-tree"
-   ]
+   "parts": ["kits/canopy"], "family": ["root-and-sap", "spore-tree"]
   },
   {
    "id": "floating",

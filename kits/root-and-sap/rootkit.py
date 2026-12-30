@@ -45,7 +45,7 @@ LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, sp
          AMBER: dict(gloss=90, spec=.7, glow=.42, solid="wood"), HIDE: dict(gloss=40, spec=.3, glow=.7, two=True, solid="cloth"),
          WICK: dict(gloss=20, spec=.22, solid="wood"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
-         "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=36, spec=.30, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood")}
+         "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=22, spec=.16, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood")}
 SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048}
 CUT = [k for k, v in LOOKS.items() if v.get("cutout")]
 
@@ -131,10 +131,12 @@ def ngon(r, n=8, turn=EIGHTH/2, a0=0, a1=None):
     return np.stack([k*np.cos(a), k*np.sin(a)], -1)
 
 
-def card(M, c, u, v, cell, col=1., mat=LEAF, bend=.18, out=None):
+def card(M, c, u, v, cell, col=1., mat=LEAF, bend=.18, out=None, both=False):
     """One leaf card, its foot at c, u across it and v up it, folded down its middle; lit as the plant it stands on is lit."""
     u0, v0, u1, v1 = CELL[cell] if mat == LEAF else (0, 0, 1, 1)
     c, u, v = (np.asarray(q, float) for q in (c, u, v))
+    if out is not None and np.cross(u, v) @ np.asarray(out, float) < 0:          # its lit face is the one that is seen
+        u = -u
     n = unit(np.cross(u, v))*np.linalg.norm(u)*bend
     X = np.array([[c-u/2, c+n, c+u/2], [c-u/2+v, c+n+v, c+u/2+v]])
     U = np.array([[(q, 1-v1) for q in (u0, (u0+u1)/2, u1)], [(q, 1-v0) for q in (u0, (u0+u1)/2, u1)]])
@@ -142,6 +144,10 @@ def card(M, c, u, v, cell, col=1., mat=LEAF, bend=.18, out=None):
     M.grid(mat, X, U, col, smooth=False)
     P, UV, C, _ = M.parts[mat][-1]
     M.parts[mat][-1] = (P, UV, C, np.broadcast_to(N[0, 0], P.shape).copy())
+    if both:          # its back is lit as its face is: for a frond that is seen from under or behind at a few steps
+        e = unit(n)*.006
+        M.parts[mat][-1] = (P+e, *M.parts[mat][-1][1:])
+        M.parts[mat].append(((P-e)[:, ::-1], UV[:, ::-1], C[:, ::-1], np.broadcast_to(N[0, 0], P.shape).copy()))
 
 
 def rng(seed):

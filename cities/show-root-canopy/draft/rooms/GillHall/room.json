@@ -66,12 +66,12 @@
   "lo": [
    -5.25,
    -0.0,
-   -0.69
+   -0.924
   ],
   "hi": [
    6.271,
    22.035,
-   5.165
+   5.2
   ]
  },
  "headroom": 2.6,
@@ -298,8 +298,8 @@
    "id": "caps-1",
    "kind": "glow",
    "at": [
-    1.0,
-    7.2,
+    -0.3,
+    6.4,
     0.4
    ],
    "radius": 5.0,
@@ -308,7 +308,7 @@
     0.92,
     0.84
    ],
-   "strength": 0.7,
+   "strength": 0.45,
    "shadow": false,
    "why": "beds of glowing caps"
   },
@@ -347,6 +347,60 @@
    "strength": 0.8,
    "shadow": false,
    "why": "beds of glowing caps"
+  },
+  {
+   "id": "gills-0",
+   "kind": "glow",
+   "at": [
+    2.2,
+    12.0,
+    3.0
+   ],
+   "radius": 4.6,
+   "colour": [
+    0.5,
+    0.92,
+    0.84
+   ],
+   "strength": 0.55,
+   "shadow": false,
+   "why": "light that comes down the gills"
+  },
+  {
+   "id": "gills-1",
+   "kind": "glow",
+   "at": [
+    -2.4,
+    11.0,
+    3.0
+   ],
+   "radius": 4.6,
+   "colour": [
+    0.5,
+    0.92,
+    0.84
+   ],
+   "strength": 0.55,
+   "shadow": false,
+   "why": "light that comes down the gills"
+  },
+  {
+   "id": "gills-2",
+   "kind": "glow",
+   "at": [
+    0.6,
+    7.8,
+    3.0
+   ],
+   "radius": 4.6,
+   "colour": [
+    0.5,
+    0.92,
+    0.84
+   ],
+   "strength": 0.55,
+   "shadow": false,
+   "why": "light that comes down the gills"
   },
   {
    "id": "closed",

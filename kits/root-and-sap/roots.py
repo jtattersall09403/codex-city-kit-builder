@@ -137,7 +137,7 @@ def arch(span=16., high=5.2, r=.85, state=LIVE, seed=1, steps=True, wide=1.2, di
     C, w_ = great(M, P, [r*1.35, r*1.2, r, r*.92, r, r*1.2, r*1.35], state, seed=seed, plies=3, twist=.35, strands=9, sides=22, n=30)
     if grown:
         hang.hair(M, C, w_, 46, 1.5, seed, state, floor=.2)
-        hang.green(M, C, w_, 90, seed+1, 1.0, side=1.5)
+        hang.green(M, C, w_, 90, seed+1, 1.0, side=1.2, bare=.85)
     if twin:          # a second root beside the first, crossing it at the crown
         Q = P+np.stack([0*P[:, 0], np.interp(P[:, 0], [-span/2, 0, span/2], [1.25, -.5, -1.35])*r, -.35*r-.25*r*np.cos(P[:, 0]*.5)], 1)
         great(M, Q, [r*.75, r*.6, r*.55, r*.6, r*.75], state, seed=seed+7, plies=2, twist=.5, strands=3, sides=12, solid=False)
@@ -174,7 +174,7 @@ def ramp(a, b, r=.7, wide=1.3, state=LIVE, seed=1, rail=True, grown=True):
     C, w_ = great(M, [a-f*2.4-(0, 0, 2.0), a-f*.6-q-(0, 0, .15), a*.72+b*.28+s*.2-q-(0, 0, .05), m-q-(0, 0, .02), a*.22+b*.78+s*.2-q-(0, 0, .06), b-f*.1-q-(0, 0, .22), b+f*1.6-(0, 0, 2.4*r+.3)], [r*1.2, r*1.15, r*1.05, r, r*.95, r*.85, r*.6], state, seed=seed, plies=3, twist=.4, strands=9, sides=22, n=26)
     if grown:
         hang.hair(M, C, w_, 26, 1.1, seed, state, floor=min(a[2], b[2])+.1)
-        hang.green(M, C, w_, 56, seed+1, .85, side=1.7)
+        hang.green(M, C, w_, 56, seed+1, .85, side=1.1, bare=1.1)
     great(M, [a-f*1.6+s*1.3-(0, 0, 1.4), a+(b-a)*.25+s*1.1-(0, 0, r*1.5), m-s*.2-(0, 0, 2.2*r), a+(b-a)*.75-s*.9-(0, 0, 1.6*r), b+f*.8-s*.7-(0, 0, 2.*r)], [r*.6, r*.5, r*.45, r*.4, r*.3], state, seed=seed+5, plies=2, twist=.5, strands=2, sides=10, solid=False)
     T = treads(M, [a, a*.72+b*.28+s*.2, m, a*.22+b*.78+s*.2, b-f*.05], wide, seed, rise=.22)
     if rail:

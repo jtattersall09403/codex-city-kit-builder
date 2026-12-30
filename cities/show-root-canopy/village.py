@@ -54,7 +54,7 @@ def outside():
         q.wrap(4, .5, 9., .09)
         crown.climb(q.M, q, 40, .3, 11., seed)
         e = crown.boughs(q, rows, seed=seed)
-        P.put(key+"Tree", x, y, 0, 0, "a living cypress", q.M, True)
+        P.put(key+"Trunk", x, y, 0, 0, "a living cypress", q.M, True)
         L = mesh.Mesh()
         crown.leaves(L, e, "flat", 2.5, 14, seed, (.92, 1., .80))
         crown.moss(L, e, 1)
@@ -126,7 +126,7 @@ def recentre(m, c):
     return mesh.Mesh().add(m, (-c[0], -c[1], 0))
 
 
-def far(P, rows, key="Far"):
+def far(P, rows, key="FarTrunk"):
     """Plain trees of the swamp, two shapes of them, turned and turned about."""
     for i, (x, y, a) in enumerate(rows):
         k = f"{key}{i % 2}"
@@ -167,11 +167,11 @@ def lamp_arm():
     return M
 
 
-def skins(L=3.2, seed=3, high=1.95):
+def skins(L=3.2, seed=3, high=1.95, poles=True):
     """Skins laced on a line between two poles, each one of the cloth sheet's four hides."""
     from lite import mesh as m_
     M, g = m_.Mesh(), rk.rng(seed)
-    for k in (-1, 1):
+    for k in (-1, 1) if poles else ():
         decks.pole(M, (k*L/2, 0, -.5), (k*L/2, 0, high+.15), .055, .7, 6)
     rk.wand(M, rk.spline([(-L/2, 0, high), (0, 0, high-.07), (L/2, 0, high)], 7), .014, row="rope", sides=4)
     n = max(1, round(L/1.05))

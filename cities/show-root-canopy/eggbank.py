@@ -25,6 +25,8 @@ def ground(x, y):
     side = np.where(x < -1.2, w, .62+.10*np.sin(x*.5)*np.sin(y*.4))
     front = np.clip((y+17+1.5*np.sin(x*.2))/5, 0, 1)
     z = -1.6+(side+1.6)*k*front*front*(3-2*front)
+    p = np.exp(-(np.hypot(x-15.5, y+7.5)/4.1)**10)          # the Hist's own ground is level: its pool lies in it
+    z = z*(1-p)+.62*p
     m = np.exp(-(((x+14.6)/3.0)**6+((y-9.2)/3.8)**6))          # the way to the eggs is trodden level
     return z*(1-m)+1.15*m
 
@@ -67,7 +69,7 @@ def outside():
         P.put(f"Fence{i%3}", *c, float(g(*c)), math.atan2(*(r-p)[::-1]), "the woven fence round the young Hist", lodge.screen((-np.hypot(*(r-p))/2, 0, 0), (np.hypot(*(r-p))/2, 0, 0), 1.75, 30+i) if i < 3 else None)
     cage = roots.cage(3.4, 1.35, n=9, ways=(-2.2,), thick=.16, weave=0, seed=5) if False else None
     M = mesh.Mesh()
-    sap.pool(M, sap.blob(0, 0, 2.3, 4, 1.15), .03)
+    sap.pool(M, sap.blob(0, 0, 2.3, 4, 1.15), .045)
     for i in range(9):
         a0 = i*.698+.2
         d = np.array([math.cos(a0), math.sin(a0), 0])

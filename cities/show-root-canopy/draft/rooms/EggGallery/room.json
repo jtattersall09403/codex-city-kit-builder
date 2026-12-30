@@ -64,14 +64,14 @@
  ],
  "bounds": {
   "lo": [
-   -6.996,
-   -0.554,
+   -6.949,
+   -0.555,
    -1.103
   ],
   "hi": [
-   2.534,
+   2.536,
    19.068,
-   3.636
+   3.662
   ]
  },
  "headroom": 2.6,
@@ -238,15 +238,15 @@
    "at": [
     -2.6,
     13.6,
-    0.1
+    1.0
    ],
-   "radius": 4.6,
+   "radius": 4.8,
    "colour": [
     1.0,
     0.64,
     0.28
    ],
-   "strength": 0.8,
+   "strength": 0.55,
    "shadow": false,
    "why": "drops of sap that light the moss"
   },

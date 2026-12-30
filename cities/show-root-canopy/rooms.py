@@ -148,6 +148,12 @@ def trunk_house():
     hang.netbag(X, (1.25, 2.55, 2.90), .12, 3, 9, .45)
     hang.hanks(X, (.55, 3.05, 2.55), (2.35, 2.35, 2.55), 6, .42, 5, ("brown", "straw", "green", "red"))
     rk.wand(X, [(.4, 3.10, 2.56), (2.5, 2.28, 2.56)], .016, row="cane", sides=5, col=.7)
+    n1 = np.array([*c.dirs(1)[0][:2], 0])
+    X.add(village.skins(2.1, 5, 1.72, poles=False), tuple(n1*3.55), E8+S)
+    n2 = np.array([*c.dirs(4)[0][:2], 0])
+    X.add(village.skins(1.05, 8, 1.75, poles=False), tuple(n2*3.62+(0, -.55, 0)), 4*E8-S)
+    hang.rolled(X, (2.35, 1.75, .01), (2.42, 1.85, 1.25), .10, "straw")
+    hang.rolled(X, (2.15, 1.95, .01), (2.22, 2.05, 1.05), .09, "brown")
     hang.litter(X, (-.6, .2, .004), 1.9, 60, 6)
     hang.shavings(X, (-2.35, -.35, 3.205), .62, 60, 7)
     hang.shavings(X, (-1.3, .8, 3.205), .8, 26, 8, .02)
@@ -191,7 +197,7 @@ def trunk_house():
         r.dress(d.group("sleep", berth=f"berth-{i+2}", who=("the trapper", "the young hunters")[i]))
     r.dress(d.group("sleeper", spot=r.by("box-2", 6, a, 1.0, Z[2], .75, .5), who="the trapper"), [dict(id="chest", piece="household chest", role="container", put={"against": "w", "in": C, "along": .5}, owner="the trapper", contents="household", lock=2, must=True, why="the skins he will not sell; the key is on his belt")],
             [dict(id="armour", piece="armour stand", role="dressing", put={"against": "n", "in": C, "along": .22}, user="the trapper", why="a snakeskin cuirass is laced on it, scale by scale"), dict(id="book-table", piece="saxhleel small table", role="table", put={"fills": r.by("lesson-spot", 2, a, -.9, Z[2], .56, .56)}, user="the trapper", why="where he shows how a scale is laid"), dict(id="lesson", role="goods", put={"on": "book-table"}, goods="papers", items=d.items(["book", "@small"]), owner="the trapper", amount="few", why="a book of tracks and a flute")],
-            [dict(id="jar-top", piece="murk jar", role="store", put={"fills": r.by("jar-top-spot", 6, a, -.2, Z[2], .4, .4)}, user="the young hunters", why="whose turn it is to fill it is argued each night")], d.group("clothes", wall="s", zone=C, along=.85, worn=.55, who="the young hunters", without=("worn",)), [dict(id="settle-basket", piece="wide basket", role="store", put={"fills": r.by("basket-spot", 5, a, -1.2, 0, .5, .5)}, user="the trapper", why="tails and claws, by the seat where they are cleaned"), dict(id="mat-top", piece="rush rug", role="dressing", put={"middle": C}, why="where he makes them practise, barefoot"), dict(id="butt", piece="straw post", role="dressing", put={"against": "s", "in": B, "along": .92}, user="the bow-maker", why="a new bow is tried across the room")])
+            [dict(id="jar-top", piece="murk jar", role="store", put={"fills": r.by("jar-top-spot", 6, a, -.2, Z[2], .4, .4)}, user="the young hunters", why="whose turn it is to fill it is argued each night")], d.group("clothes", wall="s", zone=C, along=.85, worn=.55, who="the young hunters", without=("worn",)), [dict(id="settle-basket", piece="wide basket", role="store", put={"fills": r.by("basket-spot", 5, a, -1.2, 0, .5, .5)}, user="the trapper", why="tails and claws, by the seat where they are cleaned"), dict(id="pelts-low", role="goods", put={"hung": "w", "in": A, "along": .60, "height": 1.7}, goods="for sale", items=d.items(["crocodile pelt", "jaguar pelt", "swamp rat hide"]), owner="the trapper", amount="full", wide=1.0, why="this moon's skins, the best in the middle"), dict(id="mat-low", piece="rush rug", role="dressing", put={"fills": r.spot("mat-low-spot", .55, -1.45, 0, 0., 2.1, 1.1)}, why="where wet feet are wiped"), dict(id="mat-mid", piece="rush rug", role="dressing", put={"middle": B}, why="to keep shavings out of the boards"), dict(id="mat-top", piece="rush rug", role="dressing", put={"middle": C}, why="where he makes them practise, barefoot"), dict(id="butt", piece="straw post", role="dressing", put={"against": "s", "in": B, "along": .92}, user="the bow-maker", why="a new bow is tried across the room")])
     p, n = side(3, a)
     r.res.append(gf.shelf(M, "high-ledge", p, n, 1.6, 1.95, .30, 7))
     p, n = side(2, a)
@@ -380,10 +386,10 @@ def root_road():
     for i, (u, v, name, want) in enumerate(((.30, .42, "iron dagger", "a dagger set fast in the sap"), (.55, .60, "basket", "a gatherer's basket set fast in the sap"), (.72, .38, "skull", "a skull behind the sap"), (.45, .25, "lantern", "a lantern that went under"))):
         r.stand(f"stuck-{i}", held(name)[0], want, stuck(u, v, .02)+kn, i*1.2, "things set fast in the wall of sap")
     r.stand("first-tap", held("iron dagger")[0], "the first tap, a bronze spike driven into the braid", np.array([1.05, -.95, 1.35])+kn, .8, "what the leader came for")
-    for i, (p, rad, st) in enumerate((((3.6, -2.2, 1.0), 9.0, 2.2), ((-2.6, 3.7, .9), 7.0, 1.6), ((-1.6, 4.4, 2.0), 7.5, 1.8), ((5.4, 0, 1.6), 6.5, 1.3), ((.2, -.2, 5.6), 7.0, 1.2))):
+    for i, (p, rad, st) in enumerate((((3.6, -2.2, 1.9), 9.0, 1.15), ((-2.6, 3.7, 1.7), 7.0, .8), ((-2.0, 3.0, 2.6), 7.5, .75), ((3.6, 1.2, 2.4), 7.5, .7), ((.2, -.2, 5.6), 7.0, 1.0))):
         r.glow(f"sap-{i}", np.array(p)+kn, rad, [1., .62, .24], st, "light in the sap itself")
     sap.pool(f.M, sap.blob(.9, -1.0, .55, 8), .03)
-    r.glow("fork", fc+(.9, -1., .8), 5.0, [1., .64, .28], .7, "a pool at the fork")
+    r.glow("fork", fc+(.9, -1., 1.9), 6.0, [1., .64, .28], .6, "a pool at the fork")
     sap.run(q.M if False else den.M, [(1.2, -2.4, .02), (.4, -1.2, .02), (-.3, -.6, .02)], .12)
     r.glow("den", dc+(.2, -1.2, .8), 5.0, [1., .66, .34], .45, "the last sap in the dead road")
     for i, p in enumerate(((0.9, 7.0, 2.2), (-3.3, 24.4, .3), (2.6, 45.4, .6), (-13.6, 34.9, -.6))):
@@ -434,7 +440,7 @@ def egg_gallery():
     d = dress.Dress("root-folk", 31)
     half = lambda q: (0*q+1.75-.25*np.sin(np.clip(q/9, 0, 1)*math.pi), 0*q+3.05-.35*np.sin(np.clip(q/9, 0, 1)*math.pi))
     q = road.road([(0, 0, 0), (0, 3.5, 0), (-1.6, 7.2, -.35), (-2.4, 10.0, -.6)], 21, rk.LIVE, half=half, n=26, hair=26)
-    roots.great(q.M, [(1.9, -.5, .5), (1.55, 3.4, .55), (.05, 7.4, .2), (-.85, 10.2, 0), (-1.0, 13.5, -.4)], [.62, .6, .58, .6, .6], rk.LIVE, seed=22, strands=3, sides=14, moss=.1)
+    roots.great(q.M, [(1.9, -.5, .5), (1.55, 3.4, .55), (.05, 7.4, .2), (-.95, 10.2, -.1), (-.72, 12.3, -.32)], [.62, .6, .58, .56, .42], rk.LIVE, seed=22, strands=3, sides=14, moss=.1)
     r.add("Gallery", q.M, what="the passage between the rootlets")
     r.sol += solids_of(q.M)
     c = np.array([-2.75, 14.55, -.6])
@@ -453,7 +459,7 @@ def egg_gallery():
             hang.bead(M, (x+rr*1.36*math.cos(t), y+rr*1.36*math.sin(t), .025), g_.uniform(.035, .055), np.array([[1.5, 1.4, 1.25], [.9, .86, .80], [1.25, .95, .70]])[int(g_.integers(3))]*g_.uniform(.7, 1.), 1., .6)
     sap.pool(M, sap.blob(.15, -.95, .45, 6), .03)
     sap.drips(M, [(.9, 2.2, 2.4), (-1.5, 2.6, 2.4), (1.9, -.6, 2.4), (-2.2, -.6, 2.4), (.1, -.9, 2.4), (-.4, 1.2, 2.4)], 5, .9, .055)
-    hang.creepers(M, lambda u, v: (n.skin((u*2-1)*math.pi, .05+v*.80), n.inward((u*2-1)*math.pi, .05+v*.80)), 70, 3, (.010, .040), rk.LIVE*.95, 1., .8)
+    hang.creepers(M, lambda u, v: (n.skin((u*2-1)*math.pi, .05+v*.80), n.inward((u*2-1)*math.pi, .05+v*.80)), 80, 3, (.010, .045), rk.LIVE*.95, 1., .9, .14)
     hang.charms(M, n.skin(2.75, .62)+n.inward(2.75, .62)*.12, n.skin(2.05, .60)+n.inward(2.05, .60)*.12, 8, .55, 4)
     hang.charms(M, n.skin(1.15, .60)+n.inward(1.15, .60)*.12, n.skin(.55, .62)+n.inward(.55, .62)*.12, 6, .45, 5)
     hang.litter(M, (0, 0, .01), 3.0, 70, 6, (.8, .9, .5))
@@ -469,13 +475,13 @@ def egg_gallery():
     r.dress([dict(id="care", role="goods", put={"on": "ledge"}, goods="offerings", items=d.items(["@egg:5"]), owner=who, amount="some", why="a bowl, a bone flute and a turtle doll for the unhatched"),
              dict(id="moss-1", piece="fish basket", role="store", put={"fills": r.spot("moss-spot", *(c[:2]+3.0*np.array([math.cos(2.72), math.sin(2.72)])), c[2], 2.72+math.pi, .9, .8)}, user=who, why="fresh moss, changed at each new moon"), dict(id="water", piece="wide jar", role="store", put={"fills": r.spot("water-spot", *(c[:2]+3.0*np.array([math.cos(4.02), math.sin(4.02)])), c[2], 4.02+math.pi, .55, .55)}, user=who, why="warm water from the pool below"),
              dict(id="gifts", piece="small chest", role="container", put={"fills": r.spot("gift-spot", *(c[:2]+2.95*np.array([math.cos(3.15), math.sin(3.15)])), c[2], 3.15+math.pi, .78, .52)}, owner=who, contents="household", lock=1, must=True, why="hatching gifts, a bead for each egg")])
-    for i, (x, y, z, rad, st) in enumerate(((.15, -.95, .7, 4.6, .8), (1.9, .4, 1.9, 4.0, .5), (-1.6, 2.2, 1.9, 4.0, .5))):
+    for i, (x, y, z, rad, st) in enumerate(((.15, -.95, 1.6, 4.8, .55), (1.9, .4, 1.9, 4.0, .5), (-1.6, 2.2, 1.9, 4.0, .5))):
         r.glow(f"sap-{i}", np.array([x, y, z])+c, rad, [1., .64, .28], st, "drops of sap that light the moss")
     for i, p in enumerate(((-.2, 3.2, 2.1), (-1.8, 7.8, 1.6))):
         r.glow(f"seep-{i}", p, 4.6, [1., .62, .28], .45, "sap between the rootlets")
     sap.drips(q.M, [(-.3, 3.2, 2.0), (-1.9, 7.8, 1.6), (-.6, 5.4, 1.9)], 7, .5, .05)
-    hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, .12+v*1.3), q.inward(u*q.L, .12+v*1.3)), 34, 8, (.010, .035), rk.LIVE*.95, 1., .8)
-    hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, math.pi-.12-v*1.3), q.inward(u*q.L, math.pi-.12-v*1.3)), 34, 9, (.010, .035), rk.LIVE*.95, 1., .8)
+    hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, .12+v*1.3), q.inward(u*q.L, .12+v*1.3)), 34, 8, (.010, .035), rk.LIVE*.95, 1., .8, .35)
+    hang.creepers(q.M, lambda u, v: (q.skin(u*q.L, math.pi-.12-v*1.3), q.inward(u*q.L, math.pi-.12-v*1.3)), 34, 9, (.010, .035), rk.LIVE*.95, 1., .8, .35)
     r.door("EggGallery", (0, 0, 0), 0., (0, 1.2, 0, 0.), False, "out to the bank", 2.6, 2.6)
     r.gives = [dict(kind="gift", what="the Egg-Minder's thanks for clearing the passage", at=["seat"]), dict(kind="container", what="a small box of hatching gifts", at=["gifts"])]
     r.checks = {"nests": (c+(-.2, -.2, 0)).round(2).tolist(), "passage": [-1.6, 7.2, -.35]}
@@ -596,7 +602,7 @@ def stem_lodging():
         r.res.append(gf.bunk(M, f"berth-{i+1}", p, n, 2.1, .95, .42, i+3, 3.2))
         r.dress(d.group("sleep", berth=f"berth-{i+1}", who="a boatman"))
     r.dress([dict(id="chest", piece="small chest", role="container", put={"against": "w", "in": B, "along": .5}, owner=keep, contents="stock", lock=1, why="what crews left and never came back for"),
-             dict(id="basket", piece="lidded basket", role="store", put={"against": "n", "in": B, "along": .5}, user="a boatman", why="wet gear"), dict(id="jar-up", piece="murk jar", role="store", put={"at": "basket", "side": "right", "gap": .1}, user="a boatman", why="water for the night")],
+             dict(id="mat-up", piece="rush rug", role="dressing", put={"fills": r.spot("mat-spot", .75, -1.05, 3.2, S, 2.1, 1.1)}, why="for bare wet feet"), dict(id="basket", piece="lidded basket", role="store", put={"against": "n", "in": B, "along": .5}, user="a boatman", why="wet gear"), dict(id="jar-up", piece="murk jar", role="store", put={"at": "basket", "side": "right", "gap": .1}, user="a boatman", why="water for the night")],
             [dict(id="lines", role="goods", put={"hung": "n", "in": B, "along": .42, "height": 1.65}, goods="tools", items=d.items(["@river:3"]), owner="a boatman", amount="some", wide=1.0, why="an eel line, a shell and a float"), dict(id="cloak", role="goods", put={"hung": "s", "in": B, "along": .5, "height": 1.6}, goods="clothes", items=dress.Dress("root-folk", 3).items(["cloak", "hat"]), owner="a boatman", amount="few", wide=.9, why="a cloak and a hat, still wet"), dict(id="pack", role="goods", put={"against": "s", "in": B, "along": .5}, goods="stores", items=d.items(["@river:2"]), owner="a boatman", amount="few", wide=1.2, why="a bucket and a lantern")])
     r.serves = []
     on = lambda k, l, u, z: c.face(k, l)(u, z/3.1)[0]
@@ -609,6 +615,15 @@ def stem_lodging():
     for i, x in enumerate((-.10, .02, .14, .26, .38)):          # green copper tubes, tuned by nobody
         rk.wand(X, [(1.1+x*.2, 1.7+x, 2.88), (1.1+x*.2, 1.7+x, 2.45)], .004, row="rope", sides=3)
         rk.tube(X, [(1.1+x*.2, 1.7+x, 2.45), (1.1+x*.2, 1.7+x, 2.45-.30-.09*i)], [.017, .017], 7, rk.STRAND, np.array([.42, 1.1, .82]), tip=False)
+    hang.charms(X, on(2, 1, .1, 2.2)*(.95, .95, 1)+(0, 0, .16), on(2, 1, .9, 2.25)*(.95, .95, 1)+(0, 0, .16), 6, .4, 14)
+    hang.netbag(X, (1.2, 1.2, 6.2), .15, 3, 15, .5)
+    hang.netbag(X, (-.3, 2.0, 6.2), .12, 3, 16, .4)
+    for i_, (k, u, z) in enumerate(((4, .35, 1.75), (4, .68, 1.6), (6, .5, 1.8))):
+        p, o_ = c.face(k, 1)(u, z/3.1)
+        hang.hat(X, p, o_, (.24, .20, .22)[i_], ("straw", "brown", "green")[i_])
+    hang.mobile(X, (.8, -.9, 6.25), 5, .6, .13, 17)
+    hang.hammock(X, on(7, 1, .3, 1.8), on(1, 1, .3, 1.85), .85, .6, 18, "straw", "brown")
+    hang.litter(X, (-.2, .2, 3.206), 2.1, 50, 19, (1.2, 1.1, .85))
     hang.litter(X, (.2, .4, .006), 2.2, 60, 6, (1.2, 1.1, .85))
     hang.shavings(X, (.9, 2.1, .004), .5, 34, 7, .05, (1.5, 1.42, 1.2))
     for i, z in enumerate((2.74, 6.30)):
@@ -652,14 +667,17 @@ def gill_hall():
         rk.tube(M, np.stack([x+.12*np.sin(z+i), y+.10*np.cos(z*1.3+i), z], 1), [.62, .36, .30, .34, .75], 11, rk.FLESH, fungus.PALE*.92, tip=False)
         M.hull(np.array([(x+.4*math.cos(t), y+.4*math.sin(t), v) for t in np.arange(8)*E8 for v in (0, 4.)]))
         for j in range(3):
-            fungus.shelf(M, (x+.30*math.cos(a+2+j), y+.30*math.sin(a+2+j), 1.2+j*.8), a+2+j, .55, .8, 80+i*3+j, lit=j == 1)
+            fungus.shelf(M, (x+.30*math.cos(a+2+j), y+.30*math.sin(a+2+j), 1.2+j*.8), a+2+j, .50, .46, 80+i*3+j, lit=j == 1, thick=.08, back=.10)
     for i, (u, v) in enumerate(((-1.6, .32), (-2.6, .40), (2.5, .36), (.2, .42), (-.6, .30), (3.0, .5))):          # brackets on the hall's own wall
         p = h.skin(u, v)
         fungus.shelf(M, p+(0, 0, 0), u+math.pi, .7+.12*(i % 3), 1.3, 95+i, lit=i % 3 == 0, thick=.2)
     X, Y = r.deco.setdefault('GillHall', mesh.Mesh()), r.deco.setdefault('ClosedRoom', mesh.Mesh())
-    fungus.ceiling(M, 5.0, 28, 1.7, 7, under=2.35)
-    beds = [(-3.4, -.8, .02, .8), (1.0, -3.6, .02, .8), (3.8, 1.2, .02, .7), (-1.6, 3.6, .02, .9), (.3, .5, .02, .45), (-4.1, 1.6, .02, .5), (-2.0, -3.4, .02, .6), (3.4, -2.2, .02, .6)]
-    fungus.bed(X, beds, 5, 1.25, 17)
+    fungus.ceiling(M, 5.1, 5.6, 16, 1.9, 7, under=2.35, r0=.22)
+    t_ = 2.75          # a lodger's bunk that the caps have taken
+    gf.bunk(M, 'old-bunk', np.array([4.35*math.cos(t_), 4.35*math.sin(t_), 0]), -np.array([math.cos(t_), math.sin(t_)]), 2.0, .9, .40, 9)
+    fungus.bed(X, [(3.9*math.cos(t_+.12), 3.9*math.sin(t_+.12), .42, .26), (3.9*math.cos(t_-.14), 3.9*math.sin(t_-.14), .42, .22), (3.2*math.cos(t_+.2), 3.2*math.sin(t_+.2), .02, .3)], 15, .8, 7)
+    beds = [(-3.4, -.8, .02, .8), (1.0, -3.6, .02, .8), (3.8, 1.2, .02, .7), (-1.6, 3.6, .02, .9), (.3, .5, .02, .45), (-2.0, -3.4, .02, .6), (3.4, -2.2, .02, .6)]
+    fungus.bed(X, beds, 5, 1.25, 14)
     fungus.threads(X, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 6, 8, 1.3)
     r.add("HallWay", q.M, what="the way in, sawn open")
     r.add("GillHall", M, c, 0, "the white hall")
@@ -676,9 +694,11 @@ def gill_hall():
              dict(id="his-table", piece="saxhleel small table", role="table", put={"fills": r.spot("table-spot", *(nc[:2]+de[:2]*-.4+np.array([-de[1], de[0]])*1.75), nc[2], 1.2-S, .56, .56)}, user="the dead trader", why="his hood lies on it"), dict(id="his-things", role="goods", put={"on": "his-table"}, goods="papers", items=held("hat", "book", "bottle"), owner="the dead trader", amount="few", why="a hood of fungus skin, a book of debts and a bottle"),
              piece_("pack", "lidded basket", r.spot("pack-spot", *(nc[:2]+de[:2]*-1.1+np.array([-de[1], de[0]])*-1.5), nc[2], .4, .5, .55), "his pack, never unpacked", "the dead trader"), piece_("wares", "crate", r.spot("ware-spot", *(nc[:2]+de[:2]*.9+np.array([-de[1], de[0]])*1.75), nc[2], 1.2-S, .7, .5), "wine he meant to sell", "the dead trader"), dict(id="on-crate", role="goods", put={"against": "w", "in": B, "along": .5}, goods="stores", items=held("boot", "lantern", "bottle"), owner="the dead trader", amount="few", wide=1.0, why="a boot, a lantern and two bottles") if False else piece_("wine", "murk jar", r.spot("wine-spot", *(nc[:2]+de[:2]*.35+np.array([-de[1], de[0]])*1.9), nc[2], 1.2-S, .4, .4), "the one he opened", "the dead trader"),
              dict(id="hall-jar", piece="wide jar", role="store", put={"middle": A, "faces": "s"}, user="nobody", why="left by the last who lodged here, and grown round"), dict(id="hall-crate", piece="crate", role="store", put={"at": "hall-jar", "side": "left", "gap": .25}, user="nobody", why="empty lamp jars")])
-    for i, (x, y, rad, st) in enumerate(((-3.2, -.6, 5.6, .9), (1.0, -3.2, 5.0, .7), (3.6, 1.2, 5.2, .8), (-1.4, 3.2, 5.6, .8))):
+    for i, (x, y, rad, st) in enumerate(((-3.2, -.6, 5.6, .9), (-.3, -4.0, 5.0, .45), (3.6, 1.2, 5.2, .8), (-1.4, 3.2, 5.6, .8))):
         r.glow(f"caps-{i}", np.array([x, y, .9])+c, rad, [.66, .92, .84], st, "beds of glowing caps")
-    fungus.ceiling(n.M, 2.5, 20, .75, 8, under=2.15, r0=.4)
+    fungus.ceiling(n.M, 2.62, 3.4, 18, .85, 8, under=2.15, r0=.4)
+    for i, (x, y) in enumerate(((2.2, 1.6), (-2.4, .6), (.6, -2.6))):
+        r.glow(f"gills-{i}", np.array([x, y, 3.5])+c, 4.6, [.50, .92, .84], .55, "light that comes down the gills")
     fungus.bed(Y, [(-1.55*de[1]-.75*de[0], 1.55*de[0]-.75*de[1], .02, .32), (1.7*de[1]-.9*de[0], -1.7*de[0]-.9*de[1], .02, .30)], 7, 1., 9)
     fungus.threads(Y, [(-1.5*de[1]-.7*de[0], 1.5*de[0]-.7*de[1], .02), (1.6*de[1], -1.6*de[0], .02)], 8, 7, .9)
     r.glow("closed", nc+np.array([-1.2*de[1], 1.2*de[0], .8]), 4.2, [.66, .92, .84], .6, "caps that came through the floor")
@@ -710,7 +730,7 @@ def trunk_hall():
     bump = (.07*np.sin(X_*1.3+F_*3)+.05*np.sin(X_*2.9-F_*5))*np.clip(np.sin(F_), 0, 1)**.7*np.clip((z-1.6)/.8, 0, 1)
     P = np.stack([X_, y*(1-bump/W), z-bump*np.clip(s, 0, 1)], -1)
     N = rk.unit(np.array([0, 0, 1.4])-P*(0, 1, 1))
-    rk.sheet(M, rk.HEART, P[:, :], np.stack([F_*2.6/2.4, X_/2.4], -1), N, (np.clip(.92-.35*np.clip((z-2)/1.7, 0, 1)-.3*np.exp(-z/.3), .3, 1))[..., None]*np.ones(3))
+    rk.sheet(M, rk.HEART, P[:, :], np.stack([F_*2.6/2.4, X_/2.4], -1), N, (np.clip(.74-.28*np.clip((z-2)/1.7, 0, 1)-.3*np.exp(-z/.35), .22, 1)*(.84+.16*np.sin(X_*2.1+F_*4)*np.sin(F_*7-X_)))[..., None]*np.array([1.05, .98, .86]))
     from shapely import box
     decks.deckboards(M, box(-L/2, -W-.02, L/2, W+.02), (0, 1), 0.)
     for e in (-1, 1):
@@ -740,7 +760,11 @@ def trunk_hall():
         M.solid(c_, z_)
     X = r.deco['TrunkHallIn'] = mesh.Mesh()
     for x_, k in PORTS:
-        trunk.porthole(M, (x_, k*(W-.03), 2.18), (0, -k, .12), .30, .22, seed=int(abs(x_)*10))
+        q_ = np.linspace(.3, .9, 60)          # where the curved wall is at that height, and the way it looks
+        y_, z_ = np.cos(q_)**.42*W, np.sin(q_)**.80*Hh-.05
+        i_ = int(np.argmin(abs(z_-2.12)))
+        n_ = rk.unit(np.array([0, -k*(z_[i_+1]-z_[i_-1]), (y_[i_+1]-y_[i_-1])]))
+        trunk.porthole(M, np.array([x_, k*y_[i_], z_[i_]])+n_*.02, n_, .30, seed=int(abs(x_)*10), tint=np.array([.82, .74, .62]), mat=rk.HEART)
         r.glow(f"day-{x_}-{k}", (x_, k*(W-.7), 2.0), 3.4, [.96, .97, .88], .9, "the morning through a knot-hole", "daylight")
     hang.shavings(X, (1.3, 1.25, .004), .85, 90, 3, .14)
     hang.shavings(X, (4.6, 1.2, .004), .7, 70, 4, .10)

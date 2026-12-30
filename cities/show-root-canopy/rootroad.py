@@ -35,7 +35,7 @@ def outside():
     g = P.g
     # the root that rears up over the river: its head blunt and dead, its foot in the bank
     M = mesh.Mesh()
-    L = [(-9.5, 13, -1.5), (-8.0, 9.4, 3.2), (-6.6, 4.8, 7.4), (-4.6, .2, 9.0), (-1.4, -4.4, 8.2), (2.2, -7.2, 7.6)]
+    L = [(-13., 12.5, -1.5), (-12.2, 9.0, 3.4), (-10.2, 5.4, 7.6), (-6.6, 1.4, 9.7), (-2.0, -2.6, 9.3), (2.2, -6.0, 7.5), (4.4, -8.0, 5.9)]
     C, R = roots.great(M, L, [2.7, 2.6, 2.3, 2.0, 1.85, 1.35], rk.DEAD, sides=36, n=34, plies=4, twist=.16, strands=16, seed=4, moss=.25, blunt=True)
     f = rk.unit(np.gradient(C, axis=0))
     n = len(C)
@@ -98,7 +98,7 @@ def outside():
     J = [wares.jar(rk.GOODS, "ware0", .86, .28, lid=rk.WOOD, seed=1), wares.jar(rk.GOODS, "ware1", .62, .25, seed=2)]
     for i, (x, y, k) in enumerate(((11.0, -2.4, 0), (11.55, -2.0, 1), (10.4, -2.7, 1), (2.9, -3.2, 0), (3.5, -3.5, 1), (13.2, 3.9, 0))):
         P.put(f"SapJar{k}", x, y, None, i*1.1, "a jar for sap", J[k] if f"SapJar{k}" not in P.P else None)
-    P.put("Trough", -2.2, -4.6, None, .5, "a trough under the head of the root, half full", trough())
+    P.put("Trough", .6, -5.0, None, .5, "a trough under the head of the root, half full", trough())
     P.put("Jetty", 5.2, -9.4, 0, -S, "the gatherers' landing", works.jetty([(0, 0), (6., 0)], 2., rk.WOOD, rk.FIBRE, z=.7, start=True, seed=7))
     P.put("Boat", 8.0, -14.6, -.1, 1.3, "a gatherers' boat", works.boat(4.6, 1.25, .48, rk.WOOD, "lapped", rk.FIBRE, seed=6))
     for i in range(5):

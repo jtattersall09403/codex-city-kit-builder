@@ -213,6 +213,15 @@ def chamber(r=4., high=4.4, ways=(0., math.pi), seed=1, state=LIVE, out=None, fl
         for y in (-1, 1):
             M.hull(np.array([c*x+s_*y*(END[0]+t)+(0, 0, z+dz+h) for x in (r*.96, out) for t in (.05, .5) for h in (0, 2.6)]))
         ends.append((np.array([out*math.cos(w), out*math.sin(w), z+dz]), w))
+        for i in range(4):          # roots that were led round the way: they hide where the wall was cut, and the opening is round
+            t_ = np.linspace(0, 1, 15)
+            q_ = ring((0, 0, 0), w, END[0]*(1.10+.05*i), END[1]*(1.03+.035*i), -.02+t_*(math.pi+.04))
+            y_ = q_ @ s_
+            rr = min(.30, .11+.030*r)*g.uniform(.7, 1.15)*(1.25 if i == 0 else .9)
+            xx = np.sqrt(np.clip((r*.985)**2-y_**2, .2, None))*np.interp(q_[:, 2]/high, [0, .4, .9], [1., .95, .74])-rr*(.1+.35*i)
+            q_ = c*xx[:, None]+s_*(y_+.06*np.sin(t_*11+i*2+ph[0]))[:, None]+np.array([0, 0, 1.])*(q_[:, 2]+z+dz)[:, None]
+            q_[[0, -1], 2] -= .25
+            tube(M, q_, [rr*1.35, rr, rr*.85, rr, rr*1.3], 8, STRAND, state*g.uniform(.62, 1.), tip=False)
     ii = np.arange(len(V)*len(A)).reshape(len(V), len(A))
     q = np.stack([ii[:-1, :-1], ii[:-1, 1:], ii[1:, 1:], ii[1:, :-1]], -1)[~dead]
     t = q[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3)
@@ -291,11 +300,13 @@ def mouth(seed=1, state=LIVE, deep=3.):
         o = R+(0, -g.uniform(.1, .75), 0)
         c = np.array([0, 0, 1.3])
         P = o+unit(o-c)*(k*.7)
-        a, b = sorted(g.choice(17, 2, replace=False))
-        if b-a < 6:
-            a, b = (0, 11) if i % 2 else (5, 16)
+        a, b = sorted(g.choice(25, 2, replace=False))
+        if b-a < 9:
+            a, b = (0, 17) if i % 2 else (7, 24)
+        if i < 3:          # and three that go all the way, foot to foot
+            a, b = 0, 24
         Q = P[a:b+1]
-        Q = np.vstack([Q[0]+(0, -.2, -.5) if a < 3 else Q[0]+(0, .5, .1), Q, Q[-1]+(0, -.2, -.5) if b > 13 else Q[-1]+(0, .5, .1)])
+        Q = np.vstack([Q[0]+(0, -.1, -1.4) if a < 4 else Q[0]+(0, .5, .1), Q, Q[-1]+(0, -.1, -1.4) if b > 20 else Q[-1]+(0, .5, .1)])
         r = g.uniform(.12, .36)
         tube(M, spline(Q, 14), [r*1.2, r, r*.8, r*.5], 7, STRAND, state*g.uniform(.72, 1.), tip=False)
     return w

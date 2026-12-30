@@ -98,7 +98,7 @@ def climb(M, t, n=30, z0=.2, z1=7., seed=4, tint=(.8, .95, .65), kinds=("ivy", "
         c = np.array(tint)*g.uniform(.6, 1.05)
         if k == "fern":
             for q in (-.8, 0, .8):
-                rk.card(M, p-o*.08, s*S*.5, unit(o*.7+s*q+(0, 0, .55))*S*.75, "fern", c, out=unit(o+(0, 0, .8)))
+                rk.card(M, p-o*.08, s*S*.5, unit(o*.7+s*q+(0, 0, .55))*S*.75, "fern", c, out=unit(o+(0, 0, .8)), both=True)
         else:
             e = unit((0, 0, 1.)+s*g.uniform(-.5, .5))
             rk.card(M, p-e*S*.5, np.cross(e, o)*S*.8, e*S, k, c, out=o)

@@ -40,13 +40,13 @@ def outside():
         c_ = np.array([x_, 1.0+k_*.1, z0+.75])
         o_ = rk.unit(np.array([0, k_, .30]))
         T = np.concatenate([np.asarray(p[0]) for p in M.parts[rk.STRAND][:1]])
-        near = np.linalg.norm((T.reshape(-1, 3)-c_)*(1, 0, 0), axis=1) < .8
+        near = np.linalg.norm((T.reshape(-1, 3)-c_)*(1, 0, 0), axis=1) < 1.6
         V = T.reshape(-1, 3)[near]
         d_ = (V-c_) @ o_
         off = np.linalg.norm((V-c_)-d_[:, None]*o_, axis=1)
-        trunk.porthole(M, c_+o_*float(np.median(d_[(off < .7) & (d_ > 0)])), o_, .34, .30, seed=int(abs(x_)*10))
+        trunk.porthole(M, c_+o_*float(np.median(d_[d_ > 1.][np.argsort(off[d_ > 1.])[:4]])), o_, .34, seed=int(abs(x_)*10))
     ax = np.stack([np.linspace(-9.2, 8.6, 20), np.full(20, 1.0), np.full(20, z0)], 1)
-    hang.green(M, ax, 2.95, 190, 5, 1.15, side=.85, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"))
+    hang.green(M, ax, 2.95, 190, 5, 1.15, side=.85, kinds=("mat", "mat", "mat", "fern", "trails", "ivy"), keep=lambda p: not (-3.9 < p[0] < 8. and abs(p[1]-1) < 1.5))
     hang.hair(M, ax[12:], 2.9, 24, 1.2, 6, rk.DEAD, floor=.9)
     for x_, b_, l_ in ((-7.6, .55, 1.3), (-5.2, -.35, .9), (2.4, .7, 1.5), (4.9, -.6, 1.0), (-2.9, 1.15, .7)):          # stubs of the boughs it broke when it fell
         o_ = np.array([-.35, math.sin(b_), math.cos(b_)])
@@ -84,7 +84,7 @@ def outside():
     M.add(q, tuple(f*1.2))
     L_ = np.array([f*k for k in np.linspace(1.5, 15, 14)])
     hang.green(M, L_, np.linspace(1.75, 1.0, 14), 60, 8, 1., side=.9)
-    P.put("LeaningTree", lx, ly, G(lx, ly)-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
+    P.put("LeaningTrunk", lx, ly, G(lx, ly)-1.5, 0, "a tree the storm half threw, held up on a prop for every child", M, True)
     # the nest
     nx, ny = 18.5, 13.5
     M = mesh.Mesh()
@@ -93,7 +93,7 @@ def outside():
         q.build()
         q.roots(1.5, .22, sides=5)
         M.add(q.M, (x, y, G(nx+x, ny+y)-G(nx, ny)))
-    M.add(hung.nest(5.0, seed=4), (0, 0, 9.6))
+    M.add(hung.nest(5.0, seed=4, n=330), (0, 0, 9.6))
     P.put("GreatNest", nx, ny, None, 0, "a nest as wide as a barn on three dead trunks", M, True)
     q = trunk.Trunk(.95, 17.5, 77, flare=.3, foot=1.2, jag=.5, lobes=6, tint=rk.DEAD, around=20)
     q.build(solid=False)

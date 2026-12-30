@@ -46,7 +46,7 @@ def pool(M, ring, z=0., seed=1, lip=True):
     X[1:, :, 2] += .006*np.sin(X[1:, :, 0]*4+seed)*np.sin(X[1:, :, 1]*3.1)
     N = np.broadcast_to((0, 0, 1.), X.shape).copy()
     N[0, :, :2] = -.6*unit(P-c)
-    c_ = np.repeat(np.repeat(np.array([.34, .62, .92, 1., 1.])[:, None], n, 1)[..., None], 3, -1)
+    c_ = np.repeat(np.repeat(np.array([.24, .46, .70, .78, .80])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
     for i in range(max(2, round(r*2.5))):          # a root or two that lies across its edge
         b = g.uniform(0, 6.28)

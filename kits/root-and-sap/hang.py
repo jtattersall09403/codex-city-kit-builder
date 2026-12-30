@@ -19,7 +19,7 @@ import rootkit as rk
 from lite import cover, strand
 from rootkit import FIBRE, HEART, LIVE, STRAND, WICK, sheet, spline, tube, unit
 
-DYE = dict(green=(.42, .86, .34), straw=(1.15, 1.08, .78), black=(.26, .25, .24), red=(1.1, .46, .26), amber=(1.2, .82, .34), brown=(.72, .58, .42))
+DYE = dict(green=(.42, .78, .30), straw=(1.15, 1.08, .78), black=(.17, .16, .15), red=(1.1, .46, .26), amber=(1.2, .82, .34), brown=(.72, .58, .42))
 BONE, SHELL, POD = np.array([1.55, 1.48, 1.25]), np.array([1.5, 1.38, 1.22]), np.array([.95, .70, .42])
 
 
@@ -158,7 +158,7 @@ def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.25, 1.12, .88)):
     for i in range(n):
         a, q = g.uniform(0, 6.28), r*g.random()**.7
         c = at+(q*math.cos(a), q*math.sin(a), .010+high*max(0, 1-q/r*1.5)*g.random())
-        t, w, R = g.uniform(0, 6.28), g.uniform(.012, .026), g.uniform(.018, .042)
+        t, w, R = g.uniform(0, 6.28), g.uniform(.014, .032), g.uniform(.026, .058)
         f, s = np.array([math.cos(t), math.sin(t), 0]), np.array([-math.sin(t), math.cos(t), 0])
         k = np.linspace(0, g.uniform(3.2, 7.5), 8)
         rr = R*(1-.06*k)
@@ -237,21 +237,21 @@ def hat(M, at, out, r=.24, dye="straw"):
     rk.wand(M, X[2]+o*.012, .014, row="rope", sides=4, col=np.array(DYE["red"]))
 
 
-def creepers(M, face, n=6, seed=1, r=(.012, .04), col=LIVE, top=1., long=.8):
+def creepers(M, face, n=6, seed=1, r=(.012, .04), col=LIVE, top=1., long=.8, wander=1.):
     """Living roots over a wall. face(u, v) -> (point, the way it looks), u across and v up, 0 to 1. Each starts high, wanders down and forks once."""
     g = rk.rng(seed)
     for i in range(n):
-        u, w = g.uniform(.05, .95), g.uniform(-.16, .16)
+        u, w = g.uniform(.05, .95), g.uniform(-.16, .16)*wander
         t = np.linspace(0, 1, 9)
         l, R = long*g.uniform(.5, 1.1), g.uniform(*r)
-        U = np.clip(u+w*t+.035*np.sin(t*9+i), .02, .98)
+        U = np.clip(u+w*t+.035*wander*np.sin(t*9+i), .02, .98)
         V = np.clip(top-t*l, .01, 1.)
         P = np.array([face(a, b)[0]+face(a, b)[1]*R*.45 for a, b in zip(U, V)])
         P[0] -= face(U[0], V[0])[1]*R*2
         tube(M, P, [R*1.2, R, R*.75, R*.25], 5, STRAND, col*g.uniform(.6, .95), tip=True)
         k = int(g.integers(3, 6))
         m = 9-k
-        U2 = np.clip(U[k]+(g.choice([-1, 1])*g.uniform(.05, .13))*np.linspace(0, 1, m)**.7, .02, .98)
+        U2 = np.clip(U[k]+(g.choice([-1, 1])*g.uniform(.05, .13)*wander)*np.linspace(0, 1, m)**.7, .02, .98)
         P2 = np.array([face(a, b)[0]+face(a, b)[1]*R*.3 for a, b in zip(U2, V[k:])])
         P2[0] = P[k]
         tube(M, P2, [R*.7, R*.5, R*.2], 4, STRAND, col*g.uniform(.6, .9), tip=True)
@@ -274,8 +274,8 @@ def hair(M, P, r, n=20, long=1.2, seed=1, col=LIVE, floor=-9.):
         tube(M, spline([p+(0, 0, t*3), p+(w[0]*.3, w[1]*.3, -l*.4), p+(w[0], w[2], -l*.8), p+(w[1]*1.2, w[2]*1.2, -l)], 6), [t*1.6, t, t*.7, t*.2], 4, STRAND, col*g.uniform(.55, .9))
 
 
-def green(M, P, r, n=40, seed=1, size=1., kinds=("mat", "mat", "fern", "ivy", "trails"), side=.75, tint=(.85, 1., .7), k0=1, k1=None):
-    """Moss, fern and trailers that have taken the top of a root or a lying trunk."""
+def green(M, P, r, n=40, seed=1, size=1., kinds=("mat", "mat", "fern", "ivy", "trails"), side=.75, tint=(.85, 1., .7), k0=1, k1=None, bare=0., keep=None):
+    """Moss, fern and trailers that have taken the top of a root or a lying trunk. bare: the angle either side of its top that feet keep clear; keep(p): False where none grows."""
     g = rk.rng(seed)
     P, r = np.asarray(P, float), np.broadcast_to(r, len(P))
     k1 = k1 or len(P)-1
@@ -285,8 +285,11 @@ def green(M, P, r, n=40, seed=1, size=1., kinds=("mat", "mat", "fern", "ivy", "t
         s = unit(np.cross(f, (0, 0, 1.)))
         up = np.cross(s, f)
         b = g.normal(0, side*.6)
+        b += math.copysign(bare, b)
         o = s*math.sin(b)+up*math.cos(b)
         p = P[k-1]+(P[k]-P[k-1])*g.random()+o*r[k]*.96
+        if keep and not keep(p):
+            continue
         kind = kinds[int(g.integers(len(kinds)))]
         S = size*g.uniform(.45, 1.)
         c = np.array(tint)*g.uniform(.6, 1.05)
@@ -298,8 +301,8 @@ def green(M, P, r, n=40, seed=1, size=1., kinds=("mat", "mat", "fern", "ivy", "t
             for q in range(3 if kind == "fern" else 2):
                 h = a+q*2.1
                 d = unit(e*math.cos(h)+np.cross(o, e)*math.sin(h))
-                rk.card(M, p-o*.05, unit(np.cross(d, o))*S*.55, d*S*.55+o*S*.62, kind, c, out=unit(o+d*.4))
+                rk.card(M, p-o*.05, unit(np.cross(d, o))*S*.55, d*S*.55+o*S*.62, kind, c, out=unit(o+d*.4), both=True)
         else:
             d = s*(1 if b > 0 else -1)
             q = p+d*r[k]*.12
-            rk.card(M, q-(0, 0, S*1.1), f*S*.6, (0, 0, S*1.1), "trails", c, out=unit(d+(0, 0, .3)))
+            rk.card(M, q-(0, 0, S*1.1), f*S*.6, (0, 0, S*1.1), "trails", c, out=unit(d+(0, 0, .3)), both=True)

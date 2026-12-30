@@ -99,40 +99,36 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
     rows = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bot[:, n//2], axis=0), axis=1))]
     for i, j, mat in (((0, 3, GLOW), (2, 7, FLESH)) if lit else ((0, 7, FLESH),)):
         t = 1. if mat == GLOW else 2.
-        sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(rows[i:j, None]/t, bot[i:j].shape[:2])+o[1], np.broadcast_to(s1[None]/t, bot[i:j].shape[:2])+o[0]], -1), N[i:j], c[i:j]*(PALE if mat == FLESH else .8))
+        sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(rows[i:j, None]/t, bot[i:j].shape[:2])+o[1], np.broadcast_to(s1[None]/t, bot[i:j].shape[:2])+o[0]], -1), N[i:j], c[i:j]*(PALE if mat == FLESH else .42))
     M.hull(np.concatenate([ring(.95, -.005), ring(.85, -.16), [at-f*.2, at-f*.2-(0, 0, .3)]]))
 
 
-def ceiling(M, r, n=34, long=1.1, seed=1, c=(0, 0), keep=None, r0=.7, under=2.3, sweep=.5):
-    """The gills of a hall's roof as they are from below: thin curtains that run out from the middle to the wall in one slow curve, side by side, long in the
-    middle of their run and ragged at the hem, a shorter one between each two. Their heads are in the roof that is there: M must hold it already.
-    keep(x, y): False where none hangs. under: no hem comes lower than this over z = 0."""
-    from sap import above
+def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, sweep=.5, vault=.5, z=0.):
+    """The gills of a hall's roof as they are from below: thin curtains that run out from the middle to the wall in one slow curve, side by side, a shorter one
+    between each two; each hangs in soft folds, paler and more lit towards its hem. r, high, vault, z: the hall's own, as `road.chamber` was given them.
+    under: no hem comes lower than this over the floor."""
     g = rk.rng(seed)
+    p = np.linspace(0, math.pi/2, 60)
+    roof = lambda q: np.interp(q, (np.cos(p)**vault)[::-1], (np.sin(p)**.92*high)[::-1])
     for i in range(n*2):
         short = i % 2
-        a0 = i*math.pi/n+g.uniform(-.02, .02)
-        q = np.linspace((.52 if short else r0/r)+g.uniform(-.03, .03), .97, 7 if short else 11)
-        a = a0+sweep*(q-.5)+.03*np.sin(q*9+i)
-        x, y = c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a)
-        z = np.array([above(M, (u, v, 1.6), 12.) or np.nan for u, v in zip(x, y)])
-        ok = ~np.isnan(z)
-        if ok.sum() < 4 or (keep and not all(keep(u, v) for u, v in zip(x, y))):
-            continue
-        x, y, z, q = x[ok], y[ok], z[ok], q[ok]
+        a0 = i*math.pi/n+g.uniform(-.015, .015)
+        q = np.linspace((.50 if short else r0/r)+g.uniform(-.03, .03), .965, 9 if short else 15)
+        a = a0+sweep*(q-.5)+.025*np.sin(q*9+i)
+        zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
-        l = (.62 if short else 1.)*long*g.uniform(.8, 1.12)*(.30+.70*np.sin(np.clip(t*.92+.06, 0, 1)*math.pi)**.6)*(1+.10*np.sin(t*19+i)+.16*(g.random(len(q)) < .22))
-        l = np.minimum(l, np.maximum(z-under, .12))
-        T = np.stack([x, y, z+.10], -1)
+        l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.04*np.sin(t*31+i*2))
+        l = np.minimum(l, np.maximum(zt-under, .10))
+        T = np.stack([c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a), z+zt+.12], -1)
         e = unit(np.gradient(T, axis=0)*(1, 1, 0))
-        o = np.stack([-e[:, 1], e[:, 0], 0*x], -1)
-        sway = .05*np.sin(t*11+i*1.3)[:, None]
-        X = np.stack([T, T-(0, 0, 1.)*(l*.5)[:, None]+o*sway*.5, T-(0, 0, 1.)*(l*.86)[:, None]+o*sway*1.2, T-(0, 0, 1.)*l[:, None]+o*sway*1.7])
-        s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
-        U = np.stack([np.stack([0*l, l*.5, l*.86, l])/2+i*.13, np.broadcast_to(s[None]/2., X.shape[:2])+i*.29], -1)
-        k = np.array([.34, .66, 1.0, 1.25])[:, None, None]*np.ones((1, len(q), 1))*PALE*g.uniform(.86, 1.06)
-        for w in (1, -1):
-            sheet(M, FLESH, X+o*w*np.array([.045, .022, .010, .004])[:, None, None], U, np.broadcast_to(o*w, X.shape), k)
+        o = np.stack([-e[:, 1], e[:, 0], 0*q], -1)
+        w = (.055*np.sin(t*(13 if short else 21)+i*1.3))[:, None]          # the folds, wider the lower they are
+        X = np.stack([T-(0, 0, 1.)*(l*k)[:, None]+o*w*f for k, f in ((0, 0), (.45, .5), (.82, 1.2), (1., 1.8))])
+        d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
+        U = np.stack([np.stack([0*l, l*.45, l*.82, l])/2+i*.13, np.broadcast_to(d[None]/2., X.shape[:2])+i*.29], -1)
+        k = np.array([[.22, .24, .22], [.50, .58, .52], [.80, 1.0, .92], [.92, 1.25, 1.14]])[:, None]*np.ones((1, len(q), 1))*g.uniform(.86, 1.06)
+        for u in (1, -1):
+            sheet(M, FLESH, X+o*u*np.array([.045, .022, .010, .004])[:, None, None], U, np.broadcast_to(o*u*.8-np.array([0, 0, .6]), X.shape), k)
 
 
 def threads(M, spots, seed=1, n=7, long=1.2):
@@ -145,12 +141,12 @@ def threads(M, spots, seed=1, n=7, long=1.2):
             q = np.linspace(0, 1, 7)
             b = a+w*q+.25*np.sin(q*9+i)
             P = np.stack([x+q*l*np.cos(b), y+q*l*np.sin(b), z+.012+.018*(1-q)], 1)
-            t = g.uniform(.012, .026)
-            tube(M, P, [t*1.4, t, t*.3], 4, FLESH, PALE*1.1, flat=.6, up=(0, 0, 1.))
+            t = g.uniform(.006, .013)
+            tube(M, P, [t*1.4, t, t*.3], 4, GLOW, .5, flat=.6, up=(0, 0, 1.))
             for k in (2, 4):
                 h = b[k]+g.choice([-1, 1])*g.uniform(.5, .9)
                 m = l*g.uniform(.2, .45)
-                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.5+(0, 0, .004), P[k]+np.array([math.cos(h+.2), math.sin(h+.2), 0])*m-(0, 0, .008)], [t*.8, t*.55, t*.2], 4, FLESH, PALE*1.05, flat=.6, up=(0, 0, 1.))
+                tube(M, [P[k], P[k]+np.array([math.cos(h), math.sin(h), 0])*m*.5+(0, 0, .004), P[k]+np.array([math.cos(h+.2), math.sin(h+.2), 0])*m-(0, 0, .008)], [t*.8, t*.55, t*.2], 4, GLOW, .4, flat=.6, up=(0, 0, 1.))
 
 
 def gills(M, line, long=1.4, gap=.34, seed=1, wide=.9, lit=.0):

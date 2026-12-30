@@ -516,6 +516,22 @@
    "built": false
   },
   {
+   "id": "mat-low-spot",
+   "role": "store",
+   "position": [
+    0.55,
+    -1.45,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    1.1,
+    1.2
+   ],
+   "built": false
+  },
+  {
    "id": "high-ledge",
    "role": "top",
    "position": [
