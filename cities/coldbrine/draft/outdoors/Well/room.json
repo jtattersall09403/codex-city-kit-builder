@@ -1,0 +1,112 @@
+{
+ "shell": "Well",
+ "title": "The brine well",
+ "outdoors": true,
+ "about": "the old stone well over the first pan, and its trough",
+ "world": [
+  204852.0,
+  155562.4,
+  437.6
+ ],
+ "turn": 0,
+ "operator": "the diggers",
+ "arrival": [
+  -0.5,
+  -2.6,
+  -0.346,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -0.5,
+    -2.6,
+    -0.346,
+    0.0
+   ],
+   "arrival": [
+    -0.5,
+    -2.6,
+    -0.346,
+    0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "jar",
+   "position": [
+    2.1,
+    -2.8,
+    -0.078,
+    -3.1416
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "basket",
+   "position": [
+    2.0,
+    -0.9,
+    -0.081,
+    -1.5708
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.0,
+    -3.0,
+    0.0
+   ],
+   "hi": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "floor": 36.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [
+  {
+   "id": "bucket",
+   "want": "a wooden bucket on a rope",
+   "at": [
+    -1.9,
+    0.5,
+    0.014
+   ],
+   "turn": 0.3,
+   "why": "beside the well's rim"
+  }
+ ],
+ "built": {
+  "by": "Dunmer"
+ }
+}

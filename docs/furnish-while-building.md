@@ -170,6 +170,8 @@ A piece of furniture is seen from an arm's length, longer than any wall. It gets
 4. **Model how it was made.** Boards have thickness, gaps and ends. Joints have pegs or lashings. Dressed stone has chamfered, chipped edges, tool marks and shaped feet, and a seat worn hollow. Cloth sags between its supports, folds over a rail, has a hem and lashings, and no two lengths are the same. A piece someone stands beside takes 600 to 2,500 triangles; one that reads as a box is not done however few it costs.
 5. **Look at it enlarged.** Draw it from standing eyes at 1 m, on four sides, cut each picture into a grid and read every tile: flat faces, sharp edges, stretched grain, floating parts, two pieces through each other. Model again what fails, then look at it in its room.
 
+6. **Put it in the table by its measures.** `kits/core/furnish/own.py` reads the finished mesh and writes `kits/core/furnish/made/<city>.json`; from then on it has a word and is placed and checked like a held piece. `cities/coldbrine/joinery.py` is a short example. Its row in the export carries `thing`, the id of the furnishing row that it stands for, so that it is not set down twice.
+
 **Plants.** Never model a plant in a pot: build the pot with bare earth and write a `plants` row, as `docs/plant-kit.md` says.
 
 **Fires.** Never model a flame: write a `fires` row, as `docs/fire-kit.md` says.

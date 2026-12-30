@@ -1,0 +1,9 @@
+{"room": "BarFoot", "kind": "ring", "about": "the open bar, a basket of fire on a post, and a warden's seat", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "wood", "piece": "firewood", "role": "store", "put": {"fills": "wood"}, "user": "the wardens", "why": "for the basket: it burns from dusk", "pose": [0.158, 0.86, 0.0, 5.5612], "form": "ware:SplitLogs"},
+  {"id": "seat", "piece": "stool", "role": "seat", "put": {"fills": "seat"}, "user": "the wardens", "why": "the bar's warden sits when nobody comes", "pose": [0.629, -0.421, -0.0, 2.4196], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "jar", "piece": "store barrel", "role": "store", "put": {"fills": "jar"}, "user": "the wardens", "why": "water; a stranger may drink", "pose": [0.081, -1.27, 0.0, 5.5612], "form": "ware:OakBarrelStore"},
+  {"id": "jar-top", "role": "goods", "put": {"on": "jar"}, "goods": "household", "owner": "the wardens", "amount": "few", "items": ["Skyrim.esm:0319E3", "Skyrim.esm:01D4EC"], "why": "a cup for strangers, and a torch for the basket"},
+  {"id": "catch", "piece": "lidded basket", "role": "store", "put": {"at": "wood", "side": "right", "gap": 0.12}, "user": "the wardens", "why": "crabs out of the ditch, for the pot upstairs", "pose": [0.809, 0.286, 0.0, 5.5612], "form": "King of the Murkmire.esp:08EADC"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way from the road to the stair"}]}

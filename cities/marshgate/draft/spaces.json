@@ -1,0 +1,192 @@
+{
+ "spaces": [
+  {
+   "id": "WardensHouse",
+   "name": "The wardens' house",
+   "use": "home",
+   "for": "a room of reed and rope in the branches over the road: five mats, a clay hearth and one chest",
+   "holder": "the wardens",
+   "ground": 560.0,
+   "outline": [
+    [
+     204405.5,
+     147402.9
+    ],
+    [
+     204821.9,
+     147875.7
+    ],
+    [
+     204559.2,
+     148107.0
+    ],
+    [
+     204142.8,
+     147634.2
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      204476.8,
+      148077.0,
+      560.0
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       204476.8,
+       148077.0,
+       560.0
+      ],
+      [
+       204482.4,
+       147755.0,
+       560.0
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      204476.8,
+      148077.0,
+      675.5
+     ],
+     "target": [
+      204482.4,
+      147755.0,
+      616.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BarFoot",
+   "name": "By the bar",
+   "use": "yard",
+   "for": "the open bar, a basket of fire on a post, and a warden's seat",
+   "holder": "the wardens",
+   "ground": 113.4,
+   "outline": [
+    [
+     204190.5,
+     148329.1
+    ],
+    [
+     204333.9,
+     148492.0
+    ],
+    [
+     204155.3,
+     148649.3
+    ],
+    [
+     204011.9,
+     148486.4
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      204042.1,
+      148478.4,
+      113.4
+     ],
+     "from": "the way",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       204042.1,
+       148478.4,
+       113.4
+      ],
+      [
+       204172.9,
+       148489.2,
+       113.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": [
+    {
+     "eye": [
+      204042.1,
+      148478.4,
+      228.9
+     ],
+     "target": [
+      204172.9,
+      148489.2,
+      169.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Channel",
+   "name": "The channel",
+   "use": "water",
+   "for": "black water under the hedge from end to end, roots overhead, and a boat",
+   "holder": "nobody",
+   "ground": -105.0,
+   "outline": [
+    [
+     206642.2,
+     150022.3
+    ],
+    [
+     202512.2,
+     145332.3
+    ],
+    [
+     202711.8,
+     145156.5
+    ],
+    [
+     206841.8,
+     149846.5
+    ]
+   ],
+   "ways_in": [],
+   "ways": [],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": []
+  }
+ ]
+}

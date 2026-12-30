@@ -1,0 +1,32 @@
+{
+ "CbFibre": {
+  "of": "coldbrine"
+ },
+ "CbFloor": {
+  "of": "coldbrine"
+ },
+ "CbIron": {
+  "of": "coldbrine"
+ },
+ "CbOld": {
+  "of": "coldbrine"
+ },
+ "CbWall": {
+  "of": "coldbrine"
+ },
+ "MgLeaf": {
+  "by": "leaf.leaf"
+ },
+ "MgBark": {
+  "new": "living mangrove root bark, black in its furrows, with worn ridges and green on them",
+  "tried": "wood.timber with deep checks and few knots, painted at the same size beside it: its rows are sawn or hewn faces with end grain, and on a living root they read as planed timber",
+  "since": "2026-12-25",
+  "only_here": "a living hedge that is a gate stands only here; its ridges are drawn for these roots' girth"
+ },
+ "MgMass": {
+  "new": "a crown of leaves seen from outside, leaf on leaf without a hole, for the hedge's body behind its cut-out leaves",
+  "tried": "moss.moss, painted beside it: it is hanging beards on cut-out cards and cannot close a surface; leaf.leaf gives single sprays for cards, and a body made of cards costs far more than the place may have",
+  "since": "2026-12-25",
+  "only_here": "the body of one hedge seventy metres long; trees elsewhere come from the plant kit"
+ }
+}

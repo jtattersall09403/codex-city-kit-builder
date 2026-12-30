@@ -1,0 +1,47 @@
+[
+ {
+  "id": "coldbrine/chimney-1",
+  "kind": "smoke",
+  "at": [
+   200738.8,
+   148682.2,
+   659.4
+  ],
+  "fixture": "ARGCbPanHouse",
+  "what": "grey and slow, day and night"
+ },
+ {
+  "id": "coldbrine/chimney-2",
+  "kind": "smoke",
+  "at": [
+   201323.5,
+   148743.7,
+   697.9
+  ],
+  "fixture": "ARGCbPanHouse",
+  "what": "grey and slow, day and night"
+ },
+ {
+  "id": "coldbrine/hut-pipe",
+  "kind": "smoke",
+  "at": [
+   201909.3,
+   147535.9,
+   460.6
+  ],
+  "fixture": "ARGCbHut",
+  "what": "thin, by night"
+ },
+ {
+  "id": "coldbrine/CookFire/fire",
+  "kind": "cook",
+  "at": [
+   201086.0,
+   148002.4,
+   157.5
+  ],
+  "width": 0.65,
+  "light": true,
+  "fixture": "ARGCbCookFire"
+ }
+]

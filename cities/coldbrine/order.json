@@ -1,0 +1,67 @@
+[
+ {
+  "space": "Hut",
+  "made_by": "rooms.py:hut",
+  "for": "the overseer sleeps here, with the shed's key and his window on its door"
+ },
+ {
+  "space": "PanHouse",
+  "made_by": "rooms.py:pan_house",
+  "for": "six pans are boiled day and night; two hired hands sleep over the warm end"
+ },
+ {
+  "space": "Shed",
+  "made_by": "rooms.py:shed",
+  "for": "six diggers are locked in here every night"
+ },
+ {
+  "space": "Mine",
+  "made_by": "mine_room.py:meshes",
+  "for": "the shaft and its pool, the galleries, the lair, and the nine behind the wall"
+ },
+ {
+  "space": "CookFire",
+  "made_by": "yard.py:cook_fire",
+  "for": "the diggers eat here"
+ },
+ {
+  "space": "PanYard",
+  "made_by": "yard.py:pan_house",
+  "for": "casks and sacks wait for the cart"
+ },
+ {
+  "space": "ShaftHead",
+  "made_by": "yard.py:headframe",
+  "for": "rope and buckets go down, salt comes up"
+ },
+ {
+  "space": "ShedFront",
+  "made_by": "yard.py:shed",
+  "for": "the barred door, the water and the watch's stool"
+ },
+ {
+  "space": "HutFront",
+  "made_by": "yard.py:hut",
+  "for": "the overseer's own wood and rain"
+ },
+ {
+  "space": "Well",
+  "made_by": "yard.py:well",
+  "for": "brine for the first pan, and sweet water for whoever draws it"
+ },
+ {
+  "space": "WhitePan",
+  "made_by": "pans.py:pieces",
+  "for": "the last pan, dry and raked in heaps"
+ },
+ {
+  "space": "Hollow",
+  "made_by": "rocks.py:pieces",
+  "for": "Neeja waits here"
+ },
+ {
+  "space": "OlderMouth",
+  "made_by": "rocks.py:pieces",
+  "for": "the older shaft, left as it was"
+ }
+]

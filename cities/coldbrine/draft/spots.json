@@ -1,0 +1,446 @@
+[
+ {
+  "id": "road.clear",
+  "need": "mine-28-m65",
+  "kind": "area",
+  "at": [
+   202752.0,
+   149094.4,
+   180.6
+  ],
+  "turn": -0.6947,
+  "metres": [
+   0.0,
+   0.0,
+   2.58
+  ],
+  "for": "main quest 7: the whole width of the road and 1.5 metres each side, from (64, 95) to the hedge: nothing of the kit stands in it"
+ },
+ {
+  "id": "npc.overseer",
+  "need": "mine-28-m65",
+  "kind": "stand",
+  "at": [
+   202430.0,
+   148744.4,
+   162.5
+  ],
+  "turn": -0.7438,
+  "metres": [
+   -4.6,
+   -5.0,
+   2.322
+  ],
+  "for": "by the headframe, facing the road; clear for 2 metres round"
+ },
+ {
+  "id": "shed.door",
+  "need": "mine-28-m65",
+  "kind": "door",
+  "at": [
+   200720.5,
+   147406.7,
+   137.2
+  ],
+  "turn": -3.0718,
+  "metres": [
+   -29.022,
+   -24.11,
+   1.96
+  ],
+  "for": "the lock and the bar are on this side"
+ },
+ {
+  "id": "npc.neeja",
+  "need": "mine-28-m65",
+  "kind": "stand",
+  "at": [
+   199322.0,
+   149255.4,
+   73.5
+  ],
+  "turn": 1.6826,
+  "metres": [
+   -49.0,
+   2.3,
+   1.05
+  ],
+  "for": "in the hollow beside the crab's hole; clear for 2 metres round"
+ },
+ {
+  "id": "works.1",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   200967.0,
+   149976.4,
+   227.5
+  ],
+  "turn": 0.0,
+  "metres": [
+   -25.5,
+   12.6,
+   3.25
+  ],
+  "for": "where a digger rakes"
+ },
+ {
+  "id": "works.2",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   201912.0,
+   150935.4,
+   255.8
+  ],
+  "turn": 0.8663,
+  "metres": [
+   -12.0,
+   26.3,
+   3.655
+  ],
+  "for": "where a digger rakes"
+ },
+ {
+  "id": "overseer.bed",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   87.5,
+   -84.0,
+   0.0
+  ],
+  "turn": 0.0,
+  "metres": [
+   1.25,
+   -1.2,
+   0.0
+  ],
+  "for": "he sleeps here with the key on its hook: a player picks the shed's lock meanwhile",
+  "room": "rooms/Hut"
+ },
+ {
+  "id": "hands.bed-1",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   -589.4,
+   -77.0,
+   169.4
+  ],
+  "turn": -1.5708,
+  "metres": [
+   -8.42,
+   -1.1,
+   2.42
+  ],
+  "for": "a hired hand's, in the loft end",
+  "room": "rooms/PanHouse"
+ },
+ {
+  "id": "hands.bed-2",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   -589.4,
+   113.4,
+   169.4
+  ],
+  "turn": -1.5708,
+  "metres": [
+   -8.42,
+   1.62,
+   2.42
+  ],
+  "for": "a hired hand's, in the loft end",
+  "room": "rooms/PanHouse"
+ },
+ {
+  "id": "digger.1",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   -241.5,
+   95.2,
+   6.3
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -3.45,
+   1.36,
+   0.09
+  ],
+  "for": "a digger's mat",
+  "room": "rooms/Shed"
+ },
+ {
+  "id": "digger.2",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   -143.5,
+   95.2,
+   6.3
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -2.05,
+   1.36,
+   0.09
+  ],
+  "for": "a digger's mat",
+  "room": "rooms/Shed"
+ },
+ {
+  "id": "digger.3",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   -45.5,
+   95.2,
+   6.3
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -0.65,
+   1.36,
+   0.09
+  ],
+  "for": "a digger's mat",
+  "room": "rooms/Shed"
+ },
+ {
+  "id": "digger.4",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   52.5,
+   95.2,
+   6.3
+  ],
+  "turn": 1.5708,
+  "metres": [
+   0.75,
+   1.36,
+   0.09
+  ],
+  "for": "a digger's mat",
+  "room": "rooms/Shed"
+ },
+ {
+  "id": "digger.5",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   150.5,
+   95.2,
+   6.3
+  ],
+  "turn": 1.5708,
+  "metres": [
+   2.15,
+   1.36,
+   0.09
+  ],
+  "for": "a digger's mat",
+  "room": "rooms/Shed"
+ },
+ {
+  "id": "digger.6",
+  "need": "mine-28-m65",
+  "kind": "bed",
+  "at": [
+   241.5,
+   95.2,
+   6.3
+  ],
+  "turn": 1.5708,
+  "metres": [
+   3.45,
+   1.36,
+   0.09
+  ],
+  "for": "a digger's mat",
+  "room": "rooms/Shed"
+ },
+ {
+  "id": "crab.lair",
+  "need": "mine-28-m65",
+  "kind": "beast",
+  "at": [
+   -2240.0,
+   371.0,
+   29.4
+  ],
+  "turn": 2.2,
+  "metres": [
+   -32.0,
+   5.3,
+   0.42
+  ],
+  "for": "the giant mudcrab lies here",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "bones.father",
+  "need": "mine-28-m65",
+  "kind": "thing",
+  "at": [
+   -2429.0,
+   497.0,
+   38.5
+  ],
+  "turn": 0.0,
+  "metres": [
+   -34.7,
+   7.1,
+   0.55
+  ],
+  "for": "at the lair's edge: a sack of bones",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "gallery.door",
+  "need": "mine-28-m65",
+  "kind": "door",
+  "at": [
+   -1872.5,
+   122.5,
+   28.0
+  ],
+  "turn": -1.8767,
+  "metres": [
+   -26.75,
+   1.75,
+   0.4
+  ],
+  "for": "the walled gallery's own door, locked",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "gallery.floor",
+  "need": "mine-28-m65",
+  "kind": "area",
+  "at": [
+   -1470.0,
+   28.0,
+   26.6
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -21.0,
+   0.4,
+   0.38
+  ],
+  "for": "clear, 8 by 8 metres: the dead get up here",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "gallery.chest",
+  "need": "mine-28-m65",
+  "kind": "container",
+  "at": [
+   -1144.5,
+   -63.0,
+   26.6
+  ],
+  "turn": 1.5708,
+  "metres": [
+   -16.35,
+   -0.9,
+   0.38
+  ],
+  "for": "the sealed chest, at the gallery's end",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "satchel",
+  "need": "mine-28-m65",
+  "kind": "container",
+  "at": [
+   -1211.0,
+   224.0,
+   28.0
+  ],
+  "turn": 2.4,
+  "metres": [
+   -17.3,
+   3.2,
+   0.4
+  ],
+  "for": "a dead man's satchel, by the sixth of the nine",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "works.3",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   126.0,
+   -94.5,
+   0.0
+  ],
+  "turn": 0.0,
+  "metres": [
+   1.8,
+   -1.35,
+   0.0
+  ],
+  "for": "stirs a boiling pan",
+  "room": "rooms/PanHouse"
+ },
+ {
+  "id": "works.4",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   -304.5,
+   -94.5,
+   0.0
+  ],
+  "turn": 0.0,
+  "metres": [
+   -4.35,
+   -1.35,
+   0.0
+  ],
+  "for": "scrapes a boiling pan",
+  "room": "rooms/PanHouse"
+ },
+ {
+  "id": "works.5",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   -280.0,
+   -154.0,
+   36.4
+  ],
+  "turn": -1.1,
+  "metres": [
+   -4.0,
+   -2.2,
+   0.52
+  ],
+  "for": "fills buckets on the landing under the shaft",
+  "room": "rooms/Mine"
+ },
+ {
+  "id": "works.6",
+  "need": "mine-28-m65",
+  "kind": "work",
+  "at": [
+   -1155.0,
+   1505.0,
+   39.2
+  ],
+  "turn": -0.3,
+  "metres": [
+   -16.5,
+   21.5,
+   0.56
+  ],
+  "for": "cuts salt at the working face",
+  "room": "rooms/Mine"
+ }
+]

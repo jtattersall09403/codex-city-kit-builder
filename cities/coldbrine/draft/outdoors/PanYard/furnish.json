@@ -1,0 +1,10 @@
+{"room": "PanYard", "kind": "ring", "about": "casks and sacks that wait for the cart, and a crib of mangrove under the eave", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "cask", "piece": "store barrel", "role": "store", "put": {"fills": "load"}, "user": "the overseer", "why": "white salt, headed up for the road", "pose": [-0.748, 0.424, 0.012, 3.2463], "form": "ware:OakBarrelStore"},
+  {"id": "cask-top", "role": "goods", "put": {"on": "cask"}, "goods": "tools", "owner": "the overseer", "amount": "few", "items": ["Skyrim.esm:05CAE1", "HearthFires.esm:00300F", "Skyrim.esm:074A19"], "why": "a hammer and nails for the last lid, and a lump of salt to show a buyer"},
+  {"id": "cask-2", "piece": "crate", "role": "store", "put": {"at": "cask", "side": "left", "gap": 0.08}, "user": "the overseer", "why": "lamps' oil, come in by the same cart", "pose": [0.02, 0.505, 0.012, 3.2463], "form": "ware:OpenCrate"},
+  {"id": "bag", "piece": "tied sack", "role": "store", "put": {"fills": "bags"}, "user": "the overseer", "why": "grey salt", "pose": [1.618, 0.874, 0.019, 3.2463], "form": "ware:TiedSack"},
+  {"id": "bag-2", "piece": "tied sack", "role": "store", "put": {"at": "bag", "side": "right", "gap": 0.07}, "user": "the overseer", "why": "grey salt", "pose": [1.027, 0.812, 0.019, 3.2463], "form": "ware:TiedSack"},
+  {"id": "bag-3", "piece": "tied sack", "role": "store", "put": {"at": "bag", "side": "left", "gap": 0.09}, "user": "the overseer", "why": "grey salt, and one has burst", "pose": [2.229, 0.938, 0.019, 3.2463], "form": "ware:TiedSack"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way in to the pan-house, and room for a cart to turn"}]}

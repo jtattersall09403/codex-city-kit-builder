@@ -1,0 +1,508 @@
+[
+ {
+  "id": "marshgate.WardensHouse.pot",
+  "want": "an iron cooking pot with a lid, standing",
+  "why": "the stew pot, on the clay",
+  "spot": "cook.pot",
+  "space": "WardensHouse",
+  "pos": [
+   204282.5,
+   147660.4,
+   583.8
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.13438
+  ],
+  "metres": [
+   21.865,
+   -20.485,
+   8.34
+  ]
+ },
+ {
+  "id": "marshgate.WardensHouse.lamp",
+  "piece": "hanging lantern",
+  "why": "tied to the pole over the middle, on a cord: seen from the road at night",
+  "space": "WardensHouse",
+  "pos": [
+   204528.6,
+   147807.5,
+   654.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.03438
+  ],
+  "metres": [
+   25.38,
+   -18.384,
+   9.35
+  ]
+ },
+ {
+  "id": "marshgate.WardensHouse.spears",
+  "want": "three spears, leaning",
+  "why": "in the corner by the stair",
+  "space": "WardensHouse",
+  "pos": [
+   204573.5,
+   148077.7,
+   560.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.03438
+  ],
+  "metres": [
+   26.021,
+   -14.525,
+   8.0
+  ]
+ },
+ {
+  "id": "marshgate.WardensHouse.cloaks",
+  "want": "a wet cloak, hung",
+  "why": "on the post by the fire, drying",
+  "space": "WardensHouse",
+  "pos": [
+   204290.6,
+   147784.0,
+   682.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   2.29278
+  ],
+  "metres": [
+   21.979,
+   -18.721,
+   9.75
+  ]
+ },
+ {
+  "id": "marshgate.WardensHouse.cards",
+  "want": "bone dice in a bowl",
+  "why": "on the floor by the fire",
+  "space": "WardensHouse",
+  "pos": [
+   204388.3,
+   147674.6,
+   560.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.23438
+  ],
+  "metres": [
+   23.375,
+   -20.283,
+   8.0
+  ]
+ },
+ {
+  "id": "marshgate.Channel.boat",
+  "want": "a flat reed or plank boat, 3 to 4 metres long, a metre broad",
+  "why": "tied under the roots, fifteen metres from the rope: seated on the water at z 0. It never moves",
+  "space": "Channel",
+  "pos": [
+   205512.6,
+   148596.6,
+   0.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.8136
+  ],
+  "metres": [
+   39.437,
+   -7.112,
+   0.0
+  ]
+ },
+ {
+  "id": "marshgate.Channel.line",
+  "want": "a rope coil",
+  "why": "in the boat",
+  "space": "Channel",
+  "pos": [
+   205464.4,
+   148536.5,
+   15.4
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   1.8928
+  ],
+  "metres": [
+   38.748,
+   -7.97,
+   0.22
+  ]
+ },
+ {
+  "id": "marshgate.Channel.pole",
+  "want": "a long pole or oar",
+  "why": "in the boat, along it",
+  "space": "Channel",
+  "pos": [
+   205535.0,
+   148595.5,
+   21.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.8636
+  ],
+  "metres": [
+   39.757,
+   -7.127,
+   0.3
+  ]
+ },
+ {
+  "id": "marshgate.Channel.basket",
+  "want": "a fish basket",
+  "why": "in the boat",
+  "space": "Channel",
+  "pos": [
+   205556.3,
+   148651.4,
+   14.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   1.7928
+  ],
+  "metres": [
+   40.061,
+   -6.328,
+   0.2
+  ]
+ },
+ {
+  "id": "marshgate.Channel.bribe",
+  "want": "a small chest or strongbox",
+  "why": "sunk among the roots at the rope's foot",
+  "spot": "bribe.box",
+  "space": "Channel",
+  "pos": [
+   204859.4,
+   147730.8,
+   -71.4
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   1.6928
+  ],
+  "metres": [
+   30.105,
+   -19.48,
+   -1.02
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-1",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   206448.0,
+   149383.4,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.722
+  ],
+  "metres": [
+   52.8,
+   4.128,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-2",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   205846.8,
+   149134.9,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.8636
+  ],
+  "metres": [
+   44.211,
+   0.579,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-3",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   205328.8,
+   148112.5,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.722
+  ],
+  "metres": [
+   36.812,
+   -14.027,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-4",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   204872.4,
+   148028.4,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.8636
+  ],
+  "metres": [
+   30.291,
+   -15.228,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-5",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   204468.2,
+   147135.1,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.722
+  ],
+  "metres": [
+   24.517,
+   -27.99,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-6",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   203840.9,
+   146857.1,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.8636
+  ],
+  "metres": [
+   15.556,
+   -31.961,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-7",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   203634.4,
+   146188.4,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.722
+  ],
+  "metres": [
+   12.606,
+   -41.515,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.shackle-8",
+  "want": "a shackle on a short chain, hung",
+  "why": "hangs free from an inner root; ours are those that the bark has grown over. The top of its chain is here: seat it on the root's real triangles",
+  "space": "Channel",
+  "pos": [
+   203055.5,
+   145965.1,
+   164.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.8636
+  ],
+  "metres": [
+   4.335,
+   -44.704,
+   2.35
+  ]
+ },
+ {
+  "id": "marshgate.Channel.weed-1",
+  "want": "drowned reed or pondweed, low",
+  "why": "on the channel's bed",
+  "space": "Channel",
+  "pos": [
+   206558.0,
+   149630.1,
+   -73.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   2.2928
+  ],
+  "metres": [
+   54.371,
+   7.653,
+   -1.05
+  ]
+ },
+ {
+  "id": "marshgate.Channel.weed-2",
+  "want": "drowned reed or pondweed, low",
+  "why": "on the channel's bed",
+  "space": "Channel",
+  "pos": [
+   206041.8,
+   149245.2,
+   -73.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.9928
+  ],
+  "metres": [
+   46.997,
+   2.154,
+   -1.05
+  ]
+ },
+ {
+  "id": "marshgate.Channel.weed-3",
+  "want": "drowned reed or pondweed, low",
+  "why": "on the channel's bed",
+  "space": "Channel",
+  "pos": [
+   205689.5,
+   148622.7,
+   -73.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   5.97599
+  ],
+  "metres": [
+   41.964,
+   -6.739,
+   -1.05
+  ]
+ },
+ {
+  "id": "marshgate.Channel.weed-4",
+  "want": "drowned reed or pondweed, low",
+  "why": "on the channel's bed",
+  "space": "Channel",
+  "pos": [
+   204057.8,
+   146981.6,
+   -73.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   4.67599
+  ],
+  "metres": [
+   18.654,
+   -30.183,
+   -1.05
+  ]
+ },
+ {
+  "id": "marshgate.Channel.weed-5",
+  "want": "drowned reed or pondweed, low",
+  "why": "on the channel's bed",
+  "space": "Channel",
+  "pos": [
+   203741.2,
+   146420.9,
+   -73.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   3.37599
+  ],
+  "metres": [
+   14.132,
+   -38.193,
+   -1.05
+  ]
+ },
+ {
+  "id": "marshgate.Channel.weed-6",
+  "want": "drowned reed or pondweed, low",
+  "why": "on the channel's bed",
+  "space": "Channel",
+  "pos": [
+   202999.0,
+   145768.6,
+   -73.5
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   2.07599
+  ],
+  "metres": [
+   3.529,
+   -47.511,
+   -1.05
+  ]
+ }
+]

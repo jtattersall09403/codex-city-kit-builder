@@ -1,0 +1,128 @@
+{
+ "shell": "PanYard",
+ "title": "Before the pan-house",
+ "outdoors": true,
+ "about": "casks and sacks that wait for the cart, and a crib of mangrove under the eave",
+ "world": [
+  201733.8,
+  148121.7,
+  149.4
+ ],
+ "turn": 0,
+ "operator": "the overseer",
+ "arrival": [
+  -2.209,
+  -1.942,
+  -0.04,
+  0.4047
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -2.209,
+    -1.942,
+    -0.04,
+    0.4047
+   ],
+   "arrival": [
+    -2.209,
+    -1.942,
+    -0.04,
+    0.4047
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "crib",
+   "position": [
+    -1.818,
+    3.429,
+    0.247,
+    0.1047
+   ],
+   "extent": [
+    1.38,
+    0.6,
+    1.24
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "load",
+   "position": [
+    -0.748,
+    0.424,
+    0.012,
+    0.1047
+   ],
+   "extent": [
+    1.5,
+    0.8,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bags",
+   "position": [
+    1.618,
+    0.874,
+    0.019,
+    0.1047
+   ],
+   "extent": [
+    1.6,
+    0.8,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.412,
+    -2.104,
+    0.0
+   ],
+   "hi": [
+    3.172,
+    4.391,
+    3.0
+   ],
+   "floor": 35.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [
+  {
+   "id": "barrow",
+   "want": "a wheelbarrow, empty, tipped on its nose",
+   "at": [
+    2.533,
+    -1.141,
+    -0.027
+   ],
+   "turn": 2.3047,
+   "why": "put by"
+  }
+ ],
+ "built": {
+  "by": "Dunmer"
+ }
+}

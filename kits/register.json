@@ -1221,6 +1221,94 @@
    "cost": "71,114 triangles, 75 draws outside; flower 4,329, floating house 5,110, cavern 11,592"
   },
   {
+   "id": "coldbrine",
+   "name": "Coldbrine Mine",
+   "kind": "city",
+   "state": "exported",
+   "look": "Seven shallow pans of still water step down a slope, green, red, rose and white with salt, over a mine of grey rock salt",
+   "family": [],
+   "branch": "build/coldbrine-marshgate",
+   "folders": [
+    "cities/coldbrine"
+   ],
+   "places": [
+    "mine-28-m65"
+   ],
+   "models": [
+    "coldbrine:"
+   ],
+   "own": [
+    "the crusted pans in seven tints",
+    "the crab's track",
+    "the rock-salt mine",
+    "the furniture of a salt works: draining rack, packing bench, bin, vat, tubs, fuel crib, props"
+   ],
+   "by": "Coldbrine and Marshgate cloud session",
+   "repo": "kits",
+   "updated": "2026-12-25",
+   "held": [
+    "every loose thing a player can take"
+   ],
+   "cost": "230,973 triangles, 46 draws once joined and 11 sheets of its own outside; its mine 175,761, a room in parts",
+   "borrows": [
+    {
+     "file": "cities/marshgate/hedge_sheet.py",
+     "why": "two places that touch, one build: one painter writes the sheets of both"
+    }
+   ]
+  },
+  {
+   "id": "marshgate",
+   "name": "Marshgate Watch",
+   "kind": "city",
+   "state": "exported",
+   "look": "A tower-high hedge of mangroves on locked roots across a road, with one square gap, a reed house over it and a dark channel inside",
+   "family": [],
+   "branch": "build/coldbrine-marshgate",
+   "folders": [
+    "cities/marshgate"
+   ],
+   "places": [
+    "outpost-29-m66"
+   ],
+   "models": [
+    "marshgate:"
+   ],
+   "own": [
+    "the hedge's sections and its roots",
+    "the bark-grown shackle"
+   ],
+   "by": "Coldbrine and Marshgate cloud session",
+   "repo": "kits",
+   "updated": "2026-12-25",
+   "borrows": [
+    {
+     "file": "cities/coldbrine/stock.py",
+     "why": "two places that touch, one build: they share their old timber, iron and rope"
+    },
+    {
+     "file": "cities/coldbrine/land.py",
+     "why": "one ground and one frame for both places"
+    },
+    {
+     "file": "cities/coldbrine/models.py",
+     "why": "one build"
+    },
+    {
+     "file": "cities/coldbrine/spots.py",
+     "why": "one build"
+    },
+    {
+     "file": "cities/coldbrine/salt.py",
+     "why": "two places that touch, one build: the stones packed round its post feet are cut by Coldbrine's code"
+    }
+   ],
+   "held": [
+    "every loose thing a player can take"
+   ],
+   "cost": "246,182 triangles, 21 draws once joined and 3 sheets of its own"
+  },
+  {
    "id": "teel-fen",
    "name": "Teel-Fen",
    "kind": "city",

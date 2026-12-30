@@ -1,0 +1,112 @@
+{
+ "shell": "ShedFront",
+ "title": "Before the bunk shed",
+ "outdoors": true,
+ "about": "a door that is barred on this side",
+ "world": [
+  200534.5,
+  147256.9,
+  134.0
+ ],
+ "turn": 0,
+ "operator": "the overseer",
+ "arrival": [
+  1.074,
+  -1.028,
+  -0.058,
+  0.4698
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    1.074,
+    -1.028,
+    -0.058,
+    0.4698
+   ],
+   "arrival": [
+    1.074,
+    -1.028,
+    -0.058,
+    0.4698
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "jar",
+   "position": [
+    -1.627,
+    0.337,
+    0.005,
+    -3.0718
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "seat",
+   "position": [
+    -0.78,
+    0.397,
+    0.025,
+    -3.0718
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.677,
+    -1.578,
+    0.0
+   ],
+   "hi": [
+    1.494,
+    1.295,
+    3.0
+   ],
+   "floor": 10.4,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "people": [],
+ "held": [
+  {
+   "id": "shackles",
+   "want": "three shackles on one chain, hung on the shed's post",
+   "at": [
+    -0.62,
+    0.979,
+    1.45
+   ],
+   "turn": -3.0718,
+   "why": "for the seventh. There were seven"
+  }
+ ],
+ "built": {
+  "by": "Dunmer"
+ }
+}
