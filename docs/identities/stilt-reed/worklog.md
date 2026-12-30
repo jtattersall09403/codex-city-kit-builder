@@ -10,4 +10,12 @@ Decisions, each with its reason.
 - **Topal's shore has overturned skiffs, racks and log piles**, because it read as empty with ship walls alone.
 - **Two flames nearer than 8.5 m share one light** (`place.py`). The cost limit is 8.4 m. The larger fire keeps its light and the other is only drawn.
 - **Every second lamp stone and peat bank gives light**, for the same limit.
-- **No study was made here.** This session has no Fal tools; the lead has given the lane to one that has.
+- **The second session made the studies**, 18 pictures for $0.97, each from our own render of the view with `google/nano-banana-3/edit`. They are in [studies](studies/README.md). ClayCellar was made twice: the first copied a fault of our lighting.
+- **Everything built before its study was held to it in six rounds**, judged by a fresh reader each time: 0, then 2, then 3 pairs of 17 equal, and the last count in `studies.json`. What moved the verdicts most: reed blinds before every inside window, straw ends under the roofs, smooth light on bone and hide (`beasts.skin`), and things hung in groups.
+- **A dressing layer of its own** (`hang.py`, `dress.py`, `extra.py`), so that the measured furnishing is not disturbed.
+- **Loose things are items.** Modelled coats, boots, blades, bowls and pots were taken out, and goods rows laid in their place. Hung fish, herbs, bulbs and gourds are models of their own that a player harvests.
+- **The spear rails hold gaffs and eel rakes.** They are tools and may be part of the room; weapons are laid as held items.
+- **The vault's stair was closed by the brick of the lower vault.** A well is cut through it now, lined with brick.
+- **The skull was remade**: roots, pits, five openings, seams and laced hides.
+- **`harbour/vault-under` keeps its four lines in the door walk.** It is a door on the harbour floor, and the explorer's walker cannot dive.
+- **`tools/furnished.py` now reads every takeable id.** `faults()` still asked the old short list and refused the kit's own items and held weapons.

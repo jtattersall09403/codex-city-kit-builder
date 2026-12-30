@@ -21,8 +21,14 @@ Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses 
 | `old.py` | the drowned villa, columns, the quay's vaulted bay, quay, water stair, lamp stone, bench, vault |
 | `ship.py` | hull house, hull roof, hull wall, mast, slip, capstan |
 | `burnt.py` | leaning props, gallery, plank panels, shaft casing, fire basket, headframe, peat on fire |
+| `hang.py` | what dresses a room and is fixed there: hung coils, net bags, gaffs, a tool lath, shelves, curtains, hangings, blankets, a stove with its pipe, a niche and a bust, a mosaic floor, painted hide faces, dipped hands, strung charms, a hoist, scorched clay; and the hung fish, herbs, bulbs and gourds that a player harvests |
+| `items.json` | the kit's own five items: four hung bunches and the sheet of raw rubber |
 | `room.py`, `assemble.py` | one furnished room; one outdoor scene with its doors, fires and lights |
 | `sets.py`, `furnish.json` | the furnishing sets of the eight peoples |
+
+A line or a rack with food or herbs on it keeps them apart in `mesh.hung`. `Site.put` hangs each one as a model of its own with its `item`; a place that lays the mesh another way has to do the same.
+
+Walls of `house.House(wall=...)` also come as `matband` (a mat with dyed bands) and `charred` (cracked black timber with scorched reed between). An inside window has its reed blind before it, not quite down.
 
 `sets.lay(room, 'cook', RIVER, seed=4, hearth='hearth')` lays one group; `rooms` in `furnish.json` says which groups each kind of room takes. Run `kits/core/furnish/check.py` on the room afterwards.
 
