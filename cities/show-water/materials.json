@@ -1,0 +1,131 @@
+{
+ "XanWall": {
+  "by": "masonry.stone"
+ },
+ "XanRed": {
+  "by": "masonry.stone"
+ },
+ "XanInner": {
+  "by": "masonry.stone"
+ },
+ "XanFlag": {
+  "by": "masonry.stone"
+ },
+ "XanSlab": {
+  "by": "stone.slab"
+ },
+ "XanRock": {
+  "by": "stone.rock"
+ },
+ "XanTrim": {
+  "by": "trim.trim"
+ },
+ "XanPaint": {
+  "by": "trim.trim"
+ },
+ "XanRelief": {
+  "by": "trim.relief"
+ },
+ "XanMetal": {
+  "by": "metal.pair"
+ },
+ "XanWood": {
+  "by": "wood.timber"
+ },
+ "XanFibre": {
+  "by": "fibre.sheet"
+ },
+ "XanCloth": {
+  "by": "cloth.cloth"
+ },
+ "XanLeaf": {
+  "by": "leaf.leaf"
+ },
+ "XanMoss": {
+  "by": "moss.moss"
+ },
+ "XanGoods": {
+  "by": "goods.goods"
+ },
+ "XanGlow": {
+  "by": "glass.window"
+ },
+ "XanCarve": {
+  "new": "the carve of the stone kit, as its own lane paints it (stone.hide)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. stone.hide is in the library on the branch kits/id-xanmeer and not yet on main",
+  "since": "2026-12-30",
+  "then": "stone.hide"
+ },
+ "RooWood": {
+  "by": "wood.timber"
+ },
+ "RooFibre": {
+  "by": "fibre.sheet"
+ },
+ "RooLeaf": {
+  "by": "leaf.leaf"
+ },
+ "RooMoss": {
+  "by": "moss.moss"
+ },
+ "RooCloth": {
+  "by": "cloth.cloth"
+ },
+ "RooGoods": {
+  "by": "goods.goods"
+ },
+ "RooStrand": {
+  "new": "the strand of the root kit, as its own lane paints it (root.strand)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.strand is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.strand"
+ },
+ "RooMud": {
+  "new": "the mud of the root kit, as its own lane paints it (root.mud)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.mud is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.mud"
+ },
+ "RooHeart": {
+  "new": "the heart of the root kit, as its own lane paints it (root.heart)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.heart is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.heart"
+ },
+ "RooHide": {
+  "new": "the hide of the root kit, as its own lane paints it (root.hide)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.hide is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.hide"
+ },
+ "RooSap": {
+  "new": "the sap of the root kit, as its own lane paints it (root.sap)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.sap is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.sap"
+ },
+ "SpoFlesh": {
+  "new": "the flesh of the root kit, as its own lane paints it (root.flesh)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.flesh is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.flesh"
+ },
+ "SpoCap": {
+  "new": "the cap of the root kit, as its own lane paints it (root.cap)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.cap is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.cap"
+ },
+ "SpoGlow": {
+  "new": "the glow of the root kit, as its own lane paints it (root.glow)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.glow is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.glow"
+ },
+ "RooWick": {
+  "new": "the wick of the root kit, as its own lane paints it (root.wicker)",
+  "tried": "nothing else by this lane: the sheet is the borrowed kit's own, taken unchanged. root.wicker is in the library on the branch kits/id-root-canopy and not yet on main",
+  "since": "2026-12-30",
+  "then": "root.wicker"
+ }
+}

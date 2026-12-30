@@ -47,7 +47,7 @@ def sheet(s):
     if s.get('corner_alpha_top_mid_foot'): q['strong'] = s['corner_alpha_top_mid_foot']
     for k in 'vu':
         o, m = t.get(f'{k} offset'), mv.get(k)
-        if o and o.get('per_second') is not None: q[k] = dict(loop=o['stop'], tiles=round(o['per_second']*o['stop'], 3), **(dict(tile=m['units_a_tile'], speed=m['units_per_second'], way=m['way']) if m else {}))
+        if o and o.get('per_second') is not None: run = round(o['stop']-o.get('start', 0), 3); q[k] = dict(loop=run, tiles=round(o['per_second']*run, 3), **(dict(tile=m['units_a_tile'], speed=m['units_per_second'], way=m['way']) if m else {}))
     if 'u scale' in t: q['stretch'] = t['u scale'].get('keys')
     if 'colour' in t: q['pulse'] = t['colour']['stop']
     return q
