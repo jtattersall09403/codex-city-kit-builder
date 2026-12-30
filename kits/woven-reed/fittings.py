@@ -609,7 +609,7 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     for s in (1, -1):
         if row:
             pass
-        cover.skin(m, lambda u, t: F(u, t)+V(0, .006*s, 0), P.skin, "hide", (0, s, 0), wide=.14, high=.7, col=V(.62, .46, .32)*(1 if s < 0 else .8)*g.uniform(.9, 1.05), seed=seed)
+        cover.skin(m, lambda u, t: F(u, t)+V(0, .006*s, 0), P.skin, "hide", (0, s, 0), wide=.14, high=.7, col=V(.30, .19, .11)*(1 if s < 0 else .8)*g.uniform(.9, 1.05), seed=seed)
     for i in range(n+1):
         p = F(i/n, .985)
         craft.rope(m, [p, V(p[0], 0, h+.075), V(p[0]+.01, -p[1], h-.02)], .008, P.fibre, sides=3, tail=False)

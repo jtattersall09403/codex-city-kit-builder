@@ -32,6 +32,7 @@ class Hide:
     paint: tuple = (44, 30, 24)         # what the figures are drawn with
     lamp: tuple = (255, 168, 78)        # the light that comes through
     seed: int = 1
+    sewn: float = 0.                    # `panels` only: how many hides are sewn into the height of one panel, 0 for one hide a panel
 
 
 def rows():
@@ -206,10 +207,20 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
     M = M[(yy+(4*wob)).astype(int).clip(0, n-1), (xx+4*np.roll(wob, 300, 1)).astype(int).clip(0, n-1)]
     dry = ease(noise(look.seed+907, 20, 260, .7, shape=(n, n)), .9, 2.4)*.45
     M = M*(1-dry)
+    seam = rim = np.zeros((n, n), 'f4'); each = np.ones((n, n), 'f4')
+    if look.sewn:                                           # pieces of many hides: thick at their edges, a dark seam with its stitches between them
+        from scipy.spatial import cKDTree
+        g = np.random.default_rng(look.seed+31); wx, wy = 26*noise(look.seed+911, 3, 30, 1.3, shape=(n, n)), 26*noise(look.seed+912, 3, 30, 1.3, shape=(n, n))
+        k = max(1, round(look.sewn)); Q = np.array([((i+.5*(j % 2)+g.uniform(.15, .85))*w/1.5, (j+g.uniform(.2, .8))*t/k) for i in range(-1, 6) for j in range(-1, 2*k+1)])
+        d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(n, n).astype('f4'); i0 = i[:, 0].reshape(n, n)
+        seam, rim, each = np.exp(-(far/3.2)**2), np.exp(-far/26.), g.uniform(.62, 1.08, len(Q)).astype('f4')[i0]
+        along = np.sin((xx+yy)*.17+3*wob)*np.sin((xx-yy)*.17-3*wob); seam = np.maximum(seam, ((far < 11) & (along > .52)).astype('f4')*.85)
+        c = mix(c, lin(look.dark), (.55*rim+.30*(1.1-each)).clip(0, .8)); h = h+.0022*rim-.003*seam
     c = mix(c, lin(look.paint), M*.93)
-    through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(n, n))).clip(.10, 1.2)*(1-.93*M)
+    c = mix(c, lin(look.paint), .8*seam)
+    through = (1.05-.62*thick-.34*v+.10*noise(look.seed+909, 3, 30, 1.2, shape=(n, n))).clip(.10, 1.2)*(1-.93*M)*(1-.90*seam)*(1-.60*rim)*each
     y = (np.arange(n) % t)/t
-    glow = lin(look.lamp)*(through*(.55+.45*np.sin(math.pi*(.12+.80*y))[:, None]))[..., None]
+    glow = lin(look.lamp)*(through*((.55, .30)[look.sewn > 0]+(.45, .78)[look.sewn > 0]*np.sin(math.pi*(.12+.80*y))**(1., 1.4)[look.sewn > 0])[:, None])[..., None]
     glow = glow*np.stack([np.ones_like(through), .72+.28*through.clip(0, 1), .45+.55*through.clip(0, 1)], -1)
     q = develop(c.clip(0, 1), h+.0008*M, np.full((n, n), .2, 'f4'), 2., 'plaster', .8)
     return *q, 2., None, glow.clip(0, 1).astype('f4')

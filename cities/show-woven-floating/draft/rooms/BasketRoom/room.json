@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.27,
-   0.24,
-   0.19
+   0.13,
+   0.115,
+   0.095
   ],
   "down": [
-   0.2,
-   0.18,
-   0.15
+   0.1,
+   0.09,
+   0.075
   ],
   "sides": [
-   0.24,
-   0.21,
-   0.17
+   0.12,
+   0.105,
+   0.085
   ]
  },
  "built": {
@@ -70,13 +70,13 @@
  ],
  "bounds": {
   "lo": [
-   -3.612,
-   -3.534,
+   -3.592,
+   -3.549,
    -2.6
   ],
   "hi": [
-   3.612,
-   3.534,
+   3.592,
+   3.549,
    5.16
   ]
  },
@@ -270,10 +270,10 @@
    "role": "store",
    "id": "store5-spot",
    "position": [
-    -1.422,
-    2.323,
+    1.063,
+    2.508,
     0.0,
-    3.691
+    2.741
    ],
    "extent": [
     0.324,
@@ -286,10 +286,10 @@
    "role": "store",
    "id": "store6-spot",
    "position": [
-    1.362,
-    2.269,
+    1.474,
+    2.198,
     0.0,
-    2.601
+    2.551
    ],
    "extent": [
     0.493,
@@ -339,6 +339,17 @@
  "plants": [],
  "fires": [
   {
+   "id": "smoker",
+   "kind": "smoke",
+   "at": [
+    -1.402,
+    2.009,
+    0.3
+   ],
+   "fixture": "built in",
+   "what": "thin and grey"
+  },
+  {
    "kind": "lantern",
    "at": [
     -0.4,
@@ -362,6 +373,24 @@
   }
  ],
  "lights": [
+  {
+   "kind": "glow",
+   "id": "well-glow",
+   "at": [
+    0.75,
+    0.35,
+    -0.55
+   ],
+   "radius": 2.6,
+   "strength": 1.0,
+   "colour": [
+    0.3,
+    0.95,
+    0.62
+   ],
+   "shadow": false,
+   "fixture": "the day that comes up through the ford"
+  },
   {
    "kind": "daylight",
    "id": "window-a",
@@ -408,6 +437,11 @@
     -1.05
    ],
    "radius": 0.62,
+   "colour": [
+    0.2,
+    0.8,
+    0.55
+   ],
    "what": "river water, a crocodile's length down"
   }
  ],
@@ -444,10 +478,10 @@
   }
  ],
  "cost": {
-  "triangles": 24456,
-  "draws": 3,
+  "triangles": 36136,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 52
+  "solids": 53
  }
 }

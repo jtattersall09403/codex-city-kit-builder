@@ -1,0 +1,271 @@
+"""Skins with depth: reed in bundles, split cane woven over and under, hides sewn edge to edge, tarred planks. Each covers any surface S(u, t), u along it and t up it
+from the foot, and looks along out(u, t). They darken towards a damp foot and a smoked roof by themselves.
+
+    bundled(m, S, out, P, age=.2)        the wall of a reed house: bundles as thick as an arm, side by side
+    wicker(m, S, out, P, age=.2)         courses of split cane bent before one stake and behind the next
+    pelts(m, S, out, P, seed=1)          hides of many beasts, lapped, puckered and stitched
+    planks(m, S, out, P)                 a hull's strakes, tarred
+    band(m, S, out, P, t0, t1)           a painted border: two lines, teeth, and small beasts between them
+"""
+import math
+
+import numpy as np
+
+from lite import craft
+
+unit, TAU = craft.unit, math.tau
+Z = np.array([0, 0, 1.])
+
+
+def V(*q): return np.array(q, float)
+
+
+def _measure(S, t=.12, n=49):
+    """Metres along u at the height t, and metres up at three places: the two scales of a surface."""
+    U = np.linspace(0, 1, n)
+    a = np.r_[0, np.cumsum([np.linalg.norm(np.asarray(S(p, t), float)-np.asarray(S(q, t), float)) for p, q in zip(U, U[1:])])]
+    T = np.linspace(0, 1, n)
+    b = np.r_[0, np.cumsum(np.mean([[np.linalg.norm(np.asarray(S(u, p), float)-np.asarray(S(u, q), float)) for p, q in zip(T, T[1:])] for u in (.17, .5, .83)], 0))]
+    return U, a, T, b
+
+
+def wet(z, x=0., y=0., high=.62, k=.62):
+    """How much light a wall gives back z over its floor: dark with damp at the foot, its edge uneven."""
+    h = high*(1+.38*math.sin(x*2.3+y*1.7)+.22*math.sin(x*5.1-y*4.3))
+    return 1-k*max(0., 1-max(z, 0)/max(h, .05))**1.2
+
+
+def smoked(z, top, k=.5):
+    return 1-k*min(1., max(0., z/top-.45)/.55)**1.3
+
+
+def bundled(m, S, out, P, age=.2, seed=0, wide=.125, proud=.034, top=None, damp=True, soot=.5, foot=0., mirror=False, flood=0.):
+    """flood: how high the river comes each year; below it the reed is grey with dried mud, and a brown line is left along it.
+    mirror: the surface runs from foot to foot over a roof, so both its ends are damp."""
+    F, g = P.fibre, np.random.default_rng(seed+5)
+    U, a, T, b = _measure(S)
+    n = max(3, round(a[-1]/wide))
+    B = b[-1]
+    up = np.r_[0, .14, .36, .70]
+    up = np.r_[up[up < B*.45], np.linspace(.70, B, max(2, round((B-.7)/.85)+1))[1:]] if B > 1.5 else np.linspace(0, B, 4)
+    if mirror:
+        h = np.r_[0, .14, .36, .70]
+        up = np.r_[h, np.linspace(.7, B-.7, max(3, round((B-1.4)/.7)+1))[1:-1], B-h[::-1]]
+    if flood:
+        t = float(np.interp(flood, [float(np.asarray(S(.5, q), float)[2]) for q in T], T))
+        y = float(np.interp(t, T, b))
+        up = np.array(sorted([*[q for q in up if abs(q-y) > .12], y-.07, y-.01, y+.05]))
+    ts, us = np.interp(up, b, T), np.interp(np.linspace(0, a[-1], n+1), a, U)
+    H = top or max(float(np.asarray(S(.5, t), float)[2]) for t in (.5, 1.))
+    va, vb = F.v("reed", .03), F.v("reed", .97)
+    half = min(1., wide/F.tall("reed"))
+    X = np.array([0., .26, .74, 1.])
+    D, C = np.array([0., .92, .92, 0.]), np.array([.30, .98, .90, .30])
+    for i in range(n):
+        q = us[i]+(us[i+1]-us[i])*X
+        k = proud*g.uniform(.75, 1.25)
+        r = g.random()
+        tone = P.age(max(0, age-.3) if r < .10 else min(1, age+.28) if r > .84 else age)*g.uniform(.62, .98)*V(.94, .86, .78)
+        W = [[np.asarray(S(u, t), float)+np.asarray(out(us[i]*.5+us[i+1]*.5, t), float)*(k*d*(1-.16*(j % 2))) for u, d in zip(q, D)] for j, t in enumerate(ts)]
+        c = [[tone*e*((wet(p[2]-foot, p[0], p[1]) if damp else 1.)*smoked(p[2]-foot, H, soot)) for p, e in zip(row, C)] for row in W]
+        if flood:
+            c = [[q if p[2] > flood+.03 else np.asarray(q)*V(.40, .27, .18) if p[2] > flood-.04 else (V(.58, .50, .40)*(.6+.5*g.random())+.25*np.asarray(q))*e*wet(p[2]-foot, p[0], p[1], .5, .5) for q, p, e in zip(r_, row, C)] for r_, row in zip(c, W)]
+        v0 = g.uniform(0, 1-half) if half < 1 else 0.
+        UV = [[(r+s/F.metres, va+(vb-va)*(v0+half*x)) for x in X] for s in up]
+        W = np.array(W)
+        o = np.asarray(out((us[i]+us[i+1])/2, ts[1]), float)
+        m.grid(F.mat, W, np.array(UV), np.array(c), True, flip=bool(np.cross(W[1, 2]-W[1, 1], W[2, 1]-W[1, 1]) @ o < 0))
+    return m
+
+
+def wicker(m, S, out, P, age=.2, seed=0, course=.21, stake=.36, deep=.050, two=.30, patches=(), foot=0.):
+    """two: how much darker every fourth course is. patches: (u, t, how wide, how high) in metres, mended with this year's cane."""
+    F, g = P.fibre, np.random.default_rng(seed+9)
+    U, a, T, b = _measure(S, .35)
+    n, k = max(8, 2*round(a[-1]/stake)), max(3, round(b[-1]/course))
+    us = np.interp(np.linspace(0, a[-1], n+1), a, U)
+    H = max(float(np.asarray(S(.5, t), float)[2]) for t in (.5, .95))
+    f0 = lambda j: P.age(age)*(1-two*(j % 4 == 1))*g.uniform(.74, 1.06)
+    A = np.arange(n+1)
+    for j in range(k):
+        t = np.interp(b[-1]*(j+np.array([-.04, .5, 1.04]))/k, b, T)
+        sway = np.cos(math.pi*(A+j))*deep*.62                       # before one stake, behind the next
+        O = np.array([np.asarray(out(u, t[1]), float) for u in us])
+        W = np.array([[np.asarray(S(u, q), float) for u in us] for q in t])
+        for r, e in enumerate((-.55, .75, -.55)):
+            W[r] += O*(sway*(1. if r == 1 else .55)+deep*e)[:, None]
+        tone, new = f0(j), P.age(0.)*1.12
+        c = np.array([[(new if any(abs((us[i]-pu)*a[-1]) < pw/2 and abs((t[1]-pt)*b[-1]) < ph/2 for pu, pt, pw, ph in patches) else tone)*(1.10 if r == 1 else .40)*(.78+.26*(sway[i] > 0))*wet(W[r, i, 2]-foot, us[i]*40, j, .8, .45)*smoked(W[r, i, 2]-foot, H, .45)
+                       for i in range(n+1)] for r in range(3)])
+        va, vb, u0 = F.v("reed", .05), F.v("reed", .62), g.random()
+        x = np.linspace(0, a[-1], n+1)/F.metres
+        UV = np.array([[(u0+q, v) for q in x] for v in (va, (va+vb)/2, vb)])
+        o = O[0]
+        m.grid(F.mat, W, UV, c, True, flip=bool(np.cross(W[1, 1]-W[1, 0], W[2, 0]-W[1, 0]) @ o < 0))
+    return m
+
+
+# ------------------------------------------------------------------------------------------------ hides
+def _wander(q, s):
+    """A cut edge wavers, and two hides that meet waver alike: by the place, never by the piece."""
+    x, y = q
+    return V(x+.050*math.sin(y*7.1+s)+.032*math.sin(y*17.3+2*s+x*3), y+.050*math.sin(x*6.3+s*1.7)+.032*math.sin(x*15.1+s+y*4))
+
+
+def _hides(L, H, size, seed, shape=None):
+    """A rectangle of L by H metres cut into hides."""
+    from scipy.spatial import Voronoi
+    from shapely import Polygon, box
+    g = np.random.default_rng(seed)
+    n, k = max(1, round(L/size[0])), max(1, round(H/size[1]))
+    Q = np.array([((i+.5*(j % 2)+g.uniform(.12, .88))*L/n, (j+g.uniform(.15, .85))*H/k) for j in range(-1, k+1) for i in range(-1, n+1)])
+    W = Voronoi(np.concatenate([Q, [(-9*L, -9*H), (10*L, -9*H), (-9*L, 10*H), (10*L, 10*H)]]))
+    whole = shape if shape is not None else box(0, 0, L, H)
+    out = []
+    for i in range(len(Q)):
+        r = W.regions[W.point_region[i]]
+        if -1 in r or not r:
+            continue
+        p = W.vertices[r]
+        e = [a+(b-a)*f for a, b in zip(p, np.roll(p, -1, 0)) for f in np.linspace(0, 1, max(2, round(np.linalg.norm(b-a)/.22)+1))[:-1] if np.linalg.norm(b-a) < 60]
+        if len(e) < 3:
+            continue
+        q = Polygon([_wander(v, seed) for v in e]).buffer(0) & whole
+        if q.geom_type == "Polygon" and q.area > .02:
+            out.append(q)
+    return out
+
+
+def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pucker=.016, mat=None, col=None, thread=.62, lap=.018):
+    """Pieces of hide, each a shapely polygon in metres, sewn along their edges. at(x, y): the point; way(x, y): the way it looks. col(x, y, p): a further shade."""
+    from shapely import box, constrained_delaunay_triangles, get_parts, points as pts, distance, contains
+    g = np.random.default_rng(seed+61)
+    st = P.skin
+    for i, (q, tone) in enumerate(zip(polys, tones)):
+        rim, f0, f1, off = q.exterior, g.random(), g.uniform(0, 1), g.uniform(.004, lap)
+        ph = g.uniform(0, TAU)
+        x0, y0, x1, y1 = q.bounds
+        nx, ny = max(1, round((x1-x0)/cell)), max(1, round((y1-y0)/cell))
+        Q = []
+        for a, b in zip(np.linspace(x0, x1, nx+1), np.linspace(x0, x1, nx+1)[1:]):
+            for c, d in zip(np.linspace(y0, y1, ny+1), np.linspace(y0, y1, ny+1)[1:]):
+                for r in get_parts(q & box(a, c, b, d)):
+                    if r.geom_type == "Polygon" and r.area > 1e-4:
+                        Q += [np.array(t.exterior.coords)[:3] for t in constrained_delaunay_triangles(r).geoms]
+        if not Q:
+            continue
+        Q = np.array(Q)
+        flat = Q.reshape(-1, 2)
+        d = distance(pts(flat), rim)
+        A = np.arctan2(flat[:, 1]-q.centroid.y, flat[:, 0]-q.centroid.x)
+        N = np.array([unit(np.asarray(way(x, y), float)) for x, y in flat])
+        X = np.array([np.asarray(at(x, y), float) for x, y in flat])+N*(off+pucker*np.exp(-d/.10)*np.sin(A*13+ph)+.012*np.sin(flat[:, 0]*4+ph)*np.sin(flat[:, 1]*5))[:, None]
+        k = edge+(1-edge)*(1-np.exp(-d/.075))
+        k = k*(1+.13*np.sin(flat[:, 0]*3.1+ph)*np.sin(flat[:, 1]*2.7+2*ph)+.07*np.sin(flat[:, 0]*9+flat[:, 1]*7))
+        C = np.asarray(tone, float)[None]*k[:, None]
+        if col is not None:
+            C = C*np.array([np.ones(3)*col(x, y, p) for (x, y), p in zip(flat, X)])
+        UV = np.column_stack((f0+flat[:, 0]/st.metres, st.v("hide", .06+.88*np.abs(((flat[:, 1]*.9+f1) % 2)-1))))
+        for t in range(0, len(flat), 3):
+            s = slice(t, t+3)
+            if np.cross(X[t+1]-X[t], X[t+2]-X[t]) @ N[t] < 0:
+                X[s], C[s], UV[s], N[s] = X[s][::-1].copy(), C[s][::-1].copy(), UV[s][::-1].copy(), N[s][::-1].copy()
+        m.tris(mat or st.mat, X, UV, C, N)
+    if not stitch:
+        return m
+    done = set()
+    for i, q in enumerate(polys):
+        L = q.exterior.length
+        for s in np.arange(g.uniform(0, stitch), L, stitch):
+            p, r = np.array(q.exterior.interpolate(s).coords[0]), np.array(q.exterior.interpolate(min(L, s+.02)).coords[0])
+            key = (round(p[0]/stitch*1.1), round(p[1]/stitch*1.1))
+            if key in done or np.linalg.norm(r-p) < 1e-4:
+                continue
+            done.add(key)
+            f = (r-p)/np.linalg.norm(r-p)
+            c = V(-f[1], f[0])*g.uniform(.036, .055)+f*g.uniform(-.012, .012)
+            a, b, w = p-c, p+c, f*.0075
+            n = unit(np.asarray(way(*p), float))
+            E = [np.asarray(at(*v), float)+n*(lap+.012) for v in (a-w, a+w, b+w, b-w)]
+            M = np.asarray(at(*p), float)+n*(lap+.030)
+            fv = P.fibre.v("rope", .3), P.fibre.v("rope", .7)
+            for tri in ((E[0], E[1], M), (E[1], E[2], M), (E[2], E[3], M), (E[3], E[0], M)):
+                ok = np.cross(tri[1]-tri[0], tri[2]-tri[0]) @ n > 0
+                m.tris(P.fibre.mat, tri if ok else tri[::-1], [(0, fv[0]), (.03, fv[1]), (.015, fv[0])], P.age(.35)*thread, [n]*3)
+    return m
+
+
+HIDES = ((.50, .33, .20), (.36, .21, .12), (.24, .14, .08), (.58, .42, .28), (.33, .23, .16), (.42, .24, .12), (.19, .12, .08))
+
+
+def pelts(m, S, out, P, seed=0, age=.4, size=(1.15, .95), tones=HIDES, shape=None, foot=0., bays=0, stitch=.13, damp=True, sag=.07, cell=.34):
+    """bays: ribs behind it, between which it is drawn in. shape(L, H): the part of the rectangle that is covered, in metres."""
+    U, a, T, b = _measure(S, .3)
+    L, H = a[-1], b[-1]
+    u_, t_ = lambda x: float(np.interp(x, a, U)), lambda y: float(np.interp(y, b, T))
+    way = lambda x, y: np.asarray(out(u_(x), t_(y)), float)
+
+    def at(x, y):
+        u, t = u_(x), t_(y)
+        p = np.asarray(S(u, t), float)
+        return p-np.asarray(out(u, t), float)*sag*abs(math.sin(math.pi*u*bays))**.8*min(1, 4*t) if bays else p
+    g = np.random.default_rng(seed+3)
+    q = _hides(L, H, size, seed, shape(L, H) if shape else None)
+    c = [np.asarray(tones[int(g.integers(len(tones)))])*g.uniform(.80, 1.12)*(1-.30*age) for _ in q]
+    return sewn(m, P, at, way, q, c, seed, cell, stitch, col=(lambda x, y, p: V(1., .95, .88)**(wet(p[2]-foot, p[0], p[1], .7, .6) < .8)*wet(p[2]-foot, p[0], p[1], .7, .6)) if damp else None)
+
+
+def planks(m, S, out, P, seed=0, wide=.27, tone=.30, long=1.6, foot=0., slime=True):
+    """Strakes along u, each lapping the one below it a finger's breadth, tar in the seams, green where the bilge has stood."""
+    st, g = P.wood, np.random.default_rng(seed+21)
+    U, a, T, b = _measure(S, .3)
+    n, k = max(2, round(a[-1]/long)), max(3, round(b[-1]/wide))
+    us = np.interp(np.linspace(0, a[-1], n+1), a, U)
+    for j in range(k):
+        t = np.interp(b[-1]*np.array([j, j+.10, j+.90, j+1])/k, b, T)
+        row, f, c0 = f"board{int(g.integers(4))}", g.random(), tone*g.uniform(.72, 1.16)
+        va, vb = st.v(row, .06), st.v(row, .94)
+        d = g.uniform(.0, .018)
+        W = np.array([[np.asarray(S(u, q), float)+np.asarray(out(u, q), float)*(h+d) for u in us] for q, h in zip(t, (-.012, .012, .016, -.010))])
+        C = np.array([[V(1., .93, .84)*c0*e*(V(.66, .92, .58) if slime and p[2]-foot < .55+.2*math.sin(p[0]*3) else V(1, 1, 1))*wet(p[2]-foot, p[0], p[1], .7, .5) for p in r] for r, e in zip(W, (.18, 1., 1., .18))])
+        UV = np.array([[(f+x/st.metres, v) for x in np.linspace(0, a[-1], n+1)] for v in (va, va+.1*(vb-va), va+.9*(vb-va), vb)])
+        o = np.asarray(out(us[0], t[1]), float)
+        m.grid(st.mat, W, UV, C, True, flip=bool(np.cross(W[1, 1]-W[1, 0], W[2, 0]-W[1, 0]) @ o < 0))
+    return m
+
+
+# ------------------------------------------------------------------------------------------------ a painted border
+BEASTS = dict(fish=[[(-.42, 0), (-.15, .20), (.18, .17), (.36, 0), (.18, -.17), (-.15, -.20)], [(-.36, 0), (-.56, .20), (-.52, 0), (-.56, -.20)]],
+              boat=[[(-.50, .12), (-.30, -.14), (.30, -.14), (.50, .12), (.24, -.02), (-.24, -.02)], [(-.03, 0), (.03, 0), (.03, .42), (-.03, .42)], [(.05, .06), (.30, .10), (.05, .40)]],
+              heron=[[(-.26, -.02), (.04, .12), (.14, -.06), (-.10, -.16)], [(.02, .08), (.10, .10), (.20, .36), (.44, .32), (.18, .44), (.10, .38)], [(-.06, -.14), (-.02, -.14), (-.02, -.46), (-.06, -.46)], [(.04, -.12), (.08, -.12), (.10, -.46), (.06, -.46)]],
+              reader=[[(-.12, -.45), (.12, -.45), (.10, .12), (-.10, .12)], [(-.08, .14), (.08, .14), (.12, .30), (0, .40), (-.12, .30)], [(.08, .04), (.36, -.08), (.38, .02), (.10, .12)], [(.28, -.02), (.54, .02), (.52, .18), (.26, .14)], [(-.10, -.40), (-.44, -.42), (-.14, -.24)]])
+
+
+def band(m, S, out, P, t0, t1, seed=0, n=None, tones=None, off=.012, plain=False):
+    """A border right round a wall between the heights t0 and t1: a line below and above, teeth that point inwards, small beasts in the field. plain: no beasts."""
+    from shapely import Polygon
+    from paint import _face
+    g = np.random.default_rng(seed+41)
+    U, a, T, b = _measure(S, (t0+t1)/2)
+    L, H = a[-1], (t1-t0)*b[-1]
+    C = tones or (P.paints[:-1] if P.paints else ((.78, .40, .24), (.90, .80, .58), (.34, .24, .18)))
+    dark = P.paints[-1] if P.paints else (.10, .07, .05)
+    n = n or max(8, round(L/.42))
+    X = lambda x, y: (x/L, t0+(t1-t0)*y)
+    put = lambda q, c, d: _face(m, P, S, out, [X(*p) for p in q], np.asarray(c, float)*g.uniform(.72, 1.02), off+d, int(g.integers(9999)))
+    for i in range(n):
+        x0, x1 = L*i/n+.004, L*(i+1)/n-.004
+        put([(x0, .13), (x1, .13), (x1, .87), (x0, .87)], C[2 % len(C)] if len(C) > 3 else C[1], .0)
+        put([(x0, 0), (x1, 0), (x1, .12), (x0, .12)], C[0], .001)
+        put([(x0, .88), (x1, .88), (x1, 1), (x0, 1)], C[4 % len(C)] if len(C) > 4 else C[0], .001)
+        put([(x0, .13), (x1, .13), ((x0+x1)/2, .36)], C[(1+i) % 2*4 % len(C)], .004)
+        put([(x0, .87), ((x0+x1)/2, .66), (x1, .87)], C[(i % 2)*3 % len(C)], .004)
+        if not plain:
+            k = ("fish", "reader", "fish", "heron", "boat", "fish")[(i+seed) % 6]
+            s, c = H*.72, (x0+x1)/2+(x1-x0)/2
+            for q in BEASTS[k]:
+                q = [(c+x*s*(1 if i % 4 < 2 else -1), .5+y*.72) for x, y in q]
+                q = Polygon(q).buffer(0)
+                if q.geom_type == "Polygon":
+                    put(list(q.exterior.coords)[:-1], dark, .008)
+    return m

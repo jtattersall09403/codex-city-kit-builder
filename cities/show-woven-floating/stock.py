@@ -29,7 +29,7 @@ PAINT = {
     FIBRE: lambda: fibre.sheet(fibre.Fibre(straw=(252, 212, 128), cane=(214, 174, 106), rope=(142, 114, 74), dark=(58, 44, 28), dye=(150, 108, 58), age=.10, weave="twill", strand=.019, seed=4)),
     WOOD: lambda: _five(wood.timber(wood.Wood(base=(112, 86, 60), grey=.42, tool="adze", rings=95, checks=.8, joints=False, seed=4))),
     SKIN: lambda: _five(hide.hide(hide.Hide(seed=2))),
-    LIT: lambda: hide.panels(hide.Hide(base=(196, 150, 92), smoke=.35, seed=3)),
+    LIT: lambda: hide.panels(hide.Hide(base=(196, 142, 84), smoke=.5, seed=3, sewn=3., lamp=(228, 118, 40))),
     EARTH: lambda: _five(plaster.plaster(plaster.Plaster(base=(150, 112, 78), under=(118, 86, 58), beneath="mud", beneathcolour=(112, 84, 58), joint=(84, 62, 42), grain="clay_plaster", trowel=.2, relief=.003, flaked=.04, fallen=.0, cracks=.6, runs=0, damp=0, drift=.10, seed=4), 1024)),
     TURF: lambda: cliff.cover(4),
     METAL: lambda: _five(metal.pair(metal.BRONZE, metal.IRON)),

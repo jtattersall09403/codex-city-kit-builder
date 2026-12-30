@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.27,
-   0.24,
-   0.19
+   0.13,
+   0.115,
+   0.095
   ],
   "down": [
-   0.2,
-   0.18,
-   0.15
+   0.1,
+   0.09,
+   0.075
   ],
   "sides": [
-   0.24,
-   0.21,
-   0.17
+   0.12,
+   0.105,
+   0.085
   ]
  },
  "built": {
@@ -77,7 +77,7 @@
   "lo": [
    -4.5,
    -4.66,
-   -0.058
+   -0.073
   ],
   "hi": [
    4.5,
@@ -176,15 +176,15 @@
    "role": "top",
    "id": "paint-table",
    "position": [
-    -1.455,
-    3.018,
-    0.38,
-    0.449
+    -2.068,
+    2.333,
+    0.74,
+    0.569
    ],
    "extent": [
-    1.4,
-    0.66,
-    0.6
+    0.7,
+    0.5,
+    0.7
    ],
    "built": true,
    "top": 0.0
@@ -311,6 +311,17 @@
    "fixture": "built in"
   },
   {
+   "id": "hearth-smoke",
+   "kind": "smoke",
+   "at": [
+    0.0,
+    0.0,
+    0.7
+   ],
+   "fixture": "built in",
+   "what": "thin and grey"
+  },
+  {
    "kind": "lantern",
    "at": [
     0.0,
@@ -394,10 +405,10 @@
   }
  ],
  "cost": {
-  "triangles": 29022,
-  "draws": 5,
+  "triangles": 63020,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 71
+  "solids": 73
  }
 }

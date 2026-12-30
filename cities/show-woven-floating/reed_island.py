@@ -6,11 +6,12 @@ import numpy as np
 import afloat as A
 import fields as D
 import fittings as F
+import lived as L_
 import woven as W
-from place import Room, Scene, Yard, r3, spin
+from place import Room, Scene, Yard, islets, r3, spin
 from items import ITEMS
 from lite import cover
-from stock import THREE as P
+from stock import THREE as P, mesh
 
 TAU, DECK = math.tau, A.DECK
 HALL = dict(points=[(0, -6), (0, 6)], w=6.0, h=4.6)
@@ -128,10 +129,27 @@ def build():
         for i in range(k):
             q = np.array([cx, cy])+g.normal(size=2)*(rx, ry)*.55
             sc.plants.append(dict(id=f"near{j}-{i}", kind="reed", at=[*map(float, q), max(float(shore(*q)), -.9)], tall=round(float(g.uniform(1.9, 2.9)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
+    # the near water: reed up to the eye, lilies, and the marsh's own trees far out
+    sc.stand([(-15.5, -25.5, 1.5, 34), (-3.0, -26.5, 1.3, 26), (1.8, -23.0, .9, 12), (-22., -21., 2.4, 26), (-14., 27.5, 1.5, 26), (-2., 27.8, 1.2, 18), (33., 14., 1.6, 26), (32., 2.2, 1.2, 16), (13.5, -17.5, 1.6, 20), (-11.5, 13.5, 1.4, 18)], 5, clear=((-9, -24, 1.5), (-8, 26, 1.5), (36, 8, 1.8)))
+    sc.drift([(-11.2, -20.2, .3), (-5.0, -21.6, 1.7), (-13.5, 18.6, .9), (-3.2, 21.0, 2.4), (28.6, 5.4, .4), (30.4, 11.4, 2.), (10.6, -16.2, 1.2), (-16.6, 1.0, 1.4)], P, 3)
+    for i, (a, b, k) in enumerate((((7.4, 3.6, DECK+2.6), (3.0, 7.4, DECK+2.2), "cloth"), ((15.1, -5.2, DECK+2.1), (17.2, -3.9, DECK+2.3), "bell"))):
+        sc.put(f"Line{i}", L_.line(mesh.Mesh(), P, a, b, k, 4+i), (0, 0, 0), 0., "washing on a line" if i == 0 else "clay bells on a line")
+    sc.put("LinePost", post(P), (3.0, 7.4, DECK), 0., "a pole for a line")
+    sc.put("LinePost", None, (15.1, -5.2, DECK), 1.)
+    sc.frame(((-9, -24), (3, 0)), ((-8, 26), (4, 0)), ((36, 8), (8, 1)))
+    sc.far(islets(13, 46, 64, 4), 4, trees=3.6)
     sc.rooms = [moot_room(), home_room()]
     sc.outlines = dict(main=main, home=home+ho[:2], cook=cook+co[:2])
     sc.yards = [yard(sc)]
     return sc
+
+
+def post(P, h=2.35):
+    m = mesh.Mesh()
+    from lite import works
+    works.pole(m, (0, 0, -.3), (.02, 0, h), .05, P.wood, seed=3)
+    m.solid((0, 0, h/2), (.12, .12, h))
+    return m
 
 
 def yard(sc):
@@ -180,6 +198,11 @@ def moot_room():
     r.spots.pop()
     for i, (x, y) in enumerate(((-1.95, -3.6), (1.95, -1.2), (-1.95, 1.2), (1.95, 3.6))):
         m.add(F.catch(P, .55, 3+i), (x, y+.1, 3.05), i*1.9)
+    r.litter(P, 420, lambda g: (lambda x, y: None if math.hypot(x, y-hy) < .95 or math.hypot(x-w[0], y-w[1]) < .9 else (x, y))(float(g.uniform(-2.6, 2.6)), float(g.uniform(-5.6, 5.4))), 3, .42)
+    for i, (y0, y1, x) in enumerate(((-4.7, -2.7, -1), (-2.3, -.3, 1), (.1, 2.1, -1), (2.5, 4.5, 1))):
+        L_.line(m, P, (x*2.15, y0, 2.45), (x*2.15, y1, 2.45), ("fish", "herb", "both", "fish")[i], 3+i)
+    L_.swag(m, P, (-1.6, -4.75, 3.35), (1.6, -4.75, 3.35), .75, .8, 3)
+    r.smoke("hearth-smoke", (0, hy, 1.0))
     g = np.random.default_rng(12)
     for i in range(46):                                     # loose reed on the floor, thick along the walls and round the hearth
         x = float(g.choice((-1, 1))*g.uniform(1.0, 2.35)) if i % 3 else float(g.uniform(-1.3, 1.3))
@@ -233,7 +256,19 @@ def home_room():
         d = R-.70 if i < 2 else R-.62
         r.add(F.berth(P, l, .86 if i < 2 else .74, .36, 3+i), spin(q) @ np.array([d, 0, 0]), q-TAU/4, id=f"bed{i+1}")
     r.add(F.low_table(P, w=.86, h=.34, seed=2, round=True), (0, .10, 0), 0., id="table")
-    r.add(F.hung_shelf(P, 1.0, .30, .85, 1, .4, 3), (-1.50, -.75, 2.25), 2.0, id="shelf")
+    T = W.Turn(R+.06, HOME["h"]-.24, "dome")
+    r.add(F.hung_shelf(P, 1.15, .28, .55, 1, .4, 3), (.62, 2.02, 2.32), -.30, id="shelf")
+    for i, (k, q) in enumerate((("teal", .60), ("red", .55), ("bark", .62))):
+        r.bed(f"bed{i+1}", P, k, (1.95, 1.95, 1.5)[i], (.86, .86, .74)[i], .36, 3+i, long=q)
+    m.add(L_.pegs(P, 1.25, ("coil", "net", "gourd"), 3), *L_.wall(T, 2.22, 1.62, .20))
+    m.add(L_.pegs(P, .8, ("shell", "bag"), 5), *L_.wall(T, .98, 1.62, .20))
+    L_.across(m, P, T, 1.05, .25, 2.35, "herb", 3)
+    L_.across(m, P, T, 2.95, 2.05, 2.35, "fish", 5)
+    L_.across(m, P, T, -2.5, 2.85, 2.40, "both", 8)
+    p, a = L_.wall(T, 1.95, .05, .34)
+    cover.bundle(m, [p, p+[0, 0, .8], T.at(1.95, T.height(1.75), -.24)], .11, P.fibre, tie=.5, sides=8, col=P.age(0)*1.15, brush=(False, True), seed=4)      # reed for the next mending, this year's
+    m.add(L_.rolls(P, 3, .85, .085, 4, "mat"), (1.86, -.98, 0), 1.0)
+    r.litter(P, 130, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.6*math.sqrt(g.uniform(.12, 1))), 6)
     r.lamp(F.lamp(P, "rope", .95, 3), (0, .1, 3.15), 0., "lamp1")
     r.add(F.strings(P, 5, .7, .9, 8, "shell"), (.9, -.9, 2.45), .8)
     r.day("window-a", (1.7, .9, 1.6), 4., .6)
@@ -243,7 +278,7 @@ def home_room():
     r.goods("left", {"against": "w", "in": "zone:A", "along": .1}, "household", ITEMS["stores"], "their clothes and rice, in baskets they wove", "some", wide=1.0)
     r.reserves.append(dict(role="store", id="chest-spot", position=[1.35, -1.62, 0., .7], extent=[.8, .8, 1.2], built=False))
     r.piece("chest", "wicker basket", dict(fills="chest-spot"), "store", "the family's spare clothes")
-    r.piece("jar", "murk jar", {"at": "bed2", "side": "right", "gap": .08}, "store", "lake water, settled")
+    r.stand("jar", "murk jar", 1.18, "lake water, settled", 2.62, keep=[(0, .1, .9)], inner=1.2)
     r.left = [dict(id="floor", at="zone:A", why="they sit on the mat to eat and to mend")]
     r.gives = [dict(kind="service", what="a mat for the night, ten gold", new=True, at=["bed3"])]
     r.views = dict(door=[[.1, -1.75, 1.65], [0, 1.2, .9], 16], bed=[[-1.2, 1.2, 1.7], [1.3, -.9, .7], 16])

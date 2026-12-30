@@ -62,6 +62,18 @@
 {"id": "show-woven-floating/2a1398d97cc62528", "key": "ARGWfLampPost", "section": "reed-island", "pos": [1204.0, -273.0, 43.4], "turn": -2.2, "scale": 1.0, "what": "a gourd lamp on a post"}
 {"id": "show-woven-floating/b6ea0d7254ab5cfd", "key": "ARGWfLeafMat", "section": "reed-island", "pos": [-28.6, -275.5, 43.4], "turn": -0.28, "scale": 1.0, "what": "a door of mat in a pole frame"}
 {"id": "show-woven-floating/ae8c272496a7077b", "key": "ARGWfLeafMat", "section": "reed-island", "pos": [1252.5, -565.0, 43.4], "turn": 1.162389, "scale": 1.0, "what": "a door of mat in a pole frame"}
+{"id": "show-woven-floating/c310ca9ec4d7fd62", "key": "ARGWfLilies0", "section": "reed-island", "pos": [-784.0, -1414.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/c444ebf28a9ebb90", "key": "ARGWfLilies1", "section": "reed-island", "pos": [-350.0, -1512.0, 0.0], "turn": -1.7, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/3347b3d9a4700324", "key": "ARGWfLilies0", "section": "reed-island", "pos": [-945.0, 1302.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/2c1c675eeb826ad7", "key": "ARGWfLilies1", "section": "reed-island", "pos": [-224.0, 1470.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/6732fbc857d760bf", "key": "ARGWfLilies0", "section": "reed-island", "pos": [2002.0, 378.0, 0.0], "turn": -0.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/3b5e973bd3f54dde", "key": "ARGWfLilies1", "section": "reed-island", "pos": [2128.0, 798.0, 0.0], "turn": -2.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/fbb8bbb3fed1d816", "key": "ARGWfLilies0", "section": "reed-island", "pos": [742.0, -1134.0, 0.0], "turn": -1.2, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/b1eb6dba84c45592", "key": "ARGWfLilies1", "section": "reed-island", "pos": [-1162.0, 70.0, 0.0], "turn": -1.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/42b5cb28c399744c", "key": "ARGWfLine0", "section": "reed-island", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "washing on a line"}
+{"id": "show-woven-floating/a19e772d5a3dc6b9", "key": "ARGWfLine1", "section": "reed-island", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "clay bells on a line"}
+{"id": "show-woven-floating/596a7d25ff599990", "key": "ARGWfLinePost", "section": "reed-island", "pos": [210.0, 518.0, 43.4], "turn": -0.0, "scale": 1.0, "what": "a pole for a line"}
+{"id": "show-woven-floating/ac18329e15b9dfe6", "key": "ARGWfLinePost", "section": "reed-island", "pos": [1057.0, -364.0, 43.4], "turn": -1.0, "scale": 1.0, "what": "a pole for a line"}
 {"id": "show-woven-floating/422e9c42754e3079", "key": "ARGWfRaftRound", "section": "book-bells", "pos": [13475.0, -245.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a round raft of bound reed"}
 {"id": "show-woven-floating/1ddbee49f1cd20ca", "key": "ARGWfTowerRead", "section": "book-bells", "pos": [13475.0, -245.0, 32.2], "turn": 1.15, "scale": 1.0, "what": "a reader's tower of painted hide on bent poles"}
 {"id": "show-woven-floating/943f66ace364dd43", "key": "ARGWfLeafPaint", "section": "book-bells", "pos": [13543.6, -398.3, 32.2], "turn": -0.420796, "scale": 1.0, "what": "a painted door"}
@@ -106,8 +118,35 @@
 {"id": "show-woven-floating/64627192f93a186b", "key": "ARGWfLampAfloat", "section": "book-bells", "pos": [14882.0, -378.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "a lamp on a raft a hand wide"}
 {"id": "show-woven-floating/617314b134ae4157", "key": "ARGWfLampAfloat", "section": "book-bells", "pos": [13090.0, 364.0, 0.0], "turn": -1.8, "scale": 1.0, "what": "a lamp on a raft a hand wide"}
 {"id": "show-woven-floating/84e6afcbe036677e", "key": "ARGWfLampPost", "section": "book-bells", "pos": [13580.0, -21.0, 32.2], "turn": -1.0, "scale": 1.0, "what": "a gourd lamp on a post"}
+{"id": "show-woven-floating/59c24b5e99d615a6", "key": "ARGWfHighLine0", "section": "book-bells", "pos": [14000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "bells on a line from roof to roof"}
+{"id": "show-woven-floating/dc39bdcd0fe214f1", "key": "ARGWfHighLine1", "section": "book-bells", "pos": [14000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "washing on a line from roof to roof"}
+{"id": "show-woven-floating/27b41e27b11ddabd", "key": "ARGWfBookCrate", "section": "book-bells", "pos": [13265.0, -357.0, 32.2], "turn": -0.4, "scale": 1.0, "what": "salvaged books in a crate, a hide tied over them"}
+{"id": "show-woven-floating/8e4e860637975353", "key": "ARGWfBookCrate", "section": "book-bells", "pos": [13300.0, -413.0, 32.2], "turn": -1.7, "scale": 1.0, "what": "salvaged books in a crate, a hide tied over them"}
+{"id": "show-woven-floating/8e60e75ad9b51f9b", "key": "ARGWfBookCrate", "section": "book-bells", "pos": [14203.0, 798.0, 32.2], "turn": -0.9, "scale": 1.0, "what": "salvaged books in a crate, a hide tied over them"}
+{"id": "show-woven-floating/c9c446ad225b9d7f", "key": "ARGWfBookCrate", "section": "book-bells", "pos": [13573.0, 770.0, 32.2], "turn": -2.2, "scale": 1.0, "what": "salvaged books in a crate, a hide tied over them"}
+{"id": "show-woven-floating/74e94eba82a1db69", "key": "ARGWfCreelRaft", "section": "book-bells", "pos": [13398.0, -476.0, 32.2], "turn": -0.2, "scale": 1.0, "what": "an eel trap"}
+{"id": "show-woven-floating/91188648351a1299", "key": "ARGWfCreelRaft", "section": "book-bells", "pos": [14077.0, 357.0, 32.2], "turn": -1.0, "scale": 1.0, "what": "an eel trap"}
+{"id": "show-woven-floating/ffd52058f98725dc", "key": "ARGWfRollsRaft", "section": "book-bells", "pos": [14133.0, 959.0, 32.2], "turn": -0.8, "scale": 1.0, "what": "hides rolled for painting"}
+{"id": "show-woven-floating/21dad7e6a2b8b802", "key": "ARGWfBoatReed", "section": "book-bells", "pos": [13132.0, -392.0, 0.0], "turn": -1.9, "scale": 1.0, "what": "a boat of bundled reed"}
+{"id": "show-woven-floating/1f06398ee2dd1b46", "key": "ARGWfLilies0", "section": "book-bells", "pos": [12642.0, -812.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/f840084536765b76", "key": "ARGWfLilies1", "section": "book-bells", "pos": [12698.0, -406.0, 0.0], "turn": -1.7, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/19780f838499522c", "key": "ARGWfLilies0", "section": "book-bells", "pos": [12964.0, -742.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/639aaed806ee9202", "key": "ARGWfLilies1", "section": "book-bells", "pos": [15330.0, -1330.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/61031bbf1c1cb7ba", "key": "ARGWfLilies0", "section": "book-bells", "pos": [15288.0, -1008.0, 0.0], "turn": -0.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/73d6e9a751bbd289", "key": "ARGWfLilies1", "section": "book-bells", "pos": [14938.0, -1092.0, 0.0], "turn": -2.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/478c1dbd86155832", "key": "ARGWfLilies0", "section": "book-bells", "pos": [12950.0, 252.0, 0.0], "turn": -1.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/330fe5a1a960f672", "key": "ARGWfBeastHouse", "section": "leviathan-camp", "pos": [0.0, 14154.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "the beast's own ribs, with hides stretched over them"}
-{"id": "show-woven-floating/1252eed6abd2cd2d", "key": "ARGWfSkull", "section": "leviathan-camp", "pos": [-656.8, 13744.4, 38.8], "turn": -2.354505, "scale": 1.0, "what": "the leviathan's skull"}
+{"id": "show-woven-floating/cc2198bb1cc6b8f3", "key": "ARGWfSkull", "section": "leviathan-camp", "pos": [-731.1, 14111.0, 36.3], "turn": -1.804505, "scale": 1.0, "what": "the leviathan's skull"}
+{"id": "show-woven-floating/bdab956f3f0bb99b", "key": "ARGWfNeck", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the bones of its neck"}
+{"id": "show-woven-floating/d7460cbe761a2502", "key": "ARGWfRibCage", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the beast's ribs, standing outside its house"}
+{"id": "show-woven-floating/1091be2b96d0756b", "key": "ARGWfCampMud", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "trodden mud"}
+{"id": "show-woven-floating/2c731c993934d894", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-821.1, 13940.0, 44.8], "turn": -0.3, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
+{"id": "show-woven-floating/a8e10740729f921b", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-842.5, 13797.2, 38.7], "turn": -1.9, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
+{"id": "show-woven-floating/6cb453b65b35219f", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-816.7, 14056.4, 47.7], "turn": 2.283185, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
+{"id": "show-woven-floating/03b47f5592a28d89", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-996.7, 13893.1, 42.1], "turn": -2.6, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
+{"id": "show-woven-floating/c7e2cfa6288a62d6", "key": "ARGWfLooseBones", "section": "leviathan-camp", "pos": [-641.4, 13704.6, 46.5], "turn": -1.1, "scale": 1.0, "what": "gnawed bones trodden into the mud"}
+{"id": "show-woven-floating/18ddebcc1b997ee3", "key": "ARGWfSmallHide", "section": "leviathan-camp", "pos": [-453.5, 13799.4, 39.2], "turn": 0.737088, "scale": 1.0, "what": "a hide laced in a frame to dry"}
+{"id": "show-woven-floating/034732190a8d191a", "key": "ARGWfCreelCamp", "section": "leviathan-camp", "pos": [-549.6, 13783.3, 45.4], "turn": -0.0, "scale": 1.0, "what": "an eel trap"}
 {"id": "show-woven-floating/c819af7228364cce", "key": "ARGWfBeastTail", "section": "leviathan-camp", "pos": [0.0, 14154.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "the ribs and the back that nobody has roofed"}
 {"id": "show-woven-floating/0f318b77c4283d8e", "key": "ARGWfLeafSkin", "section": "leviathan-camp", "pos": [-577.2, 13978.4, 42.0], "turn": 1.037088, "scale": 1.0, "what": "a door of hide in a pole frame"}
 {"id": "show-woven-floating/dbdbfd1df39bf8c1", "key": "ARGWfFalseBank", "section": "leviathan-camp", "pos": [0.0, 13972.0, 23.8], "turn": -0.0, "scale": 1.0, "what": "a river bank of turf over wattle, with a gallery behind it and slits to shoot by"}
@@ -138,6 +177,10 @@
 {"id": "show-woven-floating/e9d7d6821d898271", "key": "ARGWfWeir", "section": "leviathan-camp", "pos": [0.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "stakes and withies that turn the fish"}
 {"id": "show-woven-floating/c80146b76990a5c4", "key": "ARGWfStairs", "section": "leviathan-camp", "pos": [-1253.0, 13762.0, 0.0], "turn": -0.35, "scale": 1.0, "what": "a trunk laid to land by"}
 {"id": "show-woven-floating/46253a7d95dfc93f", "key": "ARGWfLampPost", "section": "leviathan-camp", "pos": [-882.0, 14308.0, 37.0], "turn": -0.8, "scale": 1.0, "what": "a gourd lamp on a post"}
+{"id": "show-woven-floating/0f1e4f295a425da7", "key": "ARGWfLilies0", "section": "leviathan-camp", "pos": [-1330.0, 12978.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/7526b657767bad6a", "key": "ARGWfLilies1", "section": "leviathan-camp", "pos": [-1078.0, 12810.0, 0.0], "turn": -1.7, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/ed3db07164a59af7", "key": "ARGWfLilies0", "section": "leviathan-camp", "pos": [1232.0, 14896.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/73fd41786d158fe3", "key": "ARGWfLilies1", "section": "leviathan-camp", "pos": [980.0, 15022.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/b13d1bca75cf56b6", "key": "ARGWfRaftGreat", "section": "lantern-inn", "pos": [28000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the great round raft"}
 {"id": "show-woven-floating/2842192f83c9c454", "key": "ARGWfLantern", "section": "lantern-inn", "pos": [28000.0, 0.0, 32.2], "turn": 1.570796, "scale": 1.0, "what": "one lantern of oiled hide as large as a barn, lit from within"}
 {"id": "show-woven-floating/6cd518dde29aa466", "key": "ARGWfLeafAmber", "section": "lantern-inn", "pos": [28000.0, -333.2, 32.2], "turn": -0.0, "scale": 1.0, "what": "a door of oiled hide"}
@@ -173,6 +216,21 @@
 {"id": "show-woven-floating/736b833863d686ae", "key": "ARGWfLampAfloat", "section": "lantern-inn", "pos": [28854.0, 238.0, 0.0], "turn": -2.7, "scale": 1.0, "what": "a lamp on a raft a hand wide"}
 {"id": "show-woven-floating/6c30e23f0c13803f", "key": "ARGWfLampPost", "section": "lantern-inn", "pos": [28094.5, -630.0, 42.0], "turn": -0.0, "scale": 1.0, "what": "a gourd lamp on a post"}
 {"id": "show-woven-floating/ca58adacf4beb082", "key": "ARGWfLampPost", "section": "lantern-inn", "pos": [27905.5, -1330.0, 42.0], "turn": -3.1, "scale": 1.0, "what": "a gourd lamp on a post"}
+{"id": "show-woven-floating/00d22be27ab6581c", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [27678.0, -343.0, 32.2], "turn": -0.3, "scale": 1.0, "what": "three jars roped together"}
+{"id": "show-woven-floating/8d8b14b1e71acde6", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [27622.0, -280.0, 32.2], "turn": -1.2, "scale": 1.0, "what": "three jars roped together"}
+{"id": "show-woven-floating/ea758679f5b490bc", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [28210.0, -434.0, 32.2], "turn": -2.0, "scale": 1.0, "what": "three jars roped together"}
+{"id": "show-woven-floating/4b76f0d03384e69f", "key": "ARGWfJarsTied", "section": "lantern-inn", "pos": [28441.0, -70.0, 32.2], "turn": -0.6, "scale": 1.0, "what": "three jars roped together"}
+{"id": "show-woven-floating/8a9c1e79a198c503", "key": "ARGWfHideRack", "section": "lantern-inn", "pos": [27835.5, -353.5, 32.2], "turn": -0.18, "scale": 1.0, "what": "a new hide for the lantern, stretched to dry"}
+{"id": "show-woven-floating/b5f14d711b5101f0", "key": "ARGWfRopeCoil", "section": "lantern-inn", "pos": [28273.0, -420.0, 32.2], "turn": -0.0, "scale": 1.0, "what": "mooring line, coiled down"}
+{"id": "show-woven-floating/51ff276b286da997", "key": "ARGWfRopeCoil", "section": "lantern-inn", "pos": [27559.0, -182.0, 32.2], "turn": -1.1, "scale": 1.0, "what": "mooring line, coiled down"}
+{"id": "show-woven-floating/4d9e52813dd247f3", "key": "ARGWfRopeCoil", "section": "lantern-inn", "pos": [27891.5, -483.0, 32.2], "turn": -2.2, "scale": 1.0, "what": "mooring line, coiled down"}
+{"id": "show-woven-floating/567f68146e5474ee", "key": "ARGWfLilies0", "section": "lantern-inn", "pos": [28868.0, 868.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/f67a14efaad30a76", "key": "ARGWfLilies1", "section": "lantern-inn", "pos": [28630.0, 644.0, 0.0], "turn": -1.7, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/f355a1cf43762164", "key": "ARGWfLilies0", "section": "lantern-inn", "pos": [27566.0, -560.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/ce98bbe8ed329bb2", "key": "ARGWfLilies1", "section": "lantern-inn", "pos": [28238.0, -588.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/d607869b95a80af3", "key": "ARGWfLilies0", "section": "lantern-inn", "pos": [29064.0, 672.0, 0.0], "turn": -0.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/3c981957deda9e74", "key": "ARGWfLilies1", "section": "lantern-inn", "pos": [27678.0, -1050.0, 0.0], "turn": -2.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/a495ea7b09b8e458", "key": "ARGWfLilies0", "section": "lantern-inn", "pos": [29022.0, -658.0, 0.0], "turn": -1.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
 {"id": "show-woven-floating/7fd38b38f5851dbd", "key": "ARGWfStrawTower", "section": "tower-and-shell", "pos": [13370.0, 14385.0, 40.6], "turn": 0.95, "scale": 1.0, "what": "a tower of straw, dry when the river is up"}
 {"id": "show-woven-floating/16ebca2f5cbdbdd0", "key": "ARGWfLeafMat", "section": "tower-and-shell", "pos": [13539.0, 14148.7, 40.6], "turn": -0.620796, "scale": 1.0, "what": "a door of mat in a pole frame"}
 {"id": "show-woven-floating/c7ad59061a7ac971", "key": "ARGWfBasketHall", "section": "tower-and-shell", "pos": [14322.0, 13370.0, 73.5], "turn": -2.05, "scale": 1.0, "what": "a hall in the shape of an upturned creel, woven in two tones"}
@@ -216,3 +274,19 @@
 {"id": "show-woven-floating/d2c732b77169effc", "key": "ARGWfLampAfloat", "section": "tower-and-shell", "pos": [13748.0, 13188.0, 0.0], "turn": -1.8, "scale": 1.0, "what": "a lamp on a raft a hand wide"}
 {"id": "show-woven-floating/813815f6c4485b01", "key": "ARGWfLampPost", "section": "tower-and-shell", "pos": [13706.0, 13867.0, 39.0], "turn": -0.4, "scale": 1.0, "what": "a gourd lamp on a post"}
 {"id": "show-woven-floating/e5e9bd21eb27f244", "key": "ARGWfLampPost", "section": "tower-and-shell", "pos": [14210.0, 14350.0, 38.9], "turn": -2.0, "scale": 1.0, "what": "a gourd lamp on a post"}
+{"id": "show-woven-floating/d0695f92d1b1e45e", "key": "ARGWfNetStakes0", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a net hung between two stakes"}
+{"id": "show-woven-floating/63e0c16be6a968ce", "key": "ARGWfNetStakes1", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a net hung between two stakes"}
+{"id": "show-woven-floating/92bdd27edcbf3e3b", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [15090.4, 14460.2, 7.0], "turn": -0.6, "scale": 1.0, "what": "clams kept wet in baskets"}
+{"id": "show-woven-floating/cc3f1afb6e42fe67", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14755.8, 14553.1, 7.0], "turn": -2.0, "scale": 1.0, "what": "clams kept wet in baskets"}
+{"id": "show-woven-floating/ed2836af2ab88881", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14601.9, 14265.5, 7.0], "turn": 2.983185, "scale": 1.0, "what": "clams kept wet in baskets"}
+{"id": "show-woven-floating/37c67eaefc1f278f", "key": "ARGWfClamRope", "section": "tower-and-shell", "pos": [14918.3, 14043.2, 7.0], "turn": 1.383185, "scale": 1.0, "what": "clams kept wet in baskets"}
+{"id": "show-woven-floating/1405ad01ed2bcaf2", "key": "ARGWfShellHeap", "section": "tower-and-shell", "pos": [14238.0, 14420.0, 35.6], "turn": -0.0, "scale": 1.0, "what": "waste shell from the jewellers' ledges"}
+{"id": "show-woven-floating/c5b5531003462f4d", "key": "ARGWfCreelStack", "section": "tower-and-shell", "pos": [13881.0, 14021.0, 41.1], "turn": -0.5, "scale": 1.0, "what": "eel traps, stacked"}
+{"id": "show-woven-floating/cb220c4b49365f27", "key": "ARGWfCreelStack", "section": "tower-and-shell", "pos": [13916.0, 14084.0, 39.4], "turn": -1.9, "scale": 1.0, "what": "eel traps, stacked"}
+{"id": "show-woven-floating/c4802b3c570a7856", "key": "ARGWfLilies0", "section": "tower-and-shell", "pos": [15134.0, 13146.0, 0.0], "turn": -0.3, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/45a681b47d38990d", "key": "ARGWfLilies1", "section": "tower-and-shell", "pos": [14868.0, 13440.0, 0.0], "turn": -1.7, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/ad7b5f66d8e403b9", "key": "ARGWfLilies0", "section": "tower-and-shell", "pos": [15316.0, 13244.0, 0.0], "turn": -0.9, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/327951804595aa81", "key": "ARGWfLilies1", "section": "tower-and-shell", "pos": [14588.0, 13790.0, 0.0], "turn": -2.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/7fe07f883bddf9b0", "key": "ARGWfLilies0", "section": "tower-and-shell", "pos": [12684.0, 13230.0, 0.0], "turn": -0.4, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/ab3126ac5a27bb97", "key": "ARGWfLilies1", "section": "tower-and-shell", "pos": [12992.0, 13118.0, 0.0], "turn": -2.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}
+{"id": "show-woven-floating/7fbff293852d20a6", "key": "ARGWfLilies0", "section": "tower-and-shell", "pos": [14322.0, 14084.0, 0.0], "turn": -1.0, "scale": 1.0, "what": "lily leaves and duckweed on still water"}

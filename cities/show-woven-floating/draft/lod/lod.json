@@ -2,7 +2,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfIslandMoot.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfIslandMoot_lod_0.nif",
-  "triangles": 2891
+  "triangles": 2960
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfMootHall.nif",
@@ -22,7 +22,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfIslandHome.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfIslandHome_lod_0.nif",
-  "triangles": 1762
+  "triangles": 1800
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfFamilyHome.nif",
@@ -32,7 +32,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfIslandCook.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfIslandCook_lod_0.nif",
-  "triangles": 1447
+  "triangles": 1487
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfCookHouse.nif",
@@ -45,14 +45,24 @@
   "triangles": 717
  },
  {
+  "model": "Argonia\\WovenFloating\\ARGWfLilies0.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfLilies0_lod_0.nif",
+  "triangles": 157
+ },
+ {
+  "model": "Argonia\\WovenFloating\\ARGWfLilies1.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfLilies1_lod_0.nif",
+  "triangles": 162
+ },
+ {
   "model": "Argonia\\WovenFloating\\ARGWfRaftRound.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfRaftRound_lod_0.nif",
-  "triangles": 1023
+  "triangles": 1052
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfTowerRead.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfTowerRead_lod_0.nif",
-  "triangles": 1104
+  "triangles": 2503
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfBellRead.nif",
@@ -62,17 +72,17 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfRaftSmall.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfRaftSmall_lod_0.nif",
-  "triangles": 755
+  "triangles": 775
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfTowerTall.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfTowerTall_lod_0.nif",
-  "triangles": 826
+  "triangles": 1363
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfTowerLow.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfTowerLow_lod_0.nif",
-  "triangles": 730
+  "triangles": 1171
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfSleeve.nif",
@@ -87,12 +97,12 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfDeckHall.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfDeckHall_lod_0.nif",
-  "triangles": 1523
+  "triangles": 1562
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfRiderHall.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfRiderHall_lod_0.nif",
-  "triangles": 3412
+  "triangles": 4343
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfMoor0BB.nif",
@@ -115,9 +125,29 @@
   "triangles": 60
  },
  {
+  "model": "Argonia\\WovenFloating\\ARGWfHighLine0.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfHighLine0_lod_0.nif",
+  "triangles": 478
+ },
+ {
+  "model": "Argonia\\WovenFloating\\ARGWfHighLine1.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfHighLine1_lod_0.nif",
+  "triangles": 126
+ },
+ {
   "model": "Argonia\\WovenFloating\\ARGWfBeastHouse.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfBeastHouse_lod_0.nif",
-  "triangles": 2237
+  "triangles": 4526
+ },
+ {
+  "model": "Argonia\\WovenFloating\\ARGWfRibCage.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfRibCage_lod_0.nif",
+  "triangles": 273
+ },
+ {
+  "model": "Argonia\\WovenFloating\\ARGWfCampMud.nif",
+  "lod": "Argonia\\WovenFloating\\ARGWfCampMud_lod_0.nif",
+  "triangles": 352
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfBeastTail.nif",
@@ -152,7 +182,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfRaftGreat.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfRaftGreat_lod_0.nif",
-  "triangles": 1759
+  "triangles": 1804
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfLantern.nif",
@@ -192,7 +222,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfBasketHall.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfBasketHall_lod_0.nif",
-  "triangles": 2074
+  "triangles": 4283
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfBasketFloor.nif",
@@ -227,7 +257,7 @@
  {
   "model": "Argonia\\WovenFloating\\ARGWfShellSkirt.nif",
   "lod": "Argonia\\WovenFloating\\ARGWfShellSkirt_lod_0.nif",
-  "triangles": 685
+  "triangles": 715
  },
  {
   "model": "Argonia\\WovenFloating\\ARGWfShellBroken.nif",

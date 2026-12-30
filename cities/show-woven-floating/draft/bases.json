@@ -4,10 +4,10 @@
   "sig": "STAT",
   "obnd": [
    -890,
-   -751,
+   -756,
    -249,
    970,
-   727,
+   733,
    269
   ]
  },
@@ -279,10 +279,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfIslandHome.nif",
   "sig": "STAT",
   "obnd": [
-   -503,
+   -507,
    -523,
    -247,
-   462,
+   464,
    535,
    269
   ]
@@ -327,10 +327,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfIslandCook.nif",
   "sig": "STAT",
   "obnd": [
-   -497,
-   -405,
+   -503,
+   -411,
    -246,
-   507,
+   513,
    391,
    269
   ]
@@ -563,6 +563,66 @@
    195
   ]
  },
+ "ARGWfLilies0": {
+  "model": "Argonia\\WovenFloating\\ARGWfLilies0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -298,
+   -200,
+   0,
+   371,
+   196,
+   10
+  ]
+ },
+ "ARGWfLilies1": {
+  "model": "Argonia\\WovenFloating\\ARGWfLilies1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -330,
+   -209,
+   0,
+   405,
+   302,
+   10
+  ]
+ },
+ "ARGWfLine0": {
+  "model": "Argonia\\WovenFloating\\ARGWfLine0.nif",
+  "sig": "STAT",
+  "obnd": [
+   209,
+   251,
+   133,
+   519,
+   519,
+   227
+  ]
+ },
+ "ARGWfLine1": {
+  "model": "Argonia\\WovenFloating\\ARGWfLine1.nif",
+  "sig": "STAT",
+  "obnd": [
+   1056,
+   -365,
+   170,
+   1205,
+   -272,
+   206
+  ]
+ },
+ "ARGWfLinePost": {
+  "model": "Argonia\\WovenFloating\\ARGWfLinePost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -4,
+   -22,
+   5,
+   4,
+   165
+  ]
+ },
  "ARGWfMootRoom": {
   "model": "Argonia\\WovenFloating\\ARGWfMootRoom.nif",
   "sig": "STAT",
@@ -615,11 +675,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfRaftRound.nif",
   "sig": "STAT",
   "obnd": [
-   -311,
-   -310,
+   -318,
+   -318,
    -34,
-   311,
-   310,
+   323,
+   313,
    38
   ]
  },
@@ -627,11 +687,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfTowerRead.nif",
   "sig": "STAT",
   "obnd": [
-   -183,
-   -185,
+   -211,
+   -190,
    -31,
-   202,
-   221,
+   229,
+   253,
    726
   ]
  },
@@ -663,11 +723,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfRaftSmall.nif",
   "sig": "STAT",
   "obnd": [
-   -226,
-   -226,
+   -231,
+   -231,
    -34,
-   227,
-   227,
+   233,
+   237,
    38
   ]
  },
@@ -690,7 +750,7 @@
    -146,
    -137,
    -3,
-   173,
+   174,
    180,
    575
   ]
@@ -771,11 +831,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfDeckHall.nif",
   "sig": "STAT",
   "obnd": [
-   -458,
-   -457,
-   -34,
+   -467,
+   -472,
+   -35,
    458,
-   457,
+   466,
    38
   ]
  },
@@ -1043,6 +1103,78 @@
    0
   ]
  },
+ "ARGWfHighLine0": {
+  "model": "Argonia\\WovenFloating\\ARGWfHighLine0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -414,
+   -134,
+   314,
+   666,
+   99,
+   379
+  ]
+ },
+ "ARGWfHighLine1": {
+  "model": "Argonia\\WovenFloating\\ARGWfHighLine1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -610,
+   -113,
+   187,
+   -328,
+   505,
+   351
+  ]
+ },
+ "ARGWfBookCrate": {
+  "model": "Argonia\\WovenFloating\\ARGWfBookCrate.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -39,
+   0,
+   44,
+   36,
+   42
+  ]
+ },
+ "ARGWfCreelRaft": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreelRaft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -26,
+   -7,
+   39,
+   26,
+   47
+  ]
+ },
+ "ARGWfRollsRaft": {
+  "model": "Argonia\\WovenFloating\\ARGWfRollsRaft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -17,
+   -1,
+   53,
+   31,
+   27
+  ]
+ },
+ "ARGWfBoatReed": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoatReed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -165,
+   -46,
+   -20,
+   165,
+   46,
+   105
+  ]
+ },
  "ARGWfTowerRoom": {
   "model": "Argonia\\WovenFloating\\ARGWfTowerRoom.nif",
   "sig": "STAT",
@@ -1073,7 +1205,7 @@
   "obnd": [
    -315,
    -327,
-   -5,
+   -6,
    315,
    315,
    628
@@ -1107,12 +1239,84 @@
   "model": "Argonia\\WovenFloating\\ARGWfSkull.nif",
   "sig": "STAT",
   "obnd": [
+   -104,
+   -51,
+   -17,
+   104,
+   231,
+   122
+  ]
+ },
+ "ARGWfNeck": {
+  "model": "Argonia\\WovenFloating\\ARGWfNeck.nif",
+  "sig": "STAT",
+  "obnd": [
+   -744,
+   -49,
+   98,
+   -513,
+   156,
+   319
+  ]
+ },
+ "ARGWfRibCage": {
+  "model": "Argonia\\WovenFloating\\ARGWfRibCage.nif",
+  "sig": "STAT",
+  "obnd": [
+   -699,
+   -201,
+   10,
+   394,
+   435,
+   359
+  ]
+ },
+ "ARGWfCampMud": {
+  "model": "Argonia\\WovenFloating\\ARGWfCampMud.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1225,
+   -448,
+   -77,
+   875,
+   742,
+   53
+  ]
+ },
+ "ARGWfLooseBones": {
+  "model": "Argonia\\WovenFloating\\ARGWfLooseBones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -47,
    -114,
-   -56,
-   -19,
-   114,
-   252,
-   133
+   -5,
+   86,
+   59,
+   7
+  ]
+ },
+ "ARGWfSmallHide": {
+  "model": "Argonia\\WovenFloating\\ARGWfSmallHide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -16,
+   -1,
+   44,
+   1,
+   118
+  ]
+ },
+ "ARGWfCreelCamp": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreelCamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -28,
+   -3,
+   28,
+   28,
+   74
   ]
  },
  "ARGWfBeastTail": {
@@ -1419,11 +1623,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfRaftGreat.nif",
   "sig": "STAT",
   "obnd": [
-   -528,
-   -527,
+   -537,
+   -537,
    -34,
-   527,
-   527,
+   534,
+   534,
    38
   ]
  },
@@ -1727,6 +1931,42 @@
    92
   ]
  },
+ "ARGWfJarsTied": {
+  "model": "Argonia\\WovenFloating\\ARGWfJarsTied.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -29,
+   0,
+   29,
+   33,
+   52
+  ]
+ },
+ "ARGWfHideRack": {
+  "model": "Argonia\\WovenFloating\\ARGWfHideRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -16,
+   -1,
+   37,
+   1,
+   101
+  ]
+ },
+ "ARGWfRopeCoil": {
+  "model": "Argonia\\WovenFloating\\ARGWfRopeCoil.nif",
+  "sig": "STAT",
+  "obnd": [
+   -21,
+   -20,
+   -1,
+   21,
+   21,
+   11
+  ]
+ },
  "ARGWfLanternRoom": {
   "model": "Argonia\\WovenFloating\\ARGWfLanternRoom.nif",
   "sig": "STAT",
@@ -1745,10 +1985,10 @@
   "obnd": [
    -298,
    -169,
-   -3,
-   294,
-   169,
-   176
+   -8,
+   295,
+   177,
+   177
   ]
  },
  "ARGWfStrawTower": {
@@ -1767,10 +2007,10 @@
   "model": "Argonia\\WovenFloating\\ARGWfBasketHall.nif",
   "sig": "STAT",
   "obnd": [
-   -267,
+   -273,
    -276,
    -28,
-   267,
+   273,
    276,
    481
   ]
@@ -2039,6 +2279,66 @@
    92
   ]
  },
+ "ARGWfNetStakes0": {
+  "model": "Argonia\\WovenFloating\\ARGWfNetStakes0.nif",
+  "sig": "STAT",
+  "obnd": [
+   93,
+   -397,
+   -161,
+   237,
+   -346,
+   98
+  ]
+ },
+ "ARGWfNetStakes1": {
+  "model": "Argonia\\WovenFloating\\ARGWfNetStakes1.nif",
+  "sig": "STAT",
+  "obnd": [
+   445,
+   -383,
+   -161,
+   537,
+   -260,
+   98
+  ]
+ },
+ "ARGWfClamRope": {
+  "model": "Argonia\\WovenFloating\\ARGWfClamRope.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   -92,
+   13,
+   13,
+   1
+  ]
+ },
+ "ARGWfShellHeap": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellHeap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -74,
+   -64,
+   -5,
+   74,
+   70,
+   30
+  ]
+ },
+ "ARGWfCreelStack": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreelStack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -48,
+   -7,
+   71,
+   89,
+   115
+  ]
+ },
  "ARGWfTowerHall": {
   "model": "Argonia\\WovenFloating\\ARGWfTowerHall.nif",
   "sig": "STAT",
@@ -2055,11 +2355,11 @@
   "model": "Argonia\\WovenFloating\\ARGWfBasketRoom.nif",
   "sig": "STAT",
   "obnd": [
-   -253,
-   -248,
+   -252,
+   -249,
    -183,
-   253,
-   248,
+   252,
+   249,
    362
   ]
  },

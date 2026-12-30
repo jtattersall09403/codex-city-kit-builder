@@ -6,10 +6,11 @@ import numpy as np
 import afloat as A
 import fields as D
 import fittings as F
+import lived as L_
 import paint as PT
 import woven as W
 from items import ITEMS
-from place import Room, Scene, Yard, r3, spin, table
+from place import Room, Scene, Yard, islets, r3, spin, table
 from stock import BASE, INN as P, THREE, mesh
 from lite import cover, craft, wares, works
 
@@ -50,7 +51,7 @@ def build():
     c = np.array([-9.4, -11.2, 0])
     ca = 1.18
     sc.put("CabinRaft", A.raft(P, 7.6, 3.4, seed=9), c, ca, "a pilot's raft", big=True)
-    sc.put("Cabin", W.run(P, [(-1.7, 0), (1.9, 0)], 2.7, 2.25, skin="hide", sec="round", ends=("open", "open"), age=.35, seed=5, bays=3, ribs="pole"), c+[0, 0, RAFT], ca, "a cabin of hide on bent cane, open at both ends")
+    sc.put("Cabin", W.run(P, [(-1.7, 0), (1.9, 0)], 2.7, 2.25, skin="hide", sec="round", ends=("open", "open"), age=.35, seed=5, bays=3, ribs="pole"), c+[0, 0, RAFT], ca, "a cabin of hide on bent cane, open at both ends", big=True)
     sc.put("CabinBed", F.berth(P, 1.9, .80, .26, 4)[0], c+spin(ca) @ np.array([.15, .72, RAFT]), ca, "the pilot's bed")
     sc.put("CabinMast", cabin_mast(P), c+spin(ca) @ np.array([2.9, 0, RAFT]), ca, "a mast with a sail of matting, furled")
     sc.put("BoatPlank", works.boat(4.6, 1.3, .55, P.wood, "lapped", P.fibre, seed=4), (3.4, -10.0, 0), .5, "a plank boat with its oars")
@@ -78,6 +79,16 @@ def build():
     # what the lantern itself gives the water at night: one low light each side of it
     for i, a in enumerate((.45, 2.7)):
         sc.fires.append(dict(id=f"glow{i}", kind="lantern", at=r3(np.array([5.6*math.cos(a), 5.6*math.sin(a), RAFT+2.4])), light=True, fixture="ARGWfLantern"))
+    # the raft's edge and the water about it
+    for i, (x, y, a) in enumerate(((-4.6, -4.9, .3), (-5.4, -4.0, 1.2), (3.0, -6.2, 2.0), (6.3, -1.0, .6))):
+        sc.put("JarsTied", jars(P) if i == 0 else None, (x, y, RAFT), a, "three jars roped together")
+    sc.put("HideRack", L_.scraped(P, .95, 1.35, 3, (.80, .50, .26)), (-2.35, -5.05, RAFT), .18, "a new hide for the lantern, stretched to dry")
+    for i, (x, y) in enumerate(((3.9, -6.0), (-6.3, -2.6), (-1.55, -6.9))):
+        sc.put("RopeCoil", coil(P) if i == 0 else None, (x, y, RAFT), i*1.1, "mooring line, coiled down")
+    sc.stand([(415.8-400, 20.4, 1.2, 24), (423.-400, 14.6, 1.4, 26), (420.-400, 21.5, 1.3, 20), (-7.4, -9.0, 1.1, 18), (5.7, -10.6, .8, 10), (-13.4, -14.4, 1.4, 22), (17.4, -12.0, 1.5, 24), (3.2, -17.6, .7, 10), (-5.2, -19.0, .8, 10)], 5, clear=((17, 16, 1.6), (0, -14, 1.3), (12.6, -14.6, 1.6)))
+    sc.drift([(12.4, 12.4, .3), (9.0, 9.2, 1.7), (-6.2, -8.0, .9), (3.4, -8.4, 2.4), (15.2, 9.6, .4), (-4.6, -15.0, 2.), (14.6, -9.4, 1.)], P, 3)
+    sc.frame(((17, 16), (-1, -3)), n=18)
+    sc.far(islets(14, 42, 62, 7, keep=((-TAU/4, .5),)), 7, trees=3.8)
     g = np.random.default_rng(21)
     n = t = 0
     while n < 95 and t < 9000:
@@ -119,6 +130,23 @@ def lantern(P):
         a = i*TAU/20
         craft.pin(m, T.at(a, .985, .02), T.at(a, .985, .16), .045, B, row, heads=(False, True))
     m.hull(np.array([[*(W.spin(a)*(r+.3))[:2], h] for a in np.linspace(0, TAU, 12, endpoint=False)]+[[0, 0, h+2.2]]))
+    return m
+
+
+def jars(P):
+    m = mesh.Mesh()
+    for i, (x, y, h, r) in enumerate(((0, .19, .66, .20), (-.19, -.12, .50, .17), (.20, -.10, .42, .15))):
+        m.add(wares.jar(P.goods, f"ware{i % 2}", h, r, lid=P.wood, seed=i), (x, y, 0), i*2.)
+    for z in (.20, .27):
+        craft.rope(m, [W.spin(a)*np.array([.40, .42, 0])*(1-.10*math.sin(3*a+.6))+Z*z for a in np.linspace(0, TAU, 19)], .013, P.fibre, sides=4, tail=False)
+    m.solid((0, 0, .28), (.7, .7, .56))
+    return m
+
+
+def coil(P):
+    m = mesh.Mesh()
+    for k in range(4):
+        craft.rope(m, [W.spin(a)*(.27-.012*k+.012*math.sin(5*a+k))+Z*(.022+.036*k+.006*math.sin(2*a+k)) for a in np.linspace(0, TAU, 19)], .021, P.fibre, sides=5, col=.9-.05*k, tail=False)
     return m
 
 
@@ -202,6 +230,20 @@ def lantern_room():
     for i, q in enumerate((1.45, 2.12, 2.80, 3.48)):
         r.add(F.berth(P, 1.95, .82, .40, i), spin(q) @ np.array([3.86, 0, 0]), q-TAU/4, id=f"bunk{i+1}")
         r.add(F.berth(P, 1.8, .74, .26, i+7), spin(q+.1) @ np.array([3.94, 0, 0])+[0, 0, zg], q+.1-TAU/4, id=f"loft-bunk{i+1}")
+    for i, k in enumerate(("teal", "red", "bark", "teal")):
+        r.bed(f"bunk{i+1}", P, k, 1.95, .82, .40, i, long=.55)
+        r.bed(f"loft-bunk{i+1}", P, ("bark", "teal", "red", "bark")[i], 1.8, .74, .26, i+4, long=.6)
+    for i, q in enumerate((1.78, 2.46, 3.14)):              # a hide between one sleeper and the next, tied back by day
+        m.add(F.curtain(P, 1.05, 2.05, i, open_=.30), W.spin(q)*3.86, q)
+    hang = lambda q, z, d=1.13: W.spin(q)*(T.radius(zg)-d)+Z*z
+    for i, (q0, q1, k) in enumerate(((1.55, 2.05, "cloth"), (2.55, 3.0, "cloth"), (3.65, 4.05, "herb"), (4.15, 4.6, "both"))):
+        L_.line(m, P, hang(q0, zg+.90) if k == "cloth" else hang(q0, zg-.18), hang(q1, zg+.90) if k == "cloth" else hang(q1, zg-.18), k, 3+i)
+    L_.swag(m, P, hang(3.12, zg+.86), hang(3.55, zg+.86), .7, .5, 3)
+    m.add(L_.pegs(P, 1.5, ("gourd", "gourd", "bag", "coil"), 4), hang(4.36, zg-.55, 1.02), 4.36-TAU/4)
+    for i, (q, d) in enumerate(((.12, 2.55), (.30, 3.05), (.62, 3.15), (2.30, 1.62), (2.80, 1.55))):
+        m.add(L_.drum(P, .20, .36, i), W.spin(q)*d, q)
+    m.add(L_.rolls(P, 3, 1.1, .09, 3, "mat"), W.spin(-.52)*3.75, -.52-TAU/4)
+    r.litter(P, 150, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 4.1*math.sqrt(g.uniform(.12, 1))), 6, .4)
     k_, S = F.counter(P, 1.9, .58, .90, 6)
     r.add((k_, S), spin(4.08) @ np.array([3.25, 0, 0]), 4.08-TAU/4, id="counter")
     for i, (q, d) in enumerate(((.55, 2.35), (2.55, 2.05))):
@@ -213,8 +255,9 @@ def lantern_room():
     r.stand("store1", "murk jar", .98, "water for guests", 4.5, keep=[(0, 0, 1.4)], inner=2.2)
     for i, (n, q, why) in enumerate((("tall jar", 4.02, "lamp oil"), ("wide jar", 4.22, "rice wine"), ("tied sack", 4.42, "rice"), ("small lidded basket", 4.63, "blankets"))):
         r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)
-    for i, (n, x, y) in enumerate((("rush rug", .1, -2.35), ("small rug", -2.35, -.35), ("small rug", 1.0, 2.5))):
+    for i, (n, x, y) in enumerate((("rush rug", .1, -2.35), ("small rug", -2.55, -.55))):
         r.piece(f"rug{i+1}", n, r.spot(f"rug{i+1}-spot", x, y, .3*i, tuple(v+.02 for v in table()[n]["size"]), "dressing"), "dressing", "wet feet stop here" if not i else "guests sit on it with their backs to the light")
+    r.stand("store6", "wicker basket", -.02, "a guest's wet boots and nets", 4.4, keep=[(0, 0, 1.4)], inner=2.4)
     r.left = [dict(id="walls", at="zone:A", why="nobody hangs anything on the walls, because Archon's pilots steer by them")]
     r.gives = [dict(kind="service", what="a bunk on the shaded side of the lamp, soup and rice wine", new=True), dict(kind="service", what="boots cut from the lantern's own hide, which turn lightning", new=True)]
     r.people = [dict(who="the pilot's widow", at="counter", side="back", does="serves")]
@@ -241,15 +284,28 @@ def great_lamp(P):
 
 
 def hull_store():
-    m = W.run_inside(P, [(-4.2, 0), (4.2, 0)], 5.2, 2.75, sec="loaf", skin="thatch", ends=("door", "wall"), age=.55, seed=8, bays=4, ribs="pole", floor="reed")
+    m = W.run_inside(P, [(-4.2, 0), (4.2, 0)], 5.2, 2.75, sec="loaf", skin="plank", ends=("door", "wall"), age=.55, seed=8, bays=5, ribs="pole", floor="boards")
     r = Room("HullStore", "The store in the hull", m, (3.9, 1.9), 2.4, "the pilot's widow", "store", "spare hides hang here, and something is hidden behind a painted panel", "lantern-inn")
     r.door("store-ladder", (-4.1, 0), math.pi, "LeafAmber", "up the ladder to the inn", partner="inn-hatch")
     r.add(figure_screen(P), (3.55, .55, 0), TAU/4+.06)
     for i, (x, y) in enumerate(((-1.4, 1.35), (.6, 1.35))):
         r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
-    for i, x in enumerate((-.9, .35, 1.6)):                 # hides on a rail, folded over
+    for i, x in enumerate((-1.15, -.35, .45, 1.25, 1.95)):   # spare hides of the lantern on a rail, each folded over it, its two sides unlike
         for s in (1, -1):
-            cover.skin(m, lambda u, t: np.array([x+(u-.5)*(.92-.30*math.sin(math.pi*min(1, t*1.3))**2), -.80+s*(.05+.14*(1-t)), 2.02-(1-t)*(1.05+.06*math.sin(u*7+i))]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.27, .16, .09))*(1.15-.2*i), seed=i)
+            f = lambda px, py, s=s, i=i, x=x: np.array([x+px+.03*math.sin(py*5+i), -.80+s*(.028+.05*(.55-py)+.030*math.sin(px*9+i)*(.55-py)), 2.05-(.55-py)])
+            L_.pelt(m, P, f, .92, 1.16, ((.80, .44, .18), (.62, .30, .12), (.88, .54, .26), (.52, .28, .14), (.76, .40, .16))[i], i*2+(s > 0), lambda px, py, s=s: np.array([0, s, .1]))
+    m.add(L_.rolls(P, 4, 1.3, .10, 3), (.55, -1.32, 0), .05)
+    m.add(L_.rolls(P, 3, 1.1, .09, 6), (-1.2, -1.42, 0), -.04)
+    for i, (x, k) in enumerate(((-2.75, ("coil", "coil", "bag")), (.85, ("coil", "net", "coil")))):
+        m.add(L_.pegs(P, 1.2, k, i), (x, 2.02 if i else -2.02, 1.52), 0. if i else math.pi)
+    L_.swag(m, P, (2.0, 1.95, 2.0), (3.6, 1.75, 2.0), .8, .5, 4)
+    for x in (-2.4, 1.6):                                   # poles, a sweep and oars laid up under the deck
+        craft.rope(m, [(x, .72, 2.44), (x, .74, 2.18), (x, 1.22, 2.10), (x, 1.26, 2.36)], .013, P.fibre, sides=4)
+    for i, (y, z) in enumerate(((.80, 2.20), (.92, 2.17), (1.06, 2.15), (1.17, 2.18))):
+        works.pole(m, (-3.2+.2*i, y, z), (2.7-.3*(i % 2), y+.02, z+.01), .028, P.wood, seed=i, sides=6, col=.5)
+        if i % 2:
+            craft.member(m, (-3.3+.2*i, y, z), (-2.75+.2*i, y, z), .17, .028, P.wood, "board1", col=.9)
+    r.litter(P, 90, lambda g: (float(g.uniform(-3.9, 3.9)), float(g.uniform(-1.9, 1.9))), 6, .35)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):
         works.pole(m, (x, -.80, 0), (x, -.80, 2.12), .05, P.wood, seed=4)

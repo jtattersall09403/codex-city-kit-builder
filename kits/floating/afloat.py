@@ -166,6 +166,7 @@ def ground(P, outline, wells=(), horns=(), age=.25, seed=0, deep=DEEP, slips=(),
         for k, (d, r, t) in enumerate(((-.42, .20, .86), (.42, .20, .90), (0, .27, 1.))):
             q = [e[i]-o*1.6+s*d*1.4+Z*(DECK-.18), e[i]-o*.5+s*d*1.1+Z*(DECK+.10), e[i]+o*.55*t+s*d*.8+Z*(DECK+.75*t), e[i]+o*1.05*t+s*d*.45+Z*(DECK+1.65*t), e[i]+o*1.05*t+s*d*.2+Z*(DECK+2.45*t), e[i]+o*.72*t+s*d*.1+Z*(DECK+2.95*t)]
             cover.bundle(m, _smooth(q, 3), [r, r, r, r*.8, r*.55, r*.3][0]*np.interp(np.linspace(0, 1, 16), [0, .5, 1], [1., .92, .28]), P.fibre, tie=.55, sides=7, seed=seed+h+k, col=P.age(max(0, age-.15)), rope=.018, brush=(True, True))
+    fray(m, P, e*[1, 1, 0]+n_*.10, n_, .20, seed, .42)
     if below:
         A = [e-Z*.0+n_*.30, e*[1, 1, 0]+n_*.05-Z*deep*.55, e+(c-e)*[.05, .05, 0]-Z*deep]
         N_ = len(e)-1
@@ -258,6 +259,7 @@ def raft(P, l=4.8, w=3.6, round=False, seed=0, age=.3, floor="boards", logs=.17,
         A = np.linspace(0, TAU, 25)
         for k in range(depth+1):
             cover.bundle(m, [spin(a)*(l/2+.12-.10*k)+Z*(RAFT-.14-.30*k) for a in A], .21, P.fibre, tie=.8, sides=7, seed=seed+k, col=P.age(age+.16*k)*(1-.22*k), rope=.018)
+        fray(m, P, [spin(a)*(l/2+.02) for a in A], [spin(a) for a in A], .14, seed, .40)
         low = [spin(a)*(l/2-.05)-Z*.42 for a in A[:-1]]
         m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]))) for p in low[::-1]], .2)
         for b0, b1 in zip(A, A[1:]):                        # the roll round its edge bears a foot
@@ -356,6 +358,72 @@ def bed(P, l=4.8, w=2.0, seed=0, age=.3):
     low = [p-Z*.22 for p in c]
     m.poly(P.fibre.mat, low[::-1], [(p[0]/2, P.fibre.v("reed", .5+.4*math.sin(p[1]*2))) for p in low[::-1]], .2)
     m.solid((0, 0, .05), (l+.4, w+.4, .40))
+    return m
+
+
+def fray(m, P, ring, out, z=.18, seed=0, each=.34, col=.62, weed=True):
+    """Loose ends of old reed that trail from an edge into the water, and weed in them. ring: points along the edge; out: the way it looks at each."""
+    g = np.random.default_rng(seed+71)
+    R, O = np.asarray(ring, float), np.asarray(out, float)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R, axis=0), axis=1))]
+    pts = []
+    for k in np.arange(0, s[-1], each):
+        k = k+g.uniform(0, each)
+        p, o = V(*[np.interp(k, s, R[:, i]) for i in range(3)]), unit(V(*[np.interp(k, s, O[:, i]) for i in range(3)]))
+        t = np.cross(o, Z)*g.uniform(.12, .24)
+        d = unit(-Z*g.uniform(.5, 1.)+o*g.uniform(.25, .9)+t*g.uniform(-1.4, 1.4))
+        a = p+Z*(z+g.uniform(-.10, .10))+o*g.uniform(.10, .20)
+        cover.fringe(m, a-t, a+t, d, g.uniform(.34, .72), o+Z*.4, P.fibre, P.age(g.uniform(.2, .8))*col*g.uniform(.7, 1.3), g)
+        if weed and g.random() < .34:
+            pts.append(p+o*.24+Z*g.uniform(.0, .16))
+    if pts:
+        cover.moss(m, np.array(pts), P.roots, seed=seed, long=(.18, .5), wide=(.18, .36), col=.62)
+    return m
+
+
+def pads(P, spread=2.4, n=26, seed=0, where=None, duckweed=True):
+    """Lily leaves on still water in a loose drift about (0, 0), a few on edge, a few in flower, and duckweed between them. Low as paper: 14 triangles a leaf. A place in
+    the game puts its held lilies here if it has them. where(x, y): False where none may lie."""
+    m, g = Mesh(), np.random.default_rng(seed+13)
+    st, done = P.skin, []
+    k = 0
+    while len(done) < n and k < 40*n:
+        k += 1
+        q = g.normal(0, .46, 2)*spread*(1.35, .85)
+        r = g.uniform(.09, .25)
+        if where and not where(*q) or any(math.hypot(q[0]-x, q[1]-y) < .80*(r+s) for x, y, s in done):
+            continue
+        done.append((*q, r))
+        a0, tip = g.uniform(0, TAU), g.random() < .14
+        tone = V(.12, .24, .06)*g.uniform(.6, 1.3) if g.random() < .93 else V(.30, .24, .08)
+        A = a0+np.linspace(.16, TAU-.16, 10)
+        c = V(*q, .018)
+        lift = lambda a, e: .006+(.05*max(0, math.cos(a-a0-2))**3 if tip else .010*math.sin(3*a))*e
+        for a, b in zip(A, A[1:]):
+            for r0, r1, k0, k1 in ((0, .62, 1.25, .92), (.62, 1., .92, .70)):
+                e = [c+spin(a)*r*r0+Z*lift(a, r0), c+spin(a)*r*r1+Z*lift(a, r1), c+spin(b)*r*r1+Z*lift(b, r1), c+spin(b)*r*r0+Z*lift(b, r0)]
+                uv = [(e_[0]*.5, st.v("hide", .3+.2*math.sin(e_[1]*3))) for e_ in e]
+                C = [tone*k0, tone*k1, tone*k1*.9, tone*k0]
+                if r0 == 0:
+                    m.tris(st.mat, e[:3], uv[:3], np.array(C[:3]), [Z]*3)
+                else:
+                    for i, j, h in ((0, 1, 2), (0, 2, 3)):
+                        m.tris(st.mat, [e[i], e[j], e[h]], [uv[i], uv[j], uv[h]], np.array([C[i], C[j], C[h]]), [Z]*3)
+        if g.random() < .09:                                # a flower, shut or open
+            for j in range(9):
+                a, o = j*TAU/9*2.1, .5+.5*(j > 4)
+                b = c+spin(a0)*r*.4
+                p = [b+Z*.02, b+spin(a-.3)*.035*o+Z*.07, b+spin(a)*.085*o+Z*(.135-.03*o), b+spin(a+.3)*.035*o+Z*.07]
+                for d in (1, -1):
+                    m.quad(st.mat, *(p if d > 0 else p[::-1]), [(0, st.v("bone", .3)), (.02, st.v("bone", .3)), (.02, st.v("bone", .5)), (0, st.v("bone", .5))], V(1.0, .78, .82)*(1 if d > 0 else .8))
+    if duckweed:
+        for i in range(n*7):
+            q = g.normal(0, .60, 2)*spread*(1.35, .85)
+            if where and not where(*q):
+                continue
+            r, a = g.uniform(.018, .045), g.uniform(0, TAU)
+            e = [V(*q, .014)+spin(a+j*TAU/5)*r*g.uniform(.7, 1.2) for j in range(5)]
+            m.poly(st.mat, e, [(p[0]*.5, st.v("hide", .3)) for p in e], V(.28, .42, .10)*g.uniform(.6, 1.2))
     return m
 
 

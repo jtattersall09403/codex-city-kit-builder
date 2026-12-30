@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.27,
-   0.24,
-   0.19
+   0.13,
+   0.115,
+   0.095
   ],
   "down": [
-   0.2,
-   0.18,
-   0.15
+   0.1,
+   0.09,
+   0.075
   ],
   "sides": [
-   0.24,
-   0.21,
-   0.17
+   0.12,
+   0.105,
+   0.085
   ]
  },
  "built": {
@@ -473,6 +473,17 @@
    "fixture": "built in"
   },
   {
+   "id": "hearth-smoke",
+   "kind": "smoke",
+   "at": [
+    0.0,
+    0.0,
+    0.9
+   ],
+   "fixture": "built in",
+   "what": "thin and grey"
+  },
+  {
    "kind": "lantern",
    "at": [
     -1.657,
@@ -578,10 +589,10 @@
   }
  ],
  "cost": {
-  "triangles": 45477,
-  "draws": 4,
+  "triangles": 79725,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 114
+  "solids": 117
  }
 }

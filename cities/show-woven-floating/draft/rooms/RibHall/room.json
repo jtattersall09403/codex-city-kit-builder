@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.27,
-   0.24,
-   0.19
+   0.13,
+   0.115,
+   0.095
   ],
   "down": [
-   0.2,
-   0.18,
-   0.15
+   0.1,
+   0.09,
+   0.075
   ],
   "sides": [
-   0.24,
-   0.21,
-   0.17
+   0.12,
+   0.105,
+   0.085
   ]
  },
  "built": {
@@ -341,8 +341,8 @@
    "role": "store",
    "id": "store4-spot",
    "position": [
-    -4.423,
-    0.272,
+    -4.41,
+    0.238,
     0.0,
     0.367
    ],
@@ -519,6 +519,17 @@
    "fixture": "built in"
   },
   {
+   "id": "hearth-smoke",
+   "kind": "smoke",
+   "at": [
+    -1.359,
+    0.1,
+    0.9
+   ],
+   "fixture": "built in",
+   "what": "thin and grey"
+  },
+  {
    "kind": "lantern",
    "at": [
     -6.611,
@@ -613,10 +624,10 @@
   }
  ],
  "cost": {
-  "triangles": 29766,
-  "draws": 5,
+  "triangles": 64678,
+  "draws": 6,
   "placed": 2,
   "models": 2,
-  "solids": 66
+  "solids": 68
  }
 }

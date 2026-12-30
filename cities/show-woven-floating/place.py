@@ -62,6 +62,18 @@ class Free:
         return None
 
 
+def islets(n, r0, r1, seed, keep=()):
+    """Reedy humps out in the marsh with swamp trees on them, so that no scene stands before an empty horizon. keep: (angle, half width) left open."""
+    g, out = np.random.default_rng(seed), []
+    for i in range(n):
+        a = math.tau*(i+g.uniform(.1, .9))/n
+        if any(abs(math.remainder(a-b, math.tau)) < w for b, w in keep):
+            continue
+        r = g.uniform(r0, r1)
+        out.append((r*math.cos(a), r*math.sin(a), g.uniform(5.5, 10.5)))
+    return out
+
+
 class Scene:
     def __init__(self, id, origin, bed=-5., shore=None):
         self.id, self.o = id, np.array([*origin, 0.], float)
@@ -70,7 +82,47 @@ class Scene:
         self.bed, self.shore = bed, shore                   # shore(x, y): the ground's height, local metres
 
     def ground(self, x, y):
-        return self.shore(np.asarray(x, float), np.asarray(y, float)) if self.shore else np.full(np.shape(x), self.bed)
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        z = self.shore(x, y) if self.shore else np.full(np.shape(x), self.bed)
+        for a, b, r in getattr(self, "isles", ()):
+            z = z+(np.maximum(z, .55)-z)*np.exp(-(((x-a)**2+(y-b)**2)/r**2)**1.5)
+        return z
+
+    def far(self, isles, seed=0, trees=2.2, reeds=9):
+        """Stand trees, shrubs and reed on the far islets."""
+        self.isles, g = list(isles), np.random.default_rng(seed)
+        k = 0
+        for a, b, r in self.isles:
+            for i in range(int(trees+g.random())+3+reeds):
+                kind = ("tree", "slim")[i % 3 == 2] if i < int(trees+g.random()) else "shrub" if i < 5 else "reed"
+                q, d = g.uniform(0, math.tau), r*(g.uniform(0, .5) if kind != "reed" else g.uniform(.75, 1.05))
+                x, y = a+d*math.cos(q), b+d*math.sin(q)
+                self.plants.append(dict(id=f"far{k}", kind=kind, at=[x, y, float(self.ground(x, y))], tall=round(float(g.uniform(*dict(tree=(11, 18), slim=(9, 14), shrub=(1.6, 3.2), reed=(2.2, 3.2))[kind])), 2), turn=round(float(g.uniform(0, 6)), 2)))
+                k += 1
+
+    def stand(self, spots, seed=0, key="stand", tall=(1.5, 2.8), clear=()):
+        """Clumps of reed close to the eye: (x, y, spread, how many). They root in the bed or stand on it, however deep. clear: (x, y, r) kept open."""
+        g = np.random.default_rng(seed)
+        for j, (x, y, r, n) in enumerate(spots):
+            for i in range(n):
+                q = np.array([x, y])+g.normal(size=2)*r*.55
+                if any(math.hypot(q[0]-a, q[1]-b) < c for a, b, c in clear):
+                    continue
+                self.plants.append(dict(id=f"{key}{j}-{i}", kind="reed", at=[*map(float, q), max(float(self.ground(*q)), -.7)], tall=round(float(g.uniform(*tall)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
+
+    def frame(self, *views, n=22, seed=0):
+        """Reed at both edges of what somebody sees from the water: (eye, look), each (x, y) in the scene's own metres."""
+        for k, (e, l) in enumerate(views):
+            a = math.atan2(l[1]-e[1], l[0]-e[0])
+            spots = [(e[0]+d*math.cos(a+s*w), e[1]+d*math.sin(a+s*w), r, c) for s in (-1, 1) for w, d, r, c in ((.62, 4.2, .75, n), (.50, 7.5, 1.0, n*2//3), (.60, 12., 1.6, n*2//3))]
+            self.stand(spots, seed+k, f"frame{k}", (1.0, 1.9), clear=((*e, 1.6),))
+
+    def drift(self, spots, P, seed=0):
+        """Drifts of lily leaves: (x, y, turn). One model for all of a scene, turned."""
+        import afloat
+        for i, (x, y, a) in enumerate(spots):
+            n = f"Lilies{i % 2}"
+            self.put(n, afloat.pads(P, 2.3, 24, seed+i) if n not in self.models else None, (x, y, 0), a, "lily leaves and duckweed on still water")
 
     def put(self, name, m=None, at=(0, 0, 0), yaw=0., what=None, big=False, sig="STAT"):
         if m is not None:
@@ -129,6 +181,31 @@ class Room:
             p = spin(yaw) @ np.array(f["at"])+at
             self.fires.append(dict(f, id=f"{id}-{i+1}" if len(F) > 1 else id, at=r3(p), light=light, fixture="built in", **({} if light else dict(why=why or "five lights reach the spot already"))))
 
+    def litter(self, *a):
+        """Loose reed underfoot (lived.litter), strewn when the room is whole, so that none lies under what stands there."""
+        self.loose = getattr(self, "loose", [])+[a]
+
+    def strew(self):
+        import lived
+        S = [(q["position"], max(q["extent"][:2])/2+.10) for q in self.reserves if not q["built"]]
+        for P, n, where, *a in getattr(self, "loose", ()):
+            def clear(g, where=where):
+                q = where(g)
+                return None if q is None or any(math.hypot(q[0]-p[0], q[1]-p[1]) < d+.22 for p, d in S) else q
+            lived.litter(self.mesh, P, n, clear, *a)
+        self.loose = []
+
+    def glow(self, id, at, colour, radius=3.2, strength=.9, what="light off the water"):
+        self.lights.append(dict(kind="glow", id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture=what))
+
+    def smoke(self, id, at): self.fires.append(dict(id=id, kind="smoke", at=r3(at), fixture="built in", what="thin and grey"))
+
+    def bed(self, id, P, row, l=1.9, w=.84, h=.36, seed=0, z=0., **k):
+        """A blanket over the berth that is called id."""
+        import lived
+        x, y, z_, a = next(q for q in self.reserves if q["id"] == id)["position"]
+        self.mesh.add(lived.blanket(P, l, w, h, row, seed, **k), (x, y, z_ if z == 0 else z), a)
+
     def day(self, id, at, radius=5.5, strength=.9, colour=(.86, .94, 1.), what="the day in the window"):
         self.lights.append(dict(kind="daylight", id=id, at=r3(at), radius=radius, strength=strength, colour=list(colour), shadow=False, fixture=what))
 
@@ -148,7 +225,7 @@ class Room:
         E = EmbreeScene()
         TriangleMesh(E, np.concatenate([q[0] for rows in self.mesh.parts.values() for q in rows]).astype("f4"))
         f, x = np.array([math.cos(angle), math.sin(angle), 0]), np.array([-math.sin(angle), math.cos(angle), 0])
-        O = np.array([np.array([*start, z])+f*skip+x*u+[0, 0, v] for u in np.linspace(-w/2-.05, w/2+.05, 15) for v in np.r_[.02, .06, np.linspace(.10, h+.03, 12)]], "f4")
+        O = np.array([np.array([*start, z])+f*skip+x*u+[0, 0, v] for u in np.linspace(-w/2-.05, w/2+.05, 15) for v in np.r_[.05, .07, np.linspace(.10, h+.03, 12)]], "f4")
         far = float(E.run(O, np.tile(f.astype("f4"), (len(O), 1)), query="DISTANCE").min())
         from furnish.put import Boxes
         from furnish_solids import boxed
@@ -188,6 +265,8 @@ def made(id):
             return sc
     from lite import shade, weather
     sc = importlib.import_module(SCENES[id]).build()
+    for r in sc.rooms:
+        r.strew()
     X, Y = np.meshgrid(np.arange(-60, 61, 3.), np.arange(-60, 61, 3.))
     Q = np.stack([X, Y, sc.ground(X, Y)], -1)
     a, b, c, d = Q[:-1, :-1], Q[:-1, 1:], Q[1:, 1:], Q[1:, :-1]
@@ -216,7 +295,7 @@ def record(sc, r):
     refs += [dict(id=sid(r.id, q["slot"]), mesh=PRE+q["leaf"], type="DOOR", slot=q["slot"], position=[round(float(v)*U, 2) for v in q["at"]], yaw=round(-math.remainder(q["looks"]+math.pi/2, math.tau), 5), scale=1., section=f"{sc.id}/{r.id}") for q in r.doors]
     lo, hi = r.mesh.bounds()
     zones = r.zones or [dict(zone="A", lo=[-r.half[0], -r.half[1], 0.], hi=[r.half[0], r.half[1], r.high], floor=round(3.4*r.half[0]*r.half[1], 1), headroom=min(r.high, 3.))]
-    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=dict(up=[.27, .24, .19], down=[.20, .18, .15], sides=[.24, .21, .17]),
+    room = dict(shell=r.id, slot=f"{sc.id}/{r.id}", title=r.title, turn=0, about=r.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=dict(up=[.13, .115, .095], down=[.10, .09, .075], sides=[.12, .105, .085]),
                 built={"for": r.whose, "by": r.folk, "holder": r.whose, "sleeps": sum(s["kind"] == "bed" for s in r.spots)}, gives=r.gives, operator=r.whose, arrival=doors[0]["arrival"], doors=doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=zones, checks={}, routes={},
                 views=r.views, uses=[], serves=r.serves, reserves=r.reserves, spots=r.spots, walls=[], windows=[], plants=r.plants, fires=r.fires, lights=r.lights, waters=r.waters, people=r.people, faults=[], refs=refs,
                 cost=dict(triangles=r.mesh.count, draws=len(r.mesh.parts), placed=len(refs), models=2, solids=len(r.mesh.boxes)+len(r.mesh.hulls)))

@@ -7,9 +7,10 @@ import afloat as A
 import bones as O
 import fields as D
 import fittings as F
+import lived as L_
 import woven as W
 from items import ITEMS
-from place import Room, Scene, r3, spin
+from place import Room, Scene, islets, r3, spin
 from stock import BASE, TUM as P, mesh
 from lite import cover, craft, wares, works
 
@@ -49,8 +50,48 @@ def build():
     # the skull lies before the door, a little aside, as if it looked at whoever comes
     d0 = np.array([LINE[1][0]-LINE[0][0], LINE[1][1]-LINE[0][1]])/math.dist(LINE[0], LINE[1])
     look = math.atan2(-d0[1], -d0[0])
-    q = b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([2.5, 2.3, 0])
-    sc.put("Skull", O.skull(P, 3.6, 2, .55), q+[0, 0, g_(sc, *q[:2])-z0-.12], look-TAU/4+.25, "the leviathan's skull", big=True)
+    # its neck comes down off the ridge beside the door and the head lies on the mud, jaw open: whoever comes in walks past its teeth
+    sk, sa = b+[LINE[0][0], LINE[0][1], 0]+spin(look) @ np.array([.75, -2.75, 0]), look-TAU/4-.30
+    sk = sk*[1, 1, 0]+[0, 0, g_(sc, *sk[:2])-.10]
+    sc.put("Skull", O.skull(P, 3.3, 2, .62), sk, sa, "the leviathan's skull", big=True)
+    neck = mesh.Mesh()
+    nape = sk+spin(sa) @ np.array([0, .10, .98])
+    a0 = top[0]+b
+    k0 = np.array([*(a0[:2]*.55+nape[:2]*.45), 0])+spin(look) @ np.array([-1.2, -.5, 0])
+    line_ = A._smooth([top[1]+b, a0+[0, 0, .05], k0*[1, 1, 0]+[0, 0, 2.55], nape-spin(look) @ np.array([.55, 0, 0])+[0, 0, .35], nape], 4)
+    O.spine(neck, P, line_, .21, 6, .40)
+    for p_, q_ in zip(line_[::3], line_[3::3]):
+        neck.hull(np.array([v+e for v in (p_, q_) for e in np.vstack((np.eye(3), -np.eye(3)))*.22]))
+    sc.put("Neck", neck, (0, 0, 0), 0., "the bones of its neck", big=True)
+    # the great ribs that nobody could use stand outside the hides, their feet in the mud, some snapped
+    cage = mesh.Mesh()
+    for i in range(7):
+        u = (i+.02)/6.04
+        pt, f_, l_, w_, h_ = path.at(u)
+        for s in (-1, 1):
+            foot = pt+l_*s*(w_+.85+.12*math.sin(i*2.1+s))
+            foot = foot*[1, 1, 0]+b*[1, 1, 0]+[0, 0, g_(sc, *(foot+b)[:2])-.35]
+            whole = {(0, 1): .36, (2, -1): .46, (3, 1): .72, (5, -1): .40, (6, 1): .55}.get((i, s), 1.)
+            R = O.rib(cage, P, foot, pt+b+[0, 0, h_+.30], .80, .17, 30+i+7*(s > 0), broken=whole)
+            for p_, q_ in zip(R[:9:4], R[4:9:4]):
+                cage.hull(np.array([v+e for v in (p_, q_) for e in np.vstack((np.eye(3), -np.eye(3)))*.13]))
+    sc.put("RibCage", cage, (0, 0, 0), 0., "the beast's ribs, standing outside its house", big=True)
+    # the camp's own ground: mud worked to a paste by feet, darker than the spit and never level
+    nx, ny, mud = 44, 32, mesh.Mesh()
+    X, Y = np.meshgrid(np.linspace(-17.5, 12.5, nx+1), np.linspace(-6.4, 10.6, ny+1))
+    e = np.clip(np.minimum(np.minimum(X+17.5, 12.5-X), np.minimum(Y+6.4, 10.6-Y))/2.2, 0, 1)*np.clip(1.35-np.hypot((X+2.5)/15, (Y-2)/8.5), 0, .35)/.35
+    rough = .022*np.sin(X*5.1+Y*1.3)*np.sin(Y*4.3-X*.7)+.014*np.sin(X*11+2*Y)*np.sin(9*Y)
+    mud.grid(P.earth, np.stack([X, Y, sc.ground(X, Y)+.030*e-.07*(1-e)**2+rough*e], -1), np.stack([X/2.2, Y/2.2], -1), (np.array([.20, .145, .10])*(1+9*rough[..., None]))*(1-.15*np.sin(X*.9)*np.sin(Y*1.1))[..., None], True)
+    sc.put("CampMud", mud, (0, 0, 0), 0., "trodden mud", big=True)
+    # trodden in about the door: small bones, a stretched hide, spears of cane, pots
+    near = b+[LINE[0][0], LINE[0][1], 0]
+    for i, (x, y, a) in enumerate(((3.1, -1.3, .3), (4.4, .3, 1.9), (2.2, -2.7, 4.0), (5.6, -2.0, 2.6), (2.6, 2.9, 1.1))):
+        p = near+spin(look) @ np.array([x, y, 0])
+        sc.put("LooseBones", loose_bones(P) if i == 0 else None, p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])], a, "gnawed bones trodden into the mud")
+    p = near+spin(look) @ np.array([-.4, 3.1, 0])
+    sc.put("SmallHide", L_.scraped(P, 1.15, 1.6, 2, (.62, .44, .30)), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.03], look+TAU/4+.3, "a hide laced in a frame to dry")
+    p = near+spin(look) @ np.array([.9, 2.6, 0])
+    sc.put("CreelCamp", F.creel(P, 1.0, .34, 4), p*[1, 1, 0]+[0, 0, g_(sc, *p[:2])-.02], 0., "an eel trap")
     # behind the house the bare ribs run on into the water, lower and lower, some broken
     tail = bare(P)
     sc.put("BeastTail", tail, b, 0., "the ribs and the back that nobody has roofed", big=True)
@@ -95,6 +136,11 @@ def build():
     sc.put("Weir", D.weir(P, [(13.2, 4.2), (15.4, 5.6), (17.8, 6.2), (20.2, 5.8)], -1.8, .75, 3, broken=.2), (0, 0, 0), 0., "stakes and withies that turn the fish")
     sc.put("Stairs", works_plank(P), (-17.9, -3.4, 0), .35, "a trunk laid to land by")
     sc.lamp("LampPost", F.lamp(P, "post", seed=2), (-12.6, 4.4, g_(sc, -12.6, 4.4)), .8, "lamp-post", what="a gourd lamp on a post")
+    for i, (x, y, r, n) in enumerate(((-11.6, 6.8, 1.0, 12), (-14.6, 6.0, 1.2, 14), (-7.6, 8.6, 1.0, 10), (6.4, 6.6, .9, 10), (-15.6, -2.4, .8, 8), (-10.0, 8.8, 1.2, 12))):
+        sc.stand([(x, y, r, n)], 30+i, f"camp{i}", (1.3, 2.2))
+    sc.drift([(-19.0, -14.6, .3), (-15.4, -17.0, 1.7), (17.6, 12.8, .9), (14.0, 14.6, 2.4)], P, 3)
+    sc.frame(((-20, -20), (-1, -3)), ((21, 16), (2, 1)), n=14)
+    sc.far(islets(14, 42, 62, 5), 5, trees=3.8)
     # ---- the reed they hide in
     g = np.random.default_rng(14)
     n = 0
@@ -125,6 +171,15 @@ def build():
             print("no ground for a plant at", x, y)
     sc.rooms = [rib_hall(), hut_room()]
     return sc
+
+
+def loose_bones(P):
+    m, g = mesh.Mesh(), np.random.default_rng(3)
+    for i in range(9):
+        p, d = np.array([*g.normal(0, .55, 2), .02]), W.spin(g.uniform(0, TAU))*g.uniform(.10, .30)+Z*g.uniform(-.03, .05)
+        k = g.uniform(.018, .036)
+        cover.bundle(m, [p-d, p-d*.8, p, p+d*.8, p+d], [k*1.7, k, k*.85, k, k*1.6], P.skin, tie=2, sides=6, row="bone", col=np.array((.92, .86, .72))*g.uniform(.6, 1.05), rope=0, pinch=.97)
+    return m
 
 
 def bare(P):
@@ -285,6 +340,27 @@ def rib_hall():
     for i, (u, s) in enumerate(((.27, 1), (.43, 1), (.70, 1), (.70, -1), (.875, 1), (.875, -1))):
         q, a = at(u, s, .62)
         r.add(F.berth(P, 1.85, .84, .34, i), q, a, id=f"bed{i+1}")
+    for i, k in enumerate(("bark", None, "red", None, "bark", "teal")):
+        if k:
+            r.bed(f"bed{i+1}", P, k, 1.85, .84, .34, i, long=.55, tone=np.array(L_.CLOTHS[k])*.7)
+        else:
+            x, y, _, a = next(q for q in r.reserves if q["id"] == f"bed{i+1}")["position"]
+            c, R_ = np.array([x, y, 0]), spin(a)
+            L_.pelt(m, P, lambda px, py, c=c, R_=R_: c+R_ @ np.array([.25+py, px, .415+.02*math.sin(px*9)*math.sin(py*7)-.8*max(0, -px-.40)]), 1.05, 1.30, (.46, .30, .19), i, lambda px, py: Z)
+    on = lambda u, s, z: (lambda k: path.skin("loaf")[0](u, k if s > 0 else 1-k)-path.skin("loaf")[1](u, k if s > 0 else 1-k)*.13)(W._height_s(path, "loaf", u, z))
+    for i, (u, s, what) in enumerate(((.18, 1, ("coil", "bag", "teeth")), (.34, 1, ("net", "coil", "gourd")), (.60, 1, ("bag", "coil", "teeth")), (.84, 1, ("coil", "bark", "bag")), (.66, -1, ("teeth", "bag", "coil")), (.92, -1, ("net", "coil")))):
+        p, f, l, w, h = path.at(u)
+        m.add(L_.pegs(P, 1.25 if len(what) == 3 else .85, what, i), on(u, s, 1.72), math.atan2(l[1]*s, l[0]*s)-TAU/4)
+    for i, (u, s) in enumerate(((.50, 1), (.76, -1))):      # what they are proudest of, pegged to the wall
+        p, f, l, w, h = path.at(u)
+        L_.pelt(m, P, lambda px, py, u=u, s=s, f=f: on(u+px/path.L, s, 1.62+py), 1.05, 1.35, ((.52, .30, .16), (.34, .28, .24))[i], 4+i, lambda px, py, l=l, s=s: -l*s+Z*-.1)
+    for i, (u0, u1, s) in enumerate(((.08, .20, 1), (.22, .34, -1), (.44, .54, 1), (.56, .68, -1), (.80, .92, 1), (.38, .50, -1))):
+        q0, q1 = (path.at(u)[0]+path.at(u)[2]*s*path.at(u)[3]*.62+Z*path.at(u)[4]*.80 for u in (u0, u1))
+        L_.line(m, P, q0, q1, ("fish", "herb", "both", "fish", "herb", "fish")[i], 20+i)
+    m.add(L_.scraped(P, .85, 1.2, 5), *(lambda q: (q[0], q[1]))(at(.555, 1, .30)))
+    m.add(L_.rolls(P, 4, 1.2, .10, 8), *at(.955, -1, .52))
+    r.smoke("hearth-smoke", path.at(.55)[0]+Z*.9)
+    r.litter(P, 330, lambda g: (lambda u, k: tuple((path.at(u)[0]+path.at(u)[2]*path.at(u)[3]*k)[:2]))(g.uniform(.03, .97), g.uniform(-.9, .9)), 6, .38)
     for u, o in ((.355, .55), (.795, .62)):
         p, f, l, w, h = path.at(u)
         r.add(F.curtain(P, 2*w-.35, 2.05, int(u*9), open_=o), p, math.atan2(l[1], l[0]))
@@ -332,6 +408,18 @@ def hut_room():
         r.add(F.berth(P, 1.75, .74, .28, 5+i), spin(q) @ np.array([1.50, 0, 0]), q-TAU/4, id=f"bed{i+1}")
     r.add(F.low_table(P, w=.66, h=.32, seed=4, round=True), (0, .25, 0), 0., id="table")
     r.lamp(F.lamp(P, "rope", .5, 3, .7), (0, .2, 2.5), 0., "lamp1")
+    T = W.Turn(2.06, 2.66, "hump")
+    for i, (a, what) in enumerate(((TAU/4+.38, ("coil", "net", "teeth")), (TAU/4-.45, ("bag", "coil", "gourd")))):
+        m.add(L_.pegs(P, 1.0, what, i), *L_.wall(T, a, 1.60, .20))
+    for i, q in enumerate((.42, 2.72)):
+        c = spin(q) @ np.array([1.50, 0, 0])
+        L_.pelt(m, P, lambda px, py, c=c, q=q: c+spin(q-TAU/4) @ np.array([.20+py, px, .345+.018*math.sin(px*9)*math.sin(py*7)-.8*max(0, -px-.35)]), .92, 1.15, ((.50, .32, .20), (.38, .28, .21))[i], i, lambda px, py: Z)
+    for i, (a0, a1, k) in enumerate(((2.35, 1.75, "fish"), (1.55, .75, "herb"), (3.4, 2.6, "herb"))):
+        L_.across(m, P, T, a0, a1, 2.12, k, 4+i, .34)
+    m.add(L_.scraped(P, .62, .86, 3), *L_.wall(T, 1.10, .1, .28))
+    L_.on_wall(m, P, T, 2.42, 1.35, .55, .70, (.44, .30, .20), 3)
+    r.smoke("pot-smoke", (0, .25, .42))
+    r.litter(P, 170, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 1.95*math.sqrt(g.uniform(.05, 1))), 6, .42)
     r.goods("supper", dict(on="table"), "kitchen", ITEMS["meat"], "a joint, a knife and a claw they are carving", "few")
     r.by_wall("sack", "tied sack", TAU/4, "salt for the hides", skip=.7)
     r.by_wall("jar", "murk jar", -.50, "water", skip=.7)

@@ -7,19 +7,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.27,
-   0.24,
-   0.19
+   0.13,
+   0.115,
+   0.095
   ],
   "down": [
-   0.2,
-   0.18,
-   0.15
+   0.1,
+   0.09,
+   0.075
   ],
   "sides": [
-   0.24,
-   0.21,
-   0.17
+   0.12,
+   0.105,
+   0.085
   ]
  },
  "built": {
@@ -428,8 +428,8 @@
    "role": "dressing",
    "id": "rug2-spot",
    "position": [
-    -2.35,
-    -0.35,
+    -2.55,
+    -0.55,
     0.0,
     0.3
    ],
@@ -441,18 +441,34 @@
    "built": false
   },
   {
-   "role": "dressing",
-   "id": "rug3-spot",
+   "role": "store",
+   "id": "store6-spot",
    "position": [
-    1.0,
-    2.5,
+    3.583,
+    -0.072,
     0.0,
-    0.6
+    1.551
    ],
    "extent": [
-    0.98,
-    2.209,
-    0.044
+    0.904,
+    0.8130000000000001,
+    1.033
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store7-spot",
+   "position": [
+    1.872,
+    3.264,
+    0.0,
+    2.621
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
    ],
    "built": false
   }
@@ -626,10 +642,10 @@
   }
  ],
  "cost": {
-  "triangles": 30470,
-  "draws": 6,
+  "triangles": 44640,
+  "draws": 8,
   "placed": 3,
   "models": 2,
-  "solids": 128
+  "solids": 134
  }
 }

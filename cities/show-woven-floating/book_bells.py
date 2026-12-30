@@ -6,11 +6,12 @@ import numpy as np
 import afloat as A
 import bells as B
 import fittings as F
+import lived as L_
 import paint as PT
 import woven as W
 from items import ITEMS
 from lite import cover, craft, works
-from place import Room, Scene, Yard, r3, spin
+from place import Room, Scene, Yard, islets, r3, spin
 from stock import AGA as P
 
 TAU, RAFT = math.tau, A.RAFT
@@ -106,6 +107,19 @@ def build():
     for i, (x, y) in enumerate(((-2.0, -12.6), (12.6, -5.4), (-13.0, 5.2))):
         sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
     sc.lamp("LampPost", lamps[1], t+[1.5, 3.2, RAFT], 1.0, "lamp-post", what="a gourd lamp on a post")
+    # from tower to tower: washing and bells; what lies about on the rafts
+    for i, (a, b, k) in enumerate(((t+[1.6, 1.6, 5.4], v+[-.9, .4, 5.2], "bell"), (c+[-3.2, -2.6, 3.6], t+[-1.2, 1.9, 5.0], "cloth"))):
+        sc.put(f"HighLine{i}", L_.line(mesh_(), P, a, b, k, 3+i, drop=.55), (0, 0, 0), 0., "bells on a line from roof to roof" if i == 0 else "washing on a line from roof to roof")
+    for i, (p, a) in enumerate(((t+[-3.0, -1.6, RAFT], .4), (t+[-2.5, -2.4, RAFT], 1.7), (c+[4.4, 1.6, RAFT], .9), (c+[-4.6, 1.2, RAFT], 2.2))):
+        sc.put("BookCrate", crate(P) if i == 0 else None, p, a, "salvaged books in a crate, a hide tied over them")
+    sc.put("CreelRaft", F.creel(P, 1.0, .32, 2, lie=True), t+[-1.1, -3.3, RAFT], .2, "an eel trap")
+    sc.put("CreelRaft", None, c+[2.6, -4.7, RAFT], 1.)
+    sc.put("RollsRaft", L_.rolls(P, 4, 1.4, .10, 3), c+[3.4, 3.9, RAFT], .8, "hides rolled for painting")
+    sc.put("BoatReed", A.boat(P, 4.6, 1.1, 4, age=.3), (-12.4, -5.6, 0), 1.9, "a boat of bundled reed")
+    sc.stand([(177.2-200, -15.2, 1.4, 34), (174.2-200, -5.2, 1.3, 26), (182.8-200, -16.4, 1.3, 20), (170.-200, -13., 2., 20), (221.5-200, -26.5, 1.3, 26), (229.-200, -18.5, 1.4, 26), (217.-200, -25.5, .9, 12), (-10., -14.5, 1.2, 16)], 5, clear=((-24, -10, 1.7), (24, -22, 1.7)))
+    sc.drift([(-19.4, -11.6, .3), (-18.6, -5.8, 1.7), (-14.8, -10.6, .9), (19.0, -19.0, 2.4), (18.4, -14.4, .4), (13.4, -15.6, 2.), (-15., 3.6, 1.)], P, 3)
+    sc.frame(((-24, -10), (0, 2)), ((24, -22), (-1, 1)))
+    sc.far(islets(14, 44, 62, 9), 9, trees=3.8)
     g = np.random.default_rng(8)
     n = 0
     while n < 60:
@@ -127,6 +141,24 @@ def build():
     sc.yards = [y]
     sc.rooms = [tower_room(), bell_room(), rider_room()]
     return sc
+
+
+def mesh_():
+    from stock import mesh
+    return mesh.Mesh()
+
+
+def crate(P):
+    """Books saved from the wet: a crate of split boards, a painted hide roped down over it."""
+    from stock import BASE
+    from lite import wares
+    m = wares.crate("roots", P.wood, BASE["goods"], .86, .58, .46, 3)
+    S = lambda x, y: np.array([x, y, .52+.05*math.sin(x*7)*math.cos(y*5)-.9*max(0, abs(x)-.44)-.9*max(0, abs(y)-.30)])
+    L_.pelt(m, P, S, 1.25, 1.0, (.62, .44, .30), 4, lambda x, y: np.array([.6*np.sign(x)*(abs(x) > .4), .6*np.sign(y)*(abs(y) > .28), 1.]))
+    for x in (-.22, .24):
+        craft.rope(m, [(x, -.33, .10), (x, -.32, .50), (x, 0, .585), (x, .32, .50), (x, .33, .10)], .012, P.fibre, sides=4)
+    m.solid((0, 0, .27), (.9, .62, .54))
+    return m
 
 
 def posts(P, w, h):
@@ -221,12 +253,26 @@ def tower_room():
     r.add(PT.panel(P, 1.5, 1.7, 5, "sails"), (-1.38, .55, 0), 1.25)
     r.add(F.round_shelf(P, TOWER["r"]-.24, 2.45, 3.45, (.42, .86, 1.30), .27, 3, radius=lambda z: 2.17-.10*z), (0, 0, 0), 0., id="shelf")
     r.add(F.berth(P, 1.75, .74, .34, 6), (-.35, 1.52, 0), .12, id="bed")
-    r.add(F.low_table(P, w=.72, h=.36, seed=4, round=True), (-.35, -.05, 0), 0., id="table")
+    r.add(F.round_desk(P, 5, .92, .46, .62), (1.58, -.36, 0), -.24-TAU/4, id="table")
+    T = W.Turn(TOWER["r"]-.24, 4.76, "dome")
+    p, a = L_.wall(T, 1.72, 2.0, .34)
+    r.add(F.hung_shelf(P, 1.45, .27, .55, 1, .4, 3), (p[0], p[1], 2.25), a, id="high")
+    m.add(F.old_books(P, .55, .24, .19, 5), p+spin(a) @ np.array([-.36, .01, 1.70-p[2]]), a)
+    r.bed("bed", P, "teal", 1.75, .74, .34, 6, long=.5)
+    L_.across(m, P, T, .10, -1.02, 2.10, "leaves", 3, .34)
+    L_.across(m, P, T, 2.65, 3.75, 2.55, "herb", 3)
+    for q, z, k, o in ((-.86, 0, 1., .36), ):
+        m.add(L_.scrolls(P, .17, .34, 9, 2), L_.wall(T, q, z+.03, o)[0]-[0, 0, .03])
+    for i, (x, y) in enumerate(((1.10, -.98), (1.30, -1.13), (1.12, -1.22), (.94, -1.12), (1.42, -.94))):
+        L_.pot(m, P, (x, y, 0), .055+.012*(i % 3), .09+.02*(i % 2), P.paints[i])
+    L_.spatter(m, P, (.55, -.75), .5, 22, .030)             # paint walked into the mat
+    r.litter(P, 60, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.0*math.sqrt(g.uniform(.3, 1))), 6, .4)
     r.lamp(F.lamp(P, "rope", 1.35, 3), (-.1, 0, 4.4), 0., "lamp1")
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.9, -.85, 2.75), .7)
     r.day("window-a", (1.45, .7, 2.0), 4., .7)
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
     lots(r, "shelf", ("volumes", "charts", "volumes"), "mission books they have finished with, some with a lesson in them", "for sale")
+    r.goods("high-books", dict(on="high.tier0"), "household", ITEMS["books"]+ITEMS["curios"][:2], "books he will not sell, a shell and a candle end", "full")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "some")
     r.stand("chest", "small lidded basket", -.42, "scrolls of calm and of fear, written while the buyer waits", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.stand("jar", "tall jar", -2.66, "lamp oil", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
@@ -264,10 +310,15 @@ def bell_room():
     m, rad, ends = B.bell_inside(P, **BELL, seed=1, door=-TAU/4)
     r = Room("BellRoom", "A bell of books", m, (1.7, 1.7), 2.7, "the scholar of the first tower", "shop", "a dry round room six metres under the lake, with books from floor to crown", "book-bells")
     r.door("bell-sleeve", *ends[0], "LeafPaint", "up the ladder to the tower", partner="tower-hatch")
-    for i, (a0, a1) in enumerate(((-.62, .95), (1.18, 1.98), (2.20, 3.76))):
+    m.add(B.stopped(P, .56, 3), W.spin(2.62)*(rad(.98)-.02)+[0, 0, .98], 2.62-TAU/4)
+    for i, (a0, a1) in enumerate(((-.62, .95), (1.18, 1.98), (3.04, 3.92))):
         r.add(F.round_shelf(P, BELL["r"]-.14, a0, a1, (.18, .62, 1.06, 1.50) if i != 1 else (1.20, 1.62), .27, i, radius=rad), id=f"case{i}")
         lots(r, f"case{i}", ("volumes", "volumes", "charts", "curios"), "the missionaries' books, dried and mended; a shell or a skull holds a row up", skip=((1, 1),) if i == 0 else ())
     r.add(F.round_desk(P, 3, 1.05, .52, .68), (0, 1.52, 0), 0., id="desk")
+    for i, (x, y, a, k) in enumerate(((-.72, .52, .4, 3), (-.98, .22, 1.3, 2), (.95, .95, 2.2, 3))):       # what he has out, laid flat where he left it
+        for j in range(k):
+            m.add(flat_book(P, i*7+j), (x+.012*j, y-.01*j, .034+.062*j), a+.25*j)
+    r.litter(P, 26, lambda g: (float(g.uniform(-1.6, 1.6)), float(g.uniform(-1.5, 1.3))), 6, .35)
     r.goods("open-book", dict(on="desk"), "papers", ITEMS["scholar"], "a book half copied, a pen, ink and a cup", "some")
     r.store("chair", "woven chair", .05, .80, "one chair: a bell has one reader", TAU/2, (.8, .8, 1.2), "seat", user="the scholar")
     r.lamp(F.lamp(P, "rope", .62, 5), (0, .1, 2.86), 0., "lamp1")
@@ -281,22 +332,35 @@ def bell_room():
     return r
 
 
+def flat_book(P, seed=0):
+    """An old book lying shut, past reading."""
+    from stock import mesh
+    m, g = mesh.Mesh(), np.random.default_rng(seed)
+    w, d, h = g.uniform(.19, .24), g.uniform(.26, .32), g.uniform(.045, .062)
+    c = np.array([(.42, .13, .10), (.16, .24, .26), (.46, .32, .16), (.26, .20, .15), (.22, .28, .15)][seed % 5])*g.uniform(.9, 1.3)
+    craft.member(m, (0, -d*.475, h*.5), (0, d*.475, h*.5), w*.95, h*.8, P.skin, "bone", end="bone", arris=0, col=(.62, .52, .36))
+    for z in (.004, h):
+        craft.member(m, (0, -d/2, z), (0, d/2, z), w, .009, P.skin, "hide", end="hide", arris=0, col=tuple(c*.8))
+    craft.member(m, (-w/2-.003, -d/2, h/2), (-w/2-.003, d/2, h/2), .010, h, P.skin, "hide", end="hide", arris=0, col=tuple(c*.7))
+    return m
+
+
 def rider_room():
     R, H = CONE["r"], CONE["h"]
     m, ends = W.round_inside(P, R, H, "cone", "none", doors=(-TAU/4,), age=.35, seed=4, bays=9, hoops=4, floor="mat")
     from lite import cover
     T = W.Turn(R-.24, H-.24, "cone")
     S, out = T.surface(0, TAU, 0, .96)
-    cover.skin(m, S, P.fibre, "reed", lambda u, t: -out(u, t), wide=.6, high=1.1, along="t", col=lambda u, t: P.age(.4)*(.62-.20*t), seed=4)
+    cover.skin(m, S, P.fibre, "reed", lambda u, t: -out(u, t), wide=.6, high=1.1, along="t", col=lambda u, t: P.age(.5)*(.46-.20*t), seed=4)
     V = [PT.blade(P, 3.5, .92, 40+i) for i in range(9)]     # the rafts' own backs and edges between the poles, where the paint shows through
     g = np.random.default_rng(5)
-    for i in range(9):
-        a = i*TAU/9
-        if abs(math.remainder(a+TAU/4, TAU)) < .5:
-            continue
-        for z in (.05, .40):
-            t0, t1 = T.height(z*H), T.height((z+.33)*H)
-            p, q = T.at(a, t0, -.10), T.at(a, t1, -.10)
+    for z, n_, o_ in ((.0, 13, -.07), (.31, 10, -.13), (.60, 9, -.18)):          # side by side and lapping, as they stand outside
+        for i in range(n_):
+            a = (i+.5*(n_ == 10)+float(g.uniform(-.14, .14)))*TAU/n_
+            if z == 0 and (abs(math.remainder(a+TAU/4, TAU)) < .34 or .42 < a % TAU < 1.36):
+                continue
+            t0, t1 = T.height(z*H), T.height(min(.97, z+.36)*H)
+            p, q = T.at(a, t0, o_-.03*(i % 2)), T.at(a, t1, o_-.03*(i % 2))
             up = (q-p)/np.linalg.norm(q-p)
             W.tilt(m, V[int(g.integers(9))], p+up*1.76, up, np.cross(-out(a/TAU, .3), up))
     r = Room("RiderRoom", "The riders' hall", m, (2.9, 2.9), 7.0, "the eldest of the riders", "hall", "the living sleep and paint inside the rafts of their dead", "book-bells")
@@ -313,7 +377,21 @@ def rider_room():
     r.add(F.bench(P, 1.7, .46, .40, 4), spin(-.62) @ np.array([3.3, 0, 0]), -.62-TAU/4, id="bench1")
     r.add(F.bench(P, 1.7, .46, .40, 7), spin(1.62) @ np.array([1.75, 0, 0]), 1.62-TAU/4, id="bench2")
     r.add(PT.panel(P, 1.9, 1.7, 9, "steps"), spin(4.02) @ np.array([2.75, 0, 0]), 4.02+.35)
-    r.add(F.low_table(P, 1.4, .66, .38, 5), spin(2.02) @ np.array([3.35, 0, 0]), 2.02-TAU/4, id="paint-table")
+    r.add(L_.trestle(P, 2.7, .62, 34), spin(2.02) @ np.array([2.95, 0, 0]), 2.02-TAU/4+.12)
+    r.reserves.append(dict(role="top", id="paint-table", position=r3([*(spin(2.02) @ np.array([2.95, 0, 0])+spin(2.02-TAU/4) @ np.array([-.85, .05, 0]))[:2], .74, 2.02-TAU/4+.12]), extent=[.7, .5, .7], built=True, top=0.))
+    for i, k in enumerate(("red", "teal")):
+        r.bed(f"bed{i+1}", P, k, 1.95, .84, .36, 8+i, long=.55)
+    for i, (a, z) in enumerate(((.52, 2.05), (.66, 2.42), (.80, 2.02), (.94, 2.45), (1.08, 2.08), (1.22, 2.44))):      # the faces they carve, where the stair passes them
+        t = T.height(z)
+        W.set_in(m, L_.mask(P, i, .40+.05*(i % 2)), T.at(a, t, -.27), -T.out(a, t))
+    for i, (a, k) in enumerate(((2.55, ("coil", "bag", "red")), (3.95, ("net", "gourd", "shell")))):
+        t = T.height(1.75)
+        W.set_in(m, L_.pegs(P, 1.2, k, i), T.at(a, t, -.30), (-T.out(a, t))*[1, 1, .3])
+    L_.line(m, P, T.at(2.3, T.height(3.0), -.6), T.at(3.6, T.height(3.0), -.6), "leaves", 9)
+    m.add(L_.rolls(P, 3, 1.0, .09, 5, "mat"), spin(.18) @ np.array([3.2, 0, 0]), .18-TAU/4)
+    m.add(L_.scrolls(P, .18, .36, 7, 4), spin(1.36) @ np.array([3.35, 0, 0]))
+    r.smoke("hearth-smoke", (0, 0, .7))
+    r.litter(P, 150, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 3.9*math.sqrt(g.uniform(.08, 1))), 6, .45)
     r.lamp(F.lamp(P, "rope", 2.2, 3), (0, 0, 7.4), 0., "lamp1")
     r.lamp(F.lamp(P, "rope", .5, 6), spin(a1+1.9) @ np.array([rl-1.0, 0, 0])+[0, 0, zl+2.3], 0., "lamp2")
     r.add(F.strings(P, 9, 1.5, 1.9, 5, "bell"), (0, .2, 5.2), .6)
