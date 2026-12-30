@@ -1,8 +1,8 @@
-"""What grows: running root and bark, the skin it closes into, marsh mud, heartwood cut by hand, scraped hide, Hist sap, and the flesh, cap and light of a giant fungus.
+"""What grows: running root and bark, the skin it closes into, marsh mud, heartwood cut by hand, wicker, Hist sap, and the flesh, cap and light of a giant fungus.
 
     from sheets import root
     colour, height, shine, metres = root.strand()              the grain runs along U, the way a root grows
-    colour, height, shine, metres, _, glow = root.sap()        `hide`, `sap`, `amber` and `glow` give light: save them with glow=
+    colour, height, shine, metres, _, glow = root.sap()        `sap`, `amber` and `glow` give light: save them with glow=
 
 Painted as root grows: hundreds of strands, each with its own path, thickness and colour, the nearer over the further. From Teel-Fen (strand, skin, mud,
 amber) and the root-canopy lane (the rest). A second people changes `seed` and the vertex colour, or adds a setting here.
@@ -14,6 +14,7 @@ from scipy import ndimage as ndi  # noqa: F401
 
 from . import field
 from .field import blur, ease, mix, noise
+from .hide import laced as hide  # noqa: F401   its old address still answers
 
 lin = lambda *c: ((np.array(c, "f4")/255+.055)/1.055)**2.4
 
@@ -170,22 +171,6 @@ def heart(N=2048, metres=2.4, seed=71):
     C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
     C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.22+.10*ease(H, -1, .3), 0, 1).astype("f4"), metres, "wood", .6)
     return C, h, shine, metres
-
-
-def hide(N=1024, seed=81):
-    """Scraped hide sewn on withies with the light behind it: amber, thick at its seams, veined."""
-    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
-    cloud, vein = noise(seed, 1, 14, 1.5, shape=(N, N)), abs(noise(seed+1, 2, 40, 1.5, shape=(N, N)))
-    v = np.clip(1-vein*3.4, 0, 1)**1.6
-    seam = np.exp(-((((xx*2+.02*np.sin(yy*19)) % 1)-.5)/.030)**2)
-    stitch = seam*(np.sin(yy*2*math.pi*22) > .1)
-    fine = noise(seed+2, 40, 400, .6, shape=(N, N))
-    k = np.clip(.68+.11*cloud-.20*v-.42*seam, .04, 1)
-    C = mix(lin(74, 48, 26), lin(186, 128, 66), k)*(1+.07*fine)[..., None]
-    C = mix(C, lin(52, 38, 26), stitch*.85)
-    G = mix(lin(64, 22, 5), lin(246, 158, 58), k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
-    h = (.0016*v+.0040*stitch+.0016*seam+.0002*fine+.0011*cloud).astype("f4")
-    return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")
 
 
 def wicker(N=1024, metres=1.2, seed=141, rows=46, stakes=12):

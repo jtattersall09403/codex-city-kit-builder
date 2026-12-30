@@ -34,7 +34,12 @@ At most three tries for one study. `google/nano-banana-3` at 1K, 16 to 9, costs 
 
 ## Studies later on
 
-For a room, a space or a hard corner, give the place's own built pictures as reference images, so that shape and layout stay as they are built and the study shows only what is missing: finish, depth, wear, what stands there. A study is a guide to character and level of detail, never a list of objects to copy.
+For a room, a space or a hard corner that already stands in any form, make the study from your own picture of it. Study and render then share one plan and one eye, can be laid side by side, and what differs is the list of work. Eight kits made theirs so, and nearly every one was kept at the first try.
+
+1. Draw the view with the explorer, or your own working renderer, from the eye you will be judged at.
+2. Push the picture: this repository is public, so its raw address serves as `image_urls` and nothing has to be sent up.
+3. Give it to `google/nano-banana-3/edit` with "keep its camera, layout and large shapes, and show it finished at the highest level of modelled detail", then the materials, the things, the wear and the light by name, and what must not be there.
+4. Look in it for your own faults. What the study took over from a poor draft (a squared end, a boulder of a head) is yours to cure: name it under `leave`. A study is a guide to character and level of detail, never a list of objects to copy.
 
 The surest way, for a scene or a room that already stands in any form: draw it with the explorer, upload that picture and give it to `google/nano-banana-3/edit` with "keep its camera, layout and large shapes, and show it finished at the highest level of modelled detail", then the materials, the things and the light by name. Study and render then lie edge on edge, and what differs is the list of work. Look for your own faults in it too: what the study took over from a poor draft (a squared end, a boulder of a head) is yours to cure.
 
@@ -42,11 +47,11 @@ The surest way, for a scene or a room that already stands in any form: draw it w
 
 The owner has ruled this several times, last on 30 December 2026: the judging is "done in part based on the whole image and in part by doing a grid-based zoom in across the whole thing to catch the fine detail. grid based zoom on the reference image, then an agent decides what it shows and which bit of the image of the thing we've built it is supposed to correspond to, then it zooms in on that bit of our image so as to be able to compare the two." It is done for every study, in every round, in this order:
 
-1. **Draw** your own render from the study's height and angle, 2560 pixels wide, with closer ones for what is far off in it.
+1. **Draw** your own render from the study's height and angle, 2560 pixels wide, with closer ones for what is far off in it. `QUICK=1` before your `look.py` draws it in seconds (`lite/quick.py`).
 2. **A fresh reader** starts, a subagent that built nothing and is told nothing of what was hard. Its whole message (the row's "leave" is in the form it opens): "Hold RENDER against STUDY by `python tools/closeup.py --help`, steps 1 to 3, in the folder DIR, for the names NAME in STUDIES.json. Open every picture the tool makes. Return only what is short, worst first."
 3. The reader judges **the whole** first, then goes over **the study square by square**: it says what each of the twelve squares shows, finds the place in your picture that is meant to be that thing, wherever it is, and compares the two enlarged. The pair must show the same thing: a tree in the study is held against our tree, or not counted, never against an arch.
 4. The tool writes the verdict from the reader's scores: `equal` when the whole, and the mean of the squares that count, reach 95 per cent of the study's **quality and detail**. **You never write a verdict yourself.**
-5. **Cure** what is short, at the lowest level that owns it, and draw and read again. What the squares show is remembered, so a later round only looks at the pairs.
+5. **Cure** what is short, at the lowest level that owns it, and draw and read again. Start at the sheets that the most surface wears: in the ship kit, one change to the planks brought the pictures nearer than any model did. Crop your picture to each thing the reader points out before you cure it: the cause is mostly one plain thing that the whole picture hides. What the squares show is remembered, so a later round only looks at the pairs.
 
 `tools/studied.py check` refuses an `equal` that no reader's squares stand behind, and so do `tools/handover.py check` and with it every hand-over, of a kit or of a place.
 

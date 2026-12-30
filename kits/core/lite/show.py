@@ -3,7 +3,7 @@
 Seconds a view on four cores: low samples plus the denoiser. Textures are used where the sheet folder
 has them, else the flat preview colour, so a coarse build shows the moment it exists.
 """
-import math, time
+import math, os, time
 from pathlib import Path
 import numpy as np
 
@@ -107,6 +107,7 @@ class Stage:
         o = self.b.data.objects.new(name, self.data[name]); o.location = at; o.rotation_euler = (0, 0, yaw); o.scale = np.broadcast_to(scale, 3).tolist(); self.s.collection.objects.link(o); return o
 
     def shoot(self, path, eye, aim, lens=28, size=(1500, 940), spp=24, exposure=0.):
+        if os.environ.get('QUICK', '0') != '0': from . import quick; return quick.shoot(self, path, eye, aim, lens, size, exposure)          # seconds a view: lite/quick.py
         b = self.b; from mathutils import Vector
         for o in [o for o in b.data.objects if o.type == 'CAMERA']: b.data.objects.remove(o)
         c = b.data.cameras.new('c'); c.lens = lens; c.clip_end = 3000; c.clip_start = .05; o = b.data.objects.new('c', c); o.location = eye; o.rotation_euler = (Vector(aim)-Vector(eye)).to_track_quat('-Z', 'Y').to_euler(); self.s.collection.objects.link(o); self.s.camera = o

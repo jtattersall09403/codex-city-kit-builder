@@ -284,17 +284,18 @@ def _model(path):
 
 
 def rooms(draft):
-    """(name, rows for report(), seeds, models that are not there) of each room of the last export, in the room's own metres. Its placements are in game units, its turns run with the clock."""
+    """(name, rows for report(), seeds, models that are not there) of each room of the last export, in the room's own metres. Placements default to game units and clockwise yaw. The explorer also takes metres and counter-clockwise yaw."""
     import json
     from pathlib import Path
     d = Path(draft); files = {f.stem: f for f in (d/'Data').rglob('*.nif') if '_lod_' not in f.name}; made = {}
     for f in sorted((d/'rooms').glob('*/room.json')):
         r = json.loads(f.read_text()); out = []; gone = set()
+        local = r.get("ref_frame") == "metres-ccw"
         for q in r.get('refs') or []:
             k = q.get('mesh') or q['key']; size = q.get('scale', 1)
             if k not in files: gone.add(k); continue
             if k not in made: made[k] = _model(files[k])
-            t, s, roof = made[k]; out.append(stand(k, t, s, (k, *(np.array(q.get('position') or q['pos'])/U), -(q['yaw'] if 'yaw' in q else q['turn']), None, *([size]*3 if np.isscalar(size) else size)), roof))
+            t, s, roof = made[k]; out.append(stand(k, t, s, (k, *(np.array(q.get('position') or q['pos'])/(1 if local else U)), (1 if local else -1)*(q['yaw'] if 'yaw' in q else q['turn']), None, *([size]*3 if np.isscalar(size) else size)), roof))
         yield f.parent.name, out, [p[:3] for p in [r.get('arrival'), *(x.get('arrival') for x in r.get('doors') or []), *(r.get('checks') or {}).values()] if p], gone
 
 

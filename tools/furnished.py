@@ -40,9 +40,9 @@ def held():
 def takeable():
     """Every id a goods row may lay: the chosen list, the other measured things of a kind one carries, the real books by title, and the kits' own new items."""
     ids = set(held())
-    for x in (ROOT / 'kits/core/furnish/measures.jsonl').read_text(encoding='utf-8').splitlines():
+    for x in [y for n in ('measures', 'books') for y in (ROOT / f'kits/core/furnish/{n}.jsonl').read_text(encoding='utf-8').splitlines()]:          # and every book by its title
         r = json.loads(x)
-        if r['kind'] in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
+        if r.get('kind', 'book') in ('weapon', 'armour', 'book', 'loose', 'ingredient', 'food or potion'):
             ids.add(r['id'])
     from loose import HANGS, books
     ids |= HANGS | books()
