@@ -620,7 +620,7 @@ def egg_gallery():
     r.sol += solids_of(M, I3, c)
     who = "the egg-minder"
     r.dress([dict(id="care", role="goods", put={"on": "ledge"}, goods="offerings", items=d.items(["@egg:5"]), owner=who, amount="some", why="a bowl, a bone flute and a turtle doll for the unhatched"),
-             dict(id="moss-1", piece="fish basket", role="store", put={"fills": r.spot("moss-spot", *(c[:2]+3.0*np.array([math.cos(2.72), math.sin(2.72)])), c[2], 2.72+math.pi, .9, .8)}, user=who, why="fresh moss, changed at each new moon"), dict(id="water", piece="wide jar", role="store", put={"fills": r.spot("water-spot", *(c[:2]+3.0*np.array([math.cos(4.02), math.sin(4.02)])), c[2], 4.02+math.pi, .55, .55)}, user=who, why="warm water from the pool below"),
+             dict(id="moss-1", piece="fish basket", role="store", put={"fills": r.spot("moss-spot", *(c[:2]+3.0*np.array([math.cos(2.72), math.sin(2.72)])), c[2], 2.72+math.pi, .9, .8)}, user=who, why="fresh moss, changed at each new moon"), dict(id="water", piece="wide jar", role="store", put={"fills": r.spot("water-spot", *(c[:2]+3.0*np.array([math.cos(4.12), math.sin(4.12)])), c[2], 4.12+math.pi, .55, .55)}, user=who, why="warm water from the pool below"),
              dict(id="gifts", piece="small chest", role="container", put={"fills": r.spot("gift-spot", *(c[:2]+2.95*np.array([math.cos(3.15), math.sin(3.15)])), c[2], 3.15+math.pi, .78, .52)}, owner=who, contents="household", lock=1, must=True, why="hatching gifts, a bead for each egg")])
     for i, (x, y, z, rad, st) in enumerate(((.15, -.95, 1.6, 3.8, .5), (1.9, .4, 1.9, 3.0, .32), (-1.6, 2.2, 1.9, 3.0, .34))):
         r.glow(f"sap-{i}", np.array([x, y, z])+c, rad, [1., .64, .28], st, "drops of sap that light the moss")
