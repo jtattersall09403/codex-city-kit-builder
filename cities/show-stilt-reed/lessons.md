@@ -12,3 +12,9 @@
 | A tint above 1 did nothing in the file | Vertex colours are cut to 1: lighten the sheet, darken with the tint |
 | Words of a reader turned into item ids by a rule gave answers that passed the check and were false | Each answer is written by hand from the goods rows that lie in that very space |
 | One reader's verdict moved by five pairs of 17 between two sittings of the same work | Score square by square with `tools/closeup.py` |
+| Thatch from below drawn with the sheet of the roof's top read as a smeared streak with a comb at each course | `cover.soffit`: a round bundle at a time over each lath, on a sheet of single stems (`strand.wattle`, `strand.shag`) |
+| A fringe that hung free of the roof was seen on edge from the floor and broke into crumbs | It lies along the bundle, solid at its root, ragged at its end |
+| Boards painted black with crossed cracks read as reptile scale | `strand.char`: long splits along the grain first, short cracks between them, brown wood where the coal fell off |
+| One pane behind a blind showed orange by day | A sheet of its own for the hour outside (`SrDay`); the lit pane stays for windows with a fire behind them |
+| New models did not come, and the old ones were drawn again | `place.py` writes nothing while `tools/solved.py check` finds a fault: run that first |
+| Rafters set closer together moved every hung lamp to the next one, and a seventh light reached a fire | What hangs is tied to the nearest pole: after a change of a roof's frame run `rooms.py` for every house that has it |

@@ -8,6 +8,7 @@ sys.path.insert(0, str(HERE.parents[1]/"kits"/"argonian-stilt-reed"))
 from stock import PAINT  # noqa: E402
 from sheets import field  # noqa: E402
 
+LIT = "SrGlass", "SrDay"          # sheets that give light
 OUT = HERE/"draft"/"maps"
 
 
@@ -19,7 +20,7 @@ def one(k):
     c, h, s, *rest = r
     metres = m or next((x for x in rest if isinstance(x, (int, float))), 4.)
     more = [x for x in rest if hasattr(x, "shape")]
-    field.save(OUT, k, c, h, s, metres, alpha=more[0] if more and k != "SrGlass" else None, glow=more[-1] if k == "SrGlass" and more else None)
+    field.save(OUT, k, c, h, s, metres, alpha=more[0] if more and k not in LIT else None, glow=more[-1] if k in LIT and more else None)
     (OUT/f"{k}.png").write_bytes((OUT/f"{k}_d.png").read_bytes())
     return f"{k} {n} {metres} {[getattr(x, 'shape', x) for x in rest]}"
 

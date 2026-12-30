@@ -53,9 +53,9 @@ def shaded(sites, R, made, uses):
     for name, s, low in [*((k, s, .52) for k, (s, _) in sites.items()), *((k, r.site, .58) for k, r in R.items())]:
         mine = {k: made[k] for k in s.made if uses.get(k) == {name}}
         if mine:
-            shade.place(mine, [row(r) for r in s.refs if r["key"] in mine], [mesh_of(made[r["key"]], r) for r in s.refs if r["key"] not in mine], low=low, skip=("SrGlass",), store=D/"maps"/f"shade_{name}.pkl")
+            shade.place(mine, [row(r) for r in s.refs if r["key"] in mine], [mesh_of(made[r["key"]], r) for r in s.refs if r["key"] not in mine], low=low, skip=("SrGlass", "SrDay"), store=D/"maps"/f"shade_{name}.pkl")
     both = {k: made[k] for k, v in uses.items() if len(v) > 1}
-    shade.place(both, [(k, np.zeros(3), 0., 1.) for k in both for _ in (0, 1)], low=.6, skip=("SrGlass",), store=D/"maps"/"shade_both.pkl")
+    shade.place(both, [(k, np.zeros(3), 0., 1.) for k in both for _ in (0, 1)], low=.6, skip=("SrGlass", "SrDay"), store=D/"maps"/"shade_both.pkl")
 
 
 def mesh_of(m, r):

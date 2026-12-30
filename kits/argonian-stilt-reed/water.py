@@ -3,9 +3,28 @@ from stock import *  # noqa: F403
 from stock import BEAST, COPPER, REED, RIVER, Mesh, V, Z, beasts, chance, cover, craft, math, np, unit, wares, works
 
 
-def boat(l, b, d, wood, skin="smooth", seats=2, **k):
-    """The shared boat with bottom boards in it, so that no water shows inside her: z = 0 is the water."""
+def boat(l, b, d, wood, skin="smooth", seats=2, deep=0., **k):
+    """The shared boat with bottom boards in it, so that no water shows inside her: z = 0 is the water.
+    deep: how far she is let down into it, laden; her boards are raised by as much, out to her sides."""
+    from shapely.geometry import Polygon
     m = works.boat(l, b, d, wood, skin, REED, seats=seats, **k)
+    if deep:
+        lap = skin == "lapped"          # her own lines, as works.boat draws them
+        z = deep+.085
+        S = np.linspace(-.93, .93, 15)
+        wide = b/2*(1-np.abs(S)**(2.4 if lap else 2.6))**(.75 if lap else .7)
+        top = d*(.60+.52*S*S) if lap else d*(.55+.45*S*S*np.where(S > 0, 1.1, .9))
+        low = -.12+.42*d*np.abs(S)**3.2 if lap else -.38*d*(1-np.abs(S)**3)
+        t = np.clip((z-low)/(top-low), 0, 1)**(1/(1.35 if lap else 1.6))
+        flat = .16 if lap else .06
+        y = np.maximum(wide*(flat+(1-flat)*t**(.62 if lap else .55))-.016, .01)
+        x = S*l/2
+        p = np.array([*zip(x, y), *zip(x[::-1], -y[::-1])])
+        m.poly(wood.mat, np.column_stack([p, np.full(len(p), z-.028)]), None, .20)
+        cover.boards_over(m, Polygon(p).buffer(0), (1, 0), z, wood, .19, .022, .78, (0, .0), seed=5, under=False)
+        out = Mesh()
+        out.add(m, (0, 0, -deep))
+        return out
     n = 4
     for i in range(n):
         y = (i+.5)/n*2-1
@@ -36,13 +55,13 @@ def weir(line, over=.6, foot=-2.2, who=RIVER, seed=0, over1=None, crest=True, bo
         a, b = at(S[i]), at(S[i+1])
         h = (H(S[i])+H(S[i+1]))/2
         t = np.asarray(who.tint)*R.uniform(.78, .98)
-        cover.mat(m, a, b, foot, h-.10-foot, REED, col=t, row="cane", seed=i, both=both)
+        cover.withy(m, a, b, foot, h-.10, WATTLE, col=t, seed=i, both=both, wet=(0, .34))
         u = unit(b-a)
         for r_, z in enumerate(np.arange(.06, h-.16, .19)):          # thick withies in and out of the stakes, over the fine weave
             for sd in ((-1, 1) if both else (-1,)):
                 o = V(-u[1], u[0], 0)*sd
                 k = .085 if (i+r_) % 2 else .035
-                craft.rope(m, [a+o*(.12-k)+Z*z, (a+b)/2+o*k*.9+Z*(z+R.uniform(-.02, .02)), b+o*k+Z*z], .021, REED, "bark", sides=3, col=t*R.uniform(.72, 1.12), tail=False)
+                craft.rope(m, [a+o*(.12-k)+Z*z, (a+b)/2+o*k*.9+Z*(z+R.uniform(-.02, .02)), b+o*k+Z*z], .021, REED, "bark", sides=3, col=t*R.uniform(.66, 1.12)*(.55 if z < .2 else 1.), tail=False)
         if crest:
             for k in range(3):          # the last withies, thick enough to walk a hand along
                 off = .055*(1 if (i+k) % 2 else -1)
@@ -202,9 +221,9 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
                 u = (b-a)/L
                 for s, e in ((a, a+u*(L/2-.9)), (b-u*(L/2-.9), b)):
                     if np.hypot(*(e-s)) > .1:
-                        cover.mat(m, s, e, -depth, high+depth, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
+                        cover.withy(m, s, e, -depth, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, wet=(0, .3))
                         m.solid((*(s+e)/2, (high-depth)/2), (np.hypot(*(e-s)), .14, high+depth), math.atan2(u[1], u[0]))
-                cover.mat(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high-.75, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
+                cover.withy(m, a+u*(L/2-.9), a+u*(L/2+.9), .75, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i)
                 for k_ in range(13):          # what keeps the gars in and the river's light coming
                     q_ = a+u*(L/2-.88+1.76*k_/12)
                     works.pole(m, (*q_, -depth), (*q_, .80), .026, who.wood, tide=.15, seed=k_, sides=5, caps=(False, False))
@@ -212,7 +231,7 @@ def pool(plan, ledge=1.1, depth=1.6, who=RIVER, gap=None, seed=0, high=2.2, wall
                     craft.rope(m, [V(*(a+u*(L/2-.9)), z_), V(*(a+u*(L/2+.9)), z_)], .02, REED, 'bark', sides=4, tail=False)
                 m.solid((*(a+b)/2, .8+high/2), (L, .14, high-.7), math.atan2(u[1], u[0]))
             else:
-                cover.mat(m, a, b, -depth, high+depth, REED, col=np.asarray(who.tint)*.95, row="cane", seed=i)
+                cover.withy(m, a, b, -depth, high, WATTLE, col=np.asarray(who.tint)*.95, seed=i, wet=(0, .3))
                 m.solid((*(a+b)/2, (high-depth)/2), (L, .14, high+depth), math.atan2(*(b-a)[::-1]))
         if walls:          # thick withies woven in and out of its posts, on the river's side
             u = (b-a)/L

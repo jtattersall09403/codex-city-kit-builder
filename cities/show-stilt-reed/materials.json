@@ -37,5 +37,14 @@
  },
  "SrGlass": {
   "by": "glass.window"
+ },
+ "SrDay": {
+  "by": "glass.sky"
+ },
+ "SrWattle": {
+  "by": "strand.wattle"
+ },
+ "SrChar": {
+  "by": "strand.char"
  }
 }
