@@ -1,0 +1,410 @@
+{
+ "room": "GlassHome",
+ "kind": "home",
+ "about": "One round room over another in a trunk of black glass. The knapper works below, on the warm side; the family sleeps above.",
+ "whose": "mine-burners",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "a-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "the ladder and the way to it"
+  },
+  {
+   "id": "a-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the way in, and the glass itself, which is the thing to look at"
+  },
+  {
+   "id": "a-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the hearth is built there"
+  },
+  {
+   "id": "a-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare glass over the table"
+  },
+  {
+   "id": "b-n",
+   "at": "zone:B",
+   "wall": "n",
+   "why": "bare glass: the light comes through it in the evening, and hides hang from the roof"
+  },
+  {
+   "id": "b-e",
+   "at": "zone:B",
+   "wall": "e",
+   "why": "bare glass: the light comes through it in the evening, and hides hang from the roof"
+  },
+  {
+   "id": "b-s",
+   "at": "zone:B",
+   "wall": "s",
+   "why": "bare glass: the light comes through it in the evening, and hides hang from the roof"
+  },
+  {
+   "id": "b-w",
+   "at": "zone:B",
+   "wall": "w",
+   "why": "bare glass: the light comes through it in the evening, and hides hang from the roof"
+  }
+ ],
+ "things": [
+  {
+   "id": "bench",
+   "piece": "narrow workbench",
+   "role": "table",
+   "put": {
+    "fills": "bench-at"
+   },
+   "user": "the knapper",
+   "must": true,
+   "why": "blades are finished here, a step from the coals",
+   "pose": [
+    -1.55,
+    1.55,
+    0.0,
+    5.5016
+   ],
+   "form": "ArgoniaOwn.esp:0F70F8"
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-at"
+   },
+   "why": "water to cool the glass",
+   "pose": [
+    -2.55,
+    0.55,
+    0.0,
+    4.5416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "sack",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "sack-at"
+   },
+   "why": "rice",
+   "pose": [
+    1.75,
+    1.95,
+    -0.002,
+    0.7416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "jars",
+   "piece": "stack of jars",
+   "role": "store",
+   "put": {
+    "fills": "jars-at"
+   },
+   "why": "lamp oil and resin",
+   "pose": [
+    2.35,
+    1.05,
+    -0.0,
+    5.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70CF"
+  },
+  {
+   "id": "board",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "board-at"
+   },
+   "user": "the knapper",
+   "must": true,
+   "why": "eaten at in turns",
+   "pose": [
+    -0.35,
+    -2.35,
+    -0.004,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "mat",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "fills": "mat-at"
+   },
+   "why": "hot shards are swept off it each evening",
+   "pose": [
+    0.1,
+    0.25,
+    -0.0,
+    3.3416
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "bed-a",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-a-at"
+   },
+   "user": "the knapper",
+   "must": true,
+   "why": "over the hearth, where the floor is warm",
+   "pose": [
+    1.95,
+    -0.95,
+    3.049,
+    0.12
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "bed-b",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-b-at"
+   },
+   "user": "the knapper's mate",
+   "must": true,
+   "why": "by the wall that takes the last of the sun",
+   "pose": [
+    -2.05,
+    -0.75,
+    3.049,
+    3.0416
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "chest",
+   "piece": "small chest",
+   "role": "container",
+   "put": {
+    "fills": "chest-at"
+   },
+   "owner": "the knapper",
+   "contents": "household",
+   "lock": 1,
+   "why": "between the beds: clothes, coins and one good blade",
+   "pose": [
+    -0.15,
+    -2.65,
+    3.05,
+    3.1416
+   ],
+   "form": "ware:OakChestSmallStore"
+  },
+  {
+   "id": "basket",
+   "piece": "small lidded basket",
+   "role": "container",
+   "put": {
+    "fills": "basket-at"
+   },
+   "owner": "the knapper",
+   "contents": "household",
+   "lock": 0,
+   "why": "a child's things",
+   "pose": [
+    1.05,
+    -2.45,
+    3.05,
+    3.4416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D1"
+  },
+  {
+   "id": "rug",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "fills": "rug-at"
+   },
+   "why": "dyed with rust",
+   "pose": [
+    -0.1,
+    -0.9,
+    3.05,
+    3.1416
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "up-jar",
+   "piece": "wide jar",
+   "role": "store",
+   "put": {
+    "fills": "up-jar-at"
+   },
+   "why": "washing water",
+   "pose": [
+    -1.95,
+    1.05,
+    3.05,
+    1.1416
+   ],
+   "form": "ware:StoreJar"
+  },
+  {
+   "id": "up-crate",
+   "piece": "small table",
+   "role": "table",
+   "put": {
+    "fills": "up-crate-at"
+   },
+   "why": "blades wrapped in reed for the next boat",
+   "pose": [
+    1.95,
+    1.0,
+    3.05,
+    5.2416
+   ],
+   "form": "King of the Murkmire.esp:08EAC6"
+  },
+  {
+   "id": "coil",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "fills": "coil-at"
+   },
+   "why": "for the hides on the roof",
+   "pose": [
+    1.65,
+    -2.05,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "seat",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "bench",
+    "side": "front"
+   },
+   "user": "the knapper",
+   "why": "she sits to it all day",
+   "pose": [
+    -1.928,
+    1.17,
+    0.0,
+    5.5016
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "board-a",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "board",
+    "side": "front"
+   },
+   "user": "the knapper's mate",
+   "why": "a place at the table",
+   "pose": [
+    -0.35,
+    -1.668,
+    -0.004,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "blades",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the knapper",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0AEBF7",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "Skyrim.esm:05ADA1",
+    "Journey to Baan Malur.esp:04EF1F",
+    "Skyrim.esm:0800E4"
+   ],
+   "why": "a dagger, a knife and raw glass set out in the order they were struck"
+  },
+  {
+   "id": "hot-glass",
+   "role": "goods",
+   "put": {
+    "on": "hearth"
+   },
+   "goods": "tools",
+   "owner": "the knapper",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:05CAE0",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1"
+   ],
+   "why": "tongs and a lump of glass left to heat"
+  },
+  {
+   "id": "meal",
+   "role": "goods",
+   "put": {
+    "on": "board"
+   },
+   "goods": "kitchen",
+   "owner": "the knapper",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0319E3",
+    "King of the Murkmire.esp:0009B4",
+    "King of the Murkmire.esp:01AAD6"
+   ],
+   "why": "bread, snails and a cup"
+  },
+  {
+   "id": "small",
+   "role": "goods",
+   "put": {
+    "on": "up-crate"
+   },
+   "goods": "household",
+   "owner": "the knapper",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:0318EC",
+    "King of the Murkmire.esp:19DFC9",
+    "Skyrim.esm:01ACB9"
+   ],
+   "why": "a lantern and a child's turtle"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay",
+  "ARGWilHideTrunkIn": "it is the door: a hide laced to the pole over the way in"
+ }
+}

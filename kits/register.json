@@ -479,7 +479,7 @@
    "id": "wild-deep",
    "name": "Wild Deep",
    "kind": "family",
-   "state": "planned",
+   "state": "in work",
    "look": "Sinkholes, underground rivers, root cliffs, glowing fungus and fire veins",
    "own": [
     "a jungle under the ground, not grey rock"
@@ -517,9 +517,20 @@
     "tribal-camp-m7-m80",
     "velothi-ruin-23-m73"
    ],
-   "by": "kits-131 lane",
-   "updated": "2026-12-19",
-   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md"
+   "by": "wild-deep lane, pull request 34",
+   "updated": "2026-12-30",
+   "evidence": "docs/design/kits-audit.md section 3; docs/design/underground.md",
+   "repo": "kits",
+   "branch": "kits/id-wild-deep",
+   "folders": [
+    "kits/wild-deep",
+    "cities/show-wild-deep"
+   ],
+   "held": [
+    "every Hist tree",
+    "every loose thing a player can take",
+    "ferns, shrubs and trees"
+   ]
   },
   {
    "id": "spore-tree",

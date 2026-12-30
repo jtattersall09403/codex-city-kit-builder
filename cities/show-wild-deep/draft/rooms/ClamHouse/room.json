@@ -1,0 +1,688 @@
+{
+ "shell": "ClamHouse",
+ "slot": "show-wild-deep/ClamHouse",
+ "title": "The pilot-elder's house in a clam",
+ "turn": 0,
+ "about": "The front half is a giant clam, the back is cut in the rock. She draws the shoals from memory inside shells and teaches the way through them.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "falls",
+ "ambient": {
+  "up": [
+   0.07,
+   0.078,
+   0.082
+  ],
+  "down": [
+   0.04,
+   0.042,
+   0.042
+  ],
+  "sides": [
+   0.054,
+   0.06,
+   0.062
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "spray-folk",
+  "for": "spray-folk",
+  "holder": "spray-folk",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "spray-folk",
+  "gives": [
+   {
+    "kind": "trader",
+    "what": "a tome of Waterbreathing, potions and scrolls for swimmers",
+    "at": [
+     "desk"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the chest in the rock",
+    "at": [
+     "chest"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "spray-folk",
+ "arrival": [
+  -0.643,
+  -5.358,
+  0.0,
+  -0.5831
+ ],
+ "doors": [
+  {
+   "slot": "clam/in",
+   "base": "ARGWilClamDoorIn",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "falls/clam",
+   "position": [
+    -0.543,
+    -6.408,
+    0.0,
+    2.5585
+   ],
+   "arrival": [
+    -0.643,
+    -5.358,
+    0.0,
+    -0.5831
+   ],
+   "clear": [
+    1.2,
+    2.1
+   ],
+   "says": "out to the planks"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -6.16,
+   -7.78,
+   -0.06
+  ],
+  "hi": [
+   6.16,
+   7.67,
+   5.3
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.9,
+    -4.6,
+    0.0
+   ],
+   "hi": [
+    2.9,
+    -0.1,
+    2.4
+   ],
+   "floor": 26.1,
+   "headroom": 2.3
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.3,
+    0.3,
+    0.0
+   ],
+   "hi": [
+    2.3,
+    4.2,
+    2.3
+   ],
+   "floor": 17.9,
+   "headroom": 2.2
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "ledge",
+   "role": "top",
+   "position": [
+    -0.9,
+    5.2,
+    0.55,
+    3.1416
+   ],
+   "extent": [
+    2.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "desk-at",
+   "role": "table",
+   "position": [
+    1.2,
+    -4.55,
+    0.0,
+    0.32
+   ],
+   "extent": [
+    1.5,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "board-at",
+   "role": "table",
+   "position": [
+    2.15,
+    -0.95,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "net-at",
+   "role": "store",
+   "position": [
+    -2.35,
+    -3.7,
+    0.0,
+    1.0
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "coil-at",
+   "role": "store",
+   "position": [
+    -2.0,
+    -4.5,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "mat-at",
+   "role": "floor",
+   "position": [
+    -0.5,
+    -4.0,
+    0.0,
+    0.1
+   ],
+   "extent": [
+    2.0,
+    1.05,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-at",
+   "role": "store",
+   "position": [
+    -2.35,
+    -2.3,
+    0.0,
+    -1.4
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "bed-at",
+   "role": "berth",
+   "position": [
+    1.35,
+    2.55,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "rug-at",
+   "role": "floor",
+   "position": [
+    0.45,
+    2.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    2.2,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "chest-at",
+   "role": "chest",
+   "position": [
+    -1.55,
+    0.95,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-at",
+   "role": "chest",
+   "position": [
+    1.7,
+    1.1,
+    0.0,
+    2.0
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "jars-at",
+   "role": "store",
+   "position": [
+    1.95,
+    0.6,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "lamp-at",
+   "role": "floor",
+   "position": [
+    0.75,
+    4.3,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-at",
+   "role": "store",
+   "position": [
+    0.9,
+    -0.4,
+    0.0,
+    0.3
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "stool-at",
+   "role": "seat",
+   "position": [
+    -0.95,
+    -1.1,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "mug-at",
+   "role": "store",
+   "position": [
+    -0.2,
+    3.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "fish-at",
+   "role": "store",
+   "position": [
+    -0.95,
+    2.8,
+    0.0,
+    -1.0
+   ],
+   "extent": [
+    0.9,
+    0.9,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "pail-at",
+   "role": "store",
+   "position": [
+    -1.6,
+    -3.1,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.9,
+    0.8,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "spool-at",
+   "role": "store",
+   "position": [
+    1.9,
+    -2.15,
+    0.0,
+    1.4
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "tub-at",
+   "role": "store",
+   "position": [
+    -1.3,
+    1.85,
+    0.0,
+    1.6
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "lid-at",
+   "role": "store",
+   "position": [
+    -0.1,
+    -1.9,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "cook",
+   "at": [
+    -2.35,
+    -0.95,
+    0.32
+   ],
+   "width": 0.6,
+   "light": true,
+   "light_at": [
+    -1.7,
+    -0.95,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lamp",
+   "kind": "lantern",
+   "at": [
+    0.6,
+    -2.45,
+    2.05
+   ],
+   "light": true,
+   "fixture": "held: a lantern on the pole"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "lights",
+   "at": [
+    0.0,
+    -5.0,
+    1.5
+   ],
+   "radius": 5.0,
+   "strength": 1.1,
+   "colour": [
+    0.82,
+    0.9,
+    0.95
+   ],
+   "shadow": true,
+   "fixture": "the sea's light through the panes in the front"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "waters": [],
+ "falls": [],
+ "views": {
+  "from the door": [
+   [
+    -0.9,
+    -5.0,
+    1.65
+   ],
+   [
+    0.6,
+    1.4,
+    1.1
+   ],
+   15
+  ],
+  "from the bed": [
+   [
+    1.2,
+    3.4,
+    1.6
+   ],
+   [
+    -1.0,
+    -4.0,
+    1.2
+   ],
+   15
+  ],
+  "the chart shell": [
+   [
+    -1.2,
+    -2.4,
+    1.6
+   ],
+   [
+    2.4,
+    -3.1,
+    0.9
+   ],
+   17
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/ClamHouse/0",
+   "mesh": "ARGWilClamHouseShell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/1",
+   "mesh": "ARGWilClamHouseRock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/2",
+   "mesh": "ARGWilClamHouseFrame",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/3",
+   "mesh": "ARGWilChartShell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/4",
+   "mesh": "ARGWilKinShells",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/5",
+   "mesh": "ARGWilStoneHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.35,
+    -0.95,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  },
+  {
+   "id": "show-wild-deep/ClamHouse/6",
+   "mesh": "ARGWilClamDoorIn",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    -0.5428,
+    -6.4079,
+    0.0
+   ],
+   "yaw": 2.55854,
+   "scale": 1.0,
+   "section": "show-wild-deep/ClamHouse"
+  }
+ ],
+ "cost": {
+  "triangles": 23188,
+  "draws": 16,
+  "placed": 7,
+  "models": 7,
+  "solids": 160
+ }
+}

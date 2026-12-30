@@ -1,0 +1,515 @@
+{
+ "shell": "RoostHouse",
+ "slot": "show-wild-deep/RoostHouse",
+ "title": "Inside a Sarpa's roost",
+ "turn": 0,
+ "about": "The only way in is the hole at the top, down a pole with pegs. It is round, soft underfoot and full of feathers, and everything in it hangs.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "feather",
+ "ambient": {
+  "up": [
+   0.088,
+   0.072,
+   0.052
+  ],
+  "down": [
+   0.05,
+   0.038,
+   0.026
+  ],
+  "sides": [
+   0.07,
+   0.056,
+   0.04
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "sarpa",
+  "for": "sarpa",
+  "holder": "sarpa",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "sarpa",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the raiders' basket",
+    "at": [
+     "hoard-basket"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "sarpa",
+ "arrival": [
+  0.4,
+  -1.0,
+  0.02,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "roost/in",
+   "base": "ARGWilRoostHatchIn",
+   "kind": "trap",
+   "leaves": 0,
+   "partner": "feather/roost",
+   "position": [
+    0.0,
+    0.0,
+    3.3,
+    0.0
+   ],
+   "arrival": [
+    0.4,
+    -1.0,
+    0.02,
+    3.1416
+   ],
+   "clear": [
+    0.7,
+    0.7
+   ],
+   "says": "up and out"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.11,
+   -4.18,
+   -0.53
+  ],
+  "hi": [
+   4.12,
+   4.09,
+   5.01
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.1,
+    -2.1,
+    0.0
+   ],
+   "hi": [
+    2.1,
+    2.1,
+    2.2
+   ],
+   "floor": 17.6,
+   "headroom": 2.2
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "mat",
+   "role": "floor",
+   "position": [
+    0.95,
+    0.1,
+    0.0,
+    0.2
+   ],
+   "extent": [
+    1.1,
+    2.3,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "meal-top",
+   "role": "top",
+   "position": [
+    0.55,
+    0.5,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "hoard",
+   "role": "store",
+   "position": [
+    2.05,
+    -0.75,
+    0.0,
+    1.9
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "hoard-top",
+   "role": "top",
+   "position": [
+    1.75,
+    -1.55,
+    0.0,
+    1.9
+   ],
+   "extent": [
+    0.7,
+    0.5,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "kept-top",
+   "role": "top",
+   "position": [
+    -0.35,
+    2.15,
+    0.0,
+    0.1
+   ],
+   "extent": [
+    1.4,
+    0.5,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "rug",
+   "role": "floor",
+   "position": [
+    -0.45,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    2.2,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "nest-bed",
+   "role": "berth",
+   "position": [
+    -1.2,
+    -0.1,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-2",
+   "role": "store",
+   "position": [
+    2.2,
+    0.35,
+    0.0,
+    1.6
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-2",
+   "role": "store",
+   "position": [
+    1.35,
+    2.0,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "coil",
+   "role": "store",
+   "position": [
+    -0.6,
+    -2.35,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.2
+   ],
+   "built": false
+  },
+  {
+   "id": "jar",
+   "role": "store",
+   "position": [
+    -1.6,
+    -1.6,
+    0.0,
+    0.8
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "keep-top",
+   "role": "top",
+   "position": [
+    -1.45,
+    1.95,
+    0.0,
+    1.2
+   ],
+   "extent": [
+    0.6,
+    0.4,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "bowl",
+   "kind": "coals",
+   "at": [
+    0.95,
+    1.35,
+    0.36
+   ],
+   "width": 0.6,
+   "light": true,
+   "light_at": [
+    0.8,
+    1.0,
+    0.95
+   ],
+   "shadow": true,
+   "fixture": "held: a fire bowl on a flat stone"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "hole",
+   "at": [
+    0.0,
+    0.0,
+    3.3
+   ],
+   "radius": 6.0,
+   "strength": 1.6,
+   "colour": [
+    0.92,
+    0.94,
+    0.98
+   ],
+   "shadow": true,
+   "fixture": "the hole they come in by"
+  },
+  {
+   "kind": "daylight",
+   "id": "hide",
+   "at": [
+    -1.6,
+    -1.6,
+    2.0
+   ],
+   "radius": 4.5,
+   "strength": 0.9,
+   "colour": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "shadow": false,
+   "fixture": "the evening through the hides"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "waters": [],
+ "falls": [],
+ "views": {
+  "from the pole's foot": [
+   [
+    1.3,
+    -1.9,
+    1.6
+   ],
+   [
+    -1.0,
+    1.3,
+    1.1
+   ],
+   14
+  ],
+  "the kept wings": [
+   [
+    -1.5,
+    -1.7,
+    1.6
+   ],
+   [
+    1.6,
+    2.0,
+    1.3
+   ],
+   15
+  ],
+  "looking up": [
+   [
+    1.7,
+    1.9,
+    0.9
+   ],
+   [
+    -0.3,
+    -0.6,
+    3.0
+   ],
+   14
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/RoostHouse/0",
+   "mesh": "ARGWilRoostHouseShell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/1",
+   "mesh": "ARGWilRoostSill",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/2",
+   "mesh": "ARGWilHammock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/3",
+   "mesh": "ARGWilKeptWings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/4",
+   "mesh": "ARGWilSkyRoost",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/5",
+   "mesh": "ARGWilRoostHatchIn",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    3.72
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  }
+ ],
+ "cost": {
+  "triangles": 7678,
+  "draws": 11,
+  "placed": 6,
+  "models": 6,
+  "solids": 45
+ }
+}

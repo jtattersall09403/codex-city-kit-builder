@@ -1,0 +1,397 @@
+{
+ "room": "GalleryHall",
+ "kind": "hall",
+ "about": "The hall of the yard: a mine gallery lifted into the headframe. Its people eat, mend and quarrel here, before a small kiln lit from the fire outside.",
+ "whose": "mine-burners",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "walls-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "reed between burnt sets, the open bay and the wall of irons"
+  },
+  {
+   "id": "walls-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "two open bays: the evening is what hangs there"
+  },
+  {
+   "id": "walls-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "the hide door"
+  },
+  {
+   "id": "walls-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "the kiln"
+  },
+  {
+   "id": "middle",
+   "at": "zone:A",
+   "why": "the gallery's old track way stays open from the door to the kiln"
+  }
+ ],
+ "things": [
+  {
+   "id": "table-1",
+   "piece": "long table",
+   "role": "table",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.68
+   },
+   "user": "the yard",
+   "must": true,
+   "why": "a boiler door for a top: the yard eats here",
+   "pose": [
+    7.846,
+    1.88,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:024CB9"
+  },
+  {
+   "id": "table-1-seat",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "at": "table-1",
+    "side": "front"
+   },
+   "user": "the yard",
+   "why": "the yard's bench",
+   "pose": [
+    7.846,
+    0.731,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "meal-1",
+   "role": "goods",
+   "put": {
+    "on": "table-1"
+   },
+   "goods": "kitchen",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:0319E3",
+    "Here There Be Monsters - Curse of Cipactli.esp:800BDF",
+    "King of the Murkmire.esp:01AAD6",
+    "King of the Murkmire.esp:005C43",
+    "Skyrim.esm:0AEBF7"
+   ],
+   "why": "supper for six, half eaten"
+  },
+  {
+   "id": "mend",
+   "piece": "work table",
+   "role": "table",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.42
+   },
+   "user": "the smith",
+   "must": true,
+   "why": "under the open bay, where the light is",
+   "pose": [
+    7.075,
+    -2.202,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAC7"
+  },
+  {
+   "id": "mend-seat",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "at": "mend",
+    "side": "front"
+   },
+   "user": "the smith",
+   "why": "the smith mends harness here when it rains",
+   "pose": [
+    7.075,
+    -1.52,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "mend-top",
+   "role": "goods",
+   "put": {
+    "on": "mend"
+   },
+   "goods": "tools",
+   "owner": "the smith",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:05CAE1",
+    "HearthFires.esm:00300F",
+    "HearthFires.esm:003011",
+    "Skyrim.esm:0800E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:81A1F3"
+   ],
+   "why": "a hinge in two halves, nails and a hammer"
+  },
+  {
+   "id": "stores",
+   "piece": "low shelf",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.14
+   },
+   "user": "the yard",
+   "why": "what is shared",
+   "pose": [
+    2.565,
+    2.249,
+    0.0,
+    0.0
+   ],
+   "form": "Skyrim.esm:0CE786"
+  },
+  {
+   "id": "stores-top",
+   "role": "goods",
+   "put": {
+    "on": "stores"
+   },
+   "goods": "stores",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:074A19",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:033760"
+   ],
+   "why": "salt, roots and oil for anybody"
+  },
+  {
+   "id": "sacks",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.11
+   },
+   "goods": "stores",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:01BCBC",
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:033760"
+   ],
+   "wide": 1.0,
+   "why": "sacks of rice and of coal",
+   "pose": [
+    10.566,
+    -2.402,
+    0.0,
+    3.1416
+   ]
+  },
+  {
+   "id": "fuel",
+   "role": "goods",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.92
+   },
+   "goods": "fuel",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:033760"
+   ],
+   "wide": 0.6,
+   "why": "charcoal by the kiln",
+   "pose": [
+    1.382,
+    -2.473,
+    0.0,
+    3.1416
+   ]
+  },
+  {
+   "id": "jar",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar-at"
+   },
+   "why": "water, by the door",
+   "pose": [
+    1.15,
+    2.1,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "wood",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "wood-at"
+   },
+   "why": "old props, sawn",
+   "pose": [
+    11.4,
+    2.05,
+    -0.004,
+    0.0
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "basket",
+   "piece": "wicker basket",
+   "role": "store",
+   "put": {
+    "fills": "basket-at"
+   },
+   "why": "reed cut for the walls",
+   "pose": [
+    13.0,
+    2.0,
+    -0.002,
+    0.0
+   ],
+   "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "lamp",
+   "piece": "lamp stand",
+   "role": "light",
+   "put": {
+    "fills": "lamp-at"
+   },
+   "why": "for the old ones' eyes",
+   "pose": [
+    11.7,
+    -2.1,
+    -0.004,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D0"
+  },
+  {
+   "id": "settle",
+   "piece": "bench",
+   "role": "seat",
+   "put": {
+    "fills": "settle-at"
+   },
+   "user": "the elders",
+   "why": "the old ones sit here, close to the fire",
+   "pose": [
+    10.0,
+    -2.05,
+    0.0,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EACA"
+  },
+  {
+   "id": "chest",
+   "piece": "household chest",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.4
+   },
+   "owner": "the yard",
+   "contents": "stock",
+   "lock": 2,
+   "why": "the yard's coin for tools, under the irons where all can see it",
+   "pose": [
+    5.131,
+    2.498,
+    0.0,
+    0.0
+   ],
+   "form": "ware:OakChestStore"
+  },
+  {
+   "id": "rug",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "at": "settle",
+    "side": "front",
+    "gap": 0.3
+   },
+   "why": "for whoever tells the story",
+   "pose": [
+    10.0,
+    -0.814,
+    0.0,
+    3.1416
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "pegs",
+   "role": "goods",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.57,
+    "height": 1.7
+   },
+   "goods": "clothes",
+   "owner": "the yard",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:10CFE4",
+    "Skyrim.esm:06C1D8",
+    "Skyrim.esm:0DB5D2",
+    "Skyrim.esm:0E80A8"
+   ],
+   "wide": 1.0,
+   "why": "wet cloaks",
+   "pose": [
+    5.446,
+    -2.643,
+    1.35,
+    3.1416
+   ]
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay",
+  "ARGWilHideHall": "it is the door: a hide laced to the lintel"
+ }
+}

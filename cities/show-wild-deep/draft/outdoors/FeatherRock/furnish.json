@@ -1,0 +1,229 @@
+{
+ "room": "FeatherRock",
+ "kind": "yard",
+ "about": "A band of the Sarpa, the winged people, nest on a pillar of white rock. Their houses are woven like nests and have no door at the ground. The great wings are sewn from the wings of their dead.",
+ "whose": "sarpa",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "rock-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  }
+ ],
+ "things": [
+  {
+   "id": "head-mat",
+   "piece": "small rug",
+   "role": "dressing",
+   "put": {
+    "fills": "mat"
+   },
+   "why": "where they squat to eat",
+   "pose": [
+    -2.0,
+    13.2,
+    16.533,
+    3.5416
+   ],
+   "form": "Skyrim.esm:0BF9D1"
+  },
+  {
+   "id": "head-meal",
+   "put": {
+    "on": "meal-stone"
+   },
+   "goods": "kitchen",
+   "owner": "the band",
+   "amount": "some",
+   "why": "half a fowl, eggs and a cup of something stolen",
+   "items": [
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:104B40",
+    "Skyrim.esm:023D6F",
+    "Skyrim.esm:065C9C",
+    "King of the Murkmire.esp:0F7A99"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "raid-basket",
+   "piece": "small wide basket",
+   "role": "container",
+   "put": {
+    "fills": "hoard"
+   },
+   "owner": "the band",
+   "contents": "household",
+   "lock": 0,
+   "why": "what was brought back and never used",
+   "pose": [
+    3.6,
+    16.4,
+    17.479,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70F7"
+  },
+  {
+   "id": "raid-spoils",
+   "put": {
+    "on": "hoard-stone"
+   },
+   "goods": "household",
+   "owner": "the band",
+   "amount": "few",
+   "why": "a cup, silver and somebody's letter",
+   "items": [
+    "Skyrim.esm:03133B",
+    "Skyrim.esm:063B45",
+    "Skyrim.esm:0B9BCC",
+    "Skyrim.esm:063B42"
+   ],
+   "role": "goods"
+  },
+  {
+   "id": "bed-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-1"
+   },
+   "user": "the watcher",
+   "why": "under the fly: the one who watches the road",
+   "pose": [
+    0.6,
+    15.4,
+    16.897,
+    4.8124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "frame",
+   "piece": "hide frame",
+   "role": "store",
+   "put": {
+    "fills": "hides"
+   },
+   "why": "hackwing hide, scraped and stretched",
+   "pose": [
+    -6.6,
+    14.8,
+    16.321,
+    3.6416
+   ],
+   "form": "Black Marsh.esm:1DE970"
+  },
+  {
+   "id": "war",
+   "role": "goods",
+   "put": {
+    "on": "war-stone"
+   },
+   "goods": "tools",
+   "owner": "the band",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:104B40",
+    "Dragonborn.esm:02B04E",
+    "Skyrim.esm:0DABA9",
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:0800E4"
+   ],
+   "why": "an axe, straps and a drum for the signal"
+  },
+  {
+   "id": "jar-more",
+   "piece": "tall jar",
+   "role": "store",
+   "put": {
+    "fills": "jar"
+   },
+   "why": "water, carried up the rock",
+   "pose": [
+    4.4,
+    15.4,
+    17.327,
+    3.1416
+   ],
+   "form": "ware:OilJar"
+  },
+  {
+   "id": "wood-more",
+   "piece": "firewood",
+   "role": "store",
+   "put": {
+    "fills": "wood"
+   },
+   "why": "broken branches",
+   "pose": [
+    -4.9,
+    13.4,
+    16.36,
+    3.8416
+   ],
+   "form": "ware:SplitLogs"
+  },
+  {
+   "id": "bed-2-more",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "bed-2"
+   },
+   "user": "the second watcher",
+   "why": "the watcher's relief",
+   "pose": [
+    1.6,
+    13.9,
+    16.829,
+    4.7624
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "basket-3-more",
+   "piece": "small lidded basket",
+   "role": "store",
+   "put": {
+    "fills": "basket-3"
+   },
+   "why": "feathers sorted by length",
+   "pose": [
+    -1.0,
+    16.4,
+    16.913,
+    3.4416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D1"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

@@ -1,0 +1,571 @@
+{
+ "shell": "GlassHome",
+ "slot": "show-wild-deep/GlassHome",
+ "title": "A knapper's home in a glass trunk",
+ "turn": 0,
+ "about": "One round room over another in a trunk of black glass. The knapper works below, on the warm side; the family sleeps above.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "burnt",
+ "ambient": {
+  "up": [
+   0.17,
+   0.12,
+   0.1
+  ],
+  "down": [
+   0.1,
+   0.062,
+   0.05
+  ],
+  "sides": [
+   0.135,
+   0.092,
+   0.078
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "mine-burners",
+  "for": "mine-burners",
+  "holder": "mine-burners",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "mine-burners",
+  "gives": [
+   {
+    "kind": "trader",
+    "what": "blades of black glass, sharper than steel",
+    "at": [
+     "bench"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the chest between the beds",
+    "at": [
+     "chest"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "mine-burners",
+ "arrival": [
+  1.68,
+  -0.17,
+  0.0,
+  1.4708
+ ],
+ "doors": [
+  {
+   "slot": "glass/in",
+   "base": "ARGWilHideTrunkIn",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "burnt/trunk",
+   "position": [
+    2.826,
+    -0.284,
+    0.0,
+    1.4708
+   ],
+   "arrival": [
+    1.68,
+    -0.17,
+    0.0,
+    1.4708
+   ],
+   "clear": [
+    1.24,
+    2.1
+   ],
+   "says": "out to the yard"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.61,
+   -4.12,
+   -1.0
+  ],
+  "hi": [
+   3.64,
+   3.81,
+   6.8
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.75,
+    -2.75,
+    0.0
+   ],
+   "hi": [
+    2.75,
+    2.75,
+    2.8
+   ],
+   "floor": 30.2,
+   "headroom": 2.7
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.75,
+    -2.75,
+    3.05
+   ],
+   "hi": [
+    2.75,
+    1.4,
+    5.65
+   ],
+   "floor": 22.8,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "hearth",
+   "role": "top",
+   "position": [
+    -2.25,
+    -0.75,
+    0.46,
+    -1.8708
+   ],
+   "extent": [
+    1.5,
+    0.3,
+    0.3
+   ],
+   "built": true
+  },
+  {
+   "id": "bench-at",
+   "role": "table",
+   "position": [
+    -1.55,
+    1.55,
+    0.0,
+    2.36
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-at",
+   "role": "store",
+   "position": [
+    -2.55,
+    0.55,
+    0.0,
+    1.4
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-at",
+   "role": "store",
+   "position": [
+    1.75,
+    1.95,
+    0.0,
+    -2.4
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "jars-at",
+   "role": "store",
+   "position": [
+    2.35,
+    1.05,
+    0.0,
+    2.0
+   ],
+   "extent": [
+    1.0,
+    0.4,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "board-at",
+   "role": "table",
+   "position": [
+    -0.35,
+    -2.35,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "mat-at",
+   "role": "floor",
+   "position": [
+    0.1,
+    0.25,
+    0.0,
+    0.2
+   ],
+   "extent": [
+    2.0,
+    1.05,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "coil-at",
+   "role": "store",
+   "position": [
+    1.65,
+    -2.05,
+    0.0,
+    0
+   ],
+   "extent": [
+    0.5,
+    0.5,
+    0.2
+   ],
+   "built": false
+  },
+  {
+   "id": "bed-a-at",
+   "role": "berth",
+   "position": [
+    1.95,
+    -0.95,
+    3.05,
+    1.6908
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "bed-b-at",
+   "role": "berth",
+   "position": [
+    -2.05,
+    -0.75,
+    3.05,
+    -1.6708
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "chest-at",
+   "role": "chest",
+   "position": [
+    -0.15,
+    -2.65,
+    3.05,
+    0.0
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-at",
+   "role": "store",
+   "position": [
+    1.05,
+    -2.45,
+    3.05,
+    0.3
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "rug-at",
+   "role": "floor",
+   "position": [
+    -0.1,
+    -0.9,
+    3.05,
+    0.0
+   ],
+   "extent": [
+    1.0,
+    2.2,
+    0.1
+   ],
+   "built": false
+  },
+  {
+   "id": "up-jar-at",
+   "role": "store",
+   "position": [
+    -1.95,
+    1.05,
+    3.05,
+    -2.0
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "up-crate-at",
+   "role": "table",
+   "position": [
+    1.95,
+    1.0,
+    3.05,
+    2.1
+   ],
+   "extent": [
+    1.0,
+    0.9,
+    0.9
+   ],
+   "built": false
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "knap-fire",
+   "kind": "coals",
+   "at": [
+    -2.22,
+    -0.75,
+    0.42
+   ],
+   "width": 0.6,
+   "light": true,
+   "light_at": [
+    -1.55,
+    -0.55,
+    1.15
+   ],
+   "shadow": true,
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "day-low",
+   "at": [
+    2.2,
+    -1.9,
+    1.8
+   ],
+   "radius": 4.5,
+   "strength": 2.4,
+   "colour": [
+    1.0,
+    0.5,
+    0.32
+   ],
+   "shadow": true,
+   "fixture": "the day through the thin places of the glass, red"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-high",
+   "at": [
+    0.6,
+    -0.6,
+    5.35
+   ],
+   "radius": 5.0,
+   "strength": 2.6,
+   "colour": [
+    1.0,
+    0.66,
+    0.46
+   ],
+   "shadow": true,
+   "fixture": "the smoke hole and the thin glass"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "waters": [],
+ "falls": [],
+ "views": {
+  "from the door": [
+   [
+    2.35,
+    -0.35,
+    1.65
+   ],
+   [
+    -2.4,
+    -0.4,
+    1.0
+   ],
+   15
+  ],
+  "the sleeping floor": [
+   [
+    2.2,
+    0.9,
+    4.65
+   ],
+   [
+    -1.8,
+    -1.2,
+    3.75
+   ],
+   15
+  ],
+  "from the hearth": [
+   [
+    -2.1,
+    0.9,
+    1.7
+   ],
+   [
+    2.2,
+    -0.3,
+    1.1
+   ],
+   15
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/GlassHome/0",
+   "mesh": "ARGWilGlassHomeWall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GlassHome"
+  },
+  {
+   "id": "show-wild-deep/GlassHome/1",
+   "mesh": "ARGWilGlassHomeFloors",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GlassHome"
+  },
+  {
+   "id": "show-wild-deep/GlassHome/2",
+   "mesh": "ARGWilGlassHomeRoof",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GlassHome"
+  },
+  {
+   "id": "show-wild-deep/GlassHome/3",
+   "mesh": "ARGWilKnapHearth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.25,
+    -0.75,
+    0.0
+   ],
+   "yaw": -1.8708,
+   "scale": 1.0,
+   "section": "show-wild-deep/GlassHome"
+  },
+  {
+   "id": "show-wild-deep/GlassHome/4",
+   "mesh": "ARGWilHideTrunkIn",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    2.8258,
+    -0.2835,
+    0.0
+   ],
+   "yaw": -1.6708,
+   "scale": 1.0,
+   "section": "show-wild-deep/GlassHome"
+  }
+ ],
+ "cost": {
+  "triangles": 8163,
+  "draws": 14,
+  "placed": 5,
+  "models": 5,
+  "solids": 22
+ }
+}

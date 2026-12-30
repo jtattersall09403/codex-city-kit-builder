@@ -1,0 +1,587 @@
+{
+ "shell": "StormPool",
+ "slot": "show-wild-deep/StormPool",
+ "title": "The pool where the storm beasts lay",
+ "turn": 0,
+ "about": "Eggs of the marsh's lightning beast lie in the shallows of a flooded cave and light it. Some have gone dark.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "jungle",
+ "ambient": {
+  "up": [
+   0.052,
+   0.07,
+   0.11
+  ],
+  "down": [
+   0.03,
+   0.038,
+   0.058
+  ],
+  "sides": [
+   0.042,
+   0.056,
+   0.086
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 6.0,
+  "far": 50.0,
+  "most": 0.22,
+  "colour": [
+   0.05,
+   0.09,
+   0.16
+  ]
+ },
+ "built": {
+  "by": "wamasu",
+  "for": "wamasu",
+  "holder": "wamasu",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "wamasu",
+  "gives": [
+   {
+    "kind": "take",
+    "what": "wamasu scale for armour that resists shock",
+    "at": [
+     "shore-top",
+     "shelf-top"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "wamasu",
+ "arrival": [
+  -7.1,
+  24.2,
+  -2.418,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "storm/north",
+   "base": "ARGWilDarkNorth",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "jungle/river",
+   "position": [
+    -7.0,
+    26.3,
+    -2.2,
+    0.0
+   ],
+   "arrival": [
+    -7.1,
+    24.2,
+    -2.418,
+    3.1416
+   ],
+   "clear": [
+    5.4,
+    5.2
+   ],
+   "says": "back with the river"
+  },
+  {
+   "slot": "storm/east",
+   "base": "ARGWilDarkEast",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "jungle/bank",
+   "position": [
+    23.3,
+    -7.5,
+    1.6,
+    -1.5708
+   ],
+   "arrival": [
+    20.6,
+    -7.4,
+    1.6,
+    1.5708
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "out to the river bank"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -18.32,
+   -14.52,
+   -3.78
+  ],
+  "hi": [
+   25.04,
+   28.2,
+   15.21
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -18.32,
+    -14.52,
+    -3.78
+   ],
+   "hi": [
+    25.04,
+    28.2,
+    15.21
+   ],
+   "floor": 1852.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "shelf-top",
+   "role": "top",
+   "position": [
+    3.4,
+    9.7,
+    3.154,
+    0.2
+   ],
+   "extent": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "shore-top",
+   "role": "top",
+   "position": [
+    -13.2,
+    -1.6,
+    0.507,
+    1.5
+   ],
+   "extent": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "eggs-1",
+   "at": [
+    -3.4,
+    -4.2,
+    1.1
+   ],
+   "radius": 9.5,
+   "strength": 1.9,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "eggs that spark under the water: the game's light flickers here"
+  },
+  {
+   "kind": "glow",
+   "id": "eggs-2",
+   "at": [
+    -7.0,
+    -0.6,
+    1.1
+   ],
+   "radius": 8.5,
+   "strength": 1.9,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "eggs that spark under the water: the game's light flickers here"
+  },
+  {
+   "kind": "glow",
+   "id": "eggs-3",
+   "at": [
+    -10.4,
+    -4.0,
+    1.1
+   ],
+   "radius": 6.5,
+   "strength": 1.3,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "eggs that spark under the water: the game's light flickers here"
+  },
+  {
+   "kind": "glow",
+   "id": "eggs-4",
+   "at": [
+    -7.6,
+    4.6,
+    1.1
+   ],
+   "radius": 6.0,
+   "strength": 1.3,
+   "colour": [
+    0.42,
+    0.66,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "eggs that spark under the water: the game's light flickers here"
+  },
+  {
+   "kind": "daylight",
+   "id": "crack",
+   "at": [
+    -3.0,
+    -2.0,
+    9.6
+   ],
+   "radius": 9.0,
+   "strength": 1.8,
+   "colour": [
+    0.72,
+    0.84,
+    0.92
+   ],
+   "shadow": true,
+   "fixture": "a crack in the roof, choked with roots"
+  },
+  {
+   "kind": "daylight",
+   "id": "way-out",
+   "at": [
+    18.5,
+    -7.4,
+    3.2
+   ],
+   "radius": 6.0,
+   "strength": 1.1,
+   "colour": [
+    0.66,
+    0.8,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the day down the way out"
+  }
+ ],
+ "held": [
+  {
+   "id": "bones",
+   "base": "Dawnguard.esm:00E3E3",
+   "at": [
+    -13.2,
+    1.2,
+    0.45
+   ],
+   "turn": 1.2,
+   "scale": 0.45,
+   "why": "what the beasts have eaten"
+  },
+  {
+   "id": "chest",
+   "base": "Skyrim.esm:0AF5FB",
+   "at": [
+    2.4,
+    9.9,
+    3.2
+   ],
+   "turn": 0.4,
+   "scale": 1.0,
+   "why": "the last of the hunters, who died on the high shelf"
+  }
+ ],
+ "people": [],
+ "waters": [
+  {
+   "id": "pool",
+   "level": 0.0,
+   "outline": [
+    [
+     -21,
+     -17
+    ],
+    [
+     22,
+     -17
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     -21,
+     27
+    ]
+   ],
+   "what": "still water over the eggs, clear, with a deep at the east side",
+   "tint": [
+    0.1,
+    0.17,
+    0.26,
+    1
+   ]
+  }
+ ],
+ "falls": [],
+ "water": 0.0,
+ "views": {
+  "from the way out": [
+   [
+    14.6,
+    -6.4,
+    2.9
+   ],
+   [
+    -6.0,
+    0.0,
+    0.8
+   ],
+   16
+  ],
+  "from the high shelf": [
+   [
+    6.8,
+    8.6,
+    4.8
+   ],
+   [
+    -6.0,
+    -4.0,
+    0.3
+   ],
+   17
+  ],
+  "at the water": [
+   [
+    -12.8,
+    -1.4,
+    2.0
+   ],
+   [
+    2.0,
+    -1.0,
+    1.6
+   ],
+   16
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/StormPool/0",
+   "mesh": "ARGWilStormRockA0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/1",
+   "mesh": "ARGWilStormRockA1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/2",
+   "mesh": "ARGWilStormRockB0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/3",
+   "mesh": "ARGWilStormRockB1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/4",
+   "mesh": "ARGWilStormStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/5",
+   "mesh": "ARGWilStormEggs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/6",
+   "mesh": "ARGWilDarkEggs",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/7",
+   "mesh": "ARGWilStormDrops",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/8",
+   "mesh": "ARGWilStormRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/9",
+   "mesh": "ARGWilShedHide",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/10",
+   "mesh": "ARGWilDarkNorth",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    -7.0,
+    26.3,
+    -2.2
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/11",
+   "mesh": "ARGWilDarkEast",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    23.3,
+    -7.5,
+    1.6
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  },
+  {
+   "id": "show-wild-deep/StormPool/12",
+   "mesh": "ARGWilSkyCrack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/StormPool"
+  }
+ ],
+ "cost": {
+  "triangles": 37200,
+  "draws": 18,
+  "placed": 13,
+  "models": 13,
+  "solids": 1613
+ }
+}

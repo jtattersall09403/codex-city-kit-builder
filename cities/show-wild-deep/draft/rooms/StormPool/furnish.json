@@ -1,0 +1,92 @@
+{
+ "room": "StormPool",
+ "kind": "cave",
+ "about": "Eggs of the marsh's lightning beast lie in the shallows of a flooded cave and light it. Some have gone dark.",
+ "whose": "wamasu",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "rest",
+   "at": "shelf-top",
+   "why": "a beasts' cave"
+  },
+  {
+   "id": "rock-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  }
+ ],
+ "things": [
+  {
+   "id": "eggs",
+   "made": "eggs of the wamasu, .9 to 1.3 m, alive or dark; the held Argonian eggs are .45 m",
+   "role": "dressing",
+   "put": {
+    "fills": "shelf-top"
+   },
+   "fixed": "set in the silt",
+   "why": "they light the cave"
+  },
+  {
+   "id": "hunter",
+   "role": "goods",
+   "put": {
+    "on": "shelf-top"
+   },
+   "goods": "household",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Skyrim.esm:0319E4",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDB98",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDB9A",
+    "Skyrim.esm:01D4EC",
+    "Skyrim.esm:034CDD"
+   ],
+   "why": "the last hunter's things, and scale the beasts have shed"
+  },
+  {
+   "id": "shed",
+   "role": "goods",
+   "put": {
+    "on": "shore-top"
+   },
+   "goods": "offerings",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDB98",
+    "Here There Be Monsters - Curse of Cipactli.esp:0BDB9A",
+    "Skyrim.esm:034CDD"
+   ],
+   "why": "scale in the shallows"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

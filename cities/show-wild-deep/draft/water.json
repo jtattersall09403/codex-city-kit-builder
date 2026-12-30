@@ -1,0 +1,107 @@
+[
+ {
+  "id": "FallStacks/sea",
+  "what": "the sea, grey-green, a swell on it",
+  "level": 0.0,
+  "outline": [
+   [
+    14700.0,
+    -9100.0
+   ],
+   [
+    30100.0,
+    -9100.0
+   ],
+   [
+    30100.0,
+    -210.0
+   ],
+   [
+    24220.0,
+    -210.0
+   ],
+   [
+    23940.0,
+    -70.0
+   ],
+   [
+    20860.0,
+    -70.0
+   ],
+   [
+    20580.0,
+    -210.0
+   ],
+   [
+    14700.0,
+    -210.0
+   ]
+  ],
+  "kind": "pool"
+ },
+ {
+  "id": "FallStacks/stream",
+  "what": "the stream over the cliff",
+  "level": 1200.5,
+  "outline": [
+   [
+    22295.0,
+    84.0
+   ],
+   [
+    22505.0,
+    84.0
+   ],
+   [
+    22505.0,
+    938.0
+   ],
+   [
+    22295.0,
+    938.0
+   ]
+  ],
+  "kind": "pool"
+ },
+ {
+  "id": "FallStacks/fall",
+  "what": "the fall: the game's own falling water, its foot in the pool, spray round it",
+  "fall": true,
+  "top": [
+   22400.0,
+   42.0,
+   1197.0
+  ],
+  "foot": [
+   22400.0,
+   -196.0,
+   0.0
+  ],
+  "wide": 3.0,
+  "turn": -0.0
+ },
+ {
+  "id": "JungleMouth/river",
+  "what": "the brown river, slow, over a man's head in the middle",
+  "level": -364.0,
+  "outline": [
+   [
+    20300.0,
+    20300.0
+   ],
+   [
+    24500.0,
+    20300.0
+   ],
+   [
+    24500.0,
+    21420.0
+   ],
+   [
+    20300.0,
+    21420.0
+   ]
+  ],
+  "kind": "pool"
+ }
+]

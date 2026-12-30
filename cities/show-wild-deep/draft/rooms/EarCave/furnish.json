@@ -1,0 +1,110 @@
+{
+ "room": "EarCave",
+ "kind": "temple",
+ "about": "Hundreds of ear-shells hang here on cords, one for each of the village's dead. A pool in the floor goes down and comes up in the cave where the pilots scratch their charts.",
+ "whose": "spray-folk",
+ "narrow": [],
+ "table": "7f5db1dcb1d9",
+ "left_free": [
+  {
+   "id": "rest",
+   "at": "zone:A",
+   "why": "a cave kept by a people: the shells are its furniture"
+  },
+  {
+   "id": "rock-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  }
+ ],
+ "things": [
+  {
+   "id": "bowl",
+   "made": "a clam's half on a post of driftwood, .86 m, for oil and wicks; the held offering stands are new carved wood",
+   "role": "table",
+   "put": {
+    "fills": "bowl-top"
+   },
+   "fixed": "its post is let into the rock",
+   "why": "a wick is lit for each of the newly dead"
+  },
+  {
+   "id": "offer",
+   "role": "goods",
+   "put": {
+    "on": "bowl-stone"
+   },
+   "goods": "offerings",
+   "owner": "the village",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:08895A",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:0B7A9B"
+   ],
+   "why": "shells, a coin and the candle ends of a hundred evenings"
+  },
+  {
+   "id": "pilots",
+   "role": "goods",
+   "put": {
+    "on": "pilot-stone"
+   },
+   "goods": "papers",
+   "owner": "the pilots",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:033760",
+    "King of the Murkmire.esp:0F26C3",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0AEBF7"
+   ],
+   "why": "what the charts are scratched with"
+  },
+  {
+   "id": "case",
+   "role": "goods",
+   "put": {
+    "on": "case-stone"
+   },
+   "goods": "household",
+   "owner": "nobody",
+   "amount": "few",
+   "items": [
+    "King of the Murkmire.esp:19DFC8",
+    "Skyrim.esm:063B44",
+    "Skyrim.esm:0B91D7",
+    "Skyrim.esm:033761"
+   ],
+   "why": "a dead pilot's things, never fetched"
+  }
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
+}

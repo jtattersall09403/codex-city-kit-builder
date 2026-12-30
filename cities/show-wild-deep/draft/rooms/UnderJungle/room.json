@@ -1,0 +1,1432 @@
+{
+ "shell": "UnderJungle",
+ "slot": "show-wild-deep/UnderJungle",
+ "title": "The wood under the ground",
+ "turn": 0,
+ "about": "A cavern with a hole in its roof. Roots have come down through it and a jungle has grown up under it, on both banks of a river.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "jungle",
+ "ambient": {
+  "up": [
+   0.062,
+   0.08,
+   0.06
+  ],
+  "down": [
+   0.034,
+   0.036,
+   0.022
+  ],
+  "sides": [
+   0.048,
+   0.06,
+   0.046
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 12.0,
+  "far": 95.0,
+  "most": 0.3,
+  "colour": [
+   0.13,
+   0.19,
+   0.15
+  ]
+ },
+ "built": {
+  "by": "nobody",
+  "for": "nobody",
+  "holder": "nobody",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "nobody",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the gatherer's bundle and the hunter in the den",
+    "at": [
+     "cache-top",
+     "den-top"
+    ]
+   },
+   {
+    "kind": "take",
+    "what": "fungus and moss an alchemist wants",
+    "at": [
+     "bank-top"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "nobody",
+ "arrival": [
+  9.0,
+  -19.6,
+  3.05,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "jungle/lime",
+   "base": "ARGWilDarkLime",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "lime/in",
+   "position": [
+    9.0,
+    -21.7,
+    3.0,
+    3.1416
+   ],
+   "arrival": [
+    9.0,
+    -19.6,
+    3.05,
+    0.0
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "to the lime gallery"
+  },
+  {
+   "slot": "jungle/west",
+   "base": "ARGWilDarkWest",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "jungle/mouth",
+   "position": [
+    -35.3,
+    -5.0,
+    3.2,
+    -1.5708
+   ],
+   "arrival": [
+    -33.4,
+    -5.0,
+    3.25,
+    -1.5708
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "up to the wood"
+  },
+  {
+   "slot": "jungle/river",
+   "base": "ARGWilDarkRiver",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "storm/north",
+   "position": [
+    -20.0,
+    -21.5,
+    -2.2,
+    3.1416
+   ],
+   "arrival": [
+    -19.6,
+    -19.2,
+    -2.142,
+    0.0
+   ],
+   "clear": [
+    5.4,
+    5.2
+   ],
+   "says": "with the river"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -37.0,
+   -21.8,
+   -2.5
+  ],
+  "hi": [
+   34.36,
+   37.4,
+   20.58
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -37.0,
+    -21.8,
+    -2.5
+   ],
+   "hi": [
+    34.36,
+    37.4,
+    20.58
+   ],
+   "floor": 4224.2,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "bank-top",
+   "role": "top",
+   "position": [
+    8.6,
+    11.0,
+    0.413,
+    0.3
+   ],
+   "extent": [
+    1.4,
+    1.0,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "ledge-top",
+   "role": "top",
+   "position": [
+    -17.4,
+    9.6,
+    3.051,
+    1.0
+   ],
+   "extent": [
+    1.2,
+    0.9,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "den-top",
+   "role": "top",
+   "position": [
+    15.6,
+    34.0,
+    -0.113,
+    0.4
+   ],
+   "extent": [
+    1.1,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "cache-top",
+   "role": "top",
+   "position": [
+    6.4,
+    -14.6,
+    3.117,
+    0
+   ],
+   "extent": [
+    1.0,
+    0.7,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [
+  {
+   "id": "UnderJungle-fern-0",
+   "kind": "fern",
+   "at": [
+    4.4,
+    8.6,
+    0.359
+   ],
+   "tall": 1.3,
+   "wide": 2.08,
+   "turn": 0.0
+  },
+  {
+   "id": "UnderJungle-fern-1",
+   "kind": "fern",
+   "at": [
+    6.2,
+    9.4,
+    0.355
+   ],
+   "tall": 1.1,
+   "wide": 1.76,
+   "turn": 2.4
+  },
+  {
+   "id": "UnderJungle-fern-2",
+   "kind": "fern",
+   "at": [
+    2.6,
+    10.0,
+    0.407
+   ],
+   "tall": 1.2,
+   "wide": 1.92,
+   "turn": 4.8
+  },
+  {
+   "id": "UnderJungle-fern-3",
+   "kind": "fern",
+   "at": [
+    -0.6,
+    8.4,
+    0.303
+   ],
+   "tall": 1.2,
+   "wide": 1.92,
+   "turn": 0.92
+  },
+  {
+   "id": "UnderJungle-fern-4",
+   "kind": "fern",
+   "at": [
+    9.6,
+    9.4,
+    1.962
+   ],
+   "tall": 1.0,
+   "wide": 1.6,
+   "turn": 3.32
+  },
+  {
+   "id": "UnderJungle-fern-5",
+   "kind": "fern",
+   "at": [
+    -11.0,
+    8.4,
+    1.309
+   ],
+   "tall": 0.9,
+   "wide": 1.44,
+   "turn": 5.72
+  },
+  {
+   "id": "UnderJungle-fern-6",
+   "kind": "fern",
+   "at": [
+    -7.4,
+    8.8,
+    0.925
+   ],
+   "tall": 1.1,
+   "wide": 1.76,
+   "turn": 1.84
+  },
+  {
+   "id": "UnderJungle-fern-7",
+   "kind": "fern",
+   "at": [
+    3.2,
+    -4.2,
+    0.464
+   ],
+   "tall": 1.1,
+   "wide": 1.76,
+   "turn": 4.24
+  },
+  {
+   "id": "UnderJungle-fern-8",
+   "kind": "fern",
+   "at": [
+    5.2,
+    -5.0,
+    0.759
+   ],
+   "tall": 0.9,
+   "wide": 1.44,
+   "turn": 0.36
+  },
+  {
+   "id": "UnderJungle-fern-9",
+   "kind": "fern",
+   "at": [
+    8.6,
+    -5.4,
+    0.976
+   ],
+   "tall": 1.2,
+   "wide": 1.92,
+   "turn": 2.76
+  },
+  {
+   "id": "UnderJungle-fern-10",
+   "kind": "fern",
+   "at": [
+    -1.6,
+    -7.2,
+    0.635
+   ],
+   "tall": 1.0,
+   "wide": 1.6,
+   "turn": 5.16
+  },
+  {
+   "id": "UnderJungle-fern-11",
+   "kind": "fern",
+   "at": [
+    11.4,
+    -6.2,
+    1.08
+   ],
+   "tall": 0.8,
+   "wide": 1.28,
+   "turn": 1.28
+  },
+  {
+   "id": "UnderJungle-fern-12",
+   "kind": "fern",
+   "at": [
+    -17.0,
+    4.4,
+    0.682
+   ],
+   "tall": 0.8,
+   "wide": 1.28,
+   "turn": 3.68
+  },
+  {
+   "id": "UnderJungle-fern-13",
+   "kind": "fern",
+   "at": [
+    14.6,
+    11.8,
+    1.413
+   ],
+   "tall": 0.9,
+   "wide": 1.44,
+   "turn": 6.08
+  },
+  {
+   "id": "UnderJungle-fern-14",
+   "kind": "fern",
+   "at": [
+    1.0,
+    13.4,
+    1.411
+   ],
+   "tall": 0.8,
+   "wide": 1.28,
+   "turn": 2.2
+  },
+  {
+   "id": "UnderJungle-banana-15",
+   "kind": "banana",
+   "at": [
+    5.4,
+    11.2,
+    0.39
+   ],
+   "tall": 5.2,
+   "wide": 2.34,
+   "turn": 4.6
+  },
+  {
+   "id": "UnderJungle-banana-16",
+   "kind": "banana",
+   "at": [
+    8.4,
+    11.6,
+    0.477
+   ],
+   "tall": 4.4,
+   "wide": 1.98,
+   "turn": 0.72
+  },
+  {
+   "id": "UnderJungle-slim-17",
+   "kind": "slim",
+   "at": [
+    2.2,
+    12.6,
+    1.046
+   ],
+   "tall": 4.2,
+   "wide": 1.89,
+   "turn": 3.12
+  },
+  {
+   "id": "UnderJungle-slim-18",
+   "kind": "slim",
+   "at": [
+    6.8,
+    -7.2,
+    1.188
+   ],
+   "tall": 3.8,
+   "wide": 1.71,
+   "turn": 5.52
+  },
+  {
+   "id": "UnderJungle-leafy-19",
+   "kind": "leafy",
+   "at": [
+    4.0,
+    9.8,
+    0.352
+   ],
+   "tall": 2.0,
+   "wide": 0.9,
+   "turn": 1.64
+  },
+  {
+   "id": "UnderJungle-palm-20",
+   "kind": "palm",
+   "at": [
+    7.2,
+    9.0,
+    0.227
+   ],
+   "tall": 1.8,
+   "wide": 0.81,
+   "turn": 4.04
+  },
+  {
+   "id": "UnderJungle-palm-21",
+   "kind": "palm",
+   "at": [
+    1.0,
+    9.9,
+    0.456
+   ],
+   "tall": 1.7,
+   "wide": 0.77,
+   "turn": 0.16
+  },
+  {
+   "id": "UnderJungle-leafy-22",
+   "kind": "leafy",
+   "at": [
+    5.0,
+    -6.6,
+    0.875
+   ],
+   "tall": 1.6,
+   "wide": 0.72,
+   "turn": 2.56
+  },
+  {
+   "id": "UnderJungle-leafy-23",
+   "kind": "leafy",
+   "at": [
+    -9.4,
+    7.0,
+    0.776
+   ],
+   "tall": 1.4,
+   "wide": 0.63,
+   "turn": 4.96
+  },
+  {
+   "id": "UnderJungle-palm-24",
+   "kind": "palm",
+   "at": [
+    9.8,
+    -7.4,
+    1.538
+   ],
+   "tall": 1.6,
+   "wide": 0.72,
+   "turn": 1.08
+  }
+ ],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "caps-1",
+   "at": [
+    -12.5,
+    -8.8,
+    -0.42
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": true,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-2",
+   "at": [
+    -19.5,
+    6.6,
+    2.55
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": true,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-3",
+   "at": [
+    9.6,
+    10.6,
+    1.84
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": true,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-4",
+   "at": [
+    -16.4,
+    -6.2,
+    -0.52
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-5",
+   "at": [
+    13.6,
+    -4.6,
+    2.47
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-6",
+   "at": [
+    17.0,
+    12.2,
+    5.2
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-7",
+   "at": [
+    -6.6,
+    12.0,
+    3.09
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "caps-8",
+   "at": [
+    3.4,
+    -9.4,
+    2.87
+   ],
+   "radius": 7.5,
+   "strength": 1.15,
+   "colour": [
+    0.2,
+    0.75,
+    0.85
+   ],
+   "shadow": false,
+   "fixture": "glowing caps"
+  },
+  {
+   "kind": "glow",
+   "id": "shelf-1",
+   "at": [
+    21.0,
+    -5.4,
+    3.4
+   ],
+   "radius": 5.0,
+   "strength": 0.9,
+   "colour": [
+    1.0,
+    0.5,
+    0.16
+   ],
+   "shadow": false,
+   "fixture": "orange shelf fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "shelf-2",
+   "at": [
+    -23.6,
+    -6.0,
+    5.4
+   ],
+   "radius": 4.0,
+   "strength": 0.8,
+   "colour": [
+    1.0,
+    0.5,
+    0.16
+   ],
+   "shadow": false,
+   "fixture": "orange shelf fungus"
+  },
+  {
+   "kind": "glow",
+   "id": "burrow-mould",
+   "at": [
+    13.4,
+    29.4,
+    1.2
+   ],
+   "radius": 5.5,
+   "strength": 0.75,
+   "colour": [
+    0.52,
+    0.95,
+    0.42
+   ],
+   "shadow": true,
+   "fixture": "mould on the clay"
+  },
+  {
+   "kind": "glow",
+   "id": "burrow-back",
+   "at": [
+    19.6,
+    35.0,
+    1.4
+   ],
+   "radius": 5.0,
+   "strength": 0.6,
+   "colour": [
+    0.52,
+    0.95,
+    0.42
+   ],
+   "shadow": false,
+   "fixture": "mould on the clay"
+  },
+  {
+   "kind": "daylight",
+   "id": "sky",
+   "at": [
+    4.5,
+    5.0,
+    15.2
+   ],
+   "radius": 26.0,
+   "strength": 13.0,
+   "colour": [
+    0.9,
+    1.0,
+    0.84
+   ],
+   "shadow": true,
+   "fixture": "the hole in the roof"
+  },
+  {
+   "kind": "daylight",
+   "id": "sky-foot",
+   "at": [
+    4.0,
+    4.6,
+    3.2
+   ],
+   "radius": 15.0,
+   "strength": 3.4,
+   "colour": [
+    0.74,
+    0.92,
+    0.58
+   ],
+   "shadow": false,
+   "fixture": "the day that lands on the bank"
+  }
+ ],
+ "held": [
+  {
+   "id": "bones-1",
+   "base": "Dawnguard.esm:00E3E3",
+   "at": [
+    20.6,
+    29.8,
+    0.0
+   ],
+   "turn": 0.6,
+   "scale": 0.5,
+   "why": "what the snakes have eaten: a heap of bones, trodden in"
+  },
+  {
+   "id": "bones-2",
+   "base": "Skyrim.esm:0AF5FB",
+   "at": [
+    15.4,
+    34.6,
+    0.0
+   ],
+   "turn": 1.9,
+   "scale": 1.0,
+   "why": "a hunter, who got as far as the eggs"
+  }
+ ],
+ "people": [],
+ "waters": [
+  {
+   "id": "river",
+   "level": -0.45,
+   "outline": [
+    [
+     -26,
+     -23.4
+    ],
+    [
+     29,
+     -23.4
+    ],
+    [
+     29,
+     22
+    ],
+    [
+     -26,
+     22
+    ]
+   ],
+   "what": "a slow river, brown and clear, knee deep at its banks and over a man's head in the middle",
+   "tint": [
+    0.2,
+    0.26,
+    0.16,
+    1
+   ]
+  }
+ ],
+ "falls": [
+  {
+   "id": "fall",
+   "top": [
+    20.4,
+    6.6,
+    5.0
+   ],
+   "foot": [
+    18.4,
+    6.0,
+    -0.45
+   ],
+   "wide": 2.6,
+   "turn": 1.8675022996339325,
+   "what": "the river comes in over a lip of rock"
+  }
+ ],
+ "water": -0.45,
+ "views": {
+  "from the landing": [
+   [
+    -26.4,
+    -3.6,
+    4.85
+   ],
+   [
+    4.0,
+    4.0,
+    4.2
+   ],
+   17
+  ],
+  "from the bridge": [
+   [
+    -1.5,
+    -8.6,
+    5.9
+   ],
+   [
+    5.0,
+    9.0,
+    4.2
+   ],
+   17
+  ],
+  "from the bank": [
+   [
+    15.2,
+    -2.6,
+    2.5
+   ],
+   [
+    -4.0,
+    7.0,
+    4.2
+   ],
+   17
+  ],
+  "under the hole": [
+   [
+    -3.6,
+    9.4,
+    2.3
+   ],
+   [
+    7.0,
+    4.0,
+    8.5
+   ],
+   15
+  ],
+  "the beast's den": [
+   [
+    15.9,
+    28.6,
+    1.5
+   ],
+   [
+    18.4,
+    34.0,
+    0.2
+   ],
+   15
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/UnderJungle/0",
+   "mesh": "ARGWilJungleRockA0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/1",
+   "mesh": "ARGWilJungleRockA1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/2",
+   "mesh": "ARGWilJungleRockB0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/3",
+   "mesh": "ARGWilJungleRockB1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/4",
+   "mesh": "ARGWilJungleRockC0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/5",
+   "mesh": "ARGWilJungleRockC1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/6",
+   "mesh": "ARGWilJungleStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/7",
+   "mesh": "ARGWilRootFall1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/8",
+   "mesh": "ARGWilRootFall2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/9",
+   "mesh": "ARGWilRootFall3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/10",
+   "mesh": "ARGWilRootFall4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/11",
+   "mesh": "ARGWilRootsOnRock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/12",
+   "mesh": "ARGWilJungleGreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/13",
+   "mesh": "ARGWilJungleMoss",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/14",
+   "mesh": "ARGWilJungleDrops",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/15",
+   "mesh": "ARGWilGlowCaps1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -12.5,
+    -8.8,
+    -1.9244
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/16",
+   "mesh": "ARGWilGlowCaps2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -19.5,
+    6.6,
+    1.0486
+   ],
+   "yaw": 1.7,
+   "scale": 0.85,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/17",
+   "mesh": "ARGWilGlowCaps3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.6,
+    10.6,
+    0.339
+   ],
+   "yaw": 3.4,
+   "scale": 1.15,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/18",
+   "mesh": "ARGWilGlowCaps4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -16.4,
+    -6.2,
+    -2.0181
+   ],
+   "yaw": 5.1,
+   "scale": 0.9,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/19",
+   "mesh": "ARGWilGlowCaps1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.6,
+    -4.6,
+    0.9741
+   ],
+   "yaw": 6.8,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/20",
+   "mesh": "ARGWilGlowCaps2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    17.0,
+    12.2,
+    3.6954
+   ],
+   "yaw": 8.5,
+   "scale": 0.85,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/21",
+   "mesh": "ARGWilGlowCaps3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -6.6,
+    12.0,
+    1.5925
+   ],
+   "yaw": 10.2,
+   "scale": 1.15,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/22",
+   "mesh": "ARGWilGlowCaps4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.4,
+    -9.4,
+    1.3667
+   ],
+   "yaw": 11.9,
+   "scale": 0.9,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/23",
+   "mesh": "ARGWilShelfCaps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/24",
+   "mesh": "ARGWilSprouts",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/25",
+   "mesh": "ARGWilDarkWest",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    -35.3,
+    -5.0,
+    3.2
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/26",
+   "mesh": "ARGWilDarkRiver",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    -20.0,
+    -21.5,
+    -2.2
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/27",
+   "mesh": "ARGWilBurrowClayA0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/28",
+   "mesh": "ARGWilCastSkin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/29",
+   "mesh": "ARGWilBurrowNest",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/30",
+   "mesh": "ARGWilBurrowRoots",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/31",
+   "mesh": "ARGWilDarkLime",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    9.0,
+    -21.7,
+    3.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/32",
+   "mesh": "ARGWilRiverFall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/33",
+   "mesh": "ARGWilSkyJungle",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
+  }
+ ],
+ "cost": {
+  "triangles": 91755,
+  "draws": 53,
+  "placed": 34,
+  "models": 30,
+  "solids": 3111
+ }
+}

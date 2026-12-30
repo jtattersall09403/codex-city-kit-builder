@@ -1,0 +1,602 @@
+{
+ "shell": "EarCave",
+ "slot": "show-wild-deep/EarCave",
+ "title": "The cave behind the water",
+ "turn": 0,
+ "about": "Hundreds of ear-shells hang here on cords, one for each of the village's dead. A pool in the floor goes down and comes up in the cave where the pilots scratch their charts.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "falls",
+ "ambient": {
+  "up": [
+   0.052,
+   0.07,
+   0.074
+  ],
+  "down": [
+   0.03,
+   0.04,
+   0.042
+  ],
+  "sides": [
+   0.04,
+   0.054,
+   0.058
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "spray-folk",
+  "for": "spray-folk",
+  "holder": "spray-folk",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "spray-folk",
+  "gives": [
+   {
+    "kind": "knowledge",
+    "what": "the charts of the shoals, which put wrecks on the reader's map",
+    "at": [
+     "pilot-stone"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the dead pilot's things",
+    "at": [
+     "case-stone"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "spray-folk",
+ "arrival": [
+  0.0,
+  -4.0,
+  1.15,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "ear/in",
+   "base": "ARGWilDarkEarIn",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "falls/ear",
+   "position": [
+    0.0,
+    -6.1,
+    1.2,
+    3.1416
+   ],
+   "arrival": [
+    0.0,
+    -4.0,
+    1.15,
+    0.0
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "out behind the fall"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -9.02,
+   -7.6,
+   -3.96
+  ],
+  "hi": [
+   25.28,
+   11.04,
+   9.3
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -6.2,
+    -1.0,
+    0.9
+   ],
+   "hi": [
+    1.4,
+    7.0,
+    4.0
+   ],
+   "floor": 60.8,
+   "headroom": 3.4
+  },
+  {
+   "zone": "C",
+   "lo": [
+    18.6,
+    -0.6,
+    0.8
+   ],
+   "hi": [
+    22.8,
+    6.2,
+    4.0
+   ],
+   "floor": 28.6,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "bowl-top",
+   "role": "top",
+   "position": [
+    -3.4,
+    3.0,
+    1.825,
+    0
+   ],
+   "extent": [
+    0.8,
+    0.7,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "bowl-stone",
+   "role": "top",
+   "position": [
+    -4.6,
+    3.8,
+    0.967,
+    0.6
+   ],
+   "extent": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "pilot-stone",
+   "role": "top",
+   "position": [
+    21.6,
+    3.8,
+    0.891,
+    -1.2
+   ],
+   "extent": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "case-stone",
+   "role": "top",
+   "position": [
+    20.2,
+    6.4,
+    0.928,
+    0.2
+   ],
+   "extent": [
+    0.9,
+    0.6,
+    0.7
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "bowl",
+   "kind": "candle",
+   "at": [
+    -3.4,
+    3.0,
+    1.753
+   ],
+   "light": false,
+   "why": "the lamps on the floor light it",
+   "fixture": "built in"
+  },
+  {
+   "id": "candle-1",
+   "kind": "candle",
+   "at": [
+    -6.3,
+    4.6,
+    1.353
+   ],
+   "light": true,
+   "fixture": "held: candles in a shell"
+  },
+  {
+   "id": "candle-2",
+   "kind": "candle",
+   "at": [
+    1.4,
+    7.6,
+    1.221
+   ],
+   "light": true,
+   "fixture": "held: candles in a shell"
+  },
+  {
+   "id": "candle-3",
+   "kind": "candle",
+   "at": [
+    6.4,
+    1.4,
+    1.305
+   ],
+   "light": false,
+   "why": "the pool's own light reaches it",
+   "fixture": "held: candles in a shell"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "pool",
+   "at": [
+    3.8,
+    4.5,
+    -0.6
+   ],
+   "radius": 6.5,
+   "strength": 1.7,
+   "colour": [
+    0.3,
+    0.86,
+    0.8
+   ],
+   "shadow": true,
+   "fixture": "light that comes through the water from the chart cave"
+  },
+  {
+   "kind": "daylight",
+   "id": "chart-sky",
+   "at": [
+    19.6,
+    4.2,
+    4.2
+   ],
+   "radius": 8.0,
+   "strength": 2.0,
+   "colour": [
+    0.74,
+    0.9,
+    0.92
+   ],
+   "shadow": true,
+   "fixture": "a hole to the sky, a hand wide"
+  },
+  {
+   "kind": "glow",
+   "id": "under",
+   "at": [
+    9.0,
+    4.6,
+    -2.4
+   ],
+   "radius": 5.0,
+   "strength": 1.0,
+   "colour": [
+    0.24,
+    0.74,
+    0.72
+   ],
+   "shadow": false,
+   "fixture": "the light of the far cave, in the water"
+  },
+  {
+   "kind": "daylight",
+   "id": "mouth",
+   "at": [
+    0.0,
+    -4.4,
+    3.0
+   ],
+   "radius": 5.5,
+   "strength": 1.3,
+   "colour": [
+    0.7,
+    0.84,
+    0.88
+   ],
+   "shadow": false,
+   "fixture": "the day through the fall"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "waters": [
+  {
+   "id": "pool",
+   "level": 0.45,
+   "outline": [
+    [
+     1,
+     1.6
+    ],
+    [
+     17.2,
+     -2.6
+    ],
+    [
+     17.2,
+     8.8
+    ],
+    [
+     1,
+     8.8
+    ]
+   ],
+   "what": "salt water, clear: a short dive through to the chart cave",
+   "tint": [
+    0.16,
+    0.42,
+    0.42,
+    1
+   ]
+  }
+ ],
+ "falls": [],
+ "water": 0.45,
+ "views": {
+  "under the shells": [
+   [
+    -0.4,
+    -3.0,
+    2.7
+   ],
+   [
+    -2.0,
+    5.4,
+    2.6
+   ],
+   16
+  ],
+  "at the pool": [
+   [
+    -5.4,
+    1.6,
+    2.6
+   ],
+   [
+    4.0,
+    4.6,
+    1.0
+   ],
+   17
+  ],
+  "the chart cave": [
+   [
+    17.4,
+    0.6,
+    1.7
+   ],
+   [
+    21.4,
+    4.2,
+    1.3
+   ],
+   16
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/EarCave/0",
+   "mesh": "ARGWilEarRockA0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/1",
+   "mesh": "ARGWilEarStones",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/2",
+   "mesh": "ARGWilEarShells1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/3",
+   "mesh": "ARGWilEarShells2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/4",
+   "mesh": "ARGWilEarShells3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/5",
+   "mesh": "ARGWilEarShells4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/6",
+   "mesh": "ARGWilPilotChart1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    21.4,
+    5.4,
+    0.8266
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/7",
+   "mesh": "ARGWilPilotChart2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    22.6,
+    2.6,
+    0.8755
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/8",
+   "mesh": "ARGWilPilotChart3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    20.6,
+    0.1,
+    0.7293
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/9",
+   "mesh": "ARGWilPilotChart4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    18.6,
+    6.6,
+    -0.1386
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/10",
+   "mesh": "ARGWilDarkEarIn",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    0.0,
+    -6.1,
+    1.2
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/11",
+   "mesh": "ARGWilSkyChart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/12",
+   "mesh": "ARGWilShellBowl",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    3.0,
+    0.873
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  }
+ ],
+ "cost": {
+  "triangles": 49131,
+  "draws": 23,
+  "placed": 13,
+  "models": 13,
+  "solids": 843
+ }
+}

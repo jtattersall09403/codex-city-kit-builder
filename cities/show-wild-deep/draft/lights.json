@@ -1,0 +1,128 @@
+[
+ {
+  "kind": "glow",
+  "id": "FallStacks/stern-1",
+  "at": [
+   21784.0,
+   -614.6,
+   682.5
+  ],
+  "radius": 455.0,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.66,
+   0.34
+  ],
+  "shadow": false,
+  "fixture": "lamplight through the stern's windows"
+ },
+ {
+  "kind": "glow",
+  "id": "FallStacks/stern-2",
+  "at": [
+   23002.0,
+   -660.8,
+   346.5
+  ],
+  "radius": 455.0,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.66,
+   0.34
+  ],
+  "shadow": false,
+  "fixture": "lamplight through the stern's windows"
+ },
+ {
+  "kind": "glow",
+  "id": "BurnerYard/seam-1",
+  "at": [
+   -595.0,
+   -672.0,
+   49.0
+  ],
+  "radius": 420.0,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.34,
+   0.1
+  ],
+  "shadow": false,
+  "fixture": "fire in the cracks of the ground"
+ },
+ {
+  "kind": "glow",
+  "id": "BurnerYard/seam-2",
+  "at": [
+   322.0,
+   -420.0,
+   49.0
+  ],
+  "radius": 420.0,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.34,
+   0.1
+  ],
+  "shadow": false,
+  "fixture": "fire in the cracks of the ground"
+ },
+ {
+  "kind": "glow",
+  "id": "BurnerYard/seam-3",
+  "at": [
+   -742.0,
+   420.0,
+   49.0
+  ],
+  "radius": 420.0,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.34,
+   0.1
+  ],
+  "shadow": false,
+  "fixture": "fire in the cracks of the ground"
+ },
+ {
+  "kind": "glow",
+  "id": "BurnerYard/seam-4",
+  "at": [
+   910.0,
+   -686.0,
+   49.0
+  ],
+  "radius": 420.0,
+  "strength": 1.0,
+  "colour": [
+   1.0,
+   0.34,
+   0.1
+  ],
+  "shadow": false,
+  "fixture": "fire in the cracks of the ground"
+ },
+ {
+  "kind": "glow",
+  "id": "JungleMouth/flicker",
+  "at": [
+   23296.0,
+   21406.0,
+   -182.0
+  ],
+  "radius": 420.0,
+  "strength": 1.6,
+  "colour": [
+   0.45,
+   0.66,
+   1.0
+  ],
+  "shadow": false,
+  "fixture": "light that flickers out of the hole in the bank, after dark"
+ }
+]

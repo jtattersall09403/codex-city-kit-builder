@@ -1,0 +1,523 @@
+{
+ "shell": "GalleryHall",
+ "slot": "show-wild-deep/GalleryHall",
+ "title": "The hung gallery",
+ "turn": 0,
+ "about": "The hall of the yard: a mine gallery lifted into the headframe. Its people eat, mend and quarrel here, before a small kiln lit from the fire outside.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "burnt",
+ "ambient": {
+  "up": [
+   0.16,
+   0.12,
+   0.096
+  ],
+  "down": [
+   0.1,
+   0.07,
+   0.055
+  ],
+  "sides": [
+   0.13,
+   0.096,
+   0.076
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "mine-burners",
+  "for": "mine-burners",
+  "holder": "mine-burners",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "mine-burners",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the yard's chest under the irons",
+    "at": [
+     "chest"
+    ]
+   },
+   {
+    "kind": "knowledge",
+    "what": "which mines were burnt, and what still lies in them",
+    "at": [
+     "settle"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "mine-burners",
+ "arrival": [
+  1.3,
+  0.0,
+  0.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "slot": "hall/in",
+   "base": "ARGWilHideHall",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "burnt/hall",
+   "position": [
+    0.06,
+    0.0,
+    0.0,
+    1.5708
+   ],
+   "arrival": [
+    1.3,
+    0.0,
+    0.0,
+    -1.5708
+   ],
+   "clear": [
+    1.25,
+    2.1
+   ],
+   "says": "out to the stair"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -0.5,
+   -3.36,
+   -0.36
+  ],
+  "hi": [
+   15.9,
+   3.36,
+   3.7
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    0.15,
+    -2.48,
+    0.0
+   ],
+   "hi": [
+    12.3,
+    2.48,
+    2.9
+   ],
+   "floor": 60.3,
+   "headroom": 2.8
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "settle-at",
+   "role": "seat",
+   "position": [
+    10.0,
+    -2.05,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    2.4,
+    0.8,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "t1",
+   "role": "table",
+   "position": [
+    10.4,
+    2.05,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.6,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-at",
+   "role": "store",
+   "position": [
+    1.15,
+    2.1,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.6,
+    0.6,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "wood-at",
+   "role": "store",
+   "position": [
+    11.4,
+    2.05,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.1,
+    0.5,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-at",
+   "role": "store",
+   "position": [
+    13.0,
+    2.0,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.9,
+    0.8,
+    1.0
+   ],
+   "built": false
+  },
+  {
+   "id": "lamp-at",
+   "role": "floor",
+   "position": [
+    11.7,
+    -2.1,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.4,
+    0.4,
+    1.0
+   ],
+   "built": false
+  }
+ ],
+ "walls": [],
+ "windows": [
+  {
+   "id": "gap-1",
+   "at": [
+    3.3,
+    -2.6,
+    1.6
+   ],
+   "size": [
+    2.0,
+    1.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "gap-2",
+   "at": [
+    7.7,
+    2.6,
+    1.6
+   ],
+   "size": [
+    2.0,
+    1.0
+   ],
+   "yaw": 3.141592653589793
+  },
+  {
+   "id": "gap-3",
+   "at": [
+    12.1,
+    -2.6,
+    1.6
+   ],
+   "size": [
+    2.0,
+    1.0
+   ],
+   "yaw": 0.0
+  },
+  {
+   "id": "gap-4",
+   "at": [
+    12.1,
+    2.6,
+    1.6
+   ],
+   "size": [
+    2.0,
+    1.0
+   ],
+   "yaw": 3.141592653589793
+  }
+ ],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hall-fire",
+   "kind": "forge",
+   "at": [
+    13.15,
+    0.0,
+    0.2
+   ],
+   "width": 0.6,
+   "light": true,
+   "light_at": [
+    11.9,
+    0,
+    1.15
+   ],
+   "shadow": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "hall-lamp-1",
+   "kind": "lantern",
+   "at": [
+    4.4,
+    0.0,
+    2.35
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from a cap"
+  },
+  {
+   "id": "hall-lamp-2",
+   "kind": "lantern",
+   "at": [
+    8.8,
+    0.0,
+    2.35
+   ],
+   "light": true,
+   "fixture": "held: a lantern hung from a cap"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "gap-1",
+   "at": [
+    3.3,
+    -2.25,
+    1.9
+   ],
+   "radius": 4.4,
+   "strength": 2.2,
+   "colour": [
+    1.0,
+    0.6,
+    0.38
+   ],
+   "shadow": true,
+   "fixture": "the evening through an open bay"
+  },
+  {
+   "kind": "daylight",
+   "id": "gap-2",
+   "at": [
+    7.7,
+    2.25,
+    1.9
+   ],
+   "radius": 4.4,
+   "strength": 2.2,
+   "colour": [
+    1.0,
+    0.6,
+    0.38
+   ],
+   "shadow": true,
+   "fixture": "the evening through an open bay"
+  },
+  {
+   "kind": "daylight",
+   "id": "gap-3",
+   "at": [
+    12.1,
+    -2.25,
+    1.9
+   ],
+   "radius": 4.4,
+   "strength": 2.2,
+   "colour": [
+    1.0,
+    0.6,
+    0.38
+   ],
+   "shadow": false,
+   "fixture": "the evening through an open bay"
+  },
+  {
+   "kind": "daylight",
+   "id": "gap-4",
+   "at": [
+    12.1,
+    2.25,
+    1.9
+   ],
+   "radius": 4.4,
+   "strength": 2.2,
+   "colour": [
+    1.0,
+    0.6,
+    0.38
+   ],
+   "shadow": false,
+   "fixture": "the evening through an open bay"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "waters": [],
+ "falls": [],
+ "views": {
+  "from the stair": [
+   [
+    0.7,
+    0.5,
+    1.7
+   ],
+   [
+    12.0,
+    -0.4,
+    1.2
+   ],
+   17
+  ],
+  "from the kiln": [
+   [
+    11.6,
+    -1.7,
+    1.7
+   ],
+   [
+    2.0,
+    0.8,
+    1.2
+   ],
+   17
+  ],
+  "the wall of irons": [
+   [
+    7.8,
+    -1.7,
+    1.6
+   ],
+   [
+    5.4,
+    2.6,
+    1.4
+   ],
+   18
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/GalleryHall/0",
+   "mesh": "ARGWilGalleryHallShell",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GalleryHall"
+  },
+  {
+   "id": "show-wild-deep/GalleryHall/1",
+   "mesh": "ARGWilHallKiln",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.9,
+    0.0,
+    0.02
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/GalleryHall"
+  },
+  {
+   "id": "show-wild-deep/GalleryHall/2",
+   "mesh": "ARGWilHallKilnBed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GalleryHall"
+  },
+  {
+   "id": "show-wild-deep/GalleryHall/3",
+   "mesh": "ARGWilHideHall",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    0.09,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GalleryHall"
+  },
+  {
+   "id": "show-wild-deep/GalleryHall/4",
+   "mesh": "ARGWilMineIrons",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/GalleryHall"
+  }
+ ],
+ "cost": {
+  "triangles": 14646,
+  "draws": 14,
+  "placed": 5,
+  "models": 5,
+  "solids": 36
+ }
+}

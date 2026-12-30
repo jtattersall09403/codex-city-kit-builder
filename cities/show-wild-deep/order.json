@@ -1,0 +1,77 @@
+[
+ {
+  "space": "FallStacks",
+  "made_by": "falls.py:fall_stacks",
+  "for": "Two ragged stacks of shells and ships' ends stand on props either side of a waterfall. The water is so loud that the people talk with their hands."
+ },
+ {
+  "space": "ClamHouse",
+  "made_by": "falls.py:clam_house",
+  "for": "The front half is a giant clam, the back is cut in the rock. She draws the shoals from memory inside shells and teaches the way through them."
+ },
+ {
+  "space": "SternCabin",
+  "made_by": "falls.py:stern_cabin",
+  "for": "A captain's cabin, cut off with the stern it was in and hung on a cliff. Four windows look down the fall to the sea."
+ },
+ {
+  "space": "EarCave",
+  "made_by": "falls.py:ear_cave",
+  "for": "Hundreds of ear-shells hang here on cords, one for each of the village's dead. A pool in the floor goes down and comes up in the cave where the pilots scratch their charts."
+ },
+ {
+  "space": "FeatherRock",
+  "made_by": "feather.py:feather_rock",
+  "for": "A band of the Sarpa, the winged people, nest on a pillar of white rock. Their houses are woven like nests and have no door at the ground. The great wings are sewn from the wings of their dead."
+ },
+ {
+  "space": "NestShaft",
+  "made_by": "feather.py:nest_shaft",
+  "for": "An old river's shaft from the foot of the cliff to its head. A ledge climbs round it nearly three times, past low rooms where hackwings nest among what they have stolen."
+ },
+ {
+  "space": "RoostHouse",
+  "made_by": "feather.py:roost_in",
+  "for": "The only way in is the hole at the top, down a pole with pegs. It is round, soft underfoot and full of feathers, and everything in it hangs."
+ },
+ {
+  "space": "BurnerYard",
+  "made_by": "burnt.py:burner_yard",
+  "for": "Families of the Mine-Burners live in what they took from the Empire's mines: a gallery hung in a headframe, and hollow trunks of black glass on ground that is still warm."
+ },
+ {
+  "space": "GlassHome",
+  "made_by": "burnt.py:glass_home",
+  "for": "One round room over another in a trunk of black glass. The knapper works below, on the warm side; the family sleeps above."
+ },
+ {
+  "space": "GalleryHall",
+  "made_by": "burnt.py:gallery_hall",
+  "for": "The hall of the yard: a mine gallery lifted into the headframe. Its people eat, mend and quarrel here, before a small kiln lit from the fire outside."
+ },
+ {
+  "space": "FireGalleries",
+  "made_by": "burnt.py:fire_galleries",
+  "for": "The old mine under the hill. Its first chamber is a shrine. Below, the peat has burnt away to a low black hollow where fire stands in the walls, and salts have grown back on the rock in colours."
+ },
+ {
+  "space": "JungleMouth",
+  "made_by": "jungle.py:jungle_mouth",
+  "for": "A dell in the wet forest. A cleft between roots goes down under it, a hole falls through a stony hump, and light flickers in the river bank after dark."
+ },
+ {
+  "space": "UnderJungle",
+  "made_by": "jungle.py:under_jungle",
+  "for": "A cavern with a hole in its roof. Roots have come down through it and a jungle has grown up under it, on both banks of a river."
+ },
+ {
+  "space": "LimeGallery",
+  "made_by": "jungle.py:lime_gallery",
+  "for": "A spring full of lime runs down over whoever died here and turns them to stone. The newest can still be recognised."
+ },
+ {
+  "space": "StormPool",
+  "made_by": "jungle.py:storm_pool",
+  "for": "Eggs of the marsh's lightning beast lie in the shallows of a flooded cave and light it. Some have gone dark."
+ }
+]
