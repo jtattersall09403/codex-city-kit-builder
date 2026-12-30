@@ -39,9 +39,10 @@ def test_a_second_look_keeps_where_things_are(tmp_path):
     assert q['ours'] == [1, 1, 5, 5] and q['score'] == ''
 
 
-def test_a_room_with_two_studies_has_a_verdict_for_each(tmp_path):
-    s, r, t = tmp_path/'fire.jpg', tmp_path/'r.png', tmp_path/'studies.json'; d = tmp_path/'d'
-    Image.new('RGB', (1344, 756), (90, 90, 90)).save(s); Image.new('RGB', (1600, 900), (60, 60, 60)).save(r)
-    closeup.write(t, [dict(of=['Burrow'], picture='fire.jpg'), dict(of=['Burrow'], picture='pool.jpg', verdict='short')]); closeup.cut(d, s, [r]); filled(d)
-    assert not closeup.keep(d, t, ['Burrow']); a, b = json.loads(t.read_text())
-    assert a['verdict'] == 'equal' and a['close'] == 'close/fire.json' and b['verdict'] == 'short' and 'close' not in b
+def test_two_studies_of_one_room_keep_their_own_rows(tmp_path):
+    t, r = tmp_path/'studies.json', tmp_path/'r.png'; Image.new('RGB', (1600, 900), (60, 60, 60)).save(r); closeup.write(t, [dict(of=['Hall'], picture=f'{n}.jpg') for n in ('hearth', 'stair')])
+    for n, score in (('hearth', 100), ('stair', 60)):
+        s = tmp_path/f'{n}.jpg'; Image.new('RGB', (1344, 756), (90, 90, 90)).save(s); d = tmp_path/n; closeup.cut(d, s, [r]); filled(d); f = closeup.form(d)
+        for q in f['squares']: q['score'] = score
+        closeup.write(d/'form.json', f); closeup.keep(d, t, ['Hall'])
+    assert [(q['verdict'], q['close']) for q in json.loads(t.read_text())] == [('equal', 'close/hearth.json'), ('short', 'close/stair.json')]
