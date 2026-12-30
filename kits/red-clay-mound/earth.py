@@ -72,7 +72,7 @@ def terrace(s, c, r, z0, z1, fall=.22, seed=None, uneven=.07, mat=None, tint=1.,
     """A heaped terrace with a trodden top at z1, r from its middle to its edge. mat: its own clay (Aroxhu's seven). band: a frieze under its edge."""
     seed = s.seed*13+len(s.tops) if seed is None else seed; R = clay.outline(r, seed, uneven); s.b.put(clay.drum(c, r, z0-.8, z1, 0., .0, plan=lambda a: R(a), soft=.35) if fall == 0 else _heap(c, R, r, z0-.8, z1, fall), k=.5)
     s.tops.append((c, r, z1)); s.b.chart(Round(c, r+fall*(z1-z0)/2, z0-.8, z1+.1, 1.2+fall*(z1-z0)))
-    s.b.rule(lambda C, n, c=c, z1=z1, R=R: (n[:, 2] > .8) & (np.abs(C[:, 2]-z1) < .35) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) < R(np.arctan2(C[:, 1]-c[1], C[:, 0]-c[0]))+.2), top)
+    s.b.rule(lambda C, n, c=c, z1=z1, R=R: (n[:, 2] > .45) & (np.abs(C[:, 2]-z1) < .35) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) < R(np.arctan2(C[:, 1]-c[1], C[:, 0]-c[0]))+.2), top)
     if mat: s.b.rule(lambda C, n: (C[:, 2] < z1+.05) & (C[:, 2] > z0+.14) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) < r*1.12+fall*(z1-C[:, 2])+.5) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) > r*.9), mat, tint, clay.slab(z0-3, z0+.14, (c[0]-r-3, c[1]-r-3), (c[0]+r+3, c[1]+r+3)))
     if band: s.b.band(Round(c, r+fall*.5, z0, z1, .9), z1-.72, .5, BANDS[band], BAND)
     A = np.linspace(0, math.tau, 17)[:-1]; s.m.hull([(c[0]+(R(a)+d)*math.cos(a), c[1]+(R(a)+d)*math.sin(a), z) for a in A for d, z in ((-.05, z1), (fall*(z1-z0+.8), z0-.8))]); return R

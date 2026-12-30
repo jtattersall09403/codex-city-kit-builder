@@ -317,7 +317,7 @@ class Clay:
         if self.charts:
             d = np.stack([c.off(C) for c in self.charts]); d = np.where((d < 0) & np.array([getattr(c, 'first', False) for c in self.charts])[:, None], d-9., d); near = d.argmin(0); hit = d.min(0) < 0
             for i, c in enumerate(self.charts):
-                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .74) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); out[q[(v > .25) | (bool(c.dome) & (np.abs(n[q, 2]) > .4))]] = 9+i
+                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .74) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[(v > .45) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid)]] = 9+i          # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
         return out
 
     def uv(self, T, lay, k, flat=False):

@@ -114,7 +114,7 @@ def wall_at(s, a, z, c=(0, 0), r0=.5, far=12.):
 def niche(s, a, z=1.05, w=.75, h=.72, deep=.42, c=(0, 0), id=None, trim=None, board=False, at=None):
     """A round-topped recess in the wall to keep things in, its sill level. board: a plank shelf half way up it."""
     a = a*DEG; p = wall_at(s, a, z+.2, c) if at is None else np.asarray(at, float); p = np.r_[p[:2], z]; o = _out(a); yaw = a-math.pi/2; s.b.dig(clay.door(p+o*(deep/2-.15), yaw, w, h, deep+.3), k=.07); sill = clay.block(p+o*(deep/2-.05)-[0, 0, .1], (w+.1, deep+.2, .2), yaw, .005); s.b.flat(sill, cut=True, k=0.); s.levels |= {round(z, 3), round(z+h, 3)}
-    if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .9, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .7), trim, 1., e)
+    if trim: e = clay.door(p+o*.0, yaw, w+.22, h+.10, .9+2*deep, low=.10); s.b.rule(lambda C, n: (e(C.astype('f4')) < 0) & (np.abs(n[:, 2]) < .7), trim, 1., e)
     if trim: from houses import rim; rim(s.m, p-o*.035, a+math.pi, w+.06, h+.03, .05, SLIP if trim == SLIP else trim, seed=int(abs(a*9)) % 90, foot=True)
     s.m.solid((*(p+o*(deep/2-.02))[:2], z-.08), (w+.02, deep+.02, .16), yaw)
     if board: b = Mesh(); cover.boards(b, (-w/2-.03, -deep+.04), (1, 0), (0, 1), w+.06, deep-.06, 0, WOOD, wide=.2, thick=.035); s.m.add(b, p+[0, 0, h*.5], a-math.pi/2); s.m.solid((*(p+o*(deep/2))[:2], z+h*.5-.02), (w, deep-.05, .04), yaw)
@@ -213,10 +213,10 @@ def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doo
     """One house of a street that is roofed over: an upright front between two points of a wide gallery's wall, standing out from its neighbours, in two earths, with its door sunk in
     silt, its small windows and its beam ends. side: the way it looks. doors, windows: metres along (and height)."""
     a, b, o = np.asarray(a, float), np.asarray(b, float), np.asarray(side, float); o = o/np.hypot(*o); d = b-a; L = np.hypot(*d); u = d/L; yaw = math.atan2(u[1], u[0]); mid = (a+b)/2; s.b.put(clay.block((*(mid-o*(.8-out)), z+1.9), (L, 1.6, 4.4), yaw, .16), k=.10); at = lambda q, h, e=0.: np.r_[a+u*q+o*(out+e), z+h]; near = lambda C: (np.abs((C[:, :2]-mid) @ u) < L/2+.06) & (np.abs((C[:, :2]-mid) @ o-out) < .55) & (C[:, 2] < z+3.6)
-    s.b.chart(clay.Along([a-o*.6, b-o*.6], 1.4, first=True))          # its line runs behind the face: on the face the sheet would turn over at every bump; way = math.atan2(o[1], o[0]); g = np.random.default_rng(seed)
+    s.b.chart(clay.Along([a-o*.6, b-o*.6], 1.4, first=True)); way = math.atan2(o[1], o[0]); g = np.random.default_rng(seed)          # its line runs behind the face: on the face the sheet would turn over at every bump
     for q, sink in doors:
         p = at(q, -sink); w = 1.12; s.b.put(clay.door(p+np.r_[o, 0]*.02, yaw, w+.44, 2.25, .34, low=.3), k=.05); e = clay.door(p, yaw, w+.50, 2.30, .9, low=.3); s.b.rule(lambda C, n, e=e: (e(C.astype('f4')) < 0) & near(C) & (C[:, 2] > z+.25), SLIP, (.92, .88, .80)); s.b.dig(clay.door(p-np.r_[o, 0]*.5, yaw, w, 2.02, 1.8), k=.05)
-    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); s.soot.append((*(p+np.r_[o, 0]*.05), .3))
+    for q, h, r in windows: p = at(q, h); s.b.dig(clay.Shape(lambda P, p=p, r=r: np.maximum(np.hypot((P[:, :2]-p[:2].astype('f4')) @ u.astype('f4'), P[:, 2]-p[2])-r, np.abs((P[:, :2]-p[:2].astype('f4')) @ o.astype('f4'))-.42), p-.9, p+.9, True), k=.05); from houses import rim; rim(s.m, p-[0, 0, r]+np.r_[o, 0]*.01, way, 2*r+.05, 2*r+.05, .045, tint=.85, seed=int(q*31) % 90); s.soot.append((*(p+np.r_[o, 0]*.05), .3))
     if mat: s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line+.05*np.sin((C[:, :2] @ u)*5)), mat)
     s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+.10) & (n[:, 2] < .45), low)
     for q in np.arange(.35, L-.2, .62): p = at(q, beams+.04*math.sin(q*9)); works.pole(s.m, p-np.r_[o, 0]*.3, p+np.r_[o, 0]*(.22+.12*math.sin(q*5)), .075, WOOD, sides=7, seed=int(q*31)+seed, taper=1., col=.6)

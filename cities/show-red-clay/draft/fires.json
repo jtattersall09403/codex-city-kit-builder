@@ -99,6 +99,23 @@
   "fixture": "ARGRcSmokePit"
  },
  {
+  "id": "red-clay/wallow/old-dome-pit-1",
+  "kind": "coals",
+  "at": [
+   13209.0,
+   -133.0,
+   22.3
+  ],
+  "width": 0.7,
+  "light": true,
+  "fixture": "ARGRcSmokePit",
+  "light_at": [
+   13223.0,
+   -182.0,
+   76.9
+  ]
+ },
+ {
   "kind": "smoke",
   "at": [
    -44.7,

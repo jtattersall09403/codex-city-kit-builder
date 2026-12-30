@@ -65,8 +65,8 @@
   "obnd": [
    -186,
    -490,
-   -465,
-   1474,
+   -464,
+   1532,
    1275,
    509
   ]
@@ -123,12 +123,12 @@
   "model": "Argonia\\RedClay\\ARGRcStoneHall.nif",
   "sig": "STAT",
   "obnd": [
-   -338,
+   -333,
    -319,
    -14,
    333,
    289,
-   275
+   263
   ]
  },
  "ARGRcHillC": {
@@ -137,7 +137,7 @@
   "obnd": [
    112,
    -1088,
-   -73,
+   -72,
    1243,
    -46,
    327
@@ -341,10 +341,10 @@
   "obnd": [
    -1005,
    -131,
-   -50,
-   -499,
+   -47,
+   -421,
    822,
-   447
+   498
   ]
  },
  "ARGRcHillCloth": {
@@ -623,16 +623,40 @@
    14
   ]
  },
+ "ARGRcLanding": {
+  "model": "Argonia\\RedClay\\ARGRcLanding.nif",
+  "sig": "STAT",
+  "obnd": [
+   805,
+   193,
+   -295,
+   1093,
+   695,
+   -36
+  ]
+ },
+ "ARGRcBoat": {
+  "model": "Argonia\\RedClay\\ARGRcBoat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -166,
+   -47,
+   -19,
+   166,
+   47,
+   50
+  ]
+ },
  "ARGRcWallB": {
   "model": "Argonia\\RedClay\\ARGRcWallB.nif",
   "sig": "STAT",
   "obnd": [
-   -51,
+   -49,
    -308,
    -68,
    1128,
    403,
-   900
+   899
   ]
  },
  "ARGRcWallA": {
@@ -692,7 +716,7 @@
    -173,
    1427,
    874,
-   339
+   346
   ]
  },
  "ARGRcAwning": {
@@ -707,8 +731,8 @@
    464
   ]
  },
- "ARGRcLanding": {
-  "model": "Argonia\\RedClay\\ARGRcLanding.nif",
+ "ARGRcLandingL": {
+  "model": "Argonia\\RedClay\\ARGRcLandingL.nif",
   "sig": "STAT",
   "obnd": [
    -392,
@@ -719,8 +743,8 @@
    96
   ]
  },
- "ARGRcBoat": {
-  "model": "Argonia\\RedClay\\ARGRcBoat.nif",
+ "ARGRcBoatL": {
+  "model": "Argonia\\RedClay\\ARGRcBoatL.nif",
   "sig": "STAT",
   "obnd": [
    -187,
@@ -819,23 +843,23 @@
   "model": "Argonia\\RedClay\\ARGRcCliffB.nif",
   "sig": "STAT",
   "obnd": [
-   -460,
-   965,
-   -160,
-   709,
-   1715,
-   861
+   -463,
+   967,
+   -239,
+   704,
+   1745,
+   866
   ]
  },
  "ARGRcCliffC": {
   "model": "Argonia\\RedClay\\ARGRcCliffC.nif",
   "sig": "STAT",
   "obnd": [
-   648,
-   946,
-   -122,
-   1775,
-   1642,
+   652,
+   949,
+   -238,
+   1776,
+   1741,
    830
   ]
  },
@@ -844,11 +868,11 @@
   "sig": "STAT",
   "obnd": [
    -1519,
-   955,
-   -159,
-   -384,
-   1636,
-   861
+   953,
+   -231,
+   -382,
+   1743,
+   866
   ]
  },
  "ARGRcArch": {
@@ -879,12 +903,12 @@
   "model": "Argonia\\RedClay\\ARGRcFoot.nif",
   "sig": "STAT",
   "obnd": [
-   -1089,
-   -1037,
-   -65,
-   -137,
-   96,
-   91
+   -1091,
+   -1038,
+   -67,
+   -138,
+   95,
+   97
   ]
  },
  "ARGRcHerbHut": {
@@ -957,6 +981,18 @@
    87,
    25,
    65
+  ]
+ },
+ "ARGRcBoatB": {
+  "model": "Argonia\\RedClay\\ARGRcBoatB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -187,
+   -51,
+   -21,
+   187,
+   51,
+   55
   ]
  },
  "ARGRcShelfClimber": {

@@ -88,7 +88,7 @@ def shards(r=2.6, high=.7, n=150, seed=0, mat=GOODS_):
 
 def root(s, line, r0=.35, r1=.12, mat=FIBRE, skin='bark'):
     """A root that breaks out of the clay and goes in again. It holds the place of the root lane's own."""
-    line = np.asarray(line, float); line = np.concatenate(([line[0]+(line[0]-line[1])/np.linalg.norm(line[0]-line[1])*1.6*(r0 > .25)], line)) if r0 > .25 else line; P = craft.smooth_path(line, .17 if r0 > .2 else .12); n = len(P); w = np.linspace(0, 1, n); q = np.asarray(line, float).sum()*1.7; P = P+np.stack([np.sin(w*9*k+q*k)+.5*np.sin(w*21+q*3*k) for k in (1., 1.37, .8)], -1)*np.sin(np.pi*w)[:, None]*r0*[.75, .75, .45]; q_ = float(P[0].sum()); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 13); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows[skin]; rows = []
+    line = np.asarray(line, float); line = np.concatenate(([line[0]+(line[0]-line[1])/np.linalg.norm(line[0]-line[1])*3.*(r0 > .25)], line)) if r0 > .25 else line; P = craft.smooth_path(line, .17 if r0 > .2 else .12); n = len(P); w = np.linspace(0, 1, n); q = np.asarray(line, float).sum()*1.7; P = P+np.stack([np.sin(w*9*k+q*k)+.5*np.sin(w*21+q*3*k) for k in (1., 1.37, .8)], -1)*np.sin(np.pi*w)[:, None]*r0*[.75, .75, .45]; q_ = float(P[0].sum()); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.linspace(0, math.tau, 13); up = np.array([.3, .2, 1.]); v0, v1 = mat.rows[skin]; rows = []
     for i in range(n): x = np.cross(T[i], up); x /= np.linalg.norm(x); y = np.cross(x, T[i]); q = (r0+(r1-r0)*i/(n-1))*(1+.13*np.sin(3*A+i*.5)+.05*np.sin(i*2.1)); q[-1] = q[0]; rows.append(P[i]+(q*np.cos(A))[:, None]*x+(q*np.sin(A))[:, None]*y)
     run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(run[:, None]/2, (1-(v0+(v1-v0)*(.06+.88*np.abs((np.linspace(0, 4, 13) % 2)-1))))[None]), -1); s.m.grid(mat.mat, np.array(rows), UV, np.array([.62, .54, .42])*1.2, True, flip=np.cross(rows[0][1]-rows[0][0], rows[1][0]-rows[0][0]) @ (rows[0][0]-P[0]) < 0)
     if r0 > .25:          # what splits off it and finds its own way
@@ -109,7 +109,7 @@ def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
         b.add(egg(.40, .37*sg, 2.05, .27, .26, .26), k=.08); b.add(clay.limb([p(-.10, .70*sg, .34), p(.42, .74*sg, .42), p(.78, .62*sg, .34)], np.array([.40, .37, .28])*k), k=.10); b.add(clay.limb([p(.66, .64*sg, .16), p(1.06, .56*sg, .06)], np.array([.24, .15])*k), k=.10)
         for j in (-1, 0, 1): b.add(clay.limb([p(.96, (.56+.10*j)*sg, .07), p(1.20, (.56+.17*j)*sg, .04)], np.array([.075, .05])*k), k=.04)
         b.add(clay.limb([p(-.02, .56*sg, 1.30), p(.12, .84*sg, .98), p(.52, .66*sg, .84), p(.72, .44*sg, .76)], np.array([.20, .18, .14, .11])*k, .10), k=.10)
-        for j in range(4): b.add(clay.limb([p(.70, (.46-.05*j)*sg, .77), p(.90-.02*j, (.52-.12*j)*sg, .70-.02*j), p(.98-.03*j, (.54-.13*j)*sg, .60-.02*j)], np.array([.055, .045, .035])*k), k=.03)
+        for j in range(4): b.add(clay.limb([p(.70, (.46-.05*j)*sg, .77), p(.90-.02*j, (.52-.12*j)*sg, .70-.02*j), p(.98-.03*j, (.54-.13*j)*sg, .60-.02*j)], np.array([.085, .072, .055])*k), k=.03)
         b.cut(egg(.72, .38*sg, 2.00, .22, .22, .125), k=.02); b.add(egg(.50, .37*sg, 2.02, .175, .175, .165), k=.0); b.add(egg(.46, .37*sg, 2.13, .22, .225, .105), k=.02)
         b.cut(egg(.66, .10*sg, 1.80, .05, .03, .03), k=.03)
     A = np.linspace(-1, 1, 15); b.cut(clay.limb([p(.10+.70*math.sqrt(max(0, 1-(t*.99)**2))*1.0, .74*t, 1.63+.09*t*t) for t in A], .032*k, .0), k=.04); b.add(clay.limb([p(.13+.68*math.sqrt(max(0, 1-(t*.98)**2)), .725*t, 1.55+.09*t*t) for t in A], .050*k, .0), k=.05)
@@ -117,7 +117,7 @@ def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
     for i in range(16): t = -.8+1.6*(i % 8)/7; h = 1.98+.10*(i//8); b.add(egg(-.12-.16*(i//8)+.10*(1-t*t), .52*t, h-.16*t*t, .06, .05, .04), k=.03)
     b.rule(lambda C, n: np.min([np.maximum(np.linalg.norm(C-p(.50, .37*sg, 2.02), axis=1)/.19, np.hypot(((C-p(.5, .37*sg, 2.02)) @ v)/.105, (C[:, 2]-p(0, 0, 2.00)[2])/.042)) for sg in (-1, 1)], 0) < k, 'RcGlaze', (.04, .035, .03))          # the slit of a toad's eye, level, in amber glaze
     b.rule(lambda C, n: np.min([np.linalg.norm(C-p(.50, .37*sg, 2.02), axis=1) for sg in (-1, 1)], 0) < .183*k, 'RcGlaze', (.62, .36, .10))
-    b.rule(lambda C, n: (C[:, 2]-at[2])/k < .30+.05*np.sin((C[:, :2] @ v[:2])*9), MUD, (.62, .70, .46)); b.mark(p(.60, .1, 1.18), o, .62*k, .62*k, 'hands-red'); b.chart(Round(at[:2], .7*k, z-1, z+high+.5, 1.2*k)); m = Mesh(); b.skin(m, tris, SLIP, tint, h=.052*k); s.m.add(m); s.m.solid(p(.05, 0, 1.0), (1.3*k, 1.4*k, 2.0*k), a); s.m.solid(p(.7, 0, .3), (.8*k, 1.7*k, .6*k), a); return p(.58, 0, .55)
+    b.rule(lambda C, n: (C[:, 2]-at[2])/k < .30+.05*np.sin((C[:, :2] @ v[:2])*9), MUD, (.62, .70, .46)); b.mark(p(.60, .1, 1.18), o, .62*k, .62*k, 'hands-red'); b.chart(Round(at[:2], .7*k, z-1, z+high+.5, 1.2*k)); m = Mesh(); b.skin(m, tris, SLIP, tint, h=(.052 if tris < 9000 else .034)*k); s.m.add(m); s.m.solid(p(.05, 0, 1.0), (1.3*k, 1.4*k, 2.0*k), a); s.m.solid(p(.7, 0, .3), (.8*k, 1.7*k, .6*k), a); return p(.58, 0, .55)
 
 
 def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
@@ -150,11 +150,12 @@ def pot_lamp(s, at, top, r=.13, id=None, shadow=False):
     craft.rope(s.m, [at+[0, 0, h+.16], (*at[:2], top)], .009, FIBRE, sides=5, tail=False); s.fires.append(dict(kind='lantern', at=[round(float(q), 3) for q in at+[0, 0, h*.45]], light=True, fixture='built in', id=id or f'pot-lamp-{len(s.fires)}', shadow=shadow))
 
 
-def rail(s, line, side, w, z=.95, every=1.3, coping=True):
+def rail(s, line, side, w, z=.95, every=1.3, coping=True, posts=True):
     """The outer edge of a clay stair or a way: a fat coil along it, posts let into the clay and two ropes. side: 1 or -1, which edge; w: the way's width."""
     L = np.asarray(line, float); T = np.gradient(L, axis=0); T[:, 2] = 0; T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; V = np.column_stack((-T[:, 1], T[:, 0], np.zeros(len(T))))*side; E = L+V*(w/2+.12); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]; at = lambda q: np.array([np.interp(q, run, E[:, i]) for i in range(3)])
     if coping:
         P = np.array([at(q) for q in np.linspace(0, run[-1], max(3, round(run[-1]/.4)))]); D = np.gradient(P, axis=0); D /= np.linalg.norm(D, axis=1)[:, None]; B = np.cross(D, [0, 0, 1.]); B /= np.linalg.norm(B, axis=1)[:, None]; A = np.linspace(0, math.tau, 9); k = .15*(1+.10*np.sin(np.arange(len(P))*1.9)); G = P[:, None]+[0, 0, .10]+(k[:, None]*np.cos(A))[..., None]*B[:, None]+(k[:, None]*np.sin(A))[..., None]*np.array([0, 0, .85]); q = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack(np.broadcast_arrays(q[:, None]/4, (A*.15/4)[None]), -1); flip = np.cross(G[1, 2]-G[0, 2], G[0, 3]-G[0, 2]) @ (G[0, 2]-P[0]-[0, 0, .1]) < 0; s.m.grid(SLIP, G, UV, .88, True, flip=flip)
+    if not posts: return
     Q = [at(q) for q in np.linspace(.15, run[-1]-.15, max(2, round(run[-1]/every)+1))]
     for i, p in enumerate(Q): works.pole(s.m, p-[0, 0, .3], p+[0, 0, z+.06], .05, WOOD, sides=6, seed=i); s.m.solid(p+[0, 0, z/2], (.10, .10, z), 0)
     for h in (z-.05, z*.55):
