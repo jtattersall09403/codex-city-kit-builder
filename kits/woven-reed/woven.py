@@ -176,6 +176,14 @@ def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thi
             def sag(u, t, i=i):                             # between two ribs a hide is drawn in a little
                 q = (i+u)/bays
                 return S(q, t)-np.asarray(out(q, t))*.09*math.sin(math.pi*u)*math.sin(math.pi*min(1, t*1.1))**.5
+            for h_ in g.uniform(.25, .75, 1+i % 2):         # where one hide is laced to the next, and a patch now and then
+                n_ = 13
+                q_ = [sag(u, h_+.03*math.sin(u*5+i))+np.asarray(out((i+u)/bays, h_))*(.012+.016*(j % 2)) for j, u in enumerate(np.linspace(.04, .96, n_))]
+                q_ = [p+Z*.035*(-1)**j for j, p in enumerate(q_)]
+                craft.rope(m, q_, .011, F, "bark", sides=3, col=.55, tail=False)
+            if g.random() < .5:
+                a_, b_ = g.uniform(.2, .6), g.uniform(.2, .6)
+                cover.skin(m, lambda u, t: sag(a_+.24*u, b_+.13*t), P.skin, "hide", lambda u, t, i=i: out((i+a_)/bays, b_), wide=.3, high=.3, col=c*.62, seed=seed+i, off=.016)
             cover.skin(m, sag, P.skin, "hide", lambda u, t, i=i: out((i+u)/bays, t), wide=.45, high=.55, col=lambda u, t, c=c: c*(.72+.34*math.sin(math.pi*u))*(1 if t > .06 else .6), seed=seed+i)
     elif skin == "shell":
         cover.scales(m, S, P.skin, size=.46, seed=seed, out=out, col=tuple(np.clip(np.array((1., .99, .95))*(1-.35*age), 0, 1)), under=.30)
@@ -197,7 +205,7 @@ def rib(m, P, line, r=.07, kind=None, seed=0, age=.2, feet=.25):
     """What holds a skin up or down, along a line: a bundle of reed, a bent pole, a bone."""
     kind, L = kind or P.rib, np.asarray(line, float)
     if kind == "reed":
-        cover.bundle(m, L, r, P.fibre, tie=.62, sides=6, seed=seed, col=P.age(age)*.92, rope=.012)
+        cover.bundle(m, L, r, P.fibre, tie=.62 if r < .14 else .46, sides=6 if r < .14 else 10, seed=seed, col=P.age(age)*.92, rope=.012 if r < .14 else .020, row="reed", pinch=.90 if r < .14 else .95)
     elif kind == "pole":
         craft.bent(m, L, r*1.5, r*1.5, P.wood, "beam0", up=unit(np.cross(L[-1]-L[0], L[len(L)//2]-L[0])+1e-9), arris=r*.4, col=.86, seed=seed)
     elif kind == "bone":
@@ -300,7 +308,7 @@ def window(P, w=.95, h=.80, seed=0, glow=True):
     ring = [V(k(math.cos(q))*w/2, 0, k(math.sin(q))*h/2) for q in a]
     cover.bundle(m, ring, .055, P.fibre, tie=.36, sides=6, seed=seed, col=P.age(.2), rope=.010)
     if glow:
-        m.quad(P.pane, V(-w/2, .05, -h/2), V(w/2, .05, -h/2), V(w/2, .05, h/2), V(-w/2, .05, h/2), [(.02, .484), (.40, .484), (.40, .506), (.02, .506)], 1.)
+        m.poly(P.pane, [V(p[0]*.97, .05, p[2]*.97) for p in ring[:-1]], [(.21+p[0]/w*.38, .495+p[2]/h*.022) for p in ring[:-1]], 1.)
     else:
         cover.skin(m, lambda u, t: V((u-.5)*w, .05, (t-.5)*h), P.fibre, "reed", (0, -1, 0), wide=w, col=.10)
     g = np.random.default_rng(seed)
@@ -324,11 +332,22 @@ def facing(a):
     return a+math.pi/2
 
 
+def snap(a, d0, bays):
+    """The middle of the bay nearest to an angle, so that no rib crosses a window. Ribs are counted from the first door."""
+    return d0+round((a-d0)/(TAU/bays))*TAU/bays
+
+
+def set_in(m, piece, at, look):
+    """A piece that looks along -y, its middle on 0, laid into a wall that leans: it faces along `look`, its upright follows the wall."""
+    n = unit(np.asarray(look, float))
+    up = unit(Z-n*n[2])
+    return tilt(m, piece, at, np.cross(-n, up), -n)
+
+
 def on_turn(m, T, piece, a, z, off=.17):
     """Something that looks along -y set upright against a round house's skin at angle a and height z."""
     t = T.height(z)
-    p = T.at(a, t, off)
-    m.add(piece, p, facing(a))
+    set_in(m, piece, T.at(a, t, off), T.out(a, t))
 
 
 # ------------------------------------------------------------------------------------------------ the tops
@@ -524,12 +543,16 @@ def run(P, points, w, h, skin="thatch", sec="round", ends=("door", "wall"), age=
         if ends[e]:
             gable(m, P, path, u, ends[e], look, sec, age, seed+20+e)
     for i, (u, side) in enumerate(windows):
+        u = (math.floor(u*path.bays)+.5)/path.bays
         s = _height_s(path, sec, u, 1.55) if side < 0 else 1-_height_s(path, sec, u, 1.55)
         o = out(u, s)
         yaw = facing(math.atan2(o[1], o[0]))
-        m.add(window(P, seed=seed+i), S(u, s)+unit(V(o[0], o[1], 0))*.20, yaw)
+        set_in(m, window(P, seed=seed+i), S(u, s)+o*.20, o)
     if hole is not None:
         m.add(smoke_cap(P, seed=seed), S(hole, .5)+Z*.16)
+    if skin == "hide" and not slope:                        # turned under and pegged along its foot
+        for s in (0., 1.):
+            cover.bundle(m, [So(u, s)+Z*.07 for u in np.linspace(0, 1, 2*path.bays+1)], .11, P.fibre, tie=.7, sides=6, seed=seed, col=P.age(age+.2)*.8, rope=.013)
     walls(m, path, sec, ends, slope=slope)
     return m
 
@@ -601,9 +624,10 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
         if ends[e] in ("door", "wall", "lattice"):
             _end_inside(m, P, path, u, ends[e], look, sec, age, seed+30+e)
     for i, (u, side) in enumerate(windows):
+        u = (math.floor(u*path.bays)+.5)/path.bays
         s = _height_s(path, sec, u, 1.55) if side < 0 else 1-_height_s(path, sec, u, 1.55)
         o = out(u, s)
-        m.add(window(P, seed=seed+i), S(u, s)-unit(V(o[0], o[1], 0))*.07, facing(math.atan2(-o[1], -o[0])))
+        set_in(m, window(P, seed=seed+i), S(u, s)-o*.09, -o)
     if hole is not None:
         c = S(hole, .5)
         cover.bundle(m, [c+spin(a)*.42-Z*(.05+.05*abs(math.cos(a))) for a in np.linspace(0, TAU, 13)], .07, P.fibre, tie=.4, sides=6, col=P.age(.6))
@@ -698,7 +722,8 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
     m = Mesh()
     T = Turn(r, h, kind, lean, way, max(0, age-.7)/.3)
     bays = bays or max(6, round(TAU*r/2.0))
-    S, out = T.surface(0, TAU, 0, cut)
+    d0 = doors[0] if len(doors) else 0.
+    S, out = T.surface(d0+math.pi/bays, d0+math.pi/bays+TAU, 0, cut)
     lay(m, S, out, P, skin, age, seed, fine, bays, under, thick=.15 if r > 1.7 else .12, planes=planes)
     lift = dict(thatch=.18, turf=.12, shell=.10).get(skin, .045)
     if skin == "thatch":
@@ -707,7 +732,7 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
             craft.rope(m, [T.at(a, t, lift+.01+.012*math.sin(5*a+i)) for a in np.linspace(0, TAU, 25)], .030, P.fibre, "rope", sides=5, col=.85, tail=False)
     elif skin not in ("shell", "turf"):
         for i in range(bays):
-            a = i*TAU/bays
+            a = d0+(i+.5)*TAU/bays
             rib(m, P, [T.at(a, t*cut, lift) for t in np.linspace(0, 1, 11)], .062, None, seed+i, age)
     foot = [T.at(a, 0, .10 if skin == "thatch" else .05)+Z*.07 for a in np.linspace(0, TAU, max(14, 2*bays+1))]
     cover.bundle(m, foot, .12, P.fibre, tie=.7, sides=6, seed=seed+3, col=P.age(age+.15)*.85, rope=.014)
@@ -718,7 +743,7 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         hood = mouth(P, d+.3, skin=skin, age=age, seed=seed+40+i)
         m.add(hood, s, facing(a))
     for i, (a, z) in enumerate(windows):
-        on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), a, z, .13 if skin == "thatch" else .05)
+        on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
     if top and cut >= 1:
         finial(m, P, T.at(0, .985)*V(0, 0, 1)+T.mid(1), min(1.5, .35*h), .17, seed)
     N = max(8, bays)
@@ -742,7 +767,8 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     m = Mesh()
     T = Turn(r-wall, h-wall, kind, lean, way)
     bays = bays or max(6, round(TAU*r/2.0))
-    S, out = T.surface(0, TAU, 0, cut)
+    d0 = doors[0] if len(doors) else 0.
+    S, out = T.surface(d0+math.pi/bays, d0+math.pi/bays+TAU, 0, cut)
     inn = lambda u, t: -out(u, t)
     if skin in ("hide", "woven", "painted", "lit"):
         if skin == "lit":
@@ -757,7 +783,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
     kindr = ribs or P.rib
     big = .10 if kindr == "reed" else .075 if kindr == "pole" else .13
     for i in range(bays):
-        a = (i+.5)*TAU/bays
+        a = d0+(i+.5)*TAU/bays
         rib(m, P, [T.at(a, t, -.07) for t in np.linspace(0, .97*cut, 13)], big, kindr, seed+i, age)
     for i in range(hoops):
         t = T.height((h-wall)*(i+1)/(hoops+1)*cut)
@@ -767,7 +793,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
             works.pole(m, p-unit(q-p)*.03, q+unit(q-p)*.03, .032, P.wood, sides=5, caps=(False, False), seed=seed+i, col=.8)
         for k in range(bays):
             if i < 2:
-                a = (k+.5)*TAU/bays
+                a = d0+(k+.5)*TAU/bays
                 craft.turns(m, T.at(a, t, -.05), V(-math.sin(a), math.cos(a), 0), .26, .20, 3, .012, P.fibre)
     R = r-wall
     N = 24
@@ -789,7 +815,8 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
         _porch_inside(m, P, d, R, a, age, seed+i)
     for i, (a, z) in enumerate(windows):
         t = T.height(z)
-        m.add(window(P, .80 if r < 2 else .95, .72, seed=seed+i), T.at(a, t, -.10), facing(a+math.pi))
+        a = snap(a, d0, bays)
+        set_in(m, window(P, .80 if r < 2 else .95, .72, seed=seed+i), T.at(a, t, -.10), -T.out(a, t))
     if hole:
         c = T.at(0, cut)*V(0, 0, 1)-Z*.10
         cover.bundle(m, [c+spin(a)*.40 for a in np.linspace(0, TAU, 13)], .07, P.fibre, tie=.4, sides=6, col=P.age(.6))

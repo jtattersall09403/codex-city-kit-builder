@@ -36,7 +36,7 @@ def spine(m, P, path, r=.30, seed=0, every=.62):
     at = lambda t: V(*[np.interp(t, s, P_[:, k]) for k in range(3)])
     for i in range(n):
         a, b = at(s[-1]*(i+.06)/n), at(s[-1]*(i+.94)/n)
-        k = r*g.uniform(.92, 1.06)*(.72+.28*math.sin(math.pi*(i+.5)/n))
+        k = r*g.uniform(.92, 1.06)*(.30+.70*math.sin(math.pi*(i+.5)/n)**.45)
         f, x, y = craft.frame(a, b)
         craft.turned(m, a, b-a, [(0, k*1.0), (np.linalg.norm(b-a)*.25, k*.80), (np.linalg.norm(b-a)*.75, k*.80), (np.linalg.norm(b-a), k*1.0)], P.skin, "bone", sides=8, col=.86)
         c = (a+b)/2

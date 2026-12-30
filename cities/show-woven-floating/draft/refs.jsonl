@@ -186,17 +186,20 @@
 {"id": "show-woven-floating/165ca7c02fbd6e0b", "key": "ARGWfLeafMat", "section": "tower-and-shell", "pos": [14635.2, 14279.9, 43.4], "turn": 1.450796, "scale": 1.0, "what": "a door of mat in a pole frame"}
 {"id": "show-woven-floating/c672b783e9283107", "key": "ARGWfShellBroken", "section": "tower-and-shell", "pos": [15162.0, 13748.0, 0.0], "turn": -0.7, "scale": 1.0, "what": "a dome begun or fallen: its frame, and shell half way up"}
 {"id": "show-woven-floating/405a89da451c8d7d", "key": "ARGWfShellPlank", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a narrow plank out to the dome"}
-{"id": "show-woven-floating/b09d543f710553a8", "key": "ARGWfSedge0", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 35.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
-{"id": "show-woven-floating/f8617ac408198c64", "key": "ARGWfSedge1", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 35.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
-{"id": "show-woven-floating/c438cf32a4ff6c75", "key": "ARGWfSedge2", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 35.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
-{"id": "show-woven-floating/d9b3b81dff336efd", "key": "ARGWfSedge3", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 35.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
+{"id": "show-woven-floating/a96aa13b03262295", "key": "ARGWfSedge0", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
+{"id": "show-woven-floating/d226b7ecfdb6be56", "key": "ARGWfSedge1", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
+{"id": "show-woven-floating/072e5e89a0366676", "key": "ARGWfSedge2", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
+{"id": "show-woven-floating/d39ad8d036e6ad97", "key": "ARGWfSedge3", "section": "tower-and-shell", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "a wall of sedge nobody has cut"}
 {"id": "show-woven-floating/e4dbb98cd9ff5f1f", "key": "ARGWfSedgeLeant", "section": "tower-and-shell", "pos": [13125.0, 13783.0, 38.5], "turn": -0.4, "scale": 1.0, "what": "bundles leant across a gap in the sedge"}
 {"id": "show-woven-floating/409f01e17e3eb232", "key": "ARGWfRoofMat", "section": "tower-and-shell", "pos": [12824.0, 13972.0, 39.2], "turn": -0.15, "scale": 1.0, "what": "mats on poles: a room in the sedge with no walls of its own"}
 {"id": "show-woven-floating/d34e7c50bf377eac", "key": "ARGWfBedRush", "section": "tower-and-shell", "pos": [12789.0, 14007.0, 39.2], "turn": -0.2, "scale": 1.0, "what": "a low bed of cut rushes"}
+{"id": "show-woven-floating/04045b08c6e3d2ba", "key": "ARGWfSedgeTable", "section": "tower-and-shell", "pos": [12908.0, 13930.0, 39.2], "turn": -0.5, "scale": 1.0, "what": "a low table for cutting and tying"}
+{"id": "show-woven-floating/e3795c4b7d268522", "key": "ARGWfSedgeCreel", "section": "tower-and-shell", "pos": [12740.0, 13895.0, 39.2], "turn": -0.0, "scale": 1.0, "what": "a creel of marsh birds"}
+{"id": "show-woven-floating/061da2ebe75bbdd6", "key": "ARGWfSheavesSmall", "section": "tower-and-shell", "pos": [12978.0, 14098.0, 39.2], "turn": -1.4, "scale": 1.0, "what": "sedge tied for the mat-makers"}
 {"id": "show-woven-floating/5fe5491ee547c02f", "key": "ARGWfStook", "section": "tower-and-shell", "pos": [13748.0, 14588.0, 36.4], "turn": -0.2, "scale": 1.0, "what": "reed stood up to dry"}
 {"id": "show-woven-floating/081a4f7682d8e053", "key": "ARGWfStook", "section": "tower-and-shell", "pos": [13818.0, 14693.0, 31.5], "turn": -1.1, "scale": 1.0, "what": "reed stood up to dry"}
 {"id": "show-woven-floating/01e67c57b677598e", "key": "ARGWfSheaves", "section": "tower-and-shell", "pos": [13062.0, 14784.0, 38.5], "turn": -0.6, "scale": 1.0, "what": "reed cut for the tower's next coat"}
-{"id": "show-woven-floating/e6d352ba0cc2b3d2", "key": "ARGWfRackLong", "section": "tower-and-shell", "pos": [13846.0, 14322.0, 43.7], "turn": -1.35, "scale": 1.0, "what": "a rack of split fish"}
+{"id": "show-woven-floating/1baa1e285628e674", "key": "ARGWfRackLong", "section": "tower-and-shell", "pos": [13958.0, 14518.0, 45.1], "turn": -1.2, "scale": 1.0, "what": "a rack of split fish"}
 {"id": "show-woven-floating/34bd1ebc01dc805b", "key": "ARGWfMatRice", "section": "tower-and-shell", "pos": [13608.0, 14042.0, 42.0], "turn": -0.35, "scale": 1.0, "what": "saltrice spread on a mat to dry"}
 {"id": "show-woven-floating/9afc9140a365143d", "key": "ARGWfBenchLong", "section": "tower-and-shell", "pos": [13097.0, 14042.0, 39.2], "turn": 1.2, "scale": 1.0, "what": "a bench of bundled reed"}
 {"id": "show-woven-floating/8f06d09a17d9a64f", "key": "ARGWfBedLong", "section": "tower-and-shell", "pos": [13370.0, 13328.0, 0.0], "turn": -0.25, "scale": 1.0, "what": "a garden afloat: lake mud in a frame of reed"}

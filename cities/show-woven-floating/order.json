@@ -15,6 +15,11 @@
   "for": "a family sleeps and lets a mat"
  },
  {
+  "space": "BookRaft",
+  "made_by": "book_bells.py:build",
+  "for": "the scholar's counter for books he has finished with"
+ },
+ {
   "space": "TowerRoom",
   "made_by": "book_bells.py:tower_room",
   "for": "a scholar sells books and scrolls"

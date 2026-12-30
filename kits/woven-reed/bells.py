@@ -84,9 +84,10 @@ def bell_inside(P, r=2.1, h=2.7, seed=0, door=0., foot="shut", hatch=None, secon
     R, H = r-.14, h-.14
     _clay(m, P, R, H, inside=True)
     rad = lambda z: float(np.interp(z/H, [_prof(t)[1] for t in np.linspace(0, 1, 60)], [_prof(t)[0]*R for t in np.linspace(0, 1, 60)]))
-    for t0, t1, k in ((.60, .70, 0), (.74, .78, 3)):
-        cover.skin(m, lambda u, t: spin(u*TAU)*_prof(t0+(t1-t0)*t)[0]*(R-.02)+Z*_prof(t0+(t1-t0)*t)[1]*(H-.02), P.skin, "hide", lambda u, t: -spin(u*TAU)-Z*.4, wide=.34, high=.4,
-                   col=lambda u, t: np.asarray(P.paints[(int(u*24+1e-6)+k+seed) % (len(P.paints)-1)] if P.paints else (.8, .7, .5))*(1. if int(u*24+1e-6) % 2 else .7), seed=seed)
+    for t0, t1, k in ((.60, .70, 0), (.74, .78, 3)):        # two painted bands, block by block
+        for j in range(24):
+            cover.skin(m, lambda u, t: spin((j+.04+.92*u)*TAU/24)*_prof(t0+(t1-t0)*t)[0]*(R-.02)+Z*_prof(t0+(t1-t0)*t)[1]*(H-.02), P.skin, "hide", lambda u, t: -spin((j+u)*TAU/24)-Z*.4, wide=.4, high=.4,
+                       col=np.asarray(P.paints[(j+k+seed) % (len(P.paints)-1)] if P.paints else (.8, .7, .5))*(1. if j % 2 else .7), seed=seed+j)
     disc = [spin(a)*(R*1.13) for a in np.linspace(0, TAU, 24, endpoint=False)]
     if foot == "shut":
         m.poly(P.earth, disc, [(q[0]/3, q[1]/3) for q in disc], V(.55, .50, .44))

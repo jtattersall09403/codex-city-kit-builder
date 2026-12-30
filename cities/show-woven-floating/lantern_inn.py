@@ -253,11 +253,14 @@ def hull_store():
         r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
     for i, x in enumerate((-.9, .35, 1.6)):                 # hides on a rail, folded over
         for s in (1, -1):
-            cover.skin(m, lambda u, t: np.array([x-.45+.9*u, -.80+s*(.05+.14*(1-t)), 2.02-(1-t)*(1.05+.06*math.sin(u*7+i))]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.46, .30, .18))*(1.1-.16*i), seed=i)
+            cover.skin(m, lambda u, t: np.array([x+(u-.5)*(.92-.30*math.sin(math.pi*min(1, t*1.3))**2), -.80+s*(.05+.14*(1-t)), 2.02-(1-t)*(1.05+.06*math.sin(u*7+i))]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.27, .16, .09))*(1.15-.2*i), seed=i)
     works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
     for x in (-1.6, 2.3):
         works.pole(m, (x, -.80, 0), (x, -.80, 2.12), .05, P.wood, seed=4)
         m.solid((x, -.8, 1.), (.12, .12, 2.1))
+    m.add(F.net(P, 2.0, 1.3, 4, posts=False), (-1.6, -1.98, .85))
+    m.add(F.creel(P, 1.0, .32, 4), (3.35, -1.25, 0))
+    m.add(F.paddles(P, 3, 5), (-3.1, -1.95, 0), math.pi)
     r.goods("stock1", dict(on="shelf1"), "stores", ITEMS["stores"][2:]+ITEMS["dry"], "crocks of oil, dried fish and bread", "full")
     r.goods("stock2", dict(on="shelf2"), "stores", ITEMS["smuggled"], "bottles with no mark, a good bowl and a small red stone", "full")
     for i, (n, x, s, why) in enumerate((("stack of small casks", -2.9, 1, "rice wine"), ("wide barrel stand", 2.55, 1, "lamp oil"), ("tied sack", -2.9, -1, "rice"), ("stack of jars", 3.0, -1, "empty jars"), ("deep basket", -2.05, -1, "dried fish"), ("crate", 1.95, -1, "not hers, and she does not ask"))):

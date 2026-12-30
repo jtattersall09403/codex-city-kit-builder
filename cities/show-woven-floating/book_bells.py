@@ -9,7 +9,7 @@ import fittings as F
 import paint as PT
 import woven as W
 from items import ITEMS
-from place import Room, Scene, r3, spin
+from place import Room, Scene, Yard, r3, spin
 from stock import AGA as P
 
 TAU, RAFT = math.tau, A.RAFT
@@ -67,6 +67,12 @@ def build():
     from stock import mesh
     m = W.tilt(mesh.Mesh(), lean, (0, 0, 1.72), (0, .30, 1), (1, 0, 0))
     m.solid((0, .1, 1.6), (.8, .5, 3.2))
+    from lite import craft, works
+    for x in (-.62, .62):                                   # the rail it is tied to
+        works.pole(m, (x, .62, -.1), (x, .60, 1.72), .05, P.wood, seed=int(x*9))
+    works.pole(m, (-.78, .55, 1.58), (.78, .55, 1.58), .042, P.wood, seed=4)
+    craft.rope(m, [(-.5, .50, 1.58), (-.46, .10, 1.52), (.46, .10, 1.52), (.5, .50, 1.58)], .016, P.fibre)
+    m.box(P.wood.mat, (0, -.03, -.01), (.7, .30, .09), 0., .6)
     sc.put("BladeLeant", m, c+[0, 0, RAFT]+spin(ca) @ np.array([CONE["r"]+.55, 1.9, 0]), ca-TAU/4+.15, "a living rider's raft, leant by the door")
     # ---- between the rafts
     for i, (a, b, ra, rb) in enumerate(((t, c, 4.1, 6.2), (c, v, 6.2, 2.9), (t, u, 4.1, 2.9))):
@@ -106,6 +112,17 @@ def build():
     for i in range(14):
         a, r = g.uniform(0, TAU), g.uniform(16, 26)
         sc.plants.append(dict(id=f"lily{i}", kind="lily", at=[r*math.cos(a), r*math.sin(a), .01], tall=.25, turn=0.))
+    q = t+[3.0, -1.3, RAFT]
+    y = Yard("BookRaft", "The scholar's counter", (float(t[0])+1.9, float(t[1])-1.6, RAFT), (1.9, 1.5), "market", "store", "a scholar sells books that he has finished with", "the scholar of the first tower", (float(t[0])+1.2, float(t[1])-3.6))
+    y.top("counter", q, 1.15, [1.9, .5, .7], .90)
+    y.top("counter-under", q+spin(1.15) @ np.array([0, .12, 0]), 1.15, [1.8, .22, .42], .40)
+    y.goods("books", dict(on="counter"), "for sale", ITEMS["books"]+ITEMS["charts"][:1], "old mission books, ink, a pen, a candle", "full")
+    y.goods("more", dict(on="counter-under"), "stores", ITEMS["volumes"], "what he has not priced yet", "some")
+    y.store("jar", "tall jar", (float(t[0])+2.2, float(t[1])+.9), 0., "lamp oil")
+    y.store("jar2", "tall jar", (float(t[0])+2.75, float(t[1])+1.05), .8, "drinking water")
+    y.store("jar3", "tall jar", (float(t[0])+2.45, float(t[1])+1.5), 2., "ink stock")
+    y.left = [dict(id="open", at="zone:A", why="a buyer stands here with his boat behind him")]
+    sc.yards = [y]
     sc.rooms = [tower_room(), bell_room(), rider_room()]
     return sc
 
@@ -143,9 +160,13 @@ def tower(P, r, h, pattern, seed, lean):
     q = T.mid(z/h)
     k = T.radius(z)-.05
     from shapely import Polygon
-    cover.boards_over(m, Polygon([(q+W.spin(a)*k)[:2] for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)]), (1, 0), z, P.wood, w=.24, seed=seed)
+    x_ = T.at(0, z/h)[0]
+    cover.boards_over(m, Polygon([(q+W.spin(a)*k)[:2] for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)]).union(Polygon([(q[0], -.62), (x_+.55, -.62), (x_+.55, .62), (q[0], .62)])), (1, 0), z, P.wood, w=.24, seed=seed)
     m.solid(q+[-.25, 0, z-.05], (k*1.4, k*1.7, .10))
-    m.add(works.ladder(z, P.wood, P.fibre), (T.at(0, 0)[0]-.35, 0, 0), TAU/4)
+    m.add(works.ladder(z, P.wood, P.fibre), (x_+.42, 0, 0), TAU/4)
+    m.solid((x_+.1, 0, z-.05), (.9, 1.2, .10))
+    for y in (-.55, .55):
+        works.pole(m, (x_+.45, y, z-.1), (x_-.35, y, z-1.0), .045, P.wood, seed=int(y*9))
     for i in range(1, 9):
         a0, a1 = gap+(TAU-2*gap)*(i-1)/8, gap+(TAU-2*gap)*i/8
         for z0, z1 in ((0, .34), (.34, .7), (.7, .98)):

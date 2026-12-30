@@ -104,7 +104,7 @@ def bench(P, l=2.0, w=.46, h=.42, seed=0, age=.15):
 def log_seat(P, l=1.9, r=.21, seed=0, age=.1):
     """The seat of a hall: one great bundle of reed, as thick as a thigh is long, bound hand by hand and laid on two chocks. Along x; sit at 2r."""
     m = Mesh()
-    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.40, sides=11, seed=seed, col=P.age(age), rope=.018, brush=(True, True), pinch=.90)
+    cover.bundle(m, [V(-l/2, 0, r+.03), V(0, 0, r+.025), V(l/2, 0, r+.03)], r, P.fibre, tie=.40, sides=11, seed=seed, col=P.age(age), rope=.018, brush=(True, True), pinch=.94, row="reed")
     for x in (-l*.32, l*.32):
         for s in (-1, 1):
             _pole(m, P, (x, s*r*.85, -.02), (x, s*r*.62, .13), .05, seed+int(x*9))
@@ -264,13 +264,15 @@ def round_stair(P, r0, wide=.95, h=2.8, a0=0., turn=2.0, seed=0, radius=None, ra
         e = lo if inside else hi
         q = spin(a)*(e+(.05 if inside else -.05))
         if i % 3 == 1:
-            _pole(m, P, q+Z*(0 if i < 9 and inside else z-.55 if not inside else 0), q+Z*(z+.95), .036, seed+i)
+            _pole(m, P, q+Z*max(z-.42, 0), q+Z*(z+.95), .036, seed+i)
             hold.append(q+Z*(z+.90))
         if not inside and i % 2 == 0:
             _pole(m, P, spin(a)*(w-.02)+Z*(z-.80), spin(a)*(hi-.12)+Z*(z-.08), .040, seed+i)
     for s in ((.05, -.12), ):
         L = [spin(a)*((rad(h*(i+1)/n)-wide+s[0]) if inside else (rad(h*(i+1)/n)+wide-s[0]))+Z*(h*(i+1)/n+s[1]) for i, a in enumerate(A)]
-        craft.bent(m, L, .09, .11, P.wood, "beam0", up=(0, 0, 1), arris=.015, seed=seed)
+        craft.bent(m, [L[0]*[1, 1, 0]-(L[1]-L[0])*[.3, .3, 0], *L], .09, .13, P.wood, "beam0", up=(0, 0, 1), arris=.015, seed=seed)
+        K = [spin(a)*(rad(h*(i+1)/n)-.10 if inside else rad(h*(i+1)/n)+.10)+Z*(h*(i+1)/n+s[1]) for i, a in enumerate(A)]          # and one along the wall
+        craft.bent(m, [K[0]*[1, 1, 0]-(K[1]-K[0])*[.3, .3, 0], *K], .08, .13, P.wood, "beam1", up=(0, 0, 1), arris=.012, seed=seed+1)
     if rail:
         for p, q in zip(hold, hold[1:]):
             craft.rope(m, craft.sag(p, q, .05, 4), .017, P.fibre, sides=5, tail=False)
@@ -336,7 +338,7 @@ def rack(P, l=2.6, h=2.1, rows=4, kind="reed", seed=0, fish=True, depth=.9, lean
                 x = -l/2+.12
                 while x < l/2-.08:
                     if g.random() < .84:
-                        (split_fish if kind != "trunk" else haunch)(m, P, V(x, y, z-r*.5), g.uniform(.34, .50) if kind != "trunk" else g.uniform(.7, 1.15), g.uniform(-.25, .25)+(0 if s < 0 else math.pi), g)
+                        (split_fish if kind != "trunk" else haunch)(m, P, V(x, y, z-r*.5), g.uniform(.28, .56) if kind != "trunk" else g.uniform(.5, 1.25), g.uniform(-.25, .25)+(0 if s < 0 else math.pi), g)
                     x += g.uniform(.15, .24) if kind != "trunk" else g.uniform(.34, .60)
     for x in ends:
         m.solid((x, 0, h*.35), (.3, depth*.8, h*.7))
@@ -599,7 +601,7 @@ def curtain(P, w=2.2, h=2.1, seed=0, row=None, open_=.35):
     g = np.random.default_rng(seed)
     x1 = w/2-open_*w
     n = 8
-    F = lambda u, t: V(-w/2+(x1+w/2)*u, .07*math.sin(u*n*math.pi)*(1-.3*t), .06+(h-.06)*t-.03*abs(math.sin(u*n*math.pi/2))*(t > .9))
+    F = lambda u, t: V(-w/2+(x1+w/2)*u, .12*math.sin(u*n*math.pi+.6*math.sin(u*7))*(1-.45*t), .06+.05*math.sin(u*11)*(1-t)+(h-.06)*t-.03*abs(math.sin(u*n*math.pi/2))*(t > .9))
     for s in (1, -1):
         if row:
             pass

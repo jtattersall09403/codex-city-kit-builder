@@ -71,8 +71,8 @@ def laid(m, P, shape, z, age=.25, seed=0, size=1.9, loose=.5, walk=None):
         a = g.uniform(0, math.pi)
         u, v = V(math.cos(a), math.sin(a)), V(-math.sin(a), math.cos(a))
         c = c.buffer(.09, join_style="mitre") & shape
-        old = float(np.clip(age+g.choice([-.35, -.12, .05, .25], p=[.22, .3, .3, .18]), 0, 1))
-        tone, h = P.age(old)*g.uniform(.74, .96), z+g.uniform(-.018, .016)
+        old = float(np.clip(age+g.choice([-.22, -.08, .04, .14], p=[.22, .3, .3, .18]), 0, 1))
+        tone, h = P.age(old)*g.uniform(.74, .96), z+g.uniform(-.010, .006)
         va, vb = P.fibre.v("thatch", .04), P.fibre.v("thatch", .96)
         w = P.fibre.tall("thatch")
         for k in shapely.get_parts(c):

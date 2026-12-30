@@ -100,8 +100,14 @@ def build():
         if -1.3 < z < .22 and not (-19 < x < -14 and -6 < y < 4) and not (12 < x < 21 and -5 < y < 7) and not (-13 < x < 8 and -16 < y < -8):
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.3, 3.1)), 2), turn=0.))
             n += 1
+    for i in range(26):                                     # the river's own growth along the false bank's foot
+        x = -14+22.5*i/25+float(g.uniform(-.4, .4))
+        y = float(np.interp(x, [-15., -10.6, -5.4, 0., 5.4, 9.8], [-9.6, -12.0, -13.2, -13.1, -11.8, -9.4]))+float(g.uniform(-.5, .3))
+        z = float(shore(x, y))
+        if z < .2:
+            sc.plants.append(dict(id=f"foot{i}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(1.2, 2.4)), 2), turn=0.))
     for i, (x, y) in enumerate(((-12.6, -8.3), (-8.0, -10.6), (-2.4, -11.4), (3.0, -10.8), (8.0, -8.8))):
-        sc.plants.append(dict(id=f"willow{i}", kind="shrub", at=[x, y-.3, 2.0+.34], tall=1.6+.2*(i % 3), turn=0.))
+        sc.plants.append(dict(id=f"willow{i}", kind=("shrub", "fern", "leafy")[i % 3], at=[x, y-.3, 2.0+.34], tall=(1.7, .9, 1.3)[i % 3], turn=0.))
     sc.rooms = [rib_hall(), hut_room()]
     return sc
 
@@ -148,7 +154,9 @@ def false_bank(P, line):
         craft.bind(m, e+Z*2.16, Z, .078, 4, P.fibre, .014)
     for i in range(8):
         a, b = path.at(i/8), path.at((i+1)/8)
-        q = [S(i/8, 1.)+Z*.02, S((i+1)/8, 1.)+Z*.02, b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
+        k0, k1 = max(0, i/8-.012), min(1, (i+1)/8+.012)
+        a, b = path.at(k0), path.at(k1)
+        q = [S(k0, 1.)+Z*(.02+.03*(i % 2)), S(k1, 1.)+Z*(.02+.03*(i % 2)), b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
         cover.mat_over(m, q, P.fibre, sag=.06, fringe=.20, seed=i, col=P.age(.5)*.9)
     for u, z in ((.20, .62), (.44, .60), (.68, .62), (.86, .6)):       # a slit, dark, under a lifted flap of turf
         t = z

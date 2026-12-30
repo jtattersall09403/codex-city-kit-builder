@@ -64,6 +64,69 @@
    "views": []
   },
   {
+   "id": "BookRaft",
+   "name": "The scholar's counter",
+   "use": "market",
+   "for": "a scholar sells books that he has finished with",
+   "holder": "the scholar of the first tower",
+   "ground": 32.2,
+   "outline": [
+    [
+     13475.0,
+     -462.0
+    ],
+    [
+     13741.0,
+     -462.0
+    ],
+    [
+     13741.0,
+     -252.0
+    ],
+    [
+     13475.0,
+     -252.0
+    ]
+   ],
+   "ways_in": [
+    {
+     "at": [
+      13559.0,
+      -497.0,
+      32.2
+     ],
+     "from": "the way in",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       13559.0,
+       -497.0,
+       32.2
+      ],
+      [
+       13608.0,
+       -357.0,
+       32.2
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "outside": true,
+   "serves": [],
+   "views": []
+  },
+  {
    "id": "TradeBank",
    "name": "The trader's bank",
    "use": "market",

@@ -19,7 +19,13 @@ HOME = dict(r=3.0, h=3.7, kind="dome")
 def shore(x, y):
     """The lake's bed, five metres down, and a shelf that comes up to a reedy bank in the south-west."""
     d = (x+y*.7+50)/1.22                                    # metres out from the bank's line
-    return np.clip(-.18*d, -5.2, .9)+.25*np.sin(x*.21)*np.sin(y*.17)
+    z = np.clip(-.18*d, -5.2, .9)+.25*np.sin(x*.21)*np.sin(y*.17)
+    for a, b, r in SHOALS:                                  # the beds they cut from: silt banks that the reed still stands on
+        z = z+(np.maximum(z, -.62)-z)*np.exp(-(((x-a)**2+(y-b)**2)/r**2)**2)
+    return z
+
+
+SHOALS = ((-19., -13., 6.), (7., -21., 5.), (29., -17., 6.5), (-17., 17., 7.), (3., 21., 5.5), (27., 9., 6.), (-27., 2., 6.))
 
 
 def build():
@@ -32,7 +38,7 @@ def build():
     sc.put("IslandMoot", A.ground(P, main, wells=[well], horns=[1, 8, 14], age=.22, seed=3, size=2.1), what="an island of cut reed, its edge swept up at three corners", big=True)
     hall = (-2.0, 1.6, DECK)
     ha = .28
-    sc.put("MootHall", W.run(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.44, age=.16, seed=4), hall, ha, "the moot hall: bent bundles under thatch", big=True)
+    sc.put("MootHall", W.run(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.4167, age=.16, seed=4), hall, ha, "the moot hall: bent bundles under thatch", big=True)
     top = spin(ha) @ np.array([0, 3.6, 0])+hall
     sc.put("Vane", W.vane(P, 5.2, 1.3, 2), top+[0, 0, HALL["h"]-.35], ha+.5, "a leaf of bound reed over the hall, to steer by", big=True)
     sc.put("LeafMat", W.leaf(P, seed=1), (0, 0, -200), 0., "a door of mat in a pole frame", sig="DOOR")
@@ -110,11 +116,11 @@ def build():
     # ---- what grows
     g = np.random.default_rng(4)
     n = 0
-    while n < 80:
+    while n < 210:
         x, y = g.uniform(-46, 36), g.uniform(-40, 34)
         z = float(shore(x, y))
         away = min(math.hypot(x, y)-13.5, math.hypot(x-ho[0], y-ho[1])-8.5, math.hypot(x-co[0], y-co[1])-8, 99)
-        if away > 3 and -1.4 < z < .1:
+        if away > 1.2 and -1.4 < z < .1 and not (-22 < x < -11 and -9 < y < 11 and x > -20) and not (-8 < x < 5 and -16 < y < -9):
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.2, 3.1)), 2), turn=round(float(g.uniform(0, 6.2)), 2)))
             n += 1
     for i in range(16):
@@ -158,10 +164,10 @@ def link(sc, name, a, ca, b, cb, seed):
 # ---------------------------------------------------------------------------------------------- the moot hall
 def moot_room():
     w = (0, 2.7)
-    m = W.run_inside(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.44, age=.16, seed=4, wells=[w])
+    m = W.run_inside(P, HALL["points"], HALL["w"], HALL["h"], ends=("door", "lattice"), windows=((.30, 1), (.70, 1), (.50, -1)), hole=.4167, age=.16, seed=4, wells=[w])
     r = Room("MootRoom", "The moot hall", m, (2.70, 5.9), 4.3, "the raft-masters", "hall", "the tribe meets here round one hearth and one well; the oldest raft-master sits at the far end", "reed-island")
     r.door("moot-hall", (0, -5.90), -TAU/4, "LeafMat", "out to the island")
-    hy = -12*(.5-.44)
+    hy = -12*(.5-.4167)
     r.add(F.hearth(P, .74, 5), (0, hy, 0), .5)
     r.fires.append(dict(id="hearth", kind="hearth", at=[0, r3([hy])[0], .22], width=.90, light=True, fixture="built in"))
     for i, (x, y, l) in enumerate(((-1.86, -2.4, 2.2), (-1.86, .5, 2.2), (1.86, -2.4, 2.2), (1.86, .5, 2.2))):

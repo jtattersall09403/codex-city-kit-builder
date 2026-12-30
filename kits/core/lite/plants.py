@@ -119,6 +119,7 @@ def stand_in(p, unit=1., seed=5):
     elif p['kind'] == 'lily':
         for i in range(7):
             c, q = at+way(r.uniform(0, 6.28))*R*r.uniform(0, .8)+[0, 0, .015*(i+1)/7+.01], r.uniform(.14, .30); a0 = r.uniform(0, 6.28); G.extend([(c, c+way(a0+j*.72)*q, c+way(a0+(j+1)*.72)*q) for j in range(8)])
+        for i in range(6): leaf(at, way(i*1.05), R*.10, R*.03, H*1.3, H*.35)          # its flower
     elif p['kind'] in ('fern', 'leafy', 'palm', 'shrub', 'flowering'):
         n = dict(fern=16, leafy=18, palm=14).get(p['kind'], 60)
         for i in range(n):

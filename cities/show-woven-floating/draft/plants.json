@@ -1191,6 +1191,17 @@
   "id": "reed-island/reed0",
   "kind": "reed",
   "at": [
+   -1061.0,
+   -997.1,
+   -83.1
+  ],
+  "tall": 3.08,
+  "turn": 2.66
+ },
+ {
+  "id": "reed-island/reed1",
+  "kind": "reed",
+  "at": [
    -2603.1,
    -768.5,
    -36.2
@@ -1199,7 +1210,18 @@
   "turn": 5.69
  },
  {
-  "id": "reed-island/reed1",
+  "id": "reed-island/reed2",
+  "kind": "reed",
+  "at": [
+   -1856.7,
+   -179.5,
+   -97.1
+  ],
+  "tall": 2.26,
+  "turn": 4.34
+ },
+ {
+  "id": "reed-island/reed3",
   "kind": "reed",
   "at": [
    -2807.3,
@@ -1210,18 +1232,84 @@
   "turn": 0.7
  },
  {
-  "id": "reed-island/reed2",
+  "id": "reed-island/reed4",
   "kind": "reed",
   "at": [
-   -2169.7,
-   -1324.7,
-   -59.8
+   -1040.6,
+   1030.3,
+   -55.9
   ],
-  "tall": 2.46,
-  "turn": 2.57
+  "tall": 2.36,
+  "turn": 1.77
  },
  {
-  "id": "reed-island/reed3",
+  "id": "reed-island/reed5",
+  "kind": "reed",
+  "at": [
+   -1887.9,
+   -26.7,
+   -48.1
+  ],
+  "tall": 2.95,
+  "turn": 6.12
+ },
+ {
+  "id": "reed-island/reed6",
+  "kind": "reed",
+  "at": [
+   -971.1,
+   1088.7,
+   -61.8
+  ],
+  "tall": 2.55,
+  "turn": 5.77
+ },
+ {
+  "id": "reed-island/reed7",
+  "kind": "reed",
+  "at": [
+   2089.9,
+   790.4,
+   -85.0
+  ],
+  "tall": 2.49,
+  "turn": 4.01
+ },
+ {
+  "id": "reed-island/reed8",
+  "kind": "reed",
+  "at": [
+   -1383.1,
+   -878.5,
+   -43.5
+  ],
+  "tall": 2.45,
+  "turn": 2.97
+ },
+ {
+  "id": "reed-island/reed9",
+  "kind": "reed",
+  "at": [
+   353.5,
+   -1465.8,
+   -50.6
+  ],
+  "tall": 3.01,
+  "turn": 0.83
+ },
+ {
+  "id": "reed-island/reed10",
+  "kind": "reed",
+  "at": [
+   2035.3,
+   819.0,
+   -75.3
+  ],
+  "tall": 2.86,
+  "turn": 5.9
+ },
+ {
+  "id": "reed-island/reed11",
   "kind": "reed",
   "at": [
    -1781.5,
@@ -1232,7 +1320,7 @@
   "turn": 3.88
  },
  {
-  "id": "reed-island/reed4",
+  "id": "reed-island/reed12",
   "kind": "reed",
   "at": [
    -1317.8,
@@ -1243,7 +1331,7 @@
   "turn": 5.06
  },
  {
-  "id": "reed-island/reed5",
+  "id": "reed-island/reed13",
   "kind": "reed",
   "at": [
    -2242.5,
@@ -1254,18 +1342,51 @@
   "turn": 2.59
  },
  {
-  "id": "reed-island/reed6",
+  "id": "reed-island/reed14",
   "kind": "reed",
   "at": [
-   -2428.1,
-   -1090.5,
-   -38.5
+   -1302.9,
+   1176.8,
+   -44.3
   ],
-  "tall": 2.91,
-  "turn": 3.11
+  "tall": 2.87,
+  "turn": 5.75
  },
  {
-  "id": "reed-island/reed7",
+  "id": "reed-island/reed15",
+  "kind": "reed",
+  "at": [
+   33.9,
+   1547.9,
+   -62.9
+  ],
+  "tall": 2.49,
+  "turn": 4.69
+ },
+ {
+  "id": "reed-island/reed16",
+  "kind": "reed",
+  "at": [
+   -1164.8,
+   928.5,
+   -68.5
+  ],
+  "tall": 2.46,
+  "turn": 3.7
+ },
+ {
+  "id": "reed-island/reed17",
+  "kind": "reed",
+  "at": [
+   -1357.9,
+   1031.8,
+   -58.4
+  ],
+  "tall": 2.32,
+  "turn": 2.05
+ },
+ {
+  "id": "reed-island/reed18",
   "kind": "reed",
   "at": [
    -1738.4,
@@ -1276,7 +1397,29 @@
   "turn": 2.68
  },
  {
-  "id": "reed-island/reed8",
+  "id": "reed-island/reed19",
+  "kind": "reed",
+  "at": [
+   2174.4,
+   -1164.4,
+   -46.9
+  ],
+  "tall": 2.41,
+  "turn": 3.93
+ },
+ {
+  "id": "reed-island/reed20",
+  "kind": "reed",
+  "at": [
+   376.2,
+   -1624.4,
+   -70.1
+  ],
+  "tall": 3.02,
+  "turn": 0.65
+ },
+ {
+  "id": "reed-island/reed21",
   "kind": "reed",
   "at": [
    -1725.6,
@@ -1287,7 +1430,7 @@
   "turn": 5.36
  },
  {
-  "id": "reed-island/reed9",
+  "id": "reed-island/reed22",
   "kind": "reed",
   "at": [
    -2397.0,
@@ -1298,29 +1441,40 @@
   "turn": 4.4
  },
  {
-  "id": "reed-island/reed10",
+  "id": "reed-island/reed23",
   "kind": "reed",
   "at": [
-   -1789.2,
-   -1449.9,
-   -97.5
+   -949.1,
+   1350.9,
+   -80.2
   ],
-  "tall": 3.02,
-  "turn": 5.07
+  "tall": 2.42,
+  "turn": 1.62
  },
  {
-  "id": "reed-island/reed11",
+  "id": "reed-island/reed24",
   "kind": "reed",
   "at": [
-   -3200.6,
-   -422.2,
-   -3.2
+   -1880.6,
+   254.3,
+   -44.6
   ],
-  "tall": 2.81,
-  "turn": 1.24
+  "tall": 2.98,
+  "turn": 2.83
  },
  {
-  "id": "reed-island/reed12",
+  "id": "reed-island/reed25",
+  "kind": "reed",
+  "at": [
+   1958.8,
+   -929.1,
+   -80.4
+  ],
+  "tall": 2.2,
+  "turn": 2.85
+ },
+ {
+  "id": "reed-island/reed26",
   "kind": "reed",
   "at": [
    -2105.7,
@@ -1331,7 +1485,7 @@
   "turn": 0.95
  },
  {
-  "id": "reed-island/reed13",
+  "id": "reed-island/reed27",
   "kind": "reed",
   "at": [
    -2699.5,
@@ -1342,7 +1496,7 @@
   "turn": 0.56
  },
  {
-  "id": "reed-island/reed14",
+  "id": "reed-island/reed28",
   "kind": "reed",
   "at": [
    -2599.3,
@@ -1353,7 +1507,7 @@
   "turn": 6.17
  },
  {
-  "id": "reed-island/reed15",
+  "id": "reed-island/reed29",
   "kind": "reed",
   "at": [
    -1244.1,
@@ -1364,7 +1518,40 @@
   "turn": 4.11
  },
  {
-  "id": "reed-island/reed16",
+  "id": "reed-island/reed30",
+  "kind": "reed",
+  "at": [
+   -2000.6,
+   73.9,
+   -45.0
+  ],
+  "tall": 2.52,
+  "turn": 5.84
+ },
+ {
+  "id": "reed-island/reed31",
+  "kind": "reed",
+  "at": [
+   1814.5,
+   -1383.6,
+   -92.4
+  ],
+  "tall": 2.32,
+  "turn": 3.7
+ },
+ {
+  "id": "reed-island/reed32",
+  "kind": "reed",
+  "at": [
+   -1159.8,
+   1345.5,
+   -46.9
+  ],
+  "tall": 2.59,
+  "turn": 2.56
+ },
+ {
+  "id": "reed-island/reed33",
   "kind": "reed",
   "at": [
    -2240.0,
@@ -1375,7 +1562,7 @@
   "turn": 0.77
  },
  {
-  "id": "reed-island/reed17",
+  "id": "reed-island/reed34",
   "kind": "reed",
   "at": [
    -1370.9,
@@ -1386,7 +1573,7 @@
   "turn": 5.75
  },
  {
-  "id": "reed-island/reed18",
+  "id": "reed-island/reed35",
   "kind": "reed",
   "at": [
    -2291.9,
@@ -1397,7 +1584,40 @@
   "turn": 0.76
  },
  {
-  "id": "reed-island/reed19",
+  "id": "reed-island/reed36",
+  "kind": "reed",
+  "at": [
+   -1183.1,
+   1386.1,
+   -51.6
+  ],
+  "tall": 2.88,
+  "turn": 6.02
+ },
+ {
+  "id": "reed-island/reed37",
+  "kind": "reed",
+  "at": [
+   -1140.0,
+   -1042.5,
+   -61.1
+  ],
+  "tall": 2.51,
+  "turn": 1.62
+ },
+ {
+  "id": "reed-island/reed38",
+  "kind": "reed",
+  "at": [
+   2055.8,
+   -897.2,
+   -94.4
+  ],
+  "tall": 2.33,
+  "turn": 5.49
+ },
+ {
+  "id": "reed-island/reed39",
   "kind": "reed",
   "at": [
    -2736.4,
@@ -1408,7 +1628,7 @@
   "turn": 2.25
  },
  {
-  "id": "reed-island/reed20",
+  "id": "reed-island/reed40",
   "kind": "reed",
   "at": [
    -1675.0,
@@ -1419,7 +1639,7 @@
   "turn": 4.2
  },
  {
-  "id": "reed-island/reed21",
+  "id": "reed-island/reed41",
   "kind": "reed",
   "at": [
    -2000.0,
@@ -1430,7 +1650,18 @@
   "turn": 0.59
  },
  {
-  "id": "reed-island/reed22",
+  "id": "reed-island/reed42",
+  "kind": "reed",
+  "at": [
+   1970.5,
+   -1147.5,
+   -43.6
+  ],
+  "tall": 2.88,
+  "turn": 4.03
+ },
+ {
+  "id": "reed-island/reed43",
   "kind": "reed",
   "at": [
    -2572.5,
@@ -1441,7 +1672,7 @@
   "turn": 2.67
  },
  {
-  "id": "reed-island/reed23",
+  "id": "reed-island/reed44",
   "kind": "reed",
   "at": [
    -2676.7,
@@ -1452,7 +1683,40 @@
   "turn": 4.24
  },
  {
-  "id": "reed-island/reed24",
+  "id": "reed-island/reed45",
+  "kind": "reed",
+  "at": [
+   1811.7,
+   609.1,
+   -43.9
+  ],
+  "tall": 2.29,
+  "turn": 3.65
+ },
+ {
+  "id": "reed-island/reed46",
+  "kind": "reed",
+  "at": [
+   1935.2,
+   -1465.7,
+   -93.6
+  ],
+  "tall": 2.36,
+  "turn": 5.36
+ },
+ {
+  "id": "reed-island/reed47",
+  "kind": "reed",
+  "at": [
+   -1236.0,
+   -976.0,
+   -44.5
+  ],
+  "tall": 2.51,
+  "turn": 3.76
+ },
+ {
+  "id": "reed-island/reed48",
   "kind": "reed",
   "at": [
    -2565.7,
@@ -1463,7 +1727,7 @@
   "turn": 2.49
  },
  {
-  "id": "reed-island/reed25",
+  "id": "reed-island/reed49",
   "kind": "reed",
   "at": [
    -2684.1,
@@ -1474,7 +1738,29 @@
   "turn": 2.74
  },
  {
-  "id": "reed-island/reed26",
+  "id": "reed-island/reed50",
+  "kind": "reed",
+  "at": [
+   -1116.5,
+   -704.7,
+   -95.8
+  ],
+  "tall": 2.76,
+  "turn": 5.76
+ },
+ {
+  "id": "reed-island/reed51",
+  "kind": "reed",
+  "at": [
+   -1729.5,
+   206.5,
+   -50.1
+  ],
+  "tall": 3.03,
+  "turn": 5.21
+ },
+ {
+  "id": "reed-island/reed52",
   "kind": "reed",
   "at": [
    -1439.8,
@@ -1485,7 +1771,18 @@
   "turn": 4.04
  },
  {
-  "id": "reed-island/reed27",
+  "id": "reed-island/reed53",
+  "kind": "reed",
+  "at": [
+   -2063.6,
+   249.5,
+   -54.1
+  ],
+  "tall": 2.4,
+  "turn": 3.16
+ },
+ {
+  "id": "reed-island/reed54",
   "kind": "reed",
   "at": [
    -1768.4,
@@ -1496,7 +1793,7 @@
   "turn": 1.54
  },
  {
-  "id": "reed-island/reed28",
+  "id": "reed-island/reed55",
   "kind": "reed",
   "at": [
    -3163.9,
@@ -1507,7 +1804,7 @@
   "turn": 4.2
  },
  {
-  "id": "reed-island/reed29",
+  "id": "reed-island/reed56",
   "kind": "reed",
   "at": [
    -2076.7,
@@ -1518,7 +1815,7 @@
   "turn": 2.87
  },
  {
-  "id": "reed-island/reed30",
+  "id": "reed-island/reed57",
   "kind": "reed",
   "at": [
    -2965.3,
@@ -1529,7 +1826,7 @@
   "turn": 4.87
  },
  {
-  "id": "reed-island/reed31",
+  "id": "reed-island/reed58",
   "kind": "reed",
   "at": [
    -2129.7,
@@ -1540,7 +1837,18 @@
   "turn": 4.64
  },
  {
-  "id": "reed-island/reed32",
+  "id": "reed-island/reed59",
+  "kind": "reed",
+  "at": [
+   -1724.3,
+   75.2,
+   -50.5
+  ],
+  "tall": 3.05,
+  "turn": 2.5
+ },
+ {
+  "id": "reed-island/reed60",
   "kind": "reed",
   "at": [
    -2498.5,
@@ -1551,7 +1859,7 @@
   "turn": 2.81
  },
  {
-  "id": "reed-island/reed33",
+  "id": "reed-island/reed61",
   "kind": "reed",
   "at": [
    -2353.3,
@@ -1562,7 +1870,7 @@
   "turn": 2.27
  },
  {
-  "id": "reed-island/reed34",
+  "id": "reed-island/reed62",
   "kind": "reed",
   "at": [
    -1450.8,
@@ -1573,7 +1881,29 @@
   "turn": 0.74
  },
  {
-  "id": "reed-island/reed35",
+  "id": "reed-island/reed63",
+  "kind": "reed",
+  "at": [
+   -936.7,
+   1117.8,
+   -69.3
+  ],
+  "tall": 3.05,
+  "turn": 4.97
+ },
+ {
+  "id": "reed-island/reed64",
+  "kind": "reed",
+  "at": [
+   2289.9,
+   -1331.2,
+   -95.7
+  ],
+  "tall": 2.22,
+  "turn": 1.82
+ },
+ {
+  "id": "reed-island/reed65",
   "kind": "reed",
   "at": [
    -2299.3,
@@ -1584,7 +1914,7 @@
   "turn": 1.09
  },
  {
-  "id": "reed-island/reed36",
+  "id": "reed-island/reed66",
   "kind": "reed",
   "at": [
    -922.0,
@@ -1595,7 +1925,7 @@
   "turn": 2.38
  },
  {
-  "id": "reed-island/reed37",
+  "id": "reed-island/reed67",
   "kind": "reed",
   "at": [
    -2584.8,
@@ -1606,7 +1936,7 @@
   "turn": 0.16
  },
  {
-  "id": "reed-island/reed38",
+  "id": "reed-island/reed68",
   "kind": "reed",
   "at": [
    -1909.1,
@@ -1617,7 +1947,29 @@
   "turn": 4.09
  },
  {
-  "id": "reed-island/reed39",
+  "id": "reed-island/reed69",
+  "kind": "reed",
+  "at": [
+   -1262.9,
+   -1225.3,
+   -90.9
+  ],
+  "tall": 2.68,
+  "turn": 0.46
+ },
+ {
+  "id": "reed-island/reed70",
+  "kind": "reed",
+  "at": [
+   264.9,
+   1317.5,
+   -53.4
+  ],
+  "tall": 2.94,
+  "turn": 0.97
+ },
+ {
+  "id": "reed-island/reed71",
   "kind": "reed",
   "at": [
    -2563.7,
@@ -1628,7 +1980,7 @@
   "turn": 3.0
  },
  {
-  "id": "reed-island/reed40",
+  "id": "reed-island/reed72",
   "kind": "reed",
   "at": [
    -2814.1,
@@ -1639,7 +1991,7 @@
   "turn": 6.08
  },
  {
-  "id": "reed-island/reed41",
+  "id": "reed-island/reed73",
   "kind": "reed",
   "at": [
    -1114.7,
@@ -1650,7 +2002,7 @@
   "turn": 5.13
  },
  {
-  "id": "reed-island/reed42",
+  "id": "reed-island/reed74",
   "kind": "reed",
   "at": [
    -1760.7,
@@ -1661,7 +2013,18 @@
   "turn": 6.04
  },
  {
-  "id": "reed-island/reed43",
+  "id": "reed-island/reed75",
+  "kind": "reed",
+  "at": [
+   -1329.4,
+   1296.1,
+   -48.6
+  ],
+  "tall": 2.57,
+  "turn": 3.17
+ },
+ {
+  "id": "reed-island/reed76",
   "kind": "reed",
   "at": [
    -3058.7,
@@ -1672,7 +2035,7 @@
   "turn": 5.09
  },
  {
-  "id": "reed-island/reed44",
+  "id": "reed-island/reed77",
   "kind": "reed",
   "at": [
    -3179.4,
@@ -1683,7 +2046,18 @@
   "turn": 2.28
  },
  {
-  "id": "reed-island/reed45",
+  "id": "reed-island/reed78",
+  "kind": "reed",
+  "at": [
+   -1095.3,
+   931.4,
+   -73.7
+  ],
+  "tall": 2.77,
+  "turn": 2.9
+ },
+ {
+  "id": "reed-island/reed79",
   "kind": "reed",
   "at": [
    -1806.8,
@@ -1694,7 +2068,7 @@
   "turn": 3.59
  },
  {
-  "id": "reed-island/reed46",
+  "id": "reed-island/reed80",
   "kind": "reed",
   "at": [
    -2205.0,
@@ -1705,7 +2079,7 @@
   "turn": 4.7
  },
  {
-  "id": "reed-island/reed47",
+  "id": "reed-island/reed81",
   "kind": "reed",
   "at": [
    -3036.1,
@@ -1716,7 +2090,7 @@
   "turn": 2.35
  },
  {
-  "id": "reed-island/reed48",
+  "id": "reed-island/reed82",
   "kind": "reed",
   "at": [
    -3103.6,
@@ -1727,7 +2101,29 @@
   "turn": 2.68
  },
  {
-  "id": "reed-island/reed49",
+  "id": "reed-island/reed83",
+  "kind": "reed",
+  "at": [
+   1760.3,
+   510.7,
+   -53.6
+  ],
+  "tall": 3.09,
+  "turn": 6.05
+ },
+ {
+  "id": "reed-island/reed84",
+  "kind": "reed",
+  "at": [
+   -1911.2,
+   430.9,
+   -90.6
+  ],
+  "tall": 2.44,
+  "turn": 3.48
+ },
+ {
+  "id": "reed-island/reed85",
   "kind": "reed",
   "at": [
    -1380.5,
@@ -1738,7 +2134,7 @@
   "turn": 2.45
  },
  {
-  "id": "reed-island/reed50",
+  "id": "reed-island/reed86",
   "kind": "reed",
   "at": [
    -1738.9,
@@ -1749,18 +2145,29 @@
   "turn": 2.37
  },
  {
-  "id": "reed-island/reed51",
+  "id": "reed-island/reed87",
   "kind": "reed",
   "at": [
-   -2723.8,
-   -390.5,
-   -60.7
+   -2024.4,
+   -167.1,
+   -96.3
   ],
-  "tall": 2.6,
-  "turn": 0.09
+  "tall": 2.28,
+  "turn": 2.88
  },
  {
-  "id": "reed-island/reed52",
+  "id": "reed-island/reed88",
+  "kind": "reed",
+  "at": [
+   -2127.7,
+   128.6,
+   -60.3
+  ],
+  "tall": 2.3,
+  "turn": 1.12
+ },
+ {
+  "id": "reed-island/reed89",
   "kind": "reed",
   "at": [
    -2080.5,
@@ -1771,7 +2178,7 @@
   "turn": 1.87
  },
  {
-  "id": "reed-island/reed53",
+  "id": "reed-island/reed90",
   "kind": "reed",
   "at": [
    -1475.9,
@@ -1782,7 +2189,29 @@
   "turn": 1.66
  },
  {
-  "id": "reed-island/reed54",
+  "id": "reed-island/reed91",
+  "kind": "reed",
+  "at": [
+   -1411.1,
+   -1241.6,
+   -92.4
+  ],
+  "tall": 2.83,
+  "turn": 3.82
+ },
+ {
+  "id": "reed-island/reed92",
+  "kind": "reed",
+  "at": [
+   205.3,
+   1366.9,
+   -45.1
+  ],
+  "tall": 2.2,
+  "turn": 5.62
+ },
+ {
+  "id": "reed-island/reed93",
   "kind": "reed",
   "at": [
    -1084.3,
@@ -1793,7 +2222,7 @@
   "turn": 5.75
  },
  {
-  "id": "reed-island/reed55",
+  "id": "reed-island/reed94",
   "kind": "reed",
   "at": [
    -2436.3,
@@ -1804,18 +2233,62 @@
   "turn": 4.1
  },
  {
-  "id": "reed-island/reed56",
+  "id": "reed-island/reed95",
   "kind": "reed",
   "at": [
-   -1467.1,
-   -2221.1,
-   -57.6
+   -2008.4,
+   105.6,
+   -44.8
   ],
-  "tall": 3.09,
-  "turn": 5.9
+  "tall": 2.47,
+  "turn": 0.69
  },
  {
-  "id": "reed-island/reed57",
+  "id": "reed-island/reed96",
+  "kind": "reed",
+  "at": [
+   -1847.1,
+   -95.9,
+   -62.9
+  ],
+  "tall": 2.23,
+  "turn": 0.05
+ },
+ {
+  "id": "reed-island/reed97",
+  "kind": "reed",
+  "at": [
+   -1720.9,
+   -2.8,
+   -59.6
+  ],
+  "tall": 2.68,
+  "turn": 3.59
+ },
+ {
+  "id": "reed-island/reed98",
+  "kind": "reed",
+  "at": [
+   1918.1,
+   -1242.7,
+   -45.1
+  ],
+  "tall": 2.9,
+  "turn": 2.84
+ },
+ {
+  "id": "reed-island/reed99",
+  "kind": "reed",
+  "at": [
+   274.5,
+   1531.0,
+   -44.3
+  ],
+  "tall": 2.22,
+  "turn": 2.16
+ },
+ {
+  "id": "reed-island/reed100",
   "kind": "reed",
   "at": [
    -1503.3,
@@ -1826,7 +2299,7 @@
   "turn": 1.59
  },
  {
-  "id": "reed-island/reed58",
+  "id": "reed-island/reed101",
   "kind": "reed",
   "at": [
    -1500.6,
@@ -1837,7 +2310,18 @@
   "turn": 4.65
  },
  {
-  "id": "reed-island/reed59",
+  "id": "reed-island/reed102",
+  "kind": "reed",
+  "at": [
+   -1862.8,
+   147.3,
+   -43.4
+  ],
+  "tall": 2.36,
+  "turn": 4.75
+ },
+ {
+  "id": "reed-island/reed103",
   "kind": "reed",
   "at": [
    -3142.6,
@@ -1848,7 +2332,7 @@
   "turn": 3.57
  },
  {
-  "id": "reed-island/reed60",
+  "id": "reed-island/reed104",
   "kind": "reed",
   "at": [
    -1231.4,
@@ -1859,7 +2343,29 @@
   "turn": 1.2
  },
  {
-  "id": "reed-island/reed61",
+  "id": "reed-island/reed105",
+  "kind": "reed",
+  "at": [
+   -1227.0,
+   984.2,
+   -53.7
+  ],
+  "tall": 2.73,
+  "turn": 2.71
+ },
+ {
+  "id": "reed-island/reed106",
+  "kind": "reed",
+  "at": [
+   651.8,
+   -1413.8,
+   -61.0
+  ],
+  "tall": 2.49,
+  "turn": 4.64
+ },
+ {
+  "id": "reed-island/reed107",
   "kind": "reed",
   "at": [
    -3093.5,
@@ -1870,7 +2376,7 @@
   "turn": 0.59
  },
  {
-  "id": "reed-island/reed62",
+  "id": "reed-island/reed108",
   "kind": "reed",
   "at": [
    -2139.7,
@@ -1881,7 +2387,51 @@
   "turn": 6.12
  },
  {
-  "id": "reed-island/reed63",
+  "id": "reed-island/reed109",
+  "kind": "reed",
+  "at": [
+   505.3,
+   -1535.7,
+   -43.8
+  ],
+  "tall": 2.72,
+  "turn": 5.08
+ },
+ {
+  "id": "reed-island/reed110",
+  "kind": "reed",
+  "at": [
+   -1316.4,
+   1471.2,
+   -90.7
+  ],
+  "tall": 2.4,
+  "turn": 5.52
+ },
+ {
+  "id": "reed-island/reed111",
+  "kind": "reed",
+  "at": [
+   1861.4,
+   630.5,
+   -43.4
+  ],
+  "tall": 3.03,
+  "turn": 5.75
+ },
+ {
+  "id": "reed-island/reed112",
+  "kind": "reed",
+  "at": [
+   -1757.3,
+   223.2,
+   -47.8
+  ],
+  "tall": 3.07,
+  "turn": 2.91
+ },
+ {
+  "id": "reed-island/reed113",
   "kind": "reed",
   "at": [
    -1637.5,
@@ -1892,7 +2442,18 @@
   "turn": 4.99
  },
  {
-  "id": "reed-island/reed64",
+  "id": "reed-island/reed114",
+  "kind": "reed",
+  "at": [
+   153.6,
+   1408.4,
+   -44.1
+  ],
+  "tall": 2.55,
+  "turn": 5.85
+ },
+ {
+  "id": "reed-island/reed115",
   "kind": "reed",
   "at": [
    -1889.7,
@@ -1903,7 +2464,18 @@
   "turn": 0.58
  },
  {
-  "id": "reed-island/reed65",
+  "id": "reed-island/reed116",
+  "kind": "reed",
+  "at": [
+   -2182.8,
+   78.7,
+   -79.7
+  ],
+  "tall": 2.69,
+  "turn": 4.19
+ },
+ {
+  "id": "reed-island/reed117",
   "kind": "reed",
   "at": [
    -2653.3,
@@ -1914,7 +2486,7 @@
   "turn": 3.0
  },
  {
-  "id": "reed-island/reed66",
+  "id": "reed-island/reed118",
   "kind": "reed",
   "at": [
    -1519.4,
@@ -1925,7 +2497,62 @@
   "turn": 0.48
  },
  {
-  "id": "reed-island/reed67",
+  "id": "reed-island/reed119",
+  "kind": "reed",
+  "at": [
+   -1253.2,
+   -1060.2,
+   -48.1
+  ],
+  "tall": 2.98,
+  "turn": 0.37
+ },
+ {
+  "id": "reed-island/reed120",
+  "kind": "reed",
+  "at": [
+   2009.0,
+   433.6,
+   -71.1
+  ],
+  "tall": 3.0,
+  "turn": 4.77
+ },
+ {
+  "id": "reed-island/reed121",
+  "kind": "reed",
+  "at": [
+   -1144.9,
+   1247.0,
+   -43.6
+  ],
+  "tall": 2.6,
+  "turn": 1.65
+ },
+ {
+  "id": "reed-island/reed122",
+  "kind": "reed",
+  "at": [
+   -1126.1,
+   -863.6,
+   -56.6
+  ],
+  "tall": 3.01,
+  "turn": 3.91
+ },
+ {
+  "id": "reed-island/reed123",
+  "kind": "reed",
+  "at": [
+   433.0,
+   -1369.3,
+   -47.2
+  ],
+  "tall": 2.31,
+  "turn": 0.32
+ },
+ {
+  "id": "reed-island/reed124",
   "kind": "reed",
   "at": [
    -1427.6,
@@ -1936,7 +2563,7 @@
   "turn": 4.1
  },
  {
-  "id": "reed-island/reed68",
+  "id": "reed-island/reed125",
   "kind": "reed",
   "at": [
    -2635.3,
@@ -1947,7 +2574,51 @@
   "turn": 3.34
  },
  {
-  "id": "reed-island/reed69",
+  "id": "reed-island/reed126",
+  "kind": "reed",
+  "at": [
+   -2007.6,
+   265.4,
+   -49.0
+  ],
+  "tall": 2.82,
+  "turn": 6.19
+ },
+ {
+  "id": "reed-island/reed127",
+  "kind": "reed",
+  "at": [
+   -1261.8,
+   -1225.5,
+   -91.1
+  ],
+  "tall": 2.32,
+  "turn": 4.27
+ },
+ {
+  "id": "reed-island/reed128",
+  "kind": "reed",
+  "at": [
+   -1732.7,
+   -9.2,
+   -58.3
+  ],
+  "tall": 2.92,
+  "turn": 0.79
+ },
+ {
+  "id": "reed-island/reed129",
+  "kind": "reed",
+  "at": [
+   -1202.9,
+   -911.6,
+   -45.1
+  ],
+  "tall": 2.4,
+  "turn": 3.51
+ },
+ {
+  "id": "reed-island/reed130",
   "kind": "reed",
   "at": [
    -1209.2,
@@ -1958,7 +2629,51 @@
   "turn": 1.27
  },
  {
-  "id": "reed-island/reed70",
+  "id": "reed-island/reed131",
+  "kind": "reed",
+  "at": [
+   -1672.1,
+   327.5,
+   -92.3
+  ],
+  "tall": 2.93,
+  "turn": 1.74
+ },
+ {
+  "id": "reed-island/reed132",
+  "kind": "reed",
+  "at": [
+   -971.4,
+   1032.2,
+   -71.7
+  ],
+  "tall": 2.55,
+  "turn": 2.31
+ },
+ {
+  "id": "reed-island/reed133",
+  "kind": "reed",
+  "at": [
+   -979.8,
+   1117.5,
+   -56.8
+  ],
+  "tall": 2.26,
+  "turn": 1.45
+ },
+ {
+  "id": "reed-island/reed134",
+  "kind": "reed",
+  "at": [
+   512.7,
+   -1487.6,
+   -43.4
+  ],
+  "tall": 3.07,
+  "turn": 1.77
+ },
+ {
+  "id": "reed-island/reed135",
   "kind": "reed",
   "at": [
    -2797.2,
@@ -1969,7 +2684,40 @@
   "turn": 4.09
  },
  {
-  "id": "reed-island/reed71",
+  "id": "reed-island/reed136",
+  "kind": "reed",
+  "at": [
+   -2036.4,
+   -102.4,
+   -73.8
+  ],
+  "tall": 3.07,
+  "turn": 1.22
+ },
+ {
+  "id": "reed-island/reed137",
+  "kind": "reed",
+  "at": [
+   -1339.4,
+   1172.9,
+   -46.2
+  ],
+  "tall": 3.1,
+  "turn": 2.43
+ },
+ {
+  "id": "reed-island/reed138",
+  "kind": "reed",
+  "at": [
+   568.1,
+   -1455.8,
+   -44.2
+  ],
+  "tall": 2.67,
+  "turn": 0.38
+ },
+ {
+  "id": "reed-island/reed139",
   "kind": "reed",
   "at": [
    -2461.3,
@@ -1980,7 +2728,18 @@
   "turn": 0.36
  },
  {
-  "id": "reed-island/reed72",
+  "id": "reed-island/reed140",
+  "kind": "reed",
+  "at": [
+   -1298.5,
+   -1001.6,
+   -43.9
+  ],
+  "tall": 2.77,
+  "turn": 1.18
+ },
+ {
+  "id": "reed-island/reed141",
   "kind": "reed",
   "at": [
    -1995.8,
@@ -1991,7 +2750,7 @@
   "turn": 3.38
  },
  {
-  "id": "reed-island/reed73",
+  "id": "reed-island/reed142",
   "kind": "reed",
   "at": [
    -950.6,
@@ -2002,7 +2761,18 @@
   "turn": 5.73
  },
  {
-  "id": "reed-island/reed74",
+  "id": "reed-island/reed143",
+  "kind": "reed",
+  "at": [
+   1751.0,
+   -1122.0,
+   -89.6
+  ],
+  "tall": 2.34,
+  "turn": 4.38
+ },
+ {
+  "id": "reed-island/reed144",
   "kind": "reed",
   "at": [
    -1184.5,
@@ -2013,7 +2783,29 @@
   "turn": 2.99
  },
  {
-  "id": "reed-island/reed75",
+  "id": "reed-island/reed145",
+  "kind": "reed",
+  "at": [
+   -1272.5,
+   -653.6,
+   -75.9
+  ],
+  "tall": 2.95,
+  "turn": 2.43
+ },
+ {
+  "id": "reed-island/reed146",
+  "kind": "reed",
+  "at": [
+   376.6,
+   -1339.8,
+   -61.8
+  ],
+  "tall": 2.7,
+  "turn": 1.27
+ },
+ {
+  "id": "reed-island/reed147",
   "kind": "reed",
   "at": [
    -1554.5,
@@ -2024,18 +2816,40 @@
   "turn": 3.39
  },
  {
-  "id": "reed-island/reed76",
+  "id": "reed-island/reed148",
   "kind": "reed",
   "at": [
-   -3020.0,
-   -185.4,
-   -49.0
+   -1877.8,
+   212.7,
+   -43.6
   ],
-  "tall": 2.51,
-  "turn": 4.49
+  "tall": 2.58,
+  "turn": 3.34
  },
  {
-  "id": "reed-island/reed77",
+  "id": "reed-island/reed149",
+  "kind": "reed",
+  "at": [
+   -1865.8,
+   -64.2,
+   -54.2
+  ],
+  "tall": 2.23,
+  "turn": 3.13
+ },
+ {
+  "id": "reed-island/reed150",
+  "kind": "reed",
+  "at": [
+   -1268.3,
+   953.2,
+   -63.7
+  ],
+  "tall": 2.68,
+  "turn": 3.32
+ },
+ {
+  "id": "reed-island/reed151",
   "kind": "reed",
   "at": [
    -1938.2,
@@ -2046,7 +2860,18 @@
   "turn": 4.78
  },
  {
-  "id": "reed-island/reed78",
+  "id": "reed-island/reed152",
+  "kind": "reed",
+  "at": [
+   -1777.6,
+   149.6,
+   -44.5
+  ],
+  "tall": 2.32,
+  "turn": 0.44
+ },
+ {
+  "id": "reed-island/reed153",
   "kind": "reed",
   "at": [
    -1184.3,
@@ -2057,7 +2882,7 @@
   "turn": 4.03
  },
  {
-  "id": "reed-island/reed79",
+  "id": "reed-island/reed154",
   "kind": "reed",
   "at": [
    -2557.8,
@@ -2068,11 +2893,616 @@
   "turn": 3.22
  },
  {
+  "id": "reed-island/reed155",
+  "kind": "reed",
+  "at": [
+   -2182.0,
+   -1664.1,
+   -26.1
+  ],
+  "tall": 2.92,
+  "turn": 6.08
+ },
+ {
+  "id": "reed-island/reed156",
+  "kind": "reed",
+  "at": [
+   65.9,
+   1456.8,
+   -49.8
+  ],
+  "tall": 2.28,
+  "turn": 0.41
+ },
+ {
+  "id": "reed-island/reed157",
+  "kind": "reed",
+  "at": [
+   -2799.4,
+   -409.7,
+   -48.5
+  ],
+  "tall": 2.5,
+  "turn": 0.38
+ },
+ {
+  "id": "reed-island/reed158",
+  "kind": "reed",
+  "at": [
+   -2756.2,
+   -115.0,
+   -93.4
+  ],
+  "tall": 2.95,
+  "turn": 4.9
+ },
+ {
+  "id": "reed-island/reed159",
+  "kind": "reed",
+  "at": [
+   -2111.8,
+   132.7,
+   -56.5
+  ],
+  "tall": 2.33,
+  "turn": 2.39
+ },
+ {
+  "id": "reed-island/reed160",
+  "kind": "reed",
+  "at": [
+   2048.0,
+   -914.6,
+   -83.7
+  ],
+  "tall": 2.87,
+  "turn": 2.5
+ },
+ {
+  "id": "reed-island/reed161",
+  "kind": "reed",
+  "at": [
+   -1108.5,
+   -954.1,
+   -60.5
+  ],
+  "tall": 2.47,
+  "turn": 3.8
+ },
+ {
+  "id": "reed-island/reed162",
+  "kind": "reed",
+  "at": [
+   -2412.4,
+   -1144.7,
+   -37.2
+  ],
+  "tall": 2.99,
+  "turn": 3.3
+ },
+ {
+  "id": "reed-island/reed163",
+  "kind": "reed",
+  "at": [
+   -1609.3,
+   -1014.8,
+   -75.2
+  ],
+  "tall": 2.35,
+  "turn": 2.23
+ },
+ {
+  "id": "reed-island/reed164",
+  "kind": "reed",
+  "at": [
+   -2151.3,
+   -1769.0,
+   -19.0
+  ],
+  "tall": 2.27,
+  "turn": 3.25
+ },
+ {
+  "id": "reed-island/reed165",
+  "kind": "reed",
+  "at": [
+   -1075.4,
+   1222.1,
+   -44.5
+  ],
+  "tall": 2.41,
+  "turn": 0.58
+ },
+ {
+  "id": "reed-island/reed166",
+  "kind": "reed",
+  "at": [
+   2125.4,
+   -1378.7,
+   -58.0
+  ],
+  "tall": 2.79,
+  "turn": 0.47
+ },
+ {
+  "id": "reed-island/reed167",
+  "kind": "reed",
+  "at": [
+   -957.4,
+   1082.7,
+   -66.6
+  ],
+  "tall": 2.42,
+  "turn": 2.68
+ },
+ {
+  "id": "reed-island/reed168",
+  "kind": "reed",
+  "at": [
+   -2562.2,
+   -1419.8,
+   3.1
+  ],
+  "tall": 2.66,
+  "turn": 2.25
+ },
+ {
+  "id": "reed-island/reed169",
+  "kind": "reed",
+  "at": [
+   -1254.7,
+   -679.9,
+   -67.2
+  ],
+  "tall": 2.68,
+  "turn": 1.66
+ },
+ {
+  "id": "reed-island/reed170",
+  "kind": "reed",
+  "at": [
+   -2589.6,
+   -664.6,
+   -48.3
+  ],
+  "tall": 2.79,
+  "turn": 2.78
+ },
+ {
+  "id": "reed-island/reed171",
+  "kind": "reed",
+  "at": [
+   -1396.7,
+   -2076.2,
+   -81.5
+  ],
+  "tall": 2.25,
+  "turn": 1.46
+ },
+ {
+  "id": "reed-island/reed172",
+  "kind": "reed",
+  "at": [
+   426.5,
+   -1477.5,
+   -43.7
+  ],
+  "tall": 2.93,
+  "turn": 5.62
+ },
+ {
+  "id": "reed-island/reed173",
+  "kind": "reed",
+  "at": [
+   -2022.2,
+   -1620.6,
+   -48.0
+  ],
+  "tall": 2.67,
+  "turn": 3.09
+ },
+ {
+  "id": "reed-island/reed174",
+  "kind": "reed",
+  "at": [
+   -1044.6,
+   -2586.5,
+   -95.1
+  ],
+  "tall": 2.73,
+  "turn": 4.87
+ },
+ {
+  "id": "reed-island/reed175",
+  "kind": "reed",
+  "at": [
+   1828.9,
+   773.1,
+   -49.6
+  ],
+  "tall": 2.27,
+  "turn": 6.05
+ },
+ {
+  "id": "reed-island/reed176",
+  "kind": "reed",
+  "at": [
+   -2155.5,
+   -1923.5,
+   -2.9
+  ],
+  "tall": 2.33,
+  "turn": 5.61
+ },
+ {
+  "id": "reed-island/reed177",
+  "kind": "reed",
+  "at": [
+   2168.2,
+   -1235.1,
+   -46.7
+  ],
+  "tall": 3.1,
+  "turn": 5.28
+ },
+ {
+  "id": "reed-island/reed178",
+  "kind": "reed",
+  "at": [
+   -1497.1,
+   -1119.0,
+   -65.2
+  ],
+  "tall": 2.56,
+  "turn": 1.58
+ },
+ {
+  "id": "reed-island/reed179",
+  "kind": "reed",
+  "at": [
+   -1554.5,
+   -767.3,
+   -70.3
+  ],
+  "tall": 2.55,
+  "turn": 3.54
+ },
+ {
+  "id": "reed-island/reed180",
+  "kind": "reed",
+  "at": [
+   -1826.2,
+   -1871.1,
+   -41.3
+  ],
+  "tall": 3.01,
+  "turn": 0.25
+ },
+ {
+  "id": "reed-island/reed181",
+  "kind": "reed",
+  "at": [
+   -3036.2,
+   -32.1,
+   -64.7
+  ],
+  "tall": 2.92,
+  "turn": 4.18
+ },
+ {
+  "id": "reed-island/reed182",
+  "kind": "reed",
+  "at": [
+   -2620.3,
+   -368.1,
+   -78.1
+  ],
+  "tall": 3.0,
+  "turn": 2.68
+ },
+ {
+  "id": "reed-island/reed183",
+  "kind": "reed",
+  "at": [
+   -2248.8,
+   -1868.4,
+   0.7
+  ],
+  "tall": 2.49,
+  "turn": 2.49
+ },
+ {
+  "id": "reed-island/reed184",
+  "kind": "reed",
+  "at": [
+   -1368.6,
+   1128.6,
+   -50.3
+  ],
+  "tall": 2.29,
+  "turn": 4.57
+ },
+ {
+  "id": "reed-island/reed185",
+  "kind": "reed",
+  "at": [
+   -2844.6,
+   -105.6,
+   -82.3
+  ],
+  "tall": 2.27,
+  "turn": 1.96
+ },
+ {
+  "id": "reed-island/reed186",
+  "kind": "reed",
+  "at": [
+   -2387.1,
+   -713.5,
+   -77.2
+  ],
+  "tall": 2.78,
+  "turn": 5.99
+ },
+ {
+  "id": "reed-island/reed187",
+  "kind": "reed",
+  "at": [
+   -3169.7,
+   -428.8,
+   -5.7
+  ],
+  "tall": 2.63,
+  "turn": 1.39
+ },
+ {
+  "id": "reed-island/reed188",
+  "kind": "reed",
+  "at": [
+   349.0,
+   1346.0,
+   -60.6
+  ],
+  "tall": 2.55,
+  "turn": 3.5
+ },
+ {
+  "id": "reed-island/reed189",
+  "kind": "reed",
+  "at": [
+   -1658.9,
+   54.1,
+   -69.3
+  ],
+  "tall": 2.21,
+  "turn": 1.02
+ },
+ {
+  "id": "reed-island/reed190",
+  "kind": "reed",
+  "at": [
+   2026.0,
+   850.6,
+   -87.1
+  ],
+  "tall": 3.03,
+  "turn": 3.12
+ },
+ {
+  "id": "reed-island/reed191",
+  "kind": "reed",
+  "at": [
+   -1670.1,
+   -2730.1,
+   6.3
+  ],
+  "tall": 2.25,
+  "turn": 2.6
+ },
+ {
+  "id": "reed-island/reed192",
+  "kind": "reed",
+  "at": [
+   -2898.5,
+   -802.3,
+   5.0
+  ],
+  "tall": 2.58,
+  "turn": 1.43
+ },
+ {
+  "id": "reed-island/reed193",
+  "kind": "reed",
+  "at": [
+   350.5,
+   -1298.9,
+   -90.3
+  ],
+  "tall": 2.22,
+  "turn": 5.37
+ },
+ {
+  "id": "reed-island/reed194",
+  "kind": "reed",
+  "at": [
+   -2182.2,
+   155.9,
+   -78.8
+  ],
+  "tall": 2.92,
+  "turn": 2.23
+ },
+ {
+  "id": "reed-island/reed195",
+  "kind": "reed",
+  "at": [
+   2.1,
+   1369.3,
+   -82.4
+  ],
+  "tall": 2.71,
+  "turn": 0.59
+ },
+ {
+  "id": "reed-island/reed196",
+  "kind": "reed",
+  "at": [
+   1784.7,
+   712.2,
+   -46.8
+  ],
+  "tall": 2.29,
+  "turn": 5.64
+ },
+ {
+  "id": "reed-island/reed197",
+  "kind": "reed",
+  "at": [
+   256.3,
+   1649.6,
+   -60.7
+  ],
+  "tall": 2.88,
+  "turn": 5.97
+ },
+ {
+  "id": "reed-island/reed198",
+  "kind": "reed",
+  "at": [
+   1883.0,
+   -1405.1,
+   -76.4
+  ],
+  "tall": 2.72,
+  "turn": 3.5
+ },
+ {
+  "id": "reed-island/reed199",
+  "kind": "reed",
+  "at": [
+   2196.5,
+   -1090.7,
+   -53.9
+  ],
+  "tall": 2.53,
+  "turn": 5.25
+ },
+ {
+  "id": "reed-island/reed200",
+  "kind": "reed",
+  "at": [
+   -2219.9,
+   -1006.5,
+   -80.8
+  ],
+  "tall": 2.71,
+  "turn": 4.37
+ },
+ {
+  "id": "reed-island/reed201",
+  "kind": "reed",
+  "at": [
+   -2351.1,
+   -763.9,
+   -78.9
+  ],
+  "tall": 3.1,
+  "turn": 6.17
+ },
+ {
+  "id": "reed-island/reed202",
+  "kind": "reed",
+  "at": [
+   -1087.4,
+   -2599.4,
+   -87.6
+  ],
+  "tall": 2.46,
+  "turn": 5.88
+ },
+ {
+  "id": "reed-island/reed203",
+  "kind": "reed",
+  "at": [
+   496.2,
+   -1299.0,
+   -61.2
+  ],
+  "tall": 2.84,
+  "turn": 0.37
+ },
+ {
+  "id": "reed-island/reed204",
+  "kind": "reed",
+  "at": [
+   -2976.4,
+   -607.5,
+   -6.2
+  ],
+  "tall": 2.93,
+  "turn": 4.2
+ },
+ {
+  "id": "reed-island/reed205",
+  "kind": "reed",
+  "at": [
+   -2389.5,
+   -880.7,
+   -61.5
+  ],
+  "tall": 2.58,
+  "turn": 0.93
+ },
+ {
+  "id": "reed-island/reed206",
+  "kind": "reed",
+  "at": [
+   1946.9,
+   767.4,
+   -48.5
+  ],
+  "tall": 2.4,
+  "turn": 5.56
+ },
+ {
+  "id": "reed-island/reed207",
+  "kind": "reed",
+  "at": [
+   -1775.7,
+   310.2,
+   -56.3
+  ],
+  "tall": 2.79,
+  "turn": 5.38
+ },
+ {
+  "id": "reed-island/reed208",
+  "kind": "reed",
+  "at": [
+   -2599.2,
+   -1257.6,
+   -1.5
+  ],
+  "tall": 2.53,
+  "turn": 1.92
+ },
+ {
+  "id": "reed-island/reed209",
+  "kind": "reed",
+  "at": [
+   -1692.0,
+   -2681.2,
+   6.4
+  ],
+  "tall": 2.72,
+  "turn": 3.38
+ },
+ {
   "id": "reed-island/lily0",
   "kind": "lily",
   "at": [
-   -996.5,
-   -864.6,
+   -1450.8,
+   503.0,
    0.7
   ],
   "tall": 0.25,
@@ -2082,19 +3512,8 @@
   "id": "reed-island/lily1",
   "kind": "lily",
   "at": [
-   1344.3,
-   1478.8,
-   0.7
-  ],
-  "tall": 0.25,
-  "turn": 0.0
- },
- {
-  "id": "reed-island/lily2",
-  "kind": "lily",
-  "at": [
-   2026.0,
-   1463.9,
+   53.1,
+   1477.4,
    0.7
   ],
   "tall": 0.25,
@@ -2104,30 +3523,30 @@
   "id": "reed-island/lily3",
   "kind": "lily",
   "at": [
-   1909.9,
-   1319.3,
+   1367.3,
+   173.0,
    0.7
   ],
   "tall": 0.25,
   "turn": 0.0
  },
  {
-  "id": "reed-island/lily5",
+  "id": "reed-island/lily4",
   "kind": "lily",
   "at": [
-   -1326.9,
-   -1335.4,
+   -1156.0,
+   846.8,
    0.7
   ],
   "tall": 0.25,
   "turn": 0.0
  },
  {
-  "id": "reed-island/lily8",
+  "id": "reed-island/lily6",
   "kind": "lily",
   "at": [
-   -1403.0,
-   -118.8,
+   157.1,
+   -1442.4,
    0.7
   ],
   "tall": 0.25,
@@ -2137,8 +3556,8 @@
   "id": "reed-island/lily9",
   "kind": "lily",
   "at": [
-   -428.5,
-   -1351.5,
+   1508.6,
+   1458.1,
    0.7
   ],
   "tall": 0.25,
@@ -2148,19 +3567,30 @@
   "id": "reed-island/lily10",
   "kind": "lily",
   "at": [
-   -1112.9,
-   1471.5,
+   -79.4,
+   1527.6,
    0.7
   ],
   "tall": 0.25,
   "turn": 0.0
  },
  {
-  "id": "reed-island/lily11",
+  "id": "reed-island/lily12",
   "kind": "lily",
   "at": [
-   1069.7,
-   -1233.3,
+   -819.2,
+   1084.1,
+   0.7
+  ],
+  "tall": 0.25,
+  "turn": 0.0
+ },
+ {
+  "id": "reed-island/lily13",
+  "kind": "lily",
+  "at": [
+   588.6,
+   -1166.2,
    0.7
   ],
   "tall": 0.25,
@@ -2170,8 +3600,8 @@
   "id": "reed-island/lily15",
   "kind": "lily",
   "at": [
-   -1410.8,
-   -1022.8,
+   -196.5,
+   1359.3,
    0.7
   ],
   "tall": 0.25,
@@ -4422,6 +5852,281 @@
   "turn": 0.0
  },
  {
+  "id": "leviathan-camp/foot0",
+  "kind": "reed",
+  "at": [
+   -982.0,
+   13280.4,
+   -17.0
+  ],
+  "tall": 1.5,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot1",
+  "kind": "reed",
+  "at": [
+   -928.3,
+   13241.2,
+   -20.6
+  ],
+  "tall": 1.41,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot2",
+  "kind": "reed",
+  "at": [
+   -833.1,
+   13178.8,
+   -23.2
+  ],
+  "tall": 1.28,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot3",
+  "kind": "reed",
+  "at": [
+   -765.3,
+   13168.6,
+   -15.5
+  ],
+  "tall": 2.35,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot4",
+  "kind": "reed",
+  "at": [
+   -719.6,
+   13134.6,
+   -16.5
+  ],
+  "tall": 2.25,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot5",
+  "kind": "reed",
+  "at": [
+   -644.8,
+   13107.5,
+   -15.4
+  ],
+  "tall": 1.95,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot6",
+  "kind": "reed",
+  "at": [
+   -582.6,
+   13089.7,
+   -15.4
+  ],
+  "tall": 2.39,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot7",
+  "kind": "reed",
+  "at": [
+   -532.9,
+   13120.9,
+   -3.5
+  ],
+  "tall": 1.84,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot8",
+  "kind": "reed",
+  "at": [
+   -468.5,
+   13081.4,
+   -9.7
+  ],
+  "tall": 1.58,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot9",
+  "kind": "reed",
+  "at": [
+   -433.9,
+   13093.0,
+   -5.1
+  ],
+  "tall": 1.73,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot10",
+  "kind": "reed",
+  "at": [
+   -343.8,
+   13055.8,
+   -8.1
+  ],
+  "tall": 1.53,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot11",
+  "kind": "reed",
+  "at": [
+   -268.2,
+   13082.7,
+   -0.4
+  ],
+  "tall": 1.62,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot12",
+  "kind": "reed",
+  "at": [
+   -230.5,
+   13090.1,
+   2.4
+  ],
+  "tall": 1.53,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot13",
+  "kind": "reed",
+  "at": [
+   -161.4,
+   13050.6,
+   -7.8
+  ],
+  "tall": 1.59,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot14",
+  "kind": "reed",
+  "at": [
+   -98.1,
+   13092.5,
+   5.1
+  ],
+  "tall": 1.46,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot15",
+  "kind": "reed",
+  "at": [
+   -46.4,
+   13082.1,
+   2.1
+  ],
+  "tall": 1.21,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot16",
+  "kind": "reed",
+  "at": [
+   50.9,
+   13108.9,
+   7.0
+  ],
+  "tall": 1.42,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot17",
+  "kind": "reed",
+  "at": [
+   76.9,
+   13084.0,
+   1.4
+  ],
+  "tall": 2.18,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot18",
+  "kind": "reed",
+  "at": [
+   146.9,
+   13114.3,
+   5.2
+  ],
+  "tall": 1.22,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot19",
+  "kind": "reed",
+  "at": [
+   238.2,
+   13144.2,
+   9.6
+  ],
+  "tall": 1.28,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot20",
+  "kind": "reed",
+  "at": [
+   294.9,
+   13133.5,
+   6.0
+  ],
+  "tall": 2.13,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot21",
+  "kind": "reed",
+  "at": [
+   360.5,
+   13141.5,
+   5.2
+  ],
+  "tall": 1.34,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot22",
+  "kind": "reed",
+  "at": [
+   413.8,
+   13188.4,
+   12.8
+  ],
+  "tall": 2.23,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot24",
+  "kind": "reed",
+  "at": [
+   532.6,
+   13226.3,
+   4.7
+  ],
+  "tall": 1.38,
+  "turn": 0.0
+ },
+ {
+  "id": "leviathan-camp/foot25",
+  "kind": "reed",
+  "at": [
+   619.3,
+   13279.4,
+   5.4
+  ],
+  "tall": 1.6,
+  "turn": 0.0
+ },
+ {
   "id": "leviathan-camp/willow0",
   "kind": "shrub",
   "at": [
@@ -4429,29 +6134,29 @@
    13398.0,
    163.8
   ],
-  "tall": 1.6,
+  "tall": 1.7,
   "turn": 0.0
  },
  {
   "id": "leviathan-camp/willow1",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    -560.0,
    13237.0,
    163.8
   ],
-  "tall": 1.8,
+  "tall": 0.9,
   "turn": 0.0
  },
  {
   "id": "leviathan-camp/willow2",
-  "kind": "shrub",
+  "kind": "leafy",
   "at": [
    -168.0,
    13181.0,
    163.8
   ],
-  "tall": 2.0,
+  "tall": 1.3,
   "turn": 0.0
  },
  {
@@ -4462,18 +6167,18 @@
    13223.0,
    163.8
   ],
-  "tall": 1.6,
+  "tall": 1.7,
   "turn": 0.0
  },
  {
   "id": "leviathan-camp/willow4",
-  "kind": "shrub",
+  "kind": "fern",
   "at": [
    560.0,
    13363.0,
    163.8
   ],
-  "tall": 1.8,
+  "tall": 0.9,
   "turn": 0.0
  },
  {

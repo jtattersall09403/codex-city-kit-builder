@@ -66,14 +66,17 @@ def build():
     # ---- lanes in the sedge
     S = [[(-22, -3.2), (-17.4, -3.8), (-13.6, -3.2)], [(-11.4, -2.9), (-8.6, -2.7), (-6.8, -1.2)], [(-13.6, -3.0), (-13.9, .2), (-15.2, 3.0)], [(-19.4, 0.4), (-20.2, 5.0), (-18.6, 9.8), (-15.4, 13.4)]]
     for i, q in enumerate(S):
-        sc.put(f"Sedge{i}", D.sedge(P, q, (3.3, 2.9, 3.4, 3.2)[i], 1.1, .3, i), (0, 0, .50), 0., "a wall of sedge nobody has cut", big=True)
+        sc.put(f"Sedge{i}", D.sedge(P, [(x, y, g_(sc, x, y)-.12) for x, y in dense(q)], (3.3, 2.9, 3.4, 3.2)[i], 1.1, .3, i), (0, 0, 0), 0., "a wall of sedge nobody has cut", big=True)
     sc.put("SedgeLeant", D.stook(P, 2.5, 7, .2), (-12.5, -3.1, .55), .4, "bundles leant across a gap in the sedge")
     sc.put("RoofMat", F.shade(P, 3.2, 2.6, 2.5, 5), (-16.8, -.4, .56), .15, "mats on poles: a room in the sedge with no walls of its own")
     sc.put("BedRush", F.berth(P, 1.9, .9, .24, 4)[0], (-17.3, .1, .56), .2, "a low bed of cut rushes")
+    sc.put("SedgeTable", F.low_table(P, 1.4, .66, .36, 6)[0], (-15.6, -1.0, .56), .5, "a low table for cutting and tying")
+    sc.put("SedgeCreel", F.creel(P, 1.0, .32, 3), (-18.0, -1.5, .56), 0., "a creel of marsh birds")
+    sc.put("SheavesSmall", D.sheaves(P, 3, 2.0, 5), (-14.6, 1.4, .56), 1.4, "sedge tied for the mat-makers")
     sc.put("Stook", D.stook(P, 1.9, 3), (-3.6, 8.4, .52), .2, "reed stood up to dry")
     sc.put("Stook", None, (-2.6, 9.9, .45), 1.1)
     sc.put("Sheaves", D.sheaves(P, 6, 2.4, 2), (-13.4, 11.2, .55), .6, "reed cut for the tower's next coat")
-    sc.put("RackLong", F.rack(P, 4.6, 2.1, 3, seed=1), (-2.2, 4.6, g_(sc, -2.2, 4.6)), 1.35, "a rack of split fish")
+    sc.put("RackLong", F.rack(P, 4.6, 2.1, 3, seed=1), (-.6, 7.4, g_(sc, -.6, 7.4)), 1.2, "a rack of split fish")
     sc.put("MatRice", F.drying_mat(P, 2.6, 1.7, "rice", 1), (-5.6, .6, .60), .35, "saltrice spread on a mat to dry")
     sc.put("BenchLong", F.bench(P, 2.0, seed=3)[0], (-12.9, .6, .56), -1.2, "a bench of bundled reed")
     sc.put("BedLong", A.bed(P, 5.0, 2.0, 2), (-9.0, -9.6, 0), .25, "a garden afloat: lake mud in a frame of reed")
@@ -104,6 +107,12 @@ def build():
     return sc
 
 
+def dense(q):
+    q = np.array(q, float)
+    t = np.linspace(0, len(q)-1, 4*len(q)-3)
+    return np.column_stack([np.interp(t, np.arange(len(q)), q[:, k]) for k in (0, 1)])
+
+
 def tower(P):
     """The cone, the stair that winds round it, a railed stand near its top, and rings to moor by when the river is up to them."""
     m = W.round_(P, **TOWER, doors=(0.,), windows=((2.4, 2.4), (-1.6, 4.3), (1.2, 5.4)), age=.30, seed=5, hoops=5)
@@ -128,8 +137,6 @@ def tower(P):
         p = T.at(a_, T.height(1.55), .26)
         x = np.array([-math.sin(a_), math.cos(a_), 0])
         craft.rope(m, [p+x*.17*math.cos(q)+Z*(.17*math.sin(q)-.1) for q in np.linspace(0, TAU, 15)], .030, P.fibre, sides=6, tail=False)
-    z = T.height(1.15)                                      # the flood's brown line
-    craft.rope(m, [T.at(a_, z, .20) for a_ in np.linspace(.42, TAU-.42, 27)], .05, P.fibre, "rope", sides=4, col=(.32, .24, .16), tail=False)
     return m
 
 
@@ -186,6 +193,7 @@ def broken(P):
         W.rib(m, P, [T.at(a, t*k*.985, -.10) for t in np.linspace(0, 1, 11)], .075, "pole", i, .6)
     for z, a1 in ((.30, TAU), (.52, 4.4), (.74, 3.4)):
         cover.bundle(m, [T.at(a, T.height(z*4.4), -.10) for a in np.linspace(.2, .2+a1, 19)], .045, P.fibre, tie=.6, sides=5, col=P.age(.6), rope=.012)
+    cover.bundle(m, [W.spin(a)*2.78+Z*.38 for a in np.linspace(0, TAU, 25)], .17, P.fibre, tie=.7, sides=7, col=P.age(.5), rope=.018)
     m2 = mesh.Mesh().add(m, (0, 0, -.35))
     for i in range(10):
         a0, a1 = i*TAU/10, (i+1)*TAU/10
