@@ -69,9 +69,11 @@ def ring(m, c, R, z0, z1, thick=.8, gaps=(), n=14, lean=0.):
         m.hull([(c[0]+(R(t)-d-lean*(z-z0))*math.cos(t), c[1]+(R(t)-d-lean*(z-z0))*math.sin(t), z) for t in (a, b) for d in (0, thick) for z in (z0, z1)])
 
 
-def terrace(s, c, r, z0, z1, fall=.22, seed=None, uneven=.07, mat=None, tint=1., band=None, top=TROD):
-    """A heaped terrace with a trodden top at z1, r from its middle to its edge. mat: its own clay (Aroxhu's seven). band: a frieze under its edge."""
-    seed = s.seed*13+len(s.tops) if seed is None else seed; R = clay.outline(r, seed, uneven); s.b.put(clay.drum(c, r, z0-.8, z1, 0., .0, plan=lambda a: R(a), soft=.35) if fall == 0 else _heap(c, R, r, z0-.8, z1, fall), k=.5)
+def terrace(s, c, r, z0, z1, fall=.22, seed=None, uneven=.07, mat=None, tint=1., band=None, top=TROD, lip=0., ribs=0.):
+    """A heaped terrace with a trodden top at z1, r from its middle to its edge. mat: its own clay (Aroxhu's seven). band: a frieze under its edge.
+    lip: how high the rolled edge of its top stands. ribs: how deep the hands and the rains have drawn its flank into ribs."""
+    seed = s.seed*13+len(s.tops) if seed is None else seed; R = clay.outline(r, seed, uneven); s.b.put(clay.drum(c, r, z0-.8, z1, 0., .0, plan=lambda a: R(a), soft=.35) if fall == 0 else _heap(c, R, r, z0-.8, z1, fall, ribs, seed), k=.5)
+    if lip: s.b.put(_rolled(c, R, r, z1, lip, seed), k=.14)
     s.tops.append((c, r, z1)); s.b.chart(Round(c, r+fall*(z1-z0)/2, z0-.8, z1+.1, 1.2+fall*(z1-z0)))
     s.b.rule(lambda C, n, c=c, z1=z1, R=R: (n[:, 2] > .45) & (np.abs(C[:, 2]-z1) < .35) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) < R(np.arctan2(C[:, 1]-c[1], C[:, 0]-c[0]))+.2), top)
     if mat: s.b.rule(lambda C, n: (C[:, 2] < z1+.05) & (C[:, 2] > z0+.14) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) < r*1.12+fall*(z1-C[:, 2])+.5) & (np.hypot(C[:, 0]-c[0], C[:, 1]-c[1]) > r*.9), mat, tint, clay.slab(z0-3, z0+.14, (c[0]-r-3, c[1]-r-3), (c[0]+r+3, c[1]+r+3)))
@@ -79,9 +81,16 @@ def terrace(s, c, r, z0, z1, fall=.22, seed=None, uneven=.07, mat=None, tint=1.,
     A = np.linspace(0, math.tau, 17)[:-1]; s.m.hull([(c[0]+(R(a)+d)*math.cos(a), c[1]+(R(a)+d)*math.sin(a), z) for a in A for d, z in ((-.05, z1), (fall*(z1-z0+.8), z0-.8))]); return R
 
 
-def _heap(c, R, r, z0, z1, fall):
+def _rolled(c, R, r, z, h, seed):
+    """A fat coil laid along a terrace's edge, never of one thickness."""
+    def f(P): x, y = P[:, 0]-c[0], P[:, 1]-c[1]; a = np.arctan2(y, x); q = h*(1+.16*np.sin(a*r*.9+seed)+.10*np.sin(a*r*2.3+seed*2)); return np.hypot(np.hypot(x, y)-R(a)+h*.9, P[:, 2]-z-h*.05)-q*.95
+    return clay.Shape(f, (c[0]-r*1.1-h, c[1]-r*1.1-h, z-h), (c[0]+r*1.1+h, c[1]+r*1.1+h, z+h*1.3))
+
+
+def _heap(c, R, r, z0, z1, fall, ribs=0., seed=0):
+    k = max(3, round(r*math.tau/1.05))
     top = r*1.12+fall*(z1-z0); c = np.asarray(c, 'f4')
-    def f(P): x, y = P[:, 0]-c[0], P[:, 1]-c[1]; return clay.smax((np.hypot(x, y)-R(np.arctan2(y, x)).astype('f4')-fall*(z1-P[:, 2]))*.97, np.maximum(P[:, 2]-z1, z0-P[:, 2]), .32)
+    def f(P): x, y = P[:, 0]-c[0], P[:, 1]-c[1]; a = np.arctan2(y, x); d = np.clip((z1-P[:, 2])/.7, 0, 1); rib = ribs*d*(np.abs(np.sin(a*k/2+.7*np.sin(a*5+seed)+.25*P[:, 2]))**.7-.5)*(.6+.4*np.sin(a*3+seed)) if ribs else 0.; return clay.smax((np.hypot(x, y)-R(a).astype('f4')-rib-fall*(z1-P[:, 2]))*(.97 if not ribs else .85), np.maximum(P[:, 2]-z1, z0-P[:, 2]), .32)
     return clay.Shape(f, (c[0]-top, c[1]-top, z0), (c[0]+top, c[1]+top, z1))
 
 
@@ -212,20 +221,22 @@ def glaze(s, colour, where=None):
     s.b.rule(where or (lambda C, n: n[:, 2] < .85), GLAZE, colour)
 
 
-def apron(ground, c, rx, ry, turn=0., seed=0, mat=TROD, tint=(1., 1., 1.), ways=(), wet=(), step=.20, stones=50, lift=.085, clods=.022):
+def apron(ground, c, rx, ry, turn=0., seed=0, mat=TROD, tint=(1., 1., 1.), ways=(), wet=(), step=.20, stones=50, lift=.085, clods=.022, slick=None):
     """The trodden ground of a yard, laid over the game's own land where people work and walk: troughs along the ways they take, clods thrown up beside them, hollows where the wet stands, stones half sunk in it.
-    ground(x, y): the land's height. c, rx, ry, turn: the oval it covers; its ragged edge dives under the land. ways: (points, width). wet: (x, y, reach). A Mesh in the scene's metres, with no solids: the land is what one stands on."""
+    ground(x, y): the land's height. c, rx, ry, turn: the oval it covers; its ragged edge dives under the land. ways: (points, width). wet: (x, y, reach). slick: the sheet that lies where it is wettest and shines. A Mesh in the scene's metres, with no solids: the land is what one stands on."""
     from lite.rock import _noise
     from living import turned
     g = np.random.default_rng(seed); nx, ny = int(2*rx/step)+1, int(2*ry/step)+1; U, V = np.meshgrid(np.linspace(-1.04, 1.04, nx), np.linspace(-1.04, 1.04, ny)); U, V = U+g.uniform(-.25, .25, U.shape)*2/nx, V+g.uniform(-.25, .25, U.shape)*2/ny; co, si = math.cos(turn), math.sin(turn); X, Y = c[0]+U*rx*co-V*ry*si, c[1]+U*rx*si+V*ry*co; P = np.column_stack((X.ravel(), Y.ravel(), np.zeros(X.size))); n = lambda k, size, o=2: _noise(P, seed+k, size, o).reshape(X.shape); r = np.hypot(U, V)+.07*n(1, 1.6)+.04*n(2, .6)
     H = lift+.030*n(3, 1.3)+clods*n(4, .42)+.55*clods*np.maximum(n(5, .26), 0); W = np.zeros_like(X)
     for L, w in ways: d, _, _, _ = clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), P.astype('f4')); d = d.reshape(X.shape)/(w/2)*(1+.18*n(6, .7)); H += -.070*np.exp(-d**2)+.055*np.exp(-((d-1.35)/.30)**2)*(1+.8*n(7, .30)); W = np.maximum(W, .45*np.exp(-d**2))
     for x, y, q in wet: d = np.hypot(X-x, Y-y)/q*(1+.2*n(8, .8)); H += -.045*np.exp(-d**4)+.025*np.exp(-((d-1.15)/.2)**2); W = np.maximum(W, .9*np.exp(-d**4))
+    H = .045+.03*np.logaddexp(0, (H-.045)/.03)          # however deep a trough, the land beneath never shows through it
     edge = np.clip((1-r)/.10, 0, 1); Z = ground(X, Y)+H*edge-.10*(1-edge)**1.5; W = np.clip(W+.35*np.clip((lift-.05-H)/.05, 0, 1), 0, 1)
     col = np.asarray(tint)*((1+.12*n(9, 2.2)+.10*n(10, .35))*(1-.66*W)*(1+.9*np.clip(H-lift, -.05, .06)*6*.4))[..., None]; G = np.stack((X, Y, Z), -1); keep = r < 1.04; m = Mesh(); Q = np.zeros((ny+2, nx+2, 3)); del Q
     dx, dy = np.gradient(G, axis=1), np.gradient(G, axis=0); N = np.cross(dx, dy); N /= np.linalg.norm(N, axis=-1, keepdims=True); from lite.mesh import TILE; k = TILE.get(mat, 4.)
     i, j = np.nonzero(keep[:-1, :-1] & keep[1:, :-1] & keep[:-1, 1:] & keep[1:, 1:]); A = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]; tri = [(0, 1, 2), (0, 2, 3)]
-    T, UV, C, NN = (np.concatenate([np.stack([F[A[q]] for q in t], 1) for t in tri]) for F in (G, G[..., :2]/k, col, N)); m.tris(mat, T, UV, C, NN)
+    T, UV, C, NN, WW = (np.concatenate([np.stack([F[A[q]] for q in t], 1) for t in tri]) for F in (G, G[..., :2]/k, col, N, W[..., None])); on = WW.mean((1, 2)) > .50 if slick else np.zeros(len(T), bool)
+    for q, sheet in ((~on, mat), (on, slick)): q.any() and m.tris(sheet, T[q], UV[q], C[q], NN[q])
     for _ in range(stones):
         a, q = g.uniform(0, math.tau), math.sqrt(g.random())*.95; u, v = q*math.cos(a), q*math.sin(a); x, y = c[0]+u*rx*co-v*ry*si, c[1]+u*rx*si+v*ry*co; e = g.choice((.03, .05, .08, .13), p=(.4, .35, .2, .05))*g.uniform(.8, 1.2); turned(m, SLIP, [(e*.9, -e*.3), (e, e*.15), (e*.7, e*.5), (.001, e*.62)], np.array([.62, .58, .55])*g.uniform(.7, 1.15), 8, (x, y, float(ground(np.float64(x), np.float64(y)))+.02), lump=.14, seed=int(g.integers(999)))
     return m

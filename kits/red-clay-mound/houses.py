@@ -79,8 +79,8 @@ def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, raft
     A = np.linspace(0, math.tau, 13)[:-1]; m.hull([f(a/math.tau, t) for a in A for t in (.14, 1.)])          # its eave is reed: nobody walks into it; return f
 
 
-def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, rise=None, mat=None, trim=SLIP, reed=True, over=.8, leaf='Leaf', seed=None, uneven=.05, foot=True, shag=0.):
-    """A round house under a deep reed roof. c, r: middle and radius of its wall's foot. door: the angle its door looks out at. windows: more angles. rise: the roof's height.
+def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, rise=None, mat=None, trim=SLIP, reed=True, over=.8, leaf='Leaf', seed=None, uneven=.05, foot=True, shag=0., smoke=False):
+    """A round house under a deep reed roof. c, r: middle and radius of its wall's foot. door: the angle its door looks out at. windows: more angles. rise: the roof's height. smoke: somebody's hearth is lit under it.
     Returns its plan and the door's row."""
     seed = s.seed*31+len(s.b.ops) if seed is None else seed; R = clay.outline(r, seed, uneven); lean = 1/14; s.b.put(clay.drum(c, r, z-.4, z+high+.25, lean, .28 if foot else .1, plan=R, soft=.2), k=.22)
     s.b.chart(Round(c, r, z-.3, z+high+.4, 1.3)); face = lambda a, h: np.array([c[0]+(R(a)-lean*(h+.4))*math.cos(a), c[1]+(R(a)-lean*(h+.4))*math.sin(a), z+h])
@@ -91,6 +91,7 @@ def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, 
     for a in windows: window(s, face(a, 1.62), a)
     earth.ring(s.m, c, R, z-.3, z+high, .9, [(door, 1.5)], lean=lean); o = np.array([math.cos(door), math.sin(door)]); s.m.solid((c[0]+o[0]*(R(door)-1.3), c[1]+o[1]*(R(door)-1.3), z+1.2), (1.2, 1.7, 2.6), door)
     if reed: roof(s.m, c, R, z+high-.12, rise or .62*r, over, seed=seed, shag=shag, thick=.11+.07*shag)
+    if smoke: s.fire('smoke', (*c, z+high+(rise or .62*r)+.3)); s.fires[-1].update(light=False, why='smoke')
     return R, d
 
 

@@ -19,6 +19,14 @@ def hang(m, a, b, long, row, seed=0, stir=.16, back=.35):
         flip = (np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ n)*sg < 0; m.grid(CLOTH_, P, UV, c, True, flip=flip)
 
 
+def laced(m, w=1.25, h=1.5, cell=0, seed=0, frame=(1.0, .86)):
+    """A whole skin laced out taut in the plane y = 0 about its own middle: drawn into points where the thongs pull it, hollow between them, two-sided. frame: how far off the bars are it is tied to, sideways and up."""
+    v0, v1 = DYES.rows['hide']; X, Y = np.linspace(0, 1, 11), np.linspace(0, 1, 13); g = np.random.default_rng(seed); ties = [(.50, .01), (.10, .24), (.90, .24), (.17, .50), (.83, .50), (.09, .77), (.91, .77), (.50, .97)]; at = lambda u, v: np.array([(u-.5)*w, 0., (.5-v)*h]); x, y = np.meshgrid(X, Y); pull = np.max([np.exp(-((x-a)/.13)**2-((y-b)/.11)**2) for a, b in ties], 0); d = -.055*(1-pull)*np.sin(math.pi*np.clip(x, 0, 1))**.5+.012*np.sin(x*17+seed)*np.sin(y*13)
+    P = np.stack(((x-.5)*w*(1-.05*np.sin(math.pi*y)), d, (.5-y)*h), -1); UV = np.stack(((x+cell % 4)/4, 1-(v0+(v1-v0)*np.clip(y*.98+.01, 0, 1))), -1); c = .72+.28*np.exp(-((x-.5)/.26)**2-((y-.5)/.34)**2); m.grid(CLOTH_, P, UV, c, True, flip=False); m.grid(CLOTH_, P+[0, .012, 0], UV, c*.6, True, flip=True)
+    for a, b in ties:
+        p = at(a, b); q = p.copy(); side = abs(a-.5) > .2; q[0 if side else 2] = math.copysign(frame[0] if side else frame[1], p[0 if side else 2]); q[2 if side else 0] += g.uniform(-.06, .06); craft.rope(m, [p, (p+q)/2-[0, 0, .012], q], .008, FIBRE, sides=5, tail=False); craft.bind(m, q, (0, 0, 1) if side else (1, 0, 0), .058, 3, FIBRE, .010); m.lathe(FIBRE.mat, p-[0, .02, .014], [(.001, 0), (.018, .014), (.001, .028)], 6, .6)
+
+
 def drying_rack(l=5., high=2.7, rows=('red', 'yellow'), long=1.9, bays=2, seed=0):
     """Forked posts and two rails, cloth hung over them to dry."""
     m, g = Mesh(), np.random.default_rng(seed)
