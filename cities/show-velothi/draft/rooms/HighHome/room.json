@@ -1,0 +1,510 @@
+{
+ "shell": "HighHome",
+ "slot": "velothi/HighHome",
+ "title": "The driver's house",
+ "turn": 0,
+ "about": "two floors entered from the air: a strider driver's house, where a hired archer sleeps now",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.17600000000000002,
+   0.165,
+   0.17600000000000002
+  ],
+  "down": [
+   0.128,
+   0.12,
+   0.128
+  ],
+  "sides": [
+   0.16,
+   0.15,
+   0.16
+  ]
+ },
+ "haze": 0.0,
+ "built": {
+  "by": "Dunmer",
+  "holder": "the archer",
+  "for": "the archer"
+ },
+ "gives": {
+  "who": "the archer",
+  "before": "a walk along a plank",
+  "use": "home",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the driver's boots and his chest",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "the archer"
+ ],
+ "operator": "the archer",
+ "arrival": [
+  2.13,
+  -1.45,
+  0.0,
+  1.5708
+ ],
+ "doors": [
+  {
+   "slot": "velothi/high-home/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/high-home",
+   "position": [
+    3.38,
+    -1.45,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    2.13,
+    -1.45,
+    0.0,
+    1.5708
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "out on the stone lip, over the street"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -2.9,
+   -2.9,
+   0.0
+  ],
+  "hi": [
+   2.9,
+   2.9,
+   7.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.9,
+    -2.9,
+    0.0
+   ],
+   "hi": [
+    2.9,
+    2.9,
+    3.4
+   ],
+   "floor": 33.6,
+   "headroom": 3.0
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -2.9,
+    -2.9,
+    4.0
+   ],
+   "hi": [
+    2.9,
+    2.9,
+    7.4
+   ],
+   "floor": 33.6,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "urns-low",
+   "role": "top",
+   "position": [
+    -3.36,
+    1.45,
+    0.3,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "urns-high",
+   "role": "top",
+   "position": [
+    -3.36,
+    1.45,
+    1.47,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "low-low",
+   "role": "top",
+   "position": [
+    -3.36,
+    -1.45,
+    0.3,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "low-high",
+   "role": "top",
+   "position": [
+    -3.36,
+    -1.45,
+    1.47,
+    1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "table.spot",
+   "role": "table",
+   "position": [
+    0.35,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.244,
+    1.244,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "chair.spot",
+   "role": "seat",
+   "position": [
+    0.35,
+    -2.05,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.688,
+    0.661,
+    1.301
+   ],
+   "built": false
+  },
+  {
+   "id": "chair2.spot",
+   "role": "seat",
+   "position": [
+    -0.7,
+    -1.0,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.688,
+    0.661,
+    1.301
+   ],
+   "built": false
+  },
+  {
+   "id": "rug.spot",
+   "role": "dressing",
+   "position": [
+    0.1,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "k-jar.spot",
+   "role": "store",
+   "position": [
+    -2.553,
+    -2.221,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "k-basket.spot",
+   "role": "store",
+   "position": [
+    -2.429,
+    -1.438,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "k-urn.spot",
+   "role": "store",
+   "position": [
+    -2.443,
+    -0.498,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "k-sack.spot",
+   "role": "store",
+   "position": [
+    -2.593,
+    0.219,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "bed.spot",
+   "role": "berth",
+   "position": [
+    1.75,
+    -1.35,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.744,
+    2.7,
+    1.502
+   ],
+   "built": false
+  },
+  {
+   "id": "chest.spot",
+   "role": "chest",
+   "position": [
+    -2.45,
+    -1.752,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    1.456,
+    0.78,
+    0.698
+   ],
+   "built": false
+  },
+  {
+   "id": "shelf.spot",
+   "role": "store",
+   "position": [
+    -2.393,
+    -0.232,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    1.504,
+    0.893,
+    0.923
+   ],
+   "built": false
+  },
+  {
+   "id": "night.spot",
+   "role": "table",
+   "position": [
+    0.25,
+    -2.1,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.244,
+    1.244,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "rug2.spot",
+   "role": "dressing",
+   "position": [
+    -0.6,
+    -0.4,
+    4.0,
+    1.5708
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "home-lamp",
+   "kind": "lantern",
+   "at": [
+    0.35,
+    -1.0,
+    2.58
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage12"
+  },
+  {
+   "id": "bed-lamp",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    -0.7,
+    6.68
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage11"
+  }
+ ],
+ "lights": [],
+ "water": [],
+ "people": [],
+ "refs": [
+  {
+   "id": "velothi/354dc6b2b8ca6fb3",
+   "mesh": "ARGVsHome0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/288844e0d64aad7f",
+   "mesh": "ARGVsHome1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    280.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/21c7566f0a050688",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/high-home/in",
+   "position": [
+    236.6,
+    -101.5,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/8378bc308f06bebc",
+   "mesh": "ARGVsLampCage12",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    24.5,
+    -70.0,
+    252.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  },
+  {
+   "id": "velothi/79bf21d25dba5298",
+   "mesh": "ARGVsLampCage11",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -21.0,
+    -49.0,
+    532.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HighHome"
+  }
+ ]
+}

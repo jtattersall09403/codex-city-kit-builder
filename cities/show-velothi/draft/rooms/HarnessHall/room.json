@@ -1,0 +1,1499 @@
+{
+ "shell": "HarnessHall",
+ "slot": "velothi/HarnessHall",
+ "title": "The harness hall",
+ "turn": 0,
+ "about": "the long hall under all the houses, where the riding shells hang and the bronze is being packed; the captain lies at its far end",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.17600000000000002,
+   0.165,
+   0.17600000000000002
+  ],
+  "down": [
+   0.128,
+   0.12,
+   0.128
+  ],
+  "sides": [
+   0.16,
+   0.15,
+   0.16
+  ]
+ },
+ "haze": 0.02,
+ "built": {
+  "by": "Dunmer",
+  "holder": "House Cardruhn's hired men",
+  "for": "House Cardruhn's hired men"
+ },
+ "gives": {
+  "who": "the hired men's leader",
+  "before": "the hired men and what nests in the shells",
+  "use": "hall",
+  "open": "always",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "armour",
+    "what": "Velothi bronze on the racks",
+    "new": true,
+    "at": [
+     "rack-0"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "the leader's chest in the crypt",
+    "new": true,
+    "at": [
+     "coin"
+    ]
+   }
+  ]
+ },
+ "lives": [
+  "the hired men's leader"
+ ],
+ "operator": "House Cardruhn's hired men",
+ "arrival": [
+  -2.83,
+  -1.8,
+  4.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "slot": "velothi/harness-hall/in",
+   "base": "ARGVsLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "velothi/harness-hall",
+   "position": [
+    -4.08,
+    -1.8,
+    4.0,
+    1.5708
+   ],
+   "arrival": [
+    -2.83,
+    -1.8,
+    4.0,
+    -1.5708
+   ],
+   "clear": [
+    1.2,
+    2.5
+   ],
+   "says": "out on the captain's lip"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.5,
+   -32.7,
+   0.0
+  ],
+  "hi": [
+   3.6,
+   3.6,
+   7.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "up",
+   "lo": [
+    -3.6,
+    -3.6,
+    4.0
+   ],
+   "hi": [
+    3.6,
+    3.6,
+    7.4
+   ],
+   "floor": 51.8,
+   "headroom": 3.0
+  },
+  {
+   "zone": "foot",
+   "lo": [
+    -3.6,
+    -3.6,
+    0.0
+   ],
+   "hi": [
+    3.6,
+    3.6,
+    3.4
+   ],
+   "floor": 51.8,
+   "headroom": 3.0
+  },
+  {
+   "zone": "hall",
+   "lo": [
+    -5.5,
+    -25.7,
+    0.0
+   ],
+   "hi": [
+    1.9,
+    -4.7,
+    3.0
+   ],
+   "floor": 155.4,
+   "headroom": 3.0
+  },
+  {
+   "zone": "crypt",
+   "lo": [
+    -4.3,
+    -32.7,
+    0.0
+   ],
+   "hi": [
+    0.7,
+    -27.7,
+    3.0
+   ],
+   "floor": 25.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "hall-1w-low",
+   "role": "top",
+   "position": [
+    2.36,
+    -9.2,
+    0.3,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-1w-high",
+   "role": "top",
+   "position": [
+    2.36,
+    -9.2,
+    1.47,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-1e-low",
+   "role": "top",
+   "position": [
+    -5.96,
+    -9.2,
+    0.24,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-1e-high",
+   "role": "top",
+   "position": [
+    -5.96,
+    -9.2,
+    1.24,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-4e-low",
+   "role": "top",
+   "position": [
+    -5.96,
+    -18.2,
+    0.3,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-4e-high",
+   "role": "top",
+   "position": [
+    -5.96,
+    -18.2,
+    1.47,
+    -1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-5w-low",
+   "role": "top",
+   "position": [
+    2.36,
+    -21.2,
+    0.24,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "hall-5w-high",
+   "role": "top",
+   "position": [
+    2.36,
+    -21.2,
+    1.24,
+    1.5708
+   ],
+   "extent": [
+    2.05,
+    0.8,
+    0.85
+   ],
+   "built": true
+  },
+  {
+   "id": "desk.spot",
+   "role": "table",
+   "position": [
+    -0.355,
+    -3.22,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    2.35,
+    0.64,
+    0.901
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-box.spot",
+   "role": "store",
+   "position": [
+    2.098,
+    -3.173,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.875,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "desk-chair.spot",
+   "role": "seat",
+   "position": [
+    -0.35,
+    -2.15,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.688,
+    0.661,
+    1.301
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-urn.spot",
+   "role": "store",
+   "position": [
+    -3.143,
+    0.667,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-jar.spot",
+   "role": "store",
+   "position": [
+    -3.253,
+    1.393,
+    4.0,
+    -1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-rug.spot",
+   "role": "dressing",
+   "position": [
+    0.2,
+    0.2,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.439,
+    2.122,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-table.spot",
+   "role": "table",
+   "position": [
+    1.6,
+    0.3,
+    4.0,
+    0.0
+   ],
+   "extent": [
+    1.244,
+    1.244,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-chair.spot",
+   "role": "seat",
+   "position": [
+    1.6,
+    1.25,
+    4.0,
+    -3.1416
+   ],
+   "extent": [
+    0.688,
+    0.661,
+    1.301
+   ],
+   "built": false
+  },
+  {
+   "id": "cap-a-low",
+   "role": "top",
+   "position": [
+    4.06,
+    1.8,
+    4.3,
+    -1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "cap-a-high",
+   "role": "top",
+   "position": [
+    4.06,
+    1.8,
+    5.47,
+    -1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "cap-b-low",
+   "role": "top",
+   "position": [
+    4.06,
+    -1.8,
+    4.3,
+    -1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    1.0
+   ],
+   "built": true
+  },
+  {
+   "id": "cap-b-high",
+   "role": "top",
+   "position": [
+    4.06,
+    -1.8,
+    5.47,
+    -1.5708
+   ],
+   "extent": [
+    2.0,
+    0.8,
+    0.8
+   ],
+   "built": true
+  },
+  {
+   "id": "f-crates.spot",
+   "role": "store",
+   "position": [
+    3.31,
+    -2.708,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.005,
+    0.46,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "f-crate.spot",
+   "role": "store",
+   "position": [
+    3.287,
+    -1.811,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.709,
+    0.506,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "f-sack.spot",
+   "role": "store",
+   "position": [
+    3.293,
+    -1.136,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "f-jars.spot",
+   "role": "store",
+   "position": [
+    3.352,
+    -0.312,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.008,
+    0.376,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "id": "f-bench.spot",
+   "role": "seat",
+   "position": [
+    -3.291,
+    0.594,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.448,
+    0.499,
+    0.429
+   ],
+   "built": false
+  },
+  {
+   "id": "h-stackA.spot",
+   "role": "store",
+   "position": [
+    -5.21,
+    -5.533,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.005,
+    0.46,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "h-boxA.spot",
+   "role": "chest",
+   "position": [
+    -5.072,
+    -6.647,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "h-boxC.spot",
+   "role": "store",
+   "position": [
+    -5.072,
+    -12.018,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.875,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "h-boxB2.spot",
+   "role": "chest",
+   "position": [
+    -5.072,
+    -14.602,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "h-sackA.spot",
+   "role": "store",
+   "position": [
+    -5.193,
+    -15.494,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.56,
+    0.494,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "h-shelfB.spot",
+   "role": "store",
+   "position": [
+    -4.994,
+    -21.177,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    2.133,
+    0.893,
+    1.621
+   ],
+   "built": false
+  },
+  {
+   "id": "h-tableA.spot",
+   "role": "table",
+   "position": [
+    1.415,
+    -5.731,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.402,
+    0.851,
+    0.954
+   ],
+   "built": false
+  },
+  {
+   "id": "h-tableB.spot",
+   "role": "table",
+   "position": [
+    1.415,
+    -11.731,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.402,
+    0.851,
+    0.954
+   ],
+   "built": false
+  },
+  {
+   "id": "h-urnC.spot",
+   "role": "store",
+   "position": [
+    1.443,
+    -14.427,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.794,
+    0.794,
+    1.072
+   ],
+   "built": false
+  },
+  {
+   "id": "h-jarC.spot",
+   "role": "store",
+   "position": [
+    1.553,
+    -15.153,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "h-crateC.spot",
+   "role": "store",
+   "position": [
+    1.587,
+    -15.836,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.709,
+    0.506,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "h-stackC.spot",
+   "role": "store",
+   "position": [
+    1.63,
+    -17.616,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.173,
+    0.42,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "h-barrelC.spot",
+   "role": "chest",
+   "position": [
+    1.469,
+    -18.619,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.753,
+    0.742,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "id": "h-basketC.spot",
+   "role": "store",
+   "position": [
+    1.429,
+    -20.483,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "h-urnB.spot",
+   "role": "store",
+   "position": [
+    1.207,
+    -21.61,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.267,
+    1.267,
+    1.515
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out0.spot",
+   "role": "store",
+   "position": [
+    -3.7,
+    -11.3,
+    0.0,
+    2.2
+   ],
+   "extent": [
+    0.709,
+    0.506,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out1.spot",
+   "role": "seat",
+   "position": [
+    0.1,
+    -12.3,
+    0.0,
+    -2.0
+   ],
+   "extent": [
+    2.448,
+    0.499,
+    0.429
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out2.spot",
+   "role": "store",
+   "position": [
+    -3.7,
+    -17.1,
+    0.0,
+    1.2
+   ],
+   "extent": [
+    0.45,
+    0.353,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out3.spot",
+   "role": "seat",
+   "position": [
+    0.0,
+    -18.5,
+    0.0,
+    0.4
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "h-out4.spot",
+   "role": "store",
+   "position": [
+    -3.8,
+    -23.1,
+    0.0,
+    2.8
+   ],
+   "extent": [
+    1.173,
+    0.42,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "rack-0",
+   "role": "top",
+   "position": [
+    -5.06,
+    -9.6,
+    0.18,
+    -1.5708
+   ],
+   "extent": [
+    1.8,
+    0.3,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "id": "rack-2",
+   "role": "top",
+   "position": [
+    -5.06,
+    -18.3,
+    0.18,
+    -1.5708
+   ],
+   "extent": [
+    1.8,
+    0.3,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "id": "bed.spot",
+   "role": "berth",
+   "position": [
+    -0.05,
+    -30.5,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.909,
+    2.064,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "id": "coin.spot",
+   "role": "chest",
+   "position": [
+    -3.75,
+    -30.7,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    1.144,
+    0.735,
+    0.456
+   ],
+   "built": false
+  },
+  {
+   "id": "c-stool.spot",
+   "role": "seat",
+   "position": [
+    -3.0,
+    -28.7,
+    0.0,
+    2.5
+   ],
+   "extent": [
+    0.484,
+    0.523,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "c-lampstand.spot",
+   "role": "store",
+   "position": [
+    -0.3,
+    -32.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.578,
+    0.574,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "c-basket.spot",
+   "role": "store",
+   "position": [
+    -3.1,
+    -32.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.907,
+    0.822,
+    1.006
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hall-1",
+   "kind": "lantern",
+   "at": [
+    -3.3,
+    -6.4,
+    3.54
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage15"
+  },
+  {
+   "id": "hall-2",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    -12.2,
+    3.54
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage15"
+  },
+  {
+   "id": "hall-3",
+   "kind": "lantern",
+   "at": [
+    -3.3,
+    -18.1,
+    3.54
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage15"
+  },
+  {
+   "id": "hall-4",
+   "kind": "lantern",
+   "at": [
+    -0.3,
+    -24.0,
+    3.54
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage15"
+  },
+  {
+   "id": "captain",
+   "kind": "lantern",
+   "at": [
+    0.6,
+    -0.9,
+    6.58
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage12"
+  },
+  {
+   "id": "foot",
+   "kind": "lantern",
+   "at": [
+    1.4,
+    -1.0,
+    2.68
+   ],
+   "light": true,
+   "fixture": "ARGVsLampCage11"
+  },
+  {
+   "id": "crypt-star",
+   "kind": "lantern",
+   "at": [
+    -1.8,
+    -30.2,
+    3.6
+   ],
+   "light": true,
+   "fixture": "ARGVsLampStar20"
+  }
+ ],
+ "lights": [],
+ "water": [],
+ "people": [],
+ "refs": [
+  {
+   "id": "velothi/86b2ab07fab40a84",
+   "mesh": "ARGVsCaptain1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    280.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/66b30fc513cb12a7",
+   "mesh": "ARGVsCaptain0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/51d21f306915ed44",
+   "mesh": "ARGVsLeaf",
+   "type": "DOOR",
+   "slot": "velothi/harness-hall/in",
+   "position": [
+    -285.6,
+    -126.0,
+    280.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/29a6512b2f802fb1",
+   "mesh": "ARGVsBay74pp2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -329.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/617e17bb28e1ba63",
+   "mesh": "ARGVsBay74ut0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -539.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/1f3d8cb2fbbd4362",
+   "mesh": "ARGVsBay74wp1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -749.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/3e4b72ac843d9c73",
+   "mesh": "ARGVsBay74pp2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -959.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/39d341a1aebe7743",
+   "mesh": "ARGVsBay74wu0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -1169.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/bc7a378da8b01471",
+   "mesh": "ARGVsBay74tp1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -1379.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/b8986b02553c00aa",
+   "mesh": "ARGVsBay74pb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -1589.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/751b587858bf6ece",
+   "mesh": "ARGVsEnd74Open",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -329.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/6db86772566c9ff7",
+   "mesh": "ARGVsEnd74Open",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -1799.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/5a2d77be7fa43409",
+   "mesh": "ARGVsCrypt34",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -2114.0,
+    0.0
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/50790ee2dcb25295",
+   "mesh": "ARGVsHallSilt",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -329.0,
+    0.84
+   ],
+   "yaw": -3.14159,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/7baaae750ab77559",
+   "mesh": "ARGVsStrider0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -108.5,
+    -651.0,
+    388.5
+   ],
+   "yaw": -1.6908,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/3d52c3973a6b8bbf",
+   "mesh": "ARGVsStrider1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -143.5,
+    -1057.0,
+    388.5
+   ],
+   "yaw": -1.3708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/ba73644205621546",
+   "mesh": "ARGVsStrider0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -119.0,
+    -1477.0,
+    388.5
+   ],
+   "yaw": -1.6308,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/f6d3e32b4bc34ce1",
+   "mesh": "ARGVsLampCage15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -231.0,
+    -448.0,
+    340.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/8df4614a9876e83c",
+   "mesh": "ARGVsLampCage15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -21.0,
+    -854.0,
+    340.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/ebb254a4ce2a246f",
+   "mesh": "ARGVsLampCage15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -231.0,
+    -1267.0,
+    340.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/55f29e22a8652a4d",
+   "mesh": "ARGVsLampCage15",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -21.0,
+    -1680.0,
+    340.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/d767e7fada9e5aec",
+   "mesh": "ARGVsLampCage12",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    42.0,
+    -63.0,
+    532.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/3f263c5252902252",
+   "mesh": "ARGVsLampCage11",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    98.0,
+    -70.0,
+    252.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/6407d57a1e3cdf88",
+   "mesh": "ARGVsLampStar20",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -2114.0,
+    379.4
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/f9d64f2465141080",
+   "mesh": "ARGVsRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -357.0,
+    -672.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/928401b8af2eae75",
+   "mesh": "ARGVsRack",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -357.0,
+    -1281.0,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/bd4ff9892370f786",
+   "mesh": "ARGVsArmStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    84.0,
+    -1652.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/78d6d6051e3f1e06",
+   "mesh": "ARGVsArmStand",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    84.0,
+    -1729.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  },
+  {
+   "id": "velothi/2f476b8115d398ba",
+   "mesh": "ARGVsLowTomb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -126.0,
+    -2135.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "velothi/HarnessHall"
+  }
+ ]
+}
