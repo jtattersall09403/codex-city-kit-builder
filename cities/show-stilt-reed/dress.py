@@ -314,7 +314,7 @@ def StiltHall(r):
 def RoseHouse(r):
     h = steps.ROSE
     d = D(r, h)
-    d("Bust", lambda: hang.bust(.82), (-1.86, -.02, 1.07), W, "a small god of the old town, mortared in")
+    d("Bust", lambda: hang.bust(.82), (-1.86, -.02, 1.07), W*.55, "a small god of the old town, mortared in")
     d.shelf("ShelfW2", 1.05, 22, COAST, (-1.98, -1.86, 1.66), W, "vases with the weed still on", ["ewer", "beaker#3", "bottle#3", "ewer"], "for sale")
     d("HooksB", lambda: hang.line(2.2, ["shell", "gourd", "skull", "float", "feather", "joint"], 13, 14), (-.55, .02, 2.40), .05, "what hangs from her beams")
 
@@ -340,7 +340,10 @@ def RoseHouse(r):
             t = .16+.05*k
             A = [V(-w/2, -.10-.09*k, 0), V(w/2, -.10-.09*k, 0), V(w/2, -.10-.09*k+q*t, q), V(-w/2, -.10-.09*k+q*t, q)]
             for a, b in zip(A, A[1:]+A[:1]):
-                craft.member(m, a, b, .06, .035, hang.COPPER if k == 0 else WOOD, "bar" if k == 0 else "beam1", arris=.004, col=1.1)
+                e, c = unit(b-a), (np.array([1., .70, .34]), np.array([.80, .58, .36]), np.array([.92, .60, .30]))[k]
+                o = unit(sum(A)/4-(a+b)/2)          # gilt, in three steps down to the picture
+                for t_, w_, h_, f in ((.0, .050, .030, .72), (.034, .034, .052, 1.), (.062, .026, .024, .55)):
+                    craft.member(m, a+o*t_+e*(t_-.024), b+o*t_-e*(t_-.024), w_, h_, WOOD, "beam1", arris=.006, up=unit(np.cross(e, o)), col=c*f)
             if k == 1:
                 m.poly("SrRose", A, None, (.55, .62, .60))
         return m
@@ -485,7 +488,7 @@ def HullHouse(r):
     d("BagB", lambda: hang.netbag(.17, .50, .7, 7), (.55, -.95, 2.65), 0, "a bag of floats")
     d("BagC", lambda: hang.netbag(.19, .55, .9, 8), (1.6, .15, 2.80), 0, "a bag of floats")
     d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
-    d("Stove", lambda: fit.stove(1.25, .66, .74, 2.55, (.0, -.35), 1, pot=True), (-1.05, 1.78, 0), 0, "the ship's galley stove, bricked in again")
+    d("Stove", lambda: fit.stove(1.25, .66, .74, 2.68, (.0, -.35), 1, pot=True, through=(0, -.66, -.75)), (-1.05, 1.78, 0), 0, "the ship's galley stove, bricked in again")
     d.lay("stove-top", (-1.02, 1.76, .83), 0, .50, .5, "household", ["saxhleel metal pot"], "the galley's iron pot")
     d("Wash", lambda: hang.washing(1.5, 5, 2), (.62, 1.30, 2.10), .02, "washing over the stove's warmth")
     d("NetA", lambda: hang.netdrape(1.3, .8, .55, 5, 1), (1.35, .75, 2.60), .2, "a net full of nothing")
@@ -497,8 +500,8 @@ def HullHouse(r):
     d("MatB", lambda: gear.matfloor(1.8, .75, 12, SOUL), (-.6, -.95, 0), .04, "a mat")
     d("CoilA", lambda: hang.coil(.30, 5, .026), (-1.72, -1.62, 0), 0, "hauling cable, by the chest")
     d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
-    d("CoilU", lambda: hang.coil(.24, 6, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
-    d("Hanks", lambda: base.many([lambda m, k=k: fit.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 4, .012, 1.-.12*k, k) for k in range(3)]), (.55, -1.90, 1.62), S, "small stuff, made up")
+    d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
+    d("Hanks", lambda: base.many([lambda m, k=k: fit.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 4, .012, 1.-.12*k, k) for k in range(2)]), (.55, -1.90, 1.62), S, "small stuff, made up")
 
     def lantern_window():          # the stern window
         m = Mesh()

@@ -9,7 +9,9 @@ import mason
 from stock import *  # noqa: F403
 from stock import BEAST, COPPER, DYES, GOODS, IRON, REED, WHITE, WOOD, Mesh, V, Z, beasts, chance, craft, math, np, unit, wares
 
+BLACKED = np.array([.60, .64, .68])          # iron that is blacked and used every day: no rust
 RUST = np.array([1., .74, .56])
+WET = [np.array(c) for c in ((.42, .36, .40), (.62, .40, .30), (.34, .38, .44), (.78, .58, .46), (.50, .44, .36), (.70, .66, .62))]          # mussel and clam, wet
 SHELLS = [np.array(c) for c in ((1., .90, .78), (.86, .66, .54), (.74, .74, .72), (1., .78, .62), (.60, .52, .50))]
 SOFT = craft.Stock("SrCloth", {"sail": (float(DYES.rows["sail"][0])*.72+float(DYES.rows["sail"][1])*.28, float(DYES.rows["sail"][0])*.45+float(DYES.rows["sail"][1])*.55)}, DYES.metres, "cloth")          # the middle of the undyed cloth: takes any dye as a tint
 
@@ -93,8 +95,9 @@ def ember(m, at, r, seed=0, hot=.5):
             m.tris("SrBeast", t, np.array([(.1, .3), (.12, .3), (.11, .31)])+R.random()*.1, np.full((3, 3), .20))
 
 
-def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick", pot=False):
-    """A brick stove: real courses round a fire mouth with a brick arch, coals on a grate behind it, a stone kerb and an iron plate with its lids. `fires`: the coals."""
+def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick", pot=False, through=None):
+    """A brick stove: real courses round a fire mouth with a brick arch, coals on a grate behind it, a stone kerb and an iron plate with its lids. `fires`: the coals. through: where the pipe leaves
+    the room at `pipe_`, the way that skin faces into the room: its plate is bolted there."""
     m = Mesh()
     R = chance(("stove", seed))
     half, foot, spring = .175, .13, .30
@@ -145,14 +148,14 @@ def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick"
         back = V(*q)*-.13          # their tops
         P = [V(*a, h+.068), V(*b, h+.068), V(*b, h+.068)+back, V(*a, h+.068)+back]
         m.quad(WHITE, *P, np.array([(p[0]/4+p[1]/4+.1, .965+(p @ V(*q))*.0+.02*(i > 1)) for i, p in enumerate(P)]), np.array([.66, .62, .56]))
-    m.box("SrMetal", (0, .015, h+.045), (w-.16, d-.14, .022), col=RUST*.75)
+    craft.member(m, (-w/2+.08, .015, h+.056), (w/2-.08, .015, h+.056), d-.14, .022, IRON, "plate", arris=.004, up=Z, col=BLACKED)
     for x, q in ((-w*.24, .135), (w*.03, .105))[int(pot):]:
         z = h+.067
-        craft.turned(m, (x, -.01, z), Z, [(0, q+.018), (.008, q+.016), (.010, q+.004), (.004, q), (.004, q-.004), (.012, q-.010), (.014, .02), (.015, .004)], IRON, "plate", 14, RUST*.95)
+        craft.turned(m, (x, -.01, z), Z, [(0, q+.018), (.008, q+.016), (.010, q+.004), (.004, q), (.004, q-.004), (.012, q-.010), (.014, .02), (.015, .004)], IRON, "plate", 14, BLACKED*1.1)
         craft.member(m, (x-.045, -.01, z+.022), (x+.045, -.01, z+.022), .012, .010, IRON, "bar", arris=0)
     if pot:          # a cast pot let into the plate, for good
         x, z = -w*.32, h+.060
-        craft.turned(m, (x, -.01, z), Z, [(0, .150), (.03, .158), (.10, .165), (.135, .150), (.150, .152), (.165, .172), (.175, .172), (.170, .150), (.10, .148)], IRON, "plate", 18, RUST*.9, False)
+        craft.turned(m, (x, -.01, z), Z, [(0, .150), (.03, .158), (.10, .165), (.135, .150), (.150, .152), (.165, .172), (.175, .172), (.170, .150), (.10, .148)], IRON, "plate", 18, BLACKED, False)
         craft.turned(m, (x, -.01, z+.10), Z, [(0, .150), (.001, .003)], GOODS, "heap" if "heap" in GOODS.rows else "sack", 14, (.62, .44, .26))
         for q in (-1, 1):
             craft.rope(m, [V(x+q*.155, -.045, z+.12), V(x+q*.215, -.040, z+.13), V(x+q*.215, .020, z+.13), V(x+q*.155, .025, z+.12)], .010, IRON, "bar", sides=6, tail=False)
@@ -164,7 +167,10 @@ def stove(w=1.0, d=.62, h=.72, pipe_=2.4, bend=(0., .0), seed=0, brick="SrBrick"
     if len(P) > 1:
         P.append(V(p[0]+bend[0], p[1]+bend[1], max(z+1.0, top-.45)))
     P.append(V(p[0]+bend[0], p[1]+bend[1], top))
-    pipe(m, P, .083, seed=seed)
+    pipe(m, P, .083, sides=10, seed=seed)
+    if through is not None:
+        n = unit(V(*through))
+        collar(m, P[-1]+n*.05, .110, n, .07)
     f, q = P[0]+Z*.34, V(0, -1, 0)          # the damper's handle
     craft.rope(m, [f+q*.08, f+q*.14, f+q*.15+Z*.05], .007, IRON, "bar", sides=5, tail=False)
     # a hearth stone with what has fallen on it
@@ -276,8 +282,9 @@ def pad(w, d, h=.12, col=(.46, .13, .11), tufts=(3, 2), seed=0):
     return m
 
 
-def carpet(w=1.3, l=2.0, seed=0, knot=.05, field=(.54, .17, .14), pale=(.92, .80, .58), deep=(.20, .27, .33), gold=(.78, .50, .22)):
-    """A carpet knotted in steps: a border of frets, a guard line, three stepped lozenges in the field, worn along its middle and fringed at both ends. Lies on z = 0, its length along y."""
+def carpet(w=1.3, l=2.0, seed=0, knot=.034, field=(.54, .17, .14), pale=(.92, .80, .58), deep=(.20, .27, .33), gold=(.78, .50, .22)):
+    """A carpet knotted in steps: a border of keys between guard lines, three stepped lozenges in a field strewn with small crosses, worn along its middle and fringed at both ends. Lies on z = 0,
+    its length along y. Knots of one colour in a row are one strip."""
     m = Mesh()
     R = chance(("carpet", seed))
     nx, ny = round(w/knot), round(l/knot)
@@ -287,39 +294,42 @@ def carpet(w=1.3, l=2.0, seed=0, knot=.05, field=(.54, .17, .14), pale=(.92, .80
     z = lambda x, y: .012+.006*math.sin(3*y+p)*math.sin(2.3*x+1)+.022*math.exp(-((x-w/2)/.07)**2)*max(0, math.sin(2.2*y+p))+.020*math.exp(-((y+l/2)/.06)**2)*max(0, math.sin(4*x+p))
     P = np.array([[V(x+.012*math.sin(2*y+p), y, z(x, y)) for x in X] for y in Y])
     C = [np.array(c) for c in (field, pale, deep, gold)]
+    key = ("1111110", "1000010", "1011010", "1001110")          # one turn of the border, from its outer edge in
+
+    def knots(i, j):
+        e = min(i, nx-1-i, j, ny-1-j)
+        t = i if min(j, ny-1-j) == e else j
+        if e < 8:
+            return (2, 1, 2)[e] if e < 3 else (3 if key[e-3][t % 7] == "1" else 0) if e < 7 else 1
+        n = max(1, round((ny-16)/18))
+        u, v = abs(i-(nx-1)/2)//2*2, abs(((j-8+.5)/(ny-16)*n) % 1-.5)*(ny-16)/n//2*2
+        r = u+v
+        if r < 13:
+            return 1 if r < 1 else 0 if r < 3 else 3 if r < 5 else 2 if r < 11 else 1
+        a, b = (i-(nx-1)//2) % 8, j % 8
+        return 1 if (a, b) == (4, 4) else 3 if abs(a-4)+abs(b-4) == 1 else 0
     q, col, uvs = [], [], []
+    s = lambda y: float(SOFT.v("sail", abs((y/.42) % 2-1)*.94+.03))
+    worn = lambda i, j: .24*math.exp(-(X[i]/(w*.24))**2)*(.5+.5*math.sin(5*Y[j]+p))
     for j in range(ny):
-        for i in range(nx):
-            e = min(i, nx-1-i, j, ny-1-j)
-            u, v = abs(i-(nx-1)/2), (j+.5)/ny*3 % 1
-            v = abs(v-.5)*ny/3
-            t = i if min(j, ny-1-j) == e else j
-            if e == 0:
-                k = 2
-            elif e == 1:
-                k = 1 if t % 3 else 0
-            elif e == 2:
-                k = 3
-            elif e == 3:
-                k = 2
-            else:
-                r = u*1.0+v*1.15
-                k = 1 if r < 1.6 else 0 if r < 3 else 3 if r < 4.2 else 2 if r < 6.0 else 1 if r < 7.1 else 0
-                if k == 0 and r > 7.1 and (i*7+j*5) % 11 == 0:
-                    k = 3
-            worn = .22*math.exp(-(X[i]/(w*.22))**2)*(.5+.5*math.sin(5*Y[j]+p))
-            c = np.clip(C[k]*(1-worn)+np.array([.62, .54, .42])*worn, 0, 1)*R.uniform(.93, 1.)*(.88+.12*math.sin(j*2.4)*math.sin(j*.7+p))
-            q.append([P[j, i], P[j, i+1], P[j+1, i+1], P[j+1, i]])
-            col.append([c]*4)
-            s = lambda y: float(SOFT.v("sail", abs((y/.42) % 2-1)*.94+.03))
-            uvs.append([(a/4, s(b)) for a, b in ((X[i], Y[j]), (X[i+1], Y[j]), (X[i+1], Y[j+1]), (X[i], Y[j+1]))])
+        i = 0
+        while i < nx:
+            k, n = knots(i, j), i+1
+            while n < nx-3 and i > 2 and n-i < 9 and knots(n, j) == k:
+                n += 1
+            f = R.uniform(.90, 1.)*(.90+.10*math.sin(j*1.9)*math.sin(j*.7+p))
+            c = [np.clip(C[k]*(1-worn(a, j))+np.array([.62, .54, .42])*worn(a, j), 0, 1)*f for a in (i, n)]
+            q.append([P[j, i], P[j, n], P[j+1, n], P[j+1, i]])
+            col.append([c[0], c[1], c[1], c[0]])
+            uvs.append([(a/4, s(b)) for a, b in ((X[i], Y[j]), (X[n], Y[j]), (X[n], Y[j+1]), (X[i], Y[j+1]))])
+            i = n
     q, col, uvs = (np.array(a)[:, [0, 1, 2, 0, 2, 3]].reshape(-1, k) for a, k in ((q, 3), (col, 3), (uvs, 2)))
     m.tris(SOFT.mat, q, uvs, col, None)
     for e in (0, -1):          # tassels
         s = -1 if e == 0 else 1
-        for i in range(0, nx*2):
-            x = -w/2+(i+.5)*w/nx/2
-            a = V(x, s*l/2, P[e, min(nx, i//2)][2])
+        for i in range(0, nx):
+            x = -w/2+(i+.5)*w/nx
+            a = V(x, s*l/2, P[e, i][2])
             b = V(x+R.uniform(-.018, .018), s*(l/2+R.uniform(.055, .085)), .006)
             t = np.array([a-V(.010, 0, 0), a+V(.010, 0, 0), b+V(.006, 0, 0), b-V(.006, 0, 0)])
             t = t if s < 0 else t[::-1]
@@ -434,7 +444,7 @@ def netheap(w=1.0, d=.75, h=.34, seed=0, cell=.082, corks=7, col=(.60, .54, .42)
 
 
 def shell(m, at, r, yaw=0., tilt=.3, kind=0, col=None, seed=0):
-    """A clam or a scallop lying on its lip: a ribbed fan, 48 triangles; kind 1 a whelk."""
+    """A clam or a scallop lying on its lip: a ribbed fan, 48 triangles; kind 1 a whelk, kind 2 a mussel or a clam, shut."""
     R = chance(("shell", seed))
     c = np.asarray(SHELLS[seed % len(SHELLS)] if col is None else col)
     at = V(*at)
@@ -443,6 +453,15 @@ def shell(m, at, r, yaw=0., tilt=.3, kind=0, col=None, seed=0):
         T = np.linspace(0, 1, 7)
         P = [at+x*r*(1.3*(t-.5))+Z*r*.42 for t in T]
         craft.turned(m, P[0], x, [(0, .002), (r*.35, r*.13), (r*.42, r*.10), (r*.70, r*.30), (r*.78, r*.25), (r*1.1, r*.46), (r*1.35, r*.30), (r*1.6, r*.10)], BEAST, "shell", 8, c)
+        return
+    if kind == 2:
+        n, w = 11, R.uniform(.34, .44)
+        A = np.linspace(0, math.tau, n)
+        up = unit(Z+x*tilt*.45+y*R.uniform(-.25, .25))
+        x = unit(x-up*(x @ up))
+        y = np.cross(up, x)
+        G = np.array([[at+x*r*(.62*q*math.cos(a)*(1+.16*math.cos(a))-.40*(1-q))+y*r*w*q*math.sin(a)*(1-.22*math.cos(a))+up*r*(.03+.30*math.sqrt(1-q*q)) for a in A] for q in (1., .84, .48, .04)])
+        beasts.skin(m, G, BEAST, "shell", out=up, tone=np.array([[c*k]*n for k in (1., .52, .70, .85)]))
         return
     n = 9
     A = np.linspace(-1.25, 1.25, n)
@@ -471,8 +490,8 @@ def catch(w=1.2, d=.46, h=.13, seed=0, n=50):
     G = np.array([[V(x, y, max(.002, g(x, y)-.020)) for x in X] for y in Y])
     m.grid(BEAST.mat, G, G[..., :2]/4+V(.2, .3), (.20, .18, .16), True)
     for k, (x, y) in enumerate(q):
-        shell(m, (x, y, max(.0, g(x, y)-.018)), R.uniform(.070, .102), R.uniform(0, 6.3), R.uniform(-.8, .8), int(k % 7 == 3), None, R.randrange(99))
-    f = lambda x, y: (g(x, y)+.046+.016*abs(math.sin(9*x+3*y))-.05*(abs(y) > d*.47), 0.)
+        shell(m, (x, y, max(.0, g(x, y)-.018)), R.uniform(.070, .102), R.uniform(0, 6.3), R.uniform(-.8, .8), 1 if k % 9 == 3 else 0 if k % 6 == 1 else 2, None if k % 9 == 3 or k % 6 == 1 else WET[k % len(WET)], R.randrange(99))
+    f = lambda x, y: (g(x, y)+.030+.014*abs(math.sin(9*x+3*y))-.05*(abs(y) > d*.47), 0.)
     netting(m, f, w*.98, d*1.02, .118, .0036, (.50, .56, .46), seed=seed)
     for s in (-1, 1):
         P = [V(x, s*d*.50, .012+.010*math.sin(8*x)) for x in np.linspace(-w*.5, w*.5, 9)]
