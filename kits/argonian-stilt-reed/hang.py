@@ -116,6 +116,9 @@ def cords(high, w=0., drop=.1):
 def glove(m, p, L, col, d=V(1, 0, 0)):
     """A glove of dipped rubber, hung by its cuff at p."""
     beasts.bone(m, [p, p-Z*L*.45, p-Z*L*.62], [L*.17, L*.15, L*.17], BEAST, "scraped", 9, flat=.42, col=col, up=d)
+    craft.bind(m, p-Z*L*.12, Z, L*.165, 2, REED, .006, sides=8, col=.5)
+    for k in (-1, 1):
+        craft.rope(m, [p-Z*L*.14+d*k*L*.10, p-Z*L*.36+d*k*L*.09, p-Z*L*.58+d*k*L*.12], .004, REED, sides=3, tail=False, col=.4)
     for k in (-1.2, -.4, .4, 1.2):
         beasts.bone(m, [p-Z*L*.58+d*k*L*.12, p-Z*L*(1.0-.05*abs(k))+d*k*L*.15], [L*.050, L*.036], BEAST, "scraped", 6, knob=(None, .9), col=col)
     beasts.bone(m, [p-Z*L*.40+d*L*.15, p-Z*L*.66+d*L*.32], [L*.056, L*.040], BEAST, "scraped", 6, knob=(None, .9), col=col)
@@ -490,7 +493,7 @@ def moulds(w=1.1, n=4, high=1.25, seed=0):
     for i in range(n):
         x = ((i+.5)/n-.5)*w*.9
         glove(m, V(x, -.12, high-.03), .30, AMBER*R.uniform(.7, 1.15), V(1, 0, 0))
-        beasts.bone(m, [V(x, -.12, high-.55), V(x, -.12, high-.82), V(x, -.24, high-.90)], [.045, .05, .035], BEAST, "horn", 6, col=AMBER*R.uniform(.5, .9))
+        glove(m, V(x+.05*(-1)**i, -.12, high-.55), .29, (AMBER if i % 2 else TAR*1.6)*R.uniform(.6, 1.), V(-1 if i % 2 else 1, 0, 0))
     m.solid((0, -.12, high/2), (w, .12, high))
     return m
 
@@ -712,12 +715,12 @@ def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick")
     craft.member(m, (-.22, -d/2-.02, .45), (.22, -d/2-.02, .45), .05, .04, IRON, "strap", arris=0)
     P = [V(w*.30, d*.10, h+.04), V(w*.30, d*.10, h+.9), V(w*.30+bend[0], d*.10+bend[1], pipe-.3), V(w*.30+bend[0], d*.10+bend[1], pipe)]
     for a, b in zip(P, P[1:]):
-        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], DARK, "beam0", sides=10, col=np.array([.62, .56, .54]), cap=False)
+        craft.turned(m, a, b-a, [(0, .085), (.02, .092), (.05, .085), (np.linalg.norm(b-a), .085)], DARK, "beam0", sides=10, col=np.array([.20, .18, .18]), cap=False)
         L_ = np.linalg.norm(b-a)
         for s in np.arange(.35, L_-.2, .42):          # riveted collars
             craft.turned(m, a+(b-a)/L_*s, b-a, [(0, .086), (.004, .095), (.045, .095), (.05, .086)], IRON, 'plate', sides=10, col=.30, cap=False)
     for q in P[1:-1]:          # an elbow at each bend
-        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], DARK, "beam0", sides=10, col=np.array([.62, .56, .54]))
+        craft.turned(m, q-Z*.09, Z, [(0, .03), (.03, .082), (.09, .10), (.15, .082), (.18, .03)], DARK, "beam0", sides=10, col=np.array([.18, .16, .16]))
     m.solid((0, 0, h/2), (w, d, h))
     m.fires = [dict(kind="coals", at=[0, -d/2-.03, .14], width=.20, light=True, fixture="the stove's fire door", light_at=[0, -d/2-.30, .45])]
     return m
@@ -775,6 +778,32 @@ def oars(n=2, l=2.4, seed=0):
     return m
 
 
+def bust():
+    """The head and shoulders of somebody of the drowned town, in white stone, z = 0 its foot."""
+    m = Mesh()
+    st = craft.Stock(WHITE, dict(all=(.02, .11)), 4., "stone")
+    c = np.array([.86, .88, .80])
+    craft.turned(m, (0, 0, 0), Z, [(0, .11), (.03, .115), (.05, .07), (.09, .06)], st, "all", sides=12, col=c)
+    beasts.bone(m, [V(-.15, 0, .13), V(-.07, -.01, .185), V(.07, -.01, .185), V(.15, 0, .13)], [.05, .085, .085, .05], st, "all", 10, col=c)
+    beasts.bone(m, [V(0, 0, .16), V(0, -.005, .30)], [.055, .046], st, "all", 10, col=c*.95)
+    X, Y = np.linspace(0, 2*math.pi, 29), np.linspace(0, 1, 19)
+    G = np.zeros((19, 29, 3))
+    for j, v in enumerate(Y):
+        r = .086*math.sin(math.pi*min(1, .10+.86*v))**.55*(1 if v > .35 else .80+.57*v)
+        for i, a in enumerate(X):
+            f = max(0., -math.sin(a))**6
+            u = math.cos(a)*1.2
+            nose = .030*math.exp(-(u/.16)**2-((v-.42)/.10)**2)*(math.sin(a) < 0)
+            eye = -.016*math.exp(-((abs(u)-.38)/.17)**2-((v-.55)/.05)**2)*(math.sin(a) < 0)
+            brow = .010*math.exp(-((v-.63)/.04)**2)*f
+            mouth = -.008*math.exp(-(u/.30)**2-((v-.25)/.025)**2)*(math.sin(a) < 0)
+            curl = .010*abs(math.sin(7*a)*math.sin(19*v))*(v > .70 or math.sin(a) > .1)
+            q = r+nose+eye+brow+mouth+curl
+            G[j, i] = V(q*math.cos(a)*.92, q*math.sin(a)*1.08, .30+.24*v)
+    beasts.skin(m, G, st, "all", out=lambda p: p-V(0, 0, .42), tone=c)
+    return m
+
+
 def netbag(r=.17, h=.5, full=.6, seed=0):
     """A bag of net on its cord, z = 0 the knot it hangs by, floats and a sounding stone in it."""
     m = Mesh()
@@ -799,16 +828,16 @@ def gaffs(n=3, w=.7, l=2.0, seed=0):
     for i in range(n):
         x, L = ((i+.5)/n-.5)*w, l*R.uniform(.84, 1.)
         a, b = V(x+.03, -.22, .10), V(x, -.13, L)
-        works.pole(m, a, b, .017, WOOD, sides=6, seed=i, taper=.9)
+        works.pole(m, a, b, .024, WOOD, sides=7, seed=i, taper=.9)
         d = unit(b-a)
         craft.bind(m, b-d*.05, d, .019, 5, REED, .008, sides=6)
         if i % 2 == 0:
-            craft.rope(m, [b-d*.08, b+d*.10, b+d*.17+V(.03, -.02, 0), b+d*.16+V(.09, -.03, 0), b+d*.08+V(.11, -.03, 0)], .010, IRON, "bar", sides=5, tail=False, col=.7)
+            craft.rope(m, [b-d*.08, b+d*.10, b+d*.20+V(.04, -.02, 0), b+d*.18+V(.12, -.03, 0), b+d*.06+V(.14, -.03, 0), b+d*.10+V(.10, -.03, 0)], .017, IRON, "bar", sides=5, tail=False, col=.7)
         else:
             craft.member(m, b+d*.02-V(.09, 0, 0), b+d*.02+V(.09, 0, 0), .03, .03, WOOD, "beam1", arris=0)
             for k in range(5):
                 q = b+d*.03+V(-.08+.04*k, 0, 0)
-                craft.rope(m, [q, q+d*.08, q+d*.14+V(0, -.03, 0)], .006, IRON, "bar", sides=4, tail=False, col=.8)
+                craft.rope(m, [q, q+d*.12, q+d*.21+V(0, -.04, 0)], .011, IRON, "bar", sides=4, tail=False, col=.8)
         craft.rope(m, [V(x-.03, -.02, L*.80), V(x, -.17, L*.80), V(x+.03, -.02, L*.80)], .007, REED, sides=3, tail=False)
     return m
 

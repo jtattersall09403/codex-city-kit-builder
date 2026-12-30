@@ -410,7 +410,7 @@ def RoseHouse():
     r.held("cloth", "small hanging", "dressing", H("n", .20, 1.75, "B"), "indigo, from the coast")
     r.goods("shown", dict(on="shelves"), "for sale", ["glazed bowl", "ewer", "old velothi scrap", "skull", "shell", "candle", "napkin"], "a glazed bowl, an ewer, a skull with a gold tooth", amount="full")
     r.goods("ledger", dict(on="case"), "papers", ["book", "chart", "ink", "pen"], "ledgers, a chart and ink")
-    r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "certificate"], "a sapphire, a coin, picks and a certificate that she wrote herself")
+    r.goods("counter-top", dict(on="counter"), "for sale", ["coin", "gem sapphire", "lockpick", "certificate", "book", "candle", "ewer"], "a sapphire, a coin, picks and a certificate that she wrote herself", amount="full")
     r.goods("find", dict(on="desk"), "tools", ["blade", "ingot silver", "soap", "old velothi ingot"], "a blade half cleaned, and soap")
     r.goods("book", dict(on="drawers"), "household", ["book", "candle"], "a book and a candle")
     r.free("stair-n", "zone:A", "the stair goes up along it", wall="e")

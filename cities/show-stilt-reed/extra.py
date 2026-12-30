@@ -97,7 +97,7 @@ def steps(s, g):
         R = chance("scars")
         for x, z, w, h in ((-2.4, .5, 1.1, .8), (-.9, 1.7, .9, .6), (.8, .3, 1.5, .7), (2.5, 1.5, 1.0, .9), (-3.0, 2.4, .8, .5), (1.6, 2.6, 1.1, .45)):
             n = 13
-            Q = [V(x+w/2*math.cos(a)*R.uniform(.72, 1.1), -.018, z+h/2*math.sin(a)*R.uniform(.72, 1.1)) for a in np.linspace(0, 2*math.pi, n+1)[:-1]]
+            Q = [V(x+w*.62*math.cos(a)*R.uniform(.66, 1.15), -.018, z+h*.70*math.sin(a)*R.uniform(.62, 1.15)) for a in np.linspace(0, 2*math.pi, n+1)[:-1]]
             m.poly("SrBrick", Q, None, (.80, .74, .70))
             for a, b in zip(Q, Q[1:]+Q[:1]):
                 craft.member(m, a-V(0, .012, 0), b-V(0, .012, 0), .05, .035, craft.Stock("SrRose", dict(all=(.01, .06)), 4., "stone"), "all", arris=0, col=(.86, .80, .74))
@@ -178,6 +178,19 @@ def harbour(s, g):
     for i in (2, 3, 4):
         s.plant("fern", (X0+BAYW*i+.55, -.18, RZ-.42), .7, "it has rooted in the brick", i*1.3)
         s.plant("leafy", (X0+BAYW*i-.5, -.15, .5), .6, "it grows where the tide leaves the pier", i*2.)
+    def lowarch():          # the mouth of a boat store under the quay, its crown out of the water
+        m = Mesh()
+        w, z0, rise = 2.7, -.55, 1.45
+        A = np.linspace(0, math.pi, 14)
+        P = [V(w/2*math.cos(t), -.03, z0+rise*math.sin(t)) for t in A]
+        m.poly("SrDark", [p+V(0, .01, 0) for p in P][::-1] if False else [p+V(0, .01, 0) for p in P[::-1]], None, .10)
+        for i, (p, q) in enumerate(zip(P, P[1:])):
+            o = V(0, 0, z0)
+            e = lambda x: x+unit(V((x-o)[0]/(w/2), 0, (x-o)[2]/rise))*.13
+            craft.member(m, e(p+(q-p)*.04), e(q-(q-p)*.04), .30, .24, hang.STONE, "all", up=unit((p+q)/2-o), arris=.012, col=np.array([.86, .88, .78])*(.86+.14*(i % 2)))
+        return m
+    for i, x in enumerate((X0+BAYW*2.5, X0+BAYW*3.5, X0+BAYW*4.5)):
+        s.put("Y_LowArch", lowarch, (x, -.02, 0), 0, f"a boat store's mouth under the quay {i}")
     s.put("Y_RigA", lambda: rig(12., .10, .5), (12.4, 1.6, g(12.4, 1.6)), 0, "the stays of the first mast")
     s.put("Y_RigB", lambda: rig(9.5, -.12, .2), (20.4, .6, g(20, .6)), 0, "the stays of the leaning mast")
     for i in range(5):

@@ -3099,12 +3099,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdY_Scars.nif",
   "sig": "STAT",
   "obnd": [
-   -241,
+   -250,
    -4,
-   -3,
-   207,
+   -12,
+   215,
    0,
-   197
+   202
   ]
  },
  "ARGSrdY_StepsW": {
@@ -4293,6 +4293,18 @@
    94,
    22,
    65
+  ]
+ },
+ "ARGSrdY_LowArch": {
+  "model": "Argonia\\StiltReed\\ARGSrdY_LowArch.nif",
+  "sig": "STAT",
+  "obnd": [
+   -113,
+   -13,
+   -39,
+   113,
+   9,
+   80
   ]
  },
  "ARGSrdY_RigA": {
@@ -5526,9 +5538,9 @@
    -15,
    -17,
    6,
-   20,
+   22,
    -1,
-   143
+   148
   ]
  },
  "ARGSrdDPostHouseBag": {
@@ -6006,8 +6018,8 @@
    -37,
    -7,
    -30,
-   37,
-   4,
+   38,
+   5,
    2
   ]
  },
@@ -6251,6 +6263,30 @@
    67
   ]
  },
+ "ARGSrdDHutHighBags3": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHutHighBags3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -2,
+   -28,
+   35,
+   2,
+   2
+  ]
+ },
+ "ARGSrdDHutHighBags4": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHutHighBags4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -4,
+   -14,
+   28,
+   4,
+   2
+  ]
+ },
  "ARGSrdDHutHighGaffs": {
   "model": "Argonia\\StiltReed\\ARGSrdDHutHighGaffs.nif",
   "sig": "STAT",
@@ -6258,9 +6294,9 @@
    -35,
    -17,
    6,
-   41,
+   43,
    -1,
-   137
+   142
   ]
  },
  "ARGSrdDHutHighShield0": {
@@ -6483,11 +6519,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdDClayCellarRootsA.nif",
   "sig": "STAT",
   "obnd": [
-   -21,
-   -15,
-   -37,
-   40,
-   29,
+   -31,
+   -35,
+   -41,
+   44,
+   35,
    5
   ]
  },
@@ -6495,12 +6531,12 @@
   "model": "Argonia\\StiltReed\\ARGSrdDClayCellarRootsB.nif",
   "sig": "STAT",
   "obnd": [
-   -34,
-   -21,
-   -28,
-   31,
-   8,
-   4
+   -37,
+   -27,
+   -31,
+   39,
+   26,
+   5
   ]
  },
  "ARGSrdDClayCellarMoulds": {
@@ -6777,6 +6813,42 @@
    61,
    25,
    60
+  ]
+ },
+ "ARGSrdDStiltHallRopeRail": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallRopeRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -81,
+   -4,
+   0,
+   81,
+   4,
+   69
+  ]
+ },
+ "ARGSrdDStiltHallHerb3": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallHerb3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -2,
+   -2,
+   56,
+   2,
+   2
+  ]
+ },
+ "ARGSrdDStiltHallHerb3Cords": {
+  "model": "Argonia\\StiltReed\\ARGSrdDStiltHallHerb3Cords.nif",
+  "sig": "STAT",
+  "obnd": [
+   -50,
+   -1,
+   0,
+   50,
+   1,
+   204
   ]
  },
  "ARGSrdDStiltHallBagA": {
@@ -7203,11 +7275,11 @@
   "model": "Argonia\\StiltReed\\ARGSrdDRoseHouseBust.nif",
   "sig": "STAT",
   "obnd": [
-   -8,
-   -8,
+   -12,
+   -9,
    0,
-   8,
-   7,
+   12,
+   9,
    38
   ]
  },
@@ -7427,6 +7499,18 @@
    51
   ]
  },
+ "ARGSrdDVaultHoistB": {
+  "model": "Argonia\\StiltReed\\ARGSrdDVaultHoistB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -8,
+   -83,
+   119,
+   8,
+   9
+  ]
+ },
  "ARGSrdDVaultHoist": {
   "model": "Argonia\\StiltReed\\ARGSrdDVaultHoist.nif",
   "sig": "STAT",
@@ -7557,6 +7641,42 @@
    66,
    24,
    217
+  ]
+ },
+ "ARGSrdDRoofHouseMatD": {
+  "model": "Argonia\\StiltReed\\ARGSrdDRoofHouseMatD.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -41,
+   -1,
+   62,
+   48,
+   4
+  ]
+ },
+ "ARGSrdDRoofHouseBagR": {
+  "model": "Argonia\\StiltReed\\ARGSrdDRoofHouseBagR.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -12,
+   -43,
+   12,
+   12,
+   0
+  ]
+ },
+ "ARGSrdDRoofHouseLineR": {
+  "model": "Argonia\\StiltReed\\ARGSrdDRoofHouseLineR.nif",
+  "sig": "STAT",
+  "obnd": [
+   -42,
+   -2,
+   -2,
+   42,
+   2,
+   2
   ]
  },
  "ARGSrdDRoofHouseChart": {
@@ -7701,6 +7821,42 @@
    94,
    32,
    123
+  ]
+ },
+ "ARGSrdDHullHouseLineC": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHullHouseLineC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -2,
+   -2,
+   53,
+   2,
+   2
+  ]
+ },
+ "ARGSrdDHullHouseCoilH": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHullHouseCoilH.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -10,
+   -31,
+   53,
+   1,
+   6
+  ]
+ },
+ "ARGSrdDHullHouseCoilK": {
+  "model": "Argonia\\StiltReed\\ARGSrdDHullHouseCoilK.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -20,
+   0,
+   20,
+   20,
+   15
   ]
  },
  "ARGSrdDHullHouseBagA": {

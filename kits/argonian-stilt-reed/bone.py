@@ -326,10 +326,11 @@ def skull(l=8.4, w=5.2, h=3.5, inside=False, seed=0, teeth=True, door=True):
                 lift = .03 if not inside else -.05
                 f3 = (lambda p: p) if not inside else (lambda p: p*(1, .94, .955))
                 craft.rope(m, [f3(at(o[0]+(1.02 if q % 2 else .80)*o[2]*math.cos(t), s*(o[1]+(1.02 if q % 2 else .80)*o[3]*math.sin(t)), (lift if q % 2 else k+(.05 if not inside else -.05)), False)) for q, t in enumerate(A3)], .013, REED, sides=4, tail=False, col=.62)
-                for q in range(2):
-                    c0, c1, w0, w1 = o[0]+o[2]*(-.35+.6*q), o[1]+o[3]*(.25-.5*q), o[2]*.34, o[3]*.30
-                    S5 = lambda u, t, c0=c0, c1=c1, w0=w0, w1=w1: f3(at(c0+w0*(2*u-1), s*(c1+w1*(2*t-1)), k+(.035 if not inside else -.035), False))
-                    beasts.hide(m, S5, BEAST, "scraped", out=lambda u, t, s=s: V(0, s*(1 if not inside else -1), .3), wide=.2, bands=1, seed=s+q+n*3, back=None, col=lit*(.62, .66, .74) if q else lit*(1.12, 1.2, 1.3))
+                for q in range(1):          # one piece let in askew, its seam stitched round
+                    c0, c1, w0, w1 = o[0]+o[2]*(-.25+.2*n), o[1]+o[3]*(.25-.3*n), o[2]*.42, o[3]*.36
+                    S5 = lambda u, t, c0=c0, c1=c1, w0=w0, w1=w1: f3(at(c0+w0*(2*u-1)*(1-.35*t)+w0*.35*(t-.5), s*(c1+w1*(2*t-1)*(.8+.3*u)), k+(.035 if not inside else -.035), False))
+                    beasts.hide(m, S5, BEAST, "scraped", out=lambda u, t, s=s: V(0, s*(1 if not inside else -1), .3), wide=.2, bands=1, seed=s+q+n*3, back=None, col=lit*(.60, .58, .60))
+                    craft.rope(m, [S5(u, t)+V(0, s*(.012 if not inside else -.012), 0) for u, t in [(k2/5, 0) for k2 in range(5)]+[(1, k2/5) for k2 in range(5)]+[(1-k2/5, 1) for k2 in range(5)]+[(0, 1-k2/5) for k2 in range(6)]], .009, REED, sides=3, tail=False, col=.45)
     if inside:          # a curtain of hide where the snout narrows
         w6, h6 = _skull(.60, l, w, h)
         beasts.hide(m, lambda u, t: V(l*(.60-.42), (2*u-1)*w6*.92*math.cos(max(0, t-.35)*1.9), h6*.93*t), BEAST, "croc", out=(-1, 0, 0), wide=.3, seed=6)

@@ -152,10 +152,15 @@ def facing(m, a, b, z0, high, wall, who, wash=(1, 1, 1), inside=False, seed=0, r
                         works.pole(m, V(*(a), hi)+d, V(*(b), hi)+d, .013, who.wood, sides=4, col=.8, caps=(False, False), taper=1.)
     elif wall == "charred":          # burnt props side by side, and reed between them where there were not enough
         n = max(1, round(L/.52))
+        R_ = chance(("char", seed, round(L, 2)))
         for k in range(n):
             p, q = a+u*L*k/n, a+u*L*(k+1)/n
             if (k+seed) % 2 or n == 1:
-                planks(m, p, q, z0, high, who.wood, seed+k, col=wash*np.array([.20, .19, .20]), ragged=.02, wide=.26)
+                nb = max(1, round(np.hypot(*(q-p))/.24))
+                for b_ in range(nb):          # props split and set side by side: charcoal, cracked in squares, ash on the ridges
+                    c_ = p+(q-p)*(b_+.5)/nb
+                    top_ = high-R_.uniform(0, .10)
+                    craft.member(m, V(*c_, z0), V(*(c_+(q-p)/nb*R_.uniform(-.06, .06)), z0+top_), .225, .10, BEAST, "scale" if b_ % 2 else "croc", up=(*o[:2], 0), arris=.02, col=(np.array([.62, .60, .62]) if b_ % 2 else np.array([.26, .24, .30]))*R_.uniform(.6, 1.05), seed=seed+k+b_)
             else:
                 cover.reed_wall(m, p, q, z0, high, REED, col=np.asarray(who.tint)*wash*(.80, .72, .62), seed=seed+k, ragged=0., ties=(.12, .5, .88))
     elif wall == "plank":

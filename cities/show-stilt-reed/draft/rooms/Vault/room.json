@@ -430,7 +430,22 @@
    "what": "Vault: rack-u"
   },
   {
-   "id": "stilt-reed/f1c8d3c52eb17e19",
+   "id": "stilt-reed/9983b3d421dfd850",
+   "mesh": "ARGSrdDVaultHoistB",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -1.05,
+    2.42
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/Vault",
+   "what": "Vault: the beam and hook that lift from the quay door 1"
+  },
+  {
+   "id": "stilt-reed/c0afa6eccb3cf0b2",
    "mesh": "ARGSrdDVaultHoist",
    "type": "STAT",
    "slot": null,
@@ -442,10 +457,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: the hoist over the hatch 1"
+   "what": "Vault: the hoist over the hatch 2"
   },
   {
-   "id": "stilt-reed/28e3c68d87c84687",
+   "id": "stilt-reed/2c01543ecf908e12",
    "mesh": "ARGSrdDVaultChain",
    "type": "STAT",
    "slot": null,
@@ -457,10 +472,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a sling for the hoist 2"
+   "what": "Vault: a sling for the hoist 3"
   },
   {
-   "id": "stilt-reed/16d23f1a14db9d96",
+   "id": "stilt-reed/73bbbf7b51a1d03f",
    "mesh": "ARGSrdDVaultCoils",
    "type": "STAT",
    "slot": null,
@@ -472,10 +487,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a line 3"
+   "what": "Vault: a line 4"
   },
   {
-   "id": "stilt-reed/f3e42caa42feb732",
+   "id": "stilt-reed/c6af9ec4676ab68a",
    "mesh": "ARGSrdDVaultTally",
    "type": "STAT",
    "slot": null,
@@ -487,10 +502,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: what has come up, in fives 4"
+   "what": "Vault: what has come up, in fives 5"
   },
   {
-   "id": "stilt-reed/b6064c1c4c91e348",
+   "id": "stilt-reed/d8c063c7cd9a9663",
    "mesh": "ARGSrdDVaultBaleA",
    "type": "STAT",
    "slot": null,
@@ -502,10 +517,10 @@
    "yaw": 0.08,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: raw cloth 5"
+   "what": "Vault: raw cloth 6"
   },
   {
-   "id": "stilt-reed/d8c063c7cd9a9663",
+   "id": "stilt-reed/f5bcc8062520f345",
    "mesh": "ARGSrdDVaultBaleB",
    "type": "STAT",
    "slot": null,
@@ -517,10 +532,10 @@
    "yaw": -0.1,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: raw cloth 6"
+   "what": "Vault: raw cloth 7"
   },
   {
-   "id": "stilt-reed/0c288aaa89c72935",
+   "id": "stilt-reed/d578d5bb699c418c",
    "mesh": "ARGSrdDVaultCatch",
    "type": "STAT",
    "slot": null,
@@ -532,10 +547,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a wet net on a table 7"
+   "what": "Vault: a wet net on a table 8"
   },
   {
-   "id": "stilt-reed/9f5de80ac4e94ed3",
+   "id": "stilt-reed/5af2faa8f3980ea5",
    "mesh": "ARGSrdDVaultCoilF",
    "type": "STAT",
    "slot": null,
@@ -547,10 +562,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: a cable 8"
+   "what": "Vault: a cable 9"
   },
   {
-   "id": "stilt-reed/5b21be315c07461f",
+   "id": "stilt-reed/e858c1518ec6cba3",
    "mesh": "ARGSrdDVaultMossA",
    "type": "STAT",
    "slot": null,
@@ -562,7 +577,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/Vault",
-   "what": "Vault: weed under the floor 9"
+   "what": "Vault: weed under the floor 10"
   }
  ]
 }

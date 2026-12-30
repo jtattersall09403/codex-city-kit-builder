@@ -434,7 +434,187 @@
    "what": "RoofHouse: burner"
   },
   {
-   "id": "stilt-reed/dc77b423cc338083",
+   "id": "stilt-reed/b87261549e043660",
+   "mesh": "ARGSrdDRoofHouseMatD",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.75,
+    -0.95,
+    0.0
+   ],
+   "yaw": 0.1,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: a mat to mend on 1"
+  },
+  {
+   "id": "stilt-reed/0bcedabd329cbcb9",
+   "mesh": "ARGSrdDRoofHouseBagR",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.45,
+    -0.75,
+    2.35
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: a bag of floats 2"
+  },
+  {
+   "id": "stilt-reed/f66ac257bb107606",
+   "mesh": "ARGSrdDRoofHouseLineR",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.5,
+    -1.1,
+    2.45
+   ],
+   "yaw": 0.3,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3"
+  },
+  {
+   "id": "stilt-reed/32aff85f4b5aa1fa",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.0235,
+    -1.2619,
+    2.44
+   ],
+   "yaw": 2.292242,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: herb 0"
+  },
+  {
+   "id": "stilt-reed/e614cb66abd0d06f",
+   "mesh": "ARGSrdHungFish1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.1045,
+    -1.2223,
+    2.44
+   ],
+   "yaw": 0.344646,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: fish 1"
+  },
+  {
+   "id": "stilt-reed/5a813d1d756ac794",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.2543,
+    -1.176,
+    2.44
+   ],
+   "yaw": 1.172023,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: onion 2"
+  },
+  {
+   "id": "stilt-reed/67cf5dccfda00cdd",
+   "mesh": "ARGSrdHungHerb0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.3764,
+    -1.1382,
+    2.44
+   ],
+   "yaw": 5.314429,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: herb 3"
+  },
+  {
+   "id": "stilt-reed/8ac86f2fbecb8f90",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.5024,
+    -1.0993,
+    2.44
+   ],
+   "yaw": 1.128141,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: herb 4"
+  },
+  {
+   "id": "stilt-reed/9240a266ed6aebda",
+   "mesh": "ARGSrdHungFish2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.6333,
+    -1.0588,
+    2.44
+   ],
+   "yaw": 1.529222,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: fish 5"
+  },
+  {
+   "id": "stilt-reed/8a7a6d0cd0f4ab99",
+   "mesh": "ARGSrdHungOnion0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.7623,
+    -1.0189,
+    2.44
+   ],
+   "yaw": 5.387012,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: onion 6"
+  },
+  {
+   "id": "stilt-reed/6175e446b4468146",
+   "mesh": "ARGSrdHungHerb1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.8585,
+    -0.9891,
+    2.44
+   ],
+   "yaw": 4.190462,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: herb 7"
+  },
+  {
+   "id": "stilt-reed/82b891d6d80e38da",
+   "mesh": "ARGSrdHungHerb2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.0013,
+    -0.9449,
+    2.44
+   ],
+   "yaw": 1.192624,
+   "scale": 1.0,
+   "section": "show-stilt-reed/RoofHouse",
+   "what": "RoofHouse: fish and herbs from the harbour 3: herb 8"
+  },
+  {
+   "id": "stilt-reed/9a7132858469de96",
    "mesh": "ARGSrdDRoofHouseChart",
    "type": "STAT",
    "slot": null,
@@ -446,10 +626,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: soundings of the harbour, corrected every year 1"
+   "what": "RoofHouse: soundings of the harbour, corrected every year 4"
   },
   {
-   "id": "stilt-reed/b147a54d3bd50d8d",
+   "id": "stilt-reed/2b38b7f1d5dbb633",
    "mesh": "ARGSrdDRoofHouseCoilA",
    "type": "STAT",
    "slot": null,
@@ -461,10 +641,10 @@
    "yaw": -1.570796,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a sounding line, knotted 2"
+   "what": "RoofHouse: a sounding line, knotted 5"
   },
   {
-   "id": "stilt-reed/dc5df4296ce412f8",
+   "id": "stilt-reed/893d0b02f8618227",
    "mesh": "ARGSrdDRoofHouseShelfN",
    "type": "STAT",
    "slot": null,
@@ -476,10 +656,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a shelf: her jars 3"
+   "what": "RoofHouse: a shelf: her jars 6"
   },
   {
-   "id": "stilt-reed/d5a56ec851cc25a8",
+   "id": "stilt-reed/f145e5710e56b419",
    "mesh": "ARGSrdDRoofHousePot",
    "type": "STAT",
    "slot": null,
@@ -491,10 +671,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a pot of earth set into the sill, planted 4"
+   "what": "RoofHouse: a pot of earth set into the sill, planted 7"
   },
   {
-   "id": "stilt-reed/5c1361dce8b242bd",
+   "id": "stilt-reed/6559114157221e23",
    "mesh": "ARGSrdDRoofHousePot",
    "type": "STAT",
    "slot": null,
@@ -506,10 +686,10 @@
    "yaw": 1.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a pot of earth set into the sill, planted 5"
+   "what": "RoofHouse: a pot of earth set into the sill, planted 8"
   },
   {
-   "id": "stilt-reed/e9c4624fff2a5a0d",
+   "id": "stilt-reed/af786920f69d8802",
    "mesh": "ARGSrdDRoofHousePot",
    "type": "STAT",
    "slot": null,
@@ -521,10 +701,10 @@
    "yaw": 2.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a pot of earth set into the sill, planted 6"
+   "what": "RoofHouse: a pot of earth set into the sill, planted 9"
   },
   {
-   "id": "stilt-reed/efc9f533d9ef3366",
+   "id": "stilt-reed/963f546054a3c840",
    "mesh": "ARGSrdDRoofHouseNest",
    "type": "STAT",
    "slot": null,
@@ -536,10 +716,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: the hatchling's nest, with half of the egg in it 7"
+   "what": "RoofHouse: the hatchling's nest, with half of the egg in it 10"
   },
   {
-   "id": "stilt-reed/17c5bc2c4dbec490",
+   "id": "stilt-reed/78eb25ab1afe8c5e",
    "mesh": "ARGSrdDRoofHouseShells",
    "type": "STAT",
    "slot": null,
@@ -551,10 +731,10 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: shells for the hatchling to look at 8"
+   "what": "RoofHouse: shells for the hatchling to look at 11"
   },
   {
-   "id": "stilt-reed/edb19f194ec81ad5",
+   "id": "stilt-reed/197d3509165b578a",
    "mesh": "ARGSrdDRoofHouseDado",
    "type": "STAT",
    "slot": null,
@@ -566,7 +746,7 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-stilt-reed/RoofHouse",
-   "what": "RoofHouse: a skirting board 9"
+   "what": "RoofHouse: a skirting board 12"
   }
  ]
 }
