@@ -36,7 +36,7 @@ All three scenes are built, exported (253 models, 223,931 triangles) and packed,
 
 `SunkenStable` has 20 things where the check wants 21; every other space passes the furnishing check.
 
-**A mistake of mine in this branch's history.** The built models and sheets (`cities/show-imperial-workings/draft/Data`, our own work and no game file) went into three of its commits. They are out of the tree now and ignored, but the history still carries them. Bring the branch into main as one squashed commit, or that weight goes into main for good.
+**A mistake of mine in this branch's history.** The built models and sheets (`cities/show-imperial-workings/draft/Data`, our own work and no game file) went into two of its commits (d0607f80 and d29971a0). They are out of the tree now and ignored, but the history still carries them. Bring the branch into main as one squashed commit, or that weight goes into main for good.
 
 ## Not begun, in the order I would do it
 
