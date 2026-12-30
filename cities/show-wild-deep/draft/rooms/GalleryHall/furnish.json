@@ -195,7 +195,7 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.13
+    "along": 0.11
    },
    "goods": "stores",
    "owner": "the yard",
@@ -206,11 +206,11 @@
     "Skyrim.esm:10D666",
     "Skyrim.esm:033760"
    ],
-   "wide": 1.2,
+   "wide": 1.0,
    "why": "sacks of rice and of coal",
    "pose": [
-    10.269,
-    -2.473,
+    10.566,
+    -2.402,
     0.0,
     3.1416
    ]

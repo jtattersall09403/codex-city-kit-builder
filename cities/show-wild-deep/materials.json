@@ -1,0 +1,122 @@
+{
+ "WilJungle": {
+  "by": "cliff.face"
+ },
+ "WilLime": {
+  "by": "cliff.face"
+ },
+ "WilSea": {
+  "by": "cliff.face"
+ },
+ "WilBurn": {
+  "by": "cliff.face"
+ },
+ "WilSilt": {
+  "by": "cliff.face"
+ },
+ "WilShingle": {
+  "by": "cliff.face"
+ },
+ "WilLoam": {
+  "by": "cliff.face"
+ },
+ "WilChar": {
+  "by": "wood.timber"
+ },
+ "WilDrift": {
+  "by": "wood.timber"
+ },
+ "WilFibre": {
+  "by": "fibre.sheet"
+ },
+ "WilIron": {
+  "by": "metal.pair"
+ },
+ "WilCover": {
+  "by": "cliff.cover"
+ },
+ "WilLeaf": {
+  "by": "leaf.leaf"
+ },
+ "WilMoss": {
+  "by": "moss.moss"
+ },
+ "WilFlow": {
+  "new": "stone laid down by drops",
+  "tried": "cliff.face: it breaks in blocks, and this runs in folds",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilAsh": {
+  "new": "ground baked by fire, in plates",
+  "tried": "masonry slabs: they are cut, and these have shrunk apart",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilVein": {
+  "new": "crust with fire in its cracks",
+  "tried": "cliff.face with a glow: its cracks follow beds and do not branch",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilGlass": {
+  "new": "black glass cast in bark",
+  "tried": "glass.window: flat panes behind bars",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilGrow": {
+  "new": "glowing caps, gills and shells of eggs",
+  "tried": "leaf.leaf: flat green cards, with no gills and no light",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilCrystal": {
+  "new": "crystal, coloured at its corners",
+  "tried": "glass.window: flat panes, no growth lines along a blade",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilShell": {
+  "new": "giant shell, both sides",
+  "tried": "plaster.plaster: a flat skin with no ribs and no pearl inside",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilPane": {
+  "new": "a pane with a lamp behind it, and the sky in a hole",
+  "tried": "glass.window: its bars are part of the picture, and these panes are set in real frames",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilFall": {
+  "new": "falling water, still, behind the game's own",
+  "tried": "moss.moss drawn long: it reads as threads and not as water",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilHide": {
+  "new": "scraped hide sewn in panels",
+  "tried": "cloth.cloth: its weave shows at a step, and scraped hide has none",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilFeather": {
+  "new": "feathers, cut out",
+  "tried": "leaf.leaf: leaves with a stalk and veins, no quill",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilBark": {
+  "new": "bark of roots",
+  "tried": "fibre's bark row: a hand wide, for poles",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilMould": {
+  "new": "rock furred with light",
+  "tried": "moss.moss: it hangs in locks and gives no light, and mould lies close on rock",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ }
+}

@@ -1,0 +1,251 @@
+[
+ {
+  "id": "FallStacks/lamp-1",
+  "kind": "lantern",
+  "at": [
+   21756.0,
+   -274.3,
+   329.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern hung from the rail or a peg",
+  "shadow": false
+ },
+ {
+  "id": "FallStacks/lamp-2",
+  "kind": "lantern",
+  "at": [
+   23744.0,
+   -291.4,
+   672.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern hung from the rail or a peg",
+  "shadow": false
+ },
+ {
+  "id": "FallStacks/lamp-3",
+  "kind": "lantern",
+  "at": [
+   23226.0,
+   -1120.0,
+   161.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern hung from the rail or a peg",
+  "shadow": false
+ },
+ {
+  "id": "FallStacks/lamp-4",
+  "kind": "lantern",
+  "at": [
+   22057.0,
+   -109.1,
+   651.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern hung from the rail or a peg",
+  "shadow": false
+ },
+ {
+  "id": "FallStacks/lamp-5",
+  "kind": "lantern",
+  "at": [
+   22057.0,
+   -182.0,
+   189.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern hung from the rail or a peg",
+  "shadow": false
+ },
+ {
+  "id": "FallStacks/shore-fire",
+  "kind": "hearth",
+  "at": [
+   21378.0,
+   -448.0,
+   109.2
+  ],
+  "width": 1.1,
+  "light": true,
+  "shadow": false,
+  "fixture": "held: a ring of stones"
+ },
+ {
+  "id": "FeatherRock/head-fire",
+  "kind": "hearth",
+  "at": [
+   -238.0,
+   23436.0,
+   1154.6
+  ],
+  "width": 1.2,
+  "light": true,
+  "fixture": "held: a ring of stones",
+  "shadow": false
+ },
+ {
+  "id": "FeatherRock/rock-fire",
+  "kind": "brazier",
+  "at": [
+   -553.0,
+   21770.0,
+   1025.5
+  ],
+  "width": 0.6,
+  "light": true,
+  "fixture": "held: a fire bowl",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/ever-fire",
+  "kind": "forge",
+  "at": [
+   171.1,
+   -768.7,
+   -4.3
+  ],
+  "width": 0.8,
+  "light": true,
+  "light_at": [
+   161.0,
+   -854.0,
+   98.0
+  ],
+  "shadow": false,
+  "fixture": "built in"
+ },
+ {
+  "id": "BurnerYard/ever-smoke",
+  "kind": "smoke",
+  "at": [
+   224.0,
+   -672.0,
+   205.7
+  ],
+  "light": false,
+  "why": "the head of the kiln"
+ },
+ {
+  "id": "BurnerYard/pit-1",
+  "kind": "hearth",
+  "at": [
+   -1190.0,
+   1092.0,
+   177.7
+  ],
+  "width": 1.7,
+  "light": true,
+  "own_logs": true,
+  "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/pit-2",
+  "kind": "hearth",
+  "at": [
+   -1428.0,
+   1106.0,
+   193.4
+  ],
+  "width": 1.4,
+  "light": true,
+  "own_logs": true,
+  "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/pit-3",
+  "kind": "hearth",
+  "at": [
+   -952.0,
+   1113.0,
+   198.0
+  ],
+  "width": 1.5,
+  "light": true,
+  "own_logs": true,
+  "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/pit-4",
+  "kind": "hearth",
+  "at": [
+   -1120.0,
+   882.0,
+   0.6
+  ],
+  "width": 1.0,
+  "light": false,
+  "why": "three beside it light the pit",
+  "own_logs": true,
+  "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/ledge-1",
+  "kind": "brazier",
+  "at": [
+   -1358.0,
+   1230.6,
+   343.0
+  ],
+  "width": 0.7,
+  "light": false,
+  "why": "the pit's fires light it",
+  "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/ledge-2",
+  "kind": "brazier",
+  "at": [
+   -952.0,
+   1111.2,
+   196.0
+  ],
+  "width": 0.7,
+  "light": false,
+  "why": "the pit's fires light it",
+  "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/lamp-1",
+  "kind": "lantern",
+  "at": [
+   -483.0,
+   -70.0,
+   371.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern on its hook",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/lamp-2",
+  "kind": "lantern",
+  "at": [
+   623.0,
+   56.0,
+   371.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern on its hook",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/lamp-3",
+  "kind": "lantern",
+  "at": [
+   -1050.0,
+   -385.0,
+   161.0
+  ],
+  "light": true,
+  "fixture": "held: a lantern on its hook",
+  "shadow": false
+ }
+]

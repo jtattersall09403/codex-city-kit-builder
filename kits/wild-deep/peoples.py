@@ -9,7 +9,7 @@ import numpy as np
 
 import growth as g
 from growth import card, feather, plumes, smooth, tube
-from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, DRIFT, FEATHER, GLASS, HIDE, REED, RUST, SHELL, VEIN, cells, ease, mesh, rand, spin, unit
+from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, DRIFT, FEATHER, GLASS, HIDE, REED, RUST, SHELL, VEIN, cells, ease, mesh, rand, shine, spin, unit
 from lite import cover, craft, hoist, ironwork, works
 
 Z = np.array([0., 0., 1.])
@@ -178,12 +178,11 @@ def hidedrop(M, a, b, drop, k, R, col=1., folds=4):
         craft.turns(M, a+(b-a)*t[i], b-a, .09, .09, 1, .012, REED)
 
 
-def day(M, a, b, h, way, col=(.85, .44, .25)):
+def day(M, a, b, h, way, kind="lamp"):
     """The light outside, as a room sees it through an opening: a plane a little way out. way: +1 when it looks to +y, seen from a to b along x."""
-    from stock import CRYSTAL
     a, b = np.asarray(a, float), np.asarray(b, float)
     q = [a, b, b+Z*h, a+Z*h]
-    M.quad(CRYSTAL, *(q[::-1] if way > 0 else q), [(0, 0), (.4, 0), (.4, .4), (0, .4)], np.asarray(col))
+    shine(M, q[::-1] if way > 0 else q, kind)
 
 
 def headframe(H=13., foot=5.6, seed="headframe", wheel=1.7):
@@ -422,7 +421,7 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
             f = np.cross(q[1]-q[0], q[3]-q[0])@(a[-1, j]-a[-3, j]) < 0
             M.quad(SHELL, *(q[::-1] if f else q), [(j*.1, .46), (j*.1+.1, .46), (j*.1+.1, .42), (j*.1, .42)], 1.1)
         return G2
-    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True))
+    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else lay(P*(1.46, 1.46, 1.12), 1, -gape*.7, (0, 3.1, head-.15), .15, (False, True))          # from inside it runs back over the rock
     if not inside:
         lay(P*(1.02, 1.02, .55), -1, .0, (0, 0, -.12), .10*w/6, (True, True))
     roof_ = LinearNDInterpolator(top[1].reshape(-1, 3)[:, :2], top[1].reshape(-1, 3)[:, 2])
@@ -467,6 +466,16 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
                 q = (a, b) if np.cross(b-a, Z)@(c+np.array([0, L*.42, 0])) > 0 else (b, a)
                 pane(M, q[0]+Z*.93, q[1]+Z*.93, .84, R, 1 if not inside else -1)
         M.hull([p+o*e+Z*z for p in (a, b) for e in (-.1, .1) for z in (0, h)])
+    if inside:                                                        # nothing shows between the boards but dark, and the gable over the rock is boarded up
+        for i in range(N):
+            if abs((i+.5)*st-mid) >= .72:
+                a, b = at(i*st)*1.02, at((i+1)*st)*1.02
+                q = [a, b, b+Z*(under(*at((i+1)*st)[:2])+.1), a+Z*(under(*at(i*st)[:2])+.1)]
+                M.quad(DRIFT, *(q if np.cross(b-a, Z)@(a+np.array([0, L*.42, 0])) < 0 else q[::-1]), [(0, .6)]*4, .16)
+        for x in np.arange(-w*.46, w*.46, .25):
+            h = under(x, .12)
+            if h > 2.3:
+                bar(M, (x, .12, 2.2), (x, .12, h+.05), .245, .05, R, BLEACHED, up=(0, 1, 0))
     if front:
         f = at(mid)
         t = unit(at(mid+.3)-at(mid-.3))
@@ -568,6 +577,10 @@ def hull(L=6.4, b=4.2, d=3.0, kind="stern", seed="hull", inside=False, windows=3
         bar(M, (s*.68, 0, -.05), (s*.68, 0, 2.2), .13, .15, R, BLEACHED, up=(0, 1, 0))
         M.solid((s*(b/4+.3), 0, d/2), (b/2-.7, .12, d))
     bar(M, (-.8, 0, 2.2), (.8, 0, 2.2), .16, .17, R, BLEACHED)
+    if inside:
+        for y_, k_ in ((.07, 1), (-L-.07, -1)):
+            q = [(-b/2-.3, y_, -.4), (b/2+.3, y_, -.4), (b/2+.3, y_, d+.4), (-b/2-.3, y_, d+.4)]
+            M.quad(DRIFT, *(q if k_ > 0 else q[::-1]), [(0, .6)]*4, .12)
     if kind == "stern":                                               # the transom with its windows, a carved rail, a rudder post
         f = S[-1]
         W = lambda z: np.interp(z, f[:, 1], f[:, 0])
@@ -614,10 +627,9 @@ def hull(L=6.4, b=4.2, d=3.0, kind="stern", seed="hull", inside=False, windows=3
 
 def pane(M, a, b, h, R, out=1):
     """A window's light: old ship's glass and shell, lit from within."""
-    from stock import CRYSTAL
     a, b = np.asarray(a, float), np.asarray(b, float)
     q = [a, b, b+Z*h, a+Z*h]
-    M.quad(CRYSTAL, *(q if out > 0 else q[::-1]), [(0, 0), (.6, 0), (.6, .7), (0, .7)], np.array([1.5, .92, .42])*1.1)
+    shine(M, q if out > 0 else q[::-1])
 
 
 def prop(M, foot, head, R, r=.13):
@@ -708,7 +720,7 @@ def chartshell(M, at, yaw, R, w=1.7):
             q = np.array([np.clip(x, -.36*w, .36*w), np.clip(z, .22*w, .84*w)])
             k = np.argmin((G[..., 0]-q[0])**2+(G[..., 2]-q[1])**2)
             L.append((q[0], G.reshape(-1, 3)[k, 1]-.062, q[1]))
-        tube(N, ASH, smooth(L, 9), .009, 3, tile=1., col=np.array([1.5, .42, .26]))
+        tube(N, ASH, smooth(L, 17), .006, 3, tile=1., col=np.array([1.5, .42, .26]))
     M.add(N, at=at, yaw=yaw)
     c, s = math.cos(yaw), math.sin(yaw)
     M.solid((at[0], at[1], at[2]+w*.4), (w*.8, .3, w*.8), yaw)

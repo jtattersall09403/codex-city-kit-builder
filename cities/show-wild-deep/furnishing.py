@@ -56,7 +56,7 @@ def GalleryHall(s):
     s.goods("mend-top", dict(on="mend"), "tools", ids("hammer", "nails", "hinge", "leather strips", "bog iron"), "a hinge in two halves, nails and a hammer", owner="the smith")
     s.thing("stores", "low shelf", "shelf" if False else "store", dict(against="n", **{"in": "zone:A"}, along=.14), "what is shared", user="the yard")
     s.goods("stores-top", dict(on="stores"), "stores", ids("crock", "crock-small", "gourd", "salt", "root", "charcoal"), "salt, roots and oil for anybody", owner="the yard")
-    s.goods("sacks", dict(against="s", **{"in": "zone:A"}, along=.13), "stores", ids("crock", "root", "gourd", "charcoal"), "sacks of rice and of coal", owner="the yard", wide=1.2)
+    s.goods("sacks", dict(against="s", **{"in": "zone:A"}, along=.11), "stores", ids("crock", "root", "gourd", "charcoal"), "sacks of rice and of coal", owner="the yard", wide=1.0)
     s.goods("fuel", dict(against="s", **{"in": "zone:A"}, along=.92), "fuel", ids("charcoal"), "charcoal by the kiln", owner="the yard", wide=.6)
     s.reserve("settle-at", "seat", (10.0, -2.05, 0), 0., (2.4, .8, .6))
     s.reserve("t1", "table", (10.4, 2.05, 0), math.pi, (2.6, .9, .9))
@@ -192,14 +192,20 @@ def RoostHouse(s):
 
 
 def UnderJungle(s):
-    s.made("dead", "nine people crusted in lime, in three thicknesses; no held body is covered in stone", "dressing", dict(fills="dead-top"), "hunters, a boatman and shapes nobody could name", fixed="grown to the floor")
-    s.goods("fallen", dict(on="dead-top"), "household", ids("coin", "knife", "boot", "garnet"), "fallen from the dead", "few", "nobody")
+    s.made("roots", "roots that hang to the floor in bundles, 7 to 14 m; the held roots are a Hist's and stay with Hists", "dressing", dict(fills="bank-top"), "the way the jungle came down", fixed="grown into the rock")
     s.goods("growth-1", dict(on="bank-top"), "offerings", F.things("sarpa", "cave", 5, "bank"), "mushrooms and pods for whoever gathers them", owner="nobody")
     s.goods("growth-2", dict(on="ledge-top"), "offerings", F.things("sarpa", "cave", 4, "ledge"), "more, where the light is less", "few", "nobody")
     s.goods("den", dict(on="den-top"), "household", F.things("sarpa", "snake", 5, "den"), "what is left of a hunter", "few", "nobody")
     s.goods("cache", dict(on="cache-top"), "household", ids("lantern", "bread", "coin", "letter", "torch"), "a gatherer's bundle on the south ledge, dry and never fetched", "few", "nobody")
     s.gives = [dict(kind="treasure", what="the gatherer's bundle and the hunter in the den", at=["cache-top", "den-top"]), dict(kind="take", what="fungus and moss an alchemist wants", at=["bank-top"])]
     s.free("rest", "bank-top", "a jungle under the ground: rock, water, root and leaf")
+
+
+def LimeGallery(s):
+    s.made("dead", "nine people crusted in lime, in three thicknesses; no held body is covered in stone", "dressing", dict(fills="dead-top"), "hunters, a boatman and shapes nobody could name", fixed="grown to the floor")
+    s.goods("fallen", dict(on="dead-top"), "household", ids("coin", "knife", "boot", "garnet"), "fallen from the dead", "few", "nobody")
+    s.gives = [dict(kind="treasure", what="rings, coins and a knife fallen from the dead", at=["dead-top"])]
+    s.free("rest", "dead-top", "a gallery that a spring made")
 
 
 def StormPool(s):
@@ -222,12 +228,13 @@ SPOTS = dict(
     GlassHome=[("bench-at", "table", -1.55, 1.55, None, 2.36, (1.2, .7, 1.), 0), ("jar-at", "store", -2.55, .55, None, 1.4, (.6, .6, 1.1), 0), ("sack-at", "store", 1.75, 1.95, None, -2.4, (.6, .5, .7), 0), ("jars-at", "store", 2.35, 1.05, None, 2., (1., .4, .8), 0), ("board-at", "table", -.35, -2.35, None, 0., (1., .9, .9), 0),
                ("mat-at", "floor", .1, .25, None, .2, (2., 1.05, .1), 0), ("coil-at", "store", 1.65, -2.05, None, 0, (.5, .5, .2), 0), ("bed-a-at", "berth", 1.95, -.95, "up", math.pi/2+.12, (2.1, .95, 1.), 0), ("bed-b-at", "berth", -2.05, -.75, "up", -math.pi/2-.1, (2.1, .95, 1.), 0), ("chest-at", "chest", -.15, -2.65, "up", 0., (.9, .6, .8), 0),
                ("basket-at", "store", 1.05, -2.45, "up", .3, (.6, .6, .6), 0), ("rug-at", "floor", -.1, -.9, "up", 0., (1., 2.2, .1), 0), ("up-jar-at", "store", -1.95, 1.05, "up", -2., (.6, .6, .8), 0), ("up-crate-at", "table", 1.95, 1.0, "up", 2.1, (1., .9, .9), 0)],
-    UnderJungle=[("dead-top", "top", 9.4, -31.6, 4.6, 0, (1.2, .8, .8), 1), ("bank-top", "top", 8.6, 11.0, 3., .3, (1.4, 1., .8), 1), ("ledge-top", "top", -17.4, 9.6, 6., 1., (1.2, .9, .8), 1), ("den-top", "top", 15.6, 34.0, 1.4, .4, (1.1, .8, .8), 1), ("cache-top", "top", 6.4, -14.6, 5., 0, (1.0, .7, .8), 1)],
+    LimeGallery=[("dead-top", "top", 8.2, -28.9, 4.6, 0, (1.2, .8, .8), 1)],
+    UnderJungle=[("bank-top", "top", 8.6, 11.0, 3., .3, (1.4, 1., .8), 1), ("ledge-top", "top", -17.4, 9.6, 6., 1., (1.2, .9, .8), 1), ("den-top", "top", 15.6, 34.0, 1.4, .4, (1.1, .8, .8), 1), ("cache-top", "top", 6.4, -14.6, 5., 0, (1.0, .7, .8), 1)],
     StormPool=[("shelf-top", "top", 3.4, 9.7, 5., .2, (1.2, .8, .8), 1), ("shore-top", "top", -13.2, -1.6, 2.4, 1.5, (1.2, .8, .8), 1)],
     JungleMouth=[("totem-top", "top", 14.8, -12.4, 2., 0, (1.2, .8, .8), 1), ("dell-top", "top", -13.6, 6.4, 1., .5, (1.4, 1., .8), 1)],
     EarCave=[("bowl-top", "top", -3.4, 3.0, 3., 0, (.8, .7, .5), 1), ("bowl-stone", "top", -4.6, 3.8, 3., .6, (1.2, .8, .8), 1), ("pilot-stone", "top", 21.6, 3.8, 2.8, -1.2, (1.2, .8, .8), 1), ("case-stone", "top", 20.2, 6.4, 2.8, .2, (.9, .6, .7), 1)],
     NestShaft=[*[(f"nest-top-{i+1}", "top", q*math.cos(a), q*math.sin(a), z+1., a, (1.1, .8, .7), 1) for i, (a, z, q) in enumerate(((2.0, 4.0, 7.7), (5.0, 7.4, 7.7), (.6, 9.4, 7.7), (3.6, 11.6, 7.6)))], ("foot-stone", "top", -4.4, -4.0, 1.8, .7, (1.2, .9, .8), 1)],
-    FireGalleries=[("shrine-top", "top", 9.1, 3.7, None, -.65, (2.2, .9, .7), 1), ("salt-stone", "top", 21.0, -5.0, -1.8, .2, (1.3, .9, .8), 1), ("bed-a", "berth", 17.4, 17.0, -.6, .4, (2.1, .95, 1.), 0), ("bed-b", "berth", 21.0, 17.4, -.6, -.2, (2.1, .95, 1.), 0), ("box", "table", 18.6, 13.4, -.6, .3, (1., .9, .9), 0), ("chest", "chest", 14.2, 11.8, -.6, -1.2, (1.2, .7, .8), 0)],
+    FireGalleries=[("shrine-top", "top", 9.1, 3.7, None, -.65, (2.2, .9, .7), 1), ("salt-stone", "top", 22.6, 12.2, -.6, .2, (1.3, .9, .8), 1), ("bed-a", "berth", 17.4, 17.0, -.6, .4, (2.1, .95, 1.), 0), ("bed-b", "berth", 21.0, 17.4, -.6, -.2, (2.1, .95, 1.), 0), ("box", "table", 18.6, 13.4, -.6, .3, (1., .9, .9), 0), ("chest", "chest", 14.2, 11.8, -.6, -1.2, (1.2, .7, .8), 0)],
     RoostHouse=[("mat", "floor", .95, .1, None, .2, (1.1, 2.3, .1), 0), ("meal-top", "top", .55, .5, None, .4, (.9, .6, .6), 1), ("hoard", "store", 2.05, -.75, None, 1.9, (1., .9, 1.1), 0), ("hoard-top", "top", 1.75, -1.55, None, 1.9, (.7, .5, .6), 1), ("kept-top", "top", -.35, 2.15, None, .1, (1.4, .5, .6), 1), ("rug", "floor", -.45, .1, None, 0., (1., 2.2, .1), 0), ("nest-bed", "berth", -1.2, -.1, None, -math.pi/2, (2.1, .95, 1.), 0), ("basket-2", "store", 2.2, .35, None, 1.6, (.6, .6, .6), 0), ("jar-2", "store", 1.35, 2.0, None, .4, (.6, .6, .8), 0), ("coil", "store", -.6, -2.35, None, 0., (.5, .5, .2), 0), ("jar", "store", -1.6, -1.6, None, .8, (.6, .6, .8), 0), ("keep-top", "top", -1.45, 1.95, None, 1.2, (.6, .4, .5), 1)],
     BurnerYard=[("anvil", "station", .4, -11.6, 3., .6, (1., .9, 1.), 0), ("wheel", "station", 6.6, -10.9, 3., -.5, (.8, 1.9, 1.), 0), ("slab", "top", 1.0, -8.6, 3., -.5, (1.2, .7, .6), 1), ("hides", "store", -9.6, -5.6, 3., 1.0, (1.7, 1.6, 2.3), 0), ("bench", "seat", -1.4, -8.2, 3., -2.2, (1.6, .5, .6), 0), ("jars", "store", -10.6, -3.6, 3., .4, (1., .4, .9), 0), ("wood", "store", 6.0, -8.2, 3., .8, (1.1, .5, .6), 0), ("sale", "table", -12.4, -7.8, 3., -.6, (1.5, .9, .9), 0), ("bench-2", "seat", 1.6, -6.6, 3., .2, (1.6, .5, .6), 0), ("barrel", "store", -10.0, -1.6, 3., 0, (.7, .7, 1.), 0), ("crates", "store", -14.6, -8.6, 3., .7, (1., .5, .8), 0), ("sacks", "store", 7.6, -7.4, 3., 0., (.6, .5, .7), 0), ("line", "store", -4.6, -9.6, 3., .9, (3., .8, 2.), 0), ("basket", "store", -3.2, -15.6, 3., .4, (.9, .8, 1.), 0), ("pot-stone", "top", 1.9, -11.9, 3., 0., (.9, .7, .6), 1), ("urn", "store", 13.6, -3.4, 3., 0., (.6, .6, 1.1), 0), ("shrine-stone", "top", 10.2, -4.6, 3., -.3, (1.1, .7, .6), 1)],
     FallStacks=[("net", "store", -10.6, -6.2, 4., .4, (.6, .6, .5), 0), ("frame", "store", -17.8, -5.6, 4., .2, (2.6, 2.7, 2.6), 0), ("slab", "top", -12.2, -7.6, 4., .3, (1.3, .8, .6), 1), ("ropes", "store", -5.6, -7.6, 4., 0, (.5, .5, .2), 0), ("bench", "seat", -14.4, -4.8, 4., 3.1, (1.6, .5, .6), 0), ("barrel", "store", 13.4, -4.4, 4., 0, (.7, .7, 1.), 0), ("crates", "store", 15.2, -4.6, 4., .2, (1., .5, .8), 0), ("salvage-stone", "top", 6.4, -6.4, 4., .3, (1.3, .8, .6), 1), ("bench-2", "seat", -15.0, -8.2, 4., .2, (1.6, .5, .6), 0), ("jars", "store", 16.8, -4.4, 4., .1, (1., .4, .9), 0), ("coil-2", "store", 10.0, -6.2, 4., 0., (.5, .5, .2), 0), ("net-2", "store", 9.4, -4.8, 4., .8, (.6, .6, .5), 0), ("fish-2", "store", -11.6, -5.0, 4., .3, (.9, .9, .6), 0), ("pot-stone", "top", -13.4, -7.4, 4., 0., (.9, .7, .6), 1)],
@@ -241,7 +248,7 @@ def fill(s):
     """The space with its furniture. Spots are let down on the ground that is there; H is the carved hollow, kept by its own cut."""
     from base import carved
     import importlib
-    cuts = dict(UnderJungle=("jungle", ("cavern", "limes", "den"), ("cavern", "lime", "burrow")), StormPool=("jungle", ("storm",), ("storm",)), JungleMouth=("jungle", ("mouth",), ("mouth",)), EarCave=("falls", ("ear",), ("ear",)), NestShaft=("feather", ("shaft",), ("shaft",)), FireGalleries=("burnt", ("galleries",), ("galleries",)),
+    cuts = dict(UnderJungle=("jungle", ("cavern", "den"), ("cavern", "burrow")), LimeGallery=("jungle", ("limes",), ("lime",)), StormPool=("jungle", ("storm",), ("storm",)), JungleMouth=("jungle", ("mouth",), ("mouth",)), EarCave=("falls", ("ear",), ("ear",)), NestShaft=("feather", ("shaft",), ("shaft",)), FireGalleries=("burnt", ("galleries",), ("galleries",)),
                 BurnerYard=("burnt", ("yard",), ("yard",)), FallStacks=("falls", ("cliffside",), ("cliffside",)), FeatherRock=("feather", ("white_cliff",), ("whitecliff",)))
     H = [carved(n, getattr(importlib.import_module(cuts[s.name][0]), f))[0] for f, n in zip(*cuts[s.name][1:])] if s.name in cuts else []
     for k, role, x, y, z, turn, size, made in SPOTS.get(s.name, ()):
@@ -261,5 +268,8 @@ def fill(s):
                 zz += .92
         s.reserve(k, role, (x, y, zz), turn, size, bool(made))
     globals()[s.name](s)
+    if s.kind in ("lair", "temple") or not s.inside:
+        for w in "nesw":
+            s.free("rock-"+w, "zone:A" if s.name != "FireGalleries" else "zone:C", "bare rock, root and water: nobody hangs anything here", w)
     s.extra["fixed"] = {**FIXED, **s.extra.get("fixed", {})}
     return s

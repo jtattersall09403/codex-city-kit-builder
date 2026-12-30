@@ -10,35 +10,42 @@
    "id": "rest",
    "at": "bank-top",
    "why": "a jungle under the ground: rock, water, root and leaf"
+  },
+  {
+   "id": "rock-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "bare rock, root and water: nobody hangs anything here"
   }
  ],
  "things": [
   {
-   "id": "dead",
-   "made": "nine people crusted in lime, in three thicknesses; no held body is covered in stone",
+   "id": "roots",
+   "made": "roots that hang to the floor in bundles, 7 to 14 m; the held roots are a Hist's and stay with Hists",
    "role": "dressing",
    "put": {
-    "fills": "dead-top"
+    "fills": "bank-top"
    },
-   "fixed": "grown to the floor",
-   "why": "hunters, a boatman and shapes nobody could name"
-  },
-  {
-   "id": "fallen",
-   "role": "goods",
-   "put": {
-    "on": "dead-top"
-   },
-   "goods": "household",
-   "owner": "nobody",
-   "amount": "few",
-   "items": [
-    "King of the Murkmire.esp:19DFC8",
-    "Skyrim.esm:0AEBF7",
-    "Skyrim.esm:016FFF",
-    "Skyrim.esm:063B45"
-   ],
-   "why": "fallen from the dead"
+   "fixed": "grown into the rock",
+   "why": "the way the jungle came down"
   },
   {
    "id": "growth-1",
@@ -111,5 +118,12 @@
    ],
    "why": "a gatherer's bundle on the south ledge, dry and never fetched"
   }
- ]
+ ],
+ "fixed": {
+  "ARGWilShellBowl": "its post is let into the rock",
+  "ARGWilShedHide": "a beast's cast skin, stuck to the ledge",
+  "ARGWilBoilingPans": "built over the fire",
+  "ARGWilTrunkHide": "laced over the way in",
+  "ARGWilCastSkin": "trodden into the clay"
+ }
 }

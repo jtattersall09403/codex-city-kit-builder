@@ -97,7 +97,7 @@ def rootfall(M, H, at, R, n=11, thick=.17, spread=1.1, reach=1., splay=1.8, floo
                 P.append((p[0], p[1], (low if z is None else z)+(r*.25 if f < 1 else -r*.5)))
         root(M, P, r, r*(.5 if land else .18), R, 6 if r > .1 else 5)
     c = cells()["beard"]
-    for _ in range(n//2):                                               # hair roots
+    for _ in range(n//2 if thick > .1 else 0):                           # hair roots
         a, z, w = R.uniform(0, 6.28), R.uniform(low+(top-low)*.35, top-.2), R.uniform(.35, .7)
         p = np.array([x+spread*.6*math.cos(a), y+spread*.6*math.sin(a), z])
         e = np.array([-math.sin(a), math.cos(a), 0])*w/2
@@ -273,6 +273,8 @@ def drapery(M, H, a, b, R, drop=1.6, folds=5):
         z = H.roof(p)
         top.append((*(p+s*w[i]*.3)[:2], (z if z is not None else p[2])+.15))
     top = np.array(top)
+    mid = np.median(top[:, 2])
+    top[:, 2] = np.where(np.abs(top[:, 2]-mid) > 1.2, mid, top[:, 2])
     L = drop*(.35+.65*np.sin(np.pi*t)**.6)*(1+.12*np.sin(t*folds*math.tau+1))
     k = np.array([0, .3, .7, 1.])
     G = np.array([[top[i]+s*w[i]*(.3+.9*q)*1.4-UP*L[i]*q for i in range(n)] for q in k])
@@ -348,7 +350,7 @@ def crystals(M, H, at, R, col=(.35, .6, 1.), n=9, tall=(.25, 1.3), spread=.7, ou
         blade(M, H.snap(p+s*q, -.04), o+s*(.15+.8*i/n)*R.uniform(.6, 1.2), L, .05+.11*L, R, np.asarray(col)*R.uniform(.75, 1.15), 6 if L > .5 else 5)
 
 
-def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=10, wide=.75):
+def crust(M, V, R, col, n=160, size=(.05, .28), where=None, beds=9, wide=.55):
     """Small crystal in a crust over rock, in `beds` patches that thin out at their edges: points standing off its faces. where(points) picks the ground."""
     k = np.flatnonzero(where(V.V) if where else np.ones(len(V.V), bool))
     for b in (R.choices(list(k), k=beds) if len(k) else ()):
@@ -470,3 +472,23 @@ def castskin(M, P, r, R, flat=.35, col=(1., .95, .82)):
     t = np.linspace(0, 1, n)
     q = r*(.35+.65*np.sin(np.pi*np.clip(t*.94+.04, 0, 1))**.6)*(1+.10*np.sin(t*40))
     tube(M, HIDE, Q, q, 8, tile=1.1, col=np.stack([np.clip(np.asarray(col)*(.86+.12*math.sin(i*1.9)), 0, 1) for i in range(n)]), flat=flat)
+
+
+def waterfall(M, top, foot, wide, turn, R, sheets=4):
+    """The body of a fall, still: sheets of falling strands one behind another, narrow at the lip and torn wide at the foot. The game's own moving water is laid over it. turn: the way its breadth runs."""
+    from stock import FALL
+    top, foot = np.asarray(top, float), np.asarray(foot, float)
+    d, n = np.array([math.cos(turn), math.sin(turn), 0]), np.array([math.sin(turn), -math.cos(turn), 0])
+    H = top[2]-foot[2]
+    t = np.linspace(0, 1, 9)
+    for i in range(sheets):
+        w, y, u = wide*(1-.12*i)*R.uniform(.85, 1.), .10+.24*i, R.random()
+        G = np.array([[top+(foot-top)*np.array([q**.5, q**.5, q])+n*y*(.3+q)+d*w*(k-.5)*(.86+.42*q**2)+n*.12*math.sin(k*9+i*2+q*5) for k in np.linspace(0, 1, 5)] for q in t])
+        UV = np.array([[(u+k*w/2.4, 1-(u+q*H/5.)) for k in np.linspace(0, 1, 5)] for q in t])
+        M.grid(FALL, G, UV, np.linspace(.86, 1.05, 9)[:, None, None]*np.ones((9, 5, 3)), True)
+
+
+def skylight(M, at, r, wide=None, n=12):
+    """The sky at the head of a hole, seen from below."""
+    from stock import shine
+    shine(M, [(at[0]+r*math.cos(a), at[1]+(wide or r)*math.sin(a), at[2]) for a in np.linspace(0, -math.tau, n, endpoint=False)], "sky")

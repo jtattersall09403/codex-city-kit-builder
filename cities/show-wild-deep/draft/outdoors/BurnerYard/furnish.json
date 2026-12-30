@@ -5,7 +5,32 @@
  "whose": "mine-burners",
  "narrow": [],
  "table": "7f5db1dcb1d9",
- "left_free": [],
+ "left_free": [
+  {
+   "id": "rock-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  }
+ ],
  "things": [
   {
    "id": "smithy-anvil",
@@ -73,7 +98,7 @@
    "pose": [
     -9.6,
     -5.6,
-    0.105,
+    0.102,
     4.1416
    ],
    "form": "Black Marsh.esm:1DE970"
@@ -106,7 +131,7 @@
    "pose": [
     -10.6,
     -3.6,
-    0.17,
+    0.171,
     3.5416
    ],
    "form": "ArgoniaOwn.esp:0F70CF"
@@ -139,7 +164,7 @@
    "pose": [
     -12.4,
     -7.8,
-    0.174,
+    0.177,
     2.5416
    ],
    "form": "King of the Murkmire.esp:08EAC7"

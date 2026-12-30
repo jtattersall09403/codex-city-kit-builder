@@ -376,7 +376,7 @@
  ],
  "held": [],
  "people": [],
- "water": [],
+ "waters": [],
  "falls": [],
  "views": {
   "from the pole's foot": [
@@ -478,6 +478,20 @@
   },
   {
    "id": "show-wild-deep/RoostHouse/4",
+   "mesh": "ARGWilSkyRoost",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/5",
    "mesh": "ARGWilRoostHatchIn",
    "type": "DOOR",
    "slot": null,
@@ -492,10 +506,10 @@
   }
  ],
  "cost": {
-  "triangles": 7668,
-  "draws": 10,
-  "placed": 5,
-  "models": 5,
+  "triangles": 7678,
+  "draws": 11,
+  "placed": 6,
+  "models": 6,
   "solids": 45
  }
 }

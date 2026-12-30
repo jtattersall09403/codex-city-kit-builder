@@ -1,0 +1,324 @@
+{
+ "shell": "LimeGallery",
+ "slot": "show-wild-deep/LimeGallery",
+ "title": "The gallery of the limed dead",
+ "turn": 0,
+ "about": "A spring full of lime runs down over whoever died here and turns them to stone. The newest can still be recognised.",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "scene": "jungle",
+ "ambient": {
+  "up": [
+   0.085,
+   0.092,
+   0.078
+  ],
+  "down": [
+   0.05,
+   0.052,
+   0.044
+  ],
+  "sides": [
+   0.066,
+   0.07,
+   0.06
+  ]
+ },
+ "fog": {
+  "says": "the air of the place",
+  "near": 8.0,
+  "far": 70.0,
+  "most": 0.35,
+  "colour": [
+   0.1,
+   0.13,
+   0.13
+  ]
+ },
+ "built": {
+  "by": "nobody",
+  "for": "nobody",
+  "holder": "nobody",
+  "sleeps": 0
+ },
+ "gives": {
+  "who": "nobody",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "rings, coins and a knife fallen from the dead",
+    "at": [
+     "dead-top"
+    ]
+   }
+  ]
+ },
+ "lives": [],
+ "operator": "nobody",
+ "arrival": [
+  9.1,
+  -24.0,
+  3.05,
+  3.1416
+ ],
+ "doors": [
+  {
+   "slot": "lime/in",
+   "base": "ARGWilDarkLimeIn",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "jungle/lime",
+   "position": [
+    9.0,
+    -21.9,
+    3.0,
+    0.0
+   ],
+   "arrival": [
+    9.1,
+    -24.0,
+    3.05,
+    3.1416
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "back to the wood"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -0.05,
+   -40.28,
+   1.62
+  ],
+  "hi": [
+   19.37,
+   -21.8,
+   10.58
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -0.05,
+    -40.28,
+    1.62
+   ],
+   "hi": [
+    19.37,
+    -21.8,
+    10.58
+   ],
+   "floor": 359.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "dead-top",
+   "role": "top",
+   "position": [
+    8.2,
+    -28.9,
+    3.057,
+    0
+   ],
+   "extent": [
+    1.2,
+    0.8,
+    0.8
+   ],
+   "built": true
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [
+  {
+   "kind": "glow",
+   "id": "lime-pool",
+   "at": [
+    10.0,
+    -33.2,
+    3.6
+   ],
+   "radius": 9.0,
+   "strength": 1.5,
+   "colour": [
+    0.62,
+    0.92,
+    0.8
+   ],
+   "shadow": true,
+   "fixture": "the milk-white pool, lit from under by what lives in it"
+  },
+  {
+   "kind": "glow",
+   "id": "lime-door",
+   "at": [
+    9.0,
+    -26.2,
+    5.0
+   ],
+   "radius": 5.0,
+   "strength": 0.7,
+   "colour": [
+    0.7,
+    0.9,
+    0.74
+   ],
+   "shadow": false,
+   "fixture": "what is left of the day"
+  }
+ ],
+ "held": [],
+ "people": [],
+ "waters": [
+  {
+   "id": "lime-pool",
+   "level": 2.75,
+   "outline": [
+    [
+     2.4,
+     -39
+    ],
+    [
+     17.6,
+     -39
+    ],
+    [
+     17.6,
+     -26
+    ],
+    [
+     2.4,
+     -26
+    ]
+   ],
+   "what": "still water, milk white with lime",
+   "tint": [
+    0.42,
+    0.52,
+    0.46,
+    1
+   ]
+  }
+ ],
+ "falls": [],
+ "water": 2.75,
+ "views": {
+  "among the limed dead": [
+   [
+    9.0,
+    -24.8,
+    4.6
+   ],
+   [
+    10.6,
+    -34.0,
+    3.9
+   ],
+   17
+  ],
+  "across the pool": [
+   [
+    15.4,
+    -29.2,
+    4.6
+   ],
+   [
+    6.2,
+    -36.4,
+    4.0
+   ],
+   17
+  ]
+ },
+ "refs": [
+  {
+   "id": "show-wild-deep/LimeGallery/0",
+   "mesh": "ARGWilDarkLimeIn",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    9.0,
+    -21.9,
+    3.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/1",
+   "mesh": "ARGWilLimeRockA0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/2",
+   "mesh": "ARGWilLimeDrops",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/3",
+   "mesh": "ARGWilLimedDead",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/4",
+   "mesh": "ARGWilLimeSprouts",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  }
+ ],
+ "cost": {
+  "triangles": 33311,
+  "draws": 7,
+  "placed": 5,
+  "models": 5,
+  "solids": 506
+ }
+}

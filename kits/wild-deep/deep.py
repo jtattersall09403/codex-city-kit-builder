@@ -54,7 +54,7 @@ JUNGLE = Country(J_, LOAM, Rock(beds=(.5, 1.7), block=(3., 9.), out=1.25, whole=
 LIME = Country(L_, SHINGLE, Rock(beds=(.6, 2.2), block=(2.4, 7.), out=1.0, whole=.60, round=.26, rough=.20), tint=(1.10, 1.06, .96), moss=(.86, 1.0, .66), mossy=.45, light=1.08)
 SEA = Country(S_, SHINGLE, Rock(beds=(.5, 1.5), block=(1.8, 5.5), out=1.35, whole=.30, round=.18, lost=.14, dip=(.10, -.06)), tint=(1.06, 1.08, 1.04), moss=(.78, .86, .50), mossy=.6, light=1.15)
 BURNT = Country(BURN, ASH, Rock.soft(beds=(.22, .8), out=.55, join=.16, rough=.20, sway=1.1), tint=(1.25, 1.08, 1.0), light=1.25, band=((2.9, (1.7, 1.02, .62)), (4.7, (1.5, .72, .52))))
-CLAY = Country(C_, ASH, Rock.soft(), tint=(1.08, 1.02, .95), light=1.05, band=((1.9, (1.22, 1.12, .95)), (3.1, (.74, .72, .72))))
+CLAY = Country(C_, C_, Rock.soft(), tint=(1.08, 1.02, .95), light=1.05, band=((1.9, (1.22, 1.12, .95)), (3.1, (.74, .72, .72))))
 COUNTRIES = dict(jungle=JUNGLE, lime=LIME, sea=SEA, burnt=BURNT, clay=CLAY)
 
 

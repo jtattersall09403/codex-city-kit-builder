@@ -5,7 +5,32 @@
  "whose": "spray-folk",
  "narrow": [],
  "table": "7f5db1dcb1d9",
- "left_free": [],
+ "left_free": [
+  {
+   "id": "rock-n",
+   "at": "zone:A",
+   "wall": "n",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-e",
+   "at": "zone:A",
+   "wall": "e",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-s",
+   "at": "zone:A",
+   "wall": "s",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  },
+  {
+   "id": "rock-w",
+   "at": "zone:A",
+   "wall": "w",
+   "why": "bare rock, root and water: nobody hangs anything here"
+  }
+ ],
  "things": [
   {
    "id": "catch-net",

@@ -131,7 +131,7 @@ def glass():
     thin = ease(noise(242, 2, 12, 1.4)-.3*b, .5, 1.7)[..., None]
     c = mix(_srgb(15, 14, 17), _srgb(92, 20, 16), .8*thin)*(1+.35*np.clip(b, -1, 2))[..., None]
     c = c+_srgb(70, 78, 84)*.35*ease(b, .8, 1.9)[..., None]
-    g = (_srgb(150, 22, 12)*ease(noise(242, 2, 12, 1.4)+.35*b, .3, 2.6)[..., None]**1.6*.42).clip(0, 1)
+    g = (_srgb(150, 22, 12)*ease(noise(242, 2, 12, 1.4)+.35*b, .9, 2.6)[..., None]**1.5*.26).clip(0, 1)
     return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), np.clip(.80-.25*ease(-b, .3, 1.5), 0, 1).astype("f4"), 2., None, g.astype("f4")
 
 
@@ -170,8 +170,8 @@ def grow():
     d, own = _cells(254, 260, .03)
     r, v = row("egg")
     vein_ = np.exp(-(np.abs(noise(255, 3, 26, 1.1)[r])/.09)**1.3)
-    c[r] = mix(_srgb(186, 190, 170), _srgb(226, 226, 208), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.4*vein_[..., None])
-    g[r] = (_srgb(90, 150, 255)*.55*ease(n3[r], -1, 1.4)[..., None]+_srgb(200, 225, 255)*vein_[..., None]*1.2)*.42
+    c[r] = mix(_srgb(120, 132, 140), _srgb(176, 186, 184), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.4*vein_[..., None])
+    g[r] = (_srgb(90, 150, 255)*.55*ease(n3[r], -.6, 1.6)[..., None]*.6+_srgb(150, 200, 255)*vein_[..., None]*1.2)*.30
     h[r] = .003*n2[r]-.004*vein_
     r, v = row("dead")
     c[r] = mix(_srgb(78, 80, 76), _srgb(128, 128, 116), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.55*np.exp(-(d[r]/.05)**2)[..., None])
@@ -189,8 +189,25 @@ def crystal():
     lines = noise(261, 20, 220, .8, 14.)
     cloud = noise(262, 2, 12, 1.5)
     c = _srgb(224, 228, 234)*(.62+.16*cloud+.08*lines).clip(.2, 1)[..., None]
-    g = np.ones((N, N, 3), "f4")*(.20+.30*ease(cloud, -.4, 1.6))[..., None]
-    return c.astype("f4"), (.0025*lines).astype("f4"), np.full((N, N), .9, "f4"), 1.5, None, g
+    return c.astype("f4"), (.0025*lines).astype("f4"), np.full((N, N), .9, "f4"), 1.5
+
+
+def pane():
+    """Upper half: old glass and scraped shell with a lamp behind it, brighter in the middle. Lower half: high thin cloud."""
+    top = Y < .5
+    n1, n2 = noise(371, 3, 30, 1.3), noise(372, 2, 10, 1.6)
+    a = mix(_srgb(150, 74, 22), _srgb(255, 190, 104), ease(.6+.25*n1-1.5*np.abs(Y*2-.5)**1.6, 0, 1))
+    b = mix(_srgb(150, 182, 206), _srgb(236, 242, 244), ease(n2*.5+.5, .1, 1.))
+    g = np.where(top[..., None], a*.75, b*.85)
+    return np.where(top[..., None], a*.6, b*.6).astype("f4"), (.002*n1).astype("f4"), np.full((N, N), .5, "f4"), 1., None, g.astype("f4")
+
+
+def fall():
+    """Falling water: strands and beads drawn down the sheet, white where they are thick, torn at the sides of each."""
+    s1, s2 = noise(381, 10, 160, .9, .06), noise(382, 3, 40, 1.2, .16)
+    k = s1+.8*s2
+    c = mix(_srgb(150, 178, 184), _srgb(246, 250, 250), ease(k, -.6, 1.3))
+    return c.astype("f4"), (.004*k).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k, -.35, .1).astype("f4")
 
 
 def bark():
@@ -208,7 +225,7 @@ def mould():
     f, rim = ease(q, -.5, .5), np.exp(-((q-.15)/.45)**2)
     L, H = scan("mossy_rock")
     c = mix(_srgb(40, 36, 24)*np.clip(L, .4, 1.6)[..., None], _srgb(150, 190, 112), f*(.55+.25*n2).clip(.1, 1))
-    g = _srgb(120, 235, 110)*(f*(.16+.12*n2).clip(.02, 1)+.55*rim*(.6+.4*n2).clip(0, 1))[..., None]
+    g = _srgb(110, 225, 110)*(f*(.10+.08*n2).clip(.02, 1)+.24*rim*(.6+.4*n2).clip(0, 1))[..., None]
     return c.astype("f4"), (.012*f+.004*n2*f+.006*H*(1-f)).astype("f4"), np.full((N, N), .15, "f4"), 2., None, np.clip(g, 0, 1).astype("f4")
 
 
@@ -293,7 +310,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould)))
+                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall)))
 
 
 def mark(name):

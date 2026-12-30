@@ -349,7 +349,7 @@
  ],
  "held": [],
  "people": [],
- "water": [
+ "waters": [
   {
    "id": "pool",
    "level": -0.25,
@@ -381,6 +381,7 @@
   }
  ],
  "falls": [],
+ "water": -0.25,
  "views": {
   "from the foot": [
    [
@@ -410,13 +411,13 @@
   ],
   "at a nest": [
    [
-    0.0,
-    5.8,
-    5.9
+    -1.2,
+    5.2,
+    5.8
    ],
    [
-    -3.4,
-    7.4,
+    -3.3,
+    7.2,
     4.5
    ],
    16
@@ -578,6 +579,20 @@
   },
   {
    "id": "show-wild-deep/NestShaft/10",
+   "mesh": "ARGWilSkyShaft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/NestShaft"
+  },
+  {
+   "id": "show-wild-deep/NestShaft/11",
    "mesh": "ARGWilDarkFoot",
    "type": "DOOR",
    "slot": null,
@@ -591,7 +606,7 @@
    "section": "show-wild-deep/NestShaft"
   },
   {
-   "id": "show-wild-deep/NestShaft/11",
+   "id": "show-wild-deep/NestShaft/12",
    "mesh": "ARGWilDarkTop",
    "type": "DOOR",
    "slot": null,
@@ -606,10 +621,10 @@
   }
  ],
  "cost": {
-  "triangles": 34981,
-  "draws": 20,
-  "placed": 12,
-  "models": 8,
+  "triangles": 34991,
+  "draws": 21,
+  "placed": 13,
+  "models": 9,
   "solids": 1259
  }
 }

@@ -1,0 +1,712 @@
+{
+ "kit": "wild-deep",
+ "scenes": [
+  {
+   "id": "great-wheel",
+   "title": "The yard under the great wheel",
+   "peoples": [
+    "mine-burners"
+   ],
+   "review": true,
+   "line": "Families whose people burned the Empire's mines live in what they took from them: a gallery hung in a headframe and hollow trunks of black glass. Under the hill the old mine still burns, and coloured salts grow on its walls.",
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "radius": 36,
+   "rooms": [
+    "GalleryHall",
+    "GlassHome",
+    "FireGalleries"
+   ],
+   "start": [
+    1.5,
+    -25.0,
+    0.4,
+    355
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "the yard at dusk",
+     "eye": [
+      3.0,
+      -26.0,
+      3.2
+     ],
+     "look": [
+      -1.5,
+      0.0,
+      5.2
+     ],
+     "lens": 20
+    },
+    {
+     "name": "among the glass trunks",
+     "eye": [
+      -9.4,
+      -15.5,
+      1.7
+     ],
+     "look": [
+      -19.0,
+      -2.0,
+      3.6
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the lifted crust",
+     "eye": [
+      -9.5,
+      1.5,
+      1.8
+     ],
+     "look": [
+      -17.4,
+      15.5,
+      2.2
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the stair",
+     "room": "GalleryHall",
+     "eye": [
+      0.7,
+      0.5,
+      1.7
+     ],
+     "look": [
+      12.0,
+      -0.4,
+      1.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the door",
+     "room": "GlassHome",
+     "eye": [
+      2.35,
+      -0.35,
+      1.65
+     ],
+     "look": [
+      -2.4,
+      -0.4,
+      1.0
+     ],
+     "lens": 15
+    },
+    {
+     "name": "the burnt hollow",
+     "room": "FireGalleries",
+     "eye": [
+      17.6,
+      11.4,
+      -0.3
+     ],
+     "look": [
+      28.6,
+      15.6,
+      -1.1
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the salt gallery",
+     "room": "FireGalleries",
+     "eye": [
+      25.2,
+      -2.4,
+      -1.5
+     ],
+     "look": [
+      18.4,
+      -4.8,
+      -2.0
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the old mouth and the hill",
+     "eye": [
+      4.6,
+      -9.2,
+      1.75
+     ],
+     "look": [
+      15.6,
+      6.0,
+      4.6
+     ],
+     "lens": 20
+    }
+   ],
+   "stands_for": [
+    "jarecai",
+    "kharaxos",
+    "outpost-m19-m103",
+    "outpost-m11-m102",
+    "percar-scar",
+    "mine-m22-m103",
+    "mine-5-m64",
+    "outpost-m13-m96",
+    "mine-m12-m107",
+    "fort-reedmoth"
+   ],
+   "covers": [
+    "way",
+    "chamber",
+    "mouth",
+    "breakdown",
+    "ramp",
+    "vein",
+    "vent",
+    "baked",
+    "plates",
+    "saltcrust",
+    "blades",
+    "glasstrunk",
+    "claychimney",
+    "headframe",
+    "beamhouse",
+    "everfire",
+    "salvage",
+    "mineshrine",
+    "camp",
+    "hoardspot",
+    "landdress"
+   ],
+   "props": "arg"
+  },
+  {
+   "id": "stacks-by-the-fall",
+   "title": "The stacks by the fall",
+   "peoples": [
+    "spray-folk"
+   ],
+   "review": true,
+   "line": "A village of giant shells and ships' ends hangs on a sea cliff on both sides of a waterfall. A pilot, a landlady and their neighbours live here, and behind the water is the quiet cave where they hang a shell for each of their dead.",
+   "centre": [
+    320.0,
+    0.0
+   ],
+   "radius": 38,
+   "rooms": [
+    "ClamHouse",
+    "SternCabin",
+    "EarCave"
+   ],
+   "start": [
+    318.0,
+    -9.0,
+    1.5,
+    0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the sea",
+     "eye": [
+      318.5,
+      -40.0,
+      5.0
+     ],
+     "look": [
+      320.0,
+      0.0,
+      8.6
+     ],
+     "lens": 20
+    },
+    {
+     "name": "on the landing",
+     "eye": [
+      316.8,
+      -13.6,
+      3.0
+     ],
+     "look": [
+      309.0,
+      -1.0,
+      7.2
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the right stack from the jetty",
+     "eye": [
+      335.5,
+      -22.0,
+      2.6
+     ],
+     "look": [
+      331.0,
+      -2.0,
+      8.0
+     ],
+     "lens": 20
+    },
+    {
+     "name": "on the bridge",
+     "eye": [
+      323.8,
+      -5.31,
+      10.299999999999999
+     ],
+     "look": [
+      310.0,
+      -2.6,
+      9.3
+     ],
+     "lens": 18
+    },
+    {
+     "name": "from the door",
+     "room": "ClamHouse",
+     "eye": [
+      -0.9,
+      -5.0,
+      1.65
+     ],
+     "look": [
+      0.6,
+      1.4,
+      1.1
+     ],
+     "lens": 15
+    },
+    {
+     "name": "from the door",
+     "room": "SternCabin",
+     "eye": [
+      -0.5,
+      -0.8,
+      1.7
+     ],
+     "look": [
+      0.1,
+      -8.0,
+      1.1
+     ],
+     "lens": 16
+    },
+    {
+     "name": "at the pool",
+     "room": "EarCave",
+     "eye": [
+      -5.4,
+      1.6,
+      2.6
+     ],
+     "look": [
+      4.0,
+      4.6,
+      1.0
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the chart cave",
+     "room": "EarCave",
+     "eye": [
+      17.4,
+      0.6,
+      1.7
+     ],
+     "look": [
+      21.4,
+      4.2,
+      1.3
+     ],
+     "lens": 16
+    }
+   ],
+   "stands_for": [
+    "seafalls",
+    "homestead-29-m88",
+    "farm-28-m87",
+    "farm-28-m89",
+    "southwatch-keep",
+    "velothi-ruin-28-m92",
+    "cave-m32-m92",
+    "tydeos",
+    "renhu",
+    "karketa"
+   ],
+   "covers": [
+    "cliff",
+    "fall",
+    "pool",
+    "dive",
+    "clamhouse",
+    "hullhouse",
+    "plankwalk",
+    "earshells",
+    "chartwall",
+    "capstan",
+    "netdrying",
+    "ropebridge",
+    "river",
+    "greenery"
+   ],
+   "props": "arg"
+  },
+  {
+   "id": "rock-of-wings",
+   "title": "The rock of wings",
+   "peoples": [
+    "sarpa"
+   ],
+   "review": true,
+   "line": "A band of the winged people nests on a pillar of white rock beside a cliff full of birds. A ledge winds up inside the cliff past the nests to its head, and a rope bridge leads to a woven house whose only way in is a hole at the top.",
+   "centre": [
+    0.0,
+    320.0
+   ],
+   "radius": 36,
+   "rooms": [
+    "RoostHouse",
+    "NestShaft"
+   ],
+   "start": [
+    1.8,
+    306.0,
+    0.8,
+    350
+   ],
+   "hour": "17",
+   "views": [
+    {
+     "name": "from the path",
+     "eye": [
+      7.0,
+      279.0,
+      3.4
+     ],
+     "look": [
+      -5.0,
+      320.0,
+      9.8
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the pillar from the cliff's head",
+     "eye": [
+      -4.0,
+      329.4,
+      19.0
+     ],
+     "look": [
+      -11.0,
+      309.0,
+      16.599999999999998
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the pierced cliff",
+     "eye": [
+      13.0,
+      306.0,
+      2.0
+     ],
+     "look": [
+      1.5,
+      325.0,
+      7.5
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the camp on the head",
+     "eye": [
+      8.6,
+      330.8,
+      19.2
+     ],
+     "look": [
+      -4.0,
+      334.6,
+      18.2
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the pole's foot",
+     "room": "RoostHouse",
+     "eye": [
+      1.3,
+      -1.9,
+      1.6
+     ],
+     "look": [
+      -1.0,
+      1.3,
+      1.1
+     ],
+     "lens": 14
+    },
+    {
+     "name": "looking up",
+     "room": "RoostHouse",
+     "eye": [
+      1.7,
+      1.9,
+      0.9
+     ],
+     "look": [
+      -0.3,
+      -0.6,
+      3.0
+     ],
+     "lens": 14
+    },
+    {
+     "name": "from the foot",
+     "room": "NestShaft",
+     "eye": [
+      0.6,
+      -4.9,
+      1.9
+     ],
+     "look": [
+      -0.6,
+      3.4,
+      9.5
+     ],
+     "lens": 14
+    },
+    {
+     "name": "looking down",
+     "room": "NestShaft",
+     "eye": [
+      4.9,
+      2.0,
+      16.1
+     ],
+     "look": [
+      -1.4,
+      0.2,
+      0.0
+     ],
+     "lens": 14
+    }
+   ],
+   "stands_for": [
+    "tribal-camp-12-m71",
+    "cave-11-m71",
+    "velothi-ruin-23-m73",
+    "peak-39-m79",
+    "outpost-7-m69",
+    "hirecan",
+    "peak-m4-m90"
+   ],
+   "covers": [
+    "shaft",
+    "ledge",
+    "stack",
+    "roost",
+    "deadwings",
+    "featherpole",
+    "perch",
+    "ropebridge",
+    "sticknest",
+    "cliff",
+    "pool",
+    "greenery"
+   ],
+   "props": "arg"
+  },
+  {
+   "id": "wood-under-the-ground",
+   "title": "The wood under the ground",
+   "peoples": [
+    "nobody"
+   ],
+   "review": true,
+   "line": "Nobody built this. A cleft between roots leads down to a cavern where a jungle has grown beside a river, under a hole in the roof. Lime has covered the dead in a side gallery, and a deep pool is lit by the eggs of storm beasts.",
+   "centre": [
+    320.0,
+    320.0
+   ],
+   "radius": 34,
+   "rooms": [
+    "UnderJungle",
+    "LimeGallery",
+    "StormPool"
+   ],
+   "start": [
+    311.0,
+    321.0,
+    -0.5,
+    280
+   ],
+   "hour": "16",
+   "views": [
+    {
+     "name": "the cleft",
+     "eye": [
+      310.4,
+      321.4,
+      -1.6
+     ],
+     "look": [
+      298.0,
+      324.6,
+      -2.6
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the river bank",
+     "eye": [
+      325.4,
+      293.0,
+      -3.6
+     ],
+     "look": [
+      333.4,
+      306.0,
+      -2.9
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the landing",
+     "room": "UnderJungle",
+     "eye": [
+      -26.4,
+      -3.6,
+      4.85
+     ],
+     "look": [
+      4.0,
+      4.0,
+      4.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the bridge",
+     "room": "UnderJungle",
+     "eye": [
+      -1.5,
+      -8.6,
+      5.9
+     ],
+     "look": [
+      5.0,
+      9.0,
+      4.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the bank",
+     "room": "UnderJungle",
+     "eye": [
+      15.2,
+      -2.6,
+      2.5
+     ],
+     "look": [
+      -4.0,
+      7.0,
+      4.2
+     ],
+     "lens": 17
+    },
+    {
+     "name": "among the limed dead",
+     "room": "LimeGallery",
+     "eye": [
+      9.0,
+      -24.8,
+      4.6
+     ],
+     "look": [
+      10.6,
+      -34.0,
+      3.9
+     ],
+     "lens": 17
+    },
+    {
+     "name": "at the water",
+     "room": "StormPool",
+     "eye": [
+      -12.8,
+      -1.4,
+      2.0
+     ],
+     "look": [
+      2.0,
+      -1.0,
+      1.6
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the beast's den",
+     "room": "UnderJungle",
+     "eye": [
+      15.9,
+      28.6,
+      1.5
+     ],
+     "look": [
+      18.4,
+      34.0,
+      0.2
+     ],
+     "lens": 15
+    }
+   ],
+   "stands_for": [
+    "outpost-6-m77",
+    "outpost-m7-m77",
+    "loriasel",
+    "mine-m17-m112",
+    "kharraluhl",
+    "lilmothiit-ruin-19-m110",
+    "outpost-12-m63",
+    "inoio",
+    "imperial-ruin-2-m109",
+    "outpost-m1-m61",
+    "abandoned-village-m11-m107",
+    "echo-deep"
+   ],
+   "covers": [
+    "way",
+    "chamber",
+    "shaft",
+    "ledge",
+    "ramp",
+    "bridge",
+    "river",
+    "pool",
+    "dive",
+    "fall",
+    "mouth",
+    "breakdown",
+    "lime",
+    "limed",
+    "rootroof",
+    "glowcap",
+    "greenery",
+    "stormeggs",
+    "burrow",
+    "mould",
+    "castskin",
+    "trodden",
+    "silt",
+    "hoardspot"
+   ],
+   "props": "arg"
+  }
+ ]
+}

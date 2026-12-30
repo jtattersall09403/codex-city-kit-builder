@@ -1,0 +1,58 @@
+"""python cities/show-wild-deep/mkscenes.py     Writes scenes.json, order.json and materials.json from the spaces, so that no view is written twice."""
+import json
+
+from base import CENTRES, HERE
+import scenes
+
+ROWS = [
+    dict(id="great-wheel", scene="burnt", title="The yard under the great wheel", peoples=["mine-burners"], outside="BurnerYard", rooms=["GalleryHall", "GlassHome", "FireGalleries"], radius=36, start=[1.5, -25.0, .4, 355], hour="dusk",
+         line="Families whose people burned the Empire's mines live in what they took from them: a gallery hung in a headframe and hollow trunks of black glass. Under the hill the old mine still burns, and coloured salts grow on its walls.",
+         stands_for=["jarecai", "kharaxos", "outpost-m19-m103", "outpost-m11-m102", "percar-scar", "mine-m22-m103", "mine-5-m64", "outpost-m13-m96", "mine-m12-m107", "fort-reedmoth"],
+         covers=["way", "chamber", "mouth", "breakdown", "ramp", "vein", "vent", "baked", "plates", "saltcrust", "blades", "glasstrunk", "claychimney", "headframe", "beamhouse", "everfire", "salvage", "mineshrine", "camp", "hoardspot", "landdress"],
+         pick=[("BurnerYard", "the yard at dusk"), ("BurnerYard", "among the glass trunks"), ("BurnerYard", "the lifted crust"), ("GalleryHall", "from the stair"), ("GlassHome", "from the door"), ("FireGalleries", "the burnt hollow"), ("FireGalleries", "the salt gallery"), ("BurnerYard", "the old mouth and the hill")]),
+    dict(id="stacks-by-the-fall", scene="falls", title="The stacks by the fall", peoples=["spray-folk"], outside="FallStacks", rooms=["ClamHouse", "SternCabin", "EarCave"], radius=38, start=[-2.0, -9.0, 1.5, 0], hour="dusk",
+         line="A village of giant shells and ships' ends hangs on a sea cliff on both sides of a waterfall. A pilot, a landlady and their neighbours live here, and behind the water is the quiet cave where they hang a shell for each of their dead.",
+         stands_for=["seafalls", "homestead-29-m88", "farm-28-m87", "farm-28-m89", "southwatch-keep", "velothi-ruin-28-m92", "cave-m32-m92", "tydeos", "renhu", "karketa"],
+         covers=["cliff", "fall", "pool", "dive", "clamhouse", "hullhouse", "plankwalk", "earshells", "chartwall", "capstan", "netdrying", "ropebridge", "river", "greenery"],
+         pick=[("FallStacks", "from the sea"), ("FallStacks", "on the landing"), ("FallStacks", "the right stack from the jetty"), ("FallStacks", "on the bridge"), ("ClamHouse", "from the door"), ("SternCabin", "from the door"), ("EarCave", "at the pool"), ("EarCave", "the chart cave")]),
+    dict(id="rock-of-wings", scene="feather", title="The rock of wings", peoples=["sarpa"], outside="FeatherRock", rooms=["RoostHouse", "NestShaft"], radius=36, start=[1.8, -14.0, .0, 350], hour="17",
+         line="A band of the winged people nests on a pillar of white rock beside a cliff full of birds. A ledge winds up inside the cliff past the nests to its head, and a rope bridge leads to a woven house whose only way in is a hole at the top.",
+         stands_for=["tribal-camp-12-m71", "cave-11-m71", "velothi-ruin-23-m73", "peak-39-m79", "outpost-7-m69", "hirecan", "peak-m4-m90"],
+         covers=["shaft", "ledge", "stack", "roost", "deadwings", "featherpole", "perch", "ropebridge", "sticknest", "cliff", "pool", "greenery"],
+         pick=[("FeatherRock", "from the path"), ("FeatherRock", "the pillar from the cliff's head"), ("FeatherRock", "the pierced cliff"), ("FeatherRock", "the camp on the head"), ("RoostHouse", "from the pole's foot"), ("RoostHouse", "looking up"), ("NestShaft", "from the foot"), ("NestShaft", "looking down")]),
+    dict(id="wood-under-the-ground", scene="jungle", title="The wood under the ground", peoples=["nobody"], outside="JungleMouth", rooms=["UnderJungle", "LimeGallery", "StormPool"], radius=34, start=[-9.0, 1.0, -1.7, 280], hour="16",
+         line="Nobody built this. A cleft between roots leads down to a cavern where a jungle has grown beside a river, under a hole in the roof. Lime has covered the dead in a side gallery, and a deep pool is lit by the eggs of storm beasts.",
+         stands_for=["outpost-6-m77", "outpost-m7-m77", "loriasel", "mine-m17-m112", "kharraluhl", "lilmothiit-ruin-19-m110", "outpost-12-m63", "inoio", "imperial-ruin-2-m109", "outpost-m1-m61", "abandoned-village-m11-m107", "echo-deep"],
+         covers=["way", "chamber", "shaft", "ledge", "ramp", "bridge", "river", "pool", "dive", "fall", "mouth", "breakdown", "lime", "limed", "rootroof", "glowcap", "greenery", "stormeggs", "burrow", "mould", "castskin", "trodden", "silt", "hoardspot"],
+         pick=[("JungleMouth", "the cleft"), ("JungleMouth", "the river bank"), ("UnderJungle", "from the landing"), ("UnderJungle", "from the bridge"), ("UnderJungle", "from the bank"), ("LimeGallery", "among the limed dead"), ("StormPool", "at the water"), ("UnderJungle", "the beast's den")]),
+]
+NEW = dict(
+    WilFlow=("stone laid down by drops", "cliff.face: it breaks in blocks, and this runs in folds"), WilAsh=("ground baked by fire, in plates", "masonry slabs: they are cut, and these have shrunk apart"), WilVein=("crust with fire in its cracks", "cliff.face with a glow: its cracks follow beds and do not branch"),
+    WilGlass=("black glass cast in bark", "glass.window: flat panes behind bars"), WilGrow=("glowing caps, gills and shells of eggs", "leaf.leaf: flat green cards, with no gills and no light"), WilCrystal=("crystal, coloured at its corners", "glass.window: flat panes, no growth lines along a blade"), WilShell=("giant shell, both sides", "plaster.plaster: a flat skin with no ribs and no pearl inside"),
+    WilPane=("a pane with a lamp behind it, and the sky in a hole", "glass.window: its bars are part of the picture, and these panes are set in real frames"), WilFall=("falling water, still, behind the game's own", "moss.moss drawn long: it reads as threads and not as water"),
+    WilHide=("scraped hide sewn in panels", "cloth.cloth: its weave shows at a step, and scraped hide has none"), WilFeather=("feathers, cut out", "leaf.leaf: leaves with a stalk and veins, no quill"), WilBark=("bark of roots", "fibre's bark row: a hand wide, for poles"), WilMould=("rock furred with light", "moss.moss: it hangs in locks and gives no light, and mould lies close on rock"))
+BY = dict(WilJungle="cliff.face", WilLime="cliff.face", WilSea="cliff.face", WilBurn="cliff.face", WilSilt="cliff.face", WilShingle="cliff.face", WilLoam="cliff.face", WilChar="wood.timber", WilDrift="wood.timber", WilFibre="fibre.sheet", WilIron="metal.pair", WilCover="cliff.cover", WilLeaf="leaf.leaf", WilMoss="moss.moss")
+
+
+def main():
+    out = []
+    for r in ROWS:
+        r = dict(r)
+        cx, cy = CENTRES[r.pop("scene")]
+        o, V = r.pop("outside"), []
+        for n, v in r.pop("pick"):
+            s = scenes.space(n)
+            e, a, lens = s.views[v]
+            if s.inside:
+                V.append(dict(name=v, room=n, eye=[round(q, 2) for q in e], look=[round(q, 2) for q in a], lens=lens))
+            else:
+                V.append(dict(name=v, eye=[round(e[0]+cx, 2), round(e[1]+cy, 2), e[2]], look=[round(a[0]+cx, 2), round(a[1]+cy, 2), a[2]], lens=lens))
+        s = r.pop("start")
+        out.append(dict(id=r["id"], title=r["title"], peoples=r["peoples"], review=True, line=r["line"], centre=[cx, cy], radius=r["radius"], rooms=r["rooms"], start=[round(s[0]+cx, 2), round(s[1]+cy, 2), s[2], s[3]], hour=r["hour"], views=V, stands_for=r["stands_for"], covers=r["covers"], props="arg"))
+    (HERE/"scenes.json").write_text(json.dumps(dict(kit="wild-deep", scenes=out), indent=1, ensure_ascii=False)+"\n")
+    (HERE/"order.json").write_text(json.dumps([dict(space=n, made_by=v.split(":")[0]+".py:"+v.split(":")[1], **{"for": scenes.space(n).about}) for n, v in scenes.SPACES.items()], indent=1, ensure_ascii=False)+"\n")
+    (HERE/"materials.json").write_text(json.dumps({**{k: {"by": v} for k, v in BY.items()}, **{k: {"new": a, "tried": b, "since": "2026-12-30", "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"} for k, (a, b) in NEW.items()}}, indent=1)+"\n")
+
+
+if __name__ == "__main__":
+    main()

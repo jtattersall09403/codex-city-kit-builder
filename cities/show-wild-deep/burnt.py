@@ -158,7 +158,7 @@ def burner_yard():
     s.ground = (-100, -100, 100, 100, around, ASH)
     s.door("burnt/hall", "HideWest", (-6.35, 0, F), -math.pi/2, (-7.7, 0, F, -math.pi/2), "hall/in", "into the hung gallery", clear=(1.25, 2.1))
     s.door("burnt/trunk", "HideTrunk", (*(np.array([-17.5, -4.])+o[:2]*2.6), float(land(-17.5, -4))), math.atan2(-o[0], o[1]) if False else -.55+math.pi/2, (*(np.array([-17.5, -4.])+o[:2]*4.), .0, -.55-math.pi/2), "glass/in", "into the glass trunk", clear=(1.2, 2.2))
-    s.door("burnt/mine", "DarkMine", (14.15, 3.3, .3), math.pi-.34, (12.8, .1, .2, math.pi-.34), "fire/in", "down into the old mine", clear=(2.6, 2.9))
+    s.door("burnt/mine", "DarkMine", (14.15, 3.3, .3), math.pi-.34, (13.55, 1.35, .25, math.pi-.34), "fire/in", "down into the old mine", clear=(2.6, 2.9))
     s.extra.update(exposure=1.35, haze=.0)
     s.view("the yard at dusk", (3., -26., 3.2), (-1.5, 0, 5.2), 20)
     s.view("among the glass trunks", (-9.4, -15.5, 1.7), (-19, -2, 3.6), 20)
@@ -187,7 +187,7 @@ def glass_home():
         s.piece("GlassHomeWall", M, kind="room")
     m = mesh.Mesh()
     from shapely.geometry import Point, box
-    from stock import CRYSTAL
+    from stock import shine
     from lite import cover
     disc = Point(0, 0).buffer(3.30, 32)
     F2 = 3.05
@@ -196,7 +196,7 @@ def glass_home():
     m.poly(CHAR, [(3.4*math.cos(a), 3.4*math.sin(a), -.045) for a in np.linspace(0, math.tau, 25)[:-1]], [(0, .6)]*24, .12)
     for w, q, k in ((-1.0, 1.7, .30), (1.9, 1.6, .26), (.2, 5.0, .32), (2.9, 4.8, .28)):      # thin sheets of glass set in the holes, red as wine
         c, t = np.array([math.cos(w)*3.62, math.sin(w)*3.62, q]), np.array([-math.sin(w), math.cos(w), 0])
-        m.poly(CRYSTAL, [c-t*k*1.3*math.cos(a)+np.array([0, 0, k*1.6*math.sin(a)]) for a in np.linspace(0, math.tau, 11)[:-1]], [(.3*math.cos(a), .3*math.sin(a)) for a in np.linspace(0, math.tau, 11)[:-1]], np.array([1.5, .42, .22]))
+        shine(m, [c-t*k*1.4*math.cos(a)+np.array([0, 0, k*1.7*math.sin(a)]) for a in np.linspace(0, math.tau, 11)[:-1]])
     cover.boards_over(m, disc.difference(hole), (0, 1), F2, CHARRED, w=.26, seed=5)
     A = np.linspace(0, math.tau, 13)
     m.hull([(3.3*math.cos(a), 3.3*math.sin(a), z) for a in A[:-1] for z in (-.3, 0.)])
@@ -351,7 +351,7 @@ def fire_galleries():
     for i, (x, y, z, col, n, k) in enumerate(((17.4, -6.2, -2.6, (.18, .85, .42), 13, 1.5), (21.6, -7.0, -2.4, (.95, .72, .12), 11, 1.3), (25.6, -5.4, -2.4, (.58, .28, .95), 13, 1.6), (17.0, -1.6, -2.4, (.95, .22, .12), 9, 1.0), (22.6, -.2, -2.6, (.20, .62, .95), 11, 1.2), (20., -3.6, 1.2, (.18, .85, .42), 9, 1.0), (24., -3.8, 1.0, (.95, .72, .12), 8, .9))):
         g.crystals(m, H, (x, y, z), R, col, n, (.2, k), .75)
     for col, f in (((.18, .85, .42), lambda q: (q[:, 0] < 19.5) & (q[:, 1] < -2.)), ((.95, .72, .12), lambda q: (q[:, 0] > 19.5) & (q[:, 0] < 23) & (q[:, 1] < -2.)), ((.58, .28, .95), lambda q: (q[:, 0] > 23) & (q[:, 0] < 28) & (q[:, 1] < -2.)), ((.95, .22, .12), lambda q: (q[:, 0] < 20) & (q[:, 0] > 15) & (q[:, 1] > -3) & (q[:, 1] < 2) & (q[:, 2] < 1.5))):
-        g.crust(m, V, R, col, 130, (.05, .34), lambda q, f=f: f(q) & (q[:, 1] < 2.) & (q[:, 2] < 1.6))
+        g.crust(m, V, R, col, 170, (.05, .40), lambda q, f=f: f(q) & (q[:, 1] < 2.) & (q[:, 2] < 1.6))
     s.piece("SaltCrystal", m, kind="room")
     m = mesh.Mesh()
     for i in range(9):
@@ -375,9 +375,7 @@ def fire_galleries():
     # the salt-gatherers' camp in the hollow
     s.piece("BoilingPans", pans(), kind="furniture", at=(20.8, 13.2, H.drop((20.8, 13.2, 0))+.0), yaw=.4)
     s.fire("pan-fire", "cook", (20.8, 13.2, H.drop((20.8, 13.2, 0))+.12), .7, light=True, shadow=True, fixture="built in")
-    s.zone("S", (3.2, -1.6, 0.), (10.4, 4.0, 3.), 3.)
-    s.zone("C", (13.6, 9.6, -1.75), (25.6, 18.6, .8), 2.6)
-    s.zone("X", (17., -5.6, -3.2), (25., -1.4, -.4), 3.)
+    s.zone("C", (13.6, 9.6, -2.07), (25.6, 18.6, .8), 2.6)
     s.door("fire/in", "DarkFire", (-8.1, 0, 4.0), -math.pi/2, (-6.3, 0, 3.95, -math.pi/2), "burnt/mine", "up to the yard", clear=(2.6, 2.9))
     s.ambient = (.088, .060, .050), (.080, .036, .022), (.076, .046, .036)
     s.fog = dict(near=5., far=44., most=.45, colour=(.26, .10, .05))

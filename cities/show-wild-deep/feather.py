@@ -140,8 +140,20 @@ def feather_rock():
     s.piece("HideFly", m, kind="building")
     s.fire("head-fire", "hearth", (-3.4, 14.8, H.drop((-3.4, 14.8, 21.))+.05), 1.2, fixture="held: a ring of stones")
     s.fire("rock-fire", "brazier", (X+2.9, Y+2.0, TOP+.45), .6, fixture="held: a fire bowl")
+    m = mesh.Mesh()                                                    # a landing by the hole, for those who can no longer fly: a pegged pole, a few sticks to stand on
+    lx, ly, lz = X-.2, Y+2.6, TOP+3.06
+    for u in (-.62, .62):
+        works.pole(m, (lx+u*1.3, ly+.75, TOP-.4), (lx+u, ly+.45, lz-.05), .09, BLEACHED, sides=7, seed=3)
+        works.pole(m, (lx+u*.8, ly-.95, lz-.10), (lx+u, ly+.75, lz-.10), .07, BLEACHED, sides=6, seed=4)
+        craft.bind(m, (lx+u, ly+.45, lz-.12), (0, 0, 1), .085, 4, REED, sides=7)
+    for i in range(9):
+        y0 = ly-.75+i*.17
+        works.pole(m, (lx-.85, y0, lz-.035), (lx+.85, y0+.02, lz-.035), .055, BLEACHED, sides=6, seed=i)
+    m.solid((lx, ly-.05, lz-.06), (1.6, 1.6, .12))
+    p.ladderpole(m, (lx+.05, ly+1.65, TOP-.1), (lx, ly+.86, lz+.7), R)
+    s.piece("RoostLanding", m, kind="building")
     s.piece("RoostHatchOut", hatch(), kind="furniture", at=(X-.2, Y+.3, TOP+.12+3.55), door=True, what="down into the roost")
-    s.door("feather/roost", "RoostHatchOut", (X-.2, Y+.3, TOP+3.67), 0., (X-.1, Y+3.9, TOP+.15, 0.), "roost/in", "down into the roost", kind="trap", clear=(1.2, 1.2))
+    s.door("feather/roost", "RoostHatchOut", (X-.2, Y+.3, TOP+3.67), 0., (X-.2, Y+2.6, TOP+3.06, 0.), "roost/in", "down into the roost", kind="trap", clear=(1.2, 1.2))
     s.piece("DarkCleft", dark("walk"), at=(3.2, 14.3, 1.7), yaw=0., door=True, what="the cleft at the cliff's foot")
     s.piece("DarkHead", dark("walk"), at=(15.2, 21.5, 14.9), yaw=0., door=True, what="the hole in the cliff's head")
     s.door("feather/cleft", "DarkCleft", (3.2, 14.3, 1.7), 0., (3.1, 11.8, 1.8, math.pi), "shaft/foot", "into the cliff", clear=(2.6, 2.9))
@@ -158,7 +170,7 @@ def feather_rock():
         s.plant(*((R.choice(("fern", "leafy", "shrub")), (x, y, z-.03), R.uniform(.7, 1.6))))
     s.ground = (-100, -100, 100, 100, around, LOAM)
     s.extra.update(sun=(24, 228), exposure=-.1)
-    s.view("from the path", (-1.5, -27., 2.4), (-5., 0, 9.6), 20)
+    s.view("from the path", (7., -41., 3.4), (-5., 0, 9.8), 24)
     s.view("the pillar from the cliff's head", (-4., 9.4, HEAD+2.0), (-11., -11., TOP+2.4), 18)
     s.view("the pierced cliff", (13., -14., 2.), (1.5, 5, 7.5), 20)
     s.view("the camp on the head", (8.6, 10.8, HEAD+2.2), (-4, 14.6, HEAD+1.2), 20)
@@ -232,6 +244,9 @@ def nest_shaft():
         g.crawl(m, H, (6.1*math.cos(a), 6.1*math.sin(a), 19.), (0, 0, -1), R.uniform(4, 9), R.uniform(.05, .13), R, .7, .5, 1)
     g.plumes(m, [tuple(np.array(H.snap((q*math.cos(a), q*math.sin(a), z), .03))) for a, q, z in [(R.uniform(0, 6.28), 5.8, R.uniform(1, 14)) for _ in range(40)]], R)
     s.piece("ShaftRoots", m, kind="room")
+    m = mesh.Mesh()
+    g.skylight(m, (0, 0, 21.3), 7.6)
+    s.piece("SkyShaft", m)
     s.piece("DarkFoot", dark("walk"), at=(-1.6, -11.3, 0.), yaw=math.pi, door=True, what="out at the cliff's foot")
     s.piece("DarkTop", dark("walk"), at=(9.6, 12.3, 14.4), yaw=0., door=True, what="out on the cliff's head")
     s.water.append(dict(id="pool", level=-.25, outline=[(-4.4, -3.8), (5.6, -3.8), (5.6, 5.4), (-4.4, 5.4)], what="rain and an old spring, green, over a man's head in the middle", tint=(.16, .34, .22, 1)))
@@ -248,7 +263,7 @@ def nest_shaft():
     s.extra.update(exposure=.8, haze=.005, sky=(.55, .70, .85), skylight=1.0)
     s.view("from the foot", (.6, -4.9, 1.9), (-.6, 3.4, 9.5), 14)
     s.view("from the second turn", (-5.2, -2.6, 9.6), (4.6, 3.4, 6.2), 15)
-    s.view("at a nest", (.0, 5.8, 5.9), (-3.4, 7.4, 4.5), 16)
+    s.view("at a nest", (-1.2, 5.2, 5.8), (-3.3, 7.2, 4.5), 16)
     s.view("looking down", (4.9, 2.0, 16.1), (-1.4, .2, 0.), 14)
     return s
 
@@ -288,8 +303,11 @@ def roost_in():
         P = np.array([q*math.cos(a), q*math.sin(a), 1.95+.25*math.sin(i*.4)])
         g.feather(m, P, P+(-.05*math.cos(a), -.05*math.sin(a), -R.uniform(.5, .95)), .18, R.choice((0, 6, 3, 1, 2)))
     s.piece("KeptWings", m, kind="furniture")
+    m = mesh.Mesh()
+    g.skylight(m, (0, 0, h+1.9), 1.6)
+    s.piece("SkyRoost", m)
     s.piece("RoostHatchIn", hatch(), kind="furniture", at=(0, 0, h+1.02), door=True, what="up and out")
-    s.door("roost/in", "RoostHatchIn", (0, 0, h+1.0), 0., (.4, -1.0, .02, math.pi), "feather/roost", "up and out", kind="trap", clear=(.7, .7))
+    s.door("roost/in", "RoostHatchIn", (0, 0, 3.3), 0., (.4, -1.0, .02, math.pi), "feather/roost", "up and out", kind="trap", clear=(.7, .7))
     s.fire("bowl", "coals", (.95, 1.35, .36), .6, light_at=[.8, 1.0, .95], shadow=True, fixture="held: a fire bowl on a flat stone")
     s.zone("A", (-2.1, -2.1, 0), (2.1, 2.1, 2.2), 2.2)
     s.light("hole", (0., 0., 3.3), 6., (.92, .94, .98), 1.6, True, "daylight", "the hole they come in by")

@@ -6,7 +6,7 @@ import numpy as np
 import deep
 import growth as g
 from base import Space, carved
-from stock import CRYSTAL, FLOW, JUNGLE, LEAF, LIME, LOAM, cells, SHINGLE, ease, mesh, rand
+from stock import CHAR, FLOW, JUNGLE, LEAF, LIME, LOAM, MOULD, cells, SHINGLE, ease, mesh, rand
 from lite.hollow import Hollow
 
 RIVER = -.45                                 # the water in the cavern
@@ -35,7 +35,7 @@ def caps_store(s):
 
 def cavern():
     C = deep.JUNGLE
-    H = Hollow((-37, -23.5, -5), (35, 23, 19.4), C.rock(seed=23), h=.23)
+    H = Hollow((-37, -23.5, -5), (37.4, 23, 19.4), C.rock(seed=23), h=.23)
     H.port((-35.4, -5, 3.2), (-1, 0), "walk").port((9, -21.8, 3.0), (0, -1), "walk").port((15, 21.2, 1.3), (0, 1), "crawl").port((-20, -21.6, -2.2), (0, -1), (5.4, 5.2))
     H.room((0, 0, 0), (25.5, 17.), 14.5, bed=bed, seed=3, bays=.085)
     H.way([(-35.4, -5, 3.2), (-30, -4.4, 3.2), (-25.5, -3.2, 3.0), (-20, -2.5, 1.2), (-16, -3, .5)], ["walk", "walk", (4.4, 4.5), (6, 6), (6, 6)])
@@ -74,7 +74,7 @@ def den():
     C = deep.CLAY
     H = Hollow((8.5, 20.8, -3.5), (25.5, 39, 6.2), C.rock(seed=8), h=.15)
     H.port((15, 21.2, 1.3), (0, -1), "crawl")
-    H.way([(15, 21.2, 1.3), (15.3, 24, .9), (16.4, 27.4, -.1)], ["crawl", (2.1, 2.2), (2.6, 2.4)], square=2.).room((17, 32, -.4), (6., 5.), 3.9, bed=lambda x, y: -.45+.55*ease(np.hypot((x-17)/6, (y-32)/5), .45, 1.), shape=Hollow.DOME, seed=2, bays=.05)
+    H.way([(15, 21.2, 1.3), (15.3, 24, .9), (16.4, 27.4, .1)], ["crawl", (2.1, 2.2), (2.6, 2.4)], square=2.).room((17, 32, -.1), (6., 5.), 3.9, bed=lambda x, y: -.15+.5*ease(np.hypot((x-17)/6, (y-32)/5), .45, 1.), shape=Hollow.DOME, seed=2, bays=.05)
     V = H.cut(8200)
     return H, V
 
@@ -159,11 +159,17 @@ def under_jungle():
     # the way in and the ways on
     s.piece("DarkWest", dark("walk"), at=(-35.3, -5, 3.2), yaw=math.pi/2, door=True, what="up to the wood")
     s.piece("DarkRiver", dark((5.4, 5.2)), at=(-20, -21.5, -2.2), yaw=math.pi, door=True, what="with the river, to the storm pool")
-    lime_gallery(s)
     burrow(s)
-    s.water += [dict(id="river", level=RIVER, outline=[(-26, -23.4), (29, -23.4), (29, 22), (-26, 22)], what="a slow river, brown and clear, knee deep at its banks and over a man's head in the middle", tint=(.20, .26, .16, 1)),
-                dict(id="lime-pool", level=2.75, outline=[(2.4, -39), (17.6, -39), (17.6, -26), (2.4, -26)], what="still water, milk white with lime", tint=(.42, .52, .46, 1))]
+    s.water.append(dict(id="river", level=RIVER, outline=[(-26, -23.4), (29, -23.4), (29, 22), (-26, 22)], what="a slow river, brown and clear, knee deep at its banks and over a man's head in the middle", tint=(.20, .26, .16, 1)))
+    s.piece("DarkLime", dark("walk"), at=(9, -21.7, 3.0), yaw=math.pi, door=True, what="to the lime gallery")
+    s.door("jungle/lime", "DarkLime", (9, -21.7, 3.0), math.pi, (9, -19.6, 3.05, 0.), "lime/in", "to the lime gallery", clear=(2.6, 2.9))
     s.falls.append(dict(id="fall", top=(20.4, 6.6, 5.0), foot=(18.4, 6., RIVER), wide=2.6, turn=math.radians(107), what="the river comes in over a lip of rock"))
+    m = mesh.Mesh()
+    g.waterfall(m, (20.6, 6.7, 5.05), (18.3, 5.9, RIVER-.1), 2.9, math.radians(107), R)
+    s.piece("RiverFall", m, kind="furniture")
+    m = mesh.Mesh()
+    g.skylight(m, (4.5, 5, 19.2), 6.2)
+    s.piece("SkyJungle", m)
     s.light("sky", (4.5, 5, 15.2), 26., (.90, 1., .84), 13., True, "daylight", "the hole in the roof")
     s.light("sky-foot", (4., 4.6, 3.2), 15., (.74, .92, .58), 3.4, False, "daylight", "the day that lands on the bank")
     for x, y, h in [(4.4, 8.6, 1.3), (6.2, 9.4, 1.1), (2.6, 10., 1.2), (7.6, 7.2, .9), (-.6, 8.4, 1.2), (9.6, 9.4, 1.0), (-11, 8.4, .9), (-7.4, 8.8, 1.1), (3.2, -4.2, 1.1), (5.2, -5., .9), (8.6, -5.4, 1.2), (-1.6, -7.2, 1.), (11.4, -6.2, .8), (-13.6, -10.2, .9), (-17., 4.4, .8), (14.6, 11.8, .9), (1., 13.4, .8), (12.8, 6.8, .8)]:
@@ -174,15 +180,14 @@ def under_jungle():
         z = H.drop((x, y, 3.2))
         s.plant(k, (x, y, (z or 1)-.04), h, h*.45)
     s.ambient = (.062, .080, .060), (.034, .036, .022), (.048, .060, .046)
-    s.fog = dict(near=6., far=62., most=.42, colour=(.22, .31, .26))
+    s.fog = dict(near=12., far=95., most=.30, colour=(.13, .19, .15))
     s.extra.update(exposure=1.1, haze=.007)
     s.door("jungle/west", "DarkWest", (-35.3, -5, 3.2), -math.pi/2, (-33.4, -5, 3.25, -math.pi/2), "jungle/mouth", "up to the wood", clear=(2.6, 2.9))
-    s.door("jungle/river", "DarkRiver", (-20, -21.5, -2.2), math.pi, (-19.4, -17.8, RIVER, 0.), "storm/north", "with the river", clear=(5.4, 5.2))
+    s.door("jungle/river", "DarkRiver", (-20, -21.5, -2.2), math.pi, (-19.6, -19.2, H.drop((-19.6, -19.2, 0.)), 0.), "storm/north", "with the river", clear=(5.4, 5.2))
     s.view("from the landing", (-26.4, -3.6, 4.85), (4, 4, 4.2), 17)
     s.view("from the bridge", (-1.5, -8.6, 5.9), (5, 9, 4.2), 17)
     s.view("from the bank", (15.2, -2.6, 2.5), (-4, 7, 4.2), 17)
     s.view("under the hole", (-3.6, 9.4, 2.3), (7, 4, 8.5), 15)
-    s.view("among the limed dead", (9., -24.8, 4.6), (10.6, -34, 3.9), 17)
     s.view("the beast's den", (15.9, 28.6, 1.5), (18.4, 34, .2), 15)
     return s
 
@@ -192,12 +197,20 @@ def dark(size):
     from lite import hollow
     w, h = hollow.WAYS[size] if isinstance(size, str) else size
     m = mesh.Mesh()
-    m.quad(CRYSTAL, (-w/2-.3, .0, -.3), (w/2+.3, .0, -.3), (w/2+.3, .0, h+.3), (-w/2-.3, .0, h+.3), [(0, 0)]*4, .0)
+    m.quad(CHAR, (-w/2-.3, .0, -.3), (w/2+.3, .0, -.3), (w/2+.3, .0, h+.3), (-w/2-.3, .0, h+.3), [(0, 0)]*4, .0)
     return m
 
 
-def lime_gallery(s):
+def lime_gallery():
+    s = Space("LimeGallery", "The gallery of the limed dead", "A spring full of lime runs down over whoever died here and turns them to stone. The newest can still be recognised.", "jungle", people="nobody")
     C, R = deep.LIME, rand("lime gallery")
+    s.piece("DarkLimeIn", dark("walk"), at=(9, -21.9, 3.0), yaw=0., door=True, what="back to the wood")
+    s.door("lime/in", "DarkLimeIn", (9, -21.9, 3.0), 0., (9.1, -24., 3.05, math.pi), "jungle/lime", "back to the wood", clear=(2.6, 2.9))
+    s.water.append(dict(id="lime-pool", level=2.75, outline=[(2.4, -39), (17.6, -39), (17.6, -26), (2.4, -26)], what="still water, milk white with lime", tint=(.42, .52, .46, 1)))
+    s.ambient = (.085, .092, .078), (.050, .052, .044), (.066, .070, .060)
+    s.extra.update(exposure=1.25, haze=.006)
+    s.view("among the limed dead", (9., -24.8, 4.6), (10.6, -34, 3.9), 17)
+    s.view("across the pool", (15.4, -29.2, 4.6), (6.2, -36.4, 4.0), 17)
     H, V = carved("lime", limes)
     s.shell("LimeRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=2.7)*np.array([1.04, 1.0, .94]), 0, 1), cell=None)
     m = mesh.Mesh()
@@ -217,6 +230,7 @@ def lime_gallery(s):
     for x, y in ((6.8, -34.8), (13., -32.2), (9.8, -36.6)):
         g.sprouts(m, H, (x, y, (H.drop((x, y, 5)) or 3)), R, 26, 1.3, (.05, .16))
     s.piece("LimeSprouts", m, kind="plant" if m.count < 1790 else "room")
+    return s
 
 
 def burrow(s):
@@ -224,15 +238,16 @@ def burrow(s):
     H, V = carved("burrow", den)
     c = C.colour(V)
     claw = np.sin(V.V[:, 2]*9+V.V[:, 0]*3.1+V.V[:, 1]*2.7) > .35
-    s.shell("BurrowClay", V, *C.sheets, colour=np.where(claw[:, None] & (V.N[:, 2:] < .6), c*.80, c), cell=None)
+    s.shell("BurrowClay", V, *C.sheets, colour=np.where(claw[:, None] & (V.N[:, 2:] < .6), c*.80, c), cell=None, rim={MOULD: .1},
+            pick=lambda q, n, up: np.where((n[:, 2] < .7) & (np.sin(q[:, 0]*4.1+q[:, 2]*3.)*np.sin(q[:, 1]*3.7-q[:, 2]*2.2) > -.25) & ((np.linalg.norm(q-(12.4, 29.6, 1.2), axis=1) < 1.9) | (np.linalg.norm(q-(20.6, 35.6, 1.4), axis=1) < 1.7) | (np.linalg.norm(q-(18.6, 27.6, 2.4), axis=1) < 1.2)), MOULD, ""))
     m = mesh.Mesh()
-    g.castskin(m, [(14.8, 22.6, 1.45), (15.2, 24.6, 1.0), (16.0, 27, .15), (14.6, 29.6, -.25), (13.2, 32.4, -.2), (14.4, 35, -.1)], .42, R)
+    g.castskin(m, [(14.8, 22.6, 1.45), (15.2, 24.6, 1.0), (16.0, 27, .3), (14.6, 29.6, .06), (13.2, 32.4, .1), (14.4, 35, .15)], .42, R)
     s.piece("CastSkin", m, kind="furniture")
     m = mesh.Mesh()
-    g.nest(m, (18.4, 33.4, -.42), 1.7, R, 90, .22, 0)
+    g.nest(m, (18.4, 33.4, -.14), 1.7, R, 90, .22, 0)
     for i in range(6):
         a = i*2.4
-        g.egg(m, (18.4+.62*math.sqrt(i/3)*math.cos(a), 33.4+.62*math.sqrt(i/3)*math.sin(a), -.22), R.uniform(.42, .54), R, False)
+        g.egg(m, (18.4+.62*math.sqrt(i/3)*math.cos(a), 33.4+.62*math.sqrt(i/3)*math.sin(a), .06), R.uniform(.42, .54), R, False)
     s.piece("BurrowNest", m, kind="furniture")
     m = mesh.Mesh()
     for i in range(9):
@@ -242,8 +257,8 @@ def burrow(s):
     s.light("burrow-mould", (13.4, 29.4, 1.2), 5.5, (.52, .95, .42), .75, True, fixture="mould on the clay")
     s.light("burrow-back", (19.6, 35, 1.4), 5., (.52, .95, .42), .6, fixture="mould on the clay")
     s.extra["mould"] = True
-    s.held("bones-1", "Dawnguard.esm:00E3E3", (20.6, 29.8, -.3), .6, "what the snakes have eaten: a heap of bones, trodden in", .5)
-    s.held("bones-2", "Skyrim.esm:0AF5FB", (15.4, 34.6, -.35), 1.9, "a hunter, who got as far as the eggs")
+    s.held("bones-1", "Dawnguard.esm:00E3E3", (20.6, 29.8, .0), .6, "what the snakes have eaten: a heap of bones, trodden in", .5)
+    s.held("bones-2", "Skyrim.esm:0AF5FB", (15.4, 34.6, .0), 1.9, "a hunter, who got as far as the eggs")
 
 
 def basin(x, y):
@@ -310,14 +325,17 @@ def storm_pool():
     s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -2.2), yaw=0., door=True, what="back with the river")
     s.piece("DarkEast", dark("walk"), at=(23.3, -7.5, 1.6), yaw=-math.pi/2, door=True, what="out to the river bank")
     s.water.append(dict(id="pool", level=0., outline=[(-21, -17), (22, -17), (22, 27), (-21, 27)], what="still water over the eggs, clear, with a deep at the east side", tint=(.10, .17, .26, 1)))
+    m = mesh.Mesh()
+    g.skylight(m, (-3, -2, 14.8), 1.7)
+    s.piece("SkyCrack", m)
     s.light("crack", (-3., -2., 9.6), 9., (.72, .84, .92), 1.8, True, "daylight", "a crack in the roof, choked with roots")
     s.light("way-out", (18.5, -7.4, 3.2), 6., (.66, .80, .86), 1.1, False, "daylight", "the day down the way out")
     s.ambient = (.052, .070, .110), (.030, .038, .058), (.042, .056, .086)
-    s.fog = dict(near=6., far=50., most=.35, colour=(.08, .13, .22))
+    s.fog = dict(near=6., far=50., most=.22, colour=(.05, .09, .16))
     s.extra.update(exposure=1.0, haze=.006)
     s.held("bones", "Dawnguard.esm:00E3E3", (-13.2, 1.2, .45), 1.2, "what the beasts have eaten", .45)
     s.held("chest", "Skyrim.esm:0AF5FB", (2.4, 9.9, 3.2), .4, "the last of the hunters, who died on the high shelf")
-    s.door("storm/north", "DarkNorth", (-7, 26.3, -2.2), 0., (-7.2, 22.6, 0., math.pi), "jungle/river", "back with the river", clear=(5.4, 5.2))
+    s.door("storm/north", "DarkNorth", (-7, 26.3, -2.2), 0., (-7.1, 24.2, H.drop((-7.1, 24.2, 0.)), math.pi), "jungle/river", "back with the river", clear=(5.4, 5.2))
     s.door("storm/east", "DarkEast", (23.3, -7.5, 1.6), -math.pi/2, (20.6, -7.4, 1.6, math.pi/2), "jungle/bank", "out to the river bank", clear=(2.6, 2.9))
     s.view("from the way out", (14.6, -6.4, 2.9), (-6, 0, .8), 16)
     s.view("from the high shelf", (6.8, 8.6, 4.8), (-6, -4, .3), 17)
@@ -405,7 +423,7 @@ def jungle_mouth():
         k, h = R.choice((("fern", R.uniform(.7, 1.3)), ("leafy", R.uniform(.8, 1.9)), ("fern", 1.), ("palm", R.uniform(1.2, 2.4)), ("shrub", R.uniform(.8, 1.5))))
         s.plant(k, (x, y, z-.03), h)
     s.ground = (-90, -90, 90, 90, around, LOAM)
-    s.door("jungle/mouth", "DarkMouth", (-28.3, 5.6, -4.0), -math.pi/2, (-26.2, 5.2, -4.0, -math.pi/2), "jungle/west", "down into the wood under the ground", clear=(2.6, 2.9))
+    s.door("jungle/mouth", "DarkMouth", (-28.3, 5.6, -4.0), -math.pi/2, (-25.6, 5.1, H.drop((-25.6, 5.1, -3.)), -math.pi/2), "jungle/west", "down into the wood under the ground", clear=(2.6, 2.9))
     s.door("jungle/bank", "DarkBank", (13.4, -9.7, -3.6), math.pi, (13.3, -12.2, -3.7, math.pi), "storm/east", "in to the storm pool", clear=(2.6, 2.9))
     s.extra.update(sun=(32, 245), haze=0.)
     s.view("the cleft", (-9.6, 1.4, -1.6), (-22, 4.6, -2.6), 20)

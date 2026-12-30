@@ -102,7 +102,7 @@
   "hi": [
    25.28,
    11.04,
-   8.05
+   9.3
   ]
  },
  "zones": [
@@ -219,8 +219,8 @@
     3.0,
     1.753
    ],
-   "light": true,
-   "shadow": true,
+   "light": false,
+   "why": "the lamps on the floor light it",
    "fixture": "built in"
   },
   {
@@ -334,7 +334,7 @@
  ],
  "held": [],
  "people": [],
- "water": [
+ "waters": [
   {
    "id": "pool",
    "level": 0.45,
@@ -366,6 +366,7 @@
   }
  ],
  "falls": [],
+ "water": 0.45,
  "views": {
   "under the shells": [
    [
@@ -494,13 +495,13 @@
   },
   {
    "id": "show-wild-deep/EarCave/6",
-   "mesh": "ARGWilPilotCharts",
+   "mesh": "ARGWilPilotChart1",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.0,
-    0.0,
-    0.0
+    21.4,
+    5.4,
+    0.8266
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -508,6 +509,48 @@
   },
   {
    "id": "show-wild-deep/EarCave/7",
+   "mesh": "ARGWilPilotChart2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    22.6,
+    2.6,
+    0.8755
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/8",
+   "mesh": "ARGWilPilotChart3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    20.6,
+    0.1,
+    0.7293
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/9",
+   "mesh": "ARGWilPilotChart4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    18.6,
+    6.6,
+    -0.1386
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/10",
    "mesh": "ARGWilDarkEarIn",
    "type": "DOOR",
    "slot": null,
@@ -521,7 +564,21 @@
    "section": "show-wild-deep/EarCave"
   },
   {
-   "id": "show-wild-deep/EarCave/8",
+   "id": "show-wild-deep/EarCave/11",
+   "mesh": "ARGWilSkyChart",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/EarCave"
+  },
+  {
+   "id": "show-wild-deep/EarCave/12",
    "mesh": "ARGWilShellBowl",
    "type": "STAT",
    "slot": null,
@@ -536,10 +593,10 @@
   }
  ],
  "cost": {
-  "triangles": 47777,
-  "draws": 16,
-  "placed": 9,
-  "models": 9,
+  "triangles": 49131,
+  "draws": 23,
+  "placed": 13,
+  "models": 13,
   "solids": 843
  }
 }

@@ -1,0 +1,2510 @@
+{
+ "ARGWilSeaCliffA0": {
+  "model": "Argonia\\WildDeep\\ARGWilSeaCliffA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2135,
+   -1785,
+   -269,
+   -613,
+   -253,
+   110
+  ]
+ },
+ "ARGWilSeaCliffA1": {
+  "model": "Argonia\\WildDeep\\ARGWilSeaCliffA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2135,
+   -397,
+   95,
+   -625,
+   993,
+   1456
+  ]
+ },
+ "ARGWilSeaCliffB0": {
+  "model": "Argonia\\WildDeep\\ARGWilSeaCliffB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -701,
+   -1785,
+   -271,
+   850,
+   -252,
+   110
+  ]
+ },
+ "ARGWilSeaCliffB1": {
+  "model": "Argonia\\WildDeep\\ARGWilSeaCliffB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -709,
+   -361,
+   -160,
+   850,
+   993,
+   1455
+  ]
+ },
+ "ARGWilSeaCliffC0": {
+  "model": "Argonia\\WildDeep\\ARGWilSeaCliffC0.nif",
+  "sig": "STAT",
+  "obnd": [
+   749,
+   -1785,
+   -271,
+   2140,
+   -277,
+   114
+  ]
+ },
+ "ARGWilSeaCliffC1": {
+  "model": "Argonia\\WildDeep\\ARGWilSeaCliffC1.nif",
+  "sig": "STAT",
+  "obnd": [
+   751,
+   -372,
+   95,
+   2140,
+   993,
+   1346
+  ]
+ },
+ "ARGWilShoreStones": {
+  "model": "Argonia\\WildDeep\\ARGWilShoreStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2115,
+   -1228,
+   -266,
+   2159,
+   951,
+   287
+  ]
+ },
+ "ARGWilCliffGreen": {
+  "model": "Argonia\\WildDeep\\ARGWilCliffGreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1469,
+   -98,
+   157,
+   1396,
+   232,
+   1279
+  ]
+ },
+ "ARGWilClamA": {
+  "model": "Argonia\\WildDeep\\ARGWilClamA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -266,
+   -441,
+   -81,
+   266,
+   4,
+   291
+  ]
+ },
+ "ARGWilSternA": {
+  "model": "Argonia\\WildDeep\\ARGWilSternA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -147,
+   -451,
+   -81,
+   144,
+   7,
+   255
+  ]
+ },
+ "ARGWilClamB": {
+  "model": "Argonia\\WildDeep\\ARGWilClamB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -178,
+   -292,
+   -57,
+   178,
+   5,
+   224
+  ]
+ },
+ "ARGWilSternB": {
+  "model": "Argonia\\WildDeep\\ARGWilSternB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -175,
+   -507,
+   -81,
+   171,
+   7,
+   282
+  ]
+ },
+ "ARGWilClamC": {
+  "model": "Argonia\\WildDeep\\ARGWilClamC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -355,
+   -591,
+   -105,
+   355,
+   3,
+   364
+  ]
+ },
+ "ARGWilBowC": {
+  "model": "Argonia\\WildDeep\\ARGWilBowC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -128,
+   -507,
+   -81,
+   128,
+   7,
+   294
+  ]
+ },
+ "ARGWilWalkLow": {
+  "model": "Argonia\\WildDeep\\ARGWilWalkLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1617,
+   -383,
+   -10,
+   -356,
+   -2,
+   335
+  ]
+ },
+ "ARGWilWalkMid": {
+  "model": "Argonia\\WildDeep\\ARGWilWalkMid.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1567,
+   -120,
+   154,
+   -319,
+   47,
+   656
+  ]
+ },
+ "ARGWilWalkHigh": {
+  "model": "Argonia\\WildDeep\\ARGWilWalkHigh.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1474,
+   -221,
+   751,
+   -1060,
+   -109,
+   956
+  ]
+ },
+ "ARGWilWalkRight": {
+  "model": "Argonia\\WildDeep\\ARGWilWalkRight.nif",
+  "sig": "STAT",
+  "obnd": [
+   341,
+   -185,
+   -15,
+   1470,
+   55,
+   320
+  ]
+ },
+ "ARGWilWalkFront": {
+  "model": "Argonia\\WildDeep\\ARGWilWalkFront.nif",
+  "sig": "STAT",
+  "obnd": [
+   599,
+   -401,
+   96,
+   1520,
+   -101,
+   677
+  ]
+ },
+ "ARGWilWalkTop": {
+  "model": "Argonia\\WildDeep\\ARGWilWalkTop.nif",
+  "sig": "STAT",
+  "obnd": [
+   242,
+   -123,
+   821,
+   1295,
+   128,
+   1028
+  ]
+ },
+ "ARGWilStackLadders": {
+  "model": "Argonia\\WildDeep\\ARGWilStackLadders.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1167,
+   -315,
+   578,
+   1307,
+   -37,
+   977
+  ]
+ },
+ "ARGWilSprayBridge": {
+  "model": "Argonia\\WildDeep\\ARGWilSprayBridge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -342,
+   -377,
+   523,
+   398,
+   -8,
+   690
+  ]
+ },
+ "ARGWilStackProps": {
+  "model": "Argonia\\WildDeep\\ARGWilStackProps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1387,
+   -533,
+   70,
+   1227,
+   130,
+   932
+  ]
+ },
+ "ARGWilStackMasts": {
+  "model": "Argonia\\WildDeep\\ARGWilStackMasts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -764,
+   -480,
+   433,
+   834,
+   -67,
+   1499
+  ]
+ },
+ "ARGWilCapstan": {
+  "model": "Argonia\\WildDeep\\ARGWilCapstan.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -105,
+   -1,
+   105,
+   105,
+   89
+  ]
+ },
+ "ARGWilAnchor": {
+  "model": "Argonia\\WildDeep\\ARGWilAnchor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -50,
+   -5,
+   54,
+   50,
+   143
+  ]
+ },
+ "ARGWilHalfHull": {
+  "model": "Argonia\\WildDeep\\ARGWilHalfHull.nif",
+  "sig": "STAT",
+  "obnd": [
+   -194,
+   -58,
+   -14,
+   194,
+   58,
+   64
+  ]
+ },
+ "ARGWilLandingJetty": {
+  "model": "Argonia\\WildDeep\\ARGWilLandingJetty.nif",
+  "sig": "STAT",
+  "obnd": [
+   714,
+   -1159,
+   -253,
+   924,
+   -460,
+   161
+  ]
+ },
+ "ARGWilDryingLines": {
+  "model": "Argonia\\WildDeep\\ARGWilDryingLines.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1405,
+   -649,
+   33,
+   1306,
+   -294,
+   788
+  ]
+ },
+ "ARGWilClamDoor": {
+  "model": "Argonia\\WildDeep\\ARGWilClamDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -47,
+   -9,
+   1,
+   43,
+   5,
+   147
+  ]
+ },
+ "ARGWilSternDoor": {
+  "model": "Argonia\\WildDeep\\ARGWilSternDoor.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -47,
+   -9,
+   1,
+   42,
+   5,
+   147
+  ]
+ },
+ "ARGWilDarkEar": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkEar.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilClamHouseShell": {
+  "model": "Argonia\\WildDeep\\ARGWilClamHouseShell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -432,
+   -545,
+   -4,
+   432,
+   203,
+   371
+  ]
+ },
+ "ARGWilClamHouseRock": {
+  "model": "Argonia\\WildDeep\\ARGWilClamHouseRock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -333,
+   5,
+   0,
+   387,
+   537,
+   232
+  ]
+ },
+ "ARGWilClamHouseFrame": {
+  "model": "Argonia\\WildDeep\\ARGWilClamHouseFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -231,
+   -179,
+   -5,
+   231,
+   14,
+   188
+  ]
+ },
+ "ARGWilChartShell": {
+  "model": "Argonia\\WildDeep\\ARGWilChartShell.nif",
+  "sig": "STAT",
+  "obnd": [
+   134,
+   -277,
+   1,
+   180,
+   -153,
+   119
+  ]
+ },
+ "ARGWilKinShells": {
+  "model": "Argonia\\WildDeep\\ARGWilKinShells.nif",
+  "sig": "STAT",
+  "obnd": [
+   -145,
+   113,
+   98,
+   -35,
+   244,
+   226
+  ]
+ },
+ "ARGWilStoneHearth": {
+  "model": "Argonia\\WildDeep\\ARGWilStoneHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -76,
+   -33,
+   0,
+   76,
+   41,
+   31
+  ]
+ },
+ "ARGWilClamDoorIn": {
+  "model": "Argonia\\WildDeep\\ARGWilClamDoorIn.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -47,
+   -9,
+   1,
+   43,
+   5,
+   147
+  ]
+ },
+ "ARGWilSternCabinShell": {
+  "model": "Argonia\\WildDeep\\ARGWilSternCabinShell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -217,
+   -619,
+   -81,
+   217,
+   7,
+   273
+  ]
+ },
+ "ARGWilSternDoorIn": {
+  "model": "Argonia\\WildDeep\\ARGWilSternDoorIn.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -47,
+   -9,
+   1,
+   42,
+   5,
+   147
+  ]
+ },
+ "ARGWilWindowSeat": {
+  "model": "Argonia\\WildDeep\\ARGWilWindowSeat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -150,
+   -594,
+   0,
+   148,
+   -549,
+   34
+  ]
+ },
+ "ARGWilShipStove": {
+  "model": "Argonia\\WildDeep\\ARGWilShipStove.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -32,
+   0,
+   37,
+   68,
+   171
+  ]
+ },
+ "ARGWilEarRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilEarRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -632,
+   -532,
+   -277,
+   1770,
+   773,
+   564
+  ]
+ },
+ "ARGWilEarStones": {
+  "model": "Argonia\\WildDeep\\ARGWilEarStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -619,
+   -376,
+   -264,
+   1757,
+   696,
+   154
+  ]
+ },
+ "ARGWilEarShells1": {
+  "model": "Argonia\\WildDeep\\ARGWilEarShells1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -386,
+   79,
+   134,
+   -105,
+   452,
+   480
+  ]
+ },
+ "ARGWilEarShells2": {
+  "model": "Argonia\\WildDeep\\ARGWilEarShells2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -305,
+   -23,
+   128,
+   37,
+   386,
+   514
+  ]
+ },
+ "ARGWilEarShells3": {
+  "model": "Argonia\\WildDeep\\ARGWilEarShells3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -174,
+   493,
+   132,
+   370,
+   525,
+   410
+  ]
+ },
+ "ARGWilEarShells4": {
+  "model": "Argonia\\WildDeep\\ARGWilEarShells4.nif",
+  "sig": "STAT",
+  "obnd": [
+   171,
+   -13,
+   140,
+   440,
+   203,
+   504
+  ]
+ },
+ "ARGWilPilotChart1": {
+  "model": "Argonia\\WildDeep\\ARGWilPilotChart1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -44,
+   -50,
+   0,
+   24,
+   34,
+   96
+  ]
+ },
+ "ARGWilPilotChart2": {
+  "model": "Argonia\\WildDeep\\ARGWilPilotChart2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -62,
+   1,
+   4,
+   60,
+   113
+  ]
+ },
+ "ARGWilPilotChart3": {
+  "model": "Argonia\\WildDeep\\ARGWilPilotChart3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -61,
+   -43,
+   1,
+   36,
+   65,
+   130
+  ]
+ },
+ "ARGWilPilotChart4": {
+  "model": "Argonia\\WildDeep\\ARGWilPilotChart4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -54,
+   -25,
+   0,
+   49,
+   5,
+   96
+  ]
+ },
+ "ARGWilDarkEarIn": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkEarIn.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilShellBowl": {
+  "model": "Argonia\\WildDeep\\ARGWilShellBowl.nif",
+  "sig": "STAT",
+  "obnd": [
+   -32,
+   -30,
+   -8,
+   32,
+   29,
+   66
+  ]
+ },
+ "ARGWilWhiteCliffA0": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2065,
+   -1750,
+   -34,
+   -628,
+   -322,
+   1003
+  ]
+ },
+ "ARGWilWhiteCliffA1": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2065,
+   -384,
+   -22,
+   -597,
+   1121,
+   1246
+  ]
+ },
+ "ARGWilWhiteCliffA2": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffA2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2065,
+   984,
+   115,
+   -593,
+   1766,
+   1283
+  ]
+ },
+ "ARGWilWhiteCliffB0": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -732,
+   -1750,
+   -35,
+   765,
+   -314,
+   1003
+  ]
+ },
+ "ARGWilWhiteCliffB1": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -710,
+   -384,
+   -29,
+   785,
+   1109,
+   1225
+  ]
+ },
+ "ARGWilWhiteCliffB2": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -716,
+   1005,
+   121,
+   768,
+   1766,
+   1311
+  ]
+ },
+ "ARGWilWhiteCliffC0": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffC0.nif",
+  "sig": "STAT",
+  "obnd": [
+   693,
+   -1750,
+   -37,
+   2080,
+   -321,
+   95
+  ]
+ },
+ "ARGWilWhiteCliffC1": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffC1.nif",
+  "sig": "STAT",
+  "obnd": [
+   680,
+   -387,
+   -7,
+   2080,
+   1117,
+   1220
+  ]
+ },
+ "ARGWilWhiteCliffC2": {
+  "model": "Argonia\\WildDeep\\ARGWilWhiteCliffC2.nif",
+  "sig": "STAT",
+  "obnd": [
+   690,
+   986,
+   157,
+   2080,
+   1766,
+   1303
+  ]
+ },
+ "ARGWilCliffStones": {
+  "model": "Argonia\\WildDeep\\ARGWilCliffStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2105,
+   -1166,
+   -9,
+   2123,
+   1713,
+   295
+  ]
+ },
+ "ARGWilNestWide": {
+  "model": "Argonia\\WildDeep\\ARGWilNestWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -125,
+   -123,
+   -16,
+   139,
+   127,
+   49
+  ]
+ },
+ "ARGWilNestSmall": {
+  "model": "Argonia\\WildDeep\\ARGWilNestSmall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -83,
+   -88,
+   -9,
+   92,
+   99,
+   39
+  ]
+ },
+ "ARGWilStolenCloth": {
+  "model": "Argonia\\WildDeep\\ARGWilStolenCloth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1061,
+   249,
+   138,
+   980,
+   578,
+   974
+  ]
+ },
+ "ARGWilRoostGreat": {
+  "model": "Argonia\\WildDeep\\ARGWilRoostGreat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -249,
+   -247,
+   -37,
+   246,
+   244,
+   337
+  ]
+ },
+ "ARGWilRoostBrow": {
+  "model": "Argonia\\WildDeep\\ARGWilRoostBrow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -197,
+   -195,
+   -37,
+   195,
+   197,
+   311
+  ]
+ },
+ "ARGWilWingRight": {
+  "model": "Argonia\\WildDeep\\ARGWilWingRight.nif",
+  "sig": "STAT",
+  "obnd": [
+   -26,
+   -33,
+   -340,
+   1046,
+   18,
+   479
+  ]
+ },
+ "ARGWilWingLeft": {
+  "model": "Argonia\\WildDeep\\ARGWilWingLeft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1048,
+   -33,
+   -308,
+   26,
+   18,
+   479
+  ]
+ },
+ "ARGWilWingFrame": {
+  "model": "Argonia\\WildDeep\\ARGWilWingFrame.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1008,
+   -1032,
+   893,
+   -560,
+   -844,
+   1375
+  ]
+ },
+ "ARGWilFeatherPole": {
+  "model": "Argonia\\WildDeep\\ARGWilFeatherPole.nif",
+  "sig": "STAT",
+  "obnd": [
+   -62,
+   -14,
+   -36,
+   61,
+   17,
+   323
+  ]
+ },
+ "ARGWilPerch": {
+  "model": "Argonia\\WildDeep\\ARGWilPerch.nif",
+  "sig": "STAT",
+  "obnd": [
+   -152,
+   -37,
+   -29,
+   113,
+   22,
+   105
+  ]
+ },
+ "ARGWilFeatherBridge": {
+  "model": "Argonia\\WildDeep\\ARGWilFeatherBridge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -791,
+   -483,
+   953,
+   -602,
+   554,
+   1280
+  ]
+ },
+ "ARGWilRopeLadder": {
+  "model": "Argonia\\WildDeep\\ARGWilRopeLadder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -457,
+   -730,
+   601,
+   -404,
+   -719,
+   1006
+  ]
+ },
+ "ARGWilHideFly": {
+  "model": "Argonia\\WildDeep\\ARGWilHideFly.nif",
+  "sig": "STAT",
+  "obnd": [
+   -89,
+   879,
+   1148,
+   386,
+   1230,
+   1415
+  ]
+ },
+ "ARGWilRoostHatchOut": {
+  "model": "Argonia\\WildDeep\\ARGWilRoostHatchOut.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -47,
+   -46,
+   -68,
+   47,
+   46,
+   12
+  ]
+ },
+ "ARGWilDarkCleft": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkCleft.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilDarkHead": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkHead.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilShaftRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilShaftRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -704,
+   -798,
+   -179,
+   819,
+   981,
+   1513
+  ]
+ },
+ "ARGWilShaftStones": {
+  "model": "Argonia\\WildDeep\\ARGWilShaftStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -520,
+   -763,
+   -171,
+   565,
+   589,
+   1030
+  ]
+ },
+ "ARGWilShaftGreen": {
+  "model": "Argonia\\WildDeep\\ARGWilShaftGreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -478,
+   -452,
+   821,
+   526,
+   452,
+   1417
+  ]
+ },
+ "ARGWilShaftRoots": {
+  "model": "Argonia\\WildDeep\\ARGWilShaftRoots.nif",
+  "sig": "STAT",
+  "obnd": [
+   -507,
+   -522,
+   8,
+   538,
+   517,
+   1336
+  ]
+ },
+ "ARGWilDarkFoot": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkFoot.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilDarkTop": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkTop.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilRoostHouseShell": {
+  "model": "Argonia\\WildDeep\\ARGWilRoostHouseShell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -288,
+   -293,
+   -38,
+   289,
+   287,
+   351
+  ]
+ },
+ "ARGWilRoostSill": {
+  "model": "Argonia\\WildDeep\\ARGWilRoostSill.nif",
+  "sig": "STAT",
+  "obnd": [
+   -237,
+   -231,
+   3,
+   235,
+   230,
+   169
+  ]
+ },
+ "ARGWilHammock": {
+  "model": "Argonia\\WildDeep\\ARGWilHammock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -162,
+   -62,
+   79,
+   -86,
+   72,
+   161
+  ]
+ },
+ "ARGWilKeptWings": {
+  "model": "Argonia\\WildDeep\\ARGWilKeptWings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -94,
+   108,
+   56,
+   213,
+   241,
+   155
+  ]
+ },
+ "ARGWilRoostHatchIn": {
+  "model": "Argonia\\WildDeep\\ARGWilRoostHatchIn.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -47,
+   -46,
+   -68,
+   47,
+   46,
+   12
+  ]
+ },
+ "ARGWilYardGroundA0": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2275,
+   -1960,
+   -22,
+   -666,
+   -362,
+   26
+  ]
+ },
+ "ARGWilYardGroundA1": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2275,
+   -471,
+   -160,
+   -676,
+   1172,
+   226
+  ]
+ },
+ "ARGWilYardGroundA2": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundA2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2275,
+   1059,
+   -165,
+   -685,
+   1968,
+   594
+  ]
+ },
+ "ARGWilYardGroundB0": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -771,
+   -1960,
+   -25,
+   848,
+   -356,
+   25
+  ]
+ },
+ "ARGWilYardGroundB1": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -778,
+   -484,
+   -23,
+   840,
+   1159,
+   440
+  ]
+ },
+ "ARGWilYardGroundB2": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundB2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -759,
+   1087,
+   -22,
+   833,
+   1968,
+   512
+  ]
+ },
+ "ARGWilYardGroundC0": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundC0.nif",
+  "sig": "STAT",
+  "obnd": [
+   766,
+   -1960,
+   -24,
+   2282,
+   -386,
+   17
+  ]
+ },
+ "ARGWilYardGroundC1": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundC1.nif",
+  "sig": "STAT",
+  "obnd": [
+   760,
+   -458,
+   -14,
+   2282,
+   1156,
+   960
+  ]
+ },
+ "ARGWilYardGroundC2": {
+  "model": "Argonia\\WildDeep\\ARGWilYardGroundC2.nif",
+  "sig": "STAT",
+  "obnd": [
+   780,
+   1081,
+   -17,
+   2282,
+   1968,
+   287
+  ]
+ },
+ "ARGWilHeadframe": {
+  "model": "Argonia\\WildDeep\\ARGWilHeadframe.nif",
+  "sig": "STAT",
+  "obnd": [
+   -249,
+   -249,
+   -33,
+   359,
+   249,
+   1222
+  ]
+ },
+ "ARGWilHungGallery": {
+  "model": "Argonia\\WildDeep\\ARGWilHungGallery.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -221,
+   -266,
+   1106,
+   221,
+   302
+  ]
+ },
+ "ARGWilGalleryStair": {
+  "model": "Argonia\\WildDeep\\ARGWilGalleryStair.nif",
+  "sig": "STAT",
+  "obnd": [
+   -645,
+   -384,
+   -28,
+   -455,
+   110,
+   307
+  ]
+ },
+ "ARGWilGlassTrunk1": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassTrunk1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -452,
+   -452,
+   -62,
+   458,
+   458,
+   653
+  ]
+ },
+ "ARGWilGlassTrunk2": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassTrunk2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -337,
+   -337,
+   -61,
+   342,
+   342,
+   441
+  ]
+ },
+ "ARGWilGlassTrunk3": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassTrunk3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -298,
+   -298,
+   -61,
+   304,
+   304,
+   349
+  ]
+ },
+ "ARGWilGlassTrunk4": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassTrunk4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -383,
+   -383,
+   -61,
+   388,
+   388,
+   784
+  ]
+ },
+ "ARGWilTrunkHide": {
+  "model": "Argonia\\WildDeep\\ARGWilTrunkHide.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1089,
+   -467,
+   -26,
+   -993,
+   -319,
+   177
+  ]
+ },
+ "ARGWilGlassRoots": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassRoots.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1910,
+   -1076,
+   -35,
+   -687,
+   404,
+   57
+  ]
+ },
+ "ARGWilEverKiln": {
+  "model": "Argonia\\WildDeep\\ARGWilEverKiln.nif",
+  "sig": "STAT",
+  "obnd": [
+   -184,
+   -181,
+   -17,
+   184,
+   181,
+   237
+  ]
+ },
+ "ARGWilRail": {
+  "model": "Argonia\\WildDeep\\ARGWilRail.nif",
+  "sig": "STAT",
+  "obnd": [
+   -7,
+   -47,
+   -2,
+   639,
+   44,
+   14
+  ]
+ },
+ "ARGWilOreCart": {
+  "model": "Argonia\\WildDeep\\ARGWilOreCart.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -40,
+   0,
+   56,
+   40,
+   74
+  ]
+ },
+ "ARGWilOreCartEmpty": {
+  "model": "Argonia\\WildDeep\\ARGWilOreCartEmpty.nif",
+  "sig": "STAT",
+  "obnd": [
+   -56,
+   -40,
+   0,
+   56,
+   40,
+   72
+  ]
+ },
+ "ARGWilSlagHeap": {
+  "model": "Argonia\\WildDeep\\ARGWilSlagHeap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -221,
+   -172,
+   -11,
+   221,
+   173,
+   110
+  ]
+ },
+ "ARGWilSlagHeapSmall": {
+  "model": "Argonia\\WildDeep\\ARGWilSlagHeapSmall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -125,
+   -101,
+   -12,
+   129,
+   104,
+   55
+  ]
+ },
+ "ARGWilOldWheel": {
+  "model": "Argonia\\WildDeep\\ARGWilOldWheel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -88,
+   -11,
+   -4,
+   88,
+   11,
+   169
+  ]
+ },
+ "ARGWilMouthShrine": {
+  "model": "Argonia\\WildDeep\\ARGWilMouthShrine.nif",
+  "sig": "STAT",
+  "obnd": [
+   -126,
+   -32,
+   -3,
+   126,
+   133,
+   221
+  ]
+ },
+ "ARGWilDarkMine": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkMine.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilYardStones": {
+  "model": "Argonia\\WildDeep\\ARGWilYardStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2037,
+   -799,
+   -150,
+   2052,
+   1484,
+   487
+  ]
+ },
+ "ARGWilGlassHomeWall": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassHomeWall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -238,
+   -289,
+   -70,
+   221,
+   267,
+   449
+  ]
+ },
+ "ARGWilGlassHomeFloors": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassHomeFloors.nif",
+  "sig": "STAT",
+  "obnd": [
+   -253,
+   -238,
+   -4,
+   255,
+   248,
+   385
+  ]
+ },
+ "ARGWilGlassHomeRoof": {
+  "model": "Argonia\\WildDeep\\ARGWilGlassHomeRoof.nif",
+  "sig": "STAT",
+  "obnd": [
+   -237,
+   -237,
+   339,
+   237,
+   237,
+   476
+  ]
+ },
+ "ARGWilKnapHearth": {
+  "model": "Argonia\\WildDeep\\ARGWilKnapHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -32,
+   0,
+   57,
+   32,
+   35
+  ]
+ },
+ "ARGWilHideTrunkIn": {
+  "model": "Argonia\\WildDeep\\ARGWilHideTrunkIn.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -65,
+   -5,
+   -25,
+   65,
+   8,
+   165
+  ]
+ },
+ "ARGWilGalleryHallShell": {
+  "model": "Argonia\\WildDeep\\ARGWilGalleryHallShell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -35,
+   -236,
+   -6,
+   1113,
+   236,
+   259
+  ]
+ },
+ "ARGWilHallKiln": {
+  "model": "Argonia\\WildDeep\\ARGWilHallKiln.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -104,
+   -12,
+   105,
+   104,
+   156
+  ]
+ },
+ "ARGWilHallKilnBed": {
+  "model": "Argonia\\WildDeep\\ARGWilHallKilnBed.nif",
+  "sig": "STAT",
+  "obnd": [
+   871,
+   -105,
+   0,
+   1075,
+   105,
+   4
+  ]
+ },
+ "ARGWilHideHall": {
+  "model": "Argonia\\WildDeep\\ARGWilHideHall.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -5,
+   -44,
+   -26,
+   5,
+   44,
+   152
+  ]
+ },
+ "ARGWilMineIrons": {
+  "model": "Argonia\\WildDeep\\ARGWilMineIrons.nif",
+  "sig": "STAT",
+  "obnd": [
+   321,
+   177,
+   108,
+   455,
+   192,
+   176
+  ]
+ },
+ "ARGWilFireRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilFireRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -574,
+   -238,
+   -183,
+   1033,
+   1057,
+   484
+  ]
+ },
+ "ARGWilFireRockA1": {
+  "model": "Argonia\\WildDeep\\ARGWilFireRockA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   340,
+   969,
+   -151,
+   1006,
+   1810,
+   128
+  ]
+ },
+ "ARGWilFireRockB0": {
+  "model": "Argonia\\WildDeep\\ARGWilFireRockB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   946,
+   -557,
+   -239,
+   2667,
+   1050,
+   172
+  ]
+ },
+ "ARGWilFireRockB1": {
+  "model": "Argonia\\WildDeep\\ARGWilFireRockB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   945,
+   973,
+   -250,
+   2667,
+   1893,
+   143
+  ]
+ },
+ "ARGWilFireRockC0": {
+  "model": "Argonia\\WildDeep\\ARGWilFireRockC0.nif",
+  "sig": "STAT",
+  "obnd": [
+   2649,
+   596,
+   66,
+   2667,
+   1020,
+   102
+  ]
+ },
+ "ARGWilFireRockC1": {
+  "model": "Argonia\\WildDeep\\ARGWilFireRockC1.nif",
+  "sig": "STAT",
+  "obnd": [
+   2651,
+   1010,
+   74,
+   2667,
+   1037,
+   89
+  ]
+ },
+ "ARGWilFireStones": {
+  "model": "Argonia\\WildDeep\\ARGWilFireStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -393,
+   -531,
+   -242,
+   2330,
+   1529,
+   279
+  ]
+ },
+ "ARGWilShrineSet": {
+  "model": "Argonia\\WildDeep\\ARGWilShrineSet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -133,
+   -32,
+   -3,
+   134,
+   140,
+   221
+  ]
+ },
+ "ARGWilShrineTable": {
+  "model": "Argonia\\WildDeep\\ARGWilShrineTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -81,
+   -36,
+   0,
+   81,
+   34,
+   77
+  ]
+ },
+ "ARGWilDarkFire": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkFire.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilSaltCrystal": {
+  "model": "Argonia\\WildDeep\\ARGWilSaltCrystal.nif",
+  "sig": "STAT",
+  "obnd": [
+   515,
+   -557,
+   -245,
+   1971,
+   49,
+   120
+  ]
+ },
+ "ARGWilSulphur": {
+  "model": "Argonia\\WildDeep\\ARGWilSulphur.nif",
+  "sig": "STAT",
+  "obnd": [
+   1844,
+   900,
+   -154,
+   2281,
+   1280,
+   -97
+  ]
+ },
+ "ARGWilBoilingPans": {
+  "model": "Argonia\\WildDeep\\ARGWilBoilingPans.nif",
+  "sig": "STAT",
+  "obnd": [
+   -81,
+   -53,
+   -4,
+   81,
+   55,
+   39
+  ]
+ },
+ "ARGWilDellRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2100,
+   -2100,
+   -521,
+   -663,
+   -649,
+   17
+  ]
+ },
+ "ARGWilDellRockA1": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2100,
+   -745,
+   -342,
+   -668,
+   749,
+   15
+  ]
+ },
+ "ARGWilDellRockA2": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockA2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2100,
+   660,
+   -24,
+   -662,
+   2115,
+   38
+  ]
+ },
+ "ARGWilDellRockA3": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockA3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1987,
+   2071,
+   -7,
+   -748,
+   2115,
+   28
+  ]
+ },
+ "ARGWilDellRockB0": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -741,
+   -2100,
+   -511,
+   756,
+   -628,
+   45
+  ]
+ },
+ "ARGWilDellRockB1": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -742,
+   -754,
+   -636,
+   746,
+   759,
+   237
+  ]
+ },
+ "ARGWilDellRockB2": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockB2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -743,
+   624,
+   -621,
+   757,
+   2115,
+   255
+  ]
+ },
+ "ARGWilDellRockB3": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockB3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -664,
+   2075,
+   -44,
+   632,
+   2115,
+   22
+  ]
+ },
+ "ARGWilDellRockC0": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockC0.nif",
+  "sig": "STAT",
+  "obnd": [
+   648,
+   -2100,
+   -637,
+   2115,
+   -653,
+   119
+  ]
+ },
+ "ARGWilDellRockC1": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockC1.nif",
+  "sig": "STAT",
+  "obnd": [
+   651,
+   -738,
+   -588,
+   2115,
+   765,
+   236
+  ]
+ },
+ "ARGWilDellRockC2": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockC2.nif",
+  "sig": "STAT",
+  "obnd": [
+   637,
+   648,
+   -34,
+   2115,
+   2115,
+   160
+  ]
+ },
+ "ARGWilDellRockC3": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockC3.nif",
+  "sig": "STAT",
+  "obnd": [
+   720,
+   2072,
+   -17,
+   2044,
+   2115,
+   14
+  ]
+ },
+ "ARGWilDellRockD0": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockD0.nif",
+  "sig": "STAT",
+  "obnd": [
+   2071,
+   -2015,
+   -637,
+   2115,
+   -748,
+   31
+  ]
+ },
+ "ARGWilDellRockD1": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockD1.nif",
+  "sig": "STAT",
+  "obnd": [
+   2078,
+   -451,
+   -3,
+   2115,
+   707,
+   15
+  ]
+ },
+ "ARGWilDellRockD2": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRockD2.nif",
+  "sig": "STAT",
+  "obnd": [
+   2073,
+   706,
+   -28,
+   2115,
+   1983,
+   -2
+  ]
+ },
+ "ARGWilDellStones": {
+  "model": "Argonia\\WildDeep\\ARGWilDellStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2086,
+   -1585,
+   -453,
+   1675,
+   1131,
+   220
+  ]
+ },
+ "ARGWilDellRoots": {
+  "model": "Argonia\\WildDeep\\ARGWilDellRoots.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1826,
+   -1328,
+   -368,
+   1512,
+   1208,
+   242
+  ]
+ },
+ "ARGWilDellGreen": {
+  "model": "Argonia\\WildDeep\\ARGWilDellGreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1651,
+   -1294,
+   -315,
+   1447,
+   897,
+   158
+  ]
+ },
+ "ARGWilDarkMouth": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkMouth.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilDarkBank": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkBank.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilSplitTotem": {
+  "model": "Argonia\\WildDeep\\ARGWilSplitTotem.nif",
+  "sig": "STAT",
+  "obnd": [
+   558,
+   -1046,
+   -99,
+   1295,
+   -692,
+   311
+  ]
+ },
+ "ARGWilJungleRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -2590,
+   -1512,
+   -156,
+   -854,
+   74,
+   1070
+  ]
+ },
+ "ARGWilJungleRockA1": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleRockA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1786,
+   -20,
+   -74,
+   -856,
+   1014,
+   927
+  ]
+ },
+ "ARGWilJungleRockB0": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleRockB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -954,
+   -1526,
+   -144,
+   828,
+   102,
+   1373
+  ]
+ },
+ "ARGWilJungleRockB1": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleRockB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -980,
+   -16,
+   -130,
+   824,
+   1421,
+   1373
+  ]
+ },
+ "ARGWilJungleRockC0": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleRockC0.nif",
+  "sig": "STAT",
+  "obnd": [
+   715,
+   -1113,
+   -130,
+   1917,
+   109,
+   945
+  ]
+ },
+ "ARGWilJungleRockC1": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleRockC1.nif",
+  "sig": "STAT",
+  "obnd": [
+   715,
+   -14,
+   -134,
+   2406,
+   1624,
+   946
+  ]
+ },
+ "ARGWilJungleStones": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1910,
+   -1455,
+   -146,
+   2212,
+   1488,
+   422
+  ]
+ },
+ "ARGWilRootFall1": {
+  "model": "Argonia\\WildDeep\\ARGWilRootFall1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -241,
+   409,
+   -105,
+   318,
+   895,
+   1057
+  ]
+ },
+ "ARGWilRootFall2": {
+  "model": "Argonia\\WildDeep\\ARGWilRootFall2.nif",
+  "sig": "STAT",
+  "obnd": [
+   464,
+   393,
+   -130,
+   718,
+   673,
+   789
+  ]
+ },
+ "ARGWilRootFall3": {
+  "model": "Argonia\\WildDeep\\ARGWilRootFall3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -719,
+   181,
+   17,
+   -588,
+   463,
+   974
+  ]
+ },
+ "ARGWilRootFall4": {
+  "model": "Argonia\\WildDeep\\ARGWilRootFall4.nif",
+  "sig": "STAT",
+  "obnd": [
+   816,
+   -671,
+   71,
+   1019,
+   -444,
+   868
+  ]
+ },
+ "ARGWilRootsOnRock": {
+  "model": "Argonia\\WildDeep\\ARGWilRootsOnRock.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1640,
+   -1139,
+   76,
+   1784,
+   1289,
+   1441
+  ]
+ },
+ "ARGWilJungleGreen": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleGreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1582,
+   -1029,
+   -134,
+   1554,
+   1251,
+   1231
+  ]
+ },
+ "ARGWilJungleMoss": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleMoss.nif",
+  "sig": "STAT",
+  "obnd": [
+   -424,
+   -830,
+   -35,
+   -13,
+   956,
+   318
+  ]
+ },
+ "ARGWilJungleDrops": {
+  "model": "Argonia\\WildDeep\\ARGWilJungleDrops.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1704,
+   -818,
+   385,
+   1320,
+   745,
+   929
+  ]
+ },
+ "ARGWilGlowCaps1": {
+  "model": "Argonia\\WildDeep\\ARGWilGlowCaps1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -109,
+   -98,
+   -16,
+   111,
+   107,
+   142
+  ]
+ },
+ "ARGWilGlowCaps2": {
+  "model": "Argonia\\WildDeep\\ARGWilGlowCaps2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -90,
+   -85,
+   -13,
+   88,
+   108,
+   97
+  ]
+ },
+ "ARGWilGlowCaps3": {
+  "model": "Argonia\\WildDeep\\ARGWilGlowCaps3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -96,
+   -79,
+   -10,
+   75,
+   58,
+   72
+  ]
+ },
+ "ARGWilGlowCaps4": {
+  "model": "Argonia\\WildDeep\\ARGWilGlowCaps4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -84,
+   -67,
+   -9,
+   71,
+   49,
+   57
+  ]
+ },
+ "ARGWilShelfCaps": {
+  "model": "Argonia\\WildDeep\\ARGWilShelfCaps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1762,
+   -761,
+   103,
+   1592,
+   839,
+   512
+  ]
+ },
+ "ARGWilSprouts": {
+  "model": "Argonia\\WildDeep\\ARGWilSprouts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1583,
+   -599,
+   -145,
+   1214,
+   860,
+   270
+  ]
+ },
+ "ARGWilDarkWest": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkWest.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilDarkRiver": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkRiver.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -210,
+   0,
+   -21,
+   210,
+   0,
+   385
+  ]
+ },
+ "ARGWilBurrowClayA0": {
+  "model": "Argonia\\WildDeep\\ARGWilBurrowClayA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   787,
+   1484,
+   -15,
+   1632,
+   2614,
+   266
+  ]
+ },
+ "ARGWilCastSkin": {
+  "model": "Argonia\\WildDeep\\ARGWilCastSkin.nif",
+  "sig": "STAT",
+  "obnd": [
+   898,
+   1579,
+   -7,
+   1151,
+   2459,
+   107
+  ]
+ },
+ "ARGWilBurrowNest": {
+  "model": "Argonia\\WildDeep\\ARGWilBurrowNest.nif",
+  "sig": "STAT",
+  "obnd": [
+   1131,
+   2147,
+   -32,
+   1452,
+   2503,
+   46
+  ]
+ },
+ "ARGWilBurrowRoots": {
+  "model": "Argonia\\WildDeep\\ARGWilBurrowRoots.nif",
+  "sig": "STAT",
+  "obnd": [
+   889,
+   1481,
+   -23,
+   1617,
+   2612,
+   300
+  ]
+ },
+ "ARGWilDarkLime": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkLime.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilDarkLimeIn": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkLimeIn.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ },
+ "ARGWilLimeRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilLimeRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -4,
+   -2820,
+   113,
+   1356,
+   -1526,
+   734
+  ]
+ },
+ "ARGWilLimeDrops": {
+  "model": "Argonia\\WildDeep\\ARGWilLimeDrops.nif",
+  "sig": "STAT",
+  "obnd": [
+   305,
+   -2698,
+   130,
+   1095,
+   -1730,
+   741
+  ]
+ },
+ "ARGWilLimedDead": {
+  "model": "Argonia\\WildDeep\\ARGWilLimedDead.nif",
+  "sig": "STAT",
+  "obnd": [
+   293,
+   -2766,
+   182,
+   1135,
+   -1890,
+   356
+  ]
+ },
+ "ARGWilLimeSprouts": {
+  "model": "Argonia\\WildDeep\\ARGWilLimeSprouts.nif",
+  "sig": "STAT",
+  "obnd": [
+   403,
+   -2644,
+   119,
+   971,
+   -2186,
+   230
+  ]
+ },
+ "ARGWilStormRockA0": {
+  "model": "Argonia\\WildDeep\\ARGWilStormRockA0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1283,
+   -1017,
+   -260,
+   338,
+   594,
+   1065
+  ]
+ },
+ "ARGWilStormRockA1": {
+  "model": "Argonia\\WildDeep\\ARGWilStormRockA1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1094,
+   521,
+   -235,
+   327,
+   1975,
+   703
+  ]
+ },
+ "ARGWilStormRockB0": {
+  "model": "Argonia\\WildDeep\\ARGWilStormRockB0.nif",
+  "sig": "STAT",
+  "obnd": [
+   209,
+   -1017,
+   -265,
+   1753,
+   591,
+   765
+  ]
+ },
+ "ARGWilStormRockB1": {
+  "model": "Argonia\\WildDeep\\ARGWilStormRockB1.nif",
+  "sig": "STAT",
+  "obnd": [
+   210,
+   526,
+   -49,
+   1053,
+   916,
+   698
+  ]
+ },
+ "ARGWilStormStones": {
+  "model": "Argonia\\WildDeep\\ARGWilStormStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1259,
+   -968,
+   -251,
+   1272,
+   1855,
+   231
+  ]
+ },
+ "ARGWilStormEggs": {
+  "model": "Argonia\\WildDeep\\ARGWilStormEggs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -769,
+   -452,
+   -168,
+   -22,
+   458,
+   45
+  ]
+ },
+ "ARGWilDarkEggs": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkEggs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -897,
+   -660,
+   -56,
+   -357,
+   446,
+   68
+  ]
+ },
+ "ARGWilStormDrops": {
+  "model": "Argonia\\WildDeep\\ARGWilStormDrops.nif",
+  "sig": "STAT",
+  "obnd": [
+   -984,
+   -566,
+   167,
+   822,
+   485,
+   754
+  ]
+ },
+ "ARGWilStormRoots": {
+  "model": "Argonia\\WildDeep\\ARGWilStormRoots.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1170,
+   -703,
+   -105,
+   1060,
+   909,
+   914
+  ]
+ },
+ "ARGWilShedHide": {
+  "model": "Argonia\\WildDeep\\ARGWilShedHide.nif",
+  "sig": "STAT",
+  "obnd": [
+   36,
+   556,
+   210,
+   610,
+   723,
+   239
+  ]
+ },
+ "ARGWilDarkNorth": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkNorth.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -210,
+   0,
+   -21,
+   210,
+   0,
+   385
+  ]
+ },
+ "ARGWilDarkEast": {
+  "model": "Argonia\\WildDeep\\ARGWilDarkEast.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -112,
+   0,
+   -21,
+   112,
+   0,
+   224
+  ]
+ }
+}

@@ -173,8 +173,11 @@ def fall_stacks():
     s.door("falls/stern", "SternDoor", (x, y, zf), math.pi, (x, y+.8, zf, 0.), "stern/in", "into the stern", clear=(1.2, 2.1), leaves=1)
     s.piece("DarkEar", dark("walk"), at=(.3, 10.1, 1.5), yaw=0., door=True, what="the cave behind the water")
     s.door("falls/ear", "DarkEar", (.3, 10.1, 1.5), 0., (.3, 7.6, 1.5, math.pi), "ear/in", "behind the fall", clear=(2.6, 2.9))
-    s.water += [dict(id="sea", level=0., outline=[(-30, -25), (30, -25), (30, 0), (-30, 0)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1)), dict(id="stream", level=TOP-2.35, outline=[(-1.8, -.6), (1.8, -.6), (1.8, 13.4), (-1.8, 13.4)], what="the stream over the cliff")]
+    s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1)), dict(id="stream", level=TOP-2.35, outline=[(-1.5, 1.2), (1.5, 1.2), (1.5, 13.4), (-1.5, 13.4)], what="the stream over the cliff")]
     s.falls.append(dict(id="fall", top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
+    m = mesh.Mesh()
+    g.waterfall(m, (0., .9, TOP-2.35), (0., -2.9, -.2), 3.3, 0., R, 5)
+    s.piece("CliffFall", m, kind="building")
     for i, (k, dz) in enumerate((("SternA", 1.45), ("SternB", 1.45))):
         x, y, zf, _ = at[k]
         s.light(f"stern-{i+1}", (x, y-(8.0 if k == "SternB" else 7.2), zf+dz), 6.5, (1., .66, .34), 1.0, fixture="lamplight through the stern's windows")
@@ -296,7 +299,7 @@ def stern_cabin():
     s.reserve("seat", "top", (0, -L+.42, .47), math.pi, (3.9, .56, 1.), True)
     s.ambient = (.062, .060, .056), (.036, .032, .028), (.050, .046, .042)
     s.extra.update(exposure=1.1, haze=.003)
-    s.view("from the door", (.4, -.9, 1.7), (-.2, -8, 1.1), 16)
+    s.view("from the door", (-.5, -.8, 1.7), (.1, -8, 1.1), 16)
     s.view("from the window seat", (-1.3, -7.5, 1.6), (.8, -.6, 1.1), 16)
     s.view("the stove", (-1.5, -4.6, 1.6), (2., -2.2, .8), 17)
     return s
@@ -350,16 +353,19 @@ def ear_cave():
         s.piece(f"EarShells{i+1}", m, kind="room")
         n += k*5
     s.shells = n
-    m = mesh.Mesh()
     for i, (x, y, a) in enumerate(((21.4, 5.4, -.9), (22.6, 2.6, -1.5), (20.6, .1, -2.3), (18.6, 6.6, -.2))):
         z = H.drop((x, y, 2.6))
-        p.chartshell(m, (x, y, (z or .8)-.06), a, rand(f"chart {i}"), 1.4+.25*(i % 3))
-    s.piece("PilotCharts", m, kind="furniture")
+        m = mesh.Mesh()
+        p.chartshell(m, (0, 0, 0), a, rand(f"chart {i}"), 1.4+.25*(i % 3))
+        s.piece(f"PilotChart{i+1}", m, kind="furniture", at=(x, y, (z or .8)-.06))
     m = mesh.Mesh()
     works.pole(m, (-6.1, 2.2, 3.0), (-3.2, 7.4, 3.1), .07, BLEACHED, sides=6, seed=3)
     s.piece("DarkEarIn", dark("walk"), at=(0, -6.1, 1.2), yaw=math.pi, door=True, what="out behind the fall")
+    m = mesh.Mesh()
+    g.skylight(m, (19.6, 4.2, 9.3), 1.2)
+    s.piece("SkyChart", m)
     s.piece("ShellBowl", bowl(), kind="furniture", at=(-3.4, 3.0, H.drop((-3.4, 3., 3.))-.02))
-    s.fire("bowl", "candle", (-3.4, 3.0, H.drop((-3.4, 3., 3.))+.86), shadow=True, fixture="built in")
+    s.fire("bowl", "candle", (-3.4, 3.0, H.drop((-3.4, 3., 3.))+.86), light=False, why="the lamps on the floor light it", fixture="built in")
     for i, (x, y) in enumerate(((-6.3, 4.6), (1.4, 7.6), (6.4, 1.4))):
         z = H.drop((x, y, 3.))
         s.fire(f"candle-{i+1}", "candle", (x, y, z+.10), light=i < 2, **({} if i < 2 else {"why": "the pool's own light reaches it"}), fixture="held: candles in a shell")

@@ -1,0 +1,563 @@
+[
+ {
+  "id": "falls/clam",
+  "slot": "falls/clam",
+  "building": "The stacks by the fall",
+  "kind": "entry",
+  "key": "ARGWilClamDoor",
+  "pos": [
+   23272.0,
+   -197.5,
+   602.0
+  ],
+  "turn": 0.5831,
+  "arrival": [
+   23279.0,
+   -271.0,
+   602.0
+  ],
+  "facing": -2.5585,
+  "what": "into the pilot-elder's house",
+  "partner": "clam/in"
+ },
+ {
+  "id": "falls/stern",
+  "slot": "falls/stern",
+  "building": "The stacks by the fall",
+  "kind": "entry",
+  "key": "ARGWilSternDoor",
+  "pos": [
+   23002.0,
+   -100.5,
+   245.0
+  ],
+  "turn": -3.1416,
+  "arrival": [
+   23002.0,
+   -44.5,
+   245.0
+  ],
+  "facing": -0.0,
+  "what": "into the stern",
+  "partner": "stern/in"
+ },
+ {
+  "id": "falls/ear",
+  "slot": "falls/ear",
+  "building": "The stacks by the fall",
+  "kind": "entry",
+  "key": "ARGWilDarkEar",
+  "pos": [
+   22421.0,
+   707.0,
+   105.0
+  ],
+  "turn": -0.0,
+  "arrival": [
+   22421.0,
+   532.0,
+   105.0
+  ],
+  "facing": -3.1416,
+  "what": "behind the fall",
+  "partner": "ear/in"
+ },
+ {
+  "id": "clam/in",
+  "slot": "clam/in",
+  "building": "The pilot-elder's house in a clam",
+  "kind": "entry",
+  "key": "ARGWilClamDoorIn",
+  "room": "rooms/ClamHouse",
+  "pos": [
+   -0.543,
+   -6.408,
+   0.0
+  ],
+  "turn": 2.5585,
+  "arrival": [
+   -0.643,
+   -5.358,
+   0.0,
+   -0.5831
+  ],
+  "what": "out to the planks",
+  "partner": "falls/clam"
+ },
+ {
+  "id": "stern/in",
+  "slot": "stern/in",
+  "building": "A lodging in half a ship's stern",
+  "kind": "entry",
+  "key": "ARGWilSternDoorIn",
+  "room": "rooms/SternCabin",
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "turn": 0.0,
+  "arrival": [
+   0.0,
+   -1.15,
+   0.0,
+   3.1416
+  ],
+  "what": "out to the planks",
+  "partner": "falls/stern"
+ },
+ {
+  "id": "ear/in",
+  "slot": "ear/in",
+  "building": "The cave behind the water",
+  "kind": "entry",
+  "key": "ARGWilDarkEarIn",
+  "room": "rooms/EarCave",
+  "pos": [
+   0.0,
+   -6.1,
+   1.2
+  ],
+  "turn": 3.1416,
+  "arrival": [
+   0.0,
+   -4.0,
+   1.15,
+   0.0
+  ],
+  "what": "out behind the fall",
+  "partner": "falls/ear"
+ },
+ {
+  "id": "feather/roost",
+  "slot": "feather/roost",
+  "building": "The rock of wings",
+  "kind": "trap",
+  "key": "ARGWilRoostHatchOut",
+  "pos": [
+   -770.0,
+   21651.0,
+   1250.9
+  ],
+  "turn": -0.0,
+  "arrival": [
+   -763.0,
+   21903.0,
+   1004.5
+  ],
+  "facing": -0.0,
+  "what": "down into the roost",
+  "partner": "roost/in"
+ },
+ {
+  "id": "feather/cleft",
+  "slot": "feather/cleft",
+  "building": "The rock of wings",
+  "kind": "entry",
+  "key": "ARGWilDarkCleft",
+  "pos": [
+   224.0,
+   23401.0,
+   119.0
+  ],
+  "turn": -0.0,
+  "arrival": [
+   217.0,
+   23226.0,
+   126.0
+  ],
+  "facing": -3.1416,
+  "what": "into the cliff",
+  "partner": "shaft/foot"
+ },
+ {
+  "id": "feather/head",
+  "slot": "feather/head",
+  "building": "The rock of wings",
+  "kind": "entry",
+  "key": "ARGWilDarkHead",
+  "pos": [
+   1064.0,
+   23905.0,
+   1043.0
+  ],
+  "turn": -0.0,
+  "arrival": [
+   1057.0,
+   23758.0,
+   1043.0
+  ],
+  "facing": -3.1416,
+  "what": "down the shaft",
+  "partner": "shaft/head"
+ },
+ {
+  "id": "shaft/foot",
+  "slot": "shaft/foot",
+  "building": "The flute in the rock",
+  "kind": "entry",
+  "key": "ARGWilDarkFoot",
+  "room": "rooms/NestShaft",
+  "pos": [
+   -1.6,
+   -11.3,
+   0.0
+  ],
+  "turn": 3.1416,
+  "arrival": [
+   -1.6,
+   -9.3,
+   0.05,
+   0.0
+  ],
+  "what": "out at the cliff's foot",
+  "partner": "feather/cleft"
+ },
+ {
+  "id": "shaft/head",
+  "slot": "shaft/head",
+  "building": "The flute in the rock",
+  "kind": "entry",
+  "key": "ARGWilDarkTop",
+  "room": "rooms/NestShaft",
+  "pos": [
+   9.6,
+   12.3,
+   14.4
+  ],
+  "turn": 0.0,
+  "arrival": [
+   9.4,
+   10.0,
+   14.4,
+   3.1416
+  ],
+  "what": "out on the cliff's head",
+  "partner": "feather/head"
+ },
+ {
+  "id": "roost/in",
+  "slot": "roost/in",
+  "building": "Inside a Sarpa's roost",
+  "kind": "trap",
+  "key": "ARGWilRoostHatchIn",
+  "room": "rooms/RoostHouse",
+  "pos": [
+   0.0,
+   0.0,
+   3.7
+  ],
+  "turn": 0.0,
+  "arrival": [
+   0.4,
+   -1.0,
+   0.02,
+   3.1416
+  ],
+  "what": "up and out",
+  "partner": "feather/roost"
+ },
+ {
+  "id": "burnt/hall",
+  "slot": "burnt/hall",
+  "building": "The yard under the great wheel",
+  "kind": "entry",
+  "key": "ARGWilHideWest",
+  "pos": [
+   -444.5,
+   0.0,
+   231.0
+  ],
+  "turn": 1.5708,
+  "arrival": [
+   -539.0,
+   0.0,
+   231.0
+  ],
+  "facing": 1.5708,
+  "what": "into the hung gallery",
+  "partner": "hall/in"
+ },
+ {
+  "id": "burnt/trunk",
+  "slot": "burnt/trunk",
+  "building": "The yard under the great wheel",
+  "kind": "entry",
+  "key": "ARGWilHideTrunk",
+  "pos": [
+   -1069.8,
+   -375.1,
+   6.4
+  ],
+  "turn": -1.0208,
+  "arrival": [
+   -986.3,
+   -426.4,
+   0.0
+  ],
+  "facing": 2.1208,
+  "what": "into the glass trunk",
+  "partner": "glass/in"
+ },
+ {
+  "id": "burnt/mine",
+  "slot": "burnt/mine",
+  "building": "The yard under the great wheel",
+  "kind": "entry",
+  "key": "ARGWilDarkMine",
+  "pos": [
+   990.5,
+   231.0,
+   21.0
+  ],
+  "turn": -2.8016,
+  "arrival": [
+   896.0,
+   7.0,
+   14.0
+  ],
+  "facing": -2.8016,
+  "what": "down into the old mine",
+  "partner": "fire/in"
+ },
+ {
+  "id": "glass/in",
+  "slot": "glass/in",
+  "building": "A knapper's home in a glass trunk",
+  "kind": "entry",
+  "key": "ARGWilHideTrunkIn",
+  "room": "rooms/GlassHome",
+  "pos": [
+   2.826,
+   -0.284,
+   0.0
+  ],
+  "turn": 1.4708,
+  "arrival": [
+   1.68,
+   -0.17,
+   0.0,
+   1.4708
+  ],
+  "what": "out to the yard",
+  "partner": "burnt/trunk"
+ },
+ {
+  "id": "hall/in",
+  "slot": "hall/in",
+  "building": "The hung gallery",
+  "kind": "entry",
+  "key": "ARGWilHideHall",
+  "room": "rooms/GalleryHall",
+  "pos": [
+   0.06,
+   0.0,
+   0.0
+  ],
+  "turn": 1.5708,
+  "arrival": [
+   1.3,
+   0.0,
+   0.0,
+   -1.5708
+  ],
+  "what": "out to the stair",
+  "partner": "burnt/hall"
+ },
+ {
+  "id": "fire/in",
+  "slot": "fire/in",
+  "building": "The burning galleries",
+  "kind": "entry",
+  "key": "ARGWilDarkFire",
+  "room": "rooms/FireGalleries",
+  "pos": [
+   -8.1,
+   0.0,
+   4.0
+  ],
+  "turn": -1.5708,
+  "arrival": [
+   -6.3,
+   0.0,
+   3.95,
+   -1.5708
+  ],
+  "what": "up to the yard",
+  "partner": "burnt/mine"
+ },
+ {
+  "id": "jungle/mouth",
+  "slot": "jungle/mouth",
+  "building": "The dell of roots",
+  "kind": "entry",
+  "key": "ARGWilDarkMouth",
+  "pos": [
+   20419.0,
+   22792.0,
+   -280.0
+  ],
+  "turn": 1.5708,
+  "arrival": [
+   20566.0,
+   22764.0,
+   -280.0
+  ],
+  "facing": 1.5708,
+  "what": "down into the wood under the ground",
+  "partner": "jungle/west"
+ },
+ {
+  "id": "jungle/bank",
+  "slot": "jungle/bank",
+  "building": "The dell of roots",
+  "kind": "entry",
+  "key": "ARGWilDarkBank",
+  "pos": [
+   23338.0,
+   21721.0,
+   -252.0
+  ],
+  "turn": -3.1416,
+  "arrival": [
+   23331.0,
+   21546.0,
+   -259.0
+  ],
+  "facing": -3.1416,
+  "what": "in to the storm pool",
+  "partner": "storm/east"
+ },
+ {
+  "id": "jungle/lime",
+  "slot": "jungle/lime",
+  "building": "The wood under the ground",
+  "kind": "entry",
+  "key": "ARGWilDarkLime",
+  "room": "rooms/UnderJungle",
+  "pos": [
+   9.0,
+   -21.7,
+   3.0
+  ],
+  "turn": 3.1416,
+  "arrival": [
+   9.0,
+   -19.6,
+   3.05,
+   0.0
+  ],
+  "what": "to the lime gallery",
+  "partner": "lime/in"
+ },
+ {
+  "id": "jungle/west",
+  "slot": "jungle/west",
+  "building": "The wood under the ground",
+  "kind": "entry",
+  "key": "ARGWilDarkWest",
+  "room": "rooms/UnderJungle",
+  "pos": [
+   -35.3,
+   -5.0,
+   3.2
+  ],
+  "turn": -1.5708,
+  "arrival": [
+   -33.4,
+   -5.0,
+   3.25,
+   -1.5708
+  ],
+  "what": "up to the wood",
+  "partner": "jungle/mouth"
+ },
+ {
+  "id": "jungle/river",
+  "slot": "jungle/river",
+  "building": "The wood under the ground",
+  "kind": "entry",
+  "key": "ARGWilDarkRiver",
+  "room": "rooms/UnderJungle",
+  "pos": [
+   -20.0,
+   -21.5,
+   -2.2
+  ],
+  "turn": 3.1416,
+  "arrival": [
+   -19.4,
+   -17.8,
+   -0.45,
+   0.0
+  ],
+  "what": "with the river",
+  "partner": "storm/north"
+ },
+ {
+  "id": "lime/in",
+  "slot": "lime/in",
+  "building": "The gallery of the limed dead",
+  "kind": "entry",
+  "key": "ARGWilDarkLimeIn",
+  "room": "rooms/LimeGallery",
+  "pos": [
+   9.0,
+   -21.9,
+   3.0
+  ],
+  "turn": 0.0,
+  "arrival": [
+   9.1,
+   -24.0,
+   3.05,
+   3.1416
+  ],
+  "what": "back to the wood",
+  "partner": "jungle/lime"
+ },
+ {
+  "id": "storm/north",
+  "slot": "storm/north",
+  "building": "The pool where the storm beasts lay",
+  "kind": "entry",
+  "key": "ARGWilDarkNorth",
+  "room": "rooms/StormPool",
+  "pos": [
+   -7.0,
+   26.3,
+   -2.2
+  ],
+  "turn": 0.0,
+  "arrival": [
+   -7.2,
+   22.6,
+   0.0,
+   3.1416
+  ],
+  "what": "back with the river",
+  "partner": "jungle/river"
+ },
+ {
+  "id": "storm/east",
+  "slot": "storm/east",
+  "building": "The pool where the storm beasts lay",
+  "kind": "entry",
+  "key": "ARGWilDarkEast",
+  "room": "rooms/StormPool",
+  "pos": [
+   23.3,
+   -7.5,
+   1.6
+  ],
+  "turn": -1.5708,
+  "arrival": [
+   20.6,
+   -7.4,
+   1.6,
+   1.5708
+  ],
+  "what": "out to the river bank",
+  "partner": "jungle/bank"
+ }
+]

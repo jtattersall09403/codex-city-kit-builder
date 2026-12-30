@@ -63,12 +63,36 @@
  "lives": [],
  "operator": "nobody",
  "arrival": [
-  -33.4,
-  -5.0,
-  3.25,
-  -1.5708
+  9.0,
+  -19.6,
+  3.05,
+  0.0
  ],
  "doors": [
+  {
+   "slot": "jungle/lime",
+   "base": "ARGWilDarkLime",
+   "kind": "entry",
+   "leaves": 0,
+   "partner": "lime/in",
+   "position": [
+    9.0,
+    -21.7,
+    3.0,
+    3.1416
+   ],
+   "arrival": [
+    9.0,
+    -19.6,
+    3.05,
+    0.0
+   ],
+   "clear": [
+    2.6,
+    2.9
+   ],
+   "says": "to the lime gallery"
+  },
   {
    "slot": "jungle/west",
    "base": "ARGWilDarkWest",
@@ -121,12 +145,12 @@
  "bounds": {
   "lo": [
    -37.0,
-   -40.28,
+   -21.8,
    -2.5
   ],
   "hi": [
    34.36,
-   37.32,
+   37.34,
    20.58
   ]
  },
@@ -135,15 +159,15 @@
    "zone": "A",
    "lo": [
     -37.0,
-    -40.28,
+    -21.8,
     -2.5
    ],
    "hi": [
     34.36,
-    37.32,
+    37.34,
     20.58
    ],
-   "floor": 5537.2,
+   "floor": 4219.7,
    "headroom": 3.0
   }
  ],
@@ -153,28 +177,12 @@
  "serves": [],
  "reserves": [
   {
-   "id": "dead-top",
-   "role": "top",
-   "position": [
-    9.4,
-    -31.6,
-    1.714,
-    0
-   ],
-   "extent": [
-    1.2,
-    0.8,
-    0.8
-   ],
-   "built": true
-  },
-  {
    "id": "bank-top",
    "role": "top",
    "position": [
     8.6,
     11.0,
-    0.419,
+    0.413,
     0.3
    ],
    "extent": [
@@ -190,7 +198,7 @@
    "position": [
     -17.4,
     9.6,
-    3.039,
+    3.051,
     1.0
    ],
    "extent": [
@@ -206,7 +214,7 @@
    "position": [
     15.6,
     34.0,
-    -0.43,
+    -0.113,
     0.4
    ],
    "extent": [
@@ -222,7 +230,7 @@
    "position": [
     6.4,
     -14.6,
-    3.105,
+    3.117,
     0
    ],
    "extent": [
@@ -721,42 +729,6 @@
   },
   {
    "kind": "glow",
-   "id": "lime-pool",
-   "at": [
-    10.0,
-    -33.2,
-    3.6
-   ],
-   "radius": 9.0,
-   "strength": 1.5,
-   "colour": [
-    0.62,
-    0.92,
-    0.8
-   ],
-   "shadow": true,
-   "fixture": "the milk-white pool, lit from under by what lives in it"
-  },
-  {
-   "kind": "glow",
-   "id": "lime-door",
-   "at": [
-    9.0,
-    -26.2,
-    5.0
-   ],
-   "radius": 5.0,
-   "strength": 0.7,
-   "colour": [
-    0.7,
-    0.9,
-    0.74
-   ],
-   "shadow": false,
-   "fixture": "what is left of the day"
-  },
-  {
-   "kind": "glow",
    "id": "burrow-mould",
    "at": [
     13.4,
@@ -835,7 +807,7 @@
    "at": [
     20.6,
     29.8,
-    -0.3
+    0.0
    ],
    "turn": 0.6,
    "scale": 0.5,
@@ -847,7 +819,7 @@
    "at": [
     15.4,
     34.6,
-    -0.35
+    0.0
    ],
    "turn": 1.9,
    "scale": 1.0,
@@ -855,7 +827,7 @@
   }
  ],
  "people": [],
- "water": [
+ "waters": [
   {
    "id": "river",
    "level": -0.45,
@@ -884,35 +856,6 @@
     0.16,
     1
    ]
-  },
-  {
-   "id": "lime-pool",
-   "level": 2.75,
-   "outline": [
-    [
-     2.4,
-     -39
-    ],
-    [
-     17.6,
-     -39
-    ],
-    [
-     17.6,
-     -26
-    ],
-    [
-     2.4,
-     -26
-    ]
-   ],
-   "what": "still water, milk white with lime",
-   "tint": [
-    0.42,
-    0.52,
-    0.46,
-    1
-   ]
   }
  ],
  "falls": [
@@ -933,6 +876,7 @@
    "what": "the river comes in over a lip of rock"
   }
  ],
+ "water": -0.45,
  "views": {
   "from the landing": [
    [
@@ -985,19 +929,6 @@
     8.5
    ],
    15
-  ],
-  "among the limed dead": [
-   [
-    9.0,
-    -24.8,
-    4.6
-   ],
-   [
-    10.6,
-    -34.0,
-    3.9
-   ],
-   17
   ],
   "the beast's den": [
    [
@@ -1394,62 +1325,6 @@
   },
   {
    "id": "show-wild-deep/UnderJungle/27",
-   "mesh": "ARGWilLimeRockA0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/UnderJungle"
-  },
-  {
-   "id": "show-wild-deep/UnderJungle/28",
-   "mesh": "ARGWilLimeDrops",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/UnderJungle"
-  },
-  {
-   "id": "show-wild-deep/UnderJungle/29",
-   "mesh": "ARGWilLimedDead",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/UnderJungle"
-  },
-  {
-   "id": "show-wild-deep/UnderJungle/30",
-   "mesh": "ARGWilLimeSprouts",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/UnderJungle"
-  },
-  {
-   "id": "show-wild-deep/UnderJungle/31",
    "mesh": "ARGWilBurrowClayA0",
    "type": "STAT",
    "slot": null,
@@ -1463,7 +1338,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/32",
+   "id": "show-wild-deep/UnderJungle/28",
    "mesh": "ARGWilCastSkin",
    "type": "STAT",
    "slot": null,
@@ -1477,7 +1352,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/33",
+   "id": "show-wild-deep/UnderJungle/29",
    "mesh": "ARGWilBurrowNest",
    "type": "STAT",
    "slot": null,
@@ -1491,7 +1366,7 @@
    "section": "show-wild-deep/UnderJungle"
   },
   {
-   "id": "show-wild-deep/UnderJungle/34",
+   "id": "show-wild-deep/UnderJungle/30",
    "mesh": "ARGWilBurrowRoots",
    "type": "STAT",
    "slot": null,
@@ -1503,13 +1378,27 @@
    "yaw": 0.0,
    "scale": 1.0,
    "section": "show-wild-deep/UnderJungle"
+  },
+  {
+   "id": "show-wild-deep/UnderJungle/31",
+   "mesh": "ARGWilDarkLime",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    9.0,
+    -21.7,
+    3.0
+   ],
+   "yaw": 3.14159,
+   "scale": 1.0,
+   "section": "show-wild-deep/UnderJungle"
   }
  ],
  "cost": {
-  "triangles": 124824,
-  "draws": 57,
-  "placed": 35,
-  "models": 31,
-  "solids": 3610
+  "triangles": 91491,
+  "draws": 53,
+  "placed": 32,
+  "models": 28,
+  "solids": 3111
  }
 }

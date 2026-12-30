@@ -87,7 +87,7 @@ def record(s):
         r |= dict(outdoors=True, world=world(s, (0, 0, 0)), views={})
     r |= dict(built=dict(by=s.people or "nobody", **{"for": s.people or "nobody"}, holder=s.people or "nobody", sleeps=len([t for t in s.things if t.get("role") == "bed"])), gives=dict(who=s.people or "nobody", gives=s.gives), lives=[], operator=s.people or "nobody", arrival=s.arrival, doors=s.doors,
               bounds=dict(lo=[round(float(v), 2) for v in lo], hi=[round(float(v), 2) for v in hi]), zones=s.zones or [dict(zone="A", lo=[round(float(v), 2) for v in lo], hi=[round(float(v), 2) for v in hi], floor=round(float((hi[0]-lo[0])*(hi[1]-lo[1])), 1), headroom=3.)],
-              checks=s.checks, routes={}, uses=s.uses, serves=s.serves, reserves=s.reserves, walls=s.walls, windows=s.windows, plants=s.plants if s.inside else [], fires=s.fires, lights=s.lights, held=s.heldrows, people=[], water=s.water, falls=s.falls)
+              checks=s.checks, routes={}, uses=s.uses, serves=s.serves, reserves=s.reserves, walls=s.walls, windows=s.windows, plants=s.plants if s.inside else [], fires=s.fires, lights=s.lights, held=s.heldrows, people=[], waters=s.water, falls=s.falls, **({"water": s.water[0]["level"]} if s.inside and s.water else {}))
     if s.inside:
         r["views"] = {k: [list(e), list(a), l] for k, (e, a, l) in s.views.items()}
         r["refs"] = [dict(id=f"show-wild-deep/{s.name}/{i}", mesh="ARGWil"+k, type="DOOR" if s.P[k]["door"] else "STAT", slot=None, position=list(at), yaw=yaw, scale=scale, section=f"show-wild-deep/{s.name}") for i, (k, at, yaw, scale, _) in enumerate(s.refs)]
