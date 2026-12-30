@@ -226,7 +226,7 @@ def green(name, d, w):
     keep += [(*q["at"][:2], 5.5) for q in d["hist"]]
     K = np.array(keep)
     out = []
-    kinds = dict(fern=(.45, .9, 1.0), leafy=(.5, 1.0, .9), shrub=(.9, 1.6, 1.4), palm=(1.4, 2.6, 1.8))
+    kinds = dict(fern=(.46, .78, 1.0), leafy=(.66, 1.1, .9), shrub=(.9, 1.6, 1.4), palm=(1.4, 2.5, 1.8))
     for i in range(2600):
         if len(out) >= 90:
             break

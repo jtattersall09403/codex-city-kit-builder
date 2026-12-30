@@ -9,7 +9,8 @@
   ],
   "width": 0.8,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "fixture": "ARGRcnVilHearth"
  },
  {
   "id": "crown-village-lamp0",
@@ -22,6 +23,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    -246.2,
    -366.0,
@@ -39,6 +41,7 @@
   "width": 0.1,
   "light": false,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
@@ -52,6 +55,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    844.8,
    92.0,
@@ -69,6 +73,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    -1038.3,
    365.3,
@@ -86,6 +91,7 @@
   "width": 0.1,
   "light": false,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
@@ -99,6 +105,7 @@
   "width": 0.12,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    -504.0,
    924.0,
@@ -116,6 +123,7 @@
   "width": 0.12,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    1351.0,
    602.0,
@@ -133,6 +141,7 @@
   "width": 0.12,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    672.0,
    651.0,
@@ -149,7 +158,8 @@
   ],
   "width": 0.8,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "fixture": "ARGRcnRooHearth"
  },
  {
   "id": "tapped-root-lamp0",
@@ -162,6 +172,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    15523.8,
    216.0,
@@ -179,6 +190,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    14814.2,
    -157.8,
@@ -196,6 +208,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    16350.8,
    68.0,
@@ -212,7 +225,8 @@
   ],
   "width": 0.8,
   "light": true,
-  "shadow": false
+  "shadow": false,
+  "fixture": "ARGRcnEggHearth"
  },
  {
   "id": "egg-bank-lamp0",
@@ -225,6 +239,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    -510.9,
    14740.1,
@@ -242,6 +257,7 @@
   "width": 0.1,
   "light": false,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
@@ -255,6 +271,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    -916.9,
    15916.1,
@@ -272,6 +289,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    703.3,
    14711.5,
@@ -289,6 +307,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    15166.3,
    14985.0,
@@ -306,6 +325,7 @@
   "width": 0.1,
   "light": false,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
@@ -319,6 +339,7 @@
   "width": 0.1,
   "light": true,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "light_at": [
    7830.3,
    -14936.0,
@@ -336,6 +357,7 @@
   "width": 0.1,
   "light": false,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  },
  {
@@ -349,6 +371,7 @@
   "width": 0.1,
   "light": false,
   "shadow": false,
+  "fixture": "ARGRcnLamp",
   "why": "a fire or a lamp nearer than 8.4 metres lights this spot"
  }
 ]

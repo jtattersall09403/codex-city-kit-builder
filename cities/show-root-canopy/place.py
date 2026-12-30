@@ -76,7 +76,7 @@ class Place:
         return p
 
     def fire(s, i, kind, at, width, light=True, **k):
-        s.fires.append(dict(id=f"{s.scene}-{i}", kind=kind, at=[float(v) for v in at], width=width, light=light, shadow=False, **({"light_at": [float(at[0]), float(at[1]), float(at[2])-.42]} if kind == "lantern" else {}), **k))
+        s.fires.append(dict(id=f"{s.scene}-{i}", kind=kind, at=[float(v) for v in at], width=width, light=light, shadow=False, fixture=PRE+("Lamp" if kind == "lantern" else f"{FIRES[s.scene]}Hearth"), **({"light_at": [float(at[0]), float(at[1]), float(at[2])-.42]} if kind == "lantern" else {}), **k))
 
     def lantern(s, i, at, yaw=0., key="Lamp", light=True, why=None):
         """One of the lane's own lamps, with the row for its flame."""
@@ -93,6 +93,7 @@ class Place:
         return [round(float(v)*U, 1) for v in p]
 
 
+FIRES = {"crown-village": "Vil", "tapped-root": "Roo", "egg-bank": "Egg", "three-caps": "Cap", "fallen-tree": "Fal"}
 LAMP = .62          # how far under its hook a lamp's wick is
 
 
