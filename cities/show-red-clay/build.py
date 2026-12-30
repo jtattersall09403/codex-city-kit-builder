@@ -95,7 +95,7 @@ def main():
     big = {k: far(m) for k, m in P.items() if k not in room_keys and np.ptp(m.bounds(), axis=0).max() > 7.}; f = nif.write([dict(path=D/f'Data/LOD/meshes/Argonia/RedClay/ARGRc{k}_lod_0.nif', name=f'ARGRc{k}_lod_0', far=True, parts=m.merged()) for k, m in big.items()], 'Argonia', looks); (D/'lod').mkdir(exist_ok=True)
     (D/'lod/lod.json').write_text(json.dumps([dict(model=rf'Argonia\\RedClay\\ARGRc{k}.nif'.replace('\\\\', '\\'), lod=rf'Argonia\\RedClay\\ARGRc{k}_lod_0.nif'.replace('\\\\', '\\'), triangles=m.count) for k, m in big.items()], indent=1)+'\n'); print(len(f), 'far models', sum(m.count for m in big.values()))
     B = {}
-    for k, m in P.items(): lo, hi = m.bounds(); B['ARGRc'+k] = dict(model=f'Argonia\\RedClay\\ARGRc{k}.nif', sig='DOOR' if k.startswith('Leaf') else 'FLOR' if k.startswith('Bunch') else 'MISC' if k in takes.ITEMS else 'STAT', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
+    for k, m in P.items(): lo, hi = m.bounds(); B['ARGRc'+k] = dict(model=f'Argonia\\RedClay\\ARGRc{k}.nif', sig='DOOR' if k.startswith('Leaf') else 'FLOR' if k.startswith(('Bunch', 'Hung')) else 'MISC' if k in takes.ITEMS else 'STAT', obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])
     J = lambda name, v: (D/name).write_text(json.dumps(v, indent=1)+'\n')
     J('bases.json', B); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in R)); J('interactions.json', X); J('fires.json', F); J('water.json', W); J('counts.json', dict(anchor=[0, 0], placed=len(R), models=len(B), doors=len(X), rooms=len(I), textures=len(TEX))); J('lights.json', []); J('plants.json', G); J('reservations.json', [])
     land()

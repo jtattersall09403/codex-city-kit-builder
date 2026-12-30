@@ -117,7 +117,6 @@ def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
         b.cut(egg(.66, .10*sg, 1.80, .05, .03, .03), k=.03)
     A = np.linspace(-1, 1, 15); b.cut(clay.limb([p(.10+.70*math.sqrt(max(0, 1-(t*.99)**2))*1.0, .74*t, 1.63+.09*t*t) for t in A], .032*k, .0), k=.04); b.add(clay.limb([p(.13+.68*math.sqrt(max(0, 1-(t*.98)**2)), .725*t, 1.55+.09*t*t) for t in A], .050*k, .0), k=.05)
     b.add(egg(.56, 0, .52, .34, .44, .16), k=.10); b.cut(egg(.58, 0, .66, .26, .34, .14), k=.05)
-    for i, (f_, z_, r_) in enumerate(((.53, 1.30, .034), (.62, 1.08, .030))): b.cut(clay.limb([p(f_*math.cos(t*.9)-.02, .56*math.sin(t*.9)*(1-.08*i), z_-.05*math.cos(t*2)) for t in np.linspace(-1.1, 1.1, 9)], r_*k, .0), k=.05)          # the folds under its chin and across its belly
     for sg in (-1, 1): [b.cut(clay.limb([p(.05+.16*j, (1.00-.02*j)*sg, .30), p(.30+.14*j, (.98-.03*j)*sg, .62), p(.60+.08*j, (.80-.02*j)*sg, .70)], .018*k, .0), k=.04) for j in range(3)]
     for i in range(16): t = -.8+1.6*(i % 8)/7; h = 1.98+.10*(i//8); b.add(egg(-.12-.16*(i//8)+.10*(1-t*t), .52*t, h-.16*t*t, .06, .05, .04), k=.03)
     for sg in (-1, 1):          # eyes of amber glaze with a level slit, set in under the lids

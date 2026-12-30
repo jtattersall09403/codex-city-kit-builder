@@ -1,4 +1,5 @@
 {
+ "ref_frame": "metres-ccw",
  "shell": "BuriedStreet",
  "slot": "red-clay/street/in",
  "title": "The street under the wall",
@@ -91,7 +92,7 @@
   "lo": [
    -6.184,
    -7.481,
-   -0.465
+   -0.496
   ],
   "hi": [
    12.701,
@@ -628,6 +629,20 @@
    "section": "red-clay/BuriedStreet"
   },
   {
+   "id": "red-clay/BuriedStreet/BuriedStreetThings",
+   "mesh": "ARGRcBuriedStreetThings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/BuriedStreet"
+  },
+  {
    "id": "red-clay/street/in",
    "mesh": "ARGRcLeafLow",
    "type": "DOOR",
@@ -637,7 +652,7 @@
     -6.9,
     2.2
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "red-clay/BuriedStreet"
   },
@@ -651,7 +666,7 @@
     4.65,
     0.01
    ],
-   "yaw": -5.6168,
+   "yaw": 5.6168,
    "scale": 1.083,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:jug"
@@ -666,7 +681,7 @@
     4.9,
     0.01
    ],
-   "yaw": -1.0336,
+   "yaw": 1.0336,
    "scale": 0.957,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:pot-small"
@@ -681,7 +696,7 @@
     4.3,
     0.01
    ],
-   "yaw": -2.7336,
+   "yaw": 2.7336,
    "scale": 1.043,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:pot-small"
@@ -696,7 +711,7 @@
     7.85,
     -0.04
    ],
-   "yaw": -4.9504,
+   "yaw": 4.9504,
    "scale": 1.25,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:jar-green"
@@ -711,7 +726,7 @@
     8.1,
     -0.04
    ],
-   "yaw": -0.3673,
+   "yaw": 0.3673,
    "scale": 0.846,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:pot-plain"
@@ -726,7 +741,7 @@
     7.5,
     -0.04
    ],
-   "yaw": -2.0673,
+   "yaw": 2.0673,
    "scale": 0.923,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:pot-plain"
@@ -741,7 +756,7 @@
     11.65,
     -0.14
    ],
-   "yaw": -4.2841,
+   "yaw": 4.2841,
    "scale": 1.0,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:pot-plain"
@@ -756,7 +771,7 @@
     11.9,
     -0.14
    ],
-   "yaw": -5.9841,
+   "yaw": 5.9841,
    "scale": 1.1,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:jar-green"
@@ -771,15 +786,15 @@
     11.3,
     -0.14
    ],
-   "yaw": -1.4009,
+   "yaw": 1.4009,
    "scale": 0.857,
    "section": "red-clay/BuriedStreet",
    "item": "red-clay-mound:bowl-plain"
   }
  ],
  "cost": {
-  "triangles": 130036,
-  "draws": 14,
-  "solids": 1977
+  "triangles": 132671,
+  "draws": 17,
+  "solids": 1973
  }
 }

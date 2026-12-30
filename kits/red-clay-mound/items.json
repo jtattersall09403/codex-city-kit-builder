@@ -230,10 +230,10 @@
   "weight": 1.5,
   "value": 8,
   "like": [
-   "Skyrim.esm:0F2012",
-   "Skyrim.esm:0B9BD2"
+   "Skyrim.esm:098623",
+   "Skyrim.esm:0B9BD6"
   ],
-  "why": "the held jugs and bottles are glass, silver or Nordic; the kiln's own glaze is the hill's best ware"
+  "why": "the held jugs are Dunmer, Daedric or silver; the kiln's own glaze is the hill's best ware"
  },
  {
   "id": "jar-green",
@@ -263,12 +263,13 @@
    0.2,
    0.25
   ],
-  "weight": 0.5,
+  "weight": 0.1,
   "value": 2,
   "like": [
-   "Skyrim.esm:10D666"
+   "Skyrim.esm:10D666",
+   "Journey to Baan Malur.esp:086891"
   ],
-  "why": "the held gourd is food, twice as large; this one is dried, corded and carries water"
+  "why": "the held gourds are a food and a painted Dunmer one; this is dried and corded, and carries a marsh dweller's water"
  },
  {
   "id": "dye-red",
@@ -280,10 +281,11 @@
    0.29,
    0.14
   ],
-  "weight": 0.5,
-  "value": 10,
+  "weight": 0.3,
+  "value": 15,
   "like": [
-   "Dwarfsphere.esp:501865"
+   "Dwarfsphere.esp:501865",
+   "Dwarfsphere.esp:501866"
   ],
   "why": "the held dye is a small closed pot; the dyers sell ground colour by the bowl, and it is what one sees on their counter"
  },
@@ -297,10 +299,11 @@
    0.29,
    0.14
   ],
-  "weight": 0.5,
-  "value": 10,
+  "weight": 0.3,
+  "value": 15,
   "like": [
-   "Dwarfsphere.esp:501866"
+   "Dwarfsphere.esp:501866",
+   "Dwarfsphere.esp:501865"
   ],
   "why": "the held dye is a small closed pot; the dyers sell ground colour by the bowl, and it is what one sees on their counter"
  },
@@ -314,10 +317,11 @@
    0.29,
    0.14
   ],
-  "weight": 0.5,
-  "value": 12,
+  "weight": 0.3,
+  "value": 15,
   "like": [
-   "Dwarfsphere.esp:50186A"
+   "Dwarfsphere.esp:50186A",
+   "Dwarfsphere.esp:50186B"
   ],
   "why": "the held dye is a small closed pot; the dyers sell ground colour by the bowl, and it is what one sees on their counter"
  }

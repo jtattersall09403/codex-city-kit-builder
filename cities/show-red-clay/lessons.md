@@ -12,3 +12,9 @@
 | A cliff made as one rounded mass looked like a shell of flat triangles | Beds and joints in the solid itself, each block with its own setback, and a rock sheet of its own | `border_foot.beds`, `RcRock` |
 | Shelf boards stood out into the room in front of their niches | A picture from the side. From the front they looked right | `rooms.niche` |
 | Pictures were judged that a refused build had left from the day before | Read the build's last line before the pictures: over the cost, or a surface laid by hand, it writes nothing and the old models stay | `make.sh` |
+| Every lit slit in the stone and every tall window was a black hole, in three scenes and two rooms. A reader said so each time; it was put down to the light | The glowing pane faced into the wall. Its corners had been turned about "to be safe". A test asks which way each pane looks | `border.slit`, `houses._tall`, `rooms.tall_window`; `tests/test_clay.py` |
+| More triangles did not take the facets off lips, domes and arches | Each corner takes its light from the body it was cut from, not from the triangles about it. A lip of six triangles is lit as round | `kits/core/lite/clay.py`, `faces` |
+| Rooms stayed flat, whatever the plaster | How much of the body stands about each corner darkens it: niches, lips, the foot of a wall. It costs nothing | `Clay.hollows`, `Clay.seams` |
+| Plaster of fine grain and cracks read as stamped on | Arm-long sweeps with a ridge at each edge, finger lines, thumb dents and straw, laid over one another; a third as many cracks | `paint.swept` |
+| Shelves of one painted pot, flat mats, cloth like card | Eight more things a player can take, and mats, cushions, folded cloth, baskets and kettles made to be seen from an arm's length | `takes.py`, `living.py` |
+| A yard was the game's bare land with things stood on it | A skin of trodden earth over it: troughs where people walk, clods, wet hollows, stones half sunk | `earth.apron` |

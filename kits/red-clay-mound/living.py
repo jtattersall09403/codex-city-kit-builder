@@ -12,7 +12,7 @@ from stock import CLOTH_, COIL, DYES, FIBRE, METAL, RED, SHELF, SLIP, TROD, WOOD
 from lite import cover, craft, wares, works
 from lite.mesh import Mesh
 
-WORN = np.array([.80, .77, .72])          # cloth that has been washed in the river for years
+WORN = np.array([.62, .58, .54])          # cloth that has been washed in the river for years
 RINGS = np.linspace(0, math.tau, 17)
 
 

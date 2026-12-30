@@ -1,4 +1,5 @@
 {
+ "ref_frame": "metres-ccw",
  "shell": "HerbHouse",
  "slot": "red-clay/herbs/in",
  "title": "The herbalist's house",
@@ -313,8 +314,8 @@
    "role": "store",
    "id": "leaf-basket",
    "position": [
-    0.7,
-    0.98,
+    -2.95,
+    0.75,
     0,
     0.3
    ],
@@ -615,7 +616,7 @@
     -4.42,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "red-clay/HerbHouse"
   },
@@ -629,7 +630,7 @@
     -2.36,
     1.454
    ],
-   "yaw": -5.5354,
+   "yaw": 5.5354,
    "scale": 0.72,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bowl"
@@ -644,7 +645,7 @@
     -1.912,
     1.454
    ],
-   "yaw": -2.5027,
+   "yaw": 2.5027,
    "scale": 0.852,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:jug"
@@ -659,7 +660,7 @@
     3.741,
     1.454
    ],
-   "yaw": -5.4673,
+   "yaw": 5.4673,
    "scale": 0.892,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -674,7 +675,7 @@
     3.704,
     1.454
    ],
-   "yaw": -6.2699,
+   "yaw": 6.2699,
    "scale": 1.098,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:jar-green"
@@ -689,7 +690,7 @@
     3.666,
     1.454
    ],
-   "yaw": -6.1204,
+   "yaw": 6.1204,
    "scale": 0.77,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -704,7 +705,7 @@
     1.32,
     2.358
    ],
-   "yaw": -4.9114,
+   "yaw": 4.9114,
    "scale": 0.859,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -719,7 +720,7 @@
     1.319,
     2.382
    ],
-   "yaw": -0.5579,
+   "yaw": 0.5579,
    "scale": 1.197,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-reed"
@@ -734,7 +735,7 @@
     1.318,
     2.387
    ],
-   "yaw": -4.0652,
+   "yaw": 4.0652,
    "scale": 1.113,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -749,7 +750,7 @@
     1.317,
     2.368
    ],
-   "yaw": -6.032,
+   "yaw": 6.032,
    "scale": 1.151,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-reed"
@@ -764,7 +765,7 @@
     1.317,
     2.376
    ],
-   "yaw": -0.1979,
+   "yaw": 0.1979,
    "scale": 1.181,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -779,7 +780,7 @@
     1.316,
     2.387
    ],
-   "yaw": -5.8113,
+   "yaw": 5.8113,
    "scale": 1.196,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-mat"
@@ -794,7 +795,7 @@
     1.316,
     2.378
    ],
-   "yaw": -2.33,
+   "yaw": 2.33,
    "scale": 1.163,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-reed"
@@ -809,7 +810,7 @@
     1.315,
     2.392
    ],
-   "yaw": -2.7654,
+   "yaw": 2.7654,
    "scale": 1.035,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
@@ -824,7 +825,7 @@
     1.314,
     2.36
    ],
-   "yaw": -4.9862,
+   "yaw": 4.9862,
    "scale": 1.202,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -839,7 +840,7 @@
     1.314,
     2.394
    ],
-   "yaw": -4.4834,
+   "yaw": 4.4834,
    "scale": 0.88,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
@@ -854,7 +855,7 @@
     1.313,
     2.368
    ],
-   "yaw": -2.0929,
+   "yaw": 2.0929,
    "scale": 1.204,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -869,7 +870,7 @@
     1.312,
     2.372
    ],
-   "yaw": -5.4904,
+   "yaw": 5.4904,
    "scale": 1.19,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -884,7 +885,7 @@
     1.312,
     2.36
    ],
-   "yaw": -3.4169,
+   "yaw": 3.4169,
    "scale": 0.951,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-reed"
@@ -899,7 +900,7 @@
     1.311,
     2.374
    ],
-   "yaw": -1.3177,
+   "yaw": 1.3177,
    "scale": 0.933,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
@@ -914,7 +915,7 @@
     1.311,
     2.368
    ],
-   "yaw": -5.9225,
+   "yaw": 5.9225,
    "scale": 1.071,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -929,7 +930,7 @@
     1.31,
     2.378
    ],
-   "yaw": -5.5442,
+   "yaw": 5.5442,
    "scale": 0.917,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-bush"
@@ -944,7 +945,7 @@
     1.309,
     2.364
    ],
-   "yaw": -1.0823,
+   "yaw": 1.0823,
    "scale": 0.85,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-bush"
@@ -959,7 +960,7 @@
     1.308,
     2.377
    ],
-   "yaw": -1.1977,
+   "yaw": 1.1977,
    "scale": 0.878,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-bush"
@@ -974,7 +975,7 @@
     1.307,
     2.374
    ],
-   "yaw": -3.6623,
+   "yaw": 3.6623,
    "scale": 0.985,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -989,7 +990,7 @@
     -1.333,
     2.339
    ],
-   "yaw": -5.0828,
+   "yaw": 5.0828,
    "scale": 0.891,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-bush"
@@ -1004,7 +1005,7 @@
     -1.333,
     2.319
    ],
-   "yaw": -3.26,
+   "yaw": 3.26,
    "scale": 0.852,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -1019,7 +1020,7 @@
     -1.332,
     2.349
    ],
-   "yaw": -1.9203,
+   "yaw": 1.9203,
    "scale": 1.192,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -1034,7 +1035,7 @@
     -1.332,
     2.359
    ],
-   "yaw": -5.322,
+   "yaw": 5.322,
    "scale": 1.211,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -1049,7 +1050,7 @@
     -1.331,
     2.34
    ],
-   "yaw": -1.8047,
+   "yaw": 1.8047,
    "scale": 0.848,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-bush"
@@ -1064,7 +1065,7 @@
     -1.33,
     2.312
    ],
-   "yaw": -3.1787,
+   "yaw": 3.1787,
    "scale": 1.223,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -1079,7 +1080,7 @@
     -1.329,
     2.348
    ],
-   "yaw": -6.196,
+   "yaw": 6.196,
    "scale": 0.827,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -1094,7 +1095,7 @@
     -1.328,
     2.35
    ],
-   "yaw": -3.6194,
+   "yaw": 3.6194,
    "scale": 0.9,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-reed"
@@ -1109,7 +1110,7 @@
     -1.328,
     2.346
    ],
-   "yaw": -5.6617,
+   "yaw": 5.6617,
    "scale": 1.233,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-bush"
@@ -1124,7 +1125,7 @@
     -1.327,
     2.319
    ],
-   "yaw": -2.1299,
+   "yaw": 2.1299,
    "scale": 0.979,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
@@ -1139,7 +1140,7 @@
     -1.326,
     2.36
    ],
-   "yaw": -2.8631,
+   "yaw": 2.8631,
    "scale": 1.024,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -1154,7 +1155,7 @@
     -1.326,
     2.314
    ],
-   "yaw": -0.1034,
+   "yaw": 0.1034,
    "scale": 1.153,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -1169,7 +1170,7 @@
     -1.325,
     2.313
    ],
-   "yaw": -0.3369,
+   "yaw": 0.3369,
    "scale": 1.073,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -1184,7 +1185,7 @@
     -1.325,
     2.359
    ],
-   "yaw": -2.7696,
+   "yaw": 2.7696,
    "scale": 1.099,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-mat"
@@ -1199,7 +1200,7 @@
     -1.324,
     2.348
    ],
-   "yaw": -1.5994,
+   "yaw": 1.5994,
    "scale": 0.869,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -1214,7 +1215,7 @@
     -1.324,
     2.321
    ],
-   "yaw": -3.5971,
+   "yaw": 3.5971,
    "scale": 1.037,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-madder"
@@ -1229,7 +1230,7 @@
     -1.323,
     2.354
    ],
-   "yaw": -6.0592,
+   "yaw": 6.0592,
    "scale": 0.826,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
@@ -1244,7 +1245,7 @@
     -1.322,
     2.332
    ],
-   "yaw": -0.9368,
+   "yaw": 0.9368,
    "scale": 0.959,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-fern"
@@ -1259,7 +1260,7 @@
     -1.321,
     2.318
    ],
-   "yaw": -4.6076,
+   "yaw": 4.6076,
    "scale": 1.034,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bunch-beard"
@@ -1274,7 +1275,7 @@
     -1.62,
     0.905
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 0.9,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:jug"
@@ -1289,7 +1290,7 @@
     -1.355,
     0.905
    ],
-   "yaw": -1.7,
+   "yaw": 1.7,
    "scale": 0.9,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bowl-plain"
@@ -1304,7 +1305,7 @@
     -1.09,
     0.905
    ],
-   "yaw": -3.4,
+   "yaw": 3.4,
    "scale": 0.8,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:dye-yellow"
@@ -1319,7 +1320,7 @@
     -0.825,
     0.905
    ],
-   "yaw": -5.1,
+   "yaw": 5.1,
    "scale": 0.75,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-plain"
@@ -1334,7 +1335,7 @@
     -0.56,
     0.905
    ],
-   "yaw": -6.8,
+   "yaw": 6.8,
    "scale": 0.95,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:jar-green"
@@ -1349,7 +1350,7 @@
     -0.295,
     0.905
    ],
-   "yaw": -8.5,
+   "yaw": 8.5,
    "scale": 1.0,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bowl-plain"
@@ -1364,7 +1365,7 @@
     -0.03,
     0.905
    ],
-   "yaw": -10.2,
+   "yaw": 10.2,
    "scale": 0.95,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:gourd"
@@ -1379,7 +1380,7 @@
     0.235,
     0.905
    ],
-   "yaw": -11.9,
+   "yaw": 11.9,
    "scale": 0.85,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:dye-red"
@@ -1394,7 +1395,7 @@
     0.5,
     0.905
    ],
-   "yaw": -13.6,
+   "yaw": 13.6,
    "scale": 0.9,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -1409,7 +1410,7 @@
     -0.044,
     0.953
    ],
-   "yaw": -4.9619,
+   "yaw": 4.9619,
    "scale": 0.996,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -1424,7 +1425,7 @@
     -0.262,
     0.953
    ],
-   "yaw": -3.615,
+   "yaw": 3.615,
    "scale": 0.846,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:gourd"
@@ -1439,7 +1440,7 @@
     -0.472,
     0.953
    ],
-   "yaw": -2.0269,
+   "yaw": 2.0269,
    "scale": 0.984,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -1454,7 +1455,7 @@
     -0.706,
     0.953
    ],
-   "yaw": -5.5672,
+   "yaw": 5.5672,
    "scale": 0.934,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -1469,7 +1470,7 @@
     -1.831,
     0.953
    ],
-   "yaw": -4.1842,
+   "yaw": 4.1842,
    "scale": 0.878,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
@@ -1484,7 +1485,7 @@
     -2.01,
     0.953
    ],
-   "yaw": -4.7164,
+   "yaw": 4.7164,
    "scale": 1.071,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:jar-green"
@@ -1499,7 +1500,7 @@
     -2.161,
     0.953
    ],
-   "yaw": -3.8632,
+   "yaw": 3.8632,
    "scale": 0.853,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:gourd"
@@ -1514,14 +1515,14 @@
     -2.36,
     0.953
    ],
-   "yaw": -3.3275,
+   "yaw": 3.3275,
    "scale": 0.88,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bowl-plain"
   }
  ],
  "cost": {
-  "triangles": 45190,
+  "triangles": 46882,
   "draws": 18,
   "solids": 297
  }
