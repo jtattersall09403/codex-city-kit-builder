@@ -6,3 +6,5 @@ embreex==4.4.0.post1
 mapbox_earcut==2.1.0
 pytest==9.2.0
 contourpy==1.4.0
+fast-simplification==0.2.0
+scikit-image==0.26.0
