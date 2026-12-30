@@ -232,7 +232,9 @@ def ledge():
         m.add(st, (x1-L+.0, -2.55, za), -math.pi/2+math.pi*0) if False else m.add(st, (x1-L, -2.75, za), -math.pi/2)
         for q in np.linspace(.15, L-.15, 5):                  # a rail of wire up the open side
             craft.member(m, (x1-L+q, -3.30, za+q/L*(zb-za)+.05), (x1-L+q, -3.30, za+q/L*(zb-za)+1.15), .05, .05, IRON, "bar", arris=0)
-        T.wire(m, [(x1-L+.15, -3.30, za+1.12), (x1-L/2, -3.30, (za+zb)/2+1.08), (x1-.15, -3.30, zb+1.12)], .020)
+        for q in np.linspace(.15, L-.15, 5):
+            T.tie(m, (x1-L+q, -3.30, za+q/L*(zb-za)+1.10), (L, 0, zb-za), .045, 3, .010)
+        T.wire(m, [(x1-L+.15, -3.30, za+1.12), (x1-L/2, -3.30, (za+zb)/2+1.12), (x1-.15, -3.30, zb+1.12)], .020)
         w = K.wall(L, 1, .6, seed=n, moss=.2, cap=False, side="out", top=lambda s, L=L, za=za, zb=zb: np.maximum(.3, za-.15+(np.asarray(s)+L/2)/L*(zb-za)))
         m.add(w, (x1-L/2, -3.30, 0))
         m.solid((x1-L-.7, -2.4, za-.13), (1.6, 2.2, .28))
@@ -317,7 +319,7 @@ def build():
     S.forest(20, 62, 120, 61, gaps=[(246, 278)], clear=clear+[(x, 4, 12.5) for x in (-3, 3)])
     S.grow((('tree', 10., 13.), ('tallpalm', 9., 12.)), [(-19.5, -3.5), (-22, 1.5), (-18.8, 4.5), (19.4, -1.0), (21.5, 3.5), (-17.4, -8.6), (24, -5)], 9)
     S.grow(LOW, [(s*(16.6+1.5*(i % 5)), -2+1.4*(i//5)) for i in range(45) for s in (-1, 1)], 11)
-    for i, (k, x, y, h) in enumerate((("fern", -10.8, -1.6, .7), ("fern", 10.4, -2.8, .9), ("shrub", 18.4, -5.6, 1.4), ("leafy", -18.8, -6, 1.3), ("fern", 7.4, -12.6, .6), ("tree", -22, -12, 10), ("tree", 23, -14, 12), ("shrub", -10.6, -13.8, 1.1))):
+    for i, (k, x, y, h) in enumerate((("fern", -10.8, -1.6, .7), ("fern", 10.4, -2.8, .9), ("shrub", 18.4, -5.6, 1.4), ("leafy", -18.8, -6, 1.3), ("tree", -22, -12, 10), ("tree", 23, -14, 12), ("shrub", -10.6, -13.8, 1.1))):
         S.plants.append(dict(id=f"seam/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
     yard(S)
     high(S)

@@ -8,14 +8,14 @@
   "seam-4.jpg"
  ],
  "renders_sha": [
-  "c0c0e7855f0d427404aa0a6acb85413895faef5391ddad0648be96d882282844",
-  "0ec318403a09ea0aa70a09bf6f37fae67f831034359b929a0848536f6290294f",
-  "a05d3a7ad75b850ea257378321b44ad8ac3fbfc28243df8b6d83405d75482575",
-  "5a0d19de6a946c6ee3bb330d6d875209acc46ce0b6b7ae49cee1b00733dce5a4"
+  "3a1c2d38ef076966e71a175695c5091eaecd0111aaf76fe577f713175dfac974",
+  "808ae397f3ce1aad559fdfa50f4f98e537c09cf6864022afbbdf0f246ea4b2ce",
+  "d6589ebd8fc3191977d19daec9c3fb05557a3731bb0ed4c9bfad16606db8eb84",
+  "8267e594277bf0848b073c599e9ba2b2be0539cb83746a9cea3a4ed77b8ce84d"
  ],
  "whole": {
-  "says": "Bell frame, pillars, walls, stair and chime racks stand up well. The cliff, which fills most of the view, is one repeated small block texture with stuck-on lumps and no great ledges or deep cracks, and its ivy and roots are thin. Kilns not counted.",
-  "score": 78
+  "says": "cliff, pillars, stair, bell and chime racks are near the study; poorer: thin strand ivy and stick roots, plain kilns with no lit mouth, up close a crude forge (slab box, half-round logs) and stair rail poles not joined to their posts",
+  "score": 82
  },
  "squares": [
   {
@@ -28,9 +28,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Cliff top of small repeating blocks, thin vine strings, flat brown roots",
-   "says": "Study richer: large layered rock masses with deep cracks and a full ivy fall; ours is a flat face with box lumps, separate vine strips and ribbon roots.",
-   "score": 66
+   "there": "cliff with hanging vine strands and root limbs under trees",
+   "says": "rock good; roots are flat jointed dark strips broken in pieces, vines are sparse thin strands, study has a full ivy fall and cord roots",
+   "score": 74
   },
   {
    "square": "A2",
@@ -42,9 +42,9 @@
     3.4
    ],
    "render": 1,
-   "there": "Cliff face, hanging vine strands, ivy patches",
-   "says": "Study's ledges and dense ivy curtain and branching root mass against a flat wall of repeating stones with sparse flat leaf cards.",
-   "score": 66
+   "there": "cliff face with ledge blocks, hanging vines, thin roots",
+   "says": "ledges read as separate boxes stuck on; no dense ivy curtain, no root mass, no fern lip",
+   "score": 72
   },
   {
    "square": "A3",
@@ -56,17 +56,17 @@
     3.8
    ],
    "render": 1,
-   "there": "Cliff with ivy, roots, timber screen and red awning",
-   "says": "Screen and awning fair; rock is busier and flatter with little relief, roots are smooth straps, no ferns massing the lip.",
-   "score": 70
+   "there": "cliff top, roots, timber screen, red awning, pillar cap",
+   "says": "screen is flat even boards, one awning with little framing, no ferns on the lip",
+   "score": 79
   },
   {
    "square": "A4",
    "shows": "sky and free-standing trees",
    "ours": null,
    "render": 1,
-   "there": "Not placed",
-   "says": "Sky and free-standing trees only.",
+   "there": "",
+   "says": "sky and free-standing trees, not counted",
    "score": null
   },
   {
@@ -79,9 +79,9 @@
     7.2
    ],
    "render": 1,
-   "there": "Timber-framed mine mouth, pillar, cliff",
-   "says": "Mouth and pillar well made; the rock is small uniform blocks with no overhang or slot ledge, and the doorway is a flat dark hole with little inside.",
-   "score": 76
+   "there": "cliff end, timber mine mouth, pillar, screen",
+   "says": "near equal; mouth is a flat dark hole, less ivy on the cliff",
+   "score": 85
   },
   {
    "square": "B2",
@@ -93,9 +93,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Forge recess with hood and fire, awnings, parapet stair with rail",
-   "says": "Stair and parapet as good; hood is a smooth blotchy glossy sheet, the recess is bare rock with no timber rack, and no lantern.",
-   "score": 83
+   "there": "forge cave with hood and fire, awnings, block parapet stair",
+   "says": "stair and parapet good; recess bare with no shelves or lantern, hood a smooth orange sheet; close up the hearth is loose slabs",
+   "score": 80
   },
   {
    "square": "B3",
@@ -107,9 +107,9 @@
     7.2
    ],
    "render": 1,
-   "there": "Pillar, bell on A-frames, rubble wall, arched door",
-   "says": "Nearly equal; bell metal is smoother and glossier, door recess darker and simpler.",
-   "score": 93
+   "there": "capped stone pillar, bell on A-frames, rubble wall, lit door",
+   "says": "near equal; bell surface a little smooth",
+   "score": 91
   },
   {
    "square": "B4",
@@ -121,9 +121,9 @@
     7.4
    ],
    "render": 1,
-   "there": "Timber racks hung with green chimes",
-   "says": "As full and well made; posts a little uniform.",
-   "score": 92
+   "there": "post racks hung with chimes",
+   "says": "as full as the study; posts repeat one bark",
+   "score": 90
   },
   {
    "square": "C1",
@@ -135,9 +135,9 @@
     8
    ],
    "render": 1,
-   "there": "Mine door, step stones, pillar foot",
-   "says": "Wall foot and door good; no stacked woodpile, doorway blank.",
-   "score": 82
+   "there": "mine door, pillar, step stones, wall foot",
+   "says": "door and stones good; wall foot barer, nothing stacked there",
+   "score": 83
   },
   {
    "square": "C2",
@@ -149,9 +149,9 @@
     9.2
    ],
    "render": 4,
-   "there": "Hand cart with woven sides and plank wheels",
-   "says": "Kilns not counted. Cart is soundly made with woven detail; wheels are flat faceted discs with no hub or rim, and there is no stacked firewood.",
-   "score": 85
+   "there": "hand cart with woven sides beside the bell ring",
+   "says": "wheels are flat solid polygon discs, a fern grows through the cart; study cart has spoked wheel and slats, its kiln mouth with fire has no match",
+   "score": 70
   },
   {
    "square": "C3",
@@ -163,9 +163,9 @@
     8.4
    ],
    "render": 1,
-   "there": "Stone ring, frame feet, wall, jar",
-   "says": "Ring, wall and feet as good.",
-   "score": 93
+   "there": "jar, pillar, paved path, stone ring, bell frame feet",
+   "says": "near equal in form and material; study richer only in loose jars and tools by the wall",
+   "score": 91
   },
   {
    "square": "C4",
@@ -177,10 +177,10 @@
     8.4
    ],
    "render": 1,
-   "there": "Stone ring, posts, cart",
-   "says": "Ring and posts as good.",
-   "score": 92
+   "there": "stone ring, frame post, jar, rack posts, cart",
+   "says": "ring and posts good; rack posts plain alike trunks, no jar rack detail",
+   "score": 84
   }
  ],
- "whole_sha": "2372aebfe3c4c1b3858278bf2658befb62c93658d3c95cd3c457e0e6de8c4b2c"
+ "whole_sha": "6b6e19b2098d7bfa8f87fd83ebf33597a9db00c1de9b35d9f98f4d00210bec80"
 }

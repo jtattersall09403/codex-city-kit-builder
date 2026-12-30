@@ -117,7 +117,7 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
         Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
         Y[-1] = Y[0]
         low = Polygon(np.concatenate([[(lo, -.01), (hi, -.01)], np.column_stack((X, Y))[::-1]]))
-        skin(m, mat, region-low, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud*1.3, seed=seed+1, grain=run)
+        skin(m, mat, region-low, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=0, seed=seed+1, grain=run)          # above the lime no stone stands out: one alone there reads as stuck on
         skin(m, CLAY, region & low, lambda s, z: fi(s, z, .022), .8, flip=True, tint=lambda P, s, z: np.outer((.78+.22*np.clip(z/.5, 0, 1))*(1+.05*wave(P, 1.4, seed+8)), (1., .97, .90)))
     for a, b, z0, z1, n, sd in glass:                        # beads: (degrees from, to, height from, to, how many, seed), on each face that is drawn
         t0 = seam*D*R+((a-seam) % 360)*D*R

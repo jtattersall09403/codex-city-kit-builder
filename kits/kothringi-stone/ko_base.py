@@ -157,15 +157,20 @@ def cuboid(at, size, yaw=0., lean=(0, 0), top=1.):
 def heap(m, at, r, h, n, g, size=(.18, .5), mat=STONE, bevel=.05, ground=None, col=None, squash=1.):
     """Fallen stones lying in a low heap, each on its own turn. ground(x, y): what they lie on."""
     A, d = g.uniform(0, math.tau, n), r*np.sqrt(g.random(n))
-    C = []
-    for a, q in zip(A, d):
-        s = size[0]*(size[1]/size[0])**g.random()
+    S_ = np.sort(size[0]*(size[1]/size[0])**g.random(n))[::-1]   # the big ones fell first: each later one lies on the ground or on what is under it, never on air
+    C, lie = [], []
+    for a, q, s in zip(A, d, S_):
         x, y = at[0]+q*math.cos(a), at[1]+q*math.sin(a)*squash
-        z = (at[2] if ground is None else ground(x, y))+h*max(0., 1-(q/r)**1.3)*g.uniform(.55, 1.)-.3*s*.6
-        c = cuboid((0, 0, 0), (s*g.uniform(.9, 1.4), s*g.uniform(.7, 1.), s*g.uniform(.45, .75)), g.uniform(0, 6.3))
-        t = g.uniform(-.32, .32, 2)
-        c = c @ np.array([[1, 0, t[0]], [0, 1, t[1]], [-t[0], -t[1], 1]]).T
-        C.append(c+[x, y, z])
+        w, e, t_ = s*g.uniform(.9, 1.4), s*g.uniform(.7, 1.), s*g.uniform(.45, .75)
+        foot = at[2] if ground is None else ground(x, y)
+        under = [z1 for x1, y1, r1, z1 in lie if math.hypot(x-x1, y-y1) < .62*(r1+w/2)]
+        z = max(under)-.22*t_ if under else foot-.22*t_
+        if z+t_ > foot+max(h, .6*size[1])*1.15:
+            continue
+        c = cuboid((0, 0, 0), (w, e, t_), g.uniform(0, 6.3))
+        t = g.uniform(-.2, .2, 2)
+        C.append(c @ np.array([[1, 0, t[0]], [0, 1, t[1]], [-t[0], -t[1], 1]]).T+[x, y, z])
+        lie.append((x, y, w/2, z+t_))
     stones(m, C, mat, col, bevel, .03, g)
 
 

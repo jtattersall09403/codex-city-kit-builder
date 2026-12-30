@@ -7,13 +7,13 @@
   "knights-3.jpg"
  ],
  "renders_sha": [
-  "7946b700e501afc60ef2f761dd38a599deb4278f059d9e645101985112de58af",
-  "12d66453fa8ed8fbaab814b934c041036f9011c5b555c650d850177d4af2cbb5",
-  "b2fa04c6f8d5ff1b60993e90b353476c6da383c2a41cc70d52320df58f1b69e4"
+  "f069c6127f25328c441ce4a5828a3d4ca6c790d32a3b6a2266e1f2a0509c1298",
+  "6daf75a3ce1a9baa6ab9f7ecd96d4fddbb315a93bffe262745dd050d3d0f0838",
+  "5f2f2a8c4d72988409beede7a63a887578028fa30a547437512745ce07c1dcfb"
  ],
  "whole": {
-  "says": "Ribbed arcade, hall and paving carry well. Pillar capitals read as separate beams, discs and slats stacked on a shaft, not one carved piece; rib blocks are a flat regular grid; creeper is flat leaf clumps.",
-  "score": 85
+  "says": "The study is richer at the pillars: one flowing carved and moulded capital with relief spirals, against our stacked slabs with log-like drums sticking out; ours arches, hall and paving are close to equal.",
+  "score": 82
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "rib close: tall narrow rough blocks with dark joints",
-   "says": "study blocks are deeper, chipped at the edges, stained and mossed; ours flat faces in a regular strip grid (mouldings not counted)",
-   "score": 85
+   "there": "great curved arch of pitted blocks with green band",
+   "says": "Study richer: blocks with rounded broken edges and deep joints; ours are flat tiles with thin seams in a regular grid. Gothic ribs not judged.",
+   "score": 88
   },
   {
    "square": "A2",
@@ -40,8 +40,8 @@
     3.6
    ],
    "render": 1,
-   "there": "banded ribs, broken stump, hanging tubes",
-   "says": "nearly as rich; blocks a little flatter and more uniform",
+   "there": "curved banded arches, broken stump, hanging chimes",
+   "says": "Ours arches, bands and stump are nearly as good; block faces are flatter and more uniform.",
    "score": 91
   },
   {
@@ -54,9 +54,9 @@
     3.6
    ],
    "render": 1,
-   "there": "three banded ribs, hanging tubes",
-   "says": "nearly as rich; flatter joints",
-   "score": 92
+   "there": "three banded arches and hung chimes",
+   "says": "Ours bands and tapering arches are well made; joints are shallower and there is no lichen or moss.",
+   "score": 90
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.4
    ],
    "render": 1,
-   "there": "great rib close, rough blocks",
-   "says": "surface grain good; no edge bevel, chips or moss, joints shallow, one flat slab face",
-   "score": 83
+   "there": "great arch close, pitted blocks",
+   "says": "Study richer: thick blocks with worn edges and green staining; ours shows flat thin facings and sharp even seams.",
+   "score": 85
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     6.8
    ],
    "render": 1,
-   "there": "pillar head: cross beam, triple-spiral disc, roll end, moulded slabs, creeper",
-   "says": "study's capital is one sweeping carved form with inlaid relief and collar rings; ours is stacked slats, beam and stuck-on disc, shaft a plain block",
-   "score": 78
+   "there": "pillar capital with spiral relief and ivy",
+   "says": "Study far richer: a continuous sweeping carved capital with mouldings; ours is plain stacked slabs, drum roundels stuck out as logs, and ivy in flat leaf clumps.",
+   "score": 66
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.2
    ],
    "render": 1,
-   "there": "row of pillars with beams and spiral roll ends",
-   "says": "study's capitals flow into shaft and rib; ours boxy stacked parts, shafts hidden under leaf cards, little moulding",
-   "score": 79
+   "there": "row of pillars with capitals, ivy",
+   "says": "Study richer: carved capitals and moulded feet on every pillar; ours repeats slabs and log drums, with ivy clumps covering the shafts.",
+   "score": 68
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     8.4
    ],
    "render": 3,
-   "there": "gabled rubble hall with arched plank door, carved discs, stepped coping",
-   "says": "wall as rich or richer; discs sit flat on the face like plaques, door simple, no broken roof timbers",
-   "score": 93
+   "there": "round-arched stepped gable hall with plank door and discs",
+   "says": "Ours stonework, stepped coping, carved discs and arch are as rich as the study's; no broken roof timbers show.",
+   "score": 95
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.0
    ],
    "render": 1,
-   "there": "pillar head with disc over thin slats, ivy",
-   "says": "disc overlaps the mouldings crosswise, slats unjoined with gaps; far less relief and no collar; ivy flat bright cards",
-   "score": 72
+   "there": "pillar close: carved spiral capital, mossy stone, creeper",
+   "says": "Study far richer: deep moulded capital with triskele, boss and ribbed neck; ours is thin flat rails crossing the pillar with a small disc stuck on.",
+   "score": 64
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     9.8
    ],
    "render": 1,
-   "there": "kerb, paving, pillar foot, sand",
-   "says": "kerb and paving equal; pillar foot without the banded collar or moss",
-   "score": 90
+   "there": "kerb, paving and mossed pillar foot",
+   "says": "Kerb and paving equal; the study's pillar foot has a banded neck and trailing ivy, ours is two plain blocks.",
+   "score": 88
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "flag paving and kerb",
-   "says": "equal joints and wear; a little flatter",
-   "score": 95
+   "there": "broken flag paving and kerb",
+   "says": "Ours flags, joints and kerb are as rich; only the puddle's variety is missing.",
+   "score": 97
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "iron-brown timber frame, chain, fire ring stones, blocks and drum behind",
-   "says": "frame is flat rusty bars with no wood grain or joints; ring stones big smooth lumps; low wall a jumble, not coursed",
-   "score": 84
+   "there": "iron pot frame over a fire and mossed low wall",
+   "says": "Frame and chain as good; study's low wall is a fitted mossy run of blocks, ours a looser jumble with a stray drum.",
+   "score": 90
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "fallen blocks around chest, pillar foot",
-   "says": "blocks well textured, but one hangs in the air over the gap and the ground under them has no grit or moss",
-   "score": 82
+   "there": "fallen mossed blocks by the chest",
+   "says": "Ours blocks are well formed but less mossed, lie on flat sand, and one upper block hangs in the air over a gap.",
+   "score": 88
   }
  ],
- "whole_sha": "21be1ca3af0d2e1dbcf49386f2778df6b9878adf15aee2f03cfdfb81853f5e78"
+ "whole_sha": "2004c366e537d07d5cb17635a6b54db7c837cc954cefcf6d0dc4e5b48e491791"
 }

@@ -7,13 +7,13 @@
   "pool-4.jpg"
  ],
  "renders_sha": [
-  "42baa997b20b3944e0e55720b48524698074df31e1f535d2727b739bfffe4f36",
-  "83ed8d851673b983021c0c3b0fbaa649cbef9c3fc0ba0f7bfda1eb075e983fb2",
-  "7d8ef0900db9c08efd960ddb1d5b1600507d1896ce72d666b15e7e4680114364"
+  "4381e96841207defdc85554eedaf0c19d12e61f88379192a4c694f8317b80bd1",
+  "943c29ee4a824af56450f1968467a81a66d9187bc9249ea8561853930af8a172",
+  "f27ee1b82ad04115586232987e207cb73f51a9aed678d22bd654222a531ed4a8"
  ],
  "whole": {
-  "says": "Towers, kiosks, bridge and thatched houses are about as well made. Short in dressing on the built things (no cloths, pots or charms along the bridge and lines), plainer mooring posts and traps, and a squarer, barer stone ring. Trees, sky, water and plants not counted.",
-  "score": 86
+  "says": "towers, bridge, stairs and thatch are well made; study richer in moss and ivy on stone, hung goods on the bridge and between houses, lit doorways; ours cleaner with smooth sand banks and flat woven panels",
+  "score": 83
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.6
    ],
    "render": 1,
-   "there": "Thatched kiosk on posts with lamp, red binding, rail",
-   "says": "As rich: layered ragged thatch, binding and posts. Trees not counted.",
-   "score": 95
+   "there": "lookout kiosk on posts with lamp, red binding, thatch",
+   "says": "near equal; thatch is in flatter stiff strips",
+   "score": 90
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     4
    ],
    "render": 1,
-   "there": "Bridge deck, posts and green rails with sagging cables, kiosk edge",
-   "says": "Rails and deck well made; the study hangs cloth over the rail, ours is bare.",
-   "score": 86
+   "there": "kiosk edge and bridge deck with rails and rope cables",
+   "says": "bridge well built; no hung cloth, cables are smooth plain green tubes",
+   "score": 83
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.1
    ],
    "render": 1,
-   "there": "Bridge rails, deck, stone landing",
-   "says": "Rails and deck equal; no hung pot or goods.",
-   "score": 89
+   "there": "bridge deck, rails and cables, tower cap stones",
+   "says": "same bare rail, nothing hung, plain tube cables",
+   "score": 81
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Thatched kiosk with lamp on capped stone tower top",
-   "says": "Equal in thatch, posts and cap stones.",
-   "score": 96
+   "there": "lookout kiosk with lamp on capped stone tower",
+   "says": "near equal; thatch strips a little flat",
+   "score": 91
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "Thatched stone house, goods, bare line, tower with stair, quay wall, boat",
-   "says": "House, tower and quay as good; the line carries none of the coloured cloths and the door front is barer.",
-   "score": 88
+   "there": "thatched stone house, fire, quay, boat, trap, tower stair",
+   "says": "stone and stair good; no line of cloths across here, house front barer, no lit detail",
+   "score": 82
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Two hanging reed huts under the bridge, houses behind, banners",
-   "says": "The huts have good thatch and weave but flat plain reed walls; the bridge has no hung pots or cloths, and the house doors, lamps and stall are hidden.",
-   "score": 85
+   "there": "two hanging reed cage huts with thatch and shutters, further houses",
+   "says": "thatch good, but hut walls are flat repeated reed and weave panels with blank cream insets; study has lattice doors, lamps, stall, hung pots",
+   "score": 76
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     6.9
    ],
    "render": 1,
-   "there": "Hanging huts, house behind, steps, boat, woven box trap",
-   "says": "The huts are plainer cylinders than the study's house front with lattice door; the trap is a blocky woven box against an open wicker cage.",
-   "score": 83
+   "there": "hung reed huts, house behind, steps, boat, trap, tower",
+   "says": "hut walls flat and repetitive, house front hidden and plain, no hung goods, woven trap a plain checker box",
+   "score": 78
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.1
    ],
    "render": 1,
-   "there": "Tower with green bands, stair with rail, arched-door thatched house",
-   "says": "Nearly equal; fewer hung cloths and charms on the line and eaves.",
-   "score": 92
+   "there": "banded tower, stone stair with rail, arched house",
+   "says": "close; less moss and weathering, no hung cloth, sand bank plain",
+   "score": 87
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     8.8
    ],
    "render": 1,
-   "there": "Stone ring wall, two posts with rope, square cage, boat",
-   "says": "The wall is one course of large flat-faced blocks with black angular gaps at the waterline; posts are squared planks and the trap a flat grid, against round posts and a domed wicker trap.",
-   "score": 78
+   "there": "stone ring of blocks, mooring posts, trap frame, boat",
+   "says": "boat good; ring is big slab blocks over wedge stones with black gaps and a crossed stretched texture at one end, posts plain square timber, trap a flat grid",
+   "score": 72
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     8.2
    ],
    "render": 2,
-   "there": "Ring of stone blocks in water with broken timber",
-   "says": "Study's ring is many rounded mossy stones stacked loosely; ours is fewer box-like blocks with little moss, repeating.",
-   "score": 80
+   "there": "ruined round wall in the water with broken timber",
+   "says": "solid and mossed; blocks are boxy and alike, with smooth sides and regular tops beside the study's rounded stacked stones",
+   "score": 79
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     7
    ],
    "render": 1,
-   "there": "Steps, boat, woven box trap",
-   "says": "Boat equal; the trap is a low solid box of broad slats with little open weave.",
-   "score": 79
+   "there": "steps, quay wall, long boat, woven box trap, stilts",
+   "says": "boat and steps fine; trap is a flat checkered box",
+   "score": 77
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     7.6
    ],
    "render": 1,
-   "there": "Stone steps with rail into water, quay wall, posts and hung baskets",
-   "says": "Steps and wall as good; less weed and growth at the foot of the wall.",
-   "score": 93
+   "there": "stone steps, quay wall, posts with traps",
+   "says": "steps and wall good; bank at right is a smooth untextured sand wedge, no reeds or weed at the foot",
+   "score": 80
   }
  ],
- "whole_sha": "e2e90fd87686b025dfde6c1a00cd459559d2ad36b9de4988afea4d3660f711cd"
+ "whole_sha": "72e4b0cae26d691ef4b6de6ff256eb043e79a4c4ead0c46cb2d23dd565862528"
 }

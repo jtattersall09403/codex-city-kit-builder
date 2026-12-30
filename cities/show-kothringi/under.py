@@ -339,7 +339,7 @@ def gallery(S):
         R.fires.append(dict(id=f"torch{i}", kind="candle", fixture="built in", at=[*map(float, q), float(p[2]+1.02)], light=True, why="the robbers' torches mark how far they have come" if i < 3 else "left burning by the last who went down"))
     R.lights += [dict(id="day", kind="daylight", at=[0, 0, 5.2], radius=9., strength=1.5, colour=[.72, .86, 1.], shadow=True, fixture="the eye of the shaft"), dict(id="low", kind="glow", at=[0, 0, -7.6], radius=5., strength=.6, colour=[.35, .75, .85], shadow=False, fixture="the water at the foot")]
     for i, (s, p, side, why, role, k) in enumerate(((3.0, "painted urn", -1, "a singer's ashes", "store", {}), (10.2, "wide jar", 1, "lamp oil", "store", {}), (17.4, "small crate", -1, "a robber's own share, hidden from the others", "store", {}), (23.6, "tied sack", 1, "chimes cut down for their copper", "store", {}),
-                                                 (29.8, "rope coil", -1, "enough to reach the shaft's foot", "store", {}), (36.6, "painted urn", -1, "a singer's ashes", "store", {}), (14.0, "rope coil", 1, "left when they ran", "store", {}), (39.2, "wide jar", 1, "water", "store", {}))):
+                                                 (29.8, "rope coil", -1, "enough to reach the shaft's foot", "store", {}), (36.1, "painted urn", -1, "a singer's ashes", "store", {}), (14.0, "rope coil", 1, "left when they ran", "store", {}), (39.2, "wide jar", 1, "water", "store", {}))):
         p0, y = PATH.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*side
         q = p0[:2]+n*(W/2-site_size(p)[1]/2-.20)

@@ -38536,16 +38536,6 @@
  },
  {
   "id": "show-kothringi/seam/p4",
-  "kind": "fern",
-  "at": [
-   14518.0,
-   13118.0,
-   63.0
-  ],
-  "tall": 0.6
- },
- {
-  "id": "show-kothringi/seam/p5",
   "kind": "tree",
   "at": [
    12460.0,
@@ -38555,7 +38545,7 @@
   "tall": 10
  },
  {
-  "id": "show-kothringi/seam/p6",
+  "id": "show-kothringi/seam/p5",
   "kind": "tree",
   "at": [
    15610.0,
@@ -38565,7 +38555,7 @@
   "tall": 12
  },
  {
-  "id": "show-kothringi/seam/p7",
+  "id": "show-kothringi/seam/p6",
   "kind": "shrub",
   "at": [
    13258.0,

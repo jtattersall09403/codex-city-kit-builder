@@ -5,11 +5,11 @@
   "pool-5.jpg"
  ],
  "renders_sha": [
-  "b7eee9f5efc8b89344260788148439219e0647ebe7740494e295b201d44691b2"
+  "219e766e7ff1b0472f81945f81b3c60af88d31c2d7de753e6c2683c61b4e3a13"
  ],
  "whole": {
-  "says": "Same room, wall, bench and screens well made. The thatch is a flatter square grid with sparse tab lashings; the arms rack is a thin frame; shelves and floor corners are barer.",
-  "score": 90
+  "says": "The study is a little richer: heavier rack and crossed thatch laths, more weathered plaster and a fuller workshop wall; our bench, stonework, floor and screens are equal to it.",
+  "score": 89
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.7
    ],
    "render": 1,
-   "there": "thatch dome, ribs, lath grid, red ties, wall plate, chain lamp, chime",
-   "says": "study's crossed, slanting laths with red cord and wrapped rib lashings give more depth; ours a regular square grid, ties are flat tabs",
-   "score": 85
+   "there": "thatch, ribs, red lashings, wall plate, chain lamp",
+   "says": "Study richer: crossed diagonal laths and tied reeds in relief; ours laths are thin, straight and regular.",
+   "score": 90
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.3
    ],
    "render": 1,
-   "there": "thatch, ribs, lath grid, ties, hanging herb rack",
-   "says": "same: no crossing laths or cord lines, ribs thinner, lashings few and flat",
-   "score": 84
+   "there": "thatch, ribs, lashings, hung herb rack",
+   "says": "Study richer: criss-crossed laths give depth; ours is a square grid over a flatter striped thatch.",
+   "score": 88
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "thatch, ribs, chain lamp, bamboo chime",
-   "says": "lamp and chain as rich or richer; thatch behind poorer in the same way",
-   "score": 87
+   "there": "thatch, ribs, chain lamps, green cane chime",
+   "says": "Lamp and chime as well made; our thatch is flatter and more regular than the study's.",
+   "score": 91
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.5
    ],
    "render": 1,
-   "there": "thatch, ribs, wall plate, stone top",
-   "says": "no diagonal laths or wrapped lashings; surface reads as printed grid",
-   "score": 84
+   "there": "thatch, ribs, lashings, wall plate, stone top",
+   "says": "Study richer: layered crossing laths; ours shows even stripes with little relief.",
+   "score": 86
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.6
    ],
    "render": 1,
-   "there": "arched niche of blocks, plaster with damage, stone course, lamp, loom post",
-   "says": "stonework equal; plaster damage a little flatter, niche has a bare bar in place of a shutter",
+   "there": "arched niche window, plaster with damage, stone course, lamp, loom posts",
+   "says": "Ours wall and niche are nearly as worn; the study has a plank shutter and deeper holes in the plaster.",
    "score": 92
   },
   {
@@ -92,9 +92,9 @@
     6.3
    ],
    "render": 1,
-   "there": "woven screen, stone course, plaster, jars, rings, bench end",
-   "says": "screen as deep; slightly more uniform and washed",
-   "score": 94
+   "there": "woven screen, stone course, plaster, hung rings, bench things",
+   "says": "Study's weave has darker gaps and more depth; ours is a little flat and smeared.",
+   "score": 92
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.4
    ],
    "render": 1,
-   "there": "shelf frame, barred window, stone shelves, bench top",
-   "says": "shelves and frame as well made; window a blank flat pane with thin bars, bench top plain",
-   "score": 90
+   "there": "shelf frame, small window, stone shelves and bench top",
+   "says": "Study richer: more weathered wall and a dressed bench top with cloth; ours plaster and shelves are cleaner and sparer.",
+   "score": 88
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.2
    ],
    "render": 1,
-   "there": "spear rack: two posts and two rails against plaster",
-   "says": "study's rack is heavier with pegs, lashed joints, plank base; ours thin sticks with bare joints (arms not counted)",
-   "score": 80
+   "there": "spear rack against the wall",
+   "says": "Study far richer: heavy jointed and lashed timber rack on a base with steel heads and hung pieces; ours is a thin lath frame with flat rust-orange blades and nothing hung.",
+   "score": 68
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.8
    ],
    "render": 1,
-   "there": "bed frame on flagstones",
-   "says": "flags equal in edge and wear",
-   "score": 95
+   "there": "bed frame with woven edge, pegged logs, flags",
+   "says": "Frame and flags as well made; the bedding and baskets are stand-ins and not judged.",
+   "score": 93
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, carved bench leg, mat",
-   "says": "flags and leg equal; less moss and grime in joints",
-   "score": 94
+   "there": "flagstones, carved stone bench leg, bed end",
+   "says": "Flags and carving equal; a little less moss in the joints.",
+   "score": 95
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.0
    ],
    "render": 1,
-   "there": "woven bench front, carved stone legs, flags",
-   "says": "equal weave, carving and floor",
-   "score": 97
+   "there": "woven bench front, carved stone leg, flags",
+   "says": "Weave and carved stone are as rich as the study's.",
+   "score": 98
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "red woven frame screen with rope edge and post",
-   "says": "equal weave and binding",
-   "score": 96
+   "there": "woven red screen in a timber frame, flags",
+   "says": "The woven screen is as deep and crisp as the study's.",
+   "score": 97
   }
  ],
- "whole_sha": "97ea8b5de66cc05b53ff65d56a0f0fb86491b1cdeabf2ab43d26e125f040ea30"
+ "whole_sha": "b15fd9f5ded83042d2095222925f5ed7bc4ff285167d0e912750f23e5b14d69d"
 }

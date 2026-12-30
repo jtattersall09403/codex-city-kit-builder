@@ -234,8 +234,8 @@ def prop(h, w, seed=0, chimes=True):
     craft.member(m, (-w/2-.35, 0, h+.09), (w/2+.3, .03, h+.09+g.uniform(-.06, .06)), .24, .20, TIMBER, "beam1", arris=.03, seed=seed)
     for s in (-1, 1):
         for q in (-.15, .15):                                # round the lintel on both sides of the post, and round the post's head under it: a lashing goes round wood, never through it
-            craft.turns(m, (s*w/2+q, .01, h+.09), (1, 0, 0), .225, .265, 3, .013, OLD)
-        craft.turns(m, (s*w/2, 0, h-.11), (0, 0, 1), .235, .215, 4, .013, OLD)
+            craft.lashing(m, (s*w/2+q, .01, h+.09), (1, 0, 0), .212, .252, 4, .012, OLD)
+        craft.lashing(m, (s*w/2, 0, h-.11), (0, 0, 1), .222, .202, 5, .012, OLD, up=(0, 1, 0))
     if chimes:
         for i in range(3):
             T.tube(m, (w*(-.22+.22*i), -.04, h-.02), .42+.13*((i*2+seed) % 3), .026, seed+i)

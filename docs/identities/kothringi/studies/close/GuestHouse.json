@@ -5,11 +5,11 @@
   "pool-7.jpg"
  ],
  "renders_sha": [
-  "ccaea68327ad02aa841c23b6186ee0ec73ed9b69b2b1b44d54b786c6fff81eba"
+  "13b2d610f4c1e01ff215e57f518eccf1945135008c62bac21ffb0f191de6ee6b"
  ],
  "whole": {
-  "says": "Roof, wall, floor, hearth, window, shelves and bench are made nearly as well. The study has the painted band on the stone course, deeper plaster wear, a glowing ember bed with grille, and finer weave in the hanging.",
-  "score": 91
+  "says": "Roof, wall, floor, hearth and fittings are as well made; poorer are the two hangings, the one-kind herb bunches; the painted band is a flat repeated orange strip.",
+  "score": 94
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof on poles with lashings, wall plate, stone course, hung herbs",
-   "says": "roof equal in build, lashings slighter; no painted motifs on the stone course; herb bunches are flat leaf cards",
-   "score": 86
+   "there": "reed roof, wall plate, herb bunches, stone",
+   "says": "roof equal; herb bunches are flat leaf cards",
+   "score": 95
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, green tube chimes, hanging lamp chain",
-   "says": "chimes equal or better; reeds read flatter, painted band missing",
-   "score": 88
+   "there": "reed roof, chimes, chain lamp",
+   "says": "reed roof, chimes and chain lamp as rich as the study",
+   "score": 98
   },
   {
    "square": "A3",
@@ -51,8 +51,8 @@
    ],
    "render": 1,
    "there": "reed roof, chime, herb rails",
-   "says": "roof close; herb bunches are flat cards; painted band missing",
-   "score": 86
+   "says": "roof, chime and rails as rich as the study",
+   "score": 97
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "reed roof, wall plate, lamp dish on chains, stone course",
-   "says": "dish and chains richer than the study's; lashings slighter and no painted band",
-   "score": 90
+   "there": "reed roof, chain lamp dish, wall plate",
+   "says": "roof, lamp chain and dish as rich",
+   "score": 96
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.0
    ],
    "render": 1,
-   "there": "woven hanging on a rod, plaster wall, stone course",
-   "says": "hanging is well made but its weave and border are plainer than the study's; no painted band; screens not counted",
-   "score": 87
+   "there": "cloth hanging on a rod, plaster, stone course, chest",
+   "says": "hanging is a smooth sheet with a simple blocky pattern and peg-like fringe, study has a dense woven one; screens left out",
+   "score": 88
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.0
    ],
    "render": 1,
-   "there": "stone bench, plaster wall, stone course, hanging",
-   "says": "bench and wall equal; painted band missing, plaster damage is mostly surface painting",
-   "score": 89
+   "there": "plain cloth hanging, stone bench, table, stools",
+   "says": "hanging is flat red with stripes, no weave or figure; screen left out",
+   "score": 88
   },
   {
    "square": "B3",
@@ -106,22 +106,22 @@
     7.2
    ],
    "render": 1,
-   "there": "arched barred window with shutter, hearth frame and pot, plaster wall",
-   "says": "window is sound but shallower, without the deep dressed stone hood; frame equal",
-   "score": 91
+   "there": "barred window with shutter, cauldron on frame, fire, bed",
+   "says": "as well made; window surround and wall have less depth of stone",
+   "score": 94
   },
   {
    "square": "B4",
    "shows": "rail of herbs, garlic and chillies, two shelves with glazed jars, jugs, baskets, big jar",
    "ours": [
-    7.5,
-    3.8,
+    7.6,
+    2.6,
     10,
     6.4
    ],
    "render": 1,
-   "there": "stone shelves on corbels against plaster",
-   "says": "shelves and corbels equal; no painted band and no rail of hung herbs, garlic and chillies over this wall; vessels not counted",
+   "there": "rail of green herb bunches, stone shelves, jars",
+   "says": "every bunch is the same green leaf card; study has dried herbs, garlic and chillies of distinct form",
    "score": 85
   },
   {
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstone floor and wall foot by the bed",
-   "says": "flags equal in depth and material; bed and mat not counted",
-   "score": 98
+   "there": "flagstones, log bed frame",
+   "says": "frame and floor equal; rug and bedding not counted",
+   "score": 97
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstone floor and hearth stones",
-   "says": "floor equal; hearth has no iron grille; rugs not counted",
-   "score": 91
+   "there": "flagstones, hearth stones",
+   "says": "floor equal; rugs not counted",
+   "score": 97
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "ring of hearth stones with fire and logs",
-   "says": "stones good; no bed of glowing embers or grille, and the logs are smooth tubes like pipes",
-   "score": 82
+   "there": "hearth ring with logs, stool, flagstones",
+   "says": "no iron grille or ember bed; logs are smooth plain rods",
+   "score": 92
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstone floor",
-   "says": "equal; baskets, mat and bed not counted",
+   "there": "flagstones, wall foot",
+   "says": "equal; baskets and rugs not counted",
    "score": 98
   }
  ],
- "whole_sha": "d5f74518e9a11d3ce2ae3da2bf223f954019b19f3dd7a2e0a422fc2acea28abc"
+ "whole_sha": "2f8d50e6f97f942822ff884a027e26d812d59cb9b66cc5df08fdd39d999ce006"
 }

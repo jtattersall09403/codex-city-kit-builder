@@ -6,12 +6,12 @@
   "knights-8.jpg"
  ],
  "renders_sha": [
-  "3a333639273d5157b4a735ee52e8fdc09f288401d498f822154c3e492b3e1195",
-  "ea16b0e952fcd2c054b8e950e150c26d73efc6b4e33431493b1ed6ad0b162696"
+  "7ac7773999b0b9882c3ef757e3378d5f200dd797863cf45879c9c751ac246f77",
+  "7df6f51b077c2227079a037d5483dc6c180ba587321d4eeb0f21bba3955b3114"
  ],
  "whole": {
-  "says": "The round fieldstone tomb, carved tomb chest, shelf and floor ring are close. The effigy, which is the centre of the room, is far cruder; the two hanging copper lamps are absent; a dark block ledge at the right reads unfinished.",
-  "score": 76
+  "says": "Walls, floor and carved tomb front are as well made; missing or poor: the effigy on the lid, the hanging dish lamps, the offerings and dripped wax, and the dressed shelves.",
+  "score": 81
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.4
    ],
    "render": 1,
-   "there": "fieldstone wall, stone coping, wires and beads",
-   "says": "wall as rich; the hanging copper dish lamp on knotted rope is missing",
-   "score": 78
+   "there": "fieldstone wall, ledge course, wires, beads",
+   "says": "wall as rich; the study's hanging dish lamp is not there",
+   "score": 96
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "fieldstone wall, coping, wires with beads",
-   "says": "equal wall; wires thin and plain, beads are round balls",
-   "score": 94
+   "there": "fieldstone wall, wires, beads, ledge",
+   "says": "wall as rich; a dark smear like a loop of rope lies on the wall with nothing seen to cast it",
+   "score": 96
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.8
    ],
    "render": 1,
-   "there": "carved stone disc on the fieldstone under the coping",
-   "says": "disc is flat and soft, its top cut off by the coping; shield and spears are arms, not counted",
-   "score": 80
+   "there": "wall with a carved roundel under the ledge",
+   "says": "roundel is flat and shallow and the ledge runs through its top",
+   "score": 91
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "fieldstone wall, coping, wires",
-   "says": "wall as rich; the second copper dish lamp is missing",
-   "score": 78
+   "there": "fieldstone wall, ledge, wires, beads",
+   "says": "wall as rich; no dish lamp",
+   "score": 96
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.6
    ],
    "render": 1,
-   "there": "fieldstone wall and floor behind a banded jar",
-   "says": "wall equal in depth and material; jar not counted",
-   "score": 97
+   "there": "fieldstone wall and banded jar",
+   "says": "wall equal; jar is a stand-in, not counted",
+   "score": 96
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     6.6
    ],
    "render": 1,
-   "there": "stone effigy on the tomb lid with a sword and candle",
-   "says": "effigy is smooth lumps: blob head, mitten hands, fan of pegs as pillow, green tabs stuck on; the study has a mailed, strapped figure",
-   "score": 38
+   "there": "tomb lid carved with spirals and hands, one candle",
+   "says": "study far richer: a mailed figure lies on the lid; ours has no figure, only flat discs and a broken-looking slab",
+   "score": 58
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.2
    ],
    "render": 1,
-   "there": "effigy's lower body as a ribbed slab, sword as a flat green plank, one shelf, candles",
-   "says": "no legs, feet, mail or straps; shelf arrangement thinner, one board against two",
-   "score": 38
+   "there": "carved lid, two shelves with two candles",
+   "says": "no mailed legs on the lid; shelves all but bare",
+   "score": 62
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7.2
    ],
    "render": 1,
-   "there": "row of dark plain blocks before the fieldstone wall, top of a chest",
-   "says": "the blocks are near-black featureless slabs that hide the wall and read unfinished; wall above is good",
-   "score": 65
+   "there": "fieldstone wall and a course of big plain blocks",
+   "says": "lower blocks are flat, plain and dull beside the study's set stones",
+   "score": 90
   },
   {
    "square": "C1",
@@ -136,8 +136,8 @@
     10
    ],
    "render": 1,
-   "there": "flagstone floor and raised ring",
-   "says": "flags equal; ring segments are coarser with open joints and hard corners",
+   "there": "floor flags, kerb ring of slabs, jar feet",
+   "says": "flags equal; the kerb ring is uneven slabs with gaps and overlaps, study's is a neat cut ring",
    "score": 90
   },
   {
@@ -150,9 +150,9 @@
     9.2
    ],
    "render": 1,
-   "there": "carved tomb front with spirals and hand roundel, step, candles",
-   "says": "carving shallower and softer, spirals uneven; no dried flowers or trinkets; candles are plain pegs without wax drips",
-   "score": 80
+   "there": "carved tomb front, step, plain candle stubs",
+   "says": "carving equal; candles are bare white pegs without dripped wax, no scattered flowers or trinkets",
+   "score": 82
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     9.6
    ],
    "render": 1,
-   "there": "carved front, round spiral discs along the lid edge, step, candles",
-   "says": "lid frieze is a row of stuck-on discs, not a cut band; step bare of debris; candles without drips",
-   "score": 80
+   "there": "carved front and step, candle stubs",
+   "says": "no wax, clay lamp dressing or debris on step and floor",
+   "score": 81
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "floor and wall about the chest",
-   "says": "floor good but unlit dark; chest not counted",
-   "score": 88
+   "there": "floor flags beside the chest",
+   "says": "floor equal; the chest is a stand-in, not counted",
+   "score": 95
   }
  ],
- "whole_sha": "c70352351a30d47de85721d994dc2121dd2950ae11e73ad1c9077e315e103d32"
+ "whole_sha": "6582a12af9460035603c41806fa123e7cefc92c561fc4b6fd8509e27ffaddf43"
 }
