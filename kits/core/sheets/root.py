@@ -48,24 +48,35 @@ def strands(N, seed, count, wide, sway, layers=3, ratio=1.):
 
 
 def strand(N=2048, metres=2.4, seed=5, age=.5):
-    H, I, X = strands(N, seed, 620, (8, 58), 1.15)
-    g = np.random.default_rng(seed+1)
-    lo = np.percentile(H, .5)
-    H = np.clip(H, lo, None)
-    fib = noise(seed+2, 6, 500, .7, stretch=.06, shape=(N, N))       # fibres along the root
-    ring = noise(seed+3, 30, 260, .5, stretch=1.6, shape=(N, N))       # the small wrinkles across it
-    crack = np.clip(noise(seed+4, 8, 240, .8, stretch=.12, shape=(N, N))-1.15, 0, 1)
-    h = (H-lo)*.030+fib*.00055+ring*.00022-crack*.0032*(H > lo+.05)
-    hue = g.random((620, 3))
-    a, b, c = lin(128, 116, 98), lin(98, 84, 68), lin(148, 141, 126)
-    t, q = hue[I, 0], hue[I, 1]
-    C = mix(mix(a, b, t), c, ease(q, .62, 1.)*.8)
-    depth = np.clip((H-lo)/(H.max()-lo), 0, 1)
-    C = C*(.36+.74*ease(depth, .05, .75))[..., None]*(1+.13*fib+.03*ring)[..., None]
-    C = mix(C, C*lin(120, 142, 92)*3.0, ease(noise(seed+7, 2, 24, 1.3, shape=(N, N)), .35, 1.7)*.55)       # a green damp in patches
-    C = mix(C, lin(40, 32, 25), np.clip(crack*1.6, 0, .85))
-    shine = np.clip(.20+.22*(1-depth)+.05*fib, 0, 1)
-    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), shine.astype("f4"), metres, "wood", .75)
+    """Old bark over roots that grew together: furrows that part and join along it, plates between them broken across, a rough skin, moss that roots in the furrows and
+    climbs out. One hue throughout: strands each of a tone of their own, and damp laid on as a tint, read as camouflage cloth."""
+    s = (N, N)
+    H, I, X = strands(N, seed, 300, (14, 74), 1.15)
+    H = blur(np.clip(H, np.percentile(H, .5), None), 1.6)
+    H = (H-H.min())/(H.max()-H.min())
+    net = np.full(s, 9., "f4")          # the furrows: where any of three long wandering fields crosses nought
+    for k, (lo, hi, st, w) in enumerate(((2, 9, .11, .20), (4, 20, .12, .19), (10, 60, .13, .30))):
+        net = np.minimum(net, abs(noise(seed+10+k, lo, hi, 1.25, stretch=st, shape=s))/w)
+    plate = ease(net, .10, .95)          # 0 in a furrow, 1 on a plate
+    snap = np.clip(1-abs(noise(seed+20, 14, 90, 1.1, stretch=2.6, shape=s))/.10, 0, 1)*ease(noise(seed+21, 3, 24, 1.2, shape=s), -.2, .9)          # breaks across the plates
+    fib = noise(seed+2, 8, 520, .75, stretch=.10, shape=s)
+    grain = noise(seed+3, 40, 700, .55, shape=s)
+    flake = noise(seed+4, 10, 90, 1., stretch=.35, shape=s)
+    deep = np.full(s, 9., "f4")          # and the great ones, a hand apart: what a trunk shows from across a yard
+    for k, (lo, hi) in enumerate(((1, 3.2), (1.5, 6))):          # waves along it; six times as many across
+        deep = np.minimum(deep, abs(noise(seed+30+k, lo, hi, .6, stretch=(.17, .15)[k], shape=s)+.10*noise(seed+40+k, 6, 50, 1.2, stretch=.3, shape=s))/(.62, .50)[k])
+    ridge = ease(deep, .04, .95)
+    top = plate*(1-.75*snap)*(.25+.75*ridge)
+    h = H*.014+ridge*.024+top*.0090+flake*.0009*plate+fib*.0006+grain*.00035
+    damp = ease(noise(seed+7, 3, 60, 1.15, shape=s)+.35*(1-plate)-.25*flake,  .95, 1.9)
+    tuft = noise(seed+8, 60, 640, .7, shape=s)
+    C = mix(lin(38, 30, 23), mix(lin(98, 83, 66), lin(136, 122, 101), ease(flake+.6*fib, -1.1, 1.5)), np.clip(top*.92+.08, 0, 1))
+    C = C*(.30+.80*ridge)[..., None]*(1+.12*fib+.11*grain)[..., None]
+    g = np.clip(damp*(.75+.45*tuft), 0, 1)
+    C = mix(C, mix(lin(36, 42, 22), lin(88, 98, 52), ease(tuft, -1.2, 1.6))*(.72+.4*plate)[..., None], g*.88)
+    h = h+g*(.0022+.0016*tuft)
+    shine = np.clip(.24+.10*(1-top)+.05*fib-.12*g, 0, 1)
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), shine.astype("f4"), metres, "wood", .85)
     return C, h, shine, metres
 
 
@@ -110,16 +121,37 @@ def skin(N=1024, metres=1.6, seed=31):
 
 
 def mud(N=1024, metres=2.4, seed=51):
-    big, mid, fine = noise(seed, 2, 12, 1.4, shape=(N, N)), noise(seed+1, 8, 70, 1.3, shape=(N, N)), noise(seed+2, 60, 480, .8, shape=(N, N))
-    H, I, X = strands(N, seed+3, 46, (2, 9), 2.2)
-    root = np.clip(H+.2, 0, 1)*(H > -5)*ease(big, -.6, .8)
-    h = big*.007+mid*.0032+fine*.0006+root*.007
-    wet = ease(-big-.4*mid, .1, 1.4)
-    C = mix(lin(104, 92, 74), lin(78, 68, 53), ease(mid, -1, 1))
-    C = mix(C, lin(56, 50, 40), wet*.75)
-    C = mix(C, lin(134, 118, 94), np.clip(root*1.2, 0, 1)*.6)*(1+.08*fine)[..., None]
-    shine = .10+.62*wet
-    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), shine.astype("f4"), metres, "stone", .35)
+    """Trodden marsh earth: clods and hollows, grit and small stones in it, bits of leaf and stalk pressed flat, thin roots half sunk, wet where it lies low."""
+    s = (N, N)
+    g = np.random.default_rng(seed)
+    big, mid, fine = noise(seed, 2, 14, 1.3, shape=s), noise(seed+1, 9, 90, 1.05, shape=s), noise(seed+2, 60, 480, .7, shape=s)
+    clod = 1-np.clip(abs(noise(seed+4, 10, 60, 1.0, shape=s))/.9, 0, 1)
+    R, _, _ = strands(N, seed+3, 40, (2, 7), 2.6)
+    root = np.clip(R+.2, 0, 1)*(R > -5)*ease(big+.4*mid, -.3, .9)
+    bits, tone, stone = np.zeros(s, "f4"), np.zeros(s, "f4"), np.zeros(s, "f4")
+    for i in range(1500):          # litter: each a short blade at its own slant; and grit
+        x, y, l, w, a = g.integers(N), g.integers(N), g.uniform(5, 19), g.uniform(1.2, 3.6), g.uniform(0, math.pi)
+        m = int(l)+2
+        dy, dx = np.mgrid[-m:m+1, -m:m+1]
+        p, q = (dx*math.cos(a)+dy*math.sin(a))/l, (-dx*math.sin(a)+dy*math.cos(a))/w
+        d = np.clip(1-p*p-q*q, 0, 1)**.5
+        ix = np.ix_((y+np.arange(-m, m+1)) % N, (x+np.arange(-m, m+1)) % N)
+        if i % 9:
+            on = d > bits[ix]
+            bits[ix] = np.where(on, d, bits[ix])
+            tone[ix] = np.where(on, g.random(), tone[ix])
+        else:
+            r = np.hypot(dx, dy*g.uniform(.8, 1.3))/g.uniform(2.5, 9)
+            stone[ix] = np.maximum(stone[ix], np.clip(1-r*r, 0, 1)**.5)
+    h = big*.006+mid*.0036+clod*.0050+fine*.0009+root*.0065+bits*.0013+stone*.0052
+    low = -big-.55*mid-.5*clod
+    wet = ease(low, .3, 1.7)
+    C = mix(lin(100, 84, 62), lin(66, 54, 39), ease(mid-.8*clod, -1.1, 1.1))*(1+.14*fine)[..., None]
+    C = mix(C, mix(lin(86, 66, 40), lin(142, 122, 78), tone), np.clip(bits*1.3, 0, .8))
+    C = mix(C, lin(92, 82, 68), np.clip(stone*1.1, 0, .6))
+    C = mix(C, lin(104, 84, 60), np.clip(root*1.2, 0, 1)*.6)
+    C = C*(1-.52*wet)[..., None]
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.08+.60*wet, 0, 1).astype("f4"), metres, "stone", .45)
     return C, h, shine, metres
 
 
@@ -136,40 +168,38 @@ def amber(N=512, seed=91):
 
 
 def heart(N=2048, metres=2.4, seed=71):
-    """Heartwood cut by hand from inside a living trunk: adze scallops in uneven rows across a grain that runs up the wall (along v)."""
+    """Heartwood hewn from inside a living trunk: long flats of the adze that run with the grain (along v), each a little out of true with the next, the grain figured
+    by its rings, checks that opened as it dried, soot and hands. No cut is outlined: outlined, a wall of cuts reads as scales."""
+    s = (N, N)
     g = np.random.default_rng(seed)
-    yy, xx = np.mgrid[0:N, 0:N].astype("f4")
-    H = np.full((N, N), 9., "f4")
-    who = np.zeros((N, N), "i4")
-    nu, nv = 17, 13
-    jx, jy, dp = g.uniform(-.30, .30, (3, nv, nu)), g.uniform(-.34, .34, (3, nv, nu)), g.uniform(.6, 1.3, (3, nv, nu))
-    for k in range(2):          # two passes of the adze, the second between the first
-        for r in range(nv):
-            for c in range(nu):
-                x, y = (c+.5*(r % 2)+.5*k+jx[k][r, c])*N/nu, (r+.5*k+jy[k][r, c])*N/nv
-                a, b = N/nu*.62, N/nv*.80
-                m = int(b)+4
-                ys, xs = np.arange(int(y)-m, int(y)+m) % N, np.arange(int(x)-m, int(x)+m) % N
-                dx, dy = (np.arange(-m, m)+int(x)-x)[None]/a, (np.arange(-m, m)+int(y)-y)[:, None]/b
-                q = (dx*dx+dy*dy)*(.9+.25*dy)-1.15*dp[k][r, c]          # a scoop, steeper at its upper end where the blade went in
-                w = np.ix_(ys, xs)
-                on = q < H[w]
-                H[w] = np.where(on, q, H[w])
-                who[w] = np.where(on, k*nv*nu+r*nu+c, who[w])
-    H = np.clip(H, -1.6, .4)
-    ridge = H-blur(H, 16)
-    ridge = blur(ridge/ridge.std(), 1.5)
-    fib = noise(seed+2, 5, 520, .8, stretch=16., shape=(N, N))
-    ring = np.sin((xx/N*2*math.pi*21)+3.2*noise(seed+3, 1, 9, 1.6, stretch=5., shape=(N, N)))
-    crack = np.clip(noise(seed+4, 5, 160, .9, stretch=9., shape=(N, N))-2.0, 0, 1)*.6
-    h = H*.0115+fib*.0007-crack*.012          # deeper than this, a scallop reads as a scale and its grain is lost
-    t = g.random(2*nv*nu)[who]
-    C = mix(lin(138, 105, 71), lin(104, 76, 50), ease(ring, -.9, .9)*.55)
-    C = mix(C, lin(172, 138, 96), ease(t, .55, 1.)*.20)*(1+.17*fib)[..., None]*(1-.20*np.clip(ridge, 0, 2.2)+.10*np.clip(-ridge, 0, 1.5))[..., None]          # each scoop is clean at its middle, and dirt holds along the edge between two
-    C = mix(C, lin(52, 36, 26), ease(noise(seed+8, 2, 14, 1.3, stretch=6., shape=(N, N)), .7, 1.7)*.6)          # black rot that ran down the grain
-    C = mix(C, lin(46, 32, 22), np.clip(crack*2.2, 0, .9))
-    C = mix(C, C*lin(150, 126, 84)*2.2, ease(noise(seed+7, 1, 8, 1.4, shape=(N, N)), .4, 1.8)*.4)
-    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.22+.10*ease(H, -1, .3), 0, 1).astype("f4"), metres, "wood", .6)
+    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
+    wob = .030*noise(seed, 1, 6, 1.4, stretch=4., shape=s)+.004*noise(seed+1, 6, 40, 1.2, stretch=6., shape=s)
+    nu = 13
+    u = (xx+wob)*nu
+    col = np.floor(u).astype(int) % nu
+    a = u % 1          # across one flat
+    nv = g.integers(4, 7, nu)[col]
+    v = (yy+g.random(nu)[col]+.005*noise(seed+2, 3, 30, 1.2, shape=s))*nv
+    row = np.floor(v).astype(int) % nv
+    b = v % 1          # down it, 0 where the blade went in
+    k = (col*7+row) % 97
+    tilt = g.uniform(-1, 1, 97)[k]
+    H = tilt*(a-.5)*.55-.50*b**.8-.35*(1-(2*a-1)**2)+g.uniform(-.2, .2, 97)[k]
+    H = blur(H.astype("f4"), 5.)
+    chat = np.sin((b*nv*1.0)*g.uniform(18, 30, 97)[k]+1.2*noise(seed+3, 3, 60, 1.2, shape=s))*np.clip(.9-2.2*b, 0, 1)          # the blade's chatter where it bit
+    fib = noise(seed+4, 5, 620, .75, stretch=14., shape=s)
+    ring = np.sin(2*math.pi*(xx*17+1.15*noise(seed+5, .8, 5, 1.6, stretch=6., shape=s)))
+    late = np.clip(ring, 0, 1)**3
+    check = np.clip(1-abs(noise(seed+6, 9, 60, .7, stretch=22., shape=s))/.05, 0, 1)*ease(noise(seed+7, 1, 9, 1.3, stretch=3., shape=s), .1, 1.2)
+    grain = noise(seed+8, 60, 700, .5, shape=s)
+    h = H*.010+chat*.0006+fib*.0008+late*.0007-check*.011+grain*.0003
+    C = mix(lin(134, 101, 68), lin(92, 66, 43), np.clip(late*.62+.18*(g.random(97)[k]), 0, 1))*(1+.20*fib+.07*grain)[..., None]
+    worn = ease(H-blur(H, 22), .02, .22)
+    C = mix(C, lin(168, 134, 94), worn*.14)          # the arrises are rubbed pale
+    soot = ease(noise(seed+9, 1, 14, 1.35, stretch=2.4, shape=s)-.4*worn, .3, 1.9)
+    C = mix(C, lin(50, 36, 26), soot*.55)
+    C = mix(C, lin(34, 24, 17), np.clip(check*1.3, 0, .94))
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.20+.14*worn-.06*soot, 0, 1).astype("f4"), metres, "wood", .75)
     return C, h, shine, metres
 
 
@@ -205,7 +235,7 @@ def sap(N=1024, metres=1.2, seed=95):
     s = (N, N)
     deep, veil = noise(seed, 1, 7, 1.5, shape=s), noise(seed+1, 2, 26, 1.4, stretch=.6, shape=s)
     swirl = np.sin(6*noise(seed+2, 1, 6, 1.8, shape=s)+3*veil)
-    k = np.clip(.55+.18*deep+.14*swirl+.10*veil, 0, 1)
+    k = np.clip(.50+.17*deep+.05*swirl+.07*veil, 0, 1)
     g = np.random.default_rng(seed)
     B, D = np.zeros(s, "f4"), np.zeros(s, "f4")
     for i in range(260):
@@ -218,27 +248,29 @@ def sap(N=1024, metres=1.2, seed=95):
             B[w] = np.maximum(B[w], np.exp(-((d-.8)/.20)**2)*.8+np.clip(1-d, 0, 1)*.25)
         else:
             D[w] = np.maximum(D[w], np.clip(1.4-d*1.4, 0, 1))
-    C = mix(lin(44, 16, 3), lin(148, 84, 10), k**1.4)
-    C = mix(mix(C, lin(206, 144, 40), B*.55), lin(44, 26, 14), D*.8)
-    G = mix(lin(40, 12, 0), lin(196, 116, 12), k**1.8)*(.16+.60*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
-    h = (.0018*swirl+.0022*B+.0012*veil).astype("f4")
+    C = mix(lin(38, 13, 2), lin(134, 76, 6), k**1.4)
+    C = mix(mix(C, lin(168, 98, 18), B*.45), lin(44, 26, 14), D*.8)
+    G = mix(lin(40, 12, 0), lin(186, 108, 8), k**1.8)*(.14+.50*k)[..., None]*(1-.85*D)[..., None]*(1+.4*B)[..., None]
+    h = (.0004*swirl+.0012*B+.0005*veil).astype("f4")
     return np.clip(C, 0, 1).astype("f4"), h, np.full(s, .85, "f4"), metres, None, np.clip(G, 0, 1).astype("f4")
 
 
 def flesh(N=1024, metres=2., seed=101):
-    """Pale fungus flesh: long threads up the stem (along u), torn in places into hanging flakes, bruised brown where it was touched."""
+    """Pale fungus flesh: threads as thick as a finger that run up the stem (along u), part and join, split where it grew too fast, frayed at the splits, bruised brown where it was touched."""
     s = (N, N)
-    thread = noise(seed, 4, 300, .9, stretch=.07, shape=s)
-    long = noise(seed+1, 2, 40, 1.2, stretch=.12, shape=s)
-    flake = noise(seed+2, 3, 30, 1.3, stretch=.5, shape=s)
-    edge = np.exp(-((flake-.55)/.10)**2)
-    bruise = ease(noise(seed+3, 1, 12, 1.4, shape=s), .5, 1.9)
-    pore = np.clip(noise(seed+4, 60, 420, .4, shape=s)-1.5, 0, 1)
-    h = .0042*long+.0009*thread+.0060*ease(flake, .5, .62)-.002*pore
-    C = mix(lin(196, 184, 156), lin(150, 134, 104), ease(-long, -.4, 1.6)*.7)*(1+.10*thread)[..., None]
-    C = mix(C, lin(214, 204, 178), ease(flake, .55, .8)*.5)
-    C = mix(C, lin(112, 86, 58), np.clip(edge*.40+bruise*.24+pore*.35, 0, .7))
-    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.full(s, .20, "f4"), metres, "plaster", .9)
+    net = np.full(s, 9., "f4")
+    for k, (lo, hi, st, w) in enumerate(((1.2, 5, .17, .50), (2, 16, .12, .34), (5, 44, .12, .42))):
+        net = np.minimum(net, abs(noise(seed+k, lo, hi, 1., stretch=st, shape=s)+.08*noise(seed+20+k, 8, 60, 1.1, stretch=.3, shape=s))/w)
+    cord = ease(net, .03, 1.)
+    fib = noise(seed+4, 6, 360, .75, stretch=.09, shape=s)
+    grain = noise(seed+5, 30, 420, .55, shape=s)
+    fray = np.clip(noise(seed+6, 8, 120, .9, stretch=.4, shape=s)-1., 0, 1)*(1-.4*cord)
+    bruise = ease(noise(seed+7, 1.5, 22, 1.3, shape=s)-.5*cord, .1, 1.7)
+    h = .0125*cord+.0011*fib+.0006*grain+.0030*fray
+    C = mix(lin(134, 117, 90), mix(lin(168, 154, 124), lin(208, 197, 170), ease(fib+.5*grain, -1.3, 1.5)), np.clip(.10+.90*cord, 0, 1))
+    C = mix(C, lin(222, 213, 190), fray*.5)*(1+.08*grain)[..., None]
+    C = mix(C, C*lin(170, 142, 104)*2.1, bruise*.40)
+    C, h, shine = field.develop(np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.clip(.18+.05*cord, 0, 1).astype("f4"), metres, "plaster", .9)
     return C, h, shine, metres
 
 
@@ -247,9 +279,9 @@ def gill(N=1024, metres=1., seed=131, n=17):
     s = (N, N)
     yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
     g = np.random.default_rng(seed)
-    bend = .55*noise(seed, 1, 5, 1.6, stretch=2.5, shape=s)+.16*noise(seed+3, 4, 24, 1.2, stretch=2., shape=s)
+    bend = .30*noise(seed, 1, 4, 1.6, stretch=3.5, shape=s)+.05*noise(seed+3, 4, 24, 1.2, stretch=2., shape=s)
     q = abs(((xx*n+bend) % 1)*2-1)          # the long veins
-    p = abs(((xx*n*2+bend*2.6+.5*np.sin(yy*2*math.pi)) % 1)*2-1)          # finer ones that leave them and come back
+    p = abs(((xx*n*3+bend*3.2+.35*np.sin(yy*2*math.pi)) % 1)*2-1)          # finer ones that leave them and come back
     vein = np.exp(-(1-q)**2/.012)
     fine = np.exp(-(1-p)**2/.010)*ease(noise(seed+4, 1, 7, 1.4, stretch=2., shape=s), -.3, .8)
     fold = .5+.5*np.cos(q*math.pi)

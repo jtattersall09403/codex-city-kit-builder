@@ -209,6 +209,8 @@ def spread(X, pairs, w, times):
 class Clay:
     courses = frozenset()          # sheets laid in courses: never bent round a body
     stain = 'Stains'               # the sheet marks are cut from
+    hollows, seams = 0., 1.        # how dark a corner of the body is (.62 for a room of clay), and how dark the edge where two sheets meet (.66): both cost nothing, and give a bare wall its depth
+    ragged_edge = None             # (a cut-out sheet, how wide, {sheet: (v at the coat's own edge, v where it has crumbled away)}): the coats that lie over others, uppermost first, end in crumbled plaster and not in a line
     cells = None                   # {name: (u0, v0, u1, v1)} of it; none: those of sheets/stains.py
     hollows, seams = 0., 1.        # how dark a corner of the body is (.62 for a room of clay), and how dark the edge where two sheets meet (.66): both cost nothing, and give a bare wall its depth
 
@@ -287,7 +289,9 @@ class Clay:
         c = np.argsort(T.ravel(), kind='stable'); v = T.ravel()[c]; face = c//3; start = np.r_[0, np.flatnonzero(np.diff(v))+1, len(v)]; N = np.zeros((len(T)*3, 3)); size = np.diff(start)
         for m in np.unique(size):
             i = start[:-1][size == m][:, None]+np.arange(m); F = face[i]; q = n[F]; turn = np.einsum('aik,ajk->aij', q, q) > CREASE; N[c[i]] = np.einsum('aij,aj,ajk->aik', turn, a[F], q)
-        N = N.reshape(-1, 3, 3); return P, N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9), g[T]
+        N = N.reshape(-1, 3, 3); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9)
+        # the body itself says which way it looks: where that agrees with the faces about it, a lip or a dome of few triangles is lit as round as it was shaped
+        G = g[T]; q = np.clip(((G*n[:, None]).sum(-1)-.62)/.2, 0, 1)[..., None]; N = N*(1-q)+G*q; return P, N/np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-9), G
 
     def skin(self, m, tris, mat, tint=1., **k):
         """The body into a Mesh, in its sheets."""
@@ -318,12 +322,13 @@ class Clay:
         for where, rmat, rtint in [*self.rules, (lambda C, n: np.ones(len(C), bool), mat, tint)]:
             T, N_, w = take(where)
             if len(T): out.append((rmat, T, self.uv(T, w, TILE.get(rmat, 1.), rmat in self.courses), rtint, N_))
-        if self.seams == 1. and not self.hollows:
+        if self.seams == 1. and not self.hollows and not self.ragged_edge:
             for rmat, T, uv, rtint, N_ in out: m.tris(rmat, T, uv, _tint(rtint, T, N_), N_)
             return m
         dark = _seams([(q[0], q[1]) for q in out], self.seams)
         for (rmat, T, uv, rtint, N_), d in zip(out, dark):
             c = np.broadcast_to(np.asarray(_tint(rtint, T, N_), float), T.shape) if np.size(rtint) != 1 or callable(rtint) else np.full(T.shape, float(rtint)); m.tris(rmat, T, uv, c*((self.hollow(T, N_, self.hollows) if self.hollows else 1.)*d)[..., None], N_)
+        if self.ragged_edge: _crumble(m, [(q[0], q[1], np.broadcast_to(np.asarray(_tint(q[3], q[1], q[4]), float), q[1].shape) if np.size(q[3]) != 1 or callable(q[3]) else np.full(q[1].shape, float(q[3]))) for q in out], *self.ragged_edge)
         return m
 
     def hollow(self, T, N, deep):
@@ -339,7 +344,8 @@ class Clay:
         if self.charts:
             d = np.stack([c.off(C) for c in self.charts]); d = np.where((d < 0) & np.array([getattr(c, 'first', False) for c in self.charts])[:, None], d-9., d); near = d.argmin(0); hit = d.min(0) < 0
             for i, c in enumerate(self.charts):
-                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .80) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[(v > .66) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid)]] = 9+i          # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
+                roof = (w[:, 2] < .3) if self.air else np.ones(len(C), bool); q = np.flatnonzero(hit & (near == i) & ((np.abs(w[:, 2]) <= .80) | (bool(c.dome) & roof))); v = np.abs((n[q]*c.away(C[q])).sum(1)); on = 1-n[q, 2]**2-v**2 < .36; mid = c.off(C[q])+c.reach+(c.r if hasattr(c, 'r') else 0.) < (c.r if hasattr(c, 'r') else c.dome or 0.)-.40; out[q[on & ((v > .66) | (bool(c.dome) & (np.abs(n[q, 2]) > .4) & mid))]] = 9+i          # never where the skin looks along the line: over the mouth of a way the sheet would open like a fan
+                                            # a roof runs by the chart only inside its curve: over a door's head, at the wall, the sheet would be drawn into streaks
         return _together(P, n, out)
 
     def uv(self, T, lay, k, flat=False):
@@ -352,6 +358,48 @@ class Clay:
             elif q < 9: a = (q-1)*math.pi/4; out[i] = np.stack((T[i][..., 0]*-math.sin(a)+T[i][..., 1]*math.cos(a), T[i][..., 2]), -1)/k
             else: out[i] = self.charts[q-9].uv(T[i], k)
         return out
+
+
+def _crumble(m, parts, sheet, wide, rows):
+    """Along every edge where an upper coat meets a lower one, a strip of the upper runs out over the lower, cut ragged by its sheet."""
+    rank = {k: i for i, k in enumerate(rows)}; size = [len(T) for _, T, _ in parts]
+    if not size: return
+    P = np.concatenate([T for _, T, _ in parts]); C = np.concatenate([c for *_, c in parts]); w = np.repeat([rank.get(k, 99) for k, _, _ in parts], size); own = np.repeat([k for k, _, _ in parts], size)
+    ident = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)[1].reshape(-1, 3); E = np.concatenate([ident[:, [i, (i+1) % 3]] for i in range(3)]); f, side = np.tile(np.arange(len(P)), 3), np.repeat(np.arange(3), len(P)); key = np.sort(E, 1); o = np.lexsort((key[:, 1], key[:, 0])); k0 = key[o]; same = np.flatnonzero((k0[1:] == k0[:-1]).all(1)); a, b = o[same], o[same+1]; up = w[f[a]] < w[f[b]]; a, b = np.where(up, a, b), np.where(up, b, a); hold = (own[f[a]] != own[f[b]]) & (w[f[a]] < 99) & (w[f[a]] != w[f[b]]) & (key[a, 0] != key[a, 1]); a, b = a[hold], b[hold]
+    if not len(a): return
+    fa, sa, fb = f[a], side[a], f[b]; p, q = P[fa, sa], P[fa, (sa+1) % 3]; n = np.cross(P[fb, 1]-P[fb, 0], P[fb, 2]-P[fb, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); e = q-p; long = np.linalg.norm(e, axis=1); e = e/np.maximum(long, 1e-9)[:, None]; d = np.cross(n, e); d *= np.sign((d*(P[fb].mean(1)-(p+q)/2)).sum(1))[:, None]; i, j = ident[fa, sa], ident[fa, (sa+1) % 3]; top = ident.max()+1; D, N, col, cnt = np.zeros((top, 3)), np.zeros((top, 3)), np.zeros((top, 3)), np.zeros(top)
+    for v, c in ((i, C[fa, sa]), (j, C[fa, (sa+1) % 3])): np.add.at(D, v, d); np.add.at(N, v, n); np.add.at(col, v, c); np.add.at(cnt, v, 1)
+    good = (np.linalg.norm(N, axis=1) > .35*cnt) & (np.linalg.norm(D, axis=1) > .35*cnt); D /= np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); col /= np.maximum(cnt, 1)[:, None]; good &= col.mean(1) > .30          # where a line doubles back, and in what is painted black, there is none
+    run = np.full(top, np.nan); near = {}
+    for r, (x, y) in enumerate(zip(i, j)): near.setdefault(x, []).append((y, r)); near.setdefault(y, []).append((x, r))
+    at = np.zeros((top, 3)); at[i], at[j] = p, q; done = np.zeros(len(i), bool); line = []; mine = own[fa]
+    for s in sorted(near, key=lambda v: len(near[v])):          # each line is walked from its end, so that the crumbling runs on; points a hand apart are enough for it
+        while True:
+            x, t, last, kind = s, 0., None, None
+            while True:
+                nxt = next(((y, r) for y, r in near[x] if not done[r] and (kind is None or mine[r] == kind)), None)
+                if nxt is None: break
+                y, r = nxt; done[r] = True; kind = mine[r]; last = (x, t) if last is None else last; t += long[r]; x = y
+                if t-last[1] > wide*.7: line.append((*last, x, t, kind)); last = (x, t)
+            if last is not None and last[0] != x: line.append((*last, x, t, kind))
+            if kind is None: break
+    if not line: return
+    line = [r for r in line if good[r[0]] and good[r[2]] and D[r[0]] @ D[r[2]] > .35 and N[r[0]] @ N[r[2]] > .4]          # nor where a strip would twist on itself
+    if not line: return
+    from .mesh import TILE
+    i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift-D[i]*wide*.3, at[j]+N[j]*lift-D[j]*wide*.3; A2, B2 = A+D[i]*wide*1.3, B+D[j]*wide*1.3; ca, cb = col[i], col[j]
+    Q = np.stack((A, B, B2, A2), 1); U = np.stack((np.stack((u[:, 0]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 1]), -1), np.stack((u[:, 0]/k, v[:, 1]), -1)), 1); S = np.stack((ca, cb, cb, ca), 1)*.92; M = np.stack((N[i], N[j], N[j], N[i]), 1); c = [0, 1, 2, 0, 2, 3]; T, U, S, M = (x[:, c].reshape(-1, 2, 3, x.shape[-1]) for x in (Q, U, S, M))
+    face = (np.cross(T[:, :, 1]-T[:, :, 0], T[:, :, 2]-T[:, :, 0])*M.mean(2)).sum(-1); whole = face[:, 0]*face[:, 1] > 0; back = face[whole, 0] < 0          # a strip whose two halves look opposite ways is folded, and is left out
+    out = []
+    for x in (T, U, S, M): x = x[whole].copy(); x[back] = x[back][:, :, ::-1]; out.append(x.reshape(-1, 3, x.shape[-1]))
+    if len(out[0]): m.tris(sheet, *out)
+
+
+def _seams(parts, dark):
+    """Where two sheets meet, the corners of both are darkened: dirt lies along the broken edge of a coat of plaster, and no colour ends like cut paper."""
+    if not parts: return []
+    size = [len(T) for _, T in parts]; P = np.concatenate([T.reshape(-1, 3) for _, T in parts]); w = np.repeat([sorted({m for m, _ in parts}).index(m) for m, _ in parts], np.array(size)*3); _, i = np.unique(np.round(P, 3), axis=0, return_inverse=True); i = i.ravel(); lo, hi = np.full(i.max()+1, 999), np.full(i.max()+1, -1); np.minimum.at(lo, i, w); np.maximum.at(hi, i, w)
+    out = np.where((lo != hi)[i], dark, 1.).reshape(-1, 3); return np.split(out, np.cumsum(size)[:-1])
 
 
 def _together(P, n, q, times=4):
