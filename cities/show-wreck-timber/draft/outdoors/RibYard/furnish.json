@@ -1,0 +1,16 @@
+{"room": "RibYard", "kind": "inn", "about": "a roof of old sails over two tables, open on the side that looks at the ship", "whose": "the crews in port", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "table-1", "piece": "round table", "role": "table", "put": {"fills": "at-table-1"}, "user": "the crews in port", "why": "dice", "pose": [0.644, 0.725, 0.55, 6.2832], "form": "Skyrim.esm:02EC1F"},
+  {"id": "table-2", "piece": "round table", "role": "table", "put": {"fills": "at-table-2"}, "user": "the crews in port", "why": "an argument about a chart", "pose": [3.411, 0.291, 0.55, 6.2832], "form": "Skyrim.esm:02EC1F"},
+  {"id": "s0", "piece": "stool", "role": "seat", "put": {"fills": "at-s0"}, "user": "the crews in port", "why": "a deck-hand's", "pose": [0.769, 1.768, 0.55, 6.1632], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "s1", "piece": "stool", "role": "seat", "put": {"fills": "at-s1"}, "user": "the crews in port", "why": "a deck-hand's", "pose": [0.518, -0.317, 0.55, 3.0216], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "s2", "piece": "stool", "role": "seat", "put": {"fills": "at-s2"}, "user": "the crews in port", "why": "a deck-hand's", "pose": [3.537, 1.333, 0.55, 6.1632], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "s3", "piece": "stool", "role": "seat", "put": {"fills": "at-s3"}, "user": "the crews in port", "why": "a deck-hand's", "pose": [3.286, -0.752, 0.55, 3.0216], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "s4", "piece": "stool", "role": "seat", "put": {"fills": "at-s4"}, "user": "the crews in port", "why": "a deck-hand's", "pose": [-2.539, 1.059, 0.55, 3.0216], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "g0", "piece": "stack of small casks", "role": "store", "put": {"fills": "at-g0"}, "user": "the crews in port", "why": "rice-wine", "pose": [-4.423, 2.142, 0.55, 1.4508], "form": "ArgoniaOwn.esp:0F70B5"},
+  {"id": "g1", "piece": "narrow barrel stand", "role": "store", "put": {"fills": "at-g1"}, "user": "the crews in port", "why": "rum", "pose": [-4.603, 0.653, 0.55, 1.4508], "form": "ArgoniaOwn.esp:0F70A6"},
+  {"id": "g2", "piece": "stack of crates", "role": "store", "put": {"fills": "at-g2"}, "user": "the crews in port", "why": "bottles", "pose": [5.132, 1.191, 0.55, 4.5924], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "t1", "role": "goods", "put": {"on": "table-1"}, "goods": "kitchen", "owner": "the crews in port", "amount": "some", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:034C5E", "King of the Murkmire.esp:19DFC8"], "why": "dice money and what it buys"},
+  {"id": "t2", "role": "goods", "put": {"on": "table-2"}, "goods": "papers", "owner": "the crews in port", "amount": "some", "items": ["King of the Murkmire.esp:0F26BF", "Skyrim.esm:0F2012", "Skyrim.esm:0B9BE0"], "why": "a chart, held down with a bottle"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

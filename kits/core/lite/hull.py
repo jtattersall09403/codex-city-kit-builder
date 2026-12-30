@@ -235,8 +235,8 @@ def face(m, L, stock, x, z0=.05, z1=None, out=1, holes=(), both=True, wide=.27, 
             P = np.array(shapely.orient_polygons(p).exterior.coords)[:-1]; al, ac = (P[:, 1], P[:, 0]) if upright else (P[:, 0], P[:, 1]); uv = np.column_stack((u0+al/k, stock.v(row, .03+.94*(ac-cuts[i])/(cuts[i+1]-cuts[i]))))
             for w in ((out,) if not both else (out, -out)): V = np.column_stack(pos(P[:, 0], P[:, 1], w*(thick/2+lift))); m.poly(stock.mat, V if w > 0 else V[::-1], uv if w > 0 else uv[::-1], tone*(1 if w == out else .85))
     if upright is not None:          # dark behind the joints
-        V = np.array(shapely.orient_polygons(B.buffer(-.004) if B.buffer(-.004).geom_type == 'Polygon' else B).exterior.coords)[:-1]; H = [np.array(q.coords)[:-1] for q in getattr(B.buffer(-.004), 'interiors', [])]; lift = lambda Q: np.column_stack(pos(Q[:, 0], Q[:, 1], 0.))
-        for w in (1, -1): R = [lift(V), *map(lift, H)]; m.poly(stock.mat, R[0] if w > 0 else R[0][::-1], np.column_stack((V[:, 0]/k, np.full(len(V), stock.v('edge', .5))))[::(1 if w > 0 else -1)] if not H else np.zeros((sum(map(len, R)), 2))+[.1, float(stock.v('edge', .5))], .22, holes=R[1:])
+        V = np.array(shapely.orient_polygons(B.buffer(-.004) if B.buffer(-.004).geom_type == 'Polygon' else B).exterior.coords)[:-1]; H = [np.array(q.coords)[:-1] for q in getattr(B.buffer(-.004), 'interiors', [])]; lift = lambda Q, w=1: np.column_stack(pos(Q[:, 0], Q[:, 1], w*.012))
+        for w in (1, -1): R = [lift(V, w), *(lift(q, w) for q in H)]; m.poly(stock.mat, R[0] if w > 0 else R[0][::-1], np.column_stack((V[:, 0]/k, np.full(len(V), stock.v('edge', .5))))[::(1 if w > 0 else -1)] if not H else np.zeros((sum(map(len, R)), 2))+[.1, float(stock.v('edge', .5))], .22, holes=R[1:])
     for h in holes:
         y0, y1, a0, a1 = h
         for p, q, u in (((y0, a0), (y0, a1), (0, 1, 0)), ((y1, a1), (y1, a0), (0, 1, 0)), ((y0, a1), (y1, a1), (0, 0, 1)), *((((y1, a0), (y0, a0), (0, 0, 1)),) if a0 > z0+.1 else ())):
@@ -256,15 +256,15 @@ def wall(m, L, x, z0, z1, holes=(), deep=.16):
             if v-u > .08: m.solid((c, (a+b)/2, (u+v)/2), (deep, b-a, v-u))
 
 
-def solids(m, L, x0=None, x1=None, whole=True, holes=(), z=(0, .35, .75, 1.6), rail=True, step=2*STEP, inn=.28, upto=None):
+def solids(m, L, x0=None, x1=None, whole=True, holes=(), z=(0, .35, .75, 1.6), rail=True, step=2*STEP, inn=.28, upto=None, low=0.):
     """What stops a person. whole: lengths of the whole body, for one nobody enters. Else her two sides, open at holes."""
     X = L.stations(x0, x1, step, False); up = lambda x: float(L.deck(x)) if upto is None else upto
     for a, b in zip(X, X[1:]):
         if b-a < .1: continue
         if whole: m.hull([L.skin(x, v*up(x), s) for x in (a, b) for v in (0, .15, .35, .65, 1) for s in (-1, 1)])
         for s in (-1, 1):
-            if not whole:
-                E = [0, .18, .42, .75, 1.]; H = [h for h in holes if h.side == s and h.x0 < b-.05 and h.x1 > a+.05]; cuts = sorted({a, b, *(min(max(v, a), b) for h in H for v in (h.x0, h.x1))})
+            if not whole:          # low: where the floor is, so that no block's chord stands up through it
+                E = [0, .05, .11, .19, .30, .48, .75, 1.] if not low else [low/up(a)+(1-low/up(a))*v for v in (-.03, .06, .14, .26, .45, .7, 1.)]; H = [h for h in holes if h.side == s and h.x0 < b-.05 and h.x1 > a+.05]; cuts = sorted({a, b, *(min(max(v, a), b) for h in H for v in (h.x0, h.x1))})
                 for p, q in zip(cuts, cuts[1:]):
                     if q-p < .04: continue
                     o = next((h for h in H if h.x0 <= p+1e-6 and q <= h.x1+1e-6), None)

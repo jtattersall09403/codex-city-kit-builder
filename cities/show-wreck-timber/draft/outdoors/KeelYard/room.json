@@ -1,0 +1,263 @@
+{
+ "shell": "KeelYard",
+ "title": "The beach before the house",
+ "turn": 0,
+ "about": "where the catch is cleaned, dried and argued over",
+ "built": {
+  "by": "the people of the place",
+  "holder": "the boat family"
+ },
+ "gives": null,
+ "operator": "the boat family",
+ "arrival": [
+  3.0,
+  -1.85,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    3.0,
+    -1.85,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    3.0,
+    -1.85,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -11.5,
+   -2.55,
+   0.0
+  ],
+  "hi": [
+   11.5,
+   2.55,
+   3.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.5,
+    -2.55,
+    0.0
+   ],
+   "hi": [
+    11.5,
+    2.55,
+    3.4
+   ],
+   "floor": 117.3,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "at-y0",
+   "role": "store",
+   "position": [
+    7.6,
+    -0.4,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    2.494,
+    2.659,
+    2.545
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y1",
+   "role": "store",
+   "position": [
+    -2.0,
+    1.5,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y2",
+   "role": "store",
+   "position": [
+    5.4,
+    -0.3,
+    0.01,
+    -2.8416
+   ],
+   "extent": [
+    0.847,
+    0.762,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y3",
+   "role": "store",
+   "position": [
+    5.6,
+    0.8,
+    0.01,
+    -1.8416
+   ],
+   "extent": [
+    0.847,
+    0.762,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y4",
+   "role": "store",
+   "position": [
+    -8.2,
+    1.0,
+    0.01,
+    -1.5708
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y5",
+   "role": "store",
+   "position": [
+    9.8,
+    1.6,
+    0.002,
+    1.5708
+   ],
+   "extent": [
+    0.98,
+    0.365,
+    0.45
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y6",
+   "role": "store",
+   "position": [
+    10.6,
+    0.3,
+    -0.109,
+    -2.9416
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y7",
+   "role": "store",
+   "position": [
+    -0.2,
+    -1.9,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.521,
+    0.301,
+    1.144
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y8",
+   "role": "store",
+   "position": [
+    1.1,
+    1.8,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.518,
+    0.514,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y9",
+   "role": "store",
+   "position": [
+    -3.3,
+    -1.6,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-y10",
+   "role": "store",
+   "position": [
+    9.0,
+    2.2,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [],
+ "people": [],
+ "faults": [],
+ "outdoors": true,
+ "world": [
+  0.0,
+  143.5,
+  73.5
+ ]
+}

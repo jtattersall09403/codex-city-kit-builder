@@ -1,0 +1,13 @@
+{"room": "WreckCamp", "kind": "hold", "about": "a fire, two bedrolls and what they have cut out of her so far", "whose": "scavengers from two camps", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "w0", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "at-w0"}, "user": "scavengers from two camps", "why": "one crew sleeps here", "pose": [-2.9, 1.0, -0.0, 0.2], "form": "ware:ReedPallet"},
+  {"id": "w1", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "at-w1"}, "user": "scavengers from two camps", "why": "and one here, well apart", "pose": [-1.8, -2.1, -0.0, 1.4], "form": "ware:ReedPallet"},
+  {"id": "w2", "piece": "tied sack", "role": "store", "put": {"fills": "at-w2"}, "user": "scavengers from two camps", "why": "copper nails", "pose": [-0.3, 1.9, -0.0, 0.3], "form": "ware:TiedSack"},
+  {"id": "w3", "piece": "tied sack", "role": "store", "put": {"fills": "at-w3"}, "user": "scavengers from two camps", "why": "more", "pose": [0.4, 2.0, -0.0, 1.1], "form": "ware:TiedSack"},
+  {"id": "w4", "piece": "stack of crates", "role": "store", "put": {"fills": "at-w4"}, "user": "scavengers from two camps", "why": "brass, wrapped in sailcloth", "pose": [2.9, -1.3, -0.0, 4.7124], "form": "ArgoniaOwn.esp:0F70C0"},
+  {"id": "w5", "piece": "rope coil", "role": "store", "put": {"fills": "at-w5"}, "user": "scavengers from two camps", "why": "her own rigging", "pose": [1.9, -2.2, -0.0, 6.2832], "form": "ware:RopeCoil"},
+  {"id": "w6", "piece": "short firewood", "role": "store", "put": {"fills": "at-w6"}, "user": "scavengers from two camps", "why": "her planks", "pose": [0.9, -1.5, -0.0, 0.5], "form": "ware:SplitLogsShort"},
+  {"id": "w7", "piece": "stool", "role": "seat", "put": {"fills": "at-w7"}, "user": "scavengers from two camps", "why": "by the fire", "pose": [-1.9, 0.3, -0.0, 2.1416], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "w8", "piece": "small crate", "role": "store", "put": {"fills": "at-w8"}, "user": "scavengers from two camps", "why": "tools", "pose": [3.2, 0.5, -0.0, 6.2832], "form": "ArgoniaOwn.esp:0F70BF"}
+ ],
+ "left_free": [{"id": "open", "at": "zone:A", "why": "the way through"}]}

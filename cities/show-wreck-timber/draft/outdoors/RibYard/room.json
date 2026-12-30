@@ -1,0 +1,247 @@
+{
+ "shell": "RibYard",
+ "title": "The rib house",
+ "turn": 0,
+ "about": "a roof of old sails over two tables, open on the side that looks at the ship",
+ "built": {
+  "by": "the people of the place",
+  "holder": "the crews in port"
+ },
+ "gives": null,
+ "operator": "the crews in port",
+ "arrival": [
+  0.2,
+  -4.0,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.2,
+    -4.0,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.2,
+    -4.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.8,
+   -4.4,
+   0.0
+  ],
+  "hi": [
+   5.8,
+   4.4,
+   3.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.8,
+    -4.4,
+    0.0
+   ],
+   "hi": [
+    5.8,
+    4.4,
+    3.4
+   ],
+   "floor": 102.1,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "at-table-1",
+   "role": "store",
+   "position": [
+    0.644,
+    0.725,
+    0.555,
+    -3.1416
+   ],
+   "extent": [
+    1.143,
+    1.143,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "at-table-2",
+   "role": "store",
+   "position": [
+    3.411,
+    0.291,
+    0.555,
+    -3.1416
+   ],
+   "extent": [
+    1.143,
+    1.143,
+    0.889
+   ],
+   "built": false
+  },
+  {
+   "id": "at-s0",
+   "role": "store",
+   "position": [
+    0.769,
+    1.768,
+    0.555,
+    -0.12
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-s1",
+   "role": "store",
+   "position": [
+    0.518,
+    -0.317,
+    0.555,
+    3.0216
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-s2",
+   "role": "store",
+   "position": [
+    3.537,
+    1.333,
+    0.555,
+    -0.12
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-s3",
+   "role": "store",
+   "position": [
+    3.286,
+    -0.752,
+    0.555,
+    3.0216
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-s4",
+   "role": "store",
+   "position": [
+    -2.539,
+    1.059,
+    0.555,
+    3.0216
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g0",
+   "role": "store",
+   "position": [
+    -4.423,
+    2.142,
+    0.555,
+    -1.6908
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g1",
+   "role": "store",
+   "position": [
+    -4.603,
+    0.653,
+    0.555,
+    -1.6908
+   ],
+   "extent": [
+    0.62,
+    0.682,
+    0.943
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g2",
+   "role": "store",
+   "position": [
+    5.132,
+    1.191,
+    0.555,
+    1.4508
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [],
+ "people": [],
+ "faults": [],
+ "outdoors": true,
+ "world": [
+  13020.0,
+  1302.0,
+  94.5
+ ]
+}

@@ -1,0 +1,572 @@
+{
+ "shell": "BrokenHold",
+ "slot": "broken-ship/BrokenHold",
+ "title": "The hold of the wreck",
+ "turn": 0,
+ "about": "a hold that slopes from the light at the fore hatch to black water at her stern: jammed cargo half way, sand drifted over her irons, a cabin at the top with the captain's strongbox in it",
+ "built": {
+  "by": "a privateer crew, long gone",
+  "holder": "nobody"
+ },
+ "gives": {
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the captain's strongbox"
+   }
+  ],
+  "use": "dungeon",
+  "open": "always"
+ },
+ "operator": "nobody",
+ "arrival": [
+  6.763,
+  1.667,
+  4.378,
+  1.5707963267948966
+ ],
+ "doors": [
+  {
+   "slot": "wreck/hatch/in",
+   "base": "ARGWtWreckLid",
+   "kind": "trap",
+   "leaves": 1,
+   "partner": "wreck/hatch",
+   "position": [
+    6.739,
+    0.523,
+    4.496,
+    0.0
+   ],
+   "arrival": [
+    6.763,
+    1.667,
+    4.378,
+    1.5707963267948966
+   ],
+   "clear": [
+    1.1,
+    1.1
+   ],
+   "says": "up to the deck"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -15.138,
+   -4.235,
+   -2.699
+  ],
+  "hi": [
+   11.444,
+   4.992,
+   9.141
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -13.8,
+    -3.2,
+    -1.323
+   ],
+   "hi": [
+    4.8,
+    3.2,
+    3.6
+   ],
+   "floor": 119.0,
+   "headroom": 2.4
+  },
+  {
+   "zone": "C",
+   "lo": [
+    7.9,
+    -2.4,
+    4.915
+   ],
+   "hi": [
+    11.8,
+    2.4,
+    6.5
+   ],
+   "floor": 18.7,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "at-g0",
+   "role": "chest",
+   "position": [
+    10.281,
+    1.219,
+    5.242,
+    -1.5708
+   ],
+   "extent": [
+    0.41,
+    0.273,
+    0.285
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g1",
+   "role": "chest",
+   "position": [
+    9.739,
+    -1.267,
+    5.43,
+    -3.1416
+   ],
+   "extent": [
+    0.724,
+    0.487,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g2",
+   "role": "store",
+   "position": [
+    0.575,
+    1.015,
+    1.312,
+    -2.7416
+   ],
+   "extent": [
+    0.649,
+    0.446,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g3",
+   "role": "chest",
+   "position": [
+    -0.58,
+    2.01,
+    0.975,
+    -3.1416
+   ],
+   "extent": [
+    0.693,
+    0.682,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g4",
+   "role": "store",
+   "position": [
+    3.433,
+    1.811,
+    1.791,
+    -3.1416
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g5",
+   "role": "store",
+   "position": [
+    1.771,
+    2.01,
+    1.434,
+    -2.6416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g6",
+   "role": "store",
+   "position": [
+    -6.366,
+    1.811,
+    -0.138,
+    -3.1416
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "desk",
+   "role": "top",
+   "position": [
+    8.513,
+    -0.133,
+    5.81,
+    -3.1416
+   ],
+   "extent": [
+    1.2,
+    0.7,
+    0.5
+   ],
+   "built": true
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    4.01,
+    1.98,
+    5.366
+   ],
+   "light": true,
+   "id": "scavenger-lamp-1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "hatch",
+   "at": [
+    6.251,
+    0.579,
+    6.894
+   ],
+   "radius": 5.0,
+   "strength": 1.0,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "break-1",
+   "at": [
+    0.01,
+    -2.304,
+    4.969
+   ],
+   "radius": 6.0,
+   "strength": 0.9,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "break-2",
+   "at": [
+    -1.986,
+    3.443,
+    3.742
+   ],
+   "radius": 5.0,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "cabin",
+   "at": [
+    9.113,
+    0.569,
+    7.375
+   ],
+   "radius": 4.0,
+   "strength": 0.5,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "stern",
+   "at": [
+    -13.023,
+    0.46,
+    1.816
+   ],
+   "radius": 6.0,
+   "strength": 0.45,
+   "colour": [
+    0.45,
+    0.8,
+    0.78
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "broken-ship/BrokenHold/0-Hold1",
+   "mesh": "ARGWtHold1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/1-Hold2",
+   "mesh": "ARGWtHold2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/2-Hold3",
+   "mesh": "ARGWtHold3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/3-WreckLid",
+   "mesh": "ARGWtWreckLid",
+   "type": "DOOR",
+   "slot": "wreck/hatch/in",
+   "position": [
+    385.3,
+    4.8,
+    521.8
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/4-WreckBunk",
+   "mesh": "ARGWtWreckBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    618.9,
+    186.3,
+    328.6
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/5-WreckTable",
+   "mesh": "ARGWtWreckTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    607.8,
+    -15.6,
+    348.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/6-WreckCords",
+   "mesh": "ARGWtWreckCords",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    725.6,
+    -24.6,
+    523.8
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/7-WreckHammock",
+   "mesh": "ARGWtWreckHammock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -720.5,
+    124.2,
+    170.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/8-Dunnage1",
+   "mesh": "ARGWtDunnage1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    719.7,
+    85.3,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/9-Dunnage2",
+   "mesh": "ARGWtDunnage2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    681.7,
+    -88.7,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/10-Dunnage3",
+   "mesh": "ARGWtDunnage3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    40.2,
+    71.1,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/11-Dunnage4",
+   "mesh": "ARGWtDunnage4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -40.6,
+    140.7,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/12-Dunnage5",
+   "mesh": "ARGWtDunnage5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    240.3,
+    126.8,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/13-Dunnage6",
+   "mesh": "ARGWtDunnage6",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    124.0,
+    140.7,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/14-Dunnage7",
+   "mesh": "ARGWtDunnage7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -445.6,
+    126.8,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  },
+  {
+   "id": "broken-ship/BrokenHold/15-WreckLamp",
+   "mesh": "ARGWtWreckLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    280.7,
+    138.6,
+    445.9
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "broken-ship/BrokenHold"
+  }
+ ],
+ "water": -0.85
+}

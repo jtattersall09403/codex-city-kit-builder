@@ -42,6 +42,9 @@ class Scene:
     def door(s, slot, key, at, yaw, room, what, out=1.3, w=1.1):
         """A leaf hung at `at`, shut along its own +x, its outside to its own -y."""
         c, q = math.cos(yaw), math.sin(yaw); at = np.array(at, float); mid = at+[c*w/2, q*w/2, 0]; a = mid+[q*out, -c*out, 0]; s.rows.append(dict(key=key, at=at, yaw=yaw, what=what, slot=slot, door=dict(room=room, mid=mid, arrival=a, facing=yaw+math.pi))); return a
+    def space(s, id, title, whose, about, box, way, kind='works', use='yard', why='the way through'):
+        """An outdoor space furnished as a room is: box (x0, y0, x1, y1), way: where one walks in and which way one looks. Returns the Room to lay things in, in the space's own metres."""
+        x0, y0, x1, y1 = box; cx, cy = (x0+x1)/2, (y0+y1)/2; z = s.z(cx, cy); R = Room(id, s.name, title, about, whose, kind, 'the people of the place'); ROOMS.pop(id); R.out = (s, cx, cy, z, use); R.zone('A', (x0-cx, y0-cy, 0), (x1-cx, y1-cy, 3.4), 3.); R.arrival = [*r3((way[0]-cx, way[1]-cy, s.z(*way[:2])-z)), round(way[2], 4)]; R.doors = [dict(slot='the way in', kind='way in', position=R.arrival, arrival=R.arrival)]; R.free('open', 'zone:A', why); s.spaces.append(R); return R
     def lit(s, fires, at, yaw=0., id='lamp', fixture='built in', scale=1.):
         c, q = math.cos(yaw), math.sin(yaw)
         for i, f in enumerate(fires): p = np.array(f['at'])*scale; s.fires.append(dict(f, id=f'{s.name}/{id}-{i+1}', at=np.array([p[0]*c-p[1]*q, p[0]*q+p[1]*c, p[2]])+np.array(at, float), fixture=fixture))
@@ -103,11 +106,28 @@ class Room:
         d = size or PIECES[piece]['size']; s.spot(f'at-{id}', 'berth' if role == 'bed' else 'chest' if role == 'container' else 'store', (x, y, s.floor if z is None else z), yaw, (d[0]+slack, d[1]+slack, d[2]+slack)); s.it(id, piece, role, why, fills=f'at-{id}', **k)
     def goods(s, id, kind, items, why, amount='some', owner=None, wide=None, **put): s.things.append(dict(id=id, role='goods', put={k.rstrip('_'): v for k, v in put.items()}, **({'wide': wide} if wide else {}), goods=kind, owner=owner or s.whose, amount=amount, items=[held(n) for n in items.split('|')], why=why))
     def free(s, id, at, why, wall=None): s.left.append(dict(id=id, at=at, **({'wall': wall} if wall else {}), why=why))
-    def solids(s): return [b for k, at, yaw, slot in s.models if not slot for b in boxed(MODELS[k][0], at, yaw)]
+    def level(s, x, y, r=.45):
+        """The floor there: the highest top of anything low that is built, or the ground."""
+        S, cx, cy, z, _ = s.out; g = max(S.z(cx+x+u, cy+y+v) for u in (-r, 0, r) for v in (-r, 0, r))-z; return g+.01
+    def set(s, id, piece, x, y, yaw=0., why='', role='store', z=None, **k):
+        """A thing out of doors on the sand, or at z on what is built."""
+        d = PIECES[piece]['size']; s.lay(id, piece, x, y, yaw, why, role, z=s.level(x, y, min(.5, max(d[:2])/2)) if z is None else z, slack=0., **k)
+    def solids_out(s):
+        S, cx, cy, z, _ = s.out; lo, hi = np.array(s.zones[0]['lo']), np.array(s.zones[0]['hi']); B = []
+        for r in S.rows:
+            if 'door' in r: continue
+            for c, d, R in boxed(MODELS[r['key']][0], r['at']-[cx, cy, z], r['yaw']):
+                m = max(d[:2])/2+1.2
+                if lo[0]-m < c[0] < hi[0]+m and lo[1]-m < c[1] < hi[1]+m and -1.5 < c[2] < 3.6: B.append((c, d, R))
+        for u in np.arange(lo[0]-1.2, hi[0]+1.3, .4):
+            for v in np.arange(lo[1]-1.2, hi[1]+1.3, .4): B.append(((float(u), float(v), S.z(cx+u, cy+v)-z-.15), (.4, .4, .3), np.eye(3)))
+        return B
+    def solids(s): return s.solids_out() if hasattr(s, 'out') else [b for k, at, yaw, slot in s.models if not slot for b in boxed(MODELS[k][0], at, yaw)]
     def write(s, say=True):
-        f = DRAFT/'rooms'/s.name; f.mkdir(parents=True, exist_ok=True); B = [np.array(MODELS[k][0].bounds())+at for k, at, _, _ in s.models]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0)
+        o = getattr(s, 'out', None); f = DRAFT/('outdoors' if o else 'rooms')/s.name; f.mkdir(parents=True, exist_ok=True); B = [np.array([s.zones[0]['lo'], s.zones[0]['hi']])] if o else [np.array(MODELS[k][0].bounds())+at for k, at, _, _ in s.models]; lo, hi = np.min([b[0] for b in B], 0), np.max([b[1] for b in B], 0)
         refs = [dict(id=f'{s.scene}/{s.name}/{i}-{k}', mesh=PRE+k, type='DOOR' if slot else 'STAT', slot=slot, position=[round(float(v)*U, 1) for v in at], yaw=round(-yaw, 4), scale=1., section=f'{s.scene}/{s.name}') for i, (k, at, yaw, slot) in enumerate(s.models)]
         L = fire.lights(s.fires); rec = dict(shell=s.name, slot=f'{s.scene}/{s.name}', title=s.title, turn=0, about=s.about, built=dict(by=s.by, holder=s.whose), gives=s.gives, operator=s.whose, arrival=s.arrival, doors=s.doors, bounds=dict(lo=r3(lo), hi=r3(hi)), zones=s.zones, checks={}, routes={}, views=s.views, uses=[], serves=s.serves, reserves=s.res, spots=[], held=[], walls=[], windows=[], plants=s.plants, fires=s.fires, lights=s.lights, people=s.people, faults=[], refs=refs, **s.k)
+        if o: rec.update(outdoors=True, world=o[0].world((o[1], o[2], o[3]))); [rec.pop(k, None) for k in ('refs', 'slot')]
         (f/'room.json').write_text(json.dumps(rec, indent=1)+'\n'); check.write_solids(f/'solids.json', s.solids()); (f/'furnish.json').write_text(json.dumps(dict(room=s.name, kind=s.kind, about=s.about, whose=s.whose, things=s.things, left_free=s.left), indent=1)+'\n')
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -121,3 +141,30 @@ def sand_sheet(n=1024):
     from sheets import field
     f = lambda s, a, b, k=1., **q: field.noise(s, a, b, k, shape=(n, n), **q); y = (np.arange(n)/n)[:, None]; big, mid, fine = f(61, 2, 8, 1.4), f(62, 10, 60, 1.), f(63, 150, 500, .3); r = np.sin(math.tau*(y*22+.55*big+.12*mid)); fade = field.ease(f(64, 2, 9, 1.2), -.5, .9); shell = field.ease(f(65, 90, 320, .3), 2.5, 2.9)
     h = .006*r*fade+.007*big+.002*mid+.0006*fine+.003*shell; C = np.array((.42, .36, .265), 'f4')*(1+.10*r*fade+.08*big+.07*mid+.09*fine)[..., None]; C = field.mix(C, np.array((.70, .66, .58), 'f4'), .8*shell); return (*field.develop(C.clip(0, 1).astype('f4'), h.astype('f4'), (.10+0*h).astype('f4'), 3., 'plaster', .8), 3.)
+
+
+def rock_sheet():
+    """The shore's own dark stone, the library's cliff in Skeith's grey."""
+    from sheets import cliff
+    return cliff.face(cliff.Face(ramp=((.055, .055, .053), (.115, .112, .105), (.20, .195, .18)), contrast=.5, beds=3, bed=.35, runs=.35, dust=.1, shine=.14, seed=4))
+TILE['WtRock'] = 3.2; LOOKS['WtRock'] = dict(gloss=30, spec=.25, solid='stone', sheet=f'{FOLDER}\\WtRock')
+
+
+def coast():
+    from lite.cliff import Country
+    return Country('WtRock', seed=21, beds=(1.2, 3.5), proud=.12, joints=(.8, 2.6), setback=.5, block=.18, stagger=.4, tilt=.14, crack=(.08, .35), seam=(.04, .06), wear=.06, lean=.07, foot=(.8, .7))
+def rock(seed, size, **k):
+    from lite import cliff
+    return cliff.boulder(coast(), seed, size, **k)
+def stack(seed, half, high, **k):
+    from lite import cliff
+    return cliff.stand(coast(), seed, half, high, tris=k.pop('tris', 900), limit=k.pop('limit', 1400), **k)
+
+
+def firepit(r=.55, seed=0):
+    """A ring of beach stones with driftwood across it: the flame is the game's own."""
+    from wt_fit import SALTW, works
+    m = Mesh(); g = np.random.default_rng(seed)
+    for a in np.arange(9)*math.tau/9: m.add(rock(int(g.integers(99)), g.uniform(.26, .38), tris=60), (r*math.cos(a), r*math.sin(a), -.02), g.uniform(0, 6))
+    for i, a in enumerate((.3, 1.4, 2.5)): d = np.array([math.cos(a), math.sin(a), 0]); works.pole(m, -d*r*.75+[0, 0, .07+.05*i], d*r*.8+[0, 0, .10+.05*i], .055, SALTW, seed=i, col=.35)
+    m.boxes, m.hulls = [], []; m.solid((0, 0, .1), (2*r, 2*r, .25)); return m

@@ -372,7 +372,7 @@
    "id": "at-board-0",
    "role": "store",
    "position": [
-    -2.9,
+    -3.0,
     0.1,
     1.3,
     -3.1416
@@ -389,7 +389,7 @@
    "role": "store",
    "position": [
     1.35,
-    0.25,
+    0.45,
     1.3,
     -1.5708
    ],
@@ -404,7 +404,7 @@
    "id": "at-seat-0",
    "role": "store",
    "position": [
-    -3.6,
+    -3.7,
     1.15,
     1.3,
     0.0
@@ -580,8 +580,8 @@
    "id": "at-g0",
    "role": "store",
    "position": [
-    7.6,
-    2.5,
+    8.0,
+    1.9,
     1.3,
     -3.1416
    ],
@@ -596,8 +596,8 @@
    "id": "at-g1",
    "role": "store",
    "position": [
-    6.2,
-    3.0,
+    -1.6,
+    2.75,
     1.3,
     -3.1416
    ],
@@ -612,8 +612,8 @@
    "id": "at-g2",
    "role": "store",
    "position": [
-    2.2,
-    2.75,
+    2.6,
+    2.55,
     1.3,
     -3.1416
    ],
@@ -708,8 +708,8 @@
    "id": "at-g8",
    "role": "store",
    "position": [
-    -0.5,
-    2.8,
+    -0.55,
+    2.6,
     1.3,
     -3.1416
    ],
@@ -724,8 +724,8 @@
    "id": "at-g9",
    "role": "store",
    "position": [
-    1.45,
-    2.95,
+    1.55,
+    2.65,
     1.3,
     -3.1416
    ],
@@ -757,7 +757,7 @@
    "role": "store",
    "position": [
     -5.1,
-    -2.65,
+    -2.5,
     1.3,
     -2.9416
    ],
@@ -772,8 +772,56 @@
    "id": "at-g12",
    "role": "store",
    "position": [
-    -13.9,
-    -1.6,
+    -4.3,
+    2.0,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.39,
+    0.293,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g13",
+   "role": "store",
+   "position": [
+    9.4,
+    -2.1,
+    1.3,
+    -3.1416
+   ],
+   "extent": [
+    0.465,
+    0.467,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g14",
+   "role": "store",
+   "position": [
+    3.0,
+    1.6,
+    1.3,
+    -2.7416
+   ],
+   "extent": [
+    0.41,
+    0.466,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g15",
+   "role": "store",
+   "position": [
+    -12.6,
+    -1.2,
     1.3,
     -1.5708
    ],
@@ -785,7 +833,7 @@
    "built": false
   },
   {
-   "id": "at-g13",
+   "id": "at-g16",
    "role": "store",
    "position": [
     -14.3,
@@ -801,7 +849,7 @@
    "built": false
   },
   {
-   "id": "at-g14",
+   "id": "at-g17",
    "role": "store",
    "position": [
     -9.2,
@@ -817,7 +865,7 @@
    "built": false
   },
   {
-   "id": "at-g15",
+   "id": "at-g18",
    "role": "store",
    "position": [
     -9.4,
@@ -833,11 +881,11 @@
    "built": false
   },
   {
-   "id": "at-g16",
+   "id": "at-g19",
    "role": "store",
    "position": [
-    -12.3,
-    -1.75,
+    -9.8,
+    0.8,
     1.3,
     -3.1416
    ],
@@ -849,7 +897,7 @@
    "built": false
   },
   {
-   "id": "at-g17",
+   "id": "at-g20",
    "role": "store",
    "position": [
     -13.0,
@@ -1605,6 +1653,34 @@
     91.0
    ],
    "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/31-PrizeNames",
+   "mesh": "ARGWtPrizeNames",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "freebooters-berth/ShipHall"
+  },
+  {
+   "id": "freebooters-berth/ShipHall/32-HallCloths",
+   "mesh": "ARGWtHallCloths",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
    "scale": 1.0,
    "section": "freebooters-berth/ShipHall"
   }

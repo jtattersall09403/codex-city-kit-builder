@@ -1,0 +1,528 @@
+{
+ "shell": "SternHouse",
+ "slot": "sawn-street/SternHouse",
+ "title": "The net-maker's stern",
+ "turn": 0,
+ "about": "one low cabin in half a lugger, stern lights at one end and the door in the saw cut at the other",
+ "built": {
+  "by": "an old net-maker and her niece",
+  "holder": "the net-maker"
+ },
+ "gives": {
+  "gives": [
+   {
+    "kind": "shop",
+    "what": "gloves that make locks easier, and lockpicks"
+   },
+   {
+    "kind": "bed",
+    "what": "a net slung from the beams"
+   }
+  ],
+  "use": "home",
+  "open": "by day"
+ },
+ "operator": "the net-maker",
+ "arrival": [
+  -2.5,
+  0.0,
+  0.75,
+  1.5708
+ ],
+ "doors": [
+  {
+   "slot": "street/stern/in",
+   "base": "ARGWtStoreLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "street/stern",
+   "position": [
+    -1.2,
+    0.0,
+    0.77,
+    1.5708
+   ],
+   "arrival": [
+    -2.5,
+    0.0,
+    0.75,
+    1.5708
+   ],
+   "clear": [
+    1.05,
+    2.0
+   ],
+   "says": "out to the street"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -9.75,
+   -3.472,
+   0.325
+  ],
+  "hi": [
+   -0.103,
+   3.327,
+   3.975
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -7.9,
+    -2.3,
+    0.75
+   ],
+   "hi": [
+    -1.4,
+    2.3,
+    3.45
+   ],
+   "floor": 29.9,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "stove",
+   "role": "hearth",
+   "position": [
+    -3.4,
+    -2.442,
+    0.75,
+    0.0
+   ],
+   "extent": [
+    1.1,
+    0.8,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "id": "bunk",
+   "role": "berth",
+   "position": [
+    -6.6,
+    1.967,
+    0.75,
+    -3.1416
+   ],
+   "extent": [
+    1.95,
+    0.85,
+    1.8
+   ],
+   "built": true
+  },
+  {
+   "id": "seat",
+   "role": "top",
+   "position": [
+    -7.98,
+    -0.1,
+    1.21,
+    -1.5708
+   ],
+   "extent": [
+    2.8,
+    0.4,
+    0.5
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf",
+   "role": "top",
+   "position": [
+    -2.6,
+    2.764,
+    1.7,
+    -3.1416
+   ],
+   "extent": [
+    1.3,
+    0.26,
+    0.34
+   ],
+   "built": true
+  },
+  {
+   "id": "at-g0",
+   "role": "store",
+   "position": [
+    -4.6,
+    1.55,
+    0.75,
+    -3.1416
+   ],
+   "extent": [
+    0.927,
+    0.867,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g1",
+   "role": "store",
+   "position": [
+    -4.6,
+    0.85,
+    0.75,
+    0.0
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g2",
+   "role": "store",
+   "position": [
+    -5.35,
+    1.3,
+    0.75,
+    1.5708
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g3",
+   "role": "store",
+   "position": [
+    -2.0,
+    1.2,
+    0.75,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g4",
+   "role": "store",
+   "position": [
+    -2.5,
+    -1.6,
+    0.75,
+    -2.7416
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g5",
+   "role": "chest",
+   "position": [
+    -6.6,
+    -1.65,
+    0.75,
+    0.0
+   ],
+   "extent": [
+    0.724,
+    0.487,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g6",
+   "role": "store",
+   "position": [
+    -4.3,
+    -1.75,
+    0.75,
+    -3.1416
+   ],
+   "extent": [
+    0.292,
+    0.292,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g7",
+   "role": "store",
+   "position": [
+    -1.75,
+    -1.55,
+    0.75,
+    1.5708
+   ],
+   "extent": [
+    0.62,
+    0.382,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g8",
+   "role": "store",
+   "position": [
+    -5.1,
+    -1.7,
+    0.75,
+    -3.1416
+   ],
+   "extent": [
+    0.4,
+    0.426,
+    0.504
+   ],
+   "built": false
+  },
+  {
+   "id": "at-g9",
+   "role": "store",
+   "position": [
+    -7.6,
+    1.0,
+    0.75,
+    -3.1416
+   ],
+   "extent": [
+    0.41,
+    0.466,
+    0.535
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "stove",
+   "kind": "cook",
+   "at": [
+    -3.4,
+    -2.512,
+    1.11
+   ],
+   "light": true,
+   "fixture": "built in",
+   "width": 0.55,
+   "light_at": [
+    -3.4,
+    -1.892,
+    1.35
+   ]
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -4.2,
+    0.1,
+    2.622
+   ],
+   "light": true,
+   "id": "lamp-1",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "stern",
+   "at": [
+    -7.6,
+    0.0,
+    2.45
+   ],
+   "radius": 5.0,
+   "strength": 0.9,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "door",
+   "at": [
+    -1.8,
+    1.5,
+    2.15
+   ],
+   "radius": 4,
+   "strength": 0.6,
+   "colour": [
+    0.86,
+    0.94,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "people": [
+  {
+   "who": "the net-maker",
+   "at": "g0",
+   "side": "front",
+   "does": "knots"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "sawn-street/SternHouse/0-SternIn",
+   "mesh": "ARGWtSternIn",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/1-StoreLeaf",
+   "mesh": "ARGWtStoreLeaf",
+   "type": "DOOR",
+   "slot": "street/stern/in",
+   "position": [
+    -84.0,
+    -38.5,
+    53.9
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/2-SternStove",
+   "mesh": "ARGWtSternStove",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -238.0,
+    -195.5,
+    52.5
+   ],
+   "yaw": -3.1416,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/3-SternBunk",
+   "mesh": "ARGWtSternBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -462.0,
+    167.8,
+    52.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/4-SternLocker",
+   "mesh": "ARGWtSternLocker",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -575.4,
+    -7.0,
+    52.5
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/5-SternShelf",
+   "mesh": "ARGWtSternShelf",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -182.0,
+    203.3,
+    52.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/6-SternDress",
+   "mesh": "ARGWtSternDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/7-SternHammock",
+   "mesh": "ARGWtSternHammock",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -532.0,
+    -84.0,
+    189.0
+   ],
+   "yaw": -0.12,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  },
+  {
+   "id": "sawn-street/SternHouse/8-SternLamp",
+   "mesh": "ARGWtSternLamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -294.0,
+    7.0,
+    241.5
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "sawn-street/SternHouse"
+  }
+ ]
+}

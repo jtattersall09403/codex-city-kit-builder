@@ -1,0 +1,295 @@
+{
+ "shell": "BoatCamp",
+ "title": "Under the largest boat",
+ "turn": 0,
+ "about": "seven people eat, sleep and count under one hull",
+ "built": {
+  "by": "the people of the place",
+  "holder": "the smugglers"
+ },
+ "gives": null,
+ "operator": "the smugglers",
+ "arrival": [
+  0.7,
+  -3.3,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    0.7,
+    -3.3,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.7,
+    -3.3,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.9,
+   -3.7,
+   0.0
+  ],
+  "hi": [
+   4.9,
+   3.7,
+   3.4
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -4.9,
+    -3.7,
+    0.0
+   ],
+   "hi": [
+    4.9,
+    3.7,
+    3.4
+   ],
+   "floor": 72.5,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "at-table",
+   "role": "store",
+   "position": [
+    -1.4,
+    1.3,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    2.297,
+    0.571,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c0",
+   "role": "store",
+   "position": [
+    -1.4,
+    0.5,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c1",
+   "role": "store",
+   "position": [
+    2.7,
+    -1.0,
+    0.01,
+    -1.5708
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c2",
+   "role": "store",
+   "position": [
+    0.3,
+    -2.3,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.424,
+    0.463,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c3",
+   "role": "berth",
+   "position": [
+    1.6,
+    1.6,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.849,
+    2.004,
+    0.935
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c4",
+   "role": "store",
+   "position": [
+    -3.7,
+    0.9,
+    0.01,
+    -1.5708
+   ],
+   "extent": [
+    0.945,
+    0.4,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c5",
+   "role": "store",
+   "position": [
+    -3.6,
+    -0.4,
+    0.01,
+    -1.5708
+   ],
+   "extent": [
+    1.113,
+    0.36,
+    0.71
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c6",
+   "role": "store",
+   "position": [
+    -3.4,
+    2.1,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.62,
+    0.682,
+    0.943
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c7",
+   "role": "store",
+   "position": [
+    -2.5,
+    2.3,
+    0.01,
+    -2.8416
+   ],
+   "extent": [
+    0.5,
+    0.434,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c8",
+   "role": "store",
+   "position": [
+    -1.0,
+    -2.6,
+    0.01,
+    -2.7416
+   ],
+   "extent": [
+    0.62,
+    0.382,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c9",
+   "role": "store",
+   "position": [
+    3.4,
+    0.7,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.55,
+    0.552,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "id": "at-c10",
+   "role": "store",
+   "position": [
+    3.5,
+    1.7,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.473,
+    0.447,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "id": "at-chest",
+   "role": "chest",
+   "position": [
+    0.3,
+    2.3,
+    0.01,
+    -3.1416
+   ],
+   "extent": [
+    0.724,
+    0.487,
+    0.524
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [],
+ "people": [],
+ "faults": [],
+ "outdoors": true,
+ "world": [
+  25221.0,
+  413.0,
+  66.5
+ ]
+}

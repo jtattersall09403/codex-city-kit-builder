@@ -5,3 +5,5 @@ shapely==2.2.0
 embreex==4.4.0.post1
 mapbox_earcut==2.1.0
 pytest==9.2.0
+fast_simplification
+scikit-image
