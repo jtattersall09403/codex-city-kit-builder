@@ -1,11 +1,10 @@
-"""What the wild leaves for people to build with: a bank of shell in its beds, clay furred with glowing mould, big dry leaves for a roof, bone out of the ground.
+"""What the wild leaves for people to build with: a bank of shell in its beds, clay furred with glowing mould, big dry leaves for a roof, boulders of a river.
 
-    colour, height, shine, metres, *more = wild.shell()          # each shell to be seen; lay it in level beds, whole repeats a course (kits/lilmothiit-den den_form.Chamber does)
+    colour, height, shine, metres, *more = wild.shell()          # each shell to be seen; lay it in level beds, whole repeats a course
     wild.mould(clay=(colour, height))    -> ..., metres, None, glow      grown on your own wall's sheet; it lights itself: LOOKS wants glow=1.
-    wild.shine()   the same all light, for lines and shelves that are modelled;   wild.sand()   a grey beach;   wild.river_stone()   a boulder's skin with lichen and moss
+    wild.shine()   the same all light, for lines and shelves that are modelled;   wild.river_stone()   a boulder's skin with lichen and moss
     wild.leaf(pal=(((150, 110, 60), (96, 66, 36)), ...))  -> ..., metres, alpha      four leaves side by side, stalk up, a quarter of the width each: LOOKS wants cutout=True
-    wild.bone(pale=(196, 172, 122))
-From the Lilmothiit den kit.
+From the Lilmothiit den kit. Bone out of the ground is `beast.bone`, a beach `sand.sand`.
 """
 import math
 
@@ -13,6 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 from . import field
+from .beast import bone  # noqa: E402,F401   it lies with the rest a beast leaves; its old address still answers
 
 
 def lin(c):
@@ -127,28 +127,6 @@ def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.22-.14*mat).astype("f4"), metres, "plaster", 1.1), metres, None, glow.clip(0, 1).astype("f4"))
 
 
-def sand(n=1024):
-    """Grey beach sand, rippled, with broken shell and weed in it. Four metres a repeat."""
-    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
-    big, mid, fine, rip = f(101, 2, 8, 1.3), f(102, 10, 90, 1.), f(103, 160, 500, .2), f(104, 8, 30, 1., stretch=.25)
-    y = np.arange(n)[:, None]/n
-    r = np.sin(y*math.tau*26+2.2*rip+1.4*big)*field.ease(big, -.8, .8)
-    C = field.mix(np.broadcast_to(lin((158, 150, 132)), (n, n, 3)), lin((116, 108, 94)), field.ease(.55*big+.3*mid-.12*r, -.6, 1.9))
-    C = C*(1+.12*fine)[..., None]
-    g = np.random.default_rng(5)
-    im, dk = Image.new("L", (n, n), 0), Image.new("L", (n, n), 0)
-    a, b = ImageDraw.Draw(im), ImageDraw.Draw(dk)
-    for _ in range(420):
-        x, yy, q, t = g.uniform(0, n), g.uniform(0, n), g.uniform(1.2, 5.5), g.uniform(0, math.pi)
-        a.polygon([(x+q*math.cos(t+k)*(1.5 if k in (0, math.pi) else .7), yy+q*math.sin(t+k)) for k in (0, 1.2, 2.2, math.pi, 4.4, 5.3)], fill=int(g.uniform(120, 255)))
-    for _ in range(60):
-        x, yy, t = g.uniform(0, n), g.uniform(0, n), g.uniform(-.5, .5)
-        b.line([(x+k*9*math.cos(t+.3*math.sin(k)), yy+k*9*math.sin(t+.3*math.sin(k))) for k in range(int(g.integers(3, 9)))], fill=200, width=2)
-    sh, wd = np.asarray(im, "f4")/255, np.asarray(dk, "f4")/255
-    C = field.mix(field.mix(C, lin((228, 222, 206)), .85*sh), lin((58, 48, 34)), .7*wd)
-    return (*field.develop(C.clip(0, 1).astype("f4"), (.0035*r+.006*big+.002*mid+.004*sh).astype("f4"), (.10+.2*sh).astype("f4"), 4., "plaster", .8), 4., None)
-
-
 def river_stone(n=1024):
     """A river stone's skin: grey-brown, pitted, blotched with lichen and moss. Two metres a repeat."""
     f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
@@ -203,17 +181,3 @@ def leaf(n=1024, pal=LEAVES):
         A = np.where(inside, 1., A)
     A = np.asarray(Image.fromarray((A*255).astype("u1")).filter(ImageFilter.GaussianBlur(.8)), "f4")/255
     return (*field.develop(C.clip(0, 1).astype("f4"), H.astype("f4"), np.full((N, N), .2, "f4"), 1., "wood", .8), 1., A)
-
-
-def bone(pale=(206, 188, 146), deep=(150, 116, 72)):
-    """Bone that has lain in earth: ivory, stained brown in clouds, its grain and its cracks along its length (the sheet's across), a few pores. Two metres a repeat."""
-    N = 1024
-    n = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
-    big, cloud, grain, fine, crack, pore = n(71, 2, 6, 1.4), n(75, 3, 16, 1.4), n(72, 10, 160, .9, stretch=.06), n(73, 60, 480, .5, stretch=.05), n(74, 5, 40, 1., stretch=.05), n(76, 60, 200, .5, stretch=.35)
-    C = field.mix(np.broadcast_to(lin(pale), (N, N, 3)), lin(deep), .85*field.ease(.7*big+.6*cloud, -.1, 1.6))
-    C = C*(1+.10*grain+.06*fine)[..., None]
-    c = np.exp(-(crack/.035)**2)*field.ease(big+.5*cloud, .0, .8)
-    k = field.ease(pore, 2.0, 2.6)
-    C = field.mix(C, lin((74, 54, 36)), np.maximum(.65*c, .5*k))
-    h = .003*big+.0007*grain+.0003*fine-.003*c-.0015*k
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.24+.05*grain).clip(.05, .5).astype("f4"), 2., "stone", .5), 2., None)
