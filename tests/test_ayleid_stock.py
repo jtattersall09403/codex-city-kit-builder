@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -152,3 +152,18 @@ def test_closed_tread_joints_around_a_bend(kit, angle):
             for x in (-1.4, 1.4):
                 edge = ((radius+x)*np.cos(t)-radius, (radius+x)*np.sin(t), 0.)
                 assert np.min(np.linalg.norm(block-edge, axis=1)) < .0008
+
+
+def test_orma_niches_leave_one_measured_pair(kit):
+    import sets
+    from halls import Halls
+    room = Halls("test")
+    for n in range(5):
+        sets.furnish_orma(room, f"shelf-{n}", "niche" if n == 2 else "empty_niche", 0., 3.*n, -n)
+    assert len(room.loose) == 1 and not room.lights and not room.fires
+    shoes, = room.loose
+    assert shoes["put"] == {"on": "shelf-2"}
+    assert shoes["items"] == ["Skyrim.esm:0E80A8"]*2
+    width, depth, height = room.things[2]["top"]
+    assert width >= 2*.35 and depth >= .42
+    assert np.isclose(room.PIECES["AyOrmaNiche"].bounds()[1][2], height)

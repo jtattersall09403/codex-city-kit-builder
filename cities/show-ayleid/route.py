@@ -105,7 +105,7 @@ class Walk:
         for a, b in zip(points, points[1:]):
             self.leg(name, a, b, width)
 
-    def swim(self, name, points, level, exits=(0, -1)):
+    def swim(self, name, points, level, exits=(0, -1), float_depth=None):
         """Test a swimmer from the last wet tread. Points give the bottom of
         an upright metre-wide clearance, even when the swimmer dives prone.
         Water must connect across every throat, including between hall outlines.
@@ -120,9 +120,13 @@ class Walk:
         for i in exits:
             side = across(np.subtract(points[1 if i == 0 else -2], points[i]))
             step = points[i]+offsets[:, None]*side
-            _, hit = walked._drop(self.scene, step, STEP+.001)
+            drop, hit = walked._drop(self.scene, step, STEP+.001)
             if (hit < 0).any():
                 self.issues.append(f"{name}: cannot reach wet step at {xyz(step[hit < 0][0])}")
+            elif float_depth is not None:
+                rise = step[:, 2]-drop-(level-float_depth)
+                if rise.max() > STEP+.001:
+                    self.issues.append(f"{name}: {rise.max():.3f} m climb from surface at {xyz(step[rise.argmax()])}")
         for start, end in zip(points, points[1:]):
             delta = np.subtract(end, start)
             length = np.linalg.norm(delta)
@@ -297,6 +301,48 @@ def library(w, outside):
     w.path("Fenlord's chest", [(0, 29.90, 0), (1.55, 29.90, 0), (1.55, 32.72, 0), (0., 32.72, 0)])
 
 
+def gemin(w, outside):
+    if outside:
+        w.path("round stones to cleft", [(0, 13.2, .14), (0, 10.56, .14), (0, 1, .14)])
+        w.path("ruin warden", [(0, 10.56, .14), (4, 10.56, .46), (6, 10.56, .46), (6, 8, .46)])
+        return
+
+    w.path("first level", [(0, .9, 0), (0, -7, 0), (4, -7, 0)])
+    w.path("drip niche", [(0, -7, 0), (-2.5, -7, 0)])
+    w.path("second level", [(4, -7, 0), (11, -7, -3), (15, -7, -3), (15, -11, -3)])
+    w.path("falling water niche", [(15, -7, -3), (15, -4.55, -3)])
+    w.path("third level", [(15, -11, -3), (15, -18, -6), (15, -22, -6), (11, -22, -6)])
+    w.path("Orma shoes", [(15, -22, -6), (15, -24.6, -6)])
+    w.path("stair to water", [(11, -22, -6), (4, -22, -9)])
+
+    def chamber(x, z=-9.):
+        return x, -22., z
+
+    water = -9.4
+    for a, b in ((4, 0), (-6, -9), (-15, -18)):
+        w.leg("dry landing", chamber(a), chamber(b), dry_above=water)
+
+    # Start on the last wet tread. Leave room to drop vertically beside
+    # the step before passing beneath the low stone. Repeat in reverse
+    # so that each bank is tested as a climb out and both faces as a dive.
+    for pool, lip in enumerate((0, -9), 1):
+        dive = [chamber(lip-x, z) for x, z in
+                ((1.43, -10.05), (1.88, -10.55), (2.35, -13), (3.65, -13),
+                 (4.12, -10.55), (4.57, -10.05))]
+        east = [chamber(lip), chamber(lip-1.43, -10.29)]
+        west = [chamber(lip-6), chamber(lip-4.57, -10.29)]
+        for way, entry, swim, exit_steps in (("west", east, dive, west), ("east", west, dive[::-1], east)):
+            name = f"pool {pool} {way}"
+            w.path(name+" descent", entry)
+            w.swim(name, swim, water, float_depth=1.15)  # Explorer keeps the feet this far below water.
+            w.path(name+" climb", exit_steps[::-1])
+
+    w.path("fifth level sill", [chamber(-18), chamber(-19.4, -8.4), chamber(-20.4, -8.4), chamber(-22.15, -9.15)])
+    w.leg("Conclave chest", chamber(-22.15, -9.15), chamber(-30, -9.15), dry_above=water)
+    w.leg("fifth niche", chamber(-27.15, -9.15), (-27.15, -18.65, -9.15), dry_above=water)
+    w.leg("tablets and pack", chamber(-27.15, -9.15), (-27.15, -24.92, -9.15), dry_above=water)
+
+
 def fit(place):
     """Check the furniture tops against the made mesh and the held dimensions.
 
@@ -343,7 +389,7 @@ def fit(place):
     return len(bad)
 
 
-ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath, "library": library}
+ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath, "library": library, "gemin": gemin}
 
 
 def main(scene):

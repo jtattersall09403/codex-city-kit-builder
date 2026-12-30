@@ -1,8 +1,8 @@
 # Ayleid lane, PR 26
 
-Work on `kits/id-ayleid`. The theatre, sculptor, bath and library are built, furnished and checked in isolation. The theatre also has a browser walk. See work.md for the comparison rounds. All four need the joint export and the single fresh reading. Use `evidence.py SCENE --register` on the assembled draft for each selected review set.
+Work on `kits/id-ayleid`. The theatre, sculptor, bath, library and Gemin are built, furnished and checked in isolation. The theatre also has a browser walk. See work.md for the comparison rounds. All five need the joint export and the single fresh reading. Use `evidence.py SCENE --register` on the assembled draft for each selected review set.
 
-Continue with Gemin and arches, in order. For each, read orders and lead comments, make the two studies, look at the inherited work and bring it through the same rounds. The final joint draft replaces the isolated trial under work/scratch. Run the full checks, reader, cures, export and explorer in the brief. Do not merge into main.
+Continue with the house in the arches. Read orders and lead comments, make the two studies, look at the inherited work and bring it through the same rounds. The final joint draft replaces the isolated trial under work/scratch. Run the full checks, reader, cures, export and explorer in the brief. Do not merge into main.
 
 ## Earlier builder’s notes at takeover
 
@@ -23,7 +23,7 @@ Everything here is on `kits/id-ayleid`, pull request 26. Nothing is exported, no
 
 ## Half done
 
-- **Furnishing the ruins** (`kits/ayleid-white/sets.py`). `dress()` fills free wall bays by a named set (arms, shrine, tomb, bath, work, books, camp). It is called in theatre, sculptor, bath and library, and builds, but it has **not been looked at**, nor have its new pieces (urn, veiled bearer, bowl stand, fallen press). Gemin and the cellar of `arches` do not call it.
+- **Furnishing the ruins** (`kits/ayleid-white/sets.py`). `dress()` fills free wall bays by a named set (arms, shrine, tomb, bath, work, books, camp). It is called in theatre, sculptor, bath, library and Gemin, and builds, but it has **not been looked at**, nor have its new pieces (urn, veiled bearer, bowl stand, fallen press). Gemin and the cellar of `arches` do not call it.
 - **The rooms' records** (`cities/show-ayleid/record.py`). It writes `room.json`, `furnish.json` and `solids.json` for the six rooms, the library's reading floor and the arches' yard, then runs the furniture check. Its first run found faults in every room it reached: made pieces had no `put`, chests had no owner or contents, some walls were blank, some goods along walls had no free place, and all were counted as bare because made pieces were not counted. I then gave made pieces `put: {fills: ...}` and owners. That second run was stopped, so **whether those faults are cured is not known**. The results for `arches` were never seen.
 - **Changes made after the last pictures**, not yet seen: the round mouth of Gemin (it showed as a blank wall; now cut right through), the frames of the loft's windows, brighter rooms in `arches`. The theatre and the bath-house were last drawn before the changes to the walls above 4.5 m, the hanging roots and the silt; the sculptor's well and the library's dome before their last ground and heap changes.
 - The pictures leave out the game's own furniture, so the house in the arches looks empty in them.

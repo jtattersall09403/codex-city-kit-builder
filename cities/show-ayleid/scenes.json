@@ -768,7 +768,7 @@
         "orma"
       ],
       "review": true,
-      "line": "A ridge worn smooth by Orma hands guides visitors through the rock.",
+      "line": "Your light catches a worn ridge. Follow it down. Hold Q to dive between landings.",
       "centre": [
         220.0,
         220.0
@@ -778,157 +778,157 @@
         "VaultsOfGemin"
       ],
       "start": [
-        221.3,
-        231.0,
-        4.2709,
-        185
+        220.0,
+        233.2,
+        0.14,
+        180
       ],
-      "hour": "day",
+      "hour": "morning",
       "water": 0.0,
       "views": [
         {
-          "name": "two slabs on the marsh",
-          "eye": [
-            201.0,
-            245.0,
-            4.6
-          ],
-          "look": [
-            220.0,
-            220.0,
-            7.4
-          ],
-          "lens": 26
-        },
-        {
           "name": "at the cleft",
           "eye": [
-            221.3,
-            231.6,
-            5.4
+            220.68,
+            233.2,
+            1.76
+          ],
+          "look": [
+            220.12,
+            223.6,
+            1.73
+          ],
+          "lens": 23
+        },
+        {
+          "name": "two slabs on the marsh",
+          "eye": [
+            231.2,
+            234.4,
+            2.06
           ],
           "look": [
             220.0,
-            216.0,
-            2.2
+            222.1,
+            4.21
+          ],
+          "lens": 25
+        },
+        {
+          "name": "under the slabs",
+          "eye": [
+            220.02,
+            225.28,
+            1.75
+          ],
+          "look": [
+            220.0,
+            220.0,
+            1.44
           ],
           "lens": 20
         },
         {
-          "name": "down in it",
+          "name": "the warden's bank",
           "eye": [
-            220.1,
-            223.4,
-            4.2
+            224.74,
+            231.79,
+            2.09
           ],
           "look": [
-            220.0,
-            214.0,
-            1.2
+            227.56,
+            228.95,
+            1.23
           ],
-          "lens": 16
+          "lens": 23
         },
         {
-          "name": "from the side",
+          "name": "the way out",
           "eye": [
-            243.0,
-            231.0,
-            5.4
+            220.0,
+            221.32,
+            1.79
           ],
           "look": [
-            220.0,
-            220.0,
-            6.6
+            220.32,
+            232.0,
+            1.0
           ],
-          "lens": 26
+          "lens": 21
         },
         {
-          "name": "from behind",
+          "name": "the listening room",
           "eye": [
-            209.0,
-            199.0,
-            5.6
+            0.82,
+            -1.83,
+            1.38
           ],
           "look": [
-            220.0,
-            220.0,
-            7.0
+            -0.12,
+            -8.75,
+            1.1
           ],
-          "lens": 24
+          "lens": 18,
+          "room": "VaultsOfGemin"
         },
         {
-          "name": "the first way",
+          "name": "falling water",
           "eye": [
-            0,
-            1.2,
-            1.65
+            11.28,
+            -6.53,
+            -1.39
           ],
           "look": [
-            -1.0,
-            -9,
-            0.3
+            17.14,
+            -7.81,
+            -1.83
+          ],
+          "lens": 16,
+          "room": "VaultsOfGemin"
+        },
+        {
+          "name": "the low hum",
+          "eye": [
+            15.45,
+            -18.69,
+            -4.37
+          ],
+          "look": [
+            15.32,
+            -24.29,
+            -4.92
           ],
           "lens": 15,
           "room": "VaultsOfGemin"
         },
         {
-          "name": "the listening room",
-          "eye": [
-            -0.4,
-            -16.6,
-            0.1
-          ],
-          "look": [
-            1.0,
-            -25,
-            -0.2
-          ],
-          "lens": 13,
-          "room": "VaultsOfGemin"
-        },
-        {
-          "name": "the sleeping vault",
-          "eye": [
-            18.2,
-            -16.6,
-            -1.7
-          ],
-          "look": [
-            22,
-            -6,
-            -2.7
-          ],
-          "lens": 14,
-          "room": "VaultsOfGemin"
-        },
-        {
           "name": "the cistern",
           "eye": [
-            -13,
-            -32.6,
-            -3.3
+            0.99,
+            -21.29,
+            -7.52
           ],
           "look": [
-            -13.6,
-            -42,
-            -5.0
+            -3.71,
+            -22.14,
+            -9.47
           ],
-          "lens": 13,
+          "lens": 16,
           "room": "VaultsOfGemin"
         },
         {
           "name": "the vault at the foot",
           "eye": [
-            15.6,
-            -35.9,
-            -5.7
+            -23.19,
+            -22.6,
+            -7.54
           ],
           "look": [
-            8.6,
-            -46,
-            -5.4
+            -29.54,
+            -21.96,
+            -8.14
           ],
-          "lens": 13,
+          "lens": 15,
           "room": "VaultsOfGemin"
         }
       ],

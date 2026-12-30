@@ -11,7 +11,7 @@ from lite.show import Stage
 
 SKINS = {k: (1, (.5, .5, .5), v["gloss"], v["spec"]) for k, v in stock.LOOKS.items()}
 SKINS.update(land=(1, (.1, .1, .05), 12, .1), water=(1, (.01, .015, .012), 400, .5), _wood=(1, (.10, .062, .036), 20, .15), _cloth=(1, (.22, .16, .10), 8, .05))
-HOURS = dict(day=dict(sun=(48, 215), sky=1.), dusk=dict(sun=(13, 262), sky=.8), night=dict(sun=(35, 200), sky=.06), dawn=dict(sun=(18, 132), sky=.83))
+HOURS = dict(morning=dict(sun=(35, 42), sky=1.55), day=dict(sun=(48, 215), sky=1.), dusk=dict(sun=(13, 262), sky=.8), night=dict(sun=(35, 200), sky=.06), dawn=dict(sun=(18, 132), sky=.83))
 
 
 class Look(Stage):
@@ -175,9 +175,22 @@ def grass(land, clear=(), seed=3, n=5200, half=42., water=.06):
 
 
 def shots(P, views, out, hour="day", inside=False, size=(1100, 690), spp=20, exposure=0., extra=None, ambient=(.030, .034, .038)):
-    S = Look(hour, inside, ambient)
+    carried = inside and not (P.lights or P.fires)
+    S = Look(hour, inside, (.018,.021,.024) if carried else ambient)
     S.show(P, extra)
+    if carried:
+        light = S.b.data.lights.new("visitor", "POINT")
+        light.energy, light.color, light.shadow_soft_size = 248., (1., .54, .27), .30
+        light.use_custom_distance, light.cutoff_distance = True, 12.
+        hand = S.b.data.objects.new("visitor", light)
+        S.s.collection.objects.link(hand)
     for n, (eye, aim, lens, *e) in views.items():
+        if carried:
+            forward = np.subtract(aim, eye, dtype=float)
+            forward /= np.linalg.norm(forward)
+            right = np.cross(forward, [0., 0., 1.])
+            right /= max(np.linalg.norm(right), 1e-6)
+            hand.location = eye - .19*right + .23*forward - .22*np.cross(right, forward)
         S.shoot(f"{out}/{n}.jpg", eye, aim, lens, size=size, spp=spp, exposure=exposure+sum(e))
 
 

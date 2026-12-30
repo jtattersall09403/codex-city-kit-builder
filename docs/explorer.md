@@ -52,3 +52,9 @@ Goods with `items` lie as those things. Without `items`, the words of `why` choo
 | `goods ... gives no place here` | `on` names a piece or a reserve that is not in this room |
 | `the sheet ... is not in draft/Data` | Pack the sheets again |
 | `MB, over the 30` | Make the radius smaller, or show fewer rooms |
+
+### Diving and portable light
+
+For a connected flooded room, give `room.json` one `water` height in metres and set `dive` to true. Keep every dry landing above this plane. Leave depth below a low lintel and a last tread that a swimmer can rise onto. Hold Q to descend, swim forward and release Q to rise where the ceiling allows.
+
+For a room built to be navigated in darkness, set `visitor_light` to true. The viewer carries a warm light in the first available shadow slot only when the room has no fixed sources. It follows the visitor and leaves no emitter in the game files.

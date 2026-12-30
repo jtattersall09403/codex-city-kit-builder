@@ -70,11 +70,17 @@ def library(x, y, h):
 
 
 def gemin(x, y, h):
-    r = np.hypot(x*.8, y)
-    h = h+(3.7+.7*np.sin(x*.12+1)*np.sin(y*.10)-h)*(1-ease(13, 38, r))
-    fall = 3.55-3.5*np.clip((5.6-y)/9.6, 0, 1)                # the cleft: down to the mouth, dry above the water
-    c = np.maximum(np.abs(x)/2.9, np.abs(y+.6)/6.2)
-    return np.where(c < 1, np.minimum(h, fall), h)
+    """A ridge descending from the west and a knee of dry land above the ford."""
+    d = np.hypot((x+4.)*.78,y+4.)
+    field = .45+.38*np.sin(x*.48+y*.12)*np.cos(y*.41)+.24*np.sin(y*.66)
+    field += 6.7*(1-ease(1.,13.,d))+.91*(1-ease(3.,22.,d))
+    field -= (1-ease(1.,4.,np.abs(y-14.)))*.36
+    # Low banks along the drowned path and open water east of the stones.
+    c = np.abs(x)-.46*np.sin(y*.62)
+    ford = np.maximum(1-ease(2.46,4.8,c),ease(5,10,x)*(1-ease(1,6,np.abs(y-3))))
+    field += (-.074-field)*ford*ease(-4.,-.1,y)*(1-ease(15,20,y))
+    field += (.38-field)*ease(2.1,3.55,x)*(1-ease(11,14,x))*(1-ease(4.3,7.7,np.abs(y-9.5)))
+    return h+(field-h)*(1-ease(29.,47.,np.hypot(x,y)))
 
 
 def arches(x, y, h):

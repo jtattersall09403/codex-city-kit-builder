@@ -174,3 +174,51 @@ def reading(prefix="", zone="reading floor", light=(.80,.93,1.)):
     P.goods(prefix+"reading-table", [BOOK, NOTE, "Skyrim.esm:04C3C6"],
             "a scholar of Stormhold left a copy in progress and a pot of ink", "papers", "some")
     return P
+
+
+def _orma(piece):
+    def build():
+        import senses_ay
+        return getattr(senses_ay, piece)()
+    return build
+
+
+# Unlike a straight wall bay, an acoustic recess fixes the position of the
+# furnishing. Its origin is the centre of its footprint, +Y to the visitor.
+for _part, _role, _top, _size, _tried in (
+    ("bench", "seat", None, (2.35,.91,.70), "held wooden benches have a straight back"),
+    ("bars", "dressing", None, (1.94,.68,2.12), "no held instrument has graded stone bars"),
+    ("low_table", "table", (1.28,.59,.58), (1.64,.95,.58), "held stone tables stand too high for the sleeping shelves"),
+    ("niche", "store", (.96,.47,.88), (1.18,.60,.88), "held cupboards hide the articles behind doors"),
+    ("bed", "dressing", None, (2.06,.89,.32), "the held cots have legs and bedding"),
+    ("feel", "dressing", None, (.58,.52,.78), "held pots lack the finger ridges"),
+    ("chest", "container", None, (1.3,.81,.82), "held chests lack the Conclave iron ribs"),
+):
+    PIECES["orma_"+_part] = ("AyOrma"+_part.title().replace("_",""), _orma(_part),
+                             _size[1]/2, _role, _top, _size, _tried)
+
+
+def furnish_orma(h, name, purpose, x, y, z, yaw=0., *, empty=False, owner="free"):
+    """Fit one station at a surveyed position. Leave a clear approach on +Y."""
+    group = CATALOGUE["people"]["orma"]["rooms"][purpose]["group"]
+    word, items, goods, why = SETS[group][0]
+    key, make, _, role, top, size, tried = PIECES[word]
+    h.thing(name, key, make, x, y, z, yaw, role=role, top=top if items and not empty else None,
+            size=size, why=why, tried=tried, owner=owner)
+    if items and not empty:
+        h.goods(name, items, why, goods, "few", owner)
+    return h
+
+
+def warden(P, x, y, z, *, separation=2.35, prefix=""):
+    """A bank at the ford. Face across the bars to the east and sit north of them."""
+    import gemin_ay as G
+    P.thing(prefix+"chimes","AyRingingStones",W.ringing_stones,x,y,z,-math.pi/2,
+            role="dressing",size=(2.2,.98,.78),why="The warden can signal whoever went below.",
+            tried="The Orma cut these bars to sound different notes.")
+    P.thing(prefix+"rest","AyGeminRest",lambda: G.roundstone(7,.91,.53,.44,True),x+.03,y+separation,z,math.pi/2,
+            role="seat",size=(1.82,1.06,.44),top=(1.06,.54,.44),
+            why="A dry place beside the crossing for the warden to rest.",
+            tried="The seat is the same stone as the path, above the high water mark.")
+    P.goods(prefix+"rest",[CUP,NOTE],"Water and the names of those still below.","household","few")
+    return P

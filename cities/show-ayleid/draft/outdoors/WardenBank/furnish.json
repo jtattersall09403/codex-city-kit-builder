@@ -1,0 +1,7 @@
+{"room": "WardenBank", "kind": "ring", "about": "The ruin-warden visits the bank at the foot of the cleft.", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "chimes", "piece": "ayleid AyRingingStones", "made": "AyRingingStones, tried The Orma cut these bars to sound different notes.", "fixed": "Stonework set into the floor", "role": "dressing", "put": {"fills": "chimes-foot"}, "why": "The warden can signal whoever went below.", "owner": "free", "pose": [7.6, 8.23, 0.46, 4.7124], "form": "ayleid-white:ARGAyRingingStones"},
+  {"id": "rest", "piece": "ayleid AyGeminRest 1.06 0.54 0.44", "made": "AyGeminRest, tried The seat is the same stone as the path, above the high water mark.", "fixed": "Stonework set into the floor", "role": "seat", "put": {"fills": "rest-foot"}, "why": "A dry place beside the crossing for the warden to rest.", "owner": "free", "pose": [7.63, 10.58, 0.46, 1.5708], "form": "ayleid-white:ARGAyGeminRest"},
+  {"id": "rest-goods-0", "role": "goods", "put": {"on": "rest"}, "goods": "household", "owner": "free", "amount": "few", "items": ["Skyrim.esm:0319E3", "Skyrim.esm:033761"], "why": "Water and the names of those still below."}
+ ],
+ "left_free": [{"id": "crossing", "at": "zone:warden", "why": "A clear space for travellers coming in from the ford."}]}

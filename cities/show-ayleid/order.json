@@ -40,9 +40,14 @@
     "for": "Books spill into the marsh above a passage to the Fenlord’s tomb."
   },
   {
+    "space": "WardenBank",
+    "made_by": "gemin.py:outside",
+    "for": "Your light catches a worn ridge. Follow it down. Hold Q to dive between landings."
+  },
+  {
     "space": "VaultsOfGemin",
     "made_by": "gemin.py:inside",
-    "for": "A ridge worn smooth by Orma hands guides visitors through the rock."
+    "for": "Your light catches a worn ridge. Follow it down. Hold Q to dive between landings."
   },
   {
     "space": "ArchYard",

@@ -302,6 +302,76 @@
         "goods": "",
         "why": "searched"
       }
+    ],
+    "orma_bench": [
+      {
+        "piece": "orma_bench",
+        "items": [],
+        "goods": "",
+        "why": "Sit with one shoulder against the stone to feel the note."
+      }
+    ],
+    "orma_bars": [
+      {
+        "piece": "orma_bars",
+        "items": [],
+        "goods": "",
+        "why": "The change of note gives the direction of descent."
+      }
+    ],
+    "orma_low_table": [
+      {
+        "piece": "orma_low_table",
+        "items": [
+          "ArgonianLakeHouse.esl:00000C",
+          "HearthFires.esm:003043"
+        ],
+        "goods": "household",
+        "why": "A bowl and a lump of clay for a thumb impression."
+      }
+    ],
+    "orma_niche": [
+      {
+        "piece": "orma_niche",
+        "items": [
+          "Skyrim.esm:0E80A8",
+          "Skyrim.esm:0E80A8"
+        ],
+        "goods": "household",
+        "why": "The Orma Shoes, worn quiet."
+      }
+    ],
+    "orma_empty_niche": [
+      {
+        "piece": "orma_niche",
+        "items": [],
+        "goods": "",
+        "why": "Fingers have polished the empty lip."
+      }
+    ],
+    "orma_bed": [
+      {
+        "piece": "orma_bed",
+        "items": [],
+        "goods": "",
+        "why": "A low sleeping shelf rubbed smooth at its outer shoulder."
+      }
+    ],
+    "orma_feel": [
+      {
+        "piece": "orma_feel",
+        "items": [],
+        "goods": "",
+        "why": "Touch the throat of the stone vessel to find the hum."
+      }
+    ],
+    "orma_chest": [
+      {
+        "piece": "orma_chest",
+        "items": [],
+        "goods": "",
+        "why": "The Conclave’s iron chest above the broken tablets."
+      }
     ]
   },
   "people": {
@@ -413,6 +483,73 @@
             "Skyrim.esm:0FF7D1",
             "Skyrim.esm:033761",
             "Skyrim.esm:04C3C6"
+          ]
+        }
+      }
+    },
+    "orma": {
+      "colours": [
+        "wet limestone",
+        "polished grey",
+        "iron of the later Conclave"
+      ],
+      "rooms": {
+        "bench": {
+          "group": "orma_bench",
+          "share": 1.0,
+          "habit": "Turn the seat toward the rings and keep the sound path clear.",
+          "assembly": "sets.furnish_orma"
+        },
+        "bars": {
+          "group": "orma_bars",
+          "share": 1.0,
+          "habit": "One set opposite the entering passage.",
+          "assembly": "sets.furnish_orma"
+        },
+        "low_table": {
+          "group": "orma_low_table",
+          "share": 1.0,
+          "habit": "Between sleeping shelves, within reach from a seated position.",
+          "assembly": "sets.furnish_orma"
+        },
+        "niche": {
+          "group": "orma_niche",
+          "share": 1.0,
+          "habit": "One pair together on the third level.",
+          "assembly": "sets.furnish_orma"
+        },
+        "empty_niche": {
+          "group": "orma_empty_niche",
+          "share": 1.0,
+          "habit": "One recess per level along the hand ridge.",
+          "assembly": "sets.furnish_orma"
+        },
+        "bed": {
+          "group": "orma_bed",
+          "share": 1.0,
+          "habit": "Keep both ends free by the passages.",
+          "assembly": "sets.furnish_orma"
+        },
+        "feel": {
+          "group": "orma_feel",
+          "share": 1.0,
+          "habit": "Beside the rail at a junction.",
+          "assembly": "sets.furnish_orma"
+        },
+        "chest": {
+          "group": "orma_chest",
+          "share": 1.0,
+          "habit": "One late intrusion in the vault at the foot.",
+          "assembly": "sets.furnish_orma"
+        },
+        "warden bank": {
+          "group": "orma_bars",
+          "share": 1.0,
+          "habit": "One rack across the ford to signal below. Leave the tally and water on a high stone north of the rack.",
+          "assembly": "sets.warden",
+          "items": [
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:033761"
           ]
         }
       }

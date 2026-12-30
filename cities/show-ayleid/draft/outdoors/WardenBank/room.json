@@ -1,0 +1,102 @@
+{
+ "shell": "WardenBank",
+ "ref_units_per_metre": 70,
+ "ref_turns": "clockwise radians",
+ "slot": "ayleid/gemin",
+ "title": "WardenBank",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "built": {
+  "by": "the kit ayleid-white",
+  "holder": ""
+ },
+ "gives": "the Orma Shoes, the scholars\u2019 tablets and the Conclave\u2019s chest",
+ "arrival": [
+  4.9,
+  10.56,
+  0.46,
+  -1.5708
+ ],
+ "doors": [],
+ "bounds": {
+  "lo": [
+   4.4,
+   7.0,
+   0.46
+  ],
+  "hi": [
+   9.6,
+   12.0,
+   3.46
+  ]
+ },
+ "zones": [
+  {
+   "zone": "warden",
+   "lo": [
+    4.4,
+    7.0,
+    0.46
+   ],
+   "hi": [
+    9.6,
+    12.0,
+    3.46
+   ],
+   "floor": 26.0,
+   "headroom": 3.0
+  }
+ ],
+ "reserves": [
+  {
+   "id": "chimes-foot",
+   "role": "store",
+   "position": [
+    7.6,
+    8.2296,
+    0.46,
+    -1.5708
+   ],
+   "extent": [
+    2.2059,
+    0.98,
+    0.7751
+   ],
+   "built": true
+  },
+  {
+   "id": "rest-foot",
+   "role": "seat",
+   "position": [
+    7.6441,
+    10.5791,
+    0.46,
+    1.5708
+   ],
+   "extent": [
+    1.9032,
+    1.105,
+    1.0022
+   ],
+   "built": true
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [],
+ "lights": [],
+ "waters": [],
+ "views": {},
+ "people": [],
+ "refs": [],
+ "world": [
+  15400.0,
+  15400.0,
+  0.0
+ ]
+}

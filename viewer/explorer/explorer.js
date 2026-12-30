@@ -239,7 +239,18 @@ export async function open(element, baseUrl, sceneId, options = {}) {
     const S = here.slots, k = here.inside ? 1 : H.lamps, dayK = H.day; let need = here.src.map(s => ({ s, v: s.strength * (s.kind === 'day' ? dayK : 1) / (4 + s.p.distanceToSquared(cam.position)) })).filter(q => q.v > .001).sort((a, b) => b.v - a.v).slice(0, LIVE).map(q => q.s); for (const q of S) q.keep = q.src && need.includes(q.src); need = need.filter(s => !S.some(q => q.src === s)); need.sort((a, b) => (b.shadow - a.shadow) || b.strength - a.strength);
     for (const q of S) if (!q.keep && (now || q.w < .02)) { q.src = need.shift() || null; q.w = now && q.src ? 1 : 0; q.keep = !!q.src; if (q.src) { q.l.position.copy(q.src.p); q.l.color.setRGB(...q.src.colour); q.l.distance = q.src.reach; q.l.updateMatrixWorld(); if (q.l.castShadow) q.l.shadow.needsUpdate = true; } }
   }
-  function burn(dt) { const t = U.uTime.value; for (const q of here.slots) { q.w = clamp(q.w + (q.keep ? dt : -dt) * 2.5, 0, 1); if (!q.src) { q.l.intensity = 0; continue; } const s = q.src, f = s.flicker * (Math.sin(t * 9.1 + s.seed) * .4 + Math.sin(t * 15.7 + s.seed * 2) * .3 + Math.sin(t * 4.3 + s.seed * 3) * .3); q.l.intensity = s.strength * q.w * (1 + f) * (s.kind === 'day' ? H.day : here.inside ? 1 : H.lamps); if (s.kind === 'day') q.l.color.setRGB(...s.colour.map((c, i) => c * H.dayC[i])); } }
+  function burn(dt) {
+    // A carried light in an otherwise unlit room. Reuse the first shadow slot.
+    if (here.J.visitorLight && !here.src.length) {
+      const l = here.slots[0].l;
+      l.position.set(-.28, -.22, -.12).applyQuaternion(cam.quaternion).add(cam.position);
+      l.color.setRGB(1, .64, .37);
+      l.distance = 12;
+      l.intensity = 13;
+      l.shadow.needsUpdate = true;
+      return;
+    }
+    const t = U.uTime.value; for (const q of here.slots) { q.w = clamp(q.w + (q.keep ? dt : -dt) * 2.5, 0, 1); if (!q.src) { q.l.intensity = 0; continue; } const s = q.src, f = s.flicker * (Math.sin(t * 9.1 + s.seed) * .4 + Math.sin(t * 15.7 + s.seed * 2) * .3 + Math.sin(t * 4.3 + s.seed * 3) * .3); q.l.intensity = s.strength * q.w * (1 + f) * (s.kind === 'day' ? H.day : here.inside ? 1 : H.lamps); if (s.kind === 'day') q.l.color.setRGB(...s.colour.map((c, i) => c * H.dayC[i])); } }
   function settle() { choose(true); burn(0); shade(false); look(true); }
 
   // ---- drawing ----
