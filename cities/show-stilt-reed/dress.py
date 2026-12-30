@@ -232,22 +232,10 @@ def ClayCellar(r):
 def SkullRoom(r):
     d = D(r)
     d.lay("taken", (-2.95, -1.15, 0), .5, 1.2, .7, "tools", ["Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
-    d("Trophies", lambda: hang.line(1.45, ["skull", "joint", "feather", "skull", "teeth"], 13, 2), (.93, 0, 1.92), E, "what is left of the beaten")
-    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .58, .26, 1.9, 6), (-.75, 1.62, .50), 0, "a Legion cloak for a blanket")
+    d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
     d("MatA", lambda: gear.matfloor(1.5, .8, 7, NAGA), (-.95, .72, 0), .05, "a mat by the bed")
     d("MatB", lambda: gear.matfloor(1.3, .75, 8, NAGA), (-2.35, -.15, 0), 1.5, "a mat by the way in")
-    for i, (x, w) in enumerate(((-2.5, 1.7), (-1.5, 2.0), (.2, 2.0))):
-        d(f"Teeth{i}", lambda i=i, w=w: hang.line(w, "teeth", 22, i+5, False, .24, None, 1.7), (x, 0, 2.62 if i else 2.5), P2, "teeth of the beaten and of what they ate")
 
-    def ridge():
-        m = Mesh()
-        for k in range(9):          # the cords and joints of the crown, seen from within
-            x = -2.9+k*.42
-            bone.vertebra(m, V(x, 0, 2.80+.04*math.sin(k)), V(x+.40, 0, 2.80+.04*math.sin(k+1)), .34, k, wings=False, col=np.array([.92, .84, .68]), row="bone")
-            if k % 2:
-                craft.bind(m, V(x, 0, 3.02), (1, 0, 0), .22, 3, REED, .018, sides=8, col=.6)
-        return m
-    d("Ridge", ridge, (0, 0, 0), 0, "the crown of the skull, corded where it cracked")
 
 
 def _shells(m, a, b, z, seed=0):
@@ -485,7 +473,7 @@ def BurntRoom(r):
     d("Tools", lambda: hang.tools(1.0, 2, ("tongs", "mallet", "tongs", "awl", "adze")), (2.32, .72, 1.95), E, "the splitter's tools")
     d.lay("knives", (-2.12, -.10, 0), W, .8, .4, "for sale", ["Skyrim.esm:0139A6", "obsidian"], "a knife of black glass, and the stone it came from")
     d.lay("offerings", (-1.05, 1.18, 0), 0., .7, .3, "household", ["beaker", "teeth"], "a cup and a tooth for the mine")
-    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .62, .20, 2.0, 7), (1.15, -1.25, .44), math.pi, "a rust-red blanket")
+    d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
     d.shelf("ShelfS", 1.05, 41, BURNER, (.62, -1.74, 1.50), S, "clay cups", ['beaker', 'King of the Murkmire.esp:A98EB6', 'King of the Murkmire.esp:9849B9', 'beaker#2', 'bottle#3'], 'household')
 
     def shrine():
