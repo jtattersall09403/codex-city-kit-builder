@@ -1,14 +1,14 @@
 # Ayleid kit · PR 26 · work in progress
 
-Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `b6accabf8`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
+Work on `kits/id-ayleid`. The lead merges. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
 **Review build, 22:41 UTC.** All six scenes and all six rooms are included. [Preview Aransel](../../../cities/show-ayleid/progress/aransel.md). All 60 cameras are in the default explorer selection. The owner requested the whole set for review even where the independent scores are short. This export is for review. The register stays in work.
 
 The first verified review source is `28acb2849f42f34ab0b3b98d80d07afeeceb7fd5` on `kits/id-ayleid`. The corresponding `export/show-ayleid` commit is `5b9d40aef2a535005636b5b2807558247f92727f`. Downloaded all 850 files separately and verified their hashes. At the source commit run `python tools/export.py take show-ayleid 28acb2849` in a fresh checkout and `python tools/explore.py show-ayleid --walk --pictures`.
 
-The joint build produced 736 models, 62 distant versions and 52 texture maps from 25 sheets. The worst view used 412,253 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 403,005 built triangles and 13,285 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,982 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
+The joint build produced 736 models, 62 distant versions and 54 texture maps from 26 sheets. The worst view used 412,857 triangles, 46 joined draws, 14 sheets and three lights. The heaviest group of squares used 403,606 built triangles and 13,287 for furnishings. All 719 exterior and 2,746 interior placements match the model set. All seven door pairs, 9,982 outdoor and 8,290 indoor walk points, costs, emitters and plants passed. The shared walker's warning on infinite distances remains.
 
-The branch now has a newer court paving, silver edge and rubble pass, plus a clearer first view of the theatre. Placement and routes pass. The fourth court reading covers the first wet floor. The calmer floor and opened bronze returns now pass the 50 stock tests and both furnishing and route checks. They await the next reading and joint export. All fourteen browser door directions passed individually on the published version. The concurrent picture pass timed out. Use the published source and export pair for the page until the next full verification. The shared packer writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp.
+The new build includes the rain court paving, silver edge and broken stone, plus a clearer first view of the theatre. The 50 stock tests and both furnishing and route checks passed. All fourteen browser door directions passed individually on the first published version. The concurrent picture pass timed out. The serial pass found one dark view in Gemin. The revised falling water camera passed a separate browser check. The shared packer still writes Gemin but flags its lack of permanent lights. The room requests a visitor lamp as required by the place record. Keep the first published pair until the next verification.
 
 ## Independent readings
 
@@ -74,7 +74,7 @@ python export_ay.py $names
 python prove.py $names
 ```
 
-Refresh the register, proof counts, page pictures and [seen.json](../../../cities/show-ayleid/draft/seen.json) without erasing previous findings. At the root check `python tools/studied.py check show-ayleid`, `python tools/loose.py check show-ayleid`, `python tools/shared.py owed`, `python tools/explore.py show-ayleid --walk --pictures`, `python tools/handover.py check show-ayleid` and `python tools/main_check.py`. Verify the original model and texture manifest before `python tools/export.py push show-ayleid`. Push the lane and record both commits on PR 26 only when all debts are cleared.
+Refresh the register, proof counts, page pictures and [seen.json](../../../cities/show-ayleid/draft/seen.json) without erasing previous findings. At the root check `python tools/studied.py check show-ayleid`, `python tools/loose.py check show-ayleid`, `python tools/shared.py owed`, `python tools/explore.py show-ayleid --walk --pictures`, `python tools/handover.py check show-ayleid` and `python tools/main_check.py`. Verify the original model and texture manifest before `python tools/export.py push show-ayleid`. Record the matching source and export on PR 26 for each review delivery. Leave the lane open until cleared.
 
 ## Refreshing the owner's page
 
