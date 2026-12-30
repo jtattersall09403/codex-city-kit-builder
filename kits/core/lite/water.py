@@ -224,11 +224,11 @@ def tiers(drops, deep, wide=None, lap=235):
 
 def leak(drop, floor='bowl'):
     """A trickle from a crack, a pipe or a broken gutter. floor: 'bowl' where it lands in a basin or a drain you build under it, True for bare ground with a puddle, False where it ends out of sight
-    or in deep water. In the game its foot stands a middle 115 units over the water."""
-    q = HELD['fxwaterfallthinleak']; L = long('fxwaterfallthinleak'); s = float(np.clip((drop+.02)/L, .85, 2.08)); s = round(s, 3); f = Spot('trickle', 'fxwaterfallthinleak', s, drop, None); S = slices(f.piece, s); f.rows.append(row(f.piece, scale=s, why='a leak')); e = at(S, max(-drop, S[-1, 0]))
+    or in deep water. It fades over its last tenth, so that tenth goes under the water (`under`) and may end in the stone of a floor with no room below."""
+    q = HELD['fxwaterfallthinleak']; L = long('fxwaterfallthinleak'); s = float(np.clip(drop/(.90*L), .85, 2.08)); s = round(s, 3); f = Spot('trickle', 'fxwaterfallthinleak', s, drop, None); S = slices(f.piece, s); f.rows.append(row(f.piece, scale=s, why='a leak')); e = at(S, max(-drop, S[-1, 0]))
     f.hole = dict(notch=round(.42*s, 2), sheet=round(.47*s, 2), sill=-.02, wall=round(float(max(0, *(at(S, z)[3]+.03 for z in np.linspace(-.15, S[-1, 0], 12)))), 2), cheek=.1, over=.2, reach=.4, foot=round(float(e[1]-e[0]), 2), lands=[round(float(e[2]), 2), round(float(e[3]), 2)], under=round(L*s-drop, 2), basin=[.9, round(.7-float(e[2]), 2)], feed=0)
     if floor == 'bowl':
-        y = float(e[2]+e[3])/2; f.still.append(dict(outline=[[x*.42, y+z*.30] for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))], level=-drop, deep=.25, kind='basin', type='still')); f.rows.append(row('fxdripssplash01', (0, y, -drop+3/U), 0, .55, why='rings where it lands'))
+        y = float(e[2]+e[3])/2; f.still.append(dict(outline=[[x*.42, y+z*.30] for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))], level=-drop, deep=.25, kind='basin', type='still')); f.rows += [row('fxdripssplash01', (0, y, -drop+3/U), 0, .55, why='rings where it lands'), row('fxsplashheavyfountain', (0, y, -drop), 0, .34, why='foam where it lands')]
     elif floor: f.rows += [row('fxfloorsplash_small', (0, (e[2]+e[3])/2, -drop+.01), 0, 1.23, why='it breaks on the floor'), row('fxdripssplash01', (0, (e[2]+e[3])/2, -drop+3/U), 0, .5, why='rings in the puddle it has made')]; y = float(e[2]+e[3])/2; f.still.append(dict(outline=[[.55*math.cos(t)*(1+.12*math.sin(3*t)), y+.42*math.sin(t)*(1+.1*math.cos(2*t))] for t in np.linspace(0, math.tau, 33)[:-1]], level=-drop+.02, deep=.02, kind='puddle', type='still', how='sheet', marked=True))
     return f
 

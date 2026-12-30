@@ -50,7 +50,7 @@ More than one: `water.curtain(drop, deep, wide)` for a wall of water, `water.tie
 
 | Kind | Call | What your stone gives it |
 |---|---|---|
-| Trickle from a crack, a pipe, a gutter | `water.leak(drop)` | a mouth 0.4 to 0.9 wide that stands 0.3 out of the wall, its front edge at the origin (the sheet begins 0.2 behind it and lies on it), and a small basin or a drain where it lands. `floor=True` makes a puddle, which reads worse |
+| Trickle from a crack, a pipe, a gutter | `water.leak(drop)` | a mouth 0.4 to 0.9 wide that stands 0.3 out of the wall, its front edge at the origin (the sheet begins 0.2 behind it and lies on it; its last tenth is faint and goes under the water, into the stone of the floor), and a small basin or a drain where it lands. `floor=True` makes a puddle, which reads worse |
 | Drip | `water.drip(drop, wet, wide)` | clear air under it. It says how far its drops live: usually 5.8 m |
 | Spout, a stone mouth | `water.spout(drop, deep)` | a mouth of `mouth`, the origin 0.1 m inside it, 0.3 to 5 m of drop for the light one. Under 1.5 m of drop say `solid=True` where stone or earth, and no room, lies 2.5 m under the basin: the piece is then large enough to run at a true speed, and its end stays in the stone |
 | Channel, runnel, ditch | `water_own.channel(path, wide, deep, name)` | `c.trough(stone)`: a bed and two sides, falling 1 in 6 at most. Coping is yours |
@@ -62,7 +62,7 @@ More than one: `water.curtain(drop, deep, wide)` for a wall of water, `water.tie
 | Flooded room | `water.flooded(outline, floor, level, ceiling)` | see below |
 | Water that rises or drains | `water.rising(outline, floor, low, high, seconds)` | walls watertight up to the high level, and a way out at both. What falls into it needs a ring that moves with it: a ring's row at the low level with `rides=[metres it rises, seconds]`, moved by the same script |
 
-A sluice gate, a weir's boards and a pipe are yours. The water at them is a chute, a curtain of low falls or a spout. A run of water is joined end to end: channel, lip, fall, basin, next channel. Where a level race turns into a slope, make both with one `chute` line: two sheets show their joint. A tank or a pool has something that fills it, in sight. Sap ends steeply, under the level of its pool, with `level` on its rows; laid flat on the pool it looks like a strip of cloth. A drip lands in one place: hang its drops and its ring over the same puddle. The worked example is `cities/show-water/scene.py`: a great fall with its race and sluice, two runs that step down a terrace, and a hall with a cistern, a dive and a tank that fills.
+A sluice gate, a weir's boards and a pipe are yours. The water at them is a chute, a curtain of low falls or a spout. A run of water is joined end to end: channel, lip, fall, basin, next channel. Where a level race turns into a slope, make both with one `chute` line: two sheets show their joint. A tank or a pool has something that fills it, in sight, and one that drains has the pipe or the gate it drains by. Sap ends steeply, under the level of its pool, with `level` on its rows; laid flat on the pool it looks like a strip of cloth. A drip lands in one place: hang its drops and its ring over the same puddle. The worked example is `cities/show-water/scene.py`: a great fall with its race and sluice, two runs that step down a terrace, and a hall with a cistern, a dive and a tank that fills.
 
 ## Still water, and what makes it wet
 
