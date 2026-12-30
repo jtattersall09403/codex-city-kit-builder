@@ -2,12 +2,12 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtKeelHouse.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtKeelHouse_lod_0.nif",
-  "triangles": 2515
+  "triangles": 2665
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtBoatShed.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtBoatShed_lod_0.nif",
-  "triangles": 1133
+  "triangles": 1214
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtNetMast1.nif",
@@ -62,42 +62,42 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack00.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack00_lod_0.nif",
-  "triangles": 58
+  "triangles": 465
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack01.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack01_lod_0.nif",
-  "triangles": 58
+  "triangles": 491
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack02.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack02_lod_0.nif",
-  "triangles": 58
+  "triangles": 464
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack03.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack03_lod_0.nif",
-  "triangles": 58
+  "triangles": 474
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack04.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack04_lod_0.nif",
-  "triangles": 58
+  "triangles": 486
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack05.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack05_lod_0.nif",
-  "triangles": 58
+  "triangles": 485
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtShipAft.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtShipAft_lod_0.nif",
-  "triangles": 2739
+  "triangles": 3063
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtShipFore.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtShipFore_lod_0.nif",
-  "triangles": 1703
+  "triangles": 1960
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtShipDeck.nif",
@@ -107,17 +107,17 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtPoop.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtPoop_lod_0.nif",
-  "triangles": 1275
+  "triangles": 1367
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtForecastle.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtForecastle_lod_0.nif",
-  "triangles": 353
+  "triangles": 812
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtRig.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtRig_lod_0.nif",
-  "triangles": 973
+  "triangles": 1009
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtShores.nif",
@@ -142,7 +142,7 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtRibHouse.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtRibHouse_lod_0.nif",
-  "triangles": 1165
+  "triangles": 1323
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtChains.nif",
@@ -172,32 +172,32 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtBoatSlings0.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtBoatSlings0_lod_0.nif",
-  "triangles": 502
+  "triangles": 559
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtBoatSlings1.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtBoatSlings1_lod_0.nif",
-  "triangles": 461
+  "triangles": 502
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtSmallBoat.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtSmallBoat_lod_0.nif",
-  "triangles": 823
+  "triangles": 1121
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtSleepBoat.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtSleepBoat_lod_0.nif",
-  "triangles": 786
+  "triangles": 1084
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtHulk.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtHulk_lod_0.nif",
-  "triangles": 2862
+  "triangles": 3607
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtHulkDeck.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtHulkDeck_lod_0.nif",
-  "triangles": 508
+  "triangles": 608
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtCampWalk.nif",
@@ -207,47 +207,47 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtHulkChain.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtHulkChain_lod_0.nif",
-  "triangles": 573
+  "triangles": 704
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack20.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack20_lod_0.nif",
-  "triangles": 58
+  "triangles": 469
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack21.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack21_lod_0.nif",
-  "triangles": 58
+  "triangles": 485
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack22.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack22_lod_0.nif",
-  "triangles": 58
+  "triangles": 486
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack23.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack23_lod_0.nif",
-  "triangles": 58
+  "triangles": 475
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack24.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack24_lod_0.nif",
-  "triangles": 58
+  "triangles": 459
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack25.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack25_lod_0.nif",
-  "triangles": 58
+  "triangles": 475
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtStoreLength.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtStoreLength_lod_0.nif",
-  "triangles": 1551
+  "triangles": 1966
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtBowForge.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtBowForge_lod_0.nif",
-  "triangles": 1734
+  "triangles": 2193
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtSledgeBeams.nif",
@@ -257,7 +257,7 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtSternHouse.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtSternHouse_lod_0.nif",
-  "triangles": 1428
+  "triangles": 1649
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtCapstanRope.nif",
@@ -267,17 +267,17 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtWreckAft.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWreckAft_lod_0.nif",
-  "triangles": 2615
+  "triangles": 3726
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWreckFore.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWreckFore_lod_0.nif",
-  "triangles": 1851
+  "triangles": 2494
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWreckDecks.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWreckDecks_lod_0.nif",
-  "triangles": 1046
+  "triangles": 1529
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtFallenMast.nif",
@@ -287,17 +287,17 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtBowRock.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtBowRock_lod_0.nif",
-  "triangles": 439
+  "triangles": 617
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWreckRigging.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWreckRigging_lod_0.nif",
-  "triangles": 17
+  "triangles": 141
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtSunkBarge.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtSunkBarge_lod_0.nif",
-  "triangles": 1295
+  "triangles": 1287
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtScavengers.nif",
@@ -312,16 +312,16 @@
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack40.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack40_lod_0.nif",
-  "triangles": 90
+  "triangles": 700
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack41.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack41_lod_0.nif",
-  "triangles": 82
+  "triangles": 631
  },
  {
   "model": "Argonia\\WreckTimber\\ARGWtWrack43.nif",
   "lod": "Argonia\\WreckTimber\\ARGWtWrack43_lod_0.nif",
-  "triangles": 88
+  "triangles": 661
  }
 ]

@@ -9,7 +9,6 @@
   {"id": "s6", "role": "goods", "put": {"on": "shelf-6"}, "goods": "for sale", "owner": "the trader", "amount": "full", "items": ["Skyrim.esm:012FDF", "Skyrim.esm:012FE8", "_ResourcePack.esl:000118"], "why": "for the house"},
   {"id": "s7", "role": "goods", "put": {"on": "shelf-7"}, "goods": "for sale", "owner": "the trader", "amount": "full", "items": ["Skyrim.esm:01ACB9", "Skyrim.esm:033761", "King of the Murkmire.esp:0B7A9B", "Skyrim.esm:0B9BE0"], "why": "odds"},
   {"id": "s8", "role": "goods", "put": {"on": "shelf-8"}, "goods": "for sale", "owner": "the trader", "amount": "full", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:034C5E", "King of the Murkmire.esp:01AAD6", "_ResourcePack.esl:000118"], "why": "drink"},
-  {"id": "bed", "piece": "sleeping pallet", "role": "bed", "put": {"fills": "bed"}, "user": "the trader", "must": true, "why": "he sleeps behind his stock", "pose": [-2.5, 0.0, 0.3, 3.1416], "form": "ware:ReedPallet"},
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool"}, "user": "the trader", "why": "at the counter", "pose": [-1.45, 0.62, 0.3, 1.5708], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "jar", "piece": "murk jar", "role": "store", "put": {"fills": "jars"}, "user": "the trader", "why": "lamp oil", "pose": [0.3, 1.12, 0.3, 6.2832], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack"}, "user": "the trader", "why": "salt", "pose": [2.3, 1.0, 0.3, 6.2832], "form": "ware:TiedSack"},

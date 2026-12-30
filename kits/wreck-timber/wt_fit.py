@@ -26,10 +26,10 @@ def bunk(P, l=2.05, w=.90, z=.52, over=None, board=True, drawers=True, seed=0):
 
 def hammock(P, a, b, sag=.62, w=.95, seed=0, row=None):
     """A sailcloth hammock between two points, each an iron eye let into the rib, post or beam that stands there, ropes fanned at each end. `rib_at` gives the points."""
-    m = Mesh(); a, b = np.asarray(a, float), np.asarray(b, float); u = b-a; L = np.linalg.norm(u); u /= L; v = craft.unit(np.cross(Z, u)); S = np.linspace(.20, .80, 13); Tt = np.linspace(-1, 1, 9); c = lambda s: a+(b-a)*s-Z*4*sag*s*(1-s); row = row or P.sail; e = lambda s: (1-abs(2*(s-.5)/.6)**4*.45)
-    W = np.array([[c(s)+v*t*w/2*e(s)*.72+Z*(.24*t*t*e(s)+.02*math.sin(s*31+t*3)) for t in Tt] for s in S]); uv = np.stack(np.broadcast_arrays((S*L/D.metres)[:, None], D.v(row, np.linspace(.05, .92, 9))[None]), -1); m.grid(D.mat, W, uv, (.80+.2*np.abs(Tt))[None]*np.ones((13, 1)), True)
+    m = Mesh(); a, b = np.asarray(a, float), np.asarray(b, float); u = b-a; L = np.linalg.norm(u); u /= L; v = craft.unit(np.cross(Z, u)); S = np.linspace(.12, .88, 15); Tt = np.linspace(-1, 1, 9); c = lambda s: a+(b-a)*s-Z*4*sag*s*(1-s); row = row or P.sail; e = lambda s: (1-abs(2*(s-.5)/.76)**4*.45)
+    W = np.array([[c(s)+v*t*w/2*e(s)*.80+Z*(.20*t*t*e(s)+.02*math.sin(s*31+t*3)) for t in Tt] for s in S]); uv = np.stack(np.broadcast_arrays((S*L/D.metres)[:, None], D.v(row, np.linspace(.05, .92, 9))[None]), -1); m.grid(D.mat, W, uv, (.80+.2*np.abs(Tt))[None]*np.ones((15, 1)), True)
     for s, p in ((0, eye(m, a, u*[1, 1, .3], s=1.1)), (-1, eye(m, b, -u*[1, 1, .3], s=1.1))):
-        k = c(.07 if s == 0 else .93)
+        k = c(.035 if s == 0 else .965)
         for t in range(0, 9, 2): craft.rope(m, [W[s, t], (W[s, t]+k)/2+Z*.01, k], .007, P.fibre, sides=3, tail=False)
         craft.rope(m, [k, (k+p)/2-Z*.02, p], .018, P.fibre, sides=5)
     return m
@@ -44,8 +44,13 @@ def stove(P, pipe=2.6, s=1.):
     c = arr(0, -d*.55, .26+h/2); X, Y, H = w/2, d/2, h/2
     for n, o, q in (((0, -1, 0), (1, 0, 0), (X, H, Y)), ((0, 1, 0), (-1, 0, 0), (X, H, Y)), ((1, 0, 0), (0, 1, 0), (Y, H, X)), ((-1, 0, 0), (0, -1, 0), (Y, H, X))): n, o = arr(*n), arr(*o); b.quad(I.mat, *[c+n*q[2]+o*i*q[0]+Z*j*q[1] for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, float(I.v('plate', .05))), (q[0]*3, float(I.v('plate', .05))), (q[0]*3, float(I.v('plate', .95))), (0, float(I.v('plate', .95)))], .9)
     for z, o, t in ((c[2]+H, .05, .05), (c[2]-H, .03, .045)): craft.member(b, (-X-o, c[1], z), (X+o, c[1], z), d+2*o, t, I, 'plate', arris=.008)
-    craft.member(b, (-.19*s, c[1]-Y-.02, c[2]-.02), (.19*s, c[1]-Y-.02, c[2]-.02), .03, .30*s, I, 'plate', arris=.008, col=1.1)
-    for i in range(4): x = (-.10+.066*i)*s; b.quad(G.mat, (x, c[1]-Y-.037, c[2]-.09*s), (x+.035*s, c[1]-Y-.037, c[2]-.09*s), (x+.035*s, c[1]-Y-.037, c[2]+.07*s), (x, c[1]-Y-.037, c[2]+.07*s), [(.05, .05), (.15, .05), (.15, .15), (.05, .15)], (1., .45, .16))
+    f = c[1]-Y; zf = c[2]+.03*s; q = lambda x0, x1, z0, z1, y, c_: b.quad(G.mat, (x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), [(.05, .05), (.15, .05), (.15, .15), (.05, .15)], c_)          # one bed of coals behind a hung door of bars
+    q(-.15*s, .15*s, zf-.12*s, zf-.02*s, f-.006, (1., .42, .12)); q(-.15*s, .15*s, zf-.02*s, zf+.11*s, f-.006, (.62, .17, .05))
+    for z in (-.145, .13): craft.member(b, (-.20*s, f-.03, zf+z*s), (.20*s, f-.03, zf+z*s), .05, .055*s, I, 'bar', arris=.006, col=1.1)
+    for x in (-.18, .18): craft.member(b, (x*s, f-.03, zf-.17*s), (x*s, f-.03, zf+.155*s), .05*s, .05, I, 'bar', arris=.006, col=1.1, up=(0, 1, 0))
+    for i in range(6): x = (-.125+.05*i)*s; craft.member(b, (x, f-.03, zf-.13*s), (x, f-.03, zf+.12*s), .018, .022, I, 'bar', arris=.003, up=(0, 1, 0))
+    for z in (-.12, .10): craft.member(b, (-.20*s, f-.058, zf+z*s), (.05*s, f-.058, zf+z*s), .008, .032, I, 'strap', arris=.002); craft.turned(b, (-.215*s, f-.045, zf+z*s-.035), Z, [(0, .017), (.07, .017)], I, 'bar', 7)
+    craft.member(b, (.14*s, f-.055, zf), (.27*s, f-.075, zf-.02), .018, .022, I, 'bar', arris=.004); craft.member(b, (-.17*s, f-.02, c[2]-H*.78), (.17*s, f-.02, c[2]-H*.78), .03, .085*s, I, 'plate', arris=.006); craft.turned(b, (0, f-.03, c[2]-H*.78), (0, -1, 0), [(0, .012), (.03, .012), (.035, .022), (.05, .018)], I, 'bar', 7)          # the ash drawer
     t = c[2]+H+.025
     for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)): craft.member(b, (x*X, c[1]+y*Y, t), (x*X, c[1]+y*Y, t+.11), .02, .02, I, 'worn', arris=.003)
     R = [(-X, c[1]-Y, t+.10), (X, c[1]-Y, t+.10), (X, c[1]+Y, t+.10), (-X, c[1]+Y, t+.10)]
@@ -128,6 +133,12 @@ def bars(P, l, h, gap=.17, door=None):
     for x in np.arange(gap/2, l, gap):
         if not (door and door[0]-.02 < x < door[1]+.02): craft.member(m, (x, 0, .12), (x, 0, h-.12), .026, .026, P.metal, 'bar', arris=.006)
     for a, b in ([(0, l)] if not door else [(0, door[0]), (door[1], l)]): m.solid(((a+b)/2, 0, h/2), (b-a, .10, h))
+    if door:          # her gate, standing open on two hooks
+        w = door[1]-door[0]-.06; hg = h*.9-.30; p = lambda u, z: (door[1]-.02-.20*u, -.06-u*.98, z)
+        for z in (.17, hg*.5, .10+hg): craft.member(m, p(0, z), p(w, z), .05, .06, P.metal, 'strap', arris=.004)
+        for u in np.arange(.03, w+.01, (w-.06)/5): craft.member(m, p(u, .14), p(u, .13+hg), .024, .024, P.metal, 'bar', arris=.005)
+        for z in (.30, hg-.10): craft.turned(m, (door[1]-.01, -.05, z-.05), Z, [(0, .024), (.10, .024)], P.metal, 'bar', 7)
+        craft.member(m, p(w-.20, hg*.5+.10), p(w+.03, hg*.5+.10), .10, .14, P.metal, 'plate', arris=.006)
     return m
 
 
@@ -140,7 +151,7 @@ def post(P, h, w=.26, foot=True):
 def ladder(P, h, w=.5, lean=.42, seed=0):
     """A ship's ladder, steep, flat treads: it climbs along +y to h."""
     m = Mesh(); n = max(3, round(h/.26)); L = h*lean
-    for s in (-1, 1): plank(m, (s*w/2, -.06, 0), (s*w/2, L+.02, h+.06), .045, .16, P.trim, seed=s+2); craft.rope(m, craft.sag((s*(w/2+.03), .05, .95), (s*(w/2+.03), L, h+.85), .06, 5), .018, P.fibre, sides=5)
+    for s in (-1, 1): plank(m, (s*w/2, -.06, 0), (s*w/2, L+.02, h+.06), .045, .16, P.trim, seed=s+2); craft.rope(m, craft.sag((s*(w/2+.03), .05, .95), (s*(w/2+.03), L, h+.85), .06, 5), .018, P.fibre, sides=5); works.pole(m, (s*(w/2+.03), .05, 0), (s*(w/2+.03), .05, 1.0), .026, P.trim, sides=6); works.pole(m, (s*(w/2+.03), L+.03, h-.10), (s*(w/2+.03), L+.03, h+.92), .026, P.trim, sides=6)
     for i in range(1, n): plank(m, (-w/2, L*i/n, h*i/n), (w/2, L*i/n, h*i/n), .17, .035, O, seed=i)
     m.hull([(x, y, z) for x in (-w/2, w/2) for y, z in ((-.1, 0), (L, h), (L, h-.25), (.15, 0))]); return m
 

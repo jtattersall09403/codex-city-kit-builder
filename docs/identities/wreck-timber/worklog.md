@@ -19,3 +19,16 @@ Each decision with its reason.
 ## The reader's sitting, 30 December
 
 One fresh reader saw all 38 pictures: 4 good, 8 basic, 26 broken (and called both finished cities good). **The scenes are not at the bar.** None of it is cured: the lead's order to hand over came while the reader was at work. The findings are in `draft/seen.json`, grouped by cause in [handover.md](handover.md).
+
+## Second session, with Fal, 30 December
+
+- **Thirteen studies, 0.69 dollars.** Each was made from our own working picture, so that study and render share a camera. Prices: `studies/studies.json`. All kept at the first try.
+- **The plank sheets were cured first**, because every hull, deck and wall wears them: tar in the joints and pairs of bled nails, the bright orange out of the oak, and planking dealt out in several tones with old paint on one plank in seven. That one change brought more likeness than any model.
+- **`wt_dress.py` is new**: what finishes a hull and a room. Hooks, curtains on poles, shelves cut to the side, made-up berths, ports with lids, channels, shell and weed, the tide's line, yard gear.
+- **Goods in the air had one cause.** A built surface's reserve is the solid up to its top (`position` + `extent[2]`), and ours were written the other way round. Cured in `Room.spot`, and the form is now in `docs/rooms-for-furnishing.md`.
+- **A storey is not a dais.** The furnishing check took an upper berth for the floor below the captain's cabin and called the cabin unreachable. Cured in `kits/core/furnish/check.py`.
+- **The great boat hangs from a mast** laid from rock to rock, in rope slings with blocks. The rocks are three metres taller for it.
+- **Stairs in the great hall moved half a metre**, so that a person can turn at their head.
+- **Curtains stop nobody** indoors; the two sail walls of the camp do.
+- **A wood behind every scene**, as rows of plants: the studies showed how much a bare skyline cost us.
+- **Nine views were drawn as eight**, so the views are ordered and the ninth is left to the walker.

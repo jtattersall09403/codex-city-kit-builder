@@ -105,7 +105,12 @@ def planking(m, L, stock, x0=None, x1=None, sides=(-1, 1), holes=(), lost=None, 
                 a, b = X[c], X[c+1]; w = b-a; la = lb = 0.
                 ends = [[(a, Q[j+1]), (a, Q[j])], [(b, Q[j]), (b, Q[j+1])]]
                 for e, on, x, s in ((0, gone[j+1, c] and c, a, -1), (1, gone[j+1, c+2] and c < nx-1, b, 1)):          # splinters: long and short by turns, the break never square
-                    if on: F = np.sort(np.r_[0, 1, g.uniform(.12, .88, 3)]); D = w*jag()*np.where(np.arange(5) % 2 == int(g.integers(2)), 1, g.uniform(.15, .5, 5)); q_ = [(x+s*d, Q[j]+(Q[j+1]-Q[j])*f) for f, d in zip(F, D)]; ends[e] = q_ if e else q_[::-1]
+                    if on:          # no two breaks alike: a long slanting split, one splinter left standing, or a few uneven teeth
+                        kind = g.random(); k_ = g.random() < .5
+                        if kind < .42: F, D = np.array([0, g.uniform(.3, .7), 1]), np.array([g.uniform(.02, .12), g.uniform(.10, .3), g.uniform(.4, .95)])
+                        elif kind < .70: c_ = g.uniform(.12, .3); F, D = np.array([0, c_*.5, c_, c_+.10, 1]), np.array([g.uniform(.5, .9), g.uniform(.35, .6), g.uniform(.12, .2), g.uniform(.03, .10), g.uniform(.05, .2)])
+                        else: F = np.sort(np.r_[0, 1, g.uniform(.12, .88, 4)]); D = g.uniform(.04, .34, 6)*np.where(g.random(6) < .3, 1.9, 1)
+                        F, D = (1-F[::-1], D[::-1]) if k_ else (F, D); q_ = [(x+s*w*d, Q[j]+(Q[j+1]-Q[j])*f) for f, d in zip(F, D)]; ends[e] = q_ if e else q_[::-1]
                 cell = Polygon([*ends[0], *ends[1]]); cut = [h for h in H if h.intersects(cell)]
                 bits = [cell] if not cut else [p for p in shapely.get_parts(cell.difference(shapely.unary_union(cut))) if p.geom_type == 'Polygon' and p.area > 1e-6]
                 for p in bits:
@@ -113,7 +118,7 @@ def planking(m, L, stock, x0=None, x1=None, sides=(-1, 1), holes=(), lost=None, 
                     out = base+N*(off+lap*(1-t))[:, None]; inn = base+N*(off-thick)
                     if not only_in: _put(m, stock.mat, out, uv, shade, N, T, side < 0, tint)
                     if inner or only_in: _put(m, stock.mat, inn, uv, shade*(.92 if only_in else .80), -N, T, side > 0, tint)
-                    if not edges or only_in and not cut: continue
+                    if not edges or only_in and not cut and lost is None: continue
                     for v in range(len(R)):
                         o = (v+1) % len(R); xm, qm = (R[v]+R[o])/2; rim = abs(R[v, 0]-R[o, 0]) < 1e-9 and (gone[j+1, c] and abs(xm-a) < 1e-6 or gone[j+1, c+2] and abs(xm-b) < 1e-6 or (c == 0 and abs(xm-a) < 1e-6 or c == nx-1 and abs(xm-b) < 1e-6) and abs(xm) < L.H-.01) or not cut and (xm < X[c]-1e-6 or xm > X[c+1]+1e-6) and abs(R[v, 1]-R[o, 1]) < (Q[j+1]-Q[j])*.999
                         rim = rim or abs(R[v, 1]-R[o, 1]) < 1e-9 and (gone[j, c+1] and abs(qm-Q[j]) < 1e-9 or gone[j+2, c+1] and abs(qm-Q[j+1]) < 1e-9 or j == n-1 and abs(qm-Q[-1]) < 1e-9) or bool(cut) and any(h.boundary.distance(shapely.Point(xm, qm)) < 2e-3 for h in cut)

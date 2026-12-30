@@ -53,7 +53,7 @@
  ],
  "bounds": {
   "lo": [
-   -3.3,
+   -4.075,
    -2.292,
    -0.16
   ],
@@ -287,17 +287,17 @@
    "id": "bed",
    "role": "berth",
    "position": [
-    -2.5,
+    -2.62,
     0.0,
     0.3,
-    0.0
+    -1.5708
    ],
    "extent": [
-    0.95,
-    2.05,
+    1.95,
+    0.84,
     0.9
    ],
-   "built": false
+   "built": true
   },
   {
    "id": "stool",
@@ -606,6 +606,20 @@
     4.31
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "keel-beach/CaskShop"
+  },
+  {
+   "id": "keel-beach/CaskShop/11-CaskBed",
+   "mesh": "ARGWtCaskBed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.06,
+    0.0,
+    0.3
+   ],
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "keel-beach/CaskShop"
   }

@@ -57,6 +57,8 @@ def castle(L, P, x0, x1, high, holes=(), stern_too=True, seed=0, strake=.36, ste
     U = Lines(L.L, L.B, L.D, L.rail+high, L.kind, tuple(L.sheer)); m = Mesh(); c = (x0+x1)/2; q = U.q(c, float(L.top(c))-.10); hull.planking(m, U, P.hull, x0, x1, holes=holes, strake=strake, step=step, q0=q, off=.05, col=.95*P.tone, seed=seed+4, inner=inner, lap=.014, tints=P.skin)
     for s in (-1, 1):
         for v, w, t in ((q+.01, .20, .13), (.995, .26, .12)): craft.bent(m, [U.skin(x, float(U.z(x, v)), s, .07) for x in U.stations(x0, x1, 1.2)], t, w, P.trim, 'beam0', up=Z, arris=.012, col=.85*P.tone)
+        for x in np.arange(math.ceil((x0+.15)/1.2), math.floor((x1-.15)/1.2)+1)*1.2:          # a stanchion inside every frame, standing on the deck and carrying the cap
+            if not any(h.side == s and h.x0-.12 < x < h.x1+.12 for h in holes): z0_, z1_ = float(L.deck(x))-.15, float(U.top(x)); craft.bent(m, [U.skin(x, z, s, -.09) for z in np.linspace(z0_, z1_, 3)], .16, .15, P.trim, 'beam1', up=(1, 0, 0), arris=.012, col=.9*P.tone)
         m.hull([U.skin(x, z, s, d) for x in (x0, x1) for z in (float(L.deck(x)), float(U.top(x))) for d in (0, -.15)]) if x1-x0 < 4 else [m.hull([U.skin(x, z, s, d) for x in (a, b) for z in (float(L.deck(a)), float(U.top(a))) for d in (0, -.15)]) for a, b in zip(np.linspace(x0, x1, 5), np.linspace(x0, x1, 5)[1:])]
     return U, m
 
@@ -266,9 +268,17 @@ def figurehead(P, kind=None, s=1.):
         for i in range(3): a = C[-3]+arr(-.08, 0, .09); craft.member(m, a, a+arr(-.55-.12*i, (i-1)*.10, .22-.10*i), .05, .025, st, 'edge', arris=.004, taper=.3)
     else:
         z = np.linspace(0, 1, 15); lean = lambda v: arr(-.35+.62*v+.35*v*v, 0, -.55+2.35*v); C = [lean(v) for v in z]; W = np.interp(z, [0, .22, .42, .55, .66, .72, .78, .86, .94, 1.], [.17, .30, .25, .22, .34, .30, .14, .175, .15, .02]); Hh = np.interp(z, [0, .22, .42, .55, .64, .72, .78, .86, .94, 1.], [.20, .32, .24, .21, .27, .20, .15, .20, .17, .02])
-        fold = lambda t, A: 1+(.13*np.cos(A*9+t*5)*np.clip(1-t/.62, 0, 1)+.05*np.cos(A*7-t*9)*np.clip((t-.62)/.1, 0, 1)*(np.sin(A) > -.35)); loft(m, st, C, W, Hh, (-1, 0, .3), 26, 'beam0', 1.0*P.tone, fold); f = lean(.862); n = craft.unit(arr(1, 0, -.12))
-        loft(m, st, [f+n*.10-Z*.13, f+n*.165-Z*.05, f+n*.175+Z*.04, f+n*.12+Z*.12], [.05, .085, .092, .06], [.03, .045, .045, .03], n, 10, 'edge', 1.25); craft.member(m, f+n*.205+Z*.045, f+n*.225-Z*.02, .028, .035, st, 'edge', arris=.006, col=1.3)
-        for q in (-1, 1): a, b, c = lean(.655)+arr(.05, q*.32, 0), lean(.50)+arr(.20, q*.30, 0), lean(.555)+arr(.36, q*.05, .02); loft(m, st, craft.smooth_path([a, b, c], .14), np.linspace(.085, .045, len(craft.smooth_path([a, b, c], .14))), np.linspace(.085, .045, len(craft.smooth_path([a, b, c], .14))), sides=8, row='beam1')
+        fold = lambda t, A: 1+(.20*np.cos(A*8+t*4+.6*np.sin(A*3))*np.clip(1-t/.60, 0, 1)+.05*np.cos(A*7-t*9)*np.clip((t-.62)/.1, 0, 1)*(np.sin(A) > -.35)); loft(m, st, C, W, Hh, (-1, 0, .3), 34 if s > .7 else 22, 'beam0', 1.0*P.tone, fold); f = lean(.862); n = craft.unit(arr(1, 0, -.12)); up_ = craft.unit(np.cross(n, (0, 1, 0))*-1); up_ = up_ if up_[2] > 0 else -up_; at_ = lambda y, h, o: f+n*o+arr(0, y, 0)+up_*h
+        loft(m, st, [at_(0, -.150, .08), at_(0, -.105, .150), at_(0, -.03, .172), at_(0, .06, .170), at_(0, .13, .11)], [.030, .068, .092, .090, .055], [.03, .045, .050, .048, .03], n, 12, 'edge', 1.22)          # the face: brow, nose, sunk eyes, a mouth
+        loft(m, st, [at_(0, .055, .212), at_(0, .01, .232), at_(0, -.035, .252), at_(0, -.048, .222)], [.012, .013, .020, .012], [.010, .012, .016, .008], n, 7, 'edge', 1.32)
+        for q in (-1, 1):
+            craft.bent(m, [at_(q*.012, .052, .218), at_(q*.045, .066, .214), at_(q*.082, .048, .188)], .022, .020, st, 'edge', up=n, arris=.006, col=1.25); loft(m, st, [at_(q*.020, .026, .206), at_(q*.043, .028, .210), at_(q*.068, .024, .194)], [.004, .013, .004], [.006, .010, .006], n, 6, 'edge', .35)
+            craft.bent(m, [at_(q*.002, -.083, .212), at_(q*.030, -.080, .200)], .018, .016, st, 'edge', up=n, arris=.004, col=.8)
+            for i in range(5 if s > .7 else 2):          # her hair, in carved locks from the crown over the shoulders
+                a_ = .30+.36*i; H_ = [at_(q*.05, .165-.02*i, .13-.05*i), at_(q*(.125+.012*i), .08, .12-.05*i), at_(q*(.140+.018*i), -.06, .10-.055*i), lean(.66)+arr(.17-.09*i, q*(.17+.035*i), .04), lean(.54)+arr(.16-.10*i, q*(.20+.03*i), .02*i)]; H_ = craft.smooth_path(H_, .12); craft.bent(m, H_, .055, .045, st, 'edge', up=n, arris=.014, taper=.5, col=.72+.09*(i % 3))
+        for k in range(3): craft.turned(m, lean(.565-.012*k)+arr(.0, 0, 0), lean(.7)-lean(.5), [(0, .225+.012*(k % 2)), (.02, .245), (.04, .225)], BR if k == 1 else st, 'worn' if k == 1 else 'edge', 14, cap=False)          # her girdle
+        for q in (-1, 1): A_ = np.linspace(0, 4.6*math.pi/2, 13); craft.bent(m, [lean(.06)+arr(.02+(.10+.045*(t/7)*3)*math.cos(t+2.4), q*(.16+.02*t), -.02+(.10+.045*(t/7)*3)*math.sin(t+2.4)) for t in A_], .09, .06, st, 'edge', up=(0, 1, 0), arris=.012, col=1.1)          # the scroll she stands on
+        for q in (-1, 1): a, b, c = lean(.655)+arr(.05, q*.32, 0), lean(.50)+arr(.20, q*.30, 0), lean(.555)+arr(.36, q*.05, .02); loft(m, st, craft.smooth_path([a, b, c], .14), np.linspace(.085, .045, len(craft.smooth_path([a, b, c], .14))), np.linspace(.085, .045, len(craft.smooth_path([a, b, c], .14))), sides=8, row='beam1'); [craft.bent(m, [c+arr(-.03, q*.02, .02*k-.03), c+arr(.045, -q*.04, .022*k-.025), c+arr(.03, -q*.12, .020*k-.02)], .020, .020, st, 'edge', arris=.005, taper=.6, col=1.15) for k in range(4)]
         craft.turned(m, lean(.955)-Z*.02, (.25, 0, 1), [(0, .155), (.03, .175), (.07, .172), (.09, .15)], BR, 'worn', 12, cap=False)
     r = Mesh(); r.add(m, scale=s); return r
 
@@ -285,6 +295,10 @@ def ribhouse(P, l=9.6, b=5.4, h=3.3, open_ends=True, reed=.34, foot=.0, seed=0, 
             for a, c in ((.02, .50), (.48, .80)):
                 if g.random() < reed: cover.thatch(m, lambda u, t, x=x, s=s, a=a, c=c: pose_free(L.skin(x-.05+u*1.3, L.z(x+u*1.2, a+(c-a)*(1-t)), s, .12)), P.fibre, out=(0, s*.6, -1), course=.6, seed=int(g.integers(99)), thick=.10)
                 else: quilt(m, L, P.sail if g.random() < .45 else P.patch if g.random() < .5 else 'canvas', x-.08, x+1.28, a, c, s, .13 if a < .1 else .11, .09, int(g.integers(99)))
+    for i, x in enumerate(X[:-1]):          # lashings over the roof between her ribs, down to the lower stringer each side
+        for dx in (.42, .80):
+            half = lambda s_: [L.skin(x+dx, float(L.z(x+dx, q)), s_, .165) for q in (.10, .24, .40, .56, .70, .80)]; sides_ = [s_ for s_ in (-1, 1) if (s_, i) not in bare]
+            for s_ in sides_: craft.rope(m, [arr(x+dx, 0, -.13), *half(s_)], .011, P.fibre, sides=4, tail=False)
     for a, c in zip(X, X[1:]):
         for s in (-1, 1):
             if (s, list(X).index(a)) not in bare: m.hull([L.skin(x, z, s, d) for x in (a, c) for z in (h*.45, h) for d in (0, .15)])
@@ -304,9 +318,10 @@ def hung(P, L=None, z=2.6, posts=True, ties=(-.62, .62), wide=None, sail=True, s
             for s in (-1, 1): a, b = arr(x+g.uniform(-.2, .2), s*(W+.35), -.9), arr(x, s*W*.82, t); works.pole(m, a, b, .15, P.trim, seed=int(g.integers(99)), col=.85*P.tone, taper=.75); m.hull([p+arr(i, j, 0) for p in (a, b) for i in (-.12, .12) for j in (-.12, .12)]); P0.append(b)
             c = arr(x, 0, t-.25); works.pole(m, arr(x, -W-.35, t-.25), arr(x, W+.35, t-.25), .12, P.trim, seed=3, col=.9*P.tone, taper=.9)
             for s, b in zip((-1, 1), P0): craft.lashing(m, (x, s*W*.83, t-.24), Z, .30, .36, 5, .020, P.fibre) if s*0 == 0 else None
-            for dx in (-.10, .10):          # two parts of rope under her rail and up over the beam
-                Y = np.linspace(-1, 1, 9); y = lambda q: q*(float(L.half(x, L.deck(x)))+.06); up = [arr(x+dx, y(q), z+top-float(L.z(x, min(1, abs(q)**1.3*.97+.02)))+.05) for q in Y]; hang = [arr(x+dx, -.55, t-.12), arr(x+dx, y(-1)-.02, z+.5)]; craft.rope(m, [arr(x+dx, s0, t-.13) for s0 in (-.5,)]+[arr(x+dx, y(-1)-.05, z+.25), arr(x+dx, y(-1)+.12, z-.09), arr(x+dx, 0, z-.15), arr(x+dx, y(1)-.12, z-.09), arr(x+dx, y(1)+.05, z+.25), arr(x+dx, .5, t-.13)], .024, P.fibre, sides=5)
-    for s in walls: x = L.H*.60; y = s*(L.B/2-.02); m.add(drop(P, (-x, y, z+.12), (x, y+s*0, z+.12), z-.02, P.sail if s < 0 else P.patch, seed=seed+s))
+            for dx in (-.10, .10):          # a sling right round her, over the keel and under both rails, made fast to the beam
+                Qs = np.linspace(.99, .06, 7); over = [arr(x+dx, -k*(abs(L.skin(x+dx, float(L.z(x, q)), 1, .03)[1])), z+top-float(L.z(x, q))) for k, R_ in ((1, Qs), (-1, Qs[::-1])) for q in R_]; mid = arr(x+dx, 0, z+top+.10); over = over[:7]+[mid]+over[7:]; craft.rope(m, over+[arr(x+dx, over[-1][1]*.94, z-.05), arr(x+dx, 0, z-.09), arr(x+dx, over[0][1]*.94, z-.05), over[0]], .022, P.fibre, sides=5, tail=False); craft.rope(m, [mid, arr(x+dx*.6, .03, t-.14)], .024, P.fibre, sides=5, tail=False)
+            craft.turns(m, arr(x, 0, t-.25), (0, 1, 0), .13, .13, 4, .02, P.fibre)
+    for s in walls: x = L.H*.60; y = s*(L.B/2-.02); from wt_dress import curtain; m.add(curtain(P, (-x, y, z+.10), (x, y, z+.10), z-.10, P.sail if s < 0 else P.patch, 0, seed+s, folds=.40, deep=.085, lean=.30*s if False else -.30*s, solid=True))
     return m
 
 
@@ -420,7 +435,11 @@ def anchor(P, s=1., stock=True):
 def cable_coil(P, r=.7, turns=4, layers=3, th=.055):
     """Heavy cable faked down in a coil."""
     m = Mesh()
-    for k in range(layers): n = 18*turns; t = np.linspace(0, turns, n); q = r-(r*.62)*t/turns if k % 2 == 0 else r*.38+(r*.62)*t/turns; craft.rope(m, [(a*math.cos(b*math.tau), a*math.sin(b*math.tau), th*.95+k*th*1.75) for a, b in zip(q, t)], th, P.fibre, sides=5, col=.95-.06*(layers-k-1))
+    g = np.random.default_rng(int(r*100)+turns); lp = None          # faked down by hand: every ring a little off the last, the end left loose on the ground
+    for k in range(layers):
+        n = 18*turns; t = np.linspace(0, turns, n); q = r-(r*.62)*t/turns if k % 2 == 0 else r*.38+(r*.62)*t/turns; ph = g.uniform(0, 6.28, 3); off = g.normal(0, r*.045, 2); lp = [(off[0]+a*(1+.05*math.sin(2*b*math.tau+ph[0])+.035*math.sin(b*2.3+ph[1]))*math.cos(b*math.tau+ph[2]), off[1]+a*(1+.05*math.sin(3*b*math.tau+ph[1])+.035*math.sin(b*2.9))*math.sin(b*math.tau+ph[2]), th*.95+k*th*1.75+th*.35*(1+math.sin(b*4.1+ph[0]))*min(1, k)) for a, b in zip(q, t)]
+        craft.rope(m, lp, th, P.fibre, sides=5, col=.95-.06*(layers-k-1))
+    A_ = np.array(lp); A_ = A_ if np.linalg.norm(A_[-1][:2]) > np.linalg.norm(A_[0][:2]) else A_[::-1]; e, d = A_[-1], craft.unit((A_[-1]-A_[-3])*[1, 1, 0]); o = craft.unit(e*[1, 1, 0]); q = lambda f, s_, z: e*[1, 1, 0]+d*r*f+o*r*s_+Z*z; craft.rope(m, craft.smooth_path([e, q(.30, .03, e[2]*.8), q(.70, .16, th*.9), q(1.05, .42, th*.8), q(1.25, .80, th*.8)], .10), th, P.fibre, sides=5)
     m.solid((0, 0, layers*th*.9), (1.5*r, 1.5*r, layers*th*1.8)); return m
 
 
@@ -466,10 +485,16 @@ def cask(P, l=5.4, r=2.0, staves=24, door=True, only_in=False):
     return m
 
 
-def weedy(m, pts, seed=0, long=(.3, .9)): 
-    """Weed hung from each point: narrow dark locks in twos and threes, never one broad card."""
-    g = np.random.default_rng(seed+77); P_ = [np.asarray(p, float)+arr(g.normal(0, .10), g.normal(0, .02), g.normal(0, .05)) for p in pts for _ in range(int(g.integers(2, 4)))]
-    for k, c in enumerate((.42, .62, .80)): cover.moss(m, P_[k::3], WEED, seed+k, (long[0]*.7, long[1]*.9), (.08, .20), c)
+def weedy(m, pts, seed=0, long=(.3, .9)):
+    """Weed hung from each point: a lock of narrow straps, no two of a length, matted at its root and run out to points."""
+    from wt_dress import ribbon
+    g = np.random.default_rng(seed+77)
+    for p in pts:
+        if g.random() < .12: continue
+        c = np.asarray(p, float); big = g.uniform(.5, 1.15); tone = np.array(((.13, .17, .07), (.13, .12, .06), (.20, .16, .07))[int(g.integers(3))]); side = arr(0, 1. if c[1] > 0 else -1., .25)
+        for _ in range(int(g.integers(9, 17)*big)+3):
+            q = c+arr(g.normal(0, .085*big), g.normal(0, .010), g.normal(0, .035)); ln = g.uniform(*long)*big*g.uniform(.35, 1.); dx, ph = g.normal(0, .05), g.uniform(0, 6.28)
+            ribbon(m, [q+arr(dx*t+.018*math.sin(ph+t*5), .008*math.sin(ph+t*4), -ln*t) for t in (0, .33, .68, 1.)], g.uniform(.018, .046), side, tone*g.uniform(.6, 1.3), g.random())
     return m
 
 

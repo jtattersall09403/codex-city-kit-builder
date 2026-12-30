@@ -45,6 +45,10 @@
 {"id": "keel-beach/44-WashTub", "key": "ARGWtWashTub", "section": "keel-beach", "pos": [-343.0, 308.0, 73.5], "turn": -0.0, "scale": 1.0, "what": "a wash tub"}
 {"id": "keel-beach/45-Horse", "key": "ARGWtHorse", "section": "keel-beach", "pos": [-630.0, 322.0, 72.4], "turn": -0.7, "scale": 1.0, "what": "Horse"}
 {"id": "keel-beach/46-Oars", "key": "ARGWtOars", "section": "keel-beach", "pos": [350.0, 430.7, 73.5], "turn": -0.0, "scale": 1.0, "what": "oars leaned on the hull"}
+{"id": "keel-beach/47-Oars", "key": "ARGWtOars", "section": "keel-beach", "pos": [-84.0, 832.1, 73.5], "turn": -3.141593, "scale": 1.0, "what": "oars at the back"}
+{"id": "keel-beach/48-CrabPot", "key": "ARGWtCrabPot", "section": "keel-beach", "pos": [182.0, 890.9, 73.5], "turn": -2.0, "scale": 1.0, "what": "CrabPot"}
+{"id": "keel-beach/49-CrabPot", "key": "ARGWtCrabPot", "section": "keel-beach", "pos": [245.0, 883.9, 73.5], "turn": -0.4, "scale": 1.0, "what": "CrabPot"}
+{"id": "keel-beach/50-NetHeap", "key": "ARGWtNetHeap", "section": "keel-beach", "pos": [-308.0, 897.9, 73.5], "turn": -1.2, "scale": 1.0, "what": "NetHeap"}
 {"id": "freebooters-berth/0-ShipAft", "key": "ARGWtShipAft", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "the after half of the great ship, her side opened for the hall"}
 {"id": "freebooters-berth/1-ShipFore", "key": "ARGWtShipFore", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "the fore half of her"}
 {"id": "freebooters-berth/2-ShipDeck", "key": "ARGWtShipDeck", "section": "freebooters-berth", "pos": [12600.0, 0.0, 10.5], "turn": -0.0, "scale": 1.0, "what": "her main deck"}
@@ -72,7 +76,7 @@
 {"id": "freebooters-berth/24-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [12852.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
 {"id": "freebooters-berth/25-BerthBollard", "key": "ARGWtBerthBollard", "section": "freebooters-berth", "pos": [13426.0, -570.5, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthBollard"}
 {"id": "freebooters-berth/26-Chains", "key": "ARGWtChains", "section": "freebooters-berth", "pos": [12600.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "mooring chain, and her cable still down to her anchor"}
-{"id": "freebooters-berth/27-BerthAnchor", "key": "ARGWtBerthAnchor", "section": "freebooters-berth", "pos": [14448.0, -588.0, -39.9], "turn": -2.5, "scale": 1.0, "what": "BerthAnchor"}
+{"id": "freebooters-berth/27-BerthAnchor", "key": "ARGWtBerthAnchor", "section": "freebooters-berth", "pos": [13839.0, 203.0, -6.7], "turn": -1.2, "scale": 1.0, "what": "BerthAnchor"}
 {"id": "freebooters-berth/28-BerthCoil", "key": "ARGWtBerthCoil", "section": "freebooters-berth", "pos": [13482.0, -399.0, 101.5], "turn": -0.0, "scale": 1.0, "what": "BerthCoil"}
 {"id": "freebooters-berth/29-BerthCoil", "key": "ARGWtBerthCoil", "section": "freebooters-berth", "pos": [12502.0, 1036.0, 94.5], "turn": -0.0, "scale": 1.0, "what": "BerthCoil"}
 {"id": "freebooters-berth/30-QuayWoman", "key": "ARGWtQuayWoman", "section": "freebooters-berth", "pos": [11536.0, 672.0, 26.7], "turn": -2.4, "scale": 1.0, "what": "a figurehead on the quay for the ships that sailed to Thras"}
@@ -164,7 +168,7 @@
 {"id": "sawn-street/22-YardHorse", "key": "ARGWtYardHorse", "section": "sawn-street", "pos": [38248.0, -497.0, 112.0], "turn": -0.5, "scale": 1.0, "what": "YardHorse"}
 {"id": "sawn-street/23-QuenchTub", "key": "ARGWtQuenchTub", "section": "sawn-street", "pos": [38430.0, 63.0, 112.0], "turn": -0.0, "scale": 1.0, "what": "the smith's quench tub"}
 {"id": "sawn-street/24-YardTub", "key": "ARGWtYardTub", "section": "sawn-street", "pos": [38174.5, -220.5, 112.0], "turn": -0.0, "scale": 1.0, "what": "half a cask of earth, a fern in it"}
-{"id": "sawn-street/25-YardOars", "key": "ARGWtYardOars", "section": "sawn-street", "pos": [37968.0, -304.5, 112.0], "turn": -0.0, "scale": 1.0, "what": "oars and boat hooks against her side"}
+{"id": "sawn-street/25-YardOars", "key": "ARGWtYardOars", "section": "sawn-street", "pos": [37821.0, -304.5, 112.0], "turn": -0.0, "scale": 1.0, "what": "oars and boat hooks against her side"}
 {"id": "sawn-street/26-YardKeg", "key": "ARGWtYardKeg", "section": "sawn-street", "pos": [38188.5, -154.0, 112.0], "turn": -0.3, "scale": 1.0, "what": "a cask"}
 {"id": "sawn-street/27-YardKeg", "key": "ARGWtYardKeg", "section": "sawn-street", "pos": [38444.0, -371.0, 112.0], "turn": -1.0, "scale": 1.0, "what": "YardKeg"}
 {"id": "sawn-street/28-YardKeg", "key": "ARGWtYardKeg", "section": "sawn-street", "pos": [38493.0, -399.0, 112.0], "turn": -2.0, "scale": 1.0, "what": "YardKeg"}
@@ -176,33 +180,39 @@
 {"id": "broken-ship/5-WreckRock0", "key": "ARGWtWreckRock0", "section": "broken-ship", "pos": [51205.0, 245.0, 73.8], "turn": -0.0, "scale": 1.0, "what": "WreckRock0"}
 {"id": "broken-ship/6-WreckRock1", "key": "ARGWtWreckRock1", "section": "broken-ship", "pos": [51765.0, 455.0, 88.4], "turn": -1.0, "scale": 1.0, "what": "WreckRock1"}
 {"id": "broken-ship/7-WreckRock2", "key": "ARGWtWreckRock2", "section": "broken-ship", "pos": [51590.0, 952.0, 131.5], "turn": -2.0, "scale": 1.0, "what": "WreckRock2"}
-{"id": "broken-ship/8-WreckRock3", "key": "ARGWtWreckRock3", "section": "broken-ship", "pos": [50995.0, 882.0, 135.3], "turn": -3.0, "scale": 1.0, "what": "WreckRock3"}
+{"id": "broken-ship/8-WreckRock3", "key": "ARGWtWreckRock3", "section": "broken-ship", "pos": [50995.0, 952.0, 82.7], "turn": -3.0, "scale": 1.0, "what": "WreckRock3"}
 {"id": "broken-ship/9-WreckRock4", "key": "ARGWtWreckRock4", "section": "broken-ship", "pos": [50085.0, -420.0, -68.3], "turn": -4.0, "scale": 1.0, "what": "WreckRock4"}
 {"id": "broken-ship/10-WreckRock5", "key": "ARGWtWreckRock5", "section": "broken-ship", "pos": [49070.0, 280.0, -80.1], "turn": -5.0, "scale": 1.0, "what": "WreckRock5"}
-{"id": "broken-ship/11-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50652.0, -182.0, 27.6], "turn": -0.3, "scale": 1.0, "what": "planks and frames in the sand"}
-{"id": "broken-ship/12-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50190.0, -308.0, -41.3], "turn": -1.7, "scale": 1.0, "what": "planks and frames in the sand"}
-{"id": "broken-ship/13-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [51058.0, -28.0, 6.7], "turn": -2.5, "scale": 1.0, "what": "planks and frames in the sand"}
-{"id": "broken-ship/14-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [49882.0, 854.0, -21.0], "turn": -0.8, "scale": 1.0, "what": "planks and frames in the sand"}
-{"id": "broken-ship/15-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50470.0, 980.0, 63.7], "turn": -2.1, "scale": 1.0, "what": "planks and frames in the sand"}
-{"id": "broken-ship/16-WreckRigging", "key": "ARGWtWreckRigging", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "what is left of her rigging, and weed"}
-{"id": "broken-ship/17-SunkBarge", "key": "ARGWtSunkBarge", "section": "broken-ship", "pos": [49070.0, -1190.0, -156.2], "turn": -0.5, "scale": 1.0, "what": "an old flat barge on the bottom beside her"}
-{"id": "broken-ship/18-WreckLid", "key": "ARGWtWreckLid", "section": "broken-ship", "pos": [50773.8, 509.1, 600.7], "turn": -0.22, "scale": 1.0, "what": "the fore hatch, down into the hold"}
-{"id": "broken-ship/19-Scavengers", "key": "ARGWtScavengers", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the scavengers' ramp to her deck"}
-{"id": "broken-ship/20-RampHead", "key": "ARGWtRampHead", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "RampHead"}
-{"id": "broken-ship/21-WreckPost", "key": "ARGWtWreckPost", "section": "broken-ship", "pos": [52122.0, 28.0, 70.0], "turn": -0.4, "scale": 1.0, "what": "WreckPost"}
-{"id": "broken-ship/22-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 62.0], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
-{"id": "broken-ship/23-WreckAnchor", "key": "ARGWtWreckAnchor", "section": "broken-ship", "pos": [49945.0, -378.0, -74.6], "turn": -1.0, "scale": 1.0, "what": "WreckAnchor"}
-{"id": "broken-ship/24-WreckFire", "key": "ARGWtWreckFire", "section": "broken-ship", "pos": [51800.0, -154.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "WreckFire"}
-{"id": "broken-ship/25-Wrack40", "key": "ARGWtWrack40", "section": "broken-ship", "pos": [50120.0, -32.2, 30.2], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
-{"id": "broken-ship/26-Wrack41", "key": "ARGWtWrack41", "section": "broken-ship", "pos": [50680.0, -151.2, 34.3], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
-{"id": "broken-ship/27-Wrack42", "key": "ARGWtWrack42", "section": "broken-ship", "pos": [51030.0, 28.0, 24.0], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
-{"id": "broken-ship/28-Wrack43", "key": "ARGWtWrack43", "section": "broken-ship", "pos": [51660.0, -652.4, 45.9], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
-{"id": "broken-ship/29-Wrack44", "key": "ARGWtWrack44", "section": "broken-ship", "pos": [52150.0, -600.3, 41.3], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
-{"id": "broken-ship/30-Wrack45", "key": "ARGWtWrack45", "section": "broken-ship", "pos": [52570.0, 357.0, 24.3], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
-{"id": "broken-ship/31-WreckLimb", "key": "ARGWtWreckLimb", "section": "broken-ship", "pos": [49742.0, -168.0, -83.4], "turn": -0.4, "scale": 1.0, "what": "driftwood"}
-{"id": "broken-ship/32-WreckLimb", "key": "ARGWtWreckLimb", "section": "broken-ship", "pos": [51345.0, -294.0, 60.5], "turn": -2.3, "scale": 1.0, "what": "driftwood"}
-{"id": "broken-ship/33-WreckLimb", "key": "ARGWtWreckLimb", "section": "broken-ship", "pos": [50890.0, -252.0, -27.2], "turn": -1.1, "scale": 1.0, "what": "driftwood"}
-{"id": "broken-ship/34-SpiltCask", "key": "ARGWtSpiltCask", "section": "broken-ship", "pos": [50484.0, -238.0, 5.9], "turn": -0.5, "scale": 1.0, "what": "a cask half sunk in the sand"}
-{"id": "broken-ship/35-SpiltCask", "key": "ARGWtSpiltCask", "section": "broken-ship", "pos": [50078.0, -210.0, -49.1], "turn": -2.1, "scale": 1.0, "what": "SpiltCask"}
-{"id": "broken-ship/36-SpiltCask", "key": "ARGWtSpiltCask", "section": "broken-ship", "pos": [51163.0, -168.0, -10.3], "turn": -1.4, "scale": 1.0, "what": "SpiltCask"}
-{"id": "broken-ship/37-WreckPot", "key": "ARGWtWreckPot", "section": "broken-ship", "pos": [51464.0, -350.0, 70.0], "turn": -0.8, "scale": 1.0, "what": "a scavenger's crab pot"}
+{"id": "broken-ship/11-WreckRock3", "key": "ARGWtWreckRock3", "section": "broken-ship", "pos": [51478.5, 669.3, 98.0], "turn": -0.6, "scale": 1.0, "what": "WreckRock3"}
+{"id": "broken-ship/12-WreckRock4", "key": "ARGWtWreckRock4", "section": "broken-ship", "pos": [51353.3, 786.2, 78.7], "turn": -2.6, "scale": 1.0, "what": "WreckRock4"}
+{"id": "broken-ship/13-WreckRock3", "key": "ARGWtWreckRock3", "section": "broken-ship", "pos": [51317.5, 443.0, 96.5], "turn": 3.0, "scale": 1.0, "what": "WreckRock3"}
+{"id": "broken-ship/14-WreckRock0", "key": "ARGWtWreckRock0", "section": "broken-ship", "pos": [51454.8, 518.8, 45.5], "turn": 1.2, "scale": 1.0, "what": "WreckRock0"}
+{"id": "broken-ship/15-WreckRock3", "key": "ARGWtWreckRock3", "section": "broken-ship", "pos": [51148.7, 707.8, 173.8], "turn": -5.2, "scale": 1.0, "what": "WreckRock3"}
+{"id": "broken-ship/16-WreckRock4", "key": "ARGWtWreckRock4", "section": "broken-ship", "pos": [51158.8, 512.9, 166.3], "turn": 5.0, "scale": 1.0, "what": "WreckRock4"}
+{"id": "broken-ship/17-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50652.0, -182.0, 27.6], "turn": -0.3, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/18-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50190.0, -308.0, -41.3], "turn": -1.7, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/19-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [51058.0, -28.0, 6.7], "turn": -2.5, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/20-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [49882.0, 854.0, -21.0], "turn": -0.8, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/21-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50470.0, 980.0, 63.7], "turn": -2.1, "scale": 1.0, "what": "planks and frames in the sand"}
+{"id": "broken-ship/22-WreckRigging", "key": "ARGWtWreckRigging", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "what is left of her rigging, and weed"}
+{"id": "broken-ship/23-SunkBarge", "key": "ARGWtSunkBarge", "section": "broken-ship", "pos": [49070.0, -1190.0, -156.2], "turn": -0.5, "scale": 1.0, "what": "an old flat barge on the bottom beside her"}
+{"id": "broken-ship/24-WreckLid", "key": "ARGWtWreckLid", "section": "broken-ship", "pos": [50773.8, 509.1, 600.7], "turn": -0.22, "scale": 1.0, "what": "the fore hatch, down into the hold"}
+{"id": "broken-ship/25-Scavengers", "key": "ARGWtScavengers", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the scavengers' ramp to her deck"}
+{"id": "broken-ship/26-RampHead", "key": "ARGWtRampHead", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "RampHead"}
+{"id": "broken-ship/27-WreckPost", "key": "ARGWtWreckPost", "section": "broken-ship", "pos": [52122.0, 28.0, 70.0], "turn": -0.4, "scale": 1.0, "what": "WreckPost"}
+{"id": "broken-ship/28-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 62.0], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
+{"id": "broken-ship/29-WreckAnchor", "key": "ARGWtWreckAnchor", "section": "broken-ship", "pos": [49945.0, -378.0, -74.6], "turn": -1.0, "scale": 1.0, "what": "WreckAnchor"}
+{"id": "broken-ship/30-WreckFire", "key": "ARGWtWreckFire", "section": "broken-ship", "pos": [51800.0, -154.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "WreckFire"}
+{"id": "broken-ship/31-Wrack40", "key": "ARGWtWrack40", "section": "broken-ship", "pos": [50120.0, -32.2, 30.2], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
+{"id": "broken-ship/32-Wrack41", "key": "ARGWtWrack41", "section": "broken-ship", "pos": [50680.0, -151.2, 34.3], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
+{"id": "broken-ship/33-Wrack42", "key": "ARGWtWrack42", "section": "broken-ship", "pos": [51030.0, 28.0, 24.0], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
+{"id": "broken-ship/34-Wrack43", "key": "ARGWtWrack43", "section": "broken-ship", "pos": [51660.0, -652.4, 45.9], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
+{"id": "broken-ship/35-Wrack44", "key": "ARGWtWrack44", "section": "broken-ship", "pos": [52150.0, -600.3, 41.3], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
+{"id": "broken-ship/36-Wrack45", "key": "ARGWtWrack45", "section": "broken-ship", "pos": [52570.0, 357.0, 24.3], "turn": -0.0, "scale": 1.0, "what": "the tide's own line of weed, sticks and shells"}
+{"id": "broken-ship/37-WreckLimb", "key": "ARGWtWreckLimb", "section": "broken-ship", "pos": [49742.0, -168.0, -83.4], "turn": -0.4, "scale": 1.0, "what": "driftwood"}
+{"id": "broken-ship/38-WreckLimb", "key": "ARGWtWreckLimb", "section": "broken-ship", "pos": [51345.0, -294.0, 60.5], "turn": -2.3, "scale": 1.0, "what": "driftwood"}
+{"id": "broken-ship/39-WreckLimb", "key": "ARGWtWreckLimb", "section": "broken-ship", "pos": [50890.0, -252.0, -27.2], "turn": -1.1, "scale": 1.0, "what": "driftwood"}
+{"id": "broken-ship/40-SpiltCask", "key": "ARGWtSpiltCask", "section": "broken-ship", "pos": [50484.0, -238.0, 5.9], "turn": -0.5, "scale": 1.0, "what": "a cask half sunk in the sand"}
+{"id": "broken-ship/41-SpiltCask", "key": "ARGWtSpiltCask", "section": "broken-ship", "pos": [50078.0, -210.0, -49.1], "turn": -2.1, "scale": 1.0, "what": "SpiltCask"}
+{"id": "broken-ship/42-SpiltCask", "key": "ARGWtSpiltCask", "section": "broken-ship", "pos": [51163.0, -168.0, -10.3], "turn": -1.4, "scale": 1.0, "what": "SpiltCask"}
+{"id": "broken-ship/43-WreckPot", "key": "ARGWtWreckPot", "section": "broken-ship", "pos": [51464.0, -350.0, 70.0], "turn": -0.8, "scale": 1.0, "what": "a scavenger's crab pot"}

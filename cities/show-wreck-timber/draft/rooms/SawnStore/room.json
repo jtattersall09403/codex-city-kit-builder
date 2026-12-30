@@ -53,7 +53,7 @@
  ],
  "bounds": {
   "lo": [
-   -3.334,
+   -3.13,
    -4.621,
    1.069
   ],
@@ -1122,21 +1122,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/7-StorePoles",
-   "mesh": "ARGWtStorePoles",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -2.28,
-    0.0,
-    3.9
-   ],
-   "yaw": 1.5708,
-   "scale": 1.0,
-   "section": "sawn-street/SawnStore"
-  },
-  {
-   "id": "sawn-street/SawnStore/8-StoreBunk",
+   "id": "sawn-street/SawnStore/7-StoreBunk",
    "mesh": "ARGWtStoreBunk",
    "type": "STAT",
    "slot": null,
@@ -1150,7 +1136,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/9-StoreLocker",
+   "id": "sawn-street/SawnStore/8-StoreLocker",
    "mesh": "ARGWtStoreLocker",
    "type": "STAT",
    "slot": null,
@@ -1164,7 +1150,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/10-StoreDress0",
+   "id": "sawn-street/SawnStore/9-StoreDress0",
    "mesh": "ARGWtStoreDress0",
    "type": "STAT",
    "slot": null,
@@ -1178,7 +1164,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/11-StoreDress1",
+   "id": "sawn-street/SawnStore/10-StoreDress1",
    "mesh": "ARGWtStoreDress1",
    "type": "STAT",
    "slot": null,
@@ -1192,7 +1178,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/12-StoreLamp",
+   "id": "sawn-street/SawnStore/11-StoreLamp",
    "mesh": "ARGWtStoreLamp",
    "type": "STAT",
    "slot": null,
@@ -1206,7 +1192,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/13-StoreLamp2",
+   "id": "sawn-street/SawnStore/12-StoreLamp2",
    "mesh": "ARGWtStoreLamp2",
    "type": "STAT",
    "slot": null,
@@ -1220,7 +1206,7 @@
    "section": "sawn-street/SawnStore"
   },
   {
-   "id": "sawn-street/SawnStore/14-StoreLamp2",
+   "id": "sawn-street/SawnStore/13-StoreLamp2",
    "mesh": "ARGWtStoreLamp2",
    "type": "STAT",
    "slot": null,
