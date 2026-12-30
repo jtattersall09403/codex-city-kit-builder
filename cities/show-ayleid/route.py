@@ -391,6 +391,22 @@ def fit(place):
         if item["kind"] in ("weapon", "armour", "book", "loose", "ingredient", "food or potion"):
             measures[item["id"]] = np.subtract(item["hi"], item["lo"])
     measures.update({key: item["size"] for key, item in json.loads((folder/"held.json").read_text())["things"].items()})
+    for item in json.loads((ground.KIT/"items.json").read_text()):
+        key = f"{ground.KIT.name}:{item['id']}"
+        measures[key] = item["size"]
+        for name,x,y,z,angle in place.refs:
+            if "ARG"+name != item["model"]:
+                continue
+            row, = (r for r in place.loose if key in r["items"])
+            host, = (t for t in place.things if t["id"] == row["put"]["on"])
+            w,d,height = host["top"]
+            def rotation(a):
+                return np.array([[math.cos(a),math.sin(a)],[-math.sin(a),math.cos(a)]])
+            vertices=np.concatenate([part[0].reshape(-1,3) for part in place.PIECES[name].merged().values()])
+            local=vertices[:,:2]@rotation(angle)+[x,y]-host["at"][:2]
+            local=local@rotation(-host["turn"])
+            if np.any(abs(local)>[w/2,d/2]) or abs(z+vertices[:,2].min()-host["at"][2]-height)>.001:
+                raise ValueError(f"{key} misses its bearing on {host['id']}")
     tops, bad = {}, []
     for shelf in getattr(place, "shelf_tops", []):
         tops[shelf["id"]] = (np.array(shelf["extent"][:2]),None)

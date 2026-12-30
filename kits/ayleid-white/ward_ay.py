@@ -42,7 +42,20 @@ def lip(landing=False, outside=10.1):
             elif i == 1:
                 m.quad(TRIM, *pts, [(0., .004), (0., .028), (.22, .028), (.22, .004)], .62)
             else:
-                m.quad(PAVE, *pts, pts[:, :2]/TILE[PAVE], 1. if i == 0 else .82)
+                # The four stones darken on both sides of the joint and
+                # under the turf, with one worn strip beside the open well.
+                g=bays.rng(f"rim-{a}-{landing}")
+                across=np.array([0,.016,.18,.39,.73,.98,1.])[:,None,None]
+                line=(1-across)*pts[[0,1]]+across*pts[[3,2]]
+                out=np.array([0,.027,.19,.64,.94,1.])[None,:,None]
+                top=line[:,0:1]*(1-out)+line[:,1:2]*out
+                wear=g.random(top.shape[:2])**2
+                top[...,2]-=.004*wear
+                top[[0,-1],:,2]=-.009
+                shade=np.array([.22,.74,.67,.68,.59,.74,.26])[:,None]
+                tide=np.array([.52,1.,.98,.83,.53,.31])[None,:]
+                col=(tide*shade*(1-.38*wear))[...,None]*[1.05,1.,.85]
+                m.grid(PAVE,top,top[...,:2]/TILE[PAVE],col)
         for x, y, d, mat in ((inner, inner, -.34, TRIM), (ya, yb, -.48, WHITE)):
             pts = [point(x, a), point(y, b), point(y, b, d), point(x, a, d)]
             if mat == WHITE:
@@ -202,18 +215,39 @@ def arch_growth(span=5.52, height=9.25, seed=4):
             lo = int(g.integers(len(p)-10,len(p)-2))
             j = int(g.integers(-11,8))
             patch(lo,min(lo+4,len(p)),j,6,g.choice(['moss','moss-2']))
+        # Where the break is silhouetted, root each beard under a cushion.
+        # The crown of the cushion is rough stone with a damp green stain.
         for i in range(len(p)-8,len(p)):
             for j in range(-9,10):
-                if g.random()<.33:
-                    stems.append(p[i,j]+g.uniform(.017,.062)*n[i,j])
-        moss(m,stems,LOCKS,seed*3+sign,long=(.075,.21),wide=(.065,.16),col=1.38)
+                if g.random()>.22:
+                    continue
+                out=n[i,j]
+                side=unit(p[i,j+1]-p[i,j-1])
+                along=unit(np.cross(out,side))
+                r=g.uniform(.031,.089)
+                a=np.linspace(0,math.tau,9)
+                u=np.array([1.,.91,.63,.07])[:,None]
+                high=np.array([-.32,.065,.19,.33])[:,None]
+                ridge=g.uniform(.45,1.32,(4,9))
+                ridge[:,-1]=ridge[:,0]
+                at=p[i,j]
+                q=at+r*((ridge*u*np.cos(a))[...,None]*side+
+                        (ridge*u*np.sin(a))[...,None]*along*1.81+
+                        (ridge*high)[...,None]*out)
+                uv=np.stack([u*np.cos(a),u*np.sin(a)],2)*.17+.62
+                col=g.uniform(.69,1.22,(4,9))*np.array([.26,.47,.78,.93])[:,None]
+                m.grid(WHITE,q,uv,col[...,None]*[.25,.38,.064])
+                m.poly(WHITE,q[-1,:-1],col=[.29,.39,.09])
+                if abs(out[2])<.66:
+                    stems.append(at+r*.09*out)
+        moss(m,stems,LOCKS,seed*3+sign,long=(.064,.21),wide=(.018,.062),col=1.22)
     return m
 
 
 def _watcher(m, neck, axis, s, seed):
     """An eye inside a carved spindle. The outer eye is narrower and slants back."""
     from stock import SILVER
-    a = np.linspace(0,math.tau,17)
+    a = np.linspace(0,math.tau,25)
     ca, sa = np.cos(a), np.sin(a)
     def ring(x,z,depth):
         z = z+.311
@@ -221,29 +255,37 @@ def _watcher(m, neck, axis, s, seed):
 
     # The eye points up the grain, its ends hooked off to either side.
     def lid(w,h,d):
-        return ring(w*ca*(1-.38*abs(sa))+s*.32*h*sa,h*sa,d)
+        return ring(w*ca*(1-.38*abs(sa))+s*.14*h*sa,h*sa,d)
     def circle(r,d):
         return ring(r*ca,r*sa,d)
 
     def cut(lo,hi,tone,metal=False):
         grid = np.stack([lo,hi])
-        stock, row = (SILVER,"worn") if metal else (W,"edge")
+        stock, row = (SILVER,"worn") if metal else (W,"beam1")
         uv = np.stack([grid[...,2]/stock.metres,stock.v(row,.5+3*(grid[...,0]-neck[0]))],-1)
         m.grid(stock.mat,grid,uv,tone*np.array([1.,.78,.38]) if metal else tone,back=True)
     h = (.209 if s>0 else .187)+.008*(seed%3)
-    rim = [lid(.105,h,-.019),lid(.101,h-.006,.013),lid(.087,h-.026,.028),
-           lid(.071,h-.048,.012),circle(.056,.019),circle(.047,.036),
-           circle(.025,.042),circle(.017,.036)]
-    for j,tone in enumerate([.36,1.36,.67,.18,.62,1.66,.43]):
-        cut(rim[j],rim[j+1],tone,j in (4,5))
+    # V-cut inside the lip, then a low domed boss held by a scalloped bezel.
+    teeth = np.arange(len(a))%2
+    rim = [lid(.112,h+.019,-.018),lid(.107,h+.009,.007),
+           lid(.097,h-.006,.019),lid(.088,h-.025,.016),
+           lid(.079,h-.044,.005),lid(.070,h-.063,.014),
+           circle(.059+.008*teeth,.009),circle(.055,.019),
+           circle(.047,.016),circle(.041,.021),circle(.029,.025),
+           circle(.021,.023),circle(.018,.012)]
+    for j,tone in enumerate([.29,1.5,1.18,.52,1.2,.76,1.4,.32,.91,1.37,.87,.26]):
+        cut(rim[j],rim[j+1],tone,j in (8,9,10))
     m.poly(W.mat,rim[-1][-2::-1],col=.11)
-    # Thin scoring across the raised ridge follows its exact curvature.
-    # Both shoulders dive back into the wood.
-    for j in (1,2,6,7,9,10,14,15):
-        mid = rim[2][j]
-        cutline = np.stack([rim[1][j],mid,rim[3][j]])
-        cutline[:,1] += s*np.array([-.003,.004,-.003])
-        craft.rope(m,cutline,.004,W,row="beam1",sides=4,col=.28,tail=False)
+    for j in range(1,24):
+        if j in (6,12,18):
+            continue
+        # Taper the facets towards the hooked tips of the eyelid.
+        off = np.array([0,s*.001,0])
+        groove = np.array([[r[j]+off+(r[j+b]-r[j])*w for b in (-1,1)]
+                           for r,w in zip(rim[1:5],(.035,.17,.12,.015))])
+        uv = np.stack([groove[...,2]/W.metres,
+                       W.v("beam1",.5+3*(groove[...,0]-neck[0]))],-1)
+        m.grid(W.mat,groove,uv,.22,back=True)
 
 
 def ward(h=2., carved=True, seed=0):
@@ -284,18 +326,72 @@ def ward(h=2., carved=True, seed=0):
     if carved:
         for s in (-1,1):
             _watcher(m,neck,axis,s,seed)
-    craft.wrap(m,neck,axis,.224,.222,4+seed%2,F,.016,up=(0,1,0),seed=seed)
+        # Fish-scale cuts go round the arris. Follow the taper of the
+        # blade so the heel of each scale sinks into the timber.
+        for side in (0,2,3,5):
+            for z in np.linspace(.093,.496,10):
+                z += g.uniform(-.006,.006)
+                grid = []
+                for dz,relief in [(-.009,-.008),(0.,.012),(.014,.015),(.053,-.007)]:
+                    line = []
+                    for u in (0.,.28,.68,1.):
+                        f = u if side in (0,3) else 1-u
+                        level = z+dz+.039*(1-f)**2-.008*math.sin(f*math.pi)
+                        k = min(len(rows)-2,np.searchsorted(path[:,2],neck[2]+level)-1)
+                        v = (level-rows[k][0])/(rows[k+1][0]-rows[k][0])
+                        a = points[k]*(1-v)+points[k+1]*v
+                        q = a[side]*(1-u)+a[side+1]*u
+                        normal = unit(np.cross(a[side+1]-a[side],axis))
+                        line.append(q+normal*(relief-.077*(u-.5)**2))
+                    grid.append(line)
+                grid = np.array(grid)
+                uv = np.stack(np.broadcast_arrays(grid[...,2]/W.metres,
+                             W.v("edge",np.linspace(.17,.84,4))),-1)
+                tone = np.outer([.24,.52,1.67,.68],[.47,1.,1.06,.57])
+                m.grid(W.mat,grid,uv,tone[...,None]*(1.,.91,.72),False)
+
+    # One continuous winding. The last turn crosses the ones below it.
+    turns = 4+seed%2
+    straw = np.array([1.51,1.18,.81])
+    winding = []
+    corners = [(.069,.11),(-.07,.11),(-.109,.068),(-.11,-.068),
+               (-.067,-.11),(.067,-.11),(.11,-.068),(.11,.069)]
+    for i in range(turns*8+1):
+        x,y = corners[i%8]
+        z = (i/8-turns*.5)*.031+.126*x+.078*y+g.uniform(-.006,.006)
+        winding.append(neck+z*axis+np.array([x,y,0])*g.uniform(.98,1.04))
+    craft.rope(m,winding,.017,F,sides=6,col=straw)
     for s in (-1,1):
-        end = neck+(s*.079,s*.108,0.)
-        drop = g.uniform(.31,.68)
-        tie = [neck+(-s*.112,s*.091,.058),neck+(0.,s*.136,-.038),end,
-               end+(s*.022,s*.02,.029),end+(s*.023,s*.03,-.028)]
-        for f in (.19,.47,.68,1.):
-            tie.append(end+(s*.029+.012*math.sin(7*f),s*.032+.016*math.cos(f*9),-drop*f))
-        craft.rope(m,tie,.015,F,col=(1.26,1.,.79))
-        for i in (-1,0,1):
-            craft.rope(m,[tie[-1]+(i*.006,0.,0.),tie[-1]+(i*.018,.009,-g.uniform(.048,.12))],
-                       .005,F,sides=4,tail=False)
+        end = neck+(s*.064,s*.136,0.)
+        tie = [neck+(-s*.11,s*.053,.052),neck+(-s*.087,s*.114,.037),
+               neck+(-s*.036,s*.151,.009),end+(0.,s*.006,-.043),
+               neck+(s*.119,s*.08,-.036),neck+(s*.113,-s*.066,.032),
+               neck+(s*.121,s*.035,.055),end+(.021*s,0.,.021),end]
+        drop = g.uniform(.24,.55)
+        for f in (.1,.27,.51,.76,1.):
+            tie.append(end+(s*.023+.012*math.sin(7*f),s*.028+.016*math.cos(f*9),-drop*f))
+        craft.rope(m,tie,.014,F,col=straw*1.13)
+        # A hitch and a shorter, unlaid end beside the long tail.
+        hitch = [end+(s*x,s*y,z) for x,y,z in
+                 [(-.022,-.032,-.05),(-.019,.012,-.024),(-.012,.014,.017),
+                  (.017,.008,.023),(.039,.007,.002),(.043,.036,-.017),
+                  (.018,.053,-.028),(-.009,.037,-.018),(-.022,.022,-.059),
+                  (-.018,.043,-.107),(-.029,.038,-.152)]]
+        craft.rope(m,hitch,.011,F,sides=5,col=straw*1.22)
+        for tail in (tie,hitch):
+            for i in range(6):
+                a = i*math.tau/6
+                length = g.uniform(.052,.136)
+                spray = [tail[-1]+(r*math.cos(a+f),r*math.sin(a+f),-f*length)
+                         for r,f in [(.007,-.14),(.011,.21),(.024,.57),(g.uniform(.019,.05),1.)]]
+                craft.rope(m,spray,g.uniform(.002,.0048),F,sides=3,
+                           col=straw*g.uniform(.8,1.42),tail=False)
+        for i in range(5):
+            q = winding[i*5+(3 if s>0 else 7)]
+            out = unit(q-neck)
+            loose = [q,q+.029*out+(.019,0.,-.011),q+.032*out+(.031,0.,-.037),
+                     q+.022*out+(.023,0.,-g.uniform(.053,.095))]
+            craft.rope(m,loose,.0028,F,sides=3,col=straw*1.3,tail=False)
     m.hull(np.vstack([p+np.array([[-.11,-.1,0.],[.11,-.1,0.],[.11,.10,0.],[-.11,.10,0.]])
                       for p in (-axis*.25,path[-1])]))
     return m
@@ -337,18 +433,21 @@ def chips(seed=0):
     return m
 
 
-def heel(span=5.52,seed=4):
+def heel(right=False, seed=4):
     """Tufts of lichen rooted in the open joints of the two plinths."""
     from roots_ay import _wash, _ivy, direction, lock
-    m,g=Mesh(),bays.rng(f"calyx-wash-{seed}")
-    cover=bays.m_cover(m)
-    for x in (-span/2,span/2):
+    g=bays.rng(f"calyx-wash-{seed}")
+    # Either pad can be reused on a free pier. Advance the seed through
+    # the first pad on the right so the two have distinct runs of moss.
+    for _ in range(2 if right else 1):
+        m=Mesh()
+        cover=bays.m_cover(m)
         for i in range(14):
             a=i*math.tau/14+g.uniform(-.24,.24)
             f=direction(a)
             t=direction(a+math.pi/2)
-            _wash(cover,g,(x,0,.061)+f*.928,t,-f,.58,g.uniform(.19,.32))
-            start=(x,0,.221)+f*.935
+            _wash(cover,g,(0,0,.061)+f*.928,t,-f,.58,g.uniform(.19,.32))
+            start=(0,0,.221)+f*.935
             for _ in range(6):
                 p=start+t*g.uniform(-.2,.2)
                 w=t*g.uniform(.021,.097)

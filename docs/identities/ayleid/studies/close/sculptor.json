@@ -3,21 +3,41 @@
  "study_sha": "a66a59812f67b5b09baf5e0f8995eaf82d6a9a075d5ed88871ba56bee72d895a",
  "renders": [
   "over-the-stakes.jpg",
-  "the-pillar-heads.jpg",
+  "across-the-break.jpg",
+  "at-the-shoulder.jpg",
+  "cut-in-stone.jpg",
+  "heel-in-the-reeds.jpg",
+  "from-the-stairs.jpg",
+  "from-the-marsh.jpg",
   "into-the-well.jpg",
+  "beneath-the-arch.jpg",
+  "the-turn.jpg",
+  "ward-face.jpg",
+  "the-bonds.jpg",
   "at-the-foot.jpg",
-  "from-the-marsh.jpg"
+  "the-pillar-heads.jpg",
+  "at-the-seat.jpg"
  ],
  "renders_sha": [
-  "4e884472a30f21eb254f6404ca707ececeade5f86e701d1b015ce01cde82f8a1",
-  "4e9e27ad7c925b2967b203ab21247a165547a52701a484d990eda08cdf117c37",
-  "96531999dc1457074381eaf3264542c70e1fc12a218bf8443f911fb12c7fee15",
-  "a2f53ecbc449113a59f3458e520daa87865546eafd35a812a4f56bf5388d4c53",
-  "4361b5d7082066bdd9e97004e6c09effbae19b54636f4b74c73cce4ebd1ca87e"
+  "0fd259150cef485532b0dbaee7da9b37840c6d4167cf66b1e4d45f661c1031d7",
+  "dfbcfaf7557bd80e3ae7b00d996603f29e873f8959808d19f072186b70cf8d0c",
+  "38b989929b1a6c55f8911317e03ef2326af4b8f48b6b919efdfa861747b7fd17",
+  "9da349312a70adee24ba604084c0e134b40f92766e83c3562f4f819a86fd3c40",
+  "fa0a6f00582595c93a5714a71ab6e73df7597233b8f969e9be326fb47f49e01d",
+  "9215e8dad3dfa253bc8f98b42003078d50801c96fc64635c9f87ee65fa1cd8c3",
+  "03318b555e6e61d76a9ae73a00ce6434cc9a6f0c714b48eb84f8612a3e358d13",
+  "408eda762b1a6c46516e0854b162b7349adcae4522637acd97dab9996ec0d9e9",
+  "5079a289e7e5e7baead2244b6fe146f85c305bd1cc4662d6052099b9ba8061f1",
+  "157c93d9e03c7702c71cbbbaebba0a4cf9f9bd2c1548ef5fbca904bcf97d7cb1",
+  "2a2f106a26b8f95ede628c82c0380ab12641d6c49549b017d0552896f757d35f",
+  "8a07ad9b27497c78bbac92a2849e7b2f8cf56d4865fe4c90bf7be41d499fae79",
+  "436bcf3b27a8248a26e4d85503129d0c4b068c7b3ab9a746d0ea1c5482807ec1",
+  "1a6937ae6a18aee6e2387d5f6843fbd856696f02f1c1b0181391975de31ed0ac",
+  "60378fad9276d6ce190fd78029131d0d6bf4a4fe0a6902fce4eda82d069bcace"
  ],
  "whole": {
-  "score": 62,
-  "says": "The arch frames the well clearly. The study carries more relief and wear from crown to base, readable carving on the nearest stakes and a visible stair descent. The detailed well lining is barely visible behind the raised rim in this view."
+  "score": 93,
+  "says": "The fluted arch, carved stakes and layered feet carry the scene well. The study keeps finer broken stone visible along the arch and stained joints. The bright, nearly flush well rim loses the depth of the stair and wall in this view."
  },
  "squares": [
   {
@@ -25,159 +45,159 @@
    "shows": "Clouds above trees",
    "ours": null,
    "render": 1,
-   "there": "Open sky",
-   "says": "Only sky and distant treetops",
+   "there": "No built feature",
+   "says": "Sky and distant trees only",
    "score": null
   },
   {
    "square": "A2",
    "shows": "Left arch with a scooped shoulder, raised ribs and a mossy split tip",
    "ours": [
-    3.2,
-    0.9,
+    0.4,
+    1,
     5,
-    4
+    9
    ],
-   "render": 1,
-   "there": "Segmented bend with a projecting shoulder and thin sharp prongs",
-   "says": "Study carries crisp ridges along the recessed shoulder and broken mossy edges all the way to the tip.",
-   "score": 60
+   "render": 2,
+   "there": "Forked ribs, torn lips and leaf clumps on a streaked outer curve",
+   "says": "The study has more granular fractures across the outer face. Our long streaks run through the break like wood grain.",
+   "score": 88
   },
   {
    "square": "A3",
    "shows": "Right arch with chipped and overgrown crown and deep inner molding",
    "ours": [
     5,
-    0.9,
-    6.8,
-    4
+    1,
+    9.6,
+    9
    ],
-   "render": 1,
-   "there": "Angular shoulder, grooved upper bend and blade-like slivers",
-   "says": "Study has deeper relief through the bend and a much richer crumbling skyline.",
-   "score": 58
+   "render": 2,
+   "there": "Ragged stepped tip with deep channels, dark pits and green clusters",
+   "says": "Strong depth in both. The study carries chipped facets much farther down the crest between the plants.",
+   "score": 90
   },
   {
    "square": "A4",
    "shows": "Overcast sky",
    "ours": null,
    "render": 1,
-   "there": "Open sky",
-   "says": "Only sky with no built detail",
+   "there": "No built feature",
+   "says": "Only sky and distant canopy",
    "score": null
   },
   {
    "square": "B1",
    "shows": "Left stake with a raised eye and incised scales above rope",
    "ours": [
-    0.5,
-    6.2,
-    1.6,
-    7.9
+    3.4,
+    3.2,
+    5.3,
+    7.5
    ],
-   "render": 1,
-   "there": "Broad dark wood point with striped grain over four rope turns",
-   "says": "Study has legible inset carving. The nearest stake presents a blank face and only a distant one shows an eye.",
-   "score": 40
+   "render": 12,
+   "there": "Ring eye, diamond cuts and a deeply ribbed side above a knotted collar",
+   "says": "Ours adds depth around the edges and fine grain in the cuts.",
+   "score": 99
   },
   {
    "square": "B2",
    "shows": "Left shaft with slender inner flutes and moss trailing from joints",
    "ours": [
-    2.9,
+    2.6999999999999997,
     3.7,
-    4.1,
+    4.3,
     8
    ],
    "render": 1,
-   "there": "Rounded courses with a shallow vertical depression",
-   "says": "Study separates multiple flutes with sharp lips and has pitting and growth spreading out from joints.",
-   "score": 65
+   "there": "Three continuous rolls, thin bed joints and tufts hanging at the seams",
+   "says": "The study has stronger shallow chips on the ribs and diffuse staining spreading sideways along the beds.",
+   "score": 92
   },
   {
    "square": "B3",
    "shows": "Right shaft with pocked outer face, dark stepped grooves and stained joints",
    "ours": [
-    5.9,
+    5.7,
     3.7,
-    7.1,
+    7.3,
     8
    ],
    "render": 1,
-   "there": "Mottled shaft with dark horizontal seams and soft ridges",
-   "says": "Study has stronger relief at the inner edge, deeper surface wear and localized joint stains.",
-   "score": 65
+   "there": "Broad flutes with black seams and a long thin trailing plant",
+   "says": "The study shows more crumbling along the outer edge and finer pitting across each block. Our seams stay nearly straight.",
+   "score": 91
   },
   {
    "square": "B4",
    "shows": "Right stakes with eye relief in a carved leaf frame",
    "ours": [
-    8,
-    6,
-    9.2,
-    7.6
+    5.9,
+    1,
+    7.9,
+    5.8
    ],
-   "render": 1,
-   "there": "Two dark points with small projections seen edge on",
-   "says": "Study makes the incised frames and eyes legible at a distance. Ours lose that relief in silhouette.",
-   "score": 43
+   "render": 11,
+   "there": "Round inlay in a carved almond, serrated edges and worked wood",
+   "says": "Ours has fuller edge relief and equally distinct incisions around the eye.",
+   "score": 100
   },
   {
    "square": "C1",
    "shows": "Left split timber, rough binding and long frayed tails",
    "ours": [
-    0.2,
-    7.2,
-    1.4,
+    3.6,
+    6,
+    5.7,
     10
    ],
-   "render": 1,
-   "there": "Straight grained post with braided rings and a stiff loose end",
-   "says": "Study shows deeper splits and more varied wrap angles, knots and unraveling ends.",
-   "score": 73
+   "render": 12,
+   "there": "Crossed braided bands, small knot and loose lengths over a grooved post",
+   "says": "The study has more uneven tension and loose fibers around the knot. Ours has deeper layered wraps.",
+   "score": 94
   },
   {
    "square": "C2",
    "shows": "Left foot with overlapping pointed petals and moss in the seams",
    "ours": [
-    2.7,
-    7.5,
-    4,
-    9.4
+    1,
+    1,
+    9,
+    10
    ],
-   "render": 1,
-   "there": "Two tiers of angular lobes partly hidden by reeds",
-   "says": "Study separates petals with thin bright rims, shadowed overlaps and mossy undercuts. Ours merge into the shaft.",
-   "score": 51
+   "render": 5,
+   "there": "Deep overlapping leaf cups with broken ridges and growth at the foot",
+   "says": "Comparable carving depth and chipped edges. The study carries a little more fine moss through the seams.",
+   "score": 96
   },
   {
    "square": "C3",
    "shows": "Right lotus foot with sharply beveled petals over a worn green plinth",
    "ours": [
-    5.9,
-    7.5,
-    7.3,
-    9.4
+    2,
+    1,
+    8,
+    10
    ],
-   "render": 1,
-   "there": "Faceted pointed lobes over a clean circular step",
-   "says": "Study has finer edge bevels, carved veins and growth at the contact with the ground.",
-   "score": 55
+   "render": 4,
+   "there": "Two tiers of ridged petals, pitted stone and dark moss across the rim",
+   "says": "The relief is equally full. The study has slightly clearer wear around the low plinth.",
+   "score": 96
   },
   {
    "square": "C4",
    "shows": "Right timber with deep checks, multiple wraps and dangling strands",
    "ours": [
-    8.2,
-    6.9,
-    9.6,
+    5.5,
+    4.5,
+    7.9,
     10
    ],
-   "render": 1,
-   "there": "Parallel dark shafts with matching coils and short straight ends",
-   "says": "Study has deep checks, irregular binding tension and loose fibers.",
-   "score": 71
+   "render": 11,
+   "there": "Split grain, crossing twists and separate frayed threads at the ends",
+   "says": "Ours resolves individual strands and deep timber checks as well as the study.",
+   "score": 98
   }
  ],
- "whole_sha": "5d8106f09048de3313fdbeb8ebd38762381f8d2e72016dd65e9db2b274fc079f"
+ "whole_sha": "7ff8c3fdea84fab2fc389d86e225a33322e5ae19bd1c639a48f04a7b55f4d633"
 }

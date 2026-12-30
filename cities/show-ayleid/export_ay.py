@@ -186,6 +186,11 @@ def models(draft, parts, outside, doors, furniture, tops):
     looks = dict(stock.LOOKS, leaf=stock.LOOKS[stock.LEAF])
     for row in rows:
         shapes = row["parts"]
+        if row["path"].stem == "ARGAySculptorsKnife":
+            # The bright silver uses the unlit reflective atlas. Only its
+            # impact material differs from the chipped crystals.
+            looks["silver"] = dict(stock.LOOKS[stock.QUARTZ], solid="metal")
+            shapes["silver"] = shapes.pop(stock.QUARTZ)
         if stock.LEAF in shapes:
             assert "leaf" not in shapes
             shapes["leaf"] = shapes.pop(stock.LEAF)

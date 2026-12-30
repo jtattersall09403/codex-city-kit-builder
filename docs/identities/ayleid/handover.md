@@ -2,6 +2,8 @@
 
 Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `b6accabf8`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
+**Checkpoint, 22:23 UTC.** The Aransel measurements below cover the last successful isolated export. A further pass on crown fractures, cap joints and approach cameras is in source. The crown seam tests pass. Recheck export costs, walks and the full comparisons before sign-off. The current court still needs its next independent reading. The published model export is older.
+
 ## Independent readings
 
 Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. The theatre pair has passed. The second pair is in revision.
@@ -10,8 +12,8 @@ Scores give percentages of study quality and detail. Both the whole and the mean
 |---|---:|---:|---|
 | [theatre](studies/close/theatre.json) | 95 | 95.08 | Passed. C4 at 90 is the weakest for bends in the finest roots. Keep the graded wet joints, chased inlays, song door, arched rolls and fluted bases. |
 | [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
-| [sculptor](studies/close/sculptor.json) | 62 | 58.10 | Initial reading. Rebuilt the split crown, stakes and spiral. Needs a fresh reading. |
-| [SculptorsCourt](studies/close/SculptorsCourt.json) | 58 | 55.50 | Initial reading. Rebuilt capitals, hanging growth, rods, plinths, niche reliefs, workroom and tomb. Needs a fresh reading. |
+| [sculptor](studies/close/sculptor.json) | 93 | 94.40 | Fourth reading. The foot passed. Break the long grooves above the shoulder, wear the ribs, deepen the joints and show the stair past the rim. |
+| [SculptorsCourt](studies/close/SculptorsCourt.json) | 90 | 90.42 | Second reading. Broken carved slabs, floor joints, silver fittings, neck bands and the bench pickup are in revision. |
 | bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
 | BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
 | library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
@@ -48,7 +50,7 @@ The drawer writes under `$QUICK_OUT/theatre`. CLEAN drops large held plant proxi
 
 All 39 stock tests and the isolated theatre export passed. The trial produced 183 models, 16 distant versions, 16 sheets and 462 solids. The heaviest view had 411,464 triangles, 46 joined draws, 14 sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.79 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,705 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners. The export later counted palm fronds as stone. Giving the pure leaf cards the shared leaf shape name left all the solid wood and earth in the walk. The two ferns at the door are now 46 cm plant rows.
 
-The Aransel revision passed 44 stock tests, both furnishing checks (89 pieces inside and three outside), and 20 moving water rows. The first indoor furnishing run had twelve faults around stone fragments and accessory geometry. See the [work log](work.md). The first export stopped when the room placement record and the revised workshop differed. Run the same commands as for theatre with `sculptor` in its place, including `python record.py sculptor` before exporting. Omit camera names to render all the close views as well. The old verdict is for the original models and does not cover the rebuild.
+The Aransel revision passed 50 stock tests, both furnishing checks (89 pieces inside and three outside), and 20 moving water rows. The first indoor furnishing run had twelve faults around stone fragments and accessory geometry. See the [work log](work.md). The first export stopped when the room placement record and the revised workshop differed. Run the same commands as for theatre with `sculptor` in its place, including `python record.py sculptor` before exporting. Omit camera names to render all the close views as well. The latest isolated export passed with 203 models, two distant versions, 17 sheets and 255 solids. The heaviest group of squares used 381,158 building and 5,036 furniture triangles, 31 joined draws, 14 sheets and two lights. All 1,935 outdoor and 2,377 indoor exported walk points passed. The 37.8 m outer route has 2.24 m drawn headroom and 8.36 m solid. The 107.8 m route below has 2.35 m drawn and 2.95 m solid. Two shifted stands hit the broken stones. Moved the loose fall and checked again. The knife was counted as building over the worktop. The goods check now verifies the visible pickup against the actual top. Keep its pickup reference linked to the goods row at intake, with the base weapon's handling and the place's soul trap effect.
 
 ## Still owed
 

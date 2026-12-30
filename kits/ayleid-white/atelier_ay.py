@@ -235,7 +235,7 @@ def dress(h):
                     (31.5,18,-1.5,pi/2),(31.5,15,-1.5,pi/2),
                     (31.5,12,-1.5,pi/2),(27,10.5,-1.5,0)]:
         h.put("AyCarvedSurround",surround,x,y,z,t)
-    h.put("AyWorkerTree",lambda:B.tree(2.27,4.05),6,34.25,.36,pi)
+    h.put("AyWorkshopFiligree",lambda:B.tree(2.27,4.05),6,34.25,.36,pi)
     for i,(x,y,z) in enumerate([(4.52,31.41,0),(6.54,33.42,0),(9.48,33.03,0),
                                 (26.94,15.14,-1.5),(28.91,16.52,-1.5),(29.48,18.88,-1.5)]):
         h.put(f"AyOffcuts{i%3}",lambda:chips(i%3),x,y,z,i*.7)

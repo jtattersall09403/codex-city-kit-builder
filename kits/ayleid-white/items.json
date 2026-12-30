@@ -1,0 +1,15 @@
+[
+  {
+    "id": "sculptors-knife",
+    "name": "Sculptor's Knife",
+    "kind": "weapon",
+    "model": "ARGAySculptorsKnife",
+    "base": "Skyrim.esm:0139A6",
+    "size": [0.138, 0.59, 0.046],
+    "weight": 4.5,
+    "value": 165,
+    "like": ["Skyrim.esm:0139A6", "Skyrim.esm:0139B6"],
+    "why": "The glass dagger fits the grip and swing but the blade must match the silver pins. The two measured silver dagger displays are fixed scenery.",
+    "on_purpose": "The lord of Aransel used this blade to bind the souls of his victims. It lies on his bench. Give the unique weapon soul trap on kill at intake."
+  }
+]

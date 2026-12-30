@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "court_ay", "ward_ay", "atelier_ay")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay","senses_ay","arches_ay","underroad_ay","river_ay", "library_ay", "bloom_ay", "roots_ay", "processional_ay", "well_ay", "horn_ay", "knife_ay", "court_ay", "ward_ay", "atelier_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -509,3 +509,67 @@ def test_mount_positions_and_clear_drain(kit):
     assert drain.bounds()[0][2]<-.1
     drops=water.drip(5.74,wide=.026,slow=True)
     assert drops.hole["clear"]<.92 and not drops.say
+
+
+@pytest.mark.parametrize("sign", [-1,1])
+def test_split_horn_closes_at_the_break(kit, sign):
+    """The fracture has no open edges above the bottom course."""
+    import horn_ay
+    stock,_=kit
+    pieces=horn_ay._pieces(sign)
+    assert all(m.count<=5600 and len(m.parts)<=9 for m in pieces.values())
+    tess=np.concatenate([m.merged()[stock.WHITE][0] for name,m in pieces.items()
+                         if name.startswith("Flute") or name=="Cleft"])
+    _,nodes=np.unique(tess.reshape(-1,3),axis=0,return_inverse=True)
+    ids=nodes.reshape(-1,3)
+    edges=np.stack([ids,np.roll(ids,1,axis=1)],axis=2).reshape(-1,2)
+    unique,n=np.unique(np.sort(edges,axis=1),axis=0,return_counts=True)
+    points=np.unique(tess.reshape(-1,3),axis=0)
+    assert np.max(points[unique[n==1],2])<.2
+    assert len(pieces['Flute0'].boxes)==1
+
+
+def test_calyx_course_and_heel(kit):
+    import well_ay as w
+    import ward_ay as a
+    front=w.calyx(0,1)
+    back=w.calyx(1,1)
+    assert front.bounds()[1][2]<back.bounds()[1][2]
+    for m in (front,back,w.plinth_ring(),a.heel(),a.heel(True)):
+        assert m.count<5500
+        assert max(np.subtract(*m.bounds()[::-1]))<3.
+    assert w.plinth_ring().bounds()[1][2]>front.bounds()[0][2]
+
+
+def test_court_inlets(kit):
+    import well_ay as w
+    for m in (w.rain_root(2.25), w.runnel()):
+        assert m.count<6000
+        assert m.bounds()[0][2]>-.64
+        assert m.bounds()[1][1]>.75
+        nodes=np.concatenate([layer[0].reshape(-1,3) for layer in m.merged().values()])
+        assert np.linalg.norm(nodes,axis=1).min()<.075
+
+
+def test_sculptors_knife_dimensions(kit):
+    import json
+    import knife_ay
+    root=Path(knife_ay.__file__).parent
+    item, = [r for r in json.loads((root/"items.json").read_text())
+             if r["id"] == "sculptors-knife"]
+    m=knife_ay.knife()
+    lo,hi=m.bounds()
+    assert np.allclose(hi-lo,item["size"],atol=.0005)
+    assert np.isclose(lo[2],0.) and len(m.hulls)==1
+    assert m.count<=2228 and len(m.parts)<=7
+    assert lo[1]<-.10 and hi[1]>.4
+
+
+def test_wet_court_quarters(kit):
+    import court_ay
+    for i in range(4):
+        m=court_ay.inlay(quarter=i)
+        assert m.count<5000 and m.bounds()[1][2]<.02
+        for xyz,*_ in m.merged().values():
+            assert np.linalg.norm(xyz[...,:2],axis=-1).min()>.52
+    assert court_ay.order().count<5500

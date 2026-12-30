@@ -70,6 +70,10 @@ def _silver(m, center, profile, n=12, band=None):
     uv = np.stack(np.broadcast_arrays(.724+.02*z[:,None]+.06*r[:,None],
                                       -.044+.088*t/math.tau),2)
     tone = c[:,None,None]*np.broadcast_to([1.,.64,.53],p.shape)
+    # The flat of the burnisher catches a narrow line on both sides.
+    # Leave a dark edge immediately beside it in the turned metal.
+    face=.5+.5*np.cos(4*t+.46)
+    tone*= (.68+.73*face+.69*face**8)[None,:,None]
     if band is None:
         m.grid(QUARTZ,p+center,uv,tone)
         return
@@ -111,18 +115,21 @@ def mount(height=.72, reach=1.72, state="standing"):
     fallen = state=="fallen"
     pins = Mesh()
     for x in (-.135,.135):
-        _silver(pins,(x,-.06,0),[(.092,-.045 if fallen else -.008,.35),(.092,.013,.98),(.08,.019,.93),
-                (.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)])
+        _silver(pins,(x,-.06,0),[(.092,-.045 if fallen else -.008,.35),(.092,.013,.98),(.087,.017,.32),(.08,.019,.93),(.078,.029,.96),
+                (.069,.058,.29),(.068,.065,.55),(.074,.074,.96),(.067,.083,1),(.026,.083,.72),(.026,.006,.22)])
         if state=="empty":
             pins.poly(DARK,[(x+.03*math.cos(a),-.06+.03*math.sin(a),.01)
                             for a in np.arange(12)*math.tau/12],col=.21)
             continue
         _silver(pins,(x,-.06,0),[(.027,.06,.58),(.027,.093,1),(.022,.106,.98),
-                (.022,reach*.52,.91),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)])
+                (.022,.15,.7),(.022,reach*.52,.91),(.022,reach-.29,.76),(.022,reach-.08,1),(.018,reach-.035,.98),(0,reach,.97)])
         for z in (reach*.52,reach-.24):
             _silver(pins,(x,-.06,z),[(.022,-.046,.38),(.048,-.027,.74),(.052,-.02,1),
-                    (.048,.021,.72),(.05,.026,.98),(.022,.036,.97)],band=2)
+                    (.048,.018,.39),(.047,.021,.89),(.05,.026,.98),(.022,.036,.97)],band=2)
         _cuff(pins,(x,.029,.14),.071,14)
+        # The eye for the ankle pin is riveted through the rolled front lip.
+        _silver(pins,(x,.113,.14),[(.009,-.049,.33),(.017,-.04,.97),
+                 (.012,-.032,.73),(.012,.032,.78),(.018,.041,1.),(.011,.047,.91),(0,.048,.51)],8)
         craft.pin(pins,(x-.026,.11,.14),(x+.026,.11,.14),.019,SILVER,"bar",sides=8)
     if not fallen:
         if state!="empty":
@@ -222,12 +229,15 @@ def throat(radius=.46, span=3.):
     return m
 
 
-def inlay(outer=3.55, inner=.59, petals=8):
+def inlay(outer=3.55, inner=.59, petals=8, quarter=None):
     """Dark stone leaf outlines with narrow, burnished edging set into the flags."""
     m = Mesh()
-    t = np.linspace(0.,1.,24)
+    wet = quarter is not None
+    g = bays.rng(f"court-joints-{quarter}")
+    t = np.linspace(0.,1.,49 if wet else 24)
     r = inner+(outer-inner)*t
-    for a in np.arange(petals)*math.tau/petals:
+    indices = np.arange(petals) if not wet else np.arange(2)+2*quarter
+    for a in indices*math.tau/petals:
         for sign in (-1,1):
             u = a+sign*.88*math.pi/petals*np.sin(t*math.pi)
             xy = np.stack([r*np.cos(u),r*np.sin(u)],1)
@@ -237,13 +247,38 @@ def inlay(outer=3.55, inner=.59, petals=8):
             s = np.array([-1,-.91,-.73,0,.73,.91,1])[:,None]
             z = np.array([0,.009,.008,.011,.008,.009,0])[:,None]+(.001 if sign>0 else 0)
             P = np.concatenate([xy+normal*(s*w)[...,None],np.broadcast_to(z,(len(s),len(t)))[...,None]],2)
+            tone=.53
+            if wet:
+                # Dark joints between lengths of leaded stone. The two arrises
+                # wear back at each joint and sink just below the surface.
+                wear=g.random(P.shape[:2])**7
+                joints=np.arange(g.integers(3,8),len(t)-1,8)
+                wear[:,joints]=.86+.14*wear[:,joints]
+                P[:,:,2]-=.009*wear
+                P[:,:,:2]-=normal*.008*(wear*s)[...,None]
+                tone=(.51-.39*wear)*(.84+.21*np.cos(14*r+a))
             for j,k in ((0,1),(1,2),(2,4),(4,5),(5,6)):
                 Q = P[j:k+1]
                 if j in (1,4):
                     uv = np.stack(np.meshgrid(r,SILVER.v("bar",[.01,.99])),2)
-                    m.grid(SILVER.mat,Q,uv,.62,back=True)
+                    m.grid(SILVER.mat,Q,uv,1.-.8*wear[j:k+1] if wet else .62,back=True)
                 else:
-                    m.grid(WORN,Q,Q[...,:2]/3.2,.53,back=True)
+                    m.grid(FLOOD if wet and j!=2 else WORN,Q,Q[...,:2]/3.2,tone[j:k+1] if wet else tone,back=True)
+    if wet and quarter:
+        return m
     m.lathe(WORN,(0,0,0),[(outer+.062,0),(outer+.05,.005),(outer-.03,.005),
                            (outer-.04,0)],n=128,col=[.43,.68,.64,.43])
+    return m
+
+
+def order():
+    """A fluted shaft cinched below the recurved petal returns."""
+    m=B.shaft(6.,.422)
+    for xyz,_,c,_ in m.parts[WHITE]:
+        a=np.arctan2(xyz[...,1],xyz[...,0])
+        c*=1-.34*(.5-.5*np.cos(12*a))[...,None]**3
+    m.lathe(TRIM,(0,0,4.07),[(.32,-.103),(.39,-.097),(.435,-.077),
+         (.436,-.046),(.415,-.034),(.406,-.028),(.406,.027),(.44,.037),
+         (.446,.052),(.438,.078),(.397,.09),(.354,.09)],n=48,
+         col=[.33,.69,1.,.95,.46,.69,.84,.73,1.,.99,.68,.44])
     return m

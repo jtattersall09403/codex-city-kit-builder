@@ -93,7 +93,9 @@ def register(P, name):
     # from the shell so that each outline is checked against its neighbours once.
     pieces = {}
     shell = Place(name)
-    shell.refs = P.refs.copy()
+    # Pickups are checked against the bearing separately in route.py.
+    items={r["model"] for r in json.loads((ground.KIT/"items.json").read_text())}
+    shell.refs = [r for r in P.refs if "ARG"+r[0] not in items]
     for t in P.things:
         for key in (t["key"], *t.get("fittings", ())):
             # Require the exact shared datum. Only the check's shell is
@@ -166,6 +168,14 @@ def fold(scene, P, name, kind, sort="rooms", outdoor=None, quiet=False):
     d.mkdir(parents=True, exist_ok=True)
     shell, pieces = register(P, name)
     rec = record(scene, P, name, kind, outdoor, pieces)
+    # A preview reference for a pickup has the item id at intake, not a
+    # second static copy on the same surface.
+    for item in json.loads((ground.KIT/"items.json").read_text()):
+        for ref in rec["refs"]:
+            if ref["mesh"] == item["model"]:
+                ref["item"] = f"{ground.KIT.name}:{item['id']}"
+                row, = (r for r in P.loose if ref["item"] in r["items"])
+                ref["goods"] = row["id"]
     if getattr(P,"moving_water",None):
         rec["moving_water"]=P.moving_water
     if scene == "gemin" and not outdoor:

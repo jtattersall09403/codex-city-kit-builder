@@ -81,7 +81,7 @@ def well(p, z, levels):
         if levels == 1 and i != 4:
             p.put(f"AyCoping{k}", lambda: coping(k), AP*x,AP*y,z+4.52,a+math.pi/2)
         if (levels==1 and i in (5,6,7,8,9)) or (levels==2 and i not in (8,9,10)):
-            p.put(f"AyWellVine{k}",lambda: bloom.hanging(k,2.47,2.2+.39*k),
+            p.put(f"AyWellClimber{k}",lambda: bloom.hanging(k,2.47,2.2+.39*k),
                   (AP-.19)*x,(AP-.19)*y,z+4.5*levels-.09,a+math.pi/2)
         if i not in (3,9) and (i<4 if levels==2 else 4<i<9):
             p.put(f"AyShaftWash{k}",lambda: wash(k),AP*x,AP*y,z,a+math.pi/2)
@@ -149,25 +149,73 @@ def jamb():
     return m
 
 
+def _seam_moss(m, g, patch, out):
+    """Wrap clinging moss over the actual facets of a broken edge."""
+    from stock import WASH
+    from sheets import stains
+    a,b,c,d=stains.cells()[g.choice(["moss","moss-2"])]
+    uv=np.stack(np.meshgrid(np.linspace(a,c,patch.shape[1]),np.linspace(b,d,len(patch))),2)
+    m.grid(WASH,patch+.0015*np.asarray(out),uv,1.86)
+
+
+def _split_cap(m,g,h):
+    """Two halves of one fluted cap, sheared through a common ragged section."""
+    z,y,u=np.meshgrid(np.linspace(0,1,14),np.linspace(-1,1,13),
+                      np.array([0,.058,.16,.27,.38,.48,.55,.61,.68,.75,.82,.92,1.]),
+                      indexing='ij')
+    seam=-.135+.226*z-.047*y+g.uniform(-.028,.028,(*z.shape[:2],1))
+    # Cut sections are indexed from the fissure out to each shoulder.
+    for s in (-1,1):
+        wear=g.random(z.shape)**4
+        rim=(abs(y)**10+u**12+(1-u)**12+z**15)
+        loss=np.maximum(0,rim-1)*(.014+.046*wear)
+        gap=.005+.012*(1-z)+.006*wear
+        x=(1-u)*(seam+s*(gap+loss))+s*u*(.369-.046*z-loss)
+        # The flutes rake outwards from the narrow root. Roll the high
+        # beads back into their bed where the top surface has spalled.
+        flute=np.interp(u,[0,.16,.38,.48,.55,.61,.68,.75,.82,1],
+                        [0,.004,-.012,-.009,.039,.055,.05,.008,-.009,0])
+        Y=y*(.254-.045*z-loss)+y**5*flute
+        X=x+s*u**5*np.interp(abs(y),[0,.33,.5,.666,.833,1],[.041,-.012,.003,.044,.032,0])
+        Z=-.031+z*(h+.015-.23*x+.058*Y-.041*s)-loss*z
+        p=np.stack([X,Y,Z],3)+g.uniform(-.006,.006,(*z.shape,3))
+        moss=np.clip(.96-3.9*u+.24*np.sin(12*z+6*y)+.35*wear+.58*(1-z)**5,0,1)
+        shade=(.63+.38*z+.24*flute/.055-.24*wear-.19*(1-u)**12)
+        tone=shade[...,None]*[1.16,1.06,.87]*(1-moss[...,None]*[.63,.51,.83])
+        for axis,index,back,uv in [(1,-1,True,[0,2]),(1,0,False,[0,2]),
+                                  (2,-1,False,[1,2]),(2,0,True,[1,2]),
+                                  (0,-1,False,[0,1])]:
+            q=p.take(index,axis)
+            inside=axis==2 and index==0
+            c=tone.take(index,axis)*(.41 if inside else 1.)
+            m.grid(WHITE,q,q[...,uv]/4,c,smooth=axis==1,back=back^(s<0))
+        _seam_moss(m,g,p[1:11,-1,:4],(0,1,0))
+        _seam_moss(m,g,p[-1,5:,:4],(0,0,1))
+        _seam_moss(m,g,p[:8,8:,-1],(s,0,0))
+        # A hairline forks out of the main break, following the arrises.
+        branch=p[[6,7,7,8,8,9,10,10],-1,np.arange(8)]
+        bloom.bead(m,branch,.005,DARK,(0,1,0),.32,np.linspace(1.3,.21,8),4)
+
+
 def shiver(seed=0):
     """Mossy spalls of the vault. One large slab splitting along the bed."""
     from processional_ay import _chips
     m=Mesh()
     g=bays.rng(f"spall-{seed}")
-    for j in range(9):
-        x,y=g.uniform(-.45,.45,2) if j else (0,0)
-        d=.44 if not j else g.uniform(.065,.24)
-        h=d*g.uniform(.59,1.58)
-        _chips(m,g,np.array([x,y,-.006]),(d,d*.72,h),.91,12)
-        if j==0:
-            m.solid((0,0,h*.36),(.53,.38,h*.72))
-        for i in range(4):
-            a=i*math.pi/2
-            f=roots.direction(a)
-            roots._wash(bays.m_cover(m),g,np.array([x,y,.011])+f*d*.61,
-                        roots.direction(a+math.pi/2),-f,d*1.29,h*.98)
-        if j<4:
-            roots._ivy(m,g,np.array([x,y+.31*d,h*.71]),np.array([0.,1.,0.]),d*.66,h*.63)
+    h=.44*g.uniform(.59,1.58)
+    m.solid((0,0,h*.36),(.53,.38,h*.72))
+    _split_cap(m,g,h)
+    for i in range(4):
+        a=i*math.pi/2
+        f=roots.direction(a)
+        roots._wash(bays.m_cover(m),g,np.array([0.,0.,.011])+f*(.316 if i%2 else .39),
+                    roots.direction(a+math.pi/2),-f,.48,h*.68)
+    for i in range(48):
+        a=g.uniform(0,math.tau)
+        r=g.uniform(.91,1.16)
+        at=roots.direction(a)*[.49*r,.4*r,0]
+        d=g.uniform(.079,.171) if i<9 else g.uniform(.014,.059)
+        _chips(m,g,at,(d,.68*d,d*g.uniform(.39,1.26)),g.uniform(.66,1.06),n=5)
     return m
 
 
@@ -213,8 +261,8 @@ def heath(seed=0):
     from processional_ay import _chips
     m=Mesh()
     g=bays.rng(f"heath{seed}")
-    t=np.linspace(0,1,29)[:,None]
-    angle=np.linspace(-HALF,HALF,35)[None,:]
+    t=np.linspace(0,1,21)[:,None]
+    angle=np.linspace(-HALF,HALF,27)[None,:]
     start=(AP+.52)/np.cos(angle)
     r=start*(1-t)+t*11.8
     x,y=r*np.cos(angle),r*np.sin(angle)
@@ -227,7 +275,7 @@ def heath(seed=0):
     tone=g.uniform(.72,1.17,x.shape)*(.78+.17*np.cos(x+4*y)+.11*np.sin(3*x+7*y))
     m.grid(COVER,p,uv,tone[...,None]*[1.14,1.08,.97],True,flip=True)
     for i in range(48):
-        j,k=g.integers(1,26),g.integers(1,33)
+        j,k=g.integers(1,19),g.integers(1,25)
         at=p[j,k]
         if i<26:
             d=g.uniform(.019,.12)
@@ -330,33 +378,166 @@ def scale_fragment(seed=0):
     from processional_ay import _chips
     m=Mesh()
     g=bays.rng(f"leaf end-{seed}")
-    # The fracture exposes the bottom of the chased groove.
-    z=np.array([-.03,.07,.18,.32,.53,.69,.77])
-    width=np.array([.51,.51,.488,.46,.39,.32,.26])
-    depth=np.array([-.071,-.049,-.036,0,.066,.187,.265])
-    u=np.linspace(-1,1,29)
+    t=np.linspace(0,1,16)[:,None]
+    u=np.linspace(-1,1,33)
+    width=.51-.25*t**2
+    depth=-.071+.13*t+.206*t**4
     v=np.interp(abs(u),[0.,.12,.25,.54,.77,.85,.94,1.],[.128,.087,.057,.037,.074,.161,.169,.12])
-    x=u*width[:,None]
-    y=depth[:,None]+v
-    h=z[:,None]+x*.49+g.normal(0,.013,x.shape)
-    h[:2]=z[:2,None]
-    h[-1]+=g.uniform(-.08,.07,len(u))
-    face=np.stack([x,y,h],2)
+    x=u*width
+    y=depth+v
+    h=-.03+.798*t+x*.49*np.minimum(1.,t*2)+g.normal(0,.006,x.shape)
+    # A diagonal break through the raised spine widens into a V at the crown.
+    split=np.array([6,7,7,8,10,10,11,13,14,14,15,17,17,18,19,19])
+    gap=abs(np.arange(len(u))-split[:,None])
+    cut=np.exp(-gap**2*.91)*t**1.6
+    h-=t**14*(g.uniform(.004,.063,x.shape)+.116*cut)
+    face=np.stack([x,y-.105*cut,h],2)
     back=face.copy()
-    back[:,:,1]=depth[:,None]-.212+.04*u*u
-    tone=g.uniform(.72,1.12,x.shape)*(1.-np.exp(-np.maximum(0,h)*7)*.35)
+    back[:,:,1]=depth-.212+.04*u*u+.067*cut-.056*np.exp(-((abs(u)-.63)/.106)**2)
+    stain=np.clip(.81-1.9*t+.73*cut+.32*np.cos(14*u+4*t)+g.uniform(-.26,.23,x.shape),0,1)
+    tone=(g.uniform(.81,1.09,x.shape)-.53*cut)[...,None]*(1-stain[...,None]*[.76,.63,.89])
     for p,s in ((face,True),(back,False)):
         m.grid(WHITE,p,p[...,[0,2]]/4,tone,back=s)
-    for a,b,reverse in [(face[-1],back[-1],True),(face[:,0],back[:,0],True),
-                         (face[:,-1],back[:,-1],False)]:
-        p=np.stack([a,b])
-        m.grid(FLOOD,p,(p[...,1:]+p[...,:1])/4,.68,back=reverse)
-    for j in (2,5,19,23):
-        roots._ivy(m,g,face[-1,j],np.array([0.,1.,0.]),.206,g.uniform(.23,.51))
-    for i in range(29):
+        _seam_moss(m,g,p[8:,13:21],(0,1 if s else -1,0))
+        _seam_moss(m,g,p[:7,24:],(0,1 if s else -1,0))
+        bloom.bead(m,p[np.arange(6,16),split[6:]],.006,DARK,(0,1,0),.27,np.linspace(.13,1.32,10),4)
+    crown=np.linspace(face[-1],back[-1],7)
+    crown[1:-1,:,2]+=g.uniform(-.036,.016,(5,len(u)))
+    m.grid(WHITE,crown,(crown[...,:2]+.46*crown[...,2:])/4,tone[-1:,:,:].repeat(7,0),False,back=True)
+    _seam_moss(m,g,crown[:,15:22],(0,0,1))
+    for j in (0,-1):
+        p=np.stack([face[:,j],back[:,j]])
+        m.grid(WHITE,p,p[...,1:]/4,.76,back=j==0)
+    for j in (2,23):
+        roots._ivy(m,g,face[-1,j],np.array([0.,1.,0.]),.153,g.uniform(.21,.32))
+    for i in range(44):
         x=g.uniform(-.74,.74)
         y=g.uniform(.205,.479)
-        r=g.uniform(.026,.173)
-        _chips(m,g,np.array([x,y,0]),(r,r*.72,r*.81),.81,n=7)
+        r=g.uniform(.026,.173) if i<18 else g.uniform(.012,.052)
+        _chips(m,g,np.array([x,y,0]),(r,r*.72,r*.81),.81,n=5)
     m.solid((0.,.017,.21),(.86,.37,.42))
+    return m
+
+
+def rain_root(reach=2.,height=6.24,seed=0):
+    """Hang from the broken coping at (0,reach,height), leaving the last
+    drop point at the origin. Bow inwards clear of the turning stair."""
+    m=Mesh()
+    g=bays.rng(f"drip-{seed}")
+    t=np.linspace(0,1,31)
+    x=.14*np.sin(9*t)*np.sin(t*math.pi)
+    y=reach*t**6-.16*np.sin(t*math.pi)**2
+    p=np.stack([x,y,height*t],axis=1)
+    for j in range(3):
+        a=13*t+j*math.tau/3
+        d=(.008+.069*t)[:,None]*np.stack([np.cos(a),np.sin(a),0*t],axis=1)
+        bloom.bead(m,p+d,.061,DARK,normal=(1,0,0),n=6,taper=.12+.88*t,tone=.54)
+    for i in (7,13,21,26):
+        roots._ivy(m,g,p[i],np.array([0.,-1.,0.]),.14+.17*t[i],g.uniform(.22,.87))
+    return m
+
+
+def runnel(reach=.8):
+    """The tongue of a gallery cornice carries water to the centre of a bowl.
+    Origin at outlet. The back at y=reach keys into the wall."""
+    m=Mesh()
+    for i in (-1,1):
+        a=np.linspace(0,1,18)
+        y=reach*a
+        x=i*(.051+.182*a)
+        z=.04+.12*a-.58*a**5
+        bloom.bead(m,np.stack([x,y,z],axis=1),.066,WHITE,normal=(1,0,0),taper=.57+1.1*a)
+        bloom.folio(m,(x[-1],reach,-.5),(x[0],0.,.06),(0,-1,0),.095,.043,.069)
+    for r in (.064,.096):
+        m.lathe(BRONZE.mat,(0,0,0),[(r*.86,.0),(r,.027),(r,.05),(r*.73,.069)],16,.76)
+    m.lathe(DARK,(0,0,0),[(.05,.004),(.036,.103),(.001,.104)],12,.26)
+    return m
+
+
+def calyx(tier, quarter, seed=4):
+    """Two pointed bracts of a stone lotus. A thin hollow behind each raised
+    rim doubles inwards. The point returns to its shaft above the groove."""
+    from processional_ay import _pitted
+    m=Mesh()
+    g=bays.rng(f"bract-{seed}-{tier}-{quarter}")
+    for blade in range(2):
+        a=(2*quarter+blade+tier*.5)*math.pi/4+.09
+        f=roots.direction(a)
+        side=roots.direction(a+math.pi/2)
+        t=np.linspace(0,1,17)[:,None]
+        # Pointed throughout the upper third. The outer tablet curls
+        # inwards and meets the stem behind the rear set of leaves.
+        scale=(1.19 if tier else .692)*g.uniform(.92,1.04)
+        w=.366*(.74+.31*np.sin(t*math.pi)-.736*t**2.43)
+        u=np.array([0,.047,.098,.176,.34,.55,.71,.79,.84,.89,.95,.989,1.])
+        u=np.r_[-u[:0:-1],u]
+        depth=np.array([.036,.033,.014,.003,-.014,-.023,-.019,-.007,.018,.039,.044,.022,-.11])
+        depth=np.r_[depth[:0:-1],depth]
+        z=.176+t*scale
+        mid=.878+.055*np.sin(math.pi*t)-.093*tier-.031*t-.073*t**13
+        edge=.012*g.normal(size=(len(t),len(u)))
+        damage=np.clip((abs(u)-.78)*5,0.,1.)*(g.random(edge.shape)**7)
+        # A recessed vein with a raised, chipped rim. Creep inward for a
+        # short distance at the break while retaining the return into stone.
+        lip=np.exp(-((abs(u)-.93)/.078)**2)
+        bite=g.uniform(.29,.86)
+        loss=np.exp(-((t-bite)/.093)**2-((u-g.choice([-1.,1.])*.92)/.22)**2)
+        r=mid+(depth*1.31+.018*lip)*np.minimum(1.,w/.145)+.36*edge-.044*damage-.066*loss
+        r[:,[0,-1]]=.625
+        r[-1]=np.linspace(.615,.707,r.shape[1])
+        off=w*u+.037*t*np.sin(4*t+a)
+        p=(np.sqrt(np.maximum(.16,r**2-off**2))[...,None]*f+
+           off[...,None]*side+(z+.29*edge-.039*damage)[...,None]*(0,0,1))
+        # Wrap the grain around the return as it enters the joint.
+        arc=np.cumsum(np.linalg.norm(np.diff(p,axis=1),axis=2),axis=1)
+        arc=np.pad(arc,((0,0),(1,0)))
+        uv=np.stack([(arc-arc[:,12:13])/4+.24*blade,(z+.15*edge)/4+.27*tier],2)
+        age=np.clip(.54-1.4*t+.36*np.sin(5*u+3*a+t)+g.uniform(-.1,.1,edge.shape),0,1)
+        seam=np.exp(-((abs(u)-.69)/.119)**2)
+        # Damp follows the hollow and pools behind each break.
+        age=np.clip(age*.74+seam*(.46-.27*t)+.58*loss+.19*damage,0,1)
+        tone=(.84+4.56*depth-.47*damage-.32*t**13)[...,None]*[1.14,1.,.76]
+        tone*=1-age[...,None]*[.82,.65,.9]
+        # Split the rim in the actual stone, tapering to a hairline.
+        if g.random()<.68:
+            x0=g.choice([-1.,1.])*u
+            line=bite+.23*(x0-.86)+.02*g.normal(size=x0.shape)
+            cut=np.exp(-((line-t)/.043)**2)*np.clip(x0+.21,0.,1.)
+            p-=.027*cut[...,None]*f
+            tone*=1-.68*cut[...,None]
+        _pitted(m,WHITE,p,uv,tone,g,66,.015,True)
+        cover=bays.m_cover(m)
+        for j in (6,18):
+            for _ in range(g.integers(2,6)):
+                c=p[int(g.integers(1,10)),j]+.013*f
+                w=side*g.uniform(.015,.043)
+                roots.lock(cover,c-w,c+w,f*.033-(0,0,g.uniform(.048,.14)),
+                           'beard',bow=.019,N=f,col=1.75)
+        # Each clump spans only a few centimetres, on a different level
+        # of the arris. Leave worn stone visible between the roots.
+        for j in (4,9,15,20):
+            for _ in range(g.integers(1,5)):
+                c=p[int(g.integers(1,7)),j]+.007*f
+                w=side*g.uniform(.018,.068)
+                roots.lock(cover,c-w,c+w,f*.018-(0,0,g.uniform(.036,.093)),
+                           'moss',bow=.011,N=f,col=g.uniform(1.1,1.74))
+    return m
+
+
+def plinth_ring(seed=4):
+    """Rolled course beneath the two ranks of bracts. Side cut with weathered reeds."""
+    from processional_ay import _pitted
+    m=Mesh()
+    g=bays.rng(f"low-bed-{seed}")
+    a=np.linspace(0,math.tau,113)[None,:]
+    r,z=np.array([(.92,-.47),(.946,.06),(.964,.098),(.953,.123),(.891,.137),
+                  (.892,.15),(.947,.162),(.94,.191),(.893,.215),(.775,.223)]).T
+    erode=.044*g.random((len(r),a.size))**5
+    erode[:,-1]=erode[:,0]
+    R=r[:,None]-erode
+    p=np.stack([R*np.cos(a),R*np.sin(a),z[:,None]-.32*erode],2)
+    uv=np.stack(np.broadcast_arrays(a*.24,z[:,None]/4),2)
+    tide=np.clip(1.24-5.6*z[:,None]+.17*np.cos(a*12)+.25*np.cos(a*23)+erode*7,.14,1.)
+    tint=(1-tide[...,None]*[.81,.74,.91])*[1.,.91,.75]
+    _pitted(m,WHITE,p,uv,tint,g,210,.021,True)
     return m
