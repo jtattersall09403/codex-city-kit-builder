@@ -13,7 +13,7 @@ Written on 30 December 2026 for a session of the same kind that has the Fal tool
 ## Half done, in this order
 
 1. **The explorer** (`python tools/explore.py show-lilmothiit --all --pictures --walk`). It packs with no complaint. The walk's counts: den-village: 4 doors walked, 14 faults; kite-hall: 2 doors walked, 3 faults; shell-pits: 4 doors walked, 14 faults; lake-tavern: 6 doors walked, 3 faults; mould-halls: 4 doors walked, 4 faults. Its messages are at the foot of this page, and none is cured.
-   In its picture of the hearth the two passage mouths (`RunElder`, and `RunCrawl` behind `FalseWall`) are black. My own renders show both, and `room.json` and `bases.json` agree about them. Cause not found. The den's pool also reads as a flat pale sheet there.
+   In its picture of the hearth the two passage mouths (`RunElder`, and `RunCrawl` behind `FalseWall`) are black. My own renders show both, and `room.json` and `bases.json` agree about them. The walk says the same thing another way: at every door that opens on a passage (`Run`) nobody can stand or one falls through, in four of the five scenes. So one cause most likely lies behind the black mouths and most of the walk's messages. What I checked: `ARGLmRunElder.nif` is written, and `pack.City.shapes` and `.solid` both read faces and solids from it, at the place that `room.json` gives. The loss is after that, in `pack.py`'s `Space` or in `explorer.js`, or the passages' solids are of a form it does not take. Not found. The den's pool also reads as a flat pale sheet there.
 2. **Furnish check lines still open** (run `build.py records`): Warren `jar-4` goes into `crate`; DenField and KiteLee `stool`, nobody can sit; KiteLee `chest`, no room to stand; LakeTavern `shelf-back` and `burner`, no room to stand.
 3. **Looks I would still cure**: lime rooms show round holes in a regular pattern (`den_paint.lime`); the school and the sickroom are bare in the middle; the bone hill's turf is smooth; the shell scene's far bank has not been looked at since its picture was laid level.
 
@@ -61,8 +61,30 @@ plant: lilmothiit-den: outside: show-lilmothiit/plant-94: 0.61 m tall; a leafy i
 plant: lilmothiit-den: outside: show-lilmothiit/plant-233: 0.64 m tall; a leafy is 0.65 to 2.2 (this height suits fern)
 ```
 
-The explorer's walk (its messages had not been printed when I ended: run it again):
+The explorer's walk:
 
 ```
-
+WRONG den-village: world: the door show-lilmothiit/den/warren/in, through it: nobody can stand there, the floor is not solid
+WRONG den-village: world: the door show-lilmothiit/den/warren/in, through it: one falls through, from -0.84,-8.45,0.21 to -0.84,-8.45,-2.71
+WRONG den-village: world: the door show-lilmothiit/den/back/in, through it: nobody can stand there, the floor is not solid
+WRONG den-village: world: the door show-lilmothiit/den/back/in, through it: one falls through, from -2.25,16.2,0.01 to -2.25,16.2,-2.91
+WRONG den-village: Warren: the door show-lilmothiit/den/warren/in, this side: nobody can stand there, the floor is not solid
+WRONG den-village: Warren: the door show-lilmothiit/den/back/in, this side: nobody can stand there, the floor is not solid
+WRONG kite-hall: world: the door show-lilmothiit/kites/hall/in, through it: one comes to stand -8.45 m from where the door says, at 0,-19.25,-0.95
+WRONG kite-hall: KiteHall: the door show-lilmothiit/kites/hall/in, this side: one comes to stand -8.45 m from where the door says, at 0,-19.25,-0.95
+WRONG kite-hall: KiteHall: the door show-lilmothiit/kites/hall/in: it is not offered to one who stands before it
+WRONG shell-pits: world: the door show-lilmothiit/shell/pits/in, through it: nobody can stand there, the floor is not solid
+WRONG shell-pits: world: the door show-lilmothiit/shell/pits/in, through it: one falls through, from -6.09,-1.92,0.16 to -6.09,-1.92,-2.76
+WRONG shell-pits: world: the door show-lilmothiit/shell/cut/in, through it: nobody can stand there, the floor is not solid
+WRONG shell-pits: world: the door show-lilmothiit/shell/cut/in, through it: one falls through, from 15.2,5.45,-0.24 to 15.2,5.45,-3.16
+WRONG shell-pits: ShellPits: the door show-lilmothiit/shell/pits/in, this side: nobody can stand there, the floor is not solid
+WRONG shell-pits: ShellPits: the door show-lilmothiit/shell/cut/in, this side: nobody can stand there, the floor is not solid
+WRONG lake-tavern: world: the door show-lilmothiit/lake/drowned/in, through it: one comes to stand 1.45 m from where the door says, at -3.26,-0.18,-1.15
+WRONG lake-tavern: world: the door show-lilmothiit/lake/half/in, this side: one comes to stand -0.79 m from where the door says, at 15,17.65,-0.49
+WRONG lake-tavern: LakeTavern: the door show-lilmothiit/lake/drowned/in, this side: one comes to stand 1.45 m from where the door says, at -3.26,-0.18,-1.15
+WRONG mould-halls: world: the door show-lilmothiit/mould/halls/in, through it: one comes to stand -1.81 m from where the door says, at 1.14,-9.65,-0.81
+WRONG mould-halls: world: the door show-lilmothiit/mould/bone/in, through it: one comes to stand -2.51 m from where the door says, at 15.74,24.25,-0.81
+WRONG mould-halls: MouldHalls: the door show-lilmothiit/mould/halls/in, this side: one comes to stand -1.81 m from where the door says, at 1.14,-9.65,-0.81
+WRONG mould-halls: MouldHalls: the door show-lilmothiit/mould/bone/in, this side: one comes to stand -2.51 m from where the door says, at 15.74,24.25,-0.81
+WRONG the browser found faults: see above
 ```
