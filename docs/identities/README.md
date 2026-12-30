@@ -31,6 +31,7 @@ His other rulings that bind you are in [rulings.md](rulings.md), in his own word
 | `wild-deep` | wild-deep | caves, caverns, sinkholes and cliff dwellings of every country; Mine-Burners, Spray-Folk, Sarpa |
 | `imperial-workings` | imperial-workings | the Empire and its garrisons, below ground and in ruin |
 | `wreck-timber` | wreck-timber | pirates, smugglers, and everyone who lives in a ship |
+| `water` | the water of every kit: what falls, runs, drips, fills and rises | for all of them ([its brief](water/brief.md)) |
 
 A people is made by its **set**: a handful of its own pieces, a colour, a pattern, a way of standing. The set goes over the lane's shared parts, so that a stranger tells two peoples of one lane apart at a glance. Where another lane's kit meets yours in one place, make the joint (a plinth, a sill, a post foot) and leave their part to them. A people that already has a taken-in kit (Gideon, Thorn, Tsonac, Helstrom) gets only what its places still lack: extend that kit and never rebuild it.
 
@@ -68,6 +69,18 @@ Each study is a row of `docs/identities/<lane>/studies/studies.json`; `python to
 **6. Judge it, once a scene,** after its loop above has ended. Draw it from eye height, from at least four sides, inside and out. Read the pictures yourself as a stranger, then send one fresh reader subagent all of your scenes' pictures in one sitting by `python tools/handover.py reader show-<lane>`. Cure what is broken or basic at the lowest level that owns it. Stop by `docs/when-to-stop.md`.
 
 **7. Hand over.** The checks pass: `tools/register.py check`, `tools/solved.py check`, `tools/furnished.py check`, `tools/handover.py check`, for `show-<lane>`. `python tools/export.py push show-<lane>`. `python tools/explore.py show-<lane>` packs the review scenes for the owner's page and draws their pictures (another session is making this tool now; merge main for it when you reach this step. If it is not there yet, go on and hand over without it: we run it). The kit's row in `kits/register.json` is filled: state `exported`, pieces, measured cost, places, how to take it, picture. Write `kits/<kit id>/USE.md`, one page: the pieces, how they join, six outlines they make, what is left for a place to make itself. Lessons another kit will meet go into the shared page that owns the subject, as a clean recipe, never as history. Then merge into `main` yourself (`git push origin HEAD:main` with its check) and comment `Finished: nothing owed` with the export's sha on the pull request.
+
+## Water, and anything that moves
+
+The owner, 30 December 2026: "waterfalls and anything else to do with water is going to need particular care in terms of how to implement and deliver in the Skyrim engine, and examination of like animation or movement beyond just stills". So one lane, `water` ([its brief](water/brief.md)), makes and proves all moving water for every kit, from measurements of how the game does it.
+
+You build what holds the water: the lip it leaves, the chute, the wall behind it, the basin, the cistern, the bank. You never model a fall, a stream, a drip, spray, foam or a rising level yourself, and never leave a still sheet standing where water would fall. Write a row for each spot in `docs/identities/<lane>/water.json`: `{"scene", "room", "kind": "fall|chute|trickle|drip|spout|pool|channel|flooded|rising|sap", "top": [x,y,z], "foot": [x,y,z], "wide", "deep", "colour", "why"}` in the metres of the scene or room. When the page `docs/water.md` is on main, shape your lips and basins by it and take its pieces.
+
+## Whose fault a picture shows
+
+A picture of the explorer has three makers. The kit makes the form, the sheets, the wear, the growth on its own pieces, what is placed and where, and every light row. The explorer makes the water, the haze, the sky, the far edge, the bare ground and the stand-ins for held things; its own lane is making those better now, so merge main before each round. When a reader sets your render beside its study, have it say of each lack whose it is. Yours are cured. The explorer's go in one line each in `docs/identities/<lane>/viewer.md`, and do not hold your verdict back. `equal` is that nothing of yours is short of the study in detail, depth, material, wear or light. It is not that every object of the study is there.
+
+When two rounds of cures over all scenes have not moved the verdicts, stop doing all of them: take the one worst room to its study by itself, find what made the difference, and carry that to the rest.
 
 ## scenes.json
 
