@@ -171,7 +171,7 @@ def lay(m, S, out, P, skin, age=.2, seed=0, fine=False, bays=4, under=False, thi
                     return (a if (i+j) % 2 else b)*K.wet(p[2], p[0], p[1], .7, .55)*K.smoked(p[2], H, .45)*(.92+.12*math.sin(p[0]*2.1+p[2]*3))
                 cover.skin(m, lambda u, t, i=i, t0=t0, t1=t1: S((i+u)/bays, t0+(t1-t0)*t), F, "mat", lambda u, t, i=i, t0=t0, t1=t1: out((i+u)/bays, t0+(t1-t0)*t), wide=.6, col=shade, seed=seed+i*3+j)
     elif skin == "wicker":
-        K.wicker(m, S, out, P, age, seed, patches=((.21, .40, 1.3, .9), (.62, .55, 1.0, .7)))
+        K.wicker(m, S, out, P, age, seed, patches=((.21, .40, 1.3, .9), (.45, .36, 1.4, 1.2), (.62, .55, 1.0, .7), (.84, .42, 1.2, .9)))
     elif skin == "plank":
         K.planks(m, S, out, P, seed)
     elif skin == "painted":
@@ -638,7 +638,7 @@ def run_inside(P, points, w, h, sec="round", skin="thatch", ends=("door", "wall"
                 works.pole(m, a-unit(b-a)*.08, b+unit(b-a)*.08, .034, P.wood, sides=5, caps=(False, False), seed=seed+int(s*50), col=.50)
         for i in range(1, path.bays):                       # tied where they cross, at the height of an eye and over it
             for s in (.16, .29, .71, .84):
-                craft.wrap(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .30 if kind == "reed" else .24, .16, 2, P.fibre, .012)
+                craft.wrap(m, Sp(i/path.bays, s), path.at(i/path.bays)[1], .17 if kind == "reed" else .16, .15, 3, P.fibre, .013)
     for i in range(path.bays):                              # a low wall of matting behind the frame, where backs lean
         for s in (0, 1):
             u0, u1 = i/path.bays, (i+1)/path.bays
@@ -801,6 +801,15 @@ def round_(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=0, lea
         on_turn(m, T, window(P, .80 if r < 2 else .95, .72, seed=seed+i), snap(a, d0, bays), z, .15 if skin == "thatch" else .09)
     if cut >= 1 and T.radius(h) > .7:                       # a tower that opens like a cup: its rim is a rolled bundle that the hides are drawn over and tied to
         cover.bundle(m, [T.at(q, .992, lift+.03) for q in np.linspace(0, TAU, 2*bays+1)], .085, P.fibre, tie=.5, sides=7, seed=seed+9, col=P.age(age+.1), rope=.014)
+        c_, k_ = T.mid(1)*V(1, 1, 0)+Z*(T.at(0, .985)[2]), T.radius(h)
+        for i in range(2*bays):                               # and closed over: hides drawn up to the finial in gores, over a hoop
+            a0, a1 = (i-.02)*TAU/(2*bays), (i+1.02)*TAU/(2*bays)
+            f_ = lambda u, t, a0=a0, a1=a1: c_+spin(a0+(a1-a0)*u)*(k_*(1-t)+.12*t)+Z*(.02+k_*(.62*t-.16*math.sin(math.pi*t)))
+            col_ = np.asarray(P.paints[(i*2+seed) % len(P.paints)] if P.paints else (.5, .36, .24))*(.62+.2*((i*7) % 3)/2)
+            cover.skin(m, f_, P.skin, "hide", lambda u, t, a0=a0, a1=a1: spin((a0+a1)/2)*.6+Z, wide=.5, high=.5, col=lambda u, t, c=col_: c*(.70+.30*math.sin(math.pi*min(1, max(0, u)))**.5), seed=seed+i, along="t")
+        for i in range(bays):
+            a = i*TAU/bays
+            works.pole(m, c_+spin(a)*(k_+.10)+Z*.02, c_+spin(a)*.10+Z*(.62*k_+.08), .030, P.wood, seed=seed+i, sides=5, caps=(False, False), col=.7)
     if top and cut >= 1:
         finial(m, P, T.at(0, .985)*V(0, 0, 1)+T.mid(1), min(1.5, .35*h), .17, seed)
     N = max(8, bays)
@@ -851,7 +860,7 @@ def round_inside(P, r, h, kind="dome", skin="thatch", doors=(0.,), age=.2, seed=
         for k in range(bays):
             if i < 2:
                 a = d0+(k+.5)*TAU/bays
-                craft.wrap(m, T.at(a, t, -.07), V(-math.sin(a), math.cos(a), 0), .26, .20, 2, P.fibre, .016)
+                craft.wrap(m, T.at(a, t, -.07), V(-math.sin(a), math.cos(a), 0), .15, .16, 4, P.fibre, .013)
     R = r-wall
     N = 24
     disc = [spin(a)*(R+.05) for a in np.linspace(0, TAU, N, endpoint=False)]
@@ -946,6 +955,11 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in K_] for x, y in zip(X, Y)])
         m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in K_] for x, y in zip(X, Y)]), np.array([[P.age(age+.2)*(.70-.08*(i % 2))*(.86+.17*math.sin(q[0]*2.3+seed)*math.sin(q[1]*1.9+2*seed)-.20*math.exp(-((math.hypot(q[0], q[1])/R-.45)/.22)**2)*(.5+.5*math.sin(math.atan2(q[1], q[0])*2+seed))) for q in r] for r in G]), True)
     cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
+    g = np.random.default_rng(seed+3)                         # its ends are let out all round, and worn away in places
+    E_ = np.linspace(0, TAU, max(16, round(TAU*R/.26))+1)
+    for a, b in zip(E_, E_[1:]):
+        if g.random() < .85:
+            cover.fringe(m, spin(a)*(R-.01)+Z*(z+.008), spin(b)*(R-.01)+Z*(z+.008), spin((a+b)/2+g.uniform(-.2, .2)), g.uniform(.10, .20), Z, P.fibre, P.age(age+.2)*g.uniform(.45, .85), g, lift=.003)
 
 
 def _porch_inside(m, P, d, R, a, age, seed):

@@ -5,11 +5,11 @@
   "tower-and-shell-5.jpg"
  ],
  "renders_sha": [
-  "54b5c6cd4879f33a956c23769374f690a5a6e45eb85042eb0b68420d3f85cf24"
+  "255316aeb30e2ffa1a6ae89c7f468e49ebf5f55806d20bda75e0590c99535eac"
  ],
  "whole": {
-  "says": "Very close hall: galleries, stair, posts, tripod, window all there and rich; study still has more hung goods, lashed bunk shelves, weathered wall and a soft depth ours lacks.",
-  "score": 89
+  "says": "The same hall and nearly as rich: posts, herringbone decks, rimmed galleries, slung boat, stair, herbs and baskets. Ours falls short in small lived detail: thinner hung goods, bare lower shelving, a flatter striped reed wall and smooth orange daub, crude flat lashing blades on the posts and a weak hearth.",
+  "score": 87
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Herringbone gallery underside, post with rope bracket, herbs",
-   "says": "As well made as the study; fewer nets behind.",
-   "score": 95
+   "there": "herringbone deck, post, lashed bracket, herbs",
+   "says": "as well made; the hanging net beside the post is missing",
+   "score": 93
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Gallery rims, struts, a long slung reed bundle, rails",
-   "says": "Rim and struts as good; the slung boat reads as a thick bundle crossing the rim, without clear hull or slings; fine stripes shimmer.",
-   "score": 86
+   "there": "gallery rims, struts, rails, a thick boat overhead, herbs",
+   "says": "boat reads as a heavy bundle crowding the rim, its slings barely read; herbs as fine",
+   "score": 88
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Post, upper gallery, struts, hanging sheaves",
-   "says": "Study has net and varied herb bunches; ours repeats one big sheaf and has no net here.",
-   "score": 87
+   "there": "post, upper gallery, struts, herb bunches, reed wall",
+   "says": "no hanging net; wall is flat even stripes with little reed or grime",
+   "score": 86
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Rope bracket on post, ribs, reed wall, herbs",
-   "says": "Bracket equal; wall flatter and more uniform, fewer herb kinds, no hung rope.",
-   "score": 89
+   "there": "bracket, post, pole rib, herb bunch at the corner",
+   "says": "bracket and post equal; fewer herbs, no hanging rope, wall plainer",
+   "score": 84
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.8
    ],
    "render": 1,
-   "there": "Leaning posts with black jagged pegs, gallery edge, lamp",
-   "says": "Study hangs sack, shell strings and herbs with baskets; ours is bare posts with black spiky plates that read as broken geometry.",
+   "there": "posts, a large coiled rope disc, net, lamp, deck edge",
+   "says": "flat leaf-like blades for lashings and a flat oversized coil; no sack, shell strings or herbs",
    "score": 68
   },
   {
@@ -92,9 +92,9 @@
     7.0
    ],
    "render": 1,
-   "there": "Gallery with rail and lashed rim, ladders, goods on the ledge",
-   "says": "Gallery equal; study's strung lines of pots, gourds and baskets are much fuller.",
-   "score": 85
+   "there": "two galleries with rails and rim bundles, ladder, rope coils, pots",
+   "says": "structure equal; fewer strung goods and pots, wall flatter",
+   "score": 86
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.6
    ],
    "render": 1,
-   "there": "Post, round window, stair treads, rope rail",
-   "says": "Nearly equal; wall a little more uniform, no hung net.",
-   "score": 93
+   "there": "post, round window, stair and rope rail",
+   "says": "close; reed wall lacks mottling and goods hung on it",
+   "score": 91
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.0
    ],
    "render": 1,
-   "there": "Reed wall, ribs, rope rail, post, stair head",
-   "says": "Equal build; study wall has layered reed texture, stains and patches, ours even stripes.",
-   "score": 88
+   "there": "reed wall, poles, rope rail, stair head",
+   "says": "wall is uniform broad stripes against the study's fine lashed and stained reeds",
+   "score": 85
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "Posts with black pegs, patterned baskets, daub wall",
-   "says": "Baskets are fine; black jagged pegs on the posts and no lashed timber work. Bunks are left out on purpose.",
-   "score": 77
+   "there": "posts with pegs, patterned baskets, net, daub",
+   "says": "the floor bunk is left out; lashing blades are flat crude wedges, daub flat, fewer baskets and hangings",
+   "score": 74
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Ladders, open shelf with pots and cups, reed bundles",
-   "says": "Study has knotted lashings, shell strings, more varied pots and hearth stones; ours plainer ladders and sparser shelf.",
-   "score": 78
+   "there": "shelves, ladder, pots, cups, reed bundles, cauldron",
+   "says": "(bunks not counted) shelving thin and sparse, no hung shell strings, bench or hearth stones",
+   "score": 74
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Tripod, cauldron, post, shelves behind, mats",
-   "says": "Study cauldron hangs by a chain over a real fire with stones, bowl and sacks; ours pot sits at the frame edge as a flat glowing disc, no stone hearth seen.",
-   "score": 74
+   "there": "tripod, cauldron, shelves of cups, reed bundle, post",
+   "says": "flame is a flat white blade over a glowing dish, no stone hearth; no ladder, sack or basket group",
+   "score": 68
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "Stair underside, cracked daub wall, jars, rolled mats",
-   "says": "As rich; fuller in jars and mats, wall cracks fainter.",
-   "score": 95
+   "there": "stair underside, chests, rolled mats, lidded basket",
+   "says": "well filled; daub is smooth with few cracks, and a pole ends in a hanging spike short of the floor",
+   "score": 85
   }
  ],
- "whole_sha": "df3ad6d2eb0c4748e90240d54871206f11f3ce18d151ab390a245d43f185803c"
+ "whole_sha": "6fae18e71699c320e204a2a1977765bcfdbcb50b7f48bb30b69ad0ba8b4cf15e"
 }

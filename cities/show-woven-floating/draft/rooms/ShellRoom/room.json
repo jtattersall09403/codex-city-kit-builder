@@ -388,7 +388,37 @@
    "section": "tower-and-shell/ShellRoom"
   },
   {
-   "id": "show-woven-floating/c5548510b3eb5af9",
+   "id": "show-woven-floating/df3c5783a0ca5a14",
+   "mesh": "ARGWfDressShells09",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.057,
+    -0.117,
+    0.018
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/ShellRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/3e0c9dc770cb0389",
+   "mesh": "ARGWfDressShells28",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.998,
+    0.608,
+    0.018
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/ShellRoom",
+   "taken": false
+  },
+  {
+   "id": "show-woven-floating/e3e2977027bb3e71",
    "mesh": "ARGWfDressBaskets12",
    "type": "STAT",
    "slot": null,
@@ -403,7 +433,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/f6b44ff3de207d45",
+   "id": "show-woven-floating/8a690ddb25e0182b",
    "mesh": "ARGWfDressBaskets33",
    "type": "STAT",
    "slot": null,
@@ -418,7 +448,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e40d7dbcde5b455f",
+   "id": "show-woven-floating/a4f5659e1dce441b",
    "mesh": "ARGWfDressNetting01",
    "type": "STAT",
    "slot": null,
@@ -433,7 +463,7 @@
    "taken": false
   },
   {
-   "id": "show-woven-floating/e41261ce41567b40",
+   "id": "show-woven-floating/b85529f7c34da9c7",
    "mesh": "ARGWfDressCoils08",
    "type": "STAT",
    "slot": null,
@@ -449,10 +479,10 @@
   }
  ],
  "cost": {
-  "triangles": 38618,
+  "triangles": 39938,
   "draws": 9,
-  "placed": 6,
+  "placed": 8,
   "models": 2,
-  "solids": 69
+  "solids": 67
  }
 }

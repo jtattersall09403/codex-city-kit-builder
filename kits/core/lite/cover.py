@@ -462,10 +462,12 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
     L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     g = np.random.default_rng(seed+31)
     N = max(1, round(L[-1]/tie))*2
-    s = np.linspace(0, L[-1], N+1)
+    s, bound = np.linspace(0, L[-1], N+1), True
+    if N < len(P)-1:                                        # fewer ties than the path has points: it keeps its own bends, or a ring would become a bar
+        s, bound, N = L, False, len(P)-1
     C = np.stack([np.interp(s, L, P[:, i]) for i in range(3)], 1)
     R = np.interp(s, L, np.broadcast_to(np.asarray(r, float), len(P)))*np.linspace(1, taper, N+1)
-    R = R*np.array([pinch if i % 2 else 1.+g.uniform(-.03, .05) for i in range(N+1)])
+    R = R*np.array([pinch if i % 2 and bound else 1.+g.uniform(-.03, .05) for i in range(N+1)])
     way = np.array([unit(C[min(i+1, N)]-C[max(i-1, 0)]) for i in range(N+1)])
     up = np.array([0, 0, 1.]) if abs(way[0][2]) < .9 else np.array([1., 0, 0])
     A = np.linspace(0, math.tau, sides+1) if over is None else np.linspace(over[0], over[1], sides+1)*math.tau
@@ -478,13 +480,13 @@ def bundle(m, path, r, stock, tie=.6, sides=7, col=1., seed=0, pinch=.84, brush=
         F.append((x, up))
         X.append(c+(up[None]*np.cos(A)[:, None]+x[None]*np.sin(A)[:, None])*q)
     tone = np.asarray(col, float)*np.ones(3)
-    C3 = np.array([[tone*(.62 if i % 2 else 1.)*(.80+.24*math.cos(a)) for a in A] for i in range(N+1)])
+    C3 = np.array([[tone*(.62 if i % 2 and bound else 1.)*(.80+.24*math.cos(a)) for a in A] for i in range(N+1)])
     u0 = g.random()
     X = np.array(X)
     flip = np.cross(X[1, 0]-X[0, 0], X[0, 1]-X[0, 0]) @ (X[0, 0]-C[0]) > 0
     m.grid(stock.mat, X, np.stack(np.broadcast_arrays((u0+s/stock.metres)[:, None], V[None]), -1), C3, True, flip=bool(flip))
     if rope and over is None:
-        for i in range(1, N, 2):
+        for i in range(1, N, 2) if bound else ():
             craft.bind(m, C[i], way[i], R[i]*.96, 2, stock, rope, sides=sides if sides > 8 else min(sides, 6), col=.9)          # a round body takes a round lashing
     for k, sg, on in ((0, -1, brush[0]), (N, 1, brush[1])):
         ring = X[k][:sides]

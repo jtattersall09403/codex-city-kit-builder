@@ -5,11 +5,11 @@
   "tower-and-shell-6.jpg"
  ],
  "renders_sha": [
-  "fe9b9614b731c78736d26a653818e882880707b7ee8cd79867e97ed06a844322"
+  "60f5224c479907790edb48c04dbb1cfe453ff79aff0197f65d9d7d67255e2374"
  ],
  "whole": {
-  "says": "Same room, very close in wall, ribs, windows and hatch; study has fur with depth, a cooking fire, hung goods on a shelf and fuller pots; ours hides are flat and the back wall barer.",
-  "score": 90
+  "says": "The same room, very close: mat walls, lashed ribs, windows, lamps, net, cots, table and hatch are as well made. Ours is short in the soft goods (flat cut-out hides), the fish rack with no fire under it, and the missing hanging shelf.",
+  "score": 91
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.6
    ],
    "render": 1,
-   "there": "Mat wall, rib, net with floats, lamp",
-   "says": "As rich; floats are identical thread bales where the study has varied shells.",
-   "score": 95
+   "there": "mat wall, rib, net with floats, lamp",
+   "says": "as rich as the study",
+   "score": 96
   },
   {
    "square": "A2",
@@ -36,8 +36,8 @@
     4.4
    ],
    "render": 1,
-   "there": "Mat wall, pinned hide, net, rail",
-   "says": "Study hide has fur depth and soft edge; ours is a flat brown sheet with a sawtooth outline.",
+   "there": "net over a pinned hide on the mat wall",
+   "says": "the hide is a flat even cut-out with no fur or folds",
    "score": 85
   },
   {
@@ -50,9 +50,9 @@
     3.0
    ],
    "render": 1,
-   "there": "Window, rib, float line, net, herbs, mat wall",
-   "says": "Equal: window, rib, float line and mat are as deep and detailed; herbs stand in for the study lamp.",
-   "score": 96
+   "there": "window, rib, float line, herbs, mat wall",
+   "says": "neither is richer: window, rib, float line and mat weave match in depth and material",
+   "score": 97
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4.0
    ],
    "render": 1,
-   "there": "Mat wall, lashed rib, rails, window edge",
-   "says": "Equal: rib lashing, rails and mat weave are as detailed as the study.",
-   "score": 97
+   "there": "mat wall, lashed cane rib, rails, window edge",
+   "says": "neither is richer: rib, lashings, rails and weave match in form and material",
+   "score": 96
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     5.4
    ],
    "render": 1,
-   "there": "Oval window with reed rim, rails, mat wall",
-   "says": "Window and wall equal to the study.",
+   "there": "oval window with thick reed rim, rails, mat wall",
+   "says": "rim, lattice and wall fully as good",
    "score": 97
   },
   {
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "Hide-covered cot, rib, drying rack with four hung pieces over a pot",
-   "says": "Ours hung fish read as woven reed pads with holes, not fish; no fire or embers; hide is a flat sheet.",
-   "score": 70
+   "there": "hide on a cot, drying rack with woven pieces, bowl",
+   "says": "the fish read as flat woven sieves with square holes; no fire or stove under the rack; hide flat",
+   "score": 66
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     6.8
    ],
    "render": 1,
-   "there": "Cot with woven cloth, rib, amphora, basket, coil, leaning poles, hung bag",
-   "says": "Study has a rope-hung shelf, net bags and a cluster of varied big pots; ours one amphora and one basket, thinner.",
-   "score": 82
+   "there": "cot with blanket, lidded basket, reed basket, hung gear",
+   "says": "full and well made; the roped hanging shelf is absent",
+   "score": 90
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "Lashed curved rib, rails, mat wall, window edge",
-   "says": "Rib and wall equal; study's rope-hung shelf is missing from this stretch.",
-   "score": 88
+   "there": "lashed rib, rails, window edge, bedroll on the mat wall",
+   "says": "rib and wall equal; no roped shelf, this stretch of wall is bare (spears not counted)",
+   "score": 87
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     9.2
    ],
    "render": 1,
-   "there": "Cot end, big pots, sack, reed floor, mat, table edge",
-   "says": "As full and well made; pots' ribbing a little harsh.",
-   "score": 95
+   "there": "creel and baskets, cot with bedroll, reed floor, mat",
+   "says": "as rich or richer",
+   "score": 97
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Low round table with rim on woven mats",
-   "says": "Equal build; boots and tools are game items.",
-   "score": 97
+   "there": "low round table with bound rim on a woven mat",
+   "says": "equal (table goods not counted)",
+   "score": 96
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Hatch with bound reed bolster ring and ladder",
-   "says": "Ring and ladder equal. Water not counted.",
-   "score": 98
+   "there": "hatch ring of bound reed, ladder, green water",
+   "says": "ring equal; the shaft wall is an evenly lit flat green stripe texture with little depth",
+   "score": 93
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.4
    ],
    "render": 1,
-   "there": "Cot with a hide, reed floor, ring edge",
-   "says": "Hide is a flat cut-out with a ragged edge and a dark square spot; no pad texture or basket under the cot.",
-   "score": 76
+   "there": "cot with a single hide, ring edge, reed floor",
+   "says": "hide is flat, thin and ragged with a dark square blot in it; no pad and no basket under the cot",
+   "score": 79
   }
  ],
- "whole_sha": "0717fc5f9f8f7f425e054d6485f1949cee1b6e6a8a642b65a6c3f79600bf4a51"
+ "whole_sha": "70515ab3cc594610dd881f681b05177d9ff11e8a3942f9cd357bf383fe31d8e2"
 }

@@ -53,39 +53,13 @@ def sedge(P, line, high=3.4, thick=1.1, age=.35, seed=0, green=.55, ends=(True, 
     top = lambda t, d: high*(1+.05*math.sin(t*1.7+seed)+.03*math.sin(t*4.1+d*3))
     for side in (-1, 1):
         cover.skin(m, lambda u, t: at(u*s[-1])+np.cross(way(u*s[-1]), Z)*side*thick*(.36-.05*t)+Z*high*.93*t, F, "thatch", lambda u, t: np.cross(way(u*s[-1]), Z)*side, wide=.6, high=1.2, along="t", col=lambda u, t: leaf*(.34+.34*t), seed=seed+side)          # its heart, whole from end to end
-        for i in range(0):                                  # two skins a side: the inner whole, the outer in armfuls that lean
-            for k, (off, w, tone, up) in enumerate(((.34, 1.06, .40, .84),)):
-                j0 = g.uniform(-.35, .35)*(k > 0)
-                t0, t1 = s[-1]*(i+j0+.5-w/2)/n, s[-1]*(i+j0+.5+w/2)/n
-                a, b = at(max(0, t0)), at(min(s[-1], t1))
-                o = np.cross(way((t0+t1)/2), Z)*side
-                q = g.uniform(-.06, .10) if k else 0
-                H = top((t0+t1)/2, side)*up*g.uniform(.80, 1.16)
-                lo = [a+o*thick*off, b+o*thick*off]
-                mid = [p+o*(q+.04)+Z*H*.5+way(t0)*g.uniform(-.05, .05)*k for p in lo]
-                c_ = (lo[0]+lo[1])/2
-                lean_ = way(t0)*g.uniform(-.22, .22)*(k > 0)
-                hi = [c_+(p-c_)*(.62 if k else 1.)+o*(q*1.8-.05)+Z*(H+g.uniform(-.16, .16)*(k > 0))+lean_ for p in lo]
-                f = g.random()
-                c = leaf*tone*g.uniform(.80, 1.12)
-                N = [unit(o*1.2+way(t0)*j*.4) for j in (-1, 1)]
-                for (x, y), (z, w_), h0, h1, k0, k1 in ((lo, mid, 0, .5, .42, .82), (mid, hi, .5, 1., .82, 1.05)):
-                    craft._quad(m, F.mat, [x, y, w_, z], [(f+h0*H/2, va), (f+h0*H/2, vb), (f+h1*H/2, vb), (f+h1*H/2, va)], [c*k0, c*k0, c*k1, c*k1], [N[0], N[1], N[1], N[0]])
-                if k:
-                    for r, ln in ((0, .95), (1.2, .70)):
-                        d = unit(Z*1.0+o*g.uniform(.0, .5)+way(t0)*g.uniform(-.25, .25))
-                        cover.fringe(m, hi[0]-Z*.25*r, hi[1]-Z*.25*r, d, ln*g.uniform(1.0, 1.6), unit(o+Z*.2), F, c*1.12, g)
-                        cover.fringe(m, hi[1]-Z*.25*r-o*.02, hi[0]-Z*.25*r-o*.02, d, ln*g.uniform(1.0, 1.7), unit(-o+Z*.2), F, c*.8, g)
         for i in range(round(s[-1]/.52)):                   # then sheaves stood against it, each tied twice, none as high as the next
             t = float(np.clip((i+.5+g.uniform(-.25, .25))*s[-1]/round(s[-1]/.52), .05, s[-1]-.05))
             o, p = np.cross(way(t), Z)*side, at(t)
             H, w, q_ = top(t, side)*g.uniform(.58, 1.04), g.uniform(.25, .35), way(t)*g.uniform(-.16, .16)
             c = leaf*g.uniform(.62, 1.10)
-            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=6, col=c, rope=0, pinch=.84, seed=seed*31+i)
+            cover.bundle(m, [p+o*thick*.46-Z*.05, p+o*thick*.45+Z*H*.30+q_*.3, p+o*thick*.40+Z*H*.68+q_*.7, p+o*thick*.36+Z*H*.94+q_, p+o*thick*.33+Z*(H+.16)+q_*1.2, p+o*thick*.30+Z*(H+.52)+q_*1.5], [w*1.15, w*.82, w*.92, w*.98, w*.62, w*.10], F, tie=H*.42, sides=8, col=c, rope=.020, pinch=.80, seed=seed*31+i)          # tied hard, by its own cord
             tip = p+o*thick*.36+Z*(H-.12)+q_
-            for z_ in (.27, .60):                           # tied twice, hard, a hand's breadth of cord
-                c_ = p+o*thick*(.45-.05*z_)+Z*H*z_+q_*z_*.9
-                craft.wrap(m, c_, unit(Z+q_*.3), w*1.72, w*1.72, 3, F, .014)
             for z_ in (.12, .52):                           # loose stalks down its face, that break its outline
                 b_ = p+o*(thick*.42+w*.40)+Z*H*z_+q_*z_
                 cover.fringe(m, b_-way(t)*w*.8, b_+way(t)*w*.8, unit(-Z+way(t)*g.uniform(-.12, .12)), g.uniform(.8, 1.2), o, F, c*g.uniform(.7, 1.35), g)
@@ -159,10 +133,10 @@ def _woven(m, P, a, b, z0, z1, z2, gap, seed, broken, size=1.35):
         s = L*i/n
         p = V(*a, 0)+u*s
         works.pole(m, p+Z*z0, p+u*g.uniform(-.04, .04)+Z*(z1+(z2-z1)*s/L+g.uniform(.06, .24)), g.uniform(.028, .036), P.wood, seed=seed+i, sides=6, tide=.12)
-    for _ in range(round(L*5)):                               # weed left on it by high water: a few wet strands in a lock
+    for _ in range(round(L*11)):                               # weed left on it by high water: a few wet strands in a lock
         s, sd = g.uniform(0, L), g.choice((-1, 1))
         p, w = V(*a, 0)+u*s+o*sd*.048+Z*g.uniform(.06, .42), g.uniform(.05, .11)
-        cover.fringe(m, p-u*w, p+u*w, -Z+o*sd*.08, g.uniform(.12, .38), o*sd, P.fibre, V(.30, .40, .16)*g.uniform(.6, 1.5), g)
+        cover.fringe(m, p-u*w, p+u*w, -Z+o*sd*.08, g.uniform(.14, .52), o*sd, P.fibre, V(.30, .40, .16)*g.uniform(.6, 1.5), g)
 
 
 def stook(P, h=1.9, seed=0, age=.1):

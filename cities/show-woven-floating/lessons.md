@@ -11,4 +11,4 @@
 | 30 December 2026 | A woven house read as corrugated iron | one ridge of mesh a course | the weave from `root.wicker`, and in mesh only swellings, binding cords, sprung ends and patches | `skins.py`, `wicker` | 22,000 triangles, was 38,000 | tower-and-shell-1 |
 | 30 December 2026 | Weed on a fence read as planks | wide cards of moss | locks of narrow fringe, two to a place | `things.py`, `moss_on` | 4 triangles a lock | tower-and-shell-1 |
 | 30 December 2026 | New sheets hung upside down | v counted from the top of the picture | v runs up: 1 less the picture's own row | `sheets/hung.py`, `box` | none |  |
-| 30 December 2026 | A failed build was drawn as if it had worked | commands joined by `;` | the drawing starts only when the build has ended well, and one drawing runs at a time | the round's own script | none |  |
+| 30 December 2026 | A skull's eyes had rods across them; mended patches lay flat | rings and wavy lines through `cover.bundle` with no ties, which it drew through three points | a path with fewer ties than bends keeps its own points | `lite/cover.py`, `bundle` | as many as the path has | leviathan-camp-3 |

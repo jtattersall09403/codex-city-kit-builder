@@ -36,7 +36,7 @@ PAINT = {
     PANE: lambda: _lit(glass.window(glass.Window(pattern="slat", panes=(7, 3), tints=(((214, 158, 84), 1.),), lead=(74, 56, 36), clear=.3, tilt=.1, even=.7, dirt=.35, seed=4))),
     CLOTH: lambda: cloth.cloth(DYED),
     GOODS: lambda: _five(goods.goods(WARES)),
-    SOFT: lambda: soft.soft(soft.Soft(wool=(158, 138, 104), a=((128, 48, 34), (44, 88, 92), (70, 48, 36)), b=((38, 82, 92), (176, 122, 52), (118, 46, 34)), skin=((138, 98, 64), (66, 44, 30), (206, 180, 142)), seed=6)),
+    SOFT: lambda: soft.soft(soft.Soft(wool=(158, 138, 104), a=((128, 48, 34), (44, 88, 92), (70, 48, 36)), b=((38, 82, 92), (176, 122, 52), (118, 46, 34)), skin=((120, 92, 66), (56, 40, 30), (200, 178, 144)), seed=6)),
     STRAW: lambda: strewn.strewn(strewn.Strewn(seed=3)),
     PAINTED: lambda: painted.painted(painted.Painted(seed=4)),
     HUNG: lambda: hung.hung(hung.Hung(seed=4)),

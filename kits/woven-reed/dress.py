@@ -226,5 +226,18 @@ def netting(P):
     return m
 
 
-DRESS = dict(Jars=jars, Crate=crate, Baskets=baskets, Coils=coils, Mats=mats, Rugs=rugs, Sacks=sacks, Netting=netting)
+def shells(P):
+    """A heap of opened shell against a wall, as a pearl cutter throws it: whole valves one on another, most of them belly down."""
+    from things import valve
+    m, g = Mesh(), np.random.default_rng(31)
+    for i in range(74):
+        t = i/74
+        r, a = .60*math.sqrt(1-t)*g.uniform(.6, 1.05), g.uniform(math.pi, TAU)
+        p = V(r*math.cos(a), r*math.sin(a)*.95-.06, .02+.30*t+.05*g.random())
+        o = unit(V(math.cos(a)*.6, math.sin(a)*.6, 0)+Z*g.uniform(.3, 1.2)+g.normal(0, .25, 3))
+        valve(m, P, p, o if g.random() < .7 else -o, spin(g.uniform(0, TAU)), g.uniform(.050, .092), i, V(.95, .88, .80)*g.uniform(.55, 1.05)*((1, 1, 1), (.80, .92, .95), (1, .86, .82))[i % 3])
+    return m
+
+
+DRESS = dict(Shells=shells, Jars=jars, Crate=crate, Baskets=baskets, Coils=coils, Mats=mats, Rugs=rugs, Sacks=sacks, Netting=netting)
 FLOOR = dict(Jars=(1.05, .95, .74), Crate=(.90, .66, .54), Baskets=(1.15, .85, .72), Sacks=(.95, .85, .64))          # how much floor each takes: wide, deep, high

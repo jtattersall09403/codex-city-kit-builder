@@ -133,10 +133,10 @@ def _split(p, L):
             w = W(t)*.90
             c = f*g.uniform(.66, 1.22)
             q = [(s*w*k, y0+(y1-y0)*(t+.055*k-.02*k*k)) for k in np.linspace(.05, 1, 8)]
-            p.line(q, .011, c, 170, cut=False), p.line([(x, y+.013) for x, y in q], .004, f*.42, 60, cut=False)
+            p.line(q, .011, c, 170, cut=False), p.line([(x, y+.013) for x, y in q], .003, f*.62, 90, cut=False)
     for t in np.linspace(.10, .72, 17):                       # ribs
         for s in (-1, 1):
-            p.line([(0, y0+(y1-y0)*t), (s*W(t)*.34, y0+(y1-y0)*(t+.035)), (s*W(t)*.52, y0+(y1-y0)*(t+.052))], .0045, (214, 180, 136), 220, cut=False)
+            p.line([(0, y0+(y1-y0)*t), (s*W(t)*.34, y0+(y1-y0)*(t+.035)), (s*W(t)*.52, y0+(y1-y0)*(t+.052))], .0045, (190, 150, 108), 200, cut=False)
     p.line([(0, y0+(y1-y0)*t) for t in np.linspace(.0, .96, 20)], .014, (206, 170, 126), 230, cut=False)
     p.line([(.012, y0+(y1-y0)*t) for t in np.linspace(.0, .96, 20)], .005, f*.35, 90, cut=False)
     for y in (.74, 1.34):                                     # held open by two sticks

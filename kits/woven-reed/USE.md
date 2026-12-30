@@ -24,11 +24,13 @@ room = W.run_inside(P, [(0, -6), (0, 6)], 6.0, 4.6, ends=('door', 'wall'), windo
 | Legs | `W.stakes` | an outline, the floor's height and the mud's |
 | Built furniture | `F.hearth`, `berth`, `bench`, `low_table`, `counter`, `hung_shelf`, `round_shelf`, `old_books` and `laid_books` (past reading, part of the shelf; real ones lie beside them), `round_desk`, `hammock`, `curtain` | each gives back the tops where goods lie |
 | Up a round wall | `F.ring_shelf`, `round_stair`, `ledge` | the wall's own radius at a height |
-| What makes it somebody's | `lived.blanket`, `pelt`, `cluster` (stores along a wall), `pegs`, `line`, `swag`, `trestle`, `rolls`, `scraped`, `smoker`, `shell_heap`, `clams`, `rope_ladder`, `pearled`, `drum`, `litter` | what hangs on a rail or a line is a list of words: `coil`, `bag`, `teeth`, `gourd`, `net`, `shell`; `fish`, `herb`, `leaves`, `cloth`, `bell` |
+| What makes it somebody's | `lived.blanket`, `pelt`, `cluster` (stores along a wall), `pegs`, `line`, `swag`, `trestle`, `rolls`, `scraped`, `smoker`, `shell_heap`, `clams`, `rope_ladder`, `pearled`, `drum`, `litter` (cards of strewn straw with a few stems) | what hangs on a rail or a line is a list of words: `coil`, `bag`, `teeth`, `gourd`, `net`, `shell`; `fish`, `herb`, `leaves`, `cloth`, `bell` |
+| What fills a corner or a deck | `dress.DRESS`: `Jars` (in rope), `Crate` (a net hauled over it), `Baskets`, `Sacks`, `Coils`, `Mats` (rolled on their pole), `Netting`, `Rugs` (two, fringed), `Shells` | a model each, set by a hook, so no room's shell pays for it; in a show, `r.dress(what, at, turn)`, `r.fill`, `sc.dress` |
 | What a player takes where it hangs | `things.hang(m, key, at, yaw)`, `hooks`, `TAKEN`, [items.json](items.json) | fish, meat, herbs, rice in the sheaf, carved faces: small models of their own, never cast into a rack or a room |
 | Floors and feet | `W.torn_mat`, `mud_foot`, `rafters`; `floor='earth'` | mats laid askew over each other, mud daubed against the wet, the poles a low roof rests on |
 | Fire and wet edges | `things.cauldron` (on every `F.hearth`), `moss_on`, `valve` (a scallop) | |
 | Yard | `F.rack` (`reed`, `trunk`), `net`, `creel`, `drying_mat`, `shade`, `strings`, `mast`, `float_lamp`; `fields.sedge`, `weir`, `stook`, `sheaves`, `turf` | |
+| Friezes and carved faces | `sheets/painted.py` `border`, `face`; `lived.mask` | a people whose stocks hold `painted=` |
 | Paint | `paint.planes`, `panel`, `blade`, `lit_wall` | a people's colours, a pattern `sails`, `steps`, `shards` |
 | Bone | `bones.rib`, `spine`, `skull`, `jaw` | |
 | Under water | `bells.stopped` (a sleeve lashed shut), `bells.bell`, `bell_inside`, `sleeve`, `tether` | a foot shut or open, a sleeve whole or torn |

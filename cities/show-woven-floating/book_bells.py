@@ -264,7 +264,7 @@ def tower_room():
     L_.across(m, P, T, .10, -1.02, 2.10, "leaves", 3, .34)
     L_.across(m, P, T, 2.65, 3.75, 2.55, "herb", 3)
     m.add(L_.rolls(P, 3, .85, .07, 4), (1.02, -1.42, 0), .55)          # hides rolled up, still to be painted
-    L_.spatter(m, P, (.55, -.75), .5, 22, .030)             # paint walked into the mat
+    L_.spatter(m, P, (.55, -.75), .42, 70, .030)             # paint walked into the mat
     r.litter(P, 60, lambda g: (lambda a, d: (d*math.cos(a), d*math.sin(a)))(g.uniform(0, TAU), 2.0*math.sqrt(g.uniform(.3, 1))), 6, .4)
     r.lamp(F.lamp(P, "rope", 1.35, 3), (-.1, 0, 4.4), 0., "lamp1")
     r.add(F.strings(P, 5, .8, .9, 5, "bell"), (.9, -.85, 2.75), .7)
@@ -365,6 +365,8 @@ def rider_room():
     r.add(PT.panel(P, 1.9, 1.7, 9, "steps"), spin(4.02) @ np.array([2.75, 0, 0]), 4.02+.35)
     r.stores(P, 1.12, 3.35, 8, 5)
     r.stores(P, 3.20, 3.70, 2, 5)
+    r.dress("Crate", *L_.wall(T, .62, .02, .12)), r.dress("Rugs", W.spin(1.9)*2.1, .5)
+    L_.spatter(m, P, tuple(W.spin(2.02)[:2]*2.5), .6, 90, .058, 3)
     m.add(L_.rolls(P, 5, 1.5, .11, 9), spin(-.10) @ np.array([2.75, 0, 0]), -.10-TAU/4+.2)
     r.stores(P, -.34, 3.72, 5, 4)
     r.add(L_.trestle(P, 2.7, .62, 34), spin(2.02) @ np.array([2.95, 0, 0]), 2.02-TAU/4+.12)

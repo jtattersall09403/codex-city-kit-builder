@@ -5,181 +5,181 @@
   "book-bells-5.jpg"
  ],
  "renders_sha": [
-  "f13b45d8f18ffc231eeefc16eea794d70e4d983eabc74fc8a9943b234260f5e1"
+  "66391c21020d0393b1b7bb4189bfbf8633fd06375b74006d13034834dca7f1e8"
  ],
  "whole": {
-  "says": "Very near in light, wall, mat and window. The painted screen and the left window are all but gone from view, rolls are plain tubes, sheets and post lashings plainer",
-  "score": 91
+  "says": "Very close. Ours falls short in the flat hung sheets, the rope stubs on the posts that do not lash anything, and a barer shelf wall",
+  "score": 94
  },
  "squares": [
   {
    "square": "A1",
    "shows": "Reed-bound window on the left wall with bars, the screen's top rail with ties, a lashed post",
    "ours": [
-    0,
-    0,
-    1.6,
+    1.4,
+    0.6,
+    3.4,
     3.4
    ],
    "render": 1,
-   "there": "Lashed post edge, shelf ropes and candle end; no window and no screen rail in view",
-   "says": "Study far richer: a reed-bound barred window with lashings and the screen's top rail with ties; ours shows neither in this view (the eye may cut them off)",
-   "score": 35
+   "there": "Reed-framed window with bars, screen top rail, post, shelf rope, hanging herbs",
+   "says": "As well made; the post lacks a rope lashing where the study's has one",
+   "score": 95
   },
   {
    "square": "A2",
    "shows": "Rope-hung shelf with books, scrolls, herbs and pots; reed wall with a cane rail",
    "ours": [
-    0.2,
-    0.5,
-    3.6,
+    2.9,
+    1,
+    5.3,
     3.2
    ],
    "render": 1,
-   "there": "Rope-hung shelf with candle and a white scroll shape, cane rail, reed wall",
-   "says": "Shelf and wall as well made; books and pots are the game's own; ours has no bundle of herbs and no lashed post at the shelf's right",
-   "score": 92
+   "there": "Rope-hung shelf with a candle and a scroll",
+   "says": "Loose things not counted; the shelf board is a thin slatted strip against the study's thick timber, ropes as good",
+   "score": 91
   },
   {
    "square": "A3",
    "shows": "Oval lattice window in a bound reed frame, post and rail",
    "ours": [
-    4.3,
+    5.6,
     0.6,
-    6.5,
-    3.1
+    8,
+    3.4
    ],
    "render": 1,
-   "there": "Oval lattice window in bound reed frame",
-   "says": "Neither richer: frame, lashings, lattice and depth are as well made",
-   "score": 100
+   "there": "Oval lattice window in a bound reed frame on the reed wall",
+   "says": "Equal: frame, ties and bars as rich; wall reeds coarser",
+   "score": 97
   },
   {
    "square": "A4",
    "shows": "Line with wooden pegs holding painted and blank sheets, lashed post and rails",
    "ours": [
-    6.2,
+    7.6,
     0.6,
-    9.7,
-    3.5
+    10,
+    3.8
    ],
    "render": 1,
-   "there": "Line with pegs and four drawn sheets, post",
-   "says": "Line and pegs equal; sheets are flat smooth card with clean polygon motifs, the study's are stained, torn-edged and hand painted; the post lashing is out of sight",
-   "score": 88
+   "there": "Pegs on a line with three hung sheets, post behind",
+   "says": "Line and pegs good; sheets are flat faceted polygons with straight cut edges and repeated triangle marks, against torn, stained sheets and a painted one; post lashing not seen",
+   "score": 87
   },
   {
    "square": "B1",
    "shows": "Painted triangle screen and a lashed post with a pegged block",
    "ours": [
-    0,
-    3.3,
-    1.2,
+    1.6,
+    3.1,
+    3.5,
     6.7
    ],
    "render": 1,
-   "there": "A sliver of the painted screen, a post with a brown hooked loop, reed wall",
-   "says": "Study far richer: the whole painted screen and a rope-lashed post with pegged block; ours is out of frame, the loop on the post reads as a stuck-on hook and the post texture is smeared",
-   "score": 45
+   "there": "Painted triangle screen, post, bench end with a woven roll",
+   "says": "Equal; only the rope lashing on the post is replaced by a small disc",
+   "score": 96
   },
   {
    "square": "B2",
    "shows": "Woven-topped bench under the shelf, a sewn sacking patch on the reed wall",
    "ours": [
-    0.6,
-    4.2,
-    4,
-    8.4
+    2.9,
+    3.2,
+    5.4,
+    6.8
    ],
    "render": 1,
-   "there": "Bench with woven top, rolled mat and striped blanket, reed wall",
-   "says": "Bench richer in ours; the wall lacks the sewn sacking patch and the dirt at its foot",
-   "score": 94
+   "there": "Woven bench with a fringed blanket and roll, reed wall with rail",
+   "says": "Richer in the bench top than the study; the wall has no patch but the blanket makes up for it",
+   "score": 100
   },
   {
    "square": "B3",
    "shows": "Slanted scribe's desk with open book, lit oil lamp, pot, quill; reed wall",
    "ours": [
-    6,
-    5,
-    8.1,
-    7.6
+    7,
+    4.6,
+    9.7,
+    7.9
    ],
    "render": 1,
-   "there": "Trestle table with plank top, cups, pot, book",
-   "says": "Table as well joined as the study's desk; the loose things are stand-ins",
-   "score": 96
+   "there": "Trestle table with cups, a closed book and pots, reed wall",
+   "says": "Table is well grained; the wall behind is coarse and the post smeared, the closed book is a flat slab",
+   "score": 91
   },
   {
    "square": "B4",
    "shows": "Reed wall with a lashed post and cane rails",
    "ours": [
-    6.2,
-    2.4,
-    9.2,
+    7.9,
+    3.2,
+    10,
     6.2
    ],
    "render": 1,
-   "there": "Reed wall, cane rails, post with a rope ring",
-   "says": "Wall equal; the post has a loose ring where the study has a wrapped rope lashing and pegged block",
-   "score": 90
+   "there": "Reed wall, post, rail and a rope loop, sheets above",
+   "says": "A rope loop stub sticks off the post like a handle and does not lash it to the rail; post texture smeared; wall reeds coarse",
+   "score": 86
   },
   {
    "square": "C1",
    "shows": "Foot of the painted screen and the end of the bench with its legs",
    "ours": [
-    0,
-    6.6,
-    2,
-    10
+    1.8,
+    5.6,
+    3.8,
+    9.3
    ],
    "render": 1,
-   "there": "Edge of the screen, bench end with legs, rolled mat, straw",
-   "says": "Bench end as rich; screen mostly out of frame",
-   "score": 92
+   "there": "Foot of the screen, bench leg, mat edge, loose straw",
+   "says": "Equal in form, edges and weave; neither is richer",
+   "score": 98
   },
   {
    "square": "C2",
    "shows": "Bench front, patterned floor mat, bound rim of the hatch with a lantern below",
    "ours": [
-    2,
-    6,
-    6,
-    10
+    3,
+    5.6,
+    7,
+    8.3
    ],
    "render": 1,
-   "there": "Bench front with blanket, mat, closed bound hatch",
-   "says": "Richer in form and textile; hatch rim well made",
-   "score": 100
+   "there": "Bench, patterned mat, the hatch closed by a bound reed lid",
+   "says": "Bound rim, pole and weave as rich",
+   "score": 97
   },
   {
    "square": "C3",
    "shows": "Floor mat with its diamond weave, hatch rim, scroll basket, paint spots",
    "ours": [
-    4,
-    6.7,
-    7.4,
+    3.6,
+    7,
+    6.8,
     10
    ],
    "render": 1,
-   "there": "Diamond mat, hatch rim, lidded basket, bits on the floor",
-   "says": "Mat equal; the paint spots are flat hard-edged polygons like confetti",
+   "there": "Patterned floor mat, hatch lid rim, paint spots",
+   "says": "Weave equal; the paint spots are a few flat hard polygons that read as scraps",
    "score": 93
   },
   {
    "square": "C4",
    "shows": "Lidded woven basket, paint pots, brushes, rag on the cane floor edge; wall foot",
    "ours": [
-    6.6,
-    7,
+    6.9,
+    6.8,
     9.2,
-    10
+    9.8
    ],
    "render": 1,
-   "there": "Lidded woven basket, two bound rolls, straw on the cane floor",
-   "says": "Basket equal; the rolls are smooth featureless brown tubes, read as plastic pipe; pots, brushes and rag are the game's own",
-   "score": 82
+   "there": "Lidded woven basket, straw, table legs, mat",
+   "says": "Basket equal; pots and brushes are loose things",
+   "score": 98
   }
  ],
- "whole_sha": "043c911407bf080e6817b23e2495a34e89374cb73b9fa9b2ca277eb7c6a0e077"
+ "whole_sha": "6ae5bef7ce02819993cf8211374f031573b87bb91ed67647afb2d979cece49e4"
 }

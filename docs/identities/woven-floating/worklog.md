@@ -39,6 +39,11 @@
 - **`tools/furnished.py` knows books by their title,** and new items of the kits. It had asked for the short list.
 - **Six cold readers.** Good pictures of 40: 11, 17, 27, 27, 28, 33. What each said is in `draft/seen.json`.
 
+- **Squares, three readings.** Fresh readers scored each study's twelve squares beside ours. What came up most often was cured first, in the shared parts: leather that creases, lit hide with its stitches, strewn straw, painted friezes and faces, fish and herbs with scales and leaves, the weave of the basket house and the fish fences, round lashings. Each is in `kits/core` with its row in the solved coverings.
+- **Corners are filled by models of their own.** A room's shell has a limit of 40,000 triangles, and four rooms stood at it. `kits/woven-reed/dress.py` holds nine heavy things in the detail of something seen close, and a hook sets them where the room wants them. The rooms gained the most from this, 5 to 11 points.
+- **A ring drawn as a bar.** `cover.bundle` sampled an untied path at three points, so the rims of a skull's sockets were rods across them. It keeps the path's own bends now.
+- **The rib hall has no study of its own kind.** `woven-hall-inside` came with the brief and shows a hall of wattle and thatch. One was to be made from our own picture at about 20:00, and the Fal account had no credit left. Its verdict is against another building.
+
 ## Left at 90
 
 - The mat's lozenge is still on many walls inside; outside, `wicker` has taken its place on the basket hall.

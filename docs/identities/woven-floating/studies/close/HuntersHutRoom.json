@@ -5,11 +5,11 @@
   "leviathan-camp-8.jpg"
  ],
  "renders_sha": [
-  "105c5956fe88d16ae96c0da9f08503852c5f86264b753c26b9c3212584c62079"
+  "02e93b0f79c9a6e00824deed3992838f9527c4d28fa334eca10c7ad35cbc59d8"
  ],
  "whole": {
-  "says": "Ours is a full, well made room close to the study. Short on roof construction, lashings, torn cloth and matting, wall-foot earth, fur detail and floor.",
-  "score": 84
+  "says": "Ours is as full and warm a hut with mats, beds, baskets and hanging bunches; the study is richer in roof build, worn surfaces, mud at the wall foot, soft layered cloth and two-toned pelts, where ours has stretched stripes and flat orange hides",
+  "score": 82
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     2.8
    ],
    "render": 1,
-   "there": "Vertical reed roof and wall, rafters, rail, hung herbs on a rope",
-   "says": "Study roof has slat courses on purlins and a woven-bound post head; ours roof is the same ridged reed as the wall, post texture smeared, no head binding here.",
-   "score": 78
+   "there": "our roof and wall with rafters and rope lines behind hanging bunches",
+   "says": "the study has thin reed slats, several rails and a bound post head; ours is broad smeared stripes from roof into wall, smooth rafters and hardly any lashing",
+   "score": 70
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Hide lamp, two hung fish, rope line, roof",
-   "says": "Lamp nearly as rich; fish not counted (game's own). Roof has few cross rails and no lashings.",
-   "score": 83
+   "there": "our amber lamp, hanging fish shapes on a cord, roof and wall",
+   "says": "lamp nearly as well made but plainer in its metal and leather; the roof behind is stripes with few rails and no rope bindings",
+   "score": 76
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "Lamp, herb bunches on rope, one rafter, plain reed roof",
-   "says": "Herbs as full. Rafters and rails fewer, no lashings, roof flat reed; window head mostly absent from this crop.",
-   "score": 78
+   "there": "our lamp, hanging bunches on a cord, rafter and roof",
+   "says": "bunches are full; the study's roof has rails, rafters and lashings in depth, ours one rafter over a flat striped dome",
+   "score": 74
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Rafter, rail, window frame top, rope wraps",
-   "says": "Frame as good. Wraps are smooth brown hoops standing off the timber, no woven post head, roof without slat courses.",
-   "score": 82
+   "there": "our window head, rafter meeting post with rope loops",
+   "says": "window binding is as good; the study's post head and layered rails are crisper, ours roof stripes are stretched and the rope loops are smooth bands",
+   "score": 80
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.4
    ],
    "render": 1,
-   "there": "Reed wall, rail, post with strap, hide",
-   "says": "Wall and rail close; post wrap is a small plain strap, not woven, and the post grain is blurred.",
-   "score": 85
+   "there": "our reed wall with rails, a slung mat roll, rope and hide",
+   "says": "ours is at least as full; reeds are soft and blurred, post smoother, and no earth banked at the wall foot",
+   "score": 89
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.9
    ],
    "render": 1,
-   "there": "Rope coil, fish trap, tooth necklace, sack and pots",
-   "says": "As full and varied as the study's corner; wall foot meets floor without earth. Weapons not counted.",
-   "score": 93
+   "there": "our wall with rope coil, fish trap, lidded and open baskets and a tall pot",
+   "says": "as rich or richer in woven ware; wall foot lacks the study's banked earth and growth",
+   "score": 92
   },
   {
    "square": "B3",
@@ -106,8 +106,8 @@
     6.8
    ],
    "render": 1,
-   "there": "Hide on frame, rolled mat, rope, hung gourds, window",
-   "says": "Frame hide is a flat cut-out with short stubs for lacing, not strung taut to the frame; mat roll faceted.",
+   "there": "our laced hide on a pole frame, mat roll, window and wall",
+   "says": "frame and roll are good; the pelt is one flat orange sheet with a printed stripe, lacing hard to see",
    "score": 82
   },
   {
@@ -120,9 +120,9 @@
     5.6
    ],
    "render": 1,
-   "there": "Reed-bound window frame with lattice, post, wall",
-   "says": "Window frame as good; post texture smeared and its wrap plain or out of place.",
-   "score": 89
+   "there": "our bound reed window frame, lattice, post and reed wall",
+   "says": "window frame is equal; reed wall and post textures are stretched and soft, the post knot less fine",
+   "score": 88
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "Bed with reed edge, twill mat, rolls, pelt, straw",
-   "says": "Bed and weave close; roll is polygonal, no sacking throw, no earth at the wall foot.",
-   "score": 85
+   "there": "our bed of twill mat with a rolled mat, hide and straw",
+   "says": "bed and roll are nearly equal; roll end is octagonal, no rumpled sacking throw, and the floor is flat red with stick straw",
+   "score": 86
   },
   {
    "square": "C2",
@@ -148,8 +148,8 @@
     10
    ],
    "render": 1,
-   "there": "Straw, woven floor mat, woven-topped table",
-   "says": "No torn fringed burlap or slat matting; table is a stacked disc without the lashed pole rim; floor smooth glossy red clay. Loose things not counted.",
+   "there": "our low octagon table, straw, floor mat and bed edge",
+   "says": "the study's table is slats in a bound cane rim over torn burlap and trodden mud; ours is a plain woven disc with stacked thin edges on a flat red floor",
    "score": 70
   },
   {
@@ -162,8 +162,8 @@
     10
    ],
    "render": 1,
-   "there": "Table, floor mat, straw, bed edge",
-   "says": "Mat is flat and hard edged, no frayed cloth, table rim reads as stacked sheets, straw thin over bare smooth floor.",
+   "there": "our table, floor mat, straw and bed",
+   "says": "the study's frayed cloth, split-reed floor and litter are much richer than flat red earth, repeating straw and a hard-edged mat",
    "score": 70
   },
   {
@@ -176,10 +176,10 @@
     9.9
    ],
    "render": 1,
-   "there": "Orange pelt over bed, straw, wall",
-   "says": "Pelt is one flat orange with a dark stripe, no pale fur edge or folds, no sacking under it, no wall-foot earth.",
-   "score": 70
+   "there": "our bed with a hide over it, straw and wall",
+   "says": "the study has a two-toned pelt with folds over a frayed sacking cover; ours is one even orange slab with a cut edge and a shadow stripe",
+   "score": 66
   }
  ],
- "whole_sha": "4a58978940512d82d326c41145e8f2aec4ea862ad6fd203b963108e4d49136e0"
+ "whole_sha": "add2cd510978cb6cb9fef9444cd8d36b0df2f06fcfce9d8635a2fbb6647696d9"
 }

@@ -56,7 +56,7 @@ def blanket(P, l=1.9, w=.84, h=.36, row="teal", seed=0, long=.58, over=.30, tone
             t = i/n
             push = max(0., 1-t/.42)**1.4                     # the folds at its head
             x = x0+(x1-x0)*t+.16*math.sin(2.2*b+f[0])*(1-t)**2+.05*math.sin(5*b+f[4])*(1-t)-.03*t*math.sin(5*b+f[2])
-            fold = max(0., math.sin(17*t+f[1]+1.4*math.sin(3*b+f[2])))**1.5*push*.085+max(0., math.sin(9*b+5*t+f[3]))**2*.018
+            fold = max(0., math.sin(17*t+f[1]+1.4*math.sin(3*b+f[2])))**1.5*push*.085+max(0., math.sin(9*b+5*t+f[3]))**2*.030+max(0., math.sin(6*t-7*b+f[1]))**3*.026
             y, z = w/2-.05-s, h+.058+fold
             if y < -w/2-.01:
                 d = -w/2-.01-y
@@ -86,7 +86,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     way = way or (lambda x, y: Z)
     at_ = _cell("skin")
     t = np.asarray(tone, float)
-    t = t/t.max()*(.42+.55*t.max())*V(.80, 1.0, 1.24)       # a tone over a brown skin
+    t = t/t.max()*(.40+.46*t.max())*V(.80, 1.0, 1.24)       # a tone over a brown skin
     A, B = np.linspace(0, 1, 8), np.linspace(0, 1, 11)
     w, l = w*1.22, l*1.10                                    # the sheet's cell holds a margin round the skin
     curl = lambda a, b: .004+.030*max(0, abs(2*a-1)-.45)**1.5*(1+math.sin(b*19+seed))+.012*max(0, abs(2*b-1)-.7)
@@ -94,7 +94,7 @@ def pelt(m, P, at, w=.8, l=1.1, tone=(.42, .28, .18), seed=0, way=None, fur=True
     N = np.array([[unit(np.asarray(way((a-.5)*w, (.5-b)*l), float)) for a in A] for b in B])
     H = np.array([[curl(a, b) for a in A] for b in B])[..., None]
     UV = np.array([[at_(a, b) for a in A] for b in B])
-    C = np.array([[t*(.86+.16*math.sin(a*7+seed)*math.sin(b*9+2*seed))*(1. if fur else 1.25) for a in A] for b in B])
+    C = np.array([[t*(.80+.20*math.sin(a*7+seed)*math.sin(b*9+2*seed)+.10*math.sin(a*17+b*13+seed))*(1. if fur else 1.25) for a in A] for b in B])
     G = P_+N*(H+.010)
     face = np.cross(G[5, 4]-G[5, 3], G[6, 3]-G[5, 3]) @ N[5, 3] > 0
     m.grid(P.soft, G, UV, C, True, flip=not face)
@@ -144,17 +144,11 @@ def pearled(m, P, T, z0=.98, z1=1.26, seed=0, off=-.05, n=150):
     G = np.array([[T.at(a, T.height(z), off-d-.008*math.sin(9*a+3*z)) for a in A] for z, d in ((z0-.03, 0), (z0, .035), ((z0+z1)/2, .045), (z1, .035), (z1+.03, 0))])
     c = np.array([[V(.24, .175, .13)*k*(.85+.2*math.sin(5*a)) for a in A] for k in (.4, .9, 1.05, .95, .5)])
     m.grid(P.earth, G, np.array([[(a*T.r/3, i*.05) for a in A] for i in range(5)]), c, True, flip=True)
-    st = P.skin
-    for i in range(n):
-        a, z, r = TAU*(i+g.uniform(0, .8))/n, g.uniform(z0+.07, z1-.07), g.uniform(.030, .072)
-        p, o = T.at(a, T.height(z), off-.056), -T.out(a, T.height(z))
-        x = V(-math.sin(a), math.cos(a), 0)
-        y = np.cross(o, x)
-        e = [p+(x*math.cos(q)*g.uniform(.6, 1.2)+y*math.sin(q)*g.uniform(.6, 1.2))*r for q in np.linspace(0, TAU, 6+i % 3)[:-1]]
-        e = e if np.cross(e[1]-e[0], e[2]-e[1]) @ o > 0 else e[::-1]
-        t = (V(.46, .66, .64), V(.70, .52, .56), V(.72, .66, .50), V(.50, .54, .68))[i % 4]*g.uniform(.6, 1.05)
-        k = int(g.integers(5))
-        m.poly(st.mat, e, [((k+.5+(q-p) @ x*2)/5, st.v("shell", .6+(q-p) @ y*2)) for q in e], t)
+    from things import valve
+    for i in range(n):                                        # whole valves bedded in it, belly out, their rims in the clay
+        a, z, r = TAU*(i+g.uniform(0, .7))/n, g.uniform(z0+.08, z1-.10), g.uniform(.042, .066)
+        o = -T.out(a, T.height(z))
+        valve(m, P, T.at(a, T.height(z), off-.040)-Z*r*.8, o, Z+V(*g.normal(0, .5, 3)), r, seed*7+i, (V(.80, 1.0, .98), V(1., .84, .86), V(1., .95, .80), V(.80, .84, 1.))[i % 4]*g.uniform(.72, 1.05))
     return m
 
 
@@ -294,13 +288,14 @@ def _leaf(m, P, p, yaw, seed):
     w, h = g.uniform(.24, .32), g.uniform(.34, .46)
     f = g.uniform(0, TAU, 4)
     S = lambda u, t: p+x*((u-.5)*w*(1+.05*math.sin(9*t+f[0])*(1 if u > .5 else -1))+.012*math.sin(17*t+f[1])*abs(2*u-1))-Z*(h*t*(1+.06*math.sin(7*u+f[2])))+y*(.045*math.sin(t*3+seed)+.022*math.sin(u*6)+.05*max(0, t-.75)*math.sin(4*u+f[3]))
-    n = 6
-    G = np.array([[S(u, t) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 5)])
+    n, rag = 10, g.normal(0, 1, (2, 12))                    # its edge was torn, never cut
+    edge = lambda u, t, i, j: S(min(1, max(0, u))+(.022*rag[0, j % 12]*(1 if u in (0, 1) else 0)), t+(.020*rag[1, i % 12]*(1 if t in (0, 1) else 0)))
+    G = np.array([[edge(u, t, i, j) for i, u in enumerate(np.linspace(0, 1, n+1))] for j, t in enumerate(np.linspace(0, 1, 9))])
     v = P.skin.v
-    UV = np.array([[(u*w+g.random()*0, v("hide", .1+.3*t)) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 5)])
+    UV = np.array([[(u*w+g.random()*0, v("hide", .1+.3*t)) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 9)])
     c = V(.72, .60, .42)*g.uniform(.8, 1.05)
     for d in (1, -1):
-        m.grid(P.skin.mat, G+y*.003*d, UV, np.array([[c*(1 if d > 0 else .8)*(.62+.42*min(1, 5*min(u, 1-u, t, 1-t)))*(1-.35*max(0, math.sin(5*u+f[1])*math.sin(6*t+f[2]))) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 5)]), True, flip=d > 0)
+        m.grid(P.skin.mat, G+y*.003*d, UV, np.array([[c*(1 if d > 0 else .8)*(.62+.42*min(1, 5*min(u, 1-u, t, 1-t)))*(1-.35*max(0, math.sin(5*u+f[1])*math.sin(6*t+f[2]))) for u in np.linspace(0, 1, n+1)] for t in np.linspace(0, 1, 9)]), True, flip=d > 0)
     paint = P.paints and seed % 3 == 0
     for d in (1, -1):
         if paint:
@@ -311,11 +306,11 @@ def _leaf(m, P, p, yaw, seed):
                     e = e if (np.cross(e[1]-e[0], e[2]-e[1]) @ y)*d > 0 else e[::-1]
                     m.poly(P.skin.mat, e, [(.02*j_, v("hide", .2+.02*j_)) for j_ in range(len(e))], np.asarray(P.paints[(seed+i*2) % 5])*.6)
         else:
-            for t in np.arange(.14, .88, .085):
+            for t in np.arange(.14, .88, .066):
                 u, u1 = .12, g.uniform(.6, .9)               # words: runs of unlike length, some with a tall stroke or a tail
                 while u < u1:
-                    w_, r_ = g.uniform(.035, .11), g.random()
-                    a_, b_ = (t-.022 if r_ < .35 else t-.004), (t+.026 if r_ > .75 else t+.009)
+                    w_, r_ = g.uniform(.030, .095), g.random()
+                    a_, b_ = (t-.015 if r_ < .35 else t-.003), (t+.016 if r_ > .75 else t+.005)
                     e = [S(u, t+g.uniform(-.004, .004)), S(u+w_*.45, a_), S(u+w_, t+.002), S(u+w_*.55, b_)]
                     e = [q+y*.007*d for q in e]
                     e = e if (np.cross(e[1]-e[0], e[2]-e[0]) @ y)*d > 0 else e[::-1]
@@ -449,9 +444,10 @@ def spatter(m, P, at, spread=.5, n=20, z=.022, seed=0):
     g = np.random.default_rng(seed)
     C = P.paints[:-1] or ((.6, .3, .2),)
     for i in range(n):
-        p, r = V(*(np.asarray(at, float)+g.normal(0, spread, 2)), z), g.uniform(.01, .048)
-        e = [p+spin(a)*r*g.uniform(.6, 1.2) for a in np.linspace(0, TAU, 7)[:-1]]
-        m.poly(P.skin.mat, e, [(.1+q[0]*.2, P.skin.v("hide", .5+.2*math.sin(q[1]))) for q in e], np.asarray(C[i % len(C)])*.85)
+        p, r = V(*(np.asarray(at, float)+g.normal(0, spread, 2)), z), g.uniform(.05, 1)**2*.030+.003
+        k, d = g.uniform(.6, 1.7), g.uniform(0, TAU)          # drops, most of them small, some drawn out where a foot slid
+        e = [p+(spin(d)*math.cos(a)*k+spin(d+TAU/4)*math.sin(a))*r*g.uniform(.8, 1.12) for a in np.linspace(0, TAU, 11)[:-1]]
+        m.poly(P.skin.mat, e, [(.1+q[0]*.2, P.skin.v("hide", .5+.2*math.sin(q[1]))) for q in e], np.asarray(C[i % len(C)])*g.uniform(.45, .75))
 
 
 def scrolls(P, r=.17, h=.34, n=9, seed=0):

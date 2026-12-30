@@ -422,13 +422,14 @@ def shell_room():
     r = Room("ShellRoom", "A jeweller's dome", m, (2.3, 2.3), 3.8, "the eldest jeweller", "shop", "a jeweller cuts pearl on a dry ledge round open water, over her own clams", "tower-and-shell")
     r.door("shell-dome", *ends[0], "LeafMat", "out to the plank")
     T = W.Turn(R, SHELL["h"]-.24, "dome")
-    L_.pearled(m, P, T, 1.00, 1.26, 5, n=48)
+    L_.pearled(m, P, T, 1.00, 1.26, 5, n=15)
     for i, (q, t_, w_, d_) in enumerate(((2.95, .5, 1.1, .7), (.35, 1.9, 1.0, .7))):
         W.torn_mat(m, P, W.spin(q)[:2]*(R-.95), q+t_, w_, d_, .016, 51+i, (.8, .6)[i])
     for i, (a, k) in enumerate(((.6, 2), (1.3, 2))):
         m.add(L_.clams(P, .95+.1*i, k, i), W.spin(a)*(w-.42)+Z*-.12, a)
-    m.add(L_.shell_heap(P, .46, .20, 13, 3), W.spin(3.18)*(R-.55))
-    m.add(L_.shell_heap(P, .30, .13, 3, 5), W.spin(.28)*(R-.40))
+    r.dress("Shells", *L_.wall(T, 3.18, .02, .10)), r.dress("Shells", *L_.wall(T, .20, .02, .10))
+    for z_, n_, s_ in ((-.16, 26, 3), (-.55, 34, 5), (-1.15, 26, 8)):          # what grows on the wall of the pool
+        TH.moss_on(m, P, [W.spin(q)*R*.975+Z*z_ for q in np.linspace(0, TAU, 30)], n_, s_, (.25, .70), (.30, .70), 1.3)
     for i, (a, what) in enumerate(((1.06, ("shell", "shell", "shell")), (2.32, ("shell", "bag", "coil")), (.15, ("shell", "net")))):
         m.add(L_.pegs(P, 1.0 if len(what) == 3 else .7, what, 3+i), *L_.wall(T, a, 1.86, .20))
     for i, (a, z) in enumerate(((1.18, 2.7),)):

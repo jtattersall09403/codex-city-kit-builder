@@ -137,7 +137,7 @@ def skull(P, l=2.6, seed=0, gape=.42, teeth=True):
     for s in (-1, 1):                                       # each socket, the window behind it, and a nostril: a rim of bone round the dark
         for q, e, a_, b_, r, deep in SOCKETS:
             k0 = math.acos(e)
-            ring = [V(s, 1, 1)*V(*top(q+a_*math.cos(k), max(.02, math.cos(min(1.5, max(.06, k0+b_*math.sin(k)))))))*V(1.02, 1, 1) for k in np.linspace(0, TAU, 25)]          # the rim lies on the bone all the way round
+            ring = [V(s, 1, 1)*V(*top(q+a_*math.cos(k), max(.02, math.cos(min(1.5, max(.06, k0+b_*math.sin(k)))))))*V(1.02, 1, 1) for k in np.linspace(0, TAU, 25 if l > 1.5 else 11)]          # the rim lies on the bone all the way round
             c = np.mean(ring[:-1], 0)
             n_ = unit(V(s*(e**1.2+.25), .05, math.sqrt(1-e*e)+.10))
             cover.bundle(m, ring, r*l*.48, P.skin, tie=9, sides=6, row="bone", col=BONE*V(1., .93, .80)*.80, rope=0, pinch=.94, seed=seed+int(q*99))

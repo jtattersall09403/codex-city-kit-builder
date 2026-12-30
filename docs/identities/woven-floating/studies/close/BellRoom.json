@@ -5,11 +5,11 @@
   "book-bells-6.jpg"
  ],
  "renders_sha": [
-  "ac4f0ccfaa0683c7d012a168e8cd4b3d8514201bb1f81d72a1f20ec3af23b005"
+  "f9600dc3d7917938507da185970555e1a549ac158c777744b0dfe23b994d0758"
  ],
  "whole": {
-  "says": "Very close in shelving, lanterns, chair and rug. The frieze's flaking reads as pixel speckle on stark white, the lanterns burn out, the ceiling lacks cracks and the rug its fringe",
-  "score": 90
+  "says": "Very close and as full. Ours lacks the dark cracked vault, has flat brown blots for flaking on the frieze and no fringe on the rug",
+  "score": 94
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.3
    ],
    "render": 1,
-   "there": "Painted frieze with figures, birds, fish, boats between roll mouldings, flaked patches, cracked wall",
-   "says": "Ours has more figures; study richer in wear: ours' flaking is hard speckled brown pixel holes, and the paint is flat on stark white",
-   "score": 88
+   "there": "Painted frieze of boats, birds and figures with flaked patches, wood rail, cracked plaster wall",
+   "says": "Figures as rich or richer; the flaked patches are flat hard-edged brown blots that read as stains, with no broken plaster depth",
+   "score": 93
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     2.9
    ],
    "render": 1,
-   "there": "Frieze, moulding, faceted lantern, ceiling",
-   "says": "Study richer: cracked and sooted ceiling, lantern panels with dark and amber contrast; ours lantern is blown to pale cream and the frieze speckled",
-   "score": 86
+   "there": "Frieze, two wood mouldings, faceted lantern, plaster above",
+   "says": "The vault above is nearly smooth where the study's is deeply cracked and shaded; lantern panes washed out to one tone",
+   "score": 91
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3
    ],
    "render": 1,
-   "there": "Frieze between two lanterns, shelf post tops",
-   "says": "Study richer in depth and wear: crazed ceiling, painted surface with cracks; ours speckle noise and washed-out lanterns",
-   "score": 86
+   "there": "Frieze with boats and birds between two lanterns, mouldings, shelf posts",
+   "says": "Frieze rich; vault plain and lantern glass flat, flaking as flat blots",
+   "score": 91
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3
    ],
    "render": 1,
-   "there": "Frieze, hanging lantern, post tops",
-   "says": "Study richer: paint worn into the plaster, painted beetle; ours ragged speckle cut-outs and a washed-out lantern",
-   "score": 86
+   "there": "Frieze with figure and boat, hanging lantern and cord, shelf posts",
+   "says": "Equal figures and fittings; blots flat, lantern glass washed out",
+   "score": 93
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.4
    ],
    "render": 1,
-   "there": "The round mouth lashed shut with a rope wheel over matting, cane ring",
-   "says": "Well made and deep; the study's rim is richer in gloss and wear, ours ring is uniform striped bands",
-   "score": 92
+   "there": "The mouth lashed shut: a round bound reed ring with a woven panel and ropes (the stair left out)",
+   "says": "Rich rope and ring; the ring's layered edge shows as flat stripes and the closure sits shallow, without the study's thick glossy rim",
+   "score": 93
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     6.7
    ],
    "render": 1,
-   "there": "Pole shelving with stand-in books, cracked wall, edge of the lashed mouth",
-   "says": "Shelf work and wall as good; books and pots are the game's own",
-   "score": 95
+   "there": "Pole shelving with book blocks beside the hatch, cracked wall",
+   "says": "Shelf work as rich; books are plain stand-ins and not counted",
+   "score": 97
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7
    ],
    "render": 1,
-   "there": "Back shelf unit, table with two candles, chair back",
-   "says": "Equal in joinery and wall; loose things not counted",
-   "score": 98
+   "there": "Back shelf unit, writing table with candles, chair back",
+   "says": "Equal build, grain and lashings",
+   "score": 97
   },
   {
    "square": "B4",
@@ -120,8 +120,8 @@
     6.8
    ],
    "render": 1,
-   "there": "Right shelving of lashed poles and cane slats with stand-ins",
-   "says": "Equal in form, lashing and wear",
+   "there": "Right shelving of poles and slats with books and lidded pieces",
+   "says": "Equal lashed poles and slats",
    "score": 97
   },
   {
@@ -134,9 +134,9 @@
     10
    ],
    "render": 1,
-   "there": "Cracked earth floor, shelf foot, rug edge with a plain hem",
-   "says": "Study richer: fringed rug edge and more broken floor detail; ours hem is a flat strip and the corner very dark",
-   "score": 90
+   "there": "Cracked earth floor, shelf foot, rug edge, foot of the lashed ring",
+   "says": "Floor cracks good; the rug ends in a plain tan strip with no fringe",
+   "score": 92
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Diamond rug, chair leg, straw",
-   "says": "Weave equal; study has the fringe, ours a flat hem; straw reads as thin lines",
-   "score": 93
+   "there": "Woven diamond rug, straw, chair leg",
+   "says": "Weave as fine; no fringe at the edge",
+   "score": 95
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Rug, chair leg, floor edge, loose straw",
-   "says": "Weave equal; no fringe, and the straw is a flat tangle of hair-thin lines lying like scratches",
-   "score": 91
+   "there": "Rug, chair leg, straw, floor edge and shelf foot",
+   "says": "Weave equal; rug edge a plain strip",
+   "score": 95
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "Lower shelves, rug edge and floor",
-   "says": "Study richer: fringe on the rug; ours lower shelves mostly bare slats (their goods are the game's own) and the hem flat",
-   "score": 91
+   "there": "Lower shelves, rug edge, floor",
+   "says": "Shelf work equal, lower shelves bare where the study's hold a box and papers (loose); rug has no fringe",
+   "score": 93
   }
  ],
- "whole_sha": "a1c9af3e43b039983fa62ee4ba66a721586cfef0fcdba7fb7b5700f802340f70"
+ "whole_sha": "4893fc3da5cfd1233fa45896bfe44b496858bfa087c311db13c6bffbdbd37097"
 }

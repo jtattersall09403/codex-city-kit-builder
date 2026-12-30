@@ -198,7 +198,7 @@ def sewn(m, P, at, way, polys, tones, seed=0, cell=.34, stitch=.13, edge=.52, pu
         C = np.asarray(tone, float)[None]*k[:, None]
         if col is not None:
             C = C*np.array([np.ones(3)*col(x, y, p) for (x, y), p in zip(flat, X)])
-        UV = np.column_stack((f0+flat[:, 0]/st.metres, st.v("hide", .06+.88*np.abs(((flat[:, 1]*.9+f1) % 2)-1))))
+        UV = np.column_stack((f0+flat[:, 0]/st.metres*1.6, st.v("hide", .06+.88*np.abs(((flat[:, 1]*1.45+f1) % 2)-1))))          # small beasts: their grain is finer than the sheet's own scale
         for t in range(0, len(flat), 3):
             s = slice(t, t+3)
             if np.cross(X[t+1]-X[t], X[t+2]-X[t]) @ N[t] < 0:
