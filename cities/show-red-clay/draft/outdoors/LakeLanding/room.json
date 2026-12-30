@@ -40,26 +40,10 @@
  "fires": [],
  "reserves": [
   {
-   "role": "store",
-   "id": "net-spot",
-   "position": [
-    5.0,
-    -4.093,
-    0.0,
-    2.9671
-   ],
-   "extent": [
-    3.498,
-    0.305,
-    1.76
-   ],
-   "built": false
-  },
-  {
    "role": "seat",
    "id": "net-stool-spot",
    "position": [
-    3.2,
+    3.4,
     -4.3,
     0.0,
     2.7925
@@ -75,8 +59,8 @@
    "role": "store",
    "id": "fish-spot",
    "position": [
-    2.3,
-    -3.9,
+    2.4,
+    -4.073,
     0.0,
     0.0
    ],
@@ -180,22 +164,6 @@
     0.743,
     0.732,
     0.985
-   ],
-   "built": false
-  },
-  {
-   "role": "store",
-   "id": "frame-spot",
-   "position": [
-    9.127,
-    -4.7,
-    0.0,
-    2.9671
-   ],
-   "extent": [
-    2.544,
-    2.709,
-    2.545
    ],
    "built": false
   }

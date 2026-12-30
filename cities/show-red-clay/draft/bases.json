@@ -56,7 +56,7 @@
    0,
    9,
    9,
-   21
+   22
   ]
  },
  "ARGRcBowl": {
@@ -80,7 +80,7 @@
    0,
    9,
    9,
-   17
+   18
   ]
  },
  "ARGRcRawBowl": {
@@ -145,7 +145,7 @@
  },
  "ARGRcHungEel": {
   "model": "Argonia\\RedClay\\ARGRcHungEel.nif",
-  "sig": "MISC",
+  "sig": "FLOR",
   "obnd": [
    -3,
    -3,
@@ -161,22 +161,118 @@
   "obnd": [
    -10,
    -10,
-   -44,
-   7,
-   4,
-   3
+   -45,
+   11,
+   11,
+   5
   ]
  },
  "ARGRcBunchMadder": {
   "model": "Argonia\\RedClay\\ARGRcBunchMadder.nif",
   "sig": "FLOR",
   "obnd": [
+   -9,
+   -8,
+   -45,
+   10,
+   9,
+   4
+  ]
+ },
+ "ARGRcPotPlain": {
+  "model": "Argonia\\RedClay\\ARGRcPotPlain.nif",
+  "sig": "MISC",
+  "obnd": [
+   -10,
+   -9,
+   0,
+   10,
+   9,
+   15
+  ]
+ },
+ "ARGRcBowlPlain": {
+  "model": "Argonia\\RedClay\\ARGRcBowlPlain.nif",
+  "sig": "MISC",
+  "obnd": [
    -10,
    -10,
-   -44,
+   0,
+   10,
+   10,
+   7
+  ]
+ },
+ "ARGRcJug": {
+  "model": "Argonia\\RedClay\\ARGRcJug.nif",
+  "sig": "MISC",
+  "obnd": [
+   -9,
+   -9,
+   0,
+   11,
+   9,
+   21
+  ]
+ },
+ "ARGRcJarGreen": {
+  "model": "Argonia\\RedClay\\ARGRcJarGreen.nif",
+  "sig": "MISC",
+  "obnd": [
+   -7,
+   -7,
+   0,
    7,
-   4,
-   3
+   7,
+   17
+  ]
+ },
+ "ARGRcGourd": {
+  "model": "Argonia\\RedClay\\ARGRcGourd.nif",
+  "sig": "MISC",
+  "obnd": [
+   -7,
+   -7,
+   0,
+   7,
+   7,
+   18
+  ]
+ },
+ "ARGRcDyeRed": {
+  "model": "Argonia\\RedClay\\ARGRcDyeRed.nif",
+  "sig": "MISC",
+  "obnd": [
+   -15,
+   -13,
+   0,
+   12,
+   14,
+   10
+  ]
+ },
+ "ARGRcDyeYellow": {
+  "model": "Argonia\\RedClay\\ARGRcDyeYellow.nif",
+  "sig": "MISC",
+  "obnd": [
+   -15,
+   -11,
+   0,
+   10,
+   12,
+   10
+  ]
+ },
+ "ARGRcDyeBlue": {
+  "model": "Argonia\\RedClay\\ARGRcDyeBlue.nif",
+  "sig": "MISC",
+  "obnd": [
+   -11,
+   -15,
+   0,
+   15,
+   13,
+   10
   ]
  },
  "ARGRcPotterHouse": {
@@ -186,9 +282,21 @@
    -353,
    -334,
    -14,
-   289,
+   290,
    518,
-   333
+   292
+  ]
+ },
+ "ARGRcPotterHouseThings": {
+  "model": "Argonia\\RedClay\\ARGRcPotterHouseThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -338,
+   -183,
+   -1,
+   176,
+   229,
+   46
   ]
  },
  "ARGRcDyeShop": {
@@ -196,11 +304,23 @@
   "sig": "STAT",
   "obnd": [
    -305,
-   -311,
+   -312,
    -14,
    273,
    497,
-   290
+   253
+  ]
+ },
+ "ARGRcDyeShopThings": {
+  "model": "Argonia\\RedClay\\ARGRcDyeShopThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -149,
+   -158,
+   -1,
+   145,
+   389,
+   86
   ]
  },
  "ARGRcKiln": {
@@ -212,7 +332,19 @@
    -464,
    1532,
    1276,
-   510
+   482
+  ]
+ },
+ "ARGRcKilnThings": {
+  "model": "Argonia\\RedClay\\ARGRcKilnThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   147,
+   -246,
+   -177,
+   1399,
+   794,
+   131
   ]
  },
  "ARGRcWallRoom": {
@@ -227,16 +359,40 @@
    218
   ]
  },
+ "ARGRcWallRoomThings": {
+  "model": "Argonia\\RedClay\\ARGRcWallRoomThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -417,
+   -268,
+   -1,
+   553,
+   147,
+   115
+  ]
+ },
  "ARGRcBuriedStreet": {
   "model": "Argonia\\RedClay\\ARGRcBuriedStreet.nif",
   "sig": "STAT",
   "obnd": [
    -433,
    -524,
-   -33,
+   -75,
    890,
    1625,
-   362
+   344
+  ]
+ },
+ "ARGRcBuriedStreetThings": {
+  "model": "Argonia\\RedClay\\ARGRcBuriedStreetThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   331,
+   502,
+   -20,
+   518,
+   1321,
+   76
   ]
  },
  "ARGRcBurrow": {
@@ -247,8 +403,20 @@
    -493,
    -316,
    1155,
-   1286,
-   255
+   1352,
+   245
+  ]
+ },
+ "ARGRcBurrowThings": {
+  "model": "Argonia\\RedClay\\ARGRcBurrowThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -242,
+   -213,
+   -162,
+   1055,
+   1236,
+   71
   ]
  },
  "ARGRcHerbHouse": {
@@ -260,7 +428,19 @@
    -14,
    281,
    286,
-   329
+   333
+  ]
+ },
+ "ARGRcHerbHouseThings": {
+  "model": "Argonia\\RedClay\\ARGRcHerbHouseThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -225,
+   -140,
+   -1,
+   129,
+   193,
+   68
   ]
  },
  "ARGRcStoneHall": {
@@ -271,67 +451,79 @@
    -319,
    -14,
    350,
-   289,
+   290,
    263
+  ]
+ },
+ "ARGRcStoneHallThings": {
+  "model": "Argonia\\RedClay\\ARGRcStoneHallThings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -322,
+   -151,
+   -1,
+   242,
+   259,
+   222
   ]
  },
  "ARGRcHillC": {
   "model": "Argonia\\RedClay\\ARGRcHillC.nif",
   "sig": "STAT",
   "obnd": [
-   112,
-   -1088,
-   -72,
-   1243,
-   -46,
-   327
+   110,
+   -1102,
+   -73,
+   1245,
+   -48,
+   338
   ]
  },
  "ARGRcHillB": {
   "model": "Argonia\\RedClay\\ARGRcHillB.nif",
   "sig": "STAT",
   "obnd": [
-   -969,
-   -94,
+   -974,
+   -100,
    -63,
-   161,
-   945,
-   502
+   154,
+   951,
+   505
   ]
  },
  "ARGRcHillD": {
   "model": "Argonia\\RedClay\\ARGRcHillD.nif",
   "sig": "STAT",
   "obnd": [
-   114,
-   -102,
-   -72,
-   1068,
-   926,
-   494
+   115,
+   -103,
+   -73,
+   1070,
+   936,
+   506
   ]
  },
  "ARGRcHillA": {
   "model": "Argonia\\RedClay\\ARGRcHillA.nif",
   "sig": "STAT",
   "obnd": [
-   -962,
-   -1089,
+   -966,
+   -1096,
    -63,
-   170,
-   -46,
-   383
+   167,
+   -53,
+   385
   ]
  },
  "ARGRcPotter": {
   "model": "Argonia\\RedClay\\ARGRcPotter.nif",
   "sig": "STAT",
   "obnd": [
-   -880,
-   -799,
+   -877,
+   -793,
    106,
-   -116,
-   -48,
+   -120,
+   -52,
    537
   ]
  },
@@ -340,22 +532,22 @@
   "sig": "STAT",
   "obnd": [
    42,
-   -459,
+   -451,
    94,
-   549,
+   542,
    22,
-   406
+   405
   ]
  },
  "ARGRcShelter": {
   "model": "Argonia\\RedClay\\ARGRcShelter.nif",
   "sig": "STAT",
   "obnd": [
-   -426,
-   125,
+   -423,
+   130,
    458,
-   111,
-   661,
+   109,
+   659,
    798
   ]
  },
@@ -364,7 +556,7 @@
   "sig": "STAT",
   "obnd": [
    490,
-   -785,
+   -787,
    -176,
    1481,
    336,
@@ -423,10 +615,10 @@
   "model": "Argonia\\RedClay\\ARGRcSmallHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -413,
-   -423,
+   -409,
+   -418,
    288,
-   43,
+   38,
    46,
    649
   ]
@@ -435,11 +627,11 @@
   "model": "Argonia\\RedClay\\ARGRcSideHouse.nif",
   "sig": "STAT",
   "obnd": [
-   110,
-   -79,
+   116,
+   -73,
    287,
-   550,
-   346,
+   547,
+   342,
    642
   ]
  },
@@ -447,11 +639,11 @@
   "model": "Argonia\\RedClay\\ARGRcRoadHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -1224,
-   -1381,
+   -1222,
+   -1377,
    -34,
-   -609,
-   -776,
+   -613,
+   -781,
    369
   ]
  },
@@ -459,12 +651,12 @@
   "model": "Argonia\\RedClay\\ARGRcUpperHouse.nif",
   "sig": "STAT",
   "obnd": [
-   -822,
-   -343,
+   -819,
+   -335,
    94,
    -366,
    230,
-   403
+   402
   ]
  },
  "ARGRcOven": {
@@ -476,7 +668,7 @@
    123,
    -16,
    -585,
-   251
+   256
   ]
  },
  "ARGRcTower": {
@@ -500,7 +692,7 @@
    -41,
    -1272,
    238,
-   44
+   45
   ]
  },
  "ARGRcPoolYellow": {
@@ -512,7 +704,7 @@
    -41,
    -1008,
    155,
-   42
+   43
   ]
  },
  "ARGRcPoolBlue": {
@@ -524,7 +716,7 @@
    -41,
    -1230,
    -89,
-   43
+   45
   ]
  },
  "ARGRcBench": {
@@ -603,11 +795,11 @@
   "model": "Argonia\\RedClay\\ARGRcGranary.nif",
   "sig": "STAT",
   "obnd": [
-   -137,
+   -133,
    -157,
    -29,
    133,
-   135,
+   136,
    324
   ]
  },
@@ -615,19 +807,19 @@
   "model": "Argonia\\RedClay\\ARGRcShards.nif",
   "sig": "STAT",
   "obnd": [
-   -186,
-   -178,
-   -9,
+   -183,
+   -160,
+   -8,
+   164,
    185,
-   183,
-   56
+   54
   ]
  },
  "ARGRcKilnShelf": {
   "model": "Argonia\\RedClay\\ARGRcKilnShelf.nif",
   "sig": "STAT",
   "obnd": [
-   -58,
+   -60,
    -18,
    -8,
    59,
@@ -671,16 +863,52 @@
    43
   ]
  },
+ "ARGRcYardFloor": {
+  "model": "Argonia\\RedClay\\ARGRcYardFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -739,
+   -1703,
+   -11,
+   1356,
+   -751,
+   20
+  ]
+ },
+ "ARGRcPoolFloor": {
+  "model": "Argonia\\RedClay\\ARGRcPoolFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1678,
+   -522,
+   -12,
+   -869,
+   393,
+   13
+  ]
+ },
+ "ARGRcHumpsC": {
+  "model": "Argonia\\RedClay\\ARGRcHumpsC.nif",
+  "sig": "STAT",
+  "obnd": [
+   308,
+   -448,
+   -174,
+   423,
+   -1,
+   120
+  ]
+ },
  "ARGRcHumpsA": {
   "model": "Argonia\\RedClay\\ARGRcHumpsA.nif",
   "sig": "STAT",
   "obnd": [
    -466,
-   -545,
-   -467,
-   337,
-   445,
-   193
+   -549,
+   -466,
+   341,
+   436,
+   195
   ]
  },
  "ARGRcHumpsB": {
@@ -688,47 +916,95 @@
   "sig": "STAT",
   "obnd": [
    -357,
-   407,
-   -496,
-   342,
-   1233,
-   -14
-  ]
- },
- "ARGRcHumpsC": {
-  "model": "Argonia\\RedClay\\ARGRcHumpsC.nif",
-  "sig": "STAT",
-  "obnd": [
-   315,
-   -449,
-   -167,
-   423,
-   -6,
-   120
+   406,
+   -495,
+   338,
+   1236,
+   -12
   ]
  },
  "ARGRcHumpsD": {
   "model": "Argonia\\RedClay\\ARGRcHumpsD.nif",
   "sig": "STAT",
   "obnd": [
-   310,
-   609,
-   -555,
+   309,
+   601,
+   -556,
    1116,
-   1392,
-   -161
+   1391,
+   -157
   ]
  },
  "ARGRcOldDome": {
   "model": "Argonia\\RedClay\\ARGRcOldDome.nif",
   "sig": "STAT",
   "obnd": [
-   -1086,
-   -389,
-   -365,
-   -521,
+   -1079,
+   -381,
+   -358,
+   -528,
    173,
-   201
+   189
+  ]
+ },
+ "ARGRcMouthFloor": {
+  "model": "Argonia\\RedClay\\ARGRcMouthFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -551,
+   -1062,
+   -27,
+   856,
+   -328,
+   31
+  ]
+ },
+ "ARGRcReedBasket": {
+  "model": "Argonia\\RedClay\\ARGRcReedBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -24,
+   -1,
+   24,
+   24,
+   30
+  ]
+ },
+ "ARGRcLidBasket": {
+  "model": "Argonia\\RedClay\\ARGRcLidBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -22,
+   -1,
+   22,
+   22,
+   49
+  ]
+ },
+ "ARGRcYardBucket": {
+  "model": "Argonia\\RedClay\\ARGRcYardBucket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   0,
+   13,
+   13,
+   29
+  ]
+ },
+ "ARGRcYardWood": {
+  "model": "Argonia\\RedClay\\ARGRcYardWood.nif",
+  "sig": "STAT",
+  "obnd": [
+   -36,
+   -27,
+   -2,
+   34,
+   27,
+   25
   ]
  },
  "ARGRcTotem": {
@@ -783,22 +1059,22 @@
   "model": "Argonia\\RedClay\\ARGRcHideRack.nif",
   "sig": "STAT",
   "obnd": [
-   -99,
-   -28,
-   -29,
-   99,
-   32,
-   139
+   -137,
+   -8,
+   -32,
+   137,
+   56,
+   148
   ]
  },
  "ARGRcHurdle": {
   "model": "Argonia\\RedClay\\ARGRcHurdle.nif",
   "sig": "STAT",
   "obnd": [
-   -96,
+   -109,
    -6,
    -29,
-   96,
+   111,
    7,
    100
   ]
@@ -867,72 +1143,168 @@
   "model": "Argonia\\RedClay\\ARGRcSmokeHood.nif",
   "sig": "STAT",
   "obnd": [
+   -80,
    -78,
-   -81,
    -29,
    76,
-   82,
-   97
+   78,
+   99
   ]
  },
  "ARGRcWallB": {
   "model": "Argonia\\RedClay\\ARGRcWallB.nif",
   "sig": "STAT",
   "obnd": [
-   -506,
-   -308,
-   -68,
-   377,
-   351,
-   901
+   -1186,
+   43,
+   -63,
+   -579,
+   439,
+   808
   ]
  },
- "ARGRcWallC": {
-  "model": "Argonia\\RedClay\\ARGRcWallC.nif",
+ "ARGRcWallF": {
+  "model": "Argonia\\RedClay\\ARGRcWallF.nif",
   "sig": "STAT",
   "obnd": [
-   330,
-   -280,
-   -66,
-   1128,
-   403,
-   764
+   -53,
+   34,
+   -67,
+   570,
+   383,
+   898
   ]
  },
  "ARGRcWallA": {
   "model": "Argonia\\RedClay\\ARGRcWallA.nif",
   "sig": "STAT",
   "obnd": [
-   -1187,
+   -1005,
    -228,
+   -68,
+   -583,
+   84,
+   936
+  ]
+ },
+ "ARGRcWallD": {
+  "model": "Argonia\\RedClay\\ARGRcWallD.nif",
+  "sig": "STAT",
+  "obnd": [
+   -635,
+   43,
+   -68,
+   -9,
+   373,
+   900
+  ]
+ },
+ "ARGRcWallE": {
+  "model": "Argonia\\RedClay\\ARGRcWallE.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -309,
+   -66,
+   571,
+   98,
+   871
+  ]
+ },
+ "ARGRcWallG": {
+  "model": "Argonia\\RedClay\\ARGRcWallG.nif",
+  "sig": "STAT",
+  "obnd": [
+   531,
+   -210,
+   -63,
+   1024,
+   86,
+   761
+  ]
+ },
+ "ARGRcWallC": {
+  "model": "Argonia\\RedClay\\ARGRcWallC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -642,
+   -293,
    -67,
-   -367,
-   438,
-   939
+   -11,
+   85,
+   937
+  ]
+ },
+ "ARGRcWallH": {
+  "model": "Argonia\\RedClay\\ARGRcWallH.nif",
+  "sig": "STAT",
+  "obnd": [
+   524,
+   40,
+   -65,
+   1127,
+   402,
+   615
   ]
  },
  "ARGRcShoreOven0": {
   "model": "Argonia\\RedClay\\ARGRcShoreOven0.nif",
   "sig": "STAT",
   "obnd": [
-   -1225,
-   -61,
+   -1245,
+   -77,
    -13,
-   -1051,
-   112,
-   105
+   -1036,
+   124,
+   112
+  ]
+ },
+ "ARGRcOvenWood": {
+  "model": "Argonia\\RedClay\\ARGRcOvenWood.nif",
+  "sig": "STAT",
+  "obnd": [
+   -51,
+   -30,
+   -1,
+   54,
+   30,
+   48
+  ]
+ },
+ "ARGRcOvenShelf": {
+  "model": "Argonia\\RedClay\\ARGRcOvenShelf.nif",
+  "sig": "STAT",
+  "obnd": [
+   -64,
+   -21,
+   -21,
+   64,
+   21,
+   88
+  ]
+ },
+ "ARGRcOvenBasket": {
+  "model": "Argonia\\RedClay\\ARGRcOvenBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -23,
+   -1,
+   23,
+   23,
+   34
   ]
  },
  "ARGRcShoreOven1": {
   "model": "Argonia\\RedClay\\ARGRcShoreOven1.nif",
   "sig": "STAT",
   "obnd": [
-   876,
-   -153,
+   856,
+   -163,
    -12,
-   1044,
-   14,
-   103
+   1056,
+   32,
+   112
   ]
  },
  "ARGRcBridgeB": {
@@ -941,7 +1313,7 @@
   "obnd": [
    1357,
    543,
-   -173,
+   -177,
    2468,
    1096,
    463
@@ -953,7 +1325,7 @@
   "obnd": [
    322,
    293,
-   -173,
+   -174,
    1426,
    874,
    343
@@ -995,6 +1367,18 @@
    55
   ]
  },
+ "ARGRcNetRack": {
+  "model": "Argonia\\RedClay\\ARGRcNetRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   -49,
+   -26,
+   106,
+   40,
+   132
+  ]
+ },
  "ARGRcEelRack": {
   "model": "Argonia\\RedClay\\ARGRcEelRack.nif",
   "sig": "STAT",
@@ -1011,12 +1395,60 @@
   "model": "Argonia\\RedClay\\ARGRcShardsLow.nif",
   "sig": "STAT",
   "obnd": [
-   -122,
+   -121,
    -122,
    -9,
    122,
-   110,
-   40
+   120,
+   39
+  ]
+ },
+ "ARGRcShoreFloor": {
+  "model": "Argonia\\RedClay\\ARGRcShoreFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1322,
+   -702,
+   -152,
+   1377,
+   -56,
+   25
+  ]
+ },
+ "ARGRcShoreBasket": {
+  "model": "Argonia\\RedClay\\ARGRcShoreBasket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -25,
+   -1,
+   25,
+   25,
+   31
+  ]
+ },
+ "ARGRcShoreBasketB": {
+  "model": "Argonia\\RedClay\\ARGRcShoreBasketB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -23,
+   -23,
+   -1,
+   23,
+   23,
+   50
+  ]
+ },
+ "ARGRcShoreBucket": {
+  "model": "Argonia\\RedClay\\ARGRcShoreBucket.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -13,
+   0,
+   13,
+   13,
+   29
   ]
  },
  "ARGRcShelfWestB": {
@@ -1170,9 +1602,69 @@
    -978,
    -734,
    43,
-   -257,
-   5,
+   -263,
+   2,
    474
+  ]
+ },
+ "ARGRcStreetFloor": {
+  "model": "Argonia\\RedClay\\ARGRcStreetFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -843,
+   -1152,
+   -25,
+   -24,
+   -657,
+   18
+  ]
+ },
+ "ARGRcBankWest": {
+  "model": "Argonia\\RedClay\\ARGRcBankWest.nif",
+  "sig": "STAT",
+  "obnd": [
+   -399,
+   -2120,
+   -115,
+   184,
+   -1036,
+   16
+  ]
+ },
+ "ARGRcBankEast": {
+  "model": "Argonia\\RedClay\\ARGRcBankEast.nif",
+  "sig": "STAT",
+  "obnd": [
+   184,
+   -2109,
+   -114,
+   751,
+   -1043,
+   13
+  ]
+ },
+ "ARGRcStallFloor": {
+  "model": "Argonia\\RedClay\\ARGRcStallFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   381,
+   -1049,
+   -26,
+   1043,
+   -516,
+   14
+  ]
+ },
+ "ARGRcBankStones": {
+  "model": "Argonia\\RedClay\\ARGRcBankStones.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -1702,
+   -75,
+   473,
+   -327,
+   9
   ]
  },
  "ARGRcQuay": {
@@ -1251,12 +1743,12 @@
   "model": "Argonia\\RedClay\\ARGRcShelfClimber.nif",
   "sig": "STAT",
   "obnd": [
-   -1065,
-   267,
-   -22,
-   1347,
-   421,
-   443
+   -1291,
+   266,
+   -14,
+   1351,
+   419,
+   442
   ]
  }
 }

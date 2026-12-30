@@ -99,13 +99,13 @@
  "bounds": {
   "lo": [
    -2.665,
-   -7.003,
+   -6.992,
    -6.621
   ],
   "hi": [
    21.875,
    18.221,
-   7.272
+   6.879
   ]
  },
  "zones": [
@@ -906,7 +906,7 @@
    "at": [
     0.3,
     0.2,
-    2.55
+    2.58
    ],
    "radius": 5.2,
    "strength": 0.55,
@@ -924,7 +924,7 @@
    "at": [
     0.3,
     10.4,
-    4.85
+    4.92
    ],
    "radius": 5.2,
    "strength": 0.55,
@@ -942,7 +942,7 @@
    "at": [
     0.3,
     15.8,
-    6.05
+    6.12
    ],
    "radius": 5.2,
    "strength": 0.55,
@@ -1039,18 +1039,18 @@
   },
   {
    "id": "red-clay/Kiln/take-0",
-   "mesh": "ARGRcJarGreen",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.667,
-    14.696,
+    -1.645,
+    14.712,
     3.16
    ],
-   "yaw": 4.9575,
-   "scale": 1.25,
+   "yaw": 5.1071,
+   "scale": 1.185,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Kiln/take-1",
@@ -1058,12 +1058,12 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.612,
-    14.961,
+    -1.657,
+    15.002,
     3.16
    ],
-   "yaw": 3.2575,
-   "scale": 1.114,
+   "yaw": 1.5708,
+   "scale": 0.937,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-small"
   },
@@ -1073,104 +1073,104 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.578,
-    15.211,
+    -1.656,
+    15.225,
     3.16
    ],
-   "yaw": 3.4885,
-   "scale": 0.828,
+   "yaw": 3.9239,
+   "scale": 0.72,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Kiln/take-3",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.588,
+    15.476,
+    3.16
+   ],
+   "yaw": 2.9717,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-4",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.656,
-    15.482,
+    -1.604,
+    15.766,
     3.16
    ],
-   "yaw": 5.7735,
-   "scale": 0.999,
+   "yaw": 3.108,
+   "scale": 1.074,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/Kiln/take-4",
+   "id": "red-clay/Kiln/take-5",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.675,
+    14.675,
+    3.58
+   ],
+   "yaw": 2.5912,
+   "scale": 0.876,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-6",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.672,
-    15.77,
-    3.16
+    -1.636,
+    14.914,
+    3.58
    ],
-   "yaw": 3.2575,
-   "scale": 0.807,
+   "yaw": 7.1062,
+   "scale": 0.751,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/Kiln/take-5",
-   "mesh": "ARGRcJarGreen",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.578,
-    14.719,
-    3.58
-   ],
-   "yaw": 2.6044,
-   "scale": 1.25,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
-  },
-  {
-   "id": "red-clay/Kiln/take-6",
-   "mesh": "ARGRcJarGreen",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.618,
-    15.06,
-    3.58
-   ],
-   "yaw": 7.623,
-   "scale": 1.25,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
-  },
-  {
    "id": "red-clay/Kiln/take-7",
-   "mesh": "ARGRcPotPlain",
+   "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.636,
-    15.333,
+    -1.659,
+    15.185,
     3.58
    ],
-   "yaw": 4.2912,
-   "scale": 0.809,
+   "yaw": 7.1743,
+   "scale": 0.866,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-plain"
+   "item": "red-clay-mound:pot-tall"
   },
   {
    "id": "red-clay/Kiln/take-8",
-   "mesh": "ARGRcPotSmall",
+   "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.583,
-    15.648,
+    -1.659,
+    15.409,
     3.58
    ],
-   "yaw": 2.7407,
-   "scale": 1.25,
+   "yaw": 2.523,
+   "scale": 0.781,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-small"
+   "item": "red-clay-mound:bowl"
   },
   {
    "id": "red-clay/Kiln/take-9",
@@ -1178,119 +1178,119 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.643,
-    14.69,
-    4.0
+    -1.573,
+    15.65,
+    3.58
    ],
-   "yaw": 7.3239,
-   "scale": 1.04,
+   "yaw": 4.8212,
+   "scale": 0.821,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-small"
   },
   {
    "id": "red-clay/Kiln/take-10",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.642,
+    14.671,
+    4.0
+   ],
+   "yaw": 4.8212,
+   "scale": 1.012,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-11",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.659,
+    14.942,
+    4.0
+   ],
+   "yaw": 6.8071,
+   "scale": 0.86,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-12",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.624,
+    15.209,
+    4.0
+   ],
+   "yaw": 1.7071,
+   "scale": 1.079,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-13",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.617,
+    15.468,
+    4.0
+   ],
+   "yaw": 4.0053,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-14",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.632,
+    15.683,
+    4.0
+   ],
+   "yaw": 7.7726,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-15",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.586,
-    14.936,
-    4.0
+    1.73,
+    15.79,
+    3.16
    ],
-   "yaw": 3.7062,
-   "scale": 0.72,
+   "yaw": 2.5637,
+   "scale": 1.037,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/Kiln/take-11",
-   "mesh": "ARGRcPotSmall",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.602,
-    15.116,
-    4.0
-   ],
-   "yaw": 4.1549,
-   "scale": 0.794,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-small"
-  },
-  {
-   "id": "red-clay/Kiln/take-12",
-   "mesh": "ARGRcJug",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.673,
-    15.346,
-    4.0
-   ],
-   "yaw": 6.3717,
-   "scale": 0.885,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
-  },
-  {
-   "id": "red-clay/Kiln/take-13",
-   "mesh": "ARGRcJug",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.665,
-    15.605,
-    4.0
-   ],
-   "yaw": 1.6389,
-   "scale": 0.839,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
-  },
-  {
-   "id": "red-clay/Kiln/take-14",
-   "mesh": "ARGRcPotSmall",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.764,
-    15.798,
-    3.16
-   ],
-   "yaw": 2.7133,
-   "scale": 1.147,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-small"
-  },
-  {
-   "id": "red-clay/Kiln/take-15",
-   "mesh": "ARGRcJarGreen",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.766,
-    15.511,
-    3.16
-   ],
-   "yaw": 1.6796,
-   "scale": 1.19,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
-  },
-  {
    "id": "red-clay/Kiln/take-16",
-   "mesh": "ARGRcJarGreen",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.767,
-    15.239,
+    1.776,
+    15.473,
     3.16
    ],
-   "yaw": 3.5974,
-   "scale": 1.154,
+   "yaw": 0.8637,
+   "scale": 1.089,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Kiln/take-17",
@@ -1298,113 +1298,98 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    1.759,
-    14.954,
+    1.766,
+    15.163,
     3.16
    ],
-   "yaw": 1.3805,
-   "scale": 1.045,
+   "yaw": 0.1974,
+   "scale": 1.053,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:bowl"
   },
   {
    "id": "red-clay/Kiln/take-18",
-   "mesh": "ARGRcPotPlain",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.736,
-    15.797,
-    3.58
-   ],
-   "yaw": 3.5159,
-   "scale": 1.02,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-plain"
-  },
-  {
-   "id": "red-clay/Kiln/take-19",
-   "mesh": "ARGRcJug",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.754,
-    15.533,
-    3.58
-   ],
-   "yaw": 1.8974,
-   "scale": 0.749,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
-  },
-  {
-   "id": "red-clay/Kiln/take-20",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.747,
-    15.234,
+    1.684,
+    15.808,
     3.58
    ],
-   "yaw": -1.5026,
-   "scale": 1.25,
+   "yaw": 1.0133,
+   "scale": 1.223,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jar-green"
   },
   {
-   "id": "red-clay/Kiln/take-21",
+   "id": "red-clay/Kiln/take-19",
    "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.679,
-    14.911,
+    1.779,
+    15.542,
     3.58
    ],
-   "yaw": 2.4823,
-   "scale": 0.861,
+   "yaw": -0.9858,
+   "scale": 0.758,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-plain"
   },
   {
-   "id": "red-clay/Kiln/take-22",
-   "mesh": "ARGRcJug",
+   "id": "red-clay/Kiln/take-20",
+   "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.765,
-    15.842,
-    4.0
+    1.719,
+    15.301,
+    3.58
    ],
-   "yaw": 0.7142,
-   "scale": 0.733,
+   "yaw": -0.4009,
+   "scale": 1.125,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
+   "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-23",
-   "mesh": "ARGRcJug",
+   "id": "red-clay/Kiln/take-21",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.778,
+    15.018,
+    3.58
+   ],
+   "yaw": 3.5292,
+   "scale": 0.998,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-22",
+   "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
    "position": [
     1.754,
-    15.623,
+    15.836,
     4.0
    ],
-   "yaw": 4.3319,
-   "scale": 0.787,
+   "yaw": 1.0814,
+   "scale": 0.821,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
+   "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/Kiln/take-24",
+   "id": "red-clay/Kiln/take-23",
    "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
     1.669,
-    15.392,
+    15.605,
     4.0
    ],
    "yaw": 4.2637,
@@ -1413,13 +1398,13 @@
    "item": "red-clay-mound:pot-plain"
   },
   {
-   "id": "red-clay/Kiln/take-25",
+   "id": "red-clay/Kiln/take-24",
    "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
     1.756,
-    15.145,
+    15.358,
     4.0
    ],
    "yaw": 2.7814,
@@ -1428,34 +1413,49 @@
    "item": "red-clay-mound:jug"
   },
   {
-   "id": "red-clay/Kiln/take-26",
-   "mesh": "ARGRcPotTall",
+   "id": "red-clay/Kiln/take-25",
+   "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
-    0.721,
-    11.852,
+    1.67,
+    15.057,
+    4.0
+   ],
+   "yaw": 3.3796,
+   "scale": 1.25,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-26",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.712,
+    11.801,
     2.16
    ],
-   "yaw": 5.3109,
-   "scale": 1.013,
+   "yaw": 2.3463,
+   "scale": 1.034,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Kiln/take-27",
-   "mesh": "ARGRcJug",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    0.882,
-    11.678,
+    0.952,
+    11.697,
     2.16
    ],
-   "yaw": 1.0136,
-   "scale": 0.725,
+   "yaw": -0.1563,
+   "scale": 0.72,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Kiln/take-28",
@@ -1463,179 +1463,179 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    1.116,
-    11.609,
+    1.169,
+    11.542,
     2.16
    ],
-   "yaw": -0.3059,
-   "scale": 0.916,
+   "yaw": 2.7136,
+   "scale": 1.018,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Kiln/take-29",
-   "mesh": "ARGRcPotPlain",
+   "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    0.708,
-    11.782,
+    0.706,
+    11.819,
     2.58
    ],
-   "yaw": 1.095,
-   "scale": 1.08,
+   "yaw": 1.6118,
+   "scale": 0.856,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-plain"
+   "item": "red-clay-mound:bowl-plain"
   },
   {
    "id": "red-clay/Kiln/take-30",
-   "mesh": "ARGRcBowl",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    0.963,
-    11.678,
-    2.58
-   ],
-   "yaw": 0.4286,
-   "scale": 0.735,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:bowl"
-  },
-  {
-   "id": "red-clay/Kiln/take-31",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.179,
-    11.522,
+    0.96,
+    11.709,
     2.58
    ],
-   "yaw": 5.5968,
-   "scale": 1.204,
+   "yaw": 3.4614,
+   "scale": 1.25,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jar-green"
   },
   {
-   "id": "red-clay/Kiln/take-32",
+   "id": "red-clay/Kiln/take-31",
    "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
-    0.671,
-    11.82,
+    0.761,
+    11.865,
     3.0
    ],
-   "yaw": -0.4555,
-   "scale": 0.745,
+   "yaw": -0.02,
+   "scale": 1.205,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jug"
   },
   {
+   "id": "red-clay/Kiln/take-32",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    0.991,
+    11.643,
+    3.0
+   ],
+   "yaw": 5.3791,
+   "scale": 1.177,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
    "id": "red-clay/Kiln/take-33",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.925,
+    9.632,
+    2.16
+   ],
+   "yaw": 2.8694,
+   "scale": 0.972,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/Kiln/take-34",
    "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    0.896,
-    11.698,
-    3.0
+    1.817,
+    9.361,
+    2.16
    ],
-   "yaw": 2.8631,
-   "scale": 0.906,
+   "yaw": 4.2022,
+   "scale": 1.034,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-plain"
   },
   {
-   "id": "red-clay/Kiln/take-34",
+   "id": "red-clay/Kiln/take-35",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    1.795,
+    9.069,
+    2.16
+   ],
+   "yaw": 1.9854,
+   "scale": 0.72,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-plain"
+  },
+  {
+   "id": "red-clay/Kiln/take-36",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.135,
-    11.571,
-    3.0
+    1.969,
+    9.6,
+    2.58
    ],
-   "yaw": 5.1614,
-   "scale": 1.224,
+   "yaw": -0.5306,
+   "scale": 1.168,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-35",
-   "mesh": "ARGRcPotTall",
+   "id": "red-clay/Kiln/take-37",
+   "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.939,
-    9.602,
-    2.16
+    1.835,
+    9.332,
+    2.58
    ],
-   "yaw": 3.7668,
-   "scale": 1.228,
+   "yaw": 2.7199,
+   "scale": 0.985,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/Kiln/take-36",
+   "id": "red-clay/Kiln/take-38",
    "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.895,
-    9.345,
-    2.16
+    1.801,
+    9.059,
+    2.58
    ],
-   "yaw": 2.0535,
-   "scale": 0.79,
+   "yaw": 3.5358,
+   "scale": 0.955,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-plain"
   },
   {
-   "id": "red-clay/Kiln/take-37",
-   "mesh": "ARGRcBowl",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.763,
-    9.17,
-    2.16
-   ],
-   "yaw": 2.3526,
-   "scale": 0.72,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:bowl"
-  },
-  {
-   "id": "red-clay/Kiln/take-38",
-   "mesh": "ARGRcBowl",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.907,
-    9.679,
-    2.58
-   ],
-   "yaw": 4.134,
-   "scale": 0.72,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:bowl"
-  },
-  {
    "id": "red-clay/Kiln/take-39",
-   "mesh": "ARGRcPotTall",
+   "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.887,
-    9.413,
-    2.58
+    1.993,
+    9.617,
+    3.0
    ],
-   "yaw": 3.7668,
-   "scale": 1.045,
+   "yaw": -1.1155,
+   "scale": 0.932,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-tall"
+   "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Kiln/take-40",
@@ -1643,29 +1643,29 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    1.783,
-    9.151,
-    2.58
+    1.846,
+    9.358,
+    3.0
    ],
-   "yaw": -1.1969,
-   "scale": 0.944,
+   "yaw": -0.2315,
+   "scale": 1.156,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jug"
   },
   {
    "id": "red-clay/Kiln/take-41",
-   "mesh": "ARGRcJarGreen",
+   "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    1.95,
-    9.637,
+    1.737,
+    9.071,
     3.0
    ],
-   "yaw": -0.0138,
-   "scale": 1.044,
+   "yaw": -0.8978,
+   "scale": 0.951,
    "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
+   "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Kiln/take-42",
@@ -1673,74 +1673,74 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    1.815,
-    9.358,
-    3.0
+    -1.633,
+    4.174,
+    1.16
    ],
-   "yaw": 4.0526,
-   "scale": 1.009,
+   "yaw": 5.0389,
+   "scale": 0.804,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-plain"
   },
   {
    "id": "red-clay/Kiln/take-43",
-   "mesh": "ARGRcJug",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    1.786,
-    9.043,
-    3.0
-   ],
-   "yaw": -0.7483,
-   "scale": 0.938,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
-  },
-  {
-   "id": "red-clay/Kiln/take-44",
-   "mesh": "ARGRcPotPlain",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.607,
-    4.146,
-    1.16
-   ],
-   "yaw": 1.7071,
-   "scale": 0.72,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-plain"
-  },
-  {
-   "id": "red-clay/Kiln/take-45",
-   "mesh": "ARGRcBowl",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.6,
-    4.38,
-    1.16
-   ],
-   "yaw": 4.7398,
-   "scale": 0.893,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:bowl"
-  },
-  {
-   "id": "red-clay/Kiln/take-46",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.664,
-    4.619,
+    -1.615,
+    4.397,
     1.16
    ],
-   "yaw": 5.7053,
-   "scale": 0.891,
+   "yaw": 7.5549,
+   "scale": 0.867,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-44",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.646,
+    4.69,
+    1.16
+   ],
+   "yaw": 7.2558,
+   "scale": 1.037,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/Kiln/take-45",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.597,
+    4.95,
+    1.16
+   ],
+   "yaw": 3.108,
+   "scale": 0.897,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Kiln/take-46",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.597,
+    4.181,
+    1.58
+   ],
+   "yaw": 4.2912,
+   "scale": 1.108,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/Kiln/take-47",
@@ -1748,77 +1748,47 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    -1.605,
-    4.918,
-    1.16
+    -1.614,
+    4.497,
+    1.58
    ],
-   "yaw": 3.7876,
+   "yaw": 2.3053,
    "scale": 1.25,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:jar-green"
   },
   {
    "id": "red-clay/Kiln/take-48",
-   "mesh": "ARGRcPotPlain",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.582,
-    4.185,
-    1.58
-   ],
-   "yaw": 2.0062,
-   "scale": 0.884,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:pot-plain"
-  },
-  {
-   "id": "red-clay/Kiln/take-49",
-   "mesh": "ARGRcJug",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.597,
-    4.431,
-    1.58
-   ],
-   "yaw": 7.4053,
-   "scale": 0.924,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jug"
-  },
-  {
-   "id": "red-clay/Kiln/take-50",
-   "mesh": "ARGRcJarGreen",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    -1.591,
-    4.704,
-    1.58
-   ],
-   "yaw": 3.9239,
-   "scale": 1.25,
-   "section": "red-clay/Kiln",
-   "item": "red-clay-mound:jar-green"
-  },
-  {
-   "id": "red-clay/Kiln/take-51",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
    "position": [
     -1.613,
-    4.964,
+    4.772,
     1.58
    ],
-   "yaw": 7.2558,
+   "yaw": 4.8212,
    "scale": 0.935,
    "section": "red-clay/Kiln",
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/Kiln/take-52",
+   "id": "red-clay/Kiln/take-49",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -1.595,
+    5.068,
+    1.58
+   ],
+   "yaw": 6.4398,
+   "scale": 1.222,
+   "section": "red-clay/Kiln",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/Kiln/take-50",
    "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
@@ -1833,7 +1803,7 @@
    "item": "red-clay-mound:jug"
   },
   {
-   "id": "red-clay/Kiln/take-53",
+   "id": "red-clay/Kiln/take-51",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -1848,7 +1818,7 @@
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/Kiln/take-54",
+   "id": "red-clay/Kiln/take-52",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
@@ -1864,8 +1834,8 @@
   }
  ],
  "cost": {
-  "triangles": 91318,
+  "triangles": 93138,
   "draws": 16,
-  "solids": 1598
+  "solids": 1592
  }
 }

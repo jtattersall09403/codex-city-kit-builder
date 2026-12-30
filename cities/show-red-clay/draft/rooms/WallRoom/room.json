@@ -97,12 +97,12 @@
  "bounds": {
   "lo": [
    -8.876,
-   -3.979,
+   -3.962,
    -0.2
   ],
   "hi": [
-   8.912,
-   2.955,
+   8.848,
+   2.856,
    3.106
   ]
  },
@@ -562,6 +562,38 @@
  "plants": [],
  "fires": [
   {
+   "kind": "candle",
+   "at": [
+    -5.89,
+    1.68,
+    0.63
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "wallroom-0",
+   "light_at": [
+    -5.774,
+    1.36,
+    0.78
+   ]
+  },
+  {
+   "kind": "candle",
+   "at": [
+    2.832,
+    -3.427,
+    1.07
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "wallroom-1",
+   "light_at": [
+    2.908,
+    -3.096,
+    1.22
+   ]
+  },
+  {
    "kind": "cook",
    "at": [
     7.533,
@@ -575,7 +607,7 @@
     -2.036,
     0.95
    ],
-   "id": "wallroom-0",
+   "id": "wallroom-2",
    "width": 0.62
   },
   {
@@ -945,8 +977,8 @@
   }
  ],
  "cost": {
-  "triangles": 59880,
-  "draws": 18,
-  "solids": 1185
+  "triangles": 48636,
+  "draws": 21,
+  "solids": 774
  }
 }

@@ -1,14 +1,12 @@
 {"room": "LakeLanding", "kind": "works", "whose": "the netters", "about": "The strip of shore between the wall and the water. The wall is mended from here, a basket of clay at a time.", "no_loose": "open to the weather and to every passer: what is small is carried in at night", "narrow": [], "table": "7f5db1dcb1d9",
  "things": [
-  {"id": "net", "piece": "drying net", "role": "store", "put": {"fills": "net-spot"}, "user": "the netters", "why": "last night's", "pose": [5.0, -4.093, 0.0, 6.1087], "form": "ccBGSSSE001-Fish.esm:000D6A"},
-  {"id": "net-stool", "piece": "stool", "role": "seat", "put": {"fills": "net-stool-spot"}, "user": "the netters", "why": "by the net", "pose": [3.2, -4.3, 0.0, 2.7925], "form": "King of the Murkmire.esp:08EAD4"},
-  {"id": "fish", "piece": "fish basket", "role": "store", "put": {"fills": "fish-spot"}, "user": "the netters", "why": "perch and eel", "pose": [2.3, -3.9, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "net-stool", "piece": "stool", "role": "seat", "put": {"fills": "net-stool-spot"}, "user": "the netters", "why": "by the net", "pose": [3.4, -4.3, 0.0, 2.7925], "form": "King of the Murkmire.esp:08EAD4"},
+  {"id": "fish", "piece": "fish basket", "role": "store", "put": {"fills": "fish-spot"}, "user": "the netters", "why": "perch and eel", "pose": [2.4, -4.073, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADB"},
   {"id": "clay", "piece": "deep basket", "role": "store", "put": {"fills": "clay-spot"}, "user": "every household", "why": "clay for the wall: a guest who refuses it gives offence", "pose": [1.4, -3.6, 0.0, 3.1416], "form": "ware:DeepBasket"},
   {"id": "clay-2", "piece": "deep basket", "role": "store", "put": {"fills": "clay-2-spot"}, "user": "every household", "why": "more clay", "pose": [-0.6, -4.1, 0.0, 3.1416], "form": "ware:DeepBasket"},
   {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "every household", "why": "plaster", "pose": [0.046, -4.5, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "rope", "piece": "rope coil", "role": "store", "put": {"fills": "rope-spot"}, "user": "the netters", "why": "mooring line", "pose": [-5.9, -3.4, 0.0, 3.1416], "form": "ware:RopeCoil"},
   {"id": "crate", "piece": "crate", "role": "store", "put": {"fills": "crate-spot"}, "user": "the cook", "why": "eel-paste, for the rowers", "pose": [-6.9, -4.1, 0.0, 3.3161], "form": "ware:OpenCrate"},
-  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"fills": "barrel-spot"}, "owner": "the cook", "contents": "stores", "lock": 0, "why": "palm ale", "pose": [8.3, -1.8, 0.0, 0.0], "form": "ware:OakBarrelStore"},
-  {"id": "frame", "piece": "fish frame", "role": "store", "put": {"fills": "frame-spot"}, "user": "the netters", "why": "drying", "pose": [9.127, -4.7, 0.0, 6.1087], "form": "ArgonianLakeHouse.esl:000036"}
+  {"id": "barrel", "piece": "store barrel", "role": "container", "put": {"fills": "barrel-spot"}, "owner": "the cook", "contents": "stores", "lock": 0, "why": "palm ale", "pose": [8.3, -1.8, 0.0, 0.0], "form": "ware:OakBarrelStore"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}

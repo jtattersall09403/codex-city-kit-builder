@@ -1,5 +1,17 @@
 [
  {
+  "kind": "smoke",
+  "at": [
+   -504.0,
+   -420.0,
+   535.5
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/hill/potter-0-0",
+  "why": "smoke"
+ },
+ {
   "kind": "brazier",
   "at": [
    -154.0,
@@ -9,7 +21,7 @@
   "light": true,
   "fixture": "built in",
   "width": 0.8,
-  "id": "red-clay/hill/shelter-0-0"
+  "id": "red-clay/hill/shelter-0-1"
  },
  {
   "kind": "smoke",
@@ -20,7 +32,7 @@
   ],
   "light": false,
   "fixture": "built in",
-  "id": "red-clay/hill/climber-0-1",
+  "id": "red-clay/hill/climber-0-2",
   "why": "smoke"
  },
  {
@@ -32,7 +44,7 @@
   ],
   "light": false,
   "fixture": "built in",
-  "id": "red-clay/hill/climber-1-2",
+  "id": "red-clay/hill/climber-1-3",
   "why": "smoke"
  },
  {
@@ -50,7 +62,7 @@
    56.9
   ],
   "width": 0.88,
-  "id": "red-clay/hill/climber-2-3"
+  "id": "red-clay/hill/climber-2-4"
  },
  {
   "kind": "coals",
@@ -67,7 +79,19 @@
    56.3
   ],
   "width": 0.61,
-  "id": "red-clay/hill/kiln0-0-4"
+  "id": "red-clay/hill/kiln0-0-5"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   392.0,
+   -1190.0,
+   164.5
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/hill/kiln0-1-6",
+  "why": "smoke"
  },
  {
   "kind": "coals",
@@ -79,7 +103,7 @@
   "light": false,
   "fixture": "built in",
   "width": 0.53,
-  "id": "red-clay/hill/kiln1-0-5"
+  "id": "red-clay/hill/kiln1-0-7"
  },
  {
   "kind": "coals",
@@ -91,7 +115,7 @@
   "light": false,
   "fixture": "built in",
   "width": 0.53,
-  "id": "red-clay/hill/kiln2-0-6"
+  "id": "red-clay/hill/kiln2-0-8"
  },
  {
   "kind": "coals",
@@ -103,7 +127,19 @@
   "light": false,
   "fixture": "built in",
   "width": 0.53,
-  "id": "red-clay/hill/kiln3-0-7"
+  "id": "red-clay/hill/kiln3-0-9"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   -182.0,
+   -189.0,
+   647.5
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/hill/smallhouse-0-10",
+  "why": "smoke"
  },
  {
   "kind": "cook",
@@ -120,7 +156,19 @@
    212.5
   ],
   "width": 0.56,
-  "id": "red-clay/hill/oven-0-8"
+  "id": "red-clay/hill/oven-0-11"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   -79.3,
+   -646.3,
+   259.0
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/hill/oven-1-12",
+  "why": "smoke"
  },
  {
   "id": "red-clay/wallow/wallow-pit-0",
@@ -214,36 +262,60 @@
  {
   "kind": "cook",
   "at": [
-   -1151.9,
-   14000.7,
+   -1127.0,
+   13986.6,
    53.2
   ],
   "light": true,
   "fixture": "built in",
   "light_at": [
-   -1175.7,
-   13953.9,
+   -1110.8,
+   13936.7,
    69.0
   ],
   "width": 0.56,
   "id": "red-clay/lakewall/shoreoven0-0-2"
  },
  {
+  "kind": "smoke",
+  "at": [
+   -1145.2,
+   14042.5,
+   115.5
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/lakewall/shoreoven0-1-3",
+  "why": "smoke"
+ },
+ {
   "kind": "cook",
   "at": [
-   969.1,
-   13911.0,
+   947.8,
+   13896.6,
    53.2
   ],
   "light": true,
   "fixture": "built in",
   "light_at": [
-   991.3,
-   13863.4,
+   935.1,
+   13845.7,
    69.0
   ],
   "width": 0.56,
-  "id": "red-clay/lakewall/shoreoven1-0-3"
+  "id": "red-clay/lakewall/shoreoven1-0-4"
+ },
+ {
+  "kind": "smoke",
+  "at": [
+   962.0,
+   13953.6,
+   115.5
+  ],
+  "light": false,
+  "fixture": "built in",
+  "id": "red-clay/lakewall/shoreoven1-1-5",
+  "why": "smoke"
  },
  {
   "kind": "smoke",
@@ -254,7 +326,7 @@
   ],
   "light": false,
   "fixture": "built in",
-  "id": "red-clay/lakewall/bridge-0-4",
+  "id": "red-clay/lakewall/bridge-0-6",
   "why": "smoke"
  },
  {

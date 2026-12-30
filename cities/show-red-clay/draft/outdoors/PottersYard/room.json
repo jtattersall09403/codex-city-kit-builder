@@ -56,6 +56,18 @@
    "id": "kiln0-0"
   },
   {
+   "kind": "smoke",
+   "at": [
+    5.6,
+    -17.0,
+    2.35
+   ],
+   "light": false,
+   "fixture": "built in",
+   "id": "kiln0-1",
+   "why": "smoke"
+  },
+  {
    "kind": "coals",
    "at": [
     9.486,
