@@ -1,519 +1,67 @@
 {
  "about": "Every material that is solved: how to lay it, who paints it, what it costs. The first step for any surface is to call one of these. `rows` are the sheet rows that only the library may lay by hand; `call` is what lays them; `paint` is the shared painter. tools/solved.py reads this list, writes docs/solved-materials.md from it and fails a kit that goes another way.",
  "materials": {
-  "thatch": {
-   "what": "Thatch and any reed roof: straight, hipped, curved, domed or a hull",
-   "paint": "fibre.sheet",
-   "rows": [
-    "thatch",
-    "fringe"
-   ],
-   "call": [
-    "cover.thatch_roof",
-    "cover.thatch",
-    "cover.verge",
-    "cover.fringe"
-   ],
-   "say": "cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, gables=(1, 3), wood=W)",
-   "cost": "35 triangles a square metre of roof",
-   "picture": "images/solved/thatch.jpg",
-   "from": "Fort Thornmoth, carpentry.thatched (19f9c7e2, c19b6346)"
-  },
-  "thatch on a curve": {
-   "what": "The same thatch where the roof bends: give any function that says where a point of the roof is",
-   "paint": "fibre.sheet",
-   "rows": [],
-   "call": [
-    "cover.thatch"
-   ],
-   "say": "cover.thatch(m, lambda u, t: point, S, out=way)",
-   "cost": "40 triangles a square metre of roof",
-   "picture": "images/solved/hull.jpg",
-   "from": "Fort Thornmoth, carpentry.thatched"
-  },
-  "ridge": {
-   "what": "The rolled ridge of a reed roof, bound to its pole",
-   "paint": "fibre.sheet",
-   "rows": [],
-   "call": [
-    "cover.ridge"
-   ],
-   "say": "cover.ridge(m, points, S, r=.21)",
-   "cost": "60 triangles a metre",
-   "picture": "images/solved/hull.jpg",
-   "from": "Fort Thornmoth, carpentry.roll"
-  },
-  "shingles": {
-   "what": "Split shingles on any roof shape: a tarred hull, a turret, a lean-to",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "cover.shingles"
-   ],
-   "say": "cover.shingles(m, lambda u, t: point, W, out=way)",
-   "cost": "77 triangles a square metre: for small roofs near an eye",
-   "picture": "images/solved/shingles.jpg",
-   "from": "Coldbrine, yard.hull_roof"
-  },
-  "reed wall": {
-   "what": "Upright reed sewn between withies: a wall, a screen, a fence, a lining",
-   "paint": "fibre.sheet",
-   "rows": [
-    "reed"
-   ],
-   "call": [
-    "cover.reed_wall"
-   ],
-   "say": "cover.reed_wall(m, (0, 0), (3.6, 0), z, 2.1, S)",
-   "cost": "31 triangles a metre of wall",
-   "picture": "images/solved/reed.jpg",
-   "from": "Fort Thornmoth, carpentry.canes"
-  },
-  "woven mat": {
-   "what": "Mats on a wall, in a doorway, over a frame",
-   "paint": "fibre.sheet",
-   "rows": [
-    "mat"
-   ],
-   "call": [
-    "cover.mat",
-    "cover.mat_over",
-    "wares.mat"
-   ],
-   "say": "cover.mat(m, (0, 0), (2.6, 0), z, 1.32, S, sag=.1)",
-   "cost": "14 triangles a square metre, 4 a width laid flat",
-   "picture": "images/solved/mat.jpg",
-   "from": "Fort Thornmoth, carpentry.matting"
-  },
-  "wattle": {
-   "what": "Withies woven round stakes: a fence, a hurdle, a pen, the core of a broken daub wall",
-   "paint": "fibre.sheet",
-   "rows": [],
-   "call": [
-    "cover.wattle"
-   ],
-   "say": "cover.wattle(m, (0, 0), (2.4, 0), z0, z1, S, W)",
-   "cost": "470 triangles a square metre: for what stands within 5 m of an eye",
-   "picture": "images/solved/wattle.jpg",
-   "from": "Tsonac, ts_street.wattle"
-  },
-  "boards": {
-   "what": "Split boards laid side by side: a floor, a deck, a stage, a table top",
-   "paint": "wood.timber",
-   "rows": [
-    "board"
-   ],
-   "call": [
-    "cover.boards",
-    "cover.boards_over"
-   ],
-   "say": "cover.boards(m, (0, 0), (1, 0), (0, 1), 3.4, 2.6, z, W)",
-   "cost": "15 triangles a square metre",
-   "picture": "images/solved/boards.jpg",
-   "from": "Fort Thornmoth, carpentry.boards"
-  },
-  "timber": {
-   "what": "Posts, beams, braces, single planks: worn edges, cut ends",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "craft.member",
-    "craft.bent",
-    "craft.turned"
-   ],
-   "say": "craft.member(m, a, b, .20, .24, W, 'beam0')",
-   "cost": "28 triangles a timber",
-   "picture": "images/solved/timber.jpg",
-   "from": "Gideon's cranes, in lite/craft.py"
-  },
-  "rope and lashing": {
-   "what": "Rope, bindings, a tie round a post",
-   "paint": "fibre.sheet",
-   "rows": [
-    "rope",
-    "braid"
-   ],
-   "call": [
-    "craft.rope",
-    "craft.lashing",
-    "craft.turns",
-    "craft.bind"
-   ],
-   "say": "craft.lashing(m, at, axis, w, h, 5, .022, S)",
-   "cost": "48 triangles a turn close by, 16 elsewhere",
-   "picture": "images/solved/rope.jpg",
-   "from": "Gideon and Tsonac, in lite/craft.py"
-  },
-  "hanging moss": {
-   "what": "Grey moss in locks from a branch, an eave or a rope",
-   "paint": "moss.moss",
-   "rows": [],
-   "call": [
-    "cover.moss"
-   ],
-   "say": "cover.moss(m, points, 'Moss')",
-   "cost": "4 triangles a lock",
-   "picture": "images/solved/moss.jpg",
-   "from": "Highwater, sheet.moss"
-  },
-  "stone wall and paving": {
-   "what": "Coursed stone, rubble, slabs, brick, mud brick",
-   "paint": "masonry.stone",
-   "rows": [],
-   "call": [
-    "parts.walled",
-    "parts.panel"
-   ],
-   "say": "parts.walled(m, face, 'stone', holes=...)",
-   "cost": "no triangles of its own beyond the wall's",
-   "picture": "images/materials/recipe-stone.jpg",
-   "from": "Thorn, in sheets/masonry.py"
-  },
-  "plaster and daub": {
-   "what": "Lime, daub, mud render, and what lies under where it fell",
-   "paint": "plaster.plaster",
-   "rows": [],
-   "call": [
-    "parts.Lay",
-    "parts.walled",
-    "parts.mark"
-   ],
-   "say": "parts.walled(m, face, 'plaster', lay=parts.Lay(face, 'plaster'))",
-   "cost": "2 triangles a fallen patch",
-   "picture": "images/materials/plaster-before-and-now.jpg",
-   "from": "Thorn, in sheets/plaster.py"
-  },
-  "roof tile": {
-   "what": "Tiles, slates, scales, shingles",
-   "paint": "roof.roof",
-   "rows": [],
-   "call": [
-    "parts.roof"
-   ],
-   "say": "parts.roof(m, plan, z, section, 'tiles')",
-   "cost": "about 4 triangles a square metre",
-   "picture": "images/materials/recipe-roof.jpg",
-   "from": "Thorn, in sheets/roof.py"
-  },
-  "cliff, bank and mud": {
-   "what": "Rock faces, river banks, boulders, turf edges",
-   "paint": "cliff.face",
-   "rows": [],
-   "call": [
-    "cliff.run",
-    "cliff.stand",
-    "cliff.boulder"
-   ],
-   "say": "cliff.run(country, seed, 12., 5.)",
-   "cost": "60 to 90 triangles a metre of bank",
-   "picture": "images/kits/tsonac-rocks.jpg",
-   "from": "the rocks lane, in lite/cliff.py"
-  },
-  "metal": {
-   "what": "Iron, bronze, lead, gold leaf: bands, straps, pins, hinges",
-   "paint": "metal.pair",
-   "rows": [],
-   "call": [
-    "craft.hoop",
-    "craft.pin",
-    "ironwork"
-   ],
-   "say": "craft.hoop(m, at, axis, .20, .24, .09, IRON, 'strap')",
-   "cost": "24 triangles a band, 18 a pin's head",
-   "picture": "images/materials/recipe-metal.jpg",
-   "from": "Gideon, in sheets/metal.py and lite/ironwork.py"
-  },
-  "cloth": {
-   "what": "Banners, awnings, hangings, hides",
-   "paint": "cloth.cloth",
-   "rows": [],
-   "call": [
-    "wares.cloth"
-   ],
-   "say": "wares.cloth([bl, br, fr, fl], wares.dyes(look), 'red', sag=.25, hem='swag')",
-   "cost": "8 to 30 triangles a banner, 550 to 630 an awning with its valance",
-   "picture": "images/materials/recipe-cloth.jpg",
-   "from": "Thorn, in sheets/cloth.py"
-  },
-  "window glass": {
-   "what": "Lit panes behind bars",
-   "paint": "glass.window",
-   "rows": [],
-   "call": [
-    "parts.opening"
-   ],
-   "say": "glass.four([...])",
-   "cost": "2 triangles a window",
-   "picture": "images/materials/recipe-glass.jpg",
-   "from": "the kits lane, in sheets/glass.py"
-  },
-  "leaves": {
-   "what": "Climbers and hanging green on a wall",
-   "paint": "leaf.leaf",
-   "rows": [],
-   "call": [
-    "climber.wall",
-    "climber.climb",
-    "climber.spill"
-   ],
-   "say": "climber.wall(...)",
-   "cost": "900 to 2,600 triangles a creeper",
-   "picture": "images/materials/recipe-leaf.jpg",
-   "from": "the kits lane, in lite/climber.py"
-  },
-  "pottery, sacking and heaped goods": {
-   "what": "Two glazed wares, a sacking and three heaps (fruit, roots, greens, grain, salt, shell) on one sheet, in your people's clay and pattern",
-   "paint": "goods.goods",
-   "rows": [
-    "ware",
-    "heap"
-   ],
-   "call": [
-    "wares.jar",
-    "wares.basket",
-    "wares.sack"
-   ],
-   "say": "S = wares.shelf(goods.Goods(...), 'CbGoods')",
-   "cost": "1 sheet of 1024",
-   "picture": "images/shared/jar.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "canopy": {
-   "what": "Cloth or matting on four posts of pole, sawn timber or bamboo",
-   "paint": "cloth.cloth",
-   "rows": [],
-   "call": [
-    "works.canopy"
-   ],
-   "say": "works.canopy(3.2, 2.6, DYES, 'red', W, S, posts='sawn')",
-   "cost": "1,540 to 2,660 triangles",
-   "picture": "images/shared/canopy.jpg",
-   "from": "Thorn and Tsonac"
-  },
-  "screen": {
-   "what": "Canes or weave between poles, light through it, with loose and broken ones",
-   "paint": "fibre.sheet",
-   "rows": [],
-   "call": [
-    "works.screen"
-   ],
-   "say": "works.screen(2., 1.75, S, W, 'cane', broken=.08)",
-   "cost": "810 to 1,660 triangles for 2 m",
-   "picture": "images/shared/screen.jpg",
-   "from": "Fort Thornmoth, carpentry"
-  },
-  "lantern": {
-   "what": "A caged lamp on a rope, a bracket or a post, with the row for its flame",
-   "paint": "metal.pair",
-   "rows": [],
-   "call": [
-    "wares.lantern"
-   ],
-   "say": "wares.lantern('cage', 'bracket', IRON, GLASS, S)",
-   "cost": "420 to 1,070 triangles",
-   "picture": "images/shared/lantern.jpg",
-   "from": "Gideon, Thorn, Tsonac and Ysan"
-  },
-  "basket": {
-   "what": "A wicker basket heaped with goods; an empty one is the game's own",
-   "paint": "fibre.sheet",
-   "rows": [],
-   "call": [
-    "wares.basket"
-   ],
-   "say": "wares.basket('greens', S, GOODS)",
-   "cost": "570 to 1,100 triangles",
-   "picture": "images/shared/basket.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "jar": {
-   "what": "The people's own store jar, open or lidded",
-   "paint": "goods.goods",
-   "rows": [],
-   "call": [
-    "wares.jar"
-   ],
-   "say": "wares.jar(GOODS, 'ware0', .86, .28)",
-   "cost": "320 to 750 triangles",
-   "picture": "images/shared/jar.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "sack": {
-   "what": "An open sack of goods; a tied one is the game's own",
-   "paint": "goods.goods",
-   "rows": [],
-   "call": [
-    "wares.sack"
-   ],
-   "say": "wares.sack('rice', GOODS)",
-   "cost": "340 to 1,260 triangles",
-   "picture": "images/shared/sack.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "crate": {
-   "what": "An open crate of goods; a shut one is the game's own",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "wares.crate"
-   ],
-   "say": "wares.crate('peach', W, GOODS)",
-   "cost": "1,110 to 1,200 triangles",
-   "picture": "images/shared/crate.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "barrel": {
-   "what": "An open barrel of goods, hooped with iron or withies; a shut one is the game's own",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "wares.barrel"
-   ],
-   "say": "wares.barrel('rice', W, GOODS, IRON)",
-   "cost": "710 to 1,480 triangles",
-   "picture": "images/shared/barrel.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "pile": {
-   "what": "Full sacks stacked in courses",
-   "paint": "goods.goods",
-   "rows": [],
-   "call": [
-    "wares.pile"
-   ],
-   "say": "wares.pile(GOODS, S, rows=3, wide=3)",
-   "cost": "820 to 1,910 triangles",
-   "picture": "images/shared/pile.jpg",
-   "from": "Thorn, wares.py"
-  },
-  "boat": {
-   "what": "An open boat with oars, smooth or lapped",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "works.boat"
-   ],
-   "say": "works.boat(5.2, 1.4, .56, W, 'lapped', S)",
-   "cost": "1,670 to 1,960 triangles",
-   "picture": "images/shared/boat.jpg",
-   "from": "Thorn's loft, the fort's skiff"
-  },
-  "jetty": {
-   "what": "A boarded jetty on piles along any line",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "works.jetty"
-   ],
-   "say": "works.jetty([(0, 0), (9, 0)], 2.2, W, S, z=1.1)",
-   "cost": "about 340 triangles a metre",
-   "picture": "images/shared/jetty.jpg",
-   "from": "Fort Thornmoth, river.py"
-  },
-  "ladder": {
-   "what": "A ladder of poles or bamboo, its rungs bound",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "works.ladder"
-   ],
-   "say": "works.ladder(3., W, S)",
-   "cost": "290 to 1,340 triangles",
-   "picture": "images/shared/ladder.jpg",
-   "from": "the fort and Tsonac's rooms"
-  },
-  "stairs": {
-   "what": "A timber stair with rail and landing, planned with headroom over every tread",
-   "paint": "wood.timber",
-   "rows": [],
-   "call": [
-    "works.stairs",
-    "rooms.stairs"
-   ],
-   "say": "works.stairs(rooms.stairs(lower, upper), W)",
-   "cost": "560 to 1,000 triangles",
-   "picture": "images/shared/stairs.jpg",
-   "from": "Thorn's rooms"
-  },
-  "hide, bone and shell": {
-   "what": "Scraped hide over ribs, painted hide, bone, shells laid as scales: any curved face",
-   "paint": "hide.hide",
-   "rows": [
-    "hide",
-    "bone",
-    "horn",
-    "shell"
-   ],
-   "call": [
-    "cover.skin",
-    "cover.scales",
-    "cover.bundle"
-   ],
-   "say": "cover.skin(m, lambda u, t: point, H, 'hide', out=way, col=lambda u, t: tone)",
-   "cost": "4 to 9 triangles a square metre; shells 90",
-   "picture": "images/solved/hide.jpg",
-   "from": "the woven-floating lane, in lite/cover.py and sheets/hide.py"
-  },
-  "lit hide": {
-   "what": "Oiled hide panels with painted figures and a lamp behind them",
-   "paint": "hide.panels",
-   "rows": [],
-   "call": [
-    "paint.lit_wall"
-   ],
-   "say": "paint.lit_wall(m, S, out, P, bays)",
-   "cost": "48 triangles a panel",
-   "picture": "images/solved/lit-hide.jpg",
-   "from": "the woven-floating lane, kits/woven-reed/paint.py"
-  },
-  "bundled reed": {
-   "what": "Reed bound into a pole along any path: an arch, a raft's edge, a mast, a boat",
-   "paint": "fibre.sheet",
-   "rows": [],
-   "call": [
-    "cover.bundle"
-   ],
-   "say": "cover.bundle(m, points, .17, S, tie=.6)",
-   "cost": "14 triangles a tie and side",
-   "picture": "images/solved/bundle.jpg",
-   "from": "the woven-floating lane, in lite/cover.py"
-  }
+  "thatch": {"what": "Thatch and any reed roof: straight, hipped, curved, domed or a hull", "paint": "fibre.sheet", "rows": ["thatch", "fringe"], "call": ["cover.thatch_roof", "cover.thatch", "cover.verge", "cover.fringe"], "say": "cover.thatch_roof(m, plan, z, lambda d: d*1.05, S, gables=(1, 3), wood=W)", "cost": "35 triangles a square metre of roof", "picture": "images/solved/thatch.jpg", "from": "Fort Thornmoth, carpentry.thatched (19f9c7e2, c19b6346)"},
+  "thatch on a curve": {"what": "The same thatch where the roof bends: give any function that says where a point of the roof is", "paint": "fibre.sheet", "rows": [], "call": ["cover.thatch"], "say": "cover.thatch(m, lambda u, t: point, S, out=way)", "cost": "40 triangles a square metre of roof", "picture": "images/solved/hull.jpg", "from": "Fort Thornmoth, carpentry.thatched"},
+  "ridge": {"what": "The rolled ridge of a reed roof, bound to its pole", "paint": "fibre.sheet", "rows": [], "call": ["cover.ridge"], "say": "cover.ridge(m, points, S, r=.21)", "cost": "60 triangles a metre", "picture": "images/solved/hull.jpg", "from": "Fort Thornmoth, carpentry.roll"},
+  "shingles": {"what": "Split shingles on any roof shape: a tarred hull, a turret, a lean-to", "paint": "wood.timber", "rows": [], "call": ["cover.shingles"], "say": "cover.shingles(m, lambda u, t: point, W, out=way)", "cost": "77 triangles a square metre: for small roofs near an eye", "picture": "images/solved/shingles.jpg", "from": "Coldbrine, yard.hull_roof"},
+  "reed wall": {"what": "Upright reed sewn between withies: a wall, a screen, a fence, a lining", "paint": "fibre.sheet", "rows": ["reed"], "call": ["cover.reed_wall"], "say": "cover.reed_wall(m, (0, 0), (3.6, 0), z, 2.1, S)", "cost": "31 triangles a metre of wall", "picture": "images/solved/reed.jpg", "from": "Fort Thornmoth, carpentry.canes"},
+  "woven mat": {"what": "Mats on a wall, in a doorway, over a frame", "paint": "fibre.sheet", "rows": ["mat"], "call": ["cover.mat", "cover.mat_over", "wares.mat"], "say": "cover.mat(m, (0, 0), (2.6, 0), z, 1.32, S, sag=.1)", "cost": "14 triangles a square metre, 4 a width laid flat", "picture": "images/solved/mat.jpg", "from": "Fort Thornmoth, carpentry.matting"},
+  "wattle": {"what": "Withies woven round stakes: a fence, a hurdle, a pen, the core of a broken daub wall", "paint": "fibre.sheet", "rows": [], "call": ["cover.wattle"], "say": "cover.wattle(m, (0, 0), (2.4, 0), z0, z1, S, W)", "cost": "470 triangles a square metre: for what stands within 5 m of an eye", "picture": "images/solved/wattle.jpg", "from": "Tsonac, ts_street.wattle"},
+  "boards": {"what": "Split boards laid side by side: a floor, a deck, a stage, a table top", "paint": "wood.timber", "rows": ["board"], "call": ["cover.boards", "cover.boards_over"], "say": "cover.boards(m, (0, 0), (1, 0), (0, 1), 3.4, 2.6, z, W)", "cost": "15 triangles a square metre", "picture": "images/solved/boards.jpg", "from": "Fort Thornmoth, carpentry.boards"},
+  "timber": {"what": "Posts, beams, braces, single planks: worn edges, cut ends", "paint": "wood.timber", "rows": [], "call": ["craft.member", "craft.bent", "craft.turned"], "say": "craft.member(m, a, b, .20, .24, W, 'beam0')", "cost": "28 triangles a timber", "picture": "images/solved/timber.jpg", "from": "Gideon's cranes, in lite/craft.py"},
+  "rope and lashing": {"what": "Rope, bindings, a tie round a post", "paint": "fibre.sheet", "rows": ["rope", "braid"], "call": ["craft.rope", "craft.lashing", "craft.turns", "craft.bind"], "say": "craft.lashing(m, at, axis, w, h, 5, .022, S)", "cost": "48 triangles a turn close by, 16 elsewhere", "picture": "images/solved/rope.jpg", "from": "Gideon and Tsonac, in lite/craft.py"},
+  "hanging moss": {"what": "Grey moss in locks from a branch, an eave or a rope", "paint": "moss.moss", "rows": [], "call": ["cover.moss"], "say": "cover.moss(m, points, 'Moss')", "cost": "4 triangles a lock", "picture": "images/solved/moss.jpg", "from": "Highwater, sheet.moss"},
+  "stone wall and paving": {"what": "Coursed stone, rubble, slabs, brick, mud brick", "paint": "masonry.stone", "rows": [], "call": ["parts.walled", "parts.panel"], "say": "parts.walled(m, face, 'stone', holes=...)", "cost": "no triangles of its own beyond the wall's", "picture": "images/materials/recipe-stone.jpg", "from": "Thorn, in sheets/masonry.py"},
+  "plaster and daub": {"what": "Lime, daub, mud render, and what lies under where it fell", "paint": "plaster.plaster", "rows": [], "call": ["parts.Lay", "parts.walled", "parts.mark"], "say": "parts.walled(m, face, 'plaster', lay=parts.Lay(face, 'plaster'))", "cost": "2 triangles a fallen patch", "picture": "images/materials/plaster-before-and-now.jpg", "from": "Thorn, in sheets/plaster.py"},
+  "roof tile": {"what": "Tiles, slates, scales, shingles", "paint": "roof.roof", "rows": [], "call": ["parts.roof"], "say": "parts.roof(m, plan, z, section, 'tiles')", "cost": "about 4 triangles a square metre", "picture": "images/materials/recipe-roof.jpg", "from": "Thorn, in sheets/roof.py"},
+  "cliff, bank and mud": {"what": "Rock faces, river banks, boulders, turf edges", "paint": "cliff.face", "rows": [], "call": ["cliff.run", "cliff.stand", "cliff.boulder"], "say": "cliff.run(country, seed, 12., 5.)", "cost": "60 to 90 triangles a metre of bank", "picture": "images/kits/tsonac-rocks.jpg", "from": "the rocks lane, in lite/cliff.py"},
+  "metal": {"what": "Iron, bronze, lead, gold leaf: bands, straps, pins, hinges", "paint": "metal.pair", "rows": [], "call": ["craft.hoop", "craft.pin", "ironwork"], "say": "craft.hoop(m, at, axis, .20, .24, .09, IRON, 'strap')", "cost": "24 triangles a band, 18 a pin's head", "picture": "images/materials/recipe-metal.jpg", "from": "Gideon, in sheets/metal.py and lite/ironwork.py"},
+  "cloth": {"what": "Banners, awnings, hangings, hides", "paint": "cloth.cloth", "rows": [], "call": ["wares.cloth"], "say": "wares.cloth([bl, br, fr, fl], wares.dyes(look), 'red', sag=.25, hem='swag')", "cost": "8 to 30 triangles a banner, 550 to 630 an awning with its valance", "picture": "images/materials/recipe-cloth.jpg", "from": "Thorn, in sheets/cloth.py"},
+  "window glass": {"what": "Lit panes behind bars", "paint": "glass.window", "rows": [], "call": ["parts.opening"], "say": "glass.four([...])", "cost": "2 triangles a window", "picture": "images/materials/recipe-glass.jpg", "from": "the kits lane, in sheets/glass.py"},
+  "leaves": {"what": "Climbers and hanging green on a wall", "paint": "leaf.leaf", "rows": [], "call": ["climber.wall", "climber.climb", "climber.spill"], "say": "climber.wall(...)", "cost": "900 to 2,600 triangles a creeper", "picture": "images/materials/recipe-leaf.jpg", "from": "the kits lane, in lite/climber.py"},
+  "pottery, sacking and heaped goods": {"what": "Two glazed wares, a sacking and three heaps (fruit, roots, greens, grain, salt, shell) on one sheet, in your people's clay and pattern", "paint": "goods.goods", "rows": ["ware", "heap"], "call": ["wares.jar", "wares.basket", "wares.sack"], "say": "S = wares.shelf(goods.Goods(...), 'CbGoods')", "cost": "1 sheet of 1024", "picture": "images/shared/jar.jpg", "from": "Thorn, wares.py"},
+  "canopy": {"what": "Cloth or matting on four posts of pole, sawn timber or bamboo", "paint": "cloth.cloth", "rows": [], "call": ["works.canopy"], "say": "works.canopy(3.2, 2.6, DYES, 'red', W, S, posts='sawn')", "cost": "1,540 to 2,660 triangles", "picture": "images/shared/canopy.jpg", "from": "Thorn and Tsonac"},
+  "screen": {"what": "Canes or weave between poles, light through it, with loose and broken ones", "paint": "fibre.sheet", "rows": [], "call": ["works.screen"], "say": "works.screen(2., 1.75, S, W, 'cane', broken=.08)", "cost": "810 to 1,660 triangles for 2 m", "picture": "images/shared/screen.jpg", "from": "Fort Thornmoth, carpentry"},
+  "lantern": {"what": "A caged lamp on a rope, a bracket or a post, with the row for its flame", "paint": "metal.pair", "rows": [], "call": ["wares.lantern"], "say": "wares.lantern('cage', 'bracket', IRON, GLASS, S)", "cost": "420 to 1,070 triangles", "picture": "images/shared/lantern.jpg", "from": "Gideon, Thorn, Tsonac and Ysan"},
+  "basket": {"what": "A wicker basket heaped with goods; an empty one is the game's own", "paint": "fibre.sheet", "rows": [], "call": ["wares.basket"], "say": "wares.basket('greens', S, GOODS)", "cost": "570 to 1,100 triangles", "picture": "images/shared/basket.jpg", "from": "Thorn, wares.py"},
+  "jar": {"what": "The people's own store jar, open or lidded", "paint": "goods.goods", "rows": [], "call": ["wares.jar"], "say": "wares.jar(GOODS, 'ware0', .86, .28)", "cost": "320 to 750 triangles", "picture": "images/shared/jar.jpg", "from": "Thorn, wares.py"},
+  "sack": {"what": "An open sack of goods; a tied one is the game's own", "paint": "goods.goods", "rows": [], "call": ["wares.sack"], "say": "wares.sack('rice', GOODS)", "cost": "340 to 1,260 triangles", "picture": "images/shared/sack.jpg", "from": "Thorn, wares.py"},
+  "crate": {"what": "An open crate of goods; a shut one is the game's own", "paint": "wood.timber", "rows": [], "call": ["wares.crate"], "say": "wares.crate('peach', W, GOODS)", "cost": "1,110 to 1,200 triangles", "picture": "images/shared/crate.jpg", "from": "Thorn, wares.py"},
+  "barrel": {"what": "An open barrel of goods, hooped with iron or withies; a shut one is the game's own", "paint": "wood.timber", "rows": [], "call": ["wares.barrel"], "say": "wares.barrel('rice', W, GOODS, IRON)", "cost": "710 to 1,480 triangles", "picture": "images/shared/barrel.jpg", "from": "Thorn, wares.py"},
+  "pile": {"what": "Full sacks stacked in courses", "paint": "goods.goods", "rows": [], "call": ["wares.pile"], "say": "wares.pile(GOODS, S, rows=3, wide=3)", "cost": "820 to 1,910 triangles", "picture": "images/shared/pile.jpg", "from": "Thorn, wares.py"},
+  "boat": {"what": "An open boat with oars, smooth or lapped", "paint": "wood.timber", "rows": [], "call": ["works.boat"], "say": "works.boat(5.2, 1.4, .56, W, 'lapped', S)", "cost": "1,670 to 1,960 triangles", "picture": "images/shared/boat.jpg", "from": "Thorn's loft, the fort's skiff"},
+  "jetty": {"what": "A boarded jetty on piles along any line", "paint": "wood.timber", "rows": [], "call": ["works.jetty"], "say": "works.jetty([(0, 0), (9, 0)], 2.2, W, S, z=1.1)", "cost": "about 340 triangles a metre", "picture": "images/shared/jetty.jpg", "from": "Fort Thornmoth, river.py"},
+  "ladder": {"what": "A ladder of poles or bamboo, its rungs bound", "paint": "wood.timber", "rows": [], "call": ["works.ladder"], "say": "works.ladder(3., W, S)", "cost": "290 to 1,340 triangles", "picture": "images/shared/ladder.jpg", "from": "the fort and Tsonac's rooms"},
+  "stairs": {"what": "A timber stair with rail and landing, planned with headroom over every tread", "paint": "wood.timber", "rows": [], "call": ["works.stairs", "rooms.stairs"], "say": "works.stairs(rooms.stairs(lower, upper), W)", "cost": "560 to 1,000 triangles", "picture": "images/shared/stairs.jpg", "from": "Thorn's rooms"},
+  "bundled reed": {"what": "Reed bound into a pole along any path: an arch, a raft's edge, a mast, a thick bench", "paint": "fibre.sheet", "rows": [], "call": ["cover.bundle"], "say": "cover.bundle(m, points, .17, S, tie=.6)", "cost": "14 triangles a tie and side", "picture": "images/solved/bundle.jpg", "from": "Woven reed and floating villages"},
+  "a skin on any curve": {"what": "One row of any sheet over any face that a function gives: hide over ribs, a woven mat, the reed of a roof seen from the room", "paint": "fibre.sheet", "rows": [], "call": ["cover.skin"], "say": "cover.skin(m, lambda u, t: point, S, 'mat', out=way)", "cost": "4 to 9 triangles a square metre", "picture": "images/solved/bundle.jpg", "from": "Woven reed; `strand.weave` and `strand.overhead` do the same where you hold a grid of points"},
+  "patterned mat": {"what": "A screen of dyed splints woven in a zigzag, both faces", "paint": "fibre.sheet", "rows": [], "call": ["cover.patterned"], "say": "cover.patterned(m, a, b, z0, z1, S, dyes)", "cost": "2 triangles a splint and face", "picture": "images/solved/bundle.jpg", "from": "Root and canopy"},
+  "withy, pole or rope along a line": {"what": "A withy, a pole, a reed or a rope that bends as you say, thick or thin along its way", "paint": "fibre.sheet", "rows": [], "call": ["strand.wand"], "say": "strand.wand(m, points, .02, S, 'cane')", "cost": "10 triangles a length of 5 sides", "picture": "images/solved/strand.jpg", "from": "Root and canopy, lite/strand.py"},
+  "round-headed plank door": {"what": "A door leaf of split boards cut to an arch", "paint": "wood.timber", "rows": [], "call": ["strand.leaf"], "say": "strand.leaf(m, 1.26, 2.16, W)", "cost": "120 triangles", "picture": "images/solved/strand.jpg", "from": "Root and canopy, lite/strand.py"},
+  "small cup": {"what": "An open cup of your people's ware, to hang by the dozen; it may hold a liquid", "paint": "goods.goods", "rows": [], "call": ["strand.cup"], "say": "strand.cup(m, at, GOODS, 'ware0', fill='Sap')", "cost": "108 triangles", "picture": "images/solved/strand.jpg", "from": "Root and canopy, lite/strand.py"},
+  "bone": {"what": "Bones of any beast along any path: ribs, posts, masts, handles; and a skull or a carapace over a grid of points. Pale, black or horn", "paint": "beast.beast", "rows": [], "call": ["beasts.bone", "beasts.skin", "beasts.plate"], "say": "beasts.bone(m, points, radii, S, 'bone', knob=(1.4, None))", "cost": "16 triangles a step of a third of a metre", "picture": "images/solved/bone.jpg", "from": "Stilt and reed, lite/beasts.py. `beast.bone` is a whole sheet of old bone, for ribs larger than a house"},
+  "hide in bands": {"what": "Natural skins sewn edge to edge over any frame: walls, tents, doors, beds, drums. Scraped, scaled, crocodile, eel, and waste shell", "paint": "beast.beast", "rows": ["scraped", "croc", "eel"], "call": ["beasts.hide", "beasts.cutout", "beasts.skin"], "say": "beasts.hide(m, lambda u, t: point, S, 'scraped', out=way)", "cost": "8 triangles a half metre of band, both sides", "picture": "images/solved/hide.jpg", "from": "Stilt and reed, lite/beasts.py"},
+  "pale hide and shell scales": {"what": "Scraped hide, pale so that the model's own colours paint it, and shells laid as scales, on any curved face", "paint": "hide.hide", "rows": [], "call": ["cover.skin", "cover.scales"], "say": "cover.skin(m, lambda u, t: point, H, 'hide', out=way, col=lambda u, t: tone)", "cost": "4 to 9 triangles a square metre; shells 90", "picture": "images/solved/pale-hide.jpg", "from": "Woven reed, sheets/hide.py"},
+  "lit hide": {"what": "Oiled hide with a lamp behind it: six panels painted with figures, or plain amber hide laced on withies", "paint": "hide.panels", "rows": [], "call": ["hide.panels", "hide.laced"], "say": "C, h, s, m, _, g = hide.panels(); field.save(out, 'Lit', C, h, s, m, glow=g)", "cost": "1 sheet with its light", "picture": "images/solved/lit-hide.jpg", "from": "Woven reed; the laced one from root and canopy"},
+  "fishing net": {"what": "Knotted net, open between its twine: slung, spread or in a heap", "paint": "net.net", "rows": [], "call": ["net.net"], "say": "m.grid('Net', points, uv, 1., True)   # a sheet every 2 to 3 m", "cost": "2 triangles a cell, 120 for a net of 4 m", "picture": "images/solved/net.jpg", "from": "Wreck timber"},
+  "hull planking": {"what": "A ship's or boat's skin over her own lines, whole, holed, stripped or sawn, with her ribs, decks and cut faces", "paint": "wood.timber", "rows": [], "call": ["hull.planking", "hull.face", "hull.deck", "hull.ribs"], "say": "L = hull.Lines(17., 6.6, 3.7); hull.planking(m, L, W, holes=[hull.Hole(1, -1, 1, .9, 2.6)])", "cost": "2 triangles a plank a frame: 1,600 to 4,100 a hull", "picture": "images/solved/hull-planking.jpg", "from": "Wreck timber, lite/hull.py"},
+  "boarded shape": {"what": "Boards over any flat shape that stands: a partition, the head of a cask, a gable", "paint": "wood.timber", "rows": [], "call": ["hull.boarded"], "say": "hull.boarded(m, shape, lambda s, h, o: np.column_stack((s, 0*s-o, h)), W)", "cost": "2 to 4 triangles a board", "picture": "images/solved/hull-planking.jpg", "from": "Wreck timber, lite/hull.py"},
+  "shaped earth": {"what": "Mud, clay, adobe or a mound, outside or as a room: parts added and cut as one body and skinned once, with painted bands", "paint": "plaster.plaster", "rows": [], "call": ["clay.Clay"], "say": "b = clay.Clay(); b.add(clay.drum((0, 0), 3.4, 0, 2.6)); b.dig(clay.door((0, -3.4), 0.)); b.skin(m, 9000, 'Mud')", "cost": "as many triangles as you say", "picture": "images/solved/clay.jpg", "from": "Red clay, lite/clay.py. `plaster.coiled` is clay laid in rings"},
+  "stain and print": {"what": "Hands, dye, runs, moss, soot, a dried crust or a wet slick on shaped earth", "paint": "stains.stains", "rows": [], "call": ["clay.Clay.mark"], "say": "b.mark(at, out, .6, .6, 'hands-red')", "cost": "the wall's own triangles under it, 10 to 60", "picture": "images/solved/stain.jpg", "from": "Red clay, sheets/stains.py"},
+  "cave, drift and hollow": {"what": "A cavern, a shaft, a ledge or a holed cliff carved out of rock with its own beds, or a small drift or room given its skin", "paint": "cliff.face", "rows": [], "call": ["hollow.Hollow", "hollow.skin"], "say": "H = hollow.Hollow(lo, hi, hollow.Rock()); H.room(at, (10, 8), 8.); H.cut(24000).meshes('Rock', 'Floor')", "cost": "as many triangles as you say", "picture": "images/solved/hollow.jpg", "from": "Wild deep and Imperial workings, lite/hollow.py"},
+  "sand": {"what": "Rippled sand with broken shell, in any colour: a beach, a yard, a drift in a room", "paint": "sand.sand", "rows": [], "call": ["sand.sand"], "say": "m.grid('Sand', points, points[..., :2]/3, 1., True)", "cost": "2 triangles a cell", "picture": "images/solved/net.jpg", "from": "Wreck timber"},
+  "shell bank": {"what": "A bank or a wall of shell in level beds, white, grey and black: a midden, a pit, a house dug in one", "paint": "wild.shell", "rows": [], "call": ["wild.shell"], "say": "field.save(out, 'Shell', *wild.shell())   # whole repeats a course", "cost": "1 sheet of 2048", "picture": "images/solved/shell.jpg", "from": "Lilmothiit den, sheets/wild.py"},
+  "glowing mould": {"what": "Clay furred with mould that gives its own light, bald where something rubbed; `shine` is the same for shelves and lines that are modelled", "paint": "wild.mould", "rows": [], "call": ["wild.mould", "wild.shine"], "say": "C, h, s, m, _, g = wild.mould(); field.save(out, 'Mould', C, h, s, m, glow=g)", "cost": "1 sheet with its light, no lamp", "picture": "images/solved/mould.jpg", "from": "Lilmothiit den, sheets/wild.py"},
+  "big dry leaves": {"what": "Four big leaves side by side, to lay in one winding course over a dome", "paint": "wild.leaf", "rows": [], "call": ["wild.leaf"], "say": "C, h, s, m, a = wild.leaf(); field.save(out, 'Leaf', C, h, s, m, alpha=a)", "cost": "8 triangles a leaf, about 60 a square metre", "picture": "images/solved/leafroof.jpg", "from": "Lilmothiit den, sheets/wild.py"},
+  "river stone": {"what": "The skin of a rounded river stone, with lichen and moss", "paint": "wild.river_stone", "rows": [], "call": ["wild.river_stone"], "say": "field.save(out, 'River', *wild.river_stone())", "cost": "90 to 140 triangles a stone", "picture": "images/solved/riverstone.jpg", "from": "Lilmothiit den, sheets/wild.py"},
+  "living root and bark": {"what": "Bark and root of any size, from a finger to a trunk eight metres round. `root.skin` is the bark they close into", "paint": "root.strand", "rows": [], "call": ["root.strand", "root.skin"], "say": "field.save(out, 'Root', *root.strand())", "cost": "1 sheet of 2048", "picture": "images/solved/root.jpg", "from": "Teel-Fen and root and canopy, sheets/root.py"},
+  "heartwood cut by hand": {"what": "The inside of a hollowed trunk: adze scoops over an upright grain, with no joint in it", "paint": "root.heart", "rows": [], "call": ["root.heart"], "say": "field.save(out, 'Heart', *root.heart())", "cost": "1 sheet of 2048", "picture": "images/solved/root.jpg", "from": "Root and canopy, sheets/root.py"},
+  "wicker": {"what": "Basket work as strong as a wall: thick withies over and under upright stakes", "paint": "root.wicker", "rows": [], "call": ["root.wicker"], "say": "field.save(out, 'Wicker', *root.wicker())", "cost": "1 sheet of 1024", "picture": "images/solved/root.jpg", "from": "Root and canopy, sheets/root.py"},
+  "marsh mud with root": {"what": "A trodden earth floor, wet in its hollows, with fine root in it", "paint": "root.mud", "rows": [], "call": ["root.mud"], "say": "field.save(out, 'Mud', *root.mud())", "cost": "1 sheet of 1024", "picture": "images/solved/root.jpg", "from": "Teel-Fen, sheets/root.py"},
+  "Hist sap": {"what": "Sap in a pool, a drip or set over a wall: a deep liquid that glows. `root.amber` is sap seen through a skin of root", "paint": "root.sap", "rows": [], "call": ["root.sap", "root.amber"], "say": "C, h, s, m, _, g = root.sap(); field.save(out, 'Sap', C, h, s, m, glow=g)", "cost": "1 sheet with its light", "picture": "images/solved/root.jpg", "from": "Root and canopy, sheets/root.py"},
+  "fungus": {"what": "The white flesh, the dark cap, the gills and the lit skin of a giant fungus", "paint": "root.flesh", "rows": [], "call": ["root.flesh", "root.cap", "root.gill", "root.glow"], "say": "field.save(out, 'Flesh', *root.flesh())", "cost": "3 sheets of 1024, 1 of 512", "picture": "images/solved/root.jpg", "from": "Root and canopy, sheets/root.py"},
+  "stone carved as hide": {"what": "Rows of rounded scales, worn away in patches, over the joints of great blocks: a colossal head or a god", "paint": "stone.hide", "rows": [], "call": ["stone.hide"], "say": "field.save(out, 'Carved', *stone.hide())", "cost": "1 sheet of 2048", "picture": "images/solved/carved-hide.jpg", "from": "Xanmeer, sheets/stone.py"}
  },
- "painters": [
-  "fibre.sheet",
-  "fibre.fibre",
-  "wood.timber",
-  "moss.moss",
-  "masonry.stone",
-  "plaster.plaster",
-  "plaster.decals",
-  "roof.roof",
-  "cliff.face",
-  "cliff.cover",
-  "metal.metal",
-  "metal.pair",
-  "cloth.cloth",
-  "goods.goods",
-  "glass.window",
-  "glass.four",
-  "leaf.leaf",
-  "trim.trim",
-  "trim.relief",
-  "trim.mat",
-  "trim.screen",
-  "trim.tree",
-  "trim.bits",
-  "stone.ashlar",
-  "stone.rubble",
-  "stone.flags",
-  "stone.slab",
-  "stone.basalt",
-  "stone.plaster",
-  "stone.rock",
-  "stone.ivory",
-  "stone.velothi",
-  "stone.timber",
-  "hide.hide",
-  "hide.panels"
- ]
+ "painters": ["fibre.sheet", "fibre.fibre", "wood.timber", "moss.moss", "masonry.stone", "plaster.plaster", "plaster.decals", "roof.roof", "cliff.face", "cliff.cover", "metal.metal", "metal.pair", "cloth.cloth", "goods.goods", "glass.window", "glass.four", "leaf.leaf", "trim.trim", "trim.relief", "trim.mat", "trim.screen", "trim.tree", "trim.bits", "stone.ashlar", "stone.rubble", "stone.flags", "stone.slab", "stone.basalt", "stone.plaster", "stone.rock", "stone.ivory", "stone.velothi", "stone.timber", "masonry.curled", "plaster.coiled", "glass.silk", "stains.stains", "stone.hide", "beast.beast", "beast.bone", "hide.hide", "hide.panels", "hide.laced", "net.net", "sand.sand", "wild.shell", "wild.mould", "wild.shine", "wild.leaf", "wild.river_stone", "wild.bone", "root.strand", "root.skin", "root.heart", "root.hide", "root.wicker", "root.mud", "root.sap", "root.amber", "root.flesh", "root.cap", "root.gill", "root.glow"]
 }

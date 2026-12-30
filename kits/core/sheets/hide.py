@@ -5,7 +5,9 @@
     H = hide.stock('MyHide')                               # rows hide, bone, horn, shell for lite/cover.py `skin`, `scales`, lite/craft.py
     colour, height, shine, metres, None, glow = hide.panels(hide.Hide(...), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', None))
 
-The hide is pale on purpose: a painted plane is the model's own vertex colour over it, so a people that paints in every colour needs one sheet.
+    colour, height, shine, metres, None, glow = hide.laced()      # plain amber hide sewn on withies, no figure: a small window, a lamp
+
+Natural hide and scale sewn in bands, and beams of bone, are `sheets/beast.py`. The hide is pale on purpose: a painted plane is the model's own vertex colour over it, so a people that paints in every colour needs one sheet.
 'hide' and 'bone' run along U. 'shell' holds five shells side by side, hinge at the top.
 """
 import math
@@ -230,3 +232,20 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
         c, glow = down(c), down(glow); h, M = (down(a[..., None])[..., 0] for a in (h, M))
     q = develop(c.clip(0, 1), h+.0008*M, np.full((n, n), .2, 'f4'), 2., 'plaster', .8)
     return *q, 2., None, glow.clip(0, 1).astype('f4')
+
+
+def laced(N=1024, seed=81):
+    """Scraped hide sewn on withies with the light behind it: amber, thick at its seams, veined."""
+    lin_ = lambda *c: ((np.array(c, 'f4')/255+.055)/1.055)**2.4
+    yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
+    cloud, vein = noise(seed, 1, 14, 1.5, shape=(N, N)), abs(noise(seed+1, 2, 40, 1.5, shape=(N, N)))
+    v = np.clip(1-vein*3.4, 0, 1)**1.6
+    seam = np.exp(-((((xx*2+.02*np.sin(yy*19)) % 1)-.5)/.030)**2)
+    stitch = seam*(np.sin(yy*2*math.pi*22) > .1)
+    fine = noise(seed+2, 40, 400, .6, shape=(N, N))
+    k = np.clip(.68+.11*cloud-.20*v-.42*seam, .04, 1)
+    C = mix(lin_(74, 48, 26), lin_(186, 128, 66), k)*(1+.07*fine)[..., None]
+    C = mix(C, lin_(52, 38, 26), stitch*.85)
+    G = mix(lin_(64, 22, 5), lin_(246, 158, 58), k**1.4)*(.25+.85*k)[..., None]*(1-.8*stitch)[..., None]
+    h = (.0016*v+.0040*stitch+.0016*seam+.0002*fine+.0011*cloud).astype("f4")
+    return np.clip(C, 0, 1).astype("f4"), h, np.full((N, N), .24, "f4"), 1., None, G.astype("f4")

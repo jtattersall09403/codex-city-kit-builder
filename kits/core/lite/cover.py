@@ -51,7 +51,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
 
     surface(u, t): the roof's face as a point; u 0 to 1 along it, t 0 at the eave to 1 at the ridge. It may curve both ways and narrow to a point.
     out: roughly which way is up and out, a vector or a function of (u, t). fine: every sheaf rounded, for a roof within 4 m of an eye.
-    under: what is seen from below, dark reed on its battens. tint(point): a colour or a number, for soot, a new patch, a wet side.
+    under: what is seen from below, dark reed on its battens, or the name of another row (`thatch`, for a room open to its roof). tint(point): a colour or a number, for soot, a new patch, a wet side.
     About 25 triangles a square metre; 45 with fine."""
     S = lambda u, t: np.asarray(surface(float(np.clip(u, 0, 1)), float(np.clip(t, 0, 1))), float)
     way = (lambda u, t: np.asarray(out(u, t), float)) if callable(out) else (lambda u, t: np.asarray(out, float))
@@ -107,7 +107,7 @@ def thatch(m, surface, stock, course=.78, sheaf=.55, thick=.15, col=1., seed=0, 
                 fringe(m, A+lo+lift*.35, B+lo+lift*.35, down-np.array([0, 0, .6]), .40, unit(face+[0, 0, .1]), stock, t*.62, g)
         if under:
             k = max(1, round(wide/1.4))
-            V = stock.v('reed', .03), stock.v('reed', .97)
+            V = [stock.v(under if isinstance(under, str) else 'reed', q) for q in (.03, .97)]
             for j in range(k):
                 q = [S(u, d)-normal(u, max(d, .01))*.05 for u, d in ((j/k, d0), (j/k, d1), ((j+1)/k, d1), ((j+1)/k, d0))]
                 _sheet(m, stock.mat, q, [(0, V[0]), (La, V[0]), (La, V[1]), (0, V[1])], .46*col, -normal((j+.5)/k, (d0+d1)/2))
@@ -297,6 +297,21 @@ def mat(m, a, b, z0, high, stock, col=1., both=True, lean=0., seed=0, row='mat',
         f, c = g.uniform(0, 1), col*g.uniform(.88, 1.08)
         for s, e in zip(X, X[1:]):
             _sheet(m, stock.mat, [P(s, i/k), P(e, i/k), P(e, (i+1)/k), P(s, (i+1)/k)], [(f+s*L/2, va), (f+e*L/2, va), (f+e*L/2, vb), (f+s*L/2, vb)], c, [*o, 0.], .7 if both else None)
+
+
+def patterned(m, a, b, z0, z1, stock, dyes, step=.075, n=6, seed=1):
+    """A mat woven of dyed splints in a zigzag, upright between a and b (x, y) from z0 to z1: `dyes` are its colours in the order they climb, `step` one splint,
+    n how many splints a zigzag runs before it turns. Both faces. Gives the way its front looks. (Root-canopy lane: the Sedge-Wardens' screens.)"""
+    g = np.random.default_rng(seed); a, b = np.asarray(a, float)[:2], np.asarray(b, float)[:2]; L = float(np.linalg.norm(b-a)); f = np.append((b-a)/L, 0); o = np.array([f[1], -f[0], 0])
+    nu, nv = max(4, round(L/step)), max(4, round((z1-z0)/step)); u, v = np.arange(nu+1)*L/nu, np.linspace(z0, z1, nv+1); i, j = np.meshgrid(np.arange(nu), np.arange(nv))
+    C = np.array(dyes, float)[(j+np.abs(i % (2*n)-n)) % (2*len(dyes))//2]*g.uniform(.82, 1.1, i.shape)[..., None]
+    X = lambda p, q: np.append(a, 0)+f*u[p][..., None]+np.array([0, 0, 1.])*v[q][..., None]+o*(.02*np.sin(u[p]*4)*np.sin((v[q]-z0)*3))[..., None]
+    P = np.stack([X(i, j), X(i+1, j), X(i+1, j+1), X(i, j+1)], -2).reshape(-1, 4, 3); v1, v0 = (1-q for q in stock.rows['mat']); w = min(step/stock.metres, (v1-v0)/6); k = (j % 4)*w
+    U = np.stack([np.stack([u[i], u[i+1], u[i+1], u[i]], -1)/stock.metres, v0+.006+np.stack([k, k, k+w, k+w], -1)], -1).reshape(-1, 4, 2); C = np.repeat(C.reshape(-1, 1, 3), 4, 1)
+    for s in (1, -1):
+        t = [0, 1, 2, 0, 2, 3] if s > 0 else [0, 2, 1, 0, 3, 2]
+        m.tris(stock.mat, (P+o*s*.006)[:, t].reshape(-1, 3, 3), U[:, t].reshape(-1, 3, 2), C[:, t].reshape(-1, 3, 3).clip(0, 1), np.broadcast_to(o*s, (len(P)*2, 3, 3)))
+    return o
 
 
 def _net(q, S, T):
