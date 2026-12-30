@@ -343,57 +343,81 @@
    "built": false
   }
  ],
- "fires": [
+ "fires": [],
+ "lights": [
   {
-   "id": "hearth",
-   "kind": "coals",
-   "fixture": "ARGKoHearth",
+   "id": "hole",
+   "kind": "daylight",
+   "at": [
+    0.15,
+    1.35,
+    4.3
+   ],
+   "radius": 8.5,
+   "strength": 1.9,
+   "colour": [
+    1.0,
+    0.95,
+    0.82
+   ],
+   "shadow": true,
+   "fixture": "the hole in the thatch"
+  },
+  {
+   "id": "floor",
+   "kind": "glow",
    "at": [
     0,
-    0.55,
-    0.12
+    0.7,
+    0.9
    ],
-   "width": 0.6,
-   "light": true,
-   "why": "somebody has lit it this week"
-  }
- ],
- "lights": [
+   "radius": 4.2,
+   "strength": 0.55,
+   "colour": [
+    1.0,
+    0.93,
+    0.78
+   ],
+   "shadow": false,
+   "fixture": "day thrown back by the floor"
+  },
   {
    "id": "day1",
    "kind": "daylight",
    "at": [
-    2.7251086002791345,
-    -0.9918584156444392,
-    1.7
+    1.6895673321730633,
+    -0.6149522176995523,
+    1.95
    ],
    "radius": 5.0,
-   "strength": 0.9,
+   "strength": 0.72,
    "colour": [
     1.0,
     0.9,
     0.72
    ],
    "shadow": true,
-   "fixture": "the window"
+   "fixture": "the window",
+   "set": true
   },
   {
    "id": "day2",
    "kind": "daylight",
    "at": [
-    -2.7251086002791345,
-    -0.9918584156444391,
-    1.7
+    -1.6895673321730633,
+    -0.6149522176995522,
+    1.95
    ],
    "radius": 5.0,
-   "strength": 0.6,
+   "strength": 0.48,
    "colour": [
     0.8,
     0.9,
     1.0
    ],
    "shadow": false,
-   "fixture": "the window"
+   "fixture": "the window",
+   "set": true
   },
   {
    "id": "beads",
@@ -479,7 +503,21 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/3-BenchA",
+   "id": "show-kothringi/HillHouse/3-HouseDress",
+   "mesh": "ARGKoHouseDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/HillHouse"
+  },
+  {
+   "id": "show-kothringi/HillHouse/4-BenchA",
    "mesh": "ARGKoBenchA",
    "type": "STAT",
    "slot": null,
@@ -493,7 +531,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/4-Hearth",
+   "id": "show-kothringi/HillHouse/5-Hearth",
    "mesh": "ARGKoHearth",
    "type": "STAT",
    "slot": null,
@@ -507,7 +545,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/5-DoorPlank",
+   "id": "show-kothringi/HillHouse/6-DoorPlank",
    "mesh": "ARGKoDoorPlank",
    "type": "DOOR",
    "slot": "show-kothringi/hill/house/in",
@@ -521,7 +559,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/6-ShelfC",
+   "id": "show-kothringi/HillHouse/7-ShelfC",
    "mesh": "ARGKoShelfC",
    "type": "STAT",
    "slot": null,
@@ -535,7 +573,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/7-Bunk",
+   "id": "show-kothringi/HillHouse/8-Bunk",
    "mesh": "ARGKoBunk",
    "type": "STAT",
    "slot": null,
@@ -549,7 +587,7 @@
    "section": "show-kothringi/HillHouse"
   },
   {
-   "id": "show-kothringi/HillHouse/8-Bunk",
+   "id": "show-kothringi/HillHouse/9-Bunk",
    "mesh": "ARGKoBunk",
    "type": "STAT",
    "slot": null,

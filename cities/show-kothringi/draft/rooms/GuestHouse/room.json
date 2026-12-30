@@ -463,58 +463,79 @@
  ],
  "lights": [
   {
+   "id": "roof",
+   "kind": "glow",
+   "at": [
+    0,
+    0,
+    3.0
+   ],
+   "radius": 6.5,
+   "strength": 0.55,
+   "colour": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "shadow": false,
+   "fixture": "firelight thrown back by the reed"
+  },
+  {
    "id": "w0",
    "kind": "daylight",
    "at": [
-    -3.2173866610997073,
-    -2.6997079606834657,
-    1.7
+    -1.9947797298818184,
+    -1.6738189356237487,
+    1.95
    ],
    "radius": 5.0,
-   "strength": 0.8,
+   "strength": 0.64,
    "colour": [
     1.0,
     0.84,
     0.62
    ],
    "shadow": true,
-   "fixture": "a window"
+   "fixture": "a window",
+   "set": true
   },
   {
    "id": "w1",
    "kind": "daylight",
    "at": [
-    3.9467090073008158,
-    -1.4364846019678086,
-    1.7
+    2.446959584526506,
+    -0.8906204532200414,
+    1.95
    ],
    "radius": 5.0,
-   "strength": 0.5,
+   "strength": 0.4,
    "colour": [
     1.0,
     0.9,
     0.75
    ],
    "shadow": false,
-   "fixture": "a window"
+   "fixture": "a window",
+   "set": true
   },
   {
    "id": "w2",
    "kind": "daylight",
    "at": [
-    2.1000000000000005,
-    3.637306695894642,
-    1.7
+    1.3020000000000003,
+    2.255130151454678,
+    1.95
    ],
    "radius": 5.0,
-   "strength": 0.35,
+   "strength": 0.28,
    "colour": [
     0.85,
     0.92,
     1.0
    ],
    "shadow": false,
-   "fixture": "a window"
+   "fixture": "a window",
+   "set": true
   }
  ],
  "plants": [],

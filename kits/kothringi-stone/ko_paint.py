@@ -7,14 +7,14 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ko_base  # noqa: E402,F401
-from sheets import cliff, cloth, fibre, field, glass, goods, masonry, metal, plaster, wood  # noqa: E402
+from sheets import cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, wood  # noqa: E402
 from sheets.field import N, blur, develop, ease, grain, mix, noise  # noqa: E402
 
 S = masonry.Stone
-GREY = dict(base=(182, 180, 170), pale=(222, 219, 208), joint=(74, 68, 56), others=(((160, 158, 150), .28), ((198, 188, 168), .24), ((142, 142, 136), .12)))
-FIELD = S(**GREY, grain="rock_08", lay="slabs", slabs=150, gap=.015, deep=.024, proud=.016, tilt=.010, rough=.0034, corner=.075, crooked=.012, chips=.5, vary=.95, moss=.12, seed=61, depth=.62)
-PLAIN = S(base=(186, 184, 174), pale=(224, 221, 210), joint=(120, 118, 110), grain="rock_05", lay="slabs", slabs=1, gap=.001, deep=.0, proud=.004, rough=.0040, chips=.0, vary=.1, moss=.08, seed=62, depth=.38)
-PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.022, deep=.018, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.25, seed=63, depth=.7)
+GREY = dict(base=(188, 185, 173), pale=(226, 222, 210), joint=(112, 104, 86), others=(((164, 162, 152), .24), ((200, 190, 168), .22), ((148, 148, 140), .12), ((178, 168, 154), .12)))
+FIELD = S(**GREY, grain="rock_08", lay="slabs", slabs=290, flat=2., even=2, gap=.009, deep=.026, proud=.018, tilt=.013, rough=.0034, corner=.05, crooked=.010, chips=.5, vary=.5, belly=.010, moss=.10, stain=.45, seed=61, depth=.60)
+PLAIN = S(base=(188, 185, 174), pale=(224, 220, 208), joint=(188, 185, 174), grain="rock_08", lay="slabs", slabs=1, gap=.0, deep=.0, proud=.0, rough=.0030, chips=.0, vary=.1, belly=.0, moss=.08, stain=.30, seed=62, depth=.34)
+PAVE = S(base=(164, 160, 147), pale=(206, 202, 188), joint=(62, 56, 44), others=(((144, 143, 136), .3), ((178, 168, 146), .2)), grain="rock_05", lay="slabs", slabs=46, gap=.014, deep=.016, proud=.008, rough=.0026, corner=.06, crooked=.012, chips=.45, vary=.7, moss=.25, seed=63, depth=.7)
 
 
 def beads():
@@ -123,14 +123,14 @@ def carving():
 
 
 def rock():
-    return cliff.face(cliff.Face(**{k: v for k, v in dict(seed=65).items()}))
+    return cliff.face(cliff.Face(scans=(("cliff_side", 1.), ("rock_face", .22)), ramp=((.19, .17, .13), (.40, .37, .30), (.60, .57, .48)), contrast=.6, deep=.05, beds=0, runs=.35, metres=6., depth=.7, seed=65))
 
 
 def moonclay():
     return plaster.plaster(plaster.Plaster(base=(226, 218, 200), under=(196, 180, 152), beneath='mud', flaked=.05, fallen=.012, runs=0., damp=0., seed=66))
 
 
-CU = metal.Metal(base=(84, 112, 94), bright=(150, 138, 96), skin=(58, 86, 74), blows=0., dents=.3, drawn=.2, chased=.4, pits=.5, skinned=.7, rub=.22, green=.85, greencolour=(96, 158, 134), gloss=.7, seed=7)
+CU = metal.Metal(base=(82, 98, 76), bright=(146, 128, 88), skin=(70, 96, 78), blows=0., dents=.3, drawn=.2, chased=.4, pits=.5, skinned=.5, rub=.40, green=.95, greencolour=(92, 142, 118), gloss=.7, seed=7)
 FE = metal.Metal(base=(58, 48, 42), bright=(120, 104, 90), skin=(40, 30, 24), rust=.55, seed=8)
 CLOTH_LOOK = cloth.Cloth(cells=dict(red=((158, 44, 34), (214, 168, 84), "dagged:band"), blue=((44, 74, 122), (206, 178, 120), "fringe:step"), yellow=((206, 156, 58), (138, 48, 36), "scallop:stripe"), hide=((122, 96, 68), (84, 62, 44), "hide")), fade=.35, dirt=.4, folds=.6, seed=74)
 MAKE = {
@@ -142,16 +142,45 @@ MAKE = {
     "KoCloth": lambda: cloth.cloth(CLOTH_LOOK),
     "KoGoods": lambda: goods.goods(goods.Goods(wares=(goods.Ware(base=(96, 124, 118), belt=(58, 84, 92), line=(214, 200, 162), foot=(134, 108, 84)), goods.Ware(base=(168, 92, 58), belt=(196, 146, 66), line=(74, 48, 40), foot=(134, 96, 70))), heaps=("greens", "roots", "rice"), seed=75)),
     "KoClay": moonclay}
-METRES = {"KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2.}
+GREEN = leaf.Leaf(low=(38, 56, 24), high=(112, 134, 58), stem=(88, 74, 52), bloom=(214, 168, 78), tip=(150, 128, 70), broad=1.4, full=1.15, dry=.12, flowers=.2, plants=leaf.CLIMBER+("broad", "fern", "ivy", "curtain"), size=1.25, seed=74)
+
+
+def daylight(n=512):
+    """What stands behind a window or the eye of a roof, seen from a dim room: pale haze over blurred leaves. It gives light and has no edge in it."""
+    y = 1-(np.mgrid[0:n, 0:n][0].astype("f4")+.5)/n
+    a, b = (noise(k, 2, hi, 1.4, shape=(n, n)) for k, hi in ((5, 9), (6, 24)))
+    c = mix(np.array([.62, .74, .62], "f4"), np.array([.20, .34, .12], "f4"), ease(.62-y+.24*a, .0, .5))
+    c = c*(1+.16*b)[..., None]
+    c = np.stack([blur(c[..., i], 5) for i in range(3)], -1).clip(0, 1)
+    z = np.zeros((n, n), "f4")
+    return c, z, z, 1., c*.9
+
+
+def lamplight(n=256):
+    """What stands behind a window at dusk, seen from outside: a lit room's warm wall, brighter low down where the lamp is, a bar of shadow across it."""
+    y, x = (np.mgrid[0:n, 0:n].astype("f4")+.5)/n
+    b = noise(8, 2, 7, 1.5, shape=(n, n))
+    k = np.exp(-(((x-.42)/.42)**2+((y-.62)/.45)**2))*(1+.12*b)
+    c = mix(np.array([.20, .075, .018], "f4"), np.array([1., .56, .18], "f4"), k.clip(0, 1))
+    c = c*(1-.55*(np.abs(x-.5) < .02))[..., None]
+    z = np.zeros((n, n), "f4")
+    return c.clip(0, 1), z, z, 1., (c*.95).clip(0, 1)
+
+
+MAKE["KoLamp"] = lamplight
+MAKE["KoDay"] = daylight
+MAKE["KoMoon"] = lambda: masonry.stone(masonry.of(PLAIN, base=(206, 212, 212), joint=(206, 212, 212), pale=(240, 244, 244), rough=.0014, stain=.16, moss=.03, grain="rock_05", depth=.2, seed=75))
+MAKE["KoLeaf"] = lambda: leaf.leaf(GREEN)
+METRES = {"KoLamp": 1., "KoMoon": 4., "KoDay": 1., "KoLeaf": 2., "KoField": 4., "KoStone": 4., "KoPave": 4., "KoRock": 6., "KoCarve": 4., "KoClay": 4., "KoMetal": 2., "KoFibre": 2., "KoReed": 2., "KoWood": 2.}
 
 
 def one(out, k):
     r = MAKE[k]()
     r = r[0] if isinstance(r, tuple) and isinstance(r[0], tuple) else r
     a = g = None
-    if k in ("KoFibre", "KoReed", "KoCloth"):
+    if k in ("KoFibre", "KoReed", "KoCloth", "KoLeaf"):
         a = next((x for x in r[3:] if isinstance(x, np.ndarray) and x.ndim == 2), None)
-    if k == "KoBead":
+    if k in ("KoBead", "KoDay", "KoLamp"):
         g = next(x for x in r[3:] if isinstance(x, np.ndarray))
     field.save(out, k, *r[:3], METRES.get(k, 1.), alpha=a, glow=g)
     p = Path(out)
@@ -170,9 +199,6 @@ def main(argv):
                 print("painted", f[1].result(), flush=True)
             except Exception as e:
                 print("FAILED", f[0], repr(e)[:300], flush=True)
-    if (Path(out)/"KoStone.png").exists():
-        for s in ("", "_n"):
-            (Path(out)/f"KoMoon{s}.png").write_bytes((Path(out)/f"KoStone{s}.png").read_bytes())
 
 
 if __name__ == "__main__":

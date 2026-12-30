@@ -9,7 +9,7 @@ import numpy as np
 import shapely as sh
 from shapely.geometry import Polygon
 
-from ko_base import (BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
+from ko_base import (BEAD, CARVE, CLAY, COPPER, FIELD, IRON, NEW, OLD, PALE, PAVE, ROCK, STONE, TIMBER, Mesh, arch, cord, craft, cuboid, heap, reveal, rng_s, skin,  # noqa: F401
                      stones, surround, tone, turn, wave)
 from lite import cover
 
@@ -34,7 +34,7 @@ def broken(seed, high, low, frm, to, step=.28):
     return top
 
 
-def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, seed=0, wet=None, moss=.35, cap=None, foot=True, frames=True, mat=FIELD, a0=0., a1=360., solid=True, lime=0.):
+def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, seed=0, wet=None, moss=.35, cap=None, foot=True, frames=True, mat=FIELD, a0=0., a1=360., solid=True, lime=0., proud=.8):
     """A round wall, inside radius r. holes: dicts of a (degrees), w, h, z, square, and frame=False for a plain one. top(a): its height round the circle, or None for h.
     side: 'out', 'in' or 'both' faces. a0, a1: a part of the ring only. wet: the height a flood has darkened it to. lime: the height its inside is limed to, 0 for bare stone. cap: stones along its head (as is for a wall with no roof)."""
     m, g = Mesh(), np.random.default_rng(seed+11)
@@ -77,15 +77,15 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             c = c*(1-w*np.array([.52, .44, .50]))
         return c
     if side != "in":
-        skin(m, mat, region, fo, .8, tint=shade)
+        skin(m, mat, region, fo, .8, tint=shade, proud=proud, seed=seed)
     if side != "out" and not lime:
-        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9))
+        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud, seed=seed+1)
     if side != "out" and lime:                               # lime to a man's height and over, its edge brushed by hand; the old stone bare above it
         X = np.linspace(lo, hi, 60)
         Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
         Y[-1] = Y[0]
         low = Polygon(np.concatenate([[(lo, -.01), (hi, -.01)], np.column_stack((X, Y))[::-1]]))
-        skin(m, mat, region-low, fi, .8, flip=True, tint=shade, uv0=(1.7, .9))
+        skin(m, mat, region-low, fi, .8, flip=True, tint=shade, uv0=(1.7, .9), proud=proud*1.3, seed=seed+1)
         skin(m, CLAY, region & low, lambda s, z: fi(s, z, .022), .8, flip=True, tint=lambda P, s, z: np.outer((.78+.22*np.clip(z/.5, 0, 1))*(1+.05*wave(P, 1.4, seed+8)), (1., .97, .90)))
     for q, o in O:
         reveal(m, mat, o, fo if side != "in" else (lambda s, z: (np.asarray(fo(s, z))+np.asarray(fi(s, z)))/2), fi if side != "out" else (lambda s, z: (np.asarray(fo(s, z))+np.asarray(fi(s, z)))/2), .9, foot=q.get("z", 0.) > .05, inner=.72)
@@ -95,6 +95,9 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
                 surround(m, fo, o, w, .07, .14, .36, g=g)
             if side != "out":
                 surround(m, fi, o, w*.8, .05, .12, .40, g=g)
+        if side == "in" and .3 < q["w"] < 1.6 and q.get("z", 0.) > .5 and q.get("day", True) and t > .3:
+            import ko_dress
+            ko_dress.day(m, lambda s, z: np.asarray(fo(s, z, -.04)), q["w"]*1.02, q["h"]*1.02, (o[:, 0].min()+o[:, 0].max())/2, q["z"])
     if cap if cap is not None else side == "both":
         C, s = [], lo
         while s < hi-.12:
@@ -147,6 +150,33 @@ def disc(m, r, z=0., mat=PAVE, hole=0., a0=0., a1=360., seed=0, cell=1.1, thick=
     return m
 
 
+def way(line, wide, ground, seed=0, lift=.035, ragged=.35, mat=PAVE):
+    """A paved way laid on the land along points (x, y): it follows ground(x, y), its edges run out among the grass, a kerb stone here and there. Foot: the scene's own height."""
+    m, g = Mesh(), np.random.default_rng(seed)
+    c = sh.LineString(np.asarray(line, float))
+    n = max(12, int(c.length/.8))
+    L, R = [], []
+    for i in range(n+1):
+        t = i/n
+        p, q = (np.array(c.interpolate(v, normalized=True).coords[0]) for v in (max(0, t-.01), min(1, t+.01)))
+        d = (q-p)/max(np.linalg.norm(q-p), 1e-9)
+        o, mid = np.array([-d[1], d[0]]), (p+q)/2
+        L.append(mid+o*(wide/2+g.uniform(-ragged, ragged*.6)))
+        R.append(mid-o*(wide/2+g.uniform(-ragged, ragged*.6)))
+    shape = Polygon(np.concatenate([L, R[::-1]])).buffer(0)
+    gz = np.vectorize(lambda x, y: float(ground(x, y)))
+    skin(m, mat, shape, lambda x, y: np.stack([x, y, gz(x, y)+lift+.02*wave(np.stack([x, y, 0*x], -1), .9, seed)], -1), .8, tint=lambda P, s, v: (.84+.14*wave(P, 1.9, seed))[:, None]*np.array([1., 1.0, .94]))
+    C = []
+    for S in (L, R):
+        for i in range(0, len(S)-1):
+            if g.random() < .55:
+                p = (S[i]+S[i+1])/2
+                a = math.atan2(*(S[i+1]-S[i])[::-1])
+                C.append(cuboid((*p, float(ground(*p))-.10), (g.uniform(.3, .62), g.uniform(.18, .30), g.uniform(.15, .24)), a+g.uniform(-.2, .2), top=.88))
+    stones(m, C, STONE, tone(g, len(C), .66, .95)*np.array([.95, 1., .85]), .045, .02, g, skip=(0,))
+    return m
+
+
 def bench(m, r, a0, a1, h=.44, deep=.46, seed=0, z=0.):
     """A stone bench round the inside of a wall, dished by five hundred years of sitting."""
     g, n = np.random.default_rng(seed), max(2, round((a1-a0)*D*r/.8))
@@ -174,9 +204,9 @@ def _crown(r, z, rise, full=.965):
     return p
 
 
-def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=True, course=.56, thick=.13, inside=False, patch=()):
+def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=True, course=.56, thick=.13, inside=False, patch=(), beam=False):
     """A domed thatch whose eave is a circle of radius r at height z. gone: (from, to, t0, t1) parts that have fallen, degrees and shares from eave to crown;
-    the bent poles stay. patch: (from, to, t0, t1) mended in the Chime-Keepers' new reed."""
+    the bent poles stay. beam: a ring beam at the eave and cord at the laths, for a dome seen from inside (or the beam's radius). patch: (from, to, t0, t1) mended in the Chime-Keepers' new reed."""
     m, S = Mesh(), _crown(r, z, rise)
     way = lambda a, t: np.array([math.cos(a)*(1.05-t), math.sin(a)*(1.05-t), .35+t])
     def lay(a0, a1, t0, t1, st, k, out=0.):
@@ -202,8 +232,19 @@ def dome(r, z, rise, gone=(), stock=OLD, seed=0, poles=True, under=True, knot=Tr
             a = i*math.tau/n+.1
             L = [S(a, t)-way(a, t)*.12 for t in np.linspace(.0, .99, 6)]
             craft.rope(m, L, .055, craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam0"]}, 2.), sides=5, col=.62, tail=False)
-        for t in (.3, .6, .84):
-            craft.rope(m, [S(a, t)-way(a, t)*.05 for a in np.linspace(0, math.tau, max(12, n)+1)], .032, craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.), sides=4, col=.55, tail=False)
+        for t in np.linspace(.13, .88, max(5, round(rise/.55))):
+            craft.rope(m, [S(a, t)-way(a, t)*.06 for a in np.linspace(0, math.tau, max(12, n)+1)], .026, craft.Stock(TIMBER.mat, {"rope": TIMBER.rows["beam1"]}, 2.), sides=4, col=.72, tail=False)
+        if beam:                                             # the ring beam that the poles stand on, and red cord where pole and lath cross
+            q = r-.62 if beam is True else beam
+            k = max(9, round(math.tau*q/1.1))
+            P = [np.array([q*math.cos(a), q*math.sin(a), z+.04]) for a in np.linspace(0, math.tau, k+1)]
+            for a, b in zip(P, P[1:]):
+                craft.member(m, a-(b-a)*.04, b+(b-a)*.04, .20, .17, TIMBER, "beam1", arris=.02, col=.95)
+            if stock is NEW:
+                for i in range(n):
+                    for t in np.linspace(.13, .88, max(5, round(rise/.55)))[::2]:
+                        a = i*math.tau/n+.1
+                        cord(m, S(a, t)-way(a, t)*.11, S(a, t+.02)-S(a, t-.02), .13, .13, 2, .014)
     if knot and not any(q[3] > .95 for q in gone):
         c = S(0, 1.)*[0, 0, 1]
         def cap(u, t):                                     # one last sheaf bound over the crown, drawn in at a neck and let out in a tuft
@@ -265,7 +306,7 @@ def shaft(r0, r1, h, seed=0, lean=(0., 0.), broken_=0., cap=True, seg=16, moss=.
     region = Polygon([(0, -.3), (W, -.3), *np.column_stack((A, Z))[::-1]])
     axis = lambda z: np.stack([lean[0]*np.asarray(z)/h, lean[1]*np.asarray(z)/h], -1)
     def f(s, z):
-        a, q = np.asarray(s)/r0, r0+(r1-r0)*(np.asarray(z)/h)**.8
+        a, q = np.asarray(s)/r0, r0+(r1-r0)*np.clip(np.asarray(z)/h, 0, None)**.8
         q = q+.05*min(1, r0)*wave(np.stack([np.cos(a), np.sin(a), z], -1), .9, seed)
         c = axis(z)
         return np.stack([c[..., 0]+q*np.cos(a), c[..., 1]+q*np.sin(a), z], -1)
@@ -273,7 +314,7 @@ def shaft(r0, r1, h, seed=0, lean=(0., 0.), broken_=0., cap=True, seg=16, moss=.
         c = (.80+.20*np.clip(z/2., 0, 1))*(1+.08*wave(P, 1.8, seed+2))
         k = np.clip(wave(P, 1.5, seed+3)*.8+moss-.25, 0, 1)[:, None]
         return np.stack([c]*3, 1)*(1-k*np.array([.40, .28, .60]))
-    skin(m, mat, region, f, xs=np.linspace(0, W, seg+1), zs=np.linspace(-.3, h, n+1), tint=shade)
+    skin(m, mat, region, f, xs=np.linspace(0, W, seg+1), zs=np.linspace(-.3, h, n+1), tint=shade, proud=.9 if mat == FIELD else 0, seed=seed)
     for b in bands:
         k = max(8, round(math.tau*(r0+(r1-r0)*b/h)/.45))
         C = []
@@ -397,36 +438,56 @@ def pillar(h, r=1.5, lean=(2.2, 0.), stair=True, a0=180., turns=1.15, seed=0, wi
     return m, line
 
 
-def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1.):
-    """A knight's sword of stone: courses that curve up and over to a point `reach` metres out along +x. upto: the share that still stands."""
+def blade(h, reach, wide=1.7, thick=.75, seed=0, upto=1., guard=.17):
+    """A knight's sword of stone: a grip and a carved guard at its foot, then courses that rise and curve over to a point `reach` metres out along +x. Its section is a sword's: a spine down
+    the middle of each face and an edge at either side. upto: the share that still stands. guard: where the guard sits, as a share of the height."""
     m, g = Mesh(), np.random.default_rng(seed)
-    n = max(6, round(h/.72))
+    n = max(8, round(h/.66))
     S = lambda t: np.array([reach*t**2.1, 0., h*math.sin(t*math.pi/2*.94)/math.sin(math.pi/2*.94)])
-    C = []
+    C, F = [], []
     for i in range(n):
-        a, b = i/n, (i+.985)/n
+        a, b = i/n, (i+.988)/n
         if a > upto:
             break
-        row = []
+        L, R, hull = [], [], []
         for t in (a, b):
             p, d = S(t), S(min(t+.01, 1.01))-S(max(t-.01, 0))
             d /= np.linalg.norm(d)
             o = np.array([d[2], 0, -d[0]])
-            w, k = wide*(1-.82*t**1.6)*(1.12 if t < .02 else 1), thick*(1-.66*t)
-            row += [p-o*w/2+[0, -k/2, 0], p+o*w/2+[0, -k*.34, 0], p+o*w/2+[0, k*.34, 0], p-o*w/2+[0, k/2, 0]]
-        c = np.array(row)
-        c[:4, 2] -= .5 if i == 0 else 0
-        C.append(c)
-        m.hull(c)
+            low = t < guard
+            w, k = (wide*.86, thick*.92) if low else (wide*(1-.93*((t-guard)/(1-guard))**1.7), thick*(1-.72*t))
+            e = k*(.34 if low else .13)
+            q = [p-o*w/2-[0, e, 0], p-[0, k/2, 0], p+o*w/2-[0, e, 0], p+o*w/2+[0, e, 0], p+[0, k/2, 0], p-o*w/2+[0, e, 0]]
+            L += [q[0], q[1], q[4], q[5]]
+            R += [q[1], q[2], q[3], q[4]]
+            hull += q
+        L, R = np.array(L), np.array(R)
+        if i == 0:
+            L[:4, 2] -= .5
+            R[:4, 2] -= .5
+            hull += [v-[0, 0, .5] for v in hull[:6]]
+        C += [L, R]
+        F += [i, i]
+        m.hull(hull)
     if upto < 1:
-        C[-1][4:] += g.uniform(-.25, .05, (4, 3))
-    col = tone(g, len(C), .84, 1.)
-    col = col*(1-np.clip(.5-np.arange(len(C))/6, 0, .5)[:, None]*np.array([.5, .35, .8]))
-    stones(m, C, STONE, col, .05, .012, g)
+        for c in C[-2:]:
+            c[4:] += g.uniform(-.35, .05, (4, 1))*[0, 0, 1]
+    col = np.repeat(tone(g, len(C)//2, .82, 1.), 2, 0)*g.uniform(.97, 1.03, len(C))[:, None]
+    up = np.clip(.62-np.array(F)/7, 0, .62)[:, None]                 # moss climbs from the foot
+    stones(m, C, STONE, col*(1-up*np.array([.5, .32, .85])), .035, .010, g, skip=(0, 1) if False else ())
+    p, d = S(guard), S(guard+.02)-S(guard-.02)
+    a = math.atan2(d[0], d[2])
+    M = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
+    G = [cuboid((s*wide*.42, 0, -.26+.10*0), (wide*.86, thick*1.32, .46), 0, top=.92, lean=(s*.10, 0)) for s in (-1, 1)]+[cuboid((s*wide*.93, 0, -.16), (.34, thick*1.12, .52), 0, top=.7, lean=(s*.12, 0)) for s in (-1, 1)]
+    stones(m, [c @ M.T+p for c in G], STONE, tone(g, 4, .86, 1.)*np.array([.93, .97, .84]), .05, .012, g)
+    for s in (-1, 1):
+        disc_cut(m, p+M @ np.array([0, s*(thick*.66+.035), .02]), (0, s, 0), wide*.62, "tri1", up=tuple(d))
+        for q in (-1, 1):
+            disc_cut(m, p+M @ np.array([q*wide*.60, s*(thick*.66+.02), -.03]), (0, s, 0), wide*.34, "spiral", up=tuple(d))
     if upto == 1.:
-        for t in (.42, .63):
-            p = S(t)
-            craft.hoop(m, p, S(t+.02)-S(t-.02), thick*(1-.66*t)*1.04, wide*(1-.82*t**1.6)*1.03, .12, COPPER, "strap")
+        for t in (.46, .66, .84):
+            q = S(t)
+            craft.hoop(m, q, S(t+.02)-S(t-.02), thick*(1-.72*t)*1.05, wide*(1-.93*((t-guard)/(1-guard))**1.7)*1.05, .10, COPPER, "strap")
     return m
 
 
@@ -496,9 +557,9 @@ def wall(L, h, t=WALL, holes=(), top=None, seed=0, bow=0., moss=.35, cap=True, s
         return c*(1-np.clip((wet-z)/.25, 0, 1)[:, None]*np.array([.5, .42, .48])) if wet is not None else c
     hot = lambda P, s, z: shade(P, s, z)*(1-lime)+lime*np.array([1., .98, .93])*(.90+.08*wave(P, 1.7, seed+8))[:, None] if lime else shade(P, s, z)
     if side != "in":
-        skin(m, FIELD, region, fo, .85, tint=shade)
+        skin(m, FIELD, region, fo, .85, tint=shade, proud=.9, seed=seed)
     if side != "out":
-        skin(m, FIELD, region, fi, .85, flip=True, tint=hot, uv0=(1.3, .7))
+        skin(m, FIELD, region, fi, .85, flip=True, tint=hot, uv0=(1.3, .7), proud=0 if lime else .8, seed=seed+1)
     mid = lambda x, z: (np.asarray(fo(x, z))+np.asarray(fi(x, z)))/2
     for q, o in O:
         reveal(m, FIELD, o, fo if side != "in" else mid, fi if side != "out" else mid, .9, foot=q.get("z", 0.) > .05, inner=.7)

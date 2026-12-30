@@ -57,7 +57,7 @@ def _head(P, c=(0, 0, 0), s=1., turn=0., nod=0., hair="bun", eyes=True, beard=Fa
     return d*s
 
 
-def _body(P, pose, seated=False, drum=False, book=False):
+def _body(P, pose, seated=False, drum=False, book=False, head=True):
     """A robed figure 1.75 high standing at the origin, looking toward -y. pose: hands left and right as points."""
     x, y, z = P[..., 0], P[..., 1], P[..., 2]
     fold = .013*np.sin(np.arctan2(x, -y)*13+2.2*np.sin(z*3.))*np.clip((1.12-z)/.5, 0, 1)
@@ -82,7 +82,8 @@ def _body(P, pose, seated=False, drum=False, book=False):
         d = _join(d, _egg(P, h, (.040, .045, .055)), .02)
     d = _join(d, _cap(P, (0, .02, 1.33+dz), (0, .0, 1.50+dz), .060, .052), .05)
     d = _join(d, _cap(P, (-.15, .02, 1.34+dz), (.15, .02, 1.34+dz), .075), .05)
-    d = _join(d, _head(P, (0, -.02, 1.63+dz), 1.22, pose.get("turn", 0.), pose.get("nod", 0.), pose.get("hair", "bun"), beard=pose.get("beard", False)), .015)
+    if head:
+        d = _join(d, _head(P, (0, -.02, 1.63+dz), 1.22, pose.get("turn", 0.), pose.get("nod", 0.), pose.get("hair", "bun"), beard=pose.get("beard", False)), .015)
     if drum:
         d = np.minimum(d, np.maximum(np.linalg.norm(P[..., :2]-[0, -.36], axis=-1)-.24-.03*np.abs(z-.98)/.2, np.abs(z-.98)-.17)-.01)
     if book:
@@ -102,23 +103,27 @@ def _cut(kind, pose, step, tris, rock, wear, seed):
     """Triangles, normals and unworked-ness of a carving, once for each."""
     from skimage.measure import marching_cubes
     import fast_simplification as fs
-    lo, hi = {"figure": ((-.75, -.75, -.05), (.75, .55, 1.95)), "face": ((-.13, -.15, -.17), (.13, .12, .17))}[kind]
+    lo, hi = {"figure": ((-.75, -.75, -.05), (.75, .55, 1.95)), "face": ((-.13, -.15, -.17), (.13, .12, .17)), "head": ((-.24, -.26, -.26), (.24, .26, .22))}[kind]
     ax = [np.arange(a, b+step, step) for a, b in zip(lo, hi)]
     P = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
     if kind == "figure":
         q = POSES[pose]
-        d = _body(P, q, pose == "reader", pose == "drummer", pose == "reader")
+        d = _body(P, q, pose == "reader", pose == "drummer", pose == "reader", False)
         if rock:                                      # what the chisel has not freed: rough stone to the waist, and behind the back
             n = .05*wave(P, .32, seed)
             r = np.minimum(_egg(P, (0, .42, .80), (.74, .30, 1.12))*1.3+n*1.6, _egg(P, (0, .12, .02), (.60, .50, rock))+n)
             d = _join(d, np.maximum(r, np.maximum(np.abs(P[..., 0])-.70, np.maximum(P[..., 2]-1.90, P[..., 1]-.5))), .05)
+    elif kind == "head":                              # a figure's own head, cut at a third of the robe's step: a face is what the eye goes to
+        q = POSES[pose]
+        d = _head(P, (0, 0, 0), 1.22, q.get("turn", 0.), q.get("nod", 0.), q.get("hair", "bun"), beard=q.get("beard", False))
+        d = _join(d, _cap(P, (0, .04, -.30), (0, .02, -.08), .064, .056), .03)
     else:
         d = _head(P, hair=pose if pose in ("bun", "long") else None, beard=pose == "beard", eyes=wear < .8)
         d = np.maximum(d, P[..., 1]-.06)
-    d = d+wear*.010*(1+wave(P, .06 if kind == "face" else .2, seed+3))
+    d = d+wear*.010*(1+wave(P, .06 if kind != "figure" else .2, seed+3))
     if wear > .3:
         from scipy.ndimage import gaussian_filter
-        d = gaussian_filter(d, wear*(.004 if kind == "face" else .012)/step)
+        d = gaussian_filter(d, wear*(.004 if kind != "figure" else .012)/step)
     edge = np.zeros(d.shape, bool)
     edge[[0, -1]] = edge[:, [0, -1]] = edge[:, :, [0, -1]] = True
     d = np.where(edge, np.maximum(d, step*.5), d)
@@ -146,8 +151,10 @@ def _lay(m, P, N, mat, scale, dark):
 def figure(pose="praying", rock=.95, wear=.15, tris=4200, seed=0, scale=1.25, mat=MOON):
     """A moonstone figure, 1.95 high at this scale. rock: how high the unworked stone still holds it, 0 for one that stands free (`reader` sits, a book in her lap)."""
     m = Mesh()
-    P, N = _cut("figure", pose, .022, tris, rock, wear, seed)
+    P, N = _cut("figure", pose, .017, round(tris*.68), rock, wear, seed)
     _lay(m, P, N, mat, scale, 1.)
+    P, N = _cut("head", pose, .0075, round(tris*.32), 0., min(wear, .25), seed)
+    _lay(m, P+[0, -.02, 1.63-(.02 if pose == "reader" else 0)], N, mat, scale, 1.)
     m.hull([(x*scale, y*scale, z*scale) for x in (-.32, .32) for y in (-.42, .3) for z in (0, 1.75)])
     return m
 
@@ -159,4 +166,20 @@ def face(kind="long", wear=.2, size=1.1, tris=1500, seed=0, mat=STONE):
     k = size/.26
     _lay(m, P-[0, .03, 0], N, mat, k, .96)
     m.hull(((P-[0, .03, 0])*k).reshape(-1, 3)[::97])
+    return m
+
+
+def effigy(L=1.95, tris=5200, wear=.3, seed=0, mat=STONE):
+    """A knight asleep on a coffin's lid, along x with the head at -x, hands on the hilt of a sword that lies down the body: cut from the lid's own stone, .30 high. Its bed is z = 0."""
+    from ko_base import cuboid, stones
+    m, k = Mesh(), L/1.86
+    B, HD = _cut("figure", "sleeper", .017, round(tris*.62), 0., wear, seed), _cut("head", "sleeper", .0075, round(tris*.38), 0., wear, seed)
+    for (P, N), up in ((B, 0.), (HD, 1.63)):
+        P = P+[0, -.02 if up else 0., up]
+        keep = P[..., 1].min(1) < .10
+        P, N = P[keep], N[keep]
+        R = np.array([[0, 0, -1.], [1, 0, 0], [0, -1, 0]])              # she stood looking to -y: now looks up, head to -x
+        Q = P @ R.T*k
+        _lay(m, Q+[L/2-.03, 0, .10], N @ R.T, mat, 1., .97)
+    stones(m, [cuboid((.26, 0, .24), (1.15, .075, .035), 0), cuboid((-.33, 0, .245), (.05, .30, .045), 0), cuboid((-.46, 0, .25), (.22, .045, .045), 0), cuboid((-L/2+.20, 0, -.01), (.42, .46, .10), 0)], mat, .95, .012, .003)
     return m

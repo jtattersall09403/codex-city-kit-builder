@@ -43,5 +43,18 @@
   "tried": "trim.relief: its bands are Tsonac's own waves and glyphs, painted red and green, and no other people may wear them",
   "since": "2026-12-30",
   "only_here": "the signs belong to one people: the triskelion, the open hand, the harp"
+ },
+ "KoLeaf": {
+  "by": "leaf.leaf"
+ },
+ "KoDay": {
+  "new": "the light behind a window, on a sheet that glows",
+  "tried": "glass.window: it is panes in lead, and these openings have no glass",
+  "since": "2026-12-30"
+ },
+ "KoLamp": {
+  "new": "a lit room behind a window, on a sheet that glows",
+  "tried": "glass.window: these openings have no glass",
+  "since": "2026-12-30"
  }
 }

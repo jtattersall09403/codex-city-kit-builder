@@ -5,11 +5,14 @@ import math
 import numpy as np
 
 import ko_deep as Q
+import ko_carve as V
+import ko_dress as X
 import ko_gear as G
+import ko_green as L_
 import ko_metal as T
 import ko_stone as K
 from ko_base import COPPER, FIELD, IRON, PAVE, ROCK, STONE, TIMBER, Mesh, arch, box, craft, cuboid, heap, skin, stones, tone, wave
-from site_ import D, Scene, Space, piece
+from site_ import D, FOOT, LOW, Scene, Space, piece
 
 STEP, HALF, H = 5.2, 5.4, 10.5
 N = 5
@@ -54,12 +57,12 @@ def shell(inside):
     m = Mesh()
     if inside:
         path = Q.line((0, 0, 0), (0, L, 0))
-        holes = [dict(side=s, s=y, w=.6, h=.75, z=1.0, kind="window", depth=.7) for s in "lr" for y in (3.2, 8.0, 12.8)]
+        holes = [dict(side=s, s=y, w=.8, h=1.05, z=1.0, kind="window", depth=.42, day=True) for s in "lr" for y in (3.2, 8.0, 12.8)]
         m.add(Q.gallery(path, W, WALL, holes, rib=5.2, seed=8, moss=.03, rough=.04)[0])
         return m
     R = W/2+.8
     for s in (-1, 1):
-        w = K.wall(L, WALL+.5, .8, [dict(x=x, w=.6, h=.75, z=1.0) for x in (-4.6, .2, 5.0)], seed=5+s, side="out", moss=.4, cap=False, ends=False)
+        w = K.wall(L, WALL+.5, .8, [dict(x=x, w=.8, h=1.05, z=1.0) for x in (-4.6, .2, 5.0)], seed=5+s, side="out", moss=.4, cap=False, ends=False)
         m.add(w, (s*(R-.4), L/2, 0), s*math.pi/2)
     A = np.linspace(0, math.pi, 13)
     g = np.random.default_rng(3)
@@ -88,6 +91,8 @@ def front():
     m = K.wall(W+3.4, 6.2, 1., [dict(x=0, w=1.5, h=2.5)], top=lambda x: np.maximum(2.6, 6.2-np.floor((np.abs(np.asarray(x))/.6)**1.25)*.42), seed=15, moss=.4)
     for x, z, c, s in ((-1.55, 3.6, "wind", 1.1), (0, 4.5, "wave1", 1.3), (1.55, 3.6, "wind", 1.1), (-2.6, 1.6, "tri0", .9), (2.6, 1.6, "tri2", .9)):
         K.disc_cut(m, (x, -.60, z), (0, -1, 0), s, c)
+    L_.flat(m, (-4.4, -.62), (4.4, -.62), 0, 2.9, root=1.2, high=2.8, wide=1.8, seed=3)
+    L_.flat(m, (-4.4, -.62), (4.4, -.62), 0, 2.9, root=7.8, high=2.3, wide=1.6, seed=5)
     for s in (-1, 1):                                     # the brackets for a bar, on the outside
         for p, q in (((s*1.0, -.55, 1.18), (s*1.0, -.86, 1.18)), ((s*1.0, -.86, 1.14), (s*1.0, -.86, 1.42))):
             craft.member(m, p, q, .09, .07, IRON, "bar", arris=.006)
@@ -96,9 +101,9 @@ def front():
 
 def models():
     piece("Paving", paving)
-    piece("Blade", lambda: K.blade(H, HALF-.12, 1.75, .8, 1))
-    piece("Blade2", lambda: K.blade(H, HALF-.12, 1.75, .8, 5))
-    piece("BladeBroken", lambda: K.blade(H, HALF-.12, 1.75, .8, 3, upto=.46))
+    piece("Blade", lambda: sword(1))
+    piece("Blade2", lambda: sword(5))
+    piece("BladeBroken", lambda: sword(3, .46))
     piece("Ridge", ridge)
     piece("BladeTip", fallen)
     piece("KnightsFront", front, big=True)
@@ -112,11 +117,19 @@ def models():
     piece("HearthPot", lambda: G.hearth(.7, 3, True))
     piece("TombDome", lambda: K.drum(2.9, 1.7, .5, holes=[dict(a=-90, w=1.2, h=2.05), dict(a=90, w=2.6, h=1.6, square=True, frame=False)][:1], top=lambda a: np.where(np.abs((np.asarray(a)+90+180) % 360-180) < 16, 2.1, 1.7), side="in", seed=9, moss=.03).add(K.corbel(2.9, 1.7, 2.5, 7, side="in", seed=3)).add(K.disc(Mesh(), 3.1, 0, seed=4)), big=True)
     piece("TombDoor", lambda: tombdoor())
-    piece("BierShut", lambda: G.bier(seed=2, lid="shut"))
+    piece("CaptainBier", lambda: G.bier(seed=2, lid="shut").add(V.effigy(2.0), (0, 0, .87)))
+    piece("TombDress", tombdress); piece("BarracksDress", barracksdress, big=True)
     piece("Cairn4", lambda: K.cairn(1.7, "hive", 4, 26, True, .46))
     piece("ShelfC2", lambda: G.curved_shelf(2.9, -32, 32, (.8, 1.3)))
     piece("Rubble", lambda: (lambda m: (heap(m, (0, 0, 0), 1.7, .5, 26, np.random.default_rng(3), (.2, .6)), m)[1])(Mesh()))
     piece("Lamp2", lambda: T.lamp(2, .8)[0])
+
+
+def sword(seed, upto=1.):
+    m = K.blade(H, HALF+.42, 1.9, .95, seed, upto)
+    L_.flat(m, (-.75, -.46), (.75, -.46), 0, 5.0, root=.4+.1*seed, high=3.4+.25*seed, wide=1.2, seed=seed)
+    L_.flat(m, (.7, .46), (-.7, .46), 0, 5.0, root=.7, high=2.6, wide=1.1, seed=seed+7)
+    return m
 
 
 def fallen():
@@ -138,6 +151,66 @@ def ends():
     m.add(K.wall(W+.1, 4.8, .5, [dict(x=0, w=1.2, h=2.05)], top=top, seed=6, side="out", moss=.02, cap=False, ends=False), (0, L, 0), 0)
     K.disc_cut(m, (0, L-.36, 3.1), (0, -1, 0), 1.2, "wind")
     return m
+
+
+def tombdress():
+    """Glass in the rings of the dome like a night sky, the kings' black stone low on one side, a ring cut in the floor, wax on the step."""
+    m, g = Mesh(), np.random.default_rng(8)
+    n = 90
+    a, t = g.uniform(0, math.tau, n), g.uniform(.05, .92, n)
+    r = 2.9*np.sqrt(np.maximum(0, 1-(t*.985)**2.1))-.05
+    K.bead(m, np.stack([r*np.cos(a), r*np.sin(a), 1.7+2.5*t], 1), g.uniform(.018, .042, n), g.integers(0, 4, n))
+    C = []
+    for row, (z, h) in enumerate(((0, .62), (.63, .52))):
+        for i in range(5-row):
+            b = (-22+17*i+8*row)*D
+            C.append(cuboid((2.92*math.cos(b), 2.92*math.sin(b), z), (.42, .84, h), b, top=.985))
+    stones(m, C, STONE, np.array([.16, .17, .18]), .02, .004, g)
+    k = 26
+    R_ = [cuboid((1.62*math.cos(q), .55+1.62*math.sin(q), -.17), (.26, math.tau*1.62/k*.97, .20), q) for q in np.linspace(0, math.tau, k+1)[:-1]]
+    stones(m, R_, STONE, tone(g, k, .8, 1.), .02, .006, g)
+    for i, (x, y, z) in enumerate(((-1.0, -.02, .17), (.95, -.02, .17), (-1.5, .9, .03), (1.42, 1.2, .03), (.1, -.03, .17))):
+        X.wax(m, (x, y, z), 6, i+20, .18)
+    K.disc_cut(m, (0, 2.78, 2.05), (0, -1, 0), .9, "ring1")
+    return m
+
+
+def barracksdress():
+    """What time has let in and what the sick were given: roots through the vault, blankets on the bunks, cold lamps, leaves of wax, tallies cut in the wall."""
+    m, g = Mesh(), np.random.default_rng(4)
+    L_.hanging(m, [(-1.2, 6.2, 4.2), (.9, 6.6, 4.3), (.2, 12.4, 4.55), (-1.6, 11.8, 4.0)], (.6, 1.9), .035, 7, 4)
+    for s in (-1, 1):
+        for j, y in enumerate((1.75, 4.95, 6.95 if s < 0 else 7.15, 10.0, 13.5)):
+            if (s, j) in ((-1, 2), (1, 3)):
+                continue
+            blanket(m, (s*(W/2-.51), y+g.uniform(-.2, .2), .50), g.uniform(.9, 1.3), ("hide", "blue", "red")[int(g.integers(3))], s, int(g.integers(99)))
+    for y in (2.6, 7.8, 13.0):
+        l, _ = T.lamp(int(y), .8)
+        m.add(l, (0, y, 3.9))
+        T.wire(m, [(0, y, 3.9), (0, y, 4.7)], .008, sides=3)
+    for i, (x, y, z) in enumerate(((-2.7, 3.2, .98), (2.7, 8.0, .98), (-2.3, 9.0, .03), (2.2, 5.9, .03))):
+        X.wax(m, (x, y, z), 5, i+3, .12)
+    for i in range(23):                                     # days, cut in fives beside the door
+        x = -1.9+.055*(i % 5)+.42*(i//5 % 3)
+        m.beam(STONE, (x, .30, 1.45-.32*(i//15)), (x+.01, .30, 1.65-.32*(i//15)), .014, .012, .30)
+    return m
+
+
+def blanket(m, at, L, colour, s, seed):
+    """A blanket thrown over a bunk's edge toward the way, in folds."""
+    from lite import wares
+    from ko_paint import CLOTH_LOOK
+    from ko_base import CLOTH
+    st = wares.dyes(CLOTH_LOOK, CLOTH)
+    U, V_ = np.meshgrid(np.linspace(0, 1, 9), np.linspace(0, 1, 7))
+    x = np.interp(V_, (0, .62, .70, 1), (.36, -.44, -.50, -.53))
+    z = np.interp(V_, (0, .62, .70, 1), (.03, .03, .0, -.34))
+    q = wave(np.stack([U*2.2, V_*1.6, 0*U], -1), .5, seed)
+    P = np.stack([at[0]-s*x*-1+0*U, at[1]+(U-.5)*L+.05*q, at[2]+z+.035*(q+1)*(V_ < .66)], -1)
+    P[..., 0] = at[0]+s*x-s*.03*(q+1)*(V_ > .66)
+    C = np.clip((.62+.22*(q+1)/2), 0, 1)[..., None]*np.array([.92, .88, .80])
+    m.grid(CLOTH, P, np.stack([U*L/st.metres, np.asarray(st.v(colour, .05+.88*V_))], -1), C, back=s > 0)
+    m.grid(CLOTH, P-[0, 0, .012], np.stack([U*L/st.metres, np.asarray(st.v(colour, .05+.88*V_))], -1), C*.5, back=s < 0)
 
 
 def bar():
@@ -165,7 +238,7 @@ def build():
         S.put("Paving", 0, y, None, 0, "the hall's floor")
         for s in (-1, 1):
             k = "BladeBroken" if (i, s) in ((1, 1), (3, -1)) else "Blade" if i % 2 else "Blade2"
-            S.put(k, s*HALF, y, .8, 0 if s < 0 else math.pi, "a knight's sword in stone")
+            S.put(k, s*HALF, y+s*.34, .8, 0 if s < 0 else math.pi, "a knight's sword in stone")
         if i in (0, 2) or i == 3:
             pass
     for y in (y0-0*STEP, y0+2*STEP, y0+4*STEP):
@@ -178,6 +251,11 @@ def build():
     S.doors.append(dict(id="barracks", slot="knights/barracks/out", building="KnightsFront", key="DoorOld", to="Barracks", at=[0, BY+.1, .88], turn=0., arrival=[0, BY-1.7, .92], w=1.5, h=2.5))
     S.put("Rubble", -4.3, BY-.2, None, .3, "stones that Gideon's builders left")
     S.views = {"from the road": ((-10.5, -27, 2.5), (.5, 0, 5.4), 26), "under the swords": ((.9, -14.6, 2.6), (-.2, 12, 4.6), 22), "from the side": ((23, -8, 3.2), (0, 2, 5), 26), "the barracks' front": ((-3.3, 4.2, 2.6), (.5, 13.5, 3.7), 22), "from the air": ((-26, -24, 22), (0, 2, 4), 28), "from behind": ((13, 36, 4), (0, 12, 5), 26)}
+    clear = [(0, y, 3.2) for y in range(-34, 14, 2)]+[(23, -8, 3), (13, 36, 3), (-26, -24, 7), (0, 21, 5.6), (0, 27, 5.6)]
+    S.grow(FOOT, [(s*(HALF+dx), y0+i*STEP+dy) for i in range(N) for s in (-1, 1) for dx, dy in ((1.35, .5), (.4, -1.15), (-1.2, .9), (1.0, 1.5))], 3, [(0, y, 2.9) for y in range(-12, 14)])
+    S.grow(FOOT, [(s*(4.4+.4*(i % 2)), BY+1.2+1.5*i) for i in range(10) for s in (-1, 1)]+[(s*(2.4+.7*i), BY-1.0) for i in range(4) for s in (-1, 1)], 4)
+    S.grow(LOW, [(s*(HALF+3+2.2*(i % 3)), -22+2.3*i) for i in range(20) for s in (-1, 1)], 5, clear)
+    S.forest(12.5, 62, 120, 41, gaps=[(258, 276)], clear=clear)
     for i, (k, x, y, h) in enumerate((("fern", 4.4, -11, .8), ("fern", -4.3, -4.8, .7), ("shrub", 8, 6, 1.4), ("leafy", -7.8, 8.6, 1.5), ("fern", 5.6, 11.6, .9), ("tree", -20, 4, 11), ("tree", 19, 16, 12), ("tallpalm", 16, -22, 13), ("shrub", -9.5, -16, 1.2))):
         S.plants.append(dict(id=f"knights/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
     camp(S, y0)
@@ -199,7 +277,7 @@ def camp(S, y0):
 
 def barracks(S):
     R = Space(S, "Barracks", "The knights' barracks", "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu", "guard", "the dead knights", ambient=.09, tone=(.80, .90, 1.), tall=3.4, exposure=.8, zone=(-2.75, .3, 2.75, L-.3))
-    R.put("KnightsIn"); R.put("KnightsEnds")
+    R.put("KnightsIn"); R.put("BarracksDress"); R.put("KnightsEnds")
     R.door("barracks/in", 0, -.12, 0, 90, 1.5, 2.5, "knights", "out to the hall of swords", leaf="DoorOld", partner="knights/barracks/out")
     R.door("tomb/door", 0, L+.12, 0, -90, 1.2, 2.05, "CaptainsTomb", "the captain's tomb", leaf="TombDoor", partner="knights/tomb/in")
     i = 0
@@ -218,10 +296,11 @@ def barracks(S):
     for k, (y, why, p) in enumerate(((4.1, "a sick-bed carried in when the bunks were full", "sleeping pallet"), (7.2, "a sick-bed", "sleeping pallet"), (11.2, "a sick-bed", "sleeping pallet"))):
         R.stand(f"sick{k}", p, "bed", (-.35, .35, -.3)[k], y, 90 if k % 2 else -90, why, user="a sick knight")
         R.stand(f"by{k}", "stool", "seat", (.75, -.75, .8)[k], y+1.1, (180, 0, 180)[k], "whoever watched", user="a well knight")
+    R.stand("mail", "armour stand", "store", -2.35, 8.55, 0, "a knight's own, waiting for him")
     R.stand("water", "store barrel", "container", -2.3, 12.0, 0, "the last of the water", owner="the dead knights", contents="food", lock=0)
     R.stand("chest", "household chest", "container", 2.35, 11.75, 180, "the company's pay and a letter to their captain", owner="the dead knights", contents="household", lock=3, must=True)
     R.stand("sack", "tied sack", "store", -2.3, .7, 0, "clean linen, never used"); R.stand("jar2", "wide jar", "store", 1.6, L-.7, -90, "lamp oil"); R.stand("urn", "painted urn", "store", -1.6, L-.65, -90, "the captain's horn stood in it once"); R.stand("jar", "tall jar", "store", 2.35, .55, 180, "medicine, dried"); R.stand("table", "small table", "table", 1.9, 3.3, 180, "where the sick were bled")
-    R.goods("physic", "table", "kitchen", "bottles, a bowl and a mortar", "bottle|bowl|mortar|candle", "some")
+    R.goods("physic", "table", "kitchen", "bottles, a bowl and a mortar", "bottle|bowl|mortar|candle|beaker|glazed pot", "full")
     R.lights += [dict(id=f"w{s}{j}", kind="daylight", at=[s*2.75, y, 1.6], radius=4.2, strength=.75 if s > 0 else .4, colour=[.86, .92, 1.] if s < 0 else [1., .86, .66], shadow=s > 0, fixture="a window slit") for s in (-1, 1) for j, y in enumerate((3.2, 8.0, 12.8))]
     R.fires += [dict(id="c", kind="candle", fixture="held", at=[1.9, 3.3, .95], light=True, why="the diggers left it")]
     R.gives = [dict(kind="treasure", what="Kothringi shields and masks on the racks, and the pay chest")]
@@ -231,14 +310,15 @@ def barracks(S):
 
 def tomb(S):
     R = Space(S, "CaptainsTomb", "The captain's tomb", "a dry-stone dome built across an older road, with the captain in the middle of it", "temple", "the dead knights", ambient=.13, tone=(.8, .9, 1.), tall=3.4, exposure=1., zone=(-2.6, -2.6, 2.6, 2.6))
-    R.put("TombDome"); R.put("BierShut", 0, .55, 0, 0, "the captain's coffin"); R.put("ShelfC2", 0, 0, 0, math.pi/2, "shelves for what he owned")
+    R.put("TombDome"); R.put("TombDress"); R.put("CaptainBier", 0, .55, 0, 0, "the captain's coffin"); R.put("ShelfC2", 0, 0, 0, math.pi/2, "shelves for what he owned")
     R.put("Lamp2", 0, .1, 3.55)
     R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLamp2", at=[0, .1, 2.80], light=True, why="lit again by those who opened the door"))
+    R.lights.append(dict(id="wax", kind="glow", at=[0, -.6, .55], radius=3.2, strength=.7, colour=[1., .66, .34], shadow=False, fixture="the candles on the coffin's step"))
     R.fires += [dict(id=f"c{i}", kind="candle", fixture="held", at=[x, y, .06], light=True, why="set down by the coffin's corner") for i, (x, y) in enumerate(((1.35, -.5), (-1.35, -.4)))]
     R.door("tomb/in", 0, -3.15, 0, 90, 1.2, 2.05, "Barracks", "back to the barracks", leaf="TombDoor", partner="knights/tomb/door")
     R.spot("lid", "top", 0, .55, .88, 0, (1.7, .7, .6), True); R.spot("shelf", "top", 0, 2.70, .80, math.pi, (2.2, .28, .44), True); R.spot("shelf2", "top", 0, 2.70, 1.30, math.pi, (2.2, .28, .44), True)
-    R.goods("arms", "lid", "offerings", "his shield, his mask and a silver necklace", "kothringi bone shield|kothringi burial mask|silver jeweled necklace", "few")
-    R.goods("low", "shelf", "offerings", "urns of coin, a flute and candles", "saxhleel bone flute|glazed pot|candle|coin", "some"); R.goods("high", "shelf2", "offerings", "glazed bowls and a skull", "glazed bowl|skull|glazed pot", "some")
+    R.goods("arms", "lid", "offerings", "his shield, his mask and a silver necklace", "silver jeweled necklace|coin", "few")
+    R.goods("low", "shelf", "offerings", "urns of coin, a flute and candles", "saxhleel bone flute|glazed pot|candle|coin|glazed bowl|crock", "full"); R.goods("high", "shelf2", "offerings", "glazed bowls and a skull", "glazed bowl|skull|glazed pot|kothringi burial mask", "full")
     R.by_wall("chest", "household chest", "container", 2.85, 12, "the captain's own armour, folded in cloth", owner="the dead knights", contents="treasure", lock=4, must=True)
     R.by_wall("urn", "painted urn", "store", 2.85, 168, "the ashes of his house"); R.by_wall("urn2", "painted urn", "store", 2.85, -148, "the ashes of his house"); R.by_wall("jar", "wide jar", "store", 2.85, -34, "oil")
     R.gives = [dict(kind="treasure", what="the captain's chest, and the shield on his coffin")]

@@ -21,7 +21,17 @@ def hearth(r=.62, seed=0, pot=False, cold=False):
     A = np.linspace(0, math.tau, 13)
     P = np.array([[(q*math.cos(a), q*math.sin(a), z+.02*wave(np.array([q*math.cos(a), q*math.sin(a), 0.]), .2, seed)) for a in A] for q, z in ((r*.92, .04), (r*.5, .08), (0., .10))])
     m.grid(CLAY, P, P[..., :2]/4, .10 if not cold else .32)
-    if pot:
+    if not cold:                                             # what burns: four billets laid to one middle, charred at their ends
+        for i in range(5):
+            a = i*math.tau/5+.4*g.random()
+            d = np.array([math.cos(a), math.sin(a), 0])
+            craft.member(m, d*.05+[0, 0, .19+.03*(i % 2)], d*r*.78+[0, 0, .11], .095, .085, TIMBER, "beam0", arris=.02, seed=i, col=.34)
+    if pot:                                                  # nobody holds a pot of the Kothringi's copper; the station that cooks is the game's, put here at the intake
+        q = [(.0, 0), (.13, .012), (.205, .07), (.235, .16), (.215, .245), (.185, .275), (.205, .30)]
+        m.lathe("KoMetal", (0, 0, .60), q, 14, .82 if not cold else .7)
+        m.lathe("KoMetal", (0, 0, .605), [(.0, .20), (.21, .205)], 14, .22 if cold else .36)
+        A_ = np.linspace(0, math.pi, 8)
+        craft.rope(m, [(.205*math.cos(t), 0, .88+.17*math.sin(t)) for t in A_], .010, T.WIRE, sides=4, tail=False)
         for s in (-1, 1):
             craft.member(m, (s*(r+.12), 0, -.05), (s*(r+.02), 0, 1.36), .05, .05, IRON, "bar", arris=.004)
         craft.member(m, (-r-.16, 0, 1.36), (r+.16, 0, 1.36), .05, .05, IRON, "bar", arris=.004)

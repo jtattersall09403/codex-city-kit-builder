@@ -84,6 +84,11 @@ def boxed(m, at=(0, 0, 0), a=0.):
     return out
 
 
+TREES = (("tree", 10., 13.), ("tree", 9., 13.), ("tree", 11., 13.), ("tallpalm", 9., 14.), ("banana", 4.5, 7.))
+LOW = (("fern", .7, 1.3), ("fern", .6, 1.1), ("leafy", .9, 1.9), ("shrub", 1., 2.), ("palm", 1.2, 2.4), ("fern", .8, 1.3))
+FOOT = (("fern", .5, 1.1), ("fern", .6, 1.0), ("leafy", .7, 1.3), ("fern", .45, .8), ("flowering", .7, 1.1))
+
+
 class Scene:
     """One scene of the show: its middle, its own ground, and what stands on it."""
     def __init__(self, name, middle, ground, **said):
@@ -101,6 +106,41 @@ class Scene:
 
     def fire(self, i, kind, at, width=None, fixture="", outside=True, **k):
         self.fires.append(dict(id=f"{self.name}/{i}", kind=kind, at=list(map(float, at)), fixture=PRE+fixture if fixture else "built in", **({"width": width} if width else {}), **k))
+
+
+    def grow(self, kinds, spots, seed=0, clear=()):
+        """Plants of the ground at spots (x, y), each a kind of `kinds` ((kind, least, most), ...) in its turn; none where `clear` ((x, y, r), ...) says people walk or something stands."""
+        g = np.random.default_rng(seed)
+        clear = [*clear, *((e[0]+(l[0]-e[0])*t/max(math.hypot(l[0]-e[0], l[1]-e[1]), 1), e[1]+(l[1]-e[1])*t/max(math.hypot(l[0]-e[0], l[1]-e[1]), 1), 1.9+.12*t) for e, l, _ in getattr(self, "views", {}).values() for t in (0, 2.5, 5, 7.5))]      # nor before an eye that looks at the scene
+        for x, y in spots:
+            k, lo, hi = kinds[int(g.integers(len(kinds)))]
+            if any(math.hypot(x-a, y-b) < r for a, b, r in clear) or (self.water is not None and self.g(x, y) < self.water+.12):
+                continue
+            self.plants.append(dict(id=f"{self.name}/g{len(self.plants)}", kind=k, at=[float(x), float(y), self.g(x, y)-.03], tall=round(float(g.uniform(lo, hi)), 2), turn=round(float(g.uniform(0, 6.28)), 2)))
+
+    def seen(self, x, y, wide=3.6):
+        """Whether a tree at (x, y) would stand between one of the scene's eyes and what it looks at."""
+        for e, l, _ in getattr(self, "views", {}).values():
+            a, b, p = np.array(e[:2], float), np.array(l[:2], float), np.array([x, y], float)
+            L = np.linalg.norm(b-a)
+            t = np.clip((p-a) @ (b-a)/L**2, 0, .92)
+            if np.linalg.norm(p-a-(b-a)*t) < wide+.10*L*t+(3 if e[2] > 9 else 0):
+                return True
+        return False
+
+    def forest(self, r0, r1, n, seed=0, gaps=(), clear=(), kinds=TREES):
+        """Swamp trees crowding a scene, r0 to r1 from its middle, with their young and ferns between. gaps: (from, to) degrees left open to a view or the water."""
+        g, got = np.random.default_rng(seed), []
+        for _ in range(n*30):
+            a, r = g.uniform(0, 360), r0+(r1-r0)*g.random()**1.4
+            if len(got) == n:
+                break
+            if any((a-p) % 360 < (q-p) % 360 for p, q in gaps) or any(math.hypot(r*math.cos(a*D)-x, r*math.sin(a*D)-y) < 4.2 for x, y in got) or self.seen(r*math.cos(a*D), r*math.sin(a*D)):
+                continue
+            got.append((r*math.cos(a*D), r*math.sin(a*D)))
+        self.grow(kinds, got, seed+1, clear)
+        low = [(x+g.uniform(-3, 3), y+g.uniform(-3, 3)) for x, y in got for _ in range(3)]
+        self.grow(LOW, low, seed+2, clear)
 
 
 class Space:
@@ -245,6 +285,9 @@ class Space:
         r3 = lambda v: [round(float(x), 3) for x in v]
         arr = r3(self.arrival or (0, 0, 0, 0))
         rows = [dict(id=f"{CITY}/{self.name}/{i}-{r['key']}", mesh=PRE+r["key"], type="DOOR" if r["door"] else "STAT", slot=r["door"] and f"{CITY}/{r['door']}", position=r3(r["at"]), yaw=round(r["yaw"], 4), scale=1., section=f"{CITY}/{self.name}") for i, r in enumerate(self.refs)]
+        for q in self.lights:                                    # what comes in at a window lights the floor and the far wall: a lamp close to the wall burns a white ring round the opening
+            if q["kind"] == "daylight" and "window" in q.get("fixture", "") and not q.get("set"):
+                q.update(at=[q["at"][0]*.62, q["at"][1] if self.name == "Barracks" else q["at"][1]*.62, q["at"][2]+.25], strength=round(q["strength"]*.8, 2), set=True)
         room = dict(shell=self.name, slot=f"{CITY}/{self.name}", scene=self.s.name, title=self.title, about=self.about, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", operator=self.whose, built=dict(by=self.by, holder=self.whose),
                     gives=self.gives, arrival=arr, doors=[{**d, "slot": f"{CITY}/{d['slot']}", "partner": f"{CITY}/{d['partner']}", "position": r3(d["position"]), "arrival": r3(d["arrival"])} for d in self.doors], bounds=dict(lo=r3(lo), hi=r3(hi)),
                     zones=[dict(zone="A", lo=[*r3(zone[:2]), 0.], hi=[*r3(zone[2:]), self.tall], floor=round((zone[2]-zone[0])*(zone[3]-zone[1])*(.78 if self.out is None else 1), 1), headroom=min(self.tall, 3.))],

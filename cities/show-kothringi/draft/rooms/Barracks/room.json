@@ -418,6 +418,22 @@
    "built": false
   },
   {
+   "role": "store",
+   "id": "mail",
+   "position": [
+    -2.35,
+    8.55,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.665,
+    0.486,
+    1.652
+   ],
+   "built": false
+  },
+  {
    "role": "container",
    "id": "water",
    "position": [
@@ -549,109 +565,115 @@
    "id": "w-10",
    "kind": "daylight",
    "at": [
-    -2.75,
+    -1.705,
     3.2,
-    1.6
+    1.85
    ],
    "radius": 4.2,
-   "strength": 0.4,
+   "strength": 0.32,
    "colour": [
     0.86,
     0.92,
     1.0
    ],
    "shadow": false,
-   "fixture": "a window slit"
+   "fixture": "a window slit",
+   "set": true
   },
   {
    "id": "w-11",
    "kind": "daylight",
    "at": [
-    -2.75,
+    -1.705,
     8.0,
-    1.6
+    1.85
    ],
    "radius": 4.2,
-   "strength": 0.4,
+   "strength": 0.32,
    "colour": [
     0.86,
     0.92,
     1.0
    ],
    "shadow": false,
-   "fixture": "a window slit"
+   "fixture": "a window slit",
+   "set": true
   },
   {
    "id": "w-12",
    "kind": "daylight",
    "at": [
-    -2.75,
+    -1.705,
     12.8,
-    1.6
+    1.85
    ],
    "radius": 4.2,
-   "strength": 0.4,
+   "strength": 0.32,
    "colour": [
     0.86,
     0.92,
     1.0
    ],
    "shadow": false,
-   "fixture": "a window slit"
+   "fixture": "a window slit",
+   "set": true
   },
   {
    "id": "w10",
    "kind": "daylight",
    "at": [
-    2.75,
+    1.705,
     3.2,
-    1.6
+    1.85
    ],
    "radius": 4.2,
-   "strength": 0.75,
+   "strength": 0.6,
    "colour": [
     1.0,
     0.86,
     0.66
    ],
    "shadow": true,
-   "fixture": "a window slit"
+   "fixture": "a window slit",
+   "set": true
   },
   {
    "id": "w11",
    "kind": "daylight",
    "at": [
-    2.75,
+    1.705,
     8.0,
-    1.6
+    1.85
    ],
    "radius": 4.2,
-   "strength": 0.75,
+   "strength": 0.6,
    "colour": [
     1.0,
     0.86,
     0.66
    ],
    "shadow": true,
-   "fixture": "a window slit"
+   "fixture": "a window slit",
+   "set": true
   },
   {
    "id": "w12",
    "kind": "daylight",
    "at": [
-    2.75,
+    1.705,
     12.8,
-    1.6
+    1.85
    ],
    "radius": 4.2,
-   "strength": 0.75,
+   "strength": 0.6,
    "colour": [
     1.0,
     0.86,
     0.66
    ],
    "shadow": true,
-   "fixture": "a window slit"
+   "fixture": "a window slit",
+   "set": true
   }
  ],
  "plants": [],
@@ -691,7 +713,21 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/1-KnightsEnds",
+   "id": "show-kothringi/Barracks/1-BarracksDress",
+   "mesh": "ARGKoBarracksDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/Barracks"
+  },
+  {
+   "id": "show-kothringi/Barracks/2-KnightsEnds",
    "mesh": "ARGKoKnightsEnds",
    "type": "STAT",
    "slot": null,
@@ -705,7 +741,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/2-DoorOld",
+   "id": "show-kothringi/Barracks/3-DoorOld",
    "mesh": "ARGKoDoorOld",
    "type": "DOOR",
    "slot": "show-kothringi/knights/barracks/in",
@@ -719,7 +755,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/3-TombDoor",
+   "id": "show-kothringi/Barracks/4-TombDoor",
    "mesh": "ARGKoTombDoor",
    "type": "DOOR",
    "slot": "show-kothringi/knights/tomb/door",
@@ -733,7 +769,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/4-Bunk0",
+   "id": "show-kothringi/Barracks/5-Bunk0",
    "mesh": "ARGKoBunk0",
    "type": "STAT",
    "slot": null,
@@ -747,7 +783,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/5-Bunk2",
+   "id": "show-kothringi/Barracks/6-Bunk2",
    "mesh": "ARGKoBunk2",
    "type": "STAT",
    "slot": null,
@@ -761,7 +797,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/6-Rack",
+   "id": "show-kothringi/Barracks/7-Rack",
    "mesh": "ARGKoRack",
    "type": "STAT",
    "slot": null,
@@ -775,7 +811,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/7-Bunk0",
+   "id": "show-kothringi/Barracks/8-Bunk0",
    "mesh": "ARGKoBunk0",
    "type": "STAT",
    "slot": null,
@@ -789,7 +825,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/8-Bunk2",
+   "id": "show-kothringi/Barracks/9-Bunk2",
    "mesh": "ARGKoBunk2",
    "type": "STAT",
    "slot": null,
@@ -803,7 +839,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/9-Bunk2",
+   "id": "show-kothringi/Barracks/10-Bunk2",
    "mesh": "ARGKoBunk2",
    "type": "STAT",
    "slot": null,
@@ -817,7 +853,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/10-Bunk1",
+   "id": "show-kothringi/Barracks/11-Bunk1",
    "mesh": "ARGKoBunk1",
    "type": "STAT",
    "slot": null,
@@ -831,7 +867,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/11-Bunk0",
+   "id": "show-kothringi/Barracks/12-Bunk0",
    "mesh": "ARGKoBunk0",
    "type": "STAT",
    "slot": null,
@@ -845,7 +881,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/12-Rack",
+   "id": "show-kothringi/Barracks/13-Rack",
    "mesh": "ARGKoRack",
    "type": "STAT",
    "slot": null,
@@ -859,7 +895,7 @@
    "section": "show-kothringi/Barracks"
   },
   {
-   "id": "show-kothringi/Barracks/13-Bunk1",
+   "id": "show-kothringi/Barracks/14-Bunk1",
    "mesh": "ARGKoBunk1",
    "type": "STAT",
    "slot": null,

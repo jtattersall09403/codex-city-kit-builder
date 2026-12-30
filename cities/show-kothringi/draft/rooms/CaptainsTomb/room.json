@@ -267,7 +267,26 @@
    "why": "set down by the coffin's corner"
   }
  ],
- "lights": [],
+ "lights": [
+  {
+   "id": "wax",
+   "kind": "glow",
+   "at": [
+    0,
+    -0.6,
+    0.55
+   ],
+   "radius": 3.2,
+   "strength": 0.7,
+   "colour": [
+    1.0,
+    0.66,
+    0.34
+   ],
+   "shadow": false,
+   "fixture": "the candles on the coffin's step"
+  }
+ ],
  "plants": [],
  "people": [],
  "held": [],
@@ -305,8 +324,22 @@
    "section": "show-kothringi/CaptainsTomb"
   },
   {
-   "id": "show-kothringi/CaptainsTomb/1-BierShut",
-   "mesh": "ARGKoBierShut",
+   "id": "show-kothringi/CaptainsTomb/1-TombDress",
+   "mesh": "ARGKoTombDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/CaptainsTomb"
+  },
+  {
+   "id": "show-kothringi/CaptainsTomb/2-CaptainBier",
+   "mesh": "ARGKoCaptainBier",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -319,7 +352,7 @@
    "section": "show-kothringi/CaptainsTomb"
   },
   {
-   "id": "show-kothringi/CaptainsTomb/2-ShelfC2",
+   "id": "show-kothringi/CaptainsTomb/3-ShelfC2",
    "mesh": "ARGKoShelfC2",
    "type": "STAT",
    "slot": null,
@@ -333,7 +366,7 @@
    "section": "show-kothringi/CaptainsTomb"
   },
   {
-   "id": "show-kothringi/CaptainsTomb/3-Lamp2",
+   "id": "show-kothringi/CaptainsTomb/4-Lamp2",
    "mesh": "ARGKoLamp2",
    "type": "STAT",
    "slot": null,
@@ -347,7 +380,7 @@
    "section": "show-kothringi/CaptainsTomb"
   },
   {
-   "id": "show-kothringi/CaptainsTomb/4-TombDoor",
+   "id": "show-kothringi/CaptainsTomb/5-TombDoor",
    "mesh": "ARGKoTombDoor",
    "type": "DOOR",
    "slot": "show-kothringi/knights/tomb/in",

@@ -15,8 +15,8 @@ from lite import shade
 from site_ import CITY, DRAFT, PRE, U
 
 FOLDER = "Kothringi"
-SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay"]
-SMALL = {"KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods"}
+SHEETS = ["KoField", "KoStone", "KoPave", "KoRock", "KoCarve", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods", "KoClay", "KoLeaf", "KoDay", "KoMoon", "KoLamp"]
+SMALL = {"KoLamp", "KoDay", "KoLeaf", "KoMetal", "KoBead", "KoFibre", "KoReed", "KoWood", "KoCloth", "KoGoods"}
 
 
 def key_of(k):
@@ -28,7 +28,7 @@ def far(m, share=8):
     import fast_simplification as fs
     out = Mesh()
     for mat, (P, UV, C, N) in m.merged().items():
-        if mat in ("KoBead", "KoCloth"):
+        if mat in ("KoBead", "KoCloth", "KoLeaf", "KoDay", "KoLamp"):
             continue
         n = max(24, len(P)//share)
         V, k = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)
@@ -102,11 +102,13 @@ def main():
     if "--records" in sys.argv:
         return
     from lite import nif
+    only = next((a.split("=")[1].split(",") for a in sys.argv if a.startswith("--only=")), None)      # a scene or two while they are worked on: the rest of the export stays as it is
+    every, S = S, [s for s in S if not only or s.name in only]
     used = {r["key"] for s in S for q in (s, *s.rooms.values()) for r in q.refs}
     P = {k: m for k, m in site_.PIECES.items() if k in used}
     outside = {r["key"] for s in S for r in s.refs}
     refs = [(r["key"], np.array(r["at"])+[*s.o, 0], r["yaw"], r["scale"], s.name) for s in S for r in s.refs]
-    shade.place({k: P[k] for k in outside}, refs, low=.42, skip=("KoBead", "KoMetal"), store=DRAFT/"maps/shade.pkl", reach=3.5)
+    shade.place({k: P[k] for k in outside}, refs, low=.42, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp"), store=DRAFT/"maps/shade.pkl", reach=3.5)
     for s in S:
         for R in s.rooms.values():
             keys = {r["key"] for r in R.refs}-outside
@@ -114,12 +116,13 @@ def main():
                 m = Mesh()
                 m.parts = {q: list(v) for q, v in P[k].parts.items()}
                 return m
-            shade.place({r["key"]: P[r["key"]] if r["key"] in keys and not getattr(P[r["key"]], "done", False) else copy(r["key"]) for r in R.refs}, [(r["key"], r["at"], r["yaw"], 1., R.name) for r in R.refs], low=.5, skip=("KoBead", "KoMetal"), store=DRAFT/f"maps/shade-{R.name}.pkl", reach=2.5)
+            shade.place({r["key"]: P[r["key"]] if r["key"] in keys and not getattr(P[r["key"]], "done", False) else copy(r["key"]) for r in R.refs}, [(r["key"], r["at"], r["yaw"], 1., R.name) for r in R.refs], low=.5, skip=("KoBead", "KoMetal", "KoLeaf", "KoDay", "KoLamp"), store=DRAFT/f"maps/shade-{R.name}.pkl", reach=2.5)
             for k in keys:
                 P[k].done = True
-    shutil.rmtree(DRAFT/"Data/meshes", ignore_errors=True)
-    shutil.rmtree(DRAFT/"Data/LOD", ignore_errors=True)
-    (DRAFT/"cost.json").unlink(missing_ok=True)
+    if not only:
+        shutil.rmtree(DRAFT/"Data/meshes", ignore_errors=True)
+        shutil.rmtree(DRAFT/"Data/LOD", ignore_errors=True)
+        (DRAFT/"cost.json").unlink(missing_ok=True)
     def row(k, m):
         big = dict(big=True) if site_.META[k].get("big") else {}
         return dict(path=DRAFT/"Data/meshes/Argonia"/FOLDER/f"{PRE}{k}.nif", parts=m.merged(), boxes=m.boxes, hulls=m.hulls, **big, **({"goods": False} if k in NOGOODS else {}))
@@ -131,8 +134,9 @@ def main():
             L[k] = far(P[k])
     nif.write([dict(path=DRAFT/"Data/LOD/meshes/Argonia"/FOLDER/f"{PRE}{k}_lod_0.nif", name=f"{PRE}{k}_lod_0", far=True, parts=m.merged()) for k, m in L.items()], f"Argonia\\{FOLDER}", LOOKS)
     (DRAFT/"lod").mkdir(exist_ok=True)
-    (DRAFT/"lod/lod.json").write_text(json.dumps([dict(model=rf"Argonia\{FOLDER}\{PRE}{k}.nif", lod=rf"Argonia\{FOLDER}\{PRE}{k}_lod_0.nif", triangles=m.count) for k, m in L.items()], indent=1)+"\n")
-    B = {}
+    old = {r["model"]: r for r in json.loads((DRAFT/"lod/lod.json").read_text())} if only else {}
+    (DRAFT/"lod/lod.json").write_text(json.dumps([*({**old, **{r["model"]: r for r in [dict(model=rf"Argonia\{FOLDER}\{PRE}{k}.nif", lod=rf"Argonia\{FOLDER}\{PRE}{k}_lod_0.nif", triangles=m.count) for k, m in L.items()]}}).values()], indent=1)+"\n")
+    B = json.loads((DRAFT/"bases.json").read_text()) if only else {}
     for k, m in P.items():
         lo, hi = m.bounds()
         B[PRE+k] = dict(model=rf"Argonia\{FOLDER}\{PRE}{k}.nif", sig="DOOR" if k in DOORS else "STAT", obnd=[*(math.floor(v*U) for v in lo), *(math.ceil(v*U) for v in hi)])

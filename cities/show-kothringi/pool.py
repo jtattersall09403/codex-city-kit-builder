@@ -5,12 +5,14 @@ import math
 import numpy as np
 
 import ko_deep as Q
+import ko_dress as X
+import ko_green as L_
 import ko_gear as G
 import ko_metal as T
 import ko_stone as K
 from ko_base import (BEAD, CLOTH, COPPER, FIELD, GOODS, IRON, METAL, NEW, OLD, PAVE, REED, STONE, TIMBER, WOOD, Mesh, craft, cuboid, heap, skin, stones, tone, wave)
 from lite import cover, wares, works
-from site_ import D, Scene, Space, piece
+from site_ import D, FOOT, LOW, Scene, Space, piece
 
 RQ = 15.                                                  # the quay's edge: water inside it
 LEVEL = 1.15                                              # the quay's top over the water
@@ -52,6 +54,9 @@ def keepers(r, h, holes, seed, chimney=None, rise=None):
         T.tube(m, (x*.5, -q-1.22, 2.10), .34+.1*(s > 0), .022, seed+s+2)
     craft.member(m, (-1.12, -q-1.2, 2.16), (1.12, -q-1.2, 2.16), .07, .07, TIMBER, "beam0", arris=.01)
     cover.mat_over(m, [(-1.15, -q+.02, 2.50), (1.15, -q+.02, 2.50), (1.15, -q-1.42, 2.18), (-1.15, -q-1.42, 2.18)], NEW, out=(0, -.2, 1), sag=.05, fringe=.14)
+    for j, (a, hi, w) in enumerate(((-52+seed % 5*4, 1.9, 1.3), (60, 2.1, 2.2), (150-seed % 3*9, 2.0, 2.0), (-160, 1.7, 1.5))):
+        L_.climb(m, q-.02, h, a, min(hi, h-.3), w, seed+j, holes=[(q0["a"]-18, q0.get("z", 0)-.1, q0["a"]+18, q0.get("z", 0)+q0["h"]+.3) for q0 in holes])
+    m.add(X.herbs(.8, 3, seed, .34), (1.62, -q-.38+.18, 1.72), .28)
     if chimney:
         c = K.chimney(chimney[1], .36, seed)
         m.add(c, ((r-.1)*math.cos(chimney[0]*D), (r-.1)*math.sin(chimney[0]*D), h-.2))
@@ -90,6 +95,10 @@ def models():
     piece("Boat", lambda: works.boat(5.4, 1.45, .58, TIMBER, "lapped", NEW))
     for i in range(5):
         piece(f"Line{i}", lambda i=i: lines(i))
+    for i in range(3):
+        piece(f"Hung{i}", lambda i=i: X.basket_house((1.35, 1.55, 1.25)[i], (2.0, 2.2, 1.9)[i], i*3), big=True)
+    for i, w in enumerate(WASH):
+        piece(f"Wash{i}", lambda i=i, w=w: X.washing(np.array(w[0])-w[0], np.array(w[1])-w[0], .3, w[2], i+3))
     piece("LampPost", lamppost)
     piece("Menhir0", lambda: K.menhir(3.4, 1.05, .6, 2, (-.12, .1), "tri0"))
     piece("EelPen", eelpen)
@@ -180,6 +189,7 @@ def shrine():
     return m
 
 
+WASH = (((-14.5, 13.8, 3.75), (-9.6, 17.6, 3.75), 6), ((9.5, 20.0, 3.9), (15.8, 15.4, 3.8), 6), ((-1.8, 21.6, 3.7), (4.4, 21.2, 3.7), 5), ((-5.5, 7.6, 5.0), (.6, 7.4, 4.6), 4))      # lines of dyed cloth: from, to, how many
 PA, PB = (-7.2, 4.6, -1.6), (7.6, 3.8, -1.6)
 
 
@@ -224,6 +234,12 @@ def build():
     n = max(1, round((np.hypot(*d[:2])-2.4)/8.6))
     piece("StreetDeck", lambda: T.deck(float(np.hypot(*d[:2])-2.5), 2.0, .55, 3), big=True)
     S.put("StreetDeck", *(mid+[0, 0, .03]), yaw, "the hung street")
+    for i, (t, drop) in enumerate(((.24, 3.1), (.52, 3.5), (.80, 3.0))):                # houses hung under the street, each on its own three wires
+        q = ta+(tb-ta)*t
+        S.put(f"Hung{i}", q[0]+(.3 if i % 2 else -.4), q[1], q[2]-.55-drop, (.25, -.2, .1)[i], "a hung house of reed")
+        S.fire(f"hung{i}", "candle", (q[0]+(.3 if i % 2 else -.4), q[1], q[2]-.75-drop), None, f"Hung{i}", what="a lamp in a hung house's window")
+    for i, w in enumerate(WASH):
+        S.put(f"Wash{i}", *w[0], 0, "dyed cloth drying on a line")
     for i in range(5):
         S.put(f"Line{i}", 0, 0, 0, 0, "cables and chimes")
     S.put("Stall", 12.6*math.cos(112*D)*1.42, 12.6*math.sin(112*D)*1.42-.4, LEVEL, 112*D-math.pi/2+.3, "a bead-seller's stall")
@@ -237,6 +253,10 @@ def build():
     S.put("Boat", 5.6, 12.0, 0, .55, "a boat"); S.put("Boat", -12.2, .8, 0, 1.9, "a boat")
     S.put("Shrine", 4.6, 27.6, None, 0, "the smiths' shrine"); S.put("Menhir0", -13.8, 26, None, .5, "a standing stone")
     S.views = {"from the water": ((3.5, -19, 1.9), (0, 10, 4.2), 24), "on the quay": ((13.6, 12.6, 2.95), (-6, 17, 3.2), 22), "on the hung street": ((ta[0]+1.2, ta[1]-.2, ta[2]+1.7), (tb[0], tb[1]+1.4, tb[2]+.6), 20), "at the smith's": ((-12.6, 9.4, 2.95), (-19.5, 13.6, 2.2), 20), "under the pillars": ((-1.5, -3.5, 1.7), (-8, 9, 5.0), 20), "from the air": ((26, -18, 21), (0, 12, 2), 28), "from the land": ((-9.5, 31, 4.6), (3, 12, 4.2), 22)}
+    clear = [(22.*math.cos(a*D), 22.*math.sin(a*D), 5.4) for a in (128, 66)]+[(26*math.cos(98*D), 26*math.sin(98*D), 4.4), (22*math.cos(164*D), 22*math.sin(164*D), 4.4), (22.6*math.cos(26*D), 22.6*math.sin(26*D), 4.4), (26, -18, 8), (-9.5, 31, 3)]+[(16.6*math.cos(a*D), 16.6*math.sin(a*D), 2.0) for a in range(0, 190, 6)]
+    S.grow(FOOT, [(q*math.cos(a*D), q*math.sin(a*D)) for a in range(8, 184, 4) for q in (19.4, 25.2, 28.4)], 3, [(x, y, r-.9) for x, y, r in clear])
+    S.grow(LOW, [((29+3*(i % 3))*math.cos(a*D), (29+3*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(4, 190, 4))], 5, clear)
+    S.forest(29, 66, 130, 51, gaps=[(192, 348)], clear=clear)
     for i, (k, x, y, h) in enumerate((("fern", -9, 26.5, .8), ("fern", 13, 26.4, .8), ("shrub", -25, 16, 1.4), ("leafy", 20.5, 18, 1.4), ("banana", -18.5, 25.8, 5.5), ("tree", 14, 33, 11), ("tree", -22, 30, 12), ("tallpalm", 27, 18, 13), ("fern", 7.8, 26, .7), ("flowering", 2.4, 27.8, 1.2))):
         S.plants.append(dict(id=f"pool/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
     yards(S)
@@ -285,21 +305,21 @@ def yards(S):
 
 def inner(name, r, holes, seed, rise, extra=()):
     piece(name+"In", lambda: K.drum(r, 2.6, holes=holes, side="in", seed=seed, moss=0, lime=1.95).add(K.disc(Mesh(), r+.12, 0, seed=seed)), big=True)
-    piece(name+"Roof", lambda: K.dome(r+1.05, 2.52, rise, seed=seed, stock=NEW, knot=False), big=True)
+    piece(name+"Roof", lambda: K.dome(r+1.05, 2.52, rise, seed=seed, stock=NEW, knot=False, beam=r+.02), big=True)
 
 
 def shop(S):
     inner("Shop", 4.5, SHOP, 51, 3.7)
     R = Space(S, "RelicSmith", "The relic-smith's shop", "a limed round room where old Kothringi arms are mended, hung and sold, with the smith's bed behind a mat", "works", "the relic-smith", by="Chime-Keepers", ambient=.16, tall=3.2)
-    R.put("ShopIn"); R.put("ShopRoof")
+    R.put("ShopIn"); R.put("ShopRoof"); piece("ShopDress", shopdress, big=True); R.put("ShopDress"); R.lights.append(dict(id="roof", kind="glow", at=[0, 0, 3.0], radius=6.5, strength=.55, colour=[1., .78, .50], shadow=False, fixture="lamplight thrown back by the reed"))
     piece("Counter", lambda: counter()); piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("WorkBench", lambda: G.workbench(1.9)); piece("Screen", lambda: works.screen(2.2, 1.9, NEW, TIMBER, "weave", broken=.03)); piece("HatchRim", hatch); piece("CurShelf", lambda: G.curved_shelf(4.5, -17, 17, (.9, 1.4)))
     R.door("shop/in", 0, -4.8, 0, 90, 1.15, 2.13, "pool", "out to the quay", leaf="DoorReed", partner="pool/shop/out")
     R.put("Counter", .35, -.55, 0, 0, "the counter"); R.spot("counter", "top", .35, -.55, .94, math.pi, (2.5, .55, .8), True)
-    R.round("RackS", 4.42, 20, 0); R.round("RackS", 4.42, 160, 0); R.put("CurShelf", 0, 0, 0, 52*D)
+    R.round("RackS", 4.42, 160, 0); R.by_wall("blades", "weapon rack", "store", 4.42, 16, "restored blades and harpoons, racked for a buyer to try"); R.goods("onrack", "blades", "for sale", "a blade and a shield he has cleaned", "kothringi heavy shield|iron dagger", "few"); R.put("CurShelf", 0, 0, 0, 52*D)
     R.spot("shelfA", "top", 4.31*math.cos(52*D), 4.31*math.sin(52*D), .90, 52*D+math.pi/2, (2.2, .30, .44), True); R.spot("shelfB", "top", 4.31*math.cos(52*D), 4.31*math.sin(52*D), 1.40, 52*D+math.pi/2, (2.2, .30, .44), True)
     R.round("WorkBench", 4.30, 91, 0, "his bench"); R.spot("bench", "top", 0, 3.93, .88, math.pi, (1.7, .6, .8), True)
     R.put("Screen", -2.55, .75, 0, 1.05, "a screen of reed before the bed")
-    for i, a in enumerate((20, 160)):
+    for i, a in ((1, 160),):
         R.spot(f"rackf{i}", "top", 4.22*math.cos(a*D), 4.22*math.sin(a*D), .10, a*D+math.pi/2, (1.5, .26, 1.3), True)
         R.goods(f"arms{i}", f"rackf{i}", "for sale", "restored shields, stood on their rims" if i == 0 else "corroded blades still to be cleaned, and a wheel shield", "kothringi wheel shield|kothringi heavy shield|kothringi bone shield" if i == 0 else "corroded sword blade|kothringi wheel shield|corroded sword hilt", "some")
     R.put("HatchRim", 2.3, -2.55, 0, .5, "the way down to the wet cellar")
@@ -314,9 +334,9 @@ def shop(S):
     for i, (x, y, z) in enumerate(((.3, -.6, 3.3), (-.2, 3.0, 3.35), (-3.1, -.5, 3.0))):
         R.fires.append(dict(id=f"l{i}", kind="lantern" if i < 2 else "candle", fixture="ARGKoLampR", at=[x, y, z-.85], light=True, why="a copper bowl of oil"))
     R.lights += [dict(id="win", kind="daylight", at=[4.2*math.cos(-38*D), 4.2*math.sin(-38*D), 1.7], radius=6., strength=1., colour=[1., .84, .62], shadow=True, fixture="the shop's open window"), dict(id="win2", kind="daylight", at=[0, 4.2, 1.8], radius=3.5, strength=.5, colour=[.85, .92, 1.], shadow=False, fixture="the window")]
-    R.goods("sale", "counter", "for sale", "a burial mask, a dagger, an axe and a silver ring on a cloth", "kothringi burial mask|iron dagger|axe|silver garnet ring", "some")
-    R.goods("tools", "bench", "tools", "hammer, tongs, a chisel and a half-cleaned mask", "hammer|tong|chisel|kothringi burial mask", "some")
-    R.goods("lower", "shelfA", "for sale", "ingots of silver and corundum, pots of wax", "ingot silver|ingot corundum|crock|ingot iron", "some"); R.goods("upper", "shelfB", "for sale", "a headdress and glazed bowls from the drowned houses", "kothringi headdress|glazed bowl|glazed pot", "some")
+    R.goods("sale", "counter", "for sale", "a burial mask, a dagger, an axe and a silver ring on a cloth", "kothringi burial mask|iron dagger|axe|silver garnet ring|bowl|coin", "full")
+    R.goods("tools", "bench", "tools", "hammer, tongs, a chisel and a half-cleaned mask", "hammer|tong|chisel|kothringi burial mask|bowl|nail|candle", "full")
+    R.goods("lower", "shelfA", "for sale", "ingots of silver and corundum, pots of wax", "crock|pot|ingot silver|bowl|glazed pot|ingot corundum", "full"); R.goods("upper", "shelfB", "for sale", "glazed bowls and pots from the drowned houses, a mask between them", "glazed pot|glazed bowl|kothringi burial mask|bottle|crock|ewer", "full")
     R.gives = [dict(kind="service", what="buys and sells restored Kothringi arms; teaches smithing"), dict(kind="treasure", what="the locked chest")]
     R.people = [dict(who="the relic-smith", at="counter", side="back", does="sells")]
     R.left += [dict(id="front", at="zone:A", why="room for customers before the counter")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="racks, shelves and windows fill it") for q in "nesw"]
@@ -357,7 +377,7 @@ def cellar(S):
     piece("NicheBack", lambda: K.drum(3.85, 1.7, .1, side="in", seed=62, a0=0, a1=190, moss=.2, foot=False, cap=False))
     piece("CellarStage", stage); piece("LadderC", lambda: works.ladder(3.0, TIMBER, NEW)); piece("ShelfW", lambda: G.curved_shelf(3.3, -26, 26, (.85, 1.3)))
     R = Space(S, "WetCellar", "The wet cellar", "a drowned house under the shop: a dry stage of planks, jars in rows, and eels in the black water", "store", "the relic-smith", by="Chime-Keepers", ambient=.05, tone=(.75, .92, 1.), tall=2.6, exposure=.9, zone=(-3.0, -3.0, 3.0, 3.0))
-    R.put("CellarIn"); R.put("NicheBack"); R.put("CellarStage"); R.put("LadderC", 1.5, -2.05, .78, .6); R.put("ShelfW", 0, 0, .1, -20*D); R.put("EelPen", -1.35, 1.2, .62, .4, "a pen of eels")
+    R.put("CellarIn"); piece("CellarDress", cellardress); R.put("CellarDress"); R.put("NicheBack"); R.put("CellarStage"); R.put("LadderC", 1.5, -2.05, .78, .6); R.put("ShelfW", 0, 0, .1, -20*D); R.put("EelPen", -1.35, 1.2, .62, .4, "a pen of eels")
     R.water = [-3.6, -3.6, 3.6, 3.6, .62]
     R.door("cellar/up", 1.5, -2.05, .78, 140, .9, 2., "RelicSmith", "up to the shop", kind="trap", partner="pool/shop/hatch")
     R.arrival = [.75, -1.35, .78, .9]
@@ -369,7 +389,7 @@ def cellar(S):
     R.spot("shelf", "top", 3.12*math.cos(-20*D), 3.12*math.sin(-20*D), .95, -20*D+math.pi/2, (2.2, .28, .40), True); R.spot("shelf2", "top", 3.12*math.cos(-20*D), 3.12*math.sin(-20*D), 1.4, -20*D+math.pi/2, (2.2, .28, .40), True)
     R.goods("n0", "n0", "stores", "glazed pots, sealed", "glazed pot|crock|crock", "some"); R.goods("n1", "n1", "stores", "a skull the finders put back, with a candle", "skull|candle", "few"); R.goods("jars", "shelf", "stores", "crocks and bottles in a row", "crock|bottle|glazed pot|crock", "full"); R.goods("jars2", "shelf2", "stores", "honey, wine and salt", "honey|bottle|crock", "some")
     R.fires.append(dict(id="l", kind="candle", fixture="ARGKoLampR", at=[.4, -.6, 2.15], light=True, why="a copper bowl of oil")); R.put("LampR", .4, -.6, 3.0)
-    R.lights += [dict(id="hatch", kind="daylight", at=[1.5, -1.9, 2.9], radius=4., strength=.8, colour=[1., .85, .62], shadow=True, fixture="the open hatch"), dict(id="water", kind="glow", at=[-1.4, 1.2, .5], radius=3., strength=.4, colour=[.3, .75, .7], shadow=False, fixture="the water")]
+    R.lights += [dict(id="door", kind="glow", at=[-.45, 2.6, .8], radius=4.6, strength=1.1, colour=[.45, .95, .80], shadow=False, fixture="day through the drowned door"), dict(id="hatch", kind="daylight", at=[1.5, -1.9, 2.9], radius=4., strength=.8, colour=[1., .85, .62], shadow=True, fixture="the open hatch"), dict(id="water", kind="glow", at=[-1.4, 1.2, .5], radius=3., strength=.4, colour=[.3, .75, .7], shadow=False, fixture="the water")]
     R.gives = [dict(kind="treasure", what="the hidden strongbox"), dict(kind="goods", what="eels and wine")]
     R.left += [dict(id="water", at="zone:A", why="half the floor is water")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="wet stone with niches in it") for q in "nesw"]
     R.view("from the ladder", (1.35, -1.75, 2.35), (-1.2, 1.4, .9), 15); R.view("across the water", (-1.9, -1.0, 2.2), (2.4, .9, 1.1), 16)
@@ -408,9 +428,9 @@ def guest(S):
     R.stand("rug", "round rug", "dressing", .0, -2.3, 90, "yellow and blue, before the fire"); R.put("LampR", -1.6, 1.9, 3.1); R.put("LampR", 2.4, -1.4, 3.1)
     for i, (x, y) in enumerate(((-1.6, 1.9), (2.4, -1.4))):
         R.fires.append(dict(id=f"l{i}", kind="candle", fixture="ARGKoLampR", at=[x, y, 2.25], light=True, why="a copper bowl of oil"))
-    piece("Hangings", hangings); R.put("Hangings")
+    piece("Hangings", hangings, big=True); R.put("Hangings"); R.lights.append(dict(id="roof", kind="glow", at=[0, 0, 3.0], radius=6.5, strength=.55, colour=[1., .74, .46], shadow=False, fixture="firelight thrown back by the reed"))
     R.lights += [dict(id=f"w{i}", kind="daylight", at=[4.2*math.cos(a*D), 4.2*math.sin(a*D), 1.7], radius=5., strength=s, colour=c, shadow=s > .7, fixture="a window") for i, (a, s, c) in enumerate(((-140, .8, [1., .84, .62]), (-20, .5, [1., .9, .75]), (60, .35, [.85, .92, 1.])))]
-    R.goods("meal", "table", "kitchen", "stew in bowls, flat bread, sap-wine", "fat sleeper stew|saltrice flatbread|bowl|beaker|jeel sa", "some"); R.goods("sA", "shelfA", "kitchen", "bowls, crocks and a jug", "bowl|crock|dish|ewer", "some"); R.goods("sB", "shelfB", "kitchen", "bottles of sap-wine and a drum", "bottle|bottle|drum|honey", "some"); R.goods("bn", "benchtop", "household", "a flute, a cushion and a folded cloak", "saxhleel bone flute|cushion|cloak", "few")
+    R.goods("meal", "table", "kitchen", "stew in bowls, flat bread, sap-wine", "fat sleeper stew|saltrice flatbread|bowl|beaker|jeel sa|apple", "full"); R.goods("sA", "shelfA", "kitchen", "bowls, crocks and a jug", "bowl|crock|dish|ewer|pot|glazed bowl", "full"); R.goods("sB", "shelfB", "kitchen", "bottles of sap-wine and a drum", "bottle|bottle|drum|honey", "some"); R.goods("bn", "benchtop", "household", "a flute, a cushion and a folded cloak", "saxhleel bone flute|cushion|cloak", "few")
     R.gives = [dict(kind="service", what="a bed for the night, food and drink"), dict(kind="treasure", what="the keeper's chest")]
     R.people = [dict(who="the guest-house keeper", at="s3", side="front", does="stirs the pot")]
     R.left += [dict(id="mid", at="zone:A", why="the floor round the fire is for sitting and for music")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="hangings, shelves and windows") for q in "nesw"]
@@ -426,22 +446,94 @@ def neighbour(S):
     SMALL = [dict(a=-90, w=1.05, h=2.05), dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)]
     inner("Small", 3.3, SMALL, 53, 2.9)
     R = Space(S, "NeighbourHouse", "A rope-weaver's house", "one limed round room with its fire in the middle, where a weaver of metal rope lives", "home", "the rope-weaver", by="Chime-Keepers", ambient=.16, tall=2.9)
-    R.put("SmallIn"); R.put("SmallRoof")
+    R.put("SmallIn"); R.put("SmallRoof"); piece("WeaverDress", weaverdress, big=True); R.put("WeaverDress"); R.lights.append(dict(id="roof", kind="glow", at=[0, 0, 2.7], radius=5., strength=.5, colour=[1., .74, .46], shadow=False, fixture="firelight thrown back by the reed"))
     piece("HearthS", lambda: G.hearth(.5, 9, True)); R.put("HearthS", 0, .2, 0, .8); piece("ShelfN", lambda: G.curved_shelf(3.3, -17, 17, (.95, 1.42))); R.put("ShelfN", 0, 0, 0, 90*D)
     R.door("neighbour/in", 0, -3.6, 0, 90, 1.05, 2.03, "pool", "out to the lane", leaf="DoorReedS", partner="pool/neighbour/out")
     rows, tops = F.dress("home", "chime-keepers", SEED)
     F.stand_round(R, rows, 3.3, [(-90, 30), (90, 20)], SEED, "the rope-weaver", (0, .2))
     for j, z in enumerate((.95, 1.42)):
         R.spot(f"shelf{j}", "top", 0, 3.12, z, math.pi, (1.6, .30, .40), True)
-        R.goods(f"s{j}", f"shelf{j}", tops[j]["goods"], tops[j]["why"], tops[j]["items"], "some")
+        R.goods(f"s{j}", f"shelf{j}", tops[j]["goods"], tops[j]["why"], tops[j]["items"], "full")
     on = [q["id"] for q in rows if q.get("id") and (q["role"] == "table" or q["piece"] == "household chest")]
     for j, i in enumerate(on):
-        R.goods(f"t{j}", i, tops[2+j]["goods"], tops[2+j]["why"], tops[2+j]["items"], "few")
+        R.goods(f"t{j}", i, tops[2+j]["goods"], tops[2+j]["why"], tops[2+j]["items"], "some")
     R.fires.append(dict(id="hearth", kind="cook", fixture="ARGKoHearthS", at=[0, .2, .12], width=.56, light=True, why="supper"))
     R.lights += [dict(id=f"w{i}", kind="daylight", at=[3.0*math.cos(a*D), 3.0*math.sin(a*D), 1.7], radius=4.5, strength=s, colour=c, shadow=i == 0, fixture="a window") for i, (a, s, c) in enumerate(((190, .8, [1., .84, .62]), (-10, .5, [.9, .95, 1.])))]
     R.gives = [dict(kind="goods", what="metal rope; the chest under the window")]
     R.left += [dict(id=f"w{q}", at="zone:A", wall=q, why="limed, with stores along its foot") for q in "nesw"]
     R.view("from the door", (.2, -2.7, 1.7), (-.2, 1.6, 1.0), 16); R.view("from the shelf", (.9, 2.3, 1.7), (-.7, -1.8, .8), 16)
+
+
+def around(m, q, r, a, z=0.):
+    """A flat thing made against y = 0, set on a round wall of radius r at `a` degrees, looking to the middle."""
+    w = float(max(abs(q.bounds()[0][0]), abs(q.bounds()[1][0])))
+    d = math.sqrt(max(r*r-w*w, .1))
+    m.add(q, (d*math.cos(a*D), d*math.sin(a*D), z), a*D-math.pi/2)
+
+
+def shutters(m, r, holes):
+    """A plank shutter stood open beside each small window."""
+    for i, q in enumerate(holes):
+        if q.get("z", 0) > .5 and q["w"] < 1.:
+            a = q["a"]*D+(q["w"]/2+.09)/r
+            X.shutter(m, ((r-.05)*math.cos(a), (r-.05)*math.sin(a), q["z"]), a+math.pi/2+.55, q["w"]*.95, q["h"]*.98, i)
+
+
+def shopdress():
+    """The relic-smith's walls: coils of wire on pegs, a red cloth over his bed, a drawn curtain, straps and strings of beads for sale, chimes under the roof."""
+    m = Mesh()
+    shutters(m, 4.5, SHOP)
+    around(m, X.pegs(1.3, 4, 3, .9), 4.42, 117, 1.95)
+    around(m, X.drape(1.5, 1.75, "blue", 2, 7, .6), 4.44, 215, 2.05)
+    m.add(X.herbs(1.1, 5, 6, .36), (-2.4, 2.2, 2.95), .8)
+    for a, c, w in ((-12, "red", 1.1), (190, "yellow", 1.2)):
+        q = Mesh().add(awning([(-w/2, -.06, .95), (w/2, -.06, .95), (w/2, -.06, 2.15), (-w/2, -.06, 2.15)], c, abs(int(a))+9))
+        craft.member(q, (-w/2-.1, -.05, 2.17), (w/2+.1, -.05, 2.17), .045, .045, TIMBER, "beam0", arris=.006)
+        around(m, q, 4.44, a)
+    for i, (x, y) in enumerate(((2.0, 1.4), (-1.6, -1.9))):
+        m.add(T.cluster(5, .5, .13, i+13), (x, y, 3.6))
+    around(m, T.curtain(1.0, .62, 7, 5, .1), 4.40, -62, 2.10)
+    return m
+
+
+def cellardress():
+    """Nets on pegs, traps hung from the vault, floats, wax and roots; what the flood has left on the wall."""
+    m, g = Mesh(), np.random.default_rng(5)
+    around(m, X.pegs(1.3, 4, 8, .2), 3.22, 215, 2.05)
+    L_.hanging(m, [(-1.6, 1.8, 3.0), (.6, 2.2, 2.85), (-2.0, -.6, 2.8)], (.4, 1.1), .025, 4, 4)
+    X.coil(m, (.95, -1.25, .80), .24, 5, False, 3, True)
+    X.coil(m, (-1.55, -2.0, .80), .20, 4, True, 6, True)
+    f = lambda s, z: np.stack([3.78*np.cos(100*D-s/3.78), 3.78*np.sin(100*D-s/3.78), z], -1)
+    X.day(m, f, .92, 1.05, 0., .42)                         # the old house's own door, drowned to its lintel: the day comes in under water
+    for i, (x, y, z) in enumerate(((2.95, -.7, .98), (-2.75, 1.15, .33))):
+        X.wax(m, (x, y, z), 4, i+40, .10)
+    return m
+
+
+def weaverdress():
+    """A rope-weaver's walls: coils on pegs, a frame with half a rope on it, drying reed, a red cloth over the bed."""
+    m, g = Mesh(), np.random.default_rng(3)
+    h = [dict(a=-10, w=.45, h=.62, z=1.25), dict(a=190, w=.45, h=.62, z=1.25)]
+    shutters(m, 3.3, h)
+    around(m, X.pegs(1.35, 5, 2, .7), 3.23, 38, 1.98)
+    q = Mesh()                                                # the frame: two posts, two bars, wires and gut strung between, a hook with the twist begun
+    for x in (-.55, .55):
+        craft.member(q, (x, -.07, .5), (x, -.07, 2.0), .06, .06, TIMBER, "beam0", arris=.008)
+    for z in (.62, 1.9):
+        craft.member(q, (-.66, -.09, z), (.66, -.09, z), .055, .07, TIMBER, "beam1", arris=.008)
+    for i in range(11):
+        x = -.45+.09*i
+        (T.wire(q, [(x, -.13, .62), (x+.01, -.14, 1.3), (x, -.13, 1.9)], .007, sides=3) if i % 3 else craft.rope(q, [(x, -.13, .62), (x, -.14, 1.9)], .008, NEW, sides=3, tail=False))
+    T.wire(q, [(-.45, -.16, 1.1), (0, -.18, 1.14), (.45, -.16, 1.1)], .016, strands=True)
+    around(m, q, 3.24, 146)
+    for i, (x, y, z, a) in enumerate(((-1.2, 1.1, 2.9, .4), (1.3, -.6, 2.9, 1.9))):
+        m.add(X.herbs(1.1, 5, i+11, .44), (x, y, z), a)
+    q = Mesh().add(awning([(-.55, -.06, 1.05), (.55, -.06, 1.05), (.55, -.06, 2.05), (-.55, -.06, 2.05)], "red", 5))
+    craft.member(q, (-.65, -.05, 2.07), (.65, -.05, 2.07), .045, .045, TIMBER, "beam0", arris=.006)
+    around(m, q, 3.24, 222)
+    m.add(T.cluster(4, .42, .11, 21), (.9, 1.5, 3.3))
+    X.coil(m, (-.9, -1.2, .03), .22, 5, True, 4, True)
+    return m
 
 
 def hangings():
@@ -455,4 +547,9 @@ def hangings():
         m.add(awning([(*L, 1.05), (*R, 1.05), (*R, 2.20), (*L, 2.20)], c, int(abs(a))))
     for i, (x, y) in enumerate(((1.9, .9), (-.6, -1.6), (-2.4, .2))):
         m.add(T.cluster(5, .55, .13, i+3), (x, y, 3.7))
+    shutters(m, 4.5, GUEST)
+    for x, y, z, a, n, s in ((2.2, 1.9, 3.0, -.7, 6, 2), (-1.9, -1.9, 3.05, .8, 5, 4), (-.2, 3.0, 3.0, .0, 6, 7)):
+        m.add(X.herbs(1.3, n, s, .42), (x, y, z), a)
+    X.cushions(m, [(4.18*math.cos(a*D), 4.18*math.sin(a*D), .45, a*D+math.pi/2) for a in (101, 110, 119)], 2)
+    K.beads(m, lambda s, z, d: np.stack([(4.5-.03-d)*np.cos(s/4.5), (4.5-.03-d)*np.sin(s/4.5), z], -1), -78*D*4.5, -40*D*4.5, 2.02, 2.45, 26, 6)
     return m

@@ -117,7 +117,7 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         if wet is not None:
             c = c*(1-np.clip((wet+.12-P[:, 2])/.25, 0, 1)[:, None]*np.array([.5, .42, .45]))
         return c
-    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V])
+    skin(m, mat, region, f, tint=shade, xs=np.unique(np.r_[np.linspace(0, path.L, max(2, math.ceil(path.L/cell)+1))]), zs=np.r_[0, wall*.5, wall, wall+R*np.linspace(0, math.pi, 9)[1:-1], V-wall, V-wall*.5, V], proud=.85 if mat == FIELD else 0, seed=seed)
     # the floor
     fl = lambda s, x: (lambda p, t: np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], (p[..., 2]+.022*wave(np.concatenate([p[..., :2]+np.stack([-t[..., 1], t[..., 0]], -1)*np.asarray(x)[..., None], p[..., 2:]*0], -1), .9 if rough < .1 else 1.5, seed+9)*(1 if rough < .1 else 3))[..., None]], -1))(*path.at(s))
     skin(m, floor, box(0, -R-.12-rough, path.L, R+.12+rough), fl, 1.1, tint=lambda P, s, x: (.94-.22*np.clip((np.abs(x)-R*.45)/(R*.5), 0, 1))*(1+.07*wave(P, 1.6, seed+6)))
@@ -162,6 +162,9 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         reveal(m, mat, o, f, fb, .92, foot=q.get("foot", q.get("z", 0.) > .05), inner=.68)
         if q.get("frame", kind in ("door", "window")):
             surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, min(.34, .16+q["w"]*.14), .06, .12, .38, g=g)
+        if q.get("day"):
+            import ko_dress
+            ko_dress.day(m, lambda s, v, side=side: fb(s, v if side == "l" else V-v), q["w"]*1.04, q["h"]*1.04, q["s"], q["z"])
         if kind in ("niche", "grave", "opened"):
             skin(m, mat, Polygon(o), fb, 1., col=.72)
         p, yaw = path.frame(q["s"])
@@ -269,7 +272,7 @@ def joint(w, h, seed=0, wall_r=None):
     o = np.stack([w*.30*np.cos(A)*g.uniform(.7, 1.2, 12), h*.44+h*.36*np.sin(A)*g.uniform(.75, 1.15, 12)], 1)
     m = Mesh()
     f = lambda x, z, d=0.: np.stack(np.broadcast_arrays(np.asarray(x, float), -np.asarray(d, float)+.045*wave(np.stack(np.broadcast_arrays(np.asarray(x, float), 0., np.asarray(z, float)), -1), 1., seed), np.asarray(z, float)), -1)
-    skin(m, FIELD, box(-w/2, 0, w/2, h)-Polygon(o), f, .8, tint=lambda P, s, z: .74+.24*np.clip(z/.7, 0, 1)+.08*wave(P, 1.8, seed))
+    skin(m, FIELD, box(-w/2, 0, w/2, h)-Polygon(o), f, .8, tint=lambda P, s, z: .74+.24*np.clip(z/.7, 0, 1)+.08*wave(P, 1.8, seed), proud=.9, seed=seed)
     reveal(m, FIELD, o, f, lambda x, z: f(x, z, -.55), .8, foot=True, inner=.55)
     C = []
     for i in range(12):

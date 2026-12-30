@@ -359,22 +359,41 @@
  ],
  "lights": [
   {
+   "id": "roof",
+   "kind": "glow",
+   "at": [
+    0.3,
+    2.6,
+    2.0
+   ],
+   "radius": 4.5,
+   "strength": 0.45,
+   "colour": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "shadow": false,
+   "fixture": "firelight thrown back by the rock"
+  },
+  {
    "id": "win",
    "kind": "daylight",
    "at": [
-    1.5,
-    0.35,
-    1.6
+    0.9299999999999999,
+    0.217,
+    1.85
    ],
    "radius": 4.5,
-   "strength": 0.8,
+   "strength": 0.64,
    "colour": [
     1.0,
     0.72,
     0.48
    ],
    "shadow": true,
-   "fixture": "the window"
+   "fixture": "the window",
+   "set": true
   }
  ],
  "plants": [],
@@ -414,7 +433,21 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/1-FrontIn",
+   "id": "show-kothringi/FounderHouse/1-FounderDress",
+   "mesh": "ARGKoFounderDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/FounderHouse"
+  },
+  {
+   "id": "show-kothringi/FounderHouse/2-FrontIn",
    "mesh": "ARGKoFrontIn",
    "type": "STAT",
    "slot": null,
@@ -428,7 +461,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/2-DoorReedS",
+   "id": "show-kothringi/FounderHouse/3-DoorReedS",
    "mesh": "ARGKoDoorReedS",
    "type": "DOOR",
    "slot": "show-kothringi/seam/house/in",
@@ -442,7 +475,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/3-HearthG",
+   "id": "show-kothringi/FounderHouse/4-HearthG",
    "mesh": "ARGKoHearthG",
    "type": "STAT",
    "slot": null,
@@ -456,7 +489,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/4-PropIn",
+   "id": "show-kothringi/FounderHouse/5-PropIn",
    "mesh": "ARGKoPropIn",
    "type": "STAT",
    "slot": null,
@@ -470,7 +503,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/5-ShelfS2",
+   "id": "show-kothringi/FounderHouse/6-ShelfS2",
    "mesh": "ARGKoShelfS2",
    "type": "STAT",
    "slot": null,
@@ -484,7 +517,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/6-Bunk1",
+   "id": "show-kothringi/FounderHouse/7-Bunk1",
    "mesh": "ARGKoBunk1",
    "type": "STAT",
    "slot": null,
@@ -498,7 +531,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/7-WorkBench",
+   "id": "show-kothringi/FounderHouse/8-WorkBench",
    "mesh": "ARGKoWorkBench",
    "type": "STAT",
    "slot": null,
@@ -512,7 +545,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/8-ChimeFrame",
+   "id": "show-kothringi/FounderHouse/9-ChimeFrame",
    "mesh": "ARGKoChimeFrame",
    "type": "STAT",
    "slot": null,
@@ -526,7 +559,7 @@
    "section": "show-kothringi/FounderHouse"
   },
   {
-   "id": "show-kothringi/FounderHouse/9-LampR",
+   "id": "show-kothringi/FounderHouse/10-LampR",
    "mesh": "ARGKoLampR",
    "type": "STAT",
    "slot": null,

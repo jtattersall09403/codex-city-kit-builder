@@ -389,40 +389,60 @@
  ],
  "lights": [
   {
+   "id": "roof",
+   "kind": "glow",
+   "at": [
+    0,
+    0,
+    2.7
+   ],
+   "radius": 5.0,
+   "strength": 0.5,
+   "colour": [
+    1.0,
+    0.74,
+    0.46
+   ],
+   "shadow": false,
+   "fixture": "firelight thrown back by the reed"
+  },
+  {
    "id": "w0",
    "kind": "daylight",
    "at": [
-    -2.954423259036624,
-    -0.5209445330007914,
-    1.7
+    -1.8317424206027069,
+    -0.3229856104604906,
+    1.95
    ],
    "radius": 4.5,
-   "strength": 0.8,
+   "strength": 0.64,
    "colour": [
     1.0,
     0.84,
     0.62
    ],
    "shadow": true,
-   "fixture": "a window"
+   "fixture": "a window",
+   "set": true
   },
   {
    "id": "w1",
    "kind": "daylight",
    "at": [
-    2.954423259036624,
-    -0.520944533000791,
-    1.7
+    1.8317424206027069,
+    -0.32298561046049046,
+    1.95
    ],
    "radius": 4.5,
-   "strength": 0.5,
+   "strength": 0.4,
    "colour": [
     0.9,
     0.95,
     1.0
    ],
    "shadow": false,
-   "fixture": "a window"
+   "fixture": "a window",
+   "set": true
   }
  ],
  "plants": [],
@@ -476,7 +496,21 @@
    "section": "show-kothringi/NeighbourHouse"
   },
   {
-   "id": "show-kothringi/NeighbourHouse/2-HearthS",
+   "id": "show-kothringi/NeighbourHouse/2-WeaverDress",
+   "mesh": "ARGKoWeaverDress",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-kothringi/NeighbourHouse"
+  },
+  {
+   "id": "show-kothringi/NeighbourHouse/3-HearthS",
    "mesh": "ARGKoHearthS",
    "type": "STAT",
    "slot": null,
@@ -490,7 +524,7 @@
    "section": "show-kothringi/NeighbourHouse"
   },
   {
-   "id": "show-kothringi/NeighbourHouse/3-ShelfN",
+   "id": "show-kothringi/NeighbourHouse/4-ShelfN",
    "mesh": "ARGKoShelfN",
    "type": "STAT",
    "slot": null,
@@ -504,7 +538,7 @@
    "section": "show-kothringi/NeighbourHouse"
   },
   {
-   "id": "show-kothringi/NeighbourHouse/4-DoorReedS",
+   "id": "show-kothringi/NeighbourHouse/5-DoorReedS",
    "mesh": "ARGKoDoorReedS",
    "type": "DOOR",
    "slot": "show-kothringi/pool/neighbour/in",

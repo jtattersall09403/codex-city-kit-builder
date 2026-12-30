@@ -21,12 +21,12 @@ from lite.mesh import Mesh  # noqa: E402,F401
 from sheets import fibre, metal, wood  # noqa: E402
 
 FIELD, STONE, PAVE, ROCK, MOON = "KoField", "KoStone", "KoPave", "KoRock", "KoMoon"      # fieldstone wall; one stone's own face; slabs underfoot; living rock; moonstone
-METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed"
-TILES = {FIELD: 4., STONE: 4., PAVE: 4., ROCK: 6., MOON: 4., METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4.}
+METAL, FIBRE, WOOD, BEAD, CARVE, CLOTH, GOODS, CLAY, REED, LEAF, DAY, LAMP = "KoMetal", "KoFibre", "KoWood", "KoBead", "KoCarve", "KoCloth", "KoGoods", "KoClay", "KoReed", "KoLeaf", "KoDay", "KoLamp"
+TILES = {FIELD: 4., STONE: 4., PAVE: 4., ROCK: 6., MOON: 4., METAL: 2., FIBRE: 2., REED: 2., WOOD: 2., BEAD: 1., CARVE: 1., CLOTH: 1., GOODS: 1., CLAY: 4., LEAF: 2., DAY: 1., LAMP: 1.}
 mesh.TILE.update(TILES)
-LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(sheet=STONE, gloss=90, spec=.8, tint=(.95, 1., 1.05)),
+LOOKS = {FIELD: dict(gloss=26, spec=.25), STONE: dict(gloss=28, spec=.28), PAVE: dict(gloss=40, spec=.4), ROCK: dict(gloss=30, spec=.3), MOON: dict(gloss=90, spec=.8, tint=(.95, 1., 1.05)),
          METAL: dict(metal.LOOK, solid="metal"), FIBRE: dict(gloss=16, spec=.18, solid="wood", cutout=True), REED: dict(gloss=20, spec=.22, solid="wood", cutout=True), WOOD: dict(gloss=28, spec=.25, solid="wood"),
-         BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
+         DAY: dict(gloss=5, spec=.0, glow=1.), LAMP: dict(gloss=5, spec=.0, glow=1.), LEAF: dict(gloss=18, spec=.16, solid="wood", cutout=True, two=True), BEAD: dict(gloss=160, spec=1., glow=.9), CARVE: dict(gloss=28, spec=.28), CLOTH: dict(gloss=14, spec=.1, solid="cloth", cutout=True, two=True), GOODS: dict(gloss=60, spec=.4), CLAY: dict(gloss=16, spec=.15)}
 COPPER = craft.Stock(METAL, metal.rows(0), metal.METRES, "bronze", metal.EDGED)
 IRON = craft.Stock(METAL, metal.rows(1), metal.METRES, "iron", metal.EDGED)
 OLD = fibre.stock(FIBRE)          # the Kothringi's thatch: grey, rotted
@@ -60,6 +60,14 @@ def wave(P, size=1., seed=0):
 def turn(a):
     c, s = math.cos(a), math.sin(a)
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
+
+
+def cord(m, at, axis, w, h, n, r, stock=None, col=(.80, .26, .18)):
+    """Turns of dyed cord round a pole or a joint: craft.turns in a colour."""
+    stock = stock or NEW
+    craft.turns(m, at, axis, w, h, n, r, stock)
+    P, U, C, N = m.parts[stock.mat][-1]
+    m.parts[stock.mat][-1] = (P, U, np.clip(np.asarray(C)*np.asarray(col)*1.15, 0, 1), N)
 
 
 def tone(g, n, lo=.72, hi=1.):
@@ -161,7 +169,7 @@ def heap(m, at, r, h, n, g, size=(.18, .5), mat=STONE, bevel=.05, ground=None, c
     stones(m, C, mat, col, bevel, .03, g)
 
 
-def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0.):
+def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None, grain=None, soft=True, xs=None, zs=None, level=0., proud=0., seed=0):
     """A flat outline (shapely, metres s and z, holes allowed) laid over the face f(s, z) -> points. It looks the way ds x dz points; flip turns it about.
     tint(P, s, z) -> shade. grain: multiply the picture's scale. xs, zs: where it is cut, in place of cells of `cell` metres. level: faces flatter than this take the picture from above, so a dome's crown is not drawn to a point."""
     region = sh.orient_polygons(region.buffer(0)) if region.geom_type != "MultiPolygon" else region
@@ -208,6 +216,38 @@ def skin(m, mat, region, f, cell=.8, col=1., flip=False, uv0=(0., 0.), tint=None
     if flip:
         P, UV, C, N = P[:, ::-1], UV[:, ::-1], C[:, ::-1], -N[:, ::-1]
     m.tris(mat, P, UV, C, N if soft else None)
+    if proud:
+        stick(m, region, f, proud, flip, tint, seed)
+
+
+def stick(m, region, f, per=.8, flip=False, tint=None, seed=0, mat=STONE, size=(.24, .58), out=(.025, .075)):
+    """Stones that stand proud of a fieldstone face, `per` a square metre: the painted wall then has an edge against the light, and a shadow of its own."""
+    g, k = np.random.default_rng(seed+311), 1/math.sqrt(per)
+    q = region.buffer(-.24)
+    if q.is_empty:
+        return
+    x0, z0, x1, z1 = q.bounds
+    X, Z = np.meshgrid(np.arange(x0, x1+k, k), np.arange(z0, z1+k, k))
+    s, z = (X+g.uniform(-.4, .4, X.shape)*k).ravel(), (Z+g.uniform(-.4, .4, X.shape)*k).ravel()
+    on = sh.contains_xy(q, s, z) & (g.random(len(s)) > .22)
+    s, z = s[on], z[on]
+    if not len(s):
+        return
+    w = size[0]*(size[1]/size[0])**g.random(len(s))
+    h = w*g.uniform(.42, .72, len(s))
+    P = lambda a, b: np.asarray(f(a, b), float)
+    C = np.zeros((len(s), 8, 3))
+    o = g.uniform(*out, len(s))
+    for i, (u, v) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        a, b = s+u*w/2*g.uniform(.82, 1.05, len(s)), z+v*h/2*g.uniform(.8, 1.05, len(s))
+        N = np.cross(P(a+.02, b)-P(a-.02, b), P(a, b+.02)-P(a, b-.02))
+        N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)*(-1 if flip else 1)
+        C[:, i], C[:, i+4] = P(a, b)-N*.07, P(a-u*w*.05, b-v*h*.06)+N*(o*g.uniform(.75, 1.2, len(s)))[:, None]
+    c = tone(g, len(s), .80, 1.04)
+    if tint is not None:
+        t = np.asarray(tint(P(s, z), s, z))
+        c = c*(t if t.ndim == 2 else t[:, None])
+    stones(m, C, mat, np.clip(c, 0, 1), .045, .010, g, skip=(0,))
 
 
 def arch(s, z, w, h, seg=10, square=False):

@@ -6,19 +6,22 @@ import numpy as np
 
 import ko_carve as V  # noqa: F401
 import ko_deep as Q  # noqa: F401
+import ko_dress as X
 import ko_gear as G
+import ko_green as L
 import ko_metal as T
 import ko_stone as K
 from ko_base import PAVE, TIMBER, Mesh, craft, cuboid, heap, stones, tone, wave
 from lite import cover
-from site_ import D, Scene, Space, piece
+from site_ import D, FOOT, LOW as LOWPLANTS, Scene, Space, piece
 
+ROOFHOLE = ((58, 112, .42, .82),)                    # where the one whole house has begun to go: day falls through it on the hearth
 TOP, MID, LOW = 6.6, 4.2, 1.9                      # the three levels
 R1, R2, RG = 14.6, 26., 34.                        # the upper terrace's edge, the lower's, the gate's ring
 DOOR = dict(w=1.05, h=2.1)
 HOUSE = [dict(a=-90, **DOOR), dict(a=-20, w=.42, h=.60, z=1.30), dict(a=200, w=.42, h=.60, z=1.30)]
 HALL = [dict(a=-90, w=2.0, h=3.0), *[dict(a=a, w=.55, h=.9, z=1.9) for a in (-40, 0, 40, 140, 180, 220)], dict(a=90, w=1.7, h=2.6)]
-HGONE = [(-10, 118, .0, 1.), (118, 175, .34, 1.), (-52, -10, .52, 1.)]
+HGONE = [(1, 359, .70, 1.), (-10, 118, .0, 1.), (118, 175, .34, 1.), (-52, -10, .52, 1.)]
 
 
 def ground(x, y):
@@ -30,6 +33,28 @@ def ground(x, y):
     # the banks have slipped where a wall has fallen
     slip = np.clip(1-np.abs((a-150+180) % 360-180)/12, 0, 1)
     return z+slip*np.where((r >= R2-.3) & (r < R2+5), (MID-LOW)*np.clip(1-(r-R2+.3)/4.5, 0, 1)*.9, 0)
+
+
+def tower(h, r, arms, reach, seed):
+    m = K.tower(h, r, arms, reach, seed=seed)
+    L.climb(m, r+.03, 5.5, 200+seed*70, 4.6, 1.5, seed+60, batter=0)
+    L.climb(m, r+.03, 4.5, 30+seed*50, 3.2, 1.3, seed+61, batter=0)
+    return m
+
+
+def overgrown(m, r, z, k, seed):
+    """A length of terrace with what has grown on it: k 0 a spill, 1 a climber and a spill, 2 roots over its head."""
+    w = 15*D*r
+    if k < 2:
+        L.spill(m, r+.05, z+.12, 7.5, w*.62, 1.3, seed)
+    if k == 1:
+        L.climb(m, r+.03, z, 5, z*.95, 1.8, seed+1)
+    if k == 2:
+        f = L.Round(r+.03, z, 0, w)
+        for j in range(3):
+            L.over(m, f, w*(.2+.3*j), z*.95, .10, seed+j)
+        L.spill(m, r+.05, z+.12, 11, w*.3, .9, seed)
+    return m
 
 
 def drum_floor(r=7.45):
@@ -54,32 +79,46 @@ def models():
             if i < 2:
                 m.add(K.dome(4.3, 2.62, 3.0, gone=gone, seed=i))
             K.beads(m, lambda s, z, d: np.stack([(3.9+.07+d)*np.cos(s/3.6), (3.9+.07+d)*np.sin(s/3.6), z], -1), -90*D*3.6-2.6, -90*D*3.6-1.0, 1.2, 2.0, 18, i)
+            for j, (a, h, w) in enumerate(((-140+20*i, 2.4, 2.2), (-38-8*i, 1.9, 1.8), (60+30*i, 2.3, 2.6))):
+                L.climb(m, 3.97, 2.7, a, h, w, 11*i+j, holes=[(-104, 0, -76, 2.5), (-28, 1.1, -12, 2.1), (192, 1.1, 208, 2.1)])
             return m
         piece(f"Ruin{i}", ruin, big=True)
         piece(f"RuinIn{i}", lambda i=i: K.bench(K.disc(Mesh(), 3.4, .0, seed=i), 3.25, 20, 150, seed=i).add(G.hearth(cold=True, seed=i)))
     def whole():
         m = K.drum(3.3, 2.7, holes=HOUSE, side="out", seed=31, moss=.35)
-        m.add(K.dome(4.35, 2.62, 3.1, seed=5, poles=False, under=True))
-        m.add(K.chimney(3.4, .40, 3), (0, 3.55, 2.2))
+        m.add(K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, poles=True, under=True))
+        m.add(K.chimney(3.4, .40, 3), (-1.2, 3.40, 2.2))
         K.beads(m, lambda s, z, d: np.stack([(3.9+.07+d)*np.cos(s/3.6), (3.9+.07+d)*np.sin(s/3.6), z], -1), -90*D*3.6+1.0, -90*D*3.6+3.0, 1.1, 2.1, 26, 8)
+        for j, (a, h, w) in enumerate(((-128, 2.3, 2.0), (30, 2.2, 2.4), (150, 2.4, 2.6))):
+            L.climb(m, 3.97, 2.7, a, h, w, 40+j, holes=[(-104, 0, -76, 2.5), (-28, 1.1, -12, 2.1), (192, 1.1, 208, 2.1)])
         return m
     piece("House", whole, big=True)
-    piece("Tower12", lambda: K.tower(12.5, .95, 5, 1.8, seed=1), big=True)
-    piece("Tower15", lambda: K.tower(15., 1.05, 6, 2.0, seed=4), big=True)
-    piece("Tower9", lambda: K.tower(9.5, .8, 4, 1.4, seed=6), big=True)
+    piece("Tower12", lambda: tower(16.5, 1.05, 5, 2.1, 1), big=True)
+    piece("Tower15", lambda: tower(20.5, 1.2, 6, 2.5, 4), big=True)
+    piece("Tower9", lambda: tower(12.5, .9, 4, 1.7, 6), big=True)
     piece("TowerSnapped", lambda: K.tower(12.5, 1., state="snapped", seed=3))
     piece("TowerFallen", lambda: K.fallen_tower(13., 1., seed=3))
     piece("HallWall", lambda: K.drum(7.5, 3.6, .9, holes=HALL, top=K.broken(9, 3.6, 2.2, 10, 95), side="both", seed=40, moss=.35), big=True)
     piece("HallDome", lambda: K.dome(9.1, 3.5, 6.2, gone=HGONE, seed=9, thick=.16, course=.7), big=True)
     piece("HallFloor", drum_floor)
+    for i in range(3):
+        piece(f"Terrace15g{i}", lambda i=i: overgrown(K.terrace(R1, TOP-MID+.1, 0, 15, seed=10+i, moss=.6), R1, TOP-MID+.1, i, 70+i))
     piece("Terrace15", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=1))
     piece("Terrace15b", lambda: K.terrace(R1, TOP-MID+.1, 0, 15, seed=2, moss=.7))
+    for i in range(3):
+        piece(f"Terrace26g{i}", lambda i=i: overgrown(K.terrace(R2, MID-LOW+.1, 0, 15, seed=10+i, moss=.6), R2, MID-LOW+.1, i, 70+i))
     piece("Terrace26", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=3))
     piece("Terrace26b", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=4, moss=.7))
     for r, z, n in ((R1, TOP-MID, "15"), (R2, MID-LOW, "26")):
         piece("TerraceEnd"+n, lambda r=r, z=z: K.terrace(r, z+.1, 0, 4.5 if r > 20 else 2.6, seed=7, moss=.6))
     for i in range(6):
         piece(f"Wire{i}", lambda i=i: wires(i))
+    G_ = lambda x, y: float(ground(np.array([x], float), np.array([y], float))[0])
+    arc = lambda r, a0, a1, n=9: [(r*math.cos(a*D), r*math.sin(a*D)) for a in np.linspace(a0, a1, n)]
+    piece("WayGate", lambda: K.way([(-11, -72), (-8, -60), (-3.2, -50), (-.4, -41), (0, -36), (0, -29.6)], 3.0, G_, 2, ragged=.55))
+    piece("WayStreet", lambda: K.way([(0, -25.4), (1.0, -22.6), (5.5, -19.6), (10, -16.8), (12.9, -13.6)], 2.5, G_, 3))
+    piece("WayHouses", lambda: K.way(arc(17.1, -86, -196, 14), 1.9, G_, 4, ragged=.45))
+    piece("WayTop", lambda: K.way([(9.6, -9.6), (6.2, -9.4), (2.2, -8.8), (0, -7.4)], 2.3, G_, 5))
     piece("StepsLow", lambda: K.steps(13, 3.0, (MID-LOW)/13, .36, curve=9, seed=2))
     piece("StepsHigh", lambda: K.steps(13, 2.6, (TOP-MID)/13, .36, curve=9, seed=3))
     piece("Gate", lambda: gate(), big=True)
@@ -97,14 +136,14 @@ def models():
     piece("Strings", lambda: T.curtain(1.5, 1.7, seed=3, torn=.4))
     piece("ShelfC", lambda: G.curved_shelf(3.3, -28, 28))
     piece("Bunk", lambda: G.bunk(seed=1))
-    piece("Hearth", lambda: G.hearth(seed=2, pot=True))
+    piece("Hearth", lambda: G.hearth(seed=2, pot=True, cold=True))
     piece("HearthCold", lambda: G.hearth(seed=5, cold=True))
 
 
 def wires(only):
     """Metal rope from tower to tower and up to the hall, with chimes and beads on it: the town is one instrument. One span of it, in the scene's own metres."""
     m = Mesh()
-    top = {k: np.array([r*math.cos(a*D), r*math.sin(a*D), z]) for k, a, r, z in (("a", -68, 23.2, MID+11.4), ("b", 14, 23., MID+13.9), ("c", -104, 12.6, TOP+8.4), ("d", 128, 22.5, MID+11.4), ("e", 60, 24., MID+8.4), ("f", -166, 24., MID+5.6))}
+    top = {k: np.array([r*math.cos(a*D), r*math.sin(a*D), z]) for k, a, r, z in (("a", -68, 23.2, MID+15.3), ("b", 14, 23., MID+19.2), ("c", -104, 12.6, TOP+11.3), ("d", 128, 22.5, MID+15.3), ("e", 60, 24., MID+11.3), ("f", -166, 24., MID+5.6))}
     for i, (p, q, sag) in enumerate((("a", "c", .9), ("a", "b", 2.6), ("c", "f", 1.6), ("b", "e", 1.4), ("e", "d", 2.2), ("d", "f", 2.0))):
         if i != only:
             continue
@@ -130,6 +169,11 @@ def gate():
         for i, c in enumerate(("tri0", "wave1", "tri2")):
             K.disc_cut(m, (s*2.35, -.66, .85+1.05*i), (0, -1, 0), .92, c)
     K.disc_cut(m, (0, -.70, 3.92), (0, -1, 0), .8, "tri1")
+    L.flat(m, (-3.2, -.68), (3.2, -.68), 0, 3.4, root=.55, high=3.3, wide=1.1, seed=5)
+    L.flat(m, (1.3, -.68), (3.2, -.68), 0, 2.9, drop=1.1, seed=8)
+    f = L.Face((-3.2, -.68, 0), (3.2, -.68, 0), (-3.2, -.68, 4.1), (3.2, -.68, 4.1))
+    L.over(m, f, 1.9, 1.9, .10, 3)
+    L.over(m, f, 4.6, 2.6, .12, 6)
     return m
 
 
@@ -141,9 +185,9 @@ def build():
     for a in range(0, 360, 15):
         m = a+7.5
         if abs((m-A1+180) % 360-180) > 8 and abs((m-150+180) % 360-180) > 8:
-            S.put("Terrace26" if a % 30 else "Terrace26b", 0, 0, LOW-.1, a*D, "the lower terrace")
+            S.put(("Terrace26g0", "Terrace26", "Terrace26g1", "Terrace26b", "Terrace26g2")[a//15*3 % 5], 0, 0, LOW-.1, a*D, "the lower terrace")
         if abs((m-A2+180) % 360-180) > 8:
-            S.put("Terrace15" if a % 30 else "Terrace15b", 0, 0, MID-.05, a*D, "the upper terrace")
+            S.put(("Terrace15g1", "Terrace15", "Terrace15g0", "Terrace15g2", "Terrace15b")[a//15*2 % 5], 0, 0, MID-.05, a*D, "the upper terrace")
         if 8 < abs((m-A1+180) % 360-180) < 62:
             S.put("GateRing" if abs((m-A1+180) % 360-180) < 40 else "GateRingLow", 0, 0, LOW-.45, a*D, "the town's wall")
     for r, a, k, z in ((R2, A1, "StepsLow", LOW-.02), (R1, A2, "StepsHigh", MID-.02)):
@@ -156,6 +200,8 @@ def build():
         for s in (-1, 1):                                   # the bank beside the flight
             b = a+s*7.5
             S.put("Rubble", (r+.3)*math.cos(b*D), (r+.3)*math.sin(b*D), z+.1, b, "fallen stones")
+    for k in ("WayGate", "WayStreet", "WayHouses", "WayTop"):
+        S.put(k, 0, 0, 0, 0, "the paved street")
     S.put("Gate", 0, -RG, LOW-.4, 0, "the gate")
     for k, a, r, t in (("House", -124, 20.2, 0), ("Ruin0", -152, 20.4, 0), ("Ruin1", 176, 20.3, 0), ("Ruin2", -8, 20.2, 0), ("Ruin0", 34, 20.3, 1), ("Ruin1", 92, 20.4, 0)):
         yaw = a*D-math.pi/2 if k != "House" else a*D+math.pi/2+math.pi+.5
@@ -219,7 +265,8 @@ def hall(S):
 
 def house(S):
     piece("HouseIn", lambda: K.drum(3.3, 2.7, holes=HOUSE, side="in", seed=31, moss=.05).add(K.disc(Mesh(), 3.45, 0, seed=8)), big=True)
-    piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, seed=5, knot=False), big=True)
+    piece("HouseRoof", lambda: K.dome(4.35, 2.62, 3.1, gone=ROOFHOLE, seed=5, knot=False, beam=3.62), big=True)
+    piece("HouseDress", lambda: housedress())
     def beads_in():
         m = Mesh()
         K.beads(m, lambda s, z, d: np.stack([(3.3-.05-d)*np.cos(s/3.6), (3.3-.05-d)*np.sin(s/3.6), z], -1), -90*D*3.6+1.0, -90*D*3.6+3.0, 1.1, 2.1, 26, 8)
@@ -227,7 +274,7 @@ def house(S):
     piece("HouseBeads", beads_in)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
     R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.12)
-    for k in ("HouseIn", "HouseRoof", "HouseBeads"):
+    for k in ("HouseIn", "HouseRoof", "HouseBeads", "HouseDress"):
         R.put(k)
     R.put("BenchA")
     R.put("Hearth", 0, .55, 0, .3)
@@ -235,8 +282,7 @@ def house(S):
     R.put("ShelfC", 0, 0, 0, 90*D, "stone shelves")
     R.round("Bunk", 2.86, 0, 0, "a stone bunk")
     R.round("Bunk", 2.86, 180, 0, "a stone bunk")
-    R.fires.append(dict(id="hearth", kind="coals", fixture="ARGKoHearth", at=[0, .55, .12], width=.6, light=True, why="somebody has lit it this week"))
-    R.lights += [dict(id="day1", kind="daylight", at=[2.9*math.cos(-20*D), 2.9*math.sin(-20*D), 1.7], radius=5., strength=.9, colour=[1., .90, .72], shadow=True, fixture="the window"), dict(id="day2", kind="daylight", at=[2.9*math.cos(200*D), 2.9*math.sin(200*D), 1.7], radius=5., strength=.6, colour=[.80, .90, 1.], shadow=False, fixture="the window"),
+    R.lights += [dict(id="hole", kind="daylight", at=[.15, 1.35, 4.3], radius=8.5, strength=1.9, colour=[1., .95, .82], shadow=True, fixture="the hole in the thatch"), dict(id="floor", kind="glow", at=[0, .7, .9], radius=4.2, strength=.55, colour=[1., .93, .78], shadow=False, fixture="day thrown back by the floor"), dict(id="day1", kind="daylight", at=[2.9*math.cos(-20*D), 2.9*math.sin(-20*D), 1.7], radius=5., strength=.9, colour=[1., .90, .72], shadow=True, fixture="the window"), dict(id="day2", kind="daylight", at=[2.9*math.cos(200*D), 2.9*math.sin(200*D), 1.7], radius=5., strength=.6, colour=[.80, .90, 1.], shadow=False, fixture="the window"),
                  dict(id="beads", kind="glow", at=[2.2*math.cos(-58*D), 2.2*math.sin(-58*D), 1.6], radius=2.4, strength=.35, colour=[1., .55, .35], shadow=False, fixture="the beads in the wall")]
     for i, a in ((0, 0), (1, 180)):
         q = 2.86-.48
@@ -253,15 +299,27 @@ def house(S):
             R.stand("rug", p, "dressing", .2, -.75, 90, why)
         else:
             R.by_wall(f"jar{j}", p, "store", 3.3, a, why)
-    R.goods("supper", "table", "household", "bowls, spoons and a loaf gone hard, set for three", "bowl|bowl|beaker|dish|ladle", "some")
-    R.goods("high", "shelf1", "household", "glazed bowls and a skull somebody set among them", "glazed bowl|glazed pot|skull|bottle", "some")
-    R.goods("low", "shelf0", "household", "a drum, a bone flute and clay pots", "drum|saxhleel bone flute|crock|pot", "some")
-    R.goods("left", "bunk0", "household", "bones and a silver necklace where she lay", "skull|gold necklace", "few")
-    R.goods("right", "bunk1", "household", "a cloak folded for a pillow, a burial mask on it", "cloak|kothringi burial mask", "few")
+    R.goods("supper", "table", "household", "bowls, spoons and a loaf gone hard, set for three", "bowl|bowl|beaker|dish|ladle|food bread a", "full")
+    R.goods("high", "shelf1", "household", "glazed bowls and a skull somebody set among them", "glazed bowl|glazed pot|skull|bottle|crock|ewer", "full")
+    R.goods("low", "shelf0", "household", "a drum, a bone flute and clay pots", "drum|saxhleel bone flute|crock|pot|bowl|beaker", "full")
+    R.goods("left", "bunk0", "household", "bones and a silver necklace where she lay", "skull|gold necklace|cloak", "some")
+    R.goods("right", "bunk1", "household", "a cloak folded for a pillow, a burial mask on it", "cloak|kothringi burial mask|cushion", "some")
     R.goods("bench", "benchtop", "tools", "beads half strung, and the maker's knife", "gem garnet|gem amethyst|iron dagger", "few")
     R.gives = [dict(kind="treasure", what="the chest, the necklace and the mask")]
     R.left += [dict(id="wall-s", at="zone:A", wall="s", why="the door and the beads' wall"), dict(id="wall-e", at="zone:A", wall="e", why="a bunk and a window"), dict(id="wall-w", at="zone:A", wall="w", why="a bunk and a window")]
     R.view("from the door", (.2, -2.7, 1.75), (-.2, 1.6, 1.15), 17); R.view("by the shelf", (1.3, 1.5, 1.75), (-1.4, -1.6, .7), 17)
+
+
+def housedress():
+    """What five hundred years have hung in the house: roots through the hole, herbs gone to straw, a child's chimes; and the day over the hole."""
+    m = Mesh()
+    L.hanging(m, [(.35, 2.0, 5.0), (-.5, 2.2, 4.9), (.9, 1.6, 5.1), (.1, 2.9, 4.2)], (.7, 2.0), .032, 5, 4)
+    f = lambda s, z: np.stack([s, 1.9+(z-1.2), 6.0-.25*(z-1.2)], -1)
+    X.day(m, f, 3.4, 3.0, 0., 0.)
+    m.add(X.herbs(1.2, 5, 3, .4), (-1.5, 1.9, 2.95), .7)
+    m.add(T.cluster(5, .42, .11, 8), (1.75, 1.15, 3.6))
+    X.cushions(m, [(-2.45, .15, .50, 1.5)], 1, ("hide",))
+    return m
 
 
 def out(S):
@@ -280,5 +338,10 @@ def out(S):
     O.stand("urn", "painted urn", "store", 1.45, 1.0, -90, "ashes set down by the last mourners"); O.stand("urn2", "wide jar", "store", -1.3, 1.1, -90, "beads for the dead, spilled and gone")
     O.goods("gifts", "altar", "offerings", "a bone flute, a shell and a garnet in the worn hollow", "saxhleel bone flute|shell|gem garnet", "few")
     O.left += [dict(id="open", at="zone:A", why="people stood here to sing")]
-    for i, (k, x, y, h) in enumerate((("fern", -8, -29, .8), ("fern", 7.4, -31.5, .9), ("shrub", -15, -13, 1.2), ("leafy", 14, -14.5, 1.4), ("fern", 9, 8, .7), ("fern", -9.5, 7, .8), ("tree", -34, 14, 9), ("tree", 38, 10, 11), ("tree", 24, 32, 10), ("tallpalm", -36, -24, 12), ("shrub", 21, -5, 1.3), ("fern", -21, -15.2, .7))):
-        S.plants.append(dict(id=f"hill/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
+    way = [(0, y, 2.2) for y in range(-60, -27, 2)]+[((R1+6)*math.cos(a*D), (R1+6)*math.sin(a*D), 1.5) for a in range(-100, -30, 6)]+[(13*math.cos(-45*D), 13*math.sin(-45*D), 4), (18*math.cos(-45*D), 18*math.sin(-45*D), 3.4)]
+    built = [(20.3*math.cos(a*D), 20.3*math.sin(a*D), 4.1) for a in (-124, -152, 176, -8, 34, 92)]
+    S.grow(FOOT, [((R2+.7+.5*(i % 3))*math.cos(a*D), (R2+.7+.5*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(0, 360, 4)) if abs((a+90+180) % 360-180) > 9], 3)
+    S.grow(FOOT, [((R1+.7+.4*(i % 3))*math.cos(a*D), (R1+.7+.4*(i % 3))*math.sin(a*D)) for i, a in enumerate(range(0, 360, 6)) if abs((a+45+180) % 360-180) > 14], 4, built)
+    S.grow(FOOT, [((20.3+4.35*math.cos(b*D))*math.cos(a*D)-4.35*math.sin(b*D)*math.sin(a*D), (20.3+4.35*math.cos(b*D))*math.sin(a*D)+4.35*math.sin(b*D)*math.cos(a*D)) for a in (-124, -152, 176, -8, 34, 92) for b in range(0, 360, 40) if abs(b-180) > 50 or a in (176, 92)], 5, way)
+    S.grow(FOOT, [(s*(1.9+.8*(i % 3)), -36-1.6*i) for i in range(9) for s in (-1, 1)], 6)
+    S.forest(37, 80, 95, 21, gaps=[(253, 272)], clear=[(-13, -52, 5), (42, -44, 9), (-24, 42, 5)])

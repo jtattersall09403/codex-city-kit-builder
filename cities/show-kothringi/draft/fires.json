@@ -13,6 +13,42 @@
   "light": true
  },
  {
+  "id": "show-kothringi/pool/hung0",
+  "kind": "candle",
+  "at": [
+   -374.6,
+   14265.7,
+   178.5
+  ],
+  "fixture": "ARGKoHung0",
+  "what": "a lamp in a hung house's window",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/hung1",
+  "kind": "candle",
+  "at": [
+   63.8,
+   14252.5,
+   150.5
+  ],
+  "fixture": "ARGKoHung1",
+  "what": "a lamp in a hung house's window",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/pool/hung2",
+  "kind": "candle",
+  "at": [
+   404.2,
+   14239.3,
+   185.5
+  ],
+  "fixture": "ARGKoHung2",
+  "what": "a lamp in a hung house's window",
+  "light": true
+ },
+ {
   "id": "show-kothringi/pool/forge",
   "kind": "forge",
   "at": [
@@ -153,7 +189,7 @@
   "kind": "candle",
   "at": [
    13496.0,
-   13961.5,
+   13956.6,
    210.0
   ],
   "fixture": "ARGKoLampR",
@@ -165,8 +201,20 @@
   "kind": "candle",
   "at": [
    14455.0,
-   13961.5,
+   13956.6,
    616.0
+  ],
+  "fixture": "ARGKoLampR",
+  "what": "a lamp by a door",
+  "light": true
+ },
+ {
+  "id": "show-kothringi/seam/lamp2",
+  "kind": "candle",
+  "at": [
+   13804.0,
+   13956.6,
+   423.5
   ],
   "fixture": "ARGKoLampR",
   "what": "a lamp by a door",
