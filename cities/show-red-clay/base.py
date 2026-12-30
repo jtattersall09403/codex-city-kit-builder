@@ -66,5 +66,8 @@ class Scene:
         import stock
         from lite import shade, weather
         if key not in self.pieces: weather.apply(m, stock.HOT, stock.KIND, foot=0.); shade.place({'m': m}, [('m', (0, 0, 0), 0., 1.)], reach=2.); self.pieces[key] = m
-        for x, y, z, a in places: self.put(key, None, (x, y, z), a)
+        import takes          # what lies on it stands beside it as things of their own, each placed
+        for x, y, z, a in places:
+            self.put(key, None, (x, y, z), a); co, si = math.cos(a), math.sin(a)
+            for k_, p, t, s in getattr(m, 'take', ()): self.pieces.setdefault(k_, takes.made(k_)); self.put(k_, None, (x+p[0]*co-p[1]*si, y+p[0]*si+p[1]*co, z+p[2]), a+t, s)
         return self

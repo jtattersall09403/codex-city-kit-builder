@@ -9,6 +9,7 @@ import sys
 from base import DEG, HERE, np
 import goods
 import insides
+import takes
 from stock import spin
 check = importlib.import_module('furnish.check')
 D = HERE/'draft'
@@ -60,7 +61,8 @@ def room(name):
     R = dict(shell=name, slot=door['id'], title=W['title'], turn=0, turns='counter-clockwise seen from above, radians; a turned thing looks along its own +y', about=W['about'], ambient=dict(up=[.05*getattr(s, 'ambient', .6)/.6]*3, down=[.03]*3, sides=[.04]*3), built={'by': W['by'], 'for': W['for'], 'holder': W['holder'], 'sleeps': len(W['lives'])},
              gives=W['gives'], lives=W['lives'], operator=W['holder'], arrival=[*F3(door['inward']), round(turn, 4)], doors=[dict(slot=d['id'], base='ARGRc'+d['key'], kind='entry', leaves=1, partner=d['id'].replace('/in', '/out'), position=[*F3(d['at']), round(d['face']-math.pi/2, 4)], arrival=[*F3(d['inward']), round(d['face']-math.pi/2, 4)], clear=d['clear']) for d in s.doors],
              bounds=dict(lo=F3(lo), hi=F3(hi)), zones=Z, checks={f'zone {z["zone"]}': F3((*((np.array(z['lo'])+z['hi'])/2)[:2]+W.get('off', (0, 0)), z['lo'][2])) for z in Z}, routes={}, views={k: [F3(v[0]), F3(v[1]), v[2]] for k, v in s.views.items()}, uses=[], serves=W['serves'], reserves=s.reserves+W.get('reserves', []), spots=s.spots+W.get('spots', []), held=W.get('held', []), walls=[], windows=[], plants=[], fires=s.fires, lights=s.lights, waters=s.waters, **({'water': round(max(w['z'] for w in s.waters), 3)} if s.waters else {}), people=W.get('people', []), faults=[])
-    R['refs'] = [dict(id=f'red-clay/{name}/{k}', mesh='ARGRc'+k, type='STAT', slot=None, position=[0., 0., 0.], yaw=0., scale=1., section=f'red-clay/{name}') for k in P]+[dict(id=d['id'], mesh='ARGRc'+d['key'], type='DOOR', slot=d['id'], position=[round(v*70, 2) for v in d['at']], yaw=round(-d['yaw'], 5), scale=1., section=f'red-clay/{name}') for d in s.doors]
+    R['refs'] = [dict(id=f'red-clay/{name}/{k}', mesh='ARGRc'+k, type='STAT', slot=None, position=[0., 0., 0.], yaw=0., scale=1., section=f'red-clay/{name}') for k in P]+[dict(id=d['id'], mesh='ARGRc'+d['key'], type='DOOR', slot=d['id'], position=F3(d['at']), yaw=round(-d['yaw'], 5), scale=1., section=f'red-clay/{name}') for d in s.doors]
+    R['refs'] += [dict(id=f'red-clay/{name}/take-{i}', mesh='ARGRc'+k, type='MISC' if takes.ITEMS[k][:5] != 'bunch' else 'FLOR', slot=None, position=F3(p), yaw=round(-a, 4), scale=q, section=f'red-clay/{name}', item=takes.item(k)) for i, (k, p, a, q) in enumerate(getattr(s.m, 'take', ()))]          # what a player takes: one row a thing
     R['cost'] = dict(triangles=sum(m.count for m in P.values()), draws=sum(len(m.parts) for m in P.values()), solids=sum(len(m.boxes)+len(m.hulls) for m in P.values()))
     furnish = dict(room=name, kind=W['kind'], whose=W.get('whose', W['holder']), about=W['about'], things=W['things'], left_free=W.get('left_free', []), **({'fixed': W['fixed']} if W.get('fixed') else {})); S = solids_of(P.values()); print(f'== {name}:', R['cost'], len(S)); print(write(D/'rooms'/name, R, furnish, S))
 

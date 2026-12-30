@@ -90,14 +90,6 @@ def white_arch(s, at, a, w=5., h=7.5, thick=1.1, broken=False):
     if broken: q = clay.ragged(clay.blob(at+v*(w/2+.6)+[0, 0, h+.4], (2.4, 2.4, 2.6)), 5, .7, .3); s.b.dig(q, k=0.)
 
 
-def fall(at, a, w, z0, z1, mat='RcWater'):
-    """Falling water in three bent sheets. The game's own effect takes its place."""
-    m = Mesh(); o, v = rooms._out(a), rooms._out(a+math.pi/2); at = np.asarray(at, float); g = np.random.default_rng(3)
-    for i in range(3):
-        T, X = np.linspace(0, 1, 9), np.linspace(-.5, .5, 9); P = np.array([[np.r_[at[:2], 0]+v*x*w*(1+.18*t)*(.8+.1*i)+o*(1.3*math.sqrt(t)+.2*i+.10*math.sin(9*x+4*t+i))+[0, 0, z1-(z1-z0)*t] for x in X] for t in T]); UV = np.stack(np.broadcast_arrays(X[None]*w/3+.3*i, -T[:, None]*(z1-z0)/4), -1); m.grid(mat, P, UV, .9); m.grid(mat, P-o*.02, UV, .9, back=True)
-    return m
-
-
 DARKER = (.235, .205, .20)          # Dunmer plaster: the pale sheet with soot and ash in it
 
 

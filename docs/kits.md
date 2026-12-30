@@ -14,7 +14,7 @@ A kit is one set of parts that builds a place, a family of places, their furnish
 | c. Methods | Joinery, cranes and gear, roofs, openings, rooms, weather: `kits/core/lite` and [materials and methods](materials-and-methods.md) | Call the shared method; the piece you make with it is your own |
 | d. Family | Parts shared inside one family of kits | Only by the kits of that family |
 | e. Own | What gives a place its outline and character | Never used by another kit. The check fails if it is |
-| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree and every loose thing a player takes is held, never made |
+| f. Held | Pieces of Skyrim and of the mods we depend on | Used as they are. Every Hist tree is held, never made. A loose thing a player takes is a held item, or now and then a new one in the items.json of the kit |
 
 ## Families of buildings
 
@@ -98,10 +98,10 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Tsonac, outside | collide, dds, mesh, nif | mesh, shade, viewer | field, leaf, masonry, metal, trim, wood | climber, craft, dressed, faces, fire, hoist, plants, strip | cloth (4); fibre (1); glass (1); leaves (3); noise (1); stone (4); tiles (2); timber (2); gear (1); joinery (2); openings (1); roofs (1); weather (2) |
 | Tsonac, inside | dds, nif | viewer | field, glass, masonry, metal, raised, soft, trim, wood | faces, fire, weather | stone (1); tiles (1); timber (1); gear (1); joinery (1); openings (1); roofs (1) |
 | Thorn, outside | collide, dds, mesh, nif, shade, show | none | cloth, fibre, field, leaf, masonry, metal, plaster, roof, stone, wood | climber, craft, faces, fire, hoist, join, leaves, parts, plants, rock, unseen | cloth (1); metal (1); noise (2); relief (1); timber (2); gear (1); joinery (2); weather (1) |
-| Thorn, inside | none | none | none | none | nothing |
-| Ysan | none | none | none | none | nothing |
-| Highwater | none | none | none | none | nothing |
-| Teel-Fen | none | none | none | none | nothing |
+| Thorn, inside | dds, inside, mesh, nif, show | none | glass, masonry, metal, plaster, stone, wood | faces, fire, parts, rooms, shelved | cloth (2); fibre (3); glass (1); noise (1); stone (1); timber (3); joinery (1); openings (1) |
+| Ysan | collide, dds, inside, mesh, nif, show | none | cloth, fibre, field | cover, craft, plants | cloth (3); noise (2); plaster (1); stone (1); timber (4); gear (1); joinery (2); openings (1) |
+| Highwater | collide, dds, inside, mesh, nif, show | none | cliff, fibre, field | craft, faces, rock, walked | stone (1); timber (1); weather (1) |
+| Teel-Fen | dds, inside, mesh, nif, shade, show | none | field, moss | cover, dressed, faces, plants, weather | leaves (1); joinery (1); roofs (1) |
 | Tsonac river and hill rock | collide | none | none | none | nothing |
 | Chixathe Mesa: chalk under a hard cap | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Mud banks of the mangroves and the bights | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
@@ -110,7 +110,7 @@ Any place may use these. Look here first. Make a new one only where none looks r
 | Root banks of the old jungle | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Red clay rises | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
 | Grey ridges with tilted beds | collide, dds, mesh, nif, shade, show | none | cliff, field | cliff, rock | tiles (1); timber (1); joinery (1) |
-| Fort Thornmoth | none | none | none | none | nothing |
+| Fort Thornmoth | collide, dds, inside, mesh, nif, shade, show | none | fibre, field, masonry, metal, stone, wood | climber, cost, cover, craft, faces, fire, hoist, ironwork, leaves, parts, plants, rock, unseen, walked | cloth (1); leaves (1); metal (1); noise (1); stone (1); timber (1); joinery (2); openings (2); roofs (1); weather (1) |
 | The pieces rooms and streets still lack | dds, inside, mesh, nif, shade | none | fibre, field, masonry, metal, plaster, wood | craft | cloth (1); fibre (2); timber (2); openings (3) |
 | The pieces every place needs | none | none | cloth, goods | none | fibre (1); joinery (1) |
 

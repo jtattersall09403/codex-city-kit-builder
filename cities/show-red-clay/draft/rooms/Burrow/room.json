@@ -946,17 +946,302 @@
    "slot": "red-clay/burrow/in",
    "position": [
     0.0,
-    -434.0,
+    -6.2,
     0.0
    ],
    "yaw": -0.0,
    "scale": 1.0,
    "section": "red-clay/Burrow"
+  },
+  {
+   "id": "red-clay/Burrow/take-0",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    14.75,
+    16.069,
+    -2.32
+   ],
+   "yaw": -0.0,
+   "scale": 1.043,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-1",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    14.392,
+    16.678,
+    -2.32
+   ],
+   "yaw": -1.7,
+   "scale": 0.783,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-2",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    14.182,
+    16.928,
+    -2.32
+   ],
+   "yaw": -3.4,
+   "scale": 1.217,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/Burrow/take-3",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    13.905,
+    17.19,
+    -2.32
+   ],
+   "yaw": -5.1,
+   "scale": 0.72,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-4",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    13.645,
+    17.387,
+    -2.32
+   ],
+   "yaw": -0.5168,
+   "scale": 1.043,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-5",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    13.069,
+    17.693,
+    -2.32
+   ],
+   "yaw": -2.2168,
+   "scale": 0.87,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-6",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    10.782,
+    17.713,
+    -2.32
+   ],
+   "yaw": -3.9168,
+   "scale": 1.043,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-7",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    10.155,
+    17.387,
+    -2.32
+   ],
+   "yaw": -5.6168,
+   "scale": 0.783,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-8",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    9.812,
+    17.119,
+    -2.32
+   ],
+   "yaw": -1.0336,
+   "scale": 1.217,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-9",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    9.545,
+    16.847,
+    -2.32
+   ],
+   "yaw": -2.7336,
+   "scale": 0.72,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-10",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    9.12,
+    16.216,
+    -2.32
+   ],
+   "yaw": -4.4336,
+   "scale": 0.87,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/Burrow/take-11",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    3.139,
+    1.142,
+    1.37
+   ],
+   "yaw": -5.5,
+   "scale": 1.05,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/Burrow/take-12",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.976,
+    1.516,
+    1.37
+   ],
+   "yaw": -6.6,
+   "scale": 1.1,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/Burrow/take-13",
+   "mesh": "ARGRcBunchBeard",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.802,
+    1.89,
+    1.37
+   ],
+   "yaw": -1.1,
+   "scale": 0.85,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-beard"
+  },
+  {
+   "id": "red-clay/Burrow/take-14",
+   "mesh": "ARGRcBunchFern",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.551,
+    2.217,
+    1.37
+   ],
+   "yaw": -7.7,
+   "scale": 1.15,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-fern"
+  },
+  {
+   "id": "red-clay/Burrow/take-15",
+   "mesh": "ARGRcBunchReed",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    2.342,
+    2.601,
+    1.37
+   ],
+   "yaw": -2.2,
+   "scale": 0.9,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-reed"
+  },
+  {
+   "id": "red-clay/Burrow/take-16",
+   "mesh": "ARGRcBunchFern",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    3.026,
+    -1.101,
+    1.37
+   ],
+   "yaw": -3.3,
+   "scale": 0.95,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-fern"
+  },
+  {
+   "id": "red-clay/Burrow/take-17",
+   "mesh": "ARGRcBunchMat",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    1.142,
+    3.139,
+    1.37
+   ],
+   "yaw": -4.4,
+   "scale": 1.0,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-mat"
+  },
+  {
+   "id": "red-clay/Burrow/take-18",
+   "mesh": "ARGRcBunchMat",
+   "type": "FLOR",
+   "slot": null,
+   "position": [
+    -2.497,
+    2.095,
+    1.37
+   ],
+   "yaw": -8.8,
+   "scale": 1.2,
+   "section": "red-clay/Burrow",
+   "item": "red-clay-mound:bunch-mat"
   }
  ],
  "cost": {
-  "triangles": 61320,
-  "draws": 11,
+  "triangles": 57264,
+  "draws": 10,
   "solids": 1075
  }
 }

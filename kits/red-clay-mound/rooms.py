@@ -296,7 +296,7 @@ def dry_pole(s, a, b, z, r=.045):
 
 
 def bunch(m, at, long=.55, r=.10, col=(.62, .46, .24), seed=0, kind='reed'):
-    """A bunch tied to a drying pole by its own cord: part of the pole. kind: reed, or leaf: a sprig of the kit's own leaves. Tried: the game's herb bunches; at their length a tall visitor
+    """A bunch tied up to dry, its zero where it hangs. In a room it is laid by takes.lay, so that it can be harvested there. kind: reed, or leaf: a sprig of the kit's own leaves. Tried: the game's herb bunches; at their length a tall visitor
     walks into them."""
     g = np.random.default_rng(seed); at = np.asarray(at, float)+[0, 0, -.05*g.random()]; craft.bind(m, at-[0, 0, .02], (0, 0, 1), .032, 3, FIBRE, .010)
     if kind == 'leaf':

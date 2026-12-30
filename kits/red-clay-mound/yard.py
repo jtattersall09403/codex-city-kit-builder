@@ -6,6 +6,7 @@ import numpy as np
 import clay
 from clay import Round
 from stock import BAND, CLOTH_, DARK, DYES, FIBRE, GOODS_, MUD, RED, SHELF, SLIP, TROD, WOOD, moved, spin
+import takes
 from lite import cover, craft, wares, works
 from lite.mesh import Mesh
 
@@ -32,7 +33,7 @@ def drying_rack(l=5., high=2.7, rows=('red', 'yellow'), long=1.9, bays=2, seed=0
 
 
 def pot_rack(l=2.6, boards=3, seed=0, full=.8):
-    """Boards on clay piers and poles with green pots drying on them: raw, half dried, slipped."""
+    """Boards on clay piers and poles with raw pots drying on them, each a thing one can take (takes.py)."""
     m, g = Mesh(), np.random.default_rng(seed); H = .5
     for x in (-l/2+.1, 0, l/2-.1)[:3]:
         for y in (-.24, .24): works.pole(m, (x, y, -.3), (x, y, H*boards+.25), .04, WOOD, sides=6, seed=seed+int(x*9))
@@ -40,15 +41,15 @@ def pot_rack(l=2.6, boards=3, seed=0, full=.8):
         z = .28+H*b; cover.boards(m, (-l/2, -.29), (1, 0), (0, 1), l, .58, z, WOOD, wide=.19, thick=.035, seed=seed+b); m.solid((0, 0, z-.02), (l, .58, .04)); [works.pole(m, (x, -.29, z-.065), (x, .29, z-.065), .028, WOOD, sides=5, seed=b) for x in (-l/2+.1, 0, l/2-.1)]; x = -l/2+.2
         while x < l/2-.15:
             r = g.uniform(.09, .16); h = min(H-.14, r*g.uniform(1.3, 2.3))
-            if g.random() < full: m.add(small_pot(r, h, int(g.integers(999))), (x+r*.4, g.uniform(-.08, .08), z), tint=g.choice([1., .8, .66]))
+            if g.random() < full: takes.pot(m, (x+r*.4, g.uniform(-.08, .08), z), r, h, True, int(g.integers(99)))
             x += 2*r+g.uniform(.03, .10)
     return m
 
 
-def small_pot(r, h, seed=0):
-    """A pot still on the potter's board, stuck to it: part of the rack, not for taking."""
+def small_pot(r, h, seed=0, raw=False):
+    """A small pot: painted and fired, or raw off the wheel. What lies about in a room is laid by takes.pot, never cast in."""
     m, g = Mesh(), np.random.default_rng(seed); b, k = g.uniform(.35, .6), g.uniform(.45, .85); v0, v1 = SHELF.rows[['ware0', 'ware1'][int(g.random() < .25)]]; prof = [(r*.55, 0), (r*.88, h*.2), (r, h*b), (r*k, h*.86), (r*(k+.14), h), (r*(k-.04), h*.98), (r*k*.7, h*.7)]
-    P = np.array([[(q*math.cos(a), q*math.sin(a), z) for a in np.linspace(0, math.tau, 9)] for q, z in prof]); UV = np.stack(np.broadcast_arrays(np.linspace(0, 1, 9)[None]*round(max(1, r*8)), (1-(v1+(v0-v1)*np.array([0, .2, b, .85, .97, .97, .3])*.94-.0))[:, None]), -1); m.grid(GOODS_, P, UV, np.repeat(np.array([.7, .95, 1, .95, .9, .4, .12])[:, None], 9, 1)); return m
+    P = np.array([[(q*math.cos(a), q*math.sin(a), z) for a in np.linspace(0, math.tau, 9)] for q, z in prof]); UV = np.stack(np.broadcast_arrays(np.linspace(0, 1, 9)[None]*round(max(1, r*8)), (1-(v1+(v0-v1)*np.array([0, .2, b, .85, .97, .97, .3])*.94-.0))[:, None]), -1); m.grid(RED if raw else GOODS_, P, UV*(.3 if raw else 1.), np.repeat(np.array([.7, .95, 1, .95, .9, .4, .12])[:, None], 9, 1)); return m
 
 
 def pool(s, c, r, z, colour, wall=.55, seed=0, thick=.28):
@@ -121,7 +122,7 @@ def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
 
 
 def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
-    """Shelves as a kiln has them: slabs of fired clay on stubs of clay, bowls and jars in rows, some slumped. Nothing in it burns. Tried: the open shelf, which is timber."""
+    """Shelves as a kiln has them: slabs of fired clay on stubs of clay, bowls and jars in rows (takes.py). Nothing in it burns. Tried: the open shelf, which is timber."""
     m, g = Mesh(), np.random.default_rng(seed); X = np.linspace(-l/2+.12, l/2-.12, max(2, round(l/.7)+1))
     for b in range(boards):
         z = .16+rise*b
@@ -132,7 +133,7 @@ def kiln_shelf(l=1.7, boards=3, deep=.46, seed=0, full=.85, rise=.42):
         while x < l/2-.10:
             r = g.uniform(.075, .15); h = min(rise-.12, r*g.uniform(.8, 2.4)) if b < boards-1 else r*g.uniform(1., 2.6)
             if x+2*r > l/2-.03: break
-            if g.random() < full: q = small_pot(r, h, int(g.integers(999))); m.add(q, (x+r, g.uniform(-.06, .06), z), tint=g.choice([1., .75, .55]))
+            if g.random() < full: takes.pot(m, (x+r, g.uniform(-.06, .06), z), r, h, False, int(g.integers(99)))
             x += 2*r+g.uniform(.01, .07)
     return m
 

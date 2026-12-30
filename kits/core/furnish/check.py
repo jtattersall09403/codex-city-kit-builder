@@ -266,7 +266,7 @@ def loose(record, furnish):
         got = LOOSE & set(re.findall(r'[a-z]+', f"{r['id']} {r.get('made')}".lower().split(', tried')[0])) if r.get('made') and not r.get('fixed') else ()
         if got:
             out.append((r['id'], f"a made {sorted(got)[0]} looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in `fixed` what holds it to the building"))
-    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh')}):
+    for k in sorted({q['mesh'].split('-')[0] for q in record.get('refs') or [] if q.get('mesh') and not q.get('item')}):          # a row with `item` is one of the kit's own things to take (items.json), placed by itself
         got = LOOSE & {w.lower() for w in re.findall(r'[A-Z][a-z]+', k)}
         if got and not k.startswith(LAMPS) and k not in (furnish.get('fixed') or {}):
             out.append((k, f"this model of the room is a {sorted(got)[0]} that looks like a thing to take and nobody could take it: lay the game's own as `goods`, or say in the file's `fixed`, under its name, what holds it to the building"))
@@ -496,7 +496,7 @@ def check(record, furnish, solids, pieces=None, drawn=None, full=True):
                     low = z + .3 - np.median(world.cast(np.column_stack((xs, np.full(len(xs), z + .3))), [0, 0, -1]))
                     if o.on and not base and z - 1. < low < z:      # a pot in a hearth, a thing on a ledge: used from the floor before it
                         pass
-                    elif k['kind'] == 'bed' and 'fills' in (o.row.get('put') or {}) and z - .5 < low < z:      # a berth built up off the floor: he climbs in from below it
+                    elif k['kind'] == 'bed' and 'fills' in (o.row.get('put') or {}) and z - .5 < low < z - .15:      # a berth built up off the floor: he climbs in from below it
                         pass
                     elif abs(low - z) > .15:
                         by = f'the floor there is {abs(z - low):.2f} m {"lower" if low < z else "higher"}'
