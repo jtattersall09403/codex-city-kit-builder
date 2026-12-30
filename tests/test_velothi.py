@@ -48,3 +48,15 @@ def test_silk_clears_taper(drop):
     assert (-cloth[..., 1]+.05*cloth[..., 2]).min() > .1
     assert cloth[..., 2].min() < -.9*drop
     assert m.bounds()[1][1] >= .35
+
+
+def test_drift_grit_stays_at_the_floor():
+    outline = [(-1.,-1.), (1.,-1.), (1.,1.), (-1.,1.)]
+    depth = lambda x, y: .05*x
+    bare = hall.drift(outline, depth, solid=False)
+    wind = hall.drift(outline, depth, solid=False, grit=200)
+    grains = wind.merged()[stock.ASH][0][bare.count:]
+    assert len(grains) > 0
+    assert grains[..., 2].min() >= -.015
+    assert grains[..., 2].max() <= 0
+    assert not wind.hulls

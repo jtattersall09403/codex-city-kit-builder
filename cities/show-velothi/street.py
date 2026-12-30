@@ -193,7 +193,7 @@ def harness_hall():
     r.zone("crypt", (x-2.5, yc-2.5, 0), (x+2.5, yc+2.5, 3.))
     # silt from the street has come down the stair; it lies thick only at the broken bay and in the middle of the way
     dz = lambda u, v: .30*S.np.exp(-((v-19.6)/1.3)**2-((u+3.4)/1.5)**2)+.05*S.np.exp(-(u/1.6)**2)+.035*S.noise2(u, v, 3)+.016*S.noise2(11*u, 11*v, 71)-.03
-    r.put("HallSilt", lambda: H.drift([(-2.4, 0), (2.4, 0), (2.4, 17.6), (3.7, 17.6), (3.7, 21), (-3.7, 21), (-3.7, 17.6), (-2.4, 17.6)], dz, col=(.42, .36, .29), cell=.17, solid=False), x, y0, math.pi, .012)
+    r.put("HallSilt", lambda: H.drift([(-2.4, 0), (2.4, 0), (2.4, 17.6), (3.7, 17.6), (3.7, 21), (-3.7, 21), (-3.7, 17.6), (-2.4, 17.6)], dz, col=(.42, .36, .29), cell=.17, solid=False, grit=4600), x, y0, math.pi, .012)
     for i, v in enumerate((4.6, 10.4, 16.4)):               # the riding hollows, hung down the middle
         r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 4.21)[i], seed=i)), x+(.25, -.25, .1)[i], y0-v, P2+(.12, -.2, .06)[i], 5.93)
     for i, v in enumerate((1.7, 7.5, 13.4, 19.3)):

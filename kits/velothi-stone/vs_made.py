@@ -378,6 +378,15 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
     craft.member(m, (-L*.18, 0, -.35), (L*.18, 0, -.35), .09, .09, BRZ, "strap", arris=.004)
     if seats:
         for i in (3, 7):
+            # A pair of footholds slung from either end of each bench.
+            for side in (-1, 1):
+                a = G[i, 0 if side < 0 else -1]
+                b = a+[0, side*.115, -.73]
+                craft.member(m, a, b, .074, .031, DARK, "board0", arris=.004)
+                craft.pin(m, a, a+[0, side*.068, 0], .038, BRZ, "plate", heads=(False,True))
+                stirrup = [b+[u, 0, z] for u,z in [(0,0),(-.125,-.134),(-.125,-.24),(.125,-.24),(.125,-.134),(0,0)]]
+                craft.bent(m, stirrup, .034, .052, BRZ, "strap", up=(0,1,0), arris=.004)
+                craft.member(m, stirrup[2], stirrup[3], .105, .04, BRZ, "plate", arris=.005)
             p = I[i,2]
             craft.member(m, p, I[i,-3], .34, .055, DARK, "board0", arris=.008)
             for side in (-1, 1):

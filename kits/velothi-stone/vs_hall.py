@@ -460,8 +460,12 @@ def round_room(r=3.6, sides="dpuapaup", wall=2.5, high=3.2, seed=0, floor=True, 
     return m
 
 
-def drift(outline, high, mat=ASH, col=(.62, .61, .60), cell=.8, z=0., solid=True):
-    """Ash, sand or silt lying on a floor. high(x, y): its depth in metres, at or under 0 where the floor is bare."""
+def drift(outline, high, mat=ASH, col=(.62, .61, .60), cell=.8, z=0., solid=True, grit=0):
+    """Ash, sand or silt over a floor. Negative depth exposes the floor.
+
+    With grit, put the mesh origin 12 mm above the support. Each grain
+    straddles that plane. The count is the number of candidate positions.
+    """
     m = Mesh()
     g = Polygon(outline)
     x0, y0, x1, y1 = g.bounds
@@ -479,6 +483,21 @@ def drift(outline, high, mat=ASH, col=(.62, .61, .60), cell=.8, z=0., solid=True
     idx = [0, 1, 2, 0, 2, 3]
     f = lambda B: q(B)[keep][:, idx].reshape(-1, B.shape[-1])
     m.tris(mat, f(P), f(P)[:, :2]/mesh.TILE[mat], f(C), f(N))
+    if grit:
+        # Flat fans of windblown grains on the floor beside the main bank.
+        rng = np.random.default_rng(71)
+        x, y = rng.uniform(x0, x1, grit), rng.uniform(y0, y1, grit)
+        h = high(x, y)
+        for a, b in zip(x[(h < -.011) & (h > -.042)], y[(h < -.011) & (h > -.042)]):
+            if not g.contains(sh.Point(a, b)):
+                continue
+            radius = rng.uniform(.008, .046)
+            t = rng.uniform(0, math.tau)+np.arange(4)*math.pi/2
+            fan = np.stack([a+radius*np.cos(t), b+radius*.7*np.sin(t),
+                            np.full(4, z-.014)], -1)
+            tip = np.array([a, b, z-.005])
+            pts = np.stack([fan, np.roll(fan,-1,0), np.tile(tip,(4,1))],1).reshape(-1,3)
+            m.tris(mat, pts, pts[:,:2]/mesh.TILE[mat], np.tile(C[0,0]*rng.uniform(.6,1.3),(12,1)))
     if solid:
         s = 3
         for i in range(0, len(X)-1, s):
