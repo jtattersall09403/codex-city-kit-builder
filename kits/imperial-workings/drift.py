@@ -170,7 +170,7 @@ def linen(y): from looks import DYES; return DYES.v('linen', .30+.12*np.sin(np.a
 
 def gills(m, c, R, g):
     """The blades under a cap, from the stalk out."""
-    for i in range(22): a = math.tau*i/22+g.uniform(-.05, .05); d = np.array([math.cos(a), math.sin(a), 0]); q = [c+d*R*.14-[0, 0, R*.02], c+d*R*.90-[0, 0, R*.10], c+d*R*.86-[0, 0, R*.20], c+d*R*.16-[0, 0, R*.17]]; uv = [(.1, float(linen(0.)))]*4; k = np.array([.62, .80, .66])*g.uniform(.6, .9); m.quad('iwcloth', *q, uv, k)
+    for i in range(22): a = math.tau*i/22+g.uniform(-.05, .05); d = np.array([math.cos(a), math.sin(a), 0]); q = [c+d*R*.14-[0, 0, R*.02], c+d*R*.80-[0, 0, R*.10], c+d*R*.76-[0, 0, R*.20], c+d*R*.16-[0, 0, R*.17]]; uv = [(.1, float(linen(0.)))]*4; k = np.array([.62, .80, .66])*g.uniform(.6, .9); m.quad('iwcloth', *q, uv, k)
 
 
 def toadstool(high=1.3, seed=0, n=3):

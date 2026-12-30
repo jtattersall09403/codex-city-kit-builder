@@ -445,7 +445,7 @@ def ledgegreen(points, outs, seed=0, long=(.25, .6)):
         p, o = np.asarray(p, float), np.asarray(o, float); t = np.array([-o[1], o[0], 0]); big = g.uniform(.6, 1.35)
         for _ in range(int(g.integers(4, 9))):
             h = big*g.uniform(*long); w = h*g.uniform(.28, .42); u0, v0, u1, v1 = C[K[int(g.integers(len(K)))]]; vm = (v0+v1)/2; a = g.uniform(-1.1, 1.1); f = o*math.cos(a)+t*math.sin(a); d = np.array([-f[1], f[0], 0]); b = p-o*g.uniform(.02, .22)+t*g.uniform(-.35, .35)-[0, 0, .03]; e1 = f*h*g.uniform(.35, .6)+[0, 0, h*g.uniform(.15, .5)]; e2 = e1+f*h*g.uniform(.15, .4)-[0, 0, h*g.uniform(.15, .8)]; k = g.uniform(.55, 1.05)*np.array([.9, 1., .8]); n_ = unit3(f*.5+[0, 0, .85])
-            m.quad('iwleaf', b-d*w, b+d*w, b+d*w+e1, b-d*w+e1, [(u0, 1-v1), (u1, 1-v1), (u1, 1-vm), (u0, 1-vm)], np.array([k*.45, k*.45, k*.9, k*.9]), [n_]*4); m.quad('iwleaf', b-d*w+e1, b+d*w+e1, b+d*w*.8+e2, b-d*w*.8+e2, [(u0, 1-vm), (u1, 1-vm), (u1, 1-v0), (u0, 1-v0)], np.array([k*.9, k*.9, k*1.1, k*1.1]), [n_]*4)
+            m.quad('iwleaf', b-d*w, b+d*w, b+d*w+e1, b-d*w+e1, [(u0, 1-v1), (u1, 1-v1), (u1, 1-vm), (u0, 1-vm)], np.array([k*.72, k*.72, k, k]), [n_]*4); m.quad('iwleaf', b-d*w+e1, b+d*w+e1, b+d*w*.8+e2, b-d*w*.8+e2, [(u0, 1-vm), (u1, 1-vm), (u1, 1-v0), (u0, 1-v0)], np.array([k*.9, k*.9, k*1.1, k*1.1]), [n_]*4)
     return m
 
 
