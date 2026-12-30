@@ -212,7 +212,7 @@ def ClayCellar(r):
         d(f"Scorch{i}", lambda i=i: hang.scorch(.75, 8, i), (x, y, .0), i, "where the lightning went into the clay")
         d(f"Sparks{i}", lambda i=i: hang.sparks(.21, 1.9, 4, i), (x*.95, y*.95, 0), i*2., "blue fire on the bone")
     for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 11, .50), (.1, 1.25, 5, .30))):
-        d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .78, i+3), (x, y, bone.clayroof(math.hypot(x, y))), 0, "roots through the roof")
+        d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .78, i+3), (x, y, bone.claydome(x, y)), 0, "roots through the roof")
     d("Moulds", lambda: bone.dipped(1.25, 3, 1.62, 2, 1), (-2.10, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
 
     def dish():          # what the flame stands on

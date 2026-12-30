@@ -15,7 +15,7 @@ from sheets.field import ease, mix
 
 WRAP = 1.17
 LONG, ROUND = 8.4, 4.4          # metres that the head's picture covers along s, and across u
-ROWS = dict(head=(.002, .398), old=(.402, .698), raw=(.702, .998))
+ROWS = dict(head=(.002, .558), old=(.562, .798), raw=(.802, .998))
 # an opening: s, u, half its length behind and before its middle, half its height, how much it narrows forward, how thick its lip
 HOLES = ((.335, .585, .052, .056, .175, .0, 1.5), (.492, .700, .068, .125, .150, .55, 1.0), (.668, .660, .018, .024, .055, .0, .55), (.205, .725, .046, .044, .135, .0, .9), (.858, .480, .042, .058, .118, .45, .9))
 #   where each tooth stands and how long it is: none like the next, two gone
@@ -162,7 +162,7 @@ stock.SIZE["SrSkull"] = 2048
 stock.LOOKS["SrSkull"] = dict(gloss=40, spec=.35, solid="wood")
 stock.mesh.TILE["SrSkull"] = 4.
 #   `old` cut lower for thinner pieces, so that the picture keeps its size round them
-OLD = craft.Stock("SrSkull", {**ROWS, "third": (.402, .500), "fifth": (.505, .565), "tenth": (.570, .600)}, 4., "bone")
+OLD = craft.Stock("SrSkull", {**ROWS, "third": (.562, .662), "fifth": (.667, .727), "tenth": (.732, .762)}, 4., "bone")
 HEAD = craft.Stock("SrSkull", ROWS, LONG, "bone")
 
 
