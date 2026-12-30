@@ -60,7 +60,8 @@ def choices(drop, deep=None, wide=None, kinds=('fall',), shut=False):
     out = []          # a piece scaled down runs slower by as much, so under .7 it counts against it more than over 1.6
     for n, q in HELD.items():
         if q['kind'] not in kinds or (q.get('shut') and not shut) or n == 'fxwaterjet_large01': continue
-        L = long(n); body = any(s['look'] == 'solid' for s in q['sheets']); least = 0. if deep is None else min(.4 if body else .08, .6*deep); most = .0 if deep is None else deep-.02
+        # a thin sheet fades out over its last tenth: that tenth lies under the water
+        L = long(n); body = any(s['look'] == 'solid' for s in q['sheets']); least = 0. if deep is None else min(.4 if body else max(.08, .10*drop), .6*deep); most = .0 if deep is None else deep-.02
         lo, hi = (drop+least)/L, (drop+most)/L; a, b = q['scaled'][0], q['scaled'][-1]; lo, hi = max(lo, a), min(hi, b)
         if lo > hi+1e-9: continue
         w = (main_sheet(n)['outline'][-1][2]-main_sheet(n)['outline'][-1][1])/U; want = np.clip(wide/w if wide else 1., lo, hi)
@@ -188,7 +189,7 @@ def fall(drop, deep=None, wide=None, piece=None, scale=None, feed=None, river=Fa
     f.hole['keep'] = [[z, round(a+mid, 2), round(b+mid, 2), c, d] for z, a, b, c, d in f.hole['keep']]
     if deep is not None and f.hole['under'] > deep: f.say.append(f"its foot goes {f.hole['under']} m under the water, below a floor at {deep} m")
     if deep is not None and long(piece)*scale < drop: f.say.append(f'it ends {drop-long(piece)*scale:.2f} m over the water')
-    if deep is not None: f.still.append(dict(outline=[[-f.hole['basin'][0]/2, wall-f.hole['basin'][1]], [f.hole['basin'][0]/2, wall-f.hole['basin'][1]], [f.hole['basin'][0]/2, wall], [-f.hole['basin'][0]/2, wall]], level=-drop, deep=deep, kind='pool', type='still'))
+    if deep is not None: f.still.append(dict(outline=[[-f.hole['basin'][0]/2, wall-f.hole['basin'][1]], [f.hole['basin'][0]/2, wall-f.hole['basin'][1]], [f.hole['basin'][0]/2, wall], [-f.hole['basin'][0]/2, wall]], level=-drop, deep=deep, kind='basin' if deep < 1.2 and f.hole['basin'][0] < 4 else 'pool', type='still'))
     if group and deep is not None: dress(f, w1, (foot[2]+foot[3])/2, river, body, room)
     return f
 
@@ -224,7 +225,7 @@ def leak(drop, floor=True):
     """A trickle from a crack, a pipe or a broken gutter. It may end in the air: in the game its foot stands a middle 115 units over the water."""
     q = HELD['fxwaterfallthinleak']; L = long('fxwaterfallthinleak'); s = float(np.clip((drop+.02)/L, .85, 2.08)); s = round(s, 3); f = Spot('trickle', 'fxwaterfallthinleak', s, drop, None); S = slices(f.piece, s); f.rows.append(row(f.piece, scale=s, why='a leak')); e = at(S, max(-drop, S[-1, 0]))
     f.hole = dict(notch=round(.42*s, 2), sheet=round(.47*s, 2), sill=-.02, wall=round(float(max(0, *(at(S, z)[3]+.03 for z in np.linspace(-.15, S[-1, 0], 12)))), 2), cheek=.1, over=.2, reach=.4, foot=round(float(e[1]-e[0]), 2), lands=[round(float(e[2]), 2), round(float(e[3]), 2)], under=round(L*s-drop, 2), basin=[.9, round(.7-float(e[2]), 2)], feed=0)
-    if floor: f.rows.append(row('fxfloorsplash_small', (0, (e[2]+e[3])/2, -drop+.01), 0, 1.23, why='it breaks on the floor'))
+    if floor: f.rows += [row('fxfloorsplash_small', (0, (e[2]+e[3])/2, -drop+.01), 0, 1.23, why='it breaks on the floor'), row('fxdripssplash01', (0, (e[2]+e[3])/2, -drop+3/U), 0, .5, why='rings in the puddle it has made')]; y = float(e[2]+e[3])/2; f.still.append(dict(outline=[[.55*math.cos(t)*(1+.12*math.sin(3*t)), y+.42*math.sin(t)*(1+.1*math.cos(2*t))] for t in np.linspace(0, math.tau, 33)[:-1]], level=-drop+.02, deep=.02, kind='puddle', type='still', how='sheet', marked=True))
     return f
 
 
@@ -308,7 +309,7 @@ def lattices(r):
         if flat:
             mid, half = (lo+hi)/2, (hi-lo)/2; z = max(hi[2]*.3, .012+.006*n)
             if q['kind'] in ('ring', 'boil', 'drop ring'):          # rings that run outwards: V is the way from the middle
-                m = 25; A = np.linspace(0, math.tau, m); T = np.linspace(.22, 1, 6); P = np.stack([mid[0]+half[0]*T[:, None]*np.cos(A), mid[1]+half[1]*T[:, None]*np.sin(A), np.full((6, m), z)], -1); run = T*float(half[:2].mean())/tile; around = max(1, round(math.tau*float(half[:2].mean())*.6/tile)); UV = np.stack(np.broadcast_arrays(np.linspace(0, around, m)[None], run[:, None]), -1); F = np.broadcast_to(np.interp(T, [.22, .4, .75, 1], [0, .75, .5, 0])[:, None], (6, m))
+                m = 25; A = np.linspace(0, math.tau, m); T = np.linspace(.02, 1, 7); P = np.stack([mid[0]+half[0]*T[:, None]*np.cos(A), mid[1]+half[1]*T[:, None]*np.sin(A), np.full((7, m), z)], -1); run = T*float(half[:2].mean())/tile; around = max(1, round(math.tau*float(half[:2].mean())*.6/tile)); UV = np.stack(np.broadcast_arrays(np.linspace(0, around, m)[None], run[:, None]), -1); F = np.broadcast_to(np.interp(T, [0, .3, .65, 1], [1, .85, .45, 0])[:, None], (7, m))
             else:                                   # a strip that runs along its +y
                 way = math.copysign(1, v['way'][1]) if v['way'][1] else 1; Y = np.linspace(lo[1], hi[1], 9)[::int(way)]; X = np.linspace(lo[0], hi[0], cu); P = np.stack(np.broadcast_arrays(X[None], Y[:, None], z), -1); UV = np.stack(np.broadcast_arrays((X-X[0])[None]/tile*1.6, np.abs(Y-Y[0])[:, None]/tile), -1); e = np.sin(np.linspace(0, math.pi, cu))**.7; F = np.interp(np.linspace(0, 1, 9), [0, .25, .8, 1], [0, .7, .6, 0])[:, None]*e
         elif s.get('outline'):
@@ -317,7 +318,7 @@ def lattices(r):
             m = max(9, min(33, int(abs(O[-1, 0]-O[0, 0])/.5)+2)); t = np.linspace(0, 1, m)**1.25; Z = O[0, 0]+(O[-1, 0]-O[0, 0])*t; Z = np.unique(np.r_[Z, O[:, 0]])[::-1]; G = np.array([np.interp(Z, O[::-1, 0], O[::-1, j]) for j in range(1, 5)]).T; X = np.linspace(-1, 1, cu)
             if turns: wide = (G[:, 3]-G[:, 2])/2; P = np.stack([np.outer(wide, X)*.5+G[:, :1], np.broadcast_to(((G[:, 2]+G[:, 3])/2)[:, None], (len(Z), cu)), np.broadcast_to(Z[:, None], (len(Z), cu))], -1); base['look'] = 'turns'
             else: w = np.clip((O[0, 0]-Z)/.6, 0, 1)[:, None]; bulge = 1-w*X**2*(1 if n else .55); x = G[:, :1]+(G[:, 1]-G[:, 0])[:, None]*(X+1)/2; y = G[:, 3:4]+(G[:, 2]-G[:, 3])[:, None]*bulge; P = np.stack([x, y, np.broadcast_to(Z[:, None], x.shape)], -1)
-            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = 1-np.abs(X)**3; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, 1], [0, a[0]+.05, a[1], low])[:, None]*e/max(max(a), .15 if q['kind'] == 'spout' else .3)*.9
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = np.cos(X*math.pi/2)**.8; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, .86, 1], [0, a[0]+.05, a[1], .75*a[1]+.25*low, low])[:, None]*e/max(max(a), .15 if q['kind'] == 'spout' else .3)*.9
         else: continue
         F = F*min(1., max(a)/.5) if flat else F; UV = UV+[.37*n, .61*n]; out.append(dict(base, P=P @ L.T, UV=UV, A=np.broadcast_to(F, P.shape[:2])))
     return out
@@ -334,7 +335,7 @@ def drops(r):
 
 def slow(s, k):
     """A level sheet that is not plain water: sap, which creeps, or water that rises and drains."""
-    P = _arr(s['outline']); c = P.mean(0); T = np.r_[0, .35, .7, 1.]; Q = c+(P-c)*T[:, None, None]; Q = np.concatenate([Q, Q[:, :1]], 1); n = Q.shape[:2]; sap = s['type'] == 'sap'; tile = 1.6 if sap else 5.; v = 8/U; z = s['low'] if 'low' in s else s['level']; A = np.ones(n) if not sap else np.interp(T, [0, .7, 1], [1, 1, .9])[:, None]*np.ones(n)
+    P = _arr(s['outline']); c = P.mean(0); T = np.r_[0, .35, .7, .86, .93, 1.]; Q = c+(P-c)*T[:, None, None]; Q = np.concatenate([Q, Q[:, :1]], 1); n = Q.shape[:2]; sap = s['type'] == 'sap'; tile = 1.6 if sap else 5.; v = 8/U; z = s['low'] if 'low' in s else s['level']; A = np.ones(n) if not sap else np.interp(T, [0, .7, .93, 1], [1, 1, .55, .0])[:, None]*np.ones(n)
     q = dict(n=list(n), p=np.concatenate([Q, np.full((*n, 1), z)], -1).reshape(-1, 3).round(3).ravel().tolist(), uv=(Q/tile).reshape(-1, 2).round(4).ravel().tolist(), a=A.ravel().round(3).tolist(), v=[1, round(tile/v, 2)], u=[0, 1], look='sap' if sap else 'water', order=0, name=f"still {s['kind']} {k}", tile=tile, speed=8., colour=[.40, .52, .44])
     if 'low' in s: q['rise'] = [round(s['high']-s['low'], 3), s['seconds']]
     return q

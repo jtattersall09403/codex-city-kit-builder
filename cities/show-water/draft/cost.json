@@ -130,17 +130,17 @@
 "big": true
 },
 "ARGWatGreatBasinF3A1": {
-"triangles": 830,
+"triangles": 950,
 "sheets": [
 "XanInner",
 "XanSlab"
 ],
 "middle": [
 -0.1,
--359.2,
+-426.2,
 -961.3
 ],
-"radius": 590.7,
+"radius": 694.4,
 "big": true
 },
 "ARGWatGreatLipAB12": {
@@ -151,10 +151,10 @@
 ],
 "middle": [
 0.1,
-124.2,
+148.0,
 19.9
 ],
-"radius": 332.2,
+"radius": 372.0,
 "big": true
 },
 "ARGWatHallLipD9D3": {
@@ -237,17 +237,30 @@
 "radius": 77.4,
 "big": true
 },
-"ARGWatPaving02D9": {
-"triangles": 144,
+"ARGWatPaving087F": {
+"triangles": 8,
 "sheets": [
 "XanFlag"
 ],
 "middle": [
-485.3,
-567.0,
--0.2
+33.2,
+273.0,
+0.0
 ],
-"radius": 746.3,
+"radius": 275.0,
+"big": true
+},
+"ARGWatPaving1AB0": {
+"triangles": 8,
+"sheets": [
+"XanFlag"
+],
+"middle": [
+33.2,
+273.0,
+0.0
+],
+"radius": 275.0,
 "big": true
 },
 "ARGWatPaving1DD0": {
@@ -276,17 +289,30 @@
 "radius": 507.7,
 "big": true
 },
-"ARGWatPaving2EE4": {
-"triangles": 28,
+"ARGWatPaving4BA5": {
+"triangles": 126,
 "sheets": [
 "XanFlag"
 ],
 "middle": [
-144.7,
-443.8,
--0.2
+446.2,
+567.0,
+-0.3
 ],
-"radius": 466.8,
+"radius": 721.5,
+"big": true
+},
+"ARGWatPaving4F97": {
+"triangles": 126,
+"sheets": [
+"XanFlag"
+],
+"middle": [
+446.2,
+567.0,
+-0.3
+],
+"radius": 721.5,
 "big": true
 },
 "ARGWatPaving5D98": {
@@ -300,19 +326,6 @@
 -0.2
 ],
 "radius": 201.5,
-"big": true
-},
-"ARGWatPaving60CE": {
-"triangles": 28,
-"sheets": [
-"XanFlag"
-],
-"middle": [
-144.7,
-443.8,
--0.3
-],
-"radius": 466.8,
 "big": true
 },
 "ARGWatPaving64F6": {
@@ -354,6 +367,32 @@
 "radius": 82.8,
 "big": true
 },
+"ARGWatPaving8641": {
+"triangles": 36,
+"sheets": [
+"XanFlag"
+],
+"middle": [
+183.8,
+370.6,
+-0.3
+],
+"radius": 413.7,
+"big": true
+},
+"ARGWatPaving88C3": {
+"triangles": 36,
+"sheets": [
+"XanFlag"
+],
+"middle": [
+183.8,
+370.6,
+-0.2
+],
+"radius": 413.7,
+"big": true
+},
 "ARGWatPaving8B35": {
 "triangles": 4,
 "sheets": [
@@ -367,19 +406,6 @@
 "radius": 121.2,
 "big": true
 },
-"ARGWatPavingAA82": {
-"triangles": 8,
-"sheets": [
-"XanFlag"
-],
-"middle": [
-72.3,
-273.0,
-0.0
-],
-"radius": 282.4,
-"big": true
-},
 "ARGWatPavingAC72": {
 "triangles": 48,
 "sheets": [
@@ -391,32 +417,6 @@
 -0.1
 ],
 "radius": 553.4,
-"big": true
-},
-"ARGWatPavingCCB2": {
-"triangles": 8,
-"sheets": [
-"XanFlag"
-],
-"middle": [
-72.3,
-273.0,
-0.0
-],
-"radius": 282.4,
-"big": true
-},
-"ARGWatPavingCD9B": {
-"triangles": 144,
-"sheets": [
-"XanFlag"
-],
-"middle": [
-485.3,
-567.0,
--0.3
-],
-"radius": 746.3,
 "big": true
 },
 "ARGWatPavingE490": {
@@ -848,17 +848,17 @@
 "big": true
 },
 "ARGWatTroughBBD2": {
-"triangles": 522,
+"triangles": 392,
 "sheets": [
 "XanInner",
 "XanSlab"
 ],
 "middle": [
 -0.0,
--394.4,
-60.2
+-467.6,
+60.1
 ],
-"radius": 235.7,
+"radius": 174.8,
 "big": true
 },
 "ARGWatTroughE307": {

@@ -79,13 +79,13 @@
 },
 {
 "id": "SpringQuarry-seam-7",
-"kind": "fern",
+"kind": "leafy",
 "at": [
--627.2,
--38.5,
+-575.4,
+-34.3,
 87.5
 ],
-"tall": 0.45,
+"tall": 0.75,
 "wide": 0.9,
 "fixture": "joint",
 "why": "it seeded itself where the paving meets the wall"
@@ -94,8 +94,8 @@
 "id": "SpringQuarry-seam-8",
 "kind": "fern",
 "at": [
--589.4,
--38.5,
+-571.9,
+-34.3,
 87.5
 ],
 "tall": 0.69,
@@ -107,8 +107,8 @@
 "id": "SpringQuarry-seam-9",
 "kind": "fern",
 "at": [
--531.3,
--36.4,
+-575.4,
+-37.1,
 87.5
 ],
 "tall": 0.46,
@@ -118,45 +118,6 @@
 },
 {
 "id": "SpringQuarry-seam-10",
-"kind": "leafy",
-"at": [
--623.0,
--35.0,
-87.5
-],
-"tall": 0.65,
-"wide": 0.9,
-"fixture": "joint",
-"why": "it seeded itself where the paving meets the wall"
-},
-{
-"id": "SpringQuarry-seam-11",
-"kind": "fern",
-"at": [
--599.9,
--39.9,
-87.5
-],
-"tall": 0.59,
-"wide": 0.9,
-"fixture": "joint",
-"why": "it seeded itself where the paving meets the wall"
-},
-{
-"id": "SpringQuarry-seam-12",
-"kind": "fern",
-"at": [
--535.5,
--38.5,
-87.5
-],
-"tall": 0.63,
-"wide": 0.9,
-"fixture": "joint",
-"why": "it seeded itself where the paving meets the wall"
-},
-{
-"id": "SpringQuarry-seam-13",
 "kind": "leafy",
 "at": [
 609.0,
@@ -169,7 +130,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-14",
+"id": "SpringQuarry-seam-11",
 "kind": "fern",
 "at": [
 616.7,
@@ -182,7 +143,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-15",
+"id": "SpringQuarry-seam-12",
 "kind": "fern",
 "at": [
 611.8,
@@ -195,7 +156,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-16",
+"id": "SpringQuarry-seam-13",
 "kind": "leafy",
 "at": [
 608.3,
@@ -208,7 +169,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-17",
+"id": "SpringQuarry-seam-14",
 "kind": "fern",
 "at": [
 604.8,
@@ -221,7 +182,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-18",
+"id": "SpringQuarry-seam-15",
 "kind": "leafy",
 "at": [
 -1236.9,
@@ -234,7 +195,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-19",
+"id": "SpringQuarry-seam-16",
 "kind": "leafy",
 "at": [
 -1115.8,
@@ -247,7 +208,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-20",
+"id": "SpringQuarry-seam-17",
 "kind": "fern",
 "at": [
 -1103.2,
@@ -260,7 +221,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-21",
+"id": "SpringQuarry-seam-18",
 "kind": "leafy",
 "at": [
 -1057.0,
@@ -273,7 +234,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-22",
+"id": "SpringQuarry-seam-19",
 "kind": "leafy",
 "at": [
 -1236.2,
@@ -286,7 +247,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-23",
+"id": "SpringQuarry-seam-20",
 "kind": "fern",
 "at": [
 -1111.6,
@@ -299,7 +260,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-24",
+"id": "SpringQuarry-seam-21",
 "kind": "fern",
 "at": [
 -1101.1,
@@ -312,7 +273,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-25",
+"id": "SpringQuarry-seam-22",
 "kind": "leafy",
 "at": [
 -1060.5,
@@ -325,7 +286,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-26",
+"id": "SpringQuarry-seam-23",
 "kind": "fern",
 "at": [
 -725.9,
@@ -338,7 +299,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-27",
+"id": "SpringQuarry-seam-24",
 "kind": "leafy",
 "at": [
 -672.7,
@@ -351,7 +312,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-28",
+"id": "SpringQuarry-seam-25",
 "kind": "fern",
 "at": [
 -555.8,
@@ -364,7 +325,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-29",
+"id": "SpringQuarry-seam-26",
 "kind": "fern",
 "at": [
 -725.9,
@@ -377,7 +338,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-30",
+"id": "SpringQuarry-seam-27",
 "kind": "fern",
 "at": [
 -678.3,
@@ -390,7 +351,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-31",
+"id": "SpringQuarry-seam-28",
 "kind": "leafy",
 "at": [
 -546.7,
@@ -403,7 +364,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-32",
+"id": "SpringQuarry-seam-29",
 "kind": "fern",
 "at": [
 536.9,
@@ -416,7 +377,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-33",
+"id": "SpringQuarry-seam-30",
 "kind": "leafy",
 "at": [
 627.9,
@@ -429,7 +390,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-34",
+"id": "SpringQuarry-seam-31",
 "kind": "fern",
 "at": [
 534.8,
@@ -442,7 +403,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-35",
+"id": "SpringQuarry-seam-32",
 "kind": "fern",
 "at": [
 623.0,
@@ -455,7 +416,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-36",
+"id": "SpringQuarry-seam-33",
 "kind": "fern",
 "at": [
 534.1,
@@ -468,7 +429,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-37",
+"id": "SpringQuarry-seam-34",
 "kind": "leafy",
 "at": [
 -459.2,
@@ -481,7 +442,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-38",
+"id": "SpringQuarry-seam-35",
 "kind": "fern",
 "at": [
 -462.7,
@@ -494,7 +455,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-39",
+"id": "SpringQuarry-seam-36",
 "kind": "leafy",
 "at": [
 -460.6,
@@ -507,7 +468,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-40",
+"id": "SpringQuarry-seam-37",
 "kind": "fern",
 "at": [
 468.3,
@@ -520,7 +481,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-41",
+"id": "SpringQuarry-seam-38",
 "kind": "leafy",
 "at": [
 468.3,
@@ -533,7 +494,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-seam-42",
+"id": "SpringQuarry-seam-39",
 "kind": "leafy",
 "at": [
 470.4,
@@ -546,7 +507,7 @@
 "why": "it seeded itself where the paving meets the wall"
 },
 {
-"id": "SpringQuarry-plant-43",
+"id": "SpringQuarry-plant-40",
 "kind": "palm",
 "at": [
 751.1,
@@ -556,7 +517,7 @@
 "tall": 2.43
 },
 {
-"id": "SpringQuarry-plant-44",
+"id": "SpringQuarry-plant-41",
 "kind": "leafy",
 "at": [
 3045.0,
@@ -566,7 +527,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-45",
+"id": "SpringQuarry-plant-42",
 "kind": "shrub",
 "at": [
 -3598.7,
@@ -576,7 +537,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-46",
+"id": "SpringQuarry-plant-43",
 "kind": "palm",
 "at": [
 2057.3,
@@ -586,7 +547,7 @@
 "tall": 2.5
 },
 {
-"id": "SpringQuarry-plant-47",
+"id": "SpringQuarry-plant-44",
 "kind": "palm",
 "at": [
 1515.5,
@@ -596,7 +557,7 @@
 "tall": 1.51
 },
 {
-"id": "SpringQuarry-plant-48",
+"id": "SpringQuarry-plant-45",
 "kind": "tree",
 "at": [
 -2219.7,
@@ -606,7 +567,7 @@
 "tall": 9.96
 },
 {
-"id": "SpringQuarry-plant-49",
+"id": "SpringQuarry-plant-46",
 "kind": "shrub",
 "at": [
 -1994.3,
@@ -616,7 +577,7 @@
 "tall": 0.89
 },
 {
-"id": "SpringQuarry-plant-50",
+"id": "SpringQuarry-plant-47",
 "kind": "banana",
 "at": [
 3139.5,
@@ -626,7 +587,7 @@
 "tall": 4.8
 },
 {
-"id": "SpringQuarry-plant-51",
+"id": "SpringQuarry-plant-48",
 "kind": "fern",
 "at": [
 1939.7,
@@ -636,7 +597,7 @@
 "tall": 1.11
 },
 {
-"id": "SpringQuarry-plant-52",
+"id": "SpringQuarry-plant-49",
 "kind": "tree",
 "at": [
 -3096.8,
@@ -646,7 +607,7 @@
 "tall": 11.39
 },
 {
-"id": "SpringQuarry-plant-53",
+"id": "SpringQuarry-plant-50",
 "kind": "fern",
 "at": [
 1605.8,
@@ -656,7 +617,7 @@
 "tall": 0.69
 },
 {
-"id": "SpringQuarry-plant-54",
+"id": "SpringQuarry-plant-51",
 "kind": "leafy",
 "at": [
 2945.6,
@@ -666,7 +627,7 @@
 "tall": 1.59
 },
 {
-"id": "SpringQuarry-plant-55",
+"id": "SpringQuarry-plant-52",
 "kind": "leafy",
 "at": [
 2147.6,
@@ -676,7 +637,7 @@
 "tall": 1.58
 },
 {
-"id": "SpringQuarry-plant-56",
+"id": "SpringQuarry-plant-53",
 "kind": "leafy",
 "at": [
 -1150.1,
@@ -686,7 +647,7 @@
 "tall": 1.48
 },
 {
-"id": "SpringQuarry-plant-57",
+"id": "SpringQuarry-plant-54",
 "kind": "tallpalm",
 "at": [
 1808.8,
@@ -696,7 +657,7 @@
 "tall": 14.48
 },
 {
-"id": "SpringQuarry-plant-58",
+"id": "SpringQuarry-plant-55",
 "kind": "fern",
 "at": [
 1695.4,
@@ -706,7 +667,7 @@
 "tall": 1.11
 },
 {
-"id": "SpringQuarry-plant-59",
+"id": "SpringQuarry-plant-56",
 "kind": "fern",
 "at": [
 -2048.9,
@@ -716,7 +677,7 @@
 "tall": 0.74
 },
 {
-"id": "SpringQuarry-plant-60",
+"id": "SpringQuarry-plant-57",
 "kind": "leafy",
 "at": [
 -2058.0,
@@ -726,7 +687,7 @@
 "tall": 1.31
 },
 {
-"id": "SpringQuarry-plant-61",
+"id": "SpringQuarry-plant-58",
 "kind": "leafy",
 "at": [
 1568.7,
@@ -736,7 +697,7 @@
 "tall": 2.07
 },
 {
-"id": "SpringQuarry-plant-62",
+"id": "SpringQuarry-plant-59",
 "kind": "leafy",
 "at": [
 -2729.3,
@@ -746,7 +707,7 @@
 "tall": 1.92
 },
 {
-"id": "SpringQuarry-plant-63",
+"id": "SpringQuarry-plant-60",
 "kind": "leafy",
 "at": [
 792.4,
@@ -756,7 +717,7 @@
 "tall": 1.68
 },
 {
-"id": "SpringQuarry-plant-64",
+"id": "SpringQuarry-plant-61",
 "kind": "tree",
 "at": [
 -1920.1,
@@ -766,7 +727,7 @@
 "tall": 10.44
 },
 {
-"id": "SpringQuarry-plant-65",
+"id": "SpringQuarry-plant-62",
 "kind": "tree",
 "at": [
 2256.1,
@@ -776,7 +737,7 @@
 "tall": 10.19
 },
 {
-"id": "SpringQuarry-plant-66",
+"id": "SpringQuarry-plant-63",
 "kind": "tree",
 "at": [
 462.7,
@@ -786,7 +747,7 @@
 "tall": 11.91
 },
 {
-"id": "SpringQuarry-plant-67",
+"id": "SpringQuarry-plant-64",
 "kind": "palm",
 "at": [
 -2583.7,
@@ -796,7 +757,7 @@
 "tall": 1.88
 },
 {
-"id": "SpringQuarry-plant-68",
+"id": "SpringQuarry-plant-65",
 "kind": "leafy",
 "at": [
 -2650.2,
@@ -806,7 +767,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-69",
+"id": "SpringQuarry-plant-66",
 "kind": "palm",
 "at": [
 -565.6,
@@ -816,7 +777,7 @@
 "tall": 1.84
 },
 {
-"id": "SpringQuarry-plant-70",
+"id": "SpringQuarry-plant-67",
 "kind": "palm",
 "at": [
 -729.4,
@@ -826,7 +787,7 @@
 "tall": 2.46
 },
 {
-"id": "SpringQuarry-plant-71",
+"id": "SpringQuarry-plant-68",
 "kind": "tree",
 "at": [
 1057.0,
@@ -836,7 +797,7 @@
 "tall": 12.67
 },
 {
-"id": "SpringQuarry-plant-72",
+"id": "SpringQuarry-plant-69",
 "kind": "tree",
 "at": [
 -1708.7,
@@ -846,7 +807,7 @@
 "tall": 11.59
 },
 {
-"id": "SpringQuarry-plant-73",
+"id": "SpringQuarry-plant-70",
 "kind": "flowering",
 "at": [
 3220.0,
@@ -856,7 +817,7 @@
 "tall": 1.02
 },
 {
-"id": "SpringQuarry-plant-74",
+"id": "SpringQuarry-plant-71",
 "kind": "palm",
 "at": [
 1964.9,
@@ -866,7 +827,7 @@
 "tall": 2.58
 },
 {
-"id": "SpringQuarry-plant-75",
+"id": "SpringQuarry-plant-72",
 "kind": "fern",
 "at": [
 2557.1,
@@ -876,7 +837,7 @@
 "tall": 0.72
 },
 {
-"id": "SpringQuarry-plant-76",
+"id": "SpringQuarry-plant-73",
 "kind": "fern",
 "at": [
 -3089.1,
@@ -886,7 +847,7 @@
 "tall": 1.1
 },
 {
-"id": "SpringQuarry-plant-77",
+"id": "SpringQuarry-plant-74",
 "kind": "leafy",
 "at": [
 3419.5,
@@ -896,7 +857,7 @@
 "tall": 1.1
 },
 {
-"id": "SpringQuarry-plant-78",
+"id": "SpringQuarry-plant-75",
 "kind": "fern",
 "at": [
 2172.8,
@@ -906,7 +867,7 @@
 "tall": 1.29
 },
 {
-"id": "SpringQuarry-plant-79",
+"id": "SpringQuarry-plant-76",
 "kind": "leafy",
 "at": [
 2457.0,
@@ -916,7 +877,7 @@
 "tall": 1.9
 },
 {
-"id": "SpringQuarry-plant-80",
+"id": "SpringQuarry-plant-77",
 "kind": "fern",
 "at": [
 1915.2,
@@ -926,7 +887,7 @@
 "tall": 0.84
 },
 {
-"id": "SpringQuarry-plant-81",
+"id": "SpringQuarry-plant-78",
 "kind": "fern",
 "at": [
 3124.1,
@@ -936,7 +897,7 @@
 "tall": 1.22
 },
 {
-"id": "SpringQuarry-plant-82",
+"id": "SpringQuarry-plant-79",
 "kind": "leafy",
 "at": [
 -1406.3,
@@ -946,7 +907,7 @@
 "tall": 1.55
 },
 {
-"id": "SpringQuarry-plant-83",
+"id": "SpringQuarry-plant-80",
 "kind": "banana",
 "at": [
 3605.0,
@@ -956,7 +917,7 @@
 "tall": 6.36
 },
 {
-"id": "SpringQuarry-plant-84",
+"id": "SpringQuarry-plant-81",
 "kind": "tree",
 "at": [
 -3586.1,
@@ -966,7 +927,7 @@
 "tall": 10.32
 },
 {
-"id": "SpringQuarry-plant-85",
+"id": "SpringQuarry-plant-82",
 "kind": "leafy",
 "at": [
 1696.1,
@@ -976,7 +937,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-86",
+"id": "SpringQuarry-plant-83",
 "kind": "tree",
 "at": [
 -1569.4,
@@ -986,7 +947,7 @@
 "tall": 11.82
 },
 {
-"id": "SpringQuarry-plant-87",
+"id": "SpringQuarry-plant-84",
 "kind": "leafy",
 "at": [
 -2842.0,
@@ -996,7 +957,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-88",
+"id": "SpringQuarry-plant-85",
 "kind": "leafy",
 "at": [
 -1432.2,
@@ -1006,7 +967,7 @@
 "tall": 1.45
 },
 {
-"id": "SpringQuarry-plant-89",
+"id": "SpringQuarry-plant-86",
 "kind": "banana",
 "at": [
 422.1,
@@ -1016,7 +977,7 @@
 "tall": 5.68
 },
 {
-"id": "SpringQuarry-plant-90",
+"id": "SpringQuarry-plant-87",
 "kind": "shrub",
 "at": [
 3311.7,
@@ -1026,7 +987,7 @@
 "tall": 1.43
 },
 {
-"id": "SpringQuarry-plant-91",
+"id": "SpringQuarry-plant-88",
 "kind": "fern",
 "at": [
 2728.6,
@@ -1036,7 +997,7 @@
 "tall": 0.87
 },
 {
-"id": "SpringQuarry-plant-92",
+"id": "SpringQuarry-plant-89",
 "kind": "fern",
 "at": [
 -2205.7,
@@ -1046,7 +1007,7 @@
 "tall": 0.7
 },
 {
-"id": "SpringQuarry-plant-93",
+"id": "SpringQuarry-plant-90",
 "kind": "tree",
 "at": [
 1866.2,
@@ -1056,7 +1017,7 @@
 "tall": 10.39
 },
 {
-"id": "SpringQuarry-plant-94",
+"id": "SpringQuarry-plant-91",
 "kind": "fern",
 "at": [
 445.2,
@@ -1066,7 +1027,7 @@
 "tall": 0.89
 },
 {
-"id": "SpringQuarry-plant-95",
+"id": "SpringQuarry-plant-92",
 "kind": "shrub",
 "at": [
 -3428.6,
@@ -1076,7 +1037,7 @@
 "tall": 1.79
 },
 {
-"id": "SpringQuarry-plant-96",
+"id": "SpringQuarry-plant-93",
 "kind": "tallpalm",
 "at": [
 1409.8,
@@ -1086,7 +1047,7 @@
 "tall": 12.23
 },
 {
-"id": "SpringQuarry-plant-97",
+"id": "SpringQuarry-plant-94",
 "kind": "tree",
 "at": [
 -1624.7,
@@ -1096,7 +1057,7 @@
 "tall": 12.6
 },
 {
-"id": "SpringQuarry-plant-98",
+"id": "SpringQuarry-plant-95",
 "kind": "tree",
 "at": [
 -2604.0,
@@ -1106,7 +1067,7 @@
 "tall": 9.75
 },
 {
-"id": "SpringQuarry-plant-99",
+"id": "SpringQuarry-plant-96",
 "kind": "fern",
 "at": [
 2455.6,
@@ -1116,7 +1077,7 @@
 "tall": 0.77
 },
 {
-"id": "SpringQuarry-plant-100",
+"id": "SpringQuarry-plant-97",
 "kind": "tree",
 "at": [
 1458.8,
@@ -1126,7 +1087,7 @@
 "tall": 9.94
 },
 {
-"id": "SpringQuarry-plant-101",
+"id": "SpringQuarry-plant-98",
 "kind": "shrub",
 "at": [
 3622.5,
@@ -1136,7 +1097,7 @@
 "tall": 1.77
 },
 {
-"id": "SpringQuarry-plant-102",
+"id": "SpringQuarry-plant-99",
 "kind": "fern",
 "at": [
 3196.9,
@@ -1146,7 +1107,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-103",
+"id": "SpringQuarry-plant-100",
 "kind": "fern",
 "at": [
 -1586.9,
@@ -1156,7 +1117,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-104",
+"id": "SpringQuarry-plant-101",
 "kind": "banana",
 "at": [
 -1968.4,
@@ -1166,7 +1127,7 @@
 "tall": 4.93
 },
 {
-"id": "SpringQuarry-plant-105",
+"id": "SpringQuarry-plant-102",
 "kind": "leafy",
 "at": [
 -845.6,
@@ -1176,7 +1137,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-106",
+"id": "SpringQuarry-plant-103",
 "kind": "leafy",
 "at": [
 2192.4,
@@ -1186,7 +1147,7 @@
 "tall": 1.92
 },
 {
-"id": "SpringQuarry-plant-107",
+"id": "SpringQuarry-plant-104",
 "kind": "tree",
 "at": [
 1733.2,
@@ -1196,7 +1157,7 @@
 "tall": 10.97
 },
 {
-"id": "SpringQuarry-plant-108",
+"id": "SpringQuarry-plant-105",
 "kind": "banana",
 "at": [
 -2328.2,
@@ -1206,7 +1167,7 @@
 "tall": 5.39
 },
 {
-"id": "SpringQuarry-plant-109",
+"id": "SpringQuarry-plant-106",
 "kind": "fern",
 "at": [
 3014.9,
@@ -1216,7 +1177,7 @@
 "tall": 1.12
 },
 {
-"id": "SpringQuarry-plant-110",
+"id": "SpringQuarry-plant-107",
 "kind": "banana",
 "at": [
 -1905.4,
@@ -1226,7 +1187,7 @@
 "tall": 5.27
 },
 {
-"id": "SpringQuarry-plant-111",
+"id": "SpringQuarry-plant-108",
 "kind": "leafy",
 "at": [
 -3192.0,
@@ -1236,7 +1197,7 @@
 "tall": 1.64
 },
 {
-"id": "SpringQuarry-plant-112",
+"id": "SpringQuarry-plant-109",
 "kind": "tree",
 "at": [
 -3362.8,
@@ -1246,7 +1207,7 @@
 "tall": 9.72
 },
 {
-"id": "SpringQuarry-plant-113",
+"id": "SpringQuarry-plant-110",
 "kind": "tree",
 "at": [
 2723.0,
@@ -1256,7 +1217,7 @@
 "tall": 9.83
 },
 {
-"id": "SpringQuarry-plant-114",
+"id": "SpringQuarry-plant-111",
 "kind": "tree",
 "at": [
 2642.5,
@@ -1266,7 +1227,7 @@
 "tall": 10.17
 },
 {
-"id": "SpringQuarry-plant-115",
+"id": "SpringQuarry-plant-112",
 "kind": "banana",
 "at": [
 -1954.4,
@@ -1276,7 +1237,7 @@
 "tall": 5.95
 },
 {
-"id": "SpringQuarry-plant-116",
+"id": "SpringQuarry-plant-113",
 "kind": "shrub",
 "at": [
 2255.4,
@@ -1286,7 +1247,7 @@
 "tall": 0.93
 },
 {
-"id": "SpringQuarry-plant-117",
+"id": "SpringQuarry-plant-114",
 "kind": "leafy",
 "at": [
 -430.5,
@@ -1296,7 +1257,7 @@
 "tall": 1.73
 },
 {
-"id": "SpringQuarry-plant-118",
+"id": "SpringQuarry-plant-115",
 "kind": "fern",
 "at": [
 2045.4,
@@ -1306,7 +1267,7 @@
 "tall": 0.64
 },
 {
-"id": "SpringQuarry-plant-119",
+"id": "SpringQuarry-plant-116",
 "kind": "banana",
 "at": [
 -2641.1,
@@ -1316,7 +1277,7 @@
 "tall": 5.66
 },
 {
-"id": "SpringQuarry-plant-120",
+"id": "SpringQuarry-plant-117",
 "kind": "tallpalm",
 "at": [
 -1527.4,
@@ -1326,7 +1287,7 @@
 "tall": 14.59
 },
 {
-"id": "SpringQuarry-plant-121",
+"id": "SpringQuarry-plant-118",
 "kind": "fern",
 "at": [
 2279.9,
@@ -1336,7 +1297,7 @@
 "tall": 0.86
 },
 {
-"id": "SpringQuarry-plant-122",
+"id": "SpringQuarry-plant-119",
 "kind": "leafy",
 "at": [
 2595.6,
@@ -1346,7 +1307,7 @@
 "tall": 1.34
 },
 {
-"id": "SpringQuarry-plant-123",
+"id": "SpringQuarry-plant-120",
 "kind": "leafy",
 "at": [
 -1324.4,
@@ -1356,7 +1317,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-124",
+"id": "SpringQuarry-plant-121",
 "kind": "tallpalm",
 "at": [
 -782.6,
@@ -1366,7 +1327,7 @@
 "tall": 9.82
 },
 {
-"id": "SpringQuarry-plant-125",
+"id": "SpringQuarry-plant-122",
 "kind": "leafy",
 "at": [
 2897.3,
@@ -1376,7 +1337,7 @@
 "tall": 1.7
 },
 {
-"id": "SpringQuarry-plant-126",
+"id": "SpringQuarry-plant-123",
 "kind": "leafy",
 "at": [
 -3404.1,
@@ -1386,7 +1347,7 @@
 "tall": 1.52
 },
 {
-"id": "SpringQuarry-plant-127",
+"id": "SpringQuarry-plant-124",
 "kind": "fern",
 "at": [
 -940.8,
@@ -1396,7 +1357,7 @@
 "tall": 1.12
 },
 {
-"id": "SpringQuarry-plant-128",
+"id": "SpringQuarry-plant-125",
 "kind": "leafy",
 "at": [
 -2855.3,
@@ -1406,7 +1367,7 @@
 "tall": 1.08
 },
 {
-"id": "SpringQuarry-plant-129",
+"id": "SpringQuarry-plant-126",
 "kind": "fern",
 "at": [
 3249.4,
@@ -1416,7 +1377,7 @@
 "tall": 0.87
 },
 {
-"id": "SpringQuarry-plant-130",
+"id": "SpringQuarry-plant-127",
 "kind": "tree",
 "at": [
 1611.4,
@@ -1426,7 +1387,7 @@
 "tall": 12.62
 },
 {
-"id": "SpringQuarry-plant-131",
+"id": "SpringQuarry-plant-128",
 "kind": "fern",
 "at": [
 2333.8,
@@ -1436,7 +1397,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-132",
+"id": "SpringQuarry-plant-129",
 "kind": "shrub",
 "at": [
 1939.7,
@@ -1446,7 +1407,7 @@
 "tall": 1.83
 },
 {
-"id": "SpringQuarry-plant-133",
+"id": "SpringQuarry-plant-130",
 "kind": "leafy",
 "at": [
 2917.6,
@@ -1456,7 +1417,7 @@
 "tall": 1.49
 },
 {
-"id": "SpringQuarry-plant-134",
+"id": "SpringQuarry-plant-131",
 "kind": "flowering",
 "at": [
 -1488.9,
@@ -1466,7 +1427,7 @@
 "tall": 1.36
 },
 {
-"id": "SpringQuarry-plant-135",
+"id": "SpringQuarry-plant-132",
 "kind": "fern",
 "at": [
 2380.7,
@@ -1476,7 +1437,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-136",
+"id": "SpringQuarry-plant-133",
 "kind": "fern",
 "at": [
 2056.6,
@@ -1486,7 +1447,7 @@
 "tall": 0.66
 },
 {
-"id": "SpringQuarry-plant-137",
+"id": "SpringQuarry-plant-134",
 "kind": "fern",
 "at": [
 3136.7,
@@ -1496,7 +1457,7 @@
 "tall": 0.7
 },
 {
-"id": "SpringQuarry-plant-138",
+"id": "SpringQuarry-plant-135",
 "kind": "leafy",
 "at": [
 -2072.7,
@@ -1506,7 +1467,7 @@
 "tall": 1.98
 },
 {
-"id": "SpringQuarry-plant-139",
+"id": "SpringQuarry-plant-136",
 "kind": "leafy",
 "at": [
 2387.7,
@@ -1516,7 +1477,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-140",
+"id": "SpringQuarry-plant-137",
 "kind": "tree",
 "at": [
 -2151.8,
@@ -1526,7 +1487,7 @@
 "tall": 11.74
 },
 {
-"id": "SpringQuarry-plant-141",
+"id": "SpringQuarry-plant-138",
 "kind": "tree",
 "at": [
 -1087.1,
@@ -1536,7 +1497,7 @@
 "tall": 12.26
 },
 {
-"id": "SpringQuarry-plant-142",
+"id": "SpringQuarry-plant-139",
 "kind": "palm",
 "at": [
 2711.8,
@@ -1546,7 +1507,7 @@
 "tall": 1.87
 },
 {
-"id": "SpringQuarry-plant-143",
+"id": "SpringQuarry-plant-140",
 "kind": "fern",
 "at": [
 -1579.9,
@@ -1556,7 +1517,7 @@
 "tall": 1.25
 },
 {
-"id": "SpringQuarry-plant-144",
+"id": "SpringQuarry-plant-141",
 "kind": "fern",
 "at": [
 -205.1,
@@ -1566,7 +1527,7 @@
 "tall": 0.66
 },
 {
-"id": "SpringQuarry-plant-145",
+"id": "SpringQuarry-plant-142",
 "kind": "fern",
 "at": [
 -3086.3,
@@ -1576,7 +1537,7 @@
 "tall": 0.7
 },
 {
-"id": "SpringQuarry-plant-146",
+"id": "SpringQuarry-plant-143",
 "kind": "fern",
 "at": [
 2338.7,
@@ -1586,7 +1547,7 @@
 "tall": 0.62
 },
 {
-"id": "SpringQuarry-plant-147",
+"id": "SpringQuarry-plant-144",
 "kind": "banana",
 "at": [
 2702.0,
@@ -1596,7 +1557,7 @@
 "tall": 4.5
 },
 {
-"id": "SpringQuarry-plant-148",
+"id": "SpringQuarry-plant-145",
 "kind": "shrub",
 "at": [
 -2382.8,
@@ -1606,7 +1567,7 @@
 "tall": 1.41
 },
 {
-"id": "SpringQuarry-plant-149",
+"id": "SpringQuarry-plant-146",
 "kind": "leafy",
 "at": [
 -3004.4,
@@ -1616,7 +1577,7 @@
 "tall": 1.75
 },
 {
-"id": "SpringQuarry-plant-150",
+"id": "SpringQuarry-plant-147",
 "kind": "fern",
 "at": [
 -1984.5,
@@ -1626,7 +1587,7 @@
 "tall": 0.93
 },
 {
-"id": "SpringQuarry-plant-151",
+"id": "SpringQuarry-plant-148",
 "kind": "shrub",
 "at": [
 2330.3,
@@ -1636,7 +1597,7 @@
 "tall": 1.74
 },
 {
-"id": "SpringQuarry-plant-152",
+"id": "SpringQuarry-plant-149",
 "kind": "tallpalm",
 "at": [
 2370.9,
@@ -1646,7 +1607,7 @@
 "tall": 11.85
 },
 {
-"id": "SpringQuarry-plant-153",
+"id": "SpringQuarry-plant-150",
 "kind": "shrub",
 "at": [
 2366.0,
@@ -1656,7 +1617,7 @@
 "tall": 1.52
 },
 {
-"id": "SpringQuarry-plant-154",
+"id": "SpringQuarry-plant-151",
 "kind": "leafy",
 "at": [
 -866.6,
@@ -1666,7 +1627,7 @@
 "tall": 1.48
 },
 {
-"id": "SpringQuarry-plant-155",
+"id": "SpringQuarry-plant-152",
 "kind": "fern",
 "at": [
 1475.6,
@@ -1676,7 +1637,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-156",
+"id": "SpringQuarry-plant-153",
 "kind": "leafy",
 "at": [
 -406.7,
@@ -1686,7 +1647,7 @@
 "tall": 1.65
 },
 {
-"id": "SpringQuarry-plant-157",
+"id": "SpringQuarry-plant-154",
 "kind": "tree",
 "at": [
 -2714.6,
@@ -1696,7 +1657,7 @@
 "tall": 11.79
 },
 {
-"id": "SpringQuarry-plant-158",
+"id": "SpringQuarry-plant-155",
 "kind": "leafy",
 "at": [
 -2294.6,
@@ -1706,7 +1667,7 @@
 "tall": 1.26
 },
 {
-"id": "SpringQuarry-plant-159",
+"id": "SpringQuarry-plant-156",
 "kind": "tree",
 "at": [
 1969.8,
@@ -1716,7 +1677,7 @@
 "tall": 12.23
 },
 {
-"id": "SpringQuarry-plant-160",
+"id": "SpringQuarry-plant-157",
 "kind": "fern",
 "at": [
 -1412.6,
@@ -1726,7 +1687,7 @@
 "tall": 0.7
 },
 {
-"id": "SpringQuarry-plant-161",
+"id": "SpringQuarry-plant-158",
 "kind": "leafy",
 "at": [
 2392.6,
@@ -1736,7 +1697,7 @@
 "tall": 1.27
 },
 {
-"id": "SpringQuarry-plant-162",
+"id": "SpringQuarry-plant-159",
 "kind": "leafy",
 "at": [
 -2226.0,
@@ -1746,7 +1707,7 @@
 "tall": 1.71
 },
 {
-"id": "SpringQuarry-plant-163",
+"id": "SpringQuarry-plant-160",
 "kind": "banana",
 "at": [
 1556.8,
@@ -1756,7 +1717,7 @@
 "tall": 5.42
 },
 {
-"id": "SpringQuarry-plant-164",
+"id": "SpringQuarry-plant-161",
 "kind": "leafy",
 "at": [
 2572.5,
@@ -1766,7 +1727,7 @@
 "tall": 1.1
 },
 {
-"id": "SpringQuarry-plant-165",
+"id": "SpringQuarry-plant-162",
 "kind": "fern",
 "at": [
 2754.5,
@@ -1776,7 +1737,7 @@
 "tall": 1.24
 },
 {
-"id": "SpringQuarry-plant-166",
+"id": "SpringQuarry-plant-163",
 "kind": "fern",
 "at": [
 -2567.6,
@@ -1786,7 +1747,7 @@
 "tall": 1.24
 },
 {
-"id": "SpringQuarry-plant-167",
+"id": "SpringQuarry-plant-164",
 "kind": "tree",
 "at": [
 -1769.6,
@@ -1796,7 +1757,7 @@
 "tall": 11.68
 },
 {
-"id": "SpringQuarry-plant-168",
+"id": "SpringQuarry-plant-165",
 "kind": "leafy",
 "at": [
 3311.0,
@@ -1806,7 +1767,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-169",
+"id": "SpringQuarry-plant-166",
 "kind": "flowering",
 "at": [
 3558.1,
@@ -1816,7 +1777,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-170",
+"id": "SpringQuarry-plant-167",
 "kind": "leafy",
 "at": [
 -2675.4,
@@ -1826,7 +1787,7 @@
 "tall": 1.78
 },
 {
-"id": "SpringQuarry-plant-171",
+"id": "SpringQuarry-plant-168",
 "kind": "fern",
 "at": [
 -2370.2,
@@ -1836,7 +1797,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-172",
+"id": "SpringQuarry-plant-169",
 "kind": "palm",
 "at": [
 1852.9,
@@ -1846,7 +1807,7 @@
 "tall": 2.12
 },
 {
-"id": "SpringQuarry-plant-173",
+"id": "SpringQuarry-plant-170",
 "kind": "leafy",
 "at": [
 3099.6,
@@ -1856,7 +1817,7 @@
 "tall": 1.6
 },
 {
-"id": "SpringQuarry-plant-174",
+"id": "SpringQuarry-plant-171",
 "kind": "leafy",
 "at": [
 -1298.5,
@@ -1866,7 +1827,7 @@
 "tall": 1.5
 },
 {
-"id": "SpringQuarry-plant-175",
+"id": "SpringQuarry-plant-172",
 "kind": "leafy",
 "at": [
 2817.5,
@@ -1876,7 +1837,7 @@
 "tall": 1.09
 },
 {
-"id": "SpringQuarry-plant-176",
+"id": "SpringQuarry-plant-173",
 "kind": "fern",
 "at": [
 848.4,
@@ -1886,7 +1847,7 @@
 "tall": 1.28
 },
 {
-"id": "SpringQuarry-plant-177",
+"id": "SpringQuarry-plant-174",
 "kind": "leafy",
 "at": [
 -1351.0,
@@ -1896,7 +1857,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-178",
+"id": "SpringQuarry-plant-175",
 "kind": "tree",
 "at": [
 3259.9,
@@ -1906,7 +1867,7 @@
 "tall": 12.85
 },
 {
-"id": "SpringQuarry-plant-179",
+"id": "SpringQuarry-plant-176",
 "kind": "leafy",
 "at": [
 2888.2,
@@ -1916,7 +1877,7 @@
 "tall": 1.59
 },
 {
-"id": "SpringQuarry-plant-180",
+"id": "SpringQuarry-plant-177",
 "kind": "shrub",
 "at": [
 3083.5,
@@ -1926,7 +1887,7 @@
 "tall": 0.86
 },
 {
-"id": "SpringQuarry-plant-181",
+"id": "SpringQuarry-plant-178",
 "kind": "banana",
 "at": [
 -3427.2,
@@ -1936,7 +1897,7 @@
 "tall": 5.78
 },
 {
-"id": "SpringQuarry-plant-182",
+"id": "SpringQuarry-plant-179",
 "kind": "fern",
 "at": [
 -793.1,
@@ -1946,7 +1907,7 @@
 "tall": 0.63
 },
 {
-"id": "SpringQuarry-plant-183",
+"id": "SpringQuarry-plant-180",
 "kind": "fern",
 "at": [
 1937.6,
@@ -1956,7 +1917,7 @@
 "tall": 1.11
 },
 {
-"id": "SpringQuarry-plant-184",
+"id": "SpringQuarry-plant-181",
 "kind": "leafy",
 "at": [
 -926.1,
@@ -1966,7 +1927,7 @@
 "tall": 1.35
 },
 {
-"id": "SpringQuarry-plant-185",
+"id": "SpringQuarry-plant-182",
 "kind": "fern",
 "at": [
 1206.8,
@@ -1976,7 +1937,7 @@
 "tall": 0.73
 },
 {
-"id": "SpringQuarry-plant-186",
+"id": "SpringQuarry-plant-183",
 "kind": "fern",
 "at": [
 -2770.6,
@@ -1986,7 +1947,7 @@
 "tall": 1.25
 },
 {
-"id": "SpringQuarry-plant-187",
+"id": "SpringQuarry-plant-184",
 "kind": "banana",
 "at": [
 -1146.6,
@@ -1996,7 +1957,7 @@
 "tall": 5.46
 },
 {
-"id": "SpringQuarry-plant-188",
+"id": "SpringQuarry-plant-185",
 "kind": "palm",
 "at": [
 3198.3,
@@ -2006,7 +1967,7 @@
 "tall": 2.54
 },
 {
-"id": "SpringQuarry-plant-189",
+"id": "SpringQuarry-plant-186",
 "kind": "leafy",
 "at": [
 3221.4,
@@ -2016,7 +1977,7 @@
 "tall": 1.15
 },
 {
-"id": "SpringQuarry-plant-190",
+"id": "SpringQuarry-plant-187",
 "kind": "fern",
 "at": [
 2146.9,
@@ -2026,7 +1987,7 @@
 "tall": 0.78
 },
 {
-"id": "SpringQuarry-plant-191",
+"id": "SpringQuarry-plant-188",
 "kind": "tree",
 "at": [
 2723.0,
@@ -2036,7 +1997,7 @@
 "tall": 12.28
 },
 {
-"id": "SpringQuarry-plant-192",
+"id": "SpringQuarry-plant-189",
 "kind": "leafy",
 "at": [
 -1481.2,
@@ -2046,7 +2007,7 @@
 "tall": 1.16
 },
 {
-"id": "SpringQuarry-plant-193",
+"id": "SpringQuarry-plant-190",
 "kind": "fern",
 "at": [
 -2705.5,
@@ -2056,7 +2017,7 @@
 "tall": 0.68
 },
 {
-"id": "SpringQuarry-plant-194",
+"id": "SpringQuarry-plant-191",
 "kind": "banana",
 "at": [
 3006.5,
@@ -2066,7 +2027,7 @@
 "tall": 4.77
 },
 {
-"id": "SpringQuarry-plant-195",
+"id": "SpringQuarry-plant-192",
 "kind": "leafy",
 "at": [
 3236.1,
@@ -2076,7 +2037,7 @@
 "tall": 1.49
 },
 {
-"id": "SpringQuarry-plant-196",
+"id": "SpringQuarry-plant-193",
 "kind": "leafy",
 "at": [
 -1976.8,
@@ -2086,7 +2047,7 @@
 "tall": 1.75
 },
 {
-"id": "SpringQuarry-plant-197",
+"id": "SpringQuarry-plant-194",
 "kind": "fern",
 "at": [
 1633.8,
@@ -2096,7 +2057,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-198",
+"id": "SpringQuarry-plant-195",
 "kind": "fern",
 "at": [
 -905.8,
@@ -2106,7 +2067,7 @@
 "tall": 1.28
 },
 {
-"id": "SpringQuarry-plant-199",
+"id": "SpringQuarry-plant-196",
 "kind": "tallpalm",
 "at": [
 3152.8,
@@ -2116,7 +2077,7 @@
 "tall": 14.67
 },
 {
-"id": "SpringQuarry-plant-200",
+"id": "SpringQuarry-plant-197",
 "kind": "tree",
 "at": [
 2433.9,
@@ -2126,7 +2087,7 @@
 "tall": 12.49
 },
 {
-"id": "SpringQuarry-plant-201",
+"id": "SpringQuarry-plant-198",
 "kind": "fern",
 "at": [
 -1562.4,
@@ -2136,7 +2097,7 @@
 "tall": 1.16
 },
 {
-"id": "SpringQuarry-plant-202",
+"id": "SpringQuarry-plant-199",
 "kind": "fern",
 "at": [
 2809.1,
@@ -2146,7 +2107,7 @@
 "tall": 0.8
 },
 {
-"id": "SpringQuarry-plant-203",
+"id": "SpringQuarry-plant-200",
 "kind": "leafy",
 "at": [
 -1232.0,
@@ -2156,7 +2117,7 @@
 "tall": 1.19
 },
 {
-"id": "SpringQuarry-plant-204",
+"id": "SpringQuarry-plant-201",
 "kind": "tallpalm",
 "at": [
 1937.6,
@@ -2166,7 +2127,7 @@
 "tall": 13.2
 },
 {
-"id": "SpringQuarry-plant-205",
+"id": "SpringQuarry-plant-202",
 "kind": "leafy",
 "at": [
 2296.7,
@@ -2176,7 +2137,7 @@
 "tall": 1.79
 },
 {
-"id": "SpringQuarry-plant-206",
+"id": "SpringQuarry-plant-203",
 "kind": "fern",
 "at": [
 2122.4,
@@ -2186,7 +2147,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-207",
+"id": "SpringQuarry-plant-204",
 "kind": "fern",
 "at": [
 -1393.7,
@@ -2196,7 +2157,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-208",
+"id": "SpringQuarry-plant-205",
 "kind": "fern",
 "at": [
 -908.6,
@@ -2206,7 +2167,7 @@
 "tall": 1.09
 },
 {
-"id": "SpringQuarry-plant-209",
+"id": "SpringQuarry-plant-206",
 "kind": "fern",
 "at": [
 -1611.4,
@@ -2216,7 +2177,7 @@
 "tall": 0.78
 },
 {
-"id": "SpringQuarry-plant-210",
+"id": "SpringQuarry-plant-207",
 "kind": "shrub",
 "at": [
 -2437.4,
@@ -2226,7 +2187,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-211",
+"id": "SpringQuarry-plant-208",
 "kind": "leafy",
 "at": [
 3072.3,
@@ -2236,7 +2197,7 @@
 "tall": 1.09
 },
 {
-"id": "SpringQuarry-plant-212",
+"id": "SpringQuarry-plant-209",
 "kind": "shrub",
 "at": [
 -3496.5,
@@ -2246,7 +2207,7 @@
 "tall": 0.93
 },
 {
-"id": "SpringQuarry-plant-213",
+"id": "SpringQuarry-plant-210",
 "kind": "fern",
 "at": [
 -2182.6,
@@ -2256,7 +2217,7 @@
 "tall": 0.91
 },
 {
-"id": "SpringQuarry-plant-214",
+"id": "SpringQuarry-plant-211",
 "kind": "leafy",
 "at": [
 1285.2,
@@ -2266,7 +2227,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-215",
+"id": "SpringQuarry-plant-212",
 "kind": "tree",
 "at": [
 -3304.0,
@@ -2276,7 +2237,7 @@
 "tall": 12.78
 },
 {
-"id": "SpringQuarry-plant-216",
+"id": "SpringQuarry-plant-213",
 "kind": "flowering",
 "at": [
 1463.0,
@@ -2286,7 +2247,7 @@
 "tall": 1.67
 },
 {
-"id": "SpringQuarry-plant-217",
+"id": "SpringQuarry-plant-214",
 "kind": "leafy",
 "at": [
 -3557.4,
@@ -2296,7 +2257,7 @@
 "tall": 1.59
 },
 {
-"id": "SpringQuarry-plant-218",
+"id": "SpringQuarry-plant-215",
 "kind": "shrub",
 "at": [
 3117.8,
@@ -2306,7 +2267,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-219",
+"id": "SpringQuarry-plant-216",
 "kind": "fern",
 "at": [
 2802.8,
@@ -2316,7 +2277,7 @@
 "tall": 1.28
 },
 {
-"id": "SpringQuarry-plant-220",
+"id": "SpringQuarry-plant-217",
 "kind": "flowering",
 "at": [
 -2852.5,
@@ -2326,7 +2287,7 @@
 "tall": 1.33
 },
 {
-"id": "SpringQuarry-plant-221",
+"id": "SpringQuarry-plant-218",
 "kind": "tallpalm",
 "at": [
 683.9,
@@ -2336,7 +2297,7 @@
 "tall": 11.95
 },
 {
-"id": "SpringQuarry-plant-222",
+"id": "SpringQuarry-plant-219",
 "kind": "fern",
 "at": [
 -2881.9,
@@ -2346,7 +2307,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-223",
+"id": "SpringQuarry-plant-220",
 "kind": "tallpalm",
 "at": [
 -1567.3,
@@ -2356,7 +2317,7 @@
 "tall": 14.14
 },
 {
-"id": "SpringQuarry-plant-224",
+"id": "SpringQuarry-plant-221",
 "kind": "leafy",
 "at": [
 -2634.1,
@@ -2366,7 +2327,7 @@
 "tall": 1.93
 },
 {
-"id": "SpringQuarry-plant-225",
+"id": "SpringQuarry-plant-222",
 "kind": "leafy",
 "at": [
 407.4,
@@ -2376,7 +2337,7 @@
 "tall": 1.9
 },
 {
-"id": "SpringQuarry-plant-226",
+"id": "SpringQuarry-plant-223",
 "kind": "tallpalm",
 "at": [
 3297.7,
@@ -2386,7 +2347,7 @@
 "tall": 9.14
 },
 {
-"id": "SpringQuarry-plant-227",
+"id": "SpringQuarry-plant-224",
 "kind": "fern",
 "at": [
 2069.2,
@@ -2396,7 +2357,7 @@
 "tall": 1.06
 },
 {
-"id": "SpringQuarry-plant-228",
+"id": "SpringQuarry-plant-225",
 "kind": "leafy",
 "at": [
 -1927.1,
@@ -2406,7 +2367,7 @@
 "tall": 1.03
 },
 {
-"id": "SpringQuarry-plant-229",
+"id": "SpringQuarry-plant-226",
 "kind": "fern",
 "at": [
 1872.5,
@@ -2416,7 +2377,7 @@
 "tall": 1.12
 },
 {
-"id": "SpringQuarry-plant-230",
+"id": "SpringQuarry-plant-227",
 "kind": "leafy",
 "at": [
 2989.0,
@@ -2426,7 +2387,7 @@
 "tall": 1.98
 },
 {
-"id": "SpringQuarry-plant-231",
+"id": "SpringQuarry-plant-228",
 "kind": "tree",
 "at": [
 -1967.7,
@@ -2436,7 +2397,7 @@
 "tall": 10.42
 },
 {
-"id": "SpringQuarry-plant-232",
+"id": "SpringQuarry-plant-229",
 "kind": "fern",
 "at": [
 2772.7,
@@ -2446,7 +2407,7 @@
 "tall": 1.27
 },
 {
-"id": "SpringQuarry-plant-233",
+"id": "SpringQuarry-plant-230",
 "kind": "fern",
 "at": [
 -480.2,
@@ -2456,7 +2417,7 @@
 "tall": 0.81
 },
 {
-"id": "SpringQuarry-plant-234",
+"id": "SpringQuarry-plant-231",
 "kind": "leafy",
 "at": [
 2874.9,
@@ -2466,7 +2427,7 @@
 "tall": 1.83
 },
 {
-"id": "SpringQuarry-plant-235",
+"id": "SpringQuarry-plant-232",
 "kind": "palm",
 "at": [
 1878.8,
@@ -2476,7 +2437,7 @@
 "tall": 1.46
 },
 {
-"id": "SpringQuarry-plant-236",
+"id": "SpringQuarry-plant-233",
 "kind": "fern",
 "at": [
 -1252.3,
@@ -2486,7 +2447,7 @@
 "tall": 0.9
 },
 {
-"id": "SpringQuarry-plant-237",
+"id": "SpringQuarry-plant-234",
 "kind": "banana",
 "at": [
 -2112.6,
@@ -2496,7 +2457,7 @@
 "tall": 4.84
 },
 {
-"id": "SpringQuarry-plant-238",
+"id": "SpringQuarry-plant-235",
 "kind": "leafy",
 "at": [
 1409.1,
@@ -2506,7 +2467,7 @@
 "tall": 1.87
 },
 {
-"id": "SpringQuarry-plant-239",
+"id": "SpringQuarry-plant-236",
 "kind": "tree",
 "at": [
 2394.0,
@@ -2516,7 +2477,7 @@
 "tall": 12.47
 },
 {
-"id": "SpringQuarry-plant-240",
+"id": "SpringQuarry-plant-237",
 "kind": "fern",
 "at": [
 -1576.4,
@@ -2526,7 +2487,7 @@
 "tall": 0.65
 },
 {
-"id": "SpringQuarry-plant-241",
+"id": "SpringQuarry-plant-238",
 "kind": "leafy",
 "at": [
 2850.4,
@@ -2536,7 +2497,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-242",
+"id": "SpringQuarry-plant-239",
 "kind": "leafy",
 "at": [
 3500.7,
@@ -2546,7 +2507,7 @@
 "tall": 1.47
 },
 {
-"id": "SpringQuarry-plant-243",
+"id": "SpringQuarry-plant-240",
 "kind": "fern",
 "at": [
 -3119.9,
@@ -2556,7 +2517,7 @@
 "tall": 0.96
 },
 {
-"id": "SpringQuarry-plant-244",
+"id": "SpringQuarry-plant-241",
 "kind": "banana",
 "at": [
 2786.7,
@@ -2566,7 +2527,7 @@
 "tall": 5.96
 },
 {
-"id": "SpringQuarry-plant-245",
+"id": "SpringQuarry-plant-242",
 "kind": "leafy",
 "at": [
 2541.7,
@@ -2576,7 +2537,7 @@
 "tall": 1.71
 },
 {
-"id": "SpringQuarry-plant-246",
+"id": "SpringQuarry-plant-243",
 "kind": "tallpalm",
 "at": [
 -794.5,
@@ -2586,7 +2547,7 @@
 "tall": 11.81
 },
 {
-"id": "SpringQuarry-plant-247",
+"id": "SpringQuarry-plant-244",
 "kind": "shrub",
 "at": [
 -2121.7,
@@ -2596,7 +2557,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-248",
+"id": "SpringQuarry-plant-245",
 "kind": "shrub",
 "at": [
 -1675.1,
@@ -2606,7 +2567,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-249",
+"id": "SpringQuarry-plant-246",
 "kind": "leafy",
 "at": [
 -2583.0,
@@ -2616,7 +2577,7 @@
 "tall": 1.99
 },
 {
-"id": "SpringQuarry-plant-250",
+"id": "SpringQuarry-plant-247",
 "kind": "leafy",
 "at": [
 -764.4,
@@ -2626,7 +2587,7 @@
 "tall": 1.83
 },
 {
-"id": "SpringQuarry-plant-251",
+"id": "SpringQuarry-plant-248",
 "kind": "fern",
 "at": [
 -2062.9,
@@ -2636,7 +2597,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-252",
+"id": "SpringQuarry-plant-249",
 "kind": "tree",
 "at": [
 2409.4,
@@ -2646,7 +2607,7 @@
 "tall": 12.81
 },
 {
-"id": "SpringQuarry-plant-253",
+"id": "SpringQuarry-plant-250",
 "kind": "leafy",
 "at": [
 -1306.9,
@@ -2656,7 +2617,7 @@
 "tall": 1.29
 },
 {
-"id": "SpringQuarry-plant-254",
+"id": "SpringQuarry-plant-251",
 "kind": "leafy",
 "at": [
 1392.3,
@@ -2666,7 +2627,7 @@
 "tall": 1.59
 },
 {
-"id": "SpringQuarry-plant-255",
+"id": "SpringQuarry-plant-252",
 "kind": "tree",
 "at": [
 -2281.3,
@@ -2676,7 +2637,7 @@
 "tall": 11.76
 },
 {
-"id": "SpringQuarry-plant-256",
+"id": "SpringQuarry-plant-253",
 "kind": "banana",
 "at": [
 3178.7,
@@ -2686,7 +2647,7 @@
 "tall": 4.59
 },
 {
-"id": "SpringQuarry-plant-257",
+"id": "SpringQuarry-plant-254",
 "kind": "leafy",
 "at": [
 3373.3,
@@ -2696,7 +2657,7 @@
 "tall": 1.5
 },
 {
-"id": "SpringQuarry-plant-258",
+"id": "SpringQuarry-plant-255",
 "kind": "fern",
 "at": [
 1685.6,
@@ -2706,7 +2667,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-259",
+"id": "SpringQuarry-plant-256",
 "kind": "tree",
 "at": [
 -3332.0,
@@ -2716,7 +2677,7 @@
 "tall": 9.69
 },
 {
-"id": "SpringQuarry-plant-260",
+"id": "SpringQuarry-plant-257",
 "kind": "leafy",
 "at": [
 1957.2,
@@ -2726,7 +2687,7 @@
 "tall": 1.16
 },
 {
-"id": "SpringQuarry-plant-261",
+"id": "SpringQuarry-plant-258",
 "kind": "leafy",
 "at": [
 1565.9,
@@ -2736,7 +2697,7 @@
 "tall": 1.24
 },
 {
-"id": "SpringQuarry-plant-262",
+"id": "SpringQuarry-plant-259",
 "kind": "flowering",
 "at": [
 1646.4,
@@ -2746,7 +2707,7 @@
 "tall": 1.61
 },
 {
-"id": "SpringQuarry-plant-263",
+"id": "SpringQuarry-plant-260",
 "kind": "fern",
 "at": [
 2585.8,
@@ -2756,7 +2717,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-264",
+"id": "SpringQuarry-plant-261",
 "kind": "flowering",
 "at": [
 2521.4,
@@ -2766,7 +2727,7 @@
 "tall": 1.57
 },
 {
-"id": "SpringQuarry-plant-265",
+"id": "SpringQuarry-plant-262",
 "kind": "leafy",
 "at": [
 -1778.7,
@@ -2776,7 +2737,7 @@
 "tall": 1.81
 },
 {
-"id": "SpringQuarry-plant-266",
+"id": "SpringQuarry-plant-263",
 "kind": "banana",
 "at": [
 1931.3,
@@ -2786,7 +2747,7 @@
 "tall": 6.37
 },
 {
-"id": "SpringQuarry-plant-267",
+"id": "SpringQuarry-plant-264",
 "kind": "leafy",
 "at": [
 -3063.2,
@@ -2796,7 +2757,7 @@
 "tall": 1.4
 },
 {
-"id": "SpringQuarry-plant-268",
+"id": "SpringQuarry-plant-265",
 "kind": "fern",
 "at": [
 2748.2,
@@ -2806,7 +2767,7 @@
 "tall": 1.02
 },
 {
-"id": "SpringQuarry-plant-269",
+"id": "SpringQuarry-plant-266",
 "kind": "leafy",
 "at": [
 -3031.7,
@@ -2816,7 +2777,7 @@
 "tall": 1.79
 },
 {
-"id": "SpringQuarry-plant-270",
+"id": "SpringQuarry-plant-267",
 "kind": "tree",
 "at": [
 -3634.4,
@@ -2826,7 +2787,7 @@
 "tall": 10.75
 },
 {
-"id": "SpringQuarry-plant-271",
+"id": "SpringQuarry-plant-268",
 "kind": "leafy",
 "at": [
 -1493.1,
@@ -2836,7 +2797,7 @@
 "tall": 1.62
 },
 {
-"id": "SpringQuarry-plant-272",
+"id": "SpringQuarry-plant-269",
 "kind": "tallpalm",
 "at": [
 -1733.2,
@@ -2846,7 +2807,7 @@
 "tall": 15.67
 },
 {
-"id": "SpringQuarry-plant-273",
+"id": "SpringQuarry-plant-270",
 "kind": "leafy",
 "at": [
 1159.2,
@@ -2856,7 +2817,7 @@
 "tall": 1.11
 },
 {
-"id": "SpringQuarry-plant-274",
+"id": "SpringQuarry-plant-271",
 "kind": "fern",
 "at": [
 1184.4,
@@ -2866,7 +2827,7 @@
 "tall": 0.81
 },
 {
-"id": "SpringQuarry-plant-275",
+"id": "SpringQuarry-plant-272",
 "kind": "tree",
 "at": [
 -3232.6,
@@ -2876,7 +2837,7 @@
 "tall": 12.03
 },
 {
-"id": "SpringQuarry-plant-276",
+"id": "SpringQuarry-plant-273",
 "kind": "shrub",
 "at": [
 2780.4,
@@ -2886,7 +2847,7 @@
 "tall": 1.85
 },
 {
-"id": "SpringQuarry-plant-277",
+"id": "SpringQuarry-plant-274",
 "kind": "leafy",
 "at": [
 -2233.0,
@@ -2896,7 +2857,7 @@
 "tall": 1.12
 },
 {
-"id": "SpringQuarry-plant-278",
+"id": "SpringQuarry-plant-275",
 "kind": "fern",
 "at": [
 -2332.4,
@@ -2906,7 +2867,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-279",
+"id": "SpringQuarry-plant-276",
 "kind": "leafy",
 "at": [
 1188.6,
@@ -2916,7 +2877,7 @@
 "tall": 1.32
 },
 {
-"id": "SpringQuarry-plant-280",
+"id": "SpringQuarry-plant-277",
 "kind": "fern",
 "at": [
 3173.8,
@@ -2926,7 +2887,7 @@
 "tall": 1.11
 },
 {
-"id": "SpringQuarry-plant-281",
+"id": "SpringQuarry-plant-278",
 "kind": "fern",
 "at": [
 -468.3,
@@ -2936,7 +2897,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-282",
+"id": "SpringQuarry-plant-279",
 "kind": "leafy",
 "at": [
 1244.6,
@@ -2946,7 +2907,7 @@
 "tall": 1.43
 },
 {
-"id": "SpringQuarry-plant-283",
+"id": "SpringQuarry-plant-280",
 "kind": "fern",
 "at": [
 2060.1,
@@ -2956,7 +2917,7 @@
 "tall": 0.88
 },
 {
-"id": "SpringQuarry-plant-284",
+"id": "SpringQuarry-plant-281",
 "kind": "leafy",
 "at": [
 436.8,
@@ -2966,7 +2927,7 @@
 "tall": 0.9
 },
 {
-"id": "SpringQuarry-plant-285",
+"id": "SpringQuarry-plant-282",
 "kind": "leafy",
 "at": [
 -389.2,
@@ -2976,7 +2937,7 @@
 "tall": 1.08
 },
 {
-"id": "SpringQuarry-plant-286",
+"id": "SpringQuarry-plant-283",
 "kind": "leafy",
 "at": [
 -1703.8,
@@ -2986,7 +2947,7 @@
 "tall": 1.92
 },
 {
-"id": "SpringQuarry-plant-287",
+"id": "SpringQuarry-plant-284",
 "kind": "palm",
 "at": [
 -1328.6,
@@ -2996,7 +2957,7 @@
 "tall": 2.27
 },
 {
-"id": "SpringQuarry-plant-288",
+"id": "SpringQuarry-plant-285",
 "kind": "fern",
 "at": [
 -3193.4,
@@ -3006,7 +2967,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-289",
+"id": "SpringQuarry-plant-286",
 "kind": "fern",
 "at": [
 -3252.9,
@@ -3016,7 +2977,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-290",
+"id": "SpringQuarry-plant-287",
 "kind": "leafy",
 "at": [
 2237.9,
@@ -3026,7 +2987,7 @@
 "tall": 1.58
 },
 {
-"id": "SpringQuarry-plant-291",
+"id": "SpringQuarry-plant-288",
 "kind": "shrub",
 "at": [
 -2646.7,
@@ -3036,7 +2997,7 @@
 "tall": 1.57
 },
 {
-"id": "SpringQuarry-plant-292",
+"id": "SpringQuarry-plant-289",
 "kind": "fern",
 "at": [
 2055.2,
@@ -3046,7 +3007,7 @@
 "tall": 0.77
 },
 {
-"id": "SpringQuarry-plant-293",
+"id": "SpringQuarry-plant-290",
 "kind": "leafy",
 "at": [
 -2739.1,
@@ -3056,7 +3017,7 @@
 "tall": 1.39
 },
 {
-"id": "SpringQuarry-plant-294",
+"id": "SpringQuarry-plant-291",
 "kind": "shrub",
 "at": [
 -2111.2,
@@ -3066,7 +3027,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-295",
+"id": "SpringQuarry-plant-292",
 "kind": "fern",
 "at": [
 -2140.6,
@@ -3076,7 +3037,7 @@
 "tall": 0.88
 },
 {
-"id": "SpringQuarry-plant-296",
+"id": "SpringQuarry-plant-293",
 "kind": "fern",
 "at": [
 3159.1,
@@ -3086,7 +3047,7 @@
 "tall": 0.86
 },
 {
-"id": "SpringQuarry-plant-297",
+"id": "SpringQuarry-plant-294",
 "kind": "tallpalm",
 "at": [
 -2422.7,
@@ -3096,7 +3057,7 @@
 "tall": 14.48
 },
 {
-"id": "SpringQuarry-plant-298",
+"id": "SpringQuarry-plant-295",
 "kind": "leafy",
 "at": [
 1694.7,
@@ -3106,7 +3067,7 @@
 "tall": 1.55
 },
 {
-"id": "SpringQuarry-plant-299",
+"id": "SpringQuarry-plant-296",
 "kind": "banana",
 "at": [
 2489.9,
@@ -3116,7 +3077,7 @@
 "tall": 4.88
 },
 {
-"id": "SpringQuarry-plant-300",
+"id": "SpringQuarry-plant-297",
 "kind": "palm",
 "at": [
 1439.2,
@@ -3126,7 +3087,7 @@
 "tall": 1.85
 },
 {
-"id": "SpringQuarry-plant-301",
+"id": "SpringQuarry-plant-298",
 "kind": "tree",
 "at": [
 -1418.9,
@@ -3136,7 +3097,7 @@
 "tall": 9.63
 },
 {
-"id": "SpringQuarry-plant-302",
+"id": "SpringQuarry-plant-299",
 "kind": "leafy",
 "at": [
 -1058.4,
@@ -3146,7 +3107,7 @@
 "tall": 1.66
 },
 {
-"id": "SpringQuarry-plant-303",
+"id": "SpringQuarry-plant-300",
 "kind": "flowering",
 "at": [
 1218.0,
@@ -3156,7 +3117,7 @@
 "tall": 1.5
 },
 {
-"id": "SpringQuarry-plant-304",
+"id": "SpringQuarry-plant-301",
 "kind": "leafy",
 "at": [
 1114.4,
@@ -3166,7 +3127,7 @@
 "tall": 1.94
 },
 {
-"id": "SpringQuarry-plant-305",
+"id": "SpringQuarry-plant-302",
 "kind": "fern",
 "at": [
 2592.8,
@@ -3176,7 +3137,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-306",
+"id": "SpringQuarry-plant-303",
 "kind": "fern",
 "at": [
 -3242.4,
@@ -3186,7 +3147,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-307",
+"id": "SpringQuarry-plant-304",
 "kind": "leafy",
 "at": [
 -3273.9,
@@ -3196,7 +3157,7 @@
 "tall": 1.85
 },
 {
-"id": "SpringQuarry-plant-308",
+"id": "SpringQuarry-plant-305",
 "kind": "shrub",
 "at": [
 -2515.8,
@@ -3206,7 +3167,7 @@
 "tall": 1.96
 },
 {
-"id": "SpringQuarry-plant-309",
+"id": "SpringQuarry-plant-306",
 "kind": "flowering",
 "at": [
 636.3,
@@ -3216,7 +3177,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-310",
+"id": "SpringQuarry-plant-307",
 "kind": "leafy",
 "at": [
 -1773.8,
@@ -3226,7 +3187,7 @@
 "tall": 1.76
 },
 {
-"id": "SpringQuarry-plant-311",
+"id": "SpringQuarry-plant-308",
 "kind": "banana",
 "at": [
 -2875.6,
@@ -3236,7 +3197,7 @@
 "tall": 5.28
 },
 {
-"id": "SpringQuarry-plant-312",
+"id": "SpringQuarry-plant-309",
 "kind": "leafy",
 "at": [
 656.6,
@@ -3246,7 +3207,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-313",
+"id": "SpringQuarry-plant-310",
 "kind": "banana",
 "at": [
 3633.7,
@@ -3256,7 +3217,7 @@
 "tall": 6.3
 },
 {
-"id": "SpringQuarry-plant-314",
+"id": "SpringQuarry-plant-311",
 "kind": "shrub",
 "at": [
 3005.8,
@@ -3266,7 +3227,7 @@
 "tall": 1.69
 },
 {
-"id": "SpringQuarry-plant-315",
+"id": "SpringQuarry-plant-312",
 "kind": "flowering",
 "at": [
 -3141.6,
@@ -3276,7 +3237,7 @@
 "tall": 1.51
 },
 {
-"id": "SpringQuarry-plant-316",
+"id": "SpringQuarry-plant-313",
 "kind": "leafy",
 "at": [
 -2555.0,
@@ -3286,7 +3247,7 @@
 "tall": 1.41
 },
 {
-"id": "SpringQuarry-plant-317",
+"id": "SpringQuarry-plant-314",
 "kind": "leafy",
 "at": [
 2711.1,
@@ -3296,7 +3257,7 @@
 "tall": 2.03
 },
 {
-"id": "SpringQuarry-plant-318",
+"id": "SpringQuarry-plant-315",
 "kind": "leafy",
 "at": [
 -1766.1,
@@ -3306,7 +3267,7 @@
 "tall": 1.94
 },
 {
-"id": "SpringQuarry-plant-319",
+"id": "SpringQuarry-plant-316",
 "kind": "tree",
 "at": [
 -447.3,
@@ -3316,7 +3277,7 @@
 "tall": 12.36
 },
 {
-"id": "SpringQuarry-plant-320",
+"id": "SpringQuarry-plant-317",
 "kind": "fern",
 "at": [
 -3038.0,
@@ -3326,7 +3287,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-321",
+"id": "SpringQuarry-plant-318",
 "kind": "fern",
 "at": [
 2091.6,
@@ -3336,7 +3297,7 @@
 "tall": 0.85
 },
 {
-"id": "SpringQuarry-plant-322",
+"id": "SpringQuarry-plant-319",
 "kind": "fern",
 "at": [
 1862.0,
@@ -3346,7 +3307,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-323",
+"id": "SpringQuarry-plant-320",
 "kind": "fern",
 "at": [
 -550.2,
@@ -3356,7 +3317,7 @@
 "tall": 0.68
 },
 {
-"id": "SpringQuarry-plant-324",
+"id": "SpringQuarry-plant-321",
 "kind": "tree",
 "at": [
 1320.9,
@@ -3366,7 +3327,7 @@
 "tall": 12.48
 },
 {
-"id": "SpringQuarry-plant-325",
+"id": "SpringQuarry-plant-322",
 "kind": "shrub",
 "at": [
 1121.4,
@@ -3376,7 +3337,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-326",
+"id": "SpringQuarry-plant-323",
 "kind": "leafy",
 "at": [
 3254.3,
@@ -3386,7 +3347,7 @@
 "tall": 0.96
 },
 {
-"id": "SpringQuarry-plant-327",
+"id": "SpringQuarry-plant-324",
 "kind": "fern",
 "at": [
 3383.8,
@@ -3396,7 +3357,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-328",
+"id": "SpringQuarry-plant-325",
 "kind": "leafy",
 "at": [
 2711.1,
@@ -3406,7 +3367,7 @@
 "tall": 1.69
 },
 {
-"id": "SpringQuarry-plant-329",
+"id": "SpringQuarry-plant-326",
 "kind": "fern",
 "at": [
 1243.9,
@@ -3416,7 +3377,7 @@
 "tall": 0.66
 },
 {
-"id": "SpringQuarry-plant-330",
+"id": "SpringQuarry-plant-327",
 "kind": "fern",
 "at": [
 1407.0,
@@ -3426,7 +3387,7 @@
 "tall": 1.29
 },
 {
-"id": "SpringQuarry-plant-331",
+"id": "SpringQuarry-plant-328",
 "kind": "tallpalm",
 "at": [
 961.1,
@@ -3436,7 +3397,7 @@
 "tall": 9.04
 },
 {
-"id": "SpringQuarry-plant-332",
+"id": "SpringQuarry-plant-329",
 "kind": "palm",
 "at": [
 -3287.9,
@@ -3446,7 +3407,7 @@
 "tall": 1.87
 },
 {
-"id": "SpringQuarry-plant-333",
+"id": "SpringQuarry-plant-330",
 "kind": "leafy",
 "at": [
 2268.0,
@@ -3456,7 +3417,7 @@
 "tall": 1.19
 },
 {
-"id": "SpringQuarry-plant-334",
+"id": "SpringQuarry-plant-331",
 "kind": "tree",
 "at": [
 -2490.6,
@@ -3466,7 +3427,7 @@
 "tall": 11.04
 },
 {
-"id": "SpringQuarry-plant-335",
+"id": "SpringQuarry-plant-332",
 "kind": "leafy",
 "at": [
 -1711.5,
@@ -3476,7 +3437,7 @@
 "tall": 1.38
 },
 {
-"id": "SpringQuarry-plant-336",
+"id": "SpringQuarry-plant-333",
 "kind": "leafy",
 "at": [
 -913.5,
@@ -3486,7 +3447,7 @@
 "tall": 1.74
 },
 {
-"id": "SpringQuarry-plant-337",
+"id": "SpringQuarry-plant-334",
 "kind": "tree",
 "at": [
 -493.5,
@@ -3496,7 +3457,7 @@
 "tall": 11.68
 },
 {
-"id": "SpringQuarry-plant-338",
+"id": "SpringQuarry-plant-335",
 "kind": "fern",
 "at": [
 -1687.0,
@@ -3506,7 +3467,7 @@
 "tall": 0.83
 },
 {
-"id": "SpringQuarry-plant-339",
+"id": "SpringQuarry-plant-336",
 "kind": "fern",
 "at": [
 -2727.2,
@@ -3516,7 +3477,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-340",
+"id": "SpringQuarry-plant-337",
 "kind": "leafy",
 "at": [
 -2777.6,
@@ -3526,7 +3487,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-341",
+"id": "SpringQuarry-plant-338",
 "kind": "fern",
 "at": [
 -3126.9,
@@ -3536,7 +3497,7 @@
 "tall": 0.79
 },
 {
-"id": "SpringQuarry-plant-342",
+"id": "SpringQuarry-plant-339",
 "kind": "flowering",
 "at": [
 -1393.7,
@@ -3546,7 +3507,7 @@
 "tall": 1.78
 },
 {
-"id": "SpringQuarry-plant-343",
+"id": "SpringQuarry-plant-340",
 "kind": "fern",
 "at": [
 919.8,
@@ -3556,7 +3517,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-344",
+"id": "SpringQuarry-plant-341",
 "kind": "palm",
 "at": [
 -1161.3,
@@ -3566,7 +3527,7 @@
 "tall": 2.28
 },
 {
-"id": "SpringQuarry-plant-345",
+"id": "SpringQuarry-plant-342",
 "kind": "fern",
 "at": [
 3272.5,
@@ -3576,7 +3537,7 @@
 "tall": 0.86
 },
 {
-"id": "SpringQuarry-plant-346",
+"id": "SpringQuarry-plant-343",
 "kind": "leafy",
 "at": [
 -1963.5,
@@ -3586,7 +3547,7 @@
 "tall": 1.47
 },
 {
-"id": "SpringQuarry-plant-347",
+"id": "SpringQuarry-plant-344",
 "kind": "fern",
 "at": [
 -3037.3,
@@ -3596,7 +3557,7 @@
 "tall": 0.92
 },
 {
-"id": "SpringQuarry-plant-348",
+"id": "SpringQuarry-plant-345",
 "kind": "leafy",
 "at": [
 3483.2,
@@ -3606,7 +3567,7 @@
 "tall": 1.36
 },
 {
-"id": "SpringQuarry-plant-349",
+"id": "SpringQuarry-plant-346",
 "kind": "fern",
 "at": [
 2915.5,
@@ -3616,7 +3577,7 @@
 "tall": 1.03
 },
 {
-"id": "SpringQuarry-plant-350",
+"id": "SpringQuarry-plant-347",
 "kind": "fern",
 "at": [
 2246.3,
@@ -3626,7 +3587,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-351",
+"id": "SpringQuarry-plant-348",
 "kind": "palm",
 "at": [
 -705.6,
@@ -3636,7 +3597,7 @@
 "tall": 1.53
 },
 {
-"id": "SpringQuarry-plant-352",
+"id": "SpringQuarry-plant-349",
 "kind": "tree",
 "at": [
 3207.4,
@@ -3646,7 +3607,7 @@
 "tall": 10.15
 },
 {
-"id": "SpringQuarry-plant-353",
+"id": "SpringQuarry-plant-350",
 "kind": "flowering",
 "at": [
 2338.7,
@@ -3656,7 +3617,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-354",
+"id": "SpringQuarry-plant-351",
 "kind": "leafy",
 "at": [
 -1042.3,
@@ -3666,7 +3627,7 @@
 "tall": 1.1
 },
 {
-"id": "SpringQuarry-plant-355",
+"id": "SpringQuarry-plant-352",
 "kind": "banana",
 "at": [
 718.2,
@@ -3676,7 +3637,7 @@
 "tall": 5.38
 },
 {
-"id": "SpringQuarry-plant-356",
+"id": "SpringQuarry-plant-353",
 "kind": "fern",
 "at": [
 1493.8,
@@ -3686,7 +3647,7 @@
 "tall": 0.84
 },
 {
-"id": "SpringQuarry-plant-357",
+"id": "SpringQuarry-plant-354",
 "kind": "leafy",
 "at": [
 -2833.6,
@@ -3696,7 +3657,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-358",
+"id": "SpringQuarry-plant-355",
 "kind": "tallpalm",
 "at": [
 2394.7,
@@ -3706,7 +3667,7 @@
 "tall": 15.94
 },
 {
-"id": "SpringQuarry-plant-359",
+"id": "SpringQuarry-plant-356",
 "kind": "palm",
 "at": [
 -2704.8,
@@ -3716,7 +3677,7 @@
 "tall": 2.22
 },
 {
-"id": "SpringQuarry-plant-360",
+"id": "SpringQuarry-plant-357",
 "kind": "fern",
 "at": [
 1047.2,
@@ -3726,7 +3687,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-361",
+"id": "SpringQuarry-plant-358",
 "kind": "fern",
 "at": [
 -2664.9,
@@ -3736,7 +3697,7 @@
 "tall": 1.25
 },
 {
-"id": "SpringQuarry-plant-362",
+"id": "SpringQuarry-plant-359",
 "kind": "shrub",
 "at": [
 1157.1,
@@ -3746,7 +3707,7 @@
 "tall": 1.5
 },
 {
-"id": "SpringQuarry-plant-363",
+"id": "SpringQuarry-plant-360",
 "kind": "leafy",
 "at": [
 -2763.6,
@@ -3756,7 +3717,7 @@
 "tall": 1.08
 },
 {
-"id": "SpringQuarry-plant-364",
+"id": "SpringQuarry-plant-361",
 "kind": "fern",
 "at": [
 -1297.1,
@@ -3766,7 +3727,7 @@
 "tall": 0.66
 },
 {
-"id": "SpringQuarry-plant-365",
+"id": "SpringQuarry-plant-362",
 "kind": "shrub",
 "at": [
 -1120.0,
@@ -3776,7 +3737,7 @@
 "tall": 0.85
 },
 {
-"id": "SpringQuarry-plant-366",
+"id": "SpringQuarry-plant-363",
 "kind": "leafy",
 "at": [
 -1008.7,
@@ -3786,7 +3747,7 @@
 "tall": 1.58
 },
 {
-"id": "SpringQuarry-plant-367",
+"id": "SpringQuarry-plant-364",
 "kind": "palm",
 "at": [
 -1777.3,
@@ -3796,7 +3757,7 @@
 "tall": 1.45
 },
 {
-"id": "SpringQuarry-plant-368",
+"id": "SpringQuarry-plant-365",
 "kind": "tree",
 "at": [
 -2965.2,
@@ -3806,7 +3767,7 @@
 "tall": 10.44
 },
 {
-"id": "SpringQuarry-plant-369",
+"id": "SpringQuarry-plant-366",
 "kind": "leafy",
 "at": [
 2604.7,
@@ -3816,7 +3777,7 @@
 "tall": 1.44
 },
 {
-"id": "SpringQuarry-plant-370",
+"id": "SpringQuarry-plant-367",
 "kind": "leafy",
 "at": [
 -2279.2,
@@ -3826,7 +3787,7 @@
 "tall": 0.96
 },
 {
-"id": "SpringQuarry-plant-371",
+"id": "SpringQuarry-plant-368",
 "kind": "leafy",
 "at": [
 -1459.5,
@@ -3836,7 +3797,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-372",
+"id": "SpringQuarry-plant-369",
 "kind": "leafy",
 "at": [
 -1141.7,
@@ -3846,7 +3807,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-373",
+"id": "SpringQuarry-plant-370",
 "kind": "fern",
 "at": [
 2017.4,
@@ -3856,7 +3817,7 @@
 "tall": 0.69
 },
 {
-"id": "SpringQuarry-plant-374",
+"id": "SpringQuarry-plant-371",
 "kind": "fern",
 "at": [
 2542.4,
@@ -3866,7 +3827,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-375",
+"id": "SpringQuarry-plant-372",
 "kind": "banana",
 "at": [
 1801.1,
@@ -3876,7 +3837,7 @@
 "tall": 5.68
 },
 {
-"id": "SpringQuarry-plant-376",
+"id": "SpringQuarry-plant-373",
 "kind": "leafy",
 "at": [
 1588.3,
@@ -3886,7 +3847,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-377",
+"id": "SpringQuarry-plant-374",
 "kind": "tree",
 "at": [
 -1637.3,
@@ -3896,7 +3857,7 @@
 "tall": 9.89
 },
 {
-"id": "SpringQuarry-plant-378",
+"id": "SpringQuarry-plant-375",
 "kind": "fern",
 "at": [
 3096.8,
@@ -3906,7 +3867,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-379",
+"id": "SpringQuarry-plant-376",
 "kind": "fern",
 "at": [
 -2142.7,
@@ -3916,7 +3877,7 @@
 "tall": 1.15
 },
 {
-"id": "SpringQuarry-plant-380",
+"id": "SpringQuarry-plant-377",
 "kind": "palm",
 "at": [
 -3348.8,
@@ -3926,7 +3887,7 @@
 "tall": 1.81
 },
 {
-"id": "SpringQuarry-plant-381",
+"id": "SpringQuarry-plant-378",
 "kind": "leafy",
 "at": [
 2004.1,
@@ -3936,7 +3897,7 @@
 "tall": 1.93
 },
 {
-"id": "SpringQuarry-plant-382",
+"id": "SpringQuarry-plant-379",
 "kind": "fern",
 "at": [
 559.3,
@@ -3946,7 +3907,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-383",
+"id": "SpringQuarry-plant-380",
 "kind": "fern",
 "at": [
 3502.8,
@@ -3956,7 +3917,7 @@
 "tall": 1.0
 },
 {
-"id": "SpringQuarry-plant-384",
+"id": "SpringQuarry-plant-381",
 "kind": "tree",
 "at": [
 2172.1,
@@ -3966,7 +3927,7 @@
 "tall": 12.31
 },
 {
-"id": "SpringQuarry-plant-385",
+"id": "SpringQuarry-plant-382",
 "kind": "tree",
 "at": [
 -1983.1,
@@ -3976,7 +3937,7 @@
 "tall": 12.23
 },
 {
-"id": "SpringQuarry-plant-386",
+"id": "SpringQuarry-plant-383",
 "kind": "palm",
 "at": [
 -3443.3,
@@ -3986,7 +3947,7 @@
 "tall": 1.78
 },
 {
-"id": "SpringQuarry-plant-387",
+"id": "SpringQuarry-plant-384",
 "kind": "leafy",
 "at": [
 -1597.4,
@@ -3996,7 +3957,7 @@
 "tall": 1.35
 },
 {
-"id": "SpringQuarry-plant-388",
+"id": "SpringQuarry-plant-385",
 "kind": "leafy",
 "at": [
 -1590.4,
@@ -4006,7 +3967,7 @@
 "tall": 2.02
 },
 {
-"id": "SpringQuarry-plant-389",
+"id": "SpringQuarry-plant-386",
 "kind": "fern",
 "at": [
 3486.7,
@@ -4016,7 +3977,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-390",
+"id": "SpringQuarry-plant-387",
 "kind": "palm",
 "at": [
 2774.8,
@@ -4026,7 +3987,7 @@
 "tall": 2.59
 },
 {
-"id": "SpringQuarry-plant-391",
+"id": "SpringQuarry-plant-388",
 "kind": "leafy",
 "at": [
 3057.6,
@@ -4036,7 +3997,7 @@
 "tall": 2.04
 },
 {
-"id": "SpringQuarry-plant-392",
+"id": "SpringQuarry-plant-389",
 "kind": "palm",
 "at": [
 569.8,
@@ -4046,7 +4007,7 @@
 "tall": 2.09
 },
 {
-"id": "SpringQuarry-plant-393",
+"id": "SpringQuarry-plant-390",
 "kind": "leafy",
 "at": [
 3185.7,
@@ -4056,7 +4017,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-394",
+"id": "SpringQuarry-plant-391",
 "kind": "tallpalm",
 "at": [
 -2865.8,
@@ -4066,7 +4027,7 @@
 "tall": 12.63
 },
 {
-"id": "SpringQuarry-plant-395",
+"id": "SpringQuarry-plant-392",
 "kind": "fern",
 "at": [
 -3204.6,
@@ -4076,7 +4037,7 @@
 "tall": 0.66
 },
 {
-"id": "SpringQuarry-plant-396",
+"id": "SpringQuarry-plant-393",
 "kind": "palm",
 "at": [
 -3475.5,
@@ -4086,7 +4047,7 @@
 "tall": 2.38
 },
 {
-"id": "SpringQuarry-plant-397",
+"id": "SpringQuarry-plant-394",
 "kind": "leafy",
 "at": [
 2436.0,
@@ -4096,7 +4057,7 @@
 "tall": 1.33
 },
 {
-"id": "SpringQuarry-plant-398",
+"id": "SpringQuarry-plant-395",
 "kind": "leafy",
 "at": [
 -1234.8,
@@ -4106,7 +4067,7 @@
 "tall": 1.66
 },
 {
-"id": "SpringQuarry-plant-399",
+"id": "SpringQuarry-plant-396",
 "kind": "leafy",
 "at": [
 -1154.3,
@@ -4116,7 +4077,7 @@
 "tall": 2.06
 },
 {
-"id": "SpringQuarry-plant-400",
+"id": "SpringQuarry-plant-397",
 "kind": "fern",
 "at": [
 -1937.6,
@@ -4126,7 +4087,7 @@
 "tall": 0.74
 },
 {
-"id": "SpringQuarry-plant-401",
+"id": "SpringQuarry-plant-398",
 "kind": "fern",
 "at": [
 -3180.1,
@@ -4136,7 +4097,7 @@
 "tall": 0.74
 },
 {
-"id": "SpringQuarry-plant-402",
+"id": "SpringQuarry-plant-399",
 "kind": "fern",
 "at": [
 2746.1,
@@ -4146,7 +4107,7 @@
 "tall": 0.64
 },
 {
-"id": "SpringQuarry-plant-403",
+"id": "SpringQuarry-plant-400",
 "kind": "fern",
 "at": [
 802.9,
@@ -4156,7 +4117,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-404",
+"id": "SpringQuarry-plant-401",
 "kind": "fern",
 "at": [
 3336.9,
@@ -4166,7 +4127,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-405",
+"id": "SpringQuarry-plant-402",
 "kind": "leafy",
 "at": [
 1785.0,
@@ -4176,7 +4137,7 @@
 "tall": 1.58
 },
 {
-"id": "SpringQuarry-plant-406",
+"id": "SpringQuarry-plant-403",
 "kind": "leafy",
 "at": [
 -1634.5,
@@ -4186,7 +4147,7 @@
 "tall": 1.88
 },
 {
-"id": "SpringQuarry-plant-407",
+"id": "SpringQuarry-plant-404",
 "kind": "leafy",
 "at": [
 3025.4,
@@ -4196,7 +4157,7 @@
 "tall": 2.08
 },
 {
-"id": "SpringQuarry-plant-408",
+"id": "SpringQuarry-plant-405",
 "kind": "tree",
 "at": [
 2458.4,
@@ -4206,7 +4167,7 @@
 "tall": 9.97
 },
 {
-"id": "SpringQuarry-plant-409",
+"id": "SpringQuarry-plant-406",
 "kind": "tree",
 "at": [
 -2681.7,
@@ -4216,7 +4177,7 @@
 "tall": 10.11
 },
 {
-"id": "SpringQuarry-plant-410",
+"id": "SpringQuarry-plant-407",
 "kind": "fern",
 "at": [
 1838.9,
@@ -4226,7 +4187,7 @@
 "tall": 1.02
 },
 {
-"id": "SpringQuarry-plant-411",
+"id": "SpringQuarry-plant-408",
 "kind": "fern",
 "at": [
 -2352.7,
@@ -4236,7 +4197,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-412",
+"id": "SpringQuarry-plant-409",
 "kind": "tree",
 "at": [
 -3262.7,
@@ -4246,7 +4207,7 @@
 "tall": 10.33
 },
 {
-"id": "SpringQuarry-plant-413",
+"id": "SpringQuarry-plant-410",
 "kind": "shrub",
 "at": [
 1680.7,
@@ -4256,7 +4217,7 @@
 "tall": 0.89
 },
 {
-"id": "SpringQuarry-plant-414",
+"id": "SpringQuarry-plant-411",
 "kind": "palm",
 "at": [
 459.2,
@@ -4266,7 +4227,7 @@
 "tall": 1.61
 },
 {
-"id": "SpringQuarry-plant-415",
+"id": "SpringQuarry-plant-412",
 "kind": "leafy",
 "at": [
 -1676.5,
@@ -4276,7 +4237,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-416",
+"id": "SpringQuarry-plant-413",
 "kind": "fern",
 "at": [
 2923.9,
@@ -4286,7 +4247,7 @@
 "tall": 1.0
 },
 {
-"id": "SpringQuarry-plant-417",
+"id": "SpringQuarry-plant-414",
 "kind": "leafy",
 "at": [
 -428.4,
@@ -4296,7 +4257,7 @@
 "tall": 1.88
 },
 {
-"id": "SpringQuarry-plant-418",
+"id": "SpringQuarry-plant-415",
 "kind": "fern",
 "at": [
 415.8,
@@ -4306,7 +4267,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-419",
+"id": "SpringQuarry-plant-416",
 "kind": "fern",
 "at": [
 3194.1,
@@ -4316,7 +4277,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-420",
+"id": "SpringQuarry-plant-417",
 "kind": "palm",
 "at": [
 2651.6,
@@ -4326,7 +4287,7 @@
 "tall": 2.21
 },
 {
-"id": "SpringQuarry-plant-421",
+"id": "SpringQuarry-plant-418",
 "kind": "leafy",
 "at": [
 567.0,
@@ -4336,7 +4297,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-422",
+"id": "SpringQuarry-plant-419",
 "kind": "leafy",
 "at": [
 -2555.7,
@@ -4346,7 +4307,7 @@
 "tall": 1.0
 },
 {
-"id": "SpringQuarry-plant-423",
+"id": "SpringQuarry-plant-420",
 "kind": "leafy",
 "at": [
 -2991.8,
@@ -4356,7 +4317,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-424",
+"id": "SpringQuarry-plant-421",
 "kind": "tallpalm",
 "at": [
 -3280.2,
@@ -4366,7 +4327,7 @@
 "tall": 13.05
 },
 {
-"id": "SpringQuarry-plant-425",
+"id": "SpringQuarry-plant-422",
 "kind": "fern",
 "at": [
 2380.0,
@@ -4376,7 +4337,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-426",
+"id": "SpringQuarry-plant-423",
 "kind": "leafy",
 "at": [
 -1499.4,
@@ -4386,7 +4347,7 @@
 "tall": 1.22
 },
 {
-"id": "SpringQuarry-plant-427",
+"id": "SpringQuarry-plant-424",
 "kind": "fern",
 "at": [
 2531.2,
@@ -4396,7 +4357,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-428",
+"id": "SpringQuarry-plant-425",
 "kind": "banana",
 "at": [
 1698.9,
@@ -4406,7 +4367,7 @@
 "tall": 5.61
 },
 {
-"id": "SpringQuarry-plant-429",
+"id": "SpringQuarry-plant-426",
 "kind": "fern",
 "at": [
 795.2,
@@ -4416,7 +4377,7 @@
 "tall": 1.27
 },
 {
-"id": "SpringQuarry-plant-430",
+"id": "SpringQuarry-plant-427",
 "kind": "leafy",
 "at": [
 3269.0,
@@ -4426,7 +4387,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-431",
+"id": "SpringQuarry-plant-428",
 "kind": "fern",
 "at": [
 -2475.2,
@@ -4436,7 +4397,7 @@
 "tall": 1.16
 },
 {
-"id": "SpringQuarry-plant-432",
+"id": "SpringQuarry-plant-429",
 "kind": "leafy",
 "at": [
 2956.1,
@@ -4446,7 +4407,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-433",
+"id": "SpringQuarry-plant-430",
 "kind": "palm",
 "at": [
 3109.4,
@@ -4456,7 +4417,7 @@
 "tall": 2.17
 },
 {
-"id": "SpringQuarry-plant-434",
+"id": "SpringQuarry-plant-431",
 "kind": "shrub",
 "at": [
 -2131.5,
@@ -4466,7 +4427,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-435",
+"id": "SpringQuarry-plant-432",
 "kind": "tallpalm",
 "at": [
 -3173.1,
@@ -4476,7 +4437,7 @@
 "tall": 13.79
 },
 {
-"id": "SpringQuarry-plant-436",
+"id": "SpringQuarry-plant-433",
 "kind": "palm",
 "at": [
 2823.1,
@@ -4486,7 +4447,7 @@
 "tall": 1.61
 },
 {
-"id": "SpringQuarry-plant-437",
+"id": "SpringQuarry-plant-434",
 "kind": "leafy",
 "at": [
 3148.6,
@@ -4496,7 +4457,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-438",
+"id": "SpringQuarry-plant-435",
 "kind": "fern",
 "at": [
 -1448.3,
@@ -4506,7 +4467,7 @@
 "tall": 1.06
 },
 {
-"id": "SpringQuarry-plant-439",
+"id": "SpringQuarry-plant-436",
 "kind": "leafy",
 "at": [
 3335.5,
@@ -4516,7 +4477,7 @@
 "tall": 1.46
 },
 {
-"id": "SpringQuarry-plant-440",
+"id": "SpringQuarry-plant-437",
 "kind": "fern",
 "at": [
 -2059.4,
@@ -4526,7 +4487,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-441",
+"id": "SpringQuarry-plant-438",
 "kind": "flowering",
 "at": [
 2441.6,
@@ -4536,7 +4497,7 @@
 "tall": 1.46
 },
 {
-"id": "SpringQuarry-plant-442",
+"id": "SpringQuarry-plant-439",
 "kind": "fern",
 "at": [
 -2170.0,
@@ -4546,7 +4507,7 @@
 "tall": 0.74
 },
 {
-"id": "SpringQuarry-plant-443",
+"id": "SpringQuarry-plant-440",
 "kind": "leafy",
 "at": [
 -2349.2,
@@ -4556,7 +4517,7 @@
 "tall": 1.73
 },
 {
-"id": "SpringQuarry-plant-444",
+"id": "SpringQuarry-plant-441",
 "kind": "leafy",
 "at": [
 -422.1,
@@ -4566,7 +4527,7 @@
 "tall": 1.87
 },
 {
-"id": "SpringQuarry-plant-445",
+"id": "SpringQuarry-plant-442",
 "kind": "shrub",
 "at": [
 -3192.7,
@@ -4576,7 +4537,7 @@
 "tall": 1.74
 },
 {
-"id": "SpringQuarry-plant-446",
+"id": "SpringQuarry-plant-443",
 "kind": "shrub",
 "at": [
 2217.6,
@@ -4586,7 +4547,7 @@
 "tall": 1.51
 },
 {
-"id": "SpringQuarry-plant-447",
+"id": "SpringQuarry-plant-444",
 "kind": "fern",
 "at": [
 -2021.6,
@@ -4596,7 +4557,7 @@
 "tall": 0.78
 },
 {
-"id": "SpringQuarry-plant-448",
+"id": "SpringQuarry-plant-445",
 "kind": "fern",
 "at": [
 -3518.9,
@@ -4606,7 +4567,7 @@
 "tall": 1.22
 },
 {
-"id": "SpringQuarry-plant-449",
+"id": "SpringQuarry-plant-446",
 "kind": "fern",
 "at": [
 3029.6,
@@ -4616,7 +4577,7 @@
 "tall": 0.9
 },
 {
-"id": "SpringQuarry-plant-450",
+"id": "SpringQuarry-plant-447",
 "kind": "fern",
 "at": [
 -1736.7,
@@ -4626,7 +4587,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-451",
+"id": "SpringQuarry-plant-448",
 "kind": "leafy",
 "at": [
 -730.1,
@@ -4636,7 +4597,7 @@
 "tall": 1.85
 },
 {
-"id": "SpringQuarry-plant-452",
+"id": "SpringQuarry-plant-449",
 "kind": "flowering",
 "at": [
 -2424.1,
@@ -4646,7 +4607,7 @@
 "tall": 1.56
 },
 {
-"id": "SpringQuarry-plant-453",
+"id": "SpringQuarry-plant-450",
 "kind": "fern",
 "at": [
 -1821.4,
@@ -4656,7 +4617,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-454",
+"id": "SpringQuarry-plant-451",
 "kind": "shrub",
 "at": [
 770.0,
@@ -4666,7 +4627,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-455",
+"id": "SpringQuarry-plant-452",
 "kind": "fern",
 "at": [
 1591.1,
@@ -4676,7 +4637,7 @@
 "tall": 1.19
 },
 {
-"id": "SpringQuarry-plant-456",
+"id": "SpringQuarry-plant-453",
 "kind": "fern",
 "at": [
 -663.6,
@@ -4686,7 +4647,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-457",
+"id": "SpringQuarry-plant-454",
 "kind": "leafy",
 "at": [
 2260.3,
@@ -4696,7 +4657,7 @@
 "tall": 1.15
 },
 {
-"id": "SpringQuarry-plant-458",
+"id": "SpringQuarry-plant-455",
 "kind": "fern",
 "at": [
 3478.3,
@@ -4706,7 +4667,7 @@
 "tall": 0.87
 },
 {
-"id": "SpringQuarry-plant-459",
+"id": "SpringQuarry-plant-456",
 "kind": "fern",
 "at": [
 1612.8,
@@ -4716,7 +4677,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-460",
+"id": "SpringQuarry-plant-457",
 "kind": "fern",
 "at": [
 2464.7,
@@ -4726,7 +4687,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-461",
+"id": "SpringQuarry-plant-458",
 "kind": "fern",
 "at": [
 -2516.5,
@@ -4736,7 +4697,7 @@
 "tall": 1.15
 },
 {
-"id": "SpringQuarry-plant-462",
+"id": "SpringQuarry-plant-459",
 "kind": "leafy",
 "at": [
 -1456.7,
@@ -4746,7 +4707,7 @@
 "tall": 1.7
 },
 {
-"id": "SpringQuarry-plant-463",
+"id": "SpringQuarry-plant-460",
 "kind": "fern",
 "at": [
 3122.7,
@@ -4756,7 +4717,7 @@
 "tall": 0.9
 },
 {
-"id": "SpringQuarry-plant-464",
+"id": "SpringQuarry-plant-461",
 "kind": "tallpalm",
 "at": [
 -73.5,
@@ -4766,7 +4727,7 @@
 "tall": 11.35
 },
 {
-"id": "SpringQuarry-plant-465",
+"id": "SpringQuarry-plant-462",
 "kind": "fern",
 "at": [
 -2934.4,
@@ -4776,7 +4737,7 @@
 "tall": 0.79
 },
 {
-"id": "SpringQuarry-plant-466",
+"id": "SpringQuarry-plant-463",
 "kind": "leafy",
 "at": [
 1612.1,
@@ -4786,7 +4747,7 @@
 "tall": 1.43
 },
 {
-"id": "SpringQuarry-plant-467",
+"id": "SpringQuarry-plant-464",
 "kind": "fern",
 "at": [
 -1534.4,
@@ -4796,7 +4757,7 @@
 "tall": 0.67
 },
 {
-"id": "SpringQuarry-plant-468",
+"id": "SpringQuarry-plant-465",
 "kind": "fern",
 "at": [
 2802.1,
@@ -4806,7 +4767,7 @@
 "tall": 1.28
 },
 {
-"id": "SpringQuarry-plant-469",
+"id": "SpringQuarry-plant-466",
 "kind": "fern",
 "at": [
 -2394.0,
@@ -4816,7 +4777,7 @@
 "tall": 0.7
 },
 {
-"id": "SpringQuarry-plant-470",
+"id": "SpringQuarry-plant-467",
 "kind": "shrub",
 "at": [
 -3096.8,
@@ -4826,7 +4787,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-471",
+"id": "SpringQuarry-plant-468",
 "kind": "fern",
 "at": [
 -3460.1,
@@ -4836,7 +4797,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-472",
+"id": "SpringQuarry-plant-469",
 "kind": "fern",
 "at": [
 3452.4,
@@ -4846,7 +4807,7 @@
 "tall": 1.02
 },
 {
-"id": "SpringQuarry-plant-473",
+"id": "SpringQuarry-plant-470",
 "kind": "fern",
 "at": [
 473.2,
@@ -4856,7 +4817,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-474",
+"id": "SpringQuarry-plant-471",
 "kind": "leafy",
 "at": [
 -1374.1,
@@ -4866,7 +4827,7 @@
 "tall": 2.01
 },
 {
-"id": "SpringQuarry-plant-475",
+"id": "SpringQuarry-plant-472",
 "kind": "fern",
 "at": [
 1767.5,
@@ -4876,7 +4837,7 @@
 "tall": 0.93
 },
 {
-"id": "SpringQuarry-plant-476",
+"id": "SpringQuarry-plant-473",
 "kind": "shrub",
 "at": [
 3163.3,
@@ -4886,7 +4847,7 @@
 "tall": 1.08
 },
 {
-"id": "SpringQuarry-plant-477",
+"id": "SpringQuarry-plant-474",
 "kind": "leafy",
 "at": [
 -707.7,
@@ -4896,7 +4857,7 @@
 "tall": 1.08
 },
 {
-"id": "SpringQuarry-plant-478",
+"id": "SpringQuarry-plant-475",
 "kind": "fern",
 "at": [
 -1652.7,
@@ -4906,7 +4867,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-479",
+"id": "SpringQuarry-plant-476",
 "kind": "leafy",
 "at": [
 757.4,
@@ -4916,7 +4877,7 @@
 "tall": 2.01
 },
 {
-"id": "SpringQuarry-plant-480",
+"id": "SpringQuarry-plant-477",
 "kind": "palm",
 "at": [
 1484.7,
@@ -4926,7 +4887,7 @@
 "tall": 1.95
 },
 {
-"id": "SpringQuarry-plant-481",
+"id": "SpringQuarry-plant-478",
 "kind": "fern",
 "at": [
 567.0,
@@ -4936,7 +4897,7 @@
 "tall": 0.69
 },
 {
-"id": "SpringQuarry-plant-482",
+"id": "SpringQuarry-plant-479",
 "kind": "tree",
 "at": [
 -1139.6,
@@ -4946,7 +4907,7 @@
 "tall": 9.87
 },
 {
-"id": "SpringQuarry-plant-483",
+"id": "SpringQuarry-plant-480",
 "kind": "banana",
 "at": [
 3311.0,
@@ -4956,7 +4917,7 @@
 "tall": 5.54
 },
 {
-"id": "SpringQuarry-plant-484",
+"id": "SpringQuarry-plant-481",
 "kind": "leafy",
 "at": [
 2452.8,
@@ -4966,7 +4927,7 @@
 "tall": 1.96
 },
 {
-"id": "SpringQuarry-plant-485",
+"id": "SpringQuarry-plant-482",
 "kind": "shrub",
 "at": [
 431.2,
@@ -4976,7 +4937,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-486",
+"id": "SpringQuarry-plant-483",
 "kind": "fern",
 "at": [
 2821.0,
@@ -4986,7 +4947,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-487",
+"id": "SpringQuarry-plant-484",
 "kind": "fern",
 "at": [
 2866.5,
@@ -4996,7 +4957,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-488",
+"id": "SpringQuarry-plant-485",
 "kind": "shrub",
 "at": [
 2798.6,
@@ -5006,7 +4967,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-489",
+"id": "SpringQuarry-plant-486",
 "kind": "shrub",
 "at": [
 -1299.9,
@@ -5016,7 +4977,7 @@
 "tall": 1.73
 },
 {
-"id": "SpringQuarry-plant-490",
+"id": "SpringQuarry-plant-487",
 "kind": "fern",
 "at": [
 -3438.4,
@@ -5026,7 +4987,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-491",
+"id": "SpringQuarry-plant-488",
 "kind": "banana",
 "at": [
 -3537.1,
@@ -5036,7 +4997,7 @@
 "tall": 4.9
 },
 {
-"id": "SpringQuarry-plant-492",
+"id": "SpringQuarry-plant-489",
 "kind": "fern",
 "at": [
 403.9,
@@ -5046,7 +5007,7 @@
 "tall": 1.24
 },
 {
-"id": "SpringQuarry-plant-493",
+"id": "SpringQuarry-plant-490",
 "kind": "leafy",
 "at": [
 2065.0,
@@ -5056,7 +5017,7 @@
 "tall": 1.3
 },
 {
-"id": "SpringQuarry-plant-494",
+"id": "SpringQuarry-plant-491",
 "kind": "shrub",
 "at": [
 -855.4,
@@ -5066,7 +5027,7 @@
 "tall": 0.88
 },
 {
-"id": "SpringQuarry-plant-495",
+"id": "SpringQuarry-plant-492",
 "kind": "fern",
 "at": [
 -2342.2,
@@ -5076,7 +5037,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-496",
+"id": "SpringQuarry-plant-493",
 "kind": "fern",
 "at": [
 -2587.2,
@@ -5086,7 +5047,7 @@
 "tall": 0.73
 },
 {
-"id": "SpringQuarry-plant-497",
+"id": "SpringQuarry-plant-494",
 "kind": "leafy",
 "at": [
 949.9,
@@ -5096,7 +5057,7 @@
 "tall": 1.86
 },
 {
-"id": "SpringQuarry-plant-498",
+"id": "SpringQuarry-plant-495",
 "kind": "leafy",
 "at": [
 -3067.4,
@@ -5106,7 +5067,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-499",
+"id": "SpringQuarry-plant-496",
 "kind": "shrub",
 "at": [
 3220.7,
@@ -5116,7 +5077,7 @@
 "tall": 0.94
 },
 {
-"id": "SpringQuarry-plant-500",
+"id": "SpringQuarry-plant-497",
 "kind": "leafy",
 "at": [
 821.1,
@@ -5126,7 +5087,7 @@
 "tall": 1.21
 },
 {
-"id": "SpringQuarry-plant-501",
+"id": "SpringQuarry-plant-498",
 "kind": "fern",
 "at": [
 2565.5,
@@ -5136,7 +5097,7 @@
 "tall": 1.19
 },
 {
-"id": "SpringQuarry-plant-502",
+"id": "SpringQuarry-plant-499",
 "kind": "tree",
 "at": [
 1807.4,
@@ -5146,7 +5107,7 @@
 "tall": 9.83
 },
 {
-"id": "SpringQuarry-plant-503",
+"id": "SpringQuarry-plant-500",
 "kind": "leafy",
 "at": [
 2156.0,
@@ -5156,7 +5117,7 @@
 "tall": 1.58
 },
 {
-"id": "SpringQuarry-plant-504",
+"id": "SpringQuarry-plant-501",
 "kind": "fern",
 "at": [
 2823.1,
@@ -5166,7 +5127,7 @@
 "tall": 0.87
 },
 {
-"id": "SpringQuarry-plant-505",
+"id": "SpringQuarry-plant-502",
 "kind": "fern",
 "at": [
 1621.9,
@@ -5176,7 +5137,7 @@
 "tall": 1.24
 },
 {
-"id": "SpringQuarry-plant-506",
+"id": "SpringQuarry-plant-503",
 "kind": "tree",
 "at": [
 -2938.6,
@@ -5186,7 +5147,7 @@
 "tall": 10.01
 },
 {
-"id": "SpringQuarry-plant-507",
+"id": "SpringQuarry-plant-504",
 "kind": "leafy",
 "at": [
 1739.5,
@@ -5196,7 +5157,7 @@
 "tall": 1.26
 },
 {
-"id": "SpringQuarry-plant-508",
+"id": "SpringQuarry-plant-505",
 "kind": "fern",
 "at": [
 3268.3,
@@ -5206,7 +5167,7 @@
 "tall": 1.09
 },
 {
-"id": "SpringQuarry-plant-509",
+"id": "SpringQuarry-plant-506",
 "kind": "tallpalm",
 "at": [
 2022.3,
@@ -5216,7 +5177,7 @@
 "tall": 12.16
 },
 {
-"id": "SpringQuarry-plant-510",
+"id": "SpringQuarry-plant-507",
 "kind": "leafy",
 "at": [
 1586.2,
@@ -5226,7 +5187,7 @@
 "tall": 1.31
 },
 {
-"id": "SpringQuarry-plant-511",
+"id": "SpringQuarry-plant-508",
 "kind": "fern",
 "at": [
 3023.3,
@@ -5236,7 +5197,7 @@
 "tall": 0.61
 },
 {
-"id": "SpringQuarry-plant-512",
+"id": "SpringQuarry-plant-509",
 "kind": "fern",
 "at": [
 2740.5,
@@ -5246,7 +5207,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-513",
+"id": "SpringQuarry-plant-510",
 "kind": "leafy",
 "at": [
 -3344.6,
@@ -5256,7 +5217,7 @@
 "tall": 1.45
 },
 {
-"id": "SpringQuarry-plant-514",
+"id": "SpringQuarry-plant-511",
 "kind": "leafy",
 "at": [
 2339.4,
@@ -5266,7 +5227,7 @@
 "tall": 1.09
 },
 {
-"id": "SpringQuarry-plant-515",
+"id": "SpringQuarry-plant-512",
 "kind": "leafy",
 "at": [
 -3607.1,
@@ -5276,7 +5237,7 @@
 "tall": 1.38
 },
 {
-"id": "SpringQuarry-plant-516",
+"id": "SpringQuarry-plant-513",
 "kind": "leafy",
 "at": [
 2465.4,
@@ -5286,7 +5247,7 @@
 "tall": 1.22
 },
 {
-"id": "SpringQuarry-plant-517",
+"id": "SpringQuarry-plant-514",
 "kind": "fern",
 "at": [
 -3586.1,
@@ -5296,7 +5257,7 @@
 "tall": 1.09
 },
 {
-"id": "SpringQuarry-plant-518",
+"id": "SpringQuarry-plant-515",
 "kind": "tallpalm",
 "at": [
 3446.1,
@@ -5306,7 +5267,7 @@
 "tall": 14.67
 },
 {
-"id": "SpringQuarry-plant-519",
+"id": "SpringQuarry-plant-516",
 "kind": "fern",
 "at": [
 -821.1,
@@ -5316,7 +5277,7 @@
 "tall": 0.85
 },
 {
-"id": "SpringQuarry-plant-520",
+"id": "SpringQuarry-plant-517",
 "kind": "fern",
 "at": [
 -2571.1,
@@ -5326,7 +5287,7 @@
 "tall": 0.62
 },
 {
-"id": "SpringQuarry-plant-521",
+"id": "SpringQuarry-plant-518",
 "kind": "leafy",
 "at": [
 -1043.7,
@@ -5336,7 +5297,7 @@
 "tall": 1.47
 },
 {
-"id": "SpringQuarry-plant-522",
+"id": "SpringQuarry-plant-519",
 "kind": "leafy",
 "at": [
 487.2,
@@ -5346,7 +5307,7 @@
 "tall": 1.43
 },
 {
-"id": "SpringQuarry-plant-523",
+"id": "SpringQuarry-plant-520",
 "kind": "leafy",
 "at": [
 -3112.9,
@@ -5356,7 +5317,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-524",
+"id": "SpringQuarry-plant-521",
 "kind": "leafy",
 "at": [
 -3614.8,
@@ -5366,7 +5327,7 @@
 "tall": 0.92
 },
 {
-"id": "SpringQuarry-plant-525",
+"id": "SpringQuarry-plant-522",
 "kind": "leafy",
 "at": [
 -3607.8,
@@ -5376,7 +5337,7 @@
 "tall": 1.25
 },
 {
-"id": "SpringQuarry-plant-526",
+"id": "SpringQuarry-plant-523",
 "kind": "banana",
 "at": [
 -2622.9,
@@ -5386,7 +5347,7 @@
 "tall": 5.88
 },
 {
-"id": "SpringQuarry-plant-527",
+"id": "SpringQuarry-plant-524",
 "kind": "leafy",
 "at": [
 -3462.2,
@@ -5396,7 +5357,7 @@
 "tall": 1.42
 },
 {
-"id": "SpringQuarry-plant-528",
+"id": "SpringQuarry-plant-525",
 "kind": "leafy",
 "at": [
 -847.7,
@@ -5406,7 +5367,7 @@
 "tall": 1.49
 },
 {
-"id": "SpringQuarry-plant-529",
+"id": "SpringQuarry-plant-526",
 "kind": "palm",
 "at": [
 -2555.7,
@@ -5416,7 +5377,7 @@
 "tall": 1.79
 },
 {
-"id": "SpringQuarry-plant-530",
+"id": "SpringQuarry-plant-527",
 "kind": "fern",
 "at": [
 660.8,
@@ -5426,7 +5387,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-531",
+"id": "SpringQuarry-plant-528",
 "kind": "tree",
 "at": [
 -2668.4,
@@ -5436,7 +5397,7 @@
 "tall": 12.97
 },
 {
-"id": "SpringQuarry-plant-532",
+"id": "SpringQuarry-plant-529",
 "kind": "leafy",
 "at": [
 1680.0,
@@ -5446,7 +5407,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-533",
+"id": "SpringQuarry-plant-530",
 "kind": "tallpalm",
 "at": [
 207.9,
@@ -5456,7 +5417,7 @@
 "tall": 9.89
 },
 {
-"id": "SpringQuarry-plant-534",
+"id": "SpringQuarry-plant-531",
 "kind": "shrub",
 "at": [
 -365.4,
@@ -5466,7 +5427,7 @@
 "tall": 1.53
 },
 {
-"id": "SpringQuarry-plant-535",
+"id": "SpringQuarry-plant-532",
 "kind": "leafy",
 "at": [
 -2159.5,
@@ -5476,7 +5437,7 @@
 "tall": 1.52
 },
 {
-"id": "SpringQuarry-plant-536",
+"id": "SpringQuarry-plant-533",
 "kind": "banana",
 "at": [
 -2909.9,
@@ -5486,7 +5447,7 @@
 "tall": 4.79
 },
 {
-"id": "SpringQuarry-plant-537",
+"id": "SpringQuarry-plant-534",
 "kind": "fern",
 "at": [
 3276.7,
@@ -5496,7 +5457,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-538",
+"id": "SpringQuarry-plant-535",
 "kind": "leafy",
 "at": [
 2909.2,
@@ -5506,7 +5467,7 @@
 "tall": 1.93
 },
 {
-"id": "SpringQuarry-plant-539",
+"id": "SpringQuarry-plant-536",
 "kind": "fern",
 "at": [
 2275.0,
@@ -5516,7 +5477,7 @@
 "tall": 0.61
 },
 {
-"id": "SpringQuarry-plant-540",
+"id": "SpringQuarry-plant-537",
 "kind": "leafy",
 "at": [
 -1271.2,
@@ -5526,7 +5487,7 @@
 "tall": 1.75
 },
 {
-"id": "SpringQuarry-plant-541",
+"id": "SpringQuarry-plant-538",
 "kind": "palm",
 "at": [
 3184.3,
@@ -5536,7 +5497,7 @@
 "tall": 2.23
 },
 {
-"id": "SpringQuarry-plant-542",
+"id": "SpringQuarry-plant-539",
 "kind": "tree",
 "at": [
 2599.8,
@@ -5546,7 +5507,7 @@
 "tall": 10.64
 },
 {
-"id": "SpringQuarry-plant-543",
+"id": "SpringQuarry-plant-540",
 "kind": "fern",
 "at": [
 -2517.2,
@@ -5556,7 +5517,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-544",
+"id": "SpringQuarry-plant-541",
 "kind": "leafy",
 "at": [
 2599.1,
@@ -5566,7 +5527,7 @@
 "tall": 1.96
 },
 {
-"id": "SpringQuarry-plant-545",
+"id": "SpringQuarry-plant-542",
 "kind": "banana",
 "at": [
 -877.1,
@@ -5576,7 +5537,7 @@
 "tall": 5.82
 },
 {
-"id": "SpringQuarry-plant-546",
+"id": "SpringQuarry-plant-543",
 "kind": "fern",
 "at": [
 2417.8,
@@ -5586,7 +5547,7 @@
 "tall": 0.64
 },
 {
-"id": "SpringQuarry-plant-547",
+"id": "SpringQuarry-plant-544",
 "kind": "leafy",
 "at": [
 995.4,
@@ -5596,7 +5557,7 @@
 "tall": 1.95
 },
 {
-"id": "SpringQuarry-plant-548",
+"id": "SpringQuarry-plant-545",
 "kind": "leafy",
 "at": [
 1827.7,
@@ -5606,7 +5567,7 @@
 "tall": 2.06
 },
 {
-"id": "SpringQuarry-plant-549",
+"id": "SpringQuarry-plant-546",
 "kind": "fern",
 "at": [
 -3106.6,
@@ -5616,7 +5577,7 @@
 "tall": 0.7
 },
 {
-"id": "SpringQuarry-plant-550",
+"id": "SpringQuarry-plant-547",
 "kind": "fern",
 "at": [
 -2404.5,
@@ -5626,7 +5587,7 @@
 "tall": 1.26
 },
 {
-"id": "SpringQuarry-plant-551",
+"id": "SpringQuarry-plant-548",
 "kind": "fern",
 "at": [
 2914.1,
@@ -5636,7 +5597,7 @@
 "tall": 1.0
 },
 {
-"id": "SpringQuarry-plant-552",
+"id": "SpringQuarry-plant-549",
 "kind": "leafy",
 "at": [
 -3080.0,
@@ -5646,7 +5607,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-553",
+"id": "SpringQuarry-plant-550",
 "kind": "fern",
 "at": [
 -3433.5,
@@ -5656,7 +5617,7 @@
 "tall": 0.92
 },
 {
-"id": "SpringQuarry-plant-554",
+"id": "SpringQuarry-plant-551",
 "kind": "leafy",
 "at": [
 1197.7,
@@ -5666,7 +5627,7 @@
 "tall": 1.7
 },
 {
-"id": "SpringQuarry-plant-555",
+"id": "SpringQuarry-plant-552",
 "kind": "fern",
 "at": [
 -1171.8,
@@ -5676,7 +5637,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-556",
+"id": "SpringQuarry-plant-553",
 "kind": "flowering",
 "at": [
 -2110.5,
@@ -5686,7 +5647,7 @@
 "tall": 1.31
 },
 {
-"id": "SpringQuarry-plant-557",
+"id": "SpringQuarry-plant-554",
 "kind": "fern",
 "at": [
 2095.1,
@@ -5696,7 +5657,7 @@
 "tall": 0.72
 },
 {
-"id": "SpringQuarry-plant-558",
+"id": "SpringQuarry-plant-555",
 "kind": "shrub",
 "at": [
 -2265.2,
@@ -5706,7 +5667,7 @@
 "tall": 1.37
 },
 {
-"id": "SpringQuarry-plant-559",
+"id": "SpringQuarry-plant-556",
 "kind": "tree",
 "at": [
 -3421.6,
@@ -5716,7 +5677,7 @@
 "tall": 12.22
 },
 {
-"id": "SpringQuarry-plant-560",
+"id": "SpringQuarry-plant-557",
 "kind": "leafy",
 "at": [
 -2447.2,
@@ -5726,7 +5687,7 @@
 "tall": 1.74
 },
 {
-"id": "SpringQuarry-plant-561",
+"id": "SpringQuarry-plant-558",
 "kind": "fern",
 "at": [
 -2102.8,
@@ -5736,7 +5697,7 @@
 "tall": 1.03
 },
 {
-"id": "SpringQuarry-plant-562",
+"id": "SpringQuarry-plant-559",
 "kind": "tree",
 "at": [
 1799.0,
@@ -5746,7 +5707,7 @@
 "tall": 12.19
 },
 {
-"id": "SpringQuarry-plant-563",
+"id": "SpringQuarry-plant-560",
 "kind": "tree",
 "at": [
 -2547.3,
@@ -5756,7 +5717,7 @@
 "tall": 12.47
 },
 {
-"id": "SpringQuarry-plant-564",
+"id": "SpringQuarry-plant-561",
 "kind": "flowering",
 "at": [
 1894.2,
@@ -5766,7 +5727,7 @@
 "tall": 1.24
 },
 {
-"id": "SpringQuarry-plant-565",
+"id": "SpringQuarry-plant-562",
 "kind": "flowering",
 "at": [
 -2415.7,
@@ -5776,7 +5737,7 @@
 "tall": 1.76
 },
 {
-"id": "SpringQuarry-plant-566",
+"id": "SpringQuarry-plant-563",
 "kind": "fern",
 "at": [
 -1577.8,
@@ -5786,7 +5747,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-567",
+"id": "SpringQuarry-plant-564",
 "kind": "tallpalm",
 "at": [
 3075.1,
@@ -5796,7 +5757,7 @@
 "tall": 10.43
 },
 {
-"id": "SpringQuarry-plant-568",
+"id": "SpringQuarry-plant-565",
 "kind": "fern",
 "at": [
 -2035.6,
@@ -5806,7 +5767,7 @@
 "tall": 1.12
 },
 {
-"id": "SpringQuarry-plant-569",
+"id": "SpringQuarry-plant-566",
 "kind": "fern",
 "at": [
 -2310.0,
@@ -5816,7 +5777,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-570",
+"id": "SpringQuarry-plant-567",
 "kind": "leafy",
 "at": [
 -366.8,
@@ -5826,7 +5787,7 @@
 "tall": 1.1
 },
 {
-"id": "SpringQuarry-plant-571",
+"id": "SpringQuarry-plant-568",
 "kind": "tree",
 "at": [
 805.7,
@@ -5836,7 +5797,7 @@
 "tall": 11.39
 },
 {
-"id": "SpringQuarry-plant-572",
+"id": "SpringQuarry-plant-569",
 "kind": "leafy",
 "at": [
 -2394.7,
@@ -5846,7 +5807,7 @@
 "tall": 1.02
 },
 {
-"id": "SpringQuarry-plant-573",
+"id": "SpringQuarry-plant-570",
 "kind": "fern",
 "at": [
 2403.8,
@@ -5856,7 +5817,7 @@
 "tall": 0.94
 },
 {
-"id": "SpringQuarry-plant-574",
+"id": "SpringQuarry-plant-571",
 "kind": "palm",
 "at": [
 899.5,
@@ -5866,7 +5827,7 @@
 "tall": 1.74
 },
 {
-"id": "SpringQuarry-plant-575",
+"id": "SpringQuarry-plant-572",
 "kind": "fern",
 "at": [
 -1487.5,
@@ -5876,7 +5837,7 @@
 "tall": 0.85
 },
 {
-"id": "SpringQuarry-plant-576",
+"id": "SpringQuarry-plant-573",
 "kind": "palm",
 "at": [
 -2206.4,
@@ -5886,7 +5847,7 @@
 "tall": 2.54
 },
 {
-"id": "SpringQuarry-plant-577",
+"id": "SpringQuarry-plant-574",
 "kind": "leafy",
 "at": [
 881.3,
@@ -5896,7 +5857,7 @@
 "tall": 1.47
 },
 {
-"id": "SpringQuarry-plant-578",
+"id": "SpringQuarry-plant-575",
 "kind": "tallpalm",
 "at": [
 1968.4,
@@ -5906,7 +5867,7 @@
 "tall": 12.87
 },
 {
-"id": "SpringQuarry-plant-579",
+"id": "SpringQuarry-plant-576",
 "kind": "fern",
 "at": [
 1938.3,
@@ -5916,7 +5877,7 @@
 "tall": 0.75
 },
 {
-"id": "SpringQuarry-plant-580",
+"id": "SpringQuarry-plant-577",
 "kind": "tree",
 "at": [
 1318.1,
@@ -5926,7 +5887,7 @@
 "tall": 11.85
 },
 {
-"id": "SpringQuarry-plant-581",
+"id": "SpringQuarry-plant-578",
 "kind": "fern",
 "at": [
 2868.6,
@@ -5936,7 +5897,7 @@
 "tall": 0.71
 },
 {
-"id": "SpringQuarry-plant-582",
+"id": "SpringQuarry-plant-579",
 "kind": "flowering",
 "at": [
 2726.5,
@@ -5946,7 +5907,7 @@
 "tall": 1.22
 },
 {
-"id": "SpringQuarry-plant-583",
+"id": "SpringQuarry-plant-580",
 "kind": "fern",
 "at": [
 -1285.2,
@@ -5956,7 +5917,7 @@
 "tall": 0.8
 },
 {
-"id": "SpringQuarry-plant-584",
+"id": "SpringQuarry-plant-581",
 "kind": "palm",
 "at": [
 2630.6,
@@ -5966,7 +5927,7 @@
 "tall": 1.73
 },
 {
-"id": "SpringQuarry-plant-585",
+"id": "SpringQuarry-plant-582",
 "kind": "fern",
 "at": [
 -2907.8,
@@ -5976,7 +5937,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-586",
+"id": "SpringQuarry-plant-583",
 "kind": "banana",
 "at": [
 -2786.7,
@@ -5986,7 +5947,7 @@
 "tall": 5.56
 },
 {
-"id": "SpringQuarry-plant-587",
+"id": "SpringQuarry-plant-584",
 "kind": "fern",
 "at": [
 -1951.6,
@@ -5996,7 +5957,7 @@
 "tall": 0.68
 },
 {
-"id": "SpringQuarry-plant-588",
+"id": "SpringQuarry-plant-585",
 "kind": "fern",
 "at": [
 502.6,
@@ -6006,7 +5967,7 @@
 "tall": 0.68
 },
 {
-"id": "SpringQuarry-plant-589",
+"id": "SpringQuarry-plant-586",
 "kind": "fern",
 "at": [
 -2615.9,
@@ -6016,7 +5977,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-590",
+"id": "SpringQuarry-plant-587",
 "kind": "leafy",
 "at": [
 1411.2,
@@ -6026,7 +5987,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-591",
+"id": "SpringQuarry-plant-588",
 "kind": "leafy",
 "at": [
 602.7,
@@ -6036,7 +5997,7 @@
 "tall": 1.63
 },
 {
-"id": "SpringQuarry-plant-592",
+"id": "SpringQuarry-plant-589",
 "kind": "shrub",
 "at": [
 3189.9,
@@ -6046,7 +6007,7 @@
 "tall": 1.36
 },
 {
-"id": "SpringQuarry-plant-593",
+"id": "SpringQuarry-plant-590",
 "kind": "leafy",
 "at": [
 3281.6,
@@ -6056,7 +6017,7 @@
 "tall": 1.92
 },
 {
-"id": "SpringQuarry-plant-594",
+"id": "SpringQuarry-plant-591",
 "kind": "palm",
 "at": [
 -2130.1,
@@ -6066,7 +6027,7 @@
 "tall": 1.95
 },
 {
-"id": "SpringQuarry-plant-595",
+"id": "SpringQuarry-plant-592",
 "kind": "fern",
 "at": [
 -2267.3,
@@ -6076,7 +6037,7 @@
 "tall": 0.73
 },
 {
-"id": "SpringQuarry-plant-596",
+"id": "SpringQuarry-plant-593",
 "kind": "fern",
 "at": [
 444.5,
@@ -6086,7 +6047,7 @@
 "tall": 1.14
 },
 {
-"id": "SpringQuarry-plant-597",
+"id": "SpringQuarry-plant-594",
 "kind": "tree",
 "at": [
 -871.5,
@@ -6096,7 +6057,7 @@
 "tall": 12.52
 },
 {
-"id": "SpringQuarry-plant-598",
+"id": "SpringQuarry-plant-595",
 "kind": "fern",
 "at": [
 2985.5,
@@ -6106,7 +6067,7 @@
 "tall": 0.67
 },
 {
-"id": "SpringQuarry-plant-599",
+"id": "SpringQuarry-plant-596",
 "kind": "tree",
 "at": [
 2364.6,
@@ -6116,7 +6077,7 @@
 "tall": 9.59
 },
 {
-"id": "SpringQuarry-plant-600",
+"id": "SpringQuarry-plant-597",
 "kind": "fern",
 "at": [
 711.2,
@@ -6126,7 +6087,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-601",
+"id": "SpringQuarry-plant-598",
 "kind": "fern",
 "at": [
 -3073.7,
@@ -6136,7 +6097,7 @@
 "tall": 1.22
 },
 {
-"id": "SpringQuarry-plant-602",
+"id": "SpringQuarry-plant-599",
 "kind": "banana",
 "at": [
 3264.1,
@@ -6146,7 +6107,7 @@
 "tall": 6.32
 },
 {
-"id": "SpringQuarry-plant-603",
+"id": "SpringQuarry-plant-600",
 "kind": "fern",
 "at": [
 -2715.3,
@@ -6156,7 +6117,7 @@
 "tall": 0.73
 },
 {
-"id": "SpringQuarry-plant-604",
+"id": "SpringQuarry-plant-601",
 "kind": "fern",
 "at": [
 -2029.3,
@@ -6166,7 +6127,7 @@
 "tall": 1.04
 },
 {
-"id": "SpringQuarry-plant-605",
+"id": "SpringQuarry-plant-602",
 "kind": "tree",
 "at": [
 -3525.9,
@@ -6176,7 +6137,7 @@
 "tall": 9.9
 },
 {
-"id": "SpringQuarry-plant-606",
+"id": "SpringQuarry-plant-603",
 "kind": "banana",
 "at": [
 -2041.2,
@@ -6186,7 +6147,7 @@
 "tall": 5.57
 },
 {
-"id": "SpringQuarry-plant-607",
+"id": "SpringQuarry-plant-604",
 "kind": "fern",
 "at": [
 2415.7,
@@ -6196,7 +6157,7 @@
 "tall": 0.89
 },
 {
-"id": "SpringQuarry-plant-608",
+"id": "SpringQuarry-plant-605",
 "kind": "leafy",
 "at": [
 -2498.3,
@@ -6206,7 +6167,7 @@
 "tall": 1.69
 },
 {
-"id": "SpringQuarry-plant-609",
+"id": "SpringQuarry-plant-606",
 "kind": "banana",
 "at": [
 3248.0,
@@ -6216,7 +6177,7 @@
 "tall": 6.14
 },
 {
-"id": "SpringQuarry-plant-610",
+"id": "SpringQuarry-plant-607",
 "kind": "fern",
 "at": [
 2473.8,
@@ -6226,7 +6187,7 @@
 "tall": 0.63
 },
 {
-"id": "SpringQuarry-plant-611",
+"id": "SpringQuarry-plant-608",
 "kind": "leafy",
 "at": [
 1483.3,
@@ -6236,7 +6197,7 @@
 "tall": 1.41
 },
 {
-"id": "SpringQuarry-plant-612",
+"id": "SpringQuarry-plant-609",
 "kind": "leafy",
 "at": [
 -2958.2,
@@ -6246,7 +6207,7 @@
 "tall": 1.76
 },
 {
-"id": "SpringQuarry-plant-613",
+"id": "SpringQuarry-plant-610",
 "kind": "leafy",
 "at": [
 -973.0,
@@ -6256,7 +6217,7 @@
 "tall": 1.91
 },
 {
-"id": "SpringQuarry-plant-614",
+"id": "SpringQuarry-plant-611",
 "kind": "leafy",
 "at": [
 -351.4,
@@ -6266,7 +6227,7 @@
 "tall": 1.36
 },
 {
-"id": "SpringQuarry-plant-615",
+"id": "SpringQuarry-plant-612",
 "kind": "shrub",
 "at": [
 -1482.6,
@@ -6276,7 +6237,7 @@
 "tall": 1.15
 },
 {
-"id": "SpringQuarry-plant-616",
+"id": "SpringQuarry-plant-613",
 "kind": "banana",
 "at": [
 -2230.2,
@@ -6286,7 +6247,7 @@
 "tall": 6.08
 },
 {
-"id": "SpringQuarry-plant-617",
+"id": "SpringQuarry-plant-614",
 "kind": "palm",
 "at": [
 3031.7,
@@ -6296,7 +6257,7 @@
 "tall": 2.5
 },
 {
-"id": "SpringQuarry-plant-618",
+"id": "SpringQuarry-plant-615",
 "kind": "leafy",
 "at": [
 -2826.6,
@@ -6306,7 +6267,7 @@
 "tall": 0.9
 },
 {
-"id": "SpringQuarry-plant-619",
+"id": "SpringQuarry-plant-616",
 "kind": "fern",
 "at": [
 1327.9,
@@ -6316,7 +6277,7 @@
 "tall": 1.08
 },
 {
-"id": "SpringQuarry-plant-620",
+"id": "SpringQuarry-plant-617",
 "kind": "palm",
 "at": [
 289.1,
@@ -6326,7 +6287,7 @@
 "tall": 2.59
 },
 {
-"id": "SpringQuarry-plant-621",
+"id": "SpringQuarry-plant-618",
 "kind": "leafy",
 "at": [
 3000.9,
@@ -6336,7 +6297,7 @@
 "tall": 1.96
 },
 {
-"id": "SpringQuarry-plant-622",
+"id": "SpringQuarry-plant-619",
 "kind": "fern",
 "at": [
 -1356.6,
@@ -6346,7 +6307,7 @@
 "tall": 0.95
 },
 {
-"id": "SpringQuarry-plant-623",
+"id": "SpringQuarry-plant-620",
 "kind": "fern",
 "at": [
 2612.4,
@@ -6356,7 +6317,7 @@
 "tall": 0.84
 },
 {
-"id": "SpringQuarry-plant-624",
+"id": "SpringQuarry-plant-621",
 "kind": "fern",
 "at": [
 1664.6,
@@ -6366,7 +6327,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-625",
+"id": "SpringQuarry-plant-622",
 "kind": "leafy",
 "at": [
 -1563.1,
@@ -6376,7 +6337,7 @@
 "tall": 1.02
 },
 {
-"id": "SpringQuarry-plant-626",
+"id": "SpringQuarry-plant-623",
 "kind": "banana",
 "at": [
 3182.2,
@@ -6386,7 +6347,7 @@
 "tall": 5.05
 },
 {
-"id": "SpringQuarry-plant-627",
+"id": "SpringQuarry-plant-624",
 "kind": "fern",
 "at": [
 -1472.1,
@@ -6396,7 +6357,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-628",
+"id": "SpringQuarry-plant-625",
 "kind": "tree",
 "at": [
 -1857.1,
@@ -6406,7 +6367,7 @@
 "tall": 12.83
 },
 {
-"id": "SpringQuarry-plant-629",
+"id": "SpringQuarry-plant-626",
 "kind": "fern",
 "at": [
 -2749.6,
@@ -6416,7 +6377,7 @@
 "tall": 0.98
 },
 {
-"id": "SpringQuarry-plant-630",
+"id": "SpringQuarry-plant-627",
 "kind": "banana",
 "at": [
 -557.2,
@@ -6426,7 +6387,7 @@
 "tall": 5.74
 },
 {
-"id": "SpringQuarry-plant-631",
+"id": "SpringQuarry-plant-628",
 "kind": "fern",
 "at": [
 737.1,
@@ -6436,7 +6397,7 @@
 "tall": 0.93
 },
 {
-"id": "SpringQuarry-plant-632",
+"id": "SpringQuarry-plant-629",
 "kind": "shrub",
 "at": [
 -3602.9,
@@ -6446,7 +6407,7 @@
 "tall": 1.49
 },
 {
-"id": "SpringQuarry-plant-633",
+"id": "SpringQuarry-plant-630",
 "kind": "fern",
 "at": [
 -2361.8,
@@ -6456,7 +6417,7 @@
 "tall": 1.06
 },
 {
-"id": "SpringQuarry-plant-634",
+"id": "SpringQuarry-plant-631",
 "kind": "shrub",
 "at": [
 -781.2,
@@ -6466,7 +6427,7 @@
 "tall": 1.06
 },
 {
-"id": "SpringQuarry-plant-635",
+"id": "SpringQuarry-plant-632",
 "kind": "tree",
 "at": [
 3129.7,
@@ -6476,7 +6437,7 @@
 "tall": 9.63
 },
 {
-"id": "SpringQuarry-plant-636",
+"id": "SpringQuarry-plant-633",
 "kind": "banana",
 "at": [
 -3553.9,
@@ -6486,7 +6447,7 @@
 "tall": 5.6
 },
 {
-"id": "SpringQuarry-plant-637",
+"id": "SpringQuarry-plant-634",
 "kind": "fern",
 "at": [
 2735.6,
@@ -6496,7 +6457,7 @@
 "tall": 0.71
 },
 {
-"id": "SpringQuarry-plant-638",
+"id": "SpringQuarry-plant-635",
 "kind": "fern",
 "at": [
 3639.3,
@@ -6506,7 +6467,7 @@
 "tall": 1.03
 },
 {
-"id": "SpringQuarry-plant-639",
+"id": "SpringQuarry-plant-636",
 "kind": "banana",
 "at": [
 3539.9,
@@ -6516,7 +6477,7 @@
 "tall": 6.46
 },
 {
-"id": "SpringQuarry-plant-640",
+"id": "SpringQuarry-plant-637",
 "kind": "palm",
 "at": [
 -1229.9,
@@ -6526,7 +6487,7 @@
 "tall": 2.37
 },
 {
-"id": "SpringQuarry-plant-641",
+"id": "SpringQuarry-plant-638",
 "kind": "fern",
 "at": [
 1376.9,
@@ -6536,7 +6497,7 @@
 "tall": 0.77
 },
 {
-"id": "SpringQuarry-plant-642",
+"id": "SpringQuarry-plant-639",
 "kind": "fern",
 "at": [
 690.2,
@@ -6546,7 +6507,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-643",
+"id": "SpringQuarry-plant-640",
 "kind": "leafy",
 "at": [
 2833.6,
@@ -6556,7 +6517,7 @@
 "tall": 1.34
 },
 {
-"id": "SpringQuarry-plant-644",
+"id": "SpringQuarry-plant-641",
 "kind": "palm",
 "at": [
 1722.0,
@@ -6566,7 +6527,7 @@
 "tall": 2.32
 },
 {
-"id": "SpringQuarry-plant-645",
+"id": "SpringQuarry-plant-642",
 "kind": "fern",
 "at": [
 1881.6,
@@ -6576,7 +6537,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-646",
+"id": "SpringQuarry-plant-643",
 "kind": "leafy",
 "at": [
 -2804.9,
@@ -6586,7 +6547,7 @@
 "tall": 1.59
 },
 {
-"id": "SpringQuarry-plant-647",
+"id": "SpringQuarry-plant-644",
 "kind": "leafy",
 "at": [
 -2253.3,
@@ -6596,7 +6557,7 @@
 "tall": 2.06
 },
 {
-"id": "SpringQuarry-plant-648",
+"id": "SpringQuarry-plant-645",
 "kind": "fern",
 "at": [
 -2233.0,
@@ -6606,7 +6567,7 @@
 "tall": 0.99
 },
 {
-"id": "SpringQuarry-plant-649",
+"id": "SpringQuarry-plant-646",
 "kind": "leafy",
 "at": [
 -3063.2,
@@ -6616,7 +6577,7 @@
 "tall": 1.31
 },
 {
-"id": "SpringQuarry-plant-650",
+"id": "SpringQuarry-plant-647",
 "kind": "fern",
 "at": [
 1160.6,
@@ -6626,7 +6587,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-651",
+"id": "SpringQuarry-plant-648",
 "kind": "leafy",
 "at": [
 3286.5,
@@ -6636,7 +6597,7 @@
 "tall": 1.86
 },
 {
-"id": "SpringQuarry-plant-652",
+"id": "SpringQuarry-plant-649",
 "kind": "leafy",
 "at": [
 -1148.7,
@@ -6646,7 +6607,7 @@
 "tall": 1.75
 },
 {
-"id": "SpringQuarry-plant-653",
+"id": "SpringQuarry-plant-650",
 "kind": "fern",
 "at": [
 -697.2,
@@ -6656,7 +6617,7 @@
 "tall": 1.28
 },
 {
-"id": "SpringQuarry-plant-654",
+"id": "SpringQuarry-plant-651",
 "kind": "leafy",
 "at": [
 -2358.3,
@@ -6666,7 +6627,7 @@
 "tall": 1.27
 },
 {
-"id": "SpringQuarry-plant-655",
+"id": "SpringQuarry-plant-652",
 "kind": "fern",
 "at": [
 858.9,
@@ -6676,7 +6637,7 @@
 "tall": 0.87
 },
 {
-"id": "SpringQuarry-plant-656",
+"id": "SpringQuarry-plant-653",
 "kind": "fern",
 "at": [
 -3184.3,
@@ -6686,7 +6647,7 @@
 "tall": 1.18
 },
 {
-"id": "SpringQuarry-plant-657",
+"id": "SpringQuarry-plant-654",
 "kind": "shrub",
 "at": [
 -548.8,
@@ -6696,7 +6657,7 @@
 "tall": 2.0
 },
 {
-"id": "SpringQuarry-plant-658",
+"id": "SpringQuarry-plant-655",
 "kind": "leafy",
 "at": [
 -3462.9,
@@ -6706,7 +6667,7 @@
 "tall": 1.93
 },
 {
-"id": "SpringQuarry-plant-659",
+"id": "SpringQuarry-plant-656",
 "kind": "leafy",
 "at": [
 -2670.5,
@@ -6716,7 +6677,7 @@
 "tall": 1.64
 },
 {
-"id": "SpringQuarry-plant-660",
+"id": "SpringQuarry-plant-657",
 "kind": "fern",
 "at": [
 2240.0,
@@ -6726,7 +6687,7 @@
 "tall": 0.62
 },
 {
-"id": "SpringQuarry-plant-661",
+"id": "SpringQuarry-plant-658",
 "kind": "shrub",
 "at": [
 2877.0,
@@ -6736,7 +6697,7 @@
 "tall": 0.93
 },
 {
-"id": "SpringQuarry-plant-662",
+"id": "SpringQuarry-plant-659",
 "kind": "palm",
 "at": [
 -1958.6,
@@ -6746,7 +6707,7 @@
 "tall": 2.17
 },
 {
-"id": "SpringQuarry-plant-663",
+"id": "SpringQuarry-plant-660",
 "kind": "shrub",
 "at": [
 -2568.3,
@@ -6756,7 +6717,7 @@
 "tall": 1.92
 },
 {
-"id": "SpringQuarry-plant-664",
+"id": "SpringQuarry-plant-661",
 "kind": "leafy",
 "at": [
 3326.4,
@@ -6766,7 +6727,7 @@
 "tall": 1.3
 },
 {
-"id": "SpringQuarry-plant-665",
+"id": "SpringQuarry-plant-662",
 "kind": "leafy",
 "at": [
 -1530.9,
@@ -6776,7 +6737,7 @@
 "tall": 2.04
 },
 {
-"id": "SpringQuarry-plant-666",
+"id": "SpringQuarry-plant-663",
 "kind": "leafy",
 "at": [
 2288.3,
@@ -6786,7 +6747,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-667",
+"id": "SpringQuarry-plant-664",
 "kind": "fern",
 "at": [
 2937.9,
@@ -6796,7 +6757,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-668",
+"id": "SpringQuarry-plant-665",
 "kind": "shrub",
 "at": [
 -2977.1,
@@ -6806,7 +6767,7 @@
 "tall": 1.79
 },
 {
-"id": "SpringQuarry-plant-669",
+"id": "SpringQuarry-plant-666",
 "kind": "palm",
 "at": [
 -3456.6,
@@ -6816,7 +6777,7 @@
 "tall": 1.62
 },
 {
-"id": "SpringQuarry-plant-670",
+"id": "SpringQuarry-plant-667",
 "kind": "shrub",
 "at": [
 1000.3,
@@ -6826,7 +6787,7 @@
 "tall": 1.63
 },
 {
-"id": "SpringQuarry-plant-671",
+"id": "SpringQuarry-plant-668",
 "kind": "leafy",
 "at": [
 504.0,
@@ -6836,7 +6797,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-672",
+"id": "SpringQuarry-plant-669",
 "kind": "tree",
 "at": [
 415.1,
@@ -6846,7 +6807,7 @@
 "tall": 11.76
 },
 {
-"id": "SpringQuarry-plant-673",
+"id": "SpringQuarry-plant-670",
 "kind": "fern",
 "at": [
 2144.1,
@@ -6856,7 +6817,7 @@
 "tall": 0.65
 },
 {
-"id": "SpringQuarry-plant-674",
+"id": "SpringQuarry-plant-671",
 "kind": "fern",
 "at": [
 2222.5,
@@ -6866,7 +6827,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-675",
+"id": "SpringQuarry-plant-672",
 "kind": "leafy",
 "at": [
 2044.7,
@@ -6876,7 +6837,7 @@
 "tall": 1.54
 },
 {
-"id": "SpringQuarry-plant-676",
+"id": "SpringQuarry-plant-673",
 "kind": "shrub",
 "at": [
 -2384.9,
@@ -6886,7 +6847,7 @@
 "tall": 1.98
 },
 {
-"id": "SpringQuarry-plant-677",
+"id": "SpringQuarry-plant-674",
 "kind": "fern",
 "at": [
 1491.0,
@@ -6896,7 +6857,7 @@
 "tall": 0.94
 },
 {
-"id": "SpringQuarry-plant-678",
+"id": "SpringQuarry-plant-675",
 "kind": "leafy",
 "at": [
 2631.3,
@@ -6906,7 +6867,7 @@
 "tall": 2.05
 },
 {
-"id": "SpringQuarry-plant-679",
+"id": "SpringQuarry-plant-676",
 "kind": "tree",
 "at": [
 -3466.4,
@@ -6916,7 +6877,7 @@
 "tall": 11.05
 },
 {
-"id": "SpringQuarry-plant-680",
+"id": "SpringQuarry-plant-677",
 "kind": "leafy",
 "at": [
 2261.7,
@@ -6926,7 +6887,7 @@
 "tall": 1.92
 },
 {
-"id": "SpringQuarry-plant-681",
+"id": "SpringQuarry-plant-678",
 "kind": "leafy",
 "at": [
 2421.3,
@@ -6936,7 +6897,7 @@
 "tall": 1.41
 },
 {
-"id": "SpringQuarry-plant-682",
+"id": "SpringQuarry-plant-679",
 "kind": "fern",
 "at": [
 -1851.5,
@@ -6946,7 +6907,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-683",
+"id": "SpringQuarry-plant-680",
 "kind": "palm",
 "at": [
 -364.7,
@@ -6956,7 +6917,7 @@
 "tall": 2.5
 },
 {
-"id": "SpringQuarry-plant-684",
+"id": "SpringQuarry-plant-681",
 "kind": "leafy",
 "at": [
 2973.6,
@@ -6966,7 +6927,7 @@
 "tall": 1.54
 },
 {
-"id": "SpringQuarry-plant-685",
+"id": "SpringQuarry-plant-682",
 "kind": "leafy",
 "at": [
 1691.2,
@@ -6976,7 +6937,7 @@
 "tall": 2.06
 },
 {
-"id": "SpringQuarry-plant-686",
+"id": "SpringQuarry-plant-683",
 "kind": "fern",
 "at": [
 -2696.4,
@@ -6986,7 +6947,7 @@
 "tall": 0.67
 },
 {
-"id": "SpringQuarry-plant-687",
+"id": "SpringQuarry-plant-684",
 "kind": "shrub",
 "at": [
 874.3,
@@ -6996,7 +6957,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-688",
+"id": "SpringQuarry-plant-685",
 "kind": "leafy",
 "at": [
 2787.4,
@@ -7006,7 +6967,7 @@
 "tall": 2.1
 },
 {
-"id": "SpringQuarry-plant-689",
+"id": "SpringQuarry-plant-686",
 "kind": "fern",
 "at": [
 -462.7,
@@ -7016,7 +6977,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-690",
+"id": "SpringQuarry-plant-687",
 "kind": "fern",
 "at": [
 -478.8,
@@ -7026,7 +6987,7 @@
 "tall": 1.07
 },
 {
-"id": "SpringQuarry-plant-691",
+"id": "SpringQuarry-plant-688",
 "kind": "tree",
 "at": [
 -1372.7,
@@ -7036,7 +6997,7 @@
 "tall": 11.88
 },
 {
-"id": "SpringQuarry-plant-692",
+"id": "SpringQuarry-plant-689",
 "kind": "leafy",
 "at": [
 898.8,
@@ -7046,7 +7007,7 @@
 "tall": 1.44
 },
 {
-"id": "SpringQuarry-plant-693",
+"id": "SpringQuarry-plant-690",
 "kind": "leafy",
 "at": [
 -1199.1,
@@ -7056,7 +7017,7 @@
 "tall": 1.93
 },
 {
-"id": "SpringQuarry-plant-694",
+"id": "SpringQuarry-plant-691",
 "kind": "palm",
 "at": [
 -2195.2,
@@ -7066,7 +7027,7 @@
 "tall": 1.68
 },
 {
-"id": "SpringQuarry-plant-695",
+"id": "SpringQuarry-plant-692",
 "kind": "palm",
 "at": [
 3511.9,
@@ -7076,7 +7037,7 @@
 "tall": 2.24
 },
 {
-"id": "SpringQuarry-plant-696",
+"id": "SpringQuarry-plant-693",
 "kind": "flowering",
 "at": [
 438.9,
@@ -7086,7 +7047,7 @@
 "tall": 1.69
 },
 {
-"id": "SpringQuarry-plant-697",
+"id": "SpringQuarry-plant-694",
 "kind": "fern",
 "at": [
 -742.7,
@@ -7096,7 +7057,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-698",
+"id": "SpringQuarry-plant-695",
 "kind": "fern",
 "at": [
 2634.8,
@@ -7106,7 +7067,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-699",
+"id": "SpringQuarry-plant-696",
 "kind": "tree",
 "at": [
 -3005.8,
@@ -7116,7 +7077,7 @@
 "tall": 12.31
 },
 {
-"id": "SpringQuarry-plant-700",
+"id": "SpringQuarry-plant-697",
 "kind": "fern",
 "at": [
 558.6,
@@ -7126,7 +7087,7 @@
 "tall": 0.82
 },
 {
-"id": "SpringQuarry-plant-701",
+"id": "SpringQuarry-plant-698",
 "kind": "fern",
 "at": [
 678.3,
@@ -7136,7 +7097,7 @@
 "tall": 0.96
 },
 {
-"id": "SpringQuarry-plant-702",
+"id": "SpringQuarry-plant-699",
 "kind": "fern",
 "at": [
 2794.4,
@@ -7146,7 +7107,7 @@
 "tall": 0.77
 },
 {
-"id": "SpringQuarry-plant-703",
+"id": "SpringQuarry-plant-700",
 "kind": "palm",
 "at": [
 -1769.6,
@@ -7156,7 +7117,7 @@
 "tall": 2.53
 },
 {
-"id": "SpringQuarry-plant-704",
+"id": "SpringQuarry-plant-701",
 "kind": "leafy",
 "at": [
 -529.9,
@@ -7166,7 +7127,7 @@
 "tall": 1.27
 },
 {
-"id": "SpringQuarry-plant-705",
+"id": "SpringQuarry-plant-702",
 "kind": "fern",
 "at": [
 -2403.1,
@@ -7176,7 +7137,7 @@
 "tall": 0.63
 },
 {
-"id": "SpringQuarry-plant-706",
+"id": "SpringQuarry-plant-703",
 "kind": "leafy",
 "at": [
 3199.0,
@@ -7186,7 +7147,7 @@
 "tall": 1.3
 },
 {
-"id": "SpringQuarry-plant-707",
+"id": "SpringQuarry-plant-704",
 "kind": "fern",
 "at": [
 1169.7,
@@ -7196,7 +7157,7 @@
 "tall": 1.23
 },
 {
-"id": "SpringQuarry-plant-708",
+"id": "SpringQuarry-plant-705",
 "kind": "fern",
 "at": [
 -1138.2,
@@ -7206,7 +7167,7 @@
 "tall": 0.85
 },
 {
-"id": "SpringQuarry-plant-709",
+"id": "SpringQuarry-plant-706",
 "kind": "leafy",
 "at": [
 -1870.4,
@@ -7216,7 +7177,7 @@
 "tall": 1.74
 },
 {
-"id": "SpringQuarry-plant-710",
+"id": "SpringQuarry-plant-707",
 "kind": "leafy",
 "at": [
 -1809.5,
@@ -7226,7 +7187,7 @@
 "tall": 1.93
 },
 {
-"id": "SpringQuarry-plant-711",
+"id": "SpringQuarry-plant-708",
 "kind": "fern",
 "at": [
 1285.2,
@@ -7236,7 +7197,7 @@
 "tall": 1.03
 },
 {
-"id": "SpringQuarry-plant-712",
+"id": "SpringQuarry-plant-709",
 "kind": "leafy",
 "at": [
 2851.1,
@@ -7246,7 +7207,7 @@
 "tall": 1.68
 },
 {
-"id": "SpringQuarry-plant-713",
+"id": "SpringQuarry-plant-710",
 "kind": "fern",
 "at": [
 2804.9,
@@ -7256,7 +7217,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-714",
+"id": "SpringQuarry-plant-711",
 "kind": "palm",
 "at": [
 2108.4,
@@ -7266,7 +7227,7 @@
 "tall": 2.07
 },
 {
-"id": "SpringQuarry-plant-715",
+"id": "SpringQuarry-plant-712",
 "kind": "shrub",
 "at": [
 2300.2,
@@ -7276,7 +7237,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-716",
+"id": "SpringQuarry-plant-713",
 "kind": "fern",
 "at": [
 2572.5,
@@ -7286,7 +7247,7 @@
 "tall": 0.8
 },
 {
-"id": "SpringQuarry-plant-717",
+"id": "SpringQuarry-plant-714",
 "kind": "fern",
 "at": [
 -1986.6,
@@ -7296,7 +7257,7 @@
 "tall": 1.29
 },
 {
-"id": "SpringQuarry-plant-718",
+"id": "SpringQuarry-plant-715",
 "kind": "palm",
 "at": [
 3549.0,
@@ -7306,7 +7267,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-719",
+"id": "SpringQuarry-plant-716",
 "kind": "leafy",
 "at": [
 -3387.3,
@@ -7316,7 +7277,7 @@
 "tall": 2.0
 },
 {
-"id": "SpringQuarry-plant-720",
+"id": "SpringQuarry-plant-717",
 "kind": "leafy",
 "at": [
 2017.4,
@@ -7326,7 +7287,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-721",
+"id": "SpringQuarry-plant-718",
 "kind": "fern",
 "at": [
 3270.4,
@@ -7336,7 +7297,7 @@
 "tall": 0.92
 },
 {
-"id": "SpringQuarry-plant-722",
+"id": "SpringQuarry-plant-719",
 "kind": "leafy",
 "at": [
 3574.9,
@@ -7346,7 +7307,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-723",
+"id": "SpringQuarry-plant-720",
 "kind": "leafy",
 "at": [
 -2352.7,
@@ -7356,7 +7317,7 @@
 "tall": 0.96
 },
 {
-"id": "SpringQuarry-plant-724",
+"id": "SpringQuarry-plant-721",
 "kind": "leafy",
 "at": [
 2850.4,
@@ -7366,7 +7327,7 @@
 "tall": 0.97
 },
 {
-"id": "SpringQuarry-plant-725",
+"id": "SpringQuarry-plant-722",
 "kind": "leafy",
 "at": [
 -1664.6,
@@ -7376,7 +7337,7 @@
 "tall": 1.64
 },
 {
-"id": "SpringQuarry-plant-726",
+"id": "SpringQuarry-plant-723",
 "kind": "fern",
 "at": [
 3286.5,
@@ -7386,7 +7347,7 @@
 "tall": 0.76
 },
 {
-"id": "SpringQuarry-plant-727",
+"id": "SpringQuarry-plant-724",
 "kind": "shrub",
 "at": [
 -503.3,
@@ -7396,7 +7357,7 @@
 "tall": 1.62
 },
 {
-"id": "SpringQuarry-plant-728",
+"id": "SpringQuarry-plant-725",
 "kind": "fern",
 "at": [
 -354.9,
@@ -7406,7 +7367,7 @@
 "tall": 1.13
 },
 {
-"id": "SpringQuarry-plant-729",
+"id": "SpringQuarry-plant-726",
 "kind": "banana",
 "at": [
 -1190.7,
@@ -7416,7 +7377,7 @@
 "tall": 4.89
 },
 {
-"id": "SpringQuarry-plant-730",
+"id": "SpringQuarry-plant-727",
 "kind": "leafy",
 "at": [
 2984.8,
@@ -7426,7 +7387,7 @@
 "tall": 2.04
 },
 {
-"id": "SpringQuarry-plant-731",
+"id": "SpringQuarry-plant-728",
 "kind": "leafy",
 "at": [
 1054.2,
@@ -7436,7 +7397,7 @@
 "tall": 2.07
 },
 {
-"id": "SpringQuarry-plant-732",
+"id": "SpringQuarry-plant-729",
 "kind": "fern",
 "at": [
 1507.1,
@@ -7446,7 +7407,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-733",
+"id": "SpringQuarry-plant-730",
 "kind": "fern",
 "at": [
 -2730.7,
@@ -7456,7 +7417,7 @@
 "tall": 0.68
 },
 {
-"id": "SpringQuarry-plant-734",
+"id": "SpringQuarry-plant-731",
 "kind": "palm",
 "at": [
 679.0,
@@ -7466,7 +7427,7 @@
 "tall": 2.01
 },
 {
-"id": "SpringQuarry-plant-735",
+"id": "SpringQuarry-plant-732",
 "kind": "fern",
 "at": [
 -1641.5,
@@ -7476,7 +7437,7 @@
 "tall": 0.87
 },
 {
-"id": "SpringQuarry-plant-736",
+"id": "SpringQuarry-plant-733",
 "kind": "leafy",
 "at": [
 -2168.6,
@@ -7486,7 +7447,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-737",
+"id": "SpringQuarry-plant-734",
 "kind": "banana",
 "at": [
 1810.2,
@@ -7496,7 +7457,7 @@
 "tall": 5.22
 },
 {
-"id": "SpringQuarry-plant-738",
+"id": "SpringQuarry-plant-735",
 "kind": "fern",
 "at": [
 2622.2,
@@ -7506,7 +7467,7 @@
 "tall": 1.01
 },
 {
-"id": "SpringQuarry-plant-739",
+"id": "SpringQuarry-plant-736",
 "kind": "fern",
 "at": [
 3206.7,
@@ -7516,7 +7477,7 @@
 "tall": 0.86
 },
 {
-"id": "SpringQuarry-plant-740",
+"id": "SpringQuarry-plant-737",
 "kind": "leafy",
 "at": [
 430.5,
@@ -7526,7 +7487,7 @@
 "tall": 1.05
 },
 {
-"id": "SpringQuarry-plant-741",
+"id": "SpringQuarry-plant-738",
 "kind": "fern",
 "at": [
 2925.3,
@@ -7536,7 +7497,7 @@
 "tall": 1.17
 },
 {
-"id": "SpringQuarry-plant-742",
+"id": "SpringQuarry-plant-739",
 "kind": "leafy",
 "at": [
 -152.6,
@@ -7546,7 +7507,7 @@
 "tall": 1.21
 },
 {
-"id": "SpringQuarry-plant-743",
+"id": "SpringQuarry-plant-740",
 "kind": "palm",
 "at": [
 2382.8,
@@ -7556,7 +7517,7 @@
 "tall": 2.16
 },
 {
-"id": "SpringQuarry-plant-744",
+"id": "SpringQuarry-plant-741",
 "kind": "fern",
 "at": [
 3463.6,
@@ -7566,7 +7527,7 @@
 "tall": 0.83
 },
 {
-"id": "SpringQuarry-plant-745",
+"id": "SpringQuarry-plant-742",
 "kind": "shrub",
 "at": [
 -2665.6,
@@ -7576,7 +7537,7 @@
 "tall": 1.82
 },
 {
-"id": "SpringQuarry-plant-746",
+"id": "SpringQuarry-plant-743",
 "kind": "tallpalm",
 "at": [
 -2921.1,
@@ -7586,7 +7547,7 @@
 "tall": 10.86
 },
 {
-"id": "SpringQuarry-plant-747",
+"id": "SpringQuarry-plant-744",
 "kind": "leafy",
 "at": [
 2863.0,
@@ -7596,7 +7557,7 @@
 "tall": 1.71
 },
 {
-"id": "SpringQuarry-plant-748",
+"id": "SpringQuarry-plant-745",
 "kind": "leafy",
 "at": [
 2344.3,
@@ -7606,7 +7567,7 @@
 "tall": 1.94
 },
 {
-"id": "SpringQuarry-plant-749",
+"id": "SpringQuarry-plant-746",
 "kind": "fern",
 "at": [
 -376.6,
@@ -7616,7 +7577,7 @@
 "tall": 0.9
 },
 {
-"id": "SpringQuarry-plant-750",
+"id": "SpringQuarry-plant-747",
 "kind": "fern",
 "at": [
 1649.9,
@@ -7626,7 +7587,7 @@
 "tall": 0.83
 },
 {
-"id": "SpringQuarry-plant-751",
+"id": "SpringQuarry-plant-748",
 "kind": "shrub",
 "at": [
 -758.8,
@@ -7636,7 +7597,7 @@
 "tall": 1.66
 },
 {
-"id": "SpringQuarry-plant-752",
+"id": "SpringQuarry-plant-749",
 "kind": "fern",
 "at": [
 397.6,
@@ -7646,7 +7607,7 @@
 "tall": 0.96
 },
 {
-"id": "SpringQuarry-plant-753",
+"id": "SpringQuarry-plant-750",
 "kind": "shrub",
 "at": [
 -1841.0,
@@ -7656,7 +7617,7 @@
 "tall": 1.56
 },
 {
-"id": "SpringQuarry-plant-754",
+"id": "SpringQuarry-plant-751",
 "kind": "fern",
 "at": [
 -1679.3,
@@ -7666,7 +7627,7 @@
 "tall": 0.73
 },
 {
-"id": "SpringQuarry-plant-755",
+"id": "SpringQuarry-plant-752",
 "kind": "shrub",
 "at": [
 -3502.1,
@@ -7676,7 +7637,7 @@
 "tall": 1.2
 },
 {
-"id": "SpringQuarry-plant-756",
+"id": "SpringQuarry-plant-753",
 "kind": "leafy",
 "at": [
 -2953.3,
@@ -7686,7 +7647,7 @@
 "tall": 1.33
 },
 {
-"id": "SpringQuarry-plant-757",
+"id": "SpringQuarry-plant-754",
 "kind": "tree",
 "at": [
 -617.4,

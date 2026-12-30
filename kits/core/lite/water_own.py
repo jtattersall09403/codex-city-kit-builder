@@ -19,7 +19,7 @@ if __package__: from .mesh import Mesh; from .water import COLOUR, U, Spot, WADE
 else: sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from lite.mesh import Mesh; from lite.water import COLOUR, U, Spot, WADE, pool, way_out
 
 # units a second, by kind: (slowest, usual, fastest) of the measured page
-SPEED = {'channel': (86, 107, 120), 'chute': (206, 250, 319), 'wall': (79, 92, 106), 'fall': (206, 319, 499), 'sap': (10, 22, 31)}
+SPEED = {'channel': (86, 107, 120), 'chute': (206, 250, 319), 'wall': (79, 92, 106), 'fall': (206, 319, 499), 'sap': (10, 28, 31)}
 _arr = lambda v: np.asarray(v, float)
 
 
@@ -72,7 +72,7 @@ class Own(Spot):
 def channel(path, wide, deep, name, speed=None, colour='clear', white=1.):
     """Water in a cut bed. path: the middle of its surface, downstream, level or falling up to 1 in 6. white: how much foam, 0 to 1.5 (0: a lazy ditch)."""
     L = smooth(path, turn=max(.5, wide/2+.35)); f = abs(L[-1, 2]-L[0, 2])/np.linalg.norm((L[-1]-L[0])[:2]); v = speed or float(np.clip(SPEED['channel'][1]+80*f, *SPEED['channel'][::2])); e = .05
-    S = [sheet('water', L, wide+2*e, v, 7.0, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, wide+2*e, v, 1.72*v/107, 'white', (.10*white, .42*white, .5*white, .42*white, .30*white), 5, lift=.025, colour=colour, order=1, edge=.35, tiles_across=max(1, round(wide/1.3)))]
+    S = [sheet('water', L, wide+2*e, v, 7.0, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, wide+2*e, v, 1.72*v/107, 'whitefall', (.30*white, .48*white, .52*white, .50*white, .45*white), 5, lift=.025, colour=colour, order=1, edge=.35, tiles_across=max(1, round(wide/1.3)))]
     c = Own('channel', name, S, wide=wide, deep=deep, over=.10, slope=round(float(f), 3), wade=deep <= WADE); c.line = L; F = L[-1]-L[0]; c.rows[0].update(type='creek flow', heading=round(math.degrees(math.atan2(F[0], F[1])) % 360, 1))
     if deep > .4 and abs(L[:, 2]-L[0, 2]).max() < .1 and min(np.ptp(L[:, 0]), np.ptp(L[:, 1])) < .1: lo, hi = L.min(0), L.max(0); w = np.where(np.ptp(L, axis=0)[:2] < .1, wide/2, 0); c.rows[0]['wet'] = [*(lo[:2]-w).round(3).tolist(), round(float(lo[2])-deep, 3), *(hi[:2]+w).round(3).tolist(), round(float(hi[2]), 3)]          # a straight, level run that a player wades: its box is wet
     return c
@@ -81,19 +81,19 @@ def channel(path, wide, deep, name, speed=None, colour='clear', white=1.):
 def chute(path, wide, deep, name, colour='clear', speed=None):
     """Water down a slope steeper than 1 in 6: it quickens from a channel's speed to a fall's. End it over a basin or on a channel's head."""
     L = smooth(path, .3, .35); lo, hi = speed or (SPEED['channel'][1], SPEED['chute'][1]); q = (lo, (lo+hi)/2, hi); w = wide+.10; tile = 2.2
-    S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'whitefall', (.25, .45, .60, .60), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
+    S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'whitefall', (.50, .66, .78, .80), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
     c = Own('chute', name, S, wide=wide, deep=deep, over=.18); c.line = L; c.rows[0].update(type='creek flow', heading=round(math.degrees(math.atan2(L[-1, 0]-L[0, 0], L[-1, 1]-L[0, 1])) % 360, 1)); return c
 
 
 def wet_wall(path, wide, name, out=(0, -1, 0), colour='clear', speed=None):
     """A film of water down a wall or a root: the line runs on its face, `out` is the way the face looks."""
-    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'fluid', (.10, .85, .95, .85, .3), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .5, .6, .5, .2), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
+    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'fluid', (.15, .62, .70, .66, .4), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .30, .38, .34, .2), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
     return Own('trickle', name, S, wide=float(np.max(wide)), thick=.05)
 
 
-def sap(path, wide, name, out=(0, 0, 1), speed=None, thick=.06, bead=True):
+def sap(path, wide, name, out=(0, 0, 1), speed=None, thick=.10):
     """Thick sap that runs, on a floor in a groove (out up) or down a root (out the way its face looks): slow, whole, rounded, its glow in itself. A pool of it is the Hist's sap plane, not this."""
-    L = smooth(path, .25, .3); v = speed or SPEED['sap'][1]; w = np.atleast_1d(wide); S = [sheet('sap', L, w, v, 1.4, 'sap', (0, .9, 1, 1, 1, 1, 1, 1, 1, .9, 0), 7, up=out, lift=-.03, bow=thick+.02, edge=0., drift=None, colour='sap'), sheet('light', L, w*.7, v*1.0, .9, 'glint', (0, .5, .5, 0), 5, up=out, lift=.004, bow=thick, order=1, shift=(.4, .2), drift=None, colour='sap')]
+    L = smooth(path, .25, .3); v = speed or SPEED['sap'][1]; w = np.atleast_1d(wide); S = [sheet('sap', L, w, v, 1.4, 'sap', (0, .9, 1, 1, 1, 1, 1, 1, 1, .9, 0), 7, up=out, lift=-.04, bow=thick+.03, edge=0., drift=None, colour='sap'), sheet('light', L, w*.7, v*1.0, .9, 'glint', (0, .5, .5, 0), 5, up=out, lift=.004, bow=thick, order=1, shift=(.4, .2), drift=None, colour='sap')]
     return Own('sap', name, S, wide=float(w.max()), thick=thick)
 
 
