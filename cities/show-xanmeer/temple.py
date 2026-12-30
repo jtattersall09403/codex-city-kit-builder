@@ -32,9 +32,10 @@ def outdoors():
     n = 41; s = .2/.30
     for g in (-1, 1): x = g*(U+.31); y = front-.30*(z-.95)/.203; P.put(outside.newel, (x, y, .72), 0., w=.86, h=.95, seed=2+g); P.put(carved.head, (x, y-.30, 1.62), 0., L=1.55, seed=1); P.put(fittings.cold_brazier, (g*(U+1.1), front+.85, z), 0.)
     P.put(outside.house, (0, .55*U, z), 0., w=round(5*U, 4), d=round(3*U, 4), h=2.9, doors=((0, .5),), blind=((0, .14), (0, .86), (1, .5), (3, .5)), who='old', state='worn', crown='eye', parapet=.42)
+    for x_, y_, a_, L_ in ((-2.5*U, .55*U-1.5*U-.13, 0., 5*U), (2.5*U+.13, .55*U-1.5*U, math.pi/2, 3*U), (-2.5*U-.13, .55*U+1.5*U, -math.pi/2, 3*U)): P.put(outside.frieze, (x_, y_, z+2.36), a_, L=round(L_, 4), H=.50)
     P.door('temple-top', (0, .55*U-1.5*U-.10, z), 0., 'into the hall under the temple')
     for x, y, zz, n_, q in ((-9.6, -15.4, -1.1, 11, 1), (-12.4, -13.2, -1.3, 8, 2), (14.8, 2.2, -1.2, 8, 3), (-8.2, -11.2, .9, 6, 4), (-13.8, -9.4, -1.0, 9, 1), (-11.0, -17.2, -2.0, 9, 3)): P.put(ruins.tumble, (x, y, zz), q*1.3, n=n_, seed=q, w=3.6, d=2.8, big=1.1)
-    for t, x, L, q, side in ((2, 2.3, 4.2, 1, 0), (3, -8.6, 4.8, 2, 0), (3, 3.4, 4.6, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3), (2, -6.6, 2.6, 9, 0), (1, 3.6, 5.2, 10, 0), (1, -4.2, 2.4, 11, 0), (4, 3.4, 2.8, 12, 0), (2, 7.0, 3.6, 13, 0), (3, 4.4, 3.2, 15, 1), (2, 2.2, 4.0, 16, 1), (4, 1.4, 3.0, 17, 1), (3, -7.6, 3.4, 18, 1)):
+    for t, x, L, q, side in ((2, 2.3, 2.2, 1, 0), (3, -8.6, 2.4, 2, 0), (3, 5.4, 2.4, 3, 0), (2, -5., 5., 4, 1), (3, 1., 4., 5, 1), (1, -9., 5., 6, 1), (4, -6., 3.2, 7, 0), (2, -4., 6., 8, 3), (1, 3.6, 2.6, 10, 0), (4, 3.4, 1.8, 12, 0), (3, 4.4, 3.2, 15, 1), (2, 2.2, 4.0, 16, 1), (4, 1.4, 3.0, 17, 1), (3, -7.6, 3.4, 18, 1)):
         w_, d_ = STEPS[t]; half = (d_ if side % 2 == 0 else w_)/2*U; a = side*math.pi/2; c, s_ = math.cos(a), math.sin(a); P.put(outside.wall_creeper, (c*x+s_*half, s_*x-c*half, .9-2*H+t*H), a, L=L, h=H, seed=q)
     # the priests' house on its own low step, roofless, and the way to it
     X, Y = CAMP; base = BASE; h = 1.22; q = 5

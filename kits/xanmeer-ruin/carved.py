@@ -86,6 +86,8 @@ def head(kind='reptile', L=1.3, tris=None, way=None, whole=False, seed=1):
         for i in range(5): a = math.pi*(.02+.115*i); c, s = math.sin(a), math.cos(a); F = np.minimum(F, box(Q, (.36*c*.86+.02, -.01-.012*i, .52+.40*s), (.11, .14, .34), .025, np.array([[s, 0, c], [0, 1, 0], [-c, 0, s]])))        # the feather ruff
         return F*L
     w = .62*L if not croc else .30*L; m = sculpt(f, (-w, -1.04*L, -.04*L), (w, .02*L, (1.02 if not croc else .74)*L), L/(88 if not croc else 120), tris or (2600 if not croc else 14000), rough=.0022*L if not croc else .0007*L, open_=None if croc or whole else 3, seed=seed, mat='XanCarve' if L > 1.2 else SLAB)
+    if L > 5:                      # on a colossus the blocks are twice the size, so that their joints are seen from the sea
+        m.parts['XanCarve'] = [(P, UV*.46, C, N) for P, UV, C, N in m.parts['XanCarve']]
     if croc:                       # its teeth are single stones, without hide or joints
         P, UV, C, N = m.parts['XanCarve'][0]; q = P.mean(1)/L; q[:, 0] = abs(q[:, 0]); d = np.full(len(q), 9.)
         for i in range(10): u = .34+.066*i; w_ = .21-.080*(u-.36)/.63; d = np.minimum(d, np.minimum(bar(q, (w_-.022, -u, .275), (w_-.014, -u, .205+.02*(i % 3)), .024, .006), bar(q, (w_-.030, -u-.033, .105), (w_-.022, -u-.033, .17-.02*(i % 2)), .021, .006)))
@@ -112,7 +114,7 @@ def serpent(h=3.66, w=.80, coils=2.6, tris=3400, seed=1, big=1., thick=1., low=0
     m = sculpt(f, (-w*.95-.15*(thick-1), -w*.62-.75*big, .5), (w*.95+.15*(thick-1), w*.95+.1*(thick-1), h-.42), .036, tris, rough=.002, seed=seed); import random; from stones import block
     # its skin is the carved scales of the sheet, laid along it
     P, UV, C, N = m.parts[SLAB][0]; mid = P.mean(1); d, i = T.query(mid); g = d < thick*(.055+.105*np.clip(t[i]*3.2, 0, 1)); g &= np.linalg.norm(mid-H-np.array((0, -.25, .1))*big, axis=1) > .42*big; k = i[g]; tan = C_[np.minimum(k+1, 419)]-C_[np.maximum(k-1, 0)]; tan /= np.linalg.norm(tan, axis=1)[:, None]; out = C_[k]*(1, 1, 0); out /= np.linalg.norm(out, axis=1)[:, None]; side = np.cross(tan, out); v0, v1, _ = look.BAND['scales']; Q = P[g]-C_[k][:, None]
-    a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C[~g], N[~g]); m._put('XanTrim', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))/2.2, v0+(v1-v0)*np.clip(np.abs(a)/math.pi, .03, .97)], -1), C[g], N[g])
+    a = np.arctan2((Q*side[:, None]).sum(-1), (Q*out[:, None]).sum(-1)); a = np.where(np.ptp(a, axis=1)[:, None] > math.pi, np.where(a < 0, a+math.tau, a), a); m.parts[SLAB][0] = (P[~g], UV[~g], C[~g], N[~g]); m._put('XanCarve', P[g], np.stack([(s[k][:, None]+(Q*tan[:, None]).sum(-1))*.42, a*.155*thick*.42], -1), C[g]*1.06, N[g])
     R = random.Random(seed)
     for z0, o, q in ((0, .42, .30), (.30, .24, .26), (h-.62, .10, .18), (h-.44, .28, .18), (h-.26, .48, .26)): block(m, (0, 0, z0), (w+o, w+o, q), None, .045, 'd', R=R)
     m.solid((0, 0, h/2), (w*1.3, w*1.3, h)); return weather(m)
@@ -143,9 +145,9 @@ def idol(h=5.2, pose='knees', lean=0., roll=0., tris=7500, seed=1):
     def frame(P0, ex, ez, w_, h_, panel, b=.030):        # a panel in low relief inside a border of signs, on a flat face of the seat: seen when a god lies on its face
         P0, ex, ez = (np.asarray(v, float) for v in (P0, ex, ez)); n_ = np.cross(ex, ez)*.004*h; at = lambda x, z: P0*h+ex*x*h+ez*z*h+n_
         for name, x0, x1, z0, z1, turn in (('glyph', 0, w_, h_-b, h_, 0), ('glyph', 0, w_, 0, b, 0), ('meander', 0, b, b, h_-b, 1), ('meander', w_-b, w_, b, h_-b, 1)):
-            v0, v1, t_ = look.BAND[name]; q = [at(x0, z0), at(x1, z0), at(x1, z1), at(x0, z1)]; k = t_/(b*h)/4*(x1-x0 if not turn else z1-z0)*h; m.quad('XanTrim', *q, [(0, v0), (k, v0), (k, v1), (0, v1)] if not turn else [(0, v1), (0, v0), (k, v0), (k, v1)], 1.02)
+            v0, v1, t_ = look.BAND[name]; q = [at(x0, z0), at(x1, z0), at(x1, z1), at(x0, z1)]; k = t_/(b*h)/4*(x1-x0 if not turn else z1-z0)*h; m.quad('XanTrim', *q, [(0, v0), (k, v0), (k, v1), (0, v1)] if not turn else [(0, v1), (0, v0), (k, v0), (k, v1)], 1.5)
         nn = max(1, round((w_-2*b)/((h_-2*b)*.5)))
-        for i in range(nn): x0, y0, x1, y1 = look.PANEL[panel[i % len(panel)]]; a0, a1 = b+(w_-2*b)*i/nn, b+(w_-2*b)*(i+1)/nn; m.quad('XanRelief', at(a0, b), at(a1, b), at(a1, h_-b), at(a0, h_-b), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.)
+        for i in range(nn): x0, y0, x1, y1 = look.PANEL[panel[i % len(panel)]]; a0, a1 = b+(w_-2*b)*i/nn, b+(w_-2*b)*(i+1)/nn; m.quad('XanRelief', at(a0, b), at(a1, b), at(a1, h_-b), at(a0, h_-b), [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.45)
     frame((.225, .2305, .10), (-1, 0, 0), (0, 0, 1), .45, .405, ('serpent', 'maze', 'tree'))                       # the back of the seat
     for g in (-1, 1): frame((g*.2505, -.195 if g > 0 else .235, .025), (0, g, 0), (0, 0, 1), .43, .12, ('maze',))         # its sides
     if max(abs(lean), abs(roll)) > .5: frame((-.24, .23, -.0005), (1, 0, 0), (0, -1, 0), .48, .42, ('keeper', 'tree', 'serpent'))      # and what stood on the ground

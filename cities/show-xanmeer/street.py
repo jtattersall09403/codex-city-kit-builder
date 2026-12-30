@@ -62,7 +62,7 @@ def outdoors():
     # the second row: the cooks' open front, the elder's house beside the water, a garden step, the upper stair
     P.put(outside.loggia, (-11*U, Y2, z), 0., L=u(7.4), d=u(3), crown='wave', bays=4, seed=5)
     house(-3.6, WF[0]/U, Y2, z, h2, 'eye', doors=((0, .34),), windows=((0, .70), (1, .30, 1.15, .8, .9)), walls=(0, 1, 3), seed=4); P.door('elder', ((-3.6+.34*(WF[0]/U+3.6))*U, Y2-.12, z), 0., "into the elder's house")
-    P.put(fittings.hearth, (-9.2*U, Y2+2.7, z+.02), 0., w=1.35)
+    P.put(fittings.hearth, (-9.2*U, Y2+2.7, z+.02), 0., w=1.35, uprights=True)
     P.put(outside.tier, (8.0*U, Y2, z), 0., L=u(3), h=S, who='sleeper', band='wave'); P.put(outside.tier, (8.0*U, Y2+5.5, z), -math.pi/2, L=5.5, h=S, who='sleeper'); P.put(outside.tier, (W, Y2, z), math.pi/2, L=5.5, h=S, who='sleeper'); P.put(outside.paving, (8.0*U+.1, Y2+.1, z+S-.02), 0., w=u(2.9), d=5.4)
     P.put(outside.flight, (6.4*U, Y2+5.45, z), 0., w=u(1.7), h=S, cheeks=.42, who='sleeper', seed=2)
     z3 = z+S
@@ -112,7 +112,7 @@ def outdoors():
         P.put(outside.newel, (s*(W-.4), RIVER+.7, Q), 0., who='sleeper'); P.put(outside.kerb, (s*W-(0 if s > 0 else 0), Y3 if s > 0 else Y3+12, z3), s*math.pi/2, L=12., h=.5, w=.42, seed=3)
     P.put(outside.tier, (W, Y3+12, z3-1.22), math.pi, L=round(2*W, 4), h=1.22, who='sleeper')
     for x, y, zz, L, q in ((-10.6, Y1, Q, 2.6, 1), (.6, Y1, Q, 2.0, 2), (9.0, Y1, Q, 3.0, 3), (-9.0, Y2, z, 3.4, 4), (.6, Y2, z, 2.2, 5), (8.4, Y2, z, 3.2, 6), (-8.6, Y3, z3, 3.0, 7)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.95)
-    for x, y, zz, L, q in ((-6.4, Y2, z, 2.8, 8), (-4.6, Y2, z, 2.2, 9), (-1.6, Y2, z, 2.4, 10), (-7.0, Y1, Q, 2.6, 11), (-2.4, Y1, Q, 2.4, 12), (5.2, Y1, Q, 2.8, 13), (-3.6, Y3, z3, 2.6, 14), (5.4, Y2, z, 2.6, 15)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.85)
+    for x, y, zz, L, q in ((-6.4, Y2, z, 2.8, 8), (-4.6, Y2, z, 2.2, 9), (-1.6, Y2, z, 2.4, 10), (-7.0, Y1, Q, 2.6, 11), (-2.4, Y1, Q, 2.4, 12), (5.2, Y1, Q, 2.8, 13), (-3.6, Y3, z3, 2.6, 14), (5.4, Y2, z, 2.6, 15)): P.put(outside.wall_creeper, (x*U, y-.16, zz+.55), 0., L=L, h=S, seed=q, full=.9, long=True)
     P.put(shade, (-6.2*U, Y2-1.9, z), .0, w=3.0, l=2.4, dye='red', seed=5)
     for x, y, zz, q in ((-10.4*U, RIVER+2.2, Q, 1), (9.7*U, Y1-1.6, Q, 2)): P.put(outside.blocks, (x, y, zz), .15*q, nx=2, ny=1, nz=2, seed=q+4)
     for x, y, zz in ((-18.5, Y1-.62, Q), (-6.0, RIVER+.62, Q), (3.7, Y1-.62, Q), (15.2, RIVER+.62, Q), (-11.55, Y1+4.7, z), (-1.9, Y1+5.75, z), (13.6, Y1+5.75, z), (14.9, Y3+.6, z3)):
@@ -121,9 +121,17 @@ def outdoors():
     for i, (x, y, zz, w_, dye) in enumerate(((-8.3*U, Y1, Q, 1.3, 'jade'), (-7.2*U, Y1, Q, 1.1, 'red'), (-.2*U, Y1, Q, 1.2, 'straw'), (.7*U, Y1, Q, 1.0, 'red'), (8.6*U, Y1, Q, 1.3, 'jade'), (-6.8*U, Y2, z, 1.2, 'red'), (-5.9*U, Y2, z, 1.1, 'straw'), (.2*U, Y2, z, 1.2, 'jade'), (-8.4*U, Y3, z3, 1.3, 'red'))): P.put(outside.drape, (x, y, zz+S-.22), 0., w=w_, dye=dye, seed=1+i % 3, front=(.62, .8, .5)[i % 3])
     P.land = land; P.ground = ground(land, (-52, -46), (52, 50)); jungle(P, land, (-52, RIVER-1), (52, 50), lambda x, y: max(abs(x)-W-1.8, y-Y3-13.8) if y > RIVER+1 else abs(x)-W-1.8, tries=2600, seed=8, trees=.40, belt=1.6)
     for x, y, zz, L, d in ((WF[0]-1.6, Y1-.0, Q+S+.5, 1.5, 1.3), (WF[1]+.1, Y1-.0, Q+S+.4, 1.6, 1.1), (WF[0]-1.4, Y2, z+S+.5, 1.3, 1.2), (WF[1]+.1, Y2, z+S-.05, 1.8, 1.0)): P.put(outside.wall_creeper, (x, y-.12, zz-S), 0., L=L, h=S, seed=int(x*3) % 7, full=.9)      # green where the spray falls
-    for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.72), (10.6*U, RIVER+.72), Q, 9, 12)): seam(P, a, b, zz, n, q)
+    for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.6*U, Y2-.12), (-4.2*U, Y2-.12), z, 12, 13), ((-10.4*U, Y1+5.75), (-3.8*U, Y1+5.75), z, 10, 14), ((-10.8*U, RIVER+.72), (10.6*U, RIVER+.72), Q, 9, 12)): seam(P, a, b, zz, n, q)
     P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-8.75*U, Y2-3.0, z+1.75), (fx-4, Y2-1.2, z+.9), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
     P.z, P.z3, P.top, P.o, P.fx = z, z3, top, o, fx; return P
+
+
+def niche_panel(which='keeper', w=.44, h=.92):
+    """A carved panel let into the back of a niche."""
+    from lite.mesh import Mesh
+    m = Mesh(); x0, y0, x1, y1 = look.PANEL[which]
+    for g in (-1, 0, 1): m.quad('XanRelief', *[(g*(w-.04)+x*w*.45, 0, z) for x, z in ((-1, 0), (1, 0), (1, h), (-1, h))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.05)
+    return m
 
 
 def room(name, mods, doors, windows=(), east=(), seed=1, **walls):
@@ -139,7 +147,7 @@ def room(name, mods, doors, windows=(), east=(), seed=1, **walls):
 def carver():
     P, x = room('CarverShop', 5, (.36,), ((.74, 1.05, 1.1, .95),), seed=31, n=dict(niches=((1.5, 1.05, 1.1, .8, .36), (6.4, 1.05, .8, .8, .36)))); L, d = P.L, P.d
     P.door('carver-in', (x, 0, 0), math.pi, 'out to the quay'); P.put(fittings.counter, (4.9, 2.55, 0), math.pi/2+math.pi, L=2.3, as_='counter'); P.put(fittings.shelf, (L-1.35, d, 0), 0., L=2.0, boards=3, as_='shelf-1'); P.put(fittings.shelf, (L, d-2.6, 0), -math.pi/2, L=1.7, boards=2, foot=.8, as_='shelf-2')
-    P.put(outside.newel, (3.98, d-1.0, 0), .35, w=.62, h=.62, who='sleeper'); P.put(carved.head, (3.86, d-.68, .62), .35, L=.78, tris=1400); P.put(ruins.tumble, (1.15, d-.75, 0), .2, w=1.1, d=.9, n=5, big=.42, seed=4); P.put(fittings.hearth, (2.6, d-1.35, 0), 0., w=1.05); P.fires[-1].update(kind='cook', width=.57)
+    P.put(outside.newel, (3.98, d-1.0, 0), .35, w=.62, h=.62, who='sleeper'); P.put(carved.head, (3.86, d-.68, .62), .35, L=.78, tris=1400); P.put(ruins.tumble, (1.15, d-.75, 0), .2, w=1.1, d=.9, n=5, big=.42, seed=4); P.put(fittings.workpiece, (.62, d-1.62, 0), 1.2); P.put(fittings.hearth, (2.6, d-1.35, 0), 0., w=1.05, uprights=True); P.fires[-1].update(kind='cook', width=.57)
     P.use('sell', (6.5, 2.55, 0), (.9, 1.2), 'the counter'); P.use('buy', (3.7, 2.0, 0), (1., 1.2), 'the counter'); P.use('carve', (1.2, 2.40, 0), (1.0, 1.0), 'the carver'); P.info.update(title="The carver's shop", kind='shop', about='A carver of the Stone-Sleepers works at a head for the stair and sells rope, lamps, arrows and picks to people who go up to the mesa.', holder='the carver', who='the carver', sleeps=0, open='by day', gives=[dict(kind='trade', what='picks, rope, lamps, arrows, river fish and stone beads', new=True, at=['counter']), dict(kind='work', what='a grindstone', new=True, at=['grind'])], people=[dict(who='the carver', at='counter', side='back', does='sells')], lives=[])
     P.lights.append(dict(kind='daylight', at=[x, .8, 1.6], radius=4., strength=.8, colour=[.9, .95, 1.], shadow=False, fixture='the open door', watts=50, size=.5)); P.views = {'in the carver\'s shop': ((x-.3, .55, 1.65), (6.2, d, 1.1), 16), 'from behind the counter': ((L-.6, .7, 1.65), (1.2, d-.6, 1.0), 16)}; return P
 
@@ -148,14 +156,16 @@ def sleepers():
     n = WF[0]/U+3.4; P, x = room('SleepersHouse', n, (.30,), ((.62, 1.15, .62, .82), (.85, 1.15, .62, .82)), seed=41, n=dict(niches=tuple((v, 1.0, .5, .5, .3) for v in (1.5, 4.6, 7.8, 9.6)))); L, d = P.L, P.d
     P.door('sleepers-in', (x, 0, 0), math.pi, 'out to the quay')
     for i, a in enumerate((1.55, 4.5, 7.45)): P.put(fittings.bed_ledge, (a, d, 0), 0., L=2.6, seed=1+i, as_=f'ledge-{i+1}', role='berth')
-    P.put(fittings.hearth, (6.55, 1.9, 0), 0., w=1.35); P.put(fittings.bench, (0, 2.0, 0), math.pi/2, L=2.0, as_='seat-1', role='seat'); P.put(fittings.shelf, (L, 2.75, 0), -math.pi/2, L=2.0, boards=3, as_='shelf-1')
+    P.put(fittings.peg_rail, (3.0, d, 1.95), 0., L=1.5); P.put(fittings.peg_rail, (6.1, d, 1.95), 0., L=1.2, n=5, seed=2); P.put(fittings.hearth, (6.55, 1.9, 0), 0., w=1.35, uprights=True); P.put(fittings.bench, (0, 2.0, 0), math.pi/2, L=2.0, as_='seat-1', role='seat'); P.put(fittings.shelf, (L, 2.75, 0), -math.pi/2, L=2.0, boards=3, as_='shelf-1')
     P.use('cook', (6.55, .8, 0), (1.2, .7), 'supper'); P.use('sleep', (4.3, d-1.75, 0), (6., .8), 'sleep'); P.use('sit', (8.5, 2.0, 0), (1.4, 1.4), 'supper'); P.info.update(title="The sleepers' house", about='Three quarrymen sleep here on ledges of stone, each with a neck-stone that has worn to his shape.', holder='the quarrymen', who='three quarrymen', sleeps=3, gives=[dict(kind='training', what='two-handed weapons to Journeyman, from the oldest of the three', new=True, at=['seat-1']), dict(kind='container', what='a locked chest at the foot of a ledge', new=True, at=['chest'])], people=[dict(who='the oldest quarryman', at='table', side='front', does='rests')], lives=[dict(who=w, use='berth', at=f'ledge-{i+1}') for i, w in enumerate(('the oldest quarryman', 'his brother', 'the apprentice'))])
     P.views = {'in the sleepers\' house': ((x-1.6, .6, 1.65), (7.4, d, .8), 16), 'from the ledges': ((L-.7, d-1.5, 1.6), (1.5, .8, .9), 16)}; return P
 
 
 def elder():
     n = WF[0]/U+3.6; P, x = room('ElderHouse', n, (.34,), ((.70, 1.15, .62, .82),), ((.30, 1.15, .8, .9),), seed=51, n=dict(niches=((2.0, .9, 1.3, 1.1, .42), (5.6, .9, 1.3, 1.1, .42)))); L, d = P.L, P.d
-    P.door('elder-in', (x, 0, 0), math.pi, 'out to the middle street'); P.put(fittings.bed_ledge, (0, 3.2, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.hearth, (5.6, 2.35, 0), 0., w=1.35); P.put(relics.offering_shelf, (L-1.5, d, 0), 0., w=2.2, as_='offerings'); P.put(fittings.basin, (L-.62, 2.5, 0), math.pi/2, w=1.5, d=1.0)
+    P.door('elder-in', (x, 0, 0), math.pi, 'out to the middle street'); P.put(fittings.bed_ledge, (0, 3.2, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.hearth, (5.6, 2.35, 0), 0., w=1.35, uprights=True); P.put(relics.offering_shelf, (L-1.5, d, 0), 0., w=2.2, as_='offerings'); P.put(fittings.basin, (L-.62, 2.5, 0), math.pi/2, w=1.5, d=1.0)
+    for q_, x_ in enumerate((2.0, 5.6)): X0, Y0, X1, Y1_ = look.PANEL[('keeper', 'serpent')[q_]]; P.put(niche_panel, (x_, d+.405, .98), 0., which=('keeper', 'serpent')[q_])
+    P.put(outside.bed, (L-.62, 1.15, 0), math.pi/2, L=1.1, w=.62, h=.36); P.plants += [dict(id=f'elder-fern-{i+1}', kind='fern', at=[round(L-.62, 2), round(.85+.55*i, 2), .30], tall=.6, wide=.8, fixture='built in', why='ferns she waters from the basin') for i in range(2)]
     P.use('cook', (5.6, 1.3, 0), (1.2, .7), 'supper'); P.use('kneel', (7.5, 1.9, 0), (1.4, 1.4), 'hearing people'); P.use('listen-at', (3.75, 3.15, 0), (.8, .8), 'hearing people'); P.use('wait', (9.3, 2.9, 0), (1.6, .9), 'the elder trades old things'); P.use('trade', (L-1.6, d-1.4, 0), (1.6, .9), 'the elder trades old things'); P.info.update(title="The elder's house", about="The elder lives beside the falling water and can hear if it changes. She keeps a store of old bronze and jade and trades it only for things as old.", holder='the elder', who='the elder', sleeps=1, gives=[dict(kind='trade', what='old jade and bronze and one ceremonial spear, for things of equal age', new=True, at=['offerings']), dict(kind='rest', what='a guest bed', new=True, at=['guest'])], people=[dict(who='the elder', at='chair', side='front', does='listens to the water')], lives=[dict(who='the elder', use='berth', at='ledge-1')])
     P.put(fittings.oil_lamp, (1.52, d+.18, .9), 0.); P.put(fittings.oil_lamp, (5.12, d+.18, .9), 0.)
     P.views = {'in the elder\'s house': ((x-.9, .6, 1.65), (L-1.6, d, .9), 16), 'from her offerings': ((L-.7, d-.8, 1.65), (1.8, 1.2, .8), 16)}; return P

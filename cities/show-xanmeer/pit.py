@@ -97,11 +97,11 @@ CW, CD = 5*U, 3.2*U
 def cave():
     """The family's cave: one long room cut in the rock of the second bench."""
     P = Place('QuarryCave'); h = 2.9
-    P.chamber('Cave', CW, CD, h, 'rock', at=(0, 0), seed=71, band=None, s=dict(doors=((round(CW/2, 3),),)), n=dict(niches=((1.7, 1.0, 1.0, .8, .4), (CW-1.7, 1.0, 1.0, .8, .4))), beams=2); P.zone('A', (0, 0, 0), (CW, CD), h)
-    P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge'); P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth'); P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3, as_='shelf-1'); P.put(outside.pier, (CW/2-2.0, 3.0, 0), 0., h=h, w=.7, panel=None); P.put(outside.pier, (CW/2+2.0, 3.0, 0), 0., h=h, w=.7, panel=None)
+    P.chamber('Cave', CW, CD, h, 'rock', at=(0, 0), seed=71, band=None, s=dict(doors=((round(CW/2, 3),),)), n=dict(niches=((1.7, 1.0, 1.0, .8, .4), (CW-1.7, 1.0, 1.0, .8, .4))), e=dict(niches=((round(CD-3.6, 3), 1.0, .55, .60, .3),)), beams=0); P.zone('A', (0, 0, 0), (CW, CD), h)
+    P.door('cave-in', (CW/2, 0, 0), math.pi, 'out to the ledge'); P.put(fittings.bed_ledge, (0, 3.6, 0), math.pi/2, L=2.6, as_='ledge-1', role='berth'); P.put(fittings.bed_ledge, (CW, 3.6, 0), -math.pi/2, L=2.6, as_='ledge-2', role='berth'); P.put(fittings.shelf, (CW/2, CD, 0), 0., L=2.2, boards=3, as_='shelf-1'); P.put(fittings.joists, (0, 0, h-.005), 0., w=CW, d=CD, step=1.15, seed=3); P.put(fittings.peg_rail, (CW/2-1.95, CD, 1.9), 0., L=1.3, n=5); P.put(fittings.peg_rail, (CW, 1.45, 1.9), -math.pi/2, L=1.4, seed=2); P.put(outside.pier, (CW/2-2.0, 3.0, 0), 0., h=h, w=.7, panel=None); P.put(outside.pier, (CW/2+2.0, 3.0, 0), 0., h=h, w=.7, panel=None)
     P.use('sleep', (1.8, 3.4, 0), (1., 1.2), 'sleep'); P.use('eat', (CW/2, 2.7, 0), (2.0, 1.2), 'supper'); P.info = dict(title="The quarry family's cave", about='A quarryman, his wife and his brother live in a room that the first quarrymen cut. They sell picks and hammers at the door.', kind='home', by='the Argonians before the Duskfall', holder='the quarry family', who='the quarryman', sleeps=3, gives=[dict(kind='training', what='heavy armour to Journeyman, from the quarryman', new=True, at=['table']), dict(kind='trade', what='picks, hammers, torches and cut stone', new=True, at=['shelf-1'])], people=[dict(who='the quarryman', at='table', side='front', does='rests')], lives=[dict(who='the quarryman and his wife', use='berth', at='ledge-1'), dict(who='his brother', use='berth', at='ledge-2')])
     P.lights = [dict(kind='daylight', at=[CW/2, .8, 1.7], radius=5., strength=1., colour=[1., .95, .85], shadow=False, fixture='the open door', watts=90, size=.5)]
-    P.put(fittings.oil_lamp, (1.38, CD+.16, 1.0), 0.); P.put(fittings.oil_lamp, (CW-1.38, CD+.16, 1.0), 0.)
+    P.put(fittings.oil_lamp, (CW+.14, 3.6, 1.0), -math.pi/2); P.put(fittings.oil_lamp, (1.38, CD+.16, 1.0), 0.); P.put(fittings.oil_lamp, (CW-1.38, CD+.16, 1.0), 0.)
     P.views = {'in the cave': ((5.6, .8, 1.65), (2.9, 5.6, 1.0), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16)}; return P
 
 
@@ -127,6 +127,8 @@ def hall():
         n = 5
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(i % 3))
     for x, y, z, a, l_, q in ((4.35, 3.7, 0, -.5, 1.4, 3), (8.05, 4.35, 0, .45, 1.35, 4)): fallen_head(P, (x, y, z), a, l_, q)      # heads that broke off, with their faces to the door
+    for x, y, q, n_ in ((3.2, 2.3, 7, 7), (9.6, 3.9, 8, 7), (5.4, 1.9, 9, 5), (7.2, 5.6, 10, 6)): P.put(ruins.tumble, (x, y, 0), q*.9, n=n_, w=1.7, d=1.2, seed=q, big=.28)      # chips and grit
+    for x, y, q in ((HW/2-.75, 3.1*U, 5), (HW/2-.5, 4.0*U, 6), (HW/2-.8, 4.95*U, 7)): P.put(ruins.lianas, (x, y, h+3.0), 0., L=1.4, drop=3.4, n=8, seed=q)
     P.put(relics.tripod, (9.75, 2.0, 0), .4, h=3.0, spread=.95, drop=1.0, load='face', seed=3); P.put(relics.sledge, (8.9, 2.3, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
     for x, y in ((4.75, 3.35), (7.75, 3.25), (10.9, 3.5), (5.1, 10.9)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
     P.put(ruins.tumble, (5.2, 3.75, 0), .8, w=1.6, d=.9, n=7, big=.36, seed=8); P.put(ruins.tumble, (8.3, 3.9, 0), 2.1, w=1.8, d=.9, n=7, big=.4, seed=9)

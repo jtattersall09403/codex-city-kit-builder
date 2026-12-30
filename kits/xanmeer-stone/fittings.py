@@ -43,7 +43,7 @@ def counter(L=2.4, d=.62, h=.94, who='sleeper', seed=1):
     block(m, (0, .08, .40), (L-.46, d-.30, .07), None, .015, '', R=R, tone=.8); m.solid((0, 0, h-.06), (L, d, .12)); m.solid((0, -d/2+.12, (h-.12)/2), (L-.04, .30, h-.12)); m.solid((0, .08, .435), (L-.46, d-.3, .07)); m.top = h; return weather(m, damp=.2, green=0)
 
 
-def hearth(w=1.35, seed=1):
+def hearth(w=1.35, seed=1, uprights=False):
     """A square hearth of field stones set on edge, blackened within, a bank of ash, and two flat stones to stand a pot's feet on."""
     m = Mesh(); R = random.Random(f'hearth{w}{seed}'); s = .24
     for i in range(4):
@@ -52,7 +52,33 @@ def hearth(w=1.35, seed=1):
         m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
     for g in (-1, 1): block(m, (g*(w/2-s*.45), g*.05, .055), (s*1.0, .34, .09), rot(g*.12, .05*g), .04, 'd', R=R, rough=.25, tone=np.array([.62, .56, .52]))
     g = np.random.default_rng(seed); n = 9; r = w/2-s+.03; X, Y = np.meshgrid(np.linspace(-r, r, n), np.linspace(-r, r, n)); Z = .03+.05*np.clip(1-np.hypot(X, Y)/r, 0, 1)+.012*g.uniform(-1, 1, X.shape); C = np.clip(.30+.34*np.clip(np.hypot(X, Y)/r, 0, 1)+.10*g.uniform(-1, 1, X.shape), .1, 1)[..., None]*np.array([1., .97, .93]); m.grid('XanRock', np.stack([X, Y, Z], -1), np.stack([X, Y], -1)*.9, C)
+    if uprights:                # two standing stones with a bar across them, sooted on the fire's side, for whatever hangs over it
+        for g in (-1, 1): block(m, (g*(w/2-s*.42), .04, .05), (.22, .30, .58), rot(g*.10, .02*g), .045, 'd', R=R, rough=.22, tone=np.array([.66, .62, .58])*(1.05 if g > 0 else .95), taper=.12); m.solid((g*(w/2-s*.42), .04, .33), (.24, .32, .62))
+        craft.member(m, (-w/2-.02, .04, .665), (w/2+.02, .04, .665), .035, .035, look.BRONZE, 'bar')
     m.fire = ('hearth', (0, 0, .08), max(.85, w-2*s-.02)); return m
+
+
+def joists(w, d, step=.95, r=.15, seed=1):
+    """Round-edged timbers across a room under its slabs, a corner of the room at the origin and their backs at z 0. They run along y, each a little out of true."""
+    m = Mesh(); R = random.Random(f'joists{w}{d}{seed}'); n = max(2, round(w/step))
+    for i in range(n): x = w*(i+.5)/n+R.uniform(-.06, .06); craft.member(m, (x, .02, -r/2-.005), (x+R.uniform(-.04, .04), d-.02, -r/2-.005), r*R.uniform(.85, 1.1), r, look.WOOD, f'beam{i % 2}', seed=seed+i, col=.72)
+    return m
+
+
+def peg_rail(L=1.6, n=6, seed=1):
+    """A squared rail let into a wall at y 0 with turned pegs in it, its middle at the origin. A `goods` row or a held thing hangs on it."""
+    m = Mesh(); R = random.Random(f'pegs{L}{seed}'); craft.member(m, (-L/2, -.03, 0), (L/2, -.03, 0), .05, .11, look.WOOD, f'board{seed % 4}', seed=seed, col=.85)
+    for i in range(n): x = -L/2+.12+(L-.24)*i/(n-1)+R.uniform(-.015, .015); craft.pin(m, (x, -.05, 0), (x, -.17, .045), .014, look.WOOD, 'beam0')
+    for g in (-1, 1): block(m, (g*(L/2-.05), -.035, -.08), (.07, .075, .16), None, .010, '', 'XanMetal', .5, R)
+    return m
+
+
+def workpiece(seed=1):
+    """A block on two bearers that a carver has begun: the snout stands free, the rest is still marked stone, with chips under it. Its front is -y."""
+    import carved
+    m = Mesh(); R = random.Random(f'work{seed}'); [block(m, (g*.24, .02, 0), (.16, .74, .24), None, .03, 'd', R=R, rough=.12) for g in (-1, 1)]; block(m, (0, .10, .24), (.66, .52, .50), rot(.04), .03, '', R=R, rough=.22, tone=1.05); m.add(carved.head('reptile', .60, 1500), (0, .10, .27)); m.hulls = []
+    for i in range(14): a = R.uniform(0, math.tau); r = R.uniform(.38, .72); s = R.uniform(.03, .10); block(m, (r*math.cos(a), r*math.sin(a)-.1, 0), (s*1.5, s, s*.6), rot(a), s*.2, 'd', R=R, rough=.4, tone=1.1)
+    m.solid((0, .02, .37), (.72, .80, .74)); return m
 
 def shelf(L=1.8, boards=3, d=.44, gap=.46, foot=.52, seed=1):
     """Stone shelves on corbels, on a wall at y 0. The lowest is `foot` over the floor and `gap` clear under the next."""
@@ -83,4 +109,4 @@ def oil_lamp(r=.085, seed=1):
     m = Mesh(); R = random.Random(f'lamp{seed}'); block(m, (0, .01, 0), (r*4.2, r*3.4, .10), None, .02, 'd', R=R, rough=.10, tone=.9); m.lathe(SLAB, (0, 0, .085), [(r*1.35, 0), (r*1.42, .02), (r*1.30, .034), (r*1.12, .035), (r*.80, .012), (.004, .008)], 12, [.8, .95, 1.05, .8, .4, .3], wraps=1); block(m, (0, -r*1.45, .095), (.06, .09, .026), None, .006, '', R=R); m.solid((0, 0, .06), (r*4.2, r*3.4, .12)); m.fire = ('candle', (0, -r*.95, .12), .05); return m
 
 
-PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin)}
+PIECES = {f.__name__: f for f in (firebowl, cold_brazier, oil_lamp, bed_ledge, bench, counter, hearth, shelf, basin, joists, peg_rail, workpiece)}

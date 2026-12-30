@@ -43,6 +43,11 @@ def keys(m, a, c, z, H, out=.085, seed=1):
             m.quad(SLAB, P(x0, 0, y0), P(x1, 0, y0), P(x1, o, y0+.01), P(x0, o, y0+.01), None, .34); m.quad(SLAB, P(x0, 0, y0), P(x0, o, y0+.01), P(x0, o, y1-.01), P(x0, 0, y1), None, .55); m.quad(SLAB, P(x1, o, y0+.01), P(x1, 0, y0), P(x1, 0, y1), P(x1, o, y1-.01), None, .55)
 
 
+def frieze(L=5*U, H=.62, seed=1):
+    """A run of deep keys between two mouldings, to be set on the head of a wall: from the origin along x, its back at y 0."""
+    m = Mesh(); R = random.Random(f'frieze{L}{seed}'); m.quad(SLAB, (0, -.02, 0), (L, -.02, 0), (L, -.02, H), (0, -.02, H), None, .36); keys(m, (.05, -.02), (L-.05, -.02), .10, H-.20, .075, seed); course(m, (0, 0), (L, 0), 0, .10, .15, .15, R, 1.3, .02, '', .004); course(m, (0, 0), (L, 0), H-.10, .10, .17, .17, R, 1.3, .02, '', .004); return weather(m, green=.4)
+
+
 def tier(L=4*U, h=2.44, corner=None, who='old', state='whole', band='fret', seed=1):
     """A length of a step's face. corner: 'out' or 'in', then L is the length of each of its two arms and the corner stands at (L, 0)."""
     m = Mesh(); R = random.Random(f'tier{L:.2f}{h}{corner}{who}{state}{seed}'); path = [(0, 0), (L, 0)]+({'out': [(L, L)], 'in': [(L, -L)]}[corner] if corner else []); loose, gone, rough = WORN[state]; b = batter(h)
@@ -229,9 +234,9 @@ def mooring(seed=1):
     m = Mesh(); R = random.Random(f'mooring{seed}'); block(m, (0, 0, -.3), (.42, .42, .78), None, .06, 'd', R=R); block(m, (0, 0, .48), (.32, .32, .10), None, .02, 'du', R=R); block(m, (0, 0, .58), (.46, .46, .22), None, .07, '', R=R); m.solid((0, 0, .25), (.44, .44, 1.1)); craft.turns(m, (0, 0, .53), (0, 0, 1), .33, .33, 3, .022, look.REED, 'rope', up=(1, 0, 0)); return weather(m)
 
 
-def wall_creeper(L=3., h=2.4, seed=1, full=.8):
+def wall_creeper(L=3., h=2.4, seed=1, full=.8, long=False):
     """Green that hangs over a step's edge, on a run that starts at the origin and looks towards -y. A model of its own, laid on any tier."""
-    m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1); climber.spill(m, f, .1, L-.1, c, drop=min(h*.8, 1.9), back=.35, seed=seed); return m
+    m = Mesh(); f = Face((0, -.24, 0), (L, -.24, 0), (0, -.24, h), (L, -.24, h)); from sheets import leaf as lf; c = climber.Look(cells=lf.cells(look.LEAF), leaf='XanLeaf', stem='XanWood', flower=.0, full=full, size=1.1); climber.spill(m, f, .1, L-.1, c, drop=min(h*.92, 3.2) if long else min(h*.8, 1.9), back=.35, seed=seed); return m
 
 
 def storey(crown='wave'):
@@ -366,4 +371,4 @@ def drape(w=1.2, front=.62, back=.4, dye='red', over=(.42, .55, .24), seed=1):
     P = np.array([[(x*(1-.05*hang[k]), y-.035*hang[k]*math.sin(9*x+seed)-.012, z+.02*g.uniform(-1, 1)*hang[k]) for x in X] for k, (y, z) in enumerate(path)]); UV = np.array([[((x+w/2)/2+.13*seed, float(st.v(dye, r))) for x in X] for r in run]); C = .92*np.ones((len(path), n, 3)); m.grid('XanCloth', P, UV, C); return m
 
 
-PIECES = {f.__name__: f for f in (tier, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}
+PIECES = {f.__name__: f for f in (tier, frieze, flight, newel, paving, kerb, house, leaf, pier, channel, quay, mooring, wall_creeper, loggia, crane, bed, crossing, flue, ramp, blocks, quarry, lamp, drape)}
