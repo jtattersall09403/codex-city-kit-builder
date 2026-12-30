@@ -1,0 +1,187 @@
+{
+ "leave": "the ring of round stones about the fire; the bed under the stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "a23f3212f320258c4f549e14b6f194dc99b450ad6b12f415f85cbf30f80cb0e2",
+ "renders": [
+  "book-bells-7.jpg",
+  "book-bells-8.jpg"
+ ],
+ "renders_sha": [
+  "bc0fd44e3d4874066b09d95f32caed87232993e1e303d0ec4c3c3dcfaf8f8498",
+  "bdf069f773d9c21530ee62f221ef14befd12ee4e197f358acaa883ccdf92d78e"
+ ],
+ "whole": {
+  "says": "A rich room close to the study in shields, bells, gallery, stair and textiles. Short in the masks (smooth blurred blobs), flatter cleaner shield paint, flat drawings on the sheets, a blown-out white fire and a darker bare floor under the stair",
+  "score": 86
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Underside of the gallery: cane floor, lashed timber struts, fat reed-bound edge, rope rail; a shield below",
+   "ours": [
+    0,
+    0,
+    2.8,
+    3.3
+   ],
+   "render": 1,
+   "there": "Gallery underside, lashed struts, reed-bound edge, rope rail, shields behind",
+   "says": "As rich: the same parts and depth, only darker",
+   "score": 97
+  },
+  {
+   "square": "A2",
+   "shows": "Large painted worn shields on the reed wall behind a pole rail, bound gallery edge, copper bells",
+   "ours": [
+    2.4,
+    0,
+    5,
+    3.6
+   ],
+   "render": 1,
+   "there": "Two painted shields behind the rail, bells, ridged thatch",
+   "says": "Poorer paint: flat leathery colour patches with little peeling, chips or grain compared with the worn planks; rail, edge and bells as good",
+   "score": 87
+  },
+  {
+   "square": "A3",
+   "shows": "String of copper bells before two tall worn painted shields, thatch wall",
+   "ours": [
+    3.6,
+    0,
+    6.4,
+    3.3
+   ],
+   "render": 1,
+   "there": "Tall painted shields, many bells, three of the masks",
+   "says": "Shields smoother and cleaner than the study's cracked paint; bells as good",
+   "score": 87
+  },
+  {
+   "square": "A4",
+   "shows": "Shield points, roof poles lashed, layered thatch",
+   "ours": [
+    7.5,
+    0,
+    10,
+    3.3
+   ],
+   "render": 1,
+   "there": "Shield panels and point, lashed roof poles, thatch",
+   "says": "Poles good; shield paint is flat grained leather with little wear",
+   "score": 88
+  },
+  {
+   "square": "B1",
+   "shows": "Dark reed wall under the gallery with struts, a post and a painted shield",
+   "ours": [
+    0,
+    4,
+    2.7,
+    7.2
+   ],
+   "render": 1,
+   "there": "Reed wall, rail and post, a shield, hanging sheets, a coil of rope",
+   "says": "Close; no slanting struts, and the hung sheets are flat clip-art drawings",
+   "score": 90
+  },
+  {
+   "square": "B2",
+   "shows": "Gallery corner, stair head with rail, shield, a wall rack",
+   "ours": [
+    3.2,
+    3.6,
+    5.6,
+    6.9
+   ],
+   "render": 1,
+   "there": "Gallery corner and stair head, shields, hung sheets",
+   "says": "Stair, rail and gallery as rich; shield paint flatter, no wall rack",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "Three carved painted masks on the reed wall behind the stair rail, shields either side",
+   "ours": [
+    5.5,
+    0.8,
+    7,
+    3.6
+   ],
+   "render": 1,
+   "there": "Three smooth egg-shaped masks with blurred colour patches, among bells and shields",
+   "says": "Far poorer: masks are lumps with dents for eyes and smeared two-colour paint; no carved brow, nose, mouth, crest or line work",
+   "score": 35
+  },
+  {
+   "square": "B4",
+   "shows": "Five carved, painted wooden masks with crests and features",
+   "ours": [
+    6.2,
+    1.9,
+    7.9,
+    4.6
+   ],
+   "render": 1,
+   "there": "Three of the same masks, one with white spikes",
+   "says": "Far poorer: smooth low-poly blobs, blurred paint blotches, no carving at all against five finely carved and striped faces",
+   "score": 30
+  },
+  {
+   "square": "C1",
+   "shows": "Woven wool hanging in bands, post, rolled mat, hide on a low bench",
+   "ours": [
+    0,
+    6.2,
+    3,
+    10
+   ],
+   "render": 1,
+   "there": "Woven banded hanging, post, low bench with hide and fringed blanket, sticks",
+   "says": "As rich in wool, hide and blanket; no rolled mats under the bench",
+   "score": 95
+  },
+  {
+   "square": "C2",
+   "shows": "Long paint-stained work table on trestles with pots and brushes, rug with paint, wall rack",
+   "ours": [
+    2.9,
+    7,
+    5.2,
+    9.8
+   ],
+   "render": 1,
+   "there": "Trestle table with paint patches, bowls and cups, wall boards behind",
+   "says": "Table good; less paint wear and no rug splashes, and no wall rack with hanging bundles",
+   "score": 90
+  },
+  {
+   "square": "C3",
+   "shows": "Low bench with a hide and rolls, fire stones, clay cauldron, baskets on the rug",
+   "ours": [
+    1,
+    8,
+    3.3,
+    10
+   ],
+   "render": 1,
+   "there": "Bench with hide and fringed blanket, a basket-weave bolster, loose sticks on the rug",
+   "says": "Bench as rich; scattered flat sticks look like stray geometry, and the floor around is dark and thin",
+   "score": 90
+  },
+  {
+   "square": "C4",
+   "shows": "Stair lower flight with thick treads and rail, rolled mat, jars, crate",
+   "ours": [
+    7,
+    6,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Stair lower flight with treads, rope rail and posts, thatch",
+   "says": "Stair as good; the space beside and below is bare, no rolled mat or crate",
+   "score": 83
+  }
+ ],
+ "whole_sha": "f2c30cc99d1a1205c0cdb46c3c33dd90d2ba23c7807b95379d700e3eb42c4955"
+}

@@ -1,0 +1,185 @@
+{
+ "leave": "the ladder in the middle: the way up is the door at the end; an open hatch over the middle; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "5f56b1419154c8bec1027bc9cb518d620ec6022590c4977f5218060c3d5f0f2a",
+ "renders": [
+  "lantern-inn-7.jpg"
+ ],
+ "renders_sha": [
+  "bced46f2873b2b82f95b6ebcfcf75733075b75d5f9162b89137e3144a50f40ae"
+ ],
+ "whole": {
+  "says": "same layout, fullness and structure well met; falls short in wear and material: clean streaked timber, no moss or gaps to water, flat mats, faceted goods and a brighter, flatter look",
+  "score": 82
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "deck planks overhead, curved ribs, woven mat patches with frayed edges",
+   "ours": [
+    0.0,
+    0,
+    2.5,
+    3.33
+   ],
+   "render": 1,
+   "there": "planked ceiling, rib, rope pole, ladder top",
+   "says": "study richer: deep-grooved aged planks, hewn ribs, frayed woven patches; ours cleaner, flatter planks, stretched grain, no patches in this part",
+   "score": 78
+  },
+  {
+   "square": "A2",
+   "shows": "planks, curved beam, woven patch, open hatch with ladder, chained caged glass lamp",
+   "ours": [
+    2.5,
+    1,
+    5,
+    4.4
+   ],
+   "render": 1,
+   "there": "ceiling, beams, long poles, cage lamp on a cord",
+   "says": "study richer: hatch with daylight, chained iron cage lamp with flame, woven patch; ours lamp a plain faceted bright bulb, rib grain smeared and jagged plank edges",
+   "score": 78
+  },
+  {
+   "square": "A3",
+   "shows": "plank ceiling, deck beams, hide rack top with post and pole",
+   "ours": [
+    5.0,
+    0,
+    7.5,
+    3.33
+   ],
+   "render": 1,
+   "there": "ceiling, beams, rack with hides",
+   "says": "close: beams and rack as full; ours smeared grain on beams and darker-less wear, black blob shadow",
+   "score": 84
+  },
+  {
+   "square": "A4",
+   "shows": "ribs, planks, wooden rack holding poles, spear and paddle, net floats",
+   "ours": [
+    7.5,
+    0,
+    10.0,
+    3.33
+   ],
+   "render": 1,
+   "there": "ribs and planking, net floats",
+   "says": "study richer: aged pegged timbers and a shaped pole rack; ours clean planks, ribs with badly streaked stretched texture, no rack here",
+   "score": 68
+  },
+  {
+   "square": "B1",
+   "shows": "weathered hull planking, curved ribs and stringers, frayed woven patches",
+   "ours": [
+    0.0,
+    3.33,
+    2.5,
+    6.67
+   ],
+   "render": 1,
+   "there": "planking, rib, woven mat, ladder",
+   "says": "study richer: cracked, mossy, stained timber and frayed matting; ours mat a flat decal square and timber uniform, ladder and lashings add some detail",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "ribs, painted bird panel, cask on stand, iron pot, bottle, stacked jars, ladder, two lamps",
+   "ours": [
+    2.8,
+    3.2,
+    5.3,
+    6.6
+   ],
+   "render": 1,
+   "there": "painted panel, cask on stand, pot, bottle, jars, lamps, net and rope",
+   "says": "about as full, fittings well made; panel pattern and lamps plainer, less depth in the ribs",
+   "score": 90
+  },
+  {
+   "square": "B3",
+   "shows": "hanging stitched hides on a pole and post, cage, crates, barrel, sacks, woven patch",
+   "ours": [
+    5.0,
+    3.33,
+    7.5,
+    6.67
+   ],
+   "render": 1,
+   "there": "hides on pole, cage, crate, post",
+   "says": "study richer: stitched, translucent, folded hides and stacked barrels and sacks behind; ours flat cut-out sheets with few folds and no stitching, less stowed behind",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "rib and planking, hung rope coils, net with floats, woven patch",
+   "ours": [
+    7.5,
+    3.33,
+    10.0,
+    6.67
+   ],
+   "render": 1,
+   "there": "net over ribs, woven mat",
+   "says": "net as good; study has coiled ropes on pegs and frayed matting; ours no rope coils here, rib texture streaked, mat flat",
+   "score": 80
+  },
+  {
+   "square": "C1",
+   "shows": "mossy hull planks, rusty iron cauldron with handle, roped wrapped crate, jar and sack on a bench",
+   "ours": [
+    0.0,
+    6.67,
+    2.5,
+    10
+   ],
+   "render": 1,
+   "there": "iron pot with handle on a slatted bench, hull planks",
+   "says": "study richer: rusted pitted iron, roped wrapped crate, mossy hull; ours pot smooth and plain, bench a striped flat texture, wall bare",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "bench with sacks and jar, trestle, worn split deck planks with gaps and water below, moss",
+   "ours": [
+    2.2,
+    6.6,
+    4.8,
+    10
+   ],
+   "render": 1,
+   "there": "benches, woven baskets, plank floor with straw",
+   "says": "study richer: split, nailed, mossy boards with water below, cloth sacks; ours even boards, ruled-stripe bench tops, straw as flat sticks",
+   "score": 75
+  },
+  {
+   "square": "C3",
+   "shows": "split worn planks with gaps, two rolled hides, netted crate, barrel, post",
+   "ours": [
+    4.8,
+    6.4,
+    7.2,
+    10
+   ],
+   "render": 1,
+   "there": "rolled hides, plank floor, post, barrel",
+   "says": "study richer in worn boards with gaps to water, rolls with ragged ends, netted crate; ours faceted rolls, even boards, floating flat straw sticks",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "netted crate, rope-netted terracotta jars with lids, basket, rope coil",
+   "ours": [
+    7.5,
+    6.67,
+    10.0,
+    10
+   ],
+   "render": 1,
+   "there": "grain barrels, a jar, a straw bundle",
+   "says": "study richer: netted crate and rope-netted jars with lids; ours barrels are fair but the jar in front is a faceted collapsed shape and the bundle a flat striped cone",
+   "score": 68
+  }
+ ],
+ "whole_sha": "488816cbc20af8771c21b2728aa83d45e54b7077fc90b521c14fe08ff9310225"
+}

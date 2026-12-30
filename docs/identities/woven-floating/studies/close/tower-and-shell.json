@@ -1,0 +1,182 @@
+{
+ "leave": "the second fence in the foreground; holes in the shell dome that show its wattle: this one is kept up; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "21b3206687bf810f1f2fd412ed5ebafb6dffb7197f467321641158d0477d90dd",
+ "renders": [
+  "tower-and-shell-1.jpg",
+  "tower-and-shell-3.jpg"
+ ],
+ "renders_sha": [
+  "cfdc1d6e9cee8b42cf10c071263aee8360948251cbe2c6fa549de0779d41f825",
+  "5533255c0b6080d0a59bf941f314e94681d868fc2a3e810353e71d1506763b5a"
+ ],
+ "whole": {
+  "says": "layout and shell house hold; round house weave reads as corrugation, foreground fence is flat boards, little clutter or growth at the waterline",
+  "score": 70
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "dome crown left: fine woven wicker, lashed cane ribs, round latticed window with rope rim; sky and a small tree",
+   "ours": [
+    1.3,
+    1.8,
+    3.3,
+    4.5
+   ],
+   "render": 1,
+   "there": "dome crown with ribs and lit round window",
+   "says": "study richer: separate woven strands and stakes; ours is wavy corrugated bands repeating like a texture, window flat",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "dome crown with rod-bundle finial, woven wicker and ribs; thatched cone tower top with finial and gallery rail",
+   "ours": [
+    2.3,
+    1.0,
+    5.2,
+    4.2
+   ],
+   "render": 1,
+   "there": "dome crown with finial, tower top with gallery",
+   "says": "finial and tower hold up; dome weave is coarse uniform ripple with no strand or wear",
+   "score": 72
+  },
+  {
+   "square": "A3",
+   "shows": "sky, a sliver of gallery rail",
+   "ours": null,
+   "render": 1,
+   "there": "nothing",
+   "says": "sky only, a sliver of rail",
+   "score": null
+  },
+  {
+   "square": "A4",
+   "shows": "shell dome finial and curved weathered rafters; hanging-moss tree",
+   "ours": [
+    7.6,
+    2.2,
+    9.5,
+    4.0
+   ],
+   "render": 1,
+   "there": "shell dome finial and rafters, game trees",
+   "says": "close; timber and finial as solid; upper shells flatter and lashings fewer",
+   "score": 93
+  },
+  {
+   "square": "B1",
+   "shows": "dome belly of fine wicker with straw patch, reed-bundle ring, wattle fence, hanging net, conical trap",
+   "ours": [
+    0.8,
+    3.7,
+    3.1,
+    6.8
+   ],
+   "render": 1,
+   "there": "dome belly left, reed ring, reed plants, palisade below",
+   "says": "study much richer: fine wicker, straw patch, net and conical trap; ours plain ripple bands, no patch, no net or trap",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "dome belly with latticed window and ribs, lashed reed ring, barnacled stilts, baskets, jetty, tower thatch behind",
+   "ours": [
+    2.7,
+    3.7,
+    5.2,
+    7.0
+   ],
+   "render": 1,
+   "there": "dome belly with window, reed ring, stilts, tower behind",
+   "says": "study richer in weave, barnacled stilts, baskets and jetty; ours dome dark banding, bare stilts",
+   "score": 62
+  },
+  {
+   "square": "B3",
+   "shows": "spiral stair, fish drying rack, reed boat, posts, floating lamp, reeds",
+   "ours": [
+    5.1,
+    4.6,
+    7.3,
+    6.9
+   ],
+   "render": 1,
+   "there": "stair, drying rack, reed boat, lamp float",
+   "says": "near equal in form and fullness; ours flatter in material and wear, thinner shore growth",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "shell dome: overlapping scallops, bare timber ribs and lashed battens, wattle behind, lit window",
+   "ours": [
+    7.3,
+    3.0,
+    9.9,
+    7.0
+   ],
+   "render": 1,
+   "there": "shell dome with rafters, battens, lit window",
+   "says": "good scallop relief low down; upper shells read painted and even, shallower shadow, fewer lashings",
+   "score": 89
+  },
+  {
+   "square": "C1",
+   "shows": "wattle fence of woven withies and posts, net, trap, tall reeds",
+   "ours": [
+    0.0,
+    6.3,
+    2.6,
+    9.3
+   ],
+   "render": 1,
+   "there": "plank fence, game reeds, back palisade",
+   "says": "study woven withies with net and trap; ours flat broad planks with ragged cut-out scraps",
+   "score": 28
+  },
+  {
+   "square": "C2",
+   "shows": "wattle fence draped with weed and net, baskets and jetty, lily pads",
+   "ours": [
+    2.3,
+    6.3,
+    4.6,
+    9.0
+   ],
+   "render": 1,
+   "there": "same plank fence, stilts, lilies",
+   "says": "no weave, no draped weed or net, no baskets or jetty; flat planks with torn cards",
+   "score": 25
+  },
+  {
+   "square": "C3",
+   "shows": "wattle fence end, floating lamp, lilies and duckweed, rippled water, reed ring edge",
+   "ours": [
+    3.6,
+    5.9,
+    5.9,
+    8.2
+   ],
+   "render": 1,
+   "there": "fence end, open water, lilies; float lamp at crop edge",
+   "says": "fence end is flat planks, no weave or lashing; lilies flat polygons; no duckweed mass",
+   "score": 45
+  },
+  {
+   "square": "C4",
+   "shows": "lowest scallop courses, floating log ring with weed and barnacle clumps, water reflection",
+   "ours": [
+    7.1,
+    6.4,
+    9.8,
+    8.8
+   ],
+   "render": 1,
+   "there": "lowest shell courses, log ring, reflection",
+   "says": "shells and ring good; no weed or barnacle clumps along the waterline",
+   "score": 80
+  }
+ ],
+ "whole_sha": "d6a2043f3c1aadaf0f9be5ab8978b86d0709ad1e1b1a92c6fd7311d80d9b2125"
+}

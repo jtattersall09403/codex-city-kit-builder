@@ -1,0 +1,185 @@
+{
+ "leave": "boots on the table, which are goods; patchwork covers; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "05648c54209437bba0b0e596c7cf7d2b33c37dac2359e1caecfbf22ca2903dd3",
+ "renders": [
+  "tower-and-shell-6.jpg"
+ ],
+ "renders_sha": [
+  "a5bd6a4032b0ecdefed469dcd99c5bc29e08376933a68b00b83071f3decd5b09"
+ ],
+ "whole": {
+  "says": "very close; hides flatter, no hung shelf, no fire at the drying rack",
+  "score": 93
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "diamond-woven mat wall, hanging net with shell floats, rail, lashed rib, window rim",
+   "ours": [
+    1.7,
+    0,
+    3.4,
+    2.6
+   ],
+   "render": 1,
+   "there": "mat wall, rib, rail, net with floats, lamp",
+   "says": "equal in weave and net; window sits elsewhere",
+   "score": 96
+  },
+  {
+   "square": "A2",
+   "shows": "mat wall, pinned fur hide, net, ribs and rails",
+   "ours": [
+    2.6,
+    1.5,
+    4.3,
+    4.4
+   ],
+   "render": 1,
+   "there": "mat wall, hide under the net",
+   "says": "wall equal; hide is a flat cut-out with even hair, no thickness, folds or legs' relief",
+   "score": 90
+  },
+  {
+   "square": "A3",
+   "shows": "window, float line, net, amber lamp, mat wall, rib",
+   "ours": [
+    5.0,
+    0,
+    7.3,
+    3.0
+   ],
+   "render": 1,
+   "there": "window, rib, float line, herbs, mat wall",
+   "says": "neither is richer: weave, window bars, rib lashing and floats match in depth and edges",
+   "score": 97
+  },
+  {
+   "square": "A4",
+   "shows": "mat wall, lashed cane rib, rails, window edge",
+   "ours": [
+    7.6,
+    0.8,
+    9.8,
+    4.0
+   ],
+   "render": 1,
+   "there": "mat wall, lashed rib, rails",
+   "says": "neither is richer in form; the study's weave is a little brighter, ours has the same lashings and depth",
+   "score": 98
+  },
+  {
+   "square": "B1",
+   "shows": "oval window with thick reed rim, rail, mat wall, bedroll",
+   "ours": [
+    0,
+    2.6,
+    2.2,
+    5.4
+   ],
+   "render": 1,
+   "there": "oval window with rim and lashings, rails, mat",
+   "says": "equal or better",
+   "score": 100
+  },
+  {
+   "square": "B2",
+   "shows": "spears, drying fish on a rack over fire, pot, cots with patchwork, hide",
+   "ours": [
+    2.3,
+    4.5,
+    4.5,
+    6.6
+   ],
+   "render": 1,
+   "there": "rib, cot with hide, drying rack, pot",
+   "says": "hanging pieces read as flat bent cards, no fire or embers under them, rack thinner; patchwork left out",
+   "score": 82
+  },
+  {
+   "square": "B3",
+   "shows": "slung net bags, hanging shelf, cot with fur, big pots, ladder posts",
+   "ours": [
+    5.5,
+    3.4,
+    7.3,
+    6.8
+   ],
+   "render": 1,
+   "there": "cot, ladder posts, jar, grain basket, hung rope and goods",
+   "says": "well made; no rope-slung shelf, thinner corner than the study's cluster",
+   "score": 90
+  },
+  {
+   "square": "B4",
+   "shows": "shelf on ropes, curved lashed rib, leaning spears, bedroll, window",
+   "ours": [
+    7.7,
+    2.6,
+    9.8,
+    6.4
+   ],
+   "render": 1,
+   "there": "lashed curved rib, mat wall, window edge",
+   "says": "rib good; no rope-hung shelf, and the wall is bare (spears are loose goods)",
+   "score": 88
+  },
+  {
+   "square": "C1",
+   "shows": "wicker creel, cot, reed floor, diamond mat, low table edge",
+   "ours": [
+    0,
+    5.9,
+    2.8,
+    9.2
+   ],
+   "render": 1,
+   "there": "sack, big pots, cot, reed floor, table edge",
+   "says": "full and solid; pots a little faceted",
+   "score": 94
+  },
+  {
+   "square": "C2",
+   "shows": "low round table with rim, woven mats on reed floor",
+   "ours": [
+    1.3,
+    7.0,
+    4.2,
+    10
+   ],
+   "render": 1,
+   "there": "low round table, mat rug, floor",
+   "says": "equal build; centre disc reads as a flat decal",
+   "score": 95
+  },
+  {
+   "square": "C3",
+   "shows": "hatch with thick bound reed bolster ring, ladder, water",
+   "ours": [
+    4.8,
+    6.6,
+    8.0,
+    10
+   ],
+   "render": 1,
+   "there": "bolster ring hatch with ladder and water",
+   "says": "ring bundles, ties and ladder match in form and material; water itself not counted",
+   "score": 98
+  },
+  {
+   "square": "C4",
+   "shows": "cot with fur patchwork and pad, basket under, reed floor, ring edge",
+   "ours": [
+    7.2,
+    6.2,
+    10,
+    9.4
+   ],
+   "render": 1,
+   "there": "cot with one hide, mat, floor, ring edge",
+   "says": "hide is a flat sheet with a square dark hole, no pad on it, no basket under the cot",
+   "score": 82
+  }
+ ],
+ "whole_sha": "28729f513cb4bd8cacee2c06256d86acb1ad52ed1e77b36b2b95d2dc88040622"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the soup pot on the lamp's own foot; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "9693c8ea40945a3ce93e6e10f051bdcf94456eeb2a6e63ddc6db0fa879c6b787",
+ "renders": [
+  "lantern-inn-5.jpg",
+  "lantern-inn-6.jpg"
+ ],
+ "renders_sha": [
+  "8346c8378acb3607e078ddbbbdac086750c5eed4d4ba3fa99b7ed72f09d49450",
+  "52a61056fb50764d26a8a49a62b30aa48c23479bedeb68a55b8ac0f4df29e123"
+ ],
+ "whole": {
+  "says": "very close in layout, fullness and light; falls short mainly on the wall, a blurred repeating vein pattern where the study has stitched mottled hides, plus the flat pink runner and faceted vessels",
+  "score": 81
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "stitched hide wall with painted heron shadow, posts, gallery deck of lashed bamboo, rail, rolled bedding, hung cloth",
+   "ours": [
+    0.0,
+    0,
+    2.5,
+    3.33
+   ],
+   "render": 1,
+   "there": "same gallery corner: rail, deck poles, woven cloth on a frame, heron shadow",
+   "says": "posts, rail and hung cloth are as rich; the study wall is richer: stitched seams and mottled grain against our smeared repeating veins",
+   "score": 85
+  },
+  {
+   "square": "A2",
+   "shows": "plank cone roof with rafters, stitched hides, posts, rail with hung clothes",
+   "ours": [
+    2.5,
+    0,
+    5.0,
+    3.33
+   ],
+   "render": 1,
+   "there": "plank roof, rafters, hide wall, posts, rail",
+   "says": "roof equal; wall poorer: no stitching or hide grain, one repeating vein pattern, little hung on the rail in this part",
+   "score": 78
+  },
+  {
+   "square": "A3",
+   "shows": "roof boards and rafters, stitched hides, painted reed and fish, rail with a knotted net",
+   "ours": [
+    5.0,
+    0,
+    7.5,
+    3.33
+   ],
+   "render": 1,
+   "there": "roof, hide wall with reed and fish, rail, cloths",
+   "says": "roof equal; study richer in stitched hides, knotted net and fish detail; ours smooth glowing sheet with blurred veins",
+   "score": 76
+  },
+  {
+   "square": "A4",
+   "shows": "stitched hide wall, ribs, near ridged wood post, rail",
+   "ours": [
+    7.5,
+    0,
+    10.0,
+    3.33
+   ],
+   "render": 1,
+   "there": "near post, ribs, wall, rail",
+   "says": "post and ribs equal; wall has no stitching or hide mottling",
+   "score": 80
+  },
+  {
+   "square": "B1",
+   "shows": "hide wall with stitched seams, painted fish, posts, gallery underside of poles",
+   "ours": [
+    0.0,
+    3.33,
+    2.5,
+    6.67
+   ],
+   "render": 1,
+   "there": "wall under the gallery with posts, fish trap, hung gourds, painted fish",
+   "says": "fittings add as much as the study has; wall is flat blurred veins without seams, gourds faceted",
+   "score": 77
+  },
+  {
+   "square": "B2",
+   "shows": "bar shelf of bottles, hung ladles and gourds, carved bamboo counter with keg and flasks, gallery above, lamp cage",
+   "ours": [
+    6.4,
+    2.2,
+    8.4,
+    7
+   ],
+   "render": 2,
+   "there": "counter of bundled reed with jugs and cups, hung gourds, herbs and rope, round mat seat",
+   "says": "study richer: a full shelf of many bottles, ladles, keg, carved counter; ours sparser, simple faceted vessels, though herbs and rope help",
+   "score": 78
+  },
+  {
+   "square": "B3",
+   "shows": "cage lamp with cap and flame, gallery pole, net, fish shadows, shelf of bowls, jars, rope",
+   "ours": [
+    5.0,
+    3.33,
+    7.5,
+    6.67
+   ],
+   "render": 1,
+   "there": "lamp cage, gallery pole, hung gourds and rope, cloths, fish shadows",
+   "says": "lamp and gallery equal; study richer in net, jars and shelf and the stitched wall; ours gourds are identical faceted shapes, wall blurred",
+   "score": 80
+  },
+  {
+   "square": "B4",
+   "shows": "ladder stair of planks, shelf of pots, hung rope coils, ridged post",
+   "ours": [
+    7.5,
+    3.33,
+    10.0,
+    6.67
+   ],
+   "render": 1,
+   "there": "ladder stair, post, wall",
+   "says": "stair and post equal; study has a shelf of pots and rope coils under the stair and stitched hide; ours bare wall there",
+   "score": 70
+  },
+  {
+   "square": "C1",
+   "shows": "bamboo benches with fur and rolled mat, cup and bowl, plank floor, woven rush mat",
+   "ours": [
+    0.0,
+    6.67,
+    2.5,
+    10
+   ],
+   "render": 1,
+   "there": "benches with woven blanket, slat table, plank floor, plain pink runner",
+   "says": "benches and blanket good; study richer in fur, turned poles, worn grain; our pink runner is a flat untextured slab that looks unfinished",
+   "score": 72
+  },
+  {
+   "square": "C2",
+   "shows": "rush mat, woven stool, low table with cups, clay hearth ring, soup pot, fire bowl, bench",
+   "ours": [
+    2.5,
+    6.67,
+    5.0,
+    10
+   ],
+   "render": 1,
+   "there": "rush mat, low table with roll, woven stools, clay hearth, fire bowl",
+   "says": "mat and stools are nearly as rich; hearth darker and plainer, bowl embers missing, fire bowl faceted",
+   "score": 86
+  },
+  {
+   "square": "C3",
+   "shows": "fire bowl with embers, clay hearth, round table with fish platter, woven stools, baskets and jars",
+   "ours": [
+    5.0,
+    6.67,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "there": "fire bowl, hearth, round table, soup pot, jars, rush mat",
+   "says": "close in mat and table; study richer in cracked clay, embers in the bowl, woven baskets and tall jars; ours bowl a flat pale disc with bare sticks",
+   "score": 82
+  },
+  {
+   "square": "C4",
+   "shows": "bench with hide and rolled mat, woven stool, rush floor, near post",
+   "ours": [
+    1.7,
+    6.4,
+    3.6,
+    8.2
+   ],
+   "render": 1,
+   "there": "bench with hide and blanket on reed floor, roll, stool edge",
+   "says": "bench with hide nearly as rich; ours thinner frame detail and softer texture",
+   "score": 85
+  }
+ ],
+ "whole_sha": "6377ed7771492eb4cccbe9de96c83ecaa7d8ed2408f3ede061e88116f090c7b7"
+}

@@ -1,0 +1,189 @@
+{
+ "leave": "the weeping willows, and the haze, which is the hour's and not the kit's; plank slats on the right tower; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "f3df14787266d69cef2c51821465d51d7267ed34bb12d156d7f279794d0405eb",
+ "renders": [
+  "book-bells-2.jpg",
+  "book-bells-3.jpg",
+  "book-bells-4.jpg"
+ ],
+ "renders_sha": [
+  "0fed36763146f4b92af02d46b86916ef4aa25d2c080d5aa0786ef1a595bfe5aa",
+  "6695f276fd790fffb78a8a3b6fc8efaee5a31b8549e84d42d75952150777e570",
+  "0e1ee747decc6a7a6eab21db3e76a545c085027c0493845ccc8d7f84c0d51faf"
+ ],
+ "whole": {
+  "says": "Very near in composition, colour and number of parts. Short in the rafts (no ragged reed fringe, smooth rolls), the middle tower's torn flecked top, and plainer hide panels",
+  "score": 91
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "A moss-hung cypress crown: a free-standing tree",
+   "ours": [
+    0,
+    2.7,
+    2.5,
+    5
+   ],
+   "render": 1,
+   "there": "A free-standing broadleaf tree at the left",
+   "says": "Not counted: a free-standing tree is the game's own",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "Top of the cone house: pointed painted shields, a bound bundle of sticks as finial; edge of the middle tower's flared top with its frame",
+   "ours": [
+    2.4,
+    1.2,
+    4.8,
+    3.4
+   ],
+   "render": 1,
+   "there": "The cone house's top: pointed painted shields, stick finial with a wound binding; the middle tower's edge",
+   "says": "As rich: shields, sticks and binding match; the tower edge at right is dark with loose ragged bits",
+   "score": 96
+  },
+  {
+   "square": "A3",
+   "shows": "Flared top of the middle tower: stitched hide panels in bold colours, dark frame ribs and brackets, finial rod, string of bells",
+   "ours": [
+    4.4,
+    0,
+    7.1,
+    3.4
+   ],
+   "render": 1,
+   "there": "Middle tower's flared top: stitched hide strips, frame ribs, finial rod",
+   "says": "Ours is poorer: the top lip is a torn, uneven row of flaps with small black flecks floating free of it; no clean capped rim, no outer bent brackets; panels are plain strips, few cut triangles or tooled motifs",
+   "score": 72
+  },
+  {
+   "square": "A4",
+   "shows": "Top of the far tower: small peaked cap, bound pole ring, frame struts, finial, hide panels",
+   "ours": [
+    7.6,
+    0.6,
+    9.3,
+    3.5
+   ],
+   "render": 1,
+   "there": "Far tower's cap, bound ring, struts, finial, stitched patched panels",
+   "says": "Nearly as rich: stitches and patches good; small dark flecks along the cap's left edge",
+   "score": 93
+  },
+  {
+   "square": "B1",
+   "shows": "Left foot of the cone house on its reed raft with covered crates and a basket trap; cypress behind",
+   "ours": [
+    1.6,
+    4.4,
+    3.1,
+    6.9
+   ],
+   "render": 1,
+   "there": "Cone's left foot on the reed raft with jars, a bench with a hide, pole hoops and diamond screen",
+   "says": "Shields and screen as rich; raft rolls are smooth and even with no ragged dry fringe, and the goods are thinner (no covered crates or basket trap)",
+   "score": 87
+  },
+  {
+   "square": "B2",
+   "shows": "Cone house body and door: overlapping pointed shields, pole hoops, diamond screen, reed-arch door, small reed boat, standing screen, lamp post, bell line",
+   "ours": [
+    2.4,
+    3.4,
+    4.9,
+    6.9
+   ],
+   "render": 1,
+   "there": "Cone body, shields, hoops, diamond screen, arched door, standing screen, lamp post, line of cloth strips",
+   "says": "Very close: same richness in shields, door and screens; the line carries flat cloth strips without bells, and no small boat lies under the screen",
+   "score": 93
+  },
+  {
+   "square": "B3",
+   "shows": "Middle tower waist: stitched hide panels, oval lattice window, pegged pale hide patch, thatched lean-to with bound posts",
+   "ours": [
+    4.6,
+    3.3,
+    7.3,
+    6.7
+   ],
+   "render": 1,
+   "there": "Tower waist, stitched hides, oval lattice window, thatched lean-to and post",
+   "says": "Close: window and lean-to as good; panels are broader and plainer, with no pegged pale patch and less worn mud at the foot; one flat grey panel under the window",
+   "score": 89
+  },
+  {
+   "square": "B4",
+   "shows": "Far tower shaft: panelled hides, tall ladder, lashed struts, bell line, raft foot",
+   "ours": [
+    7.6,
+    3.3,
+    9.5,
+    6.8
+   ],
+   "render": 1,
+   "there": "Far tower shaft, ladder, struts, bells, raft foot",
+   "says": "As rich: stitched patchwork, ladder and struts all there",
+   "score": 96
+  },
+  {
+   "square": "C1",
+   "shows": "Lantern float and reed raft edge behind rushes",
+   "ours": [
+    0.7,
+    5.9,
+    2.6,
+    7.4
+   ],
+   "render": 1,
+   "there": "Lantern float with rope post, raft rim, jars",
+   "says": "Lantern float as rich; raft rim smoother with no dry fringe",
+   "score": 92
+  },
+  {
+   "square": "C2",
+   "shows": "Reed boat and the raft rim of bound bundles with a ragged dry fringe over the water",
+   "ours": [
+    2.6,
+    6,
+    5,
+    7.4
+   ],
+   "render": 1,
+   "there": "Cone raft rim and the middle raft's rim with the reed boat's prow",
+   "says": "Raft rolls are clean, faceted and uniform: no ragged fringe at the waterline, little wear; small underside blocks show as teeth",
+   "score": 80
+  },
+  {
+   "square": "C3",
+   "shows": "Middle raft rim: two courses of bound reed rolls, dry fringe, mooring post with rope, deck planks",
+   "ours": [
+    3.8,
+    6.2,
+    7.6,
+    7.8
+   ],
+   "render": 1,
+   "there": "Middle raft rim, reed boat alongside, crates and jars, post with rope",
+   "says": "Boat and goods add form, but the rolls are smooth, evenly coloured and polygonal, with no dry fringe or weathering",
+   "score": 85
+  },
+  {
+   "square": "C4",
+   "shows": "Back raft rims and a lantern float; cattails in front",
+   "ours": [
+    7.5,
+    6,
+    10,
+    7.4
+   ],
+   "render": 1,
+   "there": "Far raft rim, ladder foot, post and lantern float",
+   "says": "Present and sound; rim lacks the fringe and wear, with tooth-like blocks under it",
+   "score": 85
+  }
+ ],
+ "whole_sha": "e4b6634564dd5fe9ae1fc8866c05aed4d7f77245cfe05153c553667809f8ae80"
+}

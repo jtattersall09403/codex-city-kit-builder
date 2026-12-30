@@ -1,0 +1,185 @@
+{
+ "leave": "the open stair in the mouth: the place says that this way is lashed shut, so ours is; daylight or a lit stair; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "48f99adcbc616811e9b3f12e482618f9ad982eaef06c21ed8fa7eabf59f801d0",
+ "renders": [
+  "book-bells-6.jpg"
+ ],
+ "renders_sha": [
+  "bf570650cff99f941df1fd7d07636f3679b40c94ce239835418c2880ffdd44f2"
+ ],
+ "whole": {
+  "says": "The room's shell, shelving, hatch, lanterns, table and rug hold up well. The frieze, the largest ornament, is far poorer: blurred, nearly blank, a few flat shapes. Rug lacks a fringe",
+  "score": 86
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Painted frieze with red and blue bands, small figures and fish, cracks and flaked patches; a plaster roll moulding and cracked wall",
+   "ours": [
+    0,
+    0,
+    2.5,
+    3.3
+   ],
+   "render": 1,
+   "there": "Frieze of two thin bands and a blank mottled cream field with one flat red figure and scattered flat scraps; two plank mouldings, cracked plaster",
+   "says": "Far poorer: the painting is a few flat polygons on a blurry cream field, no ornament triangles, no line work, no flaked or raised wear; wall below is good",
+   "score": 50
+  },
+  {
+   "square": "A2",
+   "shows": "Frieze with figures, fish and triangles, cracked dark ceiling, faceted bone-ribbed lantern",
+   "ours": [
+    2.8,
+    0,
+    5.4,
+    2.9
+   ],
+   "render": 1,
+   "there": "Frieze scraps, a purple fish, moulding poles, the bright lantern",
+   "says": "Lantern is as rich; frieze far poorer (near empty), flat clean cut-outs, no crazed cracks or dark smoke on the vault",
+   "score": 55
+  },
+  {
+   "square": "A3",
+   "shows": "Frieze with fish, figures and a triangle, two lanterns, cracked vault, shelf post tops",
+   "ours": [
+    5,
+    0,
+    7.8,
+    3
+   ],
+   "render": 1,
+   "there": "Frieze with a red boat, a figure and a few shapes between two lanterns",
+   "says": "Far poorer: large blank stretches, blurred cream texture, shapes that do not read as figures or fish",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "Frieze with fish and figures and a painted beetle, hanging lantern on its cord",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "Frieze almost empty but for a few green shards; lantern on its knotted cord",
+   "says": "Lantern and cord as good; the frieze is nearly bare and visibly blurred and stretched",
+   "score": 45
+  },
+  {
+   "square": "B1",
+   "shows": "The round mouth in the wall: thick glossy rim, wicker-lined throat, stair (the open stair is left out; ours is lashed shut)",
+   "ours": [
+    1,
+    2.8,
+    3.7,
+    7.4
+   ],
+   "render": 1,
+   "there": "The mouth shut by a lashed round hatch: bent cane rings, ropes, knotted posts, woven panel",
+   "says": "As rich in form, depth and binding; the stair is left out on purpose. The hole's thick glossy wet rim is matched by cane layers",
+   "score": 96
+  },
+  {
+   "square": "B2",
+   "shows": "Pole shelving full of books, pots and scrolls, cracked wall",
+   "ours": [
+    0,
+    2,
+    1.9,
+    6.7
+   ],
+   "render": 1,
+   "there": "Lashed pole shelving with stacked books; the hatch beside it",
+   "says": "Poles, slats and ties as good; books are the game's own",
+   "score": 95
+  },
+  {
+   "square": "B3",
+   "shows": "Back shelf unit, writing table with book, lamp and ink, chair back",
+   "ours": [
+    4.2,
+    3,
+    6.6,
+    7
+   ],
+   "render": 1,
+   "there": "Back shelf unit, table with two candles, slatted chair",
+   "says": "As rich: shelf, table, chair and cracked wall hold up",
+   "score": 97
+  },
+  {
+   "square": "B4",
+   "shows": "Right shelving: lashed poles and slats with books, scrolls, a pot",
+   "ours": [
+    6.9,
+    2,
+    9.8,
+    6.8
+   ],
+   "render": 1,
+   "there": "Right shelving of lashed poles and slats with books and pale lidded dishes",
+   "says": "Shelving as rich; books and dishes are the game's own",
+   "score": 97
+  },
+  {
+   "square": "C1",
+   "shows": "Cracked earth floor and wall foot, fringed edge of the woven rug",
+   "ours": [
+    0,
+    6.6,
+    2.6,
+    10
+   ],
+   "render": 1,
+   "there": "Cracked earth floor, shelf foot, rug edge",
+   "says": "Floor as good; the rug edge is a plain straight band with angular corners and no fringe",
+   "score": 88
+  },
+  {
+   "square": "C2",
+   "shows": "Woven rug with diamond pattern, chair and table legs",
+   "ours": [
+    2.5,
+    6.5,
+    5.2,
+    10
+   ],
+   "render": 1,
+   "there": "Woven rug, chair leg, a few flat slivers on it",
+   "says": "Weave as rich; no fringe, and flat strips lie on the rug like stray geometry",
+   "score": 90
+  },
+  {
+   "square": "C3",
+   "shows": "Rug, chair leg, floor edge and shelf foot",
+   "ours": [
+    5,
+    6.5,
+    7.6,
+    10
+   ],
+   "render": 1,
+   "there": "Rug, chair leg, shelf foot, flat slivers",
+   "says": "Same: no fringe, polygonal edge, flat strips",
+   "score": 89
+  },
+  {
+   "square": "C4",
+   "shows": "Lower shelves with a sealed box, papers, caged books; rug edge and floor",
+   "ours": [
+    7,
+    6.3,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "Lower shelves with few books, rug edge with flat crossed strips",
+   "says": "Shelf structure as rich; lower shelves stand bare and the rug has no fringe and flat crossed sticks on it",
+   "score": 86
+  }
+ ],
+ "whole_sha": "d783bf62e8c94b4514379b2d48778f9ed8ab7a9587c77da374c3ee327f2b5c11"
+}

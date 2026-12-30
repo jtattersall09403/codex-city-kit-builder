@@ -1,0 +1,167 @@
+{
+ "leave": "the verdigris: the cap stays dark brass; broken planks: the landing is in daily use; loose things on tables, shelves, floors and pegs (books, bowls, jars that can be carried, boots, tools, bows, quivers, spears, food): they are the game's own, laid as items, and the picture draws plain stand-ins for them",
+ "study_sha": "5a3221a343df3775dc361c4156558d5c9864ea5472a714d4fd14bd21e2a80bb4",
+ "renders": [
+  "lantern-inn-3.jpg",
+  "lantern-inn-4.jpg"
+ ],
+ "renders_sha": [
+  "3da097db060e0129b0a69be26916059e722b0ea224290f14faa8447504208e28",
+  "29931af9da4ac50351a8251ba2a46d66fca0a5b217b8e4c285abc739b984f778"
+ ],
+ "whole": {
+  "says": "same composition and well-read silhouette; ours falls short in surface: hide panels are one repeating crack pattern, cap flat and dark, door muddy, boards and posts clean with no moss, rope or weed",
+  "score": 74
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "sky with a far tree crown",
+   "ours": null,
+   "render": 1,
+   "there": "not counted",
+   "says": "not counted: sky and a far free-standing tree",
+   "score": null
+  },
+  {
+   "square": "A2",
+   "shows": "sky; left half of the lantern house cap: ribbed rim with verdigris, dome, knob and ring, stitched hide panels below",
+   "ours": [
+    2.5,
+    0,
+    5,
+    3.33
+   ],
+   "render": 1,
+   "there": "left half of our cap, ring and panel tops",
+   "says": "study richer: ribbed metal rim, stacked dome mouldings, verdigris wear; ours a flat dark polygon rim, faceted thin ring, little relief or material",
+   "score": 72
+  },
+  {
+   "square": "A3",
+   "shows": "cap ring, dome, moulded rim with bolts, hide panels with battens",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.33
+   ],
+   "render": 1,
+   "there": "cap ring, dome and rim",
+   "says": "study richer: moulded knob, layered dome, bolted rim; ours a silhouette-dark faceted ring and rim with no surface detail",
+   "score": 70
+  },
+  {
+   "square": "A4",
+   "shows": "sky only",
+   "ours": null,
+   "render": 1,
+   "there": "not counted",
+   "says": "not counted: sky",
+   "score": null
+  },
+  {
+   "square": "B1",
+   "shows": "free-standing trees, mist and shore",
+   "ours": null,
+   "render": 1,
+   "there": "not counted",
+   "says": "not counted: free-standing trees, mist, water",
+   "score": null
+  },
+  {
+   "square": "B2",
+   "shows": "curved hide wall with stitching, painted fish, bamboo ribs and hoop, hung hides, arched wrapped doorframe and plank door, crate and mooring post on the raft",
+   "ours": [
+    2.5,
+    3.33,
+    5,
+    6.67
+   ],
+   "render": 1,
+   "there": "hide wall, fish panels, ribs, door, a straw hanging lamp and a small hide rack",
+   "says": "study richer: varied translucent hide with stitching and glow, hung skins, clear plank door; ours one repeating crack pattern like a flat print, no stitches, a dark muddy door without planks or ironwork",
+   "score": 68
+  },
+  {
+   "square": "B3",
+   "shows": "hide wall with stitching, painted centipede and ship, lantern on a braced post, painted banner on a frame, jars and fish trap",
+   "ours": [
+    5,
+    3.33,
+    7.5,
+    6.67
+   ],
+   "render": 1,
+   "there": "hide wall, centipede, lantern post, heron banner",
+   "says": "study richer: stitched seams, painted ship, aged cloth banner; ours repeated crack texture on wall and banner alike, no ship, banner lacks cloth weave and stains; post and lantern are good",
+   "score": 72
+  },
+  {
+   "square": "B4",
+   "shows": "far trees, mist and water; a small fish trap and a floating lamp",
+   "ours": null,
+   "render": 1,
+   "there": "not counted",
+   "says": "not counted: far trees, mist, water",
+   "score": null
+  },
+  {
+   "square": "C1",
+   "shows": "bundled reed boat with woven chevron deck and rope lashings, small jetty, reed-roll raft rim, lilies",
+   "ours": [
+    0,
+    6.67,
+    2.5,
+    10
+   ],
+   "render": 1,
+   "there": "the reed boat, raft rim, jetty end, reeds",
+   "says": "nearly as rich: boat reeds, lashings and chevron deck well made; ours lacks the small jetty, the water weed and full lily pads, raft rim thinner in ties",
+   "score": 90
+  },
+  {
+   "square": "C2",
+   "shows": "plank walkway with worn wet moss-grown boards, raft rim of lashed reed rolls with hanging weed, bench, rope coil, jar, roped mossy post",
+   "ours": [
+    2.5,
+    6.67,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "walkway, post, raft rim",
+   "says": "study richer: wet uneven boards with moss and gaps, roped post, hanging weed, bench and rope coil; ours even clean boards, bare post, no weed or moss",
+   "score": 72
+  },
+  {
+   "square": "C3",
+   "shows": "roped mossy mooring post, clinker rowboat, raft rim with weed, rope coil, jars, basket, oars",
+   "ours": [
+    5,
+    6.67,
+    7.5,
+    10
+   ],
+   "render": 1,
+   "there": "post, rowboat, raft rim with pots",
+   "says": "boat is close; study richer in rope on the post, moss and weed on post and raft, moss on boards, rope coils; ours post bare and raft clean",
+   "score": 75
+  },
+  {
+   "square": "C4",
+   "shows": "rowboat stern and oars, two roped mossy posts, floating lamp, cattails, lilies",
+   "ours": [
+    7.5,
+    6.67,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "rowboat stern, two posts, floating lamp",
+   "says": "boat and tie post are good; study richer: rope wrap, moss and shells on the near post, cattails, full lily pads; ours near post a bare cylinder, pads flat dark scraps",
+   "score": 72
+  }
+ ],
+ "whole_sha": "5fced7a00fc9fbf13cec20a2a157c267ab25c3edef33fe85e9ad83802745876f"
+}
