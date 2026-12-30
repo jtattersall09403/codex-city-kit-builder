@@ -30,6 +30,10 @@ Before modelling a place, look in `cities/<place>/concept/` for the owner's own 
 
 Every render is held against its study by a fresh reader, whole and then square by square, with `python tools/closeup.py` ([how](docs/studies.md#hold-your-render-against-it)). The tool writes the verdict, never you, and no hand-over passes without it.
 
+## What you find is everyone's
+
+A method, a painter, a check, a cure of shared code or a better way of working that another kit could use goes to main the hour it works: `python tools/shared.py send "what it is" FILE...`. Merge main before each new space, and look there before you write your own. [How, and at which level](docs/materials-and-methods.md#how-a-lesson-gets-here).
+
 ## You hand over by yourself
 
 Read [handing over](docs/handover.md). The cold read is your own: start a reader subagent with the message `python tools/handover.py reader <city>` prints, cure what it finds, record its rows, push, and begin your next item at once. Send nothing to the lead for a verdict. Never wait for an answer: decide from the brief and the files, and write the reason in your work log.
