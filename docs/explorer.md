@@ -1,0 +1,54 @@
+# The explorer: your review scenes, walked in a browser
+
+`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to eight pictures. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
+
+```
+python tools/explore.py show-<lane> --pictures --walk      # pack, draw, open every door both ways: about a minute a scene
+python tools/explore.py show-<lane> --scenes weir-house    # one scene, marked or not; --all for all of them
+python tools/explore.py show-<lane> --drawn --pictures     # draw again without packing
+python -m http.server                                      # then open viewer/explorer/try.html?at=/work/explore/show-<lane>/weir-house/
+```
+
+It writes `work/explore/<city>/<scene>/` (`scene.json`, `world.bin`, `rooms.bin`, `sheets.bin`) and `work/explore/<city>/pictures/<scene>-<n>.jpg`. Open the pictures. Nothing it writes is committed.
+
+## What it reads
+
+| File | For |
+| --- | --- |
+| `scenes.json` | The form in [the brief](identities/README.md). `centre`, `start` and outdoor `views` are in the city's own metres; a view with a `room` is in that room's metres |
+| `draft/Data/**` | The made models and sheets. Without a build on this machine: `python tools/export.py take <city> <commit>` |
+| `draft/refs.jsonl`, `bases.json` | What stands where. A far cut in `Data/LOD` is used beyond the radius |
+| `draft/counts.json` | `"anchor": [x, y]`, the world units where your metres begin. Or one row of `spots.json` with both `at` and `metres`, or `"anchor"` in `scenes.json` |
+| `draft/interactions.json`, `rooms/*/room.json` | The doors. The two sides are joined by the same `slot`, or by `partner`. An `arrival` on each side is used when it is there |
+| `draft/fires.json`, `lights.json`, and `fires`, `lights`, `windows` of a room | All the light. A light row with `strength` gives it as a number about 1; one of the kind `daylight` goes down with the sun |
+| `furnish.json` of rooms and `outdoors/*` | Furniture with its `pose` (run the furnish check first) and goods rows |
+| `draft/land.npz`, `water.json`, `plants.json`, `reservations.json` | The ground, water by outline and level, plants, and a stand-in Hist for a row of the role `hist` |
+
+More that a scene in `scenes.json` may say: `"water": 0.4`, the marsh's level in metres where `water.json` has none (without either, land that dips below 0 gets water at 0); `"names": {"WeirLoft": "The loft"}`, what a door is called; `"props": "arg"` (or `imp`, `dun`, `poo`), the make the stand-in things wear; `"hour"` on one view; `"at": [180, 0]`, where this scene's own metres begin, when its `centre`, `start` and outdoor `views` are written from its own nought.
+
+World turns are clockwise, as the game keeps them; turns in a room are counter-clockwise.
+
+## Held things
+
+No file or picture of the game is on the page. Each held piece stands as our own model of its kind (`viewer/explorer/props.py`) at its measured size. So judge a room's arrangement and light here, never the look of a held piece. A thing nobody drew yet is listed as `no prop of its own` with what stands for it: that is no fault of yours.
+
+Goods with `items` lie as those things. Without `items`, the words of `why` choose them.
+
+## What a complaint means
+
+| It says | Do |
+| --- | --- |
+| `no anchor` | Give `"anchor"` in `draft/counts.json` |
+| `lie on one another` | Two scenes have one centre: give the city's metres, or each its `at` |
+| `nothing placed stands within ...` | `centre` is not in metres from the anchor, or the anchor is wrong |
+| `placed, but no model of that name` | The build is older than `refs.jsonl`: build again |
+| `no door of X is joined` | The slot in `room.json` is not in `interactions.json`: make it the same, or write `partner` |
+| `leads out of the scene, so it stays shut` | Add the room it leads to to `rooms`, if a visitor should go there |
+| `nobody can stand there` | No solid under the arrival: a floor without collision |
+| `one falls through` | A gap in the floor's solids near that door |
+| `one is shut in` | Something solid stands in the doorway: a leaf's own box, a wall, a piece of furniture |
+| `it is not offered to one who stands before it` | The arrival is over 2.8 m from the door or on another level |
+| `one comes to stand ... m from where the door says` | The arrival's height is not the floor's |
+| `goods ... gives no place here` | `on` names a piece or a reserve that is not in this room |
+| `the sheet ... is not in draft/Data` | Pack the sheets again |
+| `MB, over the 30` | Make the radius smaller, or show fewer rooms |
