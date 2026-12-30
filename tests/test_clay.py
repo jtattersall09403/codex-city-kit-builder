@@ -65,4 +65,10 @@ def test_a_lit_window_glows_to_whoever_looks_in():
 def test_a_coat_ends_in_crumbled_plaster_and_its_strips_face_the_room():
     b = body(); b.rule(lambda C, n: C[:, 2] > 1.4, 'RcOchre'); m = b.skin(Mesh(), 5000, 'RcRed', h=.12); P, U, C, N = (np.concatenate([r[i] for r in m.parts['RcEdges']]) for i in range(4)); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0])
     assert len(P) > 60 and abs(P[..., 2].max()-1.45) < .05 and P[..., 2].min() > 1.4-.25          # it hangs from the edge of the upper coat over the lower
-    assert (np.einsum('ni,ni->n', n, N.mean(1)) > 0).mean() > .98
+    assert (np.einsum('ni,ni->n', n, N.mean(1)) > 0).all()
+
+
+def test_shells_look_out_of_the_counter_they_are_pressed_into():
+    import rooms
+    s = rooms.Room('Shells', 1); rooms.chamber(s, (0, 0), 3., 0, 3.); rooms.bench(s, [(1., -1.), (1., 1.)], 0, .9, .54, 'c'); rooms.shells(s, [(1., -1.), (1., 1.)], .25, .74, (-1, 0), 6, 5, .25)
+    assert np.mean([r[3][..., 0].mean() for r in s.m.parts['RcSlip']]) < -.4

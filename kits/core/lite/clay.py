@@ -387,11 +387,13 @@ def _crumble(m, parts, sheet, wide, rows):
     line = [r for r in line if good[r[0]] and good[r[2]] and D[r[0]] @ D[r[2]] > .35 and N[r[0]] @ N[r[2]] > .4]          # nor where a strip would twist on itself
     if not line: return
     from .mesh import TILE
-    i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift-D[i]*wide*.3, at[j]+N[j]*lift-D[j]*wide*.3; A2, B2 = A+D[i]*wide*1.3, B+D[j]*wide*1.3; ca, cb = col[i], col[j]; flip = (np.cross(B-A, B2-A)*(N[i]+N[j])).sum(1) < 0
-    for turn in (False, True):
-        g = flip == turn
-        if not g.any(): continue
-        Q = np.stack((A, B, B2, A2), 1)[g]; U = np.stack((np.stack((u[:, 0]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 1]), -1), np.stack((u[:, 0]/k, v[:, 1]), -1)), 1)[g]; S = np.stack((ca, cb, cb, ca), 1)[g]*.92; M = np.stack((N[i], N[j], N[j], N[i]), 1)[g]; c = [0, 2, 1, 0, 3, 2] if turn else [0, 1, 2, 0, 2, 3]; m.tris(sheet, Q[:, c].reshape(-1, 3, 3), U[:, c].reshape(-1, 3, 2), S[:, c].reshape(-1, 3, 3), M[:, c].reshape(-1, 3, 3))
+    i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift-D[i]*wide*.3, at[j]+N[j]*lift-D[j]*wide*.3; A2, B2 = A+D[i]*wide*1.3, B+D[j]*wide*1.3; ca, cb = col[i], col[j]
+    Q = np.stack((A, B, B2, A2), 1); U = np.stack((np.stack((u[:, 0]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 1]), -1), np.stack((u[:, 0]/k, v[:, 1]), -1)), 1); S = np.stack((ca, cb, cb, ca), 1)*.92; M = np.stack((N[i], N[j], N[j], N[i]), 1); c = [0, 1, 2, 0, 2, 3]; T, U, S, M = (x[:, c].reshape(-1, 2, 3, x.shape[-1]) for x in (Q, U, S, M))
+    face = (np.cross(T[:, :, 1]-T[:, :, 0], T[:, :, 2]-T[:, :, 0])*M.mean(2)).sum(-1); whole = face[:, 0]*face[:, 1] > 0; back = face[whole, 0] < 0          # a strip whose two halves look opposite ways is folded, and is left out
+    out = []
+    for x in (T, U, S, M): x = x[whole].copy(); x[back] = x[back][:, :, ::-1]; out.append(x.reshape(-1, 3, x.shape[-1]))
+    if len(out[0]): m.tris(sheet, *out)
+
 
 def _seams(parts, dark):
     """Where two sheets meet, the corners of both are darkened: dirt lies along the broken edge of a coat of plaster, and no colour ends like cut paper."""
