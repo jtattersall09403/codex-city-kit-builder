@@ -25,7 +25,7 @@ def gz(x, y):
 def SCENE(v):
     k = "kites"
     return dict(id="kite-hall", key=k, title="The hall of kites", peoples=["lilmothiit"], review=True, line="The fox-folk dug this hall under a hill to hide their children from raiders. New paper kites hang before the sleeping-holes, and dead water stands on the floor.", radius=34, rooms=["KiteHall"], start=(0., -27., 0.), hour="morning",
-                views=[v(k, "from the hollow way", (1.2, -26.), (0., -11., 4.2), 24), v(k, "at the door", (-1.6, -21.4), (.1, -15.5, 2.7), 26), v(k, "on the hill among the poles", (-6.5, -5.2), (3.5, 5., 7.6), 24), v(k, "from the road", (-15., -27.), (0., -4., 4.4), 26), v(k, "the scholar's camp", (15.5, 15.8), (11., 21., 1.8), 24)],
+                views=[v(k, "from the hollow way", (1.2, -26.), (0., -11., 4.2), 24), v(k, "at the door", (-1.6, -21.4), (.1, -15.5, 2.7), 26), v(k, "on the hill among the poles", (-6.5, -5.2), (3.5, 5., 7.6), 24), v(k, "from the road", (-11.6, -23.6), (1., -6., 4.2), 24), v(k, "the scholar's camp", (15.5, 15.8), (11., 21., 1.8), 24)],
                 inside=("KiteHall", "s_kites", "hall"), stands_for=["lilmothiit-ruin-1-m107", "lilmothiit-ruin-23-m103", "lilmothiit-ruin-m6-m97", "lilmothiit-ruin-12-m110"],
                 covers=["mouth", "den-door", "vent", "chamber", "run", "ramp", "holes", "hearth", "clay-shelf", "kites", "charms", "murals", "fox-bed", "low-set", "toys", "store-jars", "flood", "hoops"])
 
@@ -132,7 +132,7 @@ def lee(s):
     S.reserve("crate", "store", -1.6, 1.5, math.pi, (.65, .5, .4))
     S.reserve("chest", "chest", -2.2, .2, 1.7, (.75, .52, .55))
     S.things += [it("table", "small table", "table", "he draws what he may not touch", SCHOLAR, fills="table"), it("stool", "stool", "seat", "he sits facing the fire", SCHOLAR, at="table", side="back", gap=.16), it("crate", "crate", "store", "paper, kept dry", SCHOLAR, fills="crate"),
-                 box("chest", "small chest", "household", 1, "his money and three kite-poles that he was told to leave", SCHOLAR, fills="chest"), goods("drawings", "table", "papers", "a letter, ink, a pen and a candle", SCHOLAR, "certificate|ink|pen|candle", "some")]
+                 box("chest", "small chest", "household", 1, "his money and three kite-poles that he was told to leave", SCHOLAR, fills="chest"), it("drawn", "small wide basket", "store", "drawings that the wind would have", SCHOLAR, at="crate", side="left", gap=.15), goods("drawings", "table", "papers", "a letter, ink, a pen and a candle", SCHOLAR, "certificate|ink|pen|candle", "some")]
     S.write((0., -1.7, 0.), "the ground between his table and his fire")
 
 
@@ -140,7 +140,7 @@ HOLES, TOP = 40, 7.0
 
 
 def hall():
-    R = Room("KiteHall", "The hall of kites", "one round hall as deep as a tower is high, a ramp down its wall past eighty sleeping-holes, and a kitchen, a school and a sickroom that open off the water at its foot", "temple", WHO, ((.075, .078, .088), (.026, .026, .026), (.046, .047, .050)), "the middle of the hall, over which the kites hang")
+    R = Room("KiteHall", "The hall of kites", "one round hall as deep as a tower is high, a ramp down its wall past eighty sleeping-holes, and a kitchen, a school and a sickroom that open off the water at its foot", "temple", WHO, ((.050, .054, .064), (.018, .018, .018), (.030, .031, .034)), "the middle of the hall, over which the kites hang")
     c = F.Chamber((0, 0, 0), 8.6, 12.6, seed=31, step=.62)
     a_in = -H
     top = c.gate(a_in, "way", TOP, reach=c.rz(TOP)+.55)
@@ -326,7 +326,7 @@ def hall():
     m = Mesh()
     M_.mats(m, [(q[0]-1.0, q[1]-.3, .15, 2.0, 1.2), (q[0]+1.0, q[1]-.3, -.12, 2.0, 1.2), (q[0], q[1]-1.35, .05, 2.1, 1.1), (q[0]+.1, q[1]+1.7, .1, 2.0, 1.1)], 5, q[2]+.018)
     for i, (x, y) in enumerate(((-1.05, .62), (1.0, .60), (-.45, -.62), (.52, -.60))):
-        M_.cushion(m, q+[x, y, .05], i, .36, .36, .10, ("brown", "orange")[i % 2], i)
+        M_.cushion(m, q+[x, y, .05], i, .36, .36, .10, ("plain", "orange")[i % 2], i)
     for i, (p, a) in enumerate((B1[0], B1[-1], B2[0], B2[-1])):
         M_.cushion(m, p, a+math.pi, .40, .32, .11, ("orange", "brown")[i % 2], i+4)
     M_.litter(m, q, 3.1, 46, 9, (.06, .15))
@@ -339,7 +339,7 @@ def hall():
     for i, t in enumerate((1.95, 2.62, 3.30, 3.98)):
         p = sick.at+sick.dir(t)*2.06
         K.nest(m, p, t+H, 1.0, .74, i)
-        M_.cushion(soft, p+sick.side(t)*.27+[0, 0, .20], t+math.pi, .32, .24, .09, "brown", i)
+        M_.cushion(soft, p+sick.side(t)*.27+[0, 0, .20], t+math.pi, .32, .24, .10, "plain", i)
         M_.sheet(soft, [p+sick.side(t)*x+sick.dir(t)*y+[0, 0, .245] for x, y in ((-.44, .28), (-.44, -.28), (.10, -.30), (.10, .30))], (1.35, 1.25, 1.08), .018, i, 4, 4, .06)
         M_.wheel(m, sick.at+sick.dir(t)*(sick.rz(1.6)-.05)+[0, 0, 1.78], t+math.pi, .34, i)
         M_.signs(m, sick, [(t, 1.22)], .28)
@@ -365,7 +365,7 @@ def hall():
     R.fill("s-niche", NQ, [("a doll, tucked in", "doll"), ("a bottle and a beaker", "bottle|beaker"), ("herbs", "herb|nightshade"), ("a turtle of wood", "doll turtle")], "free")
     R.top("bench-l", B1[1][0], B1[1][1], (.8, .30, .5))
     R.top("bench-r", B2[1][0], B2[1][1], (.8, .30, .5))
-    R.things += [goods("l-bench", "bench-l", "household", "toys, left in a row", "free", "doll turtle|doll|doll spriggan", "some"), goods("l-bench-2", "bench-r", "papers", "schoolbooks, swollen with damp", "free", "book|book|chart", "some")]
+    R.things += [goods("l-bench", "bench-l", "household", "toys, left in a row", "free", "doll turtle|doll|doll spriggan|flute", "full"), goods("l-bench-2", "bench-r", "papers", "schoolbooks, swollen with damp", "free", "book|book|chart|book", "full")]
     for i, (p, a, size) in enumerate(A):
         R.top(f"shelf-{i}", p, a, size)
     # light: three pipes of day, the herb-woman's lamps, the hearth is cold
@@ -397,7 +397,7 @@ def hall():
     st(kitchen, (2.40, "wide basket", "dye-root, cut this spring"), (3.05-.3, "deep basket", "peel"), (.72, "tied sack", "old flour, gone to stone"), (-.28, "small firewood stack", "driftwood"), (4.44, "tall jar", "dry"), (3.0, "small lidded basket", "string"), (-2.12, "crate", "paste pots", "crate"), (-1.55, "small wide basket", "nutshells"), (4.90, "small crate", "orange paper in rolls"), (5.22, "small lidded basket", "canes cut to length"), (.2, "small wide basket", "more dye-root"))
     X += [goods("k-shelf", "shelf-0", "kitchen", "bowls, a pot and a ladle, all of them small", "free", "bowl|pot|ladle|dish", "full"), goods("k-shelf-2", "shelf-1", "stores", "dye-root and garlic", WHO, "root|garlic|dye", "some")]
     st(school, (1.75, "scroll chest", "the school's few books, swollen shut"), who="free")
-    R.reserve("teacher", "top", q := 2.6, 15.75, 0., (.75, .75, .6), .74, True) if False else R.reserve("teacher", "top", 2.6, 15.75, 0., (.75, .75, .6), .73, True)
+    R.top("teacher", (2.6, 15.75, .745), -H, (.75, .75, .6))
     X += [goods("teacher-top", "teacher", "papers", "a pen, ink and a letter that stops in the middle", "free", "pen|ink|certificate", "some"), goods("l-shelf", "shelf-2", "household", "a flute and a doll", "free", "flute|doll", "some"), goods("l-shelf-2", "shelf-3", "papers", "a candle", "free", "candle|ink", "few")]
     st(sick, (.30, "wide jar", "water, once"), (-.62, "washstand", "for the healers' hands"), (5.98, "small lidded basket", "linen"), (1.45, "small wide basket", "rags"), (.66, "tall jar on a foot", "vinegar"), who="free")
     X += [goods("s-shelf", "shelf-4", "offerings", "a mortar, nightshade and a bottle: what they tried", "free", "mortar|nightshade|bottle|mountain flower blue", "some"), goods("s-shelf-2", "shelf-5", "offerings", "a garnet, given to whoever would sit up", "free", "gem garnet|beaker", "few")]
@@ -409,8 +409,8 @@ def hall():
     R.view("from the ramp's head", (.2, -6.9, TOP+1.62), (-2.9, 2.0, 4.9), 16)
     R.view("from the water", (-4.2, -4.6, 1.65), (1.6, 1.8, 5.2), 16)
     R.view("the painted way", (.15, -18.6, TOP+2.05), (.3, -9.5, TOP+1.25), 22)
-    p = c.dir(a0-1.5)*6.7
-    R.view("half way down", (p[0], p[1], zr(a0-1.5)+1.6), tuple(c.dir(a0-3.0)*6.4+[0, 0, zr(a0-3.)+1.2]), 19)
+    p = c.dir(a0-1.05)*6.8
+    R.view("half way down", (p[0], p[1], zr(a0-1.05)+1.6), tuple(c.dir(a0-2.4)*7.4+[0, 0, zr(a0-2.4)+1.3]), 19)
     R.view("the school", tuple(school.at+[-.4, -2.6, 1.6]), tuple(school.at+[.1, 2., .9]), 18)
     R.view("the sickroom", tuple(sick.at+[2.1, -.7, 1.6]), tuple(sick.at+[-1.5, .5, .7]), 18)
     R.view("the kitchen", tuple(kitchen.at+[-2.3, -.4, 1.6]), tuple(kitchen.at+[1.4, .2, 1.1]), 18)

@@ -65,7 +65,7 @@
  "arrival": [
   -3.53,
   0.0,
-  -2.6,
+  -1.15,
   -1.5708
  ],
  "doors": [
@@ -84,7 +84,7 @@
    "arrival": [
     -3.53,
     0.0,
-    -2.6,
+    -1.15,
     -1.5708
    ],
    "clear": [
@@ -165,7 +165,7 @@
  "checks": {},
  "routes": {},
  "views": {
-  "from the door": [
+  "along the room": [
    [
     4.55,
     -2.75,
@@ -248,7 +248,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "shelf-1",
@@ -264,7 +265,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "shelf-2",
@@ -280,7 +282,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "counter",
@@ -608,15 +611,16 @@
    "position": [
     -1.15,
     -1.75,
-    0.17,
-    0.0
+    0.19,
+    1.5708
    ],
    "extent": [
     0.9,
     0.9,
     0.6
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   }
  ],
  "held": [],

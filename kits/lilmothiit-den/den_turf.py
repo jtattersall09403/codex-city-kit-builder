@@ -231,14 +231,14 @@ class Hump:
             m.solid(self.at+self.dir(b)*(far-.75)+[0, 0, self.sink+h+.3], (1.0, w+1.2, .5), b)
 
 
-def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., ropes=6, up=None, peak=.16):
+def leaves(m, h, seed=0, low=.33, size=(.95, .56), lap=.40, tail=True, gone=0., ropes=6, up=None, peak=.30):
     """A roof of big leaves over a dome: one course that winds from its edge to its crown, each leaf over two below, its tip lifted; a cord net to hold it; a tail of reed curled at the top.
     low: where the roof begins, as a share of the way up. gone: the share of leaves the wind has had. peak: how far it rises to its tail, as a share of the dome's radius."""
     g = np.random.default_rng(seed)
     L, w = h.L, size[1]
     v, a = L*low, g.uniform(0, TAU)
     lift = peak*h.R*(0 if gone else 1)                      # the roof sweeps up to its tail, and stands off the turf at its eave
-    top = up or (lambda u, v: h.f(u, v)+np.array([0, 0, lift*float(ease(v/L, .42, 1.))**1.7])+h.away(h.f(u, v))*(.13*float(1-ease(v/L, low, low+.22))))
+    top = up or (lambda u, v: h.f(u, v)+np.array([0, 0, lift*float(ease(v/L, .40, 1.))**2.0])+h.away(h.f(u, v))*(.13*float(1-ease(v/L, low, low+.22))))
     while v < L-.10:
         r = max(.12, float(np.interp(v, h.v_, h.r_)))
         a += w*.62/r if r > w*.4 else 1.1
@@ -299,8 +299,9 @@ def curl(m, at, s=.25, seed=0, turn=None):
 
 class Bank:
     """A ridge of turf along a line, over a passage, round a hill or as a dune: its two ends run into the ground. split: metres of a cleft along its top."""
-    def __init__(self, line, wide=4., high=1.5, seed=0, split=0., ends=(1.6, 1.6), dry=.4, mat=None):
+    def __init__(self, line, wide=4., high=1.5, seed=0, split=0., ends=(1.6, 1.6), dry=.4, mat=None, steep=.75):
         self.r = F.Run([tuple(p[:3]) for p in line], (1., 1.), step=.8, floor=False)
+        self.steep = steep                                  # over 1 its flanks run out gently, under it they stand
         self.wide, self.high, self.seed, self.split, self.ends, self.dry = np.asarray(wide, float), high, seed, split, ends, dry
 
     def section(self, i):
@@ -313,7 +314,7 @@ class Bank:
         r = self.r
         n = 11
         x = np.linspace(-1, 1, n)
-        prof = np.cos(x*math.pi/2)**.75
+        prof = np.cos(x*math.pi/2)**self.steep
         if self.split:
             prof = prof*(1-.85*np.exp(-(x*float(np.mean(self.wide))/2/self.split)**2))
         G = []
@@ -321,7 +322,7 @@ class Bank:
             k = self.section(i)
             w = np.interp(i/r.n, np.linspace(0, 1, self.wide.size), np.atleast_1d(self.wide))/2
             P = r.P[i]+r.S[i]*(x*w*(.55+.45*k))[:, None]+np.array([0, 0, 1.])*(prof*self.high*k-.25*(np.abs(x) > .99))[:, None]
-            G.append(P+F.noise3(P, self.seed, 2.4, 3)[:, None]*([.10, .10, .09] if not sheet else [.22, .22, .20]))
+            G.append(P+F.noise3(P, self.seed, 2.4, 3)[:, None]*([.16, .16, .17] if not sheet else [.22, .22, .20]))
         G = np.array(G)
         q = np.arange(G.shape[0]*n).reshape(-1, n)
         t = np.concatenate([np.stack([q[:-1, :-1], q[1:, :-1], q[1:, 1:]], -1).reshape(-1, 3), np.stack([q[:-1, :-1], q[1:, 1:], q[:-1, 1:]], -1).reshape(-1, 3)])

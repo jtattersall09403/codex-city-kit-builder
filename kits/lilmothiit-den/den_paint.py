@@ -94,42 +94,12 @@ def mould():
     return wild.mould(clay=(c*.62, h), metres=m)
 
 
-def sand(n=1024):
-    """Grey beach sand, rippled, with broken shell and weed in it. Four metres a repeat."""
-    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
-    big, mid, fine, rip = f(101, 2, 8, 1.3), f(102, 10, 90, 1.), f(103, 160, 500, .2), f(104, 8, 30, 1., stretch=.25)
-    y = np.arange(n)[:, None]/n
-    r = np.sin(y*math.tau*26+2.2*rip+1.4*big)*field.ease(big, -.8, .8)
-    C = field.mix(np.broadcast_to(lin((158, 150, 132)), (n, n, 3)), lin((116, 108, 94)), field.ease(.8*big+.3*mid-.25*r, -.6, 1.5))
-    C = C*(1+.12*fine)[..., None]
-    g = np.random.default_rng(5)
-    im, dk = Image.new("L", (n, n), 0), Image.new("L", (n, n), 0)
-    a, b = ImageDraw.Draw(im), ImageDraw.Draw(dk)
-    for _ in range(900):
-        x, yy, q, t = g.uniform(0, n), g.uniform(0, n), g.uniform(1.2, 5.5), g.uniform(0, math.pi)
-        a.polygon([(x+q*math.cos(t+k)*(1.5 if k in (0, math.pi) else .7), yy+q*math.sin(t+k)) for k in (0, 1.2, 2.2, math.pi, 4.4, 5.3)], fill=int(g.uniform(120, 255)))
-    for _ in range(60):
-        x, yy, t = g.uniform(0, n), g.uniform(0, n), g.uniform(-.5, .5)
-        b.line([(x+k*9*math.cos(t+.3*math.sin(k)), yy+k*9*math.sin(t+.3*math.sin(k))) for k in range(int(g.integers(3, 9)))], fill=200, width=2)
-    sh, wd = np.asarray(im, "f4")/255, np.asarray(dk, "f4")/255
-    C = field.mix(field.mix(C, lin((228, 222, 206)), .85*sh), lin((58, 48, 34)), .7*wd)
-    return (*field.develop(C.clip(0, 1).astype("f4"), (.012*r*.5+.006*big+.002*mid+.004*sh).astype("f4"), (.10+.2*sh).astype("f4"), 4., "plaster", .8), 4., None)
+def sand():
+    return wild.sand()
 
 
-def rock(n=1024):
-    """A river stone's skin: grey-brown, pitted, blotched with lichen and moss. Two metres a repeat."""
-    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
-    big, mid, fine, pit, vein = f(91, 2, 8, 1.3), f(92, 10, 90, 1.1), f(93, 90, 500, .4), f(94, 40, 300, .7), f(95, 4, 40, 1.1)
-    C = field.mix(np.broadcast_to(lin((118, 114, 102)), (n, n, 3)), lin((78, 74, 66)), field.ease(.7*big+.6*mid, -.6, 1.4))
-    C = C*(1+.14*fine+.10*vein)[..., None]
-    hole = field.ease(-pit, .9, 1.8)
-    C = C*(1-.45*hole)[..., None]
-    k = field.ease(f(96, 6, 60, 1.)+.4*mid, .75, 1.25)
-    C = field.mix(C, lin((150, 152, 128))*(.8+.2*fine)[..., None], .6*k)
-    g = field.ease(f(97, 3, 30, 1.2)+.35*mid, .55, 1.3)
-    C = field.mix(C, lin((74, 88, 40))*(.8+.35*fine)[..., None], .65*g)
-    h = .012*big+.008*mid+.003*fine-.006*hole+.002*k+.004*g
-    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.18+.08*mid-.1*g).clip(.03, .4).astype("f4"), 2., "stone", 1.), 2., None)
+def rock():
+    return wild.river_stone()
 
 
 def scree():

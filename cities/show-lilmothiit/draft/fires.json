@@ -25,11 +25,21 @@
   "at": [
    15512.0,
    1484.0,
-   94.3
+   93.8
   ],
   "light": true,
   "fixture": "built in",
   "width": 0.6
+ },
+ {
+  "id": "show-lilmothiit/lake-chimney",
+  "kind": "smoke",
+  "at": [
+   -224.6,
+   14815.7,
+   733.6
+  ],
+  "fixture": "ARGLmLakeHung"
  },
  {
   "id": "show-lilmothiit/lake-lamp-0",

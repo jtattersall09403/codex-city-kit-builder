@@ -19,6 +19,7 @@ CX, CY = land.AT["lake"]
 KEEP, HIDE = "the tavern-keeper", "the hide buyer"
 BED = lambda x, y: float(land.ground(CX+x, CY+y))
 FL = 4.0                                                    # the tavern's floor
+CZ_ = .32                                                   # the cellar's deck
 DR, DH, D0 = 4.9, 5.9, -2.75                                # the old dome: radius, height, foot
 HOUSE = dict(long=10.4, wide=6.6, z=FL, wall=2.3, roof=2.75, door=("s", 3.1), windows=[("s", -.4), ("s", -3.4), ("n", 1.6), ("n", -2.2), ("e", 1.2), ("w", -1.4)], seed=4)
 WELL = (-4.55, .55, -.75, 1.85)                             # the hole in its floor, over the stair
@@ -216,13 +217,12 @@ def outside(s):
     p[0] = hx+K.side(-H)[0]*1.5
     s.put("LakeDoor", Q.door(seed=1), o+p, -H)
     s.slot("lake/half", "HalfDome", "LakeDoor", o+p, -H, 2.1, "the hide buyer's door")
-    m = Mesh()
-    r = F.Run([(CX+x, CY+y, 0) for x, y in ((11., 16.6), (12.6, 17.8), (14.2, 18.6))], (1.8, 1), step=.6, floor=False)
-    X = np.linspace(-1, 1, 6)
-    P = r.P[:, None]+r.S[:, None]*(X[None, :, None]*1.1)
-    P[..., 2] = land.ground(P[..., 0], P[..., 1])+.03
-    m.grid("LmFloor", P, P[..., :2]/4, .85, True, back=bool(np.cross(P[1, 1]-P[1, 0], P[2, 0]-P[1, 0])[2] < 0))
-    s.put("ShorePath", moved(m, (CX, CY, 0)), (CX, CY, 0.))
+    m = Mesh()                                              # a porch before the buyer's door, and two steps down to it from the walk
+    Q.deck(m, [(11.7, 16.5), (16.9, 16.5), (16.9, hy-CUT-.10), (11.9, hy-CUT-.10)], g-.03, BED, (0, 0), (1, 0), 2.4, 7)
+    Q.rail(m, [(12.9, 16.58), (16.8, 16.58), (16.8, hy-CUT-.3)], g-.03)
+    if LZ-g > .15:
+        Q.flight(m, (12.75, 17.3, g-.03), (11.25, 16.8, LZ), 1.2, 3, False)
+    s.put("HalfPorch", m, o, 0., "building")
     rng = np.random.default_rng(6)
     for i in range(34):
         x, y = rng.uniform(-30, 32), rng.uniform(17.5, 33)
@@ -319,7 +319,18 @@ def tavern():
     from lite import cover
     T_ = np.linspace(0, math.tau, 13)
     z1 = d.at[2]+float(np.interp(-2.45, -d.r_[:-3], d.z_[:-3]))
+    x0, x1, y0, y1 = WELL[0]-.08, -1.95, WELL[1]-.06, WELL[3]+.06      # the stair goes up through the skirt in a boarded shaft of its own
+    zb = lambda x: CZ_+(.15-x)/(.15-WELL[0])*(FL-CZ_)-.42
+    from lite import cover as cv
+    for y, k in ((y0, 1), (y1, -1)):
+        for x in np.arange(x0, x1, .24):
+            craft.member(m, (x+.12, y, zb(x+.24)-.15), (x+.12, y, FL-.02), .235, .04, G, f"board{int(x*9) % 4}", up=(0, k, 0), arris=0., col=.52+.10*math.sin(x*7), seed=int(x*50) % 99, ends=(False, False))
+    for x in np.arange(x0, x1, .24):
+        craft.member(m, (x+.12, y0, zb(x+.12)), (x+.12, y1, zb(x+.12)), .26, .04, G, f"board{int(x*5) % 4}", arris=0., col=.42, seed=int(x*31) % 99, ends=(False, False))
+    craft.member(m, (x0, (y0+y1)/2, zb(x0)-.1), (x0, (y0+y1)/2, FL-.02), y1-y0, .04, G, "board1", up=(1, 0, 0), arris=0., col=.45, ends=(False, False))
     for i in range(12):                                     # the mat skirt, seen from inside, on its poles
+        if i in (4, 5):
+            continue
         a, b = 2.62*np.array([math.cos(T_[i]), math.sin(T_[i])]), 2.62*np.array([math.cos(T_[i+1]), math.sin(T_[i+1])])
         cover.mat_over(m, [(*a, FL-.1), (*b, FL-.1), (*b, z1-.05), (*a, z1-.05)], S, fringe=0., hem=False, thick=.02, col=.62, seed=i, out=(-a[0], -a[1], 0))
         F.limb(m, [(*a*.97, z1), (*a*.97, FL-.05)], .045, G, "beam0", 6, .75)
@@ -358,6 +369,7 @@ def tavern():
     p = np.array([-DR+.22, 0, D0+.15])
     R.put("DrownedDoor", Q.door(1.48, 2.02, 3), p, 0.)
     R.door("lake/drowned", "DrownedDoor", "", p, 0., 1.48, 2.0, "out under the lake")
+    R.ways[-1]["arrival"][2] = -1.15                        # one swims here
     # the cellar's deck: half the round, a hand over the water, and the stair up through the floor
     CZ = .32
     m = Mesh()
@@ -442,17 +454,17 @@ def tavern():
     rs("c-chest", "small chest", .25, 3.35-.1, math.pi, "chest", "", z=CZ)
     X.pop()
     X += [box("c-chest", "small chest", "treasure", 3, "what the keeper finds on the old floor when the lake is low; the keeper has the key", KEEP, fills="c-chest"),
-          goods("on-counter", "counter", "for sale", "beakers, a bottle and a bowl of stew", KEEP, "beaker|bottle|murkmire stew|ale", "some"), goods("on-counter-2", "counter-2", "for sale", "eel, flatbread and a chowder", KEEP, "eelfin meat cooked|saltrice flatbread|mud chowder|dish", "some"),
+          goods("on-counter", "counter", "for sale", "beakers, a bottle and a bowl of stew", KEEP, "beaker|bottle|murkmire stew|ale", "full"), goods("on-counter-2", "counter-2", "for sale", "eel, flatbread and a chowder", KEEP, "eelfin meat cooked|saltrice flatbread|mud chowder|dish", "some"),
           goods("on-back", "shelf-back", "for sale", "bottles, ale, bog brew and cups", KEEP, "bottle|bog brew|ale|beaker|sujamma poisoned", "full"), goods("on-1", "table-1", "kitchen", "three beakers and a candle", "free", "beaker|bowl|candle|bottle", "some"), goods("on-2", "table-2", "household", "coins, a beaker and a dagger stuck by its point", "free", "coin|beaker|iron dagger", "some"),
           goods("on-3", "table-3", "kitchen", "one bottle, one beaker", "free", "bottle|beaker", "few"), goods("c-shelf-0", "shelf-0", "stores", "cheese and garlic, in the fox-folk's niche", KEEP, "cheese|garlic|food leek", "some"), goods("c-shelf-1", "shelf-1", "stores", "eggs and roots", KEEP, "egg|root|mushroom", "some"),
           goods("c-shelf-2", "shelf-2", "offerings", "over the water, where only a swimmer reaches: a garnet that somebody left the fox", "free", "gem garnet|beaker", "few")]
     R.people = [dict(who=KEEP, at="counter", side="back", does="pours")]
     R.gives = dict(who=KEEP, before="a door over the lake", use="inn", open="by day", lock="none", gives=[dict(kind="service", what="a meal, a drink and talk", new=False, at=["counter"]), dict(kind="treasure", what="the keeper's finds", new=False, at=["c-chest"]), dict(kind="way", what="a way out under the lake", new=False, at=["door-1"])], why="a stair in a tavern's floor goes down into somebody else's house")
-    R.reserve("hearth-top", "top", -1.15, -1.75, 0., (.9, .9, .6), .17, True)
+    R.top("hearth-top", (-1.15, -1.75, .19), 0., (.9, .9, .6))
     X.append(goods("on-hearth", "hearth-top", "offerings", "candles, a shell and a stone, left by people who swam in to leave them", "free", "candle|candle|shell|gem amethyst|candle", "full"))
     for i, (x, y) in enumerate(((-1.35, -1.6), (-.95, -1.95), (-1.05, -1.5))):
         R.fires.append(dict(id=f"offering-{i}", kind="candle", at=[x, y, .34], light=i == 0, fixture="hearth-top"))
-    R.view("from the door", (4.55, -2.75, FL+1.62), (-2.6, .9, FL+1.25), 17)
+    R.view("along the room", (4.55, -2.75, FL+1.62), (-2.6, .9, FL+1.25), 17)
     R.view("from the counter", (1.6, 2.35, FL+1.62), (-1.2, -2.6, FL+1.1), 18)
     R.view("down the stair", (-4.75, 1.2, FL+1.6), (-.4, 1.2, .9), 17, .3)
     R.view("in the drowned room", (1.9, .75, CZ+1.62), (-2.9, -.9, .5), 16, .4)
@@ -528,7 +540,9 @@ def half():
     st((1.57, "household chest", "his money", "chest"), (.80, "wide basket", "claws"), (2.42, "deep basket", "eel skins in salt"), (.12, "store barrel", "tanning bark"), (.42, "small crate", "salt"), (2.80, "tied sack", "salt"), (2.02, "small lidded basket", "teeth, sorted"), (1.15, "small wide basket", "horn"), (3.05, "tall jar on a foot", "oil"))
     k = next(i for i, q in enumerate(X) if q["id"] == "chest")
     X[k] = box("chest", "household chest", "stock", 3, "his money and the best skins; he wears the key", HIDE, fills="chest")
-    R.fill("board", B_, [("hides, folded", "crocodile pelt|gwar hide|leather"), ("boots and straps", "boot|leather strips|boot"), ("jars of salt and wax", "crock|wax|glazed pot"), ("scale by the handful", "wamasu scales|chitin plate|slaughterfish scales")], HIDE)
+    R.fill("board", B_, [("hides, folded", "crocodile pelt|gwar hide|leather|netch leather", "full"), ("boots and straps", "boot|leather strips|boot|basket", "full"), ("jars of salt and wax", "crock|wax|glazed pot|crock|bottle", "full"), ("scale by the handful", "bowl|chitin plate|slaughterfish scales|pot", "full")], HIDE)
+    for i, (t, r, p_, w_) in enumerate(((.60, 3.2, "deep basket", "horn and claw"), (.98, 3.35, "wide jar", "fat, for the leather"), (2.22, 3.35, "tall jar", "brine"), (2.60, 3.2, "wide basket", "tails"))):
+        R.by(c, t, r, t+H, p_, w_, HIDE)
     X += [it("stool", "stool", "seat", "his own", HIDE, at="counter", side="left", gap=.15), it("rug", "rush rug", "dressing", "where hides are thrown down", HIDE, at="counter", side="front", gap=.25),
           goods("on-counter", "counter", "for sale", "a crocodile's hide, a pair of scales' worth of claws, a pen", HIDE, "crocodile pelt|swamp leviathan claws|pen|coin", "some"), goods("s0", "shelf-0", "for sale", "scales and chitin", HIDE, "slaughterfish scales|mudcrab chitin|ripper eel scales", "full"), goods("s1", "shelf-1", "for sale", "leather", HIDE, "leather|leather strips|gwar hide", "full"),
           goods("s2", "shelf-2", "for sale", "teeth and tusks", HIDE, "tusk|lizard tooth|claw", "full"), goods("s3", "shelf-3", "tools", "a dagger, wax and a broom's head", HIDE, "iron dagger|wax|hammer", "some"), goods("s4", "shelf-4", "offerings", "a turtle's shell that is not for sale", HIDE, "turtle shell|candle", "few")]

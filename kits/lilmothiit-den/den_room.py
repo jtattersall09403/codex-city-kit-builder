@@ -305,12 +305,10 @@ def plain_mat(m, p, u, v, g, col, row="cane"):
     C = np.array([.62, 1., 1., .62])[:, None, None]*np.array(col)
     m.grid(S.mat, G, UV, np.broadcast_to(C, G.shape), True, back=np.cross(u, v)[2] < 0)
     craft.rope(m, [*G[0], *G[1:, -1], *G[-1, ::-1][1:], *G[::-1, 0][1:]], .013, S, sides=3, col=.8, tail=False)
-    f = (float(S.v("reed", .03)), float(S.v("reed", .97)))
     for e, k in ((0, -1), (-1, 1)):
-        a, b = G[0, e], G[-1, e]
-        q = F.unit(u)*k*.12
-        A, B = a, b
-        m.quad(S.mat, *((A, A+q-[0, 0, .01], B+q-[0, 0, .01], B) if np.cross(q, B-A)[2] > 0 else (B, B+q-[0, 0, .01], A+q-[0, 0, .01], A)), [(.01, f[0]), (.17, f[0]), (.17, f[1]), (.01, f[1])] if np.cross(q, B-A)[2] > 0 else [(.01, f[1]), (.17, f[1]), (.17, f[0]), (.01, f[0])], np.array(col)*.9)
+        q = F.unit(u)*k
+        a, b = (G[0, e], G[-1, e]) if np.cross(q, G[-1, e]-G[0, e])[2] > 0 else (G[-1, e], G[0, e])
+        cover.fringe(m, a, b, q-[0, 0, .08], .13, [0, 0, 1.], S, np.array(col)*.9, g, lift=.004)
 
 
 def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
@@ -323,11 +321,13 @@ def cushion(m, at, a=0., w=.46, d=.40, h=.15, row="orange", seed=0, tilt=0.):
         v, n = v*math.cos(tilt)+n*math.sin(tilt), n*math.cos(tilt)-v*math.sin(tilt)
     D = K.dyes()
     row = "brown" if row == "hide" else row
+    plain = row == "plain"                                  # undyed reed-cloth
     f = lambda x: np.sign(x)*np.abs(x)**.8
     for k in (1, -1):
         G = np.array([[np.asarray(at, float)+n*h/2+u*f(x)*w/2*(1-.07*(1-abs(y)))+v*f(y)*d/2*(1-.07*(1-abs(x)))+n*k*h/2*(.16+((1-x**4)*(1-y**4))**.55*(1-(.22 if k > 0 else 0)*math.exp(-(x*x+y*y)*3))+.02*g.normal()*(abs(x) < 1 and abs(y) < 1)) for x in X] for y in X])
-        UV = np.stack(np.broadcast_arrays((.10+.11*(X+1)/2+.13*seed % .7)[None], D.v(row, .52+.42*(X+1)/2)[:, None]), -1)
-        m.grid(CLOTH, G, UV, np.array((.80, .70, .62))*g.uniform(.72, 1.), True, back=k < 0)
+        v_ = S.v("cane", .08+.8*(X+1)/2) if plain else D.v(row, .52+.42*(X+1)/2)
+        UV = np.stack(np.broadcast_arrays((.10+.11*(X+1)/2+.13*seed % .7)[None], v_[:, None]), -1)
+        m.grid(S.mat if plain else CLOTH, G, UV, np.array((1.4, 1.3, 1.1) if plain else (.80, .70, .62))*g.uniform(.72, 1.), True, back=k < 0)
 
 
 def stool(m, at, a=0., w=.44, d=.28, h=.34, seed=0):
@@ -486,7 +486,7 @@ def jar_mouths(m, c, turns, z=.6, r=.17, seed=0, out=.20):
         v = lambda t: 1-(.01+.24*t)
         prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.45*out, .92, 1.), (.72*out, .66, 1.), (.86*out, .60, .95), (1.0*out, .72, 1.1), (1.02*out, .60, .8), (.75*out, .50, .35), (.10*out, .48, .10), (.10*out, .01, .06)]
         if kind == 2:                                       # its neck is gone
-            prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.42*out, .93, 1.), (.40*out, .86, .6), (.0, .84, .25), (-.10, .80, .10), (-.12, .01, .06)]
+            prof = [(-.12, 1.02, .55), (.02, 1.0, .85), (.52*out, .90, 1.), (.50*out, .84, .6), (.16*out, .82, .22), (.12*out, .60, .10), (.12*out, .01, .06)]
         j = g.uniform(-.06, .06, n)*(kind == 2)
         j[-1] = j[0]
         G = np.array([[p+o*(d+(j[b] if 1 < q < 4 else 0))+(s*math.cos(t)+u*math.sin(t))*k*f for b, t in enumerate(A)] for q, (d, f, _) in enumerate(prof)])

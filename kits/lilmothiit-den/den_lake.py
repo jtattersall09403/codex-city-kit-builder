@@ -74,7 +74,7 @@ class House:
                     if not inner and g.random() < .25 and p < 0:
                         p -= g.uniform(.05, .3)
                     e = np.array([*(a+u*mid), self.z])+o*(c+g.uniform(-.008, .008))
-                    craft.member(m, e+[0, 0, p], e+[0, 0, q], w-.012, .035, G, f"board{int(g.integers(4))}", up=o, arris=0., col=(t, t*.97, t*.92), seed=int(g.integers(999)), ends=(False, not inner))
+                    craft.member(m, e+[0, 0, p], e+[0, 0, q], w-.012, .035, G, f"board{int(g.integers(4))}", up=o, arris=0., col=(t*1.22, t*1.02, t*.80) if inner else (t, t*.97, t*.92), seed=int(g.integers(999)), ends=(False, not inner))
                 x += w
             for z in ((.18, self.wall-.12) if not inner else (self.wall-.10,)):      # rails that the boards are pegged to
                 X = [(0., L)]
@@ -217,11 +217,11 @@ class House:
 
     def inside(self, m, hole=None):
         self.walls(m, True)
-        self.floor(m, hole, .80)
+        self.floor(m, hole, np.array((.98, .82, .66)))
         z = self.z+self.wall
         ys = self.Y*np.sin(np.linspace(-math.pi/2, math.pi/2, 13))
         Q = np.array([[(x, y, z+self.arc(y)) for x in np.linspace(-self.X, self.X, 7)] for y in ys])
-        cover.mat_over(m, Q, S, fringe=0., hem=False, thick=.02, col=.72, out=(0, 0, -1), seed=self.seed+2)
+        cover.mat_over(m, Q, S, fringe=0., hem=False, thick=.02, col=np.array((.98, .80, .58)), out=(0, 0, -1), seed=self.seed+2)
         for x in self.xs:
             craft.bent(m, [np.array([x, y, z+self.arc(y)-.07]) for y in ys[::1]], .09, .10, G, "beam0", up=(1, 0, 0), arris=.012, col=.8, seed=int(x*9))
             for y in (-self.Y+.05, self.Y-.05):

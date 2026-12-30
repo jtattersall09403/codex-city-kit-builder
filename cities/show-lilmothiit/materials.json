@@ -65,5 +65,23 @@
   "tried": "trim.trim: carved bands with relief, and no figure in it",
   "since": "2026-12-30",
   "only_here": "the fox-folk's own pictures"
+ },
+ "LmCarve": {
+  "new": "stone carved with the fox-folk's running foxes and rings of tails",
+  "tried": "trim.trim: carved bands of leaf and key, no figure in relief that can be given",
+  "since": "2026-12-30",
+  "only_here": "the fox-folk's own carving"
+ },
+ "LmRock": {
+  "by": "wild.river_stone"
+ },
+ "LmSand": {
+  "by": "wild.sand"
+ },
+ "LmScree": {
+  "by": "wild.shell"
+ },
+ "LmShine": {
+  "by": "wild.shine"
  }
 }

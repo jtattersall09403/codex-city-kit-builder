@@ -23,7 +23,7 @@ SPINE = [(8.5, -11.), (12.5, -5.), (14.8, 2.), (14.5, 9.), (12., 15.5)]
 def SCENE(v):
     k = "mould"
     return dict(id="mould-halls", key=k, title="The halls that light themselves", peoples=["lilmothiit"], review=False, line="Glowing mould lights the flooded halls where the fox-folk's clans met. A passage from them runs under the backbone of a giant crocodile.", radius=34, rooms=["MouldHalls"], start=(-9., -19., 25.), hour="dusk",
-                views=[v(k, "from the paddies", (-11.5, -19.), (3., 0., 5.2), 24), v(k, "the bone hill", (3.6, -14.6), (12.6, 1.5, 3.2), 20), v(k, "among the plates", (5.6, 6.6), (13.6, 1., 3.4), 22), v(k, "down in the hollow", (-2.4, -2.9), (.6, 3.3, 1.8), 20), v(k, "from the lip", (-6.8, 2.8), (2., -.5, 2.2), 24)],
+                views=[v(k, "from the paddies", (-11.5, -19.), (3., 0., 5.2), 24), v(k, "the bone hill", (2.6, -9.4), (13.2, 3.2, 3.3), 19), v(k, "among the plates", (3.4, -5.6, 3.2), (13.2, 1.6, 3.0), 18), v(k, "down in the hollow", (-2.4, -2.9), (.6, 3.3, 1.8), 20), v(k, "from the lip", (-6.8, 2.8), (2., -.5, 2.2), 24)],
                 inside=("MouldHalls", "s_mould", "halls"), stands_for=["lilmothiit-ruin-19-m110", "lilmothiit-ruin-20-m105", "lilmothiit-ruin-1-m107", "lilmothiit-ruin-m6-m97"],
                 covers=["mould", "flood", "map-wall", "bamboo", "bone-roof", "plates", "ridge", "mouth", "den-door", "chamber", "run", "clay-shelf", "store-jars"])
 
@@ -54,29 +54,31 @@ def outside(s):
     s.slot("mould/halls", "DomeHollow", "DenDoor", q+p, a, hh, "the door in the hollow")
     # the bone hill, split along its top, plates standing in the split
     m = Mesh()
-    b = T.Bank([(x, y, gz(x, y)-.2) for x, y in SPINE], (3., 6.5, 8.5, 7.5, 3.5), 3.1, 73, split=.75, ends=(3., 3.), dry=.3)
-    b.build(m, plants=6.)
+    b = T.Bank([(x, y, gz(x, y)-.2) for x, y in SPINE], (4., 8.5, 11., 9.5, 4.5), 3.1, 73, split=.75, ends=(3., 3.), dry=.3, steep=1.25)
+    b.build(m, plants=0)
+    s.put("BoneHill", m, o, 0., "building")
+    m = Mesh()
     lift = lambda x, y: land.ground(CX+np.asarray(x), CY+np.asarray(y))
     g = np.random.default_rng(4)
     up_ = lambda x, y: float(b.top(x, y)) if hasattr(b, "top") else 0.
     P = []
     x_ = np.linspace(-1, 1, 11)
-    for q in range(1900):                                    # grass and fern over the whole hill, thick on its flanks
+    for q in range(3600):                                    # grass and fern over the whole hill, thick on its flanks
         i = int(g.integers(1, b.r.n)); u = float(g.uniform(-.97, .97))
         if abs(u) < .10:
             continue
         k = b.section(i)
-        w = np.interp(i/b.r.n, np.linspace(0, 1, 5), (3., 6.5, 8.5, 7.5, 3.5))/2
-        h_ = math.cos(u*math.pi/2)**.75*(1-.85*math.exp(-(u*float(np.mean((3., 6.5, 8.5, 7.5, 3.5)))/2/.75)**2))*3.1*k
+        w = np.interp(i/b.r.n, np.linspace(0, 1, 5), (4., 8.5, 11., 9.5, 4.5))/2
+        h_ = math.cos(u*math.pi/2)**1.25*(1-.85*math.exp(-(u*float(np.mean((4., 8.5, 11., 9.5, 4.5)))/2/.75)**2))*3.1*k
         P.append(b.r.P[i]+b.r.S[i]*u*w*(.55+.45*k)+np.array([0, 0, h_-.02]))
     P = np.array(P)
     E_.sward(m, P[::3], 5, "fern")
-    E_.sward(m, np.delete(P, slice(0, None, 3), 0), 6, "mixed", (.16, .46))
-    s.put("BoneHill", m, o, 0., "building")
+    E_.sward(m, np.delete(P, slice(0, None, 3), 0), 6, "grass", (.22, .58))
+    s.put("BoneSward", m, o, 0., "building")
     m = Mesh()                                              # its flank has slid twice: the backbone shows, and the ends of ribs
     for i, (t, sd, l) in enumerate(((.40, 1, 5.0), (.68, 1, 4.2), (.52, -1, 4.6))):
         j = int(t*b.r.n)
-        q = b.r.P[j]+b.r.S[j]*sd*3.55
+        q = b.r.P[j]+b.r.S[j]*sd*4.1
         n_ = math.atan2(*(b.r.S[j]*sd)[[1, 0]])
         N.scar(m, (q[0], q[1], float(lift(q[0], q[1]))+.15), n_, l, 1.75, .95, i+3, 4+i % 2, i != 1)
         for k in range(5):
@@ -153,7 +155,7 @@ def lip(s):
 
 
 def halls():
-    R = Room("MouldHalls", "The halls that light themselves", "four round halls, flooded to the shin and lit by mould, and a passage under a giant's backbone that leads up out of them", "ring", FREE, ((.030, .050, .045), (.018, .030, .028), (.024, .040, .036)), "open water, and what swims in it")
+    R = Room("MouldHalls", "The halls that light themselves", "four round halls, flooded to the shin and lit by mould, and a passage under a giant's backbone that leads up out of them", "ring", FREE, ((.075, .110, .102), (.045, .066, .062), (.060, .088, .082)), "open water, and what swims in it")
     A_ = F.Chamber((0, 0, 0), 4.4, 3.9, "mould", 81)
     B_ = F.Chamber((-11.2, 3.0, 0), 3.6, 3.3, "mould", 82)
     C_ = F.Chamber((-6.0, 14.4, 0), 5.6, 5.0, "mould", 83)
@@ -164,7 +166,7 @@ def halls():
             ("BC", F.Run([B_.gate(1.35, "two"), (-10.6, 9.0, 0), C_.gate(-2.45, "two")], "two", skin="mould", seed=92)), ("CA", F.Run([C_.gate(-.95, "two"), (.2, 8.2, 0), A_.gate(1.45, "two")], "two", skin="mould", seed=93)),
             ("AD", F.Run([A_.gate(.40, "way"), D_.gate(ang(D_, A_), "way")], "way", skin="bone", seed=94))]
     db = np.array([15.8, 25.4, 1.7])
-    bone = F.Run([D_.gate(1.15, "way"), (14.2, 11.6, .65), (16.2, 17.2, .9), (*db, -H-.05)], "way", "one", skin="bone", seed=95)
+    bone = F.Run([D_.gate(1.15, "broad"), (14.2, 11.6, .65), (16.2, 17.2, .9), (*db, -H-.05)], "broad", "one", skin="bone", seed=95)
     A = [K.shelf(A_, 2.35, .95, 1.5), K.shelf(B_, 3.3, .95, 1.5), K.shelf(C_, 2.35, 1.0, 2.3), K.shelf(C_, .35, 1.0, 2.3), K.shelf(D_, -.9, .95, 1.5)]
     for k, c in zip("ABCD", (A_, B_, C_, D_)):
         m = Mesh()
@@ -235,18 +237,20 @@ def halls():
     for i, (p, a, size) in enumerate(A):
         R.top(f"shelf-{i}", p, a, size)
     GLOW = (.42, .95, .76)
-    for k, c, w in (("a", A_, 90), ("b", B_, 65), ("c", C_, 150)):
+    for k, c, w in (("a", A_, 330), ("b", B_, 240), ("c", C_, 520)):
         R.glow(f"mould-{k}", c.at+[0, 0, c.H*.62], w, GLOW, 8., 1.6, "the mould's own light, off every wall")
         R.glow(f"water-{k}", c.at+[.4, -.3, .7], w*.35, GLOW, 5., 1.0, "the same, thrown back by the water")
     for k, r in runs[:4]:
         p, a, w, h = r.at(.5)
-        R.glow(f"run-{k}", p+[0, 0, 1.4], 24, GLOW, 3.6, .6, "the mould's own light")
+        R.glow(f"run-{k}", p+[0, 0, 1.4], 90, GLOW, 3.6, .6, "the mould's own light")
     p, a, w, h = bone.at(.30)
     m, L = Mesh(), []
     L.append(K.lantern(m, p+[0, 0, h-.42], .36, .14))
     p, a, w, h = bone.at(.80)
     L.append(K.lantern(m, p+[0, 0, h-.42], .34, .13))
     L.append(K.lantern(m, D_.at+[.2, .3, 2.75], .4, .15))
+    p, a, w, h = bone.at(.52)
+    R.day("split", p+[0, 0, h-.15], p+[.3, .4, 0], 1500, (.72, .84, 1.), 6., .9, .3, "a split in the hill between two plates")
     R.here("BoneLamps", m, D_.at)
     for i, p in enumerate(L):
         R.lamp(f"lamp-{i+1}", p)

@@ -148,6 +148,12 @@ def outside(s):
         s.plant(k, CX+x, CY+y, g.uniform(.7, 1.25) if k != "shrub" else g.uniform(1.1, 2.1), t)
         n += 1
     ring = [(27, "tree", 12.6), (25, "tallpalm", 13.), (30, "tree", 11.), (23.5, "banana", 5.5), (28, "tree", 12.9), (32, "tree", 12.), (24, "palm", 2.5), (29, "tallpalm", 15.)]
+    for i in range(20):                                     # under them, close behind the domes, what makes a wall of leaves
+        t = -.55+i*(math.tau-2.1)/20+.06*math.sin(i*3)
+        q = 21.5+1.6*math.sin(i*2.1)
+        k, h_ = (("tree", 6.4), ("shrub", 2.2), ("tree", 5.2), ("banana", 4.8), ("shrub", 2.0))[i % 5]
+        if way.distance(Point(q*math.cos(t), q*math.sin(t))) > 1.5:
+            s.plant(k, CX+q*math.cos(t), CY+q*math.sin(t), h_, t)
     for i in range(34):
         t = -.95+i*(math.tau-1.35)/34+.05*math.sin(i*5)     # open to the south, where one comes in
         r, k, h_ = ring[i*3 % 8]
@@ -229,7 +235,7 @@ def warren():
     M_.pegs(m, hearth, 5.42, 1.34, 1.9, "bnhc-h", 5)
     for i, (t, w) in enumerate(((.72, .46), (.98, .40), (1.52, .44), (2.62, .42), (2.80, .38), (3.70, .44), (4.06, .42))):
         p = hearth.at+hearth.dir(t)*(hearth.rz(.5)-.24)+[0, 0, .40]
-        M_.cushion(soft, p, t+math.pi, w, .36, .15, ("orange", "hide", "brown")[i % 3], i, 1.05 if i % 2 else .9)
+        M_.cushion(soft, p, t+math.pi, w, .36, .15, ("orange", "plain", "brown")[i % 3], i, 1.05 if i % 2 else .9)
     for t in (1.18, 3.86):
         p = hearth.at+hearth.dir(t)*(hearth.rz(.4)-.36)
         M_.plain_mat(soft, p+[0, 0, .415], hearth.side(t)*.62, -hearth.dir(t)*.25, np.random.default_rng(int(t*9)), (1.35, .78, .5), "mat")
@@ -337,8 +343,8 @@ def warren():
     R.here("Lanterns", m, (0, 0, 2.))
     for i, p in enumerate(L):
         R.lamp(f"lantern-{i+1}", p)
-    R.day("crown", (0, 0, 3.75), (.2, .3, 0), 2600, (.74, .86, 1.), 7., 1.0, .3, "the day down the smoke hole")
-    R.glow("crown-sky", (0, 0, 4.05), 60, (.74, .86, 1.), 2.5, .3, "the day at the smoke hole's rim")
+    R.day("crown", (0, 0, 3.75), (.2, .3, 0), 6000, (.74, .86, 1.), 7., 1.0, .3, "the day down the smoke hole")
+    R.glow("crown-sky", (0, 0, 4.05), 160, (.74, .86, 1.), 2.5, .3, "the day at the smoke hole's rim")
     R.glow("kits-crack", kits.at+[.3, .2, 2.0], 170, (.72, .86, 1.), 5., .4, "a crack in the crown, no wider than a hand, where the day comes in", True)
     # furniture
     for n, c in (("A", hearth), ("S", sleep), ("T", store), ("E", elder), ("K", kits)):

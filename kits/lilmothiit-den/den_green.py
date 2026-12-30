@@ -163,7 +163,10 @@ def stone_bank(m, line, h=.8, lift=None, seed=0, r=(.20, .42), into=(0, 0)):
         t = g.uniform(0, .2)
         big = r[1]-(r[1]-r[0])*min(1, z0/h)
         while t < s[-1]:
-            q = big*g.uniform(.72, 1.05)
+            q = big*g.uniform(.50, 1.18)
+            if g.random() < (.10 if z0 < .1 else .24):      # one that has rolled away
+                t += q*1.2
+                continue
             x, y = np.interp(t, s, P[:, 0]), np.interp(t, s, P[:, 1])
             z = (float(lift(x, y)) if lift else 0.)+z0+q*.42
             boulder(m, (x+into[0]*z0*.45, y+into[1]*z0*.45, z), q, int(g.integers(9999)), .74, moss=.35+.4*(z0 > h*.4))

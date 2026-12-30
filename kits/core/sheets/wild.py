@@ -2,6 +2,7 @@
 
     colour, height, shine, metres, *more = wild.shell()          # each shell to be seen; lay it in level beds, whole repeats a course (kits/lilmothiit-den den_form.Chamber does)
     wild.mould(clay=(colour, height))    -> ..., metres, None, glow      grown on your own wall's sheet; it lights itself: LOOKS wants glow=1.
+    wild.shine()   the same all light, for lines and shelves that are modelled;   wild.sand()   a grey beach;   wild.river_stone()   a boulder's skin with lichen and moss
     wild.leaf(pal=(((150, 110, 60), (96, 66, 36)), ...))  -> ..., metres, alpha      four leaves side by side, stalk up, a quarter of the width each: LOOKS wants cutout=True
     wild.bone(pale=(196, 172, 122))
 From the Lilmothiit den kit.
@@ -9,7 +10,7 @@ From the Lilmothiit den kit.
 import math
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import field
 
@@ -94,7 +95,6 @@ def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150
     rim = np.exp(-((d-.10)/.11)**2)
     vein = np.zeros((N, N), "f4")                            # threads that feel their way out over bare clay
     im = Image.new("L", (N, N), 0)
-    from PIL import ImageDraw
     dr = ImageDraw.Draw(im)
     ys, xs = np.nonzero((np.abs(d[::8, ::8]) < .05))
     for k in g.choice(len(ys), min(1100, len(ys)), replace=False):
@@ -122,16 +122,54 @@ def mould(n=2048, clay=None, fur=(70, 118, 108), light=(52, 214, 188), edge=(150
     base, hb = clay if clay is not None else (lin((60, 48, 38))*(1+.2*mid+.1*fine)[..., None], .006*mid)
     C = field.mix(base, lin(fur)*(.55+.5*pile)[..., None], .85*mat)
     glow = lin(light)*(mat*pile*(.050+.10*np.clip(d, 0, 1))+rim*pile*.17+vein*.16+spot*.42)[..., None]+lin(edge)*(rim**2*pile*.05+spot**2*.30+.05*vein)[..., None]
-    glow = glow*.62
+    glow = glow*.42
     h = hb+.012*mat*(.6+.4*pile)+.002*vein
     return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.22-.14*mat).astype("f4"), metres, "plaster", 1.1), metres, None, glow.clip(0, 1).astype("f4"))
+
+
+def sand(n=1024):
+    """Grey beach sand, rippled, with broken shell and weed in it. Four metres a repeat."""
+    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
+    big, mid, fine, rip = f(101, 2, 8, 1.3), f(102, 10, 90, 1.), f(103, 160, 500, .2), f(104, 8, 30, 1., stretch=.25)
+    y = np.arange(n)[:, None]/n
+    r = np.sin(y*math.tau*26+2.2*rip+1.4*big)*field.ease(big, -.8, .8)
+    C = field.mix(np.broadcast_to(lin((158, 150, 132)), (n, n, 3)), lin((116, 108, 94)), field.ease(.8*big+.3*mid-.25*r, -.6, 1.5))
+    C = C*(1+.12*fine)[..., None]
+    g = np.random.default_rng(5)
+    im, dk = Image.new("L", (n, n), 0), Image.new("L", (n, n), 0)
+    a, b = ImageDraw.Draw(im), ImageDraw.Draw(dk)
+    for _ in range(900):
+        x, yy, q, t = g.uniform(0, n), g.uniform(0, n), g.uniform(1.2, 5.5), g.uniform(0, math.pi)
+        a.polygon([(x+q*math.cos(t+k)*(1.5 if k in (0, math.pi) else .7), yy+q*math.sin(t+k)) for k in (0, 1.2, 2.2, math.pi, 4.4, 5.3)], fill=int(g.uniform(120, 255)))
+    for _ in range(60):
+        x, yy, t = g.uniform(0, n), g.uniform(0, n), g.uniform(-.5, .5)
+        b.line([(x+k*9*math.cos(t+.3*math.sin(k)), yy+k*9*math.sin(t+.3*math.sin(k))) for k in range(int(g.integers(3, 9)))], fill=200, width=2)
+    sh, wd = np.asarray(im, "f4")/255, np.asarray(dk, "f4")/255
+    C = field.mix(field.mix(C, lin((228, 222, 206)), .85*sh), lin((58, 48, 34)), .7*wd)
+    return (*field.develop(C.clip(0, 1).astype("f4"), (.012*r*.5+.006*big+.002*mid+.004*sh).astype("f4"), (.10+.2*sh).astype("f4"), 4., "plaster", .8), 4., None)
+
+
+def river_stone(n=1024):
+    """A river stone's skin: grey-brown, pitted, blotched with lichen and moss. Two metres a repeat."""
+    f = lambda s, *a, **k: field.noise(s, *a, shape=(n, n), **k)
+    big, mid, fine, pit, vein = f(91, 2, 8, 1.3), f(92, 10, 90, 1.1), f(93, 90, 500, .4), f(94, 40, 300, .7), f(95, 4, 40, 1.1)
+    C = field.mix(np.broadcast_to(lin((118, 114, 102)), (n, n, 3)), lin((78, 74, 66)), field.ease(.7*big+.6*mid, -.6, 1.4))
+    C = C*(1+.14*fine+.10*vein)[..., None]
+    hole = field.ease(-pit, .9, 1.8)
+    C = C*(1-.45*hole)[..., None]
+    k = field.ease(f(96, 6, 60, 1.)+.4*mid, .75, 1.25)
+    C = field.mix(C, lin((150, 152, 128))*(.8+.2*fine)[..., None], .6*k)
+    g = field.ease(f(97, 3, 30, 1.2)+.35*mid, .55, 1.3)
+    C = field.mix(C, lin((74, 88, 40))*(.8+.35*fine)[..., None], .65*g)
+    h = .012*big+.008*mid+.003*fine-.006*hole+.002*k+.004*g
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.18+.08*mid-.1*g).clip(.03, .4).astype("f4"), 2., "stone", 1.), 2., None)
 
 
 def shine(n=128, light=(110, 232, 200), fur=(120, 170, 150)):
     """Mould so thick that it is all light: for lines, shelves and threads that are modelled. Small, and the same everywhere."""
     f = field.noise(17, 6, 60, .6, shape=(n, n))
     C = lin(fur)*(1+.2*f)[..., None]
-    return (*field.develop(C.clip(0, 1).astype("f4"), (.002*f).astype("f4"), np.full((n, n), .1, "f4"), .5, "plaster", .8), .5, None, (lin(light)*(.42+.12*f)[..., None]).clip(0, 1).astype("f4"))
+    return (*field.develop(C.clip(0, 1).astype("f4"), (.002*f).astype("f4"), np.full((n, n), .1, "f4"), .5, "plaster", .8), .5, None, (lin(light)*(.24+.08*f)[..., None]).clip(0, 1).astype("f4"))
 
 
 LEAVES = [((150, 110, 60), (96, 66, 36)), ((178, 138, 72), (120, 82, 40)), ((126, 116, 62), (82, 74, 40)), ((134, 92, 52), (78, 50, 30))]

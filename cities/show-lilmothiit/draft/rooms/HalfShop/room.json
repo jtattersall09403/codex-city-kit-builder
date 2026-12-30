@@ -154,7 +154,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "shelf-1",
@@ -170,7 +171,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "shelf-2",
@@ -186,7 +188,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "shelf-3",
@@ -202,7 +205,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "shelf-4",
@@ -218,7 +222,8 @@
     0.336,
     0.4
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "counter",
@@ -410,7 +415,8 @@
     0.26,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "board-1",
@@ -426,7 +432,8 @@
     0.26,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "board-2",
@@ -442,7 +449,8 @@
     0.26,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
   },
   {
    "id": "board-3",
@@ -458,7 +466,72 @@
     0.26,
     0.34
    ],
-   "built": true
+   "built": true,
+   "top": 0.0
+  },
+  {
+   "id": "basket-15",
+   "role": "store",
+   "position": [
+    2.641,
+    1.807,
+    0.0,
+    2.1708
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-16",
+   "role": "store",
+   "position": [
+    1.866,
+    2.782,
+    0.0,
+    2.5508
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-17",
+   "role": "store",
+   "position": [
+    -2.025,
+    2.668,
+    0.0,
+    -2.4924
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-18",
+   "role": "store",
+   "position": [
+    -2.742,
+    1.65,
+    0.0,
+    -2.1124
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
   }
  ],
  "held": [],

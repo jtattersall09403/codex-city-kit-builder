@@ -53,7 +53,7 @@ def plate(m, at, a, size="mid", seed=0, sunk=.5, lean=0.):
     at, o, s = np.asarray(at, float), K.out(a), K.side(a)
     N = 13
     t = np.linspace(0, 1, N)
-    w = .30*h*(1-t**1.9)**.75*(1+.12*np.sin(t*5))
+    w = .215*h*(1-t**1.9)**.75*(1+.12*np.sin(t*5))
     bend = -.20*h*t**2.1                                     # it rakes back
     tooth = np.where(np.arange(N) % 3 == 1, 1., np.where(np.arange(N) % 3 == 2, .45, 0.))*.10*h*(1-t)**.5*(t > .08)
     front, back = bend+w+g.normal(0, .012*h, N), bend-w-tooth

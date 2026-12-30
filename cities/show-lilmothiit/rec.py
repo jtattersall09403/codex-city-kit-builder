@@ -158,7 +158,9 @@ class Room(Pieces):
 
     def top(self, i, p, a, size):
         """A built shelf: its top's middle, the turn from the chamber's middle to it, (wide, deep, room over it)."""
-        return self.reserve(i, "top", p[0], p[1], a+H, (size[0], size[1], size[2]), p[2], True)
+        self.reserve(i, "top", p[0], p[1], a+H, (size[0], size[1], size[2]), p[2], True)
+        self.res[-1]["top"] = 0.                            # things lie at its foot: its height is the room over them
+        return i
 
     def fill(self, name, tops, rows, who, z=0.):
         """Goods in a row of niches or along a bench: tops from den_room.niches or bench; rows of (why, items, amount), over and over."""
