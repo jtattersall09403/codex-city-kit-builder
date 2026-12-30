@@ -13,7 +13,7 @@ from vault import block, rnd
 def limb(m, path, radii, sides=6, col=1., flat=1., bark=False):
     """A root: a tube along a path that thins, its bark running with it."""
     P = np.asarray(path, float); R = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, len(radii)), radii); d = np.gradient(P, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1), 1e-9)[:, None]; x = np.cross(d[0], (.3, .9, .2)); x /= np.linalg.norm(x); A = np.linspace(0, math.tau, sides+1); G = []; run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    for p, t, r in zip(P, d, R): x = x-t*(x @ t); x /= np.linalg.norm(x); y = np.cross(t, x); G.append([p+(x*math.cos(a)+y*math.sin(a)*flat)*r*(1+.12*math.sin(3*a+7*p[2])) for a in A])
+    for p, t, r in zip(P, d, R): x = x-t*(x @ t); x /= np.linalg.norm(x); y = np.cross(t, x); G.append([p+(x*math.cos(a)+y*math.sin(a)*flat)*r*((1+.12*math.sin(3*a+7*p[2])) if not bark else (1+.13*math.sin(3*a+5*p[2]+3*p[0])+.09*math.sin(5*a-9*p[2])+.10*math.sin(6.5*p[2]+4*p[0]+a))) for a in A])
     big = float(R.max()) > .15 and not bark                                            # a trunk or a great root shows the long grain of wood, a lesser one the bark of the fibre sheet
     if big: k = max(1, min(sides//2, round(math.tau*float(np.median(R))/.5))); U = np.stack(np.broadcast_arrays(run[:, None]/W.metres*.7, W.v('beam0', .04+.92*np.abs((np.linspace(0, 1, sides+1)*k*2+1) % 2-1)[None])), -1); m.grid('iwwood', np.array(G)[:, ::-1], U[:, ::-1], np.broadcast_to(np.asarray(col, float), 3)*np.ones((len(P), sides+1, 3)), True); return
     k = max(1, min(sides//2, round(math.tau*float(np.median(R))/.42))); U = np.stack(np.broadcast_arrays(run[:, None]/F.metres, F.v('bark', .06+.88*np.abs((np.linspace(0, 1, sides+1)*k*2+1) % 2-1)[None])), -1); m.grid('iwfibre', np.array(G)[:, ::-1], U[:, ::-1], np.broadcast_to(np.asarray(col, float), 3)*np.ones((len(P), sides+1, 3)), True)
@@ -32,7 +32,7 @@ def roots(seed=0, n=7, drop=2.2, spread=1.1, thick=.10):
     return m
 
 
-def wallroots(seed=0, wide=2.6, high=3.2, n=9, thick=.09):
+def wallroots(seed=0, wide=2.6, high=3.2, n=9, thick=.062):
     """Roots over a wall's face from its head down, flat to it at y = 0 and out into the room at the foot."""
     m = Mesh(); g = rnd(seed, 42)
     def run(x, z, r, L, side, depth):
@@ -41,6 +41,7 @@ def wallroots(seed=0, wide=2.6, high=3.2, n=9, thick=.09):
         limb(m, P, [r, r*.8, r*.45, r*.12], 6 if r > .03 else 4, g.uniform(.6, .95)*np.array([1., .96, .88]), .92)
         if depth:
             for j in range(int(g.integers(1, 4))): q = P[int(g.integers(k//4, k))]; run(q[0], q[2], r*.5, L*.5, g.choice([-1.6, 1.6]), depth-1)
+    n = round(n*1.7)
     for i in range(n): run((i+.5)/n*wide-wide/2+g.uniform(-.15, .15), high-g.uniform(0, .3), thick*g.uniform(.35, 1.1), high*g.uniform(.5, 1.12), g.uniform(-1, 1), 2)
     return m
 
@@ -134,7 +135,7 @@ def seals(seed=0, at=((-.95, 2.32, .62), (-.30, 2.62, .30), (.92, 2.34, .44)), r
     m = Mesh()
     for i, (x, z, L) in enumerate(at):
         ironwork.ring(m, (x, -.04, z), (0, -1, 0), .035, .010, I); craft.chain(m, craft.sag((x, -.06, z-.03), (x+.02, -.07, z-L), 0, max(3, int(L/.12))), I, 'bar', .055, .008); c = (x+.02, -.07, z-L-r)
-        craft.pin(m, (c[0], -.055, c[2]), (c[0], -.085, c[2]), r, B, 'plate', sides=14, heads=(True, True), head=.12); ironwork.ring(m, (c[0], -.088, c[2]), (0, -1, 0), r*.72, .007, B); [m.beam('iwmetal', (c[0]-r*.4*q, -.09, c[2]-r*.35), (c[0], -.09, c[2]+r*.4), .010, .006, uvrow=(B.v('bar', 0), B.v('bar', 1))) for q in (-1, 1)]
+        craft.turned(m, (c[0], -.052, c[2]), (0, -1, 0), [(0, .01), (0, r), (.022, r), (.030, r*.86), (.026, .01)], B, 'plate', 16, .9); ironwork.ring(m, (c[0], -.088, c[2]), (0, -1, 0), r*.72, .007, B); [m.beam('iwmetal', (c[0]-r*.4*q, -.09, c[2]-r*.35), (c[0], -.09, c[2]+r*.4), .010, .006, uvrow=(B.v('bar', 0), B.v('bar', 1))) for q in (-1, 1)]
     return m
 
 

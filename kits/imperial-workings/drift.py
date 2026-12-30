@@ -109,7 +109,7 @@ def cart(seed=0, wreck=False, fill=None):
         craft.pin(m, (s*.34, -.40, .17), (s*.34, .40, .17), .026, I, 'bar')
         for q in (-1, 1):
             if wreck and s*q > 0 and s > 0: continue
-            for r, y0, y1 in ((.175, .27, .295), (.145, .295, .345), (.055, .345, .385)): craft.pin(m, (s*.34, q*y0, .17), (s*.34, q*y1, .17), r, I, 'plate', sides=16, heads=(False, True), head=.10)
+            craft.turned(m, (s*.34, q*.27, .17), (0, q, 0), [(0, .03), (.0, .165), (.012, .175), (.045, .175), (.052, .150), (.026, .138), (.026, .062), (.082, .055), (.088, .012)], I, 'plate', 18, .95)
     0 if wreck else ironwork.ring(m, (L*.53, 0, z-.04), (1, 0, 0), .05, .014, I); 0 if wreck else ironwork.ring(m, (-L*.53, 0, z-.04), (-1, 0, 0), .05, .014, I)
     if fill: heap(m, (0, 0, z+h*.62), (L*.44, w*.42, .22), 16, seed, 'iwrock', dict(rock=(1., .95, .9), gold=(1.7, 1.30, .60)).get(fill, 1.), .20)
     m.solid((0, 0, .60), (L, w, .92)); return m
@@ -138,7 +138,7 @@ def heap(m, at, half, n, seed, mat='iwstone', col=1., big=.34, mats=None, core=T
 def vein(seed=0, long=3.6, wide=.30, rich=1., rock=None):
     """White quartz in a drift's side, with gold in it: it runs along x at the height of a breast, out from the rock at y = 0 toward the south."""
     m = Mesh(); g = rnd(seed, 60); n = int(long/.16); lie = (lambda x, z: 0.) if rock is None else (lambda x, z: rock(x, z))          # rock(x, z): how far north of y = 0 the face lies there
-    def put(p, *a): p = np.asarray(p, float); p[1] = lie(p[0], p[2])+p[1]; stone(m, p, *a)
+    def put(p, *a): p = np.asarray(p, float); p[1] = lie(p[0], p[2])+p[1]+.030; stone(m, p, *a)
     for i in range(n):
         x = -long/2+long*(i+.5)/n; z = 1.25+.22*math.sin(x*1.6+seed)+.10*math.sin(x*4.1); w = wide*(.55+.45*math.sin(x*2.3+1)**2)
         for j in range(4): put((x+g.normal(0, .06), .0, z+g.normal(0, w*.42)), (g.uniform(.05, .13), g.uniform(.05, .10), g.uniform(.04, .10)), seed*70+i*4+j, 'iwdress', g.uniform(.9, 1.35)*np.array([1., .93, .80]), .25)
@@ -165,7 +165,7 @@ def toadstool(high=1.3, seed=0, n=3):
     m = Mesh(); g = rnd(seed, 63)
     for i in range(n):
         h = high*(1. if i == 0 else g.uniform(.35, .75)); a = g.uniform(0, 6.3); q = 0 if i == 0 else g.uniform(.25, .6)*high*.5; x, y = q*math.cos(a), q*math.sin(a); l = g.uniform(-.12, .12, 2)*h; R = h*g.uniform(.30, .42); A = np.linspace(0, math.tau, 15); T = [(x+l[0]*t*t, y+l[1]*t*t, h*t*.96) for t in np.linspace(0, 1, 6)]; revolve(m, [(p[0], p[1], p[2]-.04) for p in T], np.array([.085, .060, .048, .045, .048, .07])*h, 8, 'iwchalk', (.88, .98, .86), i, .05)
-        c = np.array(T[-1]); prof = [(0., .20), (.35, .185), (.68, .11), (.92, .0), (1., -.075), (.96, -.09), (.6, -.03), (.15, -.02)]; G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*v] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*2, K, True)
+        c = np.array(T[-1]); prof = [(0., .40), (.35, .36), (.68, .22), (.92, .02), (1., -.10), (.95, -.12), (.6, -.01), (.15, .02)]; tip = g.uniform(-.30, .30, 2); G = np.array([[c+[R*u*math.cos(b)*(1+.05*math.sin(4*b+i)), R*u*math.sin(b)*(1+.05*math.sin(4*b+i)), R*(v+u*(tip[0]*math.cos(b)+tip[1]*math.sin(b))+.03*math.sin(6*b+i)*u)] for b in A] for u, v in prof]); K = np.array([1., 1.05, 1.12, 1.22, 1.3, 1.4, 1.45, 1.2])[:, None, None]*np.array([.80, 1.0, .84])*np.ones((8, 15, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*2, K, True)
     return m
 
 
@@ -259,7 +259,7 @@ def fungus(seed=0, n=7, high=1.8):
     m = Mesh(); g = rnd(seed, 12)
     for i in range(n):
         r = g.uniform(.07, .20); x, z = g.normal(0, .10), g.uniform(.15, high); A = np.linspace(math.pi, math.tau, 8); R = [(0., .070), (.55, .066), (.90, .035), (1., .0), (.72, -.045), (.2, -.10)]
-        G = np.array([[(x+r*q*math.cos(a)*(1+.1*math.sin(5*a+i)), r*q*math.sin(a)*.9, z+h*r*4-.25*r*q) for a in A] for q, h in R]); C = np.array([1.05, 1.05, 1.15, 1.2, 1.35, 1.2])[:, None, None]*np.array([.86, 1.0, .84])*np.ones((6, 8, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*3, C, True, flip=False)
+        G = np.array([[(x+r*q*math.cos(a)*(1+.1*math.sin(5*a+i)), r*q*math.sin(a)*.9, z+h*r*4-.25*r*q) for a in A] for q, h in R]); C = np.array([1.05, 1.05, 1.15, 1.2, 1.35, 1.2])[:, None, None]*np.array([.74, .74, .52])*np.ones((6, 8, 1)); m.grid('iwchalk', G, G[..., :2]/BAY*3, C, True, flip=False)
     return m
 
 

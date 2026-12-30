@@ -146,9 +146,9 @@ def fort(size=(16., 13.), high=7.2, seed=0, keep=(-3.4, 2.6, 7.4, 6.4, 12.6), to
         o = dict(n=(0, 1), s=(0, -1), e=(1, 0), w=(-1, 0))[side]; n = np.array([*o, 0.]); t = np.array([-o[1], o[0], 0.]); yaw = math.atan2(o[1], o[0])+math.pi/2; c = np.array([x, y, z], float); hit = []
         for u in (-.45, 0, .45):
             for w_ in (-.6, 0, .7): q = c+t*u+[0, 0, w_]+n*6; r = E.run(q[None].astype('f4'), -n[None].astype('f4'), query='DISTANCE'); hit.append(6-float(r[0]))
-        f = min(max(np.median(hit), max(hit)-.45), max(hit)); B = c+n*f; q = lambda u, d_, w_: B+t*u+n*d_+[0, 0, w_]
-        for s in (-1, 1): block(m, q(s*.40, -.28, -.72), (.40, .80, 1.62), 'iwchalk', .035, yaw, .96, 'b', .012, int(9+s+x))
-        block(m, q(0, -.22, .88), (1.34, .96, .26), 'iwchalk', .05, yaw, 1.0, '', .015, int(3+abs(y))); block(m, q(0, -.20, -.92), (1.24, .98, .20), 'iwchalk', .05, yaw, 1.0, '', .015, int(5+abs(x))); Q = np.array([q(-.21, -.38, -.75), q(.21, -.38, -.75), q(.21, -.38, .9), q(-.21, -.38, .9)]); k = np.cross(Q[1]-Q[0], Q[2]-Q[0]) @ n < 0; m.quad('iwearth', *(Q[::-1] if k else Q), None, .05)
+        f = max(hit)-.04; B = c+n*f; q = lambda u, d_, w_: B+t*u+n*d_+[0, 0, w_]
+        for s in (-1, 1): block(m, q(s*.40, -.50, -.72), (.40, 1.36, 1.62), 'iwchalk', .035, yaw, .96, 'b', .012, int(9+s+x))
+        block(m, q(0, -.46, .88), (1.34, 1.52, .26), 'iwchalk', .05, yaw, 1.0, '', .015, int(3+abs(y))); block(m, q(0, -.44, -.92), (1.24, 1.54, .20), 'iwchalk', .05, yaw, 1.0, '', .015, int(5+abs(x))); Q = np.array([q(-.21, +.045, -.75), q(.21, +.045, -.75), q(.21, +.045, .9), q(-.21, +.045, .9)]); k = np.cross(Q[1]-Q[0], Q[2]-Q[0]) @ n < 0; m.quad('iwearth', *(Q[::-1] if k else Q), None, .05)
     for s in (-1, 1):                                                   # the gate's own frame, and a low wall each side of the bridge, worn through in places
         for j in range(4): block(m, (gx+s*(.80+.03*(j % 2)), -d+2.45, gz+j*.55), (.34+.06*(j % 2), .46, .545), 'iwchalk', .035, 0, .94+.04*(j % 2), 'b', .012, j+9)
         g_ = np.random.default_rng(seed+int(s)+3); yy = -d-.9

@@ -32,9 +32,13 @@ def inside():
     for a, z, s in ((2.35, 0, 0), (.95+.9, -2*BAY, 1), (3.6, -2*BAY, 0)): d.put(dress.wallroots, P(a, 6.24, z), a-math.pi/2, seed=s, n=6, section='marsh')
     d.put(drift.spill, P(1.5, 4.6, -2*BAY), .4, seed=0, section='fallen'); d.put(drift.fall, P(3.9, 5.0, -2*BAY), 1., seed=2, half=(1.1, .9, 1.1), n=20, section='fallen')
     # the Legion's own
-    for a, z, k in ((-.40, -BAY, 'bunk'), (.42, -BAY, 'bunk'), (2.75, -BAY, 'bunk'), (3.55, -BAY, 'bunk'), (2.9, -2*BAY, 'arms'), (3.3+.95, -2*BAY, 'arms'), (-.35, -2*BAY, 'arms')):
+    for a, z, k in ((-.62, -BAY, 'bunk'), (.62, -BAY, 'bunk'), (2.75, -BAY, 'bunk'), (3.55, -BAY, 'bunk'), (2.9, -2*BAY, 'arms'), (3.3+.95, -2*BAY, 'arms'), (-.35, -2*BAY, 'arms')):
         at = P(a, 6.10 if k == 'bunk' else 6.16, z); d.put(dress.bunk, at, a-math.pi/2, seed=int(a*3) % 2, section='fixed') if k == 'bunk' else d.put(dress.armsrack, at, a-math.pi/2, wide=1.6, section='fixed')
     d.put(dress.armsrack, P(.62, 6.16, 0), .62-math.pi/2, wide=1.4, section='fixed'); d.put(dress.shackles, P(2.6, 6.24, -2*BAY), 2.6-math.pi/2, seed=1, section='fixed')
+    m = Mesh(); T.ringwall(m, 6.275, -7.9, WATER+.30, 'iwbrick', True, n=40, col=np.array([.34, .42, .24])); T.ringwall(m, 3.03, -2*BAY, WATER+.26, 'iwstone', False, holes=[(T.SOUTH, .82, -2*BAY, 0)], n=26, col=np.array([.40, .48, .28])); d.own('TowerTide', m, section='marsh')          # how high it stands in the wet months
+    d.own('TowerBunkDown', T.tilt(dress.bunk(seed=1, made=False), 62, 14), P(-.55, 4.5, -8.0), .9, section='fallen'); m = Mesh(); g = np.random.default_rng(6)
+    for i in range(9): a_ = g.uniform(-1.3, .9); q_ = P(a_, g.uniform(3.6, 5.6), WATER+.015); v_ = g.uniform(0, 3); craft.member(m, q_-[.5*math.cos(v_), .5*math.sin(v_), 0], q_+[.5*math.cos(v_), .5*math.sin(v_), .02], .20, .045, W, f'board{i % 4}', seed=i, col=.55)
+    d.own('TowerDrift', m, section='fallen'); [d.put(dress.pads, P(a_, 4.6, WATER+.01), a_, seed=k, r=1.1, n=26, section='marsh') for k, a_ in enumerate((-.9, .1))]
     d.put(dress.gangway, (0, 0, 0), a=(1.6, 3.4, WATER+.12), b=(-3.0, 4.2, WATER+.10), w=1.1, rail=False, foot=-2*BAY, section='mending')
     # doors
     a = -2.15; t = np.array([math.sin(a), -math.cos(a), 0]); d.put(vault.leaf_wood, P(a, 6.42, .02)+t*.59, a+math.pi/2+math.pi, w=1.18, h=2.12, head=.2, name='DoorOakSquare', section='door', id='SunkenTower/tower-door'); d.door('tower-door', P(a, 6.35, 0), math.degrees(math.atan2(-math.cos(a), -math.sin(a))), 'outside', 'ARGWrkDoorOakSquare')
@@ -42,7 +46,7 @@ def inside():
     # light
     d.fire('hearth', 'hearth', P(HA, 6.42, .10), 1.15, light=False, why='its light is a row of its own, out in the room'); d.glow(P(HA, 5.25, .95), (1., .62, .30), 7.5, kind='fire glow', watts=58.); d.ambient = (.085, .076, .060); d.glow(P(-1.15, 4.9, 1.9), (1., .72, .42), 4.6, kind='candle glow', watts=16.); d.glow(P(.7, 4.8, 1.9), (1., .72, .42), 4.6, kind='candle glow', watts=14.); d.fire('hearth-low', 'coals', (0, 6.42, -BAY+.10), .9)
     for id, a, r, z in (('door', -2.55, 3.02, 2.2), ('east', .95, 3.02, 2.1), ('north', 2.0, 3.02, 2.1), ('west', 3.0, 3.02, 2.1), ('low-e', -.1+.35, 3.02, 2.1-BAY), ('low-w', 3.3, 3.02, 2.1-BAY), ('low-n', 1.9, 3.02, 2.1-BAY)): d.lamp(id, P(a, r, z), a+math.pi/2)
-    d.glow((0, 0, 6.6), (.66, .80, .86), 9., watts=230.); d.glow((0, 0, 1.0), (.60, .76, .80), 6., watts=60.); d.glow((0, 0, -4.4), (.50, .70, .72), 6., watts=42.); d.glow(P(.75, 4.7, -6.6), (.45, .72, .55), 5., kind='water glow', watts=30.); d.lamp('sump', P(3.8, 3.02, -2*BAY+2.2), 3.8+math.pi/2)
+    d.glow((0, 0, 6.6), (.66, .80, .86), 9., watts=230.); d.glow((0, 0, 1.0), (.60, .76, .80), 6., watts=60.); d.glow((0, 0, -4.4), (.50, .70, .72), 6., watts=42.); d.glow(P(.75, 4.7, -6.6), (.55, .80, .66), 7., kind='water glow', watts=62.); d.glow(P(-.6, 4.7, -6.3), (.62, .82, .74), 7., kind='water glow', watts=48.); d.lamp('sump', P(3.8, 3.02, -2*BAY+2.2), 3.8+math.pi/2)
     ring(d, 'A', 0, only='NEW'); ring(d, 'B', -BAY, only='NEW'); ring(d, 'C', -2*BAY, only='EW')
     H = dict(held=held, owner='outlaws'); L = lambda *a, **k: sets.lay(d, *a, **{**H, **k})
     L('AN', 'mess', 1, 1., walls='n', user='the crew'); O = 'the crew'; Q = lambda id, piece, a, r, turn, *k, **q: d.stand(id, piece, P(a, r, 0), turn, *k, **q); q2 = math.pi/2
@@ -123,5 +127,5 @@ def outside():
 
 SCENE = dict(id='sunken-watchtower', title='The sunken watchtower', outside=outside, rooms=[inside, stable], hour='day', review=True, start=(-12, -21, 20), radius=40,
              line='A Legion watchtower has sunk floor by floor beside its spring, and the outlaws who live in the top of it draw their water up through the floors that went under.',
-             views=[('from the bank', None, (-9.0, -23.2, 1.9), (3.2, 3, 5.9), 23), ('along the drowned arches', None, (27, -10, 1.0), (10, 6, 3.6), 26), ('the door on the second drum', None, (-8.6, -12.6, 4.2), (-1.2, -3, 4.9), 24), ('round the hearth', 'SunkenTower', (-1.5, -5.3, 1.65), (4.6, -2.0, 1.35), 18), ('down the well stair', 'SunkenTower', (-.25, -3.0, 1.7), (.5, 2.0, -1.6), 17), ('the drowned guardroom', 'SunkenTower', (-.8, -4.9, -6.5), (5.6, 1.5, -7.1), 20), ('the bunks', 'SunkenTower', (3.35, -4.6, -2.5), (4.9, 2.6, -3.2), 18), ('under the roots', 'SunkenStable', (6.5, -1.45, 1.65), (3.7, 4.6, 1.6), 17)],
+             views=[('from the bank', None, (-9.0, -23.2, 1.9), (3.2, 3, 5.9), 23), ('along the drowned arches', None, (27, -10, 1.0), (10, 6, 3.6), 26), ('the door on the second drum', None, (-8.6, -12.6, 4.2), (-1.2, -3, 4.9), 24), ('round the hearth', 'SunkenTower', (-1.5, -5.3, 1.65), (4.6, -2.0, 1.35), 18), ('down the well stair', 'SunkenTower', (-.25, -3.0, 1.7), (.5, 2.0, -1.6), 17), ('the drowned guardroom', 'SunkenTower', (-.8, -4.9, -6.5), (5.6, 1.5, -7.1), 20), ('the bunks', 'SunkenTower', (2.1, -4.9, -2.5), (5.3, 1.6, -3.2), 18), ('under the roots', 'SunkenStable', (6.5, -1.45, 1.65), (3.7, 4.6, 1.6), 17)],
              stands_for=['agia-nero', 'imperial-ruin-2-m109', 'imperial-ruin-m19-m82', 'imperial-ruin-m19-m74', 'fort-reedmoth', 'fort-rustmoth', 'imperial-ruin-m23-m103'])
