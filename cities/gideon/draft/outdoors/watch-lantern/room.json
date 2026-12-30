@@ -1,0 +1,143 @@
+{
+ "shell": "Gideon outdoors, watch-lantern",
+ "world": [
+  -231409.96,
+  -13895.22,
+  1006.6
+ ],
+ "turn": 0,
+ "arrival": [
+  1.65,
+  -0.35,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "id": "from the tower stair",
+   "position": [
+    1.65,
+    -1.15,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    1.65,
+    -0.35,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.35,
+    -1.25,
+    0.0
+   ],
+   "hi": [
+    2.35,
+    1.25,
+    3.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -5.35,
+   -4.25,
+   -0.5
+  ],
+  "hi": [
+   5.35,
+   4.25,
+   4.0
+  ]
+ },
+ "uses": [
+  {
+   "use": "lookout",
+   "at": [
+    0.35,
+    0.45,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "table",
+   "role": "spot",
+   "position": [
+    -1.15,
+    0.25,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.0,
+    1.0,
+    2.0
+   ]
+  },
+  {
+   "id": "store",
+   "role": "spot",
+   "position": [
+    -2.3,
+    -0.95,
+    0.0,
+    -1.5708
+   ],
+   "extent": [
+    0.8,
+    0.7,
+    2.0
+   ]
+  }
+ ],
+ "walls": [],
+ "checks": {},
+ "lights": [],
+ "serves": [
+  "lookout",
+  "counting"
+ ],
+ "views": {
+  "1": [
+   [
+    1.75,
+    -1.45,
+    1.62
+   ],
+   [
+    -1.35,
+    0.35,
+    0.62
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "the leader\u2019s lookout over the delta and the Watch Track",
+  "by": "the leader of the band, who likes a chair"
+ },
+ "people": [
+  {
+   "who": "the smugglers\u2019 leader",
+   "at": "lead-chair",
+   "side": "front",
+   "does": "watching the channel",
+   "when": "day and night",
+   "serves": [
+    "lookout"
+   ]
+  }
+ ]
+}

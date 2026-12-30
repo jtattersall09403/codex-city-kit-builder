@@ -83,6 +83,9 @@ def _leads(f,x,y,z,w,h,period,shift,side,bed):
         trim='iron' if f.faces.get('iron') or not f.faces.get('oak') else 'oak'
         for s in (-1,1):
             for X,Z,W,H in ((x+s*(w/2-.009),z,.018,h),(x,z+s*(h/2-.009),w-.033,.018)):
+                if getattr(f,'lean',False):
+                    # A lead's width in the corner of the rebate: its face.
+                    Y=y+side*(bed+.006);f.face(trim,[(X+t*W/2,Y,Z+u*H/2) for t,u in ((-1,-1),(1,-1),(1,1),(-1,1))][::-side]);continue
                 f.loft(trim,[[(X+t*W/2,Y,Z+u*H/2) for t,u in ((-1,-1),(1,-1),(1,1),(-1,1))]
                            for Y in sorted([y-side*.002,y+side*(bed+.006)],reverse=True)])
 

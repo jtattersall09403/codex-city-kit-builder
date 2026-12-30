@@ -33,6 +33,8 @@ class City:
   for k,v in pieces.items():self.pieces[k]=(v,s)
  def parts(self,key,level=0):
   v,s=self.pieces[key];return [(m,s[level][i//32:i//32+n]) for m,i,n in v[str(level)] if n]
+ def soft(self,key):
+  q=[a[:,:3].reshape(-1,3,3) for m,a in self.parts(key) if m=='moss'];return np.concatenate(q) if q else None
  def drawn(self,key,level=0,skip=()):
   q=[a[:,:3].reshape(-1,3,3) for m,a in self.parts(key,level) if m not in skip];return np.concatenate(q).astype(float) if q else np.zeros((0,3,3))
 def check(a):
@@ -42,8 +44,8 @@ def check(a):
   k=r[0]
   if k in NO_WALK or k not in city.pieces:continue
   if k not in made:
-   v=city.pieces[k][0];t,roof=walked.parts([(m,p[:,:3].reshape(-1,3,3)) for m,p in city.parts(k,0)]);made[k]=t,walked.boxes(v.get('hulls') or []),roof
-  t,s,roof=made[k];rows.append(walked.stand(k,t,s,r,roof))
+   v=city.pieces[k][0];t,roof=walked.parts([(m,p[:,:3].reshape(-1,3,3)) for m,p in city.parts(k,0)]);made[k]=t,walked.boxes(v.get('hulls') or []),roof,city.soft(k)
+  t,s,roof,soft=made[k];rows.append(walked.stand(k,t,s,r,roof,soft))
  home=Path(a.changed or a.built)/'survey/district.json'
  faults=walked.check(rows,walked.doors(json.loads((home if home.is_file() else Path(a.built)/'survey/district.json').read_text())))
  print(*faults,sep='\n');print(len(rows),'things,',len(faults),'faults');return bool(faults)

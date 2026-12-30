@@ -4,8 +4,12 @@ def base(f):
  for z,h,w,d,m in [(-4.797,1.988,6.396,1.149,'splash'),(-2.226,3.197,6.391,.875,'oldstone'),(-.376,.758,6.4,1.048,'patina')]:
   f.box(m,0,0,z,w,d,h,.021,True)
  for x in (-2.664,2.664):
-  f.box('oldstone',x,-.393,-2.497,.871,.739,5.033,.024,True)
-  for h in [-4.372,-3.996,-1.63,-.346]:f.box('patina',x,-.473,h,.983,.888,.214,.023)
+  # The half buttress runs out to the end of the bay: beside its neighbour it is one, with no slit between.
+  side=x/2.664
+  f.box('oldstone',side*2.712,-.393,-2.497,.967,.739,5.033,.024 if not f.lean else 0,True)
+  # The bed the wall's own buttress stands on: that one is deeper than this.
+  f.box('patina',side*2.6865,-.735,-.119,1.027,.87,.245,.02 if not f.lean else 0)
+  for h in [-4.372,-3.996,-1.63,-.346]:f.box('patina',side*2.6865,-.473,h,1.027,.888,.214,.023 if not f.lean else 0)
  f.arch('patina',0,-.475,-2.861,1.839,.284,.29,17,1.838)
  for s in [-1,1]:f.box('patina',s*1.978,-.491,-4.07,.288,.283,2.456,.014)
 

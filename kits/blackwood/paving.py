@@ -65,25 +65,27 @@ def gauge(f):
  for z in (.02,128/70-.022):f.box('madder',0,0,z,64/70,.104,.044)
 
 def viaduct(f):
+ # Every material is a draw, and sixteen of these stand on the roads: a lean one is cut from four stones. The coursed parapet stays.
+ trim,course,deck=('patina','oldstone','basalt') if f.lean else ('freestone','oldstone','wet')
  # local traffic follows Y. Span between piers at ±3.2 m
  for side in [-1,1]:
   x=side*2.87
   with f.at(x,0,-2.85,pi/2):
    f.arch('patina',0,0,0,2.529,.389,.858,19,1.61)
-  f.box('oldstone',x,0,-.386,.484,6.4,.64,.018)
+  f.box(course,x,0,-.386,.484,6.4,.64,.018)
   # Let the crossfall discharge under the sill, away from the pier.
   # One continuous proxy carries the player over these small outlets.
   f.hit(x,0,.025,.486,6.4,.197)
   for a,b in ((-3.2,-1.736),(-1.464,1.464),(1.736,3.2)):
-   f.box('freestone',x,(a+b)/2,.025,.486,b-a,.197,.014)
+   f.box(trim,x,(a+b)/2,.025,.486,b-a,.197,.014)
   for y in (-1.6,1.6):
-   f.box('freestone',x,y,.087,.486,.269,.073,.008)
+   f.box(trim,x,y,.087,.486,.269,.073,.008)
    f.box('patina',side*2.985,y,-.049,.673,.338,.043,.007)
   # Opposed half-posts close the shared parapet line at each joint.
   for s in (-1,0,1):
    f.box('patina',x,s*3.076,.387,.495,.246 if s else .49,.764,.012,True)
-   f.box('freestone',x,s*3.062,.811,.55,.274 if s else .551,.096,.01)
-  f.box('oldstone',x,0,.311,.349,6.4,.54,.013,True)
+   f.box(trim,x,s*3.062,.811,.55,.274 if s else .551,.096,.01)
+  f.box(course,x,0,.311,.349,6.4,.54,.013,True)
   f.box('patina',x,0,.622,.419,6.397,.159,.016)
  # Each span owns both half-piers. The last arch also needs bearing
  # under the entire width of the springers, outside the road abutment.
@@ -99,7 +101,7 @@ def viaduct(f):
    f.slab('splash',[(2.529*cos(p),1.61*sin(p)),(2.529*cos(p),2.29),
                     (2.529*cos(q),2.29),(2.529*cos(q),1.61*sin(q))],0,6.276)
  # Carry the buried road bed across both worn slab edges.
- f.box('oldstone',0,0,-.396,5.795,6.408,.729,.012)
+ f.box(course,0,0,-.396,5.795,6.408,.729,.012)
  # Overlay the deck hit with short tangent bands on the soffit. Keep
  # their upper corners below the footway at the steep returns.
  f.hit(0,0,-.381,5.795,6.4,.758)
@@ -114,4 +116,4 @@ def viaduct(f):
     f.hit(0,0,.327,6.275,L+.012,.648)
  for i in range(8):
   for j in range(11):
-   f.box('basalt' if i%5 else 'wet',(j-5)*.486,(i-3.5)*.8,-.045-.007*abs(j-5),.478,.795,.123,.009)
+   f.box('basalt' if i%5 else deck,(j-5)*.486,(i-3.5)*.8,-.045-.007*abs(j-5),.478,.795,.123,.009)

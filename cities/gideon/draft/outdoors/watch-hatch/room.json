@@ -1,0 +1,129 @@
+{
+ "shell": "Gideon outdoors, watch-hatch",
+ "world": [
+  -229862.96,
+  -14049.22,
+  358.4
+ ],
+ "turn": 0,
+ "arrival": [
+  -2.55,
+  0.65,
+  0.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "id": "from the tower\u2019s terrace",
+   "position": [
+    -3.35,
+    0.65,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -2.55,
+    0.65,
+    0.0,
+    -1.5708
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.35,
+    0.05,
+    0.0
+   ],
+   "hi": [
+    -0.35,
+    1.25,
+    3.0
+   ]
+  },
+  {
+   "zone": "S",
+   "lo": [
+    0.55,
+    -1.25,
+    0.45
+   ],
+   "hi": [
+    3.35,
+    -0.3,
+    3.45
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -6.35,
+   -4.25,
+   -0.5
+  ],
+  "hi": [
+   6.35,
+   4.25,
+   4.45
+  ]
+ },
+ "uses": [
+  {
+   "use": "hiding",
+   "at": [
+    -1.75,
+    0.65,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "south",
+   "role": "spot",
+   "position": [
+    1.0,
+    -0.8,
+    0.45,
+    3.1416
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    2.0
+   ]
+  }
+ ],
+ "walls": [],
+ "checks": {},
+ "lights": [],
+ "serves": [
+  "hiding"
+ ],
+ "views": {
+  "1": [
+   [
+    -5.35,
+    0.35,
+    2.08
+   ],
+   [
+    0.15,
+    0.75,
+    0.88
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "hiding the hatch behind things nobody would steal",
+  "by": "the band, taking care that it looks like rubbish"
+ },
+ "people": []
+}

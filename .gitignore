@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 shell.npy
 cities/gideon/interior/rooms/*/shell.npz
+# The picture tool (tools/look.py) works in these inside its output folder: they hold the whole city
+.stage/
+**/gallery/**/.log

@@ -62,6 +62,13 @@ def repairs(f):
  # High on the shaft only. The lower one stood on the ledge over the carved panel, half hidden by the facing slabs.
  mend(f,-1.42,6.303,[(-.42,.36),(-.55,.42),(-.29,.5)],-2.515)
 def spout(f):
+ if f.lean:
+  # Nine metres up: a pipe of six sides, its dark mouth, its collar and the strut under it.
+  f.box('patina',0,-.13,0,.438,.441,.662)
+  ring=lambda y,z,r:[(r*sin(j*pi/3),y,z+r*cos(j*pi/3)) for j in range(6)]
+  a,b=ring(-.05,-.007,.164),ring(-.94,-.133,.164);f.loft('patina',[a[::-1],b[::-1]],cap=False);f.face('patina',b[::-1]);f.face('shadow',ring(-.944,-.133,.107)[::-1])
+  a,b=ring(-.34,-.048,.2075),ring(-.402,-.057,.2075);f.loft('freestone',[a[::-1],b[::-1]],cap=False);f.face('freestone',b[::-1])
+  f.beam('patina',(0,-.73,-.21),(0,-.167,-.55),.18,.21);return
  f.box('patina',0,-.13,0,.438,.441,.662,.036)
  f.beam('patina',(0,0,0),(0,-.94,-.133),.328,rounds=8)
  f.beam('shadow',(0,-.941,-.133),(0,-.955,-.137),.214,rounds=8)

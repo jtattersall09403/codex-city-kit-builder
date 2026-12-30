@@ -140,10 +140,10 @@ def banks(drawn, P, scene=None):
     return sorted(out, key=lambda r: -r[0])
 
 
-def stand(name, drawn, solid, row, roof=0):
+def stand(name, drawn, solid, row, roof=0, soft=None):
     """One layout row [key, x, y, z, turn, section, sx, sy, sz] as a row for check()."""
     c, s = np.cos(row[4]), np.sin(row[4]); R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]); at = lambda T: ((T*np.array(row[6:9] if len(row) > 8 else (1, 1, 1), float))@R+np.array(row[1:4], float)).astype('f4')
-    return dict(name=name, drawn=at(drawn), solid=at(solid), roof=roof)
+    return dict(name=name, drawn=at(drawn), solid=at(solid), roof=roof, **({'soft': at(soft)} if soft is not None and len(soft) else {}))
 
 
 def city(folder, skip=('Land', 'Water'), leaves=('leafcards', 'moss', 'leaf')):
@@ -228,10 +228,10 @@ def inside(solids, P):
 def blind(placed, P, step=STEP, skin=DEEP):
     """Floors nobody can see: [(name, looks FINE apart that met nothing, one of them)]. The walk goes on from its points P over the tops of the solids,
     stopped by what is drawn as by what is solid; then a look every FINE metres at each top it reaches. A look is met by anything drawn from the knee
-    down to `skin` under the top, and by the ground. Bare looks count where they are a foot broad: one with the four beside it."""
+    down to `skin` under the top, by moss (`soft`: a planted bed is seen, though nobody walks on it for a floor), and by the ground. Bare looks count where they are a foot broad: one with the four beside it."""
     solid = [np.asarray(p.get('solid', ()), 'f4').reshape(-1, 3, 3) for p in placed]; first = np.cumsum([0]+[len(t) for t in solid]); S = np.concatenate(solid)
     if not len(S) or not len(P): return []
-    earth = [p.get('earth') is True for p in placed]; T = _scene(np.concatenate([plain(p['drawn']) for p in placed]+[t for t, e in zip(solid, earth) if e]+[p['earth'] for p in placed if isinstance(p.get('earth'), np.ndarray)])); C = [q for t, e in zip(solid, earth) if not e for q in lumps(t)]; body = np.array([0, 0, .15])
+    earth = [p.get('earth') is True for p in placed]; T = _scene(np.concatenate([plain(p['drawn']) for p in placed]+[plain(p['soft']) for p in placed if 'soft' in p]+[t for t, e in zip(solid, earth) if e]+[p['earth'] for p in placed if isinstance(p.get('earth'), np.ndarray)])); C = [q for t, e in zip(solid, earth) if not e for q in lumps(t)]; body = np.array([0, 0, .15])
     P, t = walk(S, P, step, stands=lambda P: ~inside(C, P+body), wall=T, within=UP); made = ~np.array(earth)[np.searchsorted(first, t, 'right')-1]; s = _scene(S)
     if not made.any(): return []
     P = P[np.isfinite(cKDTree(P[made]).query(P, distance_upper_bound=ACROSS)[0])]             # the open country is not looked at

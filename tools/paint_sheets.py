@@ -84,7 +84,15 @@ def fringe(root):
     for k, a in im.items(): Image.fromarray(np.rint(a).astype('u1')).save(root/f'leafcards{k}.png', compress_level=3)
 
 
-SHEETS = dict(rooftile=rooftile, thatch=thatch, courtstone=courtstone, leafcards=leafcards)
+def doorsheet(root):
+    """The woods, iron and bronze of a door on one sheet (kits/materials/doorsheet.py)."""
+    import baked, doorsheet as D, json
+    meta = json.loads((root/'index.json').read_bytes()); parts = {m: () for m in D.STRIPS}
+    if same(root, D.NAME, parts, D, doorsheet): return
+    baked.save(root, D.NAME, D.paint(root, meta), D.TALL)
+
+
+SHEETS = dict(rooftile=rooftile, thatch=thatch, courtstone=courtstone, leafcards=leafcards, doorsheet=doorsheet)
 if __name__ == '__main__':
     root = Path(sys.argv[1]).resolve()/'materials'
     for n in sys.argv[2:] or SHEETS: t = time.time(); SHEETS[n](root); f = root/f'{n}.painted'; left = f.is_file() and f.read_text() == KEYS[n]; f.write_text(KEYS[n]); print('left as it is' if left else 'painted', n, round(time.time()-t), 's')

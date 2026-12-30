@@ -1,0 +1,277 @@
+{
+ "shell": "Gideon outdoors, watch-pier",
+ "world": [
+  -233317.46,
+  -14007.22,
+  79.8
+ ],
+ "turn": 0,
+ "arrival": [
+  -10.7,
+  0.55,
+  0.0,
+  -1.5708
+ ],
+ "doors": [
+  {
+   "id": "from a boat",
+   "position": [
+    -11.5,
+    0.55,
+    0.0,
+    -1.5708
+   ],
+   "arrival": [
+    -10.7,
+    0.55,
+    0.0,
+    -1.5708
+   ]
+  },
+  {
+   "id": "from the lower flight",
+   "position": [
+    2.2,
+    0.55,
+    0.0,
+    1.5708
+   ],
+   "arrival": [
+    1.4,
+    0.55,
+    0.0,
+    1.5708
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -11.6,
+    -1.3,
+    0.0
+   ],
+   "hi": [
+    2.3,
+    1.2,
+    3.0
+   ]
+  },
+  {
+   "zone": "B",
+   "lo": [
+    8.9,
+    -1.35,
+    3.02
+   ],
+   "hi": [
+    11.6,
+    1.35,
+    6.02
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -14.6,
+   -4.35,
+   -0.5
+  ],
+  "hi": [
+   14.6,
+   4.35,
+   7.02
+  ]
+ },
+ "uses": [
+  {
+   "use": "pier watch",
+   "at": [
+    -7.6,
+    0.05,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "use": "landing cargo",
+   "at": [
+    -3.0,
+    -0.05,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "use": "stair watch",
+   "at": [
+    10.2,
+    0.15,
+    3.02
+   ],
+   "size": [
+    0.9,
+    0.9
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "id": "p1",
+   "role": "spot",
+   "position": [
+    -10.6,
+    -0.85,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.7,
+    2.0
+   ]
+  },
+  {
+   "id": "p2",
+   "role": "spot",
+   "position": [
+    -7.25,
+    -0.85,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.75,
+    2.0
+   ]
+  },
+  {
+   "id": "p3",
+   "role": "spot",
+   "position": [
+    -3.7,
+    -0.85,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.75,
+    2.0
+   ]
+  },
+  {
+   "id": "p4",
+   "role": "spot",
+   "position": [
+    -0.1,
+    -0.85,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.85,
+    2.0
+   ]
+  },
+  {
+   "id": "l1",
+   "role": "spot",
+   "position": [
+    9.6,
+    -0.85,
+    3.02,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.7,
+    2.0
+   ]
+  }
+ ],
+ "walls": [],
+ "checks": {},
+ "lights": [],
+ "serves": [
+  "landing cargo",
+  "pier watch",
+  "stair watch"
+ ],
+ "views": {
+  "1": [
+   [
+    2.0,
+    0.75,
+    2.41
+   ],
+   [
+    -6.0,
+    -0.65,
+    1.26
+   ],
+   24
+  ],
+  "2": [
+   [
+    -10.8,
+    0.65,
+    2.41
+   ],
+   [
+    -3.0,
+    -0.85,
+    1.26
+   ],
+   24
+  ],
+  "3": [
+   [
+    8.0,
+    0.55,
+    4.26
+   ],
+   [
+    11.0,
+    -1.05,
+    3.46
+   ],
+   24
+  ]
+ },
+ "built": {
+  "for": "landing cargo by night and carrying it up",
+  "by": "a smugglers\u2019 band; what they own came off boats"
+ },
+ "people": [
+  {
+   "who": "Marus Venatus",
+   "at": "watch-crate",
+   "side": "front",
+   "does": "watching the channel, crossbow in hand",
+   "when": "day and night",
+   "serves": [
+    "pier watch"
+   ]
+  },
+  {
+   "who": "Nuxi-Lah",
+   "at": "stair-crate",
+   "side": "front",
+   "does": "holding the stair",
+   "when": "day and night",
+   "serves": [
+    "stair watch"
+   ]
+  }
+ ]
+}

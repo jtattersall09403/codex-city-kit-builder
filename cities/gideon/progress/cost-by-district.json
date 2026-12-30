@@ -1,0 +1,3731 @@
+{
+ "note": "Models of the export for docs/cost.md, by district. A model stands in the first district that uses it; also: the others. Triangles near.",
+ "totals": {
+  "walls, gates, bridges, roads": {
+   "models": 353,
+   "before": 24421976,
+   "after": 4392082
+  },
+  "upper town": {
+   "models": 65,
+   "before": 10899301,
+   "after": 1979155
+  },
+  "lower town, east": {
+   "models": 68,
+   "before": 9073551,
+   "after": 1797487
+  },
+  "lower town, west": {
+   "models": 77,
+   "before": 4529652,
+   "after": 960858
+  },
+  "river and quay": {
+   "models": 72,
+   "before": 12545574,
+   "after": 2202932
+  },
+  "castle and watch": {
+   "models": 44,
+   "before": 1517169,
+   "after": 447305
+  }
+ },
+ "districts": {
+  "walls, gates, bridges, roads": {
+   "Abutment": {
+    "before": 859,
+    "after": 67,
+    "placed": 12
+   },
+   "BarredArch": {
+    "before": 50194,
+    "after": 24929,
+    "placed": 1
+   },
+   "Bastion": {
+    "before": 45529,
+    "after": 8834,
+    "placed": 6,
+    "also": [
+     "river and quay"
+    ]
+   },
+   "Belvedere": {
+    "before": 262600,
+    "after": 38265,
+    "placed": 14
+   },
+   "Causeway": {
+    "before": 11335,
+    "after": 4351,
+    "placed": 11
+   },
+   "Creeper": {
+    "before": 7310,
+    "after": 2270,
+    "placed": 100,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "Curtain": {
+    "before": 29587,
+    "after": 6104,
+    "placed": 47
+   },
+   "CurtainTrimL": {
+    "before": 30242,
+    "after": 6238,
+    "placed": 1
+   },
+   "CurtainTrimR": {
+    "before": 30261,
+    "after": 6258,
+    "placed": 1
+   },
+   "FootEdgeE0N1": {
+    "before": null,
+    "after": 730,
+    "placed": 1
+   },
+   "FootEdgeE0S1": {
+    "before": null,
+    "after": 250,
+    "placed": 1
+   },
+   "FootEdgeE0S2": {
+    "before": null,
+    "after": 530,
+    "placed": 1
+   },
+   "FootEdgeE0S3": {
+    "before": null,
+    "after": 180,
+    "placed": 1
+   },
+   "FootEdgeE1N0": {
+    "before": null,
+    "after": 120,
+    "placed": 1
+   },
+   "FootEdgeE1N1": {
+    "before": null,
+    "after": 790,
+    "placed": 1
+   },
+   "FootEdgeE1N2": {
+    "before": null,
+    "after": 0,
+    "placed": 1
+   },
+   "FootEdgeE1S1": {
+    "before": null,
+    "after": 120,
+    "placed": 1
+   },
+   "FootEdgeE1S2": {
+    "before": null,
+    "after": 530,
+    "placed": 1
+   },
+   "FootEdgeE2N0": {
+    "before": null,
+    "after": 550,
+    "placed": 1
+   },
+   "FootEdgeE2N1": {
+    "before": null,
+    "after": 160,
+    "placed": 1
+   },
+   "FootEdgeE2S1": {
+    "before": null,
+    "after": 520,
+    "placed": 1
+   },
+   "FootEdgeE2S2": {
+    "before": null,
+    "after": 280,
+    "placed": 1
+   },
+   "FootEdgeE3N2": {
+    "before": null,
+    "after": 20,
+    "placed": 1
+   },
+   "FootEdgeE4N2": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE5N2": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE6S4": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE8N0": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeE9N1": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeW1N1": {
+    "before": null,
+    "after": 690,
+    "placed": 1
+   },
+   "FootEdgeW1S1": {
+    "before": null,
+    "after": 220,
+    "placed": 1
+   },
+   "FootEdgeW1S2": {
+    "before": null,
+    "after": 660,
+    "placed": 1
+   },
+   "FootEdgeW1S3": {
+    "before": null,
+    "after": 490,
+    "placed": 1
+   },
+   "FootEdgeW2N0": {
+    "before": null,
+    "after": 480,
+    "placed": 1
+   },
+   "FootEdgeW2N1": {
+    "before": null,
+    "after": 650,
+    "placed": 1
+   },
+   "FootEdgeW2S1": {
+    "before": null,
+    "after": 500,
+    "placed": 1
+   },
+   "FootEdgeW2S2": {
+    "before": null,
+    "after": 240,
+    "placed": 1
+   },
+   "FootEdgeW3N0": {
+    "before": null,
+    "after": 550,
+    "placed": 1
+   },
+   "FootEdgeW3N1": {
+    "before": null,
+    "after": 210,
+    "placed": 1
+   },
+   "FootEdgeW3S1": {
+    "before": null,
+    "after": 460,
+    "placed": 1
+   },
+   "FootEdgeW3S2": {
+    "before": null,
+    "after": 220,
+    "placed": 1
+   },
+   "FootEdgeW3S7": {
+    "before": null,
+    "after": 10,
+    "placed": 1
+   },
+   "FootEdgeW4N0": {
+    "before": null,
+    "after": 120,
+    "placed": 1
+   },
+   "FootEdgeW4S1": {
+    "before": null,
+    "after": 80,
+    "placed": 1
+   },
+   "FootEdgeW4S2": {
+    "before": null,
+    "after": 60,
+    "placed": 1
+   },
+   "Fulcrum0": {
+    "before": 3854,
+    "after": 1706,
+    "placed": 3
+   },
+   "Fulcrum1": {
+    "before": 4202,
+    "after": 1772,
+    "placed": 3
+   },
+   "Fulcrum2": {
+    "before": 3884,
+    "after": 1764,
+    "placed": 2
+   },
+   "Ivy": {
+    "before": 10708,
+    "after": 1678,
+    "placed": 106,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "IvyMat0": {
+    "before": 2696,
+    "after": 2563,
+    "placed": 8
+   },
+   "IvyMat1": {
+    "before": 2916,
+    "after": 2731,
+    "placed": 7
+   },
+   "IvyMat2": {
+    "before": 2736,
+    "after": 2559,
+    "placed": 7
+   },
+   "IvyMat3": {
+    "before": 2936,
+    "after": 2710,
+    "placed": 7
+   },
+   "IvyPlotTipped": {
+    "before": 9885,
+    "after": 5434,
+    "placed": 5
+   },
+   "IvyPlotWet": {
+    "before": 12469,
+    "after": 6474,
+    "placed": 2
+   },
+   "IvyRunA": {
+    "before": null,
+    "after": 1502,
+    "placed": 36,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "IvyRunB": {
+    "before": null,
+    "after": 1562,
+    "placed": 34,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "IvyRunC": {
+    "before": null,
+    "after": 842,
+    "placed": 36,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "LaneE0N1": {
+    "before": 35643,
+    "after": 18064,
+    "placed": 1
+   },
+   "LaneE0S1": {
+    "before": 16587,
+    "after": 8375,
+    "placed": 1
+   },
+   "LaneE0S2": {
+    "before": 17651,
+    "after": 8812,
+    "placed": 1
+   },
+   "LaneE0S3": {
+    "before": 135,
+    "after": 51,
+    "placed": 1
+   },
+   "LaneE0S4": {
+    "before": 585,
+    "after": 320,
+    "placed": 1
+   },
+   "LaneE10N1": {
+    "before": 2637,
+    "after": 1455,
+    "placed": 1
+   },
+   "LaneE10N2": {
+    "before": 8394,
+    "after": 4546,
+    "placed": 1
+   },
+   "LaneE10N3": {
+    "before": 612,
+    "after": 334,
+    "placed": 1
+   },
+   "LaneE11N2": {
+    "before": 1181,
+    "after": 642,
+    "placed": 1
+   },
+   "LaneE11N3": {
+    "before": 7385,
+    "after": 3941,
+    "placed": 1
+   },
+   "LaneE12N3": {
+    "before": 1786,
+    "after": 976,
+    "placed": 1
+   },
+   "LaneE1N0": {
+    "before": 30583,
+    "after": 15311,
+    "placed": 1
+   },
+   "LaneE1N1": {
+    "before": 34806,
+    "after": 17639,
+    "placed": 1
+   },
+   "LaneE1N2": {
+    "before": 63,
+    "after": 19,
+    "placed": 1
+   },
+   "LaneE1S1": {
+    "before": 31540,
+    "after": 15792,
+    "placed": 1
+   },
+   "LaneE1S2": {
+    "before": 23445,
+    "after": 11630,
+    "placed": 1
+   },
+   "LaneE2N0": {
+    "before": 19637,
+    "after": 9836,
+    "placed": 1
+   },
+   "LaneE2N1": {
+    "before": 7152,
+    "after": 3620,
+    "placed": 1
+   },
+   "LaneE2N2": {
+    "before": 19699,
+    "after": 10085,
+    "placed": 1
+   },
+   "LaneE2S1": {
+    "before": 18518,
+    "after": 9397,
+    "placed": 1
+   },
+   "LaneE2S2": {
+    "before": 25711,
+    "after": 12918,
+    "placed": 1
+   },
+   "LaneE3N2": {
+    "before": 14413,
+    "after": 7642,
+    "placed": 1
+   },
+   "LaneE3S2": {
+    "before": 2369,
+    "after": 1152,
+    "placed": 1
+   },
+   "LaneE3S3": {
+    "before": 43,
+    "after": 16,
+    "placed": 1
+   },
+   "LaneE4N2": {
+    "before": 7146,
+    "after": 4012,
+    "placed": 1
+   },
+   "LaneE5N2": {
+    "before": 3024,
+    "after": 1717,
+    "placed": 1
+   },
+   "LaneE5N3": {
+    "before": 1629,
+    "after": 1080,
+    "placed": 1
+   },
+   "LaneE5S1": {
+    "before": 1664,
+    "after": 936,
+    "placed": 1
+   },
+   "LaneE5S2": {
+    "before": 7357,
+    "after": 3929,
+    "placed": 1
+   },
+   "LaneE5S3": {
+    "before": 144,
+    "after": 36,
+    "placed": 1
+   },
+   "LaneE5S4": {
+    "before": 366,
+    "after": 96,
+    "placed": 1
+   },
+   "LaneE5S5": {
+    "before": 286,
+    "after": 73,
+    "placed": 1
+   },
+   "LaneE5S6": {
+    "before": 777,
+    "after": 378,
+    "placed": 1
+   },
+   "LaneE5S7": {
+    "before": 4444,
+    "after": 2564,
+    "placed": 1
+   },
+   "LaneE6N0": {
+    "before": 1532,
+    "after": 810,
+    "placed": 1
+   },
+   "LaneE6S1": {
+    "before": 8154,
+    "after": 4357,
+    "placed": 1
+   },
+   "LaneE6S2": {
+    "before": 7386,
+    "after": 4156,
+    "placed": 1
+   },
+   "LaneE6S3": {
+    "before": 6957,
+    "after": 3817,
+    "placed": 1
+   },
+   "LaneE6S4": {
+    "before": 6531,
+    "after": 3647,
+    "placed": 1
+   },
+   "LaneE6S5": {
+    "before": 5070,
+    "after": 2809,
+    "placed": 1
+   },
+   "LaneE6S6": {
+    "before": 4797,
+    "after": 2698,
+    "placed": 1
+   },
+   "LaneE6S7": {
+    "before": 2540,
+    "after": 1403,
+    "placed": 1
+   },
+   "LaneE7N0": {
+    "before": 5202,
+    "after": 2751,
+    "placed": 1
+   },
+   "LaneE7S1": {
+    "before": 2233,
+    "after": 1283,
+    "placed": 1
+   },
+   "LaneE8N0": {
+    "before": 5093,
+    "after": 2729,
+    "placed": 1
+   },
+   "LaneE9N1": {
+    "before": 1807,
+    "after": 988,
+    "placed": 1
+   },
+   "LaneW1N0": {
+    "before": 12,
+    "after": 7,
+    "placed": 1
+   },
+   "LaneW1N1": {
+    "before": 34569,
+    "after": 17481,
+    "placed": 1
+   },
+   "LaneW1S1": {
+    "before": 16340,
+    "after": 8292,
+    "placed": 1
+   },
+   "LaneW1S2": {
+    "before": 22484,
+    "after": 11132,
+    "placed": 1
+   },
+   "LaneW1S3": {
+    "before": 12641,
+    "after": 6305,
+    "placed": 1
+   },
+   "LaneW1S4": {
+    "before": 5352,
+    "after": 2855,
+    "placed": 1
+   },
+   "LaneW1S5": {
+    "before": 2812,
+    "after": 1475,
+    "placed": 1
+   },
+   "LaneW2N0": {
+    "before": 20238,
+    "after": 10295,
+    "placed": 1
+   },
+   "LaneW2N1": {
+    "before": 24510,
+    "after": 12137,
+    "placed": 1
+   },
+   "LaneW2S1": {
+    "before": 28691,
+    "after": 14261,
+    "placed": 1
+   },
+   "LaneW2S2": {
+    "before": 9751,
+    "after": 4932,
+    "placed": 1
+   },
+   "LaneW2S5": {
+    "before": 6600,
+    "after": 3693,
+    "placed": 1
+   },
+   "LaneW2S6": {
+    "before": 5623,
+    "after": 3062,
+    "placed": 1
+   },
+   "LaneW3N0": {
+    "before": 28676,
+    "after": 14435,
+    "placed": 1
+   },
+   "LaneW3N1": {
+    "before": 7426,
+    "after": 3775,
+    "placed": 1
+   },
+   "LaneW3S1": {
+    "before": 19377,
+    "after": 9773,
+    "placed": 1
+   },
+   "LaneW3S2": {
+    "before": 4667,
+    "after": 2334,
+    "placed": 1
+   },
+   "LaneW3S6": {
+    "before": 4535,
+    "after": 2501,
+    "placed": 1
+   },
+   "LaneW3S7": {
+    "before": 4051,
+    "after": 2230,
+    "placed": 1
+   },
+   "LaneW3S8": {
+    "before": 7745,
+    "after": 4246,
+    "placed": 1
+   },
+   "LaneW3S9": {
+    "before": 778,
+    "after": 428,
+    "placed": 1
+   },
+   "LaneW4N0": {
+    "before": 8012,
+    "after": 4126,
+    "placed": 1
+   },
+   "LaneW4S1": {
+    "before": 570,
+    "after": 270,
+    "placed": 1
+   },
+   "LaneW4S10": {
+    "before": 15,
+    "after": 3,
+    "placed": 1
+   },
+   "LaneW4S2": {
+    "before": 7491,
+    "after": 3934,
+    "placed": 1
+   },
+   "LaneW4S8": {
+    "before": 780,
+    "after": 426,
+    "placed": 1
+   },
+   "LaneW4S9": {
+    "before": 8534,
+    "after": 4572,
+    "placed": 1
+   },
+   "LaneW5S10": {
+    "before": 7398,
+    "after": 4046,
+    "placed": 1
+   },
+   "LaneW5S11": {
+    "before": 537,
+    "after": 276,
+    "placed": 1
+   },
+   "LaneW5S9": {
+    "before": 1601,
+    "after": 835,
+    "placed": 1
+   },
+   "LaneW6S11": {
+    "before": 6879,
+    "after": 3728,
+    "placed": 1
+   },
+   "LaneW6S12": {
+    "before": 6033,
+    "after": 3207,
+    "placed": 1
+   },
+   "LaneW6S13": {
+    "before": 3747,
+    "after": 1917,
+    "placed": 1
+   },
+   "LaneW6S14": {
+    "before": 7150,
+    "after": 3824,
+    "placed": 1
+   },
+   "LaneW6S15": {
+    "before": 3238,
+    "after": 1799,
+    "placed": 1
+   },
+   "LaneW7S12": {
+    "before": 1803,
+    "after": 970,
+    "placed": 1
+   },
+   "LaneW7S13": {
+    "before": 3683,
+    "after": 1915,
+    "placed": 1
+   },
+   "LaneW7S14": {
+    "before": 1016,
+    "after": 551,
+    "placed": 1
+   },
+   "Lunette64a280c5c1c2": {
+    "before": 14455,
+    "after": 9395,
+    "placed": 1
+   },
+   "OgiveCrown": {
+    "before": 75995,
+    "after": 30143,
+    "placed": 1
+   },
+   "OgiveHalf": {
+    "before": 30945,
+    "after": 11906,
+    "placed": 2
+   },
+   "OgiveScar": {
+    "before": 33717,
+    "after": 12876,
+    "placed": 1
+   },
+   "OgiveWound": {
+    "before": 34825,
+    "after": 13373,
+    "placed": 2
+   },
+   "OldArc4": {
+    "before": 4488,
+    "after": 1188,
+    "placed": 1
+   },
+   "OldArc6": {
+    "before": 6059,
+    "after": 1463,
+    "placed": 1
+   },
+   "OldArc8": {
+    "before": 7525,
+    "after": 1706,
+    "placed": 1
+   },
+   "PassageArch": {
+    "before": 5299,
+    "after": 1165,
+    "placed": 30,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "PavementBed361983765627": {
+    "before": 16653,
+    "after": 10831,
+    "placed": 1
+   },
+   "PavementStair0301bfbaebad": {
+    "before": 22805,
+    "after": 7239,
+    "placed": 1
+   },
+   "PavementWalkac09276d8a70": {
+    "before": 283198,
+    "after": 35754,
+    "placed": 1
+   },
+   "Pinnacle0": {
+    "before": 2068,
+    "after": 900,
+    "placed": 4
+   },
+   "Pinnacle1": {
+    "before": 2496,
+    "after": 844,
+    "placed": 3
+   },
+   "Pinnacle2": {
+    "before": 1858,
+    "after": 898,
+    "placed": 3
+   },
+   "Pinnacle3": {
+    "before": 2954,
+    "after": 900,
+    "placed": 5
+   },
+   "Pinnacle4": {
+    "before": 2704,
+    "after": 841,
+    "placed": 3
+   },
+   "Pinnacle5": {
+    "before": 2124,
+    "after": 902,
+    "placed": 4
+   },
+   "Pinnacle6": {
+    "before": 2690,
+    "after": 897,
+    "placed": 2
+   },
+   "Precinct426667G1": {
+    "before": 3992,
+    "after": 970,
+    "placed": 1
+   },
+   "Precinct426667G2": {
+    "before": 6577,
+    "after": 2688,
+    "placed": 2
+   },
+   "Precinct426667G3": {
+    "before": 7498,
+    "after": 3305,
+    "placed": 1
+   },
+   "Precinct426667G4": {
+    "before": 7599,
+    "after": 3351,
+    "placed": 1
+   },
+   "Precinct426667G5": {
+    "before": 8248,
+    "after": 3602,
+    "placed": 1
+   },
+   "Precinct464000G1": {
+    "before": 4242,
+    "after": 970,
+    "placed": 2
+   },
+   "Precinct464000G2": {
+    "before": 6913,
+    "after": 2728,
+    "placed": 1
+   },
+   "Precinct464000G3": {
+    "before": 7749,
+    "after": 3319,
+    "placed": 1
+   },
+   "Precinct464000G4": {
+    "before": 7927,
+    "after": 3394,
+    "placed": 1
+   },
+   "Precinct475000G1": {
+    "before": 4387,
+    "after": 971,
+    "placed": 1
+   },
+   "Precinct475000G4": {
+    "before": 8240,
+    "after": 3392,
+    "placed": 1
+   },
+   "Precinct480000G1": {
+    "before": 4389,
+    "after": 970,
+    "placed": 1
+   },
+   "Precinct480000G2": {
+    "before": 7333,
+    "after": 2807,
+    "placed": 1
+   },
+   "Precinct480000G3": {
+    "before": 8216,
+    "after": 3341,
+    "placed": 2
+   },
+   "Precinct487955G3": {
+    "before": 8104,
+    "after": 3321,
+    "placed": 1
+   },
+   "Precinct490000G1": {
+    "before": 4486,
+    "after": 976,
+    "placed": 1
+   },
+   "Precinct490000G3": {
+    "before": 8104,
+    "after": 3333,
+    "placed": 1
+   },
+   "Precinct548000G1": {
+    "before": 5173,
+    "after": 1161,
+    "placed": 1
+   },
+   "RiseLedge": {
+    "before": null,
+    "after": 144,
+    "placed": 1
+   },
+   "RiseWalk": {
+    "before": null,
+    "after": 14,
+    "placed": 1
+   },
+   "RoadPier_65_10_29": {
+    "before": 916,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPier_65_10_34": {
+    "before": 936,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPier_65_10_36": {
+    "before": 984,
+    "after": 88,
+    "placed": 2
+   },
+   "RoadPier_65_10_39": {
+    "before": 984,
+    "after": 88,
+    "placed": 2
+   },
+   "RoadPier_65_10_54": {
+    "before": 1120,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPier_65_10_55": {
+    "before": 1120,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPier_70_19_25": {
+    "before": 1032,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPier_70_19_29": {
+    "before": 1080,
+    "after": 88,
+    "placed": 2
+   },
+   "RoadPier_70_19_30": {
+    "before": 1080,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPier_70_19_31": {
+    "before": 1080,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadPost_14": {
+    "before": 259,
+    "after": 132,
+    "placed": 20
+   },
+   "RoadWall0113adec2b": {
+    "before": 1792,
+    "after": 312,
+    "placed": 1
+   },
+   "RoadWall0a3ec3e47f": {
+    "before": 136,
+    "after": 36,
+    "placed": 1
+   },
+   "RoadWall0f299ea6fc": {
+    "before": 1318,
+    "after": 361,
+    "placed": 1
+   },
+   "RoadWall1614a08423": {
+    "before": 1373,
+    "after": 312,
+    "placed": 1
+   },
+   "RoadWall1740704f9f": {
+    "before": 1414,
+    "after": 312,
+    "placed": 1
+   },
+   "RoadWall183631030a": {
+    "before": 1966,
+    "after": 306,
+    "placed": 1
+   },
+   "RoadWall194cdf8537": {
+    "before": 897,
+    "after": 168,
+    "placed": 1
+   },
+   "RoadWall1fff1f6304": {
+    "before": 1315,
+    "after": 199,
+    "placed": 1
+   },
+   "RoadWall25a9343bca": {
+    "before": 520,
+    "after": 132,
+    "placed": 1
+   },
+   "RoadWall2839f1dc00": {
+    "before": null,
+    "after": 204,
+    "placed": 1
+   },
+   "RoadWall2bfeed5c0a": {
+    "before": 259,
+    "after": 71,
+    "placed": 1
+   },
+   "RoadWall31f505673c": {
+    "before": 2217,
+    "after": 348,
+    "placed": 1
+   },
+   "RoadWall32b14d3c2d": {
+    "before": 2163,
+    "after": 371,
+    "placed": 1
+   },
+   "RoadWall36ad7ec37b": {
+    "before": 1942,
+    "after": 373,
+    "placed": 1
+   },
+   "RoadWall3f0778590c": {
+    "before": 1235,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWall4114d2dbd3": {
+    "before": 2042,
+    "after": 348,
+    "placed": 1
+   },
+   "RoadWall4706a58834": {
+    "before": 1121,
+    "after": 260,
+    "placed": 1
+   },
+   "RoadWall47e5adca0f": {
+    "before": null,
+    "after": 249,
+    "placed": 1
+   },
+   "RoadWall4b94a97e79": {
+    "before": 2105,
+    "after": 361,
+    "placed": 1
+   },
+   "RoadWall4caeb382bf": {
+    "before": 1634,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWall5c7bb88fb0": {
+    "before": 1313,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWall5ce57819ab": {
+    "before": null,
+    "after": 216,
+    "placed": 1
+   },
+   "RoadWall5ef3847f1d": {
+    "before": 440,
+    "after": 132,
+    "placed": 1
+   },
+   "RoadWall6497e48e72": {
+    "before": 1332,
+    "after": 360,
+    "placed": 1
+   },
+   "RoadWall65d28cc236": {
+    "before": null,
+    "after": 66,
+    "placed": 1
+   },
+   "RoadWall6628fafbb5": {
+    "before": null,
+    "after": 228,
+    "placed": 1
+   },
+   "RoadWall6d99d9c55b": {
+    "before": null,
+    "after": 144,
+    "placed": 1
+   },
+   "RoadWall7c1c09c770": {
+    "before": 1949,
+    "after": 348,
+    "placed": 1
+   },
+   "RoadWall8422c2ca0a": {
+    "before": 2145,
+    "after": 348,
+    "placed": 1
+   },
+   "RoadWall847ee2cb4a": {
+    "before": 1593,
+    "after": 261,
+    "placed": 1
+   },
+   "RoadWall88c27fbd5f": {
+    "before": 931,
+    "after": 243,
+    "placed": 1
+   },
+   "RoadWall8a12611e06": {
+    "before": null,
+    "after": 204,
+    "placed": 1
+   },
+   "RoadWall93f8d1a63c": {
+    "before": 1818,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWall9695cefb4a": {
+    "before": null,
+    "after": 68,
+    "placed": 1
+   },
+   "RoadWall96e51de318": {
+    "before": 1496,
+    "after": 282,
+    "placed": 1
+   },
+   "RoadWall998fdae644": {
+    "before": 895,
+    "after": 260,
+    "placed": 1
+   },
+   "RoadWall9ba1a4a15e": {
+    "before": 748,
+    "after": 164,
+    "placed": 1
+   },
+   "RoadWall9e00ec0297": {
+    "before": 1637,
+    "after": 288,
+    "placed": 1
+   },
+   "RoadWalla1b5c829f4": {
+    "before": null,
+    "after": 216,
+    "placed": 1
+   },
+   "RoadWalla34b710ec6": {
+    "before": 1188,
+    "after": 201,
+    "placed": 1
+   },
+   "RoadWalla4d806e2f9": {
+    "before": 1466,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWalla7f2189f9d": {
+    "before": 734,
+    "after": 201,
+    "placed": 1
+   },
+   "RoadWalla9373087a2": {
+    "before": 440,
+    "after": 132,
+    "placed": 1
+   },
+   "RoadWallaba91fd4c0": {
+    "before": 1755,
+    "after": 312,
+    "placed": 1
+   },
+   "RoadWalladc00b7b2c": {
+    "before": 1648,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWallb0b771074b": {
+    "before": 1044,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWallb2e7290ef2": {
+    "before": 371,
+    "after": 100,
+    "placed": 1
+   },
+   "RoadWallbbc61bf916": {
+    "before": 2106,
+    "after": 357,
+    "placed": 1
+   },
+   "RoadWallbcbaf87e45": {
+    "before": 1223,
+    "after": 228,
+    "placed": 1
+   },
+   "RoadWallc3d3afd3a4": {
+    "before": null,
+    "after": 204,
+    "placed": 1
+   },
+   "RoadWallc517f0ad83": {
+    "before": null,
+    "after": 204,
+    "placed": 1
+   },
+   "RoadWallc89fdedf44": {
+    "before": 701,
+    "after": 100,
+    "placed": 1
+   },
+   "RoadWallc906b7a664": {
+    "before": 188,
+    "after": 56,
+    "placed": 1
+   },
+   "RoadWallcb8fe16463": {
+    "before": 1806,
+    "after": 324,
+    "placed": 1
+   },
+   "RoadWalldd82c11cbd": {
+    "before": 1467,
+    "after": 336,
+    "placed": 1
+   },
+   "RoadWalle53308571b": {
+    "before": 247,
+    "after": 48,
+    "placed": 1
+   },
+   "RoadWalle8f9651da3": {
+    "before": 1211,
+    "after": 312,
+    "placed": 1
+   },
+   "RoadWalle932efe2f2": {
+    "before": null,
+    "after": 204,
+    "placed": 1
+   },
+   "RoadWalle972b8bb52": {
+    "before": 826,
+    "after": 228,
+    "placed": 1
+   },
+   "RoadWallea35db35c4": {
+    "before": 1397,
+    "after": 359,
+    "placed": 1
+   },
+   "RoadWallea6aef7de3": {
+    "before": 1644,
+    "after": 356,
+    "placed": 1
+   },
+   "RoadWallece36da311": {
+    "before": 231,
+    "after": 68,
+    "placed": 1
+   },
+   "RoadWallf17c6badd6": {
+    "before": 1173,
+    "after": 336,
+    "placed": 1
+   },
+   "RoadWallf1ac6d7e06": {
+    "before": 726,
+    "after": 196,
+    "placed": 1
+   },
+   "RoadWallf45e4791dc": {
+    "before": 585,
+    "after": 152,
+    "placed": 1
+   },
+   "RoadWallfc71cda18e": {
+    "before": 1904,
+    "after": 336,
+    "placed": 1
+   },
+   "RoadWing_15_17": {
+    "before": 3213,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_15_19": {
+    "before": 3229,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_15_29": {
+    "before": 3276,
+    "after": 244,
+    "placed": 2
+   },
+   "RoadWing_20_15": {
+    "before": 3246,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_20_19": {
+    "before": 3284,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_20_22": {
+    "before": 3286,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_20_23": {
+    "before": 3288,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_20_25": {
+    "before": 3319,
+    "after": 244,
+    "placed": 2
+   },
+   "RoadWing_20_28": {
+    "before": 3335,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_20_36": {
+    "before": 3381,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_22_16": {
+    "before": 3298,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_22_21": {
+    "before": 3316,
+    "after": 244,
+    "placed": 2
+   },
+   "RoadWing_22_25": {
+    "before": 3361,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_22_41": {
+    "before": 3476,
+    "after": 244,
+    "placed": 2
+   },
+   "RoadWing_22_44": {
+    "before": 3456,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_22_53": {
+    "before": 3526,
+    "after": 244,
+    "placed": 1
+   },
+   "RoadWing_25_47_0": {
+    "before": 744,
+    "after": 88,
+    "placed": 2
+   },
+   "RoadWing_25_48_0": {
+    "before": 768,
+    "after": 88,
+    "placed": 1
+   },
+   "RoadWing_25_56_0": {
+    "before": 824,
+    "after": 88,
+    "placed": 1
+   },
+   "Saddle728c88c23dfc": {
+    "before": 197177,
+    "after": 15635,
+    "placed": 1
+   },
+   "Saddled81180178458": {
+    "before": 141994,
+    "after": 13736,
+    "placed": 1
+   },
+   "Shade": {
+    "before": 16338,
+    "after": 3850,
+    "placed": 10,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ShutterFold": {
+    "before": 14222,
+    "after": 3315,
+    "placed": 5,
+    "also": [
+     "upper town"
+    ]
+   },
+   "Standard": {
+    "before": 9740,
+    "after": 5554,
+    "placed": 21,
+    "also": [
+     "upper town",
+     "river and quay"
+    ]
+   },
+   "Throat": {
+    "before": 89657,
+    "after": 24594,
+    "placed": 5,
+    "also": [
+     "river and quay"
+    ]
+   },
+   "TideSeat5612D751": {
+    "before": 1198,
+    "after": 488,
+    "placed": 1
+   },
+   "TideSeat6418D971": {
+    "before": 1324,
+    "after": 571,
+    "placed": 1
+   },
+   "TideSeat8270D971": {
+    "before": 1732,
+    "after": 644,
+    "placed": 1
+   },
+   "TideSeat9580D971": {
+    "before": 2116,
+    "after": 794,
+    "placed": 1
+   },
+   "TieArch680fdba0bc": {
+    "before": 5443,
+    "after": 989,
+    "placed": 1
+   },
+   "Viaduct": {
+    "before": 46059,
+    "after": 6500,
+    "placed": 16,
+    "also": [
+     "castle and watch"
+    ]
+   },
+   "WallLamp": {
+    "before": 25151,
+    "after": 1990,
+    "placed": 52,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west",
+     "river and quay"
+    ]
+   },
+   "YardE0N0": {
+    "before": 2855,
+    "after": 530,
+    "placed": 1
+   },
+   "YardE0N1": {
+    "before": 8437,
+    "after": 2752,
+    "placed": 1
+   },
+   "YardE0N2": {
+    "before": 2726,
+    "after": 664,
+    "placed": 1
+   },
+   "YardE0S1": {
+    "before": 7089,
+    "after": 2147,
+    "placed": 1
+   },
+   "YardE0S2": {
+    "before": 3728,
+    "after": 929,
+    "placed": 1
+   },
+   "YardE0S3": {
+    "before": 2547,
+    "after": 525,
+    "placed": 1
+   },
+   "YardE0S4": {
+    "before": 1408,
+    "after": 341,
+    "placed": 1
+   },
+   "YardE1N0": {
+    "before": 5685,
+    "after": 1408,
+    "placed": 1
+   },
+   "YardE1N1": {
+    "before": 15625,
+    "after": 5306,
+    "placed": 1
+   },
+   "YardE1N2": {
+    "before": 2387,
+    "after": 582,
+    "placed": 1
+   },
+   "YardE1S1": {
+    "before": 19596,
+    "after": 8224,
+    "placed": 1
+   },
+   "YardE1S2": {
+    "before": 3478,
+    "after": 923,
+    "placed": 1
+   },
+   "YardE1S3": {
+    "before": 2636,
+    "after": 578,
+    "placed": 1
+   },
+   "YardE1S4": {
+    "before": 746,
+    "after": 170,
+    "placed": 1
+   },
+   "YardE2N0": {
+    "before": 5294,
+    "after": 781,
+    "placed": 1
+   },
+   "YardE2N1": {
+    "before": 3892,
+    "after": 862,
+    "placed": 1
+   },
+   "YardE2N2": {
+    "before": 1534,
+    "after": 386,
+    "placed": 1
+   },
+   "YardE2S1": {
+    "before": 4097,
+    "after": 761,
+    "placed": 1
+   },
+   "YardE2S2": {
+    "before": 3026,
+    "after": 703,
+    "placed": 1
+   },
+   "YardE2S3": {
+    "before": 1786,
+    "after": 418,
+    "placed": 1
+   },
+   "YardE3N0": {
+    "before": 2640,
+    "after": 631,
+    "placed": 1
+   },
+   "YardE3N1": {
+    "before": 1596,
+    "after": 417,
+    "placed": 1
+   },
+   "YardE3S1": {
+    "before": 2729,
+    "after": 630,
+    "placed": 1
+   },
+   "YardE3S2": {
+    "before": 1660,
+    "after": 437,
+    "placed": 1
+   },
+   "YardW1N0": {
+    "before": 2521,
+    "after": 515,
+    "placed": 1
+   },
+   "YardW1N1": {
+    "before": 9186,
+    "after": 2981,
+    "placed": 1
+   },
+   "YardW1N2": {
+    "before": 2701,
+    "after": 654,
+    "placed": 1
+   },
+   "YardW1S1": {
+    "before": 7243,
+    "after": 2612,
+    "placed": 1
+   },
+   "YardW1S2": {
+    "before": 4172,
+    "after": 1134,
+    "placed": 1
+   },
+   "YardW1S3": {
+    "before": 2610,
+    "after": 509,
+    "placed": 1
+   },
+   "YardW1S4": {
+    "before": 1475,
+    "after": 366,
+    "placed": 1
+   },
+   "YardW2N0": {
+    "before": 8424,
+    "after": 2881,
+    "placed": 1
+   },
+   "YardW2N1": {
+    "before": 11468,
+    "after": 3091,
+    "placed": 1
+   },
+   "YardW2N2": {
+    "before": 2652,
+    "after": 600,
+    "placed": 1
+   },
+   "YardW2S1": {
+    "before": 14482,
+    "after": 5840,
+    "placed": 1
+   },
+   "YardW2S2": {
+    "before": 2698,
+    "after": 708,
+    "placed": 1
+   },
+   "YardW2S3": {
+    "before": 2460,
+    "after": 513,
+    "placed": 1
+   },
+   "YardW2S4": {
+    "before": 1140,
+    "after": 261,
+    "placed": 1
+   },
+   "YardW3N0": {
+    "before": 2513,
+    "after": 515,
+    "placed": 1
+   },
+   "YardW3N1": {
+    "before": 2530,
+    "after": 510,
+    "placed": 1
+   },
+   "YardW3N2": {
+    "before": 1966,
+    "after": 480,
+    "placed": 1
+   },
+   "YardW3S1": {
+    "before": 2502,
+    "after": 500,
+    "placed": 1
+   },
+   "YardW3S2": {
+    "before": 2316,
+    "after": 495,
+    "placed": 1
+   },
+   "YardW3S3": {
+    "before": 2794,
+    "after": 638,
+    "placed": 1
+   },
+   "YardW3S4": {
+    "before": 358,
+    "after": 24,
+    "placed": 1
+   },
+   "YardW4N0": {
+    "before": 2628,
+    "after": 535,
+    "placed": 1
+   },
+   "YardW4N1": {
+    "before": 2508,
+    "after": 587,
+    "placed": 1
+   },
+   "YardW4N2": {
+    "before": 174,
+    "after": 41,
+    "placed": 1
+   },
+   "YardW4S1": {
+    "before": 2467,
+    "after": 515,
+    "placed": 1
+   },
+   "YardW4S2": {
+    "before": 2648,
+    "after": 534,
+    "placed": 1
+   },
+   "YardW4S3": {
+    "before": 2461,
+    "after": 453,
+    "placed": 1
+   },
+   "YardW5N0": {
+    "before": 968,
+    "after": 265,
+    "placed": 1
+   },
+   "YardW5N1": {
+    "before": 103,
+    "after": 12,
+    "placed": 1
+   },
+   "YardW5S1": {
+    "before": 943,
+    "after": 267,
+    "placed": 1
+   },
+   "YardW5S2": {
+    "before": 982,
+    "after": 255,
+    "placed": 1
+   },
+   "YardW5S3": {
+    "before": 10,
+    "after": 1,
+    "placed": 1
+   },
+   "bricklight": {
+    "before": 31689,
+    "after": 5323,
+    "placed": 35,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "bricklightB": {
+    "before": 31601,
+    "after": 5368,
+    "placed": 22,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "bricksolid": {
+    "before": 5927,
+    "after": 813,
+    "placed": 29,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ochrelight": {
+    "before": 24683,
+    "after": 3195,
+    "placed": 84,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ochrelightB": {
+    "before": 24738,
+    "after": 3212,
+    "placed": 115,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ochresolid": {
+    "before": 5965,
+    "after": 826,
+    "placed": 79,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "plasterlight": {
+    "before": 34310,
+    "after": 3783,
+    "placed": 46,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "plasterlightB": {
+    "before": 34664,
+    "after": 3769,
+    "placed": 72,
+    "also": [
+     "upper town",
+     "lower town, east",
+     "lower town, west"
+    ]
+   }
+  },
+  "upper town": {
+   "Apron": {
+    "before": 332,
+    "after": 44,
+    "placed": 89,
+    "also": [
+     "lower town, east",
+     "lower town, west",
+     "river and quay"
+    ]
+   },
+   "Balustrade10": {
+    "before": 15480,
+    "after": 1842,
+    "placed": 1
+   },
+   "Border": {
+    "before": 7860,
+    "after": 2227,
+    "placed": 35
+   },
+   "Casement": {
+    "before": 15942,
+    "after": 1835,
+    "placed": 17,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "Chimney": {
+    "before": 3608,
+    "after": 1024,
+    "placed": 42,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "Colonnade": {
+    "before": 18354,
+    "after": 4220,
+    "placed": 13
+   },
+   "Compass": {
+    "before": 16860,
+    "after": 1712,
+    "placed": 1
+   },
+   "Cornice": {
+    "before": 4762,
+    "after": 474,
+    "placed": 57
+   },
+   "DormerHip3": {
+    "before": 21113,
+    "after": 3625,
+    "placed": 4,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "FontRoof": {
+    "before": 27207,
+    "after": 3835,
+    "placed": 1
+   },
+   "Frieze": {
+    "before": 4395,
+    "after": 434,
+    "placed": 9
+   },
+   "Gable": {
+    "before": 136096,
+    "after": 24978,
+    "placed": 2
+   },
+   "Grate": {
+    "before": 3248,
+    "after": 793,
+    "placed": 9,
+    "also": [
+     "lower town, west",
+     "river and quay"
+    ]
+   },
+   "Hip11x3": {
+    "before": 610083,
+    "after": 101883,
+    "placed": 1
+   },
+   "Hip3x2": {
+    "before": 177272,
+    "after": 28540,
+    "placed": 2,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Hip8x3": {
+    "before": 466834,
+    "after": 77711,
+    "placed": 1
+   },
+   "Knee": {
+    "before": 2601,
+    "after": 646,
+    "placed": 4
+   },
+   "Leaf": {
+    "before": 12530,
+    "after": 2536,
+    "placed": 62,
+    "also": [
+     "lower town, east",
+     "lower town, west",
+     "river and quay",
+     "castle and watch"
+    ]
+   },
+   "MarchJoint-13974": {
+    "before": 295,
+    "after": 188,
+    "placed": 1
+   },
+   "MarchRose": {
+    "before": 12526,
+    "after": 1501,
+    "placed": 4
+   },
+   "MarchStone": {
+    "before": 14343,
+    "after": 1522,
+    "placed": 9
+   },
+   "Order": {
+    "before": 14078,
+    "after": 2069,
+    "placed": 9,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Paired": {
+    "before": 19017,
+    "after": 3315,
+    "placed": 14
+   },
+   "Pent": {
+    "before": 16371,
+    "after": 2156,
+    "placed": 7,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "PentEnd": {
+    "before": 1093,
+    "after": 68,
+    "placed": 4,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Plinth": {
+    "before": 743,
+    "after": 74,
+    "placed": 291,
+    "also": [
+     "lower town, east",
+     "lower town, west",
+     "castle and watch"
+    ]
+   },
+   "PorticoFoot": {
+    "before": 206,
+    "after": 118,
+    "placed": 4
+   },
+   "ProcessionArch": {
+    "before": 6737,
+    "after": 1693,
+    "placed": 6
+   },
+   "ProcessionBond": {
+    "before": 3896,
+    "after": 783,
+    "placed": 27
+   },
+   "ProcessionCheek": {
+    "before": 1410,
+    "after": 546,
+    "placed": 20
+   },
+   "ProcessionHinge1cf7b6f5a2": {
+    "before": 20590,
+    "after": 4698,
+    "placed": 1
+   },
+   "ProcessionLamp": {
+    "before": 4717,
+    "after": 604,
+    "placed": 8
+   },
+   "ProcessionLeft": {
+    "before": 1410,
+    "after": 546,
+    "placed": 1
+   },
+   "ProcessionReturna7e87e0599": {
+    "before": 1541,
+    "after": 399,
+    "placed": 1
+   },
+   "ProcessionReturnd01f041bfe": {
+    "before": 745,
+    "after": 168,
+    "placed": 1
+   },
+   "ProcessionRight": {
+    "before": 1410,
+    "after": 541,
+    "placed": 1
+   },
+   "ProcessionRunoff": {
+    "before": 18508,
+    "after": 6961,
+    "placed": 1
+   },
+   "ProcessionSeat": {
+    "before": 1560,
+    "after": 898,
+    "placed": 2
+   },
+   "ProcessionTread": {
+    "before": 4358,
+    "after": 756,
+    "placed": 28
+   },
+   "Pronaos": {
+    "before": 91547,
+    "after": 17267,
+    "placed": 1
+   },
+   "Rail": {
+    "before": 12428,
+    "after": 1504,
+    "placed": 90,
+    "also": [
+     "river and quay"
+    ]
+   },
+   "RainHead": {
+    "before": 21208,
+    "after": 14552,
+    "placed": 2
+   },
+   "RainRail": {
+    "before": 5680,
+    "after": 848,
+    "placed": 6
+   },
+   "Repair": {
+    "before": 2200,
+    "after": 176,
+    "placed": 4,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Saddle86cbe3cb00c6": {
+    "before": 161952,
+    "after": 12615,
+    "placed": 1
+   },
+   "SessionBell": {
+    "before": 9391,
+    "after": 3208,
+    "placed": 1
+   },
+   "SoakerHip3_3124_1088": {
+    "before": 1484,
+    "after": 1378,
+    "placed": 1
+   },
+   "SoakerHip3_3124_2912": {
+    "before": 1482,
+    "after": 1378,
+    "placed": 1
+   },
+   "SoakerHip3_3124_438": {
+    "before": 1498,
+    "after": 1396,
+    "placed": 1
+   },
+   "Stair": {
+    "before": 23519,
+    "after": 1179,
+    "placed": 1
+   },
+   "StoneSeat": {
+    "before": 1916,
+    "after": 352,
+    "placed": 17,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "Terrace": {
+    "before": 3461,
+    "after": 1219,
+    "placed": 12
+   },
+   "TerraceB": {
+    "before": null,
+    "after": 1213,
+    "placed": 18
+   },
+   "TerraceBlind": {
+    "before": 1127,
+    "after": 149,
+    "placed": 1
+   },
+   "TerraceC": {
+    "before": null,
+    "after": 1226,
+    "placed": 15
+   },
+   "TerraceD": {
+    "before": null,
+    "after": 1372,
+    "placed": 14
+   },
+   "TerraceWalk": {
+    "before": 472,
+    "after": 88,
+    "placed": 10
+   },
+   "UrnPier": {
+    "before": 1879,
+    "after": 440,
+    "placed": 33,
+    "also": [
+     "castle and watch"
+    ]
+   },
+   "WallFont": {
+    "before": 9902,
+    "after": 4681,
+    "placed": 4,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "WritFrame": {
+    "before": 15018,
+    "after": 7686,
+    "placed": 1
+   },
+   "ashlarentry": {
+    "before": 14602,
+    "after": 4671,
+    "placed": 20,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ashlarlight": {
+    "before": 24649,
+    "after": 3915,
+    "placed": 120,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ashlarsolid": {
+    "before": 5931,
+    "after": 1694,
+    "placed": 37,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "ochreentry": {
+    "before": 14555,
+    "after": 4010,
+    "placed": 21,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   },
+   "plastersolid": {
+    "before": 6991,
+    "after": 532,
+    "placed": 29,
+    "also": [
+     "lower town, east",
+     "lower town, west"
+    ]
+   }
+  },
+  "lower town, east": {
+   "BootPin": {
+    "before": 3742,
+    "after": 2915,
+    "placed": 8,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "BootScroll": {
+    "before": 3804,
+    "after": 2980,
+    "placed": 9,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "CatchFine": {
+    "before": 1908,
+    "after": 1068,
+    "placed": 8,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "CatchLong": {
+    "before": 3440,
+    "after": 1285,
+    "placed": 14,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "CatchShort": {
+    "before": 1286,
+    "after": 575,
+    "placed": 5,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "CisternCut": {
+    "before": 9038,
+    "after": 6727,
+    "placed": 10,
+    "also": [
+     "lower town, west",
+     "castle and watch"
+    ]
+   },
+   "DoorFlagsFan": {
+    "before": 440,
+    "after": 440,
+    "placed": 7,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "DoorFlagsSet": {
+    "before": 268,
+    "after": 180,
+    "placed": 9,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "DormerPan2": {
+    "before": 20564,
+    "after": 3363,
+    "placed": 9,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Firebreak1": {
+    "before": 933,
+    "after": 505,
+    "placed": 17,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Firebreak2": {
+    "before": 1505,
+    "after": 732,
+    "placed": 29,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "GalleryBay": {
+    "before": 53635,
+    "after": 7460,
+    "placed": 14,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Grille": {
+    "before": 24160,
+    "after": 4091,
+    "placed": 16,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "GuildBoard": {
+    "before": 29285,
+    "after": 12325,
+    "placed": 3,
+    "also": [
+     "lower town, west",
+     "river and quay"
+    ]
+   },
+   "Hip3x3": {
+    "before": 230664,
+    "after": 37869,
+    "placed": 1
+   },
+   "LeanTo082c71521908": {
+    "before": 130178,
+    "after": 19242,
+    "placed": 1
+   },
+   "LeanTo0e8ee5bf9a86": {
+    "before": 141066,
+    "after": 19672,
+    "placed": 1
+   },
+   "LeanTo0f92eb1c78d5": {
+    "before": 79500,
+    "after": 14003,
+    "placed": 1
+   },
+   "LeanTo5e51f91b8b17": {
+    "before": 83443,
+    "after": 15280,
+    "placed": 1
+   },
+   "LeanTocc2b4bda44c3": {
+    "before": 95064,
+    "after": 15900,
+    "placed": 3,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "LeanToe78f887548ab": {
+    "before": 195457,
+    "after": 26503,
+    "placed": 1
+   },
+   "MarkDrop": {
+    "before": 3772,
+    "after": 2968,
+    "placed": 1
+   },
+   "MarkHerb": {
+    "before": 5278,
+    "after": 3848,
+    "placed": 1
+   },
+   "MarkShuttle": {
+    "before": 4796,
+    "after": 3606,
+    "placed": 1
+   },
+   "Medallion": {
+    "before": 28295,
+    "after": 12843,
+    "placed": 3,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Pan1": {
+    "before": 28829,
+    "after": 4622,
+    "placed": 34,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Pan2": {
+    "before": 37950,
+    "after": 6454,
+    "placed": 58,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Party": {
+    "before": 332,
+    "after": 44,
+    "placed": 109,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "RimRack": {
+    "before": 30635,
+    "after": 5112,
+    "placed": 10,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Saddle2976a5201323": {
+    "before": 98949,
+    "after": 8131,
+    "placed": 1
+   },
+   "Saddle4aac7d7e1657": {
+    "before": 43363,
+    "after": 4735,
+    "placed": 1
+   },
+   "Saddledf84b8842a14": {
+    "before": 101127,
+    "after": 9726,
+    "placed": 1
+   },
+   "Scupper": {
+    "before": 458,
+    "after": 458,
+    "placed": 22,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Shard": {
+    "before": 15688,
+    "after": 3245,
+    "placed": 2
+   },
+   "SoakerPan2_3200_2500": {
+    "before": 1516,
+    "after": 1406,
+    "placed": 6,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "SoakerPan2_3200_2600": {
+    "before": 1516,
+    "after": 1406,
+    "placed": 2,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "SpoutRun": {
+    "before": 12692,
+    "after": 2665,
+    "placed": 41,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "Stele": {
+    "before": 15480,
+    "after": 2757,
+    "placed": 2
+   },
+   "SteleFoot": {
+    "before": 11060,
+    "after": 2738,
+    "placed": 2
+   },
+   "Stoop": {
+    "before": 1804,
+    "after": 1796,
+    "placed": 5
+   },
+   "StoopBow": {
+    "before": 3844,
+    "after": 3844,
+    "placed": 9,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StoopNarrow": {
+    "before": 3300,
+    "after": 3298,
+    "placed": 7,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StoopSet": {
+    "before": 3640,
+    "after": 3636,
+    "placed": 10,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StoopSplit": {
+    "before": 3868,
+    "after": 3780,
+    "placed": 10,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StreetPotRound": {
+    "before": null,
+    "after": 330,
+    "placed": 13,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StreetPotTall": {
+    "before": null,
+    "after": 362,
+    "placed": 17,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "StreetTub": {
+    "before": null,
+    "after": 294,
+    "placed": 11,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "TieTile284c81bb80": {
+    "before": 171416,
+    "after": 22634,
+    "placed": 1
+   },
+   "Twyllbek": {
+    "before": 12882,
+    "after": 2576,
+    "placed": 2
+   },
+   "WardBrickPortal": {
+    "before": 14461,
+    "after": 4332,
+    "placed": 3
+   },
+   "WardCoping3600x3360": {
+    "before": 5701,
+    "after": 544,
+    "placed": 11
+   },
+   "WardKnee3600x3360": {
+    "before": 2010,
+    "after": 947,
+    "placed": 11
+   },
+   "WardLights": {
+    "before": 16950,
+    "after": 3716,
+    "placed": 5
+   },
+   "WardOchrePortal": {
+    "before": 14501,
+    "after": 4333,
+    "placed": 2
+   },
+   "WardOver3600x3360": {
+    "before": 39937,
+    "after": 4580,
+    "placed": 5
+   },
+   "WardParty3600x3360": {
+    "before": 3029,
+    "after": 1356,
+    "placed": 2
+   },
+   "WardRake3600x3360": {
+    "before": 5892,
+    "after": 592,
+    "placed": 2
+   },
+   "WardReturnLF336014543171454317": {
+    "before": 25435,
+    "after": 3806,
+    "placed": 1
+   },
+   "WardReturnLF336023641012364101": {
+    "before": 35098,
+    "after": 5073,
+    "placed": 1
+   },
+   "WardReturnLF336049587594958759": {
+    "before": 76636,
+    "after": 8935,
+    "placed": 1
+   },
+   "WardReturnRF336016141011614101": {
+    "before": 26179,
+    "after": 3799,
+    "placed": 1
+   },
+   "WardReturnRF336016543171654317": {
+    "before": 26325,
+    "after": 3811,
+    "placed": 1
+   },
+   "WardReturnRF336043087594308759": {
+    "before": 63305,
+    "after": 7573,
+    "placed": 1
+   },
+   "WardScreen": {
+    "before": 32748,
+    "after": 2463,
+    "placed": 5
+   },
+   "WardShoe3600x3360": {
+    "before": 891,
+    "after": 334,
+    "placed": 10
+   },
+   "WardTiles3600x3360": {
+    "before": 36645,
+    "after": 4419,
+    "placed": 5
+   },
+   "brickentry": {
+    "before": 14592,
+    "after": 3986,
+    "placed": 10,
+    "also": [
+     "lower town, west"
+    ]
+   },
+   "plasterentry": {
+    "before": 22751,
+    "after": 1926,
+    "placed": 8,
+    "also": [
+     "lower town, west"
+    ]
+   }
+  },
+  "lower town, west": {
+   "Arena": {
+    "before": 425633,
+    "after": 36876,
+    "placed": 1
+   },
+   "CisternOval": {
+    "before": 9008,
+    "after": 6702,
+    "placed": 5
+   },
+   "CloisterArc": {
+    "before": 20147,
+    "after": 5970,
+    "placed": 4
+   },
+   "DormerHip2": {
+    "before": 21933,
+    "after": 3627,
+    "placed": 1
+   },
+   "DormerPan1": {
+    "before": 8223,
+    "after": 1733,
+    "placed": 3
+   },
+   "DormerPitch2": {
+    "before": 21714,
+    "after": 3625,
+    "placed": 1
+   },
+   "Hip1x2": {
+    "before": 94743,
+    "after": 14913,
+    "placed": 2
+   },
+   "Hip2x2": {
+    "before": 139702,
+    "after": 22522,
+    "placed": 1
+   },
+   "Hip5x3": {
+    "before": 327069,
+    "after": 54182,
+    "placed": 1
+   },
+   "Land": {
+    "before": 205136,
+    "after": 205136,
+    "placed": 1
+   },
+   "LeanTo00dfc20bb742": {
+    "before": 127544,
+    "after": 20049,
+    "placed": 1
+   },
+   "LeanTo03e8383e2272": {
+    "before": 197399,
+    "after": 26371,
+    "placed": 1
+   },
+   "LeanTo3ba292072938": {
+    "before": 91511,
+    "after": 15024,
+    "placed": 1
+   },
+   "LeanTo3c4ef806e6f9": {
+    "before": 84649,
+    "after": 14432,
+    "placed": 1
+   },
+   "LeanTo53028be7bc86": {
+    "before": 132114,
+    "after": 18934,
+    "placed": 1
+   },
+   "LeanTo7e99a7b6e98e": {
+    "before": 55792,
+    "after": 10451,
+    "placed": 1
+   },
+   "LeanToceb8f7d6d7e7": {
+    "before": 74653,
+    "after": 12005,
+    "placed": 1
+   },
+   "LeanToe87b276c546a": {
+    "before": 62392,
+    "after": 10981,
+    "placed": 1
+   },
+   "LeanToea4b77229d9f": {
+    "before": 176388,
+    "after": 24609,
+    "placed": 1
+   },
+   "LeanToeb39938f10a2": {
+    "before": 78507,
+    "after": 12421,
+    "placed": 1
+   },
+   "Lily": {
+    "before": 3356,
+    "after": 2424,
+    "placed": 4
+   },
+   "MarkAnvil": {
+    "before": 4988,
+    "after": 3610,
+    "placed": 2
+   },
+   "MarkCup": {
+    "before": 5004,
+    "after": 3814,
+    "placed": 1
+   },
+   "MarkSail": {
+    "before": 4430,
+    "after": 3098,
+    "placed": 1
+   },
+   "MarkScales": {
+    "before": 6308,
+    "after": 5148,
+    "placed": 1
+   },
+   "MarkShears": {
+    "before": 4748,
+    "after": 3894,
+    "placed": 1
+   },
+   "Petal": {
+    "before": 3380,
+    "after": 968,
+    "placed": 1
+   },
+   "Pitch2x2": {
+    "before": 110840,
+    "after": 15954,
+    "placed": 1
+   },
+   "Pitch3x1": {
+    "before": 107768,
+    "after": 15752,
+    "placed": 2
+   },
+   "ReedSign": {
+    "before": 23366,
+    "after": 9281,
+    "placed": 4
+   },
+   "RimArch": {
+    "before": 33832,
+    "after": 7273,
+    "placed": 2
+   },
+   "RimBack": {
+    "before": 1162,
+    "after": 692,
+    "placed": 34
+   },
+   "RimBanner": {
+    "before": 1768,
+    "after": 1100,
+    "placed": 22
+   },
+   "RimBase": {
+    "before": 3363,
+    "after": 790,
+    "placed": 18
+   },
+   "RimBlind": {
+    "before": null,
+    "after": 854,
+    "placed": 5
+   },
+   "RimCellar": {
+    "before": 6617,
+    "after": 2258,
+    "placed": 1
+   },
+   "RimClothBay": {
+    "before": 7059,
+    "after": 1416,
+    "placed": 1
+   },
+   "RimGateParty": {
+    "before": 2230,
+    "after": 211,
+    "placed": 4
+   },
+   "RimGateRoof": {
+    "before": 24235,
+    "after": 3361,
+    "placed": 2
+   },
+   "RimGrill": {
+    "before": 3008,
+    "after": 640,
+    "placed": 7
+   },
+   "RimHighParty": {
+    "before": 2262,
+    "after": 210,
+    "placed": 6
+   },
+   "RimHighRoof": {
+    "before": 23729,
+    "after": 3598,
+    "placed": 3
+   },
+   "RimLanding": {
+    "before": 1286,
+    "after": 985,
+    "placed": 1
+   },
+   "RimLink165ce27bb7": {
+    "before": 36159,
+    "after": 4720,
+    "placed": 1
+   },
+   "RimLink1dbdb8215f": {
+    "before": 47417,
+    "after": 6275,
+    "placed": 1
+   },
+   "RimLink6f9f7b806c": {
+    "before": 24959,
+    "after": 3539,
+    "placed": 1
+   },
+   "RimLink8e695f45e4": {
+    "before": 21710,
+    "after": 3087,
+    "placed": 1
+   },
+   "RimLink93ad840e2b": {
+    "before": 32696,
+    "after": 4554,
+    "placed": 1
+   },
+   "RimLink9b885d7e86": {
+    "before": 21394,
+    "after": 3088,
+    "placed": 1
+   },
+   "RimLinkf0a3538e4f": {
+    "before": 28757,
+    "after": 3736,
+    "placed": 1
+   },
+   "RimLinkf0c498e503": {
+    "before": 35029,
+    "after": 4888,
+    "placed": 1
+   },
+   "RimParty": {
+    "before": 2179,
+    "after": 211,
+    "placed": 1
+   },
+   "RimRail": {
+    "before": 3076,
+    "after": 312,
+    "placed": 28
+   },
+   "RimRoof": {
+    "before": 23570,
+    "after": 3366,
+    "placed": 5
+   },
+   "RimScreen16450OpenP": {
+    "before": 4452,
+    "after": 1029,
+    "placed": 1
+   },
+   "RimScreen16610Open": {
+    "before": 4589,
+    "after": 1046,
+    "placed": 1
+   },
+   "RimSmithBay": {
+    "before": 7042,
+    "after": 1416,
+    "placed": 1
+   },
+   "RimSpout": {
+    "before": null,
+    "after": 194,
+    "placed": 4
+   },
+   "RimStall": {
+    "before": 14006,
+    "after": 2512,
+    "placed": 3
+   },
+   "RimTie": {
+    "before": null,
+    "after": 642,
+    "placed": 7
+   },
+   "RimValance": {
+    "before": 4028,
+    "after": 2518,
+    "placed": 1
+   },
+   "RimWalk": {
+    "before": 1383,
+    "after": 995,
+    "placed": 9
+   },
+   "Saddle12056d076850": {
+    "before": 219069,
+    "after": 16503,
+    "placed": 1
+   },
+   "Saddle519d319b6015": {
+    "before": 39064,
+    "after": 4081,
+    "placed": 1
+   },
+   "Saddlebbb03beefd07": {
+    "before": 133919,
+    "after": 11427,
+    "placed": 1
+   },
+   "Saddled58f088ea168": {
+    "before": 100852,
+    "after": 10192,
+    "placed": 1
+   },
+   "SoakerHip2_3100_450": {
+    "before": 1498,
+    "after": 1396,
+    "placed": 1
+   },
+   "SoakerHip3_3129_1607": {
+    "before": 1558,
+    "after": 1442,
+    "placed": 1
+   },
+   "SoakerPan1_3200_1500": {
+    "before": 1020,
+    "after": 936,
+    "placed": 1
+   },
+   "SoakerPan1_3200_2500": {
+    "before": 1018,
+    "after": 936,
+    "placed": 1
+   },
+   "SoakerPan1_3200_2600": {
+    "before": 1038,
+    "after": 954,
+    "placed": 1
+   },
+   "SoakerPan2_3200_1500": {
+    "before": 1516,
+    "after": 1406,
+    "placed": 1
+   },
+   "SoakerPitch2_3078_461": {
+    "before": 1498,
+    "after": 1396,
+    "placed": 1
+   },
+   "TieFallbd3d134726": {
+    "before": 36382,
+    "after": 3958,
+    "placed": 1
+   },
+   "TieTileefd9d7559e": {
+    "before": 42296,
+    "after": 5722,
+    "placed": 1
+   },
+   "WicketLeafL": {
+    "before": 1568,
+    "after": 368,
+    "placed": 2
+   },
+   "WicketLeafR": {
+    "before": 1568,
+    "after": 368,
+    "placed": 2
+   }
+  },
+  "river and quay": {
+   "Bank": {
+    "before": 67362,
+    "after": 15658,
+    "placed": 13
+   },
+   "BoardStrip": {
+    "before": 3723,
+    "after": 336,
+    "placed": 2
+   },
+   "BoatShoe": {
+    "before": 2974,
+    "after": 416,
+    "placed": 10
+   },
+   "Cabin": {
+    "before": 56909,
+    "after": 8259,
+    "placed": 1
+   },
+   "Canoe": {
+    "before": 35495,
+    "after": 3525,
+    "placed": 6
+   },
+   "Capstan": {
+    "before": 22683,
+    "after": 5454,
+    "placed": 2
+   },
+   "Coaster": {
+    "before": 241263,
+    "after": 28862,
+    "placed": 1
+   },
+   "Dado": {
+    "before": 172,
+    "after": 74,
+    "placed": 1
+   },
+   "Davit": {
+    "before": 114476,
+    "after": 30093,
+    "placed": 2
+   },
+   "EaveFork": {
+    "before": 39734,
+    "after": 17903,
+    "placed": 3
+   },
+   "EaveRipple": {
+    "before": 38714,
+    "after": 17988,
+    "placed": 3
+   },
+   "EaveSpate": {
+    "before": 40037,
+    "after": 18088,
+    "placed": 3
+   },
+   "EndTie": {
+    "before": 8400,
+    "after": 744,
+    "placed": 9
+   },
+   "Fender": {
+    "before": 7131,
+    "after": 1224,
+    "placed": 6
+   },
+   "Ferry": {
+    "before": 83321,
+    "after": 9723,
+    "placed": 2
+   },
+   "Float": {
+    "before": 41226,
+    "after": 3328,
+    "placed": 2
+   },
+   "Gangway": {
+    "before": 9773,
+    "after": 2179,
+    "placed": 1
+   },
+   "Hatch": {
+    "before": 9358,
+    "after": 2242,
+    "placed": 4,
+    "also": [
+     "castle and watch"
+    ]
+   },
+   "HeadSpar": {
+    "before": 18258,
+    "after": 7969,
+    "placed": 1
+   },
+   "Landing": {
+    "before": 53215,
+    "after": 25120,
+    "placed": 4
+   },
+   "Lighter": {
+    "before": 210401,
+    "after": 28799,
+    "placed": 1
+   },
+   "LodgeReed": {
+    "before": null,
+    "after": 2484,
+    "placed": 6
+   },
+   "LodgeRope": {
+    "before": null,
+    "after": 1056,
+    "placed": 6
+   },
+   "LodgeTraps": {
+    "before": null,
+    "after": 1884,
+    "placed": 6
+   },
+   "Loggia": {
+    "before": 16582,
+    "after": 4031,
+    "placed": 15
+   },
+   "LowStage": {
+    "before": 21364,
+    "after": 2181,
+    "placed": 9
+   },
+   "MarkTower": {
+    "before": 4582,
+    "after": 3278,
+    "placed": 1
+   },
+   "Painter_1154_345_44": {
+    "before": 432,
+    "after": 240,
+    "placed": 6
+   },
+   "Painter_1757_161_50": {
+    "before": 432,
+    "after": 240,
+    "placed": 1
+   },
+   "Painter_1982_325_50": {
+    "before": 624,
+    "after": 240,
+    "placed": 1
+   },
+   "Painter_2236_234_50": {
+    "before": 528,
+    "after": 288,
+    "placed": 1
+   },
+   "Painter_2246_347_44": {
+    "before": 528,
+    "after": 288,
+    "placed": 6
+   },
+   "Painter_2541_701_50": {
+    "before": 768,
+    "after": 288,
+    "placed": 1
+   },
+   "Painter_2732_347_44": {
+    "before": 768,
+    "after": 288,
+    "placed": 4
+   },
+   "Painter_3271_191_44": {
+    "before": 912,
+    "after": 336,
+    "placed": 4
+   },
+   "Painter_414_840_44": {
+    "before": 336,
+    "after": 192,
+    "placed": 4
+   },
+   "Painter_4151_793_50": {
+    "before": 1008,
+    "after": 336,
+    "placed": 1
+   },
+   "Painter_438_148_44": {
+    "before": 192,
+    "after": 192,
+    "placed": 4
+   },
+   "Painter_835_161_50": {
+    "before": 336,
+    "after": 192,
+    "placed": 1
+   },
+   "PileLight": {
+    "before": 35208,
+    "after": 2945,
+    "placed": 5
+   },
+   "PileSister": {
+    "before": 6536,
+    "after": 3633,
+    "placed": 12
+   },
+   "QuayFlight": {
+    "before": 60326,
+    "after": 4253,
+    "placed": 1
+   },
+   "QuayLip": {
+    "before": 172,
+    "after": 44,
+    "placed": 3
+   },
+   "QuayRespond": {
+    "before": 13067,
+    "after": 2670,
+    "placed": 3
+   },
+   "QuayReturn": {
+    "before": 4942,
+    "after": 368,
+    "placed": 1
+   },
+   "RaftShoe": {
+    "before": 3152,
+    "after": 424,
+    "placed": 4
+   },
+   "RailCord": {
+    "before": 7480,
+    "after": 1072,
+    "placed": 47
+   },
+   "ReedCabin": {
+    "before": 258070,
+    "after": 28726,
+    "placed": 1
+   },
+   "Rig": {
+    "before": 100343,
+    "after": 31928,
+    "placed": 2
+   },
+   "RingBitt": {
+    "before": 8172,
+    "after": 2022,
+    "placed": 3
+   },
+   "Ropewalk": {
+    "before": 27819,
+    "after": 2756,
+    "placed": 62
+   },
+   "Saxhleel": {
+    "before": 219114,
+    "after": 47380,
+    "placed": 9
+   },
+   "Slip": {
+    "before": 54642,
+    "after": 2907,
+    "placed": 5
+   },
+   "Stake": {
+    "before": 5430,
+    "after": 322,
+    "placed": 10
+   },
+   "Strongbox": {
+    "before": 3999,
+    "after": 1784,
+    "placed": 1
+   },
+   "TailRaft": {
+    "before": 26281,
+    "after": 5982,
+    "placed": 4
+   },
+   "ThatchHem": {
+    "before": 26992,
+    "after": 13552,
+    "placed": 9
+   },
+   "TideStaff": {
+    "before": 3815,
+    "after": 1654,
+    "placed": 2
+   },
+   "TowerStep": {
+    "before": 20276,
+    "after": 1818,
+    "placed": 2
+   },
+   "Trestle": {
+    "before": 87936,
+    "after": 3359,
+    "placed": 9
+   },
+   "Turn": {
+    "before": 21227,
+    "after": 708,
+    "placed": 14
+   },
+   "TwinDeck": {
+    "before": 87125,
+    "after": 8734,
+    "placed": 1
+   },
+   "Walk": {
+    "before": 53682,
+    "after": 9729,
+    "placed": 23
+   },
+   "WarpEye": {
+    "before": 1606,
+    "after": 1139,
+    "placed": 6
+   },
+   "WatchFlight": {
+    "before": 54456,
+    "after": 3430,
+    "placed": 6
+   },
+   "WatchFoot": {
+    "before": 55866,
+    "after": 3671,
+    "placed": 1
+   },
+   "WatchGuard": {
+    "before": 16564,
+    "after": 2326,
+    "placed": 9
+   },
+   "WatchRoof": {
+    "before": 373124,
+    "after": 43894,
+    "placed": 1
+   },
+   "WatchTurn": {
+    "before": 54092,
+    "after": 3620,
+    "placed": 1
+   },
+   "WatchWalk": {
+    "before": 6274,
+    "after": 2159,
+    "placed": 5
+   },
+   "WearSill": {
+    "before": 1757,
+    "after": 651,
+    "placed": 6
+   },
+   "Wherry": {
+    "before": 59608,
+    "after": 5786,
+    "placed": 2
+   }
+  },
+  "castle and watch": {
+   "Cheek": {
+    "before": 302,
+    "after": 74,
+    "placed": 54
+   },
+   "DeltaCellar": {
+    "before": 4515,
+    "after": 2491,
+    "placed": 1
+   },
+   "DeltaGrade": {
+    "before": 8394,
+    "after": 3621,
+    "placed": 3
+   },
+   "DeltaPier": {
+    "before": 12954,
+    "after": 1335,
+    "placed": 3
+   },
+   "DeltaSeat": {
+    "before": 897,
+    "after": 362,
+    "placed": 3
+   },
+   "DeltaTip": {
+    "before": 15593,
+    "after": 2082,
+    "placed": 1
+   },
+   "DeltaWreck": {
+    "before": 7682,
+    "after": 1943,
+    "placed": 1
+   },
+   "DucalBase": {
+    "before": 3878,
+    "after": 3331,
+    "placed": 1
+   },
+   "DucalGate": {
+    "before": 11862,
+    "after": 6296,
+    "placed": 1
+   },
+   "DucalReturn": {
+    "before": 3647,
+    "after": 2086,
+    "placed": 2
+   },
+   "DucalSteps": {
+    "before": 10954,
+    "after": 9318,
+    "placed": 1
+   },
+   "HutPacking": {
+    "before": 308,
+    "after": 44,
+    "placed": 1
+   },
+   "HutSidePacking": {
+    "before": 172,
+    "after": 44,
+    "placed": 2
+   },
+   "KeepBeacon": {
+    "before": 28115,
+    "after": 11925,
+    "placed": 1
+   },
+   "KeepOratory": {
+    "before": 24108,
+    "after": 10601,
+    "placed": 1
+   },
+   "KeepRiven": {
+    "before": 23934,
+    "after": 10664,
+    "placed": 1
+   },
+   "KeepStub": {
+    "before": 16006,
+    "after": 8264,
+    "placed": 2
+   },
+   "KeepWard": {
+    "before": 106297,
+    "after": 28846,
+    "placed": 1
+   },
+   "LeanReed478baa1ae1": {
+    "before": 145341,
+    "after": 32327,
+    "placed": 1
+   },
+   "LeanReed54bb41f12e": {
+    "before": 133574,
+    "after": 31089,
+    "placed": 1
+   },
+   "LeanReed983088b85a": {
+    "before": 121609,
+    "after": 29163,
+    "placed": 1
+   },
+   "ReedCourt": {
+    "before": 27563,
+    "after": 25617,
+    "placed": 1
+   },
+   "Ruin": {
+    "before": 5896,
+    "after": 2618,
+    "placed": 2
+   },
+   "RuinBreach": {
+    "before": 12086,
+    "after": 2470,
+    "placed": 2
+   },
+   "RuinFall": {
+    "before": 11777,
+    "after": 2489,
+    "placed": 4
+   },
+   "RuinGate": {
+    "before": 13871,
+    "after": 2901,
+    "placed": 2
+   },
+   "RuinHaunch": {
+    "before": 5621,
+    "after": 396,
+    "placed": 4
+   },
+   "RuinLoophole": {
+    "before": 14788,
+    "after": 3321,
+    "placed": 4
+   },
+   "RuinRake": {
+    "before": 12145,
+    "after": 2550,
+    "placed": 3
+   },
+   "RuinScarp": {
+    "before": 12193,
+    "after": 2720,
+    "placed": 4
+   },
+   "RuinScree": {
+    "before": 1769,
+    "after": 1275,
+    "placed": 5
+   },
+   "RuinTooth": {
+    "before": 13589,
+    "after": 2910,
+    "placed": 2
+   },
+   "Runoff": {
+    "before": 18580,
+    "after": 1953,
+    "placed": 2
+   },
+   "Scarp": {
+    "before": 4340,
+    "after": 1014,
+    "placed": 35
+   },
+   "StairSeat": {
+    "before": 292,
+    "after": 44,
+    "placed": 2
+   },
+   "Tread": {
+    "before": 3275,
+    "after": 534,
+    "placed": 27
+   },
+   "WatchApron": {
+    "before": 7506,
+    "after": 4817,
+    "placed": 1
+   },
+   "WatchDrum": {
+    "before": 103057,
+    "after": 42820,
+    "placed": 1
+   },
+   "YamBed": {
+    "before": 11738,
+    "after": 5183,
+    "placed": 1
+   },
+   "YamRow": {
+    "before": 15093,
+    "after": 6646,
+    "placed": 1
+   },
+   "YardCoveredCargo": {
+    "before": null,
+    "after": 5160,
+    "placed": 1
+   },
+   "YardMatShelter": {
+    "before": null,
+    "after": 6036,
+    "placed": 1
+   },
+   "YardStoneSledge": {
+    "before": null,
+    "after": 3523,
+    "placed": 1
+   },
+   "YardStoneStack": {
+    "before": null,
+    "after": 1216,
+    "placed": 1
+   }
+  }
+ }
+}

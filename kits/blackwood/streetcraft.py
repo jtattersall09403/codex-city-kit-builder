@@ -147,7 +147,7 @@ def waterwork(f,oval):
  f.socket('wall',0,0,0)
  D=.362;W=.734;ctr=-.507
  base='patina' if oval else 'basalt'
- n=16 if f.lod else 24 if f.lean else 64
+ n=16 if f.lod else 18 if f.lean else 64
  def ring(z,inset,wear=0):
   def sp(v):return math.copysign(abs(v)**(.64 if oval else .32),v)
   def p(t):
@@ -186,7 +186,7 @@ def waterwork(f,oval):
  # The throat turns down with its final pair of mouldings.
  def cast(y,z,w,h,pitch=0,x=0):
   return [(x+w*cos(a),y-h*sin(a)*sin(pitch),z+h*sin(a)*cos(pitch))
-          for a in np.arange(10 if f.lod or f.lean else 20)*tau/(10 if f.lod or f.lean else 20)]
+          for a in np.arange(8 if f.lean else 10 if f.lod else 20)*tau/(8 if f.lean else 10 if f.lod else 20)]
  shape=[(-.185,.748,.103,.103),(-.227,.748,.096,.096),(-.24,.748,.078,.078),
         (-.269,.748,.071,.067),(-.282,.749,.084,.083),(-.308,.754,.099,.088),
         (-.321,.754,.097,.086),(-.325,.755,.088,.078),(-.357,.752,.086,.078),
@@ -218,8 +218,9 @@ def waterwork(f,oval):
   i=int(round(t*n/tau))%n
   def loc(z,d):return ring(z,d)[i]
   a,b,c=loc(.186,.062),loc(.28,.03),loc(.421,.021)
-  f.beam('patina',a,b,.039,rounds=8)
-  f.beam('patina',b,c,.039,rounds=8)
+  k=4 if f.lean else 8
+  f.beam('patina',a,b,.039,rounds=k)
+  f.beam('patina',b,c,.039,rounds=k)
 
 def register(lib):
  for style in steps:lib['Stoop'+style]=partial(threshold,style=style)

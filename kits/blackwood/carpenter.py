@@ -145,7 +145,7 @@ def rail(f,w):
 def tracery(f,w):
  # Pierced web between the two rails. Three semicircular lobes with a splayed cut on both faces.
  h=.33
- count=15 if getattr(f,'profile','source')=='game' else 24
+ count=9 if f.lean else 15 if getattr(f,'profile','source')=='game' else 24
  angles=sorted(set(round(a%tau,6) for a in [*(pi/2+np.arange(count)*tau/count),*[atan2(y*h,x*w*.5) for x in (-1,1) for y in (-1,1)]]))
  def pt(a,b):
   c,s=cos(a),sin(a)
@@ -222,7 +222,7 @@ def gallery(f):
  for j in range(11):
   y=-.087-j*.17
   f.beam('drift',(-1.462,y,.001),(1.462,y,.001),.138,.168,.006)
-  if not f.lod:
+  if not f.lod and not f.lean:
    for x in [-.518,.518]:f.turn('iron',x,y,[(.069,.01),(.073,.009)],6)
  for x in [-1.354,0,1.354]:newel(f,x,-1.831)
  for x in [-.677,.677]:

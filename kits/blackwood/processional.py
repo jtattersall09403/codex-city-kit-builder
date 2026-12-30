@@ -97,17 +97,19 @@ def beacon(f):
     for m,w,h,z in [('basalt',.756,.318,-.011),('patina',.701,.119,.19),
                     ('ashlar',.606,.714,.557),('basalt',.68,.092,.918),
                     ('patina',.767,.117,1.003),('freestone',.692,.082,1.088)]:
+        if f.lean:m='patina'                                  # the pedestal is of one stone: one draw
         B(m,0,0,z,w,w,h,.015)
     from light_stock import four_light
     four_light(f)
 
 def threshold(f):
     f.hit(0,0,-.316,5.459,1.17,.632)
-    f.box('oldstone',0,0,-.346,5.459,1.17,.572)
+    bed,rib=('patina','patina') if f.lean else ('oldstone','freestone')          # a lean one is all of one stone: one draw
+    f.box(bed,0,0,-.346,5.459,1.17,.572)
     for j in range(8):
         x=(j-3.5)*.682
         f.box('patina',x,0,-.038,.679,1.159,.074,.009)
-        for s in (-1,1):f.box('freestone',x,.459*s,.001,.677,.077,.025,.004)
+        for s in (-1,1):f.box(rib,x,.459*s,.001,.677,.077,.025,.004)
 
 def landing_face(f,width,height):
     """Battered shoulders directly under the lantern piers. Local -Y faces out."""

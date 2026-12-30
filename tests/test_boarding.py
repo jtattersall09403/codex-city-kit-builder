@@ -68,8 +68,8 @@ class Boarding(unittest.TestCase):
                             self.assertTrue(v['clear'] and v['supported'],v)
                         if lod==-1:
                             bare=np.concatenate([v for tag,v in parts if not tag.endswith('Shoe')]).astype('f')
-                            # The ferry's own sole carries a passenger; every other craft leans on its shoe.
-                            self.assertEqual(bool(roomcheck.direct(bare,lines)['aboard']['supported']),k=='Ferry')
+                            # The soles of the ferry and the wherry carry a passenger by themselves; every other craft leans on its shoe.
+                            self.assertEqual(bool(roomcheck.direct(bare,lines)['aboard']['supported']),k in ('Ferry','Wherry'))
 
     def test_ship_bridges(self):
         for k,lift,pitch,n in [('Gangway',.379,.197,14),('BoardStrip',-.109,.195,8)]:

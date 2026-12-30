@@ -178,6 +178,7 @@ def chute(f):
   z=.68*i
   if i in (0,2,4):
    f.box('iron',0,-.05,z+.132,.284,.116,.093,.011)
+   if f.lean:f.loft('iron',[[(r*cos(a),-.195+r*sin(a),h) for a in np.arange(8)*tau/8] for h,r in ((z+.086,.1),(z+.086,.123),(z+.171,.123),(z+.171,.1))],cap=False,wrap=False);continue
    cast(f,'iron',0,-.195,[(z+.086,.123),(z+.171,.123)],10,wall=.032)
 def grate(f):
  B=f.box

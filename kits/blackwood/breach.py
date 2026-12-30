@@ -240,7 +240,7 @@ def wall(f,trace,*,window=False):
         x = s*2.769
         cap = min(5.31,h-.241)
         f.box('oldstone',x,0,cap*.5,.829,1.934,cap+.031,.017,True)
-        f.box('splash',x,0,.482,.979,2.311,1.046,.018)
+        f.box('oldstone',x,0,.482,.979,2.311,1.046,.018)          # a dry hill: the stain of the water line is the city wall's
         for v in (.998,3.842,cap):
             if v<=cap+.01 and abs(v-cap)>.344 or v==cap:
                 f.box('patina',x,0,v,.947,2.138,.267,.018)

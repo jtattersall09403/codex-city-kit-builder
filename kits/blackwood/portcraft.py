@@ -142,7 +142,7 @@ def ferry(f,hood):
  _ferry(f,hood)
  # The sole and the thwarts carry whoever steps aboard; the hood does not.
  from lite.collide import carry
- carry(f,below=.7,skin=.05)
+ carry(f,below=.7,skin=.05,pitch=.125,least=.4)
 def _ferry(f,hood):
  # A broader dugout with end frames, thwart knees and a projecting steering
  # yoke. The covered run has a lashed reed half-hoop over the aft well.
