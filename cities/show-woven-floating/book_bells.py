@@ -292,7 +292,7 @@ def lots(r, shelf, titles, why, goods="household", skip=()):
             continue
         (x, y, z, a), (w, d, h) = q["position"], q["extent"]
         kind = g.random()
-        if kind < .80:
+        if kind < .92:
             l = w*(g.uniform(.86, .96) if (k+i) % 2 else g.uniform(.34, .46))
             s = 1 if g.random() < .5 else -1
             c = spin(a) @ np.array([s*(w-l)/2, .04, 0])

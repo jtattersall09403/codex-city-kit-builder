@@ -157,7 +157,7 @@ def build():
         k = int(g.integers(1, len(line_)-1))
         f_ = unit(line_[k+1]-line_[k-1])
         o_ = np.array([f_[1], -f_[0], 0])*(1 if (line_[k] @ np.array([f_[1], -f_[0], 0])) > 0 else -1)
-        p = line_[k]+f_*g.uniform(-.5, .5)+o_*g.uniform(.55, 1.9)+[0, -.4, 0]
+        p = line_[k]+f_*g.uniform(-.5, .5)+o_*g.uniform(2.75, 3.9)+[0, -.4, 0]
         if i < 90:
             e_ = g.uniform(.08, .34)
             p[2] = max(-.25, float(shore(p[0], p[1])))+e_*.15
