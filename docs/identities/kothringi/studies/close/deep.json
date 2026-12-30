@@ -6,12 +6,12 @@
   "deep-2.jpg"
  ],
  "renders_sha": [
-  "509df1c67446db336fc42b61877ce76ead079750d798f5a350fcb845fcc636fe",
-  "10c8c1399a20cb2d3aa5af7a391c6027d4b52175012a0a6d8879475d648bad82"
+  "bc3ed7f2097cea072f7bc00a39d71130d02f00cf85472539e7e4e3a54e63a079",
+  "c6f872b1b59df475c2738222b9e768b757d38e755a67435193a15e57626b04fd"
  ],
  "whole": {
-  "says": "The study is richer: great roots gripping the wall and bank, a layered planted bank with mossed shelves; ours bank is a bare earth face with rows of repeated frond plants and rounded boulders, and two plain lathe-like pillars stand before the door.",
-  "score": 80
+  "says": "Tomb front is as good as the study's; the bank around it is smooth bare brown earth with repeated striped stems and smooth boulders, the great roots are absent, and two tall pillars stand in front of the gate.",
+  "score": 78
  },
  "squares": [
   {
@@ -24,16 +24,16 @@
     5.2
    ],
    "render": 1,
-   "there": "top of a carved standing stone",
-   "says": "Ours is as rough and solid; its top is a little flatter and cleaner than the study's.",
-   "score": 92
+   "there": "top of a weathered standing stone against leaves",
+   "says": "Only the stone top is built; its surface and chamfer are as rich. Crop is only 179 px wide.",
+   "score": 95
   },
   {
    "square": "A2",
    "shows": "free-standing great trees hung with creeper, far rocks",
    "ours": null,
    "render": 1,
-   "there": "",
+   "there": "nothing",
    "says": "Not counted: free-standing trees and far rocks.",
    "score": null
   },
@@ -47,16 +47,16 @@
     3.0
    ],
    "render": 1,
-   "there": "timber hoist with wheel, ropes and bead string",
-   "says": "Study richer: a clear pulley wheel, hook and cross brace; our wheel is a dark knotted disc and the hook does not show.",
-   "score": 88
+   "there": "timber hoist legs, lumpy dark wheel, green lashing, beaded line, rope; foot hidden in ferns",
+   "says": "Study richer: clear pulley wheel, iron hook and cross-brace; ours wheel is a shapeless knob and no hook or brace shows.",
+   "score": 80
   },
   {
    "square": "A4",
    "shows": "free-standing tree and hanging moss against sky",
    "ours": null,
    "render": 1,
-   "there": "",
+   "there": "nothing",
    "says": "Not counted: free-standing tree and sky.",
    "score": null
   },
@@ -70,9 +70,9 @@
     6.3
    ],
    "render": 1,
-   "there": "bank with boulders, ferns and standing stones",
-   "says": "Study richer: dense ferns and ground creeper over mossed boulder shelves and cairn steps; our bank is bare brown earth with repeated frond tufts and rounded boulders set on the face.",
-   "score": 70
+   "there": "standing stones, stone stumps, smooth boulders, broad leaf cards on a flat brown earth wall",
+   "says": "Study much richer: dense ground creeper, fern clumps and a mossed shelf; ours is smooth bare earth, striped stems and lichen-smooth rocks.",
+   "score": 60
   },
   {
    "square": "B2",
@@ -84,9 +84,9 @@
     8.0
    ],
    "render": 2,
-   "there": "left half of the tomb wall, arch, discs, gate and ivy",
-   "says": "Ours fieldstone, discs and gate are rich; the study has great roots spreading over the top, which ours lacks.",
-   "score": 90
+   "there": "tomb wall with fieldstone, two discs, arch, gate, ivy",
+   "says": "Masonry and discs equal or richer; the great roots over the top are missing and the bank beside the wall is flat earth.",
+   "score": 87
   },
   {
    "square": "B3",
@@ -98,23 +98,23 @@
     8.0
    ],
    "render": 2,
-   "there": "right half of the tomb wall, arch, disc, ivy and basket",
-   "says": "Study richer: roots gripping the stepped coping and a mossed rock ledge with creeper; ours ends in ivy clumps against a plain earth side.",
-   "score": 86
+   "there": "right half of tomb wall, disc, arch, ivy, beads, basket, rubble",
+   "says": "Wall equal; no roots gripping the coping and no mossed rock ledge; ivy lies as flat leaf-card mats over the stones.",
+   "score": 83
   },
   {
    "square": "B4",
    "shows": "carved standing stone, beaded cairn with dark mouth, fern bank, mossed ledge, rooted tree",
    "ours": [
-    7.3,
-    4.6,
-    9.0,
+    7.4,
+    4.7,
+    8.3,
     7.4
    ],
    "render": 1,
-   "there": "carved wave stone, pillar and cairn mostly hidden behind the pillar, bank behind",
-   "says": "Study richer: fern bank, mossed ledge and roots; ours bank is flat earth and boulders and the plain pillar hides the beaded cairn.",
-   "score": 70
+   "there": "wave-carved standing stone with a cairn mostly hidden behind a pillar, smooth boulder bank",
+   "says": "Stone equal; study richer behind: mossed ledge with hanging rootlets and a thick fern bank; ours smooth rounded rocks and bare earth.",
+   "score": 68
   },
   {
    "square": "C1",
@@ -126,8 +126,8 @@
     8.5
    ],
    "render": 1,
-   "there": "beaded cairn foot with tumbled stones and earth",
-   "says": "Ours stacked stones and beads are as full and as well modelled as the study's.",
+   "there": "beaded cairn with stacked stones and tumbled foot",
+   "says": "Cairn as rich or richer; bare ground not counted.",
    "score": 95
   },
   {
@@ -140,9 +140,9 @@
     9.6
    ],
    "render": 2,
-   "there": "offerings and the paved apron before the gate",
-   "says": "Study richer: broken uneven flags with grass and moss between; ours is clean even polygons with plain dark joints, a glossy face and a hard cut edge against the earth.",
-   "score": 78
+   "there": "large flag paving with edge stones; jars and box",
+   "says": "Paving has good relief; study has broken flags with grass in the joints, ours ends in a hard edge on flat dirt. Jars not counted.",
+   "score": 92
   },
   {
    "square": "C3",
@@ -154,9 +154,9 @@
     10
    ],
    "render": 2,
-   "there": "fallen rubble blocks, basket and planting by the wall",
-   "says": "Ours rubble is as full and chunky as the study's.",
-   "score": 100
+   "there": "rubble blocks, paving edge, basket, candle",
+   "says": "Rubble has good texture but the blocks are near-identical rounded boxes set on flat dirt.",
+   "score": 88
   },
   {
    "square": "C4",
@@ -168,10 +168,10 @@
     8.8
    ],
    "render": 1,
-   "there": "plain pillar and standing stone foot on earth",
-   "says": "Study richer: rubble and earth heaped at the stone's foot; ours stone and pillar meet flat ground with a clean edge and nothing at the foot.",
-   "score": 78
+   "there": "pillar foot on smooth bare dirt",
+   "says": "Stone surface as rich; no rubble or broken base where it meets the ground.",
+   "score": 83
   }
  ],
- "whole_sha": "d45f3b1e7d9bb61e3a34253abddc8e6f768e6d89e39183eaf613319f4a80e5a5"
+ "whole_sha": "5ecc196de6c893b8b1f79e68b0d6939a4ca1d0441eda12f9fe44fc8489fe034f"
 }

@@ -6,11 +6,11 @@
   "seam-8.jpg"
  ],
  "renders_sha": [
-  "c768b11251c0bc672d7b21f533ee74f68c5332cffdfd8c746da042b25ff9f90e",
-  "f29b18705a05961f69479dcc80516ed5a3029870edfc4cab4918016e70cc74e6"
+  "f0bc84ff02a6a51d24377e55c2ca21cfaab8620e4c1713c5b4e4116715ecd2e2",
+  "bd71d2defa6e7eafcfdce8cd32e883666862f9833ca76c7c3668de32f9f37dc6"
  ],
  "whole": {
-  "says": "Gallery with timber sets and hung tubes is all there; rock is soft and smeared low on the right with stuck-on stubs, tubes are thin plain rods, lashings broken into toothed plates, floor bare of rubble and water",
+  "says": "Props with rope lashings are good. Ours is poorer in the rock (soft, blurred, rounded, few cracks or ledges) and in the chimes (thin plain green rods for heavy mottled copper tubes).",
   "score": 62
  },
  "squares": [
@@ -24,37 +24,37 @@
     3.3
    ],
    "render": 1,
-   "there": "Vault rock with an angular slab, beam end and post head with stepped strips",
-   "says": "study richer: many crossing cracks and ledges, mottled copper tube; ours smoother rock with a prism slab stuck out, lashing is loose comb-like strips",
-   "score": 60
+   "there": "Smooth rock vault, one faceted slab, beam end with rope lashing",
+   "says": "Study richer: cracked layered rock with sharp ledges and a mottled copper tube; ours rock is soft and smeared, slab reads as a stuck-on prism.",
+   "score": 55
   },
   {
    "square": "A2",
    "shows": "Broken rock vault over the first lintel and post head, near tube on its cord",
    "ours": [
     2.2,
-    0,
-    5,
-    3.3
+    1.3,
+    4.8,
+    4.6
    ],
    "render": 1,
-   "there": "Lintel, lashing, two thin rod tops under the vault",
-   "says": "study richer: layered broken vault and thick patinated tube; ours lashing is detached toothed plates hanging on threads, not rope, tube tiny and plain, vault shallow",
-   "score": 55
+   "there": "Lintel with rope, post, two thin green rods, dim rock",
+   "says": "Study richer: broken rock and a thick verdigris tube; beam and lashing are good but rods are plain and the vault muddy.",
+   "score": 60
   },
   {
    "square": "A3",
    "shows": "Layered vault with deep ledge shadow, lintel end, near tube under a top beam",
    "ours": [
-    4.8,
-    0,
-    7.5,
-    3.3
+    3.8,
+    2,
+    6.4,
+    4.8
    ],
    "render": 1,
-   "there": "Lintel end with rope binding, vault behind",
-   "says": "study richer: deep ledge shadows and sharp beds; ours soft rounded rock, binding is stiff ribbed blocks",
-   "score": 60
+   "there": "Beams, thin green rods with collars, dim rock with round knobs",
+   "says": "Study richer: deep ledges and crisp strata, patinated tube; ours rock lumpy, rods single-tone.",
+   "score": 55
   },
   {
    "square": "A4",
@@ -66,23 +66,23 @@
     3.3
    ],
    "render": 1,
-   "there": "Upper right rock face with a stray pebble",
-   "says": "study much richer: blocky beds with deep joints; ours a smeared, nearly flat texture with a faceted lump stuck on",
-   "score": 45
+   "there": "Blurred pale rock face with one soft crack and a stuck stone",
+   "says": "Study richer: blocky beds with hard edges and deep joints; ours stretched soft texture, almost no relief.",
+   "score": 40
   },
   {
    "square": "B1",
    "shows": "Clay lamp burning on a rock ledge, green ore stain running down, near tube",
    "ours": [
     0,
-    4.5,
+    5.5,
     2.3,
     9.8
    ],
    "render": 1,
-   "there": "Wall with small blocks and a glow at the left edge, post",
-   "says": "study richer: rock ledge holding a clay lamp, ore stain, deep cracks; ours no ledge or stain, the lamp a blown faceted lump",
-   "score": 52
+   "there": "Soft rock wall, a flame glow on a faceted pale block, post edge",
+   "says": "Study richer: lamp bowl on a real ledge with green ore stain; ours no ledge or stain, the lamp's place is a glowing lump.",
+   "score": 50
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.5
    ],
    "render": 1,
-   "there": "Prop post, two thin green tubes, wall with protruding pegs of rock, far post",
-   "says": "study richer: thick patinated tube, stacked ingots, pick; ours tubes are smooth thin rods, round and square stubs stick out of the wall like pegs",
-   "score": 60
+   "there": "Post with rope, thin rods, rock wall with round pegs sticking out, second post",
+   "says": "Study richer: broken rock, heavy patinated tube; ours wall has odd cylindrical knobs, rods thin and plain, no web of cracks.",
+   "score": 62
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     8.2
    ],
    "render": 1,
-   "there": "Barrel stand-in, two posts, hung tubes, rock passage",
-   "says": "near: posts and passage good; study has sharper rock and a webbed fork with cold light; ours post jointed with a visible break",
-   "score": 76
+   "there": "Posts, far bay, barrel and jug (not counted), rods",
+   "says": "Study somewhat richer: web and blue-green far light, cracked right wall; ours posts good, far bay plain.",
+   "score": 74
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     7
    ],
    "render": 1,
-   "there": "Right wall, smooth streaked rock",
-   "says": "study much richer: deep cracks and ledges; ours flat smeared texture with almost no relief",
-   "score": 45
+   "there": "Flat blurred rock face",
+   "says": "Study richer: deep intersecting cracks and ledges; ours smeared texture with hardly any geometry.",
+   "score": 38
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     9.8
    ],
    "render": 1,
-   "there": "Lower left wall with small protruding blocks, post",
-   "says": "study richer: long slanting beds and a deep ledge; ours washed out, weak beds, separate lumps on a flat face",
-   "score": 55
+   "there": "Rock wall with a few blocks, post, glow",
+   "says": "Study richer: slanting beds and continuous ledges meeting the floor; ours soft, washed by the glow, weak strata.",
+   "score": 50
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "Post, rock floor, rope coil, crate stand-in",
-   "says": "study richer: stone pad under the post, rubble, puddles, pick; ours floor a flat texture, near post runs out with no pad",
-   "score": 65
+   "there": "Post, rope coil, rock floor, crate and far post",
+   "says": "Study richer: stone post pad, puddles, rubble and grit; ours near post has no pad in view, floor dry and even, post grain streaked.",
+   "score": 66
   },
   {
    "square": "C3",
@@ -164,8 +164,8 @@
     10
    ],
    "render": 1,
-   "there": "Lidded basket stand-in filling the square",
-   "says": "not counted: baskets and loose tools are the game's own",
+   "there": "A lidded woven basket, barrel, post foot",
+   "says": "Not counted: the basket is a stand-in for one of the game's own things; the study's near tube is judged in the upper squares.",
    "score": null
   },
   {
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "Smooth streaked rock beside the basket lid",
-   "says": "study much richer: sloping beds with sharp edges and deep cleft; ours flat smear",
-   "score": 45
+   "there": "Blurred sloping rock behind the basket lid",
+   "says": "Study richer: sharp sloping beds with deep clefts; ours flat smeared surface.",
+   "score": 40
   }
  ],
- "whole_sha": "12f5889217ce98ac5d8b53bba497389755113ef3300237b7bb560d0bf610c2a3"
+ "whole_sha": "94670892f195267d3c9deaee582094583527e4c7804c91c2e7d865e051cbc853"
 }

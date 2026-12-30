@@ -5,11 +5,11 @@
   "pool-7.jpg"
  ],
  "renders_sha": [
-  "13b2d610f4c1e01ff215e57f518eccf1945135008c62bac21ffb0f191de6ee6b"
+  "4cf7cfa4d5bd6f57622a3eaf8e20986981d0116c23c71eb7272208fc0d44f135"
  ],
  "whole": {
-  "says": "Roof, wall, floor, hearth and fittings are as well made; poorer are the two hangings, the one-kind herb bunches; the painted band is a flat repeated orange strip.",
-  "score": 94
+  "says": "Room, roof, floor, hearth and beds are close to the study; weaker in the hanging herbs, the plain hangings and the roof's depth.",
+  "score": 90
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, wall plate, herb bunches, stone",
-   "says": "roof equal; herb bunches are flat leaf cards",
-   "score": 95
+   "there": "reed roof, herb bunches, beam, band",
+   "says": "Reed bundles are thinner and flatter with less round; herb bunches are flat leaf cards.",
+   "score": 89
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "reed roof, chimes, chain lamp",
-   "says": "reed roof, chimes and chain lamp as rich as the study",
-   "score": 98
+   "there": "reed roof, chimes, lamp chain",
+   "says": "Chimes and chain as good; roof reads as a thin lattice with less bundle depth.",
+   "score": 92
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.4
    ],
    "render": 1,
-   "there": "reed roof, chime, herb rails",
-   "says": "roof, chime and rails as rich as the study",
-   "score": 97
+   "there": "reed roof, herb rails, chime",
+   "says": "Roof flatter and busier; herb rails hold identical small cards.",
+   "score": 86
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.4
    ],
    "render": 1,
-   "there": "reed roof, chain lamp dish, wall plate",
-   "says": "roof, lamp chain and dish as rich",
-   "score": 96
+   "there": "reed roof, lamp dish, beam",
+   "says": "Near equal; chains are richer than the study's cords.",
+   "score": 94
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     7.0
    ],
    "render": 1,
-   "there": "cloth hanging on a rod, plaster, stone course, chest",
-   "says": "hanging is a smooth sheet with a simple blocky pattern and peg-like fringe, study has a dense woven one; screens left out",
-   "score": 88
+   "there": "blue hanging, plaster and stone wall (screens left out)",
+   "says": "Hanging has a blurred, plain two-motif pattern, no borders or woven texture and a stick-like fringe; study's tapestry is densely woven.",
+   "score": 78
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     7.0
    ],
    "render": 1,
-   "there": "plain cloth hanging, stone bench, table, stools",
-   "says": "hanging is flat red with stripes, no weave or figure; screen left out",
-   "score": 88
+   "there": "stone bench, table, red cloth, wall",
+   "says": "Bench and table as good; red cloth is flat plain stripes.",
+   "score": 90
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "barred window with shutter, cauldron on frame, fire, bed",
-   "says": "as well made; window surround and wall have less depth of stone",
-   "score": 94
+   "there": "window, cauldron on frame, jars, bed",
+   "says": "Close; wall here has no hanging herbs and fewer holes and patches.",
+   "score": 92
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     6.4
    ],
    "render": 1,
-   "there": "rail of green herb bunches, stone shelves, jars",
-   "says": "every bunch is the same green leaf card; study has dried herbs, garlic and chillies of distinct form",
-   "score": 85
+   "there": "herb rail, stone shelves, glazed jars",
+   "says": "Herbs are one repeated green leaf card; study has several kinds, garlic and chillies, each with form.",
+   "score": 76
   },
   {
    "square": "C1",
@@ -134,8 +134,8 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, log bed frame",
-   "says": "frame and floor equal; rug and bedding not counted",
+   "there": "bed frame and floor",
+   "says": "As rich as the study.",
    "score": 97
   },
   {
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, hearth stones",
-   "says": "floor equal; rugs not counted",
-   "score": 97
+   "there": "flagstone floor, hearth stones",
+   "says": "Floor equal; hearth edge stones plainer.",
+   "score": 95
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "hearth ring with logs, stool, flagstones",
-   "says": "no iron grille or ember bed; logs are smooth plain rods",
-   "score": 92
+   "there": "hearth ring, fire, floor",
+   "says": "No iron grille; the embers bed is pale flat ash and the logs plain sticks.",
+   "score": 89
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "flagstones, wall foot",
-   "says": "equal; baskets and rugs not counted",
-   "score": 98
+   "there": "flagstones, bed",
+   "says": "As rich as the study in the flagstones and bed; neither has more depth or wear.",
+   "score": 96
   }
  ],
- "whole_sha": "2f8d50e6f97f942822ff884a027e26d812d59cb9b66cc5df08fdd39d999ce006"
+ "whole_sha": "f85e6575de331a0879af5251d1ed2fd01c0c8ad20d993f00f917436dde7b2b5b"
 }

@@ -6,12 +6,12 @@
   "seam-7.jpg"
  ],
  "renders_sha": [
-  "5d0d5395e3a2d4e470a16cb6108d764880cf71dedcaba35b2cdc4d7e8f17c4b0",
-  "98b00b181e7303843b63f869081819f3750c6b71cc41729fa9aeddb6fd180f30"
+  "c0075b29e2fb393507078fb7235a39cfd899baf75c1faec039b6c0b8d96934c3",
+  "86918860efade120fd848465e64102b6c9b83525aa94397848c280bdd4a5c87d"
  ],
  "whole": {
-  "says": "The study is richer: woven curtain cloth, a fire of charred logs on embers, deeper cracked rock and fuller shelves; our vault, bench, table, basket and floor are close to it.",
-  "score": 86
+  "says": "Cave room reads rich; curtain is glossy flat red, shelves bare, fire spokes and a blown glare, rock has no deep cracks.",
+  "score": 82
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.2
    ],
    "render": 1,
-   "there": "chained copper bowl lamp, rock vault, beam end",
-   "says": "Study richer: hammered rounded bowl with a flame; ours bowl is faceted and smooth, and a loose brown bar hangs by the chain.",
-   "score": 86
+   "there": "faceted copper bowl on chains, rock",
+   "says": "Study's bowl is hammered and round; ours shows flat facets and a glassy orange surface.",
+   "score": 83
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.4
    ],
    "render": 1,
-   "there": "rock vault, great beam, lashing, curtain rod",
-   "says": "Study richer: strapped beam hung with beads and cloth; ours lashings read as stacks of loose slats and the rod hangs on bare green wires.",
-   "score": 78
+   "there": "beam with rope bindings, rod, curtain head, rock",
+   "says": "Beam and bindings good; rock softer, and no bead strings or hung bells.",
+   "score": 86
   },
   {
    "square": "A3",
@@ -52,8 +52,8 @@
     3.4
    ],
    "render": 1,
-   "there": "beam, herb rail, rock vault, post head",
-   "says": "Ours herb bundles and rail are full; vault cracks are shallower than the study's.",
+   "there": "beam, post, rope, herb rail, green pipes",
+   "says": "Nearly equal; herbs are flat leaf cards.",
    "score": 90
   },
   {
@@ -66,9 +66,9 @@
     3.4
    ],
    "render": 1,
-   "there": "cracked rock vault",
-   "says": "Study's cracks are deeper and sharper; ours rock is softer, partly a smooth painted band.",
-   "score": 88
+   "there": "textured rock vault, a thin batten",
+   "says": "Study has deep branching cracks and broken planes; ours is a smoother texture with shallow relief.",
+   "score": 80
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     7.0
    ],
    "render": 1,
-   "there": "rock wall, shelf, stone bench top",
-   "says": "Study richer: deep ledged cracks and a shelf that carries its bells; ours wall is a flatter small-block texture and the shelf is bare.",
-   "score": 84
+   "there": "bare peg shelf, stone table with jar and dish, rock",
+   "says": "Study richer: hung shelf of bells, clay mould, small bells; ours shelf is empty.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     7.2
    ],
    "render": 1,
-   "there": "tied curtain, post and stone shelves",
-   "says": "Study far richer: woven patterned cloth with soft folds; ours curtain is stiff even pleats in flat glossy red with a sawtooth hem.",
-   "score": 64
+   "there": "flat glossy red curtain, bare stone shelves, one green bell",
+   "says": "Study's curtain is woven cloth with soft folds and beads, shelves crowded with bells; ours is a plastic-smooth pleat and near-empty shelves.",
+   "score": 65
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     7.2
    ],
    "render": 1,
-   "there": "pipe rack, post, pot frame, woven hamper",
-   "says": "Pipes, frame and hamper are as well made; the study adds hung bells and darker joints.",
-   "score": 92
+   "there": "green pipe rack, post, iron frame, woven hamper, blue curtain",
+   "says": "Nearly equal; pipes are plain tubes.",
+   "score": 90
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6.6
    ],
    "render": 1,
-   "there": "layered cracked rock wall",
-   "says": "Study richer: large broken slabs with deep fissures; ours is a flatter, repeating fine strata texture.",
-   "score": 87
+   "there": "rock wall texture",
+   "says": "Study has deep ledges and cracks with shadow; ours is a flat repeated texture.",
+   "score": 80
   },
   {
    "square": "C1",
@@ -137,8 +137,8 @@
    ],
    "render": 1,
    "there": "stone table on braced legs, stool, flags",
-   "says": "Table, lashed legs, stool and flags are as rich as the study's.",
-   "score": 99
+   "says": "Equal in form, edges and material: braced table, stool and flags are as rich in ours.",
+   "score": 97
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     10
    ],
    "render": 1,
-   "there": "post on stone foot, bed frame, flags",
-   "says": "Frame and flags are good; ours floor is strewn with stiff thin sticks that read as needles, and the post foot is hidden under the curtain.",
-   "score": 87
+   "there": "flags, bed frame, curtain hem, stray thin needles on floor",
+   "says": "Frame and flags good; post foot hidden, thin black sticks lie scattered on the flags like a fault. Rugs and bedding not counted.",
+   "score": 86
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     10
    ],
    "render": 1,
-   "there": "log fire in a stone ring under the pot",
-   "says": "Study far richer: short charred logs over glowing embers; ours logs are long thin pale spokes on a flat light gravel disc.",
-   "score": 72
+   "there": "spoke of smooth logs on grey gravel, stone ring, small pot",
+   "says": "Study richer: stacked charred logs on glowing embers, round river stones; ours smooth pale spokes, no embers, faceted pot.",
+   "score": 70
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "stone bench on block legs with mats",
-   "says": "Stones as rich; ours top is in two thin slabs with a flat printed mat and plate-like folded pieces.",
-   "score": 92
+   "there": "stone bench with woven top, stones",
+   "says": "Nearly equal; slab edge is split in two thin courses. Cushion and mats not counted.",
+   "score": 93
   }
  ],
- "whole_sha": "c8e908bf589988010e41cb992337e59c96a1b804c69dac04eb6fa5161dd37e93"
+ "whole_sha": "f0a6f9538ab5fc825098f84e3d00ec0470540cfc6913b5a4d48e3da79f9bbba6"
 }

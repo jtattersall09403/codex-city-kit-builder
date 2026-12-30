@@ -5,11 +5,11 @@
   "pool-6.jpg"
  ],
  "renders_sha": [
-  "9e9490fcf6e527a6c70fb73c8ba966205863579465e194e6e971932bd4556437"
+  "3dd0ee352ff89651176db3f1fae99540173f3ae8b4aff0fbd7b2c1c9f441a0ca"
  ],
  "whole": {
-  "says": "The round banded vault, lamp, pen and pool are well set out; the floor is a flat sheet without moss or gaps, walls have flat plates and stick roots, no moss or drip, and fishing gear is thinner",
-  "score": 70
+  "says": "Close in layout and richness. Ours is poorer in the stonework (flat polygon texture), moss and roots, plank joints, and the dead flat water.",
+  "score": 76
  },
  "squares": [
   {
@@ -22,8 +22,8 @@
     3.3
    ],
    "render": 1,
-   "there": "Fieldstone wall with two projecting stone courses and brown twigs",
-   "says": "study richer: fine hanging root hair and tighter irregular stones with rounded faces; ours is broad flat plates, roots are stiff bare forked sticks stuck on the wall",
+   "there": "Polygon-texture wall with two long pale ledge beams and bare stick roots",
+   "says": "Study richer: stones with rounded relief and varied tone, a fine hanging root mass; ours flatter, roots are a few stiff sticks.",
    "score": 68
   },
   {
@@ -36,9 +36,9 @@
     3.7
    ],
    "render": 1,
-   "there": "Wall, stone courses, chain lamp, hanging traps behind the bowl",
-   "says": "study richer: moss and root trails under the ledges, stones with more relief; ours lamp is well made but the wall is bare and flat",
-   "score": 72
+   "there": "Chained bowl, small hanging traps behind, ledges, stick twigs",
+   "says": "Study richer: fine roots with moss, two clear eel traps; ours chain and bowl good, traps faint, no moss.",
+   "score": 68
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.8
    ],
    "render": 1,
-   "there": "Same lamp and chains against banded wall with twigs",
-   "says": "study richer: white salt drip, deeper joints, fine roots; ours has no staining, twigs look like antlers",
-   "score": 70
+   "there": "Chain and bowl, ledges, traps, twigs on the wall",
+   "says": "Study richer: salt drip, root fall, stone arch ring; ours wall one even pattern, no drip.",
+   "score": 68
   },
   {
    "square": "A4",
@@ -64,23 +64,23 @@
     3.3
    ],
    "render": 1,
-   "there": "Wall bands with forked twigs, a cord and hanging trap",
-   "says": "study richer: thick roots coming out of the stones with moss clumps; ours thin twigs floating on the face, no moss, a light sliver open along a course",
-   "score": 62
+   "there": "Wall with ledge beams, stick roots, cord and top of a trap",
+   "says": "Study richer: thick twisting roots with moss clumps; ours thin angular sticks that float on the wall, no moss.",
+   "score": 65
   },
   {
    "square": "B1",
    "shows": "Iron-hooped barrel, wicker basket, eel trap, dip net against mossy wall",
    "ours": [
-    0,
-    3.9,
-    2.1,
-    7
+    7.6,
+    2.7,
+    9.7,
+    5.8
    ],
    "render": 1,
-   "there": "Barrel stand-in before the mosaic wall; only the wall judged",
-   "says": "study richer: wall stones with relief and moss, dip net and eel trap against it; ours wall behind the barrel is flat, dark and bare",
-   "score": 65
+   "there": "Rope eel trap and hung net on the wall",
+   "says": "Study somewhat richer: mossy rounded stones and dense weave; ours trap and net are well made but thinner, wall flatter.",
+   "score": 82
   },
   {
    "square": "B2",
@@ -92,23 +92,23 @@
     6.7
    ],
    "render": 1,
-   "there": "Arched niche, woven pen in water, pole kerb with rope lashings",
-   "says": "study richer: pen has hatch and floats, heavy bevelled plank kerb, net and trap; ours weave is flat ribbons, kerb a thin pole, no hatch or floats",
+   "there": "Woven eel pen in a round pool, rope coil, faint arch",
+   "says": "Study richer: rippled clear water, deep niche, pen hatch and floats; ours no hatch or floats, water flat, niche barely reads.",
    "score": 72
   },
   {
    "square": "B3",
    "shows": "Patterned lidded basket, woven pen, arch with jars in clear water",
    "ours": [
-    6,
-    4,
-    7.8,
-    7.4
+    5,
+    3.6,
+    7,
+    6.5
    ],
    "render": 1,
-   "there": "Lidded basket stand-in, a barred bright window; rest of wall judged",
-   "says": "study richer: deep arched niche with voussoirs and mossy stones; ours is a flat white barred opening and plain wall",
-   "score": 65
+   "there": "Pen, pale window arch with bars, patterned basket",
+   "says": "Study richer: deep arch, clear rippled water, wet kerb; ours arch washed out, water a flat grey sheet.",
+   "score": 72
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.6
    ],
    "render": 1,
-   "there": "Jar stand-ins on planks before the wall; wall judged",
-   "says": "study richer: mossed, rounded wall stones and a wet ledge; ours flat plates, little seen of any growth",
-   "score": 62
+   "there": "Wall stones behind a plain pot (the pots not counted)",
+   "says": "Study richer: slimy rounded stones with moss and relief; ours flat polygons, little growth.",
+   "score": 68
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.7
    ],
    "render": 1,
-   "there": "Coil of rope on planks",
-   "says": "study richer: a many-turned coil with a loose end on mossed gapped planks; ours is a two-turn octagonal ring with red blocks for ties",
-   "score": 55
+   "there": "Thick coiled rope with red whippings on dry planks",
+   "says": "Study richer: thinner many-turn coil with a loose end, mossy joints; ours joints are thin lines, no moss.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     10
    ],
    "render": 1,
-   "there": "Plank floor with drawn joint lines",
-   "says": "study richer: open joints with moss, separate board edges, wet sheen; ours is one flat textured sheet with thin black strokes for butt joints",
-   "score": 58
+   "there": "Grained planks with a knot and hairline butt joints",
+   "says": "Study richer: gapped planks with moss in the joints and wet sheen; ours one flat sheet with drawn lines.",
+   "score": 66
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     10
    ],
    "render": 1,
-   "there": "Plank floor",
-   "says": "study richer: moss-filled joints, board relief, wet shine; ours flat, no moss, long joints barely read",
-   "score": 58
+   "there": "Flat grained floor with a few drawn lines",
+   "says": "Study richer: separate boards with depth, moss, wet shine; ours boards hardly separated.",
+   "score": 65
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     10
    ],
    "render": 1,
-   "there": "Plank floor by jar stand-ins",
-   "says": "study richer: moss in the joints and board gaps; ours flat boards",
-   "score": 65
+   "there": "Flat plank floor around pots",
+   "says": "Study somewhat richer: mossy joint and board edges; ours plain lines.",
+   "score": 72
   }
  ],
- "whole_sha": "ca12cc6a10c99a61be9854ffa8c3286d95f7c49f27804515797493cff373af34"
+ "whole_sha": "f33407d1c98d743bac53a7f5c4130ce7e7f67c3a7119532767ece9a548dd4786"
 }

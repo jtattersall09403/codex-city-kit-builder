@@ -5,11 +5,11 @@
   "pool-8.jpg"
  ],
  "renders_sha": [
-  "9133d08f22f8a76e2b0959a55dd9495af6e46f6c63c05726a6e81ba3b8271de0"
+  "d3742d2960c9c1a710a20c290c1c37e914fa2c7e853bc4c31111aee5b9e2d78c"
  ],
  "whole": {
-  "says": "plaster and flags nearly equal; study richer in deep reed thatch, a stone window, fuller rope work on sagging lines; ours roof flat and thin, hanks and rings repeated, red cloth smooth, no window",
-  "score": 77
+  "says": "Plaster is equal. Roof thin, no window or wall lamp, ropes repeated, work table and shelves sparse.",
+  "score": 70
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "flat reed roof, broad plank, stone band, hanging rod and red cloth, rings",
-   "says": "study richer: thick loose reeds and red cord lashings, a fat many-turn coil; ours flat banded reed sheets, plank with stretched grain, no window",
-   "score": 65
+   "there": "reed roof, beam, stone band, top of red cloth",
+   "says": "Roof thin smooth strips without fibre; stone band flat; no window jamb, no rope coil here.",
+   "score": 60
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.6
    ],
    "render": 1,
-   "there": "flat roof, herbs on a stick, short identical hanks on the plank, stone band",
-   "says": "roof has sawtooth strips and black gaps; hanks all alike with the same orange collar; no deep window",
-   "score": 66
+   "there": "roof, herb rack, row of hanks on a rail",
+   "says": "Hanks are identical flat tassels evenly spaced; no sagging line or deep shuttered window; roof flat.",
+   "score": 60
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.6
    ],
    "render": 1,
-   "there": "flat roof, green tube chime, short hanks",
-   "says": "no loose fibre sheaves or sagging line; roof like a fence; chime smooth tubes",
-   "score": 65
+   "there": "roof, chime, hanks on rail",
+   "says": "No fibre sheaves; same repeated hank; roof flat.",
+   "score": 60
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     4
    ],
    "render": 1,
-   "there": "long hanks tied to plank, ring coils, stone band",
-   "says": "rope twist is good; same collar repeated, a loose stone slab stuck on the wall, roof thin",
-   "score": 72
+   "there": "hanks and coils",
+   "says": "Coils are rigid smooth rings, hanks straight; no knots or sag; roof flat.",
+   "score": 65
   },
   {
    "square": "B1",
@@ -78,8 +78,8 @@
     6.8
    ],
    "render": 1,
-   "there": "large red cloth on a rod, patched plaster",
-   "says": "plaster good; cloth is smooth flat colour with hard stripes and no weave, no lamp bracket",
+   "there": "red hanging, cracked plaster",
+   "says": "Cloth smooth with no weave; no stone lamp bracket, no window corner; plaster good.",
    "score": 70
   },
   {
@@ -92,9 +92,9 @@
     6.6
    ],
    "render": 1,
-   "there": "tall wooden loom frame with strings and rings, plaster, pots",
-   "says": "frame and plaster near; frame thinner jointed, without pegs; ring coils are smooth perfect circles laid over it",
-   "score": 80
+   "there": "loom frame with coils, plaster",
+   "says": "Loom has thin bare rails and few pegs, coils hung across it; no window.",
+   "score": 70
   },
   {
    "square": "B3",
@@ -106,9 +106,9 @@
     7.2
    ],
    "render": 1,
-   "there": "stone shelves on corbels, iron pot frame, plaster",
-   "says": "shelves good; no hung herbs or bench work, wall between is bare",
-   "score": 77
+   "there": "shelves, fire frame, work table edge",
+   "says": "Shelves nearly bare, no herbs, canes, spools or tools: much emptier.",
+   "score": 55
   },
   {
    "square": "B4",
@@ -120,9 +120,9 @@
     7.4
    ],
    "render": 1,
-   "there": "peg rail with ring coils, patched plaster",
-   "says": "coils are single perfect rings, overlapping each other, two flat green; study coils have many loose turns hung from pegs",
-   "score": 68
+   "there": "coils, work table, plaster",
+   "says": "Coils are stiff tori; table top carries little.",
+   "score": 70
   },
   {
    "square": "C1",
@@ -134,9 +134,9 @@
     8.8
    ],
    "render": 1,
-   "there": "flag floor and wall behind a pallet",
-   "says": "floor joints and plaster near equal; floor a little more uniform",
-   "score": 88
+   "there": "floor and plaster (bed, rugs not counted)",
+   "says": "Floor flags and wall foot nearly as good.",
+   "score": 90
   },
   {
    "square": "C2",
@@ -148,9 +148,9 @@
     9.4
    ],
    "render": 1,
-   "there": "ring of stones, log fire, pot post, flags",
-   "says": "fire and logs good; ring stones are loose lumpy rounds with gaps, less blocky depth, washed out by the flame",
-   "score": 84
+   "there": "fire ring, floor",
+   "says": "Small pale stones, clean bright sticks, even gravel, no dark stone or ember glow.",
+   "score": 80
   },
   {
    "square": "C3",
@@ -162,9 +162,9 @@
     9.6
    ],
    "render": 1,
-   "there": "ring of stones, logs, ash, flags",
-   "says": "rich ash and logs; stones fewer and smaller, gaps in the ring",
-   "score": 85
+   "there": "fire ring, table legs, floor",
+   "says": "Stones smaller and looser; table legs are glossy with stretched grain.",
+   "score": 75
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.2
    ],
    "render": 1,
-   "there": "flags and plaster beside chests",
-   "says": "flags and broken plaster near equal",
+   "there": "floor and wall (stool, chests not counted)",
+   "says": "Floor nearly equal.",
    "score": 90
   }
  ],
- "whole_sha": "7a829688360ed720747b30301d731a773a067ad1e64e684b714c5ff4ea300d31"
+ "whole_sha": "e47f82e5d406c8dd7231864c7b7d464abfc6b75cc8b6597651a37209185c188d"
 }
