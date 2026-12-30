@@ -1,0 +1,185 @@
+{
+ "leave": "the painted signs, ours are hands",
+ "study_sha": "83fe49f13b624e2ce756127e8cfead5769109d24ae6917463d4f52518293fe15",
+ "renders": [
+  "kite-hall--the-sickroom.jpg"
+ ],
+ "renders_sha": [
+  "3df2822dc769e4ea43e17cb9b4a678c4a5d0ba5439e3bbe78bc83dd251b72d13"
+ ],
+ "whole": {
+  "says": "beds, ribs and herb rail are in place, but the study's roots and wattle holes, full herb bunches, paper wheels, stocked clay cases, straw bedding and hanging lamp are missing or flat",
+  "score": 52
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "vault rib, cracked and stained plaster, roots at a corner, a lashed wall beam with a cord and herbs",
+   "ours": [
+    0,
+    0,
+    2.6,
+    2.8
+   ],
+   "render": 1,
+   "there": "a post, a beam, a cord, flat herb cards, patched plaster",
+   "says": "the rib and beam are there but thin; no roots, the herbs hang without ties and plaster damage is flat",
+   "score": 65
+  },
+  {
+   "square": "A2",
+   "shows": "thick roots breaking through wattle holes in cracked plaster, two ribs, drips",
+   "ours": [
+    2.4,
+    0,
+    5,
+    2.8
+   ],
+   "render": 1,
+   "there": "patched plaster, a post, a beam, cord, a cloth strip",
+   "says": "no roots and no broken holes showing wattle; ours is a flat printed wall",
+   "score": 40
+  },
+  {
+   "square": "A3",
+   "shows": "a great root mass, two wattle holes, ribs, a hanging paper lantern",
+   "ours": [
+    4.8,
+    0,
+    7,
+    2.8
+   ],
+   "render": 1,
+   "there": "plaster, a stray bent stick, beam, herbs, no lamp",
+   "says": "no root mass, no wattle holes and no hanging lantern; one bent stick floats on the wall",
+   "score": 25
+  },
+  {
+   "square": "A4",
+   "shows": "ribs, a wattle hole in cracked plaster, lashed beam with cord and herb bundles",
+   "ours": [
+    7,
+    0,
+    10,
+    2.8
+   ],
+   "render": 1,
+   "there": "a post, a beam, a loose cord end, a herb card",
+   "says": "no wattle hole in the plaster; the cord ends in mid air",
+   "score": 45
+  },
+  {
+   "square": "B1",
+   "shows": "five full herb bunches, a folded paper wheel, painted sign, torn cloth, a clay shelf case with bowl, jars and bottles",
+   "ours": [
+    0,
+    1.3,
+    3,
+    5.5
+   ],
+   "render": 1,
+   "there": "flat leaf cards, a tiny paper half-fan, a hand print, a round niche, a stiff cloth strip",
+   "says": "herbs are flat cards with no tied stems, the paper wheel is a tiny flat half-fan, and there is no clay case with its bowl and bottles",
+   "score": 40
+  },
+  {
+   "square": "B2",
+   "shows": "herb bunches, paper wheel, sign, holed cloth, clay case with bowls, bottles, mortar",
+   "ours": [
+    2.6,
+    1.5,
+    5,
+    5.7
+   ],
+   "render": 1,
+   "there": "a stiff woven strip, two herb cards, a half-fan, a niche, a thin white rack with three jugs",
+   "says": "the case is a thin plank rack, not a moulded clay one, with no bowls or mortar; the cloth is a rigid mat with no holes or folds",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "herbs, two paper wheels, signs, clay case with bottles, bowls and folded cloths",
+   "ours": [
+    5,
+    1.5,
+    7,
+    5.6
+   ],
+   "render": 1,
+   "there": "a stiff strip of matting, two herb cards, a half-fan, a niche",
+   "says": "the study's case, bottles, folded cloths and two full wheels are missing here; the matting does not drape",
+   "score": 35
+  },
+  {
+   "square": "B4",
+   "shows": "five herb bunches, a large paper wheel, holed cloth, clay case with bottles, herbs and rolled bandages",
+   "ours": [
+    7.3,
+    1.4,
+    10,
+    7.4
+   ],
+   "render": 1,
+   "there": "one herb card, a small half-fan, a plank rack with two cups",
+   "says": "one bunch where the study has five, no full wheel, a nearly bare rack with no bottles, herbs or bandages",
+   "score": 35
+  },
+  {
+   "square": "C1",
+   "shows": "an oval bed on a clay base with a woven rim on stakes, straw, pillow, creased blanket, straw on the floor",
+   "ours": [
+    0.8,
+    5.6,
+    3.2,
+    8.4
+   ],
+   "render": 1,
+   "there": "an oval woven rim on a pale clay base, a flat orange sheet, a mat and a slatted headrest",
+   "says": "the rim and base are well made; no straw, the blanket is a flat folded polygon, there is no soft pillow and no straw on the floor",
+   "score": 65
+  },
+  {
+   "square": "C2",
+   "shows": "a bed, a stone wash bowl on a stool, a clay brazier with ash, a fringed worn mat",
+   "ours": [
+    3.9,
+    6.5,
+    6.1,
+    10
+   ],
+   "render": 1,
+   "there": "a ribbed bowl on striped legs with an orange flat centre, a mat, a stool",
+   "says": "the bowl is faceted and its coals are a flat orange splash; there is no water bowl on its stool and the mat is not worn or fringed",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "a wooden stool, brazier, mat, beds with a fox mask on one",
+   "ours": [
+    4.6,
+    5.1,
+    7,
+    8
+   ],
+   "render": 1,
+   "there": "a plank stool, the brazier's rim, beds with orange sheets",
+   "says": "the stool is solid; beds have no straw and no mask or other left thing, sheets are flat polygons",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "a large bed with woven rim, full straw, pillow, clay case with rolls",
+   "ours": [
+    6.2,
+    5.4,
+    8.2,
+    7.5
+   ],
+   "render": 1,
+   "there": "a bed with woven rim on clay, flat orange sheet and mat",
+   "says": "no straw and no plump pillow; the bedding is flat shapes with hard points",
+   "score": 60
+  }
+ ],
+ "whole_sha": "5141a19b2c3d45019d5ccb0e00c7263a3e56fbb937c8aa13b9fbc0cda8f99549"
+}

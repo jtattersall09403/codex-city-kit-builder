@@ -55,6 +55,7 @@
   "why": "eighty holes, and somebody has hung a kite before each"
  },
  "operator": "the herb-woman who hangs the kites",
+ "ref_frame": "metres-ccw",
  "arrival": [
   0.0,
   -19.25,
@@ -1454,7 +1455,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1468,7 +1469,7 @@
     0.0,
     3.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1482,7 +1483,7 @@
     0.0,
     3.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1496,7 +1497,7 @@
     0.0,
     10.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1510,7 +1511,7 @@
     0.0,
     7.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1524,7 +1525,7 @@
     0.0,
     4.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1538,7 +1539,7 @@
     -14.0,
     7.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1552,7 +1553,7 @@
     -20.4,
     7.5
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1566,7 +1567,7 @@
     2.23,
     0.15
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1580,7 +1581,7 @@
     9.464,
     0.025
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1594,7 +1595,7 @@
     3.222,
     0.148
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1608,7 +1609,7 @@
     3.2,
     0.36
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1622,7 +1623,7 @@
     0.454,
     1.93
    ],
-   "yaw": -1.25221,
+   "yaw": 1.25221,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1637,7 +1638,7 @@
     0.352,
     1.93
    ],
-   "yaw": -2.5458,
+   "yaw": 2.5458,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-weed"
@@ -1652,7 +1653,7 @@
     4.691,
     1.88
    ],
-   "yaw": -2.75755,
+   "yaw": 2.75755,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
@@ -1667,7 +1668,7 @@
     3.883,
     1.88
    ],
-   "yaw": -3.32061,
+   "yaw": -2.96258,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1682,7 +1683,7 @@
     5.427,
     2.576
    ],
-   "yaw": -3.38874,
+   "yaw": -2.89444,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1697,7 +1698,7 @@
     5.42,
     2.571
    ],
-   "yaw": -4.35685,
+   "yaw": -1.92633,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-weed"
@@ -1712,7 +1713,7 @@
     5.308,
     2.546
    ],
-   "yaw": -3.60797,
+   "yaw": -2.67522,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1727,7 +1728,7 @@
     5.152,
     2.578
    ],
-   "yaw": -4.51705,
+   "yaw": -1.76614,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1742,7 +1743,7 @@
     4.93,
     2.549
    ],
-   "yaw": -3.25609,
+   "yaw": -3.0271,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
@@ -1757,7 +1758,7 @@
     4.691,
     2.558
    ],
-   "yaw": -4.3531,
+   "yaw": -1.93008,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1772,7 +1773,7 @@
     1.637,
     2.549
    ],
-   "yaw": -3.25609,
+   "yaw": -3.0271,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
@@ -1787,7 +1788,7 @@
     1.403,
     2.558
    ],
-   "yaw": -4.3531,
+   "yaw": -1.93008,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1802,7 +1803,7 @@
     1.192,
     2.556
    ],
-   "yaw": -5.74996,
+   "yaw": -0.53322,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1817,7 +1818,7 @@
     1.058,
     2.554
    ],
-   "yaw": -0.45002,
+   "yaw": 0.45002,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
@@ -1832,7 +1833,7 @@
     0.976,
     2.554
    ],
-   "yaw": -5.71928,
+   "yaw": -0.56391,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -1847,7 +1848,7 @@
     0.978,
     2.57
    ],
-   "yaw": -0.47659,
+   "yaw": 0.47659,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-weed"
@@ -1862,7 +1863,7 @@
     3.2,
     0.36
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1876,7 +1877,7 @@
     14.2,
     0.36
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1890,7 +1891,7 @@
     16.585,
     2.38
    ],
-   "yaw": -4.12159,
+   "yaw": -2.16159,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-0"
@@ -1905,7 +1906,7 @@
     16.423,
     2.38
    ],
-   "yaw": -4.02659,
+   "yaw": -2.25659,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-1"
@@ -1920,7 +1921,7 @@
     16.24,
     2.38
    ],
-   "yaw": -3.93159,
+   "yaw": -2.35159,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-0"
@@ -1935,7 +1936,7 @@
     16.039,
     2.38
    ],
-   "yaw": -3.83659,
+   "yaw": -2.44659,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-1"
@@ -1950,7 +1951,7 @@
     15.822,
     2.38
    ],
-   "yaw": -3.74159,
+   "yaw": -2.54159,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-0"
@@ -1965,7 +1966,7 @@
     14.2,
     0.36
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -1979,7 +1980,7 @@
     14.82,
     0.41
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-plain"
@@ -1994,7 +1995,7 @@
     14.8,
     0.41
    ],
-   "yaw": -1.0,
+   "yaw": 1.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-orange"
@@ -2009,7 +2010,7 @@
     13.58,
     0.41
    ],
-   "yaw": -2.0,
+   "yaw": 2.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-plain"
@@ -2024,7 +2025,7 @@
     13.6,
     0.41
    ],
-   "yaw": -3.0,
+   "yaw": 3.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-orange"
@@ -2039,7 +2040,7 @@
     11.913,
     0.732
    ],
-   "yaw": -2.33076,
+   "yaw": 2.33076,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-orange"
@@ -2054,7 +2055,7 @@
     15.931,
     0.732
    ],
-   "yaw": -3.72243,
+   "yaw": -2.56076,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-brown"
@@ -2069,7 +2070,7 @@
     15.944,
     0.732
    ],
-   "yaw": -5.69743,
+   "yaw": -0.58576,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-orange"
@@ -2084,7 +2085,7 @@
     11.998,
     0.732
    ],
-   "yaw": -7.05576,
+   "yaw": 0.77257,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-brown"
@@ -2099,7 +2100,7 @@
     4.6,
     0.36
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -2113,7 +2114,7 @@
     6.79,
     2.403
    ],
-   "yaw": -3.38874,
+   "yaw": -2.89444,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -2128,7 +2129,7 @@
     6.322,
     2.405
    ],
-   "yaw": -3.60797,
+   "yaw": -2.67522,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -2143,7 +2144,7 @@
     5.657,
     2.397
    ],
-   "yaw": -3.25609,
+   "yaw": -3.0271,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
@@ -2158,7 +2159,7 @@
     4.89,
     2.391
    ],
-   "yaw": -5.74996,
+   "yaw": -0.53322,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -2173,7 +2174,7 @@
     3.925,
     2.392
    ],
-   "yaw": -5.71928,
+   "yaw": -0.56391,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -2188,7 +2189,7 @@
     3.229,
     2.393
    ],
-   "yaw": -4.3489,
+   "yaw": -1.93429,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-tuft"
@@ -2203,7 +2204,7 @@
     2.539,
     2.401
    ],
-   "yaw": -0.992,
+   "yaw": 0.992,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:hung-fern"
@@ -2218,7 +2219,7 @@
     4.6,
     0.36
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   },
@@ -2232,7 +2233,7 @@
     6.414,
     0.56
    ],
-   "yaw": -5.09159,
+   "yaw": -1.19159,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-plain"
@@ -2247,7 +2248,7 @@
     5.392,
     0.56
    ],
-   "yaw": -5.76159,
+   "yaw": -0.52159,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-plain"
@@ -2262,7 +2263,7 @@
     4.008,
     0.56
    ],
-   "yaw": -6.44159,
+   "yaw": 0.15841,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-plain"
@@ -2277,7 +2278,7 @@
     2.888,
     0.56
    ],
-   "yaw": -7.12159,
+   "yaw": 0.83841,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:cushion-plain"
@@ -2292,7 +2293,7 @@
     4.297,
     0.69
    ],
-   "yaw": -6.44159,
+   "yaw": 0.15841,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall",
    "item": "lilmothiit-den:fox-mask-0"
@@ -2307,7 +2308,7 @@
     0.0,
     5.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
   }

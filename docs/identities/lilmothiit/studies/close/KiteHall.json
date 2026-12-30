@@ -1,0 +1,182 @@
+{
+ "leave": "two rows of heads painted over the holes",
+ "study_sha": "7c96d8b18abbe5bcaa0fd5a98e4009c03c0aae65db3cc34d163dc266f183214b",
+ "renders": [
+  "kite-hall--from-the-ramp's-head.jpg",
+  "kite-hall--half-way-down.jpg"
+ ],
+ "renders_sha": [
+  "e04fba75773214cdce5a9d06b6c0d8c257ccaab1c0ef421a8ba0dcacc88b1269",
+  "7c4918733efb63631448beab967285bd44a234d53d44ddce725694a399c3958a"
+ ],
+ "whole": {
+  "says": "the study's vault is framed by a crown ring, curved ribs, wattle and roots and its rails hang with charms; ours is a flat painted drum with straight poles, stiff strip curtains and bare rails; kites and niches hold up well",
+  "score": 60
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "thick weathered roof rib lashed with cord, wattle binding band, hanging roots, claw scratches in the clay",
+   "ours": [
+    0,
+    0,
+    3.5,
+    2.5
+   ],
+   "render": 1,
+   "there": "straight upright posts on wooden shelves, a thin pole across them, painted foxes, scratch lines",
+   "says": "the study is richer in form, depth and growth: its rib is thick, split and lashed, with a wattle band and hanging roots; ours has no wattle band and its roots are flat marks",
+   "score": 45
+  },
+  {
+   "square": "A2",
+   "shows": "two curved ribs, woven wattle bands tied round them, roots, a clay-lipped vent, two paper fox kites on lines",
+   "ours": [
+    2.5,
+    0,
+    6,
+    2.5
+   ],
+   "render": 1,
+   "there": "two straight posts with a cream band each, one thin pole, painted foxes",
+   "says": "the study has curved ribs, woven bands, hanging roots and a clay vent; ours is a flat wall with plain poles",
+   "score": 40
+  },
+  {
+   "square": "A3",
+   "shows": "crown ring of peeled pole bound with cord, ribs meeting it, hanging roots, a large fox kite with tail",
+   "ours": null,
+   "render": 1,
+   "there": "no crown ring in either render",
+   "says": "the roof crown ring, its cord lashings, spoke ribs and hanging roots are not visible in either render",
+   "score": 0
+  },
+  {
+   "square": "A4",
+   "shows": "great rib crossed by wattle bands, roots, a clay vent, a fox kite on a line",
+   "ours": [
+    5.5,
+    0,
+    9,
+    3
+   ],
+   "render": 2,
+   "there": "one post crossed by a thin pole, flat crack marks, edge of a kite",
+   "says": "the study's great rib, deep wattle lattice, roots and vent have no equal: ours is a thin pole with one cream collar and flat clay",
+   "score": 40
+  },
+  {
+   "square": "B1",
+   "shows": "round holes with thick clay lips, curtains, matting, a hung kite, sign discs, a band of running foxes on fallen plaster",
+   "ours": [
+    0,
+    2.5,
+    3.5,
+    7
+   ],
+   "render": 2,
+   "there": "clay-lipped niches with stiff orange slats and rolls, hand prints above, scratches",
+   "says": "ours has good depth in the lips; the curtains are flat stiff strips with no folds, the niches lack woven mats and hung kites, and no painted band runs between the rows",
+   "score": 65
+  },
+  {
+   "square": "B2",
+   "shows": "two rows of clay-lipped holes, painted foxes, a paper lantern on a bent pole, ramp rail hung with cords",
+   "ours": [
+    0,
+    2.8,
+    3.3,
+    5
+   ],
+   "render": 1,
+   "there": "two rows of lipped niches with cloths, rolls and a rail",
+   "says": "the niches are as deep; the cloths are flat strips, there is no lantern on a pole and the rail carries no cords",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "holes with drawn curtains in two rows, fox band, three kites on lines, rail with hung charms",
+   "ours": [
+    3.6,
+    2.7,
+    6.4,
+    4.6
+   ],
+   "render": 1,
+   "there": "two rows of niches, a rail, kites on lines, a wall lamp",
+   "says": "near in fullness; the rail has no hung charms, curtains are flat, the ramp edge below is not as heavily modelled",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "rail of bent poles hung with charms, a lantern on a post, a lashed rib, curtained holes, a heavy clay ramp lip",
+   "ours": [
+    6.8,
+    3.6,
+    10,
+    7.8
+   ],
+   "render": 1,
+   "there": "niches, a wall lamp on an arm, a ramp edge with pegs and posts",
+   "says": "the study's rail of bent poles with many charms, the lamp on its own post and the rounded clay lip are richer; ours has a thin sharp ramp edge, pegs and no charms",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "clay-lipped round holes with mats and curtains, a rough trodden clay ramp with stones",
+   "ours": [
+    0,
+    4.3,
+    3.2,
+    9.5
+   ],
+   "render": 2,
+   "there": "lipped niches with rolls and cloths, patched clay ramp floor",
+   "says": "lips are as well made; the floor is a flat blotched texture without the ruts and stones, and the niche insides are bare beyond one roll",
+   "score": 70
+  },
+  {
+   "square": "C2",
+   "shows": "rail of bent crooked poles lashed with cord, dozens of charms on strings, a rounded clay edge to the ramp",
+   "ours": [
+    0.6,
+    4.8,
+    3.8,
+    9
+   ],
+   "render": 1,
+   "there": "a heavy rail of straight poles, a flat ramp edge",
+   "says": "the poles are solid; there are no cord charms or lashings and the ramp edge is a flat cut with no rounded clay kerb",
+   "score": 55
+  },
+  {
+   "square": "C3",
+   "shows": "black water, stones at the foot of the wall, roots, the near rail with charms",
+   "ours": [
+    2.8,
+    6,
+    6.8,
+    10
+   ],
+   "render": 1,
+   "there": "a near rail and post over water",
+   "says": "ours lacks the cord charms and the rope lashing at the post; the post top is a plain octagon",
+   "score": 55
+  },
+  {
+   "square": "C4",
+   "shows": "a tunnel arch lit warm from inside, rough clay wall, wet stones along the water",
+   "ours": [
+    2.8,
+    5.3,
+    4.6,
+    7.2
+   ],
+   "render": 1,
+   "there": "an arch with two bent poles, clay wall, small weed tufts",
+   "says": "the arch is there but dead: no lit passage beyond, and no stones along the water's foot",
+   "score": 65
+  }
+ ],
+ "whole_sha": "afc7e31aeba274fb0fde8854027c321f4bf6bba5c1195db451a980543f8c426e"
+}

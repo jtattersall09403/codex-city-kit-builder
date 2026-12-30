@@ -219,7 +219,7 @@ class Room(Pieces):
         for k, x, y, a, z in self.placed:
             i = hashlib.sha1(f"{self.name} {k} {x:.2f} {y:.2f} {z:.2f} {a:.2f}".encode()).hexdigest()[:16]
             s = slot.get(tuple(r3((x, y, z)))) if "Door" in k else None
-            out.append(dict(id=f"{CITY}/{i}", mesh=PRE+k, type="DOOR" if s else "STAT", slot=s, position=r3((x, y, z)), yaw=round(-a, 5), scale=1., section=f"{CITY}/{self.name}", **item_of(k)))
+            out.append(dict(id=f"{CITY}/{i}", mesh=PRE+k, type="DOOR" if s else "STAT", slot=s, position=r3((x, y, z)), yaw=round(math.remainder(a, math.tau), 5), scale=1., section=f"{CITY}/{self.name}", **item_of(k)))
         return out
 
     def solids(self):
@@ -233,7 +233,7 @@ class Room(Pieces):
         T, S = self.triangles(), self.solids()
         amb = {k: list(v) for k, v in zip(("up", "down", "sides"), self.ambient)}
         room = dict(shell=self.name, slot=f"{CITY}/{self.name}", title=self.title, turn=0, about=self.about, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", ambient=amb,
-                    built={"for": self.whose, "by": "Lilmothiit", "holder": self.whose}, gives=self.gives, operator=self.whose, arrival=self.ways[0]["arrival"], doors=self.ways, bounds=dict(lo=r3(T.min((0, 1))), hi=r3(T.max((0, 1)))),
+                    built={"for": self.whose, "by": "Lilmothiit", "holder": self.whose}, gives=self.gives, operator=self.whose, ref_frame="metres-ccw", arrival=self.ways[0]["arrival"], doors=self.ways, bounds=dict(lo=r3(T.min((0, 1))), hi=r3(T.max((0, 1)))),
                     zones=self.zones, checks={}, routes={}, views={k: [list(v[0]), list(v[1]), v[2]] for k, v in self.views.items()}, uses=[], serves=[], reserves=self.res, held=[], walls=[], windows=[], plants=self.plants, fires=self.fires, water=self.water[0]['level'] if self.water else None, waters=self.water,
                     lights=[dict(kind=q["kind"], id=q["id"], at=r3(q["at"]), radius=q["radius"], strength=round(q["watts"]/300, 2), colour=list(q["colour"]), shadow=bool(q["shadow"]), fixture=q["fixture"], **({"look": r3(q["look"])} if "look" in q else {})) for q in self.lights],
                     people=self.people, faults=[], refs=self.refs(), cost=dict(triangles=sum(self.pieces[k].count for k, *_ in self.placed), draws=sum(len(self.pieces[k].merged()) for k, *_ in self.placed), placed=len(self.placed), models=len(self.pieces), solids=len(S)))

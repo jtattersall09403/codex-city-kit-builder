@@ -6,7 +6,11 @@
   "picture": "den-village.jpg",
   "price": 0.0523,
   "take": "domes of living turf with leaf roofs that sweep to a curled tip; one fallen in to its basket of ribs; forest close behind; a pool with a worn bank",
-  "leave": "shingle-like square leaves: ours are the big dry leaves the places name; the mouths' round openings"
+  "leave": "shingle-like square leaves: ours are the big dry leaves the places name; the mouths' round openings",
+  "against": "docs/identities/lilmothiit/studies/close/den-village.jpg",
+  "close": "close/den-village.json",
+  "verdict": "short",
+  "says": "A3 at 50: Study shows a curl; ours reads as a plain cut post with no curl. A4 at 55: Study's curl sits on a roof of thick shingle leaves; ours roof cap is bare flat facets with leaf print, little depth. B3 at 55: The frame is well made; the small hut behind has no readable mouth, mound or leaf roof, only a flat cone tip. B4 at 65: Ribs are good; no leaf roof left on it, no broken edge of thatch, the rim is a hard polygon cut and the floor nearly empty; no door with lintel beside it. the whole at 65: The study is a ring of six leaf-roofed, deeply turfed huts with carved doorways and lines between; ours shows two huts and a holed mound, spread thin, with smooth flat mounds and card leaves. A1 at 70: Study's finial is a full curl of leaves over fine roof; ours is a stubby hook and the roof under it is large flat facets. A2 at 70: Study's roof has crisp overlapping leaves and the finial is twisted out of them; ours leaves are flat printed cards and the hook is a separate smooth horn. B2 at 70: Ours has thatch and porch, but the turf wall is a smooth painted cone with sparse tufts where the study's is shaggy and flowered; leaves lie flat. B1 at 72: Posts and beam are as rich as the study; the earth porch round the door is a smooth folded shell with sharp facets and no turf, ferns or flowers."
  },
  {
   "of": [
@@ -15,7 +19,11 @@
   "picture": "warren.jpg",
   "price": 0.0585,
   "take": "great ribs to a crown ring, a hood hung on cords over a stone-kerbed fire, benches with cushions, round niches, herbs along a rail, a painted band",
-  "leave": "the lantern on the floor; the woven door is ours behind a false wall"
+  "leave": "the lantern on the floor; the woven door is ours behind a false wall",
+  "against": "docs/identities/lilmothiit/studies/close/Warren.jpg",
+  "close": "close/Warren.json",
+  "verdict": "short",
+  "says": "A1 at 35: No hanging roots, no crossing ribs: a broad bare painted surface. B2 at 40: The study has a deep passage with things in it; ours reads as a blank alcove with no depth, with no herb line or hand prints by it. A4 at 45: No roots or cracks; flat dome with repeated scratch prints. A3 at 55: As A2: no roots, no cross ribs, flat surface. B1 at 55: Niches are empty black holes with no pots or cloth and no shelf lips; the frieze is broken cut-outs with gaps. B4 at 55: Empty niches, no bones or jars; frieze figures torn into fragments. A2 at 60: Ribs and ring are good; the study's dense hanging roots are absent and there are no lashings at the ring. C1 at 65: Cushions are hard flat slabs; no blanket or bowl; the bench is smooth. C3 at 65: Stones are evenly spaced lumps glued on a smooth bowl; no embers or coals, no pot over the fire. C2 at 70: Logs are identical smooth dowels with no bark or cut ends; mats are flat. C4 at 70: No jar or big handled baskets, cushions flat, mats thin printed sheets. the whole at 70: The room has the plan and fittings, but the dome lacks roots, the niches are empty, and surfaces are smoother and flatter. B3 at 85: Hood and door are as rich as the study's; no herb line or pots beside them."
  },
  {
   "of": [
@@ -24,7 +32,11 @@
   "picture": "kite-hill.jpg",
   "price": 0.0675,
   "take": "a hollow way between stone banks and wattle fences up to one low door under a leaf roof; a row of bent poles with streamers on the hill",
-  "leave": "the round door: a grown player must pass, so ours is an arch"
+  "leave": "the round door: a grown player must pass, so ours is an arch",
+  "against": "docs/identities/lilmothiit/studies/close/kite-hall.jpg",
+  "close": "close/kite-hall.json",
+  "verdict": "short",
+  "says": "B1 at 65: The fence is flat ribbon slats in stepped blocks, not round withies; the tags are few and tiny. B4 at 65: Ribbon fence; the hanging goods are small leaves and rings, with no long tags or gourds. C4 at 65: A smooth tan ribbon of clay with a crack runs between wall and fence; no growth on either. B2 at 70: The porch roof is flat jagged plates over a faceted clay shell, thinner than the study's small layered leaves. B3 at 70: Posts and beam are good; the porch shell is bare faceted tan with no ivy or stonework where it meets the wall. C2 at 70: No ivy or growth on the wall or bank; the earth at the porch is a smooth hard-edged slab. the whole at 72: The mound, rods, arch, fence and wall are all there; the fence, porch shell and roof are flatter and cleaner, with no growth on the built work. A2 at 75: The rods have no clay sockets at their feet (none seen), and the pennants are flat untorn ribbons. A3 at 75: No clay sockets; pennants are identical flat wavy strips. C1 at 80: The stones are good but alike and rounded like sacks; no ferns or ivy grow out of the wall."
  },
  {
   "of": [
@@ -41,21 +53,29 @@
  },
  {
   "of": [
-   "KiteHall: the school"
+   "KiteHall - the school"
   ],
   "picture": "school.jpg",
   "price": 0.0561,
   "take": "cream plaster fallen from clay, stumps and seats in a ring on mats, a low table, paper foxes on a cord, masks and cloths on a rail, drawings in ash",
-  "leave": "pine trees in the drawing; coats (no clothes are made); slates, which are goods"
+  "leave": "pine trees in the drawing; coats (no clothes are made); slates, which are goods",
+  "against": "docs/identities/lilmothiit/studies/close/KiteHall - the school.jpg",
+  "close": "close/KiteHall - the school.json",
+  "verdict": "short",
+  "says": "B2 at 35: the study's drawing is rich line work; ours is unreadable flat blobs, dashes and crescents, and the table lacks scroll, ink and quill B3 at 45: the masks are flat edge-on slivers with no face, ears or relief; cloths are stiff folded planes B4 at 45: no doll or books on the bench, which is a shapeless brown mass with a stretched texture C1 at 50: the study's bench has a plaster lip and broken edges with flaked debris at its foot; ours is a soft smeared roll and the floor is a flat blot texture C4 at 50: the drift of leaves and flakes is a handful of flat leaves and the bench has no plaster edge A4 at 55: the study's mass of roots breaking through the wall is absent; ours has a flat dark spot B1 at 55: no carved toys, the bench is a smeared brown log shape instead of worn plaster, and no roots the whole at 58: the room's ribs, cord, mats and stumps are there; the study is much richer in wall drawing, masks, roots, plaster relief, plaster benches and the small things of a used school A3 at 65: ours lacks the roots; the last fox on the cord is a broken half shape; the lamp is cut by the frame and seen only as a rim C2 at 65: stumps and mat are good; no abacuses, and the red cushions are flat folded sheets with holes in their shape C3 at 65: stumps have a smeared stripe down one side, no abacuses stand by them, the mats' fringe is a few flat tags A1 at 70: the paper foxes cast no shadow and read as camels, the roots are absent and the fallen plaster is a flat print with no broken edge A2 at 70: timbers are thinner, the plaster damage is flat blotches with no lifted edges, and the foxes lack bushy tails and ears"
  },
  {
   "of": [
-   "KiteHall: the sickroom"
+   "KiteHall - the sickroom"
   ],
   "picture": "sickroom.jpg",
   "price": 0.0582,
   "take": "oval beds with woven rims in a half ring, clay cases of bottles between them, paper wheels, cloth worn to holes, herbs all round, a brazier",
-  "leave": "the painted signs, ours are hands"
+  "leave": "the painted signs, ours are hands",
+  "against": "docs/identities/lilmothiit/studies/close/KiteHall - the sickroom.jpg",
+  "close": "close/KiteHall - the sickroom.json",
+  "verdict": "short",
+  "says": "A3 at 25: no root mass, no wattle holes and no hanging lantern; one bent stick floats on the wall B3 at 35: the study's case, bottles, folded cloths and two full wheels are missing here; the matting does not drape B4 at 35: one bunch where the study has five, no full wheel, a nearly bare rack with no bottles, herbs or bandages A2 at 40: no roots and no broken holes showing wattle; ours is a flat printed wall B1 at 40: herbs are flat cards with no tied stems, the paper wheel is a tiny flat half-fan, and there is no clay case with its bowl and bottles A4 at 45: no wattle hole in the plaster; the cord ends in mid air B2 at 45: the case is a thin plank rack, not a moulded clay one, with no bowls or mortar; the cloth is a rigid mat with no holes or folds the whole at 52: beds, ribs and herb rail are in place, but the study's roots and wattle holes, full herb bunches, paper wheels, stocked clay cases, straw bedding and hanging lamp are missing or flat C2 at 55: the bowl is faceted and its coals are a flat orange splash; there is no water bowl on its stool and the mat is not worn or fringed C4 at 60: no straw and no plump pillow; the bedding is flat shapes with hard points A1 at 65: the rib and beam are there but thin; no roots, the herbs hang without ties and plaster damage is flat C1 at 65: the rim and base are well made; no straw, the blanket is a flat folded polygon, there is no soft pillow and no straw on the floor C3 at 65: the stool is solid; beds have no straw and no mask or other left thing, sheets are flat polygons"
  },
  {
   "of": [
@@ -77,7 +97,11 @@
   "picture": "shell-pit.jpg",
   "price": 0.0584,
   "take": "shell packed in beds with dark seams, two rings of jars to their shoulders, a notched log under a round mouth, a heap of white shell in the light, shards",
-  "leave": "the wreath of wickerwork in the mouth is roots and grass in ours"
+  "leave": "the wreath of wickerwork in the mouth is roots and grass in ours",
+  "against": "docs/identities/lilmothiit/studies/close/ShellPits.jpg",
+  "close": "close/ShellPits.json",
+  "verdict": "short",
+  "says": "C4 at 25: study richer: earth floor, sherd heap, sacking, broken pots; ours nothing but shell A2 at 30: roof mouth not visible in the render; ceiling collar of earth absent in what is seen A3 at 30: roof mouth, wicker and root fringe not visible in the render; no earth collar seen C1 at 30: study richer: large curved broken pot halves and a heap of flat sherds, mat; ours tiny angular wedges, no broken halves, no mat C2 at 30: study richer: sand and earth floor with scattered shells, mats, fallen pot; ours one carpet of shell, no mats or litter C3 at 30: study richer: sand mound with sparse litter, lantern, bag, cord, claws, sherds; ours no objects on it at all B2 at 45: study richer: rounded pots, a deep-notched weathered log ladder; ours flat discs and a thin pole with shallow steps the whole at 45: study richer: earth ribs, projecting pots, framed doorway, roof mouth, and a lived floor; ours a uniform shell texture on wall and floor, flush pot mouths, almost nothing on the floor B1 at 50: study richer: pot bodies and necks project, round rims, broken pots, a thick earth ledge; ours faceted mouths, no broken pots, ledge barely there B3 at 50: study richer: doorway framed by several lashed bent poles; ours a thin arch with flat boards, no lashing B4 at 50: study richer: deep projecting pots with rims and earth ledges; ours faceted flush mouths, ledge thin A4 at 55: study richer: thick earth ribs and overlapping shells; ours ribbon strips end in points and float over the face A1 at 60: study richer: overlapping ribbed shells set deep in earth, a thick rounded earth rib; ours flat scattered discs, ribs thin ribbons with hard edges"
  },
  {
   "of": [
@@ -86,7 +110,11 @@
   "picture": "lake-landing.jpg",
   "price": 0.0524,
   "take": "a long hooped house on crooked stilts over a sunken stone dome, patched skins for a roof, a flight of stairs, lamps far apart",
-  "leave": "the watch hut on its tower"
+  "leave": "the watch hut on its tower",
+  "against": "docs/identities/lilmothiit/studies/close/lake-tavern.jpg",
+  "close": "close/lake-tavern.json",
+  "verdict": "short",
+  "says": "B4 at 15: study has a far stilt house and pile walkway; ours none B3 at 30: study far richer: laden balcony with laundry, fish, ropes, barrels, nets; ours bare end wall A2 at 55: study richer: overlapping frayed hides lashed with raised pole battens, stovepipe with smoke; ours smooth skin, no battens, no chimney A1 at 60: study richer: ragged hide patches with sewn edges and depth over a braced plank lean-to; ours smooth flat rectangles B2 at 60: study richer: whole dome with arched door, plank wall with braces, hung nets and baskets above; ours no door in view, bare mat panel, nothing hung under the floor the whole at 65: house is well made; study richer in roof depth and battens, chimney, lived-in balcony and hung goods, braces, dome door and neighbouring stilt houses B1 at 70: study richer in stout bark posts and knee braces; ours thin posts, few braces C2 at 70: bands and stone rich; no arched door in view C3 at 75: study richer: separate weathered planks with gaps and stout mooring posts; ours flat flush planks, no posts"
  },
  {
   "of": [
@@ -108,16 +136,24 @@
   "picture": "half-shop.jpg",
   "price": 0.0498,
   "take": "fitted stone with a carved band, skins laced in hoops overhead, boards of goods up the wall, a plank front with one window",
-  "leave": "the desk on barrels: the held counter"
+  "leave": "the desk on barrels: the held counter",
+  "against": "docs/identities/lilmothiit/studies/close/HalfShop.jpg",
+  "close": "close/HalfShop.json",
+  "verdict": "short",
+  "says": "B3 at 35: Study far richer: ours shelves are empty, with no boots, belts, rolls, pots or bowls, and the frieze is flat. B4 at 35: Study far richer: ours has no jars, rope coil or basket of horns, plain stick brackets, flat frieze and no stone pier. C4 at 35: Study far richer: ours has no large coiled baskets of horns, no coiled rope on a shelf and no stone pier. B2 at 40: Study far richer: ours frieze is a flat faint decal rather than a relief in a moulded band, and the shelves are bare of folded hides, boots and leather. A4 at 45: Study far richer: ours has no projecting arch of voussoirs crossing the dome, only flat wall texture. A1 at 50: Study richer: ours door wall is flat planks with no curved frame, fine reed lattice panels or stone arch round it. B1 at 50: Study richer: ours lacks the stone pilaster with carved cap, the heavy moulded door frame, iron strap, reed panels and leaded lattice. the whole at 55: The domed stone room and hung skins are there, but the shelves are nearly bare, the frieze flat, the arches missing and the floor goods thin. A2 at 60: Study richer: ours has no moulded stone arch and no lashed beam end or lashing rope at the lantern; the lantern is a faceted shell without fine ribs. C1 at 60: Desk on barrels left out; ours door has no iron pull handle, iron work or reed panel and reads as flat boards. A3 at 65: Study richer: ours hides are flat smooth cut-outs with no scale relief, the hoops are faceted polygons, and there is no twisted rope run. C3 at 65: Study richer: ours has no joined work bench with tools and lamp, no coiled pad and fewer pots and baskets. C2 at 70: Desk left out as held; behind it ours has no chest bench with leather goods or sack, and mats are fair."
  },
  {
   "of": [
-   "LakeTavern: the drowned room"
+   "LakeTavern - the drowned room"
   ],
   "picture": "drowned-room.jpg",
   "price": 0.0503,
   "take": "the dome's carved rings over still water, a hearth made an island with candles on it, a stair of planks, casks on the dry side, weed",
-  "leave": "the open arch to the lake: ours is under water, as the place says"
+  "leave": "the open arch to the lake: ours is under water, as the place says",
+  "against": "docs/identities/lilmothiit/studies/close/LakeTavern - the drowned room.jpg",
+  "close": "close/LakeTavern - the drowned room.json",
+  "verdict": "short",
+  "says": "A3 at 25: Study far richer: ours has no stone dome at all, only a flat matting print with no depth or courses. A4 at 35: Study far richer: ours lacks the curving coursed dome and moulded cornice; matting and a flat printed band stand in their place. B4 at 35: Study far richer: ours has no niche with ledge, no draped net on pegs and no relief foxes. C3 at 35: Study far richer: ours island is a smooth faceted octagon with printed stones, not rough stacked ones, and carries no candles, rope or goods round its top. B3 at 40: Arch left out; study far richer: ours frieze is a flat decal, the hanging roots are stiff yellow comb shapes, there are no wicker traps or lime streaks, and no kerb. C2 at 45: Study far richer: ours raft has no rope lashing, mooring posts or coiled line and reads as loose slabs stuck into the island; no stone kerb. A1 at 50: Study richer: ours upper drum is flat matting print where the study has coursed stone, and there are no joists or braces under the floor. A2 at 50: Study richer: ours ceiling has no heavy joists or posts, and no caged lantern hangs under it. B2 at 50: Study far richer: ours has no round stone niches, no stacked casks or kerb goods, and the foxes are flat painted shapes, not relief in mouldings. C4 at 50: Study richer: ours has no curved stone kerb, barrel trap, crate or jugs. the whole at 50: The drum, stair, island and frieze are there, but no stone dome, niches or kerb, and the room is nearly empty of goods. C1 at 75: Near; ours treads and deck are of one flat grain with little worn edge, and there is no flagged mossy ledge under them. B1 at 80: Study a little richer: ours treads are even slabs with little wear, and the upper landing with its balusters is missing."
  },
  {
   "of": [
@@ -139,15 +175,23 @@
   "picture": "bone-hill.jpg",
   "price": 0.069,
   "take": "black back-plates out of a split turf ridge, a slide that bares backbone and ribs, bamboo, flooded fields",
-  "leave": "cypress trees"
+  "leave": "cypress trees",
+  "against": "docs/identities/lilmothiit/studies/close/mould-halls.jpg",
+  "close": "close/mould-halls.json",
+  "verdict": "short",
+  "says": "A4 at 0: Ours shows no timber barrow entrance at the far end of the mound in either render B4 at 0: Ours has no entrance, posts, lintel or path to it C2 at 15: Study far richer: our cut bank is a smooth orange sheet with hard edges; no ferns, ivy, moss, stones or roots B3 at 25: Study far richer: our vertebrae are loose cones and faceted blocks with no jointed backbone shape, lying on an orange slab; no hollow, hanging roots or turf overhang, ribs are short and pale tubes B1 at 30: Study is richer: our low stones are smooth potato lumps lying loose on bare slope, not a fissured mossed slab set in turf B2 at 30: Study is richer: the low near-end plates seated in ferns and cover are missing; ours are thin flat spikes standing on a bare line C3 at 30: Study is richer: no roots wrapping the bone, no rounded processes or pits, no ground plants at its foot; blocks are plainly faceted A2 at 35: Study is richer: ours plates are thin flat cut-outs with sawtooth outlines and a speckle texture, no rounded mass, fissures, strata or mossed foot A3 at 35: Study is richer: ours are jagged flat triangles, fewer, with no cracks or rounded tips, and the row stops instead of running on as a long diminishing spine the whole at 35: Study is far richer: ours has flat jagged plates, a smooth orange cut face, loose cone bones and no barrow entrance, with thin growth on the mound C1 at 40: Study is richer: our rocks are smooth lumps on a flat speckled mud patch with sparse grass tufts, no seating or moss"
  },
  {
   "of": [
-   "MouldHalls: under the backbone"
+   "MouldHalls - under the backbone"
   ],
   "picture": "backbone.jpg",
   "price": 0.0486,
   "take": "vertebrae for a roof, ribs down both walls into the floor, roots between, charms from rib to rib, stones and bones about",
-  "leave": "the side cave with eggs, which is in the dry room"
+  "leave": "the side cave with eggs, which is in the dry room",
+  "against": "docs/identities/lilmothiit/studies/close/MouldHalls - under the backbone.jpg",
+  "close": "close/MouldHalls - under the backbone.json",
+  "verdict": "short",
+  "says": "C4 at 15: Study far richer: no egg nest hollow, boulder or bones B4 at 25: Study far richer: no jar niche or side hollow, claw marks are painted lines with no depth C2 at 25: Study far richer: flat smooth floor with the same stone lump at every foot; no mats, bones, sticks or wet relief C3 at 25: Study far richer: no crate lantern, bones, shards or uneven mud; lumps repeat in a regular line B1 at 30: Study far richer: no carved niche or oil lamp; wall is flat plaster with drawn hatch marks B3 at 30: Study far richer: no lamp niches, jar niche, fang string or lantern on a crate; ribs are bent in flat segments A3 at 35: Study is far richer: the spine is a stack of angular blocks with blade spikes, not jointed pitted vertebrae with sockets; no roots A4 at 35: Study is richer: no broken rib end, lashing or root; a flat angular dark stick and a string that ends in mid air C1 at 35: Study is richer: ribs stand as straight poles with no curve or banked earth at the foot, no debris A2 at 40: Study is richer: ribs do not joint into knobbed vertebrae, spine is faceted blocks, no hanging roots the whole at 40: Study is far richer: ours is a clean regular corridor of repeated pole ribs on smooth wall and floor, without niches, nest, roots or floor litter A1 at 45: Study is richer: ribs read as wrapped wood poles with no bone form, no lashing, roots, teeth or paper tags; string of small leaves only B2 at 50: Study is richer: far end is the same ribs repeated to a flat stop, no opening into a rough chamber, rubble or roots"
  }
 ]

@@ -1,0 +1,185 @@
+{
+ "leave": "the wreath of wickerwork in the mouth is roots and grass in ours",
+ "study_sha": "2cb3e76841e436337c39a4367555db1bf189e9fa9d97e1da188bde5c4f79bedf",
+ "renders": [
+  "shell-pits--the-great-pit.jpg"
+ ],
+ "renders_sha": [
+  "e1c8e14edc6656df26429ba7b6dc675b8b47cf83fa2c545eb2fd1880bdab7764"
+ ],
+ "whole": {
+  "says": "study richer: earth ribs, projecting pots, framed doorway, roof mouth, and a lived floor; ours a uniform shell texture on wall and floor, flush pot mouths, almost nothing on the floor",
+  "score": 45
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "domed ceiling of large ribbed shells set in earth, an earth rib course",
+   "ours": [
+    0,
+    0,
+    2.5,
+    2.2
+   ],
+   "render": 1,
+   "there": "uniform shell wall with thin flat slanting strips",
+   "says": "study richer: overlapping ribbed shells set deep in earth, a thick rounded earth rib; ours flat scattered discs, ribs thin ribbons with hard edges",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "earthen collar of the roof mouth, wicker lining, hanging roots, notched log ladder top",
+   "ours": [
+    3.4,
+    0,
+    6,
+    2.2
+   ],
+   "render": 1,
+   "there": "shell wall, thin bands and the ladder pole; no roof mouth in frame",
+   "says": "roof mouth not visible in the render; ceiling collar of earth absent in what is seen",
+   "score": 30
+  },
+  {
+   "square": "A3",
+   "shows": "roof mouth with wicker lining, root fringe, earth collar",
+   "ours": [
+    5.8,
+    0,
+    8,
+    2.2
+   ],
+   "render": 1,
+   "there": "shell wall and flat bands; no roof mouth in frame",
+   "says": "roof mouth, wicker and root fringe not visible in the render; no earth collar seen",
+   "score": 30
+  },
+  {
+   "square": "A4",
+   "shows": "ribbed shell ceiling courses with earth bands",
+   "ours": [
+    7.5,
+    0,
+    10,
+    2.4
+   ],
+   "render": 1,
+   "there": "shell wall with thin flat strips",
+   "says": "study richer: thick earth ribs and overlapping shells; ours ribbon strips end in points and float over the face",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "near pots with rims and grooves projecting from shell wall, stoppers, broken pots, earth ledge",
+   "ours": [
+    0,
+    4,
+    2.6,
+    7
+   ],
+   "render": 1,
+   "there": "pot mouths set nearly flush in faceted collars, striped glaze",
+   "says": "study richer: pot bodies and necks project, round rims, broken pots, a thick earth ledge; ours faceted mouths, no broken pots, ledge barely there",
+   "score": 50
+  },
+  {
+   "square": "B2",
+   "shows": "two rows of pots, notched log ladder, shell wall with earth bands",
+   "ours": [
+    4.2,
+    3.8,
+    6.2,
+    6.8
+   ],
+   "render": 1,
+   "there": "two rows of flush pot discs, smooth thin ladder pole",
+   "says": "study richer: rounded pots, a deep-notched weathered log ladder; ours flat discs and a thin pole with shallow steps",
+   "score": 45
+  },
+  {
+   "square": "B3",
+   "shows": "doorway of bent poles lashed, pots in rows beside it",
+   "ours": [
+    6,
+    3.8,
+    8.2,
+    6.6
+   ],
+   "render": 1,
+   "there": "plain arch with a few flat posts, pots beside",
+   "says": "study richer: doorway framed by several lashed bent poles; ours a thin arch with flat boards, no lashing",
+   "score": 50
+  },
+  {
+   "square": "B4",
+   "shows": "near pots with thick rims, projecting, shell wall and earth ledge",
+   "ours": [
+    7.4,
+    4,
+    10,
+    6.8
+   ],
+   "render": 1,
+   "there": "pot discs in faceted collars, one standing jar",
+   "says": "study richer: deep projecting pots with rims and earth ledges; ours faceted flush mouths, ledge thin",
+   "score": 50
+  },
+  {
+   "square": "C1",
+   "shows": "big basket, broken pot halves, sherd pile, woven mat",
+   "ours": [
+    0,
+    6,
+    2.4,
+    8.8
+   ],
+   "render": 1,
+   "there": "basket, a few identical small pyramid sherds on shells",
+   "says": "study richer: large curved broken pot halves and a heap of flat sherds, mat; ours tiny angular wedges, no broken halves, no mat",
+   "score": 30
+  },
+  {
+   "square": "C2",
+   "shows": "woven mats, fallen pot, basket, shell-strewn sand floor, ladder foot",
+   "ours": [
+    2,
+    6.3,
+    7,
+    9
+   ],
+   "render": 1,
+   "there": "floor wholly of same shells, ladder foot",
+   "says": "study richer: sand and earth floor with scattered shells, mats, fallen pot; ours one carpet of shell, no mats or litter",
+   "score": 30
+  },
+  {
+   "square": "C3",
+   "shows": "sandy lit floor with scattered shells, satchel, lantern, basket, sherds",
+   "ours": [
+    4,
+    6,
+    7.6,
+    8.6
+   ],
+   "render": 1,
+   "there": "floor wholly of shells under the light pool",
+   "says": "study richer: sand mound with sparse litter, lantern, bag, cord, claws, sherds; ours no objects on it at all",
+   "score": 30
+  },
+  {
+   "square": "C4",
+   "shows": "sherds, broken pots in wall, sacking heap, earth floor with shells",
+   "ours": [
+    7,
+    5.5,
+    10,
+    9.5
+   ],
+   "render": 1,
+   "there": "unbroken shell floor and pots above",
+   "says": "study richer: earth floor, sherd heap, sacking, broken pots; ours nothing but shell",
+   "score": 25
+  }
+ ],
+ "whole_sha": "d5eab0f457185dad383c6dfdd5dbc16473fe62f613c6cf725c4ebf65643391a2"
+}

@@ -1,0 +1,187 @@
+{
+ "leave": "the open arch to the lake: ours is under water, as the place says",
+ "study_sha": "b99445ab1b8f667ccdca27ffee918bef3f82b1d216ac10c43c60fc0f64820ffb",
+ "renders": [
+  "lake-tavern--in-the-drowned-room.jpg",
+  "lake-tavern--from-the-water.jpg"
+ ],
+ "renders_sha": [
+  "b54b9943b63ac1d751983f18e5c05833097567b49fff3949bbcfa6d6b01c9e97",
+  "618b63f5806be124be3b2eb48c5869413874bea9dd93460ce7b820d53f4768e9"
+ ],
+ "whole": {
+  "says": "The drum, stair, island and frieze are there, but no stone dome, niches or kerb, and the room is nearly empty of goods.",
+  "score": 50
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Coursed curved stone under a timber floor, joists, a stair flight with a rail.",
+   "ours": [
+    1.8,
+    0,
+    4.8,
+    3.2
+   ],
+   "render": 2,
+   "there": "Woven matting panel over a strip of stone, plank walls, ceiling boards.",
+   "says": "Study richer: ours upper drum is flat matting print where the study has coursed stone, and there are no joists or braces under the floor.",
+   "score": 50
+  },
+  {
+   "square": "A2",
+   "shows": "Plank floor on heavy joists with posts, open stair underside, a caged lantern hung on a chain.",
+   "ours": [
+    3.6,
+    0,
+    6,
+    2.8
+   ],
+   "render": 2,
+   "there": "Flat ceiling boards, a plank wall, a rail and a window.",
+   "says": "Study richer: ours ceiling has no heavy joists or posts, and no caged lantern hangs under it.",
+   "score": 50
+  },
+  {
+   "square": "A3",
+   "shows": "The dome of small coursed mossy stones closing overhead beside the timber floor edge.",
+   "ours": [
+    5,
+    0,
+    8,
+    3.4
+   ],
+   "render": 2,
+   "there": "Flat woven matting wall with thin poles.",
+   "says": "Study far richer: ours has no stone dome at all, only a flat matting print with no depth or courses.",
+   "score": 25
+  },
+  {
+   "square": "A4",
+   "shows": "The coursed stone dome with a moulded cornice above the frieze.",
+   "ours": [
+    7.4,
+    0,
+    10,
+    3.4
+   ],
+   "render": 2,
+   "there": "Matting wall, a ring of rough stone and a flat leaf band.",
+   "says": "Study far richer: ours lacks the curving coursed dome and moulded cornice; matting and a flat printed band stand in their place.",
+   "score": 35
+  },
+  {
+   "square": "B1",
+   "shows": "A wide open-tread stair with worn planks, strings and handrail, fox relief frieze behind.",
+   "ours": [
+    6,
+    2.6,
+    9.4,
+    8
+   ],
+   "render": 1,
+   "there": "Open-tread stair with strings, posts and rope rail.",
+   "says": "Study a little richer: ours treads are even slabs with little wear, and the upper landing with its balusters is missing.",
+   "score": 80
+  },
+  {
+   "square": "B2",
+   "shows": "Fox frieze between mouldings, two round stone niches with ledges, a hung net, stacked and standing casks, a crate, bottles, a stone kerb.",
+   "ours": [
+    6,
+    3.4,
+    9,
+    6.8
+   ],
+   "render": 2,
+   "there": "Two tapped casks on a rack, a chest, net floats, flat fox band.",
+   "says": "Study far richer: ours has no round stone niches, no stacked casks or kerb goods, and the foxes are flat painted shapes, not relief in mouldings.",
+   "score": 50
+  },
+  {
+   "square": "B3",
+   "shows": "Fox frieze, mossy and lime-streaked ashlar, hanging roots, an arched water gate (left out), two wicker traps, goods on the kerb.",
+   "ours": [
+    0,
+    1.6,
+    4.2,
+    6
+   ],
+   "render": 1,
+   "there": "Flat fox band, ashlar wall, yellow comb-like tufts stuck to it.",
+   "says": "Arch left out; study far richer: ours frieze is a flat decal, the hanging roots are stiff yellow comb shapes, there are no wicker traps or lime streaks, and no kerb.",
+   "score": 40
+  },
+  {
+   "square": "B4",
+   "shows": "Fox relief frieze, a round niche with ledge, a draped knotted net on iron pegs, wicker traps.",
+   "ours": [
+    8,
+    2.8,
+    10,
+    6.8
+   ],
+   "render": 2,
+   "there": "A post, rope and net floats in front of the flat band, a basket stack.",
+   "says": "Study far richer: ours has no niche with ledge, no draped net on pegs and no relief foxes.",
+   "score": 35
+  },
+  {
+   "square": "C1",
+   "shows": "Open stair treads with wear and grain over a flagged mossy stone ledge.",
+   "ours": [
+    5.8,
+    5,
+    9.4,
+    9.8
+   ],
+   "render": 1,
+   "there": "Stair treads over a plank deck.",
+   "says": "Near; ours treads and deck are of one flat grain with little worn edge, and there is no flagged mossy ledge under them.",
+   "score": 75
+  },
+  {
+   "square": "C2",
+   "shows": "A roped plank raft with mooring posts and coiled line, a lashed stair newel, a stone kerb, the round stone island.",
+   "ours": [
+    3.8,
+    5,
+    6,
+    6.8
+   ],
+   "render": 1,
+   "there": "A few plank and pole ends beside the stone island, a post.",
+   "says": "Study far richer: ours raft has no rope lashing, mooring posts or coiled line and reads as loose slabs stuck into the island; no stone kerb.",
+   "score": 45
+  },
+  {
+   "square": "C3",
+   "shows": "A round island of rough individual stones with candles, rope, tools and small goods on top.",
+   "ours": [
+    2,
+    5,
+    4.8,
+    8
+   ],
+   "render": 1,
+   "there": "An eight-sided block ring of stone texture with a blown-out fire inside.",
+   "says": "Study far richer: ours island is a smooth faceted octagon with printed stones, not rough stacked ones, and carries no candles, rope or goods round its top.",
+   "score": 35
+  },
+  {
+   "square": "C4",
+   "shows": "A curved stone kerb carrying a barrel trap, a crate, a cask, bottles and a jug.",
+   "ours": [
+    7,
+    4.4,
+    10,
+    6.8
+   ],
+   "render": 2,
+   "there": "Casks on a rack and a basket stack on a plank deck.",
+   "says": "Study richer: ours has no curved stone kerb, barrel trap, crate or jugs.",
+   "score": 50
+  }
+ ],
+ "whole_sha": "c2b2cb333ddfccc24d1c2c8492f4bc532d620bcf268024af967ec06588194799"
+}

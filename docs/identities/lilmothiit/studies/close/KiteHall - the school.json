@@ -1,0 +1,185 @@
+{
+ "leave": "pine trees in the drawing; coats (no clothes are made); slates, which are goods",
+ "study_sha": "497db872bee4e104a93a4a4a67a5674588148899fe99a3970c7b581218fead6e",
+ "renders": [
+  "kite-hall--the-school.jpg"
+ ],
+ "renders_sha": [
+  "0e53f9c6f15b9c26923542357c39053200a0013396b7b8cfd8b1e8f239d804af"
+ ],
+ "whole": {
+  "says": "the room's ribs, cord, mats and stumps are there; the study is much richer in wall drawing, masks, roots, plaster relief, plaster benches and the small things of a used school",
+  "score": 58
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "heavy timber ribs, a cord of paper foxes with shadows, fallen plaster showing clay, fine roots",
+   "ours": [
+    0,
+    0,
+    3,
+    3
+   ],
+   "render": 1,
+   "there": "paper foxes on a twisted cord, a post, a pole, patched plaster",
+   "says": "the paper foxes cast no shadow and read as camels, the roots are absent and the fallen plaster is a flat print with no broken edge",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "curved rib and two beams crossing, paper foxes on a cord, peeling plaster, roots",
+   "ours": [
+    2.5,
+    0,
+    5.2,
+    3
+   ],
+   "render": 1,
+   "there": "paper foxes on a cord over patched plaster, a post and pole",
+   "says": "timbers are thinner, the plaster damage is flat blotches with no lifted edges, and the foxes lack bushy tails and ears",
+   "score": 70
+  },
+  {
+   "square": "A3",
+   "shows": "a paper lantern hung on an iron rod, ribs and beams, paper foxes, roots",
+   "ours": [
+    6.8,
+    0,
+    9,
+    2.6
+   ],
+   "render": 1,
+   "there": "a post, a pole, three paper foxes, patched plaster, only the underside of a lamp at the frame edge",
+   "says": "ours lacks the roots; the last fox on the cord is a broken half shape; the lamp is cut by the frame and seen only as a rim",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "two great weathered beams, cracked plaster, a mass of roots breaking through",
+   "ours": [
+    7.6,
+    0,
+    10,
+    3
+   ],
+   "render": 1,
+   "there": "a post, a pole, plaster patches, the lamp rim",
+   "says": "the study's mass of roots breaking through the wall is absent; ours has a flat dark spot",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "cracked plaster fallen from clay, carved wooden toy beasts on a plaster bench, roots, a post",
+   "ours": [
+    0,
+    3,
+    2.5,
+    6.8
+   ],
+   "render": 1,
+   "there": "a post, a bolster on a brown bench, a red cushion, cracked wall",
+   "says": "no carved toys, the bench is a smeared brown log shape instead of worn plaster, and no roots",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "a charcoal wall drawing of foxes, hill and tally marks, a low round table with scroll, ink and quill",
+   "ours": [
+    3.6,
+    2.7,
+    6.5,
+    7
+   ],
+   "render": 1,
+   "there": "a round low table with two pots, a chest, flat blotch paintings on the wall",
+   "says": "the study's drawing is rich line work; ours is unreadable flat blobs, dashes and crescents, and the table lacks scroll, ink and quill",
+   "score": 35
+  },
+  {
+   "square": "B3",
+   "shows": "five carved painted fox masks on a rail, coats on a peg rail, toys and books on a bench",
+   "ours": [
+    6.1,
+    2.7,
+    8.2,
+    5.4
+   ],
+   "render": 1,
+   "there": "five small mask slivers on a rail, patterned cloths on a second rail",
+   "says": "the masks are flat edge-on slivers with no face, ears or relief; cloths are stiff folded planes",
+   "score": 45
+  },
+  {
+   "square": "B4",
+   "shows": "broken plaster, a post, a rag doll and bound books on a bench",
+   "ours": [
+    7.3,
+    4.5,
+    10,
+    7.6
+   ],
+   "render": 1,
+   "there": "a brown bench with scratch marks, a red cushion, cracked wall",
+   "says": "no doll or books on the bench, which is a shapeless brown mass with a stretched texture",
+   "score": 45
+  },
+  {
+   "square": "C1",
+   "shows": "a plaster bench with worn edge, a flute, litter and flakes on the floor, a fringed mat",
+   "ours": [
+    0,
+    5.8,
+    3,
+    8.6
+   ],
+   "render": 1,
+   "there": "a brown bench with a bolster, blotched floor, a few leaves, a stump",
+   "says": "the study's bench has a plaster lip and broken edges with flaked debris at its foot; ours is a soft smeared roll and the floor is a flat blot texture",
+   "score": 50
+  },
+  {
+   "square": "C2",
+   "shows": "sawn stumps, slates, abacuses, coiled straw cushions, woven mats, a floor cushion",
+   "ours": [
+    2.1,
+    7,
+    5,
+    10
+   ],
+   "render": 1,
+   "there": "sawn stumps, a coiled rope cushion, red cushions, a woven mat",
+   "says": "stumps and mat are good; no abacuses, and the red cushions are flat folded sheets with holes in their shape",
+   "score": 65
+  },
+  {
+   "square": "C3",
+   "shows": "stumps with slates, abacuses, coiled cushions on fringed mats",
+   "ours": [
+    5,
+    7,
+    9,
+    10
+   ],
+   "render": 1,
+   "there": "stumps on a woven mat with patterned cushions",
+   "says": "stumps have a smeared stripe down one side, no abacuses stand by them, the mats' fringe is a few flat tags",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "a worn plaster bench, dry leaves and flakes drifted at its foot, a mat and stump",
+   "ours": [
+    7,
+    6,
+    10,
+    8.8
+   ],
+   "render": 1,
+   "there": "a brown bench, a stump, sparse leaves on a blotched floor",
+   "says": "the drift of leaves and flakes is a handful of flat leaves and the bench has no plaster edge",
+   "score": 50
+  }
+ ],
+ "whole_sha": "3fef775de640f86f3422d6685632f76dd7cddd5bb27c7e62edc5caa73a0ee2ad"
+}

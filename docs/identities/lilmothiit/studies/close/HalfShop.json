@@ -1,0 +1,187 @@
+{
+ "leave": "the desk on barrels: the held counter",
+ "study_sha": "d9331c4e3e78e1379cb13a4a7040553ae581df2fafca6ae42e8f2fbbb0a5dd89",
+ "renders": [
+  "lake-tavern--from-the-door.jpg",
+  "lake-tavern--from-the-back.jpg"
+ ],
+ "renders_sha": [
+  "cf4b0bd607b8304a1e52fd054e594cbb505c4cd50b789c003210f6b5fd0dcf0f",
+  "993d76bcbaa6fe2fbb8326b3fcede6fb088e842b9787f65ec9ab7852ea92b184"
+ ],
+ "whole": {
+  "says": "The domed stone room and hung skins are there, but the shelves are nearly bare, the frieze flat, the arches missing and the floor goods thin.",
+  "score": 55
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "A curved timber door frame filled with fine reed lattice panels, beside a mossy coursed stone arch.",
+   "ours": [
+    0,
+    0,
+    3.2,
+    4
+   ],
+   "render": 2,
+   "there": "Plank wall with battens and two hoop skins in front; no arch or reed panel.",
+   "says": "Study richer: ours door wall is flat planks with no curved frame, fine reed lattice panels or stone arch round it.",
+   "score": 50
+  },
+  {
+   "square": "A2",
+   "shows": "A moulded stone arch, a wooden beam end with lashed rope, a ribbed paper lantern, hoop-stretched skins on a twisted rope.",
+   "ours": [
+    4.8,
+    0,
+    8.2,
+    3.4
+   ],
+   "render": 1,
+   "there": "A lantern on a cord by a pole, big hoop skins, a flat coursed vault.",
+   "says": "Study richer: ours has no moulded stone arch and no lashed beam end or lashing rope at the lantern; the lantern is a faceted shell without fine ribs.",
+   "score": 60
+  },
+  {
+   "square": "A3",
+   "shows": "Two ropes of round-hoop frames with laced reptile hides, scaled detail, on a domed coursed-stone vault.",
+   "ours": [
+    5.6,
+    0,
+    9,
+    4.2
+   ],
+   "render": 2,
+   "there": "Several hoop skins of mixed size hung on cords from a pole, over the vault.",
+   "says": "Study richer: ours hides are flat smooth cut-outs with no scale relief, the hoops are faceted polygons, and there is no twisted rope run.",
+   "score": 65
+  },
+  {
+   "square": "A4",
+   "shows": "A deep stone arch of big voussoirs crossing the dome, a hooped hide and rope tie.",
+   "ours": [
+    7,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "Plain flat vault blocks, a pole, the frieze band edge.",
+   "says": "Study far richer: ours has no projecting arch of voussoirs crossing the dome, only flat wall texture.",
+   "score": 45
+  },
+  {
+   "square": "B1",
+   "shows": "A heavy plank door and frame with reed panels, a leaded lattice window, a stone pilaster with a carved cap, brass scales.",
+   "ours": [
+    0.8,
+    2.6,
+    6,
+    7
+   ],
+   "render": 2,
+   "there": "Plank door and wall with a small paper window in a plain grid.",
+   "says": "Study richer: ours lacks the stone pilaster with carved cap, the heavy moulded door frame, iron strap, reed panels and leaded lattice.",
+   "score": 50
+  },
+  {
+   "square": "B2",
+   "shows": "Curved wall with a relief frieze of running foxes on a moulded band, mossy ashlar, shelves of folded hides on brackets, boots, a bench with leather goods.",
+   "ours": [
+    3.8,
+    2.4,
+    6.2,
+    5.8
+   ],
+   "render": 1,
+   "there": "Faint painted-looking fox band, two bare thin shelves (one bottle), moss tufts, a niche.",
+   "says": "Study far richer: ours frieze is a flat faint decal rather than a relief in a moulded band, and the shelves are bare of folded hides, boots and leather.",
+   "score": 40
+  },
+  {
+   "square": "B3",
+   "shows": "Fox frieze over long bracketed shelves full of boots, belts, rolled skins, jugs, jars and stacked bowls.",
+   "ours": [
+    6,
+    2,
+    8.8,
+    5.4
+   ],
+   "render": 1,
+   "there": "Fox band, two empty thin shelves behind hoops, a lantern.",
+   "says": "Study far richer: ours shelves are empty, with no boots, belts, rolls, pots or bowls, and the frieze is flat.",
+   "score": 35
+  },
+  {
+   "square": "B4",
+   "shows": "Fox frieze, heavy bracketed shelf with jars, bottles, coiled rope, a woven basket of horns, a stone pier.",
+   "ours": [
+    0,
+    2.4,
+    2.8,
+    5.4
+   ],
+   "render": 1,
+   "there": "Two thin shelves with three candles and one jug, flat fox band, stone wall.",
+   "says": "Study far richer: ours has no jars, rope coil or basket of horns, plain stick brackets, flat frieze and no stone pier.",
+   "score": 35
+  },
+  {
+   "square": "C1",
+   "shows": "A plank door with an iron pull handle, reed panel, and the desk top on a hooped barrel (desk left out).",
+   "ours": [
+    0,
+    3,
+    3.2,
+    9.4
+   ],
+   "render": 2,
+   "there": "Plank door with battens, table edge.",
+   "says": "Desk on barrels left out; ours door has no iron pull handle, iron work or reed panel and reads as flat boards.",
+   "score": 60
+  },
+  {
+   "square": "C2",
+   "shows": "Plank desk on two hooped barrels (left out), knives and a ledger, a chest bench behind, a woven mat, cobbles, a sack.",
+   "ours": [
+    4.6,
+    5.8,
+    7.4,
+    9.6
+   ],
+   "render": 1,
+   "there": "A thin bamboo-topped table with a hide and bones, stool, mats, cobbles.",
+   "says": "Desk left out as held; behind it ours has no chest bench with leather goods or sack, and mats are fair.",
+   "score": 70
+  },
+  {
+   "square": "C3",
+   "shows": "A joined work bench with tools and a lamp, a basket, a sack, two round pots, a woven mat and a coiled pad on curved cobbles.",
+   "ours": [
+    5.6,
+    4.2,
+    10,
+    9.4
+   ],
+   "render": 2,
+   "there": "A loom frame, a sack, a small basket, stool, mat, cobbles.",
+   "says": "Study richer: ours has no joined work bench with tools and lamp, no coiled pad and fewer pots and baskets.",
+   "score": 65
+  },
+  {
+   "square": "C4",
+   "shows": "A shelf with a coiled rope, two large coiled baskets full of horns, a clay pot, a stone pier.",
+   "ours": [
+    7.8,
+    4.6,
+    10,
+    8.8
+   ],
+   "render": 2,
+   "there": "A sack and one small patterned basket under a candle niche.",
+   "says": "Study far richer: ours has no large coiled baskets of horns, no coiled rope on a shelf and no stone pier.",
+   "score": 35
+  }
+ ],
+ "whole_sha": "fbe90560fc4718c53829c3511cb015bbf95032388d90d3a38a5c7d3e9ab0db33"
+}

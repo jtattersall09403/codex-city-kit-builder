@@ -1,0 +1,185 @@
+{
+ "leave": "the side cave with eggs, which is in the dry room",
+ "study_sha": "c52f060e9a2cf7b5d0af0ee4789ed6c9375037e3edee441e89bc8639fb78e008",
+ "renders": [
+  "mould-halls--under-the-backbone.jpg"
+ ],
+ "renders_sha": [
+  "2cd2966000be09a96d6729a5547868752cb14a55bf4b1b8fe4d6ffb28262962b"
+ ],
+ "whole": {
+  "says": "Study is far richer: ours is a clean regular corridor of repeated pole ribs on smooth wall and floor, without niches, nest, roots or floor litter",
+  "score": 40
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "A thick aged rib with rope lashing, a line of paper tags and teeth, roots on cracked dark earth",
+   "ours": [
+    1.5,
+    0.5,
+    4.2,
+    4.4
+   ],
+   "render": 1,
+   "there": "faceted ribs, string with leaf flags",
+   "says": "Study is richer: ribs read as wrapped wood poles with no bone form, no lashing, roots, teeth or paper tags; string of small leaves only",
+   "score": 45
+  },
+  {
+   "square": "A2",
+   "shows": "Ribs jointing into knobbed vertebrae of the spine, hanging roots between, earth",
+   "ours": [
+    3,
+    0,
+    5.3,
+    3.3
+   ],
+   "render": 1,
+   "there": "ribs and faceted spine blocks",
+   "says": "Study is richer: ribs do not joint into knobbed vertebrae, spine is faceted blocks, no hanging roots",
+   "score": 40
+  },
+  {
+   "square": "A3",
+   "shows": "Spine vertebrae with processes, ribs seated in sockets, roots, tag line",
+   "ours": [
+    4.4,
+    0,
+    7,
+    3.3
+   ],
+   "render": 1,
+   "there": "stacked spine blocks with spikes",
+   "says": "Study is far richer: the spine is a stack of angular blocks with blade spikes, not jointed pitted vertebrae with sockets; no roots",
+   "score": 35
+  },
+  {
+   "square": "A4",
+   "shows": "A rib and a broken rib end, rope lashing with tags, a branching root on rough earth",
+   "ours": [
+    7.3,
+    0,
+    10,
+    3.4
+   ],
+   "render": 1,
+   "there": "rib, stick strut, flag string",
+   "says": "Study is richer: no broken rib end, lashing or root; a flat angular dark stick and a string that ends in mid air",
+   "score": 35
+  },
+  {
+   "square": "B1",
+   "shows": "A carved wall niche with a clay oil lamp and flame between ribs, a small jar niche below",
+   "ours": [
+    0.5,
+    3.3,
+    3.5,
+    6.6
+   ],
+   "render": 1,
+   "there": "two ribs on a painted flat wall",
+   "says": "Study far richer: no carved niche or oil lamp; wall is flat plaster with drawn hatch marks",
+   "score": 30
+  },
+  {
+   "square": "B2",
+   "shows": "The far gallery opening to a shaft of daylight, more ribs beyond, rubble, water, a lamp",
+   "ours": [
+    4,
+    3.6,
+    6.2,
+    6.6
+   ],
+   "render": 1,
+   "there": "far ribs and hanging lantern",
+   "says": "Study is richer: far end is the same ribs repeated to a flat stop, no opening into a rough chamber, rubble or roots",
+   "score": 50
+  },
+  {
+   "square": "B3",
+   "shows": "Ribs, a string of fangs and tags, lamp niches, a jar niche, a lantern on a crate",
+   "ours": [
+    5.8,
+    3,
+    8.3,
+    6.6
+   ],
+   "render": 1,
+   "there": "rib row and one flag string",
+   "says": "Study far richer: no lamp niches, jar niche, fang string or lantern on a crate; ribs are bent in flat segments",
+   "score": 30
+  },
+  {
+   "square": "B4",
+   "shows": "A rib, claw marks, a niche holding a clay jar, a side hollow",
+   "ours": [
+    7.9,
+    3.3,
+    10,
+    6.6
+   ],
+   "render": 1,
+   "there": "a rib on flat wall with scratches",
+   "says": "Study far richer: no jar niche or side hollow, claw marks are painted lines with no depth",
+   "score": 25
+  },
+  {
+   "square": "C1",
+   "shows": "Rib feet sunk into banked earth, claw scratches, stones and debris",
+   "ours": [
+    0.8,
+    6,
+    3.3,
+    10
+   ],
+   "render": 1,
+   "there": "two straight poles against flat wall",
+   "says": "Study is richer: ribs stand as straight poles with no curve or banked earth at the foot, no debris",
+   "score": 35
+  },
+  {
+   "square": "C2",
+   "shows": "Wet mud floor with woven mats, a long bone, sticks, stones and puddles",
+   "ours": [
+    3,
+    6.2,
+    5.5,
+    10
+   ],
+   "render": 1,
+   "there": "flat floor with lumps round each rib foot",
+   "says": "Study far richer: flat smooth floor with the same stone lump at every foot; no mats, bones, sticks or wet relief",
+   "score": 25
+  },
+  {
+   "square": "C3",
+   "shows": "Muddy floor with puddles, lantern crate, bones, stones and shards",
+   "ours": [
+    5,
+    6.2,
+    7.3,
+    10
+   ],
+   "render": 1,
+   "there": "flat floor and row of stone lumps",
+   "says": "Study far richer: no crate lantern, bones, shards or uneven mud; lumps repeat in a regular line",
+   "score": 25
+  },
+  {
+   "square": "C4",
+   "shows": "A side hollow with a twig nest of eggs, a rib foot, a boulder, bones",
+   "ours": [
+    7.3,
+    6.2,
+    10,
+    10
+   ],
+   "render": 1,
+   "there": "poles on a flat scratched wall",
+   "says": "Study far richer: no egg nest hollow, boulder or bones",
+   "score": 15
+  }
+ ],
+ "whole_sha": "d42e8ae63b2acf11e61943e8e9d803d050993e7a7d66e72933bc4bf19054e328"
+}

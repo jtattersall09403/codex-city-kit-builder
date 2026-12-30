@@ -24,7 +24,7 @@ for s in json.loads((HERE/"scenes.json").read_text())["scenes"]:
         q = out/n.replace("'", "")
         Image.open(f).convert("RGB").resize((1280, 720), Image.LANCZOS).save(q, quality=80)
         t = lambda p: "="+",".join(f"{x:.2f}" for x in p)
-        row = ["--room", v["room"]] if v.get("room") else ["--eye"+t(v["eye"]), "--look"+t(v["look"]), "--origin="+f"{o[0]*land.U},{o[1]*land.U}"]
+        row = ["--room", v["room"]] if v.get("room") else ["--eye"+t(v["eye"]), "--look"+t(v["look"]), "--origin=0,0"]
         r = subprocess.run([sys.executable, str(ROOT/"tools/handover.py"), "add", "show-lilmothiit", "--picture", str(q.relative_to(ROOT)), *row, "--what", f"{s['title']}: {v['name']}"], capture_output=True, text=True, cwd=ROOT)
         if r.returncode:
             print(n, (r.stdout+r.stderr).strip()[-300:])

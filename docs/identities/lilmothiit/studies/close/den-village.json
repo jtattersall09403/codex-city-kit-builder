@@ -1,0 +1,189 @@
+{
+ "leave": "shingle-like square leaves: ours are the big dry leaves the places name; the mouths' round openings",
+ "study_sha": "771ca67f711ef65455a2578546486216a70e28def4174f8eab71a362318d9693",
+ "renders": [
+  "den-village--from-the-path.jpg",
+  "den-village--at-the-great-door.jpg",
+  "den-village--the-fallen-dome.jpg"
+ ],
+ "renders_sha": [
+  "75a1d720c29bc84e5118ec47474c9c1f4bbc4dec71412bffe635d53d61d8105e",
+  "3341921e94aabef053dd82b1abcdd592595052e3eb835e16a327c7cc7421a923",
+  "86a2fdb0c774cead88252e17eed2b311b8b6030240fb314a8107a7a05f13ea1c"
+ ],
+ "whole": {
+  "says": "The study is a ring of six leaf-roofed, deeply turfed huts with carved doorways and lines between; ours shows two huts and a holed mound, spread thin, with smooth flat mounds and card leaves.",
+  "score": 65
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "trees; the tip of a curled roof finial of bound leaves and a roof edge",
+   "ours": [
+    0,
+    2.5,
+    1.2,
+    4
+   ],
+   "render": 1,
+   "there": "a curved horn finial of wrapped reed with cord bands on a flat-planed roof cap",
+   "says": "Study's finial is a full curl of leaves over fine roof; ours is a stubby hook and the roof under it is large flat facets.",
+   "score": 70
+  },
+  {
+   "square": "A2",
+   "shows": "trees; a curled finial twisted from leaves over a roof of fine overlapping leaves",
+   "ours": [
+    4.3,
+    2.5,
+    5.8,
+    4.4
+   ],
+   "render": 1,
+   "there": "a hook finial on the great hut's roof of long painted leaves",
+   "says": "Study's roof has crisp overlapping leaves and the finial is twisted out of them; ours leaves are flat printed cards and the hook is a separate smooth horn.",
+   "score": 70
+  },
+  {
+   "square": "A3",
+   "shows": "trees and palms; the tip of a curled finial",
+   "ours": [
+    3.0,
+    4.1,
+    3.8,
+    5.2
+   ],
+   "render": 1,
+   "there": "a small hut's finial, a straight stub post, behind the drying rack",
+   "says": "Study shows a curl; ours reads as a plain cut post with no curl.",
+   "score": 50
+  },
+  {
+   "square": "A4",
+   "shows": "trees; a large curled finial and leaf roof of the right-hand hut",
+   "ours": [
+    0,
+    2.6,
+    2,
+    4.6
+   ],
+   "render": 1,
+   "there": "left hut's finial and roof cap",
+   "says": "Study's curl sits on a roof of thick shingle leaves; ours roof cap is bare flat facets with leaf print, little depth.",
+   "score": 55
+  },
+  {
+   "square": "B1",
+   "shows": "two hut mouths: carved scroll lintels, ringed painted posts, round hooped openings, turf mounds thick with grass and flowers",
+   "ours": [
+    3.6,
+    0.3,
+    9.7,
+    10
+   ],
+   "render": 2,
+   "there": "great door: two posts with claw-like bundles, rope bindings, curled beam, hung cloth, plank door, on a faceted earth porch",
+   "says": "Posts and beam are as rich as the study; the earth porch round the door is a smooth folded shell with sharp facets and no turf, ferns or flowers.",
+   "score": 72
+  },
+  {
+   "square": "B2",
+   "shows": "the great hut: full leaf roof, shaggy turf wall, carved lintel and posts round a hooped mouth, strings of hung tags",
+   "ours": [
+    3.6,
+    3,
+    6.6,
+    6
+   ],
+   "render": 1,
+   "there": "great hut with leaf thatch, turf skirt, porch, tag line, barrel and table",
+   "says": "Ours has thatch and porch, but the turf wall is a smooth painted cone with sparse tufts where the study's is shaggy and flowered; leaves lie flat.",
+   "score": 70
+  },
+  {
+   "square": "B3",
+   "shows": "a small hut with mouth and finial, a skin on a pole frame, the edge of the fallen dome",
+   "ours": [
+    2.6,
+    3.8,
+    4.6,
+    6.1
+   ],
+   "render": 1,
+   "there": "drying frame with a woven striped blanket, posts, barrel; the small hut mostly hidden",
+   "says": "The frame is well made; the small hut behind has no readable mouth, mound or leaf roof, only a flat cone tip.",
+   "score": 55
+  },
+  {
+   "square": "B4",
+   "shows": "the fallen dome with bare ribs and half its leaf roof, tag line, a hut mouth with carved lintel and posts",
+   "ours": [
+    2.5,
+    2.3,
+    8.8,
+    7.9
+   ],
+   "render": 3,
+   "there": "the fallen dome: an oval hole in a turf mound showing lashed bent ribs",
+   "says": "Ribs are good; no leaf roof left on it, no broken edge of thatch, the rim is a hard polygon cut and the floor nearly empty; no door with lintel beside it.",
+   "score": 65
+  },
+  {
+   "square": "C1",
+   "shows": "ferns, grass, leaf litter and muddy path",
+   "ours": [
+    0,
+    7,
+    2.5,
+    10
+   ],
+   "render": 1,
+   "there": "tall reed grass and grey rocks",
+   "says": "Ground and plants only, the game's own stand-ins: not counted.",
+   "score": null
+  },
+  {
+   "square": "C2",
+   "shows": "mud, puddles, leaves, stones at the pool edge",
+   "ours": [
+    2,
+    6.5,
+    5,
+    9
+   ],
+   "render": 1,
+   "there": "pool bank with stones and lily pads",
+   "says": "Bare ground, water and stand-in plants: not counted.",
+   "score": null
+  },
+  {
+   "square": "C3",
+   "shows": "grasses, fern, round-leaf plants, stones, litter",
+   "ours": [
+    0,
+    6,
+    4,
+    9
+   ],
+   "render": 1,
+   "there": "grass clumps and stones on the bank",
+   "says": "Stand-in plants and bare ground: not counted.",
+   "score": null
+  },
+  {
+   "square": "C4",
+   "shows": "tall grasses and white flowers at the pool edge",
+   "ours": [
+    7.5,
+    6,
+    10,
+    8
+   ],
+   "render": 1,
+   "there": "bank, grass, lily pads",
+   "says": "Stand-in plants, bare ground and water: not counted.",
+   "score": null
+  }
+ ],
+ "whole_sha": "e7ebb1da886e05b5199a5e8b3cd4c9d729eefd62162fad8cb58be23c41b18a81"
+}

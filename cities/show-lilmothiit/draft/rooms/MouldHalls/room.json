@@ -62,6 +62,7 @@
   "why": "no lamp burns, and he can see"
  },
  "operator": "free",
+ "ref_frame": "metres-ccw",
  "arrival": [
   1.143,
   -9.651,
@@ -1195,7 +1196,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1209,7 +1210,7 @@
     3.855,
     1.2
    ],
-   "yaw": -4.21159,
+   "yaw": -2.07159,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1224,7 +1225,7 @@
     4.129,
     1.95
    ],
-   "yaw": -4.90972,
+   "yaw": -1.37346,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1239,7 +1240,7 @@
     2.294,
     2.7
    ],
-   "yaw": -5.60786,
+   "yaw": -0.67533,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1254,7 +1255,7 @@
     -2.731,
     1.95
    ],
-   "yaw": -7.00412,
+   "yaw": 0.72093,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1269,7 +1270,7 @@
     -3.561,
     2.7
    ],
-   "yaw": -7.70225,
+   "yaw": 1.41907,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1284,7 +1285,7 @@
     -3.774,
     1.2
    ],
-   "yaw": -8.40038,
+   "yaw": 2.1172,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1299,7 +1300,7 @@
     -1.347,
     1.95
    ],
-   "yaw": -9.09851,
+   "yaw": 2.81533,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1314,7 +1315,7 @@
     3.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1328,7 +1329,7 @@
     5.142,
     1.2
    ],
-   "yaw": -3.79159,
+   "yaw": -2.49159,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1343,7 +1344,7 @@
     4.747,
     2.7
    ],
-   "yaw": -5.58679,
+   "yaw": -0.6964,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1358,7 +1359,7 @@
     0.137,
     1.95
    ],
-   "yaw": -7.38198,
+   "yaw": 1.0988,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1373,7 +1374,7 @@
     0.604,
     2.7
    ],
-   "yaw": -8.27958,
+   "yaw": 1.9964,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1388,7 +1389,7 @@
     14.4,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1402,7 +1403,7 @@
     18.632,
     1.2
    ],
-   "yaw": -4.01159,
+   "yaw": -2.27159,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1417,7 +1418,7 @@
     16.204,
     1.95
    ],
-   "yaw": -5.94488,
+   "yaw": -0.3383,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1432,7 +1433,7 @@
     13.645,
     2.7
    ],
-   "yaw": -6.4282,
+   "yaw": 0.14502,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1447,7 +1448,7 @@
     9.476,
     1.95
    ],
-   "yaw": -7.39485,
+   "yaw": 1.11166,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1462,7 +1463,7 @@
     9.219,
     2.7
    ],
-   "yaw": -7.87817,
+   "yaw": 1.59498,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1477,7 +1478,7 @@
     11.38,
     1.95
    ],
-   "yaw": -8.84481,
+   "yaw": 2.56163,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-0"
@@ -1492,7 +1493,7 @@
     13.911,
     2.7
    ],
-   "yaw": -9.32813,
+   "yaw": 3.04495,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:mould-shelf-1"
@@ -1507,7 +1508,7 @@
     5.4,
     0.46
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1521,7 +1522,7 @@
     3.123,
     2.08
    ],
-   "yaw": -3.38874,
+   "yaw": -2.89444,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls",
    "item": "lilmothiit-den:hung-tuft"
@@ -1536,7 +1537,7 @@
     5.4,
     0.46
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1550,7 +1551,7 @@
     -7.562,
     0.541
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1564,7 +1565,7 @@
     1.539,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1578,7 +1579,7 @@
     8.617,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1592,7 +1593,7 @@
     8.085,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1606,7 +1607,7 @@
     2.879,
     0.23
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1620,7 +1621,7 @@
     16.89,
     0.876
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1634,7 +1635,7 @@
     -10.8,
     1.0
    ],
-   "yaw": -1.6208,
+   "yaw": 1.6208,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1648,7 +1649,7 @@
     25.4,
     1.7
    ],
-   "yaw": 1.6208,
+   "yaw": -1.6208,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   },
@@ -1662,7 +1663,7 @@
     5.4,
     0.46
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/MouldHalls"
   }

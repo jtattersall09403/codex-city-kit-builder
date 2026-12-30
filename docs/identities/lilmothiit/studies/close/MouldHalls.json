@@ -1,0 +1,187 @@
+{
+ "leave": "the picture's darkness",
+ "study_sha": "512f2b7fcbf51627882e27c1ea8ea23dd025df931d1868ea781c8b920ba10094",
+ "renders": [
+  "mould-halls--the-coast-on-the-wall.jpg",
+  "mould-halls--the-first-hall.jpg"
+ ],
+ "renders_sha": [
+  "c799addaa61727b839c0e165c69c312b6ba0cd0426e5e1eb11ecb7a765c5de10",
+  "6fd1f7cee80c066e7b0dbe00b073b5a2abbbbbbc2daedee456de8ec8e68e114b"
+ ],
+ "whole": {
+  "says": "Study is far richer: ours has no earthen bank round the pool, a crude ribbon map, hardly any hanging roots and flat evenly spattered mould",
+  "score": 45
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Curved timber rib crossed by two poles; matted mould patches with fine pale branching filaments and hanging tufts; dry roots; cracked earth",
+   "ours": [
+    0,
+    0,
+    3,
+    3.3
+   ],
+   "render": 2,
+   "there": "rib, poles, flat mould decal on wall",
+   "says": "Study is richer: dome ours has no hanging roots or branching filament tufts, mould is a flat printed layer and the earth has no cracks or relief",
+   "score": 55
+  },
+  {
+   "square": "A2",
+   "shows": "Rib and poles with thick bundles of dark roots hanging from the dome, pale branching filaments, mould mats, cracked earth",
+   "ours": [
+    2.5,
+    0,
+    5,
+    3.3
+   ],
+   "render": 2,
+   "there": "ribs, ring poles, flat mould decal",
+   "says": "Study is richer: the bundles of hanging roots and fluffy mould are missing; ours has flat mould and repeated comb scratches",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "Upright, ring pole and curved rib; hanging root threads; fluffy mould clumps; shelf fungi at the foot",
+   "ours": [
+    5,
+    0,
+    7.5,
+    3.3
+   ],
+   "render": 2,
+   "there": "rib, ring pole, a few bent stick roots",
+   "says": "Study is richer: ours roots are a few bent square-section sticks, not root threads; mould has no body; no shelf fungi",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "Rib and poles lashed, dense hanging roots and thick root strands over cracked earth, mould mats",
+   "ours": [
+    7,
+    0,
+    10,
+    3.3
+   ],
+   "render": 2,
+   "there": "ribs, poles, two forked sticks",
+   "says": "Study is richer: two forked sticks stand in for dense hanging roots; wall has repeated comb marks and no cracked relief",
+   "score": 40
+  },
+  {
+   "square": "B1",
+   "shows": "Heavy plank rail with a row of projecting pegs, large bracket fungi, mould mats, roots, a fallen jar",
+   "ours": [
+    0,
+    3.8,
+    3,
+    7
+   ],
+   "render": 1,
+   "there": "thin peg pole, shelf trough, jar, fungus wedges on post",
+   "says": "Study is richer: peg rail is a thin lath with tiny pegs, not a heavy plank; bracket fungi are flat hard wedges; no roots",
+   "score": 50
+  },
+  {
+   "square": "B2",
+   "shows": "Peg rail between uprights, clusters of bracket fungi, hanging roots, jars and crocks standing on a bank",
+   "ours": [
+    3,
+    2.5,
+    5.8,
+    6.2
+   ],
+   "render": 2,
+   "there": "pole, niche shelf with bottles, jars, fungus on post",
+   "says": "Study is richer: rail has no pegs, brackets are flat blades edge on, no hanging roots, mould has no fluffy depth",
+   "score": 60
+  },
+  {
+   "square": "B3",
+   "shows": "A coast map scored finely into the earth wall with glowing outlines, rivers, drawn mountains and marks; fungi and jars around",
+   "ours": [
+    4,
+    3.3,
+    7,
+    6.3
+   ],
+   "render": 1,
+   "there": "flat pale ribbon lines and rings floating over mould",
+   "says": "Study far richer: the coast map is a handful of thick twisted ribbons and rings with no coastline, no drawn hills, no incised lines on a cleared earth panel",
+   "score": 20
+  },
+  {
+   "square": "B4",
+   "shows": "A rough earth tunnel arch of real thickness with roots, opening on further arched halls grown with mould",
+   "ours": [
+    1.4,
+    3.3,
+    3.2,
+    6.5
+   ],
+   "render": 2,
+   "there": "a flat arched porch with a water-like painted band",
+   "says": "Study far richer: our doorway is a thin smooth arched hood with a streaked band that reads as falling water; no rough earth thickness, roots or view of further arches",
+   "score": 30
+  },
+  {
+   "square": "C1",
+   "shows": "Rounded earthen bank kerb with a tipped jar, bones, a fringed woven mat draped over the edge",
+   "ours": [
+    0,
+    6,
+    2.5,
+    8.3
+   ],
+   "render": 1,
+   "there": "plain flat ledge slab with a standing jar",
+   "says": "Study is richer: ours bank is a short straight plank-like slab, no rounded earth kerb, mat, tipped jar or bones",
+   "score": 40
+  },
+  {
+   "square": "C2",
+   "shows": "Earthen bank kerb with stones and a lumpy edge curving along the pool, mat end and litter on it",
+   "ours": [
+    2,
+    6,
+    4.5,
+    8
+   ],
+   "render": 1,
+   "there": "water meets the wall; hanging jar and shelf",
+   "says": "Study is richer: there is no bank kerb here at all, the wall drops straight into the water, and the jar beside the shelf floats unsupported",
+   "score": 10
+  },
+  {
+   "square": "C3",
+   "shows": "Rocky bank edge with potsherds, sticks and jars along the pool",
+   "ours": [
+    4.5,
+    6,
+    7.5,
+    8
+   ],
+   "render": 1,
+   "there": "water meets the wall; a bench",
+   "says": "Study is richer: no rocky bank, potsherds or jars; the wall goes straight into the pool",
+   "score": 5
+  },
+  {
+   "square": "C4",
+   "shows": "Channel running out of the hall between two rocky banks into the passage",
+   "ours": [
+    1.3,
+    4.8,
+    3.2,
+    7
+   ],
+   "render": 2,
+   "there": "flat floor slab through the arched porch",
+   "says": "Study is richer: no rocky banks on either side of the channel, only a flat plate under the arch",
+   "score": 30
+  }
+ ],
+ "whole_sha": "24ceb10232cf8f5806fdfe78f01ef6e2903dc9ee73f0c863f51e9e11d434fdaf"
+}

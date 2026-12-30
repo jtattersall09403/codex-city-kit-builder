@@ -46,6 +46,7 @@
   "why": "the other half fell in the lake"
  },
  "operator": "the hide buyer",
+ "ref_frame": "metres-ccw",
  "arrival": [
   1.5,
   0.08,
@@ -672,7 +673,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/HalfShop"
   },
@@ -686,7 +687,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/HalfShop"
   },
@@ -700,7 +701,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/HalfShop"
   },
@@ -714,7 +715,7 @@
     -1.07,
     0.0
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "show-lilmothiit/HalfShop"
   },
@@ -728,7 +729,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/HalfShop"
   }

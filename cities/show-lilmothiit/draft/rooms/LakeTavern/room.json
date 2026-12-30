@@ -62,6 +62,7 @@
   "why": "a stair in a tavern's floor goes down into somebody else's house"
  },
  "operator": "the tavern-keeper",
+ "ref_frame": "metres-ccw",
  "arrival": [
   -3.53,
   0.0,
@@ -998,7 +999,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1012,7 +1013,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1026,7 +1027,7 @@
     0.349,
     6.261
    ],
-   "yaw": -3.09195,
+   "yaw": 3.09195,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1041,7 +1042,7 @@
     0.666,
     6.242
    ],
-   "yaw": -0.48523,
+   "yaw": 0.48523,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-weed"
@@ -1056,7 +1057,7 @@
     1.029,
     6.228
    ],
-   "yaw": -2.45084,
+   "yaw": 2.45084,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1071,7 +1072,7 @@
     1.427,
     6.221
    ],
-   "yaw": -0.29255,
+   "yaw": 0.29255,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1086,7 +1087,7 @@
     1.98,
     6.228
    ],
-   "yaw": -1.40706,
+   "yaw": 1.40706,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1101,7 +1102,7 @@
     2.29,
     6.24
    ],
-   "yaw": -5.2381,
+   "yaw": -1.04509,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-tuft"
@@ -1116,7 +1117,7 @@
     2.776,
     6.271
    ],
-   "yaw": -5.06539,
+   "yaw": -1.2178,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1131,7 +1132,7 @@
     0.306,
     6.265
    ],
-   "yaw": -2.2144,
+   "yaw": 2.2144,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1146,7 +1147,7 @@
     0.68,
     6.241
    ],
-   "yaw": -5.92467,
+   "yaw": -0.35852,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1161,7 +1162,7 @@
     1.121,
     6.225
    ],
-   "yaw": -1.97978,
+   "yaw": 1.97978,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1176,7 +1177,7 @@
     1.529,
     6.22
    ],
-   "yaw": -2.94249,
+   "yaw": 2.94249,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-fern"
@@ -1191,7 +1192,7 @@
     1.84,
     6.224
    ],
-   "yaw": -5.10115,
+   "yaw": -1.18204,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1206,7 +1207,7 @@
     2.221,
     6.236
    ],
-   "yaw": -5.87261,
+   "yaw": -0.41058,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1221,7 +1222,7 @@
     2.752,
     6.269
    ],
-   "yaw": -0.17057,
+   "yaw": 0.17057,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-fern"
@@ -1236,7 +1237,7 @@
     0.32,
     6.263
    ],
-   "yaw": -4.65411,
+   "yaw": -1.62907,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1251,7 +1252,7 @@
     0.656,
     6.243
    ],
-   "yaw": -1.801,
+   "yaw": 1.801,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1266,7 +1267,7 @@
     1.16,
     6.224
    ],
-   "yaw": -4.92737,
+   "yaw": -1.35581,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1281,7 +1282,7 @@
     1.548,
     6.221
    ],
-   "yaw": -2.80761,
+   "yaw": 2.80761,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1296,7 +1297,7 @@
     1.868,
     6.224
    ],
-   "yaw": -1.52922,
+   "yaw": 1.52922,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1311,7 +1312,7 @@
     2.291,
     6.24
    ],
-   "yaw": -3.02729,
+   "yaw": 3.02729,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1326,7 +1327,7 @@
     2.709,
     6.266
    ],
-   "yaw": -4.75597,
+   "yaw": -1.52721,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1341,7 +1342,7 @@
     0.272,
     6.267
    ],
-   "yaw": -1.91227,
+   "yaw": 1.91227,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1356,7 +1357,7 @@
     1.159,
     6.224
    ],
-   "yaw": -2.62729,
+   "yaw": 2.62729,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1371,7 +1372,7 @@
     1.48,
     6.22
    ],
-   "yaw": -0.96214,
+   "yaw": 0.96214,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-weed"
@@ -1386,7 +1387,7 @@
     1.837,
     6.224
    ],
-   "yaw": -6.19223,
+   "yaw": -0.09096,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-weed"
@@ -1401,7 +1402,7 @@
     2.259,
     6.238
    ],
-   "yaw": -3.46312,
+   "yaw": -2.82007,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-fern"
@@ -1416,7 +1417,7 @@
     2.661,
     6.262
    ],
-   "yaw": -1.16319,
+   "yaw": 1.16319,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-eel"
@@ -1431,7 +1432,7 @@
     2.95,
     6.025
    ],
-   "yaw": -1.3297,
+   "yaw": 1.3297,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-fern"
@@ -1446,7 +1447,7 @@
     2.95,
     5.969
    ],
-   "yaw": -5.49228,
+   "yaw": -0.7909,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-gourd"
@@ -1461,7 +1462,7 @@
     2.95,
     5.955
    ],
-   "yaw": -5.65615,
+   "yaw": -0.62704,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-weed"
@@ -1476,7 +1477,7 @@
     2.95,
     5.971
    ],
-   "yaw": -4.92312,
+   "yaw": -1.36006,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:hung-weed"
@@ -1491,7 +1492,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1505,7 +1506,7 @@
     -0.75,
     4.47
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:cushion-orange"
@@ -1520,7 +1521,7 @@
     -0.2,
     4.47
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:cushion-brown"
@@ -1535,7 +1536,7 @@
     0.35,
     4.47
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern",
    "item": "lilmothiit-den:cushion-orange"
@@ -1550,7 +1551,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1564,7 +1565,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1578,7 +1579,7 @@
     0.0,
     -2.6
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1592,7 +1593,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1606,7 +1607,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1620,7 +1621,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1634,7 +1635,7 @@
     -3.27,
     4.0
    ],
-   "yaw": -1.5708,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1648,7 +1649,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   },
@@ -1662,7 +1663,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/LakeTavern"
   }

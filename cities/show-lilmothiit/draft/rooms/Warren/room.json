@@ -54,6 +54,7 @@
   "why": "a player who asks why a wall has roots on one side alone finds the kits' room"
  },
  "operator": "the digger who has made camp",
+ "ref_frame": "metres-ccw",
  "arrival": [
   -0.842,
   -8.451,
@@ -1535,7 +1536,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -1549,7 +1550,7 @@
     2.635,
     1.36
    ],
-   "yaw": -5.63736,
+   "yaw": -0.64582,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1564,7 +1565,7 @@
     3.037,
     1.36
    ],
-   "yaw": -1.80213,
+   "yaw": 1.80213,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -1579,7 +1580,7 @@
     -2.32,
     1.36
    ],
-   "yaw": -5.12593,
+   "yaw": -1.15726,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1594,7 +1595,7 @@
     -3.009,
     1.36
    ],
-   "yaw": -4.50765,
+   "yaw": -1.77554,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1609,7 +1610,7 @@
     -2.996,
     1.36
    ],
-   "yaw": -4.15739,
+   "yaw": -2.1258,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -1624,7 +1625,7 @@
     -2.356,
     1.36
    ],
-   "yaw": -4.35685,
+   "yaw": -1.92633,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -1639,7 +1640,7 @@
     1.846,
     2.578
    ],
-   "yaw": -1.47278,
+   "yaw": 1.47278,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1654,7 +1655,7 @@
     1.363,
     2.581
    ],
-   "yaw": -1.97175,
+   "yaw": 1.97175,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -1669,7 +1670,7 @@
     1.105,
     2.586
    ],
-   "yaw": -3.38874,
+   "yaw": -2.89444,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1684,7 +1685,7 @@
     0.51,
     2.581
    ],
-   "yaw": -4.35685,
+   "yaw": -1.92633,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -1699,7 +1700,7 @@
     -2.868,
     2.586
    ],
-   "yaw": -3.38874,
+   "yaw": -2.89444,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1714,7 +1715,7 @@
     -2.651,
     2.581
    ],
-   "yaw": -4.35685,
+   "yaw": -1.92633,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -1729,7 +1730,7 @@
     -2.367,
     2.556
    ],
-   "yaw": -3.60797,
+   "yaw": -2.67522,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1744,7 +1745,7 @@
     -2.048,
     2.588
    ],
-   "yaw": -4.51705,
+   "yaw": -1.76614,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1759,7 +1760,7 @@
     -1.684,
     2.559
    ],
-   "yaw": -3.25609,
+   "yaw": -3.0271,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -1774,7 +1775,7 @@
     -1.314,
     2.568
    ],
-   "yaw": -4.3531,
+   "yaw": -1.93008,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1789,7 +1790,7 @@
     3.192,
     2.42
    ],
-   "yaw": -4.35159,
+   "yaw": -1.93159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:fox-mask-0"
@@ -1804,7 +1805,7 @@
     -3.436,
     2.18
    ],
-   "yaw": -7.54159,
+   "yaw": 1.25841,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:fox-mask-1"
@@ -1819,7 +1820,7 @@
     0.0,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -1833,7 +1834,7 @@
     2.519,
     0.4
    ],
-   "yaw": -3.86159,
+   "yaw": -2.42159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-orange"
@@ -1848,7 +1849,7 @@
     3.172,
     0.4
    ],
-   "yaw": -4.12159,
+   "yaw": -2.16159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -1863,7 +1864,7 @@
     3.815,
     0.4
    ],
-   "yaw": -4.66159,
+   "yaw": -1.62159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-brown"
@@ -1878,7 +1879,7 @@
     1.903,
     0.4
    ],
-   "yaw": -5.76159,
+   "yaw": -0.52159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-orange"
@@ -1893,7 +1894,7 @@
     1.28,
     0.4
    ],
-   "yaw": -5.94159,
+   "yaw": -0.34159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -1908,7 +1909,7 @@
     -2.024,
     0.4
    ],
-   "yaw": -6.84159,
+   "yaw": 0.55841,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-brown"
@@ -1923,7 +1924,7 @@
     -3.035,
     0.4
    ],
-   "yaw": -7.20159,
+   "yaw": 0.91841,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-orange"
@@ -1938,7 +1939,7 @@
     2.6,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -1952,7 +1953,7 @@
     4.44,
     2.264
    ],
-   "yaw": -5.71928,
+   "yaw": -0.56391,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1967,7 +1968,7 @@
     4.148,
     2.28
    ],
-   "yaw": -0.47659,
+   "yaw": 0.47659,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -1982,7 +1983,7 @@
     3.877,
     2.275
    ],
-   "yaw": -4.3489,
+   "yaw": -1.93429,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -1997,7 +1998,7 @@
     3.463,
     2.263
    ],
-   "yaw": -6.22953,
+   "yaw": -0.05366,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -2012,7 +2013,7 @@
     2.6,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2026,7 +2027,7 @@
     -0.454,
     0.46
    ],
-   "yaw": 0.95,
+   "yaw": -0.95,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -2041,7 +2042,7 @@
     3.265,
     0.46
    ],
-   "yaw": -0.12,
+   "yaw": 0.12,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -2056,7 +2057,7 @@
     5.147,
     0.46
    ],
-   "yaw": -0.66,
+   "yaw": 0.66,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -2071,7 +2072,7 @@
     11.0,
     -0.75
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2085,7 +2086,7 @@
     12.882,
     1.238
    ],
-   "yaw": -0.992,
+   "yaw": 0.992,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -2100,7 +2101,7 @@
     12.906,
     1.252
    ],
-   "yaw": -5.89088,
+   "yaw": -0.39231,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -2115,7 +2116,7 @@
     12.827,
     1.236
    ],
-   "yaw": -0.4903,
+   "yaw": 0.4903,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2130,7 +2131,7 @@
     12.711,
     1.262
    ],
-   "yaw": -3.77713,
+   "yaw": -2.50606,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-weed"
@@ -2145,7 +2146,7 @@
     11.114,
     1.264
    ],
-   "yaw": -6.13737,
+   "yaw": -0.14582,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2160,7 +2161,7 @@
     10.489,
     1.252
    ],
-   "yaw": -0.37503,
+   "yaw": 0.37503,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -2175,7 +2176,7 @@
     10.11,
     1.258
    ],
-   "yaw": -0.02803,
+   "yaw": 0.02803,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2190,7 +2191,7 @@
     9.72,
     1.239
    ],
-   "yaw": -5.41599,
+   "yaw": -0.86719,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -2205,7 +2206,7 @@
     9.327,
     1.238
    ],
-   "yaw": -4.78961,
+   "yaw": -1.49357,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2220,7 +2221,7 @@
     9.143,
     1.261
    ],
-   "yaw": -6.02216,
+   "yaw": -0.26103,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2235,7 +2236,7 @@
     11.0,
     -0.75
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2249,7 +2250,7 @@
     -3.2,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2263,7 +2264,7 @@
     -1.54,
     2.116
    ],
-   "yaw": -3.60797,
+   "yaw": -2.67522,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2278,7 +2279,7 @@
     -1.391,
     2.148
    ],
-   "yaw": -4.51705,
+   "yaw": -1.76614,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2293,7 +2294,7 @@
     -1.468,
     2.119
    ],
-   "yaw": -3.25609,
+   "yaw": -3.0271,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -2308,7 +2309,7 @@
     -1.619,
     2.128
    ],
-   "yaw": -4.3531,
+   "yaw": -1.93008,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-tuft"
@@ -2323,7 +2324,7 @@
     -3.187,
     1.64
    ],
-   "yaw": -4.0304,
+   "yaw": -2.25278,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:hung-fern"
@@ -2338,7 +2339,7 @@
     -3.2,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2352,7 +2353,7 @@
     -4.878,
     0.22
    ],
-   "yaw": -0.59159,
+   "yaw": 0.59159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-orange"
@@ -2367,7 +2368,7 @@
     6.6,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2381,7 +2382,7 @@
     6.6,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2395,7 +2396,7 @@
     5.284,
     0.2
    ],
-   "yaw": -1.69159,
+   "yaw": 1.69159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -2410,7 +2411,7 @@
     5.366,
     0.2
    ],
-   "yaw": -0.89159,
+   "yaw": 0.89159,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren",
    "item": "lilmothiit-den:cushion-plain"
@@ -2425,7 +2426,7 @@
     -7.044,
     0.257
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2439,7 +2440,7 @@
     1.064,
     0.026
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2453,7 +2454,7 @@
     8.734,
     -0.43
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2467,7 +2468,7 @@
     15.195,
     -0.316
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2481,7 +2482,7 @@
     -0.771,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2495,7 +2496,7 @@
     7.721,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2509,7 +2510,7 @@
     3.348,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2523,7 +2524,7 @@
     -9.6,
     0.55
    ],
-   "yaw": -1.52,
+   "yaw": 1.52,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2537,7 +2538,7 @@
     16.2,
     0.35
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   },
@@ -2551,7 +2552,7 @@
     0.0,
     2.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/Warren"
   }
