@@ -1,0 +1,1115 @@
+{
+  "kit": "ayleid",
+  "anchor": [
+    0,
+    0
+  ],
+  "scenes": [
+    {
+      "id": "theatre",
+      "title": "The singers’ stair",
+      "peoples": [
+        "barsaebic"
+      ],
+      "review": true,
+      "line": "A broken bronze door behind the stage leads down to the last glowing keystone.",
+      "centre": [
+        0.0,
+        0.0
+      ],
+      "radius": 62,
+      "rooms": [
+        "KeystoneHall"
+      ],
+      "start": [
+        -2.5,
+        -5.2,
+        4.61,
+        25
+      ],
+      "hour": "dusk",
+      "water": 0.0,
+      "views": [
+        {
+          "name": "from the fens",
+          "eye": [
+            -25.0,
+            -26.0,
+            11.2
+          ],
+          "look": [
+            6.0,
+            4.0,
+            9.6
+          ],
+          "lens": 22
+        },
+        {
+          "name": "from the top row",
+          "eye": [
+            -12.5,
+            9.5,
+            10.4
+          ],
+          "look": [
+            4.0,
+            -6.0,
+            5.5
+          ],
+          "lens": 20
+        },
+        {
+          "name": "from the stage",
+          "eye": [
+            -2.5,
+            -5.2,
+            6.25
+          ],
+          "look": [
+            3.0,
+            9.0,
+            7.2
+          ],
+          "lens": 18
+        },
+        {
+          "name": "at the broken door",
+          "eye": [
+            3.4,
+            -1.6,
+            6.3
+          ],
+          "look": [
+            7.8,
+            -9.4,
+            6.3
+          ],
+          "lens": 24
+        },
+        {
+          "name": "from behind",
+          "eye": [
+            27.0,
+            21.0,
+            10.8
+          ],
+          "look": [
+            -4.0,
+            0.0,
+            9.5
+          ],
+          "lens": 22
+        },
+        {
+          "name": "down the stair",
+          "eye": [
+            0,
+            0.6,
+            1.65
+          ],
+          "look": [
+            0,
+            9,
+            -1.6
+          ],
+          "lens": 16,
+          "room": "KeystoneHall"
+        },
+        {
+          "name": "in the guard hall",
+          "eye": [
+            4.0,
+            17.6,
+            -4.3
+          ],
+          "look": [
+            12,
+            27,
+            -4.0
+          ],
+          "lens": 16,
+          "room": "KeystoneHall"
+        },
+        {
+          "name": "among the keystones",
+          "eye": [
+            9,
+            34.8,
+            -5.8
+          ],
+          "look": [
+            8.4,
+            52,
+            -5.2
+          ],
+          "lens": 17,
+          "room": "KeystoneHall"
+        },
+        {
+          "name": "from the tomb",
+          "eye": [
+            11.6,
+            64.6,
+            -4.3
+          ],
+          "look": [
+            6,
+            48,
+            -5.5
+          ],
+          "lens": 17,
+          "room": "KeystoneHall"
+        }
+      ],
+      "stands_for": [
+        "loriasel",
+        "mine-25-m68"
+      ],
+      "covers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        17,
+        28
+      ]
+    },
+    {
+      "id": "sculptor",
+      "title": "The court below the reeds",
+      "peoples": [
+        "barsaebic"
+      ],
+      "review": false,
+      "line": "Relic hunters sleep beside the sculptor’s tools at the foot of the light well.",
+      "centre": [
+        220.0,
+        0.0
+      ],
+      "radius": 62,
+      "rooms": [
+        "SculptorsCourt"
+      ],
+      "start": [
+        239.0,
+        -6.0,
+        0.922,
+        295
+      ],
+      "hour": "day",
+      "water": 0.0,
+      "views": [
+        {
+          "name": "over the stakes",
+          "eye": [
+            239.0,
+            -6.0,
+            5.9
+          ],
+          "look": [
+            220.0,
+            3.0,
+            6.0
+          ],
+          "lens": 22
+        },
+        {
+          "name": "the pillar heads",
+          "eye": [
+            253.0,
+            -26.0,
+            3.4
+          ],
+          "look": [
+            240.0,
+            -10.0,
+            3.2
+          ],
+          "lens": 24
+        },
+        {
+          "name": "into the well",
+          "eye": [
+            214.6,
+            6.6,
+            6.5
+          ],
+          "look": [
+            221.6,
+            -3.4,
+            1.2
+          ],
+          "lens": 18
+        },
+        {
+          "name": "at the foot",
+          "eye": [
+            220.6,
+            4.2,
+            1.85
+          ],
+          "look": [
+            220.0,
+            -5.4,
+            2.2
+          ],
+          "lens": 16
+        },
+        {
+          "name": "from the marsh",
+          "eye": [
+            188.0,
+            24.0,
+            3.6
+          ],
+          "look": [
+            224.0,
+            0.0,
+            6.6
+          ],
+          "lens": 28
+        },
+        {
+          "name": "down the shaft",
+          "eye": [
+            4.6,
+            -8.6,
+            7.4
+          ],
+          "look": [
+            6,
+            0.5,
+            1.2
+          ],
+          "lens": 14,
+          "room": "SculptorsCourt"
+        },
+        {
+          "name": "into the court",
+          "eye": [
+            6,
+            6.2,
+            1.65
+          ],
+          "look": [
+            5.6,
+            16,
+            2.2
+          ],
+          "lens": 15,
+          "room": "SculptorsCourt"
+        },
+        {
+          "name": "along the gallery",
+          "eye": [
+            -2.6,
+            8.0,
+            1.65
+          ],
+          "look": [
+            -4.6,
+            22,
+            1.3
+          ],
+          "lens": 17,
+          "room": "SculptorsCourt"
+        },
+        {
+          "name": "the workroom",
+          "eye": [
+            8.6,
+            27.0,
+            1.7
+          ],
+          "look": [
+            4,
+            34,
+            1.1
+          ],
+          "lens": 15,
+          "room": "SculptorsCourt"
+        },
+        {
+          "name": "the tomb",
+          "eye": [
+            23.2,
+            13.4,
+            0.3
+          ],
+          "look": [
+            30,
+            16.6,
+            -0.8
+          ],
+          "lens": 15,
+          "room": "SculptorsCourt"
+        }
+      ],
+      "stands_for": [
+        "ayleid-ruin-m15-m69",
+        "tribal-camp-m7-m80",
+        "joxhi"
+      ],
+      "covers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        15,
+        17,
+        18,
+        19,
+        22
+      ]
+    },
+    {
+      "id": "bath",
+      "title": "The flooded baths",
+      "peoples": [
+        "barsaebic"
+      ],
+      "review": true,
+      "line": "A swimmer can climb onto the ledges between dives and search for the bather’s ring.",
+      "centre": [
+        440.0,
+        0.0
+      ],
+      "radius": 62,
+      "rooms": [
+        "BathHalls"
+      ],
+      "start": [
+        443.4,
+        -19.5,
+        0.334,
+        350
+      ],
+      "hour": "dusk",
+      "water": 0.0,
+      "views": [
+        {
+          "name": "over the basin",
+          "eye": [
+            443.4,
+            -19.5,
+            4.6
+          ],
+          "look": [
+            438.5,
+            3.0,
+            1.2
+          ],
+          "lens": 20
+        },
+        {
+          "name": "at the altar",
+          "eye": [
+            430.8,
+            -10.6,
+            3.2
+          ],
+          "look": [
+            425.8,
+            0.6,
+            2.6
+          ],
+          "lens": 26
+        },
+        {
+          "name": "the wood on arches",
+          "eye": [
+            462.0,
+            -9.0,
+            2.0
+          ],
+          "look": [
+            478.0,
+            6.0,
+            4.4
+          ],
+          "lens": 24
+        },
+        {
+          "name": "under the last arch",
+          "eye": [
+            489.5,
+            -3.5,
+            1.7
+          ],
+          "look": [
+            472.0,
+            6.6,
+            3.2
+          ],
+          "lens": 24
+        },
+        {
+          "name": "the silted gate",
+          "eye": [
+            432.5,
+            22.5,
+            2.2
+          ],
+          "look": [
+            441.5,
+            14.5,
+            2.2
+          ],
+          "lens": 26
+        },
+        {
+          "name": "from the gallery",
+          "eye": [
+            -5.6,
+            8.4,
+            -1.35
+          ],
+          "look": [
+            3,
+            19,
+            -4.2
+          ],
+          "lens": 14,
+          "room": "BathHalls"
+        },
+        {
+          "name": "across the warm hall",
+          "eye": [
+            5.6,
+            25.9,
+            -2.5
+          ],
+          "look": [
+            -3,
+            36.6,
+            -2.4
+          ],
+          "lens": 14,
+          "room": "BathHalls"
+        },
+        {
+          "name": "on the warm ledge",
+          "eye": [
+            6.6,
+            35.1,
+            -1.35
+          ],
+          "look": [
+            -5,
+            36.4,
+            -2.1
+          ],
+          "lens": 17,
+          "room": "BathHalls"
+        },
+        {
+          "name": "the sluice",
+          "eye": [
+            14.3,
+            35.1,
+            -1.3
+          ],
+          "look": [
+            21.6,
+            30,
+            -4.2
+          ],
+          "lens": 14,
+          "room": "BathHalls"
+        }
+      ],
+      "stands_for": [
+        "ayleid-ruin-m8-m65",
+        "ayleid-ruin-m18-m71",
+        "stormhold"
+      ],
+      "covers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        15,
+        16,
+        17,
+        19,
+        22
+      ]
+    },
+    {
+      "id": "library",
+      "title": "The broken dome",
+      "peoples": [
+        "barsaebic"
+      ],
+      "review": false,
+      "line": "Books spill into the marsh above a passage to the Fenlord’s tomb.",
+      "centre": [
+        0.0,
+        220.0
+      ],
+      "radius": 62,
+      "rooms": [
+        "BookTunnels"
+      ],
+      "start": [
+        -13.0,
+        195.0,
+        0.05,
+        30
+      ],
+      "hour": "dawn",
+      "water": 0.0,
+      "views": [
+        {
+          "name": "the hillside of books",
+          "eye": [
+            -13.0,
+            195.0,
+            2.7
+          ],
+          "look": [
+            0.5,
+            219.0,
+            5.0
+          ],
+          "lens": 26
+        },
+        {
+          "name": "up the path",
+          "eye": [
+            1.4,
+            204.4,
+            2.9
+          ],
+          "look": [
+            0.0,
+            223.0,
+            6.6
+          ],
+          "lens": 18
+        },
+        {
+          "name": "the shelves that stand",
+          "eye": [
+            -2.4,
+            218.4,
+            7.65
+          ],
+          "look": [
+            2.6,
+            226.4,
+            6.85
+          ],
+          "lens": 15
+        },
+        {
+          "name": "the tunnel mouth",
+          "eye": [
+            3.6,
+            205.4,
+            2.6
+          ],
+          "look": [
+            7.6,
+            212.8,
+            2.5
+          ],
+          "lens": 24
+        },
+        {
+          "name": "from behind",
+          "eye": [
+            16.0,
+            241.0,
+            3.4
+          ],
+          "look": [
+            -1.0,
+            220.0,
+            6
+          ],
+          "lens": 26
+        },
+        {
+          "name": "through the books",
+          "eye": [
+            0.2,
+            -23.2,
+            6.6
+          ],
+          "look": [
+            2.4,
+            -15,
+            4.6
+          ],
+          "lens": 15,
+          "room": "BookTunnels"
+        },
+        {
+          "name": "the old reading room",
+          "eye": [
+            -6.6,
+            -11.2,
+            4.85
+          ],
+          "look": [
+            -11,
+            -8.4,
+            4.2
+          ],
+          "lens": 13,
+          "room": "BookTunnels"
+        },
+        {
+          "name": "the finished hall",
+          "eye": [
+            0.8,
+            4.9,
+            1.65
+          ],
+          "look": [
+            -0.6,
+            18,
+            1.7
+          ],
+          "lens": 15,
+          "room": "BookTunnels"
+        },
+        {
+          "name": "the half-cut hall",
+          "eye": [
+            7.9,
+            13.6,
+            1.7
+          ],
+          "look": [
+            15.6,
+            11,
+            1.4
+          ],
+          "lens": 14,
+          "room": "BookTunnels"
+        },
+        {
+          "name": "before the throne",
+          "eye": [
+            -1.6,
+            23.2,
+            1.65
+          ],
+          "look": [
+            0.4,
+            34,
+            1.7
+          ],
+          "lens": 17,
+          "room": "BookTunnels"
+        }
+      ],
+      "stands_for": [
+        "gandranen",
+        "orestheia",
+        "kothringi-ruin-m23-m76"
+      ],
+      "covers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        15,
+        17,
+        20,
+        21,
+        23
+      ]
+    },
+    {
+      "id": "gemin",
+      "title": "The listening vaults",
+      "peoples": [
+        "orma"
+      ],
+      "review": true,
+      "line": "A ridge worn smooth by Orma hands guides visitors through the rock.",
+      "centre": [
+        220.0,
+        220.0
+      ],
+      "radius": 62,
+      "rooms": [
+        "VaultsOfGemin"
+      ],
+      "start": [
+        221.3,
+        231.0,
+        4.2709,
+        185
+      ],
+      "hour": "day",
+      "water": 0.0,
+      "views": [
+        {
+          "name": "two slabs on the marsh",
+          "eye": [
+            201.0,
+            245.0,
+            4.6
+          ],
+          "look": [
+            220.0,
+            220.0,
+            7.4
+          ],
+          "lens": 26
+        },
+        {
+          "name": "at the cleft",
+          "eye": [
+            221.3,
+            231.6,
+            5.4
+          ],
+          "look": [
+            220.0,
+            216.0,
+            2.2
+          ],
+          "lens": 20
+        },
+        {
+          "name": "down in it",
+          "eye": [
+            220.1,
+            223.4,
+            4.2
+          ],
+          "look": [
+            220.0,
+            214.0,
+            1.2
+          ],
+          "lens": 16
+        },
+        {
+          "name": "from the side",
+          "eye": [
+            243.0,
+            231.0,
+            5.4
+          ],
+          "look": [
+            220.0,
+            220.0,
+            6.6
+          ],
+          "lens": 26
+        },
+        {
+          "name": "from behind",
+          "eye": [
+            209.0,
+            199.0,
+            5.6
+          ],
+          "look": [
+            220.0,
+            220.0,
+            7.0
+          ],
+          "lens": 24
+        },
+        {
+          "name": "the first way",
+          "eye": [
+            0,
+            1.2,
+            1.65
+          ],
+          "look": [
+            -1.0,
+            -9,
+            0.3
+          ],
+          "lens": 15,
+          "room": "VaultsOfGemin"
+        },
+        {
+          "name": "the listening room",
+          "eye": [
+            -0.4,
+            -16.6,
+            0.1
+          ],
+          "look": [
+            1.0,
+            -25,
+            -0.2
+          ],
+          "lens": 13,
+          "room": "VaultsOfGemin"
+        },
+        {
+          "name": "the sleeping vault",
+          "eye": [
+            18.2,
+            -16.6,
+            -1.7
+          ],
+          "look": [
+            22,
+            -6,
+            -2.7
+          ],
+          "lens": 14,
+          "room": "VaultsOfGemin"
+        },
+        {
+          "name": "the cistern",
+          "eye": [
+            -13,
+            -32.6,
+            -3.3
+          ],
+          "look": [
+            -13.6,
+            -42,
+            -5.0
+          ],
+          "lens": 13,
+          "room": "VaultsOfGemin"
+        },
+        {
+          "name": "the vault at the foot",
+          "eye": [
+            15.6,
+            -35.9,
+            -5.7
+          ],
+          "look": [
+            8.6,
+            -46,
+            -5.4
+          ],
+          "lens": 13,
+          "room": "VaultsOfGemin"
+        }
+      ],
+      "stands_for": [
+        "gemin"
+      ],
+      "covers": [
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "id": "arches",
+      "title": "A house in the causeway",
+      "peoples": [
+        "gideon-frontier"
+      ],
+      "review": true,
+      "line": "A river family sells salvage and lets beds beneath the old road.",
+      "centre": [
+        440.0,
+        220.0
+      ],
+      "radius": 62,
+      "rooms": [
+        "ArchHouse"
+      ],
+      "start": [
+        449.5,
+        203.5,
+        0.6081,
+        325
+      ],
+      "hour": "dusk",
+      "water": 0.0,
+      "views": [
+        {
+          "name": "from the yard",
+          "eye": [
+            449.5,
+            203.5,
+            3.0
+          ],
+          "look": [
+            439.0,
+            220.0,
+            4.6
+          ],
+          "lens": 22
+        },
+        {
+          "name": "from the creek",
+          "eye": [
+            419.0,
+            207.0,
+            2.0
+          ],
+          "look": [
+            437.0,
+            220.0,
+            4.6
+          ],
+          "lens": 24
+        },
+        {
+          "name": "at the door",
+          "eye": [
+            443.6,
+            211.4,
+            2.4
+          ],
+          "look": [
+            439.4,
+            219.0,
+            3.0
+          ],
+          "lens": 18
+        },
+        {
+          "name": "at the yard fire",
+          "eye": [
+            443.4,
+            210.4,
+            2.3
+          ],
+          "look": [
+            448.8,
+            215.4,
+            1.5
+          ],
+          "lens": 22
+        },
+        {
+          "name": "from behind",
+          "eye": [
+            455.0,
+            235.5,
+            3.2
+          ],
+          "look": [
+            440.0,
+            220.0,
+            5
+          ],
+          "lens": 22
+        },
+        {
+          "name": "the common room",
+          "eye": [
+            2.3,
+            -1.2,
+            1.7
+          ],
+          "look": [
+            -3,
+            0.8,
+            1.3
+          ],
+          "lens": 13,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the kitchen",
+          "eye": [
+            -4.1,
+            -1.2,
+            1.7
+          ],
+          "look": [
+            -8.4,
+            0.5,
+            1.1
+          ],
+          "lens": 13,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the loft",
+          "eye": [
+            3.4,
+            1.9,
+            7.2
+          ],
+          "look": [
+            -7,
+            -0.8,
+            6.4
+          ],
+          "lens": 14,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the beds to let",
+          "eye": [
+            5.8,
+            -1.9,
+            7.25
+          ],
+          "look": [
+            9.2,
+            1.0,
+            6.1
+          ],
+          "lens": 13,
+          "room": "ArchHouse"
+        },
+        {
+          "name": "the elves' cellar",
+          "eye": [
+            9.6,
+            12.2,
+            -1.35
+          ],
+          "look": [
+            4.8,
+            19.0,
+            -2.0
+          ],
+          "lens": 14,
+          "room": "ArchHouse"
+        }
+      ],
+      "stands_for": [
+        "stormhold",
+        "hixinoag",
+        "umpholo",
+        "gul-tej"
+      ],
+      "covers": [
+        1,
+        3,
+        4,
+        9,
+        27,
+        28
+      ]
+    }
+  ]
+}

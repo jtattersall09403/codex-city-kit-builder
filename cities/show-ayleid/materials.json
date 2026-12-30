@@ -1,0 +1,93 @@
+{
+  "AyWhite": {
+    "kit": "ayleid-white",
+    "by": "masonry.stone"
+  },
+  "AyPave": {
+    "kit": "ayleid-white",
+    "by": "masonry.stone"
+  },
+  "AyBrick": {
+    "kit": "ayleid-white",
+    "by": "masonry.stone"
+  },
+  "AyMetal": {
+    "kit": "ayleid-white",
+    "by": "metal.pair"
+  },
+  "AyDark": {
+    "kit": "ayleid-white",
+    "by": "cliff.face"
+  },
+  "AyCover": {
+    "kit": "ayleid-white",
+    "by": "cliff.cover"
+  },
+  "AyLeaf": {
+    "kit": "ayleid-white",
+    "by": "leaf.leaf"
+  },
+  "AyPlaster": {
+    "kit": "ayleid-white",
+    "by": "plaster.plaster"
+  },
+  "AySilt": {
+    "kit": "ayleid-white",
+    "by": "plaster.plaster"
+  },
+  "AyTile": {
+    "kit": "ayleid-white",
+    "by": "roof.roof"
+  },
+  "AyWood": {
+    "kit": "ayleid-white",
+    "by": "wood.timber"
+  },
+  "AyFibre": {
+    "kit": "ayleid-white",
+    "by": "fibre.sheet"
+  },
+  "AyPane": {
+    "kit": "ayleid-white",
+    "by": "glass.window"
+  },
+  "AyCloth": {
+    "kit": "ayleid-white",
+    "by": "cloth.cloth"
+  },
+  "AyTrim": {
+    "kit": "ayleid-white",
+    "new": "Wells and flutes",
+    "tried": "Masonry courses lack the six matching carved registers.",
+    "since": "2026-12-30",
+    "only_here": "Wells and flutes follows the UV layout of the Trim pieces in ayleid-white."
+  },
+  "AyWelk": {
+    "kit": "ayleid-white",
+    "new": "Blue-white meteoric glass",
+    "tried": "Leaded window glass lacks the luminous fracture veins of the keystones.",
+    "since": "2026-12-30",
+    "only_here": "Blue-white meteoric glass follows the UV layout of the Welk pieces in ayleid-white."
+  },
+  "AyWorn": {
+    "kit": "ayleid-white",
+    "new": "Hand-polished dark limestone",
+    "tried": "Cliff beds leave sharp cracks in the Orma hand groove.",
+    "since": "2026-12-30",
+    "only_here": "Hand-polished dark limestone follows the UV layout of the Worn pieces in ayleid-white."
+  },
+  "AyFox": {
+    "kit": "ayleid-white",
+    "new": "Pale fungal film",
+    "tried": "Leaf cards cannot carry the emissive pores of these caves.",
+    "since": "2026-12-30",
+    "only_here": "Pale fungal film follows the UV layout of the Fox pieces in ayleid-white."
+  },
+  "AyBook": {
+    "kit": "ayleid-white",
+    "new": "Compressed books",
+    "tried": "Timber grain cannot show the folds of crushed pages and bindings.",
+    "since": "2026-12-30",
+    "only_here": "Compressed books follows the UV layout of the Book pieces in ayleid-white."
+  }
+}

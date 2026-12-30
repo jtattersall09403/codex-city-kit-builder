@@ -395,7 +395,12 @@ def room(city, shop, name, S):
     R = Space(name); same = lambda p: np.round(np.asarray(p, float), 3).tolist()
     for r in rec.get('refs') or []:
         if not r.get('mesh'): continue
-        R.add(r['mesh'], city.shapes(r['mesh']), turn(float(r.get('yaw') or 0.), r['position'], float(r.get('scale') or 1.)), city.solid(r['mesh']))
+        # Some exports use the same game-space refs as lite.walked.rooms.
+        position = np.asarray(r['position'], float) / rec.get('ref_units_per_metre', 1)
+        yaw = float(r.get('yaw') or 0.)
+        if rec.get('ref_turns') == 'clockwise radians':
+            yaw = -yaw
+        R.add(r['mesh'], city.shapes(r['mesh']), turn(yaw, position, float(r.get('scale') or 1.)), city.solid(r['mesh']))
     R.fires = flames(rec.get('fires') or [], same); R.lights = lamps([q for q in rec.get('lights') or [] if q.get('kind') not in fire.KINDS], same, False, rec.get('fires') or [])
     if not any(q['kind'] == 'day' for q in R.lights):
         for w in (rec.get('windows') or [])[:6]: y = float(w.get('yaw') or 0.); n = np.array([math.sin(y), -math.cos(y)]); m = np.mean([rec['bounds']['lo'][:2], rec['bounds']['hi'][:2]], 0)-w['at'][:2]; n = n if n@m > 0 else -n; R.lights.append(dict(at=same([*(np.array(w['at'][:2])+n*.45), w['at'][2]]), colour=[.80, .90, 1.], reach=6., strength=6., flicker=0., kind='day', shadow=False))

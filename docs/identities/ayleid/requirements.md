@@ -110,3 +110,20 @@ Reserve 1.80 × 0.50 m for a laid Valenwood.esp 0C4FF4 bow (1.66 × 0.31 m), 0.4
 ## Left for the place
 
 Gandranen's pressed-book hillside contours require that library's own accumulation. Leave its precise split, throne (00C36C) and excavation face there. Leave individual posed captives, the singular rewards and enchantments, the seven specific tower layouts, the waterfall, living trees, the quarry crane, the singers' cave, individual grave or ward carvings and inscription text for their places. Other lanes build the clay pit, kiln and rope bridge, fieldstone town, reed houses, raft, bamboo canopy, pens and caves. Supply their contacts. No puzzle machinery, actors or quest logic.
+
+## Assembly plan
+
+Metres, +Z up. Face +Y into the room, turn anticlockwise in radians. Centre bays at (3i,3j), meet at ±1.5 and turn through right angles. Wall thickness follows bays.T. A 4.5 m storey gains 1.5 m per upper strip or stair. Seat wedges turn 15 degrees. Ring walls use a 3 m chord, apothem 1.5 / tan(π/n), with matching floor and dome. Cap a free run with a pier. Seal a foreign joint by centring the 3 m throat on the measured 7.32 m sill, with 2.16 m shoulders. Choose whole, worn or broken tiers, clip and lean shafts by height, bury the foot while preserving the tread. Leave the leaf and arrival level.
+
+|Outline|Combination|
+|---|---|
+|Loriasel|Twelve seat wedges terminate against a ten-bay screen. The off-centre opening turns down to a long axial hall.|
+|Daystone|Stack twelve rows under a vault. Flood the lower crescent and carry its stage across a room.|
+|Aransel|One tall arch marks a round well over a square court with parallel wings.|
+|Joxhi|Stack dry drums vertically and alternate the stair landing.|
+|Anutasil|Repeat three arch saddles in a line and break the roof of a submerged hall at the end.|
+|Vanua Nen|Close a ring with a west altar and string four drowned chambers from one side.|
+|Gandranen|Break the dome into a fan, heap the open side and branch a hollow through the heap.|
+|Gemin|Pinch the mouth between slabs, turn a rounded gallery around a listening hollow and step down to water.|
+
+The six inherited layouts are the plan. Theatre tests 12–14, sculptor tests 10 and 18, bath tests 16, library tests 20–21, Gemin tests 24–26 and arches tests 27. Removing any one loses a distinctive use or an entire people. The union of covers in scenes.json targets 28/28, with 24 required to reach 85%. The four review walks are theatre, bath, Gemin and arches. The other two prove the narrow shaft and a room cut through books. Coverage is planned until a scene has been verified.

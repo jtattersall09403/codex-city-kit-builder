@@ -1,0 +1,56 @@
+[
+  {
+    "space": "StageFloor",
+    "made_by": "theatre.py:outside",
+    "for": "A broken bronze door behind the stage leads down to the last glowing keystone.",
+    "triangles": 40000
+  },
+  {
+    "space": "KeystoneHall",
+    "made_by": "theatre.py:inside",
+    "for": "A broken bronze door behind the stage leads down to the last glowing keystone.",
+    "triangles": 100000
+  },
+  {
+    "space": "SculptorsCourt",
+    "made_by": "sculptor.py:inside",
+    "for": "Relic hunters sleep beside the sculptor’s tools at the foot of the light well.",
+    "triangles": 100000
+  },
+  {
+    "space": "BathHalls",
+    "made_by": "bath.py:inside",
+    "for": "A swimmer can climb onto the ledges between dives and search for the bather’s ring.",
+    "triangles": 100000
+  },
+  {
+    "space": "ReadingFloor",
+    "made_by": "library.py:outside",
+    "for": "Books spill into the marsh above a passage to the Fenlord’s tomb.",
+    "triangles": 40000
+  },
+  {
+    "space": "BookTunnels",
+    "made_by": "library.py:inside",
+    "for": "Books spill into the marsh above a passage to the Fenlord’s tomb.",
+    "triangles": 100000
+  },
+  {
+    "space": "VaultsOfGemin",
+    "made_by": "gemin.py:inside",
+    "for": "A ridge worn smooth by Orma hands guides visitors through the rock.",
+    "triangles": 100000
+  },
+  {
+    "space": "ArchYard",
+    "made_by": "arches.py:outside",
+    "for": "A river family sells salvage and lets beds beneath the old road.",
+    "triangles": 40000
+  },
+  {
+    "space": "ArchHouse",
+    "made_by": "arches.py:inside",
+    "for": "A river family sells salvage and lets beds beneath the old road.",
+    "triangles": 40000
+  }
+]

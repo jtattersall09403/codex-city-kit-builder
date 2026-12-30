@@ -70,7 +70,10 @@ def by_hand(text):
 
 def files(city, ref=None):
     """{path: text} of a city's Python."""
-    d = f'cities/{city}'
+    return source_files(f'cities/{city}', ref)
+
+
+def source_files(d, ref=None):
     if ref:
         return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
     return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}
@@ -133,7 +136,14 @@ def check(city, ref=None, worn=None):
     else:
         read = lambda p: json.loads(p.read_text()) if p.is_file() else {}
         cost, said = read(d / 'draft/cost.json'), read(d / 'materials.json')
-    return faults(city, files(city, ref), said, sheets(cost) if worn is None else worn, owed_of(city))
+    texts = files(city, ref)
+    # Show scenes call their kit's painters and construction code by reference.
+    # Scan the whole declared kit, including any hand-laid rows.
+    for kit in {row.get('kit') for row in said.values() if isinstance(row, dict)}:
+        if not kit or not re.fullmatch(r'[a-z0-9-]+', kit):
+            continue
+        texts.update(source_files(f'kits/{kit}', ref))
+    return faults(city, texts, said, sheets(cost) if worn is None else worn, owed_of(city))
 
 
 def before_export(models, looks):
