@@ -19,7 +19,7 @@ def pole(m, a, b, r, stock, col=1., seed=0, **k):
     q = Mesh(); works.pole(q, a, b, r, stock, seed=seed, **k); q.shade(lambda P, N: np.ones((len(P), 1))*np.asarray(col, float)/.88); m.add(q)
 
 
-def wet(low=.35, dark=.45, warm=(1., .97, .92)):
+def wet(low=.35, dark=.55, warm=(.92, .78, .60)):
     def tint(P, N): n = _noise(P, 5, 1.7, 3); k = 1-dark*np.clip((low+.25*n-P[:, 2])/.5, 0, 1)*(N[:, 2] < .7); return np.clip((k*(.86+.16*n))[:, None]*np.array(warm), 0, 1.2)
     return tint
 
@@ -140,8 +140,8 @@ def vein(seed=0, long=3.6, wide=.30, rich=1.):
     m = Mesh(); g = rnd(seed, 60); n = int(long/.16)
     for i in range(n):
         x = -long/2+long*(i+.5)/n; z = 1.25+.22*math.sin(x*1.6+seed)+.10*math.sin(x*4.1); w = wide*(.55+.45*math.sin(x*2.3+1)**2)
-        for j in range(2): stone(m, (x+g.normal(0, .05), .03-g.uniform(0, .05), z+g.normal(0, w*.45)), (g.uniform(.12, .24), g.uniform(.08, .14), g.uniform(.07, .16)), seed*70+i*2+j, 'iwchalk', g.uniform(.75, 1.05)*np.array([1., .95, .86]), .2)
-        for j in range(int(3*rich)): stone(m, (x+g.normal(0, .08), -.06-g.uniform(0, .05), z+g.normal(0, w*.5)), g.uniform(.03, .075, 3), seed*90+i*5+j, 'iwchalk', np.array([1.15, .76, .20])*g.uniform(.8, 1.15), .25)
+        for j in range(4): stone(m, (x+g.normal(0, .06), .045-g.uniform(0, .05), z+g.normal(0, w*.42)), (g.uniform(.05, .13), g.uniform(.05, .10), g.uniform(.04, .10)), seed*70+i*4+j, 'iwdress', g.uniform(.9, 1.35)*np.array([1., .93, .80]), .25)
+        for j in range(int(2*rich)): stone(m, (x+g.normal(0, .08), -.06-g.uniform(0, .05), z+g.normal(0, w*.5)), g.uniform(.018, .05, 3), seed*90+i*5+j, 'iwchalk', np.array([1.15, .76, .20])*g.uniform(.8, 1.15), .25)
     return m
 
 

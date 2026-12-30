@@ -194,6 +194,15 @@ def bunk(seed=0, state='whole', levels=2, made=True):
     [m.solid((x, y, hz/2), (.1, D, hz)) for x in (-L/2+.05, L/2-.05)]; return m
 
 
+def shelf(wide=1.2, deep=.26, high=1.45, seed=0, boards=1):
+    """A plank on two brackets pinned to a wall, its top `high` over the floor, for held things to stand on: reserve its top (role `top`) at the same height. boards: 2 hangs another .42 over it."""
+    m = Mesh(); c = .95
+    for b in range(boards):
+        z = high+.42*b; craft.member(m, (-wide/2, -deep/2-.01, z-.018), (wide/2, -deep/2-.01, z-.018), deep, .036, W, f'board{(seed+b) % 4}', seed=seed+b, col=c); m.solid((0, -deep/2, z-.018), (wide, deep, .036))
+        for s in (-1, 1): x = s*(wide/2-.14); craft.member(m, (x, -.03, z-.32), (x, -.03, z-.04), .05, .05, W, 'beam1', seed=seed, col=c*.8); craft.member(m, (x, -.03, z-.28), (x, -deep+.04, z-.05), .04, .045, W, 'beam1', seed=seed+1, col=c*.8)
+    return m
+
+
 def armsrack(seed=0, wide=1.8, state='whole'):
     """A rack for long arms: a foot with a trough for the butts, two rails with a notch for each. The arms are held pieces and stand in it."""
     m = Mesh(); c = np.array((1.0, .92, .84)); h = 1.45

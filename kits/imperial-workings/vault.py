@@ -38,12 +38,12 @@ def column(m, z0, z1, p, seed=0, wear=.3, col=1.):
     """A square post laid course by course: stones of unlike height, each a little out of line with the last."""
     g = np.random.default_rng(abs(int(seed))+300); z = z0; i = 0
     while z < z1-.02:
-        h = g.uniform(.30, .50); h = z1-z if z1-z-h < .22 else h; c = col*g.uniform(.84, 1.06)*np.array([1., .99, .965]); q = p+g.uniform(-.016, .012); o = g.uniform(-.010, .010, 2)
-        if i % 2 or g.random() < .3: block(m, (*o, z), (q, q, h-.012), arris=.032, seed=int(g.integers(999)), skip='b', col=c)
+        h = g.uniform(.30, .50); h = z1-z if z1-z-h < .22 else h; c = col*g.uniform(.72, 1.10)*np.array([1., .985, .95]); q = p+g.uniform(-.016, .012); o = g.uniform(-.010, .010, 2)
+        if i % 2 or g.random() < .3: block(m, (*o, z), (q, q, h-.018), arris=.040, seed=int(g.integers(999)), skip='b', col=c)
         else:
             e = g.uniform(.36, .64)*q; x = -q/2+e/2
-            for w, xx in ((e-.007, x), (q-e-.007, q/2-(q-e)/2)): block(m, (xx+o[0], o[1], z), (w, q, h-.012), arris=.028, seed=int(g.integers(999)), skip='b', col=c*g.uniform(.94, 1.05))
-        m.box('iwstone', (0, 0, z-.012), (p-.06, p-.06, .016), 0, .42, skip='tb') if i else None; z += h; i += 1
+            for w, xx in ((e-.007, x), (q-e-.007, q/2-(q-e)/2)): block(m, (xx+o[0], o[1], z), (w-.008, q, h-.018), arris=.036, seed=int(g.integers(999)), skip='b', col=c*g.uniform(.94, 1.05))
+        m.box('iwstone', (0, 0, z-.012), (p-.07, p-.07, .024), 0, .24, skip='tb') if i else None; z += h; i += 1
     return m
 
 
@@ -62,7 +62,7 @@ def rib(seed=0, wear=.3, lost=0):
     A = lambda q, a, b: (a*math.cos(q), SPRING+b*math.sin(q))
     for i in range(n):
         if i in gone: continue
-        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.022, .016)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.80, 1.08)*np.array([1., .99, .96]); e = .0035
+        w = RIB+g.uniform(-.012, .012); d = g.uniform(-.022, .016)-(wear*g.uniform(0, .05) if g.random() < wear*.5 else 0); c = g.uniform(.70, 1.12)*np.array([1., .985, .94]); e = .009
         q0, q1 = t[i]+e, t[i+1]-e; I0, I1 = A(q0, IN_A-d, IN_B-d), A(q1, IN_A-d, IN_B-d); O0, O1 = A(q0, HALF+.02, RISE+.16), A(q1, HALF+.02, RISE+.16); L = math.dist(I0, I1); u = g.uniform(0, 1); v = g.uniform(0, 1); k = BAY; a = .035
         m.quad('iwdress', (I0[0], w-a, I0[1]), (I0[0], -w+a, I0[1]), (I1[0], -w+a, I1[1]), (I1[0], w-a, I1[1]), [(u, v), (u+2*w/k, v), (u+2*w/k, v+L/k), (u, v+L/k)], c)
         s = lambda P, q: (P[0]+a*math.cos(q), P[1]+a*math.sin(q))
@@ -73,7 +73,7 @@ def rib(seed=0, wear=.3, lost=0):
     for i in range(n):                                                   # the mortar behind the joints
         if i in gone: continue
         I0, I1, O0, O1 = A(t[i], IN_A+.035, IN_B+.035), A(t[i+1], IN_A+.035, IN_B+.035), A(t[i], HALF, RISE+.1), A(t[i+1], HALF, RISE+.1); w = RIB-.03
-        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .5); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .5); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .5)
+        m.quad('iwstone', (I0[0], w, I0[1]), (I0[0], -w, I0[1]), (I1[0], -w, I1[1]), (I1[0], w, I1[1]), None, .30); m.quad('iwstone', (I0[0], -w, I0[1]), (O0[0], -w, O0[1]), (O1[0], -w, O1[1]), (I1[0], -w, I1[1]), None, .30); m.quad('iwstone', (I1[0], w, I1[1]), (O1[0], w, O1[1]), (O0[0], w, O0[1]), (I0[0], w, I0[1]), None, .30)
     if gone:                                                            # the raw ends beside the gap
         for i, s in ((min(gone), 1), (max(gone)+1, -1)):
             P = [(*A(t[i], a, b), ) for a, b in ((IN_A, IN_B), (HALF, RISE+.16))]; q = [(P[0][0], -RIB, P[0][1]), (P[1][0], -RIB, P[1][1]), (P[1][0], RIB, P[1][1]), (P[0][0], RIB, P[0][1])]; m.quad('iwstone', *(q if s < 0 else q[::-1]), None, .6)

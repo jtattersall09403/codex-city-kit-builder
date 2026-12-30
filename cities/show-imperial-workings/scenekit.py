@@ -15,7 +15,7 @@ D = HERE/'draft'; TABLE_ = json.loads((ROOT/'kits/core/furnish/table.json').read
 
 class Space(Dig):
     """A room, or a yard: a Dig that also says what its parts are called and who is there."""
-    def __init__(self, name, title, kind, whose, gives, outside=False): super().__init__(name); self.title, self.kind, self.whose, self.gives, self.outside = title, kind, whose, gives, outside; self.zones = []; self.things = []; self.free = []; self.people = []; self.world = None; self.ambient = (.115, .110, .095); self.fog = None; self.bounds = None
+    def __init__(self, name, title, kind, whose, gives, outside=False): super().__init__(name); self.title, self.kind, self.whose, self.gives, self.outside = title, kind, whose, gives, outside; self.zones = []; self.things = []; self.free = []; self.people = []; self.world = None; self.ambient = (.078, .072, .060); self.fog = None; self.bounds = None
     def zone(self, letter, lo, hi, use='', way='s'):
         """way: the side it is come into from."""
         self.zones.append(dict(zone=letter, way=way, lo=[round(float(v), 3) for v in lo], hi=[round(float(v), 3) for v in hi], use=use))
@@ -31,6 +31,12 @@ class Space(Dig):
         """A held piece on a spot kept for it, at `at`, its back turned `turn` from the north. items: what lies on it."""
         w, dd, h = TABLE_[piece]['size'] if 'size' in TABLE_[piece] else (1., .6, .8); self.reserve('at-'+id, 'spot', (at[0], at[1], at[2] if len(at) > 2 else 0.), turn+math.pi, (w+.02, dd+.02, .02)); self.add(id, piece, role, why, True, put={'fills': 'at-'+id}, **({'owner': owner, 'contents': k.pop('contents', 'household'), 'lock': k.pop('lock', 0)} if role == 'container' else {}), **k)
         if items and TABLE_[piece].get('tops'): self.goods(id+'-on', {'on': id}, items, 'among them '+', '.join(i.split('#')[0].replace('food ', '') for i in items[:4]), owner or self.whose, goods, 'full')
+
+    def shelf(self, id, at, yaw, items, wide=1.2, high=1.45, owner=None, why='what is wanted often, within reach', boards=1, goods='household'):
+        """A made plank on a wall with held things on it. at: the wall behind it, at the floor."""
+        import dress
+        self.put(dress.shelf, at, yaw, wide=wide, high=high, boards=boards, seed=len(self.refs) % 3, section='fixed'); c, s = math.cos(yaw), math.sin(yaw); n = max(1, len(items)//boards)
+        for b in range(boards): i = f'{id}-{b}'; h = high+.42*b; self.reserve(i, 'top', (at[0]+.14*s, at[1]-.14*c, at[2]), yaw, (wide-.06, .24, h)); I_ = items[b*n:(b+1)*n]; self.goods(i+'-on', {'on': i}, I_, 'among them '+', '.join(q.split('#')[0].replace('food ', '') for q in I_[:4]), owner or self.whose, goods, 'full')
 
     def solids(self):
         """Every solid as (middle, size, turn): a convex block is cut in slices, each in its own box."""

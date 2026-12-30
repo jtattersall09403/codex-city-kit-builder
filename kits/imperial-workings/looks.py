@@ -25,7 +25,7 @@ BRICK = S(base=(116, 72, 58), pale=(158, 118, 98), joint=(112, 101, 86), others=
 FLAG = S(base=(112, 108, 97), pale=(156, 150, 134), joint=(78, 70, 56), others=(((98, 90, 76), .3), ((124, 122, 114), .15)), grain='rock_05', lay='slabs', slabs=46, gap=.006, deep=.0045, proud=.007, tilt=.006, chips=.6, vary=.5, flush=.35, stain=.95, moss=.18, mosscolour=(68, 76, 36),
          worn=.45, wet=.45, depth=.95, seed=73)
 ROCK = cliff.Face(scans=(('rock_wall_02', 1.), ('excavated_soil_wall', .5)), ramp=((.022, .018, .014), (.125, .098, .072), (.27, .22, .165)), contrast=.9, beds=6, bed=.5, runs=.4, run=(.05, .034, .02), lichen=(((.17, .10, .045), .10, 7),), shine=.3, metres=4.2, seed=74)
-CHALK = cliff.Face(scans=(('quarry_wall', 1.), ('marble_cliff_05', .35)), ramp=((.47, .41, .31), (.80, .74, .61), (.96, .93, .83)), contrast=.50, depth=.55, beds=4, bed=.35, runs=.35, run=(.20, .20, .13), lichen=(((.20, .23, .12), .08, 9),), shine=.08, metres=4.2, seed=75)
+CHALK = cliff.Face(scans=(('quarry_wall', 1.), ('marble_cliff_05', .35)), ramp=((.50, .41, .28), (.88, .79, .61), (1., .95, .82)), contrast=.42, depth=.40, deep=.011, fine=.25, beds=0, bed=0., runs=.35, run=(.40, .35, .22), lichen=(((.50, .40, .22), .14, 5), ((.36, .36, .20), .05, 9)), shine=.08, metres=4.2, seed=75)
 EARTH = cliff.Face(scans=(('brown_mud_03', 1.), ('brown_mud_02', .5)), ramp=((.022, .016, .010), (.092, .066, .043), (.17, .125, .085)), contrast=.6, beds=0, runs=0., shine=.35, metres=4.2, seed=76)
 WOOD = wood.Wood(base=(96, 74, 52), grey=.38, smoke=.10, wear=.5, checks=1.0, knots=6, tool='adze', moss=.12, depth=1.1, seed=77)
 FIBRE = fibre.Fibre(straw=(150, 128, 82), cane=(138, 116, 72), rope=(134, 112, 80), dark=(44, 34, 22), age=.5, weave='plain', strand=.014, seed=78)

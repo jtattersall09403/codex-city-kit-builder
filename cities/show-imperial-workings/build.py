@@ -19,10 +19,10 @@ def spaces(name):
     for q in (out, *rooms):
         if q is out: q.world = [(AT[name][0])*U, (AT[name][1])*U, 0.]
         bad += [f'{q.name}: {i}: {w}' for i, w in q.write()]
-    keys = {r['key'] for q in (out, *rooms) for r in q.refs}; K = {k: dig.KEEP[k] for k in keys}; s = {}
+    keys = {r['key'] for q in (out, *rooms) for r in q.refs}; K = {k: dig.KEEP[k] for k in sorted(keys)}; s = {}
     for q in (out, *rooms):                                              # the dark in corners, once a piece: where it stands first
         seen = {}; [seen.setdefault(r['key'], r) for r in q.refs]; s.update({k: 1 for k in seen})
-    P = {k: m for k, m in K.items() if 'ShowTree' not in k}; shade.place(P, [(k, (i*60., 0, 0), 0., 1., k) for i, k in enumerate(P)], low=.42, reach=1.6, skip=('iwleaf', 'iwmoss', 'iwfibre'))
+    P = {k: m for k, m in K.items() if 'ShowTree' not in k}; shade.place(P, [(k, ((int(hashlib.sha1(k.encode()).hexdigest()[:6], 16) % 4096)*60., (int(hashlib.sha1(k.encode()).hexdigest()[6:12], 16) % 4096)*60., 0), 0., 1., k) for k in P], low=.42, reach=1.6, skip=('iwleaf', 'iwmoss', 'iwfibre'))
     out.scene = {k: v for k, v in S.items() if k not in ('outside', 'rooms', 'land')}; X = np.arange(-HALF, HALF+1, 1.5); Z = S['land'] if 'land' in S else out.shape; Gx, Gy = np.meshgrid(X, X); z = Z(Gx, Gy)
     KEEP.mkdir(parents=True, exist_ok=True); rec = lambda q: dict(name=q.name, refs=q.refs, fires=q.fires, lights=q.lights, plants=q.plants, water=q.water, doors=q.doors, trees=q.trees, outside=q.outside)
     (KEEP/f'{name}.pkl').write_bytes(pickle.dumps(dict(pieces=K, out=rec(out), rooms=[rec(q) for q in rooms], scene=out.scene, z=z, x=X, bad=bad))); return name, bad
@@ -59,7 +59,7 @@ def main(a):
         WA += [dict(outline=[w((*p, 0), o)[:2] for p in v['outline']], level=round(v['z']*U, 1), kind=v.get('kind', 'marsh')) for v in q['water']]
         for d in q['doors']: p, v = d['position'], d['arrival']; DO.append(dict(slot=d['slot'], building=n, kind='entry', key=d['leaf'], pos=w(p, o), turn=round(-p[3] % (2*math.pi), 4), arrival=[*w(v, o), round(-v[3] % (2*math.pi), 4)], facing=round(-v[3] % (2*math.pi), 4)))
         i = np.rint((s['x']+o[0]-X[0])/1.5).astype(int); H[:, i] = s['z'][:len(Y)]
-        e = s['scene']; SC.append(dict(id=e['id'], title=e['title'], peoples=PEOPLE, review=e['review'], line=e['line'], centre=list(o), radius=e['radius'], rooms=[v['name'] for v in s['rooms']], start=[e['start'][0]+o[0], e['start'][1]+o[1], round(float(np.interp(0, [0], [0])), 2), e['start'][2]], hour=e['hour'],
+        e = s['scene']; SC.append(dict(id=e['id'], title=e['title'], peoples=PEOPLE, review=e['review'], line=e['line'], centre=list(o), radius=e['radius'], rooms=[v['name'] for v in s['rooms']], start=[e['start'][0]+o[0], e['start'][1]+o[1], round(float(s['z'][int(np.argmin(np.abs(s['x']-e['start'][1]))), int(np.argmin(np.abs(s['x']-e['start'][0])))]), 2)+.05, e['start'][2]], hour=e['hour'],
                   views=[dict(name=v[0], **({'room': v[1]} if v[1] else {}), eye=list(v[2]) if v[1] else [v[2][0]+o[0], v[2][1]+o[1], v[2][2]], look=list(v[3]) if v[1] else [v[3][0]+o[0], v[3][1]+o[1], v[3][2]], lens=v[4]) for v in e['views']], stands_for=e['stands_for'], covers=e.get('covers', []), props='imp'))
     for k, m in P.items():
         lo, hi = m.bounds(); big = m.count > 6000; kind = 'hall' if m.count > 40000 else 'building' if big else None; path = D/f'Data/meshes/Argonia/Imperial/{k}.nif'

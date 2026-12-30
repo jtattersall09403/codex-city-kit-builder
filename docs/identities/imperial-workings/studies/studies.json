@@ -1,0 +1,170 @@
+[
+ {
+  "of": [
+   "drowned-prison"
+  ],
+  "picture": "prison-gate.jpg",
+  "price": 0.0643,
+  "take": "boarded split, roots out of the wall, washing, galleries, broken causeway, fires on the walls",
+  "leave": "its pines behind the drum: our trees are swamp trees",
+  "against": "cities/show-imperial-workings/progress/pairs/prison-gate.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "PrisonWard"
+  ],
+  "picture": "failing-prison.jpg",
+  "price": 0.0,
+  "take": "two galleries over dark water, cells behind bars, roots through the vaults, pumps and pipes, the gallows beam",
+  "leave": "the dry lower floor: the water has taken it",
+  "against": "cities/show-imperial-workings/progress/pairs/failing-prison.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "PrisonWard"
+  ],
+  "picture": "prison-mess.jpg",
+  "price": 0.0613,
+  "take": "one table everybody uses, shelves of crocks, a bed at the end, light that reaches the walls",
+  "leave": "the long trestle: held tables are used",
+  "against": "cities/show-imperial-workings/progress/pairs/prison-mess.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "sunken-watchtower"
+  ],
+  "picture": "watchtower.jpg",
+  "price": 0.0578,
+  "take": "three drums each leaning its own way, a ledge with plants on each, a torn crown with a sail over it, a plank way to a door high up, the road-house beside it",
+  "leave": "the pines and the gable ends of the road-house",
+  "against": "cities/show-imperial-workings/progress/pairs/watchtower.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "sunken-watchtower"
+  ],
+  "picture": "sinking-fort.jpg",
+  "price": 0.0,
+  "take": "brick bands that show the lean, arches down in the water",
+  "leave": "its whole curtain wall: that is another place",
+  "against": "cities/show-imperial-workings/progress/pairs/sinking-fort.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "SunkenTower"
+  ],
+  "picture": "watchtower-hearth.jpg",
+  "price": 0.0492,
+  "take": "the arch on the well with cold light, a hooded hearth, beds along the curve, a shelf and a cloth on the wall",
+  "leave": "the shields on the wall: held arms are hung by the place",
+  "against": "cities/show-imperial-workings/progress/pairs/watchtower-hearth.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "SunkenStable"
+  ],
+  "picture": "buried-stable.jpg",
+  "price": 0.0642,
+  "take": "a root as thick as a man through the vault, a drain down the aisle, stalls, stolen goods",
+  "leave": "the hide over the cart",
+  "against": "cities/show-imperial-workings/progress/pairs/buried-stable.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "burnt-gold-mine"
+  ],
+  "picture": "burnt-mine.jpg",
+  "price": 0.0567,
+  "take": "benches in broken rock, a deep black portal, the frame over all, mud and ruts, stakes, a trestle that stops",
+  "leave": "the second trestle",
+  "against": "cities/show-imperial-workings/progress/pairs/burnt-mine.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "MineLevels"
+  ],
+  "picture": "burnt-gallery.jpg",
+  "price": 0.0524,
+  "take": "heavy charred sets, one fallen aslant, a cart on its side with its ore, a vein in the wall, fungus on the posts",
+  "leave": "its deep standing water",
+  "against": "cities/show-imperial-workings/progress/pairs/burnt-gallery.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "MineLevels"
+  ],
+  "picture": "broken-seal.jpg",
+  "price": 0.0573,
+  "take": "brick four deep broken toward us, lead seals on chains, a rope that goes in, a lit cavern beyond with a lake, caps and a fall of water",
+  "leave": "the helmet and the bones",
+  "against": "cities/show-imperial-workings/progress/pairs/broken-seal.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "WinchHouse"
+  ],
+  "picture": "winch-house.jpg",
+  "price": 0.0488,
+  "take": "the drum beside an open shaft, a rope over a wheel, posts and knees, shelves on the wall, a bed and a table of papers",
+  "leave": "the hats",
+  "against": "cities/show-imperial-workings/progress/pairs/winch-house.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "cut-fort"
+  ],
+  "picture": "cut-fort.jpg",
+  "price": 0.0621,
+  "take": "one mass with no joint, fat corners, the bridge of uncut rock, a cut stair, sheds and screens on top, cranes and half-cut blocks below",
+  "leave": "its laid-looking quarry wall",
+  "against": "cities/show-imperial-workings/progress/pairs/cut-fort.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "CutBarracks"
+  ],
+  "picture": "cut-barracks.jpg",
+  "price": 0.0525,
+  "take": "bunks, benches and pillars of the same stone, soot over the hearth, candle niches, cloaks on pegs",
+  "leave": "the wheel on its rack",
+  "against": "cities/show-imperial-workings/progress/pairs/cut-barracks.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ },
+ {
+  "of": [
+   "CutStreet"
+  ],
+  "picture": "cut-street.jpg",
+  "price": 0.0519,
+  "take": "a front door of its own for each house, soot above a line, washing, a gutter, a web over the shut end",
+  "leave": "the round stair at the end",
+  "against": "cities/show-imperial-workings/progress/pairs/cut-street.jpg",
+  "verdict": "short",
+  "says": "waiting for the reader"
+ }
+]

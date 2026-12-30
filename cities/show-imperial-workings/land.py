@@ -113,3 +113,28 @@ def yard(f, lo, hi, seed=1, step=.55, ruts=(), col=(.62, .52, .42), wet=.5):
 
 
 BAY_ = 4.2
+
+
+def snags(d, f, n, level, half, seed=1, views=(), clear=()):
+    """What lies and stands in still water: drowned trunks, stumps with their knees, rushes in clumps, weed."""
+    import dress
+    g = np.random.default_rng(seed); k = 0
+    for _ in range(n*40):
+        if k >= n: break
+        x, y = g.uniform(-half, half, 2); z = float(f(np.array([[x]]), np.array([[y]]))[0, 0])
+        if z > level-.25 or seen(views, x, y, 1.0, .5, 6.5) or any(a-r < x < c+r and b-r < y < e+r for a, b, c, e, r in clear): continue
+        k += 1; kind = k % 4
+        if kind == 0: d.put(dress.log, (x, y, level-.20), float(g.uniform(0, 6.3)), scale=round(float(g.uniform(1.3, 2.4)), 2), seed=int(g.integers(3)), long=3.2, section='green')
+        elif kind == 1: d.put(stump, (x, y, level-.6), float(g.uniform(0, 6.3)), scale=round(float(g.uniform(.7, 1.3)), 2), seed=int(g.integers(3)), section='green')
+        for i in range(int(g.integers(4, 9))): a, r = g.uniform(0, 6.3), g.uniform(.2, 1.9); d.plants.append(dict(id=f'{d.name}-rush-{k}-{i}', kind='reed', at=[round(x+r*math.cos(a), 2), round(y+r*math.sin(a), 2), round(level-.35, 2)], tall=round(float(g.uniform(1.2, 2.3)), 2)))
+        d.put(dress.pads, (x+g.uniform(-1.5, 1.5), y+g.uniform(-1.5, 1.5), level), float(g.uniform(0, 6.3)), seed=int(g.integers(3)), section='green')
+
+
+def stump(seed=0):
+    """A swamp tree that broke off long ago, its knees about it."""
+    import dress
+    m = Mesh(); g = np.random.default_rng([seed, 91]); h = g.uniform(1.6, 3.0); c = np.array((.62, .58, .50)); dress.limb(m, [(0, 0, -.6), (.02, 0, .2), (.05, .03, h*.5), (.08, .05, h)], [.62, .46, .36, .33], 11, c)
+    for i in range(6): a = i*1.05+g.uniform(-.2, .2); q = np.array([math.cos(a), math.sin(a), 0]); dress.limb(m, [q*.25+[0, 0, .9], q*.62+[0, 0, .35], q*1.3+[0, 0, -.5]], [.13, .20, .07], 6, c*.9)
+    for i in range(9): a = i*.7; r = .30; p = np.array([.08+r*math.cos(a), .05+r*math.sin(a), h-.05]); m.tris('iwwood', [[p-[.07*math.sin(a), -.07*math.cos(a), 0], p+[-.07*math.sin(a), .07*math.cos(a), 0], p+[0, 0, g.uniform(.15, .55)]]], [[(0, .4), (.1, .4), (.05, .7)]], c)
+    for i in range(5): a = g.uniform(0, 6.3); r = g.uniform(1., 1.9); dress.limb(m, [(r*math.cos(a), r*math.sin(a), -.4), (r*math.cos(a), r*math.sin(a), g.uniform(.6, 1.1))], [.11, .05], 6, c*.85)
+    m.solid((0, 0, h/2), (.7, .7, h)); return m

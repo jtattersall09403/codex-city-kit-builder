@@ -14,8 +14,9 @@ H2 = BAY/2; WAY, TALL = .75, 2.25
 def tone(foot=.5, pale=1.0, soot=(), smoke=None):
     """Damp at the foot, green in the lap of it, smoke over a fire: soot is ((x, y, z, reach), ...)."""
     def f(P, N):
-        n = _noise(P, 5, 1.5, 3); k = pale*(.90+.13*n); low = np.clip((foot+.35*n-P[:, 2])/.7, 0, 1)*(N[:, 2] < .7); C = k[:, None]*(1-low[:, None]*np.array([.42, .34, .50]))
-        if smoke is not None: q = np.clip((P[:, 2]-smoke-.22*n)/.35, 0, 1); C = C*(1-.80*q[:, None])
+        n = _noise(P, 5, 1.5, 3); k = pale*(.90+.13*n)*(1-.16*np.clip(_noise(P, 11, 3.1, 3), 0, 1)); low = np.clip((foot+.35*n-P[:, 2])/.7, 0, 1)*(N[:, 2] < .7); C = k[:, None]*(1-low[:, None]*np.array([.42, .34, .50]))
+        if smoke is not None: q = np.clip((P[:, 2]-smoke-.22*n)/.35, 0, 1); C = C*(1-q[:, None]*np.array([.80, .83, .87]))
+        band = np.clip(1-np.abs(P[:, 2]-1.62-.10*np.sin(P[:, 0]*.6)-.05*n)/.05, 0, 1)*(n > -.25)*(N[:, 2] < .6)*(smoke is not None); C = C*(1-.62*band[:, None])
         for x, y, z, r in soot: q = np.clip(1.25-np.linalg.norm((P-[x, y, z])*[1, 1, .6], axis=1)/r, 0, 1); C = C*(1-.72*q[:, None])
         return np.clip(C, 0, 1.15)
     return f
@@ -47,8 +48,8 @@ def chamber(bays=(2, 2), high=3.0, ways=(('s', 0),), bunks=(), benches=(), niche
         for x0, y0, x1, y1 in tables: v = hollow.less(v, boxd(P, (x0, y0, -.6), (x1, y1, .78), .05), ); v = hollow.any_of(v, boxd(P, (x0-.02, y0-.02, .12), (x0+.12, y1+.02, .62), .04)) if x1-x0 > 9 else v
         for x, y, r in pillars: v = hollow.less(v, np.linalg.norm(P[..., :2]-[x, y], axis=-1)-(r+.35*np.clip((np.abs(P[..., 2]-high*.45)-high*.28)/(high*.3), 0, 1)**2), soft=.25)
         if gutter: v = np.minimum(v, np.maximum(np.hypot(P[..., 1]-.12*np.sin(P[..., 0]*.7), P[..., 2]-.05)-.17, np.abs(P[..., 0])-w))
-        return v+.012*np.sin((P[..., 0]*.8+P[..., 1]*.8+P[..., 2]*1.3)*19.)*(P[..., 2] > .12)          # the slanting ribs a pick leaves
-    hollow.skin(m, mat, space, lo, hi, cell, .055, .8, seed+3, .25, .5, tris=tris, tint=tone(pale=pale, smoke=smoke, soot=() if not hearth else ((*wallpt(hearth[0], hearth[1]), 1.5, 1.5),)), sharp=.72)
+        return v+.007*np.sin((P[..., 0]*.8+P[..., 1]*.8+P[..., 2]*1.3)*19.)*(P[..., 2] > .12)          # the slanting ribs a pick leaves
+    hollow.skin(m, mat, space, lo, hi, cell, .030, 1.1, seed+3, .25, .5, tris=tris, tint=tone(pale=pale, smoke=smoke, soot=() if not hearth else ((*wallpt(hearth[0], hearth[1]), 1.75, 2.5),)), sharp=.72)
     m.solid((0, 0, -.2), (W_, D, .4)); m.solid((0, 0, high+.3), (W_, D, .5))
     for s in 'nesw':                                                   # walls between the doorways
         L = W_ if s in 'ns' else D; o = sorted(mid(q, i) for q, i in ways if q == s); a = -L/2
@@ -104,7 +105,7 @@ def front(seed=0, state='hung', mat='iwstone'):
 
 def leaf(seed=0, w=.98, h=2.02):
     """A house door carried down from somewhere else, its old paint wearing off: four boards on two rails, or a framed one with panels. Hung at x = 0, it looks both ways."""
-    m = Mesh(); g = rnd(seed, 37); c = np.array([(.62, .98, .62), (1.25, 1.0, .52), (.86, .88, .92), (1.18, .70, .52), (.74, .92, 1.06), (1., .96, .90)][seed % 6]); T = lambda: c*g.uniform(.82, 1.1)
+    m = Mesh(); g = rnd(seed, 37); c = 1.55*np.array([(.52, .95, .60), (1.25, 1.0, .46), (.86, .90, .96), (1.22, .66, .48), (.66, .90, 1.12), (1., .96, .90)][seed % 6]); T = lambda: c*g.uniform(.82, 1.1)
     if seed % 2: 
         for i in range(4): craft.member(m, ((i+.5)*w/4, 0, .02), ((i+.5)*w/4+g.uniform(-.006, .006), 0, h-g.uniform(0, .03)), w/4-.006, .045, W, f'board{i}', seed=seed+i, col=T(), up=(0, 1, 0))
         for z in (.32, 1.05, h-.28): [craft.member(m, (.03, y, z), (w-.03, y, z), .13, .03, W, 'board2', seed=int(z*9), col=T()*.9, up=(0, 1, 0)) for y in (-.034, .034)]
@@ -116,7 +117,7 @@ def leaf(seed=0, w=.98, h=2.02):
     m.solid((w/2, 0, h/2), (w, .07, h)); return m
 
 
-def fort(size=(16., 13.), high=7.2, seed=0, keep=(-3.4, 2.6, 7.4, 6.4, 12.6), tower=(6.6, -5.0, 2.9, 10.4), gate=(-2.4, 4.6), bridge=9.5, stair=True, lean_=.13, cell=.36, tris=30000, windows=()):
+def fort(size=(16., 13.), high=7.2, seed=0, keep=(-3.4, 2.6, 7.4, 6.4, 12.6), tower=(6.3, 4.5, 2.7, 11.0), gate=(-2.4, 4.6), bridge=9.5, stair=True, lean_=.13, cell=.36, tris=33000, windows=()):
     """A fort that was never built: one hill with the ground quarried away from it. Its foot is z = 0 and its front looks south. keep: (x, y, wide, deep, top); tower: (x, y, radius, top); gate: (x, height of its sill)
     with a bridge of rock left standing `bridge` metres long to it. All of it is one skin, its faces ribbed by picks, its edges gone round in the rain. Gives .gate: where its door hangs."""
     m = Mesh(); w, d = size[0]/2, size[1]/2; kx, ky, kw, kd, kt = keep; tx, ty, tr, tt = tower; gx, gz = gate; L = bridge
@@ -127,21 +128,27 @@ def fort(size=(16., 13.), high=7.2, seed=0, keep=(-3.4, 2.6, 7.4, 6.4, 12.6), to
         for (x0, y0, hw, hd, top, n) in ((0, 0, w, d, high, 0), (kx, ky, kw/2, kd/2, kt, 1)):                             # merlons: the parapet let down between them, no two gaps alike
             v = a if n == 0 else b; k = 1.75 if n == 0 else 1.9; u = np.where(np.abs(np.abs(X-x0)-hw+lean_*top) < np.abs(np.abs(Y-y0)-hd+lean_*top), Y-y0, X-x0); gap = np.abs(((u/k+.5+.10*np.sin(u*1.3+seed)) % 1)-.5)*k; notch = np.maximum(.42+.10*np.sin(u*2.1+seed)-gap, 0)*0+gap-(.40+.10*np.sin(u*1.7+seed+n)); v = np.maximum(v, -np.maximum(notch, (top-.80-.18*np.sin(u*.9+n))-Z)); a, b = (v, b) if n == 0 else (a, v)
         inner = boxd(P, (kx-kw/2+1.0, ky-kd/2+1.0, kt-1.3), (kx+kw/2-1.0, ky+kd/2-1.0, kt+4), .4); b = np.maximum(b, -inner); cin = np.maximum(r-(tr-.85), (tt-1.1)-Z); an = np.arctan2(Y-ty, X-tx)*tr; gap = np.abs(((an/1.7+.5) % 1)-.5)*1.7-.36; c = np.maximum(np.maximum(c, -cin), -np.maximum(gap, tt-.75-Z))
+        for bx, by, br_, bt in ((-w+.2, -d+.2, 2.1, high-.6), (w-.2, -d+.2, 2.3, high-.3), (w*.42, -d-.1, 1.5, high-2.0), (-w+.1, d*.1, 1.6, high-1.6), (-w+.2, d-.2, 2.2, high-.8), (w*.1, d+.1, 1.6, high-1.4)):          # the corners were left fat, and a few ribs between them
+            q = np.maximum((np.hypot(X-bx, Y-by)-(br_-.17*np.clip(Z, 0, bt)))*.95, Z-bt); a = hollow.any_of(a, q, soft=.7)
         v = hollow.any_of(a, b, c, soft=.55)
         # the bridge: a wall of rock with a hole worn and cut through it
         br = np.maximum(np.abs(X-gx)-(1.75+.22*np.clip(gz-Z, 0, 9)*.8), np.maximum(Z-gz, np.maximum(-d-L-Y, Y+d-2.2))); hole = hollow.ball(P, (gx, -d-L*.52, .6), (4., L*.36, gz-1.45)); v = hollow.any_of(v, np.maximum(br, -hole), soft=.35)
-        if stair:
-            for i in range(17): v = np.minimum(v, boxd(P, (w-.9-.1, -d+3.2+i*.44, -1.), (w+1.95-lean_*i*.2, -d+3.2+(i+1)*.44+.06, .32*(i+1)), .05))
-            v = np.minimum(v, boxd(P, (w-1.2, -d+3.2+17*.44, -1.), (w+1.4, -d+3.2+17*.44+1.6, 5.44), .08))
         v = np.maximum(v, -hollow.way(P, [(gx, -d-1.6, gz), (gx, -d+3.6, gz)], .92, 2.45, .5))
         for x, y, z, side in windows: h = np.array([.17, 1.6, .52]) if side in 'ns' else np.array([1.6, .17, .52]); q = np.abs(P-[x, y, z])-h; v = np.maximum(v, -(np.linalg.norm(np.maximum(q, 0), axis=-1)+np.minimum(q.max(-1), 0)))
-        rib = .050*np.sin((X*.75+Y*.75)*7.+Z*8.5+1.5*np.sin(Z*.9))*np.clip(Z, 0, 1)+.10*(np.abs(((Z/1.35+.06*np.sin(X*.8)+.06*np.sin(Y*.7)) % 1)-.5) > .455); return v+rib
+        rib = .034*np.sin((X*.75+Y*.75)*6.+Z*7.+1.2*np.sin(Z*.9))*np.clip(Z, 0, 1)+.15*(np.abs(((Z/1.35+.06*np.sin(X*.8)+.06*np.sin(Y*.7)) % 1)-.5) > .455); return v+rib
     lo, hi = (-w-3.2, -d-L-.1, -.9), (w+3.4, d+2.4, max(kt, tt)+.8)
     def tint(P, N):
-        n = _noise(P, 5, 2.6, 4); q = _noise(P*[1, 1, .16], 9, .9, 3); up = np.clip(N[:, 2], 0, 1); down = np.clip(-N[:, 2]*2, 0, 1); C = np.ones((len(P), 3))*(.93+.10*n)[:, None]; run = np.clip(q*1.5-.25, 0, 1)*(1-up)*.42; C = C*(1-run[:, None]*np.array([.62, .54, .74])); C = C*(1-(np.clip((1.1+.6*n-P[:, 2])/1.5, 0, 1)*.42)[:, None]*np.array([.75, .6, 1.])); C = C*(1-(up*np.clip(.5+n, 0, 1)*.40)[:, None]*np.array([.7, .45, 1.])); return np.clip(C*(1-.35*down[:, None]), 0, 1.12)
-    hollow.skin(m, 'iwchalk', lambda P: -solid(P), lo, hi, cell, .14, 1.7, seed+51, .5, .4, tris=tris, tint=tint, sharp=.62, open_='')
-    m.solid((0, 0, high/2-.6), (2*w-1., 2*d-1., high-1.3)); [m.solid((s*(w-.35), 0, high/2), (1.6, 2*d, high)) for s in (-1, 1)]; m.solid((0, d-.35, high/2), (2*w, 1.6, high)); [m.solid(((a+b)/2, -d+.35, high/2), (b-a, 1.6, high)) for a, b in ((-w, gx-.95), (gx+.95, w))]; m.solid((gx, -d+.35, gz/2), (1.9, 1.6, gz)); m.solid((gx, -d-L/2, gz-.5), (3.4, L, 1.)); m.solid((kx, ky, kt/2), (kw-.6, kd-.6, kt-1.3)); m.solid((tx, ty, tt/2), (tr*1.7, tr*1.7, tt-1.))
-    if stair: m.hull([(x, y, z) for x in (w-.8, w+1.8) for y, z in ((-d+3.2, 0), (-d+3.2+17*.44, 5.44), (-d+3.2+17*.44+1.6, 5.44), (-d+3.2+17*.44+1.6, 0))])
+        n = _noise(P, 5, 2.6, 4); q = _noise(P*[1, 1, .16], 9, .9, 3); up = np.clip(N[:, 2], 0, 1); down = np.clip(-N[:, 2]*2, 0, 1); C = np.ones((len(P), 3))*(.93+.10*n)[:, None]; run = np.clip(q*1.5-.25, 0, 1)*(1-up)*.42; C = C*(1-1.25*run[:, None]*np.array([.60, .62, .78])); C = C*(1-(np.clip((1.1+.6*n-P[:, 2])/1.5, 0, 1)*.42)[:, None]*np.array([.75, .6, 1.])); C = C*(1-(up*np.clip(.5+n, 0, 1)*.40)[:, None]*np.array([.7, .45, 1.])); return np.clip(C*(1-.35*down[:, None]), 0, 1.12)
+    hollow.skin(m, 'iwchalk', lambda P: -solid(P), lo, hi, cell, .10, 2.1, seed+51, .5, .4, tris=tris, tint=tint, sharp=.62, open_='')
+    top = high-1.25; m.solid((0, 0, gz/2-.3), (2*w-1., 2*d-1., gz+.6)); m.solid((0, 1.7, (gz+top)/2), (2*w-1., 2*d-4.4, top-gz)); [m.solid(((a+b)/2, -d+1.9, (gz+top)/2), (b-a, 3.4, top-gz)) for a, b in ((-w+.5, gx-.95), (gx+.95, w-.5))]          # solid to the gate's sill; over it, the way in is left open
+    [m.solid((s*(w-.35), 0, high/2), (1.6, 2*d, high)) for s in (-1, 1)]; m.solid((0, d-.35, high/2), (2*w, 1.6, high)); [m.solid(((a+b)/2, -d+.35, high/2), (b-a, 1.6, high)) for a, b in ((-w, gx-.95), (gx+.95, w))]; m.solid((gx, -d+.35, gz/2), (1.9, 1.6, gz)); m.solid((gx, -d-L/2, gz-.5), (3.4, L, 1.)); m.solid((kx, ky, kt/2), (kw-.6, kd-.6, kt-1.3)); m.solid((tx, ty, tt/2), (tr*1.7, tr*1.7, tt-1.))
+    if stair:                                                           # up the east face, each step cut square and then trodden hollow
+        n = 17; y0, r, t = -d+1.6, (high-1.25)/17, .38; face = lambda z: w-lean_*z
+        for i in range(n): z = r*(i+1); xo = w+1.25-lean_*z*.35; xi = face(z)-.5; block(m, ((xo+xi)/2, y0+(i+.5)*t, -.3 if i < 3 else z-1.3), (xo-xi, t+.02, z+.3 if i < 3 else 1.3), 'iwchalk', .045, 0, .90+.10*((i*7) % 5)/5, '', .012, i)
+        q = [(w+1.25, y0, -.4), (w-.5, y0, -.4), (w+1.25, y0+n*t+1.4, -.4), (w-.5, y0+n*t+1.4, -.4)]
+        for i in range(6): z1 = r*3*(i+1)-.9; (z1 > .2) and block(m, (w+.35-lean_*z1*.4, y0+(i*3+1.5)*t+.15, -.4), (1.5, 3*t+.25, z1+.45), 'iwchalk', .10, 0, .84, 'b', .05, i+40)
+        z = r*n; block(m, (w-.35, y0+n*t+.62, z-1.4), (2.6-lean_*z, 1.28, 1.4), 'iwchalk', .06, 0, .95, '', .02, 77); block(m, (w-.1, y0+n*t+.62, -.4), (1.6, 1.2, z-.9), 'iwchalk', .12, 0, .84, 'b', .05, 78); m.stair = (w, y0, n, t, r)
+    if stair: m.hull([(x, y, z) for x in (w-.8, w+1.8) for y, z in ((-d+1.6, 0), (-d+1.6+17*.38, high-1.25), (-d+1.6+17*.38+1.3, high-1.25), (-d+1.6+17*.38+1.3, 0))])
     m.gate = (gx, -d+2.6, gz); return m
 
 

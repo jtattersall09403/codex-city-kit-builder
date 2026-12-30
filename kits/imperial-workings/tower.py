@@ -74,8 +74,11 @@ def storey(seed=0, slits=(0.35, 1.55, 2.75), hearth=None, broken=None, timber=Tr
         block(m, d*(R1-.26)+[0, 0, 1.30], (2.62, .60, .30), yaw=y, seed=seed+3, arris=.04, skip=''); block(m, d*(R1-.30), (2.3, .85, .10), yaw=y, seed=seed+4)
         t = np.array([-d[1], d[0], 0]); H_ = np.linspace(0, 1, 6); wd = 1.12-.62*H_**.7; fr = .56-.46*H_**.8; Z_ = 1.60+(z1-1.60)*H_                      # the hood: brick, drawn in as it climbs to the beams
         fr_ = np.array([[d*(R1-f)+t*w*q+[0, 0, z] for q in (-1, -.33, .33, 1)] for w, f, z in zip(wd, fr, Z_)]); uv = np.array([[(w*q/BAY, z/BAY) for q in (-1, -.33, .33, 1)] for w, f, z in zip(wd, fr, Z_)]); soot = np.clip(.50+.10*np.abs(np.linspace(-1, 1, 4))[None]+.07*H_[:, None], 0, 1)
+        face_ = fr_ if np.cross(fr_[0, 1]-fr_[0, 0], fr_[1, 0]-fr_[0, 0]) @ d < 0 else fr_[:, ::-1]; uv_ = uv if face_ is fr_ else uv[:, ::-1]; n_ = -d+np.array([0, 0, .18]); n_ /= np.linalg.norm(n_)
         for i in range(5):
-            for j in range(3): Q = [fr_[i, j], fr_[i, j+1], fr_[i+1, j+1], fr_[i+1, j]]; v_ = [uv[i, j], uv[i, j+1], uv[i+1, j+1], uv[i+1, j]]; f = np.cross(Q[1]-Q[0], Q[3]-Q[0]) @ d > 0; m.quad('iwbrick', *(Q[::-1] if f else Q), v_[::-1] if f else v_, float(soot[i, j]))
+            for j in range(3):
+                A_, B_, C_, D_ = face_[i, j], face_[i, j+1], face_[i+1, j+1], face_[i+1, j]
+                for T3, U3 in (((A_, B_, C_), (uv_[i, j], uv_[i, j+1], uv_[i+1, j+1])), ((A_, C_, D_), (uv_[i, j], uv_[i+1, j+1], uv_[i+1, j]))): m._put('iwbrick', np.array([T3]), np.array([U3]), np.full((1, 3, 3), float(soot[i, j])), np.array([[n_]*3]))
             for q, j in ((-1, 0), (1, 3)): facing(m, 'iwbrick', [fr_[i, j], fr_[i+1, j], d*(R1+.05)+t*wd[i+1]*q+[0, 0, Z_[i+1]], d*(R1+.05)+t*wd[i]*q+[0, 0, Z_[i]]], t*q, [(0, Z_[i]/BAY), (0, Z_[i+1]/BAY), (.1, Z_[i+1]/BAY), (.1, Z_[i]/BAY)], .55)
         craft.bent(m, [d*(R1-.05)+t*.72+[0, 0, .2], d*(R1-.05)+t*.72+[0, 0, 1.12], d*(R1-.30)+t*.05+[0, 0, 1.16]], .035, .035, I, 'bar'); craft.chain(m, craft.sag(d*(R1-.30)+t*.05+[0, 0, 1.13], d*(R1-.30)+t*.05+[0, 0, .82], 0, 3), I, 'bar', .05, .007); craft.turned(m, d*(R1-.30)+t*.05+[0, 0, .50], (0, 0, 1), [(0, .05), (.03, .15), (.14, .20), (.24, .185), (.28, .16), (.30, .185)], I, 'plate', 12, .8)
         for x in (-1.02, 1.02): p = d*(R1-.22)+np.array([-d[1], d[0], 0])*x; m.solid(p+[0, 0, .8], (.4, .5, 1.6), y)
@@ -114,7 +117,7 @@ def arch(m, a, w, h, ra, rb, col=.95):
             z = 0.
             for j in range(4): hh = s/4; b = .25 if j % 2 == 0 else .17; block(m, P(q*(w+b/2), r-.02*f, z), (b, .20+.02*(j % 2), hh-.010), yaw=a-math.pi/2, seed=int(9*q+j+r), arris=.022, skip='b', col=col*g.uniform(.86, 1.08)); z += hh
         for v0, v1 in zip(T, T[1:]):
-            k = g.uniform(.86, 1.10)*col; o = .24+g.uniform(-.02, .03); y = r+f*(.09+g.uniform(0, .015)); e = .006; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
+            k = g.uniform(.72, 1.12)*col; o = .24+g.uniform(-.02, .03); y = r+f*(.09+g.uniform(0, .015)); e = .014; R = lambda v, c, yy: P(c*math.cos(v), yy, s+c*math.sin(v)); A, B_, C, D = R(v0+e, w, y), R(v0+e, w+o, y), R(v1-e, w+o, y), R(v1-e, w, y); facing(m, 'iwdress', [A, B_, C, D], d*f, None, k); mid = (v0+v1)/2; up = t*math.cos(mid)+np.array([0, 0, math.sin(mid)])
             facing(m, 'iwdress', [B_, C, R(v1-e, w+o, r-.05*f), R(v0+e, w+o, r-.05*f)], up, None, k*.9); facing(m, 'iwdress', [A, D, R(v1-e, w, r-.12*f), R(v0+e, w, r-.12*f)], -up, None, k*.75)
     for v0, v1 in zip(T, T[1:]): mid = (v0+v1)/2; facing(m, 'iwdress', [P(w*math.cos(v0), ra, s+w*math.sin(v0)), P(w*math.cos(v1), ra, s+w*math.sin(v1)), P(w*math.cos(v1), rb, s+w*math.sin(v1)), P(w*math.cos(v0), rb, s+w*math.sin(v0))], -(t*math.cos(mid)+np.array([0, 0, math.sin(mid)])), None, .62)
 
@@ -159,13 +162,14 @@ def wellhead(seed=0):
     craft.member(m, (-1.3, 0, 2.36), (1.3, 0, 2.36), .17, .17, W, 'beam1', col=.7); craft.rope(m, [(.1, 0, 2.3), (.1, .02, .9)], .016, F); return m
 
 
-def drum(seed=0, slits=3, crown=None, band=True, taper=.985, door=None, r=RO, foot=-9., split=None, string=True, high=H):
+def drum(seed=0, slits=3, crown=None, low=None, band=True, taper=.985, door=None, r=RO, foot=-9., split=None, string=True, high=H, sill=0.):
     """One storey of a tower from outside, 4.2 m high, laid in grey stone with a band of brick. crown: 'battled' ends it with a walk and merlons, 'broken' with a torn edge; None takes another drum. split: (angle, half its width in metres at the foot, the same at the head), a rent from top to bottom. foot: the height of the ground or the water on it."""
     m = Mesh(); g = rnd(seed, 23); r1 = r*taper; z1 = high; ph = g.uniform(0, 6.3, 3)
     tear = (lambda a: 3.3+1.0*math.sin(a+ph[0])+.55*math.sin(3*a+ph[1])+.28*math.sin(7*a+ph[2])) if crown == 'broken' else None; k = 60 if tear else 44
+    if low is not None and tear: tear = lambda a: high*.80-high*.42*math.cos(a-low)+.55*math.sin(3*a+ph[1])+.30*math.sin(7*a+ph[2])          # torn down on the side `low`
     if split:                                                           # the rent runs to a point: under it the wall stands, beside it the stones end in steps
         whole, (sa, w0, w1) = tear or (lambda a: 9.), split; off = lambda a: abs((a-sa+math.pi) % TAU-math.pi)*r; k = 84; tear = lambda a: min(whole(a), (off(a)-w0+.30*math.sin(9*a+ph[1])+.16*math.sin(23*a))/max(w1-w0, .05)*z1 if w1 > w0 else (9. if off(a) > w0+.35*math.sin(9*a+ph[1]) else -.2))
-    ho = [(TAU*i/max(1, slits)+ph[0], .13, 1.5, 2.75) for i in range(slits)]+([(door, .62, 0., 2.2)] if door is not None else [])
+    ho = [(TAU*i/max(1, slits)+ph[0], .13, 1.5, 2.75) for i in range(slits)]+([(door, .62, sill, sill+2.15)] if door is not None else [])
     ho = [h for h in ho if not tear or tear(h[0]) > 3.0]
     top = (lambda a: max(0., round(min(z1, tear(a))/.35)*.35+(.05*math.sin(23*a) if tear(a) < z1 else 0))) if tear else None; lo, hi = (2.95, 3.32) if band else (z1, z1)
     f = lambda z: r+(r1-r)*z/z1
@@ -196,6 +200,7 @@ def drum(seed=0, slits=3, crown=None, band=True, taper=.985, door=None, r=RO, fo
     for i in range(16):
         a = TAU*(i+.5)/16; hh = 2.2 if tear else z1
         if door is None or abs((a-door+math.pi) % TAU-math.pi) > .2: m.solid(polar(a, r-.5, hh/2), (1.1, TAU*r/16+.1, hh), a)
+        elif sill: m.solid(polar(a, r-.5, sill/2), (1.1, TAU*r/16+.1, sill), a)
     return weathered(m, foot)
 
 
@@ -229,14 +234,20 @@ def tilt(m, back, side=0., sink=0.):
     return q
 
 
-def stack(tilts=((3, -8), (6, 10), (-4, -7)), seed=0, crown='broken', sink=1.4, door=1, radii=(7.5, 6.5, 5.9), off=((0, 0), (1.3, .6), (-.9, .5)), high=5.3):
+def leaning_leaf(back=6, side=11, turn=0., w=1.18, h=2.10):
+    """An oak door that leans with the drum it hangs in; `turn` is its drum's own. Hung at the origin."""
+    from vault import leaf_wood
+    m = Mesh(); m.add(leaf_wood(w, h, .2), (0, 0, 0), turn); return tilt(m, back, side)
+
+
+def stack(tilts=((3, -8), (6, 11), (-4, -10)), seed=0, crown='broken', sink=1.4, door=1, radii=(7.5, 6.5, 5.9), off=((0, 0), (1.3, .6), (-.9, .5)), high=5.3):
     """Drums one on another, each leaning its own way: degrees south and east for each, the lowest first; `off`: how far each stands from the middle of the one below. Mud and grass lie on the ledge that is left."""
     m = Mesh(); z = -sink; x = y = 0.; m.ledges = []
     for i, (a, b) in enumerate(tilts):
-        last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 3, crown if last else None, r=r, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
-        if door == i: m.door = (R @ polar(SOUTH-.3, r-.1, 0)+[x, y, z], R @ polar(SOUTH-.3, 1, 0))
+        last = i == len(tilts)-1; r = radii[i]; dr = tilt(drum(seed+i, 3, crown if last else None, r=r, door=SOUTH-.3 if door == i else None, foot=sink if i == 0 else -9., high=high, sill=1.65 if door == i else 0., **({'low': SOUTH-.25} if last and crown == 'broken' else {})), a, b); m.add(dr, (x, y, z)); R = lean(a, b)
+        if door == i: m.door = (R @ polar(SOUTH-.3, r-.12, 1.65)+[x, y, z], R @ polar(SOUTH-.3, 1, 0))
         if last: m.top = (R, np.array([x, y, z]), r); break
-        g = np.random.default_rng(seed+i); q = r*.985; N = 28; A = np.linspace(0, TAU, N+1); rings = [(1.004, -.02), (.93, .10), (.80, .22), (.55, .30), (0., .34)]; G = np.array([[R @ polar(t, q*k, high-.05+h+(.09*math.sin(5*t+k*7+seed) if .5 < k < 1 else 0))+[x, y, z] for t in A] for k, h in rings]); m.grid('iwearth', G[:, ::-1], G[:, ::-1][..., :2]/BAY, np.array([.62, .74, .42]), True)
+        g = np.random.default_rng(seed+i); q = r*.985; N = 28; A = np.linspace(0, TAU, N+1); rings = [(1.004, -.02), (.93, .10), (.80, .22), (.55, .30), (0., .34)]; G = np.array([[R @ polar(t, q*k, high-.05+h+(.09*math.sin(5*t+k*7+seed) if .5 < k < 1 else 0))+[x, y, z] for t in A] for k, h in rings]); m.grid('iwearth', G, G[..., :2]/BAY, np.array([.62, .74, .42]), True)
         for k in range(24):                                              # what the drum above has pushed off its bed
             t = g.uniform(0, TAU); block(m, R @ polar(t, q*g.uniform(.86, .985), high+.02)+[x, y, z], (g.uniform(.4, .9), g.uniform(.35, .55), g.uniform(.2, .42)), yaw=g.uniform(0, 3), seed=k, skip='', jag=.05, arris=.05)
         n2, off_ = tilts[i+1], off[i+1]; c = R @ np.array([off_[0], off_[1], high]); r2 = radii[i+1]; dip = r2*math.sin(math.radians(math.hypot(n2[0]-a, n2[1]-b)))*.62; m.ledges.append((R, np.array([x, y, z]), r, np.array([x+c[0], y+c[1]]), r2)); x, y, z = x+c[0], y+c[1], z+c[2]-dip
