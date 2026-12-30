@@ -1,0 +1,1303 @@
+{
+ "shell": "KiteHall",
+ "slot": "show-lilmothiit/KiteHall",
+ "title": "The hall of kites",
+ "turn": 0,
+ "about": "one round hall as deep as a tower is high, a ramp down its wall past eighty sleeping-holes, and a kitchen, a school and a sickroom that open off the water at its foot",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.075,
+   0.078,
+   0.088
+  ],
+  "down": [
+   0.026,
+   0.026,
+   0.026
+  ],
+  "sides": [
+   0.046,
+   0.047,
+   0.05
+  ]
+ },
+ "built": {
+  "for": "the herb-woman who hangs the kites",
+  "by": "Lilmothiit",
+  "holder": "the herb-woman who hangs the kites"
+ },
+ "gives": {
+  "who": "the herb-woman who hangs the kites",
+  "before": "a painted way",
+  "use": "dungeon",
+  "open": "by day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "treasure",
+    "what": "the teacher's chest",
+    "new": false,
+    "at": [
+     "chest"
+    ]
+   },
+   {
+    "kind": "goods",
+    "what": "dye-root, a flute and medicines",
+    "new": false,
+    "at": [
+     "k-shelf-2",
+     "s-shelf"
+    ]
+   }
+  ],
+  "why": "eighty holes, and somebody has hung a kite before each"
+ },
+ "operator": "the herb-woman who hangs the kites",
+ "arrival": [
+  0.0,
+  -19.25,
+  7.5,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "show-lilmothiit/kites/hall/in",
+   "base": "ARGLmDenDoorWide",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "show-lilmothiit/kites/hall",
+   "position": [
+    0.0,
+    -20.4,
+    7.5,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -19.25,
+    7.5,
+    0.0
+   ],
+   "clear": [
+    2.0,
+    2.45
+   ],
+   "says": "out to the hollow way"
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -16.221,
+   -21.3,
+   -0.12
+  ],
+  "hi": [
+   16.75,
+   17.736,
+   12.6
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.332,
+    -5.332,
+    0.0
+   ],
+   "hi": [
+    5.332,
+    5.332,
+    3.0
+   ],
+   "floor": 232.4,
+   "headroom": 3.0
+  },
+  {
+   "zone": "K",
+   "lo": [
+    11.16,
+    0.96,
+    0.36
+   ],
+   "hi": [
+    15.64,
+    5.44,
+    2.76
+   ],
+   "floor": 32.2,
+   "headroom": 2.25
+  },
+  {
+   "zone": "L",
+   "lo": [
+    0.22,
+    11.82,
+    0.36
+   ],
+   "hi": [
+    4.98,
+    16.58,
+    2.84
+   ],
+   "floor": 36.3,
+   "headroom": 2.33
+  },
+  {
+   "zone": "S",
+   "lo": [
+    -15.17,
+    2.43,
+    0.36
+   ],
+   "hi": [
+    -10.83,
+    6.77,
+    2.68
+   ],
+   "floor": 30.2,
+   "headroom": 2.17
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {
+  "from the ramp's head": [
+   [
+    0.9,
+    -6.9,
+    8.620000000000001
+   ],
+   [
+    -1.2,
+    3.5,
+    4.6
+   ],
+   17
+  ],
+  "from the water": [
+   [
+    -4.2,
+    -4.6,
+    1.65
+   ],
+   [
+    1.6,
+    1.8,
+    5.2
+   ],
+   16
+  ],
+  "the painted way": [
+   [
+    0.15,
+    -18.6,
+    9.05
+   ],
+   [
+    0.3,
+    -9.5,
+    8.25
+   ],
+   22
+  ],
+  "half way down": [
+   [
+    -6.64415423003154,
+    0.8632581117800162,
+    6.972093023255814
+   ],
+   [
+    0.37359451793651216,
+    6.38908656508642,
+    4.9441860465116285
+   ],
+   19
+  ],
+  "the school": [
+   [
+    2.2,
+    11.6,
+    1.96
+   ],
+   [
+    2.7,
+    16.2,
+    1.26
+   ],
+   18
+  ],
+  "the sickroom": [
+   [
+    -10.9,
+    3.8999999999999995,
+    1.96
+   ],
+   [
+    -14.5,
+    5.1,
+    1.06
+   ],
+   18
+  ],
+  "the kitchen": [
+   [
+    11.100000000000001,
+    2.8000000000000003,
+    1.96
+   ],
+   [
+    14.8,
+    3.4000000000000004,
+    1.46
+   ],
+   18
+  ]
+ },
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "id": "shelf-0",
+   "role": "top",
+   "position": [
+    15.483,
+    0.575,
+    1.322,
+    0.6708
+   ],
+   "extent": [
+    2.1799999999999997,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-1",
+   "role": "top",
+   "position": [
+    15.349,
+    5.926,
+    1.322,
+    2.5208
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-2",
+   "role": "top",
+   "position": [
+    5.57,
+    16.232,
+    1.172,
+    2.1708
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-3",
+   "role": "top",
+   "position": [
+    -0.572,
+    15.898,
+    1.172,
+    -2.0624
+   ],
+   "extent": [
+    0.78,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-4",
+   "role": "top",
+   "position": [
+    -11.815,
+    7.647,
+    1.222,
+    2.7708
+   ],
+   "extent": [
+    1.38,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "shelf-5",
+   "role": "top",
+   "position": [
+    -12.073,
+    1.465,
+    1.222,
+    0.2876
+   ],
+   "extent": [
+    0.78,
+    0.336,
+    0.4
+   ],
+   "built": true
+  },
+  {
+   "id": "basket-0",
+   "role": "store",
+   "position": [
+    11.457,
+    5.289,
+    0.36,
+    -2.3924
+   ],
+   "extent": [
+    0.44,
+    0.45,
+    0.29
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-1",
+   "role": "store",
+   "position": [
+    10.788,
+    4.278,
+    0.36,
+    -1.9624
+   ],
+   "extent": [
+    0.49,
+    0.5,
+    0.56
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-2",
+   "role": "store",
+   "position": [
+    15.985,
+    4.386,
+    0.36,
+    2.0008
+   ],
+   "extent": [
+    0.53,
+    0.46,
+    0.69
+   ],
+   "built": false
+  },
+  {
+   "id": "stack-3",
+   "role": "store",
+   "position": [
+    16.181,
+    2.4,
+    0.36,
+    1.2908
+   ],
+   "extent": [
+    0.53,
+    0.36,
+    0.44
+   ],
+   "built": false
+  },
+  {
+   "id": "jar-4",
+   "role": "store",
+   "position": [
+    11.643,
+    1.038,
+    0.36,
+    -0.6824
+   ],
+   "extent": [
+    0.55,
+    0.54,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-5",
+   "role": "store",
+   "position": [
+    11.054,
+    1.459,
+    0.36,
+    -0.9324
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "crate",
+   "role": "store",
+   "position": [
+    12.354,
+    0.574,
+    0.36,
+    -0.3792
+   ],
+   "extent": [
+    0.68,
+    0.48,
+    0.34
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-7",
+   "role": "store",
+   "position": [
+    13.84,
+    0.307,
+    0.36,
+    0.1508
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-8",
+   "role": "store",
+   "position": [
+    12.393,
+    0.461,
+    0.36,
+    -0.3524
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-9",
+   "role": "store",
+   "position": [
+    14.504,
+    0.496,
+    0.36,
+    0.3876
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-10",
+   "role": "store",
+   "position": [
+    16.268,
+    3.781,
+    0.36,
+    1.7708
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-13",
+   "role": "store",
+   "position": [
+    5.717,
+    14.576,
+    0.36,
+    1.6908
+   ],
+   "extent": [
+    0.42,
+    0.32,
+    0.32
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-14",
+   "role": "store",
+   "position": [
+    -0.528,
+    14.487,
+    0.36,
+    -1.6624
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "chest-15",
+   "role": "store",
+   "position": [
+    4.662,
+    11.931,
+    0.36,
+    0.7376
+   ],
+   "extent": [
+    0.72,
+    0.44,
+    0.62
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-16",
+   "role": "store",
+   "position": [
+    3.642,
+    11.231,
+    0.36,
+    0.3376
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "foot-17",
+   "role": "store",
+   "position": [
+    3.944,
+    17.05,
+    0.36,
+    2.7008
+   ],
+   "extent": [
+    0.36,
+    0.3,
+    0.61
+   ],
+   "built": false
+  },
+  {
+   "id": "bench-18",
+   "role": "store",
+   "position": [
+    0.312,
+    12.706,
+    0.36,
+    -0.9924
+   ],
+   "extent": [
+    2.31,
+    0.73,
+    0.47
+   ],
+   "built": false
+  },
+  {
+   "id": "teacher",
+   "role": "top",
+   "position": [
+    2.6,
+    15.75,
+    0.73,
+    0.0
+   ],
+   "extent": [
+    0.75,
+    0.75,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "id": "jar-22",
+   "role": "store",
+   "position": [
+    -10.31,
+    5.089,
+    0.36,
+    1.7508
+   ],
+   "extent": [
+    0.52,
+    0.52,
+    0.65
+   ],
+   "built": false
+  },
+  {
+   "id": "washstand-23",
+   "role": "store",
+   "position": [
+    -10.779,
+    3.238,
+    0.36,
+    1.0208
+   ],
+   "extent": [
+    0.68,
+    0.69,
+    1.1
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-24",
+   "role": "store",
+   "position": [
+    -10.71,
+    2.919,
+    0.36,
+    0.9376
+   ],
+   "extent": [
+    0.33,
+    0.32,
+    0.33
+   ],
+   "built": false
+  },
+  {
+   "id": "basket-25",
+   "role": "store",
+   "position": [
+    -10.503,
+    5.964,
+    0.36,
+    2.0708
+   ],
+   "extent": [
+    0.33,
+    0.31,
+    0.18
+   ],
+   "built": false
+  },
+  {
+   "id": "foot-26",
+   "role": "store",
+   "position": [
+    -13.32,
+    1.768,
+    0.36,
+    -0.1124
+   ],
+   "extent": [
+    0.36,
+    0.3,
+    0.61
+   ],
+   "built": false
+  },
+  {
+   "id": "chest",
+   "role": "chest",
+   "position": [
+    4.125,
+    -5.779,
+    0.0,
+    0.62
+   ],
+   "extent": [
+    0.75,
+    0.52,
+    0.55
+   ],
+   "built": false
+  }
+ ],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "lantern-1",
+   "kind": "lantern",
+   "at": [
+    -4.493,
+    -4.823,
+    8.713
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-2",
+   "kind": "lantern",
+   "at": [
+    -5.651,
+    4.563,
+    7.085
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-3",
+   "kind": "lantern",
+   "at": [
+    4.453,
+    6.392,
+    5.457
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-4",
+   "kind": "lantern",
+   "at": [
+    7.142,
+    -3.788,
+    3.884
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-5",
+   "kind": "lantern",
+   "at": [
+    12.415,
+    3.793,
+    2.82
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-6",
+   "kind": "lantern",
+   "at": [
+    3.549,
+    13.551,
+    2.92
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-7",
+   "kind": "lantern",
+   "at": [
+    -12.051,
+    3.951,
+    2.72
+   ],
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "id": "lantern-8",
+   "kind": "lantern",
+   "at": [
+    0.451,
+    -15.045,
+    9.4
+   ],
+   "light": true,
+   "fixture": "built in"
+  }
+ ],
+ "water": [
+  {
+   "id": "hall-water",
+   "level": 0.2,
+   "depth": 0.2,
+   "what": "black water to the ankle, still; the kites lie in it",
+   "outline": [
+    [
+     8.6,
+     0.0
+    ],
+    [
+     8.49,
+     1.35
+    ],
+    [
+     8.18,
+     2.66
+    ],
+    [
+     7.66,
+     3.9
+    ],
+    [
+     6.96,
+     5.05
+    ],
+    [
+     6.08,
+     6.08
+    ],
+    [
+     5.05,
+     6.96
+    ],
+    [
+     3.9,
+     7.66
+    ],
+    [
+     2.66,
+     8.18
+    ],
+    [
+     1.35,
+     8.49
+    ],
+    [
+     0.0,
+     8.6
+    ],
+    [
+     -1.35,
+     8.49
+    ],
+    [
+     -2.66,
+     8.18
+    ],
+    [
+     -3.9,
+     7.66
+    ],
+    [
+     -5.05,
+     6.96
+    ],
+    [
+     -6.08,
+     6.08
+    ],
+    [
+     -6.96,
+     5.05
+    ],
+    [
+     -7.66,
+     3.9
+    ],
+    [
+     -8.18,
+     2.66
+    ],
+    [
+     -8.49,
+     1.35
+    ],
+    [
+     -8.6,
+     0.0
+    ],
+    [
+     -8.49,
+     -1.35
+    ],
+    [
+     -8.18,
+     -2.66
+    ],
+    [
+     -7.66,
+     -3.9
+    ],
+    [
+     -6.96,
+     -5.05
+    ],
+    [
+     -6.08,
+     -6.08
+    ],
+    [
+     -5.05,
+     -6.96
+    ],
+    [
+     -3.9,
+     -7.66
+    ],
+    [
+     -2.66,
+     -8.18
+    ],
+    [
+     -1.35,
+     -8.49
+    ],
+    [
+     -0.0,
+     -8.6
+    ],
+    [
+     1.35,
+     -8.49
+    ],
+    [
+     2.66,
+     -8.18
+    ],
+    [
+     3.9,
+     -7.66
+    ],
+    [
+     5.05,
+     -6.96
+    ],
+    [
+     6.08,
+     -6.08
+    ],
+    [
+     6.96,
+     -5.05
+    ],
+    [
+     7.66,
+     -3.9
+    ],
+    [
+     8.18,
+     -2.66
+    ],
+    [
+     8.49,
+     -1.35
+    ]
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "pipe-1",
+   "at": [
+    1.4,
+    0.8,
+    11.87
+   ],
+   "radius": 14.0,
+   "strength": 50.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the day that comes down a clay pipe with a kite's line",
+   "look": [
+    2.66,
+    1.52,
+    0.0
+   ]
+  },
+  {
+   "kind": "daylight",
+   "id": "pipe-2",
+   "at": [
+    -2.2,
+    1.7,
+    11.614
+   ],
+   "radius": 14.0,
+   "strength": 30.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the day that comes down a clay pipe with a kite's line",
+   "look": [
+    -4.18,
+    3.23,
+    0.0
+   ]
+  },
+  {
+   "kind": "daylight",
+   "id": "pipe-3",
+   "at": [
+    0.2,
+    -2.6,
+    11.66
+   ],
+   "radius": 14.0,
+   "strength": 30.0,
+   "colour": [
+    0.8,
+    0.9,
+    1.0
+   ],
+   "shadow": true,
+   "fixture": "the day that comes down a clay pipe with a kite's line",
+   "look": [
+    0.38,
+    -4.94,
+    0.0
+   ]
+  },
+  {
+   "kind": "glow",
+   "id": "water",
+   "at": [
+    0.0,
+    0.0,
+    0.9
+   ],
+   "radius": 9.0,
+   "strength": 1.6,
+   "colour": [
+    0.66,
+    0.8,
+    0.9
+   ],
+   "shadow": false,
+   "fixture": "the day thrown up by the standing water"
+  }
+ ],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-lilmothiit/265b20ad97608e0a",
+   "mesh": "ARGLmKiteHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/9157341463634472",
+   "mesh": "ARGLmKiteRamp",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    210.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/1215833042b2f006",
+   "mesh": "ARGLmRampRail",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    210.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/4761ad9c6190c708",
+   "mesh": "ARGLmKitesGreat",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    490.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/fbb496b733c1abb8",
+   "mesh": "ARGLmKitesSmall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    280.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/d7b5822dea2fc87a",
+   "mesh": "ARGLmPaintedWay",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    -980.0,
+    490.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/cc90c892598062ec",
+   "mesh": "ARGLmDenDoorWide",
+   "type": "DOOR",
+   "slot": "show-lilmothiit/kites/hall/in",
+   "position": [
+    0.0,
+    -1428.0,
+    525.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/c99b16beead03002",
+   "mesh": "ARGLmWayKitchen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    653.805,
+    156.133,
+    10.535
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/147c42189b05e566",
+   "mesh": "ARGLmWaySchool",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    121.296,
+    662.463,
+    1.773
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/564e4b3bd8243cde",
+   "mesh": "ARGLmWaySick",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -637.36,
+    225.527,
+    10.338
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/7cc7d8b32bf0cbc8",
+   "mesh": "ARGLmKitchen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    938.0,
+    224.0,
+    25.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/3b3e8caf4e47a5b9",
+   "mesh": "ARGLmSchool",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    182.0,
+    994.0,
+    25.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/155bf3819cba1846",
+   "mesh": "ARGLmSickroom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -910.0,
+    322.0,
+    25.2
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/ad64359da8ba2996",
+   "mesh": "ARGLmHallLamps",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    350.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall"
+  }
+ ],
+ "cost": {
+  "triangles": 43087,
+  "draws": 55,
+  "placed": 14,
+  "models": 14,
+  "solids": 1010
+ }
+}

@@ -70,7 +70,7 @@ def floor():
 
 def lime():
     return (*plaster.plaster(plaster.Plaster(base=(206, 184, 140), under=(170, 136, 96), washes=(((196, 160, 108), .2), ((214, 198, 160), .15)), beneath="mud", beneathcolour=(124, 92, 64), grain="grey_plaster_03", relief=.0016, trowel=.3, ribs=.25,
-                                             wave=.006, drift=.08, flaked=.16, fallen=.05, thick=.016, cracks=.6, runs=.1, damp=.5, grime=(96, 76, 54), seed=41)), None)
+                                             wave=.006, drift=.08, flaked=.20, fallen=.010, thick=.016, cracks=.6, runs=.1, damp=.5, grime=(96, 76, 54), seed=41)), None)
 
 
 def stone():
@@ -252,14 +252,14 @@ class Pen:
 def worn(pen, seed, loss=.5, base=None):
     """The pen's layers as old paint: brushed, thin in places, lost in flakes."""
     n = lambda s, lo, hi, b, **k: field.noise(s, lo, hi, b, shape=(field.N, field.N), **k)[:pen.h, :pen.w]
-    big, mid, brush = n(seed, 2, 8, 1.3), n(seed+1, 10, 120, .9), n(seed+2, 30, 700, .6, stretch=.25)
+    big, mid, brush = n(seed, 2, 8, 1.3), n(seed+1, 10, 120, .9), n(seed+2, 12, 260, 1.0, stretch=.12)
     C = np.zeros((pen.h, pen.w, 3), "f4") if base is None else base.copy()
     A = np.zeros((pen.h, pen.w), "f4") if base is None else np.ones((pen.h, pen.w), "f4")
     if base is None:
         C[:] = lin(CREAM)*.7
     for m, c in pen.rows:
-        k = m*(1-.30*field.ease(brush, .4, 1.6))
-        col = c*(1+.14*mid+.12*brush)[..., None]
+        k = m*(1-.26*field.ease(brush, .4, 1.6))
+        col = c*(1+.09*mid+.09*brush)[..., None]
         C = field.mix(C, col, k)
         A = np.maximum(A, m)
     keep = 1-field.ease(n(seed+3, 5, 40, 1.3)*.9+big*.7+mid*.15, 1.75-1.2*loss, 1.95-1.2*loss)

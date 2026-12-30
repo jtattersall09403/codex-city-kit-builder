@@ -214,7 +214,7 @@ def charms(m, a, b, sag=.3, n=7, seed=0, size=.17):
         card(m, G, PAPERS[f"charm{int(g.integers(4))}"], col=g.uniform(.85, 1.1))
 
 
-KITES = dict(kit=.62, fox=1.05, great=1.7)                  # length of its body, metres
+KITES = dict(kit=.7, fox=1.2, great=2.3)                  # length of its body, metres
 
 
 def kite(m, at, size="fox", yaw=0., tilt=.35, line=None, seed=0, tail=True):
@@ -234,8 +234,8 @@ def kite(m, at, size="fox", yaw=0., tilt=.35, line=None, seed=0, tail=True):
         F.limb(m, np.array(q)+n*(-.012), .008*max(1, L), W, "beam1", 4, PALE, tip=False)
     if tail:
         p = G[4, 2]
-        P = [p-f*.0*L+(-f*t+np.array([0, 0, -.55*t*t])+s*.10*math.sin(t*5+seed))*L*1.15 for t in np.linspace(0, 1, 9)]
-        R = np.interp(np.linspace(0, 1, 9), [0, .25, .7, 1.], [.012, .055, .075, .005])*L**.6
+        P = [p-f*.0*L+(-f*t+np.array([0, 0, -.55*t*t])+s*(.16*math.sin(t*6+seed)*t+.10*math.sin(t*11+2*seed)*t*t))*L*.85 for t in np.linspace(0, 1, 9)]
+        R = np.interp(np.linspace(0, 1, 9), [0, .25, .7, 1.], [.010, .026, .036, .004])*L**.6
         F.limb(m, P, R, S, "reed", 6, np.r_[np.tile([1.45, .62, .26], (6, 1)), np.tile([1.4, 1.3, 1.1], (3, 1))], tip=False)
     if line is not None:
         craft.rope(m, craft.sag(at+n*.1*L, line, .10*L, 5), .005, S, sides=3, tail=False)
@@ -266,6 +266,7 @@ def lantern(m, at, h=.42, r=.15):
 def painting(m, c, a, z, w, h, which="frieze", flip=False, off=.018, shift=0.):
     """A painting laid on a chamber's wall, following it: the middle of its foot at the turn a and height z. Where a gate cuts it, it stops."""
     b = MURALS[which]
+    a = a % TAU
     nu, nv = max(3, round(w/.35)), max(3, round(h/.35))
     v0 = float(np.interp(z, c.z_, c.v_))
     u = c.R*a+np.linspace(-w/2, w/2, nu+1)*c.R/max(c.rz(z+h/2), .5)

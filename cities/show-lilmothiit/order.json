@@ -1,4 +1,44 @@
 [
- {"space": "Warren", "made_by": "s_den.py:warren", "for": "a digger camps in the hearth chamber; the fox-folk's hidden room lies behind the fire", "triangles": 90000},
- {"space": "DenField", "made_by": "s_den.py:village", "for": "the digger lays out finds before the great dome", "triangles": 0}
+ {
+  "space": "Warren",
+  "made_by": "s_den.py:warren",
+  "for": "a digger camps in the hearth chamber; the fox-folk's hidden room lies behind the fire",
+  "triangles": 90000
+ },
+ {
+  "space": "DenField",
+  "made_by": "s_den.py:village",
+  "for": "the digger lays out finds before the great dome",
+  "triangles": 0
+ },
+ {
+  "space": "KiteHall",
+  "made_by": "s_kites.py:hall",
+  "for": "eighty children slept in its wall; a player goes down past them to the teacher's chest",
+  "triangles": 120000
+ },
+ {
+  "space": "KiteLee",
+  "made_by": "s_kites.py:lee",
+  "for": "a scholar draws the kites he may not touch",
+  "triangles": 0
+ },
+ {
+  "space": "LakeTavern",
+  "made_by": "s_lake.py:tavern",
+  "for": "a tavern over a drowned stone room, with a way out under the lake",
+  "triangles": 60000
+ },
+ {
+  "space": "HalfShop",
+  "made_by": "s_lake.py:half",
+  "for": "a hide buyer keeps shop in half a dome",
+  "triangles": 20000
+ },
+ {
+  "space": "LakeLandingSpace",
+  "made_by": "s_lake.py:landing",
+  "for": "boats tie up and casks wait for the stair",
+  "triangles": 0
+ }
 ]

@@ -136,10 +136,11 @@ SKINS = {}                                                  # filled by den_stoc
 
 class Chamber:
     """A round room dug from below: steep walls that close to a crown. gate() and cut() before build()."""
-    def __init__(self, at, R=None, H=None, skin="earth", seed=0, size=None, open_=0., up=0., step=.5, steep=.52, floor=True, crown=True, name="", tint=1.):
+    def __init__(self, at, R=None, H=None, skin="earth", seed=0, size=None, open_=0., up=0., step=.5, steep=.52, floor=True, crown=True, name="", tint=1., outer=False):
         if size:
             R, H = ROUND[size]
         self.at, self.R, self.H, self.look, self.seed, self.step = np.asarray(at, float), float(R), float(H), SKINS[skin], seed, step
+        self.outer = outer                                   # seen from outside: a dome of stone standing on the ground
         self.skin, self.open, self.up, self.floor, self.crown, self.name, self.tint = skin, open_, up, floor, crown, name, tint
         t = np.linspace(0, 1, 60)
         r, z = R*np.cos(t*math.pi/2)**steep*(1+.035*np.sin(math.pi*np.clip(t*2.2, 0, 1))), H*np.sin(t*math.pi/2)
@@ -176,7 +177,18 @@ class Chamber:
         r = np.interp(h, self.z_, self.r_)
         return np.stack([self.R*(a+np.arcsin(np.clip(x/np.maximum(r, .05), -.98, .98))), np.interp(h, self.z_, self.v_)], -1)
 
+    def slice(self, a, d):
+        """Cuts the dome by an upright plane, d from its middle towards the turn a: what lies beyond is gone. Returns the cut's line, foot to foot, as (across, height)."""
+        v = np.linspace(0, float(np.interp(-d, -self.r_, self.v_)), 24)
+        r, z = np.interp(v, self.v_, self.r_), np.interp(v, self.v_, self.z_)
+        h = np.arccos(np.clip(d/np.maximum(r, 1e-6), -1, 1))
+        a = a % TAU
+        self.cuts.append((Polygon(np.r_[np.stack([self.R*(a+h), v], -1), np.stack([self.R*(a-h), v], -1)[::-1], [[self.R*(a-h[0]), -.4], [self.R*(a+h[0]), -.4]]]).buffer(0), a, None))
+        x = np.sqrt(np.maximum(r*r-d*d, 0))
+        return np.r_[np.stack([-x, z], -1), np.stack([x, z], -1)[::-1][1:]]
+
     def cut(self, a, shape, z=0., foot=False):
+        a = a % TAU
         q = self.lay(a, shape, z)
         ring = np.r_[q, [[q[-1, 0], -.4], [q[0, 0], -.4]]] if foot else q
         self.cuts.append((Polygon(ring).buffer(0), a, q))
@@ -243,7 +255,7 @@ class Chamber:
         if len(T):
             core = self.at+[0, 0, self.H*.35]
             into = lambda P: unit(np.stack([core[0]-P[..., 0], core[1]-P[..., 1], .6*(core[2]-P[..., 2])], -1))
-            skin(m, L.wall, T, self.f, self.uv, into, self.colour)
+            skin(m, L.wall, T, self.f, self.uv, (lambda P: -into(P)) if self.outer else into, self.colour)
         for a, shape, z, q, far, w in self.gates:           # the thickness of the earth, from the wall as it is to the run's true arch
             A = self.f(q[:, 0], q[:, 1])
             B = self.at+self.dir(a)*far+self.side(a)*shape[:, :1]+np.array([0, 0, 1.])*(shape[:, 1:]+z)

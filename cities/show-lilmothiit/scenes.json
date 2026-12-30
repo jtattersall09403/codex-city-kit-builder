@@ -230,6 +230,474 @@
     0.0,
     0.0
    ]
+  },
+  {
+   "id": "kite-hall",
+   "title": "The hall of kites",
+   "peoples": [
+    "lilmothiit"
+   ],
+   "review": true,
+   "line": "The fox-folk dug this hall under a hill to hide their children from raiders. New paper kites hang before the sleeping-holes, and dead water stands on the floor.",
+   "radius": 34,
+   "rooms": [
+    "KiteHall"
+   ],
+   "start": [
+    210.0,
+    -27.0,
+    1.24,
+    0.0
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the hollow way",
+     "eye": [
+      211.2,
+      -26.0,
+      2.78
+     ],
+     "look": [
+      210.0,
+      -11.0,
+      4.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "at the door",
+     "eye": [
+      208.4,
+      -21.4,
+      2.9
+     ],
+     "look": [
+      210.1,
+      -15.5,
+      2.7
+     ],
+     "lens": 26
+    },
+    {
+     "name": "on the hill among the poles",
+     "eye": [
+      203.5,
+      -5.2,
+      7.31
+     ],
+     "look": [
+      213.5,
+      5.0,
+      7.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the road",
+     "eye": [
+      195.0,
+      -27.0,
+      2.86
+     ],
+     "look": [
+      210.0,
+      -4.0,
+      4.4
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the scholar's camp",
+     "eye": [
+      225.5,
+      15.8,
+      2.73
+     ],
+     "look": [
+      221.0,
+      21.0,
+      1.8
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from the ramp's head",
+     "room": "KiteHall",
+     "eye": [
+      0.9,
+      -6.9,
+      8.62
+     ],
+     "look": [
+      -1.2,
+      3.5,
+      4.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the water",
+     "room": "KiteHall",
+     "eye": [
+      -4.2,
+      -4.6,
+      1.65
+     ],
+     "look": [
+      1.6,
+      1.8,
+      5.2
+     ],
+     "lens": 16
+    },
+    {
+     "name": "the painted way",
+     "room": "KiteHall",
+     "eye": [
+      0.15,
+      -18.6,
+      9.05
+     ],
+     "look": [
+      0.3,
+      -9.5,
+      8.25
+     ],
+     "lens": 22
+    },
+    {
+     "name": "half way down",
+     "room": "KiteHall",
+     "eye": [
+      -6.64,
+      0.86,
+      6.97
+     ],
+     "look": [
+      0.37,
+      6.39,
+      4.94
+     ],
+     "lens": 19
+    },
+    {
+     "name": "the school",
+     "room": "KiteHall",
+     "eye": [
+      2.2,
+      11.6,
+      1.96
+     ],
+     "look": [
+      2.7,
+      16.2,
+      1.26
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the sickroom",
+     "room": "KiteHall",
+     "eye": [
+      -10.9,
+      3.9,
+      1.96
+     ],
+     "look": [
+      -14.5,
+      5.1,
+      1.06
+     ],
+     "lens": 18
+    },
+    {
+     "name": "the kitchen",
+     "room": "KiteHall",
+     "eye": [
+      11.1,
+      2.8,
+      1.96
+     ],
+     "look": [
+      14.8,
+      3.4,
+      1.46
+     ],
+     "lens": 18
+    }
+   ],
+   "stands_for": [
+    "lilmothiit-ruin-1-m107",
+    "lilmothiit-ruin-23-m103",
+    "lilmothiit-ruin-m6-m97",
+    "lilmothiit-ruin-12-m110"
+   ],
+   "covers": [
+    "mouth",
+    "den-door",
+    "vent",
+    "chamber",
+    "run",
+    "ramp",
+    "holes",
+    "hearth",
+    "clay-shelf",
+    "kites",
+    "charms",
+    "murals",
+    "fox-bed",
+    "low-set",
+    "toys",
+    "store-jars",
+    "flood",
+    "hoops"
+   ],
+   "centre": [
+    210.0,
+    0.0
+   ]
+  },
+  {
+   "id": "lake-tavern",
+   "title": "A landing at Blackrose",
+   "peoples": [
+    "lake-people",
+    "lilmothiit"
+   ],
+   "review": true,
+   "line": "The lake people of Blackrose built their tavern on stilts over a drowned house of the fox-folk. Its cellar is the old stone room, with the lake standing in it, and a swimmer can leave by the old door.",
+   "radius": 36,
+   "rooms": [
+    "LakeTavern",
+    "HalfShop"
+   ],
+   "start": [
+    8.5,
+    228.5,
+    0.33,
+    200.0
+   ],
+   "hour": "dusk",
+   "views": [
+    {
+     "name": "from the landing",
+     "eye": [
+      9.5,
+      200.4,
+      2.75
+     ],
+     "look": [
+      -1.0,
+      211.5,
+      3.9
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the shore",
+     "eye": [
+      4.6,
+      228.6,
+      1.65
+     ],
+     "look": [
+      -1.5,
+      212.0,
+      4.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "from a boat",
+     "eye": [
+      -15.5,
+      199.5,
+      1.0
+     ],
+     "look": [
+      -1.0,
+      211.0,
+      3.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the half dome",
+     "eye": [
+      9.6,
+      223.4,
+      1.65
+     ],
+     "look": [
+      13.6,
+      229.6,
+      2.9
+     ],
+     "lens": 22
+    },
+    {
+     "name": "under the tavern",
+     "eye": [
+      6.9,
+      214.5,
+      0.75
+     ],
+     "look": [
+      -0.5,
+      210.2,
+      1.4
+     ],
+     "lens": 20
+    },
+    {
+     "name": "from the lake",
+     "eye": [
+      17.0,
+      195.0,
+      1.4
+     ],
+     "look": [
+      0.0,
+      214.0,
+      3.8
+     ],
+     "lens": 28
+    },
+    {
+     "name": "from the door",
+     "room": "LakeTavern",
+     "eye": [
+      3.25,
+      -2.45,
+      4.92
+     ],
+     "look": [
+      -2.4,
+      1.1,
+      4.5
+     ],
+     "lens": 18
+    },
+    {
+     "name": "from the counter",
+     "room": "LakeTavern",
+     "eye": [
+      1.6,
+      2.35,
+      4.92
+     ],
+     "look": [
+      -1.2,
+      -2.6,
+      4.4
+     ],
+     "lens": 18
+    },
+    {
+     "name": "down the stair",
+     "room": "LakeTavern",
+     "eye": [
+      -4.1,
+      1.15,
+      4.9
+     ],
+     "look": [
+      0.4,
+      0.9,
+      0.5
+     ],
+     "lens": 18
+    },
+    {
+     "name": "in the drowned room",
+     "room": "LakeTavern",
+     "eye": [
+      2.75,
+      1.05,
+      1.94
+     ],
+     "look": [
+      -2.6,
+      -1.0,
+      0.35
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the water",
+     "room": "LakeTavern",
+     "eye": [
+      2.2,
+      -2.6,
+      0.55
+     ],
+     "look": [
+      -1.0,
+      1.9,
+      1.3
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the door",
+     "room": "HalfShop",
+     "eye": [
+      -0.9,
+      -0.55,
+      1.62
+     ],
+     "look": [
+      0.5,
+      2.6,
+      1.25
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the back",
+     "room": "HalfShop",
+     "eye": [
+      1.9,
+      2.75,
+      1.62
+     ],
+     "look": [
+      -1.0,
+      -0.9,
+      1.35
+     ],
+     "lens": 17
+    }
+   ],
+   "stands_for": [
+    "blackrose",
+    "blackrose-prison",
+    "shalaia",
+    "lujei",
+    "ka-asei",
+    "amalaja"
+   ],
+   "covers": [
+    "stone-dome",
+    "half-front",
+    "stone-door",
+    "stilts",
+    "lake-house",
+    "deck",
+    "floor-hatch",
+    "far-lamps",
+    "drying",
+    "bar",
+    "flood",
+    "clay-shelf",
+    "store-jars",
+    "murals"
+   ],
+   "centre": [
+    0.0,
+    210.0
+   ]
   }
  ]
 }

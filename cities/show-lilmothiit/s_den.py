@@ -120,6 +120,11 @@ def outside(s):
     s.water.append(dict(id="show-lilmothiit/den-pool", what="the den field's pool: still, brown, its bed out of sight", level=0., at=land.world(CX+1, CY-5., 0), outline=[land.world(CX+1+1.25*7.5*math.cos(t), CY-5.+7.5*math.sin(t))[:2] for t in np.linspace(0, math.tau, 24, endpoint=False)], flow=0))
 
 
+def moved_(m, at):
+    from rec import moved
+    return moved(m, at)
+
+
 def path(m, L, wide, seed):
     """Trodden earth between two places, its edges uneven, a finger over the ground."""
     r = F.Run([(CX+x, CY+y, 0) for x, y in L], (wide, 1), step=.7, floor=False)
@@ -138,7 +143,7 @@ def village(s):
     S.reserve("basket", "store", 3.2, .2, 2., (.5, .5, .6))
     S.reserve("barrel", "store", -3.3, .9, math.pi*1.0, (.7, .7, 1.))
     S.things += [it("crates", "crate", "store", "packed with straw for Blackrose", WHO, fills="crates"), it("table", "small table", "table", "finds are brushed clean here in the light", WHO, fills="table"), it("basket", "deep basket", "store", "earth to be sieved", WHO, fills="basket"),
-                 it("stool", "stool", "seat", "the digger sits with the dome behind", WHO, at="table", side="left", gap=.08), it("barrel", "store barrel", "store", "rain water: nobody drinks from the pool", WHO, fills="barrel"),
+                 it("stool", "stool", "seat", "the digger sits with the dome behind", WHO, at="table", side="back", gap=.12), it("barrel", "store barrel", "store", "rain water: nobody drinks from the pool", WHO, fills="barrel"),
                  goods("finds", "table", "tools", "a chipped bowl, a beaker and a ladle", WHO, "bowl|beaker|broom", "some")]
     S.write((-1.2, 1.2, 3.1), "the way from the pool to the door")
 
@@ -259,10 +264,10 @@ def warren():
     X += [it("table", "small table", "table", "he eats and draws his plans on it", WHO, fills="table"), it("stool", "stool", "seat", "he sits with his back to the wall", WHO, at="table", side="left", gap=.06),
           goods("on-table", "table", "kitchen", "his supper: a bowl of soup, bread and a beaker, and a candle", WHO, "bowl|bread|beaker|candle", "some"), goods("shelf-a", "shelf-0", "household", "bowls of the fox-folk's, too small for a grown hand", "free", "bowl|beaker|dish", "some"),
           goods("shelf-b", "shelf-1", "tools", "an iron dagger, pots that he has mended and a ladle", WHO, "iron dagger|bowl|pot|ladle", "full")]
-    st(hearth, (3.95, "store barrel", "water from the rain butt"), (3.62, "small crate", "nails and cord"), (1.32, "small wide basket", "sherds of another"), (6.24, "small firewood stack", "for the night"), (2.95, "firewood", "bog oak, dug out and dried", "wood"), (2.60, "iron cooking pot", "soup, off the fire"), (.62, "crate", "finds for Blackrose, packed in straw", "crate"), (.80, "deep basket", "earth to be sieved"),
+    st(hearth, (3.75, "store barrel", "water from the rain butt"), (4.02, "small crate", "nails and cord"), (2.42, "small wide basket", "ash"), (1.32, "small wide basket", "sherds of another"), (6.24, "small firewood stack", "for the night"), (2.95, "firewood", "bog oak, dug out and dried", "wood"), (2.60, "iron cooking pot", "soup, off the fire"), (.62, "crate", "finds for Blackrose, packed in straw", "crate"), (.80, "deep basket", "earth to be sieved"),
        (1.62, "wide jar", "saltrice"), (1.80, "tied sack", "saltrice"), (4.12, "small lidded basket", "string and labels"), (5.92, "wide basket", "roots"), (.42, "small wide basket", "sherds of one bowl"))
     X += [it("rug", "woven rug", "dressing", "his bed until he found the elder's room", WHO, at="wood", side="front", gap=.25)]
-    st(store, (1.98, "wide basket", "sherds"), (5.60, "crate", "empty"), (2.95, "stack of small casks", "the digger's own: lamp oil and ale"), (3.30, "small crate", "straw"), (.22+5.9, "tied sack", "sifted earth"), (5.30, "tied sack", "sifted earth"), (3.62, "small wide basket", "sherds"), (2.72, "small lidded basket", "beads, counted"))
+    st(store, (1.98, "wide basket", "sherds"), (5.60, "crate", "empty"), (3.05, "stack of small casks", "the digger's own: lamp oil and ale"), (3.30, "small crate", "straw"), (.22+5.9, "tied sack", "sifted earth"), (5.30, "tied sack", "sifted earth"), (3.62, "small wide basket", "sherds"), (2.98-.7, "small lidded basket", "beads, counted"))
     X += [goods("shelf-c", "shelf-2", "stores", "jars that he has numbered", WHO, "pot|bowl|pot", "some"), goods("shelf-d", "shelf-3", "stores", "roots and garlic", WHO, "garlic|food leek|root", "some")]
     st(sleep, (1.02, "lidded basket", "small clothes, folded"), (4.05, "wide jar", "dry"), (4.35, "deep basket", "nutshells, and a doll's arm"), (2.05, "small wide basket", "acorns that have gone to dust"), (2.72, "small lidded basket", "beads"), (4.62, "small wide basket", "dust"), (1.83, "small lidded basket", "a kit's shoes"), who="free")
     X += [it("sleep-rug", "rush rug", "dressing", "rushes, plaited by somebody who was waiting", "free", middle="zone:S", faces="n"), goods("shelf-e", "shelf-4", "papers", "a candle, ink and a letter", WHO, "candle|ink|certificate", "some"),
