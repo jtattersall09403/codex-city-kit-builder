@@ -2092,15 +2092,15 @@
   ],
   "piece": "loggia"
  },
- "ARGXanLoggia4C9D": {
-  "model": "Argonia\\Xanmeer\\ARGXanLoggia4C9D.nif",
+ "ARGXanLoggiaABB5": {
+  "model": "Argonia\\Xanmeer\\ARGXanLoggiaABB5.nif",
   "sig": "STAT",
   "obnd": [
-   -5,
+   -19,
    -20,
    -1,
-   773,
-   385,
+   787,
+   403,
    296
   ],
   "piece": "loggia"
@@ -2144,16 +2144,16 @@
   ],
   "piece": "newel"
  },
- "ARGXanNewel64D7": {
-  "model": "Argonia\\Xanmeer\\ARGXanNewel64D7.nif",
+ "ARGXanNewel7881": {
+  "model": "Argonia\\Xanmeer\\ARGXanNewel7881.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
-   -28,
+   -27,
+   -27,
    0,
-   28,
-   28,
-   51
+   27,
+   27,
+   44
   ],
   "piece": "newel"
  },
@@ -4484,6 +4484,19 @@
   ],
   "piece": "tumble"
  },
+ "ARGXanTumble0C70": {
+  "model": "Argonia\\Xanmeer\\ARGXanTumble0C70.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -40,
+   -9,
+   18,
+   18,
+   21
+  ],
+  "piece": "tumble"
+ },
  "ARGXanTumble102C": {
   "model": "Argonia\\Xanmeer\\ARGXanTumble102C.nif",
   "sig": "STAT",
@@ -4562,6 +4575,19 @@
   ],
   "piece": "tumble"
  },
+ "ARGXanTumble328D": {
+  "model": "Argonia\\Xanmeer\\ARGXanTumble328D.nif",
+  "sig": "STAT",
+  "obnd": [
+   -52,
+   -26,
+   -8,
+   57,
+   33,
+   20
+  ],
+  "piece": "tumble"
+ },
  "ARGXanTumble5D1D": {
   "model": "Argonia\\Xanmeer\\ARGXanTumble5D1D.nif",
   "sig": "STAT",
@@ -4624,6 +4650,19 @@
    140,
    137,
    54
+  ],
+  "piece": "tumble"
+ },
+ "ARGXanTumble95A8": {
+  "model": "Argonia\\Xanmeer\\ARGXanTumble95A8.nif",
+  "sig": "STAT",
+  "obnd": [
+   -39,
+   -31,
+   -9,
+   54,
+   33,
+   16
   ],
   "piece": "tumble"
  },

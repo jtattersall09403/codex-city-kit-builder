@@ -270,7 +270,7 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 73,013 triangles and 42 draws once joined, 14 sheets, 3 lights; heaviest 25 squares 84,183 triangles; rooms 26,000 to 88,000 triangles",
+   "cost": "heaviest view outside 74,453 triangles and 42 draws once joined, 14 sheets, 10 lights; heaviest 25 squares 84,516 triangles, 18 draws; a room 25,000 to 90,000 triangles",
    "held": [
     "every flame, plant, falling water and Hist tree: a row or a stand-in here",
     "every loose thing a player can take",
@@ -280,6 +280,12 @@
    "take": "kits/xanmeer-stone/USE.md; the worked example is cities/show-xanmeer/street.py",
    "parts": [
     "kits/xanmeer-stone/"
+   ],
+   "borrows": [
+    {
+     "file": "kits/xanmeer-ruin/halls.py",
+     "why": "a chamber asked for with a vault takes the ruin kit's: the two share one set of parts"
+    }
    ]
   },
   {
@@ -292,7 +298,7 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 73,013 triangles and 42 draws once joined, 14 sheets, 3 lights; heaviest 25 squares 84,183 triangles; rooms 26,000 to 88,000 triangles",
+   "cost": "heaviest view outside 74,453 triangles and 42 draws once joined, 14 sheets, 10 lights; heaviest 25 squares 84,516 triangles, 18 draws; a room 25,000 to 90,000 triangles",
    "held": [
     "every flame, plant, falling water and Hist tree: a row or a stand-in here",
     "every loose thing a player can take",
@@ -489,7 +495,7 @@
    "models": [
     "show-xanmeer:ARGXan"
    ],
-   "cost": "heaviest view outside 73,013 triangles and 42 draws once joined, 14 sheets, 3 lights; heaviest 25 squares 84,183 triangles; rooms 26,000 to 88,000 triangles",
+   "cost": "heaviest view outside 74,453 triangles and 42 draws once joined, 14 sheets, 10 lights; heaviest 25 squares 84,516 triangles, 18 draws; a room 25,000 to 90,000 triangles",
    "held": [
     "every flame, plant, falling water and Hist tree: a row or a stand-in here",
     "every loose thing a player can take",

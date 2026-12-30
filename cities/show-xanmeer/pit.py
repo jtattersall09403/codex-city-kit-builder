@@ -89,7 +89,7 @@ def cave():
     P.use('sleep', (1.8, 3.4, 0), (1., 1.2), 'sleep'); P.use('eat', (CW/2, 2.7, 0), (2.0, 1.2), 'supper'); P.info = dict(title="The quarry family's cave", about='A quarryman, his wife and his brother live in a room that the first quarrymen cut. They sell picks and hammers at the door.', kind='home', by='the Argonians before the Duskfall', holder='the quarry family', who='the quarryman', sleeps=3, gives=[dict(kind='training', what='heavy armour to Journeyman, from the quarryman', new=True, at=['table']), dict(kind='trade', what='picks, hammers, torches and cut stone', new=True, at=['shelf-1'])], people=[dict(who='the quarryman', at='table', side='front', does='rests')], lives=[dict(who='the quarryman and his wife', use='berth', at='ledge-1'), dict(who='his brother', use='berth', at='ledge-2')])
     P.lights = [dict(kind='daylight', at=[CW/2, .8, 1.7], radius=5., strength=1., colour=[1., .95, .85], shadow=False, fixture='the open door', watts=90, size=.5)]
     P.put(fittings.oil_lamp, (1.38, CD+.16, 1.0), 0.); P.put(fittings.oil_lamp, (CW-1.38, CD+.16, 1.0), 0.)
-    P.views = {'in the cave': ((CW-1.7, .7, 1.65), (1.6, CD-.4, .9), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16)}; return P
+    P.views = {'in the cave': ((5.6, .8, 1.65), (2.9, 5.6, 1.0), 16), 'to the cave door': ((CW-.7, CD-.7, 1.6), (1.6, .8, .9), 16)}; return P
 
 
 HW, HD = 7*U, 8*U
@@ -113,7 +113,9 @@ def hall():
     for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):
         n = 5
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(i % 3))
-    P.put(relics.tripod, (4.0, 4.6, .05), .4, h=3.5, spread=1.2, drop=.8, load='face', seed=3); P.put(relics.sledge, (9.2, 2.35, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
+    P.put(relics.tripod, (3.0, 5.2, .05), .4, h=3.5, spread=1.2, drop=.8, load='face', seed=3); P.put(relics.sledge, (8.6, 2.55, 0), 1.35); P.put(ladder, (2.6, 3.25, 0), 0., h=2.2)
+    for x, y in ((4.75, 3.35), (7.75, 3.25), (10.9, 3.5), (5.1, 10.9)): P.put(fittings.oil_lamp, (x, y, 0), 0.)       # the thieves' lamps
+    P.put(ruins.tumble, (5.2, 3.75, 0), .8, w=1.6, d=.9, n=7, big=.36, seed=8); P.put(ruins.tumble, (8.3, 3.9, 0), 2.1, w=1.8, d=.9, n=7, big=.4, seed=9)
     for y, s in ((3.5*U, 1), (4.6*U, 2)): P.put(ruins.lianas, (HW/2-.75, y, h+3.0), 0., L=1.5, drop=2.8, n=6, seed=s)
     for x, y, a, s in ((0, 9.0, -math.pi/2, 1), (HW, 4.4, math.pi/2, 2)): P.put(ruins.roots, (x, y, 0), a, h=h, wide=2.6, n=7, r=.11, out=1.0, trunk=False, seed=6+s)
     for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-2.7, HD-3.3), (HW/2+2.7, HD-3.3)): P.put(fittings.firebowl if y > 3 else fittings.cold_brazier, (x, y, 0), 0.)
@@ -123,7 +125,7 @@ def hall():
     P.spots = [dict(id='thief-1', kind='person', at=[3.0, 1.8, 0], **{'for': 'a thief sawing at a face'}), dict(id='leader', kind='person', at=[HW-2.4, HD-2.2, 0], **{'for': 'the leader of the thieves'})]
     P.info = dict(title='The hall under the pit', about='The old Argonians threw their gods in here from above until the hall was half full, and closed it. The way across is over the backs of the fallen. Thieves have come to saw the faces off.', kind='temple', by='the Argonians before the Duskfall', holder='nobody', who='nobody', dark='between the fallen', gives=[dict(kind='treasure', what='the offering chest at the feet of the largest god', new=True, at=['chest']), dict(kind='treasure', what='jade and gold in the niches', new=True, at=['niche-1'])])
     P.lights = [dict(kind='well', at=[HW/2, 4*U, h+2.6], radius=12., strength=2.3, colour=[.95, .92, .80], shadow=True, fixture='the slot the gods were thrown in by', watts=1500, size=.7)]
-    P.views = {'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.3, HD, 2.0), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((HW/2-3.6, HD-4.4, 1.6), (HW/2+.6, HD-1.6, 2.7), 18), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
+    P.views = {'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.2, HD, 1.3), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((HW/2-3.6, HD-4.4, 1.6), (HW/2+.6, HD-1.6, 2.7), 18), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
     return P
 
 

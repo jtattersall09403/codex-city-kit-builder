@@ -601,6 +601,104 @@
     "Skyrim.esm:0B9BE0",
     "Skyrim.esm:0B9BD2"
    ]
+  },
+  {
+   "id": "board-n",
+   "piece": "smith's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.33,
+    "height": 1.75
+   },
+   "why": "hammers and picks for sale",
+   "pose": [
+    3.029,
+    5.626,
+    1.442,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F2"
+  },
+  {
+   "id": "ropes-n",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.7,
+    "height": 1.75
+   },
+   "why": "line for the sledges",
+   "pose": [
+    6.218,
+    5.663,
+    1.549,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "b-hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.31,
+     0.8
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    2.835,
+    4.682,
+    2.137,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "b-hang-2",
+   "piece": "long-stemmed herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.38,
+     0.88
+    ]
+   },
+   "why": "healing herbs, hung head down",
+   "pose": [
+    3.475,
+    5.15,
+    2.421,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "b-hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.56,
+     0.86
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    5.121,
+    5.033,
+    2.543,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
   }
  ],
  "left_free": [

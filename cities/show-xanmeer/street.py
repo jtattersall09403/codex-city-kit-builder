@@ -8,6 +8,7 @@ import carved
 import fittings
 import inside
 import outside
+import ruins
 import paint
 from lite import wares, works
 from place import U, Place, ground, jungle, look, seam
@@ -69,7 +70,7 @@ def outdoors():
     P.put(outside.paving, (5.13*U, Y2+5.45, z3), 0., w=u(2.54), d=round(Y3-Y2-5.4, 4), seed=3); P.put(outside.tier, (5.18*U, Y2, z), math.pi/2, L=5.5, h=S, who='sleeper'); P.put(outside.tier, (WF[1], Y2, z), 0., L=round(5.18*U-WF[1], 4), h=S, who='sleeper')
     for x in (5.13, 7.67): P.put(outside.kerb, (x*U+(0 if x < 6 else .34), Y2+5.4, z3), -math.pi/2, L=5.1, h=.62, w=.34, seed=4)
     # the third row: one more open front, the highest roof but the shrine's
-    P.put(outside.loggia, (-11*U, Y3, z3), 0., L=u(6), d=u(3), crown='eye', bays=3, seed=7)
+    P.put(outside.loggia, (-11*U, Y3, z3), 0., L=u(6), d=u(3), crown='eye', bays=3, seed=7, free=True)
     # the shrine over the spring: two steps, four posts, an altar and a fire, a head whose mouth gives the water
     P.put(outside.paving, (-W, Y3, z3), 0., w=round(2*W, 4), d=12., seed=1); fx = (WF[0]+WF[1])/2; sx = fx-0.; o = Y3+6.2
     for t, (w, d) in enumerate(((7, 5), (5, 3))):
@@ -109,7 +110,7 @@ def outdoors():
     P.land = land; P.ground = ground(land, (-52, -46), (52, 50)); jungle(P, land, (-52, RIVER-1), (52, 50), lambda x, y: max(abs(x)-W-1.8, y-Y3-13.8) if y > RIVER+1 else abs(x)-W-1.8, tries=2600, seed=8, trees=.40, belt=1.6)
     for x, y, zz, L, d in ((WF[0]-1.6, Y1-.0, Q+S+.5, 1.5, 1.3), (WF[1]+.1, Y1-.0, Q+S+.4, 1.6, 1.1), (WF[0]-1.4, Y2, z+S+.5, 1.3, 1.2), (WF[1]+.1, Y2, z+S-.05, 1.8, 1.0)): P.put(outside.wall_creeper, (x, y-.12, zz-S), 0., L=L, h=S, seed=int(x*3) % 7, full=.9)      # green where the spray falls
     for a, b, zz, n, q in (((WF[0]+.25, Y1+1.0), (WF[1]-.25, Y1+1.0), Q, 5, 1), ((WF[0]+.25, Y2+1.0), (WF[1]-.25, Y2+1.0), z, 5, 2), ((-10.8*U, Y1-.30), (-9.9*U, Y1-.30), Q, 4, 3), ((1.7*U, Y1-.30), (3.1*U, Y1-.30), Q, 5, 4), ((5.0*U, Y1-.3), (10.8*U, Y1-.3), Q, 6, 6), ((8.2*U, Y2-.25), (10.8*U, Y2-.25), z, 7, 7), ((1.9*U, Y2-.28), (3.1*U, Y2-.28), z, 4, 8), ((-10.8*U, Y3-.3), (-6.*U, Y3-.3), z3, 6, 9), ((.6*U, Y3+1.35), (1.4*U, Y3+1.35), z3, 4, 10), ((3.2*U, Y3+1.35), (7.4*U, Y3+1.35), z3, 7, 11), ((-10.8*U, RIVER+.5), (10.6*U, RIVER+.5), Q, 9, 12)): seam(P, a, b, zz, n, q)
-    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-10.3*U, Y2-1.1, z+1.7), (fx-1, Y2-.2, z+1.3), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
+    P.views = {'from the river': ((-9, RIVER-20, 2.2), (0, 0, 5.6), 26), 'along the quay': ((-5.5*U, RIVER+4.6, Q+1.7), (9, RIVER+5.5, 2.9), 20), 'under the fall': ((fx-5.2, Y1-4.6, Q+1.7), (fx+.6, Y1+1, 3.8), 20), 'the middle street': ((-10.3*U, Y2-1.1, z+1.7), (fx-1, Y2-.2, z+1.3), 18), 'the shrine': ((-5.5, Y3+.6, z3+1.7), (sx+.6, o, top+.4), 20), 'from across the river': ((-29, RIVER-15, 15.), (1, 0, 4.5), 28), 'across the court': ((-3.5, Y3+11., z3+1.7), (-18, Y3+5, z3+.9), 20), 'over the roofs': ((sx+1.2, o-2.6, top+1.7), (-6, RIVER+4, 3), 18)}
     P.z, P.z3, P.top, P.o, P.fx = z, z3, top, o, fx; return P
 
 
@@ -126,8 +127,8 @@ def room(name, mods, doors, windows=(), east=(), seed=1, **walls):
 def carver():
     P, x = room('CarverShop', 5, (.36,), ((.74, 1.05, 1.1, .95),), seed=31, n=dict(niches=((1.5, 1.05, 1.1, .8, .36), (6.4, 1.05, .8, .8, .36)))); L, d = P.L, P.d
     P.door('carver-in', (x, 0, 0), math.pi, 'out to the quay'); P.put(fittings.counter, (4.9, 2.55, 0), math.pi/2+math.pi, L=2.3, as_='counter'); P.put(fittings.shelf, (L-1.35, d, 0), 0., L=2.0, boards=3, as_='shelf-1'); P.put(fittings.shelf, (L, d-2.6, 0), -math.pi/2, L=1.7, boards=2, foot=.8, as_='shelf-2')
-    P.put(outside.newel, (.95, d-1.05, 0), .3, w=.66, h=.72, who='sleeper'); P.put(carved.head, (.95, d-.70, .72), .3, L=.78, tris=1400); P.put(fittings.hearth, (2.6, d-1.35, 0), 0., w=1.05); P.fires[-1].update(kind='cook', width=.57)
-    P.use('sell', (6.5, 2.55, 0), (.9, 1.2), 'the counter'); P.use('buy', (3.7, 2.0, 0), (1., 1.2), 'the counter'); P.use('carve', (1.2, 2.55, 0), (1.0, 1.0), 'the carver'); P.info.update(title="The carver's shop", kind='shop', about='A carver of the Stone-Sleepers works at a head for the stair and sells rope, lamps, arrows and picks to people who go up to the mesa.', holder='the carver', who='the carver', sleeps=0, open='by day', gives=[dict(kind='trade', what='picks, rope, lamps, arrows, river fish and stone beads', new=True, at=['counter']), dict(kind='work', what='a grindstone', new=True, at=['grind'])], people=[dict(who='the carver', at='counter', side='back', does='sells')], lives=[])
+    P.put(outside.newel, (3.98, d-1.0, 0), .35, w=.62, h=.62, who='sleeper'); P.put(carved.head, (3.86, d-.68, .62), .35, L=.78, tris=1400); P.put(ruins.tumble, (1.15, d-.75, 0), .2, w=1.1, d=.9, n=5, big=.42, seed=4); P.put(fittings.hearth, (2.6, d-1.35, 0), 0., w=1.05); P.fires[-1].update(kind='cook', width=.57)
+    P.use('sell', (6.5, 2.55, 0), (.9, 1.2), 'the counter'); P.use('buy', (3.7, 2.0, 0), (1., 1.2), 'the counter'); P.use('carve', (1.2, 2.40, 0), (1.0, 1.0), 'the carver'); P.info.update(title="The carver's shop", kind='shop', about='A carver of the Stone-Sleepers works at a head for the stair and sells rope, lamps, arrows and picks to people who go up to the mesa.', holder='the carver', who='the carver', sleeps=0, open='by day', gives=[dict(kind='trade', what='picks, rope, lamps, arrows, river fish and stone beads', new=True, at=['counter']), dict(kind='work', what='a grindstone', new=True, at=['grind'])], people=[dict(who='the carver', at='counter', side='back', does='sells')], lives=[])
     P.lights.append(dict(kind='daylight', at=[x, .8, 1.6], radius=4., strength=.8, colour=[.9, .95, 1.], shadow=False, fixture='the open door', watts=50, size=.5)); P.views = {'in the carver\'s shop': ((x-.3, .55, 1.65), (6.2, d, 1.1), 16), 'from behind the counter': ((L-.6, .7, 1.65), (1.2, d-.6, 1.0), 16)}; return P
 
 

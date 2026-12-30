@@ -1,8 +1,8 @@
 [
  {
-  "model": "Argonia\\Xanmeer\\ARGXanTier790E.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier790E_lod_0.nif",
-  "triangles": 61
+  "model": "Argonia\\Xanmeer\\ARGXanPavingBB83.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingBB83_lod_0.nif",
+  "triangles": 8
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanLoggiaDC07.nif",
@@ -10,284 +10,9 @@
   "triangles": 304
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving3F1B.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving3F1B_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier1A36.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier1A36_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanQuay589E.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanQuay589E_lod_0.nif",
-  "triangles": 26
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingE370.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingE370_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHouseCD97.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHouseCD97_lod_0.nif",
-  "triangles": 375
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving6D18.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving6D18_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanChannel0D9D.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanChannel0D9D_lod_0.nif",
-  "triangles": 64
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving7EDB.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving7EDB_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanCrane9385.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanCrane9385_lod_0.nif",
-  "triangles": 1246
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving4D5F.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving4D5F_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanDisc65A8.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanDisc65A8_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanBreach5B9A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanBreach5B9A_lod_0.nif",
-  "triangles": 145
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier25BD.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier25BD_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanBreachCE05.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanBreachCE05_lod_0.nif",
-  "triangles": 141
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingE97F.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingE97F_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanQuarry322F.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanQuarry322F_lod_0.nif",
-  "triangles": 33
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingE767.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingE767_lod_0.nif",
-  "triangles": 13
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingA9B3.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingA9B3_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving81D7.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving81D7_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanQuarryD659.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanQuarryD659_lod_0.nif",
-  "triangles": 30
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanDrum2773.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanDrum2773_lod_0.nif",
-  "triangles": 62
- },
- {
   "model": "Argonia\\Xanmeer\\ARGXanChannel8794.nif",
   "lod": "Argonia\\Xanmeer\\ARGXanChannel8794_lod_0.nif",
   "triangles": 64
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHouseDDCC.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHouseDDCC_lod_0.nif",
-  "triangles": 382
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHead086F.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHead086F_lod_0.nif",
-  "triangles": 1757
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving630A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving630A_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTierCC3D.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTierCC3D_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier48BF.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier48BF_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanQuayE23A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanQuayE23A_lod_0.nif",
-  "triangles": 26
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHouse9927.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHouse9927_lod_0.nif",
-  "triangles": 303
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier135A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier135A_lod_0.nif",
-  "triangles": 56
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving1651.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving1651_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving37AF.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving37AF_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving87BC.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving87BC_lod_0.nif",
-  "triangles": 37
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanChannel0239.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanChannel0239_lod_0.nif",
-  "triangles": 64
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingCFDE.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingCFDE_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving20DF.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving20DF_lod_0.nif",
-  "triangles": 10
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanCeilingED8D.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanCeilingED8D_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier3CAA.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier3CAA_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTier3C5A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTier3C5A_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving803A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving803A_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanFlight356E.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanFlight356E_lod_0.nif",
-  "triangles": 149
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingC7EA.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingC7EA_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanFlight7267.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanFlight7267_lod_0.nif",
-  "triangles": 94
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanQuarryB428.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanQuarryB428_lod_0.nif",
-  "triangles": 46
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTierAAC9.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTierAAC9_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingEEB1.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingEEB1_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanLoggia4C9D.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanLoggia4C9D_lod_0.nif",
-  "triangles": 339
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHouseF2E2.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHouseF2E2_lod_0.nif",
-  "triangles": 382
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingC97E.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingC97E_lod_0.nif",
-  "triangles": 8
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTierE4BE.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTierE4BE_lod_0.nif",
-  "triangles": 178
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving4660.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving4660_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTierE245.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTierE245_lod_0.nif",
-  "triangles": 57
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanBreachB4FC.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanBreachB4FC_lod_0.nif",
-  "triangles": 141
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingCF87.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingCF87_lod_0.nif",
-  "triangles": 7
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanHouse4537.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanHouse4537_lod_0.nif",
-  "triangles": 221
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanDrum83C0.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanDrum83C0_lod_0.nif",
-  "triangles": 286
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanKerb964A.nif",
@@ -295,24 +20,14 @@
   "triangles": 36
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanQuay81A2.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanQuay81A2_lod_0.nif",
-  "triangles": 26
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanTierECDA.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanTierECDA_lod_0.nif",
-  "triangles": 56
- },
- {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingDED6.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingDED6_lod_0.nif",
+  "model": "Argonia\\Xanmeer\\ARGXanDisc65A8.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanDisc65A8_lod_0.nif",
   "triangles": 8
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingE336.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingE336_lod_0.nif",
-  "triangles": 8
+  "model": "Argonia\\Xanmeer\\ARGXanDrum51AE.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanDrum51AE_lod_0.nif",
+  "triangles": 62
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanWall574F.nif",
@@ -320,13 +35,118 @@
   "triangles": 28
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanPaving7988.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPaving7988_lod_0.nif",
+  "model": "Argonia\\Xanmeer\\ARGXanTierECDA.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTierECDA_lod_0.nif",
+  "triangles": 56
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving81D7.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving81D7_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier790E.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier790E_lod_0.nif",
+  "triangles": 61
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingCF87.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingCF87_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingEEB1.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingEEB1_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanHead086F.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHead086F_lod_0.nif",
+  "triangles": 1757
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingB493.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingB493_lod_0.nif",
   "triangles": 8
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingBB83.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingBB83_lod_0.nif",
+  "model": "Argonia\\Xanmeer\\ARGXanPaving803A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving803A_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier3C5A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier3C5A_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingCFDE.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingCFDE_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingE767.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingE767_lod_0.nif",
+  "triangles": 13
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving7EDB.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving7EDB_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving87BC.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving87BC_lod_0.nif",
+  "triangles": 37
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingE97F.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingE97F_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving4D5F.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving4D5F_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTierAAC9.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTierAAC9_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving3F1B.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving3F1B_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanBreachCE05.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanBreachCE05_lod_0.nif",
+  "triangles": 141
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanCrane9385.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanCrane9385_lod_0.nif",
+  "triangles": 1246
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanHouseDDCC.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHouseDDCC_lod_0.nif",
+  "triangles": 382
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanCeilingED8D.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanCeilingED8D_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingE370.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingE370_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving1651.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving1651_lod_0.nif",
   "triangles": 8
  },
  {
@@ -335,9 +155,44 @@
   "triangles": 7
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanPavingB493.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanPavingB493_lod_0.nif",
+  "model": "Argonia\\Xanmeer\\ARGXanTier48BF.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier48BF_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanQuarryD659.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanQuarryD659_lod_0.nif",
+  "triangles": 30
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingE336.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingE336_lod_0.nif",
   "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier135A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier135A_lod_0.nif",
+  "triangles": 56
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanQuarry322F.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanQuarry322F_lod_0.nif",
+  "triangles": 33
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving37AF.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving37AF_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingC97E.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingC97E_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight7267.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanFlight7267_lod_0.nif",
+  "triangles": 94
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanPavingD807.nif",
@@ -345,9 +200,59 @@
   "triangles": 8
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanLoggia458A.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanLoggia458A_lod_0.nif",
-  "triangles": 263
+  "model": "Argonia\\Xanmeer\\ARGXanBreach5B9A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanBreach5B9A_lod_0.nif",
+  "triangles": 145
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingA9B3.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingA9B3_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanBreachB4FC.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanBreachB4FC_lod_0.nif",
+  "triangles": 141
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanChannel0239.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanChannel0239_lod_0.nif",
+  "triangles": 64
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier25BD.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier25BD_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving4660.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving4660_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier3CAA.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier3CAA_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving6D18.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving6D18_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanQuarryB428.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanQuarryB428_lod_0.nif",
+  "triangles": 46
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanChannel0D9D.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanChannel0D9D_lod_0.nif",
+  "triangles": 64
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTier1A36.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTier1A36_lod_0.nif",
+  "triangles": 57
  },
  {
   "model": "Argonia\\Xanmeer\\ARGXanTier3E96.nif",
@@ -355,8 +260,103 @@
   "triangles": 83
  },
  {
-  "model": "Argonia\\Xanmeer\\ARGXanDrum51AE.nif",
-  "lod": "Argonia\\Xanmeer\\ARGXanDrum51AE_lod_0.nif",
+  "model": "Argonia\\Xanmeer\\ARGXanPavingC7EA.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingC7EA_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTierE245.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTierE245_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanHouseCD97.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHouseCD97_lod_0.nif",
+  "triangles": 375
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanQuay589E.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanQuay589E_lod_0.nif",
+  "triangles": 26
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanDrum83C0.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanDrum83C0_lod_0.nif",
+  "triangles": 286
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanHouseF2E2.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHouseF2E2_lod_0.nif",
+  "triangles": 382
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanFlight356E.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanFlight356E_lod_0.nif",
+  "triangles": 149
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanHouse4537.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHouse4537_lod_0.nif",
+  "triangles": 221
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanQuay81A2.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanQuay81A2_lod_0.nif",
+  "triangles": 26
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanLoggiaABB5.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanLoggiaABB5_lod_0.nif",
+  "triangles": 432
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTierE4BE.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTierE4BE_lod_0.nif",
+  "triangles": 178
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanTierCC3D.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanTierCC3D_lod_0.nif",
+  "triangles": 57
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanDrum2773.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanDrum2773_lod_0.nif",
   "triangles": 62
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving630A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving630A_lod_0.nif",
+  "triangles": 7
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanHouse9927.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanHouse9927_lod_0.nif",
+  "triangles": 303
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanQuayE23A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanQuayE23A_lod_0.nif",
+  "triangles": 26
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPavingDED6.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPavingDED6_lod_0.nif",
+  "triangles": 8
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving20DF.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving20DF_lod_0.nif",
+  "triangles": 10
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanLoggia458A.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanLoggia458A_lod_0.nif",
+  "triangles": 263
+ },
+ {
+  "model": "Argonia\\Xanmeer\\ARGXanPaving7988.nif",
+  "lod": "Argonia\\Xanmeer\\ARGXanPaving7988_lod_0.nif",
+  "triangles": 8
  }
 ]

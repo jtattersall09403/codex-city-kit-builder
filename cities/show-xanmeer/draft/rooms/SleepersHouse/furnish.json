@@ -630,6 +630,104 @@
     "ArgonianLakeHouse.esl:00000C",
     "Skyrim.esm:0B9BCC"
    ]
+  },
+  {
+   "id": "pegs-n",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.28,
+    "height": 1.75
+   },
+   "why": "work clothes",
+   "pose": [
+    3.309,
+    4.554,
+    1.165,
+    0.0
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "ropes-n",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.56,
+    "height": 1.75
+   },
+   "why": "line for the sledges",
+   "pose": [
+    6.086,
+    4.584,
+    1.549,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "b-hang-1",
+   "piece": "resin strings",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.35,
+     0.3
+    ]
+   },
+   "why": "onions and peppers on strings",
+   "pose": [
+    3.788,
+    1.406,
+    2.292,
+    0.0
+   ],
+   "form": "ware:ResinString"
+  },
+  {
+   "id": "b-hang-3",
+   "piece": "hanging fish",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.52,
+     0.27
+    ]
+   },
+   "why": "river fish, split and smoked",
+   "pose": [
+    5.704,
+    1.265,
+    2.431,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "b-hang-4",
+   "piece": "broad-leaved herb bunch",
+   "role": "store",
+   "put": {
+    "over": "zone:A",
+    "where": [
+     0.6,
+     0.36
+    ]
+   },
+   "why": "leaves for tea",
+   "pose": [
+    6.582,
+    1.687,
+    2.993,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
   }
  ],
  "left_free": [

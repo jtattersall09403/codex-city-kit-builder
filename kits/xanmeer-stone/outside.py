@@ -223,8 +223,8 @@ def storey(crown='wave'):
     return round(2*U-.12-look.BAND[crown][2]*.92, 4)
 
 
-def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=(1, 1), seed=1):
-    """An open-fronted room under a street: piers before, a back and side walls of the same stone, a flat roof one storey up. Its front line is y 0, it runs from x 0."""
+def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=(1, 1), free=False, seed=1):
+    """An open-fronted room under a street: piers before, a back and side walls of the same stone, a flat roof one storey up. Its front line is y 0, it runs from x 0. free: it stands by itself, so its back and its ends are finished as its front is."""
     from inside import wall as inner, ceiling
     m = Mesh(); R = random.Random(f'loggia{L}{d}{crown}{bays}{seed}'); h = storey(crown); low = 2.70; w = .62
     def add(p, at, yaw=0.): m.add(p, at, yaw)
@@ -235,11 +235,15 @@ def loggia(L=4*U, d=3*U, crown='eye', who='sleeper', bays=3, parapet=.55, sides=
         block(m, (x, .28, 0), (w+.22, w+.22, .26), None, .04, 'd', R=R); block(m, (x, .28, .26), (w, w, low-.62), None, .035, 'du', R=R, taper=.08); block(m, (x, .28, low-.36), (w+.06, w+.06, .14), None, .03, '', R=R); block(m, (x, .28, low-.22), (w+.34, w+.12, .24), None, .04, '', R=R); m.solid((x, .28, low/2), (w+.05, w+.05, low))
         x0, y0, x1, y1 = look.PANEL['tree' if i % 2 else 'keeper']; m.quad('XanRelief', *[(x+s*w*.32, .28-w/2-.008+.03*q, .42+q*w*1.28) for s, q in ((-1, 0), (1, 0), (1, 1), (-1, 1))], [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], 1.05)
     course(m, (0, 0), (L, 0), low, h-.22-low+.02, .02, .62, R, 1.9, .04, '', .006); v = look.BAND[crown][2]*.92; z = h-.10
-    sweep(m, [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .5), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)]); z += v
+    sweep(m, [(0, 0), (L, 0), (L, d), (0, d)] if free else [(0, 0), (L, 0)], [(.0, z-.12, .10, z-.12, SLAB, .5), (.10, z-.12, .10, z, SLAB, None), (.10, z, .06, z, SLAB, .9), (.06, z, .06, z+v, TRIM[who], crown), (.06, z+v, .12, z+v, SLAB, .5), (.17, z+v, .17, z+v+.20, SLAB, .45), (-.26, z+v+.18+parapet*.86, -.26, z+v+.18, SLAB, .45)], free); z += v
     course(m, (0, 0), (L, 0), z, .26, .26, .66, R, 1.5, .045, 'd', .010); course(m, (.02, 0), (L-.02, 0), z+.24, parapet-.02, .02, .42, R, 1.4, .045, 'd', .015)
     m.quad('XanFlag', (0, .1, z+.22), (L, .1, z+.22), (L, d, z+.22), (0, d, z+.22), None, .95); m.solid((L/2, .3, (low+z+.22)/2), (L, .6, z+.22-low)); m.solid((L/2, d/2, z), (L, d, .44)); m.solid((L/2, .2, z+.22+(parapet+.1)/2), (L, .45, parapet+.1))
     for s, k in ((0, sides[0]), (1, sides[1])):
         if k: X = L if s else 0; q = [(X, 0, 0), (X, d, 0), (X, d, z+.2), (X, 0, z+.2)]; m.quad(WALL[who], *(q if s else q[::-1]), None, .92)
+    if free:
+        m.quad(WALL[who], (L, d, 0), (0, d, 0), (0, d, z+.2), (L, d, z+.2), None, .92)
+        for p, q in (((L, 0), (L, d)), ((L, d), (0, d)), ((0, d), (0, 0))):
+            p, q = np.array(p, float), np.array(q, float); u = (q-p)/np.hypot(*(q-p)); e = np.hypot(*(q-p)); n = np.array([u[1], -u[0]]); y = math.atan2(u[1], u[0]); course(m, p-u*.12, q+u*.12, 0, .36, .12, .3, R, 1.3, .04, 'kd', .010); course(m, p-u*.26, q-u*.40, z, .26, .26, .66, R, 1.5, .045, 'd', .010); course(m, p-u*.02, q-u*.44, z+.24, parapet-.02, .02, .42, R, 1.4, .045, 'd', .015); m.solid((*((p+q)/2-n*.2), z+.22+(parapet+.1)/2), (e, .45, parapet+.1), y)
     for x in (.22, L-.22): m.solid((x, d/2, low/2), (.44, d, low))
     m.solid((L/2, d-.25, low/2), (L, .5, low)); return weather(m, green=.2)
 
