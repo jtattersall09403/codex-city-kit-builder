@@ -37,3 +37,4 @@ def test_a_scene_in_its_own_metres_is_moved_to_the_citys():
 def test_a_rooms_rows_are_read_in_metres_or_in_the_games_units():
     b = dict(lo=[-5, -5, 0], hi=[5, 5, 4]); m = [[4, 4, 1], [-4, 2, 0]]
     assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in m])) == 1 and pack.unit(dict(bounds=b, refs=[dict(position=[v*70 for v in p]) for p in m])) == 70 and pack.unit(dict(bounds=b, refs=[dict(position=[0, 0, 0])])) == 1
+    assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in ([0, 24, 0], [0, 12, 7])])) == 1        # pieces that reach well past the bounds, in metres

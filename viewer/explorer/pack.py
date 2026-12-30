@@ -406,7 +406,7 @@ def unit(rec):
     units a turn is clockwise too, as in refs.jsonl."""
     b = rec.get('bounds'); P = np.array([r['position'][:3] for r in rec.get('refs') or [] if r.get('position')], float)
     if not b or not len(P): return 1.
-    lo, hi = np.array(b['lo'])-3, np.array(b['hi'])+3; fits = lambda Q: ((Q >= lo) & (Q <= hi)).all(1).mean(); return U if fits(P/U) > fits(P)+.02 else 1.
+    return U if np.abs(P).max() > 2.5*np.abs([b['lo'], b['hi']]).max()+12 else 1.                 # a piece may stand out of the bounds, never several rooms' length away
 
 
 def room(city, shop, name, S):
