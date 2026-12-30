@@ -17,10 +17,10 @@
 | 7 | Stair cut in clay | 7 | arx mar gaw jox sto bla del | made: `earth.stair` | P W S |
 | 8 | Stair that winds round a tower or down a shaft | 5 | bad jox del bla khi | made: `earth.stair` on a round path | P |
 | 9 | Ramp | 4 | arx ten rcw aro | made: `earth.ramp` | P M |
-| 10 | Pot kiln, one family's | 5 | arx bad jox noo aro | made: `fire_clay.kiln` | P |
-| 11 | Kiln one can walk into, chamber on chamber | 4 | mar arx aro khi | made: `fire_clay.climbing_kiln`, room `rooms.chamber` | P |
-| 12 | Fire-mouth | 5 | mar smo aro khi ino | made: `fire_clay.mouth` | P |
-| 13 | Chimney or smoke hole | 8 | arx aro ino smo ten mar bla bad | made: `fire_clay.chimney` | P W S |
+| 10 | Pot kiln, one family's | 5 | arx bad jox noo aro | made: `kilns.kiln` | P |
+| 11 | Kiln one can walk into, chamber on chamber | 4 | mar arx aro khi | made: `kilns.climbing_kiln`, room `rooms.chamber` | P |
+| 12 | Fire-mouth | 5 | mar smo aro khi ino | made: `kilns.mouth` | P |
+| 13 | Chimney or smoke hole | 8 | arx aro ino smo ten mar bla bad | made: `kilns.chimney` | P W S |
 | 14 | Hollow tower or neck | 5 | bad bla ino del arm | made: `houses.tower` | P |
 | 15 | Clay causeway | 4 | ren jox sur jul | made: `earth.causeway` | M |
 | 16 | Arch, and a bridge on arches | 3 | ino noo jox | made: `earth.bridge` | W |
@@ -29,12 +29,12 @@
 | 19 | Props and logs in a gallery | 3 | mar vic del | made: `rooms.props` | P |
 | 20 | Flooded floor with a dry ledge | 7 | cfm red arm del bad vic jox | made: `rooms.gallery(water=)` | M |
 | 21 | Egg pit against a warm wall | 2 | arx aro | made: `rooms.egg_pit` | P |
-| 22 | Bread oven | 5 | arx bad jox gaw dau | made: `fire_clay.oven` | P W |
-| 23 | Hearth with a hood, for a pot | 14 | every home | made: `fire_clay.hearth`; the pot is held | P W S M |
+| 22 | Bread oven | 5 | arx bad jox gaw dau | made: `kilns.oven` | P W |
+| 23 | Hearth with a hood, for a pot | 14 | every home | made: `kilns.hearth`; the pot is held | P W S M |
 | 24 | Sleeping shelf or niche | 8 | khi gaw jox arm bad aro red mar | made: `rooms.bed_niche` | P W M S |
 | 25 | Wall niche and shelf | 16 | every clay room | made: `rooms.niche` | P W S M |
 | 26 | Clay bench and counter | 7 | arx ino jox mar gaw aro sto | made: `rooms.bench` | P W S |
-| 27 | Painted band of slip, by family | 7 | arx aro bad ino ren mar sto | made: the sheet `RcBand`, twelve patterns | P W S |
+| 27 | Painted band of slip, by family | 7 | arx aro bad ino ren mar sto | made: the sheet `RcBand`, eight patterns | P W S |
 | 28 | Glazed clay | 4 | arm ino khi aro | made: the glaze looks of `stock.py` | W |
 | 29 | Pool with a thin clay wall, dye in it | 3 | bad arx aro | made: `yard.pool` | P |
 | 30 | Drying rack with long wet cloth | 4 | arx bad mar arm | made: `yard.drying_rack`; cloth from `wares.cloth` | P |
@@ -46,12 +46,12 @@
 | 36 | Wide wet mud mouth | 2 | red cfm | made: `houses.mud_mouth` | M |
 | 37 | Wall marked by fingers or spades | 2 | red cfm | made: the sheet `RcMud` | M |
 | 38 | Clay figure or totem | 3 | cfm jox red | made: `yard.totem` | M |
-| 39 | Door leaf for a round-topped opening | 20 | all with a room | made: `doors.leaf`, plank or reed | P W S M |
+| 39 | Door leaf for a round-topped opening | 20 | all with a room | made: `houses.leaf`, plank or reed | P W S M |
 | 40 | Square dressed stone: hall, tower, footing | 4 | sto ten jul cro | made: `border.stone_block`; its stone is Thorn's recipe | S |
 | 41 | Timber bridge at a height | 3 | sto noo khi | made: `border.span`, of library boards and rope | S |
 | 42 | White elven arch | 2 | sto jox | the Ayleid lane's; `border.white_arch` holds its place | S |
 | 43 | Store on posts | 3 | arx sto sur | made: `yard.granary` | P |
-| 44 | Line of the last flood on a wall | 5 | gaw sur del mar ren | a setting: `stock.weather(flood=)` | W M |
+| 44 | Line of the last flood on a wall | 5 | gaw sur del mar ren | a setting: `Site.finish(flood=)` | W M |
 | 45 | Landing | 12 | every place by water | library: `works.jetty` | W |
 | 46 | Awning, basket, jar, lantern, sacks | 14 | every market | library: `lite/wares.py`; loose things held | P W S |
 | 47 | Wall of mud brick, broken through | 2 | mar dau | made: `rooms.stopping` | P |
@@ -67,9 +67,9 @@ Fifty parts, 49 of them shown: **98 in 100**. Clay cliffs, slumps and banks are 
 
 | Room | Who | Where | Made by |
 |---|---|---|---|
-| Home of one round room | a potter's or dyer's family, three to five | every village | `rooms.home`, 5.5, 7 or 9 m across |
+| Home of one round room | a potter's or dyer's family, three to five | every village | `rooms.home`, any radius |
 | Shop in a home | potion-seller, dyer, brewer, armourer | arx ino mar jox gaw aro sto bad | the same with `rooms.bench` as a counter |
-| Guest room | strangers | ren arm bad gaw mar ten | `rooms.home`, or `rooms.long_room` in a wall |
+| Guest room | strangers | ren arm bad gaw mar ten | `rooms.home`, or a `rooms.gallery` along the wall (`insides.wall_room`) |
 | Kiln chamber | the stokers, at work | mar arx aro khi | `rooms.chamber` in a row up a slope |
 | Diggings, flues, fire-tunnels | diggers once; now worms, robbers | mar khi smo vic bad cfm | `rooms.gallery` and `rooms.chamber` |
 | Egg pit and root pool | the tree-minder | arx aro | `rooms.egg_pit` |
