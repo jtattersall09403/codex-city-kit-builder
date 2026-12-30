@@ -38,15 +38,16 @@ An inn has 3 fires, 30 candle fixtures, 6 plain lights and 1 or 2 that cast shad
 | `at` | The middle of the bed, on its surface: not the middle of the flame. For a candle, the wick |
 | `width` | Metres across the bed, inside the rim. It sets the size of the flame. The check gives the widths Skyrim uses for each kind |
 | `light` | `true`. Or `false` with `why`: six lights already reach the spot, or a neighbour lights it |
-| `light_at` | Only where the light must stand somewhere else, such as before the mouth of a recess |
+| `light_at` | Only where the light must stand somewhere else, such as before the mouth of a recess, or a hand's breadth under a hanging lamp whose own bottom would throw a disc of shade on the floor |
+| `colour` | Only for a lantern behind coloured glass: red, green and blue from 0 to 1, such as `[1, .2, .1]` for ruby. It tints the light alone: the glow of the glass is on its own sheet. Its brightest channel is raised to 1 |
 | `shadow` | `true` for the hearth of a room. Four at most to a spot |
 | `own_logs` | `true` where your model has logs |
 | `out` | A torch only: `[x, y]`, the way it stands out from its wall |
 | `fixture` | The model's key, or `built in` where it is part of a larger one |
 
 3. **Write its light nowhere else.** `fire.lights(fires)` gives the lights in metres. Add them to your count of six to a spot and to your preview's lamps.
-4. **Draw it.** `fire.draw(bpy, fires)` after the scene is built, for any Blender viewer; `unit=70` for `fires.json`. It adds soft cards of light over coals: no bake, no export, a few hundred triangles a fire. Take out your own cones and flame meshes.
-5. **Keep it clear.** `fire.high(row)` is the height of the flame. The top of an oven or a hearth's arch must stand above it, or the flame comes out through the stone: in a low mouth write `cook`, whose flame is less than half as high. No cloth, thatch or wood within it, and no fire in a way people walk.
+4. **Draw it.** `fire.draw(bpy, fires)` after the scene is built, for any Blender viewer; `unit=70` for `fires.json`. It adds soft cards of light over coals: no bake, no export, a few hundred triangles a fire. Take out your own cones and flame meshes. A lantern shut in glass throws no light in Cycles until its pane lets shadow rays through: mix the pane's shader with a tinted Transparent BSDF by the Light Path's Is Shadow Ray, and leave the bars as they are. Look for its light on the wall beside it. A stronger lamp inside a closed shade changes nothing.
+5. **Keep it clear.** A light stands 0.2 m from every solid: inside a post it throws hard polygons. Within a metre of pale clay or plaster it burns the wall white, so coals and low lamps there take a `light_at` 1.1 m up. `fire.high(row)` is the height of the flame. The top of an oven or a hearth's arch must stand above it, or the flame comes out through the stone: in a low mouth write `cook`, whose flame is less than half as high. No cloth, thatch or wood within it, and no fire in a way people walk.
 6. **Check it.** `python kits/core/lite/fire.py check cities/<city>/draft`. `python tools/register.py check <kit> --here` runs it too. It fails on a fixture with no fire, a fire with no light and no reason, a bed the flame does not fit, and a light written in the old way. A fixture that is meant to be dead has `Cold` in its name.
 
 Smoke: one `smoke` row at the head of each chimney or smoke hole above a hearth that is lit.

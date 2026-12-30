@@ -22,3 +22,9 @@
 | A thrown net over a dark body read as a cushion | `fit.netheap` lays a low heap in two nets with nothing under them: the boards are seen through |
 | A dark sheet behind a hull's seams came through between them as smears, for it spans two strakes and they curve | `ship.hull(inside=True)` sets it deeper than the curve's own height |
 | A small figure cut coarsely had no face and no folds | What must be cheap is turned, not carved: `sculpt.urn` |
+| Thatch from below drawn with the sheet of the roof's top read as a smeared streak with a comb at each course | `cover.soffit`: a round bundle at a time over each lath, on a sheet of single stems (`strand.wattle`, `strand.shag`) |
+| A fringe that hung free of the roof was seen on edge from the floor and broke into crumbs | It lies along the bundle, solid at its root, ragged at its end |
+| Boards painted black with crossed cracks read as reptile scale | `strand.char`: long splits along the grain first, short cracks between them, brown wood where the coal fell off |
+| One pane behind a blind showed orange by day | A sheet of its own for the hour outside (`SrDay`); the lit pane stays for windows with a fire behind them |
+| New models did not come, and the old ones were drawn again | `place.py` writes nothing while `tools/solved.py check` finds a fault: run that first |
+| Rafters set closer together moved every hung lamp to the next one, and a seventh light reached a fire | What hangs is tied to the nearest pole: after a change of a roof's frame run `rooms.py` for every house that has it |

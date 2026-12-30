@@ -6,7 +6,8 @@
 
 Rows run along U and close on themselves. `bone` (pale) and `black` (a wamasu's, blue where the light slides) have their cracks and
 pores along the bone. `scraped` is thin amber hide with veins, `scale` dark lizard hide, `croc` broad plates in rows, `eel` a ringed wet
-skin, `shell` lapped waste shell, `horn` layered growth. A hide's row is as high as one skin: lay it in bands, sewn edge to edge, and the
+skin, `shell` lapped waste shell, `horn` layered growth. `beast.bone()` is a whole sheet of old bone out of the ground, for what is larger than a house.
+Pale hide that is painted, or lit from behind, and single shells to lay as scales are `sheets/hide.py`. A hide's row is as high as one skin: lay it in bands, sewn edge to edge, and the
 seam with its holes is already along each row's two edges. Yours to set: the colours, how old it is, how wet.
 """
 from dataclasses import dataclass
@@ -145,3 +146,90 @@ def beast(look=Beast(), n=2048):
         c = mix(c, c*np.array([.62, .64, .50], 'f4'), .5*look.wet*ease(B+.5*M, .2, 1.7))
         C[q], H[q], S[q] = c, z, shine
     return field.develop(C.clip(0, 1), H, S.clip(0, 1), METRES, 'wood', look.depth*.8)
+
+
+def fissures(shape, starts, seed=1, wrap=False, px=512.):
+    """Cracks as bone and dry clay split: each start is (x, y, way in radians, length, width), all in pixels but the way; it wanders, thins and forks.
+    Gives (the crack 0 to 1, a lip beside it 0 to 1). wrap: they run on over the sheet's left and right edge. px: pixels a metre, for the lip."""
+    from PIL import Image, ImageDraw
+    from scipy import ndimage
+    h, w = shape
+    im = Image.new('L', (w*2, h*2))
+    d = ImageDraw.Draw(im)
+    g = np.random.default_rng(seed)
+
+    def run(x, y, a, L, r, deep=0):
+        a0 = a
+        while L > 0 and r > .5:
+            s = g.uniform(5, 15)
+            a = a0+.6*(a-a0)+g.normal(0, .42)
+            x1, y1 = x+s*np.cos(a), y+s*np.sin(a)
+            for o in ((-2*w, 0, 2*w) if wrap else (0,)):
+                d.line([(2*x+o, 2*y), (2*x1+o, 2*y1)], fill=255, width=max(1, round(2*r*g.uniform(.6, 1.35))))
+            if deep < 3 and g.random() < .085:
+                run(x1, y1, a+g.choice([-1, 1])*g.uniform(.5, 1.2), L*g.uniform(.25, .6), r*.65, deep+1)
+            x, y, L, r = x1, y1, L-s, r*(1-s/max(L, s)*.45)
+    for q in starts:
+        run(*q)
+    c = np.asarray(im.resize((w, h), Image.BOX), 'f4')/255
+    lip = ndimage.gaussian_filter(c, .010*px)*2.2
+    return c, np.clip(lip-c, 0, 1)
+
+
+def old_bone(shape, px, base=(178, 160, 126), seed=5, grain=1., wrap=True, cracks=26):
+    """A great beast's bone long out of doors: flaked in thin leaves, split along its grain, pitted, brown in every hollow, a little green. (colour, height, shine);
+    px: pixels a metre. Grain runs along U."""
+    h, w = shape
+    s = seed*131
+    k = w/px                                   # the width in metres: a wave of so many a metre is k times that across
+    N = lambda i, lo, hi, b=1., st=1.: noise(s+i, lo*k, hi*k, b, stretch=st, shape=(w, w))[:h]
+    broad, mid, fine = N(1, .5, 3, 1.2), N(2, 2.5, 20, 1.), N(3, 20, 200, .7, .35)
+    long = N(4, 3, 120, .8, .09)
+    g = np.random.default_rng(s)
+    leaf = N(5, 1.5, 30, 1.25, .45)
+    step = sum(ease(leaf, t, t+.07) for t in (-.7, .1, .9))                      # thin leaves flaked off, each with an edge
+    where = ease(N(6, .8, 5, 1.2), .0, .9)
+    pore = ease(N(7, 40, 170, .1, .6), 1.45, 2.3)*where
+    pit = ease(N(8, 12, 45, .3), 1.9, 2.6)
+    C, lip = fissures(shape, [(g.uniform(0, w), g.uniform(0, h), g.normal(0, .28)+np.pi*g.integers(0, 2), g.uniform(.25, 1.3)*px, g.uniform(.002, .0055)*px+.6) for _ in range(cracks)], s+9, wrap, px)
+    z = .0022*mid+.0026*step+grain*.0011*long+.0005*fine-.0045*pore-.007*pit-.011*C+.0018*lip+.004*broad
+    b = lin(base)
+    c = b*(1+.10*broad+.09*mid+.05*long*grain+.05*fine+.05*(step-1.5))[..., None]
+    c = mix(c, b*np.array([.60, .47, .32], 'f4'), .62*ease(-mid*.7-broad*.8+.35*long, .1, 1.9))
+    c = mix(c, b*np.array([1.22, 1.24, 1.26], 'f4'), .5*ease(mid+.6*step-1.1, .3, 1.7))
+    c = mix(c, np.array([.11, .125, .055], 'f4'), .42*ease(broad+.8*N(10, 3, 40, .9), 1.1, 2.5))
+    c = c*(1-.80*C-.42*pore-.62*pit)[..., None]
+    return c, z, .20+.10*ease(mid, 0, 1.6)
+
+
+def rawhide(shape, px, base=(180, 136, 98), blood=(118, 46, 32), seed=6):
+    """A scraped skin seen close: creased, veined, mottled amber to raw red, thin places paler, with nicks from the knife. (colour, height, shine)"""
+    h, w = shape
+    s = seed*137
+    k = w/px
+    N = lambda i, lo, hi, b=1., st=1.: noise(s+i, lo*k, hi*k, b, stretch=st, shape=(w, w))[:h]
+    broad, mid, fine = N(1, .7, 4, 1.3), N(2, 3, 26, 1.1), N(3, 40, 240, .4)
+    vein = ease(np.abs(N(4, 1.5, 22, 1.35)), .055, .0)*ease(N(5, 1, 6, 1.2), -.2, .9)
+    fold = np.abs(N(6, 2.5, 30, 1.3, .7))
+    crease = ease(fold, .16, .0)
+    c = lin(base)*(1+.14*broad+.10*mid+.05*fine)[..., None]
+    c = mix(c, lin(blood)*(1+.25*mid)[..., None], .60*ease(broad+.75*mid, .1, 2.6))
+    c = mix(c, lin(base)*np.array([1.30, 1.42, 1.5], 'f4'), .55*ease(-broad+.5*mid, .6, 1.9))
+    c = mix(c, lin(base)*np.array([.36, .24, .18], 'f4'), .62*vein+.38*crease)
+    c = c*(1-.35*ease(N(7, 14, 60, .5), 1.9, 2.8))[..., None]
+    z = .0050*np.minimum(fold, 1.3)+.0016*mid+.0011*vein+.0005*fine+.004*broad
+    return c, z, .20+.16*ease(mid+.3*broad, -.2, 1.6)
+
+
+def bone(pale=(206, 188, 146), deep=(150, 116, 72)):
+    """One bone over the whole sheet, for ribs and beasts larger than a house. It has lain in earth: ivory, stained brown in clouds, its grain and its cracks along its length (the sheet's across), a few pores. Two metres a repeat."""
+    N = 1024
+    n = lambda s, *a, **k: field.noise(s, *a, shape=(N, N), **k)
+    big, cloud, grain, fine, crack, pore = n(71, 2, 6, 1.4), n(75, 3, 16, 1.4), n(72, 10, 160, .9, stretch=.06), n(73, 60, 480, .5, stretch=.05), n(74, 5, 40, 1., stretch=.05), n(76, 60, 200, .5, stretch=.35)
+    C = field.mix(np.broadcast_to(lin(pale), (N, N, 3)), lin(deep), .85*field.ease(.7*big+.6*cloud, -.1, 1.6))
+    C = C*(1+.10*grain+.06*fine)[..., None]
+    c = np.exp(-(crack/.035)**2)*field.ease(big+.5*cloud, .0, .8)
+    k = field.ease(pore, 2.0, 2.6)
+    C = field.mix(C, lin((74, 54, 36)), np.maximum(.65*c, .5*k))
+    h = .003*big+.0007*grain+.0003*fine-.003*c-.0015*k
+    return (*field.develop(C.clip(0, 1).astype("f4"), h.astype("f4"), (.24+.05*grain).clip(.05, .5).astype("f4"), 2., "stone", .5), 2., None)

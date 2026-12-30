@@ -8,7 +8,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parents[1]/"kits"/"argonian-stilt-reed"
 sys.path[:0] = [p for p in (str(HERE), str(KIT)) if p not in sys.path]
-import bone, burnt, frame, gear, house, old, ship, water  # noqa: E401,E402
+import bone, burnt, frame, gear, house, old, riverside, ship, water  # noqa: E401,E402
 from assemble import Site, grid  # noqa: E402
 from house import Door, House, Win, back, inside, leaf, outside, round_, smokecap, square  # noqa: E402
 from stock import *  # noqa: F403,E402

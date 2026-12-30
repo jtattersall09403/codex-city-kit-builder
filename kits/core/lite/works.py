@@ -108,7 +108,7 @@ def screen(w, h, fibre, wood=None, kind='cane', post='pole', loose=.06, broken=0
 
 def _cane(m, stock, a, b, r, col, k, sharp=False):
     """One cane of three sides, darker at its foot; sharp: snapped to a splinter, else cut across."""
-    f, x, y = craft.frame(a, b); L = np.linalg.norm(b-a); A = np.arange(4)*math.tau/3-math.pi/6; o = np.cos(A)[:, None]*x+np.sin(A)[:, None]*y; low, high = a+o*r, b+o*r*.86; high = high+f*(_arr([0, 1, 0, 0])*r*3.5)[:, None] if sharp else high; u, v = k; V = stock.v('reed', v+.05*np.abs(np.arange(4)/3*2-1)); c = np.array([.66, 1.])[:, None]*np.ones(4)*col
+    f, x, y = craft.frame(a, b); L = np.linalg.norm(b-a); A = np.arange(4)*math.tau/3-math.pi/6; o = np.cos(A)[:, None]*x+np.sin(A)[:, None]*y; low, high = a+o*r, b+o*r*.86; high = high+f*(_arr([0, 1, 0, 0])*r*3.5)[:, None] if sharp else high; u, v = k; V = stock.v('reed', v+.05*np.abs(np.arange(4)/3*2-1)); c = np.array([.66, 1.])[:, None, None]*np.ones((4, 1))*np.asarray(col)*np.ones(3)
     m.grid(stock.mat, np.stack([low, high]), np.stack(np.broadcast_arrays(_arr([u, u+L/stock.metres])[:, None], V[None]), -1), c, True, flip=True); m.tris(stock.mat, [high[0], high[1], high[2]], [(u, V[0]), (u+.01, V[1]), (u, V[2])], .8*col)
 
 

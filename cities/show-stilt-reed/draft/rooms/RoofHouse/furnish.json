@@ -20,9 +20,13 @@
   "ARGSrdDRoofHouseCoilA": "dressing, part of the building: a sounding line, knotted 7, tied, sewn or pegged where it is",
   "ARGSrdDRoofHouseShelfN": "dressing, part of the building: her jars 8, tied, sewn or pegged where it is",
   "ARGSrdDRoofHousePot": "dressing, part of the building: a pot of earth set into the sill, planted 11, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 12, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 13, tied, sewn or pegged where it is",
-  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 14, tied, sewn or pegged where it is"
+  "ARGSrdDRoofHouseBlankR": "dressing, part of the building: her blanket, striped as her mother wove it 12, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseMatR": "dressing, part of the building: a mat plaited in the harbour's pattern 13, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseKettle": "dressing, part of the building: a kettle on the hob 14, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseEggBowl": "dressing, part of the building: a bowl by the nest 15, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseNest": "dressing, part of the building: the hatchling's nest, with half of the egg in it 16, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseShells": "dressing, part of the building: shells for the hatchling to look at 17, tied, sewn or pegged where it is",
+  "ARGSrdDRoofHouseDado": "dressing, part of the building: a skirting board 18, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -143,23 +147,6 @@
    "form": "King of the Murkmire.esp:0CC2AD"
   },
   {
-   "id": "rug",
-   "piece": "round rug",
-   "role": "dressing",
-   "put": {
-    "middle": "zone:A",
-    "faces": "s"
-   },
-   "why": "the floor is cold over brick",
-   "pose": [
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "form": "Skyrim.esm:0954A3"
-  },
-  {
    "id": "breakfast",
    "role": "goods",
    "put": {
@@ -182,7 +169,7 @@
    "put": {
     "against": "w",
     "in": "zone:A",
-    "along": 0.84
+    "along": 0.27
    },
    "goods": "household",
    "owner": "the pilot",
@@ -195,8 +182,8 @@
    "why": "a votive bowl with a shell in it, and a doll",
    "wide": 0.5,
    "pose": [
-    -2.101,
-    1.26,
+    -2.105,
+    -0.938,
     0.0,
     1.5708
    ]
@@ -250,6 +237,20 @@
     "Skyrim.esm:0F2013"
    ],
    "why": "her jars"
+  },
+  {
+   "id": "egg-goods",
+   "role": "goods",
+   "put": {
+    "on": "egg"
+   },
+   "goods": "household",
+   "owner": "the pilot",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:023D77"
+   ],
+   "why": "an egg that did not hatch"
   }
  ],
  "left_free": [

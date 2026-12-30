@@ -23,6 +23,8 @@ For every city built after Gideon, outside and inside. Owner of this page: the k
 ## 1. The one mesh and the one export
 - The mesh is `kits/core/lite/mesh.py` (Thorn's). `kits/core/lean.py` stays valid where it is used, because the export takes plain data and not a class: `{material: (P [n,3,3] metres, UV [n,3,2], RGB [n,3,3] 0 to 1, N [n,3,3])}`, boxes `(centre, size, yaw)`, and convex hulls as point lists.
 - The export is `kits/core/lite/nif.py`. **[thorn-interior] writes it and puts it on main in a small commit today**, before anything else uses it. **[tsonac-interior] leaves `targets/skyrim-se/writer.cpp` as it is** (it belongs to Gideon's chain) and uses this one.
+- **One name, one model, and a name says what the thing is.** Of two models under one name the first wins without a word, and stands in the other's place: collect them in `whole.Pieces()`, whose `make(name, build)` refuses the second. The checks read names: `reed` or `fern` is a plant, `hide` a thing to take, `kiln` or `lamp` a fire, `rack`, `shelf` or `table` a place for goods. Choose another word for what is none of these (`DoorFlap`, `KilnCold`).
+- **A build is whole, or its pictures are not looked at.** A model over its cost or a surface laid by hand stops the write, and the models of the time before stay. `nif.write` marks such a folder, stops a second build in it, and `tools/explore.py` refuses to draw it. A build can also stop before it writes: start your round script with `set -euo pipefail`, build, read the last line, then draw. A build of everything empties `draft/Data` and `cost.json` first, or pieces no longer made stay in the export.
 - It takes: the output path, that data, the texture folder (`Argonia\Tsonac`, `Argonia\Thorn`), a table of material to (sheet, gloss, specular strength, cutout, two-sided, glow). It writes a BSFadeNode with one BSTriShape a material, vertex colours (second flag word bit 0x20), tangents, at most 65,535 corners a shape, 70 units a metre.
 - Collision is boxes and convex hulls under one list shape, static layer. No triangle collision: it needs Havok's own tree, which none of our writers can make. A vault or a battered wall is a few hulls. A form with ledges, splits or hollows (a rock, a carved figure) gets its hulls from `collide.follow_form`, which halves the finished form until none spans a gap; a round step gets a block for each side or two that is drawn. Never set a solid from the measures of the form before it was cut: `walked.py` finds the floor nobody can see. Stairs are boxes a tread or a hull ramp.
 - `lean.shade` (ray-cast corner shade into vertex colour) is the one shade step. [tsonac-exterior] moves it to `kits/core/lite/shade.py` on main when convenient.
@@ -39,6 +41,8 @@ city before a hand-over, is `lite.faces.backs(triangles, eyes)`: every face whos
 street and floor and all round the outside, in the fields too. It has to come back empty but for leaves, cloth and sheets made double.
 
 A doorway stands on the foot of its wall, so it is a notch in the wall's outline and never a hole inside it: `parts.panel` cuts both.
+Look down each stair well with a ray through the drawn shell: a vault or a floor closed over a flight is found by no other check.
+What `faces.repair` leaves, `faces.mend` and `faces.seal` cure. Give all of them, as `skip`, the sheets with holes and the paintings laid on a wall, or the wall behind is turned about and goes black.
 Before a hand-over `lite.leaves.hidden(p.pieces, p.refs, lambda r: r[0].startswith('Door'))` must be empty: it lists every leaf that is not
 seen from the step in front of it, with what stands before it.
 
@@ -90,4 +94,19 @@ Budgets by piece, building and room: `docs/skyrim-asset-methods.md` on main. Dis
 | Jetty along any line ([picture](images/shared/jetty.jpg)) | `works.jetty(line, w, wood, fibre, z, water, foot)` | the points it runs through; `start=True` where its near end has no bank to lie on | about 340 a metre |
 | Ladder ([picture](images/shared/ladder.jpg)) | `works.ladder(h, wood, fibre)` | the height of the floor it serves; `pole` or `bamboo` | 290 to 1,340 |
 | Stair between two rooms ([picture](images/shared/stairs.jpg)) | `st = rooms.stairs(lower, upper)`, then `works.stairs(st, wood)` | the two rooms. `lite/rooms.py` finds a place with headroom over every tread, or returns None and there is no stair | 560 to 1,000 |
+| Anything of mud or clay in one swelling body, outside or as a room | `clay.Clay`: `add`, `dig`, `chart`, `band`, `mark`, `skin` | the shapes, how the sheet runs round each, the triangles; its painted bands and stains | as many as you say |
+| A cave, shaft, drift, burrow or holed cliff | `hollow.Hollow` for a block of rock with its beds; `hollow.skin` for a small drift or room | the country's rock, or the empty space alone | as many as you say |
+| A ship or boat, whole, broken, sawn or lived in | `hull.Lines`, then `planking`, `deck`, `ribs`, `beams`, `solids`, `pose` | her length, beam, depth and form once: outside and inside are cut from the same lines | 1,600 to 4,100 a hull |
+| Bone, horn, hide in bands, shell plates | `beasts.bone`, `hide`, `skin`, `cutout`, `plate` | a path and its thickness; a surface and the way it faces | 16 a step of bone or a metre of band |
+| Bundled reed, a mat or hide over any surface, shells in courses | `cover.bundle`, `cover.skin`, `cover.scales` | the same: for benches, arches, thatched rims, tents, roofs | 40 to 400 a metre |
+| Withy, bent pole, cane, a woven face on a grid of points, thatch seen from the room | `strand.wand`, `strand.weave`, `strand.overhead` | points | 10 a length |
 | One post, a boarded floor, a lashing on round wood | `works.pole`, `cover.boards_over`, `craft.bind` | what the rest is made of | 60 to 130 a post |
+
+**Joints on round and leaning work.** What keeps these whole on every curve:
+
+- Count a round house's ribs, skin panels and windows from its first door, and move each window to the middle of its bay. No rib then crosses a pane.
+- Give a window the slope of its wall, inside and out. Cut the pane to the frame's own curve, and lay it in front of the wall's bulge. Cut an opening in the wall's own plane (round it and up it), and run its reveal back from the wall as it really is, its faces wound from the front edge to the back.
+- A lashing goes round one timber at a time (`craft.bind`, a little over the radius): round the lintel on both sides of the post, then round the post's head under it. A loop round two poles passes through one or stands clear of both.
+- Two lengths of one gallery or drift read the same path and end in the same ring. Their ends then meet without a slit. A made floor stays level right to the edge where a way goes out.
+- Root each plant on a made bank by a ray down to the turf, and only where it is borne on every side. The edge rolls of a raft or an island take a solid of their own.
+- What stands on a sloping floor, on natural ground or in a cave stands on a levelled pad: such ground is 3 to 10 cm off level.

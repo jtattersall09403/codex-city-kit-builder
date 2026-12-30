@@ -5,6 +5,7 @@ import base  # noqa: F401
 from base import *  # noqa: F403
 import fit
 import hang
+import weave
 import mason
 import sculpt
 from hang import AMBER, CHALK
@@ -65,8 +66,8 @@ def WeirHouse(r):
     d("PoolLine", lambda: hang.line(2.2, ["float", "shell", "float"], 13, 35, False, .2), (-2.86, -3.2, -.55), W, "floats on the wall")
     d.over("BagA", lambda: hang.netbag(.19, .55, .8, 1), 2.3, -.2, 2.05, 0, .1, "a bag of floats")
     d.over("BagB", lambda: hang.netbag(.16, .48, .6, 2), -2.0, .9, 2.0, 0, .1, "a bag of floats")
-    d("CoilD", lambda: hang.hung_coil(.20, 6, .015, .9, 8), (-2.90, -.75, 1.60), W, "a wet line")
-    d("CoilE", lambda: hang.hung_coil(.16, 5, .012, 1.1, 9), (-2.90, .15, 1.62), W, "a mending line")
+    d("CoilD", lambda: hang.hung_coil(.20, 6, .015, .9, 8), (-2.90, .92, 1.66), W, "a wet line")
+    d("CoilE", lambda: hang.hung_coil(.16, 5, .012, 1.1, 9), (-2.90, 1.36, 1.60), W, "a mending line")
     d.over("FishA", lambda: hang.line(1.15, "fish", 9, 1), -.05, 1.15, 2.72, .1, .9, "split fish in the smoke")
     d.over("FishB", lambda: hang.line(1.0, "fish", 8, 2), .45, 1.95, 2.80, -.05, .8, "more of the same")
     d("Pot", lambda: hang.cauldron(.21, .34), (.25, 1.5, 1.14), .6, "the pot on its chain")
@@ -77,7 +78,12 @@ def WeirHouse(r):
     d("BlankW", lambda: hang.blanket(1.95, .86, "indigo", .62, .20, 1.15, 2), (2.38, 1.75, .44), E, "his and his wife's blanket")
     d("MatDoor", lambda: gear.matfloor(1.7, 1.25, 1, RIVER), (-.55, -3.55, 0), .06, "a mat by the door")
     d("MatHearth", lambda: gear.matfloor(2.0, 1.25, 2, RIVER), (-.80, .25, 0), -.04, "a mat by the fire")
-    d("Traps", lambda: base.many([lambda m, k=k: m.add(water.trap(1.0, .21, k, 0), (0, .05*k, .22+.38*k), .12*k) for k in range(2)]), (-2.4, 2.75, 0), 1.5, "eel traps")
+    d("MatBed", lambda: gear.matfloor(1.6, .85, 5, RIVER), (.1, 3.28, 0), .03, "a mat by her bed")
+    d("LampChain", lambda: base.many([lambda m: craft.chain(m, [V(0, 0, 0), V(0, 0, under(weir.WEIR, .9, -1.1)-2.60)], hang.IRON, "bar", .07, .010, col=.7)]), (.9, -1.1, 2.725), 0, "the lantern's chain")
+    d("Traps", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.60, .72)[k], (.19, .22)[k], k), (0, .50*k, 0)) for k in range(2)]), (-2.55, 2.45, 0), 0, "eel creels")
+    d.over("Tray", lambda: riverside.tray(.62, .72, 1, .10), -1.30, 1.55, 2.62, .15, .5, "a tray of split reed, for drying")
+    d("FloatHeap", lambda: riverside.floatheap(12, 3), (2.25, -3.05, 0), .3, "floats off a net")
+    d("FloatLine", lambda: riverside.floats([(-.75, 0, .10), (0, -.03, -.12), (.75, 0, .08)], 9, .058, 2), (-2.88, -3.45, 1.95), W, "cork wheels on their line")
     d("Floats", lambda: hang.line(1.1, ["float", "float", "gourd"], 9, 4, False, .10), (2.02, -3.80, 1.62), -3*math.pi/4, "floats on a line")
     d("CoilA", lambda: hang.hung_coil(.17, 5, .013, 1., 1), (-2.90, -2.72, 1.55), W, "a hauling line")
     d("CoilB", lambda: hang.hung_coil(.13, 6, .009, (.55, .95, .80), 2), (-2.90, 2.35, 1.62), W, "metal rope of the Kothringi")
@@ -94,18 +100,19 @@ def WeirHouse(r):
 def PostHouse(r):
     d = D(r, weir.POST)
     d("MatFloor", lambda: gear.matfloor(1.15, .80, 9, RIVER), (-.25, -.80, 0), .08, "a mat for cold feet")
-    d("Gaffs", lambda: hang.gaffs(3, .5, 1.95, 2), (1.76, -1.10, 0), E, "gaffs and eel rakes, tied in the rail")
+    d("Gaffs", lambda: riverside.harpoons(4, .9, 2.0, 2), (1.76, -1.16, 0), E, "gaffs and eel spears, tied in the rail")
     d.over("Bag", lambda: hang.netbag(.15, .42, .7, 3), 1.05, 1.1, 2.15, 0, .1, "a bag of floats")
-    d("TrapsB", lambda: base.many([lambda m: m.add(water.trap(.9, .19, 5, 0), (0, 0, .20), 0)]), (1.20, 1.55, -.03), .3, "an eel trap")
+    d("TrapsB", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.56, .52)[k], (.17, .20)[k], k+4), ((0, .02)[k], (0, -.42)[k], 0)) for k in range(2)]), (1.48, 1.30, 0), 0, "two eel creels")
     d.over("Fish", lambda: hang.line(.75, "fish", 7, 3), .85, 1.72, 2.05, 0, .6, "a string of fish")
-    d("Gourds", lambda: hang.line(.9, ["gourd", "float"], 6, 6, False, .12), (1.70, .95, 2.12), E, "gourds")
-    d("Coil", lambda: hang.hung_coil(.16, 5, .012, 1., 4), (1.72, 1.35, 1.62), E, "a line")
+    d("Gourds", lambda: riverside.floats([(-.55, 0, .12), (-.1, -.02, -.02), (.55, 0, .16)], 8, .062, 6), (1.71, .90, 2.10), E, "cork wheels on their line")
+    d("Coil", lambda: hang.hung_coil(.20, 7, .015, 1., 4), (1.72, 1.16, 1.42), E, "a line")
+    d.shelf("ShelfE", .74, 5, RIVER, (1.75, 1.36, 1.66), E, "all they want within reach", ["lizard tooth", "leather strips", "resin", "beaker"], "tools", .24)
+    d("Hooks", lambda: riverside.hooks(.34, 2, 1), (1.74, 1.52, 1.44), E, "hooks for the big ones")
     d("Coil2", lambda: hang.hung_coil(.12, 5, .010, (.55, .95, .80), 5), (-1.72, 1.10, 1.70), W, "metal rope")
 
     def gate():
         m = Mesh()
-        craft.turned(m, (0, -.05, 2.42), (0, 1, 0), [(0, .10), (.02, .075), (.05, .075), (.07, .10)], WOOD, "beam0", sides=12, col=1.1)
-        craft.rope(m, [V(0, -.02, 2.75), V(0, -.02, 2.50)], .014, REED, sides=5, tail=False)
+        m.add(riverside.pulley(.11), (0, -.02, 2.75))
         craft.rope(m, [V(-.09, -.02, 2.42), V(-.30, .22, 1.86), V(-.42, .33, 1.10)], .012, REED, sides=5, tail=False)
         craft.rope(m, [V(.09, -.02, 2.42), V(.42, .16, 1.70), V(.50, .20, 1.16)], .012, REED, sides=5, tail=False)
         craft.turned(m, V(.50, .20, 1.17), -Z, [(0, .03), (.10, .035), (.16, .004)], WOOD, "beam0", sides=6)
@@ -114,23 +121,21 @@ def PostHouse(r):
     d("Chime", lambda: water.chimes(.4, 4, 8, (.10, .20)), (1.66, .30, 1.72), P2, "chimes in the window")
     d("Teeth", lambda: hang.line(.9, "teeth", 14, 9, False, .10, None, 1.3), (-.95, 2.0, 2.05), N, "a tooth of every fish worth the telling")
     d.over("Herb", lambda: hang.line(.55, "herb", 4, 2), 1.15, .2, 2.05, .4, .4, "herbs against the flies")
-    r.glow("slot", (.1, .55, .12), (.36, .86, .62), 1.8, .9, "the water through the slot they watch by")
+    r.glow("slot", (.1, .60, -.10), (.36, .86, .62), 1.8, 1.3, "the water through the slot they watch by")
 
     def slot():
         m = Mesh()
-        w, l = 1.04, .46
-        G = np.array([V(-w/2-.5, -l/2-.5, -1.6), V(w/2+.5, -l/2-.5, -1.6), V(w/2+.5, l/2+.5, -1.6), V(-w/2-.5, l/2+.5, -1.6)])
-        m.quad("SrGlass", *G, [(.0, .05), (.3, .05), (.3, .07), (.0, .07)], np.array([.10, .42, .28]))
+        w, l = 1.04, .74
         E = [V(-w/2, -l/2, 0), V(w/2, -l/2, 0), V(w/2, l/2, 0), V(-w/2, l/2, 0)]
         for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):          # the shaft, lined with boards, and its kerb
             for k in range(6):
                 craft.member(m, E[a]-Z*(.12+.26*k), E[b]-Z*(.12+.26*k), .05, .25, WOOD, works.BOARDS[k % 4], arris=0, up=(0, 0, 1), col=np.array([.7, .85, .72])*(.8-.09*k))
             craft.member(m, E[a]-Z*.02, E[b]-Z*.02, .08, .05, WOOD, "beam1", col=.8)
-        for x in (-.26, 0, .26):
-            works.pole(m, (x, -l/2, .015), (x, l/2, .015), .022, WOOD, sides=6, col=.7)
+        for x in (-.18, .20):
+            works.pole(m, (x, -l/2, .0), (x, l/2, .0), .020, WOOD, sides=6, col=.7)
         m.solid((0, 0, -.03), (w, l, .06))
         return m
-    d("Slot", slot, (.1, .63, 0), 0, "the slot they watch the lane through")
+    d("Slot", slot, (.1, .65, 0), 0, "the slot they watch the lane through")
 
 
 def _hut(r, h, high):
@@ -145,6 +150,37 @@ def _hut(r, h, high):
     return d, R
 
 
+def _paint(h):
+    """White marks on the posts and the wall plate of a round hut: chevrons in twos, and strokes in threes."""
+    m = Mesh()
+    p = np.asarray(h.plan, float)
+    c = p.mean(0)
+    st = (hang.STONE, "all", (.95, .93, .86))
+    for i in range(len(p)):
+        q, w = V(*p[i], 0), V(*c, 0)
+        f = weave.unit(w-q)
+        q = q+f*.03
+        s_ = np.cross(Z, f)
+        for z, up in ((1.16, 1), (1.24, 1), (1.32, 1), (.94, -1), (.86, -1)):
+            P = [q+Z*(z+up*.055*(1-abs(a)/1.15))+(f*math.cos(a)+s_*math.sin(a))*.0945 for a in np.linspace(-1.15, 1.15, 9)]
+            for k in range(8):
+                a = (k+.5)/8*2.3-1.15
+                weave.ink(m, P[k:k+2], .020, *st, (f*math.cos(a)+s_*math.sin(a))*.004)
+        r = V(*p[(i+1) % len(p)], 0)
+        L = np.linalg.norm(r-V(*p[i], 0))
+        u = (r-V(*p[i], 0))/L
+        o = np.cross(Z, u)
+        o = o if o @ (w-q) > 0 else -o
+        for t in (.30, .70):
+            for k in (-1, 0, 1):
+                b = V(*p[i], h.high-.02)+u*(L*t+k*.055)
+                P = [b+u*.016*(j-1)+(o*math.cos(e)+Z*math.sin(e))*.0735 for j, e in enumerate((-.75, -.1, .55))]
+                for j in (0, 1):
+                    e = (-.42, .22)[j]
+                    weave.ink(m, P[j:j+2], .026, *st, (o*math.cos(e)+Z*math.sin(e))*.004)
+    return m
+
+
 def HutLow(r):
     d, R = _hut(r, spike.LOW, False)
     (x, y), t = d.ring(170, R-.09)
@@ -152,7 +188,7 @@ def HutLow(r):
     (x, y), t = d.ring(28, R-.2)
     d("Bags", lambda: hang.line(.9, ["gourd", "joint", "herb", "skull"], 6, 12), (x, y, 1.75), t, "herbs and gourds over the bed")
     d.lay("rubber", (-.55, 1.95, 0), 0., .9, .4, "for sale", ["argonian-stilt-reed:raw-rubber"], "sheets of raw rubber", amount="full")
-    d.lay("sap", (.72, -.42, 0), 0., .55, .55, "stores", ["resin"], "warm sap in a bowl")
+    d("Sap", lambda: gear.bowl(.235, .15, seed=1), (.68, -.42, 0), .5, "sap she is thickening by the fire, and its stick")
     for i, (a, c) in enumerate(((104, AMBER*.80), (115, hang.TAR*1.4), (126, AMBER*.45), (137, AMBER*.65))):
         (x, y), t = d.ring(a, R-.05)
         d(f"Sheet{i}", lambda c=c, i=i: hang.sheet(c, 1.05+.14*(i % 3), .44, i), (x, y, 1.78), t, "a sheet of rubber as long as a person, pinned up to cure")
@@ -162,7 +198,12 @@ def HutLow(r):
     d("Mask", lambda: hang.mask(.36, .56, "beast", "black", 1), (x, y, 1.55), t, "the face that keeps the storm out, cut in the post's own wood")
     (x, y), t = d.ring(198, R-.10)
     d("Mask2", lambda: hang.mask(.28, .42, "plain", "black", 2), (x, y, 1.62), t, "her mother's face, cut in the post")
-    d("Hide", lambda: gear.matfloor(1.5, 1.0, 5, SPIKE), (0., -1.30, 0), .1, "a mat for whoever has come to buy")
+    d("Hide", lambda: gear.hiderug(1.45, 1.02, seed=5), (.06, -1.02, 0), .12, "a spotted hide for whoever has come to buy")
+    (x, y), t = d.ring(48, R-.08)
+    d("CordsA", lambda: hang.hung_coil(.15, 4, .008, .9, 3), (x, y, 1.72), t, "waxed cord")
+    (x, y), t = d.ring(69, R-.08)
+    d("CordsB", lambda: hang.hung_coil(.11, 3, .010, .8, 4), (x, y, 1.70), t, "waxed cord")
+    d("Paint", lambda: _paint(spike.LOW), (0, 0, 0), 0, "her mother's marks, painted on the posts")
 
     def spark():
         m = Mesh()
@@ -177,33 +218,42 @@ def HutLow(r):
 
 def HutHigh(r):
     d, R = _hut(r, spike.HIGH, True)
-    d("Bags3", lambda: hang.line(1.0, ["gourd", "gourd", "herb", "joint"], 7, 23), (0, 2.28, 2.05), N, "what the watch has dried")
+    d("Bags3", lambda: hang.line(1.0, ["pouch", "gourd", "herb", "joint"], 7, 23), (0, 2.28, 2.05), N, "what the watch has dried")
     (x, y), t = d.ring(42, R-.2)
-    d("Bags4", lambda: hang.line(.8, ["gourd", "skull", "herb"], 5, 24), (x, y, 1.85), t, "gourds")
+    d("Bags4", lambda: hang.line(.8, ["roll", "pouch", "roll"], 3, 24, s=1.15), (x, y, 1.92), t, "bedding slung out of the way")
     d("Gaffs", lambda: hang.gaffs(5, 1.15, 1.9, 4), (0, R-.10, 0), N, "eel rakes and hooked poles, tied in the rail")
-    d.lay("snails", (-1.02, -1.42, 0), 0., .6, .5, "kitchen", ["snail meat"], "snails for the watch")
-    d.lay("drum", (1.02, 1.62, 0), 0., .6, .6, "household", ["drum"], "the drum that wakes the lower hut")
+    d.lay("snails", (-.62, 1.20, 0), 0., .6, .5, "kitchen", ["snail meat"], "snails for the watch")
+    d("Drum", lambda: hang.drum(.23, .50, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
         (x, y), t = d.ring(a, R-.07)
         d(f"Shield{i}", lambda row=row, i=i: hang.shield(.33-.03*i, row, True, i, col=((.80, .52, .34), (1.4, 1.25, 1.1), (.8, .75, .6))[i]), (x, y, z), t, "a face painted on hide, its hoop sewn to the wall")
-    d("Game", lambda: hang.game(2), (-.78, -.42, 0), .5, "a game of bone men, left in the middle")
+    d("Game", lambda: hang.game(2), (-.88, -.18, 0), P2+.06, "a game of bone men, left in the middle")
     for i, a in enumerate((8, 172)):
         (x, y), t = d.ring(a, R-.22)
-        d(f"Bags{i}", lambda i=i: hang.line(1.0, ["gourd", "herb", "skull"], 5, i+7), (x, y, 1.72), t, "each guard's own things over his bed")
-    d("BlankA", lambda: hang.blanket(1.9, .80, "blood", .5, .12, 1.2, 4), (1.75, .35, .47), E, "a blanket")
+        d(f"Bags{i}", lambda i=i: hang.line(1.0, ["pouch", "herb", "pouch", "skull", "pouch"], 5, i+7, s=1.2), (x, y, 1.78), t, "each guard's own things over his bed")
+    d("BlankA", lambda: hang.blanket(1.7, .74, "blood", .44, .16, .80, 4, plain=True), (1.75, .42, .435), E, "a blanket")
+    d("BlankB", lambda: hang.blanket(1.7, .74, "sack", .36, .20, .78, 5, back_=.10), (-1.75, .42, .435), E, "a blanket thrown over his bed")
+    d("BlankF", lambda: hang.fold(.46, .40, .085, "sack", .74, 3, 6), (-1.72, -.12, .425), -1.25, "a blanket folded")
+    d("Skin", lambda: hang.pouch(.095, .34, 7, (.70, .46, .30)), (1.29, .02, .44), .4, "a water skin, slung from the bed")
 
     def stake():
         m = Mesh()
-        craft.turned(m, (-.45, 0, .07), (1, 0, 0), [(0, .06), (.70, .058), (.96, .004)], WOOD, "beam0", sides=7, col=1.15)
+        craft.turned(m, (-.45, 0, .062), (1, 0, 0), [(0, .052), (.02, .058), (.62, .056), (.70, .052), (.86, .026), (.96, .003)], WOOD, "beam0", sides=9, col=np.array([1., .88, .70]))
         q = chance("shavings")
-        for k in range(16):
-            a, l = q.uniform(0, 6.3), q.uniform(.04, .10)
-            p = V(q.uniform(-.1, .75), q.uniform(-.28, .28), .01)
-            m.poly(WOOD.mat, [p, p+V(l*math.cos(a), l*math.sin(a), .012), p+V(l*math.cos(a+.5), l*math.sin(a+.5), .02)], [(0, .1), (.05, .1), (.05, .13)], (1.4, 1.2, .9))
+        for k in range(30):          # each curls as the blade left it
+            a, r_, t = q.uniform(0, 6.3), q.uniform(.012, .026), q.uniform(2.2, 5.2)
+            p, u, w = V(q.uniform(-.15, .80), q.uniform(-.28, .28), .003), V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0)*q.uniform(.008, .016)
+            n_ = 5
+            P = np.array([[p+u*(r_*math.sin(b_)+.012*b_)+Z*(r_*(1-math.cos(b_)))+w*s_ for s_ in (-1, 1)] for b_ in np.linspace(0, t, n_)])
+            for f in (False, True):
+                m.grid(WOOD.mat, P, np.array([[(.05*i, float(WOOD.v("beam0", .3+.1*j))) for j in (0, 1)] for i in range(n_)]), np.array([1., .90, .70])*q.uniform(.75, 1.), True, flip=f)
         return m
     d("Stake", stake, (.55, 1.0, 0), -.6, "a stake he is carving, and the shavings")
-    d("Mat", lambda: gear.matfloor(1.5, .9, 6, SPIKE), (.1, -1.72, 0), .05, "a mat at the door")
+    d("Mat", lambda: gear.matfloor(1.5, .85, 6, SPIKE, "cane", 1.15, (.92, .72, .48)), (.12, -1.02, 0), .05, "a mat at the door")
+    d("MatG", lambda: gear.matfloor(1.25, .62, 8, SPIKE, "cane", 1.15, (.86, .68, .46), .07), (-.90, .10, 0), P2+.06, "a long mat by his bed")
+    d("Eggs", lambda: gear.bowl(.17, .12, None, 3), (-1.02, -.86, 0), 0, "a bowl for what they take from the nests")
+    d.lay("nest-eggs", (-1.02, -.86, .095), 0., .26, .26, "kitchen", ["bird egg", "hackwing egg", "bird egg#2"], "eggs out of the hedge", amount="full")
 
 
 def ClayCellar(r):
@@ -214,16 +264,23 @@ def ClayCellar(r):
         x, y = q*math.cos(a), q*math.sin(a)
         d(f"Scorch{i}", lambda i=i: hang.scorch(.75, 8, i), (x, y, .0), i, "where the lightning went into the clay")
         d(f"Sparks{i}", lambda i=i: hang.sparks(.21, 1.9, 4, i), (x*.95, y*.95, 0), i*2., "blue fire on the bone")
-    d("RootsA", lambda: hang.roots(1.3, 26, .60, 1), (-.7, .3, 2.34), 0, "roots through the roof")
-    d("RootsB", lambda: hang.roots(1.1, 22, .50, 2), (.9, -.7, 2.30), 1, "roots through the roof")
-    d("Moulds", lambda: hang.moulds(1.3, 5, 1.55, 1), (-2.22, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
+    for i, (x, y, n, w) in enumerate(((-.7, .35, 9, .45), (.95, -.35, 11, .50), (.1, 1.25, 5, .30))):
+        d(f"Roots{i}", lambda x=x, y=y, n=n, w=w, i=i: bone.rootfall((x, y), n, w, .78, i+3), (x, y, bone.clayroof(math.hypot(x, y))), 0, "roots through the roof")
+    d("Moulds", lambda: bone.dipped(1.25, 3, 1.62, 2, 1), (-2.10, -.25, 0), W, "hands and feet of wood, dipped and hung to dry")
 
+    def dish():          # what the flame stands on
+        m = Mesh()
+        clay = craft.Stock("SrClay", dict(all=(0, .06)), 4., "stone")
+        craft.turned(m, (0, 0, 0), (0, 0, 1), [(0, .045), (.004, .060), (.018, .074), (.021, .070), (.009, .055), (.008, 0)], clay, "all", sides=18, col=.50, cap=False)
+        craft.turned(m, (0, 0, .007), (0, 0, 1), [(0, .040), (.004, .030), (.012, .020), (.045, .017), (.050, .014), (.046, 0)], BEAST, "bone", sides=12, col=np.array([1., .90, .66]), cap=False)
+        return m
+    d("CandleDish", dish, (-1.57, .30, .802), 0, "a dish with a stub of tallow")
     r.rec["fires"].append(dict(id="clay-lamp", kind="candle", at=[-1.57, .30, .86], light=True, fixture="held: the candle on the bench", light_at=[-1.35, .20, 1.25]))
 
     def broken():
         m = Mesh()
-        craft.turned(m, (0, 0, .16), (1, .2, .1), [(0, .12), (.12, .20), (.24, .19)], hang.GOODS, "ware0", sides=11, col=.9, cap=False)
-        craft.turned(m, (0, 0, .16), (1, .2, .1), [(.24, .175), (.12, .185), (0, .10)], hang.GOODS, "ware0", sides=11, col=.45, cap=False)
+        craft.turned(m, (0, 0, .16), (1, .2, .1), [(0, .12), (.12, .20), (.24, .19)], hang.GOODS, "ware0", sides=26, col=.9, cap=False)
+        craft.turned(m, (0, 0, .16), (1, .2, .1), [(.24, .175), (.12, .185), (0, .10)], hang.GOODS, "ware0", sides=26, col=.45, cap=False)
         for k in range(4):
             a = k*1.4
             p = V(.36+.12*math.cos(a), .16*math.sin(a), .012)
@@ -235,35 +292,28 @@ def ClayCellar(r):
 def SkullRoom(r):
     d = D(r)
     d.lay("taken", (-2.95, -1.15, 0), .5, 1.2, .7, "tools", ["Skyrim.esm:0135B8", "Skyrim.esm:013982", "Skyrim.esm:01397E"], "what the beaten carried, in a heap, waiting to be shared out")
-    d("Trophies", lambda: hang.line(1.45, ["skull", "joint", "feather", "skull", "teeth"], 13, 2), (.93, 0, 1.92), E, "what is left of the beaten")
-    d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .58, .26, 1.9, 6), (-.75, 1.62, .50), 0, "a Legion cloak for a blanket")
-    d("MatA", lambda: gear.matfloor(1.5, .8, 7, NAGA), (-.95, .72, 0), .05, "a mat by the bed")
-    d("MatB", lambda: gear.matfloor(1.3, .75, 8, NAGA), (-2.35, -.15, 0), 1.5, "a mat by the way in")
-    for i, (x, w) in enumerate(((-2.5, 1.7), (-1.5, 2.0), (.2, 2.0))):
-        d(f"Teeth{i}", lambda i=i, w=w: hang.line(w, "teeth", 22, i+5, False, .24, None, 1.7), (x, 0, 2.62 if i else 2.5), P2, "teeth of the beaten and of what they ate")
+    d("Blanket", lambda: bone.cloak(1.25, .90, .30, seed=3), (-1.02, 1.62, .485), 0, "a Legion cloak for a blanket")
+    d("MatA", lambda: bone.rushmat(1.6, .85, 7), (-.95, .72, 0), .05, "a mat by the bed")
+    d("MatB", lambda: bone.rushmat(1.35, .8, 8), (-1.78, -.52, 0), 1.45, "a mat by the way in")
 
-    def ridge():
-        m = Mesh()
-        for k in range(9):          # the cords and joints of the crown, seen from within
-            x = -2.9+k*.42
-            bone.vertebra(m, V(x, 0, 2.80+.04*math.sin(k)), V(x+.40, 0, 2.80+.04*math.sin(k+1)), .34, k, wings=False, col=np.array([.92, .84, .68]), row="bone")
-            if k % 2:
-                craft.bind(m, V(x, 0, 3.02), (1, 0, 0), .22, 3, REED, .018, sides=8, col=.6)
-        return m
-    d("Ridge", ridge, (0, 0, 0), 0, "the crown of the skull, corded where it cracked")
 
 
 def _shells(m, a, b, z, seed=0):
-    """A board along a wall with shells let into it."""
+    """A band along a wall: a plaited strip between two withies with a bed of shells sewn close on it."""
     a, b = V(*a[:2], z), V(*b[:2], z)
     L = np.linalg.norm(b-a)
     u = (b-a)/L
     o = np.cross(Z, u)
-    craft.member(m, a+o*.05, b+o*.05, .17, .035, WOOD, "board1", up=o, arris=0, col=.95)
-    n = max(1, round(L/.24))
+    R = chance(("shells", seed, round(L, 2)))
+    S = np.linspace(0, L, max(2, round(L/.5))+1)
+    cover.mat_over(m, [[a+u*x+o*.036+Z*k*.10 for x in S] for k in (1, 0, -1)], REED, fringe=0, hem=False, thick=.010, col=.82, out=o, seed=seed)
+    for k in (-1, 1):
+        works.pole(m, a+o*.045+Z*k*.108, b+o*.045+Z*k*.108, .020, WOOD, sides=6, seed=seed+k, col=.85)
+    n = max(1, round(L/.155))
     for i in range(n):
-        p = a+u*L*(i+.5)/n+o*.068
-        craft.turned(m, p, o, [(0, .068), (.018, .055), (.030, .012)], BEAST, "shell", sides=7, col=.80 if i % 2 else .66)
+        big = i % 3 == 0
+        p = a+u*L*(i+.5)/n+o*.042+Z*(R.uniform(-.008, .008) if big else (.028 if i % 3 == 1 else -.028))
+        hang.scallop(m, p, o, (.060 if big else .042)*R.uniform(.9, 1.12), R.uniform(.74, 1.), 6 if big else 5, R.uniform(-.3, .3)+(math.pi if i % 3 == 2 else 0))
 
 
 def StiltHall(r):
@@ -280,13 +330,13 @@ def StiltHall(r):
     d.over("BagA", lambda: hang.netbag(.20, .55, 1., 4), -.9, -.9, 2.9, 0, .1, "floats in a bag")
     d.over("BagB", lambda: hang.netbag(.17, .50, .8, 5), 2.2, -.6, 2.8, 0, .1, "floats in a bag")
 
-    def band():
+    def band(i):
         m = Mesh()
-        for i in range(4):
-            for a, b in free(h, i, 0, 2.02, 2.32):
-                _shells(m, a, b, 2.22, i)
+        for a, b in free(h, i, 0, 2.02, 2.32):
+            _shells(m, a, b, 2.22, i)
         return m
-    d("Band", band, (0, 0, 0), 0, "a band of shells round the hall")
+    for i in range(4):
+        d(f"Band{i}", lambda i=i: band(i), (0, 0, 0), 0, "a band of shells along a wall of the hall")
     d.over("NetA", lambda: hang.netdrape(2.6, 1.7, .5, 1, 4), 1.2, -2.0, 3.35, .15, 2.4, "a net with its glass floats")
     d.over("NetB", lambda: hang.netdrape(2.0, 1.4, .42, 2, 3), -1.75, 1.0, 3.25, 1.2, 1.8, "a net with its glass floats")
     d.over("Fish", lambda: hang.line(1.4, ["fish", "fish", "onion"], 9, 6), -1.35, -1.55, 3.0, P2, 1.2, "fish and onions")
@@ -296,8 +346,11 @@ def StiltHall(r):
     d("Pot", lambda: hang.cauldron(.27, .30), (.2, .7, 1.14), .4, "the stew")
     for i, y in enumerate((-.95, -3.25)):
         d(f"CurtainL{i}", lambda i=i: hang.curtain(2.05, 1.12, "indigo" if i else "rose", .42, .78, i), (-2.50, y, 1.40), P2, "a curtain for whoever sleeps")
-        d(f"CurtainU{i}", lambda i=i: hang.curtain(2.05, .55, "rose" if i else "indigo", .30, .78, i+3), (-2.50, y, 2.02), P2, "a curtain for whoever sleeps above")
+        d(f"CurtainR{i}", lambda i=i: hang.curtain(2.05, 1.12, "rose" if i else "indigo", .26, .95, i+3), (-2.50, y, 1.40), -P2, "the curtain's other half")
         d(f"BlankL{i}", lambda i=i: hang.blanket(1.95, .82, "rose" if i else "sail", .6, .10, 1.05, i+9), (-3.0, y, .44), W, "a blanket")
+        d(f"BlankM{i}", lambda i=i: hang.cushion(1.96, .84, .13, "sail", .85, seed=i), (-3.0, y, 1.53), P2, "a mattress stuffed with reed")
+        d(f"BlankU{i}", lambda i=i: hang.blanket(1.90, .80, "rose" if i == 0 else "indigo", .66, .13, .95, i+13), (-3.0, y, 1.645), W, "a blanket on the upper berth")
+        d(f"BlankP{i}", lambda i=i: hang.cushion(.36, .62, .12, "sail", .95, seed=i+4), (-3.0, y+.74, 1.65), P2, "a pillow")
     d("HangN2", lambda: hang.hanging(1.1, 1.5, "indigo", 1.3, 44), (-2.35, 4.66, 2.10), N, "blue cloth behind the ancestor")
     d("Statue", lambda: hang.statue(1.72, 2), (-2.6, 4.35, 0), 2.6, "somebody's ancestor")
     d("Mosaic", lambda: hang.mosaic(1.5, 2.3, 2), (.30, -1.35, 0), 0, "a piece of a villa's floor")
@@ -467,17 +520,12 @@ def RoofHouse(r):
         d("Pot", lambda: hang.pot("bowl", .105, 5, fill=hang.TAR), (x, y, 1.0), i, "a pot of earth set into the sill, planted")
         r.rec["plants"].append(dict(kind="leafy", id=f"sill-{i}", at=[x, y, 1.05], tall=.24, turn=i*1.3, why="what grows on a pilot's sill"))
 
-    def nest():
-        m = Mesh()
-        craft.turned(m, (0, 0, 0), Z, [(0, .26), (.10, .34), (.20, .37), (.22, .34), (.10, .26), (.07, .003)], REED, "mat", sides=14, col=1.)
-        q = chance("moss")
-        for k in range(26):
-            a, s = q.uniform(0, 6.3), q.uniform(0, .25)
-            p = V(s*math.cos(a), s*math.sin(a), .10)
-            craft.turned(m, p, Z, [(0, .07), (.04, .055), (.06, .01)], REED, "thatch", sides=5, col=(.55, .70, .36))
-        craft.turned(m, (.05, .02, .13), (.5, .2, .8), [(0, .02), (.05, .07), (.10, .078), (.15, .05), (.165, .035)], BEAST, "shell", sides=10, col=1.3, cap=False)
-        return m
-    d("Nest", nest, (-1.85, 1.90, 0), 0, "the hatchling's nest, with half of the egg in it")
+    d("BlankR", lambda: hang.blanket(2.46, 1.44, "rose", .66, .30, 1., 21, far=.16), (.05, 1.533, .625), 0, "her blanket, striped as her mother wove it")
+    d("MatR", lambda: gear.matfloor(2.5, 1.75, 22, ARCHON, "mat", 1.15), (.05, -.42, 0), .03, "a mat plaited in the harbour's pattern")
+    d("Kettle", lambda: hang.kettle(.14), (1.80, -1.62, .77), 1.1, "a kettle on the hob")
+    d("EggBowl", lambda: gear.bowl(.16, .11, None, 5), (-1.36, 1.02, 0), 0, "a bowl by the nest")
+    d.lay("egg", (-1.36, 1.02, .085), 0., .22, .22, "household", ["egg"], "an egg that did not hatch")
+    d("Nest", lambda: hang.nest(.37, .24, 3), (-1.80, 1.62, 0), .9, "the hatchling's nest, with half of the egg in it")
     d("Shells", lambda: hang.line(.8, "shell", 7, 12, False, .10), (-1.60, 2.30, 1.55), N, "shells for the hatchling to look at")
     d("Dado", lambda: base.many([lambda m: [craft.member(m, V(*a, .055), V(*b, .055), .03, .11, WOOD, "beam1", col=.7) for i in range(4) for a, b in free(harbour.ROOF, i, 0, 0, .1, .1)]]), (0, 0, 0), 0, "a skirting board")
 
@@ -536,6 +584,7 @@ def BurntRoom(r):
     d("Tools", lambda: hang.tools(1.0, 2, ("tongs", "mallet", "tongs", "awl", "adze")), (2.32, .72, 1.95), E, "the splitter's tools")
     d.lay("knives", (-2.12, -.10, 0), W, .8, .4, "for sale", ["Skyrim.esm:0139A6", "obsidian"], "a knife of black glass, and the stone it came from")
     d.lay("offerings", (-1.05, 1.18, 0), 0., .7, .3, "household", ["beaker", "teeth"], "a cup and a tooth for the mine")
+    d.lay("chest-top", (-.32, -1.44, .52), math.pi, .6, .3, "household", ["bowl", "beaker#2", "obsidian"], "a bowl, a cup and a piece of black glass")
     d("Blanket", lambda: hang.blanket(1.95, .86, "blood", .62, .20, 2.0, 7), (1.15, -1.25, .44), math.pi, "a rust-red blanket")
     d.shelf("ShelfS", 1.05, 41, BURNER, (.62, -1.74, 1.50), S, "clay cups", ['beaker', 'King of the Murkmire.esp:A98EB6', 'King of the Murkmire.esp:9849B9', 'beaker#2', 'bottle#3'], 'household')
 
@@ -551,11 +600,14 @@ def BurntRoom(r):
 
     def chain():
         m = Mesh()
-        craft.member(m, (-2.2, 0, .06), (2.2, 0, .06), .06, .08, hang.IRON, "strap", arris=.004, col=.7)
-        for a, b, s in ((-1.5, -.6, .28), (-.6, .5, .36), (.9, 1.6, .22)):
-            craft.chain(m, [V(a+(b-a)*t, 0, .0-4*s*t*(1-t)) for t in np.linspace(0, 1, 9)], hang.IRON, "bar", .09, .012, col=.8)
+        works.pole(m, (-2.2, 0, .10), (2.2, 0, .10), .085, burnt.BLACK, seed=4, sides=9, col=1., taper=.9)
+        for a, b, s in ((-1.7, -.5, .34), (-.5, .75, .42), (.75, 1.8, .30)):
+            craft.chain(m, [V(a+(b-a)*t, -.05, .02-4*s*t*(1-t)) for t in np.linspace(0, 1, 13)], hang.IRON, "bar", .085, .013, col=.8)
+        for x in (-.5, .75):          # thrown over the beam where it changes hands, an end left hanging
+            craft.rope(m, [V(x+.012*math.sin(3*a), .100*math.cos(a), .10+.100*math.sin(a)) for a in np.linspace(0, 2*math.pi, 11)], .015, hang.IRON, "bar", sides=5, tail=False, col=.7)
+            craft.chain(m, [V(x, -.09, .08), V(x+.01, -.10, -.32)], hang.IRON, "bar", .085, .013, col=.8)
         return m
-    d.over("Chain", chain, 0, .95, 2.52, 0, 3.6, "a rail and a chain out of the mine")
+    d.over("Chain", chain, 0, -.72, 2.42, 0, 3.6, "a rail and a chain out of the mine")
 
     def block():
         m = Mesh()
@@ -568,6 +620,8 @@ def BurntRoom(r):
         return m
     d("Block", block, (1.95, 1.12, .84), .4, "the splitting block, and chips")
     d("Mat", lambda: gear.matfloor(1.6, .9, 14, BURNER), (.35, -.25, 0), .05, "a mat")
+    d("Sticks", lambda: riverside.sticks(12, .95, .06, 3), (-.88, -1.63, 0), 0, "split props tied for the fire")
+    d("Tub", lambda: riverside.tub(.25, .32, 5), (-2.02, -.42, 0), .4, "the quenching tub")
     d.over("Herbs", lambda: hang.line(.9, ["herb", "gourd"], 5, 11), 1.35, .15, 2.25, .3, .7, "herbs")
 
     def ore():

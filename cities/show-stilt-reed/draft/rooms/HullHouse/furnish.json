@@ -18,23 +18,24 @@
   "ARGSrdDHullHouseCoilK": "dressing, part of the building: hauling cable 3, tied, sewn or pegged where it is",
   "ARGSrdDHullHouseBagA": "dressing, part of the building: a bag of floats 4, tied, sewn or pegged where it is",
   "ARGSrdDHullHouseBagB": "dressing, part of the building: a bag of floats 5, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseStove": "dressing, part of the building: the ship's galley hearth, bricked in again 6, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseWash": "dressing, part of the building: washing over the stove's warmth 7, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseNetA": "dressing, part of the building: a net full of nothing 8, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 9, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBagC": "dressing, part of the building: a bag of floats 6, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseStove": "dressing, part of the building: the ship's galley stove, bricked in again 7, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseWash": "dressing, part of the building: washing over the stove's warmth 8, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseNetA": "dressing, part of the building: a net full of nothing 9, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseOnions": "dressing, part of the building: onions and fish, out of the rats' reach 10, tied, sewn or pegged where it is",
   "ARGSrdHungHerb1": "dressing, part of the building: herb 7, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 10, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 11, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 12, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 13, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 14, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable, by the chest 15, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilT": "dressing, part of the building: the line that is being spliced 16, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseCoilU": "dressing, part of the building: cable under the table 17, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseHanks": "dressing, part of the building: small stuff, made up 18, tied, sewn or pegged where it is",
-  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 19, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 20, tied, sewn or pegged where it is",
-  "ARGSrdDHullHouseBoat": "dressing, part of the building: floats 21, tied, sewn or pegged where it is"
+  "ARGSrdDHullHouseCurtain": "dressing, part of the building: sailcloth between the berth and the bow 11, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCurtain2": "dressing, part of the building: the same 12, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBlank": "dressing, part of the building: the hauler's blanket 13, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatA": "dressing, part of the building: a mat 14, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseMatB": "dressing, part of the building: a mat 15, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilA": "dressing, part of the building: hauling cable, by the chest 16, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilT": "dressing, part of the building: the line that is being spliced 17, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseCoilU": "dressing, part of the building: cable under the table 18, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseHanks": "dressing, part of the building: small stuff, made up 19, tied, sewn or pegged where it is",
+  "ARGSrdDHullHousePort": "dressing, part of the building: a round light from her stern 20, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseLady": "dressing, part of the building: her figurehead, brought in out of the rain 21, tied, sewn or pegged where it is",
+  "ARGSrdDHullHouseBoat": "dressing, part of the building: floats 22, tied, sewn or pegged where it is"
  },
  "things": [
   {
@@ -311,10 +312,9 @@
    "owner": "the haulers' family",
    "amount": "some",
    "items": [
-    "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:00000C"
+    "King of the Murkmire.esp:1AD5D1"
    ],
-   "why": "what they eat from, kept warm"
+   "why": "the galley's iron pot"
   }
  ],
  "left_free": [
