@@ -491,7 +491,7 @@ def weedy(m, pts, seed=0, long=(.3, .9)):
     g = np.random.default_rng(seed+77)
     for p in pts:
         if g.random() < .12: continue
-        c = np.asarray(p, float); big = g.uniform(.5, 1.15); tone = np.array(((.13, .17, .07), (.13, .12, .06), (.20, .16, .07))[int(g.integers(3))]); side = arr(0, 1. if c[1] > 0 else -1., .25)
+        c = np.asarray(p, float); big = g.uniform(.5, 1.15); tone = np.array(((.09, .12, .05), (.095, .09, .045), (.14, .115, .05))[int(g.integers(3))]); side = arr(0, 1. if c[1] > 0 else -1., .25)
         for _ in range(int(g.integers(9, 17)*big)+3):
             q = c+arr(g.normal(0, .085*big), g.normal(0, .010), g.normal(0, .035)); ln = g.uniform(*long)*big*g.uniform(.35, 1.); dx, ph = g.normal(0, .05), g.uniform(0, 6.28)
             ribbon(m, [q+arr(dx*t+.018*math.sin(ph+t*5), .008*math.sin(ph+t*4), -ln*t) for t in (0, .33, .68, 1.)], g.uniform(.018, .046), side, tone*g.uniform(.6, 1.3), g.random())

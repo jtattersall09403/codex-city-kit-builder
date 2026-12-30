@@ -103,8 +103,8 @@ def berth(P, l=2.05, w=.90, z=.46, over=None, row=None, drawers=True, seed=0):
     return m
 
 
-def pegs(P, l=1.5, what=('coil', 'net', 'coat', 'bag'), h=1.75, seed=0):
-    """A rail of turned pegs on a wall (its back at y = 0) with what hangs there: 'coil' of line, 'net', 'coat', 'bag', 'floats', 'lead' line, or None for a bare peg."""
+def pegs(P, l=1.5, what=('coil', 'net', 'floats', 'lead'), h=1.75, seed=0):
+    """A rail of turned pegs on a wall (its back at y = 0) with the gear that hangs there: 'coil' of line, 'net', 'floats', 'lead' line, or None for a bare peg. Clothes and bags are items: a goods row lays them."""
     m = Mesh(); g = np.random.default_rng(seed); plank(m, (-l/2, -.02, h), (l/2, -.02, h), .035, .12, P.trim, seed=seed); n = len(what)
     for i, w in enumerate(what):
         x = -l/2+(i+.5)*l/n; craft.turned(m, (x, -.03, h), (0, -1, .25), [(0, .016), (.07, .013), (.085, .022), (.10, .018)], P.trim, 'beam1', 6); c = arr(x, -.085, h+.0)
@@ -117,10 +117,6 @@ def pegs(P, l=1.5, what=('coil', 'net', 'coat', 'bag'), h=1.75, seed=0):
             for k in (0, 1): m.grid(NET, np.asarray(W)+arr(0, -.05*k, 0), np.stack(np.broadcast_arrays((S*.35+.2*k)[None], T_[:, None]*1.0), -1), .95-.25*k, True)
             [craft.turned(m, np.asarray(W[6][j])-arr(0, .02, .02), (g.uniform(-1, 1), -.4, .5), [(0, .02), (.02, .042), (.07, .042), (.09, .02)], SALTW, 'edge', 6, col=1.4) for j in range(0, 7, 2)]
         elif w == 'floats': [(craft.rope(m, [c, c-Z*(.10+.12*k)+arr(.03*(-1)**k, -.02, 0)], .006, P.fibre, sides=3, tail=False), craft.turned(m, c-Z*(.22+.12*k)+arr(.03*(-1)**k, -.02, 0), Z, [(0, .03), (.03, .06), (.09, .062), (.12, .03)], SALTW, 'edge', 7, col=1.45)) for k in range(4)]
-        elif w == 'coat':
-            S, T_ = np.linspace(-1, 1, 11), np.linspace(0, 1, 7); wd = lambda t: np.interp(t, [0, .10, .22, .6, 1], [.05, .20, .23, .24, .31]); W = [[c+arr(s*wd(t), -.02-.075*math.sqrt(max(0, 1-s*s))*min(1, t*5)-.022*math.sin(s*7+seed)*t, .02-t*1.02+.10*abs(s)*(t < .15)) for s in S] for t in T_]; grid_cloth(m, W, 'tarred', np.where(np.abs(S) < .15, .62, 1.05)[None]*np.ones((7, 1)), g.random(), .9, flip=True)
-            for q in (-1, 1): A = craft.smooth_path([c+arr(q*.18, -.04, -.10), c+arr(q*.27, -.06, -.34), c+arr(q*.27, -.09, -.62)], .13); loft(m, D, A, np.linspace(.075, .058, len(A)), np.linspace(.06, .05, len(A)), (0, 1, 0), 8, 'tarred', .95)
-        elif w == 'bag': loft(m, D, [c-Z*.02, c-Z*.12-arr(0, .02, 0), c-Z*.24-arr(0, .05, 0), c-Z*.42-arr(0, .06, 0), c-Z*.50-arr(0, .06, 0)], [.02, .045, .13, .15, .06], [.02, .04, .09, .10, .05], (0, 1, 0), 9, 'canvas', .9)
     return m
 
 
@@ -134,11 +130,6 @@ def panels(m, L, P, x0, x1, z0, z1, off=.115, tint=(.86, .40, .32), sides=(-1, 1
             for z in (z0, z1): craft.member(m, f(a-.05, z, .02), f(b+.05, z, .02), .05, .075, st, 'edge', arris=.010, up=L.normal((a+b)/2, z, s), col=1.05)
             for x in (a, b): craft.bent(m, [f(x, z, .02) for z in Zs], .07, .05, st, 'edge', up=(1, 0, 0), arris=.010, col=1.0)
     return m
-
-
-def cushion(P, w=.6, d=.42, h=.10, row=None, seed=0):
-    m = Mesh(); g = np.random.default_rng(seed); S, T_ = np.linspace(-1, 1, 7), np.linspace(-1, 1, 7); q = lambda s: math.copysign(abs(s)**.7, s); top = [[(q(s)*w/2, q(t)*d/2, h*(.35+.65*(1-abs(s)**4)*(1-abs(t)**4))) for s in S] for t in T_]; grid_cloth(m, top, row or P.sail, .95, g.random(), .5)
-    A = np.linspace(0, math.tau, 17); rim = np.array([(math.copysign(abs(math.cos(a))**.35, math.cos(a))*w/2, math.copysign(abs(math.sin(a))**.35, math.sin(a))*d/2, 0) for a in A]); grid_cloth(m, [rim+[0, 0, h*.4], rim*[.97, .97, 1]], row or P.sail, .7, 0, .15); return m
 
 
 def grating(P, l=1.5, w=1.1):
@@ -255,7 +246,7 @@ def crabpot(P, r=.36, seed=0):
 
 
 def wrack(ground, xs, seed=0, w=.9, stuff=1.):
-    """The tide's line: flat torn weed, twigs, shells and a branch or two along a line of points (x, y). ground(x, y): the sand's height there."""
+    """The tide's line: strap weed in heaps, twigs and a branch or two along a line of points (x, y). ground(x, y): the sand's height there."""
     m = Mesh(); g = np.random.default_rng(seed); P_ = [np.asarray(p, float) for p in xs]
     for a, b in zip(P_, P_[1:]):
         L = np.linalg.norm(b-a); u = (b-a)/L; v = arr(-u[1], u[0])
@@ -267,8 +258,6 @@ def wrack(ground, xs, seed=0, w=.9, stuff=1.):
                 ribbon(m, [(*p, ground(*p)+.012+hh*(1-k/3)**.8+.012*g.random()) for k, p in enumerate(line)], wd, (0, 0, 1), tone*g.uniform(.6, 1.25), g.random(), both=False)
         for _ in range(int(L*1.6*stuff)):
             c = a+u*g.uniform(0, L)+v*g.normal(0, w*.4); t = g.uniform(0, 6.28); l = g.uniform(.25, .9); d = arr(math.cos(t), math.sin(t))*l; e = c+d; craft.bent(m, [(*c, ground(*c)+.02), (*(c+d*.5+v*.04), ground(*(c+d*.5))+.05), (*e, ground(*e)+.02)], .03, .028, SALTW, 'edge', arris=0, taper=.4, col=g.uniform(.6, 1.1))
-        for _ in range(int(L*1.2*stuff)):
-            c = a+u*g.uniform(0, L)+v*g.normal(0, w*.5); r = g.uniform(.03, .065); craft.turned(m, (*c, ground(*c)-.005), (g.normal(0, .3), g.normal(0, .3), 1), [(0, r), (r*.35, r*.8), (r*.6, r*.25)], SALTW, 'edge', 5, col=1.5)
     return m
 
 

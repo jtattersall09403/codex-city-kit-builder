@@ -1197,21 +1197,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/15-Cushion",
-   "mesh": "ARGWtCushion",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -3.9,
-    -2.336,
-    0.58
-   ],
-   "yaw": 0.1,
-   "scale": 1.0,
-   "section": "keel-beach/KeelHouse"
-  },
-  {
-   "id": "keel-beach/KeelHouse/16-LoftLadder",
+   "id": "keel-beach/KeelHouse/15-LoftLadder",
    "mesh": "ARGWtLoftLadder",
    "type": "STAT",
    "slot": null,
@@ -1225,7 +1211,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/17-Hammock",
+   "id": "keel-beach/KeelHouse/16-Hammock",
    "mesh": "ARGWtHammock",
    "type": "STAT",
    "slot": null,
@@ -1239,7 +1225,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/18-Cords",
+   "id": "keel-beach/KeelHouse/17-Cords",
    "mesh": "ARGWtCords",
    "type": "STAT",
    "slot": null,
@@ -1253,7 +1239,7 @@
    "section": "keel-beach/KeelHouse"
   },
   {
-   "id": "keel-beach/KeelHouse/19-RoofNet",
+   "id": "keel-beach/KeelHouse/18-RoofNet",
    "mesh": "ARGWtRoofNet",
    "type": "STAT",
    "slot": null,

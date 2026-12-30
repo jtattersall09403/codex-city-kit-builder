@@ -74,7 +74,7 @@ class Scene:
         T_ = s.tideline(xs, h); runs = [[T_[0]]]
         for p, q in zip(T_, T_[1:]): (runs.append([q]) if abs(q[1]-p[1]) > 3.4 or q[0]-p[0] > 4 else runs[-1].append(q)) if len(runs[-1]) < 5 and abs(q[1]-p[1]) <= 3.4 else runs.append([p, q] if abs(q[1]-p[1]) <= 3.4 else [q])
         for i, q in enumerate(q for q in runs if len(q) > 1):
-            o = np.mean(q, 0); z = s.z(*o); s.put(f'Wrack{s.n}{i}', wrack(lambda x, y: s.z(x+o[0], y+o[1])-z, [np.array(p)-o for p in q], seed+i, w, stuff), (*o, z), what="the tide's own line of weed, sticks and shells")
+            o = np.mean(q, 0); z = s.z(*o); s.put(f'Wrack{s.n}{i}', wrack(lambda x, y: s.z(x+o[0], y+o[1])-z, [np.array(p)-o for p in q], seed+i, w, stuff), (*o, z), what="the tide's own line of weed and sticks")
     def world(s, p): return [round((p[0]+s.o[0])*U, 1), round((p[1]+s.o[1])*U, 1), round(p[2]*U, 1)]
 
 

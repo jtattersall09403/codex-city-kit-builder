@@ -544,10 +544,10 @@
 ],
 "middle": [
 -672.0,
-264.2,
-346.6
+264.0,
+348.7
 ],
-"radius": 97.6
+"radius": 98.4
 },
 "ARGWtCableIn": {
 "triangles": 3786,
@@ -853,19 +853,18 @@
 "radius": 65.8
 },
 "ARGWtCaskPegs": {
-"triangles": 3432,
+"triangles": 3632,
 "sheets": [
 "WreckTimber\\WtFibre",
 "WreckTimber\\WtNet",
-"WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
 50.6,
 0.4,
-133.7
+133.2
 ],
-"radius": 214.0
+"radius": 213.4
 },
 "ARGWtCaskShelf0": {
 "triangles": 504,
@@ -999,18 +998,6 @@
 16.6
 ],
 "radius": 61.0
-},
-"ARGWtCushion": {
-"triangles": 104,
-"sheets": [
-"WreckTimber\\WtSail"
-],
-"middle": [
-0.0,
-0.0,
-3.5
-],
-"radius": 22.7
 },
 "ARGWtDoorAwning": {
 "triangles": 1590,
@@ -1311,7 +1298,7 @@
 "kind": "hall"
 },
 "ARGWtHallCloths0": {
-"triangles": 4848,
+"triangles": 4880,
 "sheets": [
 "WreckTimber\\WtFibre",
 "WreckTimber\\WtIron",
@@ -1321,11 +1308,11 @@
 "WreckTimber\\WtTar"
 ],
 "middle": [
--562.2,
+-233.6,
 34.8,
 242.9
 ],
-"radius": 558.6
+"radius": 336.9
 },
 "ARGWtHallCloths1": {
 "triangles": 4137,
@@ -1477,7 +1464,7 @@
 "radius": 187.8
 },
 "ARGWtHold1": {
-"triangles": 25023,
+"triangles": 24815,
 "sheets": [
 "WreckTimber\\WtDay",
 "WreckTimber\\WtFibre",
@@ -1498,7 +1485,7 @@
 "kind": "hall"
 },
 "ARGWtHold2": {
-"triangles": 16448,
+"triangles": 16370,
 "sheets": [
 "WreckTimber\\WtDay",
 "WreckTimber\\WtFibre",
@@ -1624,7 +1611,7 @@
 "radius": 1210.2
 },
 "ARGWtHulkCloth": {
-"triangles": 3394,
+"triangles": 3634,
 "sheets": [
 "WreckTimber\\WtFibre",
 "WreckTimber\\WtIron",
@@ -2028,31 +2015,29 @@
 "radius": 107.5
 },
 "ARGWtPegs": {
-"triangles": 2060,
+"triangles": 2260,
 "sheets": [
 "WreckTimber\\WtFibre",
 "WreckTimber\\WtNet",
-"WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--5.1,
--8.6,
-95.2
+-3.0,
+-8.3,
+94.8
 ],
-"radius": 94.5
+"radius": 91.0
 },
 "ARGWtPegs2": {
-"triangles": 984,
+"triangles": 1144,
 "sheets": [
 "WreckTimber\\WtFibre",
 "WreckTimber\\WtNet",
-"WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
 2.6,
--8.6,
+-8.3,
 89.2
 ],
 "radius": 53.6
@@ -2632,7 +2617,7 @@
 "radius": 105.1
 },
 "ARGWtSternDress": {
-"triangles": 3898,
+"triangles": 3850,
 "sheets": [
 "WreckTimber\\WtFibre",
 "WreckTimber\\WtIron",
@@ -2643,11 +2628,11 @@
 "WreckTimber\\WtTar"
 ],
 "middle": [
--447.3,
+-432.4,
 -41.6,
 159.2
 ],
-"radius": 204.1
+"radius": 195.2
 },
 "ARGWtSternHammock": {
 "triangles": 676,
@@ -3169,215 +3154,215 @@
 "radius": 35.8
 },
 "ARGWtWrack00": {
-"triangles": 3586,
+"triangles": 3408,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-5.4,
--5.3,
--4.1
+-10.8,
+3.2,
+-0.3
 ],
-"radius": 327.1
+"radius": 314.0
 },
 "ARGWtWrack01": {
-"triangles": 3784,
+"triangles": 3606,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-6.6,
-4.4,
-14.4
+18.3,
+8.9,
+12.9
 ],
-"radius": 315.5
+"radius": 327.6
 },
 "ARGWtWrack02": {
-"triangles": 3574,
+"triangles": 3432,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--16.6,
-20.2,
--0.9
+6.9,
+16.4,
+-1.0
 ],
-"radius": 326.8
+"radius": 350.0
 },
 "ARGWtWrack03": {
-"triangles": 3652,
+"triangles": 3396,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-24.9,
-18.0,
-1.0
+27.4,
+11.4,
+2.0
 ],
-"radius": 317.6
+"radius": 318.1
 },
 "ARGWtWrack04": {
-"triangles": 3742,
+"triangles": 3558,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-7.8,
--4.3,
-3.3
+4.7,
+-4.5,
+2.5
 ],
-"radius": 317.4
+"radius": 314.4
 },
 "ARGWtWrack05": {
-"triangles": 3736,
+"triangles": 3528,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--6.5,
-1.2,
-3.6
+-10.8,
+8.6,
+2.5
 ],
-"radius": 337.4
+"radius": 333.0
 },
 "ARGWtWrack10": {
-"triangles": 2676,
+"triangles": 2442,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--19.8,
-14.1,
-4.8
+-13.1,
+12.6,
+5.4
 ],
-"radius": 253.1
+"radius": 258.1
 },
 "ARGWtWrack20": {
-"triangles": 3610,
+"triangles": 3288,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--5.5,
-4.3,
-3.1
+-3.3,
+-0.5,
+5.2
 ],
-"radius": 325.6
+"radius": 328.8
 },
 "ARGWtWrack21": {
-"triangles": 3736,
+"triangles": 3468,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-3.8,
-10.0,
+3.2,
+8.3,
 2.6
 ],
-"radius": 339.2
+"radius": 337.3
 },
 "ARGWtWrack22": {
-"triangles": 3742,
+"triangles": 3558,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-10.5,
--2.5,
-5.0
+12.6,
+-5.0,
+2.6
 ],
-"radius": 310.4
+"radius": 316.5
 },
 "ARGWtWrack23": {
-"triangles": 3658,
+"triangles": 3432,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--6.8,
--1.1,
--0.9
+-9.9,
+7.8,
+-2.3
 ],
-"radius": 335.8
+"radius": 329.7
 },
 "ARGWtWrack24": {
-"triangles": 3538,
+"triangles": 3492,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-11.3,
--3.0,
-4.0
+13.6,
+1.8,
+4.1
 ],
-"radius": 332.8
+"radius": 336.4
 },
 "ARGWtWrack25": {
-"triangles": 3658,
+"triangles": 3372,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--4.3,
--5.3,
-6.4
+5.6,
+3.8,
+6.2
 ],
-"radius": 319.8
+"radius": 331.9
 },
 "ARGWtWrack26": {
-"triangles": 1874,
+"triangles": 1740,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
-14.7,
+7.4,
 -7.4,
 2.6
 ],
-"radius": 197.8
+"radius": 191.2
 },
 "ARGWtWrack40": {
-"triangles": 5396,
+"triangles": 5118,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--8.3,
-24.3,
--17.3
+1.4,
+31.8,
+-6.7
 ],
-"radius": 383.3
+"radius": 385.2
 },
 "ARGWtWrack41": {
-"triangles": 4856,
+"triangles": 4568,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
 5.8,
-12.5,
--14.9
+30.4,
+-8.2
 ],
-"radius": 360.8
+"radius": 352.6
 },
 "ARGWtWrack42": {
-"triangles": 1578,
+"triangles": 1474,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
@@ -3390,43 +3375,43 @@
 "radius": 168.8
 },
 "ARGWtWrack43": {
-"triangles": 5088,
+"triangles": 4690,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--9.5,
-25.8,
--37.3
+-7.2,
+35.1,
+-30.7
 ],
-"radius": 377.3
+"radius": 374.1
 },
 "ARGWtWrack44": {
-"triangles": 4248,
+"triangles": 3916,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
--0.9,
-20.6,
--29.1
+18.0,
+34.4,
+-28.1
 ],
-"radius": 317.2
+"radius": 327.3
 },
 "ARGWtWrack45": {
-"triangles": 1148,
+"triangles": 1070,
 "sheets": [
 "WreckTimber\\WtSail",
 "WreckTimber\\WtSalt"
 ],
 "middle": [
 1.3,
--2.5,
-3.1
+3.3,
+4.8
 ],
-"radius": 128.9
+"radius": 125.4
 },
 "ARGWtWreckAft": {
 "triangles": 28683,
@@ -3681,40 +3666,28 @@
 "radius": 102.2
 },
 "ARGWtWreckRock3": {
-"triangles": 654,
-"sheets": [
-"WreckTimber\\WtRock"
-],
-"middle": [
--0.9,
-3.1,
-27.3
-],
-"radius": 116.8
-},
-"ARGWtWreckRock4": {
 "triangles": 498,
 "sheets": [
 "WreckTimber\\WtRock"
 ],
 "middle": [
-2.1,
-3.4,
-20.3
+-0.7,
+2.3,
+21.4
 ],
-"radius": 85.2
+"radius": 88.9
 },
-"ARGWtWreckRock5": {
-"triangles": 716,
+"ARGWtWreckRock4": {
+"triangles": 715,
 "sheets": [
 "WreckTimber\\WtRock"
 ],
 "middle": [
--4.8,
--2.0,
-33.9
+2.7,
+5.1,
+28.9
 ],
-"radius": 124.1
+"radius": 120.5
 },
 "ARGWtWreckTable": {
 "triangles": 912,

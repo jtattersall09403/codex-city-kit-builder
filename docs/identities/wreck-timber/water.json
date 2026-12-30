@@ -1,0 +1,59 @@
+[
+ {
+  "scene": "broken-ship",
+  "room": "BrokenHold",
+  "kind": "flooded",
+  "top": [
+   -10.5,
+   0,
+   -0.62
+  ],
+  "foot": [
+   -10.5,
+   0,
+   -2.2
+  ],
+  "wide": 5.2,
+  "deep": 1.5,
+  "colour": "green-black, clear at the edge, weed under it",
+  "why": "her stern lies under the lake: still water that stands level across the sloping hold, with a slow lift and fall of a hand's breadth against the stern lights"
+ },
+ {
+  "scene": "broken-ship",
+  "room": "BrokenHold",
+  "kind": "drip",
+  "top": [
+   -1.7,
+   2.2,
+   5.6
+  ],
+  "foot": [
+   -1.7,
+   2.2,
+   1.3
+  ],
+  "wide": 0.1,
+  "deep": 0.0,
+  "colour": "clear",
+  "why": "wet falls from the sprung deck beam onto the boards by the jammed cargo"
+ },
+ {
+  "scene": "broken-ship",
+  "room": "",
+  "kind": "trickle",
+  "top": [
+   -9.0,
+   3.2,
+   1.6
+  ],
+  "foot": [
+   -9.0,
+   3.0,
+   0.0
+  ],
+  "wide": 0.3,
+  "deep": 0.01,
+  "colour": "clear, rust brown at its edge",
+  "why": "the drowned end drains through an open seam at the waterline"
+ }
+]
