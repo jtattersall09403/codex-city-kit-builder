@@ -1,0 +1,39 @@
+{
+ "WrFibre": {
+  "by": "fibre.sheet"
+ },
+ "WrWood": {
+  "by": "wood.timber"
+ },
+ "WrEarth": {
+  "by": "plaster.plaster",
+  "note": "mud render: hearths, bells, beds"
+ },
+ "WrTurf": {
+  "by": "cliff.cover"
+ },
+ "WrMetal": {
+  "by": "metal.pair"
+ },
+ "WrPane": {
+  "by": "glass.window"
+ },
+ "WrCloth": {
+  "by": "cloth.cloth"
+ },
+ "WrGoods": {
+  "by": "goods.goods"
+ },
+ "WrRoots": {
+  "by": "moss.moss",
+  "note": "trailing roots and weed under the rafts"
+ },
+ "WrSkin": {
+  "by": "hide.hide",
+  "note": "scraped hide, bone, horn and shell"
+ },
+ "WrLit": {
+  "by": "hide.panels",
+  "note": "oiled hide with figures, lit from behind"
+ }
+}

@@ -1,0 +1,269 @@
+"""An inn inside one great lit lantern of hide, on a raft, with its landing, its ferry and a boat with a hooped cabin. The pilots' water south of Archon."""
+import math
+
+import numpy as np
+
+import afloat as A
+import fields as D
+import fittings as F
+import paint as PT
+import woven as W
+from items import ITEMS
+from place import Room, Scene, Yard, r3, spin, table
+from stock import BASE, INN as P, THREE, mesh
+from lite import cover, craft, wares, works
+
+TAU, RAFT = math.tau, A.RAFT
+Z = np.array([0, 0, 1.])
+L = dict(r=4.7, h=5.6, kind="lantern")
+SEED = 0
+
+
+def shore(x, y):
+    """The fork's mud bank on the south, the channel deep to the north."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    d = y+15.6+2.2*np.sin(x*.09)+1.1*np.sin(x*.23+1)
+    return np.clip(-.30*d, -4.8, .72)+.02*np.sin(x*.7)*np.sin(y*.6)
+
+
+def g_(sc, x, y): return float(sc.ground(x, y))
+
+
+def build():
+    sc = Scene("lantern-inn", (400, 0), shore=shore)
+    sc.put("LeafAmber", W.leaf(P, seed=4), (0, 0, -99), 0., "a door of oiled hide", sig="DOOR")
+    sc.put("LeafStore", A.cap(P, seed=5), (0, 0, -99), 0., "a hatch of woven cane", sig="DOOR")
+    sc.refs.clear()
+    # ---- the lantern on its raft
+    look = -TAU/4
+    sc.put("RaftGreat", A.raft(P, 14.4, 14.4, round=True, floor="boards", seed=3, depth=2), (0, 0, 0), 0., "the great round raft", big=True)
+    sc.put("Lantern", lantern(P), (0, 0, RAFT), look, "one lantern of oiled hide as large as a barn, lit from within", big=True)
+    at = W.door_at(L["r"], L["h"], "lantern", 0.)[0]
+    sc.door("lantern", type("q", (), dict(id="LanternRoom")), spin(look) @ at+[0, 0, RAFT], look, "LeafAmber", "Lantern", "the inn's door")
+    # ---- the landing, from the bank to the raft
+    sc.put("Landing", works.jetty([(0, -21.5), (0, -7.0)], 2.2, P.wood, P.fibre, z=.60, water=0., foot=-3.4, start=True, end=False, seed=3), (0, 0, 0), 0., "a plank landing", big=True)
+    sc.put("LandingWide", works.jetty([(1.1, -14.2), (7.4, -14.2)], 3.0, P.wood, P.fibre, z=.60, water=0., foot=-3.4, seed=5), (0, 0, 0), 0., "the ferry's side of the landing", big=True)
+    # ---- the ferry, a plank boat, a raft with a cabin
+    f = np.array([10.6, -13.8, 0])
+    sc.put("FerryRaft", A.raft(P, 6.0, 3.8, seed=7), f, .06, "the ferry: trunks bound side by side", big=True)
+    sc.put("FerrySweep", sweep(P), f+[0, 0, RAFT], .06, "the ferryman's sweep on its post")
+    c = np.array([-9.4, -11.2, 0])
+    ca = 1.18
+    sc.put("CabinRaft", A.raft(P, 7.6, 3.4, seed=9), c, ca, "a pilot's raft", big=True)
+    sc.put("Cabin", W.run(P, [(-1.7, 0), (1.9, 0)], 2.7, 2.25, skin="hide", sec="round", ends=("open", "open"), age=.35, seed=5, bays=3, ribs="pole"), c+[0, 0, RAFT], ca, "a cabin of hide on bent cane, open at both ends")
+    sc.put("CabinBed", F.berth(P, 1.9, .80, .26, 4)[0], c+spin(ca) @ np.array([.15, .72, RAFT]), ca, "the pilot's bed")
+    sc.put("CabinMast", cabin_mast(P), c+spin(ca) @ np.array([2.9, 0, RAFT]), ca, "a mast with a sail of matting, furled")
+    sc.put("BoatPlank", works.boat(4.6, 1.3, .55, P.wood, "lapped", P.fibre, seed=4), (3.4, -10.0, 0), .5, "a plank boat with its oars")
+    sc.put("BoatReed", A.boat(THREE, 5.4, 1.2, 2), (-3.4, -13.2, 0), 1.45, "a reed boat, come down with rice")
+    # ---- on the raft and the landing
+    sc.put("ScreenHeron", figure_screen(P), (4.7, -4.6, RAFT), .8, "a spare panel of the lantern in its frame")
+    sc.put("BenchRaft", F.bench(P, 1.8, .46, .40, 3)[0], (-3.0, -5.7, RAFT), -.45, "a bench of bundled cane")
+    sc.put("CreelA", F.creel(P, 1.0, .32, 1), (5.9, -2.9, RAFT), 0., "an eel trap")
+    sc.put("CreelB", F.creel(P, 1.0, .32, 2, lie=True), (6.2, -13.1, .60), .4, "an eel trap on its side")
+    sc.put("NetDry", F.net(P, 2.6, 1.7, 5), (4.6, -15.35, .60), .0, "a net hung to dry")
+    sc.put("PaddlesInn", F.paddles(P, 3, 2), spin(look) @ np.array([L["r"]+.30, 1.55, 0])+[0, 0, RAFT], look+TAU/4, "paddles by the door")
+    sc.put("Logs", logs(P), (-6.6, -20.2, g_(sc, -6.6, -20.2)-.05), .25, "logs roped on the bank")
+    k, S = F.counter(P, 2.2, .62, .90, 6)
+    q = np.array([5.6, -20.4, g_(sc, 5.6, -20.4)-.02])
+    sc.put("TradeStall", k, q, TAU/2+.15, "the trader's counter on the bank")
+    sc.put("StallShade", F.shade(P, 2.9, 2.2, 2.5, 3), q, TAU/2+.15, "a mat on four poles over the counter")
+    sc.put("FishRack", F.rack(P, 2.6, 1.8, 3, seed=8), (10.4, -21.0, g_(sc, 10.4, -21.0)), .3, "a rack of split river fish")
+    for i, (x, y, tx, ty) in enumerate(((-7.9, 5.6, 2.2, -1.4), (7.9, 5.2, -2.2, -1.2), (13.9, -10.9, -1.2, -1.2), (-12.8, -8.2, 1.2, -.7), (5.4, -8.2, -1.2, -1.2), (-4.9, -16.2, 1.0, 1.0))):
+        sc.put(f"Moor{i}", A.moor(P, 5.0, 1.3, 30+i, to=(tx, ty, .42)), (x, y, 0), 0., "a mooring stake and its line")
+    lamps = [F.float_lamp(P, 1), F.lamp(P, "post", seed=2)]
+    for i, (x, y) in enumerate(((-2.4, -17.6), (13.4, -16.6), (-13.8, -4.0), (12.2, 3.4))):
+        sc.lamp("LampAfloat", lamps[0] if i == 0 else (None, lamps[0][1]), (x, y, 0), i*.9, f"lamp-afloat{i}", what="a lamp on a raft a hand wide")
+    for i, (x, y, z, a) in enumerate(((1.35, -9.0, .60, 0.), (-1.35, -19.0, .60, 3.1))):
+        sc.lamp("LampPost", lamps[1] if i == 0 else (None, lamps[1][1]), (x, y, z), a, f"lamp-post{i}", what="a gourd lamp on a post")
+    # what the lantern itself gives the water at night: one low light each side of it
+    for i, a in enumerate((.6, 2.5, 4.1)):
+        sc.fires.append(dict(id=f"glow{i}", kind="lantern", at=r3(np.array([5.6*math.cos(a), 5.6*math.sin(a), RAFT+2.4])), light=True, fixture="ARGWfLantern"))
+    g = np.random.default_rng(21)
+    n = t = 0
+    while n < 95 and t < 9000:
+        t += 1
+        x, y = g.uniform(-42, 42), g.uniform(-40, -8)
+        z = float(shore(x, y))
+        if -1.1 < z < .25 and not (-11 < x < 13.5 and y > -26):
+            sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.2, 3.1)), 2), turn=0.))
+            n += 1
+    for i, (x, y, kind, tall) in enumerate(((-13, -24, "leafy", 1.6), (14, -25, "leafy", 1.8), (-9.4, -26.4, "tree", 8.5), (16.5, -29, "tree", 9.5), (-19, -29, "tree", 7.5), (8.8, -26.5, "shrub", 1.7), (2.6, -28, "fern", .9), (-3.6, -27, "fern", 1.0))):
+        sc.plants.append(dict(id=f"bank{i}", kind=kind, at=[x, y, g_(sc, x, y)], tall=tall, turn=float(i)))
+    for i in range(12):
+        a, r = g.uniform(0, TAU), g.uniform(9, 20)
+        if r*math.sin(a) > -8:
+            sc.plants.append(dict(id=f"lily{i}", kind="lily", at=[r*math.cos(a), r*math.sin(a), .01], tall=.25, turn=0.))
+    sc.rooms = [lantern_room(), hull_store()]
+    y = Yard("TradeBank", "The trader's bank", (6.6, -20.4, float(q[2])+.0), (3.6, 2.0), "market", "store", "a trader sells picks, rope and lamp oil, and buys what should not be seen", "the bank's trader", (1.6, -21.0))
+    y.top("counter", q, TAU/2+.15, [2.1, .52, .7], .90)
+    y.goods("wares", dict(on="counter"), "for sale", ITEMS["trade"], "bottles of oil and of something else, a knife, a candle", "full")
+    for i, (n_, x, yy, why) in enumerate((("stack of small casks", 8.3, -21.3, "lamp oil"), ("tied sack", 8.6, -21.9, "salt"), ("rope coil", 3.2, -21.9, "mooring line, by the length"), ("crate", 7.3, -22.2, "not yet looked into"), ("murk jar", 7.45, -21.45, "water"))):
+        y.store(f"store{i+1}", n_, (x, yy), i*.7, why)
+    y.left = [dict(id="open", at="zone:A", why="the way along the bank stays open")]
+    y.people = [dict(who="the bank's trader", at="counter", side="back", does="sells")]
+    y.gives = [dict(kind="service", what="sells lockpicks, rope and lamp oil, and buys stolen things", new=True)]
+    sc.yards = [y]
+    return sc
+
+
+def lantern(P):
+    """The outside: ten panels of oiled hide between bent canes, five of them painted; a cap and a ring of old ship's brass."""
+    m = W.round_(P, **L, skin="lit", doors=(0.,), age=.2, seed=SEED, bays=20, porch=.9, top=False)
+    T = W.Turn(L["r"], L["h"], "lantern")
+    B, h, r = P.metal, L["h"], T.radius(L["h"])
+    for z, k in ((.16, .06), (h*.5, .02), (h-.12, .05)):
+        cover.bundle(m, [T.at(a, T.height(z), k+.04) for a in np.linspace(0, TAU, 41)], .06, P.fibre, tie=.7, sides=6, col=P.age(.3), rope=.012)
+    craft.turned(m, (0, 0, h-.10), Z, [(0, r+.12), (.10, r+.34), (.18, r+.34), (.26, r+.10), (.62, r*.72), (1.02, r*.36), (1.20, r*.30), (1.24, r*.36), (1.30, r*.36), (1.36, r*.26), (1.78, r*.10), (2.2, .10), (2.5, .16), (2.62, .04)], B, "open" if "open" in B.rows else next(iter(B.rows)), sides=20, col=1.)
+    row = "strap" if "strap" in B.rows else next(iter(B.rows))
+    ring = [np.array([.0, .62*math.cos(a), h+3.12+.62*math.sin(a)]) for a in np.linspace(0, TAU, 19)]
+    from lite.craft import Stock
+    b = Stock(B.mat, B.rows, B.metres, "fibre")
+    craft.rope(m, ring, .075, b, row, sides=6, tail=False)
+    for i in range(20):                                     # studs where cap meets cane
+        a = i*TAU/20
+        craft.pin(m, T.at(a, .985, .02), T.at(a, .985, .16), .045, B, row, heads=(False, True))
+    m.hull(np.array([[*(W.spin(a)*(r+.3))[:2], h] for a in np.linspace(0, TAU, 12, endpoint=False)]+[[0, 0, h+2.2]]))
+    return m
+
+
+def figure_screen(P):
+    m = mesh.Mesh()
+    w, h = 1.7, 2.3
+    for x in (-w/2, w/2):
+        works.pole(m, (x, 0, 0), (x, 0, h+.1), .045, P.wood, seed=int(x*7))
+        works.pole(m, (x, -.5, .03), (x, .5, .03), .045, P.wood, seed=int(x*7)+1)
+    for z in (.14, h):
+        works.pole(m, (-w/2-.12, 0, z), (w/2+.12, 0, z), .04, P.wood, seed=int(z*4))
+    for y in (-1, 1):
+        PT.lit_wall(m, lambda u, t: np.array([(u-.5)*(w-.1)*-y, .012*y, .18+(h-.24)*t]), lambda u, t: np.array([0, y, 0.]), P, 1, 0, order=(1,))
+    m.solid((0, 0, h/2), (w, .2, h))
+    return m
+
+
+def sweep(P):
+    m = mesh.Mesh()
+    works.pole(m, (-2.5, 0, 0), (-2.5, 0, .95), .08, P.wood, seed=2)
+    works.pole(m, (-5.6, .3, -.75), (-1.0, -.1, 1.35), .055, P.wood, seed=4)
+    craft.member(m, (-6.6, .39, -1.2), (-5.3, .28, -.62), .30, .035, P.wood, "board1", col=.9)
+    craft.bind(m, (-2.5, .03, .72), (1, 0, .45), .10, 4, P.fibre, .018)
+    for y in (-1.5, 1.5):                                   # rails a passenger holds
+        works.pole(m, (-2.0, y, .85), (2.4, y, .85), .04, P.wood, seed=int(y*5))
+        for x in (-1.9, .2, 2.3):
+            works.pole(m, (x, y, 0), (x, y, .95), .045, P.wood, seed=int(x*5))
+        m.solid((.2, y, .5), (4.4, .1, .95))
+    return m
+
+
+def cabin_mast(P):
+    m = mesh.Mesh()
+    works.pole(m, (0, 0, -.2), (0, 0, 4.6), .075, P.wood, seed=3)
+    works.pole(m, (.10, -1.2, 3.5), (.10, 1.2, 3.9), .045, P.wood, seed=5)
+    cover.bundle(m, [(.14, -1.1, 3.42), (.16, 0, 3.50), (.14, 1.1, 3.80)], .15, P.fibre, tie=.42, sides=8, row="mat", col=P.age(.3), rope=.014)
+    for y in (-1.6, 1.6):
+        craft.rope(m, [(0, 0, 4.4), (-.3, y, 0)], .014, P.fibre, sides=4)
+    m.solid((0, 0, 2), (.18, .18, 4))
+    return m
+
+
+def logs(P):
+    m = mesh.Mesh()
+    for i, (y, z) in enumerate(((-.62, .2), (-.2, .2), (.22, .2), (.64, .2), (-.41, .56), (.01, .56), (.43, .56), (-.2, .92), (.22, .92))):
+        works.pole(m, (-2.0-.1*(i % 3), y, z), (2.0+.12*(i % 2), y+.02, z), .20, P.wood, seed=i, sides=8, taper=.94, col=.8)
+    for x in (-1.2, 1.2):
+        craft.rope(m, [(x, -.86, .06), (x, -.62, .72), (x, -.3, 1.10), (x, .3, 1.10), (x, .68, .72), (x, .88, .06)], .025, P.fibre)
+        works.pole(m, (x, -.95, -.3), (x, -.92, .85), .07, P.wood, seed=3)
+        works.pole(m, (x, .97, -.3), (x, .94, .85), .07, P.wood, seed=4)
+    m.solid((0, 0, .5), (4.1, 1.8, 1.1))
+    return m
+
+
+# ---------------------------------------------------------------------------------------------- the inn
+def lantern_room():
+    m, ends = W.round_inside(P, **L, skin="lit", doors=(-TAU/4,), age=.2, seed=SEED, bays=20, ribs="pole", hoops=2, floor="mat", wall=.10)
+    r0 = L["r"]-.10
+    T = W.Turn(r0, L["h"]-.10, "lantern")
+    H = L["h"]-.10
+    # the cap from below: canes to a brass ring
+    A_ = np.linspace(0, TAU, 21)
+    k = T.radius(H*.999)
+    for i in range(10):
+        cover.skin(m, lambda u, t: W.spin((i+u)*TAU/10)*(k*(1-t)+.55*t)+Z*(H+.75*t-.05), P.fibre, "reed", (0, 0, -1), wide=.7, high=1., along="t", col=P.age(.4)*(.8-.12*(i % 2)), seed=i)
+    for i in range(20):
+        works.pole(m, W.spin(A_[i])*k+Z*(H-.10), W.spin(A_[i])*.5+Z*(H+.62), .045, P.wood, sides=5, seed=i, caps=(False, False))
+    craft.turned(m, (0, 0, H+.50), Z, [(0, .50), (.02, .62), (.16, .62), (.18, .50), (.02, .46)], P.metal, "strap" if "strap" in P.metal.rows else next(iter(P.metal.rows)), sides=16)
+    m.poly(P.pane, [W.spin(a)*.6+Z*(H+.62) for a in np.linspace(TAU, 0, 14, endpoint=False)], [(.2+.05*math.cos(a), .36+.02*math.sin(a)) for a in np.linspace(TAU, 0, 14, endpoint=False)], (.5, .6, .7))
+    r = Room("LanternRoom", "The inn in the lantern", m, (3.1, 3.1), 5.0, "the pilot's widow", "inn", "travellers sleep in bunks round a lamp that pilots steer by", "lantern-inn")
+    r.door("lantern", *ends[0], "LeafAmber", "out to the raft")
+    # the lamp on its clay hearth
+    r.add(F.hearth(P, .80, 5, pot=False), (0, 0, 0), .2)
+    r.add(great_lamp(P), (0, 0, .12))
+    r.fires.append(dict(id="great-lamp", kind="hearth", at=[0, 0, .62], width=.86, light=True, light_at=[0, 0, 1.55], own_logs=True, fixture="built in"))
+    # the gallery under the cap, and its stair
+    zg = 2.75
+    st, a1 = F.round_stair(P, 3.9, .90, zg, -.95, 1.75, 2, radius=lambda z: T.radius(z)-.12)
+    m.add(st)
+    m.add(F.ring_shelf(P, T.radius(zg)-.05, zg, 1.05, a1+.02, a1+TAU-1.75-.30, 5, posts=True, rail=.95, bays=9))
+    for i, q in enumerate((1.45, 2.12, 2.80, 3.48)):
+        r.add(F.berth(P, 1.95, .82, .40, i), spin(q) @ np.array([3.86, 0, 0]), q-TAU/4, id=f"bunk{i+1}")
+        r.add(F.berth(P, 1.8, .74, .26, i+7), spin(q+.1) @ np.array([3.94, 0, 0])+[0, 0, zg], q+.1-TAU/4, id=f"loft-bunk{i+1}")
+    k_, S = F.counter(P, 1.9, .58, .90, 6)
+    r.add((k_, S), spin(4.08) @ np.array([3.25, 0, 0]), 4.08-TAU/4, id="counter")
+    for i, (q, d) in enumerate(((.55, 2.35), (2.55, 2.05))):
+        r.add(F.low_table(P, w=.92, h=.36, seed=i, round=True), spin(q) @ np.array([d, 0, 0]), 0., id=f"table{i+1}")
+    r.goods("on-counter", dict(on="counter"), "for sale", ITEMS["inn"], "bowls of turtle soup, flat bread, a jug of rice wine", "full")
+    r.goods("under-counter", dict(on="counter.under"), "stores", ITEMS["dry"], "rice, dried fish and what she cooks with", "some")
+    r.goods("table1-top", dict(on="table1"), "kitchen", ITEMS["supper"], "somebody's supper: a fish and a cup", "some")
+    r.goods("table2-top", dict(on="table2"), "papers", ITEMS["charts"], "a pilot's charts of the fork, a book of soundings", "some")
+    r.stand("store1", "murk jar", .98, "water for guests", 4.5, keep=[(0, 0, 1.4)], inner=2.2)
+    for i, (n, q, why) in enumerate((("tall jar", 4.02, "lamp oil"), ("wide jar", 4.22, "rice wine"), ("tied sack", 4.42, "rice"), ("small lidded basket", 4.63, "blankets"))):
+        r.stand(f"store{i+2}", n, q, why, 4.6, z=zg, inner=3.6)
+    for i, (n, x, y) in enumerate((("rush rug", .1, -2.35), ("small rug", -2.35, -.35), ("small rug", 1.0, 2.5))):
+        r.piece(f"rug{i+1}", n, r.spot(f"rug{i+1}-spot", x, y, .3*i, tuple(v+.02 for v in table()[n]["size"]), "dressing"), "dressing", "wet feet stop here" if not i else "guests sit on it with their backs to the light")
+    r.left = [dict(id="walls", at="zone:A", why="nobody hangs anything on the walls, because Archon's pilots steer by them")]
+    r.gives = [dict(kind="service", what="a bunk on the shaded side of the lamp, soup and rice wine", new=True), dict(kind="service", what="boots cut from the lantern's own hide, which turn lightning", new=True)]
+    r.people = [dict(who="the pilot's widow", at="counter", side="back", does="serves")]
+    r.door("inn-hatch", (-1.55, -2.35, .06), .9, "LeafStore", "down to the store in the hull", partner="store-ladder", kind="trap")
+    m.add(A.well(P, seed=3, ladder=False, deep=.01, collar=.09), (-1.55, -2.35, 0), 0., .84)
+    return r
+
+
+def great_lamp(P):
+    """The pilots' lamp: a bowl of old brass on three clay feet, a cage of canes round it, a hood that turns the smoke to the ring."""
+    m = mesh.Mesh()
+    row = "open" if "open" in P.metal.rows else next(iter(P.metal.rows))
+    for a in (.4, .4+TAU/3, .4+2*TAU/3):
+        craft.turned(m, W.spin(a)*.42, Z, [(0, .16), (.10, .12), (.24, .13), (.30, .10)], craft.Stock(P.earth, dict(all=(0, 1)), 3.), "all", sides=8)
+    craft.turned(m, (0, 0, .28), Z, [(0, .22), (.05, .48), (.16, .60), (.24, .64), (.26, .60), (.20, .54), (.16, .02)], P.metal, row, sides=16)
+    for i in range(8):
+        a = i*TAU/8
+        craft.bent(m, [W.spin(a)*.62+Z*.42, W.spin(a)*.80+Z*1.05, W.spin(a)*.58+Z*1.75, W.spin(a)*.30+Z*2.05], .035, .035, P.wood, "beam1", up=(-math.sin(a), math.cos(a), 0), arris=.008, seed=i)
+    for z, k in ((.78, .755), (1.35, .745)):
+        craft.rope(m, [W.spin(a)*k+Z*z for a in np.linspace(0, TAU, 17)], .018, P.fibre, sides=4, tail=False)
+    craft.turned(m, (0, 0, 2.00), Z, [(0, .42), (.03, .46), (.20, .30), (.42, .14), (.46, .15), (.50, .02)], P.metal, row, sides=14)
+    m.solid((0, 0, 1.), (1.3, 1.3, 2.))
+    return m
+
+
+def hull_store():
+    m = W.run_inside(P, [(-4.2, 0), (4.2, 0)], 5.2, 2.75, sec="loaf", skin="thatch", ends=("door", "wall"), age=.55, seed=8, bays=4, ribs="pole", floor="reed")
+    r = Room("HullStore", "The store in the hull", m, (3.9, 1.9), 2.4, "the pilot's widow", "store", "spare hides hang here, and something is hidden behind a painted panel", "lantern-inn")
+    r.door("store-ladder", (-4.1, 0), math.pi, "LeafAmber", "up the ladder to the inn", partner="inn-hatch")
+    r.add(figure_screen(P), (3.55, .55, 0), TAU/4+.06)
+    for i, (x, y) in enumerate(((-1.4, 1.35), (.6, 1.35))):
+        r.add(F.low_table(P, 1.7, .62, .44, 5+i), (x, y, 0), 0., id=f"shelf{i+1}")
+    for i, x in enumerate((-.9, .35, 1.6)):                 # hides on a rail, folded over
+        for s in (1, -1):
+            cover.skin(m, lambda u, t: np.array([x-.45+.9*u, -.80+s*(.05+.14*(1-t)), 2.02-(1-t)*(1.05+.06*math.sin(u*7+i))]), P.skin, "hide", (0, s, 0), wide=.22, high=.3, col=np.array((.78, .56, .34))*(1.05-.12*i), both=True, seed=i)
+    works.pole(m, (-1.7, -.80, 2.05), (2.4, -.80, 2.05), .045, P.wood, seed=3)
+    for x in (-1.6, 2.3):
+        works.pole(m, (x, -.80, 0), (x, -.80, 2.12), .05, P.wood, seed=4)
+        m.solid((x, -.8, 1.), (.12, .12, 2.1))
+    r.goods("stock1", dict(on="shelf1"), "stores", ITEMS["stores"][2:]+ITEMS["dry"], "crocks of oil, dried fish and bread", "full")
+    r.goods("stock2", dict(on="shelf2"), "stores", ITEMS["smuggled"], "bottles with no mark, a good bowl and a small red stone", "full")
+    for i, (n, x, s, why) in enumerate((("stack of small casks", -2.9, 1, "rice wine"), ("wide barrel stand", 2.55, 1, "lamp oil"), ("tied sack", -2.9, -1, "rice"), ("stack of jars", 3.0, -1, "empty jars"), ("deep basket", -2.05, -1, "dried fish"), ("crate", 1.95, -1, "not hers, and she does not ask"))):
+        r.by_wall(f"store{i+1}", n, s*TAU/4, why, start=(x, 0), skip=.2)
+    r.lamp(F.lamp(P, "rope", .40, 3), (-1.0, .2, 2.38), 0., "lamp1")
+    r.lamp(F.lamp(P, "rope", .40, 5), (2.2, .2, 2.38), 0., "lamp2")
+    r.left = [dict(id="way", at="zone:A", why="casks are rolled down the middle")]
+    r.gives = [dict(kind="treasure", what="smugglers' silver and moon sugar behind the painted heron", new=True)]
+    return r

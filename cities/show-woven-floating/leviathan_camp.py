@@ -54,8 +54,8 @@ def build():
     sc.door("rib-hall", type("q", (), dict(id="RibHall")), a-np.array([*d0, 0])*(.06-k), look, "LeafSkin", "BeastHouse", "the door in the beast's neck")
     # ---- the false bank
     B = [(-15.0, -7.2), (-10.6, -9.6), (-5.4, -10.8), (0., -10.7), (5.4, -9.4), (9.8, -7.0)]
-    bank = false_bank(P, B)
-    sc.put("FalseBank", bank, (0, 0, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
+    bank = false_bank(P, B[::-1])
+    sc.put("FalseBank", bank, (0, -1.6, .34), 0., "a river bank of turf over wattle, with a gallery behind it and slits to shoot by", big=True)
     # ---- the hunters' huts
     h = np.array([10.4, 1.2, .50])
     ha = 3.5
@@ -101,7 +101,7 @@ def build():
             sc.plants.append(dict(id=f"reed{n}", kind="reed", at=[x, y, z], tall=round(float(g.uniform(2.3, 3.1)), 2), turn=0.))
             n += 1
     for i, (x, y) in enumerate(((-12.6, -8.3), (-8.0, -10.6), (-2.4, -11.4), (3.0, -10.8), (8.0, -8.8))):
-        sc.plants.append(dict(id=f"willow{i}", kind="shrub", at=[x, y+.35, 2.35+.34], tall=1.6+.2*(i % 3), turn=0.))
+        sc.plants.append(dict(id=f"willow{i}", kind="shrub", at=[x, y-1.4, 2.0+.34], tall=1.6+.2*(i % 3), turn=0.))
     sc.rooms = [rib_hall(), hut_room()]
     return sc
 
@@ -141,14 +141,14 @@ def false_bank(P, line):
         u = min(max(i/8, .01), .99)
         W.rib(m, P, [S(u, t)-np.asarray(out(u, t))*.24 for t in np.linspace(.18, 1, 9)], .075, "pole", i, .5)
         p, f, l, w, h = path.at(u)
-        e = p+l*w*1.0                                       # the landward posts and the roof they carry
+        e = p-l*(w+2.0)                                       # the landward posts and the roof they carry
         works.pole(m, e-Z*.4, e+Z*2.30, .075, P.wood, seed=i, sides=7)
         m.solid(e+Z*1.1, (.16, .16, 2.3))
-        works.pole(m, S(u, 1.)-Z*.12, e+l*.35+Z*2.18, .055, P.wood, seed=i+20, sides=6)
+        works.pole(m, S(u, 1.)-Z*.12, e-l*.35+Z*2.18, .055, P.wood, seed=i+20, sides=6)
         craft.bind(m, e+Z*2.16, Z, .078, 4, P.fibre, .014)
     for i in range(8):
         a, b = path.at(i/8), path.at((i+1)/8)
-        q = [S(i/8, 1.)+Z*.02, S((i+1)/8, 1.)+Z*.02, b[0]+b[2]*(b[3]+.4)+Z*2.24, a[0]+a[2]*(a[3]+.4)+Z*2.24]
+        q = [S(i/8, 1.)+Z*.02, S((i+1)/8, 1.)+Z*.02, b[0]-b[2]*(b[3]+2.4)+Z*2.24, a[0]-a[2]*(a[3]+2.4)+Z*2.24]
         cover.mat_over(m, q, P.fibre, sag=.06, fringe=.20, seed=i, col=P.age(.5)*.9)
     for u, z in ((.20, .62), (.44, .60), (.68, .62), (.86, .6)):       # a slit, dark, under a lifted flap of turf
         t = z
@@ -275,7 +275,7 @@ def rib_hall():
     r.goods("skins", dict(on="skinning"), "tools", ITEMS["hunt"], "a knife, claws and tusks sorted by size", "full")
     r.goods("shelf0", dict(on="shelf.tier0"), "household", ITEMS["bowls"], "bowls and a drum of oil", "some")
     r.goods("shelf1", dict(on="shelf.tier1"), "household", ITEMS["curios"], "a skull that nobody will explain", "some")
-    for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .345, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .15, -1, "snares and their cord"), ("small lidded basket", .635, -1, "feathers for the arrows"), ("tall jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
+    for i, (n, u, s, why) in enumerate((("murk jar", .065, 1, "water, kept by the door"), ("wicker basket", .07, -1, "marshweed for the pots"), ("tied sack", .345, -1, "salt for the meat"), ("wide jar", .345, 1, "fat, rendered"), ("tied sack", .97, 1, "dried roots"), ("rope coil", .625, -1, "snares and their cord"), ("small lidded basket", .20, 1, "feathers for the arrows"), ("tall jar", .515, 1, "water"), ("wicker basket", .785, -1, "clothes"))):
         p, f, l, w, h = path.at(u)
         r.by_wall(f"store{i+1}", n, math.atan2(l[1]*s, l[0]*s), why, start=p[:2], skip=.8)
     r.left = [dict(id="way", at="zone:A", why="the way down the middle stays open: they go out at night without a lamp")]

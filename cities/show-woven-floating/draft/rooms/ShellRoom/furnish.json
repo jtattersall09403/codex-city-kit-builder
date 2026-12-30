@@ -1,0 +1,10 @@
+{"room": "ShellRoom", "kind": "shop", "whose": "the eldest jeweller", "about": "a jeweller cuts pearl on a dry ledge round open water, over her own clams", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "pearls", "role": "goods", "put": {"on": "bench1"}, "goods": "for sale", "owner": "the eldest jeweller", "amount": "full", "items": ["Skyrim.esm:0EBA03", "King of the Murkmire.esp:0B7A9B", "ArgonianLakeHouse.esl:00000C", "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5", "Skyrim.esm:01397E"], "why": "a bowl of pearl shell, clams to open, a small knife"},
+  {"id": "work", "role": "goods", "put": {"on": "bench2"}, "goods": "tools", "owner": "the eldest jeweller", "amount": "some", "items": ["King of the Murkmire.esp:0B7A9B", "King of the Murkmire.esp:0F7AE8", "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C", "Skyrim.esm:0319E3", "Skyrim.esm:06BC04"], "why": "a turtle shell she is cutting, a cup, teeth for a clasp"},
+  {"id": "store1", "piece": "fish basket", "role": "store", "put": {"fills": "store1-spot"}, "why": "clams, wet", "pose": [-2.248, -0.894, 0.0, 1.9494], "form": "King of the Murkmire.esp:08EADB"},
+  {"id": "store2", "piece": "murk jar", "role": "store", "put": {"fills": "store2-spot"}, "why": "clean water for the drill", "pose": [1.579, -2.208, 0.0, 3.7626], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "store3", "piece": "small wide basket", "role": "store", "put": {"fills": "store3-spot"}, "why": "waste shell for the wall", "pose": [2.536, -1.133, 0.0, 4.2926], "form": "ArgoniaOwn.esp:0F70F7"},
+  {"id": "store4", "piece": "small lidded basket", "role": "store", "put": {"fills": "store4-spot"}, "why": "cord", "pose": [-2.014, -1.908, 0.0, 2.3294], "form": "ArgoniaOwn.esp:0F70D1"}
+ ],
+ "left_free": [{"id": "water", "at": "zone:A", "why": "the middle of the room is the lagoon: she comes in by it"}]}

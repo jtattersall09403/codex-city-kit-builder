@@ -75,13 +75,13 @@
  ],
  "bounds": {
   "lo": [
-   -2.596,
-   -2.66,
+   -2.667,
+   -2.667,
    -0.05
   ],
   "hi": [
-   2.596,
-   2.596,
+   2.667,
+   2.667,
    3.06
   ]
  },
@@ -1191,6 +1191,17 @@
    "light": true,
    "id": "lamp2",
    "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    0.95,
+    0.35,
+    1.886
+   ],
+   "light": true,
+   "id": "lamp3",
+   "fixture": "built in"
   }
  ],
  "lights": [],
@@ -1228,8 +1239,8 @@
   }
  ],
  "cost": {
-  "triangles": 13778,
-  "draws": 6,
+  "triangles": 14578,
+  "draws": 5,
   "placed": 2,
   "models": 2,
   "solids": 104

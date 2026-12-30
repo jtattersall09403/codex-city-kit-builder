@@ -756,7 +756,7 @@ def round_mat(m, P, R, z=.014, age=.1, seed=0):
         va, vb = P.fibre.v("mat", .04), P.fibre.v("mat", .96)
         G = np.array([[V(x*k, np.clip(y, -R, R), z) for k in (-1, 0, 1)] for x, y in zip(X, Y)])
         m.grid(P.fibre.mat, G, np.array([[(.3*i+x*k/2, va+(vb-va)*(np.clip(y, -R, R)-y0)/w) for k in (-1, 0, 1)] for x, y in zip(X, Y)]), P.age(age)*(.92-.08*(i % 2)), True)
-    cover.bundle(m, [spin(a)*R+Z*(z+.008) for a in np.linspace(0, TAU, 21)], .028, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
+    cover.bundle(m, [spin(a)*R+Z*(z+.001) for a in np.linspace(0, TAU, 21)], .012, P.fibre, tie=.6, sides=5, seed=seed, col=P.age(age)*.8, rope=0)
 
 
 def _porch_inside(m, P, d, R, a, age, seed):

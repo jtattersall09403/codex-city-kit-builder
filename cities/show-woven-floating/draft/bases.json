@@ -1,0 +1,2066 @@
+{
+ "ARGWfIslandMoot": {
+  "model": "Argonia\\WovenFloating\\ARGWfIslandMoot.nif",
+  "sig": "STAT",
+  "obnd": [
+   -890,
+   -751,
+   -249,
+   970,
+   727,
+   269
+  ]
+ },
+ "ARGWfMootHall": {
+  "model": "Argonia\\WovenFloating\\ARGWfMootHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -228,
+   -436,
+   -36,
+   228,
+   436,
+   397
+  ]
+ },
+ "ARGWfVane": {
+  "model": "Argonia\\WovenFloating\\ARGWfVane.nif",
+  "sig": "STAT",
+  "obnd": [
+   -91,
+   -10,
+   -56,
+   91,
+   10,
+   389
+  ]
+ },
+ "ARGWfLeafMat": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeafMat.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -44,
+   -8,
+   -1,
+   44,
+   4,
+   150
+  ]
+ },
+ "ARGWfMast": {
+  "model": "Argonia\\WovenFloating\\ARGWfMast.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   -63,
+   -112,
+   106,
+   40,
+   662
+  ]
+ },
+ "ARGWfRackLong": {
+  "model": "Argonia\\WovenFloating\\ARGWfRackLong.nif",
+  "sig": "STAT",
+  "obnd": [
+   -179,
+   -35,
+   -26,
+   179,
+   35,
+   168
+  ]
+ },
+ "ARGWfRackShort": {
+  "model": "Argonia\\WovenFloating\\ARGWfRackShort.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -35,
+   -26,
+   105,
+   35,
+   154
+  ]
+ },
+ "ARGWfSheaves": {
+  "model": "Argonia\\WovenFloating\\ARGWfSheaves.nif",
+  "sig": "STAT",
+  "obnd": [
+   -114,
+   -47,
+   -6,
+   110,
+   46,
+   78
+  ]
+ },
+ "ARGWfStook": {
+  "model": "Argonia\\WovenFloating\\ARGWfStook.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -48,
+   -24,
+   50,
+   45,
+   129
+  ]
+ },
+ "ARGWfNetDry": {
+  "model": "Argonia\\WovenFloating\\ARGWfNetDry.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   -7,
+   -25,
+   105,
+   12,
+   132
+  ]
+ },
+ "ARGWfBenchLong": {
+  "model": "Argonia\\WovenFloating\\ARGWfBenchLong.nif",
+  "sig": "STAT",
+  "obnd": [
+   -89,
+   -23,
+   -1,
+   89,
+   23,
+   36
+  ]
+ },
+ "ARGWfCreel": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -28,
+   -3,
+   28,
+   28,
+   78
+  ]
+ },
+ "ARGWfCreelLying": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreelLying.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -28,
+   -8,
+   41,
+   28,
+   49
+  ]
+ },
+ "ARGWfPaddles": {
+  "model": "Argonia\\WovenFloating\\ARGWfPaddles.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -31,
+   1,
+   20,
+   -1,
+   127
+  ]
+ },
+ "ARGWfWellLid": {
+  "model": "Argonia\\WovenFloating\\ARGWfWellLid.nif",
+  "sig": "STAT",
+  "obnd": [
+   -49,
+   -48,
+   -1,
+   49,
+   48,
+   9
+  ]
+ },
+ "ARGWfMatRice": {
+  "model": "Argonia\\WovenFloating\\ARGWfMatRice.nif",
+  "sig": "STAT",
+  "obnd": [
+   -93,
+   -69,
+   -1,
+   93,
+   62,
+   10
+  ]
+ },
+ "ARGWfMatShell": {
+  "model": "Argonia\\WovenFloating\\ARGWfMatShell.nif",
+  "sig": "STAT",
+  "obnd": [
+   -79,
+   -65,
+   -1,
+   79,
+   58,
+   10
+  ]
+ },
+ "ARGWfBoatNew": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoatNew.nif",
+  "sig": "STAT",
+  "obnd": [
+   -152,
+   -44,
+   -19,
+   152,
+   44,
+   105
+  ]
+ },
+ "ARGWfSheavesSmall": {
+  "model": "Argonia\\WovenFloating\\ARGWfSheavesSmall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -97,
+   -46,
+   -6,
+   99,
+   47,
+   32
+  ]
+ },
+ "ARGWfDartStall": {
+  "model": "Argonia\\WovenFloating\\ARGWfDartStall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -85,
+   -26,
+   -5,
+   85,
+   22,
+   64
+  ]
+ },
+ "ARGWfStallShade": {
+  "model": "Argonia\\WovenFloating\\ARGWfStallShade.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -121,
+   -22,
+   119,
+   97,
+   199
+  ]
+ },
+ "ARGWfStrings": {
+  "model": "Argonia\\WovenFloating\\ARGWfStrings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -63,
+   -10,
+   -93,
+   63,
+   10,
+   2
+  ]
+ },
+ "ARGWfUnder": {
+  "model": "Argonia\\WovenFloating\\ARGWfUnder.nif",
+  "sig": "STAT",
+  "obnd": [
+   -794,
+   -625,
+   -359,
+   860,
+   596,
+   -103
+  ]
+ },
+ "ARGWfIslandHome": {
+  "model": "Argonia\\WovenFloating\\ARGWfIslandHome.nif",
+  "sig": "STAT",
+  "obnd": [
+   -503,
+   -523,
+   -247,
+   462,
+   535,
+   269
+  ]
+ },
+ "ARGWfReedHome": {
+  "model": "Argonia\\WovenFloating\\ARGWfReedHome.nif",
+  "sig": "STAT",
+  "obnd": [
+   -228,
+   -228,
+   -33,
+   236,
+   227,
+   355
+  ]
+ },
+ "ARGWfRackHome": {
+  "model": "Argonia\\WovenFloating\\ARGWfRackHome.nif",
+  "sig": "STAT",
+  "obnd": [
+   -95,
+   -35,
+   -26,
+   95,
+   35,
+   133
+  ]
+ },
+ "ARGWfBenchShort": {
+  "model": "Argonia\\WovenFloating\\ARGWfBenchShort.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -23,
+   -1,
+   68,
+   23,
+   36
+  ]
+ },
+ "ARGWfIslandCook": {
+  "model": "Argonia\\WovenFloating\\ARGWfIslandCook.nif",
+  "sig": "STAT",
+  "obnd": [
+   -497,
+   -405,
+   -246,
+   507,
+   391,
+   269
+  ]
+ },
+ "ARGWfCookHouse": {
+  "model": "Argonia\\WovenFloating\\ARGWfCookHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -172,
+   -184,
+   -33,
+   172,
+   184,
+   306
+  ]
+ },
+ "ARGWfHearth": {
+  "model": "Argonia\\WovenFloating\\ARGWfHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -61,
+   -1,
+   60,
+   51,
+   116
+  ]
+ },
+ "ARGWfCookTable": {
+  "model": "Argonia\\WovenFloating\\ARGWfCookTable.nif",
+  "sig": "STAT",
+  "obnd": [
+   -53,
+   -27,
+   2,
+   53,
+   27,
+   28
+  ]
+ },
+ "ARGWfRackLow": {
+  "model": "Argonia\\WovenFloating\\ARGWfRackLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -95,
+   -35,
+   -26,
+   95,
+   35,
+   133
+  ]
+ },
+ "ARGWfBridgeWest": {
+  "model": "Argonia\\WovenFloating\\ARGWfBridgeWest.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -67,
+   26,
+   320,
+   67,
+   150
+  ]
+ },
+ "ARGWfBridgeNorth": {
+  "model": "Argonia\\WovenFloating\\ARGWfBridgeNorth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -57,
+   -67,
+   27,
+   79,
+   67,
+   150
+  ]
+ },
+ "ARGWfBridgeEast": {
+  "model": "Argonia\\WovenFloating\\ARGWfBridgeEast.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -67,
+   25,
+   669,
+   67,
+   150
+  ]
+ },
+ "ARGWfBedLong": {
+  "model": "Argonia\\WovenFloating\\ARGWfBedLong.nif",
+  "sig": "STAT",
+  "obnd": [
+   -229,
+   -105,
+   -15,
+   228,
+   105,
+   35
+  ]
+ },
+ "ARGWfBedShort": {
+  "model": "Argonia\\WovenFloating\\ARGWfBedShort.nif",
+  "sig": "STAT",
+  "obnd": [
+   -186,
+   -105,
+   -15,
+   187,
+   106,
+   35
+  ]
+ },
+ "ARGWfBoatReed": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoatReed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -192,
+   -50,
+   -22,
+   192,
+   50,
+   105
+  ]
+ },
+ "ARGWfBoatOld": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoatOld.nif",
+  "sig": "STAT",
+  "obnd": [
+   -165,
+   -46,
+   -20,
+   165,
+   46,
+   105
+  ]
+ },
+ "ARGWfPoleRest": {
+  "model": "Argonia\\WovenFloating\\ARGWfPoleRest.nif",
+  "sig": "STAT",
+  "obnd": [
+   -134,
+   -21,
+   27,
+   134,
+   16,
+   37
+  ]
+ },
+ "ARGWfMoor0": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -12,
+   -323,
+   141,
+   23,
+   92
+  ]
+ },
+ "ARGWfMoor1": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -113,
+   -44,
+   -323,
+   9,
+   14,
+   92
+  ]
+ },
+ "ARGWfMoor2": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -113,
+   -323,
+   17,
+   15,
+   92
+  ]
+ },
+ "ARGWfMoor3": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -13,
+   -211,
+   -323,
+   100,
+   18,
+   92
+  ]
+ },
+ "ARGWfMoor4": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor4.nif",
+  "sig": "STAT",
+  "obnd": [
+   -183,
+   -10,
+   -323,
+   13,
+   44,
+   92
+  ]
+ },
+ "ARGWfMoor5": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor5.nif",
+  "sig": "STAT",
+  "obnd": [
+   -58,
+   -169,
+   -323,
+   11,
+   13,
+   92
+  ]
+ },
+ "ARGWfLampAfloat": {
+  "model": "Argonia\\WovenFloating\\ARGWfLampAfloat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -48,
+   -25,
+   -10,
+   48,
+   25,
+   67
+  ]
+ },
+ "ARGWfLampPost": {
+  "model": "Argonia\\WovenFloating\\ARGWfLampPost.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -10,
+   -25,
+   40,
+   10,
+   195
+  ]
+ },
+ "ARGWfMootRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfMootRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -198,
+   -424,
+   -183,
+   198,
+   420,
+   309
+  ]
+ },
+ "ARGWfHomeRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfHomeRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -203,
+   -215,
+   -8,
+   203,
+   203,
+   244
+  ]
+ },
+ "ARGWfLeafPaint": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeafPaint.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -44,
+   -8,
+   -1,
+   44,
+   3,
+   150
+  ]
+ },
+ "ARGWfLeafHatch": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeafHatch.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -49,
+   -48,
+   -1,
+   49,
+   47,
+   9
+  ]
+ },
+ "ARGWfRaftRound": {
+  "model": "Argonia\\WovenFloating\\ARGWfRaftRound.nif",
+  "sig": "STAT",
+  "obnd": [
+   -311,
+   -310,
+   -34,
+   311,
+   310,
+   38
+  ]
+ },
+ "ARGWfTowerRead": {
+  "model": "Argonia\\WovenFloating\\ARGWfTowerRead.nif",
+  "sig": "STAT",
+  "obnd": [
+   -194,
+   -185,
+   -31,
+   217,
+   236,
+   726
+  ]
+ },
+ "ARGWfBellRead": {
+  "model": "Argonia\\WovenFloating\\ARGWfBellRead.nif",
+  "sig": "STAT",
+  "obnd": [
+   -194,
+   -193,
+   -267,
+   194,
+   198,
+   6
+  ]
+ },
+ "ARGWfTethers": {
+  "model": "Argonia\\WovenFloating\\ARGWfTethers.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -105,
+   -150,
+   113,
+   122,
+   16
+  ]
+ },
+ "ARGWfRaftSmall": {
+  "model": "Argonia\\WovenFloating\\ARGWfRaftSmall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -226,
+   -226,
+   -34,
+   227,
+   227,
+   38
+  ]
+ },
+ "ARGWfTowerTall": {
+  "model": "Argonia\\WovenFloating\\ARGWfTowerTall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -157,
+   -166,
+   -3,
+   148,
+   115,
+   852
+  ]
+ },
+ "ARGWfTowerLow": {
+  "model": "Argonia\\WovenFloating\\ARGWfTowerLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -146,
+   -137,
+   -3,
+   173,
+   180,
+   575
+  ]
+ },
+ "ARGWfBellSmall0": {
+  "model": "Argonia\\WovenFloating\\ARGWfBellSmall0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -137,
+   -136,
+   -214,
+   141,
+   140,
+   6
+  ]
+ },
+ "ARGWfTether0": {
+  "model": "Argonia\\WovenFloating\\ARGWfTether0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -122,
+   -122,
+   -227,
+   123,
+   122,
+   15
+  ]
+ },
+ "ARGWfBellSmall1": {
+  "model": "Argonia\\WovenFloating\\ARGWfBellSmall1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -137,
+   -144,
+   -225,
+   149,
+   136,
+   6
+  ]
+ },
+ "ARGWfTether1": {
+  "model": "Argonia\\WovenFloating\\ARGWfTether1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -103,
+   -104,
+   -290,
+   104,
+   104,
+   15
+  ]
+ },
+ "ARGWfSleeve": {
+  "model": "Argonia\\WovenFloating\\ARGWfSleeve.nif",
+  "sig": "STAT",
+  "obnd": [
+   -392,
+   -660,
+   -432,
+   288,
+   -233,
+   -219
+  ]
+ },
+ "ARGWfSleeveTorn": {
+  "model": "Argonia\\WovenFloating\\ARGWfSleeveTorn.nif",
+  "sig": "STAT",
+  "obnd": [
+   338,
+   -586,
+   -473,
+   737,
+   5,
+   -263
+  ]
+ },
+ "ARGWfDeckHall": {
+  "model": "Argonia\\WovenFloating\\ARGWfDeckHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -458,
+   -457,
+   -34,
+   458,
+   457,
+   38
+  ]
+ },
+ "ARGWfRiderHall": {
+  "model": "Argonia\\WovenFloating\\ARGWfRiderHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -334,
+   -337,
+   -34,
+   355,
+   336,
+   757
+  ]
+ },
+ "ARGWfBlade0": {
+  "model": "Argonia\\WovenFloating\\ARGWfBlade0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -31,
+   0,
+   119,
+   31,
+   22
+  ]
+ },
+ "ARGWfBlade1": {
+  "model": "Argonia\\WovenFloating\\ARGWfBlade1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -31,
+   0,
+   119,
+   31,
+   22
+  ]
+ },
+ "ARGWfBlade2": {
+  "model": "Argonia\\WovenFloating\\ARGWfBlade2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -119,
+   -31,
+   0,
+   119,
+   31,
+   22
+  ]
+ },
+ "ARGWfBladeLeant": {
+  "model": "Argonia\\WovenFloating\\ARGWfBladeLeant.nif",
+  "sig": "STAT",
+  "obnd": [
+   -31,
+   -31,
+   3,
+   31,
+   55,
+   229
+  ]
+ },
+ "ARGWfPlank0": {
+  "model": "Argonia\\WovenFloating\\ARGWfPlank0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -22,
+   33,
+   325,
+   22,
+   40
+  ]
+ },
+ "ARGWfPlank1": {
+  "model": "Argonia\\WovenFloating\\ARGWfPlank1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -22,
+   33,
+   424,
+   22,
+   40
+  ]
+ },
+ "ARGWfRaftStep": {
+  "model": "Argonia\\WovenFloating\\ARGWfRaftStep.nif",
+  "sig": "STAT",
+  "obnd": [
+   -108,
+   -90,
+   -11,
+   109,
+   90,
+   33
+  ]
+ },
+ "ARGWfPlank2": {
+  "model": "Argonia\\WovenFloating\\ARGWfPlank2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -22,
+   33,
+   184,
+   22,
+   40
+  ]
+ },
+ "ARGWfScreen": {
+  "model": "Argonia\\WovenFloating\\ARGWfScreen.nif",
+  "sig": "STAT",
+  "obnd": [
+   -85,
+   -21,
+   -1,
+   85,
+   21,
+   135
+  ]
+ },
+ "ARGWfScreenLong": {
+  "model": "Argonia\\WovenFloating\\ARGWfScreenLong.nif",
+  "sig": "STAT",
+  "obnd": [
+   -112,
+   -21,
+   -1,
+   112,
+   21,
+   142
+  ]
+ },
+ "ARGWfBookStall": {
+  "model": "Argonia\\WovenFloating\\ARGWfBookStall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -25,
+   -5,
+   77,
+   21,
+   64
+  ]
+ },
+ "ARGWfStallShadeBB": {
+  "model": "Argonia\\WovenFloating\\ARGWfStallShadeBB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -109,
+   -110,
+   -22,
+   109,
+   86,
+   191
+  ]
+ },
+ "ARGWfBellStrings": {
+  "model": "Argonia\\WovenFloating\\ARGWfBellStrings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -60,
+   -6,
+   -90,
+   60,
+   6,
+   2
+  ]
+ },
+ "ARGWfBellPosts": {
+  "model": "Argonia\\WovenFloating\\ARGWfBellPosts.nif",
+  "sig": "STAT",
+  "obnd": [
+   -64,
+   -4,
+   -14,
+   64,
+   4,
+   180
+  ]
+ },
+ "ARGWfMoor0BB": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor0BB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -40,
+   -14,
+   -645,
+   141,
+   86,
+   85
+  ]
+ },
+ "ARGWfMoor1BB": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor1BB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -127,
+   -10,
+   -645,
+   34,
+   113,
+   85
+  ]
+ },
+ "ARGWfMoor2BB": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor2BB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -113,
+   -113,
+   -645,
+   25,
+   19,
+   85
+  ]
+ },
+ "ARGWfMoor3BB": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor3BB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -34,
+   -113,
+   -645,
+   127,
+   17,
+   85
+  ]
+ },
+ "ARGWfBasket0": {
+  "model": "Argonia\\WovenFloating\\ARGWfBasket0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -24,
+   -119,
+   23,
+   24,
+   0
+  ]
+ },
+ "ARGWfBasket1": {
+  "model": "Argonia\\WovenFloating\\ARGWfBasket1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -24,
+   -154,
+   24,
+   24,
+   0
+  ]
+ },
+ "ARGWfBasket2": {
+  "model": "Argonia\\WovenFloating\\ARGWfBasket2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -24,
+   -189,
+   23,
+   24,
+   0
+  ]
+ },
+ "ARGWfTowerRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfTowerRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -165,
+   -176,
+   -38,
+   165,
+   165,
+   334
+  ]
+ },
+ "ARGWfBellRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfBellRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -187,
+   -187,
+   -4,
+   187,
+   187,
+   215
+  ]
+ },
+ "ARGWfRiderRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfRiderRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -315,
+   -327,
+   -4,
+   315,
+   315,
+   628
+  ]
+ },
+ "ARGWfLeafSkin": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeafSkin.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -44,
+   -8,
+   -1,
+   44,
+   3,
+   150
+  ]
+ },
+ "ARGWfBeastHouse": {
+  "model": "Argonia\\WovenFloating\\ARGWfBeastHouse.nif",
+  "sig": "STAT",
+  "obnd": [
+   -662,
+   -298,
+   -12,
+   382,
+   211,
+   378
+  ]
+ },
+ "ARGWfSkull": {
+  "model": "Argonia\\WovenFloating\\ARGWfSkull.nif",
+  "sig": "STAT",
+  "obnd": [
+   -114,
+   -56,
+   -19,
+   114,
+   252,
+   133
+  ]
+ },
+ "ARGWfBeastTail": {
+  "model": "Argonia\\WovenFloating\\ARGWfBeastTail.nif",
+  "sig": "STAT",
+  "obnd": [
+   335,
+   -296,
+   -56,
+   1016,
+   140,
+   293
+  ]
+ },
+ "ARGWfFalseBank": {
+  "model": "Argonia\\WovenFloating\\ARGWfFalseBank.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1139,
+   -944,
+   -28,
+   775,
+   -185,
+   189
+  ]
+ },
+ "ARGWfHuntersHut": {
+  "model": "Argonia\\WovenFloating\\ARGWfHuntersHut.nif",
+  "sig": "STAT",
+  "obnd": [
+   -178,
+   -177,
+   -32,
+   187,
+   177,
+   268
+  ]
+ },
+ "ARGWfLeanTo": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeanTo.nif",
+  "sig": "STAT",
+  "obnd": [
+   -179,
+   -169,
+   -24,
+   149,
+   169,
+   193
+  ]
+ },
+ "ARGWfLeanPoles": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeanPoles.nif",
+  "sig": "STAT",
+  "obnd": [
+   134,
+   -189,
+   -22,
+   148,
+   189,
+   176
+  ]
+ },
+ "ARGWfBedRush": {
+  "model": "Argonia\\WovenFloating\\ARGWfBedRush.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   -32,
+   0,
+   71,
+   32,
+   31
+  ]
+ },
+ "ARGWfTrunkRack": {
+  "model": "Argonia\\WovenFloating\\ARGWfTrunkRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -186,
+   -97,
+   -27,
+   186,
+   97,
+   329
+  ]
+ },
+ "ARGWfFishRack": {
+  "model": "Argonia\\WovenFloating\\ARGWfFishRack.nif",
+  "sig": "STAT",
+  "obnd": [
+   -102,
+   -35,
+   -26,
+   102,
+   35,
+   147
+  ]
+ },
+ "ARGWfHideFrame0": {
+  "model": "Argonia\\WovenFloating\\ARGWfHideFrame0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -14,
+   -19,
+   77,
+   25,
+   158
+  ]
+ },
+ "ARGWfHideFrame1": {
+  "model": "Argonia\\WovenFloating\\ARGWfHideFrame1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -77,
+   -14,
+   -19,
+   77,
+   25,
+   158
+  ]
+ },
+ "ARGWfSmokePot": {
+  "model": "Argonia\\WovenFloating\\ARGWfSmokePot.nif",
+  "sig": "STAT",
+  "obnd": [
+   -24,
+   -24,
+   0,
+   25,
+   24,
+   60
+  ]
+ },
+ "ARGWfCampHearth": {
+  "model": "Argonia\\WovenFloating\\ARGWfCampHearth.nif",
+  "sig": "STAT",
+  "obnd": [
+   -55,
+   -64,
+   -1,
+   63,
+   54,
+   116
+  ]
+ },
+ "ARGWfBenchCamp": {
+  "model": "Argonia\\WovenFloating\\ARGWfBenchCamp.nif",
+  "sig": "STAT",
+  "obnd": [
+   -75,
+   -23,
+   -1,
+   75,
+   23,
+   33
+  ]
+ },
+ "ARGWfMeatPit": {
+  "model": "Argonia\\WovenFloating\\ARGWfMeatPit.nif",
+  "sig": "STAT",
+  "obnd": [
+   -82,
+   -80,
+   -5,
+   81,
+   80,
+   24
+  ]
+ },
+ "ARGWfBoneHeap": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoneHeap.nif",
+  "sig": "STAT",
+  "obnd": [
+   -93,
+   -82,
+   -5,
+   81,
+   89,
+   53
+  ]
+ },
+ "ARGWfBoneStrings": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoneStrings.nif",
+  "sig": "STAT",
+  "obnd": [
+   -76,
+   -9,
+   -90,
+   75,
+   9,
+   2
+  ]
+ },
+ "ARGWfBoatOldLC": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoatOldLC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -172,
+   -46,
+   -20,
+   172,
+   46,
+   105
+  ]
+ },
+ "ARGWfMoor0LC": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor0LC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -58,
+   -155,
+   113,
+   12,
+   71
+  ]
+ },
+ "ARGWfMoor1LC": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor1LC.nif",
+  "sig": "STAT",
+  "obnd": [
+   -106,
+   -17,
+   -155,
+   9,
+   44,
+   71
+  ]
+ },
+ "ARGWfWeir": {
+  "model": "Argonia\\WovenFloating\\ARGWfWeir.nif",
+  "sig": "STAT",
+  "obnd": [
+   918,
+   289,
+   -126,
+   1421,
+   439,
+   77
+  ]
+ },
+ "ARGWfStairs": {
+  "model": "Argonia\\WovenFloating\\ARGWfStairs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -156,
+   -16,
+   -26,
+   184,
+   41,
+   42
+  ]
+ },
+ "ARGWfRibHall": {
+  "model": "Argonia\\WovenFloating\\ARGWfRibHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -642,
+   -272,
+   -5,
+   366,
+   194,
+   301
+  ]
+ },
+ "ARGWfHuntersHutRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfHuntersHutRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -154,
+   -166,
+   -6,
+   154,
+   154,
+   187
+  ]
+ },
+ "ARGWfLeafAmber": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeafAmber.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -44,
+   -8,
+   -1,
+   44,
+   3,
+   150
+  ]
+ },
+ "ARGWfLeafStore": {
+  "model": "Argonia\\WovenFloating\\ARGWfLeafStore.nif",
+  "sig": "DOOR",
+  "obnd": [
+   -49,
+   -48,
+   -1,
+   49,
+   48,
+   9
+  ]
+ },
+ "ARGWfRaftGreat": {
+  "model": "Argonia\\WovenFloating\\ARGWfRaftGreat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -528,
+   -527,
+   -34,
+   527,
+   527,
+   38
+  ]
+ },
+ "ARGWfLantern": {
+  "model": "Argonia\\WovenFloating\\ARGWfLantern.nif",
+  "sig": "STAT",
+  "obnd": [
+   -339,
+   -338,
+   -33,
+   363,
+   338,
+   658
+  ]
+ },
+ "ARGWfLanding": {
+  "model": "Argonia\\WovenFloating\\ARGWfLanding.nif",
+  "sig": "STAT",
+  "obnd": [
+   -105,
+   -1505,
+   -239,
+   105,
+   -488,
+   115
+  ]
+ },
+ "ARGWfLandingWide": {
+  "model": "Argonia\\WovenFloating\\ARGWfLandingWide.nif",
+  "sig": "STAT",
+  "obnd": [
+   77,
+   -1127,
+   -239,
+   520,
+   -860,
+   115
+  ]
+ },
+ "ARGWfFerryRaft": {
+  "model": "Argonia\\WovenFloating\\ARGWfFerryRaft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -242,
+   -146,
+   -11,
+   238,
+   146,
+   33
+  ]
+ },
+ "ARGWfFerrySweep": {
+  "model": "Argonia\\WovenFloating\\ARGWfFerrySweep.nif",
+  "sig": "STAT",
+  "obnd": [
+   -464,
+   -109,
+   -86,
+   169,
+   109,
+   98
+  ]
+ },
+ "ARGWfCabinRaft": {
+  "model": "Argonia\\WovenFloating\\ARGWfCabinRaft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -296,
+   -132,
+   -12,
+   298,
+   132,
+   34
+  ]
+ },
+ "ARGWfCabin": {
+  "model": "Argonia\\WovenFloating\\ARGWfCabin.nif",
+  "sig": "STAT",
+  "obnd": [
+   -134,
+   -107,
+   -12,
+   148,
+   107,
+   170
+  ]
+ },
+ "ARGWfCabinBed": {
+  "model": "Argonia\\WovenFloating\\ARGWfCabinBed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   -29,
+   0,
+   71,
+   29,
+   33
+  ]
+ },
+ "ARGWfCabinMast": {
+  "model": "Argonia\\WovenFloating\\ARGWfCabinMast.nif",
+  "sig": "STAT",
+  "obnd": [
+   -22,
+   -113,
+   -14,
+   23,
+   113,
+   322
+  ]
+ },
+ "ARGWfBoatPlank": {
+  "model": "Argonia\\WovenFloating\\ARGWfBoatPlank.nif",
+  "sig": "STAT",
+  "obnd": [
+   -166,
+   -47,
+   -14,
+   166,
+   47,
+   57
+  ]
+ },
+ "ARGWfScreenHeron": {
+  "model": "Argonia\\WovenFloating\\ARGWfScreenHeron.nif",
+  "sig": "STAT",
+  "obnd": [
+   -68,
+   -35,
+   -2,
+   68,
+   35,
+   168
+  ]
+ },
+ "ARGWfBenchRaft": {
+  "model": "Argonia\\WovenFloating\\ARGWfBenchRaft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -82,
+   -23,
+   -1,
+   82,
+   23,
+   34
+  ]
+ },
+ "ARGWfCreelA": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreelA.nif",
+  "sig": "STAT",
+  "obnd": [
+   -28,
+   -26,
+   -3,
+   27,
+   26,
+   74
+  ]
+ },
+ "ARGWfCreelB": {
+  "model": "Argonia\\WovenFloating\\ARGWfCreelB.nif",
+  "sig": "STAT",
+  "obnd": [
+   -38,
+   -26,
+   -7,
+   39,
+   26,
+   47
+  ]
+ },
+ "ARGWfNetDryLI": {
+  "model": "Argonia\\WovenFloating\\ARGWfNetDryLI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -98,
+   -7,
+   -25,
+   99,
+   12,
+   132
+  ]
+ },
+ "ARGWfPaddlesInn": {
+  "model": "Argonia\\WovenFloating\\ARGWfPaddlesInn.nif",
+  "sig": "STAT",
+  "obnd": [
+   -20,
+   -31,
+   1,
+   20,
+   -1,
+   127
+  ]
+ },
+ "ARGWfLogs": {
+  "model": "Argonia\\WovenFloating\\ARGWfLogs.nif",
+  "sig": "STAT",
+  "obnd": [
+   -155,
+   -71,
+   -22,
+   149,
+   73,
+   81
+  ]
+ },
+ "ARGWfTradeStall": {
+  "model": "Argonia\\WovenFloating\\ARGWfTradeStall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -85,
+   -26,
+   -5,
+   85,
+   22,
+   64
+  ]
+ },
+ "ARGWfFishRackLI": {
+  "model": "Argonia\\WovenFloating\\ARGWfFishRackLI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -109,
+   -35,
+   -26,
+   109,
+   35,
+   147
+  ]
+ },
+ "ARGWfMoor0LI": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor0LI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -100,
+   -351,
+   155,
+   10,
+   92
+  ]
+ },
+ "ARGWfMoor1LI": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor1LI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -155,
+   -86,
+   -351,
+   13,
+   26,
+   92
+  ]
+ },
+ "ARGWfMoor2LI": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor2LI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -85,
+   -85,
+   -351,
+   22,
+   11,
+   92
+  ]
+ },
+ "ARGWfMoor3LI": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor3LI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -9,
+   -51,
+   -351,
+   85,
+   11,
+   92
+  ]
+ },
+ "ARGWfMoor4LI": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor4LI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -85,
+   -85,
+   -351,
+   29,
+   13,
+   92
+  ]
+ },
+ "ARGWfMoor5LI": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor5LI.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -10,
+   -351,
+   71,
+   71,
+   92
+  ]
+ },
+ "ARGWfLanternRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfLanternRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -332,
+   -343,
+   -38,
+   332,
+   332,
+   434
+  ]
+ },
+ "ARGWfHullStore": {
+  "model": "Argonia\\WovenFloating\\ARGWfHullStore.nif",
+  "sig": "STAT",
+  "obnd": [
+   -298,
+   -169,
+   -3,
+   294,
+   169,
+   176
+  ]
+ },
+ "ARGWfStrawTower": {
+  "model": "Argonia\\WovenFloating\\ARGWfStrawTower.nif",
+  "sig": "STAT",
+  "obnd": [
+   -316,
+   -316,
+   -44,
+   320,
+   348,
+   871
+  ]
+ },
+ "ARGWfBasketHall": {
+  "model": "Argonia\\WovenFloating\\ARGWfBasketHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -275,
+   -267,
+   -28,
+   275,
+   267,
+   481
+  ]
+ },
+ "ARGWfBasketFloor": {
+  "model": "Argonia\\WovenFloating\\ARGWfBasketFloor.nif",
+  "sig": "STAT",
+  "obnd": [
+   -273,
+   -275,
+   -240,
+   274,
+   275,
+   5
+  ]
+ },
+ "ARGWfWalk": {
+  "model": "Argonia\\WovenFloating\\ARGWfWalk.nif",
+  "sig": "STAT",
+  "obnd": [
+   -215,
+   -422,
+   -155,
+   220,
+   -46,
+   146
+  ]
+ },
+ "ARGWfWalkSteps": {
+  "model": "Argonia\\WovenFloating\\ARGWfWalkSteps.nif",
+  "sig": "STAT",
+  "obnd": [
+   -3,
+   -49,
+   23,
+   72,
+   49,
+   74
+  ]
+ },
+ "ARGWfArm0": {
+  "model": "Argonia\\WovenFloating\\ARGWfArm0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -343,
+   -1559,
+   -161,
+   300,
+   -846,
+   91
+  ]
+ },
+ "ARGWfArm1": {
+  "model": "Argonia\\WovenFloating\\ARGWfArm1.nif",
+  "sig": "STAT",
+  "obnd": [
+   435,
+   -1188,
+   -161,
+   1318,
+   -813,
+   91
+  ]
+ },
+ "ARGWfRingWall": {
+  "model": "Argonia\\WovenFloating\\ARGWfRingWall.nif",
+  "sig": "STAT",
+  "obnd": [
+   146,
+   -809,
+   -161,
+   501,
+   -454,
+   63
+  ]
+ },
+ "ARGWfShellDome": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellDome.nif",
+  "sig": "STAT",
+  "obnd": [
+   -251,
+   -248,
+   -33,
+   264,
+   248,
+   434
+  ]
+ },
+ "ARGWfShellSkirt": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellSkirt.nif",
+  "sig": "STAT",
+  "obnd": [
+   -271,
+   -272,
+   -204,
+   271,
+   272,
+   58
+  ]
+ },
+ "ARGWfShellBroken": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellBroken.nif",
+  "sig": "STAT",
+  "obnd": [
+   -189,
+   -189,
+   -225,
+   189,
+   190,
+   280
+  ]
+ },
+ "ARGWfShellPlank": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellPlank.nif",
+  "sig": "STAT",
+  "obnd": [
+   249,
+   212,
+   -155,
+   597,
+   343,
+   118
+  ]
+ },
+ "ARGWfSedge0": {
+  "model": "Argonia\\WovenFloating\\ARGWfSedge0.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1555,
+   -324,
+   0,
+   -932,
+   -164,
+   279
+  ]
+ },
+ "ARGWfSedge1": {
+  "model": "Argonia\\WovenFloating\\ARGWfSedge1.nif",
+  "sig": "STAT",
+  "obnd": [
+   -819,
+   -264,
+   0,
+   -438,
+   -32,
+   254
+  ]
+ },
+ "ARGWfSedge2": {
+  "model": "Argonia\\WovenFloating\\ARGWfSedge2.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1115,
+   -218,
+   0,
+   -894,
+   235,
+   272
+  ]
+ },
+ "ARGWfSedge3": {
+  "model": "Argonia\\WovenFloating\\ARGWfSedge3.nif",
+  "sig": "STAT",
+  "obnd": [
+   -1468,
+   18,
+   0,
+   -1038,
+   979,
+   269
+  ]
+ },
+ "ARGWfSedgeLeant": {
+  "model": "Argonia\\WovenFloating\\ARGWfSedgeLeant.nif",
+  "sig": "STAT",
+  "obnd": [
+   -46,
+   -47,
+   -24,
+   50,
+   47,
+   162
+  ]
+ },
+ "ARGWfRoofMat": {
+  "model": "Argonia\\WovenFloating\\ARGWfRoofMat.nif",
+  "sig": "STAT",
+  "obnd": [
+   -130,
+   -135,
+   -22,
+   130,
+   111,
+   200
+  ]
+ },
+ "ARGWfClamNet": {
+  "model": "Argonia\\WovenFloating\\ARGWfClamNet.nif",
+  "sig": "STAT",
+  "obnd": [
+   -25,
+   -24,
+   -98,
+   24,
+   24,
+   0
+  ]
+ },
+ "ARGWfMoor0TAS": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor0TAS.nif",
+  "sig": "STAT",
+  "obnd": [
+   -71,
+   -57,
+   -204,
+   10,
+   11,
+   92
+  ]
+ },
+ "ARGWfMoor1TAS": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor1TAS.nif",
+  "sig": "STAT",
+  "obnd": [
+   -37,
+   -14,
+   -204,
+   11,
+   71,
+   92
+  ]
+ },
+ "ARGWfMoor2TAS": {
+  "model": "Argonia\\WovenFloating\\ARGWfMoor2TAS.nif",
+  "sig": "STAT",
+  "obnd": [
+   -30,
+   -10,
+   -204,
+   10,
+   64,
+   92
+  ]
+ },
+ "ARGWfTowerHall": {
+  "model": "Argonia\\WovenFloating\\ARGWfTowerHall.nif",
+  "sig": "STAT",
+  "obnd": [
+   -287,
+   -299,
+   -4,
+   287,
+   287,
+   754
+  ]
+ },
+ "ARGWfBasketRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfBasketRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -249,
+   -253,
+   -183,
+   249,
+   253,
+   362
+  ]
+ },
+ "ARGWfShellRoom": {
+  "model": "Argonia\\WovenFloating\\ARGWfShellRoom.nif",
+  "sig": "STAT",
+  "obnd": [
+   -226,
+   -243,
+   -189,
+   226,
+   225,
+   306
+  ]
+ }
+}

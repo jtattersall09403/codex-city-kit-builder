@@ -128,16 +128,16 @@ def build():
 
 
 def yard(sc):
-    y = Yard("ReedYard", "The moot island's yard", (4.6, -4.2, DECK), (4.8, 4.6), "yard", "works", "fish is dried, nets are mended and boats are loaded here; the dart-maker sells from her counter", "the raft-masters", (9.6, 1.2))
+    y = Yard("ReedYard", "The moot island's yard", (4.6, -4.2, DECK), (3.7, 4.2), "yard", "works", "fish is dried, nets are mended and boats are loaded here; the dart-maker sells from her counter", "the raft-masters", (9.6, 1.2))
     c, a = np.array([3.8, -8.0, DECK]), 2.75
     y.top("counter", c, a, [2.1, .52, .7], .90)
     q = spin(a) @ np.array([0, .12, 0])+c
     y.top("counter-under", q, a, [2.0, .24, .42], .40)
     y.goods("wares", dict(on="counter"), "for sale", ITEMS["trade"], "darts in bundles, two bottles of poison, a knife and a lamp to read the colour by", "full")
     y.goods("wares2", dict(on="counter-under"), "stores", ITEMS["darts"], "what she grinds the poison in", "some")
-    for i, (piece, x, y_, why) in enumerate((("tied sack", .6, 5.6, "salt"), ("wide basket", 1.4, 6.3, "split fish, ready for the rack"), ("tall jar", 2.4, 7.2, "oil pressed from the fish"), ("deep basket", 1.7, -8.3, "cane tubes, not yet bored"), ("murk jar", 5.7, -7.9, "lake water for the poison"), ("net basket", 5.0, 3.2, "this morning's shellfish"), ("wicker basket", 4.6, -.6, "rice, gathered off the mat"),
-                                             ("wide basket", 3.9, -1.3, "rice, gathered off the mat"), ("fish basket", 7.6, 3.0, "the next lot for the rack"), ("rope coil", 9.0, -3.8, "a mooring line, dry"), ("tied sack", 7.9, 1.6, "salt for the fish"), ("deep basket", 8.4, 2.2, "fish that has dried"),
-                                             ("rope and net on a post", 9.2, -5.2, "a net in the middle of its mending"), ("small wide basket", 4.6, .2, "net floats"), ("murk jar", .9, -5.6, "drinking water by the hall's door"), ("lidded basket", 3.0, -3.6, "empty jars that go down under the island to cool"))):
+    for i, (piece, x, y_, why) in enumerate((("wide basket", 1.6, -2.9, "floats of bark, bored"), ("small wide basket", 2.3, -2.5, "stone sinkers"), ("tall jar", 8.0, -3.0, "tar for the ropes"), ("wicker basket", 6.9, .7, "fish that has dried"), ("tied sack", 5.0, -2.4, "salt"), ("tied sack", 5.4, .2, "salt"), ("wide basket", 7.6, -1.9, "split fish, ready for the rack"), ("tall jar", 7.4, -4.6, "oil pressed from the fish"), ("deep basket", 1.7, -8.3, "cane tubes, not yet bored"), ("murk jar", 5.7, -7.9, "lake water for the poison"), ("net basket", 5.0, -5.0, "this morning's shellfish"), ("wicker basket", 4.6, -.6, "rice, gathered off the mat"),
+                                             ("wide basket", 3.9, -1.3, "rice, gathered off the mat"), ("fish basket", 6.6, -1.3, "the next lot for the rack"), ("rope coil", 8.0, -4.0, "a mooring line, dry"), ("tied sack", 6.0, .3, "salt for the fish"), ("deep basket", 4.1, .0, "fish that has dried"),
+                                             ("rope and net on a post", 7.8, -5.6, "a net in the middle of its mending"), ("small wide basket", 4.6, .2, "net floats"), ("murk jar", .9, -5.6, "drinking water by the hall's door"), ("lidded basket", 3.0, -3.6, "empty jars that go down under the island to cool"))):
         y.store(f"store{i+1}", piece, (x, y_, DECK), i*1.3, why)
     y.left = [dict(id="open", at="zone:A", why="nets are laid out here and boats are carried over it")]
     y.people = [dict(who="the dart-maker", at="counter", side="back", does="sells")]
@@ -195,7 +195,7 @@ def moot_room():
     for i, (k, n, u) in enumerate((("w", "flat basket", .30), ("e", "net and snare rail", .30), ("w", "woven star", .56), ("e", "flat basket", .52), ("e", "rope coils on a rail", .82))):
         r.piece(f"wall{i+1}", n, {"hung": k, "in": "zone:A", "along": u, "height": 1.35}, "dressing", "each family hangs its own work where it sits")
     for i, y in enumerate((-4.6, 4.4)):
-        r.piece(f"over{i+1}", ("hanging fish", "drying net")[i], {"over": "zone:A", "where": [.5, .5+y/11.8], "foot": 2.3}, "dressing", "smoke from the hearth cures it")
+        r.piece(f"over{i+1}", ("hanging fish", "drying net")[i], {"over": "zone:A", "where": [.5, .5+y/11.8], "foot": 2.02}, "dressing", "smoke from the hearth cures it")
     r.left = [dict(id="floor", at="zone:A", why="the moot stands and dances round the hearth, and swimmers come up through the well")]
     r.gives = [dict(kind="service", what="the raft-masters sell passage by channels that no officer watches", new=True), dict(kind="treasure", what="a bundle of poisoned darts on the hung shelf", new=True, at=["cords"])]
     r.people = [dict(who="the oldest raft-master", at="high-seat", side="front", does="hears whoever comes")]

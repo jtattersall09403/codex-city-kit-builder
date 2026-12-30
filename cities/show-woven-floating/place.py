@@ -37,6 +37,31 @@ def spin(a):
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
 
 
+class Free:
+    """The free floor of a space, read off its solids before anything held is stood in it: where a piece of a given breadth and height has room, nearest to where it is wanted."""
+    def __init__(self, solids, keep=()):
+        from furnish.put import Boxes
+        self.B, self.keep = Boxes(solids), [np.array(k, float) for k in keep]      # keep: (x, y, radius) nothing stands in
+
+    def take(self, piece, spots, z=0., gap=.05, floor=True):
+        """spots: (x, y, yaw) in the order they are liked. The first with level floor under it all and nothing in it, or None."""
+        w, d, h = table()[piece]["size"]
+        r = math.hypot(w, d)/2
+        u, v = np.meshgrid(np.linspace(-w/2-gap, w/2+gap, 9), np.linspace(-d/2-gap, d/2+gap, 9))
+        u, v = u.ravel(), v.ravel()
+        for x, y, a in spots:
+            if any(math.hypot(x-k[0], y-k[1]) < k[2]+min(w, d)/2 for k in self.keep):
+                continue
+            c, s = math.cos(a), math.sin(a)
+            Q = np.column_stack((x+c*u-s*v, y+s*u+c*v))
+            P = np.concatenate([np.column_stack((Q, np.full(len(Q), z+t))) for t in np.r_[.025, .08, .15, np.arange(.25, h+.05, .12)]])
+            if self.B.inside(P).any() or floor and not self.B.inside(np.column_stack((Q, np.full(len(Q), z-.03)))).all():
+                continue
+            self.keep.append(np.array([x, y, r*.86]))
+            return x, y, a
+        return None
+
+
 class Scene:
     def __init__(self, id, origin, bed=-5., shore=None):
         self.id, self.o = id, np.array([*origin, 0.], float)
@@ -115,7 +140,7 @@ class Room:
     def store(self, id, piece, x, y, why, yaw=0., size=(.85, .85, 1.3), role="store", z=0., **k):
         self.piece(id, piece, self.spot(id+"-spot", x, y, yaw, size, role, z), role, why, **k)
 
-    def by_wall(self, id, piece, angle, why, start=(0., 0.), z=0., role="store", off=.05, skip=.9, **k):
+    def by_wall(self, id, piece, angle, why, start=(0., 0.), z=0., role="store", off=.07, skip=.9, **k):
         """A held piece stood at the wall that is met along `angle` from `start`: its place is read off the built room, from `skip` metres out, its whole height and breadth clear of it."""
         from embreex.mesh_construction import TriangleMesh
         from embreex.rtcore_scene import EmbreeScene
@@ -123,10 +148,28 @@ class Room:
         E = EmbreeScene()
         TriangleMesh(E, np.concatenate([q[0] for rows in self.mesh.parts.values() for q in rows]).astype("f4"))
         f, x = np.array([math.cos(angle), math.sin(angle), 0]), np.array([-math.sin(angle), math.cos(angle), 0])
-        O = np.array([np.array([*start, z])+f*skip+x*u+[0, 0, v] for u in np.linspace(-w/2-.03, w/2+.03, 7) for v in np.linspace(.09, h+.03, 9)], "f4")
+        O = np.array([np.array([*start, z])+f*skip+x*u+[0, 0, v] for u in np.linspace(-w/2-.05, w/2+.05, 15) for v in np.r_[.02, .06, np.linspace(.10, h+.03, 12)]], "f4")
         far = float(E.run(O, np.tile(f.astype("f4"), (len(O), 1)), query="DISTANCE").min())
+        from furnish.put import Boxes
+        from furnish_solids import boxed
+        far = min(far, float(Boxes(boxed(self.mesh)).cast(O, f).min()))
         p = np.array([*start, z])+f*(skip+far-d/2-off)
         self.piece(id, piece, self.spot(id+"-spot", p[0], p[1], angle-math.pi/2, (w+.02, d+.02, h+.02), role, z), role, why, **k)
+
+    def stand(self, id, piece, angle, why, R, z=0., role="store", keep=(), inner=.9, **k):
+        """A held piece stood where the floor is free, as near the wall of a round room and as near `angle` as it can be. keep: (x, y, radius) to leave clear;
+        the steps in front of doors are left clear of themselves."""
+        from furnish_solids import boxed
+        if not hasattr(self, "free") or self.free[0] != (self.mesh.count, len(self.mesh.boxes), z):
+            q = [(d["at"][0]-math.cos(d["looks"])*f, d["at"][1]-math.sin(d["looks"])*f, .66) for d in self.doors for f in (.1, .7, 1.3)]
+            old = self.free[1].keep if hasattr(self, "free") and self.free[0][2] == z else q+[tuple(c) for c in keep]
+            self.free = ((self.mesh.count, len(self.mesh.boxes), z), Free(boxed(self.mesh), old))
+        d = table()[piece]["size"][1]
+        C = [((R-d/2-t)*math.cos(angle+e*g), (R-d/2-t)*math.sin(angle+e*g), angle+e*g+math.pi/2, t*1.5+e*1.0) for t in np.arange(0, R-inner, .06) for e in np.arange(0, 1.6, .05) for g in (1, -1)]
+        got = self.free[1].take(piece, [c[:3] for c in sorted(C, key=lambda c: c[3])], z)
+        if got is None:
+            raise SystemExit(f"{self.id}: there is no room for a {piece} near {angle}")
+        self.piece(id, piece, self.spot(id+"-spot", *got, tuple(v+.02 for v in table()[piece]["size"]), role, z), role, why, **k)
 
     # rows of furnish.json
     def piece(self, id, piece, put, role, why, **k): self.things.append(dict(id=id, piece=piece, role=role, put=put, why=why, **k))
@@ -189,13 +232,29 @@ class Yard:
     """An open space furnished as a room is: its own metres about `at`, the world's axes. Its solids are read from what stands in the scene."""
     def __init__(self, id, name, at, half, use, kind, about, whose, way):
         self.id, self.name, self.at, self.half, self.use, self.kind, self.about, self.whose, self.way = id, name, np.asarray(at, float), half, use, kind, about, whose, way
-        self.reserves, self.things, self.left, self.people, self.gives = [], [], [], [], []
+        self.reserves, self.things, self.left, self.people, self.gives, self.want, self.keep = [], [], [], [], [], [], []
 
     piece, goods = Room.piece, Room.goods
 
-    def store(self, id, piece, at, yaw, why, size=(.8, .8, 1.4), **k):
-        """A held piece on a spot of open ground, at in the scene's metres."""
-        self.reserves.append(dict(role="store", id=id+"-spot", position=r3([at[0]-self.at[0], at[1]-self.at[1], (at[2] if len(at) > 2 else self.at[2])-self.at[2], yaw]), extent=list(size), built=False))
+    def store(self, id, piece, at, yaw, why, **k):
+        """A held piece on the nearest free ground to `at`, in the scene's metres. It is stood when the scene is whole (settle)."""
+        self.want.append((id, piece, at, yaw, why, k))
+
+    def settle(self, sc):
+        """Every wanted piece stood where the finished scene leaves room for it."""
+        F = Free(yard_solids(sc, self), [(*(np.asarray(self.way, float)[:2]-self.at[:2])*f, .7) for f in (1., .75, .5)]+[tuple(k) for k in self.keep])
+        for id, piece, at, yaw, why, k in self.want:
+            x, y = at[0]-self.at[0], at[1]-self.at[1]
+            C = sorted(((x+i*.12, y+j*.12) for i in range(-16, 17) for j in range(-16, 17)), key=lambda c: math.hypot(c[0]-x, c[1]-y))
+            z = 0.
+            got = F.take(piece, [(*c, yaw) for c in C if abs(c[0]) < self.half[0]+.6 and abs(c[1]) < self.half[1]+.6], z)
+            if got is None:
+                raise SystemExit(f"{self.id}: there is no room for a {piece} near {at}")
+            self._store(id, piece, got, z, why, **k)
+        self.want = []
+
+    def _store(self, id, piece, at, z, why, **k):
+        self.reserves.append(dict(role="store", id=id+"-spot", position=r3([*at[:2], z, at[2]]), extent=[round(v+.02, 3) for v in table()[piece]["size"]], built=False))
         self.piece(id, piece, dict(fills=id+"-spot"), "store", why, **k)
 
     def top(self, id, at, yaw, size, z):
@@ -203,11 +262,8 @@ class Yard:
         self.reserves.append(dict(role="top", id=id, position=r3([at[0]-self.at[0], at[1]-self.at[1], at[2]-self.at[2]+z, yaw]), extent=list(size), built=True))
 
 
-def record_yard(sc, y):
-    import furnish.check as check
+def yard_solids(sc, y):
     from furnish_solids import boxed
-    f = D/"outdoors"/y.id
-    f.mkdir(parents=True, exist_ok=True)
     near = mesh.Mesh()
     r = max(y.half)+3
     for k, p, a in sc.refs:
@@ -217,6 +273,22 @@ def record_yard(sc, y):
             q.boxes, q.hulls = sc.models[k].boxes, sc.models[k].hulls
             near.add(q, p-y.at, a)
     S = [b for b in boxed(near) if abs(b[0][0]) < y.half[0]+2 and abs(b[0][1]) < y.half[1]+2 and b[0][2]-b[1][2]/2 < 3.5 and b[0][2]+b[1][2]/2 > -1]
+    e = .6                                                  # the ground itself, where it stands out of the water
+    for u in np.arange(-y.half[0]-2, y.half[0]+2.01, e):
+        for v in np.arange(-y.half[1]-2, y.half[1]+2.01, e):
+            z = float(sc.ground(y.at[0]+u, y.at[1]+v))-y.at[2]
+            if z > -1:
+                S.append(((float(u), float(v), min(z, .0 if abs(z) < .09 else z)-.1), (e, e, .2), np.eye(3)))
+    return S
+
+
+def record_yard(sc, y):
+    import furnish.check as check
+    if y.want:
+        y.settle(sc)
+    f = D/"outdoors"/y.id
+    f.mkdir(parents=True, exist_ok=True)
+    S = yard_solids(sc, y)
     w = [*(np.asarray(y.way, float)[:2]-y.at[:2]), 0., 0.]
     w[3] = math.atan2(-w[1], -w[0])-math.pi/2
     room = dict(shell=y.id, title=y.name, outdoors=True, world=[round((sc.o[0]+y.at[0])*U, 1), round((sc.o[1]+y.at[1])*U, 1), round(y.at[2]*U, 1)], turn=0, operator=y.whose, about=y.about, arrival=r3(w), doors=[dict(slot="the way in", kind="way in", position=r3(w), arrival=r3(w))],

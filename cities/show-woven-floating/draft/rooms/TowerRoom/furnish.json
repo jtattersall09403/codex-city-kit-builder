@@ -13,7 +13,7 @@
   {"id": "on-shelf-2-2", "role": "goods", "put": {"on": "shelf.2-2"}, "goods": "for sale", "owner": "the scholar of the first tower", "amount": "full", "items": ["King of the Murkmire.esp:0F26BF", "King of the Murkmire.esp:0F26C3", "Skyrim.esm:01ACB9"], "why": "mission books they have finished with, some with a lesson in them"},
   {"id": "on-shelf-2-3", "role": "goods", "put": {"on": "shelf.2-3"}, "goods": "for sale", "owner": "the scholar of the first tower", "amount": "some", "items": ["Skyrim.esm:04C3C6", "Skyrim.esm:04C3C8", "Skyrim.esm:01ACB9", "ArgonianLakeHouse.esl:00000B"], "why": "mission books they have finished with, some with a lesson in them"},
   {"id": "tea", "role": "goods", "put": {"on": "table"}, "goods": "household", "owner": "the scholar of the first tower", "amount": "some", "items": ["Skyrim.esm:04C3C6", "Skyrim.esm:04C3C8", "Skyrim.esm:01ACB9", "ArgonianLakeHouse.esl:00000B"], "why": "a pen, ink, an open book and a cup gone cold"},
-  {"id": "chest", "piece": "scroll chest", "role": "store", "put": {"fills": "chest-spot"}, "why": "scrolls of calm and of fear, written while the buyer waits", "pose": [1.466, -1.046, 0.0, 0.9506], "form": "King of the Murkmire.esp:0F26C7"},
-  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar-spot"}, "why": "lamp oil", "pose": [-1.281, -1.271, 0.0, 5.4938], "form": "ware:OilJar"}
+  {"id": "chest", "piece": "small lidded basket", "role": "store", "put": {"fills": "chest-spot"}, "why": "scrolls of calm and of fear, written while the buyer waits", "pose": [1.671, -0.849, 0.0, 4.2426], "form": "ArgoniaOwn.esp:0F70D1"},
+  {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar-spot"}, "why": "lamp oil", "pose": [-1.416, -0.833, 0.0, 2.1026], "form": "ware:OilJar"}
  ],
  "left_free": [{"id": "floor", "at": "zone:A", "why": "a guest who comes in wet stands here and is turned back"}]}

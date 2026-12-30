@@ -1,0 +1,585 @@
+{
+ "shell": "TowerHall",
+ "slot": "tower-and-shell/TowerHall",
+ "title": "The straw tower",
+ "turn": 0,
+ "about": "five families keep their seed rice here, and live on its shelves when the river is up",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the five families of the rice fields",
+  "by": "Argonian",
+  "holder": "the five families of the rice fields",
+  "sleeps": 5
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "a mat by the hearth, rice cakes, and a marsh beer that makes the drinker strong and a little clumsy",
+   "new": true
+  },
+  {
+   "kind": "knowledge",
+   "what": "from the stand outside, one stake in the rice is seen to be out of its row",
+   "new": true
+  }
+ ],
+ "operator": "the five families of the rice fields",
+ "arrival": [
+  0.0,
+  -2.216,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "straw-tower/in",
+   "base": "ARGWfLeafMat",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "straw-tower",
+   "position": [
+    0.0,
+    -3.316,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the silt",
+   "arrival": [
+    0.0,
+    -2.216,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.1,
+   -4.26,
+   -0.057
+  ],
+  "hi": [
+   4.1,
+   4.1,
+   10.76
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.7,
+    -2.7,
+    0.0
+   ],
+   "hi": [
+    2.7,
+    2.7,
+    8.0
+   ],
+   "floor": 24.8,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "shelf-bed1",
+   "position": [
+    0.977,
+    2.37,
+    2.75,
+    -0.391
+   ],
+   "extent": [
+    1.45,
+    0.7,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "shelf-bed2",
+   "position": [
+    -0.279,
+    2.548,
+    2.75,
+    0.109
+   ],
+   "extent": [
+    1.45,
+    0.7,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "shelf-bed3",
+   "position": [
+    -1.467,
+    2.102,
+    2.75,
+    0.609
+   ],
+   "extent": [
+    1.45,
+    0.7,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "shelf-bed4",
+   "position": [
+    -2.295,
+    1.142,
+    2.75,
+    1.109
+   ],
+   "extent": [
+    1.45,
+    0.7,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "shelf-bed5",
+   "position": [
+    -0.083,
+    -2.562,
+    2.75,
+    3.109
+   ],
+   "extent": [
+    1.45,
+    0.7,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench1",
+   "position": [
+    -0.085,
+    1.718,
+    0.0,
+    0.049
+   ],
+   "extent": [
+    1.7,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench2",
+   "position": [
+    -1.245,
+    1.187,
+    0.0,
+    0.809
+   ],
+   "extent": [
+    1.7,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "bench3",
+   "position": [
+    -1.72,
+    0.003,
+    0.0,
+    1.569
+   ],
+   "extent": [
+    1.7,
+    0.46,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "board1",
+   "position": [
+    -2.196,
+    -2.3,
+    0.42,
+    2.379
+   ],
+   "extent": [
+    1.4,
+    0.62,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "board2",
+   "position": [
+    -1.333,
+    3.073,
+    0.42,
+    0.409
+   ],
+   "extent": [
+    1.4,
+    0.62,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "store1-spot",
+   "position": [
+    -3.078,
+    1.38,
+    0.0,
+    4.291
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store2-spot",
+   "position": [
+    -3.017,
+    0.585,
+    0.0,
+    4.521
+   ],
+   "extent": [
+    0.904,
+    0.8130000000000001,
+    1.033
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store3-spot",
+   "position": [
+    -3.412,
+    -0.165,
+    0.0,
+    4.761
+   ],
+   "extent": [
+    0.48500000000000004,
+    0.48700000000000004,
+    0.555
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store4-spot",
+   "position": [
+    -3.234,
+    -0.959,
+    0.0,
+    5.001
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store5-spot",
+   "position": [
+    0.252,
+    3.555,
+    0.0,
+    3.071
+   ],
+   "extent": [
+    0.312,
+    0.312,
+    0.389
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store6-spot",
+   "position": [
+    -2.851,
+    -1.348,
+    0.0,
+    -1.129
+   ],
+   "extent": [
+    0.538,
+    0.534,
+    1.06
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store7-spot",
+   "position": [
+    -2.52,
+    2.218,
+    0.0,
+    3.991
+   ],
+   "extent": [
+    0.43,
+    0.48600000000000004,
+    0.555
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store8-spot",
+   "position": [
+    1.328,
+    -3.224,
+    0.0,
+    0.391
+   ],
+   "extent": [
+    0.493,
+    0.467,
+    0.16499999999999998
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "shelf-bed1",
+   "kind": "bed",
+   "at": [
+    0.977,
+    2.37,
+    2.96
+   ],
+   "turn": 1.18,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "shelf-bed2",
+   "kind": "bed",
+   "at": [
+    -0.279,
+    2.548,
+    2.96
+   ],
+   "turn": 1.68,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "shelf-bed3",
+   "kind": "bed",
+   "at": [
+    -1.467,
+    2.102,
+    2.96
+   ],
+   "turn": 2.18,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "shelf-bed4",
+   "kind": "bed",
+   "at": [
+    -2.295,
+    1.142,
+    2.96
+   ],
+   "turn": 2.68,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  },
+  {
+   "id": "shelf-bed5",
+   "kind": "bed",
+   "at": [
+    -0.083,
+    -2.562,
+    2.96
+   ],
+   "turn": 4.68,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "id": "hearth",
+   "kind": "hearth",
+   "at": [
+    0,
+    0,
+    0.22
+   ],
+   "width": 0.88,
+   "light": true,
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.657,
+    0.997,
+    1.798
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -0.109,
+    -0.964,
+    4.348
+   ],
+   "light": true,
+   "id": "lamp2",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    0.23,
+    0.097,
+    6.048
+   ],
+   "light": true,
+   "id": "lamp3",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window",
+   "at": [
+    1.6,
+    1.6,
+    2.4
+   ],
+   "radius": 5.0,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-high",
+   "at": [
+    -0.6,
+    -1.6,
+    5.0
+   ],
+   "radius": 5.0,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "waters": [],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/ff8b939af8fcc391",
+   "mesh": "ARGWfTowerHall",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/TowerHall"
+  },
+  {
+   "id": "show-woven-floating/bb6d0d5b9fbe2421",
+   "mesh": "ARGWfLeafMat",
+   "type": "DOOR",
+   "slot": "straw-tower/in",
+   "position": [
+    0.0,
+    -232.14,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/TowerHall"
+  }
+ ],
+ "cost": {
+  "triangles": 45049,
+  "draws": 4,
+  "placed": 2,
+  "models": 2,
+  "solids": 114
+ }
+}

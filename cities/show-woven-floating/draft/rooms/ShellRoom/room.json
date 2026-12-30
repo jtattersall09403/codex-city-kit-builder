@@ -1,0 +1,355 @@
+{
+ "shell": "ShellRoom",
+ "slot": "tower-and-shell/ShellRoom",
+ "title": "A jeweller's dome",
+ "turn": 0,
+ "about": "a jeweller cuts pearl on a dry ledge round open water, over her own clams",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the eldest jeweller",
+  "by": "Argonian",
+  "holder": "the eldest jeweller",
+  "sleeps": 1
+ },
+ "gives": [
+  {
+   "kind": "service",
+   "what": "rings and collars of river pearl, a few enchanted for divers",
+   "new": true
+  }
+ ],
+ "operator": "the eldest jeweller",
+ "arrival": [
+  0.0,
+  -1.559,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "shell-dome/in",
+   "base": "ARGWfLeafMat",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "shell-dome",
+   "position": [
+    0.0,
+    -2.659,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "out to the plank",
+   "arrival": [
+    0.0,
+    -1.559,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -3.223,
+   -3.46,
+   -2.7
+  ],
+  "hi": [
+   3.223,
+   3.21,
+   4.368
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.6,
+    -2.6,
+    0.0
+   ],
+   "hi": [
+    2.6,
+    2.6,
+    3.4
+   ],
+   "floor": 20.0,
+   "headroom": 3.0
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "bench1",
+   "position": [
+    -2.44,
+    1.008,
+    0.66,
+    1.179
+   ],
+   "extent": [
+    1.5,
+    0.56,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "bench2",
+   "position": [
+    2.149,
+    1.534,
+    0.66,
+    -0.951
+   ],
+   "extent": [
+    1.5,
+    0.56,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "bed",
+   "position": [
+    -0.277,
+    2.525,
+    0.0,
+    0.109
+   ],
+   "extent": [
+    1.8,
+    0.74,
+    1.2
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "store1-spot",
+   "position": [
+    -2.248,
+    -0.894,
+    0.0,
+    5.091
+   ],
+   "extent": [
+    0.867,
+    0.782,
+    1.026
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store2-spot",
+   "position": [
+    1.579,
+    -2.208,
+    0.0,
+    0.621
+   ],
+   "extent": [
+    0.312,
+    0.312,
+    0.389
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store3-spot",
+   "position": [
+    2.536,
+    -1.133,
+    0.0,
+    1.151
+   ],
+   "extent": [
+    0.322,
+    0.305,
+    0.181
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store4-spot",
+   "position": [
+    -2.014,
+    -1.908,
+    0.0,
+    5.471
+   ],
+   "extent": [
+    0.324,
+    0.312,
+    0.327
+   ],
+   "built": false
+  }
+ ],
+ "spots": [
+  {
+   "id": "bed",
+   "kind": "bed",
+   "at": [
+    -0.277,
+    2.525,
+    0.39
+   ],
+   "turn": 1.68,
+   "for": "somebody lies on the built bench; its mat is its bedding"
+  }
+ ],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    0.0,
+    0.0,
+    2.348
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -1.756,
+    0.725,
+    1.798
+   ],
+   "light": true,
+   "id": "lamp2",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "window-a",
+   "at": [
+    2.0,
+    1.2,
+    1.7
+   ],
+   "radius": 4.5,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  },
+  {
+   "kind": "daylight",
+   "id": "window-b",
+   "at": [
+    -2.0,
+    1.2,
+    1.7
+   ],
+   "radius": 4.5,
+   "strength": 0.7,
+   "colour": [
+    0.86,
+    0.94,
+    1.0
+   ],
+   "shadow": false,
+   "fixture": "the day in the window"
+  }
+ ],
+ "waters": [
+  {
+   "id": "lagoon",
+   "at": [
+    0,
+    0,
+    -0.55
+   ],
+   "radius": 3.16,
+   "what": "the lagoon, clear and lit by the lamps, open under the wall to a swimmer"
+  }
+ ],
+ "people": [
+  {
+   "who": "the eldest jeweller",
+   "at": "bench1",
+   "side": "front",
+   "does": "drills pearl"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/ad1fce4e872e2c9c",
+   "mesh": "ARGWfShellRoom",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/ShellRoom"
+  },
+  {
+   "id": "show-woven-floating/01972a2168ece1f0",
+   "mesh": "ARGWfLeafMat",
+   "type": "DOOR",
+   "slot": "shell-dome/in",
+   "position": [
+    0.0,
+    -186.11,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "tower-and-shell/ShellRoom"
+  }
+ ],
+ "cost": {
+  "triangles": 19904,
+  "draws": 5,
+  "placed": 2,
+  "models": 2,
+  "solids": 58
+ }
+}

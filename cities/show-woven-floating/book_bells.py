@@ -142,8 +142,8 @@ def tower(P, r, h, pattern, seed, lean):
     z = h*.60
     q = T.mid(z/h)
     k = T.radius(z)-.05
-    m.poly(P.wood.mat, [q+W.spin(a)*k+[0, 0, z] for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)], [(math.cos(a)*k/2, P.wood.v("board1", .5+.45*math.sin(a))) for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)], .8)
-    m.poly(P.wood.mat, [q+W.spin(a)*k+[0, 0, z-.08] for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)][::-1], [(math.cos(a)*k/2, P.wood.v("board1", .5+.45*math.sin(a))) for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)][::-1], .5)
+    from shapely import Polygon
+    cover.boards_over(m, Polygon([(q+W.spin(a)*k)[:2] for a in np.linspace(gap*1.3, TAU-gap*1.3, 12)]), (1, 0), z, P.wood, w=.24, seed=seed)
     m.solid(q+[-.25, 0, z-.05], (k*1.4, k*1.7, .10))
     m.add(works.ladder(z, P.wood, P.fibre), (T.at(0, 0)[0]-.35, 0, 0), TAU/4)
     for i in range(1, 9):
@@ -205,8 +205,8 @@ def tower_room():
     r.day("window-b", (-1.45, .7, 2.0), 4., .7)
     lots(r, "shelf", ("books", "charts", "scholar"), "mission books they have finished with, some with a lesson in them", "for sale")
     r.goods("tea", dict(on="table"), "household", ITEMS["scholar"], "a pen, ink, an open book and a cup gone cold", "some")
-    r.by_wall("chest", "scroll chest", -.62, "scrolls of calm and of fear, written while the buyer waits")
-    r.by_wall("jar", "tall jar", -2.36, "lamp oil")
+    r.stand("chest", "small lidded basket", -.42, "scrolls of calm and of fear, written while the buyer waits", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
+    r.stand("jar", "tall jar", -2.66, "lamp oil", 2.2, keep=[(.95, .72, 1.0)], inner=1.2)
     r.left = [dict(id="floor", at="zone:A", why="a guest who comes in wet stands here and is turned back")]
     r.gives = [dict(kind="service", what="old books, some of which teach a skill, and scrolls written out while the buyer waits", new=True)]
     r.people = [dict(who="the scholar", at="table", side="back", does="reads")]
@@ -287,11 +287,11 @@ def rider_room():
     r.lamp(F.lamp(P, "rope", .5, 6), spin(a1+1.9) @ np.array([rl-1.0, 0, 0])+[0, 0, zl+2.3], 0., "lamp2")
     r.add(F.strings(P, 9, 1.5, 1.9, 5, "bell"), (0, .2, 5.2), .6)
     r.goods("paint", dict(on="paint-table"), "tools", ITEMS["scholar"][:1]+ITEMS["bowls"], "bowls of colour, ink and beakers of oil", "full")
-    r.by_wall("jar1", "tall jar", -2.33, "red, ground in oil")
-    r.by_wall("jar2", "wide jar", -2.02, "blue, ground in oil")
-    r.by_wall("basket", "deep basket", -.95, "eels for tonight")
-    r.by_wall("masks", "wicker basket", -1.16, "wooden faces for the riders and the dancers")
-    r.by_wall("jar3", "murk jar", 2.30, "rain water: paint wants no lake in it", start=(0, 0))
+    r.stand("jar1", "tall jar", -2.33, "red, ground in oil", 4.3, keep=[(0, 0, 1.2)], inner=2.)
+    r.stand("jar2", "wide jar", -2.02, "blue, ground in oil", 4.3, keep=[(0, 0, 1.2)], inner=2.)
+    r.stand("basket", "deep basket", -.78, "eels for tonight", 4.3, keep=[(0, 0, 1.2)], inner=2.)
+    r.stand("masks", "wicker basket", -1.10, "wooden faces for the riders and the dancers", 4.3, keep=[(0, 0, 1.2)], inner=2.)
+    r.stand("jar3", "murk jar", 2.30, "rain water: paint wants no lake in it", 4.3, keep=[(0, 0, 1.2)], inner=2.)
     r.day("stripes", (0, 1.2, 4.6), 6.5, .8, what="the day between the rafts")
     r.left = [dict(id="floor", at="zone:A", why="rafts are carried in here and stood round the fire while their paint dries")]
     r.gives = [dict(kind="service", what="painted masks, a few with a charm against fear or poison", new=True), dict(kind="treasure", what="the painter's hood, given for finding the dead rider's raft", new=True)]

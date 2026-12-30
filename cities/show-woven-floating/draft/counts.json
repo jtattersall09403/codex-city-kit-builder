@@ -1,0 +1,26 @@
+{
+ "anchor": [
+  0.0,
+  0.0
+ ],
+ "placements": 213,
+ "models": 172,
+ "sheets": 11,
+ "rooms": 12,
+ "doors": 10,
+ "triangles": {
+  "reed-island": 178126,
+  "book-bells": 123541,
+  "leviathan-camp": 78765,
+  "lantern-inn": 80488,
+  "tower-and-shell": 134481
+ },
+ "draws": {
+  "reed-island": 134,
+  "book-bells": 106,
+  "leviathan-camp": 74,
+  "lantern-inn": 77,
+  "tower-and-shell": 78
+ },
+ "solids": 1849
+}

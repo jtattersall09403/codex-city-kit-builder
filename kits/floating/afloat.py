@@ -105,6 +105,24 @@ def laid(m, P, shape, z, age=.25, seed=0, size=1.9, loose=.5, walk=None):
                         cover.fringe(m, V(*s, h+.012), V(*t, h+.012), V(*u, -.03), .40, Z, P.fibre, tone*1.04, g, lift=.006)
 
 
+def round_floor(m, P, R, wells=(), age=.25, seed=0, mat=None):
+    """A round room's floor of cut reed with wells through it, solid; mat: the radius of a round mat laid where there is no well."""
+    s = Point(0, 0).buffer(R+.12, quad_segs=7)
+    for q in wells:
+        s = s-Point(*q).buffer(WELL+.02, quad_segs=4)
+    laid(m, P, s, 0., age, seed, 1.7)
+    for q in collide.convex_parts(s):
+        r = np.array(q.exterior.coords)[:-1, :2]
+        m.hull(np.array([[*p, z] for p in r for z in (0, -.4)]))
+    for i, q in enumerate(wells):
+        m.add(well(P, seed=seed+i, age=age), (*q, 0))
+    if mat:
+        from woven import round_mat
+        n = Mesh()
+        round_mat(n, P, mat[1], .022, .1, seed)
+        m.add(n, (*mat[0], 0))
+
+
 def _loop(ring, z, step=.9):
     q = np.array(ring, float)
     q = np.r_[q, q[:1]]
@@ -272,7 +290,7 @@ def bridge(P, l=5., w=1.35, rise=.75, seed=0, age=.2, z0=DECK, z1=DECK, rail=Tru
     arc = lambda x: z0+(z1-z0)*np.clip(x/l, 0, 1)+rise*max(0, 1-(2*x/l-1)**2) if 0 <= x <= l else (z0 if x < 0 else z1)
     for s in (-1, 1):
         for d, r, c in ((0, .17, 1.), (-.24, .15, .8)):
-            cover.bundle(m, [V(x, s*(w/2+.03), arc(x)+.02+d*min(1, max(.0, min(x, l-x)+.4))) for x in X], r, P.fibre, tie=.72, sides=6, seed=seed+s, col=P.age(age)*c, rope=.016, brush=(d == 0, d == 0))
+            cover.bundle(m, [V(x, s*(w/2+.03), arc(x)+.02+d*min(1, max(.0, min(x, l-x)+.4))) for x in X], r, P.fibre, tie=.72, sides=6, seed=seed+s, col=P.age(age)*c, rope=.016 if d == 0 else 0, brush=(d == 0, d == 0))
     n = round(l/.42)
     for i in range(n+1):
         x = l*i/n

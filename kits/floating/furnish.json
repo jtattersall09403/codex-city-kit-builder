@@ -1,0 +1,1428 @@
+{
+ "about": "How each people of this kit furnishes each kind of room and space. `always` stands in every one; `of` says how many of `choose` go with it. kits/woven-reed/sets.py draws a room from it. Written by kits/woven-reed/write_sets.py.",
+ "peoples": {
+  "three-waters": {
+   "kit": "floating",
+   "colours": [
+    "straw gold where it is new",
+    "grey where it is old",
+    "white shell",
+    "one dyed cloth to a mast, red or ochre"
+   ],
+   "never": [
+    "stone",
+    "a chair",
+    "a painted wall"
+   ],
+   "habits": [
+    "They sit on the floor or on bundles, and eat from tables a hand and a half high.",
+    "Beds and benches stand along the walls and the middle stays open.",
+    "A well is in the floor of every hall and by every door, with a creel or a lid beside it.",
+    "Each family hangs its own weaving where it sits.",
+    "Lamps hang low, and on the water lower still."
+   ],
+   "rooms": {
+    "hall": {
+     "always": [
+      "great hearth",
+      "well",
+      "water by the door"
+     ],
+     "choose": [
+      "wall of baskets",
+      "nets on the wall",
+      "smoke overhead",
+      "strings",
+      "hung shelf",
+      "stores",
+      "long meal",
+      "music"
+     ],
+     "of": [
+      5,
+      7
+     ]
+    },
+    "home": {
+     "always": [
+      "low meal",
+      "bed by the wall"
+     ],
+     "choose": [
+      "hearth",
+      "hammock",
+      "hung shelf",
+      "stores",
+      "strings",
+      "well",
+      "wall of baskets",
+      "water by the door"
+     ],
+     "of": [
+      3,
+      5
+     ]
+    },
+    "inn": {
+     "always": [
+      "great hearth",
+      "bunk between ribs",
+      "counter of food"
+     ],
+     "choose": [
+      "low meal",
+      "stores",
+      "smoke overhead",
+      "hammock",
+      "ring of shelves",
+      "great lamp"
+     ],
+     "of": [
+      3,
+      4
+     ]
+    },
+    "shop": {
+     "always": [
+      "dart bench",
+      "stores"
+     ],
+     "choose": [
+      "hung shelf",
+      "strings",
+      "nets on the wall",
+      "water by the door",
+      "low meal"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "workshop": {
+     "always": [
+      "jeweller's bench",
+      "ledge and water"
+     ],
+     "choose": [
+      "hung shelf",
+      "strings",
+      "bed by the wall",
+      "stores",
+      "reader's place"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "cook-house": {
+     "always": [
+      "great hearth",
+      "long meal",
+      "smoke overhead"
+     ],
+     "choose": [
+      "stores",
+      "hung shelf",
+      "water by the door"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "yard": {
+     "always": [
+      "drying yard",
+      "mending place"
+     ],
+     "choose": [
+      "stall",
+      "reed for the next laying",
+      "boat being bound",
+      "strings"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "landing": {
+     "always": [
+      "moored boats",
+      "lamps on the water"
+     ],
+     "choose": [
+      "stall",
+      "mending place",
+      "drying yard",
+      "gardens"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "under the town": {
+     "always": [
+      "under the floor"
+     ],
+     "choose": [
+      "moored boats"
+     ],
+     "of": [
+      0,
+      1
+     ]
+    }
+   }
+  },
+  "agaceph": {
+   "kit": "floating",
+   "colours": [
+    "red, teal, ochre, violet, blue and bone in flat planes with a dark line between",
+    "pale boards",
+    "clay"
+   ],
+   "never": [
+    "a sign that tells a stranger what is here",
+    "bare walls",
+    "two screens of one pattern"
+   ],
+   "habits": [
+    "Something painted stands across the first view from every door.",
+    "Books go round the wall and one seat stands before them: a room has one reader.",
+    "Clay bells hang where a stranger must brush them.",
+    "Paint and ink are in reach of every table.",
+    "What is worn out is painted again and never thrown away."
+   ],
+   "rooms": {
+    "library": {
+     "always": [
+      "round shelves",
+      "reader's place"
+     ],
+     "choose": [
+      "bell strings",
+      "water by the door",
+      "stores",
+      "painted screen"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "home": {
+     "always": [
+      "painted screen",
+      "bed by the wall",
+      "low meal"
+     ],
+     "choose": [
+      "round shelves",
+      "bell strings",
+      "hung shelf",
+      "paint bench",
+      "stores"
+     ],
+     "of": [
+      2,
+      4
+     ]
+    },
+    "hall": {
+     "always": [
+      "hearth",
+      "rafts of the dead",
+      "paint bench"
+     ],
+     "choose": [
+      "ring of shelves",
+      "bell strings",
+      "painted screen",
+      "stores",
+      "bed by the wall",
+      "low meal"
+     ],
+     "of": [
+      3,
+      5
+     ]
+    },
+    "shop": {
+     "always": [
+      "painted screen",
+      "round shelves"
+     ],
+     "choose": [
+      "reader's place",
+      "bell strings",
+      "low meal",
+      "stores"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    },
+    "landing": {
+     "always": [
+      "painted screen",
+      "moored boats"
+     ],
+     "choose": [
+      "stall",
+      "bell strings",
+      "lamps on the water",
+      "rafts of the dead",
+      "gardens"
+     ],
+     "of": [
+      2,
+      3
+     ]
+    }
+   }
+  }
+ },
+ "groups": {
+  "bed by the wall": {
+   "group": "bed by the wall",
+   "rows": [
+    {
+     "made": "fittings.berth"
+    },
+    {
+     "piece": "small lidded basket",
+     "stands": "at its foot"
+    }
+   ]
+  },
+  "bell strings": {
+   "group": "bell strings",
+   "rows": [
+    {
+     "made": "fittings.strings",
+     "what": "bell"
+    }
+   ]
+  },
+  "boat being bound": {
+   "group": "boat being bound",
+   "rows": [
+    {
+     "made": "afloat.boat",
+     "stands": "up on the reed"
+    },
+    {
+     "made": "fields.sheaves",
+     "small": true
+    }
+   ]
+  },
+  "bunk between ribs": {
+   "group": "bunk between ribs",
+   "rows": [
+    {
+     "made": "fittings.berth",
+     "width": 0.84
+    },
+    {
+     "made": "fittings.curtain",
+     "stands": "across the room past the last bunk",
+     "some": 0.5
+    }
+   ]
+  },
+  "counter of food": {
+   "group": "counter of food",
+   "rows": [
+    {
+     "made": "fittings.counter",
+     "lot": [
+      "dry food",
+      "drink"
+     ],
+     "amount": "full"
+    },
+    {
+     "piece": "wide jar",
+     "stands": "behind it"
+    }
+   ]
+  },
+  "dart bench": {
+   "group": "dart bench",
+   "rows": [
+    {
+     "made": "fittings.counter",
+     "lot": "darts and poison",
+     "amount": "full"
+    },
+    {
+     "piece": "deep basket",
+     "stands": "at its end"
+    }
+   ]
+  },
+  "drying yard": {
+   "group": "drying yard",
+   "rows": [
+    {
+     "made": "fittings.rack",
+     "count": [
+      1,
+      3
+     ]
+    },
+    {
+     "made": "fittings.drying_mat",
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "piece": [
+      "wide basket",
+      "wicker basket"
+     ],
+     "count": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "gardens": {
+   "group": "gardens",
+   "rows": [
+    {
+     "made": "afloat.bed",
+     "count": [
+      1,
+      4
+     ]
+    },
+    {
+     "made": "afloat.plank"
+    }
+   ]
+  },
+  "great hearth": {
+   "group": "great hearth",
+   "rows": [
+    {
+     "made": "fittings.hearth",
+     "size": 0.74,
+     "fire": "hearth"
+    },
+    {
+     "made": "fittings.bench",
+     "count": [
+      3,
+      4
+     ],
+     "stands": "in two rows along the way"
+    }
+   ]
+  },
+  "great lamp": {
+   "group": "great lamp",
+   "rows": [
+    {
+     "made": "show: great_lamp",
+     "stands": "in the middle, and nothing hung on the walls"
+    }
+   ]
+  },
+  "hammock": {
+   "group": "hammock",
+   "rows": [
+    {
+     "made": "fittings.hammock",
+     "stands": "between two ribs, 1.1 m up"
+    },
+    {
+     "piece": "deep basket",
+     "stands": "under its foot"
+    }
+   ]
+  },
+  "hearth": {
+   "group": "hearth",
+   "rows": [
+    {
+     "made": "fittings.hearth",
+     "fire": "cook"
+    },
+    {
+     "made": "fittings.bench",
+     "count": [
+      2,
+      3
+     ],
+     "stands": "round it, 1.7 m off"
+    }
+   ]
+  },
+  "hung shelf": {
+   "group": "hung shelf",
+   "rows": [
+    {
+     "made": "fittings.hung_shelf",
+     "tiers": 2,
+     "lot": [
+      "bowls",
+      "keepsakes",
+      "reed craft",
+      "dry food"
+     ],
+     "amount": "some"
+    }
+   ]
+  },
+  "jeweller's bench": {
+   "group": "jeweller's bench",
+   "rows": [
+    {
+     "made": "fittings.low_table",
+     "h": 0.66,
+     "lot": "pearl",
+     "amount": "full"
+    },
+    {
+     "piece": "small wide basket",
+     "stands": "at its foot: waste shell"
+    }
+   ]
+  },
+  "lamps on the water": {
+   "group": "lamps on the water",
+   "rows": [
+    {
+     "made": "fittings.float_lamp",
+     "count": [
+      2,
+      4
+     ],
+     "stands": "10 m apart, where a boat turns"
+    }
+   ]
+  },
+  "ledge and water": {
+   "group": "ledge and water",
+   "rows": [
+    {
+     "made": "fittings.ledge"
+    },
+    {
+     "piece": "fish basket",
+     "stands": "on the lip"
+    }
+   ]
+  },
+  "long meal": {
+   "group": "long meal",
+   "rows": [
+    {
+     "made": "fittings.low_table",
+     "lot": "bowls",
+     "amount": "full"
+    },
+    {
+     "piece": "rush rug",
+     "stands": "before it"
+    }
+   ]
+  },
+  "low meal": {
+   "group": "low meal",
+   "rows": [
+    {
+     "made": "fittings.low_table",
+     "round": true,
+     "lot": "supper",
+     "amount": "full"
+    },
+    {
+     "piece": "small rug",
+     "stands": "one side of it"
+    }
+   ]
+  },
+  "mending place": {
+   "group": "mending place",
+   "rows": [
+    {
+     "made": "fittings.net"
+    },
+    {
+     "made": "fittings.bench"
+    },
+    {
+     "piece": [
+      "rope coil",
+      "small wide basket"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "moored boats": {
+   "group": "moored boats",
+   "rows": [
+    {
+     "made": "afloat.boat",
+     "count": [
+      1,
+      3
+     ],
+     "age": [
+      0.1,
+      0.7
+     ]
+    },
+    {
+     "made": "afloat.moor",
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "music": {
+   "group": "music",
+   "rows": [
+    {
+     "made": "fittings.low_table",
+     "round": true,
+     "lot": "music",
+     "amount": "few"
+    }
+   ]
+  },
+  "nets on the wall": {
+   "group": "nets on the wall",
+   "rows": [
+    {
+     "piece": "net and snare rail",
+     "hung": 1.35
+    },
+    {
+     "made": "fittings.net",
+     "posts": false
+    }
+   ]
+  },
+  "paint bench": {
+   "group": "paint bench",
+   "rows": [
+    {
+     "made": "fittings.low_table",
+     "lot": "colour",
+     "amount": "full"
+    },
+    {
+     "piece": [
+      "tall jar",
+      "wide jar"
+     ],
+     "count": [
+      2,
+      3
+     ],
+     "stands": "at its end: colour, ground in oil"
+    }
+   ]
+  },
+  "painted screen": {
+   "group": "painted screen",
+   "rows": [
+    {
+     "made": "paint.panel",
+     "stands": "1 m off a wall, a bed or a store behind it"
+    }
+   ]
+  },
+  "rafts of the dead": {
+   "group": "rafts of the dead",
+   "rows": [
+    {
+     "made": "paint.blade",
+     "count": [
+      3,
+      6
+     ],
+     "stands": "on end against the frame, bow up"
+    }
+   ]
+  },
+  "reader's place": {
+   "group": "reader's place",
+   "rows": [
+    {
+     "made": "fittings.round_desk",
+     "lot": "books",
+     "amount": "some"
+    },
+    {
+     "piece": "woven chair",
+     "stands": "at it"
+    }
+   ]
+  },
+  "reed for the next laying": {
+   "group": "reed for the next laying",
+   "rows": [
+    {
+     "made": "fields.sheaves"
+    },
+    {
+     "made": "fields.stook",
+     "count": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  "ring of shelves": {
+   "group": "ring of shelves",
+   "rows": [
+    {
+     "made": "fittings.ring_shelf",
+     "rail": 0.9
+    },
+    {
+     "made": "fittings.round_stair"
+    },
+    {
+     "made": "fittings.berth",
+     "count": [
+      3,
+      5
+     ],
+     "stands": "on it"
+    }
+   ]
+  },
+  "round shelves": {
+   "group": "round shelves",
+   "rows": [
+    {
+     "made": "fittings.round_shelf",
+     "lot": [
+      "books",
+      "charts",
+      "curios"
+     ],
+     "amount": "full"
+    }
+   ]
+  },
+  "smoke overhead": {
+   "group": "smoke overhead",
+   "rows": [
+    {
+     "piece": [
+      "hanging fish",
+      "drying net",
+      "resin strings"
+     ],
+     "over": "the hearth",
+     "foot": 2.0,
+     "count": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "stall": {
+   "group": "stall",
+   "rows": [
+    {
+     "made": "fittings.shade"
+    },
+    {
+     "made": "fittings.counter",
+     "lot": [
+      "darts and poison",
+      "raw fish",
+      "reed craft"
+     ],
+     "amount": "full"
+    },
+    {
+     "piece": [
+      "deep basket",
+      "murk jar",
+      "stack of small casks"
+     ],
+     "count": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "stores": {
+   "group": "stores",
+   "rows": [
+    {
+     "piece": [
+      "murk jar",
+      "tall jar",
+      "wide jar"
+     ],
+     "count": [
+      1,
+      2
+     ]
+    },
+    {
+     "piece": [
+      "tied sack",
+      "wicker basket",
+      "deep basket",
+      "wide basket"
+     ],
+     "count": [
+      2,
+      3
+     ]
+    }
+   ],
+   "stands": "along a wall, touching"
+  },
+  "strings": {
+   "group": "strings",
+   "rows": [
+    {
+     "made": "fittings.strings",
+     "what": "shell"
+    }
+   ]
+  },
+  "under the floor": {
+   "group": "under the floor",
+   "rows": [
+    {
+     "made": "afloat.under"
+    },
+    {
+     "made": "afloat.hung_net",
+     "count": [
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  "wall of baskets": {
+   "group": "wall of baskets",
+   "rows": [
+    {
+     "piece": "flat basket",
+     "hung": 1.35
+    },
+    {
+     "piece": "woven star",
+     "hung": 1.5
+    }
+   ],
+   "stands": "0.5 m apart on one wall"
+  },
+  "water by the door": {
+   "group": "water by the door",
+   "rows": [
+    {
+     "piece": "murk jar"
+    },
+    {
+     "piece": "wide basket"
+    }
+   ]
+  },
+  "well": {
+   "group": "well",
+   "rows": [
+    {
+     "made": "afloat.well"
+    },
+    {
+     "made": "fittings.creel",
+     "stands": "beside it"
+    }
+   ]
+  }
+ },
+ "lots": {
+  "books": [
+   {
+    "id": "Skyrim.esm:01ACB9",
+    "name": "book",
+    "size": [
+     0.27,
+     0.33,
+     0.06
+    ]
+   },
+   {
+    "id": "Skyrim.esm:04C3C6",
+    "name": "ink",
+    "size": [
+     0.11,
+     0.11,
+     0.12
+    ]
+   },
+   {
+    "id": "Skyrim.esm:04C3C8",
+    "name": "pen",
+    "size": [
+     0.01,
+     0.45,
+     0.08
+    ]
+   },
+   {
+    "id": "Skyrim.esm:0B9BE0",
+    "name": "candle",
+    "size": [
+     0.22,
+     0.22,
+     0.17
+    ]
+   }
+  ],
+  "bowls": [
+   {
+    "id": "ArgonianLakeHouse.esl:00000C",
+    "name": "bowl",
+    "size": [
+     0.45,
+     0.45,
+     0.05
+    ]
+   },
+   {
+    "id": "ArgonianLakeHouse.esl:000009",
+    "name": "dish",
+    "size": [
+     0.57,
+     0.56,
+     0.05
+    ]
+   },
+   {
+    "id": "ArgonianLakeHouse.esl:00000B",
+    "name": "beaker",
+    "size": [
+     0.16,
+     0.16,
+     0.14
+    ]
+   },
+   {
+    "id": "Skyrim.esm:0B9BDC",
+    "name": "beaker",
+    "size": [
+     0.16,
+     0.16,
+     0.14
+    ]
+   },
+   {
+    "id": "Skyrim.esm:03199A",
+    "name": "bowl",
+    "size": [
+     0.35,
+     0.35,
+     0.11
+    ]
+   }
+  ],
+  "charts": [
+   {
+    "id": "King of the Murkmire.esp:0F26BF",
+    "name": "chart",
+    "size": [
+     0.47,
+     0.24,
+     0.19
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0F26C3",
+    "name": "chart",
+    "size": [
+     0.48,
+     0.46,
+     0.23
+    ]
+   },
+   {
+    "id": "Skyrim.esm:01ACB9",
+    "name": "book",
+    "size": [
+     0.27,
+     0.33,
+     0.06
+    ]
+   }
+  ],
+  "colour": [
+   {
+    "id": "Skyrim.esm:04C3C6",
+    "name": "ink",
+    "size": [
+     0.11,
+     0.11,
+     0.12
+    ]
+   },
+   {
+    "id": "ArgonianLakeHouse.esl:00000C",
+    "name": "bowl",
+    "size": [
+     0.45,
+     0.45,
+     0.05
+    ]
+   },
+   {
+    "id": "ArgonianLakeHouse.esl:00000B",
+    "name": "beaker",
+    "size": [
+     0.16,
+     0.16,
+     0.14
+    ]
+   },
+   {
+    "id": "Journey to Baan Malur.esp:0D0B68",
+    "name": "ink",
+    "size": [
+     0.11,
+     0.11,
+     0.12
+    ]
+   }
+  ],
+  "curios": [
+   {
+    "id": "Skyrim.esm:0319E4",
+    "name": "skull",
+    "size": [
+     0.41,
+     0.61,
+     0.69
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0F7AE8",
+    "name": "amber spriggan doll",
+    "size": [
+     0.2,
+     0.35,
+     0.09
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0B7A9B",
+    "name": "shell",
+    "size": [
+     0.25,
+     0.3,
+     0.28
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+    "name": "turtle young shell",
+    "size": [
+     0.63,
+     0.88,
+     0.52
+    ]
+   }
+  ],
+  "darts and poison": [
+   {
+    "id": "Skyrim.esm:0F2014",
+    "name": "bottle",
+    "size": [
+     0.2,
+     0.19,
+     0.4
+    ]
+   },
+   {
+    "id": "Skyrim.esm:0F2012",
+    "name": "bottle",
+    "size": [
+     0.25,
+     0.24,
+     0.36
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0A3262",
+    "name": "resin",
+    "size": [
+     0.22,
+     0.22,
+     0.38
+    ]
+   },
+   {
+    "id": "Journey to Baan Malur.esp:0A91A4",
+    "name": "mortar",
+    "size": [
+     0.21,
+     0.2,
+     0.16
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:440029",
+    "name": "ripper eel egg",
+    "size": [
+     0.08,
+     0.1,
+     0.08
+    ]
+   }
+  ],
+  "drink": [
+   {
+    "id": "Skyrim.esm:0C5348",
+    "name": "ewer",
+    "size": [
+     0.2,
+     0.19,
+     0.42
+    ]
+   },
+   {
+    "id": "Skyrim.esm:03133C",
+    "name": "food wine bottle",
+    "size": [
+     0.2,
+     0.19,
+     0.43
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:64C0F6",
+    "name": "drink theilul",
+    "size": [
+     0.22,
+     0.22,
+     0.3
+    ]
+   },
+   {
+    "id": "Journey to Baan Malur.esp:23631B",
+    "name": "potent shein",
+    "size": [
+     0.23,
+     0.23,
+     0.35
+    ]
+   }
+  ],
+  "dry food": [
+   {
+    "id": "King of the Murkmire.esp:005C43",
+    "name": "saltrice flatbread",
+    "size": [
+     0.32,
+     0.46,
+     0.08
+    ]
+   },
+   {
+    "id": "Skyrim.esm:106E1A",
+    "name": "critter pond fish ingredient",
+    "size": [
+     0.11,
+     0.28,
+     0.04
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:005C40",
+    "name": "saltrice noodles",
+    "size": [
+     0.18,
+     0.18,
+     0.11
+    ]
+   },
+   {
+    "id": "Skyrim.esm:064B41",
+    "name": "potato",
+    "size": [
+     0.17,
+     0.27,
+     0.16
+    ]
+   }
+  ],
+  "keepsakes": [
+   {
+    "id": "King of the Murkmire.esp:19DFC9",
+    "name": "doll turtle",
+    "size": [
+     0.24,
+     0.38,
+     0.15
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:098ECC",
+    "name": "saxhleel bone flute",
+    "size": [
+     0.06,
+     0.55,
+     0.06
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0B7A9B",
+    "name": "shell",
+    "size": [
+     0.25,
+     0.3,
+     0.28
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "name": "turtle shell",
+    "size": [
+     0.31,
+     0.39,
+     0.11
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0A3268",
+    "name": "doll spriggan",
+    "size": [
+     0.21,
+     0.37,
+     0.16
+    ]
+   }
+  ],
+  "music": [
+   {
+    "id": "Skyrim.esm:0DABA9",
+    "name": "drum",
+    "size": [
+     0.49,
+     0.49,
+     0.45
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:098ECC",
+    "name": "saxhleel bone flute",
+    "size": [
+     0.06,
+     0.55,
+     0.06
+    ]
+   },
+   {
+    "id": "Skyrim.esm:105177",
+    "name": "flute",
+    "size": [
+     0.06,
+     0.55,
+     0.07
+    ]
+   }
+  ],
+  "pearl": [
+   {
+    "id": "Skyrim.esm:0EBA03",
+    "name": "food clam meat",
+    "size": [
+     0.12,
+     0.14,
+     0.04
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:0B7A9B",
+    "name": "shell",
+    "size": [
+     0.25,
+     0.3,
+     0.28
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:0FA8E5",
+    "name": "oyster meat",
+    "size": [
+     0.12,
+     0.14,
+     0.04
+    ]
+   },
+   {
+    "id": "ArgonianLakeHouse.esl:00000C",
+    "name": "bowl",
+    "size": [
+     0.45,
+     0.45,
+     0.05
+    ]
+   }
+  ],
+  "raw fish": [
+   {
+    "id": "King of the Murkmire.esp:08EAE5",
+    "name": "argonia fresh trodh",
+    "size": [
+     0.31,
+     0.79,
+     0.23
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:85C5A2",
+    "name": "red snapper meat",
+    "size": [
+     0.13,
+     0.13,
+     0.03
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:445196",
+    "name": "trogfish meat",
+    "size": [
+     0.13,
+     0.13,
+     0.03
+    ]
+   },
+   {
+    "id": "Skyrim.esm:106E18",
+    "name": "critter pond fish ingredient",
+    "size": [
+     0.11,
+     0.28,
+     0.04
+    ]
+   },
+   {
+    "id": "Skyrim.esm:0EBA03",
+    "name": "food clam meat",
+    "size": [
+     0.12,
+     0.14,
+     0.04
+    ]
+   }
+  ],
+  "reed craft": [
+   {
+    "id": "King of the Murkmire.esp:080CB0",
+    "name": "resin",
+    "size": [
+     0.46,
+     0.47,
+     0.17
+    ]
+   },
+   {
+    "id": "Skyrim.esm:03AD68",
+    "name": "tusk",
+    "size": [
+     0.14,
+     0.67,
+     0.21
+    ]
+   },
+   {
+    "id": "Skyrim.esm:06BC04",
+    "name": "teeth",
+    "size": [
+     0.16,
+     0.18,
+     0.05
+    ]
+   },
+   {
+    "id": "Skyrim.esm:01397E",
+    "name": "iron dagger",
+    "size": [
+     0.13,
+     0.41,
+     0.07
+    ]
+   }
+  ],
+  "supper": [
+   {
+    "id": "Journey to Baan Malur.esp:1E4816",
+    "name": "saltrice porridge",
+    "size": [
+     0.26,
+     0.26,
+     0.09
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:85C5A4",
+    "name": "red snapper meat cooked",
+    "size": [
+     0.2,
+     0.26,
+     0.03
+    ]
+   },
+   {
+    "id": "King of the Murkmire.esp:005C43",
+    "name": "saltrice flatbread",
+    "size": [
+     0.32,
+     0.46,
+     0.08
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:36F36A",
+    "name": "turtle soup",
+    "size": [
+     0.18,
+     0.18,
+     0.09
+    ]
+   },
+   {
+    "id": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+    "name": "trogfish meat cooked",
+    "size": [
+     0.2,
+     0.26,
+     0.03
+    ]
+   }
+  ]
+ }
+}

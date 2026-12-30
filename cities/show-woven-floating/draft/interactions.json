@@ -1,0 +1,640 @@
+[
+ {
+  "id": "moot-hall",
+  "slot": "moot-hall",
+  "building": "MootHall",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "pos": [
+   -28.6,
+   -275.5,
+   43.4
+  ],
+  "turn": -0.28,
+  "middle": [
+   -28.6,
+   -275.5,
+   117.6
+  ],
+  "arrival": [
+   0.4,
+   -376.4,
+   43.4
+  ],
+  "facing": -0.28,
+  "what": "the moot hall's door",
+  "partner": "moot-hall/in"
+ },
+ {
+  "id": "reed-home",
+  "slot": "reed-home",
+  "building": "ReedHome",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "pos": [
+   1252.5,
+   -565.0,
+   43.4
+  ],
+  "turn": 1.1624,
+  "middle": [
+   1252.5,
+   -565.0,
+   117.6
+  ],
+  "arrival": [
+   1156.1,
+   -606.7,
+   43.4
+  ],
+  "facing": 1.1624,
+  "what": "the family's door",
+  "partner": "reed-home/in"
+ },
+ {
+  "id": "moot-hall/in",
+  "slot": "moot-hall/in",
+  "building": "MootRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "room": "rooms/MootRoom",
+  "pos": [
+   0.0,
+   -413.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -413.0,
+   74.2
+  ],
+  "arrival": [
+   -0.0,
+   -336.0,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the island",
+  "partner": "moot-hall"
+ },
+ {
+  "id": "reed-home/in",
+  "slot": "reed-home/in",
+  "building": "HomeRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "room": "rooms/HomeRoom",
+  "pos": [
+   0.0,
+   -142.7,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -142.7,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -65.7,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the island",
+  "partner": "reed-home"
+ },
+ {
+  "id": "read-tower",
+  "slot": "read-tower",
+  "building": "TowerRead",
+  "kind": "entry",
+  "key": "ARGWfLeafPaint",
+  "pos": [
+   13543.6,
+   -398.3,
+   32.2
+  ],
+  "turn": -0.4208,
+  "middle": [
+   13543.6,
+   -398.3,
+   106.4
+  ],
+  "arrival": [
+   13586.5,
+   -494.2,
+   32.2
+  ],
+  "facing": -0.4208,
+  "what": "the reader's door",
+  "partner": "read-tower/in"
+ },
+ {
+  "id": "rider-hall",
+  "slot": "rider-hall",
+  "building": "RiderHall",
+  "kind": "entry",
+  "key": "ARGWfLeafPaint",
+  "pos": [
+   13836.7,
+   364.3,
+   32.2
+  ],
+  "turn": 0.1792,
+  "middle": [
+   13836.7,
+   364.3,
+   106.4
+  ],
+  "arrival": [
+   13818.0,
+   261.0,
+   32.2
+  ],
+  "facing": 0.1792,
+  "what": "the riders' door",
+  "partner": "rider-hall/in"
+ },
+ {
+  "id": "read-tower/in",
+  "slot": "read-tower/in",
+  "building": "TowerRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafPaint",
+  "room": "rooms/TowerRoom",
+  "pos": [
+   0.0,
+   -133.7,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -133.7,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -56.7,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the raft",
+  "partner": "read-tower"
+ },
+ {
+  "id": "tower-hatch",
+  "slot": "tower-hatch",
+  "building": "TowerRoom",
+  "kind": "trap",
+  "key": "ARGWfLeafHatch",
+  "room": "rooms/TowerRoom",
+  "pos": [
+   66.5,
+   50.4,
+   4.2
+  ],
+  "turn": 2.2124,
+  "middle": [
+   66.5,
+   50.4,
+   78.4
+  ],
+  "arrival": [
+   128.2,
+   4.3,
+   4.2
+  ],
+  "facing": 2.2124,
+  "what": "down to the bell",
+  "partner": "bell-sleeve"
+ },
+ {
+  "id": "bell-sleeve",
+  "slot": "bell-sleeve",
+  "building": "BellRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafPaint",
+  "room": "rooms/BellRoom",
+  "pos": [
+   0.0,
+   -128.6,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -128.6,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -51.6,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "up the ladder to the tower",
+  "partner": "tower-hatch"
+ },
+ {
+  "id": "rider-hall/in",
+  "slot": "rider-hall/in",
+  "building": "RiderRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafPaint",
+  "room": "rooms/RiderRoom",
+  "pos": [
+   0.0,
+   -244.3,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -244.3,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -167.3,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the deck",
+  "partner": "rider-hall"
+ },
+ {
+  "id": "rib-hall",
+  "slot": "rib-hall",
+  "building": "BeastHouse",
+  "kind": "entry",
+  "key": "ARGWfLeafSkin",
+  "pos": [
+   -577.2,
+   13978.4,
+   42.0
+  ],
+  "turn": 1.0371,
+  "middle": [
+   -577.2,
+   13978.4,
+   116.2
+  ],
+  "arrival": [
+   -667.5,
+   13925.0,
+   42.0
+  ],
+  "facing": 1.0371,
+  "what": "the door in the beast's neck",
+  "partner": "rib-hall/in"
+ },
+ {
+  "id": "hunters-hut",
+  "slot": "hunters-hut",
+  "building": "HuntersHut",
+  "kind": "entry",
+  "key": "ARGWfLeafSkin",
+  "pos": [
+   580.5,
+   14028.8,
+   35.0
+  ],
+  "turn": 1.2124,
+  "middle": [
+   580.5,
+   14028.8,
+   109.2
+  ],
+  "arrival": [
+   482.2,
+   13991.9,
+   35.0
+  ],
+  "facing": 1.2124,
+  "what": "the hunters' door",
+  "partner": "hunters-hut/in"
+ },
+ {
+  "id": "rib-hall/in",
+  "slot": "rib-hall/in",
+  "building": "RibHall",
+  "kind": "entry",
+  "key": "ARGWfLeafSkin",
+  "room": "rooms/RibHall",
+  "pos": [
+   -582.0,
+   -178.4,
+   0.0
+  ],
+  "turn": 1.0371,
+  "middle": [
+   -582.0,
+   -178.4,
+   74.2
+  ],
+  "arrival": [
+   -515.7,
+   -139.3,
+   0.0
+  ],
+  "facing": 1.0371,
+  "what": "out to the skull",
+  "partner": "rib-hall"
+ },
+ {
+  "id": "hunters-hut/in",
+  "slot": "hunters-hut/in",
+  "building": "HuntersHutRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafSkin",
+  "room": "rooms/HuntersHutRoom",
+  "pos": [
+   0.0,
+   -95.4,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -95.4,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -18.4,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the camp",
+  "partner": "hunters-hut"
+ },
+ {
+  "id": "lantern",
+  "slot": "lantern",
+  "building": "Lantern",
+  "kind": "entry",
+  "key": "ARGWfLeafAmber",
+  "pos": [
+   28000.0,
+   -333.2,
+   32.2
+  ],
+  "turn": -0.0,
+  "middle": [
+   28000.0,
+   -333.2,
+   106.4
+  ],
+  "arrival": [
+   28000.0,
+   -438.2,
+   32.2
+  ],
+  "facing": -0.0,
+  "what": "the inn's door",
+  "partner": "lantern/in"
+ },
+ {
+  "id": "lantern/in",
+  "slot": "lantern/in",
+  "building": "LanternRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafAmber",
+  "room": "rooms/LanternRoom",
+  "pos": [
+   0.0,
+   -315.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -315.0,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -238.0,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the raft",
+  "partner": "lantern"
+ },
+ {
+  "id": "inn-hatch",
+  "slot": "inn-hatch",
+  "building": "LanternRoom",
+  "kind": "trap",
+  "key": "ARGWfLeafStore",
+  "room": "rooms/LanternRoom",
+  "pos": [
+   -108.5,
+   -164.5,
+   4.2
+  ],
+  "turn": -2.4708,
+  "middle": [
+   -108.5,
+   -164.5,
+   78.4
+  ],
+  "arrival": [
+   -156.4,
+   -224.8,
+   4.2
+  ],
+  "facing": -2.4708,
+  "what": "down to the store in the hull",
+  "partner": "store-ladder"
+ },
+ {
+  "id": "store-ladder",
+  "slot": "store-ladder",
+  "building": "HullStore",
+  "kind": "entry",
+  "key": "ARGWfLeafAmber",
+  "room": "rooms/HullStore",
+  "pos": [
+   -287.0,
+   0.0,
+   0.0
+  ],
+  "turn": 1.5708,
+  "middle": [
+   -287.0,
+   0.0,
+   74.2
+  ],
+  "arrival": [
+   -210.0,
+   -0.0,
+   0.0
+  ],
+  "facing": 1.5708,
+  "what": "up the ladder to the inn",
+  "partner": "inn-hatch"
+ },
+ {
+  "id": "straw-tower",
+  "slot": "straw-tower",
+  "building": "StrawTower",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "pos": [
+   13539.0,
+   14148.7,
+   40.6
+  ],
+  "turn": -0.6208,
+  "middle": [
+   13539.0,
+   14148.7,
+   114.8
+  ],
+  "arrival": [
+   13600.1,
+   14063.3,
+   40.6
+  ],
+  "facing": -0.6208,
+  "what": "the tower's door",
+  "partner": "straw-tower/in"
+ },
+ {
+  "id": "basket-hall",
+  "slot": "basket-hall",
+  "building": "BasketHall",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "pos": [
+   14213.6,
+   13578.7,
+   73.5
+  ],
+  "turn": 2.6624,
+  "middle": [
+   14213.6,
+   13578.7,
+   147.7
+  ],
+  "arrival": [
+   14165.1,
+   13671.9,
+   73.5
+  ],
+  "facing": 2.6624,
+  "what": "the hall's door",
+  "partner": "basket-hall/in"
+ },
+ {
+  "id": "shell-dome",
+  "slot": "shell-dome",
+  "building": "ShellDome",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "pos": [
+   14635.2,
+   14279.9,
+   43.4
+  ],
+  "turn": 1.4508,
+  "middle": [
+   14635.2,
+   14279.9,
+   117.6
+  ],
+  "arrival": [
+   14530.9,
+   14267.4,
+   43.4
+  ],
+  "facing": 1.4508,
+  "what": "the small door strangers use",
+  "partner": "shell-dome/in"
+ },
+ {
+  "id": "straw-tower/in",
+  "slot": "straw-tower/in",
+  "building": "TowerHall",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "room": "rooms/TowerHall",
+  "pos": [
+   0.0,
+   -232.1,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -232.1,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -155.1,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the silt",
+  "partner": "straw-tower"
+ },
+ {
+  "id": "basket-hall/in",
+  "slot": "basket-hall/in",
+  "building": "BasketRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "room": "rooms/BasketRoom",
+  "pos": [
+   0.0,
+   -207.2,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -207.2,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -130.2,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the plank walk",
+  "partner": "basket-hall"
+ },
+ {
+  "id": "shell-dome/in",
+  "slot": "shell-dome/in",
+  "building": "ShellRoom",
+  "kind": "entry",
+  "key": "ARGWfLeafMat",
+  "room": "rooms/ShellRoom",
+  "pos": [
+   0.0,
+   -186.1,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -186.1,
+   74.2
+  ],
+  "arrival": [
+   0.0,
+   -109.1,
+   0.0
+  ],
+  "facing": -0.0,
+  "what": "out to the plank",
+  "partner": "shell-dome"
+ }
+]

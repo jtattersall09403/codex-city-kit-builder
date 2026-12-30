@@ -1,0 +1,14 @@
+{"room": "TowerHall", "kind": "hall", "whose": "the five families of the rice fields", "about": "five families keep their seed rice here, and live on its shelves when the river is up", "narrow": [], "table": "7f5db1dcb1d9",
+ "things": [
+  {"id": "bread", "role": "goods", "put": {"on": "board1"}, "goods": "for sale", "owner": "the five families of the rice fields", "amount": "full", "items": ["King of the Murkmire.esp:005C43", "Skyrim.esm:106E1A", "King of the Murkmire.esp:0A3261", "King of the Murkmire.esp:005C40", "ArgonianLakeHouse.esl:00000C", "ArgonianLakeHouse.esl:000009"], "why": "rice cakes, dried fish and crocks of marsh beer"},
+  {"id": "tools", "role": "goods", "put": {"on": "board2"}, "goods": "tools", "owner": "the five families of the rice fields", "amount": "some", "items": ["King of the Murkmire.esp:080CB0", "Skyrim.esm:0319E3", "Skyrim.esm:06BC04", "Skyrim.esm:03AD68"], "why": "resin, a tusk to split reed with and a cup"},
+  {"id": "store1", "piece": "tied sack", "role": "store", "put": {"fills": "store1-spot"}, "why": "seed rice of the first family", "pose": [-3.078, 1.38, 0.0, 1.1494], "form": "ware:TiedSack"},
+  {"id": "store2", "piece": "wicker basket", "role": "store", "put": {"fills": "store2-spot"}, "why": "seed rice of the second", "pose": [-3.017, 0.585, 0.0, 1.3794], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
+  {"id": "store3", "piece": "deep basket", "role": "store", "put": {"fills": "store3-spot"}, "why": "seed rice of the third", "pose": [-3.412, -0.165, 0.0, 1.6194], "form": "ware:DeepBasket"},
+  {"id": "store4", "piece": "tied sack", "role": "store", "put": {"fills": "store4-spot"}, "why": "seed rice of the fourth", "pose": [-3.234, -0.959, 0.0, 1.8594], "form": "ware:TiedSack"},
+  {"id": "store5", "piece": "murk jar", "role": "store", "put": {"fills": "store5-spot"}, "why": "water from before the flood", "pose": [0.252, 3.555, 0.0, 6.2126], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "store6", "piece": "tall jar", "role": "store", "put": {"fills": "store6-spot"}, "why": "marsh beer", "pose": [-2.851, -1.348, 0.0, 2.0126], "form": "ware:OilJar"},
+  {"id": "store7", "piece": "lidded basket", "role": "store", "put": {"fills": "store7-spot"}, "why": "blankets", "pose": [-2.52, 2.218, 0.0, 0.8494], "form": "King of the Murkmire.esp:08EADC"},
+  {"id": "store8", "piece": "rope coil", "role": "store", "put": {"fills": "store8-spot"}, "why": "the boats' lines, for the rings outside", "pose": [1.328, -3.224, 0.0, 3.5326], "form": "ware:RopeCoil"}
+ ],
+ "left_free": [{"id": "floor", "at": "zone:A", "why": "boats are carried in here when the water comes up to the door"}]}

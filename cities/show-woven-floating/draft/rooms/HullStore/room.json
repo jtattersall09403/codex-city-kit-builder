@@ -1,0 +1,304 @@
+{
+ "shell": "HullStore",
+ "slot": "lantern-inn/HullStore",
+ "title": "The store in the hull",
+ "turn": 0,
+ "about": "spare hides hang here, and something is hidden behind a painted panel",
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "ambient": {
+  "up": [
+   0.27,
+   0.24,
+   0.19
+  ],
+  "down": [
+   0.2,
+   0.18,
+   0.15
+  ],
+  "sides": [
+   0.24,
+   0.21,
+   0.17
+  ]
+ },
+ "built": {
+  "for": "the pilot's widow",
+  "by": "Argonian",
+  "holder": "the pilot's widow",
+  "sleeps": 0
+ },
+ "gives": [
+  {
+   "kind": "treasure",
+   "what": "smugglers' silver and moon sugar behind the painted heron",
+   "new": true
+  }
+ ],
+ "operator": "the pilot's widow",
+ "arrival": [
+  -3.0,
+  -0.0,
+  0.0,
+  4.712
+ ],
+ "doors": [
+  {
+   "slot": "store-ladder",
+   "base": "ARGWfLeafAmber",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "inn-hatch",
+   "position": [
+    -4.1,
+    0.0,
+    0.0,
+    4.712
+   ],
+   "clear": [
+    1.16,
+    2.12
+   ],
+   "says": "up the ladder to the inn",
+   "arrival": [
+    -3.0,
+    -0.0,
+    0.0,
+    4.712
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.25,
+   -2.407,
+   -0.029
+  ],
+  "hi": [
+   4.2,
+   2.407,
+   2.514
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.9,
+    -1.9,
+    0.0
+   ],
+   "hi": [
+    3.9,
+    1.9,
+    2.4
+   ],
+   "floor": 25.2,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {},
+ "routes": {},
+ "views": {},
+ "uses": [],
+ "serves": [],
+ "reserves": [
+  {
+   "role": "top",
+   "id": "shelf1",
+   "position": [
+    -1.4,
+    1.35,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "shelf2",
+   "position": [
+    0.6,
+    1.35,
+    0.44,
+    0.0
+   ],
+   "extent": [
+    1.7,
+    0.62,
+    0.6
+   ],
+   "built": true
+  },
+  {
+   "role": "store",
+   "id": "store1-spot",
+   "position": [
+    -2.9,
+    2.025,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.133,
+    0.38,
+    0.73
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store2-spot",
+   "position": [
+    2.55,
+    0.924,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    1.24,
+    0.7020000000000001,
+    0.963
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store3-spot",
+   "position": [
+    -2.9,
+    -1.991,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.52,
+    0.454,
+    0.686
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store4-spot",
+   "position": [
+    3.0,
+    0.028,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.968,
+    0.336,
+    0.777
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store5-spot",
+   "position": [
+    -2.05,
+    -1.923,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.48500000000000004,
+    0.48700000000000004,
+    0.555
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "store6-spot",
+   "position": [
+    1.95,
+    -0.447,
+    0.0,
+    -3.142
+   ],
+   "extent": [
+    0.669,
+    0.466,
+    0.336
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "lantern",
+   "at": [
+    -1.0,
+    0.2,
+    1.628
+   ],
+   "light": true,
+   "id": "lamp1",
+   "fixture": "built in"
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    2.2,
+    0.2,
+    1.628
+   ],
+   "light": true,
+   "id": "lamp2",
+   "fixture": "built in"
+  }
+ ],
+ "lights": [],
+ "waters": [],
+ "people": [],
+ "faults": [],
+ "refs": [
+  {
+   "id": "show-woven-floating/7f029ce6fee667f1",
+   "mesh": "ARGWfHullStore",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore"
+  },
+  {
+   "id": "show-woven-floating/147e49b58538f926",
+   "mesh": "ARGWfLeafAmber",
+   "type": "DOOR",
+   "slot": "store-ladder",
+   "position": [
+    -287.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "lantern-inn/HullStore"
+  }
+ ],
+ "cost": {
+  "triangles": 8852,
+  "draws": 5,
+  "placed": 2,
+  "models": 2,
+  "solids": 41
+ }
+}
