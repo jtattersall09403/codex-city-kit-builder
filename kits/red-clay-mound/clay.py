@@ -7,4 +7,4 @@ from stock import MARKS
 
 class Clay(_clay.Clay):
     courses, stain, cells, hollows, seams = {'RcBrick', 'RcDunmer', 'RcWhite', 'RcCoats'}, 'RcMarks', MARKS, .62, .72
-    ragged_edge = 'RcEdges', .11, {k: (1-(i+.03)/8, 1-(i+.97)/8) for i, k in enumerate(('RcTrodden', 'RcSlip', 'RcOchre', 'RcGlaze', 'RcRed', 'RcCoil')) if i}          # a floor meets its wall in the dirt of the corner, with no edge
+    ragged_edge = 'RcEdges', .11, {k: (1-(i+.03)/8, 1-(i+.97)/8) if i else None for i, k in enumerate(('RcTrodden', 'RcSlip', 'RcOchre', 'RcGlaze', 'RcRed', 'RcCoil'))}          # a floor meets its wall in the dirt of the corner, with no edge

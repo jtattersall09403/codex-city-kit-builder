@@ -14,7 +14,7 @@ P = plaster.Plaster
 # beneath='mud': the wall is earth all through. ribs: the strokes of the hand that smoothed it.
 CLAYS = {
     'RcRed': P(base=(150, 91, 67), under=(126, 74, 55), washes=(((168, 111, 85), .30), ((126, 74, 56), .30)), beneath='mud', beneathcolour=(112, 54, 38), joint=(78, 40, 30), grain='clay_plaster', relief=.0024, trowel=.55, ribs=.0022, wave=.008, drift=.07, flaked=.006, fallen=.0, thick=.010, mends=.07, cracks=.22, seed=71),
-    'RcOchre': P(base=(172, 140, 100), under=(150, 112, 76), washes=(((190, 160, 120), .24), ((166, 126, 84), .20)), beneath='mud', beneathcolour=(132, 96, 62), joint=(92, 66, 44), grain='clay_plaster', relief=.0022, trowel=.15, ribs=.0012, wave=.006, drift=.06, flaked=.008, fallen=.0, thick=.010, mends=.07, cracks=.25, seed=72),
+    'RcOchre': P(base=(166, 124, 80), under=(142, 98, 62), washes=(((184, 146, 100), .24), ((150, 106, 66), .24)), beneath='mud', beneathcolour=(132, 96, 62), joint=(92, 66, 44), grain='clay_plaster', relief=.0022, trowel=.15, ribs=.0012, wave=.006, drift=.06, flaked=.008, fallen=.0, thick=.010, mends=.07, cracks=.25, seed=72),
     'RcSlip': P(base=(212, 182, 138), under=(178, 118, 80), washes=(((224, 200, 160), .24), ((190, 152, 108), .24)), beneath='mud', beneathcolour=(166, 130, 100), joint=(120, 88, 66), grain='white_plaster_rough_01', relief=.0016, trowel=.3, brush=.4, wave=.006, drift=.05, flaked=.02, fallen=.002, thick=.006, mends=.05, cracks=.25, seed=73),
     'RcTrodden': P(base=(116, 80, 60), under=(92, 60, 46), washes=(((138, 100, 76), .25), ((94, 62, 48), .25)), beneath='mud', beneathcolour=(92, 56, 42), joint=(64, 40, 32), grain='clay_plaster', relief=.0030, trowel=.1, wave=.010, drift=.08, flaked=.008, fallen=.0, mends=.10, cracks=.45, seed=74),
 }
