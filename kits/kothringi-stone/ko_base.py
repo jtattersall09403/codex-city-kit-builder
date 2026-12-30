@@ -79,6 +79,9 @@ def stones(m, C, mat=STONE, col=None, bevel=.03, rough=.012, g=None, skip=(), sh
     if not n:
         return
     g = g or np.random.default_rng(3)
+    e = lambda i: C[:, i]-C[:, 0]
+    out = (np.cross(e(1), e(3))*e(4)).sum(1) < 0              # corners given left-handed, as on a wall seen from inside, are turned about
+    C[out] = C[out][:, [3, 2, 1, 0, 7, 6, 5, 4]]
     C = C+g.uniform(-rough, rough, C.shape)
     col = tone(g, n) if col is None else np.broadcast_to(np.asarray(col, float) if np.ndim(col) else np.full(3, float(col)), (n, 3))
     mid = C.mean(1)
@@ -228,7 +231,7 @@ def reveal(m, mat, o, fa, fb, col=.8, foot=False, inner=.62):
         if i == 0 and not foot:
             continue
         D = np.linalg.norm(B[i]-A[i])
-        m.quad(mat, A[j], A[i], B[i], B[j], [((run+L)/k, 0), (run/k, 0), (run/k, D/k), ((run+L)/k, D/k)], [col, col, inner, inner])
+        m.quad(mat, A[i], A[j], B[j], B[i], [(run/k, 0), ((run+L)/k, 0), ((run+L)/k, D/k), (run/k, D/k)], [col, col, inner, inner])
         run += L
 
 

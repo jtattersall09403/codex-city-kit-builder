@@ -1,0 +1,47 @@
+{
+ "KoField": {
+  "by": "masonry.stone"
+ },
+ "KoStone": {
+  "by": "masonry.stone"
+ },
+ "KoPave": {
+  "by": "masonry.stone"
+ },
+ "KoRock": {
+  "by": "cliff.face"
+ },
+ "KoMetal": {
+  "by": "metal.pair"
+ },
+ "KoBead": {
+  "by": "glass.four"
+ },
+ "KoFibre": {
+  "by": "fibre.sheet"
+ },
+ "KoReed": {
+  "by": "fibre.sheet"
+ },
+ "KoWood": {
+  "by": "wood.timber"
+ },
+ "KoCloth": {
+  "by": "cloth.cloth"
+ },
+ "KoGoods": {
+  "by": "goods.goods"
+ },
+ "KoClay": {
+  "by": "plaster.plaster"
+ },
+ "KoMoon": {
+  "by": "masonry.stone"
+ },
+ "KoCarve": {
+  "new": "the Kothringi's cut signs, sixteen to a sheet, sunk in the kit's own plain stone",
+  "tried": "trim.relief: its bands are Tsonac's own waves and glyphs, painted red and green, and no other people may wear them",
+  "since": "2026-12-30",
+  "only_here": "the signs belong to one people: the triskelion, the open hand, the harp"
+ }
+}

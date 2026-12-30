@@ -71,11 +71,14 @@ def shell(inside):
             y = L*(j+.5+(.5 if i % 2 else 0)*0)/n
             q = R*1.02+.05*(j % 2)
             c = np.array([-q*math.cos(am), y, WALL+.35+q*.86*math.sin(am)])
-            t = math.atan2(math.cos(am), math.sin(am)*.86)
-            k = cuboid((0, 0, 0), (2*R*math.sin((b-a)/2)*1.16, L/n*1.04, .16), 0)
-            r = np.array([[math.cos(t), 0, -math.sin(t)*-1], [0, 1, 0], [-math.sin(t), 0, math.cos(t)]])
-            C.append(k @ r.T @ np.diag([1, 1, 1.])+c)
+            tx, nx = np.array([math.sin(am), 0, .86*math.cos(am)]), np.array([-.86*math.cos(am), 0, math.sin(am)])
+            M = np.stack([tx/np.linalg.norm(tx), [0, 1, 0], nx/np.linalg.norm(nx)], 1)
+            k = cuboid((0, 0, -.06), (2*R*math.sin((b-a)/2)*1.22, L/n*1.04, .16), 0)
+            C.append(k @ M.T+c)
         m.hull([(-R*math.cos(v)*o, y, WALL+.35+R*.86*math.sin(v)*o) for v in (a, b) for y in (0, L) for o in (1., .85)])
+    vault = lambda y, v: np.stack([-R*np.cos(v), y, WALL+.35+R*.86*np.sin(v)], -1)          # the vault the slabs lie on, and the gable at its far end
+    skin(m, STONE, box(0, 0, L, math.pi), vault, xs=np.linspace(0, L, 5), zs=A, col=.45)
+    m.add(K.wall(2*R, WALL+.35+R*.86, .5, top=lambda x: WALL+.30+.86*np.sqrt(np.maximum(R*R-np.asarray(x)**2, 0)), seed=9, side="out", moss=.45, cap=False, ends=False), (0, L-.2, 0), math.pi)
     col = tone(g, len(C), .62, .92)*(1-.25*np.clip(wave(np.array([c.mean(0) for c in C]), 2.2, 4), 0, 1)[:, None]*np.array([.7, .3, 1.]))
     stones(m, C, STONE, col, .04, .03, g, skip=(0,))
     return m
@@ -195,7 +198,7 @@ def camp(S, y0):
 
 
 def barracks(S):
-    R = Space(S, "Barracks", "The knights' barracks", "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu", "guard", "the dead knights", ambient=.05, tone=(.80, .90, 1.), tall=3.4, exposure=.7, zone=(-2.75, .3, 2.75, L-.3))
+    R = Space(S, "Barracks", "The knights' barracks", "a long low hall of stone bunks with sick-beds down the middle, where the knights were shut in with the Flu", "guard", "the dead knights", ambient=.09, tone=(.80, .90, 1.), tall=3.4, exposure=.8, zone=(-2.75, .3, 2.75, L-.3))
     R.put("BarrackIn"); R.put("BarrackEnds")
     R.door("barracks/in", 0, -.12, 0, 90, 1.5, 2.5, "knights", "out to the hall of swords", leaf="DoorOld", partner="knights/barracks/out")
     R.door("tomb/door", 0, L+.12, 0, -90, 1.2, 2.05, "CaptainsTomb", "the captain's tomb", leaf="TombDoor", partner="knights/tomb/in")
@@ -227,10 +230,11 @@ def barracks(S):
 
 
 def tomb(S):
-    R = Space(S, "CaptainsTomb", "The captain's tomb", "a dry-stone dome built across an older road, with the captain in the middle of it", "temple", "the dead knights", ambient=.04, tone=(.8, .9, 1.), tall=3.4, exposure=.9, zone=(-2.6, -2.6, 2.6, 2.6))
+    R = Space(S, "CaptainsTomb", "The captain's tomb", "a dry-stone dome built across an older road, with the captain in the middle of it", "temple", "the dead knights", ambient=.13, tone=(.8, .9, 1.), tall=3.4, exposure=1., zone=(-2.6, -2.6, 2.6, 2.6))
     R.put("TombDome"); R.put("BierShut", 0, .55, 0, 0, "the captain's coffin"); R.put("ShelfC2", 0, 0, 0, math.pi/2, "shelves for what he owned")
     R.put("Lamp2", 0, .1, 3.55)
     R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLamp2", at=[0, .1, 2.80], light=True, why="lit again by those who opened the door"))
+    R.fires += [dict(id=f"c{i}", kind="candle", fixture="held", at=[x, y, .06], light=True, why="set down by the coffin's corner") for i, (x, y) in enumerate(((1.35, -.5), (-1.35, -.4)))]
     R.door("tomb/in", 0, -3.15, 0, 90, 1.2, 2.05, "Barracks", "back to the barracks", leaf="TombDoor", partner="knights/tomb/door")
     R.spot("lid", "top", 0, .55, .88, 0, (1.7, .7, .6), True); R.spot("shelf", "top", 0, 2.70, .80, math.pi, (2.2, .28, .44), True); R.spot("shelf2", "top", 0, 2.70, 1.30, math.pi, (2.2, .28, .44), True)
     R.goods("arms", "lid", "offerings", "his shield, his mask and a silver necklace", "kothringi bone shield|kothringi burial mask|silver jeweled necklace", "few")

@@ -127,7 +127,7 @@ def rock():
 
 
 def moonclay():
-    return plaster.plaster(plaster.Plaster(seed=66))
+    return plaster.plaster(plaster.Plaster(base=(226, 218, 200), under=(196, 180, 152), beneath='mud', flaked=.05, fallen=.012, runs=0., damp=0., seed=66))
 
 
 CU = metal.Metal(base=(84, 112, 94), bright=(150, 138, 96), skin=(58, 86, 74), blows=0., dents=.3, drawn=.2, chased=.4, pits=.5, skinned=.7, rub=.22, green=.85, greencolour=(96, 158, 134), gloss=.7, seed=7)

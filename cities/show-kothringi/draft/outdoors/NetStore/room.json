@@ -1,0 +1,209 @@
+{
+ "shell": "NetStore",
+ "slot": "show-kothringi/NetStore",
+ "scene": "pool",
+ "title": "An open store",
+ "about": "a mended house with no door, where the town keeps its nets and jars",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the town",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the town"
+ },
+ "gives": [],
+ "arrival": [
+  2.38,
+  -0.309,
+  0.0,
+  1.442
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    2.38,
+    -0.309,
+    0.0,
+    1.442
+   ],
+   "arrival": [
+    2.38,
+    -0.309,
+    0.0,
+    1.442
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.45,
+   -4.45,
+   -0.33
+  ],
+  "hi": [
+   4.05,
+   4.05,
+   2.37
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.7,
+    -2.7,
+    0.0
+   ],
+   "hi": [
+    2.7,
+    2.7,
+    2.3
+   ],
+   "floor": 29.2,
+   "headroom": 2.3
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "store",
+   "id": "n0",
+   "position": [
+    -1.628,
+    1.245,
+    0.0,
+    -2.2236
+   ],
+   "extent": [
+    0.897,
+    0.812,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n1",
+   "position": [
+    -2.048,
+    -0.093,
+    0.0,
+    -1.5255
+   ],
+   "extent": [
+    0.5680000000000001,
+    0.5640000000000001,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n2",
+   "position": [
+    -1.864,
+    -0.853,
+    0.0,
+    -1.1415
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n3",
+   "position": [
+    -1.409,
+    -1.489,
+    0.0,
+    -0.7576
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n4",
+   "position": [
+    1.266,
+    2.441,
+    0.0,
+    2.6633
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "container",
+   "id": "n5",
+   "position": [
+    -0.449,
+    -2.713,
+    0.0,
+    -0.1642
+   ],
+   "extent": [
+    0.743,
+    0.7320000000000001,
+    0.985
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "bench",
+   "position": [
+    -3.025,
+    0.393,
+    0.44,
+    -1.7
+   ],
+   "extent": [
+    1.8,
+    0.36,
+    0.9
+   ],
+   "built": true
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.1,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  -1480.3,
+  14424.5,
+  82.6
+ ]
+}

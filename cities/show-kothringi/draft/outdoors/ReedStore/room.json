@@ -1,0 +1,209 @@
+{
+ "shell": "ReedStore",
+ "slot": "show-kothringi/ReedStore",
+ "scene": "pool",
+ "title": "An open store",
+ "about": "a mended house with no door, where the town keeps its reed and rope",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "operator": "the town",
+ "built": {
+  "by": "Chime-Keepers",
+  "holder": "the town"
+ },
+ "gives": [],
+ "arrival": [
+  -1.976,
+  -1.363,
+  0.0,
+  -0.967
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -1.976,
+    -1.363,
+    0.0,
+    -0.967
+   ],
+   "arrival": [
+    -1.976,
+    -1.363,
+    0.0,
+    -0.967
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.45,
+   -4.45,
+   -0.33
+  ],
+  "hi": [
+   4.05,
+   4.05,
+   2.37
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -2.7,
+    -2.7,
+    0.0
+   ],
+   "hi": [
+    2.7,
+    2.7,
+    2.3
+   ],
+   "floor": 29.2,
+   "headroom": 2.3
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "checks": {},
+ "routes": {},
+ "walls": [],
+ "views": {},
+ "reserves": [
+  {
+   "role": "store",
+   "id": "n0",
+   "position": [
+    2.043,
+    0.164,
+    0.0,
+    1.651
+   ],
+   "extent": [
+    0.934,
+    0.8430000000000001,
+    1.013
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n1",
+   "position": [
+    1.46,
+    1.439,
+    0.0,
+    2.3491
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n2",
+   "position": [
+    0.814,
+    1.881,
+    0.0,
+    2.7331
+   ],
+   "extent": [
+    0.67,
+    0.432,
+    0.269
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n3",
+   "position": [
+    0.05,
+    2.049,
+    0.0,
+    3.1171
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n4",
+   "position": [
+    0.693,
+    -2.661,
+    0.0,
+    0.2547
+   ],
+   "extent": [
+    0.34199999999999997,
+    0.34199999999999997,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "n5",
+   "position": [
+    -1.481,
+    2.317,
+    0.0,
+    -2.5727
+   ],
+   "extent": [
+    0.6990000000000001,
+    0.496,
+    0.316
+   ],
+   "built": false
+  },
+  {
+   "role": "top",
+   "id": "bench",
+   "position": [
+    2.511,
+    1.732,
+    0.44,
+    2.1746
+   ],
+   "extent": [
+    1.8,
+    0.36,
+    0.9
+   ],
+   "built": true
+  }
+ ],
+ "fires": [],
+ "lights": [],
+ "plants": [],
+ "people": [],
+ "held": [],
+ "ambient": {
+  "level": 0.1,
+  "colour": [
+   1.0,
+   0.92,
+   0.82
+  ]
+ },
+ "mostLightsAtOneSpot": 6,
+ "refs": [],
+ "outdoors": true,
+ "world": [
+  1421.9,
+  14693.5,
+  82.6
+ ]
+}

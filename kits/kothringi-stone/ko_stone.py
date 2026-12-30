@@ -36,7 +36,7 @@ def broken(seed, high, low, frm, to, step=.28):
 
 def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, seed=0, wet=None, moss=.35, cap=None, foot=True, frames=True, mat=FIELD, a0=0., a1=360., solid=True, lime=0.):
     """A round wall, inside radius r. holes: dicts of a (degrees), w, h, z, square, and frame=False for a plain one. top(a): its height round the circle, or None for h.
-    side: 'out', 'in' or 'both' faces. a0, a1: a part of the ring only. wet: the height a flood has darkened it to. cap: stones along its head (as is for a wall with no roof)."""
+    side: 'out', 'in' or 'both' faces. a0, a1: a part of the ring only. wet: the height a flood has darkened it to. lime: the height its inside is limed to, 0 for bare stone. cap: stones along its head (as is for a wall with no roof)."""
     m, g = Mesh(), np.random.default_rng(seed+11)
     full = a1-a0 >= 359.9
     R = r+t/2
@@ -76,11 +76,17 @@ def drum(r, h, t=WALL, holes=(), top=None, side="both", batter=.05, seam=None, s
             w = np.clip((wet+.15*wave(P, .8, 9)-z)/.25, 0, 1)[:, None]
             c = c*(1-w*np.array([.52, .44, .50]))
         return c
-    hot = lambda P, s, z: shade(P, s, z)*(1-lime)+lime*np.array([1., .98, .93])*(.90+.08*wave(P, 1.7, seed+8))[:, None] if lime else shade(P, s, z)
     if side != "in":
         skin(m, mat, region, fo, .8, tint=shade)
-    if side != "out":
-        skin(m, mat, region, fi, .8, flip=True, tint=hot, uv0=(1.7, .9))
+    if side != "out" and not lime:
+        skin(m, mat, region, fi, .8, flip=True, tint=shade, uv0=(1.7, .9))
+    if side != "out" and lime:                               # lime to a man's height and over, its edge brushed by hand; the old stone bare above it
+        X = np.linspace(lo, hi, 60)
+        Y = np.minimum(lime+.09*np.sin(X*1.1+seed)+.05*np.sin(X*3.7), h-.05)
+        Y[-1] = Y[0]
+        low = Polygon(np.concatenate([[(lo, -.01), (hi, -.01)], np.column_stack((X, Y))[::-1]]))
+        skin(m, mat, region-low, fi, .8, flip=True, tint=shade, uv0=(1.7, .9))
+        skin(m, CLAY, region & low, lambda s, z: fi(s, z, .022), .8, flip=True, tint=lambda P, s, z: np.outer((.78+.22*np.clip(z/.5, 0, 1))*(1+.05*wave(P, 1.4, seed+8)), (1., .97, .90)))
     for q, o in O:
         reveal(m, mat, o, fo if side != "in" else (lambda s, z: (np.asarray(fo(s, z))+np.asarray(fi(s, z)))/2), fi if side != "out" else (lambda s, z: (np.asarray(fo(s, z))+np.asarray(fi(s, z)))/2), .9, foot=q.get("z", 0.) > .05, inner=.72)
         if frames and q.get("frame", True):
@@ -692,9 +698,9 @@ def leaf(w, h, kind="plank", seed=0):
     m, g = Mesh(), np.random.default_rng(seed)
     o = Polygon(arch(w/2, 0, w-.03, h-.02, 8))
     st = TIMBER if kind == "plank" else NEW
-    n = max(3, round(w/.24))
+    n, gap = max(3, round(w/.24)), .004 if kind == "plank" else 0.
     for i in range(n):
-        q = o & rect(i*w/n+.004, 0, (i+1)*w/n-.004, h)
+        q = o & rect(i*w/n+gap, 0, (i+1)*w/n-gap, h)
         for p in sh.get_parts(q):
             if p.geom_type != "Polygon" or p.area < .003:
                 continue

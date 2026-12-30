@@ -9,7 +9,7 @@
   {"id": "rug", "piece": "woven rug", "role": "dressing", "put": {"fills": "rug"}, "why": "red, for the shop's front", "pose": [-0.1, -2.35, 0.0, 3.1416], "form": "Journey to Baan Malur.esp:230F44"},
   {"id": "st0", "piece": "tall jar", "role": "store", "put": {"fills": "st0"}, "why": "oil for the blades", "pose": [-2.945, -2.844, 0.0, 2.3387], "form": "ware:OilJar"},
   {"id": "st1", "piece": "wide jar", "role": "store", "put": {"fills": "st1"}, "why": "sand to scour with", "pose": [-2.295, -3.403, 0.0, 2.5482], "form": "ware:StoreJar"},
-  {"id": "st2", "piece": "crate", "role": "store", "put": {"fills": "st2"}, "why": "ingots of tin and copper", "pose": [2.538, -3.249, 0.0, 3.8048], "form": "ware:OpenCrate"},
+  {"id": "st2", "piece": "crate", "role": "store", "put": {"fills": "st2"}, "why": "ingots of tin and copper", "pose": [4.113, -0.288, 0.0, 4.6426], "form": "ware:OpenCrate"},
   {"id": "st3", "piece": "wicker basket", "role": "store", "put": {"fills": "st3"}, "why": "rags", "pose": [1.301, 3.766, 0.0, 1.2741], "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"},
   {"id": "st4", "piece": "tied sack", "role": "store", "put": {"fills": "st4"}, "why": "charcoal", "pose": [-1.482, 3.86, 0.0, 0.3665], "form": "ware:TiedSack"},
   {"id": "st5", "piece": "murk jar", "role": "store", "put": {"fills": "st5"}, "why": "wax", "pose": [-1.577, -3.904, 0.0, 2.7576], "form": "King of the Murkmire.esp:0A3261"},

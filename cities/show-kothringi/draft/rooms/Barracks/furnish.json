@@ -19,7 +19,7 @@
   {"id": "jar2", "piece": "wide jar", "role": "store", "put": {"fills": "jar2"}, "why": "lamp oil", "pose": [1.6, 14.9, 0.0, 6.2832], "form": "ware:StoreJar"},
   {"id": "urn", "piece": "painted urn", "role": "store", "put": {"fills": "urn"}, "why": "the captain's horn stood in it once", "pose": [-1.6, 14.95, 0.0, 6.2832], "form": "ArgonianLakeHouse.esl:000004"},
   {"id": "jar", "piece": "tall jar", "role": "store", "put": {"fills": "jar"}, "why": "medicine, dried", "pose": [1.6, 0.55, 0.0, 4.7124], "form": "ware:OilJar"},
-  {"id": "table", "piece": "small table", "role": "table", "put": {"fills": "table"}, "why": "where the sick were bled", "pose": [1.9, 3.3, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAC6"},
+  {"id": "table", "piece": "small table", "role": "table", "put": {"fills": "table"}, "why": "where the sick were bled", "pose": [1.37, 3.83, 0.0, 0.0], "form": "King of the Murkmire.esp:08EAC6"},
   {"id": "physic", "role": "goods", "put": {"on": "table"}, "goods": "kitchen", "owner": "the dead knights", "amount": "some", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:03199A", "Journey to Baan Malur.esp:0A91A4", "Skyrim.esm:0B9BE0"], "why": "bottles, a bowl and a mortar"}
  ],
  "left_free": [{"id": "mid", "at": "zone:A", "why": "the way between the bunks"}, {"id": "wn", "at": "zone:A", "wall": "n", "why": "bunks, racks and windows"}, {"id": "we", "at": "zone:A", "wall": "e", "why": "bunks, racks and windows"}, {"id": "ws", "at": "zone:A", "wall": "s", "why": "bunks, racks and windows"}, {"id": "ww", "at": "zone:A", "wall": "w", "why": "bunks, racks and windows"}]}

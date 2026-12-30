@@ -78,7 +78,8 @@ def models():
     piece("Terrace26b", lambda: K.terrace(R2, MID-LOW+.1, 0, 15, seed=4, moss=.7))
     for r, z, n in ((R1, TOP-MID, "15"), (R2, MID-LOW, "26")):
         piece("TerraceEnd"+n, lambda r=r, z=z: K.terrace(r, z+.1, 0, 4.5 if r > 20 else 2.6, seed=7, moss=.6))
-    piece("Wires", wires)
+    for i in range(6):
+        piece(f"Wire{i}", lambda i=i: wires(i))
     piece("StepsLow", lambda: K.steps(13, 3.0, (MID-LOW)/13, .36, curve=9, seed=2))
     piece("StepsHigh", lambda: K.steps(13, 2.6, (TOP-MID)/13, .36, curve=9, seed=3))
     piece("Gate", lambda: gate(), big=True)
@@ -100,11 +101,13 @@ def models():
     piece("HearthCold", lambda: G.hearth(seed=5, cold=True))
 
 
-def wires():
-    """Metal rope from tower to tower and up to the hall, with chimes and beads on it: the town is one instrument. In the scene's own metres."""
+def wires(only):
+    """Metal rope from tower to tower and up to the hall, with chimes and beads on it: the town is one instrument. One span of it, in the scene's own metres."""
     m = Mesh()
     top = {k: np.array([r*math.cos(a*D), r*math.sin(a*D), z]) for k, a, r, z in (("a", -68, 23.2, MID+11.4), ("b", 14, 23., MID+13.9), ("c", -104, 12.6, TOP+8.4), ("d", 128, 22.5, MID+11.4), ("e", 60, 24., MID+8.4), ("f", -166, 24., MID+5.6))}
     for i, (p, q, sag) in enumerate((("a", "c", .9), ("a", "b", 2.6), ("c", "f", 1.6), ("b", "e", 1.4), ("e", "d", 2.2), ("d", "f", 2.0))):
+        if i != only:
+            continue
         L = T.span(top[p], top[q], sag, 16)
         T.wire(m, L, .028)
         n = len(L)
@@ -114,6 +117,8 @@ def wires():
             m.add(T.cluster(3+j % 3, .7+.12*(j % 5), .10, i*9+j), L[j])
         for j in range(3, n-3, 5):
             T.string(m, L[j]-[0, 0, .02], L[j]-[0, 0, 1.3+.3*(j % 3)], 0, .15, i*7+j, (.03, .05), .008)
+    if only != 5:
+        return m
     a = top["f"]                                            # one that has parted, its end lying on the bank
     T.wire(m, [a, a+[-.5, -.7, -2.], a+[-.9, -1.5, -4.6], a+[-1.6, -2.4, -5.5], a+[-3.0, -2.9, -5.6]], .028)
     return m
@@ -162,7 +167,8 @@ def build():
     for k, a, r, z in (("Tower12", -68, 23.2, MID), ("Tower15", 14, 23., MID), ("Tower9", -104, 12.6, TOP), ("TowerSnapped", -166, 24., MID), ("Tower12", 128, 22.5, MID), ("Tower9", 60, 24., MID)):
         S.put(k, r*math.cos(a*D), r*math.sin(a*D), z-.1, a*D, "a chime-tower")
     S.put("TowerFallen", -26., -23., None, 2.3, "a chime-tower that fell down the hill")
-    S.put("Wires", 0, 0, 0, 0, "metal rope between the towers")
+    for i in range(6):
+        S.put(f"Wire{i}", 0, 0, 0, 0, "metal rope between the towers")
     S.put("HallWall", 0, 1.2, TOP, 0, "the royal hall")
     S.put("HallDome", 0, 1.2, TOP, 0, "its broken dome")
     S.put("HallFloor", 0, 1.2, TOP+.06, 0, "its sounding floor")
@@ -184,7 +190,7 @@ def build():
     S.put("ChimeDoor", 0, 1.2+7.95, TOP+.05, 0, "the door of chimes", door="hill/deep/out")
     S.doors.append(dict(id="deep", slot="hill/deep/out", building="HallWall", key="ChimeDoor", to="ChimeGallery", at=[0, 9.15, TOP+.05], turn=0., arrival=[0, 7.9, TOP+.05], w=1.7, h=2.6))
     S.views = {
-        "from the causeway": ((-13, -52, 2.6), (2, 0, 9.), 26), "at the gate": ((1.6, -40.5, 3.2), (-1.5, -20, 6.2), 24), "on the lower street": ((-6.4, -21.6, 5.9), (-20, -6, 6.0), 22),
+        "from the causeway": ((-13, -52, 2.6), (2, 0, 9.), 26), "at the gate": ((1.6, -40.5, 3.2), (-1.5, -20, 6.2), 24), "on the lower street": ((3.2, -22.6, 6.0), (-13, -14.6, 6.4), 20),
         "up the high steps": ((17.6, -19.2, 5.9), (2, -1, 10.), 24), "the ring and the hall": ((8.8, -11.6, 8.3), (-1.5, 1, 9.4), 20), "from the air": ((42, -44, 30), (0, 0, 6), 30), "from the north": ((-24, 42, 5), (0, 4, 9), 26)}
     hall(S)
     house(S)
@@ -220,7 +226,7 @@ def house(S):
         return m
     piece("HouseBeads", beads_in)
     piece("BenchA", lambda: K.bench(Mesh(), 3.27, 205, 262, seed=4))
-    R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.05)
+    R = Space(S, "HillHouse", "A house with its table laid", "one round room under a sound thatch, supper on the table and two of the family in their beds since the Flu", "home", "the dead family", ambient=.12)
     for k in ("HouseIn", "HouseRoof", "HouseBeads"):
         R.put(k)
     R.put("BenchA")

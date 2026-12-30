@@ -14,7 +14,7 @@
  "gives": [
   {
    "kind": "treasure",
-   "what": "the robber's hidden chest"
+   "what": "the robber's hidden crate"
   },
   {
    "kind": "treasure",
@@ -81,13 +81,13 @@
  ],
  "bounds": {
   "lo": [
-   -7.258,
-   -7.663,
+   -7.269,
+   -7.692,
    -11.221
   ],
   "hi": [
-   7.272,
-   7.697,
+   7.275,
+   7.702,
    3.4
   ]
  },
@@ -185,10 +185,10 @@
    "role": "store",
    "id": "g0",
    "position": [
-    -3.3131,
-    5.4701,
-    -0.398,
-    -1.032
+    -3.207,
+    5.364,
+    -0.328,
+    -2.6028
    ],
    "extent": [
     0.784,
@@ -203,7 +203,7 @@
    "position": [
     -4.597,
     -1.229,
-    -1.809,
+    -1.739,
     1.8321
    ],
    "extent": [
@@ -214,18 +214,18 @@
    "built": false
   },
   {
-   "role": "container",
+   "role": "store",
    "id": "g2",
    "position": [
-    -0.104,
-    -6.372,
-    -3.221,
+    -0.105,
+    -6.469,
+    -3.151,
     -0.0163
    ],
    "extent": [
-    0.774,
-    0.537,
-    0.524
+    0.44,
+    0.34299999999999997,
+    0.3
    ],
    "built": false
   },
@@ -235,7 +235,7 @@
    "position": [
     4.209,
     -2.156,
-    -4.436,
+    -4.366,
     -2.0443
    ],
    "extent": [
@@ -251,7 +251,7 @@
    "position": [
     5.128,
     3.819,
-    -5.651,
+    -5.581,
     2.2109
    ],
    "extent": [
@@ -267,7 +267,7 @@
    "position": [
     -1.791,
     5.985,
-    -6.984,
+    -6.914,
     -2.8508
    ],
    "extent": [
@@ -283,7 +283,7 @@
    "position": [
     -2.783,
     -3.841,
-    -2.554,
+    -2.484,
     2.5146
    ],
    "extent": [
@@ -299,7 +299,7 @@
    "position": [
     -3.272,
     3.458,
-    -7.494,
+    -7.424,
     0.7577
    ],
    "extent": [
@@ -368,6 +368,10 @@
     6.433905205586209,
     1.5952380952380951
    ],
+   "out": [
+    0.2756509965788466,
+    -0.9612577844080581
+   ],
    "light": true,
    "why": "the robbers' torches mark how far they have come"
   },
@@ -379,6 +383,10 @@
     -5.909713650802154,
     -3.1423580581763852,
     -0.34761904761904683
+   ],
+   "out": [
+    0.882940930731128,
+    0.4694840922114926
    ],
    "light": true,
    "why": "the robbers' torches mark how far they have come"
@@ -392,6 +400,10 @@
     -5.484777784795047,
     -2.195238095238094
    ],
+   "out": [
+    -0.5735909585161836,
+    0.8191418755676491
+   ],
    "light": true,
    "why": "the robbers' torches mark how far they have come"
   },
@@ -404,6 +416,10 @@
     4.979070330698545,
     -4.157142857142858
    ],
+   "out": [
+    -0.6691306063588573,
+    -0.7431448254773949
+   ],
    "light": true,
    "why": "left burning by the last who went down"
   },
@@ -415,6 +431,10 @@
     -4.12067989373392,
     5.274384022200167,
     -5.68095238095238
+   ],
+   "out": [
+    0.6156502929925591,
+    -0.7880194900750718
    ],
    "light": true,
    "why": "left burning by the last who went down"
@@ -462,7 +482,7 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.05,
+  "level": 0.12,
   "colour": [
    0.72,
    0.86,
@@ -654,30 +674,30 @@
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/13-Slab7",
-   "mesh": "ARGKoSlab7",
+   "id": "show-kothringi/ChimeGallery/13-Behind",
+   "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,
    "position": [
-    -3.207,
-    5.364,
-    -0.398
+    0.419,
+    5.592,
+    0.0
    ],
-   "yaw": 2.1096,
+   "yaw": -1.5184,
    "scale": 1.0,
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/14-Slab5",
-   "mesh": "ARGKoSlab5",
+   "id": "show-kothringi/ChimeGallery/14-Behind",
+   "mesh": "ARGKoBehind",
    "type": "STAT",
    "slot": null,
    "position": [
-    -4.597,
-    -1.229,
-    -1.809
+    -5.053,
+    2.433,
+    -8.0
    ],
-   "yaw": 0.2613,
+   "yaw": -3.7176,
    "scale": 1.0,
    "section": "show-kothringi/ChimeGallery"
   },
@@ -687,11 +707,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.104,
-    -6.372,
-    -3.221
+    -3.207,
+    5.364,
+    -0.328
    ],
-   "yaw": -1.5871,
+   "yaw": 2.1096,
    "scale": 1.0,
    "section": "show-kothringi/ChimeGallery"
   },
@@ -701,39 +721,39 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.209,
-    -2.156,
-    -4.436
+    -4.597,
+    -1.229,
+    -1.739
    ],
-   "yaw": 2.6681,
+   "yaw": 0.2613,
    "scale": 1.0,
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/17-Slab5",
+   "id": "show-kothringi/ChimeGallery/17-Slab4",
+   "mesh": "ARGKoSlab4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.105,
+    -6.469,
+    -3.151
+   ],
+   "yaw": -1.5871,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/18-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
    "position": [
-    5.128,
-    3.819,
-    -5.651
+    4.209,
+    -2.156,
+    -4.366
    ],
-   "yaw": 0.6401,
-   "scale": 1.0,
-   "section": "show-kothringi/ChimeGallery"
-  },
-  {
-   "id": "show-kothringi/ChimeGallery/18-Slab7",
-   "mesh": "ARGKoSlab7",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    -1.791,
-    5.985,
-    -6.984
-   ],
-   "yaw": 1.8615,
+   "yaw": 2.6681,
    "scale": 1.0,
    "section": "show-kothringi/ChimeGallery"
   },
@@ -743,23 +763,51 @@
    "type": "STAT",
    "slot": null,
    "position": [
+    5.128,
+    3.819,
+    -5.581
+   ],
+   "yaw": 0.6401,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/20-Slab7",
+   "mesh": "ARGKoSlab7",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.791,
+    5.985,
+    -6.914
+   ],
+   "yaw": 1.8615,
+   "scale": 1.0,
+   "section": "show-kothringi/ChimeGallery"
+  },
+  {
+   "id": "show-kothringi/ChimeGallery/21-Slab5",
+   "mesh": "ARGKoSlab5",
+   "type": "STAT",
+   "slot": null,
+   "position": [
     -2.783,
     -3.841,
-    -2.554
+    -2.484
    ],
    "yaw": 0.9438,
    "scale": 1.0,
    "section": "show-kothringi/ChimeGallery"
   },
   {
-   "id": "show-kothringi/ChimeGallery/20-Slab5",
+   "id": "show-kothringi/ChimeGallery/22-Slab5",
    "mesh": "ARGKoSlab5",
    "type": "STAT",
    "slot": null,
    "position": [
     -3.272,
     3.458,
-    -7.494
+    -7.424
    ],
    "yaw": -0.8131,
    "scale": 1.0,

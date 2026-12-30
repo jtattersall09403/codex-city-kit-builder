@@ -114,6 +114,19 @@
  "routes": {},
  "walls": [],
  "views": {
+  "a singer in the rock": [
+   [
+    1.5,
+    4.6,
+    1.7
+   ],
+   [
+    2.455922319670989,
+    8.032959950089499,
+    1.4
+   ],
+   26
+  ],
   "from the way out": [
    [
     1.4,
@@ -142,8 +155,8 @@
   ],
   "the older wall": [
    [
-    -5.4,
-    2.8,
+    -6.2,
+    0.8,
     1.7
    ],
    [
@@ -425,14 +438,13 @@
  "fires": [
   {
    "id": "lamp",
-   "kind": "brazier",
+   "kind": "candle",
    "fixture": "ARGKoLamp",
    "at": [
     2.4,
     -2.2,
     2.45
    ],
-   "width": 0.3,
    "light": true,
    "why": "a copper lamp the robbers have filled"
   },
@@ -446,7 +458,11 @@
     2.0
    ],
    "light": true,
-   "why": "beside the way up"
+   "why": "beside the way up",
+   "out": [
+    -0.211,
+    -0.977
+   ]
   },
   {
    "id": "t2",
@@ -458,7 +474,11 @@
     2.0
    ],
    "light": true,
-   "why": "beside the way out"
+   "why": "beside the way out",
+   "out": [
+    -0.356,
+    0.934
+   ]
   },
   {
    "id": "c1",
@@ -482,7 +502,59 @@
     2.1
    ],
    "light": true,
-   "why": "stuck in the rock by the robbers"
+   "why": "stuck in the rock by the robbers",
+   "out": [
+    0.776,
+    -0.63
+   ]
+  },
+  {
+   "id": "f0",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    1.6646378021446004,
+    7.2103384794107415,
+    0.05
+   ],
+   "light": true,
+   "why": "set down before the carved singer"
+  },
+  {
+   "id": "f1",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    -4.951566487055551,
+    5.499271708532718,
+    0.05
+   ],
+   "light": true,
+   "why": "set down before the carved singer"
+  },
+  {
+   "id": "f2",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    -3.474089564615593,
+    -6.533812187156059,
+    0.05
+   ],
+   "light": true,
+   "why": "set down before the carved singer"
+  },
+  {
+   "id": "f3",
+   "kind": "candle",
+   "fixture": "held",
+   "at": [
+    6.275555911557553,
+    -3.9214025553257166,
+    0.05
+   ],
+   "light": true,
+   "why": "set down before the carved singer"
   }
  ],
  "lights": [
@@ -527,7 +599,7 @@
  "people": [],
  "held": [],
  "ambient": {
-  "level": 0.045,
+  "level": 0.14,
   "colour": [
    0.75,
    0.88,
@@ -574,7 +646,7 @@
     0.0,
     0.0
    ],
-   "yaw": 4.7124,
+   "yaw": 1.5708,
    "scale": 1.0,
    "section": "show-kothringi/CairnHall"
   },
@@ -668,11 +740,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    0.8,
-    6.4,
+    5.4,
+    5.6,
     -0.02
    ],
-   "yaw": 2.0,
+   "yaw": 2.4,
    "scale": 1.0,
    "section": "show-kothringi/CairnHall"
   },
@@ -696,8 +768,8 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    1.6,
-    -6.0,
+    -2.4,
+    -7.0,
     -0.02
    ],
    "yaw": 1.0,
@@ -710,11 +782,11 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    4.637,
-    7.42,
-    0.12
+    2.5,
+    8.176,
+    0.05
    ],
-   "yaw": -0.5585,
+   "yaw": -0.2967,
    "scale": 1.0,
    "section": "show-kothringi/CairnHall"
   },
@@ -724,9 +796,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -5.387,
-    6.895,
-    0.12
+    -5.264,
+    6.737,
+    0.05
    ],
    "yaw": 0.6632,
    "scale": 1.0,
@@ -738,9 +810,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    -4.637,
-    -7.42,
-    0.12
+    -4.531,
+    -7.251,
+    0.05
    ],
    "yaw": -3.7001,
    "scale": 1.0,
@@ -752,9 +824,9 @@
    "type": "STAT",
    "slot": null,
    "position": [
-    7.079,
-    -5.143,
-    0.12
+    6.917,
+    -5.026,
+    0.05
    ],
    "yaw": -2.1991,
    "scale": 1.0,
@@ -845,7 +917,21 @@
    "section": "show-kothringi/CairnHall"
   },
   {
-   "id": "show-kothringi/CairnHall/22-ChimeDoor",
+   "id": "show-kothringi/CairnHall/22-Behind",
+   "mesh": "ARGKoBehind",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.823,
+    -10.34,
+    0.0
+   ],
+   "yaw": -2.9671,
+   "scale": 1.0,
+   "section": "show-kothringi/CairnHall"
+  },
+  {
+   "id": "show-kothringi/CairnHall/23-ChimeDoor",
    "mesh": "ARGKoChimeDoor",
    "type": "DOOR",
    "slot": "deep/cairns/in",
@@ -855,6 +941,20 @@
     0.0
    ],
    "yaw": 3.1416,
+   "scale": 1.0,
+   "section": "show-kothringi/CairnHall"
+  },
+  {
+   "id": "show-kothringi/CairnHall/24-Behind",
+   "mesh": "ARGKoBehind",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    10.5,
+    0.0
+   ],
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-kothringi/CairnHall"
   }

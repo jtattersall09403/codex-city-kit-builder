@@ -38,6 +38,15 @@ class Path:
         return p, math.atan2(d[1], d[0])
 
 
+class Part(Path):
+    """A length of a longer path, from s0 to s1: its ends lie and look exactly as the whole does there, so two lengths meet without a slit."""
+    def __init__(self, whole, s0, s1):
+        self.w, self.s0, self.L = whole, s0, s1-s0
+
+    def at(self, s):
+        return self.w.at(np.asarray(s, float)+self.s0)
+
+
 def arc(r, a0, a1, z0=0., z1=0., c=(0., 0.)):
     n = max(3, round(abs(a1-a0)/6)+1)
     a = np.radians(np.linspace(a0, a1, n))
@@ -150,24 +159,25 @@ def gallery(path, w=2.4, wall=1.5, holes=(), rib=3., seed=0, mat=FIELD, wet=None
         kind = q.get("kind", "niche")
         dp = q.get("depth", .62)
         fb = lambda s, v, dp=dp: f(s, v, dp)
-        reveal(m, mat, o, f, fb, .86, foot=q.get("z", 0.) > .05, inner=.5)
+        reveal(m, mat, o, f, fb, .92, foot=q.get("foot", q.get("z", 0.) > .05), inner=.68)
         if q.get("frame", kind in ("door", "window")):
             surround(m, lambda s, v, d=0.: f(s, v, -d), o if side == "l" else o, min(.34, .16+q["w"]*.14), .06, .12, .38, g=g)
         if kind in ("niche", "grave", "opened"):
-            skin(m, mat, Polygon(o), fb, 1., col=.46)
+            skin(m, mat, Polygon(o), fb, 1., col=.72)
         p, yaw = path.frame(q["s"])
         nn = np.array([-math.sin(yaw), math.cos(yaw), 0])*(1 if side == "l" else -1)
         face = p+nn*(R-.02)
         if kind == "grave":
-            stones(m, [cuboid(face+nn*.17+[0, 0, q.get("z", 0.)-.02], (q["w"]+.10, .12, q["h"]+.02), yaw)], STONE, .9*np.array([1, .99, .95]), .03, .012, g)
-            K.disc_cut(m, face+nn*.100+[0, 0, q.get("z", 0.)+q["h"]*.52], -nn, min(q["h"]*.78, .62), q.get("cell", "hand"))
+            stones(m, [cuboid(face+nn*q.get("sink", .17 if side == "l" else .05)+[0, 0, q.get("z", 0.)-.02], (q["w"]+.10, .12, q["h"]+.02), yaw)], STONE, .9*np.array([1, .99, .95]), .03, .012, g)
+            K.disc_cut(m, face+nn*(q.get("sink", .17 if side == "l" else .05)-.07)+[0, 0, q.get("z", 0.)+q["h"]*.52], -nn, min(q["h"]*.78, .62), q.get("cell", "hand"))
         if kind == "opened":
             stones(m, [cuboid(face-nn*.42+[0, 0, -.02], (q["w"]*.62, .72, .11), yaw+g.uniform(-.3, .3)), cuboid(face-nn*.5+np.array([math.cos(yaw), math.sin(yaw), 0])*q["w"]*.5, (q["w"]*.4, .5, .11), yaw+g.uniform(.3, .9))], STONE, None, .03, .02, g)
     for s0, s1 in fallen:
         c, yaw = path.frame((s0+s1)/2)
         heap(m, c, R*1.05, .8, 34, g, (.2, .7))
-        P = np.array([[f(s, v, .9+.5*math.sin((v-wall)/R)+.25*wave(np.array([s, v, 0.]), .8, seed+3)) for v in np.linspace(wall*.8, V-wall*.8, 9)] for s in np.linspace(s0-.4, s1+.4, 7)])
-        m.grid(ROCK, P, np.stack(np.broadcast_arrays(np.linspace(0, .5, 7)[:, None], np.linspace(0, .7, 9)[None]), -1), .55, flip=False, back=True)
+        # the hollow the fall has left overhead, its rim tucked behind the vault that still stands
+        P = np.array([[f(s, v, .03+(1.25+.3*wave(np.array([s, v, 0.]), .8, seed+3))*(math.sin(math.pi*i/6)*math.sin(math.pi*j/8))**.6) for j, v in enumerate(np.linspace(wall*.75, V-wall*.75, 9))] for i, s in enumerate(np.linspace(s0-.45, s1+.45, 7))])
+        m.grid(ROCK, P, np.stack(np.broadcast_arrays(np.linspace(0, .5, 7)[:, None], np.linspace(0, .7, 9)[None]), -1), .55, flip=False)
     return m, at
 
 

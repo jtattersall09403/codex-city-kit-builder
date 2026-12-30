@@ -22,7 +22,10 @@ BASE = .9
 def ground(x, y):
     n = wave(np.stack([x, y, 0*x], -1), 5., 5)
     z = BASE+.12*n*np.clip((np.hypot(x, y+4)-13)/5, 0, 1)
-    return np.where(y > 1.5, BASE+CH*.98, z)+np.clip((np.abs(x)-20)/18, 0, 1)*2.4*np.clip((y+8)/10, 0, 1)*np.where(y > 1.5, 0, 1)
+    side = np.maximum(np.abs(x)-14.5, 0)                      # the hill the cliff is cut in: sheer behind the face, falling away past its two ends
+    up = np.clip((y-6.6+.55*side)/(.4+1.05*side), 0, 1)
+    top = (CH*.98+.10*np.clip(y, 0, 40))*np.exp(-(side/24)**2)
+    return z+np.where((np.abs(x) < 17) & (y < 6.4), 0, 1)*top*up*up*(3-2*up)*(1+.05*n)
 
 
 def seamline(x):
@@ -36,7 +39,8 @@ def face(s, z, d=0.):
     w = wave(p*[1, 1, 1.9], 3.1, 11)
     e = .75*wave(p, 7., 3)+.42*np.sign(w)*np.abs(w)**.55+.16*wave(p, 1.1, 8)
     calm = np.clip((np.abs(z-seamline(s)-GAP/2)-GAP*.62)/1.1, 0, 1)
-    return np.stack([s, -e*(.25+.75*calm)+.10*z-d-.5*np.exp(-z/1.1), z], -1)
+    back = np.maximum(np.abs(s)-13.4, 0)**1.75*.95                  # its two ends turn back into the hill
+    return np.stack([s-np.sign(s)*back*.12, -e*(.25+.75*calm)+.10*z-d-.5*np.exp(-z/1.1)+back, z], -1)
 
 
 def gapshape(x, z0, w):
@@ -220,8 +224,8 @@ def build():
     for k, (x, z, w), dx, to in (("FrontLow", LEDGES[0], -.9, "FounderHouse"), ("FrontHigh", LEDGES[2], 1.1, None)):
         S.put(k, x, .25, BASE+z, 0, "a house front")
         slot = "seam/house/out" if to else None
-        S.put("DoorReedS", x+dx-.525, .15, BASE+z+.02, 0, "a door", door=slot)
         if to:
+            S.put("DoorReedS", x+dx-.525, .15, BASE+z+.02, 0, "a door", door=slot)
             S.doors.append(dict(id="house", slot=slot, building=k, key="DoorReedS", to=to, at=[x+dx, .15, BASE+z+.02], turn=0., arrival=[x+dx, -1.3, BASE+z+.02], w=1.05, h=2.03))
     x, z, w = LEDGES[1]
     S.put("Forge", x+.3, 1.7, BASE+z+.02, 0, "the open forge halfway up"); S.put("Moulds", x-1.6, .2, BASE+z+.04, .1, "clay moulds")
@@ -230,7 +234,7 @@ def build():
     S.doors.append(dict(id="mine", slot="seam/mine/out", building="Cliff", key="Dark", to="Mine", at=[-13., .4, BASE], turn=0., arrival=[-13., -2., BASE], w=1.7, h=2.3))
     S.put("Pit", 3.4, -9.6, BASE+.02, .3, "the casting pit"); S.put("BellFrame", 3.4, -9.6, BASE, .3, "the frame over the pit"); S.put("Bell", 3.4, -9.6, BASE+3.55, .3, "the last bell the Kothringi cast, never fetched")
     S.put("Kiln", -3.4, -10.6, BASE, .7, "a kiln"); S.put("Kiln2", -6.0, -12.0, BASE, .2, "a bead oven"); S.put("Chimney5", -1.4, -12.6, BASE-.1, 0, "a chimney"); S.put("Chimney3", -7.9, -10.2, BASE-.1, 0, "a chimney")
-    S.fire("kiln", "coals", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .5, "Kiln", what="the kiln's stoke hole")
+    S.fire("kiln", "coals", (-3.4+.9*math.sin(.7), -10.6-.9*math.cos(.7), BASE+.12), .6, "Kiln", what="the kiln's stoke hole")
     S.put("Props", 12.2, -8.2, BASE, 0, "old pit props hung with new chimes"); S.put("Slag", 14.6, -3.2, BASE-.1, 0, "blue slag"); S.put("RockHeap", -16.6, -3.2, BASE-.1, 0, "waste from the mine"); S.put("RockHeap", 16.8, -.6, BASE-.1, 2, "fallen rock")
     for i, (px, py, pz) in enumerate(((LEDGES[0][0]+.3, -.55, LEDGES[0][1]+2.35), (LEDGES[2][0]-.1, -.55, LEDGES[2][1]+2.35))):
         piece("LampR", lambda: T.lamp(4, .9)[0])
@@ -239,6 +243,7 @@ def build():
     for i, (k, x, y, h) in enumerate((("fern", -10.8, -1.6, .7), ("fern", 10.4, -2.8, .9), ("shrub", 18.4, -5.6, 1.4), ("leafy", -18.8, -6, 1.3), ("fern", 7.4, -12.6, .6), ("tree", -22, -12, 10), ("tree", 23, -14, 12), ("shrub", -10.6, -13.8, 1.1))):
         S.plants.append(dict(id=f"seam/p{i}", kind=k, at=[x, y, S.g(x, y)], tall=h))
     yard(S)
+    high(S)
     house(S)
     mine(S)
     return S
@@ -251,9 +256,20 @@ def yard(S):
     t = -.5
     Y.spot("counter", "top", 7.4+.2*math.sin(t), 2.4-.2*math.cos(t), .92, t+math.pi, (2.2, .55, .9), True)
     Y.goods("wares", "counter", "for sale", "steel maces and axes, a shield and a dagger", "steel mace|iron mace|axe|iron dagger|kothringi heavy shield", "some")
-    for i, (p, r, x, y, a, why, k) in enumerate((("anvil", "station", -1.2, .6, -90, "for the small work", dict(user="the chime-founder", must=True)), ("wide jar", "store", -2.0, -2.6, 0, "sand for the moulds", {}), ("crate", "store", -4.6, .6, 0, "ingots of tin", {}), ("short firewood", "store", -5.6, -.2, 0, "for the kiln", {}), ("tied sack", "store", -4.8, -1.0, 0, "clay", {}), ("rope coil", "store", 6.4, -2.4, 0, "wire to lift the bell", {}), ("household chest", "container", 5.6, 3.6, -90, "the day's takings", dict(owner="the chime-founder's sister", contents="stock", lock=3)), ("stool", "seat", 1.0, 2.6, -90, "for whoever waits", {}), ("store barrel", "container", -.4, 2.8, -90, "water", dict(owner="the chime-founder", contents="stores", lock=0)), ("handcart on its legs", "store", 6.6, -3.6, 90, "to fetch ore from the mine", {}))):
+    for i, (p, r, x, y, a, why, k) in enumerate((("anvil", "station", -1.2, .6, -90, "for the small work", dict(user="the chime-founder", must=True)), ("wide jar", "store", -2.0, -2.6, 0, "sand for the moulds", {}), ("crate", "store", -4.6, .6, 0, "ingots of tin", {}), ("short firewood", "store", -5.6, -.2, 0, "for the kiln", {}), ("tied sack", "store", -4.8, -1.0, 0, "clay", {}), ("rope coil", "store", 6.4, -2.4, 0, "wire to lift the bell", {}), ("household chest", "container", 5.6, 3.6, -90, "the day's takings", dict(owner="the chime-founder's sister", contents="stock", lock=3)), ("stool", "seat", 1.0, 2.6, -90, "for whoever waits", {}), ("store barrel", "container", -.4, 2.8, -90, "water", dict(owner="the chime-founder", contents="stores", lock=0)), ("handcart on its legs", "store", 6.6, -3.6, 90, "to fetch ore from the mine", {}), ("wicker basket", "store", -3.6, 1.4, 0, "slag to be picked over", {}), ("wide jar", "store", -5.2, 1.4, 0, "wax", {}), ("grindstone", "station", -.6, -3.4, 90, "for the maces", dict(user="the chime-founder's sister")), ("crate", "store", 6.2, 1.2, 180, "tools", {}), ("tied sack", "store", -5.9, -1.8, 0, "charcoal", {}), ("tall jar", "store", 7.6, 1.0, 180, "oil for the quench", {}))):
         Y.stand(f"y{i}", p, r, x, y, a, why, **k)
     Y.left += [dict(id="work", at="zone:A", why="room to swing a bell out of its pit")]
+
+
+def high(S):
+    """The topmost gap: its doorway stands open, and the family's ore, wax and spare bed are kept behind the old front."""
+    x, z, w = LEDGES[2]
+    Y = Space(S, "HighStore", "The high store", "the topmost gap in the rock, where the founders keep ore, wax and a bed for a lodger", "store", "the chime-founder", by="Chime-Keepers", outdoors=(x, 2.7, BASE+z+.02), zone=(-2.2, -1.8, 2.2, 1.8), tall=2.4)
+    Y.arrival = [1.1, -1.5, 0, 0]
+    for i, (p, r, u, v, a, why, k) in enumerate((("sleeping pallet", "bed", -1.4, .3, -90, "the lodger's", dict(user="the lodger")), ("crate", "store", 1.7, 1.2, 180, "tin ore", {}), ("wide jar", "store", 1.2, 1.5, -90, "wax for the moulds", {}), ("tall jar", "store", .7, 1.5, -90, "oil", {}), ("small chest", "container", -.4, 1.4, -90, "the lodger's own", dict(owner="the lodger", contents="household", lock=1)), ("tied sack", "store", 1.8, .3, 180, "clay", {}), ("rope coil", "store", 1.8, -.4, 180, "wire", {}))):
+        Y.stand(f"q{i}", p, r, u, v, a, why, **k)
+    Y.goods("lid", "q4", "household", "a book and a candle on the lid", "book|candle", "few")
+    Y.left += [dict(id="open", at="zone:A", why="room to turn with a load")]
 
 
 def rockroom():
@@ -279,10 +295,10 @@ def rockroom():
         c = .62+.16*wave(P_, 1.5, 2)
         g = np.clip(wave(P_, 1.6, 9)*.9-.1, 0, 1)[:, None]*(1-lime)
         return np.stack([c]*3, 1)*(1-g*np.array([.55, .05, .28]))*(1-lime)+lime*np.array([1., .97, .90])*(.92+.06*wave(P_, .7, 1))[:, None]
-    skin(m, ROCK, box(0, 0, L.length, V-.02), f, .62, tint=shade, level=.75)
+    skin(m, ROCK, box(0, 0, L.length, V-.02), f, .62, flip=True, tint=shade, level=.75)
     K_ = Polygon(P)
     skin(m, PAVE, K_.buffer(.35), lambda x, y: np.stack([x, y, 0*x], -1), 1.2, tint=lambda P_, s, z: .85+.12*wave(P_, 1.7, 3))
-    m.hull([(x, y, z) for x, y in P for z in (-.3, 0.)])
+    m.hull([(x, y, z) for x, y in np.array(K_.buffer(.3).exterior.coords)[:-1] for z in (-.3, 0.)])
     n = 10
     for i in range(n):
         a, b = (f(np.array(L.length*(i+k)/n), np.array(1.0)) for k in (0, 1))
@@ -295,18 +311,18 @@ def house(S):
     piece("RockRoom", rockroom, big=True)
     piece("FrontIn", lambda: K.wall(6.0, 3.3, .55, [dict(x=.9, w=1.05, h=2.05), dict(x=-1.5, w=.62, h=.72, z=1.15)], seed=3, side="out", moss=0, lime=0, cap=False, ends=False))
     piece("RackS", lambda: G.rack(1.7, 1.75, 2)); piece("HearthG", lambda: G.hearth(.72, 7, True)); piece("ShelfS2", lambda: G.shelf(1.9, (.9, 1.38))); piece("WorkBench", lambda: G.workbench(1.9)); piece("Bunk1", lambda: G.bunk(seed=1)); piece("PropIn", lambda: G.prop(2.35, 2.6, 4))
-    R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.06, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
+    R = Space(S, "FounderHouse", "The chime-founder's house", "a room in the emptied seam: rock limed to head height, old props for a roof beam, and a frame of chimes he is still tuning", "home", "the chime-founder", by="Chime-Keepers", ambient=.13, tall=2.6, zone=(-2.6, .3, 2.6, 4.7))
     R.put("RockRoom"); R.put("FrontIn", 0, -.0, 0, math.pi, "the old wall")
     R.door("house/in", -.9, -.12, 0, 90, 1.05, 2.05, "seam", "out to the street", leaf="DoorReedS", partner="seam/house/out")
     R.put("HearthG", .75, 2.35, 0, .4); R.put("PropIn", .1, 3.55, 0, 0, "old props"); R.put("ShelfS2", -.2, 4.72, 0, 0, "shelves")
-    R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 2.7, 0, math.pi/2, "his bench")
+    R.put("Bunk1", 2.62, 1.6, 0, -math.pi/2, "a bunk"); R.put("WorkBench", -2.55, 3.45, 0, math.pi/2, "his bench")
     piece("ChimeFrame", lambda: T.frame()); R.put("ChimeFrame", 1.75, 4.0, 0, -.5, "a frame of chimes")
-    R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 2.7, .88, -math.pi/2, (1.7, .6, .8), True)
+    R.spot("shelfA", "top", -.2, 4.55, .90, math.pi, (1.7, .30, .44), True); R.spot("shelfB", "top", -.2, 4.55, 1.38, math.pi, (1.7, .30, .44), True); R.spot("bench", "top", -2.18, 3.45, .88, -math.pi/2, (1.7, .6, .8), True)
     R.fires.append(dict(id="hearth", kind="cook", fixture="ARGKoHearthG", at=[.75, 2.35, .12], width=.6, light=True, why="supper"))
     R.put("LampR", -1.5, 2.5, 2.95); R.fires.append(dict(id="lamp", kind="candle", fixture="ARGKoLampR", at=[-1.5, 2.5, 2.10], light=True, why="over the bench"))
     R.lights.append(dict(id="win", kind="daylight", at=[1.5, .35, 1.6], radius=4.5, strength=.8, colour=[1., .72, .48], shadow=True, fixture="the window"))
     R.spot("bunktop", "top", 2.14, 1.6, .50, math.pi/2, (1.9, .8, 1.), True)
-    for i, (p, r, x, y, a, why, k) in enumerate((("sleeping pallet", "bed", -1.0, 3.9, 0, "his nephew's", dict(user="the nephew")), ("household chest", "container", 1.3, .72, 90, "silver for the chimes, and his master's marks", dict(owner="the chime-founder", contents="household", lock=2, must=True)), ("stool", "seat", -1.5, 2.6, 0, "at the bench", dict(user="the chime-founder")), ("stool", "seat", .1, 1.4, 60, "by the fire", dict(user="the nephew")), ("wide jar", "store", -2.3, .8, 0, "rice", {}), ("tall jar", "store", -2.25, 1.3, 0, "water", {}), ("wicker basket", "store", 2.3, 3.0, 180, "beads", {}), ("tied sack", "store", -2.3, 4.0, 0, "charcoal", {}), ("rush rug", "dressing", -.8, 1.5, 90, "red and yellow", {}))):
+    for i, (p, r, x, y, a, why, k) in enumerate((("sleeping pallet", "bed", -.35, 3.75, 0, "his nephew's", dict(user="the nephew")), ("small chest", "container", -2.15, 2.05, 0, "silver for the chimes, and his master's marks", dict(owner="the chime-founder", contents="household", lock=2, must=True)), ("stool", "seat", -1.45, 3.4, 0, "at the bench", dict(user="the chime-founder")), ("stool", "seat", -.15, 1.9, 60, "by the fire", dict(user="the nephew")), ("wide jar", "store", -2.2, .65, 0, "rice", {}), ("tall jar", "store", 1.95, .62, 90, "water", {}), ("wicker basket", "store", 1.9, 3.0, 180, "beads", {}), ("tied sack", "store", 1.2, .72, 90, "charcoal", {}), ("rush rug", "dressing", -.8, 1.5, 90, "red and yellow", {}))):
         R.stand(f"h{i}", p, r, x, y, a, why, **k)
     R.goods("work", "bench", "tools", "a hammer, a file for tuning, silver and a tin bowl", "hammer|chisel|ingot silver|bowl", "some"); R.goods("kitchen", "shelfA", "kitchen", "bowls, a crock and smoked eel", "bowl|crock|eelfin meat cooked|dish", "some"); R.goods("keep", "shelfB", "household", "a flute, a drum and a book of tunes", "saxhleel bone flute|drum|book|glazed bowl", "some"); R.goods("bunk", "bunktop", "household", "a cushion and a folded cloak", "cushion|cloak", "few")
     R.gives = [dict(kind="service", what="teaches smithing at the forge"), dict(kind="treasure", what="his chest")]
@@ -322,14 +338,14 @@ def mine(S):
     B = Q.line((2.4, 11.8, 0), (-2.5, 15.5, 0), (-6.5, 21, 0))
     kw = dict(mat=ROCK, floor=ROCK, ribs=False, rough=.24, moss=0)
     joinA = 11.9
-    piece("MineA", lambda: Q.gallery(A, 2.7, 1.35, [dict(side="l", s=joinA, w=2.3, h=2.2, kind="window", frame=False, depth=1.1), dict(side="r", s=5.2, w=1.6, h=1.2, z=.35, kind="niche", depth=.7), dict(side="l", s=20.2, w=1.8, h=1.3, z=.3, kind="niche", depth=.8)], seed=5, fallen=((15.6, 17.6),), **kw)[0], big=True)
-    B2 = Q.Path(np.array([B.at(np.array(s))[0] for s in np.linspace(1.75, B.L, 10)]))
+    piece("MineA", lambda: Q.gallery(A, 2.7, 1.35, [dict(side="l", s=joinA, w=2.3, h=2.2, kind="window", frame=False, depth=1.5, foot=True), dict(side="r", s=5.2, w=1.6, h=1.2, z=.35, kind="niche", depth=.7), dict(side="l", s=20.2, w=1.8, h=1.3, z=.3, kind="niche", depth=.8)], seed=5, fallen=((15.6, 17.6),), **kw)[0], big=True)
+    B2 = Q.Path(np.array([B.at(np.array(s))[0] for s in np.linspace(1.6, B.L, 10)]))
     piece("MineB", lambda: Q.gallery(B2, 2.5, 1.35, [dict(side="r", s=4.4, w=1.5, h=1.1, z=.3, kind="niche", depth=.7)], seed=9, **kw)[0], big=True)
     piece("MineEnd", lambda: Q.cavern(2.6, 3.3, [dict(a=180, w=2.1, h=2.2)], 6, wild=.5, low=1.6, seg=16).add(Q.cavefloor(2.6, 4)), big=True)
     piece("MineFace", mineface); piece("ClayWall", lambda: Q.claywall(2.7, 2.75, 3)); piece("OreVein", vein); piece("Grave", lambda: K.cairn(1.1, "boat", 7, 14, False, .36))
     piece("PropM", lambda: G.prop(2.12, 1.9, 2, False)); piece("PropM2", lambda: G.prop(2.12, 1.95, 7, True))
     piece("MineMouth", lambda: K.wall(3.4, 3.2, .5, [dict(x=0, w=1.7, h=2.3)], seed=3, moss=.05, cap=False, side="out", ends=False))
-    R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.045, tone=(.86, .95, 1.), tall=2.6, exposure=.9, zone=(-7.5, .5, 14, 22))
+    R = Space(S, "Mine", "The old mine", "low galleries that follow the ore, propped with crooked timber, to a clay wall covered with hand prints and what lies behind it", "store", "the dead miners", by="Kothringi", ambient=.12, tone=(.86, .95, 1.), tall=2.6, exposure=.7, zone=(-7.5, .5, 14, 22))
     R.put("MineA"); R.put("MineB"); R.put("MineMouth", 0, .05, 0, math.pi)
     p, a = A.frame(A.L)
     R.put("MineEnd", float(p[0])+2.35, float(p[1]), 0, 0); R.put("ClayWall", float(p[0])-.25, float(p[1]), 0, a-math.pi/2, "the clay wall with its prints")
@@ -347,18 +363,18 @@ def mine(S):
         n = np.array([-math.sin(y), math.cos(y)])*(1 if side == "l" else -1)
         R.put("OreVein", *(q[:2]+n*1.72), .95, math.atan2(n[1], n[0])-math.pi/2, "a vein of copper and tin")
     R.put("Grave", float(p[0])+3.1, float(p[1])+.9, 0, .6, "a miner's grave")
-    for i, (P, s, side, pc, role, why, k) in enumerate(((A, 2.6, 1, "crate", "store", "ore, picked and washed", {}), (A, 6.4, 1, "rope coil", "store", "for the lower gallery", {}), (A, 9.6, -1, "tied sack", "store", "copper crystals", {}), (A, 6.2, -1, "store barrel", "container", "lamp oil", dict(owner="the chime-founder", contents="stores", lock=0)), (B2, 3.0, 1, "crate", "store", "tools", {}), (B2, 5.4, 1, "wicker basket", "store", "to carry ore", {}), (A, 13.2, -1, "wide jar", "store", "water", {}), (A, 19.6, -1, "tied sack", "store", "clay left over from the wall", {}))):
+    for i, (P, s, side, pc, role, why, k) in enumerate(((A, 2.6, 1, "crate", "store", "ore, picked and washed", {}), (A, 6.4, 1, "rope coil", "store", "for the lower gallery", {}), (A, 9.6, -1, "tied sack", "store", "copper crystals", {}), (A, 6.2, -1, "store barrel", "container", "lamp oil", dict(owner="the chime-founder", contents="stores", lock=0)), (B2, 3.0, 1, "crate", "store", "tools", {}), (B2, 5.4, 1, "wicker basket", "store", "to carry ore", {}), (A, 13.2, -1, "wide jar", "store", "water", {}), (A, 19.6, -1, "tied sack", "store", "clay left over from the wall", {}), (A, 1.0, -1, "short firewood", "store", "wedges", {}), (A, 3.3, -1, "wicker basket", "store", "for ore", {}), (A, 8.6, 1, "crate", "store", "picks, worn out", {}), (A, 12.6, 1, "tied sack", "store", "tin sand", {}), (B2, 2.2, -1, "wide jar", "store", "water", {}), (B2, 7.2, -1, "crate", "store", "ore", {}), (B2, 7.6, 1, "tied sack", "store", "copper crystals", {}), (A, 14.8, 1, "rope coil", "store", "to lower the dead", {}))):
         q, y = P.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*side
         c = q[:2]+n*(1.25-site_size(pc)[1]/2-.16)
         R.stand(f"m{i}", pc, role, *c, math.degrees(math.atan2(-n[1], -n[0])), why, **k)
     R.stand("chest", "household chest", "container", float(p[0])+3.6, float(p[1])-1.0, 160, "the miners' own: silver ingots, gems and their axes", owner="the dead miners", contents="treasure", lock=3, must=True)
     R.goods("tools", "chest", "tools", "a pick, a shovel and an axe left on the lid", "axe|shovel|hammer", "few")
-    for i, (P, s, k) in enumerate(((A, 3.2, "torch"), (A, 10.6, "torch"), (B2, 5.2, "torch"), (A, 19.2, "candle"))):
+    for i, (P, s, k) in enumerate(((A, 3.2, "torch"), (A, 10.6, "torch"), (B2, 5.2, "torch"), (A, 19.4, "torch"))):
         q, y = P.frame(s)
         n = np.array([-math.sin(y), math.cos(y)])*(1 if i % 2 == 0 else -1)
         c = q[:2]+n*(1.18 if k == "torch" else .9)
-        R.fires.append(dict(id=f"t{i}", kind=k, fixture="built in", at=[*map(float, c), 1.65 if k == "torch" else .06], light=True, why="the founder's own" if i < 3 else "for those behind the wall"))
+        R.fires.append(dict(id=f"t{i}", kind=k, fixture="built in", at=[*map(float, c), 1.65 if k == "torch" else .06], **({"out": [float(-n[0]), float(-n[1])]} if k == "torch" else {}), light=True, why="the founder's own" if i < 3 else "for those behind the wall"))
     R.lights += [dict(id="day", kind="daylight", at=[0, .9, 1.7], radius=5., strength=.8, colour=[1., .75, .52], shadow=True, fixture="the mine's mouth"), dict(id="behind", kind="glow", at=[float(p[0])+2.6, float(p[1]), 2.2], radius=4., strength=.6, colour=[.55, .85, .75], shadow=False, fixture="fungus on the graves")]
     R.gives = [dict(kind="goods", what="copper and tin to dig"), dict(kind="treasure", what="the miners' chest behind the clay wall")]
     R.left += [dict(id="way", at="zone:A", why="room to swing a pick")]+[dict(id=f"w{q}", at="zone:A", wall=q, why="rock") for q in "nesw"]

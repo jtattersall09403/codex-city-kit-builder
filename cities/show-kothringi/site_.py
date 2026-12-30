@@ -27,6 +27,7 @@ def _size(p):
     v = p[0] if isinstance(p, list) else p
     return v["size"] if "size" in v else next(q["size"] for q in v["variants"])
 SIZES = {k: [max(_size(q)[i] for q in (v if isinstance(v, list) else [v])) for i in range(3)] for k, v in _T.items()}
+from ko_base import TILES as LOOK_TILE  # noqa: E402
 PIECES, META, SCENES = {}, {}, {}
 
 
@@ -159,6 +160,14 @@ class Space:
         w = {"wide": put.pop("wide")} if "wide" in put else {}
         self.things.append({"id": i, "role": "goods", "put": {"on": on} if on else put, **w, "goods": kind, "owner": owner or self.whose, "amount": amount, "items": [held(n) for n in items.split("|")], "why": why})
 
+    def burning(self):
+        """The fires as records: a torch that does not say it stands out toward the middle of the room."""
+        for f in self.fires:
+            if f["kind"] == "torch" and "out" not in f:
+                v = -np.array(f["at"][:2], float)
+                f["out"] = [round(float(x), 3) for x in v/max(np.linalg.norm(v), 1e-6)]
+        return self.fires
+
     def view(self, name, eye, look, lens=20):
         self.views[name] = [list(map(float, eye)), list(map(float, look)), lens]
 
@@ -239,7 +248,7 @@ class Space:
         room = dict(shell=self.name, slot=f"{CITY}/{self.name}", scene=self.s.name, title=self.title, about=self.about, turn=0, turns="counter-clockwise seen from above, radians; a turned thing looks along its own +y", operator=self.whose, built=dict(by=self.by, holder=self.whose),
                     gives=self.gives, arrival=arr, doors=[{**d, "position": r3(d["position"]), "arrival": r3(d["arrival"])} for d in self.doors], bounds=dict(lo=r3(lo), hi=r3(hi)),
                     zones=[dict(zone="A", lo=[*r3(zone[:2]), 0.], hi=[*r3(zone[2:]), self.tall], floor=round((zone[2]-zone[0])*(zone[3]-zone[1])*(.78 if self.out is None else 1), 1), headroom=min(self.tall, 3.))],
-                    uses=[], serves=[], checks={}, routes={}, walls=[], views={k: v for k, v in self.views.items()}, reserves=self.res, fires=self.fires, lights=self.lights, plants=self.plants, people=self.people, held=[],
+                    uses=[], serves=[], checks={}, routes={}, walls=[], views={k: v for k, v in self.views.items()}, reserves=self.res, fires=self.burning(), lights=self.lights, plants=self.plants, people=self.people, held=[],
                     ambient=dict(level=self.ambient, colour=list(self.tone)), mostLightsAtOneSpot=6, refs=rows)
         if self.out is not None:
             room.update(outdoors=True, world=self.world((0, 0, 0)), doors=[dict(slot="the way in", kind="way in", position=arr, arrival=arr)])

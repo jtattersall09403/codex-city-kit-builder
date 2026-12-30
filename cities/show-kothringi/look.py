@@ -16,7 +16,7 @@ from lite.inside import Inside
 from lite.show import Stage
 
 MAPS = site_.DRAFT/"maps"
-HOURS = {"morning": ((24, 110), 1.0, (1., .84, .64), 4.6, 0.), "noon": ((58, 190), 1., (1., .93, .82), 5.4, -.1), "late afternoon": ((27, 236), .9, (1., .82, .58), 5.2, 0.), "dusk": ((7, 262), .42, (1., .56, .30), 2.4, .5), "overcast": ((50, 200), 1.5, (.9, .95, 1.), 1.2, .1), "dawn": ((8, 80), .5, (1., .66, .48), 2.4, .5)}
+HOURS = {"morning": ((24, 110), 1.0, (1., .84, .64), 4.6, 0.), "noon": ((58, 190), 1., (1., .93, .82), 5.4, -.1), "late afternoon": ((27, 236), .9, (1., .82, .58), 5.2, 0.), "dusk": ((9, 235), .8, (1., .60, .34), 3.4, .55), "overcast": ((50, 200), 1.5, (.9, .95, 1.), 1.2, .1), "dawn": ((8, 80), .5, (1., .66, .48), 2.4, .5)}
 
 
 def skins():
@@ -166,12 +166,22 @@ def inside(R, want, out, size, spp):
         m.quad("water", (x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z))
         S.piece("_water", m.merged())
         S.place("_water")
-    F = [{**f, "id": str(i)} for i, f in enumerate(R.fires)]
+    F = [{**f, "id": str(i)} for i, f in enumerate(R.burning())]
     fire.draw(S.b, [f for f in F if f["kind"] not in ("smoke", "shut")], lit=False)
     for q in fire.lights([f for f in F if f["kind"] != "smoke"]):
         S.lamp(q["at"], q["colour"], 14*q.get("radius", 4)**1.25*q.get("strength", 1.), .10, True)
     for q in R.lights:
         S.lamp(q["at"], q["colour"], 26*q["radius"]*q["strength"], .25, q.get("shadow", False))
+    if any(q["kind"] == "daylight" for q in R.lights):              # the day outside a window, seen and lighting nothing
+        b = S.b
+        b.ops.mesh.primitive_uv_sphere_add(radius=60)
+        o, mt = b.context.object, b.data.materials.new("day")
+        mt.use_nodes = True
+        e = mt.node_tree.nodes.new("ShaderNodeEmission")
+        e.inputs[0].default_value, e.inputs[1].default_value = (.55, .66, .60, 1), .55
+        mt.node_tree.links.new(e.outputs[0], next(n for n in mt.node_tree.nodes if n.type == "OUTPUT_MATERIAL").inputs[0])
+        o.data.materials.append(mt)
+        o.visible_diffuse = o.visible_glossy = o.visible_shadow = False
     for v in want:
         eye, aim, lens = R.views[v]
         S.shoot(out/f"{R.name}-{v.replace(' ', '-')}.jpg", eye, aim, lens, size, spp, R.exposure)
