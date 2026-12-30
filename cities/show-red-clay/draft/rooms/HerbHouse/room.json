@@ -1,0 +1,582 @@
+{
+ "shell": "HerbHouse",
+ "slot": "red-clay/herbs/in",
+ "title": "The herbalist's house",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "about": "A round mud house at the foot of the Dunmer wall. Bunches hang so low that a tall visitor stoops.",
+ "ambient": {
+  "up": [
+   0.05833333333333333,
+   0.05833333333333333,
+   0.05833333333333333
+  ],
+  "down": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "sides": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "built": {
+  "by": "Clay-Mound People",
+  "for": "the herbalist",
+  "holder": "the herbalist",
+  "sleeps": 1
+ },
+ "gives": {
+  "who": "the herbalist",
+  "before": "the clay stair",
+  "use": "shop",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "service",
+    "what": "sells herbs, cures and potions, and buys what a player gathers",
+    "new": false,
+    "at": [
+     "counter"
+    ]
+   },
+   {
+    "kind": "service",
+    "what": "an alchemy table",
+    "new": false,
+    "at": [
+     "alchemy"
+    ]
+   }
+  ],
+  "why": "the herbalist of Stormhold's west quarter"
+ },
+ "lives": [
+  {
+   "who": "the herbalist",
+   "use": "bed",
+   "at": "berth"
+  }
+ ],
+ "operator": "the herbalist",
+ "arrival": [
+  0.0,
+  -2.67,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "red-clay/herbs/in",
+   "base": "ARGRcLeaf",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "red-clay/herbs/out",
+   "position": [
+    0.0,
+    -4.42,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    0.0,
+    -2.67,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.5,
+    2.3
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.516,
+   -4.586,
+   -0.2
+  ],
+  "hi": [
+   3.999,
+   4.076,
+   4.539
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.5,
+    -3.5,
+    0.0
+   ],
+   "hi": [
+    3.5,
+    3.5,
+    2.6
+   ],
+   "floor": 35.4,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -0.8,
+    -3.545,
+    0.0
+   ],
+   "hi": [
+    0.8,
+    -1.87,
+    2.6
+   ],
+   "floor": 2.5,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "zone A": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zone B": [
+   0.0,
+   -2.708,
+   0.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "in": [
+   [
+    -0.3,
+    -3.0,
+    1.7
+   ],
+   [
+    0.4,
+    2.4,
+    1.3
+   ],
+   15
+  ],
+  "back": [
+   [
+    -0.6,
+    2.3,
+    1.7
+   ],
+   [
+    0.6,
+    -2.8,
+    1.2
+   ],
+   15
+  ],
+  "counter": [
+   [
+    -2.0,
+    -0.2,
+    1.65
+   ],
+   [
+    3.0,
+    -0.6,
+    1.1
+   ],
+   15
+  ]
+ },
+ "uses": [],
+ "serves": [
+  "alchemy",
+  "sleep"
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth",
+   "position": [
+    -3.36,
+    1.94,
+    0.0,
+    4.1888
+   ],
+   "extent": [
+    2.12,
+    0.98,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "hearth",
+   "id": "hearth",
+   "position": [
+    1.654,
+    2.117,
+    0.0,
+    2.4784
+   ],
+   "extent": [
+    1.64,
+    1.64,
+    1.6
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "counter",
+   "position": [
+    1.4,
+    -0.55,
+    0,
+    1.5264
+   ],
+   "extent": [
+    2.202,
+    0.46,
+    0.9
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-a",
+   "position": [
+    3.142,
+    -2.119,
+    0.95,
+    0.9774
+   ],
+   "extent": [
+    0.9,
+    0.34,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-b",
+   "position": [
+    3.61,
+    -0.379,
+    0.95,
+    1.4661
+   ],
+   "extent": [
+    0.9,
+    0.34,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-c",
+   "position": [
+    -0.516,
+    3.674,
+    0.95,
+    3.2812
+   ],
+   "extent": [
+    0.9,
+    0.34,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "floor",
+   "id": "rug-spot",
+   "position": [
+    -0.7,
+    -1.3,
+    0.0,
+    0
+   ],
+   "extent": [
+    2.02,
+    1.061,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "role": "table",
+   "id": "table-spot",
+   "position": [
+    -2.705,
+    -0.332,
+    0.0,
+    4.8346
+   ],
+   "extent": [
+    1.455,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "chest-spot",
+   "position": [
+    -1.513,
+    2.845,
+    0.0,
+    3.6303
+   ],
+   "extent": [
+    0.774,
+    0.537,
+    0.524
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-0",
+   "position": [
+    0.637,
+    2.996,
+    0,
+    2.9322
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-1",
+   "position": [
+    -2.559,
+    -1.477,
+    0,
+    5.236
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-2",
+   "position": [
+    -2.255,
+    -2.03,
+    0,
+    5.4454
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-3",
+   "position": [
+    0.165,
+    3.139,
+    0,
+    3.0892
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-4",
+   "position": [
+    -1.841,
+    -2.534,
+    0,
+    5.6549
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-6",
+   "position": [
+    -1.48,
+    -2.904,
+    0,
+    5.8119
+   ],
+   "extent": [
+    0.44,
+    0.343,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-7",
+   "position": [
+    1.155,
+    -3.009,
+    0,
+    6.6497
+   ],
+   "extent": [
+    0.354,
+    0.342,
+    0.307
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "cook",
+   "at": [
+    1.474,
+    1.886,
+    0.53
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    1.135,
+    1.453,
+    0.85
+   ],
+   "id": "herbhouse-0",
+   "width": 0.62
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "day-0",
+   "at": [
+    -1.958,
+    -2.506,
+    1.65
+   ],
+   "radius": 3.4,
+   "strength": 0.6,
+   "colour": [
+    0.7,
+    0.78,
+    0.84
+   ],
+   "shadow": false,
+   "fixture": "the round window"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-1",
+   "at": [
+    -2.911,
+    -1.176,
+    1.65
+   ],
+   "radius": 3.4,
+   "strength": 0.6,
+   "colour": [
+    0.7,
+    0.78,
+    0.84
+   ],
+   "shadow": false,
+   "fixture": "the round window"
+  },
+  {
+   "kind": "daylight",
+   "id": "day-2",
+   "at": [
+    -0.2,
+    0.3,
+    3.07
+   ],
+   "radius": 5.2,
+   "strength": 1.0,
+   "colour": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "shadow": false,
+   "fixture": "the hole in the roof"
+  }
+ ],
+ "waters": [],
+ "people": [
+  {
+   "who": "the herbalist",
+   "at": "counter",
+   "side": "back",
+   "does": "sells"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "red-clay/HerbHouse/HerbHouse",
+   "mesh": "ARGRcHerbHouse",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/HerbHouse"
+  },
+  {
+   "id": "red-clay/herbs/in",
+   "mesh": "ARGRcLeaf",
+   "type": "DOOR",
+   "slot": "red-clay/herbs/in",
+   "position": [
+    0.0,
+    -309.4,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "red-clay/HerbHouse"
+  }
+ ],
+ "cost": {
+  "triangles": 22870,
+  "draws": 10,
+  "solids": 267
+ }
+}

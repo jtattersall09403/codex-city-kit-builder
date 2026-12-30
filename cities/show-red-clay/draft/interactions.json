@@ -1,0 +1,426 @@
+[
+ {
+  "id": "red-clay/potter/out",
+  "slot": "red-clay/potter/out",
+  "building": "hill",
+  "kind": "entry",
+  "key": "ARGRcLeaf",
+  "pos": [
+   -380.2,
+   -618.1,
+   140.0
+  ],
+  "turn": -0.5585,
+  "middle": [
+   -380.2,
+   -618.1,
+   220.5
+  ],
+  "arrival": [
+   -320.1,
+   -714.3,
+   140.0
+  ],
+  "facing": 2.5829,
+  "partner": "red-clay/potter/in",
+  "what": "into PotterHouse"
+ },
+ {
+  "id": "red-clay/potter/in",
+  "slot": "red-clay/potter/in",
+  "building": "PotterHouse",
+  "kind": "entry",
+  "room": "rooms/PotterHouse",
+  "key": "ARGRcLeaf",
+  "pos": [
+   0.0,
+   -320.6,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -320.6,
+   80.5
+  ],
+  "arrival": [
+   0.0,
+   -198.1,
+   0.0
+  ],
+  "facing": -0.0,
+  "partner": "red-clay/potter/out",
+  "what": "out of PotterHouse"
+ },
+ {
+  "id": "red-clay/shop/out",
+  "slot": "red-clay/shop/out",
+  "building": "hill",
+  "kind": "entry",
+  "key": "ARGRcLeaf",
+  "pos": [
+   262.4,
+   -191.5,
+   140.0
+  ],
+  "turn": -0.6981,
+  "middle": [
+   262.4,
+   -191.5,
+   220.5
+  ],
+  "arrival": [
+   335.3,
+   -278.4,
+   140.0
+  ],
+  "facing": 2.4436,
+  "partner": "red-clay/shop/in",
+  "what": "into DyeShop"
+ },
+ {
+  "id": "red-clay/shop/in",
+  "slot": "red-clay/shop/in",
+  "building": "DyeShop",
+  "kind": "entry",
+  "room": "rooms/DyeShop",
+  "key": "ARGRcLeaf",
+  "pos": [
+   0.0,
+   -298.2,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -298.2,
+   80.5
+  ],
+  "arrival": [
+   0.0,
+   -175.7,
+   0.0
+  ],
+  "facing": -0.0,
+  "partner": "red-clay/shop/out",
+  "what": "out of DyeShop"
+ },
+ {
+  "id": "red-clay/kiln/out",
+  "slot": "red-clay/kiln/out",
+  "building": "hill",
+  "kind": "entry",
+  "key": "ARGRcLeafLow",
+  "pos": [
+   1098.3,
+   -377.4,
+   70.0
+  ],
+  "turn": -1.0821,
+  "middle": [
+   1098.3,
+   -377.4,
+   150.5
+  ],
+  "arrival": [
+   1203.4,
+   -433.3,
+   70.0
+  ],
+  "facing": 2.0594,
+  "partner": "red-clay/kiln/in",
+  "what": "into Kiln"
+ },
+ {
+  "id": "red-clay/kiln/in",
+  "slot": "red-clay/kiln/in",
+  "building": "Kiln",
+  "kind": "entry",
+  "room": "rooms/Kiln",
+  "key": "ARGRcLeafLow",
+  "pos": [
+   194.0,
+   246.8,
+   70.0
+  ],
+  "turn": -1.0821,
+  "middle": [
+   194.0,
+   246.8,
+   150.5
+  ],
+  "arrival": [
+   85.9,
+   304.3,
+   70.0
+  ],
+  "facing": -1.0821,
+  "partner": "red-clay/kiln/out",
+  "what": "out of Kiln"
+ },
+ {
+  "id": "red-clay/burrow/out",
+  "slot": "red-clay/burrow/out",
+  "building": "wallow",
+  "kind": "entry",
+  "key": "ARGRcLeafMat",
+  "pos": [
+   14000.0,
+   -283.5,
+   -21.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   14000.0,
+   -283.5,
+   59.5
+  ],
+  "arrival": [
+   14000.0,
+   -388.5,
+   -21.0
+  ],
+  "facing": 3.1416,
+  "partner": "red-clay/burrow/in",
+  "what": "into Burrow"
+ },
+ {
+  "id": "red-clay/burrow/in",
+  "slot": "red-clay/burrow/in",
+  "building": "Burrow",
+  "kind": "entry",
+  "room": "rooms/Burrow",
+  "key": "ARGRcLeafMat",
+  "pos": [
+   0.0,
+   -434.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -434.0,
+   80.5
+  ],
+  "arrival": [
+   -0.0,
+   -332.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "partner": "red-clay/burrow/out",
+  "what": "out of Burrow"
+ },
+ {
+  "id": "red-clay/wall/out",
+  "slot": "red-clay/wall/out",
+  "building": "lakewall",
+  "kind": "entry",
+  "key": "ARGRcLeaf",
+  "pos": [
+   282.2,
+   14142.4,
+   196.0
+  ],
+  "turn": -3.2987,
+  "middle": [
+   282.2,
+   14142.4,
+   276.5
+  ],
+  "arrival": [
+   264.5,
+   14254.4,
+   196.0
+  ],
+  "facing": -0.1574,
+  "partner": "red-clay/wall/in",
+  "what": "into WallRoom"
+ },
+ {
+  "id": "red-clay/wall/in",
+  "slot": "red-clay/wall/in",
+  "building": "WallRoom",
+  "kind": "entry",
+  "room": "rooms/WallRoom",
+  "key": "ARGRcLeaf",
+  "pos": [
+   0.0,
+   175.0,
+   0.0
+  ],
+  "turn": -3.1416,
+  "middle": [
+   0.0,
+   175.0,
+   80.5
+  ],
+  "arrival": [
+   0.0,
+   52.5,
+   0.0
+  ],
+  "facing": -3.1416,
+  "partner": "red-clay/wall/out",
+  "what": "out of WallRoom"
+ },
+ {
+  "id": "red-clay/street/out",
+  "slot": "red-clay/street/out",
+  "building": "lakewall",
+  "kind": "entry",
+  "key": "ARGRcLeafLow",
+  "pos": [
+   -123.5,
+   13891.4,
+   3.5
+  ],
+  "turn": 0.0524,
+  "middle": [
+   -123.5,
+   13891.4,
+   84.0
+  ],
+  "arrival": [
+   -130.1,
+   13765.6,
+   3.5
+  ],
+  "facing": 3.1944,
+  "partner": "red-clay/street/in",
+  "what": "into BuriedStreet"
+ },
+ {
+  "id": "red-clay/street/in",
+  "slot": "red-clay/street/in",
+  "building": "BuriedStreet",
+  "kind": "entry",
+  "room": "rooms/BuriedStreet",
+  "key": "ARGRcLeafLow",
+  "pos": [
+   0.0,
+   -483.0,
+   154.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -483.0,
+   234.5
+  ],
+  "arrival": [
+   -0.0,
+   -374.5,
+   154.0
+  ],
+  "facing": -0.0,
+  "partner": "red-clay/street/out",
+  "what": "out of BuriedStreet"
+ },
+ {
+  "id": "red-clay/hall/out",
+  "slot": "red-clay/hall/out",
+  "building": "border_foot",
+  "kind": "entry",
+  "key": "ARGRcLeaf",
+  "pos": [
+   13146.0,
+   14485.1,
+   381.5
+  ],
+  "turn": -0.0,
+  "middle": [
+   13146.0,
+   14485.1,
+   462.0
+  ],
+  "arrival": [
+   13146.0,
+   14362.6,
+   381.5
+  ],
+  "facing": 3.1416,
+  "partner": "red-clay/hall/in",
+  "what": "into StoneHall"
+ },
+ {
+  "id": "red-clay/hall/in",
+  "slot": "red-clay/hall/in",
+  "building": "StoneHall",
+  "kind": "entry",
+  "room": "rooms/StoneHall",
+  "key": "ARGRcLeaf",
+  "pos": [
+   0.0,
+   -308.0,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -308.0,
+   80.5
+  ],
+  "arrival": [
+   -0.0,
+   -185.5,
+   0.0
+  ],
+  "facing": -0.0,
+  "partner": "red-clay/hall/out",
+  "what": "out of StoneHall"
+ },
+ {
+  "id": "red-clay/herbs/out",
+  "slot": "red-clay/herbs/out",
+  "building": "border_foot",
+  "kind": "entry",
+  "key": "ARGRcLeaf",
+  "pos": [
+   13455.1,
+   13417.1,
+   77.0
+  ],
+  "turn": -0.3142,
+  "middle": [
+   13455.1,
+   13417.1,
+   157.5
+  ],
+  "arrival": [
+   13490.2,
+   13309.2,
+   77.0
+  ],
+  "facing": 2.8273,
+  "partner": "red-clay/herbs/in",
+  "what": "into HerbHouse"
+ },
+ {
+  "id": "red-clay/herbs/in",
+  "slot": "red-clay/herbs/in",
+  "building": "HerbHouse",
+  "kind": "entry",
+  "room": "rooms/HerbHouse",
+  "key": "ARGRcLeaf",
+  "pos": [
+   0.0,
+   -309.4,
+   0.0
+  ],
+  "turn": -0.0,
+  "middle": [
+   0.0,
+   -309.4,
+   80.5
+  ],
+  "arrival": [
+   0.0,
+   -186.9,
+   0.0
+  ],
+  "facing": -0.0,
+  "partner": "red-clay/herbs/out",
+  "what": "out of HerbHouse"
+ }
+]

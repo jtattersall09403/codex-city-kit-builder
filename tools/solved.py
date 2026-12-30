@@ -69,8 +69,19 @@ def by_hand(text):
 
 
 def files(city, ref=None):
-    """{path: text} of a city's Python."""
-    d = f'cities/{city}'
+    """{path: text} of a city's Python. A show (cities/show-<lane>) is laid by its lane's kits: their folders, which the register gives, are its code too."""
+    if city.startswith('show-'):
+        R = json.loads(git('show', f'{ref}:kits/register.json') if ref else (ROOT / 'kits/register.json').read_text(encoding='utf-8'))['kits']
+        own = {d for r in R if f'cities/{city}' in (r.get('folders') or ()) for d in r['folders'] if d.startswith('kits/')}
+    else:
+        own = ()
+    out = _files(f'cities/{city}', ref)
+    for d in sorted(own):
+        out |= _files(d, ref)
+    return out
+
+
+def _files(d, ref=None):
     if ref:
         return {f: git('show', f'{ref}:{f}') for f in git('ls-tree', '-r', '--name-only', ref, d).splitlines() if f.endswith('.py')}
     return {str(p.relative_to(ROOT)): p.read_text(encoding='utf-8') for p in sorted((ROOT / d).rglob('*.py'))}

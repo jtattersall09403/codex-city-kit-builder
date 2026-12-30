@@ -1,0 +1,279 @@
+{
+ "shell": "MouthYard",
+ "title": "Before the mouth",
+ "outdoors": true,
+ "about": "Trodden mud between the causeway and the mouth, with the smoke pit and the figure that is given something by everyone who comes.",
+ "world": [
+  14000.0,
+  0.0,
+  0.0
+ ],
+ "turn": 0,
+ "operator": "the old hunter",
+ "arrival": [
+  -3.575,
+  -9.63,
+  0.0,
+  -1.1903
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    -3.575,
+    -9.63,
+    0.0,
+    -1.1903
+   ],
+   "arrival": [
+    -3.575,
+    -9.63,
+    0.0,
+    -1.1903
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "id": "wallow-pit",
+   "kind": "coals",
+   "at": [
+    3.0,
+    -9.4,
+    0.08
+   ],
+   "width": 0.7,
+   "light": true,
+   "fixture": "SmokePit"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "store",
+   "id": "frame-spot",
+   "position": [
+    -4.6,
+    -12.8,
+    0.0,
+    0.3491
+   ],
+   "extent": [
+    1.534,
+    1.551,
+    2.212
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "stool-spot",
+   "position": [
+    1.5,
+    -9.4,
+    0.0,
+    4.7124
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "meat-spot",
+   "position": [
+    3.5,
+    -11.92,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    2.544,
+    2.709,
+    2.545
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "bask-spot",
+   "position": [
+    0.9,
+    -10.8,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.897,
+    0.812,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-spot",
+   "position": [
+    2.0,
+    -7.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "net-spot",
+   "position": [
+    -1.4,
+    -11.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.6,
+    0.602,
+    0.46
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "stack-spot",
+   "position": [
+    -0.3,
+    -12.6,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "log-spot",
+   "position": [
+    1.8,
+    -12.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.804,
+    0.804,
+    0.471
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "sack-spot",
+   "position": [
+    4.9,
+    -10.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "b2-spot",
+   "position": [
+    -3.2,
+    -8.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "j2-spot",
+   "position": [
+    1.0,
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "b3-spot",
+   "position": [
+    5.4,
+    -11.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -5.6000000000000005,
+    -13.5,
+    0.0
+   ],
+   "hi": [
+    6.8,
+    -7.699999999999999,
+    3.6
+   ],
+   "floor": 71.9,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "built": {
+  "by": "Argonian"
+ },
+ "people": [
+  {
+   "who": "his son",
+   "at": "frame",
+   "side": "front",
+   "does": "scrapes a hide"
+  }
+ ]
+}

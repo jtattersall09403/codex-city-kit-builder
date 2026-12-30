@@ -1,0 +1,49 @@
+"""The mud mouth: a Paatru family's burrow. From the bank it is a few humps of mud that go down into the water."""
+import math
+
+from base import DEG, Scene, np
+import clay
+import earth
+import houses
+import yard
+from lite.mesh import Mesh
+from lite import cover, works
+from stock import FIBRE, MUD, RED, WET, WOOD
+
+
+def ground(x, y): return np.where(y < -4, 0., -.205*(y+4))+.10*np.sin(x*.4+1)*np.sin(y*.33)-.9*np.clip((np.abs(x)-24)/20, 0, 1)-.8*np.exp(-((x+13)/5.)**2-((y+12)/7.)**2)
+
+
+def make():
+    sc = Scene('wallow', (200, 0)); sc.hour = 'mist'; sc.soil = MUD; sc.ground = ground; s = earth.Site('Humps', 61, MUD, WET, uneven=(.12, 1.8), hand=(.018, .5), rain=(.05, 1.1)); g = lambda x, y: float(ground(np.float64(x), np.float64(y)))
+    for i, (x, y, r, h) in enumerate(((0, -.6, 4.6, 2.25), (-1.2, 6.2, 3.9, 1.7), (2.2, 11.4, 3.6, 1.45), (6.6, 14.6, 3.6, 1.2), (11.6, 15.6, 4.3, 1.5))): z = g(x, y); houses.dome(s, (x, y), r, z, high=h, smoke=False, sink=.8, mat=MUD)
+    s.b.put(clay.blob((0, -4.9, .4), (4.4, 2.6, 2.75)), k=1.2); line = houses.mud_mouth(s, (0, -6.7), -90*DEG, 0., 3.4, 2.35, 2.6, .30, .62); s.b.chart(clay.Along([(0, -9), (0, -3)], 3.4)); q = houses.opening(s, (0, -4.45, -.30), -90*DEG, 1.5, 2.1, .5, frame=.10, trim=MUD, leaf='LeafMat', id='red-clay/burrow/out'); del q, line; sc.site(s, 24000, h=.12)
+    o = earth.Site('OldDome', 62, MUD, WET, uneven=(.12, 1.5), hand=(.03, .4)); houses.dome(o, (-11.5, -1.5), 3.9, g(-11.5, -1.5), high=2.6, smoke=False, sink=.5, mat=None); o.b.dig(clay.blob((-11.5, -1.5, g(-11.5, -1.5)-.2), (3.0, 3.0, 2.2)), k=.15); earth.broken(o, clay.blob((-9.6, -4.6, 1.3), (2.9, 2.6, 2.6)), 7, .9, .45, tint=(.62, .78, .80)); o.m.hulls.clear(); o.b.rule(lambda C, n: np.linalg.norm((C-[-11.5, -1.5, g(-11.5, -1.5)-.2])/[3.0, 3.0, 2.2], axis=1) < 1.06, MUD, .62); [o.m.solid((-11.5+3.4*math.cos(a), -1.5+3.4*math.sin(a), .5), (.8, 1.7, 2.6), a) for a in np.linspace(20, 260, 9)*DEG]; sc.site(o, 5200, h=.10)
+    sc.part('Totem', 63, 3400, lambda s: (yard.totem(s, (5.9, -7.6), -112*DEG, 1.75, g(5.9, -7.6)-.05), s.b.put(clay.drum((5.9, -7.6), 1.25, -.5, .10, .3, .2, soft=.15), k=.2)), h=.07, wall=MUD, climate=WET)
+    c = earth.Site('Causeway', 64, MUD, WET, uneven=(.09, 1.7)); P = [(-24., -21., .30), (-17., -17.6, .32), (-12.4, -13.4, .30), (-7.4, -10.6, .24), (-2.6, -8.6, .10), (0., -7.4, -.02)]; earth.causeway(c, P, 2.1, -1.4, MUD); sc.site(c, 4200, h=.16)
+    sc.small('ReedScreen', screen(), (4.2, -5.4, g(4.2, -5.4), -34*DEG), (-4.6, -6.2, g(-4.6, -6.2), 28*DEG)); sc.small('HideRack', hides(), (-6.6, -3.2, g(-6.6, -3.2), 70*DEG), (7.6, -3.6, g(7.6, -3.6), -60*DEG)); sc.small('Stakes', stakes(), (-15.6, -8.4, -.8, .3), (-9.6, -16.4, -.5, 1.2))
+    sc.waters = [([(-90, -90), (90, -90), (90, 90), (-90, 90)], -2.30), ([(-13+6.2*math.cos(a), -12+8.4*math.sin(a)) for a in np.linspace(0, math.tau, 25)[:-1]], -.34)]; sc.bare = lambda x, y: np.clip(1.6-np.minimum(np.hypot(x, (y+3)*.7)/9, np.hypot(x-5, (y-12)*.9)/10), 0, 1)
+    sc.fires.append(dict(id='wallow-pit', kind='coals', at=[3.0, -9.4, .08], width=.7, light=True, fixture='SmokePit')); sc.small('SmokePit', pit(), (3.0, -9.4, 0, 0))
+    sc.views = {'mouth': ((-3.4, -18.5, 1.8), (.4, -5, .8), 27), 'way': ((-19.5, -21.0, 2.1), (-2, -5, .6), 28), 'river': ((21, 27, -.4), (4, 8, -.6), 26), 'side': ((22, -4, .9), (4, 5, -.6), 26), 'broken': ((-6.4, -10.6, 1.7), (-11.6, -2, 1.), 24), 'near': ((1.4, -12.0, 1.6), (-.2, -5.2, 1.), 20)}; return sc
+
+
+def pit():
+    m = Mesh(); A = [(.62, -.2), (.74, .10), (.62, .20), (.48, .16), (.40, .02), (.0, .0)]; m.lathe(MUD, (0, 0, 0), A, 12, .8); m.hull([(.7*math.cos(a), .7*math.sin(a), z) for a in np.linspace(0, math.tau, 9)[:-1] for z in (-.2, .12)]); return m
+
+
+def screen(l=2.6, h=1.6):
+    m = Mesh()
+    for i in range(4): works.pole(m, (-l/2+l*i/3, 0, -.5), (-l/2+l*i/3+.05, .03, h+.25-.1*(i % 2)), .045, WOOD, sides=6, seed=i)
+    cover.reed_wall(m, (-l/2-.05, .05), (l/2+.05, .05), -.05, h, FIBRE, ragged=.16); m.solid((0, .03, h/2), (l, .14, h)); return m
+
+
+def hides():
+    m = Mesh()
+    for x in (-1.1, 1.1): works.pole(m, (x*1.1, -.35, -.4), (x, .02, 1.95), .05, WOOD, seed=int(x*5)+9, sides=6); works.pole(m, (x*1.1, .4, -.4), (x, -.02, 1.95), .05, WOOD, seed=int(x*5)+19, sides=6)
+    works.pole(m, (-1.4, 0, 1.88), (1.4, 0, 1.9), .045, WOOD, sides=6, seed=3); yard.hang(m, (-.95, 0, 1.92), (-.15, 0, 1.92), 1.35, 'hide', 1, .10, .8); yard.hang(m, (.1, 0, 1.92), (.95, 0, 1.92), 1.25, 'hide', 2, .10, .75); m.solid((0, 0, .95), (2.4, .5, 1.9)); return m
+
+
+def stakes():
+    m, g = Mesh(), np.random.default_rng(5)
+    for i in range(5): x = i*.62-1.2+g.normal()*.08; works.pole(m, (x, g.normal()*.1, -.4), (x+g.normal()*.12, g.normal()*.2, 1.2+g.uniform(0, .7)), .045, WOOD, sides=6, seed=i); m.solid((x, 0, .5), (.12, .12, 1.4))
+    return m

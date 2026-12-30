@@ -1,0 +1,849 @@
+{
+ "shell": "Burrow",
+ "slot": "red-clay/burrow/in",
+ "title": "The burrow",
+ "turn": 0,
+ "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
+ "about": "A family of marsh hunters lives here, in rooms that go down the bank from dry to drowned. A guest washes in the red mud before sitting.",
+ "ambient": {
+  "up": [
+   0.07916666666666668,
+   0.07916666666666668,
+   0.07916666666666668
+  ],
+  "down": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "sides": [
+   0.04,
+   0.04,
+   0.04
+  ]
+ },
+ "built": {
+  "by": "Paatru",
+  "for": "the old hunter",
+  "holder": "the old hunter",
+  "sleeps": 2
+ },
+ "gives": {
+  "who": "his daughter",
+  "before": "the mouth",
+  "use": "home",
+  "open": "day",
+  "lock": "none",
+  "gives": [
+   {
+    "kind": "service",
+    "what": "gourds of mud that hides a hunter's smell, venom and its cure",
+    "new": false,
+    "at": [
+     "ledge"
+    ]
+   },
+   {
+    "kind": "treasure",
+    "what": "bow-staves and an old bow at the bottom of the last room",
+    "new": false,
+    "at": [
+     "gap"
+    ]
+   },
+   {
+    "kind": "knowledge",
+    "what": "what the totem is given, and why",
+    "new": false,
+    "at": [
+     "dry-ledge"
+    ]
+   }
+  ],
+  "why": "Red Wallow"
+ },
+ "lives": [
+  {
+   "who": "the old hunter",
+   "use": "bed",
+   "at": "berth"
+  },
+  {
+   "who": "his daughter",
+   "use": "mat",
+   "at": "mat-here"
+  }
+ ],
+ "operator": "the old hunter",
+ "arrival": [
+  -0.0,
+  -4.75,
+  0.0,
+  0.0
+ ],
+ "doors": [
+  {
+   "slot": "red-clay/burrow/in",
+   "base": "ARGRcLeafMat",
+   "kind": "entry",
+   "leaves": 1,
+   "partner": "red-clay/burrow/out",
+   "position": [
+    0.0,
+    -6.2,
+    0.0,
+    0.0
+   ],
+   "arrival": [
+    -0.0,
+    -4.75,
+    0.0,
+    0.0
+   ],
+   "clear": [
+    1.5,
+    2.1
+   ]
+  }
+ ],
+ "bounds": {
+  "lo": [
+   -4.299,
+   -7.035,
+   -4.508
+  ],
+  "hi": [
+   16.501,
+   18.371,
+   3.618
+  ]
+ },
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -3.3,
+    -3.3,
+    0.0
+   ],
+   "hi": [
+    3.3,
+    3.3,
+    2.6
+   ],
+   "floor": 31.5,
+   "headroom": 2.6
+  },
+  {
+   "zone": "B",
+   "lo": [
+    -3.5,
+    3.7,
+    -1.05
+   ],
+   "hi": [
+    1.9,
+    9.1,
+    1.55
+   ],
+   "floor": 21.1,
+   "headroom": 2.6
+  },
+  {
+   "zone": "C",
+   "lo": [
+    -0.5,
+    8.9,
+    -2.1
+   ],
+   "hi": [
+    4.9,
+    14.3,
+    0.5
+   ],
+   "floor": 21.1,
+   "headroom": 2.6
+  },
+  {
+   "zone": "D",
+   "lo": [
+    4.1,
+    11.7,
+    -3.15
+   ],
+   "hi": [
+    9.5,
+    17.1,
+    -0.55
+   ],
+   "floor": 21.1,
+   "headroom": 2.6
+  },
+  {
+   "zone": "E",
+   "lo": [
+    8.5,
+    11.4,
+    -4.5
+   ],
+   "hi": [
+    15.3,
+    18.2,
+    -1.9
+   ],
+   "floor": 33.4,
+   "headroom": 2.6
+  },
+  {
+   "zone": "F",
+   "lo": [
+    -0.8,
+    -5.55,
+    0.0
+   ],
+   "hi": [
+    0.8,
+    -3.95,
+    2.6
+   ],
+   "floor": 2.5,
+   "headroom": 2.4
+  }
+ ],
+ "checks": {
+  "zone A": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "zone B": [
+   -0.8,
+   6.4,
+   -1.05
+  ],
+  "zone C": [
+   2.2,
+   11.6,
+   -2.1
+  ],
+  "zone D": [
+   6.8,
+   14.4,
+   -3.15
+  ],
+  "zone E": [
+   11.9,
+   14.8,
+   -4.5
+  ],
+  "zone F": [
+   0.0,
+   -4.75,
+   0.0
+  ]
+ },
+ "routes": {},
+ "views": {
+  "in": [
+   [
+    0.3,
+    -3.6,
+    1.9
+   ],
+   [
+    -0.4,
+    2.2,
+    0.9
+   ],
+   15
+  ],
+  "back": [
+   [
+    -0.6,
+    2.4,
+    1.6
+   ],
+   [
+    0.6,
+    -3.0,
+    0.7
+   ],
+   15
+  ],
+  "red": [
+   [
+    0.2,
+    4.4,
+    0.7
+   ],
+   [
+    -1.4,
+    7.6,
+    -0.5
+   ],
+   15
+  ],
+  "cool": [
+   [
+    1.0,
+    9.8,
+    -0.4
+   ],
+   [
+    5.6,
+    13.6,
+    -2.0
+   ],
+   15
+  ],
+  "totem": [
+   [
+    9.0,
+    13.8,
+    -1.2
+   ],
+   [
+    13.0,
+    16.5,
+    -1.6
+   ],
+   17
+  ]
+ },
+ "uses": [],
+ "serves": [
+  "sleep"
+ ],
+ "reserves": [
+  {
+   "role": "berth",
+   "id": "berth",
+   "position": [
+    -3.227,
+    1.304,
+    0.0,
+    4.3284
+   ],
+   "extent": [
+    2.12,
+    0.98,
+    1.1
+   ],
+   "built": true
+  },
+  {
+   "role": "seat",
+   "id": "ledge",
+   "position": [
+    2.747,
+    0.685,
+    0.0,
+    1.8151
+   ],
+   "extent": [
+    1.968,
+    0.42,
+    0.42
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-a",
+   "position": [
+    1.805,
+    3.126,
+    0.95,
+    2.618
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-b",
+   "position": [
+    -1.695,
+    3.187,
+    0.9,
+    3.6303
+   ],
+   "extent": [
+    0.6,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-c",
+   "position": [
+    -3.666,
+    5.357,
+    -0.05,
+    5.0615
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-d",
+   "position": [
+    1.677,
+    14.564,
+    -1.15,
+    3.3161
+   ],
+   "extent": [
+    0.7,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "hearth",
+   "id": "fire",
+   "position": [
+    0.2,
+    -0.2,
+    0.0,
+    0
+   ],
+   "extent": [
+    1.3,
+    1.3,
+    0.3
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "dry-ledge",
+   "position": [
+    6.6,
+    16.65,
+    -2.38,
+    3.1416
+   ],
+   "extent": [
+    2.2,
+    0.6,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "berth",
+   "id": "mat-here",
+   "position": [
+    -1.746,
+    -1.572,
+    0.0,
+    5.4454
+   ],
+   "extent": [
+    2.05,
+    0.9,
+    0.9
+   ],
+   "built": false
+  },
+  {
+   "role": "floor",
+   "id": "rug-spot",
+   "position": [
+    1.0,
+    -1.6,
+    0.0,
+    0
+   ],
+   "extent": [
+    2.02,
+    1.061,
+    0.014
+   ],
+   "built": false
+  },
+  {
+   "role": "station",
+   "id": "x0-0",
+   "position": [
+    0.978,
+    2.548,
+    0.0,
+    2.7751
+   ],
+   "extent": [
+    0.804,
+    0.804,
+    0.471
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-1",
+   "position": [
+    -1.48,
+    2.279,
+    0.0,
+    3.7176
+   ],
+   "extent": [
+    0.897,
+    0.812,
+    1.006
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-2",
+   "position": [
+    0.467,
+    2.947,
+    0.0,
+    2.9845
+   ],
+   "extent": [
+    0.342,
+    0.342,
+    0.369
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x0-3",
+   "position": [
+    -2.963,
+    -0.311,
+    0.0,
+    4.8171
+   ],
+   "extent": [
+    0.44,
+    0.343,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-0",
+   "position": [
+    -0.431,
+    8.727,
+    -1.05,
+    2.9845
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-1",
+   "position": [
+    -1.034,
+    8.626,
+    -1.05,
+    3.2463
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-2",
+   "position": [
+    -1.845,
+    8.45,
+    -1.05,
+    3.6128
+   ],
+   "extent": [
+    0.998,
+    0.366,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x1-3",
+   "position": [
+    -2.445,
+    7.882,
+    -1.05,
+    3.9794
+   ],
+   "extent": [
+    0.46,
+    0.516,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x2-0",
+   "position": [
+    2.793,
+    13.813,
+    -2.1,
+    2.8798
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x2-1",
+   "position": [
+    2.2,
+    13.891,
+    -2.1,
+    3.1416
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x2-2",
+   "position": [
+    1.615,
+    13.784,
+    -2.1,
+    3.4034
+   ],
+   "extent": [
+    0.44,
+    0.343,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x2-3",
+   "position": [
+    1.109,
+    13.489,
+    -2.1,
+    3.6652
+   ],
+   "extent": [
+    0.523,
+    0.497,
+    0.145
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "x2-4",
+   "position": [
+    0.682,
+    13.286,
+    -2.1,
+    3.8746
+   ],
+   "extent": [
+    0.354,
+    0.342,
+    0.307
+   ],
+   "built": false
+  }
+ ],
+ "spots": [],
+ "held": [],
+ "walls": [],
+ "windows": [],
+ "plants": [],
+ "fires": [
+  {
+   "kind": "cook",
+   "at": [
+    0.2,
+    -0.2,
+    0.2
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "burrow-0",
+   "width": 0.7
+  },
+  {
+   "kind": "candle",
+   "at": [
+    -3.384,
+    5.459,
+    -0.01
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "burrow-1"
+  },
+  {
+   "kind": "candle",
+   "at": [
+    1.722,
+    14.308,
+    -1.11
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "burrow-2"
+  }
+ ],
+ "lights": [
+  {
+   "kind": "daylight",
+   "id": "day-0",
+   "at": [
+    0.2,
+    0.1,
+    2.4
+   ],
+   "radius": 5.2,
+   "strength": 0.35,
+   "colour": [
+    0.6,
+    0.75,
+    0.6
+   ],
+   "shadow": false,
+   "fixture": "the hole in the roof"
+  },
+  {
+   "kind": "glow",
+   "id": "root-glow",
+   "at": [
+    6.6,
+    14.4,
+    -1.4
+   ],
+   "radius": 5.0,
+   "strength": 1.8,
+   "colour": [
+    0.45,
+    0.9,
+    0.6
+   ],
+   "shadow": false,
+   "fixture": "pale fungus over the water"
+  },
+  {
+   "kind": "daylight",
+   "id": "gap",
+   "at": [
+    14.2,
+    13.4,
+    -1.9
+   ],
+   "radius": 6.0,
+   "strength": 2.6,
+   "colour": [
+    0.4,
+    0.72,
+    0.66
+   ],
+   "shadow": false,
+   "fixture": "the river, through the ragged gap"
+  }
+ ],
+ "waters": [
+  {
+   "at": [
+    6.8,
+    14.4
+   ],
+   "r": 3.6,
+   "z": -2.5500000000000003,
+   "kind": "water"
+  },
+  {
+   "at": [
+    11.9,
+    14.8
+   ],
+   "r": 3.9,
+   "z": -2.5500000000000003,
+   "kind": "water"
+  }
+ ],
+ "water": -2.55,
+ "people": [
+  {
+   "who": "his daughter",
+   "at": "gourd-stool",
+   "side": "back",
+   "does": "fills gourds"
+  }
+ ],
+ "faults": [],
+ "refs": [
+  {
+   "id": "red-clay/Burrow/Burrow",
+   "mesh": "ARGRcBurrow",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "red-clay/Burrow"
+  },
+  {
+   "id": "red-clay/burrow/in",
+   "mesh": "ARGRcLeafMat",
+   "type": "DOOR",
+   "slot": "red-clay/burrow/in",
+   "position": [
+    0.0,
+    -434.0,
+    0.0
+   ],
+   "yaw": -0.0,
+   "scale": 1.0,
+   "section": "red-clay/Burrow"
+  }
+ ],
+ "cost": {
+  "triangles": 27883,
+  "draws": 6,
+  "solids": 1079
+ }
+}

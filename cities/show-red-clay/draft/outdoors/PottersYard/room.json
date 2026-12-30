@@ -1,0 +1,355 @@
+{
+ "shell": "PottersYard",
+ "title": "The potters' yard",
+ "outdoors": true,
+ "about": "The open ground before the three kilns, where ware is set down, cooled and sold.",
+ "world": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "turn": 0,
+ "operator": "the potter",
+ "arrival": [
+  4.0,
+  -23.55,
+  0.0,
+  -0.0
+ ],
+ "doors": [
+  {
+   "slot": "the way in",
+   "kind": "way in",
+   "position": [
+    4.0,
+    -23.55,
+    0.0,
+    -0.0
+   ],
+   "arrival": [
+    4.0,
+    -23.55,
+    0.0,
+    -0.0
+   ]
+  }
+ ],
+ "checks": {},
+ "views": {},
+ "lights": [],
+ "fires": [
+  {
+   "kind": "coals",
+   "at": [
+    5.552,
+    -17.454,
+    0.38
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    5.447,
+    -18.458,
+    0.804
+   ],
+   "width": 0.61,
+   "id": "kiln0-0"
+  },
+  {
+   "kind": "coals",
+   "at": [
+    9.486,
+    -16.686,
+    0.38
+   ],
+   "light": true,
+   "fixture": "built in",
+   "light_at": [
+    9.671,
+    -17.735,
+    0.804
+   ],
+   "width": 0.61,
+   "id": "kiln1-0"
+  }
+ ],
+ "reserves": [
+  {
+   "role": "table",
+   "id": "ware-spot",
+   "position": [
+    9.6,
+    -20.4,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.455,
+    0.917,
+    0.853
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "stack-spot",
+   "position": [
+    11.4,
+    -20.7,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    0.998,
+    0.366,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "stack-2-spot",
+   "position": [
+    12.7,
+    -20.5,
+    0.0,
+    2.9671
+   ],
+   "extent": [
+    0.998,
+    0.366,
+    0.757
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "urn-spot",
+   "position": [
+    7.6,
+    -21.2,
+    0.0,
+    3.1416
+   ],
+   "extent": [
+    1.257,
+    1.257,
+    1.515
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "seat-1-spot",
+   "position": [
+    7.4,
+    -19.2,
+    0.0,
+    0.3491
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "seat",
+   "id": "seat-2-spot",
+   "position": [
+    6.3,
+    -19.5,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.474,
+    0.513,
+    0.445
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "wood-spot",
+   "position": [
+    2.2,
+    -18.4,
+    0.0,
+    1.5708
+   ],
+   "extent": [
+    1.048,
+    0.493,
+    0.533
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "water-spot",
+   "position": [
+    5.3,
+    -20.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "cart-spot",
+   "position": [
+    1.2,
+    -21.4,
+    0.0,
+    1.0472
+   ],
+   "extent": [
+    1.442,
+    0.44,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "clay-spot",
+   "position": [
+    2.6,
+    -20.2,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.515,
+    0.517,
+    0.535
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "crate-spot",
+   "position": [
+    13.4,
+    -18.9,
+    0.0,
+    2.0944
+   ],
+   "extent": [
+    0.995,
+    0.45,
+    0.715
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "ash-spot",
+   "position": [
+    3.4,
+    -18.0,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.55,
+    0.484,
+    0.666
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "low-spot",
+   "position": [
+    8.3,
+    -22.3,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.46,
+    0.472,
+    0.268
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-3-spot",
+   "position": [
+    14.0,
+    -20.9,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.568,
+    0.564,
+    1.04
+   ],
+   "built": false
+  },
+  {
+   "role": "store",
+   "id": "jar-4-spot",
+   "position": [
+    10.4,
+    -22.4,
+    0.0,
+    0.0
+   ],
+   "extent": [
+    0.54,
+    0.543,
+    0.626
+   ],
+   "built": false
+  }
+ ],
+ "zones": [
+  {
+   "zone": "A",
+   "lo": [
+    -1.0,
+    -23.7,
+    0.0
+   ],
+   "hi": [
+    14.0,
+    -17.3,
+    3.6
+   ],
+   "floor": 96.0,
+   "headroom": 3.0
+  }
+ ],
+ "uses": [],
+ "serves": [],
+ "walls": [],
+ "built": {
+  "by": "Argonian"
+ },
+ "people": [
+  {
+   "who": "a stoker",
+   "at": "seat-1",
+   "side": "front",
+   "does": "watches the fire"
+  },
+  {
+   "who": "the potter's daughter",
+   "at": "ware",
+   "side": "back",
+   "does": "sells"
+  }
+ ]
+}
