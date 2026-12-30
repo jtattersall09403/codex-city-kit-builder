@@ -24,7 +24,7 @@ POOL = 1.05                                      # the plunge pool's water
 W1, E1 = -12., 11.                               # the two small runs of water
 GREAT = dict(drop=LIP-POOL, deep=4., wide=7.4, river=True)
 great = lambda: water.fall(**GREAT)
-STEP = dict(drop=3.38, deep=.5, wide=1.2)
+STEP = dict(drop=3.25, deep=.5, wide=1.2)
 BATH = dict(w=2.5, d=2.1, h=.56, notch=1.16)                # the small stone basins
 
 
@@ -49,8 +49,8 @@ def great_lip():
 
 def great_basin():
     f = great(); b = f.hole['basin']; o = (0., 2.4, .22); m = f.basin('XanInner', rim=.55, over=.20, outlet=o); y0 = f.hole['wall']-b[1]; R = random.Random('rim'); z = -f.drop+.20
-    for a, e in (((-b[0]/2-.55, f.hole['wall']), (-b[0]/2-.55, y0-.55)), ((b[0]/2+.55, y0-.55), (b[0]/2+.55, f.hole['wall']))): course(m, a, e, z, .22, .03, .72, R, 1.5, .05, 'd', .015, rough=.1)
-    for a, e in (((-b[0]/2-.55, y0-.55), (-1.25, y0-.55)), ((1.25, y0-.55), (b[0]/2+.55, y0-.55))): course(m, a, e, z, .22, .03, .72, R, 1.5, .05, 'd', .015, rough=.1)
+    for a, e in (((-b[0]/2-.55, f.hole['wall']), (-b[0]/2-.55, y0-.55)), ((b[0]/2+.55, y0-.55), (b[0]/2+.55, f.hole['wall']))): course(m, a, e, z, .22, .03, .56, R, 1.5, .05, 'd', .015, rough=.1)
+    for a, e in (((-b[0]/2-.55, y0-.55), (-1.25, y0-.55)), ((1.25, y0-.55), (b[0]/2+.55, y0-.55))): course(m, a, e, z, .22, .03, .56, R, 1.5, .05, 'd', .015, rough=.1)
     return dressed(m)
 
 
@@ -116,15 +116,14 @@ def on_root(ts, side):
 # ---- the water of our own making -------------------------------------------------------------------------------------------------
 y_pool = lambda: 8.-great().hole['basin'][1]                      # the pool's front edge
 RUNS = dict(
-    river_head=lambda: water_own.channel([(0, 26, LIP+.5), (0, 8.15, LIP+.5)], 7.0, 1.1, 'WatRiverHead', white=.5),
-    race=lambda: water_own.channel([(0, y_pool()+.1, POOL-.02), (0, -8.6, POOL-.04)], 2.3, .45, 'WatRace', white=.8),
-    sluice=lambda: water_own.chute([(0, -8.55, POOL-.04), (0, -9.4, POOL-.12), (0, -16.9, -.12)], 2.3, .45, 'WatSluice'),
-    street=lambda: water_own.channel([(W1, 6.1, T2+.26), (W1, .55, T2+.24), (W1, .02, T2+.10)], 1.15, .22, 'WatStreet'),
-    street_low=lambda: water_own.channel([(W1, -2.12, Q+.42), (W1, -2.5, Q+.30), (W1, -3.0, Q+.26), (W1, -15.6, Q+.22), (W1, -16.2, Q+.10)], 1.15, .22, 'WatStreetLow'),
-    ditch=lambda: water_own.channel([(E1, 7.85, T2+.26), (E1, .55, T2+.24), (E1, .02, T2+.10)], 1.15, .22, 'WatDitch', colour='peat', white=.6),
-    ditch_low=lambda: water_own.channel([(E1, -2.12, Q+.42), (E1, -2.5, Q+.30), (E1, -3.0, Q+.26), (E1, -15.6, Q+.22), (E1, -16.2, Q+.10)], 1.15, .22, 'WatDitchLow', colour='peat', white=.6))
-peat = lambda: water.fall(3.38, .5, 1.2, room=1.8).tinted('peat')          # brown off the peat: the held fall in that colour
-peat_last = lambda: water.fall(Q+.10, 2.2, 1.2, piece='fxwaterfallthin128x128', scale=.72).tinted('peat')
+    river_head=lambda: water_own.channel([(0, 26, LIP+.5), (0, 8.15, LIP+.5)], 6.9, 1.1, 'WatRiverHead', white=.5),
+    sluice=lambda: water_own.chute([(0, y_pool()+.1, POOL-.02), (0, -8.6, POOL-.04), (0, -9.6, POOL-.16), (0, -16.9, -.12)], 2.3, .45, 'WatSluice'),          # the race and the sluice are one sheet: no joint where it quickens
+    street=lambda: water_own.channel([(W1, 6.1, T2+.26), (W1, .55, T2+.24), (W1, -.12, T2+.10)], 1.15, .22, 'WatStreet'),
+    street_low=lambda: water_own.channel([(W1, -2.12, Q+.42), (W1, -2.5, Q+.30), (W1, -3.0, Q+.26), (W1, -15.6, Q+.22), (W1, -16.35, Q+.10)], 1.15, .22, 'WatStreetLow'),
+    ditch=lambda: water_own.channel([(E1, 7.85, T2+.26), (E1, .55, T2+.24), (E1, -.12, T2+.10)], 1.15, .22, 'WatDitch', colour='peat', white=.6),
+    ditch_low=lambda: water_own.channel([(E1, -2.12, Q+.42), (E1, -2.5, Q+.30), (E1, -3.0, Q+.26), (E1, -15.6, Q+.22), (E1, -16.35, Q+.10)], 1.15, .22, 'WatDitchLow', colour='peat', white=.6))
+peat = lambda: water.fall(3.25, .5, 1.2, room=1.8).tinted('peat')          # brown off the peat: the held fall in that colour
+peat_last = lambda: water.fall(Q-.02, 2.2, 1.2, piece='fxwaterfallthin128x128', scale=.72).tinted('peat')
 
 
 def outdoors():
@@ -137,9 +136,9 @@ def outdoors():
         for s in (-1, 1): P.put(outside.quarry, (-4.58 if s < 0 else 4.6, CLIFF+(-.0 if s < 0 else 1.9), z), s*-math.pi/2 if s < 0 else -math.pi/2, L=1.9, h=3.05, seed=3, wedges=False) if s > 0 else P.put(outside.quarry, (-4.58, CLIFF, z), math.pi/2, L=1.9, h=3.05, seed=3, wedges=False)
     # the great fall, its river, its pool, its race and its sluice
     f = great(); lip = (0., CLIFF-f.hole['wall'], LIP); P.put(great_lip, lip); P.put(great_basin, lip); add(f, lip, 0., 'great')
-    P.put(trough, kind='race'); P.put(trough, kind='sluice'); [add(RUNS[k](), id=k) for k in ('river_head', 'race', 'sluice')]; y0 = CLIFF-f.hole['basin'][1]-.55; hw = f.hole['basin'][0]/2+.55
+    P.put(trough, kind='sluice'); [add(RUNS[k](), id=k) for k in ('river_head', 'sluice')]; y0 = CLIFF-f.hole['basin'][1]-.55; hw = f.hole['basin'][0]/2+.55
     # the paved quay round them
-    for x0, x1, a, b in ((-19.2, -hw+.45, RIVER+.4, 0.6), (hw-.45, 19.2, RIVER+.4, 0.6), (-hw, -1.65, RIVER+.4, y0+.4), (1.65, hw, RIVER+.4, y0+.4), (-7.4, -hw+.45, .5, CLIFF+.3), (hw-.45, 7.4, .5, CLIFF+.3)): P.put(outside.paving, (x0, a, Q-.02), 0., w=round(x1-x0, 3), d=round(b-a, 3), seed=1+int(abs(x0)) % 3)
+    for x0, x1, a, b in ((-19.2, -hw+.45, RIVER+.4, 0.6), (hw-.45, 19.2, RIVER+.4, 0.6), (-hw, -1.65, RIVER+.4, y0+.4), (1.65, hw, RIVER+.4, y0+.4), (-7.4, -hw+.45, .5, CLIFF+.3), (hw-.45, 7.9, .5, CLIFF+.3)): P.put(outside.paving, (x0, a, Q-.02), 0., w=round(x1-x0, 3), d=round(b-a, 3), seed=1+int(abs(x0)) % 3)
     P.put(outside.paving, (-5., CLIFF-.6, Q-.03), 0., w=10., d=2.9, seed=3); [P.put(sluice_side, (s*1.72, 0., Q-.03), 0., dry=True) for s in (-1, 1)]          # the way behind the fall; the quay's two sides at the sluice
     for x0, n in ((-19.2, 3.6), (-11.35, 5.4), (1.5, 4.7), (11.8, 4.05)): P.put(outside.quay, (x0, RIVER, Q), 0., L=u(n), h=3.4, seed=1+int(abs(x0)) % 3)
     for x, w in ((W1, 1.75), (E1, 1.75)): P.put(outside.quay, (x-w/2, RIVER+.42, Q-.18), 0., L=w, h=3.2, seed=2)          # under each spout
@@ -149,18 +148,18 @@ def outdoors():
     P.put(outside.tier, (W1-1.13, .62, Q), 0., L=2.25, h=H, who='sleeper', band='wave', seed=1); P.put(outside.tier, (W1+1.14, 0., Q), 0., L=3.84, h=H, corner='out', who='sleeper', band='wave'); P.put(outside.tier, (-7.02, 3.84, Q), math.pi/2, L=CLIFF-3.84, h=H, who='sleeper', band='wave'); [P.put(outside.pier, (x, -.34, Q), 0., h=H, w=.62, who='sleeper', panel='serpent') for x in (W1-1.26, W1+1.26)]
     dx = -19.2+1.45*U+1.1; P.put(inside.wall, (dx-1.1, -.10, Q), 0., L=round(-14.35-(dx-1.1), 3), h=H, kind='sleeper', doors=((round((-14.35-dx+1.1)/2, 3),),), seed=5); dm = (dx-1.1-14.35)/2; P.door('hall', (dm, -.22, Q), 0., 'into the hall of the spring')
     P.put(outside.paving, (-19.2, .1, T2-.02), 0., w=12.1, d=CLIFF, seed=2); P.put(carved.head, (W1, CLIFF-.05, T2+.55), 0., L=1.35); P.put(outside.newel, (W1, CLIFF-.42, T2-.3), 0., w=1.3, h=.86, who='sleeper')
-    s = water.spout(.72, .22); add(s, (W1-s.hole['middle'], CLIFF-1.32, T2+.26+.62), 0., 'spring'); P.put(trough, kind='street'); add(RUNS['street'](), id='street'); P.put(spout_stones, (W1, -.02, T2+.02), 0., w=1.15)
-    d = water.fall(**STEP, room=1.8); top = T2+.10; o1 = -.13-d.hole['wall']; add(d, (W1, o1, top), 0., 'step'); by = o1-.70; P.put(bath, (W1, by, Q), 0., **BATH)
-    P.put(trough, kind='street_low'); add(RUNS['street_low'](), id='street_low'); P.put(spout_stones, (W1, RIVER-.24, Q+.02), 0., w=1.15); last = water.fall(Q+.10, 2.2, 1.2, scale=.74, piece='fxwaterfallthin128x128'); add(last, (W1, RIVER-.35-last.hole['wall'], Q+.10), 0., 'last')
+    s = water.spout(.72, .22); add(s, (W1-s.hole['middle'], CLIFF-1.32, T2+.26+.62), 0., 'spring'); P.put(trough, kind='street'); add(RUNS['street'](), id='street'); P.put(spout_stones, (W1, -.02, T2-.07), 0., w=1.15)
+    d = water.fall(**STEP, room=1.8); top = T2-.03; o1 = -.13-d.hole['wall']; add(d, (W1, o1, top), 0., 'step'); by = o1-.70; P.put(bath, (W1, by, Q), 0., **BATH)
+    P.put(trough, kind='street_low'); add(RUNS['street_low'](), id='street_low'); P.put(spout_stones, (W1, RIVER-.24, Q-.06), 0., w=1.15); last = water.fall(Q-.02, 2.2, 1.2, scale=.74, piece='fxwaterfallthin128x128'); add(last, (W1, RIVER-.35-last.hole['wall'], Q-.02), 0., 'last')
     P.put(bracket, (-9.35, -.36, T2-.62), 0.); add(water.leak(T2-.67-Q), (-9.35, -.54, T2-.62), 0., 'gutter')
     # the east terrace: brown water off the peat, and the root with its sap
     for x0, n in ((E1+1.1, 3.45),): P.put(outside.tier, (x0, 0., Q), 0., L=u(n), h=H, who='sleeper', band='eye', seed=1+int(abs(x0)) % 2)
-    P.put(outside.tier, (E1-1.13, .62, Q), 0., L=2.25, h=H, who='sleeper', band='eye', seed=1); P.put(outside.tier, (7.02, 2.85, Q), -math.pi/2, L=2.85, h=H, corner='out', who='sleeper', band='eye'); P.put(outside.tier, (7.02, CLIFF, Q), -math.pi/2, L=CLIFF-2.85, h=H, who='sleeper', band='eye'); [P.put(outside.pier, (x, -.34, Q), 0., h=H, w=.62, who='sleeper', panel='serpent') for x in (E1-1.26, E1+1.26)]; P.put(outside.paving, (7.1, .1, T2-.02), 0., w=12.1, d=CLIFF, seed=3)
-    P.put(ruins.portal, (E1, CLIFF+.28, T2-.35), 0., w=2.0, h=1.7, who='sleeper'); P.put(trough, kind='ditch'); add(RUNS['ditch'](), id='ditch'); P.put(spout_stones, (E1, -.02, T2+.02), 0., w=1.15); q = peat(); o2 = -.13-q.hole['wall']; add(q, (E1, o2, T2+.10), 0., 'peat')
-    P.put(bath, (E1, o2-.70, Q), 0., w=2.5, d=2.1, h=.56, notch=1.16, seed=2); P.put(trough, kind='ditch_low'); add(RUNS['ditch_low'](), id='ditch_low'); P.put(spout_stones, (E1, RIVER-.24, Q+.02), 0., w=1.15); pl = peat_last(); add(pl, (E1, RIVER-.35-pl.hole['wall'], Q+.10), 0., 'peat last')
-    P.put(weather_root); line, out = on_root(np.linspace(.36, .87, 30), .55); e = line[-1]; P.sap = (float(e[0]-.75), float(e[1]-.45)); line = np.vstack([line, [[e[0]-.12, e[1]-.08, (e[2]+Q)/2+.05], [e[0]-.30, e[1]-.18, Q+.075], [P.sap[0], P.sap[1], Q+.06]]]); g = water_own.sap(line, np.interp(np.linspace(0, 1, 8), [0, .2, .7, 1], [.14, .30, .42, .50]), 'WatSapRun', out); P.rows += g.put((0, 0, 0), 0., 'sap')
+    P.put(outside.tier, (E1-1.13, .62, Q), 0., L=2.25, h=H, who='sleeper', band='eye', seed=1); P.put(outside.tier, (7.5, 2.37, Q), -math.pi/2, L=2.37, h=H, corner='out', who='sleeper', band='eye'); P.put(outside.tier, (7.5, CLIFF, Q), -math.pi/2, L=CLIFF-2.37, h=H, who='sleeper', band='eye'); [P.put(outside.pier, (x, -.34, Q), 0., h=H, w=.62, who='sleeper', panel='serpent') for x in (E1-1.26, E1+1.26)]; P.put(outside.paving, (7.6, .1, T2-.02), 0., w=11.6, d=CLIFF, seed=3)
+    P.put(ruins.portal, (E1, CLIFF+.28, T2-.35), 0., w=2.0, h=1.7, who='sleeper'); P.put(trough, kind='ditch'); add(RUNS['ditch'](), id='ditch'); P.put(spout_stones, (E1, -.02, T2-.07), 0., w=1.15); q = peat(); o2 = -.13-q.hole['wall']; add(q, (E1, o2, T2-.03), 0., 'peat')
+    P.put(bath, (E1, o2-.70, Q), 0., w=2.5, d=2.1, h=.56, notch=1.16, seed=2); P.put(trough, kind='ditch_low'); add(RUNS['ditch_low'](), id='ditch_low'); P.put(spout_stones, (E1, RIVER-.24, Q-.06), 0., w=1.15); pl = peat_last(); add(pl, (E1, RIVER-.35-pl.hole['wall'], Q-.02), 0., 'peat last')
+    P.put(weather_root); line, out = on_root(np.linspace(.36, .87, 30), .55); e = line[-1]; P.sap = (float(e[0]-.75), float(e[1]-.45)); line = np.vstack([line, [[e[0]-.12, e[1]-.08, (e[2]+Q)/2+.05], [e[0]-.30, e[1]-.18, Q+.075], [P.sap[0]+.1, P.sap[1]+.05, Q+.0]]]); g = water_own.sap(line, np.interp(np.linspace(0, 1, 8), [0, .2, .7, 1], [.14, .30, .42, .50]), 'WatSapRun', out); P.rows += g.put((0, 0, 0), 0., 'sap')
     line2, out2 = on_root(np.linspace(.50, .74, 14), -.75); P.rows += water_own.sap(line2, (.08, .16, .12), 'WatSapThread', out2, thick=.04).put((0, 0, 0), 0., 'sap thread'); P.put(rim_of_sap, (*P.sap, Q+.01), 0.)
-    P.still.append(water.pool([(P.sap[0]+x, P.sap[1]+y) for x, y in SAP_RING], Q+.045, .3, 'pool', 'sap')); tip = line2[-1]; P.rows += water.drip(float(tip[2]-Q-.05), False, .2, slow=True).tinted('sap').put(tuple(tip-[0, 0, .02]), 0., 'sap drip')
+    P.still.append(water.pool([(P.sap[0]+x, P.sap[1]+y) for x, y in SAP_RING*1.05], Q+.055, .3, 'pool', 'sap')); tip = line2[-1]; P.rows += water.drip(float(tip[2]-Q-.05), False, .2, slow=True).tinted('sap').put(tuple(tip-[0, 0, .02]), 0., 'sap drip')
     # what grows
     for a, b, z, k in (((-19, -.3), (-15.6, -.3), Q, 6), ((-8.6, -.55), (-7.4, -.55), Q, 3), ((7.5, -.55), (9.6, -.55), Q, 5), ((-18.8, CLIFF-.2), (-13.4, CLIFF-.2), T2, 8), ((-10.4, CLIFF-.2), (-7.4, CLIFF-.2), T2, 6), ((7.6, CLIFF-.2), (9.4, CLIFF-.2), T2, 5), ((-6.9, CLIFF-.2), (-6.1, CLIFF-.2), Q, 3), ((6.1, CLIFF-.2), (6.9, CLIFF-.2), Q, 3)): seam(P, a, b, z, k, seed=int(abs(a[0]*7)))
     def keep(x, y): a = abs(x); return min(max(a-20.5, (y-11.5) if a > 5 else -1, -36.5-y), 99) if y > RIVER-1 or y < -30 else (a-60)
@@ -219,12 +218,12 @@ def hall():
     for a, b, c, d in ((0, HW, 0, y0), (0, x0, y0, HD), (x1, a0, y0, HD), (a0, HW, y0, b0), (a1, HW, b0, HD), (a0, a1, b1, HD)): P.put(outside.paving, (a, c, 0.), 0., dry=True, w=round(b-a, 3), d=round(d-c, 3), lie=.006, seed=1+int(a+c) % 3)
     P.put(cistern_, (CIS[0], CIS[1], 0.), dry=True); P.put(well, (WELL[0], WELL[1], 0.), dry=True); P.put(dive, dry=True); P.put(coping, (WELL[0], WELL[1], 0.), dry=True, w=WELL[2], l=WELL[3]); P.put(hall_lip, (CIS[0], yl, SILL), dry=True); add(f, (CIS[0], yl, SILL), 0., 'hall fall'); P.still.clear()
     P.still.append(water.flooded([(0, 0), (HW, 0), (HW, HD), (0, HD)], LEVEL-3, LEVEL, LEVEL+.5))
-    P.rows += water_own.channel([(CIS[0], yl+3.1, SILL+.10), (CIS[0], yl+.12, SILL+.06)], round(f.hole['notch']-.02, 2), .12, 'WatHallHead', white=.7).put((0, 0, 0), 0., 'hall head')
+    P.rows += water_own.channel([(CIS[0], yl+3.1, SILL+.17), (CIS[0], yl+.10, SILL+.14)], round(f.hole['notch']-.02, 2), .12, 'WatHallHead', white=.7).put((0, 0, 0), 0., 'hall head')
     # the head and its trough, on the left wall
     P.put(carved.head, (.10, 5.2, 1.15), math.pi/2, L=.95, dry=True); s = water.spout(1.02, .3); s.put((0, 0, 0)); mid = s.hole['middle']; P.rows += s.put((.95, 5.2-mid, 1.46), 90., 'hall spout'); P.put(bath, (1.32, 5.2, 0.), math.pi/2, dry=True, w=1.9, d=1.5, h=.60, notch=.5, sill=.52, seed=4); P.still.append(water.pool([(.85, 4.5), (1.80, 4.5), (1.80, 5.9), (.85, 5.9)], .44, .34))
     # the gutter that leaks, the wall that weeps, the roots that drip
     P.put(bracket, (HW-.18, 3.75, 3.1), -math.pi/2, dry=True); lk = water.leak(3.08); P.still += lk.pools((HW-.42, 3.75, 3.1), -90.); P.still.append(water.pool([(HW-.45+.42*math.cos(t), 5.7+1.0*math.sin(t)*(1+.08*math.sin(3*t))) for t in np.linspace(0, math.tau, 41)[:-1]], .03, .02, 'puddle')); P.rows += lk.put((HW-.42, 3.75, 3.1), -90., 'hall leak'); P.rows += water_own.wet_wall([(HW-.13, 5.7, 4.6), (HW-.12, 5.75, 3.0), (HW-.12, 5.65, 1.4), (HW-.15, 5.7, .07)], (.7, 1.3, 1.6, 1.8), 'WatWeep', (-1, 0, 0)).put((0, 0, 0), 0., 'weeping wall')
-    P.put(ruins.lianas, (7.6, 3.3, HH-.02), 0., dry=True, L=2.2, drop=1.3, n=9, seed=3); P.rows += water.drip(HH-1.25, True, 1.1).put((8.7, 3.3, HH-1.2), 0., 'root drip'); P.rows += water.drip(HH-1.25, True, .4, slow=True).put((8.0, 3.35, HH-1.2), 0., 'slow drip'); th = np.linspace(0, math.tau, 49)[:-1]; P.still.append(water.pool([(8.6+1.35*math.cos(t)*(1+.12*math.sin(3*t)), 3.3+.95*math.sin(t)*(1+.10*math.cos(2*t))) for t in th], .035, .03, 'puddle'))
+    P.put(ruins.lianas, (7.6, 3.3, HH-.02), 0., dry=True, L=2.2, drop=1.3, n=9, seed=3); P.rows += water.drip(HH-1.25, True, 1.5).put((8.7, 3.3, HH-1.2), 0., 'root drip'); P.rows += water.drip(HH-1.25, True, .4, slow=True).put((8.0, 3.35, HH-1.2), 0., 'slow drip'); th = np.linspace(0, math.tau, 49)[:-1]; P.still.append(water.pool([(8.6+1.35*math.cos(t)*(1+.12*math.sin(3*t)), 3.3+.95*math.sin(t)*(1+.10*math.cos(2*t))) for t in th], .035, .03, 'puddle'))
     # the settling tank fills and drains
     x, y, w, l, h = TANK; P.put(tank, (x-.0, y-.0, 0.), dry=True); P.still.append(water.rising([(0, y-l/2+.28), (x+w/2-.28, y-l/2+.28), (x+w/2-.28, HD), (0, HD)], .05, .22, h-.22, 24.))
     P.put(fittings.bench, (7.4, .06, 0.), math.pi, dry=True, L=2.2, as_='bench'); P.zone('S', (.05, .05, 0.), (round(HW-.05, 3), 3.4)); P.zone('M', (8.75, 5.1, 0.), (11.2, HD-.05)); P.put(fittings.shelf, (10.4, .04, 0.), math.pi, dry=True, L=1.9, as_='shelf'); P.use('fill a jar', (6., 5.2, 0.), (1.2, .8)); P.use('the door', (3.2, 1.3, 0.), (1.2, 1.2))

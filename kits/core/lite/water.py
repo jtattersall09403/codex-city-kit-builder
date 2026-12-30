@@ -18,6 +18,7 @@ import math
 import sys
 from pathlib import Path
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 if __package__: from .mesh import Mesh
 else: sys.path.insert(0, str(Path(__file__).resolve().parents[1])); from lite.mesh import Mesh
 
@@ -28,7 +29,7 @@ WET = 1024/U                # metres a Water1024 is wet below its surface at sca
 WADE, STEP = 64/U, 32/U     # the deepest a walker wades, and how far under the water the last step of a way out may lie
 TOPS = (.05, .06)           # the notch is cut this share narrower than the sheet each side, so its edge ends in stone; and air behind it, metres
 # the colour of a sheet: a held one is .678 grey; any other is a copy of the held model with its sheets' colour changed, which the intake makes from the row's `tint`
-COLOUR = {'clear': (.678, .678, .678), 'peat': (.62, .42, .21), 'green': (.44, .56, .36), 'silt': (.60, .52, .40), 'sap': (.95, .50, .10)}
+COLOUR = {'clear': (.678, .678, .678), 'peat': (.46, .29, .13), 'green': (.44, .56, .36), 'silt': (.60, .52, .40), 'sap': (.95, .50, .10)}
 TINT = {'peat': (.16, .085, .03), 'green': (.10, .15, .07), 'silt': (.22, .18, .11)}
 KINDS = ('fall', 'chute', 'trickle', 'drip', 'spout', 'pool', 'channel', 'flooded', 'rising', 'sap')
 _arr = lambda v: np.asarray(v, float)
@@ -173,8 +174,8 @@ def way_out(mat, wide, deep, over=.12, col=1.):
 def fall(drop, deep=None, wide=None, piece=None, scale=None, feed=None, river=False, group=True, room=None, shut=False):
     """A fall of `drop` metres from its lip to the water it lands in, `deep` metres deep there. wide: how wide it should be at the lip.
 
-    piece, scale: choose it yourself. feed: metres the feeding water stands over the lip (None: a thin fall leaves a chute; a wide one starts
-    27 to 43 units under its river). river: white lines on the river above. group False: the falling piece alone. room: how wide the ring may be, where the basin is not the one `hole` gives."""
+    piece, scale: choose it yourself. feed: metres the feeding water stands over the lip (None: a wide fall starts 35 units under
+    its river; a thin one's head stands 8 to 13 units over its lip, and the channel's water meets it there). river: white lines on the river above. group False: the falling piece alone. room: how wide the ring may be, where the basin is not the one `hole` gives."""
     if piece is None:
         C = choices(drop, deep, wide, shut=shut)
         if not C: raise ValueError(f'nothing held falls {drop} m into {deep} m of water: deepen the basin, or make the drop in two runs (water.tiers)')
@@ -183,7 +184,7 @@ def fall(drop, deep=None, wide=None, piece=None, scale=None, feed=None, river=Fa
     w0, w1 = ((b-a)*one for a, b in ((np.interp(0, [r[0] for r in W], [r[1] for r in W]), np.interp(0, [r[0] for r in W], [r[2] for r in W])), (np.interp(-drop/one, [r[0] for r in W], [r[1] for r in W]), np.interp(-drop/one, [r[0] for r in W], [r[2] for r in W]))))
     foot = at(S, -drop); down = [at(S, z)[3] for z in np.linspace(-.03, -drop, 60)]; wall = max([0., *(b+TOPS[1] for b in down)]) if not body else max(b+TOPS[1] for b in down); front = at(S, 0)[2]
     w0, w1 = float(w0), float(w1); f.hole = dict(notch=round(w0*(1-2*TOPS[0]), 2), sheet=round(w0, 2), sill=-.03, wall=round(float(wall), 2), cheek=round(float(max(.12, min(.45, wall-front))), 2), over=round(float(max(q['hi'][2]*one, .15)+.12), 2), reach=round(float(max(q['hi'][1]*one, .3)+.1), 2),
-                  foot=round(w1, 2), lands=[round(float(foot[2]), 2), round(float(foot[3]), 2)], under=round(long(piece)*scale-drop, 2), basin=[round(float(foot[1]-foot[0])+.5, 2), round(float(wall-foot[2]+.35*w1+.2), 2)], speed=round(float(np.median([x['v']['speed'] for x in q['sheets'] if x['look'] != 'warp' and 'speed' in (x.get('v') or {})]))*scale), feed=feed if feed is not None else round((35 if body else 0)/U, 2),
+                  foot=round(w1, 2), lands=[round(float(foot[2]), 2), round(float(foot[3]), 2)], under=round(long(piece)*scale-drop, 2), basin=[round(float(foot[1]-foot[0])+.5, 2), round(float(wall-foot[2]+.35*w1+.2), 2)], speed=round(float(np.median([x['v']['speed'] for x in q['sheets'] if x['look'] != 'warp' and 'speed' in (x.get('v') or {})]))*scale), feed=feed if feed is not None else round(35/U if body else .7*q['hi'][2]*one, 2),
                   keep=[[round(float(v), 2) for v in r] for r in S if r[0] > -drop-.3])
     mid = -float(np.interp(0, [r[0] for r in W], [(r[1]+r[2])/2 for r in W]))*one; f.rows.append(row(piece, (round(mid, 3), 0, 0), scale=scale, why='the fall'))          # its sheet is not in the middle of the piece
     f.hole['keep'] = [[z, round(a+mid, 2), round(b+mid, 2), c, d] for z, a, b, c, d in f.hole['keep']]
@@ -315,12 +316,14 @@ def lattices(r):
         elif s.get('outline'):
             O = _arr(s['outline'])[::-1]*k; turns = abs(O[1][1]-O[1][2]) < .1*k*70/7; top = np.array([hi[2], O[0, 1], O[0, 2], max(O[0, 4], hi[1]*.98), max(O[0, 4], hi[1]*.98)])
             if q['kind'] in ('fall', 'leak', 'spout') and not turns and hi[2] > O[0, 0]: O = np.vstack([top, O])
-            m = max(9, min(33, int(abs(O[-1, 0]-O[0, 0])/.5)+2)); t = np.linspace(0, 1, m)**1.25; Z = O[0, 0]+(O[-1, 0]-O[0, 0])*t; Z = np.unique(np.r_[Z, O[:, 0]])[::-1]; G = np.array([np.interp(Z, O[::-1, 0], O[::-1, j]) for j in range(1, 5)]).T; X = np.linspace(-1, 1, cu)
+            m = max(9, min(33, int(abs(O[-1, 0]-O[0, 0])/.5)+2)); t = np.linspace(0, 1, m)**1.25; Z = O[0, 0]+(O[-1, 0]-O[0, 0])*t; Z = np.unique(np.r_[Z, O[:, 0]])[::-1]; G = np.array([PchipInterpolator(O[::-1, 0], O[::-1, j])(Z) for j in range(1, 5)]).T; X = np.linspace(-1, 1, cu)
             if turns: wide = (G[:, 3]-G[:, 2])/2; P = np.stack([np.outer(wide, X)*.5+G[:, :1], np.broadcast_to(((G[:, 2]+G[:, 3])/2)[:, None], (len(Z), cu)), np.broadcast_to(Z[:, None], (len(Z), cu))], -1); base['look'] = 'turns'
             else: w = np.clip((O[0, 0]-Z)/.6, 0, 1)[:, None]; bulge = 1-w*X**2*(1 if n else .55); x = G[:, :1]+(G[:, 1]-G[:, 0])[:, None]*(X+1)/2; y = G[:, 3:4]+(G[:, 2]-G[:, 3])[:, None]*bulge; P = np.stack([x, y, np.broadcast_to(Z[:, None], x.shape)], -1)
-            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = np.cos(X*math.pi/2)**.8; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, .86, 1], [0, a[0]+.05, a[1], .75*a[1]+.25*low, low])[:, None]*e/max(max(a), .15 if q['kind'] == 'spout' else .3)*.9
+            run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[:, cu//2], axis=0), axis=1))]; UV = np.stack([np.broadcast_to((X+1)/2*max(1, round(np.median(P[:, -1, 0]-P[:, 0, 0])/tile*1.7)), (len(Z), cu)), np.broadcast_to((run/tile)[:, None], (len(Z), cu))], -1); e = np.cos(X*math.pi/2)**.8; d = run/run[-1]; low = 0. if q['kind'] != 'fall' or s['look'] == 'fluid' else a[2]; F = np.interp(d, [0, .04, .5, .86, 1], [0, a[0]+.05, max(a[1], .8*a[0] if q['kind'] == 'spout' else 0), .75*a[1]+.25*low, low])[:, None]*e/max(max(a), .15 if q['kind'] == 'spout' else .3)*.9
         else: continue
-        F = F*min(1., max(a)/.5) if flat else F; UV = UV+[.37*n, .61*n]; out.append(dict(base, P=P @ L.T, UV=UV, A=np.broadcast_to(F, P.shape[:2])))
+        F = F*min(1., max(a)/.5) if flat else F
+        if flat and q['kind'] in ('ring', 'boil') and s['look'] == 'white': base['look'] = 'ripple'; base['size'] = float(half[:2].mean())
+        UV = UV+[.37*n, .61*n]; out.append(dict(base, P=P @ L.T, UV=UV, A=np.broadcast_to(F, P.shape[:2])))
     return out
 
 
@@ -335,15 +338,15 @@ def drops(r):
 
 def slow(s, k):
     """A level sheet that is not plain water: sap, which creeps, or water that rises and drains."""
-    P = _arr(s['outline']); c = P.mean(0); T = np.r_[0, .35, .7, .86, .93, 1.]; Q = c+(P-c)*T[:, None, None]; Q = np.concatenate([Q, Q[:, :1]], 1); n = Q.shape[:2]; sap = s['type'] == 'sap'; tile = 1.6 if sap else 5.; v = 8/U; z = s['low'] if 'low' in s else s['level']; A = np.ones(n) if not sap else np.interp(T, [0, .7, .93, 1], [1, 1, .55, .0])[:, None]*np.ones(n)
-    q = dict(n=list(n), p=np.concatenate([Q, np.full((*n, 1), z)], -1).reshape(-1, 3).round(3).ravel().tolist(), uv=(Q/tile).reshape(-1, 2).round(4).ravel().tolist(), a=A.ravel().round(3).tolist(), v=[1, round(tile/v, 2)], u=[0, 1], look='sap' if sap else 'water', order=0, name=f"still {s['kind']} {k}", tile=tile, speed=8., colour=[.40, .52, .44])
+    P = _arr(s['outline']); c = P.mean(0); T = np.r_[0, .35, .7, .86, .93, 1.]; Q = c+(P-c)*T[:, None, None]; Q = np.concatenate([Q, Q[:, :1]], 1); n = Q.shape[:2]; sap = s['type'] == 'sap'; wet = s['kind'] == 'puddle'; tile = 1.6 if sap else 5.; v = 8/U; z = s['low'] if 'low' in s else s['level']; A = np.interp(T, [0, .7, .93, 1], [1, .85, .3, 0])[:, None]*np.ones(n) if wet else np.ones(n) if not sap else np.interp(T, [0, .7, .93, 1], [1, 1, .55, .0])[:, None]*np.ones(n)
+    q = dict(n=list(n), p=np.concatenate([Q, np.full((*n, 1), z)], -1).reshape(-1, 3).round(3).ravel().tolist(), uv=(Q/tile).reshape(-1, 2).round(4).ravel().tolist(), a=A.ravel().round(3).tolist(), v=[1, round(tile/v, 2)], u=[0, 1], look='puddle' if wet else 'sap' if sap else 'water', order=0, name=f"still {s['kind']} {k}", tile=tile, speed=8., colour=[.40, .52, .44])
     if 'low' in s: q['rise'] = [round(s['high']-s['low'], 3), s['seconds']]
     return q
 
 
 def drawn(rows, still=()):
     """What the explorer draws of these rows (metres, turns counter-clockwise): dict(sheets=[...], drops=[...]) in the metres of their space."""
-    S, D = [slow(s, k) for k, s in enumerate(still) if s.get('type') == 'sap' or 'low' in s], []
+    S, D = [slow(s, k) for k, s in enumerate(still) if s.get('type') == 'sap' or 'low' in s or s.get('kind') == 'puddle'], []
     for r in rows:
         c, s = math.cos(math.radians(r['turn'])), math.sin(math.radians(r['turn'])); R = _arr([[c, -s, 0], [s, c, 0], [0, 0, 1]]); at = _arr(r['at']); kind = HELD.get(r.get('piece'), {}).get('kind'); falls = kind in ('fall', 'leak', 'spout', 'spray') or not kind
         for q in lattices(r):
@@ -351,6 +354,7 @@ def drawn(rows, still=()):
             if q['look'] == 'turns': mid = P.mean(1, keepdims=True); side = (P[..., 0]-mid[..., 0]).ravel().round(3).tolist(); P = np.broadcast_to(mid, P.shape)
             P = P @ R.T+at; w = dict(n=list(P.shape[:2]), p=P.reshape(-1, 3).round(3).ravel().tolist(), uv=q['UV'].reshape(-1, 2).round(4).ravel().tolist(), a=q['A'].ravel().round(3).tolist(), v=q['v'], u=q['u'], look=q['look'], order=q['order'], name=q['name'], tile=q['tile'], speed=q['speed'])
             if side: w['side'] = side
+            if q.get('size'): w['size'] = round(q['size'], 3); w['mid'] = P.reshape(-1, 3).mean(0)[:2].round(3).tolist()
             if q.get('colour') or r.get('tint'): w['colour'] = q.get('colour') or list(COLOUR[r['tint']])
             if falls and r.get('level') is not None: w['level'] = r['level']
             k = next((x.get('stretch') for x in HELD.get(r.get('piece'), {}).get('sheets', []) if q['name'].endswith(':'+x['name'])), None)

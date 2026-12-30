@@ -220,7 +220,7 @@ def outlines(city, scene, L, centre, R):
     out = []; W = load(city.draft/'water.json'); W = W if isinstance(W, list) else W.get('waters') or W.get('rows') or []
     for w in W:
         o = w.get('outline'); 
-        if not o or w.get('type') == 'sap': continue
+        if not o or w.get('type') == 'sap' or w.get('kind') == 'puddle': continue
         P = city.metres([[*p[:2], w.get('level', w['at'][2] if w.get('at') else 0.)] for p in o]); 
         if np.linalg.norm(P[:, :2]-centre, axis=1).min() < R: out.append(dict(outline=P[:, :2], z=float(P[0, 2]), kind=str(w.get('kind') or 'pool'), what=str(w.get('what', ''))[:200], colour=w.get('tint') or (None if isinstance(w.get('colour'), str) else w.get('colour'))))
     level = scene.get('water', None)
@@ -365,7 +365,7 @@ def scene(city, S, out, shop=None):
     join(city, W, taken, world, near, S)
     if L is not None: roads = [q['arrive'][:2] for q in W.extra['doors']]; W.extra['land'] = ground(W, L, waters, (0, 0), radius, roads, lambda: scatter(shop, W, L, (0., 0.), radius))
     W.extra['water'] = [water(w) for w in waters]; M = load(d/'moving_water.json', {}).get('rows') or []; M = [dict(r, at=world(r['at']), turn=-r['turn'], **({'level': world([*r['at'][:2], r['level']])[2]} if r.get('level') is not None else {})) for r in M if near(world(r['at']), 1.3)]
-    slow = [dict(q, outline=[world([*p[:2], q['level']])[:2] for p in q['outline']], level=world([*q['outline'][0][:2], q['level']])[2]) for q in (load(d/'water.json') if isinstance(load(d/'water.json'), list) else load(d/'water.json').get('rows') or []) if q.get('type') == 'sap' and near(world([*q['outline'][0][:2], 0]), 1.3)]
+    slow = [dict(q, outline=[world([*p[:2], q['level']])[:2] for p in q['outline']], level=world([*q['outline'][0][:2], q['level']])[2]) for q in (load(d/'water.json') if isinstance(load(d/'water.json'), list) else load(d/'water.json').get('rows') or []) if (q.get('type') == 'sap' or q.get('kind') == 'puddle') and near(world([*q['outline'][0][:2], 0]), 1.3)]
     if M or slow: W.extra['moving'] = falling.drawn(M, slow)
     z = [move(M, s['P'])[:, 2] for k, G, M in W.parts if not k.startswith(('far:', 'plant:')) for s in G]; z0, z1 = (min(a.min() for a in z), max(a.max() for a in z)) if z else (0., 10.)
     with ThreadPoolExecutor(4) as ex:
@@ -439,7 +439,7 @@ def room(city, shop, name, S):
     if rec.get('water') is not None: w = float(rec['water']); q = [(lo[0], lo[1]), (hi[0], lo[1]), (hi[0], hi[1]), (lo[0], hi[1])]; R.extra['water'] = [water(dict(outline=q, z=w, kind='cave', what='', colour=[.08, .12, .12]))]
     pools = [w for w in rec.get('waters') or [] if len(w.get('outline') or []) > 2]
     if pools: R.extra['water'] = [water(dict(outline=[p[:2] for p in w['outline']], z=float(w.get('level', w['outline'][0][-1])), kind='cave', what=str(w.get('what', '')), colour=w.get('colour') or [.10, .16, .15])) for w in pools]
-    for q in [q for q in rec.get('still_water') or [] if q.get('type') != 'sap' and 'low' not in q]: R.extra['water'] = (R.extra.get('water') or [])+[water(dict(outline=q['outline'], z=float(q['level']), kind='cave' if q['deep'] > 1.2 else 'pool', what='', colour=q.get('tint') or [.08, .12, .12]))] if q.get('how') != 'cell' or rec.get('water') is None else R.extra['water']
+    for q in [q for q in rec.get('still_water') or [] if q.get('type') != 'sap' and 'low' not in q and q.get('kind') != 'puddle']: R.extra['water'] = (R.extra.get('water') or [])+[water(dict(outline=q['outline'], z=float(q['level']), kind='cave' if q['deep'] > 1.2 else 'pool', what='', colour=q.get('tint') or [.08, .12, .12]))] if q.get('how') != 'cell' or rec.get('water') is None else R.extra['water']
     if rec.get('moving_water') or rec.get('still_water'): R.extra['moving'] = falling.drawn(rec.get('moving_water') or [], rec.get('still_water') or [])
     return R, n
 

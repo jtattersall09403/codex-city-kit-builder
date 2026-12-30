@@ -80,14 +80,14 @@ def channel(path, wide, deep, name, speed=None, colour='clear', white=1.):
 
 def chute(path, wide, deep, name, colour='clear', speed=None):
     """Water down a slope steeper than 1 in 6: it quickens from a channel's speed to a fall's. End it over a basin or on a channel's head."""
-    L = smooth(path, .3, .35); lo, hi = speed or (SPEED['channel'][1], SPEED['chute'][1]); q = (lo, (lo+hi)/2, hi); w = wide+.10; tile = 2.2
+    L = smooth(path, .3, .35); lo, hi = speed or (SPEED['channel'][1], SPEED['chute'][1]); fell = np.maximum.accumulate(L[0, 2]-L[:, 2]); q = lo+(hi-lo)*np.sqrt(np.clip(fell/max(fell[-1], .01), 0, 1)); w = wide+.10; tile = 2.2
     S = [sheet('water', L, w, q, tile*2.1, 'water', (1, 1, 1), 3, edge=1., drift=None, colour=colour), sheet('foam', L, w, q, tile, 'whitefall', (.50, .66, .78, .80), 5, lift=.03, order=1, edge=.45, colour=colour, tiles_across=max(1, round(wide/1.1))), sheet('stream', L, w*.8, q, tile*1.6, 'fluid', (0, .30, .35, .1), 5, lift=.05, bow=.05, order=2, shift=(.37, .61), colour=colour)]
     c = Own('chute', name, S, wide=wide, deep=deep, over=.18); c.line = L; c.rows[0].update(type='creek flow', heading=round(math.degrees(math.atan2(L[-1, 0]-L[0, 0], L[-1, 1]-L[0, 1])) % 360, 1)); return c
 
 
 def wet_wall(path, wide, name, out=(0, -1, 0), colour='clear', speed=None):
     """A film of water down a wall or a root: the line runs on its face, `out` is the way the face looks."""
-    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'fluid', (.15, .62, .70, .66, .4), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .30, .38, .34, .2), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
+    L = smooth(path, .3, .2); v = speed or SPEED['wall'][1]; S = [sheet('film', L, wide, v, 3.0*v/100, 'film', (.0, .8, .9, .9, .7, .3), 5, up=out, lift=.02, bow=.012, colour=colour, drift=None), sheet('glint', L, _arr(wide)*.6, v, 1.1*v/100*1.35, 'whitefall', (0, .22, .28, .25, .1), 5, up=out, lift=.03, bow=.012, order=1, shift=(.4, .3), colour=colour, drift=None)]
     return Own('trickle', name, S, wide=float(np.max(wide)), thick=.05)
 
 
@@ -113,6 +113,7 @@ LAID = {'water': ('water', '', '', 1., 0., (1, 1, 0, 0), flags(_F1, 'Vertex_Alph
         'white': ('foam', 'textures\\effects\\fxwhitewater01.dds', 'textures\\effects\\gradients\\gradwhitewatersoft.dds', .9, 5., (.174, .087, 1, 0), FOAM, DRAWN, 4333),
         'whitefall': ('foam', 'textures\\effects\\fxwhitewater01.dds', 'textures\\effects\\gradients\\gradwhitewatersoft.dds', .9, 5., (.174, .087, 1, 0), FOAM, DRAWN, 4333),
         'fluid': ('fall', 'textures\\effects\\fxfluidtile01.dds', 'textures\\effects\\gradients\\gradwhitewater.dds', .75, 5., (.423, .174, 1, 0), FALL, DRAWN, 4333),
+        'film': ('fall', 'textures\\effects\\fxfluidtile01.dds', 'textures\\effects\\gradients\\gradwhitewater.dds', .75, 5., (.423, .174, 1, 0), FALL, DRAWN, 4333),
         'glint': ('fall', 'textures\\effects\\fxfluidtile01.dds', '', .75, 5., (.423, .174, 1, 0), flags(_F1, 'Vertex_Alpha', 'Use_Falloff', 'External_Emittance', 'Soft_Effect', 'ZBuffer_Test'), DRAWN, 4109),
         'sap': ('sap', '{sap}', '', .24, 0., (1, 1, 0, 0), flags(_F1, 'Specular', 'Vertex_Alpha', 'Recieve_Shadows', 'Cast_Shadows', 'Own_Emit', 'Remappable_Textures', 'ZBuffer_Test'), flags(_F2, 'Vertex_Colors', 'EnvMap_Light_Fade'), 4333)}
 SAP_SHEET = 'textures\\Argonia\\RootCanopy\\RooSap'          # the root kit's own sheet of sap; a kit with another gives it to write()
@@ -123,7 +124,7 @@ def tracks(s):
     if s['look'] == 'water': return []
     light = s['look'] == 'sap'; U_, S_, V_ = (20, 21, 22) if light else (6, 7, 8); T = [(V_, [0, s['v'][1]], [0, -s['v'][0]], True)]
     if s['u'][0]: T.append((U_, [0, s['u'][1]], [0, s['u'][0]], True))
-    if s['look'] in ('white', 'whitefall', 'fluid'): T.append((S_, [0, 4.167, 8.333], [1, 1.05, 1], False))
+    if s['look'] in ('white', 'whitefall', 'fluid', 'film'): T.append((S_, [0, 4.167, 8.333], [1, 1.05, 1], False))
     return T
 
 
