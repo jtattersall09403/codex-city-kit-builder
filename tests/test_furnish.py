@@ -301,3 +301,17 @@ class Furnish(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_a_goods_row_may_name_a_real_book_and_a_kits_own_item():
+    """The city's check took the short list alone: it refused every book chosen by its title from books.jsonl, which the brief asks for."""
+    import json
+    from pathlib import Path
+
+    import furnished
+    root = Path(furnished.__file__).resolve().parents[1]
+    book = json.loads((root/'kits/core/furnish/books.jsonl').read_text(encoding='utf-8').splitlines()[0])['id']
+    row = lambda i: {'room': {'things': [{'id': 'desk', 'piece': 'table', 'role': 'furniture'}, {'id': 'on', 'role': 'goods', 'items': [i]}]}}
+    say = lambda i: [w for w in furnished.faults(row(i), [], set(), older=True) if 'no thing one can carry' in w]
+    assert say(book) == []
+    assert say('Skyrim.esm:FFFFFF')
