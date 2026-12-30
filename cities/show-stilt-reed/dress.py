@@ -7,6 +7,7 @@ import fit
 import hang
 import weave
 import mason
+import sculpt
 from hang import AMBER, CHALK
 from house import free, under
 from stock import CLAY, PLASTER, BEAST, WHITE  # noqa: F401
@@ -403,25 +404,26 @@ def StiltHall(r):
 def RoseHouse(r):
     h = steps.ROSE
     d = D(r, h)
-    d("Bust", lambda: hang.bust(.82), (-1.86, -.02, 1.07), W*.55, "a small god of the old town, mortared in")
+    d("Bust", lambda: hang.bust(.72), (-1.86, -.02, 1.07), W*.55, "a small god of the old town, mortared in")
     d.shelf("ShelfW2", 1.05, 22, COAST, (-1.98, -1.86, 1.66), W, "vases with the weed still on", ["ewer", "beaker#3", "bottle#3", "ewer"], "for sale")
     d("HooksB", lambda: hang.line(2.2, ["shell", "gourd", "skull", "float", "feather", "joint"], 13, 14), (-.55, .02, 2.40), .05, "what hangs from her beams")
 
-    def frets():
+    def frets():          # painted in her plaster, not on it: the wall that is there says where the cracks run
         m = Mesh()
+        P, U = r.site.made["InRose"].merged()["SrRose"][:2]
         for i in range(4):
             for a, b in free(h, i, 0, 1.18, 1.48, .16):
                 off = V(*(unit(np.array([-(b-a)[1], (b-a)[0]]))*.075), 0)
-                hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 1.20, .27, cols=((.26, .44, .35), (.74, .34, .22)), ground=(.86, .66, .38))
+                hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 1.20, .27, cols=((.30, .62, .50), (.80, .42, .30)), ground=(1., .92, .56), mat="SrRose", wall=(P, U), piece=.15)
             for a, b in free(h, i, 1, 1.95, 2.2, .16):
                 off = V(*(unit(np.array([-(b-a)[1], (b-a)[0]]))*.075), 0)
-                hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 2.6+1.98, .20, cols=((.80, .42, .34), (1.05, .82, .46)))
+                hang.frieze(m, V(*a, 0)+off, V(*b, 0)+off, 2.6+1.98, .20, cols=((.72, .40, .36), (1., .94, .60)), mat="SrRose", wall=(P, U), piece=.4)
         return m
     d("Frets", frets, (0, 0, 0), 0, "a painted band of stepped frets")
     d("Hooks", lambda: hang.line(1.5, ["shell", "gourd", "skull", "joint"], 8, 4), (-.75, 1.45, 2.36), 0, "what is not for sale yet")
 
     d("Niche", lambda: hang.niche(empty=True), (-1.98, -.02, 0), W, "a niche off a villa's wall")
-    d("Statue", lambda: hang.statue(1.0, 5, fine=.5), (1.74, -.86, 0), -1.0, "a small ancestor with barnacles")
+    d("Urn", lambda: sculpt.urn(base.Mesh(), h=.62, seed=1), (1.58, -.58, 0), 0, "a garden urn off a drowned terrace, its lip broken")
 
     def frames():
         m = Mesh()
@@ -449,8 +451,9 @@ def RoseHouse(r):
                     m.tris(g, P @ M+V(x, y, .02), U, C, None if N_ is None else N_ @ M)
         return m
     d("Rolls", roll, (1.88, 2.42, 0), N, "carpets, rolled")
-    d("Crate", lambda: fit.packed(.62, .46, .32, 2), (1.68, -1.52, 0), P2, "a crate with straw in it, and jars out of a villa")
-    d("MatRug", lambda: fit.carpet(1.35, 1.95, 3), (-.35, -1.18, 0), .06, "the carpet a buyer stands on")
+    d("Crate", lambda: fit.packed(.62, .46, .32, 2), (-1.70, -.36, 0), -P2, "a crate with straw in it, and jars out of a villa")
+    d("Trunk", lambda: base.many([lambda m: [m.add(fit.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52]))), fit.amphora(m, (-.24, .06, .50), Z, .40, .105, (.86, .60, .44), 11), fit.amphora(m, (.10, .06, .50), Z, .29, .092, (.56, .74, .64), 10), [craft.rope(m, [V(x+q*math.cos(a), .06+q*math.sin(a), .514+z) for a in np.linspace(0, math.tau, 13)], .014, REED, sides=5, tail=False, col=(.95, .84, .62)) for x, q, z in ((-.24, .062, 0), (-.24, .066, .024), (.10, .056, 0))]]]), (-1.70, -1.31, 0), W, "a strapped chest she cannot open, and two jars that came with it")
+    d("MatRug", lambda: fit.carpet(1.35, 1.95, 3), (-.52, -.95, 0), .06, "the carpet a buyer stands on")
 
     def frame_():          # two posts and the beam they carry, kneed and plated: they hold the bed over the shop
         m = Mesh()
@@ -466,9 +469,9 @@ def RoseHouse(r):
         for x in (-1, 1):
             m.solid((x*1.875, 0, 1.2), (.15, .15, 2.4))
         return m
-    d("Frame", frame_, (0, -1.22, 0), 0, "posts and knees under the bedroom")
+    d("Frame", frame_, (0, -.80, 0), 0, "posts and knees under the bedroom")
 
-    d("Seat", lambda: hang.locker(1.05, .42, .44, 3, "blood", False, who=COAST), (-1.76, -.55, 0), W, "a seat for buyers")
+    d("Seat", lambda: hang.locker(.93, .40, .44, 3, "blood", False, who=COAST), (.58, -.62, 0), W, "a seat for buyers")
     d.shelf("ShelfW", 1.15, 21, COAST, (1.98, -1.86, 1.72), E, "vases with the weed still on", ['ewer', 'beaker#3', 'bottle#3'], 'household')
 
     def scales():
@@ -486,7 +489,7 @@ def RoseHouse(r):
     d("Scales", scales, (-1.38, .62, .95), .5, "scales for gold, screwed to the counter")
 
     d("HangB", lambda: hang.hanging(.8, 1.2, "rose", 1.1, 5), (-1.98, -1.35, 2.6+1.88), W, "a cloth over her stock")
-    d("LineB", lambda: hang.line(1.4, ["shell", "feather"], 7, 8, False, .1), (.2, 2.62, 2.6+2.25), N, "shells")
+    d("LineB", lambda: hang.line(1.4, ["shell", "feather"], 4, 8, False, .1), (.2, 2.62, 2.6+2.25), N, "shells")
 
 
 def Vault(r):
@@ -502,11 +505,11 @@ def Vault(r):
 
     def catch():
         m = gear.table(1.9, .55, .60, ARCHON, "hatch")
-        m.add(fit.catch(1.15, .47, .15, 5), (-.28, 0, .625))
-        m.add(hang.coil(.20, 5, .018, 3), (.64, 0, .625))
+        m.add(fit.catch(1.0, .46, .15, 5, 35), (.22, 0, .625))
+        m.add(hang.coil(.21, 5, .021, 3), (-.66, 0, .625))
         return m
     d("Catch", catch, (1.72, -2.10, 0), E, "this morning's shell under its net")
-    d("NetHeap", lambda: fit.netheap(.95, .72, .34, 2), (1.50, -.72, 0), .5, "a wet net where it was dropped")
+    d("NetHeap", lambda: fit.netheap(1.25, .84, .20, 5, .082, 9, (.66, .60, .47), .0045), (1.40, -.60, 0), .9, "a wet net where it was dropped")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.lamp("LampA", ARCHON, (-.28, -1.95, 2.93), .62)
     d.lamp("LampB", ARCHON, (.55, .84, 2.44), .20)
@@ -528,8 +531,8 @@ def Vault(r):
         m = Mesh()
         import shapely
         for k, (a, b_) in enumerate((((-2.1, -4.1), (-2.1, 4.1)), ((2.1, 4.1), (2.1, -4.1)))):
-            g = shapely.unary_union([mason.blob(x, z, w_, h_, 7*k+i, .3) for i, (x, z, w_, h_) in enumerate(((1.4, 1.15, .22, .16), (2.9, .75, .34, .12), (5.1, 1.2, .16, .22), (6.6, .55, .4, .15), (2.2, .42, .2, .1)))])
-            mason.coat(m, a, b_, g, .0, .012, WHITE, (.84, .80, .70))
+            g = shapely.unary_union([mason.blob(x, z, w_, h_, 7*k+i, .3) for i, (x, z, w_, h_) in enumerate(((1.4, 1.15, .22, .16), (2.9, .62, .30, .10), (4.4, .30, .5, .10)))])
+            mason.coat(m, a, b_, g, .0, .005, WHITE, (.62, .54, .44))
         return m
     d("Lime", lime, (0, 0, 0), 0, "lime wash, most of it fallen")
 
@@ -569,14 +572,13 @@ def RoofHouse(r):
 def HullHouse(r):
     d = D(r)
     d("LineC", lambda: hang.line(1.5, ["onion", "fish", "gourd", "herb", "fish"], 11, 21), (.35, -.75, 2.70), .1, "supper for a month")
-    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 6, .015, .26, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
-    d("CoilK", lambda: hang.coil(.26, 5, .024, 4), (-1.95, -.35, 0), 0, "hauling cable")
+    d("CoilH", lambda: base.many([lambda m: [m.add(hang.hung_coil(.19-.02*k, 5, .016, .26, k), (-.42+.42*k, 0, 0)) for k in range(3)], lambda m: works.pole(m, (-.75, -.02, .06), (.75, -.02, .06), .024, DARK, sides=6, col=.7)]), (-.9, -1.72, 1.85), S, "lines on a bar, one for each job")
+    d("CoilK", lambda: hang.coil(.26, 4, .026, 4), (-1.95, -.35, 0), 0, "hauling cable")
     d("BagA", lambda: hang.netbag(.21, .62, 1., 6), (.15, .95, 2.75), 0, "a bag of floats")
     d("BagB", lambda: hang.netbag(.17, .50, .7, 7), (.55, -.95, 2.65), 0, "a bag of floats")
-    d("BagC", lambda: hang.netbag(.19, .55, .9, 8), (1.6, .15, 2.80), 0, "a bag of floats")
     d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
-    d("Stove", lambda: fit.stove(1.25, .66, .74, 2.68, (.0, -.35), 1, pot=True, through=(0, -.66, -.75)), (-1.05, 1.78, 0), 0, "the ship's galley stove, bricked in again")
-    d.lay("stove-top", (-1.02, 1.76, .83), 0, .50, .5, "household", ["saxhleel metal pot"], "the galley's iron pot")
+    d("Stove", lambda: fit.hearth(1.28, .84, .80, .40, 2.66, (.0, -.42), 1, through=(0, -.66, -.75)), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
+    d.lay("stove-top", (-.62, 1.94, .83), 0, .36, .30, "household", ["beaker", "bowl"], "what they eat from, kept warm")
     d("Wash", lambda: hang.washing(1.5, 5, 2), (.62, 1.30, 2.10), .02, "washing over the stove's warmth")
     d("NetA", lambda: hang.netdrape(1.3, .8, .55, 5, 1), (1.35, .75, 2.60), .2, "a net full of nothing")
     d("Onions", lambda: hang.line(1.2, ["onion", "fish", "herb", "onion", "gourd"], 8, 3), (.95, -.55, 2.62), .1, "onions and fish, out of the rats' reach")
@@ -585,21 +587,21 @@ def HullHouse(r):
     d("Blank", lambda: hang.blanket(1.9, .84, "sail", .66, .16, (1.1, .80, .50), 12), (.6, 1.72, .44), 0, "the hauler's blanket")
     d("MatA", lambda: gear.matfloor(1.6, .8, 11, SOUL), (.6, 1.0, 0), 0, "a mat")
     d("MatB", lambda: gear.matfloor(1.8, .75, 12, SOUL), (-.6, -.95, 0), .04, "a mat")
-    d("CoilA", lambda: hang.coil(.30, 5, .026), (-1.72, -1.62, 0), 0, "hauling cable, by the chest")
+    d("CoilA", lambda: hang.coil(.33, 7, .027), (-1.66, -1.52, 0), 0, "hauling cable, by the chest")
     d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
     d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
-    d("Hanks", lambda: base.many([lambda m, k=k: fit.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 4, .012, 1.-.12*k, k) for k in range(2)]), (.55, -1.90, 1.62), S, "small stuff, made up")
+    d("Hanks", lambda: base.many([lambda m, k=k: fit.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 3, .013, 1.-.12*k, k) for k in range(2)]), (.55, -1.90, 1.62), S, "small stuff, made up")
 
     def lantern_window():          # the stern window
         m = Mesh()
         A = np.linspace(0, 2*math.pi, 17)
         P = [V(0, .30*math.cos(a), .30*math.sin(a)) for a in A]
         for f in (1, -1):
-            m.poly("SrGlass", P[:-1][::f], [(.5+.2*math.cos(a), .30+.012*math.sin(a)) for a in A[:-1]][::f], (.75, .85, 1.))
-        craft.rope(m, [p*1.08 for p in P], .045, hang.COPPER, "bar", sides=6, tail=False, col=1.1)
-        for y in (-.10, .10):
-            craft.member(m, (-.01, y, -.29), (-.01, y, .29), .02, .025, hang.COPPER, "bar", arris=0)
-            craft.member(m, (-.01, -.29, y), (-.01, .29, y), .02, .025, hang.COPPER, "bar", arris=0)
+            m.poly("SrGlass", P[:-1][::f], [(.5+.2*math.cos(a), .30+.012*math.sin(a)) for a in A[:-1]][::f], (.36, .44, .56))
+        craft.rope(m, [p*1.10 for p in P], .050, hang.IRON, "bar", sides=8, tail=False, col=fit.BLACKED*.9)
+        for y in (-.15, 0, .15):
+            craft.member(m, (-.01, y, -.29), (-.01, y, .29), .026, .030, hang.IRON, "bar", arris=0, col=fit.BLACKED*.6)
+            craft.member(m, (-.01, -.29, y), (-.01, .29, y), .026, .030, hang.IRON, "bar", arris=0, col=fit.BLACKED*.6)
         return m
     d("Port", lantern_window, (4.72, 0, 1.32), 0, "a round light from her stern")
     r.rec["lights"].append(dict(kind="daylight", id="port", at=[4.3, 0, 1.35], radius=3.2, strength=1.2, colour=[.75, .82, 1.], shadow=False, fixture="the round light in the bow"))

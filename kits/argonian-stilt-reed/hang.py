@@ -895,30 +895,58 @@ def chart(w=.95, h=.7, up=1.6, seed=0):
     return m
 
 
-def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None):
+def frieze(m, a, b, z, h=.26, out=.012, cols=((.42, .58, .40), (1.05, .82, .46)), mat=PLASTER, n=None, ground=None, wall=None, piece=.11):
     """A painted band of stepped frets along a wall from a to b, the room on its left as inside() faces: two lines and between them the step and its answer.
-    ground: the colour of a lime wash under it, laid on the whole stone's sheet so that the band stands clear of the wall; then it is worn, gapped and flaked as old paint is."""
+    ground: the colour of a lime wash under it, laid on the whole stone's sheet so that the band stands clear of the wall; then it is worn, gapped and flaked as old paint is.
+    wall: (P, UV) triangles of the wall that is there: the paint then lies in that wall's own plaster, with its cracks and hollows, and is lost where the plaster is; piece: how finely it follows them."""
     a, b = V(*a[:2], z), V(*b[:2], z)
     L = np.linalg.norm(b-a)
     u = (b-a)/L
     o = np.cross(Z, u)
     R = chance(("frieze", tuple(np.round(a, 2)), round(L, 2)))
     uv = lambda p: (float((p-a) @ u)/4+.1, float(p[2])/4) if ground is None else (float((p-a) @ u)/4+.1, 1-(.016+float(p[2]-z+.03)/4))
-    mat = WHITE if ground is not None else mat
+    mat = WHITE if ground is not None and wall is None else mat
+
+    if wall is not None:
+        W, WU = np.asarray(wall[0], float), np.asarray(wall[1], float)
+        F = np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0])
+        F /= np.maximum(np.linalg.norm(F, axis=1), 1e-12)[:, None]
+        D = (W-a) @ o
+        q = (F @ o > .9) & (np.abs(D).max(1) < .16)
+        W, WU, D = W[q], WU[q], D[q].mean(1)
+        W2 = np.stack([(W-a) @ u, W[..., 2]-z], -1)
+        T_ = np.linalg.inv(np.concatenate([W2, np.ones((*W2.shape[:2], 1))], -1).transpose(0, 2, 1))          # to its shares of the three corners
 
     def rect(s0, s1, h0, h1, c, up=0.):
+        if wall is not None:
+            k = max(1, math.ceil((s1-s0)/piece))
+            for i in range(k):
+                p, q = s0+(s1-s0)*i/k, s0+(s1-s0)*(i+1)/k
+                b_ = T_ @ V((p+q)/2, (h0+h1)/2, 1)
+                on = np.nonzero(b_.min(1) > -1e-6)[0]
+                if not len(on):
+                    continue
+                j = on[D[on].argmax()]
+                Q = np.array([(p, h0), (q, h0), (q, h1), (p, h1)])
+                g = np.column_stack([Q, np.ones(4)]) @ T_[j].T
+                P = g @ W[j]+o*(.0022+up)
+                m.quad(mat, *(P if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else P[::-1]), (g @ WU[j])[::1 if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else -1], np.asarray(c), [o]*4)
+            return
         P = [a+u*s0+Z*h0+o*(out+up), a+u*s0+Z*h1+o*(out+up), a+u*s1+Z*h1+o*(out+up), a+u*s1+Z*h0+o*(out+up)]
         P = P if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else P[::-1]
         m.poly(mat, P, [uv(p) for p in P], np.asarray(c))
     up = 0.
     if ground is not None:          # the wash, its edges broken where plaster has come away
-        up = .004
+        up = .004 if wall is None else .0018
         S = np.r_[0, np.cumsum([R.uniform(.05, .11) for _ in range(int(L/.05))])]
         S = np.r_[S[S < L-.04], L]
         E = [(R.uniform(-.012, .006)-.03*(R.random() < .10), h+R.uniform(-.006, .012)+.03*(R.random() < .06)) for _ in S]
         for (s, (p, q)), (t, (p1, q1)) in zip(zip(S, E), zip(S[1:], E[1:])):
             P = [a+u*s+Z*p+o*out, a+u*t+Z*p1+o*out, a+u*t+Z*q1+o*out, a+u*s+Z*q+o*out]
             k = np.asarray(ground)*R.uniform(.86, 1.)
+            if wall is not None:
+                rect(s, t, max(p, p1), min(q, q1), k)
+                continue
             P = P if np.cross(P[1]-P[0], P[2]-P[0]) @ o > 0 else P[::-1]
             m.poly(mat, P, [uv(x) for x in P], k)
     worn = ground is not None

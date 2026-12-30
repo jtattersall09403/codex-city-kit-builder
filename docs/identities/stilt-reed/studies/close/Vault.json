@@ -1,5 +1,5 @@
 {
- "leave": "wet shine on boards",
+ "leave": "wet shine on boards. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (desk, fish basket, high stool, net basket, rope coils on a rail, stack of crates, stack of jars, stack of small casks, store barrel, tall jar, wide jar); loose items (blade, claw, greef, horn, imperial sword, ingot iron, ingot steel, ink, iron dagger, lantern, oyster meat, pen, potent shein, shell, turtle shell).",
  "study_sha": "560a121f31acd9a68fd53e05d3cab34e41822001e5aa511c52677a6e88c00a78",
  "renders": [
   "Vault.jpg",
@@ -7,13 +7,13 @@
   "Vault-right.jpg"
  ],
  "renders_sha": [
-  "80ac2cc633e96fd3ab288d4b4f93ed3f3b0aa1191f7c0f4662c8b345e347ead7",
-  "ab268e5f0cbbbd70b87f67b4948b3a5f59b9939147b9cee97b782a4ea7e744fa",
-  "6885a04a8ea5935f34c8d30e9805e0ee34e3a955b79d94b1101affdbd9d61b91"
+  "e663df61e6c269359137b6960f257ca92c762a21807d9096f6bf1296afcc66d4",
+  "044081e89cd54ec2d48a92112812b0f1d67aec971f08085626e14fd2527033fa",
+  "753926a771e4ee509f68b7bca38e51a3ff5f1b8adbaf6cd970b76281a5ab70f0"
  ],
  "whole": {
-  "says": "Brick, stone, floor and joinery as rich as the study. Short in the lanterns, the clerk's table goods, the net, rope and shellfish on the bench, and crates of one weave texture",
-  "score": 86
+  "says": "Study richer in the lantern, the desk goods, nets and floor grime; brick, stone and crates near equal",
+  "score": 90
  },
  "squares": [
   {
@@ -26,8 +26,8 @@
     3.0
    ],
    "render": 1,
-   "there": "dressed outer arch and brick vault",
-   "says": "equal in brick and stone",
+   "there": "stone outer arch, brick vault",
+   "says": "Near equal; ours arch stone is a little less pitted and a hard dark band runs across the brick",
    "score": 97
   },
   {
@@ -40,9 +40,9 @@
     4.4
    ],
    "render": 1,
-   "there": "timber beam with iron straps, lantern on rope, brick vault",
-   "says": "study richer lantern: iron cage, clear panes, real flame, chain; ours flat orange stripes, a plain glow with no flame",
-   "score": 75
+   "there": "beam with straps, hanging lantern on a rope, pulley, brick vault",
+   "says": "Study richer: barred iron lantern with flame and heavy chain; ours lantern is flat orange stripes on a rope",
+   "score": 80
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     4.2
    ],
    "render": 1,
-   "there": "brick vault, beam, rail, stone rib, far lantern",
-   "says": "ours as rich",
+   "there": "brick vault, stone rib, iron rod, far lantern",
+   "says": "Near equal; ours rib is thinner and flatter in edge wear",
    "score": 96
   },
   {
@@ -68,9 +68,9 @@
     3.0
    ],
    "render": 1,
-   "there": "brick vault meeting dressed stone",
-   "says": "neither is richer: brick, mortar depth and dressed stone equally detailed",
-   "score": 100
+   "there": "brick vault meeting the dressed outer arch",
+   "says": "Near equal; study has deeper mortar and a pitted patch",
+   "score": 97
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     7.2
    ],
    "render": 1,
-   "there": "brick wall, jamb, moss, crate and stick basket",
-   "says": "equal brick and growth; ours plaster patch is a flat paper-edged cut-out",
-   "score": 92
+   "there": "brick wall, stone jamb, crate and basket",
+   "says": "Near equal; ours moss is flat paint",
+   "score": 97
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     8.6
    ],
    "render": 2,
-   "there": "chains and hook, pilaster, pots on shelf, water hatch with ladder",
-   "says": "as full; hatch lining reads as flat pale tiles and the plaster flake as a pasted shape",
-   "score": 88
+   "there": "clay pots, pilaster, water hatch with ladder, hooks on chains",
+   "says": "Near equal; ours pilaster is a flat straight slab without the curved springing",
+   "score": 93
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     9.2
    ],
    "render": 3,
-   "there": "barrel, kegs, stool, table with two paper lanterns and two small pots, coiled ropes",
-   "says": "study richer: brass scales, ledger, oil lamp, stamps; ours table holds only two plain lanterns and pots",
-   "score": 75
+   "there": "barrel, kegs, stool, table with two lamps and small jars, coiled ropes",
+   "says": "Study richer: brass scales, ledger, stamps and a lit oil lamp; ours table carries two plain paper lamps and no scales or ledger",
+   "score": 78
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     9.4
    ],
    "render": 3,
-   "there": "tally board, ropes, brick wall",
-   "says": "board and rope as rich; study has lime patches on the brick",
-   "score": 94
+   "there": "tally board, rope coils, brick wall",
+   "says": "Near equal; study has raised lime patches and broken brick, ours wall is uniform",
+   "score": 92
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 2,
-   "there": "roped crates, stick basket, wall foot",
-   "says": "study richer: sacking bale and plank grain; ours every crate and basket has one flat weave texture",
-   "score": 80
+   "there": "roped crates, baskets of sticks, wall foot",
+   "says": "Near equal; ours crates are all one yellow weave, no sacking bale",
+   "score": 93
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "plank floor, crates and pots",
-   "says": "boards as rich; study's nails and grit slightly more",
-   "score": 95
+   "there": "plank floor, crates, pots, hatch",
+   "says": "Study richer: worn split planks with grit and litter; ours planks are even, with a hard pale disc on them",
+   "score": 88
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     10
    ],
    "render": 1,
-   "there": "netted sack, trough of shells under a rope lattice",
-   "says": "study richer: draped net, coiled rope, dark ridged shellfish; ours a smooth ball for the net, pale faceted shells, no coil",
-   "score": 65
+   "there": "plank floor, net heap, bench with coil and netted shellfish",
+   "says": "Study richer: soft fine-knotted net draping in folds, dark shells, grit; ours net is a stiff wire cage and shellfish are smooth pebbles",
+   "score": 80
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "shell trough under lattice, brick wall, jamb",
-   "says": "study richer shellfish, soft net and damp green foot; ours low-polygon pale lumps",
-   "score": 65
+   "there": "bench with netted shellfish, brick wall, stone jamb",
+   "says": "Study richer: damp green wall foot and fine net; ours coarse grid, foot barely mossed",
+   "score": 88
   }
  ],
- "whole_sha": "0ad269c08421f3c67322044edc8458b578c7da631e3ca39290e782ff417ba97c"
+ "whole_sha": "9d14823248dab5964bb7e850a968b3fd2af4af29956c63e187aa31c7a3e9e79b"
 }
