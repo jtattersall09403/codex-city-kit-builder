@@ -4,8 +4,8 @@
   "sig": "STAT",
   "obnd": [
    -424,
-   -469,
-   -44,
+   -470,
+   -56,
    418,
    414,
    451
@@ -41,7 +41,7 @@
   "obnd": [
    -319,
    -327,
-   -43,
+   -59,
    338,
    325,
    355
@@ -112,7 +112,7 @@
   "sig": "STAT",
   "obnd": [
    -214,
-   -267,
+   -271,
    -44,
    218,
    224,
@@ -387,11 +387,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDenSward0.nif",
   "sig": "STAT",
   "obnd": [
-   -1568,
-   -1218,
-   29,
+   -1585,
+   -1234,
+   11,
    17,
-   127,
+   139,
    128
   ]
  },
@@ -399,11 +399,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDenSward1.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
-   -1218,
-   -12,
-   1429,
-   127,
+   -41,
+   -1234,
+   -26,
+   1443,
+   143,
    128
   ]
  },
@@ -411,11 +411,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDenSward2.nif",
   "sig": "STAT",
   "obnd": [
-   -1568,
-   69,
-   69,
+   -1583,
+   54,
+   68,
    23,
-   1638,
+   1655,
    145
   ]
  },
@@ -423,11 +423,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmDenSward3.nif",
   "sig": "STAT",
   "obnd": [
-   -28,
+   -43,
+   55,
    69,
-   72,
-   1429,
-   1638,
+   1445,
+   1654,
    186
   ]
  },
@@ -448,8 +448,8 @@
   "sig": "STAT",
   "obnd": [
    -385,
-   -427,
-   -43,
+   -430,
+   -51,
    377,
    372,
    453
@@ -531,11 +531,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmKiteSward0.nif",
   "sig": "STAT",
   "obnd": [
-   -1435,
-   -1925,
-   64,
-   -38,
-   -528,
+   -1455,
+   -1944,
+   63,
+   -19,
+   -509,
    425
   ]
  },
@@ -543,11 +543,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmKiteSward1.nif",
   "sig": "STAT",
   "obnd": [
-   35,
-   -1925,
+   21,
+   -1941,
    64,
-   1432,
-   -528,
+   1452,
+   -511,
    419
   ]
  },
@@ -555,11 +555,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmKiteSward2.nif",
   "sig": "STAT",
   "obnd": [
-   -1435,
-   -595,
-   73,
-   28,
-   869,
+   -1455,
+   -614,
+   71,
+   44,
+   887,
    497
   ]
  },
@@ -567,11 +567,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmKiteSward3.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -595,
-   74,
-   1428,
-   869,
+   -55,
+   -615,
+   77,
+   1448,
+   888,
    492
   ]
  },
@@ -579,8 +579,8 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmKiteSward4.nif",
   "sig": "STAT",
   "obnd": [
-   -735,
-   805,
+   -753,
+   785,
    67,
    1279,
    1902,
@@ -615,12 +615,12 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShellCliff.nif",
   "sig": "STAT",
   "obnd": [
-   -910,
+   -914,
    -432,
    66,
-   882,
+   883,
    125,
-   311
+   315
   ]
  },
  "ARGLmShellTurf": {
@@ -711,11 +711,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShellSand0.nif",
   "sig": "STAT",
   "obnd": [
-   -1435,
-   -1400,
-   -50,
-   35,
-   70,
+   -1456,
+   -1407,
+   -52,
+   56,
+   87,
    102
   ]
  },
@@ -723,11 +723,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShellSand1.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -1400,
-   -52,
-   1435,
-   70,
+   -55,
+   -1416,
+   -51,
+   1456,
+   88,
    101
   ]
  },
@@ -747,10 +747,10 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShellSward0.nif",
   "sig": "STAT",
   "obnd": [
-   -1575,
-   350,
-   81,
-   35,
+   -1596,
+   330,
+   72,
+   53,
    1556,
    149
   ]
@@ -759,11 +759,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShellSward1.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   350,
-   80,
-   1575,
-   1551,
+   -56,
+   333,
+   75,
+   1595,
+   1553,
    147
   ]
  },
@@ -773,7 +773,7 @@
   "obnd": [
    -317,
    -368,
-   -41,
+   -50,
    327,
    320,
    280
@@ -1088,7 +1088,7 @@
    -220,
    10,
    39,
-   310
+   322
   ]
  },
  "ARGLmLampPole1": {
@@ -1100,7 +1100,7 @@
    -228,
    59,
    37,
-   345
+   357
   ]
  },
  "ARGLmLampPole2": {
@@ -1112,7 +1112,7 @@
    -218,
    61,
    7,
-   366
+   378
   ]
  },
  "ARGLmLampPole3": {
@@ -1124,7 +1124,7 @@
    -204,
    10,
    7,
-   303
+   315
   ]
  },
  "ARGLmLampPole4": {
@@ -1136,7 +1136,7 @@
    -230,
    10,
    24,
-   359
+   371
   ]
  },
  "ARGLmDoorLamp": {
@@ -1148,7 +1148,7 @@
    394,
    312,
    -237,
-   437
+   448
   ]
  },
  "ARGLmSkinRacks": {
@@ -1227,10 +1227,10 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShoreSward0.nif",
   "sig": "STAT",
   "obnd": [
-   -1435,
-   1400,
-   -57,
-   175,
+   -1449,
+   1379,
+   -75,
+   188,
    2001,
    178
   ]
@@ -1239,10 +1239,10 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmShoreSward1.nif",
   "sig": "STAT",
   "obnd": [
-   101,
-   1190,
-   -52,
-   1717,
+   84,
+   1176,
+   -58,
+   1735,
    1997,
    159
   ]
@@ -1288,8 +1288,8 @@
   "sig": "STAT",
   "obnd": [
    -294,
-   -347,
-   -42,
+   -350,
+   -57,
    298,
    282,
    240
@@ -1337,7 +1337,7 @@
   "obnd": [
    565,
    -286,
-   104,
+   109,
    1453,
    654,
    352
@@ -1529,10 +1529,10 @@
   "obnd": [
    -262,
    -256,
-   -46,
+   -59,
    250,
-   271,
-   193
+   275,
+   214
   ]
  },
  "ARGLmBoneMouth": {
@@ -1563,11 +1563,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmMarshSward0.nif",
   "sig": "STAT",
   "obnd": [
-   -1715,
-   -1505,
-   8,
+   -1728,
+   -1525,
+   6,
    248,
-   35,
+   55,
    231
   ]
  },
@@ -1575,11 +1575,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmMarshSward1.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -1505,
-   10,
+   -55,
+   -1525,
+   1,
    2031,
-   35,
+   56,
    245
   ]
  },
@@ -1587,11 +1587,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmMarshSward2.nif",
   "sig": "STAT",
   "obnd": [
-   -1721,
+   -1733,
    -72,
-   7,
-   35,
-   1505,
+   3,
+   55,
+   1526,
    232
   ]
  },
@@ -1599,11 +1599,11 @@
   "model": "Argonia\\LilmothiitDen\\ARGLmMarshSward3.nif",
   "sig": "STAT",
   "obnd": [
-   -35,
-   -35,
-   8,
-   1785,
-   1505,
+   -53,
+   -56,
+   4,
+   1797,
+   1521,
    234
   ]
  },
@@ -1880,7 +1880,7 @@
    -45,
    635,
    832,
-   56
+   77
   ]
  },
  "ARGLmKiteHall": {
@@ -2084,7 +2084,7 @@
    -175,
    881,
    960,
-   325
+   346
   ]
  },
  "ARGLmPit0": {
@@ -2684,7 +2684,7 @@
    148,
    319,
    1178,
-   193
+   214
   ]
  }
 }

@@ -268,7 +268,7 @@ def lantern(m, at, h=.42, r=.15):
     m.grid(PANE, G, np.stack(np.meshgrid(np.linspace(0, 2, 13), np.linspace(0, .6, 5)), -1), 1., True)
     for i in range(0, 12, 2):
         F.limb(m, G[:, i]*1.0+(G[:, i]-[at[0], at[1], 0])*[.03, .03, 0], .007, W, "beam1", 4, .8, tip=False)
-    craft.rope(m, [at, at-[0, 0, .1]], .008, S, sides=4, tail=False)
+    craft.rope(m, [at+[0, 0, .30], at-[0, 0, .1]], .009, S, sides=4, tail=False)
     return at-[0, 0, h*.5+.08]
 
 

@@ -60,6 +60,7 @@ def item(r, worth, size):
 def check(city, root=ROOT):
     worth = {r['id']: r for r in lines(root/F/'worth.jsonl')}
     held = HANGS | set(worth) | set(json.loads((root/F/'held.json').read_text(encoding='utf-8'))['things']) | {r['id'] for r in lines(root/F/'measures.jsonl')}
+    if (root/F/'books.jsonl').is_file(): held |= {r['id'] for r in lines(root/F/'books.jsonl')}
     size = {r['id']: max(h-l for l, h in zip(r['lo'], r['hi'])) for r in lines(root/F/'measures.jsonl')}
     new, out = set(), []
     for f in sorted((root/'kits').glob('*/items.json')):

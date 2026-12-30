@@ -33,7 +33,13 @@ def spin(a):
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.]])
 
 
+BOOKS = {r["title"].lower(): r["id"] for r in map(json.loads, (HERE.parents[1]/"kits"/"core"/"furnish"/"books.jsonl").read_text(encoding="utf-8").splitlines())}
+
+
 def held_id(name):
+    """The id of a held thing by its name, or of a real book as `book: its title`."""
+    if name.startswith("book: "):
+        return BOOKS[name[6:].lower()]
     got = [k for k, v in HELD.items() if v["name"].lower() == name.lower()]
     if not got:
         raise SystemExit(f"no held thing is called {name}")

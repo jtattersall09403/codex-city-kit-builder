@@ -147,7 +147,7 @@ def lee(s):
     S.reserve("crate", "store", -1.6, 1.5, math.pi, (.65, .5, .4))
     S.reserve("chest", "chest", -2.2, .2, 1.7, (.75, .52, .55))
     S.things += [it("table", "small table", "table", "he draws what he may not touch", SCHOLAR, fills="table"), it("stool", "stool", "seat", "he sits facing the fire", SCHOLAR, at="table", side="back", gap=.16), it("crate", "crate", "store", "paper, kept dry", SCHOLAR, fills="crate"),
-                 box("chest", "small chest", "household", 1, "his money and three kite-poles that he was told to leave", SCHOLAR, fills="chest"), it("drawn", "small wide basket", "store", "drawings that the wind would have", SCHOLAR, at="crate", side="left", gap=.15), goods("drawings", "table", "papers", "a letter, ink, a pen and a candle", SCHOLAR, "certificate|ink|pen|candle", "some")]
+                 box("chest", "small chest", "household", 1, "his money and three kite-poles that he was told to leave", SCHOLAR, fills="chest"), it("drawn", "small wide basket", "store", "drawings that the wind would have", SCHOLAR, at="crate", side="left", gap=.15), goods("drawings", "table", "papers", "his book on the marsh peoples, a letter, ink, a pen and a candle", SCHOLAR, "certificate|ink|pen|candle|book: Tribes of Murkmire", "some")]
     S.write((0., -1.7, 0.), "the ground between his table and his fire")
 
 
@@ -316,10 +316,16 @@ def hall():
     K.hearth(m, kitchen.at, .78, None, 4)
     M_.withy_hood(m, kitchen.at, .85, 1.95, kitchen.H-.1, 5)
     K.roots(m, kitchen, 12, 3, (.5, 1.2))
-    for i in range(7):                                      # the orange dye-root, that grew into the wall
-        t = .15+i*.09
-        p = kitchen.at+kitchen.dir(t)*(kitchen.rz(2.2)-.02)+[0, 0, 2.25]
-        F.limb(m, [p, p-kitchen.dir(t)*.10-[0, 0, .3], p-kitchen.dir(t+.1)*.05-[0, 0, .62], p-kitchen.dir(t)*.12-[0, 0, .95]], [.04, .05, .03, .006], W, "beam0", 6, (1.75, .66, .22), tip=False)
+    g = np.random.default_rng(12)
+    for i in range(9):                                      # the orange dye-root, that grew out of the wall and back into it
+        t, z, l = g.uniform(.10, .80), g.uniform(1.75, 2.45), g.uniform(.35, .95)
+        P = []
+        for k in np.linspace(0, 1, 7):
+            t += g.normal(0, .035)
+            q = kitchen.f(np.array((t % math.tau)*kitchen.R), np.array(float(np.interp(z-l*k, kitchen.z_, kitchen.v_))))
+            P.append(q-kitchen.dir(t)*(.045*math.sin(k*math.pi)-.02))
+        F.limb(m, P, np.array([.020, .042, .050, .040, .028, .016, .006])*g.uniform(.6, 1.1), W, "beam0", 6, np.array((1.75, .66, .22))*g.uniform(.75, 1.), tip=False)
+    M_.ash(m, kitchen.at, .46, 3)
     for i, t in enumerate((1.55, 1.78, 2.02)):
         K.jar(m, kitchen.at+kitchen.dir(t)*2.62, .85-.12*i, .28-.03*i, i % 2, i, i != 1)
     M_.pegs(m, kitchen, -1.75, 1.55, 1.6, "bhnhb", 3)
@@ -402,7 +408,7 @@ def hall():
     R.fill("case", CASE, [("bowls", "bowl|bowl"), ("bottles, most of them empty", "bottle|bottle"), ("a mortar and a bottle", "mortar|bottle|beaker"), ("linen and a beaker", "beaker|bowl"), ("a dish and herbs", "dish|herb"), ("small bottles in a row", "bottle|beaker|bottle")], WHO)
     R.top("bench-l", B1[1][0], B1[1][1], (.8, .30, .5))
     R.top("bench-r", B2[1][0], B2[1][1], (.8, .30, .5))
-    R.things += [goods("l-bench", "bench-l", "household", "toys, left in a row", "free", "doll turtle|doll|doll spriggan|flute", "full"), goods("l-bench-2", "bench-r", "papers", "schoolbooks, swollen with damp", "free", "book|book|chart|book", "full")]
+    R.things += [goods("l-bench", "bench-l", "household", "toys, left in a row", "free", "doll turtle|doll|doll spriggan|flute", "full"), goods("l-bench-2", "bench-r", "papers", "schoolbooks, swollen with damp", "free", "book: A Children's Anuad|book: Yellow Book of Riddles|chart|book: How Hackwing Got Her Tail", "full")]
     for i, (p, a, size) in enumerate(A):
         R.top(f"shelf-{i}", p, a, size)
     # light: three pipes of day, the herb-woman's lamps, the hearth is cold

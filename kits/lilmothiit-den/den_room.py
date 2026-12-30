@@ -184,15 +184,47 @@ def garland(m, a, b, sag=.3, n=7, size=.30, seed=0):
 
 
 def weed(m, p, o, seed=0):
-    """Weed and root hair hanging wet off stone from one joint: strands of all lengths, no two alike."""
+    """Weed and root hair hanging wet off stone from one joint: single strands of all lengths, each lying on the stone, clotted together at their heads."""
     g = np.random.default_rng(seed)
     p, o = np.asarray(p, float), np.asarray(o, float)
     s = np.array([o[1], -o[0], 0.])
-    for i in range(5):
-        x, l, w = g.normal(0, .16), g.uniform(.14, .62), g.uniform(.05, .11)
-        q = p+s*x+o*(.012+.012*i)-[0, 0, abs(x)*.35]
-        cliff.card(m, q-s*w, q+s*w, -np.array([0, 0, l])+s*g.normal(0, .06), "beard", col=np.array((.46, .56, .30))*g.uniform(.7, 1.2), N=o+[0, 0, .4], bow=.03)
-    F.limb(m, [p+s*.1*k+o*.02-[0, 0, .03*abs(k)] for k in (-2, -1, 0, 1, 2)], [.008, .02, .026, .02, .008], W, "beam0", 5, (.62, .66, .42), tip=False)
+    for i in range(13):
+        x, l = g.normal(0, .13), g.uniform(.12, .70)*g.uniform(.5, 1)
+        q = p+s*x-[0, 0, abs(x)*.4]
+        P = [q+s*.02*math.sin(t*7+i)*t+o*(.012+.010*(i % 3)+.012*math.sin(t*5+i))-[0, 0, l*t] for t in np.linspace(0, 1, 5)]
+        F.limb(m, P, np.linspace(g.uniform(.010, .022), .003, 5), S, "bark", 4, np.array((.34, .50, .20))*g.uniform(.6, 1.35), tip=False)
+    F.limb(m, [p+s*.09*k+o*.015-[0, 0, .03*abs(k)] for k in (-2, -1, 0, 1, 2)], [.010, .030, .040, .028, .010], S, "bark", 6, (.36, .46, .22), tip=False)
+
+
+def ash(m, at, r=.45, seed=0):
+    """What an old fire leaves in its pit: a grey heap, clinker, and the ends of burnt wood."""
+    from den_green import boulder
+    g = np.random.default_rng(seed)
+    at = np.asarray(at, float)
+    boulder(m, at+[0, 0, .03], r, seed, .20, (.62, .60, .58), 0.)
+    for i in range(16):
+        p = at+K.out(g.uniform(0, TAU))*r*g.uniform(.2, 1.05)+[0, 0, .06]
+        boulder(m, p, g.uniform(.025, .07), seed+i, .8, (.20, .18, .17) if i % 2 else (.55, .52, .50), 0.)
+    for i in range(6):
+        p, d = at+K.out(g.uniform(0, TAU))*r*g.uniform(.1, .7)+[0, 0, .10], K.out(g.uniform(0, TAU))*g.uniform(.08, .20)
+        F.limb(m, [p-d, p+d*.2+[0, 0, .015], p+d+[0, 0, .03]], [.030, .026, .012], W, "beam0", 6, np.linspace(.16, .55, 3), tip=False)
+
+
+def seams(m, c, step=.75, r=.055):
+    """The dark beds of a shell wall in relief: at each a ledge of charred shell and earth stands out, broken, so that the wall is built up of courses and not drawn."""
+    g = np.random.default_rng(c.seed)
+    E = CLAY[SHELL]
+    for v in np.arange(step, c.v_[-1]-.5, step):
+        z = float(np.interp(v, c.v_, c.z_))
+        run = []
+        for a in np.linspace(0, TAU, max(20, round(TAU*c.rz(z)/.34)))[:].tolist()+[None]:
+            ok = a is not None and g.random() > .07 and (z > 2.7 or clear(c, a, .1)) and not any(abs(math.remainder(a-q[0], TAU))*c.R < np.ptp(q[2][:, 0])/2+.1 and q[1]-.15 < z < q[1]+.8 for q in c.niches)
+            if ok:
+                run.append(c.f(np.array((a % TAU)*c.R), np.array(v+.03*math.sin(a*7)))-c.dir(a)*.012)
+            else:
+                if len(run) > 2:
+                    F.limb(m, run, r*(1+.5*np.sin(np.arange(len(run))*2.3+v*5)), E, "all", 5, (.50, .44, .38), tip=False)
+                run = []
 
 
 def hang(m, kind, at, a=0.):
@@ -561,8 +593,8 @@ def jar_mouths(m, c, turns, z=.6, r=.17, seed=0, out=.20):
         UV = np.stack(np.broadcast_arrays(np.linspace(0, .6, n)[None]+.3*i % 1, np.array([v(.12+.80*q/len(prof)) for q in range(len(prof))])[:, None]-.25*(i % 2)), -1)
         back = np.cross(G[2, 1]-G[2, 0], G[3, 0]-G[2, 0]) @ (G[2, 0]-p) < 0
         m.grid("LmGoods", G, UV, np.array([q[2] for q in prof])[:, None, None]*np.ones(G.shape)*g.uniform(.8, 1.05), True, back=bool(back))
-        T_ = np.linspace(0, TAU, 14)                        # shell and clay packed up round its shoulder
-        F.limb(m, [p+o*(.015+.02*math.sin(t*4+i))+(s*math.cos(t)+u*math.sin(t))*k*(1.06+.05*math.sin(t*5+i*2)) for t in T_], np.full(14, .042)*(1+.3*np.sin(T_*3+i)), CLAY[c.look.back] if c.look.back in CLAY else CLAY[EARTH], "all", 5, .92, tip=False, up=(0, 0, 1))
+        T_ = np.linspace(0, TAU, 10)                        # shell and clay packed up round its shoulder
+        F.limb(m, [p+o*(.015+.02*math.sin(t*4+i))+(s*math.cos(t)+u*math.sin(t))*k*(1.06+.05*math.sin(t*5+i*2)) for t in T_], np.full(10, .046)*(1+.3*np.sin(T_*3+i)), CLAY[c.look.back] if c.look.back in CLAY else CLAY[EARTH], "all", 4, .92, tip=False, up=(0, 0, 1))
         if kind == 1:
             e = p+o*out*.98
             m.poly(EARTH, [e+(s*math.cos(t)+u*math.sin(t))*k*.60 for t in (A[:-1] if np.cross(s, u) @ o > 0 else A[:-1][::-1])], None, (1.05, .95, .82))

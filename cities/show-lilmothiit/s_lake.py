@@ -357,7 +357,7 @@ def tavern():
             continue
         p = d.at+d.dir(t)*(d.rz(z)-.03)+[0, 0, z]
         q = d.side(t)*g.uniform(.2, .42)
-        K.cliff.card(m, p-q, p+q, np.array([0, 0, -g.uniform(.35, .9)]), "beard", col=(.42, .52, .30), N=-d.dir(t)+[0, 0, .4], bow=.03) if i % 3 == 0 else M_.weed(m, p, -d.dir(t), i)
+        M_.weed(m, p, -d.dir(t), i)
     # the old hearth, an island now, with what swimmers leave on it
     hq = np.array([-1.15, -1.75, 0.])
     for j, (r_, z0, z1) in enumerate(((1.02, d.at[2]-.05, -.30), (.92, -.30, .20))):
@@ -467,8 +467,8 @@ def tavern():
     X.pop()
     X += [box("c-chest", "small chest", "treasure", 3, "what the keeper finds on the old floor when the lake is low; the keeper has the key", KEEP, fills="c-chest"),
           goods("on-counter", "counter", "for sale", "beakers, a bottle and a bowl of stew", KEEP, "beaker|bottle|murkmire stew|ale", "full"), goods("on-counter-2", "counter-2", "for sale", "eel, flatbread and a chowder", KEEP, "eelfin meat cooked|saltrice flatbread|mud chowder|dish", "some"),
-          goods("on-back", "shelf-back", "for sale", "bottles, ale, bog brew and cups", KEEP, "bottle|bog brew|ale|beaker|sujamma poisoned", "full"), goods("on-1", "table-1", "kitchen", "three beakers and a candle", "free", "beaker|bowl|candle|bottle", "some"), goods("on-2", "table-2", "household", "coins, a beaker and a dagger stuck by its point", "free", "coin|beaker|iron dagger", "some"),
-          goods("on-3", "table-3", "kitchen", "one bottle, one beaker", "free", "bottle|beaker", "few"), goods("c-shelf-0", "shelf-0", "stores", "cheese and garlic, in the fox-folk's niche", KEEP, "cheese|garlic|food leek", "some"), goods("c-shelf-1", "shelf-1", "stores", "eggs and roots", KEEP, "egg|root|mushroom", "some"),
+          goods("on-back", "shelf-back", "for sale", "bottles, ale, bog brew and cups", KEEP, "bottle|bog brew|ale|beaker|sujamma poisoned|book: Cuisine of the Murkmire", "full"), goods("on-1", "table-1", "kitchen", "three beakers and a candle", "free", "beaker|bowl|candle|bottle", "some"), goods("on-2", "table-2", "household", "coins, a beaker and a dagger stuck by its point", "free", "coin|beaker|iron dagger", "some"),
+          goods("on-3", "table-3", "kitchen", "one bottle, one beaker, and a book left open on its face", "free", "bottle|beaker|book: The Poison Song, Book I", "few"), goods("c-shelf-0", "shelf-0", "stores", "cheese and garlic, in the fox-folk's niche", KEEP, "cheese|garlic|food leek", "some"), goods("c-shelf-1", "shelf-1", "stores", "eggs and roots", KEEP, "egg|root|mushroom", "some"),
           goods("c-shelf-2", "shelf-2", "offerings", "over the water, where only a swimmer reaches: a garnet that somebody left the fox", "free", "gem garnet|beaker", "few")]
     R.people = [dict(who=KEEP, at="counter", side="back", does="pours")]
     R.gives = dict(who=KEEP, before="a door over the lake", use="inn", open="by day", lock="none", gives=[dict(kind="service", what="a meal, a drink and talk", new=False, at=["counter"]), dict(kind="treasure", what="the keeper's finds", new=False, at=["c-chest"]), dict(kind="way", what="a way out under the lake", new=False, at=["door-1"])], why="a stair in a tavern's floor goes down into somebody else's house")
@@ -509,7 +509,7 @@ def half():
         z = g.uniform(1.9, 2.7)
         p = c.at+c.dir(t)*(c.rz(z)-.04)+[0, 0, z]
         q = c.side(t)*g.uniform(.15, .32)
-        K.cliff.card(m, p-q, p+q, np.array([0, 0, -g.uniform(.2, .5)]), "beard", col=(.42, .52, .30), N=-c.dir(t)+[0, 0, .4], bow=.03) if i % 3 == 0 else M_.weed(m, p, -c.dir(t), i)
+        M_.weed(m, p, -c.dir(t), i)
     B_ = []
     for i, (t, z, w_) in enumerate(((.42, 1.62, 1.35), (1.15, 1.62, 1.35), (2.02, 1.62, 1.35), (2.75, 1.62, 1.35))):
         r = math.sqrt(c.rz(z)**2-(w_/2)**2)-.03
@@ -564,7 +564,7 @@ def half():
         R.by(c, t, r, t+H, p_, w_, HIDE)
     X += [it("stool", "stool", "seat", "his own", HIDE, at="counter", side="left", gap=.15), it("rug", "rush rug", "dressing", "where hides are thrown down", HIDE, at="counter", side="front", gap=.25),
           goods("on-counter", "counter", "for sale", "a crocodile's hide, a pair of scales' worth of claws, a pen", HIDE, "crocodile pelt|swamp leviathan claws|pen|coin", "some"), goods("s0", "shelf-0", "for sale", "scales and chitin", HIDE, "slaughterfish scales|mudcrab chitin|ripper eel scales", "full"), goods("s1", "shelf-1", "for sale", "leather", HIDE, "leather|leather strips|gwar hide", "full"),
-          goods("s2", "shelf-2", "for sale", "teeth and tusks", HIDE, "tusk|lizard tooth|claw", "full"), goods("s3", "shelf-3", "tools", "a dagger, wax and a broom's head", HIDE, "iron dagger|wax|hammer", "some"), goods("s4", "shelf-4", "offerings", "a turtle's shell that is not for sale", HIDE, "turtle shell|candle", "few")]
+          goods("s2", "shelf-2", "for sale", "teeth and tusks", HIDE, "tusk|lizard tooth|claw", "full"), goods("s3", "shelf-3", "tools", "a dagger, wax and a broom's head", HIDE, "iron dagger|wax|hammer|book: Confessions Of A Khajiit Fur Trader", "some"), goods("s4", "shelf-4", "offerings", "a turtle's shell that is not for sale", HIDE, "turtle shell|candle", "few")]
     R.people = [dict(who=HIDE, at="counter", side="back", does="buys hides")]
     R.gives = dict(who=HIDE, before="half a house", use="shop", open="by day", lock="none", gives=[dict(kind="service", what="buys hides, sells leather", new=False, at=["counter"])], why="the other half fell in the lake")
     R.view("from the door", (-2.35, -.70, 1.62), (.9, 2.5, 1.45), 16)

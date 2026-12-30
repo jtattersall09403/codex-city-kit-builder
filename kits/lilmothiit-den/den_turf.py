@@ -155,11 +155,18 @@ class Hump:
             w_ = np.ptp(s[:, 0])
             X = np.array([[self.at+o_*(far-.05+d)+s_*x*w_/2*(1.+.10*d)+[0, 0, self.sink+.035-.03*d*d+.012*math.sin(x*5+d*3)] for x in np.linspace(-1, 1, 7)] for d in np.linspace(0, 1.35, 5)])
             m.grid("LmFloor", X, X[..., :2]/4, np.linspace(.6, .95, 5)[:, None, None]*np.ones(X.shape), True, back=bool(np.cross(X[0, 1]-X[0, 0], X[1, 0]-X[0, 0])[2] < 0))      # trodden earth from the door to the sill
-            for k_ in (1, -1):                              # sods stacked behind each cheek
-                for j_ in range(1, 7):
-                    p_ = A[j_] if k_ > 0 else A[len(A)-1-j_]
-                    out_ = F.unit((p_-A.mean(0))*[1, 1, 0])
-                    boulder(m, p_-o_*.20+out_*.16, .24-.012*j_, j_*3+k_+7, .8, (.52, .50, .34), .95)
+            mid_ = A.mean(0)-[0, 0, .5]                      # the sods of the cheek and the brow, thick as a man's arm is long: from the mouth's edge out and back into the mound
+            Q_ = np.array([F.unit((p_-mid_)-o_*((p_-mid_) @ o_)) for p_ in A])
+            j_ = np.arange(len(A))
+            S_ = np.array([A+Q_*(d_*(1+.18*np.sin(j_*2.3+b_*9)))[:, None]+o_*b_ for d_, b_ in ((-.02, -.03), (.16, .06), (.34, .02), (.50, -.22), (.60, -.62), (.52, -1.25))])
+            S_ += F.noise3(S_, self.seed+13, .5, 2)[..., None]*.05
+            S_[:, [0, -1], 2] -= .25
+            back_ = np.cross(S_[2, 9]-S_[2, 8], S_[3, 8]-S_[2, 8]) @ (Q_[8]+o_*.3) < 0
+            m.grid(EARTH, S_, np.stack(np.broadcast_arrays(j_[None]*.12, np.array([0, .1, .2, .33, .5, .8])[:, None]), -1), np.array([.55, .75, .85, .9, .9, .8])[:, None, None]*np.array((.62, .70, .40))*np.ones(S_.shape), True, back=bool(back_))
+            from den_green import sward as sward_
+            g_ = np.random.default_rng(self.seed+17)
+            T_ = [S_[int(g_.integers(1, 5)), int(g_.integers(1, len(A)-1))] for _ in range(46)]
+            sward_(m, T_, self.seed+18, "mixed", (.12, .34), [Q_[8]*0+F.unit(q_-mid_) for q_ in T_])
             F.limb(m, A-self.dir(a)*.03, .085+.03*np.sin(np.arange(len(A))*1.9), CLAY[EARTH], "all", 6, (.60, .58, .44), tip=False)       # the edge is a roll of sod, as thick as an arm
             c = A.mean(0)
             for i in (*range(1, 4), *range(len(A)-5, len(A)-2)):      # grass leans over it down both cheeks
@@ -193,7 +200,7 @@ class Hump:
                 if g.random() < .74 and keep.contains(shapely.Point(u, y)) and keep.contains(shapely.Point(u+w_, y)):
                     p, q = self.f(u, y), self.f(u+w_, y+g.normal(0, .03))
                     n_ = self.away(p)
-                    cliff.card(m, p+n_*.055, q+n_*.055, F.unit(np.array([0, 0, -1.])+n_*.10)*g.uniform(.13, .30), row="fringe", slide=g.uniform(0, 6), bow=.05, col=np.array((1.25, 1.15, .85))*g.uniform(.75, 1.1), N=n_+[0, 0, .5])
+                    cliff.card(m, q+n_*.055, p+n_*.055, F.unit(np.array([0, 0, -1.])+n_*.10)*g.uniform(.13, .30), row="fringe", slide=g.uniform(0, 6), bow=.05, col=np.array((1.25, 1.15, .85))*g.uniform(.75, 1.1), N=n_+[0, 0, .5])
                     if g.random() < .30:
                         F.limb(m, [p+n_*.02-[0, 0, .03], (p+q)/2+n_*.035-[0, 0, .05], q+n_*.02-[0, 0, .03]], [.015, .035, .015], CLAY_T(), "all", 5, (.62, .56, .46), tip=False)
                 u += w_*g.uniform(.9, 1.3)
@@ -232,7 +239,7 @@ class Hump:
         J = np.array([.42*(1+.5*math.sin(i*1.9)+.3*math.sin(i*.7)) for i in range(len(A))])[:, None]      # torn, not cut: the sod's own depth differs all round
         J[-1] = J[0]
         M = A-self.away(A)*.16+[0, 0, -.03]
-        F.loft(m, "LmScree", A, M, 3., (.50, .46, .38), 1, away=A.mean(0))
+        F.loft(m, EARTH, A, M, 3., (.50, .46, .38), 1, away=A.mean(0))
         F.loft(m, EARTH, M, A-self.away(A)*(.16+J), 4., (.72, .66, .58), 1, away=A.mean(0))
         c = A.mean(0)
         for i in range(len(A)-1):                           # turf hangs over the edge, and roots out of the break

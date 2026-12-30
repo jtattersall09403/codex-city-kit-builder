@@ -118,17 +118,18 @@ def scar(m, at, a, long=4., high=1.5, slope=.9, seed=0, ribs=5, spine=True, big=
         n = 6
         for i in range(n):
             x = -.62+1.24*i/(n-1)
-            c = f(x, .30+.05*math.sin(i))+o*.16
+            c = f(x, .30+.05*math.sin(i))+o*.05
             k = (1.25-.35*abs(x))*big
             craft.turned(m, c-s*.26*k, s, [(0, .13*k), (.05, .19*k), (.14, .14*k), (.30*k, .12*k), (.42*k, .18*k), (.48*k, .13*k)], B, "all", 9, OLD)
             for d in (up*.9+o*.25, o*.8-up*.1):
                 d = F.unit(d)
                 F.limb(m, [c+d*.10*k, c+d*.30*k, c+d*.46*k], [.075*k, .055*k, .022*k], B, "all", 6, np.array(OLD)*.95)
     for i in range(ribs):
-        x = -.75+1.5*(i+.5)/ribs
+        x = -.75+1.5*(i+.5+g.uniform(-.22, .22))/ribs
         c = f(x, .82)
-        r = high*.75
-        P = [c+o*(r*math.sin(q)*.75-.1)+up*(r*(math.cos(q)-1)*1.05)+s*.12*q for q in np.linspace(-.25, 2.0, 9)]
+        r = high*.75*g.uniform(.62, 1.1)
+        q1 = 2.0 if g.random() > .35 else g.uniform(.9, 1.5)    # some have snapped
+        P = [c+o*(r*math.sin(q)*.75-.1)+up*(r*(math.cos(q)-1)*1.05)+s*.12*q for q in np.linspace(-.25, q1, 9)]
         F.limb(m, P, np.linspace(.105, .03, 9)*(.5+.5*big), B, "all", 7, np.array(OLD)*np.linspace(.75, 1.05, 9)[:, None])
 
 
@@ -158,6 +159,9 @@ def shell_cliff(m, top, line, high=3.3, seed=0, lift=None, sea=(0, -1), ends=(1.
     m.grid(SCREE, A[:4], np.stack(np.broadcast_arrays(s[None]/2, up[:4, None]/2), -1), np.array([1.1, 1.12, 1.05, .90])[:, None, None]*np.ones(A[:4].shape), True, back=bool(nn < 0))
     m.grid(SHELL, A[3:], np.stack(np.broadcast_arrays(s[None]/3, A[3:, :, 2].mean(1)[:, None]/3), -1), np.array([.86, .98, 1., .92, .62])[:, None, None]*np.ones(A[3:].shape), True, back=bool(nn < 0))
     B_ = np.array([row(*q) for q in turf])
+    U = np.array([B_[0]+[0, 0, .02], B_[0]-e*.04-[0, 0, .20], (B_[0]+A[-1])/2-[0, 0, .30], A[-2]-e*.02])       # the soil under the turf, seen from below: no gap between the grass and the shell
+    U[1:3] += F.noise3(U[1:3], seed+6, .6, 2)[..., None]*.06
+    m.grid(EARTH, U, np.stack(np.broadcast_arrays(s[None]/4, np.array([0, .06, .14, .25])[:, None]), -1), np.array([.8, .7, .55, .5])[:, None, None]*np.ones(U.shape), True, back=bool(np.cross(U[0, 1]-U[0, 0], U[1, 0]-U[0, 0]) @ e < 0))
     for x0, half, back in notch:
         on = np.abs(r.P[:, 0]-x0) < half
         for i in range(4, len(turf)):

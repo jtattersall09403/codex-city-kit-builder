@@ -60,7 +60,10 @@ def sod(m, lift, box, keep, step=.8, up=.03, seed=0, mat=None, col=1.):
     N /= np.linalg.norm(N, axis=-1, keepdims=True)
     P = np.stack([gx, gy, Z], -1)
     ok = np.array([[bool(keep(a, b)) for a in X] for b in Y])
-    P[..., 2] -= np.where(ok, 0, .10)                       # its edge dips under
+    pad = np.pad(ok, 1, mode="edge")
+    near = sum(pad[1+a:pad.shape[0]-1+a, 1+b:pad.shape[1]-1+b] for a in (-1, 0, 1) for b in (-1, 0, 1))/9.      # how much of the round is grass: at its edge the skin sinks through the ground, so that the ground's own lumps draw the line
+    P[..., :2] += np.where((near < .99)[..., None], np.random.default_rng(seed+77).uniform(-.30, .30, P[..., :2].shape)*step, 0)
+    P[..., 2] = lift(P[..., 0], P[..., 1])+up*np.clip(near*2.2-1.2, -1.6, 1)+np.where(near < .99, .05*F.noise3(P, seed+5, .9, 2), 0)-np.where(ok, 0, .10)
     q = np.arange(Z.size).reshape(Z.shape)
     t = np.concatenate([np.stack([q[:-1, :-1], q[:-1, 1:], q[1:, 1:]], -1).reshape(-1, 3), np.stack([q[:-1, :-1], q[1:, 1:], q[1:, :-1]], -1).reshape(-1, 3)])
     t = t[ok.reshape(-1)[t].any(1)]
@@ -179,7 +182,7 @@ def stone_bank(m, line, h=.8, lift=None, seed=0, r=(.20, .42), into=(0, 0)):
     G = np.array([[(x+into[0]*(.10+t*h*.5), y+into[1]*(.10+t*h*.5), (float(lift(x, y)) if lift else 0.)-.1+t*(h+.12)) for x, y in L_] for t in (0., .4, .8, 1.)]+[[(x+into[0]*(.6+h*.5), y+into[1]*(.6+h*.5), (float(lift(x, y)) if lift else 0.)+h-.12) for x, y in L_]])
     G += F.noise3(G, seed, .5, 2)[..., None]*.05
     d_ = np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0]) @ np.array([-into[0], -into[1], .3])
-    m.grid("LmScree", G, np.stack(np.broadcast_arrays(S_[None]/2., np.array([0, .25, .5, .62, .95])[:, None]), -1), np.array([.45, .6, .7, .8, .9])[:, None, None]*np.array([1., .95, .8])*np.ones(G.shape), True, back=bool(d_ < 0))
+    m.grid("LmEarth", G, np.stack(np.broadcast_arrays(S_[None]/2., np.array([0, .25, .5, .62, .95])[:, None]), -1), np.array([.45, .6, .7, .8, .9])[:, None, None]*np.array([1., .95, .8])*np.ones(G.shape), True, back=bool(d_ < 0))
     for i in range(int(s[-1]*7)):                           # small ones wedged in the gaps
         t, z = g.uniform(0, s[-1]), g.uniform(0, h)
         x, y = np.interp(t, s, P[:, 0]), np.interp(t, s, P[:, 1])

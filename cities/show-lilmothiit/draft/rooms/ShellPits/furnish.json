@@ -31,7 +31,7 @@
   {"id": "basket-28", "piece": "small wide basket", "role": "store", "put": {"fills": "basket-28"}, "user": "free", "why": "beads", "pose": [6.484, 10.616, -1.5, 1.4292], "form": "ArgoniaOwn.esp:0F70F7"},
   {"id": "jar-29", "piece": "tall jar", "role": "store", "put": {"fills": "jar-29"}, "user": "free", "why": "dry", "pose": [11.149, 7.996, -1.5, 3.8124], "form": "ware:OilJar"},
   {"id": "basket-30", "piece": "deep basket", "role": "store", "put": {"fills": "basket-30"}, "user": "free", "why": "cockles", "pose": [7.401, 12.224, -1.506, 0.7792], "form": "ware:DeepBasket"},
-  {"id": "s0", "role": "goods", "put": {"on": "shelf-0"}, "goods": "stores", "owner": "free", "amount": "some", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:00000A"], "why": "a robber's bottle and two lockpicks"},
+  {"id": "s0", "role": "goods", "put": {"on": "shelf-0"}, "goods": "stores", "owner": "free", "amount": "some", "items": ["Skyrim.esm:0F2012", "Skyrim.esm:00000A", "Dragonborn.esm:028264"], "why": "a robber's bottle and two lockpicks"},
   {"id": "s1", "role": "goods", "put": {"on": "shelf-1"}, "goods": "stores", "owner": "free", "amount": "full", "items": ["Skyrim.esm:0319E3", "ArgonianLakeHouse.esl:000009", "Skyrim.esm:0318FA"], "why": "beakers of the fox-folk's"},
   {"id": "s2", "role": "goods", "put": {"on": "shelf-2"}, "goods": "offerings", "owner": "free", "amount": "few", "items": ["Skyrim.esm:063B46", "HearthFires.esm:00C1DE"], "why": "an amethyst and a doll, for whoever got well"},
   {"id": "s3", "role": "goods", "put": {"on": "shelf-3"}, "goods": "household", "owner": "free", "amount": "full", "items": ["Skyrim.esm:03199A", "ArgonianLakeHouse.esl:000009", "Skyrim.esm:0319E5"], "why": "bowls and a ladle"},

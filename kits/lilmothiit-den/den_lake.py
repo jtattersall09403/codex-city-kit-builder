@@ -526,7 +526,7 @@ def half_front(m, at, a, line, make="plank", door=None, windows=(), inner=False,
             if make == "mat":
                 cover.mat_over(m, q, S, sag=.02, fringe=.1, seed=i, out=o)
             else:
-                m.add(wares.cloth(q, K.dyes(), "eel", sag=.02, hem="raw", seed=i))
+                m.add(wares.cloth(q, K.dyes(), "hide", sag=.02, hem="raw", seed=i))
     for z in (.45, 2.05):
         w = [x for x in np.linspace(X.min(), X.max(), 80) if top(x) > z+.12]
         spans = [(w[0], w[-1])]

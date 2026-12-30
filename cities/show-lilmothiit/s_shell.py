@@ -206,6 +206,7 @@ def pits():
             M_.jar_mouths(m, c, free, 1.45, .21, i*3, .26)
             M_.jar_mouths(m, c, [t+.06 for t in free], .62, .20, i*5+1, .24)
         M_.lips(m, c, .05, SHELL, 1.05)
+        M_.seams(m, c)
         r_ = c.open
         M_.collar(m, c, r_*1.02, c.z_[-1]-.62, i, .55)
         M_.crown_day(m, c, r_*1.05)
@@ -217,13 +218,20 @@ def pits():
             for j in range(5):                              # wedged at its foot, lashed to the collar at its head
                 K.cliff_stone(m, foot+K.out(j*1.26+i)*.24-[0, 0, .02], .15+.03*(j % 3), i*7+j)
             craft.turns(m, c.at+K.out(t+math.pi)*r_*.60+[0, 0, c.z_[-1]-.42], K.side(t), .30, .30, 4, .014, K.S, up=(0, 0, 1), col=(1., .75, .5))
-        M_.drift(soft, c.at+[.25, .15, .01], (1.25, 1.3, 1.1, 1.9, 1.15)[i], (.20, .22, .10, .30, .16)[i], seed=i+2, col=(1.1, 1.08, 1.02))
+        M_.drift(soft, c.at+[.25, .15, .01] if i != 2 else c.at+c.dir(4.4)*2., (1.25, 1.3, 1.1, 1.9, 1.15)[i], (.20, .22, .10, .30, .16)[i], seed=i+2, col=(1.1, 1.08, 1.02))
         for j, t in enumerate(M_.ring_of(c, 2.2, .5, .7+i)):
             M_.drift(soft, c.at+c.dir(t)*(c.R-.35), .75+.2*(j % 2), .20, seed=i*7+j)
         for j in range(3 if i != 2 else 1):
             t = 1.1+2.1*j+i
             M_.sherds(soft, c.at+c.dir(t)*(c.R-.85), .5, 13, i*9+j)
-        M_.mats(soft, [(c.at[0]-1.1, c.at[1]+.9, .5+i, 1.6, 1.0), (c.at[0]+1.0, c.at[1]-1.3, 1.9+i, 1.4, .9)], i, c.at[2]+.02)
+        g_ = np.random.default_rng(i+90)
+        for _ in range(90):                                 # shells by themselves, where the wall sheds them and a foot kicks them
+            t, r_g = g_.uniform(0, math.tau), c.R*g_.uniform(.35, .97)**.6
+            if M_.clear(c, t, .2):
+                k = g_.uniform(.03, .085)
+                soft.lathe(SHELL, c.at+c.dir(t)*r_g+[0, 0, .03+.10*(r_g > c.R*.85)], [(k, 0.), (k*.85, k*.28), (k*.45, k*.48), (.004, k*.52)], 6, g_.uniform(.95, 1.35))
+        if i == 2:
+            M_.mats(soft, [(c.at[0]-1.1, c.at[1]+.9, .5+i, 1.6, 1.0)], i, c.at[2]+.03)
         R.here(f"Pit{i}", m, c.at, "room")
         R.here(f"SoftPit{i}", soft, c.at)
     m = Mesh()                                              # the last pit: small beds in a row
@@ -237,6 +245,7 @@ def pits():
     M_.lips(m, fox, .055)
     M_.ribs(m, fox, 6, .10, .12, .5, (.70,), seed=6)
     K.hearth(m, fox.at, .68, None, 3)
+    M_.ash(m, fox.at, .40, 5)
     M_.withy_hood(m, fox.at, .74, 1.95, fox.H-.1, 3)
     K.painting(m, fox, 1.55, .8, 2.0, 1.9, "hearth")
     M_.runners(m, fox, -.95, .95, 1.62, .42)
@@ -310,7 +319,7 @@ def pits():
     st(P[3], (2.35, "wide basket", "crab claws"), (-1.75, "tall jar", "silver, and coloured glass", "silver"), (-2.1, "wide jar", "the clan's bells and rings"), (1.95, "deep basket", "bones"), (-.5, "wide jar", "dust"), who=FREE)
     st(P[4], (2.75, "small lidded basket", "carved foxes"), (.95, "murk jar", "a sealed jar of healing paste, still good", "mix"), (0.05, "wide jar", "dust"), who=FREE)
     st(fox, (1.05, "wide basket", "driftwood"), (-.35, "firewood", "driftwood"), (3.0, "small wide basket", "beads"), (-.9, "tall jar", "dry"), (2.35, "deep basket", "cockles"), who=FREE)
-    X += [goods("s0", "shelf-0", "stores", "a robber's bottle and two lockpicks", FREE, "bottle|lockpick", "some"), goods("s1", "shelf-1", "stores", "beakers of the fox-folk's", FREE, "beaker|dish|pot", "full"), goods("s2", "shelf-2", "offerings", "an amethyst and a doll, for whoever got well", FREE, "gem amethyst|doll", "few"),
+    X += [goods("s0", "shelf-0", "stores", "a robber's bottle and two lockpicks", FREE, "bottle|lockpick|book: Confessions of a Dunmer Skooma Eater", "some"), goods("s1", "shelf-1", "stores", "beakers of the fox-folk's", FREE, "beaker|dish|pot", "full"), goods("s2", "shelf-2", "offerings", "an amethyst and a doll, for whoever got well", FREE, "gem amethyst|doll", "few"),
           goods("s3", "shelf-3", "household", "bowls and a ladle", FREE, "bowl|dish|ladle", "full"), goods("s4", "shelf-4", "offerings", "a shell with a pearl's place in it", FREE, "shell|candle", "few")]
     R.people = [dict(who=WHO, at="table", side="back", does="counts")]
     R.gives = dict(who=WHO, before="a square door in white shell", use="dungeon", open="by day", lock="none", gives=[dict(kind="goods", what="the sealed jar in the last pit", new=False, at=["mix"]), dict(kind="treasure", what="the smugglers' strongbox", new=False, at=["box"])], why="daylight falls through each pit's mouth on what is left in it")
