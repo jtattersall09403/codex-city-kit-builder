@@ -141,8 +141,8 @@
    "why": "yam and river fish",
    "pose": [
     6.55,
-    1.9,
-    0.083,
+    1.631,
+    0.053,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -328,6 +328,7 @@
    "why": "his flute and a candle",
    "items": [
     "King of the Murkmire.esp:098ECC",
+    "Skyrim.esm:0B9BE0",
     "Skyrim.esm:0B9BE0"
    ]
   },
@@ -342,7 +343,8 @@
    "amount": "few",
    "why": "a shell",
    "items": [
-    "King of the Murkmire.esp:0B7A9B"
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
@@ -356,7 +358,8 @@
    "amount": "few",
    "why": "a hammer-worn stone",
    "items": [
-    "Skyrim.esm:05ADA1"
+    "Skyrim.esm:05ADA1",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
@@ -370,7 +373,8 @@
    "amount": "few",
    "why": "a cup",
    "items": [
-    "ArgonianLakeHouse.esl:00000B"
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
@@ -621,7 +625,7 @@
    "why": "work clothes",
    "pose": [
     3.309,
-    4.554,
+    4.482,
     1.165,
     0.0
    ],
@@ -640,7 +644,7 @@
    "why": "line for the sledges",
    "pose": [
     6.086,
-    4.584,
+    4.52,
     1.549,
     0.0
    ],

@@ -68,8 +68,8 @@
    "why": "the hamlet's one pot",
    "pose": [
     -16.825,
-    3.5,
-    5.011,
+    3.231,
+    4.981,
     3.1416
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -131,9 +131,9 @@
     "_ResourcePack.esl:00011A",
     "_ResourcePack.esl:000118"
    ],
-   "wide": 1.3,
+   "wide": 1.15,
    "pose": [
-    -9.762,
+    -9.714,
     5.416,
     4.928,
     0.0
@@ -457,6 +457,25 @@
     4.7124
    ],
    "form": "Here There Be Monsters - Curse of Cipactli.esp:468B26"
+  },
+  {
+   "id": "board-s",
+   "piece": "plate rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.8,
+    "height": 1.75
+   },
+   "why": "the hamlet's plates",
+   "pose": [
+    -9.894,
+    5.7,
+    6.422,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70DA"
   }
  ],
  "left_free": [

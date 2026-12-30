@@ -126,6 +126,62 @@
     0.0
    ],
    "form": "ware:OilJar"
+  },
+  {
+   "id": "crate",
+   "piece": "stack of crates",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.46
+   },
+   "why": "cut tiles in straw",
+   "pose": [
+    4.93,
+    11.575,
+    -3.05,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70C0"
+  },
+  {
+   "id": "cloaks",
+   "piece": "cloak pegs",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.42,
+    "height": 1.75
+   },
+   "why": "work clothes",
+   "pose": [
+    4.261,
+    11.523,
+    -1.885,
+    0.0
+   ],
+   "form": "ware:CloakRail"
+  },
+  {
+   "id": "board",
+   "piece": "mason's tool board",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.16,
+    "height": 1.8
+   },
+   "why": "picks and wedges for sale",
+   "pose": [
+    0.162,
+    11.619,
+    -1.558,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70EF"
   }
  ],
  "left_free": [

@@ -374,7 +374,11 @@
     "ArgonianLakeHouse.esl:000009",
     "King of the Murkmire.esp:19DFC8",
     "Skyrim.esm:01397E",
-    "Skyrim.esm:02C35A"
+    "Skyrim.esm:02C35A",
+    "Skyrim.esm:0B9BE0",
+    "Skyrim.esm:03199A",
+    "Skyrim.esm:065C98",
+    "Skyrim.esm:0F2012"
    ]
   },
   {
@@ -405,7 +409,8 @@
    "items": [
     "ArgonianLakeHouse.esl:000009",
     "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:00000C"
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
@@ -450,7 +455,8 @@
    "why": "cups and a bowl",
    "items": [
     "ArgonianLakeHouse.esl:00000B",
-    "ArgonianLakeHouse.esl:00000C"
+    "ArgonianLakeHouse.esl:00000C",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
@@ -770,6 +776,25 @@
     -3.95,
     3.1416
    ]
+  },
+  {
+   "id": "map-2",
+   "piece": "small wall map",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:B",
+    "along": 0.6,
+    "height": 1.7
+   },
+   "why": "the shoals round the light, with the wrecks marked",
+   "pose": [
+    4.296,
+    7.278,
+    -2.589,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70F5"
   }
  ],
  "left_free": [

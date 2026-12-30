@@ -166,9 +166,9 @@
    },
    "why": "the evening lamp",
    "pose": [
-    3.84,
+    3.997,
     1.756,
-    2.126,
+    1.981,
     0.0
    ],
    "form": "King of the Murkmire.esp:0CC2AD"
@@ -227,9 +227,9 @@
     "_ResourcePack.esl:00011A",
     "_ResourcePack.esl:000118"
    ],
-   "wide": 1.3,
+   "wide": 1.15,
    "pose": [
-    8.015,
+    8.081,
     5.49,
     0.0,
     0.0
@@ -264,10 +264,10 @@
    },
    "why": "meal",
    "pose": [
-    8.703,
-    1.124,
+    8.707,
+    1.133,
     0.0,
-    4.7425
+    4.7124
    ],
    "form": "Skyrim.esm:10E886"
   },
@@ -276,16 +276,16 @@
    "piece": "deep basket",
    "role": "store",
    "put": {
-    "against": "e",
+    "against": "s",
     "in": "zone:A",
-    "along": 0.08
+    "along": 0.62
    },
    "why": "wedges of dry wood",
    "pose": [
-    8.87,
-    5.185,
+    3.536,
+    0.314,
     0.0,
-    4.743
+    3.1416
    ],
    "form": "ware:DeepBasket"
   },
@@ -437,8 +437,8 @@
    },
    "why": "wedges, picks and saws in order",
    "pose": [
-    2.76,
-    0.208,
+    2.758,
+    0.209,
     1.342,
     3.1416
    ],
@@ -451,14 +451,14 @@
    "put": {
     "against": "e",
     "in": "zone:A",
-    "along": 0.985
+    "along": 0.97
    },
    "why": "the steel he trains in",
    "pose": [
-    8.902,
-    0.483,
+    8.823,
+    5.23,
     0.0,
-    4.7124
+    4.6588
    ],
    "form": "SolsthDungeonPack.esp:165CD5"
   },
@@ -492,7 +492,7 @@
    },
    "why": "what he takes off at night",
    "pose": [
-    8.98,
+    8.986,
     1.715,
     0.0,
     4.7124

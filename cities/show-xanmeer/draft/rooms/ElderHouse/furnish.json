@@ -108,8 +108,8 @@
    "why": "fern and egg",
    "pose": [
     5.6,
-    2.35,
-    0.083,
+    2.081,
+    0.053,
     0.0
    ],
    "form": "King of the Murkmire.esp:1AD601"
@@ -285,32 +285,6 @@
    "form": "King of the Murkmire.esp:0C1E5C"
   },
   {
-   "id": "jars",
-   "role": "goods",
-   "put": {
-    "against": "e",
-    "in": "zone:A",
-    "along": 0.96
-   },
-   "goods": "stores",
-   "owner": "the household",
-   "amount": "full",
-   "why": "herbs in oil",
-   "items": [
-    "_ResourcePack.esl:000118",
-    "_ResourcePack.esl:000119",
-    "_ResourcePack.esl:00011A",
-    "_ResourcePack.esl:000118"
-   ],
-   "wide": 1.3,
-   "pose": [
-    10.97,
-    0.795,
-    0.0,
-    4.7124
-   ]
-  },
-  {
    "id": "basket",
    "piece": "lidded basket",
    "role": "store",
@@ -362,7 +336,12 @@
     "ArgonianLakeHouse.esl:00000B",
     "Skyrim.esm:0319E4",
     "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
-    "King of the Murkmire.esp:1AD5D1"
+    "King of the Murkmire.esp:1AD5D1",
+    "Skyrim.esm:063B43",
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
+    "Skyrim.esm:0B9BE0",
+    "HearthFires.esm:00C1DE"
    ]
   },
   {
@@ -392,7 +371,10 @@
    "items": [
     "Here There Be Monsters - Curse of Cipactli.esp:0B8A8C",
     "Here There Be Monsters - Curse of Cipactli.esp:0BDBA4",
-    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F"
+    "Here There Be Monsters - Curse of Cipactli.esp:0B8A8F",
+    "Skyrim.esm:0B9BE0",
+    "King of the Murkmire.esp:19DFC9",
+    "King of the Murkmire.esp:0B7A9B"
    ]
   },
   {
@@ -408,7 +390,9 @@
    "items": [
     "ArgonianLakeHouse.esl:00000C",
     "Skyrim.esm:034D2C",
-    "ArgonianLakeHouse.esl:000009"
+    "ArgonianLakeHouse.esl:000009",
+    "Skyrim.esm:0319E4",
+    "Skyrim.esm:0B9BE0"
    ]
   },
   {
