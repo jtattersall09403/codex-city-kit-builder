@@ -1803,12 +1803,12 @@
   "model": "Argonia\\Velothi\\ARGVsSplitDome.nif",
   "sig": "STAT",
   "obnd": [
-   -581,
-   -581,
+   -544,
+   -544,
    -67,
    515,
-   581,
-   444
+   544,
+   427
   ]
  },
  "ARGVsSplitRoot": {
@@ -1888,11 +1888,11 @@
   "sig": "STAT",
   "obnd": [
    434,
-   -103,
+   -97,
    -7,
    770,
-   68,
-   275
+   62,
+   48
   ]
  },
  "ARGVsMoundBed": {
@@ -1911,12 +1911,12 @@
   "model": "Argonia\\Velothi\\ARGVsMoundCheek0.nif",
   "sig": "STAT",
   "obnd": [
+   -5,
+   -7,
    0,
-   0,
-   0,
-   497,
-   85,
-   320
+   500,
+   92,
+   333
   ]
  },
  "ARGVsMoundFall0": {
@@ -1935,12 +1935,12 @@
   "model": "Argonia\\Velothi\\ARGVsMoundCheek1.nif",
   "sig": "STAT",
   "obnd": [
+   -3,
+   -7,
    0,
-   0,
-   0,
-   497,
-   85,
-   320
+   502,
+   93,
+   333
   ]
  },
  "ARGVsMoundFall1": {
@@ -2139,12 +2139,12 @@
   "model": "Argonia\\Velothi\\ARGVsBankRoot.nif",
   "sig": "STAT",
   "obnd": [
-   -161,
-   -51,
-   -16,
-   147,
-   75,
-   175
+   -184,
+   -76,
+   -30,
+   172,
+   86,
+   111
   ]
  },
  "ARGVsLampStar21Upright": {
@@ -2381,7 +2381,7 @@
   "obnd": [
    -75,
    -29,
-   -129,
+   -128,
    75,
    26,
    7
@@ -2499,12 +2499,12 @@
   "model": "Argonia\\Velothi\\ARGVsDralasFringe.nif",
   "sig": "STAT",
   "obnd": [
-   -47,
-   -21,
+   -37,
+   -10,
    -40,
-   47,
-   26,
-   7
+   37,
+   2,
+   4
   ]
  }
 }

@@ -39,6 +39,7 @@ An inn has 3 fires, 30 candle fixtures, 6 plain lights and 1 or 2 that cast shad
 | `width` | Metres across the bed, inside the rim. It sets the size of the flame. The check gives the widths Skyrim uses for each kind |
 | `light` | `true`. Or `false` with `why`: six lights already reach the spot, or a neighbour lights it |
 | `light_at` | Only where the light must stand somewhere else, such as before the mouth of a recess |
+| `colour` | Optional for a lantern behind coloured glass. Give three RGB channels from 0 to 1, such as `[1, .2, .1]` for ruby. At least one must be positive. The preview scales the brightest channel to 1 before converting to linear light. Set the tint here and the glow of the glass on its sheet. |
 | `shadow` | `true` for the hearth of a room. Four at most to a spot |
 | `own_logs` | `true` where your model has logs |
 | `out` | A torch only: `[x, y]`, the way it stands out from its wall |

@@ -19,7 +19,7 @@ def founders(s):
            "velothi/founders", kind="inside")
     # The chain enters the solid crown at 3.40 + 2.65 sin(1.45).
     r.lamp("first-star", "star", 0., 0., 6.04, drop=3.2, upright=True, colour=(1., .72, .39))
-    r.put("DralasSilk", lambda: M.banner(1.54, 1.83, torn=True), 0., radius, 0., 3.24)
+    r.put("DralasSilk", lambda: M.banner(1.54, 1.83, torn=True, frayed=True), 0., radius, 0., 3.24)
     for side in (-1, 1):
         r.lamp(f"ruby-{side}", "bracket", side*1.17, radius, 3.04, colour=(1., .34, .16), light=False, why="one lamp over the table lights both tablets and silk")
 
@@ -31,7 +31,7 @@ def founders(s):
 
     r.put("DralasTable", lambda: M.slab(2.76, 1.32, .71), 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
-    r.put("DralasFringe", lambda: M.banner(.75, .56, torn=True), 0., -.58, 0., .61)
+    r.put("DralasFringe", lambda: M.banner(.75, .56), 0., -.58, 0., .61)
     for key, x in (("west-cup", -.91), ("east-cup", .91)):
         r.top(key, x, 0., .71, math.pi, (.82, 1.14, .72), "glazed bowl|ash salts|coin",
               "household", "a bowl for each shore, with ash and the fare for the crossing", amount="few")
@@ -47,13 +47,28 @@ def founders(s):
         ("healer", "nightshade|glazed pot|ash salts|beaker", "his medicines in a glazed pot"),
         ("child", "doll|shell|book|apple", "a shell and a doll that came all the way from home"),
     )
-    for i, (person, gifts, why) in zip((1, 2, 3, 5, 6, 7), bequests):
+    # The two local stone cases are .44 x .69 and .38 x .86. Keep each
+    # beside its own beaker, with the smaller ones pulled towards the lip.
+    cases = (
+        (1, "XanmeerResources.esp:000049", .38, .36),
+        (2, None, .51, .55),
+        (3, "XanmeerResources.esp:000048", .32, .31),
+        (5, None, .55, .41),
+        (6, "XanmeerResources.esp:000049", .46, .58),
+        (7, "XanmeerResources.esp:000048", .35, .42),
+    )
+    for (i, stone, offset, depth), (person, gifts, why) in zip(cases, bequests):
         a = i*math.pi/4
         c, t = math.cos(a), math.sin(a)
         x, y = (radius+.48)*t, -(radius+.48)*c
         side = 1 if i < 4 else -1
-        r.stand(person+"-urn", "woven urn", x+side*.52*c, y+side*.52*t, a,
-                why=f"the {person}’s ashes, tied into a travelling case", z=.28)
+        ux = (radius+depth)*t + side*offset*c
+        uy = -(radius+depth)*c + side*offset*t
+        if stone:
+            r.hold(person+"-urn", stone, ux, uy, .28, a, f"the {person}’s ashes in a local stone jar")
+        else:
+            r.stand(person+"-urn", "woven urn", ux, uy, a,
+                    why=f"the {person}’s ashes, tied into a travelling case", z=.28)
         r.top(person+"-foot", x-side*.49*c, y-side*.49*t, .28, a, (.91, .8, .94),
               "beaker|bowl|nightshade" if i%2 else "beaker|ash salts|apple|bowl", "household",
               "the family’s fresh offering beside the funeral beaker", amount="some")

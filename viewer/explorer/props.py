@@ -222,7 +222,7 @@ def cupboard(k, i, W=1.05, D=.46, H=1.5):
         x0, x1 = sorted((s*.012, s*(W/2-.05))); k.board(x0, x1, -D/2, -D/2+.02, .14, H-.10, 'paint'); k.board(x0+.05, x1-.05, -D/2-.012, -D/2, .22, H-.18, 'board1', .85); k.turned((s*.05, -D/2, H*.52), (0, -1, 0), [(0, .012), (.02, .016), (.03, .010)], 'strap', 7, BRASS, grain=False)
 @kind('chest strongbox coffer trunk container')
 def chest(k, i, W=.95, D=.52, H=.55):
-    k.board(-W/2, W/2, -D/2, D/2, .03, H*.62, 'board0'); A = np.linspace(0, math.pi, 8); S = k.S; G = np.array([[(x, -math.cos(a)*D/2*1.01, H*.62+math.sin(a)*H*.38) for x in (-W/2, W/2)] for a in A]); k.m.grid(S.mat, G, np.stack((G[..., 0]/S.metres, S.v('board1', np.abs((np.repeat(A[:, None], 2, 1)*D/2/S.tall('board1')) % 2-1))), -1), k.tone(1.), True, flip=True)
+    k.board(-W/2, W/2, -D/2, D/2, .03, H*.62, 'board0'); A = np.linspace(0, math.pi, 8); S = k.S; G = np.array([[(x, -math.cos(a)*D/2*1.01, H*.62+math.sin(a)*H*.38) for x in (-W/2, W/2)] for a in A]); k.m.grid(S.mat, G, np.stack((G[..., 0]/S.metres, S.v('board1', np.abs((np.repeat(A[:, None], 2, 1)*D/2/S.tall('board1')) % 2-1))), -1), k.tone(1.), True)
     for s in (-1, 1): E = np.array([(s*W/2, *q[0][1:]) for q in G]); k.cap(E, np.array((s, 0, 0.)), 'board1', .85)
     for x in (-W*.34, W*.34): k.round([(x, -D/2-.003, .03), (x, -D/2-.003, H*.62)]+[(x, -math.cos(a)*(D/2+.006), H*.62+math.sin(a)*(H*.38+.006)) for a in A]+[(x, D/2+.003, .03)], .020, 'strap', 4, IRON, (False, False), .35)
     k.board(-.05, .05, -D/2-.022, -D/2, H*.50, H*.70, 'strap', BRASS, .003); k.board(-W/2-.01, W/2+.01, -D/2-.01, D/2+.01, 0, .05, 'board1', .8)

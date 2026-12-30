@@ -25,15 +25,16 @@ def east():
     s.put("OfferingBowl",lambda:M.bowl(.43,.75),7.19,1.67,0,z+.82)
     s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl")
     s.door("velothi/mound","AshWalk",7.16,-2.15,z,P/2,says="the ship door",out=1.6)
-    s.put("Pilgrim",lambda:W.paving([(6.1,-4.3),(12,-4.3),(19,-3.1),(19,.7),(13,3.5),(6.1,3.5)],z,seed=14,gone=.022,thick=.59),0,0,0)
+    s.put("Pilgrim",lambda:W.paving([(6.1,-4.3),(12,-4.3),(19,-3.1),(19,.7),(13,3.5),(6.1,3.5)],z,seed=14,gone=0,thick=.59),0,0,0)
     def ash(x,y):
         ripple=.065*np.sin(6*x+3*y)+.074*np.sin(12*y-x)
         run=y+.22+.11*np.sin(x*2.7)
         foot=.94*np.exp(-(run*1.53)**2-((x-7.72)/1.76)**2)
         tail=.29*np.exp(-((y+.62)*2.7)**2-((x-9.13)/1.27)**2)
         spill=3.04*np.exp(-((y+.22+ripple*.35)*4.73)**2-((x-7.42)/.43)**2)
-        return np.maximum(-.1,foot+tail+spill+ripple*.44+.049*np.sin(17*x-10*y)-.058)
-    s.put("Powder",lambda:H.drift([(6.2,-1.45),(11,-1.45),(11,.96),(6.2,.96)],ash,cell=.086,solid=False,grit=450),0,0,0,z+.012)
+        edge=np.minimum(.96-y,y+1.45)
+        return np.maximum(-.1,np.minimum(edge*.65-.10,foot+tail+spill+ripple*.44+.049*np.sin(17*x-10*y)-.058))
+    s.put("Powder",lambda:H.drift([(6.2,-1.45),(11,-1.45),(11,.96),(6.2,.96)],ash,cell=.075,solid=False,grit=450),0,0,0,z+.012)
     s.put("MoundBed",lambda:W.run(8.3,4.67,thick=2.56,cap=False),6.32,-4.35,P/2,1.)
     for i,side in enumerate((-1,1)):
         yy=4.03*side+.32
@@ -41,7 +42,7 @@ def east():
             top=[(x,h) for a,b,h in [(0.,1.,4.56),(1.,2.3,3.9),(2.3,3.8,2.89),(3.8,5.25,1.91),(5.25,7.1,.86)] for x in (a,b)]
             if reverse:
                 top=[(7.1-x,h) for x,h in reversed(top)]
-            return W.run(7.1,4.56,thick=1.12,top=top,cap=False)
+            return W.run(7.1,4.56,thick=1.12,top=top,coping=True)
         s.put(f"MoundCheek{i}",cheek,7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put("MoundFall"+str(i),lambda i=i:W.fall(.9,9,10+i),13.16,-yy*.84,.83*i,z-.09)
     for i,(x,y) in enumerate([(-6,5),(4,-7)]):
@@ -52,7 +53,7 @@ def east():
         a=rng.uniform(-P,P)
         d=rng.uniform(7.9,34)
         x,y=d*math.cos(a),d*math.sin(a)
-        if x>0 and -5.2<y<4.7 and x<26:
+        if (0<x<26 and -5.2<y<4.7) or math.hypot(x+15,y-10)<5 or math.hypot(x-11,y+14)<5:
             continue
         kind,lo,hi=[("fern",.48,1.55),("banana",3,6),("tree",8,15),("flowering",.64,1.45)][j%4 if d>13 else j%2*3]
         s.plants.append(dict(id=f"mound-{j}",kind=kind,at=[70*x,70*(y+260),70*s.g(x,y)],turn=a,tall=rng.uniform(lo,hi)))
@@ -121,7 +122,10 @@ def street():
                                          (-1,13.92,.34,.12),(1,13.43,.48,-.14),(-1,17.38,.02,-.2),
                                          (1,17.2,.03,.29),(-1,20.86,0,.17),(1,20.68,0,-.18)]):
         x=sign*2.58
-        r.put(f"StreetTomb{i}",lambda i=i,angle=angle,sign=sign:B.leaning(angle,dressed=True,lantern=-sign,seed=i,h=1.61+.1*(i%3),w=1.32,open_=i==0,sunk=.72),x,y,sign*P/2,h)
+        grave=lambda i=i,angle=angle,sign=sign:B.leaning(angle,dressed=True,lantern=-sign,seed=i,h=1.61+.1*(i%3),w=1.32,open_=i==0,sunk=.72)
+        if i>=3:
+            grave=V.tide(grave,h-r.water,seed=i,inland=True)
+        r.put(f"StreetTomb{i}",grave,x,y,sign*P/2,h)
         q=(1.61+.1*(i%3))*.72-.28
         r.fire(f"ruby-{i}","lantern",(x+sign*(.34*math.cos(angle)+q*math.sin(angle)),y-1.43,h+q*math.cos(angle)-.34*math.sin(angle)),None,f"StreetTomb{i}",light=i in (3,6),colour=(1.,.16,.05),why="the stars light the graves")
     r.top("opened",-2.58,5,1.77,-P/2,(1.86,.74,.68),"beaker|bowl|coin|chitin plate","household","the half-cleared burial","the family","full")
@@ -131,7 +135,7 @@ def street():
                 q["position"][1]=20.
                 q["extent"]=[.86,.75,.64]
             r.goods("g-"+q["id"],"household","what the tide leaves in the shelf","beaker|old velothi ingot|bowl|nightshade",on=q["id"],amount="full")
-    r.stand("robbery","fine chest",-3.44,2.88,-P/2,"container","the first sale of the day",z=1.15,contents="household",lock=1)
+    r.stand("robbery","dunmer box",-3.44,2.88,-P/2,"container","the first sale of the day",z=1.15,contents="household",lock=1)
     r.stand("bag","tied sack",-3.52,1.59,.4,why="the new beakers",z=1.15)
     r.stand("pail","ashlander basket",-2.4,1.4,.25,why="ash to sift",z=1.15)
     r.stand("tools","small crate",2.45,2.4,.17,why="wrapped chisels",z=1.15)

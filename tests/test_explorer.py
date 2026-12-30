@@ -32,3 +32,14 @@ def test_doors_join_by_partner_both_ways():
 def test_a_scene_in_its_own_metres_is_moved_to_the_citys():
     S = dict(centre=[0, 4], start=[1, 2, 3, 90], views=[dict(eye=[0, 0, 1], look=[0, 1, 1]), dict(room='R', eye=[0, 0, 1], look=[0, 1, 1])]); q = pack.moved(dict(S, at=[180, 0]))
     assert q['centre'] == [180, 4] and q['start'] == [181, 2, 3, 90] and q['views'][0]['eye'] == [180, 0, 1] and q['views'][1]['eye'] == [0, 0, 1] and pack.moved(S) is S
+
+
+def test_chest_lid_faces_out_under_the_hoops():
+    k = props.K('dun')
+    k.n = 5
+    props.chest(k, 0)
+    p = np.concatenate([q[0] for q in k.m.merged().values()])
+    lid = p[(np.ptp(p[..., 0], axis=1) > .9) & (p[..., 2].mean(axis=1) > .55*.62)]
+    assert len(lid) == 14
+    normals = np.cross(lid[:, 1]-lid[:, 0], lid[:, 2]-lid[:, 0])
+    assert np.all(normals[:, 2] > 0)

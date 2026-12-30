@@ -1,42 +1,33 @@
-# Building in Velothi stone
+# Velothi stone
 
-Put this directory on the Python path. Work in metres, Z up, angles counterclockwise in radians. A single maker returns a mesh. A tower or hall returns a dictionary of makers and a list of placements (key, x, y, turn, z). Give a changed finish a distinct prefix when sharing a dictionary.
+Put this directory on the Python path. Use metres, Z up and counterclockwise radians. A single piece returns a mesh. A stack or hall returns makers by key and placements in the order key, x, y, turn, z. Give each finish a distinct prefix.
 
 ```python
-import vs_stock as S, vs_tower as T, vs_hall as H, vs_made as M, vs_set as V
+import vs_stock as S, vs_tower as T, vs_hall as H, vs_made as M
+import vs_set as V, vs_wall as W, vs_tomb as B, vs_root as R
+from vs_furnish import furnish
 
 house = T.stack("West", 8., ["AAAA", "SSSS", "WDAA", "SASA"], "shells")
 makers, refs = V.finish("Wet", house, {S.WALL: (.68, .76, .70)})
 cloth = V.part(M.banner, 1.25, 6.8, torn=True, colours={S.CLOTH: (.9, .72, .6)})
 passage = H.hall("Urns", "pu tt ap", 7.4, "open", "altar")
+supper = furnish("HighHome", seed=17, groups=["window", "pantry"])
 ```
 
-## Joining the parts
+## Joints
 
-* Read tower letters south, east, north, west. A is blind, S a slit, W a window, D a door, N a niche, P plain. Each 4 m rise costs .4 m of width. At the third floor of an 8 m tower the lip sits 3.6 m from the centre. Add the leaf and its paired destination yourself. Check both approaches to the opening. Use a landing before a sagging plank or stone span.
-* Hall pairs read west then east, advancing 3 m north. Widths are 5, 7.4 and 9 m. Use p for blind, u for urns, t for tombs, a for ash, w for panels, d for a door, o for open, b for a breach and g for glass. Call H.shelf_tops before filling a ledge. Its closed neighbour can look inviting on plan.
-* Use the maker's dimensions for occupied parts. V.part also scales a fragment, including its collision. Keep steps and doorways at walking scale. Bound drifts within the paving and run their edges below the support. Give a hanging lamp its measured M.LIGHT offset, a single flame row and the glass colour.
+* Tower letters run south, east, north, west. A is blind, S a slit, W a window, D a door, N a niche, P plain. Each 4 m rise costs .4 m of width. At the third floor of an 8 m tower the lip sits 3.6 m from the centre. Pair up and down flights at the same inside width. Match entered windows to glass bays.
+* Hall pairs read west then east, advancing 3 m north. Widths are 5, 7.4 and 9 m. Use p for blind, u for urns, t for tombs, a for ash, w for panels, d for a door, o for open, b for a breach and g for glass. Check H.shelf_tops before filling a ledge.
+* Start walls at their left end facing −y. For a stepped return use W.run with two top points per level and coping=True. V.part scales a fragment and its collision. Preserve walking dimensions. Give each lamp its M.LIGHT offset and a flame row. Use upright=True for stars seen along an aisle.
 
-## Choosing the contents
+## Outlines to borrow
 
-Call `vs_furnish.furnish("HighHome", seed=17, groups=["window", "pantry"])` for part of a house. Omit groups for the whole space. A seed chooses optional bundles within each habit and preserves the shelf or table that each bundle needs. Use `complete=True` to inspect every choice. The plan contains measures, item references and colours. Place it around the actual door swings, windows and routes, then rerun the furnishing solver.
+* **Balormaak** faces two files of towers across a stepped block. Allow a landing between a tower lip and the sloping planks. Take HighHome above, HarnessHall below and StreetCamp for the hired men.
+* **Bala Karag** rises from roof to door across the sea. At 17.5 m centres start T.span 3.5 m beyond the first centre and run it 10.15 m, seating .15 m into the threshold. Use an open terrace head. The path has no parapet. Take FirstTomb for an ash pit, SecondTomb for a shrine and Catchers at the foot.
+* **Ald Sethan** has a river tower on each bank. Give each salt line its own V.tide maker with z measured above water. Carry BarredHall below the river with H.well_bay under a separate water level. Ovezza can repeat short spans on W.pier along a quay.
+* **Dralas Tomb** sinks B.shell and R.crown on one centre with the same crack angle. Set B.niche beside the ship front, with gifts at .82 m. Raise H.drift above the water in a nine-metre hall. Put R.breach halfway along a broken bay. B.leaning takes the measures of B.low. Turn the lamp centre with the grave. Use V.tide with inland=True on submerged burials to keep the masonry free from marine crust. Use Mound, AshWalk and Founders in succession.
+* **Maren Tomb** stacks four lines of B.front on cliff ledges. Break the ledges between storeys. Borrow the offerings and plank crossings. The cliff and the route up it belong to the place.
 
-The driver's house offers a supper below, chests and a bed above. Balormaak can take the high threshold and stair together. At Kaochalit the upper floor alone can survive above a break in the lower courses. Use HarnessHall for the drivers' rigging, tally desk and disturbed burial, and StreetCamp for the hired men's stores and fire at Bala Karag. Supply each household's names, keys, locks, goods worth stealing and destinations locally.
+## What stays local
 
-## On the coast
-
-At Bala Karag join a terrace with `head(w, "shells", gap="n")` to the next sill by `span(L)`. The deck runs along local +x and has no parapet. Carry the last approach into an open head with loose masonry. `V.tide(make, z, seed)` takes the maker and its origin above water. Use a different key for each salt line. At Ald Sethan put the tide finish on the river tower and carry the passage below the water between the two banks. In a flooded vault substitute `H.well_bay()` for one plain bay. Its collision follows the lip and descends the full depth. Place the water independently. Keep the upper ledges dry for the offerings.
-
-For a run of graves let each new sill meet the previous terrace. In the sea example the foot is at −6.4 m, the first terrace at 9.6 m. Four storeys give the first roof and four submerged or blind storeys carry the second threshold. With centres 17.5 m apart, start the arch 3.5 m beyond the first centre and run it 10.15 m. It seats 15 cm into the next threshold. A flight in a square room rises 4 m. Pair `up=True` below with `down=True` above at the same inside width. Give each glass face in the entered floors a corresponding glazed bay. Use `T.glass` to inventory the glowing material and keep the projected light at the door.
-
-Take `FirstTomb` for a family ash pit and `SecondTomb` for a shrine. At Dralas Tomb pick individual family groups for a chamber half lost in ash. At Ald Sethan take `BarredHall` for the upper offerings and drowned plate. `Catchers` fits a small camp in the footings of a house. Reserve a clear 84 × 64 cm between bowls for the long horn. Run `cities/show-velothi/loose.py` after furnishing to catch an offering that the preview cannot place.
-
-For a low crossing use `W.pier(width=4.55, depth=1.18, height=5.4)` across a 3.8 m walk. Put the crown of a 4.8 m span .10 m above the pier cap, with `rise=1.18, walk=False`. A .31 m paving bed starts .07 m below the arch crown. Carry its own paving over the kerb. At Ovezza short spans can run under a quay in the same way.
-
-## The ash street
-
-At Dralas Tomb combine `vs_tomb.shell(r,h,crack=a)` and `vs_root.crown(r,h,a)` on the same centre. Sink the drum into the mound. Put `front(mark="ship")` in the cut and `niche()` beside it, facing outwards. The niche takes gifts at .82 m. Turn the opening and roots together. Maren Tomb can take the front by itself. The simple bark at the opening gives root-and-sap a joint for longer roots.
-
-Set `hall("Street","pp bp uu",9.)` on a level floor. Centre `vs_root.breach()` on the west wall of the second bay, 4.5 m along. Carry the floor up out of the water with `drift`, whose colour and height can both be functions of x and y. Let a bank turn to mud where it meets the one water level. Keep the standing places of tools level. `leaning(angle)` takes the same measures as `low()`. At Kornakim use the split dome and the ash bank separately. Give the names and offerings to the local family. The fittings for the return through a dry round vault are in `Founders`.
-
-`low(dressed=True, lantern=1)` gives a deep burial a band of names and hangs a light at the positive end. Use −1 for the other end. Take its centre from the maker's note, tilt about local x by the grave angle and then carry it to the room. For lamps seen along an aisle use `M.lamp("star", drop=2.4, upright=True)`. Leave upright off to see the points from below.
+Omit groups for a whole furnishing set. Use complete=True for all its choices. Keep each bundle on its support and fit the stated clear paths around it. Supply the family names, owners, locks, goods worth stealing and door destinations. Run the furnishing solver and check that the preview places every bundle with cities/show-velothi/loose.py.

@@ -97,3 +97,24 @@ The new opening cleared the first metre of the leaf. The second pictures showed 
 The third picture shows the stepped stones against the leaves, a fretted ash fan and one clear aisle. Keep the dark east door. The single orange light beside it marks the offerings and the less intense, red bracket marks the door. Stand on the third stone to see the root pass through the dome. The old camera was in a banana palm. Add the measured helm to the chief's pile so the closed boxes tell what he is taking. The explorer's proxies arch a pair of straps over the space where the lid would be.
 
 The register mistook the page's preview goods for a kit's private painter of the same name. Import the former by its full name. The preview asks for its own props by the short name, so it still needs the explorer directory on the path. Check with --here before pushing because the register reads a branch by default.
+
+## Ash street, the reading
+
+The clean checkout built a place and passed the tests at 54bfecd8. The reading showed eight views to change and one tied-up box made by the preview. In the final approach to the door, lay unbroken pavement below the spill. Its edges now sink below the surface before the mesh ends. Use return courses on the exposed step ends of a battered wall. A separate knocked stone covers each part of the step. Test for a bed beneath every one. Make the drum's fluted ribs from the actual run of outside corners. The early approximation disappeared into the courses at the third step and came proud of the top. Move the near trees out of the two inspection paths.
+
+Use a lockable Dunmer box by the open grave. Draw the roots out of one another, thick about the junction, with small tips below the drift. The wet edge of the graves in the street needs to show against the flat water of the indoor preview. Carry the change of colour over an entire tilted assembly, using the same cut through the faces as at sea. Vary the six resting places in the vault with a woven case and two sizes of stone urn. The stone cases come from measures.jsonl, 44 cm by 69 and 38 by 86. Keep at least 108 mm clear above every case. Preserve the name of the person to whom each set of offerings belongs.
+
+## Left at 90, Ash street
+
+- The eastern entrance is in shade. Keep the rising sun's alignment given for Dralas.
+- From the first grave the light is easier to see than the breach. Turn by the grave to see how the roots enter.
+- The water in the room preview lies flat. Keep the wet band on the submerged stone so that it shows at the right height, even here.
+- The little lamps read white at the core against red light on the stone.
+- The held boxes have a stripy preview with a very simple lock plate.
+- The hanging star lines up with the rod in one view of the altar.
+
+## Ash street, second reading
+
+The reader took the salt deposits around the bases of the wet graves for ash with rectangular faces. These burials are inland. Give V.tide an inland setting which leaves the original faces and all their grain and carvings in place. Test the positions, normals, UVs and the change of colour. Only the buried stone becomes green and dark at the water line. The reader also saw the same tear twice on the textiles. Leave the smaller one whole. Give the wall hanging a close fringe of separate yarn ends. Wind the bark round the two broadest roots twice, add more turns at the bends and form three knotted collars from rings of raised grain. The changed finish costs one draw for the whole tangle. Both rectangular cases are the measured Dunmer box, which only the preview shows as striped boards with a plate.
+
+The second look at the textiles showed the lid space of the nearer chest through its hoops. A missing face in a preview calls for a change to the preview. The shared chest's curved grid ran inward. Turn its fourteen triangles outward in viewer/explorer/props.py and check them with test_explorer. This uses the explorer's existing original drawing of a generic chest. Nothing from the game is needed.

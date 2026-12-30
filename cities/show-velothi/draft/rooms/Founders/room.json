@@ -167,22 +167,6 @@
    "built": true
   },
   {
-   "id": "shipwright-urn.spot",
-   "role": "store",
-   "position": [
-    3.536,
-    -2.8,
-    0.28,
-    0.7854
-   ],
-   "extent": [
-    0.92,
-    0.769,
-    0.952
-   ],
-   "built": false
-  },
-  {
    "id": "shipwright-foot",
    "role": "top",
    "top": 0.0,
@@ -220,8 +204,8 @@
    "id": "pilot-urn.spot",
    "role": "store",
    "position": [
-    4.48,
-    0.52,
+    4.55,
+    0.51,
     0.28,
     1.5708
    ],
@@ -267,22 +251,6 @@
    "built": true
   },
   {
-   "id": "scribe-urn.spot",
-   "role": "store",
-   "position": [
-    2.8,
-    3.536,
-    0.28,
-    2.3562
-   ],
-   "extent": [
-    0.92,
-    0.769,
-    0.952
-   ],
-   "built": false
-  },
-  {
    "id": "scribe-foot",
    "role": "top",
    "top": 0.0,
@@ -320,8 +288,8 @@
    "id": "guard-urn.spot",
    "role": "store",
    "position": [
-    -2.8,
-    3.536,
+    -2.729,
+    3.507,
     0.28,
     -2.3562
    ],
@@ -367,22 +335,6 @@
    "built": true
   },
   {
-   "id": "healer-urn.spot",
-   "role": "store",
-   "position": [
-    -4.48,
-    0.52,
-    0.28,
-    -1.5708
-   ],
-   "extent": [
-    0.92,
-    0.769,
-    0.952
-   ],
-   "built": false
-  },
-  {
    "id": "healer-foot",
    "role": "top",
    "top": 0.0,
@@ -415,22 +367,6 @@
     0.72
    ],
    "built": true
-  },
-  {
-   "id": "child-urn.spot",
-   "role": "store",
-   "position": [
-    -3.536,
-    -2.8,
-    0.28,
-    -0.7854
-   ],
-   "extent": [
-    0.92,
-    0.769,
-    0.952
-   ],
-   "built": false
   },
   {
    "id": "child-foot",
@@ -564,6 +500,54 @@
  "lights": [],
  "people": [],
  "held": [
+  {
+   "id": "shipwright-urn",
+   "want": "stone urn",
+   "item": "XanmeerResources.esp:000049",
+   "at": [
+    3.352,
+    -2.814,
+    0.28
+   ],
+   "turn": 0.7854,
+   "why": "the shipwright\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "scribe-urn",
+   "want": "stone urn",
+   "item": "XanmeerResources.esp:000048",
+   "at": [
+    2.821,
+    3.274,
+    0.28
+   ],
+   "turn": 2.3562,
+   "why": "the scribe\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "healer-urn",
+   "want": "stone urn",
+   "item": "XanmeerResources.esp:000049",
+   "at": [
+    -4.58,
+    0.46,
+    0.28
+   ],
+   "turn": -1.5708,
+   "why": "the healer\u2019s ashes in a local stone jar"
+  },
+  {
+   "id": "child-urn",
+   "want": "stone urn",
+   "item": "XanmeerResources.esp:000048",
+   "at": [
+    -3.373,
+    -2.878,
+    0.28
+   ],
+   "turn": -0.7854,
+   "why": "the child\u2019s ashes in a local stone jar"
+  },
   {
    "id": "helm",
    "want": "armun-an bonemold helm",

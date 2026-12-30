@@ -291,7 +291,7 @@ def head(w, kind="dome", seed=0, gap=""):
     return m
 
 
-def broken(m, f, top, thick=.6, holes=(), cuts=(.5, 1.5), tint=None, ends=True, turn=0.):
+def broken(m, f, top, thick=.6, holes=(), cuts=(.5, 1.5), tint=None, ends=True, turn=0., returns=False):
     """A thick wall along the face f whose top is the stepped line top = [(s, h)]: both its faces, its broken bed joints and its two ends, with the blocks' own solids."""
     s = np.array(top, float)
     g = Polygon([(0, 0), (f.L, 0), *s[::-1]])
@@ -301,6 +301,10 @@ def broken(m, f, top, thick=.6, holes=(), cuts=(.5, 1.5), tint=None, ends=True, 
         if abs(s1-s0)+abs(h1-h0) < 1e-6:
             continue
         P = [f.at(s0, h0), f.at(s1, h1), f.at(s1, h1, -thick), f.at(s0, h0, -thick)]
+        if returns:
+            # Carry bed joints across a masonry return at their original scale.
+            m.quad(WALL if abs(h0-h1)>.01 else FLOOR, *P, None, .87)
+            continue
         L = math.hypot(s1-s0, h1-h0)/2
         u = (s0*.31+h0*.17) % 1
         m.quad(TRIM, *P, [(u, row("plain", .1)), (u+L, row("plain", .1)), (u+L, row("plain", .1+min(.85, thick/.36))), (u, row("plain", .1+min(.85, thick/.36)))], 1.12 if abs(h1-h0) < 1e-6 else .85)

@@ -428,7 +428,7 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0.):
     return m
 
 
-def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False):
+def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False):
     """The household's own silk, hung from a bronze pole at z = 0 on a wall at y = 0. No faction's mark: a plain woven border."""
     m = Mesh()
     if torn:
@@ -436,7 +436,11 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False):
         # keeping the woven border straight and clear of the atlas cutout.
         ends = np.array([.76, .87, .79, .96, 1., .84, .88, .72, .49,
                          .68, .81, .88, .74, .94, .85, .90, .73])
-        u = np.linspace(0, 1, len(ends))[None]
+        # Short broken yarns at the ends of the warp.
+        u = np.linspace(0, 1, 97 if frayed else len(ends))[None]
+        ends = np.interp(u, np.linspace(0, 1, len(ends)), ends)
+        if frayed:
+            ends -= .025*(.5+.5*np.sin(u*287))**3
         t = np.minimum(np.linspace(0, 1, 15)[:, None], ends*np.linspace(.86, 1, 15)[:, None])
         drop = t*h
         fold = np.sin(19*u+2.1*t) + .35*np.sin(32*u-3*t)

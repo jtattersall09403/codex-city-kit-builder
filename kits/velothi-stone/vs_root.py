@@ -73,20 +73,70 @@ def crown(r=7., h=6., crack=0., seed=1):
 def breach(seed=1):
     """Through the b side of a hall, from the cavity into +x. Centre y=0."""
     m, rng = Mesh(), np.random.default_rng(seed)
-    forks = [(-2.23, -.52, 2.28, .24), (-.74, -.19, 1.94, .23), (-.25, .14, 1.71, .3),
-             (.27, .34, 1.23, .18), (.56, .12, .82, .265), (.87, -.33, .47, .16),
-             (1.26, -.54, .29, .123), (1.66, -.37, .145, .084), (2.07, -.23, -.17, .037)]
-    _limb(m, rng, forks, 10)
-    _limb(m, rng, [(-2.15, .75, 1.83, .14), (-.73, .36, 1.6, .12), (-.08, -.22, 1.54, .147),
-                   (.26, -.43, 1.12, .095), (.56, .12, .82, .135)])
-    _limb(m, rng, [(.56, .12, .82, .165), (.83, .58, .57, .114), (1.21, .78, .41, .145),
-                   (1.47, .72, .17, .084), (1.95, .94, -.18, .049)])
-    _limb(m, rng, [(-.25, .14, 1.71, .14), (.17, .57, 1.57, .135), (.25, .81, .97, .09),
-                   (.59, .92, .54, .086), (.7, 1.03, -.15, .036)])
-    for i, sign in enumerate((-1, 1, -1, 1, -1, 1)):
-        x, y, z = forks[2+i//2][:3]
-        b = rng.uniform(.23, .55)*sign
-        _limb(m, rng, [(x, y, z, .09), (x+.3, y+b, z*.72, .066),
-                       (x+.47, y+b*1.15, z*.37, .053), (x+.83, y+b*.69, .23, .036),
-                       (x+rng.uniform(1., 1.46), y+b, -.18, .018)], 5, 2)
+    # Enter under the crown of the opening. The knuckles swell upstream
+    # of each fork, where both limbs still follow the parent's tangent.
+    _limb(m, rng, [(-2.6, -.14, 1.34, .245), (-1.15, -.09, 1.2, .21),
+                   (-.52, .12, 1.16, .255), (-.05, .21, 1.23, .245),
+                   (.38, .14, 1.12, .19), (.68, .04, .84, .255),
+                   (.94, -.31, .61, .17), (1.33, -.56, .49, .122),
+                   (1.76, -.63, .37, .077), (2.07, -.54, .19, .046),
+                   (2.32, -.61, .055, .022), (2.43, -.71, -.34, .012)], 12, 5)
+    _limb(m, rng, [(.38, .14, 1.12, .116), (.66, .15, .87, .19),
+                   (.88, .28, .67, .134), (1.19, .64, .49, .115),
+                   (1.52, .75, .32, .082), (1.86, .68, .17, .045),
+                   (2.16, .83, .055, .023), (2.33, .88, -.39, .012)], 10, 5)
+    _limb(m, rng, [(-.52, .12, 1.16, .115), (-.07, .33, 1.19, .15),
+                   (.29, .59, 1.04, .113), (.43, .78, .69, .094),
+                   (.68, .9, .44, .065), (.8, 1.04, .21, .034),
+                   (.78, 1.09, -.07, .018), (.94, 1.1, -.41, .012)], 8, 4)
+    _limb(m, rng, [(-1.15, -.09, 1.2, .10), (-.54, -.17, 1.09, .13),
+                   (-.13, -.39, .98, .106), (.21, -.66, .71, .098),
+                   (.35, -.7, .44, .065), (.65, -.86, .21, .028),
+                   (.87, -.91, -.31, .012)], 8, 4)
+    # Slender runners continue over the crest before entering the drift.
+    for nodes in [
+        [(.68, .04, .84, .095), (.93, -.09, .63, .105), (1.32, -.08, .45, .062),
+         (1.69, .07, .33, .038), (2., .03, .12, .018), (2.18, .11, -.37, .012)],
+        [(.94, -.31, .61, .074), (1.32, -.62, .5, .081), (1.53, -.88, .44, .044),
+         (1.74, -1.06, .19, .022), (1.99, -1.04, -.38, .012)],
+        [(1.19, .64, .49, .071), (1.48, .81, .35, .065), (1.56, 1., .21, .035),
+         (1.83, 1.18, .085, .019), (2.09, 1.21, -.39, .012)],
+        [(.38, .14, 1.12, .084), (.49, -.05, .91, .078), (.54, -.24, .57, .06),
+         (.74, -.36, .31, .029), (.8, -.3, -.34, .012)],
+    ]:
+        _limb(m, rng, nodes, 6, 3)
+    # Mirror the grain twice round each half of the two thick limbs. The
+    # folds land on ring vertices, so there are no seams across a triangle.
+    for (_, uv, _, _), mid in zip(m.parts[DARK.mat], (.5, .6)):
+        v = uv[..., 1]
+        t = (v-v.min())/np.ptp(v)
+        fold = np.minimum(t/mid, (1-t)/(1-mid))
+        v[:] = v.min()+np.ptp(v)*fold
+
+    # An old branch scar: oblique flared collar, two broken growth rings,
+    # recessed dark knot. The skirt closes inside the swelling at the fork.
+    def knot(at, face, r):
+        n = np.array(face)/np.linalg.norm(face)
+        u = np.cross([0., 0., 1.], n)
+        u /= np.linalg.norm(u)
+        v = np.cross(n, u)
+        a = np.linspace(0., 2*np.pi, 13)
+        phase = rng.uniform(0, 6.28)
+        irregular = 1+.08*np.sin(3*a+phase)+.065*np.sin(5*a)
+        radial = irregular[:, None]*(.51*np.cos(a[:, None])*u+.81*np.sin(a[:, None])*v)
+        profile = [(1., .43, .68), (.81, .91, .88), (.66, 1.14, 1.12),
+                   (.57, 1.06, .55), (.43, 1.2, .93), (.29, 1.22, 1.14),
+                   (.18, 1.12, .52), (.07, .86, .38)]
+        q = np.array([at+r*(radial*k+n*(d+.06*np.sin(2*a[:, None]+k*3)))
+                      for k, d, _ in profile])
+        along = a*.65*r/DARK.metres
+        across = DARK.v('beam0', np.linspace(.08, .92, len(profile)))
+        uv = np.stack(np.broadcast_arrays(along, across[:, None]), axis=-1)
+        c = np.array([k for _, _, k in profile])[:, None]*np.ones_like(q[..., 0])
+        m.grid(DARK.mat, q[:3], uv[:3], c[:3], True)
+        m.grid(DARK.mat, q[2:6], uv[2:6], c[2:6], True)
+        m.grid(DARK.mat, q[5:], uv[5:], c[5:], True)
+    knot([.68, .04, .84], [.82, .29, .63], .275)
+    knot([1.19, .64, .49], [.86, -.38, .63], .148)
+    knot([-.05, .21, 1.23], [.4, .97, .2], .244)
     return m

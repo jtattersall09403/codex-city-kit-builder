@@ -36,9 +36,9 @@ def finish(prefix, assembly, colours):
             [(prefix+k, *pose) for k, *pose in refs])
 
 
-def tide(make, z=0., seed=0):
+def tide(make, z=0., seed=0, *, inland=False):
     """Wrap a maker. z is the origin's height above the sea in metres.
-    Salt crust below the wrack line, orange lichen on the drier courses.
+    Use inland for freshwater stains alone. Salt crust below the wrack line, orange lichen on the drier courses.
     """
     def make_worn():
         m = make()
@@ -53,12 +53,17 @@ def tide(make, z=0., seed=0):
                 x, y, h = np.moveaxis(p, -1, 0)
                 height = h+z+.09*np.sin(x*3+y*4+phase)
                 wet = np.clip((1.85-height)/1.45, 0, 1)[..., None]
+                if inland:
+                    stain = np.clip((.62-height)/.65, 0, 1)[..., None]
+                    c = c*(1-stain*[.46, .29, .43])
+                    result.parts.setdefault(mat, []).append((p, uv, c, n))
+                    continue
                 salt = np.clip(1-abs(height-.53)/.40, 0, 1)[..., None]
                 c = np.minimum(1., c*(1-wet*[.42, .32, .58])+salt*[.49, .49, .46])
                 _salt(result, mat, p, uv, c, n, z, phase)
             else:
                 result.parts.setdefault(mat, []).append((p, uv, c, n))
-        if stone:
+        if stone and not inland:
             _colonies(result, np.concatenate(stone), z, rng)
         return result
     return make_worn

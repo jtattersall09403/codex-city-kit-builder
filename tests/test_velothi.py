@@ -194,3 +194,41 @@ def test_tower_foot_has_two_solid_courses_and_a_clear_door():
         assert z+h/2 == pytest.approx(.42 if z < 0 else .80)
         if y < -4.8:
             assert abs(x)-w/2 >= tower.DOOR[0]/2
+
+
+def test_broken_coping_has_a_bed_under_every_stone():
+    import vs_wall
+    profile = [(0., 4.), (1., 4.), (1., 2.2), (2.5, 2.2), (2.5, 1.), (4., 1.)]
+    wall = vs_wall.run(4., 4., thick=1.2, top=profile, coping=True)
+    assert len(wall.boxes) == 8
+    for x, y, z, w, depth, height, a in wall.boxes[3:]:
+        bed = next(h for (l,h), (r,_) in zip(profile[::2],profile[1::2]) if l < x < r)
+        assert bed-.03 <= z-height/2 <= bed
+        assert w < 1.5 and depth > 1.2
+    p = wall.merged()[stock.FLOOR][0]
+    # Nothing bridging the drop from the first to second course.
+    assert not ((p[:,:,0] > 1.2) & (p[:,:,2] >= 4.)).any()
+
+
+def test_breach_tips_and_throat_fit_the_ash_bank():
+    import vs_root
+    for seed in (1, 4, 13):
+        root = vs_root.breach(seed=seed)
+        lo, hi = root.bounds()
+        assert lo[0] < -.9 and hi[0] > 1.
+        assert lo[2] < -.31
+        for p, uv, c, normal in root.merged().values():
+            assert np.isfinite(uv).all()
+            assert np.isfinite(normal).all()
+
+
+def test_inland_flood_preserves_the_carved_stone():
+    import vs_tomb
+    make = lambda: vs_tomb.leaning(.19, dressed=True)
+    dry = make().merged()
+    wet = finish.tide(make, -.44, inland=True)().merged()
+    assert dry.keys() == wet.keys()
+    for mat in dry:
+        for i in (0, 1, 3):
+            np.testing.assert_allclose(dry[mat][i], wet[mat][i])
+    assert np.any(wet[stock.WALL][2] < dry[stock.WALL][2])

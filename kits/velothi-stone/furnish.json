@@ -4670,21 +4670,21 @@
         },
         "robbery": {
           "id": "robbery",
-          "piece": "fine chest",
+          "piece": "dunmer box",
           "role": "container",
           "owner": "the family of Dralas",
           "why": "the first sale of the day",
           "contents": "household",
           "lock": 1,
           "size": [
-            1.396,
-            0.72,
-            0.698
+            1.084,
+            0.675,
+            0.456
           ],
           "extent": [
-            1.456,
-            0.78,
-            0.698
+            1.144,
+            0.735,
+            0.456
           ]
         },
         "bag": {
@@ -5073,23 +5073,6 @@
             0.65
           ]
         },
-        "shipwright-urn": {
-          "id": "shipwright-urn",
-          "piece": "woven urn",
-          "role": "store",
-          "user": "the family of Dralas",
-          "why": "the shipwright’s ashes, tied into a travelling case",
-          "size": [
-            0.86,
-            0.709,
-            0.952
-          ],
-          "extent": [
-            0.92,
-            0.769,
-            0.952
-          ]
-        },
         "shipwright-foot-goods": {
           "id": "shipwright-foot-goods",
           "role": "goods",
@@ -5184,23 +5167,6 @@
             1.85,
             0.8,
             0.72
-          ]
-        },
-        "scribe-urn": {
-          "id": "scribe-urn",
-          "piece": "woven urn",
-          "role": "store",
-          "user": "the family of Dralas",
-          "why": "the scribe’s ashes, tied into a travelling case",
-          "size": [
-            0.86,
-            0.709,
-            0.952
-          ],
-          "extent": [
-            0.92,
-            0.769,
-            0.952
           ]
         },
         "scribe-foot-goods": {
@@ -5299,23 +5265,6 @@
             0.72
           ]
         },
-        "healer-urn": {
-          "id": "healer-urn",
-          "piece": "woven urn",
-          "role": "store",
-          "user": "the family of Dralas",
-          "why": "the healer’s ashes, tied into a travelling case",
-          "size": [
-            0.86,
-            0.709,
-            0.952
-          ],
-          "extent": [
-            0.92,
-            0.769,
-            0.952
-          ]
-        },
         "healer-foot-goods": {
           "id": "healer-foot-goods",
           "role": "goods",
@@ -5354,23 +5303,6 @@
             1.85,
             0.8,
             0.72
-          ]
-        },
-        "child-urn": {
-          "id": "child-urn",
-          "piece": "woven urn",
-          "role": "store",
-          "user": "the family of Dralas",
-          "why": "the child’s ashes, tied into a travelling case",
-          "size": [
-            0.86,
-            0.709,
-            0.952
-          ],
-          "extent": [
-            0.92,
-            0.769,
-            0.952
           ]
         },
         "child-foot-goods": {
@@ -5448,6 +5380,38 @@
             0.547,
             0.524
           ]
+        },
+        "shipwright-urn": {
+          "id": "shipwright-urn",
+          "role": "held",
+          "items": [
+            "XanmeerResources.esp:000049"
+          ],
+          "why": "the shipwright’s ashes in a local stone jar"
+        },
+        "scribe-urn": {
+          "id": "scribe-urn",
+          "role": "held",
+          "items": [
+            "XanmeerResources.esp:000048"
+          ],
+          "why": "the scribe’s ashes in a local stone jar"
+        },
+        "healer-urn": {
+          "id": "healer-urn",
+          "role": "held",
+          "items": [
+            "XanmeerResources.esp:000049"
+          ],
+          "why": "the healer’s ashes in a local stone jar"
+        },
+        "child-urn": {
+          "id": "child-urn",
+          "role": "held",
+          "items": [
+            "XanmeerResources.esp:000048"
+          ],
+          "why": "the child’s ashes in a local stone jar"
         },
         "helm": {
           "id": "helm",
@@ -6011,6 +5975,34 @@
         0.32,
         0.51,
         0.1
+      ]
+    },
+    "XanmeerResources.esp:000048": {
+      "name": "stone urn",
+      "kind": "container",
+      "lo": [
+        -0.22,
+        -0.22,
+        0.0
+      ],
+      "hi": [
+        0.22,
+        0.22,
+        0.69
+      ]
+    },
+    "XanmeerResources.esp:000049": {
+      "name": "stone urn",
+      "kind": "container",
+      "lo": [
+        -0.19,
+        -0.19,
+        0.0
+      ],
+      "hi": [
+        0.19,
+        0.19,
+        0.86
       ]
     },
     "_ResourcePack.esl:000118": {

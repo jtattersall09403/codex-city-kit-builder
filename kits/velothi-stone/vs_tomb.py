@@ -192,13 +192,18 @@ def shell(r=6., h=5.4, crack=None, steps=6, n=30, base=1.2, seed=0, thick=.5):
         a = k*math.tau/8
         if crack is not None and abs((a-crack+math.pi) % math.tau-math.pi) < .2:
             continue
-        L = [((r+.35+.5)*1., -.7), (r+.62, .5), (r+.42, base+.3), (r*.93+.1, base+(h-base)*.38), (r*.76+.1, base+(h-base)*.66), (r*.60, base+(h-base)*.93), (r*.46, base+(h-base)*1.06)]
-        P = curve([(q*math.cos(a), q*math.sin(a), z) for q, z in L], 3)
+        # Trace the projecting edge of every course. The tail beds in
+        # the last step instead of slicing up out of the next riser.
+        L = [(r+.66,-.7),(r+.52,base-.25),(r+.32,base)]
+        L += [(rad+.14,z) for rad,z in lv[4::2]]
+        L += [(lv[-1][0]+.12,lv[-1][1]-.09)]
+        P = curve([(q*math.cos(a), q*math.sin(a), z) for q,z in L], 3)
         d = np.gradient(P, axis=0)
         o = np.array([math.cos(a), math.sin(a), 0.])
         O = unit(np.array([o*v[2]-T.Z_*(v@o) for v in d]))
         q = np.linspace(0, 1, len(P))
-        sweep(m, TRIM, P-O*.18, .62*(1.25-.9*q**1.5), .52*(1.2-.75*q**1.5), O, .72+.35*q)
+        depth = .60-.29*q**2
+        sweep(m, TRIM, P-O*(depth-.105)[:,None], .62*(1.25-.9*q**1.5), depth, O, .72+.35*q)
     m.hull([(q*math.cos(a), q*math.sin(a), z) for a in np.arange(10)*math.tau/10 for q, z in ((r+.35, -.8), (r+.3, base), (r*.72, base+(h-base)*.68), (r*.2, h))])
     return m
 

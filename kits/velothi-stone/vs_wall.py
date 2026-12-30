@@ -13,7 +13,7 @@ import vs_tower as T
 STATES = dict(whole=(1., 1.), worn=(.98, .72), broken=(.95, .22), stub=(.34, .08))
 
 
-def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True, niches=0, top=None):
+def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True, niches=0, top=None, coping=False):
     """gate: (where, wide, high). whole: the share at the left that still stands. niches: blind arches on its outer face."""
     m, R = Mesh(), rand(f"run{L}{h}{state}{seed}")
     b = h*.018
@@ -27,7 +27,17 @@ def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True
     if gate and state != "whole":                           # the gate stands: the wall over it is held up by its own arch
         top = [(s, max(z, gate[2]+.75) if gate[0]-gate[1]/2-.8 < s < gate[0]+gate[1]/2+.8 else z) for s, z in top]
         top = [q for i, q in enumerate(top)]
-    T.broken(m, f, top, thick, hs, tint=damp(0., 1.7), turn=R.random())
+    T.broken(m, f, top, thick, hs, tint=damp(0., 1.7), turn=R.random(), returns=coping)
+    if coping:
+        for (a,z),(end,h1) in zip(top,top[1:]):
+            if abs(z-h1)>.01 or end-a<.2:
+                continue
+            n=math.ceil((end-a)/1.32)
+            w=(end-a)/n
+            for i in range(n):
+                block(m,(a+(i+.5)*w,thick/2+b*z/h,z-.018),
+                      (w+.13/n,thick+.22,.206),R,mat=FLOOR)
+
     for i in range(niches):
         s = L*(i+.5)/niches
         z = min(z for a, z in top if abs(a-s) < 1.3) if any(abs(a-s) < 1.3 for a, z in top) else h
@@ -41,7 +51,7 @@ def run(L, h=4.5, state="whole", thick=.8, gate=None, seed=0, whole=0., cap=True
         T.surround(m, f, hs[0], .34, .16, "web")
         g = Face((L, thick, 0), (0, thick, 0), (L, thick-b, h), (0, thick-b, h))
         T.surround(m, g, egg(L-gate[0], 0, gate[1], gate[2]), .34, .16, "rib")
-    if state == "whole" and cap:
+    if state == "whole" and cap and not coping and all(z == h for _,z in top):
         T.shells(m, (0, b+.02), (L, b+.02), h, high=.8, each=1.05, thick=.30, seed=seed)
         P = [(0, b, h), (L, b, h), (L, thick, h), (0, thick, h)]
         m.quad(FLOOR, *P, None, .9)
