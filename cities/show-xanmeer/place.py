@@ -127,4 +127,4 @@ def pyramid(P, sizes, z0, h=2.44, who='old', state='worn', broken=(), at=(0, 0),
 def ground(f, lo, hi, step=1.5):
     """The land as a skin for the pictures, and as heights for the intake: f(x, y) gives metres."""
     X, Y = np.meshgrid(np.arange(lo[0], hi[0]+.1, step), np.arange(lo[1], hi[1]+.1, step)); Z = f(X, Y); m = Mesh(); from stones import noise
-    P = np.stack([X, Y, Z], -1); wet = np.clip((Z+.1)/.8, 0, 1)[..., None]; C = (np.array([.42, .40, .27])*(1-wet)+np.array([.50, .60, .26])*wet)*(1+.22*noise(P, .8).reshape(X.shape)[..., None]+.12*noise(P, 3.1).reshape(X.shape)[..., None]); m.grid('ground', P, np.stack([X/4, Y/4], -1), np.clip(C, 0, 1)); m.heights = (X, Y, Z); return m
+    P = np.stack([X, Y, Z], -1); wet = np.clip((Z+.1)/.8, 0, 1)[..., None]; C = (np.array([.42, .40, .27])*(1-wet)+np.array([.50, .60, .26])*wet)*(1+.22*noise(P, .8).reshape(X.shape)[..., None]+.12*noise(P, 3.1).reshape(X.shape)[..., None]); m.grid('ground', P, np.stack([X/4, Y/4], -1), np.clip(C, 0, 1)); return m

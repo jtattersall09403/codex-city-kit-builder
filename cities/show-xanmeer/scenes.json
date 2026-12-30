@@ -1,0 +1,285 @@
+{
+ "kit": "xanmeer",
+ "scenes": [
+  {
+   "id": "drowned-temple",
+   "title": "A temple with its feet in the water",
+   "peoples": [
+    "xanmeer-age"
+   ],
+   "review": true,
+   "line": "The old Argonians built this temple on dry land and the lake rose round it. A stair leads down from the door into a flooded hall, and a room that its priests shut can be reached by swimming.",
+   "radius": 42,
+   "rooms": [
+    "WaterHall"
+   ],
+   "start": [
+    0.0,
+    -14.6,
+    1.5,
+    0
+   ],
+   "water": 0.0,
+   "stands_for": [
+    "sunken-ruin-23-m112",
+    "sunken-ruin-24-m109",
+    "sunken-ruin-28-m103",
+    "sunken-ruin-30-m101",
+    "ayiin",
+    "farm-6-m97"
+   ],
+   "covers": [
+    "tier",
+    "stair",
+    "ruin",
+    "house",
+    "head",
+    "band",
+    "hall",
+    "way",
+    "flood",
+    "seal",
+    "altar",
+    "niche",
+    "star",
+    "dead",
+    "lamp",
+    "sunstone",
+    "bronze",
+    "pool",
+    "paving",
+    "heap",
+    "green",
+    "daylight"
+   ],
+   "names": {
+    "WaterHall": "The hall under the temple"
+   },
+   "centre": [
+    0.0,
+    0.0
+   ],
+   "hour": "morning",
+   "views": [
+    {
+     "name": "from the lake",
+     "eye": [
+      -13.0,
+      -36.0,
+      1.5
+     ],
+     "look": [
+      0.0,
+      -3.0,
+      4.2
+     ],
+     "lens": 28
+    },
+    {
+     "name": "foot of the stair",
+     "eye": [
+      -3.6,
+      -25.5,
+      1.0
+     ],
+     "look": [
+      0.6,
+      -6.0,
+      5.2
+     ],
+     "lens": 22
+    },
+    {
+     "name": "from the camp",
+     "eye": [
+      14.6,
+      -14.8,
+      2.4
+     ],
+     "look": [
+      -1.0,
+      -4.0,
+      5.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the divers' camp",
+     "eye": [
+      19.55,
+      -9.3,
+      2.75
+     ],
+     "look": [
+      23.2,
+      -9.0,
+      1.7
+     ],
+     "lens": 15
+    },
+    {
+     "name": "from the door",
+     "room": "WaterHall",
+     "eye": [
+      -0.8,
+      0.9,
+      3.1
+     ],
+     "look": [
+      0.3,
+      16.46,
+      2.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "from the west ledge",
+     "room": "WaterHall",
+     "eye": [
+      -6.52,
+      5.67,
+      3.1
+     ],
+     "look": [
+      2.6,
+      19.2,
+      2.0
+     ],
+     "lens": 17
+    },
+    {
+     "name": "back to the door",
+     "room": "WaterHall",
+     "eye": [
+      1.5,
+      21.03,
+      3.1
+     ],
+     "look": [
+      -0.6,
+      1.83,
+      2.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the star chamber",
+     "room": "WaterHall",
+     "eye": [
+      -9.23,
+      22.13,
+      3.1
+     ],
+     "look": [
+      -14.53,
+      17.56,
+      2.1
+     ],
+     "lens": 16
+    },
+    {
+     "name": "fallen corner",
+     "eye": [
+      -23.0,
+      -25.0,
+      2.0
+     ],
+     "look": [
+      -7.0,
+      -9.0,
+      3.0
+     ],
+     "lens": 30
+    },
+    {
+     "name": "from the bank",
+     "eye": [
+      27.0,
+      21.0,
+      4.6
+     ],
+     "look": [
+      0.0,
+      -1.0,
+      4.0
+     ],
+     "lens": 26
+    },
+    {
+     "name": "at the temple door",
+     "eye": [
+      3.4,
+      -9.0,
+      9.82
+     ],
+     "look": [
+      -0.4,
+      0.5,
+      9.72
+     ],
+     "lens": 18
+    },
+    {
+     "name": "down in the water",
+     "room": "WaterHall",
+     "eye": [
+      2.56,
+      9.69,
+      0.35
+     ],
+     "look": [
+      -1.2,
+      20.12,
+      3.6
+     ],
+     "lens": 17
+    },
+    {
+     "name": "the sealed door",
+     "room": "WaterHall",
+     "eye": [
+      -2.38,
+      20.67,
+      3.0
+     ],
+     "look": [
+      -7.32,
+      18.84,
+      2.7
+     ],
+     "lens": 20
+    },
+    {
+     "name": "out of the pool",
+     "room": "WaterHall",
+     "eye": [
+      -11.32,
+      14.81,
+      1.9
+     ],
+     "look": [
+      -14.72,
+      20.12,
+      2.3
+     ],
+     "lens": 16
+    },
+    {
+     "name": "under the water",
+     "room": "WaterHall",
+     "eye": [
+      -2.93,
+      12.8,
+      -0.9
+     ],
+     "look": [
+      -4.75,
+      14.81,
+      -1.3
+     ],
+     "lens": 18
+    }
+   ]
+  }
+ ]
+}

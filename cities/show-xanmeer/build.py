@@ -45,8 +45,8 @@ def record(P, name, o=None):
     if P.water is not None and o is None: r.update(water=P.water, water_says='one level water, the game\'s own')
     if o is not None: r['world'] = [round(v*G, 2) for v in (*o, 0.)]
     if o is None:
-        r['refs'] = [dict(id=rid(name, i, k), mesh=PRE+k, type='DOOR' if tag.startswith('door:') else 'STAT', slot=f'{P.name}/{tag[5:]}' if tag.startswith('door:') else None, position=[round(v*G, 3) for v in at], yaw=round(-a, 5), scale=1.0, section=f'show-xanmeer/{name}') for i, (k, at, a, _, tag) in enumerate(P.refs)]
-        r['falls'] = P.falls; c = [MADE[k].count for k, *_ in P.refs]; r['cost'] = dict(triangles=sum(c), draws=sum(len(MADE[k].parts) for k, *_ in P.refs), placed=len(c), models=len(P.pieces), lights=len(P.lights)+len(P.fires))
+        r['refs'] = [dict(id=rid(name, i, k), mesh=PRE+k, type='DOOR' if tag.startswith('door:') else 'STAT', slot=f'{P.name}/{tag[5:]}' if tag.startswith('door:') else None, position=[round(float(v), 4) for v in at], yaw=round(a, 5), scale=1.0, section=f'show-xanmeer/{name}') for i, (k, at, a, _, tag) in enumerate(P.refs)]
+        r['falls'] = P.falls; r['refs_say'] = 'metres from the room\'s own zero, turned counter-clockwise'; c = [MADE[k].count for k, *_ in P.refs]; r['cost'] = dict(triangles=sum(c), draws=sum(len(MADE[k].parts) for k, *_ in P.refs), placed=len(c), models=len(P.pieces), lights=len(P.lights)+len(P.fires))
     return r
 
 
@@ -76,12 +76,14 @@ def main(argv):
     refs, doors, fires, lights, plants, falls, spaces = [], [], [], [], [], [], []
     for s in scenes.OUT:
         q, o = P[s], OFFSET[s]
-        for i, (k, at, a, sc, tag) in enumerate(q.refs): refs.append(dict(id=rid(s, i, k), key=PRE+k, pos=world(at, o), turn=round(a, 5), mesh=PRE+k, type='DOOR' if tag.startswith('door:') else 'STAT', slot=f'{q.name}/{tag[5:]}' if tag.startswith('door:') else None, position=world(at, o), yaw=round(-a, 5), scale=sc, section=q.name))
+        for i, (k, at, a, sc, tag) in enumerate(q.refs): refs.append(dict(id=rid(s, i, k), key=PRE+k, pos=world(at, o), turn=round(-a, 5), mesh=PRE+k, type='DOOR' if tag.startswith('door:') else 'STAT', slot=f'{q.name}/{tag[5:]}' if tag.startswith('door:') else None, position=world(at, o), yaw=round(-a, 5), scale=sc, section=q.name))
         doors += [dict(slot=f'{q.name}/{d["slot"]}', building=q.name, role='entry', kind=d['kind'], partner=scenes.PAIR.get(d['slot']), says=d['says'], position=world(d['at'], o), yaw=round(-(d['yaw']+math.pi), 5), arrival=world(d['arrival'], o), leaf=PRE+piece(outside.leaf, {})[0]) for d in q.doors]
         fires += [dict(f, at=world(f['at'], o)) for f in q.fires]; lights += [{k: v for k, v in dict(l, at=world(l['at'], o)).items() if k not in ('watts', 'size')} for l in q.lights]; plants += [dict(p, at=world(p['at'], o), tall=p['tall']) for p in q.plants]; falls += [dict(f, at=world(f['at'], o)) for f in q.falls]
-        X, Y, Z = q.ground.heights; np.savez_compressed(D/f'land-{s}.npz', x=(X[0]+o[0])*G, y=(Y[:, 0]+o[1])*G, height=(Z*G).astype('f4'), weight=np.ones(Z.shape, 'f4'), water=np.array(q.water*G if q.water is not None else np.nan))
         for d in getattr(q, 'open', []): spaces.append({k: ([world((*v[:2], 0), o)[:2] for v in V] if k == 'outline' else [dict(w, at=world(w['at'], o)) for w in V] if k == 'ways_in' else [dict(w, line=[world(v, o) for v in w['line']]) for w in V] if k == 'ways' else [dict(eye=world(v['eye'], o), target=world(v['target'], o)) for v in V] if k == 'views' else V*G if k == 'ground' else V) for k, V in d.items()})
-    dump = lambda f, v: (D/f).write_text(json.dumps(v, indent=1)+'\n'); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in refs)); dump('interactions.json', doors); dump('fires.json', fires); dump('lights.json', lights); dump('plants.json', plants); dump('falls.json', falls); dump('spaces.json', dict(spaces=spaces))
+    n_ = 1.5; x = np.arange(-54, 220*(len(scenes.OUT)-1)+66.1, n_); y = np.arange(-54, 60.1, n_); X, Y = np.meshgrid(x, y); Z = np.full(X.shape, -4.); own = np.clip(np.rint(X/220.), 0, len(scenes.OUT)-1).astype(int)
+    for i, s in enumerate(scenes.OUT): g = own == i; Z[g] = P[s].land(X[g]-OFFSET[s][0], Y[g]-OFFSET[s][1])
+    np.savez_compressed(D/'land.npz', x=x*G, y=y*G, height=(Z*G).astype('f4'), weight=np.ones(Z.shape, 'f4'))
+    dump = lambda f, v: (D/f).write_text(json.dumps(v, indent=1)+'\n'); (D/'refs.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in refs)); dump('interactions.json', doors); dump('fires.json', fires); dump('lights.json', lights); dump('plants.json', plants); dump('falls.json', falls); dump('counts.json', dict(anchor=[0, 0], placements=len(refs), models=len(N), doors=len(doors), rooms=len(scenes.ROOM))); dump('spaces.json', dict(spaces=spaces))
     maps = ROOT/'work/xanmeer/maps'; worn = sorted({m for k in used for m in MADE[k].parts}); print(dds.pack(maps, D/'Data/textures/Argonia/Xanmeer', worn, {k: 2048 if k in look.STONE or k in ('XanTrim', 'XanPaint', 'XanSlab') else 1024 for k in worn}, 4) and len(worn), 'sheets;', len(N), 'models,', sum(v['triangles'] for v in N.values()), 'triangles;', len(refs), 'placed outside'); return n
 
 

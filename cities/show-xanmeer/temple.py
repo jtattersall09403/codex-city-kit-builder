@@ -43,7 +43,7 @@ def outdoors():
     P.put(outside.tumble, (X+1.5, Y-5.6, .25), .6, n=9, seed=6, w=2.8, d=2.2, big=.8); P.put(outside.mooring, (X-4.4, Y-3.7, base-.35), .2)
     for i in range(6): P.put(outside.paving, (X+4.7+i*1.86, Y-1.0+.42*i, float(land(np.array(X+5.6+i*1.86), np.array(Y+.42*i)))-.03+.06), .22, w=1.8, d=1.8, seed=1+i % 3)
     P.open = [dict(id='DiversCamp', name="The divers' camp", use='yard', **{'for': 'the divers sort and sell what they bring up'}, holder='the divers', outline=[(X+.3+i*2.55, Y+.35+j*2.73) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ground=base+.03, ways_in=[{'at': (X-3.2, Y+.35, base), 'from': 'the lake stair', 'main': True}], ways=[dict(line=[(X-4.2, Y+.2, base), (X-1.2, Y+.35, base)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(X-3.4, Y+.3, base+1.6), target=(X+1., Y+.3, base+.8))])]
-    P.ground = ground(land, (-46, -44), (56, 50)); r = np.random.default_rng(5)
+    P.land = land; P.ground = ground(land, (-46, -44), (56, 50)); r = np.random.default_rng(5)
     for i in range(420):
         x, y = r.uniform(-44, 54), r.uniform(-42, 48); g = float(land(np.array(x), np.array(y)))
         if g < .25 or abs(x-X) < 6.2 and abs(y-Y) < 6.2 or abs(x) < 19 and abs(y) < 17 or X+4 < x < X+17 and abs(y-Y-1) < 2.6: continue
