@@ -48,6 +48,6 @@ def test_a_tunnel_under_open_ground_has_a_floor_of_its_own():
     H.port((-5.6, 0, -4.), (-1, 0), 'walk').port((5.6, 0, -4.), (1, 0), 'walk').way([(-5.6, 0, -4.), (0, 0, -4.), (5.6, 0, -4.)], 'walk').shaft((-3.5, 0), 1., -4., 1.)
     V = H.cut(4000)
     solids = [h for m in V.meshes('rock').values() for h in m.hulls]
-    tops = [h[:, 2].max() for h in solids if np.ptp(h[:, 0]) and h[:, 0].min() < 1. < h[:, 0].max() and h[:, 1].min() < .5 < h[:, 1].max()]
+    tops = [h[:, 2].max() for h in solids if 0. < h[:, 0].mean() < 3. and abs(h[:, 1].mean()) < 1.]
     assert any(-4.4 < z < -3.5 for z in tops), 'the tunnel is a hole'
     assert any(-1. < z < -.1 for z in tops), 'the ground over it is a hole'
