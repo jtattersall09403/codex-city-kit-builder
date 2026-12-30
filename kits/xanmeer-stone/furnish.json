@@ -1,0 +1,539 @@
+{
+ "people": "the Stone-Sleepers",
+ "about": "People who still build in stone and sleep on it. Their rooms are low and warm, and everything has its place: goods stand along the walls, food hangs from the beams, mats lie where people sit or kneel, and the middle of the floor stays clear.",
+ "colours": {
+  "cloth": [
+   "brick red",
+   "jade",
+   "straw"
+  ],
+  "clay": "orange clay with a dark band",
+  "wood": "grey adzed timber lashed with cord",
+  "metal": "old green bronze",
+  "light": "amber: panes of horn, embers and one lantern"
+ },
+ "habits": [
+  "A bed is a ledge of stone with a neck-stone. A pallet and a blanket lie on it, and a niche over it holds its owner's few things.",
+  "A hearth of kerb-stones stands in the floor, with a mat on its far side.",
+  "Herbs, onions and river fish dry on the beams over the hearth, never over a bed.",
+  "Tools hang in order. A quarryman's hammer stands by his door.",
+  "Goods for sale are laid out in rows by size.",
+  "No fur, no antlers. Gold and silver are old and few."
+ ],
+ "kinds": {
+  "home": [
+   "mats",
+   "dried food",
+   "pegs",
+   "water",
+   "store corner",
+   "night things"
+  ],
+  "shop": [
+   "trade wall",
+   "mats",
+   "dried food",
+   "store corner"
+  ],
+  "elder": [
+   "mats",
+   "elder's seat",
+   "sacred bunches",
+   "water"
+  ],
+  "works": [
+   "workshop floor",
+   "store corner",
+   "pegs"
+  ],
+  "street": [
+   "doorway jars",
+   "drying",
+   "street seat",
+   "street wares"
+  ]
+ },
+ "groups": {
+  "mats": {
+   "says": "reed mats where people sit; one or two, never edge to edge",
+   "with": {
+    "mat": "woven rug"
+   },
+   "rows": [
+    {
+     "id": "mat",
+     "piece": "$mat",
+     "role": "dressing",
+     "put": {
+      "middle": "$at"
+     },
+     "why": "a reed mat, worn pale down the middle"
+    }
+   ]
+  },
+  "dried food": {
+   "says": "what hangs from one beam over a hearth or a counter",
+   "rows": [
+    {
+     "id": "hang-1",
+     "piece": "resin strings",
+     "role": "store",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        -0.09
+       ],
+       [
+        "$y",
+        0
+       ]
+      ]
+     },
+     "why": "onions and peppers on strings"
+    },
+    {
+     "id": "hang-2",
+     "piece": "long-stemmed herb bunch",
+     "role": "store",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        -0.02
+       ],
+       [
+        "$y",
+        0.08
+       ]
+      ]
+     },
+     "why": "healing herbs, hung head down"
+    },
+    {
+     "id": "hang-3",
+     "piece": "hanging fish",
+     "role": "store",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        0.08
+       ],
+       [
+        "$y",
+        -0.03
+       ]
+      ]
+     },
+     "why": "river fish, split and smoked"
+    },
+    {
+     "id": "hang-4",
+     "piece": "broad-leaved herb bunch",
+     "role": "store",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        0.16
+       ],
+       [
+        "$y",
+        0.06
+       ]
+      ]
+     },
+     "why": "leaves for tea"
+    }
+   ]
+  },
+  "sacred bunches": {
+   "says": "what an elder or a shrine hangs up",
+   "rows": [
+    {
+     "id": "bunch-1",
+     "piece": "seed-head bunch",
+     "role": "dressing",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        -0.08
+       ],
+       [
+        "$y",
+        0
+       ]
+      ]
+     },
+     "why": "the first seeds of the year"
+    },
+    {
+     "id": "bunch-2",
+     "piece": "drying elves ear",
+     "role": "store",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        0.02
+       ],
+       [
+        "$y",
+        0.06
+       ]
+      ]
+     },
+     "why": "for sick eggs"
+    },
+    {
+     "id": "bunch-3",
+     "piece": "hanging basket",
+     "role": "store",
+     "put": {
+      "over": "$over",
+      "where": [
+       [
+        "$x",
+        0.12
+       ],
+       [
+        "$y",
+        -0.04
+       ]
+      ]
+     },
+     "why": "feathers and dry moss"
+    }
+   ]
+  },
+  "pegs": {
+   "says": "a metre of wall with a household's things on it",
+   "rows": [
+    {
+     "id": "pegs",
+     "piece": "cloak pegs",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ],
+      "height": 1.7
+     },
+     "why": "cloaks and a coil of line, hung where the hand finds them"
+    }
+   ]
+  },
+  "water": {
+   "says": "water and what it is fetched in",
+   "rows": [
+    {
+     "id": "water",
+     "piece": "great urn",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "water from the spring, a dipper on its rim"
+    }
+   ]
+  },
+  "store corner": {
+   "says": "three or four different stores side by side along a wall",
+   "rows": [
+    {
+     "id": "store-1",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.05
+      ]
+     },
+     "why": "pickled roots"
+    },
+    {
+     "id": "store-2",
+     "piece": "tied sack",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.05
+      ]
+     },
+     "why": "saltrice"
+    },
+    {
+     "id": "store-3",
+     "piece": "wicker basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.17
+      ]
+     },
+     "why": "gourds and yams"
+    }
+   ]
+  },
+  "night things": {
+   "says": "beside a bed",
+   "rows": [
+    {
+     "id": "night",
+     "piece": "small wide basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "what its owner takes off at night"
+    }
+   ]
+  },
+  "trade wall": {
+   "says": "a wall that shows the trade",
+   "rows": [
+    {
+     "id": "board",
+     "piece": "mason's tool board",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ],
+      "height": 1.65
+     },
+     "why": "every tool has its peg"
+    },
+    {
+     "id": "cloth",
+     "piece": "small hanging",
+     "role": "dressing",
+     "put": {
+      "hung": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.2
+      ],
+      "height": 1.75
+     },
+     "why": "the sign of the family, in red and jade"
+    }
+   ]
+  },
+  "elder's seat": {
+   "says": "the one chair with a back in a hamlet",
+   "rows": [
+    {
+     "id": "seat",
+     "piece": "woven chair",
+     "role": "seat",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "the elder hears people from it"
+    }
+   ]
+  },
+  "workshop floor": {
+   "says": "what falls from a mason's bench",
+   "rows": [
+    {
+     "id": "chips",
+     "piece": "sawdust on the floor",
+     "role": "store",
+     "put": {
+      "at": "$bench",
+      "side": "front",
+      "gap": 0.1
+     },
+     "why": "stone dust and chips"
+    },
+    {
+     "id": "offcuts",
+     "piece": "heap of offcuts",
+     "role": "store",
+     "put": {
+      "at": "$bench",
+      "side": "left",
+      "gap": 0.1
+     },
+     "why": "pieces too good to throw out"
+    }
+   ]
+  },
+  "doorway jars": {
+   "says": "outside a door, on the side its leaf does not swing to",
+   "rows": [
+    {
+     "id": "jar-1",
+     "piece": "tall jar",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.09
+      ]
+     },
+     "why": "rain water"
+    },
+    {
+     "id": "jar-2",
+     "piece": "wide jar",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "ash for the beds"
+    },
+    {
+     "id": "jar-3",
+     "piece": "lidded basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.09
+      ]
+     },
+     "why": "seed yams"
+    }
+   ]
+  },
+  "drying": {
+   "says": "a line of washing or fish across a sunny edge",
+   "with": {
+    "line": "drying line between posts"
+   },
+   "rows": [
+    {
+     "id": "line",
+     "piece": "$line",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "washing, dyed red and jade"
+    }
+   ]
+  },
+  "street seat": {
+   "says": "somewhere to sit and watch",
+   "rows": [
+    {
+     "id": "seat",
+     "piece": "short street bench",
+     "role": "seat",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "worn hollow in two places"
+    },
+    {
+     "id": "basket",
+     "piece": "small wide basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.05
+      ]
+     },
+     "why": "peelings for the beds"
+    }
+   ]
+  },
+  "street wares": {
+   "says": "a few things for sale on the ground by a wall",
+   "rows": [
+    {
+     "id": "scale",
+     "piece": "spice stand",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.06
+      ]
+     },
+     "why": "roots and river herbs in bowls"
+    },
+    {
+     "id": "sack",
+     "piece": "open sack stand",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.05
+      ]
+     },
+     "why": "saltrice by the bowl"
+    }
+   ]
+  }
+ }
+}

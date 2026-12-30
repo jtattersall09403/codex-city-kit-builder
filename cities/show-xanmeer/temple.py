@@ -7,7 +7,7 @@ import carved
 import fittings
 import inside
 import outside
-from place import U, Place, ground, pyramid
+from place import U, Place, ground, jungle, pyramid, seam
 from stones import noise
 
 H = 2.44
@@ -43,11 +43,14 @@ def outdoors():
     P.put(outside.tumble, (X+1.5, Y-5.6, .25), .6, n=9, seed=6, w=2.8, d=2.2, big=.8); P.put(outside.mooring, (X-4.4, Y-3.7, base-.35), .2)
     for i in range(6): P.put(outside.paving, (X+4.7+i*1.86, Y-1.0+.42*i, float(land(np.array(X+5.6+i*1.86), np.array(Y+.42*i)))-.03+.06), .22, w=1.8, d=1.8, seed=1+i % 3)
     P.open = [dict(id='DiversCamp', name="The divers' camp", use='yard', **{'for': 'the divers sort and sell what they bring up'}, holder='the divers', outline=[(X+.3+i*2.55, Y+.35+j*2.73) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], ground=base+.03, ways_in=[{'at': (X-3.2, Y+.35, base), 'from': 'the lake stair', 'main': True}], ways=[dict(line=[(X-4.2, Y+.2, base), (X-1.2, Y+.35, base)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(X-3.4, Y+.3, base+1.6), target=(X+1., Y+.3, base+.8))])]
-    P.land = land; P.ground = ground(land, (-46, -44), (56, 50)); r = np.random.default_rng(5)
-    for i in range(420):
-        x, y = r.uniform(-44, 54), r.uniform(-42, 48); g = float(land(np.array(x), np.array(y)))
-        if g < .25 or abs(x-X) < 6.2 and abs(y-Y) < 6.2 or abs(x) < 19 and abs(y) < 17 or X+4 < x < X+17 and abs(y-Y-1) < 2.6: continue
-        far = max(abs(x), abs(y)) > 27; k = 'tree' if far and r.random() < .26 else ('fern' if r.random() < .6 else 'leafy'); P.plants.append(dict(id=f'temple-plant-{len(P.plants)+1}', kind=k, at=[round(x, 2), round(y, 2), round(g-.05, 2)], tall=round({'tree': r.uniform(8, 13), 'fern': r.uniform(.6, 1.3), 'leafy': r.uniform(.8, 1.8)}[k], 2)))
+    P.land = land; P.ground = ground(land, (-46, -44), (56, 50)); jungle(P, land, (-46, -44), (56, 50), lambda x, y: min(max(abs(x-X), abs(y-Y))-6.4, max(abs(x)-19, abs(y)-17), 9 if not (X+4 < x < X+17 and abs(y-Y-1) < 2.6) else -1), wet=.25, tries=2800, seed=5, trees=.42, belt=2.)
+    b = .9-2*H
+    P.put(outside.roots, (-6.2*U, -STEPS[2][1]/2*U, b+2*H), 0., h=H, wide=4.6, n=13, r=.20, out=1.9, seed=2); P.put(outside.roots, (-6.2*U-.4, -STEPS[1][1]/2*U-.1, b+1*H+.9), .1, h=H-.9, wide=4.2, n=9, r=.15, out=1.6, trunk=False, seed=5); P.plants.append(dict(id='temple-strangler', kind='tree', at=[round(-6.2*U, 2), round(-STEPS[2][1]/2*U+.7, 2), round(b+3*H-.1, 2)], tall=12.5, wide=8., fixture='joint', why='the tree that broke this corner: its roots are the kit\'s own'))
+    P.put(outside.roots, (4.6*U, STEPS[3][1]/2*U, b+3*H), math.pi, h=H, wide=3.6, n=9, r=.14, out=1.2, seed=3); P.plants.append(dict(id='temple-fig', kind='tree', at=[round(4.6*U, 2), round(STEPS[3][1]/2*U-.7, 2), round(b+4*H-.1, 2)], tall=8.5, wide=6., fixture='joint', why='a second fig, on the far side'))
+    for t in (2, 3, 4):
+        w_, d_ = STEPS[t-1]; w1, d1 = STEPS[t]; zz = b+t*H
+        for s, (a_, b_) in enumerate((((-w1/2*U, -d1/2*U-.55), (-1.9*U, -d1/2*U-.55)), ((1.9*U, -d1/2*U-.55), (w1/2*U, -d1/2*U-.55)), ((w1/2*U+.55, -d1/2*U), (w1/2*U+.55, d1/2*U)), ((-w1/2*U-.55, -d1/2*U), (-w1/2*U-.55, d1/2*U)))): seam(P, a_, b_, zz, 5, t*7+s, (.5, 1.1), ('fern', 'leafy', 'fern', 'shrub'))
+    for x, y, a in ((U+.05, -2.5*U-6.4, 0.), (-U-.95, -2.5*U-6.4, 0.)): pass
     P.views = {'from the lake': ((-13, -36, 1.5), (0, -3, 4.2), 28), 'foot of the stair': ((-3.6, -25.5, 1.0), (.6, -6, 5.2), 22), 'fallen corner': ((-23, -25, 2.0), (-7, -9, 3.0), 30), 'from the camp': ((14.6, -14.8, 2.4), (-1, -4, 5.0), 24), 'from the bank': ((27, 21, 4.6), (0, -1, 4.0), 26), 'at the temple door': ((3.4, -9.0, TOP+1.6), (-.4, .5, TOP+1.5), 18), 'the divers\' camp': ((19.55, -9.3, 2.75), (23.2, -9.0, 1.7), 15)}
     return P
 
@@ -89,6 +92,10 @@ def hall():
     P.put(inside.gable, (-W2, 12*U, FL+h), 0., **v); P.put(inside.gable, (W2, 0, FL+h), math.pi, **v)
     P.put(fittings.sun_disc, (0, 12*U-.02, FL+3.5), 0., r=1.75); P.put(fittings.altar, (0, 11.1*U, FL), 0., w=2.2, as_='altar')
     for g in (-1, 1): P.put(fittings.firebowl, (g*2.15, .75, FL), 0.)
+    for y, s in ((7.35*U, 1), (8.4*U, 2)): P.put(outside.lianas, (W2-4*U-.9, y, FL+h+4.45), 0., L=1.8, drop=3.4, n=5, seed=s); P.put(outside.curtain, (W2-4*U-.9, y+.3, FL+h+4.45), 0., L=1.8, drop=1.3, seed=s)
+    for g in (-1, 1):
+        for y, s in ((3.2, 1), (6.4, 2), (8.0, 3)): P.put(outside.curtain, (g*e, (y if g > 0 else y+1.1)*U, FL+.02), g*-math.pi/2, L=1.9, drop=.95, y=-.06, seed=s+(g > 0)*3)
+    P.put(outside.roots, (-e, 4.1*U, DEEP), -math.pi/2, h=round(low, 4), wide=2.4, n=7, r=.10, out=.9, trunk=False, seed=4)
     P.door('hall-in', (0, .0, FL), math.pi, 'out to the top of the temple')
     # the way under the water, and the chamber it comes up in
     X, Y = CH; S = round(5*U, 4); x1 = X+5*U; P.put(inside.passage, (-e, y0, DEEP), math.pi/2, L=round(-e-x1, 4), w=1.5, h=2.0)

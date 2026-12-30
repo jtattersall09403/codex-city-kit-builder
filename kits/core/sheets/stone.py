@@ -94,6 +94,16 @@ def slab(seed=51):
     return c, h.astype('f4'), .16, 4.0
 
 
+def hide(seed=61, scute=(.20, .16), block=(4/3, .8), worn=.6):
+    """Stone carved as a beast's hide: rows of square scutes, each a low dome, worn away in patches, over the joints of the great blocks
+    a figure is built of. For colossal heads and gods. scute, block: metres across and high, whole numbers of them in 4 m; worn: 0 none, 1 half gone."""
+    c, h, s, m = slab(); y, x = np.mgrid[0:N, 0:N].astype('f4')*4/N; x = x+.012*noise(seed, 2, 30, 1.2); y = y+.012*noise(seed+1, 2, 30, 1.2)
+    def cells(w, t): r = np.floor(y/t); u = (x/w+.5*(r % 2)) % 1; v = (y/t) % 1; return np.minimum(np.minimum(u, 1-u)*w, np.minimum(v, 1-v)*t)
+    dome = np.clip(cells(*scute)/.030, 0, 1)**.6; keep = ease(noise(seed+2, 1, 9, 1.4), -1.7+worn, -.5+worn); joint = np.exp(-(cells(*block)/.009)**2)
+    dark = (1-.50*keep*(1-dome)-.70*joint)[..., None]; g = (np.clip(noise(seed+3, 2, 20, 1.3), 0, 1.4)*.35*(1-.6*dome*keep))[..., None]
+    return (c*dark*(1-g+g*np.array([.72, .86, .50], 'f4'))).astype('f4'), (h+.011*dome*keep-.026*joint).astype('f4'), s, m
+
+
 def basalt(seed=71):
     """The dark foundation courses under the hill, damp and mossed."""
     m = 4.0

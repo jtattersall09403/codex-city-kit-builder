@@ -8,7 +8,7 @@ import fittings
 import inside
 import outside
 from lite import wares
-from place import U, Place, ground, look
+from place import U, Place, ground, look, seam
 from stones import noise
 from street import boat
 
@@ -45,8 +45,13 @@ def outdoors():
         g = float(land(np.array(float(x)), np.array(float(y))))-.6
         for i in range(n): P.put(outside.drum, (x, y, g+i*h_), k*.7, r=r_-.22*i, h=h_, taper=.12, band='fret' if i == n-1 else None, cope=i == n-1, n=20, seed=k)
         P.put(outside.tumble, (x+1.4, y-.6, g+n*h_), k, w=r_*1.2, d=r_, n=6, seed=k, big=.8); P.put(outside.tumble, (x+r_*1.4, y-1, g+.4), k*2, w=4., d=3., n=10, seed=k+1, big=1.1); P.put(outside.creeper, (x-1.3, y-r_-.0, g+(n-1)*h_), 0., L=2.6, h=round(h_, 3), seed=k, full=.5)
-    P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True)
-    P.land = land; P.ground = ground(land, (-46, -46), (46, 46), 2.); P.open = []
+    P.put(boat, (4*U+.2, y0+2.6, .02), 1.45, dry=True); P.put(boat, (-2.7*U, y0-.9, .02), .35, dry=True)
+    for x, y, a, s in ((-.42*U, NECK-L*.97, 0., 1), (.05*U, NECK-L*.985, 0., 2)): P.put(outside.curtain, (x, y, F+.30*L), a, L=.8, drop=.5, y=0., seed=s)
+    for g in (-1, 1):
+        for k, (u_, d) in enumerate(((.30, .8), (.52, .6), (.70, .5))): P.put(outside.curtain, (g*(.245-.09*u_)*L, NECK-(u_ if g < 0 else u_+.11)*L, F+.355*L), -g*-math.pi/2 if g > 0 else -math.pi/2, L=1.2, drop=d, y=-.10, seed=3+k)
+    for q, (a0, a1) in enumerate(((.2, 1.1), (1.9, 2.9), (3.4, 4.2))): seam(P, (7.4*math.cos(a0), 7.4*math.sin(a0)), (7.4*math.cos(a1), 7.4*math.sin(a1)), F, 6, 20+q, (.45, .9))
+    seam(P, (-2.9, NECK), (-2.9, NECK-5), F, 5, 31); seam(P, (2.9, NECK), (2.9, NECK-5), F, 5, 32)
+    P.land = land; P.ground = ground(land, (-46, -46), (46, 46), 2.); P.open = [dict(id='LampLanding', name='The landing', use='quay', **{'for': 'the crew lands its cargo here'}, holder='the smugglers', outline=[(-w/2*U, y0), (w/2*U, y0), (w/2*U, y0+3*U), (-w/2*U, y0+3*U)], ground=F, ways_in=[{'at': (0, y0, F), 'from': 'the sea stair', 'main': True}], ways=[dict(line=[(0, y0, F), (0, y0+3*U, F)], wide=1.4, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(0, y0-1, F+1.6), target=(1., y0+4, F+.6))])]
     P.lights = [dict(kind='lantern', at=[0, NECK-1.0, JAW+2.0], radius=5., strength=.9, colour=[1., .68, .34], shadow=False, fixture='a small lamp the crew hangs in the throat')]
     P.views = {'from the open sea': ((-17, -31, 1.6), (0, -3, 3.4), 28), 'before the jaws': ((-3.0, -16.5, 1.7), (.4, 0, 4.0), 22), 'on the tongue': ((.45, NECK-L*.70, JAW+1.5), (0, NECK, JAW+1.3), 20), 'out through the teeth': ((.35, NECK-1.4, JAW+1.6), (0, -14, 2.2), 20), 'from the side': ((21, -7, 2.4), (0, -1, 3.8), 26), 'from behind': ((-12, 24, 3.2), (0, 0, 3.6), 26)}
     return P
@@ -71,6 +76,20 @@ def _frame():
     m = Mesh(); w, h = WAY[0]+.7, WAY[1]+.5; f = Face((-w/2, 0, -.1), (w/2, 0, -.1), (-w/2, 0, h), (w/2, 0, h)); import random; o = outside._hole(m, f, w/2, .1, 1.24, 2.10, .0, .4, random.Random(1), 'old', None, True, None); from lite import parts; parts.panel(m, f, 'XanInner', [o]); m.solid((-w/4-.31, .2, h/2), (w/2-.62, .4, h)); m.solid((w/4+.31, .2, h/2), (w/2-.62, .4, h)); return m
 
 
+def works_ladder(h=3.):
+    from lite import works
+    return works.ladder(h, look.WOOD, look.REED)
+
+
+def landing():
+    from street import part
+    y0 = -11.6; P = part('LampLanding', (-1.85*U, y0+.8, 1.85*U, y0+3*U+.4), F, scene='lamp', by='the Argonians before the Duskfall', title='The landing under the jaws', about='The crew lands its cargo here by night and has it down the throat before morning.', holder='the smugglers', who='the smugglers', arrival=[0, y0-.4, F, 0.], gives=[dict(kind='container', what='a chest not yet carried in', new=True, at=['chest'])], people=[dict(who='a smuggler', at='way', side='front', does='keeps watch')]); P.use('way', (0, y0+2.2, F), (1.2, 1.2), 'the way in')
+    P.lights = [dict(kind='lantern', at=[1.5*U, y0+1.0, F+1.4], radius=6., strength=.8, colour=[1., .72, .40], shadow=False, fixture='the crew\'s lantern on the post')]
+    for n, x, y in (('cargo-1', -1.35*U, y0+1.9),): P.use(n, (x, y, F), (.8, .8), 'the cargo')
+    P.reserve('casks', (-1.45*U, y0+4.2, F), math.pi/2, role='urn', extent=[.9, .9, 1.2]); P.reserve('chest', (1.45*U, y0+4.4, F), -math.pi/2, role='chest', extent=[1.1, .75, .9])
+    return P
+
+
 W = 4*U; H = 3.4; STEP = H+.55
 
 
@@ -88,6 +107,7 @@ def rooms():
         else: P.put(outside.paving, (0, 0, z), 0., w=W, d=W, seed=4)
         P.zone('ABC'[i], (0, 0, z), (W, W), H)
     z2, z3 = -STEP, -2*STEP
+    P.put(fittings.tripod, (W/2, W/2, 0), .55, h=3.0, spread=1.55, drop=5.15, load='net', seed=2); P.put(works_ladder, (2.2, 4.3, z3), 2.2, h=3.0); P.put(outside.lianas, (W/2-.8, W/2+.8, z2-.5), 0., L=1.6, drop=1.4, n=5, seed=3)
     P.door('throat-in', (W/2, 0, 0), math.pi, 'out along the tongue'); P.put(fittings.jaw_bar, (1.9, 0, 0), math.pi); P.put(outside.tumble, (W/2, W/2, z3), .4, w=2.2, d=1.8, n=8, seed=2, big=.8); P.put(fittings.firebowl, (1.0, W-1.0, 0), 0., h=.9)
     for x, y, h, q in ((.7, W-.7, 1.6, 1), (1.75, W-.62, 1.45, 2), (.62, W-1.75, 1.5, 3), (2.75, W-.6, 1.6, 4)): P.put(oil, (x+3.6*0, y, z3), q, h=h, seed=q)
     P.put(fittings.firebowl, (1.95, 5.3, z2), 0., h=.9); P.put(fittings.firebowl, (4.6, 6.6, z3), 0., h=.9)

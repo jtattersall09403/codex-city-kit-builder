@@ -1,0 +1,106 @@
+{
+ "people": "nobody; dreugh, crocodiles and the fish, and the divers who come for a day",
+ "about": "A room that is swum. Everything that floats has gone or is caught under the ceiling; what is left is stone, clay and bronze, half in silt. In a room with trapped air the divers keep what they need for an hour.",
+ "colours": {
+  "clay": "urns furred green to the water's line",
+  "metal": "bronze gone green",
+  "light": "green daylight through a drowned doorway, glowing stones, the divers' one lamp"
+ },
+ "habits": [
+  "Nothing of wood, cloth or reed lies under water.",
+  "Urns stand on ledges above the line, or lie on their sides in silt.",
+  "A ledge out of the water comes every twenty metres.",
+  "Something to take lies on the floor of each pool."
+ ],
+ "kinds": {
+  "flooded hall": [
+   "ledge urns"
+  ],
+  "air pocket": [
+   "divers' ledge",
+   "ledge urns"
+  ]
+ },
+ "groups": {
+  "ledge urns": {
+   "says": "what stands on a ledge over the water",
+   "rows": [
+    {
+     "id": "urn-1",
+     "piece": "great urn",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.12
+      ]
+     },
+     "why": "full of black seed"
+    },
+    {
+     "id": "urn-2",
+     "piece": "woven urn",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.03
+      ]
+     },
+     "why": "the water has reached its foot"
+    }
+   ]
+  },
+  "divers' ledge": {
+   "says": "what divers keep in a pocket of air",
+   "rows": [
+    {
+     "id": "rope",
+     "piece": "rope coil",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       -0.12
+      ]
+     },
+     "why": "the line back"
+    },
+    {
+     "id": "net",
+     "piece": "net basket",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0
+      ]
+     },
+     "why": "let down empty and drawn up full"
+    },
+    {
+     "id": "crate",
+     "piece": "small crate",
+     "role": "store",
+     "put": {
+      "against": "$wall",
+      "in": "$in",
+      "along": [
+       "$along",
+       0.12
+      ]
+     },
+     "why": "moss, to pack pottery in"
+    }
+   ]
+  }
+ }
+}

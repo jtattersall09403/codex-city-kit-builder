@@ -7,7 +7,7 @@ import carved
 import fittings
 import inside
 import outside
-from place import U, Place, ground, look, runs
+from place import U, Place, ground, jungle, look, runs, seam
 from stones import noise
 
 B = 3.05                                         # one bench
@@ -57,11 +57,20 @@ def outdoors():
     c = 5.55*U; P.put(fittings.hearth, (3.2*U, c-.3, -B), 0., w=1.35)
     for x, y_, L_, q in ((-5.6, 6.5, 3.4, 1), (1.4, 6.5, 2.6, 2), (4.4, 6.5, 3.0, 3)): P.put(outside.creeper, (x*U, y_*U, -B), 0., L=L_, h=B, seed=q, full=.6)
     P.open = [dict(id='QuarryYard', name='The quarry ledge', use='yard', **{'for': 'the family cooks, mends and sells picks here'}, holder='the quarry family', outline=[(-6*U, 4.9*U), (6*U, 4.9*U), (6*U, 6.4*U), (-6*U, 6.4*U)], ground=-B, ways_in=[{'at': (-6*U, 5.4*U, -B), 'from': 'the ledge', 'main': True}], ways=[dict(line=[(-6*U, 5.1*U, -B), (6*U, 5.1*U, -B)], wide=1.2, **{'for': 'people'})], pitches=[], walls=[], edges=[], cover=[], seams=[], views=[dict(eye=(-6*U, 5.2*U, -B+1.6), target=(3*U, 5.6*U, -B+.6))])]
-    P.land = land; P.ground = ground(land, (-44, -44), (44, 44), 1.2); r = np.random.default_rng(12)
-    for i in range(420):
-        x, y_ = r.uniform(-42, 42, 2); o = max(abs(x)-e0, abs(y_)-TOPS[0][1]/2*U)
-        if o < 1.6 or o < 6 and y_ > 0 and abs(x) < e0+1 or x > e0 and abs(y_) < 14 and o < 11: continue
-        k = 'tree' if o > 8 and r.random() < .36 else ('fern' if r.random() < .55 else 'leafy'); P.plants.append(dict(id=f'pit-plant-{len(P.plants)+1}', kind=k, at=[round(x, 2), round(y_, 2), round(float(land(np.array(x), np.array(y_)))-.05, 2)], tall=round({'tree': r.uniform(8, 13), 'fern': r.uniform(.6, 1.3), 'leafy': r.uniform(.8, 1.8)}[k], 2)))
+    P.land = land; P.ground = ground(land, (-44, -44), (44, 44), 1.2); jungle(P, land, (-44, -44), (44, 44), lambda x, y: -1 if y > 0 and abs(x) < e0+1 and y < TOPS[0][1]/2*U+3.4 or x > e0 and abs(y) < 14 and x < e0+11 else max(abs(x)-e0, abs(y)-TOPS[0][1]/2*U)-3.6, tries=2600, seed=12, trees=.40, belt=1.2)
+    from lamp import works_ladder
+    for (x, y, zz), a, h_ in (((4.9*U, 4.62*U, -2*B), 0., B), ((-5.3*U, 4.62*U, -2*B), 0., B), ((-3.2*U, 2.85*U, -3*B), 0., B)): P.put(works_ladder, (x, y, zz), a, h=h_)
+    r = np.random.default_rng(3)
+    for t, ((w_, d_), zz) in enumerate(zip(TOPS, (-B, -2*B, -3*B))):
+        for s in range(4):
+            a = s*math.pi/2; c, q = math.cos(a), math.sin(a); n, half = (w_, d_/2) if s % 2 == 0 else (d_, w_/2); G = lambda x, y, z_: ((c*x-q*y)*U, (q*x+c*y)*U, z_)
+            for k in range(3 if t == 0 else 2):
+                x = r.uniform(-n/2+.6, n/2-2.4); L_ = r.uniform(2., 3.8)
+                if t == 0 and s == 2 and x < 0 or t == 1 and s == 0 and abs(x+1) < 2.4: continue
+                P.put(outside.creeper, G(x, half, zz), a, L=round(L_, 2), h=B, seed=int(r.integers(1, 9)), full=.8)
+            p0, p1 = G(-n/2+.4, half-.35, zz), G(n/2-.4, half-.35, zz); seam(P, p0[:2], p1[:2], zz, 9, t*5+s, (.45, 1.0), ('fern', 'leafy', 'fern', 'shrub'))
+    for x, s, q in ((-7.1, 2.6, 1), (1.6, 2.2, 2), (7.2, 2.4, 3)): P.put(outside.roots, (x*U, TOPS[0][1]/2*U, -B), 0., h=B, wide=s, n=7, r=.10, out=.8, trunk=False, seed=q)
+    P.put(fittings.tripod, (-1.6*U, .4*U, -3*B), .8, h=3.2, load='face', drop=1.0); P.put(fittings.sledge, (-3.3*U, -1.2*U, -3*B), 2.2); P.put(outside.blocks, (3.4*U, 1.9*U, -3*B), .1, nx=2, ny=1, nz=2, seed=7); P.put(outside.tumble, (-3.6*U, 2.0*U, -3*B), 1., n=9, w=3., d=2., seed=5, big=.8)
     P.views = {'from the south lip': ((-9.5, -TOPS[0][1]/2*U-4.5, 2.6), (1.5, 6, -1.6), 22), 'under the gods': ((-2.8, 5.2*U, -B+1.65), (4.2, Y+.5, 1.2), 18), 'from the pit floor': ((-6.6, -4.2, -3*B+1.65), (3.6, 12, .6), 18), 'the thrown god': ((6.2, -3.4, -3*B+1.7), (-1.0, 2.6, -3*B+1.0), 20), 'from the yard': ((e0+9.5, -9.5, 2.3), (-2, 6, .2), 24), 'the family\'s ledge': ((-3.4*U, 5.3*U, -B+1.65), (4.5*U, 5.8*U, -B+.6), 20)}
     return P
 
@@ -100,6 +109,9 @@ def hall():
     for (x0, y0, z0), (x1, y1, z1) in zip(way, way[1:]):
         n = 5
         for i in range(n): t = (i+.5)/n; P.put(step_stone, (x0+(x1-x0)*t+g.uniform(-.06, .06), y0+(y1-y0)*t, z0+(z1-z0)*t-1.0), g.uniform(-.12, .12), seed=int(i % 3))
+    P.put(fittings.tripod, (4.0, 4.6, .05), .4, h=3.5, spread=1.2, drop=.8, load='face', seed=3); P.put(fittings.sledge, (9.2, 2.35, 0), 1.35); P.put(fittings.saw, (8.9, 5.35, 2.16), .7); P.put(ladder, (4.9, 3.05, 0), 0., h=2.4)
+    for y, s in ((3.5*U, 1), (4.6*U, 2)): P.put(outside.lianas, (HW/2-.75, y, h+3.0), 0., L=1.5, drop=2.8, n=6, seed=s); P.put(outside.curtain, (HW/2-.75, y+.25, h+3.0), 0., L=1.5, drop=1.1, seed=s)
+    for x, y, a, s in ((0, 9.0, -math.pi/2, 1), (HW, 4.4, math.pi/2, 2)): P.put(outside.roots, (x, y, 0), a, h=h, wide=2.6, n=7, r=.11, out=1.0, trunk=False, seed=6+s)
     for x, y in ((1.0, 1.0), (HW-1.0, 1.0), (HW/2-2.7, HD-3.3), (HW/2+2.7, HD-3.3)): P.put(fittings.firebowl, (x, y, 0), 0., fire=y > 3)
     P.zone('A', (0, 0, 0), (HW, 3.0), h); P.zone('B', (0, HD-3.6, 0), (HW, HD), h); P.zone('M', (0, 3.0, 0), (HW, HD-3.6), h)
     P.use('arrive', (HW/2, 1.6, 0), (2., 1.4), 'way in'); P.use('offer', (HW/2+2.6, HD-1.6, 0), (1.2, 1.2), 'the largest god'); P.reserve('chest', (1.2, HD-.62, 0), 0., role='chest', extent=[1.5, .85, .9])
@@ -108,6 +120,11 @@ def hall():
     P.lights = [dict(kind='well', at=[HW/2, 4*U, h+2.6], radius=12., strength=2.3, colour=[.95, .92, .80], shadow=True, fixture='the slot the gods were thrown in by', watts=1500, size=.7)]
     P.views = {'from the hall door': ((HW/2-.9, .8, 1.65), (HW/2+.3, HD, 2.0), 16), 'over the fallen': ((6.3, 6.9, 2.7), (HW/2, HD-1, 2.6), 17), 'the largest god': ((HW/2-3.6, HD-4.4, 1.6), (HW/2+.6, HD-1.6, 2.7), 18), 'back over the heap': ((HW-1.2, HD-1.3, 1.7), (2.5, 3.0, 1.2), 17)}
     return P
+
+
+def ladder(h=2.4):
+    from lamp import works_ladder
+    return works_ladder(h)
 
 
 def step_stone(seed=1):

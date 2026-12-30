@@ -403,3 +403,55 @@ def quarry(L=4*U, h=3.05, corner=None, wedges=True, seed=1):
 
 
 PIECES.update({f.__name__: f for f in (ramp, blocks, quarry)})
+
+
+def lamp(h=1.1, w=.46, seed=1):
+    """A street lamp of this people: a post of one stone, a box with four panes of horn, a stepped lid. The light is a row at h+.32."""
+    m = Mesh(); R = random.Random(f'lamp{h}{seed}'); block(m, (0, 0, 0), (w+.22, w+.22, .16), None, .035, 'd', R=R, rough=.05); block(m, (0, 0, .16), (w, w, h-.30), None, .035, 'd', R=R, taper=.16); block(m, (0, 0, h-.14), (w+.14, w+.14, .14), None, .03, '', R=R, rough=.05); s = w/2
+    for i in range(4):
+        A = rot(i*math.pi/2); block(m, A @ np.array((s-.05, -s+.05, h)), (.12, .12, .50), A, .02, 'du', R=R); m.quad('XanGlow', *[A @ np.array(p) for p in ((-s+.10, -s+.075, h), (s-.10, -s+.075, h), (s-.10, -s+.075, h+.50), (-s+.10, -s+.075, h+.50))], [(.1, .1), (.6, .1), (.6, .85), (.1, .85)], 1.)
+    for z, k, t in ((h+.50, w+.20, .12), (h+.62, w-.04, .11), (h+.73, w*.45, .12)): block(m, (0, 0, z), (k, k, t), None, .03, 'd', R=R, rough=.05)
+    m.solid((0, 0, (h+.7)/2), (w+.12, w+.12, h+.7)); return weather(m, damp=.4, green=.3)
+
+
+PIECES['lamp'] = lamp
+
+
+def tube(m, path, r0, r1, col=(.62, .50, .36), sides=6, mat='XanRock', seed=0):
+    """A root or a liana along a path, thinning from r0 to r1."""
+    P = np.asarray(path, float); n = len(P); T = np.gradient(P, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]; g = np.random.default_rng(seed); a = np.linspace(0, math.tau, sides+1); ref = np.where(np.abs(T[:, 2:]) > .9, [[1., 0, 0]], [[0, 0, 1.]]); A = np.cross(T, ref); A /= np.maximum(np.linalg.norm(A, axis=1), 1e-9)[:, None]; B = np.cross(T, A)
+    r = (r0+(r1-r0)*np.linspace(0, 1, n))*g.uniform(.88, 1.14, n); V = P[:, None]+r[:, None, None]*(np.cos(a)[None, :, None]*A[:, None]+np.sin(a)[None, :, None]*B[:, None]); run = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; UV = np.stack([np.tile(np.linspace(0, .5, sides+1), (n, 1)), np.tile(run[:, None]/2, (1, sides+1))], -1); shade = g.uniform(.8, 1.05, n)[:, None, None]*np.asarray(col)
+    q = V[1, 1]-V[0, 0]; flip = np.dot(np.cross(V[0, 1]-V[0, 0], V[1, 0]-V[0, 0]), V[0, 0]-P[0]) < 0; m.grid(mat, V, UV, np.broadcast_to(shade, V.shape), flip=flip)
+
+
+def roots(h=2.44, wide=3.4, n=11, r=.17, out=1.5, trunk=True, seed=1):
+    """The roots of a tree that has taken hold on a step: they grip its edge, run down its face and go in at its foot. The step's edge is y 0, the tree stands at (0, .7, h): a game tree goes there."""
+    m = Mesh(); R = random.Random(f'roots{h}{wide}{seed}'); b = batter(h); col = (.60, .50, .37)
+    for i in range(n):
+        t = (i+.5)/n*2-1; x1 = t*wide/2+R.uniform(-.2, .2); x0 = t*.35; q = R.uniform(.55, 1.); far = R.uniform(.35, 1.)*out; w = lambda k: R.uniform(-k, k)
+        path = [(x0*.6, .62, h+.55*q), (x0, .30, h+.22), (x0+(x1-x0)*.25, -.05, h+.10), (x0+(x1-x0)*.38, -.32, h-.10), (x0+(x1-x0)*.55+w(.1), -.24, h*.72), (x0+(x1-x0)*.72+w(.16), -.22-b*.2, h*.48), (x0+(x1-x0)*.88+w(.16), -.22-b*.7, h*.22), (x1, -.40-b, .06), (x1+w(.3), -.40-b-far*.5, .03), (x1+w(.5), -.40-b-far, -.12)]
+        tube(m, craft.smooth_path(path, .34), r*q, r*q*.32, col, 5, seed=i+seed*50)
+        for j in range(2):                                     # finer ones that leave it and find their own way down
+            k = R.randrange(3, 6); p = np.array(path[k]); tube(m, craft.smooth_path([p, p+(w(.35), -.05, -h*.16), p+(w(.6), -.03-b*.3, -h*.34), (p[0]+w(.7), -.30-b, .0)], .45), r*.32*q, r*.10, col, 4, seed=i*7+j)
+    if trunk: a = np.linspace(0, math.tau, 13); m.lathe('XanRock', (0, .7, h-.05), [(.86, 0), (.60, .30), (.46, .75), (.40, 1.5), (.37, 2.2)], 12, [.45, .52, .56, .58, .6], wraps=2); m.solid((0, .7, h+1.), (.9, .9, 2.1))
+    return weather(m, damp=.6, green=.4)
+
+
+def curtain(L=2.4, drop=1.0, y=-.30, seed=1):
+    """Hanging moss along an edge: it starts at the origin and hangs from z 0. For lips, lintels, jaws and the slot of a roof."""
+    m = Mesh(); R = random.Random(f'curtain{L}{drop}{seed}'); x = 0.
+    while x < L-.2:
+        w = R.uniform(.45, .9); d = drop*R.uniform(.55, 1.15); c = R.randrange(4); k = R.randrange(2); u0, u1 = c*.25+.012, c*.25+.238; v1, v0 = (.998, .56) if k == 0 else (.485, .06); yy = y+R.uniform(-.05, .05); o = R.uniform(-.06, .10)
+        m.quad('XanMoss', (x, yy-o, -d), (x+w, yy+o, -d), (x+w, yy, .02), (x, yy, .02), [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], R.uniform(.7, .95)); x += w*R.uniform(.6, 1.3)
+    return m
+
+
+def lianas(L=3.6, drop=2.6, n=9, seed=1):
+    """Roots that have come through a roof and hang: along x from the origin, from z 0 down."""
+    m = Mesh(); R = random.Random(f'lianas{L}{drop}{seed}')
+    for i in range(n):
+        x, y, d = L*(i+.5)/n+R.uniform(-.2, .2), R.uniform(-.25, .25), drop*R.uniform(.35, 1.); q = R.uniform(-.3, .3); tube(m, craft.smooth_path([(x, y, .3), (x+q*.2, y, -d*.3), (x+q*.8, y+q*.3, -d*.65), (x+q*.6, y+q*.5, -d)], .3), R.uniform(.03, .08), .008, (.60, .48, .34), 5, seed=i)
+    return m
+
+
+PIECES.update({f.__name__: f for f in (roots, curtain, lianas)})

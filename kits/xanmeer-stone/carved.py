@@ -85,7 +85,7 @@ def head(kind='reptile', L=1.3, tris=None, way=None, seed=1):
         for i in range(5): u = .50+.105*i; w = .215-.06*(u-.5)/.5; F = np.minimum(F, np.minimum(bar(Q, (w-.03, -u, .44), (w-.022, -u, .30-.05*(i == 3)), .036, .010), bar(Q, (w-.035, -u-.05, .10), (w-.03, -u-.05, .21), .030, .010)))
         for i in range(5): a = math.pi*(.02+.115*i); c, s = math.sin(a), math.cos(a); F = np.minimum(F, box(Q, (.36*c*.86+.02, -.01-.012*i, .52+.40*s), (.11, .14, .34), .025, np.array([[s, 0, c], [0, 1, 0], [-c, 0, s]])))        # the feather ruff
         return F*L
-    w = .62*L if not croc else .30*L; m = sculpt(f, (-w, -1.04*L, -.04*L), (w, .02*L, (1.02 if not croc else .74)*L), L/(88 if not croc else 120), tris or (2600 if not croc else 14000), rough=.0022*L if not croc else .0007*L, open_=None if croc else 3, seed=seed)
+    w = .62*L if not croc else .30*L; m = sculpt(f, (-w, -1.04*L, -.04*L), (w, .02*L, (1.02 if not croc else .74)*L), L/(88 if not croc else 120), tris or (2600 if not croc else 14000), rough=.0022*L if not croc else .0007*L, open_=None if croc else 3, seed=seed, mat='XanCarve' if L > 1.2 else SLAB)
     if croc:                       # a course of signs let into each side of the snout, and a key along the jaw
         for name, z0, z1, w0, w1, u0, u1, o in (('glyph', .345, .405, .42, .27, .42, .94, .014), ('fret', .035, .072, .48, .25, .10, .96, .010)):
             for g in (-1, 1):
@@ -130,7 +130,7 @@ def idol(h=5.2, pose='knees', lean=0., roll=0., tris=7500, seed=1):
         else: F = join(F, box(X, (0, .0, .67), (.17, .16, .09), .03), k=.03)
         F = F+.004*np.cos(Q[..., 2]*95)*((Q[..., 2] > .86) & (Q[..., 2] < .99))
         return F*h
-    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4, seed=seed)
+    m = sculpt(f, (-.36*h, -.50*h, 0), (.36*h, .26*h, 1.0*h), h/105, tris, rough=.0016*h, open_=4, seed=seed, mat='XanCarve')
     def strip(name, x, y, z0, z1, u=0.): v0, v1, t = look.BAND[name]; k = t/((z1-z0)*h)/4; m.quad('XanTrim', *[(i*x*h, y*h, z*h) for i, z in ((-1, z0), (1, z0), (1, z1), (-1, z1))], [(u, v0), (u+2*x*h*k, v0), (u+2*x*h*k, v1), (u, v1)], 1.)
     strip('fret', .243, -.2025, .022, .068)
     if pose != 'broken': strip('glyph', .172, -.0585, .880, .920, .2); strip('meander', .128, -.0385, .925, .975)

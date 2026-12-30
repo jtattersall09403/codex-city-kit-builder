@@ -98,6 +98,27 @@ class Place:
         return np.concatenate(T).reshape(-1, 3, 3)
 
 
+def seam(P, a, b, z, n=4, seed=1, tall=(.45, .8), kinds=('fern', 'fern', 'leafy'), off=.0):
+    """What has seeded itself in the joint at the foot of a wall, in clumps, from a to b."""
+    from lite.plants import KINDS
+    r = np.random.default_rng(seed); a, b = np.array(a, float), np.array(b, float); c = np.sort(r.uniform(0, 1, max(1, n//2)))
+    for i in range(n):
+        t = np.clip(c[i % len(c)]+r.normal(0, .03), .01, .99); k = kinds[r.integers(len(kinds))]; q = KINDS[k]['least']; p = a+(b-a)*t; P.plants.append(dict(id=f'{P.name}-seam-{len(P.plants)+1}', kind=k, at=[round(p[0], 2), round(p[1]+r.uniform(-.06, .06), 2), round(z, 2)], tall=round(max(q, r.uniform(*tall)), 2), wide=.9, fixture='joint', why='it seeded itself where the paving meets the wall'))
+
+
+def jungle(P, land, lo, hi, keep, wet=.3, tries=1500, seed=5, trees=.34, belt=6.):
+    """The forest round a place: high trees, palms and bananas in a belt, broad leaves and ferns under them. keep(x, y) gives metres from what must stay clear; under 0 nothing grows, and no tree nearer than `belt`."""
+    r = np.random.default_rng(seed); T = []
+    for _ in range(tries):
+        x, y = r.uniform(lo[0], hi[0]), r.uniform(lo[1], hi[1]); g = float(land(np.array(x), np.array(y))); d = keep(x, y)
+        if g < wet or d < 0: continue
+        big = d > belt and r.random() < trees; k = r.choice(['tree', 'tree', 'tree', 'tallpalm', 'banana']) if big else r.choice(['fern', 'fern', 'leafy', 'leafy', 'shrub', 'palm', 'flowering'], p=[.24, .16, .2, .14, .12, .1, .04])
+        if big:
+            if any((x-a)**2+(y-b)**2 < (3.3 if k != 'tree' else 4.2)**2 for a, b in T): continue
+            T.append((x, y))
+        q = dict(tree=(9.5, 13), tallpalm=(9, 16), banana=(4.4, 6.5), fern=(.6, 1.3), leafy=(.9, 2.1), shrub=(.8, 2.0), palm=(1.4, 2.6), flowering=(.8, 1.8))[k]; P.plants.append(dict(id=f'{P.name}-plant-{len(P.plants)+1}', kind=str(k), at=[round(x, 2), round(y, 2), round(g-.05, 2)], tall=round(r.uniform(*q), 2)))
+
+
 def runs(n):
     """n modules as runs of 4, 3, 2 and 1."""
     out = []
