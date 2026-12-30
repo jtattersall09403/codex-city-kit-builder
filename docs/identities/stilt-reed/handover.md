@@ -1,6 +1,6 @@
 # Stilt-reed: handed over, 30 December 2026
 
-The kit is **not finished**. Its code, furnishing, five scenes and 12 rooms build and pass the checks named below. The look does not meet its bar: all 17 pictures have a study, and none of ours is its equal at 95 yet. Nothing is exported or merged into main, and the register's row stays `in work`. The last exports on the branch are older than today's work.
+The kit is **not finished**. Its code, furnishing, five scenes and 12 rooms build and pass the checks named below. The look does not meet its bar: all 17 pictures have a study, and none of ours is its equal at 95 yet. The register's row stays `in work` and the show is not merged into main. The export `show-stilt-reed` (996 models, 160 MB, made at 64825b25) holds the last build as a draft to look at, **not for taking in**. The shared code this lane made is on main (0d467232).
 
 ## Start here
 
@@ -11,6 +11,7 @@ export NIFLY=<nifly>
 python cities/show-stilt-reed/rooms.py [Room ...]    # each room and its furnishing check: must say 0 faults
 python cities/show-stilt-reed/yards.py               # the outdoor spaces, the same
 python tools/solved.py check show-stilt-reed         # place.py writes nothing while this finds a fault
+python cities/show-stilt-reed/paint.py [name ...]    # the sheets, once in a fresh clone: without them place.py packs none and the explorer draws them plain
 python cities/show-stilt-reed/scenes.py              # views, hours, starts
 python cities/show-stilt-reed/place.py [--quick]     # the build, about 4 minutes; --quick writes changed models only and no far cuts
 python cities/show-stilt-reed/draw.py [scene] --pack [--only n]    # views, into work/draw
