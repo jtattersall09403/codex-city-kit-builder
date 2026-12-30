@@ -39,7 +39,14 @@
    "put": {
     "fills": "barrel-at"
    },
-   "why": "kelp beer"
+   "why": "kelp beer",
+   "pose": [
+    1.6,
+    -0.62,
+    -0.005,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70B5"
   },
   {
    "id": "bunk-1",

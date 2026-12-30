@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from stock import BARK, BLEACHED, BURN, COVER, CRYSTAL, DRIFT, FEATHER, FLOW, GLASS, GROW, HIDE, JUNGLE, LEAF, MOSS, SHELL, cells, ease, unit
+from stock import BARK, BLEACHED, BURN, COVER, CRACK, CRYSTAL, DRIFT, FEATHER, FLOW, GLASS, GROW, HIDE, JUNGLE, LEAF, MOSS, SHELL, STRAW, THIN, cells, ease, unit
 from lite import craft, mesh
 import paint
 
@@ -57,6 +57,89 @@ def card(M, mat, a, b, down, cell, col=1., bow=.0, cut=1.):
     P = np.stack([np.stack([a+down*q*cut+n*bow*4*q*(1-q)*np.linalg.norm(down), b+down*q*cut+n*bow*4*q*(1-q)*np.linalg.norm(down)]) for q in k])
     UV = np.stack([np.stack([(u0, 1-(v0+(v1-v0)*q*cut)), (u1, 1-(v0+(v1-v0)*q*cut))]) for q in k])
     M.grid(mat, P, UV, np.asarray(col, float), True)
+
+
+# ---------------------------------------------------------------- what is laid on a drawn surface
+def onto(V, P, O, off=.02, reach=.7):
+    """Points moved along -O onto the surface as it is drawn (V: a Skin), `off` metres out of it; the corners of a cut lie up to a hand off the grid it was cut from, so what must lie on it asks here."""
+    from scipy.spatial import cKDTree
+    if not hasattr(V, "_tree"):
+        V._tri = V.V[V.T]
+        V._tree = cKDTree(V._tri.mean(1))
+    P, O = np.atleast_2d(np.asarray(P, float)), np.atleast_2d(unit(O))
+    O = np.broadcast_to(O, P.shape)
+    k = V._tree.query(P, k=min(48, len(V._tri)))[1]
+    A, e1, e2 = V._tri[k, 0], V._tri[k, 1]-V._tri[k, 0], V._tri[k, 2]-V._tri[k, 0]
+    d = -O[:, None]
+    q = np.cross(d, e2)
+    a = (e1*q).sum(-1)
+    a = np.where(np.abs(a) < 1e-9, 1e-9, a)
+    s = P[:, None]+O[:, None]*reach-A
+    u = (s*q).sum(-1)/a
+    r = np.cross(s, e1)
+    v = (d*r).sum(-1)/a
+    t = (e2*r).sum(-1)/a
+    ok = (u > -.02) & (v > -.02) & (u+v < 1.02) & (t > 0) & (t < reach*2)
+    t = np.where(ok, t, np.inf).min(1)
+    return np.where(np.isfinite(t)[:, None], P+O*(reach-np.where(np.isfinite(t), t, reach))[:, None]+O*off, P+O*off)
+
+
+def fissure(M, V, at, heading, length, R, wide=.5, forks=4, wander=.75, fall=.0):
+    """A crack with fire in it that runs over rock, turns sharply, pinches and forks, thinner at every fork. wide: its burnt lips at the widest; the fire in it is a third of that. Returns the points of its main run."""
+    H = V.H
+    p, d, P, N = H.snap(at, 0.), unit(heading), [], []
+    base = d
+    n = max(5, int(length/.24))
+    turn = 0.
+    for i in range(n):
+        o = H.out_(p)
+        P.append(p)
+        N.append(o)
+        if i % 3 == 0:                                                # it turns sharply, and always back to its own way
+            turn = -math.copysign(1, turn or 1)*abs(R.gauss(wander, .25))
+        base = unit(base-o*(base@o)+np.array([R.gauss(0, .06) for _ in range(3)]))
+        side = unit(np.cross(o, base))
+        d = unit(base+side*turn-UP*fall*.2)
+        d = unit(d-o*(d@o))
+        if forks and i > 1 and i < n-3 and R.random() < 5./n:
+            forks -= 1
+            fissure(M, V, p+d*.03, unit(d*.75+side*R.choice((-1, 1))*R.uniform(.55, 1.1)), length*(1-i/n)*R.uniform(.45, .85), R, wide*R.uniform(.45, .65), max(0, forks-2), wander)
+        p = H.snap(p+d*.24, 0.)
+    P, N = np.array(P), np.array(N)
+    T = unit(np.gradient(P, axis=0))
+    S = unit(np.cross(N, T))
+    k = np.linspace(0, 1, n)
+    w = wide*(np.minimum(1, 5*k+.25)*np.minimum(1, 2.2*(1-k)+.04))*np.array([R.uniform(.75, 1.2) for _ in range(n)])
+    G = np.stack([onto(V, P+S*w[:, None]*q, N, .022+.012*abs(q)*0) for q in (-.5, 0., .5)], 1)
+    s, u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))], R.random()
+    M.grid(CRACK, G, np.array([[(u+s[i]/2., .5+q) for q in (-.48, 0., .48)] for i in range(n)]), 1., True, flip=np.cross(G[1, 0]-G[0, 0], G[0, 2]-G[0, 0])@N[0] < 0)
+    return P
+
+
+def thinplace(M, V, at, out, w, h, sheet=THIN, n=7, off=.02):
+    """A picture laid over a drawn wall about a point, w by h: a thin place in black glass with the sun behind it."""
+    o = unit(out)
+    x = unit(np.cross(UP, o))
+    y = np.cross(o, x)
+    g = np.linspace(-.5, .5, n)
+    P = np.array([[np.asarray(at, float)+x*a*w+y*b*h for a in g] for b in g])
+    G = onto(V, P.reshape(-1, 3), o, off).reshape(n, n, 3)
+    M.grid(sheet, G, np.array([[(a+.5, b+.5) for a in g] for b in g]), 1., True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@o < 0)
+
+
+def tufts(M, spots, R, tall=(.35, .9), n=16, col=1., mat=STRAW):
+    """Dry sedge and dead reed in tufts: blades that rise and lean out. spots: points of the ground."""
+    for p in spots:
+        h = R.uniform(*tall)
+        for i in range(n):
+            a = R.uniform(0, 6.28)
+            d, s = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])*R.uniform(.010, .022)*(.6+h)
+            q, L, b = np.asarray(p, float)+d*R.uniform(0, .10)*h, h*R.uniform(.55, 1.1), R.uniform(.15, .65)
+            c = [q-(0, 0, .04), q+d*L*b*.25+UP*L*.6, q+d*L*b+UP*L*(1-.35*b)]
+            u, k = R.random(), np.asarray(col, float)*R.uniform(.7, 1.15)*np.ones(3)
+            M.quad(mat, c[0]-s, c[0]+s, c[1]+s*.8, c[1]-s*.8, [(u, 0), (u+.02, 0), (u+.02, .4), (u, .4)], np.clip(np.array([k*.55, k*.55, k, k]), 0, 1))
+            M.tris(mat, [[c[1]-s*.8, c[1]+s*.8, c[2]]], [[(u, .4), (u+.02, .4), (u+.01, .8)]], np.clip(k*1.1, 0, 1))
+            M.quad(mat, c[0]+s, c[0]-s, c[1]-s*.8, c[1]+s*.8, [(u, 0), (u+.02, 0), (u+.02, .4), (u, .4)], np.clip(np.array([k*.5, k*.5, k*.9, k*.9]), 0, 1))
 
 
 # ---------------------------------------------------------------- roots and leaves
@@ -260,6 +343,115 @@ def icicles(M, H, at, R, n=9, spread=1.4, long=(.4, 2.2), foot=False):
                 tube(M, FLOW, np.column_stack((np.full(4, p[0]), np.full(4, p[1]), f-.1+h*np.array([0, .3, .75, 1.]))), r*np.array([2.1, 1.3, .8, .05]), 7, tile=3.)
 
 
+def straws(M, H, at, R, n=40, spread=1.2, long=(.15, .9)):
+    """Stone straws: thin, straight, wet, close together under a roof."""
+    for i in range(n):
+        a, q = R.uniform(0, 6.28), spread*R.random()**.7
+        p = (at[0]+q*math.cos(a), at[1]+q*math.sin(a), at[2])
+        z = H.roof(p)
+        if z is None:
+            continue
+        L = long[0]+(long[1]-long[0])*R.random()**2.2
+        r = R.uniform(.010, .022)
+        tube(M, FLOW, [(*p[:2], z+.06), (*p[:2], z-L*.4), (*p[:2], z-L)], [r*2.2, r, r*.5], 4, tile=3., col=np.array([[.75]*3, [.95]*3, [1.]*3]))
+
+
+def riffle(M, spots, R, way=(1., 0.), level=0.):
+    """White water: torn strips of foam on a river's face, below stones and where it runs shallow. spots: (x, y, length, breadth)."""
+    from stock import FALL
+    f = unit(np.array([*way, 0.]))
+    s = np.array([-f[1], f[0], 0])
+    for x, y, L, w in spots:
+        n = 5
+        t = np.linspace(0, 1, n)
+        u = R.random()
+        for k in range(2):
+            b = w*(1-.35*k)*(.45+.55*np.sin(np.pi*np.clip(t*.9+.08, 0, 1)))
+            G = np.array([[np.array([x, y, level+.018+.022*k])+f*L*(q-.2)+s*b[i]*e+np.array([0, 0, .025*math.sin(q*9+k*2+e*3)*(1-q)]) for e in (-.5, 0, .5)] for i, q in enumerate(t)])
+            M.grid(FALL, G, np.array([[(u+.3*k+(e+.5)*w/1.6, q*L/3.2+u) for e in (-.5, 0, .5)] for q in t]), np.linspace(1., .82, n)[:, None, None]*np.ones((n, 3, 3)), True, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])[2] < 0)
+
+
+def arc(M, a, b, R, r=.007, lift=.3):
+    """A thread of lightning that crawls from one thing to another. It is drawn still; the game's own flicker is laid by the lamp beside it."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    n = max(5, int(np.linalg.norm(b-a)/.11))
+    t = np.linspace(0, 1, n)
+    P = a+(b-a)*t[:, None]+UP*(lift*4*t*(1-t))[:, None]
+    P[1:-1] += np.array([[R.gauss(0, .045) for _ in range(3)] for _ in range(n-2)])
+    tube(M, GROW, P, r*np.array([R.uniform(.6, 1.4) for _ in range(n)]), 4, row=_row("gill"), col=1.)
+    for i in range(1, n-2, 4):
+        e = P[i]+np.array([R.gauss(0, .16) for _ in range(3)])
+        tube(M, GROW, [P[i], (P[i]+e)/2+np.array([R.gauss(0, .03) for _ in range(3)]), e], [r*.7, r*.5, r*.2], 3, row=_row("gill"), col=1.)
+
+
+def scales(M, spots, R, size=(.18, .42), col=(.62, .70, .80)):
+    """Shed scale of a great beast: ridged plates as large as a hand or a shield, lying as they fell. spots: points of the ground."""
+    for p in spots:
+        w, a, tip = R.uniform(*size), R.uniform(0, 6.28), R.uniform(-.25, .35)
+        c, s = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0])
+        k = np.linspace(-1, 1, 5)
+        G = np.array([[np.asarray(p, float)+c*w*(v*.75)+s*w*.55*u*(1-.55*abs(v)**2.2)+UP*(w*.22*(1-u*u)*(1-.6*v*v)+.02+w*tip*(v+1)*.3) for u in k] for v in np.linspace(-1, 1, 5)])
+        for sg, v0 in ((1, .06), (-1, .60)):
+            M.grid(SHELL, G+(0, 0, .006*sg), np.array([[(j*.05+a, 1-(v0+.07*i)) for j in range(5)] for i in range(5)]), np.clip(np.asarray(col)*R.uniform(.8, 1.15), 0, 1), True, flip=np.cross(G[2, 3]-G[2, 2], G[3, 2]-G[2, 2])[2]*sg < 0)
+
+
+def log(M, a, b, r, R, H=None, mossy=True):
+    """A rotten trunk that lies where it fell, its ends torn, moss and shelf fungus on it."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    P = smooth([a, a+(b-a)*.35+(0, 0, .05), a+(b-a)*.7, b], 8)
+    tube(M, BARK, P, r*np.array([.35, .95, 1.05, 1., .95, .9, .85, .3]), 9, col=.8)
+    d, n = unit(b-a), unit(np.cross(b-a, UP))
+    c = cells()
+    for i in range(9 if mossy else 0):
+        p = P[1]+(P[-2]-P[1])*R.random()+UP*r*.8
+        w = R.uniform(.5, .9)
+        card(M, LEAF, p-d*w/2+n*.1, p+d*w/2+n*.1, n*r*R.choice((-1, 1))*1.1-UP*r*1.3, c["mat"], R.uniform(.5, .8), .25)
+    for i in range(5):
+        p, k = P[1]+(P[-2]-P[1])*R.random(), R.choice((-1, 1))
+        w = R.uniform(.12, .26)
+        A = np.linspace(-1.4, 1.4, 7)
+        for row, z, up in (("shelf", 0., 1), ("gill", -.03, -1)):
+            v0, v1 = _row(row)
+            G = np.array([[p+n*k*r*.8+(n*k*math.cos(q)+d*math.sin(q))*w*f+UP*(z+.05*w*f) for q in A] for f in (.05, .6, 1.)])
+            M.grid(GROW, G, np.array([[(q*.18+i*.3, 1-(v0+(v1-v0)*f)) for q in A] for f in (.05, .6, 1.)]), .8, True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2]*up < 0)
+    M.solid(tuple((a+b)/2), (np.linalg.norm(b-a), r*1.7, r*1.7), math.atan2(d[1], d[0]))
+
+
+def figtree(M, H, at, R, h=5.5, girth=1.3, reach=6.5, boughs=6, feet=16):
+    """An old fig that stands on its own roots over a hole: many stems grown together, boughs that let down roots of their own, a wide low crown of leaves. at: the lip it stands on. Its roots run out over the rock."""
+    x, y, z = at
+    c = cells()
+    for i in range(feet):                                             # the stems: each a root on its way down
+        a = math.tau*i/feet+R.uniform(-.2, .2)
+        k = girth*R.uniform(.55, 1.05)
+        P = [(x+k*.55*math.cos(a+1.1), y+k*.55*math.sin(a+1.1), z+h), (x+k*.60*math.cos(a+.7), y+k*.60*math.sin(a+.7), z+h*.62), (x+k*.95*math.cos(a+.3), y+k*.95*math.sin(a+.3), z+h*.25)]
+        q = H.snap((x+k*1.7*math.cos(a), y+k*1.7*math.sin(a), z+.2), 0.)
+        root(M, [*P, q], .10, .20*R.uniform(.8, 1.3), R, 6, n=7)
+        crawl(M, H, q, (math.cos(a), math.sin(a), -.2), R.uniform(3.5, 8.5), .24*R.uniform(.6, 1.2), R, .55, .35, 1)
+    for i in range(boughs):
+        a = math.tau*i/boughs+R.uniform(-.3, .3)
+        L = reach*R.uniform(.7, 1.05)
+        d = np.array([math.cos(a), math.sin(a), 0])
+        s = np.array([-d[1], d[0], 0])
+        P = np.array([(x, y, z+h*.80), np.array([x, y, z+h])+d*L*.25+(0, 0, .5), np.array([x, y, z+h])+d*L*.6+s*R.uniform(-.8, .8)+(0, 0, 1.0), np.array([x, y, z+h])+d*L+s*R.uniform(-1.2, 1.2)+(0, 0, 1.0)])
+        root(M, P, .34, .09, R, 7, n=9)
+        Q = smooth(P, 9)
+        for j in (3, 4, 5, 6, 7, 8):
+            e = Q[j]
+            if R.random() < .55:                                      # a root let down
+                g_ = H.drop(tuple(e), 14.)
+                low = g_ if g_ is not None and R.random() < .55 else e[2]-R.uniform(1.4, 3.6)
+                root(M, [e, (e[0]+R.uniform(-.2, .2), e[1]+R.uniform(-.2, .2), (e[2]+low)/2), (e[0]+R.uniform(-.3, .3), e[1]+R.uniform(-.3, .3), low)], .05, .035, R, 4, n=5)
+            for _ in range(8 if j > 3 else 4):                        # leaf in thick clusters over the bough
+                p = e+np.array([R.gauss(0, 1.0), R.gauss(0, 1.0), R.uniform(.1, 1.3)])
+                b, w = R.uniform(0, 6.28), R.uniform(1.1, 1.9)
+                u, v = np.array([math.cos(b), math.sin(b), R.uniform(-.2, .2)]), np.array([-math.sin(b), math.cos(b), R.uniform(-.9, -.3)])
+                card(M, LEAF, p-u*w/2-v*w/2, p+u*w/2-v*w/2, v*w, c[R.choice(("mat", "mat2", "ivy"))], R.uniform(.55, 1.), .12)
+            if R.random() < .4:
+                creeper(M, e-(0, 0, .1), R, "beard", R.uniform(.5, .9), R.uniform(1., 2.2))
+    M.hull([(x+girth*1.0*math.cos(a), y+girth*1.0*math.sin(a), z+q) for a in np.linspace(0, math.tau, 9)[:-1] for q in (-.2, h*.7)])
+
+
 def drapery(M, H, a, b, R, drop=1.6, folds=5):
     """A curtain of stone from one point under the roof to another: a folded sheet, thin at its lower edge, striped."""
     n = folds*4+1
@@ -374,48 +566,87 @@ POSES = dict(stands=((0, 0, .92), (0, .02, 1.42), (.0, .06, 1.66), ((-.22, .0, 1
 
 
 @functools.lru_cache(32)
-def limed(pose="stands", crust=.05, seed=0, tris=1500):
-    """A person the lime has covered: crust from .02 (buckles still show) to .16 (only a shape). (corners, faces, tone), its feet at 0, facing +y."""
+def limed(pose="stands", crust=.05, seed=0, tris=3400):
+    """A traveller the lime has covered: crust from .02 (belt, hood and folds still show) to .16 (only a shape). (corners, faces, tone), feet at 0, facing +y. Hood, cloak, tunic, belt and quiver are
+    made as solids before the crust runs over them, so what is under it can still be guessed."""
     import fast_simplification as fs
     from skimage.measure import marching_cubes
     from lite.hollow import noise
-    h = .035
-    ax = [np.arange(a, b, h, dtype="f4") for a, b in ((-.95, .95), (-.75, 1.35), (-.12, 2.05))]
+    h = .026
+    ax = [np.arange(a, b, h, dtype="f4") for a, b in ((-.95, .95), (-.80, 1.30), (-.12, 2.05))]
     P = np.stack(np.meshgrid(*ax, indexing="ij"), -1)
-    hip, chest, head, la, ra, ll, rl = POSES[pose]
+    hip, chest, head, la, ra, ll, rl = (np.array(v, "f4") if np.ndim(v) == 1 else [np.array(q, "f4") for q in v] for v in POSES[pose])
     d = np.full(P.shape[:3], 9., "f4")
-    def bone(a, b, r0, r1):
+    def join(q, k):
         nonlocal d
-        a, b = np.array(a, "f4"), np.array(b, "f4")
-        t = np.clip(((P-a)@(b-a))/max(float((b-a)@(b-a)), 1e-6), 0, 1)
-        q = np.linalg.norm(P-a-t[..., None]*(b-a), axis=-1)-(r0+(r1-r0)*t)
-        k = .045+crust*.6
         m = np.clip(.5+.5*(d-q)/k, 0, 1)
         d = d*(1-m)+q*m-k*m*(1-m)
-    bone(hip, chest, .145, .17)
-    bone(chest, head, .07, .06)
-    bone(head, np.add(head, (0, .10, -.02)), .105, .075)               # the snout says whose
+    def along(a, b):
+        t = np.clip(((P-a)@(b-a))/max(float((b-a)@(b-a)), 1e-6), 0, 1)
+        return np.linalg.norm(P-a-t[..., None]*(b-a), axis=-1), t
+    def bone(a, b, r0, r1, k=.03):
+        q, t = along(np.asarray(a, "f4"), np.asarray(b, "f4"))
+        join(q-(r0+(r1-r0)*t), k+crust*.4)
+    up = (head-hip)/np.linalg.norm(head-hip)                          # the way of the back, and what is before and behind it
+    fore = np.array([0, 1., 0])-up*up[1]
+    fore = fore/np.linalg.norm(fore)
+    side = np.cross(fore, up)
+    bone(hip, chest, .150, .175)
+    bone(chest+side*.16, chest-side*.16, .085, .085)
+    bone(chest, head, .075, .065)
+    bone(head, head+fore*.13-up*.02, .098, .06)                       # the snout says whose
     for a, b, c in (la, ra):
-        bone(a, b, .06, .05)
-        bone(b, c, .05, .045)
+        bone(a, b, .072, .062)
+        bone(b, c, .062, .046)
+        bone(c, c+(c-b)/max(np.linalg.norm(c-b), .1)*.09, .052, .036)
     for a, b, c in (ll, rl):
-        bone(a, b, .09, .065)
-        bone(b, c, .062, .05)
-        bone(c, np.add(c, (0, .16, -.03)), .05, .04)
+        bone(a, b, .105, .075)
+        bone(b, c, .078, .062)
+        bone(c, c+np.array([0, .17, -.02]), .064, .048)
+    Q = P-hip
+    u, v, w = Q@side, Q@fore, Q@up                                    # in the body's own frame
+    L = float(np.linalg.norm(head-hip))
+    th = np.arctan2(u, v)
+    skirt = np.maximum(np.hypot(u, v)-(.165+.30*np.clip(-w, 0, .5))*(1+.09*np.sin(9*th+seed)), np.abs(w+.16)-.24)
+    if pose in ("stands", "shields"):
+        join(skirt, .03)
+    join(np.maximum(np.abs(np.hypot(u, v)-.185)-.022, np.abs(w-.05)-.028), .010)                                     # belt
+    hood = np.linalg.norm(P-(head-fore*.03), axis=-1)-.165
+    hood = np.maximum(hood, -(np.linalg.norm(P-(head+fore*.17+up*.0), axis=-1)-.115))
+    join(hood, .02)
+    q, t = along(head-fore*.10, chest-fore*.10)
+    join(q-(.10+.07*t), .03)
+    back = np.abs(np.arctan2(u, -v))                                   # a cloak from the shoulders down the back, in folds
+    fall = np.clip((L*.72-w)/1.05, 0, 1)
+    R_ = .20+.17*fall+(.018+.030*fall)*np.sin(11*th+2*seed)
+    cloak = np.maximum.reduce([np.abs(np.hypot(u, v)-R_)-.022, np.abs(w-(L*.72-.55))-.58, (back-1.75)*.22])
+    if pose != "slumps":
+        join(cloak, .02)
+    a, b = chest-fore*.21-side*.12-up*.28, chest-fore*.21+side*.10+up*.22
+    if seed % 2 == 0:
+        bone(a, b, .055, .062, .015)                                  # a quiver over the cloak
     n = noise(P, seed+3, .5, 3)
-    runs = noise(P*(1, 1, .16), seed+5, .22, 2)
+    runs = noise(P*(1, 1, .14), seed+5, .16, 2)
     low = np.clip(1-P[..., 2]/1.4, 0, 1)
-    d = d-crust*(1+.30*n+.40*runs)-.5*crust*low
-    foot = np.hypot(P[..., 0]-hip[0], (P[..., 1]-hip[1]-.1)*.9)-(.22+2.4*crust)*(1+.12*np.sin(7*np.arctan2(P[..., 1], P[..., 0])))
-    base = np.maximum(foot+.9*(P[..., 2]), -P[..., 2]-.1)
-    m = np.clip(.5+.5*(d-base)/.12, 0, 1)
-    d = d*(1-m)+base*m-.12*m*(1-m)
+    d = d-crust*(.8+.25*n+.30*runs)-.4*crust*low+.004*np.sin(P[..., 2]*95+3*n)*np.clip(crust/.05, .5, 1.4)
+    for c in (la[1], ra[1], la[2], ra[2], head+fore*.13):             # drips from elbow, hand and hood
+        if c[2] > .5:
+            k = np.random.default_rng(seed+int(c[2]*99)).uniform(.10, .26)
+            z = (c[2]-.04-P[..., 2])/k
+            join(np.where((z > -.4) & (z < 1.), np.hypot(P[..., 0]-c[0], P[..., 1]-c[1])-(.030+crust*.2)*(1-np.clip(z, 0, 1)), 9.), .02)
+    foot = np.hypot(P[..., 0]-hip[0], (P[..., 1]-hip[1]-.1)*.9)-(.24+2.2*crust)*(1+.12*np.sin(7*np.arctan2(P[..., 1], P[..., 0])))
+    join(np.maximum(foot+.9*(P[..., 2]), -P[..., 2]-.1), .10)
     d[..., 0] = np.maximum(d[..., 0], .05)
     V, T, *_ = marching_cubes(d, 0, spacing=(h,)*3)
     V, T = fs.simplify(V.astype("f4"), T.astype("i4"), target_count=tris)
     V = V+[a[0] for a in ax]
-    c = np.clip(.72+.35*(V[:, 2]/1.8)+.15*np.sin(V[:, 0]*30), .4, 1.1)
-    T = T if np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]).ravel()@(V[T[:, 0]]-V.mean(0)).ravel() > 0 else T[:, ::-1]
+    g = np.stack(np.gradient(d, h), -1)
+    from scipy.ndimage import map_coordinates
+    at = (V-[a[0] for a in ax])/h
+    N = unit(np.stack([map_coordinates(g[..., i], at.T, order=1) for i in range(3)], -1))
+    deep = np.mean([np.clip(map_coordinates(d, ((V+N*e-[a[0] for a in ax])/h).T, order=1, mode="nearest")/e, 0, 1) for e in (.05, .12)], 0)       # folds are darker
+    c = np.clip((.50+.55*deep)*(.92+.10*V[:, 2]), .3, 1.)
+    T = T if np.cross(V[T[:, 1]]-V[T[:, 0]], V[T[:, 2]]-V[T[:, 0]]).ravel()@N[T[:, 0]].ravel() > 0 else T[:, ::-1]
     return V, T, c
 
 
@@ -424,11 +655,11 @@ def dead(M, at, yaw, R, pose="stands", crust=.05, scale=1., col=(1., .97, .9)):
     V, T, c = limed(pose, crust, R.randrange(5))
     a, b = math.cos(yaw), math.sin(yaw)
     V = (V*scale)@np.array([[a, b, 0], [-b, a, 0], [0, 0, 1]])+np.asarray(at, float)
-    N, u = cliff.normals(V, T, .1)
+    N, u = cliff.normals(V, T, .35)
     P = V[T]
     ang = np.arctan2(u[:, 1], u[:, 0])[:, None]
     side = P[..., 0]*-np.sin(ang)+P[..., 1]*np.cos(ang)
-    M.tris(FLOW, P, np.stack([side/1.6, P[..., 2]/1.6], -1), np.clip(c[T][..., None]*np.asarray(col), 0, 1), N)
+    M.tris(FLOW, P, np.stack([side/2.4, P[..., 2]/2.4], -1), np.clip(c[T][..., None]*np.asarray(col), 0, 1), N)
     M.hull([(at[0]+x*.28, at[1]+y*.28, at[2]+z) for x in (-1, 1) for y in (-1, 1) for z in (0, 1.6*scale)])
 
 

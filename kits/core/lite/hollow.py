@@ -136,12 +136,12 @@ class Hollow:
 
     DOME = ((0, 1.), (.30, .99), (.50, .93), (.68, .80), (.82, .62), (.93, .38), (1., .0)); LOW = ((0, 1.), (.45, .99), (.72, .93), (.88, .76), (1., .0)); BELL = ((0, 1.), (.25, .94), (.5, .74), (.72, .56), (.9, .40), (1., .0)); JAR = ((0, .8), (.2, .95), (.45, 1.), (.7, .82), (.88, .5), (1., .0))
 
-    def room(self, at, half, high, bed=None, shape=DOME, turn=0., bays=.07, rough=1., seed=0):
-        """A chamber: half its length and breadth, its height in the clear. bed(x, y): the height of its floor; none, and it is level at at[2]."""
+    def room(self, at, half, high, bed=None, shape=DOME, turn=0., bays=.07, rough=1., seed=0, roof=1.):
+        """A chamber: half its length and breadth, its height in the clear. roof: how strongly the rock's own breaks show overhead, less for a low roof of thin beds, or a lost bed reads as a hole. bed(x, y): the height of its floor; none, and it is level at at[2]."""
         x, y, z0 = at; r = max(half)*(1+2*bays)+1.8; b = self._box((x-r, y-r, z0-9), (x+r, y+r, z0+high+1.8)); P = self.P[b]; X, Y = P[..., 0]-x, P[..., 1]-y; c, s = math.cos(turn), math.sin(turn); u, v = X*c+Y*s, -X*s+Y*c; a = np.arctan2(v, u)
         R = (1/np.sqrt((np.cos(a)/half[0])**2+(np.sin(a)/half[1])**2)*(1+bays*(np.sin(3*a+seed)+.7*np.sin(5*a+2.1*seed+1)+.4*np.sin(8*a+3.7*seed)))).astype('f4')
         zs, f = np.array(shape, float).T; zs = np.r_[-9., zs*high, high*1.25]; f = np.r_[f[0], f, -.35]; q = P[..., 2]-z0+.07*high*noise(P, self.R.seed+31+seed, high*1.1+2, 2)
-        far = np.hypot(u, v)-R*np.interp(q, zs, f).astype('f4'); far = far/np.sqrt(1+(R*np.interp(q, (zs[1:]+zs[:-1])/2, np.diff(f)/np.diff(zs)))**2); self._carve(b, far.astype('f4'), np.asarray(bed(P[..., 0], P[..., 1]) if bed else z0, 'f4'), rough); return self
+        far = np.hypot(u, v)-R*np.interp(q, zs, f).astype('f4'); far = far/np.sqrt(1+(R*np.interp(q, (zs[1:]+zs[:-1])/2, np.diff(f)/np.diff(zs)))**2); self._carve(b, far.astype('f4'), np.asarray(bed(P[..., 0], P[..., 1]) if bed else z0, 'f4'), rough*(1-(1-roof)*ease(q, .62*high, .92*high))); return self
 
     def shaft(self, at, r, z0, z1, rough=1., flare=.15, seed=0):
         """Straight up from z0 to z1, through the roof of whatever lies under it. r: a number, or its radius at the foot and at the head. flare: how much wider it is at both ends."""

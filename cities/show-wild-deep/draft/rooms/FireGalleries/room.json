@@ -8,37 +8,37 @@
  "scene": "burnt",
  "ambient": {
   "up": [
-   0.088,
-   0.06,
-   0.05
+   0.04,
+   0.028,
+   0.024
   ],
   "down": [
-   0.08,
    0.036,
-   0.022
+   0.017,
+   0.01
   ],
   "sides": [
-   0.076,
-   0.046,
-   0.036
+   0.034,
+   0.022,
+   0.017
   ]
  },
  "fog": {
   "says": "the air of the place",
   "near": 5.0,
-  "far": 44.0,
-  "most": 0.45,
+  "far": 60.0,
+  "most": 0.35,
   "colour": [
-   0.26,
-   0.1,
-   0.05
+   0.06,
+   0.034,
+   0.026
   ]
  },
  "built": {
   "by": "mine-burners",
   "for": "mine-burners",
   "holder": "mine-burners",
-  "sleeps": 2
+  "sleeps": 3
  },
  "gives": {
   "who": "mine-burners",
@@ -96,12 +96,12 @@
  "bounds": {
   "lo": [
    -8.2,
-   -7.99,
+   -7.96,
    -3.56
   ],
   "hi": [
-   38.09,
-   27.04,
+   34.56,
+   22.6,
    7.2
   ]
  },
@@ -220,6 +220,134 @@
     1.2,
     0.7,
     0.8
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-1",
+   "role": "store",
+   "position": [
+    19.7,
+    15.5,
+    -2.034,
+    0.2
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "sack-2",
+   "role": "store",
+   "position": [
+    20.5,
+    15.7,
+    -2.041,
+    -0.5
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.7
+   ],
+   "built": false
+  },
+  {
+   "id": "salt-1",
+   "role": "store",
+   "position": [
+    22.4,
+    14.6,
+    -2.049,
+    0.3
+   ],
+   "extent": [
+    0.7,
+    0.7,
+    0.6
+   ],
+   "built": false
+  },
+  {
+   "id": "salt-2",
+   "role": "store",
+   "position": [
+    19.2,
+    11.6,
+    -2.04,
+    0.0
+   ],
+   "extent": [
+    0.8,
+    0.8,
+    0.3
+   ],
+   "built": false
+  },
+  {
+   "id": "salt-3",
+   "role": "store",
+   "position": [
+    23.0,
+    13.6,
+    -2.001,
+    0.8
+   ],
+   "extent": [
+    0.9,
+    0.9,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "crate-f",
+   "role": "store",
+   "position": [
+    21.0,
+    11.2,
+    -2.11,
+    0.5
+   ],
+   "extent": [
+    0.6,
+    0.5,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "coal",
+   "role": "store",
+   "position": [
+    22.2,
+    11.6,
+    -2.06,
+    1.4
+   ],
+   "extent": [
+    1.1,
+    0.6,
+    0.5
+   ],
+   "built": false
+  },
+  {
+   "id": "roll",
+   "role": "berth",
+   "position": [
+    17.6,
+    10.6,
+    -2.056,
+    0.9
+   ],
+   "extent": [
+    2.1,
+    0.95,
+    1.0
    ],
    "built": false
   }
@@ -384,12 +512,12 @@
     21.03,
     -0.7
    ],
-   "radius": 6.5,
-   "strength": 1.35,
+   "radius": 4.2,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.36,
-    0.12
+    0.42,
+    0.15
    ],
    "shadow": true,
    "fixture": "fire in the cracks of the wall"
@@ -402,12 +530,12 @@
     14.24,
     -0.7
    ],
-   "radius": 6.5,
-   "strength": 1.35,
+   "radius": 4.2,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.36,
-    0.12
+    0.42,
+    0.15
    ],
    "shadow": true,
    "fixture": "fire in the cracks of the wall"
@@ -420,12 +548,12 @@
     11.7,
     -0.7
    ],
-   "radius": 6.5,
-   "strength": 1.35,
+   "radius": 4.2,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.36,
-    0.12
+    0.42,
+    0.15
    ],
    "shadow": false,
    "fixture": "fire in the cracks of the wall"
@@ -438,12 +566,12 @@
     8.5,
     -0.7
    ],
-   "radius": 6.5,
-   "strength": 1.35,
+   "radius": 4.2,
+   "strength": 0.9,
    "colour": [
     1.0,
-    0.36,
-    0.12
+    0.42,
+    0.15
    ],
    "shadow": false,
    "fixture": "fire in the cracks of the wall"
@@ -554,14 +682,14 @@
   ],
   "the burnt hollow": [
    [
-    17.6,
-    11.4,
-    -0.3
+    16.6,
+    12.4,
+    -0.35
    ],
    [
     28.6,
-    15.6,
-    -1.1
+    14.6,
+    -0.9
    ],
    16
   ],
@@ -651,34 +779,6 @@
   },
   {
    "id": "show-wild-deep/FireGalleries/4",
-   "mesh": "ARGWilFireRockC0",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/5",
-   "mesh": "ARGWilFireRockC1",
-   "type": "STAT",
-   "slot": null,
-   "position": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "yaw": 0.0,
-   "scale": 1.0,
-   "section": "show-wild-deep/FireGalleries"
-  },
-  {
-   "id": "show-wild-deep/FireGalleries/6",
    "mesh": "ARGWilFireStones",
    "type": "STAT",
    "slot": null,
@@ -692,50 +792,78 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/7",
-   "mesh": "ARGWilShrineSet",
+   "id": "show-wild-deep/FireGalleries/5",
+   "mesh": "ARGWilFireCracks",
    "type": "STAT",
    "slot": null,
    "position": [
-    3.0,
-    1.0,
-    0.25
+    0.0,
+    0.0,
+    0.0
    ],
-   "yaw": -1.5708,
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/FireGalleries"
+  },
+  {
+   "id": "show-wild-deep/FireGalleries/6",
+   "mesh": "ARGWilAshDrift1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/FireGalleries"
+  },
+  {
+   "id": "show-wild-deep/FireGalleries/7",
+   "mesh": "ARGWilAshDrift2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-wild-deep/FireGalleries"
   },
   {
    "id": "show-wild-deep/FireGalleries/8",
-   "mesh": "ARGWilShrineTable",
+   "mesh": "ARGWilAshDrift3",
    "type": "STAT",
    "slot": null,
    "position": [
-    9.1,
-    3.7,
-    0.02
+    0.0,
+    0.0,
+    0.0
    ],
-   "yaw": -0.65,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-wild-deep/FireGalleries"
   },
   {
    "id": "show-wild-deep/FireGalleries/9",
-   "mesh": "ARGWilDarkFire",
-   "type": "DOOR",
+   "mesh": "ARGWilAshDrift4",
+   "type": "STAT",
    "slot": null,
    "position": [
-    -8.1,
     0.0,
-    4.0
+    0.0,
+    0.0
    ],
-   "yaw": 1.5708,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "show-wild-deep/FireGalleries"
   },
   {
    "id": "show-wild-deep/FireGalleries/10",
-   "mesh": "ARGWilSaltCrystal",
+   "mesh": "ARGWilAshDrift5",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -749,6 +877,62 @@
   },
   {
    "id": "show-wild-deep/FireGalleries/11",
+   "mesh": "ARGWilShrineSet",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.0,
+    1.0,
+    0.25
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/FireGalleries"
+  },
+  {
+   "id": "show-wild-deep/FireGalleries/12",
+   "mesh": "ARGWilShrineTable",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    9.1,
+    3.7,
+    0.02
+   ],
+   "yaw": -0.65,
+   "scale": 1.0,
+   "section": "show-wild-deep/FireGalleries"
+  },
+  {
+   "id": "show-wild-deep/FireGalleries/13",
+   "mesh": "ARGWilDarkFire",
+   "type": "DOOR",
+   "slot": null,
+   "position": [
+    -8.1,
+    0.0,
+    4.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/FireGalleries"
+  },
+  {
+   "id": "show-wild-deep/FireGalleries/14",
+   "mesh": "ARGWilSaltCrystal",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/FireGalleries"
+  },
+  {
+   "id": "show-wild-deep/FireGalleries/15",
    "mesh": "ARGWilSulphur",
    "type": "STAT",
    "slot": null,
@@ -762,7 +946,7 @@
    "section": "show-wild-deep/FireGalleries"
   },
   {
-   "id": "show-wild-deep/FireGalleries/12",
+   "id": "show-wild-deep/FireGalleries/16",
    "mesh": "ARGWilBoilingPans",
    "type": "STAT",
    "slot": null,
@@ -777,10 +961,10 @@
   }
  ],
  "cost": {
-  "triangles": 49786,
-  "draws": 28,
-  "placed": 13,
-  "models": 13,
-  "solids": 1471
+  "triangles": 56174,
+  "draws": 31,
+  "placed": 17,
+  "models": 17,
+  "solids": 1298
  }
 }

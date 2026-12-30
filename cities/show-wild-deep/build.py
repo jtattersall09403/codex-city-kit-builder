@@ -1,12 +1,14 @@
-"""python cities/show-wild-deep/build.py [--quick]     Every model as a game file with its far cut, the sheets, and all the lists the explorer and the intake read. NIFLY names nifly's folder.
+"""python cities/show-wild-deep/build.py [--quick] [--only A,B]     Every model as a game file with its far cut, the sheets, and all the lists the explorer and the intake read. NIFLY names nifly's folder.
 
-write.py runs first (rooms and their furniture). --quick writes the lists alone."""
+write.py runs first (rooms and their furniture). --quick writes the lists alone. --only builds these spaces and leaves what the last build made of the others."""
 import json
 import math
 import os
 import shutil
 import sys
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 os.environ["SOLID"] = "1"
 import numpy as np  # noqa: E402
@@ -52,10 +54,22 @@ def far(m, share=8):
     return out
 
 
+def kept(name):
+    scenes.space(name)                                                 # made and kept, so that whoever asks next only reads it
+
+
 def one(name):
     """The models of a space and its rows."""
-    from lite import nif
-    s = scenes.whole(name)
+    from lite import cost, nif
+    s, noted = scenes.whole(name), {}
+
+    def note(models, counts, looks):                                   # each space keeps its own costs: they are written once, when all are made
+        with tempfile.TemporaryDirectory() as d:
+            q = Path(d)/"Data"
+            was([{**m, "path": q/Path(m["path"]).name} for m in models if not m.get("far")], counts, looks)
+            f = Path(d)/"cost.json"
+            noted.update(json.loads(f.read_text()) if f.exists() else {})
+    was, cost.note = cost.note, note
     data = DRAFT/"Data"
     P = {f"ARGWil{k}": v for k, v in s.P.items()}
     row = lambda k, v: dict(path=data/"meshes"/"Argonia"/"WildDeep"/f"{k}.nif", parts=v["mesh"].merged(), boxes=v["mesh"].boxes, hulls=v["mesh"].hulls, goods=False, **({"kind": v["kind"]} if v["kind"] else {}), **({"big": True} if v["big"] else {}))
@@ -70,7 +84,8 @@ def one(name):
                 L.append(dict(path=data/"LOD"/"meshes"/"Argonia"/"WildDeep"/f"{k}_lod_0.nif", name=f"{k}_lod_0", far=True, parts=m.merged(), n=m.count))
     if L:
         nif.write([{a: b for a, b in q.items() if a != "n"} for q in L], "Argonia", LOOKS, jobs=1)
-    return name, B, [dict(model=rf"{FOLDER}\{q['name'][:-6]}.nif", lod=rf"{FOLDER}\{q['name']}.nif", triangles=q["n"]) for q in L], sum(c["triangles"] for c in counts.values()), len(counts)
+    cost.note = was
+    return name, B, [dict(model=rf"{FOLDER}\{q['name'][:-6]}.nif", lod=rf"{FOLDER}\{q['name']}.nif", triangles=q["n"]) for q in L], sum(c["triangles"] for c in counts.values()), len(counts), noted
 
 
 def land():
@@ -112,7 +127,7 @@ def lists():
             lights.append({**f, "id": f"{n}/{f['id']}", "at": P(f["at"]), "radius": round(f["radius"]*U, 1), "shadow": False})
         plants += [{**p, "at": P(p["at"])} for p in s.plants]
         for w in s.water:
-            water.append(dict(id=f"{n}/{w['id']}", what=w["what"], level=w["level"]*U, outline=[P((*q, 0))[:2] for q in w["outline"]], kind="pool"))
+            water.append(dict(id=f"{n}/{w['id']}", what=w["what"], level=w["level"]*U, **({"colour": w["colour"]} if w.get("colour") else {}), outline=[P((*q, 0))[:2] for q in w["outline"]], kind="pool"))
         for f in s.falls:
             water.append(dict(id=f"{n}/{f['id']}", what=f["what"], fall=True, top=P(f["top"]), foot=P(f["foot"]), wide=f["wide"], turn=-f["turn"]))
         held += [{**h, "space": n, "at": P(h["at"]), "turn": -h["turn"]} for h in s.heldrows]
@@ -127,22 +142,45 @@ def lists():
 
 def main(argv):
     DRAFT.mkdir(exist_ok=True)
-    if write.main([]) and "--anyway" not in argv:
+    only = argv[argv.index("--only")+1].split(",") if "--only" in argv else []
+    if write.main(only) and "--anyway" not in argv:
         print("the furniture check has faults (above)")
     from lite import cost
-    cost.before_export([dict(name=k, parts=v["mesh"].merged(), **({"kind": v["kind"]} if v["kind"] else {})) for n in scenes.SPACES for k, v in scenes.space(n).P.items()], LOOKS)          # said for all at once, before anything is written
+    with ProcessPoolExecutor(int(os.environ.get("JOBS", 4))) as ex:                       # the largest of them first
+        list(ex.map(kept, only or scenes.SPACES))
+    cost.before_export([dict(name=k, parts=v["mesh"].merged(), **({"kind": v["kind"]} if v["kind"] else {})) for n in only or scenes.SPACES for k, v in scenes.space(n).P.items()], LOOKS)          # said for all at once, before anything is written
     print("lists", lists(), flush=True)
     land()
     if "--quick" in argv:
         return
-    shutil.rmtree(DRAFT/"Data"/"meshes", ignore_errors=True)
-    shutil.rmtree(DRAFT/"Data"/"LOD", ignore_errors=True)
-    (DRAFT/"cost.json").unlink(missing_ok=True)
-    B, L, T, N = {}, [], 0, 0
-    for n in scenes.SPACES:                                            # one after another: the cost file is shared
-        name, b, l, t, c = one(n)
+    B, L, T, N, last = {}, [], 0, 0, ROOT/"work"/"wild-deep"/"last-build.json"
+    if only and last.exists():
+        W = json.loads(last.read_text())                              # what each space made the last time
+        for n in only:
+            for k in W.get(n, {}).get("bases", ()):
+                for p in (f"Data/meshes/Argonia/WildDeep/{k}.nif", f"Data/LOD/meshes/Argonia/WildDeep/{k}_lod_0.nif"):
+                    if not any(k in W[o]["bases"] for o in W if o not in only):
+                        (DRAFT/p).unlink(missing_ok=True)
+            W.pop(n, None)
+        for q in W.values():
+            B |= q["bases"]
+            L += q["lods"]
+    else:
+        W = {}
+        shutil.rmtree(DRAFT/"Data"/"meshes", ignore_errors=True)
+        shutil.rmtree(DRAFT/"Data"/"LOD", ignore_errors=True)
+        (DRAFT/"cost.json").unlink(missing_ok=True)
+    with ProcessPoolExecutor(int(os.environ.get("JOBS", 4))) as ex:
+        done = list(ex.map(one, only or scenes.SPACES))
+    old = json.loads((DRAFT/"cost.json").read_text()) if (DRAFT/"cost.json").exists() else {}
+    for *_, q in done:
+        old |= q
+    (DRAFT/"cost.json").write_text(json.dumps({k: old[k] for k in sorted(old)}, indent=0)+"\n")
+    for name, b, l, t, c, _ in done:
         B |= b
         L += l
+        W[name] = dict(bases=b, lods=l)
+        last.write_text(json.dumps(W))
         T, N = T+t, N+c
         print(name, c, "models", t, "triangles", flush=True)
     (DRAFT/"bases.json").write_text(json.dumps(B, indent=1)+"\n")

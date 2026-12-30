@@ -8,7 +8,7 @@ import growth as g
 import peoples as p
 from base import Space, carved, pads
 from jungle import dark
-from stock import BLEACHED, DRIFT, HIDE, LIME, LOAM, REED, SHINGLE, ease, mesh, rand
+from stock import BLEACHED, DRIFT, HIDE, LIME, LOAM, REED, SHINGLE, STRAW, ease, mesh, rand
 from lite import craft, works
 from lite.hollow import Hollow, noise
 
@@ -78,16 +78,32 @@ def feather_rock():
     m = mesh.Mesh()
     g.talus(m, V, R, 130, (.15, .9), LIME, (1.15, 1.08, .95), lambda q: q[:, 2] < 4)
     s.piece("CliffStones", m, kind="building")
+    m = mesh.Mesh()                                                    # what climbs: creepers from the brow and up from the foot, never over a hole
+    for i in range(170):
+        x, z = R.uniform(-24, 24), R.choice((R.uniform(1., 5.), R.uniform(12., 17.5), R.uniform(1., 3.4)))
+        if any(np.hypot(x-a, z-b) < c*1.5 for a, b, c in HOLES) or abs(x-3) < 2.6 and z < 7:
+            continue
+        q = H.hit((x, -4., z), (0, 1, 0), 20.)
+        if q is None:
+            continue
+        o = H.out_(q)*(1, 1, 0)
+        g.creeper(m, q+(0, 0, .3), R, R.choice(("curtain", "ivy", "trails", "ivy")), R.uniform(.7, 1.6), R.uniform(.9, 3.0), o/max(np.linalg.norm(o), .3))
+    for i in range(30):
+        a = R.uniform(0, 6.28)
+        q = H.snap((STACK[0]+5.2*math.cos(a), STACK[1]+5.2*math.sin(a), R.choice((R.uniform(.6, 3.5), R.uniform(12, 13.8)))), .03)
+        o = H.out_(q)*(1, 1, 0)
+        g.creeper(m, q, R, R.choice(("ivy", "trails", "curtain")), R.uniform(.6, 1.2), R.uniform(.8, 2.2), o/max(np.linalg.norm(o), .3))
+    s.piece("CliffCreeper", m, kind="building")
     # nests in the holes and on the sills
-    s.store("NestWide", nest(1.35, "nest wide", 120), kind="furniture")
-    s.store("NestSmall", nest(.85, "nest small", 80, .4, 6), kind="furniture")
+    s.store("NestWide", nest(1.75, "nest wide", 170, .42), kind="furniture")
+    s.store("NestSmall", nest(1.1, "nest small", 120, .45, 6), kind="furniture")
     for i, (x, z, r) in enumerate(HOLES):
         if r < .85:
             continue
         y = float(front(x))+.045*z+.15
         q = H.drop((x, y, z+.2), 3.)
         if q is not None:
-            s.use("NestWide" if r > 1.25 else "NestSmall", (x, y, q-.05), i*1.9, what="a hackwing's nest")
+            s.use("NestWide" if r > 1.25 else "NestSmall", (x, y-.35, q-.08), i*1.9, what="a hackwing's nest")
     m = mesh.Mesh()
     for i, (x, z, r) in enumerate(HOLES):                              # what was stolen hangs out of them
         if i % 2:
@@ -158,16 +174,20 @@ def feather_rock():
     s.piece("DarkHead", dark("walk"), at=(15.2, 21.5, 14.9), yaw=0., door=True, what="the hole in the cliff's head")
     s.door("feather/cleft", "DarkCleft", (3.2, 14.3, 1.7), 0., (3.1, 11.8, 1.8, math.pi), "shaft/foot", "into the cliff", clear=(2.6, 2.9))
     s.door("feather/head", "DarkHead", (15.2, 21.5, 14.9), 0., (15.1, 19.4, 14.9, math.pi), "shaft/head", "down the shaft", clear=(2.6, 2.9))
-    for x, y, h, k in ((-24, -14, 11, "tree"), (20, -17, 12, "tree"), (24, -8, 10, "tree"), (-26, -4, 9, "tree"), (-20, -22, 11, "tree"), (12, -23, 9, "tree"), (-20, 20, 7, "tree"), (24, 20, 8, "tree")):
-        s.plant(k, (x, y, (H.drop((x, y, 21.)) or 0)-.1), h, h*.6)
-    for i in range(150):
-        x, y = R.uniform(-27, 27), R.uniform(-23, 23)
-        if np.sin(x*.5+1)*np.sin(y*.55) < .0 or abs(x-3) < 3 and y > -6 and y < 12:
+    for x, y, h, k in ((-24, -14, 11, "tree"), (20, -17, 12, "tree"), (24, -8, 10, "tree"), (-26, -4, 9, "tree"), (-20, -22, 11, "tree"), (12, -23, 9, "tree"), (-20, 20, 7, "tree"), (24, 20, 8, "tree"), (15.5, -33, 12.5, "tree"), (-9., -34, 11, "tree"), (-30, -27, 12, "tree"), (30, -26, 12, "tree"), (-33, 2, 11, "tree"), (32, -2, 12, "tree"), (-31, 12, 12, "tree"), (-8, 30, 9, "tree"), (6, 34, 10, "tree"), (18, 30, 10, "tree"), (-16, 31, 10, "tree"), (27, 10, 11, "tree"), (-36, -14, 12, "tree"), (38, -16, 12, "tree")):
+        s.plant(k, (x, y, ((H.drop((x, y, 21.)) if abs(x) < 28 and abs(y) < 24 else None) or float(around(x, y)))-.1), h, h*.7)
+    for i in range(420):
+        x, y = R.uniform(-28, 28), R.uniform(-24, 23)
+        if np.sin(x*.5+1)*np.sin(y*.55) < (-.5 if y > -7 or abs(x) > 14 else .0) or abs(x-3) < 3 and y > -6 and y < 12:
             continue
         z = H.drop((x, y, 21.))
         if z is None or 3. < z < 15.5 or np.hypot(x-STACK[0], y-STACK[1]) < 6 or z > 15 and (y < front(x)+2.5 or -7 < x < 8):
             continue
-        s.plant(*((R.choice(("fern", "leafy", "shrub")), (x, y, z-.03), R.uniform(.7, 1.6))))
+        s.plant(*((R.choice(("fern", "leafy", "shrub", "fern", "palm")), (x, y, z-.03), R.uniform(.8, 1.9))))
+    m = mesh.Mesh()                                                    # dry sedge along the path and in the open
+    T = [(x, y) for x, y in ((R.uniform(-28, 28), R.uniform(-24, 4)) for _ in range(900)) if abs(x-3.4-.10*(y+4)) > 1.5 and np.hypot(x-STACK[0], y-STACK[1]) > 6.2 and y < front(x)-1.5 and np.sin(x*.8)*np.sin(y*.7+1) > -.35]
+    g.tufts(m, [(x, y, H.drop((x, y, 5.)) or 0.) for x, y in T[:330]], R, (.3, .85), 11, (.86, .82, .52))
+    s.piece("CliffSedge", m, kind="building")
     s.ground = (-100, -100, 100, 100, around, LOAM)
     s.extra.update(sun=(24, 228), exposure=-.1)
     s.view("from the path", (7., -41., 3.4), (-5., 0, 9.8), 24)
@@ -216,12 +236,15 @@ def nest_shaft():
     H, V = carved("shaft", shaft)
     c = C.colour(V, wet=-.25, low=.34)
     c = c*(1+ease(V.V[:, 2], 6, 19)[:, None]*np.array([.12, .12, .10]))
-    s.shell("ShaftRock", V, C.face, C.floor, C.drip, colour=c, cell=None)
+    streak = ease(noise(V.V[None]*(1, 1, .10), 9, .9, 2)[0], .35, .95)*(V.N[:, 2] < .5)*ease(V.V[:, 2], 2, 6)
+    c = np.clip(c*(1-.35*ease(noise(V.V[None]*(1, 1, .08), 14, 1.3, 2)[0], .5, 1.1)[:, None]*(V.N[:, 2:] < .4)), 0, 1)
+    c = np.clip(c+streak[:, None]*.22, 0, 1)                          # what the birds leave, and black where water has run
+    s.shell("ShaftRock", V, C.face, C.floor, C.drip, colour=c, cell=None, pick=lambda q, n, up: np.where((n[:, 2] > .55) & (q[:, 2] > 9.5+3*np.sin(q[:, 0]*.8)) & (up < 4), LOAM, ""))
     m = mesh.Mesh()
-    g.talus(m, V, R, 70, (.1, .5), LIME, (1.1, 1.04, .92))
+    g.talus(m, V, R, 130, (.1, .95), LIME, (1.1, 1.04, .92))
     s.piece("ShaftStones", m, kind="rock")
-    s.store("NestWide", nest(1.35, "nest wide", 120), kind="furniture")
-    s.store("NestSmall", nest(.85, "nest small", 80, .4, 6), kind="furniture")
+    s.store("NestWide", nest(1.75, "nest wide", 170, .42), kind="furniture")
+    s.store("NestSmall", nest(1.1, "nest small", 120, .45, 6), kind="furniture")
     spots = [(2.0, 4.0, 7.7, "NestWide"), (5.0, 7.4, 7.7, "NestSmall"), (.6, 9.4, 7.7, "NestWide"), (3.6, 11.6, 7.6, "NestSmall")]
     for a, z, q, k in spots:
         x, y = q*math.cos(a), q*math.sin(a)
@@ -233,13 +256,13 @@ def nest_shaft():
         if f:
             s.use("NestSmall", (x, y, f-.05), a)
     m = mesh.Mesh()
-    for i in range(26):
+    for i in range(95):
         a = R.uniform(0, 6.28)
-        q = H.snap((6.1*math.cos(a), 6.1*math.sin(a), R.uniform(14.5, 20.)), .05)
-        g.creeper(m, q, R, R.choice(("curtain", "ivy", "trails")), R.uniform(.7, 1.3), R.uniform(1., 3.), H.out_(q)*(1, 1, 0))
+        q = H.snap((6.1*math.cos(a), 6.1*math.sin(a), 20.4-13.*R.random()**2.2), .05)
+        g.creeper(m, q, R, R.choice(("curtain", "ivy", "trails", "beard")), R.uniform(.7, 1.5), R.uniform(1., 3.6), H.out_(q)*(1, 1, 0))
     s.piece("ShaftGreen", m, kind="room")
     m = mesh.Mesh()
-    for i in range(7):
+    for i in range(16):
         a = R.uniform(0, 6.28)
         g.crawl(m, H, (6.1*math.cos(a), 6.1*math.sin(a), 19.), (0, 0, -1), R.uniform(4, 9), R.uniform(.05, .13), R, .7, .5, 1)
     g.plumes(m, [tuple(np.array(H.snap((q*math.cos(a), q*math.sin(a), z), .03))) for a, q, z in [(R.uniform(0, 6.28), 5.8, R.uniform(1, 14)) for _ in range(40)]], R)
@@ -250,7 +273,8 @@ def nest_shaft():
     s.piece("DarkFoot", dark("walk"), at=(-1.6, -11.3, 0.), yaw=math.pi, door=True, what="out at the cliff's foot")
     s.piece("DarkTop", dark("walk"), at=(9.6, 12.3, 14.4), yaw=0., door=True, what="out on the cliff's head")
     s.water.append(dict(id="pool", level=-.25, outline=[(-4.4, -3.8), (5.6, -3.8), (5.6, 5.4), (-4.4, 5.4)], what="rain and an old spring, green, over a man's head in the middle", tint=(.16, .34, .22, 1)))
-    s.light("sky", (0, 0, 18.4), 22., (.90, .96, 1.), 8., True, "daylight", "the open sky at the head of the shaft")
+    s.light("sun", (3.2, 2.6, 15.6), 11., (1., .88, .66), 6., True, "daylight", "the sun on the north-east wall")
+    s.light("sky", (-1., -1., 18.4), 22., (.78, .90, 1.), 6., True, "daylight", "the open sky at the head of the shaft")
     s.light("sky-low", (0.2, 0, 7.4), 10., (.78, .88, .86), 1.6, False, "daylight", "the day that reaches the pool")
     s.light("hole-1", (7.4*math.cos(2.0), 7.4*math.sin(2.0), 5.4), 4., (1., .82, .56), 1.0, fixture="evening light through the nest's hole in the cliff")
     s.light("hole-2", (7.4*math.cos(.6), 7.4*math.sin(.6), 10.8), 4., (1., .82, .56), 1.0, fixture="evening light through the nest's hole in the cliff")
@@ -259,7 +283,7 @@ def nest_shaft():
         s.plant("fern", (x, y, z-.03), .8)
     s.door("shaft/foot", "DarkFoot", (-1.6, -11.3, 0.), math.pi, (-1.6, -9.3, .05, 0.), "feather/cleft", "out at the cliff's foot", clear=(2.6, 2.9))
     s.door("shaft/head", "DarkTop", (9.6, 12.3, 14.4), 0., (9.4, 10., 14.4, math.pi), "feather/head", "out on the cliff's head", clear=(2.6, 2.9))
-    s.ambient = (.070, .080, .084), (.040, .042, .036), (.054, .062, .060)
+    s.ambient = (.040, .050, .060), (.024, .028, .028), (.030, .038, .044)
     s.extra.update(exposure=.8, haze=.005, sky=(.55, .70, .85), skylight=1.0)
     s.view("from the foot", (.6, -4.9, 1.9), (-.6, 3.4, 9.5), 14)
     s.view("from the second turn", (-5.2, -2.6, 9.6), (4.6, 3.4, 6.2), 15)
@@ -286,6 +310,38 @@ def roost_in():
     works.pole(m, (-r*.88, -.9, 2.35), (r*.88, -.8, 2.3), .06, BLEACHED, sides=6, seed=1)
     works.pole(m, (-r*.86, 1.0, 2.3), (r*.86, 1.1, 2.36), .06, BLEACHED, sides=6, seed=2)
     s.piece("RoostSill", m, kind="room")
+    m = mesh.Mesh()                                                    # deep litter: straw, dry grass, down and feathers trodden into it
+    B = np.linspace(0, math.tau, 41)
+    m.grid(STRAW, np.array([[(q*math.cos(a), q*math.sin(a), z+.018*math.sin(a*7+q*5)*(q > .5)) for a in B] for q, z in ((.02, .012), (.8, .016), (1.6, .022), (2.3, .030), (2.9, .085))]), np.array([[(q*math.cos(a)/1.6, q*math.sin(a)/1.6) for a in B] for q in (.02, .8, 1.6, 2.3, 2.9)]), 1., True)
+    for i in range(420):
+        a, q, b, L = R.uniform(0, 6.28), 2.8*R.random()**.5, R.uniform(0, 6.28), R.uniform(.10, .34)
+        c, e = np.array([q*math.cos(a), q*math.sin(a), .03+.05*(q/2.8)**3]), np.array([math.cos(b), math.sin(b), R.uniform(-.1, .3)])*L/2
+        w = np.array([-e[1], e[0], 0])/L*.012
+        m.quad(STRAW, c-e-w, c-e+w, c+e+w+(0, 0, .02), c+e-w+(0, 0, .02), [(.1, 0), (.12, 0), (.12, .2), (.1, .2)], R.uniform(.7, 1.))
+    for i in range(46):
+        a, q, b, L = R.uniform(0, 6.28), 2.8*R.random()**.5, R.uniform(0, 6.28), R.uniform(.16, .36)
+        c = np.array([q*math.cos(a), q*math.sin(a), .045])
+        g.feather(m, c, c+(L*math.cos(b), L*math.sin(b), .03), L*.26, R.choice((0, 0, 6, 1, 3, 5)))
+    s.piece("RoostLitter", m, kind="room")
+    m = mesh.Mesh()                                                    # what hangs from the two poles: gourds, a drum, bones on a string, grass
+    for x, y in ((-2.0, -.88), (-.75, -.86), (.95, -.84), (1.9, -.82), (-.6, 1.03), (.55, 1.06), (1.5, 1.08)):
+        k, z = R.randrange(4), 2.30
+        L = R.uniform(.18, .5)
+        g.tube(m, REED.mat, [(x, y, z), (x, y, z-L)], .006, 3, tile=1.)
+        if k == 0:
+            for j in range(R.randrange(3, 6)):
+                m.lathe(DRIFT, (x+R.uniform(-.02, .02), y, z-L-.09*j), [(.012, 0), (.026, .02), (.026, .04), (.012, .06)], n=6)
+        elif k == 1:
+            g.tube(m, HIDE, [(x, y-.05, z-L-.2), (x, y+.05, z-L-.2)], .2, 14, tile=1.)
+            for sg in (-1, 1):
+                m.poly(HIDE, [(x+.2*math.cos(a), y+.052*sg, z-L-.2+.2*math.sin(a)) for a in (np.linspace(0, math.tau, 15)[:-1] if sg < 0 else np.linspace(math.tau, 0, 15)[:-1])], None, 1.)
+        elif k == 2:
+            for _ in range(22):
+                e = np.array([x+R.gauss(0, .07), y+R.gauss(0, .07), z-L-R.uniform(.3, .55)])
+                g.tube(m, STRAW, [(x, y, z-L+.02), ((x+e[0])/2, (y+e[1])/2, (z-L+e[2])/2+.02), e], [.004, .005, .002], 3, tile=1., col=R.uniform(.7, 1.))
+        else:
+            m.lathe(HIDE, (x, y, z-L-.34), [(.0, 0), (.09, .03), (.12, .12), (.08, .22), (.035, .28), (.03, .34)], n=9)
+    s.piece("RoostHangings", m, kind="room")
     m = mesh.Mesh()                                                    # hammocks of hide; they sleep hung
     for i, (y0, y1, x) in enumerate(((-.85, 1.05, -1.75),)):
         a, b = np.array([x-.15, -.88, 2.28]), np.array([x+.1, 1.02, 2.28])

@@ -50,7 +50,7 @@
    "pose": [
     17.4,
     17.0,
-    -2.1,
+    -2.099,
     5.1124
    ],
    "form": "ware:ReedPallet"
@@ -67,7 +67,7 @@
    "pose": [
     21.0,
     17.4,
-    -2.099,
+    -2.1,
     4.5124
    ],
    "form": "ware:ReedPallet"
@@ -121,7 +121,7 @@
    "pose": [
     14.2,
     11.8,
-    -2.035,
+    -2.036,
     1.9416
    ],
    "form": "ware:OakChestStore"
@@ -154,6 +154,135 @@
     "Skyrim.esm:01D4EC"
    ],
    "why": "iron from the first mine, a wreath, somebody's skull"
+  },
+  {
+   "id": "sack-1-more",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "sack-1"
+   },
+   "why": "salt, boiled and dried",
+   "pose": [
+    19.7,
+    15.5,
+    -2.047,
+    3.3416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "sack-2-more",
+   "piece": "tied sack",
+   "role": "store",
+   "put": {
+    "fills": "sack-2"
+   },
+   "why": "salt for the landing",
+   "pose": [
+    20.5,
+    15.7,
+    -2.054,
+    2.6416
+   ],
+   "form": "ware:TiedSack"
+  },
+  {
+   "id": "salt-1-more",
+   "piece": "deep basket",
+   "role": "store",
+   "put": {
+    "fills": "salt-1"
+   },
+   "why": "yellow salts, against fire",
+   "pose": [
+    22.4,
+    14.6,
+    -2.06,
+    3.4416
+   ],
+   "form": "ware:DeepBasket"
+  },
+  {
+   "id": "salt-2-more",
+   "piece": "flat basket",
+   "role": "store",
+   "put": {
+    "fills": "salt-2"
+   },
+   "why": "green salts, not yet sorted",
+   "pose": [
+    19.2,
+    11.6,
+    -2.053,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:0157E5"
+  },
+  {
+   "id": "salt-3-more",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "fills": "salt-3"
+   },
+   "why": "violet salts",
+   "pose": [
+    23.0,
+    13.6,
+    -2.013,
+    3.9416
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "crate-f-more",
+   "piece": "small crate",
+   "role": "store",
+   "put": {
+    "fills": "crate-f"
+   },
+   "why": "empty flasks in straw",
+   "pose": [
+    21.0,
+    11.2,
+    -2.12,
+    3.6416
+   ],
+   "form": "ArgoniaOwn.esp:0F70BF"
+  },
+  {
+   "id": "coal-more",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "fills": "coal"
+   },
+   "why": "props that the fire missed",
+   "pose": [
+    22.2,
+    11.6,
+    -2.073,
+    4.5416
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "roll-more",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "fills": "roll"
+   },
+   "user": "the salt-gatherers",
+   "why": "the third of them watches",
+   "pose": [
+    17.6,
+    10.6,
+    -2.068,
+    5.6124
+   ],
+   "form": "ware:ReedPallet"
   },
   {
    "id": "salts",

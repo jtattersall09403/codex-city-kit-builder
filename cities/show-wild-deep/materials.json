@@ -41,6 +41,54 @@
  "WilMoss": {
   "by": "moss.moss"
  },
+ "WilNet": {
+  "new": "a knotted net, and blades of kelp hung to dry",
+  "tried": "WilFibre has no net, and a net of drawn cords costs thousands of triangles",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilChart": {
+  "new": "mother of pearl with a coast, its depths and soundings inked on it",
+  "tried": "lines laid as thin tubes over WilShell read as a scrawl",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilCrack": {
+  "new": "one crack with fire in it, cut out along its burnt lips, laid as a ribbon that forks",
+  "tried": "WilVein tiled over a wall read as a net of lightning",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilThin": {
+  "new": "a thin place in black glass with the sun behind it",
+  "tried": "red glow in the glass sheet itself came out as blotches all over",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilEar": {
+  "new": "an ear-shell cut in its own shape, rough outside and blue-green within",
+  "tried": "WilShell's ribs read as a scallop",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilPaint": {
+  "new": "wreck boards with flaked ship's paint",
+  "tried": "WilDrift is bare everywhere",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilStraw": {
+  "new": "trodden litter of straw and sticks",
+  "tried": "WilFibre's mat rows read as a woven rug",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
+ "WilFired": {
+  "new": "clay fired pale, its bands laid at the corners",
+  "tried": "WilBurn is too dark to carry red",
+  "since": "2026-12-30",
+  "only_here": "the kit's own sheet: any kit may call kits/wild-deep/paint.py for it"
+ },
  "WilFlow": {
   "new": "stone laid down by drops",
   "tried": "cliff.face: it breaks in blocks, and this runs in folds",

@@ -27,6 +27,14 @@ ROWS = [
          pick=[("JungleMouth", "the cleft"), ("JungleMouth", "the river bank"), ("UnderJungle", "from the landing"), ("UnderJungle", "from the bridge"), ("UnderJungle", "from the bank"), ("LimeGallery", "among the limed dead"), ("StormPool", "at the water"), ("UnderJungle", "the beast's den")]),
 ]
 NEW = dict(
+    WilNet=("a knotted net, and blades of kelp hung to dry", "WilFibre has no net, and a net of drawn cords costs thousands of triangles"),
+    WilChart=("mother of pearl with a coast, its depths and soundings inked on it", "lines laid as thin tubes over WilShell read as a scrawl"),
+    WilCrack=("one crack with fire in it, cut out along its burnt lips, laid as a ribbon that forks", "WilVein tiled over a wall read as a net of lightning"),
+    WilThin=("a thin place in black glass with the sun behind it", "red glow in the glass sheet itself came out as blotches all over"),
+    WilEar=("an ear-shell cut in its own shape, rough outside and blue-green within", "WilShell's ribs read as a scallop"),
+    WilPaint=("wreck boards with flaked ship's paint", "WilDrift is bare everywhere"),
+    WilStraw=("trodden litter of straw and sticks", "WilFibre's mat rows read as a woven rug"),
+    WilFired=("clay fired pale, its bands laid at the corners", "WilBurn is too dark to carry red"),
     WilFlow=("stone laid down by drops", "cliff.face: it breaks in blocks, and this runs in folds"), WilAsh=("ground baked by fire, in plates", "masonry slabs: they are cut, and these have shrunk apart"), WilVein=("crust with fire in its cracks", "cliff.face with a glow: its cracks follow beds and do not branch"),
     WilGlass=("black glass cast in bark", "glass.window: flat panes behind bars"), WilGrow=("glowing caps, gills and shells of eggs", "leaf.leaf: flat green cards, with no gills and no light"), WilCrystal=("crystal, coloured at its corners", "glass.window: flat panes, no growth lines along a blade"), WilShell=("giant shell, both sides", "plaster.plaster: a flat skin with no ribs and no pearl inside"),
     WilPane=("a pane with a lamp behind it, and the sky in a hole", "glass.window: its bars are part of the picture, and these panes are set in real frames"), WilFall=("falling water, still, behind the game's own", "moss.moss drawn long: it reads as threads and not as water"),

@@ -58,8 +58,8 @@ def flow():
     tier = (Y*4+.16*noise(195, 2, 9, 1.4)) % 1
     h = .020*f+.007*np.sin(tier*2*np.pi)+.0012*noise(196, 40, 300, .9)
     q = ease(f+.35*noise(197, 2, 12), .3, 1.6)[..., None]
-    c = mix(_srgb(150, 122, 86), _srgb(222, 206, 172), q)
-    c = mix(c, _srgb(178, 122, 70), .45*ease(noise(198, 2, 14, 1.3, .4), .5, 1.7)[..., None])
+    c = mix(_srgb(168, 146, 114), _srgb(226, 214, 188), q)
+    c = mix(c, _srgb(190, 146, 96), .26*ease(noise(198, 2, 14, 1.3, .4), .5, 1.7)[..., None])
     c = c*(1-.25*np.exp(-(np.minimum(tier, 1-tier)/.07)**2)*ease(noise(199, 2, 10), -.2, 1.))[..., None]
     return (*develop(c.astype("f4"), h.astype("f4"), np.full((N, N), .75, "f4"), 4., "stone", .32), 4.)
 
@@ -121,18 +121,188 @@ def vein():
     return c, h, sh, 3., None, np.clip(g, 0, 1).astype("f4")
 
 
+def _ridges(seed, n=9, warp=.45):
+    """Bark as it prints: deep furrows that run up the sheet, part and meet again."""
+    w = warp*noise(seed, 1, 7, 1.6, 3.)+.10*noise(seed+1, 6, 40, 1.2, 3.)
+    r = np.abs(np.sin((X*n+w)*np.pi))**.55
+    k = np.abs(np.sin((X*n*2.4+1.7*w)*np.pi+1.))**.8
+    cross = ease(noise(seed+2, 8, 60, 1.1, .4), .9, 1.9)*(r > .5)
+    return r*.8+k*.25-.35*cross
+
+
 def glass():
-    """Black glass that filled the place of a trunk: ridges of bark run up it, shell-shaped chips, thin places a dark wine red."""
-    L, H = scan("pine_bark")
-    b = blur(H, 6)
+    """Black glass that filled the place of a trunk: ridges of bark run up it, shell-shaped chips, a breath of wine red deep in it. It gives no light: a place with the sun behind it is WilThin."""
+    q = _ridges(243)
     chips, own = _cells(241, 60, .04)
     r = np.sqrt(np.clip(1-chips, 0, 1))
-    h = .020*b+.004*np.sin(r*40)*ease(chips, .02, .3)*(own > .62)
-    thin = ease(noise(242, 2, 12, 1.4)-.3*b, .5, 1.7)[..., None]
-    c = mix(_srgb(15, 14, 17), _srgb(92, 20, 16), .8*thin)*(1+.35*np.clip(b, -1, 2))[..., None]
-    c = c+_srgb(70, 78, 84)*.35*ease(b, .8, 1.9)[..., None]
-    g = (_srgb(150, 22, 12)*ease(noise(242, 2, 12, 1.4)+.35*b, .9, 2.6)[..., None]**1.5*.26).clip(0, 1)
-    return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), np.clip(.80-.25*ease(-b, .3, 1.5), 0, 1).astype("f4"), 2., None, g.astype("f4")
+    chip = (own > .80)*ease(chips, .02, .25)
+    h = .040*q*(1-.8*chip)+.004*np.sin(r*46)*chip
+    c = mix(_srgb(7, 6, 8), _srgb(36, 33, 36), ease(q, .2, 1.1))
+    c = mix(c, _srgb(70, 16, 14), .35*ease(noise(242, 2, 12, 1.4), .7, 2.)[..., None])
+    c = mix(c, _srgb(92, 96, 104), .45*(chip*(.5+.5*np.sin(r*46)))[..., None])
+    return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), np.clip(.40+.45*chip+.16*ease(q, .7, 1.), 0, .95).astype("f4"), 2.
+
+
+def thin():
+    """A thin place in black glass, the low sun behind it: gold at its heart, wine red, then black, with the glass's own flaws across it."""
+    a = np.arctan2(Y-.5, X-.5)
+    d = np.hypot(X-.5, Y-.5)*2/(1+.10*np.sin(3*a+1)+.06*np.sin(5*a))+.05*noise(391, 2, 14, 1.5, 2.)
+    q = _ridges(393, 6, .3)
+    web = np.exp(-(_cells(392, 26, .05)[0]/.035)**1.3)
+    k = ease(1-d, .06, .95)*(1-.42*(1-q.clip(0, 1)))
+    g = _srgb(130, 6, 14)*ease(k, .0, .40)[..., None]*.42+_srgb(214, 30, 10)*ease(k, .32, .85)[..., None]*.30+_srgb(255, 140, 40)*ease(k, .70, 1.)[..., None]*.26
+    g = g*(1-.55*web)[..., None]+_srgb(255, 60, 30)*(.05*web*ease(k, .1, .6))[..., None]
+    c = mix(_srgb(12, 10, 13), _srgb(120, 24, 20), ease(k, 0, .7)[..., None])
+    return c.astype("f4"), (.012*q).astype("f4"), np.full((N, N), .8, "f4"), 1., None, np.clip(g, 0, 1).astype("f4")
+
+
+def crack():
+    """One crack with fire in it, along U: burnt lips, red walls, a white-gold depth; it swells and pinches, and is cut out along its lips."""
+    n1, n2, n3 = noise(395, 3, 60, 1.2), noise(396, 20, 220, .9), noise(397, 1, 9, 1.4)
+    mid = .5+.035*noise(398, 1, 5, 1.2)[N//2][None]+.012*noise(399, 6, 24, 1.2)[N//2][None]
+    d = np.abs(Y-mid)+.016*n1+.007*n2
+    w = .10+.028*noise(400, 1, 7, 1.2)[N//3][None]
+    k = 1-d/np.maximum(w, .03)
+    fire = ease(k, .0, .85)
+    lip = ease(1-d/(w+.17+.05*n1), .0, .35)
+    g = _srgb(160, 12, 0)*ease(k, -.60, .1)[..., None]*.22+_srgb(255, 62, 2)*ease(k, -.05, .45)[..., None]*.42+_srgb(255, 176, 40)*ease(k, .48, .98)[..., None]*.55
+    c = mix(_srgb(20, 15, 13), _srgb(86, 34, 18), ease(k, -.7, .1)[..., None])*(1+.25*n2)[..., None].clip(.4, 1.6)
+    return np.clip(c, 0, 1).astype("f4"), (-.03*fire+.006*n1).astype("f4"), np.full((N, N), .2, "f4"), 2., np.clip(lip*1.6, 0, 1).astype("f4"), np.clip(g, 0, 1).astype("f4")
+
+
+def ear():
+    """An ear-shell cut out in its own shape. Left half, outside: rough, brown and rose, weed in its grooves. Right half, inside: blue-green mother of pearl. A row of holes along one side."""
+    u, v = (X*2) % 1, Y
+    a, b = (u-.5)/.42, (v-.5)/.47
+    sx = a*(1+.18*b)
+    r = np.hypot(sx, b)
+    al = r < 1.
+    px, py = -.45, -.62                                            # where it winds from
+    q = np.hypot(a-px, (b-py)*.8)
+    t = np.arctan2(b-py, a-px)
+    for i in range(7):
+        s = i/6
+        hx, hy = -.62+.02*i+.22*s*s, -.30+1.02*s
+        al &= np.hypot(a-hx, (b-hy)*1.1) > .045+.022*s
+    rib = .5+.5*np.sin(q*34+.8*noise(401, 2, 14))
+    fan = .5+.5*np.sin(t*26+q*3)
+    out = mix(_srgb(92, 62, 48), _srgb(190, 158, 132), (.55*rib+.35*fan+.12*noise(402, 6, 90)).clip(0, 1))
+    out = mix(out, _srgb(104, 118, 82), .5*ease(noise(403, 2, 16, 1.2), .5, 1.5)[..., None])
+    p = 1.6*noise(404, 2, 16, 1.4)+q*13
+    pearl = np.stack([.42+.26*np.sin(p+4.), .60+.18*np.sin(p+1.2), .62+.20*np.sin(p)], -1)*(.70+.30*(1-r[..., None]).clip(0, 1))
+    pearl = mix(np.repeat(pearl.mean(-1, keepdims=True), 3, -1), pearl, .5)
+    pearl = np.clip(pearl, 0, 1)**2.0
+    lip = ease(r, .86, .98)[..., None]
+    pearl = mix(pearl, _srgb(214, 190, 170), .6*lip)
+    c = np.where((X < .5)[..., None], out, pearl)
+    return c.astype("f4"), np.where(X < .5, .008*rib+.005*fan, .002*np.sin(p)).astype("f4"), np.where(X < .5, .2, .9).astype("f4"), 1., al.astype("f4")
+
+
+def paintwood():
+    """The wreck boards again with what is left of a ship's paint: green, red, ochre and blue-grey, flaked to the wood."""
+    c, h, s, m = wood.timber(wood.Wood(base=(120, 108, 92), grey=.7, wear=.5, checks=.9, knots=4., tool="sawn", depth=1., seed=283), n=N)[:4]
+    n = c.shape[0]
+    P = [_srgb(*v) for v in ((58, 92, 74), (124, 48, 36), (150, 112, 52), (72, 92, 104))]
+    f = noise(411, 3, 90, 1.05, .35)[:n, :n]+.5*noise(412, 40, 260, .7)[:n, :n]
+    for i, (k, (a, b)) in enumerate((k, v) for k, v in wood.rows().items() if k.startswith("board")):
+        r = np.s_[int(a*n):int(b*n)]
+        q = ease(f[r]+(.15, -.1, .05, -.25)[i], -.12, .10)[..., None]
+        c[r] = mix(c[r], P[i]*(.75+.5*(c[r].mean(-1, keepdims=True)/max(float(c[r].mean()), 1e-3))*.55), .88*q)
+        h[r] = h[r]+.0012*q[..., 0]
+    return np.clip(c, 0, 1).astype("f4"), h.astype("f4"), s, m
+
+
+def straw():
+    """Trodden litter: straw, reed ends and thin sticks lying every way, darker the deeper they lie."""
+    from PIL import Image, ImageDraw
+    g = np.random.default_rng(421)
+    n = 1024
+    im, hi = Image.new("RGB", (n, n), (46, 34, 20)), Image.new("L", (n, n), 0)
+    a, b = ImageDraw.Draw(im), ImageDraw.Draw(hi)
+    T = [(196, 160, 102), (158, 122, 76), (216, 184, 126), (126, 96, 62), (176, 146, 102), (108, 76, 50)]
+    for i in range(7000):
+        k = i/7000
+        x, y, t, L = g.random()*n, g.random()*n, g.normal(.3, .9), g.uniform(24, 130)
+        d = np.array([np.cos(t), np.sin(t)])*L/2
+        c = tuple(int(v*(.35+.72*k)*g.uniform(.8, 1.15)) for v in T[g.integers(6)])
+        w = int(g.choice([1, 2, 2, 3, 5], p=[.2, .3, .3, .17, .03]))
+        for ox in (-n, 0, n):
+            for oy in (-n, 0, n):
+                if -140 < x+ox < n+140 and -140 < y+oy < n+140:
+                    p = [(x+ox-d[0], y+oy-d[1]), (x+ox+d[0], y+oy+d[1])]
+                    a.line(p, fill=tuple(min(255, v) for v in c), width=w)
+                    b.line(p, fill=int(40+200*k), width=w)
+    c, h = (np.asarray(v.resize((N, N), Image.BICUBIC), "f4")/255 for v in (im, hi))
+    c = np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
+    return c.astype("f4"), (.016*h).astype("f4"), np.full((N, N), .15, "f4"), 1.6
+
+
+def net():
+    """Upper half: a net of tarred cord, knotted in diamonds, torn in places. Lower half: blades of kelp hung to dry."""
+    k = 11
+    u, v = X*k, Y*k
+    s = .10*noise(441, 2, 12, 1.4)
+    a, b = np.abs(((u+v+s) % 1)-.5), np.abs(((u-v+s) % 1)-.5)
+    cord = np.minimum(.5-a, .5-b)
+    knot = np.hypot(.5-a, .5-b)
+    al = (cord < .050) | (knot < .105)
+    al &= noise(442, 1, 6, 1.5) < 2.1
+    tw = .5+.5*np.sin((u*3+v*9)*np.pi*2)
+    c = mix(_srgb(52, 44, 34), _srgb(142, 122, 90), tw*.6+.2*(knot < .105))
+    h = .004*tw+.006*(knot < .105)
+    K, A = np.zeros((N, N, 3), "f4"), np.zeros((N, N), bool)
+    g = np.random.default_rng(443)
+    y = (Y-.5)*2
+    for i in range(26):
+        x, w, L, ph = (i+.5)/26+g.uniform(-.012, .012), g.uniform(.010, .021), g.uniform(.62, .98), g.random()*6
+        cx = x+.014*np.sin(y*9+ph)*y
+        half = w*np.clip(np.sin(np.pi*np.clip(y/L*.93+.05, 0, 1)), 0, 1)**.4*(1+.18*np.sin(y*46+ph))
+        d = np.abs(X-cx)
+        m = (d < half) & (y > .0) & (y < L)
+        t = mix(_srgb(46, 38, 16), _srgb(124, 108, 48), (.35+.4*g.random()+.4*(1-d/np.maximum(half, 1e-3))).clip(0, 1))
+        K[m], A[m] = t[m], True
+    low = Y > .5
+    return np.where(low[..., None], K, c).astype("f4"), np.where(low, .003*noise(444, 8, 80), h).astype("f4"), np.full((N, N), .3, "f4"), 1., np.where(low, A, al).astype("f4")
+
+
+def chart():
+    """Mother of pearl scratched and inked by a pilot: a coast, the depths off it line by line, soundings, safe ways as dotted lines and wrecks as crosses. No writing: they read it with a finger."""
+    q = noise(451, 1, 7, 1.7)
+    n = noise(452, 3, 30, 1.2)
+    f = noise(453, 1, 9, 1.75)+.12*noise(454, 8, 60, 1.2)+1.6*(X-.42)
+    pearl = _srgb(216, 208, 196)*(.90+.08*n)[..., None]+np.stack([.10*np.sin(q*2.4), .06*np.sin(q*2.4+2.1), .10*np.sin(q*2.4+4.2)], -1)*.5
+    gy, gx = np.gradient(f)
+    w = np.hypot(gx, gy)+1e-6
+    line = lambda lvl, px: np.exp(-((f-lvl)/w/px)**2)
+    ink = np.maximum(line(0., 4.2), .0)
+    for i, l in enumerate((.32, .62, .95, 1.3)):
+        ink = np.maximum(ink, line(l, 1.8)*(.75-.10*i)*(np.sin((X*3+Y*2)*90+i) > -.5+.3*i))
+    hatch = (f < 0)*(f > -.22)*(np.sin((X+Y)*np.pi*2*70) > .35)*.55
+    ink = np.maximum(ink, hatch)
+    g = np.random.default_rng(455)
+    for i in range(150):                                            # soundings: a dot, two dots, a bar
+        x, y = g.random(2)
+        j, k = int(y*N), int(x*N)
+        if .12 < f[j, k] < 2.2:
+            for s in range(g.integers(1, 4)):
+                b, a = np.s_[max(0, j-4):j+5], np.s_[max(0, k+s*15-4):k+s*15+5]
+                ink[b, a] = np.maximum(ink[b, a], .8)
+    for i in range(9):                                              # wrecks
+        x, y = g.uniform(.35, .95), g.uniform(.05, .95)
+        d1, d2 = np.abs((X-x)-(Y-y)), np.abs((X-x)+(Y-y))
+        ink = np.maximum(ink, ((np.minimum(d1, d2) < .0022) & (np.hypot(X-x, Y-y) < .02))*.95)
+    for x0, y0, x1, y1 in ((.95, .10, .52, .46), (.9, .86, .50, .52)):     # ways in
+        t = np.clip(((X-x0)*(x1-x0)+(Y-y0)*(y1-y0))/((x1-x0)**2+(y1-y0)**2), 0, 1)
+        d = np.hypot(X-x0-t*(x1-x0), Y-y0-t*(y1-y0)-.02*np.sin(t*9))
+        ink = np.maximum(ink, (d < .0028)*(np.sin(t*150) > 0)*.95)
+    red = ((np.sin(X*7)+np.cos(Y*5)) > .8)[..., None]
+    c = mix(np.clip(pearl, 0, 1), np.where(red, _srgb(120, 40, 24), _srgb(28, 26, 34)), np.clip(ink, 0, 1)*.92)
+    return c.astype("f4"), (.0012*n-.002*ink).astype("f4"), np.clip(.8-.5*ink, 0, 1).astype("f4"), 1.
+
+
+def fired():
+    """Clay baked by the fire under it: pale, in thin beds, cracked and crumbling. Its bands of red, ochre and grey are laid at the corners."""
+    return cliff.face(Face(scans=(("excavated_soil_wall", 1.), ("cliff_side", .4)), ramp=((.22, .15, .10), (.56, .44, .33), (.80, .70, .57)), contrast=.7, beds=9, bed=.6, runs=.6, run=(.26, .16, .10), dust=.2, shine=.12, metres=4., seed=431, depth=1.1))
 
 
 # WilGrow, from the top, shares of its height: caps from above (two colours), gills, stems, shelf fungus, egg shell (alive), egg shell (dark), mould
@@ -168,14 +338,17 @@ def grow():
     g[r] = mix(_srgb(150, 40, 6), _srgb(255, 150, 50), ease(v, .3, 1.)[..., None])*(.25+.5*ease(v, .5, 1))[..., None]
     h[r] = .004*f
     d, own = _cells(254, 260, .03)
-    r, v = row("egg")
-    vein_ = np.exp(-(np.abs(noise(255, 3, 26, 1.1)[r])/.09)**1.3)
-    c[r] = mix(_srgb(120, 132, 140), _srgb(176, 186, 184), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.4*vein_[..., None])
-    g[r] = (_srgb(90, 150, 255)*.55*ease(n3[r], -.6, 1.6)[..., None]*.6+_srgb(150, 200, 255)*vein_[..., None]*1.2)*.30
-    h[r] = .003*n2[r]-.004*vein_
+    r, v = row("egg")                                              # a leathery shell in scales, dark; only the veins under it are lit, and a glow low down where the young lies
+    n4 = noise(255, 2, 22, 1.25)[r]
+    vein_ = np.exp(-(np.abs(n4)/.055)**1.2)*ease(n3[r], -1.1, .3)
+    scale_ = ease(d[r], .02, .30)
+    c[r] = mix(_srgb(22, 28, 38), _srgb(92, 106, 122), (.55*scale_+.18*n1[r]+.12*n2[r]).clip(0, 1)[..., None])
+    curl = np.exp(-(((v-.68)/.24)**2))*(.55+.45*np.sin(X[r]*np.pi*8+2*n3[r]))
+    g[r] = _srgb(70, 130, 235)*(.16*curl.clip(0, 1)*(.4+.6*scale_))[..., None]+_srgb(150, 205, 255)*(vein_*.62)[..., None]
+    h[r] = .008*scale_-.003*vein_
     r, v = row("dead")
-    c[r] = mix(_srgb(78, 80, 76), _srgb(128, 128, 116), (.5+.3*n1[r])[..., None].clip(0, 1))*(1-.55*np.exp(-(d[r]/.05)**2)[..., None])
-    h[r] = .004*ease(d[r], 0, .1)
+    c[r] = mix(_srgb(16, 17, 18), _srgb(66, 66, 62), (.6*ease(d[r], .02, .3)+.15*n1[r]).clip(0, 1)[..., None])
+    h[r] = .008*ease(d[r], .02, .3)
     r, v = row("mould")
     f = ease(n1[r]+.6*n2[r]+.5*n3[r], -.4, 1.4)[..., None]
     c[r] = mix(_srgb(34, 44, 30), _srgb(170, 206, 120), f)
@@ -193,21 +366,33 @@ def crystal():
 
 
 def pane():
-    """Upper half: old glass and scraped shell with a lamp behind it, brighter in the middle. Lower half: high thin cloud."""
-    top = Y < .5
+    """Four quarters from the top: old glass with a lamp behind it; the evening over a swamp, its trees dark; the sea at dusk; high thin cloud."""
     n1, n2 = noise(371, 3, 30, 1.3), noise(372, 2, 10, 1.6)
-    a = mix(_srgb(150, 74, 22), _srgb(255, 190, 104), ease(.6+.25*n1-1.5*np.abs(Y*2-.5)**1.6, 0, 1))
-    b = mix(_srgb(150, 182, 206), _srgb(236, 242, 244), ease(n2*.5+.5, .1, 1.))
-    g = np.where(top[..., None], a*.75, b*.85)
-    return np.where(top[..., None], a*.6, b*.6).astype("f4"), (.002*n1).astype("f4"), np.full((N, N), .5, "f4"), 1., None, g.astype("f4")
+    q = (Y*4) % 1                                                  # each quarter from its head to its foot
+    a = mix(_srgb(150, 74, 22), _srgb(255, 190, 104), ease(.6+.25*n1-1.5*np.abs(q-.5)**1.6*2, 0, 1))*.75
+    b = mix(_srgb(150, 182, 206), _srgb(236, 242, 244), ease(n2*.5+.5, .1, 1.))*.85
+    haze = ease(q, .0, .72)[..., None]
+    crown = np.zeros((N, N), "f4")
+    g_ = np.random.default_rng(373)
+    for i in range(46):                                            # crowns against the light, the far ones paler
+        x, r_, z = g_.random(), g_.uniform(.03, .10), g_.uniform(.50, .74)
+        d = np.abs((X-x+.5) % 1-.5)
+        crown = np.maximum(crown, (1-ease(np.hypot(d/r_, (q-z)/.14)+.16*n1, .8, 1.05))*g_.uniform(.35, .95))
+        crown = np.maximum(crown, (d < .004+.003*n1)*(q > z)*.8)
+    crown = np.maximum(crown, ease(q+.03*n2, .74, .80))[..., None]
+    e = mix(mix(_srgb(120, 82, 74), _srgb(246, 166, 92), haze)*.55, _srgb(44, 28, 22)*.5, crown*.92)
+    sea_ = mix(mix(_srgb(86, 104, 132), _srgb(214, 190, 170), ease(q, .1, .60)[..., None])*.62, _srgb(70, 92, 106)*.42*(1+.35*noise(374, 6, 90, 1., .12))[..., None], ease(q, .615, .625)[..., None])
+    Q = (Y*4).astype(int).clip(0, 3)[..., None]
+    g = np.where(Q == 0, a, np.where(Q == 1, e, np.where(Q == 2, sea_, b))).clip(0, 1)
+    return (g*.8).astype("f4"), (.002*n1).astype("f4"), np.full((N, N), .5, "f4"), 1., None, g.astype("f4")
 
 
 def fall():
-    """Falling water: strands and beads drawn down the sheet, white where they are thick, torn at the sides of each."""
-    s1, s2 = noise(381, 10, 160, .9, .06), noise(382, 3, 40, 1.2, .16)
-    k = s1+.8*s2
-    c = mix(_srgb(150, 178, 184), _srgb(246, 250, 250), ease(k, -.6, 1.3))
-    return c.astype("f4"), (.004*k).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k, -.35, .1).astype("f4")
+    """Falling water: long strands that run the sheet's height, parted by clear gaps; white where they are thick, grey-green at their edges."""
+    s1, s2, s3 = noise(381, 4, 60, 1.35, 16.), noise(382, 2, 14, 1.4, 7.), noise(383, 30, 240, .8, 8.)
+    k = s1+.55*s2
+    c = mix(_srgb(120, 150, 156), _srgb(244, 249, 250), ease(k+.22*s3, -.4, 1.2))
+    return c.astype("f4"), (.004*k+.001*s3).astype("f4"), np.full((N, N), .6, "f4"), 2., ease(k+.05*s3, -.62, -.38).astype("f4")
 
 
 def bark():
@@ -310,7 +495,7 @@ def iron():
 
 
 PAINT = dict(zip(OWN, (jungle, lime, sea, burn, silt, flow, shingle, loam, ash, vein, glass, grow, crystal, char, drift, lambda: fibre.sheet(fibre.Fibre(straw=(168, 142, 96), cane=(120, 98, 66), rope=(142, 124, 92), dark=(50, 42, 32), age=.55)), iron, shell, hide, feather,
-                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall)))
+                       lambda: cliff.cover(321), lambda: leaf.leaf(LEAVES), lambda: moss.moss(341), bark, mould, pane, fall, crack, thin, ear, paintwood, straw, fired, net, chart)))
 
 
 def mark(name):

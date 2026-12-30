@@ -102,7 +102,7 @@
   "hi": [
    3.1,
    0.09,
-   3.89
+   4.0
   ]
  },
  "zones": [
@@ -147,14 +147,14 @@
    "id": "barrel-at",
    "role": "store",
    "position": [
-    1.75,
-    -0.72,
+    1.6,
+    -0.62,
     0.0,
     3.1416
    ],
    "extent": [
-    0.9,
-    0.7,
+    1.24,
+    0.5,
     1.0
    ],
    "built": false
@@ -559,6 +559,34 @@
   },
   {
    "id": "show-wild-deep/SternCabin/3",
+   "mesh": "ARGWilShipBunk",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.5,
+    -2.5,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/4",
+   "mesh": "ARGWilCabinHangings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/SternCabin"
+  },
+  {
+   "id": "show-wild-deep/SternCabin/5",
    "mesh": "ARGWilShipStove",
    "type": "STAT",
    "slot": null,
@@ -573,10 +601,10 @@
   }
  ],
  "cost": {
-  "triangles": 7792,
-  "draws": 8,
-  "placed": 4,
-  "models": 4,
-  "solids": 12
+  "triangles": 12472,
+  "draws": 20,
+  "placed": 6,
+  "models": 6,
+  "solids": 16
  }
 }

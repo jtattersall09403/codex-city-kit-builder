@@ -37,22 +37,22 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilClamA.nif",
   "lod": "Argonia\\WildDeep\\ARGWilClamA_lod_0.nif",
-  "triangles": 5250
+  "triangles": 5336
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilSternB.nif",
   "lod": "Argonia\\WildDeep\\ARGWilSternB_lod_0.nif",
-  "triangles": 4600
+  "triangles": 4606
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilClamC.nif",
   "lod": "Argonia\\WildDeep\\ARGWilClamC_lod_0.nif",
-  "triangles": 7861
+  "triangles": 7799
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilBowC.nif",
   "lod": "Argonia\\WildDeep\\ARGWilBowC_lod_0.nif",
-  "triangles": 2884
+  "triangles": 2931
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWalkLow.nif",
@@ -82,7 +82,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilStackLadders.nif",
   "lod": "Argonia\\WildDeep\\ARGWilStackLadders_lod_0.nif",
-  "triangles": 260
+  "triangles": 250
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilSprayBridge.nif",
@@ -97,7 +97,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilStackMasts.nif",
   "lod": "Argonia\\WildDeep\\ARGWilStackMasts_lod_0.nif",
-  "triangles": 564
+  "triangles": 52
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilLandingJetty.nif",
@@ -107,7 +107,12 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilDryingLines.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDryingLines_lod_0.nif",
-  "triangles": 103
+  "triangles": 96
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilStackNets.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilStackNets_lod_0.nif",
+  "triangles": 260
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffA0.nif",
@@ -132,12 +137,12 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilWhiteCliffB1_lod_0.nif",
-  "triangles": 1240
+  "triangles": 1243
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffB2.nif",
   "lod": "Argonia\\WildDeep\\ARGWilWhiteCliffB2_lod_0.nif",
-  "triangles": 134
+  "triangles": 133
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilWhiteCliffC0.nif",
@@ -180,54 +185,59 @@
   "triangles": 1008
  },
  {
+  "model": "Argonia\\WildDeep\\ARGWilCliffSedge.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilCliffSedge_lod_0.nif",
+  "triangles": 2267
+ },
+ {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundA0.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundA0_lod_0.nif",
-  "triangles": 260
+  "triangles": 298
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundA1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundA1_lod_0.nif",
-  "triangles": 476
+  "triangles": 532
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundA2.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundA2_lod_0.nif",
-  "triangles": 574
+  "triangles": 625
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundB0.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundB0_lod_0.nif",
-  "triangles": 283
+  "triangles": 345
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundB1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundB1_lod_0.nif",
-  "triangles": 371
+  "triangles": 474
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundB2.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundB2_lod_0.nif",
-  "triangles": 198
+  "triangles": 218
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundC0.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundC0_lod_0.nif",
-  "triangles": 260
+  "triangles": 317
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundC1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundC1_lod_0.nif",
-  "triangles": 1020
+  "triangles": 1168
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilYardGroundC2.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardGroundC2_lod_0.nif",
-  "triangles": 188
+  "triangles": 254
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilHeadframe.nif",
   "lod": "Argonia\\WildDeep\\ARGWilHeadframe_lod_0.nif",
-  "triangles": 1718
+  "triangles": 2034
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilHungGallery.nif",
@@ -237,22 +247,27 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassTrunk1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilGlassTrunk1_lod_0.nif",
-  "triangles": 649
+  "triangles": 848
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassTrunk2.nif",
   "lod": "Argonia\\WildDeep\\ARGWilGlassTrunk2_lod_0.nif",
-  "triangles": 648
- },
- {
-  "model": "Argonia\\WildDeep\\ARGWilGlassTrunk3.nif",
-  "lod": "Argonia\\WildDeep\\ARGWilGlassTrunk3_lod_0.nif",
-  "triangles": 647
+  "triangles": 845
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassTrunk4.nif",
   "lod": "Argonia\\WildDeep\\ARGWilGlassTrunk4_lod_0.nif",
-  "triangles": 641
+  "triangles": 847
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilTrunkLight4.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilTrunkLight4_lod_0.nif",
+  "triangles": 76
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilTrunkHide.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilTrunkHide_lod_0.nif",
+  "triangles": 288
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilGlassRoots.nif",
@@ -267,12 +282,27 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilYardStones.nif",
   "lod": "Argonia\\WildDeep\\ARGWilYardStones_lod_0.nif",
-  "triangles": 442
+  "triangles": 172
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilYardFire.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilYardFire_lod_0.nif",
+  "triangles": 330
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilBurntSedge.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilBurntSedge_lod_0.nif",
+  "triangles": 854
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilYardLampPosts.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilYardLampPosts_lod_0.nif",
+  "triangles": 336
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockA0.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDellRockA0_lod_0.nif",
-  "triangles": 387
+  "triangles": 386
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockA1.nif",
@@ -297,7 +327,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockB2.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDellRockB2_lod_0.nif",
-  "triangles": 318
+  "triangles": 319
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockC0.nif",
@@ -307,7 +337,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockC1.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDellRockC1_lod_0.nif",
-  "triangles": 254
+  "triangles": 257
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockC2.nif",
@@ -322,7 +352,7 @@
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockD0.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDellRockD0_lod_0.nif",
-  "triangles": 4
+  "triangles": 8
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilDellRockD1.nif",
@@ -343,6 +373,16 @@
   "model": "Argonia\\WildDeep\\ARGWilDellRoots.nif",
   "lod": "Argonia\\WildDeep\\ARGWilDellRoots_lod_0.nif",
   "triangles": 1326
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilOldFig.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilOldFig_lod_0.nif",
+  "triangles": 615
+ },
+ {
+  "model": "Argonia\\WildDeep\\ARGWilDellLogs.nif",
+  "lod": "Argonia\\WildDeep\\ARGWilDellLogs_lod_0.nif",
+  "triangles": 297
  },
  {
   "model": "Argonia\\WildDeep\\ARGWilSplitTotem.nif",

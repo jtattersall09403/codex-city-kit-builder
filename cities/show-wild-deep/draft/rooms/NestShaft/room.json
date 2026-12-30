@@ -8,19 +8,19 @@
  "scene": "feather",
  "ambient": {
   "up": [
-   0.07,
-   0.08,
-   0.084
+   0.04,
+   0.05,
+   0.06
   ],
   "down": [
-   0.04,
-   0.042,
-   0.036
+   0.024,
+   0.028,
+   0.028
   ],
   "sides": [
-   0.054,
-   0.062,
-   0.06
+   0.03,
+   0.038,
+   0.044
   ]
  },
  "fog": {
@@ -276,17 +276,35 @@
  "lights": [
   {
    "kind": "daylight",
+   "id": "sun",
+   "at": [
+    3.2,
+    2.6,
+    15.6
+   ],
+   "radius": 11.0,
+   "strength": 6.0,
+   "colour": [
+    1.0,
+    0.88,
+    0.66
+   ],
+   "shadow": true,
+   "fixture": "the sun on the north-east wall"
+  },
+  {
+   "kind": "daylight",
    "id": "sky",
    "at": [
-    0.0,
-    0.0,
+    -1.0,
+    -1.0,
     18.4
    ],
    "radius": 22.0,
-   "strength": 8.0,
+   "strength": 6.0,
    "colour": [
+    0.78,
     0.9,
-    0.96,
     1.0
    ],
    "shadow": true,
@@ -621,10 +639,10 @@
   }
  ],
  "cost": {
-  "triangles": 34991,
-  "draws": 21,
+  "triangles": 41329,
+  "draws": 22,
   "placed": 13,
   "models": 9,
-  "solids": 1259
+  "solids": 1281
  }
 }

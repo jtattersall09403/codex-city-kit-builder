@@ -8,6 +8,7 @@ import hashlib
 import math
 import os
 import pickle
+import re
 import sys
 from pathlib import Path
 
@@ -115,7 +116,7 @@ def pads(H, space):
 def carved(name, make):
     """The hollow and its cut surface, (H, V), kept while the function that carves it and the carver stand as they are."""
     import inspect
-    h = hashlib.sha1(inspect.getsource(make).encode()+(repr(__import__("furnishing").SPOTS).encode() if "pads(" in inspect.getsource(make) else b"")+(ROOT/"kits/core/lite/hollow.py").read_bytes()+(ROOT/"kits/wild-deep/deep.py").read_bytes()).hexdigest()[:12]
+    h = hashlib.sha1(inspect.getsource(make).encode()+"".join(repr(__import__("furnishing").SPOTS.get(k)) for k in re.findall(r'pads\(\w+, "(\w+)"\)', inspect.getsource(make))).encode()+(ROOT/"kits/core/lite/hollow.py").read_bytes()+(ROOT/"kits/wild-deep/deep.py").read_bytes()).hexdigest()[:12]
     f = CACHE/f"cut-{name}-{h}.pkl"
     if not f.exists():
         H, V = make()

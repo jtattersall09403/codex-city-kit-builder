@@ -102,14 +102,14 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.42
+    "along": 0.385
    },
    "user": "the smith",
    "must": true,
    "why": "under the open bay, where the light is",
    "pose": [
-    7.075,
-    -2.202,
+    7.45,
+    -2.265,
     0.0,
     3.1416
    ],
@@ -126,8 +126,8 @@
    "user": "the smith",
    "why": "the smith mends harness here when it rains",
    "pose": [
-    7.075,
-    -1.52,
+    7.45,
+    -1.583,
     0.0,
     3.1416
    ],
@@ -195,7 +195,7 @@
    "put": {
     "against": "s",
     "in": "zone:A",
-    "along": 0.11
+    "along": 0.8
    },
    "goods": "stores",
    "owner": "the yard",
@@ -209,8 +209,8 @@
    "wide": 1.0,
    "why": "sacks of rice and of coal",
    "pose": [
-    10.566,
-    -2.402,
+    2.886,
+    -2.473,
     0.0,
     3.1416
    ]
@@ -359,12 +359,230 @@
    "form": "ware:RushRug"
   },
   {
-   "id": "pegs",
+   "id": "rug-2",
+   "piece": "rush rug",
+   "role": "dressing",
+   "put": {
+    "fills": "rug-2-at"
+   },
+   "why": "under the shelves, where jars are filled and spilled",
+   "pose": [
+    5.4,
+    -1.15,
+    -0.006,
+    3.1816
+   ],
+   "form": "ware:RushRug"
+  },
+  {
+   "id": "shelf-s",
+   "piece": "rough open shelf",
+   "role": "store",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.57
+   },
+   "user": "the yard",
+   "why": "gourds, roots and salt, open to all",
+   "pose": [
+    5.551,
+    -2.202,
+    0.0,
+    3.1416
+   ],
+   "form": "Journey to Baan Malur.esp:005A7F"
+  },
+  {
+   "id": "shelf-s-top",
    "role": "goods",
+   "put": {
+    "on": "shelf-s"
+   },
+   "goods": "stores",
+   "owner": "the yard",
+   "amount": "plenty",
+   "items": [
+    "Skyrim.esm:10D666",
+    "Skyrim.esm:01BCBC",
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:074A19",
+    "_ResourcePack.esl:000118",
+    "Skyrim.esm:10D666"
+   ],
+   "why": "gourds and roots, jars of salt"
+  },
+  {
+   "id": "ropes",
+   "piece": "rope coils on a rail",
+   "role": "dressing",
    "put": {
     "hung": "s",
     "in": "zone:A",
-    "along": 0.57,
+    "along": 0.31,
+    "height": 1.95
+   },
+   "why": "winding rope from the shaft, still good",
+   "pose": [
+    8.147,
+    -2.716,
+    1.749,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70DE"
+  },
+  {
+   "id": "snares",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.1,
+    "height": 1.75
+   },
+   "why": "snares and nets for the marsh",
+   "pose": [
+    1.499,
+    2.605,
+    1.385,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "bunch-0",
+   "piece": "broad-leaved herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "shelf-s",
+    "where": [
+     0.2,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "leaves drying in the smoke",
+   "pose": [
+    4.829,
+    -2.202,
+    1.95,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CA"
+  },
+  {
+   "id": "bunch-1",
+   "piece": "long-stemmed herb bunch",
+   "role": "dressing",
+   "put": {
+    "over": "shelf-s",
+    "where": [
+     0.55,
+     0.4
+    ],
+    "foot": 1.95
+   },
+   "why": "sedge for plaiting",
+   "pose": [
+    5.671,
+    -2.287,
+    1.95,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CC"
+  },
+  {
+   "id": "bunch-2",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "shelf-s",
+    "where": [
+     0.85,
+     0.5
+    ],
+    "foot": 1.95
+   },
+   "why": "seed heads for the pot",
+   "pose": [
+    6.482,
+    -2.202,
+    1.95,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "bunch-3",
+   "piece": "hanging fish",
+   "role": "dressing",
+   "put": {
+    "over": "stores",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 1.7
+   },
+   "why": "marsh fish in the smoke",
+   "pose": [
+    2.565,
+    2.249,
+    1.7,
+    0.0
+   ],
+   "form": "Valenwood.esp:091DC9"
+  },
+  {
+   "id": "bunch-4",
+   "piece": "seed-head bunch",
+   "role": "dressing",
+   "put": {
+    "over": "mend",
+    "where": [
+     0.1,
+     0.3
+    ],
+    "foot": 1.8
+   },
+   "why": "against flies",
+   "pose": [
+    6.869,
+    -2.448,
+    1.8,
+    0.0
+   ],
+   "form": "ArgoniaOwn.esp:0F70CB"
+  },
+  {
+   "id": "bunch-5",
+   "piece": "hanging basket",
+   "role": "dressing",
+   "put": {
+    "over": "wood",
+    "where": [
+     0.5,
+     0.5
+    ],
+    "foot": 1.75
+   },
+   "why": "eggs, out of reach",
+   "pose": [
+    11.385,
+    1.991,
+    1.746,
+    0.0
+   ],
+   "form": "ware:HungBasket"
+  },
+  {
+   "id": "pegs",
+   "role": "goods",
+   "put": {
+    "hung": "w",
+    "in": "zone:A",
+    "along": 0.14,
     "height": 1.7
    },
    "goods": "clothes",
@@ -379,10 +597,10 @@
    "wide": 1.0,
    "why": "wet cloaks",
    "pose": [
-    5.446,
-    -2.643,
+    0.122,
+    -1.418,
     1.35,
-    3.1416
+    1.5708
    ]
   }
  ],

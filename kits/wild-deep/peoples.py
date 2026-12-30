@@ -9,7 +9,7 @@ import numpy as np
 
 import growth as g
 from growth import card, feather, plumes, smooth, tube
-from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, DRIFT, FEATHER, GLASS, HIDE, REED, RUST, SHELL, VEIN, cells, ease, mesh, rand, shine, spin, unit
+from stock import ASH, BLEACHED, BRONZE, BURN, CHAR, CHARRED, CHART, CRYSTAL, DRIFT, EAR, FEATHER, GLASS, HIDE, LEAF, NET, PAINTED, REED, RUST, SHELL, STRAW, VEIN, cells, ease, mesh, rand, shine, spin, unit
 from lite import cover, craft, hoist, ironwork, works
 
 Z = np.array([0., 0., 1.])
@@ -117,14 +117,16 @@ def gallery(L=14., w=4.2, h=2.9, every=2.3, seed="gallery", ends=("door", "hide"
                 if not inside:
                     hidedrop(M, (a+.25, y+k*.12, h-.42), (b-.25, y+k*.12, h-.42), .55, k, R)
             if inside and open_:                                      # the evening outside, where a room looks at it
-                day(M, (a-1.5, y+k*.5, .7), (b+1.5, y+k*.5, .7), h, -k)
+                day(M, (a-1.5, y+k*.9, .55), (b+1.5, y+k*.9, .55), h, -k)
+                hidedrop(M, (a+.2, y-k*.05, h-.40), (b-.2, y-k*.05, h-.40), .42, -k, R, np.array([.8, .7, .6]))
+                hidedrop(M, (a+.15, y-k*.07, h-.40), (a+.75, y-k*.07, h-.40), 1.2, -k, R, np.array([.9, .74, .6]), 2)
             M.solid(((a+b)/2, y, z1/2), (b-a, .16, z1))
     # over the caps: lagging poles along, then reed under a low ridge of earth-black boards
     for j in range(7):
         y = -w/2-.4+(w+.8)*j/6
         works.pole(M, (-.5, y, h+.36), (L+.5, y, h+.36), .075, CHARRED, sides=6, seed=j)
     if inside:
-        cover.mat_over(M, [(-.4, -w/2-.4, h+.46), (L+.4, -w/2-.4, h+.46), (L+.4, w/2+.4, h+.46), (-.4, w/2+.4, h+.46)], REED, fringe=0, col=.62, out=(0, 0, -1))
+        cover.mat_over(M, [(-.4, -w/2-.4, h+.46), (L+.4, -w/2-.4, h+.46), (L+.4, w/2+.4, h+.46), (-.4, w/2+.4, h+.46)], REED, fringe=0, col=.34, out=(0, 0, -1))
     else:
         for k in (-1, 1):
             S = lambda u, t, k=k: (np.array([-.7+(L+1.4)*(u if k < 0 else 1-u), k*(1-t)*(w/2+1.0), h+.40+.85*t+.10*math.sin(u*9+k)]))
@@ -178,14 +180,14 @@ def hidedrop(M, a, b, drop, k, R, col=1., folds=4):
         craft.turns(M, a+(b-a)*t[i], b-a, .09, .09, 1, .012, REED)
 
 
-def day(M, a, b, h, way, kind="lamp"):
+def day(M, a, b, h, way, kind="evening"):
     """The light outside, as a room sees it through an opening: a plane a little way out. way: +1 when it looks to +y, seen from a to b along x."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     q = [a, b, b+Z*h, a+Z*h]
     shine(M, q[::-1] if way > 0 else q, kind)
 
 
-def headframe(H=13., foot=5.6, seed="headframe", wheel=1.7):
+def headframe(H=13., foot=5.6, seed="headframe", wheel=1.7, rake=None):
     """The frame over a shaft, moved bodily: four burnt legs raking in, cross-braced, a crow's floor, the great wheel at its head and a rope that still runs over it."""
     R, M = rand(seed), mesh.Mesh()
     leg = lambda i, j, z: np.array([i*(foot/2*(1-.72*z/H)), j*(foot/2*(1-.62*z/H)), z])
@@ -212,6 +214,21 @@ def headframe(H=13., foot=5.6, seed="headframe", wheel=1.7):
                 b = (-a[1], a[0])
                 d = unit(leg(*b, z)-leg(*a, z))
                 bar(M, leg(*a, z)-d*.5, leg(*b, z)+d*.5, .24, .28, R)
+    if rake:                                                          # the long legs that took the pull of the rope: (x, y) of their feet, one each side
+        for j in (-1, 1):
+            a, e = np.array([np.sign(rake[0])*.55, j*.75, H-.1]), np.array([rake[0], j*rake[1], -.5])
+            for t0, t1 in ((0, .36), (.35, .7), (.69, 1.)):
+                bar(M, a+(e-a)*t0, a+(e-a)*t1, .32, .40, R, up=(0, 1, 0))
+            for q in (.355, .695):
+                craft.hoop(M, a+(e-a)*q, e-a, .32, .40, .30, RUST, "strap", up=(0, 1, 0))
+            solid_bar(M, a+(e-a)*.62, e, .4)
+        for q in (.26, .44, .60):
+            p, o = (np.array([np.sign(rake[0])*.55, j*.75, H-.1])*(1-q)+np.array([rake[0], j*rake[1], -.5])*q for j in (-1, 1))
+            bar(M, p, o, .18, .22, R)
+        p, o = (np.array([np.sign(rake[0])*.55, j*.75, H-.1])*(1-q)+np.array([rake[0], j*rake[1], -.5])*q for j, q in ((-1, .26), (1, .44)))
+        bar(M, p, o, .13, .18, R)
+        p, o = (np.array([np.sign(rake[0])*.55, j*.75, H-.1])*(1-q)+np.array([rake[0], j*rake[1], -.5])*q for j, q in ((1, .44), (-1, .60)))
+        bar(M, p, o, .13, .18, R)
     z = H*.66+.16
     w = foot/2*(1-.72*.66)+.9
     deck(M, -w, -w, w, w, z+.06, CHARRED, R, "x", .3, .07)
@@ -229,7 +246,7 @@ def headframe(H=13., foot=5.6, seed="headframe", wheel=1.7):
     return M
 
 
-def trunk(h=9., r=2.4, seed=1, door=0., windows=(), wall=.34, tris=5200, inside=False, room=None, thin=1.):
+def trunk(h=9., r=2.4, seed=1, door=0., windows=(), wall=.34, tris=5200, inside=False, room=None, thin=1., boughs=3):
     """A trunk of black glass, hollow, open at the top, bark printed on its inner face; its foot spreads into the roots it filled. door: the way its door looks (radians), or None.
     windows: (angle, height, size). inside: the hollow alone, its floors at 0 and at `room` metres. Returns (H, V)."""
     from lite.hollow import Hollow, Rock, noise
@@ -240,12 +257,21 @@ def trunk(h=9., r=2.4, seed=1, door=0., windows=(), wall=.34, tris=5200, inside=
     x, y = x-lean, y-.12*np.cos(z*.19+seed)+.12
     a, d = np.arctan2(y, x), np.hypot(x, y)
     n = 9+seed % 4
-    fl = np.exp(-np.clip(z+.2, 0, None)/1.1)
-    ridge = np.abs(np.sin(a*n/2+.5*np.sin(z*.6+seed)+seed))**.8
-    out = r*(1-.018*z)*(1+.05*np.sin(2*a+seed)+.03*np.sin(z*.7+3*a))+.13*ridge+fl*(.35+1.5*np.abs(np.sin(a*2.5+seed))**5)*r*.5
-    top = h*(1-.17*np.abs(np.sin(a*1.5+seed))-.07*np.abs(np.sin(a*5.3+seed)))+.12*noise(P, seed, .7, 2)
-    inn = r*(1-.018*z)*(1+.05*np.sin(2*a+seed))-wall+.05*np.abs(np.sin(a*17+2*np.sin(z*1.1)))
+    fl = np.exp(-np.clip(z+.2, 0, None)/(1.1 if inside else 1.5))
+    ridge = np.abs(np.sin(a*n/2+.7*np.sin(z*.5+seed)+seed))**.7
+    slim = 1-.018*z if inside else 1.10-.46*np.clip(z/h, 0, 1)**.8
+    out = r*slim*(1+.05*np.sin(2*a+seed)+.03*np.sin(z*.7+3*a))+.20*ridge+fl*(.35+1.7*np.abs(np.sin(a*2.5+seed))**4)*r*.6
+    top = h*(1-.22*np.abs(np.sin(a*1.5+seed))**.7-.10*np.abs(np.sin(a*5.3+seed)))+.16*noise(P, seed, .7, 2)
+    inn = r*slim*(1+.05*np.sin(2*a+seed))-wall+.05*np.abs(np.sin(a*17+2*np.sin(z*1.1)))
+    if inside:                                                        # the bark's print, as deep as a hand: ribs that part and meet
+        inn = inn-.24*np.abs(np.sin(a*6.5+.8*np.sin(z*.55+1.)+seed))**.55-.09*np.abs(np.sin(a*15+1.6*np.sin(z*.9+2.)))**.8+.10
     shell = np.maximum.reduce([d-out, inn-d, z-top])
+    for i in range(0 if inside else boughs):                          # what is left of its boughs, broken off short, filled with glass like the rest
+        w, q = seed*1.3+i*2.3, h*(.52+.13*i)
+        c, o = np.array([math.cos(w), math.sin(w), 0]), r*np.interp(q/h, [0, 1], [1.10, .64])
+        A, B = c*(o-.25)+Z*q, c*(o+.9+.35*i)+Z*(q+.75+.3*(i % 2))
+        t_ = np.clip(((np.stack([x, y, z], -1)-A)@(B-A))/((B-A)@(B-A)), 0, 1)
+        shell = np.minimum(shell, np.linalg.norm(np.stack([x, y, z], -1)-A-t_[..., None]*(B-A), axis=-1)-(.34-.24*t_)*(r/2.2)-.04*np.sin(z*9))
     for w, q, k in ([(door, 1.08, (.62, 1.16))] if door is not None else [])+[(w, q, (k, k*1.3)) for w, q, k in windows]:
         u = (np.cos(a)*math.cos(w)+np.sin(a)*math.sin(w)) > 0
         s = d*np.sin(a-w)
@@ -263,7 +289,41 @@ def glass_colour(V, warm=0., low=.35):
     t = V.tone(low=low)
     c = t[:, None]*np.array([1., .96, .98])*1.15
     k = ease(1.6-V.V[:, 2], 0, 1.6)*warm
-    return np.clip(c+k[:, None]*np.array([.30, .03, .0]), 0, 1.5)
+    return np.clip(c*1.25+k[:, None]*np.array([.16, .02, .0]), 0, 1.5)
+
+
+def wallshelf(M, at, yaw, L, R, deep=.26, stock=CHARRED, pegs=2):
+    """A plank on pegs driven into a wall that no carpenter squared: glass, rock, clay. Its top is at `at`; it looks along +y before yaw."""
+    c, s = math.cos(yaw), math.sin(yaw)
+    w = lambda x, y, z: (at[0]+x*c-y*s, at[1]+x*s+y*c, at[2]+z)
+    bar(M, w(-L/2, 0, -.022), w(L/2, 0, -.022+R.uniform(-.012, .012)), deep, .044, R, stock)
+    for i in range(pegs):
+        x = L*((i+.5)/pegs-.5)*1.25
+        craft.turned(M, w(x, -deep*1.3, -.085), (-s, c, .06), [(0, .028), (deep*1.7, .024)], stock, "beam0", sides=6)
+        craft.bind(M, w(x, deep*.18, -.05), (-s, c, 0), .034, 3, REED, rope=.010, sides=6)
+
+
+def shards(M, spots, R, mat=GLASS, size=(.02, .09)):
+    """Chips on a floor where stone or glass is worked: spots of (x, y, z)."""
+    for x, y, z in spots:
+        a, L = R.uniform(0, 6.28), R.uniform(*size)
+        P = [np.array([x+L*q*math.cos(a+k), y+L*q*math.sin(a+k), z+.004+h]) for k, q, h in ((0, 1., 0), (2.3+R.uniform(-.4, .4), .7, 0), (4.1, .8, L*.3*R.random()))]
+        M.tris(mat, [P if np.cross(P[1]-P[0], P[2]-P[0])[2] > 0 else P[::-1]], [[(R.random(), R.random()), (.1, .3), (.3, .2)]], R.uniform(.7, 1.2))
+
+
+def stump(M, at, r, h, R):
+    """A tree the fire left: a charred stump, split and hollow at its head."""
+    x, y, z = at
+    n = 13
+    A = np.linspace(0, math.tau, n)
+    s = R.random()*6
+    w = np.array([1+.16*math.sin(3*a+s)+R.uniform(-.06, .06) for a in A[:-1]]+[0.])
+    w[-1] = w[0]
+    tip = np.array([h*(1-.45*abs(math.sin(a*1.5+s))) for a in A[:-1]]+[0.])
+    tip[-1] = tip[0]
+    G = np.array([[(x+r*f*q*math.cos(a), y+r*f*q*math.sin(a), z+(k*t_ if k < 1 else t_)) for a, q, t_ in zip(A, w, tip)] for f, k in ((1.7, -.06), (1.2, .12), (1., .45), (.90, 1.), (.62, .96), (.5, .55), (.02, .5))])
+    M.grid(CHAR, G, np.array([[(v, a*r/2.) for a in A] for v in (0, .15, .4, .7, .75, .9, 1.1)]), np.array([1., 1., 1., 1.2, .8, .4, .3])[:, None, None]*np.ones((7, n, 3)), True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])@(G[1, 0]-(x, y, z)) < 0)
+    M.hull([(x+r*math.cos(a), y+r*math.sin(a), z+q) for a in A[:-1:2] for q in (0, h*.7)])
 
 
 def kiln(r=1.5, h=2.4, seed="kiln", mouth=.46):
@@ -297,6 +357,19 @@ def kiln(r=1.5, h=2.4, seed="kiln", mouth=.46):
     M.hull([(r*1.08*math.cos(a), r*1.08*math.sin(a), z) for a in np.linspace(0, math.tau, 9)[:-1] for z in (-.2, 1.2)])
     M.hull([(r*.6*math.cos(a), r*.6*math.sin(a), z) for a in np.linspace(0, math.tau, 9)[:-1] for z in (1., h*1.1)])
     return M, (0, y+.35, .2), mouth*1.7
+
+
+def lamppost(M, at, R, h=2.7, stock=CHARRED, way=0.):
+    """A post let into the ground with an arm for a lantern. Returns where the lantern hangs."""
+    x, y, z = at
+    c = np.array([math.cos(way), math.sin(way), 0.])
+    bar(M, (x, y, z-.6), (x+.04, y, z+h), .15, .15, R, stock, up=(0, 1, 0))
+    a = np.array([x+.03, y, z+h-.18])
+    bar(M, a-c*.15, a+c*.75, .09, .10, R, stock)
+    bar(M, a+c*.45-Z*.03, a+c*.04-Z*.45, .06, .07, R, stock)
+    craft.bind(M, a-Z*.02, Z, .10, 4, REED, sides=7)
+    M.solid((x, y, z+h/2), (.2, .2, h))
+    return a+c*.62-Z*.30
 
 
 def portal(w=2.2, h=2.5, seed="portal", deep=1.6):
@@ -421,7 +494,7 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
             f = np.cross(q[1]-q[0], q[3]-q[0])@(a[-1, j]-a[-3, j]) < 0
             M.quad(SHELL, *(q[::-1] if f else q), [(j*.1, .46), (j*.1+.1, .46), (j*.1+.1, .42), (j*.1, .42)], 1.1)
         return G2
-    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else lay(P*(1.46, 1.46, 1.12), 1, -gape*.7, (0, 3.1, head-.15), .15, (False, True))          # from inside it runs back over the rock
+    top = lay(P*(1.20, 1.16, 1.), 1, -gape, (0, .1, head), .09*w/6+.03, (not inside, True)) if not inside else lay(P*(1.52, 1.26, 1.10), 1, -gape*1.15, (0, .72, head-.12), .15, (False, True))          # from inside its ribs spread from the hinge over the rock back over the rock
     if not inside:
         lay(P*(1.02, 1.02, .55), -1, .0, (0, 0, -.12), .10*w/6, (True, True))
     roof_ = LinearNDInterpolator(top[1].reshape(-1, 3)[:, :2], top[1].reshape(-1, 3)[:, 2])
@@ -460,11 +533,11 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
             while z < h-.05:
                 t = min(R.uniform(.19, .27), h-z)
                 if not (kind == "light" and .95 < z+t/2 < 1.75):
-                    bar(M, a+Z*(z+t/2)-(b-a)*R.uniform(0, .1), b+Z*(z+t/2)+(b-a)*R.uniform(0, .1), .045, t-.01, R, BLEACHED)
+                    bar(M, a+Z*(z+t/2)-(b-a)*R.uniform(0, .1), b+Z*(z+t/2)+(b-a)*R.uniform(0, .1), .045, t-.01, R, PAINTED if R.random() < .42 else BLEACHED)
                 z += t
             if kind == "light":
                 q = (a, b) if np.cross(b-a, Z)@(c+np.array([0, L*.42, 0])) > 0 else (b, a)
-                pane(M, q[0]+Z*.93, q[1]+Z*.93, .84, R, 1 if not inside else -1)
+                pane(M, q[0]+Z*.93, q[1]+Z*.93, .84, R, 1 if not inside else -1, "lamp" if not inside else "sea")
         M.hull([p+o*e+Z*z for p in (a, b) for e in (-.1, .1) for z in (0, h)])
     if inside:                                                        # nothing shows between the boards but dark, and the gable over the rock is boarded up
         for i in range(N):
@@ -472,10 +545,9 @@ def clam(w=6., gape=.13, seed="clam", door=0., head=1.75, inside=False, front=Tr
                 a, b = at(i*st)*1.02, at((i+1)*st)*1.02
                 q = [a, b, b+Z*(under(*at((i+1)*st)[:2])+.1), a+Z*(under(*at(i*st)[:2])+.1)]
                 M.quad(DRIFT, *(q if np.cross(b-a, Z)@(a+np.array([0, L*.42, 0])) < 0 else q[::-1]), [(0, .6)]*4, .16)
-        for x in np.arange(-w*.46, w*.46, .25):
-            h = under(x, .12)
-            if h > 2.3:
-                bar(M, (x, .12, 2.2), (x, .12, h+.05), .245, .05, R, BLEACHED, up=(0, 1, 0))
+        for k_ in (-1, 1):                                            # planks over the two corners that the shell leaves open at its hinge
+            for i, y_ in enumerate(np.arange(.35, -w*.52, -.25)):
+                bar(M, (0, y_, head+.62-y_*.36), (k_*w*.55, y_, head+.30-y_*.30), .245, .05, R, BLEACHED, col=.6)
     if front:
         f = at(mid)
         t = unit(at(mid+.3)-at(mid-.3))
@@ -514,18 +586,21 @@ def hull(L=6.4, b=4.2, d=3.0, kind="stern", seed="hull", inside=False, windows=3
             z = -1.15+1.0*t**1.5+(d+1.15-1.0*t**1.5+.7*t**1.5)*q
         return np.column_stack((wide, z))
     S = [rib(-y/L) for y in Y]
+    main, trim = R.sample(range(4), 2)                                # what colours she wore: her upper strakes and the one under her rail
     for s in (-1, 1):
         for j in range(k):
+            own = f"board{trim}" if j == k-2 else f"board{main}" if k-6 <= j < k-2 else ""
             for i in range(0, n-1, 2):
                 e = min(i+2, n-1)
                 if not inside and R.random() < .04:                   # a plank the sea kept
                     continue
                 off, c = R.uniform(-.012, .018), R.uniform(.72, 1.12)
-                row = f"board{R.randrange(4)}"
+                worn = own and R.random() < .78
+                row, sheet = (own, PAINTED.mat) if worn else (f"board{R.randrange(4)}", DRIFT)
                 v0, v1 = BLEACHED.rows[row]
                 G = np.array([[(s*(S[q][r, 0]+off+(.02 if r == j else 0)), Y[q], S[q][r, 1]) for q in range(i, e+1)] for r in (j, j+1)])
                 U = np.array([[(Y[q]/BLEACHED.metres+R.random()*0+j*.37+i*.21, 1-v) for q in range(i, e+1)] for v in (v1, v0)])
-                M.grid(DRIFT, G, U, c, False, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@np.array([s, 0, .1])*(-1 if inside else 1) < 0)
+                M.grid(sheet, G, U, min(c, 1.), False, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@np.array([s, 0, .1])*(-1 if inside else 1) < 0)
                 if not inside:
                     Gi = G-np.array([s*.05, 0, 0])
                     M.grid(DRIFT, Gi, U, c*.6, False, flip=np.cross(G[0, 1]-G[0, 0], G[1, 0]-G[0, 0])@np.array([s, 0, .1]) > 0)
@@ -611,7 +686,17 @@ def hull(L=6.4, b=4.2, d=3.0, kind="stern", seed="hull", inside=False, windows=3
                 bar(M, (c-ww/2-.1, -L-.07, 2.0), (c+ww/2+.1, -L-.07, 2.0), .13, .09, R, BLEACHED)
                 bar(M, (c, -L-.03, .92), (c, -L-.03, 1.98), .035, .035, R, BLEACHED, up=(0, 1, 0))
                 bar(M, (c-ww/2, -L-.03, 1.5), (c+ww/2, -L-.03, 1.5), .035, .035, R, BLEACHED)
-                pane(M, (c-ww/2, -L+.01, .92), (c+ww/2, -L+.01, .92), 1.06, R, out=1 if not inside else -1)
+                if inside:                                            # the sea at dusk, and lead across it in lozenges
+                    shine(M, [(c+ww/2, -L-.02, .92), (c-ww/2, -L-.02, .92), (c-ww/2, -L-.02, 1.98), (c+ww/2, -L-.02, 1.98)], "sea")
+                    for j in range(-3, 6):
+                        for q in (-1, 1):
+                            a, e_ = np.array([-ww/2, j*.24]), np.array([ww/2, j*.24+ww*q*1.2])
+                            v = np.array([a+(e_-a)*u for u in np.linspace(0, 1, 13)])
+                            v = v[(v[:, 1] > 0) & (v[:, 1] < 1.06)]
+                            if len(v) > 1:
+                                bar(M, (c+v[0, 0], -L+.012, .92+v[0, 1]), (c+v[-1, 0], -L+.012, .92+v[-1, 1]), .014, .012, R, RUST_WOOD)
+                else:
+                    pane(M, (c-ww/2, -L+.01, .92), (c+ww/2, -L+.01, .92), 1.06, R, out=1)
         for s in (-1, 1):
             bar(M, (s*W(2.8)*.98, -L-.10, d-.2), (s*W(.2)*.96, -L-.08, .1), .16, .20, R, BLEACHED, up=(0, 1, 0))
         bar(M, (-W(d)-.15, -L-.10, d+.12), (W(d)+.15, -L-.10, d+.12), .20, .24, R, BLEACHED)
@@ -625,11 +710,11 @@ def hull(L=6.4, b=4.2, d=3.0, kind="stern", seed="hull", inside=False, windows=3
     return M
 
 
-def pane(M, a, b, h, R, out=1):
+def pane(M, a, b, h, R, out=1, kind="lamp"):
     """A window's light: old ship's glass and shell, lit from within."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     q = [a, b, b+Z*h, a+Z*h]
-    shine(M, q if out > 0 else q[::-1])
+    shine(M, q if out > 0 else q[::-1], kind)
 
 
 def prop(M, foot, head, R, r=.13):
@@ -677,19 +762,19 @@ def plankwalk(path, wide=1.25, seed="walk", rail="r", props=(), wood=BLEACHED, d
 
 
 def earshell(M, at, r, R, face=None):
-    """One ear-shell: a shallow spiral dish, rough outside, all colours within."""
+    """One ear-shell, as long as 2r: a shallow dish cut out in its own shape, rough outside, blue-green within, a row of holes."""
     at = np.asarray(at, float)
     b = R.uniform(0, 6.28) if face is None else face
     o = np.array([math.cos(b), math.sin(b), 0])
-    s = np.array([-o[1], o[0], 0])
-    A = np.linspace(.2, 6.0, 11)
-    G = np.array([[at+s*r*q*(.45+.55*a/6)*math.cos(a)+Z*r*1.35*q*(.45+.55*a/6)*math.sin(a)-o*r*.5*(1-q)**1.4 for a in A] for q in (.03, .55, 1.)])
-    for sg, v in ((1, .52), (-1, .02)):
-        H = G+o*.004*sg
-        M.grid(SHELL, H, np.array([[(a*.05+.1, 1-(v+.12*q)) for a in A] for q in (0., .5, 1.)]), R.uniform(.8, 1.15), True, flip=np.cross(H[1, 1]-H[1, 0], H[2, 0]-H[1, 0])@o*sg < 0)
+    s, u = np.array([-o[1], o[0], 0]), unit(np.array([0, 0, 1.])+o*R.uniform(-.25, .25))
+    x, y = (-1., 0., 1.), (-1., -.35, .35, 1.)
+    G = np.array([[at+s*r*.78*a+u*r*e+o*r*.34*((a*a+e*e)*.5-.6) for a in x] for e in y])
+    c = R.uniform(.8, 1.)
+    for sg, u0 in ((1, .5), (-1, 0.)):                                # it opens towards o
+        M.grid(EAR, G+o*.003*sg, np.array([[(u0+.25+.25*a*sg, .5-.5*e) for a in x] for e in y]), c, True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])@o*sg < 0)
 
 
-def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=5):
+def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=6):
     """Cords of ear-shells from a line under a roof, one shell for each of the dead."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     for i in range(n):
@@ -700,30 +785,96 @@ def earshells(M, a, b, R, H=None, n=9, long=(1., 2.6), per=5):
         L = R.uniform(*long)+(z-p[2])
         tube(M, REED.mat, [(p[0], p[1], z+.05), (p[0], p[1], z-L)], .007, 3, tile=1.)
         for j in range(per):
-            earshell(M, (p[0]+R.uniform(-.03, .03), p[1]+R.uniform(-.03, .03), z-L+j*R.uniform(.24, .34)+.05), R.uniform(.07, .13), R)
+            earshell(M, (p[0]+R.uniform(-.03, .03), p[1]+R.uniform(-.03, .03), z-L+j*R.uniform(.24, .34)+.05), R.uniform(.09, .15), R)
 
 
-def chartshell(M, at, yaw, R, w=1.7):
-    """A great shell stood on its edge with the shoals scratched inside it, red clay rubbed in the lines. It looks to -y before yaw."""
+def chartshell(M, at, yaw, R, w=1.7, cradle=True):
+    """Half a great clam stood up in a cradle of driftwood, a coast and its shoals inked on the pearl inside it. It looks to -y before yaw, leaning back."""
     N = mesh.Mesh()
-    P, ribs = _valve(w, w*.92, w*.22, 49, 7)
+    P, ribs = _valve(w, w*.92, w*.24, 49, 8)
     G = np.stack([P[..., 0], P[..., 2]-w*.20, -P[..., 1]], -1)
-    for off, v in ((0, (.02, .45)), (-.05, (.55, .95))):
+    k, n = G.shape[:2]
+    u0, v0, z = R.random(), R.random(), G[..., 2]
+    for off, sg in ((0, 1), (-.045, -1)):
         Q = G+np.array([0, off, 0])
-        f = np.cross(Q[3, 25]-Q[3, 24], Q[4, 24]-Q[3, 24])[1]*(1 if off == 0 else -1) < 0
-        N.grid(SHELL, Q, np.array([[(j/48*.8, 1-(v[0]+(v[1]-v[0])*i/6)) for j in range(49)] for i in range(7)]), 1.05, True, flip=f)
-    for i in range(7):
-        x, z = R.uniform(-.3, .3)*w, R.uniform(.35, .75)*w
-        L = []
-        for j in range(6):
-            x, z = x+R.uniform(-.12, .16)*w, z+R.uniform(-.10, .10)*w
-            q = np.array([np.clip(x, -.36*w, .36*w), np.clip(z, .22*w, .84*w)])
-            k = np.argmin((G[..., 0]-q[0])**2+(G[..., 2]-q[1])**2)
-            L.append((q[0], G.reshape(-1, 3)[k, 1]-.062, q[1]))
-        tube(N, ASH, smooth(L, 17), .006, 3, tile=1., col=np.array([1.5, .42, .26]))
-    M.add(N, at=at, yaw=yaw)
-    c, s = math.cos(yaw), math.sin(yaw)
-    M.solid((at[0], at[1], at[2]+w*.4), (w*.8, .3, w*.8), yaw)
+        f = np.cross(Q[3, 25]-Q[3, 24], Q[4, 24]-Q[3, 24])[1]*sg < 0
+        UV = np.array([[(j/48*.8, 1-(.02+.45*i/(k-1))) for j in range(n)] for i in range(k)]) if sg > 0 else np.stack([u0+Q[..., 0]/w*.95, v0+z/w*.95], -1)
+        N.grid(SHELL if sg > 0 else CHART, Q, UV, (.80+.25*ribs[None, :, None])*np.ones((k, n, 3)) if sg > 0 else (.88+.14*ribs[None, :, None])*np.ones((k, n, 3)), True, flip=f)
+    for j in range(n-1):                                              # the lip's thickness
+        a, b, c, d = G[-1, j], G[-1, j+1], G[-1, j+1]-(0, .045, 0), G[-1, j]-(0, .045, 0)
+        f = np.cross(b-a, d-a)@(G[-1, j]-G[-3, j]) < 0
+        N.quad(SHELL, *((d, c, b, a) if f else (a, b, c, d)), [(j*.1, .46), (j*.1+.1, .46), (j*.1+.1, .42), (j*.1, .42)], 1.)
+    T = mesh.Mesh()
+    lean = -.20
+    c, s = math.cos(lean), math.sin(lean)
+    X = np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    for m_, (p, uv, col, nr) in N.merged().items():
+        T.tris(m_, p@X.T+(0, .10, .10 if cradle else 0), uv, col, nr@X.T)
+    if cradle:
+        for q in (-1, 1):
+            bar(T, (q*w*.30, -.42, .06), (q*w*.30, .52, .06), .12, .12, R, BLEACHED)
+            bar(T, (q*w*.30, .44, .02), (q*w*.27, .30, w*.52), .10, .10, R, BLEACHED, up=(1, 0, 0))
+            bar(T, (q*w*.30, -.34, .06), (q*w*.24, -.10, .30), .09, .10, R, BLEACHED, up=(1, 0, 0))
+        bar(T, (-w*.40, -.16, .16), (w*.40, -.16, .16), .13, .12, R, BLEACHED)
+        bar(T, (-w*.38, .34, w*.40), (w*.38, .34, w*.40), .08, .08, R, BLEACHED)
+    M.add(T, at=at, yaw=yaw)
+    M.solid((at[0], at[1], at[2]+w*.4), (w*.8, .5, w*.8), yaw)
+
+
+def netswag(M, a, b, drop, R, sag=.35, floats=3, mat=NET, half=(.02, .48), out=(0, 0, 0)):
+    """A net hung by its head rope from a to b, its foot gathered and slack; glass floats and corks in it. mat, half: the kelp half of the sheet hangs kelp instead."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    L = np.linalg.norm(b-a)
+    n = max(5, int(L/.3)+1)
+    s = unit(np.cross(b-a, Z))
+    t = np.linspace(0, 1, n)
+    top = a+(b-a)*t[:, None]-Z*(sag*4*t*(1-t))[:, None]
+    k = (0., .3, .65, 1.)
+    f = np.array([R.uniform(-1, 1) for _ in range(n)])
+    G = np.array([[top[i]+(b-a)*(.5-t[i])*.22*q-Z*drop*q*(.75+.5*math.sin(math.pi*t[i]))*(1+.10*f[i]*q)+s*(.10*math.sin(i*1.9)*q+.05*f[i]*q)+np.asarray(out, float)*q for i in range(n)] for q in k])
+    u = R.random()
+    UV = np.array([[(u+t[i]*L/1.0, 1-(half[0]+(half[1]-half[0])*q*(min(1, drop/.6) if half[0] < .5 else 1))) for i in range(n)] for q in k])
+    M.grid(mat, G, UV, R.uniform(.8, 1.), True)
+    craft.rope(M, top, .014, REED, sides=4)
+    for i in range(floats):
+        p = G[2, R.randrange(1, n-1)]+s*.05
+        r_ = R.uniform(.06, .11)
+        g_ = (np.array([.16, .42, .34]), np.array([.34, .46, .26]), np.array([.55, .34, .16]))[R.randrange(3)]
+        tube(M, CRYSTAL, [p+Z*r_*q for q in (-1., -.8, -.3, .3, .8, 1.)], r_*np.array([.05, .6, .95, .95, .6, .05]), 8, col=g_)
+
+
+def shellstring(M, at, R, n=5, step=.16):
+    """Small shells and a cork on a cord, for a door, a lamp or a beam."""
+    x, y, z = at
+    tube(M, REED.mat, [(x, y, z+.03), (x, y, z-n*step)], .006, 3, tile=1.)
+    for i in range(n):
+        earshell(M, (x, y, z-.10-i*step), R.uniform(.05, .085), R)
+
+
+def bunk(L=2.1, w=.98, h=1.36, R=None, seed="bunk", head=2.05):
+    """A bunk built against a ship's side over a bed that stands under it: two posts, a carved board, slats, a stuffed mattress and a blanket, a curtain half drawn. Along x, its open side to -y, its middle at 0."""
+    R, M = R or rand(seed), mesh.Mesh()
+    for q in (-1, 1):
+        bar(M, (q*L/2, -w/2, 0), (q*L/2, -w/2, head+.25), .11, .12, R, BLEACHED, up=(0, 1, 0))
+        bar(M, (q*L/2, w/2-.05, .3), (q*L/2, w/2-.05, h+.2), .10, .10, R, BLEACHED, up=(0, 1, 0))
+        bar(M, (q*L/2, -w/2, h-.05), (q*L/2, w/2, h-.05), .08, .14, R, BLEACHED)
+    bar(M, (-L/2-.05, -w/2-.02, h+.10), (L/2+.05, -w/2-.02, h+.10), .05, .34, R, PAINTED)
+    for i in range(9):                                                 # a row of waves cut along the board
+        x = -L/2+.18+i*(L-.36)/8
+        tube(M, DRIFT, [(x+.09*math.cos(a), -w/2-.052, h+.10+.07*math.sin(a)) for a in np.linspace(.2, 3.6, 7)], .010, 3, col=1.)
+    deck(M, -L/2+.04, -w/2+.03, L/2-.04, w/2, h, BLEACHED, R, "x", .2, .035)
+    A = np.linspace(0, 1, 9)
+    G = np.array([[(-L/2+.08+(L-.16)*u, -w/2+.06+(w-.10)*v, h+.02+.15*(min(1, 8*min(u, 1-u)+.05)*min(1, 7*min(v, 1-v)+.05))**.5+.012*math.sin(u*19+v*7)) for u in A] for v in np.linspace(0, 1, 7)])
+    M.grid(HIDE, G, np.stack([G[..., 0]/2, G[..., 1]/2], -1), np.array([1., .95, .86]), True, flip=np.cross(G[1, 1]-G[1, 0], G[2, 0]-G[1, 0])[2] < 0)
+    B = G[:, 3:]*(1, 1.03, 1)+(0, 0, .022)
+    r0, r1 = REED.rows["cane"]
+    M.grid(REED.mat, B, np.array([[(j*.25, 1-(r0+.01+(r1-r0-.02)*i/6)) for j in range(B.shape[1])] for i in range(7)]), np.array([.95, .55, .42]), True, flip=np.cross(B[1, 1]-B[1, 0], B[2, 0]-B[1, 0])[2] < 0)
+    tube(M, DRIFT, [(-L/2, -w/2-.03, head+.10), (L/2, -w/2-.03, head+.10)], .022, 6)
+    hidedrop(M, (L/2-.62, -w/2-.05, head+.09), (L/2-.05, -w/2-.05, head+.09), head-.35, 1, R, np.array([.92, .84, .70]), 5)
+    for q in (-1, 1):
+        M.hull([(q*L/2+dx, -w/2+dy, z) for dx in (-.06, .06) for dy in (-.06, .06) for z in (0, head)])
+    M.solid((0, 0, h+.05), (L, w, .22))
+    return M
 
 
 def capstan(seed="capstan"):
@@ -824,7 +975,7 @@ def wing(L=11., seed="wing", side=1):
     arm = smooth([(0, 0, 0), (L*.16, .1, L*.36), (L*.45, .1, L*.52), (L*.80, .0, L*.48), (L, 0, L*.36)], 14)
     tube(M, DRIFT, arm, np.linspace(.17, .06, 14), 7)
     solid_bar(M, arm[0], arm[4], .3)
-    down = lambda t: unit(np.array([.10+.62*t**1.6, 0, -1.]))
+    down = lambda t: unit(np.array([.06+1.55*t**1.7, 0, -1.]))
     for row, (long, w, z, kinds, step) in enumerate(((.46, .62, .0, (0, 0, 6, 3), 36), (.29, .52, -.09, (3, 5, 0, 1), 32), (.16, .42, -.16, (1, 2, 5, 7), 30))):
         for i in range(step):
             t = (i+.5)/step

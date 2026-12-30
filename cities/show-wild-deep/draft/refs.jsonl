@@ -27,10 +27,11 @@
 {"id": "show-wild-deep/FallStacks/26", "key": "ARGWilHalfHull", "section": "FallStacks", "pos": [22988.0, -658.0, 120.2], "turn": -1.9, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FallStacks/27", "key": "ARGWilLandingJetty", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FallStacks/28", "key": "ARGWilDryingLines", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FallStacks/29", "key": "ARGWilClamDoor", "section": "FallStacks", "pos": [23272.0, -197.5, 602.0], "turn": 0.58306, "scale": 1.0, "what": "the pilot-elder's"}
-{"id": "show-wild-deep/FallStacks/30", "key": "ARGWilSternDoor", "section": "FallStacks", "pos": [23002.0, -95.6, 245.0], "turn": -3.14159, "scale": 1.0, "what": "the lodging in a stern"}
-{"id": "show-wild-deep/FallStacks/31", "key": "ARGWilDarkEar", "section": "FallStacks", "pos": [22421.0, 707.0, 105.0], "turn": -0.0, "scale": 1.0, "what": "the cave behind the water"}
-{"id": "show-wild-deep/FallStacks/32", "key": "ARGWilCliffFall", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/29", "key": "ARGWilStackNets", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FallStacks/30", "key": "ARGWilClamDoor", "section": "FallStacks", "pos": [23272.0, -197.5, 602.0], "turn": 0.58306, "scale": 1.0, "what": "the pilot-elder's"}
+{"id": "show-wild-deep/FallStacks/31", "key": "ARGWilSternDoor", "section": "FallStacks", "pos": [23002.0, -95.6, 245.0], "turn": -3.14159, "scale": 1.0, "what": "the lodging in a stern"}
+{"id": "show-wild-deep/FallStacks/32", "key": "ARGWilDarkEar", "section": "FallStacks", "pos": [22421.0, 707.0, 105.0], "turn": -0.0, "scale": 1.0, "what": "the cave behind the water"}
+{"id": "show-wild-deep/FallStacks/33", "key": "ARGWilCliffFall", "section": "FallStacks", "pos": [22400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/0", "key": "ARGWilWhiteCliffA0", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/1", "key": "ARGWilWhiteCliffA1", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/2", "key": "ARGWilWhiteCliffA2", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -41,39 +42,41 @@
 {"id": "show-wild-deep/FeatherRock/7", "key": "ARGWilWhiteCliffC1", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/8", "key": "ARGWilWhiteCliffC2", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/FeatherRock/9", "key": "ARGWilCliffStones", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/10", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-840.0, 22697.4, 361.8], "turn": -0.0, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/11", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-574.0, 22748.2, 642.7], "turn": -1.9, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/12", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-224.0, 22768.8, 793.3], "turn": -5.7, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/13", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [56.0, 22878.8, 526.8], "turn": -7.6, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/14", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [378.0, 22935.4, 780.6], "turn": -9.5, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/15", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [714.0, 22839.8, 536.4], "turn": -13.3, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/16", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [924.0, 22822.7, 327.1], "turn": -15.2, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/17", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-1022.0, 22666.1, 766.8], "turn": -19.0, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/18", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [1260.0, 22786.8, 563.8], "turn": -20.9, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/19", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-686.0, 22754.7, 934.2], "turn": -24.7, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/20", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [658.0, 22862.7, 893.3], "turn": -26.6, "scale": 1.0, "what": "a hackwing's nest"}
-{"id": "show-wild-deep/FeatherRock/21", "key": "ARGWilStolenCloth", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/22", "key": "ARGWilRoostGreat", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1002.4], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/23", "key": "ARGWilRoostBrow", "section": "FeatherRock", "pos": [-1092.0, 23226.0, 1218.3], "turn": -1.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/24", "key": "ARGWilWingRight", "section": "FeatherRock", "pos": [-651.0, 21448.0, 980.0], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/25", "key": "ARGWilWingLeft", "section": "FeatherRock", "pos": [-917.0, 21462.0, 980.0], "turn": -0.34, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/26", "key": "ARGWilWingFrame", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/27", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-518.0, 23072.0, 1168.6], "turn": -0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/28", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-392.0, 23114.0, 1163.9], "turn": 0.5, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/29", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [784.0, 23198.0, 1190.0], "turn": -0.8, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/30", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [84.0, 22134.0, -24.2], "turn": -0.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/31", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [336.0, 22162.0, -15.3], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/32", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-1442.0, 23184.0, 1232.5], "turn": -1.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/33", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-154.0, 23226.0, 1158.7], "turn": -0.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/34", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [322.0, 23142.0, 1204.4], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/35", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-784.0, 23352.0, 1157.4], "turn": -1.2, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/36", "key": "ARGWilFeatherBridge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/37", "key": "ARGWilRopeLadder", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/38", "key": "ARGWilHideFly", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/39", "key": "ARGWilRoostLanding", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/FeatherRock/40", "key": "ARGWilRoostHatchOut", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1250.9], "turn": -0.0, "scale": 1.0, "what": "down into the roost"}
-{"id": "show-wild-deep/FeatherRock/41", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
-{"id": "show-wild-deep/FeatherRock/42", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
+{"id": "show-wild-deep/FeatherRock/10", "key": "ARGWilCliffCreeper", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/11", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-840.0, 22672.9, 359.7], "turn": -0.0, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/12", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [-574.0, 22723.7, 640.6], "turn": -1.9, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/13", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-224.0, 22744.3, 791.2], "turn": -5.7, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/14", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [56.0, 22854.3, 524.7], "turn": -7.6, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/15", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [378.0, 22910.9, 778.5], "turn": -9.5, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/16", "key": "ARGWilNestWide", "section": "FeatherRock", "pos": [714.0, 22815.3, 534.3], "turn": -13.3, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/17", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [924.0, 22798.2, 325.0], "turn": -15.2, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/18", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-1022.0, 22641.6, 764.7], "turn": -19.0, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/19", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [1260.0, 22762.3, 561.7], "turn": -20.9, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/20", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [-686.0, 22730.2, 932.1], "turn": -24.7, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/21", "key": "ARGWilNestSmall", "section": "FeatherRock", "pos": [658.0, 22838.2, 891.2], "turn": -26.6, "scale": 1.0, "what": "a hackwing's nest"}
+{"id": "show-wild-deep/FeatherRock/22", "key": "ARGWilStolenCloth", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/23", "key": "ARGWilRoostGreat", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1002.4], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/24", "key": "ARGWilRoostBrow", "section": "FeatherRock", "pos": [-1092.0, 23226.0, 1218.3], "turn": -1.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/25", "key": "ARGWilWingRight", "section": "FeatherRock", "pos": [-651.0, 21448.0, 980.0], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/26", "key": "ARGWilWingLeft", "section": "FeatherRock", "pos": [-917.0, 21462.0, 980.0], "turn": -0.34, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/27", "key": "ARGWilWingFrame", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/28", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-518.0, 23072.0, 1168.6], "turn": -0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/29", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-392.0, 23114.0, 1163.9], "turn": 0.5, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/30", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [784.0, 23198.0, 1190.0], "turn": -0.8, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/31", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [84.0, 22134.0, -24.2], "turn": -0.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/32", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [336.0, 22162.0, -15.3], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/33", "key": "ARGWilFeatherPole", "section": "FeatherRock", "pos": [-1442.0, 23184.0, 1232.5], "turn": -1.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/34", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-154.0, 23226.0, 1158.7], "turn": -0.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/35", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [322.0, 23142.0, 1204.4], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/36", "key": "ARGWilPerch", "section": "FeatherRock", "pos": [-784.0, 23352.0, 1157.4], "turn": -1.2, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/37", "key": "ARGWilFeatherBridge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/38", "key": "ARGWilRopeLadder", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/39", "key": "ARGWilHideFly", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/40", "key": "ARGWilRoostLanding", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/FeatherRock/41", "key": "ARGWilRoostHatchOut", "section": "FeatherRock", "pos": [-770.0, 21651.0, 1250.9], "turn": -0.0, "scale": 1.0, "what": "down into the roost"}
+{"id": "show-wild-deep/FeatherRock/42", "key": "ARGWilDarkCleft", "section": "FeatherRock", "pos": [224.0, 23401.0, 119.0], "turn": -0.0, "scale": 1.0, "what": "the cleft at the cliff's foot"}
+{"id": "show-wild-deep/FeatherRock/43", "key": "ARGWilDarkHead", "section": "FeatherRock", "pos": [1064.0, 23905.0, 1043.0], "turn": -0.0, "scale": 1.0, "what": "the hole in the cliff's head"}
+{"id": "show-wild-deep/FeatherRock/44", "key": "ARGWilCliffSedge", "section": "FeatherRock", "pos": [0.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/0", "key": "ARGWilYardGroundA0", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/1", "key": "ARGWilYardGroundA1", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/2", "key": "ARGWilYardGroundA2", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -87,21 +90,28 @@
 {"id": "show-wild-deep/BurnerYard/10", "key": "ARGWilHungGallery", "section": "BurnerYard", "pos": [-448.0, 0.0, 231.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/11", "key": "ARGWilGalleryStair", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/BurnerYard/12", "key": "ARGWilGlassTrunk1", "section": "BurnerYard", "pos": [-1225.0, -280.0, -11.1], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/13", "key": "ARGWilGlassTrunk2", "section": "BurnerYard", "pos": [-1596.0, 56.0, -14.3], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/14", "key": "ARGWilGlassTrunk3", "section": "BurnerYard", "pos": [-924.0, -742.0, -15.1], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/15", "key": "ARGWilGlassTrunk4", "section": "BurnerYard", "pos": [-1722.0, -532.0, -38.9], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/16", "key": "ARGWilTrunkHide", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/17", "key": "ARGWilGlassRoots", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/18", "key": "ARGWilEverKiln", "section": "BurnerYard", "pos": [224.0, -672.0, -21.9], "turn": 0.5, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/19", "key": "ARGWilRail", "section": "BurnerYard", "pos": [308.0, -343.0, -21.9], "turn": -0.06, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/20", "key": "ARGWilOreCart", "section": "BurnerYard", "pos": [518.0, -330.4, -8.3], "turn": -0.06, "scale": 1.0, "what": "slag for the kiln"}
-{"id": "show-wild-deep/BurnerYard/21", "key": "ARGWilOreCartEmpty", "section": "BurnerYard", "pos": [-84.0, -1008.0, -6.0], "turn": -0.9, "scale": 1.0, "what": "turned to a planter for reed cuttings"}
-{"id": "show-wild-deep/BurnerYard/22", "key": "ARGWilSlagHeap", "section": "BurnerYard", "pos": [658.0, -868.0, 4.8], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/23", "key": "ARGWilSlagHeapSmall", "section": "BurnerYard", "pos": [-322.0, -1232.0, -6.5], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/24", "key": "ARGWilOldWheel", "section": "BurnerYard", "pos": [462.0, -1043.0, 3.8], "turn": -0.5, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/25", "key": "ARGWilMouthShrine", "section": "BurnerYard", "pos": [819.0, -224.0, -18.9], "turn": 0.3, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/BurnerYard/26", "key": "ARGWilDarkMine", "section": "BurnerYard", "pos": [990.5, 231.0, 21.0], "turn": 0.34, "scale": 1.0, "what": "the old mine"}
-{"id": "show-wild-deep/BurnerYard/27", "key": "ARGWilYardStones", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/13", "key": "ARGWilTrunkLight1", "section": "BurnerYard", "pos": [-1225.0, -280.0, -11.1], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/14", "key": "ARGWilGlassTrunk2", "section": "BurnerYard", "pos": [-1568.0, 168.0, -9.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/15", "key": "ARGWilTrunkLight2", "section": "BurnerYard", "pos": [-1568.0, 168.0, -9.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/16", "key": "ARGWilGlassTrunk3", "section": "BurnerYard", "pos": [-952.0, -826.0, -19.4], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/17", "key": "ARGWilTrunkLight3", "section": "BurnerYard", "pos": [-952.0, -826.0, -19.4], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/18", "key": "ARGWilGlassTrunk4", "section": "BurnerYard", "pos": [-1652.0, -714.0, -28.5], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/19", "key": "ARGWilTrunkLight4", "section": "BurnerYard", "pos": [-1652.0, -714.0, -28.5], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/20", "key": "ARGWilTrunkHide", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/21", "key": "ARGWilGlassRoots", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/22", "key": "ARGWilEverKiln", "section": "BurnerYard", "pos": [224.0, -672.0, -21.9], "turn": 0.5, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/23", "key": "ARGWilRail", "section": "BurnerYard", "pos": [308.0, -343.0, -21.9], "turn": -0.06, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/24", "key": "ARGWilOreCart", "section": "BurnerYard", "pos": [518.0, -330.4, -8.3], "turn": -0.06, "scale": 1.0, "what": "slag for the kiln"}
+{"id": "show-wild-deep/BurnerYard/25", "key": "ARGWilOreCartEmpty", "section": "BurnerYard", "pos": [-84.0, -1008.0, -6.0], "turn": -0.9, "scale": 1.0, "what": "turned to a planter for reed cuttings"}
+{"id": "show-wild-deep/BurnerYard/26", "key": "ARGWilSlagHeap", "section": "BurnerYard", "pos": [658.0, -868.0, 4.8], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/27", "key": "ARGWilSlagHeapSmall", "section": "BurnerYard", "pos": [-322.0, -1232.0, -6.5], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/28", "key": "ARGWilOldWheel", "section": "BurnerYard", "pos": [462.0, -1043.0, 3.8], "turn": -0.5, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/29", "key": "ARGWilMouthShrine", "section": "BurnerYard", "pos": [819.0, -224.0, -18.9], "turn": 0.3, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/30", "key": "ARGWilDarkMine", "section": "BurnerYard", "pos": [990.5, 231.0, 21.0], "turn": 0.34, "scale": 1.0, "what": "the old mine"}
+{"id": "show-wild-deep/BurnerYard/31", "key": "ARGWilYardStones", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/32", "key": "ARGWilYardFire", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/33", "key": "ARGWilBurntSedge", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/BurnerYard/34", "key": "ARGWilYardLampPosts", "section": "BurnerYard", "pos": [0.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/0", "key": "ARGWilDellRockA0", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/1", "key": "ARGWilDellRockA1", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/2", "key": "ARGWilDellRockA2", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
@@ -119,7 +129,9 @@
 {"id": "show-wild-deep/JungleMouth/14", "key": "ARGWilDellRockD2", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/15", "key": "ARGWilDellStones", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
 {"id": "show-wild-deep/JungleMouth/16", "key": "ARGWilDellRoots", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/JungleMouth/17", "key": "ARGWilDellGreen", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
-{"id": "show-wild-deep/JungleMouth/18", "key": "ARGWilDarkMouth", "section": "JungleMouth", "pos": [20419.0, 22792.0, -280.0], "turn": -1.5708, "scale": 1.0, "what": "down into the wood under the ground"}
-{"id": "show-wild-deep/JungleMouth/19", "key": "ARGWilDarkBank", "section": "JungleMouth", "pos": [23338.0, 21721.0, -252.0], "turn": -0.0, "scale": 1.0, "what": "in to the storm pool"}
-{"id": "show-wild-deep/JungleMouth/20", "key": "ARGWilSplitTotem", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/JungleMouth/17", "key": "ARGWilOldFig", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/JungleMouth/18", "key": "ARGWilDellLogs", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/JungleMouth/19", "key": "ARGWilDellGreen", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}
+{"id": "show-wild-deep/JungleMouth/20", "key": "ARGWilDarkMouth", "section": "JungleMouth", "pos": [20419.0, 22792.0, -280.0], "turn": -1.5708, "scale": 1.0, "what": "down into the wood under the ground"}
+{"id": "show-wild-deep/JungleMouth/21", "key": "ARGWilDarkBank", "section": "JungleMouth", "pos": [23338.0, 21721.0, -252.0], "turn": -0.0, "scale": 1.0, "what": "in to the storm pool"}
+{"id": "show-wild-deep/JungleMouth/22", "key": "ARGWilSplitTotem", "section": "JungleMouth", "pos": [22400.0, 22400.0, 0.0], "turn": -0.0, "scale": 1.0, "what": ""}

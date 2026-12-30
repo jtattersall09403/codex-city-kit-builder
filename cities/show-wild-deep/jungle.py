@@ -57,16 +57,28 @@ def cavern():
     return H, V
 
 
+def mossed(m, n, up):
+    """Moss lies on every ledge and stone that looks up, thickest where the day comes."""
+    k = np.sin(m[:, 0]*.9+1)*np.sin(m[:, 1]*1.1+m[:, 2]*.7)
+    return np.where((n[:, 2] > .52+.18*k) & (up < 9.) & (up > .1), LOAM, "")
+
+
 def limes():
     C = deep.LIME
     H = Hollow((-.5, -43, -1.5), (21, -21.4, 13), C.rock(seed=5, out=.8), h=.17)
     H.port((9, -21.8, 3.0), (0, 1), "walk")
-    floor = lambda x, y: 3.05-1.3*ease(1-np.hypot((x-10)/5.4, (y+33.)/4.2), .0, .6)+.5*ease(np.hypot((x-10)/9, (y+33)/7.5), .7, 1.)
+    def floor(x, y):                                                  # steps down to the pool, each with a lip that the lime has built, scalloped
+        a = np.arctan2(y+33., x-10)
+        q = np.hypot((x-10)/5.6, (y+33.)/4.4)*(1+.07*np.sin(5*a+1)+.05*np.sin(11*a)+.03*np.sin(23*a))
+        z = 3.05+.5*ease(np.hypot((x-10)/9, (y+33)/7.5), .7, 1.)
+        for r_, drop_ in ((1.02, .11), (.84, .12), (.66, .14)):
+            z = z-drop_*ease(r_-q, 0., .025)+.075*np.exp(-((q-r_-.012)/.020)**2)
+        return z-1.0*ease(.62-q, .0, .35)
     H.way([(9, -21.8, 3.0), (9.2, -25, 3.05), (9.6, -28, 3.05)], ["walk", (3.4, 3.4), (5, 5)]).room((10, -33, 3.05), (8.6, 7.6), 7., bed=floor, seed=4)
     for i, (x, y, top, r) in enumerate(((3.4, -29.5, 8.2, 1.4), (17., -30, 8.6, 1.5), (16.2, -37.4, 7.6, 1.3), (4., -37.6, 8.4, 1.5), (10.4, -40.4, 8.8, 1.7), (7.2, -40.0, 7.2, 1.0))):
         H.drape((x, y), top, 2.8, r, i)
-    H.pillar((5.9, -31.2), .5, 2.9, 9.4, 1).pillar((14.6, -34.6), .58, 2.9, 9.6, 3).pillar((13.6, -35.8), .34, 2.9, 9., 4)
-    V = H.cut(15500)
+    H.pillar((4.9, -30.4), .62, 2.9, 9.4, 1).pillar((15.6, -34.4), .66, 2.9, 9.6, 3).pillar((14.4, -36.0), .36, 2.9, 9., 4).pillar((6.2, -38.0), .46, 2.9, 9.2, 5).pillar((3.6, -33.2), .40, 2.9, 9., 7)
+    V = H.cut(24000)
     return H, V
 
 
@@ -84,17 +96,25 @@ def under_jungle():
     s = Space("UnderJungle", "The wood under the ground", "A cavern with a hole in its roof. Roots have come down through it and a jungle has grown up under it, on both banks of a river.", "jungle", kind="lair", people="nobody")
     C, R = deep.JUNGLE, rand("under jungle")
     H, V = carved("cavern", cavern)
-    s.shell("JungleRock", V, *C.sheets, colour=C.colour(V, wet=RIVER+.1), cell=24.)
+    s.shell("JungleRock", V, *C.sheets, colour=C.colour(V, wet=RIVER+.1), cell=24., pick=mossed)
     s.walk = V
     # stones
     m = mesh.Mesh()
     g.talus(m, V, R, 170, (.12, .8), JUNGLE, (1.0, .96, .84))
     g.stones(m, [(x, float(bend(x))+q, H.drop((x, float(bend(x))+q, 3.)) or -1.5, R.uniform(.35, 1.1)) for x, q in [(R.uniform(-13, 20), R.choice((-1, 1))*R.uniform(1.6, 4.)) for _ in range(34)]], R, JUNGLE, (.62, .62, .56))
+    W = mesh.Mesh()                                                    # white water below the stones
+    spots = []
+    for x in np.arange(-15, 21, 1.15):
+        for q in (-1.1, .2, 1.3):
+            if R.random() < (.75 if -9 < x < -2 or 9 < x < 15 else .22):
+                spots.append((x+R.uniform(-.5, .5), float(bend(x))+q+R.uniform(-.5, .5), R.uniform(.9, 2.4), R.uniform(.35, .9)))
+    g.riffle(W, spots, R, (-1., -.25), RIVER)
+    s.piece("RiverFoam", W, kind="furniture" if W.count < 4900 else "room")
     s.piece("JungleStones", m, kind="rock" if m.count < 3900 else "room")
     # roots
-    for i, (x, y, n, thick, k) in enumerate(((.6, 9.0, 15, .30, 1.6), (8.7, 7.6, 11, .20, 1.1), (-9.5, 5.2, 9, .17, 1.0), (12.4, -7.4, 9, .16, .9))):
+    for i, (x, y, n, thick, k) in enumerate(((.6, 9.0, 24, .32, 1.7), (8.7, 7.6, 11, .20, 1.1), (-9.5, 5.2, 9, .17, 1.0), (12.4, -7.4, 9, .16, .9))):
         m = mesh.Mesh()
-        g.rootfall(m, H, (x, y, 7.5), rand(f"fall {i}"), n, thick, k, reach=(.85, .5, .6, .4)[i], splay=(2.8, 1.8, 1.8, 1.5)[i], top=14.5 if i == 0 else None)
+        g.rootfall(m, H, (x, y, 7.5), rand(f"fall {i}"), n, thick, k, reach=(.85, .5, .6, .4)[i], splay=(4.6, 2.6, 2.4, 2.0)[i], top=14.5 if i == 0 else None)
         s.piece(f"RootFall{i+1}", m, kind="room")
     m = mesh.Mesh()
     for i in range(20):
@@ -121,7 +141,7 @@ def under_jungle():
         q = np.array([-5.4+5.6*t, 13.8-26.6*t, 4.1])
         p = H.snap(q+(R.choice((-1, 1))*1.3, 0, 0), .04)
         g.creeper(m, p, R, R.choice(("curtain", "ivy", "beard")), R.uniform(.6, 1.1), R.uniform(.7, 2.0), H.out_(p)*(1, 1, 0))
-    for i in range(420):                                         # tufts in every ledge the day reaches
+    for i in range(760):                                         # tufts in every ledge the day reaches
         a, q = R.uniform(0, 6.28), R.uniform(5, 15)
         p = H.snap((4.5+q*math.cos(a), 5+q*.8*math.sin(a), R.uniform(2.5, 12)), .02)
         o = H.out_(p)
@@ -171,15 +191,28 @@ def under_jungle():
     g.skylight(m, (4.5, 5, 19.2), 6.2)
     s.piece("SkyJungle", m)
     s.light("sky", (4.5, 5, 15.2), 26., (.90, 1., .84), 13., True, "daylight", "the hole in the roof")
-    s.light("sky-foot", (4., 4.6, 3.2), 15., (.74, .92, .58), 3.4, False, "daylight", "the day that lands on the bank")
+    s.light("sky-foot", (4.4, 7.2, 4.2), 14., (.80, .96, .56), 5.5, False, "daylight", "the day that lands on the bank")
     for x, y, h in [(4.4, 8.6, 1.3), (6.2, 9.4, 1.1), (2.6, 10., 1.2), (7.6, 7.2, .9), (-.6, 8.4, 1.2), (9.6, 9.4, 1.0), (-11, 8.4, .9), (-7.4, 8.8, 1.1), (3.2, -4.2, 1.1), (5.2, -5., .9), (8.6, -5.4, 1.2), (-1.6, -7.2, 1.), (11.4, -6.2, .8), (-13.6, -10.2, .9), (-17., 4.4, .8), (14.6, 11.8, .9), (1., 13.4, .8), (12.8, 6.8, .8)]:
         z = H.drop((x, y, 3.2))
         if z is not None and z > RIVER+.1:
             s.plant("fern", (x, y, z-.03), h, h*1.6)
-    for x, y, h, k in ((5.4, 11.2, 5.2, "banana"), (8.4, 11.6, 4.4, "banana"), (2.2, 12.6, 4.2, "slim"), (6.8, -7.2, 3.8, "slim"), (4.0, 9.8, 2.0, "leafy"), (7.2, 9., 1.8, "palm"), (1., 9.9, 1.7, "palm"), (5., -6.6, 1.6, "leafy"), (-9.4, 7., 1.4, "leafy"), (9.8, -7.4, 1.6, "palm")):
+    for i in range(150):                                              # the bank under the hole is packed; it thins into the dark
+        a, q = R.uniform(0, 6.28), 9.5*R.random()**.6
+        x, y = 4.6+q*1.15*math.cos(a), 8.2+q*.72*math.sin(a)
+        z = H.drop((x, y, 3.2))
+        if z is None or z < RIVER+.12 or z > 3. or np.hypot(x-.6, y-9) < 1.8 or (abs(x-8.6) < 1.1 and abs(y-11) < .9):
+            continue
+        k, h = R.choice((("fern", R.uniform(.7, 1.3)), ("fern", R.uniform(.6, 1.1)), ("leafy", R.uniform(.8, 2.0)), ("palm", R.uniform(1.1, 2.4)), ("leafy", 1.2)))
+        s.plant(k, (x, y, z-.03), h)
+    for i in range(46):
+        x, y = R.uniform(-22, 20), R.uniform(-13, 14)
+        z = H.drop((x, y, 3.2))
+        if z is not None and RIVER+.15 < z < 2.6 and np.sin(x*.6)*np.sin(y*.7+1) > .1:
+            s.plant("fern", (x, y, z-.03), R.uniform(.6, 1.2))
+    for x, y, h, k in ((3.0, 11.6, 6.4, "banana"), (6.6, 12.6, 5.6, "banana"), (9.6, 9.0, 4.6, "banana"), (5.4, 11.2, 5.2, "banana"), (8.4, 11.6, 4.4, "banana"), (2.2, 12.6, 4.2, "slim"), (6.8, -7.2, 3.8, "slim"), (4.0, 9.8, 2.0, "leafy"), (7.2, 9., 1.8, "palm"), (1., 9.9, 1.7, "palm"), (5., -6.6, 1.6, "leafy"), (-9.4, 7., 1.4, "leafy"), (9.8, -7.4, 1.6, "palm")):
         z = H.drop((x, y, 3.2))
         s.plant(k, (x, y, (z or 1)-.04), h, h*.45)
-    s.ambient = (.062, .080, .060), (.034, .036, .022), (.048, .060, .046)
+    s.ambient = (.036, .054, .046), (.020, .024, .016), (.028, .040, .034)
     s.fog = dict(near=12., far=95., most=.30, colour=(.13, .19, .15))
     s.extra.update(exposure=1.1, haze=.007)
     s.door("jungle/west", "DarkWest", (-35.3, -5, 3.2), -math.pi/2, (-33.4, -5, 3.25, -math.pi/2), "jungle/mouth", "up to the wood", clear=(2.6, 2.9))
@@ -212,13 +245,19 @@ def lime_gallery():
     s.view("among the limed dead", (9., -24.8, 4.6), (10.6, -34, 3.9), 17)
     s.view("across the pool", (15.4, -29.2, 4.6), (6.2, -36.4, 4.0), 17)
     H, V = carved("lime", limes)
-    s.shell("LimeRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=2.7)*np.array([1.04, 1.0, .94]), 0, 1), cell=None)
+    s.shell("LimeRock", V, C.face, FLOW, C.drip, colour=np.clip(C.colour(V, wet=2.66)*np.array([1.0, .98, .92]), 0, 1), cell=None, reach=.9,
+            pick=lambda q, n, up: np.where((q[:, 2] < 5.2) & (np.hypot((q[:, 0]-10)/8.2, (q[:, 1]+33)/6.6) < 1.) & (n[:, 2] > -.2), FLOW, ""))
     m = mesh.Mesh()
     for a, b, d in (((6.5, -36.5, 6), (12.5, -37.4, 6), 2.4), ((4.4, -33.6, 6), (7.6, -29.8, 6), 1.9), ((12.4, -30.2, 6), (15.6, -33.2, 6), 2.1)):
         g.drapery(m, H, a, b, R, d, 6)
     for x, y, n in ((10, -31, 12), (7.6, -35, 9), (13, -36.6, 9), (9.4, -26.4, 7), (12.6, -29.4, 7)):
         g.icicles(m, H, (x, y, 5.4), R, n, 1.8, (.3, 1.9), foot=n == 12)
-    s.piece("LimeDrops", m, kind="room")
+    for x, y in ((8, -29.6), (12, -31.6), (7, -33.4), (13.4, -34.2), (10, -36.2), (9.4, -31.4), (5.6, -35.8), (15.2, -31.0)):
+        g.straws(m, H, (x, y, 5.4), R, 34, 1.3, (.15, 1.1))
+    s.piece("LimeDrops", m, kind="hall")
+    m = mesh.Mesh()
+    g.talus(m, V, R, 90, (.05, .28), LIME, (1., .97, .9))
+    s.piece("LimePebbles", m, kind="rock")
     m = mesh.Mesh()
     for i, (x, y, a, pose, crust, k) in enumerate(((7.4, -28.6, 2.6, "stands", .03, 1.), (12.2, -28.9, -2.2, "shields", .045, 1.), (5.4, -33.6, 1.4, "kneels", .06, 1.), (14.9, -31.8, -1.9, "stands", .09, 1.02), (13.4, -37.6, -.6, "shields", .13, 1.05), (8.4, -38.2, .3, "slumps", .10, 1.), (4.9, -35.6, 1.2, "stands", .15, 1.05), (15.6, -35.6, -1.2, "kneels", .12, 1.05), (10.6, -28.2, 3.4, "slumps", .035, 1.))):
         z = H.drop((x, y, 4.6))
@@ -288,26 +327,35 @@ def storm_pool():
     s = Space("StormPool", "The pool where the storm beasts lay", "Eggs of the marsh's lightning beast lie in the shallows of a flooded cave and light it. Some have gone dark.", "jungle", people="wamasu")
     C, R = deep.JUNGLE, rand("storm pool")
     H, V = carved("storm", storm)
-    s.shell("StormRock", V, *C.sheets, colour=C.colour(V, wet=.1, green=.55)*np.array([.86, .94, 1.12]), cell=26.)
+    s.shell("StormRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=.1, green=.55), 0, 1)*np.array([.62, .68, .80]), cell=26.)
     m = mesh.Mesh()
     g.talus(m, V, R, 90, (.12, .8), JUNGLE, (.8, .84, .92))
     s.piece("StormStones", m, kind="rock")
-    n = 0
-    for part, (k, spots) in enumerate((("live", [(-3.4, -4.4, 9), (-6.4, -.8, 8), (-10.6, -4.2, 6), (-1.6, .6, 5), (-8, 4.6, 5)]), ("dark", [(-11.6, 4.8, 5), (-6.6, -8., 4)]))):
+    n, A = 0, []
+    for part, (k, spots) in enumerate((("live", [(-3.4, -4.4, 6), (-6.4, -.8, 5), (-10.6, -4.2, 5), (-1.6, .6, 3), (-8, 4.6, 4), (3.6, -7.6, 3)]), ("dark", [(-11.6, 4.8, 5), (-6.6, -8., 4)]))):
         m = mesh.Mesh()
         for x, y, c in spots:
+            z = H.drop((x, y, 1.2), 4.)
+            if z is not None:                                          # what the beast heaped round them: silt, reed, bones
+                g.nest(m, (x, y, z-.05), 1.15+.12*c, R, 46, .22, 0)
+                g.tufts(m, [(x+(1.1+.12*c)*math.cos(q), y+(1.1+.12*c)*math.sin(q), z) for q in np.linspace(0, 6, 9)], R, (.4, .9), 8, (.40, .38, .30))
             for i in range(c):
                 a, q = i*2.4+x, .95*math.sqrt(i)*.72
                 px, py = x+q*math.cos(a), y+q*math.sin(a)
                 z = H.drop((px, py, 1.2), 4.)
                 if z is None or z > .3:
                     continue
-                g.egg(m, (px, py, z), R.uniform(.95, 1.35), R, k == "live", 10, .4)
+                g.egg(m, (px, py, z), R.uniform(1.05, 1.5), R, k == "live", 12, .4)
                 n += 1
+                if k == "live" and i in (0, 2):
+                    A.append((px, py, z+.95))
+        if k == "live":
+            for u, v in zip(A[:-1:2], A[1::2]):
+                g.arc(m, u, v, R)
         s.piece("StormEggs" if k == "live" else "DarkEggs", m, kind="room")
     s.eggs = n
     for i, (x, y, r) in enumerate(((-3.4, -4.2, 9.5), (-7., -.6, 8.5), (-10.4, -4., 6.5), (-7.6, 4.6, 6.))):
-        s.light(f"eggs-{i+1}", (x, y, 1.1), r, (.42, .66, 1.), 1.9 if i < 2 else 1.3, i < 3, fixture="eggs that spark under the water: the game's light flickers here")
+        s.light(f"eggs-{i+1}", (x, y, 1.1), r, (.42, .66, 1.), 2.3 if i < 2 else 1.7, i < 3, fixture="eggs that spark under the water: the game's light flickers here")
     m = mesh.Mesh()
     for x, y, c in ((-9, 6, 9), (4, -6, 10), (10, 4, 9), (-1, 4, 8), (-13, -5, 7)):
         g.icicles(m, H, (x, y, 5.), R, c, 2., (.4, 2.4))
@@ -322,6 +370,10 @@ def storm_pool():
     m = mesh.Mesh()
     g.castskin(m, [(8.6, 8.2, 3.1), (6., 9.3, 3.2), (3., 9.8, 3.25), (.6, 9.2, 3.3)], .5, R, .3, (.62, .70, .80))
     s.piece("ShedHide", m, kind="furniture")
+    m = mesh.Mesh()
+    P = [(x, y, H.drop((x, y, 5.))) for x, y in [(R.uniform(-3, 12), R.uniform(7.6, 10.6)) for _ in range(40)]+[(R.uniform(-14.6, -11), R.uniform(-6, 4)) for _ in range(26)]]
+    g.scales(m, [p for p in P if p[2] is not None and p[2] > .15], R)
+    s.piece("ShedScales", m, kind="room")
     s.piece("DarkNorth", dark((5.4, 5.2)), at=(-7, 26.3, -2.2), yaw=0., door=True, what="back with the river")
     s.piece("DarkEast", dark("walk"), at=(23.3, -7.5, 1.6), yaw=-math.pi/2, door=True, what="out to the river bank")
     s.water.append(dict(id="pool", level=0., outline=[(-21, -17), (22, -17), (22, 27), (-21, 27)], what="still water over the eggs, clear, with a deep at the east side", tint=(.10, .17, .26, 1)))
@@ -330,7 +382,7 @@ def storm_pool():
     s.piece("SkyCrack", m)
     s.light("crack", (-3., -2., 9.6), 9., (.72, .84, .92), 1.8, True, "daylight", "a crack in the roof, choked with roots")
     s.light("way-out", (18.5, -7.4, 3.2), 6., (.66, .80, .86), 1.1, False, "daylight", "the day down the way out")
-    s.ambient = (.052, .070, .110), (.030, .038, .058), (.042, .056, .086)
+    s.ambient = (.020, .030, .050), (.012, .018, .030), (.016, .024, .040)
     s.fog = dict(near=6., far=50., most=.22, colour=(.05, .09, .16))
     s.extra.update(exposure=1.0, haze=.006)
     s.held("bones", "Dawnguard.esm:00E3E3", (-13.2, 1.2, .45), 1.2, "what the beasts have eaten", .45)
@@ -379,7 +431,7 @@ def jungle_mouth():
     s = Space("JungleMouth", "The dell of roots", "A dell in the wet forest. A cleft between roots goes down under it, a hole falls through a stony hump, and light flickers in the river bank after dark.", "jungle", inside=False, kind="yard", people="nobody", hour="late afternoon")
     C, R = deep.JUNGLE, rand("jungle mouth")
     H, V = carved("mouth", mouth)
-    s.shell("DellRock", V, *C.sheets, colour=C.colour(V, wet=LOW+.1, low=.36), cell=20.)
+    s.shell("DellRock", V, *C.sheets, colour=np.clip(C.colour(V, wet=LOW+.1, low=.32), 0, 1.1)*np.array([.80, .84, .72]), cell=20., pick=mossed)
     m = mesh.Mesh()
     g.talus(m, V, R, 150, (.15, 1.), JUNGLE, (1., .98, .86))
     s.piece("DellStones", m, kind="rock" if m.count < 3900 else "building")
@@ -395,10 +447,24 @@ def jungle_mouth():
         g.crawl(m, H, (x, -14.6, .4), (R.uniform(-.3, .3), -1, -.3), 8., R.uniform(.1, .24), R, .7, .4, 1)
     s.piece("DellRoots", m, kind="building")
     m = mesh.Mesh()
+    g.figtree(m, H, (-25.2, 4.6, float(wood(-26.5, 4.6))-.3), rand("old fig"), 5.0, 1.7, 7.5, 7, 15)
+    s.piece("OldFig", m, kind="building", big=True)
+    m = mesh.Mesh()
+    for a, b, r_ in (((-15.6, -1.2, 0), (-12.0, .8, 0), .34), ((-11.4, 7.6, 0), (-14.8, 9.0, 0), .28), ((-7.6, 1.6, 0), (-6.6, 5.0, 0), .24), ((9.6, -11.2, 0), (6.2, -12.4, 0), .3)):
+        q = [(x, y, (H.drop((x, y, 6.)) or 0)+r_*.55) for x, y, _ in (a, b)]
+        g.log(m, *q, r_, R, H)
+    s.piece("DellLogs", m, kind="building")
+    m = mesh.Mesh()
     for i in range(34):
         a = R.uniform(0, 6.28)
         p = H.snap((6+4.3*math.cos(a), 8+4.3*math.sin(a), R.uniform(-1, 2.4)), .05)
         g.creeper(m, p, R, R.choice(("curtain", "ivy", "trails")), R.uniform(.8, 1.4), R.uniform(1.2, 3.2), H.out_(p)*(1, 1, 0))
+    for i in range(60):                                              # the walls of the dell drip and are green
+        a = R.uniform(-1.9, 1.9) if i % 2 else R.uniform(1.6, 4.7)
+        p = H.snap((-15.5+8.4*math.cos(a), 3+6.4*math.sin(a), R.uniform(-2.8, -.2)), .05)
+        o = H.out_(p)*(1, 1, 0)
+        if np.linalg.norm(o) > .4 and not (p[0] < -21 and 2.6 < p[1] < 7.6):
+            g.creeper(m, p, R, R.choice(("curtain", "ivy", "trails", "beard", "beard")), R.uniform(.7, 1.5), R.uniform(.8, 2.4), o/np.linalg.norm(o))
     for i in range(16):
         p = H.snap((-20.6+R.uniform(-1.5, 1.5), R.uniform(.4, 7), R.uniform(-.6, .8)), .05)
         g.creeper(m, p, R, R.choice(("curtain", "ivy", "beard")), R.uniform(.7, 1.3), R.uniform(.8, 2.2), (1, 0, 0))
@@ -408,17 +474,18 @@ def jungle_mouth():
     s.piece("DellGreen", m, kind="building")
     s.piece("DarkMouth", dark("walk"), at=(-28.3, 5.6, -4.0), yaw=math.pi/2, door=True, what="down into the wood under the ground")
     s.piece("DarkBank", dark("walk"), at=(13.4, -9.7, -3.6), yaw=0., door=True, what="in to the storm pool")
-    s.water.append(dict(id="river", level=LOW, outline=[(-30, -30), (30, -30), (30, -14), (-30, -14)], what="the brown river, slow, over a man's head in the middle", tint=(.16, .20, .10, 1)))
+    s.water.append(dict(id="river", level=LOW, outline=[(-30, -30), (30, -30), (30, -14), (-30, -14)], what="the brown river, slow, over a man's head in the middle", tint=(.16, .20, .10, 1), colour=[.050, .046, .026]))
+    s.light("cleft", (-26.6, 5.3, -2.9), 5.5, (.22, .78, .80), 1.6, fixture="what glows in the cavern, seen from the cleft")
     s.light("flicker", (12.8, -14.2, -2.6), 6., (.45, .66, 1.), 1.6, fixture="light that flickers out of the hole in the bank, after dark")
     totem(s, H)
-    for x, y, h in ((-9, 12, 11), (-20, 13.5, 12), (18, 14, 12.5), (22, 2, 11), (-4, -9, 10), (-22, -10, 12), (0, 20, 12), (24, 20, 11), (-27, 22, 12), (12, 22, 10)):
+    for x, y, h in ((-9, 12, 11), (-20, 13.5, 12), (18, 14, 12.5), (22, 2, 11), (-4, -9, 10), (-22, -10, 12), (0, 20, 12), (24, 20, 11), (-27, 22, 12), (12, 22, 10), (-27, 13, 12), (-28, -3, 12), (-14, 15, 11), (-12, -8, 11), (-18, 20, 12), (-33, 6, 12), (-32, 14, 12), (-34, -6, 12), (-30, 28, 12), (-6, 22, 12), (-38, 2, 12), (-16, -13, 11), (6, 17, 11)):
         s.plant("tree", (x, y, float(wood(x, y))-.1), h, h*.6)
-    for i in range(190):
+    for i in range(330):
         x, y = R.uniform(-26, 27), R.uniform(-13, 26)
-        if np.sin(x*.55+1)*np.sin(y*.5+.6) < -.1:                    # they stand in drifts, with ground between
+        if np.sin(x*.55+1)*np.sin(y*.5+.6) < -.1 and not np.hypot(x+15.5, y-3) < 8:                    # they stand in drifts, with ground between
             continue
         z = H.drop((x, y, 6.))
-        if z is None or np.hypot(x-6, y-8) < 5.4 or z < -4.6 or (x < -15 and 1 < y < 7):
+        if z is None or np.hypot(x-6, y-8) < 5.4 or z < -5.0 or (x < -13 and 2.4 < y < 6.6):
             continue
         k, h = R.choice((("fern", R.uniform(.7, 1.3)), ("leafy", R.uniform(.8, 1.9)), ("fern", 1.), ("palm", R.uniform(1.2, 2.4)), ("shrub", R.uniform(.8, 1.5))))
         s.plant(k, (x, y, z-.03), h)

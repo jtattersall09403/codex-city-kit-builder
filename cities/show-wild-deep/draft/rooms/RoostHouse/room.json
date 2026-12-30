@@ -220,10 +220,10 @@
    "id": "nest-bed",
    "role": "berth",
    "position": [
-    -1.2,
-    -0.1,
+    0.35,
+    -2.0,
     0.0,
-    -1.5708
+    0.0
    ],
    "extent": [
     2.1,
@@ -268,8 +268,8 @@
    "id": "coil",
    "role": "store",
    "position": [
-    -0.6,
-    -2.35,
+    -2.3,
+    -0.85,
     0.0,
     0.0
    ],
@@ -450,7 +450,7 @@
   },
   {
    "id": "show-wild-deep/RoostHouse/2",
-   "mesh": "ARGWilHammock",
+   "mesh": "ARGWilRoostLitter",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -464,7 +464,7 @@
   },
   {
    "id": "show-wild-deep/RoostHouse/3",
-   "mesh": "ARGWilKeptWings",
+   "mesh": "ARGWilRoostHangings",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -478,7 +478,7 @@
   },
   {
    "id": "show-wild-deep/RoostHouse/4",
-   "mesh": "ARGWilSkyRoost",
+   "mesh": "ARGWilHammock",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -492,6 +492,34 @@
   },
   {
    "id": "show-wild-deep/RoostHouse/5",
+   "mesh": "ARGWilKeptWings",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/6",
+   "mesh": "ARGWilSkyRoost",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/RoostHouse"
+  },
+  {
+   "id": "show-wild-deep/RoostHouse/7",
    "mesh": "ARGWilRoostHatchIn",
    "type": "DOOR",
    "slot": null,
@@ -506,10 +534,10 @@
   }
  ],
  "cost": {
-  "triangles": 7678,
-  "draws": 11,
-  "placed": 6,
-  "models": 6,
+  "triangles": 9839,
+  "draws": 17,
+  "placed": 8,
+  "models": 8,
   "solids": 45
  }
 }

@@ -95,14 +95,14 @@
  ],
  "bounds": {
   "lo": [
-   -6.16,
-   -7.78,
+   -6.41,
+   -8.48,
    -0.06
   ],
   "hi": [
-   6.16,
+   6.41,
    7.67,
-   5.3
+   5.56
   ]
  },
  "zones": [
@@ -142,6 +142,54 @@
  "uses": [],
  "serves": [],
  "reserves": [
+  {
+   "id": "plank-1",
+   "role": "top",
+   "position": [
+    -2.62,
+    -3.05,
+    1.525,
+    -1.6908
+   ],
+   "extent": [
+    1.22,
+    0.24,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "id": "plank-2",
+   "role": "top",
+   "position": [
+    -2.72,
+    -3.0,
+    1.985,
+    -1.6908
+   ],
+   "extent": [
+    0.92,
+    0.24,
+    0.36
+   ],
+   "built": true
+  },
+  {
+   "id": "plank-3",
+   "role": "top",
+   "position": [
+    2.72,
+    -1.55,
+    1.505,
+    1.5708
+   ],
+   "extent": [
+    1.1199999999999999,
+    0.24,
+    0.36
+   ],
+   "built": true
+  },
   {
    "id": "ledge",
    "role": "top",
@@ -518,16 +566,16 @@
    "kind": "daylight",
    "id": "lights",
    "at": [
-    0.0,
-    -5.0,
-    1.5
-   ],
-   "radius": 5.0,
-   "strength": 1.1,
-   "colour": [
-    0.82,
     0.9,
-    0.95
+    -5.0,
+    1.6
+   ],
+   "radius": 5.5,
+   "strength": 1.5,
+   "colour": [
+    0.62,
+    0.76,
+    0.92
    ],
    "shadow": true,
    "fixture": "the sea's light through the panes in the front"
@@ -679,8 +727,8 @@
   }
  ],
  "cost": {
-  "triangles": 23188,
-  "draws": 16,
+  "triangles": 23330,
+  "draws": 22,
   "placed": 7,
   "models": 7,
   "solids": 160

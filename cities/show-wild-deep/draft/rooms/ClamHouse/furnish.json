@@ -380,6 +380,56 @@
    "why": "two charts, a shell and a stick of charcoal"
   },
   {
+   "id": "plank-jars",
+   "role": "goods",
+   "put": {
+    "on": "plank-1"
+   },
+   "goods": "stores",
+   "owner": "the pilot-elder",
+   "amount": "some",
+   "items": [
+    "Skyrim.esm:0F2012",
+    "_ResourcePack.esl:00011A",
+    "Skyrim.esm:0B91D7",
+    "Skyrim.esm:074A19"
+   ],
+   "why": "bottles, wax and salt"
+  },
+  {
+   "id": "plank-high",
+   "role": "goods",
+   "put": {
+    "on": "plank-2"
+   },
+   "goods": "household",
+   "owner": "the pilot-elder",
+   "amount": "few",
+   "items": [
+    "King of the Murkmire.esp:0B7A9B",
+    "Here There Be Monsters - Curse of Cipactli.esp:36F366",
+    "ArgonianLakeHouse.esl:000009"
+   ],
+   "why": "shells still to be scratched"
+  },
+  {
+   "id": "plank-cups",
+   "role": "goods",
+   "put": {
+    "on": "plank-3"
+   },
+   "goods": "kitchen",
+   "owner": "the pilot-elder",
+   "amount": "some",
+   "items": [
+    "ArgonianLakeHouse.esl:00000C",
+    "ArgonianLakeHouse.esl:00000B",
+    "Skyrim.esm:0F2012",
+    "Skyrim.esm:10D666"
+   ],
+   "why": "bowls and cups of shell"
+  },
+  {
    "id": "ledge-top",
    "role": "goods",
    "put": {

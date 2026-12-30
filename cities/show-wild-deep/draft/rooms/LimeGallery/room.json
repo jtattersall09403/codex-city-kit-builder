@@ -89,11 +89,11 @@
  "bounds": {
   "lo": [
    -0.05,
-   -40.28,
-   1.62
+   -40.29,
+   1.58
   ],
   "hi": [
-   19.37,
+   19.36,
    -21.8,
    10.58
   ]
@@ -103,15 +103,15 @@
    "zone": "A",
    "lo": [
     -0.05,
-    -40.28,
-    1.62
+    -40.29,
+    1.58
    ],
    "hi": [
-    19.37,
+    19.36,
     -21.8,
     10.58
    ],
-   "floor": 359.0,
+   "floor": 358.9,
    "headroom": 3.0
   }
  ],
@@ -126,7 +126,7 @@
    "position": [
     8.2,
     -28.9,
-    3.057,
+    2.968,
     0
    ],
    "extent": [
@@ -287,7 +287,7 @@
   },
   {
    "id": "show-wild-deep/LimeGallery/3",
-   "mesh": "ARGWilLimedDead",
+   "mesh": "ARGWilLimePebbles",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -301,6 +301,20 @@
   },
   {
    "id": "show-wild-deep/LimeGallery/4",
+   "mesh": "ARGWilLimedDead",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "show-wild-deep/LimeGallery"
+  },
+  {
+   "id": "show-wild-deep/LimeGallery/5",
    "mesh": "ARGWilLimeSprouts",
    "type": "STAT",
    "slot": null,
@@ -315,10 +329,10 @@
   }
  ],
  "cost": {
-  "triangles": 33311,
+  "triangles": 64611,
   "draws": 7,
-  "placed": 5,
-  "models": 5,
-  "solids": 506
+  "placed": 6,
+  "models": 6,
+  "solids": 535
  }
 }

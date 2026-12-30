@@ -8,8 +8,9 @@ import growth as g
 import peoples as p
 from base import Space, carved, pads
 from jungle import dark
-from stock import BLEACHED, DRIFT, REED, SEA, SHINGLE, ease, mesh, rand
+from stock import BLEACHED, DRIFT, NET, REED, SEA, SHINGLE, ease, mesh, rand
 from lite import craft, wares, works
+from stock import RUST
 from lite.hollow import Hollow, noise
 
 TOP = 19.5
@@ -72,7 +73,7 @@ def fall_stacks():
     g.talus(m, V, R, 130, (.15, .9), SEA, (.95, .98, .95), lambda q: q[:, 2] < 4)
     s.piece("ShoreStones", m, kind="building")
     m = mesh.Mesh()                                                    # what the spray waters
-    for i in range(80):
+    for i in range(150):
         x = R.choice((R.uniform(-7, 7), R.uniform(-24, 24)))
         q = H.hit((x, -14., R.uniform(3, 18)), (0, 1, 0), 30.)
         if q is None or abs(x) < 2.2:
@@ -163,6 +164,30 @@ def fall_stacks():
             if R.random() < .75:
                 p.hidedrop(m, q-w, q+w, R.uniform(.7, 1.5), 1, R, (np.array([1.5, 1.6, 1.6]), np.array([.62, .85, .95]), np.array([1.5, 1.1, .8]))[R.randrange(3)], 2)
     s.piece("DryingLines", m, kind="building")
+    m = mesh.Mesh()                                                    # nets, kelp and strings of shell on whatever will hold a rope
+    kelp = dict(mat=NET, half=(.52, .985), floats=0)
+    x, y, zf, _ = at["SternB"]
+    for a, b, d, k in (((x-2.55, y-1.2, zf+2.5), (x-2.35, y-5.8, zf+2.7), 1.7, {}), ((x+2.6, y-.8, zf+2.4), (x+2.4, y-4.6, zf+2.6), 1.2, kelp), ((x-1.5, y-7.25, zf-.15), (x+1.4, y-7.25, zf-.1), 1.3, {})):
+        p.netswag(m, a, b, d, R, **k)
+    x, y, zf, _ = at["SternA"]
+    for a, b, d, k in (((x+2.2, y-1., zf+2.3), (x+2., y-5., zf+2.5), 1.5, {}), ((x-2.15, y-.8, zf+2.2), (x-1.95, y-4.4, zf+2.4), 1.3, kelp), ((x-1.2, y-6.4, zf-.1), (x+1.3, y-6.4, zf-.1), 1.1, {})):
+        p.netswag(m, a, b, d, R, **k)
+    for k in ("ClamA", "ClamC", "ClamB"):
+        x, y, zf, q = at[k]
+        T = q.top[0][-1]
+        L = [np.array(T[j])+(x, y, zf-.06) for j in range(6, 43, 4)]
+        for j, v in enumerate(L):
+            if j % 3 != 1:
+                p.shellstring(m, v, R, R.randrange(3, 7), .17)
+        p.netswag(m, L[1], L[4], 1.0, R, .5, 2)
+    for k in ("WalkLow", "WalkRight", "WalkFront", "WalkMid"):         # from the open rail of each walk
+        W = [np.array(q) for q in s.walks[k]]
+        i = int(np.argmax([np.linalg.norm(b-a) for a, b in zip(W[:-1], W[1:])]))
+        a, b = W[i], W[i+1]
+        for t0, t1, kk in ((.12, .30, {}), (.48, .64, kelp), (.74, .90, {})):
+            u, v = a+(b-a)*t0+(0, -.72, -.12), a+(b-a)*t1+(0, -.72, -.12)
+            p.netswag(m, u, v, R.uniform(.8, 1.4), R, .2, 1 if not kk else 0, **{q: w for q, w in kk.items() if q != "floats"})
+    s.piece("StackNets", m, kind="building")
     # doors
     x, y, zf, m = at["ClamC"]
     dx, dy, _, a = m.door
@@ -173,10 +198,14 @@ def fall_stacks():
     s.door("falls/stern", "SternDoor", (x, y, zf), math.pi, (x, y+.8, zf, 0.), "stern/in", "into the stern", clear=(1.2, 2.1), leaves=1)
     s.piece("DarkEar", dark("walk"), at=(.3, 10.1, 1.5), yaw=0., door=True, what="the cave behind the water")
     s.door("falls/ear", "DarkEar", (.3, 10.1, 1.5), 0., (.3, 7.6, 1.5, math.pi), "ear/in", "behind the fall", clear=(2.6, 2.9))
-    s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1)), dict(id="stream", level=TOP-2.35, outline=[(-1.5, 1.2), (1.5, 1.2), (1.5, 13.4), (-1.5, 13.4)], what="the stream over the cliff")]
+    s.water += [dict(id="sea", level=0., outline=[(-110, -130), (110, -130), (110, -3), (26, -3), (22, -1), (-22, -1), (-26, -3), (-110, -3)], what="the sea, grey-green, a swell on it", tint=(.12, .24, .22, 1), colour=[.035, .062, .062]), dict(id="stream", level=TOP-2.35, outline=[(-1.5, 1.2), (1.5, 1.2), (1.5, 13.4), (-1.5, 13.4)], what="the stream over the cliff")]
     s.falls.append(dict(id="fall", top=(0., .6, TOP-2.4), foot=(0., -2.8, 0.), wide=3.0, turn=0., what="the fall: the game's own falling water, its foot in the pool, spray round it"))
     m = mesh.Mesh()
-    g.waterfall(m, (0., .9, TOP-2.35), (0., -2.9, -.2), 3.3, 0., R, 5)
+    g.waterfall(m, (0., .9, TOP-2.35), (0., -2.9, -.2), 3.6, 0., R, 7)
+    for i in range(3):                                                # where it breaks: on the lip, on a ledge half way, on the pool
+        g.waterfall(m, (R.uniform(-1.2, 1.2), .2, (TOP-4., 11., 4.)[i]), (R.uniform(-1.6, 1.6), -2.9-.3*i, (7., 2., -.2)[i]), 1.5, 0., R, 2)
+    for i, (x, y, z) in enumerate(((-1.2, -3.4, .1), (1.3, -3.7, .1), (0., -4.6, .1), (0., -2.6, 5.5))):
+        s.fire(f"spray-{i+1}", "smoke", (x, y, z), light=False, why="spray: the game's own mist stands here")
     s.piece("CliffFall", m, kind="building")
     for i, (k, dz) in enumerate((("SternA", 1.45), ("SternB", 1.45))):
         x, y, zf, _ = at[k]
@@ -232,9 +261,16 @@ def clam_house():
     p.bar(m, (-3.3, .05, 2.15), (3.3, .05, 2.15), .30, .30, R, BLEACHED)
     p.bar(m, (-2.9, .02, .0), (2.9, .02, .0), .24, .12, R, BLEACHED)
     works.pole(m, (-2.7, -2.4, 2.62), (2.7, -2.5, 2.58), .06, BLEACHED, sides=6, seed=3)
+    p.netswag(m, (-2.4, -2.4, 2.60), (-.7, -2.45, 2.60), .55, R, .30, 5)
+    p.netswag(m, (1.5, -2.45, 2.58), (2.6, -2.5, 2.58), .75, R, .1, 0, mat=NET, half=(.52, .985))
+    for x, n in ((-.3, 4), (.15, 6), (1.15, 5), (-2.6, 5)):
+        p.shellstring(m, (x, -2.44, 2.56), R, n)
+    for i, (at, yaw, L) in enumerate((((-2.62, -3.05, 1.52), -math.pi/2-.12, 1.3), ((-2.72, -3.0, 1.98), -math.pi/2-.12, 1.0), ((2.72, -1.55, 1.50), math.pi/2, 1.2))):
+        p.wallshelf(m, at, yaw, L, R, stock=BLEACHED)
+        s.reserve(f"plank-{i+1}", "top", (at[0], at[1], at[2]+.005), yaw, (L-.08, .24, .36), True)
     s.piece("ClamHouseFrame", m, kind="furniture")
     m = mesh.Mesh()
-    p.chartshell(m, (2.45, -3.0, .0), -1.25, R, 1.75)
+    p.chartshell(m, (2.25, -3.05, .0), -1.15, R, 1.95)
     s.piece("ChartShell", m, kind="furniture")
     m = mesh.Mesh()
     p.earshells(m, (-2.2, 1.5, 2.4), (-.4, 3.6, 2.4), R, H, 7, (.5, 1.0), 3)
@@ -249,7 +285,7 @@ def clam_house():
     s.zone("A", (-2.9, -4.6, 0), (2.9, -.1, 2.4), 2.3)
     s.zone("B", (-2.3, .3, 0), (2.3, 4.2, 2.3), 2.2)
     s.reserve("ledge", "top", (-.9, 5.2, .55), math.pi, (2.2, .8, .8), True)
-    s.light("lights", (0, -5.0, 1.5), 5., (.82, .90, .95), 1.1, True, "daylight", "the sea's light through the panes in the front")
+    s.light("lights", (.9, -5.0, 1.6), 5.5, (.62, .76, .92), 1.5, True, "daylight", "the sea's light through the panes in the front")
     s.ambient = (.070, .078, .082), (.040, .042, .042), (.054, .060, .062)
     s.extra.update(exposure=1.0, haze=.003)
     s.lives = [dict(who="the pilot-elder", use="sleep", at="bed")]
@@ -286,6 +322,23 @@ def stern_cabin():
         p.bar(m, (x, -L+.72, 0.), (x, -L+.72, .42), .40, .04, R, BLEACHED, up=(0, 1, 0))
     p.bar(m, (-W, -L+.70, .44), (W, -L+.70, .44), .09, .07, R, BLEACHED)
     s.piece("WindowSeat", m, kind="furniture")
+    s.piece("ShipBunk", p.bunk(2.2, 1.02, 1.40, R), kind="furniture", at=(-1.50, -2.5, 0), yaw=math.pi/2)
+    m = mesh.Mesh()                                                    # what hangs from her beams and her ribs
+    kelp = dict(mat=NET, half=(.52, .985))
+    p.netswag(m, (2.28, -4.15, 2.45), (2.05, -6.1, 2.45), 1.15, R, .15, 4)
+    p.netswag(m, (-2.10, -4.1, 2.35), (-2.02, -5.2, 2.35), .9, R, .15, 2)
+    p.netswag(m, (.55, -4.36, 2.84), (1.75, -4.36, 2.84), .62, R, .05, 0, **kelp)
+    p.netswag(m, (-1.5, -6.94, 2.84), (-.55, -6.94, 2.84), .55, R, .05, 0, **kelp)
+    for x, y, n in ((-.75, -1.76, 5), (.85, -1.76, 4), (-.5, -4.36, 6), (.45, -6.94, 5), (1.35, -6.94, 4)):
+        p.shellstring(m, (x, y, 2.86), R, n)
+    for x, y in ((-.3, -1.76), (.4, -1.76), (.25, -4.36), (0., -6.94)):  # hooks in the beams
+        craft.chain(m, [(x, y, 2.86), (x, y, 2.70)], RUST, "bar", link=.05, bar=.006)
+        g.tube(m, RUST.mat, [(x, y, 2.70), (x+.03, y, 2.63), (x, y, 2.57), (x-.05, y, 2.60), (x-.055, y, 2.65)], .009, 5, tile=1.)
+    for k in (0, 1):                                                  # a pair of oars across the ribs
+        a, b = np.array([2.18-.02*k, -6.3+.25*k, .7]), np.array([2.45-.05*k, -3.4+.2*k, 1.9])
+        works.pole(m, a, b, .032, BLEACHED, sides=6, seed=k)
+        craft.member(m, a, a-(b-a)*.20, .17, .025, BLEACHED, "board1", seed=k, up=(1, 0, 0))
+    s.piece("CabinHangings", m, kind="room")
     s.piece("ShipStove", stove(), kind="furniture", at=(1.95, -2.4, 0.), yaw=math.pi/2)
     s.fire("stove", "shut", (1.95, -2.4, .5), light=False, why="only a red slit is seen", fixture="built in")
     s.fire("cabin-lamp", "lantern", (0., -4.4, 2.15), fixture="held: a ship's lantern on the middle beam")
@@ -347,11 +400,11 @@ def ear_cave():
     g.talus(m, V, R, 80, (.1, .6), SEA, (1.1, 1.12, 1.1))
     s.piece("EarStones", m, kind="rock")
     n = 0
-    for i, (a, b, k) in enumerate((((-5.6, 1., 4.), (-1.4, 6.6, 4.), 15), ((-4.4, -.4, 4.), (.6, 5.6, 4.), 16), ((-2.6, 7.4, 4.), (5.6, 7.2, 4.), 14), ((2.4, -.2, 4.), (6.4, 3., 4.), 12))):
+    for i, (a, b, k) in enumerate((((-5.6, 1., 4.), (-1.4, 6.6, 4.), 19), ((-4.4, -.4, 4.), (.6, 5.6, 4.), 20), ((-2.6, 7.4, 4.), (5.6, 7.2, 4.), 18), ((2.4, -.2, 4.), (6.4, 3., 4.), 15), ((-7., 3., 4.), (-3., 8., 4.), 12))):
         m = mesh.Mesh()
-        p.earshells(m, a, b, rand(f"ears {i}"), H, k, (.6, 2.1), 5)
+        p.earshells(m, a, b, rand(f"ears {i}"), H, k, (.5, 2.0), 7)
         s.piece(f"EarShells{i+1}", m, kind="room")
-        n += k*5
+        n += k*7
     s.shells = n
     for i, (x, y, a) in enumerate(((21.4, 5.4, -.9), (22.6, 2.6, -1.5), (20.6, .1, -2.3), (18.6, 6.6, -.2))):
         z = H.drop((x, y, 2.6))
@@ -360,6 +413,14 @@ def ear_cave():
         s.piece(f"PilotChart{i+1}", m, kind="furniture", at=(x, y, (z or .8)-.06))
     m = mesh.Mesh()
     works.pole(m, (-6.1, 2.2, 3.0), (-3.2, 7.4, 3.1), .07, BLEACHED, sides=6, seed=3)
+    m = mesh.Mesh()                                                    # cairns, one stone laid each time somebody comes
+    for x, y, n in ((-5.4, 3.0, 6), (-2.3, 5.6, 5), (-4.0, 5.2, 7), (.6, -1.6, 5), (-1.9, 1.4, 4), (5.9, 6.2, 6)):
+        z = H.drop((x, y, 3.))
+        r_ = .17
+        for j in range(n):
+            g.stones(m, [(x+R.uniform(-.02, .02), y+R.uniform(-.02, .02), z+r_*.18, r_*2)], R, SEA, 1.25, .1)
+            z, r_ = z+r_*.62, r_*.80
+    s.piece("EarCairns", m, kind="room")
     s.piece("DarkEarIn", dark("walk"), at=(0, -6.1, 1.2), yaw=math.pi, door=True, what="out behind the fall")
     m = mesh.Mesh()
     g.skylight(m, (19.6, 4.2, 9.3), 1.2)
@@ -369,7 +430,7 @@ def ear_cave():
     for i, (x, y) in enumerate(((-6.3, 4.6), (1.4, 7.6), (6.4, 1.4))):
         z = H.drop((x, y, 3.))
         s.fire(f"candle-{i+1}", "candle", (x, y, z+.10), light=i < 2, **({} if i < 2 else {"why": "the pool's own light reaches it"}), fixture="held: candles in a shell")
-    s.light("pool", (3.8, 4.5, -.6), 6.5, (.30, .86, .80), 1.7, True, fixture="light that comes through the water from the chart cave")
+    s.light("pool", (3.8, 4.5, -.6), 7.5, (.16, .86, .78), 2.8, True, fixture="light that comes through the water from the chart cave")
     s.light("chart-sky", (19.6, 4.2, 4.2), 8., (.74, .90, .92), 2.0, True, "daylight", "a hole to the sky, a hand wide")
     s.light("under", (9., 4.6, -2.4), 5., (.24, .74, .72), 1.0, fixture="the light of the far cave, in the water")
     s.light("mouth", (0, -4.4, 3.0), 5.5, (.70, .84, .88), 1.3, False, "daylight", "the day through the fall")

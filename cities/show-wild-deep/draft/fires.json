@@ -1,5 +1,49 @@
 [
  {
+  "id": "FallStacks/spray-1",
+  "kind": "smoke",
+  "at": [
+   22316.0,
+   -238.0,
+   7.0
+  ],
+  "light": false,
+  "why": "spray: the game's own mist stands here"
+ },
+ {
+  "id": "FallStacks/spray-2",
+  "kind": "smoke",
+  "at": [
+   22491.0,
+   -259.0,
+   7.0
+  ],
+  "light": false,
+  "why": "spray: the game's own mist stands here"
+ },
+ {
+  "id": "FallStacks/spray-3",
+  "kind": "smoke",
+  "at": [
+   22400.0,
+   -322.0,
+   7.0
+  ],
+  "light": false,
+  "why": "spray: the game's own mist stands here"
+ },
+ {
+  "id": "FallStacks/spray-4",
+  "kind": "smoke",
+  "at": [
+   22400.0,
+   -182.0,
+   385.0
+  ],
+  "light": false,
+  "why": "spray: the game's own mist stands here"
+ },
+ {
   "id": "FallStacks/lamp-1",
   "kind": "lantern",
   "at": [
@@ -128,6 +172,28 @@
   "why": "the head of the kiln"
  },
  {
+  "id": "BurnerYard/neck-smoke-1",
+  "kind": "smoke",
+  "at": [
+   1036.0,
+   672.0,
+   1260.0
+  ],
+  "light": false,
+  "why": "the old mine breathes out here"
+ },
+ {
+  "id": "BurnerYard/neck-smoke-2",
+  "kind": "smoke",
+  "at": [
+   1442.0,
+   756.0,
+   1078.0
+  ],
+  "light": false,
+  "why": "the old mine breathes out here"
+ },
+ {
   "id": "BurnerYard/pit-1",
   "kind": "hearth",
   "at": [
@@ -210,6 +276,54 @@
   "light": false,
   "why": "the pit's fires light it",
   "fixture": "built in",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/post-1",
+  "kind": "lantern",
+  "at": [
+   -209.9,
+   -1215.1,
+   148.1
+  ],
+  "light": true,
+  "fixture": "held: a lantern on the post's arm",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/post-2",
+  "kind": "lantern",
+  "at": [
+   566.9,
+   -551.6,
+   140.6
+  ],
+  "light": true,
+  "fixture": "held: a lantern on the post's arm",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/post-3",
+  "kind": "lantern",
+  "at": [
+   -837.8,
+   -655.1,
+   160.6
+  ],
+  "light": true,
+  "fixture": "held: a lantern on the post's arm",
+  "shadow": false
+ },
+ {
+  "id": "BurnerYard/post-4",
+  "kind": "lantern",
+  "at": [
+   914.3,
+   -514.9,
+   159.6
+  ],
+  "light": true,
+  "fixture": "held: a lantern on the post's arm",
   "shadow": false
  },
  {
