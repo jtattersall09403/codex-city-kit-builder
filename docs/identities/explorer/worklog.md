@@ -13,3 +13,4 @@
 - **Second cold reading, 64.** Cured since: contact shade that stained the ground under flat floors, hard grass clumps (ground is green where a tuft stands, tufts of every height), distant ridges, the sun's disc, lamp pools at night and in rooms, leaves, water, wet glints. A fen with no water row stays dry: that is the scene's to say.
 - A scene may give `at`, where its own metres begin; two scenes on one spot are a complaint. Told Wreck Timber.
 - **First lane through clean: Wreck Timber**, four scenes, five insides, ten passages, no fault, 11 to 12 MB each. Cured in the tool: the water's mirror was read upside down, so nothing showed in it; a step in the far trees; pictures drawn two scenes at a time.
+- **Second lane through clean: Woven and Floating**, four scenes, nine insides, 18 passages, no fault, 9 to 11 MB each. Cured: sap by the crock was drawn as a huge gem; rice grows as grass.
