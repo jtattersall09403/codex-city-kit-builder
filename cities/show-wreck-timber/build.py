@@ -25,6 +25,10 @@ def rows():
         for i, r in enumerate(S.rows):
             pos, turn = S.world(r['at']), round(-r['yaw'], 6); refs.append(dict(id=f"{S.name}/{i}-{r['key']}", key=PRE+r['key'], section=S.name, pos=pos, turn=turn, scale=1., what=r['what']))
             if 'door' in r: d = r['door']; doors.append(dict(id=r['slot'], slot=r['slot'], building=S.name, leads=d['room'], kind='trap' if 'Hatch' in r['key'] or 'Lid' in r['key'] else 'entry', key=PRE+r['key'], pos=pos, turn=turn, middle=S.world(d['mid']), arrival=S.world(d['arrival']), facing=round(-d['facing'], 4), what=r['what'], partner=r['slot']+'/in'))
+        lit = []
+        for f in sorted((f for f in S.fires if f['light']), key=lambda f: (f['kind'] == 'lantern', not any(w in f['id'] for w in ('door', 'house', 'post', 'store')))):          # one light to 8.4 m of ground: the other lamps glow by their glass
+            if any(np.linalg.norm(f['at']-q) < 8.5 for q in lit): f.update(light=False, why='its glass glows, and the lamp next to it lights the ground')
+            else: lit.append(f['at'])
         fires += [dict(f, at=S.world(f['at']), **({'light_at': S.world(f['light_at'])} if 'light_at' in f else {})) for f in S.fires]; plants += [dict(p, at=S.world(p['at'])) for p in S.plants]
         for R in S.spaces:
             _, cx, cy, z, use = R.out; lo, hi = R.zones[0]['lo'], R.zones[0]['hi']; q = lambda x, y, h=0.: S.world((cx+x, cy+y, S.z(cx+x, cy+y)+h)); a = R.arrival; mid = q(0, 0)

@@ -2540,6 +2540,20 @@
 ],
 "radius": 204.1
 },
+"ARGWtSunkBarge": {
+"triangles": 9588,
+"sheets": [
+"WreckTimber\\WtIron",
+"WreckTimber\\WtSalt"
+],
+"middle": [
+14.2,
+-16.7,
+73.1
+],
+"radius": 636.4,
+"big": true
+},
 "ARGWtWalk1": {
 "triangles": 14054,
 "sheets": [

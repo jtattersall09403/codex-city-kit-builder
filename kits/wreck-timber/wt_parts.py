@@ -447,8 +447,8 @@ def flue(P, h=1.2, r=.10, hat=True):
     return m
 
 
-def cask(P, l=5.4, r=2.0, staves=24, door=True, upright=False, only_in=False, vault=False):
-    """A cask as a house, lying along x with its bilge on the ground at z = 0 (sunk by .25), a door in the +x head. only_in: the room within; vault: the lower third is left for a floor. Returns the Mesh; the floor is at .30."""
+def cask(P, l=5.4, r=2.0, staves=24, door=True, only_in=False):
+    """A cask as a house, lying along x with its bilge on the ground at z = 0 (sunk by .25), a door in the +x head. only_in: the room within. Returns the Mesh; the floor is at .30."""
     m = Mesh(); X = np.linspace(-l/2, l/2, 9); R = lambda x: r*(1-.13*(2*x/l)**2); W = P.hull; g = np.random.default_rng(3); c = r-.25; k = W.metres
     for i in range(staves):
         a0, a1 = i*math.tau/staves-.0005, (i+1)*math.tau/staves+.0005; row, u0, t = f'board{i % 4}', g.random(), g.uniform(.72, 1.06)*P.tone; am = (a0+a1)/2

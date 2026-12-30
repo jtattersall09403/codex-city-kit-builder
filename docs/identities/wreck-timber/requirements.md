@@ -90,3 +90,19 @@ Asked by one place, and nothing else will use them:
 | Camp under hung boats | smugglers | outlaw-camp-36-m80 |
 | Working beach: nets, racks, boats, jetty | families | acra-tiin, olvani, natai, homestead-29-m88 |
 | Mooring and plank street | freebooters | yulca, outlaw-camp-38-m77 |
+
+## What the scenes cover
+
+Five scenes use 55 of the 55 parts, which is all of them. The cask lies on its side here; the one that stands upright, three floors high, is Salaxul's alone and is left for it.
+
+| Scene | Parts | Its rooms |
+|---|---|---|
+| The keel beach | 1, 11, 13, 14, 15, 17, 18, 19, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 36, 37, 38, 39, 42, 43, 44, 45, 46, 48, 49, 53, 55 | KeelHouse, CaskShop |
+| The freebooters' berth | 2, 5, 11, 12, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25, 26, 30, 31, 32, 34, 39, 41, 44, 45, 46, 47, 48, 49, 50, 53, 55 | ShipHall |
+| The hung boats | 9, 11, 12, 16, 17, 19, 23, 26, 30, 31, 32, 34, 35, 39, 44, 45, 48, 50, 51, 53, 55 | HulkHold |
+| The sawn street | 6, 7, 8, 15, 17, 18, 19, 21, 22, 23, 24, 25, 28, 29, 30, 31, 33, 39, 41, 42, 44, 45, 46, 48, 49, 50, 55 | SawnStore, SternHouse |
+| The broken ship | 3, 4, 10, 16, 19, 20, 21, 24, 26, 30, 31, 39, 40, 41, 44, 45, 47, 51, 52, 53, 54 | BrokenHold |
+
+## Six places from the same parts
+
+Their outlines are in `kits/wreck-timber/USE.md`: keels in a row (Acra-Tiin), a tall ship in a cradle (Alten Corimont), a chain of hulks (Marque Landing), stacked sterns (Seafalls), a stern on runners (Capstan House), and a comb of ribs in the sea (the Salt Heron).

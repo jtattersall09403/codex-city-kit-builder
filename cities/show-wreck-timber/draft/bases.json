@@ -2171,6 +2171,18 @@
    1011
   ]
  },
+ "ARGWtSunkBarge": {
+  "model": "Argonia\\WreckTimber\\ARGWtSunkBarge.nif",
+  "sig": "STAT",
+  "obnd": [
+   -589,
+   -187,
+   -40,
+   618,
+   154,
+   186
+  ]
+ },
  "ARGWtWreckLid": {
   "model": "Argonia\\WreckTimber\\ARGWtWreckLid.nif",
   "sig": "DOOR",

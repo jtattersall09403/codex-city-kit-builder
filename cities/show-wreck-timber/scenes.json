@@ -138,7 +138,39 @@
     "natai",
     "homestead-29-m88"
    ],
-   "covers": []
+   "covers": [
+    "upturned hull as a house, three sizes",
+    "open boats and punts, afloat or drawn up",
+    "plinth of ballast, sand or posts under a hull",
+    "door in a round flank, with cheeks and a hood",
+    "plank door and iron",
+    "stern lights, side lights and ports",
+    "smoke hatch and stovepipe",
+    "mast: whole, leaning, or a stump",
+    "figurehead",
+    "name board cut and painted",
+    "plank walk with a rope rail, and its steps",
+    "jetty of masts and piles",
+    "capstan with its bars and rope",
+    "slip of logs, runners, and a cradle of props",
+    "anchor, with chain or cable",
+    "coils of heavy cable",
+    "nets slung between masts, spread or hung",
+    "patched sailcloth: awning, wall, tent",
+    "fish rack and smoke",
+    "cask as a house, lying and standing",
+    "barrel vault of staves",
+    "lining, ribs, beams and knees of any hull",
+    "loft or deck slung in a hull",
+    "ship's fittings fixed to what is now the ceiling",
+    "built bunk",
+    "hammock",
+    "ship's stove with a pipe",
+    "fiddled shelf and locker sized to its goods",
+    "bar or counter of hatch covers",
+    "sailors' shrine: knotted cords, cup, small figurehead",
+    "two peoples' sets: tar and red sail; salt grey and blue"
+   ]
   },
   {
    "id": "freebooters-berth",
@@ -164,20 +196,6 @@
    ],
    "hour": "dusk",
    "views": [
-    {
-     "name": "from the plank street",
-     "eye": [
-      155.0,
-      -14,
-      3.0
-     ],
-     "look": [
-      178.0,
-      -1,
-      5.0
-     ],
-     "lens": 22
-    },
     {
      "name": "at the opened side",
      "eye": [
@@ -253,14 +271,14 @@
      "name": "towards the cabin",
      "room": "ShipHall",
      "eye": [
-      8.9,
-      0.6,
+      7.3,
+      0.9,
       3.0
      ],
      "look": [
       -7,
-      -0.2,
-      3.6
+      -0.6,
+      3.5
      ],
      "lens": 18
     },
@@ -293,6 +311,20 @@
       2.0
      ],
      "lens": 15
+    },
+    {
+     "name": "from the plank street",
+     "eye": [
+      155.0,
+      -14,
+      3.0
+     ],
+     "look": [
+      178.0,
+      -1,
+      5.0
+     ],
+     "lens": 22
     }
    ],
    "stands_for": [
@@ -304,7 +336,38 @@
     "khariton",
     "soulrest"
    ],
-   "covers": []
+   "covers": [
+    "whole ship standing upright, decks on",
+    "stern as a house, with its window front",
+    "open boats and punts, afloat or drawn up",
+    "ribs in rows, with sailcloth and reed for a roof",
+    "plank door and iron",
+    "deck hatch and ladder below",
+    "stern lights, side lights and ports",
+    "mast: whole, leaning, or a stump",
+    "yard with a furled or hanging sail",
+    "shrouds that can be climbed",
+    "crow's nest",
+    "masthead lamp and stern lantern",
+    "figurehead",
+    "name board cut and painted",
+    "plank walk with a rope rail, and its steps",
+    "anchor, with chain or cable",
+    "coils of heavy cable",
+    "mooring post and chain from hull to hull",
+    "patched sailcloth: awning, wall, tent",
+    "lining, ribs, beams and knees of any hull",
+    "bulkhead with a door",
+    "built bunk",
+    "hammock",
+    "ship's stove with a pipe",
+    "chart table and captain's chest place",
+    "fiddled shelf and locker sized to its goods",
+    "bar or counter of hatch covers",
+    "rack for cutlasses, axes and harpoons",
+    "sailors' shrine: knotted cords, cup, small figurehead",
+    "two peoples' sets: tar and red sail; salt grey and blue"
+   ]
   },
   {
    "id": "hung-boats",
@@ -439,7 +502,29 @@
     "imperial-ruin-18-m112",
     "kothringi-ruin-m17-m86"
    ],
-   "covers": []
+   "covers": [
+    "boat hung keel up on ropes",
+    "open boats and punts, afloat or drawn up",
+    "ribs in rows, with sailcloth and reed for a roof",
+    "deck hatch and ladder below",
+    "stern lights, side lights and ports",
+    "mast: whole, leaning, or a stump",
+    "masthead lamp and stern lantern",
+    "plank walk with a rope rail, and its steps",
+    "anchor, with chain or cable",
+    "coils of heavy cable",
+    "mooring post and chain from hull to hull",
+    "patched sailcloth: awning, wall, tent",
+    "driftwood frame lashed with net rope",
+    "lining, ribs, beams and knees of any hull",
+    "built bunk",
+    "hammock",
+    "fiddled shelf and locker sized to its goods",
+    "rack for cutlasses, axes and harpoons",
+    "irons on a rail; cage of a hulk",
+    "sailors' shrine: knotted cords, cup, small figurehead",
+    "two peoples' sets: tar and red sail; salt grey and blue"
+   ]
   },
   {
    "id": "sawn-street",
@@ -461,7 +546,7 @@
    "start": [
     547.0,
     -12,
-    3.3,
+    1.65,
     0
    ],
    "hour": "day",
@@ -605,7 +690,35 @@
     "outpost-m15-m112",
     "ka-asei"
    ],
-   "covers": []
+   "covers": [
+    "bow as a house or a forge",
+    "cut face, planked and glazed, with a door",
+    "cabin alone, on runners, posts or a fork",
+    "plank door and iron",
+    "stern lights, side lights and ports",
+    "smoke hatch and stovepipe",
+    "mast: whole, leaning, or a stump",
+    "shrouds that can be climbed",
+    "crow's nest",
+    "masthead lamp and stern lantern",
+    "figurehead",
+    "name board cut and painted",
+    "capstan with its bars and rope",
+    "slip of logs, runners, and a cradle of props",
+    "anchor, with chain or cable",
+    "coils of heavy cable",
+    "nets slung between masts, spread or hung",
+    "lining, ribs, beams and knees of any hull",
+    "bulkhead with a door",
+    "loft or deck slung in a hull",
+    "built bunk",
+    "hammock",
+    "ship's stove with a pipe",
+    "fiddled shelf and locker sized to its goods",
+    "bar or counter of hatch covers",
+    "rack for cutlasses, axes and harpoons",
+    "two peoples' sets: tar and red sail; salt grey and blue"
+   ]
   },
   {
    "id": "broken-ship",
@@ -776,7 +889,29 @@
     "southwatch-keep",
     "echo-deep"
    ],
-   "covers": []
+   "covers": [
+    "hull stripped to ribs and keel",
+    "broken hull: in halves, on her side, on her bow, down a slope",
+    "sunken flat barge with a broken deck",
+    "deck hatch and ladder below",
+    "mast: whole, leaning, or a stump",
+    "yard with a furled or hanging sail",
+    "shrouds that can be climbed",
+    "figurehead",
+    "plank walk with a rope rail, and its steps",
+    "anchor, with chain or cable",
+    "coils of heavy cable",
+    "lining, ribs, beams and knees of any hull",
+    "sloping or flooded hold, bulkheads broken",
+    "bulkhead with a door",
+    "built bunk",
+    "hammock",
+    "chart table and captain's chest place",
+    "irons on a rail; cage of a hulk",
+    "jammed cargo, ballast, sand that has come in",
+    "sailors' shrine: knotted cords, cup, small figurehead",
+    "weed, mussels and worm on what has been under water"
+   ]
   }
  ]
 }

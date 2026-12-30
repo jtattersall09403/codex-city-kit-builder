@@ -135,10 +135,11 @@
 {"id": "broken-ship/14-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [49882.0, 854.0, -21.0], "turn": -0.8, "scale": 1.0, "what": "planks and frames in the sand"}
 {"id": "broken-ship/15-Flotsam", "key": "ARGWtFlotsam", "section": "broken-ship", "pos": [50470.0, 980.0, 63.7], "turn": -2.1, "scale": 1.0, "what": "planks and frames in the sand"}
 {"id": "broken-ship/16-WreckRigging", "key": "ARGWtWreckRigging", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "what is left of her rigging, and weed"}
-{"id": "broken-ship/17-WreckLid", "key": "ARGWtWreckLid", "section": "broken-ship", "pos": [50773.8, 509.1, 600.7], "turn": -0.22, "scale": 1.0, "what": "the fore hatch, down into the hold"}
-{"id": "broken-ship/18-Scavengers", "key": "ARGWtScavengers", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the scavengers' ramp to her deck"}
-{"id": "broken-ship/19-RampHead", "key": "ARGWtRampHead", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "RampHead"}
-{"id": "broken-ship/20-WreckPost", "key": "ARGWtWreckPost", "section": "broken-ship", "pos": [52122.0, 28.0, 70.0], "turn": -0.4, "scale": 1.0, "what": "WreckPost"}
-{"id": "broken-ship/21-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 26.9], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
-{"id": "broken-ship/22-WreckAnchor", "key": "ARGWtWreckAnchor", "section": "broken-ship", "pos": [49945.0, -378.0, -74.6], "turn": -1.0, "scale": 1.0, "what": "WreckAnchor"}
-{"id": "broken-ship/23-WreckFire", "key": "ARGWtWreckFire", "section": "broken-ship", "pos": [51800.0, -154.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "WreckFire"}
+{"id": "broken-ship/17-SunkBarge", "key": "ARGWtSunkBarge", "section": "broken-ship", "pos": [49070.0, -1190.0, -156.2], "turn": -0.5, "scale": 1.0, "what": "an old flat barge on the bottom beside her"}
+{"id": "broken-ship/18-WreckLid", "key": "ARGWtWreckLid", "section": "broken-ship", "pos": [50773.8, 509.1, 600.7], "turn": -0.22, "scale": 1.0, "what": "the fore hatch, down into the hold"}
+{"id": "broken-ship/19-Scavengers", "key": "ARGWtScavengers", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "the scavengers' ramp to her deck"}
+{"id": "broken-ship/20-RampHead", "key": "ARGWtRampHead", "section": "broken-ship", "pos": [50400.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0, "what": "RampHead"}
+{"id": "broken-ship/21-WreckPost", "key": "ARGWtWreckPost", "section": "broken-ship", "pos": [52122.0, 28.0, 70.0], "turn": -0.4, "scale": 1.0, "what": "WreckPost"}
+{"id": "broken-ship/22-WreckCoil", "key": "ARGWtWreckCoil", "section": "broken-ship", "pos": [51324.0, -63.0, 26.9], "turn": -0.0, "scale": 1.0, "what": "WreckCoil"}
+{"id": "broken-ship/23-WreckAnchor", "key": "ARGWtWreckAnchor", "section": "broken-ship", "pos": [49945.0, -378.0, -74.6], "turn": -1.0, "scale": 1.0, "what": "WreckAnchor"}
+{"id": "broken-ship/24-WreckFire", "key": "ARGWtWreckFire", "section": "broken-ship", "pos": [51800.0, -154.0, 70.0], "turn": -0.0, "scale": 1.0, "what": "WreckFire"}
