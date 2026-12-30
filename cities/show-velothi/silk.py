@@ -153,13 +153,17 @@ def green():
         turn = rng.uniform(0,6)
         # Limit the spread of the understory at the ribs and put the
         # large palm crowns outside the high wall and clear of the corner.
-        if kind in ("palm", "tree", "banana"):
+        if kind in ("tallpalm", "tree", "banana"):
             if max(abs(x),abs(y)) < 21+.63*h or math.hypot(x-27.4,y-29.4) < 8:
                 return
         elif 1.8 < x < 10.2 and -31 < y < -20:
             if not 5.37 < x < 7.48:
                 return
             h = min(h, .93)
+        if kind=="fern" and h>1.3:
+            kind="leafy"
+        if kind in ("reed","flowering"):
+            h=max(h,.71)
         s.plants.append(dict(id=f"thicket-{len(s.plants)}",kind=kind,turn=turn,
                              at=[70*(x+520),70*(y+130),70*(s.g(x,y)-.09)],tall=h))
     for i in range(124):
@@ -170,7 +174,8 @@ def green():
             continue
         if min(math.hypot(x-u,y-v) for u,v in [(-36,-20),(29,31),(16,-16)]) < 9:
             continue
-        plant(x,y,("tree","banana","palm")[i%3],rng.uniform(5.,16.))
+        kind,lo,hi=(("tree",5.,13.),("banana",5.,10.),("tallpalm",6.,16.))[i%3]
+        plant(x,y,kind,rng.uniform(lo,hi))
     for i in range(110):
         x,y= rng.uniform(-13,11),rng.uniform(-34,-20.9)
         if -7<x<3 and y>-28 or abs(x)<2.45 or -12<x<-7.65:

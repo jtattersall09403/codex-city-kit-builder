@@ -8,19 +8,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.3872,
-   0.3476,
-   0.3135
+   0.44110000000000005,
+   0.4037,
+   0.3839
   ],
   "down": [
-   0.2816,
-   0.2528,
-   0.22799999999999998
+   0.32080000000000003,
+   0.2936,
+   0.2792
   ],
   "sides": [
-   0.352,
-   0.316,
-   0.285
+   0.401,
+   0.367,
+   0.349
   ]
  },
  "haze": 0.009,
@@ -1077,6 +1077,20 @@
   {
    "id": "velothi/131df481773b5da7",
    "mesh": "ARGVsCrossingTiles",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/35acf67630bc673a",
+   "mesh": "ARGVsProcessionWay",
    "type": "STAT",
    "slot": null,
    "position": [

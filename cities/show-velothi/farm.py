@@ -65,13 +65,13 @@ def fields(pad):
                 continue
             u,v=x+rng.uniform(-.15,.15),y+rng.uniform(-.14,.14)
             if pad.distance(Point(u,v))>.87:
-                plant("rice",u,v,rng.uniform(.72,1.21))
+                plant("rice",u,v,rng.uniform(.72,1.10))
     for j in range(185):
         a=rng.uniform(0,2*P)
         d=rng.uniform(27,36)
         x,y=d*math.cos(a),d*math.sin(a)
         if pad.distance(Point(x,y))>3:
-            k,lo,hi=[("palm",6,11),("banana",4,9),("tree",9,17),("fern",1.3,3.3),("flowering",1,3.5)][j%5]
+            k,lo,hi=[("tallpalm",6,11),("banana",4.2,9),("tree",9,13),("fern",.56,1.3),("flowering",1,3.4)][j%5]
             plant(k,x,y,rng.uniform(lo,hi))
     for j in range(65):
         q=pad.exterior.interpolate(rng.uniform(0,pad.length))

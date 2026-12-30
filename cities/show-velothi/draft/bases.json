@@ -1187,8 +1187,8 @@
    304
   ]
  },
- "ARGVsReturnFern0": {
-  "model": "Argonia\\Velothi\\ARGVsReturnFern0.nif",
+ "ARGVsReturnWallSpill0": {
+  "model": "Argonia\\Velothi\\ARGVsReturnWallSpill0.nif",
   "sig": "STAT",
   "obnd": [
    -42,
@@ -1199,8 +1199,8 @@
    4
   ]
  },
- "ARGVsReturnFern1": {
-  "model": "Argonia\\Velothi\\ARGVsReturnFern1.nif",
+ "ARGVsReturnWallSpill1": {
+  "model": "Argonia\\Velothi\\ARGVsReturnWallSpill1.nif",
   "sig": "STAT",
   "obnd": [
    -54,
@@ -1211,8 +1211,8 @@
    4
   ]
  },
- "ARGVsReturnFern2": {
-  "model": "Argonia\\Velothi\\ARGVsReturnFern2.nif",
+ "ARGVsReturnWallSpill2": {
+  "model": "Argonia\\Velothi\\ARGVsReturnWallSpill2.nif",
   "sig": "STAT",
   "obnd": [
    -58,
@@ -1223,8 +1223,8 @@
    7
   ]
  },
- "ARGVsReturnFern3": {
-  "model": "Argonia\\Velothi\\ARGVsReturnFern3.nif",
+ "ARGVsReturnWallSpill3": {
+  "model": "Argonia\\Velothi\\ARGVsReturnWallSpill3.nif",
   "sig": "STAT",
   "obnd": [
    -46,
@@ -1235,8 +1235,8 @@
    4
   ]
  },
- "ARGVsReturnFern4": {
-  "model": "Argonia\\Velothi\\ARGVsReturnFern4.nif",
+ "ARGVsReturnWallSpill4": {
+  "model": "Argonia\\Velothi\\ARGVsReturnWallSpill4.nif",
   "sig": "STAT",
   "obnd": [
    -39,
@@ -1247,8 +1247,8 @@
    5
   ]
  },
- "ARGVsReturnFern5": {
-  "model": "Argonia\\Velothi\\ARGVsReturnFern5.nif",
+ "ARGVsReturnWallSpill5": {
+  "model": "Argonia\\Velothi\\ARGVsReturnWallSpill5.nif",
   "sig": "STAT",
   "obnd": [
    -96,
@@ -3503,8 +3503,8 @@
    96
   ]
  },
- "ARGVsSillFern": {
-  "model": "Argonia\\Velothi\\ARGVsSillFern.nif",
+ "ARGVsSillSpill": {
+  "model": "Argonia\\Velothi\\ARGVsSillSpill.nif",
   "sig": "STAT",
   "obnd": [
    -125,
@@ -3683,8 +3683,8 @@
    41
   ]
  },
- "ARGVsBankIvy0": {
-  "model": "Argonia\\Velothi\\ARGVsBankIvy0.nif",
+ "ARGVsBankClimber0": {
+  "model": "Argonia\\Velothi\\ARGVsBankClimber0.nif",
   "sig": "STAT",
   "obnd": [
    -17,
@@ -3827,8 +3827,8 @@
    39
   ]
  },
- "ARGVsBankIvy1": {
-  "model": "Argonia\\Velothi\\ARGVsBankIvy1.nif",
+ "ARGVsBankClimber1": {
+  "model": "Argonia\\Velothi\\ARGVsBankClimber1.nif",
   "sig": "STAT",
   "obnd": [
    -19,
@@ -4528,7 +4528,7 @@
   "sig": "STAT",
   "obnd": [
    -75,
-   -25,
+   -31,
    -123,
    75,
    26,
@@ -4679,12 +4679,24 @@
    2
   ]
  },
+ "ARGVsProcessionWay": {
+  "model": "Argonia\\Velothi\\ARGVsProcessionWay.nif",
+  "sig": "STAT",
+  "obnd": [
+   -280,
+   -280,
+   -1,
+   280,
+   280,
+   1
+  ]
+ },
  "ARGVsDralasFringe": {
   "model": "Argonia\\Velothi\\ARGVsDralasFringe.nif",
   "sig": "STAT",
   "obnd": [
    -32,
-   -16,
+   -20,
    -42,
    33,
    3,
@@ -4827,12 +4839,12 @@
   "model": "Argonia\\Velothi\\ARGVsPackingSilk.nif",
   "sig": "STAT",
   "obnd": [
-   -32,
-   -22,
-   0,
+   -46,
+   -26,
+   -1,
    32,
-   22,
-   5
+   26,
+   15
   ]
  },
  "ARGVsFarmHouseCover": {

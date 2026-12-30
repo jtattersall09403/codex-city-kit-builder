@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 30 December 2026, after 22:27 UTC
+## Current sitting, 30 December 2026, after 22:44 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The previous export ba5ac712 predates the higher bar. Main is merged through 9f7c1273. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 688 files of the earlier 9f2a7216 snapshot at export 1dedfbd1. Main is merged through dda02080. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -15,7 +15,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
 | ash-street | 86 | 87.08 | 12 | short | C3 · Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges. |
 | AshWalk | 82 | 82.82 | 11 | short | C2 · Only part of the case is visible and it sits isolated from any sacks or loose finds. |
-| Founders | 90 | 91.33 | 12 | short | C1 · The textile lies flat under the rear case. Bare paving around the nearer case lacks the study’s pooled folds and scattered small objects. Closed lids and preview geometry are exempt. |
+| Founders | 92 | 92.58 | 12 | short | C1 · The cloth lies almost flat between cases. The study has deep pooled folds and small valuables strewn onto the paving beside the nearer case. Lids and preview geometry are exempt. |
 | netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
 | FarmHouse | 51 | 49.58 | 12 | short | C4 · The study has storage with layered wicker rims, lids and folded fabric with visible repairs. Our table has little beyond wood grain. |
 | CalfShed | 61 | 58.00 | 12 | short | C4 · The study gives the sack gathered folds, a slumped base and rough cloth. Here the stiff sack and regular weave lose almost all surface relief. |
@@ -26,7 +26,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Continue here
 
-Keep the passed High Doors rooms and BarredHall. Finish the Dralas exterior first, then revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
+Keep the passed High Doors rooms and BarredHall. Start from the lowest squares in Founders, then revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
 
 Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the seven shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the bank and votive cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
 
@@ -108,8 +108,10 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Review copy, 22:31 UTC
+## Checkpoint at 22:44 UTC
 
-All five exteriors and twelve rooms were rebuilt together, including the Dralas changes. This copy is for the owner's review while fourteen studies remain short. HighHome, HarnessHall and BarredHall pass. The most recent Dralas reading found persistent wedges in the rubble and light lost on the bowl. The farm and silk courts still have the largest deficits.
+The owner wants all scenes for review even where the art is short. Three pass and fourteen remain below the bar. Founders rose from 90 / 91.33 to 92 / 92.58 with new folded silk, fan paving and three more inspection angles. Its packing cloth and paving still need work. Keep the near case usable and any spilled jewellery individually takeable. Recheck the detail around the studs and vary the bronze casts by family. Netch Farm and Silk Courts still have the weakest readings.
 
-There are 544 models, 110 far models and 34 texture files. The busiest 25 squares have 247,113 triangles, 13 joined draws, 12 sheets and three lights. The heaviest standard view has 228,203 triangles. All 119 tests pass. Every room and 5,940 outside samples returned zero walk faults. The shared walk printed its runtime warning about subtracting non-finite distances. Only the fourteen short readings block the handover check. Match this commit with made_at in the separate export manifest before opening the review copy.
+This build has 545 models, 110 far models and 34 texture files. The busiest 25 squares have 247,120 triangles, 13 joined draws, 12 sheets and three lights. The heaviest standard view has 228,206 triangles. All 119 tests pass. The plant sizes now follow the generator ranges. The registration check, previously 371 faults, passes. All walks returned zero faults, with the shared warning about subtraction of nonfinite distances. Only the fourteen short readings block handover.
+
+For the separate export use the source hash in manifest.json. Run `python tools/export.py take show-velothi <source-hash> <fresh-Data-directory>` in a clean Git environment. In this workspace a GIT_ALTERNATE_OBJECT_DIRECTORIES pointing into the older partial checkout caused the temporary fetch to fail and the tool to report the export missing. With that variable unset for take, the standard importer verified every file.

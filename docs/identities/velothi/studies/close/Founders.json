@@ -2,16 +2,22 @@
  "leave": "Keep the vault closed except for the return to the wet landing. The robbers deliberately shut both cases on their loot. Chests, urns, dishes and helmet use measured held previews. Their position and number count, the preview geometry does not.",
  "study_sha": "1eeabf4bf3dde949acb6ba03d3bbf3f8ed4c98f77b4f095fdcb44721db0e30b7",
  "renders": [
-  "ledgeash-street-1.jpg",
-  "ledgeash-street-2.jpg"
+  "Founders-pass93-1.jpg",
+  "Founders-pass93-2.jpg",
+  "Founders-pass93-3.jpg",
+  "Founders-pass93-4.jpg",
+  "Founders-pass93-5.jpg"
  ],
  "renders_sha": [
-  "9ae39a7e7cd801543142cfad1488faedacc5c9d3f07b579adf3330bf93f2e9c5",
-  "1eb2960e046165f08bb4df78570232cc9451c785ca43f7207039ff000c1d2751"
+  "e642eb2848aeb0fb2ecb733dcfcae3cddc643e1ed50bea6d400d93e727651ad9",
+  "6c8e4fa3227ac37cfdb1bdc49cc319d3607cae8f1bdc28f6a93d19ec28e3f0d4",
+  "92b09d7866de56f09540c5511ee3a1447722ddc14e40c678670ed67b052a4d0f",
+  "47f785557ba0045aa06e286d02023cf0026f961a964aad628d679a3005a10e24",
+  "37ba60810188f9ba7203d6f51cdfdd8615eef8fc0766194544723904ba74009d"
  ],
  "whole": {
-  "score": 90,
-  "says": "The floor beside the cases and the lower left niche look sparse. Repeated gloss on the paving and even colour across cloth folds leave little trace of use."
+  "score": 92,
+  "says": "The ribs, bundled piers and altar frame have ample relief. The two matching cloths show little surface wear, the paired cases stand on nearly bare paving and the shelves repeat the same vessel groups."
  },
  "squares": [
   {
@@ -24,8 +30,8 @@
     3.8
    ],
    "render": 1,
-   "there": "Stepped arch mouldings meet a fan capital beneath a gold and green band.",
-   "says": "The depth of the mouldings and layered capital matches the study’s worked stone.",
+   "there": "Recessed arch with multiple mouldings and bronze waves meeting a fan capital",
+   "says": "Layered arch stones and patina on the bronze carry comparable detail.",
    "score": 97
   },
   {
@@ -38,9 +44,9 @@
     3.65
    ],
    "render": 1,
-   "there": "Fluted ribs cross courses of uneven masonry and bands of carved leaves.",
-   "says": "The relief of the leaves and the joints across the ribs give the dome comparable depth.",
-   "score": 98
+   "there": "Jointed ribs, shell bands and uneven block courses",
+   "says": "The shell carving and occasional stains between courses add detail beyond the study.",
+   "score": 100
   },
   {
    "square": "A3",
@@ -52,8 +58,8 @@
     3.4
    ],
    "render": 1,
-   "there": "A hanging chain supports nested pointed frames around a red core with looped tracery.",
-   "says": "The layered rays and fine metal loops are as elaborate as the patterned panes.",
+   "there": "Chain and open pointed rays around a caged red globe",
+   "says": "The multiple layers of spokes around the pierced cage equal the intricacy of the pane scrolls.",
    "score": 96
   },
   {
@@ -66,9 +72,9 @@
     4
    ],
    "render": 1,
-   "there": "A segmented cornice turns above the arch into a shell capital.",
-   "says": "The layered bands and cut joints are as distinct as the study’s projecting corners.",
-   "score": 96
+   "there": "Patinated bands over a stepped arch and bundled pier",
+   "says": "Deeply cut mouldings and fluted pier head balance the smoother arch faces.",
+   "score": 97
   },
   {
    "square": "B1",
@@ -80,23 +86,23 @@
     7
    ],
    "render": 2,
-   "there": "A ring pull and riveted radial straps sit inside an arch engraved with webs.",
-   "says": "The door’s fittings and incised surround give the closed return comparable detail. The passage beyond is deliberately omitted.",
+   "there": "Web incisions around a recessed green door with ring and radial straps",
+   "says": "The framed strapwork, weathered grain and etched surround are as intricate as the study entrance. The closed return is intentional.",
    "score": 97
   },
   {
    "square": "B2",
    "shows": "Two oval bays of graduated lidded urns on three levels and a caged pendant",
    "ours": [
+    0.7,
     0,
-    3.35,
-    4.2,
-    7.5
+    9.5,
+    9.5
    ],
-   "render": 1,
-   "there": "Two shelves of urns with small offerings, brackets and pale overhanging cloth.",
-   "says": "The lower left shelf has a conspicuous empty stretch to the right of the large vessel. The study varies the urn sizes to fill the shelf.",
-   "score": 86
+   "render": 5,
+   "there": "Two tiers with three lidded vessels above and four vessels below, with bowls, cups and bundles",
+   "says": "The depth of the shelf brackets and smaller offerings make up for the wider spaces between urns.",
+   "score": 95
   },
   {
    "square": "B3",
@@ -108,9 +114,9 @@
     6.6
    ],
    "render": 1,
-   "there": "A torn red cloth hangs above seven carved tablets between two gold cages.",
-   "says": "The fabric lacks faded patches around the tears and the red lamp panes lack the study’s mottled translucency.",
-   "score": 89
+   "there": "Seven relief tablets under ragged folded fabric flanked by red lamps",
+   "says": "The tablets have deep relief but the fabric lacks the study’s fading near the tears and the lamp panes have little internal texture.",
+   "score": 91
   },
   {
    "square": "B4",
@@ -122,23 +128,23 @@
     6.55
    ],
    "render": 2,
-   "there": "Two rows of urns in each bay with cups and offerings along the ledges.",
-   "says": "The upper rows repeat the same three urn heights and spacing across both bays. The study varies the groupings more.",
-   "score": 93
+   "there": "Twin bays of vessels, cups and offerings with carved pier between",
+   "says": "Both bays duplicate the same high central urn above and large handled vessel at lower right. The study varies the heights and grouping between bays.",
+   "score": 90
   },
   {
    "square": "C1",
    "shows": "Open engraved chests with hanging beads, bunched cloth, fallen vessel and spilled coins",
    "ours": [
-    0,
-    6.4,
-    3.2,
-    9
+    2,
+    3,
+    7.4,
+    9.6
    ],
-   "render": 1,
-   "there": "Two closed cases flank a flat textile with a helmet beside the rear case.",
-   "says": "The textile lies flat under the rear case. Bare paving around the nearer case lacks the study’s pooled folds and scattered small objects. Closed lids and preview geometry are exempt.",
-   "score": 78
+   "render": 3,
+   "there": "Two shut cases with a patterned textile between them and helmet at right",
+   "says": "The cloth lies almost flat between cases. The study has deep pooled folds and small valuables strewn onto the paving beside the nearer case. Lids and preview geometry are exempt.",
+   "score": 80
   },
   {
    "square": "C2",
@@ -150,23 +156,23 @@
     10
    ],
    "render": 2,
-   "there": "A chipped slab with raised bronze arcs and small votives set beside a bowl.",
-   "says": "Broad cuts along the lip lack the smaller pits and abrasions that break up the study’s worn edge.",
-   "score": 92
+   "there": "Deeply chipped altar corner above raised waves, dishes and offerings",
+   "says": "The study breaks up the broad chips with finer pitting and scuffs along the slab lip.",
+   "score": 94
   },
   {
    "square": "C3",
    "shows": "Tied rolls and leafy offerings over a worn patterned runner falling down the altar face",
    "ours": [
-    4.22,
-    5.8,
-    5.95,
-    8.73
+    2.7,
+    4,
+    7,
+    10
    ],
-   "render": 1,
-   "there": "Tied rolls lie behind a studded runner with folds, torn patches and long fringe.",
-   "says": "The runner keeps an even colour over the fold and around the studs where the study shows rubbed fibres and fading.",
-   "score": 90
+   "render": 4,
+   "there": "Studded pleated runner with holes and loose twisted cords beneath tied rolls",
+   "says": "Pleats and fringe have depth, but the broad faces show little weave or abrasion around the studs and tears.",
+   "score": 89
   },
   {
    "square": "C4",
@@ -178,10 +184,10 @@
     9.8
    ],
    "render": 1,
-   "there": "Regular rectangular paving surrounds a layered inlaid ring below stepped ledges.",
-   "says": "The slabs repeat a rippled sheen and straight seams. The study has individually chipped corners and scuffs along the walking surface.",
-   "score": 84
+   "there": "Curved band of carved fans edged in mosaic, paving and low stepped plinth",
+   "says": "The study’s slabs have chipped corners and distinct rubbed patches. The same rippled texture crosses successive slabs here and the joints look flat.",
+   "score": 85
   }
  ],
- "whole_sha": "e7ad895b8420691b3083f1353e68ef8a30e7ce8d817b9838b2792b2c56fe438c"
+ "whole_sha": "f3dcf46a10072ef897d38e5806c8858f3c319c2865bbd70d66bb1e0367900635"
 }

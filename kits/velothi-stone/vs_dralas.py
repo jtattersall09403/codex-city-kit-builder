@@ -281,6 +281,18 @@ def cloth(runner=False, w=1.54, h=1.67):
             b=.58*p[0,j+1]+.42*p[1,j+1]
             tube(m,ROPE.mat,[a,(a+b)*.5+[0,-.014,0],b],.0036,3,
                  col=(1.62,1.11,.58) if j%6 else (1.15,.26,.21))
+        if runner or w>=1.2:
+            # The silk has slipped on the second and fourth pins. The
+            # cascade starts below the fixed selvage and loosens at the hem.
+            fan=np.sin(4*math.pi*u)**2
+            slack=np.sin(math.pi*u)*np.sin(8*t+6*u)
+            p[:,:,2]-=(.021 if runner else .071)*fan*(1-t)
+            p[:,:,1]-=gather*(.031 if runner else .072)*(1+slack+.38*np.sin(55*u-13*t))
+            p[:,:,0]+=(.039 if runner else .063)*t*slack
+            # Worn, unevenly bleached patches over the ridges.
+            dye=.55+.17*np.sin(31*u+11*t)+.21*np.cos(16*t-9*u)+.19*wear
+            tint*=dye[...,None]*[.79,.71,.82]
+            tint+=np.clip((abrasion+.38*wear-.59),0,1)[...,None]*[.19,.18,.24]
         m.grid(CLOTH,p,uv,tint,True,flip=True)
         P,U,C,N=m.parts[CLOTH].pop()
         # Use the same diagonal as the flipped grid so every filament
@@ -383,6 +395,18 @@ def cloth(runner=False, w=1.54, h=1.67):
                     b=a+np.array([.032*math.cos(j+i),-.039,-.133-.026*(i*j%7)])
                     path=[a,a*.66+b*.34+[.011,-.016,0],a*.24+b*.76+[-.017,0,0],b]
                     tube(m,ROPE.mat,path,[.005,.004,.003,.0009],4,col=(1.23,.65,.38))
+        if runner or w>=1.2:
+            # The silk has slipped on the second and fourth pins. The
+            # cascade starts below the fixed selvage and loosens at the hem.
+            fan=np.sin(4*math.pi*u)**2
+            slack=np.sin(math.pi*u)*np.sin(8*t+6*u)
+            p[:,:,2]-=(.021 if runner else .071)*fan*(1-t)
+            p[:,:,1]-=gather*(.031 if runner else .072)*(1+slack+.38*np.sin(55*u-13*t))
+            p[:,:,0]+=(.039 if runner else .063)*t*slack
+            # Worn, unevenly bleached patches over the ridges.
+            dye=.55+.17*np.sin(31*u+11*t)+.21*np.cos(16*t-9*u)+.19*wear
+            tint*=dye[...,None]*[.79,.71,.82]
+            tint+=np.clip((abrasion+.38*wear-.59),0,1)[...,None]*[.19,.18,.24]
         m.grid(CLOTH,p,uv,tint,True,flip=True)
         P,U,C,N=m.parts[CLOTH].pop()
         centre=P.mean(axis=1)
@@ -482,4 +506,56 @@ def wrap(width=.84, length=.55):
     m.grid(CLOTH,p,uv,(.61+.09*np.sin(35*x+11*y))[...,None]*[1.,.91,.85])
     for hem in [p[0],p[-1]]:
         tube(m,METAL,hem,.004,4,.87)
+    # The robbers pushed the loose folds to the far side, away
+    # from the measured space they use for sorting the fittings.
+    u,v=np.meshgrid(np.linspace(0,1,53),np.linspace(0,1,23))
+    ripple=np.sin(27*u+4*v+.92*np.sin(12*v-7*u))
+    roll=np.sin(math.pi*v)**.75
+    z=.006+roll*(.095+.071*ripple+.033*np.cos(41*u-14*v))
+    x=-.394-.26*v+.034*roll*np.cos(13*v+17*u)
+    y=(u-.5)*(.52+.19*v)+.032*roll*np.sin(24*u+3*v)
+    fabric=np.stack((x,y,z),2)
+    uv=np.stack((.027+u*.44,DYES.v("red",.15+v*.74)),2)
+    m.grid(CLOTH,fabric,uv,(.57+.19*ripple)[...,None]*[1.,.81,.86])
+    for hem in (fabric[:,0],fabric[:,-1],fabric[-1]):
+        tube(m,METAL,hem,.003,4,.82)
+    return m
+
+
+def ambulatory():
+    """Fan-cut stones run from the crossing to the eight walls of the vault."""
+    m,R=Mesh(),rand("Six mourning households")
+    # Stagger the joints as the stones widen towards the niches. Each
+    # radial seam crosses the circular inlay on the way to a pier.
+    for side in range(8):
+        a=side*math.pi/4
+        normal=np.array((math.cos(a),math.sin(a),0.))
+        tangent=np.array((-normal[1],normal[0],0.))
+        for row,n in enumerate((4,5,5,6)):
+            joints=np.linspace(-1,1,n+1)
+            for i in range(1,n):
+                joints[i]+=R.uniform(-.084,.084)
+            def point(u,v):
+                spoke=normal+math.tan(math.pi/8)*u*tangent
+                return (1-v)*2.215*unit(spoke)+v*4.*spoke
+            for left,right in zip(joints,joints[1:]):
+                path=[]
+                for u,v in ((left,row),(right,row),(right,row+1),(left,row+1)):
+                    path.append(point(u,v/4))
+                edge=[]
+                for i,p in enumerate(path):
+                    q=path[(i+1)%4]
+                    edge.extend((p+(q-p)*R.uniform(.014,.088),q+(p-q)*R.uniform(.013,.061)))
+                edge=np.array(edge)
+                centre=edge.mean(axis=0)
+                # Chips expose the bedding near an outside corner.
+                chip=np.array([R.uniform(.018,.075) for _ in edge])[:,None]
+                top=edge+(centre-edge)*chip
+                h=R.uniform(.003,.007)
+                layers=np.stack((edge-.009*Z,top+h*Z))
+                layers=np.concatenate((layers,layers[:,:1]),axis=1)
+                col=np.array(R.choice(((.53,.49,.51),(.54,.51,.45),(.55,.46,.44))))*R.uniform(.72,1.15)
+                uv=layers[...,:2]*R.uniform(.26,.53)+[R.random(),R.random()]
+                m.grid(WALL,layers,uv,col*.64,False)
+                m.poly(WALL,layers[1,:-1],uv[1,:-1],col)
     return m

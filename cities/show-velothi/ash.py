@@ -69,7 +69,7 @@ def east():
         return niche
     s.put("Fresh",recess,7.55,1.67,P/2,z,big=True)
     s.put("SillFlowers",vs_pilgrim.garland,7.55,1.67,P/2,z)
-    s.put("SillFern",vs_pilgrim.lip,7.55,1.67,P/2,z)
+    s.put("SillSpill",vs_pilgrim.lip,7.55,1.67,P/2,z)
     s.put("FreshSilk",lambda:vs_dralas.cloth(w=1.03,h=2.19),7.78,2.82,P/2,z+3.32)
     s.put("OfferingBowl",vs_pilgrim.brazier,7.19,1.67,0,z+.82)
     s.fire("blessing","brazier",(7.19,1.67,z+1.5),.7,"OfferingBowl",light=False,why="one bracket lights the offerings and the gate")
@@ -116,7 +116,7 @@ def east():
             seed=33+3*i+k
             s.put(f"BankLock{seed}",lambda seed=seed,k=k:growth.cascade(1.24+.09*k,1.43-.22*k,seed),
                   7.3+offset,-yy+.06*side,P if side==1 else 0,1.12+top)
-        s.put(f"BankIvy{i}",lambda i=i:vs_scarp.ivy(178+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
+        s.put(f"BankClimber{i}",lambda i=i:vs_scarp.ivy(178+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put(f"BankFork{i}",lambda i=i:vs_scarp.tangle(103+i,reverse=i,roots=True),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put(f"BankTangle{i}",lambda i=i:vs_scarp.tangle(103+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
         s.put(f"BankScarp{i}",lambda i=i:vs_scarp.bank(91+i,reverse=i),7.3 if not i else 14.4,-yy,0 if not i else P,1.)
@@ -132,14 +132,14 @@ def east():
         x,y=d*math.cos(a),d*math.sin(a)
         if (0<x<26 and -5.2<y<4.7) or math.hypot(x+15,y-10)<5 or math.hypot(x-11,y+14)<5:
             continue
-        kind,lo,hi=[("fern",.48,1.55),("banana",3,6),("tree",8,15),("flowering",.64,1.45)][j%4 if d>13 else j%2*3]
+        kind,lo,hi=[("fern",.48,1.30),("banana",4.2,6),("tree",8,13),("flowering",.64,1.45)][j%4 if d>13 else j%2*3]
         s.plants.append(dict(id=f"mound-{j}",kind=kind,at=[70*x,70*(y+260),70*s.g(x,y)],turn=a,tall=rng.uniform(lo,hi)))
     for j in range(56):
         side=(-1)**j
         x=rng.uniform(6.4,15.4)
         y=side*rng.uniform(5.17,6.8)-.32
         kind="banana" if j in (0,1,2,5) else ("fern","flowering","fern")[j%3]
-        h=4.1 if kind=="banana" else rng.uniform(1.1,2.14)
+        h=4.2 if kind=="banana" else rng.uniform(1.1,1.3 if kind=="fern" else 2.14)
         s.plants.append(dict(id=f"bank-{j}",kind=kind,at=[70*x,70*(y+260),70*(s.g(x,y)-.45)],turn=j,tall=h))
     s.lamp("mound","bracket",7.63,-.85,z+2.88,P/2,light=True,colour=(1.,.83,.65))
     # Bring the light beyond the projecting split so both faces receive it.

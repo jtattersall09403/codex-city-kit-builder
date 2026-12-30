@@ -154,12 +154,12 @@ def street():
         for j in range(39):
             x, y = side*rng.uniform(7, 14), rng.uniform(-26, -17)
             s.plants.append(dict(id=f"bank-{len(s.plants)}", kind=rng.choice(["palm", "flowering", "leafy"]),
-                                 at=[70*x, 70*y, 70*s.g(x, y)], turn=rng.uniform(-3, 3), tall=rng.uniform(.99, 2.1)))
+                                 at=[70*x, 70*y, 70*s.g(x, y)], turn=rng.uniform(-3, 3), tall=rng.uniform(1., 2.1)))
     for sign in (-1,1):
         for j in range(48):
             x, y = sign*rng.uniform(5.87,6.69), rng.uniform(-6.4,9.)
             s.plants.append(dict(id=f"verge-{len(s.plants)}", kind=rng.choice(["fern","leafy","flowering"]),
-                                 at=[70*x,70*y,70*Z0], turn=rng.uniform(-3.,3.), tall=rng.uniform(.52,1.63)))
+                                 at=[70*x,70*y,70*Z0], turn=rng.uniform(-3.,3.), tall=rng.uniform(.65,1.3)))
     # what has come down
     s.on("Fall2", lambda: W.fall(2.4, 18, 2), 6.2, -8.2)
     s.on("Fall1", lambda: W.fall(1.5, 11, 1), -6.4, -13.)
@@ -172,7 +172,7 @@ def street():
     s.on("Run9broken", lambda: W.run(9., 5., "broken", seed=5, niches=3,
                                     top=profile,coping=True), 7.6, -13.5)
     for i,(left,right,h) in enumerate(heights):
-        s.put(f"ReturnFern{i}",lambda i=i,w=right-left,h=h:G.fringe(w,min(h*.83,1.65),612+i),
+        s.put(f"ReturnWallSpill{i}",lambda i=i,w=right-left,h=h:G.fringe(w,min(h*.83,1.65),612+i),
               7.6+(left+right)/2,-13.55,0,s.g(7.6,-13.5)+h+.12)
     s.on("Run7stub", lambda: W.run(7., 5., "stub", seed=6), -14.5, -16., 0.)
     s.on("Run8gate", lambda: W.run(8.5, 5.2, "broken", gate=(4.2, 2.4, 3.7), seed=8, whole=.3), -4.25, 24.2, 0.)

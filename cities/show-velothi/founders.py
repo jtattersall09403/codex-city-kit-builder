@@ -13,7 +13,7 @@ def founders(s):
              dict(who="the robbers’ chief", before="the wet landing in AshWalk", use="temple", open="always",
                   lock="none", gives=[dict(kind="treasure", new=True, at=["plunder"],
                       what="the founder’s black stone ring of magicka, in the chief’s pouch by the plunder")]),
-             haze=.009, ambient=(.352, .316, .285))
+             haze=.009, ambient=(.401, .367, .349))
     radius = 4.
     r.put("DralasCrown", lambda: H.round_room(radius, "duuupuuu", wall=3.4, high=2.65, seed=53), big=True)
     for i in range(8):
@@ -44,6 +44,7 @@ def founders(s):
     r.put("DralasWaves", V.panels, 0., 0.)
     r.put("CrossingInlay", D.tide_ring, 0., 0.)
     r.put("CrossingTiles", V.crossing_tiles, 0., 0.)
+    r.put("ProcessionWay", V.ambulatory, 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
     r.put("DralasFringe", lambda: V.cloth(runner=True), 0., -.58, 0., .61)
     for key, x in (("west-cup", -.91), ("east-cup", .91)):
