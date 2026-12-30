@@ -51,7 +51,7 @@ class Room(earth.Site):
 
     def _solid(self, m, step):
         """Upright solids along the walls as they are drawn, a course at a time, and the floors: what is a hole is a hole."""
-        T = np.concatenate([r[0] for rows in m.parts.values() for r in rows]); lo, hi = T[..., 2].min(), T[..., 2].max(); Z = sorted({round(v, 3) for v in self.levels if lo < v < hi} | {lo}); E = [Z[0]]
+        T = np.concatenate([r[0] for k, rows in m.parts.items() for r in rows if k != 'RcEdges']); lo, hi = T[..., 2].min(), T[..., 2].max(); Z = sorted({round(v, 3) for v in self.levels if lo < v < hi} | {lo}); E = [Z[0]]
         for a, b in zip(Z, [*Z[1:], hi]): n = max(1, round((b-a)/step)); E += [a+(b-a)*(i+1)/n for i in range(n)]
         for a, b in zip(E, E[1:]):
             c = (a+b)/2; f = T[..., 2]-c; k = (f.max(1) > 0) & (f.min(1) < 0); t, g = T[k], f[k]; S = []
@@ -191,7 +191,7 @@ def shells(s, line, z0, z1, out, n=14, seed=0, off=.0):
     for i in range(n):
         q = g.uniform(.12, run[-1]-.12); p = np.array([np.interp(q, run, L[:, j]) for j in (0, 1)]); e = np.array([np.interp(min(q+.1, run[-1]), run, L[:, j])-np.interp(max(q-.1, 0), run, L[:, j]) for j in (0, 1)]); e /= np.hypot(*e); o = np.array([-e[1], e[0]]); o = o if o @ np.asarray(out, float)[:2] > 0 else -o; z = g.uniform(z0, z1); f = np.r_[p+o*(off-.06), z][None].astype('f4'); t = 0
         while s.b.field(f+np.r_[o, 0].astype('f4')*t)[0] > 0 and t < .25: t += .01
-        r = g.uniform(.022, .042); m = Mesh(); m.lathe(SLIP, (0, 0, 0), [(r, -.006), (r*.92, r*.28), (r*.55, r*.55), (.001, r*.66)], 7, g.uniform(.85, 1.1)); a = math.atan2(o[1], o[0]); R = np.stack((np.r_[-o[1], o[0], 0]*1.0, [0, 0, 1.], np.r_[o, 0]), 1); c, d = math.cos(i*1.3), math.sin(i*1.3); s.m.add(moved(m, R @ np.array([[c*1.35, -d, 0], [d*1.35, c, 0], [0, 0, 1]])), f[0]+np.r_[o, 0]*(t-.004)); del a
+        r = g.uniform(.030, .058); m = Mesh(); A_ = np.linspace(-2.2, 2.2, 11); R_ = np.linspace(0, 1, 4); G_ = np.array([[(r*q_*math.sin(t_)*(1+.05*(k_ % 2)), r*q_*math.cos(t_)-r*.35, r*(.10+.52*(1-q_**2)**.7*(1+.5*(q_ < .4)))+r*.045*q_*(-1)**k_) for k_, t_ in enumerate(A_)] for q_ in R_]); m.grid(SLIP, G_[::-1], G_[::-1, :, :2]*2, (np.array([.62, 1.08, 1.05, .9])[:, None]*(1+.16*np.where(np.arange(11) % 2, -1, 1))*g.uniform(.85, 1.15))[..., None]*np.array([1.08, 1.04, 1.02]), True); a = math.atan2(o[1], o[0]); R = np.stack((np.r_[-o[1], o[0], 0]*1.0, [0, 0, 1.], np.r_[o, 0]), 1); c, d = math.cos(i*1.3), math.sin(i*1.3); s.m.add(moved(m, R @ np.array([[c*1.35, -d, 0], [d*1.35, c, 0], [0, 0, 1]])), f[0]+np.r_[o, 0]*(t-.004)); del a
 
 
 def ribs(s, line, w, h, every=1.2, r=.035, seed=0):

@@ -210,6 +210,7 @@ class Clay:
     courses = frozenset()          # sheets laid in courses: never bent round a body
     stain = 'Stains'               # the sheet marks are cut from
     hollows, seams = 0., 1.        # how dark a corner of the body is (.62 for a room of clay), and how dark the edge where two sheets meet (.66): both cost nothing, and give a bare wall its depth
+    ragged_edge = None             # (a cut-out sheet, how wide, {sheet: (v at the coat's own edge, v where it has crumbled away)}): the coats that lie over others, uppermost first, end in crumbled plaster and not in a line
     cells = None                   # {name: (u0, v0, u1, v1)} of it; none: those of sheets/stains.py
 
     def __init__(self, seed=0, air=False, uneven=(.045, 1.7), hand=(.012, .42), rain=(0., .8)):
@@ -321,6 +322,7 @@ class Clay:
         dark = _seams([(q[0], q[1]) for q in out], self.seams)
         for (rmat, T, uv, rtint, N_), d in zip(out, dark):
             c = np.broadcast_to(np.asarray(_tint(rtint, T, N_), float), T.shape) if np.size(rtint) != 1 or callable(rtint) else np.full(T.shape, float(rtint)); m.tris(rmat, T, uv, c*((self.hollow(T, N_, self.hollows) if self.hollows else 1.)*d)[..., None], N_)
+        if self.ragged_edge: _crumble(m, [(q[0], q[1], np.broadcast_to(np.asarray(_tint(q[3], q[1], q[4]), float), q[1].shape) if np.size(q[3]) != 1 or callable(q[3]) else np.full(q[1].shape, float(q[3]))) for q in out], *self.ragged_edge)
         return m
 
     def hollow(self, T, N, deep):
@@ -351,6 +353,36 @@ class Clay:
             else: out[i] = self.charts[q-9].uv(T[i], k)
         return out
 
+
+def _crumble(m, parts, sheet, wide, rows):
+    """Along every edge where an upper coat meets a lower one, a strip of the upper runs out over the lower, cut ragged by its sheet."""
+    rank = {k: i for i, k in enumerate(rows)}; size = [len(T) for _, T, _ in parts]
+    if not size: return
+    P = np.concatenate([T for _, T, _ in parts]); C = np.concatenate([c for *_, c in parts]); w = np.repeat([rank.get(k, 99) for k, _, _ in parts], size); own = np.repeat([k for k, _, _ in parts], size)
+    ident = np.unique(np.round(P.reshape(-1, 3), 3), axis=0, return_inverse=True)[1].reshape(-1, 3); E = np.concatenate([ident[:, [i, (i+1) % 3]] for i in range(3)]); f, side = np.tile(np.arange(len(P)), 3), np.repeat(np.arange(3), len(P)); key = np.sort(E, 1); o = np.lexsort((key[:, 1], key[:, 0])); k0 = key[o]; same = np.flatnonzero((k0[1:] == k0[:-1]).all(1)); a, b = o[same], o[same+1]; up = w[f[a]] < w[f[b]]; a, b = np.where(up, a, b), np.where(up, b, a); hold = (own[f[a]] != own[f[b]]) & (w[f[a]] < 99) & (w[f[a]] != w[f[b]]) & (key[a, 0] != key[a, 1]); a, b = a[hold], b[hold]
+    if not len(a): return
+    fa, sa, fb = f[a], side[a], f[b]; p, q = P[fa, sa], P[fa, (sa+1) % 3]; n = np.cross(P[fb, 1]-P[fb, 0], P[fb, 2]-P[fb, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); e = q-p; long = np.linalg.norm(e, axis=1); e = e/np.maximum(long, 1e-9)[:, None]; d = np.cross(n, e); d *= np.sign((d*(P[fb].mean(1)-(p+q)/2)).sum(1))[:, None]; i, j = ident[fa, sa], ident[fa, (sa+1) % 3]; top = ident.max()+1; D, N, col, cnt = np.zeros((top, 3)), np.zeros((top, 3)), np.zeros((top, 3)), np.zeros(top)
+    for v, c in ((i, C[fa, sa]), (j, C[fa, (sa+1) % 3])): np.add.at(D, v, d); np.add.at(N, v, n); np.add.at(col, v, c); np.add.at(cnt, v, 1)
+    D /= np.maximum(np.linalg.norm(D, axis=1, keepdims=True), 1e-9); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); col /= np.maximum(cnt, 1)[:, None]; run = np.full(top, np.nan); near = {}
+    for r, (x, y) in enumerate(zip(i, j)): near.setdefault(x, []).append((y, r)); near.setdefault(y, []).append((x, r))
+    at = np.zeros((top, 3)); at[i], at[j] = p, q; done = np.zeros(len(i), bool); line = []; mine = own[fa]
+    for s in sorted(near, key=lambda v: len(near[v])):          # each line is walked from its end, so that the crumbling runs on; points a hand apart are enough for it
+        while True:
+            x, t, last, kind = s, 0., None, None
+            while True:
+                nxt = next(((y, r) for y, r in near[x] if not done[r] and (kind is None or mine[r] == kind)), None)
+                if nxt is None: break
+                y, r = nxt; done[r] = True; kind = mine[r]; last = (x, t) if last is None else last; t += long[r]; x = y
+                if t-last[1] > wide*.7: line.append((*last, x, t, kind)); last = (x, t)
+            if last is not None and last[0] != x: line.append((*last, x, t, kind))
+            if kind is None: break
+    if not line: return
+    from .mesh import TILE
+    i, j = (np.array([r[k] for r in line]) for k in (0, 2)); u = np.array([(r[1], r[3]) for r in line]); v = np.array([rows[r[4]] for r in line]); k = TILE.get(sheet, 4.); lift = .006; A, B = at[i]+N[i]*lift, at[j]+N[j]*lift; A2, B2 = A+D[i]*wide, B+D[j]*wide; ca, cb = col[i], col[j]; flip = (np.cross(B-A, B2-A)*(N[i]+N[j])).sum(1) < 0
+    for turn in (False, True):
+        g = flip == turn
+        if not g.any(): continue
+        Q = np.stack((A, B, B2, A2), 1)[g]; U = np.stack((np.stack((u[:, 0]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 0]), -1), np.stack((u[:, 1]/k, v[:, 1]), -1), np.stack((u[:, 0]/k, v[:, 1]), -1)), 1)[g]; S = np.stack((ca, cb, cb, ca), 1)[g]*.92; M = np.stack((N[i], N[j], N[j], N[i]), 1)[g]; c = [0, 2, 1, 0, 3, 2] if turn else [0, 1, 2, 0, 2, 3]; m.tris(sheet, Q[:, c].reshape(-1, 3, 3), U[:, c].reshape(-1, 3, 2), S[:, c].reshape(-1, 3, 3), M[:, c].reshape(-1, 3, 3))
 
 def _seams(parts, dark):
     """Where two sheets meet, the corners of both are darkened: dirt lies along the broken edge of a coat of plaster, and no colour ends like cut paper."""

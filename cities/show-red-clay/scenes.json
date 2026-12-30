@@ -93,29 +93,29 @@
      "eye": [
       -0.2,
       -3.1,
-      1.7
+      1.6
      ],
      "look": [
       0.4,
       2.2,
-      1.4
+      1.72
      ],
-     "lens": 16
+     "lens": 14.5
     },
     {
      "name": "inside, from the door of the dyers' shop",
      "room": "DyeShop",
      "eye": [
-      0.1,
-      -2.8,
+      -0.35,
+      -2.85,
       1.75
      ],
      "look": [
-      -0.2,
-      2.4,
-      1.2999999999999998
+      0.45,
+      2.2,
+      1.45
      ],
-     "lens": 16
+     "lens": 14.5
     },
     {
      "name": "the broken wall in the kiln",

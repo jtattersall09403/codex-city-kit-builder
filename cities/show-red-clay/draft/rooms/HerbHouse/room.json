@@ -96,13 +96,13 @@
  ],
  "bounds": {
   "lo": [
-   -4.519,
+   -4.536,
    -4.587,
    -0.2
   ],
   "hi": [
-   4.008,
-   4.077,
+   4.075,
+   4.091,
    4.7
   ]
  },
@@ -1406,12 +1406,12 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    3.632,
-    -0.044,
+    3.603,
+    -0.009,
     0.953
    ],
    "yaw": 4.9619,
-   "scale": 0.996,
+   "scale": 0.717,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
   },
@@ -1421,12 +1421,12 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    3.59,
-    -0.262,
+    3.577,
+    -0.173,
     0.953
    ],
    "yaw": 3.615,
-   "scale": 0.846,
+   "scale": 0.609,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:gourd"
   },
@@ -1436,12 +1436,12 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    3.615,
-    -0.472,
+    3.598,
+    -0.329,
     0.953
    ],
    "yaw": 2.0269,
-   "scale": 0.984,
+   "scale": 0.708,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
   },
@@ -1451,79 +1451,214 @@
    "type": "MISC",
    "slot": null,
    "position": [
-    3.589,
-    -0.706,
+    3.581,
+    -0.502,
     0.953
    ],
    "yaw": 5.5672,
-   "scale": 0.934,
+   "scale": 0.672,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:pot-small"
   },
   {
    "id": "red-clay/HerbHouse/take-56",
-   "mesh": "ARGRcPotSmall",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    3.339,
-    -1.831,
-    0.953
-   ],
-   "yaw": 4.1842,
-   "scale": 0.878,
-   "section": "red-clay/HerbHouse",
-   "item": "red-clay-mound:pot-small"
-  },
-  {
-   "id": "red-clay/HerbHouse/take-57",
-   "mesh": "ARGRcJarGreen",
-   "type": "MISC",
-   "slot": null,
-   "position": [
-    3.221,
-    -2.01,
-    0.953
-   ],
-   "yaw": 4.7164,
-   "scale": 1.071,
-   "section": "red-clay/HerbHouse",
-   "item": "red-clay-mound:jar-green"
-  },
-  {
-   "id": "red-clay/HerbHouse/take-58",
    "mesh": "ARGRcGourd",
    "type": "MISC",
    "slot": null,
    "position": [
-    3.096,
-    -2.161,
+    3.515,
+    -0.631,
     0.953
    ],
-   "yaw": 3.8632,
-   "scale": 0.853,
+   "yaw": 3.5018,
+   "scale": 0.559,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:gourd"
   },
   {
+   "id": "red-clay/HerbHouse/take-57",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.527,
+    -0.764,
+    0.953
+   ],
+   "yaw": 2.0905,
+   "scale": 0.563,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-58",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.334,
+    -1.803,
+    0.953
+   ],
+   "yaw": 4.1842,
+   "scale": 0.702,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
    "id": "red-clay/HerbHouse/take-59",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.238,
+    -1.947,
+    0.953
+   ],
+   "yaw": 4.7164,
+   "scale": 0.857,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-60",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    3.138,
+    -2.07,
+    0.953
+   ],
+   "yaw": 3.8632,
+   "scale": 0.683,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-61",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    2.979,
-    -2.36,
+    3.037,
+    -2.23,
     0.953
    ],
    "yaw": 3.3275,
-   "scale": 0.88,
+   "scale": 0.704,
    "section": "red-clay/HerbHouse",
    "item": "red-clay-mound:bowl-plain"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-62",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    2.934,
+    -2.373,
+    0.953
+   ],
+   "yaw": 2.1272,
+   "scale": 0.758,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-63",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.904,
+    3.533,
+    0.953
+   ],
+   "yaw": 5.0353,
+   "scale": 0.486,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-64",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.794,
+    3.582,
+    0.953
+   ],
+   "yaw": 1.5822,
+   "scale": 0.529,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-65",
+   "mesh": "ARGRcGourd",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.667,
+    3.622,
+    0.953
+   ],
+   "yaw": 1.6718,
+   "scale": 0.702,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:gourd"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-66",
+   "mesh": "ARGRcJug",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.516,
+    3.61,
+    0.953
+   ],
+   "yaw": 1.8535,
+   "scale": 0.575,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:jug"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-67",
+   "mesh": "ARGRcJarGreen",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.361,
+    3.642,
+    0.953
+   ],
+   "yaw": 5.6708,
+   "scale": 0.602,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:jar-green"
+  },
+  {
+   "id": "red-clay/HerbHouse/take-68",
+   "mesh": "ARGRcPotPlain",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -0.2,
+    3.716,
+    0.953
+   ],
+   "yaw": 0.2026,
+   "scale": 0.699,
+   "section": "red-clay/HerbHouse",
+   "item": "red-clay-mound:pot-plain"
   }
  ],
  "cost": {
-  "triangles": 46882,
-  "draws": 18,
-  "solids": 297
+  "triangles": 58238,
+  "draws": 19,
+  "solids": 483
  }
 }

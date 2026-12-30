@@ -1,4 +1,4 @@
-{"room": "DyeShop", "kind": "shop", "whose": "the dyer", "about": "A shop dug into the hill, where every niche has another earth or flower in it and the dyer can say what each one does.", "narrow": [], "table": "7f5db1dcb1d9",
+{"room": "DyeShop", "kind": "shop", "whose": "the dyer", "about": "A shop dug into the hill, where every niche has another earth or flower in it and the dyer can say what each one does.", "narrow": ["zone B"], "table": "7f5db1dcb1d9",
  "things": [
   {"id": "alchemy", "piece": "alchemy set", "role": "station", "put": {"on": "table"}, "user": "whoever buys", "why": "before the counter, for customers", "must": true, "serves": ["alchemy"], "pose": [-2.463, -0.131, 0.835, 1.6232], "form": "Skyrim.esm:0D54FF"},
   {"id": "table", "piece": "work table", "role": "table", "put": {"fills": "table-spot"}, "user": "whoever buys", "why": "under the alchemy set", "must": true, "serves": ["alchemy"], "pose": [-2.457, -0.129, 0.0, 1.6232], "form": "King of the Murkmire.esp:08EAC7"},

@@ -97,13 +97,13 @@
  "bounds": {
   "lo": [
    -4.991,
-   -4.55,
+   -4.637,
    -0.2
   ],
   "hi": [
    4.991,
    4.129,
-   3.75
+   3.828
   ]
  },
  "zones": [
@@ -605,7 +605,7 @@
     1.1,
     2.245
    ],
-   "light": true,
+   "light": false,
    "fixture": "built in",
    "id": "silk-1",
    "colour": [
@@ -640,7 +640,7 @@
     0.6,
     2.796
    ],
-   "light": true,
+   "light": false,
    "fixture": "built in",
    "id": "silk-3",
    "colour": [
@@ -777,8 +777,8 @@
   }
  ],
  "cost": {
-  "triangles": 45453,
-  "draws": 15,
-  "solids": 298
+  "triangles": 48325,
+  "draws": 16,
+  "solids": 201
  }
 }

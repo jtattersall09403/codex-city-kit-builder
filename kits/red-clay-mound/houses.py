@@ -72,7 +72,7 @@ def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, raft
     """A deep reed roof over a round plan R(angle), eave at z, its edge uneven, round at the shoulder. cap: a clay collar round its smoke hole."""
     g = np.random.default_rng(seed); w = [(n, g.uniform(0, math.tau), g.uniform(.4, 1)) for n in (3, 5, 7)]; wave = lambda a: sum(q*math.sin(n*a+p) for n, p, q in w)/3; deep = 1.+shag
     def f(u, t): a = math.tau*u; e = R(a)+over+.10*deep*wave(a); r = e*(1-t)+collar*.8*t; k = r/e; return np.array([c[0]+r*math.cos(a), c[1]+r*math.sin(a), z+high*(1-k**1.7)-sag*(1-t)**6+.05*deep*wave(a+t)*(1-t)-.16*shag*(1-t)**3])
-    cover.thatch(m, f, FIBRE, course=.60, sheaf=.46, thick=thick*.85, seed=seed, col=1.15, fine=True, tint=lambda p: _reed(p, seed), out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.)); wall = R if wall is None else wall
+    cover.thatch(m, f, FIBRE, course=.52, sheaf=.34, thick=thick*.52, seed=seed, col=1.15, fine=True, tint=lambda p: _reed(p, seed), out=lambda u, t: (.6*math.cos(math.tau*u), .6*math.sin(math.tau*u), 1.)); wall = R if wall is None else wall
     for i in range(rafters): a = math.tau*(i+g.uniform(-.15, .15))/rafters; p, q = f(a/math.tau, .02), f(a/math.tau, .42); works.pole(m, p-[0, 0, .13], q-[0, 0, .15], .055, WOOD, sides=5, seed=seed+i, caps=(True, False))
     A = np.linspace(0, math.tau, 15); craft.rope(m, [f(a/math.tau, .07)-[0, 0, .10] for a in A], .035, FIBRE, sides=5, tail=False)
     if cap: from kilns import collar as ring; ring(m, (c[0], c[1], z+high-.12), collar, .55, seed)
@@ -123,7 +123,7 @@ def front(s, at, a, w=4.6, high=2.9, z=0., bay=.55, windows=(-1.55, 1.55), band=
     s.m.solid((*(p-o*1.25)[:2], z+1.2), (1.6, 1.1, 2.8), yaw)
     if eave:
         g = np.random.default_rng(int(abs(at[0]*31+at[1]*17))); f = lambda u, t: p+v*(u-.5)*(w+1.0+over)*(1-.10*t)+o*(.95+over*.5-(1.75+over)*t)*(1-.45*(2*u-1)**2)+[0, 0, high-.16-.10*over+(.62+.25*over)*math.sin(t*1.5)-.42*(2*u-1)**2-(.05+.05*over)*math.sin(9*u+at[0])]
-        cover.thatch(s.m, f, FIBRE, course=.50, sheaf=.42, thick=.12, seed=int(g.integers(99)), fine=True, tint=lambda p: _reed(p, 7), out=(*(o[:2]*.6), 1.))
+        cover.thatch(s.m, f, FIBRE, course=.46, sheaf=.34, thick=.075, seed=int(g.integers(99)), fine=True, tint=lambda p: _reed(p, 7), out=(*(o[:2]*.6), 1.))
         for x in np.linspace(-.44, .44, max(7, round(w*1.5))): q = f(.5+x, .03); works.pole(s.m, q-[0, 0, .13], q-o*1.5+[0, 0, .30], .05, WOOD, sides=5, seed=int(x*90)+50, caps=(True, False))
     if eave and over > .3:          # an eave that comes out so far stands on posts
         E = [f(.5+x, .05)-[0, 0, .10] for x in (-.40, -.17, .17, .40)]

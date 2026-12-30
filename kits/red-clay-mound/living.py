@@ -140,11 +140,11 @@ def firewood(l=.6, n=12, r=.045, long=.5, seed=0):
     m.solid((0, 0, z/2), (l, long, z+.03)); return m
 
 
-def ware(m, at, out, n=5, wide=1., seed=0, tall=.34, kinds=None):
+def ware(m, at, out, n=5, wide=1., seed=0, tall=.34, kinds=None, size=1.):
     """A shelf or a sill filled as people fill one: things of unlike height shoulder to shoulder, some behind others. at: the middle of its front edge; out: the way it looks; tall: what fits."""
     g = np.random.default_rng(seed); out = np.asarray(out, float)[:2]; out = out/np.hypot(*out); v = np.array([-out[1], out[0]]); K = [k for k in (kinds or ('PotSmall', 'PotTall', 'Bowl', 'PotPlain', 'BowlPlain', 'Jug', 'JarGreen', 'Gourd', 'RawPot')) if takes.SIZE[k][1] < tall]; x = -wide/2; i = 0
     while x < wide/2-.08 and i < n*2:
-        k = K[int(g.integers(len(K)))]; r, h = takes.SIZE[k]; e = min(g.uniform(.72, 1.08), .97*tall/h); x += r*e
+        k = K[int(g.integers(len(K)))]; r, h = takes.SIZE[k]; e = min(g.uniform(.72, 1.08)*size, .97*tall/h); x += r*e
         if x+r*e > wide/2+.02: break
         takes.lay(m, k, (*(np.asarray(at[:2], float)-out*(r*e+g.uniform(.01, .05))+v*x), at[2]+.003), g.uniform(0, 6), e); x += r*e+g.uniform(.004, .03); i += 1
 
@@ -202,9 +202,9 @@ def yarn(m, at, dye=(.60, .13, .08), long=.55, w=.13, seed=0, way=0.):
     craft.bind(m, at-[0, 0, long*.35], (0, 0, 1), .046, 3, FIBRE, .006, col=.8)
 
 
-def stock(s, id, tall=.34, seed=0, kinds=None, share=1., lift=0.):
+def stock(s, id, tall=.34, seed=0, kinds=None, share=1., lift=0., size=1.):
     """A niche or a shelf of the room (by the id it is held under) filled across with what is taken one by one."""
-    r = next(q for q in s.reserves if q['id'] == id); x, y, z, a = r['position']; o = np.array([-math.sin(a), math.cos(a)]); w, d = r['extent'][:2]; ware(s.m, (x+o[0]*d*.42, y+o[1]*d*.42, z+lift), o, 9, w*share, seed, tall, kinds)
+    r = next(q for q in s.reserves if q['id'] == id); x, y, z, a = r['position']; o = np.array([-math.sin(a), math.cos(a)]); w, d = r['extent'][:2]; ware(s.m, (x+o[0]*d*.42, y+o[1]*d*.42, z+lift), o, 14, w*share, seed, tall, kinds, size)
 
 
 def stand(s, m, id, at, turn=0., w=None, d=None):
@@ -222,7 +222,7 @@ def lay_mat(s, l, w, at, turn=0., seed=0):
 def drape(s, shell):
     """The mats of a room laid over its own floor: every point is lifted by as much as the skin of the floor stands over the level it was made at."""
     from scipy.interpolate import LinearNDInterpolator
-    T = np.concatenate([r[0] for k, rows in shell.parts.items() for r in rows]); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); up = n[:, 2] > .7*np.linalg.norm(n, axis=1)
+    T = np.concatenate([r[0] for k, rows in shell.parts.items() if k != 'RcEdges' for r in rows]); n = np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]); up = n[:, 2] > .7*np.linalg.norm(n, axis=1)
     for m, at, turn in getattr(s, 'mats', ()):
         q = T[up & (np.abs(T[..., 2].mean(1)-at[2]) < .15) & (np.hypot(*(T[..., :2].mean(1)-at[:2]).T) < 2.4)].reshape(-1, 3); q = q[np.unique(np.round(q[:, :2], 3), axis=0, return_index=True)[1]]; f = LinearNDInterpolator(q[:, :2], q[:, 2], fill_value=at[2]); co, si = math.cos(turn), math.sin(turn); new = Mesh()
         for k, rows in m.parts.items():

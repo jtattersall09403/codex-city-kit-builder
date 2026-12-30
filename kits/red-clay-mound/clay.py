@@ -6,4 +6,5 @@ from stock import MARKS
 
 
 class Clay(_clay.Clay):
-    courses, stain, cells, hollows, seams = {'RcBrick', 'RcDunmer', 'RcWhite', 'RcCoats'}, 'RcMarks', MARKS, .62, .66
+    courses, stain, cells, hollows, seams = {'RcBrick', 'RcDunmer', 'RcWhite', 'RcCoats'}, 'RcMarks', MARKS, .62, .72
+    ragged_edge = 'RcEdges', .17, {k: (1-(i+.03)/8, 1-(i+.97)/8) for i, k in enumerate(('RcTrodden', 'RcSlip', 'RcOchre', 'RcRed'))}

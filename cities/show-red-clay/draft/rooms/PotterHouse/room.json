@@ -1,4 +1,5 @@
 {
+ "ref_frame": "metres-ccw",
  "shell": "PotterHouse",
  "slot": "red-clay/potter/in",
  "title": "A potter's house",
@@ -101,7 +102,7 @@
  "bounds": {
   "lo": [
    -5.033,
-   -4.763,
+   -4.818,
    -0.2
   ],
   "hi": [
@@ -180,14 +181,14 @@
    [
     -0.2,
     -3.1,
-    1.7
+    1.6
    ],
    [
     0.4,
     2.2,
-    1.35
+    1.65
    ],
-   15
+   14
   ],
   "back": [
    [
@@ -272,14 +273,14 @@
    "role": "top",
    "id": "niche-pots",
    "position": [
-    -2.42,
-    3.097,
+    -2.444,
+    3.128,
     1.02,
     3.8048
    ],
    "extent": [
-    0.7,
-    0.3,
+    0.82,
+    0.38,
     0.02
    ],
    "built": true
@@ -808,12 +809,57 @@
     -4.58,
     0.0
    ],
-   "yaw": -0.0,
+   "yaw": 0.0,
    "scale": 1.0,
    "section": "red-clay/PotterHouse"
   },
   {
    "id": "red-clay/PotterHouse/take-0",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.267,
+    3.305,
+    1.454
+   ],
+   "yaw": 5.6168,
+   "scale": 0.949,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-1",
+   "mesh": "ARGRcPotTall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.463,
+    3.152,
+    1.454
+   ],
+   "yaw": 0.2177,
+   "scale": 0.996,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-tall"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-2",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.658,
+    2.999,
+    1.454
+   ],
+   "yaw": 4.4204,
+   "scale": 0.917,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-3",
    "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
@@ -822,13 +868,13 @@
     6.693,
     1.479
    ],
-   "yaw": -2.6522,
+   "yaw": 2.6522,
    "scale": 0.77,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:pot-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-1",
+   "id": "red-clay/PotterHouse/take-4",
    "mesh": "ARGRcPotPlain",
    "type": "MISC",
    "slot": null,
@@ -837,13 +883,13 @@
     6.834,
     1.479
    ],
-   "yaw": -5.0867,
+   "yaw": 5.0867,
    "scale": 0.778,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:pot-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-2",
+   "id": "red-clay/PotterHouse/take-5",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -852,13 +898,13 @@
     6.745,
     1.404
    ],
-   "yaw": -4.2841,
+   "yaw": 4.2841,
    "scale": 0.868,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/PotterHouse/take-3",
+   "id": "red-clay/PotterHouse/take-6",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
@@ -867,13 +913,13 @@
     6.42,
     1.404
    ],
-   "yaw": -2.8699,
+   "yaw": 2.8699,
    "scale": 0.931,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:jar-green"
   },
   {
-   "id": "red-clay/PotterHouse/take-4",
+   "id": "red-clay/PotterHouse/take-7",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
@@ -882,13 +928,13 @@
     -0.289,
     1.504
    ],
-   "yaw": -1.4009,
+   "yaw": 1.4009,
    "scale": 0.72,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-5",
+   "id": "red-clay/PotterHouse/take-8",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -897,13 +943,13 @@
     -0.057,
     1.504
    ],
-   "yaw": -2.285,
+   "yaw": 2.285,
    "scale": 0.72,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/PotterHouse/take-6",
+   "id": "red-clay/PotterHouse/take-9",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -912,13 +958,13 @@
     0.176,
     1.504
    ],
-   "yaw": -6.1336,
+   "yaw": 6.1336,
    "scale": 0.847,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/PotterHouse/take-7",
+   "id": "red-clay/PotterHouse/take-10",
    "mesh": "ARGRcPotSmall",
    "type": "MISC",
    "slot": null,
@@ -927,13 +973,13 @@
     0.443,
     1.504
    ],
-   "yaw": -4.3522,
+   "yaw": 4.3522,
    "scale": 0.889,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:pot-small"
   },
   {
-   "id": "red-clay/PotterHouse/take-8",
+   "id": "red-clay/PotterHouse/take-11",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
@@ -942,13 +988,13 @@
     0.719,
     1.504
    ],
-   "yaw": -1.9858,
+   "yaw": 1.9858,
    "scale": 0.72,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-9",
+   "id": "red-clay/PotterHouse/take-12",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -957,13 +1003,13 @@
     1.222,
     2.709
    ],
-   "yaw": -3.6936,
+   "yaw": 3.6936,
    "scale": 0.882,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/PotterHouse/take-10",
+   "id": "red-clay/PotterHouse/take-13",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -972,13 +1018,13 @@
     1.223,
     2.744
    ],
-   "yaw": -5.5884,
+   "yaw": 5.5884,
    "scale": 1.233,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-11",
+   "id": "red-clay/PotterHouse/take-14",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -987,13 +1033,13 @@
     1.223,
     2.711
    ],
-   "yaw": -5.3579,
+   "yaw": 5.3579,
    "scale": 1.082,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-12",
+   "id": "red-clay/PotterHouse/take-15",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1002,13 +1048,13 @@
     1.224,
     2.75
    ],
-   "yaw": -1.9045,
+   "yaw": 1.9045,
    "scale": 1.132,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-13",
+   "id": "red-clay/PotterHouse/take-16",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1017,13 +1063,13 @@
     1.225,
     2.742
    ],
-   "yaw": -3.0437,
+   "yaw": 3.0437,
    "scale": 0.86,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-14",
+   "id": "red-clay/PotterHouse/take-17",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -1032,13 +1078,13 @@
     1.226,
     2.73
    ],
-   "yaw": -2.1926,
+   "yaw": 2.1926,
    "scale": 1.006,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/PotterHouse/take-15",
+   "id": "red-clay/PotterHouse/take-18",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -1047,13 +1093,13 @@
     1.227,
     2.739
    ],
-   "yaw": -2.8142,
+   "yaw": 2.8142,
    "scale": 0.873,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/PotterHouse/take-16",
+   "id": "red-clay/PotterHouse/take-19",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -1062,13 +1108,13 @@
     1.228,
     2.705
    ],
-   "yaw": -4.2705,
+   "yaw": 4.2705,
    "scale": 1.065,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/PotterHouse/take-17",
+   "id": "red-clay/PotterHouse/take-20",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -1077,13 +1123,13 @@
     1.229,
     2.734
    ],
-   "yaw": -2.2765,
+   "yaw": 2.2765,
    "scale": 1.203,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/PotterHouse/take-18",
+   "id": "red-clay/PotterHouse/take-21",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1092,13 +1138,13 @@
     1.23,
     2.747
    ],
-   "yaw": -5.1884,
+   "yaw": 5.1884,
    "scale": 0.994,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-19",
+   "id": "red-clay/PotterHouse/take-22",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -1107,13 +1153,13 @@
     1.231,
     2.704
    ],
-   "yaw": -4.3465,
+   "yaw": 4.3465,
    "scale": 1.195,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/PotterHouse/take-20",
+   "id": "red-clay/PotterHouse/take-23",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -1122,13 +1168,13 @@
     1.231,
     2.734
    ],
-   "yaw": -4.6574,
+   "yaw": 4.6574,
    "scale": 0.982,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/PotterHouse/take-21",
+   "id": "red-clay/PotterHouse/take-24",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -1137,13 +1183,13 @@
     1.232,
     2.71
    ],
-   "yaw": -0.5734,
+   "yaw": 0.5734,
    "scale": 1.046,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/PotterHouse/take-22",
+   "id": "red-clay/PotterHouse/take-25",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -1152,13 +1198,13 @@
     1.232,
     2.711
    ],
-   "yaw": -4.543,
+   "yaw": 4.543,
    "scale": 0.933,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/PotterHouse/take-23",
+   "id": "red-clay/PotterHouse/take-26",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1167,13 +1213,13 @@
     1.233,
     2.705
    ],
-   "yaw": -0.8837,
+   "yaw": 0.8837,
    "scale": 1.18,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-24",
+   "id": "red-clay/PotterHouse/take-27",
    "mesh": "ARGRcBunchFern",
    "type": "FLOR",
    "slot": null,
@@ -1182,13 +1228,13 @@
     1.234,
     2.735
    ],
-   "yaw": -0.3634,
+   "yaw": 0.3634,
    "scale": 0.995,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-fern"
   },
   {
-   "id": "red-clay/PotterHouse/take-25",
+   "id": "red-clay/PotterHouse/take-28",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -1197,13 +1243,13 @@
     1.235,
     2.737
    ],
-   "yaw": -4.981,
+   "yaw": 4.981,
    "scale": 1.248,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/PotterHouse/take-26",
+   "id": "red-clay/PotterHouse/take-29",
    "mesh": "ARGRcBunchMat",
    "type": "FLOR",
    "slot": null,
@@ -1212,13 +1258,13 @@
     1.235,
     2.748
    ],
-   "yaw": -4.7139,
+   "yaw": 4.7139,
    "scale": 1.057,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-mat"
   },
   {
-   "id": "red-clay/PotterHouse/take-27",
+   "id": "red-clay/PotterHouse/take-30",
    "mesh": "ARGRcBunchMadder",
    "type": "FLOR",
    "slot": null,
@@ -1227,13 +1273,13 @@
     6.365,
     1.6
    ],
-   "yaw": -4.3045,
+   "yaw": 4.3045,
    "scale": 0.626,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-madder"
   },
   {
-   "id": "red-clay/PotterHouse/take-28",
+   "id": "red-clay/PotterHouse/take-31",
    "mesh": "ARGRcBunchBush",
    "type": "FLOR",
    "slot": null,
@@ -1242,13 +1288,13 @@
     6.55,
     1.6
    ],
-   "yaw": -5.8186,
+   "yaw": 5.8186,
    "scale": 0.702,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-bush"
   },
   {
-   "id": "red-clay/PotterHouse/take-29",
+   "id": "red-clay/PotterHouse/take-32",
    "mesh": "ARGRcBunchBeard",
    "type": "FLOR",
    "slot": null,
@@ -1257,13 +1303,13 @@
     6.809,
     1.6
    ],
-   "yaw": -3.4612,
+   "yaw": 3.4612,
    "scale": 0.678,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-beard"
   },
   {
-   "id": "red-clay/PotterHouse/take-30",
+   "id": "red-clay/PotterHouse/take-33",
    "mesh": "ARGRcBunchReed",
    "type": "FLOR",
    "slot": null,
@@ -1272,43 +1318,58 @@
     6.976,
     1.6
    ],
-   "yaw": -1.8816,
+   "yaw": 1.8816,
    "scale": 0.749,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bunch-reed"
   },
   {
-   "id": "red-clay/PotterHouse/take-31",
+   "id": "red-clay/PotterHouse/take-34",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    -2.602,
-    3.003,
+    -2.653,
+    2.971,
     1.023
    ],
-   "yaw": -5.6919,
+   "yaw": 5.6919,
    "scale": 1.062,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-32",
+   "id": "red-clay/PotterHouse/take-35",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
    "position": [
-    -2.38,
-    3.178,
+    -2.43,
+    3.146,
     1.023
    ],
-   "yaw": -2.4552,
+   "yaw": 2.4552,
    "scale": 0.872,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-33",
+   "id": "red-clay/PotterHouse/take-36",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.218,
+    3.287,
+    1.023
+   ],
+   "yaw": 1.9784,
+   "scale": 0.991,
+   "section": "red-clay/PotterHouse",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/PotterHouse/take-37",
    "mesh": "ARGRcGourd",
    "type": "MISC",
    "slot": null,
@@ -1317,13 +1378,13 @@
     -1.447,
     1.553
    ],
-   "yaw": -0.5515,
+   "yaw": 0.5515,
    "scale": 0.827,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:gourd"
   },
   {
-   "id": "red-clay/PotterHouse/take-34",
+   "id": "red-clay/PotterHouse/take-38",
    "mesh": "ARGRcBowl",
    "type": "MISC",
    "slot": null,
@@ -1332,13 +1393,13 @@
     -1.67,
     1.553
    ],
-   "yaw": -0.3309,
+   "yaw": 0.3309,
    "scale": 0.982,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl"
   },
   {
-   "id": "red-clay/PotterHouse/take-35",
+   "id": "red-clay/PotterHouse/take-39",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
@@ -1347,13 +1408,13 @@
     -2.585,
     0.523
    ],
-   "yaw": -0.485,
+   "yaw": 0.485,
    "scale": 0.904,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:jar-green"
   },
   {
-   "id": "red-clay/PotterHouse/take-36",
+   "id": "red-clay/PotterHouse/take-40",
    "mesh": "ARGRcRawPot",
    "type": "MISC",
    "slot": null,
@@ -1362,13 +1423,13 @@
     -2.423,
     0.523
    ],
-   "yaw": -1.0472,
+   "yaw": 1.0472,
    "scale": 0.856,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:raw-pot"
   },
   {
-   "id": "red-clay/PotterHouse/take-37",
+   "id": "red-clay/PotterHouse/take-41",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
@@ -1377,13 +1438,13 @@
     6.985,
     1.003
    ],
-   "yaw": -1.7148,
+   "yaw": 1.7148,
    "scale": 1.011,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:jar-green"
   },
   {
-   "id": "red-clay/PotterHouse/take-38",
+   "id": "red-clay/PotterHouse/take-42",
    "mesh": "ARGRcGourd",
    "type": "MISC",
    "slot": null,
@@ -1392,13 +1453,13 @@
     6.871,
     1.003
    ],
-   "yaw": -0.2717,
+   "yaw": 0.2717,
    "scale": 0.858,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:gourd"
   },
   {
-   "id": "red-clay/PotterHouse/take-39",
+   "id": "red-clay/PotterHouse/take-43",
    "mesh": "ARGRcPotTall",
    "type": "MISC",
    "slot": null,
@@ -1407,13 +1468,13 @@
     6.791,
     1.003
    ],
-   "yaw": -2.6097,
+   "yaw": 2.6097,
    "scale": 0.955,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:pot-tall"
   },
   {
-   "id": "red-clay/PotterHouse/take-40",
+   "id": "red-clay/PotterHouse/take-44",
    "mesh": "ARGRcRawPot",
    "type": "MISC",
    "slot": null,
@@ -1422,13 +1483,13 @@
     6.693,
     1.003
    ],
-   "yaw": -2.3544,
+   "yaw": 2.3544,
    "scale": 1.043,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:raw-pot"
   },
   {
-   "id": "red-clay/PotterHouse/take-41",
+   "id": "red-clay/PotterHouse/take-45",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
@@ -1437,13 +1498,13 @@
     6.353,
     0.903
    ],
-   "yaw": -2.247,
+   "yaw": 2.247,
    "scale": 0.844,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-42",
+   "id": "red-clay/PotterHouse/take-46",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
@@ -1452,13 +1513,13 @@
     6.536,
     0.903
    ],
-   "yaw": -1.9798,
+   "yaw": 1.9798,
    "scale": 0.948,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-43",
+   "id": "red-clay/PotterHouse/take-47",
    "mesh": "ARGRcBowlPlain",
    "type": "MISC",
    "slot": null,
@@ -1467,13 +1528,13 @@
     6.666,
     0.903
    ],
-   "yaw": -0.0534,
+   "yaw": 0.0534,
    "scale": 0.739,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:bowl-plain"
   },
   {
-   "id": "red-clay/PotterHouse/take-44",
+   "id": "red-clay/PotterHouse/take-48",
    "mesh": "ARGRcRawPot",
    "type": "MISC",
    "slot": null,
@@ -1482,13 +1543,13 @@
     1.29,
     1.003
    ],
-   "yaw": -1.3512,
+   "yaw": 1.3512,
    "scale": 1.043,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:raw-pot"
   },
   {
-   "id": "red-clay/PotterHouse/take-45",
+   "id": "red-clay/PotterHouse/take-49",
    "mesh": "ARGRcJug",
    "type": "MISC",
    "slot": null,
@@ -1497,13 +1558,13 @@
     1.031,
     1.003
    ],
-   "yaw": -4.9274,
+   "yaw": 4.9274,
    "scale": 1.034,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:jug"
   },
   {
-   "id": "red-clay/PotterHouse/take-46",
+   "id": "red-clay/PotterHouse/take-50",
    "mesh": "ARGRcJarGreen",
    "type": "MISC",
    "slot": null,
@@ -1512,15 +1573,15 @@
     4.32,
     1.623
    ],
-   "yaw": -4.7313,
+   "yaw": 4.7313,
    "scale": 1.075,
    "section": "red-clay/PotterHouse",
    "item": "red-clay-mound:jar-green"
   }
  ],
  "cost": {
-  "triangles": 40518,
-  "draws": 18,
-  "solids": 909
+  "triangles": 46648,
+  "draws": 19,
+  "solids": 1173
  }
 }

@@ -219,10 +219,10 @@ def apron(ground, c, rx, ry, turn=0., seed=0, mat=TROD, tint=(1., 1., 1.), ways=
     from living import turned
     g = np.random.default_rng(seed); nx, ny = int(2*rx/step)+1, int(2*ry/step)+1; U, V = np.meshgrid(np.linspace(-1.04, 1.04, nx), np.linspace(-1.04, 1.04, ny)); U, V = U+g.uniform(-.25, .25, U.shape)*2/nx, V+g.uniform(-.25, .25, U.shape)*2/ny; co, si = math.cos(turn), math.sin(turn); X, Y = c[0]+U*rx*co-V*ry*si, c[1]+U*rx*si+V*ry*co; P = np.column_stack((X.ravel(), Y.ravel(), np.zeros(X.size))); n = lambda k, size, o=2: _noise(P, seed+k, size, o).reshape(X.shape); r = np.hypot(U, V)+.07*n(1, 1.6)+.04*n(2, .6)
     H = lift+.030*n(3, 1.3)+clods*n(4, .42)+.55*clods*np.maximum(n(5, .26), 0); W = np.zeros_like(X)
-    for L, w in ways: d, _, _, _ = clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), P.astype('f4')); d = d.reshape(X.shape)/(w/2)*(1+.18*n(6, .7)); H += -.055*np.exp(-d**2)+.040*np.exp(-((d-1.35)/.30)**2)*(1+.8*n(7, .30)); W = np.maximum(W, .45*np.exp(-d**2))
+    for L, w in ways: d, _, _, _ = clay._line(np.column_stack((np.asarray(L, float)[:, :2], np.zeros(len(L)))), P.astype('f4')); d = d.reshape(X.shape)/(w/2)*(1+.18*n(6, .7)); H += -.070*np.exp(-d**2)+.055*np.exp(-((d-1.35)/.30)**2)*(1+.8*n(7, .30)); W = np.maximum(W, .45*np.exp(-d**2))
     for x, y, q in wet: d = np.hypot(X-x, Y-y)/q*(1+.2*n(8, .8)); H += -.045*np.exp(-d**4)+.025*np.exp(-((d-1.15)/.2)**2); W = np.maximum(W, .9*np.exp(-d**4))
     edge = np.clip((1-r)/.10, 0, 1); Z = ground(X, Y)+H*edge-.10*(1-edge)**1.5; W = np.clip(W+.35*np.clip((lift-.05-H)/.05, 0, 1), 0, 1)
-    col = np.asarray(tint)*((1+.12*n(9, 2.2)+.10*n(10, .35))*(1-.52*W)*(1+.9*np.clip(H-lift, -.05, .06)*6*.4))[..., None]; G = np.stack((X, Y, Z), -1); keep = r < 1.04; m = Mesh(); Q = np.zeros((ny+2, nx+2, 3)); del Q
+    col = np.asarray(tint)*((1+.12*n(9, 2.2)+.10*n(10, .35))*(1-.66*W)*(1+.9*np.clip(H-lift, -.05, .06)*6*.4))[..., None]; G = np.stack((X, Y, Z), -1); keep = r < 1.04; m = Mesh(); Q = np.zeros((ny+2, nx+2, 3)); del Q
     dx, dy = np.gradient(G, axis=1), np.gradient(G, axis=0); N = np.cross(dx, dy); N /= np.linalg.norm(N, axis=-1, keepdims=True); from lite.mesh import TILE; k = TILE.get(mat, 4.)
     i, j = np.nonzero(keep[:-1, :-1] & keep[1:, :-1] & keep[:-1, 1:] & keep[1:, 1:]); A = [(i, j), (i, j+1), (i+1, j+1), (i+1, j)]; tri = [(0, 1, 2), (0, 2, 3)]
     T, UV, C, NN = (np.concatenate([np.stack([F[A[q]] for q in t], 1) for t in tri]) for F in (G, G[..., :2]/k, col, N)); m.tris(mat, T, UV, C, NN)
