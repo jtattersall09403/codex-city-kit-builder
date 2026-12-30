@@ -91,7 +91,7 @@ def herbs(k, i):
         for f in (.35, .65, 1.): r = p+(q-p)*f; k.sheet(r-w, r+(q-p)*.16, r+w, r-(q-p)*.12, 'cloth', c)
     k.tie((-.05, 0, .018), (1, 0, 0), .05, .036, 3, .003)
 @kind('candle wax taper')
-def candle(k, i): dress.candle(k, i)
+def candle(k, i): k.turned((0, 0, 0), Z, [(0, .048), (.006, .055), (.014, .05), (.015, .02)], 'strap', 12, BRASS, grain=False); k.turned((0, 0, .012), Z, [(0, .019), (.03, .021), (.09, .018), (.098, .011)], 'bone', 10, (.98, .86, .60), (False, True), grain=False); k.round([(0, 0, .108), (.002, 0, .122)], .0016, 'bark', 4, .25)
 @kind('lantern')
 def lantern(k, i):
     k.turned((0, 0, 0), Z, [(0, .07), (.02, .075), (.028, .05)], 'strap', 8, IRON, grain=False); k.turned((0, 0, .20), Z, [(0, .078), (.015, .08), (.05, .03), (.065, .012)], 'strap', 8, IRON, grain=False)
@@ -275,7 +275,7 @@ def cart(k, i): k.board(-.5, .5, -.8, .7, .55, .60, 'board0'); [k.board(*sorted(
 @kind('candlestick candelabra')
 def candlestand(k, i): k.turned((0, 0, 0), Z, [(0, .13), (.02, .12), (.04, .03)], 'strap', 10, IRON, grain=False); k.round([(0, 0, .03), (0, 0, 1.25)], .013, 'strap', 7, IRON); k.turned((0, 0, 1.25), Z, [(0, .02), (.02, .07), (.03, .07)], 'strap', 10, IRON, grain=False); k.turned((0, 0, 1.28), Z, [(0, .022), (.13, .020), (.135, .012)], 'cloth', 9, (.95, .9, .75), grain=False)
 @kind('dummy straw target')
-def dummy(k, i): k.bar((0, 0, 0), (0, 0, 1.2), .08); k.bar((-.5, 0, 1.3), (.5, 0, 1.3), .06); k.turned((0, 0, .75), Z, [(0, .13), (.15, .19), (.50, .21), (.68, .15), (.74, .06)], 'reed', 12); ball(k, (0, 0, 1.62), .13, (.72, .60, .40), 'cloth', 10); [k.tie((0, 0, z), (0, 0, 1), .38, .38, 3, .008) for z in (.92, 1.2)]
+def dummy(k, i): [k.bar(a, b, .09, .07) for a, b in (((-.38, 0, .035), (.38, 0, .035)), ((0, -.38, .035), (0, .38, .035)))]; [k.bar((x, 0, .05), (x*.1, 0, .42), .045) for x in (-.3, .3)]; k.bar((0, 0, 0), (0, 0, 1.2), .08); k.bar((-.5, 0, 1.3), (.5, 0, 1.3), .06); k.turned((0, 0, .70), Z, [(0, .10, .7), (.06, .20), (.22, .175), (.24, .17, .7), (.26, .18), (.50, .23), (.52, .22, .7), (.54, .23), (.70, .17), (.78, .06)], 'mat', 14, (1.25, 1.05, .66), grain=False); [k.round([(.19*math.cos(j*2.4), .19*math.sin(j*2.4), .74), (.25*math.cos(j*2.4+.2), .25*math.sin(j*2.4+.2), .56)], .010, 'reed', 4, (1.2, 1., .6), (False, False)) for j in range(18)]; ball(k, (0, 0, 1.62), .13, (.72, .60, .40), 'cloth', 10); [k.tie((0, 0, z), (0, 0, 1), .38, .38, 3, .008) for z in (.92, 1.2)]
 
 
 @kind('shieldstand')
@@ -332,12 +332,14 @@ class Leaves:
     """Cards of leaf: each a strip bent along a curve, its normals turned up and out so that it takes light as foliage does."""
     def __init__(self): self.P, self.U, self.N, self.C, self.I = [], [], [], [], []
 
-    def card(self, cell, path, w, side, col=1., mid=None):
+    def card(self, cell, path, w, side, col=1., mid=None, fold=.12):
         P = np.asarray(path, float); n = len(P); s = np.asarray(side, float); w = np.broadcast_to(w, n); ox, oy = CELL[cell]; t = np.linspace(.01, .99, n); at = sum(len(p) for p in self.P)
-        for e in (-1, 1): self.P.append(P+s*(e*w[:, None]/2)); self.U.append(np.stack([np.full(n, (ox+.5+e*.49)/4), (oy+1-t)/2], 1))
-        q = P-(P.mean(0) if mid is None else np.asarray(mid)); q = q/np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-6)*.7+[0, 0, .8]; q /= np.linalg.norm(q, axis=1, keepdims=True); self.N += [q, q]
-        c = np.broadcast_to(np.asarray(col, float), 3)*(np.linspace(.62, 1.05, n)[:, None]); self.C += [c, c]
-        for j in range(n-1): a, b = at+j, at+n+j; self.I += [(a, b, b+1), (a, b+1, a+1)]
+        dip = np.cross(s, np.gradient(P, axis=0)); dip /= np.maximum(np.linalg.norm(dip, axis=1, keepdims=True), 1e-6); dip *= np.sign(dip[:, 2:]+1e-9); fold = fold*w[:, None]
+        for e in (-1, 0, 1): self.P.append(P+s*(e*w[:, None]/2)+dip*fold*(abs(e)-.5)); self.U.append(np.stack([np.full(n, (ox+.5+e*.49)/4), (oy+1-t)/2], 1))      # folded a little along its rib
+        q = P-(P.mean(0) if mid is None else np.asarray(mid)); q = q/np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-6)*.7+[0, 0, .8]; q /= np.linalg.norm(q, axis=1, keepdims=True); q = np.tile([0., 0., 1.], (n, 1)) if cell in ('grass', 'reed') else q; k = s*.45; self.N += [q-k, q, q+k]
+        c = np.broadcast_to(np.asarray(col, float), 3)*(np.linspace(.62, 1.05, n)[:, None]); self.C += [c*.94, c*.86, c]
+        for m in (0, 1):
+            for j in range(n-1): a, b = at+m*n+j, at+(m+1)*n+j; self.I += [(a, b, b+1), (a, b+1, a+1)]
 
     def arch(self, cell, at, a, L, rise, w, droop=1., col=1., n=6, twist=0.):
         """A frond from `at` out along the heading a: up, then over."""
@@ -356,7 +358,7 @@ def grow(kind_, i, k):
     """A plant about one metre high (or its own height for a tree), as leaves and wood."""
     L = Leaves(); c = lambda *p: chance(i, *p)
     if kind_ == 'fern': [L.arch('fern', (0, 0, .02), j*2.4+c(j), .75+.3*c(j, 2), .55+.5*c(j, 3)*(1-j/16), .34, 1.1, (.95, 1., .8)) for j in range(13)]
-    elif kind_ == 'leafy': [L.arch('broad' if i % 2 else 'sword', (0, 0, 0), j*2.4, .55+.25*c(j), .75+.5*c(j, 3)*(1-j/14), .22 if i % 2 else .13, 1.25, .95, 9) for j in range(16 if i % 2 else 20)]
+    elif kind_ == 'leafy': [L.arch('broad' if i % 2 else 'sword', (0, 0, 0), j*2.4, .55+.25*c(j), .75+.5*c(j, 3)*(1-j/14), .17 if i % 2 else .11, 1.3, .95, 9) for j in range(16 if i % 2 else 20)]
     elif kind_ in ('shrub', 'flowering'):
         for j in range(5): a = j*T/5+i; p = np.array((.22*math.cos(a), .22*math.sin(a), .50+.12*c(j))); k.round([(0, 0, 0), p*.6, p], [.018, .012, .006], 'bark', 5, .8, (False, False)); L.clump(p, .34, 9, i*7+j)
         L.clump((0, 0, .72), .34, 10, i*5)
@@ -364,7 +366,8 @@ def grow(kind_, i, k):
     elif kind_ in ('palm', 'banana'):
         n = 'palm' if kind_ == 'palm' else 'broad'; h = 0. if kind_ == 'palm' else .42
         if h: k.round([(0, 0, 0), (.01, 0, h*.6), (0, .01, h)], [.055, .045, .030], 'reed', 9, (.72, .74, .5), (False, False))
-        [L.arch(n, (0, 0, h), j*2.4, .42+.15*c(j), (.62-.35*(j/14))*(1-h)*1.1, .30 if h == 0 else .17, 1.15+.3*c(j, 2), .95, 7) for j in range(13 if h == 0 else 11)]
+        [L.arch(n, (0, 0, h), j*2.4, .42+.15*c(j), (.62-.35*(j/14))*(1-h)*1.1, .30 if h == 0 else .125, 1.2+.4*c(j, 2), .95, 9) for j in range(13 if h == 0 else 13)]
+        if h: [k.round([(0, 0, h-.10), (.03*math.cos(j*2.4), .03*math.sin(j*2.4), h+.03), (.09*math.cos(j*2.4), .09*math.sin(j*2.4), h+.13)], [.020, .012, .004], 'reed', 5, (.62, .72, .36), (False, False)) for j in range(13)]
     elif kind_ == 'tallpalm':
         X = [(.05*math.sin(z*2.2), .03*z*z, z*.80) for z in np.linspace(0, 1, 9)]; k.round(X, [.030, .022, .019, .018, .017, .017, .016, .016, .018], 'bark', 9, (.95, .88, .78), (False, False)); [L.arch('palm', X[-1], j*2.4, .30+.05*c(j), .20-.018*j+.05, .15, 1.3, .95, 7) for j in range(17)]
     elif kind_ in ('tree', 'slim'):
@@ -373,8 +376,8 @@ def grow(kind_, i, k):
         for j in range(9):
             a = j*2.4; z = .42+.50*(j+.5)/9; r = w*(1.05-abs(z-.60)*1.4); p = np.array((r*math.cos(a), r*math.sin(a), z)); k.round([(.01, .01, z-.16), p*[.6, .6, 1]-[0, 0, .05], p], [.010, .007, .003], 'bark', 5, .9, (False, False)); L.clump(p, .15 if not slim else .10, 13, i*11+j)
         L.clump((0, 0, .90), .12 if not slim else .09, 12, i)
-    elif kind_ == 'reed': [L.card('reed', [(.0+x, y, 0), (x+.02, y, .5), (x+.06, y+.02, 1.)], .55, (math.cos(a), math.sin(a), 0), .95) for x, y, a in ((0, 0, 0), (.05, .1, 1.1), (-.08, .05, 2.2))]
-    elif kind_ == 'grass': [L.card('grass', [(0, 0, -.03), (.03*math.cos(a+1), .03*math.sin(a+1), .5), (.10*math.cos(a+1), .10*math.sin(a+1), 1.)], 1.5, (math.cos(a), math.sin(a), 0), .9) for a in (0, 1.05, 2.1)]
+    elif kind_ == 'reed': [L.card('reed', [(x, y, -.04), (x+.02, y, .5), (x+.05+.08*c(j), y+.05*c(j, 2), 1.-.3*c(j, 3))], .34, (math.cos(a), math.sin(a), 0), .8, fold=.2) for j, (x, y, a) in enumerate(((0, 0, 0), (.12, .16, 1.1), (-.14, .08, 2.2), (.02, -.17, 2.9), (-.10, -.12, .6)))]
+    elif kind_ == 'grass': [L.card('grass', [(.3*c(j)*math.cos(j*2), .3*c(j)*math.sin(j*2), -.05), (.04*math.cos(a+1), .04*math.sin(a+1), .45), (.16*math.cos(a+1), .16*math.sin(a+1), .95-.35*c(j, 7))], 1.7, (math.cos(a), math.sin(a), 0), (.62, .66, .56), fold=.25) for j, a in enumerate((0, .8, 1.6, 2.5))]
     elif kind_ == 'hist':                                                     # a stand-in for the held Hist: one great bole, its roots, a broad crown
         k.round([(0, 0, -.02), (.01, 0, .06), (.02, .01, .20), (0, .02, .42), (-.01, .01, .60)], [.115, .075, .058, .052, .045], 'bark', 16, (.92, .84, .74), (False, False))
         for j in range(9): a = j*T/9+.3*c(j); r = .20+.10*c(j, 2); k.round([(.02*math.cos(a), .02*math.sin(a), .12), (.09*math.cos(a), .09*math.sin(a), .035), (.16*math.cos(a+.2), .16*math.sin(a+.2), .02), (r*math.cos(a+.1), r*math.sin(a+.1), -.02)], [.035, .026, .015, .006], 'bark', 7, .85, (False, False))
@@ -404,6 +407,10 @@ THING = dict(chain='rope', skeleton='bone', shackle='rope', shackles='rope', hin
 WALLED = {'hanging', 'pegs'}
 
 
+FINE = {'chair', 'roundtable', 'cupboard', 'shelf', 'hanging', 'rug', 'book', 'box', 'cushion', 'bed'}       # what a Dunmer scene has in red lacquer; its casks and carts are grey wood
+def sheet_of(make): return 'explorer\\'+paint.MAKES[make].lower()
+
+
 class Shop:
     def __init__(self, make='imp'):
         self.make, self.sheet, self.made, self.unknown, self.used = make, 'explorer\\'+paint.MAKES[make].lower(), {}, {}, {}
@@ -419,11 +426,10 @@ class Shop:
 
     def draw(self, name, i=0):
         """A prop by its kind, drawn once; three of each kind, so that no shelf is a row of one."""
-        i = i % (6 if name == 'gem' else 3 if name not in ('book', 'cloth', 'bowl') else 7); key = f'prop:{name}:{i}'
+        rough = self.make == 'dun' and name not in FINE; i = i % (6 if name == 'gem' else 3 if name not in ('book', 'cloth', 'bowl') else 7); key = f'prop:{name}:{i}'
         if key not in self.made:
-            k = K(self.make); k.n = sum(map(ord, name))+31*i; KINDS[name]['make'](k, i); big = np.ptp(k.m.bounds(), axis=0).max() if hasattr(k.m, 'bounds') else 1.
-            shade.place({name: k.m}, [(name, (0, 0, 0), 0., 1., None)], [], low=.50, reach=.30 if big > .5 else .08, near=.004); self.made[key] = _shape(k.m, self.sheet)
-            if self.make == 'dun': [q.update(C=q['C']*(.62, .74, .80)) for q in self.made[key]]            # the lacquer's red is for fine things, not for a cask
+            k = K('poo' if rough else self.make); k.n = sum(map(ord, name))+31*i; KINDS[name]['make'](k, i); big = np.ptp(k.m.bounds(), axis=0).max() if hasattr(k.m, 'bounds') else 1.
+            shade.place({name: k.m}, [(name, (0, 0, 0), 0., 1., None)], [], low=.50, reach=.30 if big > .5 else .08, near=.004); self.made[key] = _shape(k.m, sheet_of('poo') if rough else self.sheet)
         return key
 
     def fit(self, key, size, middle=(0, 0), foot=0., loose=True):
@@ -462,6 +468,7 @@ class Shop:
         W = tokens(word); n = SAID.get(word) or SAID.get(bare) or next((q for w in reversed(W) for q in KINDS if w == q or w in KINDS[q]['words'] and q in ('chair', 'stool', 'bench', 'table', 'bed', 'bedroll', 'shelf', 'cupboard', 'chest', 'barrel', 'crate', 'sack', 'firewood', 'rug', 'hanging', 'brazier', 'anvil', 'forge', 'loom', 'grindstone', 'lantern', 'storejar', 'bigbasket', 'basket', 'rope', 'fish', 'meat', 'mushroom', 'herbs', 'cart', 'pegs')), None)
         if not n: n = FURNITURE.get(r.get('kind'), 'crate'); self.unknown[word] = n
         if n == 'basket': n = 'bigbasket'
+        if n == 'bedroll': s[2] = min(s[2], .36)
         key = self.draw(n, i); self.used[n] = self.used.get(n, 0)+1; return key, self.fit(key, s, mid, foot, False)
 
     def plant(self, row):
@@ -474,12 +481,14 @@ class Shop:
 
 
 def sheets(make):
-    """The two sheets every prop wears, as pictures of ours: {name: (colour RGBA 0..255, normal with green down 0..255)}."""
+    """The sheets the props wear, as pictures of ours: {name: (colour RGBA 0..255, normal with green down 0..255)}."""
     from PIL import Image
     from sheets import field
-    paint.OUT.mkdir(parents=True, exist_ok=True); paint.one(make); n = paint.MAKES[make]; c = np.asarray(Image.open(paint.OUT/f'{n}.png').convert('RGBA')); q = np.asarray(Image.open(paint.OUT/f'{n}_n.png').convert('RGBA')).copy(); q[..., 1] = 255-q[..., 1]
-    a, h = leaves(); s = np.asarray(field.normal(np.vstack((h, h))*.004, 1.)); s = s[:len(h)] if s.max() > 1.5 else np.rint((s[:len(h)] if s.min() >= 0 else s[:len(h)]*.5+.5)*255); s = np.dstack((s[..., 0], 255-s[..., 1], s[..., 2], np.full(h.shape, 60.)))
-    return {f'explorer\\{n.lower()}': (c, q), LEAF: (np.rint(a*255).clip(0, 255).astype('u1'), s.clip(0, 255).astype('u1'))}
+    paint.OUT.mkdir(parents=True, exist_ok=True); out = {}
+    for m in {make, 'poo'} if make == 'dun' else {make}:
+        paint.one(m); n = paint.MAKES[m]; c = np.asarray(Image.open(paint.OUT/f'{n}.png').convert('RGBA')); q = np.asarray(Image.open(paint.OUT/f'{n}_n.png').convert('RGBA')).copy(); q[..., 1] = 255-q[..., 1]; out[sheet_of(m)] = (c, q)
+    a, h = leaves(); s = np.asarray(field.normal(np.vstack((h, h))*.004, 1.))[:len(h)]; s = s if s.max() > 1.5 else np.rint((s if s.min() >= 0 else s*.5+.5)*255); s = np.dstack((s[..., 0], 255-s[..., 1], s[..., 2], np.full(h.shape, 60.)))
+    out[LEAF] = (np.rint(a*255).clip(0, 255).astype('u1'), s.clip(0, 255).astype('u1')); return out
 
 
 if __name__ == '__main__':                                                       # python viewer/explorer/props.py : each kind, its triangles

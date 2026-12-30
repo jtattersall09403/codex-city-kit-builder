@@ -122,6 +122,7 @@ def pack(space, mats):
     out = dict(name=space.name, meshes=rows, triangles=tris, lights=space.lights, fires=space.fires, **space.extra)
     if space.walls:
         W = np.concatenate(space.walls); a = np.linalg.norm(np.cross(W[:, 1]-W[:, 0], W[:, 2]-W[:, 0]), axis=1); W = W[a > 1e-5]; P, I = np.unique(np.round(W.reshape(-1, 3), 3), axis=0, return_inverse=True); out['solid'] = dict(v=put(P.astype('<f4')), nv=len(P), i=put(I.ravel().astype('<u4')), ni=int(I.size))
+    if out.get('land') and out['land'].get('foot'): out['land']['foot']['at'] = put(out['land']['foot']['at'])
     for k in ('volume', 'land'):
         if k in out and out[k]:
             for q, a in list(out[k].items()):
@@ -160,7 +161,7 @@ def volume(space, lo, hi, step, sky, most=52000, rays=40):
             e = (cos[on]*falls(r[on], l['reach'])*l['strength'])[:, None]*alb[on]
             if l['kind'] == 'day': E[k[on], 3] += e.mean(1)
             else: E[k[on], :3] += e*np.asarray(l['colour'])
-    E /= rays; E[:, :3] *= 1.6; E[:, 3] *= 1.6                                                            # the bounces after the first
+    E /= rays; E[:, :3] *= 1.25; E[:, 3] *= 1.4                                                            # the bounces after the first
     if sky: E[:, 3] = opened/rays
     bad = (shut/rays > .30).reshape(n[::-1]); E = E.reshape(*n[::-1], 4)
     for _ in range(3):                                                                                       # points inside a wall take what their neighbours have
@@ -232,28 +233,49 @@ def ground(space, L, waters, centre, radius, roads):
     X, Y, Z, st = L['x'], L['y'], L['z'], L['step']; n = len(X); built = np.zeros((n, n), bool); T, _ = space.triangles()
     own = np.concatenate([move(M, s['P'])[s['I']] for k, S, M in space.parts for s in S if not k.startswith(('plant:', 'far:'))] or [np.zeros((0, 3, 3))]); c = np.concatenate([own.mean(1), own.reshape(-1, 3), (own+np.roll(own, 1, 1)).reshape(-1, 3)/2]) if len(own) else np.zeros((0, 3))
     i = np.rint((c[:, :2]-[X[0], Y[0]])/st).astype(int); ok = ((i >= 0) & (i < n)).all(1); i, c = i[ok], c[ok]; low = np.abs(c[:, 2]-Z[i[:, 1], i[:, 0]]) < .55; built[i[low, 1], i[low, 0]] = True
-    far = distance_transform_edt(~built)*st if built.any() else np.full((n, n), 99.); level = np.full((n, n), -99.)
+    far = distance_transform_edt(~built)*st if built.any() else np.full((n, n), 99.); level = np.full((n, n), -99.); bare = np.zeros((n, n), bool)
     from shapely import contains_xy, Polygon
-    for w in waters: gx, gy = np.meshgrid(X, Y); near = contains_xy(Polygon(w['outline']).buffer(6 if w['kind'] != 'marsh' else 0), gx, gy); level[near] = np.maximum(level[near], w['z'])
+    for w in waters: gx, gy = np.meshgrid(X, Y); near = contains_xy(Polygon(w['outline']).buffer(6 if w['kind'] != 'marsh' else 0), gx, gy); level[near] = np.maximum(level[near], w['z']); bare = bare | near if re.search('salt|brine|pan', w['what']+w['kind']) else bare
     for p in roads: far = np.minimum(far, np.hypot(X[None]-p[0], Y[:, None]-p[1])*.7)
     rng = np.random.default_rng(5); mott = gaussian_filter(rng.normal(size=(n, n)), 3); mott /= mott.std(); green = L['green']*np.clip((far-.7-.35*mott)/1.7, 0, 1)*np.clip((Z-level-.12+.10*mott)/.5, 0, 1); wet = np.clip(1-(Z-level-.05)/.55, 0, 1)
-    L['green'], L['wet'], L['level'] = green, wet, level
-    return dict(x0=round(float(X[0]), 3), y0=round(float(Y[0]), 3), step=round(float(st), 5), n=n, z=Z.astype('<f4'), paint=np.stack([np.rint(green*255), np.rint(wet*255)], -1).astype('u1'))
+    L['green'], L['wet'], L['level'] = green, wet, np.where(bare, -99., level)          # no reed grows by a salt pan
+    return dict(x0=round(float(X[0]), 3), y0=round(float(Y[0]), 3), step=round(float(st), 5), n=n, z=Z.astype('<f4'), paint=np.stack([np.rint(green*255), np.rint(wet*255)], -1).astype('u1'), foot=foot(space, L, radius))
+
+
+def foot(space, L, radius, n=1024):
+    """Where things stand on the ground: a picture of the shade at their feet, a hand's breadth fine, about the scene's middle."""
+    from scipy.ndimage import gaussian_filter, map_coordinates
+    half = min(radius*1.1, 70.); A = np.zeros((n, n), 'f4'); rng = np.random.default_rng(1)
+    for key, S, M in space.parts:
+        if key.startswith(('far:', 'plant:grass')): continue
+        for s in S:
+            T = move(M, s['P'])[s['I']]; T = T[(np.abs(T[:, 0, :2]) < half+3).all(1)]
+            if not len(T): continue
+            g = map_coordinates(L['z'], [(T[:, :, 1].mean(1)-L['y'][0])/L['step'], (T[:, :, 0].mean(1)-L['x'][0])/L['step']], order=1, mode='nearest'); T = T[(T[..., 2].min(1)-g < .45) & (T[..., 2].max(1)-g > -.4)]
+            if not len(T): continue
+            a = np.linalg.norm(np.cross(T[:, 1]-T[:, 0], T[:, 2]-T[:, 0]), axis=1)/2; k = np.minimum(np.ceil(a*90).astype(int)+1, 4000); i = np.repeat(np.arange(len(T)), k); u, v = rng.random(len(i)), rng.random(len(i)); f = u+v > 1; u[f], v[f] = 1-u[f], 1-v[f]; P = T[i, 0]+(T[i, 1]-T[i, 0])*u[:, None]+(T[i, 2]-T[i, 0])*v[:, None]; q = ((P[:, :2]+half)/(2*half)*n).astype(int); ok = ((q >= 0) & (q < n)).all(1); A[q[ok, 1], q[ok, 0]] = .45 if key.startswith('plant:') else 1.
+    px = n/(2*half); B = np.clip(gaussian_filter(A, .10*px)*1.0+gaussian_filter(A, .32*px)*.75, 0, 1); return dict(half=half, n=n, at=np.rint(B*255).astype('u1'))
 
 
 def scatter(shop, space, L, centre, radius, seed=11):
     """Grass and reeds: tufts where the ground is green, reeds along the water's edge. Thick near the scene, thin beyond."""
-    rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(9000, math.pi*R*R*1.1)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
+    rng = np.random.default_rng(seed); R = min(radius*1.25, 75.); n = int(min(30000, math.pi*R*R*2.6)); a = rng.random(n)*math.tau; r = R*np.sqrt(rng.random(n)); x, y = centre[0]+r*np.cos(a), centre[1]+r*np.sin(a); i = ((x-L['x'][0])/L['step']); j = ((y-L['y'][0])/L['step']); i0, j0 = np.clip(i.astype(int), 0, len(L['x'])-2), np.clip(j.astype(int), 0, len(L['y'])-2); u, v = i-i0, j-j0
     at = lambda A: A[j0, i0]*(1-u)*(1-v)+A[j0, i0+1]*u*(1-v)+A[j0+1, i0]*(1-u)*v+A[j0+1, i0+1]*u*v
-    z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.85*(1-.6*(r/R)); reeds = ~grass & (w > -.55) & (w < .30) & (q < .22) & (at(L['level']) > -50)
-    for k, on, lo, hi in (('grass', grass, .28, .62), ('reed', reeds, 1.0, 1.9)):
-        for e in np.flatnonzero(on)[:5200 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(rng.uniform(lo, hi)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
+    z, g, w = at(L['z']), at(L['green']), at(L['z'])-at(L['level']); q = rng.random(n); grass = q < g*.95*(1-.55*(r/R)); reeds = ~grass & (w > -.60) & (w < .16) & (q < .12) & (at(L['level']) > -50)
+    for k, on, lo, hi in (('grass', grass, .16, .46), ('reed', reeds, 1.0, 1.9)):
+        for e in np.flatnonzero(on)[:15000 if k == 'grass' else 700]: key, M = shop.plant(dict(kind=k, tall=float(rng.uniform(lo, hi)), id=str(int(e) % 4))); space.add(key, shop.made[key], turn(rng.random()*math.tau, (x[e], y[e], z[e]))@M)
 
 
 # ---- the scene -----------------------------------------------------------------------------------------------------------------
+def wicks(space, n0):
+    """A candle laid as a loose thing burns, with no light of its own beyond its glow."""
+    for key, _, M in space.parts[n0:]:
+        if key.startswith('prop:candle:'): space.fires.append(dict(kind='candle', at=(M@[0, 0, .112, 1])[:3].round(3).tolist(), width=.06, high=round(.16*float(np.linalg.norm(M[:3, 2])), 3), out=None))
+
+
 def furnish(city, shop, space, folder, record, M0, metres):
     """Held furniture as our props, and the loose things on it."""
-    F = load(folder/'furnish.json', {}); things = F.get('things', []); own = {k.lower() for k in ([r.get('mesh') or r.get('key') for r in record.get('refs') or []]+[r['key'] for r in city.refs]) if k}
+    n0 = len(space.parts); F = load(folder/'furnish.json', {}); things = F.get('things', []); own = {k.lower() for k in ([r.get('mesh') or r.get('key') for r in record.get('refs') or []]+[r['key'] for r in city.refs]) if k}
     stood = {}
     for n, r in enumerate(things):
         if r.get('role') == 'goods' or not r.get('pose') or not r.get('piece'): continue
@@ -272,7 +294,7 @@ def furnish(city, shop, space, folder, record, M0, metres):
     for h in record.get('held') or []:
         p = h.get('at') or h.get('position'); 
         if p: n += goods.one(shop, space, h.get('want') or h.get('thing') or h.get('id'), h.get('item') or h.get('form'), M0@turn(float(h.get('turn') or 0.), p[:3]))
-    return n
+    wicks(space, n0); return n
 
 
 def logs(shop, space, fires, metres):
