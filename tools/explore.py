@@ -7,7 +7,7 @@ says what scenes.json holds and what each complaint means. --walk opens every do
 or sticks. --all takes the scenes not marked for review too. It ends with 1 when something is wrong.
 """
 import argparse, json, subprocess, sys, time
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT/'viewer/explorer'))
 
@@ -35,7 +35,8 @@ def main():
         with ProcessPoolExecutor(min(2, len(S))) as ex:
             for i, w, t in ex.map(one, [(a.city, a.folder, s, out) for s in S]): print(f'{i}: packed in {t:.0f} s'); bad += [f'{i}: {q}' for q in w]
     if a.pictures or a.walk:
-        r = subprocess.run(['node', str(ROOT/'viewer/explorer/shoot.js'), str(out), ','.join(s['id'] for s in S), *(['pictures'] if a.pictures else []), *(['walk'] if a.walk else [])]); bad += ['the browser found faults: see above'] if r.returncode else []
+        run = lambda ids: subprocess.run(['node', str(ROOT/'viewer/explorer/shoot.js'), str(out), ','.join(ids), *(['pictures'] if a.pictures else []), *(['walk'] if a.walk else [])]).returncode; ids = [s['id'] for s in S]; run_ = [q for q in (ids[::2], ids[1::2]) if q]
+        with ThreadPoolExecutor(2) as ex: bad += ['the browser found faults: see above'] if any(ex.map(run, run_)) else []
     for q in bad: print('WRONG', q)
     print(f"{len(bad)} faults" if bad else 'nothing wrong'); return bool(bad)
 
