@@ -455,6 +455,7 @@ class Shop:
         W = tokens(r['name']); size = r['size']; weapon = r.get('kind') in ('weapon', 'armour', 'book', 'food or potion')
         flat = min(size) < .05 and max(size) > .2; n = self.name(W, size, dict(weapon='sword', armour='cuirass', book='book').get(r.get('kind'), 'bottle' if r.get('kind') == 'food or potion' else 'hide' if flat else 'purse'))
         if r.get('kind') == 'armour' and n not in ('helmet', 'boots', 'gloves', 'shield', 'cuirass', 'hide', 'cloth'): n = 'cuirass'
+        if n in ('gem', 'coin') and max(size) > .16: n = 'jar'                    # sap and amber by the crock, not a jewel as large as a head
         key = self.draw(n, i+sum(map(ord, id_))); size = list(size)
         lo, hi = box(self.made[key])
         if n in ('spear', 'sword', 'axe', 'bow', 'knife', 'broom', 'arrows', 'hammer', 'quill') and np.argmax(size) == 2: size = [size[2], max(size[:2]), min(size[:2])]     # it lies, however its own model stands
@@ -478,7 +479,7 @@ class Shop:
     def plant(self, row):
         """A plant by its kind and height; four of each."""
         n = row['kind'] if row['kind'] in ('fern', 'leafy', 'shrub', 'flowering', 'palm', 'banana', 'slim', 'tree', 'tallpalm', 'reed', 'grass', 'hist') else None
-        if not n: W = tokens(row['kind']); n = next((b for a, b in (('hist', 'hist'), ('palm', 'palm'), ('fern', 'fern'), ('reed', 'reed'), ('cane', 'reed'), ('grass', 'grass'), ('tree', 'tree'), ('mangrove', 'tree'), ('cypress', 'tree'), ('willow', 'tree'), ('flower', 'flowering'), ('vine', 'shrub'), ('bush', 'shrub')) if a in W), 'leafy'); self.unknown[f"plant {row['kind']}"] = n
+        if not n: W = tokens(row['kind']); n = next((b for a, b in (('hist', 'hist'), ('palm', 'palm'), ('fern', 'fern'), ('reed', 'reed'), ('rice', 'grass'), ('sedge', 'grass'), ('cane', 'reed'), ('grass', 'grass'), ('tree', 'tree'), ('mangrove', 'tree'), ('cypress', 'tree'), ('willow', 'tree'), ('flower', 'flowering'), ('vine', 'shrub'), ('bush', 'shrub')) if a in W), 'leafy'); self.unknown[f"plant {row['kind']}"] = n
         i = sum(map(ord, str(row.get('id', '')))) % (4 if n != 'hist' else 1); key = f'plant:{n}:{i}'
         if key not in self.made: k = K(self.make); k.n = 5*i; L = grow(n, i, k); self.made[key] = (_shape(k.m, self.sheet) if k.m.parts else [])+L
         lo, hi = box(self.made[key]); f = float(row.get('tall') or 1.)/hi[2]; M = np.diag([f, f, f, 1.]); return key, M
