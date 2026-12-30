@@ -73,3 +73,14 @@ python prove.py $names
 ```
 
 Refresh the register, proof counts, page pictures and [seen.json](../../../cities/show-ayleid/draft/seen.json) without erasing previous findings. At the root check `python tools/studied.py check show-ayleid`, `python tools/loose.py check show-ayleid`, `python tools/shared.py owed`, `python tools/explore.py show-ayleid --walk --pictures`, `python tools/handover.py check show-ayleid` and `python tools/main_check.py`. Verify the original model and texture manifest before `python tools/export.py push show-ayleid`. Push the lane and record both commits on PR 26 only when all debts are cleared.
+
+## Refreshing the owner's page
+
+From the review checkout with its normal environment active, run the following to follow the newest published export. It fetches both refs, reads the exact source commit from the manifest and unpacks into a new folder under `work/scratch`. It leaves the current draft alone. The explorer writes to `work/explore/show-ayleid`. Use the same six scene and room IDs when replacing those assets on the page.
+
+```bash
+git fetch origin kits/id-ayleid:refs/remotes/origin/kits/id-ayleid
+git show origin/kits/id-ayleid:cities/show-ayleid/refresh.sh | bash
+```
+
+To pin the first review version even after the next export, use `bash -s -- 5b9d40aef` at the end of the pipe. For files and hashes only, use `VERIFY_ONLY=1 bash`. The output includes the folder of the corresponding study scores and proofs. Read only the current close readings as scores.
