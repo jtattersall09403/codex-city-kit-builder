@@ -4,7 +4,7 @@ You work in the repository codex-city-kit-builder (skyrim-argonia is beside it, 
 
 Earlier sessions began it and handed over to you. You have the Fal tools (mcp__Fal_MCP__*; find them with ToolSearch if they are still connecting when you start). Any line of orders.md that says to hand over was for them, not for you.
 
-Check out the branch kits/id-<lane>, which has a pull request, and merge origin/main first.
+Check out the branch kits/id-<lane>, which has a pull request, and merge origin/main first, and again before each scene: other lanes send what they find there. Send what others can use of yours the hour it works (`tools/shared.py`).
 
 Read docs/identities/README.md whole, docs/identities/rulings.md whole (the project owner's rulings, which bind you), docs/studies.md, docs/identities/<lane>/places.md whole, and docs/identities/<lane>/handover.md, orders.md and requirements.md. Where an old order and the README differ, the README holds.
 

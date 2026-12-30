@@ -2,7 +2,7 @@
 
 The reader (a fresh subagent, never the builder) does all of this and nobody else writes a verdict.
 
-  1  python tools/closeup.py cut DIR STUDY RENDER [MORE RENDERS...]
+  1  python tools/closeup.py cut DIR STUDY RENDER [MORE RENDERS...]     (where STUDY's list has a row for it, its "leave" goes into the form)
         DIR/whole.jpg     the study and the first render, side by side
         DIR/study-1.jpg.. the study cut in 4 by 3 squares, enlarged, four to a sheet, named A1 to C4
         DIR/render-1.jpg..each render with a ruler of tenths along its edges
@@ -11,7 +11,9 @@ The reader (a fresh subagent, never the builder) does all of this and nobody els
         "shows"   what is in it: the thing, and the fine detail it has
         "ours"    [left, top, right, bottom] in tenths of the render (0 to 10): where OUR picture shows the thing that this is meant to be.
                   It is seldom the same corner of the picture: find the thing. "render": 2 when it is in the second one.
-                  null when ours has no such thing.
+                  null when ours has no such thing: then its score is 0, or null when the thing is one of those that are not counted.
+                  A square that holds several things: take what was BUILT in it, the largest, and judge only that. A tree, roots or ferns
+                  count only where they grow on or break what is built; a free-standing tree or bush is the game's own and is not counted.
   2  python tools/closeup.py pair DIR
         DIR/pair-1.jpg..  each square of the study beside the place in ours that you gave it, both enlarged
      Look at each pair and write in the form
@@ -29,7 +31,7 @@ The reader (a fresh subagent, never the builder) does all of this and nobody els
 
 After a cure: `cut` again with the new render into the same DIR. What the squares show and where they are is taken over; look at every pair
 again, and move a box when the thing has moved. Draw renders 2560 pixels wide. A square whose place in ours is under 250 pixels wide needs a closer
-render: give it as one more."""
+render: give it as one more. A reader who cannot draw judges what can be seen and names those squares in the return; the builder draws them."""
 import argparse
 import hashlib
 import json
@@ -88,7 +90,8 @@ def cut(d, study, renders):
             for x, y, e in ((160*t, 0, (160*t, 22)), (160*t, q.height-22, (160*t, q.height)), (0, q.height*t//10, (22, q.height*t//10)), (1578, q.height*t//10, (1600, q.height*t//10))): g.line(((x, y), e), fill='white', width=4)
             g.text((160*t+5, 2), str(t), fill='white', stroke_width=2, stroke_fill='black'); g.text((26, q.height*t//10-7), str(t), fill='white', stroke_width=2, stroke_fill='black')
         q.save(d/f'render-{i+1}.jpg', quality=90); made.append(d/f'render-{i+1}.jpg')
-    write(d/'form.json', dict(study=str(Path(study).resolve()), study_sha=sha(study), renders=[str(Path(r).resolve()) for r in renders], renders_sha=[sha(r) for r in renders], whole=dict(says='', score=''),
+    t = Path(study).parent/'studies.json'; leave = [r.get('leave', '') for r in json.loads(t.read_text(encoding='utf-8')) if r.get('picture') == Path(study).name] if t.exists() else []
+    write(d/'form.json', dict(leave=' '.join(leave), study=str(Path(study).resolve()), study_sha=sha(study), renders=[str(Path(r).resolve()) for r in renders], renders_sha=[sha(r) for r in renders], whole=dict(says='', score=''),
                               squares=[dict(square=k, shows=old.get(k, {}).get('shows', ''), ours=old.get(k, {}).get('ours', 'not looked for yet'), render=min(old.get(k, {}).get('render', 1), len(R)), there='', says='', score='') for k in SQUARES]))
     return made
 
