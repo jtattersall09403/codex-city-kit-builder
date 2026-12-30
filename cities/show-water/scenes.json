@@ -1,0 +1,236 @@
+{
+ "kit": "water",
+ "scenes": [
+  {
+   "id": "spring-quarry",
+   "title": "The spring quarry",
+   "peoples": [
+    "stone-sleepers",
+    "root-folk"
+   ],
+   "review": true,
+   "line": "An old quarry where the spring broke through. The water falls, runs down the steps and into the river, and a hall lies under it that you can swim beneath.",
+   "centre": [
+    0,
+    -4
+   ],
+   "radius": 36,
+   "rooms": [
+    "SpringHall"
+   ],
+   "start": [
+    -4.0,
+    -13.0,
+    1.25,
+    20
+   ],
+   "hour": "day",
+   "names": {
+    "SpringHall": "The hall of the spring"
+   },
+   "views": [
+    {
+     "name": "the whole quarry",
+     "eye": [
+      -1.5,
+      -33.0,
+      3.2
+     ],
+     "look": [
+      0.0,
+      4.0,
+      6.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the great fall",
+     "eye": [
+      -5.2,
+      -9.5,
+      2.95
+     ],
+     "look": [
+      0.6,
+      6.0,
+      5.6
+     ],
+     "lens": 24
+    },
+    {
+     "name": "where it lands",
+     "eye": [
+      -4.6,
+      -6.9,
+      3.1
+     ],
+     "look": [
+      0.6,
+      2.2,
+      1.6
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the sluice",
+     "eye": [
+      3.6,
+      -12.8,
+      2.95
+     ],
+     "look": [
+      -0.3,
+      -11.2,
+      0.2
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the spring steps down",
+     "eye": [
+      -15.6,
+      -6.6,
+      2.95
+     ],
+     "look": [
+      -11.6,
+      1.5,
+      3.3
+     ],
+     "lens": 26
+    },
+    {
+     "name": "the brown stream and the root",
+     "eye": [
+      8.4,
+      -8.6,
+      2.95
+     ],
+     "look": [
+      13.6,
+      1.8,
+      3.9
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the sap",
+     "eye": [
+      10.9,
+      -6.2,
+      2.85
+     ],
+     "look": [
+      14.2,
+      -2.9,
+      2.0
+     ],
+     "lens": 32
+    },
+    {
+     "name": "from the terrace",
+     "eye": [
+      -8.2,
+      1.4,
+      6.61
+     ],
+     "look": [
+      1.5,
+      6.5,
+      5.5
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the hall",
+     "room": "SpringHall",
+     "eye": [
+      4.6,
+      0.9,
+      1.7
+     ],
+     "look": [
+      6.2,
+      9.0,
+      1.6
+     ],
+     "lens": 20
+    },
+    {
+     "name": "the cistern",
+     "room": "SpringHall",
+     "eye": [
+      8.9,
+      5.2,
+      1.75
+     ],
+     "look": [
+      5.4,
+      9.6,
+      1.0
+     ],
+     "lens": 24
+    },
+    {
+     "name": "the stone head",
+     "room": "SpringHall",
+     "eye": [
+      4.0,
+      6.6,
+      1.6
+     ],
+     "look": [
+      0.9,
+      5.0,
+      0.8
+     ],
+     "lens": 28
+    },
+    {
+     "name": "the tank",
+     "room": "SpringHall",
+     "eye": [
+      4.0,
+      6.3,
+      2.0
+     ],
+     "look": [
+      1.5,
+      9.4,
+      0.7
+     ],
+     "lens": 26
+    },
+    {
+     "name": "drips and the weeping wall",
+     "room": "SpringHall",
+     "eye": [
+      5.4,
+      1.6,
+      1.65
+     ],
+     "look": [
+      12.5,
+      4.2,
+      1.4
+     ],
+     "lens": 24
+    }
+   ],
+   "stands_for": [],
+   "covers": [
+    "fall",
+    "chute",
+    "trickle",
+    "drip",
+    "spout",
+    "channel",
+    "pool",
+    "cistern",
+    "flooded",
+    "rising",
+    "sap"
+   ]
+  }
+ ]
+}
