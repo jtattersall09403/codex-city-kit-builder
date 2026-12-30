@@ -44,6 +44,7 @@ def founders(s):
     r.put("DralasWaves", V.panels, 0., 0.)
     r.put("CrossingInlay", D.tide_ring, 0., 0.)
     r.put("CrossingTiles", V.crossing_tiles, 0., 0.)
+    r.put("DralasApron", V.kneeling_stones, 0., 0.)
     r.put("ProcessionWay", V.ambulatory, 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
     r.put("DralasFringe", lambda: V.cloth(runner=True), 0., -.58, 0., .61)
@@ -104,7 +105,7 @@ def founders(s):
     r.stand("plunder", "dunmer box", -2.98, .74, -math.pi/2+.16, "container",
             "the chief has slipped the black ring into his pouch and shut the box on the beakers",
             user="the robbers’ chief", contents="household", lock=1)
-    r.stand("tools", "small chest", -3.11, -.59, -math.pi/2-.34, "container",
+    r.stand("tools", "small chest", -3.29, -.65, -math.pi/2-.34, "container",
             "the robbers’ prying irons and a strip of silk to wrap them", user="the robbers", contents="tools")
     # The thieves have sorted the fittings on the pavement between the
     # two cases. Each can still be lifted away without touching a case.
@@ -113,5 +114,18 @@ def founders(s):
           "old velothi scrap|leather strips|coin|coin|gem ruby", "household",
           "bronze to melt, leather for packing and the chief’s share of the coin", "the robbers", "full")
     r.hold("helm", "Journey to Baan Malur.esp:29D415", -2.31, .38, .06, -.37, "the last of the plunder waits for a wrapping")
+    # The jewels were sewn to the chief's new prize. Coin and one
+    # garnet have rolled farther, just clear of the patterned stone.
+    spill=(("chain","0877D5",-2.43,-.27,.007,.39),
+           ("garnet","063B45",-2.28,-.52,.027,-.18),
+           ("pearl","0854FE",-2.51,-.49,.027,-.15),
+           ("first-coin","00000F",-2.32,-.15,.007,.17),
+           ("second-coin","00000F",-2.34,-.32,.007,.84),
+           ("third-coin","00000F",-2.39,-.63,.007,.34),
+           ("fourth-coin","00000F",-2.45,-.73,.007,-.61),
+           ("fifth-coin","00000F",-2.53,-.67,.007,-.32))
+    for key,record,x,y,z,turn in spill:
+        r.hold(key,"Skyrim.esm:"+record,x,y,z,turn,
+               "the chief ripped the jewelled chain free and dropped his share of the fare")
     r.free("circuit", "a dry walk around the offering table to all six burials and back to the wet stair")
     r.views = {"the first crossing": ((.06, -3.92, 1.54), (0., 2.9, 1.59), 14)}

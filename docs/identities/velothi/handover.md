@@ -1,8 +1,8 @@
 # Handover of the Velothi lane
 
-## Current sitting, 30 December 2026, after 22:44 UTC
+## Current sitting, 30 December 2026, after 22:58 UTC
 
-PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 688 files of the earlier 9f2a7216 snapshot at export 1dedfbd1. Main is merged through dda02080. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
+PR 28 remains open. Use the scores below and the actual comparisons in studies/close. The owner requested a review copy before all art passes. On export/show-velothi check made_at in manifest.json against the lane commit. The standard importer verified all 689 files of the earlier ee16c576 snapshot at export 11b2a83b. Main is merged through dda02080. Read the lead comments and orders.md before the next scene. The owner stopped all further generation. Work from the 17 existing studies and draw the authored geometry.
 
 | View | Whole | Mean | Counted | Verdict | Weakest area at last reading |
 | --- | ---: | ---: | ---: | --- | --- |
@@ -15,7 +15,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 | BarredHall | 95 | 95.33 | 12 | equal | Keep the approved build. |
 | ash-street | 86 | 87.08 | 12 | short | C3 · Repeated wedges have steep dark faces and clean tops. The ash meets them abruptly with little fine grit or powder banked against their edges. |
 | AshWalk | 82 | 82.82 | 11 | short | C2 · Only part of the case is visible and it sits isolated from any sacks or loose finds. |
-| Founders | 92 | 92.58 | 12 | short | C1 · The cloth lies almost flat between cases. The study has deep pooled folds and small valuables strewn onto the paving beside the nearer case. Lids and preview geometry are exempt. |
+| Founders | 95 | 95.50 | 12 | equal | Keep the approved build. |
 | netch-farm | 63 | 64.08 | 12 | short | B2 · The study layers steps, tied fabric, angled supports and a jar around the landing. The approach here has little depth or shelter. |
 | FarmHouse | 51 | 49.58 | 12 | short | C4 · The study has storage with layered wicker rims, lids and folded fabric with visible repairs. Our table has little beyond wood grain. |
 | CalfShed | 61 | 58.00 | 12 | short | C4 · The study gives the sack gathered folds, a slumped base and rough cloth. Here the stiff sack and regular weave lose almost all surface relief. |
@@ -26,7 +26,7 @@ PR 28 remains open. Use the scores below and the actual comparisons in studies/c
 
 ### Continue here
 
-Keep the passed High Doors rooms and BarredHall. Start from the lowest squares in Founders, then revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
+Keep the passed High Doors rooms, BarredHall and Founders. Revisit the remaining short rows scene by scene. A missing score on a square is excluded from the mean. Zero counts. Give each new render set to a fresh reader using tools/closeup.py steps 1 to 3. Preserve the square assignments in the same cut directory. Do not declare completion until all 17 have passed, the checks including handover are clean and the new export is verified.
 
 Use the five-module rebuild below. A fresh checkout needs the full sheet build. For another material pass repaint the named maps before packing. Use the explorer at 2560 pixels for the last comparisons. In the sea scene use the lower water view and the seven shoal cameras. For Dralas use the first three approach views, the southern slope in mound and the bank and votive cameras. The comparison sheets and scores are tracked. The individual full-sized renders stay local.
 
@@ -96,7 +96,7 @@ python tools/explore.py show-velothi --all --pictures --walk
 python cities/show-velothi/inspect_views.py silk-courts web
 ```
 
-The first four are on the review page. The command with --all includes the extra ruin. The additional camera groups in order are north, tide, mound, crop and web. The paired right images show the actual kit in the explorer or the local room renderer. The water crew can take the six basin and shore records in water.json. The held furnishings, plants and goods remain measurement references. See viewer.md for the differences in preview. The lead handles merging into main.
+Four scenes are marked for review in the original brief. Always pass --all for the owner's page so that Silk Courts and FeedingPit are included. The additional camera groups in order are north, tide, mound, crop and web. The paired right images show the actual kit in the explorer or the local room renderer. The water crew can take the six basin and shore records in water.json. The held furnishings, plants and goods remain measurement references. See viewer.md for the differences in preview. The lead handles merging into main.
 
 All five assemblies cover the 51 requirements. The 17 reusable sets include single goods at an exact pose in room.held. Read their item once. The items list on that same row identifies the goods in the reusable set. Check takeable.json with `python tools/loose.py check show-velothi` and the placement links with `python -m pytest -q tests/test_velothi_sets.py`. The reader's terms describe the stand-ins. Each name and ID give what the player actually finds.
 
@@ -108,10 +108,14 @@ Use the latest verdicts in studies/close, with the matching rows of studies/stud
 
 The new shared checker uses tools/loose.py during a build. The lane's own test of the placement of every goods row is now check_goods.py. Run both. The shelf's foot and board thickness now add up to its former elevation. Its head field gives the free space for the goods.
 
-## Checkpoint at 22:44 UTC
+## Checkpoint at 22:58 UTC
 
-The owner wants all scenes for review even where the art is short. Three pass and fourteen remain below the bar. Founders rose from 90 / 91.33 to 92 / 92.58 with new folded silk, fan paving and three more inspection angles. Its packing cloth and paving still need work. Keep the near case usable and any spilled jewellery individually takeable. Recheck the detail around the studs and vary the bronze casts by family. Netch Farm and Silk Courts still have the weakest readings.
+Four passes, thirteen short. Founders now scores 95 / 95.5. The new family groups have different bronze casts. The spill beside the folded cloth uses eight separate takeable items. The small chest stood on a fold at the first attempt and now stands on stone. The remaining weaker details there are the corners of the outer paving, stiff folds near the cases and the border of the silk.
 
-This build has 545 models, 110 far models and 34 texture files. The busiest 25 squares have 247,120 triangles, 13 joined draws, 12 sheets and three lights. The heaviest standard view has 228,206 triangles. All 119 tests pass. The plant sizes now follow the generator ranges. The registration check, previously 371 faults, passes. All walks returned zero faults, with the shared warning about subtraction of nonfinite distances. Only the fourteen short readings block handover.
+The build has 546 models, 110 far models and 34 texture files. The busiest 25 squares have 247,059 triangles, 13 joined draws, 12 sheets and three lights. The heaviest standard view has 228,205 triangles. All 119 tests pass. All walks returned zero faults with the shared warning about subtraction of nonfinite distances. The thirteen short readings block the handover check.
 
-For the separate export use the source hash in manifest.json. Run `python tools/export.py take show-velothi <source-hash> <fresh-Data-directory>` in a clean Git environment. In this workspace a GIT_ALTERNATE_OBJECT_DIRECTORIES pointing into the older partial checkout caused the temporary fetch to fail and the tool to report the export missing. With that variable unset for take, the standard importer verified every file.
+### Refresh the owner's page
+
+Run `bash cities/show-velothi/stage_review.sh` from a checkout with the explorer dependencies. This stages a new copy under work, without replacing the previous review, your working tree or the owner's notes. It takes the source from the latest export manifest so a later source push cannot mix new placements with old models. The local committed explorer packs and draws all five scenes and walks their doors. Use the resulting work/explore/show-velothi directory and the stage's review.json together. Keep all 17 identifiers unchanged when carrying the notes forward.
+
+A combined walk and picture run on the earlier copy hit a browser timeout. The script now runs the two separately. If a temporary fetch reports a missing branch while using Git alternates, clear GIT_ALTERNATE_OBJECT_DIRECTORIES for export.py take only. The last successful pair is posted on PR 28. Keep that copy until a new one verifies.

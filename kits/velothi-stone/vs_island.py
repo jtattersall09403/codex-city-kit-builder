@@ -126,7 +126,7 @@ def _orrery(m, x, z, r):
     craft.member(m,c,c+[0,.27,0],.043,.04,BRZ,"bar",arris=0.)
 
 
-def tier(seed=1, navigator=False):
+def tier(seed=1, navigator=False, memorials=None):
     """Local origin at the opening, +y into the stone, -y into the chamber."""
     m,R = Mesh(),rand(("shelf",seed))
     for i,z in enumerate((.28,1.46)):
@@ -157,6 +157,10 @@ def tier(seed=1, navigator=False):
             tube(m,METAL,[pts[-1],np.array(pts[-1])+[-.018,-.02,-.06],
                           np.array(pts[-1])+[.023,-.003,-R.uniform(.08,.164)]],.005,3,1.1)
     else:
+        if memorials is not None:
+            for j,(x,h,r) in enumerate(memorials):
+                _urn_relief(m,x,h,r,seed+j)
+            return m
         _urn_relief(m,0,.935,.214,seed)
         for side in (-1,1):
             _urn_relief(m,.558*side,R.uniform(.48,.7),.164,seed+side)

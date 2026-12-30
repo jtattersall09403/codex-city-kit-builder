@@ -4679,6 +4679,18 @@
    2
   ]
  },
+ "ARGVsDralasApron": {
+  "model": "Argonia\\Velothi\\ARGVsDralasApron.nif",
+  "sig": "STAT",
+  "obnd": [
+   -116,
+   -116,
+   0,
+   116,
+   116,
+   1
+  ]
+ },
  "ARGVsProcessionWay": {
   "model": "Argonia\\Velothi\\ARGVsProcessionWay.nif",
   "sig": "STAT",
@@ -4712,7 +4724,7 @@
    -1,
    84,
    77,
-   160
+   164
   ]
  },
  "ARGVsDralasSill1": {
@@ -4784,7 +4796,7 @@
    -1,
    84,
    77,
-   166
+   165
   ]
  },
  "ARGVsDralasCage48": {
@@ -4808,7 +4820,7 @@
    -2,
    84,
    77,
-   157
+   164
   ]
  },
  "ARGVsDralasSeatHealer": {
@@ -4820,7 +4832,7 @@
    -1,
    84,
    77,
-   160
+   164
   ]
  },
  "ARGVsDralasSeatChild": {
@@ -4832,7 +4844,7 @@
    -1,
    84,
    77,
-   163
+   143
   ]
  },
  "ARGVsPackingSilk": {
@@ -4840,11 +4852,11 @@
   "sig": "STAT",
   "obnd": [
    -46,
-   -26,
+   -46,
    -1,
-   32,
+   34,
    26,
-   15
+   16
   ]
  },
  "ARGVsFarmHouseCover": {

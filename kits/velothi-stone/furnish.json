@@ -6188,7 +6188,15 @@
             [
               "plunder",
               "helm",
-              "sort-goods"
+              "sort-goods",
+              "chain",
+              "garnet",
+              "pearl",
+              "first-coin",
+              "second-coin",
+              "third-coin",
+              "fourth-coin",
+              "fifth-coin"
             ]
           ],
           "optional": [
@@ -6668,6 +6676,78 @@
             "Journey to Baan Malur.esp:29D415"
           ],
           "why": "the last of the plunder waits for a wrapping"
+        },
+        "chain": {
+          "id": "chain",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:0877D5"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "garnet": {
+          "id": "garnet",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:063B45"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "pearl": {
+          "id": "pearl",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:0854FE"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "first-coin": {
+          "id": "first-coin",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:00000F"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "second-coin": {
+          "id": "second-coin",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:00000F"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "third-coin": {
+          "id": "third-coin",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:00000F"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "fourth-coin": {
+          "id": "fourth-coin",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:00000F"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+        },
+        "fifth-coin": {
+          "id": "fifth-coin",
+          "role": "goods",
+          "individual": true,
+          "items": [
+            "Skyrim.esm:00000F"
+          ],
+          "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
         }
       }
     },
@@ -8835,6 +8915,20 @@
         0.02
       ]
     },
+    "Skyrim.esm:00000F": {
+      "name": "gold",
+      "kind": "loose",
+      "lo": [
+        -0.04,
+        -0.04,
+        0.0
+      ],
+      "hi": [
+        0.04,
+        0.04,
+        0.0
+      ]
+    },
     "Skyrim.esm:012FDF": {
       "name": "bucket",
       "kind": "clutter",
@@ -9122,6 +9216,34 @@
         0.13,
         0.17,
         0.03
+      ]
+    },
+    "Skyrim.esm:0854FE": {
+      "name": "pearl",
+      "kind": "ingredient",
+      "lo": [
+        -0.09,
+        -0.05,
+        -0.02
+      ],
+      "hi": [
+        0.06,
+        0.05,
+        0.03
+      ]
+    },
+    "Skyrim.esm:0877D5": {
+      "name": "gold necklace",
+      "kind": "armour",
+      "lo": [
+        -0.04,
+        -0.13,
+        0.0
+      ],
+      "hi": [
+        0.04,
+        0.13,
+        0.0
       ]
     },
     "Skyrim.esm:098620": {

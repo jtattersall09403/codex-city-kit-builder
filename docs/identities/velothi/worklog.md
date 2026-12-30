@@ -357,3 +357,9 @@ The nineteenth exterior reading of Dralas gives 86 whole and 87.08 in the square
 ### 30 December, 22:44 UTC
 
 The owner set a budget cutoff and requested a verified review build regardless of the art scores. I used 31 weekly points over 556 minutes as the estimate, keeping five points in reserve because cache reads and rendering costs can vary. Verified source 9f2a7216 against 1dedfbd1 by remote Git tree, SHA256 and a separate clean export take. Repaired the invalid plant sizes with legal heights or the matching taller species. The custom wall spills are fixed climbing pieces, now named for their attachment. Registration is clear. Worked on Founders next because the two weak foreground squares can improve independently of the street. The new ceiling-to-floor inspection still finds flat silk at the cases. 119 tests pass, all walks clear, 14 short art readings remain.
+
+### 30 December, 22:58 UTC
+
+Sent source ee16c576 and verified export 11b2a83b to the lead on PR 28 for immediate review. Because four featured scenes exclude Silk Courts, the new staging command uses --all, reads the exact source from the export, and collects the scores with the packs without touching the live page. The browser timed out trying to walk and draw together on this host, so the steps run separately. Founders passed after the new paving, bronze families, silk and loose treasure. Moved the robbers' chest clear of a raised fold after the footing check found a 20 cm obstruction. All 119 tests pass and only the thirteen short visual readings block handover.
+
+The separated passes recovered Sea Tombs and Netch Farm. All 28 door checks cleared. Inspected the 40 pictures in the staged ee16c576 copy and verified the index covers all 17 scores.

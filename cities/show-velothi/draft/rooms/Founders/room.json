@@ -422,8 +422,8 @@
    "id": "tools.spot",
    "role": "chest",
    "position": [
-    -3.11,
-    -0.59,
+    -3.29,
+    -0.65,
     0.0,
     -1.9108
    ],
@@ -609,6 +609,134 @@
    ],
    "turn": -0.37,
    "why": "the last of the plunder waits for a wrapping"
+  },
+  {
+   "id": "chain",
+   "want": "gold necklace",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0877D5"
+   ],
+   "item": "Skyrim.esm:0877D5",
+   "at": [
+    -2.43,
+    -0.27,
+    0.007
+   ],
+   "turn": 0.39,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "garnet",
+   "want": "garnet",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:063B45"
+   ],
+   "item": "Skyrim.esm:063B45",
+   "at": [
+    -2.28,
+    -0.52,
+    0.027
+   ],
+   "turn": -0.18,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "pearl",
+   "want": "pearl",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:0854FE"
+   ],
+   "item": "Skyrim.esm:0854FE",
+   "at": [
+    -2.51,
+    -0.49,
+    0.027
+   ],
+   "turn": -0.15,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "first-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.32,
+    -0.15,
+    0.007
+   ],
+   "turn": 0.17,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "second-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.34,
+    -0.32,
+    0.007
+   ],
+   "turn": 0.84,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "third-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.39,
+    -0.63,
+    0.007
+   ],
+   "turn": 0.34,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "fourth-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.45,
+    -0.73,
+    0.007
+   ],
+   "turn": -0.61,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
+  },
+  {
+   "id": "fifth-coin",
+   "want": "gold",
+   "role": "goods",
+   "items": [
+    "Skyrim.esm:00000F"
+   ],
+   "item": "Skyrim.esm:00000F",
+   "at": [
+    -2.53,
+    -0.67,
+    0.007
+   ],
+   "turn": -0.32,
+   "why": "the chief ripped the jewelled chain free and dropped his share of the fare"
   }
  ],
  "refs": [
@@ -1077,6 +1205,20 @@
   {
    "id": "velothi/131df481773b5da7",
    "mesh": "ARGVsCrossingTiles",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/Founders"
+  },
+  {
+   "id": "velothi/cf621abae53c843d",
+   "mesh": "ARGVsDralasApron",
    "type": "STAT",
    "slot": null,
    "position": [

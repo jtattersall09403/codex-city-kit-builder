@@ -147,7 +147,7 @@ SPACES = {
         "household": group("Leave fresh gifts on the low board. Put each person’s possessions high in the arch.",
                            [], [burial("guard"), burial("healer"), burial("child")], (1, 3)),
         "plunder": group("Set the chief’s box by the side aisle where the robbers can see the stair without crossing the table.",
-                         ["plunder helm sort-goods"], ["tools"], (0, 1)),
+                         ["plunder helm sort-goods chain garnet pearl first-coin second-coin third-coin fourth-coin fifth-coin"], ["tools"], (0, 1)),
     }),
     "RiceBank": ("outdoors", {"reed": "straw gold", "hide": "amber", "stone": "wet charcoal"}, {
         "ditch": group("Give the picker a stool beside the ditch. Leave the dropped hide on the bank within reach.",

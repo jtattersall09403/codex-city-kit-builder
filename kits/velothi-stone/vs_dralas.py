@@ -67,7 +67,16 @@ def tablet(i,h):
 
 def shrine(seed):
     """Two little cast memorials fixed behind the beaker, opposite the held urn."""
-    m=I.tier(seed)
+    # A single oversized cast for the guard, paired adults at the
+    # healer's seat and the smaller, closely grouped children's casts.
+    portraits={
+        1: ((-.44,.88,.194),(.25,.74,.168),(.67,.41,.101)),
+        2: ((-.55,.52,.16),(.06,.93,.21),(.57,.46,.16)),
+        3: ((-.61,.41,.12),(-.26,.63,.145),(.29,.89,.207),(.67,.48,.11)),
+        5: ((-.07,1.05,.229),),
+        6: ((-.36,.87,.20),(.37,.79,.201)),
+        7: ((-.65,.37,.114),(-.32,.5,.143),(.09,.62,.16),(.5,.56,.146))}
+    m=I.tier(seed,memorials=portraits[seed])
     side=1 if seed<4 else -1
     q=Mesh()
     I._urn_relief(q,side*.34,.68+.062*(seed%4),.19,seed)
@@ -281,18 +290,6 @@ def cloth(runner=False, w=1.54, h=1.67):
             b=.58*p[0,j+1]+.42*p[1,j+1]
             tube(m,ROPE.mat,[a,(a+b)*.5+[0,-.014,0],b],.0036,3,
                  col=(1.62,1.11,.58) if j%6 else (1.15,.26,.21))
-        if runner or w>=1.2:
-            # The silk has slipped on the second and fourth pins. The
-            # cascade starts below the fixed selvage and loosens at the hem.
-            fan=np.sin(4*math.pi*u)**2
-            slack=np.sin(math.pi*u)*np.sin(8*t+6*u)
-            p[:,:,2]-=(.021 if runner else .071)*fan*(1-t)
-            p[:,:,1]-=gather*(.031 if runner else .072)*(1+slack+.38*np.sin(55*u-13*t))
-            p[:,:,0]+=(.039 if runner else .063)*t*slack
-            # Worn, unevenly bleached patches over the ridges.
-            dye=.55+.17*np.sin(31*u+11*t)+.21*np.cos(16*t-9*u)+.19*wear
-            tint*=dye[...,None]*[.79,.71,.82]
-            tint+=np.clip((abrasion+.38*wear-.59),0,1)[...,None]*[.19,.18,.24]
         m.grid(CLOTH,p,uv,tint,True,flip=True)
         P,U,C,N=m.parts[CLOTH].pop()
         # Use the same diagonal as the flipped grid so every filament
@@ -419,6 +416,16 @@ def cloth(runner=False, w=1.54, h=1.67):
         keep=holes>(2.6 if w<1.2 and not runner else 1.)
         C[holes<2.2]*=[1.22,1.54,1.48]
         m.tris(CLOTH,P[keep],U[keep],C[keep],N[keep])
+        if runner or w>=1.2:
+            # Pale linen stitches remain where the metal heads have
+            # abraded the warp. Let individual loops stand proud.
+            for j in range(1,count-2,2):
+                a,b=p[2,j],p[2,j+1]
+                tube(m,ROPE.mat,[a,(a+b)*.5+[0,-.008,-.004],b],.0027,3,
+                     col=(1.62,1.27,.76) if j%7 else (.61,.22,.14))
+            for j in (2,18,34,50,66):
+                line=p[:5,j]+[0,-.004,0]
+                tube(m,ROPE.mat,line,.0042,3,col=(1.42,.98,.64))
         for j in range(count-1):
             a,b=p[-1,j],p[-1,j+1]
             cover.fringe(m,b,a,(.08*math.sin(j),-.19,-1),rng.uniform(.061,.154)*(1 if runner else 1.54),
@@ -494,10 +501,34 @@ def crossing_tiles(radius=2.045, count=60):
     return m
 
 
+def kneeling_stones():
+    """The inner apron, worn pale at the two steps up to the tablets."""
+    m,R=Mesh(),rand("kneeling at Dralas")
+    for i in range(24):
+        start=(i+.012)*math.pi/12
+        stop=(i+.988)*math.pi/12
+        arc=np.linspace(start,stop,6)
+        spoke=np.stack([np.cos(arc),np.sin(arc),0*arc],1)
+        wear=abs(spoke[:,1])**8
+        courses=np.array([.48,.514,1.11,1.46,1.62,1.65])
+        stone=spoke[None]*courses[:,None,None]
+        stone[:,0]+=(stone[:,1]-stone[:,0])*R.uniform(.015,.12)
+        stone[:,-1]+=(stone[:,-2]-stone[:,-1])*R.uniform(.015,.12)
+        height=np.full((6,6),.011)
+        height[[0,-1],:]=.001
+        height[:,[0,-1]]=.001
+        stone[:,:,2]=height*(1-.38*wear)
+        uv=stone[...,:2]*R.uniform(.31,.54)+[R.random(),R.random()]
+        rub=wear[None]*np.array([.0,.0,.22,.5,.11,0])[:,None]
+        shade=(.45+height*38+rub)*R.uniform(.77,1.12)
+        m.grid(WALL,stone,uv,shade[...,None]*[.91,.78,.67],False,flip=True)
+    return m
+
+
 def wrap(width=.84, length=.55):
     """Red silk spread under the sorting, the ends doubled back."""
     m=Mesh()
-    x,y=np.meshgrid(np.linspace(-.5,.5,35),np.linspace(-.5,.5,19))
+    x,y=np.meshgrid(np.linspace(-.5,.5,31),np.linspace(-.5,.5,19))
     edge=np.maximum(abs(x)*2,abs(y)*2)**8
     ridge=np.sin(31*x+24*y+1.6*np.sin(15*x-3*y))
     z=.008+.023*edge*(1+ridge)+.009*edge*np.cos(36*y+11*x)**2
@@ -508,7 +539,7 @@ def wrap(width=.84, length=.55):
         tube(m,METAL,hem,.004,4,.87)
     # The robbers pushed the loose folds to the far side, away
     # from the measured space they use for sorting the fittings.
-    u,v=np.meshgrid(np.linspace(0,1,53),np.linspace(0,1,23))
+    u,v=np.meshgrid(np.linspace(0,1,45),np.linspace(0,1,19))
     ripple=np.sin(27*u+4*v+.92*np.sin(12*v-7*u))
     roll=np.sin(math.pi*v)**.75
     z=.006+roll*(.095+.071*ripple+.033*np.cos(41*u-14*v))
@@ -519,6 +550,18 @@ def wrap(width=.84, length=.55):
     m.grid(CLOTH,fabric,uv,(.57+.19*ripple)[...,None]*[1.,.81,.86])
     for hem in (fabric[:,0],fabric[:,-1],fabric[-1]):
         tube(m,METAL,hem,.003,4,.82)
+    # The end beside the near chest trails toward the aisle in two
+    # folds. Keep it off the sorting rectangle and the fallen chain.
+    t,u=np.meshgrid(np.linspace(0,1,27),np.linspace(0,1,19))
+    fold=np.sin(16*u+2*np.sin(6*t+u))
+    x=.18+.184*u+.11*t+.017*np.cos(t*9+u*2)
+    y=-.248-.375*t+.028*np.sin(16*u+5*t)
+    z=.008+np.sin(t*np.pi)**.7*(.108+.091*fold+.023*np.cos(t*19+u))
+    tail=np.stack((x,y,z),2)
+    uv=np.stack((.12+t*.45,DYES.v("red",.07+u*.7)),2)
+    m.grid(CLOTH,tail,uv,(.74+.24*fold)[...,None]*[.97,.73,.78])
+    for hem in (tail[0],tail[-1],tail[:,-1]):
+        tube(m,METAL,hem,.003,4,.93)
     return m
 
 
@@ -545,17 +588,17 @@ def ambulatory():
                 edge=[]
                 for i,p in enumerate(path):
                     q=path[(i+1)%4]
-                    edge.extend((p+(q-p)*R.uniform(.014,.088),q+(p-q)*R.uniform(.013,.061)))
+                    edge.extend((p+(q-p)*R.uniform(.025,.17),q+(p-q)*R.uniform(.023,.15)))
                 edge=np.array(edge)
                 centre=edge.mean(axis=0)
                 # Chips expose the bedding near an outside corner.
-                chip=np.array([R.uniform(.018,.075) for _ in edge])[:,None]
+                chip=np.array([R.uniform(.022,.124) for _ in edge])[:,None]
                 top=edge+(centre-edge)*chip
                 h=R.uniform(.003,.007)
                 layers=np.stack((edge-.009*Z,top+h*Z))
                 layers=np.concatenate((layers,layers[:,:1]),axis=1)
-                col=np.array(R.choice(((.53,.49,.51),(.54,.51,.45),(.55,.46,.44))))*R.uniform(.72,1.15)
+                col=np.array(R.choice(((.75,.71,.77),(.83,.74,.65),(.72,.61,.57))))*R.uniform(.72,1.15)
                 uv=layers[...,:2]*R.uniform(.26,.53)+[R.random(),R.random()]
-                m.grid(WALL,layers,uv,col*.64,False)
+                m.grid(WALL,layers,uv,col*.38,False)
                 m.poly(WALL,layers[1,:-1],uv[1,:-1],col)
     return m
