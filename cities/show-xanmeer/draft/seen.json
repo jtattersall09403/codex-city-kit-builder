@@ -789,7 +789,10 @@
   "picture": "cities/show-xanmeer/progress/drowned-temple-16.jpg",
   "what": "the way under the ledge",
   "kind": "temple",
-  "room": "WaterHall"
+  "room": "WaterHall",
+  "read": "basic",
+  "says": "A narrow stone passage to a stair; nothing shows it is a temple or what is done there. The two handrails at mid frame are thin flat bent strips of one pale colour with no posts, fixings or thickness; a finished one would have a shaped stone or metal rail on supports. The steps are plain dark boxes with a pale line for a nosing, no wear or joints. No carving, fitting or object anywhere in the passage.",
+  "meant": "requirements.md, the swum way: a bare drowned passage. The two pale strips are the lit edges of the doorway's stone jambs, not rails"
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-1.jpg",
@@ -954,7 +957,9 @@
    "xanmeer/f0fe580e483c3f4c",
    "xanmeer/f225bc595da81f11",
    "xanmeer/ff95bbb1d0ee71d1"
-  ]
+  ],
+  "read": "good",
+  "says": "A street court with a colonnade, painted frieze, lamp post and stone seats. The carved emblems on the column feet lie flat like stickers."
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-4.jpg",
@@ -1076,19 +1081,25 @@
    "xanmeer/f225bc595da81f11",
    "xanmeer/f4fba73cc79c61ee",
    "xanmeer/ff95bbb1d0ee71d1"
-  ]
+  ],
+  "read": "good",
+  "says": "A waterside terrace street with a colonnaded house front and lamp posts. The emblems on the column faces read as flat decals. A kerb slab right of the paving, mid frame, leans out of line."
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-6.jpg",
   "what": "in the carver's shop",
   "kind": "shop",
-  "room": "CarverShop"
+  "room": "CarverShop",
+  "read": "good",
+  "says": "A shop with a painted counter, shelves of pots and a carved beast head. The brazier bowl at lower left stands on a thin stick over a flat white jagged shape."
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-7.jpg",
   "what": "in the sleepers' house",
   "kind": "home",
-  "room": "SleepersHouse"
+  "room": "SleepersHouse",
+  "read": "good",
+  "says": "A home with sleeping benches, hearth, table and shelves."
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-8.jpg",
@@ -1226,19 +1237,26 @@
    "xanmeer/e4d9dc03d0dac7f9",
    "xanmeer/f4fba73cc79c61ee",
    "xanmeer/ff95bbb1d0ee71d1"
-  ]
+  ],
+  "read": "good",
+  "says": "A paved roof terrace with stairs, planters, awning and hoist. The awning at right is a flat green sheet on thin poles. The wide paving in the middle is open."
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-12.jpg",
   "what": "from behind the counter",
   "kind": "shop",
-  "room": "CarverShop"
+  "room": "CarverShop",
+  "read": "basic",
+  "says": "A shop with a stone counter and shelves. The round top at left stands on edge behind two crossed sticks: a flat pale oval with a blurred picture, no thickness, rim or legs that hold it, and it cannot be told what it is.",
+  "meant": "README, what the study is held against: the round top is the explorer's stand-in for the game's own grindstone"
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-13.jpg",
   "what": "from the ledges",
   "kind": "home",
-  "room": "SleepersHouse"
+  "room": "SleepersHouse",
+  "read": "good",
+  "says": "A home, long room with beds, hearth and table."
  },
  {
   "picture": "cities/show-xanmeer/progress/stair-street-14.jpg",
@@ -1606,7 +1624,10 @@
    "xanmeer/f19590a617318a11",
    "xanmeer/f6d34c5c4bcf1103",
    "xanmeer/fe0f706ae6de3940"
-  ]
+  ],
+  "read": "basic",
+  "says": "A sunken yard where a great idol lies in pieces beside a hoisting frame. The idol head in the middle is built of plain blocks, stuck-on balls and pegs, so it reads as stacked shapes more than carving; a finished one would have cut features and broken faces. The wall behind the frame carries hard triangular smears of texture. The sloping coping at right overhangs past the foot of its wall.",
+  "meant": "studies/idol-pit.jpg: gods built of great blocks whose joints show, as the study has them; the marks on the wall are the masons' pick marks"
  },
  {
   "picture": "cities/show-xanmeer/progress/idol-pit-5.jpg",
@@ -1618,13 +1639,17 @@
   "picture": "cities/show-xanmeer/progress/idol-pit-6.jpg",
   "what": "from the hall door",
   "kind": "temple",
-  "room": "IdolHall"
+  "room": "IdolHall",
+  "read": "good",
+  "says": "A temple hall holding fallen idols with a stepped walk to a seated beast. The white strips hanging from the ceiling at top centre are flat untextured slivers. The idol pieces are blocky with peg-like limbs."
  },
  {
   "picture": "cities/show-xanmeer/progress/idol-pit-7.jpg",
   "what": "over the fallen",
   "kind": "temple",
-  "room": "IdolHall"
+  "room": "IdolHall",
+  "read": "good",
+  "says": "A shrine with a seated beast idol holding a bowl, braziers and offering jars."
  },
  {
   "picture": "cities/show-xanmeer/progress/idol-pit-8.jpg",
@@ -1702,7 +1727,9 @@
    "xanmeer/f89f7ac9636b60b6",
    "xanmeer/fa023b77f6af8b1d",
    "xanmeer/fe0f706ae6de3940"
-  ]
+  ],
+  "read": "good",
+  "says": "A walk round a quarried pit with a work table, carved beasts above and a treadwheel crane. The pit and left walls carry stretched diagonal streaks on flat rectangular blocks."
  },
  {
   "picture": "cities/show-xanmeer/progress/idol-pit-11.jpg",

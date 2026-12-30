@@ -509,7 +509,7 @@
 "radius": 333.3
 },
 "ARGXanCeiling00ED": {
-"triangles": 42,
+"triangles": 44,
 "sheets": [
 "XanSlab"
 ],
@@ -521,7 +521,7 @@
 "radius": 386.8
 },
 "ARGXanCeiling1A26": {
-"triangles": 88,
+"triangles": 90,
 "sheets": [
 "XanSlab"
 ],
@@ -532,20 +532,20 @@
 ],
 "radius": 350.0
 },
-"ARGXanCeiling72EA": {
-"triangles": 54,
+"ARGXanCeiling8E6A": {
+"triangles": 96,
 "sheets": [
 "XanSlab"
 ],
 "middle": [
 320.0,
 204.8,
-0.7
+-8.4
 ],
-"radius": 404.2
+"radius": 404.4
 },
 "ARGXanCeilingDD78": {
-"triangles": 100,
+"triangles": 102,
 "sheets": [
 "XanSlab"
 ],
@@ -557,7 +557,7 @@
 "radius": 440.8
 },
 "ARGXanCeilingED8D": {
-"triangles": 68,
+"triangles": 70,
 "sheets": [
 "XanSlab"
 ],
@@ -569,7 +569,7 @@
 "radius": 344.9
 },
 "ARGXanCeilingF7BD": {
-"triangles": 106,
+"triangles": 108,
 "sheets": [
 "XanSlab"
 ],
@@ -3555,7 +3555,7 @@
 "radius": 187.9
 },
 "ARGXanShaftFloor6672": {
-"triangles": 2928,
+"triangles": 3208,
 "sheets": [
 "XanFlag",
 "XanMetal",
