@@ -1,0 +1,22 @@
+[
+ {
+  "slot": "DrownedTemple/temple-top",
+  "building": "DrownedTemple",
+  "role": "entry",
+  "kind": "entry",
+  "partner": "WaterHall/hall-in",
+  "says": "into the hall under the temple",
+  "position": [
+   0.0,
+   -128.62,
+   575.4
+  ],
+  "yaw": -3.14159,
+  "arrival": [
+   0.0,
+   -216.09,
+   575.4
+  ],
+  "leaf": "ARGXanLeafC9EB"
+ }
+]

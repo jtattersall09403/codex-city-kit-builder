@@ -42,12 +42,12 @@ def star_table(w=3.0, h=.34, basins=8, seed=1):
     a = np.linspace(0, math.tau, basins, endpoint=False)+math.pi/basins; r = w*.36; q = w*.075; H = [[(r*math.cos(b)+q*math.cos(c), r*math.sin(b)+q*math.sin(c), top) for c in np.linspace(0, math.tau, 8, endpoint=False)] for b in a]; e = w*.10; H.append([(x*e, y*e, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
     m.poly(SLAB, [(x*w/2, y*w/2, top) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, 1.02, H)
     for o in H:
-        c = np.mean(o, 0); n = len(o); low = [(c[0]+(p[0]-c[0])*.8, c[1]+(p[1]-c[1])*.8, top-.09) for p in o]
+        c = np.mean(o, 0); n = len(o); low = [(c[0]+(p[0]-c[0])*.8, c[1]+(p[1]-c[1])*.8, top-.022) for p in o]
         for i in range(n): j = (i+1) % n; m.quad(SLAB, o[j], o[i], low[i], low[j], None, .55) if np.cross(np.subtract(o[i], o[j]), np.subtract(low[i], o[j]))[:2] @ (c[:2]-np.array(o[i][:2])) > 0 else m.quad(SLAB, o[i], o[j], low[j], low[i], None, .55)
         m.poly(SLAB, low, None, .62)
     for i, b in enumerate(a):                      # inlaid bronze lines from the middle to each basin, and the ring they stand on
         A = rot(b); m.quad('XanMetal', *[A @ np.array(p) for p in ((e*1.45, -.022, top+.004), (r-q-.02, -.022, top+.004), (r-q-.02, .022, top+.004), (e*1.45, .022, top+.004))], [(0, .27), (.8, .27), (.8, .30), (0, .30)], 1.); c = a[(i+1) % basins]; P = [(k*math.cos(t), k*math.sin(t), top+.004) for k, t in ((r-.02, b+q/r+.03), (r+.02, b+q/r+.03), (r+.02, c-q/r-.03 if c > b else c+math.tau-q/r-.03), (r-.02, c-q/r-.03 if c > b else c+math.tau-q/r-.03))]; m.quad('XanMetal', *P, [(0, .27), (0, .30), (.5, .30), (.5, .27)], 1.)
-    m.solid((0, 0, h/2-.05), (w, w, h-.10)); [m.solid((s*(w/2-.13) if k else 0, 0 if k else s*(w/2-.13), h/2), ((.26, w, h) if k else (w, .26, h))) for s in (-1, 1) for k in (0, 1)]; m.top = top; return weather(m, damp=.1, green=.05)
+    m.solid((0, 0, h/2), (w, w, h)); m.top = top; return weather(m, damp=.1, green=.05)
 
 
 def vakka(s=.30, seed=1):
@@ -124,7 +124,7 @@ def counter(L=2.4, d=.62, h=.94, who='sleeper', seed=1):
 def hearth(w=1.35, seed=1):
     """A square hearth of kerb-stones on the floor, two higher ones to set a pot's bar on."""
     m = Mesh(); R = random.Random(f'hearth{w}'); s = .24
-    for i in range(4): A = rot(i*math.pi/2); q = cuts(R, w-s, .62); [block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2, 0)), (b-a-.008, s, .22), A, .035, 'd', R=R, rough=.12) for a, b in zip(q, q[1:])]; m.solid(A @ np.array((0, -w/2+s/2, .11)), (w, s, .22), i*math.pi/2)
+    for i in range(4): A = rot(i*math.pi/2); q = cuts(R, w-s, .62); [block(m, A @ np.array(((a+b)/2-w/2, -w/2+s/2, 0)), (b-a-.008, s, .14), A, .035, 'd', R=R, rough=.12) for a, b in zip(q, q[1:])]; m.solid(A @ np.array((0, -w/2+s/2, .07)), (w, s, .14), i*math.pi/2)
     for g in (-1, 1): block(m, (g*(w/2-s/2), 0, .20), (s, .34, .44), None, .03, 'd', R=R); m.solid((g*(w/2-s/2), 0, .42), (s, .34, .44))
     m.quad(SLAB, *[(x*(w/2-s), y*(w/2-s), .05) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], None, .20); m.fire = ('hearth', (0, 0, .06), max(.85, w-2*s-.02)); return m
 

@@ -118,6 +118,7 @@ def flight(w=2*U, h=2.44, rise=.203, going=.30, cheeks=.52, who='old', state='wh
             t = R.uniform(.88, 1.06); dz = R.uniform(-1, .2)*loose*.7; o = R.random(); a, b = s-w/2, e-w/2; c = .025+(.03*R.random() if state != 'whole' else 0); g = lambda x, v: (x/4+o, v/4+o*3)
             f = [(a, y+.03, z+dz), (a, y-going+c, z+dz), (a, y-going, z-c+dz), (a, y-going, z-r-.02)]; F = [(b, *v[1:]) for v in f]; run = [0, going-c, going-c+c*1.4, going+r]
             for j in range(3): m.quad(SLAB, f[j+1], F[j+1], F[j], f[j], [g(a, -run[j+1]), g(b, -run[j+1]), g(b, -run[j]), g(a, -run[j])], t*(1. if j < 2 else np.array([.42, .42, .86, .86])))
+    m.steps = [(0, -(i+.5)*going, h-i*r-.3, w, going, .6, 0.) for i in range(k)]+[(g*(w/2+cheeks/2), -(i+1)*going, h-i*r+.0-.5, cheeks, 2*going, 1.5, 0.) for i in range(0, k, 2) for g in ((-1, 1) if cheeks else ())]       # for a check that reads boxes only
     run, H = k*going, k*r; hull(m, [(x, y, z) for x in (-w/2, w/2) for y, z in ((.3, h), (-going*.5, h), (-run-going*.5, h-H), (.3, h-H))])
     if cheeks:
         for s in (-1, 1): cheek(m, s*(w/2+cheeks/2), cheeks, .1, h+.02, -run-.05, h-H+.10, R, who=who, loose=loose, down=h-H)

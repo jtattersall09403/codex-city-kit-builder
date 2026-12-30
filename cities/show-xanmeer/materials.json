@@ -1,0 +1,53 @@
+{
+ "XanWall": {
+  "by": "masonry.stone"
+ },
+ "XanRed": {
+  "by": "masonry.stone"
+ },
+ "XanInner": {
+  "by": "masonry.stone"
+ },
+ "XanFlag": {
+  "by": "masonry.stone"
+ },
+ "XanSlab": {
+  "by": "stone.slab"
+ },
+ "XanRock": {
+  "by": "stone.rock"
+ },
+ "XanTrim": {
+  "by": "trim.trim"
+ },
+ "XanPaint": {
+  "by": "trim.trim"
+ },
+ "XanRelief": {
+  "by": "trim.relief"
+ },
+ "XanMetal": {
+  "by": "metal.pair"
+ },
+ "XanWood": {
+  "by": "wood.timber"
+ },
+ "XanFibre": {
+  "by": "fibre.sheet"
+ },
+ "XanCloth": {
+  "by": "cloth.cloth"
+ },
+ "XanLeaf": {
+  "by": "leaf.leaf"
+ },
+ "XanMoss": {
+  "by": "moss.moss"
+ },
+ "XanGoods": {
+  "by": "goods.goods"
+ },
+ "XanGlow": {
+  "by": "glass.window"
+ }
+}

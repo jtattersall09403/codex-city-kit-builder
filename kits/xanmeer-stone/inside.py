@@ -95,7 +95,7 @@ def gable(span=8*U, spring=4.88, rise=4.2, steps=6, gap=1.6, kind='old', seed=1)
     """The wall that closes an end of a vault, above the springing. It stands on a `wall` and looks towards -y."""
     m = Mesh(); run = (span-gap)/2/steps; up = rise/steps
     for i in range(steps):
-        a = i*run+run; z = spring+i*up; x0, x1 = a-.02, span-a+.02; k = max(1, round((x1-x0)/2.4)); [m.quad(WALL[kind], (x0+(x1-x0)*j/k, 0, z), (x0+(x1-x0)*(j+1)/k, 0, z), (x0+(x1-x0)*(j+1)/k, 0, z+up), (x0+(x1-x0)*j/k, 0, z+up), None, .90-.05*i) for j in range(k)]
+        a = i*run+run; z = spring+i*up; x0, x1 = a-.12, span-a+.12; k = max(1, round((x1-x0)/2.4)); [m.quad(WALL[kind], (x0+(x1-x0)*j/k, 0, z), (x0+(x1-x0)*(j+1)/k, 0, z), (x0+(x1-x0)*(j+1)/k, 0, z+up+.04), (x0+(x1-x0)*j/k, 0, z+up+.04), None, .90-.05*i) for j in range(k)]
     m.solid((span/2, .25, spring+rise/2), (span, .5, rise)); return m
 
 

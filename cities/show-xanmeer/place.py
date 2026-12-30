@@ -1,6 +1,9 @@
 """A place made of kit pieces: what stands where, its doors, fires, lights and plants. The scenes and rooms are filled in these; build.py writes them, look.py draws them."""
 import hashlib
+import inspect
 import math
+import os
+import pickle
 import sys
 from pathlib import Path
 
@@ -18,15 +21,19 @@ from lite.mesh import Mesh                                  # noqa: E402
 from stones import U, drown                                 # noqa: E402,F401
 
 MADE = {}                      # every piece asked for so far, by its key
-SMALL = {'hung', 'store'}
+STORE, STAMP = ROOT/'work/xanmeer/pieces', {}       # made pieces are remembered until their file changes
 
 
 def piece(f, kw, wet=None, tide=.35):
     """The piece and its key: one for each set of arguments, and one for each height the water stands at on it."""
     s = f'{f.__name__}{sorted(kw.items())!r}{None if wet is None else round(wet, 2)}'; k = ''.join(w.capitalize() for w in f.__name__.split('_'))+hashlib.sha1(s.encode()).hexdigest()[:4].upper()
     if k not in MADE:
-        m = f(**kw)
-        if wet is not None: drown(m, wet, tide)
+        src = inspect.getsourcefile(f); src not in STAMP and STAMP.update({src: hashlib.sha1(b''.join(Path(q).read_bytes() for q in (src, ROOT/'kits/xanmeer-stone/stones.py', ROOT/'kits/xanmeer-stone/outside.py' if 'inside' in src else src))).hexdigest()[:10]}); box = STORE/f'{k}-{STAMP[src]}.pkl'
+        if box.exists(): m = pickle.loads(box.read_bytes())
+        else:
+            m = f(**kw)
+            if wet is not None: drown(m, wet, tide)
+            STORE.mkdir(parents=True, exist_ok=True); box.with_suffix(f'.{os.getpid()}').write_bytes(pickle.dumps(m)); box.with_suffix(f'.{os.getpid()}').replace(box)
         m.said = s; MADE[k] = m
     assert MADE[k].said == s, k
     return k, MADE[k]
@@ -34,21 +41,34 @@ def piece(f, kw, wet=None, tide=.35):
 
 class Place:
     def __init__(self, name, water=None, sky=False):
-        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.falls = [], [], [], [], [], []
+        self.name, self.water, self.sky = name, water, sky; self.refs, self.doors, self.fires, self.lights, self.plants, self.falls = [], [], [], [], [], []; self.zones, self.uses, self.reserves, self.info, self.spots = [], [], [], {}, []
 
-    def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, **kw):
+    def put(self, f, at=(0, 0, 0), yaw=0., fire=True, tag=None, dry=False, as_=None, role='top', **kw):
         """Stands a piece. Where the water of the place reaches it, it is the drowned one."""
         at = np.asarray(at, float); wet = None if self.water is None or dry or at[2] > self.water+.6 else self.water-at[2]; k, m = piece(f, kw, wet); self.refs.append((k, tuple(np.round(at, 4)), float(yaw), 1., tag or self.name))
         if getattr(m, 'fire', None) and fire:
-            kind, p, w = m.fire; c, s = math.cos(yaw), math.sin(yaw); self.fires.append(dict(id=f'{self.name}-fire-{len(self.fires)+1}', kind=kind, at=[round(float(v), 3) for v in (at[0]+c*p[0]-s*p[1], at[1]+s*p[0]+c*p[1], at[2]+p[2])], width=round(w, 2), light=True, fixture=k))
+            kind, p, w = m.fire; c, s = math.cos(yaw), math.sin(yaw); self.fires.append(dict(id=f'{self.name}-fire-{len(self.fires)+1}', kind=kind, at=[round(float(v), 3) for v in (at[0]+c*p[0]-s*p[1], at[1]+s*p[0]+c*p[1], at[2]+p[2])], width=round(w, 2), light=True, fixture=k)); self.reserves.append(dict(id=f'light-{len(self.fires)}', role='light', position=[*self.fires[-1]['at'], round((yaw+math.pi) % math.tau, 4)], extent=[round(w, 2), round(w, 2), .4], built=True))
+        if as_: self.reserve(as_, at, yaw, m, role)
         return m
+
+    def reserve(self, id, at, yaw, m=None, role='top', extent=None):
+        """Something built that goods lie on, or a spot kept for one thing. Its front is its own -y."""
+        c, s = math.cos(yaw), math.sin(yaw)
+        if m is not None: P = np.concatenate([r[0].reshape(-1, 3) for q in m.parts.values() for r in q]); lo, hi = P.min(0), P.max(0); mid = (lo+hi)/2; extent = [*(hi-lo)[:2], hi[2]+(.0 if role != 'top' else .45)]; at = (at[0]+c*mid[0]-s*mid[1], at[1]+s*mid[0]+c*mid[1], at[2])
+        self.reserves.append(dict(id=id, role=role, position=[*np.round(at, 3).tolist(), round((yaw+math.pi) % math.tau, 4)], extent=np.round(extent, 3).tolist(), built=role == 'top'))
+
+    def zone(self, name, lo, hi, high=3.): self.zones.append(dict(zone=name, lo=[round(float(v), 3) for v in lo], hi=[*[round(float(v), 3) for v in hi[:2]], round(lo[2]+high, 3)], headroom=high))
+
+    def use(self, name, at, size, *serves): self.uses.append(dict(use=name, at=[round(float(v), 3) for v in at], size=list(size), serves=list(serves)))
 
     def wall(self, a, b, z=0., h=3.66, **kw):
         """An inner wall from a to b, looking to the right of the way it runs."""
-        d = np.subtract(b, a); L = float(np.hypot(*d)); return self.put(inside.wall, (*a, z), math.atan2(d[1], d[0]), L=round(L, 4), h=h, **kw)
+        d = np.subtract(b, a); L = float(np.hypot(*d)); y = math.atan2(d[1], d[0]); u = d/L; n = np.array([-u[1], u[0]])
+        for x, sill, w, hh, deep in kw.get('niches', ()): self.reserve(f'niche-{sum(r["id"].startswith("niche") for r in self.reserves)+1}', (*(np.array(a)+u*x+n*deep/2), z+sill), y, extent=[w-.08, deep-.06, hh-.05])
+        return self.put(inside.wall, (*a, z), y, L=round(L, 4), h=h, **kw)
 
     def chamber(self, *a, at=(0, 0), **kw):
-        for key, f, args, p, yaw in inside.chamber(*a, **kw): self.put(f, (p[0]+at[0], p[1]+at[1], p[2]), yaw, **args)
+        for key, f, args, p, yaw in inside.chamber(*a, **kw): self.wall((p[0]+at[0], p[1]+at[1]), (p[0]+at[0]+math.cos(yaw)*args['L'], p[1]+at[1]+math.sin(yaw)*args['L']), p[2], **{k: v for k, v in args.items() if k != 'L'}) if f is inside.wall else self.put(f, (p[0]+at[0], p[1]+at[1], p[2]), yaw, **args)
 
     def door(self, slot, at, yaw, says, base='Leaf', kind='entry', clear=(1.24, 2.36), arrival=1.25, opens=0.):
         """A door in a wall that looks along yaw (its front, -y, is the side it is seen from). Its leaf hangs in the wall."""

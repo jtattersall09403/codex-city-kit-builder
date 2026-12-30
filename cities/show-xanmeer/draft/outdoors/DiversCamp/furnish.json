@@ -1,0 +1,276 @@
+{
+ "room": "DiversCamp",
+ "kind": "works",
+ "things": [
+  {
+   "id": "bench",
+   "piece": "narrow workbench",
+   "role": "table",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.42
+   },
+   "why": "finds are cleaned and priced here",
+   "must": true,
+   "pose": [
+    24.028,
+    -8.806,
+    1.05,
+    4.7124
+   ],
+   "form": "ArgoniaOwn.esp:0F70F8"
+  },
+  {
+   "id": "bed-1",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "corner": "nw",
+    "in": "zone:A",
+    "back": "n"
+   },
+   "why": "the lead diver sleeps by the door",
+   "must": true,
+   "pose": [
+    20.297,
+    -6.881,
+    1.05,
+    1.5708
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "bed-2",
+   "piece": "sleeping pallet",
+   "role": "bed",
+   "put": {
+    "corner": "se",
+    "in": "zone:A",
+    "back": "s"
+   },
+   "why": "the second diver",
+   "pose": [
+    23.303,
+    -11.419,
+    1.05,
+    4.7124
+   ],
+   "form": "ware:ReedPallet"
+  },
+  {
+   "id": "stool-1",
+   "piece": "stool",
+   "role": "seat",
+   "put": {
+    "against": "s",
+    "in": "zone:A",
+    "along": 0.55
+   },
+   "why": "one eats while the other cooks",
+   "pose": [
+    21.568,
+    -11.628,
+    1.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:08EAD4"
+  },
+  {
+   "id": "pot",
+   "piece": "cooking pot",
+   "role": "station",
+   "put": {
+    "on": "light-1"
+   },
+   "why": "crab and root",
+   "pose": [
+    21.7,
+    -9.25,
+    1.1,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:1AD601"
+  },
+  {
+   "id": "chest",
+   "piece": "saxhleel log chest",
+   "role": "container",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.82
+   },
+   "why": "the best of the finds",
+   "owner": "the divers",
+   "contents": "salvage",
+   "lock": 2,
+   "must": true,
+   "pose": [
+    23.028,
+    -6.764,
+    1.05,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:030A3B"
+  },
+  {
+   "id": "rack",
+   "piece": "fish basket",
+   "role": "store",
+   "put": {
+    "corner": "sw",
+    "in": "zone:A",
+    "back": "s"
+   },
+   "why": "what was caught this morning",
+   "pose": [
+    19.698,
+    -11.477,
+    1.05,
+    3.1416
+   ],
+   "form": "King of the Murkmire.esp:08EADB"
+  },
+  {
+   "id": "rope",
+   "piece": "rope coil",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.78
+   },
+   "why": "the spare line",
+   "pose": [
+    24.102,
+    -10.536,
+    1.05,
+    4.7124
+   ],
+   "form": "ware:RopeCoil"
+  },
+  {
+   "id": "basket",
+   "piece": "wide basket",
+   "role": "store",
+   "put": {
+    "against": "e",
+    "in": "zone:A",
+    "along": 0.12
+   },
+   "why": "for hauling",
+   "pose": [
+    24.114,
+    -7.246,
+    1.05,
+    4.7124
+   ],
+   "form": "King of the Murkmire.esp:08EADD"
+  },
+  {
+   "id": "wood",
+   "piece": "short firewood",
+   "role": "store",
+   "put": {
+    "against": "n",
+    "in": "zone:A",
+    "along": 0.52
+   },
+   "why": "driftwood, split",
+   "pose": [
+    21.888,
+    -6.646,
+    1.05,
+    0.0
+   ],
+   "form": "ware:SplitLogsShort"
+  },
+  {
+   "id": "star",
+   "piece": "woven star",
+   "role": "dressing",
+   "put": {
+    "hung": "n",
+    "in": "zone:A",
+    "along": 0.55,
+    "height": 1.7
+   },
+   "why": "plaited by one of them on a slow day",
+   "pose": [
+    22.013,
+    -6.498,
+    2.413,
+    0.0
+   ],
+   "form": "King of the Murkmire.esp:0C1E68"
+  },
+  {
+   "id": "finds",
+   "role": "goods",
+   "put": {
+    "on": "bench"
+   },
+   "goods": "for sale",
+   "owner": "the divers",
+   "amount": "full",
+   "why": "bronze, jade and shell, wiped and set in rows",
+   "items": [
+    "ArgonianLakeHouse.esl:000009",
+    "ArgonianLakeHouse.esl:00000B",
+    "King of the Murkmire.esp:0B7A9B",
+    "Skyrim.esm:05ADA1",
+    "King of the Murkmire.esp:19DFC8",
+    "Here There Be Monsters - Curse of Cipactli.esp:0FA8E1",
+    "King of the Murkmire.esp:1AD5D1"
+   ]
+  },
+  {
+   "id": "net",
+   "piece": "net and snare rail",
+   "role": "dressing",
+   "put": {
+    "hung": "s",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.75
+   },
+   "why": "nets hang here to dry",
+   "pose": [
+    21.805,
+    -11.752,
+    2.435,
+    3.1416
+   ],
+   "form": "ArgoniaOwn.esp:0F70D5"
+  },
+  {
+   "id": "tools",
+   "role": "goods",
+   "put": {
+    "hung": "e",
+    "in": "zone:A",
+    "along": 0.5,
+    "height": 1.6
+   },
+   "goods": "tools",
+   "owner": "the divers",
+   "amount": "some",
+   "why": "a knife, a hook and a bucket on pegs",
+   "items": [
+    "Skyrim.esm:01397E",
+    "Skyrim.esm:012FDF"
+   ],
+   "wide": 1.2,
+   "pose": [
+    24.257,
+    -9.15,
+    2.3,
+    4.7124
+   ]
+  }
+ ],
+ "left_free": [],
+ "table": "7f5db1dcb1d9",
+ "narrow": []
+}

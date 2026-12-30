@@ -1,0 +1,78 @@
+{
+ "spaces": [
+  {
+   "id": "DiversCamp",
+   "name": "The divers' camp",
+   "use": "yard",
+   "for": "the divers sort and sell what they bring up",
+   "holder": "the divers",
+   "outline": [
+    [
+     1347.5,
+     -831.6
+    ],
+    [
+     1704.5,
+     -831.6
+    ],
+    [
+     1704.5,
+     -449.4
+    ],
+    [
+     1347.5,
+     -449.4
+    ]
+   ],
+   "ground": 73.5,
+   "ways_in": [
+    {
+     "at": [
+      1281.0,
+      -640.5,
+      71.4
+     ],
+     "from": "the lake stair",
+     "main": true
+    }
+   ],
+   "ways": [
+    {
+     "line": [
+      [
+       1211.0,
+       -651.0,
+       71.4
+      ],
+      [
+       1421.0,
+       -640.5,
+       71.4
+      ]
+     ],
+     "wide": 1.2,
+     "for": "people"
+    }
+   ],
+   "pitches": [],
+   "walls": [],
+   "edges": [],
+   "cover": [],
+   "seams": [],
+   "views": [
+    {
+     "eye": [
+      1267.0,
+      -644.0,
+      183.4
+     ],
+     "target": [
+      1575.0,
+      -644.0,
+      127.4
+     ]
+    }
+   ]
+  }
+ ]
+}
