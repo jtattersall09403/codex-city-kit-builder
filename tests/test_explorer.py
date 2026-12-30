@@ -18,6 +18,10 @@ def test_goods_lie_on_the_top_and_clear_of_each_other():
     H = [MultiPoint(P[:, :2]).convex_hull for P in by]; assert all(a.intersection(b).area < 1e-4 for i, a in enumerate(H) for b in H[:i])
 
 
+def test_a_book_known_by_its_title_alone_is_drawn():
+    shop = props.Shop('imp'); assert shop.loose('Skyrim.esm:02A563')[0].startswith('prop:book') and shop.loose('Skyrim.esm:FFFFFF')[0] is None
+
+
 def test_a_prop_fills_the_box_of_the_piece_it_stands_for():
     shop = props.Shop('imp')
     for w in ('store barrel', 'crate', 'bench'): k, M = shop.piece(w); lo, hi = props.box([dict(P=s['P']@M[:3, :3].T+M[:3, 3]) for s in shop.made[k]]); assert np.allclose(hi-lo, shop.table[w]['size'], atol=.01)
@@ -27,6 +31,12 @@ def test_doors_join_by_partner_both_ways():
     class C: doors = [dict(slot='a', partner='a/in', pos=[0, 0, 0], turn=0.)]; wrong = []
     W, R = pack.Space('world'), pack.Space('Hut'); R.extra.update(doors=[], title='The hut'); R.rec = dict(doors=[dict(slot='a/in', position=[0, 0, 0, 0], arrival=[0, 1, 0, 0])]); pack.join(C, W, {'Hut': R}, lambda p: list(p), lambda p, m=1.: True, dict(id='s', title='Outside'))
     assert W.extra['doors'][0]['to'] == 'Hut' and R.extra['doors'][0]['to'] == 'world' and W.extra['doors'][0]['arrive'][1] < 0 and not C.wrong
+
+
+def test_one_comes_through_a_door_with_it_behind_him():
+    door = lambda **k: pack.clear_of(dict(at=[0, 4.5, 0], arrive=[0, 3.2, 0], **k))['face']
+    assert abs(abs(door(face=0.))-np.pi) < 1e-3                                   # a record that gives no turn, before a door to the north
+    assert door(face=3.0) == 3.0 and pack.clear_of(dict(at=[0, 0, 0], arrive=[0, .1, 1], face=0.))['face'] == 0.
 
 
 def test_a_scene_in_its_own_metres_is_moved_to_the_citys():
