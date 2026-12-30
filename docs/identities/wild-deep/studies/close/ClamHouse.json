@@ -1,15 +1,15 @@
 {
- "leave": "the flagged floor: hers is a deck",
+ "leave": "the flagged floor: hers is a deck; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "58075317560a80ceef11324d2e58284d6ce7cf2cd139adc7413a833ef5ef51bb",
  "renders": [
   "stacks-by-the-fall-5.jpg"
  ],
  "renders_sha": [
-  "0e216ff2ae9d82a4abf79f17fb2386ded0df9418eb6b6469503165e49bd1b468"
+  "442f2eda4b6ea3eea33061120544cd5bdd5bf1fb1179f97d87ef3820651d0fb3"
  ],
  "whole": {
-  "score": 50,
-  "says": "study: sculpted pearl shell roof over a crowded rock-and-board room; ours flat smeared fan roof with black gaps, a bare beam across the view, empty floor, blurred chimney, few goods"
+  "score": 45,
+  "says": "study far richer: the ceiling is a ribbed banded pearl shell against black rock; ours a smooth flat tan plaster-like skin with a stray dark arc; no leaded windows; hearth plain and blocked"
  },
  "squares": [
   {
@@ -22,9 +22,9 @@
     3.6
    ],
    "render": 1,
-   "there": "blurred chimney, flat beam, net wires, black gap",
-   "says": "study richer: round stones, thick shell lip on a timber; ours soft smeared chimney, thin aliased net, black void above the wall, no shell edge",
-   "score": 35
+   "there": "chimney stones, ceiling skin, net",
+   "says": "study richer: rounded dark stones with deep joints and a thick rolled pearl lip; ours pale blurred stones running into a flat tan ceiling, no lip",
+   "score": 40
   },
   {
    "square": "A2",
@@ -36,9 +36,9 @@
     3.2
    ],
    "render": 1,
-   "there": "flat striped plane and a pole",
-   "says": "study: deep glossy ribs with banding and hung goods; ours a flat smeared fan texture with no relief, black gaps",
-   "score": 25
+   "there": "flat tan ceiling, beam, net",
+   "says": "study richer: deep rolling ribs, banded mother of pearl, gloss; ours a flat matte skin with no ribs or bands",
+   "score": 10
   },
   {
    "square": "A3",
@@ -50,9 +50,9 @@
     3.2
    ],
    "render": 1,
-   "there": "flat striped plane and a pole",
-   "says": "study: ribs, sagging net of floats, kelp, fish; ours bare smeared plane and a plain beam",
-   "score": 20
+   "there": "flat tan ceiling, beam, net edge",
+   "says": "study richer: ribs, banding, sheen; ours featureless skin with a dark slit",
+   "score": 10
   },
   {
    "square": "A4",
@@ -64,9 +64,9 @@
     3.2
    ],
    "render": 1,
-   "there": "straight plank wall to a black gap",
-   "says": "study: scalloped lip over wet rock, coiled rope; ours flat walls, shell absent, black void, no rope",
-   "score": 40
+   "there": "flat ceiling with a dark curved stripe, wall head",
+   "says": "study richer: scalloped rim, black wet rock, thick wall head and rope; ours none of the rim or rock, and a hard dark stripe across the skin",
+   "score": 20
   },
   {
    "square": "B1",
@@ -78,9 +78,9 @@
     6.4
    ],
    "render": 1,
-   "there": "chimney, mantel, bare shelves",
-   "says": "study: shells and bottles on mantel, full shelf, window; ours soft blurred stone, mantel empty, shelf near empty",
-   "score": 40
+   "there": "chimney, plank wall, shelves",
+   "says": "study richer: stone relief, iron-dark mantel with shells, shelf brackets; ours soft pale stones, bare mantel",
+   "score": 55
   },
   {
    "square": "B2",
@@ -92,9 +92,9 @@
     5.6
    ],
    "render": 1,
-   "there": "chimney and a plank wall with one bowl",
-   "says": "study: leaded windows, stocked shelf, lantern, desk things; ours no window, one bowl, empty boards",
-   "score": 25
+   "there": "plank wall with shelf and chimney",
+   "says": "study richer: two leaded bubbled windows in framed wall and rock behind; ours no window, blank boards",
+   "score": 35
   },
   {
    "square": "B3",
@@ -106,8 +106,8 @@
     6.8
    ],
    "render": 1,
-   "there": "flat pallet bed, pots, dark rock backdrop",
-   "says": "study: rock alcove with lit lamp, pillows, woven blanket, post with rope; ours dim flat rock wall, no lamp, bare pallet",
+   "there": "rock alcove with bed stand-in and jars",
+   "says": "study richer: lit sculpted rock, post with coiled rope, painted boards; ours a near-black flat rock back with no relief, no post or rope",
    "score": 40
   },
   {
@@ -120,9 +120,9 @@
     8
    ],
    "render": 1,
-   "there": "inked half shell before boards and a hole to sky",
-   "says": "study: ridged thick shell, fine coastlines, rope on wall; ours smoother disc, coarse broken pixel lines, raw sky hole behind",
-   "score": 65
+   "there": "map shell on cradle, plank wall",
+   "says": "study richer: deep ridged shell with thick hinge, fine inked coast, rope on the wall; ours a smooth dish, coast broken into crude black dashes, a bare sky hole behind",
+   "score": 60
   },
   {
    "square": "C1",
@@ -134,22 +134,22 @@
     9
    ],
    "render": 1,
-   "there": "big jar in front of hearth, flame glow",
-   "says": "study: logs, flames, crane, pot, wood bucket; ours no pot, crane or logs, blown glow, soft stones, a plain jar blocks the hearth",
-   "score": 35
+   "there": "hearth with flame behind a big clay jar",
+   "says": "study richer: iron crane and pot, logs, embers, ring of rounded stones; ours flame a white blot with no logs, blurred stones, a jar standing in front of the fire",
+   "score": 40
   },
   {
    "square": "C2",
    "shows": "desk with chair, rush mat, flagstones, rock steps, shells",
    "ours": [
-    5.8,
-    5.3,
-    7.3,
-    7.6
+    2.3,
+    5.2,
+    4.6,
+    7.4
    ],
    "render": 1,
-   "there": "table, stool, bottle, plates",
-   "says": "study: desk with quill, scrolls, chair, rush mat; ours thin table, no chair, mat or writing things",
+   "there": "rock ledge under the alcove, stool, chest stand-in",
+   "says": "study richer: stacked rock steps with crisp faces and shells; ours one dim low ledge with little form",
    "score": 55
   },
   {
@@ -162,9 +162,9 @@
     7.6
    ],
    "render": 1,
-   "there": "plain box chest, crates, stool, basket",
-   "says": "study: iron-bound chest, bucket, coiled rope, mats, worn gapped planks; ours smooth chest, no rope, even clean boards",
-   "score": 45
+   "there": "plank deck, pebble floor, stand-ins",
+   "says": "study richer: separate worn boards with gaps, patches and lifted planks; ours uniform boards with drawn joints",
+   "score": 65
   },
   {
    "square": "C4",
@@ -176,10 +176,10 @@
     9.8
    ],
    "render": 1,
-   "there": "shell cradle on boards",
-   "says": "study: braced timber cradle and two large baskets; ours two blocky feet and a bar, no baskets",
-   "score": 45
+   "there": "shell cradle on plank deck",
+   "says": "study richer: crossed pegged timbers and weathered boards; ours two plain blocks and a rail",
+   "score": 65
   }
  ],
- "whole_sha": "a179cdc6af846959ffe138897e6b5e76498da55ef50caf910b0928dff5421eb2"
+ "whole_sha": "1af20b9cfeb035859b5c61bab9035cf1176324eeed2acde72b03e6dbde582ae8"
 }

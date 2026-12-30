@@ -1,17 +1,17 @@
 {
- "leave": "the furs",
+ "leave": "the furs; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "6b67724c4b17a5e134c27f183bc09e129de5c790fa7bf4d4a73f2bb4d146a45d",
  "renders": [
   "rock-of-wings-5.jpg",
   "rock-of-wings-6.jpg"
  ],
  "renders_sha": [
-  "bc73a643e72bdd8a5fb99dc64a36b3b164e9d99c5cd3c6b8c1f311e25659c75f",
-  "01b8853fb2a733ae4f8a3e3fcbd863276d377b7dbd9028b3f441d7de6970655c"
+  "77ad0066dc48182e3bb05027c2334a36490af175f9d6b82333df2783b1381fc5",
+  "4c48cae472e143552c7b88bf2e4ab408715d44e3a23b3d033804b810e06dea0d"
  ],
  "whole": {
-  "says": "study far richer: clutter, feathers on floor, patched hide, barked sticks, hearth; ours bare floor with two flat mats, smooth tube wall and ribs, sack for hammock",
-  "score": 48
+  "says": "study richer: layered straw with loose feathers, a stone hearth with bones, charms on the beam, rough bark timbers; ours thin even straw, segmented tube rails, no hearth",
+  "score": 68
  },
  "squares": [
   {
@@ -24,9 +24,9 @@
     3.3
    ],
    "render": 1,
-   "there": "pale stick tassel on a beam, rib, faintly stitched hide",
-   "says": "study richer: mottled patched hide, dark stitching, herbs, bone mobile; ours flat hide, ring-banded tube rib",
-   "score": 50
+   "there": "hide roof, banded rib, beam",
+   "says": "study richer: stitched seams that read, stains and patches, rough bark rib, lashing; ours faint seams, even hide",
+   "score": 70
   },
   {
    "square": "A2",
@@ -38,9 +38,9 @@
     3.3
    ],
    "render": 1,
-   "there": "two beams, two ribs, hide, tassel",
-   "says": "study richer in hide stains and patches, rough bark, herbs; ours smooth plank-grain beams",
-   "score": 55
+   "there": "hide roof, ribs, two beams",
+   "says": "study beams rough bark, hides patched; ours smooth planed beams, segmented ribs",
+   "score": 75
   },
   {
    "square": "A3",
@@ -52,9 +52,9 @@
     3.3
    ],
    "render": 1,
-   "there": "pegged pole, beams, crown opening, hide",
-   "says": "study has deeper bark and cracks and a stitched, mottled hide; ours flat pegs, seamed pole segments, weak stitching",
-   "score": 65
+   "there": "pegged pole, beams, crown hides",
+   "says": "close; ours pole texture banded and pinched at the joint, study bark deeper",
+   "score": 75
   },
   {
    "square": "A4",
@@ -66,9 +66,9 @@
     3.6
    ],
    "render": 1,
-   "there": "rope cords, beam, hide, feather tops, rib",
-   "says": "study richer in hide stain and seam, lashed rib; ours plain hide, stiff ribbon cords",
-   "score": 65
+   "there": "hide roof, beams, knotted cord",
+   "says": "study ribs rough with cord lashings and seam stitches; ours no lashing, soft seams",
+   "score": 68
   },
   {
    "square": "B1",
@@ -80,9 +80,9 @@
     6
    ],
    "render": 1,
-   "there": "stick tassel, rib, hide, stick wall",
-   "says": "no charms, claws or herbs; wall flat printed texture with few loose rods, rib a ringed tube",
-   "score": 40
+   "there": "stick wall, rib post, a straw tassel",
+   "says": "study richer: bone and claw charms, thick rough post, dense stick wall; ours wall a flat stretched texture with a few tubes, one tassel",
+   "score": 55
   },
   {
    "square": "B2",
@@ -94,9 +94,9 @@
     5.4
    ],
    "render": 1,
-   "there": "faceted bag on ropes with straws through it, disc",
-   "says": "study a sagging hide hammock with folds; ours a lumpy sack crossed by loose straw lines, flat octagon drum, no gourd",
-   "score": 38
+   "there": "hide sling on cords, faceted drum",
+   "says": "study sags in folds like a hammock; ours a stiff cushion shape, drum a faceted disc",
+   "score": 60
   },
   {
    "square": "B3",
@@ -108,9 +108,9 @@
     6.6
    ],
    "render": 1,
-   "there": "pole, feather line, wall, jug, fire",
-   "says": "no spear, no charms, pots are plain shapes; feathers thin flat, disc drum flat",
-   "score": 50
+   "there": "pegged pole, feather string, stick wall",
+   "says": "study pole and wall rough and deep; ours banded pole, flat wall, bone pieces as white chips",
+   "score": 65
   },
   {
    "square": "B4",
@@ -122,9 +122,9 @@
     6
    ],
    "render": 1,
-   "there": "seven flat feathers, rib, wall",
-   "says": "feathers fair but flat, no cord sag; no bow, no jar, wall flat",
-   "score": 60
+   "there": "six feathers on pins",
+   "says": "study a sagging cord with a full row of feathers; ours short row stuck on pins, no cord",
+   "score": 75
   },
   {
    "square": "C1",
@@ -136,9 +136,9 @@
     10
    ],
    "render": 1,
-   "there": "plain jar at frame edge, bed end, straw, banded logs",
-   "says": "study thick barked branches, incised jar, coiled basket, feathers; ours repeated chevron-banded tubes, no basket",
-   "score": 42
+   "there": "rail wall and straw floor",
+   "says": "study logs with split bark; ours repeated segmented tubes like bamboo",
+   "score": 68
   },
   {
    "square": "C2",
@@ -150,9 +150,9 @@
     8.8
    ],
    "render": 1,
-   "there": "bed frame, plain slab cover, pillow, flat painted mat",
-   "says": "study woven blanket and wicker in depth; ours flat untextured slab cover and flat green mat (furs not counted)",
-   "score": 35
+   "there": "straw floor under the bed stand-in (bed, mat, furs not counted)",
+   "says": "study deep matted straw with loose feathers; ours thin even straw, no feathers",
+   "score": 65
   },
   {
    "square": "C3",
@@ -164,9 +164,9 @@
     8.8
    ],
    "render": 1,
-   "there": "pegged pole on a flat orange mat, jar, straw",
-   "says": "no hearth stone or coal bowl to see, no bones or feathers; flat orange mat through the middle",
-   "score": 35
+   "there": "pole foot on a flat mat, a flame",
+   "says": "study flat hearth stone with coal bowl, bones, feathers; ours no hearth stone, no bones, pole stands on a mat",
+   "score": 50
   },
   {
    "square": "C4",
@@ -178,10 +178,10 @@
     10
    ],
    "render": 1,
-   "there": "huge patterned basket filling the corner, small basket, straw",
-   "says": "basket oversized and blurred; no jar, bow, feathers or branch wall",
-   "score": 40
+   "there": "straw floor and rail wall (baskets, pots not counted)",
+   "says": "study matted straw, feathers, barked logs; ours even straw, tubes",
+   "score": 68
   }
  ],
- "whole_sha": "33309c496f8c2ceb1d8cd38c8c9bf2f3282202a6b1fe5a70668e4f0fd84d1285"
+ "whole_sha": "14d9afe139c247601684e5924f35978977b3300174ba13478160e4777aca1256"
 }

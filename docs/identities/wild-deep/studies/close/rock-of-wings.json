@@ -1,5 +1,5 @@
 {
- "leave": "the moss in the trees, which are held ones",
+ "leave": "the moss in the trees, which are held ones; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "ab5150957612d63172dd766eac8285faf72ab657e746de90ce20be8391ba1dd0",
  "renders": [
   "rock-of-wings-1.jpg",
@@ -7,13 +7,13 @@
   "rock-of-wings-3.jpg"
  ],
  "renders_sha": [
-  "193362a997cb2b3f15af07a260ef6e8771d536f996ba95f07a289f42899f60eb",
-  "857bf71c259dcb20fe7c1bc0cbd2cb34fdd95176b5a548747a932f5846952fa5",
-  "e18a1b8727f657d7c51db181d8af8b127bf7037bc98571c9e380528a45446963"
+  "4c14a4f3a360c0bacde5e0a4c9cad66d4d08639352149a28f08ac53eb08e0846",
+  "a40f676ab69ce8cf6845a817e6bd98de1e45cf0330ceb7881d4c0fe88103186c",
+  "97d76574ca12b1e9f3b14cf598edba3622d43d5203e65ee4d0de398ab54522ba"
  ],
  "whole": {
-  "score": 50,
-  "says": "study richer: feathered wings, pocked rounded white rock, big nests, totems, ladder, path, growth on rock; ours slat wings, banded grey rock, small flat nests, thin poles"
+  "says": "study far richer: feathered wings, roost house in view, rope bridge, worn path, rocks, deep cave mouth, big stick nests; ours slat wings, house hidden behind the pillar top, lathe-smooth pillar, repeated fern clumps on bare ground",
+  "score": 48
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3
    ],
    "render": 1,
-   "there": "sewn wing on the pillar top (tree left out)",
-   "says": "study richer: feathers have vanes, taper, soft overlap and colour banding; ours are flat stair-edged slats in rows that read as shingles or plastic",
-   "score": 40
+   "there": "one wing of flat slats and a pole frame",
+   "says": "study richer: layered tapering feathers on lashed spars; ours flat cut planks in stripes with hard sawtooth edges (tree not counted)",
+   "score": 35
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     6.6
    ],
    "render": 2,
-   "there": "round woven house with hide roof, pole frame, rope rails, fire",
-   "says": "study richer: open woven twigs and ragged hide with a pole crown; ours a flatter smooth roof and dense dark drum",
-   "score": 75
+   "there": "roost house with hide roof, poles and bridge",
+   "says": "close; study wall is a rounder, airier weave with a pole crown and ragged hides; ours a squat drum, smooth plain hide",
+   "score": 70
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     5
    ],
    "render": 3,
-   "there": "cliff top with holes, nests with cloth, rope bridge",
-   "says": "study richer: rounded water-worn rock, many holes of several sizes, big ragged nests; ours banded grey rock, small flat nests",
-   "score": 65
+   "there": "cliff top, holes, nests, rope bridge",
+   "says": "study richer: many small water-worn holes and scoops, deeper nests of long sticks; ours fewer holes, nests are flat small clumps",
+   "score": 68
   },
   {
    "square": "A4",
@@ -68,9 +68,9 @@
     6
    ],
    "render": 3,
-   "there": "cliff holes with nests and red cloth",
-   "says": "study richer: deep smooth scoops and big twiggy nests; ours flat stick rafts with stiff identical red strips, smeared stretched rock texture inside holes",
-   "score": 60
+   "there": "cliff holes with nests",
+   "says": "study nests big and ragged with fine sticks; ours thin clumps perched on the sill, hole insides flat stretched texture",
+   "score": 62
   },
   {
    "square": "B1",
@@ -82,8 +82,8 @@
     4.2
    ],
    "render": 1,
-   "there": "left wing against sky",
-   "says": "study richer: layered real feathers; ours repeated flat cut slats with hard sawtooth edges",
+   "there": "left wing over sky",
+   "says": "same slats: no quills, no layering, no rows of short feathers",
    "score": 35
   },
   {
@@ -96,8 +96,8 @@
     7.2
    ],
    "render": 1,
-   "there": "banded pillar, wings, cliff beyond",
-   "says": "study richer: waisted carved pillar with scoops, rope ladder down its front, horned totems; ours a smooth ringed drum with tiled texture, no ladder on this face, slat wings",
+   "there": "pillar, wings, crossbar frame",
+   "says": "study richer: fluted carved waist, rope ladder up the face, horned totems; ours a smooth turned column, no ladder in view, slat wings",
    "score": 45
   },
   {
@@ -110,9 +110,9 @@
     7.8
    ],
    "render": 3,
-   "there": "holes, nests, cloth, totem pole, ferns",
-   "says": "study richer: tall cave cleft, pocked rock, horned skull totem; ours shallow dark hollow, flat cloth rectangles, thin cross pole",
-   "score": 55
+   "there": "cliff with nests, holes, one totem pole",
+   "says": "study richer: deep tall cave mouth, horned skull totem, big nests, ivy; ours no cave mouth here, shallow scoops, small nests",
+   "score": 52
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     8
    ],
    "render": 3,
-   "there": "hole with nest, cloth, creepers, boulder",
-   "says": "study richer: droppings streaks, bones, deep twiggy nest; ours none of the streaks or bones, nest small and flat, cloth a plain card",
+   "there": "hole with nest and hide, creeper",
+   "says": "study nest of long sticks with bones, white droppings streaks, boulder; ours thin clump, orange bag-like cloth, no droppings, no bones",
    "score": 55
   },
   {
@@ -134,7 +134,7 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "not counted: free-standing plants only, the game's own",
+   "says": "plants only: not counted",
    "score": null
   },
   {
@@ -147,8 +147,8 @@
     9.2
    ],
    "render": 3,
-   "there": "totem pole with red feathers, rock block, ground",
-   "says": "study richer: lashed tripod totem with bones, scattered rocks, worn path; ours a plain thin cross pole, drum-shaped boulder, bare flat ground",
+   "there": "thin cross pole with flat feather cards",
+   "says": "study richer: lashed tripod totem with bones, scattered stones, worn path; ours a plain thin cross pole, no lashing, no pebbles",
    "score": 35
   },
   {
@@ -161,8 +161,8 @@
     9.2
    ],
    "render": 3,
-   "there": "totem pole, ground, boulder",
-   "says": "study richer: worn dirt path, pebbles, lashed totem; ours no path, no pebbles, plain pole",
+   "there": "cross pole on bare ground",
+   "says": "study richer: rutted dirt path, pebbles and boulders, lashed tripod; ours flat mottled ground, plain pole",
    "score": 35
   },
   {
@@ -171,9 +171,9 @@
    "ours": null,
    "render": 1,
    "there": "",
-   "says": "not counted: free-standing plants only, the game's own",
+   "says": "plants only: not counted",
    "score": null
   }
  ],
- "whole_sha": "8b60d663b955eb8e99ea665d0ac3840d3fd2c8cf6aa90485c5c5f4f306f347d0"
+ "whole_sha": "e7d3a50b9c22de98751a59a2a80d39a0ff903fa67a5c9060073252c1a8a9d45d"
 }

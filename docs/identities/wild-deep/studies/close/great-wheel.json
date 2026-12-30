@@ -1,5 +1,5 @@
 {
- "leave": "the smoke, the many people's goods, the steep plank roof",
+ "leave": "the smoke, the many people's goods, the steep plank roof; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "d2325016e1393bc4bff534d20530da6d8afc19a8991529ab489df12e50819a8a",
  "renders": [
   "great-wheel-1.jpg",
@@ -7,13 +7,13 @@
   "great-wheel-2.jpg"
  ],
  "renders_sha": [
-  "6c1e96e75d47f96438fc3fedcbf08223f601be00a09632335756e69b4aab006f",
-  "956e1af385a01ccfdebda094a89edb90ca74e88120830dfe147da05cfdc8c71f",
-  "467df30451bc7e95c3b5c4467b693f04b1bd8dbca330c04fb8c4a0732ace246e"
+  "b412a0f9da5f2dfb05681178141e17fcaba251a316d552b9c58834a102b67512",
+  "9a09469e65523514954663e6d5ac03d1acfaa6e95cba7302ef588d02f1a8bc92",
+  "5688f0f60dc1ae90038f3686b7a3fe34dfd5160cd778edab52934c11f1e7c578"
  ],
  "whole": {
-  "says": "study far fuller and finer: detailed gallery and roof, glass trunks with hides and fire, cluttered wet cracked ground, swamp trees; ours flat faceted shapes, bare orange cobble yard, black silhouettes",
-  "score": 50
+  "says": "study richer in ground, gallery, glass trunks and yard detail; ours a smeared orange cobble ground, flat matte forms, blank plank gallery, sparse open yard",
+  "score": 52
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.6
    ],
    "render": 3,
-   "there": "two torn hollow tops with branches",
-   "says": "study richer: thick torn lip, glossy chipped ridges, red depth; ours faceted, matte black, flat star-shaped twigs",
-   "score": 60
+   "there": "two torn trunk tops with red inside and twig branches",
+   "says": "study richer: thick torn lips, glossy chipped ridges; ours faceted matte black, flat star-like twigs",
+   "score": 65
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     5
    ],
    "render": 1,
-   "there": "headframe with wheel",
-   "says": "study timber has grain, rust, pegged joints; ours thin black flat silhouette",
-   "score": 55
+   "there": "headframe legs and wheel",
+   "says": "study richer: grained, rusted, pegged timber; ours a near-black flat silhouette with thin members",
+   "score": 65
   },
   {
    "square": "A3",
@@ -54,8 +54,8 @@
     4.6
    ],
    "render": 1,
-   "there": "headframe top with wheel",
-   "says": "study wheel has rim depth, hub, many spokes, rust; ours a thin polygon ring, eight stick spokes, no hub",
+   "there": "spoked wheel on braced headframe",
+   "says": "study richer: deep rim, hub, many spokes, rust; ours a thin polygon ring with stick spokes and no real hub",
    "score": 55
   },
   {
@@ -68,9 +68,9 @@
     4.7
    ],
    "render": 1,
-   "there": "two banded clay chimneys on hill crest",
-   "says": "ours near as good; texture repeats as bands, mouths closed/flat, no brush at base",
-   "score": 82
+   "there": "two crooked clay chimneys",
+   "says": "ours nearly as good in form and band texture; smoke not counted; no brush at the foot, mouths flat",
+   "score": 88
   },
   {
    "square": "B1",
@@ -82,9 +82,9 @@
     8.9
    ],
    "render": 3,
-   "there": "one glass trunk with cloths over door",
-   "says": "study has glossy bark, real hides, fire holes, jars; ours smooth grey base, flat orange plank-like sheets, no fire",
-   "score": 35
+   "there": "a glass trunk with hung hides and a door hole",
+   "says": "study richer: ridged glossy bark, real hides, fire in holes; ours a smooth grey smeared base, orange slab hides with chevrons, no fire",
+   "score": 38
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.4
    ],
    "render": 1,
-   "there": "trunk, rope-railed stair, gallery end",
-   "says": "study has full stair, patched cabin, roof, lantern, clutter; ours thin stair behind a brace, blank boards, a hill mass behind",
-   "score": 45
+   "there": "trunk, rope-railed stair and gallery end on posts",
+   "says": "study richer: patched cabin with sheets, awning, railed solid stair; ours thin stair behind a brace, blank plank box, flat orange panel",
+   "score": 48
   },
   {
    "square": "B3",
@@ -111,8 +111,8 @@
    ],
    "render": 1,
    "there": "gallery on posts with kiln before it",
-   "says": "study has pitched shingle roof, rusty corrugated patches, mats, awning, braces; ours one repeated slat wall, no roof form, flat dark",
-   "score": 40
+   "says": "study richer: rusty corrugated sheets, mats, awning, braces, window; ours one repeated slat wall, flat and dark",
+   "score": 48
   },
   {
    "square": "B4",
@@ -124,8 +124,8 @@
     7.8
    ],
    "render": 2,
-   "there": "banded hill with mine mouth, wreaths and hand prints",
-   "says": "ours door dressing matches; hill smooth with stretched smeared texture, no cracks, door a black hole without timbering",
+   "there": "banded hill with timbered mine mouth and wreaths",
+   "says": "dressing near; hill texture stretched and smeared with no cracks, the door a black hole without timbering inside, hide frame absent from the foot",
    "score": 68
   },
   {
@@ -138,9 +138,9 @@
     9.4
    ],
    "render": 1,
-   "there": "heap of glass lumps on a ringed mound",
-   "says": "study sharp black glass with stump, sacks, reeds; ours a stepped cone with brown rocks, no stump or sacks",
-   "score": 30
+   "there": "heap of black and brown glass blocks",
+   "says": "study richer: sharp blue-black glass with a burnt stump and reeds; ours brown box-like lumps, no stump, thin reeds",
+   "score": 50
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     7.9
    ],
    "render": 1,
-   "there": "kiln with fire, block with tools",
-   "says": "study has iron belts, stone arch, anvil, bench, stools; ours noisy stone texture, flat box fire frame, floating pot, no anvil or bench",
-   "score": 45
+   "there": "clay kiln with fire, anvil block",
+   "says": "study richer: smooth clay with cracks, iron belts, arched stone mouth, anvil; ours noisy smeared stone skin, a flat box frame, pot floating in the mouth, crude anvil",
+   "score": 48
   },
   {
    "square": "C3",
@@ -166,24 +166,24 @@
     8.6
    ],
    "render": 1,
-   "there": "basket, cart, puddle, rocks on ground",
-   "says": "study wet cracked earth, slag, sacks, hide; ours flat grey disc for puddle, one empty cart, sparse, no glow cracks",
-   "score": 30
+   "there": "ore cart, ground with puddle disc",
+   "says": "study richer: cracked wet earth with glow cracks and a slag heap; ours soft blotched ground, no glow cracks, no slag, one empty box cart (water not counted)",
+   "score": 40
   },
   {
    "square": "C4",
    "shows": "burnt stump, jars, glass and ash heap, dry grass, by the mine door",
    "ours": [
-    5.8,
-    6.5,
-    8.2,
-    8.8
+    6.2,
+    7.5,
+    9.4,
+    10
    ],
-   "render": 2,
-   "there": "jar, bowl, two grass tufts",
-   "says": "study has stump, glass, ash, dry grass, door timbers; ours one plain jar and two tufts, very bare",
-   "score": 25
+   "render": 1,
+   "there": "glass lumps, grass tufts, hide frame",
+   "says": "study richer: burnt stump, ash bed, fine dry grass; ours no stump or ash, a few lumps and stiff tufts",
+   "score": 42
   }
  ],
- "whole_sha": "7592f59b46faf675c34723357336f53c5fb9b88262782730c3bacc683f154ed4"
+ "whole_sha": "fa3687bef51c866dc8fb443a8e3e5e5159a7e363b984bc32e73767d435d4cf19"
 }

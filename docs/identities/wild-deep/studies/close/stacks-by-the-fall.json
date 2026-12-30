@@ -1,5 +1,5 @@
 {
- "leave": "the storm sky and the water",
+ "leave": "the storm sky and the water; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
  "study_sha": "aa3991e31e915fe8ca3f7c177f9d05ee21c49b552d86b5626c8f1d5d93ec96b9",
  "renders": [
   "stacks-by-the-fall-3.jpg",
@@ -7,13 +7,13 @@
   "stacks-by-the-fall-4.jpg"
  ],
  "renders_sha": [
-  "dee29099c31a516c245c07e71919aed88aead92655f2b4809bd6cbd92f7c98c1",
-  "e98c8c7bbc267a283affd3fbf0117e63dfcfabcb8ff1598fe59a2584d2f5082b",
-  "32265494c45f7eae72a554f9c59eeb556dcd3b9a289860903bf7e20d0ce9c033"
+  "d13a81026e14f07e8be25391290dcdb03a218eba0194c8b99519f53c1140da06",
+  "8f23fe3b8d65245c48967379993c8535c34675d82348e01c8bf0456d333b80a7",
+  "2f4f30c827375130f6c18f01a202446d2671292717288c7969ff92a06e965d50"
  ],
  "whole": {
-  "score": 78,
-  "says": "built forms match; ours washed by a pale brown haze with little contrast, and lacks nets, hanging ropes, weed, lanterns and landing goods (water and storm sky not counted)"
+  "score": 92,
+  "says": "study richer: ropes, nets, weed strings on hulls and decks, shingle growth, deeper contrast; ours veiled by a warm haze at the foot and pale jetty"
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     4
    ],
    "render": 1,
-   "there": "cliff with caves, mast, moss",
-   "says": "near equal; hung lights on the mast's yard are missing",
-   "score": 92
+   "there": "skull cliff with holes, moss, mast and rigging",
+   "says": "near equal in rock form and detail",
+   "score": 98
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3.9
    ],
    "render": 1,
-   "there": "ship's bow with masts",
-   "says": "study richer: looped ropes and trailing weed on the hull; ours bare hull",
-   "score": 90
+   "there": "wreck bow, planks, mast, rigging, rim of clam",
+   "says": "study richer: looped ropes on the yard and weed trailing on the hull, ours none",
+   "score": 93
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     4.3
    ],
    "render": 1,
-   "there": "clam lip over boarded front",
-   "says": "study richer: nets and draped weed, lit panes, thick shell rim; ours flat blank boards, facets on the lip, no nets, panes all but hidden",
-   "score": 80
+   "there": "clam lip over boarded front, rails, hides",
+   "says": "study richer: thick crusted rim on the shell and nets; ours rim thin, faceted and smooth",
+   "score": 93
   },
   {
    "square": "A4",
@@ -68,8 +68,8 @@
     4
    ],
    "render": 1,
-   "there": "cliff skyline",
-   "says": "as rich; same craggy outline and ledges",
+   "there": "craggy cliff skyline",
+   "says": "equal rock form and detail",
    "score": 100
   },
   {
@@ -82,9 +82,9 @@
     7
    ],
    "render": 1,
-   "there": "hull, rope bridge, clam house",
-   "says": "study richer: nets on hull and under bridge, long hanging weed; ours bare planks, washed by brown haze",
-   "score": 72
+   "there": "hulk, rope bridge, clam house edge, cliff",
+   "says": "study richer: net and weed bunches draped on the hull, nets slung under the bridge; ours bare boards and washed out",
+   "score": 86
   },
   {
    "square": "B2",
@@ -96,9 +96,9 @@
     7.2
    ],
    "render": 1,
-   "there": "ship's stern with lit windows",
-   "says": "study richer: looped ropes, lantern, shell strings, hanging weed; ours bare stern boards",
-   "score": 70
+   "there": "stern with lit windows, rope bridge",
+   "says": "study richer: looped ropes across the stern, hanging shell and float strings, weed; ours plain flat boards",
+   "score": 84
   },
   {
    "square": "B3",
@@ -110,9 +110,9 @@
     7
    ],
    "render": 1,
-   "there": "walks and ribbed clam on props",
-   "says": "study richer: thick hanging weed under walks, lit windows; ours a little weed, few lit panes",
-   "score": 83
+   "there": "plank walks, rope rails, ribbed clam on props",
+   "says": "study richer: long hanging weed under the walk and shell; ours few small tufts",
+   "score": 92
   },
   {
    "square": "B4",
@@ -124,9 +124,9 @@
     7.8
    ],
    "render": 1,
-   "there": "stairs up the cliff",
-   "says": "nearly equal; ours paler and flatter under haze",
-   "score": 94
+   "there": "stairs on posts up a ledged cliff",
+   "says": "near equal; ours slightly hazed",
+   "score": 98
   },
   {
    "square": "C1",
@@ -138,9 +138,9 @@
     10
    ],
    "render": 1,
-   "there": "left stairs, shingle, mossy rock",
-   "says": "study: gear and barrels at the landing, rope coil, grain in the post; ours landing near empty, post pale, haze",
-   "score": 78
+   "there": "stairs, props, landing, shingle, mossy post",
+   "says": "study richer: rope coil and gear at the stair foot, dark mossy post; ours pale bare post, sparse landing",
+   "score": 91
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "jetty, boat, posts",
-   "says": "study: rope coils, lantern, broken worn boards; ours pale flat deck, coils are stacked discs, no lantern",
-   "score": 65
+   "there": "jetty, posts, rope discs, rowing boat",
+   "says": "study richer: worn dark planks and real coiled rope; ours pale flat planks, coils read as flat pale stacked plates, posts grey",
+   "score": 86
   },
   {
    "square": "C3",
@@ -166,9 +166,9 @@
     9.4
    ],
    "render": 1,
-   "there": "walk, barrel, crates, jars",
-   "says": "study fuller: two barrels, more crates, a run of baskets; ours thin and hazed",
-   "score": 80
+   "there": "walk, stair, goods stand-ins, shingle",
+   "says": "equal in the built walk and shingle",
+   "score": 96
   },
   {
    "square": "C4",
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "stair foot, shingle, mossy rock",
-   "says": "study: grass tufts, driftwood and gear under the cliff; ours bare and hazed",
-   "score": 72
+   "there": "stair foot, shingle bank, mossy rock",
+   "says": "study richer: grass tufts, driftwood and gear under the overhang; ours empty, bare and hazed",
+   "score": 86
   }
  ],
- "whole_sha": "db5a6544d13ce6935c46ec7542322ea229d5aebbfb5581f349101126b072838f"
+ "whole_sha": "03f638a06a64fdf43960fe2f42e385fc466c2858d57f4fcecd207fdc61ec654f"
 }
