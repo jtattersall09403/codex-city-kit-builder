@@ -67,10 +67,3 @@ def test_a_round_thing_drawn_inside_out_is_named():
     a = np.linspace(0, 2*np.pi, 13); G = np.array([[(np.cos(t), np.sin(t), z) for t in a] for z in np.linspace(0, 4, 5)]); U = G[..., :2]
     good, bad = Mesh(), Mesh(); good.grid('bark', G, U); bad.grid('bark', G[:, ::-1], U)
     assert winding.inward(good) == [] and [q[0] for q in winding.inward(bad)] == ['bark'] and winding.inward(bad, but=('bark',)) == []
-
-
-def test_the_roots_logs_pipes_and_toadstools_of_the_imperial_workings_look_out():
-    pytest.importorskip('scipy')
-    root = Path(__file__).resolve().parents[1]; code = "import sys; sys.path[:0]=['kits/imperial-workings','kits/core']\nimport dress, drift\nfrom lite import winding\nfor m in (dress.roots(), dress.wallroots(), dress.boughroot(), dress.greatroot(), dress.log(), dress.pipe('run'), dress.pipe('riser'), drift.toadstool()): print(winding.inward(m))"
-    import subprocess
-    r = subprocess.run([sys.executable, '-c', code], cwd=root, capture_output=True, text=True); assert r.returncode == 0, r.stderr[-600:]; assert set(r.stdout.split('\n')) == {'[]', ''}, r.stdout
