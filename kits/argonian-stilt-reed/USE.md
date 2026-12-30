@@ -1,0 +1,50 @@
+# The stilt and reed kit
+
+Houses on piles, bone posts and hides, drowned villas, brick quays, ship houses and burnt galleries, for the peoples of the coast and the river mouths. Everything is a function that returns a mesh in metres. Its sizes, its people and its seed are arguments, so a place combines the parts anew and copies no scene of ours.
+
+## The rule that joins them
+
+- Plans sit on a grid of **2.4 m**; floors are **2.4 m** apart. Walks and decks come in 2.4 lengths and meet end to end with no gap and no overlap.
+- Give `who=` a people of `stock.py`: `RIVER` (Naka-Desh), `SPIKE` (Hutan-Tzel), `COAST` (Murkmire), `NAGA`, `SOUL` (Soulrest), `ARCHON`, `OUTLAW`, `BURNER`. It sets the colours, the walls and the roof.
+- `worn=`, `cut=`, `broken=` and `seed=` make the worn and the broken state; no second model is needed.
+- A house is written once, `house.House(who, plan, openings, …)`, and made twice: `house.outside(h)` and `house.inside(h)`. The two agree at every door and window.
+
+## The pieces
+
+| File | What it gives |
+|---|---|
+| `frame.py` | piles, rails, decks, ring decks, walks, stairs, rope walks, a spiral stair, mooring posts |
+| `house.py` | the house: square, round or chamfered plan; reed, plank, plaster, hide walls; flared, backed, cone, tent or flat roof; leaves, smoke caps, open shelters |
+| `bone.py` | storm mast, bone post, stakes, totems, gate, ribs and spine, skull house, jaw, lean-to, hide wall, spears, trophies, living willow |
+| `water.py` | weir, fish maze, traps, rack, nets, floats, chimes, the pool under a floor |
+| `gear.py` | hammock, sling bed, bunk, hearth, counter, tables, seats, rails for spears, pegs and nets, benches, lamps |
+| `old.py` | the drowned villa, columns, the quay's vaulted bay, quay, water stair, lamp stone, bench, vault |
+| `ship.py` | hull house, hull roof, hull wall, mast, slip, capstan |
+| `burnt.py` | leaning props, gallery, plank panels, shaft casing, fire basket, headframe, peat on fire |
+| `room.py`, `assemble.py` | one furnished room; one outdoor scene with its doors, fires and lights |
+| `sets.py`, `furnish.json` | the furnishing sets of the eight peoples |
+
+`sets.lay(room, 'cook', RIVER, seed=4, hearth='hearth')` lays one group; `rooms` in `furnish.json` says which groups each kind of room takes. Run `kits/core/furnish/check.py` on the room afterwards.
+
+## Outlines they make
+
+The first six stand in `cities/show-stilt-reed`; the last two are combinations nobody has built.
+
+1. A round house on one great post over a ring weir, with a long house beside it (`weir.py`).
+2. Dark huts on bone posts under a hooked mast (`spike.py`).
+3. A rib vault with a skull at its end (`spike.py`, the far bank).
+4. A rose tower and a broad tavern on tall legs over a drowned villa (`steps.py`).
+5. A long arcaded brick quay with one small house on its roof (`harbour.py`).
+6. A burnt gallery two floors high beside an open headframe (`gallery.py`).
+7. A line of open shelters joined by rope walks, with no house at all: `house.shelter`, `frame.ropewalk`.
+8. Upturned hulls on slips in a ring round a mast: `ship.hullroof`, `ship.slip`, `ship.mast`.
+
+## Who could borrow what
+
+- `frame.py` and `water.py`: any place that stands in water.
+- `old.py`: Imperial coast towns that have sunk. `burnt.py`: any mine or burnt town.
+- `ship.py`: wreckers' and pirates' places.
+
+## Left for a place to make
+
+The parts marked "left for the place" in [requirements](../../docs/identities/stilt-reed/requirements.md), every Hist tree (the held one is used), every loose thing (held ones are chosen by id), and the puzzles, which are not settled.

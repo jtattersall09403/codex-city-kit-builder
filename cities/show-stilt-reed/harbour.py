@@ -47,7 +47,7 @@ def build():
         if i != 2:
             s.put("LeafUnder", under, (X0+BAYW*i+2.4, .86, -3.0), 0, f"a store's door under the water {i}")
         s.put("LampStoneH", lambda: old.lampstone(1.4, 2), (X0+BAYW*i, -1.1, -3.0), i, f"lamp stone on the harbour floor {i}")
-        s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -1.85), (.50, .95, .85), 5.5, 1.1, "the lamp stone")
+        if i % 2 == 0: s.light(f"harbour/lampstone{i}", (X0+BAYW*i, -1.3, -1.85), (.50, .95, .85), 5.5, 1.1, "the lamp stone")
     s.put("BenchFloor", lambda: old.bench(1.9, 1, shrine=True), (-8.5, -5.8, -3.0), .3, "bench and shrine on the harbour floor")
     s.put("BenchFloor2", lambda: old.bench(1.9, 2), (-13.5, -6.6, -3.0), -.2, "a bench on the harbour floor")
     s.put("StairRoof", lambda: frame.stair(3.2, 3.2, 1.2, ARCHON, "n"), (X0-3.4, -1.2, QZ), 0, "stair to the roof road")
@@ -193,7 +193,7 @@ def east(s, g):
         s.put(key, make, (px, py, g(px, py)+dz), a, what)
     for i, (px, py, r) in enumerate(((22.6, -1.4, 0), (30.6, .4, 1), (31.5, 12.0, 2))):
         s.put(f"Embers{i}", lambda i=i: gear_embers(i), (px, py, g(px, py)-.05), r, f"a bank of peat on fire {i}")
-        s.light(f"harbour/embers{i}", (px, py, g(px, py)+.8), (1., .36, .12), 6., 1.3, "the burning peat")
+        if i % 2 == 0: s.light(f"harbour/embers{i}", (px, py, g(px, py)+.8), (1., .36, .12), 6., 1.3, "the burning peat")
     for i, (px, py, k) in enumerate(((24.4, 2.6, 1), (27.4, -3.4, 2), (31.0, 5.4, 1), (20.6, -4.4, 0))):
         s.put(f"ColH{k}", lambda k=k: old.column((3.0, 2.2, 4.4)[k], .32, k != 2, seed=k+5), (px, py, g(px, py)), i, f"a white column {i}")
     s.put("ColFallenH", lambda: old.column(3.4, .32, fallen=True, seed=8), (26.4, -.6, g(26, 0)-.1), 1.1, "a fallen column, east")

@@ -18,7 +18,7 @@
    139835.5,
    275.5
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/cea0b43bf512e5d0"
  },
@@ -52,7 +52,7 @@
    140308.0,
    209.0
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/384b43d345564acc"
  },
@@ -142,7 +142,7 @@
    153791.4,
    206.8
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/b563601895da707a"
  },
@@ -177,7 +177,7 @@
    117.3
   ],
   "width": 1.2,
-  "light": true,
+  "light": false,
   "fixture": "the burning peat",
   "id": "stilt-reed/084b99733e20b0e6"
  },
@@ -189,7 +189,7 @@
    119.7
   ],
   "width": 1.2,
-  "light": true,
+  "light": false,
   "fixture": "the burning peat",
   "id": "stilt-reed/67e6ee8c079e5046"
  },
@@ -224,7 +224,7 @@
    154336.0,
    184.2
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/23c3c4d19b373e26"
  },
@@ -236,7 +236,7 @@
    365.1
   ],
   "width": 0.65,
-  "light": true,
+  "light": false,
   "fixture": "the fire basket",
   "id": "stilt-reed/d0ca6249ba7de598"
  },
@@ -247,7 +247,7 @@
    139048.0,
    155.3
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/681e9afccd6f1e0c"
  },
@@ -270,7 +270,7 @@
    140028.0,
    160.7
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/5371d9441e29f5f0"
  },
@@ -292,7 +292,7 @@
    140028.0,
    342.6
   ],
-  "light": true,
+  "light": false,
   "fixture": "built in",
   "id": "stilt-reed/08bcfac736984635"
  }

@@ -106,6 +106,12 @@ def records(sites, R):
             doors.append(dict(id=d["slot"], slot=d["slot"], building=name, kind="entry", key=PRE+d["key"], leads_to=f"rooms/{room}", pos=w3(np.add(d["at"], o)), turn=round(-d["yaw"], 6), middle=w3(np.add(d["at"], o)+[0, 0, 1.]), arrival=w3(np.add(d["arrival"], o)), facing=round(face, 6), what=d["what"], partner=q["slot"]))
             p = q["position"]
             doors.append(dict(id=q["slot"], slot=q["slot"], building=room, kind="entry", key=PRE+(q["base"] or ""), room=f"rooms/{room}", pos=[round(v*U, 1) for v in p[:3]], turn=round(-p[3], 6), middle=[round(p[0]*U, 1), round(p[1]*U, 1), round((p[2]+1)*U, 1)], arrival=[round(v*U, 1) for v in q["arrival"][:3]], facing=round(-q["arrival"][3], 6), what=q["says"], partner=d["slot"]))
+    # two flames nearer than 8.4 m share one light: the warmer keeps it, the other is drawn and lights nothing
+    kept, rank = [], ("cook", "coals", "brazier", "lantern", "candle")
+    for q in sorted(fires, key=lambda q: rank.index(q["kind"]) if q["kind"] in rank else 9):
+        q["light"] = bool(q.get("light")) and all(math.dist(q["at"], k["at"]) >= 8.5*U for k in kept)
+        if q["light"]:
+            kept.append(q)
     (D/"refs.jsonl").write_text("".join(json.dumps(r)+"\n" for r in refs))
     for f, v in (("fires.json", fires), ("lights.json", lights), ("plants.json", plants), ("interactions.json", doors), ("reservations.json", []), ("occlusion.json", []), ("water.json", []), ("spots.json", [])):
         dump(f, v)
@@ -119,7 +125,7 @@ def records(sites, R):
         num += k*M.ground(np.clip(X-o[0], -46, 46), np.clip(Y-o[1], -46, 46))
         den += k
     H = num/den
-    np.savez_compressed(D/"land.npz", x=x*U+A[0], y=y*U+A[1], height=np.asarray(H*U, "f4"), weight=np.ones(H.shape, "f4"))
+    np.savez_compressed(D/"land.npz", x=x*U+A[0], y=y*U+A[1], height=np.asarray(H*U, "f4"), z=np.asarray(H*U, "f4"), weight=np.ones(H.shape, "f4"))
     return refs
 
 
