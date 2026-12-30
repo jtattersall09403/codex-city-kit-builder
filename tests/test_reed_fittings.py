@@ -42,7 +42,7 @@ def test_arch_stones_meet(half, rise, n):
 
 
 def test_fittings_at_other_sizes():
-    fit = importlib.import_module("fit")
+    fittings = importlib.import_module("fittings")
     for m, most in ((fittings.stove(1.3, .7, .8, pipe_=1.9, seed=41), 6000), (fittings.niche(.8, 1.2, seed=41), 6000), (fittings.hoist(1.7, .8, seed=41), 6000),
                     (fittings.netheap(1.4, 1.1, .3, seed=41), 6000), (fittings.catch(.9, .4, seed=41, n=30), 6000), (fittings.cases([(0, 0, 0, .2, (.8, .5, .4))], 41), 6000)):
         sound(m, most)
@@ -96,7 +96,7 @@ def test_stone_is_cut_from_the_even_part_of_its_sheet():
 
 
 def test_hearth_and_trunk_at_other_sizes():
-    fit = importlib.import_module("fit")
+    fittings = importlib.import_module("fittings")
     m = fittings.hearth(1.7, 1.0, .95, .45, 2.2, seed=43)
     sound(m, 6000)
     f = m.fires[0]["at"]
@@ -125,7 +125,7 @@ def test_painted_band_takes_the_walls_own_plaster():
 
 
 def test_urn_and_thrown_net_at_other_sizes():
-    sculpt, fit, mesh = importlib.import_module("sculpt"), importlib.import_module("fit"), importlib.import_module("stock").mesh
+    sculpt, fittings, mesh = importlib.import_module("sculpt"), importlib.import_module("fittings"), importlib.import_module("stock").mesh
     m = sculpt.urn(mesh.Mesh(), (2., -1., .3), 1.3, 7)
     sound(m, 2200)
     P = points(m)
