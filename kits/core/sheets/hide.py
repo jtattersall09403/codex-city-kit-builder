@@ -239,8 +239,8 @@ def panels(look=Hide(), figures=('leviathan', 'heron', 'boat', 'fish', 'tree', N
         d, i = cKDTree(Q).query(np.stack([(xx+wx).ravel(), (yy+wy).ravel()], 1), 2); far = ((d[:, 1]-d[:, 0])/2).reshape(N, n).astype('f4'); i0 = i[:, 0].reshape(N, n)
         seam, rim, each = np.exp(-(far/4.6)**2), np.exp(-far/34.), g.uniform(.34, 1.12, len(Q)).astype('f4')[i0]
         i1 = i[:, 1].reshape(N, n); way = Q[i1]-Q[i0]; way /= np.linalg.norm(way, axis=-1, keepdims=True)+1e-9; way *= np.where(i0 < i1, 1, -1)[..., None]
-        run = ((-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/27.)                      # how far along its seam: a stitch every 27 dots, across it, both hides drawn in at each
-        near = np.abs(run % 1-.5); thread = ((near < .15) & (far < 19)).astype('f4'); hole = np.exp(-((far-19)/4.)**2)*(near < .20); pull = np.exp(-far/40.)*np.cos(run*math.tau)
+        run = ((-(yy+wy)*way[..., 0]+(xx+wx)*way[..., 1])/44.)                      # how far along its seam: a stitch every 44 dots, across it, both hides drawn in at each
+        near = np.abs(run % 1-.5); thread = ((near < .13) & (far < 27)).astype('f4'); hole = np.exp(-((far-27)/5.)**2)*(near < .18); pull = np.exp(-far/40.)*np.cos(run*math.tau)
         pale = ease(noise(look.seed+913, 2, 14, 1.3, shape=(N, n)), .3, 1.6)*.5; stain = ease(noise(look.seed+914, 3, 22, 1.5, shape=(N, n)), .2, 1.7)
         crease = np.exp(-(noise(look.seed+915, 3, 26, 1.4, shape=(N, n))/.045)**2)*ease(noise(look.seed+916, 2, 9, 1.2, shape=(N, n)), .0, 1.)
         c = mix(c, lin(look.dark), (.60*rim+.40*(1.1-each)+.50*stain+.22*crease+.10*pull*(pull > 0)).clip(0, .85)); c = c*(1+.35*pale)[..., None]
