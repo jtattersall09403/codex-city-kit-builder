@@ -71,7 +71,7 @@
   "hi": [
    6.132,
    21.825,
-   5.199
+   5.08
   ]
  },
  "headroom": 2.6,
@@ -623,7 +623,29 @@
    "what": "the bedroom behind it"
   },
   {
-   "id": "show-root-canopy/b3ece7e4dce419b1",
+   "id": "show-root-canopy/33cec6eb0d80e858",
+   "key": "ARGRcnHallGills",
+   "mesh": "ARGRcnHallGills",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/293a35e0e3b64be5",
    "key": "ARGRcnHallCapsFar",
    "mesh": "ARGRcnHallCapsFar",
    "type": "STAT",
@@ -645,7 +667,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/6827cf1fa7bde3be",
+   "id": "show-root-canopy/eb16db0da3bd2645",
    "key": "ARGRcnHallThreads",
    "mesh": "ARGRcnHallThreads",
    "type": "STAT",
@@ -667,7 +689,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/715d547a5d0fec59",
+   "id": "show-root-canopy/1c2c075acb4ba2fe",
    "key": "ARGRcnHallCaps",
    "mesh": "ARGRcnHallCaps",
    "type": "STAT",

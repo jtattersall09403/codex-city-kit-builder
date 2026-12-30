@@ -220,13 +220,23 @@ def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.), both=False):
     v0, v1 = strand.rise(FIBRE, row)
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/FIBRE.metres+P[0, 0]*.37
     k = (P[0, 1]*7.3) % .7
-    X = np.stack([P-o, P+o])
-    sheet(M, FIBRE.mat, X, np.stack([np.stack([s, s]), np.stack([0*s+v0+(v1-v0)*k, 0*s+v0+(v1-v0)*(k+.25)])], -1), np.broadcast_to(up, X.shape), col)
-    if both:
-        k = unit(np.cross(P[-1]-P[0], o[0]))*.004
-        k = k if k@up > 0 else -k
-        p, uv, c, n = M.parts[FIBRE.mat][-1]
-        M.parts[FIBRE.mat].append(((np.asarray(p)-k)[:, ::-1], np.asarray(uv)[:, ::-1], np.asarray(c)[:, ::-1], n))
+    UV = np.stack([np.stack([s, s]), np.stack([0*s+v0+(v1-v0)*k, 0*s+v0+(v1-v0)*(k+.25)])], -1)
+    if not both:
+        X = np.stack([P-o, P+o])
+        sheet(M, FIBRE.mat, X, UV, np.broadcast_to(up, X.shape), col)
+        return
+    h = unit(np.cross(e, o)+1e-12)          # each face stands a hair off the blade on its own side, or the one that looks away shows through it, black
+    h = h*(np.sign((h@up)[len(P)//2]) or 1.)
+    for q in (1, -1):
+        X = np.stack([P-o, P+o])+h*q*.0025
+        n = len(P)
+        a = np.arange(n-1)
+        t = np.concatenate([np.stack([a, a+1, a+1+n], 1), np.stack([a, a+1+n, a+n], 1)])
+        Y, V = X.reshape(-1, 3), UV.reshape(-1, 2)
+        f = np.cross(Y[t[:, 1]]-Y[t[:, 0]], Y[t[:, 2]]-Y[t[:, 0]])
+        w_ = (f*(h[t[:, 0] % n]*q)).sum(1) < 0
+        t[w_] = t[w_][:, ::-1]
+        M.tris(FIBRE.mat, Y[t], V[t], np.clip(np.broadcast_to(np.asarray(col, float), 3), 0, 1), np.broadcast_to(up, (len(t), 3, 3)))
 
 
 def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75, forks=4, off=.02, top=.97, across=1.):
@@ -544,7 +554,7 @@ def tuft(M, p, h=.3, n=6, g=None, col=(.62, .80, .36), up=(0, 0, 1.), spread=.55
         d = a*math.cos(t)+b*math.sin(t)
         l, s = h*g.uniform(.6, 1.15), spread*g.uniform(.3, 1.2)
         q = p+d*.03*(i % 3)
-        straw(M, [q-up*.03, q+up*l*.62+d*l*s*.30, q+up*l*(1-.35*s)+d*l*s], [w, w*.8, w*.12], np.asarray(col)*g.uniform(.6, 1.25), up=unit(up+d*.25), both=True)
+        straw(M, [q-up*.03, q+up*l*.42+d*l*s*.12, q+up*l*(.80-.08*s)+d*l*s*.48, q+up*l*(1-.35*s)+d*l*s], [w, w*.95, w*.65, w*.08], np.asarray(col)*g.uniform(.6, 1.25), up=unit(up+d*.25), both=True)
 
 
 def pad(M, p, r, g, col=(.34, .56, .26)):
@@ -568,12 +578,12 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
         if keep and not keep(x, y):
             continue
         if -.62 < z < .04 and g.random() < k*1.1:
-            tuft(R, (x, y, z), tall*g.uniform(.6, 1.1)+max(0, -z), 5, g, (.60, .88, .40) if g.random() < .75 else (1., .86, .55), spread=.24, w=.030)
+            tuft(R, (x, y, z), tall*g.uniform(.6, 1.1)+max(0, -z), 4, g, (.60, .88, .40) if g.random() < .75 else (1., .86, .55), spread=.24, w=.030)
         elif -1.3 < z < -.30 and k > .55 and g.random() < .5:
             for i in range(int(g.integers(3, 8))):
                 pad(R, (x+g.normal(0, .5), y+g.normal(0, .5), .006), g.uniform(.10, .24), g)
         elif z >= .04 and g.random() < k*(1. if z < .5 else .55):
-            tuft(G_, (x, y, z), g.uniform(.14, .38), 6, g, (.52, .80, .32) if g.random() < .8 else (1., .88, .58), spread=.8, w=.026)
+            tuft(G_, (x, y, z), g.uniform(.14, .38), 5, g, (.52, .80, .32) if g.random() < .8 else (1., .88, .58), spread=.8, w=.026)
             if g.random() < .5:
                 a = g.uniform(0, 6.28)
                 d = np.array([math.cos(a), math.sin(a), 0])*g.uniform(.06, .16)
@@ -583,7 +593,7 @@ def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
     return R, G_
 
 
-def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=3600):
+def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=2700):
     """A fur thrown over a bed or a bench: at, the middle of the top it lies on; its front edge, the way `yaw` turns +y, hangs `drop` down. Hair by hair, paler down its back.
     It is part of the bed, too heavy for a bag."""
     g = rk.rng(seed)
@@ -614,7 +624,7 @@ def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=360
         p = face(np.array(u), np.array(v))
         d = unit(face(np.array(np.clip(u+.06*np.sign(u)+g.normal(0, .05), -1.2, 1.2)), np.array(min(v+.07, 1.1)))-p)
         q = g.uniform(.035, .065)
-        straw(M, [p-o*.004, p+d*q+o*.009], [.022, .004], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), up=o)
+        straw(M, [p-o*.004, p+d*q+o*.009], [.022, .004], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), up=o, both=True)
 
 
 def quiver(M, p, axis, out, long=.62, r=.055, n=7, seed=1):

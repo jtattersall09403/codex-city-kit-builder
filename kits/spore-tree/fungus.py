@@ -101,12 +101,12 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
         t = 1. if mat == GLOW else 2.
         if mat == rk.GILL:          # leaves of flesh from its foot to its rim, a real one every hand's breadth
             sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(s1[None]/1., bot[i:j].shape[:2]), np.broadcast_to(rows[i:j, None]/1., bot[i:j].shape[:2])], -1), N[i:j], np.clip(c[i:j]*(np.array([1.2, 1.38, 1.4]) if lit else np.array([1.12, 1.0, .84])), 0, 1))
-            m_ = int(np.clip(round(s1[-1]/.15), 5, 13)) if wide > .35 else 0
+            m_ = int(np.clip(round(s1[-1]/.085), 8, 20)) if wide > .35 else 0
             for h_ in np.linspace(.06, .94, m_):
                 L_ = np.stack([[np.interp(h_*s1[-1], s1, bot[q, :, w]) for w in range(3)] for q in range(1, 6)])
                 e_ = unit(np.gradient(L_, axis=0))
                 o_ = unit(np.cross(e_, (0, 0, 1.))+1e-6)
-                b_ = L_-(0, 0, 1.)*np.array([.0, .032, .050, .046, .01])[:, None]*min(1.4, .5+wide)
+                b_ = L_-(0, 0, 1.)*np.array([.0, .020, .032, .030, .008])[:, None]*min(1.4, .5+wide)
                 X_ = np.stack([L_+(0, 0, .01), b_])
                 U_ = np.stack([np.stack([0*rows[1:6]+h_*7, 0*rows[1:6]+h_*7+.012]), np.stack([rows[1:6]/1.]*2)], -1)
                 for k_ in (1, -1):
