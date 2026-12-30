@@ -350,14 +350,14 @@
  ],
  "bounds": {
   "lo": [
-   -2.815,
-   -2.182,
+   -2.592,
+   -1.992,
    -0.12
   ],
   "hi": [
-   2.815,
-   2.182,
-   4.12
+   2.592,
+   1.992,
+   4.125
   ]
  },
  "refs": [
@@ -452,19 +452,19 @@
    "what": "BurntRoom: the splitter's tools 1"
   },
   {
-   "id": "stilt-reed/f1e0ab8e54e29b40",
+   "id": "stilt-reed/ed857c381d6326c4",
    "mesh": "ARGSrdDBurntRoomBlanket",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.02,
-    1.62,
-    0.485
+    1.15,
+    -1.25,
+    0.44
    ],
-   "yaw": 0.0,
+   "yaw": 3.141593,
    "scale": 1.0,
    "section": "show-stilt-reed/BurntRoom",
-   "what": "BurntRoom: a Legion cloak for a blanket 2"
+   "what": "BurntRoom: a rust-red blanket 2"
   },
   {
    "id": "stilt-reed/cfe898e6207b13a8",

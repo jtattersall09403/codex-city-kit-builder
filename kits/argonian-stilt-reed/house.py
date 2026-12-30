@@ -398,6 +398,9 @@ def roof(m, h, z, inside=False, seed=0):
     soot = np.array([.66, .59, .50])*(.62 if h.stuff == "charred" else 1.)          # what years of smoke leave on straw
 
     def lining(m, S, normal):
+        if h.stuff == "charred":          # boarded over, and the smoke of the fire on it
+            cover.sarking(m, S, normal, CHAR, (0., .999), col=.80, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)))
+            return
         cover.soffit(m, S, normal, WATTLE, [0., *[(over+t*(D0-h.over))/(D0-h.over+over) for t in lines], .999], col=tint_*soot, seed=h.seed+int(abs(S(.5, .2)[0]*7+S(.5, .2)[1]*13)), tint=tone)
     peak = cover.thatch_roof(m, p, base, sec, REED, over=over, gables=G, gable_over=.55 if not inside else .02, thick=.15, cap=not inside, cap_r=.17, col=tint_, seed=h.seed, course=.72, sheaf=.6, tint=tone, wood=None, under=lining if inside else True)
     top = peaks(p, h.over, f0, base) if not G else [(V(c[0], y, base+f0(_side(h, np.array([c[0], y])))), None) for y in (p[:, 1].min()+.1, p[:, 1].max()-.1)]
@@ -417,7 +420,7 @@ def roof(m, h, z, inside=False, seed=0):
         wood = CHAR if burnt else who.wood
         K = [q-Z*.17 for q, _ in top]
         n = len(p)
-        r0 = .062 if burnt else .052
+        r0 = .066 if burnt else .058
         dark_ = .76
         for i in range(n):
             a, b = p[i], p[(i+1) % n]
@@ -450,15 +453,44 @@ def roof(m, h, z, inside=False, seed=0):
                 line[0], line[-1] = line[0]-V(*(unit(b-a)*.05), 0), line[-1]+V(*(unit(b-a)*.05), 0)
                 if np.linalg.norm(line[-1]-line[0]) < .25:
                     continue
-                limb(m, line, R.uniform(.030, .036), who.wood, 5, dark_*.95, i*5+t)
+                limb(m, line, R.uniform(.034, .041), who.wood, 6, dark_*.95, i*5+t)
                 for e, f in enumerate(fan[:-1]):
                     if np.linalg.norm(line[min(e+1, len(line)-1)]-line[max(e-1, 0)]) > .30:
-                        craft.cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=t <= 3)
+                        cross(m, f[t], f[t+1]-f[t-1], V(*(b-a), 0), inward, r0*(1.12 if not e else 1.), REED, seed=e+t, fine=t <= 3)
         for q in K:
             craft.bind(m, q-Z*.02, Z if len(K) == 1 else K[1]-K[0], r0*2.1, 5, REED, .016, sides=9, col=.85)
         if len(K) > 1:
             works.pole(m, K[0]-unit(K[1]-K[0])*.2, K[1]+unit(K[1]-K[0])*.2, .085, wood, sides=9, col=dark_)
     return peak
+
+
+def cross(m, at, a, b, see, r, stock, seed=0, rope=.0095, col=.9, fine=True, back=.038):
+    """Two poles that cross, tied, for the many joints of a roof; near an eye it is `craft.wrap`: turns of rope over the crossing both ways, cornerwise, each drawn round the nearer pole and down onto the farther one behind it. a, b: how the two run;
+    the one along b lies behind. see: the side that is seen, all that is made. r, back: their radii. 144 triangles, 80 when it is not fine."""
+    a, b, see = unit(a), unit(b), unit(see)
+    g = np.random.default_rng(abs(int(seed))+7)
+    for k, d in enumerate((unit(a+b), unit(a-b))):
+        d = unit(d-see*(d @ see))
+        side = np.cross(d, see)
+        W = r/max(np.linalg.norm(np.cross(d, a)), .3)
+        B = min(back/max(np.linalg.norm(np.cross(d, b)), .3), W*1.05)
+        path = np.array([(-B*.9, -r-back*1.5), (-(B+W)/2, -r*.72), (-W*.92, r*.36), (0, r*1.04), (W*.92, r*.36), ((B+W)/2, -r*.72), (B*.9, -r-back*1.5)] if fine else
+                        [(-B, -r-back), (-W, -.05*r), (-W*.52, r*.90), (W*.52, r*.90), (W, -.05*r), (B, -r-back)])
+        out = path/np.linalg.norm(path*(1/W, 1/r), axis=1)[:, None]*(1/W, 1/r)
+        out /= np.linalg.norm(out, axis=1)[:, None]
+        run = np.r_[0, np.linalg.norm(np.diff(path, axis=0), axis=1).cumsum()]/stock.metres
+        n = 3 if fine else 2
+        skew = g.uniform(-.10, .10)
+        P, uv, C = [], [], []
+        for i in range(2*n+1):
+            up = (-.001 if i in (0, 2*n) else rope*.55 if i % 2 == 0 else rope*1.75)+k*rope*1.1
+            P.append([at+d*(x+o*up)+see*(y+q*up)+side*((i-n)*rope*1.08+skew*x) for (x, y), (o, q) in zip(path, out)])
+            uv.append([(s+.13*(i//2)+.07*seed, float(stock.v("rope", .5 if i % 2 else .02))) for s in run])
+            C.append([col*(1. if i % 2 else .42)*(.8 if j in (0, len(path)-1) else 1.) for j in range(len(path))])
+        P = np.array(P)
+        h = len(path)//2
+        good = np.cross(P[0, h+1]-P[0, h-1], P[-1, h]-P[0, h]) @ see > 0
+        m.grid(stock.mat, P, np.array(uv), np.array(C), True, flip=not good)
 
 
 def limb(m, path, r, stock, sides=7, col=.8, seed=0):
