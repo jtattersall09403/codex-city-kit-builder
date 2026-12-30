@@ -57,6 +57,12 @@ class TestWalked(unittest.TestCase):
         self.assertEqual(walked.check([yard(),rim,kerb,roof],SEED),[]);self.assertEqual(walked.check([under],SEED),[]);self.assertEqual(walked.check([yard(),stone],[(8,4,0)]),[])
         slats=np.concatenate([box(10,.6*i,-.1,18,.6*i+.25,0) for i in range(13)])                         # open boards over a floor that is seen between them
         self.assertEqual(walked.check([yard(),dict(name='slats',drawn=slats,solid=box(10,0,-.1,18,7.45,0)),dict(name='bed',drawn=level(10,0,18,8,-.7),solid=box(10,0,-1,18,8,-.7))],SEED),[])
+    def test_the_inside_of_a_wall_is_no_floor(self):
+        """Saint Roris' return in Thorn: two rooms with a wall of .24 between them, solid from both sides. A look taken beside a walked point fell within the wall and met its underside."""
+        for x in np.arange(9.8,10.31,.05):
+            y=x+.24;rows=[dict(name='room',drawn=np.concatenate([level(0,0,x,8,0),quad((x,0,0),(x,8,0),(x,8,3),(x,0,3))]),solid=np.concatenate([box(0,0,-.3,x,8,0),box(x,0,0,y+.01,8,3)])),
+                          dict(name='next',drawn=np.concatenate([level(y,0,18,8,0),quad((y,0,0),(y,0,3),(y,8,3),(y,8,0))]),solid=np.concatenate([box(y,0,-.3,18,8,0),box(x-.01,0,0,y,8,3)]))]
+            self.assertEqual(walked.check(rows,[(1,1,0),(17,1,0)]),[],x)
     def test_the_games_own_ground_carries_and_a_shelf_of_air_does_not(self):
         earth=dict(name='the ground',drawn=np.zeros((0,3,3)),solid=level(-5,-5,30,20,-.1),earth=True);pad=dict(name='pad',drawn=np.zeros((0,3,3)),solid=box(10,0,-.3,16,8,0))
         P=walked.report([yard(),pad],SEED)[0];self.assertEqual([r[0] for r in walked.blind([yard(),pad],P)],['pad']);self.assertEqual(walked.blind([yard(),pad,earth],P),[])

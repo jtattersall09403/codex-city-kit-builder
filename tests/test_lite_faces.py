@@ -77,4 +77,12 @@ class Unmet(unittest.TestCase):
         self.assertEqual(faces.strung(rays, T, np.array([0., 0, 3]), np.array([1., 0]))[0], np.inf)
 
 
+class ASheetLaidTwice(unittest.TestCase):
+    def test_the_picture_holds_its_two_sides_a_hair_apart(self):
+        from lite.show import stand_apart
+        a = np.array([[[0, 0, 0], [1, 0, 0], [0, 1, 0]]], float); one = a+[5, 0, 0]
+        got = stand_apart(np.concatenate([a, a[:, ::-1], one]).reshape(-1, 3)).reshape(-1, 3, 3)
+        self.assertGreater(got[0, 0, 2], 0); self.assertLess(got[1, 0, 2], 0); self.assertTrue(np.allclose(got[2], one[0]))
+
+
 if __name__ == '__main__': unittest.main()

@@ -40,7 +40,7 @@ KINDS = {
 }
 POT = re.compile(r'(plant|flower)_?-?(pot|tub|bed|box|trough)|planter|jardini', re.I)
 GROWN = re.compile(r'\b(shrub|bush|fern|palm|tree|cypress|banana|reed|hist|frond|sapling)s?\b|\b(bloom|ivy|creeper|vine)s?( (hang|climb))?$', re.I)
-MADE_FOR = re.compile(r'ring|grate|guard|pot|tub|planter|stand|bed|stump|bark|carv|mosaic|frieze|relief|empty|wall|spill|climber', re.I)     # a thing about a plant, or a climber on its wall: no plant of the kit's own
+MADE_FOR = re.compile(r'ring|grate|guard|pot|tub|planter|stand|bed|stump|bark|carv|mosaic|frieze|relief|empty|wall|spill|climber|firepit|hearth|oven|stove|bench|ledge|shelf|counter|worktop|bunk|bins|rest|niche|basin|door|panel|star|basket|table|stool|chest|roof|floor|mat\b', re.I)     # a thing about a plant, or a climber on its wall: no plant of the kit's own
 
 
 def words(key): return ' '.join(re.findall('[A-Z]?[a-z]+|[A-Z]+(?![a-z])', key))

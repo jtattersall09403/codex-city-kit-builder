@@ -1,0 +1,9 @@
+{"room": "Canal04Return1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "ALPAClutterScrolls04", "record": "STAT", "on": "bench-a", "goods": "goods-a", "pose": [-0.305, 2.347, 0.8, 5.3846], "owner": "Shalku"},
+  {"id": "loose-2", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "bench-a", "goods": "goods-a", "pose": [-0.018, 2.035, 0.8, 2.3674], "owner": "Shalku"},
+  {"id": "loose-3", "edid": "BasicWoodenBowl01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.435, -0.731, 0.98, 1.1071], "owner": "Shalku"},
+  {"id": "loose-4", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.164, -0.19, 1.08, 2.6097], "owner": "Shalku"},
+  {"id": "loose-5", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.171, -0.19, 1.251, 2.5707], "owner": "Shalku"},
+  {"id": "loose-6", "edid": "RuinsLinenPile01", "record": "MISC", "on": "counter-1", "goods": "goods-b", "pose": [-0.172, -0.182, 1.422, 2.7067], "owner": "Shalku"}
+ ]}

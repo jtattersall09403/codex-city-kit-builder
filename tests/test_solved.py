@@ -1,5 +1,6 @@
 """A solved material is called and never laid again by hand; a built space is never left bare."""
 import datetime
+import json
 import sys
 from pathlib import Path
 
@@ -95,6 +96,15 @@ def test_a_bare_room_is_not_pictured(tmp_path):
     (d / 'rooms/Hut/room.json').write_text('{}')
     assert 'stands bare' in handover.not_shown(d, 'Hut')[0]
     assert handover.main(['add', str(d), '--picture', 'a.jpg', '--room', 'Hut']) == 1
+    kept = d.parent / 'rooms/furnish'          # one city keeps its rooms' furnishing together, a file each
+    kept.mkdir(parents=True)
+    (kept / 'Hut.json').write_text(json.dumps(dict(things=[])))
+    assert 'stands bare' in handover.not_shown(d, 'Hut')[0]
+    (kept / 'Hut.json').write_text(json.dumps(dict(things=[dict(id='a', piece='a bed', role='bed')])))
+    assert 'nothing loose' in handover.not_shown(d, 'Hut')[0]
+    (d.parent / 'rooms/loose').mkdir()
+    (d.parent / 'rooms/loose/Hut.json').write_text(json.dumps(dict(loose=[dict(edid='Flagon')])))
+    assert not handover.not_shown(d, 'Hut')
 
 
 def test_an_outdoor_space_is_written_about_the_worlds_axes(tmp_path):

@@ -1,0 +1,10 @@
+{"room": "Canal22.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.856, -1.409, 0.849, 6.132], "owner": "Cuts-Her-Own-Row"},
+  {"id": "loose-2", "edid": "GlazedCandles01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.915, -1.259, 0.82, 4.9007], "owner": "Cuts-Her-Own-Row"},
+  {"id": "loose-3", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.494, -1.438, 0.82, 1.305], "owner": "Cuts-Her-Own-Row"},
+  {"id": "loose-4", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "laid": "y", "pose": [1.434, -1.288, 0.83, 0.0078], "owner": "Cuts-Her-Own-Row"},
+  {"id": "loose-5", "edid": "Book2ReligiousAncestorsandtheDunmer", "record": "BOOK", "on": "desk-a", "goods": "goods-a", "pose": [1.283, -1.468, 0.849, 1.7445], "owner": "Cuts-Her-Own-Row"},
+  {"id": "loose-6", "edid": "GlazedCup01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.164, -1.229, 0.82, 1.1031], "owner": "Cuts-Her-Own-Row"},
+  {"id": "loose-7", "edid": "PaperRoll", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.852, -1.59, 0.849, 3.2822], "owner": "Cuts-Her-Own-Row"}
+ ]}

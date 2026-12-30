@@ -1,0 +1,11 @@
+{"room": "Canal19.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "ALPAClutterPottery05", "record": "STAT", "on": "desk-a", "goods": "goods-a", "pose": [1.358, 1.379, 0.82, 0.3808], "owner": "Bralsa Hlerith"},
+  {"id": "loose-2", "edid": "SilverGoblet02", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.254, 1.162, 0.82, 2.6497], "owner": "Bralsa Hlerith"},
+  {"id": "loose-3", "edid": "RuinedBook", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [1.127, 0.933, 0.849, 6.025], "owner": "Bralsa Hlerith"},
+  {"id": "loose-4", "edid": "Inkwell01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.95, 0.914, 0.82, 4.5704], "owner": "Bralsa Hlerith"},
+  {"id": "loose-5", "edid": "Quill01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "laid": "y", "pose": [0.897, 1.01, 0.83, 1.2234], "owner": "Bralsa Hlerith"},
+  {"id": "loose-6", "edid": "GlazedCandles01", "record": "MISC", "on": "desk-a", "goods": "goods-a", "pose": [0.959, 0.605, 0.82, 4.6435], "owner": "Bralsa Hlerith"},
+  {"id": "loose-7", "edid": "Basket01", "record": "MISC", "on": "floor", "pose": [-2.0, 1.65, 0.0, 4.8528], "owner": "Bralsa Hlerith"},
+  {"id": "loose-8", "edid": "Glazed02Urn01", "record": "MISC", "on": "floor", "pose": [-0.847, -2.932, 0.0, 1.1172], "owner": "Bralsa Hlerith"}
+ ]}

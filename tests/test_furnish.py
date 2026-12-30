@@ -132,6 +132,20 @@ class Furnish(unittest.TestCase):
             self.assertTrue(np.allclose(t.way('-y'), (-np.cos(a), -np.sin(a)), atol=.02), (k, t.pose))
             self.assertTrue(np.allclose(t.middle() / np.linalg.norm(t.middle()), (np.cos(a), np.sin(a)), atol=.03), (k, t.pose))
 
+    def test_a_long_kept_wall_that_runs_aslant(self):
+        """A kept wall takes a piece along its whole length at any turn: a wall of seven metres is not looked for behind itself."""
+        from furnish.put import Boxes, Room, table
+        for L in (1.6, 3., 7.):
+            for a in np.radians([0, 20, 35, 45, 60, 90, 130, 200, 305]):
+                d = np.array([-np.sin(a), np.cos(a)])              # towards the wall
+                R = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+                world = Boxes([((0, 0, -.1), (20, 20, .2), I), ((*(d * 2.1), 1.5), (L, .2, 3), R)])
+                room = Room(dict(arrival=[0, 0, 0, 0], walls=[dict(use='wall-1', position=[*(d * 2.), 0, a], extent=[L, .1, 2.])], uses=[dict(use='here', at=[0, 0, 0], size=[2, 2])]), world, table()['pieces'])
+                for v in (0., .5, 1.):
+                    t = room.put(dict(id='c', piece='household chest', put={'against': 'wall-1', 'along': v}))
+                    self.assertTrue(np.allclose(t.way('-y'), -d, atol=.02), (L, a, v))
+                    self.assertAlmostEqual(float(t.middle() @ d) + t.half(d), 2., delta=.05, msg=(L, a, v))
+
     def test_leaning_hull(self):
         """Goods and casks stand against a ship's side, which leans out from its foot, clear of it at every height."""
         lean = np.radians(20)

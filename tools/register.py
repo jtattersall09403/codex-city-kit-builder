@@ -65,7 +65,7 @@ class Tree:
         self.names = [n for n in self.names if n.endswith('.py') and '/research/' not in n]
         self.stem = {}
         for n in self.names:
-            self.stem.setdefault(Path(n).stem, []).append(n)
+            self.stem.setdefault(Path(n).parent.name if n.endswith('/__init__.py') else Path(n).stem, []).append(n)          # a package answers to its folder's name
         self.text = {}
 
     def under(self, folders):

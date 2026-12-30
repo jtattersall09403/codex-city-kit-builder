@@ -1,0 +1,22 @@
+{"room": "Canal26.1", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [3.821, 0.864, 1.63, 0.0], "owner": "Falura Nethan"},
+  {"id": "loose-2", "edid": "SaxhleelFishingKnife", "record": "STAT", "on": "sign-a", "goods": "goods-b", "pose": [3.868, -0.923, 1.664, 3.1861], "owner": "Falura Nethan"},
+  {"id": "loose-3", "edid": "BasicKnife01", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [3.851, -1.539, 1.65, 0.0005], "owner": "Falura Nethan"},
+  {"id": "loose-4", "edid": "GhostToken", "record": "MISC", "on": "sign-a", "goods": "goods-b", "pose": [3.866, -0.75, 1.65, 0.2586], "owner": "Falura Nethan"},
+  {"id": "loose-5", "edid": "SaxhleelBoneDagger", "record": "STAT", "on": "sign-a", "goods": "goods-b", "pose": [3.913, -0.894, 1.664, 6.1677], "owner": "Falura Nethan"},
+  {"id": "loose-6", "edid": "LeatherStrips", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [0.669, 1.279, 0.889, 1.3416], "owner": "Falura Nethan"},
+  {"id": "loose-7", "edid": "BlacksmithHammer01", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "laid": "x", "pose": [0.479, 1.421, 0.874, 6.2307], "owner": "Falura Nethan"},
+  {"id": "loose-8", "edid": "BasicKnife01", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [0.549, 1.853, 0.86, 3.2922], "owner": "Falura Nethan"},
+  {"id": "loose-9", "edid": "Flagon", "record": "MISC", "on": "part-aa", "goods": "goods-part-aa", "pose": [0.664, 2.052, 0.86, 2.4111], "owner": "Falura Nethan"},
+  {"id": "loose-10", "edid": "Lantern01", "record": "MISC", "on": "part-ae", "goods": "goods-part-ae", "pose": [1.055, 3.919, 0.84, 1.3527], "owner": "Falura Nethan"},
+  {"id": "loose-11", "edid": "ALPAClutterPottery06", "record": "STAT", "on": "part-ae", "goods": "goods-part-ae", "pose": [1.339, 3.896, 0.84, 2.3275], "owner": "Falura Nethan"},
+  {"id": "loose-12", "edid": "DragonflyBlue", "record": "INGR", "on": "part-ae", "goods": "goods-part-ae", "pose": [1.263, 4.153, 0.854, 3.7524], "owner": "Falura Nethan"},
+  {"id": "loose-13", "edid": "PearlSmall", "record": "INGR", "on": "part-ae", "goods": "goods-part-ae", "pose": [1.385, 4.08, 0.854, 1.506], "owner": "Falura Nethan"},
+  {"id": "loose-14", "edid": "GiantLichen", "record": "INGR", "on": "part-ae", "goods": "goods-part-ae", "laid": "x", "pose": [1.538, 4.063, 0.883, 1.7456], "owner": "Falura Nethan"},
+  {"id": "loose-15", "edid": "SaxhleelBoneFlute", "record": "MISC", "on": "bed-a", "pose": [2.929, 2.674, 0.029, 3.2307], "owner": "the apprentice"},
+  {"id": "loose-16", "edid": "ALPAClutterBasket02", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [3.62, -1.29, 0.257, 1.6763], "owner": "Falura Nethan"},
+  {"id": "loose-17", "edid": "ALPAClutterPottery02", "record": "STAT", "on": "floor", "goods": "along-a", "pose": [3.653, -0.881, 0.0, 2.2763], "owner": "Falura Nethan"},
+  {"id": "loose-18", "edid": "TreasXanmeerUrn01", "record": "CONT", "on": "floor", "goods": "along-a", "pose": [3.602, -0.458, 0.0, 1.4956], "owner": "Falura Nethan"},
+  {"id": "loose-19", "edid": "TreasXanmeerUrn03", "record": "CONT", "on": "floor", "goods": "along-b", "pose": [2.153, 4.268, 0.0, 3.1956], "owner": "Falura Nethan"}
+ ]}

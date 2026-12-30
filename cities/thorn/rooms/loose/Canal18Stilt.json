@@ -1,0 +1,20 @@
+{"room": "Canal18Stilt", "about": "each loose thing: its editor id, where its origin stands in the room (metres, turns anticlockwise; `laid`: first a quarter turn about its own x axis, top to -y, or its own y axis, top to +x), what it lies on, the furnish.json row it belongs to, its owner",
+ "loose": [
+  {"id": "loose-1", "edid": "Gold001", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.99, 2.363, 1.63, 5.6667], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-2", "edid": "Gold001", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [2.02, 2.303, 1.63, 5.6618], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-3", "edid": "Gold001", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.959, 2.424, 1.63, 0.4079], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-4", "edid": "RuinsLinenPile01", "record": "MISC", "on": "ledge-a", "goods": "goods-a", "pose": [1.99, 1.848, 1.73, 0.0], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-5", "edid": "WoodenLadle01", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [-2.012, -1.75, 1.573, 1.6947], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-6", "edid": "WoodenLadle01", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [-1.98, -1.687, 1.573, 4.7605], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-7", "edid": "BasicKnife01", "record": "MISC", "on": "ledge-b", "goods": "goods-b", "pose": [-2.057, -1.139, 1.53, 3.069], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-8", "edid": "BasicTankard01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.11, -2.679, 1.63, 4.7124], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-9", "edid": "Flagon", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.891, -2.679, 1.63, 4.7124], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-10", "edid": "BlacksmithHammer01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "laid": "x", "pose": [-1.202, -2.696, 1.644, 1.4806], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-11", "edid": "BasicKnife01", "record": "MISC", "on": "sign-a", "goods": "goods-c", "pose": [-1.607, -2.746, 1.63, 4.6334], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-12", "edid": "KeyPegHolder01", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-1.851, 2.624, 1.884, 0.0], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-13", "edid": "KeyPegHolder01", "record": "STAT", "on": "wall", "goods": "wall-a", "pose": [-1.282, 2.624, 1.888, 0.0], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-14", "edid": "GlazedCup01", "record": "MISC", "on": "bed-b", "pose": [-1.299, -0.548, 0.0, 6.2199], "owner": "Sheelith"},
+  {"id": "loose-15", "edid": "ALPAClutterPottery04", "record": "STAT", "on": "floor", "pose": [-1.698, 0.28, 0.0, 4.6785], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-16", "edid": "ALPAClutterPottery03", "record": "STAT", "on": "floor", "pose": [-1.662, 0.878, 0.0, 5.2785], "owner": "Old Tarreth and Sheelith"},
+  {"id": "loose-17", "edid": "ALPAClutterPottery01", "record": "STAT", "on": "floor", "pose": [-1.812, -0.215, 0.0, 0.1953], "owner": "Old Tarreth and Sheelith"}
+ ]}
