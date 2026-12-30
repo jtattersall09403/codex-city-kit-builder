@@ -1,5 +1,7 @@
 # Kothringi Deep: how to use it
 
+**Not finished**: see [the handover](../../docs/identities/kothringi/handover.md) for how far each part is.
+
 For what the Kothringi dug: galleries, tombs, cairn halls, mines. It stands on `kits/kothringi-stone` and uses its sheets, doors, cairns, lamps and figures. Look at "The gallery and the cairn hall" and the old mine in `cities/show-kothringi/` first.
 
 ## The pieces (`ko_deep.py`)
@@ -15,7 +17,7 @@ For what the Kothringi dug: galleries, tombs, cairn halls, mines. It stands on `
 
 ## How they join
 
-- Two lengths of one gallery read the **same path** (`Part`): then their ends meet without a slit.
+- Two lengths of one gallery read the **same path** (`Part`): then their ends meet without a slit. Joint them only where nothing is cut in either wall, or half of a window is walled up.
 - Give a hole its side, its distance along the path, width and height. Lay a second gallery from that point: its mouth covers the hole's reveal.
 - Every door goes through a straight end: close a run with `wall` from `ko_stone`, .5 thick, with the door in it.
 - The floor of a sloping run slopes. Anything that stands on it needs a levelled slab under it.

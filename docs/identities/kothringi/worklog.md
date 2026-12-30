@@ -17,7 +17,7 @@ Sixteen pictures, one for each outside and each room, 0.88 dollars in all. Each 
 ## Decisions
 
 - Beads are pressed into faces that are built, and drawn with: threefold spirals on a wall, drifts in a cavern. Set on the planned face, or each in a cobble of its own, they were read as floating in four sittings.
-- The captain's effigy is of moonstone, not of the coffin's stone: on granite the grain hid the face.
+- The captain's effigy was taken out for a coped lid cut with his sword: the sculpt read as a lump on every stone it was tried in. A sculpted knight is still what his tomb asks for.
 - Herbs hang as items to harvest. Cloth, rope and tools that hang stay in the model, by the rule in the README.
 - Moulds are bound shut. A bar in an open one looked like something to take.
 - Outdoors the greater of two fires closer than 8.4 metres gives the light and the lesser burns without one: the limit is in `docs/cost.md`. Smoke gives none.
@@ -34,4 +34,24 @@ Four sittings for faults by fresh readers. The fourth called even the two finish
 
 Square by square, against the studies (bar: 95 for the whole and for the mean of the squares):
 
-READINGS
+| Scene or room | First | Fourth | Fifth, the last |
+|---|---|---|---|
+| ChimeGallery | 52 / 44.4 | 58 / 55.8 | 52 / 48.7 |
+| Mine | 60 / 48.2 | 62 / 56.2 | 62 / 53.6 |
+| HillHouse | 52 / 49.1 | 74 / 71 | 65 / 63.6 |
+| NeighbourHouse | 66 / 55.8 | 77 / 76 | 70 / 70.4 |
+| WetCellar | 66 / 59.4 | 70 / 64.3 | 76 / 70.5 |
+| pool | 76 / 76.5 | 83 / 81 | 78 / 77.2 |
+| Barracks | 68 / 59.3 | 82 / 77.1 | 80 / 76.5 |
+| hill | 74 / 68.4 | 85 / 84.8 | 79 / 78.9 |
+| deep | 74 / 74.3 | 80 / 84.7 | 78 / 83.1 |
+| knights | 72 / 69.1 | 82 / 84.2 | 80 / 82.1 |
+| seam | 70 / 69.4 | 82 / 82 | 82 / 81.5 |
+| CaptainsTomb | 72 / 63.2 | 81 / 86.1 | 82 / 81.7 |
+| FounderHouse | 68 / 65.4 | 86 / 84.9 | 82 / 83.0 |
+| CairnHall | 74 / 72.2 | 89 / 87.9 | 83 / 84.0 |
+| RelicSmith | 72 / 71.1 | 89 / 89.8 | 89 / 89.9 |
+| GuestHouse | 82 / 74.6 | 94 / 93.8 | 90 / 89.5 |
+| Mean of all | 68.6 / 63.8 | 79.6 / 78.7 | 76.8 / 75.9 |
+
+The rest is in [handover.md](handover.md).

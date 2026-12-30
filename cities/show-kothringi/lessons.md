@@ -12,3 +12,5 @@
 | 2026-12-30 | A figure's face could not be read | More triangles on speckled granite | A calm sheet, the head cut at 7.5 mm, hollows darkened from the solid | `ko_carve` |
 | 2026-12-30 | `the walk: not made` at each hand-over check | `land.npz` with `height` only | `z` beside it: the walk reads that name | `build.records` |
 | 2026-12-30 | A name decides what a check takes a model for | `DoorReed` was a plant, `DoorHide` a thing to take, `Kiln2` a fire without a fire | Plain names: `DoorFlap`, `KilnCold` | `build.py` |
+| 2026-12-30 | A window in the gallery was half blind | Moving the camera, wider openings, a darker shaft behind | Joints of the five lengths only where no opening is cut: one ran through the window | `under.models` |
+| 2026-12-30 | A round of small additions to every room moved no score | Doing it twice | One picture opened at full size, its one real fault found at its root | `bench/ask.txt` |

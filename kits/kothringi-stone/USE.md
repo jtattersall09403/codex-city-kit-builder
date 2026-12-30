@@ -1,16 +1,18 @@
 # Kothringi stone: how to use it
 
+**Not finished**: see [the handover](../../docs/identities/kothringi/handover.md) for how far each part is.
+
 For anything the Kothringi built above ground, and for the Chime-Keepers who live in it now. Look at the five scenes of `cities/show-kothringi/` in the explorer first. Every function gives a `Mesh` in metres with its collision and its foot at z 0; add one mesh to another with `m.add(part, (x, y, z), turn)`.
 
 ## The pieces
 
 | File | What it gives |
 |---|---|
-| `ko_stone.py` | `drum` round wall in any size, with doors, windows, a broken head, a waterline, glass; `wall` the same made straight; `dome` reed roof, whole, `gone` in part or to its poles; `corbel` dry-stone dome; `shaft`, `tower`, `fallen_tower`, `chimney`, `column`, `pillar` (leaning, a stair up it), `blade`; `terrace`, `steps`, `way`, `disc` (floors), `bench`, `string` (a dressed course); `menhir`, `boulder`, `altar`, `cairn`, `kiln`, `pit`, `leaf` (doors); `disc_cut` any carving on any face; `beads`, `bead`, `setting` |
+| `ko_stone.py` | `drum` round wall in any size, with doors, windows, a broken head, a waterline, glass; `wall` the same made straight; `dome` reed roof, whole, `gone` in part or to its poles; `corbel` dry-stone dome; `shaft`, `tower`, `fallen_tower`, `chimney`, `column`, `pillar` (leaning, a stair up it), `blade`; `terrace`, `steps`, `way`, `disc` (floors), `bench`, `string` (a dressed course); `menhir`, `boulder`, `altar`, `cairn`, `kiln`, `pit`, `leaf` (doors); `disc_cut` any carving on any face; `beads` (a drawn spiral), `bead_on` (glass pressed into what is built), `frieze` |
 | `ko_metal.py` | `wire`, `tie`, `tube`, `cluster`, `rail`, `frame`, `string` and `curtain` of beads, `deck` (hung street or bridge), `bell`, `lamp`, `gate` |
 | `ko_carve.py` | `figure` in seven poses, free or half in the rock; `face`, `face_stone`; `effigy` |
 | `ko_gear.py` | `hearth`, `forge`, `moulds`, `bunk`, `bier`, `rack`, `shelf`, `curved_shelf`, `workbench`, `stall`, `prop`, `hoist` |
-| `ko_dress.py` | `herbs` (a bar; the bunches are `herb`, items to pick), `pegs` with coils of rope, `drape`, `washing`, `shutter`, `lattice`, `day` (light behind a window), `basket_house`, `wax` |
+| `ko_dress.py` | `herbs` (a bar; the bunches are `herb`, items to pick), `pegs` with coils of rope, `drape`, `washing`, `shutter`, `lattice`, `day` (light behind a window), `basket_house`, `wax`, `hanging_cloth`, `hanks`, `net`, `creel`, `straw`, `litter`, `sprout`, `bracket_lamp` |
 | `ko_green.py` | `climb` and `spill` creepers on a wall, `over` roots of a tree above, `hanging` roots under a roof |
 | `ko_furnish.py`, `furnish.json` | `dress(kind, people, seed)`: what stands in a home, shop, inn, barracks, tomb, mine or cellar of either people |
 | `ko_paint.py` | the sheets; run it once into the place's `draft/maps` |
