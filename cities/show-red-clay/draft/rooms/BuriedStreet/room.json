@@ -89,14 +89,14 @@
  ],
  "bounds": {
   "lo": [
-   -6.179,
+   -6.181,
    -7.476,
    -0.465
   ],
   "hi": [
-   12.696,
-   23.211,
-   5.156
+   12.698,
+   23.209,
+   5.157
   ]
  },
  "zones": [
@@ -640,11 +640,146 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "red-clay/BuriedStreet"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-0",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.3,
+    4.65,
+    0.01
+   ],
+   "yaw": -5.6168,
+   "scale": 1.13,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-1",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    4.05,
+    4.9,
+    0.01
+   ],
+   "yaw": -1.0336,
+   "scale": 0.957,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-2",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    5.0,
+    4.3,
+    0.01
+   ],
+   "yaw": -2.7336,
+   "scale": 0.889,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-3",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -3.1,
+    7.85,
+    -0.04
+   ],
+   "yaw": -4.9504,
+   "scale": 1.13,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-4",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -2.85,
+    8.1,
+    -0.04
+   ],
+   "yaw": -0.3673,
+   "scale": 0.957,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-5",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    -3.8,
+    7.5,
+    -0.04
+   ],
+   "yaw": -2.0673,
+   "scale": 0.889,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:bowl"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-6",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    6.8,
+    11.65,
+    -0.14
+   ],
+   "yaw": -4.2841,
+   "scale": 1.13,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-7",
+   "mesh": "ARGRcPotSmall",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    6.55,
+    11.9,
+    -0.14
+   ],
+   "yaw": -5.9841,
+   "scale": 0.957,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:pot-small"
+  },
+  {
+   "id": "red-clay/BuriedStreet/take-8",
+   "mesh": "ARGRcBowl",
+   "type": "MISC",
+   "slot": null,
+   "position": [
+    7.5,
+    11.3,
+    -0.14
+   ],
+   "yaw": -1.4009,
+   "scale": 0.889,
+   "section": "red-clay/BuriedStreet",
+   "item": "red-clay-mound:bowl"
   }
  ],
  "cost": {
-  "triangles": 81188,
+  "triangles": 112365,
   "draws": 12,
-  "solids": 1696
+  "solids": 1725
  }
 }

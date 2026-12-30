@@ -2,13 +2,13 @@
  "things": [
   {"id": "stool", "piece": "stool", "role": "seat", "put": {"fills": "stool-spot"}, "user": "his son", "why": "beside the smoke", "pose": [1.5, -9.4, 0.0, 4.7124], "form": "King of the Murkmire.esp:08EAD4"},
   {"id": "bask", "piece": "fish basket", "role": "store", "put": {"fills": "bask-spot"}, "user": "his son", "why": "frogs for the pot", "pose": [0.9, -10.8, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADB"},
-  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "the old hunter", "why": "mud for a hunter to wash in", "pose": [2.0, -7.9, 0.0, 3.1416], "form": "ware:StoreJar"},
+  {"id": "jar", "piece": "wide jar", "role": "store", "put": {"fills": "jar-spot"}, "user": "the old hunter", "why": "mud for a hunter to wash in", "pose": [4.4, -9.173, 0.0, 3.1416], "form": "ware:StoreJar"},
   {"id": "net", "piece": "net basket", "role": "store", "put": {"fills": "net-spot"}, "user": "the old hunter", "why": "floats of gourd", "pose": [-1.4, -11.0, 0.0, 3.1416], "form": "ccBGSSSE001-Fish.esm:000D6F"},
   {"id": "stack", "piece": "deep basket", "role": "store", "put": {"fills": "stack-spot"}, "user": "the old hunter", "why": "gourds", "pose": [-0.3, -12.6, 0.0, 3.1416], "form": "ware:DeepBasket"},
   {"id": "log", "piece": "chopping block", "role": "store", "put": {"fills": "log-spot"}, "user": "his son", "why": "to cut on", "pose": [2.4, -12.4, 0.0, 3.1416], "form": "Skyrim.esm:02F590"},
   {"id": "sack", "piece": "tied sack", "role": "store", "put": {"fills": "sack-spot"}, "user": "the old hunter", "why": "salt, traded for hides", "pose": [4.9, -10.3, 0.0, 3.1416], "form": "ware:TiedSack"},
   {"id": "b2", "piece": "wide basket", "role": "store", "put": {"fills": "b2-spot"}, "user": "his son", "why": "reed for the screens", "pose": [-1.8, -11.9, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADD"},
-  {"id": "j2", "piece": "murk jar", "role": "store", "put": {"fills": "j2-spot"}, "user": "the old hunter", "why": "venom, stoppered", "pose": [1.0, -8.0, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3261"},
+  {"id": "j2", "piece": "murk jar", "role": "store", "put": {"fills": "j2-spot"}, "user": "the old hunter", "why": "venom, stoppered", "pose": [3.6, -12.9, 0.0, 3.1416], "form": "King of the Murkmire.esp:0A3261"},
   {"id": "b3", "piece": "lidded basket", "role": "store", "put": {"fills": "b3-spot"}, "user": "his son", "why": "live frogs", "pose": [5.4, -11.9, 0.0, 3.1416], "form": "King of the Murkmire.esp:08EADC"}
  ],
  "left_free": [{"id": "open", "at": "zone:A", "why": "people and carts cross it"}]}

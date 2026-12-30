@@ -187,7 +187,7 @@ def bridge(s, a, b, w, z, hump=1.2, arches=3, thick=.5, pier=1.3, water=0., foot
     for i in range(arches): t = (pier*(i+1)+span*(i+.5))/L; p = a+(b-a)*t; top = z+hump*math.sin(math.pi*t)-thick; s.b.dig(_arch(p, foot-.5, yaw, span, top, w+2, water), k=.25)
     s.b.chart(Along([a, b], w/2+1.5)); v = np.array([-u[1], u[0]])
     for i in range(12):
-        p, q = np.array(line[i]), np.array(line[i+1]); s.m.hull([np.r_[r[:2]+o*v*w/2, r[2]-d] for r in (p, q) for o in (-1, 1) for d in (0, thick*.9)])
+        p, q = np.array(line[i]), np.array(line[i+1]); s.m.hull([np.r_[r[:2]+o*v*(w/2-.25), r[2]-.02-d] for r in (p, q) for o in (-1, 1) for d in (0, thick*.9)])
     for i in range(arches+1): p = a+u*(pier*(i+.5)+span*i); s.m.solid((*p, (z+foot)/2), (pier, w, z-foot), yaw)
     return line
 

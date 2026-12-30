@@ -313,7 +313,7 @@ class Clay:
 
     def lay(self, P):
         """How the sheet is laid on each triangle, chosen by the way its whole neighbourhood looks and never by its own: 0 from above, 1 to 8 from a side, 9 on by a chart."""
-        w = self.way; C = P.mean(1); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); side = lambda q: 1+np.round(np.arctan2(q[:, 1], q[:, 0])/(math.pi/4)).astype(int) % 8; steep = np.abs(n[:, 2]) < .985; out = np.where((np.abs(w[:, 2]) > .74) | (np.abs(n[:, 2]) > .93), 0, side(w)); a = (out-1)*math.pi/4; bad = (out > 0) & (np.abs(n[:, 0]*np.cos(a)+n[:, 1]*np.sin(a)) < .25) & steep; out[bad] = np.where(np.abs(n[bad, 2]) > .7, 0, side(n[bad]))
+        w = self.way; C = P.mean(1); n = np.cross(P[:, 1]-P[:, 0], P[:, 2]-P[:, 0]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12); side = lambda q: 1+np.round(np.arctan2(q[:, 1], q[:, 0])/(math.pi/4)).astype(int) % 8; steep = np.abs(n[:, 2]) < .985; out = np.where((np.abs(w[:, 2]) > .74) | (np.abs(n[:, 2]) > .93), 0, side(w)); a = (out-1)*math.pi/4; bad = (out > 0) & (np.abs(n[:, 0]*np.cos(a)+n[:, 1]*np.sin(a)) < .5) & steep; out[bad] = np.where(np.abs(n[bad, 2]) > .7, 0, side(n[bad]))
         if self.charts:
             d = np.stack([c.off(C) for c in self.charts]); d = np.where((d < 0) & np.array([getattr(c, 'first', False) for c in self.charts])[:, None], d-9., d); near = d.argmin(0); hit = d.min(0) < 0
             for i, c in enumerate(self.charts):

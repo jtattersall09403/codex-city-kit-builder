@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import stock
 from stock import BANDS, ROWS
-from sheets import cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, stains, wood
+from sheets import cliff, cloth, fibre, field, glass, goods, leaf, masonry, metal, plaster, stains, wood
 P = plaster.Plaster
 # beneath='mud': the wall is earth all through. ribs: the strokes of the hand that smoothed it.
 CLAYS = {
@@ -93,6 +93,7 @@ S = masonry.Stone
 BLOCKS = S(base=(92, 84, 80), pale=(132, 122, 112), joint=(48, 44, 42), others=(((108, 92, 80), .22), ((76, 72, 74), .2)), grain='dark_rock', high=(.34, .58), long=(.55, 1.35), split=.12, chips=.7, tool='comb', tooled=.45, vary=.6, deep=.016, proud=.008, corner=.018, gap=.012, moss=.12, stain=.5, belly=.006, seed=77)
 MAKE = {**{k: (lambda k=k: (*plaster.plaster(CLAYS[k]), None, None)) for k in CLAYS}, 'RcMud': lambda: (*mud(), None, None), 'RcBand': lambda: (*band(), None, None), 'RcCoats': lambda: (*coats(), None, None), 'RcGlaze': lambda: (*glazed(), None, None),
         'RcBrick': lambda: (*masonry.stone(S(base=(142, 84, 56), pale=(176, 116, 80), joint=(96, 64, 48), others=(((120, 68, 48), .3), ((164, 108, 74), .2)), grain='rock_05', high=(.10, .14), long=(.26, .40), gap=.018, deep=.014, proud=.010, corner=.026, crooked=.009, chips=.9, flush=.35, pits=.5, seed=76), 1024), None, None),
+        'RcRock': lambda: (*(lambda r: r if len(r) == 4 else (*r, 8.))(cliff.face(cliff.Face(ramp=((.085, .055, .042), (.30, .20, .145), (.50, .36, .26)), beds=6, bed=.7, runs=.35, lichen=(((.30, .34, .20), .12, 5.),), deep=.035))), None, None),
         'RcDunmer': lambda: (*masonry.stone(BLOCKS), None, None),
         'RcWhite': lambda: (*masonry.stone(S(base=(224, 220, 206), pale=(240, 238, 228), joint=(140, 134, 118), others=(((210, 208, 196), .2),), grain='rock_01', high=(.40, .66), long=(.7, 1.5), chips=.6, tool='none', vary=.4, deep=.012, proud=.004, corner=.014, gap=.007, pits=.6, moss=.12, runs=.25, stain=.3, depth=.7, seed=78)), None, None),
         'RcWood': lambda: (*wood.timber(wood.Wood(base=(140, 102, 70), grey=.30, smoke=.04, wear=.5, checks=.8, knots=7., tool='adze', moss=.04, seed=63)), None, None),

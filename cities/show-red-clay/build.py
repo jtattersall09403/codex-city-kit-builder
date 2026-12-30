@@ -61,7 +61,7 @@ def land():
     """One ground under the four scenes, a metre and a half to a step, finer where water is cut in it."""
     step = .75; X = np.arange(-60, 262, step); x, y = np.meshgrid(X, X, indexing='ij'); z = np.zeros_like(x); w = np.full_like(x, 1e-6); Z = np.zeros_like(x)
     for n in SCENES: at = GROUND[n][0]; g = GROUND[n][1]; d = np.hypot(x-at[0], y-at[1]); k = np.clip((62-d)/20, 0, 1)**2; Z += k*g(x-at[0], y-at[1]); w += k
-    z = Z/np.maximum(w, .25); np.savez_compressed(D/'land.npz', height=(z*U).T.astype('f4'), weight=np.clip(w*4, 0, 1).T.astype('f4'), x=(X*U).astype('f4'), y=(X*U).astype('f4'))
+    z = Z/np.maximum(w, .25); np.savez_compressed(D/'land.npz', height=(z*U).T.astype('f4'), z=(z*U).T.astype('f4'), weight=np.clip(w*4, 0, 1).T.astype('f4'), x=(X*U).astype('f4'), y=(X*U).astype('f4'))
 
 
 GROUND = {}

@@ -70,7 +70,7 @@ def roof(m, c, R, z, high, over=.8, collar=.42, seed=0, thick=.11, sag=.12, raft
     for i in range(rafters): a = math.tau*(i+g.uniform(-.15, .15))/rafters; p, q = f(a/math.tau, .02), f(a/math.tau, .42); works.pole(m, p-[0, 0, .13], q-[0, 0, .15], .055, WOOD, sides=5, seed=seed+i, caps=(True, False))
     A = np.linspace(0, math.tau, 15); craft.rope(m, [f(a/math.tau, .07)-[0, 0, .10] for a in A], .035, FIBRE, sides=5, tail=False)
     if cap: from kilns import collar as ring; ring(m, (c[0], c[1], z+high-.12), collar, .55, seed)
-    A = np.linspace(0, math.tau, 13)[:-1]; m.hull([f(a/math.tau, t) for a in A for t in (0., 1.)]+[f(a/math.tau, 0)-[0, 0, .1] for a in A]); return f
+    A = np.linspace(0, math.tau, 13)[:-1]; m.hull([f(a/math.tau, t) for a in A for t in (.14, 1.)])          # its eave is reed: nobody walks into it; return f
 
 
 def round_house(s, c, r, z, door, high=2.45, windows=(), band=None, bandz=1.45, rise=None, mat=None, trim=SLIP, reed=True, over=.8, leaf='Leaf', seed=None, uneven=.05, foot=True, shag=0.):

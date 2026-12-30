@@ -204,9 +204,9 @@ def ribs(s, line, w, h, every=1.2, r=.035, seed=0):
         while up and hi < len(K)-1 and K[hi+1] is not None: hi += 1
         K = K[lo:hi+1]
         if len(K) < 5: continue
-        for i in (0, -1): j = [lo, hi][i]; t = np.linspace(.12, math.pi-.12, 13)[j]; d = v*math.cos(t)+np.array([0, 0, math.sin(t)]); K.insert(0 if i == 0 else len(K), K[i]+d*1.1-[0, 0, .45])
+        for i in (0, -1): K.insert(0 if i == 0 else len(K), np.r_[K[i][:2]+(K[i][:2]-p[:2])*.05, p[2]-.12])          # and stands on the floor
         for a, b in zip(K, K[1:]):
-            if a is not None and b is not None and math.dist(a, b) < 1.9: works.pole(s.m, a, b, r, WOOD, sides=6, seed=int(g.integers(99)), taper=1., col=.62, caps=(False, False)); craft.rope(s.m, [a+(b-a)*.02, a+(b-a)*.09], r*1.35, FIBRE, sides=6, tail=False)
+            if a is not None and b is not None and math.dist(a, b) < 2.4: works.pole(s.m, a, b, r, WOOD, sides=6, seed=int(g.integers(99)), taper=1., col=.62, caps=(False, False)); craft.rope(s.m, [a+(b-a)*.02, a+(b-a)*.09], r*1.35, FIBRE, sides=6, tail=False)
 
 
 def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doors=(), windows=(), beams=2.5, seed=0):
@@ -221,15 +221,15 @@ def street_front(s, a, b, side, z=0., out=.22, mat=None, low=RED, line=1.25, doo
     s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line-.3) & (_noise(np.asarray(C, float)*[1, 1, 1.3], seed+5, 1.5, 3) > .30), low, (.92, .86, .80))
     if mat: s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+line+.05*np.sin((C[:, :2] @ u)*5)), mat)
     s.b.rule(lambda C, n: near(C) & (C[:, 2] > z+.10) & (n[:, 2] < .45), low)
-    for q in np.arange(.35, L-.2, .62): p = at(q, beams+.04*math.sin(q*9)); works.pole(s.m, p-np.r_[o, 0]*.3, p+np.r_[o, 0]*(.22+.12*math.sin(q*5)), .075, WOOD, sides=7, seed=int(q*31)+seed, taper=1., col=.6)
-    a_, b_ = (at(q, beams+.15, .07) for q in (.12, L-.12)); works.pole(s.m, a_, b_, .055, WOOD, sides=7, seed=seed+3, taper=1., col=.55)          # the plate the beams carried
+    for q in np.arange(.35, L-.2, .62): p = at(q, beams+.04*math.sin(q*9)); works.pole(s.m, p-np.r_[o, 0]*.3, p+np.r_[o, 0]*(.22+.12*math.sin(q*5)), .075, WOOD, sides=10, seed=int(q*31)+seed, taper=1., col=.6)
+    a_, b_ = (at(q, beams+.15, .07) for q in (.12, L-.12)); works.pole(s.m, a_, b_, .055, WOOD, sides=9, seed=seed+3, taper=1., col=.55)          # the plate the beams carried
     return at
 
 
 def silt(s, line, side, z=0., high=.55, wide=.95, seed=0, mat=TROD):
     """A drift of dried mud against a wall, higher in some places than in others."""
     L = np.asarray(line, float)[:, :2]; run = np.r_[0, np.cumsum(np.hypot(*np.diff(L, axis=0).T))]; g = np.random.default_rng(seed); o = np.asarray(side, float); o = o/np.hypot(*o); K = []
-    for q in np.arange(0, run[-1]+.1, .8): p = np.array([np.interp(q, run, L[:, j]) for j in (0, 1)])+o*g.uniform(-.05, .15); h = high*g.uniform(.45, 1.15); b = clay.blob((*p, z-.06), (wide*g.uniform(.8, 1.15), wide*g.uniform(.8, 1.15), h)); K.append(b); s.b.put(b, k=.45)
+    for q in np.arange(0, run[-1]+.1, .8): p = np.array([np.interp(q, run, L[:, j]) for j in (0, 1)])+o*g.uniform(-.05, .15); h = high*g.uniform(.45, 1.15); b = clay.blob((*p, z-.06), (wide*g.uniform(.8, 1.15), wide*g.uniform(.8, 1.15), h)); K.append(b); s.b.put(b, k=.45); s.m.hull([(p[0]+wide*c_*math.cos(t), p[1]+wide*c_*math.sin(t), z+h_) for c_, h_ in ((.80, -.08), (.5, h*.60), (.2, h*.86)) for t in np.linspace(0, math.tau, 9)[:-1]])
     s.b.rules.insert(0, (lambda C, n: (C[:, 2] < z+high*1.4) & (n[:, 2] > -.1) & (np.min([q(C.astype('f4')) for q in K], 0) < .11), mat, 1.)); return s
 
 
