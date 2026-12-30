@@ -1,5 +1,5 @@
 {
- "leave": "the wicker heap in the way of the door",
+ "leave": "the wicker heap in the way of the door. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (fish basket, hanging lantern, household chest, murk jar, narrow shop shelves, rope coil, short firewood, sleeping pallet, store barrel, wide jar, woven star); loose items (argonia mullet, basket, beaker, bottle, bowl, chisel, eelfin meat cooked, ewer, iron dagger, leather strips, lizard tooth, resin, ripper eel scales, saltrice porridge, saxhleel bone flute, swamp ray meat cooked).",
  "study_sha": "188e47a3ae3f30b60e62eee99aa56b6357e9238c5493d57c65e8c0d0198e81cb",
  "renders": [
   "WeirHouse.jpg",
@@ -7,13 +7,13 @@
   "WeirHouse-right.jpg"
  ],
  "renders_sha": [
-  "34b9c8d2e3cd27cd76850868eb72eaf0a085035e6e2e6ef78ac4d62cc93e5c42",
-  "7e7f2b199a625eacf688dc20f073f5c083feb64731432bf85d70df66e696c56e",
-  "91106f58a5a9f3691b9b6e3ee3b162794ca66c2da104be9dbc8f7587a9bf54d6"
+  "5aabc553addd9c57c0661fbc5af4d28982538e8dc91c9a8ec2f520f00db6f2d4",
+  "fd09fb0ef2554a6950491226266b51a6495d8972b8f554281782de510396b19d",
+  "20d3c696852d2a61810678ba46446294f401099d680fdd7ab14f1f98a5020ef1"
  ],
  "whole": {
-  "says": "ours short: flat smeared thatch, broken bed throws and fire ring, bare shelves, no floor grime, unsupported hangings",
-  "score": 60
+  "says": "ours is brighter and well filled, but thatch ceiling reads as thin torn sheets, bed cloths are blocks, floor lacks mud and wear, shelf unit and wall lines are thin",
+  "score": 76
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3.2
    ],
    "render": 1,
-   "there": "roof, rafters, panels",
-   "says": "study much richer: thick lashed rafters and deep reed stalks; ours thin poles, no lashings, smeared flat streaks, ragged sawtooth strips along the battens",
-   "score": 45
+   "there": "lashed pole rafters over thatch sheets",
+   "says": "study richer: rope lashings vs flat angular three-stick clips; thatch is a thin sheet with black slits and ragged cut edges, no depth",
+   "score": 65
   },
   {
    "square": "A2",
@@ -37,12 +37,12 @@
     2.5,
     0,
     5.3,
-    3.4
+    3.8
    ],
    "render": 1,
-   "there": "roof, hung fish",
-   "says": "study richer: deep thatch, lashings, silver and red fish on cords, reed tray; ours flat streaks, one fish shape, no tray",
-   "score": 55
+   "there": "rafters, reed tray, two bunches of fish, thatch",
+   "says": "study richer: joints mostly unlashed, fish are smooth flat shapes, thatch torn with black gaps",
+   "score": 68
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.4
    ],
    "render": 1,
-   "there": "lantern and roof",
-   "says": "ours lantern hangs from nothing (no chain), no flame behind the pane; sawtooth fragments along battens; roof smeared",
-   "score": 50
+   "there": "beam, lashed rafters, lantern, straw tatter beside it",
+   "says": "study a little richer; frayed straw/net scrap hangs beside the lantern, fish bunch barely there, thatch flat",
+   "score": 78
   },
   {
    "square": "A4",
@@ -68,79 +68,79 @@
     3.2
    ],
    "render": 1,
-   "there": "roof",
-   "says": "study much richer: rough twig thatch with depth and rope lashings; ours flat blurred stripes and broken strips",
-   "score": 40
+   "there": "rafters with cross clips over thatch",
+   "says": "study richer: rough twig thatch with depth vs thin sheets with black slits and ragged rows; lashings are flat sticks",
+   "score": 70
   },
   {
    "square": "B1",
    "shows": "window with blind part up and weighted cords, hung lines on pegs, woven mat, net frame",
    "ours": [
     0,
-    1.2,
-    4.0,
-    6.6
+    1.4,
+    4.3,
+    7.2
    ],
    "render": 2,
-   "there": "window, ropes, mat, traps",
-   "says": "study richer: blind half up with cords, many hung lines, woven stick wall; ours two rope coils hang over the window unsupported, wall rails smeared",
-   "score": 60
+   "there": "window with blind, hoops and cords on pegs, woven hoops, cloth, creels",
+   "says": "study richer in hung lines: ours has two angular octagon frames and a few thin cords where many looped lines hang; one blind weight",
+   "score": 75
   },
   {
    "square": "B2",
    "shows": "net on frame, shelf of pots, bed with throw, mats, stone fire ring with cauldron and smoke",
    "ours": [
-    3.3,
-    2.6,
+    3.6,
+    2.4,
     8.6,
-    8.0
+    8
    ],
    "render": 2,
-   "there": "net, shelf, bed, fire",
-   "says": "ours bed throw is a block of faceted cubes and the fire ring a smooth inflated sack instead of stones; no smoke; shelves sparse; no floor mat by the bed",
-   "score": 45
+   "there": "net frame, bed, fire ring with pot, mats, shelves",
+   "says": "bed throw is a stack of blocky cubes, broken; fire stones smooth, no embers bed; shelf sparse",
+   "score": 65
   },
   {
    "square": "B3",
    "shows": "baskets, bed, shelf unit full of pots, laid table with food and cord, net screen",
    "ours": [
-    2.7,
-    2.0,
-    7.0,
-    8.0
+    0.6,
+    2,
+    7.2,
+    8
    ],
    "render": 3,
-   "there": "bed, shelves, table",
-   "says": "study richer: shelf unit full of pots (ours thin and empty), food and cord on table, stacked baskets (ours none); ours bed throw faceted blocks",
-   "score": 50
+   "there": "bed, shelf panel, laid table, net screen, basket",
+   "says": "study richer: shelf unit is a flat cloth-textured panel with empty slats (no pots), baskets by the bed and on the shelf gone, blue bed cover is blocks, table barer",
+   "score": 68
   },
   {
    "square": "B4",
    "shows": "window with blind and cords, net, basket of sticks, jar, barrel",
    "ours": [
-    5.8,
+    5.6,
     1.8,
     10,
-    9.2
+    9.6
    ],
    "render": 3,
-   "there": "window, net, jar, barrel",
-   "says": "study richer: deep sill, fine blind part up with cords; ours blind shut with stiff rods hung in front, barrel smeared",
-   "score": 70
+   "there": "window with blind, net, basket of sticks, jar, barrel",
+   "says": "nearly equal; row of pegs/tubes hung across the blind reads odd, view through window flat",
+   "score": 90
   },
   {
    "square": "C1",
    "shows": "lidded chest with handles, basket, mat, floor hatch, caked mud",
    "ours": [
     0,
-    6.2,
-    3.1,
+    6.3,
+    3.2,
     10
    ],
    "render": 1,
-   "there": "chest, basket, floor",
-   "says": "study richer: caked mud and reed mat by the chest; ours clean boards, basket weave smeared",
-   "score": 75
+   "there": "chest, basket, bare boards, hatch",
+   "says": "study richer: no caked mud, no reed mat beside the chest",
+   "score": 65
   },
   {
    "square": "C2",
@@ -152,9 +152,9 @@
     10
    ],
    "render": 1,
-   "there": "floor, mats, hatch",
-   "says": "study richer: wet mud over the boards, reed mats; ours boards clean, one crisp rug",
-   "score": 65
+   "there": "clean boards, hatch, patterned mat",
+   "says": "study richer: wet mud and reed mats absent, floor uniformly clean, no wear",
+   "score": 58
   },
   {
    "square": "C3",
@@ -166,24 +166,24 @@
     9.2
    ],
    "render": 1,
-   "there": "benches and table",
-   "says": "near equal; study has deeper cracks and worn edges",
-   "score": 90
+   "there": "benches and half-log table on boards",
+   "says": "near equal; log end has no grain rings, boards a little uniform",
+   "score": 93
   },
   {
    "square": "C4",
    "shows": "bench, jar, barrel, net floats on a line, creels",
    "ours": [
-    7.5,
-    6.0,
+    7.3,
+    5.8,
     10,
-    9.5
+    9.3
    ],
    "render": 1,
    "there": "bench, jar, barrel",
-   "says": "study richer: string of net floats (ours none), coopered staves; jar casts no contact shadow and reads as hovering (creel heap left out on purpose)",
-   "score": 65
+   "says": "jar floats clear of the floor; creels and floats left out (not counted)",
+   "score": 80
   }
  ],
- "whole_sha": "5c7f5174f164a2bd176cadbca5bc71fc64cad43243036cb313ef95cd82b90d41"
+ "whole_sha": "9603e5e565078e8740b6b2d56f2b5abcbaf06e51e89de61baf86df61a0cd95f8"
 }

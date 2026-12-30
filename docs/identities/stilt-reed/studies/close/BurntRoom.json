@@ -1,5 +1,5 @@
 {
- "leave": "an oil lamp on the shelf",
+ "leave": "an oil lamp on the shelf. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (hanging lantern, narrow rail for tokens and cords, short firewood, sleeping pallet, small chest, small table, smith's tool board, stool, wide jar); loose items (beaker, blade, bottle, bowl, charcoal, chisel, glass dagger, hammer, leather strips, mud chowder, obsidian, teeth, tong).",
  "study_sha": "823d96905888ab030cac7fb27ff1ff094a5a1d188acb000d9f66f661670c1165",
  "renders": [
   "BurntRoom.jpg",
@@ -7,13 +7,13 @@
   "BurntRoom-right.jpg"
  ],
  "renders_sha": [
-  "8773de87c8b5792ff269f0feffb43e38876d92183c5a96c738521b4a47739557",
-  "f24603840ed526fe3f26d82e2b26f592a1420fb353112e034574dc862032e9be",
-  "286adab77a002b83cb945842b2630b5ce93f5b4d11c04e8010aeaa61b84ff734"
+  "b29677e79752a71edb0a10e3b63e05d03432e2571a4d8119c2790314a9663c54",
+  "53d65688478fb5f528dfbd0753c5a47eedf224a0941c4d15eb42eb7dd383c5ce",
+  "7f11ff9dda85eea74639e8be37e4d8c76f0108c7392d2ce54fafddd4d37ff7a5"
  ],
  "whole": {
-  "says": "layout equal; study walls and rafters are cracked char and the benches full of tools; ours scale-patterned boards, smeared thatch, thin poles, bare surfaces",
-  "score": 65
+  "says": "close in layout and char; short in thatch and rafters, bedding, ember detail, goods on bench and chest, and the floating pots",
+  "score": 78
  },
  "squares": [
   {
@@ -26,9 +26,9 @@
     3
    ],
    "render": 1,
-   "there": "drying rack with cards and striped pods over hex-scaled boards, window head",
-   "says": "study has cracked char boards and layered rafters; ours boards are a scale pattern, rack items flat slivers and faceted pods",
-   "score": 55
+   "there": "charred wall, window head, hung reed mats and two woven pots over ragged thatch",
+   "says": "study richer: solid rafters and boarded soffit; ours reed bundles are ragged flat cards with torn pixel edges, hiding the rafters",
+   "score": 65
   },
   {
    "square": "A2",
@@ -40,9 +40,9 @@
     3
    ],
    "render": 1,
-   "there": "paper lamp drum on a plain disc, thin roof poles, hex boards",
-   "says": "study has iron rim with depth, torn paper, chain and fine reed panels; ours smooth flat disc, no chain, stretched roof texture",
-   "score": 55
+   "there": "lamp drum, chain, thatch",
+   "says": "study richer: drum has iron-rimmed open rim and torn hide; ours smooth plain shade on a flat faceted base; rafters lost in dark strips",
+   "score": 65
   },
   {
    "square": "A3",
@@ -54,9 +54,9 @@
     3.3
    ],
    "render": 1,
-   "there": "thin poles, stretched brown thatch, hex-scaled boards over window",
-   "says": "study has heavy charred beams and slung chains; ours thin smooth poles, smeared thatch, no chain, no char",
-   "score": 45
+   "there": "chains, charred posts, thatch, window head",
+   "says": "study richer: heavy round beam and boarded soffit; ours thin see-through thatch strips, chains hang from no beam; a plank end stands proud above the window",
+   "score": 72
   },
   {
    "square": "A4",
@@ -68,65 +68,65 @@
     3.3
    ],
    "render": 1,
-   "there": "poles, smeared thatch, hex boards, rope collar",
-   "says": "study has joined charred rafters and plank soffit; ours thin poles, gaps in slat strips, reptile-scale boards",
-   "score": 50
+   "there": "rafters, rope lashing, woven panels, chain",
+   "says": "study richer: boarded soffit vs thin strip thatch with black gaps; wall panels a fine flat grid",
+   "score": 78
   },
   {
    "square": "B1",
    "shows": "slatted shutter with ropes, bench with stump, hammer, bone, many small tools",
    "ours": [
     0,
-    2.3,
-    3,
-    7
+    0.3,
+    3.6,
+    8
    ],
-   "render": 1,
-   "there": "slatted blind, bench with a dark drum, sack, two nails",
-   "says": "study bench has hammer, stump, bone, many tools; ours nearly bare, drum a featureless block",
-   "score": 55
+   "render": 2,
+   "there": "slatted shutter, bench with stand-in goods",
+   "says": "study richer: bench crowded with stump, hammer and many small tools; ours few things, the stump a plain faceted drum",
+   "score": 75
   },
   {
    "square": "B2",
    "shows": "bed with pillow and wool blanket, shelf with cups and lamp, hung apron",
    "ours": [
-    2.6,
-    2.4,
-    5.5,
-    7
+    3,
+    0.2,
+    8.6,
+    8.8
    ],
-   "render": 1,
-   "there": "bed with flat slab covers, shelf with two cups and bottle",
-   "says": "study blanket has weave and folds, lamp and hung apron; ours stiff plank-like covers in wood grain, faceted red sheet, no apron",
-   "score": 60
+   "render": 2,
+   "there": "bed, shelf with cups and bottle, token rail",
+   "says": "study richer: woollen blanket with folds; ours a flat tan slab like wood and a blocky red sheet of hard squares; apron gone",
+   "score": 65
   },
   {
    "square": "B3",
    "shows": "tied stick bundle, small pots and tools on a banded chest, shutter, crane posts",
    "ours": [
-    5.3,
-    2.4,
-    7.8,
-    7
+    2.8,
+    2.5,
+    7.2,
+    8.8
    ],
-   "render": 1,
-   "there": "plain chest, shutter, crane post, hex boards",
-   "says": "study has tied stick bundle, pots and tools on the chest, apron; ours chest top bare",
-   "score": 50
+   "render": 3,
+   "there": "chest, two pots, stick bundle, crane post, fire",
+   "says": "study richer: tied brushwood totem and small tools on the chest; ours bare chest, pots float above it on thin wires",
+   "score": 68
   },
   {
    "square": "B4",
    "shows": "crane bar with hooks, forked post, deeply charred split planks, basket",
    "ours": [
-    7.4,
-    2.5,
+    7.3,
+    2.3,
     10,
-    7
+    7.3
    ],
    "render": 1,
-   "there": "crane, forked post, hex-scaled boards",
-   "says": "study planks deeply split and charred with grain; ours scale pattern reads as hide or reptile skin, not burnt wood",
-   "score": 45
+   "there": "crane post, charred planks, woven panels",
+   "says": "near; charred posts and crane good; basket missing and planks less deeply split",
+   "score": 85
   },
   {
    "square": "C1",
@@ -138,8 +138,8 @@
     10
    ],
    "render": 1,
-   "there": "bench legs, stretcher, reed skirt, dark floor",
-   "says": "neither much richer: same legs and planks",
+   "there": "bench legs over planks",
+   "says": "equal in form and wear",
    "score": 95
   },
   {
@@ -152,8 +152,8 @@
     10
    ],
    "render": 1,
-   "there": "patterned rug on planks",
-   "says": "rug is well made, planks equal; neither richer",
+   "there": "patterned floor mat over planks",
+   "says": "ours as rich; mat a full woven piece with fringe",
    "score": 100
   },
   {
@@ -166,8 +166,8 @@
     10
    ],
    "render": 1,
-   "there": "fire basin with faceted pale stones, stool, planks",
-   "says": "basin and stool equal; study embers and rounded dark stones richer, ours stones angular, no ember bed",
+   "there": "planks, fire basin, stool",
+   "says": "near; embers are a white sheet with faceted black lumps and no red coals",
    "score": 82
   },
   {
@@ -180,10 +180,10 @@
     10
    ],
    "render": 1,
-   "there": "slat table with bowl, stool, sticks",
-   "says": "study has stave tub, hammer and tools on table; ours no tub, table top holds only bowls",
-   "score": 65
+   "there": "slat table, bowls, tub under it",
+   "says": "study richer: tub is staves with hoops and water; ours a broken faceted shell with jagged top; table tools absent (not counted)",
+   "score": 75
   }
  ],
- "whole_sha": "ede96bcca706453e9b4591dcfcf6504839338ae1818923825a5a0fa800df0d9e"
+ "whole_sha": "efb4bc07e5cea080988cd5562e3e637b0441aaa71177cb20595ab26a0f5bf434"
 }
