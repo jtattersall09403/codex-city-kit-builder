@@ -1,6 +1,6 @@
 # The explorer: your review scenes, walked in a browser
 
-`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to twelve pictures, in the order of its `views`. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it.
+`tools/explore.py` turns each scene of `cities/<city>/scenes.json` marked `"review": true` into at most five files for the owner's page, with up to twelve pictures, in the order of its `views`. The page is `viewer/explorer/explorer.js`. You run it on your own export and look at the result; you change nothing in it. The owner's page has one copy of it, this repository's main, for every kit, so a pack made earlier must go on working with it. On his page each scene and room stands with its score, which is read from `docs/identities/<lane>/studies/` on your branch: the `close` file of each row of `studies.json`.
 
 ```
 python tools/explore.py show-<lane> --pictures --walk      # pack, draw, open every door both ways: about a minute a scene
