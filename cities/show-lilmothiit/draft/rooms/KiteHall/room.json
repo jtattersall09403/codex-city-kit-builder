@@ -1460,6 +1460,246 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
+   "id": "show-lilmothiit/a356d090e9ede65d",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.613,
+    0.454,
+    1.93
+   ],
+   "yaw": -1.25221,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/4d25cc400926193b",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.174,
+    0.352,
+    1.93
+   ],
+   "yaw": -2.5458,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/9ed6f0b107e9f390",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.935,
+    4.691,
+    1.88
+   ],
+   "yaw": -2.75755,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/8efbceaef4c74aac",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    10.601,
+    3.883,
+    1.88
+   ],
+   "yaw": -3.32061,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/4cb05874407a6c84",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.664,
+    5.427,
+    2.576
+   ],
+   "yaw": -3.38874,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/411751402d041f9c",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.104,
+    5.42,
+    2.571
+   ],
+   "yaw": -4.35685,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/76238bac6c0f56e4",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.684,
+    5.308,
+    2.546
+   ],
+   "yaw": -3.60797,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/9ca54a78f5702bb2",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.294,
+    5.152,
+    2.578
+   ],
+   "yaw": -4.51705,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/f786e498ba04b570",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.997,
+    4.93,
+    2.549
+   ],
+   "yaw": -3.25609,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/8f9e620848683626",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.738,
+    4.691,
+    2.558
+   ],
+   "yaw": -4.3531,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/bb0481d7fc379699",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    11.812,
+    1.637,
+    2.549
+   ],
+   "yaw": -3.25609,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/9002b4b667b98506",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.075,
+    1.403,
+    2.558
+   ],
+   "yaw": -4.3531,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/9c761556a00141bb",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.427,
+    1.192,
+    2.556
+   ],
+   "yaw": -5.74996,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/976f472040776191",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    12.779,
+    1.058,
+    2.554
+   ],
+   "yaw": -0.45002,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/32e464050b13f732",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.229,
+    0.976,
+    2.554
+   ],
+   "yaw": -5.71928,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/1f90543d8da00655",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.672,
+    0.978,
+    2.57
+   ],
+   "yaw": -0.47659,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
    "id": "show-lilmothiit/46d62174f6a8af0e",
    "mesh": "ARGLmSoftKitchen",
    "type": "STAT",
@@ -1486,6 +1726,81 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/fb43e5f16ef4db92",
+   "mesh": "ARGLmFoxMask0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.2,
+    16.585,
+    2.38
+   ],
+   "yaw": -4.12159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:fox-mask-0"
+  },
+  {
+   "id": "show-lilmothiit/c87fd05902a6c4e5",
+   "mesh": "ARGLmFoxMask1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.419,
+    16.423,
+    2.38
+   ],
+   "yaw": -4.02659,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:fox-mask-1"
+  },
+  {
+   "id": "show-lilmothiit/a88313da52c13c98",
+   "mesh": "ARGLmFoxMask0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.622,
+    16.24,
+    2.38
+   ],
+   "yaw": -3.93159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:fox-mask-0"
+  },
+  {
+   "id": "show-lilmothiit/8242c0746a886bff",
+   "mesh": "ARGLmFoxMask1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.806,
+    16.039,
+    2.38
+   ],
+   "yaw": -3.83659,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:fox-mask-1"
+  },
+  {
+   "id": "show-lilmothiit/60debe7e6ef3baf4",
+   "mesh": "ARGLmFoxMask0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.971,
+    15.822,
+    2.38
+   ],
+   "yaw": -3.74159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:fox-mask-0"
   },
   {
    "id": "show-lilmothiit/1f2b1e22b466ab03",
@@ -1516,6 +1831,111 @@
    "section": "show-lilmothiit/KiteHall"
   },
   {
+   "id": "show-lilmothiit/ec3820fd8368c4b6",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.117,
+    6.79,
+    2.403
+   ],
+   "yaw": -3.38874,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/8cfa58464ae9ffed",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -14.359,
+    6.322,
+    2.405
+   ],
+   "yaw": -3.60797,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/54d6469f87f95eff",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -14.917,
+    5.657,
+    2.397
+   ],
+   "yaw": -3.25609,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/6f94e66ffc0cfdcd",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -15.165,
+    4.89,
+    2.391
+   ],
+   "yaw": -5.74996,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/5ca75680c8319601",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -15.078,
+    3.925,
+    2.392
+   ],
+   "yaw": -5.71928,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/3996a0be2b2b086c",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -14.702,
+    3.229,
+    2.393
+   ],
+   "yaw": -4.3489,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/bc15d464186629d9",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -13.744,
+    2.539,
+    2.401
+   ],
+   "yaw": -0.992,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
    "id": "show-lilmothiit/542be785e49524e2",
    "mesh": "ARGLmSoftSick",
    "type": "STAT",
@@ -1528,6 +1948,21 @@
    "yaw": -0.0,
    "scale": 1.0,
    "section": "show-lilmothiit/KiteHall"
+  },
+  {
+   "id": "show-lilmothiit/7bb40309f61dea54",
+   "mesh": "ARGLmFoxMask0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -14.896,
+    4.297,
+    0.69
+   ],
+   "yaw": -6.44159,
+   "scale": 1.0,
+   "section": "show-lilmothiit/KiteHall",
+   "item": "lilmothiit-den:fox-mask-0"
   },
   {
    "id": "show-lilmothiit/ad64359da8ba2996",
@@ -1545,10 +1980,10 @@
   }
  ],
  "cost": {
-  "triangles": 102771,
-  "draws": 75,
-  "placed": 18,
-  "models": 18,
+  "triangles": 103427,
+  "draws": 124,
+  "placed": 47,
+  "models": 23,
   "solids": 1039
  }
 }

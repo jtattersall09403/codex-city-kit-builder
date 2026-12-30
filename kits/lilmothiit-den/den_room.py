@@ -181,16 +181,39 @@ def garland(m, a, b, sag=.3, n=7, size=.30, seed=0):
         K.card(m, [[c+d*x*size*1.4-np.array([0, 0, y*size])+w*y for x in (-.5, 0, .5)] for y in (0., .5, 1.)], PAPERS["fox"], col=g.uniform(.85, 1.05))
 
 
+def hang(m, kind, at, a=0.):
+    """What a player can take down where it hangs is a small model of its own (items.json): the mesh keeps the place of its hook, and rec.py stands the piece there."""
+    m.__dict__.setdefault("hang", []).append((kind, tuple(map(float, at)), float(a)))
+
+
+BUNCHES = ("Fern", "Weed", "Tuft")
+
+
 def bunch(m, at, h=.42, seed=0, cell=None):
-    """Herbs tied by the stalk and hung to dry, heads down."""
+    """Herbs tied by the stalk and hung to dry, heads down: harvested where they hang."""
     g = np.random.default_rng(seed)
-    at = np.asarray(at, float)
-    craft.rope(m, [at+[0, 0, .05], at-[0, 0, .06]], .006, S, sides=3, tail=False)
-    col = HERB[int(g.integers(3))]*g.uniform(.8, 1.15)
-    for i in range(3):
-        a = g.uniform(0, math.pi)+i*1.05
-        d = K.out(a)*h*.36
-        cliff.card(m, at+d-[0, 0, h], at-d-[0, 0, h], np.array([0, 0, h*.98]), cell or ("weed", "weed2", "tuft", "fern")[int(g.integers(4))], col=col, N=K.out(a+math.pi/2)+[0, 0, .4])
+    hang(m, "Hung"+BUNCHES[int(g.integers(3))], at, g.uniform(0, TAU))
+
+
+def taken(kind):
+    """One of the kit's own things that a player takes, on its own zero: a hook's point for what hangs."""
+    from lite.mesh import Mesh
+    import den_lake
+    m = Mesh()
+    if kind[4:] in BUNCHES:
+        n = BUNCHES.index(kind[4:])
+        h, cells = (.46, .40, .42)[n], (("fern", "fern", "tuft"), ("weed", "weed2", "weed"), ("tuft", "weed2", "fern"))[n]
+        craft.rope(m, [(0, 0, .05), (0, 0, -.06)], .006, S, sides=3, tail=False)
+        for i in range(3):
+            d = K.out(i*1.05+.3)*h*.36
+            cliff.card(m, d-[0, 0, h], -d-[0, 0, h], np.array([0, 0, h*.98]), cells[i], col=HERB[n], N=K.out(i*1.05+.3+math.pi/2)+[0, 0, .4])
+    elif kind == "HungEel":
+        den_lake.eel(m, (0, 0, 0), .78, 3)
+    elif kind == "HungGourd":
+        den_lake.gourd(m, (0, 0, -.03), .33, 2)
+    elif kind.startswith("FoxMask"):
+        K.mask_of(m, (0, 0, 0), 0., int(kind[-1]), .24)
+    return m
 
 
 def herbs(m, a, b, n=5, sag=.06, seed=0, h=.42):
@@ -209,35 +232,38 @@ def wall_herbs(m, c, a0, a1, z, n=6, seed=0, off=.24):
     A = np.linspace(a0, a1, k+1)
     for i in range(k):
         p, q = (c.at+c.dir(a)*(c.rz(z)-off)+[0, 0, z] for a in A[i:i+2])
-        herbs(m, p, q, max(2, round(n/k)), .07, seed+i)
+        herbs(m, p, q, max(1, round(n*.62/k)), .07, seed+i)
 
 
-def coat(m, at, a, h=.80, w=.44, row="brown", col=(.62, .54, .45), seed=0):
-    """A small coat on a peg: shoulders over the peg, two sleeves, its folds falling open."""
+def strip(m, at, a, h=.70, w=.20, row="orange", seed=0):
+    """A length of dyed cloth knotted on a peg, its two ends hanging: a sign, not a garment."""
     s, o = K.side(a), K.out(a)
     at = np.asarray(at, float)
     D = K.dyes()
-    g = np.random.default_rng(seed)
-    X = np.linspace(-1, 1, 9)
-    rows = []
-    for t in np.linspace(0, 1, 6):
-        ww = w/2*np.interp(t, [0, .12, .35, 1.], [.30, .86, .74, 1.12])
-        z = -h*t-(.10*np.abs(X)**1.4*h*.5 if t < .2 else 0.05*h)
-        rows.append([at+s*x*ww+o*(.05+.045*math.cos(x*8+seed)*(.4+t)+.05*(1-x*x)*(1-t*.6))+[0, 0, zz] for x, zz in zip(X, np.broadcast_to(z, 9))])
-    G = np.array(rows)
     v0, v1 = D.rows[row]
-    UV = np.stack(np.broadcast_arrays(.06+.10*(X[None]+1)/2+.2*seed % 1, D.v(row, np.linspace(.93, .35, 6))[:, None]), -1)
-    m.grid(CLOTH, G, UV, np.array(col)*g.uniform(.85, 1.1), True)
     for k in (-1, 1):
-        P = [at+s*k*w*.36+o*.06-[0, 0, .10*h], at+s*k*w*.60+o*.07-[0, 0, .32*h], at+s*k*w*.62+o*.10-[0, 0, .62*h]]
-        r = (.055, .065, .072)
-        A = np.linspace(0, TAU, 7)
-        Q = np.array([[p+q*(s*math.cos(b)+o*math.sin(b)*.7) for b in A] for p, q in zip(P, r)])
-        m.grid(CLOTH, Q, np.stack(np.broadcast_arrays(np.linspace(.3, .38, 7)[None], D.v(row, np.array([.9, .6, .36]))[:, None]), -1), np.array(col)*.92, True)
+        t, x = np.linspace(0, 1, 7), np.linspace(-1, 1, 5)
+        l = h*(1. if k < 0 else .72)
+        G = np.array([[at+s*(k*(.02+.07*q)+y*w*.5*min(1, .3+q*1.6)*.9)+o*(.035+.03*k*.5+.03*math.cos(y*5+seed+q*3)*q)-[0, 0, l*q+.03*y*k*q] for y in x] for q in t])
+        m.grid(CLOTH, G, np.stack(np.broadcast_arrays(.1*seed % 1+.05+.05*(x[None]+1), D.v(row, np.linspace(.95, .2, 7))[:, None]), -1), np.interp(t, [0, .3, 1.], [.7, .95, 1.])[:, None, None]*np.ones(G.shape), True)
+    m.lathe("LmFibre", at+o*.04-[0, 0, .05], [(.01, 0), (.035, .02), (.04, .05), (.01, .075)], 7, .8)
+
+
+def coil(m, at, a, r=.17, seed=0):
+    """A coil of rope over a peg."""
+    s, o = K.side(a), K.out(a)
+    at = np.asarray(at, float)
+    g = np.random.default_rng(seed)
+    P = []
+    for t in np.linspace(0, 3*TAU, 31):
+        k = r*(1+.05*math.sin(t*.37+seed))
+        P.append(at+s*k*.78*math.sin(t)+[0, 0, -k*1.25*(1-math.cos(t))]+o*(.02+.018*t/TAU+g.uniform(-.004, .004)))
+    craft.rope(m, P, .013, S, sides=5, tail=False)
+    craft.bind(m, at-[0, 0, r*1.9]+o*.045, (0, 0, 1.), .045, 3, S, rope=.010, sides=7, col=K.RUST)
 
 
 def bag(m, at, h=.42, r=.15, seed=0, net=False):
-    """A bag of hide, or a net of floats and gourds, on a peg by its neck."""
+    """A bag, or a net of floats and gourds, on a peg by its neck."""
     at = np.asarray(at, float)
     g = np.random.default_rng(seed)
     craft.rope(m, [at+[0, 0, .04], at-[0, 0, .10]], .010, S, sides=4, tail=False)
@@ -248,7 +274,7 @@ def bag(m, at, h=.42, r=.15, seed=0, net=False):
 
 
 def pegs(m, c, a, z=1.62, w=1.6, what="hbcn", seed=0):
-    """A rail of pegs with things on them, one letter each: h herbs, b a bag, n a net, c a coat, t a toy, - an empty peg."""
+    """A rail of pegs with things on them, one letter each: h herbs, b a coil of rope, n a net with its floats, c a knotted cloth, - an empty peg."""
     A = np.linspace(a-w/2/c.R, a+w/2/c.R, 7)
     r = c.rz(z)
     F.limb(m, [c.at+c.dir(q)*(r-.03)+[0, 0, z] for q in A], .048, W, "beam1", 6, 1.)
@@ -261,12 +287,12 @@ def pegs(m, c, a, z=1.62, w=1.6, what="hbcn", seed=0):
         e = e+c.dir(q)*.035-[0, 0, .03]
         if k == "h":
             bunch(m, e, .46, seed*7+i)
-        elif k in "bn":
-            bag(m, e, .44, .13, seed*5+i, k == "n")
+        elif k == "n":
+            bag(m, e, .44, .13, seed*5+i, True)
+        elif k == "b":
+            coil(m, e, q+math.pi, .16, seed*5+i)
         elif k == "c":
-            coat(m, e+c.dir(q)*.02, q+math.pi, .78, .42, "brown" if i % 2 else "hide", (.62, .52, .42) if i % 2 else (.58, .42, .30), seed+i)
-        elif k == "t":
-            K.toy(m, e, q+math.pi/2, (seed+i) % 3)
+            strip(m, e+c.dir(q)*.02, q+math.pi, .74, .22, "brown" if (seed+i) % 3 == 1 else "orange", seed+i)
 
 
 def sheet(m, q, col=(1.5, 1.42, 1.25), sag=.05, seed=0, rows=6, cols=6, rag=.12):

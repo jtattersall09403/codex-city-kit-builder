@@ -262,7 +262,7 @@ def warren():
     M_.runners(m, sleep, 3.6, 5.0, 1.02, .38, .2)
     M_.signs(m, sleep, [(t-.24, 1.06) for t in (-.42, .12, .66)]+[(.98, 1.1)], .22)
     M_.wall_herbs(m, sleep, 1.95, 2.85, 2.32, 5, 7, .3)
-    M_.pegs(m, sleep, 4.2, 1.5, .9, "ct-", 3)
+    M_.pegs(m, sleep, 4.2, 1.5, .9, "cb-", 3)
     for i, t in enumerate((-.95, .12, .66)):                # a scrap of curtain before some of the holes
         p = sleep.at+sleep.dir(t)*(sleep.rz(1.1)-.05)
         q = [p+sleep.side(t)*x+[0, 0, z] for x, z in ((.46, 1.12), (.02, 1.12), (.16, .48), (.44, .46))]
@@ -302,13 +302,13 @@ def warren():
         M_.signs(m, kits, [(t, 1.12)], .24)
     M_.runners(m, kits, -2.7, -.95, .72, .36)
     M_.runners(m, kits, 1.75, 2.5, .72, .36, .5)
-    K.peg_rail(m, kits, 2.15, 1.35, 1.0, 3, 2)
+    M_.pegs(m, kits, 2.15, 1.35, 1.0, "c-c", 2)
     M_.garland(m, kits.at+[-1.4, -.9, 1.92], kits.at+[1.4, -.6, 1.92], .22, 6, .20, 2)
     K.kite(m, kits.at+[.1, .5, 1.95], "kit", .7, .25, kits.at+[.1, .5, 2.42], 3)
     M_.mats(soft, [(kits.at[0]+.2, kits.at[1]+.1, .6, 1.6, 1.0)], 8)
     M_.wheel(m, kits.at+kits.dir(-1.85)*(kits.rz(1.5)-.05)+[0, 0, 1.55], -1.85+math.pi, .30, 1)
     for t in (.4, .75):
-        K.jar(m, kits.at+kits.dir(t)*1.75, .42, .15, int(t*4) % 2, 6, True)
+        K.jar(m, kits.at+kits.dir(t)*1.70, .62, .23, int(t*4) % 2, 6, True)
     for k, c in (("Hearth", hearth), ("Sleep", sleep), ("Store", store), ("Elder", elder), ("Kits", kits)):
         R.here("Room"+k, M[k], c.at, "room")
         R.here("Soft"+k, L_[k], c.at)

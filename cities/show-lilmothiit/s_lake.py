@@ -369,7 +369,7 @@ def tavern():
     p = np.array([-DR+.22, 0, D0+.15])
     R.put("DrownedDoor", Q.door(1.48, 2.02, 3), p, 0.)
     R.door("lake/drowned", "DrownedDoor", "", p, 0., 1.48, 2.0, "out under the lake")
-    R.ways[-1]["arrival"][2] = -1.15                        # one swims here
+    R.ways[-1]["arrival"][2] = -1.05                        # one swims here
     # the cellar's deck: half the round, a hand over the water, and the stair up through the floor
     CZ = .32
     m = Mesh()

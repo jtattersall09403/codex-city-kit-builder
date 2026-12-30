@@ -65,7 +65,7 @@
  "arrival": [
   -3.53,
   0.0,
-  -1.15,
+  -1.05,
   -1.5708
  ],
  "doors": [
@@ -84,7 +84,7 @@
    "arrival": [
     -3.53,
     0.0,
-    -1.15,
+    -1.05,
     -1.5708
    ],
    "clear": [
@@ -1017,6 +1017,471 @@
    "section": "show-lilmothiit/LakeTavern"
   },
   {
+   "id": "show-lilmothiit/da0cc07ee2a5c25c",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    0.349,
+    6.261
+   ],
+   "yaw": -3.09195,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/a9eb5eb330d6e828",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    0.666,
+    6.242
+   ],
+   "yaw": -0.48523,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/fa5b57de00b2b022",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    1.029,
+    6.228
+   ],
+   "yaw": -2.45084,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/85eb14d57103dd3a",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    1.427,
+    6.221
+   ],
+   "yaw": -0.29255,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/107f2b3d2347d7a1",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    1.98,
+    6.228
+   ],
+   "yaw": -1.40706,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/5140944b3277f03a",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    2.29,
+    6.24
+   ],
+   "yaw": -5.2381,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
+   "id": "show-lilmothiit/2cb358d127fa47de",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.4,
+    2.776,
+    6.271
+   ],
+   "yaw": -5.06539,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/f5095025fe791724",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    0.306,
+    6.265
+   ],
+   "yaw": -2.2144,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/99991bf79f6de18f",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    0.68,
+    6.241
+   ],
+   "yaw": -5.92467,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/bffa84f12f7156f9",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    1.121,
+    6.225
+   ],
+   "yaw": -1.97978,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/039e1e19f05b8575",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    1.529,
+    6.22
+   ],
+   "yaw": -2.94249,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/a89deb3fa573950a",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    1.84,
+    6.224
+   ],
+   "yaw": -5.10115,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/67d4849e3ddb5d42",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    2.221,
+    6.236
+   ],
+   "yaw": -5.87261,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/1bb1933c1d1ad700",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.7,
+    2.752,
+    6.269
+   ],
+   "yaw": -0.17057,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/804c7745acf3486f",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    0.32,
+    6.263
+   ],
+   "yaw": -4.65411,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/9a75ded6697ae55b",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    0.656,
+    6.243
+   ],
+   "yaw": -1.801,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/f5960eb619895825",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    1.16,
+    6.224
+   ],
+   "yaw": -4.92737,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/1bb3bec91a8393f0",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    1.548,
+    6.221
+   ],
+   "yaw": -2.80761,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/3c2adb798ea5aa79",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    1.868,
+    6.224
+   ],
+   "yaw": -1.52922,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/0d8e5807a48a22f8",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    2.291,
+    6.24
+   ],
+   "yaw": -3.02729,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/ea3b69a5e0b77562",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.02,
+    2.709,
+    6.266
+   ],
+   "yaw": -4.75597,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/f02a6dc875f3fbb7",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.92,
+    0.272,
+    6.267
+   ],
+   "yaw": -1.91227,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/049ef45aa4de6165",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.92,
+    1.159,
+    6.224
+   ],
+   "yaw": -2.62729,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/f6d2a9a18d90cef2",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.92,
+    1.48,
+    6.22
+   ],
+   "yaw": -0.96214,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/ad0bb95d1523a618",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.92,
+    1.837,
+    6.224
+   ],
+   "yaw": -6.19223,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/f6c63203054bf8e5",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.92,
+    2.259,
+    6.238
+   ],
+   "yaw": -3.46312,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/81d66ed929d6d4d4",
+   "mesh": "ARGLmHungEel",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.92,
+    2.661,
+    6.262
+   ],
+   "yaw": -1.16319,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-eel"
+  },
+  {
+   "id": "show-lilmothiit/63dbaabfcfe56b6d",
+   "mesh": "ARGLmHungFern",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.619,
+    2.95,
+    6.025
+   ],
+   "yaw": -1.3297,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-fern"
+  },
+  {
+   "id": "show-lilmothiit/2ac373df5a856e81",
+   "mesh": "ARGLmHungGourd",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.769,
+    2.95,
+    5.969
+   ],
+   "yaw": -5.49228,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-gourd"
+  },
+  {
+   "id": "show-lilmothiit/483533321d2ffc3e",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.321,
+    2.95,
+    5.955
+   ],
+   "yaw": -5.65615,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
+   "id": "show-lilmothiit/1a69f8642ba5fff0",
+   "mesh": "ARGLmHungWeed",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.086,
+    2.95,
+    5.971
+   ],
+   "yaw": -4.92312,
+   "scale": 1.0,
+   "section": "show-lilmothiit/LakeTavern",
+   "item": "lilmothiit-den:hung-weed"
+  },
+  {
    "id": "show-lilmothiit/c12d0f3302cf680f",
    "mesh": "ARGLmSoftTavern",
    "type": "STAT",
@@ -1159,9 +1624,9 @@
  ],
  "cost": {
   "triangles": 29693,
-  "draws": 40,
-  "placed": 12,
-  "models": 12,
+  "draws": 92,
+  "placed": 43,
+  "models": 17,
   "solids": 124
  }
 }

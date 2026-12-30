@@ -265,6 +265,23 @@
  "serves": [],
  "reserves": [
   {
+   "id": "nest-eggs",
+   "role": "top",
+   "position": [
+    10.147,
+    6.376,
+    0.68,
+    -2.1624
+   ],
+   "extent": [
+    0.7,
+    0.6,
+    0.4
+   ],
+   "built": true,
+   "top": 0.0
+  },
+  {
    "id": "shelf-0",
    "role": "top",
    "position": [
@@ -1225,6 +1242,21 @@
    "section": "show-lilmothiit/MouldHalls"
   },
   {
+   "id": "show-lilmothiit/3ce5af427a795f07",
+   "mesh": "ARGLmHungTuft",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    13.12,
+    3.123,
+    2.08
+   ],
+   "yaw": -3.38874,
+   "scale": 1.0,
+   "section": "show-lilmothiit/MouldHalls",
+   "item": "lilmothiit-den:hung-tuft"
+  },
+  {
    "id": "show-lilmothiit/bab10089bae8a024",
    "mesh": "ARGLmSoftMouldD",
    "type": "STAT",
@@ -1366,10 +1398,10 @@
   }
  ],
  "cost": {
-  "triangles": 59666,
+  "triangles": 60664,
   "draws": 64,
-  "placed": 14,
-  "models": 14,
+  "placed": 15,
+  "models": 15,
   "solids": 567
  }
 }

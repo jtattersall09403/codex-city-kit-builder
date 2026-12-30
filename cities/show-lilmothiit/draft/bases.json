@@ -923,6 +923,66 @@
    744
   ]
  },
+ "ARGLmHungGourd": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungGourd.nif",
+  "sig": "STAT",
+  "obnd": [
+   -7,
+   -7,
+   -26,
+   7,
+   7,
+   3
+  ]
+ },
+ "ARGLmHungEel": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungEel.nif",
+  "sig": "STAT",
+  "obnd": [
+   -5,
+   -4,
+   -55,
+   4,
+   4,
+   1
+  ]
+ },
+ "ARGLmHungWeed": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungWeed.nif",
+  "sig": "STAT",
+  "obnd": [
+   -10,
+   -10,
+   -28,
+   10,
+   10,
+   4
+  ]
+ },
+ "ARGLmHungTuft": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungTuft.nif",
+  "sig": "STAT",
+  "obnd": [
+   -11,
+   -11,
+   -30,
+   11,
+   11,
+   4
+  ]
+ },
+ "ARGLmHungFern": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmHungFern.nif",
+  "sig": "STAT",
+  "obnd": [
+   -12,
+   -12,
+   -33,
+   12,
+   12,
+   4
+  ]
+ },
  "ARGLmLakeLegs": {
   "model": "Argonia\\LilmothiitDen\\ARGLmLakeLegs.nif",
   "sig": "STAT",
@@ -1547,6 +1607,30 @@
    325
   ]
  },
+ "ARGLmFoxMask0": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmFoxMask0.nif",
+  "sig": "STAT",
+  "obnd": [
+   2,
+   -8,
+   -20,
+   8,
+   8,
+   0
+  ]
+ },
+ "ARGLmFoxMask1": {
+  "model": "Argonia\\LilmothiitDen\\ARGLmFoxMask1.nif",
+  "sig": "STAT",
+  "obnd": [
+   2,
+   -8,
+   -20,
+   8,
+   8,
+   0
+  ]
+ },
  "ARGLmSoftHearth": {
   "model": "Argonia\\LilmothiitDen\\ARGLmSoftHearth.nif",
   "sig": "STAT",
@@ -1940,7 +2024,7 @@
    1,
    163,
    164,
-   24
+   22
   ]
  },
  "ARGLmHallLamps": {
@@ -2237,9 +2321,9 @@
   "obnd": [
    -344,
    -186,
-   370,
-   355,
-   217,
+   380,
+   351,
+   214,
    561
   ]
  },

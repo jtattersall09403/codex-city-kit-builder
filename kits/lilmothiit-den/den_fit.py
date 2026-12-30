@@ -242,7 +242,13 @@ def kite(m, at, size="fox", yaw=0., tilt=.35, line=None, seed=0, tail=True):
 
 
 def mask(m, at, a, which=0, size=.27):
-    """A fox mask of stiff paper, hung on a wall."""
+    """A fox mask of stiff paper on a wall, which a player can take: a piece of its own."""
+    import den_room
+    den_room.hang(m, f"FoxMask{which % 2}", at, a)
+
+
+def mask_of(m, at, a, which=0, size=.27):
+    """The mask itself."""
     s, o = side(a), out(a)
     at = np.asarray(at, float)
     G = [[at+s*x*size*.9+[0, 0, -y*size*1.18]+o*(.09*(1-(1.7*x)**2)*(1-abs(y-.65))+.02) for x in np.linspace(-.5, .5, 5)] for y in np.linspace(0, 1, 5)]

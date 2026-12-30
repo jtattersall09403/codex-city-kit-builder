@@ -328,9 +328,9 @@ def strung(m, a, b, n=7, seed=0, kinds="ge", sag=.10):
         p = np.array([np.interp(t, range(len(P)), P[:, k]) for k in range(3)])
         k = kinds[int(g.integers(len(kinds)))]
         if k == "g":
-            gourd(m, p-[0, 0, .03], g.uniform(.24, .40), seed*9+i)
+            den_room.hang(m, "HungGourd", p, g.uniform(0, 6))
         elif k == "e":
-            eel(m, p, g.uniform(.6, .95), seed*9+i)
+            den_room.hang(m, "HungEel", p, g.uniform(0, 6))
         elif k == "h":
             den_room.bunch(m, p, .40, seed*9+i)
         else:

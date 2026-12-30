@@ -40,9 +40,16 @@ def held_id(name):
     return min(got, key=lambda k: (not k.startswith("Skyrim.esm"), k))
 
 
+def item_of(k):
+    """The row of the kit's items.json that a piece is, for what a player takes from where it hangs."""
+    return {"item": "lilmothiit-den:"+{"HungFern": "hung-fern", "HungWeed": "hung-weed", "HungTuft": "hung-tuft", "HungEel": "hung-eel", "HungGourd": "hung-gourd", "FoxMask0": "fox-mask-0", "FoxMask1": "fox-mask-1"}[k]} if k.startswith(("Hung", "FoxMask")) else {}
+
+
 def moved(m, at):
     o = mesh.Mesh()
     o.add(m, tuple(-np.asarray(at, float)))
+    if hasattr(m, "hang"):
+        o.hang = [(k, tuple(np.asarray(p)-at), a) for k, p, a in m.hang]
     return o
 
 
@@ -82,6 +89,10 @@ class Pieces:
             if big:
                 self.big[key] = big
         self.placed.append((key, *map(float, at[:2]), float(a), float(at[2])))
+        import den_room
+        for kind, p, turn in getattr(m, "hang", ()):       # what a player takes hangs as a piece of its own
+            q = np.asarray(at, float)+spin(a) @ np.asarray(p)
+            self.put(kind, self.pieces.get(kind) or den_room.taken(kind), q, a+turn)
         return m
 
     def here(self, key, m, at, big=None):
@@ -202,7 +213,7 @@ class Room(Pieces):
         for k, x, y, a, z in self.placed:
             i = hashlib.sha1(f"{self.name} {k} {x:.2f} {y:.2f} {z:.2f} {a:.2f}".encode()).hexdigest()[:16]
             s = slot.get(tuple(r3((x, y, z)))) if "Door" in k else None
-            out.append(dict(id=f"{CITY}/{i}", mesh=PRE+k, type="DOOR" if s else "STAT", slot=s, position=r3((x, y, z)), yaw=round(-a, 5), scale=1., section=f"{CITY}/{self.name}"))
+            out.append(dict(id=f"{CITY}/{i}", mesh=PRE+k, type="DOOR" if s else "STAT", slot=s, position=r3((x, y, z)), yaw=round(-a, 5), scale=1., section=f"{CITY}/{self.name}", **item_of(k)))
         return out
 
     def solids(self):
@@ -258,7 +269,7 @@ class Site(Pieces):
         out = []
         for n, (k, x, y, a, z) in enumerate(self.placed):
             i = hashlib.sha1(f"{k} {x:.2f} {y:.2f} {z:.2f} {a:.2f}".encode()).hexdigest()[:16]
-            out.append(dict(id=f"{CITY}/{i}", key=PRE+k, section=f"{CITY}/{self.sections.get(n, '')}", pos=world(x, y, z), turn=round(-math.remainder(a, math.tau), 6), scale=1., what=k))
+            out.append(dict(id=f"{CITY}/{i}", key=PRE+k, section=f"{CITY}/{self.sections.get(n, '')}", pos=world(x, y, z), turn=round(-math.remainder(a, math.tau), 6), scale=1., what=k, **item_of(k)))
         ids = [r["id"] for r in out]
         assert len(set(ids)) == len(ids), "two pieces share one id"
         return out

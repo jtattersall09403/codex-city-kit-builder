@@ -191,7 +191,7 @@ def halls():
             K.peg_rail(m, c, dict(A=5.45, B=4.6, C=2.55)[k], 1.75, 1.8, 7, 2, toys=False)
             K.peg_rail(m, c, dict(A=3.9, B=2.7, C=.35)[k], 1.75, 1.8, 7, 3, toys=False)
             for i, t in enumerate(dict(A=(2.2, 2.62, 3.7), B=(2.3, 3.2, 4.5), C=(2.2, 2.7, .2, .6))[k]):
-                K.jar(m, c.at+c.dir(t)*(c.rz(.5)-.32)+[0, 0, .50], .30+.06*(i % 3), .11+.02*(i % 2), i % 2, i+ord(k), i == 1, state="smashed" if i == 2 else "whole")
+                K.jar(m, c.at+c.dir(t)*(c.rz(.5)-.36)+[0, 0, .50], .62+.06*(i % 3), .22+.02*(i % 2), i % 2, i+ord(k), i == 1, state="smashed" if i == 2 else "whole")
         if k == "C":                                        # the clans' coast, cut in the clay of the last hall, and the mould has grown in the cuts
             M_.coast(m, c, 1.72, .95, 4.6, 2.2)
         if k == "D":                                        # what the beast's neck left: two ribs of a side cage round the room
@@ -204,17 +204,11 @@ def halls():
             M_.litter(soft, c.at, 2.6, 30, 5, (.06, .14))
             M_.pegs(m, c, -1.15, 1.6, 1.3, "bnb-h", 5)
             M_.drift(soft, c.at+c.dir(-2.2)*2.5, 1.1, .34, "LmEarth", 4, 4., .9)
-            for i in range(9):                              # what the beasts brought in
-                t = 2.0+.23*i
-                q = c.at+c.dir(t)*(1.2+.35*(i % 3))+[0, 0, .04]
-                F.limb(soft, [q, q+K.out(t*2.3)*(.22+.05*(i % 3))+[0, 0, .02]], [.035, .028], N.B, "all", 6, N.OLD)
             import den_lake
             den_lake.hoop_skin(m, c.at+c.dir(.12)*(c.rz(1.6)-.12)+[0, 0, 1.75], .12+math.pi, .42, "eel", 3)
             den_lake.hoop_skin(m, c.at+c.dir(-2.05)*(c.rz(1.6)-.12)+[0, 0, 1.70], -2.05+math.pi, .38, "hide", 4)
             K.nest(m, c.at+c.dir(2.55)*1.75, 2.55+H, 1.7, 1.4, 3)
-            for i in range(7):                              # eggs in it
-                q = c.at+c.dir(2.55)*1.75+[.20*math.cos(i*2.4)*math.sqrt(i/7)*1.5, .20*math.sin(i*2.4)*math.sqrt(i/7)*1.5, .24]
-                m.lathe("LmBone", q, [(.01, -.05), (.055, -.03), (.07, .02), (.055, .08), (.01, .115)], 8, 1.3)
+            R.top("nest-eggs", c.at+c.dir(2.55)*1.75+[0, 0, .22], 2.55, (.7, .6, .4))
         R.here("Mould"+k, m, c.at, "room")
         R.here("SoftMould"+k, soft, c.at) if soft.count else None
     for k, r in runs+[("Bone", bone)]:
@@ -230,7 +224,6 @@ def halls():
                 K.charms(m, p+K.side(a)*e*w*.80+[0, 0, h*.72], p2+K.side(a2)*e*w2*.80+[0, 0, h2*.72], .16, 5, i, .13)
                 q = p-K.side(a)*e*w*.62
                 E_.boulder(m, q+[0, 0, .03], g.uniform(.10, .2), i, .6, (.7, .62, .5), .1)
-                F.limb(m, [q+K.out(a)*.3+[0, 0, .03], q+K.out(a)*.62+K.side(a)*.1+[0, 0, .05]], [.035, .03], N.B, "all", 6, N.OLD)
         elif k == "AD":
             N.backbone(m, r, .12, .88, .84, 5)
         R.here("MouldRun"+k, m, r.P[r.n//2], "room" if k == "Bone" else None)
@@ -274,6 +267,7 @@ def halls():
     R.by(B_, 4.6, 2.5, .8, "wide jar", "dry once", FREE)
     st(C_, (-1.7, "tall jar", "the clans' water"), (4.15, "wide jar", "the clans' cups"), (.95, "tall jar", "the clans' water"))
     R.by(C_, 1.72, 2.4, 1.72-H, "bench", "clan mothers sat to look at the coast", FREE)
+    X += [goods("eggs", "nest-eggs", "stores", "eggs, still warm: something lives here", FREE, "hackwing egg|hackwing egg|bantam guar egg", "some")]
     X += [goods("s0", "shelf-0", "stores", "a gatherer's bottle, a candle and mushrooms", WHO, "bottle|candle|mushroom", "some"), goods("s1", "shelf-1", "offerings", "beakers set down by people who stood up to go", FREE, "beaker|dish", "some"), goods("s2", "shelf-2", "offerings", "a garnet at the place of a den that is not there", FREE, "gem garnet|bowl|beaker", "some"),
           goods("s3", "shelf-3", "offerings", "a drum and a flute", FREE, "drum|flute|bowl", "some"), goods("s4", "shelf-4", "stores", "a crocodile's hide and an iron dagger", FREE, "crocodile pelt|iron dagger", "some")]
     R.gives = dict(who=FREE, before="a hole full of bamboo", use="dungeon", open="by day", lock="none", gives=[dict(kind="goods", what="a basket of mould that still shines", new=False, at=["mould"]), dict(kind="treasure", what="the hunter's chest", new=False, at=["chest"]), dict(kind="knowledge", what="where three other dens lie", new=False, at=["shelf-2"])], why="no lamp burns, and he can see")
