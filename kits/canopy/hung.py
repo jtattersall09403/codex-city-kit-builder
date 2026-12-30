@@ -64,7 +64,7 @@ class Basket:
                 else:
                     w = float(s.prof(z).mean())
                     t = s.g.uniform(.80, 1.05)*(.80 if inside else 1.)
-                    t *= .30          # what is seen between the withies: the stakes and the dark
+                    t *= .42          # what is seen between the withies: the stakes and the dark
                     sheet(M, WICK, P, np.stack([np.broadcast_to((a-A[0])[None]*max(w, .4), P.shape[:2]), np.broadcast_to(z[:, None], P.shape[:2])], -1)/1.2, N, np.array([.62, 1., .74])[:, None, None]*np.ones((1, 3, 1))*t*s.wick)
                     if s.g.random() < (.55 if inside else .8):          # a withy's end left sticking out
                         q = s.at(s.g.uniform(a[0], a[-1]), s.g.uniform(z0, z1), 0)
@@ -73,7 +73,7 @@ class Basket:
                         l = s.g.uniform(.12, .34)
                         rk.wand(M, [q-o*.03, q+d*l*.6+o*l*.18, q+d*l+o*l*.45+(0, 0, s.g.uniform(-.06, .06))], [.011, .009, .004], row="cane", sides=3, col=.75)
         s.weave = mesh.Mesh() if inside else M          # inside, the weave is a model of its own: the room can be taken with another people's wall
-        s.withies(s.weave, A, inside, door, dh, .066 if inside else .080 if door else .19)
+        s.withies(s.weave, A, inside, door, dh, .047 if inside else .080 if door else .19)
         s.stitches(M, A, Z, inside)
         for i, z in enumerate(Z[1:-1]):          # hoops over the joins
             q = np.linspace(0, 2*math.pi, 25)
@@ -118,7 +118,7 @@ class Basket:
             hide = np.isin(rib, s.hides) & (.24*s.h-.02 < z) & (z < .80*s.h+.2) & ((np.floor(z/BAND)*BAND+BAND/2 > .24*s.h) & (np.floor(z/BAND)*BAND+BAND/2 < .80*s.h))
             way = (np.abs(d) < math.pi/s.ribs*1.35) & (z-s.fz > -.3) & (z-s.fz < dh+.3) if door else np.zeros(m, bool)
             on = ~(hide | way)
-            w = step*g.uniform(.20, .43)
+            w = step*g.uniform(.27, .50)
             zz = z+.018*np.sin(a*3+j*1.7)+.010*np.sin(a*11+j)
             zz[-1] = zz[0]
             bow = .021*np.where((np.arange(m+1)+j) % 2, 1, -1)+.006
@@ -159,7 +159,7 @@ class Basket:
                 while e_ < 12 and ok[e_]:
                     e_ += 1
                 if e_-f > 1:
-                    rk.wand(M, s.at(a[i]+0*zs[f:e_], zs[f:e_], o*.004-(.03 if inside else 0)), .016, row="cane", sides=5 if inside else 3, col=np.clip(s.wick*s.tint*g.uniform(.85, 1.15)*1.1, 0, 1))
+                    rk.wand(M, s.at(a[i]+0*zs[f:e_], zs[f:e_], o*.004-(.03 if inside else 0)), .012, row="cane", sides=3, col=np.clip(s.wick*s.tint*g.uniform(.55, .85), 0, 1))
                 f = e_
 
     def frame(s, M, dw, dh, inside=False):

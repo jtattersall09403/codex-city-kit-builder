@@ -68,6 +68,7 @@ def outside():
     # the Wardens: a long lodge, a pen of cane round the young Hist
     l = lodge.Lodge(5.6, 8.2, 3.8, seed=2)
     P.put("WardenLodge", 14.5, 9.5, None, -.28, "the Sedge-Wardens' long lodge", l.outside(), True)
+    P.put("WardenFringe", 14.5, 9.5, None, -.28, "the loose ends of its sedge", l.fringe(), True)
     P.door("SedgeLodge", dict(at=(0, -2.85, .05+float(g(14.5, 9.5))), angle=-S, w=1.3, h=2.1), 14.5, 9.5, -.28, "the lodge's door, a hide hung in a hoop of poles", leaf=None)
     hx, hy = 15.5, -7.5
     A = np.linspace(-S+2*math.pi*.09-.9, -S+2*math.pi*.91-.9, 10)+math.pi*.0
@@ -89,7 +90,10 @@ def outside():
     a_, b_ = np.array([7.3, -10.2, .72]), np.array([-6.3, -11.2, 1.22])
     P.put("FenBridge", *mid(a_, b_), 0, 0, "a low bridge of planks and rope", recentre(decks.bridge(a_, b_, seed=8, sag=.45), mid(a_, b_)))
     P.put("NotchedLog", -11.4, .4, None, 0, "a notched log up to the root's back", decks.notched((1.6, -1.6, 0), (-.3, .6, 2.35)))
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-13, -15, 19, 11), 4800, 91, keep=lambda x, y: math.hypot(x-7.8, y-3.6) > 1.6 and math.hypot(x-15.5, y+7.5) > 4.4 and math.hypot((x-14.5)/4.6, (y-9.)/3.6) > 1)):
+        P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 7.8, 3.6, None, .3, "a ring of clay and root for the fire", hearth())
+    P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (7.8, 3.6, float(g(7.8, 3.6))+.55), .3, "it hangs from the bar over the fire, black with use")
     P.fire("camp", "cook", (7.8, 3.6, float(g(7.8, 3.6))+.13), .8)
     for i, (x, y) in enumerate(((-18.5, -4), (-20.3, -2.2), (-19.2, .4), (-21.6, 1.4), (-22.3, -4.6), (-17.8, -7.4))):
         P.put(f"Stake{i%3}", x, y, None, i*1.3, "a grave-stake", lodge.stake((2.2, 2.9, 4.6)[i % 3], 40+i) if i < 3 else None)
@@ -108,7 +112,7 @@ def outside():
     P.put("Stooks", 0, 0, 0, 0, "stooks of cut sedge", M)
     M = mesh.Mesh()
     hang.zigzag(M, (4.7, 6.1), (6.5, 8.3), G(5.6, 7.2)+.25, G(5.6, 7.2)+1.95, step=.095, n=5, seed=3)
-    hang.zigzag(M, (13.4, 4.6), (13.1, 6.4), G(13.3, 5.5)+.3, G(13.3, 5.5)+1.7, ("straw", "brown", "green", "straw"), step=.095, n=5, seed=5)
+    hang.zigzag(M, (9.0, 8.2), (9.3, 10.0), G(9.1, 9.1)+.3, G(9.1, 9.1)+1.7, ("straw", "brown", "green", "straw"), step=.095, n=5, seed=5)
     for i, (x, y) in enumerate(((10.2, 4.3), (10.6, 4.6))):
         hang.rolled(M, (x, y, G(x, y)+.12), (x+.4, y+1.5, G(x+.4, y+1.5)+.12), .12, ("straw", "green")[i])
     hang.litter(M, (8.7, 5.2, G(8.7, 5.2)+.02), 3.0, 90, 7, long=(.15, .45))

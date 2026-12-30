@@ -341,7 +341,7 @@
    "at": [
     -1.734,
     15.9,
-    -0.28
+    -0.37
    ],
    "turn": 0.0,
    "why": "it lies on its broad end in the moss"
@@ -353,7 +353,7 @@
    "at": [
     -2.0,
     16.166,
-    -0.28
+    -0.37
    ],
    "turn": 1.5708,
    "why": "it lies on its broad end in the moss"
@@ -365,7 +365,7 @@
    "at": [
     -2.266,
     15.9,
-    -0.28
+    -0.37
    ],
    "turn": 3.1416,
    "why": "it lies on its broad end in the moss"
@@ -377,7 +377,7 @@
    "at": [
     -2.0,
     15.634,
-    -0.28
+    -0.37
    ],
    "turn": 4.7124,
    "why": "it lies on its broad end in the moss"
@@ -389,7 +389,7 @@
    "at": [
     -3.383,
     16.982,
-    -0.28
+    -0.37
    ],
    "turn": 1.0,
    "why": "it lies on its broad end in the moss"
@@ -401,7 +401,7 @@
    "at": [
     -3.716,
     16.81,
-    -0.28
+    -0.37
    ],
    "turn": 3.0944,
    "why": "it lies on its broad end in the moss"
@@ -413,7 +413,7 @@
    "at": [
     -3.401,
     16.608,
-    -0.28
+    -0.37
    ],
    "turn": 5.1888,
    "why": "it lies on its broad end in the moss"
@@ -425,7 +425,7 @@
    "at": [
     -4.375,
     15.764,
-    -0.28
+    -0.37
    ],
    "turn": 2.0,
    "why": "it lies on its broad end in the moss"
@@ -437,7 +437,7 @@
    "at": [
     -4.225,
     15.436,
-    -0.28
+    -0.37
    ],
    "turn": 5.1416,
    "why": "it lies on its broad end in the moss"
@@ -528,7 +528,29 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/f0193b05db010e79",
+   "id": "show-root-canopy/b9a2d5d6a64956a4",
+   "key": "ARGRcnNestHair",
+   "mesh": "ARGRcnNestHair",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/EggGallery",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/3788feb34c0691cf",
    "key": "ARGRcnNestRoots",
    "mesh": "ARGRcnNestRoots",
    "type": "STAT",

@@ -69,8 +69,8 @@ def cap(M, c, R=8., h=2.6, seed=1, n=48, stem_r=2., sag=.9, folds=48):
     M.hull(np.array([[c[0]+R*.93*math.cos(t), c[1]+R*.93*math.sin(t), c[2]+v] for t in k for v in (-.4*h, .0)]+[[c[0]+R*.5*math.cos(t), c[1]+R*.5*math.sin(t), c[2]+.75*h] for t in k]))
 
 
-def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1., back=None, top_=CAP):
-    """A bracket whose flat top is at `at`, growing the way `angle` looks: `wide` out from the bark, `deep` along it, as a step is walked. Its foot is as
+def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1., back=None, top_=CAP, plain=False):
+    """A bracket whose flat top is at `at`, growing the way `angle` looks: `wide` out from the bark, `deep` along it, as a step is walked. plain: no gills under it, a stout step of flesh. Its foot is as
     broad as itself, runs back into the bark by `back` at its two ends (where a round stem falls away) and swells down the stem under it."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
@@ -97,10 +97,10 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
     N = unit(np.stack([d+(0, 0, .1), d-(0, 0, .6), d*.4-(0, 0, 1.), d*.4-(0, 0, 1.), d*.7-(0, 0, .8), d-(0, 0, .5), d-(0, 0, .3)]))
     c = np.array([1.15, 1.05, .92, .80, .66, .60, .62])[:, None, None]*np.ones((1, n, 3))
     rows = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bot[:, n//2], axis=0), axis=1))]
-    for i, j, mat in (((0, 2, GLOW), (1, 6, rk.GILL), (5, 7, FLESH)) if lit else ((0, 2, FLESH), (1, 6, rk.GILL), (5, 7, FLESH))):
+    for i, j, mat in ([(0, 7, FLESH)] if plain else ((0, 2, GLOW), (1, 6, rk.GILL), (5, 7, FLESH)) if lit else ((0, 2, FLESH), (1, 6, rk.GILL), (5, 7, FLESH))):
         t = 1. if mat == GLOW else 2.
         if mat == rk.GILL:          # leaves of flesh from its foot to its rim, a real one every hand's breadth
-            sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(s1[None]/.5, bot[i:j].shape[:2]), np.broadcast_to(rows[i:j, None]/.5, bot[i:j].shape[:2])], -1), N[i:j], np.clip(c[i:j]*(np.array([1.2, 1.38, 1.4]) if lit else np.array([1.12, 1.0, .84])), 0, 1))
+            sheet(M, mat, bot[i:j], np.stack([np.broadcast_to(s1[None]/1., bot[i:j].shape[:2]), np.broadcast_to(rows[i:j, None]/1., bot[i:j].shape[:2])], -1), N[i:j], np.clip(c[i:j]*(np.array([1.2, 1.38, 1.4]) if lit else np.array([1.12, 1.0, .84])), 0, 1))
             m_ = int(np.clip(round(s1[-1]/.15), 5, 13)) if wide > .35 else 0
             for h_ in np.linspace(.06, .94, m_):
                 L_ = np.stack([[np.interp(h_*s1[-1], s1, bot[q, :, w]) for w in range(3)] for q in range(1, 6)])
@@ -108,7 +108,7 @@ def shelf(M, at, angle, wide=1.2, deep=.8, seed=1, lit=False, thick=.16, col=1.,
                 o_ = unit(np.cross(e_, (0, 0, 1.))+1e-6)
                 b_ = L_-(0, 0, 1.)*np.array([.0, .032, .050, .046, .01])[:, None]*min(1.4, .5+wide)
                 X_ = np.stack([L_+(0, 0, .01), b_])
-                U_ = np.stack([np.stack([0*rows[1:6]+h_*7, 0*rows[1:6]+h_*7+.012]), np.stack([rows[1:6]/.5]*2)], -1)
+                U_ = np.stack([np.stack([0*rows[1:6]+h_*7, 0*rows[1:6]+h_*7+.012]), np.stack([rows[1:6]/1.]*2)], -1)
                 for k_ in (1, -1):
                     sheet(M, mat, X_, U_, np.broadcast_to(o_*k_, X_.shape), np.array([.55, 1.])[:, None, None]*np.ones((1, 5, 3)))
             continue
@@ -133,6 +133,7 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         zt = roof(q)-.02
         t = np.linspace(0, 1, len(q))
         l = (.60 if short else 1.)*long*g.uniform(.86, 1.10)*(.25+.75*np.sin(np.clip(t*.90+.07, 0, 1)*math.pi)**.7)*(1+.07*np.sin(t*15+i)+.025*np.sin(t*24+i*2))
+        l = l*(1-.16*np.clip(np.sin(t*21+i*2.3), 0, 1)**4-.09*g.random(len(q))**4)          # torn along its hem
         l = np.minimum(l, np.maximum(zt-under, .10))
         T = np.stack([c[0]+q*r*np.cos(a), c[1]+q*r*np.sin(a), z+zt+.12], -1)
         e = unit(np.gradient(T, axis=0)*(1, 1, 0))
@@ -141,9 +142,9 @@ def ceiling(M, r, high, n=30, long=1.1, seed=1, c=(0, 0), r0=.7, under=2.3, swee
         X = np.stack([T-(0, 0, 1.)*(l*k)[:, None]+o*w*f for k, f in ((0, 0), (.45, .5), (.82, 1.2), (1., 1.8))])
         d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(T, axis=0), axis=1))]
         U = np.stack([np.stack([0*l, l*.45, l*.82, l])/2+i*.13, np.broadcast_to(d[None]/2., X.shape[:2])+i*.29], -1)
-        k = np.array([[.22, .24, .22], [.50, .58, .52], [.80, 1.0, .92], [.92, 1.25, 1.14]])[:, None]*np.ones((1, len(q), 1))*g.uniform(.86, 1.06)
+        k = np.array([[.20, .21, .20], [.46, .50, .47], [.74, .86, .81], [.95, 1.18, 1.10]])[:, None]*np.ones((1, len(q), 1))*g.uniform(.86, 1.06)
         for u in (1, -1):
-            sheet(M, rk.GILL, X+o*u*np.array([.045, .022, .010, .004])[:, None, None], np.stack([U[..., 1]*4., U[..., 0]*4.], -1), np.broadcast_to(o*u*.8-np.array([0, 0, .6]), X.shape), k)
+            sheet(M, rk.GILL, X+o*u*np.array([.045, .022, .010, .004])[:, None, None], np.stack([U[..., 1]*2., U[..., 0]*2.], -1), np.broadcast_to(o*u*.8-np.array([0, 0, .6]), X.shape), k)
 
 
 def threads(M, spots, seed=1, n=7, long=1.2):
@@ -219,11 +220,11 @@ def toad(M, at, r=.12, h=.22, lit=True, lean=(0, 0), n=8, seed=0, small=False):
     top = at+(lean[0], lean[1], h)
     tube(M, [at-(0, 0, .04), (at+top)/2+(lean[0]*.2, 0, 0), top], [r*.30, r*.22, r*.20], 3 if small else 5, FLESH, PALE*.9, tip=False)
     a = np.linspace(0, 2*math.pi, n+1)
-    q, z = np.array([0, .55, .92, 1., .60, .15]), np.array([.55, .46, .16, 0., .10, .06])*r*1.5
+    q, z = np.array([0, .42, .76, 1., .60, .15]), np.array([.62, .54, .32, -.02, .10, .06])*r*1.5
     X = np.stack([top[0]+q[:, None]*r*np.cos(a), top[1]+q[:, None]*r*np.sin(a), np.broadcast_to(top[2]+z[:, None], (6, n+1))], -1)
     N = unit(np.stack([q[:, None]*np.cos(a), q[:, None]*np.sin(a), np.broadcast_to(np.array([1, .9, .3, -.3, -1, -1])[:, None], (6, n+1))], -1))
     U = np.stack([np.broadcast_to(a/6.28, (6, n+1)), np.broadcast_to(q[:, None]*.3+seed*.17, (6, n+1))], -1)
-    sheet(M, GLOW if lit else CAP, X[:4], U[:4], N[:4], 1.)
+    sheet(M, GLOW if lit else CAP, X[:4], U[:4], N[:4], np.array([.62, .56, .42, .80])[:, None, None]*np.array([.82, 1., 1.])*np.ones((1, n+1, 1))*(.84+.05*(seed*7 % 5)))
     if not small:
         sheet(M, GLOW if lit else FLESH, X[3:], U[3:], N[3:], .8)
 
@@ -237,14 +238,14 @@ def bed(M, spots, seed=1, size=1., every=9):
             a, q = g.uniform(0, 6.28), w*math.sqrt(g.random())*.8
             cx, cy = x+q*math.cos(a), y+q*math.sin(a)
             R = size*g.uniform(.085, .15)
-            for i in range(int(g.integers(11, 18))):
-                b, d = i*2.4+g.uniform(-.3, .3), R*.98*math.sqrt(i)
+            for i in range(int(g.integers(16, 25))):
+                b, d = i*2.4+g.uniform(-.3, .3), R*.74*math.sqrt(i)
                 r = R*(1. if i == 0 else g.uniform(.50, .80) if i < 4 else g.uniform(.26, .52))
                 h = r*g.uniform(1.3, 2.3)*(1.35 if i == 0 else 1.)
-                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.22*d*math.cos(b), .22*d*math.sin(b)), 8 if i == 0 else 6 if i < 4 else 5, i+j*7, small=i >= 4)
+                toad(M, (cx+d*math.cos(b), cy+d*math.sin(b), z), r, h, True, (.22*d*math.cos(b), .22*d*math.sin(b)), 10 if i == 0 else 8 if i < 5 else 5, i+j*7, small=i >= 5)
 
 
-def twigs(M, spots, seed=1, n=9, long=.7, col=(1.5, 1.45, 1.35)):
+def twigs(M, spots, seed=1, n=9, long=.7, col=(1.0, .98, .92)):
     """Dead twigs and rootlets the threads have eaten white, tangled where they fell: (x, y, z)."""
     g = rk.rng(seed)
     for x, y, z in spots:
@@ -255,8 +256,8 @@ def twigs(M, spots, seed=1, n=9, long=.7, col=(1.5, 1.45, 1.35)):
             p = np.array([x, y, z])+d*g.uniform(0, .3)+e*g.uniform(-.2, .2)
             t = g.uniform(.006, .013)
             P = np.stack([p, p+d*l*.35+e*.05*l+(0, 0, .10*l), p+d*l*.7-e*.04*l+(0, 0, .16*l*g.random()), p+d*l+(0, 0, .02)])
-            tube(M, P, [t, t*.9, t*.6, t*.25], 4, rk.STRAND, np.array(col)*g.uniform(.6, 1.), tip=True)
+            tube(M, P, [t, t*.9, t*.6, t*.25], 4, FLESH, np.array(col)*g.uniform(.6, 1.), tip=True)
             for k in (1, 2):
                 for v in (-1, 1):
                     h = unit(d+e*v*g.uniform(.6, 1.3)+(0, 0, g.uniform(-.1, .5)))
-                    tube(M, [P[k], P[k]+h*l*.16, P[k]+h*l*.30-(0, 0, .02)], [t*.6, t*.4, t*.15], 3, rk.STRAND, np.array(col)*g.uniform(.6, 1.), tip=True)
+                    tube(M, [P[k], P[k]+h*l*.16, P[k]+h*l*.30-(0, 0, .02)], [t*.6, t*.4, t*.15], 3, FLESH, np.array(col)*g.uniform(.6, 1.), tip=True)

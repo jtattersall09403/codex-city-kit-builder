@@ -30,7 +30,7 @@ FLESH, CAP, GLOW, GILL = "SpoFlesh", "SpoCap", "SpoGlow", "SpoGill"
 RADII, STOREY, EIGHTH = (2.4, 3.6, 4.8), 3.2, math.pi/4
 LIVE, DEAD, STONE = np.array([1., .93, .82]), np.array([.98, 1.0, 1.04]), np.array([.80, .88, .92])
 
-mesh.TILE.update({MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., GILL: .5, LEAF: 1., MOSS: 1., WICK: 1.2, "RooIron": metal.METRES})
+mesh.TILE.update({MUD: 2.4, AMBER: 1.2, HEART: 2.4, HIDE: 1., FLESH: 2., CAP: 3., GLOW: 1., GILL: 1., LEAF: 1., MOSS: 1., WICK: 1.2, "RooIron": metal.METRES})
 WOOD = craft.Stock("RooWood", wood.rows(), wood.METRES)
 FIBRE = fibre.stock("RooFibre")
 IRON = craft.Stock("RooIron", metal.rows(0), metal.METRES, "iron", whole=metal.EDGED)          # the blades of tools and nothing else
@@ -47,7 +47,7 @@ LOOKS = {STRAND: dict(gloss=26, spec=.30, solid="wood"), SKIN: dict(gloss=34, sp
          WICK: dict(gloss=20, spec=.22, solid="wood"),
          "RooWood": dict(gloss=24, spec=.25, solid="wood"), "RooFibre": dict(gloss=14, spec=.14, cutout=True, two=True, solid="wood"), CLOTH: dict(gloss=12, spec=.10, cutout=True, two=True, solid="cloth"),
          "RooIron": dict(metal.LOOK), "RooGoods": dict(gloss=40, spec=.35), FLESH: dict(gloss=22, spec=.16, solid="wood"), CAP: dict(gloss=50, spec=.40, solid="wood"), GLOW: dict(gloss=60, spec=.4, glow=1.0, solid="wood"), GILL: dict(gloss=24, spec=.16, solid="wood")}
-SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048, "RooIron": 512, GILL: 512}
+SIZES = {STRAND: 2048, HEART: 2048, LEAF: 2048, "RooIron": 512, GILL: 1024}
 CUT = [k for k, v in LOOKS.items() if v.get("cutout")]
 
 

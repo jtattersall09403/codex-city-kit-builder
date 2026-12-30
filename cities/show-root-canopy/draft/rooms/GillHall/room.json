@@ -623,7 +623,29 @@
    "what": "the bedroom behind it"
   },
   {
-   "id": "show-root-canopy/afa1ff7c7af83a74",
+   "id": "show-root-canopy/b3ece7e4dce419b1",
+   "key": "ARGRcnHallCapsFar",
+   "mesh": "ARGRcnHallCapsFar",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "section": "show-root-canopy/GillHall",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "turn": 0.0,
+   "scale": 1,
+   "what": "what stands and hangs there, built with the room"
+  },
+  {
+   "id": "show-root-canopy/6827cf1fa7bde3be",
    "key": "ARGRcnHallThreads",
    "mesh": "ARGRcnHallThreads",
    "type": "STAT",
@@ -645,7 +667,7 @@
    "what": "what stands and hangs there, built with the room"
   },
   {
-   "id": "show-root-canopy/3c54fdaba0909aab",
+   "id": "show-root-canopy/715d547a5d0fec59",
    "key": "ARGRcnHallCaps",
    "mesh": "ARGRcnHallCaps",
    "type": "STAT",

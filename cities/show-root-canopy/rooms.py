@@ -130,6 +130,12 @@ def on_wall(b, a, z, out=.09):
 GUEST, FAMILY, MINDER = (.66, .67, .54), (.84, .70, .60), (.76, .70, .60)          # the withies of three households: the same outside and in
 
 
+def fur(r, M, berth, along=.3, seed=1, col=(.62, .46, .32), top=.31):
+    """A fur over the foot of a built berth's pallet; `along` metres from its middle."""
+    x, y, z, q = berth["position"]
+    hang.pelt(M, (x+along*math.cos(q), y+along*math.sin(q), z+top), q, berth["extent"][1]*.94, 1.1, .20, seed, col)
+
+
 def leaf_in(r, a, w=1.26):
     r.put("Leaf", (w/2, -a-.30, 0), math.pi, "the door")
 
@@ -292,7 +298,8 @@ def hung_guest():
     hang.pegs(M, W(.72, 1.85), W(.12, 1.85), 5, 6, .42)
     hang.charms(M, W(1.35, 2.3), W(.80, 2.3), 6, .5, 7)
     F = r.deco["HungGuestFit"] = mesh.Mesh()
-    trade.mat(F, (0, -.12, .002), 0., 1.25, 2.0, "green", 4, "brown")
+    fur(r, F, next(q for q in r.res if q["role"] == "berth"), -.38, 21, (.44, .38, .30))
+    trade.mat(F, (0, -.12, .002), 0., 1.25, 2.0, "green", 4, "brown", figure="straw")
     for i, (q, z) in enumerate(((2.62, 2.62), (2.86, 2.58), (1.68, 2.35), (1.46, 2.38), (.16, 2.62), (-.06, 2.55), (.34, 2.55), (3.62, 2.3), (3.80, 2.25))):
         hang.bunch(F, W(q, z, .13), kind=("HungBloom", "HungHackle", "HungFrond", "HungMoss")[i % 4])
     for q, z, rad, dye in ((2.98, 1.62, .20, "straw"), (3.17, 1.86, .15, "brown")):
@@ -323,7 +330,14 @@ def hung_family():
     hang.charms(M, W(3.15, 2.1), W(2.42, 2.0), 8, .55, 18)
     hang.tray(M, W(3.35, 1.8, .06), on_wall(b, 3.35, 1.7)[1], .23, "brown")
     F = r.deco["HungFamilyFit"] = mesh.Mesh()
-    trade.mat(F, (.05, -.15, .002), .06, 1.25, 1.9, "straw", 7, "red")
+    trade.mat(F, (.05, -.15, .002), .06, 1.25, 1.9, "straw", 7, "red", figure="brown")
+    for i, q_ in enumerate([q for q in r.res if q["role"] == "berth"]):
+        fur(r, F, q_, -.38, 31+i, ((.66, .48, .33), (.74, .60, .46))[i % 2])
+    p_, n_ = on_wall(b, 2.42, 1.55, .10)
+    e_ = np.cross((0, 0, 1.), n_)
+    trade.bow(F, [p_+(0, 0, .62)+n_*.02, p_+(0, 0, .3)+e_*.09, p_+e_*.13, p_-(0, 0, .3)+e_*.09, p_-(0, 0, .62)+n_*.02], n_, string=True)
+    p_, n_ = on_wall(b, 2.14, 1.72, .15)
+    hang.quiver(F, p_, np.cross((0, 0, 1.), n_)*-.5+(0, 0, 1.), n_, seed=3)
     p, n = on_wall(b, 1.98, 1.22, .10)
     trade.stretched(F, p, n, .46, .74, 4)
     for i, (q, z) in enumerate(((2.62, 2.22), (.30, 2.42), (-.10, 2.45), (.88, 2.45), (3.55, 2.3))):
@@ -519,7 +533,7 @@ def egg_gallery():
     r.add("Gallery", q.M, what="the passage between the rootlets")
     r.sol += solids_of(q.M)
     c = np.array([-2.75, 14.55, -.6])
-    n = road.chamber(3.9, 4.0, (-S+.08,), 24, rk.LIVE*np.array([.27, .23, .19]), out=4.6, roots=0, hair=30)
+    n = road.chamber(3.9, 4.0, (-S+.08,), 24, rk.LIVE*np.array([.17, .135, .105]), out=4.6, roots=0, hair=30)
     M = n.M
     roots.great(M, [(1.4, -5.2, .1), (2.1, -2.2, .35), (2.7, .6, .45), (1.7, 2.9, .6), (-.6, 3.9, 1.4), (-2.6, 3.4, 2.8)], [.6, .62, .66, .62, .55, .5], rk.LIVE*np.array([.72, .58, .44]), seed=26, strands=4, sides=14, moss=.1)
     eggs = ("King of the Murkmire.esp:1655ED", "King of the Murkmire.esp:1655EE", "King of the Murkmire.esp:1655EF", "King of the Murkmire.esp:1655EC")
@@ -527,20 +541,20 @@ def egg_gallery():
         gf.nest(M, (x, y, 0), rr, 30+i)
         for j in range(k):
             t = j*2*math.pi/k+i
-            r.stand(f"egg-{i}-{j}", eggs[(i+j) % 4], "an unhatched egg", np.array([x+rr*.36*math.cos(t), y+rr*.36*math.sin(t), .10+.22])+c, t, "it lies on its broad end in the moss")
+            r.stand(f"egg-{i}-{j}", eggs[(i+j) % 4], "an unhatched egg", np.array([x+rr*.36*math.cos(t), y+rr*.36*math.sin(t), .10+.13])+c, t, "it lies on its broad end in the moss")
         g_ = rk.rng(60+i)
         for j in range(24):          # stones and shells laid round each nest by its minder
             t = j*2*math.pi/24
-            hang.bead(M, (x+rr*1.42*math.cos(t), y+rr*1.42*math.sin(t), .04), g_.uniform(.05, .085), np.array([[1.5, 1.4, 1.25], [.9, .86, .80], [1.25, .95, .70]])[int(g_.integers(3))]*g_.uniform(.7, 1.), 1., .6)
+            trade.stone(M, (x+rr*(1.42+.1*math.sin(j*5))*math.cos(t), y+rr*(1.42+.1*math.sin(j*5))*math.sin(t), .02), g_.uniform(.045, .085), g_, np.array([[1.7, 1.6, 1.45], [1.1, 1.05, 1.], [1.5, 1.2, .95]])[int(g_.integers(3))])
     sap.pool(M, sap.blob(.15, -.95, .45, 6), .03)
     sap.drips(M, [(.9, 2.2, 2.4), (-1.5, 2.6, 2.4), (1.9, -.6, 2.4), (-2.2, -.6, 2.4), (.1, -.9, 2.4), (-.4, 1.2, 2.4)], 5, .9, .055)
     hang.creepers(M, lambda u, v: (n.skin((u*2-1)*math.pi, .05+v*.80), n.inward((u*2-1)*math.pi, .05+v*.80)), 40, 3, (.010, .045), rk.LIVE*np.array([.80, .70, .58]), 1., .9, .14)
     g3, ROOTS = rk.rng(303), mesh.Mesh()
-    for i in range(46):          # roots that came through the clay: each stands off it, bends of its own, forks, and goes on into the floor
+    for i in range(24):          # roots that came through the clay: each stands off it, bends of its own, forks, and goes on into the floor
         b_, w_ = g3.uniform(-3.1, 3.1), g3.uniform(-.34, .34)
         if abs((b_+S-.08+math.pi) % (2*math.pi)-math.pi) < .62 and i % 3:
             continue
-        t_ = np.linspace(0, 1, 15)
+        t_ = np.linspace(0, 1, 24)
         R_ = g3.uniform(.035, .13)*(1.5 if i % 7 == 0 else 1.)
         aa = b_+w_*t_+.07*np.sin(t_*g3.uniform(6, 11)+i)
         vv = np.clip(1-t_*1.02, .0, .98)*g3.uniform(.80, .97)
@@ -550,9 +564,9 @@ def egg_gallery():
         c_ = rk.LIVE*np.array([.86, .68, .50])*g3.uniform(.62, 1.1)
         rk.tube(ROOTS, P_, [R_*.8, R_, R_*.85, R_*1.15, R_*1.7], 9, rk.STRAND, c_, tip=False)
         for j in range(2):
-            k_ = int(g3.integers(3, 10))
+            k_ = int(g3.integers(4, 15))
             s_ = g3.choice([-1, 1])
-            m_ = 14-k_
+            m_ = 23-k_
             a2 = aa[k_]+s_*np.linspace(0, g3.uniform(.14, .38), m_)
             v2 = vv[k_:k_+m_]
             Q_ = n.skin(a2, v2)+n.inward(a2, v2)*(R_*.5+.03*np.sin(np.arange(m_)))[:, None]
@@ -587,9 +601,9 @@ def egg_gallery():
     trade.creel(F, F2(-2.75, .55), .20, .30, "moss", 5)
     r.sol += [axis_box(F2(-2.15, 1.75, .23), (.5, .5, .46)), axis_box(F2(-2.75, .55, .15), (.4, .4, .3))]
     g_ = rk.rng(77)
-    for i in range(70):          # river stones and pale shell that the bank holds between its roots
+    for i in range(150):          # river stones and pale shell that the bank holds between its roots
         u, v = g_.uniform(-3.1, 3.1), g_.uniform(.03, .62)
-        trade.stone(F, n.skin(u, v)+n.inward(u, v)*.02+c, g_.uniform(.03, .085), g_, (1.25, 1.12, .95))
+        trade.stone(F, n.skin(u, v)+n.inward(u, v)*.02+c, g_.uniform(.03, .11), g_, (1.25, 1.12, .95))
     for i in range(26):
         t = g_.uniform(0, 6.28)
         q_ = g_.uniform(2.6, 3.5)
@@ -597,6 +611,12 @@ def egg_gallery():
     M2 = mesh.Mesh()
     hang.creepers(M2, lambda u, v: (n.skin((u*2-1)*math.pi, .03+v*.86), n.inward((u*2-1)*math.pi, .03+v*.86)), 110, 41, (.005, .014), rk.LIVE*np.array([.74, .60, .46]), 1., .7, .22)
     F.add(M2, tuple(c), 0.)
+    for i in range(5):          # what has run from the pool and set
+        a_ = i*1.3+.4
+        sap.run(M, [(.15+.40*math.cos(a_), -.95+.40*math.sin(a_), .045), (.15+.6*math.cos(a_+.2), -.95+.6*math.sin(a_+.2), .02), (.15+.8*math.cos(a_+.1), -.95+.8*math.sin(a_+.1), .012)], .014, i)
+    HAIR = mesh.Mesh()
+    hang.rootlets(HAIR, lambda u, v: (n.skin((u*2-1)*math.pi, .02+v*.92), n.inward((u*2-1)*math.pi, .02+v*.92)), 82, 88, (.007, .020), .46, rk.LIVE*np.array([1.2, .88, .62]), .95, top=.74, across=.35)
+    r.deco["NestHair"] = mesh.Mesh().add(HAIR, tuple(c), 0.)
     r.deco["NestRoots"] = mesh.Mesh().add(ROOTS, tuple(c), 0.)
     hang.green(F, [F2(1.4, -5.2, .1), F2(2.1, -2.2, .35), F2(2.7, .6, .45), F2(1.7, 2.9, .6), F2(-.6, 3.9, 1.4)], .60, 60, 5, .55, ("mat", "mat", "mat", "fern"), .8, (.62, .72, .42))
     r.door("EggGallery", (0, 0, 0), 0., (0, 1.2, 0, 0.), False, "out to the bank", 2.6, 2.6)
@@ -649,7 +669,8 @@ def minder_lodge():
             k = -1 if (i+j) % 2 else 1
             rk.tube(M, [P[j], W(q+w*(1-z[j]/2.75)+k*.16, z[j]-.35, .05), W(q+w*(1-z[j]/2.75)+k*.24, z[j]-.8, .03)], [.04, .03, .010], 5, rk.STRAND, rk.LIVE*.8)
     F = r.deco["MinderLodgeFit"] = mesh.Mesh()
-    trade.mat(F, (-.05, -.25, .002), .0, 1.3, 2.1, "brown", 5, "red")
+    trade.mat(F, (-.05, -.25, .002), .0, 1.3, 2.1, "straw", 5, "red", figure="brown")
+    fur(r, F, next(q for q in r.res if q["role"] == "berth"), -.3, 41, (.52, .40, .30))
     p, _ = side(1, a)
     trade.creel(F, (p[0]*.84, p[1]*.84, 0), .24, .36, "moss", 5)
     q_ = side(7, a)[0]
@@ -857,9 +878,9 @@ def gill_hall():
         z = np.linspace(-.1, 5.0, 9)
         rk.tube(M, np.stack([x+.12*np.sin(z+i), y+.10*np.cos(z*1.3+i), z], 1), [.66, .40, .33, .37, .78], 20, rk.FLESH, fungus.PALE*.70, tip=False)
         M.hull(np.array([(x+.4*math.cos(t), y+.4*math.sin(t), v) for t in np.arange(8)*E8 for v in (0, 4.)]))
-        for j in range(5):
+        for j in range(1 if i == 3 else 0, 5):
             b = a+math.pi+(j*2.1-4.2)*.55
-            fungus.shelf(M, (x+.26*math.cos(b), y+.26*math.sin(b), .85+j*.52+.1*(i % 2)), b, .72-.07*j, .95-.09*j, 80+i*5+j, lit=(i+j) % 2 == 0, thick=.07, back=.14, top_=rk.FLESH)
+            fungus.shelf(M, (x+.26*math.cos(b), y+.26*math.sin(b), .85+j*.52+.1*(i % 2)), b, .72-.07*j, .95-.09*j, 80+i*5+j, lit=(i+j) % 2 == 0, thick=.13, back=.14, top_=rk.FLESH)
     for i, (u, v) in enumerate(((-.98, .34), (-2.6, .40), (2.5, .36), (.2, .42), (-.6, .30), (3.0, .5), (-2.1, .52), (.75, .30), (2.1, .54), (-3.0, .26))):          # brackets on the hall's own wall
         p = h.skin(u, v)
         fungus.shelf(M, p+(0, 0, 0), u+math.pi, .7+.12*(i % 3), 1.3, 95+i, lit=i % 3 == 0, thick=.2, top_=rk.FLESH)
@@ -870,7 +891,11 @@ def gill_hall():
     fungus.bed(X, [(3.9*math.cos(t_+.12), 3.9*math.sin(t_+.12), .42, .26), (3.9*math.cos(t_-.14), 3.9*math.sin(t_-.14), .42, .22), (3.2*math.cos(t_+.2), 3.2*math.sin(t_+.2), .02, .3)], 15, .8, 7)
     beds = [(-3.4, -.8, .02, .8), (1.0, -3.6, .02, .8), (3.8, 1.2, .02, .7), (-1.6, 3.6, .02, .9), (.3, .5, .02, .45), (-2.0, -3.4, .02, .6), (3.4, -2.2, .02, .6), (-3.9, 1.0, .02, .7), (-3.6, 2.2, .02, .6), (.4, 4.1, .02, .7), (4.0, -.5, .02, .6)]
     beds += [(2.9*math.cos(i*S+.35)+.62*math.cos(q), 2.9*math.sin(i*S+.35)+.62*math.sin(q), .02, .38) for i in range(4) for q in (i*S+.35+math.pi,)]          # and round the foot of each pillar
-    fungus.bed(X, beds, 5, 1.2, 10)
+    fungus.bed(X, beds[:7], 5, 1.15, 13)
+    X2 = r.deco["HallCapsFar"] = mesh.Mesh()
+    X3 = mesh.Mesh()
+    fungus.bed(X3, beds[7:], 6, 1.15, 13)
+    X2.add(X3, tuple(c), 0.)
     V = r.deco['HallThreads'] = mesh.Mesh()
     r.add("HallWay", q.M, what="the way in, sawn open")
     hang.stained(M, (rk.FLESH,), .55, 6, low=0., foot=1.2)
@@ -880,7 +905,7 @@ def gill_hall():
         r.stand(f"pick-{i}", held("jungle bog beacon ing")[0], "a glowing cap ripe for picking", np.array([x, y, .02])+c, i*1.1, "an ingredient, free to whoever dares the hall")
     U_ = mesh.Mesh()
     fungus.threads(U_, [(x, y, .02) for x, y, *_ in beds]+[(2.7, 2.6, .02), (-2.6, 1.4, .02)], 6, 8, 1.3)
-    fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 4, .75)
+    fungus.twigs(U_, [(x+.5*math.cos(i*1.9), y+.5*math.sin(i*1.9), .02) for i, (x, y, *_) in enumerate(beds)], 9, 7, .8)
     V.add(U_, tuple(c), 0.)
     s_ = fungus.shut(2.7, 2.7, True, 5)
     r.add("ShutDoor", s_, e-de*.2, 1.2-S, "a doorway that had healed, sawn through")

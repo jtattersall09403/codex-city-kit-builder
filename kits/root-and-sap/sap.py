@@ -41,12 +41,15 @@ def pool(M, ring, z=0., seed=1, lip=True):
         X = np.stack([np.concatenate([P+d*(w*k)[:, None], (z+v+.012*np.sin(9*a+ph[2])*(v > 0))[:, None]], 1) for k, v in zip(o, h)])
         N = unit(np.stack([np.concatenate([d*k, np.full((n, 1), 1.)], 1) for k in (.2, .4, .0, -.7, -.9)]))
         sheet(M, rk.MUD, X, X[..., :2]/2.4, N, np.array([.85, .80, .72, .50, .34])[:, None, None]*np.array([1., .86, .66])*np.ones((1, n, 1)))
-    q = np.array([1.02, .93, .60, .30, .0])
-    X = np.stack([np.concatenate([c+(P-c)*k, np.full((n, 1), z+v)], 1) for k, v in zip(q, (.016, .010, .012, .014, .014))])
-    X[1:, :, 2] += .006*np.sin(X[1:, :, 0]*4+seed)*np.sin(X[1:, :, 1]*3.1)
+    q = np.array([1.05, 1.03, .96, .86, .55, .25, .0])          # thick sap swells over its own edge, lobe by lobe
+    lob = 1+.045*np.sin(11*a+ph[1])+.03*np.sin(19*a+ph[2])
+    X = np.stack([np.concatenate([c+(P-c)*(k*lob if k > .8 else np.full(n, k))[:, None], np.full((n, 1), z+v)], 1) for k, v in zip(q, (.0, .022, .042, .046, .040, .038, .038))])
+    X[4:, :, 2] += .006*np.sin(X[4:, :, 0]*4+seed)*np.sin(X[4:, :, 1]*3.1)
     N = np.broadcast_to((0, 0, 1.), X.shape).copy()
-    N[0, :, :2] = -.6*unit(P-c)
-    c_ = np.repeat(np.repeat(np.array([.24, .46, .70, .78, .80])[:, None], n, 1)[..., None], 3, -1)
+    N[0, :, :2] = 1.6*unit(P-c)
+    N[1, :, :2] = .9*unit(P-c)
+    N[2, :, :2] = .35*unit(P-c)
+    c_ = np.repeat(np.repeat(np.array([.30, .42, .62, .72, .78, .80, .80])[:, None], n, 1)[..., None], 3, -1)
     sheet(M, AMBER, X, X[..., :2]/1.2, unit(N), c_)
 
 

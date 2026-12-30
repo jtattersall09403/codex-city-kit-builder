@@ -244,8 +244,9 @@ def creel(M, at, r=.22, h=.62, fill="staves", seed=1, col=(1., .92, .75), solid=
         M.hull(np.array([at+(r*math.cos(b), r*math.sin(b), zz) for b in np.arange(8)*math.pi/4 for zz in (0, h)]))
 
 
-def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5):
-    """Woven in breadths across its length, its sides bound over cord, its ends left loose; it lies as a mat that is walked on lies."""
+def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5, figure=None):
+    """Woven in breadths across its length, its sides bound over cord, its ends left loose; it lies as a mat that is walked on lies. figure: a second dye, woven
+    in as nested lozenges, strand by strand."""
     g = rk.rng(seed)
     at = np.asarray(at, float)
     f, o = np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([-math.sin(yaw), math.cos(yaw), 0])
@@ -254,7 +255,19 @@ def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5):
     ph = g.uniform(0, 6, 4)
     lift = lambda a, b: .010+.006*np.clip(np.sin(a*3.1+ph[0])*np.sin(b*4+ph[1]), 0, 1)+.022*np.clip(abs(a)/(l/2)-.86, 0, 1)/.14*np.clip(np.sin(b*3+ph[2]), 0, 1)
     v = lambda a, b: .92+.12*np.sin(a*2.3+ph[3])*np.sin(b*3.7+ph[0])-.26*worn*np.exp(-(b/(w*.28))**2)*np.clip(np.sin(a*1.1+ph[1])*.5+.6, 0, 1)
-    for j in range(n):
+    if figure:          # each step of the figure is a strand of its own, over or under
+        c = .036
+        nx, ny = round(l/c), round(w/c)
+        ax, ay = np.arange(nx)-nx/2+.5, np.arange(ny)-ny/2+.5
+        v0, v1 = strand.rise(FIBRE, "mat")
+        for j, b in enumerate(ay):
+            t = np.repeat(ax, 2)+np.tile([-.5, .5], nx)
+            k = np.repeat((abs(((ax+9) % 18)-9)+abs(((b+9) % 18)-9)) % 6 < 3, 2)
+            k = k if abs(b) < ny/2-2 else np.full(2*nx, abs(b) < ny/2-1)
+            C = np.where(k[:, None], np.array(DYE[figure]), np.array(DYE[dye]))*v(t*c, b*c)[:, None]*g.uniform(.86, 1.08)
+            X = np.stack([at+f*(t*c)[:, None]+o*((b+q)*c)+UP*(lift(t*c, (b+q)*c)+.003*(k-.5))[:, None] for q in (-.5, .5)])
+            strand.sheet(M, FIBRE.mat, X, np.stack([np.stack([t*c/FIBRE.metres]*2), np.stack([0*t+v0+(v1-v0)*(j % 11)/12, 0*t+v0+(v1-v0)*(j % 11+1)/12])], -1), np.broadcast_to(UP, X.shape), np.stack([C, C]))
+    for j in range(0 if figure else n):
         y = -w/2+np.linspace(j, j+1, 4)*w/n
         A, B = np.meshgrid(x, y)
         P = at+f*A[..., None]+o*B[..., None]+UP*lift(A, B)[..., None]
@@ -267,7 +280,7 @@ def mat(M, at, yaw=0., w=1.1, l=1.8, dye="straw", seed=1, hem="brown", worn=.5):
         for y in np.arange(-w/2+.02, w/2, .034):
             e = at+f*k*l/2+o*y+UP*(float(lift(k*l/2, y))+.002)
             d = f*k*g.uniform(.05, .11)+o*g.uniform(-.025, .025)
-            rk.wand(M, [e-f*k*.02, e+d-UP*(e[2]-at[2]-.005)], [.006, .003], row="reed", sides=3, col=np.array(DYE[dye])*g.uniform(.7, 1.1))
+            hang.straw(M, [e-f*k*.02+UP*.004, e+d-UP*(e[2]-at[2]-.012)], [.014, .007], np.array(DYE[dye])*g.uniform(1., 1.5))
 
 
 def stretched(M, p, out, w=.72, h=1.0, seed=1, col=(.98, .74, .50), lean=.0):

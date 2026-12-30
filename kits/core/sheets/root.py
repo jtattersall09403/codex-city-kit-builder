@@ -257,19 +257,22 @@ def flesh(N=1024, metres=2., seed=101):
     return C, h, shine, metres
 
 
-def gill(N=512, metres=.5, seed=131, n=34):
-    """The under side of a fungus: thin leaves of flesh side by side, running along v from stem to rim, deep and dark between. It gives no light of its own: what is lit under a cap is its rim."""
+def gill(N=1024, metres=1., seed=131, n=17):
+    """The under side of a fungus and the gills that hang in one: thin pale flesh with veins that run up it (along v), wander, and fork toward the rim, and soft folds between."""
     s = (N, N)
     yy, xx = np.mgrid[0:N, 0:N].astype("f4")/N
     g = np.random.default_rng(seed)
-    w = xx*n+.10*noise(seed, 1, 5, 1.6, stretch=5., shape=s)
-    i, q = np.floor(w).astype(int) % n, abs((w % 1)*2-1)
-    short = (i % 2 == 1)*ease(np.sin(yy*2*math.pi+g.uniform(0, 6, n)[i]), -.3, .6)          # a short one between two long ones, coming and going
-    blade = np.clip(1-q*1.25, 0, 1)**.7*(1-.65*short)
-    fib, mid = noise(seed+1, 5, 200, .8, stretch=8., shape=s), noise(seed+2, 1, 8, 1.4, shape=s)
-    tone = g.uniform(.82, 1.12, n)[i]
-    C = mix(lin(34, 44, 46), lin(172, 184, 180), blade)*(tone*(1+.10*fib+.08*mid))[..., None]
-    return np.clip(C, 0, 1).astype("f4"), (.0065*blade+.0003*fib).astype("f4"), np.full(s, .16, "f4"), metres
+    bend = .55*noise(seed, 1, 5, 1.6, stretch=2.5, shape=s)+.16*noise(seed+3, 4, 24, 1.2, stretch=2., shape=s)
+    q = abs(((xx*n+bend) % 1)*2-1)          # the long veins
+    p = abs(((xx*n*2+bend*2.6+.5*np.sin(yy*2*math.pi)) % 1)*2-1)          # finer ones that leave them and come back
+    vein = np.exp(-(1-q)**2/.012)
+    fine = np.exp(-(1-p)**2/.010)*ease(noise(seed+4, 1, 7, 1.4, stretch=2., shape=s), -.3, .8)
+    fold = .5+.5*np.cos(q*math.pi)
+    fib, mid = noise(seed+1, 8, 260, .8, stretch=8., shape=s), noise(seed+2, 1, 8, 1.4, shape=s)
+    C = mix(lin(84, 92, 90), lin(136, 144, 138), .35+.65*fold)*(1+.08*fib+.16*mid)[..., None]
+    C = mix(C, lin(206, 212, 200), np.clip(vein*.75+fine*.45, 0, 1))
+    h = .0030*fold+.0045*vein+.0022*fine+.0004*fib
+    return np.clip(C, 0, 1).astype("f4"), h.astype("f4"), np.full(s, .20, "f4"), metres
 
 
 def cap(N=1024, metres=3., seed=111):

@@ -118,7 +118,10 @@ def outside():
     P.put("Boat", 14.6, -20.2, -.20, .4, "a boat of one log's boards", works.boat(5.2, 1.3, .5, rk.WOOD, "smooth", rk.FIBRE, seed=4))
     c = works.canopy(3.6, 3., rk.DYES, "amber", rk.WOOD, rk.FIBRE, posts="pole", hem="raw", seed=3)
     P.put("Shade", 7.6, -11.4, None, .5, "hides laced over the smoking floor", c)
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-12, -19, 14, 4), 4200, 91, keep=lambda x, y: math.hypot(x-4.2, y+13.2) > 2.2 and abs(x-1.5) > .8)):
+        P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("Hearth", 4.2, -13.2, None, .2, "a ring of clay and root for the fire", hearth())
+    P.stand("pot", "Skyrim.esm:0318FA", "a cooking pot", (4.2, -13.2, float(g(4.2, -13.2))+.55), .3, "it hangs from the bar over the fire, black with use")
     P.fire("smoke", "cook", (4.2, -13.2, float(g(4.2, -13.2))+.13), .8)
     for i, (x, y, z) in enumerate(((-2.9, -5.6, DECK+2.25), (3.3, -5.5, DECK+2.25), (12.6, 1.8, 7.0), (-14.6, 5.9, 8.4), (8.0, -16.2, 2.9))):
         P.put("LampArm", x, y, z, [2.6, .5, -2.4, -1.9, .7][i], "a bent withy for a lamp", lamp_arm() if i == 0 else None)
@@ -197,6 +200,18 @@ def hearth():
     X = np.stack([q[:, None]*.78*(1+.04*np.sin(5*a))*np.cos(a), q[:, None]*.78*(1+.04*np.sin(5*a))*np.sin(a), np.broadcast_to(z[:, None], (6, 21))+.02*np.sin(7*a)], -1)
     N = rk.unit(np.stack([np.array([1, .8, 0, -.6, -.6, 0])[:, None]*np.cos(a), np.array([1, .8, 0, -.6, -.6, 0])[:, None]*np.sin(a), np.broadcast_to(np.array([.2, .6, 1, .6, .7, 1])[:, None], (6, 21))], -1))
     rk.sheet(M, rk.MUD, X, X[..., :2]/1.2, N, np.array([.6, .9, 1.1, .7, .28, .15])[:, None]*np.array([1.1, .95, .8]))
+    import trade
+    g = rk.rng(12)
+    for i in range(17):          # river stones let into the clay, embers, and charred ends laid to the middle
+        t = i*2*math.pi/17
+        trade.stone(M, (.86*math.cos(t), .86*math.sin(t), .25), g.uniform(.10, .17), g, np.array([.95, .92, .88])*g.uniform(.6, 1.))
+    for i in range(40):
+        t, q_ = g.uniform(0, 6.28), .5*math.sqrt(g.random())
+        trade.stone(M, (q_*math.cos(t), q_*math.sin(t), .13), g.uniform(.03, .07), g, np.array([.30, .27, .25])*g.uniform(.5, 1.6))
+    for i in range(6):
+        t = i*1.05+.3
+        rk.tube(M, [(.62*math.cos(t), .62*math.sin(t), .24), (.10*math.cos(t), .10*math.sin(t), .20+.02*i)], [.055, .04], 7, rk.HEART, np.array([.45, .36, .30])*g.uniform(.5, 1.1), tip=True)
+    rk.wand(M, [(0, 0, 1.56), (.01, 0, 1.10), (0, 0, .92)], .010, row="rope", sides=4, col=.7)
     for k in (-1, 1):          # two forked poles and the bar a pot hangs from
         decks.pole(M, (k*1.02, 0, -.5), (k*.98, 0, 1.55), .055, .7, 6)
         rk.tube(M, [(k*.98, 0, 1.42), (k*1.0, .10, 1.62), (k*1.0, .16, 1.76)], [.04, .03], 5, rk.STRAND, rk.LIVE*.7)

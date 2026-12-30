@@ -1,1 +1,38 @@
-[]
+[
+ {
+  "id": "crown-village-pot",
+  "form": "Skyrim.esm:0318FA",
+  "want": "a cooking pot",
+  "at": [
+   294.0,
+   -924.0,
+   80.5
+  ],
+  "turn": -0.3,
+  "why": "it hangs from the bar over the fire, black with use"
+ },
+ {
+  "id": "tapped-root-pot",
+  "form": "Skyrim.esm:0318FA",
+  "want": "a cooking pot",
+  "at": [
+   15862.0,
+   -308.0,
+   73.7
+  ],
+  "turn": -0.3,
+  "why": "it hangs from the bar over the fire, black with use"
+ },
+ {
+  "id": "egg-bank-pot",
+  "form": "Skyrim.esm:0318FA",
+  "want": "a cooking pot",
+  "at": [
+   546.0,
+   15652.0,
+   77.1
+  ],
+  "turn": -0.3,
+  "why": "it hangs from the bar over the fire, black with use"
+ }
+]

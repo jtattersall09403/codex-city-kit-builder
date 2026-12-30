@@ -75,7 +75,7 @@ def mobile(M, at, n=5, long=.6, r=.13, seed=1):
 
 
 def hammock(M, a, b, wide=.85, sag=.42, seed=1, dye="straw", blanket=None):
-    """Cord netted and slung; its net is drawn as a mat, its two ends gathered to a ring."""
+    """Cord netted and slung: every mesh of it is open, its two ends gathered to a ring."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     f = unit((b-a)*(1, 1, 0))
     s = np.array([-f[1], f[0], 0])
@@ -86,8 +86,16 @@ def hammock(M, a, b, wide=.85, sag=.42, seed=1, dye="straw", blanket=None):
     N = unit(np.cross(np.gradient(X, axis=0), np.gradient(X, axis=1)))
     N = np.where(N[..., 2:] < 0, -N, N)
     along = np.broadcast_to(t[None]*np.linalg.norm(b-a), (7, 11))
-    for k in (1, -1):
-        strand.weave(M, (X+(0, 0, k*.006)).swapaxes(0, 1), (N*k).swapaxes(0, 1), FIBRE, along, np.array(DYE[dye])*(1. if k > 0 else .7))
+    from scipy.ndimage import map_coordinates
+    m = max(9, round(np.linalg.norm(b-a)*.66/.14))
+    at = lambda T, W: np.stack([map_coordinates(X[..., i], [np.clip(T, 0, 1)*10, (np.clip(W, -1, 1)+1)*3], order=1) for i in range(3)], -1)
+    for k in (1, -1):          # cords laid both ways across it, knotted where they cross
+        for j in range(-6, m+1):
+            q = np.linspace(0, 6, 7)
+            T, W = (j+q)/m, k*(q/3-1)
+            on = (T >= 0) & (T <= 1)
+            if on.sum() > 1:
+                rk.wand(M, at(T[on], W[on])+(0, 0, .004*k), .0062, row="rope", sides=3, col=np.array(DYE[dye])*1.15)
     for e, i in ((a, 0), (b, -1)):
         for j in range(7):
             rk.wand(M, [e, X[i, j]], .006, row="rope", sides=3, col=.8)
@@ -204,6 +212,45 @@ def shavings(M, at, r=.5, n=46, seed=1, high=.10, col=(1.95, 1.62, 1.16)):
             sheet(M, HEART, X, U, N*u, np.array(col)*g.uniform(.62, 1.05)*(1. if u < 0 else .72))
 
 
+def straw(M, P, w, col=1., row="thatch", up=(0, 0, 1.)):
+    """A flat blade along P, `w` wide, that lies on something and is lit from over it. A round one this thin is shaded as if it were buried, and reads as a black needle."""
+    P, up = np.asarray(P, float), np.asarray(up, float)
+    e = unit(np.gradient(P, axis=0))
+    o = unit(np.cross(up, e)+1e-9)*np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, np.size(w)), np.atleast_1d(w))[:, None]/2
+    v0, v1 = strand.rise(FIBRE, row)
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]/FIBRE.metres+P[0, 0]*.37
+    k = (P[0, 1]*7.3) % .7
+    X = np.stack([P-o, P+o])
+    sheet(M, FIBRE.mat, X, np.stack([np.stack([s, s]), np.stack([0*s+v0+(v1-v0)*k, 0*s+v0+(v1-v0)*(k+.25)])], -1), np.broadcast_to(up, X.shape), col)
+
+
+def rootlets(M, face, n=60, seed=1, r=(.004, .013), long=1.2, col=LIVE, fall=.75, forks=4, off=.02, top=.97, across=1.):
+    """Fine roots that come through a wall of clay, wander, fork and fork again. face(u, v) of 0 to 1 gives (a point, the way out of the wall); v is up it.
+    fall: 1 they all make for the floor, 0 any way. top: they stop there, under where a vault closes; across: how far u carries, small where u is a whole round wall. This, and stones between, is what a cut bank is made of: thick roots alone read as poles."""
+    g = rk.rng(seed)
+
+    def one(u, v, a, l, t, deep):
+        m = 12 if deep == 0 else 7
+        q = np.linspace(0, 1, m)
+        b = a+np.cumsum(g.normal(0, .42, m))
+        U = u+np.r_[0, np.cumsum(np.cos(b[1:]))]*l/m*across
+        V = v+np.r_[0, np.cumsum(np.sin(b[1:]))]*l/m
+        U, V = np.clip(U, .003, .997), np.clip(V, .003, top)
+        h = off*(.6+1.6*np.sin(q*g.uniform(3, 8)+u*40)**2)+t
+        X = []
+        for i in range(m):
+            p, o = face(U[i], V[i])
+            X.append(np.asarray(p, float)+np.asarray(o, float)*h[i])
+        rk.wand(M, np.array(X), [t, t*.75, t*.25], None, "bark", 4 if deep == 0 else 3, np.asarray(col)*g.uniform(.65, 1.25))
+        if deep < 2:
+            for k in range(forks if deep == 0 else 1):
+                i = int(g.integers(1, m-1))
+                one(U[i], V[i], b[i]+g.choice([-1, 1])*g.uniform(.5, 1.1), l*g.uniform(.30, .55), t*.6, deep+1)
+    for _ in range(n):
+        a = -math.pi/2 if g.random() < fall else g.uniform(0, 6.28)
+        one(g.uniform(.01, .99), g.uniform(.25, 1.)*top, a+g.normal(0, .45), long*g.uniform(.5, 1.2), g.uniform(*r), 0)
+
+
 def litter(M, at, r=1., n=40, seed=1, col=(1., .95, .7), long=(.10, .30)):
     g = rk.rng(seed)
     at = np.asarray(at, float)
@@ -211,7 +258,8 @@ def litter(M, at, r=1., n=40, seed=1, col=(1., .95, .7), long=(.10, .30)):
         a, q, t = g.uniform(0, 6.28), r*math.sqrt(g.random()), g.uniform(0, 6.28)
         c = at+(q*math.cos(a), q*math.sin(a), .007)
         d = np.array([math.cos(t), math.sin(t), 0])*g.uniform(*long)/2
-        rk.wand(M, [c-d, c+(d[1]*.2, -d[0]*.2, .006), c+d], [.005, .006, .003], row="reed", sides=3, col=np.array(col)*g.uniform(.6, 1.15))
+        z = .004+.010*g.random()
+        straw(M, [c-d+(0, 0, z), c+(d[1]*g.uniform(-.35, .35), -d[0]*g.uniform(-.35, .35), z+.008), c+d+(0, 0, z*.6)], [.009, .013, .006], np.array(col)*g.uniform(.95, 1.75))
 
 
 def zigzag(M, a, b, z0, z1, dyes=("green", "straw", "black", "straw"), step=.075, n=6, seed=1, frame=True):
@@ -478,3 +526,106 @@ def undergrowth(M, ground, spots, seed=1, tint=(.80, .95, .66), size=1., keep=No
                     t = h+k*1.57+g.uniform(-.3, .3)
                     d = np.array([math.cos(t), math.sin(t), 0])
                     rk.card(M, p-up*.05, np.cross(d, up)*S*.42, d*S*.46+up*S*.38, "fern", c, out=unit(up+d*.4), both=True)
+
+
+def tuft(M, p, h=.3, n=6, g=None, col=(.62, .80, .36), up=(0, 0, 1.), spread=.55, w=.02):
+    """Grass, sedge or reed from one foot: blades that rise together and fall outward."""
+    p, up = np.asarray(p, float), unit(np.asarray(up, float))
+    a = unit(np.cross(up, (.31, .95, .1)))
+    b = np.cross(up, a)
+    t0 = g.uniform(0, 6.28)
+    for i in range(n):
+        t = t0+i*2.4
+        d = a*math.cos(t)+b*math.sin(t)
+        l, s = h*g.uniform(.6, 1.15), spread*g.uniform(.3, 1.2)
+        q = p+d*.03*(i % 3)
+        straw(M, [q-up*.03, q+up*l*.62+d*l*s*.30, q+up*l*(1-.35*s)+d*l*s], [w, w*.8, w*.12], np.asarray(col)*g.uniform(.6, 1.25), up=unit(up+d*.45))
+
+
+def pad(M, p, r, g, col=(.34, .56, .26)):
+    """A lily's leaf on the water, notched, its rim a little up."""
+    t = np.linspace(.12, 2*math.pi-.12, 11)+g.uniform(0, 6.28)
+    q = np.array([.06, .6, 1.])
+    X = np.stack([p[0]+q[:, None]*r*np.cos(t), p[1]+q[:, None]*r*np.sin(t), np.broadcast_to(p[2]+np.array([.004, .006, .020])[:, None], (3, 11))+.006*np.sin(t*3)*q[:, None]], -1)
+    sheet(M, rk.FLESH, X, np.stack([np.broadcast_to(q[:, None]*r, (3, 11)), np.broadcast_to(t*.25, (3, 11))], -1), np.broadcast_to((0, 0, 1.), X.shape), np.array([.7, 1., .82])[:, None, None]*np.ones((1, 11, 1))*np.asarray(col)*g.uniform(.7, 1.2))
+
+
+def margin(ground, box, n=1500, seed=1, keep=None, tall=1.5):
+    """What grows where land meets water, and thins out up the bank: (reeds and lily leaves, grass and fallen blades), two models. box: x0, y0, x1, y1; the water stands at 0.
+    Growth stands in stands: where one reed is there are twenty."""
+    from lite import mesh
+    g, R, G_ = rk.rng(seed), mesh.Mesh(), mesh.Mesh()
+    ph = g.uniform(0, 6.28, 4)
+    thick = lambda x, y: .5+.5*math.sin(x*.9+ph[0]+1.3*math.sin(y*.5))*math.sin(y*.8+ph[1]+math.sin(x*.4+ph[2]))
+    for _ in range(n):
+        x, y = g.uniform(box[0], box[2]), g.uniform(box[1], box[3])
+        z, k = float(ground(x, y)), thick(x, y)
+        if keep and not keep(x, y):
+            continue
+        if -.62 < z < .04 and g.random() < k*1.1:
+            tuft(R, (x, y, z), tall*g.uniform(.6, 1.1)+max(0, -z), 7, g, (.60, .88, .40) if g.random() < .75 else (1., .86, .55), spread=.24, w=.030)
+        elif -1.3 < z < -.30 and k > .55 and g.random() < .5:
+            for i in range(int(g.integers(3, 8))):
+                pad(R, (x+g.normal(0, .5), y+g.normal(0, .5), .006), g.uniform(.10, .24), g)
+        elif z >= .04 and g.random() < k*(1. if z < .5 else .55):
+            tuft(G_, (x, y, z), g.uniform(.14, .38), 9, g, (.52, .80, .32) if g.random() < .8 else (1., .88, .58), spread=.8, w=.026)
+            if g.random() < .5:
+                a = g.uniform(0, 6.28)
+                d = np.array([math.cos(a), math.sin(a), 0])*g.uniform(.06, .16)
+                q = np.array([x+g.normal(0, .4), y+g.normal(0, .4), 0])
+                q[2] = float(ground(q[0], q[1]))+.012
+                straw(G_, [q-d, q+(0, 0, .012), q+d], [.012, .016, .008], np.array([1.2, .92, .58])*g.uniform(.6, 1.1))
+    return R, G_
+
+
+def pelt(M, at, yaw, w=.95, l=1.15, drop=.24, seed=1, col=(.62, .46, .32), n=3600):
+    """A fur thrown over a bed or a bench: at, the middle of the top it lies on; its front edge, the way `yaw` turns +y, hangs `drop` down. Hair by hair, paler down its back.
+    It is part of the bed, too heavy for a bag."""
+    g = rk.rng(seed)
+    at = np.asarray(at, float)
+    f, e, up = np.array([-math.sin(yaw), math.cos(yaw), 0]), np.array([math.cos(yaw), math.sin(yaw), 0]), np.array([0, 0, 1.])
+    ph = g.uniform(0, 6.28, 4)
+    U, V = np.meshgrid(np.linspace(-1, 1, 11), np.linspace(0, 1, 12))
+
+    def face(u, v):          # v from the wall to the hem
+        edge = 1+.10*np.sin(u*5+ph[0])+.07*np.sin(u*11+ph[1])          # the skin's own outline: legs and flanks
+        s = v*(w+drop)*edge
+        out = np.minimum(s, w)-w/2
+        d = np.clip(s-w, 0, None)
+        h = .030+.022*np.sin(u*4+ph[2])*np.sin(v*7+ph[3])-.05*np.clip(abs(out)/(w/2)-.75, 0, 1)
+        side = u*l/2*(1+.10*np.sin(v*6+ph[1])+.12*np.clip(np.sin(v*math.pi*2+1.2), 0, 1))
+        return at+e*side[..., None]+f*(out+.05*np.clip(d/.1, 0, 1))[..., None]+up*(h-d)[..., None]
+    X = face(U, V)
+    N = unit(np.cross(np.gradient(X, axis=1), np.gradient(X, axis=0)))
+    N = np.where((N@(up+f*.6))[..., None] < 0, -N, N)
+    tone = lambda u, v: np.clip(.62+.75*np.exp(-(u/.22)**2)*(1-.4*v)+.16*np.sin(u*9+v*5+ph[0]), .4, 1.5)
+    v0, v1 = strand.rise(FIBRE, "thatch")
+    sheet(M, FIBRE.mat, X, np.stack([V*.6, v0+(v1-v0)*(U*.5+.5)], -1), N, (tone(U, V)*.8)[..., None]*np.asarray(col))
+    for _ in range(n):
+        u, v = g.uniform(-1, 1), g.uniform(0, 1)
+        i, j = (u+1)*5, v*11
+        a, b = min(int(j), 10), min(int(i), 9)
+        o = N[a, b]
+        p = face(np.array(u), np.array(v))
+        d = unit(face(np.array(np.clip(u+.06*np.sign(u)+g.normal(0, .05), -1.2, 1.2)), np.array(min(v+.07, 1.1)))-p)
+        q = g.uniform(.035, .065)
+        straw(M, [p-o*.004, p+d*q+o*.009], [.022, .004], np.clip(np.asarray(col)*tone(u, v)*g.uniform(.86, 1.16), 0, 1), up=o)
+
+
+def quiver(M, p, axis, out, long=.62, r=.055, n=7, seed=1):
+    """A hide case of arrows hung on a wall, part of it: p its middle."""
+    g = rk.rng(seed)
+    p, T = np.asarray(p, float), unit(np.asarray(axis, float))
+    P = [p-T*long/2, p-T*long*.3, p+T*long*.1, p+T*long/2]
+    tube(M, P, [r*.75, r*.95, r, r*1.12], 10, STRAND, np.array([.62, .36, .22]), tip=False)
+    for q in (-.36, -.02, .44):
+        bound(M, p+T*long*q, T, r*1.05, 3, .008, np.array([.95, .78, .52]), 9)
+    a = unit(np.cross(T, out))
+    for i in range(n):
+        o = a*r*.62*math.cos(i*2.4)*math.sqrt(i/n)+np.asarray(out, float)*r*.62*math.sin(i*2.4)*math.sqrt(i/n)
+        e = p+T*(long*.5+g.uniform(.10, .17))+o*1.3
+        rk.wand(M, [p+T*long*.42+o, e], .0045, row="reed", sides=3, col=.95)
+        for k in range(3):          # three vanes of feather
+            b = unit(a*math.cos(k*2.1)+np.asarray(out, float)*math.sin(k*2.1))
+            straw(M, [e-T*.075+b*.010, e-T*.035+b*.013, e-T*.004+b*.009], [.018, .022, .010], np.array([.8, .74, .62])*g.uniform(.5, 1.2), up=unit(np.cross(T, b)))
+    rk.wand(M, [p-T*long*.36+a*r, p+a*(r+.10)+T*.1, p+T*long*.44+a*r], .008, row="rope", sides=3, col=.6)

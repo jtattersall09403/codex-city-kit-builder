@@ -49,7 +49,13 @@ def outside():
     N_ = [np.asarray(p[3]).reshape(-1, 3) for p in M.parts[rk.CAP]]
     V_, N_ = np.concatenate(V_), np.concatenate(N_)
     up_ = np.flatnonzero((N_[:, 2] > .55) & (V_[:, 2] > 12.))
-    for i in g_.choice(up_, 150):          # turf, fern and moss that have seeded on its back
+    TF = mesh.Mesh()
+    for i in g_.choice(up_, 1100):          # grass that has seeded on its back, thickest on its crown and along its shoulder
+        p_ = V_[i]+rk.unit(np.cross(N_[i], (.3, 1., 0)))*g_.uniform(-.25, .25)
+        if math.sin(p_[0]*.9)*math.sin(p_[1]*.7+1)+.25*(p_[2]-14.) > g_.uniform(-.5, .5):
+            hang.tuft(TF, p_, g_.uniform(.14, .42), 7, g_, (.48, .72, .28), up=rk.unit(N_[i]+(0, 0, .6)), spread=.7, w=.03)
+    P.put("CapTurf", 0, 0, 0, 0, "grass on the great cap", TF, True)
+    for i in g_.choice(up_, 60):          # turf, fern and moss that have seeded on its back
         a_, S_ = g_.uniform(0, 6.28), g_.uniform(.5, 1.25)
         d_ = np.array([math.cos(a_), math.sin(a_), 0])
         if i % 3:
@@ -58,6 +64,8 @@ def outside():
             for q_ in range(3):
                 e_ = np.array([math.cos(a_+q_*2.1), math.sin(a_+q_*2.1), 0])
                 rk.card(M, V_[i]-(0, 0, .05), np.cross(e_, (0, 0, 1.))*S_*.5, e_*S_*.45+(0, 0, S_*.6), "fern", np.array((.72, .84, .46))*g_.uniform(.6, 1.05), out=rk.unit(e_*.4+(0, 0, 1.)), both=True)
+    for k_, m_ in zip(("Reeds", "Sward"), hang.margin(g, (-14, -15, 15, 8), 4200, 91, keep=lambda x, y: math.hypot(x, y) > 3.6 and abs(x) > 1.3)):
+        P.put(k_, 0, 0, 0, 0, "what grows at the water's edge", m_, True)
     P.put("GreatCap", 0, 0, 0, 0, "the greatest of the three, its stem sawn into rooms", M, True)
     P.door("GillHall", d0, what="a doorway sawn open again in a bulge of new flesh", leaf=None)
     P.door("StemLodging", d1, what="the boatmen's door, half way up the stem")

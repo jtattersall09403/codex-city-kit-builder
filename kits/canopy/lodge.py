@@ -118,6 +118,26 @@ class Lodge:
         M.hull(np.array([s.roof(u, t, k) for u in (0, 1) for t in (.45, 1.) for k in (-1, 1)]))
         return M
 
+    def fringe(s, n=2300, course=.44):
+        """The loose ends of the sedge at the lip of every course, blade by blade: a model of its own over `outside`."""
+        M, g = mesh.Mesh(), rk.rng(s.seed*17+3)
+        for side in (-1, 1):
+            T = np.linspace(0, 1, 41)
+            arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(s.roof(.5, T, side), axis=0), axis=1))]
+            k = max(2, round(arc[-1]/course))
+            lips = np.interp(np.arange(k)/k*arc[-1], arc, T)
+            for i in range(n//2):
+                t = float(lips[int(g.integers(k))])
+                u = g.uniform(.005, .995)
+                p, q = s.roof(u, min(1., t+.05), side, .16), s.roof(u, t, side, .13)
+                e = unit(q-p)
+                o = unit(np.cross(e, (1., 0, 0))*-side)
+                o = o if o[2] > 0 else -o
+                l = g.uniform(.12, .30)
+                x = np.array([g.uniform(-.07, .07), 0, 0])
+                hang.straw(M, [q-e*.06, q+e*l*.5+o*.03+x*.4, q+e*l-(0, 0, .05*g.random())+o*g.uniform(-.02, .07)+x], [.024, .018, .005], np.minimum(SEDGE*g.uniform(.75, 1.25), 1), up=unit(o+(0, 0, .3)))
+        return M
+
     def poles(s, M, out=0., inside=False):
         n = max(4, round(s.l/1.25)+1)
         for i in range(n):
