@@ -5,7 +5,7 @@
     hang.coat('scraped', AMBER)                 # on a peg; the wall is y = 0, z over the floor
 Ceiling things hang down from z = 0. Wall things have their back at y = 0 and look to -y. Floor things stand on z = 0. Sizes in metres."""
 import weave
-import fit
+import fittings
 import sculpt
 from sheets import hung as dried
 from stock import *  # noqa: F403
@@ -782,12 +782,12 @@ def bale(w=.8, d=.5, h=.45, seed=0):
 
 def hoist(l=2.2, drop=1.0, seed=0):
     """A strapped beam with a sheave, a chain and a hook: the beam along x at z = 0."""
-    return fit.hoist(l, drop, seed)
+    return fittings.hoist(l, drop, seed)
 
 
 def niche(w=.62, h=1.05, up=1.05, seed=0, empty=False):
     """A stone niche out of a drowned villa, a hollow of brick in cut stone, built against a wall with its back at y = 0, its sill at z = up: an old vase on it."""
-    m = fit.niche(w, h, up, seed=seed)
+    m = fittings.niche(w, h, up, seed=seed)
     if not empty:
         m.add(pot("jar", .15, seed+4), (0, -.13, up+.01))
     return m
@@ -804,7 +804,7 @@ def tally(w=.7, h=.95, up=1.45, seed=0):
         craft.member(m, (s*w/2, -.035, up-h/2-.03), (s*w/2, -.035, up+h/2+.03), .055, .06, WOOD, "beam0", up=(0, -1, 0), arris=.008, seed=seed+s)
         craft.member(m, (-w/2-.05, -.040, up+s*h/2), (w/2+.05, -.040, up+s*h/2), .055, .06, WOOD, "beam0", up=(0, -1, 0), arris=.008, seed=seed+s+3)
         for t in (-1, 1):
-            craft.pin(m, (s*w/2, -.02, up+t*h/2), (s*w/2, -.076, up+t*h/2), .010, fit.IRON, "worn", heads=(False, True))
+            craft.pin(m, (s*w/2, -.02, up+t*h/2), (s*w/2, -.076, up+t*h/2), .010, fittings.IRON, "worn", heads=(False, True))
 
     def chalk(a, b, t=.004, k=1.):
         a, b = V(a[0], -.052, a[1]), V(b[0], -.052, b[1])
@@ -1062,12 +1062,12 @@ def locker(l=1.6, d=.5, h=.45, seed=0, row="rose", back=True, who=None):
         for k in (-1, 1):
             craft.member(m, (x+k*e/4, -d/2+.035, .10), (x+k*e/4, -d/2+.035, h-.07), e/2-.006, .03, wd, works.BOARDS[(i*2+k) % len(works.BOARDS)], up=(0, -1, 0), arris=.005, col=1., seed=i*2+k)
         for z in (.14, h-.12):
-            craft.member(m, (x-e*.48, -d/2+.012, z), (x-e*.02, -d/2+.012, z), .010, .035, IRON, "strap", up=(0, 0, 1), arris=0, col=fit.RUST)
+            craft.member(m, (x-e*.48, -d/2+.012, z), (x-e*.02, -d/2+.012, z), .010, .035, IRON, "strap", up=(0, 0, 1), arris=0, col=fittings.RUST)
         craft.rope(m, [V(x+e*.30, -d/2+.01, h*.62), V(x+e*.34, -d/2-.035, h*.52), V(x+e*.38, -d/2+.01, h*.62)], .009, REED, sides=5, tail=False)
         c = np.array(dye)*(.92+.12*(i % 2))
-        m.add(fit.pad(l/n-.03, d-.03, .13, c, (3, 2), seed+i), V(x, 0, h))
+        m.add(fittings.pad(l/n-.03, d-.03, .13, c, (3, 2), seed+i), V(x, 0, h))
         if back:
-            b = fit.pad(l/n-.05, .34, .10, c*.95, (3, 2), seed+i+7)
+            b = fittings.pad(l/n-.05, .34, .10, c*.95, (3, 2), seed+i+7)
             for k, L in b.parts.items():          # stood on edge against the wall
                 b.parts[k] = [(np.stack([P[..., 0], d/2-P[..., 2], h+.115+.17+P[..., 1]], -1), U, C, np.stack([N_[..., 0], -N_[..., 2], N_[..., 1]], -1)) for P, U, C, N_ in L]
             m.add(b, V(x, 0, 0))
@@ -1076,8 +1076,8 @@ def locker(l=1.6, d=.5, h=.45, seed=0, row="rose", back=True, who=None):
 
 
 def stove(w=1.0, d=.62, h=.72, pipe=2.4, bend=(0., .0), seed=0, brick="SrBrick"):
-    """A brick stove with an iron plate and a fire mouth at -y, its pipe going up to z = pipe and off by `bend`. `fires`: the coals. fit.stove says how it is laid."""
-    return fit.stove(w, d, h, pipe, bend, seed, brick)
+    """A brick stove with an iron plate and a fire mouth at -y, its pipe going up to z = pipe and off by `bend`. `fires`: the coals. fittings.stove says how it is laid."""
+    return fittings.stove(w, d, h, pipe, bend, seed, brick)
 
 
 def kettle(r=.13):

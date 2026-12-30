@@ -1,9 +1,9 @@
 """Fittings of brick, iron, wood and cord that are looked at from a step away: a stove and its pipe, a niche, a hoist, a padded seat, a carpet, a net thrown down, a catch under it, a packed crate.
 hang.py gives the older names to some of them.
 
-    fit.pipe(m, [(0, 0, 1), (0, 0, 2), (0, .4, 2.4)], .085)       # sheet iron in lengths, a gored elbow at each bend
-    fit.carpet(1.3, 2.0)                                            # knotted in steps, fringed, lying on z = 0
-    fit.netheap(1.0, .7, .35)                                       # a wet net where it was dropped, its head-rope and corks
+    fittings.pipe(m, [(0, 0, 1), (0, 0, 2), (0, .4, 2.4)], .085)       # sheet iron in lengths, a gored elbow at each bend
+    fittings.carpet(1.3, 2.0)                                            # knotted in steps, fringed, lying on z = 0
+    fittings.netheap(1.0, .7, .35)                                       # a wet net where it was dropped, its head-rope and corks
 All metres; what stands does so on z = 0, what is on a wall has its back at y = 0 and looks to -y."""
 import mason
 from stock import *  # noqa: F403
@@ -230,7 +230,7 @@ def kettle(m, at, r=.13, yaw=0.):
 
 def hearth(w=1.30, d=.86, h=.80, low=.40, pipe_=2.68, bend=(0., .0), seed=0, through=None, pots=True):
     """A ship's open hearth of brick: a low bed of coals in front, kerbed with stone, a kettle over it on an iron trivet; behind it a ledge as high as `h` for the pots, where the pipe goes up; under the bed a
-    hole with split wood in it. Poker and tongs lean at its end. Faces -y, its back at +d/2. `fires`: the coals. through: as fit.stove."""
+    hole with split wood in it. Poker and tongs lean at its end. Faces -y, its back at +d/2. `fires`: the coals. through: as fittings.stove."""
     m = Mesh()
     R = chance(("hearth", seed))
     y0, ym, y1 = -d/2, -d/2+d*.56, d/2          # front, the foot of the ledge, the back

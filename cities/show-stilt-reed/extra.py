@@ -4,7 +4,7 @@ import math
 import base  # noqa: F401
 from base import *  # noqa: F403
 import hang
-import fit
+import fittings
 import mason
 
 
@@ -45,7 +45,7 @@ def weir(s, g):
         s.put(f"Y_TrapHung{i}", hung, (x, -6.66, z+.62), a*.2, f"an eel trap hung over the rail {i}")
     # what they need by the door of the high house
     s.put("Y_PostTools", lambda: hang.tools(.8, 12, ("mallet", "adze", "awl")), (.72, .94, 4.6+1.72), 0, "tools on the high house's wall")
-    s.put("Y_PostHank", lambda: base.many([lambda m: [fit.rope_hank(m, V(0, -.05, 0), .15, .60, 7, .016, 1., 2), fit.rope_hank(m, V(.42, -.05, -.06), .12, .48, 6, .013, .8, 3)]]), (2.65, .94, 4.6+1.75), 0, "lines on their pegs")
+    s.put("Y_PostHank", lambda: base.many([lambda m: [fittings.rope_hank(m, V(0, -.05, 0), .15, .60, 7, .016, 1., 2), fittings.rope_hank(m, V(.42, -.05, -.06), .12, .48, 6, .013, .8, 3)]]), (2.65, .94, 4.6+1.75), 0, "lines on their pegs")
     s.put("Y_PostTrap", lambda: base.many([lambda m, k=k: m.add(riverside.creel((.58, .48)[k], (.21, .18)[k], k+30, .62), (.46*k, 0, 0)) for k in range(2)]), (.25, .62, 4.6), .2, "creels against the wall")
     for i, (x, y, h) in enumerate(((-3.35, -6.75, .30), (4.1, -5.7, .26), (9.2, -5.4, .30), (13.0, -5.6, .24), (-8.9, -9.3, .22), (-5.3, -9.7, .26), (6.6, -3.0, .30), (10.4, -3.6, .24))):
         s.plant("lily", (x, y, .045), h, "it drifts in and stays among the piles", i*1.7)
@@ -180,8 +180,8 @@ def steps(s, g):
     s.put("Y_Moored", moored, (0, 0, 0), 0, "mooring lines")
     s.put("Y_JarsRose", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, "ware0", (.95, .80, .88)[k], .30, seed=k+23), (.62*k, .06*(k % 2), 0)) for k in range(2)]), (-12.0, -.75, ZR), 0, "the merchant's oil jars at the end of her deck")
     s.put("Y_NetRose", lambda: water.net([(-1.5, 0, 0), (1.5, 0, 0), (1.3, .15, -1.7), (-1.2, .15, -1.5)], sag=.12, cell=.26, r=.013, seed=5), (-10.6, -1.42, ZR+.95), 0, "a net over her rail")
-    s.put("Y_CasesLow", lambda: fit.cases([(0, 0, 0, .1, (.68, .50, .46)), (.02, .02, .48, -.1, (.6, .46, .38))], 21), (10.25, -8.95, ZL), .2, "cases on the water boards")
-    s.put("Y_NetLow", lambda: fit.netheap(1.2, .85, .38, 7, .15, 7, r=.010), (8.7, -8.3, ZL), 1., "a net on the water boards")
+    s.put("Y_CasesLow", lambda: fittings.cases([(0, 0, 0, .1, (.68, .50, .46)), (.02, .02, .48, -.1, (.6, .46, .38))], 21), (10.25, -8.95, ZL), .2, "cases on the water boards")
+    s.put("Y_NetLow", lambda: fittings.netheap(1.2, .85, .38, 7, .15, 7, r=.010), (8.7, -8.3, ZL), 1., "a net on the water boards")
     s.put("Y_StepsW", lambda: frame.stair(2.4, 2.6, 3.0, COAST, "", seed=14), (10.6, -12.2, ZL-2.4), math.pi/2, "steps from the water boards down into the water")
     def treads():          # closed boards under each tread: the flight is seen from the water
         m = Mesh()
@@ -234,10 +234,10 @@ def harbour(s, g):
     s.put("Y_RigNet", lambda: water.net([(-3.5, 0, 0), (3.5, 0, -.5), (3.0, -.5, -2.3), (-2.9, -.6, -2.0)], sag=.9, cell=.34, r=.030, seed=10), (16.4, .9, g(16.4, 1.1)+5.6), -.13, "a hauling net hung up between the masts")
     for i, x in enumerate((1.5, 3.5)):
         s.put("Y_AwnQuayB", lambda: works.canopy(2.7, 1.7, DYES, "sail", WOOD, REED, high=2.5, bury=.02), (X0+BAYW*x+2.4 if i else X0+BAYW+2.75, -1.25, QZ), 0, f"an awning over a store's door {i}")
-    s.put("Y_CasesW", lambda: fit.cases([(0, 0, 0, 0, (1.0, .62, .55)), (1.06, .04, 0, .1, (.85, .6, .5)), (.45, 0, .57, -.08, (.9, .55, .45))], 9), (-12.6, -.55, QZ), 0, "cases for the store")
-    s.put("Y_CasesW2", lambda: fit.cases([(0, 0, 0, 0, (.95, .62, .60)), (.98, .02, 0, -.05, (.8, .58, .48))], 15), (-6.9, -.52, QZ), 0, "cases by the last door")
+    s.put("Y_CasesW", lambda: fittings.cases([(0, 0, 0, 0, (1.0, .62, .55)), (1.06, .04, 0, .1, (.85, .6, .5)), (.45, 0, .57, -.08, (.9, .55, .45))], 9), (-12.6, -.55, QZ), 0, "cases for the store")
+    s.put("Y_CasesW2", lambda: fittings.cases([(0, 0, 0, 0, (.95, .62, .60)), (.98, .02, 0, -.05, (.8, .58, .48))], 15), (-6.9, -.52, QZ), 0, "cases by the last door")
     s.put("Y_JarsW", lambda: base.many([lambda m, k=k: m.add(wares.jar(hang.GOODS, ("ware0", "ware1")[k % 2], .74-.10*(k % 2), .25, lid=WOOD, seed=k+13), ((0, .55, .28)[k], (0, .05, -.45)[k], 0)) for k in range(3)]), (-3.9, -.55, QZ), 0, "oil jars, sealed")
-    s.put("Y_NetW", lambda: fit.netheap(1.3, .8, .40, 6, .16, 7, r=.010), (-8.2, -.85, QZ), .1, "a net on the landing")
+    s.put("Y_NetW", lambda: fittings.netheap(1.3, .8, .40, 6, .16, 7, r=.010), (-8.2, -.85, QZ), .1, "a net on the landing")
     s.put("Y_BarrelQ", lambda: wares.barrel("salt", WOOD, hang.GOODS, hang.IRON, seed=5), (-14.9, -.75, QZ), 0, "a barrel on the landing")
     s.put("Y_BarrelQ", None, (-14.2, -.60, QZ), 1.1, "a second barrel")
     s.put("Y_BalesW", lambda: base.many([lambda m, k=k: m.add(hang.bale(.8, .5, .44, k+11), ((0, .88, .42)[k], 0, (0, 0, .45)[k]), .05*k) for k in range(3)]), (-9.4, -.62, QZ), 0, "bales for the hoist")
@@ -254,25 +254,25 @@ def harbour(s, g):
     def flue(x, y, z, high, r, k):          # a pipe that comes out through her side and stands up past her keel, in her own measure
         def make():
             m = Mesh()
-            fit.collar(m, (x, y+.02, z), r, hang.V(0, 1, .45), r+.10, (.74, .72, .70))
+            fittings.collar(m, (x, y+.02, z), r, hang.V(0, 1, .45), r+.10, (.74, .72, .70))
             o = V(x, y+.42, z+.02)
-            fit.pipe(m, [(x, y-.15, z), o, V(x, y+.42, high)], r, .5, (.70, .76, .80), seed=k, sheet=(mason.STONE, "all"))
+            fittings.pipe(m, [(x, y-.15, z), o, V(x, y+.42, high)], r, .5, (.70, .76, .80), seed=k, sheet=(mason.STONE, "all"))
             t = V(x, y+.42, high)
-            craft.turned(m, t+Z*.10, Z, [(0, r*2.), (.02, r*2.1), (.17, r*.45), (.18, .003)], hang.IRON, "plate", 12, fit.RUST)
+            craft.turned(m, t+Z*.10, Z, [(0, r*2.), (.02, r*2.1), (.17, r*.45), (.18, .003)], hang.IRON, "plate", 12, fittings.RUST)
             for a in (.3, 2.4, 4.5):
                 craft.rope(m, [t+V(r*.9*math.cos(a), r*.9*math.sin(a), -.05), t+V(r*1.5*math.cos(a), r*1.5*math.sin(a), .12)], .012, hang.IRON, "bar", sides=4, tail=False)
             for h in (.42, .72):          # stays back to her planks
                 q = V(x, y+.42, z+(3.2-z)*h)
-                craft.member(m, q, V(x, y-.55*h, z+(3.2-z)*h), .03, .05, hang.IRON, "strap", arris=0, col=fit.RUST)
+                craft.member(m, q, V(x, y-.55*h, z+(3.2-z)*h), .03, .05, hang.IRON, "strap", arris=0, col=fittings.RUST)
             return m
         return make
     HT = harbour_.HTURN
     s.put("Y_Pipe", flue(1.26, 1.86, 2.42, 4.75, .15, 0), harbour_.HULLAT, HT, "the galley's pipe, out through her side")
     s.put("Y_Pipe2", flue(4.32, 1.16, 2.22, 4.05, .12, 1), harbour_.HULLAT, HT, "a second pipe, from the bow end")
-    s.put("Y_Furled", lambda: fit.furled(5.4, .20, 3), (12.4+.10*8.2*math.cos(.5)+.2*math.sin(.5), 1.6+.10*8.2*math.sin(.5)-.2*math.cos(.5), g(12.4, 1.6)+8.13), .5, "a seine rolled up on the yard")
+    s.put("Y_Furled", lambda: fittings.furled(5.4, .20, 3), (12.4+.10*8.2*math.cos(.5)+.2*math.sin(.5), 1.6+.10*8.2*math.sin(.5)-.2*math.cos(.5), g(12.4, 1.6)+8.13), .5, "a seine rolled up on the yard")
     for i, (x, y, a) in enumerate(((11.2, 1.7, .4), (16.0, -2.4, 1.9), (13.6, -6.6, 3.0))):
-        s.put("Y_NetHeap", lambda: fit.netheap(2.1, 1.5, .62, 4, .17, 9, (1., .90, .70), .015, folds=8., rough=.16), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
-    s.put("Y_CasesE", lambda: fit.cases([(0, 0, 0, .1, (1.1, .7, .6)), (1.2, .1, 0, -.2, (.9, .65, .55)), (.5, .05, .62, .05, (.9, .6, .5)), (-1.0, .3, 0, .6, (.8, .6, .5))], 3), (17.2, 1.8, g(17.2, 1.8)-.02), .35, "cases off the last lighter")
+        s.put("Y_NetHeap", lambda: fittings.netheap(2.1, 1.5, .62, 4, .17, 9, (1., .90, .70), .015, folds=8., rough=.16), (x, y, g(x, y)-.03), a, f"a seine thrown down to dry {i}")
+    s.put("Y_CasesE", lambda: fittings.cases([(0, 0, 0, .1, (1.1, .7, .6)), (1.2, .1, 0, -.2, (.9, .65, .55)), (.5, .05, .62, .05, (.9, .6, .5)), (-1.0, .3, 0, .6, (.8, .6, .5))], 3), (17.2, 1.8, g(17.2, 1.8)-.02), .35, "cases off the last lighter")
     s.put("Y_Slip2", lambda: ship.slip(7.0, 2.3, 1.75, 3), (6.9, -3.7, -.52), .40, "the slip up to the house: beams, planks and stakes")
     s.put("Y_Weed3", lambda: base.many([lambda m: mason.weed(m, (.5, -.02), (BAYW-.5, -.02), .22, 34, .34, 3)]), (X0+BAYW*2, 0, 0), 0, "weed at the tide's edge")
     for i in (3, 4):
@@ -289,7 +289,7 @@ def harbour(s, g):
     for i, (x, y, t) in enumerate(((-1.7, 2.2, 1.2), (-1.3, 4.0, 1.4), (-.9, 6.0, 1.2), (8.6, -7.2, 1.2), (8.9, -10.4, 1.3), (9.0, .9, 1.))):
         s.plant(("leafy", "reed", "leafy", "reed", "reed", "reed")[i], (x, y, max(g(x, y), -.5)-.03), t, "the bank grows over", i*1.7)
     for i, (x, y, k, a) in enumerate(((-1.35, 1.0, 1.25, .4), (9.9, -7.0, .9, 1.9), (10.3, -13.4, 1.15, 3.1), (9.7, 5.4, 1., 4.4))):          # the bank's own growth, where the tide has washed the mud from it
-        s.put(f"Y_Props{i}", lambda i=i, k=k: fit.proproots(8+i % 3, 1.45*k, 1.35*k, i+5), (x, y, max(g(x, y), -.75)-.05), a, f"mangrove roots at the water's edge {i}")
+        s.put(f"Y_Props{i}", lambda i=i, k=k: fittings.proproots(8+i % 3, 1.45*k, 1.35*k, i+5), (x, y, max(g(x, y), -.75)-.05), a, f"mangrove roots at the water's edge {i}")
     for i, (x, y) in enumerate(((13.6, -9.9), (17.6, 3.4), (12.9, 8.2))):
         s.put(f"Y_Stake{i % 2}", lambda i=i: bone.totem(2.3+.3*(i % 2), .19, SOUL, "stake", i+3), (x, y, g(x, y)-.1), i*1.3, f"a carved post on the shore {i}")
     s.put("Y_WashE", lambda: hang.washing(4.2, 8, 41), (11.2, 2.6, 2.9), .5, "washing between the masts")

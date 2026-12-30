@@ -3,7 +3,7 @@ import math
 
 import base  # noqa: F401
 from base import *  # noqa: F403
-import fit
+import fittings
 import hang
 import weave
 import mason
@@ -61,7 +61,7 @@ class D:
         """Rope made up and hung on a peg of its own."""
         def make():
             m = Mesh()
-            fit.rope_hank(m, V(0, -.055, 0), r, long, n, t, col, seed)
+            fittings.rope_hank(m, V(0, -.055, 0), r, long, n, t, col, seed)
             craft.pin(m, V(0, .02, -.005), V(0, -.13, .02), .014, WOOD, "beam0", heads=(False, True), head=1.15)
             craft.turned(m, V(0, .01, -.005), (0, -1, .17), [(0, .016), (.13, .013), (.14, .004)], WOOD, "beam0", sides=7, col=.8)
             return m
@@ -266,7 +266,7 @@ def HutHigh(r):
     d("Gaffs", lambda: hang.gaffs(5, 1.15, 1.9, 4), (0, R-.10, 0), N, "eel rakes and hooked poles, tied in the rail")
     d("SnailBowl", lambda: gear.bowl(.15, .11, None, 6), (-.66, 1.22, 0), 0, "a bowl")
     d.lay("snails", (-.66, 1.22, .06), 0., .22, .22, "kitchen", ["snail meat", "snail meat#2"], "snails for the watch", amount="full")
-    d("BoxB", lambda: fit.case(.52, .34, .27, 8, False, .85), (1.66, -.02, 0), P2, "a box under his bed")
+    d("BoxB", lambda: fittings.case(.52, .34, .27, 8, False, .85), (1.66, -.02, 0), P2, "a box under his bed")
     d("Drum", lambda: hang.drum(.23, .50, 2), (1.02, 1.66, 0), .3, "the drum that wakes the lower hut")
     d.lay("spears", (0., 1.98, 0), 0., 1.25, .42, "tools", ["King of the Murkmire.esp:1C1C5F", "King of the Murkmire.esp:1AD5D1"], "a guard's bone spear, and a pot")
     for i, (a, z, row) in enumerate(((62, 1.72, "scraped"), (63, .98, "scale"), (118, 1.66, "croc"))):
@@ -467,7 +467,7 @@ def RoseHouse(r):
     def roll():
         m = Mesh()
         for (x, y), l, rad, lean, k in (((0, -.13), 1.40, .105, (.05, .06), 0), ((.21, -.14), 1.12, .080, (-.03, .06), 1)):
-            t = fit.rolled(l, rad, seed=k, field=(.54, .17, .14) if k == 0 else (.22, .30, .36))
+            t = fittings.rolled(l, rad, seed=k, field=(.54, .17, .14) if k == 0 else (.22, .30, .36))
             f, u, v = craft.frame((0, 0, 0), (*lean, 1.))
             M = np.array([u, np.cross(f, u), f])
             for g, L in t.parts.items():
@@ -475,18 +475,18 @@ def RoseHouse(r):
                     m.tris(g, P @ M+V(x, y, .02), U, C, None if N_ is None else N_ @ M)
         return m
     d("Rolls", roll, (1.88, 2.42, 0), N, "carpets, rolled")
-    d("Crate", lambda: fit.packed(.62, .46, .32, 2), (-1.70, -.36, 0), -P2, "a crate with straw in it, and jars out of a villa")
-    d("Trunk", lambda: base.many([lambda m: [m.add(fit.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52]))), fit.amphora(m, (-.24, .06, .50), Z, .40, .105, (.86, .60, .44), 11), fit.amphora(m, (.10, .06, .50), Z, .29, .092, (.56, .74, .64), 10), [craft.rope(m, [V(x+q*math.cos(a), .06+q*math.sin(a), .514+z) for a in np.linspace(0, math.tau, 13)], .014, REED, sides=5, tail=False, col=(.95, .84, .62)) for x, q, z in ((-.24, .062, 0), (-.24, .066, .024), (.10, .056, 0))]]]), (-1.70, -1.31, 0), W, "a strapped chest she cannot open, and two jars that came with it")
-    d("MatRug", lambda: fit.carpet(1.35, 1.95, 3), (-.52, -.95, 0), .06, "the carpet a buyer stands on")
+    d("Crate", lambda: fittings.packed(.62, .46, .32, 2), (-1.70, -.36, 0), -P2, "a crate with straw in it, and jars out of a villa")
+    d("Trunk", lambda: base.many([lambda m: [m.add(fittings.trunk(.80, .50, .50, 4, col=np.array([.88, .70, .52]))), fittings.amphora(m, (-.24, .06, .50), Z, .40, .105, (.86, .60, .44), 11), fittings.amphora(m, (.10, .06, .50), Z, .29, .092, (.56, .74, .64), 10), [craft.rope(m, [V(x+q*math.cos(a), .06+q*math.sin(a), .514+z) for a in np.linspace(0, math.tau, 13)], .014, REED, sides=5, tail=False, col=(.95, .84, .62)) for x, q, z in ((-.24, .062, 0), (-.24, .066, .024), (.10, .056, 0))]]]), (-1.70, -1.31, 0), W, "a strapped chest she cannot open, and two jars that came with it")
+    d("MatRug", lambda: fittings.carpet(1.35, 1.95, 3), (-.52, -.95, 0), .06, "the carpet a buyer stands on")
 
     def frame_():          # two posts and the beam they carry, kneed and plated: they hold the bed over the shop
         m = Mesh()
         for x in (-1, 1):
             craft.member(m, (x*1.875, 0, 0), (x*1.875, 0, 2.42), .15, .15, WOOD, "beam0", arris=.018, col=.80, seed=x+3)
             craft.member(m, (x*1.875, 0, .05), (x*1.875, 0, .0501+.06), .19, .19, WOOD, "beam1", arris=.012, col=.75)
-            fit.brace(m, (x*1.80, 0, 1.72), (x*1.30, 0, 2.30), (0, 1, 0), .11, curve=.10, col=.82)
-            craft.hoop(m, (x*1.875, 0, 1.55), (0, 0, 1), .155, .155, .05, hang.IRON, "strap", col=fit.RUST)
-            fit.web(m, (x*1.79, .03, 2.30), (-x, 0, 0), (0, 0, -1), .26, x)
+            fittings.brace(m, (x*1.80, 0, 1.72), (x*1.30, 0, 2.30), (0, 1, 0), .11, curve=.10, col=.82)
+            craft.hoop(m, (x*1.875, 0, 1.55), (0, 0, 1), .155, .155, .05, hang.IRON, "strap", col=fittings.RUST)
+            fittings.web(m, (x*1.79, .03, 2.30), (-x, 0, 0), (0, 0, -1), .26, x)
         craft.member(m, (-1.95, 0, 2.38), (1.95, 0, 2.38), .15, .17, WOOD, "beam0", arris=.018, col=.80, seed=9)
         for x in (-.9, -.2, .55):          # forged hooks along it
             craft.rope(m, [V(x, -.02, 2.30), V(x, -.02, 2.20), V(x, -.05, 2.16), V(x, -.085, 2.18), V(x, -.09, 2.21)], .007, hang.IRON, "bar", sides=5, tail=False)
@@ -529,25 +529,25 @@ def Vault(r):
 
     def catch():
         m = gear.table(1.9, .55, .60, ARCHON, "hatch")
-        m.add(fit.catch(1.0, .46, .15, 5, 35), (.22, 0, .625))
+        m.add(fittings.catch(1.0, .46, .15, 5, 35), (.22, 0, .625))
         m.add(hang.coil(.21, 5, .021, 3), (-.66, 0, .625))
         return m
     d("Catch", catch, (1.72, -2.10, 0), E, "this morning's shell under its net")
-    d("NetHeap", lambda: fit.netheap(1.25, .84, .20, 5, .082, 9, (.66, .60, .47), .0045), (1.40, -.60, 0), .9, "a wet net where it was dropped")
+    d("NetHeap", lambda: fittings.netheap(1.25, .84, .20, 5, .082, 9, (.66, .60, .47), .0045), (1.40, -.60, 0), .9, "a wet net where it was dropped")
     d("CoilF", lambda: hang.coil(.30, 5, .024), (1.05, -3.35, 0), 0, "a cable")
     d.lamp("LampA", ARCHON, (-.28, -1.95, 2.93), .62)
     d.lamp("LampB", ARCHON, (.55, .84, 2.44), .20)
 
     def rail():          # an iron rail on hangers under the second rib
         m = Mesh()
-        craft.rope(m, [V(x, 0, 2.44) for x in np.linspace(-1.72, 1.72, 9)], .017, hang.IRON, "bar", sides=7, tail=False, col=fit.RUST)
+        craft.rope(m, [V(x, 0, 2.44) for x in np.linspace(-1.72, 1.72, 9)], .017, hang.IRON, "bar", sides=7, tail=False, col=fittings.RUST)
         for x in (-1.0, 0, 1.0):
             z = 1.7+1.3*math.sqrt(max(0, 1-(x/2.1)**2))-.12
-            craft.rope(m, [V(x, 0, 2.44), V(x, 0, z)], .012, hang.IRON, "bar", sides=6, tail=False, col=fit.RUST)
-            craft.turned(m, (x, 0, z-.02), Z, [(0, .02), (.004, .055), (.02, .055), (.022, .02)], hang.IRON, "plate", 10, fit.RUST)
+            craft.rope(m, [V(x, 0, 2.44), V(x, 0, z)], .012, hang.IRON, "bar", sides=6, tail=False, col=fittings.RUST)
+            craft.turned(m, (x, 0, z-.02), Z, [(0, .02), (.004, .055), (.02, .055), (.022, .02)], hang.IRON, "plate", 10, fittings.RUST)
             craft.turned(m, (x-.022, 0, 2.44), (1, 0, 0), [(0, .017), (.002, .030), (.042, .030), (.044, .017)], hang.IRON, "worn", 8, .8)
         for x in (-1, 1):
-            craft.turned(m, (x*1.71, 0, 2.44), (x, 0, 0), [(0, .02), (.004, .065), (.02, .065), (.022, .02)], hang.IRON, "plate", 10, fit.RUST)
+            craft.turned(m, (x*1.71, 0, 2.44), (x, 0, 0), [(0, .02), (.004, .065), (.02, .065), (.022, .02)], hang.IRON, "plate", 10, fittings.RUST)
         return m
     d("Rail", rail, (0, .84, 0), 0, "a rail for lamps and slings")
 
@@ -601,7 +601,7 @@ def HullHouse(r):
     d("BagA", lambda: hang.netbag(.21, .62, 1., 6), (.15, .95, 2.75), 0, "a bag of floats")
     d("BagB", lambda: hang.netbag(.17, .50, .7, 7), (.55, -.95, 2.65), 0, "a bag of floats")
     d.lay("splice", (-.25, .08, .76), 0, .7, .4, "tools", ["hammer", "King of the Murkmire.esp:03B71C", "leather strips", "chisel"], "what she is splicing with")
-    d("Stove", lambda: fit.hearth(1.28, .84, .80, .40, 2.66, (.0, -.42), 1, through=(0, -.66, -.75)), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
+    d("Stove", lambda: fittings.hearth(1.28, .84, .80, .40, 2.66, (.0, -.42), 1, through=(0, -.66, -.75)), (-1.05, 1.72, 0), 0, "the ship's galley hearth, bricked in again")
     d.lay("stove-top", (-.62, 1.94, .83), 0, .36, .30, "household", ["beaker", "bowl"], "what they eat from, kept warm")
     d("Wash", lambda: hang.washing(1.5, 5, 2), (.62, 1.30, 2.10), .02, "washing over the stove's warmth")
     d("NetA", lambda: hang.netdrape(1.3, .8, .55, 5, 1), (1.35, .75, 2.60), .2, "a net full of nothing")
@@ -614,7 +614,7 @@ def HullHouse(r):
     d("CoilA", lambda: hang.coil(.33, 7, .027), (-1.66, -1.52, 0), 0, "hauling cable, by the chest")
     d("CoilT", lambda: hang.coil(.19, 5, .016, 7), (-.42, .02, .76), 0, "the line that is being spliced")
     d("CoilU", lambda: hang.coil(.24, 4, .022, 8), (-.62, -.02, 0), 0, "cable under the table")
-    d("Hanks", lambda: base.many([lambda m, k=k: fit.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 3, .013, 1.-.12*k, k) for k in range(2)]), (.55, -1.90, 1.62), S, "small stuff, made up")
+    d("Hanks", lambda: base.many([lambda m, k=k: fittings.rope_hank(m, (.30*k, 0, 0), .10, .46-.05*k, 3, .013, 1.-.12*k, k) for k in range(2)]), (.55, -1.90, 1.62), S, "small stuff, made up")
 
     def lantern_window():          # the stern window
         m = Mesh()
@@ -622,10 +622,10 @@ def HullHouse(r):
         P = [V(0, .30*math.cos(a), .30*math.sin(a)) for a in A]
         for f in (1, -1):
             m.poly("SrGlass", P[:-1][::f], [(.5+.2*math.cos(a), .30+.012*math.sin(a)) for a in A[:-1]][::f], (.36, .44, .56))
-        craft.rope(m, [p*1.10 for p in P], .050, hang.IRON, "bar", sides=8, tail=False, col=fit.BLACKED*.9)
+        craft.rope(m, [p*1.10 for p in P], .050, hang.IRON, "bar", sides=8, tail=False, col=fittings.BLACKED*.9)
         for y in (-.15, 0, .15):
-            craft.member(m, (-.01, y, -.29), (-.01, y, .29), .026, .030, hang.IRON, "bar", arris=0, col=fit.BLACKED*.6)
-            craft.member(m, (-.01, -.29, y), (-.01, .29, y), .026, .030, hang.IRON, "bar", arris=0, col=fit.BLACKED*.6)
+            craft.member(m, (-.01, y, -.29), (-.01, y, .29), .026, .030, hang.IRON, "bar", arris=0, col=fittings.BLACKED*.6)
+            craft.member(m, (-.01, -.29, y), (-.01, .29, y), .026, .030, hang.IRON, "bar", arris=0, col=fittings.BLACKED*.6)
         return m
     d("Port", lantern_window, (4.72, 0, 1.32), 0, "a round light from her stern")
     r.rec["lights"].append(dict(kind="daylight", id="port", at=[4.3, 0, 1.35], radius=3.2, strength=1.2, colour=[.75, .82, 1.], shadow=False, fixture="the round light in the bow"))

@@ -43,8 +43,8 @@ def test_arch_stones_meet(half, rise, n):
 
 def test_fittings_at_other_sizes():
     fit = importlib.import_module("fit")
-    for m, most in ((fit.stove(1.3, .7, .8, pipe_=1.9, seed=41), 6000), (fit.niche(.8, 1.2, seed=41), 6000), (fit.hoist(1.7, .8, seed=41), 6000),
-                    (fit.netheap(1.4, 1.1, .3, seed=41), 6000), (fit.catch(.9, .4, seed=41, n=30), 6000), (fit.cases([(0, 0, 0, .2, (.8, .5, .4))], 41), 6000)):
+    for m, most in ((fittings.stove(1.3, .7, .8, pipe_=1.9, seed=41), 6000), (fittings.niche(.8, 1.2, seed=41), 6000), (fittings.hoist(1.7, .8, seed=41), 6000),
+                    (fittings.netheap(1.4, 1.1, .3, seed=41), 6000), (fittings.catch(.9, .4, seed=41, n=30), 6000), (fittings.cases([(0, 0, 0, .2, (.8, .5, .4))], 41), 6000)):
         sound(m, most)
 
 
@@ -97,11 +97,11 @@ def test_stone_is_cut_from_the_even_part_of_its_sheet():
 
 def test_hearth_and_trunk_at_other_sizes():
     fit = importlib.import_module("fit")
-    m = fit.hearth(1.7, 1.0, .95, .45, 2.2, seed=43)
+    m = fittings.hearth(1.7, 1.0, .95, .45, 2.2, seed=43)
     sound(m, 6000)
     f = m.fires[0]["at"]
     assert abs(f[0]) < .85 and -.5 < f[1] < .1 and .35 < f[2] < .5          # the coals lie in the bed, in front of the ledge
-    t = fit.trunk(1.2, .6, .6, 43)
+    t = fittings.trunk(1.2, .6, .6, 43)
     sound(t, 2000)
     assert np.ptp(points(t)[:, 2]) == pytest.approx(.6, abs=.05)
 
@@ -130,7 +130,7 @@ def test_urn_and_thrown_net_at_other_sizes():
     sound(m, 2200)
     P = points(m)
     assert abs(P[:, 2].min()-.3) < .02 and abs(P[:, 2].max()-.3-1.3*.97) < .03
-    net = fit.netheap(1.5, 1.0, .16, seed=23, cell=.11)
+    net = fittings.netheap(1.5, 1.0, .16, seed=23, cell=.11)
     sound(net, 6000)
     assert "SrCloth" not in net.parts          # nothing but cords: the floor is seen through it
 
