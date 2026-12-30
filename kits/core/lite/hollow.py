@@ -144,8 +144,13 @@ class Hollow:
             q = slice(max(0, a-1), min(len(C), a+26)); c, W, Z = C[q], w[q], z[q]; b = self._box(c.min(0)-(m, m, 1.2), c.max(0)+(m, m, Z.max()+1.6)); P = self.P[b]
             if not P.size: continue
             i = cKDTree(c*(1, 1, .7)).query(P.reshape(-1, 3)*(1, 1, .7), workers=-1)[1].reshape(P.shape[:3]); s = np.hypot(P[..., 0]-c[i, 0], P[..., 1]-c[i, 1])/(W[i]/2); foot = c[i, 2]; v = (P[..., 2]-foot-Z[i]*.42)/(Z[i]*.58); v = np.where(v < 0, v*.72, v)
-            wall = (((s**square+np.abs(v)**square)**(1/square)-1)*np.minimum(W[i], Z[i])/2).astype('f4'); self._carve(b, wall, foot+.10*np.clip(s-.55, 0, 1), rough)
+            wall = np.where(self._elsewhere(i, a, len(c), len(C)), 9., ((s**square+np.abs(v)**square)**(1/square)-1)*np.minimum(W[i], Z[i])/2).astype('f4'); self._carve(b, wall, foot+.10*np.clip(s-.55, 0, 1), rough)
         return self
+
+    @staticmethod
+    def _elsewhere(i, a, n, whole):
+        """Points whose nearest place on the line is where one length of it was cut off: the next length has them. Left in, each length rounds off its end at one height, and a stair gets a step as high as half its width falls."""
+        return (i == 0) & (a > 0) | (i == n-1) & (a+26 < whole)
 
     DOME = ((0, 1.), (.30, .99), (.50, .93), (.68, .80), (.82, .62), (.93, .38), (1., .0)); LOW = ((0, 1.), (.45, .99), (.72, .93), (.88, .76), (1., .0)); BELL = ((0, 1.), (.25, .94), (.5, .74), (.72, .56), (.9, .40), (1., .0)); JAR = ((0, .8), (.2, .95), (.45, 1.), (.7, .82), (.88, .5), (1., .0))
 
@@ -187,9 +192,9 @@ class Hollow:
             for a in range(0, len(C), 24):
                 q = slice(max(0, a-1), min(len(C), a+26)); c, T = C[q], thick+from_[q]; b = self._box(c.min(0)-(m, m, T.max()+1.), c.max(0)+(m, m, head+1.5)); P = self.P[b]
                 if not P.size: continue
-                i = cKDTree(c[:, :2]).query(P[..., :2].reshape(-1, 2), workers=-1)[1].reshape(P.shape[:3]) if len(c) > 1 else np.zeros(P.shape[:3], int); s = np.hypot(P[..., 0]-c[i, 0], P[..., 1]-c[i, 1]); z = P[..., 2]-c[i, 2]
-                if add: self._add(b, np.maximum.reduce([s-wide/2+rough*self.D[b]*.5, z-.3*self.E[b], -z-T[i]*(1-under*np.clip(s/(wide/2), 0, 1)**2)-.35*self.D[b]*rough]).astype('f4'), c[i, 2])
-                else: v = np.clip(z-head*.45, None, 9); A = np.maximum((np.maximum(s-wide/2+.15, 0)**2+0)**.5-.05+np.maximum(v-head*.35, 0)*.8-.15*self.D[b], -z-.3*self.E[b]); self.F[b] = np.minimum(self.F[b], A.astype('f4'))
+                i = cKDTree(c[:, :2]).query(P[..., :2].reshape(-1, 2), workers=-1)[1].reshape(P.shape[:3]) if len(c) > 1 else np.zeros(P.shape[:3], int); s = np.hypot(P[..., 0]-c[i, 0], P[..., 1]-c[i, 1]); z = P[..., 2]-c[i, 2]; no = self._elsewhere(i, a, len(c), len(C))
+                if add: self._add(b, np.where(no, 9., np.maximum.reduce([s-wide/2+rough*self.D[b]*.5, z-.3*self.E[b], -z-T[i]*(1-under*np.clip(s/(wide/2), 0, 1)**2)-.35*self.D[b]*rough])).astype('f4'), c[i, 2])
+                else: v = np.clip(z-head*.45, None, 9); A = np.maximum((np.maximum(s-wide/2+.15, 0)**2+0)**.5-.05+np.maximum(v-head*.35, 0)*.8-.15*self.D[b], -z-.3*self.E[b]); self.F[b] = np.minimum(self.F[b], np.where(no, 9., A).astype('f4'))
         return self
 
     def spiral(self, at, r, z0, turns, rise, wide=1.8, start=0., way=1, **k):
