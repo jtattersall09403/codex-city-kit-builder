@@ -9,6 +9,8 @@ from stock import BEAST, CLAY, COAST, DYES, IRON, NAGA, REED, RIVER, SKIN, SOUL,
 
 LIE = dict(hammock=.52, slingbed=.50, bunk=.52)          # the height of the surface a sleeper lies on
 
+FIELD = craft.Stock("SrWhite", dict(all=(.008, .118)), 4., "stone")
+
 
 def hammock(l=2.7, w=.8, who=RIVER, posts=True, seed=0):
     """A net bed along x between two posts (or whatever is there), its middle at .52."""
@@ -40,7 +42,7 @@ def slingbed(l=2.05, w=.9, who=SPIKE, row=None, seed=0, head=True, col=None):
         beasts.bone(m, [V(-l/2-.10, s*w/2, .46), V(0, s*(w/2+.02), .44), V(l/2+.10, s*w/2, .47)], [.044, .038, .044], BEAST, bone_, 8, knob=(1.35, 1.35), seed=s+1, step=max(.34, (l+.2)/(6.5 if weave.NEAR[0] else 3)))
         beasts.bone(m, [V(s*l/2, -w/2-.07, .44), V(s*l/2, w/2+.07, .44)], [.038, .038], BEAST, bone_, 8, knob=(1.3, 1.3), seed=s+4, step=.3)
         for q in (-1, 1):
-            beasts.bone(m, [V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], [.052, .042, .046], BEAST, bone_, *((10,) if weave.NEAR[0] else (7,)), knob=(1.25, 1.22), seed=s+q+7, step=.14 if weave.NEAR[0] else .3)
+            beasts.bone(m, [V(s*(l/2+.02), q*(w/2+.02), 0), V(s*l/2, q*w/2, .30), V(s*(l/2-.01), q*w/2, .60)], [.052, .042, .046], BEAST, bone_, *((10,) if weave.NEAR[0] else (7,)), knob=(1.25, 1.22), seed=s+q+7, step=.15 if weave.NEAR[0] else .3)
             weave.lash(m, (s*l/2, q*w/2, .455), Z, .066, 3, .0125, 2, turn=.6*s*q, per=7, sides=3)
     n = 12 if weave.NEAR[0] else 5                                   # laces a side
     nx, ny = 2*n+1, 9 if weave.NEAR[0] else 6
@@ -92,6 +94,13 @@ def bunk(l=2.1, w=.95, tiers=1, who=COAST, seed=0, gap=1.25):
         for z in (.62, 1.02):
             works.pole(m, (-l/2, -w/2, z), (-l/2+.55, -w/2, z), .026, who.wood, sides=5)
         works.pole(m, (-l/2+.55, -w/2, 0), (-l/2+.55, -w/2, top+.1), .035, who.wood, sides=6)
+        for z in (top+.24, top+.42):          # nobody rolls out of the upper one
+            for a, b in (((-l/2, w/2, z), (l/2, w/2, z)), ((-l/2, -w/2, z), (-l/2, w/2, z)), ((l/2, -w/2, z), (l/2, w/2, z))):
+                works.pole(m, a, b, .024, who.wood, sides=6, seed=int(z*9))
+        works.pole(m, (-l/2+.55, -w/2, top+.24), (l/2, -w/2, top+.24), .024, who.wood, sides=6, seed=3)
+        for x in (-l/2, l/2):
+            for y in (-w/2, w/2):
+                weave.lash(m, (x, y, top+.24), Z, .058, 3, .010, 2, per=7, sides=3)
     return m
 
 
@@ -110,13 +119,13 @@ def hearth(w=1.3, d=1.0, who=RIVER, hood=None, seed=0, spit=True, kind="cook"):
     run_ = np.r_[0, np.cumsum([math.dist(p, q) for p, q in zip([(k*(w+d)/4, z) for k, z in prof], [(k*(w+d)/4, z) for k, z in prof][1:])])]
     m.grid(CLAY, G, np.stack(np.broadcast_arrays((A*(w+d)/4/4)[None]+seed*.3, run_[:, None]/4+.1), -1), soot[..., None]*np.ones(3), True)
     k_ = max(9, round((w+d)*4.6))
-    for i in range(k_):          # river stones set round the bed, black where the fire licks them
+    for i in range(k_):          # field stones set round the bed, black where the fire licks them
         a = i*2*math.pi/k_+R.uniform(-.12, .12)
         r = (w+d)*.043*R.uniform(.82, 1.22)
-        weave.lump(m, sq(a, .655)+Z*(.13+r*.52), (r*1.08, r*R.uniform(.85, 1.05), r), None, "all", np.array([.40, .39, .40])*R.uniform(.55, 1.15) if R.random() < .7 else np.array([.44, .34, .28])*R.uniform(.7, 1.), i+seed*20, 11, 7, .84, .12)
-    weave.embers(m, w*1.06*.5, d*1.06*.5, .118, seed, 26)
+        weave.rock(m, sq(a, .655)+Z*(.13+r*.46), (r*1.16, r*R.uniform(.85, 1.1), r*.88), FIELD, "all", np.array([.50, .46, .42])*R.uniform(.55, 1.15) if R.random() < .7 else np.array([.56, .44, .34])*R.uniform(.7, 1.), i+seed*20, n=5 if k_ < 11 else 4)
+    weave.embers(m, w*.66, d*.66, .112, seed)
     m.solid((0, 0, .10), (w, d, .20))
-    m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*.55, light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
+    m.fires = [dict(kind=kind, at=[0, 0, .15], width=min(w, d)*(.50 if kind == "coals" else .55), light=True, fixture="the clay hearth", light_at=[0, 0, 1.15 if kind == "coals" else .95])]
     if spit:
         for s in (-1, 1):
             works.pole(m, (s*w*.44, 0, .1), (s*w*.44, 0, 1.15), .032, who.wood, sides=6, col=.7)
@@ -192,8 +201,8 @@ def table(l=1.6, d=.8, high=.76, who=SOUL, kind="hatch", seed=0):
             b = "black" if who.trim == "spike" else "bone"
             for x in (-l*.36, l*.36):
                 for s in (-1, 1):
-                    beasts.bone(m, [V(x+s*.02, s*d*.46, 0), V(x+s*.03, 0, high*.52), V(x+s*.02, -s*d*.42, high-.05)], [.052, .040, .052], BEAST, b, 10, knob=(1.3, 1.3), seed=s+3, step=.12)
-                weave.lash(m, (x, 0, high*.52), Z, .078, 5, .014, 3, per=8, sides=4)
+                    beasts.bone(m, [V(x+s*.02, s*d*.46, 0), V(x+s*.03, 0, high*.52), V(x+s*.02, -s*d*.42, high-.05)], [.052, .040, .052], BEAST, b, 13, knob=(1.3, 1.3), seed=s+3, step=.09)
+                weave.lash(m, (x, 0, high*.52), Z, .078, 5, .014, 3, per=12, sides=5)
     m.solid((0, 0, high-.10), (l, d, .20))
     for x in (-l*.36, l*.36):
         m.solid((x, 0, (high-.2)/2), (.14, d*.8, high-.2))
