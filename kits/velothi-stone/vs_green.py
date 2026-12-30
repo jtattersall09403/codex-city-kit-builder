@@ -75,3 +75,32 @@ def fringe(w=2., drop=2., seed=0):
             turn = sign*rng.uniform(.14,1.06)
             _leaf(m,root,turn,scale*rng.uniform(.42,.68),rng.uniform(.24,.37),rng)
     return m
+
+
+def seam(w=1.4,drop=.72,seed=42):
+    """Rooted at a break in a ledge. The runners trail to -y."""
+    from vs_stock import tube
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    root=rng.uniform(-.32,.32)*w
+    for j in range(9):
+        t=np.linspace(0,1,9)
+        x0=rng.uniform(-w*.44,w*.44)
+        x=x0+(root-x0)*.31*t+.067*np.sin(5*t+2*j)
+        y=.085-.21*np.sin(t*1.9)-.12*t+.039*np.cos(6*t+j)
+        z=.08*np.sin(t*6)-drop*t**1.46*rng.uniform(.3,1.16)
+        p=np.stack([x,y,z],1)
+        tube(m,ROPE.mat,p,.014*(1.25-t),4,(.33,.59,.14))
+        for k in range(1,8,2):
+            a=(-1)**k*(-1 if j%2 else 1)*rng.uniform(.46,1.63)
+            _leaf(m,p[k],a,rng.uniform(.076,.26),.33,rng)
+    for j in range(19):
+        a=rng.uniform(-1.16,1.16)
+        stem=np.array([w*rng.uniform(-.48,.48),.026,-.01])
+        t=np.linspace(0,1,6)
+        x,y=np.sin(a),-np.cos(a)
+        p=stem+rng.uniform(.21,.47)*np.stack([x*t,y*t,.95*t-.58*t*t],1)
+        tube(m,ROPE.mat,p,.011*(1.21-t),4,(.52,.97,.23))
+        for k in range(2,6):
+            _leaf(m,p[k],a+(-1)**k*.91,rng.uniform(.101,.21),.29,rng)
+    return m

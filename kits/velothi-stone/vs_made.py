@@ -513,7 +513,7 @@ def silk(outline, sag=.5, row_="thin", seed=0, n=6, up=0., *, burnt=False, cords
     return m
 
 
-def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False):
+def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False, gather=False):
     """The household's own silk, hung from a bronze pole at z = 0 on a wall at y = 0. No faction's mark: a plain woven border."""
     m = Mesh()
     if torn:
@@ -531,6 +531,10 @@ def banner(w=1.0, h=2.6, cloth="red", pole=True, *, torn=False, frayed=False):
         fold = np.sin(19*u+2.1*t) + .35*np.sin(32*u-3*t)
         x = w*((u-.5)*(1+.15*t)+.11*t*np.sin(t*5))
         y = -.18-.08*drop-min(.075, .075*w)*fold*np.minimum(1, 4*t)
+        if gather:
+            x*=.2+.88*np.minimum(t*2,1)
+            y-=.126*fold*(.45+.55*t)
+            drop+=.21*np.abs(2*u-1)*(1-t)
         a, b = DYES.rows["red"]
         uv = np.stack(np.broadcast_arrays(u*.25, 1-a-(b-a)*(.025+.505*t)), -1)
         dye = (1+.12*fold[..., None])*np.array([1.22, .55, .55])

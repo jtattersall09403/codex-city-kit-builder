@@ -8,19 +8,19 @@
  "turns": "counter-clockwise seen from above, radians; a turned thing looks along its own +y",
  "ambient": {
   "up": [
-   0.10450000000000001,
-   0.20900000000000002,
-   0.319
+   0.23320000000000002,
+   0.29150000000000004,
+   0.341
   ],
   "down": [
-   0.07600000000000001,
-   0.15200000000000002,
-   0.23199999999999998
+   0.1696,
+   0.21200000000000002,
+   0.248
   ],
   "sides": [
-   0.095,
-   0.19,
-   0.29
+   0.212,
+   0.265,
+   0.31
   ]
  },
  "haze": 0.012,
@@ -159,7 +159,7 @@
    "role": "store",
    "position": [
     -3.48,
-    0.98,
+    1.03,
     0.28,
     -1.5708
    ],
@@ -192,15 +192,15 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    -3.48,
+    -3.184,
     1.5,
     1.46,
     -1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.53
    ],
    "built": true
   },
@@ -209,7 +209,7 @@
    "role": "store",
    "position": [
     3.48,
-    2.02,
+    1.97,
     0.28,
     1.5708
    ],
@@ -242,15 +242,15 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    3.48,
+    3.184,
     1.5,
     1.46,
     1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.53
    ],
    "built": true
   },
@@ -259,7 +259,7 @@
    "role": "store",
    "position": [
     -3.48,
-    -0.98,
+    -1.03,
     0.28,
     -1.5708
    ],
@@ -292,15 +292,15 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    -3.48,
+    -3.184,
     -1.5,
     1.46,
     -1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.53
    ],
    "built": true
   },
@@ -309,7 +309,7 @@
    "role": "store",
    "position": [
     3.48,
-    -2.02,
+    -1.97,
     0.28,
     1.5708
    ],
@@ -342,15 +342,15 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    3.48,
+    3.184,
     -1.5,
     1.46,
     1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.53
    ],
    "built": true
   },
@@ -359,7 +359,7 @@
    "role": "store",
    "position": [
     -3.48,
-    -0.98,
+    -1.03,
     4.28,
     -1.5708
    ],
@@ -392,15 +392,15 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    -3.48,
+    -3.184,
     -1.5,
     5.46,
     -1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.53
    ],
    "built": true
   },
@@ -409,7 +409,7 @@
    "role": "store",
    "position": [
     -3.48,
-    0.98,
+    1.03,
     4.28,
     -1.5708
    ],
@@ -442,15 +442,15 @@
    "role": "top",
    "top": 0.0,
    "position": [
-    -3.48,
+    -3.184,
     1.5,
     5.46,
     -1.5708
    ],
    "extent": [
-    1.85,
-    0.8,
-    0.72
+    1.86,
+    0.538,
+    0.53
    ],
    "built": true
   },
@@ -562,14 +562,14 @@
    "at": [
     0.25,
     -0.34,
-    2.25
+    2.05
    ],
    "light": true,
-   "fixture": "ARGVsLampCage18",
+   "fixture": "ARGVsIslandRuby",
    "colour": [
     1.0,
-    0.53,
-    0.38
+    0.31,
+    0.21
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -588,6 +588,42 @@
     1.0,
     0.53,
     0.38
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "gallery-1",
+   "kind": "lantern",
+   "at": [
+    -2.246,
+    -0.013,
+    2.33
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.647,
+    0.398
+   ],
+   "reach": 3.7,
+   "strength": 1.0
+  },
+  {
+   "id": "gallery1",
+   "kind": "lantern",
+   "at": [
+    2.246,
+    -0.013,
+    2.33
+   ],
+   "light": true,
+   "fixture": "ARGVsLampBracket",
+   "colour": [
+    1.0,
+    0.647,
+    0.398
    ],
    "reach": 3.7,
    "strength": 1.0
@@ -700,8 +736,8 @@
    "section": "velothi/FirstTomb"
   },
   {
-   "id": "velothi/d9a742be7939be0c",
-   "mesh": "ARGVsLampCage18",
+   "id": "velothi/9f64a72bf4b1fc38",
+   "mesh": "ARGVsIslandRuby",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -724,6 +760,202 @@
     7.9
    ],
    "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/0a4e0eaa5574101c",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.006,
+    -0.013,
+    2.93
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/253837f4c24b1cc5",
+   "mesh": "ARGVsLampBracket",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.006,
+    -0.013,
+    2.93
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/7175134d8683c63b",
+   "mesh": "ARGVsLordsGuard",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/7e3ba1d6226dfbae",
+   "mesh": "ARGVsFamilyCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.48,
+    1.03,
+    0.28
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/1993d40eda028df8",
+   "mesh": "ARGVsLordsSailor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.0,
+    1.5,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/16e7d1bc9ccf8c5b",
+   "mesh": "ARGVsFamilyCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.48,
+    1.97,
+    0.28
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/751125776b16c555",
+   "mesh": "ARGVsLordsWife",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/ca8f24c4c7c3955d",
+   "mesh": "ARGVsFamilyCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.48,
+    -1.03,
+    0.28
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/7b60c3b07fe2201e",
+   "mesh": "ARGVsLordsKin",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.0,
+    -1.5,
+    0.0
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/6646b894a78f6b45",
+   "mesh": "ARGVsFamilyCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    3.48,
+    -1.97,
+    0.28
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/ae2a60c4806dfbe9",
+   "mesh": "ARGVsLordsTutor",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    -1.5,
+    4.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/f4e5084243ba636b",
+   "mesh": "ARGVsFamilyCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.48,
+    -1.03,
+    4.28
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/2860f41b85556ffe",
+   "mesh": "ARGVsLordsPilot",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.0,
+    1.5,
+    4.0
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/FirstTomb"
+  },
+  {
+   "id": "velothi/a776265b8f588d96",
+   "mesh": "ARGVsFamilyCage",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -3.48,
+    1.03,
+    4.28
+   ],
+   "yaw": -1.5708,
    "scale": 1.0,
    "section": "velothi/FirstTomb"
   }

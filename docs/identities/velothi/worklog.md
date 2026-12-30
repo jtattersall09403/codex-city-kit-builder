@@ -219,3 +219,19 @@ The lead's correction on main at 7e6f2563 changes the test to 95 percent both ov
 The first readers kept finding small near objects without depth. A new cast leaf has studs at its web junctions, raised strapwork and a larger pull. Chased bowls and pierced upright star pendants replace plain rims and solid spikes. In the two drivers' rooms deepen the carving, give the rack its fittings and set the timber grip on the stair. Place a different measured book by title in each of five rooms because the owner's new rule calls for individual usable copies. Keep the viewer's plain book representation.
 
 The well coping and urn tiers in BarredHall robbed the heirloom chest of its lid clearance. Moving it toward the aisle alone put the user's feet against the well. Moving it to (2.41, 7.12) cleared both tests. On the mound, separate the knocked courses and hang growth off their edges, put the votive lights in hoods, carry the ash between the two openings and work the crossing in bronze. Carry that relief down to the end of AshWalk. Set raised ring plates into the ends of the low tombs where a visitor can see them and let the ash rise against their sides.
+
+## Matched squares and return visits
+
+The first scored runs left large differences. At BarredHall, sitting above the water made the outer ends of the coping look detached. The aperture now has deeper stepped returns and separate knocked fan stones. The bright teeth on the shelf read as spikes rather than a crust. Break up the length of a deposit with a changing bed and grow smaller beads at its margins. Add a close view looking down at the fan stones so that a reader can inspect the inner edge. Restore the beaker at the last eastern shelf. A furnishing test found that changing every shelf there to fruit had removed that cup.
+
+The mound's ridged spill read as pipes. Replace it with a surface slumped around the breach, keeping rubble in the foot. Fan out the spreading root ends, lower the silk's gathered head, pull the cloth clear of the food and get the second camera clear of the foreground frond. Keep the ash street's lower chamber wet. Bring a relief of the same crossing to the two faces of the dry founders' table, and seat the dome ribs on carved capitals.
+
+The lead's new sharing rule puts this family's sculpture at level d. The shelf, lantern, helm, boss, ship and urn are particular to this people. Used the existing shared timber, metal, sweep, cloth and opening methods. The earlier shared fire and walking work is with the lesson keeper by order. Kept the viewer unchanged. List which preview props stand for catalogue items so the next reader can judge the placement and the workmanship separately.
+
+## Further rounds
+
+The new bank under the robbery put the chest foot into the floor. Ease the slope only after the dry step and shift the box south to (-3.39, 2.59). The room passes its placement check again. Keep two closer views of the stolen goods because they fell below the sill of the long view. The close reader needs to see the objects it is judging.
+
+The light stand on the second lord's altar had a narrow gap under the projecting dishes. The game support check correctly rejected the whole altar despite the full stone base. Lift the dish shoulders to .23 m above the slab, move the held goods to the new top and retest with the same collision function used to write the model. The washed piers needed level tops to carry loose objects and their own stone boxes. Keep the weathering in the arris and turn of each course.
+
+The first view of the riding street now shows the stepped block and both walks. The first framing cut the tips of the horns and the foot of the camp, so back it up a little. In the hall add a nearer look at the crescent and rack behind the riding shells. Mark the two dried wheel tracks with fine forked cracks. Keep both aisles open.

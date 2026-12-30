@@ -1,0 +1,397 @@
+"""Tomb fittings of Bala Karag. Loose ashes, books, horn and gifts use held rows.
+The smaller bronzes here are integral to the grave fronts and tomb furniture.
+"""
+import math
+import numpy as np
+import vs_green as green
+import vs_hall as hall
+import vs_made as made
+import vs_mound as mound
+import vs_relief as relief
+import vs_tomb as tomb
+from vs_stock import (Mesh, Face, WALL, FLOOR, ASH, TRIM, METAL, CLOTH, BRZ, DYES,
+                      Z, craft, egg, rand, row, tube, unit)
+
+FRONT = np.array([0.,-1.,0.])
+
+
+def _wave(m, a, b, height, gauge=.014):
+    """Two opposed combs joined end to end."""
+    t = np.linspace(0,1,19)[:,None]
+    path = a+(b-a)*t
+    for sign in (-1,1):
+        y = height*np.sin(math.pi*t)*(.72+.26*np.cos(3*math.pi*t))
+        tube(m,METAL,path+Z*sign*y,gauge,4,1.32)
+
+
+def _floor(m, a):
+    # Two narrow courses bound the worn paving. Stop before the stairs.
+    for i in range(2):
+        t = a-.43-i*.14
+        q = np.array([[-t,-t,.004],[t,-t,.004],[t,a-1.46,.004],[-t,a-1.46,.004]])
+        for j in range(4):
+            craft.member(m,q[j-1],q[j],.094 if i else .036,.015,
+                         made.STONE if i else BRZ,"rib" if i else "bar",arris=.003)
+
+
+def chamber(w, sides, seed, loft=False):
+    a = w/2
+    m = hall.tower_room(w,sides,seed=seed,up=not loft,down=loft,carved=True)
+    R = rand(("island",seed))
+    if loft:
+        points = np.linspace(-a+1.1,a-.95,6)
+        for x,y in zip(points,points[1:]):
+            _wave(m,np.array([x,a-1.36,.69]),np.array([y,a-1.36,.69]),.145)
+        return m
+    _floor(m,a)
+    run = w-1.65
+    posts = []
+    for j in range(18):
+        p = np.array([.75-a+run*(j+.5)/18,a-1.12,4*(j+1)/18])
+        if j<15 and j%3==0:
+            craft.turned(m,p,Z,[(.03,.075),(.11,.072),(.16,.042),(.69,.046),
+                               (.76,.058),(.924,.06),(.964,.092),(1.016,.064),(1.04,.018)],
+                         BRZ,"plate",9)
+            for z in (.11,.168,.656,.785,.93):
+                craft.turned(m,p+Z*z,Z,[(-.017,.053),(0,.081),(.016,.059)],BRZ,"strap",10,1.42,cap=False)
+            posts.append(p)
+        if j>1:
+            t = np.linspace(-.103,.103,8)
+            line = p+np.c_[t,0*t-.121,0*t-.137]
+            _efflorescence(m,line,FRONT,R,R.uniform(.09,.33),True)
+    for p,q in zip(posts,posts[1:]):
+        _wave(m,p+.45*Z,q+.45*Z,.237,.021)
+        mid = (p+q)/2+.45*Z
+        craft.member(m,mid-.18*Z,mid+.18*Z,.025,.029,BRZ,"bar",arris=0.)
+        craft.turned(m,mid,FRONT,[(0,.045),(.05,.038)],BRZ,"plate",8)
+    # A damp skirting beneath the blind panels and stair string.
+    for i in (-1,1):
+        line = np.c_[i*(a-.028)*np.ones(94),np.linspace(-a+.18,a-.22,94),np.full(94,.081)]
+        _efflorescence(m,line,np.array([-i,0,0]),R,.24)
+    for y in (-a,a):
+        ranges = ((.10,a-.24),) if y<0 else ((-a+.23,a-.23),)
+        for l,h in ranges:
+            craft.member(m,(l,y*.988,.122),(h,y*.988,.122),.122,.24,
+                         made.STONE,"rib",arris=.021)
+            line=np.c_[np.linspace(l,h,63),np.full(63,y*.988-math.copysign(.058,y)),np.full(63,.084)]
+            _efflorescence(m,line,FRONT*np.sign(y),R,.23)
+    for j in range(3):
+        m.add(green.fringe(.54,.236,seed+j),(-a+.82+j*.42,a-1.145,.21),tint=(.66,.73,.48))
+    for side in (-1,1):
+        for j in range(2):
+            m.add(green.fringe(.36,.19,seed+j+2),(side*(a-.04),-.44+j*.39,.165),-side*math.pi/2,tint=(.56,.76,.47))
+    if sides=="dgwu":
+        m.add(octant(),(a,a/2,0),-math.pi/2)
+    return m
+
+
+def _urn_relief(m, x, h, r, seed):
+    """Studded bronze urn forms cast onto one long anchored backing plate."""
+    c = np.array([x,.734,1.459])
+    p = [(0,.7),(.067,.74),(.094,.56),(.24,.76),(.56,1),(.69,.92),(.74,.77),
+         (.78,.86),(.81,.7),(.89,.45),(.91,.12),(.97,.22),(1,.09)]
+    craft.turned(m,c,Z,[(v*h,b*r) for v,b in p],BRZ,"plate",12,col=(.84,.98,.89))
+    for v,b in ((.066,.70),(.656,.96),(.773,.86)):
+        craft.turned(m,c+v*h*Z,Z,[(-.013,b*r),(0,b*r+.018),(.013,b*r)],BRZ,
+                     "strap",12,1.42,cap=False)
+    a = np.linspace(-math.pi,0,22)
+    for sign in (-1,1):
+        z = (.556+sign*.046*np.sin(6*a+seed))*h
+        path = np.c_[(r+.007)*np.cos(a),(r+.007)*np.sin(a),z]+c
+        tube(m,METAL,path,.012,4,1.4)
+    craft.member(m,c+Z*h*.48,c+Z*h*.48+[0,.24,0],.081,.084,BRZ,"plate",arris=0.)
+
+
+def _orrery(m, x, z, r):
+    """Armillary shrine fixed to its granite foot. A bead on the ecliptic."""
+    at = np.array([x,.715,z])
+    craft.turned(m,at,Z,[(0,.176),(.055,.17),(.08,.083),(.18,.047),(.22,.075)],BRZ,"plate",10)
+    c = at+Z*(.20+r)
+    t = np.linspace(0,math.tau,29)[:,None]
+    for i,b in enumerate(((1,0,0),(.56,.83,0),(0,1,0),(-.64,.77,0),(1,0,0))):
+        v = np.array([0,.94,.34]) if i==4 else Z
+        ring = c+r*(np.cos(t)*v+np.sin(t)*b)
+        tube(m,METAL,ring,.014 if i!=4 else .021,5,1.44)
+    craft.turned(m,c-Z*r,Z,[(0,.018),(2*r+.046,.018)],BRZ,"bar",6)
+    craft.turned(m,c-.08*Z,Z,[(0,.016),(.042,.07),(.087,.086),(.126,.069),(.16,.022)],BRZ,"plate",9)
+    craft.member(m,c,c+[0,.27,0],.043,.04,BRZ,"bar",arris=0.)
+
+
+def tier(seed=1, navigator=False):
+    """Local origin at the opening, +y into the stone, -y into the chamber."""
+    m,R = Mesh(),rand(("shelf",seed))
+    for i,z in enumerate((.28,1.46)):
+        craft.member(m,(-1.114,-.049,z-.085),(1.114,-.049,z-.085),.187,.17,
+                     made.STONE,"names" if i else "rib",arris=.021,seed=seed)
+        line = np.c_[np.linspace(-1.09,1.09,47),np.full(47,-.143),np.full(47,z-.072)]
+        _efflorescence(m,line,FRONT,R,.216,True)
+    for s in (-1,1):
+        for j in range(3):
+            x = s*(1.026+j*.014)
+            craft.member(m,(x,.05,1.217-j*.071),(x,-.122+j*.044,1.217-j*.071),
+                         .174-j*.04,.09,made.STONE,"rib",arris=.012)
+        m.add(green.fringe(.24,.246,seed+s+3),(s*.83,-.11,.236))
+    craft.member(m,(-.863,.944,1.58),(.863,.944,1.58),.086,.208,
+                 made.STONE,"names",arris=.016)
+    if navigator:
+        _orrery(m,0,1.46,.204)
+        _urn_relief(m,.567,.54,.136,seed)
+        # A remnant of the last sail knotted into the moulding.
+        for k in range(9):
+            x = -.79+k*.056
+            for s in (-1,1):
+                pts = [[x+s*(j%2)*.028+.023*math.sin(j*.61),-.167+.027*math.cos(j),1.378-j*.052]
+                       for j in range(9+(k%3))]
+                tube(m,METAL,pts,.006,3,1.15)
+                for j in range(2,len(pts),4):
+                    craft.turned(m,pts[j],FRONT,[(-.008,.011),(.012,.014)],BRZ,"strap",5,1.19)
+            tube(m,METAL,[pts[-1],np.array(pts[-1])+[-.018,-.02,-.06],
+                          np.array(pts[-1])+[.023,-.003,-R.uniform(.08,.164)]],.005,3,1.1)
+    else:
+        _urn_relief(m,0,.935,.214,seed)
+        for side in (-1,1):
+            _urn_relief(m,.558*side,R.uniform(.48,.7),.164,seed+side)
+    return m
+
+
+def basin(r=1.02,h=.44,seed=24):
+    m=tomb.ash_pit(r,h,warm=False)
+    R=rand(("ash",seed))
+    # Salt and chipped lips at the eight real faces of the octagonal basin.
+    d = math.cos(math.pi/8)
+    for i in range(8):
+        a=i*math.pi/4
+        f=np.array([math.sin(a),-math.cos(a),0.])
+        u=np.cross(Z,f)
+        t=np.linspace(-.426,.426,21)[:,None]
+        _efflorescence(m,t*u+f*((r+.12)*d)+Z*.068,f,R,.075)
+        p=t*u+f*((r+.044)*d)+Z*(h-.02)
+        p[:,2]+=[R.uniform(-.011,.009) for _ in p]
+        tube(m,TRIM,p,.035,6,R.uniform(.74,1.05))
+        if i%2==0:
+            off=f*((r+.03)*d)+Z*.247
+            craft.member(m,off-u*.35,off+u*.35,.131,.201,BRZ,"plate",arris=.014)
+            origin=off+.068*f
+            for z in (-.081,.083):
+                craft.member(m,origin-u*.325+z*Z,origin+u*.325+z*Z,.021,.019,BRZ,"strap",arris=.004,col=1.51)
+            for s in (-1,1):
+                _wave(m,origin,origin+s*.324*u,.076,.011)
+            for angle in np.linspace(-.78,.78,5):
+                v=Z*math.cos(angle)+u*math.sin(angle)
+                tube(m,METAL,[origin-.066*Z,origin+.082*v],.012,5,1.26)
+    # Broad flaky chips, bedded in the slope on at least one side.
+    # Blunt tops lean towards the centre. No repeated cone tip.
+    for _ in range(192):
+        angle=R.uniform(0,math.tau)
+        t=.654*math.sqrt(R.random())
+        xy=t*np.array([math.cos(angle),math.sin(angle)])
+        arc=np.arange(5)*math.tau/5+R.uniform(0,6.28)
+        rim=np.c_[np.cos(arc),np.sin(arc)]*[R.uniform(.017,.089),R.uniform(.021,.052)]
+        rim*=np.array([R.uniform(.73,1.21) for _ in rim])[:,None]
+        def layer(corners):
+            a=np.arctan2(corners[:,1],corners[:,0])
+            radial=np.linalg.norm(corners,axis=1)*np.cos((a+math.pi/8)%(math.pi/4)-math.pi/8)/d
+            return np.interp(radial,[.01,r*.3,r*.62,r-.28],[h+.02,h-.03,h-.13,h-.2])
+        foot=np.c_[xy+rim,layer(xy+rim)-.012]
+        head=xy+rim*R.uniform(.61,.94)+R.uniform(-.01,.01)
+        top=np.c_[head,layer(head)+[R.uniform(.002,.033) for _ in rim]]
+        c=R.uniform(.27,.84)
+        m.poly(ASH,top,top[:,:2]/.38,c)
+        sides=np.stack([foot,top])[:,[0,1,2,3,4,0]]
+        m.grid(ASH,sides,sides[:,:,:2]/.38,c*.86,False)
+    return m
+
+
+def _star(m,c,r,normal=FRONT):
+    u = np.array([1.,0.,0.])
+    v = np.cross(normal,u)
+    for i in range(8):
+        a=i*math.pi/4
+        d = math.cos(a)*u+math.sin(a)*v
+        t = np.cross(normal,d)
+        end=c+d*r*(1 if not i%2 else .72)
+        high=c+normal*.057
+        for s in (-1,1):
+            q = [high,end,c+t*s*r*.148+d*r*.24]
+            if s<0:
+                q.reverse()
+            m.tris(METAL,q,[(.22,.13),(.42,.14),(.25,.18)],1.5 if s>0 else .94)
+    craft.turned(m,c,normal,[(0,r*.26),(.032,r*.24),(.072,r*.105)],BRZ,"plate",12)
+
+
+def chart(w=2.28):
+    """Tide table with a raised cradle for the actual horn and two round stands."""
+    m,R=Mesh(),rand("navigator")
+    for h,width,depth,rise,band in ((.09,w+.33,1.09,.18,"rib"),(.47,w-.15,.77,.62,"names"),
+                                     (.784,w,.86,.136,"rib"),(.9,w+.19,.97,.16,"a")):
+        craft.member(m,(-width/2,-.46,h),(width/2,-.46,h),depth,rise,made.STONE,band,arris=.028)
+    m.solid((0,-.46,.49),(w+.19,.97,.98))
+    for x in (-.94,0,.94):
+        craft.member(m,(x,-.87,.137),(x,-.87,.816),.137,.121,made.STONE,"rib",arris=.018)
+    for s in (-1,1):
+        _wave(m,np.array([s*.07,-.875,.48]),np.array([s*.90,-.875,.48]),.234,.033)
+    for y,z,reach in ((-.948,.911,.261),(-1.004,.056,.142)):
+        _efflorescence(m,np.c_[np.linspace(-w/2,w/2,57),np.full(57,y),np.full(57,z)],FRONT,R,reach,z>.5)
+    # Keep the writing on the raised border. Set the ship into the dark field.
+    f=Face((-w/2,-.012,.98),(w/2,-.012,.98),(-w/2,-.012,2.69),(w/2,-.012,2.69))
+    o=egg(w/2,0,w*.84,1.535,foot=.982,n=7)
+    face=f.at(*o.T)
+    back=f.at(*o.T,-.172)
+    m.poly(FLOOR,face,o/3,.81)
+    m.poly(WALL,back[::-1],None,.68)
+    for j in range(len(o)):
+        m.quad(WALL,face[j-1],back[j-1],back[j],face[j])
+    relief.frame(m,f,o,.1,.067,"names",True)
+    m.solid((0,.076,1.72),(1.96,.17,1.53))
+    # A cast backplate joins the sail and ropes to the stele.
+    craft.member(m,(-.846,-.042,1.51),(.846,-.042,1.51),.084,.688,made.STONE,"a",arris=.023)
+    m.add(mound.crossing(1.66),(0,-.011,1.194))
+    _star(m,np.array([0,-.013,2.164]),.298)
+    for s in (-1,1):
+        for j in range(3):
+            t=np.linspace(0,1,14)
+            path=np.c_[s*(.294+.36*t),-.036+0*t,2.114-j*.056+.086*np.sin(6*t+1.1*j)]
+            tube(m,METAL,path,.014,5,1.34)
+        craft.member(m,(s*.817,-.081,1.192),(s*.817,-.081,1.823),.038,.041,BRZ,"strap",arris=.006)
+    for z in (1.194,1.829):
+        craft.member(m,(-.82,-.081,z),(.82,-.081,z),.042,.036,BRZ,"strap",arris=.005)
+    for s in (-1,1):
+        c = np.array([.85*s,-.45,.98])
+        craft.turned(m,c,Z,[(0,.196),(.035,.218),(.061,.127),(.104,.142),(.211,.346),(.23,.352)],
+                     BRZ,"plate",16)
+        m.solid(c+Z*.115,(.47,.47,.23))
+    for z,width,depth,rise,stock,band in ((1.01,.842,.563,.068,BRZ,"plate"),
+                                          (1.096,.74,.471,.122,made.STONE,"rib"),
+                                          (1.178,.928,.684,.046,BRZ,"strap")):
+        craft.member(m,(-width/2,-.45,z),(width/2,-.45,z),depth,rise,stock,band,arris=.009)
+    m.solid((0,-.45,1.09),(.928,.684,.221))
+    _wave(m,np.array([-.34,-.701,1.095]),np.array([.34,-.701,1.095]),.061,.011)
+    return m
+
+
+def seat(length=1.36):
+    """A fringed cushion lashed over one end of the worn seat."""
+    m=made.bench(length)
+    x=np.linspace(.08,.585,25)
+    y=np.array([.268,.249,.17,-.206,-.265,-.278,-.286,-.267])
+    z=np.array([.215,.461,.461,.465,.451,.337,.197,.101])
+    t=np.linspace(0,1,len(y))[:,None]
+    folds=np.sin(48*x+2*t)
+    p=np.stack(np.broadcast_arrays(x[None],y[:,None]+.011*folds,z[:,None]+.008*folds),2)
+    uv=np.stack(np.broadcast_arrays(.02+(x[None]-.08)*.44,DYES.v("red",.06+.89*t)),2)
+    m.grid(CLOTH,p,uv,1.06)
+    for i,c in enumerate(p[-1]):
+        tube(m,METAL,[c,c-[.004,0,.031],c-[.005,.012,.065-.015*(i%3)]],.006,4,(.96,.83,.53))
+    for y in (.195,-.197):
+        for x in (.103,.563):
+            craft.turned(m,(x,y,.419),Z,[(0,.015),(.053,.022),(.065,.014)],BRZ,"plate",7)
+    return m
+
+
+def mariner_floor():
+    """Eight-point wind rose laid flush into the approach to the seat."""
+    m = Mesh()
+    c=np.array([0,0,.011])
+    # A band of recessed woven sail, stretched between narrow bronze clamps.
+    for i in (-1,1):
+        x=i*.988
+        craft.member(m,(x,-.407,.013),(x,.407,.013),.046,.023,BRZ,"bar",arris=.004)
+        for y in (-.383,.383):
+            craft.member(m,(0,y,.012),(x,y,.012),.033,.024,BRZ,"strap",arris=.003)
+        for j in range(15):
+            y=-.35+j*.048
+            tube(m,METAL,[[x,y,.009],[x*1.044,y+.008,.014],[x*(1.086+.014*(j%3)),y,.009]],.006,4,1.11)
+        for dy in (-.173,.173):
+            _wave(m,np.array([i*.368,dy,.017]),np.array([i*.926,dy,.017]),.006,.007)
+    p=np.array([[x,y,.005] for x,y in [(-1,-.39),(1,-.39),(1,.39),(-1,.39)]])
+    m.quad(CLOTH,*p,[(0,DYES.v("red",.05)),(.98,DYES.v("red",.05)),
+                      (.98,DYES.v("red",.81)),(0,DYES.v("red",.81))],.71)
+    a=np.linspace(0,math.tau,41)
+    for j,r in enumerate((.29,.334)):
+        tube(m,METAL,c+r*np.c_[np.cos(a),np.sin(a),0*a],.009,4,1.2)
+    g=Mesh()
+    _star(g,np.zeros(3),.298,Z)
+    m.add(g,c,scale=(1,1,.18))
+    return m
+
+
+def _efflorescence(m,line,normal,R,reach=.16,hanging=False):
+    """Foam-like beds following the mortar line and isolated long seepage trails."""
+    line=np.asarray(line)
+    across=unit(line[-1]-line[0])
+    sign=-1 if hanging else 1
+    length=math.dist(*line[[0,-1]])
+    n=max(6,round(length*32))
+    t=np.linspace(0,length,n)
+    centres=line[0]+t[:,None]*across
+    v=np.array([R.uniform(.45,1.) for i in t])*(.68+.19*np.sin(t*21)+.12*np.sin(t*8))
+    offsets=np.array([-.19,-.05,.085,.23])
+    p=centres[:,None]+normal*np.array([-.006,.013,.011,-.004])[:,None]
+    p+=Z*sign*(v[:,None]*offsets*reach)[:,:,None]
+    uv=np.stack(np.broadcast_arrays(t[:,None]*1.2,offsets[None]*.18),2)
+    c=(.72+v[:,None,None]*.39)*np.array([[.28,.35,.23],[.87,.86,.77],[.72,.71,.62],[.39,.48,.34]])
+    m.grid(ASH,p,uv,c,back=np.dot(np.cross(Z*sign,across),normal)<0)
+    for i in range(1,n-1,4):
+        h=reach*R.uniform(.28,1.21)*(.6+.45*math.sin(t[i]*11))
+        q=np.linspace(0,1,6)
+        path=centres[i]+normal*.006+(sign*Z*h)*q[:,None]
+        path+=across*(.013*np.sin(6*q+t[i]))[:,None]
+        # Each narrow drip has one outward face. Its back is against the stone.
+        half=np.array([.012,.009,.006,.008,.004,.002])[:,None]*across
+        strand=np.stack([path-half,path+half],1)
+        tex=np.stack(np.broadcast_arrays(np.array([.08,.12]),q[:,None]*.25),2)
+        turn=np.dot(np.cross(across,sign*Z),normal)<0
+        m.grid(ASH,strand,tex,R.uniform(.64,1.04),back=turn)
+
+
+def urn_mount(woven=False):
+    """Permanent shrine cage around the held urn. Two floor straps bear the lid.
+    Collar clears the vessel's measured shoulder. The bronze loops are fixed to it.
+    """
+    m=Mesh()
+    r=.482 if woven else .404
+    d=.407
+    h=.962 if woven else 1.085
+    t=np.linspace(0,math.tau,21)
+    for j,z in enumerate((.087,h*.605,h*.737)):
+        rx,ry=(.361,.36) if not j else (r,d)
+        ring=np.c_[rx*np.cos(t),ry*np.sin(t),0*t+z]
+        tube(m,METAL,ring,.022,4,1.43)
+        if j==1:
+            for side in (-1,1):
+                tube(m,METAL,ring+Z*(.063*h+side*.046*np.sin(t*6))[:,None],.014,4,1.43)
+    for side in (-1,1):
+        tube(m,METAL,[(side*x,0,z) for x,z in ((.342,0),(.358,.129),(r,.291),
+             (r,h*.74),(r,.89),(.26,h+.03))],.024,6,1.07)
+        a=np.linspace(-.2,math.pi+.24,15)
+        p=np.c_[side*(r-.09+.117*np.sin(a)),0*a,h-.044+.137*np.cos(a)]
+        tube(m,METAL,p,.021,5,1.31)
+    lid=Mesh()
+    craft.turned(lid,0*Z,Z,[(0,.269),(.036,.285),(.058,.237),(.096,.221),
+                    (.144,.119),(.148,.065),(.206,.07),(.233,.026)],BRZ,"plate",16,1.21)
+    for z,rad in ((.04,.282),(.103,.222),(.157,.076)):
+        craft.turned(lid,z*Z,Z,[(-.01,rad),(0,rad+.012),(.014,rad-.01)],
+                     BRZ,"strap",16,1.48,cap=False)
+    m.add(lid,h*Z,scale=(1,1,.38 if woven else .93))
+    return m
+
+
+def octant():
+    """A map shelf bolted across a shallow blind niche and its brass dial."""
+    m=Mesh()
+    # A pinned hook reaching out from the keystone bears the red pendant.
+    craft.member(m,(-.01,.21,2.255),(-.01,-.40,2.255),.052,.052,BRZ,"bar",arris=.005)
+    craft.member(m,(-.01,.159,2.092),(-.01,-.236,2.255),.036,.032,BRZ,"strap",arris=.004)
+    for z in (1.395,):
+        craft.member(m,(-.665,-.148,z),(.665,-.148,z),.634,.118,made.STONE,"rib",arris=.022)
+        m.solid((0,-.148,z),(1.33,.634,.118))
+        for x in (-.544,.544):
+            craft.member(m,(x,.032,z-.18),(x,-.391,z-.047),.116,.113,BRZ,"strap",arris=.014)
+    g=Mesh()
+    _orrery(g,-.24,1.454,.205)
+    m.add(g,(0,-.883,0))
+    p=np.array([.332,-.22,1.747])
+    craft.turned(m,p+[0,.096,0],FRONT,[(0,.263),(.06,.274),(.09,.24)],BRZ,"plate",16)
+    craft.member(m,p,p+[0,.387,0],.105,.106,BRZ,"bar",arris=.008)
+    _star(m,p,.229)
+    return m

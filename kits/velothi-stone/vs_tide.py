@@ -13,18 +13,43 @@ from vs_stock import (Mesh, Face, WALL, FLOOR, TRIM, METAL, ASH, LAMP, Z,
 def crust(m, line, out, R, reach=.14, hanging=False):
     """Lime teeth, grown on projecting edges. A damp green bed behind them."""
     n = len(line)
-    q = np.array([R.uniform(.25, 1.25) for _ in line])[:,None]
+    u = np.linspace(0,1,n)[:,None]
+    bed = .5+.5*np.sin(14*u+R.random()*6)*np.cos(7*u+R.random()*4)
+    q = (.12+bed**2)*np.array([R.uniform(.57,1.28) for _ in line])[:,None]
     s = -1 if hanging else 1
     D = np.broadcast_to(out, line.shape)
     root = line-D*.02
-    ridge = line+D*q*.045
+    ridge = line+D*(.003+q*.028)
     tip = root+s*Z*q*reach
     u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
-    p = np.stack([root-s*Z*.07, ridge, tip],1)
+    p = np.stack([root-s*Z*(.024+q*.027), ridge, tip],1)
     uv = np.stack(np.broadcast_arrays(u[:,None], [0,.065,reach+.065]),2)/2.5
-    c = np.array([[.24,.41,.29],[1.,.97,.88],[.57,.65,.62]])*(.67+.38*q[:,None])
+    c = np.array([[.24,.41,.29],[.61,.66,.54],[.26,.34,.25]])*(.67+.38*q[:,None])
     turn = np.dot(np.cross(p[0,1]-p[0,0],p[1,0]-p[0,0]),D[0]) < 0
     m.grid(ASH,p,uv,c,back=turn)
+
+
+def bloom(m, paths, out, seed, depth=.048):
+    """Irregular salt crust with secondary beads around the older colonies."""
+    rng=np.random.default_rng(seed)
+    D=np.broadcast_to(out,paths.shape)
+    for j,(base,n) in enumerate(zip(paths,D)):
+        if rng.random()<.29:
+            continue
+        tangent=np.cross(n,Z)
+        age=rng.uniform(.16,1.24)
+        for k in range(3):
+            r=depth*age*(1.-.31*k)
+            c=base+tangent*rng.uniform(-depth,depth)+Z*rng.uniform(-depth,depth)
+            a=np.arange(7)*math.tau/7+rng.random()
+            lip=r*rng.uniform(.69,1.19,(7,1))
+            edge=c+lip*(np.cos(a)[:,None]*tangent+np.sin(a)[:,None]*Z)-n*.016
+            rim=c+.63*(edge-c)+n*(.012+r*.25)
+            centre=c+r*n*.52
+            q=np.array([[edge[i-1],edge[i],rim[i],rim[i-1]] for i in range(7)])
+            p=np.concatenate([q[:,[0,1,2]],q[:,[0,2,3]],np.array([[rim[i-1],rim[i],centre] for i in range(7)])])
+            colour=rng.uniform(.72,1.32)*np.array([.96,1.09,.82])
+            m.tris(ASH,p,p[...,[0,2]]*.44,colour)
 
 
 def coping(m, mid, r, lip, R, count=24):
@@ -32,7 +57,7 @@ def coping(m, mid, r, lip, R, count=24):
     a = np.linspace(0,math.tau,count*3+1)
     D = np.c_[np.cos(a),np.sin(a),np.zeros(len(a))]
     # Run from the shaft out across the tread, then down to the paving.
-    for dz, inner, outer in ((.31,-.051,.22),(.58,-.096,.24)):
+    for dz, inner, outer in ((.546,-.082,.21),(.673,-.127,.228)):
         z = lip*dz
         section = [(inner+.025,z-.19),(inner,z-.15),(inner,z),
                    (inner+.026,z+.024),(outer,z+.024),(outer,z-.19)]
@@ -41,29 +66,38 @@ def coping(m, mid, r, lip, R, count=24):
         m.grid(WALL,A,uv,.49 if dz<.4 else .68,smooth=False)
     # The inner face steps in twice above the water-dark shaft.
     for i in range(count):
-        angles = (i+np.array([.002,.13,.49,.86,.998]))*math.tau/count
+        angles = (i+np.linspace(.003,.997,11))*math.tau/count
         d = np.c_[np.cos(angles),np.sin(angles),np.zeros(len(angles))]
         slump = np.clip(.54+.65*d[:,1],0,1)
-        peak = (.71+.275*slump+R.uniform(-.025,.015))*lip
-        top = peak-np.array([.079,.032,0,.031,.069])*(.42+.58*slump)
+        peak = (.819+.18*slump+R.uniform(-.025,.015))*lip
+        top = peak-np.abs(np.linspace(-1,1,11))**1.52*(.052+.051*slump)
         dr = R.uniform(-.008,.012)
         section = [(-.012,top*0-.04),(-.012,top-.067),(.008,top-.024),
-                   (.046,top),(.18,top-.008),(.225,top-.031),(.254,top-.08),(.28,top*0-.04)]
+                   (.046,top),(.205,top-.008),(.225,top-.031),(.251,top-.067),(.269,top*0+.48),(.27,top*0-.04)]
         P = np.stack([mid+d*(r+x+dr)+Z*y[:,None] for x,y in section],1)
-        u = angles*r/4
-        v = np.cumsum(np.linalg.norm(np.diff(P[2],axis=0),axis=1))/4
+        for k in (1,2,3,4,5,6,7):
+            for l in range(1,len(P)-1):
+                chip = R.uniform(.002,.009) if R.random()>.14 else R.uniform(.012,.029)
+                P[l,k] += chip*(d[l]*(3-k)*.27-Z*.69)
+        u = angles*r/2
+        v = np.cumsum(np.linalg.norm(np.diff(P[5],axis=0),axis=1))/2
         uv = np.stack(np.broadcast_arrays(u[:,None],np.r_[0,v]+R.random()),2)
-        tone = np.array([.4,.82,.94,1.,.96,.91,.78,.49])[None,:,None]*np.ones((5,1,3))
+        tone = np.array([.54,.91,1.07,1.22,1.18,1.12,.99,.85,.37])[None,:,None]*np.ones((11,1,3))
         tone *= R.uniform(.78,1.08)
-        m.grid(WALL,P,uv,tone)
+        m.grid(FLOOR,P,uv,tone)
         # At zero azimuth the starting end faces -y.
         m.poly(WALL,P[0,::-1],None,.57)
         m.poly(WALL,P[-1],None,.57)
-        m.hull(np.vstack([P[0],P[2],P[-1]]))
+        m.hull(np.vstack([P[0],P[5],P[-1]]))
         for q in (1,6):
             p = P[:,q]
-            crust(m,p,(-1 if q==1 else 1)*d,R,.12,True)
-    crust(m,mid+D*(r+.266)+Z*(.54*lip),D,R,.11)
+            crust(m,p,(-1 if q==1 else 1)*d,R,.044,True)
+        bloom(m,P[::2,7],d[::2],111+i,.041)
+        for x in (2,5,8):
+            p=P[x,6]
+            t=np.linspace(0,1,6)
+            trail=p+(P[x,7]-p)*t[:,None]+d[x]*.006
+            tube(m,ASH,trail,.006+.012*t,5,(1.06,1.09,.86))
 
 
 def _shrine(m, base, r, height, seed):
@@ -86,6 +120,10 @@ def _shrine(m, base, r, height, seed):
         stem = [point(z,t) for z,t in [(.12,0),(.25,-.14),(.41,.06),(.55,.11),(.67,0)]]
         tube(m,METAL,stem,.021,5,col=(1.35,1.17,.78))
         for sign in (-1,1):
+            for j in range(3):
+                z=.22+j*.105
+                branch=[point(z+.1*t,sign*(.018+.26*t)) for t in (0,.3,.61,1.)]
+                tube(m,METAL,branch,[.015,.016,.012,.008],5,(.87,1.37,1.02))
             leaf = [point(z,sign*t) for z,t in [(.33,0),(.49,.21),(.62,.27),(.51,.09)]]
             c = point(.50,sign*.16)
             c += unit(c-base-Z*(height*.50))*.049
@@ -140,11 +178,12 @@ def _side(m,w,side,seed,split):
             craft.member(m,f.at(u,1.12-i*.195,-.11),f.at(u,1.12-i*.195,.54-.161*i),
                          .298-.06*i,.214,M.STONE,"rib" if i==0 else "a",arris=.031)
     for d,h,drip in ((.663,1.36,True),(.105,.45,False)):
-        crust(m,f.at(np.linspace(.31,2.69,50),h,d),f.out,R,.29 if drip else .19,drip)
+        crust(m,f.at(np.linspace(.31,2.69,50),h,d),f.out,R,.127 if drip else .093,drip)
+    bloom(m,f.at(np.linspace(.31,2.69,22),1.275,.66),f.out,seed+side,.045)
     if (seed+side)%3:
         m.add(G.fringe(.39,.54,seed+side+3),f.at(R.choice([.59,2.34]),1.388,.63),f.yaw())
     base = np.array([side*(w/2-.061),1.26,1.46])
-    _shrine(m,base,.457,1.47+R.uniform(-.09,.06),seed)
+    _shrine(m,base,.457,1.35+R.uniform(-.085,.047),seed)
     m.solid(base+.58*Z,(.72,.68,1.16))
     # Fixed footed libation table. All the fruit, coins and flowers are goods.
     seat = np.array([side*(w/2-.234),2.105,1.46])
@@ -192,6 +231,13 @@ def bay(w=7.4,seed=1,floor=True,split=False):
                     m.box(WALL,(x,y,z-.14),(.31,.41,.29))
                 crust(m,np.c_[x-side*.152+np.zeros(12),np.linspace(-.19,.19,12),.46+np.zeros(12)],
                       np.array([-side,0,0]),rand((seed,side)))
+                # The white-green line climbs the foot of the pier unevenly.
+                for j in range(5):
+                    R=rand((seed,side,j))
+                    a=np.linspace(0,1,8)
+                    z=.435+a*R.uniform(.24,.86)
+                    q=np.c_[x-.108*side+.002*np.sin(a*6), (j-2)*.029+.014*np.sin(a*14+j),z]
+                    tube(m,ASH,q,.018*(1-.92*a),5,(.26,.41,.32))
     if floor:
         m.box(FLOOR,(0,1.5,-.35),(w,3,.35))
         m.solid((0,1.5,-.175),(w,3,.35))
@@ -249,4 +295,30 @@ def pendant(drop=2.,r=.24):
         craft.turned(m,c,side*Z,[(.84*r,.63*r),(.95*r,.74*r),(1.035*r,.57*r),
                                   (1.23*r,.27*r),(1.42*r,.185*r),(1.54*r,.12*r)],BRZ,"plate",12)
     craft.chain(m,[c-Z*r*1.49,c-Z*(r*1.49+.13)],BRZ,"bar",link=.13,bar=.014)
+    return m
+
+
+def broken_spring(w=7.4,seed=701):
+    """The light shaft on the high east haunch, with the exposed ends of the courses."""
+    from vs_stock import block
+    m,R=Mesh(),rand(seed)
+    h=H.SECTION[w]
+    points=H.profile(w,h)[-5:-1]
+    for i,(a,b) in enumerate(zip(points,points[1:])):
+        v=b-a
+        for j in range(6):
+            x,z=a+(j+.5)*v/6
+            for side in (-1,1):
+                y=2.15+side*R.uniform(.254,.361)
+                block(m,(x-.017,y,z-.105),(.196,.184,.258),R,mat=WALL,
+                      yaw=R.uniform(-.41,.32),tilt=R.uniform(-.37,.26),solid=False)
+                for q in range(3):
+                    block(m,(x-.084,y+.076*side,z+R.uniform(-.096,.087)),
+                          (.12,.122,R.uniform(.042,.13)),R,mat=FLOOR,yaw=q*.62,solid=False)
+    for j in range(12):
+        x,z=points[R.randrange(3)]
+        t=np.linspace(0,1,14)
+        p=np.stack([x+.09-.19*t+.024*np.cos(t*8+j),2.43+.094*np.cos(t*5+j),
+                    z+.08-t*R.uniform(.21,.61)],1)
+        tube(m,TRIM,p,.023-.018*t,5,(.37,.54,.28))
     return m

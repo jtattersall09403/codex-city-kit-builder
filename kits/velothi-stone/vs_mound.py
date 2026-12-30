@@ -36,19 +36,36 @@ def light_house():
 
 
 def spill(h):
-    m,R=Mesh(),rand("ash chute")
-    for j in range(11):
-        v=np.linspace(0,1,26)
-        p=np.stack([.28-.15*v+.045*np.cos(v*23+j)+R.uniform(-.09,.09),
-                    (j-5)*(.045+.019*np.sin(v*8))+.032*np.sin(v*17),v*h],1)
-        tube(m,ASH,p,R.uniform(.042,.086),6,R.uniform(.82,1.28))
+    """A slumped seam against the exposed bed. Only the centre reaches the crown."""
+    m=Mesh()
+    rng=np.random.default_rng(59)
+    z=np.linspace(0,1,69)[:,None]
+    a=np.linspace(-1,1,21)[None,:]
+    grit=rng.normal(0,.018,(len(z),21))
+    toe=np.exp(-3.7*z)
+    width=.19+.78*toe+.069*np.sin(z*12)+.26*np.maximum(z-.68,0)
+    trace=.063*np.sin(16*z)+.09*z+.108*np.sin(z*27)*toe
+    y=a*width+trace+grit
+    x=(.28+.67*toe+.12*np.cos(23*z)+.048*np.sin(13*y+z*15)
+       -(.29+.49*toe)*abs(a)**1.41+grit*1.42-.53*z**7)
+    p=np.stack([x,y,z*h+grit],-1)
+    c=(.69+.21*(1-abs(a))+.08*np.sin(y*16-z*8)+grit*3)
+    m.grid(ASH,p,p[...,1:]/1.73,np.repeat(c[...,None],3,axis=-1))
+    # Fragments of the jamb caught as the powder settled.
+    R=rand("talus")
+    for j in range(116):
+        i=R.randrange(1,17)
+        b=R.choice([4,5,6,14,15,16])
+        w=R.uniform(.032,.132)
+        block(m,p[i,b]-[.036,0,.023],(w,w*1.23,.81*w),R,yaw=R.uniform(-1,1),
+              col=R.uniform(.48,.92),tilt=R.uniform(-.51,.51),solid=False)
     return m
 
 
 def crossing(w=2.1):
     """Repoussé insert. Origin at the middle of the bottom of the plate."""
     m=Mesh()
-    def line(coords,r=.013,c=1.36,y=-.065):
+    def line(coords,r=.013,c=1.96,y=-.065):
         tube(m,METAL,np.array([(x,y,z) for x,z in coords])*w,r*w,7,c,True)
     t=np.linspace(-1,1,21)
     for i in range(3):
@@ -69,7 +86,7 @@ def crossing(w=2.1):
             p=np.stack([a+t*b,-.066-.027*(1-t*t),z+.008*t*t],1)*w
             q=p+[0,0,(h-.189)*w/5]
             m.grid(METAL,np.stack([p,q]),np.stack(np.broadcast_arrays(.4+t[None]*.09,np.array([.72,.74])[:,None]),-1),
-                   (1.,1.26,1.12),True)
+                   (1.24,2.17,1.82),True)
     return m
 
 
@@ -100,4 +117,103 @@ def plinth(w=1.08):
     block(m,(0,0,.022),(w*1.28,.94,.54),rand("twin ships"),top=1.,solid=True)
     for sign in (-1,1):
         m.add(crossing(w),(0,.414*sign,.09),math.pi if sign==1 else 0.)
+    return m
+
+
+def reach(seed=10):
+    """Silt and green shoots along a three-metre joint at the foot of a wall."""
+    import vs_green as G
+    from vs_stock import FLOOR
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    R=rand(seed)
+    for i in range(13):
+        x=rng.uniform(-1.48,1.48)
+        y=rng.uniform(-.61,.04)
+        for j in range(4):
+            size=rng.uniform(.044,.18)
+            block(m,(x+rng.uniform(-.21,.21),y+rng.uniform(-.21,.21),-.034),
+                  (size,size*R.uniform(.52,1.46),.043+size*.39),R,mat=FLOOR,
+                  yaw=R.random()*3,col=R.uniform(.56,1.14),tilt=R.uniform(-.18,.18),solid=False)
+        for j in range(5):
+            a=rng.uniform(0,math.tau)
+            length=rng.uniform(.11,.36)
+            root=np.array([x,y,0.])
+            t=np.linspace(0,1,6)
+            d=np.array([np.cos(a),np.sin(a),0.])
+            p=root+length*(d*(t**2)[:,None]+np.array([0,0,1.])*(t*.96-.43*t**2)[:,None])
+            tube(m,TRIM,p,.011-.009*t,4,(.44,.83,.19))
+            G._leaf(m,p[2],a+math.pi/2,length*.64,.22,rng)
+    return m
+
+
+def stepped_jamb(seed):
+    """Fluted posts and paired lotus capitals either side of a tomb mouth."""
+    from vs_stock import craft, BRZ, Z
+    import vs_relief as D
+    m,R=Mesh(),rand(seed)
+    for z,b,d,h in [(0,.46,.56,.24),(.23,.4,.475,.115),(.342,.346,.44,.126),
+                    (2.79,.368,.47,.134),(2.91,.431,.52,.136),(3.03,.55,.61,.143)]:
+        block(m,(0,0,z),(b,d,h),R,solid=False)
+    for j in range(6):
+        z=.456+j*.39
+        block(m,(0,0,z),(.303,.367,.384),R,solid=False)
+        for i in range(5):
+            a=math.pi*(i+1)/6
+            x,y=.161*math.cos(a),-.179*math.sin(a)
+            tube(m,TRIM,[(x,y,z),(x,y,z+.387)],.038,7,R.uniform(.83,1.23))
+        if j in (0,5):
+            craft.turned(m,(0,0,z),Z,[(0,.205),(.035,.219),(.058,.224),
+                         (.073,.211),(.114,.199)],BRZ,"strap",18,cap=False)
+    f=Face((-.3,-.226,2.54),(.3,-.226,2.54),(-.3,-.226,3.17),(.3,-.226,3.17))
+    D.fan(m,f,.30,.018,.038,.311,count=7)
+    return m
+
+
+def trail(seed=84):
+    """Roots break the joints at the edge of the walk. Axis X runs down the slope."""
+    import vs_root as R
+    m=Mesh()
+    rng=np.random.default_rng(seed)
+    for j in range(7):
+        a=np.linspace(0,1,9)
+        v=j*.19+.27*np.sin(a*8+j*.54)
+        p=np.stack([a*rng.uniform(2.3,4.47),v,.29*(1-a)**7+.024*np.cos(a*17+j)-.14*a**6,
+                    (.09-.081*a)*rng.uniform(.29,1.3)],1)
+        R._limb(m,rng,p,7,3)
+    return m
+
+
+def capital(r=4.,wall=3.4,seed=1):
+    """One corner of the Dralas vault, from the floor up to the cornice."""
+    from vs_stock import craft
+    import vs_relief as D
+    m,R=Mesh(),rand(seed)
+    for z,b,d,h in ((0,.61,.62,.28),(.24,.55,.54,.14),(.37,.465,.46,.12),
+                    (wall-.59,.431,.45,.157),(wall-.46,.51,.53,.122),
+                    (wall-.35,.619,.61,.17),(wall-.2,.73,.68,.126),
+                    (wall-.083,.82,.74,.113)):
+        block(m,(0,.027,z),(b,d,h),R,solid=False)
+    for i in range(5):
+        a=(i+1)*math.pi/6
+        p=np.array([.207*math.cos(a),-.219*math.sin(a),0.])
+        tube(m,TRIM,[p+[0,0,z] for z in (.43,.55,wall-.62,wall-.51)],
+             [.039,.044,.044,.039],7)
+    f=Face((-.38,-.325,wall-.44),(.38,-.325,wall-.44),
+           (-.38,-.325,wall),(.38,-.325,wall))
+    D.fan(m,f,.38,.03,.038,.41,9)
+    return m
+
+
+def cornice(r=4.,n=8,seed=3):
+    from vs_stock import craft
+    import vs_relief as D
+    m,R=Mesh(),rand(seed)
+    a=r*math.tan(math.pi/n)
+    for h,d,b,k in ((-.33,.19,.08,"a"),(-.193,.265,.205,"rib"),
+                    (-.057,.326,.076,"a"),(.044,.37,.142,"rib")):
+        craft.member(m,(-a,0,h),(a,0,h),d,b,D.STONE,k,arris=.022)
+    for i in range(19):
+        x=(i-9)*a*.097
+        block(m,(x,-.134,-.288),(.093,.092,.169),R,solid=False)
     return m

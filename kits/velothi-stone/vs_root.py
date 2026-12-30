@@ -139,6 +139,21 @@ def breach(seed=1):
     knot([.68, .04, .84], [.82, .29, .63], .275)
     knot([1.19, .64, .49], [.86, -.38, .63], .148)
     knot([-.05, .21, 1.23], [.4, .97, .2], .244)
+    # Exposed toes lace across the glassy mud along the sloping front.
+    for i,(x,y,z) in enumerate([(1.33,-.56,.49),(1.19,.64,.49),(.68,.04,.84),
+                                (.43,.78,.69),(.21,-.66,.71),(1.76,-.63,.37)]):
+        side = -1 if y<0 else 1
+        for j in range(2):
+            r = .056 if j else .035
+            nodes = [(x,y,z,r)]
+            for k in range(1,6):
+                run = k*.225
+                v = y+side*(run*(.52+.46*j)+.13*np.sin(4*run+i))
+                u = x+run*(1.03-.38*j)+.087*np.sin(6*run+j)
+                nodes.append((u,v,z*(1-run)+.085*np.sin(4*run+i)-.13*run,r*(1-run*.76)))
+            _limb(m,rng,nodes,6,2)
+    from vs_stock import WOOD
+    m.parts[WOOD.mat]=[(p,uv,c*[.94,.97,.81],n) for p,uv,c,n in m.parts.pop(DARK.mat)]
     return m
 
 

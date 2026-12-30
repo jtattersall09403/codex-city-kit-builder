@@ -1174,12 +1174,12 @@
    "id": "hall-4",
    "kind": "lantern",
    "at": [
-    -0.3,
-    -24.0,
-    3.55
+    -1.12,
+    -24.46,
+    3.57
    ],
    "light": true,
-   "fixture": "ARGVsLampCage19",
+   "fixture": "ARGVsLampCage23",
    "colour": [
     1.0,
     0.53,
@@ -1513,14 +1513,14 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/50790ee2dcb25295",
+   "id": "velothi/08281b518a07c548",
    "mesh": "ARGVsHallSilt",
    "type": "STAT",
    "slot": null,
    "position": [
     -1.8,
     -4.7,
-    0.012
+    0.0
    ],
    "yaw": 3.14159,
    "scale": 1.0,
@@ -1779,12 +1779,12 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/1b5a55d19e5eb456",
+   "id": "velothi/d42354b356862e80",
    "mesh": "ARGVsStrider2",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.7,
+    -0.86,
     -21.1,
     5.93
    ],
@@ -1835,14 +1835,14 @@
    "section": "velothi/HarnessHall"
   },
   {
-   "id": "velothi/bc9adbe4754ec1b5",
-   "mesh": "ARGVsLampCage19",
+   "id": "velothi/4de7337804923f83",
+   "mesh": "ARGVsLampCage23",
    "type": "STAT",
    "slot": null,
    "position": [
-    -0.3,
-    -24.0,
-    5.27
+    -1.12,
+    -24.46,
+    5.69
    ],
    "yaw": 0.0,
    "scale": 1.0,

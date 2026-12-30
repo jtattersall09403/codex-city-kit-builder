@@ -1,16 +1,17 @@
 {
+ "leave": "Keep the vault closed except for the return to the wet landing. The robbers deliberately shut both cases on their loot. Chests, urns, dishes and helmet use measured held previews. Their position and number count, the preview geometry does not.",
  "study_sha": "1eeabf4bf3dde949acb6ba03d3bbf3f8ed4c98f77b4f095fdcb44721db0e30b7",
  "renders": [
-  "large-ash-street-4.jpg",
-  "large-ash-street-6.jpg"
+  "nextash-street-7.jpg",
+  "nextash-street-8.jpg"
  ],
  "renders_sha": [
-  "100d22c68bb20b0403be4a556d4d3a0ba1c5664d334e214093669606b25efd41",
-  "c6fc773b06416e788afe9904e230980a8f0b97b6ca32e30766c6777c07f6273a"
+  "0f5f828092b8c4c64c1e304218d648f5bd45f97f695cfcff3bbe9d631bb2c93c",
+  "4d031663f19fd0002ee56fe240ec7033a153957f9ad2e64df670553fa7c81c41"
  ],
  "whole": {
-  "says": "The study fills each bay with clustered memorial vessels and carries the altar carving into the surrounding floor and cornice. Our broad empty shelves and plain table leave the vault sparse.",
-  "verdict": "short"
+  "score": 73,
+  "says": "Empty upper bays and broad plain tablet faces make the memorial feel sparse. The study carries carving from the altar base up to the cornice and fills the niches at several heights."
  },
  "squares": [
   {
@@ -23,8 +24,9 @@
     3.8
    ],
    "render": 1,
-   "says": "The study steps the frieze out onto projecting capitals. Our thin patterned strip disappears behind uninterrupted fluting.",
-   "verdict": "short"
+   "there": "Fluted rib crossing a punched bronze strip above a narrow arch",
+   "says": "The study brings the frieze forward around a projecting capital. Here it vanishes behind a bent shaft.",
+   "score": 69
   },
   {
    "square": "A2",
@@ -36,8 +38,9 @@
     3.7
    ],
    "render": 1,
-   "says": "The study shows deep converging ribs and close courses of vault stones. Our visible ribs kink above oversized wall courses with little dome visible.",
-   "verdict": "short"
+   "there": "Two scalloped bands on broad courses between angular ribs",
+   "says": "The study has deeper ribs curving over closely fitted vault stones. The bands here cut across the ribs at abrupt joints.",
+   "score": 63
   },
   {
    "square": "A3",
@@ -49,8 +52,9 @@
     3.7
    ],
    "render": 1,
-   "says": "The study makes the star itself a lantern with filigree panes in every point. Our plain spikes sit behind a separate cage whose lower point meets the cloth.",
-   "verdict": "short"
+   "there": "Hanging glazed cage surrounded by open triangular rays",
+   "says": "The study shows individual chain links and scrollwork inside each glowing point. Here the suspension is barely visible and the rays have plain narrow insets.",
+   "score": 81
   },
   {
    "square": "A4",
@@ -62,8 +66,9 @@
     3.8
    ],
    "render": 1,
-   "says": "The study has a thick worn arch and a raised cornice turning around the pier. Our narrow striped molding lacks that depth.",
-   "verdict": "short"
+   "there": "Shallow incised band behind a grooved upright and polygonal arch",
+   "says": "The study has more depth and chipped edges where the cornice steps out over the arch.",
+   "score": 70
   },
   {
    "square": "B1",
@@ -75,8 +80,9 @@
     7.1
    ],
    "render": 2,
-   "says": "The place calls for a closed vault with one return to the wet landing, so the extra view down the study arcade is excluded.",
-   "verdict": "not counted"
+   "there": "Web engraving around a recessed timber door with riveted star straps and ring pull",
+   "says": "The closed return matches the arch in detail through layered fittings, worn metal and fine web engraving.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -88,8 +94,9 @@
     7.1
    ],
    "render": 1,
-   "says": "The study packs vessels of several heights into each recess. Our left upper shelf has only low dishes and candles above one large jar and scattered cups.",
-   "verdict": "short"
+   "there": "Low dishes and candles above one large urn and small cups",
+   "says": "The study fills the arches with clusters of graduated vessels. Here most of the upper bay is vacant and the lower offerings sit far apart.",
+   "score": 56
   },
   {
    "square": "B3",
@@ -101,8 +108,9 @@
     6.8
    ],
    "render": 1,
-   "says": "The study carries relief up each tablet and has fine worn strands in the cloth. Ours leaves broad blank tablet faces around narrow repeated bands and cuts the cloth in large sharp teeth.",
-   "verdict": "short"
+   "there": "Seven peaked tablets with narrow bands below a zigzag cloth and two lamps",
+   "says": "The study carves each tablet to its crown and frays the fabric into threads. Here the end tablets are blank and the cloth ends in broad sharp teeth.",
+   "score": 67
   },
   {
    "square": "B4",
@@ -114,8 +122,9 @@
     6.8
    ],
    "render": 2,
-   "says": "The study groups tall and squat urns shoulder to shoulder. Our broad bays leave most of the height above the small offerings empty and isolate one jar per lower shelf.",
-   "verdict": "short"
+   "there": "Two broad bays with small offerings above a solitary tall jar on each lower shelf",
+   "says": "The study varies height across each shelf. Here the upper offerings hug the shelf and the tall jars stand isolated on the right below.",
+   "score": 61
   },
   {
    "square": "C1",
@@ -127,21 +136,23 @@
     9.8
    ],
    "render": 1,
-   "says": "The study spills cloth, necklaces and coins from open chests down to the paving. Our shut boxes have no comparable spread of bequests.",
-   "verdict": "short"
+   "there": "Two shut cases and a helmet lined along the edge of the paving",
+   "says": "Even allowing for the locked cases, the two parallel boxes and lone helmet give less depth and variety of placement than the staggered groups in the study.",
+   "score": 84
   },
   {
    "square": "C2",
    "shows": "Chipped octagonal slab on recessed wave panels with bronze floor border, dish and sprig",
    "ours": [
-    2.5,
-    6.2,
-    4.5,
-    9.8
+    1.6,
+    6.3,
+    6.8,
+    10
    ],
-   "render": 1,
-   "says": "The study sets a thick chamfered altar on a carved continuous plinth within a patterned floor ring. Our slab stands on plain separate legs over bare paving.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Slab with a rounded lip, dark inset emblem and patterned paving ring",
+   "says": "The study steps the foot out below carved panels that continue around the corners. Here a small central motif leaves the ends plain and the slab edge shows little wear.",
+   "score": 75
   },
   {
    "square": "C3",
@@ -153,8 +164,9 @@
     9.4
    ],
    "render": 1,
-   "says": "The study runs worn cloth under the rolls and over the edge between sprigs and trinkets. Our stiff pennant hangs below a bare top with only bowls and scrolls.",
-   "verdict": "short"
+   "there": "Two parallel tied rolls on a bare top above a pointed cloth hanging from a rail",
+   "says": "The study layers a worn runner, sprigs and small offerings under and around the rolls. Here the cloth hangs stiffly below the lip and the rolls sit apart from the dishes.",
+   "score": 65
   },
   {
    "square": "C4",
@@ -166,9 +178,10 @@
     10
    ],
    "render": 1,
-   "says": "The study steps the wall foot out in blocks beside inlaid paving. Our slim shelf edge and unbroken field of dark tiles lose both layers.",
-   "verdict": "short"
+   "there": "Narrow shelf ledges and fluted shaft meeting tiled floor beside a shell border",
+   "says": "The study builds up the wall foot in rough projecting courses. Here the shaft ends flush and the shelf has a single smooth edge.",
+   "score": 79
   }
  ],
- "whole_sha": "9c654e835d92af281d292258bdce5c7ac0248855f290fc124b557dc1539bbf92"
+ "whole_sha": "700c01757e371c2dab877de55f25d663d89a6915a59d88ae2cde657fffb40ce8"
 }

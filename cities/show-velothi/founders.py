@@ -15,6 +15,12 @@ def founders(s):
              haze=.009, ambient=(.235, .218, .21))
     radius = 4.
     r.put("DralasCrown", lambda: H.round_room(radius, "duuupuuu", wall=3.4, high=2.65, seed=53), big=True)
+    for i in range(8):
+        a=(i+.5)*math.pi/4
+        b=i*math.pi/4
+        t=radius/math.cos(math.pi/8)-.08
+        r.put("AncestorCapital",D.capital,t*math.sin(a),-t*math.cos(a),a+math.pi)
+        r.put("AncestorFrieze",D.cornice,radius*math.sin(b),-radius*math.cos(b),b+math.pi,3.4)
     r.zone("A", (-radius, -radius, 0.), (radius, radius, 6.05))
     r.door("velothi/founders/in", 0., -radius-.48, 0., math.pi, "up the stair to AshWalk",
            "velothi/founders", kind="inside")
@@ -34,12 +40,12 @@ def founders(s):
     r.put("CrossingInlay", D.tide_ring, 0., 0.)
     r.put("TableShip", D.plinth, 0., 0.)
     # A second strip of the household silk hangs from pins in the front stone lip.
-    r.put("DralasFringe", lambda: M.banner(.75, .56), 0., -.58, 0., .61)
+    r.put("DralasFringe", lambda: M.banner(.85, .625, torn=True, frayed=True, gather=True), 0., -.58, 0., .61)
     for key, x in (("west-cup", -.91), ("east-cup", .91)):
-        r.top(key, x, 0., .71, math.pi, (.82, 1.14, .72), "glazed bowl|ash salts|coin",
-              "household", "a bowl for each shore, with ash and the fare for the crossing", amount="few")
-    r.top("passage", 0., .02, .71, math.pi, (.98, 1.14, .65), "certificate|certificate|gem ruby",
-          "household", "two rolls recording passage for the living and the dead", amount="few")
+        r.top(key, x, 0., .71, math.pi, (.82, 1.14, .72), "glazed bowl|ash salts|coin|beaker|nightshade|coin",
+              "household", "a bowl for each shore, with ash and the fare for the crossing", amount="full")
+    r.top("passage", 0., .02, .71, math.pi, (.98, 1.14, .65), "certificate|certificate|gem ruby|ink|pen|wax",
+          "household", "two rolls recording passage for the living and the dead", amount="full")
 
     # Each recess is .98 deep. A seated .952 m urn clears the underside of the upper board by .108 m.
     bequests = (
@@ -74,8 +80,8 @@ def founders(s):
                     why=f"the {person}’s ashes, tied into a travelling case", z=.28)
         r.top(person+"-foot", x-side*.49*c, y-side*.49*t, .28, a, (.91, .8, .94),
               "beaker|bowl|nightshade" if i%2 else "beaker|ash salts|apple|bowl", "household",
-              "the family’s fresh offering beside the funeral beaker", amount="some")
-        r.top(person+"-crown", x, y, 1.46, a, (1.85, .8, .72), gifts, "household", why, amount="some" if i in (1, 3, 6) else "full")
+              "the family’s fresh offering beside the funeral beaker", amount="full")
+        r.top(person+"-crown", x, y, 1.46, a, (1.85, .8, .72), gifts, "household", why, amount="full")
 
     r.stand("plunder", "dunmer box", -2.98, .69, -math.pi/2, "container",
             "the chief has slipped the black ring into his pouch and shut the box on the beakers",

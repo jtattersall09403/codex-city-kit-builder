@@ -1,14 +1,17 @@
 {
+ "leave": "Keep the stripping of the place visible. The removed armour leaves empty hooks. The workers are packing goods into lidded cases. Crates, sacks, pallet, worktables and tools use measured held stand-ins. Judge the placement, leave their proxy surfaces out.",
  "study_sha": "b3c38b66383fb7b6431ca3ff85fdc7f90cf480e0f0294d906bd48e9e2e291edd",
  "renders": [
-  "large-high-doors-2.jpg"
+  "nexthigh-doors-2.jpg",
+  "nexthigh-doors-4.jpg"
  ],
  "renders_sha": [
-  "3e782969745cde13e97c5933c95019e1abf8f2061398bc95a1230ced7afce015"
+  "f4023bb7de0efcfef01c17e9ab806ba38decb1395262e588549fef2da5a14238",
+  "3a598d0554476998e8786a892a615f560c75e623b2e00eaf9bf252ff264ee1b2"
  ],
  "whole": {
-  "verdict": "short",
-  "says": "The hard cut of the silt across the flags and the bare end wall flatten the aisle. The harness blends into the rack."
+  "score": 86,
+  "says": "The last shell and lanterns obscure the end arch. Hard shadows cross a smooth aisle, the cases sit isolated and the foreground pier breaks into sharp slabs."
  },
  "squares": [
   {
@@ -16,26 +19,28 @@
    "shows": "Pointed red niches with carved floral tablets and double rims beneath the vault",
    "ours": [
     0,
-    0,
-    2.8,
-    4.6
+    0.4,
+    1.9,
+    3.9
    ],
    "render": 1,
-   "says": "The study has inset floral reliefs in double pointed frames. Ours has bare masonry and a low shelf arch.",
-   "verdict": "short"
+   "there": "Stepped mouldings frame three fans carved into an arched tablet.",
+   "says": "The fan points and stems disappear against dark horizontal joints. The study picks out even the smallest incisions.",
+   "score": 89
   },
   {
    "square": "A2",
-   "shows": "Chain-hung red lantern with streaked panes, suspension straps and ceiling rings",
+   "shows": "Suspended lantern with streaked panes, wire cage, finials and chain",
    "ours": [
-    2.9,
-    0,
     5,
-    4
+    0,
+    6.8,
+    3.4
    ],
-   "render": 1,
-   "says": "The study has streaked glass and a stepped lantern cap. Our panes are plain and the cap disappears.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Linked chain and capped lantern with diagonal cage and scalloped panes.",
+   "says": "The cage is intricate, but the glass lacks streaks and the chain links lose their glints.",
+   "score": 93
   },
   {
    "square": "A3",
@@ -47,34 +52,37 @@
     3.7
    ],
    "render": 1,
-   "says": "Our layered ribs and individual worn vault blocks carry comparable relief through the hall.",
-   "verdict": "equal"
+   "there": "Layered arch ribs span rows of rough vault blocks.",
+   "says": "The cut joints, moulding depth and weathered block faces match the study.",
+   "score": 97
   },
   {
    "square": "A4",
    "shows": "Wall cornice and fluted pier with broad spalled patch above the rack",
    "ours": [
-    6.8,
+    6.9,
     0,
-    8.9,
+    9,
     4.4
    ],
    "render": 1,
-   "says": "The study shows a broken lip and coarse exposed stone where ours has faint surface cracks.",
-   "verdict": "short"
+   "there": "Squared flutes break off around a horizontal gap and triangular recess.",
+   "says": "The breaks end in hard wedges and straight slots. The study shows a thin flaking lip over pitted stone.",
+   "score": 77
   },
   {
    "square": "B1",
    "shows": "Hollow corrugated shell end edged in green-flecked bronze with fine swirling marks",
    "ours": [
-    0.8,
-    3.7,
-    3.3,
+    0.65,
+    3.6,
+    3.25,
     7
    ],
    "render": 1,
-   "says": "Our green-flecked end shoe and raised rivets add depth to the hollow corrugated shell.",
-   "verdict": "equal"
+   "there": "Studded green-flecked metal frames a dark corrugated opening.",
+   "says": "The worn rim and closely textured folds carry comparable detail around the mouth.",
+   "score": 97
   },
   {
    "square": "B2",
@@ -86,87 +94,94 @@
     7
    ],
    "render": 1,
-   "says": "Our stirrup straps and overlapping suspended shells add depth and hardware to the ribbed flanks.",
-   "verdict": "equal"
+   "there": "Metal bands and pivots over rippled shell walls with another suspended shell beyond.",
+   "says": "The depth of the folds and layered strap attachments hold up to the study.",
+   "score": 96
   },
   {
    "square": "B3",
    "shows": "Distant stepped crescent dais and pointed recess beyond bundles, jars and crates",
    "ours": [
-    5,
-    3.7,
-    6.8,
-    6.8
+    4.95,
+    3.45,
+    6.6,
+    6.6
    ],
    "render": 1,
-   "says": "Our aisle ends at a bare wall and partly hidden arch. The study has steps, a crescent and a pointed recess.",
-   "verdict": "short"
+   "there": "A crescent and carved panel crown an arch behind the shell and lanterns.",
+   "says": "The shell cuts across the arch and lanterns obscure the horns. The dark wall swallows the stepped outline.",
+   "score": 78
   },
   {
    "square": "B4",
    "shows": "Bronze rack with upturned hooks and armour beside a chipped pier",
    "ours": [
-    6.6,
-    3.6,
-    8.6,
-    7
+    6.4,
+    3.65,
+    8.1,
+    7.5
    ],
    "render": 1,
-   "says": "The armour is intentionally gone. The red reins merge into the wood and their buckles are hard to distinguish from the pegs.",
-   "verdict": "short"
+   "there": "Pale harness loops hang from hooks on a red timber rail.",
+   "says": "Buckles look solid and hooks blend into the timber. The study separates the metal edges clearly. Removed armour excluded.",
+   "score": 85
   },
   {
    "square": "C1",
    "shows": "Silt thinning into broken lines over flags below the shell belly",
    "ours": [
     0,
-    6.2,
+    6.7,
     3,
     10
    ],
    "render": 1,
-   "says": "Our silt ends in a clean diagonal. The study shows thin broken crust over the joints.",
-   "verdict": "short"
+   "there": "Thin sand patches overlap slab edges beneath the shell.",
+   "says": "Slab seams cut through in pointed slits and the sand lacks the study’s fine broken crust.",
+   "score": 82
   },
   {
    "square": "C2",
    "shows": "Cracked silt with ragged edges exposing paving in the central aisle",
    "ours": [
-    2.7,
-    6.6,
-    5.6,
+    2.6,
+    6.5,
+    5.45,
     10
    ],
    "render": 1,
-   "says": "Our silt has sharp polygon corners and a straight break across the aisle. The study has crumbling margins and fine fissures.",
-   "verdict": "short"
+   "there": "Broad rippled sand strip with detached angular patches on the flags.",
+   "says": "The smooth centre lacks fine cracks and the edges break into flat polygons under hard shadows.",
+   "score": 74
   },
   {
    "square": "C3",
    "shows": "Strapped pack and bedroll beside plank crate and bench on worn flags",
    "ours": [
-    4.9,
-    6,
-    6.8,
-    9.2
+    4.85,
+    5.9,
+    6.55,
+    8.5
    ],
    "render": 1,
-   "says": "The study groups a strapped pack and bedroll beside the crate. Ours leaves the crate isolated.",
-   "verdict": "short"
+   "there": "A single case sits out from the bench with a second farther along.",
+   "says": "The large gap between case and bench loses the layered grouping of packed goods. Only placement counted.",
+   "score": 70
   },
   {
    "square": "C4",
    "shows": "Lower rack pegs, rolled goods, greaves and deeply flaked pier base",
    "ours": [
-    6.6,
     6.4,
-    8.9,
+    6.6,
+    8.8,
     10
    ],
    "render": 1,
-   "says": "Our rolls have flat polygon ends and the pier lacks the deeply flaked edges of the study. Empty hooks suit the stripped hall.",
-   "verdict": "short"
+   "there": "Empty lower hooks, two rolls and a sharply split pier base.",
+   "says": "Straight dark slots divide the flutes and the rolls have plain ends. The study shows crumbling stone and distinct bindings. Removed greaves excluded.",
+   "score": 79
   }
  ],
- "whole_sha": "e7b452c9807b834a834257b4c6a3b03df6e38367269dc1160db5ca2d3f3f6afa"
+ "whole_sha": "d83bc98bfe642bf984de848bf773362ad981e3e4407de7103e3b92378f3c096c"
 }

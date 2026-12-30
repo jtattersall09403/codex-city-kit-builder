@@ -6,6 +6,7 @@ import vs_hall as H
 import vs_tomb as B
 import vs_wall as W
 import vs_set as V
+import vs_shore as F
 from land import CENTRE
 
 s = Site("sea-tombs", CENTRE["sea"])
@@ -14,6 +15,12 @@ z = 1.6
 
 
 def landing():
+    for side in (-1,1):
+        s.put("SeaKerb"+str(side+1),lambda side=side:F.causeway(982+side),side*1.97,-44.42,0,z)
+        for j in range(5):
+            s.put("WashPier"+str(j),V.tide(lambda j=j:F.stumps(72+j),0,seed=17+j),
+                  side*(3.26+.7*math.cos(j*3.7)), -41+j*4.65,.46*j,0)
+    s.put("ShoreNet",F.net,3.14,-18.86,P/2,z+.036)
     s.put("SeaRoad", lambda: W.paving([(-1.9,-45),(1.9,-45),(1.9,-21),(-1.9,-21)], z, thick=.31, gone=0, seed=67), 0, 0)
     for i in range(6):
         s.put("SeaPier", V.tide(lambda: W.pier(4.55,1.18,5.4,seed=12),z-5.74), 0,-45+i*4.8,0,z-5.74)
@@ -59,6 +66,9 @@ def towers():
         (14.5,9.6,["PPPP","AAAA","SSAA","AASA","DWAA","WAAA"],"SecondTomb"),
         (32.,10.4,["PPPP","AAAA","AAAW","AASS","AASW","WSAS","DAAA"],"BarredHall")]):
         count=len(rows)
+        for k in range(4):
+            s.put("SaltSkirt"+str(i),V.tide(lambda width=width,i=i:F.batter(width,i+1,4+i),0,seed=i),
+                  0,y,k*P/2,0)
         top="open" if i==2 else "shells"
         makers,refs=T.stack("Sea",width,rows,top,gap="n",seed=10+i,over=3.2+i*.6,hook=.68)
         for key,x,v,a,h in refs:
@@ -81,7 +91,7 @@ s.info=dict(title="The sea tombs",peoples=["velothi"],review=True,radius=59,star
             stands_for=["bala-karag","velothi-ruin-28-m82","virtluush"],covers=[r[0] for r in requirements.R if len(r)>1 and "sea" in r[3].split()])
 s.hour="dusk"
 s.hours={"from the water":"day","the catchers":"day"}
-s.views={"from the water":((34,1,2.2),(0,12,10),21),"the catchers":((-.65,-19.7,3.29),(-4.1,-14.7,2.65),16),
+s.views={"from the water":((-11.2,-37.,4.25),(.65,-.3,9.35),21),"the catchers":((-.65,-19.7,3.29),(-4.1,-14.7,2.65),16),
          "the unguarded arch":((1.1,-1.3,11.25),(0,11,11.8),19),"the unfinished crown":((-26,42,3.2),(0,20,12),17)}
 landing()
 catchers()
@@ -95,9 +105,24 @@ def tomb(name, title, slot, gift):
 
 
 def offerings(r, key, x, y, z, angle, sign=1):
-    r.stand(key+"-urn","woven urn",x,y+sign*.52,angle,why="the ashes of a member of the household",z=z+.28)
-    r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade","household",
-          "the offering left beside the sealed urn","the family","some")
+    import vs_island as I
+    import vs_tide as D
+    side=1 if x>0 else -1
+    edge=x-side*.48
+    sea_chart=r.name=="SecondTomb"
+    seed=sum(map(ord,key))
+    r.put("Lords"+key.title(),lambda:I.tier(seed,sea_chart),edge,y,-angle,z)
+    if sea_chart:
+        lamp="ChartLamp"
+        xx,yy=edge+.706*side,y+.565*side
+        r.put(lamp,lambda:V.part(D.pendant,.87,scale=.47),xx,yy,angle,z+2.56)
+        live=key in ("son","son2")
+        r.fire("pilot-"+key,"lantern",(xx,yy,z+2.151),None,lamp,light=live,
+               colour=(1.,.22,.136),**({} if live else {"why":"its paired lamp lights both ledges"}))
+    r.put("FamilyCage",lambda:I.urn_mount(True),x,y+sign*.47,angle,z+.28)
+    r.stand(key+"-urn","woven urn",x,y+sign*.47,angle,why="the ashes of a member of the household",z=z+.28)
+    r.top(key+"-foot",x,y-sign*.49,z+.28,angle,(.91,.8,.94),"bowl|beaker|nightshade|apple|gem ruby","household",
+          "the offering left beside the sealed urn","the family","full")
     high="bowl|horn|chitin plate|old velothi scrap|ewer" if sign>0 else "beaker|ash salts|nightshade|bowl|shell"
     why="burial gifts of the household"
     if key=="pilot":
@@ -106,24 +131,30 @@ def offerings(r, key, x, y, z, angle, sign=1):
     elif key=="son2":
         high="beaker|nightshade|bowl|shell|Skyrim.esm:083B3B"
         why="The Wispmother, the elder son’s story of strange lights over the water"
-    r.top(key+"-crown",x,y,z+1.46,angle,(1.85,.8,.72),high,"household",why,"the family",
+    r.top(key+"-crown",edge+side*.184,y,z+1.46,angle,(1.86,.538,.53),high,"household",why,"the family",
           "some" if key in ("pilot","son2") else "full")
 
 
 def first():
+    import vs_island as I
     r=tomb("FirstTomb","The tomb at the rock","the first lord lies beneath the ruby lamp","the lord’s bronze and silver")
     a=3.
-    r.put("RockVault",lambda:H.tower_room(6,"dupu",up=True,seed=18),big=True)
-    r.put("RockLoft",lambda:H.tower_room(6,"gdpu",down=True,seed=19),z=4,big=True)
+    r.put("RockVault",lambda:I.chamber(6,"dupu",18,loft=False),big=True)
+    r.put("RockLoft",lambda:I.chamber(6,"gdpu",19,loft=True),z=4,big=True)
     r.zone("ashes",(-a,-a,0),(a,a,3.4))
     r.zone("loft",(-a,-a,4),(a,a,7.4))
     r.door("velothi/sea-0/in",-1.5,-3.48,0,P,"the island","velothi/sea-0")
     r.door("velothi/roof-0/in",3.48,-1.5,4,-P/2,"up to the arch","velothi/roof-0")
-    r.put("FirstAsh",lambda:B.ash_pit(1.02,.44,warm=False),.25,-.34)
+    r.put("FirstAsh",I.basin,.25,-.34)
     r.put("LowName",lambda:M.tablet(.85,1.24),.25,.82)
-    r.lamp("ruby","cage",.25,-.34,3.92,drop=1.85)
+    from vs_tide import pendant
+    r.put("IslandRuby",lambda:pendant(1.87,.191),.25,-.34,0,3.92)
+    r.fire("ruby","lantern",(.25,-.34,2.05),None,"IslandRuby",colour=(1.,.31,.21))
     r.lamp("loft","star",.65,.1,7.9,drop=1.5)
-    r.ambient=(.095,.19,.29)
+    r.ambient=(.212,.265,.31)
+    for side in (-1,1):
+        r.lamp("gallery"+str(side),"bracket",side*3.006,-.013,2.93,side*(-P/2),
+               colour=(1.,.647,.398))
     r.day("island",-1.5,-2.84,6)
     for key,x,y,u,v in [("guard",-3.48,1.5,0,-1),("sailor",3.48,1.5,0,1),("wife",-3.48,-1.5,0,1),("kin",3.48,-1.5,0,-1),("tutor",-3.48,-1.5,4,1),("pilot",-3.48,1.5,4,-1)]:
         offerings(r,key,x,y,u,-P/2 if x<0 else P/2,v)
@@ -135,7 +166,7 @@ def first():
     r.stand("robes","dunmer box",-.55,-2.47,0,"container","the keeper’s linen",z=4,contents="household")
     r.free("walk","approach each burial with a bowl","zone:ashes")
     r.free("turn","turn from the stair into the roof passage","zone:loft")
-    r.views={"the first ashes":((-.45,-2.87,1.48),(.2,.7,1.44),15),
+    r.views={"the first ashes":((-.23,-2.94,1.41),(.12,.76,.943),13),
              "the heirloom":((2.35,1.3,5.55),(-1.8,-1.9,5.1),17)}
 
 
@@ -143,26 +174,31 @@ first()
 
 
 def second():
+    import vs_island as I
     r=tomb("SecondTomb","The navigator’s tomb","the navigator’s horn lies between the bowls","the pilot’s signet")
-    r.put("PilotVault",lambda:H.tower_room(6.4,"dgwu",up=True,seed=21),big=True)
-    r.put("PilotLoft",lambda:H.tower_room(6.4,"gdpu",down=True,seed=22),z=4,big=True)
+    r.put("PilotVault",lambda:I.chamber(6.4,"dgwu",21,loft=False),big=True)
+    r.put("PilotLoft",lambda:I.chamber(6.4,"gdpu",22,loft=True),z=4,big=True)
     r.zone("altar",(-3.2,-3.2,0),(3.2,3.2,3.4))
     r.zone("loft",(-3.2,-3.2,4),(3.2,3.2,7.4))
     r.door("velothi/sea-1/in",-1.6,-3.68,0,P,"back to the first roof","velothi/sea-1")
     r.door("velothi/roof-1/in",3.68,-1.6,4,-P/2,"the last arch","velothi/roof-1")
-    r.put("PilotAltar",lambda:M.altar(2.28,"ship"),.32,.87)
-    r.ambient=(.088,.18,.29)
-    for k,x,item in [("port",-.48,"bowl"),("horn",.32,"horn"),("starboard",1.12,"bowl")]:
-        r.top(k,x,.42,.98,P,(.84 if k=="horn" else .68,.64,.68),item,"household","the navigator’s horn and tribute","the family","full")
-    r.put("PrayerBench",lambda:M.bench(1.36),.52,-1.62)
+    r.put("PilotAltar",I.chart,.32,.87)
+    r.ambient=(.204,.246,.294)
+    for k,x,item in [("port",-.53,"bowl"),("horn",.32,"horn"),("starboard",1.17,"bowl")]:
+        r.top(k,x,.42,1.201 if k=="horn" else 1.21,P,(.9,.65,.61) if k=="horn" else (.47,.47,.5),item,"household","the navigator’s horn and tribute","the family","full")
+    r.put("PrayerBench",I.seat,.52,-1.064)
+    r.put("PrayerCompass",I.mariner_floor,.52,-1.81)
     r.stand("rug","woven rug",.6,-1.73,0,"dressing","the line of the old coast",z=4)
-    r.lamp("pilot","star",.32,.02,3.93,drop=1.)
+    r.lamp("pilot","star",.32,.02,3.93,drop=1.13,upright=True)
     r.lamp("pilot-loft","cage",-.32,.14,7.91,drop=1.77)
     r.day("blue",3.02,-1.6,1.85,colour=(.42,.84,1.))
     r.day("roof",-1.6,-3.04,6.)
     for key,y,h,v in [("son",-1.6,0,-1),("father",1.6,0,1),("sister",-1.6,4,1),("son2",1.6,4,-1)]:
         offerings(r,key,-3.68,y,h,-P/2,v)
+    r.put("MeridianLamp",lambda:V.part(M.lamp,"cage",.99,scale=.48),2.82,1.61,0,2.244)
+    r.fire("meridian","lantern",(2.82,1.61,1.855),None,"MeridianLamp",colour=(1.,.58,.26))
     for i in range(3):
+        r.put("OarsmanCage",I.urn_mount,2.65,-.62+i*.86,P/2)
         r.stand(f"oar-{i}","dunmer urn",2.65,-.62+i*.86,P/2,why="one of the three oarsmen")
     r.stand("heirloom","fine chest",1.15,-2.66,0,"container","the seal of a captain",z=4,contents="household",lock=2)
     r.stand("box","dunmer box",-.32,-2.6,0,"container","mouldering charts",z=4,contents="household")
@@ -170,7 +206,7 @@ def second():
     r.stand("grain","ashlander basket",2.59,1.31,P/2,why="spoiled tribute",z=4)
     r.free("offer","keep a line round the table for offerings","zone:altar")
     r.free("climb","clear route to the roof","zone:loft")
-    r.views={"the navigator":((-1.04,-3.04,1.62),(.52,.85,1.34),14)}
+    r.views={"the navigator":((-.34,-3.087,1.324),(.24,.84,1.035),12)}
 
 
 second()
@@ -189,6 +225,8 @@ def barred():
             m=D.bay(seed=14+j,floor=j!=1,split=j in (1,2))
             return H.well_bay(lip=.78,seed=45,shell=m) if j==1 else m
         r.put("TideShaft" if j==1 else f"TideArcade{j}",course,0,3*j,big=True)
+    for j in (1,2):
+        r.put("SeaBreach"+str(j),lambda j=j:D.broken_spring(seed=613+j),0,3*j)
     r.put("TideWicket",D.grate,0,11.92)
     r.put("LastBay",lambda:S.Mesh().add(H.bay(7.4,"pp",32),scale=(1,3.8/3,1)),0,12)
     r.put("LastWall",lambda:H.end(7.4,"altar",36),0,15.8,P)
@@ -210,7 +248,7 @@ def barred():
         k=f"{i//2}{'e' if side>0 else 'w'}"
         r.stand("urn-"+k,"dunmer urn",side*4.31,y-.51,side*P/2,why="the ashes below the bronze memorial",z=.08)
         r.top("bowl-"+k,3.466*side,y+.605,1.772,side*P/2,(.47,.47,.53),
-              "apple|nightshade|coin" if i%2 else "apple|apple|gem ruby","household",
+              "beaker|coin" if k=="3e" else "apple|nightshade|coin" if i%2 else "apple|apple|gem ruby","household",
               "fruit laid on the bronze dish of the memorial","the family","full")
         r.top("tide-"+k+"-low",side*4.31,y+.5,.08,side*P/2,(1.,.85,.91))
         r.goods("tide-"+k,"household","a few heavy things that the sea has not taken",

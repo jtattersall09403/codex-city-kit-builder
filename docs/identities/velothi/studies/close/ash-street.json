@@ -1,14 +1,19 @@
 {
+ "leave": "Keep the mound green and one bronze leaf at the east door. The low pools belong below the hill. The offering fruit, basket, beakers, boxes and sacks are measured held stand-ins. Judge what is where, leave the plain proxy surfaces out.",
  "study_sha": "312f7460b450dae990ed419c202f6f9ee17681aba625c650d3113bb5f0e21e27",
  "renders": [
-  "large-ash-street-1.jpg"
+  "nextash-street-1.jpg",
+  "nextash-street-2.jpg",
+  "nextash-street-3.jpg"
  ],
  "renders_sha": [
-  "adee4701bc592fd328270ac5ae4ddaede04faa30c4e1be4a52054c41c1f7a80d"
+  "93dc3209d925f258f5942d23abc160d7772c299d0dcfd974e0efd039843a490c",
+  "07997d4e210f1519f330421eb791e9290f1f1d8736738f3a9a912150434d5efb",
+  "48ce6868643b740b1835a0c052e62e97b51c8ec91452705c75989902d941f7e6"
  ],
  "whole": {
-  "verdict": "short",
-  "says": "The study joins a planted, stepped mound to the street through roots and a continuous spill of ash. Our bare drum rises behind straight walls. A vertical slot ends above an isolated heap, and the ship and offerings lose definition."
+  "score": 73,
+  "says": "The crown, vertical ash strip and isolated heap lack a continuous trail of broken stone. Shadow obscures the ship and bronze door. Bare paving and sparse offerings leave the approach less detailed than the study."
  },
  "squares": [
   {
@@ -16,26 +21,28 @@
    "shows": "Left shoulder, stepped courses, recessed red lamp under hanging moss.",
    "ours": [
     2,
-    1,
-    4,
+    2,
+    3.5,
     4
    ],
    "render": 1,
-   "says": "The study breaks the slope with an inset lamp and stone lips. Ours rounds straight into a bare wall.",
-   "verdict": "short"
+   "there": "Side niche projects beyond the left rib with a banded hood.",
+   "says": "The hood hides the lamp and lacks the chipped joints and growth that tie the study niche to its slope.",
+   "score": 77
   },
   {
    "square": "A2",
    "shows": "Chain and red glass in deep oval stone surround, ferns between projecting courses.",
    "ours": [
-    3,
     1,
+    0,
     5,
-    4
+    7
    ],
-   "render": 1,
-   "says": "The study has several planted ledges and a deep chain-lit opening. Ours has uninterrupted brickwork above one strip.",
-   "verdict": "short"
+   "render": 3,
+   "there": "Chained red lantern within a web-carved arch above a stone lip.",
+   "says": "The panes lack glass reflections and the bare sill lacks the study's fine shoots and worn edges.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -47,21 +54,23 @@
     5
    ],
    "render": 1,
-   "says": "The study splinters stone around tapering roots that cross the facade. Ours hangs angular forks inside a straight black slot with sky visible through it.",
-   "verdict": "short"
+   "there": "Thick twisted roots over a narrow split between courses.",
+   "says": "The forks stop bluntly at the skyline. Daylight shows through joints where the study has splintered stone and fine rootlets.",
+   "score": 74
   },
   {
    "square": "A4",
    "shows": "Right flank curves away in mossy ledges past another inset lantern.",
    "ours": [
-    6,
-    1,
+    6.5,
+    2,
     8,
     4
    ],
    "render": 1,
-   "says": "The study carries its stepped planting and recessed lights around the curve. Our shoulder ends in a smooth rib.",
-   "verdict": "short"
+   "there": "Outer hood behind a curved rib with tufts along the ledges.",
+   "says": "The hood has a gap along its rim. The ledges stop at the rib and lose the varied planting around the study flank.",
+   "score": 75
   },
   {
    "square": "B1",
@@ -73,47 +82,51 @@
     6
    ],
    "render": 1,
-   "says": "The study weaves flowers and roots down the masonry. Our serrated fronds crowd above two bare retaining walls.",
-   "verdict": "short"
+   "there": "Flowers above stepped walls with drooping leaves and exposed soil.",
+   "says": "A bare wedge of soil cuts into the wall. Repeated tufts lack the study's trailing stems and roots in the joints.",
+   "score": 69
   },
   {
    "square": "B2",
    "shows": "Rigged ship and curling waves in weathered bronze over ringed columns under roots.",
    "ours": [
-    3,
-    4,
-    5,
-    6
+    0,
+    0,
+    3.6,
+    2.5
    ],
-   "render": 1,
-   "says": "The study makes the ship legible in raised sails, rigging and waves. Ours has a low hull and five dots beneath a row of fans, little bronze color and no root crossing the lintel.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Three sails rise over a banded hull and zigzag waves on a projecting plaque.",
+   "says": "The sails blend into the wall. The study distinguishes lines of rigging and wave crests with bright edges and mottled patina.",
+   "score": 77
   },
   {
    "square": "B3",
    "shows": "Rubble and powder descend through ledges beside a deep vaulted recess and embossed brazier.",
    "ours": [
-    4,
-    4,
-    7,
-    8
+    3.5,
+    0,
+    9,
+    7.5
    ],
-   "render": 1,
-   "says": "The study traces ash through broken blocks beside a deep vault and bossed vessel. Our wall is intact above the heap, the hearth shallow and the bowl plain.",
-   "verdict": "short"
+   "render": 2,
+   "there": "A vertical strip of ash studded with small blocks borders the carved fire niche.",
+   "says": "The blocks look suspended in powder beside intact masonry. The study catches debris on broken ledges and has finer relief on the bowl.",
+   "score": 66
   },
   {
    "square": "B4",
    "shows": "Torn patterned silk sags between rings on a planted arch.",
    "ours": [
-    6,
-    4,
-    8,
-    8
+    5.9,
+    4.7,
+    7.4,
+    7.7
    ],
    "render": 1,
-   "says": "The study gathers silk in worn folds between rings. Our straight split banner lacks sag, holes and fraying. A frond cuts across it.",
-   "verdict": "short"
+   "there": "Two patterned tails hang from a bar beside the arch.",
+   "says": "A frond crosses the pattern. The straight folds lack tension and the cut ends lack frayed threads and wear.",
+   "score": 65
   },
   {
    "square": "C1",
@@ -125,21 +138,23 @@
     10
    ],
    "render": 1,
-   "says": "The study layers roots and shoots around weathered stone. Our bare blocks abut an exposed strip of soil and a sack.",
-   "verdict": "short"
+   "there": "Sharp overlapping slabs in front of a sack and boxes at the wall foot.",
+   "says": "The slabs show stretched grain. The study beds the fallen block in moss, roots and shoots.",
+   "score": 54
   },
   {
    "square": "C2",
    "shows": "Ring pulls, raised waves and rivets above irregular paving strewn with leaves.",
    "ours": [
+    0.5,
     3,
-    6,
-    5,
+    3.5,
     10
    ],
-   "render": 1,
-   "says": "The study has raised metalwork, mottled patina and leaf litter between uneven slabs. Our single leaf has faint ribs, no clear pull or edge studs and clean regular paving.",
-   "verdict": "short"
+   "render": 2,
+   "there": "A single bronze leaf with radial straps and a ring above paving slabs.",
+   "says": "The ring and straps almost disappear in shadow. The study has worn highlights, fine studs and leaf litter in irregular joints.",
+   "score": 72
   },
   {
    "square": "C3",
@@ -151,22 +166,24 @@
     10
    ],
    "render": 1,
-   "says": "The study scatters rubble through ash and heaps fruit on dishes. Ours has an isolated cone and a few separated fruits beside empty dishes.",
-   "verdict": "short"
+   "there": "A conical ash heap spreads onto the path below scattered offerings.",
+   "says": "The heap ends in triangular points on clean paving. It lacks the study's embedded rubble and scattered grit.",
+   "score": 57
   },
   {
    "square": "C4",
    "shows": "Bananas and dangling silk framed by red flowers, glossy leaves and roots by pool.",
    "ours": [
-    6,
+    5.5,
     6,
     10,
     10
    ],
-   "render": 1,
-   "says": "The study interlaces near roots and broad leaves below bright fruit. Our terraced wall and angular debris leave the foreground bare of growth. Pools excluded as specified.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Fruit and dishes spaced along a moulded shelf under the cloth tip.",
+   "says": "The offerings are sparse and the cloth meets the fruit. The shelf lacks trailing growth and chipped edges.",
+   "score": 67
   }
  ],
- "whole_sha": "947ba29d8fb4fd87a6fa82ce7cc0994ffc744e1a624e781eba08571c11944ffa"
+ "whole_sha": "7fe792982babc3b1def4e38d8235bd7fe6aec52924cbf7a1eaf53424dafdd387"
 }

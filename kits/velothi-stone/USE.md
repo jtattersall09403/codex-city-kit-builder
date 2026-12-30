@@ -43,3 +43,7 @@ Omit groups for a whole furnishing set. Use complete=True for all its choices. K
 * `vs_mound.drum(r,base,h)` follows the six courses of a breached `vs_tomb.shell` opening east. Plant the ledges with `vs_green.fringe`. Put a cage in each `light_house()` with its hook at 1.82 m, .22 m into the hood.
 * `vs_relief.stele(w,h,seed)` and `crest(w)` are carved fittings for the captain's household. `vs_relief.frame` follows an existing outline in face metres. Use the open bottom on a door.
 * `vs_tide.bay`, `grate` and `pendant` belong to the sea graves. The large lidded shrines are secured to the ledges. Small burial gifts still need goods rows. The stair and home can borrow the pendant where the cage has room to swing.
+
+* The street of riders in `vs_rider` and `vs_captain` has the paired bridge fittings, riding gear and the silt left on the floor of a long hall. Use `silt(length)` down the nave with the clear aisle between the racks.
+* For a second sea grave, combine `vs_island.chamber` with `tier`, `chart` or `basin`. Check the working space under the stair. The shore uses `vs_shore.batter` on each face about the foot, `causeway` along its outer edges, and `stumps` at the sites of lost arches. Seat the posts of `net` in the rock.
+* Set `vs_green.seam` into the wall beside a fractured bed joint. `vs_mound.reach` spreads along the base. The capital and cornice in the same file fit the eight-sided chamber of the founders.

@@ -313,8 +313,8 @@
    "id": "robbery.spot",
    "role": "chest",
    "position": [
-    -3.44,
-    2.88,
+    -3.39,
+    2.59,
     1.15,
     -1.5708
    ],
@@ -543,9 +543,9 @@
    "id": "stars-0",
    "kind": "lantern",
    "at": [
-    -1.1,
-    2.8,
-    4.92
+    -1.31,
+    2.66,
+    4.593
    ],
    "light": true,
    "fixture": "ARGVsLampStar21Upright",
@@ -561,9 +561,9 @@
    "id": "stars-1",
    "kind": "lantern",
    "at": [
-    1.4,
+    1.82,
     4.7,
-    4.975
+    4.894
    ],
    "light": false,
    "fixture": "ARGVsLampStar17Upright",
@@ -580,8 +580,8 @@
    "id": "stars-2",
    "kind": "lantern",
    "at": [
-    0.15,
-    6.2,
+    -0.49,
+    6.45,
     4.9
    ],
    "light": true,
@@ -598,9 +598,9 @@
    "id": "stars-3",
    "kind": "lantern",
    "at": [
-    -1.23,
+    -2.17,
     8.0,
-    5.108
+    4.866
    ],
    "light": false,
    "fixture": "ARGVsLampStar16Upright",
@@ -617,7 +617,7 @@
    "id": "stars-4",
    "kind": "lantern",
    "at": [
-    0.7,
+    1.15,
     11.7,
     4.42
    ],
@@ -635,9 +635,9 @@
    "id": "stars-5",
    "kind": "lantern",
    "at": [
-    1.6,
+    2.33,
     14.6,
-    4.637
+    4.404
    ],
    "light": false,
    "fixture": "ARGVsLampStar20Upright",
@@ -918,8 +918,8 @@
  ],
  "refs": [
   {
-   "id": "velothi/63c41dfa39a15a6d",
-   "mesh": "ARGVsBay90pp0",
+   "id": "velothi/40e25a8d67c417cc",
+   "mesh": "ARGVsBay90gg0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -932,8 +932,8 @@
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/15e4883285c37697",
-   "mesh": "ARGVsBay90pp1",
+   "id": "velothi/00510c46638add4d",
+   "mesh": "ARGVsBay90gg1",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -960,8 +960,8 @@
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/dc75c3b0c18c6bbf",
-   "mesh": "ARGVsBay90bp0",
+   "id": "velothi/ec94418266c13ff3",
+   "mesh": "ARGVsBay90bg0",
    "type": "STAT",
    "slot": null,
    "position": [
@@ -1156,6 +1156,174 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/feba83129c864605",
+   "mesh": "ARGVsAshStreetNorth",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/f6b1ebf524aceedc",
+   "mesh": "ARGVsBankGrit0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/9b4b62841edf8779",
+   "mesh": "ARGVsBankGrit1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/9f66dddcac145405",
+   "mesh": "ARGVsBankGrit2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/9363a79e5e3894c9",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/6821bf5a07265a39",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/c532de1b9d458ba7",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    9.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/3de99a5b65115ff9",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/d47785ce5eb961bc",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    15.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/f166877dca65809a",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    18.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/e012be8baf5c1c50",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    21.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/32d1fc0b864a0be6",
+   "mesh": "ARGVsBankKeystone",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    24.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/aa9c598d736a084a",
    "mesh": "ARGVsBankRoot",
    "type": "STAT",
@@ -1170,41 +1338,181 @@
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/17a45d3e5b034325",
+   "id": "velothi/af5cb90cdbd7726a",
+   "mesh": "ARGVsBankReveal",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.5,
+    10.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/36fa93db6c37ae54",
+   "mesh": "ARGVsBankShade",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.5,
+    10.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/e9ac9cc541967f49",
+   "mesh": "ARGVsMoundMoss0",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.41,
+    1.5,
+    2.89
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/694d0f603044e996",
+   "mesh": "ARGVsMoundMoss1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.41,
+    1.5,
+    2.89
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/eb207242005c159d",
+   "mesh": "ARGVsMoundMoss2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -4.41,
+    4.5,
+    2.89
+   ],
+   "yaw": 1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/92e9a567fb296a92",
+   "mesh": "ARGVsMoundMoss3",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.41,
+    4.5,
+    2.89
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/4999ec487169f225",
+   "mesh": "ARGVsMoundMoss4",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    4.41,
+    10.5,
+    2.89
+   ],
+   "yaw": -1.5708,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/481310df4c1b4ad6",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.31,
+    2.66,
+    4.573
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/481292a19b2e8724",
    "mesh": "ARGVsLampStar21Upright",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.1,
-    2.8,
-    6.84
+    -1.31,
+    2.66,
+    6.513
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/0cd02a0f93d9f71d",
+   "id": "velothi/556e5a8ef47288c8",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.82,
+    4.7,
+    4.874
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/ad44c5b32da2f75c",
    "mesh": "ARGVsLampStar17Upright",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.4,
+    1.82,
     4.7,
-    6.495
+    6.414
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/6380751f3ceb8da5",
+   "id": "velothi/5cbee551957194dc",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.49,
+    6.45,
+    4.88
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/5cc90d7e2cfa0f51",
    "mesh": "ARGVsLampStar24Upright",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.15,
-    6.2,
+    -0.49,
+    6.45,
     7.12
    ],
    "yaw": 0.0,
@@ -1212,26 +1520,54 @@
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/eab03a06661fbf77",
-   "mesh": "ARGVsLampStar16Upright",
+   "id": "velothi/400f6b2ecb166321",
+   "mesh": "ARGVsBankScreen",
    "type": "STAT",
    "slot": null,
    "position": [
-    -1.23,
+    -2.17,
     8.0,
-    6.528
+    4.846
    ],
    "yaw": 0.0,
    "scale": 1.0,
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/142057e32a71c4c2",
+   "id": "velothi/ffd63fbaf2c0521c",
+   "mesh": "ARGVsLampStar16Upright",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -2.17,
+    8.0,
+    6.286
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/49214a533ba1d186",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    1.15,
+    11.7,
+    4.4
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/72732b4d4aabe3ed",
    "mesh": "ARGVsLampStar26Upright",
    "type": "STAT",
    "slot": null,
    "position": [
-    0.7,
+    1.15,
     11.7,
     6.84
    ],
@@ -1240,14 +1576,42 @@
    "section": "velothi/AshWalk"
   },
   {
-   "id": "velothi/7a78f5bbec5253bb",
+   "id": "velothi/4e6e898c85cd9a3c",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    2.33,
+    14.6,
+    4.384
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/bbd7f70225b94f4e",
    "mesh": "ARGVsLampStar20Upright",
    "type": "STAT",
    "slot": null,
    "position": [
-    1.6,
+    2.33,
     14.6,
-    6.457
+    6.224
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/1cece331d56a49cc",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -1.55,
+    16.35,
+    4.076
    ],
    "yaw": 0.0,
    "scale": 1.0,
@@ -1268,6 +1632,20 @@
    "section": "velothi/AshWalk"
   },
   {
+   "id": "velothi/6615eb64ac1ab378",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    -0.6,
+    19.2,
+    5.48
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
    "id": "velothi/60d696f40d8d96d4",
    "mesh": "ARGVsLampStar18Upright",
    "type": "STAT",
@@ -1276,6 +1654,20 @@
     -0.6,
     19.2,
     7.12
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/AshWalk"
+  },
+  {
+   "id": "velothi/43225eb8f7264197",
+   "mesh": "ARGVsBankScreen",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.85,
+    21.5,
+    4.2
    ],
    "yaw": 0.0,
    "scale": 1.0,

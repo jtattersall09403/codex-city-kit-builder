@@ -807,6 +807,34 @@
    "section": "velothi/BarredHall"
   },
   {
+   "id": "velothi/d860c616b100a683",
+   "mesh": "ARGVsSeaBreach1",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    3.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
+   "id": "velothi/0e0a0a07eee634e2",
+   "mesh": "ARGVsSeaBreach2",
+   "type": "STAT",
+   "slot": null,
+   "position": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": 1.0,
+   "section": "velothi/BarredHall"
+  },
+  {
    "id": "velothi/69365142ff3fab55",
    "mesh": "ARGVsTideWicket",
    "type": "STAT",

@@ -3310,11 +3310,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "guard-foot",
@@ -3340,9 +3342,9 @@
           "why": "burial gifts of the household",
           "on": "guard-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "sailor-urn": {
@@ -3367,11 +3369,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "sailor-foot",
@@ -3397,9 +3401,9 @@
           "why": "burial gifts of the household",
           "on": "sailor-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "wife-urn": {
@@ -3424,11 +3428,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "wife-foot",
@@ -3454,9 +3460,9 @@
           "why": "burial gifts of the household",
           "on": "wife-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "kin-urn": {
@@ -3481,11 +3487,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "kin-foot",
@@ -3511,9 +3519,9 @@
           "why": "burial gifts of the household",
           "on": "kin-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "tutor-urn": {
@@ -3538,11 +3546,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "tutor-foot",
@@ -3568,9 +3578,9 @@
           "why": "burial gifts of the household",
           "on": "tutor-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "pilot-urn": {
@@ -3595,11 +3605,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "pilot-foot",
@@ -3625,9 +3637,9 @@
           "why": "Atlas of Dragons, the pilot’s guide to the places she kept clear of",
           "on": "pilot-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "heirloom": {
@@ -3853,9 +3865,9 @@
           "why": "the navigator’s horn and tribute",
           "on": "port",
           "extent": [
-            0.68,
-            0.64,
-            0.68
+            0.47,
+            0.47,
+            0.5
           ]
         },
         "horn-goods": {
@@ -3870,9 +3882,9 @@
           "why": "the navigator’s horn and tribute",
           "on": "horn",
           "extent": [
-            0.84,
-            0.64,
-            0.68
+            0.9,
+            0.65,
+            0.61
           ]
         },
         "starboard-goods": {
@@ -3887,9 +3899,9 @@
           "why": "the navigator’s horn and tribute",
           "on": "starboard",
           "extent": [
-            0.68,
-            0.64,
-            0.68
+            0.47,
+            0.47,
+            0.5
           ]
         },
         "rug": {
@@ -3931,11 +3943,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "son-foot",
@@ -3961,9 +3975,9 @@
           "why": "burial gifts of the household",
           "on": "son-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "father-urn": {
@@ -3988,11 +4002,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "father-foot",
@@ -4018,9 +4034,9 @@
           "why": "burial gifts of the household",
           "on": "father-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "sister-urn": {
@@ -4045,11 +4061,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "sister-foot",
@@ -4075,9 +4093,9 @@
           "why": "burial gifts of the household",
           "on": "sister-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "son2-urn": {
@@ -4102,11 +4120,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:03199A",
             "Skyrim.esm:0319E3",
-            "Skyrim.esm:02F44C"
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:063B42"
           ],
           "why": "the offering left beside the sealed urn",
           "on": "son2-foot",
@@ -4132,9 +4152,9 @@
           "why": "The Wispmother, the elder son’s story of strange lights over the water",
           "on": "son2-crown",
           "extent": [
-            1.85,
-            0.8,
-            0.72
+            1.86,
+            0.538,
+            0.53
           ]
         },
         "oar-0": {
@@ -4978,8 +4998,7 @@
           "owner": "the family",
           "amount": "full",
           "items": [
-            "Skyrim.esm:064B2E",
-            "Skyrim.esm:02F44C",
+            "Skyrim.esm:0319E3",
             "King of the Murkmire.esp:19DFC8"
           ],
           "why": "fruit laid on the bronze dish of the memorial",
@@ -5128,12 +5147,18 @@
             "Skyrim.esm:02F44C",
             "Skyrim.esm:03199A",
             "Skyrim.esm:064B2E",
-            "Skyrim.esm:0319E3"
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E",
+            "Journey to Baan Malur.esp:19D459",
+            "Skyrim.esm:02F44C",
+            "Skyrim.esm:064B2E",
+            "Skyrim.esm:064B2E"
           ],
           "why": "fruit on the brow of the ledge",
           "on": "fruit",
           "extent": [
-            1.98,
+            2.16,
             0.56,
             0.65
           ]
@@ -5915,10 +5940,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "few",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0B9BCC",
             "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C",
             "King of the Murkmire.esp:19DFC8"
           ],
           "why": "a bowl for each shore, with ash and the fare for the crossing",
@@ -5934,10 +5962,13 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "few",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0B9BCC",
             "Journey to Baan Malur.esp:0A9185",
+            "King of the Murkmire.esp:19DFC8",
+            "Skyrim.esm:0319E3",
+            "Skyrim.esm:02F44C",
             "King of the Murkmire.esp:19DFC8"
           ],
           "why": "a bowl for each shore, with ash and the fare for the crossing",
@@ -5953,11 +5984,14 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "few",
+          "amount": "full",
           "items": [
             "Skyrim.esm:033761",
             "Skyrim.esm:033761",
-            "Skyrim.esm:063B42"
+            "Skyrim.esm:063B42",
+            "Skyrim.esm:04C3C6",
+            "Skyrim.esm:04C3C8",
+            "ccBGSSSE037-Curios.esl:000827"
           ],
           "why": "two rolls recording passage for the living and the dead",
           "on": "passage",
@@ -5972,7 +6006,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
             "Skyrim.esm:03199A",
@@ -5991,7 +6025,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:05CAE1",
             "Journey to Baan Malur.esp:04EF1F",
@@ -6028,7 +6062,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
             "Journey to Baan Malur.esp:0A9185",
@@ -6068,7 +6102,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
             "Skyrim.esm:03199A",
@@ -6087,7 +6121,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:04C3C6",
             "Skyrim.esm:04C3C8",
@@ -6125,7 +6159,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
             "Skyrim.esm:03199A",
@@ -6164,7 +6198,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
             "Journey to Baan Malur.esp:0A9185",
@@ -6184,7 +6218,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:02F44C",
             "Skyrim.esm:0B9BD2",
@@ -6204,7 +6238,7 @@
           "role": "goods",
           "goods": "household",
           "owner": "the family of Dralas",
-          "amount": "some",
+          "amount": "full",
           "items": [
             "Skyrim.esm:0319E3",
             "Skyrim.esm:03199A",

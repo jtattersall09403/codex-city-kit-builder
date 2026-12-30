@@ -1,16 +1,17 @@
 {
+ "leave": "Keep a single barred egg opening in the last wall. The pit and flooded hall share one water level.",
  "study_sha": "6ccad0bf9a27ba733aa2e136c1d8c6d2b9cfb16a2e1fb4765d951331f83cc76f",
  "renders": [
-  "large-sea-tombs-1.jpg",
-  "large-sea-tombs-2.jpg"
+  "nextsea-tombs-1.jpg",
+  "nextsea-tombs-2.jpg"
  ],
  "renders_sha": [
-  "ca1ce327ebfe524e49e04a88d05e18e8fa550f102ef2b84407cfb0a1f703404a",
-  "3bb88b96711c27f75c6c33012f1771572f8f2f194965b0856d14be145d62fdb6"
+  "2a55c05bfe0afab7fb5ed792c6fe127de8d1553596b7dff2235310f8b7dd3f53",
+  "9078094d796d260c7f3a8159ecf5956ddbeca9340dc62a4cda6a2d191f553f08"
  ],
  "whole": {
-  "says": "The high segmented ring reads as a shallow basin. The study gives the shaft depth with stepped inner masonry and a low worn lip. Sparse shelves and two isolated pendants break the repeated procession toward the bars.",
-  "verdict": "short"
+  "score": 82,
+  "says": "The arch carving, grouped lamps and nested grille fill the upper hall well. The plain bands across the coping and dry wall bases lose much of the foreground detail. Metalwork lacks local wear and the roof gaps end abruptly in black."
  },
  "squares": [
   {
@@ -18,13 +19,14 @@
    "shows": "Deep, pitted stone recess over a domed lid with knob, rolled lip and tarnished bands",
    "ours": [
     0,
-    1,
+    1.4,
     2,
-    4
+    3.6
    ],
    "render": 2,
-   "says": "The narrow clearance over the jar loses the deep arched space and chipped inner edge of the study.",
-   "verdict": "short"
+   "there": "Deep block reveal over a knobbed lid with two flanges.",
+   "says": "The arch has distinct blocks but several corners jut through the trim. The study has finer pitting and varied tarnish around the lid.",
+   "score": 86
   },
   {
    "square": "A2",
@@ -32,12 +34,13 @@
    "ours": [
     2,
     0,
-    5,
-    3.4
+    5.4,
+    3.9
    ],
    "render": 1,
-   "says": "The study has more layers of vault ribs and linked chains. Our lone pendant hangs from a straight line.",
-   "verdict": "short"
+   "there": "Fan carvings on successive ribs, linked chains and caged globe lamps.",
+   "says": "The carved edges add detail. Lamp panes are almost uniformly bright and fittings lack the chased collars and fine chain junctions of the study.",
+   "score": 90
   },
   {
    "square": "A3",
@@ -45,25 +48,27 @@
    "ours": [
     5,
     0,
-    8,
-    3.8
+    9,
+    3.9
    ],
    "render": 1,
-   "says": "The study breaks the vault open between ribs and repeats lamps into the distance. Ours has a closed unbroken roof and one lamp here.",
-   "verdict": "short"
+   "there": "Two black openings between decorated ribs beside pendant globes.",
+   "says": "The openings have straight cut edges with little exposed thickness or fracture detail. The globes lack internal modelling.",
+   "score": 82
   },
   {
    "square": "A4",
    "shows": "Jagged split through the wall beside a pointed niche and bronze urn lid",
    "ours": [
-    7.6,
+    7.7,
     0,
     10,
-    3.5
+    3.8
    ],
-   "render": 2,
-   "says": "The study has a ragged fracture beside the niche. Our intact, evenly striped mouldings lack that exposed thickness.",
-   "verdict": "short"
+   "render": 1,
+   "there": "Fluted pier, recessed arch and a rectangular void high over the lid.",
+   "says": "The masonry has relief but the void lacks broken returns. Thin wedges project at several arch joints and the stone lacks granular wear.",
+   "score": 77
   },
   {
    "square": "B1",
@@ -71,12 +76,13 @@
    "ours": [
     0,
     3.2,
-    1.9,
+    2.2,
     6.5
    ],
-   "render": 2,
-   "says": "Our thin straight shelf and bare wall beneath lack the thick worn sill, mineral trails and raised foot of the study.",
-   "verdict": "short"
+   "render": 1,
+   "there": "Angular branches on polished metal, two fruits, footed dish and inscribed ledge.",
+   "says": "The inscription adds fine marks but the branches have sharp elbows and sparse leaves. The bowl and urn lack the fine relief and patina of the study.",
+   "score": 76
   },
   {
    "square": "B2",
@@ -88,8 +94,9 @@
     6.1
    ],
    "render": 1,
-   "says": "The study repeats occupied recesses into the distance. Our last niche is empty and the plinth beneath the shelf disappears.",
-   "verdict": "short"
+   "there": "Two stocked bays with bracketed shelves beside bolted straps and recessed masonry.",
+   "says": "The bracket profiles add depth. Repeated bare branches on the vessels and simple courses behind the bars lack fine carving.",
+   "score": 90
   },
   {
    "square": "B3",
@@ -101,74 +108,80 @@
     6.1
    ],
    "render": 1,
-   "says": "Within the intended egg opening our thin grille lacks the heavy studded joints. The right shelves look sparsely filled.",
-   "verdict": "short"
+   "there": "Bolted wicket and outer rails in front of moulded masonry, a second pair of offerings alongside.",
+   "says": "The gate has comparable layers but clean uniform rails and little surface variation behind them.",
+   "score": 93
   },
   {
    "square": "B4",
    "shows": "Split down to flood line, carved urn, full dish and dripping mineral buildup on sill",
    "ours": [
-    7,
-    3.5,
-    8.5,
-    6.4
+    7.6,
+    1.8,
+    10,
+    7
    ],
-   "render": 1,
-   "says": "Our pier hides most of the offering and the flat shelf lacks the broken edge and crusted supports beside the split.",
-   "verdict": "short"
+   "render": 2,
+   "there": "Close view of a footed dish, fruit, angular bronze stems and growth draped across a grooved ledge.",
+   "says": "The growth stretches into broad stripes across flat folds. The bowl and urn lack small chased details and the shelf edge has little erosion.",
+   "score": 73
   },
   {
    "square": "C1",
    "shows": "Salt fringe at wall foot and rounded streaked left edge of coping across water",
    "ours": [
-    1.7,
+    2,
     5.6,
-    3.9,
+    4.2,
     8.4
    ],
    "render": 1,
-   "says": "The wall foot and coping meet the flood with clean sharp edges. The study has a continuous rough fringe.",
-   "verdict": "short"
+   "there": "Spaced wall brackets and a rounded left rim crossed by pale bands.",
+   "says": "The pale band cuts straight across the joints. Both rim and wall foot lack irregular deposits and streaks.",
+   "score": 64
   },
   {
    "square": "C2",
    "shows": "Scalloped backs and projecting inner course descending into black, worn low front lip",
    "ours": [
     3,
-    5.9,
+    6,
     5.1,
     9
    ],
    "render": 1,
-   "says": "The study steps down from rounded capstones to a projecting inner ledge and darker block courses. Ours drops straight to a plain band.",
-   "verdict": "short"
+   "there": "Peaked blocks over a narrow inner ledge and a broad front course.",
+   "says": "The front course has hard steps and an abrupt central seam. The study has worn hollows and individual streaks across the lip.",
+   "score": 68
   },
   {
    "square": "C3",
    "shows": "Rounded blocks over two courses of shaft lining, slumped near edge with white deposits",
    "ours": [
     4.9,
-    5.9,
+    6,
     7,
     9
    ],
    "render": 1,
-   "says": "The near rim stays high with sharp planar joints and three abrupt material bands. The study dips almost flush and wears smoothly over the edge.",
-   "verdict": "short"
+   "there": "Right-hand capstones over a jointed lining with an undulating outer stripe.",
+   "says": "The outer stripe has sharp boundaries and no drip texture. The capstones lack small chips and variations in edge wear.",
+   "score": 69
   },
   {
    "square": "C4",
    "shows": "White buildup along the plinth and right outer rim across ripples",
    "ours": [
-    6.2,
+    5.8,
     5.6,
     8.5,
     8.4
    ],
    "render": 1,
-   "says": "The right rim and pier bases lack the study’s irregular encrustation and streaks down the stone.",
-   "verdict": "short"
+   "there": "Stepped bracket bases, long straight moulding and the outer right coping.",
+   "says": "The moulding gives depth but lacks the irregular buildup along the foot. The coping has an uninterrupted pale stripe in its place.",
+   "score": 66
   }
  ],
- "whole_sha": "b1baa4f60b5c072a72cae441dd6fd795e93d0b613aacb92a17e2bb4ec270e392"
+ "whole_sha": "7df12cf5a65438a0e8505644a75c4216d6da5c11b6e9c4c52774088c0a53c5f0"
 }

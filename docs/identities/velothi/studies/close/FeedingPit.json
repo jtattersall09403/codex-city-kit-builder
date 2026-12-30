@@ -1,0 +1,189 @@
+{
+ "leave": "Use the apprentice’s portable bedding and packing gear. The household perished centuries ago.",
+ "study_sha": "4cdfc80b3b59e76a2ec8d4ee99e2dfbb2826421095bcbf257cc3c68c0b507ceb",
+ "renders": [
+  "large-silk-courts-2.jpg",
+  "large-silk-courts-3.jpg",
+  "large-silk-courts-4.jpg"
+ ],
+ "renders_sha": [
+  "3ac16285f38348505b55dc77351474c371202f027ddeaa8d88f3ac7fca4b3aa2",
+  "ffb34913d60f222a346b43774cb277a4c4394675892458461d629315cf0ded39",
+  "11b48eb78ea151b03a972ffc0f2f8d185635a048e1880dd9a2a55a34c2e80c21"
+ ],
+ "whole": {
+  "score": 70,
+  "says": "The study gives the spiral depth with projecting worn stone, distinct rim hardware and fine transparent webs. Opaque patches overhead, flat masonry, and repeated clean bands compress the depth here. The portable camp is judged as intended."
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "Deep rounded niche, worn segmented rim and lamp with chain, capped glass and finial.",
+   "ours": [
+    1.6,
+    1.3,
+    3.1,
+    4.2
+   ],
+   "render": 1,
+   "there": "Deep brick recess with engraved trim and a chained lamp in a metal frame.",
+   "says": "The study has chipped rim blocks and layered glass highlights. The lamp panes here look flat and the rim edge runs clean.",
+   "score": 78
+  },
+  {
+   "square": "A2",
+   "shows": "Interlocked heavy chain and crown ring beside fine tangled swags of ceiling silk.",
+   "ours": [
+    3,
+    0,
+    5,
+    3.9
+   ],
+   "render": 1,
+   "there": "Angular chain links beside fine strands interspersed with broad opaque white streaks.",
+   "says": "Opaque streaks overwhelm the silk. The study resolves individual strands across gaps and rounded links all the way to the crown.",
+   "score": 48
+  },
+  {
+   "square": "A3",
+   "shows": "Pulley with grooved wheel, axle bolt, patinated support and chain against stone.",
+   "ours": [
+    4.4,
+    0,
+    5.4,
+    3.7
+   ],
+   "render": 2,
+   "there": "Twin pulley flanges on a beam with a pin and short chain seen edge on.",
+   "says": "The study resolves the bearing, bracket, bolt and worn metal boundaries. Little of that detail can be seen from below. A closer side view would settle this.",
+   "score": 58
+  },
+  {
+   "square": "A4",
+   "shows": "Shadowed niche with worn arch, small suspended lamp and patinated vessels.",
+   "ours": [
+    8.4,
+    1.4,
+    10,
+    5.6
+   ],
+   "render": 1,
+   "there": "Engraved arch with dark masonry returns, a framed lamp and squat pot.",
+   "says": "The study shows deeper wear around the opening and more articulated metalwork in both lamp and vessel.",
+   "score": 75
+  },
+  {
+   "square": "B1",
+   "shows": "Recess sill and stepped stone courses with lichen, draped fabric and clustered dishes.",
+   "ours": [
+    1.6,
+    3.2,
+    3,
+    5.7
+   ],
+   "render": 1,
+   "there": "Etched sill with cups above flush blockwork and a few yellow flecks.",
+   "says": "The study layers projecting courses, chipped joints and clumps of growth below the sill. Ours lacks that relief.",
+   "score": 64
+  },
+  {
+   "square": "B2",
+   "shows": "Near cage with bent ribs, riveted hoops, worn edges and foot loops.",
+   "ours": [
+    3,
+    3.3,
+    4.2,
+    6.6
+   ],
+   "render": 1,
+   "there": "Rusty cage with bent flat bars, three polygonal bands, bolts and a striped base.",
+   "says": "The study has finer rib bends, distinct rivet heads and bright scuffed edges separating the joints. Ours loses those intersections in dark rust.",
+   "score": 71
+  },
+  {
+   "square": "B3",
+   "shows": "Far cage with ring hanger, slender dome bars and studded bands.",
+   "ours": [
+    5.9,
+    5.1,
+    7.2,
+    8.6
+   ],
+   "render": 1,
+   "there": "Second suspended cage with stud heads and patinated floor visible between bars.",
+   "says": "The study resolves a thicker suspension eye and finer band edges. Abrupt bends and broad flat bar ends simplify ours.",
+   "score": 76
+  },
+  {
+   "square": "B4",
+   "shows": "Curving raised walk with block coping, tie rings and uneven reflective surface.",
+   "ours": [
+    7.9,
+    5.8,
+    10,
+    9.1
+   ],
+   "render": 1,
+   "there": "Curved web border with cross straps above a striped lip and side rings.",
+   "says": "The study varies block heights, chips, surface gloss and ring mounts. The repeating trim here has little edge damage or separation from the path.",
+   "score": 69
+  },
+  {
+   "square": "C1",
+   "shows": "Deep curved masonry below the ramp with broken projecting courses and growth in seams.",
+   "ours": [
+    5.4,
+    2,
+    8.3,
+    5.8
+   ],
+   "render": 3,
+   "there": "Courses of scratched masonry following the wall under the ramp.",
+   "says": "The study has ledges with distinct shadows and tufts in recessed joints. Dark outlined seams dominate a comparatively flat wall here.",
+   "score": 63
+  },
+  {
+   "square": "C2",
+   "shows": "Shrine with raised ornament, bowls, offerings, flowers and flanking fire stands.",
+   "ours": [
+    1.3,
+    3.4,
+    5.2,
+    7.6
+   ],
+   "render": 3,
+   "there": "Panelled altar with repeated spider relief, cups, bowl and flanking braziers.",
+   "says": "The study has more varied offerings, fine metal lips, and weathering. The broad brazier arms and nearly empty table look simpler.",
+   "score": 80
+  },
+  {
+   "square": "C3",
+   "shows": "Near parapet with worn block joints, trailing growth and ring on a green cast bracket.",
+   "ours": [
+    1.5,
+    1.4,
+    3.4,
+    3.8
+   ],
+   "render": 3,
+   "there": "Faceted metal ring below moulded trim on flecked masonry.",
+   "says": "The study resolves a substantial cast mounting plate, pitted coping joints and trailing growth. The attachment here is obscure and the trim stays straight across seams.",
+   "score": 67
+  },
+  {
+   "square": "C4",
+   "shows": "Walking surface with eroded flags, broken wet seams and patches of pooled water.",
+   "ours": [
+    0.3,
+    7.7,
+    3.6,
+    10
+   ],
+   "render": 1,
+   "there": "Walking strip with repeated raised webs crossing dark seams.",
+   "says": "The study resolves granular material and local wear even at close range. Web centres blur, lines break at the seam and the underlying strip has little texture.",
+   "score": 65
+  }
+ ],
+ "whole_sha": "3a393ae2e651ba6ba8751a6a91cb55011ed81245f0ec091a6147992119d2a7d8"
+}
