@@ -16,3 +16,9 @@ passage = H.hall("Urns", "pu tt ap", 7.4, "open", "altar")
 * Read tower letters south, east, north, west. A is blind, S a slit, W a window, D a door, N a niche, P plain. Each 4 m rise costs .4 m of width. At the third floor of an 8 m tower the lip sits 3.6 m from the centre. Add the leaf and its paired destination yourself. Check both approaches to the opening. Use a landing before a sagging plank or stone span.
 * Hall pairs read west then east, advancing 3 m north. Widths are 5, 7.4 and 9 m. Use p for blind, u for urns, t for tombs, a for ash, w for panels, d for a door, o for open, b for a breach and g for glass. Call H.shelf_tops before filling a ledge. Its closed neighbour can look inviting on plan.
 * Use the maker's dimensions for occupied parts. V.part also scales a fragment, including its collision. Keep steps and doorways at walking scale. Bound drifts within the paving and run their edges below the support. Give a hanging lamp its measured M.LIGHT offset, a single flame row and the glass colour.
+
+## Choosing the contents
+
+Call `vs_furnish.furnish("HighHome", seed=17, groups=["window", "pantry"])` for part of a house. Omit groups for the whole space. A seed chooses optional bundles within each habit and preserves the shelf or table that each bundle needs. Use `complete=True` to inspect every choice. The plan contains measures, item references and colours. Place it around the actual door swings, windows and routes, then rerun the furnishing solver.
+
+The driver's house offers a supper below, chests and a bed above. Balormaak can take the high threshold and stair together. At Kaochalit the upper floor alone can survive above a break in the lower courses. Use HarnessHall for the drivers' rigging, tally desk and disturbed burial, and StreetCamp for the hired men's stores and fire at Bala Karag. Supply each household's names, keys, locks, goods worth stealing and destinations locally.

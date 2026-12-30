@@ -34,7 +34,7 @@ def street():
     # Two courses of the old road bend past the packers' fire.
     s.put("Approach", lambda: W.paving([(-5.2, -30), (.1, -30), (4.2, -21.), (4.2, -17.02),
                                         (-1.8, -17.02), (-1.8, -21.)],
-                                       Z0+.045, seed=23, gone=.13, kerb=False, col=.75, cell=1.5), 0, 0)
+                                       Z0+.045, seed=23, gone=0., kerb=True, col=.75, cell=1.5), 0, 0)
     # the block where riders got down, and the long stair up to it
     s.put("GreatBlock", lambda: W.stepped(3.2+2*.38*8, 9, .75, .38, climb=False), 0, 3, 0, Z0)
     s.put("GreatStair", lambda: W.stair(2.45, 27, .25, .30, seed=2), 0, 3-1.6-8.1, 0, Z0)
@@ -150,7 +150,7 @@ def high_home():
     r.stand("rug", "woven rug", .1, -1.0, 0., "dressing", "hers, by the pattern: a net of red threads")
     r.rank(-a, -a+.42, P2, -P2, [("k-jar", "tall jar", "saltrice, a third full"), ("k-basket", "ashlander basket", "kindling and dry moss"), .05, ("k-urn", "dunmer urn", "water, carried up the planks"), ("k-sack", "tied sack", "meal")])
     r.stand("k-crate", "small crate", 2.45, .62, P2, why="arrows, by the bundle")
-    r.goods("south-wall", "tools", "his spare quiver, a coil of rope and a hat", "hat|boot|basket", "the archer", "some", 1.2, hung="s", along=.67, height=1.55, **{"in": "zone:A"})
+    r.goods("south-wall", "tools", "the archer’s hat, boots and carrying basket", "hat|boot|basket", "the archer", "some", .82, hung="s", along=.50, height=1.55, **{"in": "zone:A"})
     r.day("driver-south", -w/4, -a+.15, 1.9)
     for side in (-1, 1):
         r.day(f"bed-{side}", side*(a-.15), -w/4, 5.9)
@@ -192,10 +192,10 @@ def harness_hall():
     r.put("Crypt34", lambda: H.round_room(3.4, "oupuaupu", 2.5, 3.0, 5), x, yc, math.pi)
     r.zone("crypt", (x-2.5, yc-2.5, 0), (x+2.5, yc+2.5, 3.))
     # silt from the street has come down the stair; it lies thick only at the broken bay and in the middle of the way
-    dz = lambda u, v: .30*S.np.exp(-((v-19.6)/1.3)**2-((u+3.4)/1.5)**2)+.05*S.np.exp(-(u/1.6)**2)+.035*S.noise2(u, v, 3)-.03
+    dz = lambda u, v: .30*S.np.exp(-((v-19.6)/1.3)**2-((u+3.4)/1.5)**2)+.05*S.np.exp(-(u/1.6)**2)+.035*S.noise2(u, v, 3)+.016*S.noise2(11*u, 11*v, 71)-.03
     r.put("HallSilt", lambda: H.drift([(-2.4, 0), (2.4, 0), (2.4, 17.6), (3.7, 17.6), (3.7, 21), (-3.7, 21), (-3.7, 17.6), (-2.4, 17.6)], dz, col=(.42, .36, .29), cell=.17, solid=False), x, y0, math.pi, .012)
     for i, v in enumerate((4.6, 10.4, 16.4)):               # the riding hollows, hung down the middle
-        r.put(f"Strider{i}", (lambda i=i: M.strider(3.4-.5*(i % 2), 1.7, 1.3, 4.13-.25*(i % 2), seed=i)), x+(.25, -.25, .1)[i], y0-v, P2+(.12, -.2, .06)[i], 5.93)
+        r.put(f"Strider{i}", (lambda i=i: M.strider((3.4, 2.7, 3.1)[i], (1.7, 1.45, 1.8)[i], (1.3, .94, 1.12)[i], (4.13, 3.72, 4.21)[i], seed=i)), x+(.25, -.25, .1)[i], y0-v, P2+(.12, -.2, .06)[i], 5.93)
     for i, v in enumerate((1.7, 7.5, 13.4, 19.3)):
         r.lamp(f"hall-{i+1}", "cage", x+(1.5 if i % 2 else -1.5), y0-v, 5.27, 0., 1.9)
     r.day("captain-south", -w/4, -a+.15, 5.9)
@@ -295,7 +295,7 @@ def harness_hall():
 s.hour = "day"
 s.info = dict(title="The street of high doors", peoples=["velothi"], review=True, radius=44, start=(2.6, -20., 1.5, 350), line="A Velothi family street with its doors three floors up, where riders stepped down from silt striders. Hired men have laid planks to the doors and are packing the bronze from the hall below.",
               stands_for=["balormaak", "kaochalit", "bala-karag", "yina", "velothi-ruin-28-m82"], covers=[row[0] for row in requirements.R if len(row)>1 and "street" in row[3].split()])
-s.views = {"up the street": ((-2.55, -28., 3.1), (.6, 6., 10.7), 17), "from the marsh": ((-40., -25., 4.2), (0., 5., 14.), 20), "the planks": ((-3.6, 15.4, 3.1), (2.2, 2.6, 8.4), 20), "from the driver's door": ((-6.7, 5.0, 11.0), (8., -.6, 8.0), 20)}
+s.views = {"up the street": ((-2.55, -28., 3.1), (.6, 6., 10.7), 17), "from the marsh": ((-25., -32., 4.2), (-4., 4., 12.), 19), "the planks": ((-3.6, 15.4, 3.1), (2.2, 2.6, 8.4), 20), "from the driver's door": ((-6.7, 5.0, 11.0), (8., -.6, 8.0), 20)}
 s.stands = [(0, 3, Z0+6.75), (-6.3, 4, Z0+8), (6.5, 11, Z0+8), (11, -3.2, Z0+8)]
 towers()
 street()

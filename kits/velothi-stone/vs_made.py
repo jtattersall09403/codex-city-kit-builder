@@ -351,6 +351,13 @@ def strider(L=3.4, w=1.7, h=1.35, drop=2.6, seats=True, seed=0):
     for j in (0, -1):
         craft.bent(m, (G[:, j]+I[:, j])/2, .066, .054, BRZ, "strap", arris=.006)
     for i in (0, -1):
+        # A bronze shoe caps the sawn chitin. Rivets follow the end plate.
+        edge = G[i].copy()
+        edge[:, 0] += -.012 if i == 0 else .012
+        craft.bent(m, edge, .062, .046, BRZ, "strap", up=(1, 0, 0), arris=.005)
+        for k in range(1, len(edge), 2):
+            p = edge[k]
+            craft.pin(m, p, p+[(-.047 if i == 0 else .047),0,0], .024, BRZ, "plate", heads=(False,True))
         # The cut end is a single two-sided plate, mapped in its own plane.
         end = G[i] if i == -1 else G[i][::-1]
         m.poly(SHELL, end, end[:, 1:]/mesh.TILE[SHELL]+phase, .86)

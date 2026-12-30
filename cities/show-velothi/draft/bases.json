@@ -435,12 +435,12 @@
   "model": "Argonia\\Velothi\\ARGVsApproach.nif",
   "sig": "STAT",
   "obnd": [
-   -364,
-   -2100,
-   94,
-   294,
-   -1191,
-   102
+   -382,
+   -2120,
+   76,
+   314,
+   -1171,
+   106
   ]
  },
  "ARGVsGreatBlock": {
@@ -941,7 +941,7 @@
   "obnd": [
    -259,
    0,
-   -3,
+   -4,
    259,
    1470,
    20
@@ -951,10 +951,10 @@
   "model": "Argonia\\Velothi\\ARGVsStrider0.nif",
   "sig": "STAT",
   "obnd": [
-   -122,
+   -125,
    -61,
    -385,
-   122,
+   125,
    61,
    0
   ]
@@ -963,11 +963,11 @@
   "model": "Argonia\\Velothi\\ARGVsStrider1.nif",
   "sig": "STAT",
   "obnd": [
-   -104,
-   -61,
-   -370,
-   104,
-   61,
+   -100,
+   -52,
+   -332,
+   100,
+   52,
    0
   ]
  },
@@ -975,11 +975,11 @@
   "model": "Argonia\\Velothi\\ARGVsStrider2.nif",
   "sig": "STAT",
   "obnd": [
-   -122,
-   -61,
-   -386,
-   122,
-   61,
+   -114,
+   -64,
+   -382,
+   114,
+   64,
    0
   ]
  },
