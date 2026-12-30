@@ -1,0 +1,185 @@
+{
+ "leave": "the milky water, which is the water lane's; everything that can be carried or bought (mats, rugs, beds and bedding, tables, stools, chests, shelves, jars, baskets, barrels, lanterns, tools, food, herbs, books): these are the game's own things, shown here as plain stand-ins; the furniture is placed in the game; water and falls: another lane makes them",
+ "study_sha": "f4cb741ad788d4baa96f807e3142ebdeb63a42c6b287da2ebea9f6f3ac03ed7b",
+ "renders": [
+  "wood-under-the-ground-6.jpg"
+ ],
+ "renders_sha": [
+  "278eff8170df0dc778c00c89263330af64a745795c2d3dcb3ad3be4edcac3cba"
+ ],
+ "whole": {
+  "says": "floor a flat slab-stone photo with no lime flow; rimstone terraces are small clay-like dishes; columns one ribbed profile repeated; roof one flat sheet; study wetter, deeper, more varied",
+  "score": 55
+ },
+ "squares": [
+  {
+   "square": "A1",
+   "shows": "wet fluted column, stalactites, flowstone mounds",
+   "ours": [
+    1,
+    0,
+    2.8,
+    4.5
+   ],
+   "render": 1,
+   "there": "one ribbed column, capital, flat roof",
+   "says": "study richer: irregular wet flutes, drips, flowstone mounds behind; ours even lathe ribs, matte",
+   "score": 60
+  },
+  {
+   "square": "A2",
+   "shows": "ledged grey roof, stone straws",
+   "ours": [
+    2.5,
+    0,
+    5,
+    3
+   ],
+   "render": 1,
+   "there": "flat roof sheet, hanging clumps, straws, column cap",
+   "says": "study richer: ledged wet rock in depth; ours flat smeared texture, straws are grey rods, clumps hang on nothing",
+   "score": 45
+  },
+  {
+   "square": "A3",
+   "shows": "dense thin straws and stalactites on wet rock",
+   "ours": [
+    5.4,
+    0,
+    7,
+    3
+   ],
+   "render": 1,
+   "there": "flat disc boss with stalactites",
+   "says": "study richer: straws growing from ledged rock; ours disc stuck on a flat roof with striped texture",
+   "score": 45
+  },
+  {
+   "square": "A4",
+   "shows": "column capital meeting roof, stalactites",
+   "ours": [
+    8.4,
+    0,
+    10,
+    4
+   ],
+   "render": 1,
+   "there": "two ribbed columns, stalactite fringe",
+   "says": "study richer: capital fused into ledged roof, varied stalactites; ours regular ribs, blurred texture, no thin straws",
+   "score": 50
+  },
+  {
+   "square": "B1",
+   "shows": "fluted column, tiered flowstone mounds, standing figure, rimstone",
+   "ours": [
+    0.8,
+    2.2,
+    3,
+    6.5
+   ],
+   "render": 1,
+   "there": "ribbed column, two figures",
+   "says": "study richer: tiered flowstone mounds, terraces; ours regular column, bare base, dark wall",
+   "score": 55
+  },
+  {
+   "square": "B2",
+   "shows": "hooded figure with arm raised, quiver, terraces",
+   "ours": [
+    7.3,
+    4,
+    9.2,
+    8.2
+   ],
+   "render": 1,
+   "there": "hooded figure, arm raised, quiver",
+   "says": "figure near equal; study has wet lime crust and drips, ours matte and dry",
+   "score": 85
+  },
+  {
+   "square": "B3",
+   "shows": "kneeling figure, columns, stalagmites",
+   "ours": [
+    3.3,
+    5.4,
+    4.8,
+    8
+   ],
+   "render": 1,
+   "there": "kneeling figure",
+   "says": "study richer: drips and crust folds, stalagmites, columns around; ours chest has a smooth round blob for a face, faceted",
+   "score": 65
+  },
+  {
+   "square": "B4",
+   "shows": "tiered column with seated figure and stalagmites",
+   "ours": [
+    8.5,
+    2,
+    10,
+    7.2
+   ],
+   "render": 1,
+   "there": "two ribbed columns, a sleeve",
+   "says": "study richer: knobbed wet column, stalagmites, rock wall; ours smooth ribs, stretched texture, dark stripe at the base",
+   "score": 50
+  },
+  {
+   "square": "C1",
+   "shows": "flowstone base, scalloped rim, pebbles in shallows",
+   "ours": [
+    5.6,
+    6.5,
+    7.6,
+    8.2
+   ],
+   "render": 1,
+   "there": "clay-like lipped basins",
+   "says": "study richer: fluted flowstone foot, scalloped dripping rim, pebbles; ours smooth pots on sand, no pebbles",
+   "score": 35
+  },
+  {
+   "square": "C2",
+   "shows": "figure feet flowing into floor, crusted boot, rimstone",
+   "ours": [
+    7.2,
+    6.6,
+    9.2,
+    8.8
+   ],
+   "render": 1,
+   "there": "figure legs, angular floor shards",
+   "says": "study richer: feet flowing into wet floor, fallen boot; ours flat polygon plates, sharp edges, a floating-looking stone between legs",
+   "score": 50
+  },
+  {
+   "square": "C3",
+   "shows": "kneeling figure's skirts, crusted bow, rippled lime floor",
+   "ours": [
+    2.8,
+    7,
+    5,
+    9.6
+   ],
+   "render": 1,
+   "there": "kneeling skirts on flat slab floor",
+   "says": "study richer: rippled lime ledges and shallows; ours flat cracked-stone photo, skirt cut by floor, hard polygon edges (bow not counted)",
+   "score": 40
+  },
+  {
+   "square": "C4",
+   "shows": "seated figure's legs, wet rippled floor, shallow pool",
+   "ours": [
+    1.2,
+    6.2,
+    3.4,
+    9
+   ],
+   "render": 1,
+   "there": "seated legs cut by floor, basin",
+   "says": "study richer: rippled floor, rubble, legs resting on it; ours legs sunk into a flat plate with straight edge",
+   "score": 35
+  }
+ ],
+ "whole_sha": "c01388bf5ac24dd4eed076d836e45ceab169276ed82de04ea08a776eb0d73b79"
+}
