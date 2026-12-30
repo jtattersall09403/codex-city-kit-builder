@@ -1,49 +1,67 @@
-# Ayleid kit · PR 26
+# Ayleid kit · PR 26 · work in progress
 
-> Reopened for the owner’s close readings. The counts and release below describe the previous submission. See work.md and the independent verdicts under studies/close.
+Work on `kits/id-ayleid`. The lead merges. The latest verified theatre and hall source is `89bc72a06`, included in `edf8a3baa`. Read [orders](orders.md), the PR comments beginning with [lead], [requirements](requirements.md), [places](places.md), [USE](../../../kits/ayleid-white/USE.md) and the [work log](work.md). The evening order stops all new study and sculpt generation. Keep all twelve studies, including both Gandranen pictures. Build from the corrected place record where a picture makes no sense.
 
-The working branch is `kits/id-ayleid`. The lead merges it. See [requirements](requirements.md) for the demand schedule, [USE](../../../kits/ayleid-white/USE.md) for joints and borrowers, and [work](work.md) for the decisions and the study comparisons.
+## Independent readings
 
-## Rebuild
+Scores give percentages of study quality and detail. Both the whole and the mean of the relevant squares must reach 95. Older entries marked equal without a close reading have no current score. Only the first pair has been read under the new rule.
 
-From the repository root run `bash tools/codex_setup.sh` and use its last line in each new shell. Then run
+| Space | Whole | Square mean | Status and next work |
+|---|---:|---:|---|
+| [theatre](studies/close/theatre.json) | 90 | 90.17 | Short. C4 blunt root tips, C1 seat lips and scraps, A1 grain at the forks, B3 runoff at the stage edge. Break up repeated mats on the floor. |
+| [KeystoneHall](studies/close/KeystoneHall.json) | 95 | 95.25 | Passed. Keep the sightline, pressed timber and wet flags. Weakest is C1 at 90 for press cracks and plate definition. |
+| sculptor | — | — | Unread. Smooth fluted horns and leaves at their feet. |
+| SculptorsCourt | — | — | Unread. Flower columns, hanging growth, rods and occupied niches. |
+| bath | — | — | Unread. Leaning columns, scaled rim, shell stair and rear arcade. |
+| BathHalls | — | — | Unread. Roof grille, carved panels, bench and banded ledge. |
+| library | — | — | Unread. Replace the book slope with fallen dome ribs, earth, stone and ferns. Build two galleries under the remaining half. |
+| BookTunnels | — | — | Unread. Rebuild as three descending stone-vaulted levels of books, scrolls and tablets. Include the reading stand and tomb. |
+| gemin | — | — | Unread. Leaning rock folds and moss. |
+| VaultsOfGemin | — | — | Unread. Hollow the stone, curve the rail and bench, test the hand ridge and light with the visitor carrying it. |
+| arches | — | — | Unread. Piers, arch bands, small panes, yard, porch and steps. |
+| ArchHouse | — | — | Unread. Kitchen, shelves, textiles, stair posts, carved trim and titled goods. |
+
+Finish the theatre before advancing to the sculptor. At every new scene pull, merge origin/main, check the orders and lead comments and run `python tools/register.py uptake ayleid-white`. Keep each pair together. Push after each finished scene and at least hourly, pulling first.
+
+## Rebuild and draw
+
+From the repository root run `bash tools/codex_setup.sh` and use its final line in each shell. A bare paint command fills missing sheets. Explicit names repaint changed sheets in a reused cache.
 
 ```bash
+export OPENBLAS_NUM_THREADS=1
 python kits/ayleid-white/sheets_ay.py
+python kits/ayleid-white/sheets_ay.py AyBark AyFlood AyWelk AyQuartz
+python -m pytest -q tests/test_ayleid_stock.py
 cd cities/show-ayleid
+python plan.py
+python record.py theatre
+python route.py theatre
+python prove.py theatre --build
+export QUICK_OUT=/tmp/ayleid-review THREADS=3 SIZE=2560x1568 AO=1
+CLEAN=1 python quick_ay.py theatre outside in-the-fork at-the-bronze under-the-roots along-the-seats from-the-top-row at-the-broken-door from-the-stage at-the-socket inside-the-throat behind-the-quill at-the-crown at-the-pier-foot
+python quick_ay.py theatre inside among-the-keystones ascending-the-stair below-the-breach at-the-fallen-pier across-the-break at-the-vise before-the-witnesses hands-of-the-witness at-the-last-stone under-the-vault on-the-scree above-the-break the-split-yoke in-the-empty-ring
+```
+
+The drawer writes under `$QUICK_OUT/theatre`. CLEAN drops large held plant proxies for the architecture comparison. Use `python look.py theatre outside` and `python look.py theatre inside` for the regular views. Substitute another scene name and its own cameras for a different pair. At the root use `python tools/closeup.py --help` and the fresh-reader procedure in [studies](../../studies.md). Give the reader every relevant full render and the corresponding study. Open all six pairs, keep the tool's result in [studies.json](studies/studies.json) and use the same comparison folder for the next reading.
+
+## Results and failures
+
+All 36 stock tests and the isolated theatre export passed. The trial produced 176 models, 18 distant versions, 13 sheets and 453 solids. The heaviest view had 414,242 triangles, 35 joined draws, ten sheets and three lights. The theatre route is 57.9 m and the hall route 79.5 m. Their visible and solid clearances are 3.79 and 3.44 m outside, 2.35 and 2.95 m inside. All 3,641 outdoor and 1,845 indoor exported walk points passed. The checker still warns on subtracting two infinite ray distances where there is no ceiling. Furnishing checks passed for 41 hall pieces and five on stage. Moving the live stand inward failed the walk. Restoring it and widening the earlier gaps fixed that. The first root fan failed underfoot before fitting hulls along the runners.
+
+## Still owed
+
+The prior six-scene export and review pictures predate this work. Do not use them as sign-off. Apply [water](../../water.md) to [the recorded basins](water.json), check movement and dry routes, and audit pickups using the measured stock in `kits/core/furnish`. Choose at least 24 actual books by title for Gandranen, including the specified spell and skill books. Replace generic volumes in the yard and house. Keep game files, their geometry and pictures private. Held goods, bodies, interactions, swimming and final lighting need intake checks.
+
+After all six pairs pass, run from `cities/show-ayleid`:
+
+```bash
 names="theatre sculptor bath library gemin arches"
 python plan.py
 python profiles.py
 python record.py $names
+for scene in $names; do python route.py "$scene" || exit 1; done
 python export_ay.py $names
 python prove.py $names
 ```
 
-For a change to one place, run `python route.py arches` and `python prove.py --build arches`, substituting the scene name. The latter builds in scratch. Keep all six names together when writing the final draft. Use `python look.py arches outside` and `python look.py arches inside` for the working pictures. The kept studies and the corresponding pairs have their own directories.
-
-## Reading the show
-
-* The theatre rises away from the marsh. Find the pierced bronze leaf behind the stage and take the stair to the last keystone.
-* Follow the light well down to the sculptor’s work. Leave room for the posed dead at their pins.
-* In the bath, find the ledge under the carved flower. Hold Q to swim below the flooded opening and release it to surface.
-* At the broken dome, take the opening in the spill down to the three deposits and the half-cut tomb.
-* In Gemin follow the hand ridge. The visitor carries the only light. Swim under the two low places.
-* The family on the causeway has a second front door in the loft. Try both entrances, the weighing yard and the elven cellar below the storeroom.
-
-The first, third, fifth and sixth walks are on the review page. Pack the other two with `python tools/explore.py show-ayleid --all` from the repository root. The ground is shared at 220 m centres.
-
-## At intake
-
-The public art shows the made stone, timbers, vegetation, furniture and fittings. Held furniture, loot, the books a reader can take, the ring and the posed dead are reservations by measurement or attachment. Check their actual placement, interactions, swimming and light in the game at intake. Keep those files and pictures private. Leave named rewards and puzzles, living Hist, trade ownership and the full extent of each place to its builder.
-
-## What was measured
-
-The [proof table](requirements.md#proof-by-scene) links all 28 kit parts to rooms and yards. The six layouts place 65 groups of loose things, with 176 individual item reservations. The seven pairs of doors include both approaches to the river house. The show uses 59 named cameras, of which the first eight per review scene are drawn for the owner’s page.
-
-## Review
-
-The six layouts and twelve comparisons are in the lane. The independent reader’s findings, answers and repairs are in [seen.json](../../../cities/show-ayleid/draft/seen.json). See [the work log](work.md#left-at-90) for the remaining small marks, [viewer notes](viewer.md) for the differences at intake and [water positions](water.json) for the water lane. The four scenes for the page are the theatre, bath, Gemin and the river house.
-
-The source routes test the visible surfaces and their solids separately. They cover about 873 m on foot and 104 m in water including the return dives. The joint checks also test the files written for intake. The last two corrections were the exposed soil beside the library door and the cost of the gravel at the silted gate.
-
-The [pickup audit](../../../cities/show-ayleid/takeable.json) covers 30 views across all 12 spaces. The review folder preserves the pictures the readers saw. For the later guards and loose finds see the [new press](../../../cities/show-ayleid/progress/guarded-shelves.jpg) and [updated hillside](../../../cities/show-ayleid/progress/pairs/library.jpg). The common room, bath, theatre and Gemin use the placements already packed for the page.
+Refresh the register, proof counts, page pictures and [seen.json](../../../cities/show-ayleid/draft/seen.json) without erasing previous findings. At the root check `python tools/studied.py check show-ayleid`, `python tools/loose.py check show-ayleid`, `python tools/shared.py owed`, `python tools/explore.py show-ayleid --walk --pictures`, `python tools/handover.py check show-ayleid` and `python tools/main_check.py`. Verify the original model and texture manifest before `python tools/export.py push show-ayleid`. Push the lane and record both commits on PR 26 only when all debts are cleared.
