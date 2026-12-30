@@ -333,6 +333,71 @@
       "Skyrim.esm:0B9BD2",
       "ArgonianLakeHouse.esl:00000B"
      ]
+    },
+    {
+     "id": "n6",
+     "role": "goods",
+     "put": {
+      "on": "niche-r1"
+     },
+     "goods": "household",
+     "owner": "the potter",
+     "amount": "some",
+     "why": "ware she kept back",
+     "items": [
+      "Skyrim.esm:0B9BD2",
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0B9BD2"
+     ]
+    },
+    {
+     "id": "n7",
+     "role": "goods",
+     "put": {
+      "on": "niche-r2"
+     },
+     "goods": "household",
+     "owner": "the potter",
+     "amount": "few",
+     "why": "ware she kept back",
+     "items": [
+      "ArgonianLakeHouse.esl:00000B",
+      "Skyrim.esm:0319E3"
+     ]
+    },
+    {
+     "id": "n8",
+     "role": "goods",
+     "put": {
+      "on": "niche-low"
+     },
+     "goods": "for sale",
+     "owner": "the potter",
+     "amount": "full",
+     "why": "ware she kept back",
+     "items": [
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0318FA",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:0B9BD2"
+     ]
+    },
+    {
+     "id": "n9",
+     "role": "goods",
+     "put": {
+      "on": "bench-low"
+     },
+     "goods": "for sale",
+     "owner": "the potter",
+     "amount": "full",
+     "why": "ware she kept back",
+     "items": [
+      "Skyrim.esm:0B9BCC",
+      "Skyrim.esm:0318FA",
+      "ArgonianLakeHouse.esl:00000C",
+      "Skyrim.esm:0B9BD2"
+     ]
     }
    ],
    "left_free": [
@@ -1273,6 +1338,47 @@
       "Skyrim.esm:0B9BD2",
       "Here There Be Monsters - Curse of Cipactli.esp:85C5AB",
       "King of the Murkmire.esp:005C40"
+     ]
+    },
+    {
+     "id": "nets",
+     "piece": "net and snare rail",
+     "role": "dressing",
+     "put": {
+      "hung": "n",
+      "height": 1.45,
+      "along": 0.6,
+      "in": "zone:A"
+     },
+     "user": "the cook",
+     "why": "her sons' nets, dry between two nights"
+    },
+    {
+     "id": "pegs",
+     "piece": "cloak pegs",
+     "role": "dressing",
+     "put": {
+      "hung": "n",
+      "height": 1.45,
+      "along": 0.93,
+      "in": "zone:A"
+     },
+     "user": "a guest",
+     "why": "for wet cloaks"
+    },
+    {
+     "id": "sill",
+     "role": "goods",
+     "put": {
+      "on": "sill-bench"
+     },
+     "goods": "household",
+     "owner": "the cook",
+     "amount": "some",
+     "why": "cushions and a bowl for whoever waits",
+     "items": [
+      "_ResourcePack.esl:0000EC",
+      "ArgonianLakeHouse.esl:00000C"
      ]
     }
    ],
@@ -3255,19 +3361,6 @@
       1.5,
       -9.4,
       270
-     ],
-     {}
-    ],
-    [
-     "meat",
-     "fish frame",
-     "store",
-     "the old hunter",
-     "smoking",
-     [
-      6.9,
-      -11.6,
-      150
      ],
      {}
     ],

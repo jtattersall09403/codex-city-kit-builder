@@ -82,7 +82,7 @@ def main():
         refs = [(new.get(k, k), *r) for k, *r in refs]; fires = [{**f, 'fixture': new.get(f['fixture'], f['fixture'])} for f in fires]
         for k, p, a, s in refs: R.append(dict(id=f'red-clay/{sha(n, k, np.round(p, 2).tolist())}', key='ARGRc'+k, section=n, pos=w(at, p), turn=round(-a, 5), scale=round(s, 3)))
         for i, f in enumerate(fires): F.append({**f, 'id': f'red-clay/{n}/{f["id"]}-{i}', 'at': w(at, f['at']), **({'light_at': w(at, f['light_at'])} if 'light_at' in f else {}), 'fixture': ('ARGRc'+f['fixture']) if f['fixture'] in P else f['fixture']})
-        for ring, z, *c in waters: W.append(dict(scene=n, kind=c[0][0] if c else 'pool', colour=c[0][1] if c else None, level=round(z*U, 1), outline=[w(at, (*p, 0))[:2] for p in ring]))
+        for ring, z, *c in waters: W.append(dict(scene=n, kind=c[0][0] if c else 'marsh', colour=c[0][1] if c else None, level=round(z*U, 1), outline=[w(at, (*p, 0))[:2] for p in ring]))
         for d in doors:
             out = {'potter-door-0': 'red-clay/potter/out', 'shop-door-0': 'red-clay/shop/out', 'climber-door-0': 'red-clay/kiln/out', 'herbhut-door-0': 'red-clay/herbs/out'}.get(d['id'], d['id']); back = out.replace('/out', '/in'); room, r = room_door[back]; o = np.array(d['out'])-d['at']; a = math.atan2(o[1], o[0]); mid = np.array(d['at'])+[0, 0, 1.15]
             X.append(dict(id=out, slot=out, building=n, kind='entry', key='ARGRc'+d['key'], pos=w(at, d['at']), turn=round(-d['yaw'], 4), middle=w(at, mid), arrival=w(at, d['out']), facing=round(-(a-math.pi/2), 4), partner=back, what=f'into {room}'))

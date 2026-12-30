@@ -46,7 +46,7 @@ A window outside and the window inside are two calls: give both the same place a
 
 ## Whose it is
 
-`stock.PEOPLES` and `furnish.json` say what tells the three peoples apart. Clay-Mound: red, white slip, painted bands, deep reed, kiln light. Paatru: brown on brown, nothing over a man's height, no light outside, no metal. The northern border: ochre mud below, dark square stone above, silk lanterns. `furnish.json` has 29 groups for 12 kinds of room: take the ones a room must have, some of the rest, and give the rows to `fit.fill`, which finds the free wall. Change `furnishing.py`, never the file it writes.
+`stock.PEOPLES` and `furnish.json` say what tells the three peoples apart. Clay-Mound: red, white slip, painted bands, deep reed, kiln light. Paatru: brown on brown, nothing over a man's height, no light outside, no metal. The northern border: ochre mud below, dark square stone above, silk lanterns. `furnish.json` has 29 groups for 12 kinds of room: take the ones a room must have, some of the rest, and give the rows to `freewall.fill`, which finds the free wall. Change `furnishing.py`, never the file it writes.
 
 ## Who else could borrow
 

@@ -14,7 +14,7 @@ def hang(m, a, b, long, row, seed=0, stir=.16, back=.35):
     """One length of dyed cloth over a pole from a to b, its two ends falling unevenly and stirring."""
     g = np.random.default_rng(seed); a, b = np.asarray(a, float), np.asarray(b, float); u = (b-a)/np.linalg.norm(b-a); n = np.cross(u, [0, 0, 1.]); v0, v1 = DYES.rows[row]; W = np.linalg.norm(b-a); ph = g.uniform(0, 6, 3); X = np.linspace(0, 1, max(5, round(W/.22)))
     for sg, L in ((1, long), (-1, long*back)):
-        T = np.linspace(0, 1, max(3, round(L/.45))+1); P = np.array([[a+(b-a)*x*(1)+[0, 0, .045]+n*sg*(.05+stir*t*t*math.sin(2.2*x*W+ph[0]+2*t)+.07*t*math.sin(5.5*x*W+ph[1])+.10*t)-np.array([0, 0, L*t*(1-.05*math.sin(3*x+ph[2]))]) for x in X] for t in T]); UV = np.stack(np.broadcast_arrays((X*W/4+g.uniform(0, 1))[None], (1-(v0+(v1-v0)*np.clip(T*.98+.01, 0, 1)))[:, None]), -1); c = np.repeat((.78+.22*np.cos(T*2))[:, None], len(X), 1)
+        T = np.linspace(0, 1, max(3, round(L/.45))+1); P = np.array([[a+(b-a)*x*(1)+[0, 0, .045]+n*sg*(.05+stir*t*t*math.sin(2.2*x*W+ph[0]+2*t)+.07*t*math.sin(5.5*x*W+ph[1])+.10*t)-np.array([0, 0, L*t*(1-.05*math.sin(3*x+ph[2]))]) for x in X] for t in T]); UV = np.stack(np.broadcast_arrays(((X/4+(seed % 4)/4) if row == 'hide' else (X*W/4+g.uniform(0, 1)))[None], (1-(v0+(v1-v0)*np.clip(T*.98+.01, 0, 1)))[:, None]), -1); c = np.repeat((.78+.22*np.cos(T*2))[:, None], len(X), 1)
         flip = (np.cross(P[0, 1]-P[0, 0], P[1, 0]-P[0, 0]) @ n)*sg < 0; m.grid(CLOTH_, P, UV, c, True, flip=flip)
 
 
@@ -106,16 +106,16 @@ def totem(s, at, a, high=2.4, z=0., tris=7000, tint=(.66, .58, .46)):
         return clay.Shape(d, c-r.max(), c+r.max())
     b.add(egg(-.10, 0, .62, .66, .74, .72), egg(.0, 0, 1.12, .52, .60, .52), k=.30); b.add(egg(.10, 0, 1.78, .60, .74, .40), k=.16); b.add(egg(.34, 0, 1.62, .46, .70, .24), k=.12); b.add(egg(.14, 0, 1.40, .44, .56, .26), k=.14)
     for sg in (-1, 1):
-        b.add(egg(.34, .36*sg, 2.10, .27, .26, .25), k=.08); b.add(clay.limb([p(-.10, .70*sg, .34), p(.42, .74*sg, .42), p(.78, .62*sg, .34)], np.array([.40, .37, .28])*k), k=.10); b.add(clay.limb([p(.66, .64*sg, .16), p(1.06, .56*sg, .06)], np.array([.24, .15])*k), k=.10)
+        b.add(egg(.40, .37*sg, 2.05, .27, .26, .26), k=.08); b.add(clay.limb([p(-.10, .70*sg, .34), p(.42, .74*sg, .42), p(.78, .62*sg, .34)], np.array([.40, .37, .28])*k), k=.10); b.add(clay.limb([p(.66, .64*sg, .16), p(1.06, .56*sg, .06)], np.array([.24, .15])*k), k=.10)
         for j in (-1, 0, 1): b.add(clay.limb([p(.96, (.56+.10*j)*sg, .07), p(1.20, (.56+.17*j)*sg, .04)], np.array([.075, .05])*k), k=.04)
         b.add(clay.limb([p(-.02, .56*sg, 1.30), p(.12, .84*sg, .98), p(.52, .66*sg, .84), p(.72, .44*sg, .76)], np.array([.20, .18, .14, .11])*k, .10), k=.10)
         for j in range(4): b.add(clay.limb([p(.70, (.46-.05*j)*sg, .77), p(.90-.02*j, (.52-.12*j)*sg, .70-.02*j), p(.98-.03*j, (.54-.13*j)*sg, .60-.02*j)], np.array([.055, .045, .035])*k), k=.03)
-        b.cut(egg(.62, .37*sg, 2.07, .20, .21, .125), k=.02); b.add(egg(.43, .36*sg, 2.08, .175, .175, .165), k=.0)
+        b.cut(egg(.72, .38*sg, 2.00, .22, .22, .125), k=.02); b.add(egg(.50, .37*sg, 2.02, .175, .175, .165), k=.0)
         b.cut(egg(.66, .10*sg, 1.80, .05, .03, .03), k=.03)
     A = np.linspace(-1, 1, 15); b.cut(clay.limb([p(.10+.70*math.sqrt(max(0, 1-(t*.99)**2))*1.0, .74*t, 1.63+.09*t*t) for t in A], .032*k, .0), k=.04); b.add(clay.limb([p(.13+.68*math.sqrt(max(0, 1-(t*.98)**2)), .725*t, 1.55+.09*t*t) for t in A], .050*k, .0), k=.05)
     b.add(egg(.56, 0, .52, .34, .44, .16), k=.10); b.cut(egg(.58, 0, .66, .26, .34, .14), k=.05)
     for i in range(16): t = -.8+1.6*(i % 8)/7; h = 1.98+.10*(i//8); b.add(egg(-.12-.16*(i//8)+.10*(1-t*t), .52*t, h-.16*t*t, .06, .05, .04), k=.03)
-    b.rule(lambda C, n: np.min([np.linalg.norm(C-p(.43, .36*sg, 2.08), axis=1) for sg in (-1, 1)], 0) < .186*k, GOODS_, (.10, .09, .08))
+    b.rule(lambda C, n: np.min([np.linalg.norm(C-p(.50, .37*sg, 2.02), axis=1) for sg in (-1, 1)], 0) < .186*k, 'RcGlaze', (.05, .045, .04))
     b.rule(lambda C, n: (C[:, 2]-at[2])/k < .30+.05*np.sin((C[:, :2] @ v[:2])*9), MUD, (.62, .70, .46)); b.mark(p(.60, .1, 1.18), o, .62*k, .62*k, 'hands-red'); b.chart(Round(at[:2], .7*k, z-1, z+high+.5, 1.2*k)); m = Mesh(); b.skin(m, tris, SLIP, tint, h=.052*k); s.m.add(m); s.m.solid(p(.05, 0, 1.0), (1.3*k, 1.4*k, 2.0*k), a); s.m.solid(p(.7, 0, .3), (.8*k, 1.7*k, .6*k), a); return p(.58, 0, .55)
 
 
@@ -152,6 +152,12 @@ def log_ends(s, at, way, face, z, spans, out=.42, r=.085, every=1.1):
     """A row of beam ends that stand out of a clay wall under a floor or a roof. at, way: a wall's own (earth.long_wall). face(q, z): a point on its skin. spans: (from, to) metres along."""
     for a, b in spans:
         for i, q in enumerate(np.arange(a, b, every)): p = np.asarray(face(q, z), float); o = np.array([way(q)[1], -way(q)[0], 0]); o = o if (p[:2]-at(q)) @ o[:2] > 0 else -o; works.pole(s.m, p-o*.5+[0, 0, .05], p+o*(out+.14*math.sin(i*2.7))-[0, 0, .02], r*(1+.15*math.sin(i*1.9)), WOOD, sides=7, seed=i+int(z*7), taper=1.)
+
+
+def sunk_jar(s, at, tilt, turn, h=.7, r=.24, ware='ware0'):
+    """A jar half buried where the water left it: part of the silt, not for taking."""
+    from stock import pitch
+    s.m.add(moved(wares.jar(SHELF, ware, h, r), spin(turn) @ pitch(tilt), np.asarray(at, float))); s.m.solid(np.asarray(at, float)+[0, 0, .1], (2*r, 2*r, .4), turn)
 
 
 def balcony(s, at, a, z, w=2., deep=.95):

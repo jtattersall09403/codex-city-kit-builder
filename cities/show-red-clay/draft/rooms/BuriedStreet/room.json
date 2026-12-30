@@ -7,9 +7,9 @@
  "about": "The first street of the village, roofed by the floors that were built on it. Its ovens are cold and its doorways half full of silt.",
  "ambient": {
   "up": [
-   0.05,
-   0.05,
-   0.05
+   0.03333333333333334,
+   0.03333333333333334,
+   0.03333333333333334
   ],
   "down": [
    0.03,
@@ -643,8 +643,8 @@
   }
  ],
  "cost": {
-  "triangles": 58803,
-  "draws": 11,
-  "solids": 1873
+  "triangles": 61857,
+  "draws": 12,
+  "solids": 1881
  }
 }

@@ -1,6 +1,6 @@
 """Who lives in each space and what they own: the furniture by what it stands by, and the loose things by their names in the game's own list.
 
-goods.json holds the rows. A room's `extra` is what else they own, put wherever the wall is free (kits/red-clay-mound/fit.py), by the number of the hollow it stands in."""
+goods.json holds the rows. A room's `extra` is what else they own, put wherever the wall is free (kits/red-clay-mound/freewall.py), by the number of the hollow it stands in."""
 import json
 
 from base import HERE

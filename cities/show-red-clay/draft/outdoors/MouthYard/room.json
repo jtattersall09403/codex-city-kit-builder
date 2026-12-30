@@ -70,22 +70,6 @@
   },
   {
    "role": "store",
-   "id": "meat-spot",
-   "position": [
-    6.9,
-    -11.6,
-    0.0,
-    2.618
-   ],
-   "extent": [
-    2.544,
-    2.709,
-    2.545
-   ],
-   "built": false
-  },
-  {
-   "role": "store",
    "id": "bask-spot",
    "position": [
     0.9,
@@ -216,8 +200,8 @@
    "role": "store",
    "id": "b3-spot",
    "position": [
-    5.1,
-    -11.38,
+    5.4,
+    -11.9,
     0.0,
     0.0
    ],

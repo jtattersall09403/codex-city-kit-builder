@@ -51,10 +51,10 @@
 {"id": "red-clay/591d98e1aca0b459", "key": "ARGRcTotem", "section": "wallow", "pos": [14000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0}
 {"id": "red-clay/37e8d6d24df23a88", "key": "ARGRcCausewayB", "section": "wallow", "pos": [14000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0}
 {"id": "red-clay/3e4fffba071ede93", "key": "ARGRcCausewayA", "section": "wallow", "pos": [14000.0, 0.0, 0.0], "turn": -0.0, "scale": 1.0}
-{"id": "red-clay/90002e672bab8bb1", "key": "ARGRcReedScreen", "section": "wallow", "pos": [14644.0, -280.0, 6.8], "turn": 0.24435, "scale": 1.0}
-{"id": "red-clay/eff23185224993b8", "key": "ARGRcReedScreen", "section": "wallow", "pos": [14798.0, -336.0, 4.6], "turn": 0.41888, "scale": 1.0}
+{"id": "red-clay/de4c66a03a97e36c", "key": "ARGRcWovenScreen", "section": "wallow", "pos": [14644.0, -280.0, 6.8], "turn": 0.24435, "scale": 1.0}
+{"id": "red-clay/fc96c9da0a7ecee2", "key": "ARGRcWovenScreen", "section": "wallow", "pos": [14798.0, -336.0, 4.6], "turn": 0.41888, "scale": 1.0}
 {"id": "red-clay/5fb9b8a2faf38b22", "key": "ARGRcHideRack", "section": "wallow", "pos": [13062.0, -518.0, -28.2], "turn": -1.22173, "scale": 1.0}
-{"id": "red-clay/4acd5a9a40a4932a", "key": "ARGRcHideRack", "section": "wallow", "pos": [14518.0, -448.0, 4.4], "turn": 0.34907, "scale": 1.0}
+{"id": "red-clay/f98ec3138153f383", "key": "ARGRcHideRack", "section": "wallow", "pos": [14602.0, -602.0, 2.0], "turn": 0.5236, "scale": 1.0}
 {"id": "red-clay/430b74431681e592", "key": "ARGRcStakes", "section": "wallow", "pos": [12908.0, -588.0, -56.0], "turn": -0.3, "scale": 1.0}
 {"id": "red-clay/53ce97bdb7a9fe79", "key": "ARGRcStakes", "section": "wallow", "pos": [13328.0, -1148.0, -35.0], "turn": -1.2, "scale": 1.0}
 {"id": "red-clay/14f4500ed1f0ca09", "key": "ARGRcSmokePit", "section": "wallow", "pos": [14210.0, -658.0, 0.0], "turn": -0.0, "scale": 1.0}
@@ -84,7 +84,7 @@
 {"id": "red-clay/c3fcd889827846af", "key": "ARGRcPotRackB", "section": "lakewall", "pos": [215.9, 13794.3, 7.0], "turn": -0.08727, "scale": 1.0}
 {"id": "red-clay/dd867a5f674fa381", "key": "ARGRcClothRackB", "section": "lakewall", "pos": [-630.0, 14672.0, 7.0], "turn": -0.3, "scale": 1.0}
 {"id": "red-clay/99d1bf84df093da4", "key": "ARGRcClothRackB", "section": "lakewall", "pos": [70.0, 14798.0, 7.0], "turn": 0.2, "scale": 1.0}
-{"id": "red-clay/b15442a52e380ea9", "key": "ARGRcShards", "section": "lakewall", "pos": [756.0, 13608.0, -35.0], "turn": -0.4, "scale": 1.0}
+{"id": "red-clay/cb516e47820db980", "key": "ARGRcShardsLow", "section": "lakewall", "pos": [833.0, 13783.0, 2.8], "turn": -0.4, "scale": 1.0}
 {"id": "red-clay/244281a4751dcb39", "key": "ARGRcShelfWestB", "section": "border_foot", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0}
 {"id": "red-clay/739a4f16c758f3f5", "key": "ARGRcShelfWestA", "section": "border_foot", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0}
 {"id": "red-clay/ba587808579d76b6", "key": "ARGRcHall", "section": "border_foot", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0}
@@ -118,4 +118,4 @@
 {"id": "red-clay/37d970aa628f8652", "key": "ARGRcJarB", "section": "border_foot", "pos": [13671.0, 13412.0, 77.0], "turn": -0.0, "scale": 1.0}
 {"id": "red-clay/6770d925019cbdb4", "key": "ARGRcJarB", "section": "border_foot", "pos": [14875.0, 13090.0, 0.0], "turn": -1.0, "scale": 1.0}
 {"id": "red-clay/8f15769f1670dd50", "key": "ARGRcBoat", "section": "border_foot", "pos": [14182.0, 12775.0, -43.4], "turn": -1.5708, "scale": 1.0}
-{"id": "red-clay/13124c590822a8e3", "key": "ARGRcShelfIvy", "section": "border_foot", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0}
+{"id": "red-clay/e4b4272014024d0d", "key": "ARGRcShelfClimber", "section": "border_foot", "pos": [14000.0, 14000.0, 0.0], "turn": -0.0, "scale": 1.0}

@@ -70,23 +70,6 @@
   "id": "red-clay/hill/kiln0-0-4"
  },
  {
-  "kind": "coals",
-  "at": [
-   664.0,
-   -1168.0,
-   26.6
-  ],
-  "light": true,
-  "fixture": "built in",
-  "light_at": [
-   677.0,
-   -1241.5,
-   56.3
-  ],
-  "width": 0.61,
-  "id": "red-clay/hill/kiln1-0-5"
- },
- {
   "kind": "cook",
   "at": [
    -91.1,
@@ -101,7 +84,7 @@
    212.5
   ],
   "width": 0.56,
-  "id": "red-clay/hill/oven-0-6"
+  "id": "red-clay/hill/oven-0-5"
  },
  {
   "id": "red-clay/wallow/wallow-pit-0",

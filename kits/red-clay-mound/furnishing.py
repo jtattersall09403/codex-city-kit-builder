@@ -1,7 +1,7 @@
 """python kits/red-clay-mound/furnishing.py        Writes furnish.json: what each people of this kit puts in each kind of room and yard, as groups that a builder picks from and turns about.
 
 A group is a few pieces that stand together, each by what it stands by, with its loose things. `pick` says how many of a list a room takes, so that a hundred rooms come out of it and
-no two alike: fit.fill finds the free wall for each. Every word is one of kits/core/furnish/table.json and every loose thing one of held.json: the script stops at one that is not.
+no two alike: freewall.fill finds the free wall for each. Every word is one of kits/core/furnish/table.json and every loose thing one of held.json: the script stops at one that is not.
 """
 import json
 from pathlib import Path
@@ -87,5 +87,5 @@ ROOMS = {
 if __name__ == '__main__':
     bad = [k for r in ROOMS.values() for k in r['must']+r['pick'] if k not in GROUPS]
     if bad: raise SystemExit(f'no such group: {bad}')
-    out = dict(kit='red-clay-mound', how='Take a kind of room. Build what `built` names, by the kit\'s own calls. Put in every group of `must` and `of` of those in `pick`, each turned and changed by its `vary`; give the rows to fit.fill for the free wall. Then a wealth, a trade and one thing that nobody else has.', peoples=PEOPLES, built=BUILT, groups=GROUPS, rooms=ROOMS)
+    out = dict(kit='red-clay-mound', how='Take a kind of room. Build what `built` names, by the kit\'s own calls. Put in every group of `must` and `of` of those in `pick`, each turned and changed by its `vary`; give the rows to freewall.fill for the free wall. Then a wealth, a trade and one thing that nobody else has.', peoples=PEOPLES, built=BUILT, groups=GROUPS, rooms=ROOMS)
     (HERE/'furnish.json').write_text(json.dumps(out, indent=1, ensure_ascii=False)+'\n'); print(len(GROUPS), 'groups', len(ROOMS), 'kinds of room')

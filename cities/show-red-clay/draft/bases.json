@@ -135,11 +135,11 @@
   "model": "Argonia\\RedClay\\ARGRcHillC.nif",
   "sig": "STAT",
   "obnd": [
-   105,
-   -1093,
-   -74,
+   109,
+   -1088,
+   -73,
    1243,
-   -63,
+   -46,
    327
   ]
  },
@@ -147,11 +147,11 @@
   "model": "Argonia\\RedClay\\ARGRcHillB.nif",
   "sig": "STAT",
   "obnd": [
-   -968,
-   -113,
+   -969,
+   -94,
    -63,
-   166,
-   946,
+   161,
+   945,
    502
   ]
  },
@@ -160,9 +160,9 @@
   "sig": "STAT",
   "obnd": [
    114,
-   -126,
-   -73,
-   1075,
+   -102,
+   -72,
+   1068,
    926,
    494
   ]
@@ -171,12 +171,12 @@
   "model": "Argonia\\RedClay\\ARGRcHillA.nif",
   "sig": "STAT",
   "obnd": [
-   -963,
-   -1128,
-   -67,
-   162,
-   -69,
-   333
+   -962,
+   -1089,
+   -63,
+   170,
+   -46,
+   383
   ]
  },
  "ARGRcPotter": {
@@ -267,12 +267,12 @@
   "model": "Argonia\\RedClay\\ARGRcLoggia.nif",
   "sig": "STAT",
   "obnd": [
-   -963,
-   -875,
-   -45,
-   -374,
-   -256,
-   184
+   -665,
+   -1055,
+   -44,
+   -39,
+   -546,
+   168
   ]
  },
  "ARGRcUpperHouse": {
@@ -560,7 +560,7 @@
    -40,
    510,
    -430,
-   118
+   116
   ]
  },
  "ARGRcCausewayB": {
@@ -587,8 +587,8 @@
    31
   ]
  },
- "ARGRcReedScreen": {
-  "model": "Argonia\\RedClay\\ARGRcReedScreen.nif",
+ "ARGRcWovenScreen": {
+  "model": "Argonia\\RedClay\\ARGRcWovenScreen.nif",
   "sig": "STAT",
   "obnd": [
    -96,
@@ -741,6 +741,18 @@
    187,
    51,
    55
+  ]
+ },
+ "ARGRcShardsLow": {
+  "model": "Argonia\\RedClay\\ARGRcShardsLow.nif",
+  "sig": "STAT",
+  "obnd": [
+   -124,
+   -113,
+   -13,
+   128,
+   124,
+   42
   ]
  },
  "ARGRcShelfWestB": {
@@ -959,8 +971,8 @@
    65
   ]
  },
- "ARGRcShelfIvy": {
-  "model": "Argonia\\RedClay\\ARGRcShelfIvy.nif",
+ "ARGRcShelfClimber": {
+  "model": "Argonia\\RedClay\\ARGRcShelfClimber.nif",
   "sig": "STAT",
   "obnd": [
    -1065,

@@ -1,6 +1,6 @@
 """Free wall first, then the piece: stands stores, jars, shelves and chests round a clay room, however crooked it is.
 
-    fit.fill(s, [('tall jar', 'water'), ('open shelf', 'ware')], c=(0, 0), z=0., start=30)      # returns the rows' ids it found room for
+    freewall.fill(s, [('tall jar', 'water'), ('open shelf', 'ware')], c=(0, 0), z=0., start=30)      # returns the rows' ids it found room for
 
 The room's own shape is read (rooms.wall_at), and every bed, table, hearth, niche, door and way already in it keeps its room: a piece is only put where
 its outline, at its true measured size, touches none of them.

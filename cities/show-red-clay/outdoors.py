@@ -7,7 +7,7 @@ import sys
 import shapely
 
 from base import DEG, HERE, np
-import fit
+import freewall
 import goods
 import record
 from stock import spin
@@ -30,12 +30,12 @@ def about(sc, c, r, z):
 def make(name, scenes):
     Y = goods.YARDS[name]; sc = scenes[Y['scene']]; z = Y['z']; (cx, cy), (hx, hy) = Y['at'], Y['half']; S = about(sc, Y['at'], math.hypot(hx, hy)+2, z); res, things = [], []
     T = [shapely.Point(x, y).buffer(r) for x, y, r in Y['keep']]+[shapely.LineString(Y['way']).buffer(.65)]; solid = shapely.union_all([shapely.Polygon([(np.asarray(m)+np.asarray(R) @ (i*q[0]/2, j*q[1]/2, 0))[:2] for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]) for m, q, R in S if m[2]+q[2]/2 > .15 and m[2]-q[2]/2 < 1.6])
-    for id, (x, y, a), (w, d, h) in Y.get('built', ()): res.append(dict(role='top', id=id, position=[x, y, 0., round(a*DEG, 4)], extent=[w-.1, d-.1, h], built=True)); T.append(fit.rect((x, y), a*DEG, w, d+1.6))
+    for id, (x, y, a), (w, d, h) in Y.get('built', ()): res.append(dict(role='top', id=id, position=[x, y, 0., round(a*DEG, 4)], extent=[w-.1, d-.1, h], built=True)); T.append(freewall.rect((x, y), a*DEG, w, d+1.6))
     for id, w, role, who, why, (x, y, a), k in Y['put']:
-        ex = fit.size(w); best = None
+        ex = freewall.size(w); best = None
         for r in np.arange(0, 3.2, .2):          # as near as it can stand to where it is wanted, on free ground
             for t in np.arange(0, 360, 30) if r else (0,):
-                p = (x+r*math.cos(t*DEG), y+r*math.sin(t*DEG)); g = fit.rect(p, a*DEG, ex[0], ex[1], .8 if role == 'table' else .1)
+                p = (x+r*math.cos(t*DEG), y+r*math.sin(t*DEG)); g = freewall.rect(p, a*DEG, ex[0], ex[1], .8 if role == 'table' else .1)
                 if not any(g.intersects(q) for q in T) and not g.buffer(.05).intersects(solid): best = p, g; break
             if best: break
         if not best: print(name, 'no ground for', id); continue

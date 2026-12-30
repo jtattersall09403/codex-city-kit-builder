@@ -98,7 +98,7 @@ def fall(at, a, w, z0, z1, mat='RcWater'):
     return m
 
 
-DARKER = (.40, .36, .35)          # Dunmer plaster: the pale sheet with soot and ash in it
+DARKER = (.235, .205, .20)          # Dunmer plaster: the pale sheet with soot and ash in it
 
 
 def hall(s, w=9., d=7., high=3.6, piers=(4, 3)):
@@ -115,7 +115,7 @@ def hall(s, w=9., d=7., high=3.6, piers=(4, 3)):
     for x in np.linspace(-w/2, w/2, 5)[1:-1]: craft.member(s.m, (x, -d/2-.05, high-.13), (x, d/2+.05, high-.13), .30, .36, WOOD, 'beam0', col=.58, seed=int(x*9)+20, arris=.018); s.m.solid((x, 0, high-.13), (.30, d, .36))
     for y in np.linspace(-d/2, d/2, 6)[1:-1]:
         for a, b in zip(np.linspace(-w/2, w/2, 5), np.linspace(-w/2, w/2, 5)[1:]): craft.member(s.m, (a+.13, y, high-.06), (b-.13, y, high-.06), .17, .20, WOOD, 'beam1', col=.66, seed=int(a*7+y*5)+50, arris=.012)
-    for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high+.02), (w/2+.05, q, high+.02), d/24-.01, .04, WOOD, f'board{i % 4}', col=.44+.08*(i % 3), seed=i, arris=0.)
+    for i in range(24): q = -d/2+d*(i+.5)/24; craft.member(s.m, (-w/2-.05, q, high+.02), (w/2+.05, q, high+.02), d/24-.01, .04, WOOD, f'board{i % 4}', col=.30+.06*(i % 3), seed=i, arris=0.)
     return s
 
 
@@ -131,7 +131,7 @@ def hood_hearth(s, at, high, w=2.5, deep=.95):
     x, y = at; b = s.b; b.put(clay.block((x, y-deep/2+.05, .62), (w, deep, 1.44), 0, .03), clay.block((x, y-deep/2-.05, 1.40), (w+.30, deep+.20, .22), 0, .03), clay.block((x, y-deep/2-.18, .07), (w+.2, deep+.56, .18), 0, .03), k=0.)
     for sg in (-1, 1): b.put(clay.drum((x+sg*(w/2-.10), y-deep+.02), .17, .1, 1.32, 0, 0, uneven=0., soft=.03), k=0.)
     def f(P): h = np.clip((P[:, 2]-1.5)/(high-1.5), 0, 1); k = (1-h)**2.2; return np.maximum(np.maximum(np.abs(P[:, 0]-x)-(.46+(w/2-.42)*k), np.abs(P[:, 1]-y)-(.36+(deep-.36)*k)), np.maximum(1.45-P[:, 2], P[:, 2]-high-.1))*.8
-    b.put(clay.Shape(f, (x-w/2, y-deep, 1.45), (x+w/2, y+.4, high+.1)), k=.03); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < w/2) & (C[:, 1] > y-deep-.02) & (C[:, 1] < y+.1) & (C[:, 2] > 1.52) & (f(C) < .03), SLIP, (.50, .44, .40)); b.band(clay.Along([(x-w/2-.15, y-deep), (x+w/2+.15, y-deep)], .30), 1.02, .27, (.862, .986), CARVED, 1.)
+    b.put(clay.Shape(f, (x-w/2, y-deep, 1.45), (x+w/2, y+.4, high+.1)), k=.03); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < w/2) & (C[:, 1] > y-deep-.02) & (C[:, 1] < y+.1) & (C[:, 2] > 1.52) & (f(C) < .03), SLIP, (.30, .26, .235)); b.band(clay.Along([(x-w/2-.15, y-deep), (x+w/2+.15, y-deep)], .30), 1.02, .27, (.862, .986), CARVED, 1.)
     b.dig(clay.door((x, y-deep/2+.1, .16), 0, 1.42, .98, deep+.5), k=0.); b.rule(lambda C, n: (np.abs(C[:, 0]-x) < .715) & (C[:, 1] > y-deep+.02) & (C[:, 1] < y+.6) & (C[:, 2] < 1.16), 'RcBrick', (.40, .34, .31)); s.fire('hearth', (x, y-deep/2+.05, .20), .9, id='hearth', light_at=[x, y-deep-.45, .9]); s.hold('hearth', 'hearth', (x, y-deep/2), math.pi, (w+.3, deep+.35, 1.7)); s.m.solid((x, y-deep/2+.05, high/2), (w-.3, deep-.2, high)); s.soot.append((x, y-deep, 1.2, .5))
 
 

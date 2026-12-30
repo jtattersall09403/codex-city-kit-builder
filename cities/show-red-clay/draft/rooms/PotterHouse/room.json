@@ -381,6 +381,38 @@
    "built": true
   },
   {
+   "role": "top",
+   "id": "niche-r1",
+   "position": [
+    3.758,
+    1.149,
+    1.0,
+    1.8675
+   ],
+   "extent": [
+    0.52,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
+   "role": "top",
+   "id": "niche-r2",
+   "position": [
+    2.465,
+    4.27,
+    1.62,
+    2.618
+   ],
+   "extent": [
+    0.4,
+    0.3,
+    0.02
+   ],
+   "built": true
+  },
+  {
    "role": "station",
    "id": "wheel",
    "position": [
@@ -589,22 +621,6 @@
    "built": false
   },
   {
-   "role": "store",
-   "id": "x0-5",
-   "position": [
-    3.241,
-    0.63,
-    0,
-    8.046
-   ],
-   "extent": [
-    0.46,
-    0.516,
-    0.535
-   ],
-   "built": false
-  },
-  {
    "role": "berth",
    "id": "x1-0",
    "position": [
@@ -675,6 +691,18 @@
    ],
    "id": "potterhouse-0",
    "width": 0.62
+  },
+  {
+   "kind": "lantern",
+   "at": [
+    -0.5,
+    4.3,
+    2.243
+   ],
+   "light": true,
+   "fixture": "built in",
+   "id": "cool-lamp",
+   "shadow": false
   }
  ],
  "lights": [
@@ -774,8 +802,8 @@
   }
  ],
  "cost": {
-  "triangles": 29113,
-  "draws": 13,
-  "solids": 734
+  "triangles": 29781,
+  "draws": 14,
+  "solids": 900
  }
 }

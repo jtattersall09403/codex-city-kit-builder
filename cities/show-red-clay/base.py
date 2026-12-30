@@ -21,7 +21,10 @@ class Scene:
 
     def grow(self, kind, tall, *at, seed=0):
         """What grows from earth (docs/plant-kit.md): a row each, the game's own plants."""
-        g = np.random.default_rng(seed+len(self.plants)); self.plants += [dict(kind=kind, at=[round(float(x), 2), round(float(y), 2), round(float(p[0] if p else self.ground(np.float64(x), np.float64(y))), 2)], tall=round(float(tall*g.uniform(.8, 1.25)), 2), turn=round(float(g.uniform(0, math.tau)), 3), id=str(int(g.integers(8)))) for x, y, *p in at]; return self
+        from lite.plants import KINDS
+        kind = 'leafy' if kind == 'grass' else kind; lo, hi = KINDS[kind]['least'], KINDS[kind]['most']          # stiff marsh leaves stand for the game's own grass
+        for x, y, *p in at: g = np.random.default_rng([seed, len(self.plants)]); self.plants.append(dict(kind=kind, at=[round(float(x), 2), round(float(y), 2), round(float(p[0] if p else self.ground(np.float64(x), np.float64(y))), 2)], tall=round(float(np.clip(tall*g.uniform(.8, 1.25), lo, hi)), 2), turn=round(float(g.uniform(0, math.tau)), 3), id=f'{self.id}-{len(self.plants)}'))
+        return self
 
     def grove(self, r0, r1, n, seed=0, free=(), wet=-1.6, open_=.22, under=2.2, sun=None):
         """The swamp round a scene: trees from r0 to r1 metres out, none in what its views look across, ferns and bushes at their feet."""
@@ -29,11 +32,22 @@ class Scene:
         for _ in range(n*30):
             if len(got) >= n: break
             a, r = g.uniform(0, math.tau), math.sqrt(g.uniform(r0*r0, r1*r1)); p = np.array([r*math.cos(a), r*math.sin(a)]); z = float(self.ground(*p.astype(np.float64)))
-            if sun is not None and r < 44 and abs((a-math.radians(90-sun)+math.pi) % math.tau-math.pi) < .55: continue
+            if sun is not None and abs((a-math.radians(90-sun)+math.pi) % math.tau-math.pi) < .42: continue
             if z < wet or any(np.hypot(*(p-q)) < 3.4 for q in got) or any(np.hypot(p[0]-x, p[1]-y) < q for x, y, q in free): continue
             if any((lambda d, L: (lambda t, e: -3 < t < L+4 and e < 2.6+max(t, 0)*open_)((p-e_) @ d/L, abs(np.cross(np.r_[d/L, 0], np.r_[p-e_, 0])[2])))(t_-e_, np.hypot(*(t_-e_))) for e_, t_ in V): continue
             got.append(p); self.grow('tree' if g.random() < .72 else 'slim', 13.5, p, seed=seed)
             for _ in range(int(g.poisson(under))): q = p+g.normal(size=2)*1.7; self.ground(*q) > wet+1.0 and self.grow(('fern', 'fern', 'leafy', 'shrub')[int(g.integers(4))], 1.0, q, seed=seed)
+        return self
+
+    def meadow(self, r0, r1, n, seed=0, free=(), wet=-.55, kinds=('grass', 'grass', 'grass', 'fern', 'leafy'), tall=.62):
+        """Marsh growth between the trees and the trodden ground: tufts in drifts, none where people work."""
+        g = np.random.default_rng(seed+500)
+        for _ in range(n):
+            a, r = g.uniform(0, math.tau), math.sqrt(g.uniform(r0*r0, r1*r1)); p = np.array([r*math.cos(a), r*math.sin(a)])
+            if any(np.hypot(p[0]-x, p[1]-y) < q for x, y, q in free): continue
+            for _ in range(5):
+                q = p+g.normal(size=2)*1.1
+                if self.ground(*q) > wet and not any(np.hypot(q[0]-x, q[1]-y) < z for x, y, z in free): self.grow(kinds[int(g.integers(len(kinds)))], tall, q, seed=seed)
         return self
 
     def site(self, s, *a, **k):

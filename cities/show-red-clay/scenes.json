@@ -34,16 +34,16 @@
     {
      "name": "from the road",
      "eye": [
-      0.5,
-      -28,
-      2.4
+      2.2,
+      -29.5,
+      2.3
      ],
      "look": [
-      -0.6,
+      1.6,
       0,
-      3.3
+      3.2
      ],
-     "lens": 25
+     "lens": 22
     },
     {
      "name": "from the pools",
@@ -301,16 +301,16 @@
      "name": "the guest room",
      "room": "WallRoom",
      "eye": [
-      -3.6,
-      -0.5,
+      -2.2,
+      -0.15,
       1.7
      ],
      "look": [
       5.4,
-      -1.3,
+      -1.5,
       1.15
      ],
-     "lens": 16
+     "lens": 17
     },
     {
      "name": "the buried street",
@@ -331,16 +331,16 @@
      "name": "a drowned house",
      "room": "BuriedStreet",
      "eye": [
-      2.9,
-      5.05,
+      2.95,
+      5.3,
       1.6
      ],
      "look": [
-      6.9,
-      5.35,
-      0.75
+      7.3,
+      4.95,
+      0.8
      ],
-     "lens": 19
+     "lens": 21
     }
    ],
    "stands_for": [
@@ -424,16 +424,16 @@
     {
      "name": "before the mouth",
      "eye": [
-      195.4,
-      -16.6,
-      1.7
+      209.6,
+      -15.4,
+      1.8
      ],
      "look": [
-      201.4,
-      -5,
-      1.0
+      200.6,
+      -1.5,
+      0.7
      ],
-     "lens": 23
+     "lens": 24
     },
     {
      "name": "the broken dome",

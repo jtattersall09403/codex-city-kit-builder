@@ -1,7 +1,7 @@
 [
  {
   "scene": "hill",
-  "kind": "pool",
+  "kind": "marsh",
   "colour": null,
   "level": -29.4,
   "outline": [
@@ -277,7 +277,7 @@
  },
  {
   "scene": "wallow",
-  "kind": "pool",
+  "kind": "marsh",
   "colour": null,
   "level": -161.0,
   "outline": [
@@ -301,7 +301,7 @@
  },
  {
   "scene": "wallow",
-  "kind": "pool",
+  "kind": "marsh",
   "colour": null,
   "level": -23.8,
   "outline": [
@@ -405,7 +405,7 @@
  },
  {
   "scene": "lakewall",
-  "kind": "pool",
+  "kind": "marsh",
   "colour": null,
   "level": -73.5,
   "outline": [
@@ -429,7 +429,7 @@
  },
  {
   "scene": "border_foot",
-  "kind": "pool",
+  "kind": "marsh",
   "colour": null,
   "level": -43.4,
   "outline": [
