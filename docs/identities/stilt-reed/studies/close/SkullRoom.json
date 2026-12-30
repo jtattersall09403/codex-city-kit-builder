@@ -1,5 +1,5 @@
 {
- "leave": "blood on the walls, armour in a heap",
+ "leave": "blood on the walls, armour in a heap. Stand-ins for the game's own pieces, drawn plain here and not counted: furniture and stores (small chest, small wide basket, table candle); loose items (boot, chitin plate, cloak, coin, gem garnet, imperial sword, iron dagger, iron mace, swamp leviathan claws, wedl cyrodilic brandy).",
  "study_sha": "a3c1970e252b460f6e43a1df17d7437f2fbf4c4aa0cdd3ddfe7443fb7caaa63a",
  "renders": [
   "SkullRoom.jpg",
@@ -7,13 +7,13 @@
   "SkullRoom-right.jpg"
  ],
  "renders_sha": [
-  "b568eef79da4e6509a063b35b63f5a7136477871277f946e7ad8c2fa0dd4f6df",
-  "7ecb0ec3e4b6d4732182704757f4057c6b83e4c1dc9671e2b05028fc2e4c4281",
-  "470e4d4ce429b6fa29fbc9c2b57e2e7b49504b871b4c52dfb66978e3fc2d6e07"
+  "8d40018407d2d40d8a5b61e8854f5b3ec4e043b401325f336a400cabb0c87a9f",
+  "49bf923eefb8513d96f131497bc02ac16060a766c27098b03449ac4034489a7d",
+  "4e00262016de56b246ecfdcbcc7b53a724e33e79ae199b903a93bf12c8ff6655"
  ],
  "whole": {
-  "says": "study much deeper: sculpted bone and rock, folded laced hides, trophies, clutter, worn cloth; ours flat smooth panels and faceted props",
-  "score": 55
+  "says": "ours short: flat faceted spine and smooth ceiling, smooth blanket and bed posts, plain end wall and hearth, thin trophy rack, hides noisy without folds",
+  "score": 75
  },
  "squares": [
   {
@@ -23,26 +23,26 @@
     0,
     0,
     2.8,
-    3
+    3.3
    ],
    "render": 1,
-   "there": "flat smooth hide panel, a few rope lines, a printed stitch band",
-   "says": "study far richer: gathered folds, pull tension, raised lacing; ours flat with rope lying on top",
-   "score": 55
+   "there": "two hide edges laced with rope over a dark gap",
+   "says": "study richer: hide gathered into folds at the tie, translucent veins, tight thong stitches; ours flat noisy sheets, fat rope on a flat dark strip",
+   "score": 70
   },
   {
    "square": "A2",
    "shows": "bone and clay ceiling, hide corner, pegs, stitches",
    "ours": [
-    2,
+    2.6,
     0,
-    4.6,
+    4.8,
     3.5
    ],
    "render": 1,
-   "there": "hide edges with rope zigzag, smooth tan ceiling, frame knob, a floating pale triangle",
-   "says": "study has sculpted bone and clay with depth and cracks; ours a flat smooth surface; stray pale triangle floats on the hide",
-   "score": 45
+   "there": "ceiling shell and hide corner",
+   "says": "study much richer: sculpted bone ridges and sockets; ours smooth plaster with drawn crack lines",
+   "score": 60
   },
   {
    "square": "A3",
@@ -50,140 +50,140 @@
    "ours": [
     4,
     0,
-    6.8,
-    3
+    6.6,
+    3.3
    ],
    "render": 1,
-   "there": "stacked faceted plates with flat spikes, a tooth garland",
-   "says": "study vertebrae are modelled bone with rope wound and ribs; ours reads as a stack of polygon plates with blade cones",
-   "score": 30
+   "there": "spine with rope",
+   "says": "study much richer: rounded vertebrae with processes and ribs running into the ceiling; ours flat faceted saucers with fur-like texture, no ribs",
+   "score": 55
   },
   {
    "square": "A4",
    "shows": "stitched hides with lacing",
    "ours": [
-    7.3,
+    7.2,
     0,
     10,
     3.5
    ],
    "render": 1,
-   "there": "smooth orange hides with rope edge",
-   "says": "study has pierced lacing, sinew, mottling and folds; ours flat, twisted rope floating off the edge",
-   "score": 55
+   "there": "hide with lacing",
+   "says": "study richer: overlapping patches and close cross stitches; ours one blistered sheet, orange-peel surface",
+   "score": 75
   },
   {
    "square": "B1",
    "shows": "lower wall of weathered log under the laced hide edge",
    "ours": [
     0,
-    3.2,
+    3.8,
     2.8,
-    6.8
+    7.2
    ],
    "render": 1,
-   "there": "flat hide, rope zigzag, plain tan band",
-   "says": "study lower wall is a grained, adzed log; ours a flat untextured-looking skirt with no depth (blood left out)",
-   "score": 45
+   "there": "hide edge, lacing, log",
+   "says": "near: log and lacing good; study has creases in the hide (blood not counted)",
+   "score": 90
   },
   {
    "square": "B2",
    "shows": "bed head with bolster, lashed posts, rough wall, fire basin with embers, hanging trophies",
    "ours": [
-    2.3,
-    3.8,
-    5.6,
-    7.2
+    3,
+    0.8,
+    8,
+    8.2
    ],
-   "render": 1,
-   "there": "bed with stripped blanket, honeycomb mat wall, fire basin, bones",
-   "says": "study wall is rough sculpted rock-clay and embers glow; ours wall flat, honeycomb tiles repeated, basin stones smooth balls with no embers",
-   "score": 55
+   "render": 2,
+   "there": "bed head, fire basin, bone rack",
+   "says": "study richer: pitted rock wall, glowing embers, grained bolster with lashings; ours smooth end wall and shell-like clay basin with ball stones, plain block bolster",
+   "score": 70
   },
   {
    "square": "B3",
    "shows": "hung shield, helms, mask and trophies, banded chest, table full of food and vessels",
    "ours": [
-    4.4,
+    2.8,
     2.8,
     8.2,
-    7
+    8.8
    ],
-   "render": 1,
-   "there": "bone and skull mobile, chest, table with loaves and jars",
-   "says": "study trophies (shield, helms, mask) and table clutter are far denser with metal detail; ours skulls are faceted blobs, leaf blades flat cards, few plain vessels",
-   "score": 55
+   "render": 3,
+   "there": "table, chest, stool",
+   "says": "study richer: banded chest, plates and food, full trophy rack; ours plain box chest, tall bark-textured tubes nothing like vessels, bare trophy rack over half its height (stand-ins, loose items, armour not counted)",
+   "score": 70
   },
   {
    "square": "B4",
    "shows": "laced hide patch, stitched seam, log wall below",
    "ours": [
-    6.2,
-    0.5,
-    9.4,
-    6.5
+    6.5,
+    1.5,
+    10,
+    8.2
    ],
    "render": 3,
-   "there": "flat orange hide, rope lines",
-   "says": "study has laced patch, seam, stains, log below with relief; ours nearly bare panel",
-   "score": 45
+   "there": "hide, lacing, log",
+   "says": "near: study has stretched ties and finer stitches (handprint not counted)",
+   "score": 85
   },
   {
    "square": "C1",
    "shows": "bed foot with lashed knobbed posts, hide base and torn red blanket",
    "ours": [
     0,
-    6.5,
-    3.6,
+    6.2,
+    3.8,
     10
    ],
-   "render": 1,
-   "there": "bed foot, smooth quilt of flat facets",
-   "says": "study has worn hide, ragged cloth folds and turned knobs with lashing; ours blanket is a stiff faceted slab with hard zigzag, knobs angular, lashing flat tabs",
+   "render": 2,
+   "there": "bed foot and blanket",
+   "says": "study much richer: knobbed lashed posts, ragged cloth with weave; ours faceted post caps with no lashing, smooth plastic blanket with black slits",
    "score": 55
   },
   {
    "square": "C2",
    "shows": "frayed woven mats on plank floor, blanket edge",
    "ours": [
-    2,
+    2.6,
     6.6,
-    5.6,
+    5.8,
     10
    ],
    "render": 1,
-   "there": "one woven runner on planks",
-   "says": "study mats have frayed fibre edges and there are two; ours crisp clean edge, printed pattern; planks equal",
-   "score": 78
+   "there": "reed mats, planks",
+   "says": "study richer: woven mats with frayed edges; ours parallel sticks with a few ties",
+   "score": 80
   },
   {
    "square": "C3",
    "shows": "vertebra stool on woven mats, table trestle",
    "ours": [
     5.2,
-    6.3,
-    7.5,
-    9
+    6.2,
+    7.6,
+    8.8
    ],
    "render": 1,
-   "there": "pale stool of cone and four tusks, bare planks",
-   "says": "study vertebra is sculpted bone with hollows and wear over two mats; ours smooth faceted lumps, no mats under",
-   "score": 45
+   "there": "vertebra stool",
+   "says": "study richer: deep foramen, pitted bone, mat under it; ours smooth smeared lump with a flat disc top",
+   "score": 70
   },
   {
    "square": "C4",
    "shows": "trestle table end with cup and coins, roped legs, log sill",
    "ours": [
     6.8,
-    6.3,
+    6.4,
     10,
     10
    ],
    "render": 1,
-   "there": "table end, log sill, green gem, basket",
-   "says": "study cup, coins, meat and roped legs; ours table end nearly bare, lashing flat discs, smooth log",
-   "score": 70
+   "there": "trestle end, logs",
+   "says": "near: ours leg binding is stacked flat plates, not rope",
+   "score": 85
   }
  ],
- "whole_sha": "dca6c7b3a11347f536c24d95e3a461fe552a322c95f6b843898205e18e32198a"
+ "whole_sha": "eab59897638e46ada2d211776795e159099a17d342660a9f0f04deb90e8f1489"
 }

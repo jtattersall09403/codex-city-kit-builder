@@ -7,13 +7,13 @@
   "skull-right.jpg"
  ],
  "renders_sha": [
-  "b05207893853014fdbdf10f4e7744c25975cdf039a46e3c4695cd5b8718604bd",
-  "4ac2f000c873792618c1a5783833494f4649eadd3d774c99a0c579d8fc54cfb9",
-  "0a815a14fb4f8ff82f935110f290c8a762b9c1f306d44203795909c2a0ff8461"
+  "165c3b8fb0678a5a31cd3e0cdb9f56959dab0c250a087dfbf9f81858b860f115",
+  "03a789c4795a3369ea494383f1df5253ec5bb8c4002516987a15576abf129d03",
+  "b647e9d1361ac780c2e9a8f069454b637316f9a28f3f2290544376ea5816fdf6"
  ],
  "whole": {
-  "says": "same composition; skull reads as soft clay with stuck-on teeth and flat orange panels, camp is emptier",
-  "score": 58
+  "says": "ours short: smeared bone texture, little moss or grime, flat orange socket hides, spine end a plain log, goods sparse, spears without pennants",
+  "score": 75
  },
  "squares": [
   {
@@ -21,14 +21,14 @@
    "shows": "rib cage and spine spikes, rope lashings, weathered grain",
    "ours": [
     0,
-    0.8,
+    1,
     2.8,
-    4.2
+    4.5
    ],
    "render": 1,
-   "there": "ribs and vertebrae, strung small bones",
-   "says": "study richer: no rope lashings on the ribs, smooth blotched surface with little grain or weathering",
-   "score": 78
+   "there": "ribs, spine, rope collars, hung bones",
+   "says": "study richer: vertebrae read one by one and rope is wound tight with tails; ours rope is flat brown discs standing off the ribs, spine lost behind them",
+   "score": 80
   },
   {
    "square": "A2",
@@ -37,34 +37,34 @@
     2.8,
     0.2,
     5.5,
-    3.3
+    3.5
    ],
    "render": 1,
-   "there": "vertebra run with spikes, sawn end, horns",
-   "says": "near in form; ends and joints smoother, spikes plain cones, no lashings",
-   "score": 84
+   "there": "spine end with spikes and horns",
+   "says": "study much richer: each vertebra carved with processes, end grain on the sawn face; ours one smooth log with no vertebrae",
+   "score": 60
   },
   {
    "square": "A3",
    "shows": "skull crown with cracks and banded horns; trees behind",
    "ours": [
     4.5,
-    1.8,
-    6.9,
-    4.2
+    1.6,
+    7,
+    4.5
    ],
    "render": 1,
-   "there": "crown with smooth horns, socket lip with zigzag line",
-   "says": "study richer: no cracks, horns unringed, soft lumpy crown and flat lip",
-   "score": 55
+   "there": "skull crown, horns, stitched hide",
+   "says": "study richer: banded ridged horns, rounded bone rim; ours smooth cones, smeared streak texture",
+   "score": 80
   },
   {
    "square": "A4",
    "shows": "trees only",
    "ours": null,
    "render": 1,
-   "there": "trees only",
-   "says": "not counted: free-standing trees",
+   "there": "no pair",
+   "says": "trees only, the game's own; not counted",
    "score": null
   },
   {
@@ -73,13 +73,13 @@
    "ours": [
     0,
     2.8,
-    5,
-    8.5
+    4.8,
+    8.8
    ],
    "render": 2,
-   "there": "ribs, bone rack, A-frame, hanging brazier, fire, hide screens",
-   "says": "study richer: no rope webbing and hung goods, no spear and banner fence, no drying rack of hides, little debris round the fire",
-   "score": 70
+   "there": "rack with hide and spears, brazier post, fire ring",
+   "says": "study richer: red pennants on the spears, drying rack with things hung by the fire, bone litter; ours bare spear shafts, no drying rack, bare hoop by the fire",
+   "score": 75
   },
   {
    "square": "B2",
@@ -87,98 +87,98 @@
    "ours": [
     5,
     3.5,
-    9,
+    9.8,
     8.8
    ],
    "render": 2,
-   "there": "screens, one jar, a bench, muzzle spikes",
-   "says": "study much fuller: casks, table, goods and ropes missing; muzzle is soft and smooth, spikes untextured cones",
-   "score": 52
+   "there": "hide screens, jar, bench, muzzle",
+   "says": "study richer: casks, sacks, table with goods, ridged muzzle spikes, folded bone; ours one jar and a bare bench, smooth cone spikes",
+   "score": 65
   },
   {
    "square": "B3",
    "shows": "great socket with stitched laced hide patches lit behind, cracks, pits, lip",
    "ours": [
-    1,
-    3,
-    4.8,
-    7.3
+    0.8,
+    2.5,
+    5,
+    8.2
    ],
    "render": 3,
-   "there": "socket with flat orange panel, zigzag cord floating over the rim, small diamond hole",
-   "says": "study far richer: patched laced hides with lit gaps, deep lip, cracks; ours a flat plank-like sheet with drawn lines",
-   "score": 30
+   "there": "socket with stitched hide",
+   "says": "study much richer: thin hide with seams and patches lit from behind, bone bar over the socket; ours flat orange fuzz, flat orange facets in the gaps, stitches as loose sticks poking out",
+   "score": 55
   },
   {
    "square": "B4",
    "shows": "snout with nostril holes through, cracks, pores, moss",
    "ours": [
-    4.5,
-    4,
+    4.3,
+    3.6,
     9.2,
-    7.5
+    7.8
    ],
    "render": 3,
-   "there": "lumpy snout with shallow dimples, slit at far end, end cut flat",
-   "says": "study far richer: no cracks or pores, nostril holes do not go through, clay-like lumps, snout stops in a flat cut face",
-   "score": 38
+   "there": "snout with nostril holes",
+   "says": "study richer: pitted bone, mottling and moss, open slot nostril; ours blurred vertical streaks, few pores, a flat shard in the nostril",
+   "score": 70
   },
   {
    "square": "C1",
    "shows": "plank walk, mossy rock, fern, mud",
    "ours": [
     0,
-    6.6,
-    3.6,
+    6.8,
+    3.2,
     10
    ],
    "render": 1,
-   "there": "plank walk, pale lump of stone, grass",
-   "says": "boards are comparable, a little more uniform, no edge wear; stone and ground not counted",
-   "score": 80
+   "there": "plank walk, pale lumpy tube, bone litter",
+   "says": "study richer: mossy stone; ours a smooth sausage-shaped tube with no moss (ground, fern not counted)",
+   "score": 75
   },
   {
    "square": "C2",
    "shows": "plank walk, root-like jaw end, trodden mud with footprints, grass",
    "ours": [
-    2.5,
-    6.2,
-    5.5,
-    9.5
+    2.6,
+    6.4,
+    5.6,
+    9.6
    ],
    "render": 1,
-   "there": "plank end, bone pile, jaw end rail",
-   "says": "jaw end is a smooth tube with a cone against study gnarled bone; bone pile is identical pegs",
-   "score": 58
+   "there": "jaw end, plank walk, grass",
+   "says": "study richer: gnarled jaw end with growth; ours smooth rope-like horn (ground not counted)",
+   "score": 85
   },
   {
    "square": "C3",
    "shows": "teeth set in jaw edge, grass tufts",
    "ours": [
-    1.8,
-    7,
-    5.2,
+    1.4,
+    7.2,
+    4.8,
     10
    ],
    "render": 3,
-   "there": "teeth as pegs with collars stuck in front of a round rail",
-   "says": "study teeth grow from a pitted stained jaw; ours stand proud with flat cut tops, repeat, and rail is a pipe",
-   "score": 32
+   "there": "teeth and jaw edge",
+   "says": "study richer: stained pitted jaw edge; ours smeared streaks, one tooth a broken flat stub",
+   "score": 80
   },
   {
    "square": "C4",
    "shows": "teeth set in stained jaw, reeds",
    "ours": [
     5.5,
-    7,
-    9.2,
+    7.2,
+    9,
     10
    ],
    "render": 3,
-   "there": "same pegs and rail, snout ending in a flat face",
-   "says": "same fault; no gum, sockets or staining",
-   "score": 32
+   "there": "teeth and jaw edge",
+   "says": "near: ours teeth well shaped; jaw texture smeared, edge less crusted",
+   "score": 85
   }
  ],
- "whole_sha": "189c80890220658f6778b3e508e00621abaaff2a871fc14bd698a9ae2b9a2eff"
+ "whole_sha": "2c7b2c6b2b9922e0b6f3f1ca26c9dab275a3ab26d2a3aa512a79859a32919eb1"
 }
