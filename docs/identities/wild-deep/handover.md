@@ -38,6 +38,17 @@ python tools/explore.py show-wild-deep --pictures --walk                        
 
 Carved rock is kept in `work/wild-deep/cache` by the text of the function that carves it, so a change of dressing costs seconds.
 
+## The explorer's last walk
+
+The rock of wings, the great wheel and the stacks by the fall: 6 doors each, no fault. The wood under the ground: 8 doors, 3 faults.
+
+- `jungle/west`: whoever comes through is shut in, with 0.41 m to move. The arrival in `JungleMouth` stands in the cleft.
+- `jungle/river` and `storm/north`: whoever comes through stands about 1.25 m from where the door says, at -7.1, 24.2, -1.15. The arrival in `StormPool` is at the bed's height and the walker floats at the water's.
+
+In its pictures these still look weak: the red patches in the black glass are too loud, the storm eggs are nearly white, the sea and the river are pale, the chart shells look like fans, the dell is bare, and the fall is ragged close to.
+
+Not run: `tools/furnished.py check`, `tools/handover.py check`, `tools/register.py check`, a reader's sitting, `tools/export.py push`.
+
 ## What I learned
 
 - **Judge in the explorer, not in Cycles.** A glow sheet shows there at full strength whatever the corner's colour. Black doors, tinted crystal and coloured panes came out white until each had a sheet without a glow, or one with its own colour (`WilPane`).
