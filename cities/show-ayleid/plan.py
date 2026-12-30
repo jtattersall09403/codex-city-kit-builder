@@ -14,7 +14,7 @@ PLANS = {
     "bath": ("The flooded baths", "BathHalls", "Hold Q to dive between halls. Surface by the ledges and look for the bather’s ring.",
              ["ayleid-ruin-m8-m65","ayleid-ruin-m18-m71","stormhold"], [1,2,3,4,5,6,7,9,15,16,17,19,22], (3.4,-19.5,None,350), "barsaebic"),
     "library": ("The broken dome", "BookTunnels", "Books spill into the marsh above a passage to the Fenlord’s tomb.",
-                ["gandranen","orestheia","kothringi-ruin-m23-m76"], [1,2,3,4,5,6,7,8,15,17,20,21,23], (-13,-25,None,30), "barsaebic"),
+                ["gandranen","orestheia","kothringi-ruin-m23-m76"], [1,2,3,4,5,6,7,8,15,17,20,21,23], (-.8,-16.35,None,6), "barsaebic"),
     "gemin": ("The listening vaults", "VaultsOfGemin", "A ridge worn smooth by Orma hands guides visitors through the rock.",
               ["gemin"], [24,25,26], (1.3,11,None,185), "orma"),
     "arches": ("A house in the causeway", "ArchHouse", "A river family sells salvage and lets beds beneath the old road.",
@@ -44,8 +44,8 @@ def write():
                            line=use, centre=[x,y], radius=62, rooms=[room], start=[*world([a,b,z]),yaw],
                            hour=module.HOUR, water=0., views=views, stands_for=clients, covers=parts))
         if name in YARDS:
-            order.append({"space":YARDS[name], "made_by":name+".py:outside", "for":use, "triangles":40000})
-        order.append({"space":room, "made_by":name+".py:inside", "for":use, "triangles":100000 if name!="arches" else 40000})
+            order.append({"space":YARDS[name], "made_by":name+".py:outside", "for":use})
+        order.append({"space":room, "made_by":name+".py:inside", "for":use})
     assert set().union(*(set(s["covers"]) for s in scenes)) == set(range(1,29))
     for i,s in enumerate(scenes):
         assert 6 <= len(s["views"]) <= 10

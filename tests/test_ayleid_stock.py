@@ -11,7 +11,7 @@ def kit():
     # The show runs with its own stock, bays and works modules.
     location = Path(__file__).resolve().parents[1] / "kits" / "ayleid-white"
     paths = sys.path[:]
-    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls")
+    names = ("stock", "bays", "works_ay", "reach_ay", "spring_ay","sets","halls","deposits_ay")
     old = {name: sys.modules.pop(name) for name in names if name in sys.modules}
     try:
         sys.path.insert(0, str(location))
@@ -119,3 +119,36 @@ def test_loose_goods_fit_their_stated_bearing(kit):
                 assert all(a <= b for a,b in zip(sorted((x,y)),sorted(top[:2]))), (name,key,item)
                 if key == "press":
                     assert z <= .385, (name,item)
+
+
+def test_rotated_reading_floor(kit):
+    import sets
+    from halls import Place
+    stock, works = kit
+    floor = Place("two landings")
+    for index in range(2):
+        floor.add(sets.reading(f"bay{index}-"), (index*20,0,2), np.pi/4)
+    assert len({t["id"] for t in floor.things}) == 8
+    assert len({t["id"] for t in floor.lights}) == 2
+    for zone in floor.zones:
+        np.testing.assert_allclose(np.subtract(zone["hi"],zone["lo"]),
+                                   [13.85/np.sqrt(2)]*2+[3])
+    press = floor.PIECES["AyTomePress"]
+    bound = press.merged()[stock.BOOK][0].reshape(-1,3)
+    assert not np.any((bound[:,2] > 1.095) & (bound[:,2] < 1.51))
+    assert len(bound) and press.count < works.bookcase(seed=9).count
+
+
+@pytest.mark.parametrize("angle", [-.82, .82])
+def test_closed_tread_joints_around_a_bend(kit, angle):
+    import deposits_ay as D
+    length = 4.2
+    radius = length/angle
+    run = D.run(length, bend=angle)
+    stairs = [block for block in run.hulls if block[:,2].max() == 0]
+    assert len(stairs) == 6
+    for i, block in enumerate(stairs):
+        for t in (angle*i/6, angle*(i+1)/6):
+            for x in (-1.4, 1.4):
+                edge = ((radius+x)*np.cos(t)-radius, (radius+x)*np.sin(t), 0.)
+                assert np.min(np.linalg.norm(block-edge, axis=1)) < .0008

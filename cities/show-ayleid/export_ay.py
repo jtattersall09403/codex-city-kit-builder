@@ -225,6 +225,10 @@ def exterior(scene, place, rows):
                                          arrival=spot, facing=clockwise(arrival[3])))
         rows['spots'].append(dict(id=door['slot']+'/arrival', kind='stand', at=spot,
                                   metres=[v/U for v in spot], turn=clockwise(arrival[3])))
+    for name, local in getattr(place, 'stands', {}).items():
+        spot = world(local, centre)
+        rows['spots'].append(dict(id=f'ayleid/{scene}/{name}', kind='stand', at=spot,
+                                  metres=[v/U for v in spot], turn=0.))
     for key in ('plants', 'fires', 'lights'):
         for r in getattr(place, key):
             q = dict(r, id=scene+'-'+r['id'], at=world(r['at'], centre))
@@ -302,6 +306,17 @@ def build(draft, scenes):
     n.update(anchor=[0, 0], units_per_metre=U, placements=len(refs), doors=len(rows['interactions']),
              rooms=len(scenes), room_placements=len(placements), lights=len(lit),
              plants=len(rows['plants']), land=land(draft, scenes), view=view['view'], square=view['square'])
+    # Count the assembled shell apart from furniture and outdoor views.
+    n["sections"] = {}
+    for tag, group, _ in groups:
+        shell = ware = 0
+        for key, *_ in group:
+            triangles = parts[key].count
+            if key in furniture:
+                ware += triangles
+            else:
+                shell += triangles
+        n["sections"][tag] = dict(shell=shell, furniture=ware, references=len(group))
     write(draft/'counts.json', n)
     bad = cost.faults('show-ayleid', draft)+cost.over(view)
     for check in (fire.export, plants.export):

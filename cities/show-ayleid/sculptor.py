@@ -30,16 +30,7 @@ def outside():
     # break above the silt bank. A centre sample of the height function
     # by itself leaves some of the stakes clear of the soil.
     import numpy as np
-    ox, oy = ground.AT["sculptor"]
-    step = ground.STEP
-    coords = np.arange(-35, 36)*step
-    field = ground.ground(ox+coords[:,None], oy+coords[None,:])
-
-    def soil(x, y):
-        u, v = x/step+35, y/step+35
-        i, j = int(u), int(v)
-        u, v = u-i, v-j
-        return float(field[i:i+2,j:j+2].T.ravel() @ [1-max(u,v), max(0.,u-v), max(0.,v-u), min(u,v)])
+    soil = ground.sampler("sculptor")
 
     g = bays.rng("stake-ring")
     stakes = [(-4.96, 16.14), (2.4, 16.64), (5.62, 13.8), (-7.45, 13.4)]

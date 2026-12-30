@@ -1030,12 +1030,14 @@ def book_slope(high, x0, y0, x1, y1, loose=260, seed=0, step=.8):
     return m
 
 
-def shelf_books(m, w, d, h, shelves=4, full=.8, seed=0, back=.06):
+def shelf_books(m, w, d, h, shelves=4, full=.8, seed=0, back=.06, clear=()):
     """Fills a cabinet's boards with rows of old books, standing, leaning and lying."""
     from stock import BOOK
     g = rng(f"shelf{seed}")
     for i in range(shelves):
         z = .16+(h-.36)*i/shelves
+        if i in clear:
+            continue
         x = -w/2+.17
         while x < w/2-.24:
             if g.random() > full:
@@ -1055,9 +1057,9 @@ def shelf_books(m, w, d, h, shelves=4, full=.8, seed=0, back=.06):
     return m
 
 
-def bookcase(w=1.8, h=2.7, seed=0, full=.8):
+def bookcase(w=1.8, h=2.7, seed=0, full=.8, clear=()):
     m = cabinet(w, h, .52, 5)
-    return shelf_books(m, w, .52, h, 5, full, seed)
+    return shelf_books(m, w, .52, h, 5, full, seed, clear=clear)
 
 
 def rock(size, seed=0, tris=900, rough=.16, hole=None, voxel=None, mat=DARK, worn=.25):

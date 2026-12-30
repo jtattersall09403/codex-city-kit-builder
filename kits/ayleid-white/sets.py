@@ -151,3 +151,26 @@ def dress(h, zone, what, share=.6, owner="free", lock=0, most=99):
             h.light((px+nx*.1, py+ny*.1, zz+1.75), watts=130, radius=7, why="a crystal in its cup")
         used += 1
     return used
+
+
+def reading(prefix="", zone="reading floor", light=(.80,.93,1.)):
+    """One empty board among the press of ruined books, just above a hand's reach from the floor."""
+    from halls import Place
+    P = Place(zone)
+    z = 0.
+    P.zones.append(dict(zone=zone, lo=[-3.5, .3, z], hi=[3.5, 7.15, z+3.]))
+    P.thing(prefix+"dry-board", "AyTomePress", lambda: W.bookcase(seed=9, clear=(2,)),
+            0., 7., z, math.pi, role="store", top=(1.46, .4, 1.096), size=(1.9, .57, 2.7),
+            why="the three volumes the damp cannot reach", tried="the held stone press lacks the carved crown")
+    P.goods(prefix+"dry-board", ["Skyrim.esm:109112", BOOK, "Skyrim.esm:0FF7D1"], "Transmute, an enchanting primer and Clairvoyance", "papers", "some")
+    for word, x, y, turn, why in (
+        ("table", .65, 3.45, .18, "a dry surface in reach of the last crystal"),
+        ("seat", .84, 2.35, math.pi+.18, "a reader can look down the hill for the boat"),
+        ("lamp", -2.45, 3.9, 0., "one reading light survives")):
+        key, make, _, role, top, size, tried = PIECES[word]
+        P.thing(prefix+"reading-"+word, key, make, x, y, z, turn, role=role, top=top,
+                size=size, why=why, tried=tried)
+    P.light((-2.45, 3.9, z+1.76), colour=light, id=prefix+"reading-crystal", watts=145, radius=6, why="the crystal in the reading cup")
+    P.goods(prefix+"reading-table", [BOOK, NOTE, "Skyrim.esm:04C3C6"],
+            "a scholar of Stormhold left a copy in progress and a pot of ink", "papers", "some")
+    return P

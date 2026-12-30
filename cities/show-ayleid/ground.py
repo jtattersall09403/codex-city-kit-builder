@@ -58,7 +58,15 @@ def bath(x, y, h):
 
 def library(x, y, h):
     r = np.hypot(x, y)
-    return h+(1.0-h)*(1-ease(13, 34, r))
+    # Reed shallows abut the slide, with a dry toe under the trodden path.
+    shore = 14.7+2.1*np.cos(x*.32+y*.24)+1.4*np.sin(y*.48)
+    shelf = np.maximum(shore, 16.8-2*ease(1.,7.,np.abs(x)))
+    bank = ease(25.,33.,y)*(1-ease(47.,57.,y))*(1-ease(26.,40.,np.abs(x)))
+    wings = ease(25.,33.,np.abs(x))*(1.-ease(42.,54.,np.abs(x)))
+    bank = np.maximum(bank,wings*ease(-15.,-6.,y)*(1.-ease(27.,38.,y)))
+    h += bank*(.84+.18*np.sin(.3*x+.67*y)-h)
+    behind = 1.-ease(15.5,20.,np.maximum(np.abs(x),np.maximum(-y-2.,y+6.)))
+    return h+(.955-h)*np.maximum(behind,1-ease(shelf,shelf+6.,r))
 
 
 def gemin(x, y, h):
@@ -84,6 +92,24 @@ def ground(x, y):
         if near.any():
             h = np.where(near, globals()[k](x-a, y-b, h), h)
     return h
+
+
+def sampler(scene, half=64.):
+    """Height of the drawn terrain triangle for a local plant or footing."""
+    ox, oy = AT[scene]
+    n = round(half/STEP)
+    coords = np.arange(-n, n+1)*STEP
+    field = ground(ox+coords[:,None], oy+coords[None,:])
+
+    def soil(x, y):
+        u, v = x/STEP+n, y/STEP+n
+        if not (0 <= u <= 2*n and 0 <= v <= 2*n):
+            raise ValueError(f"{scene} sample outside the drawn land at {(x,y)}")
+        i, j = min(int(u),2*n-1), min(int(v),2*n-1)
+        u, v = u-i, v-j
+        return float(field[i:i+2,j:j+2].T.ravel() @
+                     [1-max(u,v), max(0.,u-v), max(0.,v-u), min(u,v)])
+    return soil
 
 
 def patch(k, half=64., step=STEP):

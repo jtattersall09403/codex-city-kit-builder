@@ -28,13 +28,15 @@ joint = stock.shoulder(width=7.32, opening=3., depth=.60, height=.45)
 |Stormhold and Orestheia|Step galleries down behind the fall or off the drowned street. Terminate with `shoulder` against fieldstone. Keep the waterfall and the sap pool separate.|
 |Joxhi|Stack `ring_room` levels with a turning stair inside clay. Vary the wall openings at each landing.|
 |Anutasil and Vanua Nen|Chain `causeway` arches to a roof breach or turn `rim` around a basin and lead out to a string of dry ledges.|
-|Gandranen and Shard Hills|A broken `half_dome` with book banks above a rough-cut tomb, or just a single store vault across the split.|
+|Gandranen and Shard Hills|A ribbed `library_ay.shell` with book banks above a rough-cut tomb, or just a single store vault across the split.|
 |Gemin|Use dark cut rock, rounded hand ways and touch niches. Leave all visual signs and fixtures out.|
 |Gideon’s frontier|Set the occupied front in a causeway opening. Return plank and reed work against a salvaged timber sill.|
 
 **Light wells.** At Aransel, use `ward_ay.split_arch` before the north landing. Seat the twelve `ward_ay.lip` sectors at 30° intervals. Start the vertical return with `landing(1.72)`, then five `spiral_step(.9, 6, 1.65)` sections down 4.5 m. In a court replace nine ceiling bays with `court_ay.oculus` and the middle floor with `throat`. Place `inlay` at the same centre. The default silver mount faces +Y, with pins at (±.135, −.06) from the .72 m block up to 2.44 m. Ankle rings centre at .86 m and the neck at 2.20 m. Choose standing, empty or fallen. The place supplies the posed dead at intake.
 
 **Flooded rooms.** Vanua Nen uses 24 sectors of `bath_ay.coping` at 15° intervals on a 12 m radius. The rim stands 1 m above its datum. Run `bath_ay.flight` to the outside and turn a wet flight back into the pool. Set `bath_ay.lily(waterline=3.)` three metres below the water. Join a `spring_ay.apron` at the dry edge and seat `spring_ay.flower` on it with room in front for a visitor. Stormhold could use the same tread and Anutasil the submerged `bathhall_ay.throat` between two dry shelves. A `bathhall_ay.flight` starts at the dry lip and descends 1.2 m towards +Y. The ring at the hook is a place reward. Leave the small fixed eye at (1, 37.15, −1.617) for it in the show.
+
+**Reading and excavation.** At Gandranen cut the spill with `library_ay.slope` and put `bindings` along its flanks. `sets.reading()` stands on the level upper floor with the back of its treasure press 7 m along +Y. Keep its third board clear for the measured tomes. Stormhold could take this whole group for a different reading court. The deposits below join at the full 2.8 m opening. `deposits_ay.run(length=4.2, bend=.82)` turns left through .82 radians. Put the next threshold at (R × (cos(.82) − 1), R × sin(.82)) with R = 4.2 / .82. Use a straight level landing at each fork. The half-cut chamber alone suits a quarry gallery at White-Tooth.
 
 **Light reach.** Finish layout and set the lights at their sources before `reach_ay.fit(hall)`. This trims overlapping light radii against per-material bounds and preserves fire reaches. Check the result from the path.
 

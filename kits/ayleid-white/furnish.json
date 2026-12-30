@@ -401,6 +401,19 @@
           "group": "shrine",
           "share": 0.35,
           "habit": "Face the flower towards the water. Lay silver on a separate plinth."
+        },
+        "reading floor": {
+          "group": "books",
+          "share": 0.55,
+          "habit": "A scholar reads facing the landing. Keep one board free of the pressed mass for three sound volumes.",
+          "assembly": "sets.reading",
+          "items": [
+            "Skyrim.esm:109112",
+            "Skyrim.esm:01ACB9",
+            "Skyrim.esm:0FF7D1",
+            "Skyrim.esm:033761",
+            "Skyrim.esm:04C3C6"
+          ]
         }
       }
     }

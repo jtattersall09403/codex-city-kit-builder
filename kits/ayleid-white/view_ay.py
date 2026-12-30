@@ -11,7 +11,7 @@ from lite.show import Stage
 
 SKINS = {k: (1, (.5, .5, .5), v["gloss"], v["spec"]) for k, v in stock.LOOKS.items()}
 SKINS.update(land=(1, (.1, .1, .05), 12, .1), water=(1, (.01, .015, .012), 400, .5), _wood=(1, (.10, .062, .036), 20, .15), _cloth=(1, (.22, .16, .10), 8, .05))
-HOURS = dict(day=dict(sun=(48, 215), sky=1.), dusk=dict(sun=(13, 262), sky=.8), night=dict(sun=(35, 200), sky=.06), dawn=dict(sun=(10, 95), sky=.5))
+HOURS = dict(day=dict(sun=(48, 215), sky=1.), dusk=dict(sun=(13, 262), sky=.8), night=dict(sun=(35, 200), sky=.06), dawn=dict(sun=(18, 132), sky=.83))
 
 
 class Look(Stage):
@@ -22,6 +22,13 @@ class Look(Stage):
         sun = self.b.data.lights["sun"]
         if hour == "night":
             sun.energy, sun.color = .35, (.55, .68, 1.)
+        elif hour == "dawn":
+            sun.energy, sun.color = 4.8, (1., .72, .47)
+            ramp = next(n for n in self.s.world.node_tree.nodes if n.type == 'VALTORGB')
+            stops = ramp.color_ramp.elements
+            stops[0].color = (1., .69, .47, 1.)
+            stops[1].color = (.14, .27, .48, 1.)
+            stops.new(.17).color = (.64, .53, .62, 1.)
         elif hour == "dusk":
             sun.energy, sun.color = 2.6, (1., .62, .38)
             # Warm low horizon against the remaining blue overhead.

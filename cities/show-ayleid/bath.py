@@ -44,15 +44,7 @@ def outside():
     P.doors.append(dict(slot="ayleid/bath",base="AyLeaf",at=[16.9*q,-16.9*q,.55],
                         turn=math.pi/4,to="BathHalls",says="down to the bath halls"))
 
-    ox,oy = ground.AT["bath"]
-    coords = np.arange(-35,36)*ground.STEP
-    field = ground.ground(ox+coords[:,None],oy+coords[None,:])
-
-    def soil(x,y):
-        u,v = x/ground.STEP+35,y/ground.STEP+35
-        i,j = int(u),int(v)
-        u,v = u-i,v-j
-        return float(field[i:i+2,j:j+2].T.ravel() @ [1-max(u,v),max(0.,u-v),max(0.,v-u),min(u,v)])
+    soil = ground.sampler("bath")
 
     def dam(x,y):
         crest = 1.77*math.exp(-((x/2.48)**2+((y-15.73)/2.53)**2))

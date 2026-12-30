@@ -1,7 +1,7 @@
 """Sample the routes on both the made faces and their collision, in local metres.
 
-Run python cities/show-ayleid/route.py theatre, sculptor or bath. This is a design check on the
-kit sources. The final NIF walk and the game's placement of held goods are separate.
+Run python cities/show-ayleid/route.py followed by a scene name. This checks
+the kit sources. The final NIF walk and in-game placement of held goods are separate.
 """
 import argparse
 import importlib
@@ -261,6 +261,42 @@ def bath(w, outside):
                               (33, 31, -5.5), (33, 32.65, -3.97)], LEVEL)
 
 
+def library(w, outside):
+    if outside:
+        from library import heap, G
+        from library_ay import trail
+        x0, y0 = ground.AT["library"]
+
+        def surface(x, y):
+            return x, y, max(float(ground.ground(x+x0, y+y0)), G+heap(x, y))
+
+        track = [surface(trail(y), y) for y in np.arange(-16., .1, .5)]
+        w.path("trodden books", track)
+        w.path("tunnel door", [track[0], surface(3, -14), surface(5.45, -10.7), surface(6.58, -8.85)])
+        shelf = [surface(5.86*math.cos(a), 5.86*math.sin(a)) for a in np.linspace(.35, 2.8, 25)]
+        w.path("reading table", [track[-1], surface(-1.25, 1.3), surface(-1.25, 4.9), shelf[12]])
+        w.path("east approach", [track[-1], surface(2.65, .5), shelf[0]])
+        w.path("five shelves", shelf)
+        return
+
+    # Use the crests and toes as guides. Actual risers are sampled from
+    # the kit, including both seams between the three kinds of buried books.
+    w.path("book tunnel", [(0, -25.6, 5), (0, -22, 5), (0, -19.9, 4.1), (0, -17.1, 4.1),
+                           (0, -10.9, 1.4), (0, -8.1, 1.4), (0, -4.9, 0), (0, 1.5, 0)])
+    w.path("old reading room", [(0, -18.5, 4.1), (-9.4, -18.5, 4.1), (-9.4, -16.8, 4.1)])
+    w.path("second press", [(-9.4, -18.5, 4.1), (-10.95, -18.5, 4.1)])
+    w.path("reader", [(-8.42, -18.5, 4.1), (-8.42, -20, 4.1)])
+    w.path("brothers' packs", [(0, -9.5, 1.4), (10.45, -9.5, 1.4)])
+    w.path("pack fronts", [(10.45, -10.4, 1.4), (10.45, -8.6, 1.4)])
+    w.path("finished hall", [(0, 1.5, 0), (0, 12, 0), (0, 21, 0)])
+    w.path("masons' hall", [(0, 12, 0), (6, 12, 0), (11.4, 12, 0), (13.4, 12, 0)])
+    w.path("throne", [(0, 21, 0), (0, 29.90, 0)])
+    for side, y in ((-1, 13.5), (1, 14.25)):
+        w.path("captains", [(0, y, 0), (side*1.7, y, 0)])
+        w.path("court seats", [(0, 25, 0), (side*2.65, 25, 0)])
+    w.path("Fenlord's chest", [(0, 29.90, 0), (1.55, 29.90, 0), (1.55, 32.72, 0), (0., 32.72, 0)])
+
+
 def fit(place):
     """Check the furniture tops against the made mesh and the held dimensions.
 
@@ -307,7 +343,7 @@ def fit(place):
     return len(bad)
 
 
-ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath}
+ROUTES = {"theatre": theatre, "sculptor": sculptor, "bath": bath, "library": library}
 
 
 def main(scene):

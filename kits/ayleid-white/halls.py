@@ -12,6 +12,7 @@ Heights are steps of 1.5 m, bays 3 m. Bay (i, j) has its middle at (3i, 3j). `fl
 """
 import json
 import math
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -67,8 +68,9 @@ class Place:
         self.things += [dict(t, at=list(q(*t["at"])), turn=t["turn"]+turn) for t in other.things]
         self.loose, self.furn, self.free = self.loose+other.loose, self.furn+other.furn, self.free+other.free
         for r in other.zones:
-            a, b = q(*r["lo"]), q(*r["hi"])
-            self.zones.append(dict(r, lo=[min(u, v) for u, v in zip(a, b)], hi=[max(u, v) for u, v in zip(a, b)]))
+            # Diagonal corners alone collapse a square at 45 degrees.
+            corners = np.array([q(x,y,z) for x,y,z in product(*zip(r["lo"], r["hi"]))])
+            self.zones.append(dict(r, lo=corners.min(0).tolist(), hi=corners.max(0).tolist()))
         self.doors += [dict(d, at=list(q(*d["at"])), turn=d["turn"]+turn) for d in other.doors]
         for a, b in ((self.lights, other.lights), (self.fires, other.fires), (self.plants, other.plants)):
             a += [dict(r, at=[round(v, 3) for v in q(*r["at"])]) for r in b]
