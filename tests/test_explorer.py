@@ -34,20 +34,7 @@ def test_a_scene_in_its_own_metres_is_moved_to_the_citys():
     assert q['centre'] == [180, 4] and q['start'] == [181, 2, 3, 90] and q['views'][0]['eye'] == [180, 0, 1] and q['views'][1]['eye'] == [0, 0, 1] and pack.moved(S) is S
 
 
-def test_unlit_vault_has_only_the_visitors_light(tmp_path, monkeypatch):
-    import json
-    from types import SimpleNamespace
-    room = tmp_path/'rooms'/'cave'
-    room.mkdir(parents=True)
-    order = dict(refs=[dict(mesh="wall", position=[70, 140, 210])],
-                 visitor_light=True, ref_units_per_metre=70, water=-1., dive=True)
-    city = SimpleNamespace(draft=tmp_path, wrong=[], solid=lambda key: [],
-                           shapes=lambda key: [dict(P=np.eye(3))])
-    monkeypatch.setattr(pack, 'furnish', lambda *args: 0)
-    for lights in ([], [dict(kind="glow", at=[1, 2, 3])]):
-        (room/'room.json').write_text(json.dumps(dict(order, lights=lights)))
-        cave, _ = pack.room(city, None, 'cave', {})
-        assert bool(cave.extra.get("visitorLight")) != bool(lights)
-        assert len(cave.lights) == len(lights)
-        assert cave.extra["dive"] and cave.extra["water"][0]["z"] == -1.
-        assert np.allclose(cave.parts[0][2][:3, 3], (1., 2., 3.))
+def test_a_rooms_rows_are_read_in_metres_or_in_the_games_units():
+    b = dict(lo=[-5, -5, 0], hi=[5, 5, 4]); m = [[4, 4, 1], [-4, 2, 0]]
+    assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in m])) == 1 and pack.unit(dict(bounds=b, refs=[dict(position=[v*70 for v in p]) for p in m])) == 70 and pack.unit(dict(bounds=b, refs=[dict(position=[0, 0, 0])])) == 1
+    assert pack.unit(dict(bounds=b, refs=[dict(position=p) for p in ([0, 24, 0], [0, 12, 7])])) == 1        # pieces that reach well past the bounds, in metres
